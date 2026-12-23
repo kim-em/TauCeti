@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Trilinear
 
+set_option doc.verso true
+
 /-!
 # The Hilbert–Schmidt energy of a trilinear map
 
@@ -17,9 +19,10 @@ map is the squared Frobenius seminorm of its linearization on their Hilbert tens
 Otis Chodosh originally formalized the three-slot energy and its basis-independent sum formula.
 The output may be infinite-dimensional. The three input bases can be chosen independently.
 
-The energy is preserved by independent linear isometric equivalences on the inputs and a
-linear isometric embedding on the output. Its basis-independence extends the one-slot result
-`LinearMap.sum_norm_apply_sq_eq_sum_norm_apply_sq` through the tensor-product Frobenius seminorm.
+The energy is preserved by independent linear isometric equivalences on the inputs and a linear
+isometric embedding on the output. Its basis-independence extends the one-slot result
+{name}`LinearMap.sum_norm_apply_sq_eq_sum_norm_apply_sq` through the tensor-product Frobenius
+seminorm.
 -/
 
 public noncomputable section

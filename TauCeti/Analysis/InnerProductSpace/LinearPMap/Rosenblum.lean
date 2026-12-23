@@ -8,43 +8,46 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Cayley.Basic
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Sylvester
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rosenblum's theorem for self-adjoint partial linear maps
 
-Let `A` and `B` be self-adjoint, possibly unbounded, operators on complex Hilbert spaces `E` and
-`F`, and let `X : E →L[ℂ] F` be a bounded operator intertwining them in the domain-aware sense
-`X A ⊆ B X` (`LinearPMap.Intertwines`). **Rosenblum's theorem** says that if the spectra of `A`
-and `B` are disjoint, then `X = 0`. Equivalently, the domain-aware Sylvester equation
-`A X - X B = C` has at most one bounded solution.
+Let $`A` and $`B` be self-adjoint, possibly unbounded, operators on complex Hilbert spaces $`E` and
+$`F`, and let $`X`, a continuous $`\mathbb{C}`-linear map from $`E` to $`F`, be a bounded operator
+intertwining them in the domain-aware sense $`X A \subseteq B X` ({name}`LinearPMap.Intertwines`).
+*Rosenblum's theorem* says that if the spectra of $`A` and $`B` are disjoint, then $`X = 0`.
+Equivalently, the domain-aware Sylvester equation $`A X - X B = C` has at most one bounded solution.
 
-The proof passes to the Cayley transforms `U_A` and `U_B`, which are unitary and are intertwined
-by `X`, so that `X f(U_A) = f(U_B) X` for every symbol `f` continuous on both spectra
-(`LinearPMap.Intertwines.comp_cfc_cayley_eq`). By spectral mapping for the Cayley transform
-(`LinearPMap.mem_spectrum_cayley_iff`), disjointness of the spectra of `A` and `B` means that the
-spectra of `U_A` and `U_B` meet at most in the point `1`, the image of infinity. The symbol which
-is `1 - z` on the spectrum of `U_A` and `0` on that of `U_B` is therefore continuous on both
-spectra, since the two prescriptions agree at `1`. It gives `X (1 - U_A) = 0`. The range of
-`1 - U_A` is the domain of `A`, which is dense, so `X = 0`. No spectral measure is needed, and
-both spectra may be unbounded.
+The proof passes to the Cayley transforms $`U_A` and $`U_B`, which are unitary and are intertwined
+by $`X`, so that $`X f(U_A) = f(U_B) X` for every symbol $`f` continuous on both spectra
+({name}`LinearPMap.Intertwines.comp_cfc_cayley_eq`). By spectral mapping for the Cayley transform
+({name}`LinearPMap.mem_spectrum_cayley_iff`), disjointness of the spectra of $`A` and $`B` means
+that the spectra of $`U_A` and $`U_B` meet at most in the point $`1`, the image of infinity. The
+symbol which is $`1 - z` on the spectrum of $`U_A` and $`0` on that of $`U_B` is therefore
+continuous on both spectra, since the two prescriptions agree at $`1`. It gives $`X (1 - U_A) = 0`.
+The range of $`1 - U_A` is the domain of $`A`, which is dense, so $`X = 0`. No spectral measure is
+needed, and both spectra may be unbounded.
 
 Viewing bounded self-adjoint operators as partial linear maps with full domain specializes this
 to the bounded Rosenblum theorem.
 
 ## Main results
 
-* `LinearPMap.Intertwines.eq_zero_of_disjoint_spectrum`: Rosenblum's theorem for self-adjoint
-  partial linear maps.
-* `LinearPMap.SylvesterEquation.eq_of_disjoint_spectrum`: uniqueness of solutions of the
+* {forward}`LinearPMap.Intertwines.eq_zero_of_disjoint_spectrum`: Rosenblum's theorem for
+  self-adjoint partial linear maps.
+* {forward}`LinearPMap.SylvesterEquation.eq_of_disjoint_spectrum`: uniqueness of solutions of the
   domain-aware Sylvester equation when the spectra are disjoint.
-* `ContinuousLinearMap.eq_zero_of_comp_eq_comp_of_disjoint_spectrum`: Rosenblum's theorem for
-  bounded self-adjoint operators.
+* {forward}`ContinuousLinearMap.eq_zero_of_comp_eq_comp_of_disjoint_spectrum`: Rosenblum's theorem
+  for bounded self-adjoint operators.
 
 ## References
 
-* M. Rosenblum, *On the operator equation BX − XA = Q*, Duke Math. J. **23** (1956), 263–269.
-* R. Bhatia, P. Rosenthal, *How and why to solve the operator equation AX − XB = Y*,
-  Bull. London Math. Soc. **29** (1997), 1–21.
+* M. Rosenblum, _On the operator equation BX − XA = Q_, Duke Math. J. *23* (1956), 263–269.
+* R. Bhatia, P. Rosenthal, _How and why to solve the operator equation AX − XB = Y_,
+  Bull. London Math. Soc. *29* (1997), 1–21.
 -/
 
 public section
@@ -58,7 +61,7 @@ namespace LinearPMap
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Rosenblum's theorem.** A bounded operator intertwining two self-adjoint partial linear maps
+/-- *Rosenblum's theorem.* A bounded operator intertwining two self-adjoint partial linear maps
 with disjoint spectra is zero. -/
 theorem Intertwines.eq_zero_of_disjoint_spectrum {A : E →ₗ.[ℂ] E} {B : F →ₗ.[ℂ] F}
     {X : E →L[ℂ] F} (h : A.Intertwines B X) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B)
@@ -91,9 +94,9 @@ theorem Intertwines.eq_zero_of_disjoint_spectrum {A : E →ₗ.[ℂ] E} {B : F �
   rw [← hxy]
   simpa using DFunLike.congr_fun hX x
 
-/-- **Uniqueness for the Sylvester equation.** If self-adjoint partial linear maps `A` and `B`
-have disjoint spectra, the domain-aware Sylvester equation `A X - X B = C` has at most one
-bounded solution `X`. -/
+/-- *Uniqueness for the Sylvester equation.* If self-adjoint partial linear maps {lean}`A` and
+{lean}`B` have disjoint spectra, the domain-aware Sylvester equation $`A X - X B = C` has at most
+one bounded solution {lean}`X`. -/
 theorem SylvesterEquation.eq_of_disjoint_spectrum {A : E →ₗ.[ℂ] E} {B : F →ₗ.[ℂ] F}
     {X Y C : F →L[ℂ] E} (hX : SylvesterEquation A B X C) (hY : SylvesterEquation A B Y C)
     (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) (hAB : Disjoint A.spectrum B.spectrum) :
@@ -109,8 +112,8 @@ namespace ContinuousLinearMap
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Rosenblum's theorem for bounded operators.** If bounded self-adjoint operators `S` and `T`
-have disjoint spectra, the only bounded operator `X` with `X S = T X` is zero. -/
+/-- *Rosenblum's theorem for bounded operators.* If bounded self-adjoint operators {lean}`S` and
+{lean}`T` have disjoint spectra, the only bounded operator {lean}`X` with $`X S = T X` is zero. -/
 theorem eq_zero_of_comp_eq_comp_of_disjoint_spectrum {S : E →L[ℂ] E} {T : F →L[ℂ] F}
     {X : E →L[ℂ] F} (h : X ∘L S = T ∘L X) (hS : IsSelfAdjoint S) (hT : IsSelfAdjoint T)
     (hST : Disjoint (spectrum ℂ S) (spectrum ℂ T)) : X = 0 :=

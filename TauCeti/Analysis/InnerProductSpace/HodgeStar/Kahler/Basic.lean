@@ -16,97 +16,135 @@ import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Square
 import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kähler two-vector of an orthogonal complex structure
 
-Let `V` be a finite-dimensional real inner product space and `J` an almost complex structure on
-`V` that is orthogonal, `⟪J v, J w⟫ = ⟪v, w⟫`. Its **Kähler form** `ω(v, w) = ⟪J v, w⟫`, so that
-`⟪v, w⟫ = ω(v, J w)`, is identified through the inner product with the two-vector
-`TauCeti.AlmostComplexStructure.kahlerForm J ∈ ⋀² V`, characterized by
-`⟪ω, u ∧ w⟫ = ⟪J u, w⟫`, and `‖ω‖² = dim V / 2`. In dimension four, in a unitary frame
-`e₁, e₂ = J e₁, e₃, e₄ = J e₃`, it is `ω = e₁ ∧ e₂ + e₃ ∧ e₄`. The endomorphism `J` acts on
-two-forms as a derivation `D_J (u ∧ w) = J u ∧ w + u ∧ J w` (`exteriorPower.lieMap 2 J`),
-which is skew-adjoint and kills `ω`.
+Let $`V` be a finite-dimensional real inner product space and $`J` an almost complex structure on
+$`V` that is orthogonal, $`\langle J v, J w \rangle = \langle v, w \rangle`. Its *Kähler form*
+$`\omega(v, w) = \langle J v, w \rangle`, so that $`\langle v, w \rangle = \omega(v, J w)`, is
+identified through the inner product with the two-vector
+$`\operatorname{kahlerForm}(J) \in \bigwedge^2 V`, characterized by
+$`\langle \omega, u \land w \rangle = \langle J u, w \rangle`, and $`\|\omega\|^2 = \dim V / 2`. In
+dimension four, in a unitary frame $`e_1, e_2 = J e_1, e_3, e_4 = J e_3`, it is
+$`\omega = e_1 \land e_2 + e_3 \land e_4`. The endomorphism $`J` acts on two-forms as a derivation
+$`D_J (u \land w) = J u \land w + u \land J w` ({name}`exteriorPower.lieMap` applied to $`2` and
+$`J`), which is skew-adjoint and kills $`\omega`.
 
-Conversely, if a two-vector `F` and an almost complex structure `J` satisfy
-`⟪u, v⟫ = ⟪F, u ∧ J v⟫`, then `J` is the contraction `u ↦ u ⌟ F`
-(`TauCeti.twoVectorContraction F`), so such a `J` is unique; it is orthogonal and `F` is its
-Kähler two-vector.
+Conversely, if a two-vector $`F` and an almost complex structure $`J` satisfy
+$`\langle u, v \rangle = \langle F, u \land J v \rangle`, then $`J` is the contraction
+$`u \mapsto u \lrcorner F` ({name}`TauCeti.twoVectorContraction` of $`F`), so such a $`J` is unique;
+it is orthogonal and $`F` is its Kähler two-vector.
 
 In dimension four, for the complex orientation, the one in which unitary frames are positively
-oriented, `ω` is self-dual, and on the self-dual two-forms
-`Λ⁺ = ℝ ω ⊕ (ℝ ω)ᗮ` the operator `D_J / 2` is zero on `ω` and squares to `-1` on its
-orthogonal complement: `D_J² η = 2 ⟪ω, η⟫ ω - 4 η`. This is the complex structure
-`ρ ↦ ω_u × ρ`, `ω_u = ω / √2`, of the anti-`J`-invariant self-dual forms. On the
-anti-self-dual two-forms `D_J` vanishes, so these are `J`-invariant. Finally the
-self-dual part of `ξ ∧ J a - J ξ ∧ a` is `⟪ξ, a⟫ ω`; this is what makes the principal symbol of
-the anti-self-dual deformation operator complex linear.
+oriented, $`\omega` is self-dual, and on the self-dual two-forms
+$`\Lambda^+ = \mathbb{R} \omega \oplus (\mathbb{R} \omega)^\perp` the operator $`D_J / 2` is zero on
+$`\omega` and squares to $`-1` on its orthogonal complement:
+$`D_J^2 \eta = 2 \langle \omega, \eta \rangle \omega - 4 \eta`. This is the complex structure
+$`\rho \mapsto \omega_u \times \rho`, $`\omega_u = \omega / \sqrt{2}`, of the anti-$`J`-invariant
+self-dual forms. On the anti-self-dual two-forms $`D_J` vanishes, so these are $`J`-invariant.
+Finally the self-dual part of $`\xi \land J a - J \xi \land a` is $`\langle \xi, a \rangle \omega`;
+this is what makes the principal symbol of the anti-self-dual deformation operator complex linear.
 
-The Hodge-star and self-duality results in dimension four take a positively oriented
-orthonormal basis `e` with
-`J e₀ = e₁` and `J e₂ = e₃` as a witness that the orientation is the complex one; the
-conclusions do not depend on the choice of such a frame. Once one witness exists, every unit
-vector is the first vector of another (`exists_orthonormalBasis_apply_zero_eq`), so frame
-computations at `e₀` hold at every unit vector.
+The Hodge-star and self-duality results in dimension four take a positively oriented orthonormal
+basis $`e` with $`J e_0 = e_1` and $`J e_2 = e_3` as a witness that the orientation is the complex
+one; the conclusions do not depend on the choice of such a frame. Once one witness exists, every
+unit vector is the first vector of another
+({forward (full := TauCeti.AlmostComplexStructure.exists_orthonormalBasis_apply_zero_eq)}`exists_orthonormalBasis_apply_zero_eq`),
+so frame computations at $`e_0` hold at every unit vector.
 
 ## Main definitions
 
-* `TauCeti.AlmostComplexStructure.kahlerForm J`: the Kähler two-vector `ω ∈ ⋀² V`.
+* {forward}`TauCeti.AlmostComplexStructure.kahlerForm` $`J`: the Kähler two-vector
+  $`\omega \in \bigwedge^2 V`.
 
 ## Main results
 
-In the namespace `TauCeti.AlmostComplexStructure`:
+In the namespace {name}`TauCeti.AlmostComplexStructure`:
 
-* `sum_ιMulti_apply_eq_two_smul_kahlerForm`: `∑ᵢ bᵢ ∧ J bᵢ = 2 ω` in every orthonormal basis.
-* `coe_kahlerForm`: `ω = (1/2) ∑ᵢ bᵢ ∧ J bᵢ` in the exterior algebra, for every orthonormal
-  basis `b`.
-* `commute_kahlerForm`: `ω` is central in the exterior algebra, `ω ∧ x = x ∧ ω`.
-* `inner_apply_left`: an orthogonal `J` is skew-adjoint.
-* `inner_kahlerForm_ιMulti`: `⟪ω, u ∧ w⟫ = ⟪J u, w⟫`, so `⟪ω, v ∧ J v⟫ = ‖v‖²`
-  (`inner_kahlerForm_ιMulti_self`).
-* `twoVectorContraction_kahlerForm`: the contraction by `ω` is `J`, `v ⌟ ω = J v`.
-* `inner_kahlerForm_self`: `⟪ω, ω⟫ = dim V / 2`, so `‖ω‖² = 2` in dimension four
-  (`norm_kahlerForm_sq_eq_two`) and `ω ≠ 0` on a nonzero space (`kahlerForm_ne_zero`).
-* `norm_ιMulti_apply_sq`: `‖v ∧ J v‖² = ‖v‖⁴`.
-* `lieMap_kahlerForm`: `D_J ω = 0`.
-* `map_kahlerForm_of_isComplexLinearMap`: complex-linear isometries preserve `ω`.
-* `lieMap_lieMap_lieMap`: `D_J³ = -4 D_J`, so `η + D_J² η / 4` is `J`-invariant
-  (`lieMap_add_smul_lieMap_lieMap`).
-* `inner_lieMap_lieMap_ιMulti`: `⟪D_J² η, u ∧ w⟫ = 2 (η(J u, J w) - η(u, w))`.
-* `norm_lieMap_lieMap_le`: `‖D_J² η‖ ≤ 4 ‖η‖` for an orthogonal `J`.
-* `lieMap_eq_zero_iff_forall_inner_ιMulti_apply`: `D_J η = 0` exactly when
-  `η(J u, J w) = η(u, w)`.
-* `toLinearMap_eq_twoVectorContraction`: a `J` with `⟪u, v⟫ = ⟪F, u ∧ J v⟫` is the
-  contraction by `F`; it is orthogonal (`inner_apply_apply_of_inner_eq`) and `F` is its Kähler
-  two-vector (`kahlerForm_eq_of_inner_eq`).
-* `contractLeft_kahlerForm`: `ι_u ω = J u` for an orthogonal `J`.
-* `repr_apply`: the coordinates of `J v` in a unitary frame.
-* `inner_apply_apply_of_orthonormalBasis`: a `J` with a unitary frame is orthogonal.
-* `kahlerForm_eq_ιMulti_add_ιMulti`: `ω = e₀ ∧ e₁ + e₂ ∧ e₃` in a unitary frame.
-* `inner_ιMulti_of_antiinvariant`: the frame coordinates of an anti-`J`-invariant two-vector.
-* `hodgeStar_kahlerForm`: `⋆ω = ω` for the complex orientation.
-* `inner_kahlerForm_hodgeStar`: `⟪ω, ⋆F⟫ = ⟪ω, F⟫`.
-* `exists_orthonormalBasis_apply_zero_eq`: every unit vector starts a positively oriented unitary
-  frame.
-* `inner_kahlerForm_eq_zero_of_hodgeStar_eq_neg`: `ω` is orthogonal to anti-self-dual forms.
-* `lieMap_lieMap_of_hodgeStar_eq_self`:
-  `D_J² η = 2 ⟪ω, η⟫ ω - 4 η` for self-dual `η`.
-* `lieMap_of_hodgeStar_eq_neg`: `D_J η = 0` for anti-self-dual `η`.
-* `ιMulti_sub_ιMulti_add_hodgeStar`: the self-dual part of `ξ ∧ J a - J ξ ∧ a` is `⟪ξ, a⟫ ω`.
-* `hodgeStar_ιMulti_apply`: `⋆(x ∧ J x) = ‖x‖² ω - x ∧ J x` for the complex orientation.
-* `eq_smul_kahlerForm_add_of_lieMap_eq_zero`: a `J`-invariant `η` is
-  `(⟪ω, η⟫ / 2) ω + (η - ⋆η) / 2`; conversely, `D_J η = 0` when `η + ⋆η` is a multiple of `ω`
-  (`lieMap_eq_zero_of_add_hodgeStar_eq_smul`).
+* {forward (full := TauCeti.AlmostComplexStructure.sum_ιMulti_apply_eq_two_smul_kahlerForm)}`sum_ιMulti_apply_eq_two_smul_kahlerForm`:
+  $`\sum_i b_i \land J b_i = 2 \omega` in every orthonormal basis.
+* {forward (full := TauCeti.AlmostComplexStructure.coe_kahlerForm)}`coe_kahlerForm`:
+  $`\omega = (1/2) \sum_i b_i \land J b_i` in the exterior algebra, for every orthonormal basis
+  $`b`.
+* {forward (full := TauCeti.AlmostComplexStructure.commute_kahlerForm)}`commute_kahlerForm`:
+  $`\omega` is central in the exterior algebra, $`\omega \land x = x \land \omega`.
+* {forward (full := TauCeti.AlmostComplexStructure.inner_apply_left)}`inner_apply_left`: an
+  orthogonal $`J` is skew-adjoint.
+* {forward (full := TauCeti.AlmostComplexStructure.inner_kahlerForm_ιMulti)}`inner_kahlerForm_ιMulti`:
+  $`\langle \omega, u \land w \rangle = \langle J u, w \rangle`, so
+  $`\langle \omega, v \land J v \rangle = \|v\|^2`
+  ({forward (full := TauCeti.AlmostComplexStructure.inner_kahlerForm_ιMulti_self)}`inner_kahlerForm_ιMulti_self`).
+* {forward (full := TauCeti.AlmostComplexStructure.twoVectorContraction_kahlerForm)}`twoVectorContraction_kahlerForm`:
+  the contraction by $`\omega` is $`J`, $`v \lrcorner \omega = J v`.
+* {forward (full := TauCeti.AlmostComplexStructure.inner_kahlerForm_self)}`inner_kahlerForm_self`:
+  $`\langle \omega, \omega \rangle = \dim V / 2`, so $`\|\omega\|^2 = 2` in dimension four
+  ({forward (full := TauCeti.AlmostComplexStructure.norm_kahlerForm_sq_eq_two)}`norm_kahlerForm_sq_eq_two`)
+  and $`\omega \ne 0` on a nonzero space
+  ({forward (full := TauCeti.AlmostComplexStructure.kahlerForm_ne_zero)}`kahlerForm_ne_zero`).
+* {forward (full := TauCeti.AlmostComplexStructure.norm_ιMulti_apply_sq)}`norm_ιMulti_apply_sq`:
+  $`\|v \land J v\|^2 = \|v\|^4`.
+* {forward (full := TauCeti.AlmostComplexStructure.lieMap_kahlerForm)}`lieMap_kahlerForm`:
+  $`D_J \omega = 0`.
+* {forward (full := TauCeti.AlmostComplexStructure.map_kahlerForm_of_isComplexLinearMap)}`map_kahlerForm_of_isComplexLinearMap`:
+  complex-linear isometries preserve $`\omega`.
+* {forward (full := TauCeti.AlmostComplexStructure.lieMap_lieMap_lieMap)}`lieMap_lieMap_lieMap`:
+  $`D_J^3 = -4 D_J`, so $`\eta + D_J^2 \eta / 4` is $`J`-invariant
+  ({forward (full := TauCeti.AlmostComplexStructure.lieMap_add_smul_lieMap_lieMap)}`lieMap_add_smul_lieMap_lieMap`).
+* {forward (full := TauCeti.AlmostComplexStructure.inner_lieMap_lieMap_ιMulti)}`inner_lieMap_lieMap_ιMulti`:
+  $`\langle D_J^2 \eta, u \land w \rangle = 2 (\eta(J u, J w) - \eta(u, w))`.
+* {forward (full := TauCeti.AlmostComplexStructure.norm_lieMap_lieMap_le)}`norm_lieMap_lieMap_le`:
+  $`\|D_J^2 \eta\| \le 4 \|\eta\|` for an orthogonal $`J`.
+* {forward (full := TauCeti.AlmostComplexStructure.lieMap_eq_zero_iff_forall_inner_ιMulti_apply)}`lieMap_eq_zero_iff_forall_inner_ιMulti_apply`:
+  $`D_J \eta = 0` exactly when $`\eta(J u, J w) = \eta(u, w)`.
+* {forward (full := TauCeti.AlmostComplexStructure.toLinearMap_eq_twoVectorContraction)}`toLinearMap_eq_twoVectorContraction`:
+  a $`J` with $`\langle u, v \rangle = \langle F, u \land J v \rangle` is the contraction by $`F`;
+  it is orthogonal
+  ({forward (full := TauCeti.AlmostComplexStructure.inner_apply_apply_of_inner_eq)}`inner_apply_apply_of_inner_eq`)
+  and $`F` is its Kähler two-vector
+  ({forward (full := TauCeti.AlmostComplexStructure.kahlerForm_eq_of_inner_eq)}`kahlerForm_eq_of_inner_eq`).
+* {forward (full := TauCeti.AlmostComplexStructure.contractLeft_kahlerForm)}`contractLeft_kahlerForm`:
+  $`\iota_u \omega = J u` for an orthogonal $`J`.
+* {forward (full := TauCeti.AlmostComplexStructure.repr_apply)}`repr_apply`: the coordinates of
+  $`J v` in a unitary frame.
+* {forward (full := TauCeti.AlmostComplexStructure.inner_apply_apply_of_orthonormalBasis)}`inner_apply_apply_of_orthonormalBasis`:
+  a $`J` with a unitary frame is orthogonal.
+* {forward (full := TauCeti.AlmostComplexStructure.kahlerForm_eq_ιMulti_add_ιMulti)}`kahlerForm_eq_ιMulti_add_ιMulti`:
+  $`\omega = e_0 \land e_1 + e_2 \land e_3` in a unitary frame.
+* {forward (full := TauCeti.AlmostComplexStructure.inner_ιMulti_of_antiinvariant)}`inner_ιMulti_of_antiinvariant`:
+  the frame coordinates of an anti-$`J`-invariant two-vector.
+* {forward (full := TauCeti.AlmostComplexStructure.hodgeStar_kahlerForm)}`hodgeStar_kahlerForm`:
+  $`\star\omega = \omega` for the complex orientation.
+* {forward (full := TauCeti.AlmostComplexStructure.inner_kahlerForm_hodgeStar)}`inner_kahlerForm_hodgeStar`:
+  $`\langle \omega, \star F \rangle = \langle \omega, F \rangle`.
+* {forward (full := TauCeti.AlmostComplexStructure.exists_orthonormalBasis_apply_zero_eq)}`exists_orthonormalBasis_apply_zero_eq`:
+  every unit vector starts a positively oriented unitary frame.
+* {forward (full := TauCeti.AlmostComplexStructure.inner_kahlerForm_eq_zero_of_hodgeStar_eq_neg)}`inner_kahlerForm_eq_zero_of_hodgeStar_eq_neg`:
+  $`\omega` is orthogonal to anti-self-dual forms.
+* {forward (full := TauCeti.AlmostComplexStructure.lieMap_lieMap_of_hodgeStar_eq_self)}`lieMap_lieMap_of_hodgeStar_eq_self`:
+  $`D_J^2 \eta = 2 \langle \omega, \eta \rangle \omega - 4 \eta` for self-dual $`\eta`.
+* {forward (full := TauCeti.AlmostComplexStructure.lieMap_of_hodgeStar_eq_neg)}`lieMap_of_hodgeStar_eq_neg`:
+  $`D_J \eta = 0` for anti-self-dual $`\eta`.
+* {forward (full := TauCeti.AlmostComplexStructure.ιMulti_sub_ιMulti_add_hodgeStar)}`ιMulti_sub_ιMulti_add_hodgeStar`:
+  the self-dual part of $`\xi \land J a - J \xi \land a` is $`\langle \xi, a \rangle \omega`.
+* {forward (full := TauCeti.AlmostComplexStructure.hodgeStar_ιMulti_apply)}`hodgeStar_ιMulti_apply`:
+  $`\star(x \land J x) = \|x\|^2 \omega - x \land J x` for the complex orientation.
+* {forward (full := TauCeti.AlmostComplexStructure.eq_smul_kahlerForm_add_of_lieMap_eq_zero)}`eq_smul_kahlerForm_add_of_lieMap_eq_zero`:
+  a $`J`-invariant $`\eta` is $`(\langle \omega, \eta \rangle / 2) \omega + (\eta - \star\eta) / 2`;
+  conversely, $`D_J \eta = 0` when $`\eta + \star\eta` is a multiple of $`\omega`
+  ({forward (full := TauCeti.AlmostComplexStructure.lieMap_eq_zero_of_add_hodgeStar_eq_smul)}`lieMap_eq_zero_of_add_hodgeStar_eq_smul`).
 
 The supporting norm-preservation and four-frame construction lemmas live in
-`TauCeti.Geometry.Symplectic.Complex.InnerProductSpace` and
-`TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis`, respectively.
+{module}`TauCeti.Geometry.Symplectic.Complex.InnerProductSpace` and
+{module}`TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis`, respectively.
 
 ## References
 
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford (1990).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Section 2.1.
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford (1990).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Section 2.1.
 -/
 
 public section
@@ -120,20 +158,22 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace TauCeti.AlmostComplexStructure
 
-/-- The **Kähler form** of an almost complex structure `J` on a real inner product space, as a
-two-vector: `ω = (1 / 2) ∑ᵢ bᵢ ∧ J bᵢ` for an orthonormal basis `b`. It does not depend on the
-orthonormal basis (`sum_ιMulti_apply_eq_two_smul_kahlerForm`, `coe_kahlerForm`), and when `J` is
-orthogonal it represents the two-form `ω(u, w) = ⟪J u, w⟫` (`inner_kahlerForm_ιMulti`). -/
+/-- The *Kähler form* of an almost complex structure {lean}`J` on a real inner product space, as a
+two-vector: $`\omega = (1 / 2) \sum_i b_i \land J b_i` for an orthonormal basis $`b`. It does not
+depend on the orthonormal basis ({forward}`sum_ιMulti_apply_eq_two_smul_kahlerForm`,
+{forward}`coe_kahlerForm`), and when {lean}`J` is orthogonal it represents the two-form
+$`\omega(u, w) = \langle J u, w \rangle` ({forward}`inner_kahlerForm_ιMulti`). -/
 def kahlerForm (J : AlmostComplexStructure V) : ⋀[ℝ]^2 V :=
   (2⁻¹ : ℝ) • ∑ i, ιMulti ℝ 2 ![stdOrthonormalBasis ℝ V i, J (stdOrthonormalBasis ℝ V i)]
 
-/-- The Kähler two-vector is half the sum of `bᵢ ∧ J bᵢ` in the standard orthonormal basis. -/
+/-- The Kähler two-vector is half the sum of $`b_i \land J b_i` in the standard orthonormal basis.
+-/
 theorem kahlerForm_def (J : AlmostComplexStructure V) :
     J.kahlerForm = (2⁻¹ : ℝ) • ∑ i,
       ιMulti ℝ 2 ![stdOrthonormalBasis ℝ V i, J (stdOrthonormalBasis ℝ V i)] := (rfl)
 
-/-- **The Kähler two-vector in any orthonormal basis**: `∑ᵢ bᵢ ∧ J bᵢ = 2 ω`, as in the
-definition of `ω` through the standard orthonormal basis. -/
+/-- *The Kähler two-vector in any orthonormal basis*: $`\sum_i b_i \land J b_i = 2 \omega`, as in
+the definition of $`\omega` through the standard orthonormal basis. -/
 theorem sum_ιMulti_apply_eq_two_smul_kahlerForm (J : AlmostComplexStructure V) {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ V) :
     ∑ i, ιMulti ℝ 2 ![b i, J (b i)] = (2 : ℝ) • J.kahlerForm := by
@@ -154,8 +194,8 @@ theorem sum_ιMulti_apply_eq_two_smul_kahlerForm (J : AlmostComplexStructure V) 
   ext
   simp [kahlerForm_def, ExteriorAlgebra.ιMulti_apply, c, h]
 
-/-- The Kähler two-vector in the exterior algebra is `ω = (1/2) ∑ᵢ bᵢ ∧ J bᵢ` for every
-orthonormal basis `b`. -/
+/-- The Kähler two-vector in the exterior algebra is $`\omega = (1/2) \sum_i b_i \land J b_i` for
+every orthonormal basis {lean}`b`. -/
 theorem coe_kahlerForm (J : AlmostComplexStructure V) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) :
     (J.kahlerForm : ExteriorAlgebra ℝ V) =
@@ -164,16 +204,16 @@ theorem coe_kahlerForm (J : AlmostComplexStructure V) {ι : Type*} [Fintype ι]
     (J.sum_ιMulti_apply_eq_two_smul_kahlerForm b)
   simpa [ExteriorAlgebra.ιMulti_apply, smul_smul] using h.symm
 
-/-- **The Kähler two-vector is central in the exterior algebra**: being of even degree, `ω`
-commutes with every multivector, `ω ∧ x = x ∧ ω`. -/
+/-- *The Kähler two-vector is central in the exterior algebra*: being of even degree, $`\omega`
+commutes with every multivector, $`\omega \land x = x \land \omega`. -/
 theorem commute_kahlerForm (J : AlmostComplexStructure V) (x : ExteriorAlgebra ℝ V) :
     Commute (J.kahlerForm : ExteriorAlgebra ℝ V) x :=
   Subalgebra.mem_center_iff.1 (TauCeti.ExteriorAlgebra.mem_center_of_mem_of_even
     J.kahlerForm.property even_two) x |>.symm
 
-/-! ### The derivation action of `J` on two-vectors -/
+/-! ### The derivation action of $`J` on two-vectors -/
 
-/-- `D_J² (u ∧ w) = 2 (J u ∧ J w) - 2 (u ∧ w)`. -/
+/-- $`D_J^2 (u \land w) = 2 (J u \land J w) - 2 (u \land w)`. -/
 theorem lieMap_lieMap_ιMulti (J : AlmostComplexStructure V) (u w : V) :
     lieMap 2 J.toLinearMap (lieMap 2 J.toLinearMap (ιMulti ℝ 2 ![u, w])) =
       (2 : ℝ) • ιMulti ℝ 2 ![J u, J w] - (2 : ℝ) • ιMulti ℝ 2 ![u, w] := by
@@ -182,9 +222,9 @@ theorem lieMap_lieMap_ιMulti (J : AlmostComplexStructure V) (u w : V) :
     real_inner_smul_left, inner_ιMulti_two, apply_apply, inner_neg_left]
   ring
 
-/-- **`D_J³ = -4 D_J` on two-vectors.** Hence `D_J² / 4` is minus the projection onto the
-anti-`J`-invariant two-vectors, the `-4`-eigenspace of `D_J²`, and `η + D_J² η / 4` is the
-`J`-invariant part of `η`. -/
+/-- *$`D_J^3 = -4 D_J` on two-vectors.* Hence $`D_J^2 / 4` is minus the projection onto the
+anti-{lean}`J`-invariant two-vectors, the $`-4`-eigenspace of $`D_J^2`, and $`\eta + D_J^2 \eta / 4`
+is the {lean}`J`-invariant part of {lean}`η`. -/
 theorem lieMap_lieMap_lieMap (J : AlmostComplexStructure V) (η : ⋀[ℝ]^2 V) :
     lieMap 2 J.toLinearMap (lieMap 2 J.toLinearMap (lieMap 2 J.toLinearMap η)) =
       -(4 : ℝ) • lieMap 2 J.toLinearMap η := by
@@ -198,7 +238,7 @@ theorem lieMap_lieMap_lieMap (J : AlmostComplexStructure V) (η : ⋀[ℝ]^2 V) 
     ring
   exact LinearMap.congr_fun key η
 
-/-- The two-form `η + D_J² η / 4` is `J`-invariant. -/
+/-- The two-form $`\eta + D_J^2 \eta / 4` is {lean}`J`-invariant. -/
 theorem lieMap_add_smul_lieMap_lieMap (J : AlmostComplexStructure V) (η : ⋀[ℝ]^2 V) :
     lieMap 2 J.toLinearMap
         (η + (4⁻¹ : ℝ) • lieMap 2 J.toLinearMap (lieMap 2 J.toLinearMap η)) = 0 := by
@@ -211,11 +251,12 @@ variable {J : AlmostComplexStructure V} (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w�
 include hJ
 
 omit [FiniteDimensional ℝ V] in
-/-- An orthogonal almost complex structure is skew-adjoint, `⟪J v, w⟫ = -⟪v, J w⟫`. -/
+/-- An orthogonal almost complex structure is skew-adjoint, {lean}`⟪J v, w⟫ = -⟪v, J w⟫`. -/
 theorem inner_apply_left (v w : V) : ⟪J v, w⟫ = -⟪v, J w⟫ :=
   J.bilinForm_apply_left_eq_neg_apply_right (g := innerₗ V) hJ v w
 
-/-- In any orthonormal basis `b`, `⟪∑ᵢ bᵢ ∧ J bᵢ, u ∧ w⟫ = 2 ⟪J u, w⟫`. -/
+/-- In any orthonormal basis {lean}`b`,
+$`\langle \sum_i b_i \land J b_i, u \land w \rangle = 2 \langle J u, w \rangle`. -/
 private theorem inner_sum_ιMulti_apply {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     (u w : V) : ⟪∑ i, ιMulti ℝ 2 ![b i, J (b i)], ιMulti ℝ 2 ![u, w]⟫ = 2 * ⟪J u, w⟫ := by
   -- Expanding in the orthonormal basis `b`, each sum is `±⟪J u, w⟫`.
@@ -228,49 +269,51 @@ private theorem inner_sum_ιMulti_apply {ι : Type*} [Fintype ι] (b : Orthonorm
   rw [inner_apply_left hJ w u, real_inner_comm w (J u)]
   ring
 
-/-- **The Kähler two-vector represents the Kähler form**: `⟪ω, u ∧ w⟫ = ⟪J u, w⟫`. -/
+/-- *The Kähler two-vector represents the Kähler form*:
+$`\langle \omega, u \land w \rangle = \langle J u, w \rangle`. -/
 @[simp]
 theorem inner_kahlerForm_ιMulti (u w : V) :
     ⟪J.kahlerForm, ιMulti ℝ 2 ![u, w]⟫ = ⟪J u, w⟫ := by
   rw [kahlerForm, real_inner_smul_left, inner_sum_ιMulti_apply hJ]
   ring
 
-/-- **The Kähler two-vector tames an orthogonal almost complex structure** with constant `1`:
-`⟪ω, v ∧ J v⟫ = ‖v‖²`. -/
+/-- *The Kähler two-vector tames an orthogonal almost complex structure* with constant $`1`:
+$`\langle \omega, v \land J v \rangle = \|v\|^2`. -/
 theorem inner_kahlerForm_ιMulti_self (v : V) :
     ⟪J.kahlerForm, ιMulti ℝ 2 ![v, J v]⟫ = ‖v‖ ^ 2 := by
   rw [inner_kahlerForm_ιMulti hJ, hJ, real_inner_self_eq_norm_sq]
 
-/-- **The contraction by the Kähler two-vector is `J`**: `v ⌟ ω = J v`. -/
+/-- *The contraction by the Kähler two-vector is {lean}`J`*: $`v \lrcorner \omega = J v`. -/
 @[simp]
 theorem twoVectorContraction_kahlerForm (v : V) : twoVectorContraction J.kahlerForm v = J v :=
   ext_inner_right ℝ fun w ↦ by rw [inner_twoVectorContraction_apply, inner_kahlerForm_ιMulti hJ]
 
-/-- `⟪ω, ω⟫ = dim V / 2`: in a unitary frame `ω = e₁ ∧ e₂ + e₃ ∧ e₄ + ⋯` is a sum of
-`dim V / 2` orthonormal two-vectors. -/
+/-- $`\langle \omega, \omega \rangle = \dim V / 2`: in a unitary frame
+$`\omega = e_1 \land e_2 + e_3 \land e_4 + \cdots` is a sum of $`\dim V / 2` orthonormal
+two-vectors. -/
 theorem inner_kahlerForm_self : ⟪J.kahlerForm, J.kahlerForm⟫ = finrank ℝ V / 2 := by
   nth_rewrite 2 [kahlerForm]
   simp [inner_sum, real_inner_smul_right, inner_kahlerForm_ιMulti hJ, norm_apply hJ,
     div_eq_inv_mul]
 
-/-- `‖ω‖² = dim V / 2`, the simp normal form of `inner_kahlerForm_self`. -/
+/-- $`\|\omega\|^2 = \dim V / 2`, the simp normal form of {name}`inner_kahlerForm_self`. -/
 @[simp]
 theorem norm_kahlerForm_sq : ‖J.kahlerForm‖ ^ 2 = finrank ℝ V / 2 := by
   rw [← real_inner_self_eq_norm_sq, inner_kahlerForm_self hJ]
 
-/-- `‖ω‖² = 2` in dimension four. -/
+/-- $`\|\omega\|^2 = 2` in dimension four. -/
 theorem norm_kahlerForm_sq_eq_two [Fact (finrank ℝ V = 4)] : ‖J.kahlerForm‖ ^ 2 = 2 := by
   rw [norm_kahlerForm_sq hJ, Fact.out (p := finrank ℝ V = 4)]
   norm_num
 
-/-- The Kähler two-vector of an orthogonal `J` on a nonzero space is nonzero, since
-`‖ω‖² = dim V / 2`. -/
+/-- The Kähler two-vector of an orthogonal {lean}`J` on a nonzero space is nonzero, since
+$`\|\omega\|^2 = \dim V / 2`. -/
 theorem kahlerForm_ne_zero [Nontrivial V] : J.kahlerForm ≠ 0 := by
   rw [← norm_ne_zero_iff, ← pow_ne_zero_iff two_ne_zero, norm_kahlerForm_sq hJ]
   exact div_ne_zero (Nat.cast_ne_zero.2 Module.finrank_pos.ne') two_ne_zero
 
-/-- `‖v ∧ J v‖² = ‖v‖⁴` for an orthogonal `J`, since `J v` is orthogonal to `v` and has the same
-norm. -/
+/-- $`\|v \land J v\|^2 = \|v\|^4` for an orthogonal {lean}`J`, since {lean}`J v` is orthogonal to
+{lean}`v` and has the same norm. -/
 theorem norm_ιMulti_apply_sq (v : V) : ‖ιMulti ℝ 2 ![v, J v]‖ ^ 2 = ‖v‖ ^ 4 := by
   rw [← real_inner_self_eq_norm_sq, inner_ιMulti_two, hJ, real_inner_comm, inner_apply_self hJ,
     real_inner_self_eq_norm_sq]
@@ -297,8 +340,9 @@ theorem map_kahlerForm_of_isComplexLinearMap {V' : Type*} [NormedAddCommGroup V'
     (ιMulti ℝ 2 ![u, w])).trans ?_
   rw [inner_kahlerForm_ιMulti hJ, hmap, inner_kahlerForm_ιMulti hJ', ← hfJ', f.inner_map_map]
 
-/-- `D_J² η` (minus four times the anti-`J`-invariant part of `η`), read on pairs of vectors:
-`⟪D_J² η, u ∧ w⟫ = 2 (η(J u, J w) - η(u, w))` for an orthogonal `J`. -/
+/-- $`D_J^2 \eta` (minus four times the anti-{lean}`J`-invariant part of {lean}`η`), read on pairs
+of vectors: $`\langle D_J^2 \eta, u \land w \rangle = 2 (\eta(J u, J w) - \eta(u, w))` for an
+orthogonal {lean}`J`. -/
 theorem inner_lieMap_lieMap_ιMulti (η : ⋀[ℝ]^2 V) (u w : V) :
     ⟪lieMap 2 J.toLinearMap (lieMap 2 J.toLinearMap η), ιMulti ℝ 2 ![u, w]⟫ =
       2 * (⟪η, ιMulti ℝ 2 ![J u, J w]⟫ - ⟪η, ιMulti ℝ 2 ![u, w]⟫) := by
@@ -306,9 +350,10 @@ theorem inner_lieMap_lieMap_ιMulti (η : ⋀[ℝ]^2 V) (u w : V) :
     lieMap_lieMap_ιMulti, inner_sub_right, real_inner_smul_right, real_inner_smul_right]
   ring
 
-/-- **`D_J² / 4` has norm at most one**: `‖D_J² η‖ ≤ 4 ‖η‖` for an orthogonal `J`, so the
-anti-`J`-invariant part `-D_J² η / 4` of `η` is no longer than `η`. Since `D_J` is skew-adjoint
-and `D_J³ = -4 D_J`, `‖D_J² η‖ = 2 ‖D_J η‖` and `‖D_J η‖² = -⟪η, D_J² η⟫ ≤ 2 ‖η‖ ‖D_J η‖`. -/
+/-- *$`D_J^2 / 4` has norm at most one*: $`\|D_J^2 \eta\| \le 4 \|\eta\|` for an orthogonal
+{lean}`J`, so the anti-{lean}`J`-invariant part $`-D_J^2 \eta / 4` of {lean}`η` is no longer than
+{lean}`η`. Since $`D_J` is skew-adjoint and $`D_J^3 = -4 D_J`, $`\|D_J^2 \eta\| = 2 \|D_J \eta\|`
+and $`\|D_J \eta\|^2 = -\langle \eta, D_J^2 \eta \rangle \le 2 \|\eta\| \|D_J \eta\|`. -/
 theorem norm_lieMap_lieMap_le (η : ⋀[ℝ]^2 V) :
     ‖lieMap 2 J.toLinearMap (lieMap 2 J.toLinearMap η)‖ ≤ 4 * ‖η‖ := by
   set D := lieMap 2 J.toLinearMap
@@ -327,8 +372,9 @@ theorem norm_lieMap_lieMap_le (η : ⋀[ℝ]^2 V) :
   rw [h₂'] at h₁ ⊢
   nlinarith [norm_nonneg (D η), norm_nonneg η]
 
-/-- **The `J`-invariant two-forms are the kernel of `D_J`**: for an orthogonal `J`, `D_J η = 0`
-exactly when `η(J u, J w) = η(u, w)` for all `u` and `w`, where `η(u, w) = ⟪η, u ∧ w⟫`. -/
+/-- *The {lean}`J`-invariant two-forms are the kernel of $`D_J`*: for an orthogonal {lean}`J`,
+$`D_J \eta = 0` exactly when $`\eta(J u, J w) = \eta(u, w)` for all $`u` and $`w`, where
+$`\eta(u, w) = \langle \eta, u \land w \rangle`. -/
 theorem lieMap_eq_zero_iff_forall_inner_ιMulti_apply (η : ⋀[ℝ]^2 V) :
     lieMap 2 J.toLinearMap η = 0 ↔
       ∀ u w, ⟪η, ιMulti ℝ 2 ![J u, J w]⟫ = ⟪η, ιMulti ℝ 2 ![u, w]⟫ := by
@@ -347,9 +393,9 @@ theorem lieMap_eq_zero_iff_forall_inner_ιMulti_apply (η : ⋀[ℝ]^2 V) :
 
 end Orthogonal
 
-/-- The derivation action of `J` kills each complex line `v ∧ J v`:
-`D_J (v ∧ J v) = J v ∧ J v + v ∧ J (J v) = J v ∧ J v - v ∧ v = 0`. No orthogonality of `J` is
-needed, nor any inner product on the underlying real module. -/
+/-- The derivation action of {lean}`J` kills each complex line $`v \land J v`:
+$`D_J (v \land J v) = J v \land J v + v \land J (J v) = J v \land J v - v \land v = 0`. No
+orthogonality of {lean}`J` is needed, nor any inner product on the underlying real module. -/
 theorem lieMap_ιMulti_apply {W : Type*} [AddCommGroup W] [Module ℝ W]
     (J : AlmostComplexStructure W) (v : W) :
     exteriorPower.lieMap 2 J.toLinearMap (ιMulti ℝ 2 ![v, J v]) = 0 := by
@@ -360,8 +406,9 @@ theorem lieMap_ιMulti_apply {W : Type*} [AddCommGroup W] [Module ℝ W]
   rw [lieMap_two_apply_ιMulti]
   simp [AlmostComplexStructure.apply_apply, h, h']
 
-/-- The derivation action of `J` on two-forms kills the Kähler form: `D_J ω = 0`. Each summand
-`b ∧ J b` is killed by `lieMap_ιMulti_apply`; no orthogonality of `J` is needed. -/
+/-- The derivation action of {lean}`J` on two-forms kills the Kähler form: $`D_J \omega = 0`. Each
+summand $`b \land J b` is killed by {name}`lieMap_ιMulti_apply`; no orthogonality of {lean}`J` is
+needed. -/
 @[simp]
 theorem lieMap_kahlerForm (J : AlmostComplexStructure V) :
     exteriorPower.lieMap 2 J.toLinearMap J.kahlerForm = 0 := by
@@ -376,8 +423,9 @@ variable {F : ⋀[ℝ]^2 V} {J : AlmostComplexStructure V}
   (hJ : ∀ u v, ⟪u, v⟫ = ⟪F, ιMulti ℝ 2 ![u, J v]⟫)
 include hJ
 
-/-- **Uniqueness of the compatible complex structure.** An almost complex structure `J` with
-`g(u, v) = ω(u, J v)`, where `ω(u, w) = ⟪F, u ∧ w⟫`, is the contraction by `F`. -/
+/-- *Uniqueness of the compatible complex structure.* An almost complex structure {lean}`J` with
+$`g(u, v) = \omega(u, J v)`, where $`\omega(u, w) = \langle F, u \land w \rangle`, is the
+contraction by {lean}`F`. -/
 theorem toLinearMap_eq_twoVectorContraction : J.toLinearMap = twoVectorContraction F := by
   -- Taking `v = -J w` gives `⟪u ⌟ F, w⟫ = -⟪u, J w⟫`.
   have hA (u w : V) : ⟪twoVectorContraction F u, w⟫ = -⟪u, J w⟫ := by
@@ -388,13 +436,14 @@ theorem toLinearMap_eq_twoVectorContraction : J.toLinearMap = twoVectorContracti
   rw [inner_twoVectorContraction_apply_left, real_inner_comm (twoVectorContraction F w) u, hA,
     neg_neg, real_inner_comm]
 
-/-- An almost complex structure with `g(u, v) = ω(u, J v)` is orthogonal. -/
+/-- An almost complex structure with $`g(u, v) = \omega(u, J v)` is orthogonal. -/
 theorem inner_apply_apply_of_inner_eq (u v : V) : ⟪J u, J v⟫ = ⟪u, v⟫ := by
   have h : J u = twoVectorContraction F u :=
     LinearMap.congr_fun (toLinearMap_eq_twoVectorContraction hJ) u
   rw [h, inner_twoVectorContraction_apply, hJ]
 
-/-- A two-vector `F` with `g(u, v) = ω(u, J v)` is the Kähler two-vector of `J`. -/
+/-- A two-vector {lean}`F` with $`g(u, v) = \omega(u, J v)` is the Kähler two-vector of {lean}`J`.
+-/
 theorem kahlerForm_eq_of_inner_eq : J.kahlerForm = F := by
   refine ext_inner_ιMulti_two fun u w ↦ ?_
   have h : J u = twoVectorContraction F u :=
@@ -404,8 +453,8 @@ theorem kahlerForm_eq_of_inner_eq : J.kahlerForm = F := by
 
 end Contraction
 
-/-- **Contracting the Kähler two-vector** by `⟪u, ·⟫` gives `J u`, for an orthogonal `J`:
-`ι_u ω = J u` in the exterior algebra. -/
+/-- *Contracting the Kähler two-vector* by $`\langle u, \cdot \rangle` gives {lean}`J u`, for an
+orthogonal {lean}`J`: $`\iota_u \omega = J u` in the exterior algebra. -/
 theorem contractLeft_kahlerForm {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (u : V) :
     CliffordAlgebra.contractLeft (Q := (0 : QuadraticForm ℝ V)) (innerₗ V u)
@@ -425,8 +474,8 @@ variable (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
 
 omit [FiniteDimensional ℝ V] in
 include h₀ h₂ in
-/-- The coordinates of `J v` in a unitary frame: `J` rotates each of the planes `⟨e₀, e₁⟩` and
-`⟨e₂, e₃⟩` by a right angle. -/
+/-- The coordinates of {lean}`J v` in a unitary frame: {lean}`J` rotates each of the planes
+$`\langle e_0, e_1\rangle` and $`\langle e_2, e_3\rangle` by a right angle. -/
 theorem repr_apply (v : V) (i : Fin 4) :
     e.repr (J v) i = ![-e.repr v 1, e.repr v 0, -e.repr v 3, e.repr v 2] i := by
   have h₁ : J (e 1) = -e 0 := by rw [← h₀, J.apply_apply]
@@ -439,8 +488,8 @@ theorem repr_apply (v : V) (i : Fin 4) :
 
 omit [FiniteDimensional ℝ V] in
 include h₀ h₂ in
-/-- An almost complex structure with a unitary frame, `J e₀ = e₁` and `J e₂ = e₃` for an
-orthonormal basis `e`, is orthogonal. -/
+/-- An almost complex structure with a unitary frame, $`J e_0 = e_1` and $`J e_2 = e_3` for an
+orthonormal basis {lean}`e`, is orthogonal. -/
 theorem inner_apply_apply_of_orthonormalBasis (v w : V) : ⟪J v, J w⟫ = ⟪v, w⟫ := by
   simp only [e.inner_eq_sum_repr, conj_trivial, Fin.sum_univ_four, repr_apply h₀ h₂,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
@@ -448,7 +497,7 @@ theorem inner_apply_apply_of_orthonormalBasis (v w : V) : ⟪J v, J w⟫ = ⟪v,
   ring
 
 include h₀ h₂ in
-/-- In a unitary frame the Kähler two-vector is `ω = e₀ ∧ e₁ + e₂ ∧ e₃`. -/
+/-- In a unitary frame the Kähler two-vector is $`\omega = e_0 \land e_1 + e_2 \land e_3`. -/
 theorem kahlerForm_eq_ιMulti_add_ιMulti :
     J.kahlerForm = ιMulti ℝ 2 ![e 0, e 1] + ιMulti ℝ 2 ![e 2, e 3] := by
   refine ext_inner_ιMulti_two fun u w ↦ ?_
@@ -460,9 +509,10 @@ theorem kahlerForm_eq_ιMulti_add_ιMulti :
   ring
 
 include h₀ h₂ in
-/-- **The frame coordinates of an anti-`J`-invariant two-vector.** If
-`⟪x, J a ∧ J b⟫ = -⟪x, a ∧ b⟫` for all `a`, `b`, then in a unitary frame, with
-`xᵢⱼ = ⟪x, eᵢ ∧ eⱼ⟫`, `x₀₁ = x₂₃ = 0`, `x₁₃ = -x₀₂` and `x₁₂ = x₀₃`. -/
+/-- *The frame coordinates of an anti-{lean}`J`-invariant two-vector.* If
+$`\langle x, J a \land J b \rangle = -\langle x, a \land b \rangle` for all $`a`, $`b`, then in a
+unitary frame, with $`x_{ij} = \langle x, e_i \land e_j \rangle`, $`x_{01} = x_{23} = 0`,
+$`x_{13} = -x_{02}` and $`x_{12} = x_{03}`. -/
 theorem inner_ιMulti_of_antiinvariant {x : ⋀[ℝ]^2 V}
     (hx : ∀ a b, ⟪x, ιMulti ℝ 2 ![J a, J b]⟫ = -⟪x, ιMulti ℝ 2 ![a, b]⟫) :
     ⟪x, ιMulti ℝ 2 ![e 0, e 1]⟫ = 0 ∧ ⟪x, ιMulti ℝ 2 ![e 2, e 3]⟫ = 0 ∧
@@ -484,8 +534,8 @@ variable [Fact (finrank ℝ V = 4)] {o : Orientation ℝ V (Fin 4)} (hkl : 2 + 2
   (he : e.toBasis.orientation = o)
 
 include he h₀ h₂ in
-/-- **The Kähler two-vector is self-dual** for the complex orientation, `⋆ω = ω`: in a positively
-oriented unitary frame, `⋆(e₀ ∧ e₁) = e₂ ∧ e₃`. -/
+/-- *The Kähler two-vector is self-dual* for the complex orientation, $`\star\omega = \omega`: in a
+positively oriented unitary frame, $`\star(e_0 \land e_1) = e_2 \land e_3`. -/
 theorem hodgeStar_kahlerForm : o.hodgeStar hkl J.kahlerForm = J.kahlerForm := by
   refine ext_inner_ιMulti_two fun u w ↦ ?_
   rw [kahlerForm_eq_ιMulti_add_ιMulti h₀ h₂, map_add, inner_add_left, inner_add_left,
@@ -497,9 +547,10 @@ theorem hodgeStar_kahlerForm : o.hodgeStar hkl J.kahlerForm = J.kahlerForm := by
 
 omit [FiniteDimensional ℝ V] in
 include he h₀ h₂ in
-/-- **Unitary frames through a unit vector.** If `J` has a positively oriented unitary frame,
-`J e₀ = e₁` and `J e₂ = e₃`, then every unit vector `ξ` is the first vector of another: there is a
-positively oriented orthonormal basis `e'` with `e'₀ = ξ`, `J e'₀ = e'₁` and `J e'₂ = e'₃`. -/
+/-- *Unitary frames through a unit vector.* If {lean}`J` has a positively oriented unitary frame,
+$`J e_0 = e_1` and $`J e_2 = e_3`, then every unit vector {lean}`ξ` is the first vector of another:
+there is a positively oriented orthonormal basis $`e'` with $`e'_0 = \xi`, $`J e'_0 = e'_1` and
+$`J e'_2 = e'_3`. -/
 theorem exists_orthonormalBasis_apply_zero_eq {ξ : V} (hξ : ‖ξ‖ = 1) :
     ∃ e' : OrthonormalBasis (Fin 4) ℝ V, e'.toBasis.orientation = o ∧ e' 0 = ξ ∧
       J (e' 0) = e' 1 ∧ J (e' 2) = e' 3 := by
@@ -510,15 +561,16 @@ theorem exists_orthonormalBasis_apply_zero_eq {ξ : V} (hξ : ‖ξ‖ = 1) :
     ← toBasis_orientation_eq_symplecticForm_orientation_four (J.symplecticForm_apply hJ) h₀ h₂, he]
 
 include he h₀ h₂ in
-/-- **The Hodge star preserves the `ω`-component** of a two-form, `⟪ω, ⋆F⟫ = ⟪ω, F⟫`, since `ω`
-is self-dual for the complex orientation. -/
+/-- *The Hodge star preserves the $`\omega`-component* of a two-form,
+$`\langle \omega, \star F \rangle = \langle \omega, F \rangle`, since $`\omega` is self-dual for the
+complex orientation. -/
 theorem inner_kahlerForm_hodgeStar (F : ⋀[ℝ]^2 V) :
     ⟪J.kahlerForm, o.hodgeStar hkl F⟫ = ⟪J.kahlerForm, F⟫ :=
   o.inner_hodgeStar_right_of_hodgeStar_eq_self even_two hkl (hodgeStar_kahlerForm h₀ h₂ hkl he) F
 
 include he h₀ h₂ in
-/-- **The Kähler form is orthogonal to the anti-self-dual forms**: `⟪ω, μ⟫ = 0` when `⋆μ = -μ`,
-since `ω` is self-dual for the complex orientation. -/
+/-- *The Kähler form is orthogonal to the anti-self-dual forms*: $`\langle \omega, \mu \rangle = 0`
+when $`\star\mu = -\mu`, since $`\omega` is self-dual for the complex orientation. -/
 theorem inner_kahlerForm_eq_zero_of_hodgeStar_eq_neg {μ : ⋀[ℝ]^2 V}
     (hμ : o.hodgeStar hkl μ = -μ) : ⟪J.kahlerForm, μ⟫ = 0 := by
   have h := o.inner_hodgeStar_right_of_hodgeStar_eq_neg even_two hkl hμ J.kahlerForm
@@ -526,8 +578,8 @@ theorem inner_kahlerForm_eq_zero_of_hodgeStar_eq_neg {μ : ⋀[ℝ]^2 V}
   linarith
 
 include he h₀ h₂ in
-/-- The square of the derivation action of `J` on the self-dual part of a two-form:
-`D_J² (x + ⋆x) = 4 ⟪ω, x⟫ ω - 4 (x + ⋆x)`. -/
+/-- The square of the derivation action of {lean}`J` on the self-dual part of a two-form:
+$`D_J^2 (x + \star x) = 4 \langle \omega, x \rangle \omega - 4 (x + \star x)`. -/
 private theorem lieMap_lieMap_add_hodgeStar
     (x : ⋀[ℝ]^2 V) :
     exteriorPower.lieMap 2 J.toLinearMap (exteriorPower.lieMap 2 J.toLinearMap
@@ -560,9 +612,10 @@ private theorem lieMap_lieMap_add_hodgeStar
     innerₗ_apply_apply, smul_smul] using LinearMap.congr_fun key x
 
 include he h₀ h₂ in
-/-- **`J` acts on the self-dual two-forms as a rotation about `ω`**: for self-dual `η`,
-`D_J² η = 2 ⟪ω, η⟫ ω - 4 η`. Since `⟪ω, ω⟫ = 2`, the map `D_J / 2` is zero on `ω` and squares to
-`-1` on the orthogonal complement of `ω` in `Λ⁺`. -/
+/-- *{lean}`J` acts on the self-dual two-forms as a rotation about $`\omega`*: for self-dual
+{lean}`η`, $`D_J^2 \eta = 2 \langle \omega, \eta \rangle \omega - 4 \eta`. Since
+$`\langle \omega, \omega \rangle = 2`, the map $`D_J / 2` is zero on $`\omega` and squares to $`-1`
+on the orthogonal complement of $`\omega` in $`\Lambda^+`. -/
 theorem lieMap_lieMap_of_hodgeStar_eq_self
     {η : ⋀[ℝ]^2 V} (hη : o.hodgeStar hkl η = η) :
     exteriorPower.lieMap 2 J.toLinearMap (exteriorPower.lieMap 2 J.toLinearMap η) =
@@ -572,9 +625,10 @@ theorem lieMap_lieMap_of_hodgeStar_eq_self
   linear_combination (norm := module) (2⁻¹ : ℝ) • h
 
 include he h₀ h₂ in
-/-- **`J` acts trivially on the anti-self-dual two-forms**: `D_J η = 0` for `⋆η = -η`. Since
-`D_J` is skew-adjoint, this says that an anti-self-dual two-form is `J`-invariant,
-`η(J u, J w) = η(u, w)`, as is `ω`; the anti-self-dual forms are the primitive `(1,1)`-forms. -/
+/-- *{lean}`J` acts trivially on the anti-self-dual two-forms*: $`D_J \eta = 0` for
+$`\star\eta = -\eta`. Since $`D_J` is skew-adjoint, this says that an anti-self-dual two-form is
+{lean}`J`-invariant, $`\eta(J u, J w) = \eta(u, w)`, as is $`\omega`; the anti-self-dual forms are
+the primitive $`(1,1)`-forms. -/
 theorem lieMap_of_hodgeStar_eq_neg {η : ⋀[ℝ]^2 V} (hη : o.hodgeStar hkl η = -η) :
     exteriorPower.lieMap 2 J.toLinearMap η = 0 := by
   have hJ := inner_apply_apply_of_orthonormalBasis h₀ h₂
@@ -599,9 +653,9 @@ theorem lieMap_of_hodgeStar_eq_neg {η : ⋀[ℝ]^2 V} (hη : o.hodgeStar hkl η
   rwa [← two_smul ℝ (D η), smul_eq_zero, or_iff_right two_ne_zero] at h
 
 include he h₀ h₂ in
-/-- **The self-dual part of `ξ ∧ J a - J ξ ∧ a` is `⟪ξ, a⟫ ω`**:
-`z + ⋆z = 2 ⟪ξ, a⟫ ω` for `z = ξ ∧ J a - J ξ ∧ a`. For `a = ξ` a unit vector this says that
-`2 ξ ∧ J ξ - ω` is anti-self-dual. -/
+/-- *The self-dual part of $`\xi \land J a - J \xi \land a` is $`\langle \xi, a \rangle \omega`*:
+$`z + \star z = 2 \langle \xi, a \rangle \omega` for $`z = \xi \land J a - J \xi \land a`. For
+$`a = \xi` a unit vector this says that $`2 \xi \land J \xi - \omega` is anti-self-dual. -/
 theorem ιMulti_sub_ιMulti_add_hodgeStar (ξ a : V) :
     ιMulti ℝ 2 ![ξ, J a] - ιMulti ℝ 2 ![J ξ, a] +
         o.hodgeStar hkl (ιMulti ℝ 2 ![ξ, J a] - ιMulti ℝ 2 ![J ξ, a]) =
@@ -618,9 +672,11 @@ theorem ιMulti_sub_ιMulti_add_hodgeStar (ξ a : V) :
   ring
 
 include he h₀ h₂ in
-/-- **The star of a complex line**: for the complex orientation, `⋆(x ∧ J x) = ‖x‖² ω - x ∧ J x`.
-For a unit vector `x` this is the complex line `u ∧ J u` orthogonal to `x` and `J x`, since
-`ω = x ∧ J x + u ∧ J u` in a unitary frame starting with `x`. -/
+/-- *The star of a complex line*: for the complex orientation,
+$`\star(x \land J x) = \|x\|^2 \omega - x \land J x`. For a unit vector {lean}`x` this is the
+complex line $`u \land J u` orthogonal to {lean}`x` and {lean}`J x`, since
+$`\omega = x \land J x + u \land J u` in a unitary frame starting with {lean}`x`.
+-/
 theorem hodgeStar_ιMulti_apply (x : V) :
     o.hodgeStar hkl (ιMulti ℝ 2 ![x, J x]) = ‖x‖ ^ 2 • J.kahlerForm - ιMulti ℝ 2 ![x, J x] := by
   have h := ιMulti_sub_ιMulti_add_hodgeStar h₀ h₂ hkl he x x
@@ -632,8 +688,8 @@ theorem hodgeStar_ιMulti_apply (x : V) :
   exact eq_sub_of_add_eq' (smul_right_injective (⋀[ℝ]^2 V) two_ne_zero h)
 
 include he h₀ h₂ in
-/-- **A `J`-invariant two-form is a multiple of `ω` plus an anti-self-dual form**: for
-`D_J η = 0`, `η = (⟪ω, η⟫ / 2) ω + (η - ⋆η) / 2`. -/
+/-- *A {lean}`J`-invariant two-form is a multiple of $`\omega` plus an anti-self-dual form*: for
+$`D_J \eta = 0`, $`\eta = (\langle \omega, \eta \rangle / 2) \omega + (\eta - \star\eta) / 2`. -/
 theorem eq_smul_kahlerForm_add_of_lieMap_eq_zero {η : ⋀[ℝ]^2 V}
     (hη : lieMap 2 J.toLinearMap η = 0) :
     η = (⟪J.kahlerForm, η⟫ / 2) • J.kahlerForm + (2⁻¹ : ℝ) • (η - o.hodgeStar hkl η) := by
@@ -658,10 +714,10 @@ theorem eq_smul_kahlerForm_add_of_lieMap_eq_zero {η : ⋀[ℝ]^2 V}
       linear_combination (norm := module) (4⁻¹ : ℝ) • h2
 
 include he h₀ h₂ in
-/-- **A two-form whose self-dual part is a multiple of `ω` is `J`-invariant**: if
-`η + ⋆η = c ω`, then `D_J η = 0`, so `η` has no `(2,0) + (0,2)` part. This is the converse of
-`eq_smul_kahlerForm_add_of_lieMap_eq_zero`: `η` is `(c / 2) ω` plus its anti-self-dual part, and
-both are `J`-invariant. -/
+/-- *A two-form whose self-dual part is a multiple of $`\omega` is {lean}`J`-invariant*: if
+$`\eta + \star\eta = c \omega`, then $`D_J \eta = 0`, so {lean}`η` has no $`(2,0) + (0,2)` part.
+This is the converse of {name}`eq_smul_kahlerForm_add_of_lieMap_eq_zero`: {lean}`η` is
+$`(c / 2) \omega` plus its anti-self-dual part, and both are {lean}`J`-invariant. -/
 theorem lieMap_eq_zero_of_add_hodgeStar_eq_smul {η : ⋀[ℝ]^2 V} {c : ℝ}
     (hη : η + o.hodgeStar hkl η = c • J.kahlerForm) : lieMap 2 J.toLinearMap η = 0 := by
   set m := (2⁻¹ : ℝ) • (η - o.hodgeStar hkl η)

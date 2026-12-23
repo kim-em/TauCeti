@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalization map on an inner product space
 
-On a real inner product space the norm is smooth away from the origin, and so is the
-normalization `NormedSpace.normalize x = ‖x‖⁻¹ • x`, which sends a nonzero vector to the unit
-vector in its direction. Composing a smooth function on the unit sphere with it gives the functions
-that are positively homogeneous of degree zero, such as the angular cutoffs of microlocal analysis.
-For `x ≠ 0`, the normalization `normalize x` is also the unique nearest point of the unit sphere
-to `x`.
+On a real inner product space the norm is smooth away from the origin, and so is the normalization
+$`\operatorname{normalize}(x) = \|x\|^{-1} \cdot x`, which sends a nonzero vector to the unit vector
+in its direction. Composing a smooth function on the unit sphere with it gives the functions that
+are positively homogeneous of degree zero, such as the angular cutoffs of microlocal analysis. For
+$`x \ne 0`, the normalization $`\operatorname{normalize}(x)` is also the unique nearest point of the
+unit sphere to $`x`.
 
 ## Main results
 
-* `NormedSpace.contDiffAt_normalize`: `normalize` is smooth at every nonzero vector.
-* `NormedSpace.contDiffOn_normalize`: `normalize` is smooth on the complement of the origin.
-* `NormedSpace.eq_normalize_of_norm_sub_le`: for `x ≠ 0`, `normalize x` is the unique nearest
-  point of the unit sphere to `x`.
+* {forward}`NormedSpace.contDiffAt_normalize`: {name}`normalize` is smooth at every nonzero vector.
+* {forward}`NormedSpace.contDiffOn_normalize`: {name}`normalize` is smooth on the complement of the
+  origin.
+* {forward}`NormedSpace.eq_normalize_of_norm_sub_le`: for $`x \ne 0`, $`\operatorname{normalize}(x)`
+  is the unique nearest point of the unit sphere to $`x`.
 -/
 
 public section
@@ -36,18 +40,19 @@ namespace NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : WithTop ℕ∞}
 
-/-- The normalization `x ↦ ‖x‖⁻¹ • x` is smooth at every nonzero vector of a real inner product
-space. -/
+/-- The normalization {lean}`fun x : E ↦ ‖x‖⁻¹ • x` is smooth at every nonzero vector of a real
+inner product space. -/
 theorem contDiffAt_normalize {x : E} (hx : x ≠ 0) : ContDiffAt ℝ n normalize x :=
   ((contDiffAt_norm ℝ hx).inv (norm_ne_zero_iff.2 hx)).smul contDiffAt_id
 
-/-- The normalization `x ↦ ‖x‖⁻¹ • x` is smooth on the complement of the origin of a real inner
-product space. -/
+/-- The normalization {lean}`fun x : E ↦ ‖x‖⁻¹ • x` is smooth on the complement of the origin of a
+real inner product space. -/
 theorem contDiffOn_normalize : ContDiffOn ℝ n (normalize : E → E) {x | x ≠ 0} :=
   fun _ hx ↦ (contDiffAt_normalize hx).contDiffWithinAt
 
-/-- **For `x ≠ 0`, `normalize x` is the unique nearest point of the unit sphere to `x`.** A unit
-vector `y` with `‖x - y‖ ≤ ‖x - normalize x‖` equals `normalize x`. -/
+/-- *For $`x \ne 0`, {lean}`normalize x` is the unique nearest point of the unit sphere to
+{lean}`x`.* A unit vector {lean}`y` with {lean}`‖x - y‖ ≤ ‖x - normalize x‖` equals
+{lean}`normalize x`. -/
 theorem eq_normalize_of_norm_sub_le {x y : E} (hy : ‖y‖ = 1)
     (h : ‖x - y‖ ≤ ‖x - normalize x‖) : y = normalize x := by
   rcases eq_or_ne x 0 with rfl | hx

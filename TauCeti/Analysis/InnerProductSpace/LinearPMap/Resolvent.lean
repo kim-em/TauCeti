@@ -8,28 +8,31 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 public import TauCeti.Analysis.Normed.Operator.Resolvent.LowerBound
 
+set_option doc.verso true
+
 /-!
 # Resolvents of self-adjoint partial linear maps
 
-A scalar `z` at which the shift `x ↦ z • x - A x` of a self-adjoint partial linear map is
-bounded below by `c‖x‖`, with `c > 0`, is a resolvent point, and `‖R(z)‖ ≤ c⁻¹`; at a real `z`
-this is the quantitative form of `z ∉ σ(A)`; in particular, a real number strictly below a lower
-bound `γ ‖x‖ ^ 2 ≤ re ⟪A x, x⟫` is a resolvent point. Every nonreal scalar `z` is such a point with
-`c = |im z|`, which gives the sharp upper bound `‖R(z)‖ ≤ |im z|⁻¹`. The spectrum is therefore
+A scalar $`z` at which the shift $`x \mapsto z \cdot x - A x` of a self-adjoint partial linear map
+is bounded below by $`c\|x\|`, with $`c > 0`, is a resolvent point, and $`\|R(z)\| \le c^{-1}`; at a
+real $`z` this is the quantitative form of $`z \notin \sigma(A)`; in particular, a real number
+strictly below a lower bound $`\gamma \|x\|^2 \le \operatorname{re} \langle A x, x \rangle` is a
+resolvent point. Every nonreal scalar $`z` is such a point with $`c = |\operatorname{im} z|`, which
+gives the sharp upper bound $`\|R(z)\| \le |\operatorname{im} z|^{-1}`. The spectrum is therefore
 real. Taking the adjoint of a resolvent conjugates its scalar parameter; in particular, resolvents
-at real points are self-adjoint. These facts provide the bounded inverses used in Cayley
-transforms and imaginary-shift approximations of unbounded self-adjoint operators.
+at real points are self-adjoint. These facts provide the bounded inverses used in Cayley transforms
+and imaginary-shift approximations of unbounded self-adjoint operators.
 
 The off-real estimates and surjectivity come from
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint`; the bounded inverse uses
-`LinearPMap.mem_continuousResolventSet_of_surjective_of_norm_le`. The scalar field may be any
-`RCLike` field, with no finite-dimensionality assumption.
+{module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint`; the bounded inverse uses
+{name}`LinearPMap.mem_continuousResolventSet_of_surjective_of_norm_le`. The scalar field may be any
+{name}`RCLike` field, with no finite-dimensionality assumption.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Chapter VIII.
-* J. Weidmann, *Linear Operators in Hilbert Spaces*, Chapter 5.
+* J. Weidmann, _Linear Operators in Hilbert Spaces_, Chapter 5.
 -/
 
 public section
@@ -51,26 +54,27 @@ theorem _root_.LinearPMap.IsFormalAdjoint.norm_resolvent_le
 
 variable [CompleteSpace E]
 
-/-- **Resolvent from a lower bound.** If the shift `x ↦ z • x - A x` of a self-adjoint partial
-linear map dominates `c * ‖x‖` on the domain for some `c > 0`, then `z` is a resolvent point. -/
+/-- *Resolvent from a lower bound.* If the shift $`x \mapsto z \cdot x - A x` of a self-adjoint
+partial linear map dominates $`c \cdot \|x\|` on the domain for some $`c > 0`, then {lean}`z` is a
+resolvent point. -/
 theorem _root_.IsSelfAdjoint.mem_continuousResolventSet_of_norm_le (hA : IsSelfAdjoint A) {c : ℝ}
     (hc : 0 < c) (hbound : ∀ x : A.domain, c * ‖(x : E)‖ ≤ ‖z • (x : E) - A x‖) :
     z ∈ A.continuousResolventSet :=
   mem_continuousResolventSet_of_surjective_of_norm_le
     (hA.smul_sub_surjective_of_norm_le hc hbound) hc hbound
 
-/-- **A real number below a lower bound is a resolvent point.** If a self-adjoint partial linear
-map `A` satisfies `γ ‖x‖ ^ 2 ≤ re ⟪A x, x⟫` on its domain and `t < γ`, then `t` lies in the
-resolvent set of `A`. -/
+/-- *A real number below a lower bound is a resolvent point.* If a self-adjoint partial linear map
+{lean}`A` satisfies $`\gamma \|x\|^2 \le \operatorname{re} \langle A x, x \rangle` on its domain and
+$`t < \gamma`, then {lean}`t` lies in the resolvent set of {lean}`A`. -/
 theorem _root_.IsSelfAdjoint.ofReal_mem_continuousResolventSet_of_lt (hA : IsSelfAdjoint A)
     {γ t : ℝ}
     (hγ : ∀ x : A.domain, γ * ‖(x : E)‖ ^ 2 ≤ RCLike.re ⟪A x, (x : E)⟫_𝕜) (ht : t < γ) :
     (t : 𝕜) ∈ A.continuousResolventSet :=
   hA.mem_continuousResolventSet_of_norm_le (sub_pos.2 ht) (sub_mul_norm_le_norm_smul_sub hγ t)
 
-/-- **Resolvent bound from a lower bound.** If the shift `x ↦ z • x - A x` of a self-adjoint
-partial linear map dominates `c * ‖x‖` on the domain for some `c > 0`, then the resolvent at `z`
-has norm at most `c⁻¹`. -/
+/-- *Resolvent bound from a lower bound.* If the shift $`x \mapsto z \cdot x - A x` of a
+self-adjoint partial linear map dominates $`c \cdot \|x\|` on the domain for some $`c > 0`, then the
+resolvent at {lean}`z` has norm at most $`c^{-1}`. -/
 theorem _root_.IsSelfAdjoint.norm_resolvent_le_of_norm_le (hA : IsSelfAdjoint A) {c : ℝ}
     (hc : 0 < c) (hbound : ∀ x : A.domain, c * ‖(x : E)‖ ≤ ‖z • (x : E) - A x‖) :
     ‖A.resolvent z‖ ≤ c⁻¹ :=
@@ -155,12 +159,12 @@ open Complex
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {A : H →ₗ.[ℂ] H}
 
-/-- `i` lies in the resolvent set of a self-adjoint operator. -/
+/-- $`i` lies in the resolvent set of a self-adjoint operator. -/
 theorem _root_.IsSelfAdjoint.I_mem_continuousResolventSet (hA : IsSelfAdjoint A) :
     I ∈ A.continuousResolventSet :=
   hA.mem_continuousResolventSet_of_im_ne_zero (by simp)
 
-/-- `-i` lies in the resolvent set of a self-adjoint operator. -/
+/-- $`-i` lies in the resolvent set of a self-adjoint operator. -/
 theorem _root_.IsSelfAdjoint.neg_I_mem_continuousResolventSet (hA : IsSelfAdjoint A) :
     -I ∈ A.continuousResolventSet :=
   hA.mem_continuousResolventSet_of_im_ne_zero (by simp)

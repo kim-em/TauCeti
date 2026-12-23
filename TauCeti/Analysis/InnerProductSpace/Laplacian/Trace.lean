@@ -9,25 +9,31 @@ public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.Analysis.Calculus.IteratedGradient.Basic
 import Mathlib.Analysis.InnerProductSpace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian as the trace of the Hessian endomorphism
 
-For a scalar function `f` on a finite-dimensional real inner product space `E`, the derivative of
-the gradient, `TauCeti.iteratedGradientChain f 1 x : E →L[ℝ] E`, is the Hessian of `f` at `x`
-represented as an endomorphism of `E`. This file records that its trace is the Laplacian:
-`Δ f x = tr (D∇f x)`. The identity is basis-free, and holds without any differentiability
-hypothesis because both sides are built from Mathlib's totalized Fréchet derivative.
+For a scalar function $`f` on a finite-dimensional real inner product space $`E`, the derivative of
+the gradient, {name}`TauCeti.iteratedGradientChain` applied to $`f`, $`1` and $`x`, a continuous
+linear map $`E \to_{L[\mathbb{R}]} E`, is the Hessian of $`f` at $`x` represented as an endomorphism
+of $`E`. This file records that its trace is the Laplacian:
+$`\Delta f(x) = \operatorname{tr}(D\nabla f(x))`. The identity is basis-free, and holds without any
+differentiability hypothesis because both sides are built from Mathlib's totalized Fréchet
+derivative.
 
-It is the classical form of the statement that the Laplacian of a Sobolev function in
-`W^{2,p}` is the trace of its weak Hessian, which identifies `Δ` with a bounded linear image of the
-second derivatives in `Lᵖ` estimates.
+It is the classical form of the statement that the Laplacian of a Sobolev function in $`W^{2,p}` is
+the trace of its weak Hessian, which identifies $`\Delta` with a bounded linear image of the second
+derivatives in $`L^p` estimates.
 
 ## Main declarations
 
-* `TauCeti.laplacian_eq_trace_iteratedGradientChain_one`: `Δ f x = tr (D∇f x)`.
-* `TauCeti.laplacian_eq_trace_fderiv_gradient`: the same identity with `D∇f x` written as
-  `fderiv ℝ (∇ f) x`.
+* {forward}`TauCeti.laplacian_eq_trace_iteratedGradientChain_one`:
+  $`\Delta f(x) = \operatorname{tr}(D\nabla f(x))`.
+* {forward}`TauCeti.laplacian_eq_trace_fderiv_gradient`: the same identity with $`D\nabla f x`
+  written as $`\operatorname{fderiv}(\mathbb{R}, \nabla f, x)`.
 -/
 
 public section
@@ -39,9 +45,10 @@ open scoped InnerProductSpace Gradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The Laplacian is the trace of the Hessian endomorphism.** For every scalar function `f` and
-every point `x`, `Δ f x` is the trace of the derivative of the gradient of `f` at `x`. No
-differentiability is needed: both sides use Mathlib's totalized Fréchet derivative. -/
+/-- *The Laplacian is the trace of the Hessian endomorphism.* For every scalar function {lean}`f`
+and every point {lean}`x`, {lean}`Δ f x` is the trace of the derivative of the gradient of {lean}`f`
+at {lean}`x`. No differentiability is needed: both sides use Mathlib's totalized Fréchet derivative.
+-/
 theorem laplacian_eq_trace_iteratedGradientChain_one (f : E → ℝ) (x : E) :
     Δ f x = LinearMap.trace ℝ E (iteratedGradientChain f 1 x) := by
   set b := stdOrthonormalBasis ℝ E
@@ -61,9 +68,9 @@ theorem laplacian_eq_trace_iteratedGradientChain_one (f : E → ℝ) (x : E) :
     continuousLinearMapOfBilin_apply]
   simp
 
-/-- **The Laplacian is the trace of the derivative of the gradient.** The form of
-`TauCeti.laplacian_eq_trace_iteratedGradientChain_one` with the Hessian endomorphism written as
-`fderiv ℝ (∇ f) x`; no differentiability is needed. -/
+/-- *The Laplacian is the trace of the derivative of the gradient.* The form of
+{name}`TauCeti.laplacian_eq_trace_iteratedGradientChain_one` with the Hessian endomorphism written
+as {lean}`fderiv ℝ (∇ f) x`; no differentiability is needed. -/
 theorem laplacian_eq_trace_fderiv_gradient (f : E → ℝ) (x : E) :
     Δ f x = LinearMap.trace ℝ E (fderiv ℝ (∇ f) x : E →ₗ[ℝ] E) := by
   rw [laplacian_eq_trace_iteratedGradientChain_one, iteratedGradientChain_succ,

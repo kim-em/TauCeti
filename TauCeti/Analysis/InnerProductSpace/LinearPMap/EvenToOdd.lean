@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.EvenToOdd
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Fredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the even-to-odd part of an odd self-adjoint operator
 
-Let `D` be a self-adjoint operator on a Hilbert space `E`, graded by a continuous linear
-involution `Γ` which `D` anticommutes with, and write `E⁺`, `E⁻` for the `1`- and
-`-1`-eigenspaces of `Γ`. The even-to-odd part `D⁺ : dom D ∩ E⁺ → E⁻` of `D`
-(`LinearPMap.evenToOddPart`) has kernel the even part `ker D ∩ E⁺` of the kernel of `D`. When the
-range of `D` is closed, its cokernel is the odd part `ker D ∩ E⁻`
-(`LinearPMap.cokerEvenToOddPartEquiv`): the range of `D` is the orthogonal complement of `ker D`,
-so `E = range D ⊕ ker D`, and both summands are `Γ`-invariant, so `E⁻` is the sum of the range of
-`D⁺` and of `ker D ∩ E⁻`; the sum is direct because `range D ⊥ ker D`. Hence
+Let $`D` be a self-adjoint operator on a Hilbert space $`E`, graded by a continuous linear
+involution $`\Gamma` which $`D` anticommutes with, and write $`E^+`, $`E^-` for the $`1`- and
+$`-1`-eigenspaces of $`\Gamma`. The even-to-odd part $`D^+ : \operatorname{dom}(D) \cap E^+ \to E^-`
+of $`D` ({name}`LinearPMap.evenToOddPart`) has kernel the even part $`\ker D \cap E^+` of the kernel
+of $`D`. When the range of $`D` is closed, its cokernel is the odd part $`\ker D \cap E^-`
+({forward}`LinearPMap.cokerEvenToOddPartEquiv`): the range of $`D` is the orthogonal complement of
+$`\ker D`, so $`E = \operatorname{range} D \oplus \ker D`, and both summands are
+$`\Gamma`-invariant, so $`E^-` is the sum of the range of $`D^+` and of $`\ker D \cap E^-`; the sum
+is direct because $`\operatorname{range} D \perp \ker D`. Hence
 
-`index D⁺ = dim (ker D ∩ E⁺) - dim (ker D ∩ E⁻)`
+$`\operatorname{index}(D^+) = \dim(\ker D \cap E^+) - \dim(\ker D \cap E^-)`
 
-(`LinearPMap.index_evenToOddPart`). For the operator `[[0, P*], [P, 0]]` of an operator `P`,
-graded by `1 ⊕ -1`, this is `dim ker P - dim ker P*`; for a graded tensor product of two such
-operators it is the right-hand side of the product formula for the index.
+({forward}`LinearPMap.index_evenToOddPart`). For the operator $`[[0, P^*], [P, 0]]` of an operator
+$`P`, graded by $`1 \oplus -1`, this is $`\dim \ker P - \dim \ker P^*`; for a graded tensor product
+of two such operators it is the right-hand side of the product formula for the index.
 
-The operator `D⁺` is Fredholm when the bounded realization `D.graphSnd` of `D` on its graph space
-is. For self-adjoint `D` this holds exactly when `D` has closed range and finite-dimensional
-kernel (`IsSelfAdjoint.isFredholm_graphSnd_iff`, in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.Fredholm`), in particular when `D` has compact
-resolvent, as for a self-adjoint elliptic operator on a closed manifold.
+The operator $`D^+` is Fredholm when the bounded realization
+{name}`LinearPMap.graphSnd` of $`D` on its graph space is.
+For self-adjoint $`D` this holds exactly when $`D` has closed range and finite-dimensional
+kernel ({name}`IsSelfAdjoint.isFredholm_graphSnd_iff`, in
+{module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.Fredholm`), in particular when $`D` has
+compact resolvent, as for a self-adjoint elliptic operator on a closed manifold.
 
 ## Main declarations
 
-* `LinearPMap.cokerEvenToOddPartEquiv`: the cokernel of `D⁺` is `ker D ∩ E⁻`.
-* `LinearPMap.index_evenToOddPart`: `index D⁺ = dim (ker D ∩ E⁺) - dim (ker D ∩ E⁻)`.
+* {forward}`LinearPMap.cokerEvenToOddPartEquiv`: the cokernel of $`D^+` is $`\ker D \cap E^-`.
+* {forward}`LinearPMap.index_evenToOddPart`:
+  $`\operatorname{index}(D^+) = \dim(\ker D \cap E^+) - \dim(\ker D \cap E^-)`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §9, where the index of the external product is that of the even-to-odd part of the graded
   product operator.
 -/
@@ -56,7 +62,7 @@ variable (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph)
 
 /-! ### The cokernel of the even-to-odd part -/
 
-/-- The map `ker D ∩ E⁻ → E⁻ ⧸ range D⁺` sending a vector to its class. -/
+/-- The map $`\ker D \cap E^- \to E^- / \operatorname{range} D^+` sending a vector to its class. -/
 private def kerToCokerEvenToOddPart :
     ↥(D.ker ⊓ eigenspace (Γ : End 𝕜 E) (-1)) →ₗ[𝕜]
       eigenspace (Γ : End 𝕜 E) (-1) ⧸
@@ -64,8 +70,8 @@ private def kerToCokerEvenToOddPart :
   (LinearMap.range (evenToOddPart hΓ).toLinearMap).mkQ ∘ₗ
     Submodule.inclusion inf_le_right
 
-/-- For symmetric `D`, no nonzero vector of `ker D` lies in the range of `D⁺`, which is part of
-the range of `D`. -/
+/-- For symmetric {lean}`D`, no nonzero vector of {lean}`ker D` lies in the range of $`D^+`, which
+is part of the range of {lean}`D`. -/
 private theorem kerToCokerEvenToOddPart_injective (hD : D.IsFormalAdjoint D) :
     Function.Injective (kerToCokerEvenToOddPart hΓ) := by
   rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
@@ -79,8 +85,10 @@ private theorem kerToCokerEvenToOddPart_injective (hD : D.IsFormalAdjoint D) :
     Submodule.inner_right_of_mem_orthogonal hkker (hD.range_le_orthogonal_ker hrange)
   exact Subtype.ext (inner_self_eq_zero.1 hkk)
 
-/-- A vector `y` of `E⁻` written as `D x + k` with `k ∈ ker D` is `D⁺ x⁺ + k⁻`, where
-`x⁺ = ½ (x + Γ x)` and `k⁻ = ½ (k - Γ k)`, the components of `x` in `E⁺` and of `k` in `E⁻`. -/
+/-- A vector {lean}`y` of $`E^-` written as {lean}`D x + k` with {lean}`k ∈ ker D` is
+$`D^+ x^+ + k^-`, where $`x^+ = \tfrac{1}{2}(x + \Gamma(x))` and
+$`k^- = \tfrac{1}{2}(k - \Gamma(k))`, the components of {lean}`x` in $`E^+` and of {lean}`k` in
+$`E^-`. -/
 private theorem exists_eq_evenToOddPart_add (hΓinv : Function.Involutive Γ)
     (y : eigenspace (Γ : End 𝕜 E) (-1)) (x : D.domain) {k : E} (hk : k ∈ D.ker)
     (hy : D x + k = y) :
@@ -109,8 +117,9 @@ private theorem exists_eq_evenToOddPart_add (hΓinv : Function.Involutive Γ)
   rw [hy', hDx', Γ.map_add]
   module
 
-/-- For self-adjoint `D` with closed range, every vector of `E⁻` is congruent modulo the range of
-`D⁺` to a vector of `ker D ∩ E⁻`, since `E = range D ⊕ ker D`. -/
+/-- For self-adjoint {lean}`D` with closed range, every vector of $`E^-` is congruent modulo the
+range of $`D^+` to a vector of $`\ker D \cap E^-`, since
+$`E = \operatorname{range} D \oplus \ker D`. -/
 private theorem kerToCokerEvenToOddPart_surjective [CompleteSpace E]
     (hΓinv : Function.Involutive Γ) (hD : IsSelfAdjoint D)
     (hR : _root_.IsClosed (LinearMap.range D.toFun : Set E)) :
@@ -126,10 +135,10 @@ private theorem kerToCokerEvenToOddPart_surjective [CompleteSpace E]
   refine ⟨k', (Submodule.Quotient.eq _).2 ⟨-z, Subtype.ext ?_⟩⟩
   simp [← h]
 
-/-- **The cokernel of the even-to-odd part.** For a self-adjoint operator `D` with closed range,
-anticommuting with an involution `Γ`, the cokernel `E⁻ ⧸ range D⁺` of the even-to-odd part is
-the odd part `ker D ∩ E⁻` of the kernel of `D`. Its inverse sends a vector to its class
-(`LinearPMap.cokerEvenToOddPartEquiv_symm_apply`). -/
+/-- *The cokernel of the even-to-odd part.* For a self-adjoint operator {lean}`D` with closed range,
+anticommuting with an involution {lean}`Γ`, the cokernel $`E^- / \operatorname{range} D^+` of the
+even-to-odd part is the odd part $`\ker D \cap E^-` of the kernel of {lean}`D`. Its inverse sends a
+vector to its class ({forward}`LinearPMap.cokerEvenToOddPartEquiv_symm_apply`). -/
 noncomputable def cokerEvenToOddPartEquiv [CompleteSpace E] (hΓinv : Function.Involutive Γ)
     (hD : IsSelfAdjoint D) (hR : _root_.IsClosed (LinearMap.range D.toFun : Set E)) :
     (eigenspace (Γ : End 𝕜 E) (-1) ⧸
@@ -147,11 +156,11 @@ theorem cokerEvenToOddPartEquiv_symm_apply [CompleteSpace E] (hΓinv : Function.
       Submodule.Quotient.mk (Submodule.inclusion inf_le_right k) :=
   (rfl)
 
-/-- **The index of the even-to-odd part.** For a self-adjoint operator `D` with closed range,
-anticommuting with an involution `Γ`, the index of the even-to-odd part `D⁺ : dom D ∩ E⁺ → E⁻` is
-`dim (ker D ∩ E⁺) - dim (ker D ∩ E⁻)`. It is a Fredholm index when `D` also has
-finite-dimensional kernel (`LinearPMap.isFredholm_evenToOddPart`,
-`IsSelfAdjoint.isFredholm_graphSnd_iff`). -/
+/-- *The index of the even-to-odd part.* For a self-adjoint operator {lean}`D` with closed range,
+anticommuting with an involution {lean}`Γ`, the index of the even-to-odd part
+$`D^+ : \operatorname{dom}(D) \cap E^+ \to E^-` is $`\dim(\ker D \cap E^+) - \dim(\ker D \cap E^-)`.
+It is a Fredholm index when {lean}`D` also has finite-dimensional kernel
+({name}`LinearPMap.isFredholm_evenToOddPart`, {name}`IsSelfAdjoint.isFredholm_graphSnd_iff`). -/
 theorem index_evenToOddPart [CompleteSpace E] (hΓinv : Function.Involutive Γ)
     (hD : IsSelfAdjoint D) (hR : _root_.IsClosed (LinearMap.range D.toFun : Set E)) :
     (evenToOddPart hΓ).index =

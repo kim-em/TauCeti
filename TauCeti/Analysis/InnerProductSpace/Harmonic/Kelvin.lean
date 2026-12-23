@@ -13,63 +13,71 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.RemovableSingularity
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Comp
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Geometry.Euclidean.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kelvin transform
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, and write
-`x* = inversion 0 1 x = x / ‖x‖²` for the inversion in the unit sphere. The **Kelvin transform**
-of a function `f : E → F` is
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, and write
+$`x^* = \operatorname{inversion}(0, 1, x) = x / \|x\|^2` for the inversion in the unit sphere. The
+*Kelvin transform* of a function $`f : E \to F` is
 
-`K[f](x) = ‖x‖ ^ (2 - n) f(x*)`
+$`K[f](x) = \|x\|^{2 - n} f(x^*)`
 
-(`TauCeti.kelvinTransform`). Away from the origin it is an involution
-(`TauCeti.kelvinTransform_kelvinTransform`), and it transforms the Laplacian by
+({forward}`TauCeti.kelvinTransform`). Away from the origin it is an involution
+({forward}`TauCeti.kelvinTransform_kelvinTransform`), and it transforms the Laplacian by
 
-`Δ K[f](x) = ‖x‖ ^ (-n - 2) Δf(x*)`
+$`\Delta K[f](x) = \|x\|^{-n - 2} \Delta f(x^*)`
 
-(`TauCeti.laplacian_kelvinTransform`). Hence `K[f]` is harmonic at `x ≠ 0` exactly when `f` is
-harmonic at `x*` (`TauCeti.harmonicAt_kelvinTransform_iff`): the Kelvin transform exchanges
-harmonic functions near infinity with harmonic functions on punctured neighbourhoods of the
-origin.
+({forward}`TauCeti.laplacian_kelvinTransform`). Hence $`K[f]` is harmonic at $`x \ne 0` exactly when
+$`f` is harmonic at $`x^*` ({forward}`TauCeti.harmonicAt_kelvinTransform_iff`): the Kelvin transform
+exchanges harmonic functions near infinity with harmonic functions on punctured neighbourhoods of
+the origin.
 
-The identity follows from the conformality of inversion, whose derivative at `x` is `‖x‖⁻²`
-times the reflection in the hyperplane orthogonal to `x`. By the chain rule for a conformal change
-of variables (`ContDiffAt.laplacian_fun_comp_of_fderiv_eq_smul`),
-`Δ(f ∘ inversion)(x) = ‖x‖⁻⁴ Δf(x*) + Df(x*)(Δ inversion(x))`, where
-`Δ inversion(x) = 2 (2 - n) ‖x‖⁻⁴ x` (`TauCeti.laplacian_inversion_zero_one`). The factor
-`‖x‖ ^ (2 - n)` is harmonic, and in the Leibniz rule its gradient term cancels the first-order
-term exactly.
+The identity follows from the conformality of inversion, whose derivative at $`x` is $`\|x\|^{-2}`
+times the reflection in the hyperplane orthogonal to $`x`. By the chain rule for a conformal change
+of variables ({name}`ContDiffAt.laplacian_fun_comp_of_fderiv_eq_smul`),
+$`\Delta(f \circ \operatorname{inversion})(x) = \|x\|^{-4} \Delta f(x^*) + Df(x^*)(\Delta \operatorname{inversion}(x))`,
+where $`\Delta \operatorname{inversion}(x) = 2 (2 - n) \|x\|^{-4} x`
+({forward}`TauCeti.laplacian_inversion_zero_one`). The factor $`\|x\|^{2 - n}` is harmonic, and in
+the Leibniz rule its gradient term cancels the first-order term exactly.
 
-In dimension `n ≥ 2`, a harmonic function `f` on an exterior region `‖x‖ > R` whose rescaling
-`‖x‖ ^ (n - 2) f(x)` tends to `a` at infinity has a Kelvin transform tending to `a` at the origin
-(`TauCeti.tendsto_kelvinTransform_nhdsNE_zero`), so by the removable singularity theorem
-`K[f]`, with the value `a` at the origin, is harmonic on the whole ball `‖x‖ < R⁻¹`
-(`TauCeti.harmonicOnNhd_update_kelvinTransform`). Away from the origin `K[f]` is positive wherever
-`f` is positive at the inverted point (`TauCeti.kelvinTransform_pos`), so for `f > 0` and `a > 0`
-the extension is positive on the ball (`TauCeti.update_kelvinTransform_pos`). This is the
-analytic step in closing off a harmonically flat end of a Riemannian manifold, where the metric is
-`u ^ (4 / (n - 2)) δ` with `u` harmonic and `u = a ‖x‖ ^ (2 - n) + o(‖x‖ ^ (2 - n))` at infinity:
-inversion turns the end into a punctured ball, and the conformal factor becomes the Kelvin
-transform of `u`, which extends across the puncture.
+In dimension $`n \ge 2`, a harmonic function $`f` on an exterior region $`\|x\| > R` whose rescaling
+$`\|x\|^{n - 2} f(x)` tends to $`a` at infinity has a Kelvin transform tending to $`a` at the origin
+({forward}`TauCeti.tendsto_kelvinTransform_nhdsNE_zero`), so by the removable singularity theorem
+$`K[f]`, with the value $`a` at the origin, is harmonic on the whole ball $`\|x\| < R^{-1}`
+({forward}`TauCeti.harmonicOnNhd_update_kelvinTransform`). Away from the origin $`K[f]` is positive
+wherever $`f` is positive at the inverted point ({forward}`TauCeti.kelvinTransform_pos`), so for
+$`f > 0` and $`a > 0` the extension is positive on the ball
+({forward}`TauCeti.update_kelvinTransform_pos`). This is the analytic step in closing off a
+harmonically flat end of a Riemannian manifold, where the metric is $`u^{4 / (n - 2)} \delta` with
+$`u` harmonic and $`u = a \|x\|^{2 - n} + o(\|x\|^{2 - n})` at infinity: inversion turns the end
+into a punctured ball, and the conformal factor becomes the Kelvin transform of $`u`, which extends
+across the puncture.
 
 ## Main declarations
 
-* `TauCeti.kelvinTransform`: the Kelvin transform `K[f](x) = ‖x‖ ^ (2 - n) f(x / ‖x‖²)`.
-* `TauCeti.kelvinTransform_kelvinTransform`: `K[K[f]] = f` away from the origin.
-* `TauCeti.laplacian_inversion_zero_one`: the Laplacian of the inversion in the unit sphere.
-* `TauCeti.laplacian_kelvinTransform`: `Δ K[f](x) = ‖x‖ ^ (-n - 2) Δf(x*)`.
-* `TauCeti.harmonicAt_kelvinTransform_iff`, `InnerProductSpace.HarmonicOnNhd.kelvinTransform`:
-  the Kelvin transform preserves harmonicity away from the origin.
-* `TauCeti.tendsto_kelvinTransform_nhdsNE_zero`: the limit of `K[f]` at the origin is the limit of
-  `‖x‖ ^ (n - 2) f(x)` at infinity.
-* `TauCeti.harmonicOnNhd_update_kelvinTransform`: the Kelvin transform of a harmonic function on
-  an exterior region with this limit extends harmonically across the origin.
-* `TauCeti.update_kelvinTransform_pos`: for `f > 0` and `a > 0` this extension is positive.
+* {forward}`TauCeti.kelvinTransform`: the Kelvin transform
+  $`K[f](x) = \|x\|^{2 - n} f(x / \|x\|^2)`.
+* {forward}`TauCeti.kelvinTransform_kelvinTransform`: $`K[K[f]] = f` away from the origin.
+* {forward}`TauCeti.laplacian_inversion_zero_one`: the Laplacian of the inversion in the unit
+  sphere.
+* {forward}`TauCeti.laplacian_kelvinTransform`: $`\Delta K[f](x) = \|x\|^{-n - 2} \Delta f(x^*)`.
+* {forward}`TauCeti.harmonicAt_kelvinTransform_iff`,
+  {forward}`InnerProductSpace.HarmonicOnNhd.kelvinTransform`: the Kelvin transform preserves
+  harmonicity away from the origin.
+* {forward}`TauCeti.tendsto_kelvinTransform_nhdsNE_zero`: the limit of $`K[f]` at the origin is the
+  limit of $`\|x\|^{n - 2} f(x)` at infinity.
+* {forward}`TauCeti.harmonicOnNhd_update_kelvinTransform`: the Kelvin transform of a harmonic
+  function on an exterior region with this limit extends harmonically across the origin.
+* {forward}`TauCeti.update_kelvinTransform_pos`: for $`f > 0` and $`a > 0` this extension is
+  positive.
 
 ## References
 
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137, 2001,
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137, 2001,
   Chapter 4 (the Kelvin transform).
 -/
 
@@ -83,9 +91,10 @@ open scoped Gradient RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **Kelvin transform** `K[f](x) = ‖x‖ ^ (2 - n) f(x / ‖x‖²)` of a function `f` on a real
-inner product space of dimension `n`, where `x / ‖x‖² = inversion 0 1 x` is the inversion in the
-unit sphere. Away from the origin it is an involution which preserves harmonicity. -/
+/-- The *Kelvin transform* $`K[f](x) = \|x\|^{2 - n} f(x / \|x\|^2)` of a function {lean}`f` on a
+real inner product space of dimension $`n`, where $`x / \|x\|^2 = \operatorname{inversion}(0, 1, x)`
+is the inversion in the unit sphere. Away from the origin it is an involution which preserves
+harmonicity. -/
 noncomputable def kelvinTransform (f : E → F) (x : E) : F :=
   ‖x‖ ^ (2 - finrank ℝ E : ℝ) • f (inversion 0 1 x)
 
@@ -105,7 +114,7 @@ theorem kelvinTransform_smul (c : ℝ) (f : E → F) :
   funext x
   simp [kelvinTransform_apply, smul_comm c]
 
-/-- **The Kelvin transform is an involution** away from the origin. -/
+/-- *The Kelvin transform is an involution* away from the origin. -/
 theorem kelvinTransform_kelvinTransform (f : E → F) {x : E} (hx : x ≠ 0) :
     kelvinTransform (kelvinTransform f) x = f x := by
   have hx' : 0 < ‖x‖ := norm_pos_iff.2 hx
@@ -118,8 +127,8 @@ theorem kelvinTransform_pos {f : E → ℝ} {x : E} (hx : x ≠ 0) (hf : 0 < f (
   rw [kelvinTransform_apply, smul_eq_mul]
   exact mul_pos (Real.rpow_pos_of_pos (norm_pos_iff.2 hx) _) hf
 
-/-- **The Kelvin transform at the origin.** If `‖x‖ ^ (n - 2) f(x)` tends to `a` at infinity, then
-the Kelvin transform `K[f]` tends to `a` at the origin. -/
+/-- *The Kelvin transform at the origin.* If $`\|x\|^{n - 2} f(x)` tends to {lean}`a` at infinity,
+then the Kelvin transform $`K[f]` tends to {lean}`a` at the origin. -/
 theorem tendsto_kelvinTransform_nhdsNE_zero {f : E → F} {a : F}
     (ha : Tendsto (fun x ↦ ‖x‖ ^ (finrank ℝ E - 2 : ℝ) • f x) (Bornology.cobounded E) (𝓝 a)) :
     Tendsto (kelvinTransform f) (𝓝[≠] 0) (𝓝 a) := by
@@ -129,8 +138,8 @@ theorem tendsto_kelvinTransform_nhdsNE_zero {f : E → F} {a : F}
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The Laplacian of the inversion in the unit sphere.** Away from the origin,
-`Δ (x ↦ x / ‖x‖²) = 2 (2 - n) ‖x‖⁻⁴ x`, where `n` is the dimension. -/
+/-- *The Laplacian of the inversion in the unit sphere.* Away from the origin,
+$`\Delta (x \mapsto x / \|x\|^2) = 2 (2 - n) \|x\|^{-4} x`, where $`n` is the dimension. -/
 theorem laplacian_inversion_zero_one {x : E} (hx : x ≠ 0) :
     Δ (inversion (0 : E) 1) x = (2 * (2 - finrank ℝ E) * ‖x‖ ^ (-4 : ℝ)) • x := by
   have hid : Δ (fun y : E ↦ y) x = 0 := by
@@ -147,8 +156,9 @@ theorem laplacian_inversion_zero_one {x : E} (hx : x ≠ 0) :
   norm_num
   ring
 
-/-- **The Laplacian of a Kelvin transform.** If `f` is twice differentiable at `x* = x / ‖x‖²`,
-`x ≠ 0`, then `Δ K[f](x) = ‖x‖ ^ (-n - 2) Δf(x*)`, where `n` is the dimension. -/
+/-- *The Laplacian of a Kelvin transform.* If {lean}`f` is twice differentiable at
+$`x^* = x / \|x\|^2`, $`x \ne 0`, then $`\Delta K[f](x) = \|x\|^{-n - 2} \Delta f(x^*)`, where $`n`
+is the dimension. -/
 theorem laplacian_kelvinTransform {f : E → F} {x : E} (hx : x ≠ 0)
     (hf : ContDiffAt ℝ 2 f (inversion 0 1 x)) :
     Δ (kelvinTransform f) x = ‖x‖ ^ (-(finrank ℝ E : ℝ) - 2) • Δ f (inversion 0 1 x) := by
@@ -184,8 +194,8 @@ theorem laplacian_kelvinTransform {f : E → F} {x : E} (hx : x ≠ 0)
   rw [h2, h4, h1, h3]
   match_scalars <;> field_simp <;> ring
 
-/-- **The Kelvin transform preserves harmonicity.** If `f` is harmonic at `x* = x / ‖x‖²`, with
-`x ≠ 0`, then its Kelvin transform is harmonic at `x`. -/
+/-- *The Kelvin transform preserves harmonicity.* If {lean}`f` is harmonic at $`x^* = x / \|x\|^2`,
+with $`x \ne 0`, then its Kelvin transform is harmonic at {lean}`x`. -/
 theorem _root_.InnerProductSpace.HarmonicAt.kelvinTransform {f : E → F} {x : E}
     (hf : HarmonicAt f (inversion 0 1 x)) (hx : x ≠ 0) : HarmonicAt (kelvinTransform f) x := by
   have hι : ContDiffAt ℝ 2 (inversion (0 : E) 1) x := contDiffAt_inversion hx
@@ -195,8 +205,8 @@ theorem _root_.InnerProductSpace.HarmonicAt.kelvinTransform {f : E → F} {x : E
   rw [laplacian_kelvinTransform hy hfy.1, hfy.2.self_of_nhds, Pi.zero_apply, smul_zero,
     Pi.zero_apply]
 
-/-- Away from the origin, the Kelvin transform `K[f]` is harmonic at `x` if and only if `f` is
-harmonic at `x* = x / ‖x‖²`. -/
+/-- Away from the origin, the Kelvin transform $`K[f]` is harmonic at {lean}`x` if and only if
+{lean}`f` is harmonic at $`x^* = x / \|x\|^2`. -/
 theorem harmonicAt_kelvinTransform_iff {f : E → F} {x : E} (hx : x ≠ 0) :
     HarmonicAt (kelvinTransform f) x ↔ HarmonicAt f (inversion 0 1 x) := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.kelvinTransform hx⟩
@@ -205,16 +215,16 @@ theorem harmonicAt_kelvinTransform_iff {f : E → F} {x : E} (hx : x ≠ 0) :
   refine (harmonicAt_congr_nhds ?_).1 (h.kelvinTransform hx')
   filter_upwards [eventually_ne_nhds hx'] with y hy using kelvinTransform_kelvinTransform f hy
 
-/-- The Kelvin transform of a function harmonic on `s` is harmonic on the inverse image of `s`
-under the inversion `x ↦ x / ‖x‖²`, with the origin removed. -/
+/-- The Kelvin transform of a function harmonic on {lean}`s` is harmonic on the inverse image of
+{lean}`s` under the inversion $`x \mapsto x / \|x\|^2`, with the origin removed. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.kelvinTransform {f : E → F} {s : Set E}
     (hf : HarmonicOnNhd f s) :
     HarmonicOnNhd (kelvinTransform f) (inversion (0 : E) 1 ⁻¹' s \ {0}) :=
   fun _ hx ↦ (hf _ hx.1).kelvinTransform hx.2
 
-/-- **Closing off a harmonic end.** In dimension `n ≥ 2`, let `f` be harmonic on the exterior
-region `‖x‖ > R`, with `‖x‖ ^ (n - 2) f(x) → a` at infinity. Then the Kelvin transform of `f`,
-with the value `a` at the origin, is harmonic on the ball `‖x‖ < R⁻¹`. -/
+/-- *Closing off a harmonic end.* In dimension $`n \ge 2`, let {lean}`f` be harmonic on the exterior
+region $`\|x\| > R`, with $`\|x\|^{n - 2} f(x) \to a` at infinity. Then the Kelvin transform of
+{lean}`f`, with the value {lean}`a` at the origin, is harmonic on the ball $`\|x\| < R^{-1}`. -/
 theorem harmonicOnNhd_update_kelvinTransform [DecidableEq E] (hn : 2 ≤ finrank ℝ E) {f : E → ℝ}
     {R a : ℝ} (hf : HarmonicOnNhd f {x | R < ‖x‖})
     (ha : Tendsto (fun x ↦ ‖x‖ ^ (finrank ℝ E - 2 : ℝ) * f x) (Bornology.cobounded E) (𝓝 a)) :
@@ -230,9 +240,9 @@ theorem harmonicOnNhd_update_kelvinTransform [DecidableEq E] (hn : 2 ≤ finrank
     (inv_lt_norm_inversion_iff (inv_pos.2 hR) hy0).2 (mem_ball_zero_iff.1 hy.1)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Positivity of the closed-off end.** If `f` is positive on the exterior region `‖x‖ > R` and
-`a > 0`, then the Kelvin transform of `f`, with the value `a` at the origin, is positive on the
-ball `‖x‖ < R⁻¹`. -/
+/-- *Positivity of the closed-off end.* If {lean}`f` is positive on the exterior region $`\|x\| > R`
+and $`a > 0`, then the Kelvin transform of {lean}`f`, with the value {lean}`a` at the origin, is
+positive on the ball $`\|x\| < R^{-1}`. -/
 theorem update_kelvinTransform_pos [DecidableEq E] {f : E → ℝ} {R a : ℝ}
     (hf : ∀ x, R < ‖x‖ → 0 < f x) (ha : 0 < a) {y : E} (hy : y ∈ ball (0 : E) R⁻¹) :
     0 < Function.update (kelvinTransform f) 0 a y := by

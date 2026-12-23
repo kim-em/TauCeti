@@ -10,52 +10,59 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.InnerProductSpace.Harmonic.LogNorm
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isolated singularities of harmonic functions
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2`. A single point is
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2`. A single point is
 invisible to the maximum principle there, and so is an isolated singularity of a bounded harmonic
 function. In dimension at least three, subfundamental growth also suffices for removability:
-`‖x - a‖ ^ (n - 2) * u x → 0` on a punctured neighbourhood
-(`TauCeti.exists_harmonicOnNhd_eqOn_of_tendsto`).
+$`\|x - a\|^{n - 2} u(x) \to 0` on a punctured neighbourhood
+({forward}`TauCeti.exists_harmonicOnNhd_eqOn_of_tendsto`).
 
-* **The maximum principle with an exceptional point.** Let `U` be a bounded open set, `a` a point
-  of `E`, `u` subharmonic and `w` superharmonic on `U \ {a}`, both continuous on
-  `closure U \ {a}`. If `u - w` is bounded above on `closure U` near `a` and `u ≤ w` on
-  `frontier U` away from `a`, then `u ≤ w` on `closure U \ {a}`
-  (`TauCeti.SubharmonicOn.le_of_le_frontier_of_isBoundedUnder`). The point `a`
-  may lie in `U` or on its frontier: no boundary condition is imposed at `a`.
-* **Removable singularities.** A harmonic function on a punctured neighbourhood of `a` that is
-  bounded near `a` has a limit at `a`, and extends to a harmonic function on the whole
-  neighbourhood (`TauCeti.harmonicOnNhd_update_limUnder_of_isBoundedUnder`,
-  `TauCeti.tendsto_limUnder_of_harmonicAt_of_isBoundedUnder`). It suffices that `u` is bounded on
-  the punctured neighbourhood (`TauCeti.harmonicOnNhd_update_limUnder_of_bddAbove`), and a
-  function harmonic on a punctured neighbourhood of `a` is harmonic at `a` exactly when it is
-  continuous there (`TauCeti.harmonicOnNhd_sdiff_singleton_and_continuousAt_iff`). A harmonic
-  function on a punctured neighbourhood of `a` with a limit at `a` extends harmonically by that
-  limit (`TauCeti.harmonicOnNhd_update_of_tendsto`).
+* *The maximum principle with an exceptional point.* Let $`U` be a bounded open set, $`a` a point of
+  $`E`, $`u` subharmonic and $`w` superharmonic on $`U \setminus \{a\}`, both continuous on
+  $`\operatorname{closure}(U) \setminus \{a\}`. If $`u - w` is bounded above on
+  $`\operatorname{closure}(U)` near $`a` and $`u \le w` on $`\operatorname{frontier}(U)` away from
+  $`a`, then $`u \le w` on $`\operatorname{closure}(U) \setminus \{a\}`
+  ({forward}`TauCeti.SubharmonicOn.le_of_le_frontier_of_isBoundedUnder`). The point $`a` may lie in
+  $`U` or on its frontier: no boundary condition is imposed at $`a`.
+* *Removable singularities.* A harmonic function on a punctured neighbourhood of $`a` that is
+  bounded near $`a` has a limit at $`a`, and extends to a harmonic function on the whole
+  neighbourhood ({forward}`TauCeti.harmonicOnNhd_update_limUnder_of_isBoundedUnder`,
+  {forward}`TauCeti.tendsto_limUnder_of_harmonicAt_of_isBoundedUnder`). It suffices that $`u` is
+  bounded on the punctured neighbourhood
+  ({forward}`TauCeti.harmonicOnNhd_update_limUnder_of_bddAbove`), and a function harmonic on a
+  punctured neighbourhood of $`a` is harmonic at $`a` exactly when it is continuous there
+  ({forward}`TauCeti.harmonicOnNhd_sdiff_singleton_and_continuousAt_iff`). A harmonic function on a
+  punctured neighbourhood of $`a` with a limit at $`a` extends harmonically by that limit
+  ({forward}`TauCeti.harmonicOnNhd_update_of_tendsto`).
 
-Both fail in dimension one. On `(-1, 1) \ {0}` the function `1 - |x|` is harmonic, vanishes at
-`±1` and is positive, and the function equal to `0` on `(-1, 0)` and to `1` on `(0, 1)` is
-harmonic and bounded, with no limit at `0`. In potential-theoretic terms, points are polar in
-dimension `n ≥ 2`; this is why an isolated point of the boundary of a domain is an irregular
-point for the Dirichlet problem.
+Both fail in dimension one. On $`(-1, 1) \setminus \{0\}` the function $`1 - |x|` is harmonic,
+vanishes at $`\pm1` and is positive, and the function equal to $`0` on $`(-1, 0)` and to $`1` on
+$`(0, 1)` is harmonic and bounded, with no limit at $`0`. In potential-theoretic terms, points are
+polar in dimension $`n \ge 2`; this is why an isolated point of the boundary of a domain is an
+irregular point for the Dirichlet problem.
 
 ## The argument
 
-Let `Φ` be the radial harmonic function with a pole at `a`, `‖x - a‖ ^ (2 - n)` for `n ≥ 3` and
-`-log ‖x - a‖` for `n = 2`, which tends to `+∞` at `a`, and let `closure U ⊆ closedBall a R`. On
-the annulus `U \ closedBall a δ`, the comparison principle between subharmonic and superharmonic
-functions (`TauCeti.SubharmonicOn.le_of_le_frontier_of_subharmonicOn_neg`) puts `u` below
-`w + ε (Φ - Φ_R)`, where `Φ_R` is the value of `Φ` at radius `R`, for every `ε > 0` once `δ` is
-small, since `u - w` is bounded above near `a`. Letting `ε → 0` gives `u ≤ w`. For the removable
-singularity, compare `u` from both sides with the Poisson integral of its values on a small sphere
-about `a` (`TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`).
+Let $`\Phi` be the radial harmonic function with a pole at $`a`, $`\|x - a\|^{2 - n}` for $`n \ge 3`
+and $`-\log \|x - a\|` for $`n = 2`, which tends to $`+\infty` at $`a`, and let
+$`\operatorname{closure}(U) \subseteq \operatorname{closedBall}(a, R)`. On the annulus
+$`U \setminus \operatorname{closedBall}(a, \delta)`, the comparison principle between subharmonic
+and superharmonic functions ({name}`TauCeti.SubharmonicOn.le_of_le_frontier_of_subharmonicOn_neg`)
+puts $`u` below $`w + \varepsilon (\Phi - \Phi_R)`, where $`\Phi_R` is the value of $`\Phi` at
+radius $`R`, for every $`\varepsilon > 0` once $`\delta` is small, since $`u - w` is bounded above
+near $`a`. Letting $`\varepsilon \to 0` gives $`u \le w`. For the removable singularity, compare
+$`u` from both sides with the Poisson integral of its values on a small sphere about $`a`
+({name}`TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`).
 
 ## References
 
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137,
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137,
   Chapter 2, Theorem 2.3 and Exercise 2(a) (bounded and subfundamental isolated singularities).
 -/
 
@@ -69,8 +76,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {u w : E → ℝ} {U s : Set E} {a : E}
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- In dimension at least two there is a radial function with a pole at `a`: `ψ ‖x - a‖` is
-harmonic away from `a`, the profile `ψ` is antitone on `(0, ∞)`, and `ψ t → +∞` as `t → 0⁺`. -/
+/-- In dimension at least two there is a radial function with a pole at {lean}`a`: $`\psi \|x - a\|`
+is harmonic away from {lean}`a`, the profile $`\psi` is antitone on $`(0, \infty)`, and
+$`\psi t \to +\infty` as $`t \to 0^+`. -/
 private theorem exists_harmonicOnNhd_comp_norm_sub (hE : 2 ≤ Module.finrank ℝ E) (a : E) :
     ∃ ψ : ℝ → ℝ, AntitoneOn ψ (Ioi 0) ∧ Tendsto ψ (𝓝[>] 0) atTop ∧
       HarmonicOnNhd (fun x ↦ ψ ‖x - a‖) {a}ᶜ := by
@@ -87,10 +95,11 @@ private theorem exists_harmonicOnNhd_comp_norm_sub (hE : 2 ≤ Module.finrank �
       Real.antitoneOn_rpow_Ioi_of_exponent_nonpos hp.le, tendsto_rpow_neg_nhdsGT_zero hp,
       harmonicOnNhd_norm_sub_rpow_two_sub_finrank a⟩
 
-/-- The comparison step on an annulus: with `ψ ‖x - a‖` the pole of
-`exists_harmonicOnNhd_comp_norm_sub` and `closure U ⊆ closedBall a R`, let `u` be subharmonic
-and `w` superharmonic on `U \ {a}`, with `u ≤ w` on `frontier U` away from `a` and `u - w ≤ M`
-on `closure U` near `a`. Then `u ≤ w + ε (ψ ‖x - a‖ - ψ R)` for every `ε > 0`. -/
+/-- The comparison step on an annulus: with $`\psi \|x - a\|` the pole of
+{name}`exists_harmonicOnNhd_comp_norm_sub` and {lean}`closure U ⊆ closedBall a R`, let {lean}`u` be
+subharmonic and {lean}`w` superharmonic on {lean}`U \ {a}`, with $`u \le w` on {lean}`frontier U`
+away from {lean}`a` and $`u - w \le M` on {lean}`closure U` near {lean}`a`. Then
+$`u \le w + \varepsilon (\psi \|x - a\| - \psi R)` for every $`\varepsilon > 0`. -/
 private theorem le_add_mul_sub_of_le_frontier {ψ : ℝ → ℝ} {R M δ₀ ε : ℝ}
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hu : SubharmonicOn u (U \ {a}))
     (huc : ContinuousOn u (closure U \ {a})) (hw : SubharmonicOn (-w) (U \ {a}))
@@ -152,12 +161,13 @@ private theorem le_add_mul_sub_of_le_frontier {ψ : ℝ → ℝ} {R M δ₀ ε :
     (huc.mono hVa) hwg ((hwc.mono hVa).add (hg.continuousOn.mono hgV)) hfr x hxV
   simpa [g] using this
 
-/-- **The maximum principle with an exceptional point.** In dimension at least two, let `U` be a
-bounded open set and `a` a point, in `U`, on its frontier, or elsewhere. Let `u` be subharmonic and
-`w` superharmonic (that is, `-w` is subharmonic) on `U \ {a}`, both continuous on
-`closure U \ {a}`, with `u - w` bounded above on `closure U` near `a`. If `u ≤ w` at every point
-of `frontier U` other than `a`, then `u ≤ w` on `closure U \ {a}`. No condition at `a` itself is
-needed: in dimension at least two a single point does not affect the maximum principle. -/
+/-- *The maximum principle with an exceptional point.* In dimension at least two, let {lean}`U` be a
+bounded open set and {lean}`a` a point, in {lean}`U`, on its frontier, or elsewhere. Let {lean}`u`
+be subharmonic and {lean}`w` superharmonic (that is, $`-w` is subharmonic) on {lean}`U \ {a}`, both
+continuous on {lean}`closure U \ {a}`, with $`u - w` bounded above on {lean}`closure U` near
+{lean}`a`. If $`u \le w` at every point of {lean}`frontier U` other than {lean}`a`, then $`u \le w`
+on {lean}`closure U \ {a}`. No condition at {lean}`a` itself is needed: in dimension at least two a
+single point does not affect the maximum principle. -/
 theorem SubharmonicOn.le_of_le_frontier_of_isBoundedUnder (hE : 2 ≤ Module.finrank ℝ E)
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hu : SubharmonicOn u (U \ {a}))
     (huc : ContinuousOn u (closure U \ {a})) (hw : SubharmonicOn (-w) (U \ {a}))
@@ -177,11 +187,11 @@ theorem SubharmonicOn.le_of_le_frontier_of_isBoundedUnder (hE : 2 ≤ Module.fin
     le_add_mul_sub_of_le_frontier hU hUb hu huc hw hwc hψa hψt hψh hR hδ₀
       (fun y hyU hya hy ↦ hM ⟨mem_ball.2 hy, hyU, hya⟩) hle (mem_Ioi.1 hε) hxU hxa)
 
-/-- The comparison principle with an exceptional point under subfundamental growth: if,
-for every `ε > 0`, `‖x - a‖ ^ (dim E - 2) * (u x - w x) ≤ ε` eventually within
-`closure U \ {a}` at `a`,
-boundary comparison away from `a` implies comparison throughout the punctured closure.
-Here the dimension is at least two, `u` is subharmonic, and `w` is superharmonic. -/
+/-- The comparison principle with an exceptional point under subfundamental growth: if, for every
+$`\varepsilon > 0`, $`\|x - a\|^{\dim E - 2} (u(x) - w(x)) \le \varepsilon` eventually within
+{lean}`closure U \ {a}` at {lean}`a`, boundary comparison away from {lean}`a` implies comparison
+throughout the punctured closure. Here the dimension is at least two, {lean}`u` is subharmonic, and
+{lean}`w` is superharmonic. -/
 theorem SubharmonicOn.le_of_le_frontier_of_eventually_le (hE : 2 ≤ Module.finrank ℝ E)
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hu : SubharmonicOn u (U \ {a}))
     (huc : ContinuousOn u (closure U \ {a})) (hw : SubharmonicOn (-w) (U \ {a}))
@@ -256,9 +266,9 @@ private theorem exists_harmonicOnNhd_ball_eqOn_sdiff_of_comparison
     (sub_nonpos.1 (hge' x hx))⟩
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- A harmonic function on a punctured neighbourhood of `a`, bounded near `a`, agrees on a punctured
-ball about `a` with a function harmonic on the whole ball: the Poisson integral of its values on
-the boundary sphere. -/
+/-- A harmonic function on a punctured neighbourhood of {lean}`a`, bounded near {lean}`a`, agrees on
+a punctured ball about {lean}`a` with a function harmonic on the whole ball: the Poisson integral of
+its values on the boundary sphere. -/
 private theorem exists_harmonicOnNhd_ball_eqOn_sdiff (hE : 2 ≤ Module.finrank ℝ E)
     (hs : s ∈ 𝓝 a) (hu : HarmonicOnNhd u (s \ {a}))
     (hb : IsBoundedUnder (· ≤ ·) (𝓝[≠] a) fun x ↦ |u x|) :
@@ -289,9 +299,10 @@ private theorem exists_harmonicOnNhd_ball_eqOn_sdiff (hE : 2 ≤ Module.finrank 
       (fun y hy _ ↦ (hv0 (hfr ▸ hy)).le) x ⟨subset_closure hx.1, hx.2⟩
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Removable singularity theorem for harmonic functions.** In dimension at least two, let `s`
-be a neighbourhood of `a` and let `u` be harmonic on `s \ {a}` and bounded near `a`. Then `u`
-redefined to be `limUnder (𝓝[≠] a) u` at `a` is harmonic on `s`. -/
+/-- *Removable singularity theorem for harmonic functions.* In dimension at least two, let {lean}`s`
+be a neighbourhood of {lean}`a` and let {lean}`u` be harmonic on {lean}`s \ {a}` and bounded near
+{lean}`a`. Then {lean}`u` redefined to be {lean}`limUnder (𝓝[≠] a) u` at {lean}`a` is harmonic on
+{lean}`s`. -/
 theorem harmonicOnNhd_update_limUnder_of_isBoundedUnder [DecidableEq E]
     (hE : 2 ≤ Module.finrank ℝ E) (hs : s ∈ 𝓝 a) (hu : HarmonicOnNhd u (s \ {a}))
     (hb : IsBoundedUnder (· ≤ ·) (𝓝[≠] a) fun x ↦ |u x|) :
@@ -316,8 +327,9 @@ theorem harmonicOnNhd_update_limUnder_of_isBoundedUnder [DecidableEq E]
     exact update_of_ne hy _ _
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Removable singularity theorem for harmonic functions.** In dimension at least two, a
-function harmonic on a punctured neighbourhood of `a` and bounded near `a` has a limit at `a`. -/
+/-- *Removable singularity theorem for harmonic functions.* In dimension at least two, a function
+harmonic on a punctured neighbourhood of {lean}`a` and bounded near {lean}`a` has a limit at
+{lean}`a`. -/
 theorem tendsto_limUnder_of_harmonicAt_of_isBoundedUnder (hE : 2 ≤ Module.finrank ℝ E)
     (hu : ∀ᶠ x in 𝓝[≠] a, HarmonicAt u x)
     (hb : IsBoundedUnder (· ≤ ·) (𝓝[≠] a) fun x ↦ |u x|) :
@@ -328,9 +340,9 @@ theorem tendsto_limUnder_of_harmonicAt_of_isBoundedUnder (hE : 2 ≤ Module.finr
   exact continuousAt_update_same.1 (H a (mem_of_mem_nhds hu)).1.continuousAt
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Singularities with a limit are removable.** In dimension at least two, a function harmonic
-on `s \ {a}`, for a neighbourhood `s` of `a`, that tends to `b` at `a` is harmonic on `s` once its
-value at `a` is set to `b`. -/
+/-- *Singularities with a limit are removable.* In dimension at least two, a function harmonic on
+{lean}`s \ {a}`, for a neighbourhood {lean}`s` of {lean}`a`, that tends to {lean}`b` at {lean}`a` is
+harmonic on {lean}`s` once its value at {lean}`a` is set to {lean}`b`. -/
 theorem harmonicOnNhd_update_of_tendsto [DecidableEq E] (hE : 2 ≤ Module.finrank ℝ E) {b : ℝ}
     (hs : s ∈ 𝓝 a) (hu : HarmonicOnNhd u (s \ {a})) (hb : Tendsto u (𝓝[≠] a) (𝓝 b)) :
     HarmonicOnNhd (update u a b) s := by
@@ -339,9 +351,9 @@ theorem harmonicOnNhd_update_of_tendsto [DecidableEq E] (hE : 2 ≤ Module.finra
     harmonicOnNhd_update_limUnder_of_isBoundedUnder hE hs hu hb.abs.isBoundedUnder_le
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Removable singularity theorem for harmonic functions.** In dimension at least two, let `s`
-be a neighbourhood of `a` and let `u` be harmonic and bounded on `s \ {a}`. Then `u` redefined to
-be `limUnder (𝓝[≠] a) u` at `a` is harmonic on `s`. -/
+/-- *Removable singularity theorem for harmonic functions.* In dimension at least two, let {lean}`s`
+be a neighbourhood of {lean}`a` and let {lean}`u` be harmonic and bounded on {lean}`s \ {a}`. Then
+{lean}`u` redefined to be {lean}`limUnder (𝓝[≠] a) u` at {lean}`a` is harmonic on {lean}`s`. -/
 theorem harmonicOnNhd_update_limUnder_of_bddAbove [DecidableEq E] (hE : 2 ≤ Module.finrank ℝ E)
     (hs : s ∈ 𝓝 a) (hu : HarmonicOnNhd u (s \ {a}))
     (hb : BddAbove ((fun x ↦ |u x|) '' (s \ {a}))) :
@@ -350,8 +362,8 @@ theorem harmonicOnNhd_update_limUnder_of_bddAbove [DecidableEq E] (hE : 2 ≤ Mo
     (hb.isBoundedUnder (sdiff_mem_nhdsWithin_compl hs {a}))
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- In dimension at least two, a function harmonic on a punctured neighbourhood `s \ {a}` of `a`
-is harmonic on `s` exactly when it is continuous at `a`. -/
+/-- In dimension at least two, a function harmonic on a punctured neighbourhood {lean}`s \ {a}` of
+{lean}`a` is harmonic on {lean}`s` exactly when it is continuous at {lean}`a`. -/
 theorem harmonicOnNhd_sdiff_singleton_and_continuousAt_iff (hE : 2 ≤ Module.finrank ℝ E)
     (hs : s ∈ 𝓝 a) : HarmonicOnNhd u (s \ {a}) ∧ ContinuousAt u a ↔ HarmonicOnNhd u s := by
   classical
@@ -402,10 +414,10 @@ private theorem exists_harmonicOnNhd_ball_eqOn_of_tendsto (hE : 3 ≤ Module.fin
       (fun y hy _ ↦ (hv0 (hfr ▸ hy)).le) x ⟨subset_closure hx.1, hx.2⟩
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Removable isolated singularities under subfundamental growth.** In dimension at least
-three, if `u` is harmonic on a punctured neighbourhood `s \ {a}` and
-`‖x - a‖ ^ (dim E - 2) * u x → 0` as `x → a`, `x ≠ a`, then it has a harmonic extension to `s`.
-No condition is imposed on its original value at `a`. -/
+/-- *Removable isolated singularities under subfundamental growth.* In dimension at least three, if
+{lean}`u` is harmonic on a punctured neighbourhood {lean}`s \ {a}` and
+$`\|x - a\|^{\dim E - 2} u(x) \to 0` as $`x \to a`, $`x \ne a`, then it has a harmonic extension to
+{lean}`s`. No condition is imposed on its original value at {lean}`a`. -/
 theorem exists_harmonicOnNhd_eqOn_of_tendsto (hE : 3 ≤ Module.finrank ℝ E)
     (hs : s ∈ 𝓝 a) (hu : HarmonicOnNhd u (s \ {a}))
     (ht : Tendsto (fun x ↦ ‖x - a‖ ^ (Module.finrank ℝ E - 2 : ℝ) * u x)

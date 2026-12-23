@@ -9,24 +9,27 @@ public import TauCeti.Analysis.InnerProductSpace.LinearDistortion
 import TauCeti.Analysis.InnerProductSpace.LinearDistortion.Comparison
 import TauCeti.Analysis.InnerProductSpace.SingularValues.Planar
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of linear distortion
 
-Worked examples of the outer and inner distortions `q_O`, `q_I` of a linear map
-(`Orientation.outerDistortion`, `Orientation.innerDistortion`). The shear `[[1, t], [0, 1]]`, in an
-orthonormal basis of an inner product plane with any orientation, has squared singular values
-`(2 + t² ± |t| √(t² + 4)) / 2`
-(`Matrix.sq_singularValues_toLin_shear_fin_two`) and oriented Jacobian `1`
-(`TauCeti.LinearDistortionExamples.orientedJacobian_shear`), so
-`q_O = q_I = (2 + t² + |t| √(t² + 4)) / 2`, which is `(3 + √5) / 2` for `t = 1`
-(`TauCeti.LinearDistortionExamples.outerDistortion_shear`,
-`TauCeti.LinearDistortionExamples.innerDistortion_shear`).
+Worked examples of the outer and inner distortions $`q_O`, $`q_I` of a linear map
+({name}`Orientation.outerDistortion`, {name}`Orientation.innerDistortion`). The shear
+$`[[1, t], [0, 1]]`, in an orthonormal basis of an inner product plane with any orientation, has
+squared singular values $`(2 + t^2 \pm |t| \sqrt{t^2 + 4}) / 2`
+({name}`Matrix.sq_singularValues_toLin_shear_fin_two`) and oriented Jacobian $`1`
+({forward}`TauCeti.LinearDistortionExamples.orientedJacobian_shear`), so
+$`q_O = q_I = (2 + t^2 + |t| \sqrt{t^2 + 4}) / 2`, which is $`(3 + \sqrt{5}) / 2` for $`t = 1`
+({forward}`TauCeti.LinearDistortionExamples.outerDistortion_shear`,
+{forward}`TauCeti.LinearDistortionExamples.innerDistortion_shear`).
 
-A positive multiple `c U` of an orientation-preserving isometric isomorphism has
-`q_O = q_I = q_S = 1`: this is `Orientation.outerDistortion_smul_linearIsometry`,
-`Orientation.innerDistortion_smul_linearIsometryEquiv` and
-`Orientation.hilbertSchmidtDistortion_smul_linearIsometry`.
+A positive multiple $`c U` of an orientation-preserving isometric isomorphism has
+$`q_O = q_I = q_S = 1`: this is {name}`Orientation.outerDistortion_smul_linearIsometry`,
+{name}`Orientation.innerDistortion_smul_linearIsometryEquiv` and
+{name (scope := "TauCeti.Analysis.InnerProductSpace.LinearDistortion.HilbertSchmidt")}`Orientation.hilbertSchmidtDistortion_smul_linearIsometry`.
 -/
 
 public section
@@ -44,15 +47,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   (o : Orientation ℝ E (Fin 2)) (e : OrthonormalBasis (Fin 2) ℝ E)
 
 omit [FiniteDimensional ℝ E] in
-/-- The shear `[[1, t], [0, 1]]` (in an orthonormal basis) of an inner product plane has oriented
-Jacobian `1` for any orientation of the plane. -/
+/-- The shear $`[[1, t], [0, 1]]` (in an orthonormal basis) of an inner product plane has oriented
+Jacobian $`1` for any orientation of the plane. -/
 theorem orientedJacobian_shear [Fact (finrank ℝ E = 2)] (t : ℝ) :
     o.orientedJacobian o (toLin e.toBasis e.toBasis !![1, t; 0, 1]) = 1 := by
   rw [Orientation.orientedJacobian_self, det_toLin, det_fin_two_of]
   norm_num
 
-/-- **The shear `[[1, t], [0, 1]]`** (in an orthonormal basis) of an inner product plane has
-`q_O = (2 + t² + |t| √(t² + 4)) / 2` for any orientation of the plane. -/
+/-- *The shear $`[[1, t], [0, 1]]`* (in an orthonormal basis) of an inner product plane has
+$`q_O = (2 + t^2 + |t| \sqrt{t^2 + 4}) / 2` for any orientation of the plane. -/
 theorem outerDistortion_shear [Fact (finrank ℝ E = 2)] (t : ℝ) :
     o.outerDistortion o (toLin e.toBasis e.toBasis !![1, t; 0, 1]) =
       ENNReal.ofReal ((2 + t ^ 2 + |t| * √(t ^ 2 + 4)) / 2) := by
@@ -61,9 +64,9 @@ theorem outerDistortion_shear [Fact (finrank ℝ E = 2)] (t : ℝ) :
     norm_toContinuousLinearMap_eq_singularValues_zero,
     (sq_singularValues_toLin_shear_fin_two e t).1, div_one]
 
-/-- **The shear `[[1, t], [0, 1]]`** (in an orthonormal basis) of an inner product plane has
-`q_I = 2 / (2 + t² - |t| √(t² + 4)) = (2 + t² + |t| √(t² + 4)) / 2` for any orientation of the
-plane. -/
+/-- *The shear $`[[1, t], [0, 1]]`* (in an orthonormal basis) of an inner product plane has
+$`q_I = 2 / (2 + t^2 - |t| \sqrt{t^2 + 4}) = (2 + t^2 + |t| \sqrt{t^2 + 4}) / 2` for any orientation
+of the plane. -/
 theorem innerDistortion_shear [Fact (finrank ℝ E = 2)] (t : ℝ) :
     o.innerDistortion o (toLin e.toBasis e.toBasis !![1, t; 0, 1]) =
       (2 + t ^ 2 + |t| * √(t ^ 2 + 4)) / 2 := by

@@ -13,87 +13,104 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Resolvent
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SubmoduleAdjoint
 
 import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of a Hilbert complex
 
-Let `d₀ : E →ₗ.[𝕜] F` and `d₁ : F →ₗ.[𝕜] G` be densely defined partial linear maps between Hilbert
-spaces, with `range d₀ ≤ ker d₁`: one segment of a Hilbert complex, such as the `L²` de Rham
-complex or the `L²` realization of an elliptic complex on a closed manifold. Its **Laplacian** at
-`F` is
+Let $`d_0 : E \to F` and $`d_1 : F \to G` over $`\Bbbk` be densely defined partial linear maps
+between Hilbert spaces, with $`\operatorname{range}(d_0) \le \ker(d_1)`: one segment of a Hilbert
+complex, such as the $`L^2` de Rham complex or the $`L^2` realization of an elliptic complex on a
+closed manifold. Its *Laplacian* at $`F` is
 
-`Δ = d₀†† d₀† + d₁† d₁` (`LinearPMap.hodgeLaplacian`),
+$`\Delta = d_0^{\dagger\dagger} d_0^\dagger + d_1^\dagger d_1`
+({forward}`LinearPMap.hodgeLaplacian`),
 
-on its maximal domain, the vectors `u ∈ dom d₀† ∩ dom d₁` with `d₀† u ∈ dom d₀††` and
-`d₁ u ∈ dom d₁†`. For densely defined, closable `d₀`, the double adjoint `d₀††` is its closure.
-For densely defined, closed `d₀`, one therefore has `d₀†† = d₀`. This is the unbounded
-counterpart of the bounded Laplacian
-`ContinuousLinearMap.hodgeLaplacian`.
+on its maximal domain, the vectors
+$`u \in \operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)` with
+$`d_0^\dagger u \in \operatorname{dom}(d_0^{\dagger\dagger})` and
+$`d_1 u \in \operatorname{dom}(d_1^\dagger)`. For densely defined, closable $`d_0`, the double
+adjoint $`d_0^{\dagger\dagger}` is its closure. For densely defined, closed $`d_0`, one therefore
+has $`d_0^{\dagger\dagger} = d_0`. This is the unbounded counterpart of the bounded Laplacian
+{name (scope := "TauCeti.Analysis.InnerProductSpace.HodgeLaplacian")}`ContinuousLinearMap.hodgeLaplacian`.
 
-If `d₀` is closable and `d₁` is densely defined, then for `u ∈ dom Δ` and
-`v ∈ dom d₀† ∩ dom d₁` the Laplacian satisfies
-`⟪Δ u, v⟫ = ⟪d₀† u, d₀† v⟫ + ⟪d₁ u, d₁ v⟫` (`LinearPMap.inner_hodgeLaplacian`), so it is
-nonnegative and its kernel is the harmonic space `ker d₁ ⊓ ker d₀†`
-(`LinearPMap.ker_hodgeLaplacian`).
+If $`d_0` is closable and $`d_1` is densely defined, then for $`u \in \operatorname{dom}(\Delta)`
+and $`v \in \operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)` the Laplacian satisfies
+$`\langle \Delta u, v \rangle = \langle d_0^\dagger u, d_0^\dagger v \rangle + \langle d_1 u, d_1 v \rangle`
+({forward}`LinearPMap.inner_hodgeLaplacian`), so it is nonnegative and its kernel is the harmonic
+space $`\ker(d_1) \sqcap \ker(d_0^\dagger)` ({forward}`LinearPMap.ker_hodgeLaplacian`).
 
-The main result is that **the Laplacian is self-adjoint** when `d₀` is closable and `d₁` is closed
-(`LinearPMap.isSelfAdjoint_hodgeLaplacian`). The proof writes `Δ = T†T` for the closed operator
-`T u = (d₀† u, d₁ u)` from `F` to the Hilbert direct sum `E ⊕ G`, on `dom d₀† ∩ dom d₁`, and applies
-von Neumann's theorem `LinearPMap.isSelfAdjoint_adjointComp`. The general adjoint lemmas for
-`x ↦ (f x, g x)` (`LinearPMap.adjoint_withLpProd_apply_toLp`) show that `T†` acts by
-`(a, b) ↦ d₀†† a + d₁† b` on `dom d₀†† × dom d₁†`. That this is all of `dom T†` is where the
-complex property enters: the orthogonal projection `P` onto the closed subspace `ker d₁` preserves
-`dom d₀†` and `d₀†`, since `(ker d₁)ᗮ ≤ (range d₀)ᗮ = ker d₀†`. Testing `T†` against `P v` and
-against `v - P v` separates its two components. The same projection shows that `dom d₀† ∩ dom d₁`
-is dense (`LinearPMap.dense_adjoint_domain_inf_domain`).
+The main result is that *the Laplacian is self-adjoint* when $`d_0` is closable and $`d_1` is closed
+({forward}`LinearPMap.isSelfAdjoint_hodgeLaplacian`). The proof writes $`\Delta = T^\dagger T` for
+the closed operator $`T u = (d_0^\dagger u, d_1 u)` from $`F` to the Hilbert direct sum
+$`E \oplus G`, on $`\operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)`, and applies von
+Neumann's theorem {name}`LinearPMap.isSelfAdjoint_adjointComp`. The general adjoint lemmas for
+$`x \mapsto (f x, g x)` ({name}`LinearPMap.adjoint_withLpProd_apply_toLp`) show that $`T^\dagger`
+acts by $`(a, b) \mapsto d_0^{\dagger\dagger} a + d_1^\dagger b` on
+$`\operatorname{dom}(d_0^{\dagger\dagger}) \times \operatorname{dom}(d_1^\dagger)`. That this is all
+of $`\operatorname{dom}(T^\dagger)` is where the complex property enters: the orthogonal projection
+$`P` onto the closed subspace $`\ker d_1` preserves $`\operatorname{dom}(d_0^\dagger)` and
+$`d_0^\dagger`, since $`(\ker d_1)^\perp \le (\operatorname{range} d_0)^\perp = \ker d_0^\dagger`.
+Testing $`T^\dagger` against $`P v` and against $`v - P v` separates its two components. The same
+projection shows that $`\operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)` is dense
+({name}`LinearPMap.dense_adjoint_domain_inf_domain`).
 
-If moreover the complex has the compactness property `LinearPMap.CompactProperty` at `ε = id`,
-that is `dom d₀† ∩ dom d₁` with its graph norm embeds compactly into `F`, the Laplacian has
-**compact resolvent** (`LinearPMap.CompactProperty.hasCompactResolvent_hodgeLaplacian`): the
-resolvent `(1 + Δ)⁻¹` maps the unit ball into the graph-norm unit ball. Over `ℂ`, the Green
-operator `LinearPMap.greenOperator` of the Laplacian then inverts it on the orthogonal complement
-of the finite-dimensional harmonic space, and `Δ u = f` is solvable exactly when `f` is orthogonal
-to the harmonic space (`LinearPMap.CompactProperty.range_hodgeLaplacian`). Indeed, whenever the
-Laplacian has closed range, its range is the orthogonal complement of the harmonic space
-(`LinearPMap.range_hodgeLaplacian_of_isClosed_range`), since it is self-adjoint with kernel the
-harmonic space.
+If moreover the complex has the compactness property {name}`LinearPMap.CompactProperty` at
+$`\varepsilon = id`, that is $`\operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)` with
+its graph norm embeds compactly into $`F`, the Laplacian has *compact resolvent*
+({forward}`LinearPMap.CompactProperty.hasCompactResolvent_hodgeLaplacian`): the resolvent
+$`(1 + \Delta)^{-1}` maps the unit ball into the graph-norm unit ball. Over $`\mathbb{C}`, the Green
+operator {name}`LinearPMap.greenOperator` of the Laplacian then inverts it on the orthogonal
+complement of the finite-dimensional harmonic space, and $`\Delta u = f` is solvable exactly when
+$`f` is orthogonal to the harmonic space
+({forward}`LinearPMap.CompactProperty.range_hodgeLaplacian`). Indeed, whenever the Laplacian has
+closed range, its range is the orthogonal complement of the harmonic space
+({forward}`LinearPMap.range_hodgeLaplacian_of_isClosed_range`), since it is self-adjoint with kernel
+the harmonic space.
 
 ## Main results
 
-* `LinearPMap.hodgeLaplacian`: the Laplacian `d₀†† d₀† + d₁† d₁` on its maximal domain, with
-  `LinearPMap.mem_hodgeLaplacian_domain`, `LinearPMap.hodgeLaplacian_apply` and
-  `LinearPMap.mem_graph_hodgeLaplacian_iff`.
-* `LinearPMap.inner_hodgeLaplacian` and `LinearPMap.re_inner_hodgeLaplacian_self`: for closable
-  `d₀` and densely defined `d₁`, its quadratic form is `‖d₀† u‖² + ‖d₁ u‖²`.
-* `LinearPMap.ker_hodgeLaplacian`: for closable `d₀` and densely defined `d₁`, its kernel is the
-  harmonic space.
-* `LinearPMap.isSelfAdjoint_hodgeLaplacian`: it is self-adjoint, and
-  `LinearPMap.neg_one_mem_continuousResolventSet_hodgeLaplacian`: so `-1` lies in its resolvent set.
-* `LinearPMap.norm_le_one_of_norm_add_hodgeLaplacian_apply_le_one`: `‖u + Δ u‖ ≤ 1` bounds the
-  graph norm of `u`, so `(1 + Δ)⁻¹` maps the unit ball into the graph-norm unit ball.
-* `LinearPMap.range_hodgeLaplacian_of_isClosed_range`: if the Laplacian has closed range, its
-  range is the orthogonal complement of the harmonic space.
-* `LinearPMap.CompactProperty.hasCompactResolvent_hodgeLaplacian`: the compactness property gives a
-  compact resolvent.
-* `LinearPMap.CompactProperty.range_hodgeLaplacian`: then its range is the orthogonal complement of
-  the harmonic space.
-* `LinearPMap.starProjection_harmonicSpace_add_adjointComp_add_adjointComp_greenOperator`: over
-  `ℂ`, the Green operator `G` of the Laplacian **gives the Hodge splitting**
-  `f = Π f + d₀†† d₀† G f + d₁† d₁ G f`, with `Π` the orthogonal projection onto the harmonic
-  space. The second and third summands are the orthogonal projections of `f` onto the closures of
-  the ranges of `d₀` and of `d₁†`
-  (`LinearPMap.starProjection_topologicalClosure_range_eq_adjointComp_greenOperator` and
-  `LinearPMap.starProjection_topologicalClosure_range_adjoint_eq_adjointComp_greenOperator`).
+* {forward}`LinearPMap.hodgeLaplacian`: the Laplacian
+  $`d_0^{\dagger\dagger} d_0^\dagger + d_1^\dagger d_1` on its maximal domain, with
+  {forward}`LinearPMap.mem_hodgeLaplacian_domain`, {forward}`LinearPMap.hodgeLaplacian_apply` and
+  {forward}`LinearPMap.mem_graph_hodgeLaplacian_iff`.
+* {forward}`LinearPMap.inner_hodgeLaplacian` and {forward}`LinearPMap.re_inner_hodgeLaplacian_self`:
+  for closable $`d_0` and densely defined $`d_1`, its quadratic form is
+  $`\|d_0^\dagger u\|^2 + \|d_1 u\|^2`.
+* {forward}`LinearPMap.ker_hodgeLaplacian`: for closable $`d_0` and densely defined $`d_1`, its
+  kernel is the harmonic space.
+* {forward}`LinearPMap.isSelfAdjoint_hodgeLaplacian`: it is self-adjoint, and
+  {forward}`LinearPMap.neg_one_mem_continuousResolventSet_hodgeLaplacian`: so $`-1` lies in its
+  resolvent set.
+* {forward}`LinearPMap.norm_le_one_of_norm_add_hodgeLaplacian_apply_le_one`:
+  $`\|u + \Delta u\| \le 1` bounds the graph norm of $`u`, so $`(1 + \Delta)^{-1}` maps the unit
+  ball into the graph-norm unit ball.
+* {forward}`LinearPMap.range_hodgeLaplacian_of_isClosed_range`: if the Laplacian has closed range,
+  its range is the orthogonal complement of the harmonic space.
+* {forward}`LinearPMap.CompactProperty.hasCompactResolvent_hodgeLaplacian`: the compactness property
+  gives a compact resolvent.
+* {forward}`LinearPMap.CompactProperty.range_hodgeLaplacian`: then its range is the orthogonal
+  complement of the harmonic space.
+* {forward}`LinearPMap.starProjection_harmonicSpace_add_adjointComp_add_adjointComp_greenOperator`:
+  over $`\mathbb{C}`, the Green operator $`G` of the Laplacian *gives the Hodge splitting*
+  $`f = \Pi f + d_0^{\dagger\dagger} d_0^\dagger G f + d_1^\dagger d_1 G f`, with $`\Pi` the
+  orthogonal projection onto the harmonic space. The second and third summands are the orthogonal
+  projections of $`f` onto the closures of the ranges of $`d_0` and of $`d_1^\dagger`
+  ({forward}`LinearPMap.starProjection_topologicalClosure_range_eq_adjointComp_greenOperator` and
+  {forward}`LinearPMap.starProjection_topologicalClosure_range_adjoint_eq_adjointComp_greenOperator`).
 
 ## References
 
-* Chris Birkbeck gave a [counterexample](https://github.com/TauCetiProject/TauCetiReviewSite/issues/1257)
-  showing why replacing `d₀††` with `d₀` can change the domain of the Laplacian.
-* J. Brüning, M. Lesch, *Hilbert complexes*, J. Funct. Anal. 108 (1992), §2.
+* Chris Birkbeck gave a
+  [counterexample](https://github.com/TauCetiProject/TauCetiReviewSite/issues/1257) showing why
+  replacing $`d_0^{\dagger\dagger}` with $`d_0` can change the domain of the Laplacian.
+* J. Brüning, M. Lesch, _Hilbert complexes_, J. Funct. Anal. 108 (1992), §2.
 * D. N. Arnold, R. S. Falk, R. Winther, *Finite element exterior calculus: from Hodge theory to
   numerical stability*, Bull. Amer. Math. Soc. 47 (2010), §3.1.
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §7.
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §7.
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §5 (Hodge theory of elliptic complexes and the Green operator).
 -/
 
@@ -119,17 +136,19 @@ section Laplacian
 variable {d₀ : E →ₗ.[𝕜] F} {d₁ : F →ₗ.[𝕜] G}
 
 variable (d₀ d₁) in
-/-- The **Laplacian** `d₀†† d₀† + d₁† d₁` of a pair of composable partial linear maps
-`d₀ : E →ₗ.[𝕜] F` and `d₁ : F →ₗ.[𝕜] G`, on its maximal domain. When `d₀` is closed and densely
-defined, the first summand is `d₀ d₀†`. -/
+/-- The *Laplacian* $`d_0^{\dagger\dagger} d_0^\dagger + d_1^\dagger d_1` of a pair of composable
+partial linear maps {lean}`d₀ : E →ₗ.[𝕜] F` and {lean}`d₁ : F →ₗ.[𝕜] G`, on its maximal domain. When
+{lean}`d₀` is closed and densely defined, the first summand is $`d_0 d_0^\dagger`. -/
 def hodgeLaplacian : F →ₗ.[𝕜] F :=
   d₀†.adjointComp + d₁.adjointComp
 
 theorem hodgeLaplacian_def : hodgeLaplacian d₀ d₁ = d₀†.adjointComp + d₁.adjointComp :=
   (rfl)
 
-/-- The domain of the Laplacian consists of the vectors `u ∈ dom d₀† ∩ dom d₁` with
-`d₀† u ∈ dom d₀††` and `d₁ u ∈ dom d₁†`. -/
+/-- The domain of the Laplacian consists of the vectors
+$`u \in \operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)` with
+$`d_0^\dagger u \in \operatorname{dom}(d_0^{\dagger\dagger})` and
+$`d_1 u \in \operatorname{dom}(d_1^\dagger)`. -/
 theorem mem_hodgeLaplacian_domain {u : F} :
     u ∈ (hodgeLaplacian d₀ d₁).domain ↔
       (∃ h₀ : u ∈ d₀†.domain, d₀† ⟨u, h₀⟩ ∈ d₀††.domain) ∧
@@ -137,33 +156,34 @@ theorem mem_hodgeLaplacian_domain {u : F} :
   rw [hodgeLaplacian_def, add_domain, Submodule.mem_inf, mem_adjointComp_domain,
     mem_adjointComp_domain]
 
-/-- Every vector in the domain of the Laplacian lies in the domain of `d₀†† d₀†`. -/
+/-- Every vector in the domain of the Laplacian lies in the domain of
+$`d_0^{\dagger\dagger} d_0^\dagger`. -/
 theorem hodgeLaplacian_domain_le_adjointComp_adjoint_domain :
     (hodgeLaplacian d₀ d₁).domain ≤ d₀†.adjointComp.domain :=
   inf_le_left
 
-/-- Every vector in the domain of the Laplacian lies in the domain of `d₁† d₁`. -/
+/-- Every vector in the domain of the Laplacian lies in the domain of $`d_1^\dagger d_1`. -/
 theorem hodgeLaplacian_domain_le_adjointComp_domain :
     (hodgeLaplacian d₀ d₁).domain ≤ d₁.adjointComp.domain :=
   inf_le_right
 
-/-- Every vector in the domain of the Laplacian lies in the domain of `d₀†`. -/
+/-- Every vector in the domain of the Laplacian lies in the domain of {lean}`d₀†`. -/
 theorem hodgeLaplacian_domain_le_adjoint_domain : (hodgeLaplacian d₀ d₁).domain ≤ d₀†.domain :=
   hodgeLaplacian_domain_le_adjointComp_adjoint_domain.trans (adjointComp_domain_le _)
 
-/-- Every vector in the domain of the Laplacian lies in the domain of `d₁`. -/
+/-- Every vector in the domain of the Laplacian lies in the domain of {lean}`d₁`. -/
 theorem hodgeLaplacian_domain_le_domain : (hodgeLaplacian d₀ d₁).domain ≤ d₁.domain :=
   hodgeLaplacian_domain_le_adjointComp_domain.trans (adjointComp_domain_le _)
 
-/-- The Laplacian is the sum of `d₀†† d₀†` and `d₁† d₁`. -/
+/-- The Laplacian is the sum of $`d_0^{\dagger\dagger} d_0^\dagger` and $`d_1^\dagger d_1`. -/
 theorem hodgeLaplacian_apply (u : (hodgeLaplacian d₀ d₁).domain) :
     hodgeLaplacian d₀ d₁ u =
       d₀†.adjointComp ⟨u, hodgeLaplacian_domain_le_adjointComp_adjoint_domain u.property⟩ +
         d₁.adjointComp ⟨u, hodgeLaplacian_domain_le_adjointComp_domain u.property⟩ :=
   add_apply _ _ u
 
-/-- `(x, z)` lies on the graph of the Laplacian exactly when `z = b + w` for `a = d₀† x`,
-`b = d₀†† a`, `v = d₁ x` and `w = d₁† v`. -/
+/-- $`(x, z)` lies on the graph of the Laplacian exactly when $`z = b + w` for $`a = d_0^\dagger x`,
+$`b = d_0^{\dagger\dagger} a`, $`v = d_1 x` and $`w = d_1^\dagger v`. -/
 theorem mem_graph_hodgeLaplacian_iff {x z : F} :
     (x, z) ∈ (hodgeLaplacian d₀ d₁).graph ↔ ∃ a b v w, (x, a) ∈ d₀†.graph ∧
       (a, b) ∈ d₀††.graph ∧ (x, v) ∈ d₁.graph ∧ (v, w) ∈ d₁†.graph ∧ b + w = z := by
@@ -174,8 +194,10 @@ theorem mem_graph_hodgeLaplacian_iff {x z : F} :
   · rintro ⟨a, b, v, w, hxa, hab, hxv, hvw, rfl⟩
     exact ⟨b, w, ⟨a, hxa, hab⟩, ⟨v, hxv, hvw⟩, rfl⟩
 
-/-- **The quadratic form of the Laplacian.** For `u` in the domain of the Laplacian and
-`v ∈ dom d₀† ∩ dom d₁`, `⟪Δ u, v⟫ = ⟪d₀† u, d₀† v⟫ + ⟪d₁ u, d₁ v⟫`. -/
+/-- *The quadratic form of the Laplacian.* For {lean}`u` in the domain of the Laplacian and
+$`v \in \operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)`,
+$`\langle \Delta u, v \rangle = \langle d_0^\dagger u, d_0^\dagger v \rangle + \langle d_1 u, d_1 v \rangle`.
+-/
 theorem inner_hodgeLaplacian (hc₀ : d₀.IsClosable) (hd₁ : Dense (d₁.domain : Set F))
     (u : (hodgeLaplacian d₀ d₁).domain) {v : F} (h₀ : v ∈ d₀†.domain) (h₁ : v ∈ d₁.domain) :
     ⟪hodgeLaplacian d₀ d₁ u, v⟫ =
@@ -184,8 +206,8 @@ theorem inner_hodgeLaplacian (hc₀ : d₀.IsClosable) (hd₁ : Dense (d₁.doma
   rw [hodgeLaplacian_apply, inner_add_left, inner_adjointComp (dense_adjoint_domain hc₀) _ h₀,
     inner_adjointComp hd₁ _ h₁]
 
-/-- The quadratic form of the Laplacian is `‖d₀† u‖² + ‖d₁ u‖²`; in particular the Laplacian is
-nonnegative. -/
+/-- The quadratic form of the Laplacian is $`\|d_0^\dagger u\|^2 + \|d_1 u\|^2`; in particular the
+Laplacian is nonnegative. -/
 theorem re_inner_hodgeLaplacian_self (hc₀ : d₀.IsClosable) (hd₁ : Dense (d₁.domain : Set F))
     (u : (hodgeLaplacian d₀ d₁).domain) :
     RCLike.re ⟪hodgeLaplacian d₀ d₁ u, (u : F)⟫ =
@@ -195,7 +217,7 @@ theorem re_inner_hodgeLaplacian_self (hc₀ : d₀.IsClosable) (hd₁ : Dense (d
     (hodgeLaplacian_domain_le_domain u.property), _root_.map_add, inner_self_eq_norm_sq,
     inner_self_eq_norm_sq]
 
-/-- **The kernel of the Laplacian is the harmonic space** `ker d₁ ⊓ ker d₀†`. -/
+/-- *The kernel of the Laplacian is the harmonic space* {lean}`ker d₁ ⊓ ker d₀†`. -/
 theorem ker_hodgeLaplacian (hc₀ : d₀.IsClosable) (hd₁ : Dense (d₁.domain : Set F)) :
     (hodgeLaplacian d₀ d₁).ker = harmonicSpace d₀ d₁ := by
   ext u
@@ -233,7 +255,7 @@ section SelfAdjoint
 variable {d₀ : E →ₗ.[𝕜] F} {d₁ : F →ₗ.[𝕜] G}
 
 omit [CompleteSpace F] in
-/-- The orthogonal projection `P` onto `ker d₁` does not change `d₀†`. -/
+/-- The orthogonal projection $`P` onto {lean}`ker d₁` does not change {lean}`d₀†`. -/
 private theorem adjoint_apply_starProjection (hd₀ : Dense (d₀.domain : Set E))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) [d₁.ker.HasOrthogonalProjection]
     (v : d₀†.domain) :
@@ -245,7 +267,7 @@ private theorem adjoint_apply_starProjection (hd₀ : Dense (d₀.domain : Set E
     Subtype.ext (by simp)
   rw [e, map_sub, (coe_mem_ker_iff (x := ⟨_, d₀†.ker_le_domain hk⟩)).1 hk, sub_zero]
 
-/-- The domain `dom d₀† ∩ dom d₁` of `T` is dense. -/
+/-- The domain $`\operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)` of $`T` is dense. -/
 private theorem dense_withLpProd_adjoint_domain (hd₀ : Dense (d₀.domain : Set E))
     (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -253,7 +275,8 @@ private theorem dense_withLpProd_adjoint_domain (hd₀ : Dense (d₀.domain : Se
   rw [withLpProd_domain]
   exact dense_adjoint_domain_inf_domain hd₀ hc₀ hc₁ hd₁ hcomplex
 
-/-- **The adjoint of `T`.** The domain of `T†` is `dom d₀†† × dom d₁†`. -/
+/-- *The adjoint of $`T`.* The domain of $`T^\dagger` is
+$`\operatorname{dom}(d_0^{\dagger\dagger}) \times \operatorname{dom}(d_1^\dagger)`. -/
 private theorem toLp_mem_adjoint_withLpProd_domain_iff (hd₀ : Dense (d₀.domain : Set E))
     (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) {a : E} {b : G} :
@@ -299,7 +322,7 @@ private theorem toLp_mem_adjoint_withLpProd_domain_iff (hd₀ : Dense (d₀.doma
   · rintro ⟨ha, hb⟩
     exact toLp_mem_adjoint_withLpProd_domain (dense_adjoint_domain hc₀) hd₁ ha hb
 
-/-- The Laplacian is `T†T`. -/
+/-- The Laplacian is $`T^\dagger T`. -/
 private theorem hodgeLaplacian_eq_adjointComp_withLpProd (hd₀ : Dense (d₀.domain : Set E))
     (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -322,9 +345,10 @@ private theorem hodgeLaplacian_eq_adjointComp_withLpProd (hd₀ : Dense (d₀.do
     exact (adjoint_withLpProd_apply_toLp
       (dense_withLpProd_adjoint_domain hd₀ hc₀ hc₁ hd₁ hcomplex) h₀' h₁').symm
 
-/-- **The Laplacian of a Hilbert complex is self-adjoint.** For `d₀` densely defined and
-closable, `d₁` closed and densely defined and `range d₀ ≤ ker d₁`, the Laplacian
-`d₀†† d₀† + d₁† d₁` on its maximal domain is self-adjoint. -/
+/-- *The Laplacian of a Hilbert complex is self-adjoint.* For {lean}`d₀` densely defined and
+closable, {lean}`d₁` closed and densely defined and $`\operatorname{range}(d_0) \le \ker(d_1)`, the
+Laplacian $`d_0^{\dagger\dagger} d_0^\dagger + d_1^\dagger d_1` on its maximal domain is
+self-adjoint. -/
 theorem isSelfAdjoint_hodgeLaplacian [CompleteSpace G] (hd₀ : Dense (d₀.domain : Set E))
     (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -333,11 +357,12 @@ theorem isSelfAdjoint_hodgeLaplacian [CompleteSpace G] (hd₀ : Dense (d₀.doma
   exact isSelfAdjoint_adjointComp _ (IsClosed.withLpProd (adjoint_isClosed hd₀) hc₁)
     (dense_withLpProd_adjoint_domain hd₀ hc₀ hc₁ hd₁ hcomplex)
 
-/-- **A Laplacian with closed range maps onto the complement of the harmonic space.** For `d₀`
-densely defined and closable, `d₁` closed and densely defined and `range d₀ ≤ ker d₁`, if the
-Laplacian `d₀†† d₀† + d₁† d₁` has closed range, then its range is the orthogonal complement of the
-harmonic space: `Δ u = f` has a solution exactly when `f` is orthogonal to every harmonic
-vector. -/
+/-- *A Laplacian with closed range maps onto the complement of the harmonic space.* For {lean}`d₀`
+densely defined and closable, {lean}`d₁` closed and densely defined and
+$`\operatorname{range}(d_0) \le \ker(d_1)`, if the Laplacian
+$`d_0^{\dagger\dagger} d_0^\dagger + d_1^\dagger d_1` has closed range, then its range is the
+orthogonal complement of the harmonic space: $`\Delta u = f` has a solution exactly when $`f` is
+orthogonal to every harmonic vector. -/
 theorem range_hodgeLaplacian_of_isClosed_range [CompleteSpace G] (hd₀ : Dense (d₀.domain : Set E))
     (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)
@@ -346,8 +371,8 @@ theorem range_hodgeLaplacian_of_isClosed_range [CompleteSpace G] (hd₀ : Dense 
   rw [← ker_hodgeLaplacian hc₀ hd₁]
   exact (isSelfAdjoint_hodgeLaplacian hd₀ hc₀ hc₁ hd₁ hcomplex).range_eq_orthogonal_ker hR
 
-/-- **`1 + Δ` is invertible**: the Laplacian is self-adjoint and nonnegative, so `-1` lies in its
-resolvent set. -/
+/-- *$`1 + \Delta` is invertible*: the Laplacian is self-adjoint and nonnegative, so $`-1` lies in
+its resolvent set. -/
 theorem neg_one_mem_continuousResolventSet_hodgeLaplacian [CompleteSpace G]
     (hd₀ : Dense (d₀.domain : Set E)) (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed)
     (hd₁ : Dense (d₁.domain : Set F)) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -357,8 +382,10 @@ theorem neg_one_mem_continuousResolventSet_hodgeLaplacian [CompleteSpace G]
       (γ := 0) (t := -1)
     (fun x ↦ by rw [zero_mul, re_inner_hodgeLaplacian_self hc₀ hd₁]; positivity) (by norm_num)
 
-/-- **The graph-norm bound for `(1 + Δ)⁻¹`.** If `‖u + Δ u‖ ≤ 1`, then `u`, `d₀† u` and `d₁ u` all
-have norm at most one: `‖u‖² + ‖d₀† u‖² + ‖d₁ u‖² = re ⟪u + Δ u, u⟫ ≤ ‖u‖`. -/
+/-- *The graph-norm bound for $`(1 + \Delta)^{-1}`.* If $`\|u + \Delta u\| \le 1`, then {lean}`u`,
+$`d_0^\dagger u` and $`d_1 u` all have norm at most one:
+$`\|u\|^2 + \|d_0^\dagger u\|^2 + \|d_1 u\|^2 = \operatorname{re} \langle u + \Delta u, u \rangle \le \|u\|`.
+-/
 theorem norm_le_one_of_norm_add_hodgeLaplacian_apply_le_one (hc₀ : d₀.IsClosable)
     (hd₁ : Dense (d₁.domain : Set F)) (u : (hodgeLaplacian d₀ d₁).domain)
     (hu : ‖(u : F) + hodgeLaplacian d₀ d₁ u‖ ≤ 1) :
@@ -378,10 +405,11 @@ theorem norm_le_one_of_norm_add_hodgeLaplacian_apply_le_one (hc₀ : d₀.IsClos
   have hule : ‖(u : F)‖ ≤ 1 := by nlinarith
   exact ⟨hule, by nlinarith, by nlinarith⟩
 
-/-- **Compact resolvent from the compactness property.** If a Hilbert complex has the
-compactness property at `ε = id`, so that `dom d₀† ∩ dom d₁` with its graph norm embeds compactly
-into `F`, then its Laplacian has compact resolvent: `(1 + Δ)⁻¹` maps the unit ball into the unit
-ball of the graph norm. -/
+/-- *Compact resolvent from the compactness property.* If a Hilbert complex has the compactness
+property at $`\varepsilon = id`, so that
+$`\operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)` with its graph norm embeds compactly
+into {lean}`F`, then its Laplacian has compact resolvent: $`(1 + \Delta)^{-1}` maps the unit ball
+into the unit ball of the graph norm. -/
 theorem CompactProperty.hasCompactResolvent_hodgeLaplacian [CompleteSpace G]
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F)) (hd₀ : Dense (d₀.domain : Set E))
     (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
@@ -407,7 +435,7 @@ theorem CompactProperty.hasCompactResolvent_hodgeLaplacian [CompleteSpace G]
 
 end SelfAdjoint
 
-/-! ### The range over `ℂ` -/
+/-! ### The range over $`\mathbb{C}` -/
 
 section Complex
 
@@ -417,9 +445,9 @@ variable {E F G : Type*}
   [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
   {d₀ : E →ₗ.[ℂ] F} {d₁ : F →ₗ.[ℂ] G}
 
-/-- **Solvability of `Δ u = f`.** For a complex Hilbert complex with the compactness property at
-`ε = id`, the range of the Laplacian is the orthogonal complement of the harmonic space: `Δ u = f`
-has a solution exactly when `f` is orthogonal to every harmonic vector. -/
+/-- *Solvability of $`\Delta u = f`.* For a complex Hilbert complex with the compactness property at
+$`\varepsilon = id`, the range of the Laplacian is the orthogonal complement of the harmonic space:
+$`\Delta u = f` has a solution exactly when $`f` is orthogonal to every harmonic vector. -/
 theorem CompactProperty.range_hodgeLaplacian
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id ℂ F)) (hd₀ : Dense (d₀.domain : Set E))
     (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
@@ -448,9 +476,11 @@ theorem HasCompactResolvent.hasOrthogonalProjection_harmonicSpace
     (harmonicSpace d₀ d₁).HasOrthogonalProjection :=
   ker_hodgeLaplacian hc₀ hd₁ ▸ hres.hasOrthogonalProjection_ker
 
-/-- **The Hodge splitting by the Green operator.** Let `Δ = d₀†† d₀† + d₁† d₁`, with `d₀` closable
-and `d₁` densely defined. If `Δ` is self-adjoint with compact resolvent, its Green operator `G`
-splits every `f ∈ F` as `f = Π f + d₀†† d₀† G f + d₁† d₁ G f`, where `Π` is the
+/-- *The Hodge splitting by the Green operator.* Let
+$`\Delta = d_0^{\dagger\dagger} d_0^\dagger + d_1^\dagger d_1`, with {lean}`d₀` closable and
+{lean}`d₁` densely defined. If $`\Delta` is self-adjoint with compact resolvent, its Green operator
+{lean}`G` splits every $`f \in F` as
+$`f = \Pi f + d_0^{\dagger\dagger} d_0^\dagger G f + d_1^\dagger d_1 G f`, where $`\Pi` is the
 orthogonal projection onto the harmonic space. -/
 theorem starProjection_harmonicSpace_add_adjointComp_add_adjointComp_greenOperator
     (hc₀ : d₀.IsClosable) (hd₁ : Dense (d₁.domain : Set F))
@@ -475,10 +505,11 @@ theorem starProjection_harmonicSpace_add_adjointComp_add_adjointComp_greenOperat
   rw [hodgeLaplacian_apply, hproj] at hG
   rw [add_assoc, hG, add_sub_cancel]
 
-/-- **The exact component of the Hodge splitting.** In a complex `range d₀ ≤ ker d₁`, with `d₀`
-densely defined and closable and `d₁` densely defined, if the Laplacian `Δ` is self-adjoint with
-compact resolvent, the orthogonal projection of `f` onto the closure of the range of `d₀` is
-`d₀†† d₀† G f`, for the Green operator `G` of `Δ`. -/
+/-- *The exact component of the Hodge splitting.* In a complex
+$`\operatorname{range}(d_0) \le \ker(d_1)`, with {lean}`d₀` densely defined and closable and
+{lean}`d₁` densely defined, if the Laplacian $`\Delta` is self-adjoint with compact resolvent, the
+orthogonal projection of {lean}`f` onto the closure of the range of {lean}`d₀` is
+$`d_0^{\dagger\dagger} d_0^\dagger G f`, for the Green operator {lean}`G` of $`\Delta`. -/
 theorem starProjection_topologicalClosure_range_eq_adjointComp_greenOperator
     (hd₀ : Dense (d₀.domain : Set E)) (hc₀ : d₀.IsClosable) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)
@@ -502,10 +533,11 @@ theorem starProjection_topologicalClosure_range_eq_adjointComp_greenOperator
       (isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint hd₁ hcomplex).symm
       (Submodule.le_topologicalClosure _ (adjointComp_mem_range_adjoint _ _))
 
-/-- **The coexact component of the Hodge splitting.** In a complex `range d₀ ≤ ker d₁`, with `d₀`
-densely defined and closable and `d₁` densely defined, if the Laplacian `Δ` is self-adjoint with
-compact resolvent, the orthogonal projection of `f` onto the closure of the range of `d₁†` is
-`d₁† d₁ G f`, for the Green operator `G` of `Δ`. -/
+/-- *The coexact component of the Hodge splitting.* In a complex
+$`\operatorname{range}(d_0) \le \ker(d_1)`, with {lean}`d₀` densely defined and closable and
+{lean}`d₁` densely defined, if the Laplacian $`\Delta` is self-adjoint with compact resolvent, the
+orthogonal projection of {lean}`f` onto the closure of the range of {lean}`d₁†` is
+$`d_1^\dagger d_1 G f`, for the Green operator {lean}`G` of $`\Delta`. -/
 theorem starProjection_topologicalClosure_range_adjoint_eq_adjointComp_greenOperator
     (hd₀ : Dense (d₀.domain : Set E)) (hc₀ : d₀.IsClosable) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)

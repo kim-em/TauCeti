@@ -10,51 +10,53 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Constructions
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Resolvent
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.OneAddSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-adjoint operators with compact resolvent
 
-Every nonreal scalar lies in the resolvent set of a self-adjoint partial linear map `D` on a
-Hilbert space. Hence `D` has compact resolvent exactly when `R(z) = (z - D)⁻¹` is compact at one,
-equivalently every, nonreal `z`; in particular exactly when `(D - i)⁻¹ = R(-i, -D)` is compact,
-which is the usual normalization for the Dirac operator of a spectral triple.
+Every nonreal scalar lies in the resolvent set of a self-adjoint partial linear map $`D` on a
+Hilbert space. Hence $`D` has compact resolvent exactly when $`R(z) = (z - D)^{-1}` is compact at
+one, equivalently every, nonreal $`z`; in particular exactly when $`(D - i)^{-1} = R(-i, -D)` is
+compact, which is the usual normalization for the Dirac operator of a spectral triple.
 
-On a complex Hilbert space the bounded inverse `K = (1 + D²)⁻¹` of `LinearPMap.invOneAddSq` is
-`R(i)* R(i)`, a positive injective operator, and it is compact when `D` has compact resolvent.
-Mathlib's spectral theorem for compact self-adjoint operators then applies to `K`: its eigenspaces
-for nonzero eigenvalues are finite-dimensional
-(`LinearPMap.HasCompactResolvent.finiteDimensional_eigenspace_invOneAddSq`, from
-`ContinuousLinearMap.finite_dimensional_eigenspace`) and, since `ker K = 0`, they span a dense
-subspace of the Hilbert space. Each of them lies in every iterated domain `D(Dⁿ)` and is
-invariant under `D`
-(`LinearPMap.eigenspace_invOneAddSq_le_domainPow`, `LinearPMap.apply_mem_eigenspace_invOneAddSq`).
-These are the ingredients for an orthonormal eigenbasis of `D`, obtained by diagonalizing `D` on
-each of these finite-dimensional invariant subspaces in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.Eigenbasis`.
+On a complex Hilbert space the bounded inverse $`K = (1 + D^2)^{-1}` of
+{name}`LinearPMap.invOneAddSq` is $`R(i)^* R(i)`, a positive injective operator, and it is compact
+when $`D` has compact resolvent. Mathlib's spectral theorem for compact self-adjoint operators then
+applies to $`K`: its eigenspaces for nonzero eigenvalues are finite-dimensional
+({forward}`LinearPMap.HasCompactResolvent.finiteDimensional_eigenspace_invOneAddSq`, from
+{name}`ContinuousLinearMap.finite_dimensional_eigenspace`) and, since $`\ker K = 0`, they span a
+dense subspace of the Hilbert space. Each of them lies in every iterated domain $`D(D^n)` and is
+invariant under $`D` ({name}`LinearPMap.eigenspace_invOneAddSq_le_domainPow`,
+{name}`LinearPMap.apply_mem_eigenspace_invOneAddSq`). These are the ingredients for an orthonormal
+eigenbasis of $`D`, obtained by diagonalizing $`D` on each of these finite-dimensional invariant
+subspaces in {module -checked}`TauCeti.Analysis.InnerProductSpace.LinearPMap.Eigenbasis`.
 
 ## Main results
 
-* `IsSelfAdjoint.hasCompactResolvent_iff_isCompactOperator_resolvent`: a self-adjoint operator
-  has compact resolvent exactly when its resolvent at a given nonreal point is compact.
-* `IsSelfAdjoint.hasCompactResolvent_iff_isCompactOperator_resolvent_neg_neg`: the same for the
-  inverse `(D - z)⁻¹`.
-* `IsSelfAdjoint.hasCompactResolvent_toPMap_top_iff`: a bounded self-adjoint operator on a
+* {forward}`IsSelfAdjoint.hasCompactResolvent_iff_isCompactOperator_resolvent`: a self-adjoint
+  operator has compact resolvent exactly when its resolvent at a given nonreal point is compact.
+* {forward}`IsSelfAdjoint.hasCompactResolvent_iff_isCompactOperator_resolvent_neg_neg`: the same for
+  the inverse $`(D - z)^{-1}`.
+* {forward}`IsSelfAdjoint.hasCompactResolvent_toPMap_top_iff`: a bounded self-adjoint operator on a
   complex Hilbert space has compact resolvent if and only if the Hilbert space is
   finite-dimensional.
-* `IsSelfAdjoint.invOneAddSq_eq_adjoint_comp`: `(1 + D²)⁻¹ = R(i)* R(i)`.
-* `IsSelfAdjoint.isPositive_invOneAddSq`: `(1 + D²)⁻¹` is a positive operator.
-* `LinearPMap.HasCompactResolvent.hasOrthogonalProjection_ker`: the finite-dimensional kernel of
-  an operator with compact resolvent admits an orthogonal projection.
-* `LinearPMap.HasCompactResolvent.finiteDimensional_eigenspace_invOneAddSq`: for compact
-  resolvent, the eigenspaces of `(1 + D²)⁻¹` for nonzero eigenvalues are finite-dimensional.
-* `IsSelfAdjoint.orthogonalComplement_iSup_eigenspaces_invOneAddSq_eq_bot`: for compact
-  resolvent, the eigenspaces of `(1 + D²)⁻¹` for nonzero eigenvalues span a dense subspace.
+* {forward}`IsSelfAdjoint.invOneAddSq_eq_adjoint_comp`: $`(1 + D^2)^{-1} = R(i)^* R(i)`.
+* {forward}`IsSelfAdjoint.isPositive_invOneAddSq`: $`(1 + D^2)^{-1}` is a positive operator.
+* {forward}`LinearPMap.HasCompactResolvent.hasOrthogonalProjection_ker`: the finite-dimensional
+  kernel of an operator with compact resolvent admits an orthogonal projection.
+* {forward}`LinearPMap.HasCompactResolvent.finiteDimensional_eigenspace_invOneAddSq`: for compact
+  resolvent, the eigenspaces of $`(1 + D^2)^{-1}` for nonzero eigenvalues are finite-dimensional.
+* {forward}`IsSelfAdjoint.orthogonalComplement_iSup_eigenspaces_invOneAddSq_eq_bot`: for compact
+  resolvent, the eigenspaces of $`(1 + D^2)^{-1}` for nonzero eigenvalues span a dense subspace.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.14.
-* A. Connes, *Noncommutative Geometry*, Chapter IV, §2.
+* A. Connes, _Noncommutative Geometry_, Chapter IV, §2.
 -/
 
 public section
@@ -70,8 +72,8 @@ section RCLike
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   {A : E →ₗ.[𝕜] E} {z : 𝕜}
 
-/-- A self-adjoint operator has compact resolvent exactly when its resolvent `(z - A)⁻¹` at a
-given nonreal point `z` is compact. -/
+/-- A self-adjoint operator has compact resolvent exactly when its resolvent $`(z - A)^{-1}` at a
+given nonreal point {lean}`z` is compact. -/
 theorem _root_.IsSelfAdjoint.hasCompactResolvent_iff_isCompactOperator_resolvent
     (hA : IsSelfAdjoint A) (hz : RCLike.im z ≠ 0) :
     A.HasCompactResolvent ↔ IsCompactOperator (A.resolvent z) :=
@@ -79,8 +81,8 @@ theorem _root_.IsSelfAdjoint.hasCompactResolvent_iff_isCompactOperator_resolvent
     (hA.mem_continuousResolventSet_of_im_ne_zero hz)
 
 /-- A self-adjoint operator has compact resolvent exactly when the inverse
-`(A - z)⁻¹ = R(-z, -A)` at a given nonreal point `z` is compact. For `z = i` this is the
-condition that `(A - i)⁻¹` be compact. -/
+$`(A - z)^{-1} = R(-z, -A)` at a given nonreal point {lean}`z` is compact. For $`z = i` this is the
+condition that $`(A - i)^{-1}` be compact. -/
 theorem _root_.IsSelfAdjoint.hasCompactResolvent_iff_isCompactOperator_resolvent_neg_neg
     (hA : IsSelfAdjoint A) (hz : RCLike.im z ≠ 0) :
     A.HasCompactResolvent ↔ IsCompactOperator ((-A).resolvent (-z)) := by
@@ -117,26 +119,26 @@ theorem _root_.IsSelfAdjoint.hasCompactResolvent_toPMap_top_iff {T : H →L[ℂ]
   exact isCompactOperator_of_locallyCompactSpace_dom _
 
 /-- For an operator with compact resolvent, the eigenspaces of the compact operator
-`(1 + A²)⁻¹` for nonzero eigenvalues are finite-dimensional. -/
+$`(1 + A^2)^{-1}` for nonzero eigenvalues are finite-dimensional. -/
 theorem _root_.LinearPMap.HasCompactResolvent.finiteDimensional_eigenspace_invOneAddSq
     (hp : I ∈ A.continuousResolventSet) (h : A.HasCompactResolvent) {μ : ℂ} (hμ : μ ≠ 0) :
     FiniteDimensional ℂ (eigenspace (A.invOneAddSq : End ℂ H) μ) :=
   ContinuousLinearMap.finite_dimensional_eigenspace (h.isCompactOperator_invOneAddSq hp) μ hμ
 
-/-- For a self-adjoint operator, `(1 + A²)⁻¹ = R(i)* R(i)`. -/
+/-- For a self-adjoint operator, $`(1 + A^2)^{-1} = R(i)^* R(i)`. -/
 theorem _root_.IsSelfAdjoint.invOneAddSq_eq_adjoint_comp (hA : IsSelfAdjoint A) :
     A.invOneAddSq = (A.resolvent I).adjoint ∘L A.resolvent I := by
   rw [hA.adjoint_resolvent hA.I_mem_continuousResolventSet, conj_I, invOneAddSq_def]
 
-/-- For a self-adjoint operator, `(1 + A²)⁻¹` is a positive operator. -/
+/-- For a self-adjoint operator, $`(1 + A^2)^{-1}` is a positive operator. -/
 theorem _root_.IsSelfAdjoint.isPositive_invOneAddSq (hA : IsSelfAdjoint A) :
     A.invOneAddSq.IsPositive := by
   rw [hA.invOneAddSq_eq_adjoint_comp]
   exact ContinuousLinearMap.isPositive_adjoint_comp_self _
 
-/-- For a self-adjoint operator `A` with compact resolvent, the eigenspaces of the compact positive
-injective operator `(1 + A²)⁻¹` for nonzero eigenvalues span a dense subspace: their orthogonal
-complement is zero. -/
+/-- For a self-adjoint operator {lean}`A` with compact resolvent, the eigenspaces of the compact
+positive injective operator $`(1 + A^2)^{-1}` for nonzero eigenvalues span a dense subspace: their
+orthogonal complement is zero. -/
 theorem _root_.IsSelfAdjoint.orthogonalComplement_iSup_eigenspaces_invOneAddSq_eq_bot
     (hA : IsSelfAdjoint A) (h : A.HasCompactResolvent) :
     (⨆ (μ : ℂ) (_ : μ ≠ 0), eigenspace (A.invOneAddSq : End ℂ H) μ)ᗮ = ⊥ := by

@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Necessity of the zeroth-order sign condition in the maximum principle
 
-The weak maximum principle for `-Δ + c` in
-`TauCeti.Analysis.InnerProductSpace.Laplacian.ZerothOrderMaximumPrinciple` assumes that the
-zeroth-order coefficient is nonnegative. This file records that the assumption is essential: the
-principle fails for every negative constant coefficient.
+The weak maximum principle for $`-\Delta + c` in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Laplacian.ZerothOrderMaximumPrinciple` assumes
+that the zeroth-order coefficient is nonnegative. This file records that the assumption is
+essential: the principle fails for every negative constant coefficient.
 
-Let `c < 0` and `a = √(-c)`. On the interval `[0, π / a]`, the function `u(x) = sin (a x)` is
-positive in the interior, vanishes on the frontier, and satisfies
+Let $`c < 0` and $`a = \sqrt{-c}`. On the interval $`[0, \pi / a]`, the function
+$`u(x) = \sin(a(x))` is positive in the interior, vanishes on the frontier, and satisfies
 
-`Δ u = c u`,
+$`\Delta u = c u`,
 
-by the eigenvalue identity `TauCeti.laplacian_sin_const_mul` of
-`TauCeti.Analysis.InnerProductSpace.Laplacian.Trigonometric`.
+by the eigenvalue identity {name}`TauCeti.laplacian_sin_const_mul` of
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.Trigonometric`.
 
-Thus `u` and the zero function are distinct solutions of the homogeneous Dirichlet problem for
-`-Δ + c`, and the boundary estimate `u ≤ 0` fails in the interior. In particular, both the weak
-maximum principle and Dirichlet uniqueness fail for every negative constant zeroth-order
-coefficient. Here `u` is the first Dirichlet eigenfunction of `-Δ` on `[0, π / a]`.
+Thus $`u` and the zero function are distinct solutions of the homogeneous Dirichlet problem for
+$`-\Delta + c`, and the boundary estimate $`u \le 0` fails in the interior. In particular, both the
+weak maximum principle and Dirichlet uniqueness fail for every negative constant zeroth-order
+coefficient. Here $`u` is the first Dirichlet eigenfunction of $`-\Delta` on $`[0, \pi / a]`.
 
 ## Main declarations
 
-* `TauCeti.exists_laplacian_eq_mul_eqOn_zero_frontier_pos_of_neg`: for every negative constant
-  `c`, a fully quantified counterexample to dropping the nonnegativity assumption from the
+* {forward}`TauCeti.exists_laplacian_eq_mul_eqOn_zero_frontier_pos_of_neg`: for every negative
+  constant $`c`, a fully quantified counterexample to dropping the nonnegativity assumption from the
   zeroth-order maximum principle.
 -/
 
@@ -45,15 +48,16 @@ open InnerProductSpace Laplacian Set
 
 /-- Every negative constant zeroth-order coefficient violates the weak maximum principle.
 
-For every `c < 0` there are a compact set `K` and a function `f`, continuous on `K` and `C²` on
-its interior, such that `Δ f = c f` in the interior and `f = 0` on the frontier, but `f` is
-positive somewhere in `K`. With `a = √(-c)`, the witnesses are `K = [0, π / a]` and
-`f x = sin (a x)`.
+For every $`c < 0` there are a compact set $`K` and a function $`f`, continuous on $`K` and $`C^2`
+on its interior, such that $`\Delta f = c f` in the interior and $`f = 0` on the frontier, but $`f`
+is positive somewhere in $`K`. With $`a = \sqrt{-c}`, the witnesses are $`K = [0, \pi / a]` and
+$`f(x) = \sin(a x)`.
 
-Consequently, the nonnegativity hypothesis on `c` in
-`TauCeti.le_of_mul_le_laplacian_le_frontier` and
-`TauCeti.eqOn_of_laplacian_sub_mul_eq_of_eqOn_frontier` cannot be weakened to allow any negative
-constant. -/
+Consequently, the nonnegativity hypothesis on {lean}`c` in
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Laplacian.ZerothOrderMaximumPrinciple")}`TauCeti.le_of_mul_le_laplacian_le_frontier`
+and
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Laplacian.ZerothOrderMaximumPrinciple")}`TauCeti.eqOn_of_laplacian_sub_mul_eq_of_eqOn_frontier`
+cannot be weakened to allow any negative constant. -/
 theorem exists_laplacian_eq_mul_eqOn_zero_frontier_pos_of_neg {c : ℝ} (hc : c < 0) :
     ∃ (K : Set ℝ) (f : ℝ → ℝ), IsCompact K ∧ ContinuousOn f K ∧
       (∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x) ∧

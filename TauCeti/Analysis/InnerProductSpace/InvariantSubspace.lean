@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Semisimple
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing subspaces of inner-product spaces
@@ -17,17 +20,17 @@ projection exists, reduction is equivalently commutation with that projection; i
 orthogonal projection onto a subspace invariant under a symmetric endomorphism commutes with it.
 More generally, an idempotent whose range and kernel are orthogonal both for the inner product and
 for the form of a symmetric endomorphism commutes with that endomorphism
-(`LinearMap.IsSymmetric.commute_of_isIdempotentElem`).
+({forward}`LinearMap.IsSymmetric.commute_of_isIdempotentElem`).
 
-For a bounded operator `A` on a Hilbert space and a complete subspace invariant under both `A`
-and its adjoint, the adjoint of the restriction of `A` is the restriction of the adjoint
-(`ContinuousLinearMap.adjoint_restrict`), so the restriction of a normal operator is normal
-(`IsStarNormal.restrict`). The restriction of a self-adjoint operator to a complete invariant
-subspace is self-adjoint (`IsSelfAdjoint.restrict`). The formula for the adjoint of a restriction
-also holds for an endomorphism of a finite-dimensional space and a subspace invariant under it and
-its adjoint (`LinearMap.adjoint_restrict`).
+For a bounded operator $`A` on a Hilbert space and a complete subspace invariant under both $`A` and
+its adjoint, the adjoint of the restriction of $`A` is the restriction of the adjoint
+({forward}`ContinuousLinearMap.adjoint_restrict`), so the restriction of a normal operator is normal
+({forward}`IsStarNormal.restrict`). The restriction of a self-adjoint operator to a complete
+invariant subspace is self-adjoint ({forward}`IsSelfAdjoint.restrict`). The formula for the adjoint
+of a restriction also holds for an endomorphism of a finite-dimensional space and a subspace
+invariant under it and its adjoint ({forward}`LinearMap.adjoint_restrict`).
 
-For a kernel, `Commute.starProjection_ker` deduces projection commutation
+For a kernel, {forward}`Commute.starProjection_ker` deduces projection commutation
 from commutation with the operator and its adjoint. This kernel-projection argument is adapted
 from [AtiyahSinger/Analysis/FredholmPaths.lean][fredholm-paths] in Lean-Atiyah-Singer.
 
@@ -97,9 +100,9 @@ theorem _root_.LinearMap.IsSymmetric.starProjection_apply_comm {A : Module.End �
   simpa only [_root_.mul_apply_eq_comp, ContinuousLinearMap.coe_coe] using congr($(h.eq) x)
 
 open scoped InnerProductSpace in
-/-- An idempotent endomorphism `p` whose range is orthogonal to its kernel, both for the inner
-product and for the form `⟪A ·, ·⟫` of a symmetric endomorphism `A`, commutes with `A`: its range
-and its kernel are invariant under `A`. -/
+/-- An idempotent endomorphism {lean}`p` whose range is orthogonal to its kernel, both for the inner
+product and for the form {lean}`fun x y => ⟪A x, y⟫_𝕜` of a symmetric endomorphism {lean}`A`,
+commutes with {lean}`A`: its range and its kernel are invariant under {lean}`A`. -/
 theorem _root_.LinearMap.IsSymmetric.commute_of_isIdempotentElem {A p : Module.End 𝕜 E}
     (hA : A.IsSymmetric) (hp : IsIdempotentElem p) (hpp : ∀ x y, ⟪p x, y - p y⟫_𝕜 = 0)
     (hAp : ∀ x y, ⟪A (p x), y - p y⟫_𝕜 = 0) : Commute p A := by
@@ -154,8 +157,8 @@ namespace Submodule
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {U : Submodule 𝕜 E}
 
-/-- A subspace with an orthogonal projection reduces a bounded operator `A` exactly when `A`
-commutes with the orthogonal projection onto it. -/
+/-- A subspace with an orthogonal projection reduces a bounded operator {lean}`A` exactly when
+{lean}`A` commutes with the orthogonal projection onto it. -/
 theorem isReducing_coe_iff_commute_starProjection [U.HasOrthogonalProjection] {A : E →L[𝕜] E} :
     U.IsReducing A ↔ Commute U.starProjection A := by
   rw [ContinuousLinearMap.IsIdempotentElem.commute_iff (isIdempotentElem_starProjection U),
@@ -168,16 +171,16 @@ open Submodule
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {U : Submodule 𝕜 E}
 
-/-- A subspace with an orthogonal projection reduces a bounded operator `A` on a Hilbert space
-exactly when it is invariant under both `A` and its adjoint. -/
+/-- A subspace with an orthogonal projection reduces a bounded operator {lean}`A` on a Hilbert space
+exactly when it is invariant under both {lean}`A` and its adjoint. -/
 theorem ContinuousLinearMap.isReducing_iff_mem_invtSubmodule_adjoint [CompleteSpace E]
     [U.HasOrthogonalProjection] {A : E →L[𝕜] E} :
     U.IsReducing A ↔
       U ∈ invtSubmodule (A : End 𝕜 E) ∧ U ∈ invtSubmodule (A.adjoint : End 𝕜 E) := by
   rw [isReducing_iff, mem_invtSubmodule_adjoint_iff]
 
-/-- A subspace with an orthogonal projection reduces the adjoint of a bounded operator `A` on a
-Hilbert space exactly when it reduces `A`. -/
+/-- A subspace with an orthogonal projection reduces the adjoint of a bounded operator {lean}`A` on
+a Hilbert space exactly when it reduces {lean}`A`. -/
 @[simp]
 theorem ContinuousLinearMap.isReducing_adjoint_iff [CompleteSpace E] [U.HasOrthogonalProjection]
     {A : E →L[𝕜] E} : U.IsReducing A.adjoint ↔ U.IsReducing A := by
@@ -201,26 +204,26 @@ theorem Commute.starProjection_ker [CompleteSpace E] {B T : E →L[𝕜] E}
   exact ContinuousLinearMap.isReducing_iff_mem_invtSubmodule_adjoint.mpr
     ⟨hker T hBT, hker (star T) hBTstar⟩
 
-/-- On a finite-dimensional space, a subspace reduces an endomorphism `A` exactly when it is
-invariant under both `A` and its adjoint. -/
+/-- On a finite-dimensional space, a subspace reduces an endomorphism {lean}`A` exactly when it is
+invariant under both {lean}`A` and its adjoint. -/
 theorem Module.End.isReducing_iff_mem_invtSubmodule_adjoint [FiniteDimensional 𝕜 E]
     {A : End 𝕜 E} : U.IsReducing A ↔ U ∈ A.invtSubmodule ∧ U ∈ invtSubmodule A.adjoint := by
   rw [isReducing_iff, End.mem_invtSubmodule_adjoint_iff]
 
-/-- On a finite-dimensional space, a subspace reduces the adjoint of an endomorphism `A` exactly
-when it reduces `A`. -/
+/-- On a finite-dimensional space, a subspace reduces the adjoint of an endomorphism {lean}`A`
+exactly when it reduces {lean}`A`. -/
 @[simp]
 theorem Module.End.isReducing_adjoint_iff [FiniteDimensional 𝕜 E] {A : End 𝕜 E} :
     U.IsReducing A.adjoint ↔ U.IsReducing A := by
   rw [isReducing_iff_mem_invtSubmodule_adjoint, isReducing_iff_mem_invtSubmodule_adjoint,
     LinearMap.adjoint_adjoint, and_comm]
 
-/-- For a subspace `U` reducing `A`, applying the orthogonal projection onto `Uᗮ` to the
-residual `A X - X M` gives the residual of the projected trial map. No symmetry, isometry or
-finite-dimensionality hypothesis is needed.
+/-- For a subspace {lean}`U` reducing {lean}`A`, applying the orthogonal projection onto {lean}`Uᗮ`
+to the residual {lean}`A ∘ₗ X - X ∘ₗ M` gives the residual of the projected trial map. No symmetry,
+isometry or finite-dimensionality hypothesis is needed.
 
 The corresponding DKPS projected-residual statement is in
-`ForTauCeti/Analysis/InnerProductSpace/Residual/AngleEmbedding.lean` (Jon Crall and
+the ForTauCeti file Analysis/InnerProductSpace/Residual/AngleEmbedding.lean (Jon Crall and
 GPT 5.6 High; Kitware, Apache-2.0). -/
 theorem Submodule.IsReducing.sylvester_starProjection_orthogonal_comp
     {F : Type*} [AddCommMonoid F] [Module 𝕜 F] {A : E →ₗ[𝕜] E} {U : Submodule 𝕜 E}
@@ -240,8 +243,8 @@ namespace ContinuousLinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] {U : Submodule 𝕜 E} [CompleteSpace U] {A : E →L[𝕜] E}
 
-/-- The adjoint of the restriction of a bounded operator `A` to a complete subspace invariant
-under both `A` and its adjoint is the restriction of the adjoint. -/
+/-- The adjoint of the restriction of a bounded operator {lean}`A` to a complete subspace invariant
+under both {lean}`A` and its adjoint is the restriction of the adjoint. -/
 theorem adjoint_restrict (hA : ∀ x ∈ U, A x ∈ U) (hA' : ∀ x ∈ U, adjoint A x ∈ U) :
     adjoint (A.restrict hA) = (adjoint A).restrict hA' :=
   ((eq_adjoint_iff _ _).mpr fun x y ↦ by
@@ -268,8 +271,9 @@ namespace LinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {U : Submodule 𝕜 E} {A : E →ₗ[𝕜] E}
 
-/-- The adjoint of the restriction of an endomorphism `A` of a finite-dimensional inner product
-space to a subspace invariant under both `A` and its adjoint is the restriction of the adjoint. -/
+/-- The adjoint of the restriction of an endomorphism {lean}`A` of a finite-dimensional inner
+product space to a subspace invariant under both {lean}`A` and its adjoint is the restriction of the
+adjoint. -/
 theorem adjoint_restrict (hA : ∀ x ∈ U, A x ∈ U) (hA' : ∀ x ∈ U, adjoint A x ∈ U) :
     adjoint (A.restrict hA) = (adjoint A).restrict hA' :=
   ((eq_adjoint_iff _ _).mpr fun x y ↦ by

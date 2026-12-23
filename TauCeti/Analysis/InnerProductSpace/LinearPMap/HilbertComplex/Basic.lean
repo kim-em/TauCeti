@@ -7,69 +7,83 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedRange
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge decomposition of a Hilbert complex
 
-Let `d₀ : E →ₗ.[𝕜] F` and `d₁ : F →ₗ.[𝕜] G` be densely defined partial linear maps between
-Hilbert spaces, with `d₁` closed and `range d₀ ≤ ker d₁`. This is one segment of a Hilbert complex,
-in the sense of Brüning and Lesch; the model is the `L²` de Rham complex, where `d₀` and `d₁` are
-the weak exterior derivative in two consecutive degrees. The **harmonic space**
-`LinearPMap.harmonicSpace d₀ d₁ = ker d₁ ⊓ ker d₀†` consists of the vectors that are closed for the
-complex and coclosed for its adjoint. This file proves the **Hodge decomposition**
+Let $`d_0` from $`E` to $`F` over $`\Bbbk` and $`d_1` from $`F` to $`G` over $`\Bbbk` be densely
+defined partial linear maps between Hilbert spaces, with $`d_1` closed and
+$`\operatorname{range}(d_0) \le \ker(d_1)`. This is one segment of a Hilbert complex, in the sense
+of Brüning and Lesch; the model is the $`L^2` de Rham complex, where $`d_0` and $`d_1` are the weak
+exterior derivative in two consecutive degrees. The *harmonic space*
+$`\operatorname{harmonicSpace}(d_0, d_1) = \ker(d_1) \sqcap \ker(d_0^\dagger)`
+({forward}`LinearPMap.harmonicSpace`) consists of the vectors that are closed for the complex and
+coclosed for its adjoint. This file proves the *Hodge decomposition*
 
-`F = closure (range d₀) ⊕ harmonicSpace d₀ d₁ ⊕ closure (range d₁†)`,
+$`F = \operatorname{closure}(\operatorname{range}(d_0)) \oplus \operatorname{harmonicSpace}(d_0, d_1) \oplus \operatorname{closure}(\operatorname{range}(d_1^\dagger))`,
 
-an orthogonal decomposition. The characterization of closed ranges by a **Poincaré inequality**,
-`LinearPMap.isClosed_range_iff_exists_norm_le_mul_norm`, holds for any closed operator and is in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedRange`.
+an orthogonal decomposition. The characterization of closed ranges by a *Poincaré inequality*,
+{name}`LinearPMap.isClosed_range_iff_exists_norm_le_mul_norm`, holds for any closed operator and is
+in {module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedRange`.
 
-The pair has the **compactness property** with weight `ε : F →L[𝕜] F`,
-`LinearPMap.CompactProperty d₀ d₁ ε`, when the vectors `u` of `dom d₁` with `ε u ∈ dom d₀†` and
-`u`, `d₁ u` and `d₀† (ε u)` of norm at most one form a relatively compact subset of `F`. For
-`ε = id`, this says that `dom d₁ ∩ dom d₀†`, with its graph norm, embeds compactly into `F`. For a
-complex with this property at `ε = id`, the ranges of `d₁` and `d₀†` are closed, with Poincaré
-inequalities for `d₀†` and `d₁`, and so is the range of `d₀` when `d₀` is closed; the harmonic
-space is finite dimensional. On a bounded Lipschitz domain, the
-compactness property of the `L²` de Rham complex is the content of Picard's compactness theorem.
-These are the consequences of the compactness property in Arnold, Falk and Winther (2010),
-§3.1.3.
+The pair has the *compactness property* with weight $`\varepsilon`, a continuous $`\Bbbk`-linear map
+from $`F` to $`F`, $`\operatorname{CompactProperty}(d_0, d_1, \varepsilon)`
+({forward}`LinearPMap.CompactProperty`), when the vectors $`u` of $`\operatorname{dom}(d_1)` with
+$`\varepsilon(u) \in \operatorname{dom}(d_0^\dagger)` and $`u`, $`d_1 u` and
+$`d_0^\dagger(\varepsilon(u))` of norm at most one form a relatively compact subset of $`F`. For
+$`\varepsilon = id`, this says that $`\operatorname{dom}(d_1) \cap \operatorname{dom}(d_0^\dagger)`,
+with its graph norm, embeds compactly into $`F`. For a complex with this property at
+$`\varepsilon = id`, the ranges of $`d_1` and $`d_0^\dagger` are closed, with Poincaré inequalities
+for $`d_0^\dagger` and $`d_1`, and so is the range of $`d_0` when $`d_0` is closed; the harmonic
+space is finite dimensional. On a bounded Lipschitz domain, the compactness property of the $`L^2`
+de Rham complex is the content of Picard's compactness theorem. These are the consequences of the
+compactness property in Arnold, Falk and Winther (2010), §3.1.3.
 
 For bounded operators with closed range, the decomposition of the kernel is
-`ContinuousLinearMap.range_sup_ker_inf_ker_adjoint`. Here the operators are unbounded, as the
-exterior derivative is on `L²` forms, so the decomposition uses the closures of the ranges, and
-needs no closed range assumption. It rests on the descriptions of closures of ranges as
-orthogonal complements of kernels, `LinearPMap.topologicalClosure_range_eq_orthogonal_ker_adjoint`
-and `LinearPMap.topologicalClosure_range_adjoint_eq_orthogonal_ker`, in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint`.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.FoldedComplex")}`ContinuousLinearMap.range_sup_ker_inf_ker_adjoint`.
+Here the operators are unbounded, as the exterior derivative is on $`L^2` forms, so the
+decomposition uses the closures of the ranges, and needs no closed range assumption. It rests on the
+descriptions of closures of ranges as orthogonal complements of kernels,
+{name}`LinearPMap.topologicalClosure_range_eq_orthogonal_ker_adjoint` and
+{name}`LinearPMap.topologicalClosure_range_adjoint_eq_orthogonal_ker`, in
+{module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint`.
 
 ## Main results
 
-* `LinearPMap.range_adjoint_adjoint_le_ker`, `LinearPMap.range_adjoint_le_ker_adjoint`: for a
-  complex, `range d₀†† ≤ ker d₁` and the adjoint maps form a complex, `range d₁† ≤ ker d₀†`.
-* `LinearPMap.harmonicSpace_eq_orthogonal_sup`: the harmonic space is the orthogonal complement of
-  `closure (range d₀) ⊔ closure (range d₁†)`.
-* `LinearPMap.topologicalClosure_range_sup_harmonicSpace`: for a complex, the kernel of `d₁` is
-  `closure (range d₀) ⊔ harmonicSpace d₀ d₁`, the weak Hodge decomposition of the closed vectors.
-* `LinearPMap.topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range_adjoint`:
-  the three summands of the Hodge decomposition span `F`; the three orthogonality relations are
-  `LinearPMap.isOrtho_topologicalClosure_range_harmonicSpace`,
-  `LinearPMap.isOrtho_harmonicSpace_topologicalClosure_range_adjoint` and
-  `LinearPMap.isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint`.
-* `LinearPMap.range_sup_harmonicSpace_of_isClosed` and
-  `LinearPMap.range_sup_harmonicSpace_sup_range_adjoint_of_isClosed`: when the ranges are closed,
-  the two decompositions hold without closures.
-* `LinearPMap.dense_adjoint_domain_inf_domain`: for a complex, `dom d₀† ∩ dom d₁`, the domain on
-  which the compactness property is stated, is dense.
-* `LinearPMap.compactProperty_iff_tendsto_subseq`: the compactness property in terms of
+* {forward}`LinearPMap.range_adjoint_adjoint_le_ker`,
+  {forward}`LinearPMap.range_adjoint_le_ker_adjoint`: for a complex,
+  $`\operatorname{range}(d_0^{\dagger\dagger}) \le \ker(d_1)` and the adjoint maps form a complex,
+  $`\operatorname{range}(d_1^\dagger) \le \ker(d_0^\dagger)`.
+* {forward}`LinearPMap.harmonicSpace_eq_orthogonal_sup`: the harmonic space is the orthogonal
+  complement of
+  $`\operatorname{closure}(\operatorname{range}(d_0)) \sqcup \operatorname{closure}(\operatorname{range}(d_1^\dagger))`.
+* {forward}`LinearPMap.topologicalClosure_range_sup_harmonicSpace`: for a complex, the kernel of
+  $`d_1` is
+  $`\operatorname{closure}(\operatorname{range}(d_0)) \sqcup \operatorname{harmonicSpace}(d_0, d_1)`,
+  the weak Hodge decomposition of the closed vectors.
+* {forward}`LinearPMap.topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range_adjoint`:
+  the three summands of the Hodge decomposition span $`F`; the three orthogonality relations are
+  {forward}`LinearPMap.isOrtho_topologicalClosure_range_harmonicSpace`,
+  {forward}`LinearPMap.isOrtho_harmonicSpace_topologicalClosure_range_adjoint` and
+  {forward}`LinearPMap.isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint`.
+* {forward}`LinearPMap.range_sup_harmonicSpace_of_isClosed` and
+  {forward}`LinearPMap.range_sup_harmonicSpace_sup_range_adjoint_of_isClosed`: when the ranges are
+  closed, the two decompositions hold without closures.
+* {forward}`LinearPMap.dense_adjoint_domain_inf_domain`: for a complex,
+  $`\operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)`, the domain on which the
+  compactness property is stated, is dense.
+* {forward}`LinearPMap.compactProperty_iff_tendsto_subseq`: the compactness property in terms of
   sequences, which have convergent subsequences when bounded in the graph norm.
-* `LinearPMap.CompactProperty.exists_tendsto_subseq`: under the compactness property, sequences
-  bounded in the graph norm, by any constant, have convergent subsequences.
-* `LinearPMap.CompactProperty.isClosed_range_left` and
-  `LinearPMap.CompactProperty.isClosed_range_right`: the compactness property at `ε = id` closes
-  the ranges of `d₀` and `d₁`.
-* `LinearPMap.CompactProperty.finiteDimensional_harmonicSpace`: the compactness property at
-  `ε = id` makes the harmonic space finite dimensional.
+* {forward}`LinearPMap.CompactProperty.exists_tendsto_subseq`: under the compactness property,
+  sequences bounded in the graph norm, by any constant, have convergent subsequences.
+* {forward}`LinearPMap.CompactProperty.isClosed_range_left` and
+  {forward}`LinearPMap.CompactProperty.isClosed_range_right`: the compactness property at
+  $`\varepsilon = id` closes the ranges of $`d_0` and $`d_1`.
+* {forward}`LinearPMap.CompactProperty.finiteDimensional_harmonicSpace`: the compactness property at
+  $`\varepsilon = id` makes the harmonic space finite dimensional.
 
 ## References
 
@@ -77,7 +91,7 @@ and `LinearPMap.topologicalClosure_range_adjoint_eq_orthogonal_ker`, in
   numerical stability*, Bull. Amer. Math. Soc. 47 (2010), §3.1.
 * D. N. Arnold, R. S. Falk, R. Winther, *Finite element exterior calculus, homological techniques,
   and applications*, Acta Numerica 15 (2006), §3.
-* J. Brüning, M. Lesch, *Hilbert complexes*, J. Funct. Anal. 108 (1992).
+* J. Brüning, M. Lesch, _Hilbert complexes_, J. Funct. Anal. 108 (1992).
 -/
 
 public section
@@ -100,13 +114,14 @@ section Hodge
 variable [CompleteSpace E] {d₀ : E →ₗ.[𝕜] F} {d₁ : F →ₗ.[𝕜] G}
 
 variable (d₀ d₁) in
-/-- The **harmonic space** `ker d₁ ⊓ ker d₀†` of a pair of composable partial linear maps
-`d₀ : E →ₗ.[𝕜] F` and `d₁ : F →ₗ.[𝕜] G`: the vectors of `F` that are closed for `d₁` and coclosed
-for the adjoint of `d₀`. -/
+/-- The *harmonic space* {lean}`ker d₁ ⊓ ker d₀†` of a pair of composable partial linear maps
+{lean}`d₀ : E →ₗ.[𝕜] F` and {lean}`d₁ : F →ₗ.[𝕜] G`: the vectors of {lean}`F` that are closed for
+{lean}`d₁` and coclosed for the adjoint of {lean}`d₀`. -/
 def harmonicSpace : Submodule 𝕜 F :=
   d₁.ker ⊓ d₀†.ker
 
-/-- The harmonic space is the intersection of the kernel of `d₁` with the kernel of `d₀†`. -/
+/-- The harmonic space is the intersection of the kernel of {lean}`d₁` with the kernel of
+{lean}`d₀†`. -/
 theorem harmonicSpace_def : harmonicSpace d₀ d₁ = d₁.ker ⊓ d₀†.ker :=
   (rfl)
 
@@ -114,27 +129,29 @@ theorem harmonicSpace_def : harmonicSpace d₀ d₁ = d₁.ker ⊓ d₀†.ker :
 theorem mem_harmonicSpace_iff {x : F} : x ∈ harmonicSpace d₀ d₁ ↔ x ∈ d₁.ker ∧ x ∈ d₀†.ker :=
   Submodule.mem_inf
 
-/-- Harmonic vectors are closed: they lie in the kernel of `d₁`. -/
+/-- Harmonic vectors are closed: they lie in the kernel of {lean}`d₁`. -/
 theorem harmonicSpace_le_ker : harmonicSpace d₀ d₁ ≤ d₁.ker :=
   inf_le_left
 
-/-- Harmonic vectors are coclosed: they lie in the kernel of `d₀†`. -/
+/-- Harmonic vectors are coclosed: they lie in the kernel of {lean}`d₀†`. -/
 theorem harmonicSpace_le_ker_adjoint : harmonicSpace d₀ d₁ ≤ d₀†.ker :=
   inf_le_right
 
-/-- The harmonic space is closed when `d₁` is closed and `d₀` is densely defined. -/
+/-- The harmonic space is closed when {lean}`d₁` is closed and {lean}`d₀` is densely defined. -/
 theorem isClosed_harmonicSpace (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) :
     _root_.IsClosed (harmonicSpace d₀ d₁ : Set F) :=
   hc₁.isClosed_ker.inter (adjoint_isClosed hd₀).isClosed_ker
 
-/-- The harmonic space consists of the vectors of `ker d₁` orthogonal to the range of `d₀`. -/
+/-- The harmonic space consists of the vectors of {lean}`ker d₁` orthogonal to the range of
+{lean}`d₀`. -/
 theorem harmonicSpace_eq_ker_inf_orthogonal_range (hd₀ : Dense (d₀.domain : Set E)) :
     harmonicSpace d₀ d₁ = d₁.ker ⊓ (LinearMap.range d₀.toFun)ᗮ := by
   rw [harmonicSpace_def, orthogonal_range_eq_ker_adjoint hd₀]
 
-/-- **Harmonic vectors are orthogonal to exact and coexact ones.** For `d₀` densely defined and
-`d₁` closed and densely defined, the harmonic space is the orthogonal complement of
-`closure (range d₀) ⊔ closure (range d₁†)`. -/
+/-- *Harmonic vectors are orthogonal to exact and coexact ones.* For {lean}`d₀` densely defined and
+{lean}`d₁` closed and densely defined, the harmonic space is the orthogonal complement of
+$`\operatorname{closure}(\operatorname{range}(d_0)) \sqcup \operatorname{closure}(\operatorname{range}(d_1^\dagger))`.
+-/
 theorem harmonicSpace_eq_orthogonal_sup [CompleteSpace F] [CompleteSpace G]
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F)) :
     harmonicSpace d₀ d₁ = ((LinearMap.range d₀.toFun).topologicalClosure ⊔
@@ -146,15 +163,16 @@ theorem harmonicSpace_eq_orthogonal_sup [CompleteSpace F] [CompleteSpace G]
     hc₁.isClosed_ker.submodule_topologicalClosure_eq, harmonicSpace_def, inf_comm]
 
 omit [CompleteSpace E] in
-/-- In a complex `range d₀ ≤ ker d₁` with `d₁` closed, the closure of the range of `d₀` is still
-contained in the kernel of `d₁`. -/
+/-- In a complex $`\operatorname{range}(d_0) \le \ker(d_1)` with {lean}`d₁` closed, the closure of
+the range of {lean}`d₀` is still contained in the kernel of {lean}`d₁`. -/
 theorem topologicalClosure_range_le_ker (hc₁ : d₁.IsClosed)
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
     (LinearMap.range d₀.toFun).topologicalClosure ≤ d₁.ker :=
   Submodule.topologicalClosure_minimal _ hcomplex hc₁.isClosed_ker
 
-/-- In a complex `range d₀ ≤ ker d₁` with `d₀` densely defined and `d₁` closed, the double adjoint
-`d₀††`, the closure of `d₀` when `d₀` is closable, still has its range in the kernel of `d₁`. -/
+/-- In a complex $`\operatorname{range}(d_0) \le \ker(d_1)` with {lean}`d₀` densely defined and
+{lean}`d₁` closed, the double adjoint {lean}`d₀††`, the closure of {lean}`d₀` when {lean}`d₀` is
+closable, still has its range in the kernel of {lean}`d₁`. -/
 theorem range_adjoint_adjoint_le_ker [CompleteSpace F] (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
     LinearMap.range d₀††.toFun ≤ d₁.ker := by
@@ -162,22 +180,23 @@ theorem range_adjoint_adjoint_le_ker [CompleteSpace F] (hd₀ : Dense (d₀.doma
   rw [← topologicalClosure_range_eq_orthogonal_ker_adjoint hd₀]
   exact topologicalClosure_range_le_ker hc₁ hcomplex
 
-/-- **The adjoint of a complex is a complex.** If `range d₀ ≤ ker d₁` with `d₀` densely defined,
-then `range d₁† ≤ ker d₀†`: the range of `d₁†` is orthogonal to `ker d₁`, hence to `range d₀`. -/
+/-- *The adjoint of a complex is a complex.* If $`\operatorname{range}(d_0) \le \ker(d_1)` with
+{lean}`d₀` densely defined, then $`\operatorname{range}(d_1^\dagger) \le \ker(d_0^\dagger)`: the
+range of {lean}`d₁†` is orthogonal to {lean}`ker d₁`, hence to {lean}`LinearMap.range d₀.toFun`. -/
 theorem range_adjoint_le_ker_adjoint [CompleteSpace F] (hd₀ : Dense (d₀.domain : Set E))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
     LinearMap.range d₁†.toFun ≤ d₀†.ker := by
   rw [← orthogonal_range_eq_ker_adjoint hd₀]
   exact (range_adjoint_le_orthogonal_ker d₁).trans (Submodule.orthogonal_le hcomplex)
 
-/-- The closure of the range of `d₀` is orthogonal to the harmonic space. -/
+/-- The closure of the range of {lean}`d₀` is orthogonal to the harmonic space. -/
 theorem isOrtho_topologicalClosure_range_harmonicSpace (hd₀ : Dense (d₀.domain : Set E)) :
     (LinearMap.range d₀.toFun).topologicalClosure ⟂ harmonicSpace d₀ d₁ := by
   rw [Submodule.isOrtho_comm, Submodule.isOrtho_iff_le, Submodule.orthogonal_closure,
     orthogonal_range_eq_ker_adjoint hd₀]
   exact harmonicSpace_le_ker_adjoint
 
-/-- The harmonic space is orthogonal to the closure of the range of `d₁†`. -/
+/-- The harmonic space is orthogonal to the closure of the range of {lean}`d₁†`. -/
 theorem isOrtho_harmonicSpace_topologicalClosure_range_adjoint [CompleteSpace F]
     (hd₁ : Dense (d₁.domain : Set F)) :
     harmonicSpace d₀ d₁ ⟂ (LinearMap.range d₁†.toFun).topologicalClosure := by
@@ -187,7 +206,7 @@ theorem isOrtho_harmonicSpace_topologicalClosure_range_adjoint [CompleteSpace F]
     (Submodule.orthogonal_le harmonicSpace_le_ker)
 
 omit [CompleteSpace E] in
-/-- In a complex, the closures of the ranges of `d₀` and of `d₁†` are orthogonal. -/
+/-- In a complex, the closures of the ranges of {lean}`d₀` and of {lean}`d₁†` are orthogonal. -/
 theorem isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint [CompleteSpace F]
     (hd₁ : Dense (d₁.domain : Set F)) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
     (LinearMap.range d₀.toFun).topologicalClosure ⟂
@@ -197,9 +216,10 @@ theorem isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint [Compl
     (adjoint_isFormalAdjoint hd₁).range_le_orthogonal_ker (Submodule.isClosed_orthogonal _)).trans
     (Submodule.orthogonal_le hcomplex)
 
-/-- **The Hodge decomposition of the closed vectors.** In a complex `range d₀ ≤ ker d₁`, with `d₀`
-densely defined and `d₁` closed, the kernel of `d₁` is the sum of the closure of the range of
-`d₀` and the harmonic space. -/
+/-- *The Hodge decomposition of the closed vectors.* In a complex
+$`\operatorname{range}(d_0) \le \ker(d_1)`, with {lean}`d₀` densely defined and {lean}`d₁` closed,
+the kernel of {lean}`d₁` is the sum of the closure of the range of {lean}`d₀` and the harmonic
+space. -/
 theorem topologicalClosure_range_sup_harmonicSpace [CompleteSpace F]
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -211,12 +231,12 @@ theorem topologicalClosure_range_sup_harmonicSpace [CompleteSpace F]
   exact Submodule.sup_orthogonal_inf_of_hasOrthogonalProjection
     (topologicalClosure_range_le_ker hc₁ hcomplex)
 
-/-- **The Hodge decomposition.** In a complex `range d₀ ≤ ker d₁`, with `d₀` densely defined and
-`d₁` closed and densely defined, `F` is the sum of the closure of the range of `d₀`, the harmonic
-space and the closure of the range of `d₁†`. The three summands are pairwise orthogonal
-(`isOrtho_topologicalClosure_range_harmonicSpace`,
-`isOrtho_harmonicSpace_topologicalClosure_range_adjoint` and
-`isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint`). -/
+/-- *The Hodge decomposition.* In a complex $`\operatorname{range}(d_0) \le \ker(d_1)`, with
+{lean}`d₀` densely defined and {lean}`d₁` closed and densely defined, {lean}`F` is the sum of the
+closure of the range of {lean}`d₀`, the harmonic space and the closure of the range of {lean}`d₁†`.
+The three summands are pairwise orthogonal ({name}`isOrtho_topologicalClosure_range_harmonicSpace`,
+{name}`isOrtho_harmonicSpace_topologicalClosure_range_adjoint` and
+{name}`isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint`). -/
 theorem topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range_adjoint
     [CompleteSpace F] [CompleteSpace G] (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)
     (hd₁ : Dense (d₁.domain : Set F)) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -229,9 +249,10 @@ theorem topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range_
     topologicalClosure_range_adjoint_eq_orthogonal_ker hc₁ hd₁]
   exact Submodule.sup_orthogonal_of_hasOrthogonalProjection
 
-/-- **The Hodge decomposition of the closed vectors, for closed range.** In a complex
-`range d₀ ≤ ker d₁`, with `d₀` densely defined with closed range and `d₁` closed, the kernel of
-`d₁` is the sum of the range of `d₀` and the harmonic space. -/
+/-- *The Hodge decomposition of the closed vectors, for closed range.* In a complex
+$`\operatorname{range}(d_0) \le \ker(d_1)`, with {lean}`d₀` densely defined with closed range and
+{lean}`d₁` closed, the kernel of {lean}`d₁` is the sum of the range of {lean}`d₀` and the harmonic
+space. -/
 theorem range_sup_harmonicSpace_of_isClosed [CompleteSpace F] (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)
     (hR : _root_.IsClosed (LinearMap.range d₀.toFun : Set F)) :
@@ -239,11 +260,12 @@ theorem range_sup_harmonicSpace_of_isClosed [CompleteSpace F] (hd₀ : Dense (d�
   have := topologicalClosure_range_sup_harmonicSpace hd₀ hc₁ hcomplex
   rwa [hR.submodule_topologicalClosure_eq] at this
 
-/-- **The Hodge decomposition, for closed ranges.** In a complex `range d₀ ≤ ker d₁`, with `d₀`
-densely defined and `d₁` closed and densely defined, both with closed range, `F` is the sum of the
-range of `d₀`, the harmonic space and the range of `d₁†`. The three summands are pairwise
-orthogonal. The range of `d₁†` is closed along with that of `d₁` by the closed range theorem
-`isClosed_range_adjoint_iff`. -/
+/-- *The Hodge decomposition, for closed ranges.* In a complex
+$`\operatorname{range}(d_0) \le \ker(d_1)`, with {lean}`d₀` densely defined and {lean}`d₁` closed
+and densely defined, both with closed range, {lean}`F` is the sum of the range of {lean}`d₀`, the
+harmonic space and the range of {lean}`d₁†`. The three summands are pairwise orthogonal. The range
+of {lean}`d₁†` is closed along with that of {lean}`d₁` by the closed range theorem
+{name}`isClosed_range_adjoint_iff`. -/
 theorem range_sup_harmonicSpace_sup_range_adjoint_of_isClosed [CompleteSpace F] [CompleteSpace G]
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)
@@ -255,25 +277,29 @@ theorem range_sup_harmonicSpace_sup_range_adjoint_of_isClosed [CompleteSpace F] 
   rwa [hR₀.submodule_topologicalClosure_eq,
     ((isClosed_range_adjoint_iff hc₁ hd₁).2 hR₁).submodule_topologicalClosure_eq] at this
 
-/-- In a complex, `v - P v` lies in the kernel of `d₀†`, where `P` is the orthogonal projection
-onto the closed subspace `ker d₁`: `(ker d₁)ᗮ ≤ (range d₀)ᗮ = ker d₀†`. -/
+/-- In a complex, $`v - P(v)` lies in the kernel of {lean}`d₀†`, where $`P` is the orthogonal
+projection onto the closed subspace {lean}`ker d₁`:
+$`(\ker(d_1))^\perp \le (\operatorname{range}(d_0))^\perp = \ker(d_0^\dagger)`. -/
 theorem sub_starProjection_mem_ker_adjoint (hd₀ : Dense (d₀.domain : Set E))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) [d₁.ker.HasOrthogonalProjection] (v : F) :
     v - d₁.ker.starProjection v ∈ d₀†.ker := by
   rw [← orthogonal_range_eq_ker_adjoint hd₀]
   exact Submodule.orthogonal_le hcomplex (d₁.ker.sub_starProjection_mem_orthogonal v)
 
-/-- In a complex, the orthogonal projection `P` onto `ker d₁` maps `dom d₀†` into itself, hence
-into `dom d₀† ∩ ker d₁`. -/
+/-- In a complex, the orthogonal projection $`P` onto {lean}`ker d₁` maps
+$`\operatorname{dom}(d_0^\dagger)` into itself, hence into
+$`\operatorname{dom}(d_0^\dagger) \cap \ker(d_1)`. -/
 theorem starProjection_mem_adjoint_domain (hd₀ : Dense (d₀.domain : Set E))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) [d₁.ker.HasOrthogonalProjection] {v : F}
     (hv : v ∈ d₀†.domain) : d₁.ker.starProjection v ∈ d₀†.domain := by
   simpa using d₀†.domain.sub_mem hv
     (d₀†.ker_le_domain (sub_starProjection_mem_ker_adjoint hd₀ hcomplex v))
 
-/-- **`dom d₀† ∩ dom d₁` is dense** in a complex `range d₀ ≤ ker d₁` with `d₀` densely defined and
-closable and `d₁` closed and densely defined. With `P` the orthogonal projection onto `ker d₁`, it
-contains `P a + (b - P b)` for `a ∈ dom d₀†` and `b ∈ dom d₁`. -/
+/-- *$`\operatorname{dom}(d_0^\dagger) \cap \operatorname{dom}(d_1)` is dense* in a complex
+$`\operatorname{range}(d_0) \le \ker(d_1)` with {lean}`d₀` densely defined and closable and
+{lean}`d₁` closed and densely defined. With $`P` the orthogonal projection onto {lean}`ker d₁`, it
+contains $`P(a) + (b - P(b))` for $`a \in \operatorname{dom}(d_0^\dagger)` and
+$`b \in \operatorname{dom}(d_1)`. -/
 theorem dense_adjoint_domain_inf_domain [CompleteSpace F] (hd₀ : Dense (d₀.domain : Set E))
     (hc₀ : d₀.IsClosable) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -303,27 +329,33 @@ section Compact
 variable [CompleteSpace E] {d₀ : E →ₗ.[𝕜] F} {d₁ : F →ₗ.[𝕜] G} {ε : F →L[𝕜] F}
 
 variable (d₀ d₁ ε) in
-/-- The **compactness property** with weight `ε : F →L[𝕜] F` of a pair of composable partial
-linear maps `d₀ : E →ₗ.[𝕜] F` and `d₁ : F →ₗ.[𝕜] G`: the vectors `u` of `dom d₁` with
-`ε u ∈ dom d₀†`, `‖u‖ ≤ 1`, `‖d₁ u‖ ≤ 1` and `‖d₀† (ε u)‖ ≤ 1` form a relatively compact subset
-of `F`. For `ε = id`, this says that `dom d₁ ∩ dom d₀†` with its graph norm embeds compactly
-into `F`; a general `ε` is the weight of a weighted `L²` inner product `⟪ε ·, ·⟫`. -/
+/-- The *compactness property* with weight {lean}`ε : F →L[𝕜] F` of a pair of composable partial
+linear maps {lean}`d₀ : E →ₗ.[𝕜] F` and {lean}`d₁ : F →ₗ.[𝕜] G`: the vectors $`u` of
+$`\operatorname{dom}(d_1)` with $`\varepsilon(u) \in \operatorname{dom}(d_0^\dagger)`,
+$`\|u\| \le 1`, $`\|d_1 u\| \le 1` and $`\|d_0^\dagger(\varepsilon(u))\| \le 1` form a relatively
+compact subset of {lean}`F`. For $`\varepsilon = id`, this says that
+$`\operatorname{dom}(d_1) \cap \operatorname{dom}(d_0^\dagger)` with its graph norm embeds compactly
+into {lean}`F`; a general {lean}`ε` is the weight of a weighted $`L^2` inner product
+$`\langle \varepsilon \cdot, \cdot \rangle`. -/
 def CompactProperty : Prop :=
   IsCompact (_root_.closure {u : F | ∃ (h₁ : u ∈ d₁.domain) (h₀ : ε u ∈ d₀†.domain),
     ‖u‖ ≤ 1 ∧ ‖d₁ ⟨u, h₁⟩‖ ≤ 1 ∧ ‖d₀† ⟨ε u, h₀⟩‖ ≤ 1})
 
 variable (d₀ d₁ ε) in
-/-- The compactness property is the relative compactness of the vectors `u` of `dom d₁` with
-`ε u ∈ dom d₀†`, `‖u‖ ≤ 1`, `‖d₁ u‖ ≤ 1` and `‖d₀† (ε u)‖ ≤ 1`. -/
+/-- The compactness property is the relative compactness of the vectors $`u` of
+$`\operatorname{dom}(d_1)` with $`\varepsilon(u) \in \operatorname{dom}(d_0^\dagger)`,
+$`\|u\| \le 1`, $`\|d_1 u\| \le 1` and $`\|d_0^\dagger(\varepsilon(u))\| \le 1`. -/
 theorem compactProperty_def : CompactProperty d₀ d₁ ε ↔
     IsCompact (_root_.closure {u : F | ∃ (h₁ : u ∈ d₁.domain) (h₀ : ε u ∈ d₀†.domain),
       ‖u‖ ≤ 1 ∧ ‖d₁ ⟨u, h₁⟩‖ ≤ 1 ∧ ‖d₀† ⟨ε u, h₀⟩‖ ≤ 1}) :=
   Iff.rfl
 
 variable (d₀ d₁ ε) in
-/-- **The compactness property in terms of sequences.** The pair `d₀`, `d₁` has the compactness
-property with weight `ε` if and only if every sequence `u` in `dom d₁` with `ε u ∈ dom d₀†` and
-`‖u i‖ ≤ 1`, `‖d₁ (u i)‖ ≤ 1` and `‖d₀† (ε (u i))‖ ≤ 1` has a convergent subsequence. -/
+/-- *The compactness property in terms of sequences.* The pair {lean}`d₀`, {lean}`d₁` has the
+compactness property with weight {lean}`ε` if and only if every sequence $`u` in
+$`\operatorname{dom}(d_1)` with $`\varepsilon(u) \in \operatorname{dom}(d_0^\dagger)` and
+$`\|u i\| \le 1`, $`\|d_1 (u i)\| \le 1` and $`\|d_0^\dagger(\varepsilon(u(i)))\| \le 1` has a
+convergent subsequence. -/
 theorem compactProperty_iff_tendsto_subseq : CompactProperty d₀ d₁ ε ↔
     ∀ (u : ℕ → F) (hu : ∀ i, u i ∈ d₁.domain) (hε : ∀ i, ε (u i) ∈ d₀†.domain),
       (∀ i, ‖u i‖ ≤ 1 ∧ ‖d₁ ⟨u i, hu i⟩‖ ≤ 1 ∧ ‖d₀† ⟨ε (u i), hε i⟩‖ ≤ 1) →
@@ -344,9 +376,11 @@ theorem compactProperty_iff_tendsto_subseq : CompactProperty d₀ d₁ ε ↔
   exact ⟨a, isClosed_closure.mem_of_tendsto hxlim (Eventually.of_forall fun n ↦ hx (φ n)), φ, hφ,
     hxlim⟩
 
-/-- **The compactness property for sequences bounded in the graph norm.** If `d₀`, `d₁` have the
-compactness property with weight `ε`, every sequence `u` in `dom d₁` with `ε u ∈ dom d₀†` along
-which `‖u‖`, `‖d₁ u‖` and `‖d₀† (ε u)‖` are bounded by some `M` has a convergent subsequence. -/
+/-- *The compactness property for sequences bounded in the graph norm.* If {lean}`d₀`, {lean}`d₁`
+have the compactness property with weight {lean}`ε`, every sequence {lean}`u` in
+$`\operatorname{dom}(d_1)` with $`\varepsilon(u) \in \operatorname{dom}(d_0^\dagger)` along which
+$`\|u\|`, $`\|d_1 u\|` and $`\|d_0^\dagger(\varepsilon(u))\|` are bounded by some {lean}`M` has a
+convergent subsequence. -/
 theorem CompactProperty.exists_tendsto_subseq (h : CompactProperty d₀ d₁ ε) {M : ℝ} {u : ℕ → F}
     (hu : ∀ i, u i ∈ d₁.domain) (hε : ∀ i, ε (u i) ∈ d₀†.domain) (hM₀ : ∀ i, ‖u i‖ ≤ M)
     (hM₁ : ∀ i, ‖d₁ ⟨u i, hu i⟩‖ ≤ M) (hM₂ : ∀ i, ‖d₀† ⟨ε (u i), hε i⟩‖ ≤ M) :
@@ -378,8 +412,9 @@ theorem CompactProperty.exists_tendsto_subseq (h : CompactProperty d₀ d₁ ε)
     simp [smul_smul, hrs]⟩
 
 variable (d₀ d₁) in
-/-- **The compactness property at `ε = id`** is the relative compactness of the vectors `u` of
-`dom d₁ ∩ dom d₀†` with `‖u‖ ≤ 1`, `‖d₁ u‖ ≤ 1` and `‖d₀† u‖ ≤ 1`. -/
+/-- *The compactness property at $`\varepsilon = id`* is the relative compactness of the vectors
+$`u` of $`\operatorname{dom}(d_1) \cap \operatorname{dom}(d_0^\dagger)` with $`\|u\| \le 1`,
+$`\|d_1 u\| \le 1` and $`\|d_0^\dagger(u)\| \le 1`. -/
 theorem compactProperty_id_iff : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F) ↔
     IsCompact (_root_.closure {u : F | ∃ (h₁ : u ∈ d₁.domain) (h₀ : u ∈ d₀†.domain),
       ‖u‖ ≤ 1 ∧ ‖d₁ ⟨u, h₁⟩‖ ≤ 1 ∧ ‖d₀† ⟨u, h₀⟩‖ ≤ 1}) :=
@@ -405,9 +440,10 @@ private theorem exists_norm_apply_le_one_of_mem_ker {H : Type*} [NormedAddCommGr
     rw [(coe_mem_ker_iff (x := ⟨u, f.ker_le_domain hu⟩)).1 hu, norm_zero]
     exact zero_le_one⟩
 
-/-- **The Poincaré inequality for `d₁`.** In a complex `range d₀ ≤ ker d₁` with the compactness
-property at `ε = id`, `d₀` densely defined and `d₁` closed, for some `c > 0`, `‖u‖ ≤ c ‖d₁ u‖`
-for every `u` in the domain of `d₁` orthogonal to its kernel. -/
+/-- *The Poincaré inequality for {lean}`d₁`.* In a complex
+$`\operatorname{range}(d_0) \le \ker(d_1)` with the compactness property at $`\varepsilon = id`,
+{lean}`d₀` densely defined and {lean}`d₁` closed, for some $`c > 0`, $`\|u\| \le c \|d_1 u\|` for
+every $`u` in the domain of {lean}`d₁` orthogonal to its kernel. -/
 theorem CompactProperty.exists_norm_le_mul_norm_right
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F)) (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -421,9 +457,11 @@ theorem CompactProperty.exists_norm_le_mul_norm_right
   obtain ⟨h₀, hz⟩ := exists_norm_apply_le_one_of_mem_ker hker
   exact ⟨u.property, h₀, hu1, hdu, hz⟩
 
-/-- **The Poincaré inequality for `d₀†`.** In a complex `range d₀ ≤ ker d₁` with the compactness
-property at `ε = id`, `d₀` densely defined and `d₁` closed, for some `c > 0`, `‖u‖ ≤ c ‖d₀† u‖`
-for every `u` in the domain of `d₀†` orthogonal to its kernel. -/
+/-- *The Poincaré inequality for {lean}`d₀†`.* In a complex
+$`\operatorname{range}(d_0) \le \ker(d_1)` with the compactness property at $`\varepsilon = id`,
+{lean}`d₀` densely defined and {lean}`d₁` closed, for some $`c > 0`,
+$`\|u\| \le c \|d_0^\dagger(u)\|` for every $`u` in the domain of {lean}`d₀†` orthogonal to its
+kernel. -/
 theorem CompactProperty.exists_norm_le_mul_norm_adjoint_left [CompleteSpace F]
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F)) (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -437,8 +475,9 @@ theorem CompactProperty.exists_norm_le_mul_norm_adjoint_left [CompleteSpace F]
   obtain ⟨h₁, hz⟩ := exists_norm_apply_le_one_of_mem_ker hker
   exact ⟨h₁, u.property, hu1, hz, hdu⟩
 
-/-- **The range of `d₁` is closed.** In a complex `range d₀ ≤ ker d₁` with the compactness
-property at `ε = id`, `d₀` densely defined and `d₁` closed, the range of `d₁` is closed. -/
+/-- *The range of {lean}`d₁` is closed.* In a complex $`\operatorname{range}(d_0) \le \ker(d_1)`
+with the compactness property at $`\varepsilon = id`, {lean}`d₀` densely defined and {lean}`d₁`
+closed, the range of {lean}`d₁` is closed. -/
 theorem CompactProperty.isClosed_range_right [CompleteSpace F]
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F))
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)
@@ -447,8 +486,9 @@ theorem CompactProperty.isClosed_range_right [CompleteSpace F]
   have ⟨_, _, hc⟩ := h.exists_norm_le_mul_norm_right hd₀ hc₁ hcomplex
   isClosed_range_of_norm_le_mul_norm hc₁ hc
 
-/-- **The range of `d₀†` is closed.** In a complex `range d₀ ≤ ker d₁` with the compactness
-property at `ε = id`, `d₀` densely defined and `d₁` closed, the range of `d₀†` is closed. -/
+/-- *The range of {lean}`d₀†` is closed.* In a complex $`\operatorname{range}(d_0) \le \ker(d_1)`
+with the compactness property at $`\varepsilon = id`, {lean}`d₀` densely defined and {lean}`d₁`
+closed, the range of {lean}`d₀†` is closed. -/
 theorem CompactProperty.isClosed_range_adjoint_left [CompleteSpace F]
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F)) (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
@@ -456,9 +496,9 @@ theorem CompactProperty.isClosed_range_adjoint_left [CompleteSpace F]
   have ⟨_, _, hc⟩ := h.exists_norm_le_mul_norm_adjoint_left hd₀ hc₁ hcomplex
   isClosed_range_of_norm_le_mul_norm (adjoint_isClosed hd₀) hc
 
-/-- **The range of `d₀` is closed.** In a complex `range d₀ ≤ ker d₁` with the compactness
-property at `ε = id`, `d₀` closed and densely defined and `d₁` closed, the range of `d₀` is
-closed. -/
+/-- *The range of {lean}`d₀` is closed.* In a complex $`\operatorname{range}(d_0) \le \ker(d_1)`
+with the compactness property at $`\varepsilon = id`, {lean}`d₀` closed and densely defined and
+{lean}`d₁` closed, the range of {lean}`d₀` is closed. -/
 theorem CompactProperty.isClosed_range_left [CompleteSpace F]
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F))
     (hc₀ : d₀.IsClosed) (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)
@@ -467,9 +507,9 @@ theorem CompactProperty.isClosed_range_left [CompleteSpace F]
   isClosed_range_of_isClosed_range_adjoint hc₀ hd₀
     (h.isClosed_range_adjoint_left hd₀ hc₁ hcomplex)
 
-/-- **The harmonic space is finite dimensional.** If `d₀` and `d₁` have the compactness property
-at `ε = id`, with `d₀` densely defined and `d₁` closed, the harmonic space `ker d₁ ⊓ ker d₀†` is
-finite dimensional. -/
+/-- *The harmonic space is finite dimensional.* If {lean}`d₀` and {lean}`d₁` have the compactness
+property at $`\varepsilon = id`, with {lean}`d₀` densely defined and {lean}`d₁` closed, the harmonic
+space {lean}`ker d₁ ⊓ ker d₀†` is finite dimensional. -/
 theorem CompactProperty.finiteDimensional_harmonicSpace
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F))
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) :

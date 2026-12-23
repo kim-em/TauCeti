@@ -7,20 +7,26 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.NormDet
 
+set_option doc.verso true
+
 /-!
 # Determinant ratios for factored Gram operators
 
-A Gram operator `f† ∘ f` can factor as a scalar times an ordered product of endomorphisms,
-even when `f` does not factor through those endomorphisms. Its squared norm determinant is
-then a scalar power times the product of the absolute determinants of the factors. When
-comparing two such maps, a scale common to the corresponding individual determinants cancels.
-The ordered product matters at the operator level; the determinants themselves commute.
-For lift chains, a twist-dependent factor shared by all single-lift Gram operators can be
-absorbed into the corresponding endomorphisms before taking ratios.
+A Gram operator $`f^\dagger \circ f` can factor as a scalar times an ordered product of
+endomorphisms, even when $`f` does not factor through those endomorphisms. Its squared norm
+determinant is then a scalar power times the product of the absolute determinants of the factors.
+When comparing two such maps, a scale common to the corresponding individual determinants cancels.
+The ordered product matters at the operator level; the determinants themselves commute. For lift
+chains, a twist-dependent factor shared by all single-lift Gram operators can be absorbed into the
+corresponding endomorphisms before taking ratios.
 
 The comparison is the determinant step of
-`New.Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq` in
-`New/Determinant/Chain/NormOfChain.lean` of lsernau/grh-lean (`72fead1`).
+[`New.Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq`][NormOfChain-419] in
+[New/Determinant/Chain/NormOfChain.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Determinant/Chain/NormOfChain.lean)
+of lsernau/grh-lean (commit [72fead1][grh-lean-72fead1]).
+
+[NormOfChain-419]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/NormOfChain.lean#L419
+[grh-lean-72fead1]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -49,8 +55,8 @@ theorem normDet_sq_eq_norm_pow_mul_prod_of_inner_map_map_eq
     abs_of_nonneg (sq_nonneg f.normDet), norm_mul, norm_pow, List.norm_prod_map]
     using congrArg norm hdet
 
-/-- If the Gram pairing of `f` is given by `c • B`, its squared norm determinant is the
-norm of `B.det` times the dimension power of `‖c‖`. -/
+/-- If the Gram pairing of {lean}`f` is given by $`c \cdot B`, its squared norm determinant is the
+norm of {lean}`B.det` times the dimension power of $`\|c\|`. -/
 theorem normDet_sq_eq_norm_pow_mul_norm_det_of_inner_map_map_eq
     (f : U →ₗ[𝕜] V) {c : 𝕜} {B : Module.End 𝕜 U}
     (h : ∀ x y, inner 𝕜 (f x) (f y) = c * inner 𝕜 x (B y)) :
@@ -60,10 +66,10 @@ theorem normDet_sq_eq_norm_pow_mul_norm_det_of_inner_map_map_eq
       (by simpa only [List.prod_singleton] using h)
 
 /-- Compare the Gram determinants of two maps whose Gram operators factor along the same
-list of indices. The numbers `Z j` and `Z' j` are the absolute factor determinants rescaled
-by the same nonzero scale `a j`. These individual scales cancel from the quotient, leaving
+list of indices. The numbers $`Z(j)` and $`Z'(j)` are the absolute factor determinants rescaled
+by the same nonzero scale $`a(j)`. These individual scales cancel from the quotient, leaving
 the product of the individual determinant ratios times the ratio of the overall scalar
-powers. In a lift chain, `Z j` and `Z' j` are the single-lift Gram determinants, which can be
+powers. In a lift chain, $`Z(j)` and $`Z'(j)` are the single-lift Gram determinants, which can be
 computed on spaces other than the chain's source.
 No injectivity is needed for this identity with totalized division. -/
 theorem normDet_sq_div_eq_pow_mul_prod
@@ -111,9 +117,9 @@ variable {m : ℕ} {S X : Fin m → Type*}
 include hdim hdet hf hg
 
 /-- Compare the squared norm determinant of a chain with those of its single lifts. Assume
-that the chain Gram operator is `c * q ^ m` times the ordered product and each single-lift
-Gram operator is `a j * q` times its corresponding factor on a source of the same dimension.
-The paired factors have determinants of equal norm. The common `q` powers cancel in the
+that the chain Gram operator is $`c \cdot q^m` times the ordered product and each single-lift
+Gram operator is $`a(j) \cdot q` times its corresponding factor on a source of the same dimension.
+The paired factors have determinants of equal norm. The common {lean}`q` powers cancel in the
 cross-multiplied identity, which holds even when some maps or scalars vanish. -/
 theorem normDet_sq_mul_prod_norm_pow_eq_of_inner_map_map_eq :
     f.normDet ^ 2 * (∏ j, ‖a j‖ ^ finrank 𝕜 U) =
@@ -132,8 +138,8 @@ theorem normDet_sq_mul_prod_norm_pow_eq_of_inner_map_map_eq :
   ring
 
 omit [FiniteDimensional 𝕜 U] in
-/-- Under the factored Gram identities, an injective chain with nonzero lift scales has
-strictly positive single-lift Gram determinants. No nonvanishing hypothesis on `q` is needed. -/
+/-- Under the factored Gram identities, an injective chain with nonzero lift scales has strictly
+positive single-lift Gram determinants. No nonvanishing hypothesis on {lean}`q` is needed. -/
 theorem normDet_apply_sq_pos_of_injective_of_inner_map_map_eq
     (ha : ∀ j, a j ≠ 0) (hinj : Function.Injective f) (j : Fin m) : 0 < (g j).normDet ^ 2 := by
   by_cases hU : finrank 𝕜 U = 0
@@ -159,11 +165,11 @@ variable {𝕜 U : Type*} [RCLike 𝕜]
   [NormedAddCommGroup U] [InnerProductSpace 𝕜 U] [FiniteDimensional 𝕜 U]
 
 open Module in
-/-- Compare two members of a family of chains whose Gram operators are `c i * q i ^ m` times
-ordered products. Suppose the corresponding single-lift Gram operators have scalar `a j * q i`
-and the paired factors have determinants of equal norm on sources of equal dimension. The
-common twist factor `q i` is absorbed into the factors, and the nonzero scales `a j` cancel.
-There is no injectivity hypothesis: the quotient uses totalized division. -/
+/-- Compare two members of a family of chains whose Gram operators are {lean}`c i * q i ^ m` times
+ordered products. Suppose the corresponding single-lift Gram operators have scalar
+$`a(j) \cdot q(i)` and the paired factors have determinants of equal norm on sources of equal
+dimension. The common twist factor {lean}`q i` is absorbed into the factors, and the nonzero scales
+$`a(j)` cancel. There is no injectivity hypothesis: the quotient uses totalized division. -/
 theorem normDet_sq_div_eq_pow_mul_prod_of_inner_map_map_eq
     {I : Type*} {m : ℕ} {S : Fin m → Type*} {Y : I → Type*} {X : I → Fin m → Type*}
     [∀ j, NormedAddCommGroup (S j)] [∀ j, InnerProductSpace 𝕜 (S j)]

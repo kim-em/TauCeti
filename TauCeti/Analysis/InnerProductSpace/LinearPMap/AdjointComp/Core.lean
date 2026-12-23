@@ -9,19 +9,21 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.AdjointComp
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.GraphProjection
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.GraphSpace
 
+set_option doc.verso true
+
 /-!
 # The composition domain as a graph core
 
-For a closed operator `T` between real or complex Hilbert spaces,
-the natural domain of `T†T` is dense in the graph space of `T` and is a core for `T`.
+For a closed operator $`T` between real or complex Hilbert spaces,
+the natural domain of $`T^\dagger T` is dense in the graph space of $`T` and is a core for $`T`.
 In particular the natural square domain of a self-adjoint operator is a core.
 The proof uses only the adjoint domain and also applies when the original domain is not dense.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Springer (2012),
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Springer (2012),
   §1.1, for the graph scalar product.
-* J. Weidmann, *Linear Operators in Hilbert Spaces*, Chapter 5, for `T†T`.
+* J. Weidmann, _Linear Operators in Hilbert Spaces_, Chapter 5, for $`T^\dagger T`.
 -/
 
 public section
@@ -35,7 +37,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- The natural composition domain of `T†T` is dense in the graph Hilbert space of `T`. -/
+/-- The natural composition domain of $`T^\dagger T` is dense in the graph Hilbert space of
+{lean}`T`. -/
 theorem denseRange_toGraphSpace_adjointComp_domain (T : E →ₗ.[𝕜] F) (hT : T.IsClosed) :
     DenseRange (fun x : T.adjointComp.domain ↦
       T.toGraphSpace ⟨x, T.adjointComp_domain_le x.property⟩) := by
@@ -66,7 +69,7 @@ theorem denseRange_toGraphSpace_adjointComp_domain (T : E →ₗ.[𝕜] F) (hT :
   rw [hgu, hu]
   exact _root_.map_zero T.toGraphSpace
 
-/-- The natural domain of `T†T` is a graph core of a closed operator `T`. -/
+/-- The natural domain of $`T^\dagger T` is a graph core of a closed operator {lean}`T`. -/
 theorem IsClosed.hasCore_adjointComp_domain {T : E →ₗ.[𝕜] F} (hT : T.IsClosed) :
     T.HasCore T.adjointComp.domain :=
   hT.hasCore_of_denseRange_toGraphSpace T.adjointComp_domain_le

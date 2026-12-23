@@ -11,77 +11,87 @@ public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Wedge
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Extension
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized powers of the Kähler form and the Wirtinger inequality
 
-Let `J` be an orthogonal almost complex structure on a finite-dimensional real inner product space
-`V`, with Kähler form `ω(u, w) = ⟪J u, w⟫`, the form of the Kähler two-vector
-`TauCeti.AlmostComplexStructure.kahlerForm J`. The **normalized Kähler power**
-`TauCeti.AlmostComplexStructure.kahlerPowerForm J r` is the real `2r`-form `ω ^ r / r!`, for the
-wedge powers `ContinuousAlternatingMap.wedgePow` in the determinant normalization.
+Let $`J` be an orthogonal almost complex structure on a finite-dimensional real inner product space
+$`V`, with Kähler form $`\omega(u, w) = \langle J u, w \rangle`, the form of the Kähler two-vector
+{name}`TauCeti.AlmostComplexStructure.kahlerForm` of $`J`. The *normalized Kähler power*
+{forward}`TauCeti.AlmostComplexStructure.kahlerPowerForm` of $`J` and $`r` is the real $`2r`-form
+$`\omega^r / r!`, for the wedge powers {name}`ContinuousAlternatingMap.wedgePow` in the determinant
+normalization.
 
-For a family `u` of `r` vectors, `TauCeti.AlmostComplexStructure.complexRealFrame J u` is the real
-frame `(u₀, J u₀, u₁, J u₁, …)`, defined for any almost complex structure on a real module. It is
-orthonormal exactly when `u` is orthonormal for the
-Hermitian metric of `J`: `u` is orthonormal and `⟪J uᵢ, uⱼ⟫ = 0` for all `i` and `j`. Such frames
-are positively oriented orthonormal frames of complex `r`-planes with their complex orientation
-(every complex `r`-plane has one), and `ω ^ r / r!` takes the value `1` on each of them.
+For a family $`u` of $`r` vectors, {name}`TauCeti.AlmostComplexStructure.complexRealFrame` of $`J`
+and $`u` is the real frame $`(u_0, J u_0, u_1, J u_1, \ldots)`, defined for any almost complex
+structure on a real module. It is orthonormal exactly when $`u` is orthonormal for the Hermitian
+metric of $`J`: $`u` is orthonormal and $`\langle J u_i, u_j \rangle = 0` for all $`i` and $`j`.
+Such frames are positively oriented orthonormal frames of complex $`r`-planes with their complex
+orientation (every complex $`r`-plane has one), and $`\omega^r / r!` takes the value $`1` on each of
+them.
 
-The **Wirtinger inequality** says that `ω ^ r / r!` has comass at most one. It follows from the
-comass bound `‖ω ^ r‖ ≤ r! ‖ω‖ ^ r` for wedge powers of real two-forms
-(`ContinuousAlternatingMap.norm_wedgePow_le`) and the bound `‖ω‖ ≤ 1` on the Kähler form. So
-the complex frames are calibrated by `ω ^ r / r!`, and its comass is exactly one whenever
-`2r ≤ dim V`; for `2r > dim V` the form vanishes. The normalized powers are natural under
-complex-linear isometries, and in particular invariant under the unitary group of `J`.
+The *Wirtinger inequality* says that $`\omega^r / r!` has comass at most one. It follows from the
+comass bound $`\|\omega^r\| \le r! \|\omega\|^r` for wedge powers of real two-forms
+({name}`ContinuousAlternatingMap.norm_wedgePow_le`) and the bound $`\|\omega\| \le 1` on the Kähler
+form. So the complex frames are calibrated by $`\omega^r / r!`, and its comass is exactly one
+whenever $`2r \le \dim V`; for $`2r > \dim V` the form vanishes. The normalized powers are natural
+under complex-linear isometries, and in particular invariant under the unitary group of $`J`.
 
-Conversely, every frame calibrated by `ω ^ r / r!` is of this kind: it is orthonormal and has the
-same wedge `v₀ ∧ ⋯ ∧ v₂ᵣ₋₁` as the frame `(u₀, J u₀, …)` of a Hermitian-orthonormal family `u`,
-so it is a positively oriented orthonormal frame of a complex `r`-plane with its complex
-orientation, and its span is invariant under `J`. The proof splits off one complex line at a time.
-For an orthonormal frame `v` with span `P` and first vector `x`, the projection of `J x` to `P` is
-a multiple of a unit vector `y ⊥ x` of `P`; completing `(x, y)` to an orthonormal frame
-`(x, y, q)` of `P`, the value of `ω ^ (r + 1) / (r + 1)!` on it is `⟪J x, y⟫` times the value of
-`ω ^ r / r!` on `q` (`TauCeti.AlmostComplexStructure.kahlerPowerForm_succ_apply_vecCons`). Both
-factors have absolute value at most one, so on a calibrated frame `|⟪J x, y⟫| = 1`, that is
-`J x = ±y ∈ P`, and `q` is calibrated up to sign, inside the orthogonal complement of the complex
-line `span {x, J x}`.
+Conversely, every frame calibrated by $`\omega^r / r!` is of this kind: it is orthonormal and has
+the same wedge $`v_0 \land \cdots \land v_{2r-1}` as the frame $`(u_0, J u_0, \ldots)` of a
+Hermitian-orthonormal family $`u`, so it is a positively oriented orthonormal frame of a complex
+$`r`-plane with its complex orientation, and its span is invariant under $`J`. The proof splits off
+one complex line at a time. For an orthonormal frame $`v` with span $`P` and first vector $`x`, the
+projection of $`J x` to $`P` is a multiple of a unit vector $`y \bot x` of $`P`; completing
+$`(x, y)` to an orthonormal frame $`(x, y, q)` of $`P`, the value of $`\omega^{r + 1} / (r + 1)!` on
+it is $`\langle J x, y \rangle` times the value of $`\omega^r / r!` on $`q`
+({forward}`TauCeti.AlmostComplexStructure.kahlerPowerForm_succ_apply_vecCons`). Both factors have
+absolute value at most one, so on a calibrated frame $`|\langle J x, y \rangle| = 1`, that is
+$`J x = \pm y \in P`, and $`q` is calibrated up to sign, inside the orthogonal complement of the
+complex line $`\operatorname{span}\{x, J x\}`.
 
 ## Main definitions
 
-* `TauCeti.AlmostComplexStructure.kahlerPowerForm J r`: the normalized Kähler power `ω ^ r / r!`.
+* {forward}`TauCeti.AlmostComplexStructure.kahlerPowerForm` of $`J` and $`r`: the normalized Kähler
+  power $`\omega^r / r!`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.orthonormal_complexRealFrame_iff`: the frame of `u` is
-  orthonormal exactly when `u` is orthonormal for the Hermitian metric of `J`.
-* `TauCeti.AlmostComplexStructure.kahlerPowerForm_apply_complexRealFrame`: `ω ^ r / r!` takes the
-  value one on the frame of a Hermitian-orthonormal family.
-* `TauCeti.AlmostComplexStructure.eq_smul_kahlerPowerForm`: on a space of dimension `2r`, a form
-  of top degree is its value on such a frame times `ω ^ r / r!`.
-* `TauCeti.AlmostComplexStructure.norm_kahlerPowerForm_le`: the Wirtinger inequality
-  `‖ω ^ r / r!‖ ≤ 1`.
-* `TauCeti.AlmostComplexStructure.norm_kahlerPowerForm`: `‖ω ^ r / r!‖ = 1` when `2r ≤ dim V`.
-* `TauCeti.AlmostComplexStructure.isCalibratedFrame_kahlerPowerForm_complexRealFrame`: the frames
-  of Hermitian-orthonormal families are calibrated by `ω ^ r / r!`.
-* `TauCeti.AlmostComplexStructure.kahlerPowerForm_succ_apply_vecCons`: splitting off a complex
-  line, `(ω ^ (r + 1) / (r + 1)!)(x, y, q) = ⟪J x, y⟫ (ω ^ r / r!)(q)` when `⟪J x, qᵢ⟫ = 0`.
-* `TauCeti.AlmostComplexStructure.isCalibratedFrame_kahlerPowerForm_iff`: the frames calibrated by
-  `ω ^ r / r!` are the orthonormal frames with the wedge of the frame of a Hermitian-orthonormal
-  family.
-* `TauCeti.AlmostComplexStructure.apply_mem_span_range_of_isCalibratedFrame_kahlerPowerForm`: the
-  span of a calibrated frame is a complex subspace.
-* `AlmostComplexStructure.exists_basis_orientation_eq_and_isCalibratedFrame_kahlerPowerForm`:
-  a complex-linear injection from a space of dimension `2r` carries some basis positive for the
-  complex orientation to a frame calibrated by `ω ^ r / r!`.
-* `TauCeti.AlmostComplexStructure.kahlerPowerForm_compContinuousLinearMap`: naturality under
-  complex-linear isometries.
+* {forward}`TauCeti.AlmostComplexStructure.orthonormal_complexRealFrame_iff`: the frame of $`u` is
+  orthonormal exactly when $`u` is orthonormal for the Hermitian metric of $`J`.
+* {forward}`TauCeti.AlmostComplexStructure.kahlerPowerForm_apply_complexRealFrame`: $`\omega^r / r!`
+  takes the value one on the frame of a Hermitian-orthonormal family.
+* {forward}`TauCeti.AlmostComplexStructure.eq_smul_kahlerPowerForm`: on a space of dimension $`2r`,
+  a form of top degree is its value on such a frame times $`\omega^r / r!`.
+* {forward}`TauCeti.AlmostComplexStructure.norm_kahlerPowerForm_le`: the Wirtinger inequality
+  $`\|\omega^r / r!\| \le 1`.
+* {forward}`TauCeti.AlmostComplexStructure.norm_kahlerPowerForm`: $`\|\omega^r / r!\| = 1` when
+  $`2r \le \dim V`.
+* {forward}`TauCeti.AlmostComplexStructure.isCalibratedFrame_kahlerPowerForm_complexRealFrame`: the
+  frames of Hermitian-orthonormal families are calibrated by $`\omega^r / r!`.
+* {forward}`TauCeti.AlmostComplexStructure.kahlerPowerForm_succ_apply_vecCons`: splitting off a
+  complex line,
+  $`(\omega^{r + 1} / (r + 1)!)(x, y, q) = \langle J x, y \rangle \, (\omega^r / r!)(q)` when
+  $`\langle J x, q_i \rangle = 0`.
+* {forward}`TauCeti.AlmostComplexStructure.isCalibratedFrame_kahlerPowerForm_iff`: the frames
+  calibrated by $`\omega^r / r!` are the orthonormal frames with the wedge of the frame of a
+  Hermitian-orthonormal family.
+* {forward}`TauCeti.AlmostComplexStructure.apply_mem_span_range_of_isCalibratedFrame_kahlerPowerForm`:
+  the span of a calibrated frame is a complex subspace.
+* {forward (full := TauCeti.AlmostComplexStructure.exists_basis_orientation_eq_and_isCalibratedFrame_kahlerPowerForm)}`AlmostComplexStructure.exists_basis_orientation_eq_and_isCalibratedFrame_kahlerPowerForm`:
+  a complex-linear injection from a space of dimension $`2r` carries some basis positive for the
+  complex orientation to a frame calibrated by $`\omega^r / r!`.
+* {forward}`TauCeti.AlmostComplexStructure.kahlerPowerForm_compContinuousLinearMap`: naturality
+  under complex-linear isometries.
 
 ## References
 
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, Acta Math. **148** (1982), 47–157,
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, Acta Math. *148* (1982), 47–157,
   Theorem II.6.11.
-* H. Federer, *Geometric Measure Theory*, §1.8.2.
+* H. Federer, _Geometric Measure Theory_, §1.8.2.
 -/
 
 public section
@@ -102,9 +112,9 @@ section ComplexRealFrame
 variable {J : AlmostComplexStructure V} {r : ℕ} (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
 include hJ
 
-/-- **Complex frames are orthonormal**: the frame `(u₀, J u₀, u₁, J u₁, …)` is orthonormal exactly
-when `u` is orthonormal for the Hermitian metric of `J`, that is, `u` is orthonormal and
-`⟪J uᵢ, uⱼ⟫ = 0` for all `i` and `j`. -/
+/-- *Complex frames are orthonormal*: the frame $`(u_0, J u_0, u_1, J u_1, \ldots)` is orthonormal
+exactly when {lean}`u` is orthonormal for the Hermitian metric of {lean}`J`, that is, {lean}`u` is
+orthonormal and $`\langle J u_i, u_j \rangle = 0` for all $`i` and $`j`. -/
 theorem orthonormal_complexRealFrame_iff {u : Fin r → V} :
     Orthonormal ℝ (J.complexRealFrame u) ↔ Orthonormal ℝ u ∧ ∀ i j, ⟪J (u i), u j⟫ = 0 := by
   set b : Fin r × Fin 2 → V := fun p ↦ ![u p.1, J (u p.1)] p.2
@@ -133,19 +143,19 @@ end ComplexRealFrame
 
 variable [FiniteDimensional ℝ V] (J : AlmostComplexStructure V)
 
-/-- The **normalized Kähler power** `ω ^ r / r!`, the real `2r`-form given by the `r`-th wedge
-power of the alternating form of the Kähler two-vector `J.kahlerForm`, divided by `r!`. When `J`
-is orthogonal, `ω` is the two-form `ω(u, w) = ⟪J u, w⟫`. -/
+/-- The *normalized Kähler power* $`\omega^r / r!`, the real $`2r`-form given by the {lean}`r`-th
+wedge power of the alternating form of the Kähler two-vector {lean}`J.kahlerForm`, divided by $`r!`.
+When {lean}`J` is orthogonal, $`\omega` is the two-form $`\omega(u, w) = \langle J u, w \rangle`. -/
 def kahlerPowerForm (r : ℕ) : V [⋀^Fin (2 * r)]→L[ℝ] ℝ :=
   (r.factorial : ℝ)⁻¹ • (alternatingFormEquiv V 2 J.kahlerForm).wedgePow r
 
-/-- The normalized Kähler power is the wedge power of the Kähler form divided by `r!`. -/
+/-- The normalized Kähler power is the wedge power of the Kähler form divided by $`r!`. -/
 theorem kahlerPowerForm_def (r : ℕ) :
     J.kahlerPowerForm r =
       (r.factorial : ℝ)⁻¹ • (alternatingFormEquiv V 2 J.kahlerForm).wedgePow r :=
   (rfl)
 
-/-- The zeroth normalized Kähler power is the constant `1`. -/
+/-- The zeroth normalized Kähler power is the constant $`1`. -/
 @[simp]
 theorem kahlerPowerForm_zero_apply (v : Fin (2 * 0) → V) : J.kahlerPowerForm 0 v = 1 := by
   simp [kahlerPowerForm_def]
@@ -165,31 +175,33 @@ theorem kahlerPowerForm_eq_zero {r : ℕ} (h : finrank ℝ V < 2 * r) : J.kahler
 variable {J} (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
 include hJ
 
-/-! The frame `(u₀, J u₀, u₁, J u₁, …)` of a family `u` that is orthonormal for the Hermitian
-metric of `J` is a symplectic basis for the Kähler form `ω(a, b) = ⟪J a, b⟫`: `ω(uᵢ, uⱼ) = 0`,
-`ω(uᵢ, J uⱼ) = δᵢⱼ` and `ω(J uᵢ, J uⱼ) = 0`. -/
+/-! The frame $`(u_0, J u_0, u_1, J u_1, \ldots)` of a family $`u` that is orthonormal for the
+Hermitian metric of $`J` is a symplectic basis for the Kähler form
+$`\omega(a, b) = \langle J a, b \rangle`: $`\omega(u_i, u_j) = 0`,
+$`\omega(u_i, J u_j) = \delta_{ij}` and $`\omega(J u_i, J u_j) = 0`. -/
 
-/-- The Kähler form vanishes on two vectors of a family `u` with `⟪J uᵢ, uⱼ⟫ = 0`. -/
+/-- The Kähler form vanishes on two vectors of a family {lean}`u` with
+$`\langle J u_i, u_j \rangle = 0`. -/
 theorem alternatingFormEquiv_kahlerForm_vecCons_eq_zero {ι : Type*} {u : ι → V}
     (hJu : ∀ i j, ⟪J (u i), u j⟫ = 0) (i j : ι) :
     alternatingFormEquiv V 2 J.kahlerForm ![u i, u j] = 0 := by
   simpa [alternatingFormEquiv_kahlerForm_apply hJ] using hJu i j
 
-/-- The Kähler form pairs an orthonormal family `u` with `J u` by the Kronecker delta. -/
+/-- The Kähler form pairs an orthonormal family {lean}`u` with $`J u` by the Kronecker delta. -/
 theorem alternatingFormEquiv_kahlerForm_vecCons_apply {ι : Type*} [DecidableEq ι] {u : ι → V}
     (hu : Orthonormal ℝ u) (i j : ι) :
     alternatingFormEquiv V 2 J.kahlerForm ![u i, J (u j)] = if i = j then 1 else 0 := by
   simpa [alternatingFormEquiv_kahlerForm_apply hJ, hJ] using (orthonormal_iff_ite.1 hu) i j
 
-/-- The Kähler form vanishes on the images under `J` of two vectors of a family `u` with
-`⟪J uᵢ, uⱼ⟫ = 0`. -/
+/-- The Kähler form vanishes on the images under {lean}`J` of two vectors of a family {lean}`u` with
+$`\langle J u_i, u_j \rangle = 0`. -/
 theorem alternatingFormEquiv_kahlerForm_vecCons_apply_apply_eq_zero {ι : Type*} {u : ι → V}
     (hJu : ∀ i j, ⟪J (u i), u j⟫ = 0) (i j : ι) :
     alternatingFormEquiv V 2 J.kahlerForm ![J (u i), J (u j)] = 0 := by
   simpa [alternatingFormEquiv_kahlerForm_apply hJ, hJ, real_inner_comm] using hJu j i
 
-/-- `ω ^ r` takes the value `r!` on the frame `(u₀, J u₀, u₁, J u₁, …)` of a family `u` that is
-orthonormal for the Hermitian metric of `J`. -/
+/-- $`\omega^r` takes the value $`r!` on the frame $`(u_0, J u_0, u_1, J u_1, \ldots)` of a family
+{lean}`u` that is orthonormal for the Hermitian metric of {lean}`J`. -/
 theorem wedgePow_kahlerForm_apply_complexRealFrame {r : ℕ} {u : Fin r → V}
     (hu : Orthonormal ℝ u) (hJu : ∀ i j, ⟪J (u i), u j⟫ = 0) :
     (alternatingFormEquiv V 2 J.kahlerForm).wedgePow r (J.complexRealFrame u) = r.factorial := by
@@ -200,15 +212,16 @@ theorem wedgePow_kahlerForm_apply_complexRealFrame {r : ℕ} {u : Fin r → V}
     (alternatingFormEquiv_kahlerForm_vecCons_eq_zero hJ hJu)
     (alternatingFormEquiv_kahlerForm_vecCons_apply hJ hu)
 
-/-- `ω ^ r / r!` takes the value `1` on the frame `(u₀, J u₀, u₁, J u₁, …)` of a family `u` that
-is orthonormal for the Hermitian metric of `J`. -/
+/-- $`\omega^r / r!` takes the value $`1` on the frame $`(u_0, J u_0, u_1, J u_1, \ldots)` of a
+family {lean}`u` that is orthonormal for the Hermitian metric of {lean}`J`. -/
 theorem kahlerPowerForm_apply_complexRealFrame {r : ℕ} {u : Fin r → V} (hu : Orthonormal ℝ u)
     (hJu : ∀ i j, ⟪J (u i), u j⟫ = 0) : J.kahlerPowerForm r (J.complexRealFrame u) = 1 := by
   rw [kahlerPowerForm_def, smul_apply, smul_eq_mul,
     wedgePow_kahlerForm_apply_complexRealFrame hJ hu hJu, inv_mul_cancel₀ (by positivity)]
 
-/-- On a space of dimension `2r`, a form `φ` of top degree is `φ(u₀, J u₀, …) ω ^ r / r!` for the
-frame of any family `u` of `r` vectors that is orthonormal for the Hermitian metric of `J`. -/
+/-- On a space of dimension $`2r`, a form {lean}`φ` of top degree is
+$`\varphi(u_0, J u_0, \ldots) \omega^r / r!` for the frame of any family {lean}`u` of {lean}`r`
+vectors that is orthonormal for the Hermitian metric of {lean}`J`. -/
 theorem eq_smul_kahlerPowerForm {r : ℕ} (hr : finrank ℝ V = 2 * r) {u : Fin r → V}
     (hu : Orthonormal ℝ u) (hJu : ∀ i j, ⟪J (u i), u j⟫ = 0) (φ : V [⋀^Fin (2 * r)]→L[ℝ] ℝ) :
     φ = φ (J.complexRealFrame u) • J.kahlerPowerForm r := by
@@ -223,15 +236,15 @@ theorem eq_smul_kahlerPowerForm {r : ℕ} (hr : finrank ℝ V = 2 * r) {u : Fin 
     kahlerPowerForm_apply_complexRealFrame hJ hu hJu, smul_eq_mul]
   ring
 
-/-- The frame `(u₀, J u₀, u₁, J u₁, …)` of a family `u` that is orthonormal for the Hermitian
-metric of `J` is calibrated by `ω ^ r / r!`. -/
+/-- The frame $`(u_0, J u_0, u_1, J u_1, \ldots)` of a family {lean}`u` that is orthonormal for the
+Hermitian metric of {lean}`J` is calibrated by $`\omega^r / r!`. -/
 theorem isCalibratedFrame_kahlerPowerForm_complexRealFrame {r : ℕ} {u : Fin r → V}
     (hu : Orthonormal ℝ u) (hJu : ∀ i j, ⟪J (u i), u j⟫ = 0) :
     (J.kahlerPowerForm r).IsCalibratedFrame (J.complexRealFrame u) :=
   ⟨(orthonormal_complexRealFrame_iff hJ).2 ⟨hu, hJu⟩,
     kahlerPowerForm_apply_complexRealFrame hJ hu hJu⟩
 
-/-- **The Wirtinger inequality**: `ω ^ r / r!` has comass at most one. -/
+/-- *The Wirtinger inequality*: $`\omega^r / r!` has comass at most one. -/
 theorem norm_kahlerPowerForm_le (r : ℕ) : ‖J.kahlerPowerForm r‖ ≤ 1 := by
   have hr : (0 : ℝ) < r.factorial := by positivity
   rw [kahlerPowerForm_def, norm_smul, norm_inv, Real.norm_natCast, inv_mul_le_iff₀ hr, mul_one]
@@ -241,7 +254,7 @@ theorem norm_kahlerPowerForm_le (r : ℕ) : ‖J.kahlerPowerForm r‖ ≤ 1 := b
         exact norm_alternatingFormEquiv_kahlerForm_le hJ
     _ = r.factorial := by simp
 
-/-- `ω ^ r / r!` has comass exactly one when `2r` is at most the dimension. -/
+/-- $`\omega^r / r!` has comass exactly one when $`2r` is at most the dimension. -/
 theorem norm_kahlerPowerForm {r : ℕ} (hr : 2 * r ≤ finrank ℝ V) : ‖J.kahlerPowerForm r‖ = 1 := by
   obtain ⟨u, hu, hJu⟩ := exists_orthonormal_forall_inner_apply_eq_zero hJ hr
   exact (norm_kahlerPowerForm_le hJ r).antisymm
@@ -249,9 +262,9 @@ theorem norm_kahlerPowerForm {r : ℕ} (hr : 2 * r ≤ finrank ℝ V) : ‖J.kah
 
 /-! ### Calibrated frames of the normalized Kähler powers -/
 
-/-- **Splitting off a complex line.** If `⟪J x, qᵢ⟫ = 0` for every `i`, then the value of
-`ω ^ (r + 1) / (r + 1)!` on the frame `(x, y, q₀, q₁, …)` is `⟪J x, y⟫` times the value of
-`ω ^ r / r!` on `q`. -/
+/-- *Splitting off a complex line.* If $`\langle J x, q_i \rangle = 0` for every $`i`, then the
+value of $`\omega^{r + 1} / (r + 1)!` on the frame $`(x, y, q_0, q_1, \ldots)` is {lean}`⟪J x, y⟫`
+times the value of $`\omega^r / r!` on {lean}`q`. -/
 theorem kahlerPowerForm_succ_apply_vecCons {r : ℕ} {x : V} (y : V) {q : Fin (2 * r) → V}
     (hq : ∀ i, ⟪J x, q i⟫ = 0) :
     J.kahlerPowerForm (r + 1) (Matrix.vecCons x (Matrix.vecCons y q)) =
@@ -264,9 +277,10 @@ theorem kahlerPowerForm_succ_apply_vecCons {r : ℕ} {x : V} (y : V) {q : Fin (2
   push_cast
   field_simp
 
-/-- For an orthonormal frame `v` of `2(r + 1)` vectors, there is a unit vector `y` in the span of
-`v`, orthogonal to `x = v 0`, such that `⟪J x, w⟫ = ⟪J x, y⟫ ⟪y, w⟫` for every `w` in the span:
-the orthogonal projection of `J x` to the span is a multiple of `y`. -/
+/-- For an orthonormal frame {lean}`v` of $`2(r + 1)` vectors, there is a unit vector $`y` in the
+span of {lean}`v`, orthogonal to $`x = v(0)`, such that
+$`\langle J x, w \rangle = \langle J x, y \rangle \langle y, w \rangle` for every $`w` in the span:
+the orthogonal projection of $`J x` to the span is a multiple of $`y`. -/
 private theorem exists_norm_eq_one_inner_apply_eq_mul_inner {r : ℕ} {v : Fin (2 * (r + 1)) → V}
     (hv : Orthonormal ℝ v) :
     ∃ y ∈ Submodule.span ℝ (Set.range v), ‖y‖ = 1 ∧ ⟪v 0, y⟫ = 0 ∧
@@ -290,10 +304,11 @@ private theorem exists_norm_eq_one_inner_apply_eq_mul_inner {r : ℕ} {v : Fin (
         real_inner_smul_left, real_inner_self_eq_norm_sq]
       field_simp
 
-/-- **Splitting off a complex line from a calibrated frame.** Let `v` be an orthonormal frame of
-`2(r + 1)` vectors on which `ω ^ (r + 1) / (r + 1)!` takes the value `±1`, with span `P`, and let
-`x = v 0`. Then `J x ∈ P`, and the orthogonal complement of `span {x, J x}` in `P` has an
-orthonormal frame `q` on which `ω ^ r / r!` takes the value `±1`. -/
+/-- *Splitting off a complex line from a calibrated frame.* Let {lean}`v` be an orthonormal frame of
+$`2(r + 1)` vectors on which $`\omega^{r + 1} / (r + 1)!` takes the value $`\pm1`, with span $`P`,
+and let $`x = v(0)`. Then $`J x \in P`, and the orthogonal complement of
+$`\operatorname{span}\{x, J x\}` in $`P` has an orthonormal frame $`q` on which $`\omega^r / r!`
+takes the value $`\pm1`. -/
 private theorem exists_orthonormal_abs_kahlerPowerForm_apply_eq_one {r : ℕ}
     {v : Fin (2 * (r + 1)) → V} (hv : Orthonormal ℝ v) (h1 : |J.kahlerPowerForm (r + 1) v| = 1) :
     J (v 0) ∈ Submodule.span ℝ (Set.range v) ∧ ∃ q : Fin (2 * r) → V, Orthonormal ℝ q ∧
@@ -346,9 +361,9 @@ private theorem exists_orthonormal_abs_kahlerPowerForm_apply_eq_one {r : ℕ}
   refine ⟨hJx, q, hq, ?_, fun i ↦ ⟨hqP i, (hτ₀ i).1, hJxq i⟩⟩
   rwa [hxy_eq, one_mul] at habs
 
-/-- An orthonormal frame `v` of `2r` vectors on which `ω ^ r / r!` takes the value `±1` contains a
-family `u` that is orthonormal for the Hermitian metric of `J`, with `u` and `J u` in the span of
-`v`. -/
+/-- An orthonormal frame {lean}`v` of $`2r` vectors on which $`\omega^r / r!` takes the value
+$`\pm1` contains a family $`u` that is orthonormal for the Hermitian metric of {lean}`J`, with $`u`
+and $`J u` in the span of {lean}`v`. -/
 private theorem exists_forall_mem_span_of_abs_kahlerPowerForm_apply_eq_one :
     ∀ (r : ℕ) {v : Fin (2 * r) → V}, Orthonormal ℝ v → |J.kahlerPowerForm r v| = 1 →
       ∃ u : Fin r → V, Orthonormal ℝ u ∧ (∀ i j, ⟪J (u i), u j⟫ = 0) ∧
@@ -386,11 +401,11 @@ private theorem exists_forall_mem_span_of_abs_kahlerPowerForm_apply_eq_one :
     · refine Fin.cases ⟨Submodule.subset_span ⟨0, rfl⟩, hJx⟩ (fun i ↦ ?_) i
       simpa using (hu₀ i).2.2.2
 
-/-- **Calibrated frames of the normalized Kähler powers.** A frame `v` of `2r` vectors is
-calibrated by `ω ^ r / r!` exactly when it is orthonormal and has the same wedge
-`v₀ ∧ ⋯ ∧ v₂ᵣ₋₁` as the frame `(u₀, J u₀, u₁, J u₁, …)` of a family `u` that is orthonormal for
-the Hermitian metric of `J`: `v` is a positively oriented orthonormal frame of a complex `r`-plane,
-with its complex orientation. -/
+/-- *Calibrated frames of the normalized Kähler powers.* A frame {lean}`v` of $`2r` vectors is
+calibrated by $`\omega^r / r!` exactly when it is orthonormal and has the same wedge
+$`v_0 \land \cdots \land v_{2r-1}` as the frame $`(u_0, J u_0, u_1, J u_1, \ldots)` of a family $`u`
+that is orthonormal for the Hermitian metric of {lean}`J`: {lean}`v` is a positively oriented
+orthonormal frame of a complex {lean}`r`-plane, with its complex orientation. -/
 theorem isCalibratedFrame_kahlerPowerForm_iff {r : ℕ} {v : Fin (2 * r) → V} :
     (J.kahlerPowerForm r).IsCalibratedFrame v ↔ Orthonormal ℝ v ∧
       ∃ u : Fin r → V, Orthonormal ℝ u ∧ (∀ i j, ⟪J (u i), u j⟫ = 0) ∧
@@ -412,8 +427,8 @@ theorem isCalibratedFrame_kahlerPowerForm_iff {r : ℕ} {v : Fin (2 * r) → V} 
   rw [(exteriorPower.ιMulti ℝ (2 * r)).map_eq_frameSign_smul_of_mem_span h.orthonormal hw hspan,
     hs, one_smul]
 
-/-- The span of a frame calibrated by `ω ^ r / r!` is invariant under `J`: it is a complex
-`r`-plane. -/
+/-- The span of a frame calibrated by $`\omega^r / r!` is invariant under {lean}`J`: it is a complex
+{lean}`r`-plane. -/
 theorem apply_mem_span_range_of_isCalibratedFrame_kahlerPowerForm {r : ℕ} {v : Fin (2 * r) → V}
     (h : (J.kahlerPowerForm r).IsCalibratedFrame v) (i : Fin (2 * r)) :
     J (v i) ∈ Submodule.span ℝ (Set.range v) := by
@@ -434,10 +449,10 @@ theorem apply_mem_span_range_of_isCalibratedFrame_kahlerPowerForm {r : ℕ} {v :
     (J.complexRealFrame_apply_mem (S := (Submodule.span ℝ (Set.range v)).comap J.toLinearMap)
       hJmem k)
 
-/-- **Complex subspaces carry calibrated frames.** Let `L` be an injective linear map, from a real
-vector space `U` of dimension `2r` with an almost complex structure `j`, intertwining `j` with `J`.
-Some basis of `U` that is positive for the complex orientation of `j` is carried by `L` to a frame
-calibrated by `ω ^ r / r!`. -/
+/-- *Complex subspaces carry calibrated frames.* Let {lean}`L` be an injective linear map, from a
+real vector space {lean}`U` of dimension $`2r` with an almost complex structure {lean}`j`,
+intertwining {lean}`j` with {lean}`J`. Some basis of {lean}`U` that is positive for the complex
+orientation of {lean}`j` is carried by {lean}`L` to a frame calibrated by $`\omega^r / r!`. -/
 theorem exists_basis_orientation_eq_and_isCalibratedFrame_kahlerPowerForm {U : Type*}
     [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U] (j : AlmostComplexStructure U) {r : ℕ}
     (hr : finrank ℝ U = 2 * r) {L : U →ₗ[ℝ] V} (hL : Function.Injective L)
@@ -487,9 +502,9 @@ theorem exists_basis_orientation_eq_and_isCalibratedFrame_kahlerPowerForm {U : T
       omega
   rw [← j.orientation_reindex hB hr (Nat.mul_comm r 2), hb']
 
-/-- **Naturality of the normalized Kähler powers**: a complex-linear isometric equivalence pulls
+/-- *Naturality of the normalized Kähler powers*: a complex-linear isometric equivalence pulls
 the normalized Kähler powers back to the normalized Kähler powers. In particular they are
-invariant under the unitary group of `J`. -/
+invariant under the unitary group of {lean}`J`. -/
 theorem kahlerPowerForm_compContinuousLinearMap {V' : Type*} [NormedAddCommGroup V']
     [InnerProductSpace ℝ V'] [FiniteDimensional ℝ V'] {J' : AlmostComplexStructure V'}
     {f : V ≃ₗᵢ[ℝ] V'} (hfJ : IsComplexLinearMap J J' f.toLinearMap) (r : ℕ) :

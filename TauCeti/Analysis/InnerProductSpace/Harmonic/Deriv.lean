@@ -10,43 +10,48 @@ public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Basic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Weyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of harmonic functions are harmonic
 
-Let `E` be a finite-dimensional real inner product space and `F` a finite-dimensional real normed
-space. If `f : E → F` is harmonic at `x`, then so is each of its directional derivatives
-`y ↦ Df(y) v` (`InnerProductSpace.HarmonicAt.fderiv_apply`), and so is its Fréchet derivative
-`y ↦ Df(y)` with values in `E →L[ℝ] F` (`InnerProductSpace.HarmonicAt.fderiv`). For
-`f : E → ℝ` the gradient `∇f`, whose coordinates in an orthonormal basis are directional
-derivatives, is harmonic as well (`InnerProductSpace.HarmonicAt.gradient`).
-Consequently every estimate proved for harmonic functions, such as the decay of their oscillation
-and of their integrals on shrinking balls, applies verbatim to the partial derivatives, to the
-gradient and to the Hessian of a harmonic function. This is how gradient and Hessian decay
-estimates for solutions of constant-coefficient elliptic equations are reduced to the harmonic
-case.
+Let $`E` be a finite-dimensional real inner product space and $`F` a finite-dimensional real normed
+space. If $`f : E \to F` is harmonic at $`x`, then so is each of its directional derivatives
+$`y \mapsto Df(y)\,v` ({forward}`InnerProductSpace.HarmonicAt.fderiv_apply`), and so is its Fréchet
+derivative $`y \mapsto Df(y)` with values in the space of continuous $`\mathbb{R}`-linear maps from
+$`E` to $`F` ({forward}`InnerProductSpace.HarmonicAt.fderiv`). For $`f : E \to \mathbb{R}` the
+gradient $`\nabla f`, whose coordinates in an orthonormal basis are directional derivatives, is
+harmonic as well ({forward}`InnerProductSpace.HarmonicAt.gradient`). Consequently every estimate
+proved for harmonic functions, such as the decay of their oscillation and of their integrals on
+shrinking balls, applies verbatim to the partial derivatives, to the gradient and to the Hessian of
+a harmonic function. This is how gradient and Hessian decay estimates for solutions of
+constant-coefficient elliptic equations are reduced to the harmonic case.
 
 ## Main declarations
 
-* `InnerProductSpace.HarmonicAt.fderiv_apply`: a directional derivative of a function harmonic at
-  `x` is harmonic at `x`.
-* `InnerProductSpace.HarmonicOnNhd.fderiv_apply`: the same on a set.
-* `InnerProductSpace.HarmonicAt.fderiv` and
-  `InnerProductSpace.HarmonicOnNhd.fderiv`: the Fréchet derivative of a harmonic
+* {forward}`InnerProductSpace.HarmonicAt.fderiv_apply`: a directional derivative of a function
+  harmonic at $`x` is harmonic at $`x`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.fderiv_apply`: the same on a set.
+* {forward}`InnerProductSpace.HarmonicAt.fderiv` and
+  {forward}`InnerProductSpace.HarmonicOnNhd.fderiv`: the Fréchet derivative of a harmonic
   function is harmonic.
-* `InnerProductSpace.HarmonicAt.gradient` and `InnerProductSpace.HarmonicOnNhd.gradient`: the
-  gradient of a harmonic function is harmonic.
+* {forward}`InnerProductSpace.HarmonicAt.gradient` and
+  {forward}`InnerProductSpace.HarmonicOnNhd.gradient`: the gradient of a harmonic function is
+  harmonic.
 
 ## Implementation notes
 
-Since harmonicity only asks for two continuous derivatives, the identity `Δ (∂ᵥf) = ∂ᵥ(Δf)` is
-not available classically. Instead, `∂ᵥf` is a weak derivative of the weakly harmonic function
-`f`, hence weakly harmonic (`TauCeti.HasWeakLineDerivOn.weaklyHarmonicOn`), and being continuous
-it is harmonic by Weyl's lemma (`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`).
+Since harmonicity only asks for two continuous derivatives, the identity
+$`\Delta(\partial_v f) = \partial_v(\Delta f)` is not available classically. Instead,
+$`\partial_v f` is a weak derivative of the weakly harmonic function $`f`, hence weakly harmonic
+({name}`TauCeti.HasWeakLineDerivOn.weaklyHarmonicOn`), and being continuous it is harmonic by Weyl's
+lemma ({name}`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.2.3, Theorem 6 (smoothness of
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.2.3, Theorem 6 (smoothness of
   harmonic functions).
 -/
 
@@ -60,8 +65,8 @@ namespace InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {f : E → F}
 
-/-- **Derivatives of harmonic functions are harmonic.** If `f` is harmonic at `x`, then so is
-the directional derivative `y ↦ Df(y) v`, for every direction `v`. -/
+/-- *Derivatives of harmonic functions are harmonic.* If {lean}`f` is harmonic at {lean}`x`, then so
+is the directional derivative $`y \mapsto Df(y)\,v`, for every direction {lean}`v`. -/
 theorem HarmonicAt.fderiv_apply {x : E} (hf : HarmonicAt f x) (v : E) :
     HarmonicAt (fun y => fderiv ℝ f y v) x := by
   borelize E
@@ -82,15 +87,15 @@ theorem HarmonicAt.fderiv_apply {x : E} (hf : HarmonicAt f x) (v : E) :
   exact (TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn hd).2
     (hw.weaklyHarmonicOn hU.weaklyHarmonicOn) x hf
 
-/-- **Derivatives of harmonic functions are harmonic.** If `f` is harmonic on `s`, then so is
-the directional derivative `y ↦ Df(y) v`, for every direction `v`. -/
+/-- *Derivatives of harmonic functions are harmonic.* If {lean}`f` is harmonic on {lean}`s`, then so
+is the directional derivative $`y \mapsto Df(y)\,v`, for every direction {lean}`v`. -/
 theorem HarmonicOnNhd.fderiv_apply {s : Set E} (hf : HarmonicOnNhd f s) (v : E) :
     HarmonicOnNhd (fun y => fderiv ℝ f y v) s :=
   fun x hx => (hf x hx).fderiv_apply v
 
-/-- **The gradient of a harmonic function is harmonic.** If `f` is harmonic at `x`, then so is
-its gradient `∇f`, as a vector-valued function: in an orthonormal basis its coordinates are the
-directional derivatives of `f`. -/
+/-- *The gradient of a harmonic function is harmonic.* If {lean}`f` is harmonic at {lean}`x`, then
+so is its gradient $`\nabla f`, as a vector-valued function: in an orthonormal basis its coordinates
+are the directional derivatives of {lean}`f`. -/
 theorem HarmonicAt.gradient {f : E → ℝ} {x : E} (hf : HarmonicAt f x) : HarmonicAt (∇ f) x := by
   set b := stdOrthonormalBasis ℝ E
   have h : ∇ f = fun y => ∑ i, fderiv ℝ f y (b i) • b i := by
@@ -101,15 +106,17 @@ theorem HarmonicAt.gradient {f : E → ℝ} {x : E} (hf : HarmonicAt f x) : Harm
   exact HarmonicAt.sum fun i _ =>
     (hf.fderiv_apply (b i)).comp_CLM ((1 : ℝ →L[ℝ] ℝ).smulRight (b i))
 
-/-- **The gradient of a harmonic function is harmonic.** If `f` is harmonic on `s`, then so is
-its gradient `∇f`. -/
+/-- *The gradient of a harmonic function is harmonic.* If {lean}`f` is harmonic on {lean}`s`, then
+so is its gradient $`\nabla f`. -/
 theorem HarmonicOnNhd.gradient {f : E → ℝ} {s : Set E} (hf : HarmonicOnNhd f s) :
     HarmonicOnNhd (∇ f) s :=
   fun x hx => (hf x hx).gradient
 
-/-- **The derivative of a harmonic function is harmonic.** If `f` is harmonic at `x`, then so is
-its Fréchet derivative `y ↦ Df(y)`, as a function with values in `E →L[ℝ] F`: in an orthonormal
-basis `(bᵢ)` of `E`, `Df(y) = ∑ᵢ ⟪bᵢ, ·⟫ Df(y) bᵢ`, and each `y ↦ Df(y) bᵢ` is harmonic. -/
+/-- *The derivative of a harmonic function is harmonic.* If {lean}`f` is harmonic at {lean}`x`, then
+so is its Fréchet derivative $`y \mapsto Df(y)`, as a function with values in {lean}`E →L[ℝ] F`: in
+an orthonormal basis $`(b_i)` of {lean}`E`,
+$`Df(y) = \sum_i \langle b_i, \cdot\rangle\, Df(y)\, b_i`, and each $`y \mapsto Df(y)\, b_i` is
+harmonic. -/
 protected theorem HarmonicAt.fderiv {x : E} (hf : HarmonicAt f x) :
     HarmonicAt (fderiv ℝ f) x := by
   set b := stdOrthonormalBasis ℝ E
@@ -124,8 +131,8 @@ protected theorem HarmonicAt.fderiv {x : E} (hf : HarmonicAt f x) :
       (ContinuousLinearMap.smulRightL (𝕜 := ℝ) (𝕜₂ := ℝ) (S := ℝ) (E := E) (F := F)
         (innerSL ℝ (b i)))
 
-/-- **The derivative of a harmonic function is harmonic.** If `f` is harmonic on `s`, then so is
-its Fréchet derivative `y ↦ Df(y)`, with values in `E →L[ℝ] F`. -/
+/-- *The derivative of a harmonic function is harmonic.* If {lean}`f` is harmonic on {lean}`s`, then
+so is its Fréchet derivative $`y \mapsto Df(y)`, with values in {lean}`E →L[ℝ] F`. -/
 protected theorem HarmonicOnNhd.fderiv {s : Set E} (hf : HarmonicOnNhd f s) :
     HarmonicOnNhd (fderiv ℝ f) s :=
   fun x hx => (hf x hx).fderiv

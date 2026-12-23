@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.Basic
 
+set_option doc.verso true
+
 /-!
 # Two-operator resolvent and spectral commutation
 

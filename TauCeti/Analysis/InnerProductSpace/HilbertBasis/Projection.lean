@@ -10,69 +10,76 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Diagonal
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Map
 public import TauCeti.Algebra.Module.Submodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate projections in a Hilbert basis
 
-For a Hilbert basis `b : HilbertBasis ι 𝕜 E` and a set `s` of indices, `b.projection s` is the
-orthogonal projection onto the closed span of the basis vectors `b i` with `i ∈ s`: it keeps the
-coordinates `⟪b i, x⟫` with `i ∈ s` and replaces the others by zero. It is the diagonal operator
-`b.diagonal` whose entries are the indicator function of `s`, so it is defined for every set `s`,
-and it has finite rank when `s` is finite. The complementary projection is
-`b.projection sᶜ = 1 - b.projection s`.
+For a Hilbert basis $`b : \operatorname{HilbertBasis}(\iota, \Bbbk, E)` and a set $`s` of indices,
+{forward}`HilbertBasis.projection` of $`b` at $`s` is the orthogonal projection onto the closed span
+of the basis vectors $`b(i)` with $`i \in s`: it keeps the coordinates $`\langle b(i), x\rangle`
+with $`i \in s` and replaces the others by zero. It is the diagonal operator
+{name}`HilbertBasis.diagonal` of $`b` whose entries are the indicator function of $`s`, so it is
+defined for every set $`s`, and it has finite rank when $`s` is finite. The complementary projection
+is $`\operatorname{projection}_b(s^\complement) = 1 - \operatorname{projection}_b(s)`.
 
-When `b` is an eigenbasis of a nonnegative self-adjoint operator `A` with eigenvalues `w i`, the
-projection onto the indices with `w i ≤ R` is the spectral cutoff of `A` at `R`, and the
-complementary projection is controlled by the quadratic form of `A`: if `R ≤ w i` for every
-`i ∈ s` and `0 ≤ w i` for the other indices, then
+When $`b` is an eigenbasis of a nonnegative self-adjoint operator $`A` with eigenvalues $`w(i)`, the
+projection onto the indices with $`w i \le R` is the spectral cutoff of $`A` at $`R`, and the
+complementary projection is controlled by the quadratic form of $`A`: if $`R \le w i` for every
+$`i \in s` and $`0 \le w i` for the other indices, then
 
-`R ‖b.projection s x‖² ≤ ∑ i, w i ‖⟪b i, x⟫‖²`
+$`R \|\operatorname{projection}_b(s)(x)\|^2 \le \sum_i w(i) \|\langle b(i), x\rangle\|^2`
 
-(`HilbertBasis.mul_norm_projection_sq_le`). For a bounded operator `T` this bounds
-`T - T ∘ b.projection sᶜ` from the form domain of `A` to the target by `‖T‖ / √R`
-(`HilbertBasis.mul_norm_apply_projection_sq_le`). This is how a bounded operator is approximated,
-in the operator norm from the form domain, by the finite-rank operators `T ∘ b.projection sᶜ`
-built from finitely many eigenvectors.
+({forward}`HilbertBasis.mul_norm_projection_sq_le`). For a bounded operator $`T` this bounds
+$`T - T \circ \operatorname{projection}_b(s^\complement)` from the form domain of $`A` to the target
+by $`\|T\| / \sqrt{R}` ({forward}`HilbertBasis.mul_norm_apply_projection_sq_le`). This is how a
+bounded operator is approximated, in the operator norm from the form domain, by the finite-rank
+operators $`T \circ \operatorname{projection}_b(s^\complement)` built from finitely many
+eigenvectors.
 
 ## Main declarations
 
-* `HilbertBasis.projection`: the coordinate projection onto the closed span of `b i`, `i ∈ s`,
-  with `HilbertBasis.projection_eq_diagonal` relating it to `HilbertBasis.diagonal`.
-* `HilbertBasis.repr_projection`, `HilbertBasis.projection_apply_self`,
-  `HilbertBasis.hasSum_projection`, `HilbertBasis.projection_eq_sum`: its coordinates, its values
-  on the basis and its expansion in the basis.
-* `HilbertBasis.projection_mapₗᵢ_apply`: the coordinate projection of a basis transported along a
-  linear isometric equivalence `e` is the conjugate of the original one by `e`.
-* `HilbertBasis.mem_span_image_iff`: for finite `s`, the span of the `b i` with `i ∈ s` consists
-  of the vectors whose coordinates off `s` vanish.
-* `HilbertBasis.tendsto_projection_apply`: the projections onto growing finite sets of indices
-  converge pointwise to the identity.
-* `HilbertBasis.projection_mul_projection`, `HilbertBasis.commute_projection`,
-  `HilbertBasis.isIdempotentElem_projection`, `HilbertBasis.isSymmetric_projection`,
-  `HilbertBasis.projection_compl`: it is an orthogonal projection, and these projections form a
-  Boolean algebra of commuting projections.
-* `HilbertBasis.isStarProjection_projection`, `HilbertBasis.adjoint_projection`,
-  `HilbertBasis.projection_eq_starProjection`: in a complete space it is the star projection
-  onto the closure of the span of `b '' s`, and onto the span itself for finite `s`
-  (`HilbertBasis.projection_eq_starProjection_of_finite`).
-* `HilbertBasis.hasSum_norm_projection_sq`, `HilbertBasis.norm_projection_le`,
-  `HilbertBasis.norm_projection`: the norm of the projection of a vector, the bound
-  `‖b.projection s‖ ≤ 1`, and equality for nonempty `s`.
-* `HilbertBasis.hasFiniteRange_projection`: the projection has finite rank for finite `s`.
-* `HilbertBasis.mul_norm_projection_sq_le`, `HilbertBasis.mul_norm_apply_projection_sq_le`: the
-  weighted bounds above.
-* `HilbertBasis.mul_norm_apply_sub_apply_projection_le_of_hasSum`: for a vector `x` with
-  `∑ w i ‖⟪b i, x⟫‖² ≤ r²`, the bound `R ‖T x - T (b.projection {i | w i ≤ R²} x)‖ ≤ ‖T‖ r`.
-* `HilbertBasis.mul_norm_apply_sub_apply_projection_le`,
-  `HilbertBasis.norm_comp_sub_comp_projection_comp_le`,
-  `HilbertBasis.tendsto_norm_comp_sub_comp_projection_comp`: for a bounded map `J : G → E` with
-  `∑ w i ‖⟪b i, J v⟫‖² ≤ ‖v‖²`, the bound
-  `‖T ∘ J - T ∘ b.projection {i | w i ≤ R²} ∘ J‖ ≤ ‖T‖ / R` and the resulting norm convergence as
-  `R → ∞`.
+* {forward}`HilbertBasis.projection`: the coordinate projection onto the closed span of $`b(i)`,
+  $`i \in s`, with {forward}`HilbertBasis.projection_eq_diagonal` relating it to
+  {name}`HilbertBasis.diagonal`.
+* {forward}`HilbertBasis.repr_projection`, {forward}`HilbertBasis.projection_apply_self`,
+  {forward}`HilbertBasis.hasSum_projection`, {forward}`HilbertBasis.projection_eq_sum`: its
+  coordinates, its values on the basis and its expansion in the basis.
+* {forward}`HilbertBasis.projection_mapₗᵢ_apply`: the coordinate projection of a basis transported
+  along a linear isometric equivalence $`e` is the conjugate of the original one by $`e`.
+* {forward}`HilbertBasis.mem_span_image_iff`: for finite $`s`, the span of the $`b(i)` with
+  $`i \in s` consists of the vectors whose coordinates off $`s` vanish.
+* {forward}`HilbertBasis.tendsto_projection_apply`: the projections onto growing finite sets of
+  indices converge pointwise to the identity.
+* {forward}`HilbertBasis.projection_mul_projection`, {forward}`HilbertBasis.commute_projection`,
+  {forward}`HilbertBasis.isIdempotentElem_projection`,
+  {forward}`HilbertBasis.isSymmetric_projection`, {forward}`HilbertBasis.projection_compl`: it is an
+  orthogonal projection, and these projections form a Boolean algebra of commuting projections.
+* {forward}`HilbertBasis.isStarProjection_projection`, {forward}`HilbertBasis.adjoint_projection`,
+  {forward}`HilbertBasis.projection_eq_starProjection`: in a complete space it is the star
+  projection onto the closure of the span of $`b '' s`, and onto the span itself for finite $`s`
+  ({forward}`HilbertBasis.projection_eq_starProjection_of_finite`).
+* {forward}`HilbertBasis.hasSum_norm_projection_sq`, {forward}`HilbertBasis.norm_projection_le`,
+  {forward}`HilbertBasis.norm_projection`: the norm of the projection of a vector, the bound
+  $`\|\operatorname{projection}_b(s)\| \le 1`, and equality for nonempty $`s`.
+* {forward}`HilbertBasis.hasFiniteRange_projection`: the projection has finite rank for finite $`s`.
+* {forward}`HilbertBasis.mul_norm_projection_sq_le`,
+  {forward}`HilbertBasis.mul_norm_apply_projection_sq_le`: the weighted bounds above.
+* {forward}`HilbertBasis.mul_norm_apply_sub_apply_projection_le_of_hasSum`: for a vector $`x` with
+  $`\sum_i w(i) \|\langle b(i), x\rangle\|^2 \le r^2`, the bound
+  $`R \|T(x) - T(\operatorname{projection}_b(\{i \mid w(i) \le R^2\})(x))\| \le \|T\| r`.
+* {forward}`HilbertBasis.mul_norm_apply_sub_apply_projection_le`,
+  {forward}`HilbertBasis.norm_comp_sub_comp_projection_comp_le`,
+  {forward}`HilbertBasis.tendsto_norm_comp_sub_comp_projection_comp`: for a bounded map
+  $`J : G \to E` with $`\sum_i w(i) \|\langle b(i), J(v)\rangle\|^2 \le \|v\|^2`, the bound
+  $`\|T \circ J - T \circ \operatorname{projection}_b(\{i \mid w(i) \le R^2\}) \circ J\| \le \|T\| / R`
+  and the resulting norm convergence as $`R \to \infty`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   §II.3 (orthonormal bases) and §VI.5 (compact operators as norm limits of finite-rank operators).
 -/
 
@@ -88,47 +95,49 @@ namespace HilbertBasis
 variable {ι 𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   (b : HilbertBasis ι 𝕜 E) (s t : Set ι)
 
-/-- The **coordinate projection** of the Hilbert basis `b` onto the indices in `s`: the orthogonal
-projection onto the closed span of the basis vectors `b i` with `i ∈ s`, which keeps the
-coordinates `⟪b i, x⟫` with `i ∈ s` and replaces the others by zero. It is the diagonal operator
-whose entries are the indicator function of `s`. -/
+/-- The *coordinate projection* of the Hilbert basis {lean}`b` onto the indices in {lean}`s`: the
+orthogonal projection onto the closed span of the basis vectors $`b(i)` with $`i \in s`, which keeps
+the coordinates $`\langle b(i), x\rangle` with $`i \in s` and replaces the others by zero. It is the
+diagonal operator whose entries are the indicator function of {lean}`s`. -/
 def projection : E →L[𝕜] E :=
   b.diagonal ⟨s.indicator 1, memℓp_infty ⟨1, by
     rintro _ ⟨i, rfl⟩
     by_cases hi : i ∈ s <;> simp [hi]⟩⟩
 
 /-- The coordinate projection is the diagonal operator whose entries are the indicator function
-of `s`. -/
+of {lean}`s`. -/
 theorem projection_eq_diagonal (hs : Memℓp (s.indicator (1 : ι → 𝕜)) ∞) :
     b.projection s = b.diagonal ⟨s.indicator 1, hs⟩ := by
   rw [projection]
 
-/-- The coordinates of `b.projection s x` are those of `x` on `s` and zero off `s`. -/
+/-- The coordinates of {lean}`b.projection s x` are those of {lean}`x` on {lean}`s` and zero off
+{lean}`s`. -/
 @[simp]
 theorem repr_projection (x : E) (i : ι) :
     b.repr (b.projection s x) i = s.indicator (b.repr x) i := by
   by_cases hi : i ∈ s <;> simp [projection, hi]
 
-/-- The coordinates of `b.projection s x`, in the form `⟪b i, b.projection s x⟫`. -/
+/-- The coordinates of {lean}`b.projection s x`, in the form {lean}`⟪b i, b.projection s x⟫_𝕜`. -/
 @[simp]
 theorem inner_projection_right (x : E) (i : ι) :
     ⟪b i, b.projection s x⟫_𝕜 = s.indicator (fun i ↦ ⟪b i, x⟫_𝕜) i := by
   by_cases hi : i ∈ s <;> simp [← b.repr_apply_apply, hi]
 
-/-- In the standard Hilbert basis of `ℓ²(ι, 𝕜)`, the coordinate projection onto `s` multiplies a
-sequence by the indicator function of `s`. -/
+/-- In the standard Hilbert basis of $`\mathcal{l}^2(\iota, \mathbb{k})`, the coordinate projection
+onto {lean}`s` multiplies a sequence by the indicator function of {lean}`s`. -/
 @[simp]
 theorem default_projection_apply (x : ℓ²(ι, 𝕜)) (i : ι) :
     (default : HilbertBasis ι 𝕜 ℓ²(ι, 𝕜)).projection s x i = s.indicator x i := by
   rw [← inner_default_apply, inner_projection_right]
   simp only [inner_default_apply]
 
-/-- The coordinate projection keeps the basis vectors indexed by `s` and kills the others. -/
+/-- The coordinate projection keeps the basis vectors indexed by {lean}`s` and kills the others. -/
 @[simp]
 theorem projection_apply_self (i : ι) : b.projection s (b i) = s.indicator b i := by
   by_cases hi : i ∈ s <;> simp [projection, hi]
 
-/-- The expansion of `b.projection s x` in the basis: the terms `⟪b i, x⟫ • b i` with `i ∈ s`. -/
+/-- The expansion of {lean}`b.projection s x` in the basis: the terms
+$`\langle b(i), x\rangle \cdot b(i)` with $`i \in s`. -/
 theorem hasSum_projection (x : E) :
     HasSum (fun i ↦ s.indicator (fun i ↦ ⟪b i, x⟫_𝕜 • b i) i) (b.projection s x) := by
   convert b.hasSum_repr (b.projection s x) using 1
@@ -136,7 +145,7 @@ theorem hasSum_projection (x : E) :
   by_cases hi : i ∈ s <;> simp [hi, ← b.repr_apply_apply]
 
 /-- For a finite set of indices the coordinate projection is the finite sum
-`∑ i ∈ s, ⟪b i, x⟫ • b i`. -/
+{lean}`∑ i ∈ s, ⟪b i, x⟫_𝕜 • b i`. -/
 theorem projection_eq_sum (s : Finset ι) (x : E) :
     b.projection s x = ∑ i ∈ s, ⟪b i, x⟫_𝕜 • b i := by
   rw [← Finset.sum_congr rfl fun i hi ↦
@@ -145,7 +154,7 @@ theorem projection_eq_sum (s : Finset ι) (x : E) :
     (hasSum_sum_of_ne_finset_zero fun i hi ↦ Set.indicator_of_notMem (by simpa using hi) _)
 
 /-- The coordinate projection of a Hilbert basis transported along a linear isometric equivalence
-`e` is the conjugate by `e` of the coordinate projection of the original basis. -/
+{lean}`e` is the conjugate by {lean}`e` of the coordinate projection of the original basis. -/
 @[simp]
 theorem projection_mapₗᵢ_apply {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     (e : E ≃ₗᵢ[𝕜] F) (x : F) : (b.mapₗᵢ e).projection s x = e (b.projection s (e.symm x)) := by
@@ -155,8 +164,8 @@ theorem projection_mapₗᵢ_apply {F : Type*} [NormedAddCommGroup F] [InnerProd
   simp
 
 variable {s} in
-/-- A vector lies in the span of the basis vectors `b i` with `i` in a finite set `s` exactly when
-its coordinates `⟪b i, x⟫` with `i ∉ s` vanish. -/
+/-- A vector lies in the span of the basis vectors $`b(i)` with $`i` in a finite set {lean}`s`
+exactly when its coordinates $`\langle b(i), x\rangle` with $`i \notin s` vanish. -/
 theorem mem_span_image_iff (hs : s.Finite) {x : E} :
     x ∈ Submodule.span 𝕜 (b '' s) ↔ ∀ i ∉ s, ⟪b i, x⟫_𝕜 = 0 := by
   refine ⟨fun hx i hi ↦ ?_, fun hx ↦ ?_⟩
@@ -230,7 +239,8 @@ theorem projection_compl : b.projection sᶜ = 1 - b.projection s := by
   ext i
   by_cases hi : i ∈ s <;> simp [hi]
 
-/-- The coordinate projection is symmetric: `⟪b.projection s x, y⟫ = ⟪x, b.projection s y⟫`. -/
+/-- The coordinate projection is symmetric:
+{lean}`∀ x y : E, ⟪b.projection s x, y⟫_𝕜 = ⟪x, b.projection s y⟫_𝕜`. -/
 theorem isSymmetric_projection : (b.projection s : E →ₗ[𝕜] E).IsSymmetric := by
   intro x y
   -- Both sides are the Parseval sum `∑_{i ∈ s} conj ⟪b i, x⟫ ⟪b i, y⟫`.
@@ -247,7 +257,8 @@ theorem isSymmetric_projection : (b.projection s : E →ₗ[𝕜] E).IsSymmetric
   simpa only [ContinuousLinearMap.coe_coe, ← starRingEnd_apply, inner_conj_symm] using
     hstar.unique (key x y)
 
-/-- The squared norm of `b.projection s x` is the sum of the squared coordinates of `x` on `s`. -/
+/-- The squared norm of {lean}`b.projection s x` is the sum of the squared coordinates of {lean}`x`
+on {lean}`s`. -/
 theorem hasSum_norm_projection_sq (x : E) :
     HasSum (fun i ↦ s.indicator (fun i ↦ ‖⟪b i, x⟫_𝕜‖ ^ 2) i) (‖b.projection s x‖ ^ 2) := by
   convert b.hasSum_norm_inner_sq (b.projection s x) using 1
@@ -262,7 +273,7 @@ theorem norm_projection_le : ‖b.projection s‖ ≤ 1 :=
     by_cases hi : i ∈ s <;> simp [hi]
 
 /-- The coordinate projection onto a nonempty set of indices has norm exactly one: it is a
-contraction, and it fixes the basis vectors `b i` with `i ∈ s`. -/
+contraction, and it fixes the basis vectors $`b(i)` with $`i \in s`. -/
 theorem norm_projection {s : Set ι} (hs : s.Nonempty) : ‖b.projection s‖ = 1 := by
   obtain ⟨i, hi⟩ := hs
   refine le_antisymm (b.norm_projection_le s) ?_
@@ -290,7 +301,7 @@ theorem adjoint_projection : (b.projection s).adjoint = b.projection s :=
   (b.isStarProjection_projection s).isSelfAdjoint.adjoint_eq
 
 /-- The coordinate projection is the orthogonal projection onto the closure of the span of the
-basis vectors `b i` with `i ∈ s`. -/
+basis vectors $`b(i)` with $`i \in s`. -/
 theorem projection_eq_starProjection :
     b.projection s = (Submodule.span 𝕜 (b '' s)).topologicalClosure.starProjection := by
   set S := Submodule.span 𝕜 (b '' s)
@@ -312,8 +323,8 @@ theorem projection_eq_starProjection :
       ← ContinuousLinearMap.coe_coe, b.isSymmetric_projection]
     simp [hi]
 
-/-- For a finite set `s` of indices, the coordinate projection is the orthogonal projection onto
-the span of the basis vectors `b i` with `i ∈ s`, which is closed. -/
+/-- For a finite set {lean}`s` of indices, the coordinate projection is the orthogonal projection
+onto the span of the basis vectors $`b(i)` with $`i \in s`, which is closed. -/
 theorem projection_eq_starProjection_of_finite [Finite s] :
     b.projection s = (Submodule.span 𝕜 (b '' s)).starProjection := by
   rw [b.projection_eq_starProjection]
@@ -322,10 +333,11 @@ theorem projection_eq_starProjection_of_finite [Finite s] :
 
 end CompleteSpace
 
-/-- **Weighted bound for a coordinate projection.** Let `w` be a family of weights with
-`c ≤ w i` for `i ∈ s` and `0 ≤ w i` for `i ∉ s`. If the weighted sum of the squared coordinates
-of `x` is `q`, then `c ‖b.projection s x‖² ≤ q`. For `w` the eigenvalues of a nonnegative operator
-in the eigenbasis `b`, `q` is its quadratic form at `x`. -/
+/-- *Weighted bound for a coordinate projection.* Let {lean}`w` be a family of weights with
+$`c \le w i` for $`i \in s` and $`0 \le w i` for $`i \notin s`. If the weighted sum of the squared
+coordinates of {lean}`x` is {lean}`q`, then $`c \|\operatorname{projection}_b(s)(x)\|^2 \le q`. For
+{lean}`w` the eigenvalues of a nonnegative operator in the eigenbasis {lean}`b`, {lean}`q` is its
+quadratic form at {lean}`x`. -/
 theorem mul_norm_projection_sq_le {w : ι → ℝ} {c q : ℝ} (hc : ∀ i ∈ s, c ≤ w i)
     (hw : ∀ i ∉ s, 0 ≤ w i) {x : E} (hq : HasSum (fun i ↦ w i * ‖⟪b i, x⟫_𝕜‖ ^ 2) q) :
     c * ‖b.projection s x‖ ^ 2 ≤ q := by
@@ -334,10 +346,12 @@ theorem mul_norm_projection_sq_le {w : ι → ℝ} {c q : ℝ} (hc : ∀ i ∈ s
   · simpa [hi] using mul_le_mul_of_nonneg_right (hc i hi) (sq_nonneg ‖⟪b i, x⟫_𝕜‖)
   · simpa [hi] using mul_nonneg (hw i hi) (sq_nonneg ‖⟪b i, x⟫_𝕜‖)
 
-/-- **Truncation estimate.** Under the hypotheses of `HilbertBasis.mul_norm_projection_sq_le`
-with `0 ≤ c`, a bounded operator `T` satisfies `c ‖T (b.projection s x)‖² ≤ ‖T‖² q`. Applied to
-`s = {i | R < w i}`, this bounds the difference `T x - T (b.projection {i | w i ≤ R} x)` between `T`
-and its finite-rank truncation by `‖T‖ / √R` times the form norm `√q` of `x`. -/
+/-- *Truncation estimate.* Under the hypotheses of {name}`HilbertBasis.mul_norm_projection_sq_le`
+with $`0 \le c`, a bounded operator {lean}`T` satisfies
+$`c \|T(\operatorname{projection}_b(s)(x))\|^2 \le \|T\|^2 q`. Applied to
+$`s = \{i \mid R < w(i)\}`, this bounds the difference
+$`T(x) - T(\operatorname{projection}_b(\{i \mid w(i) \le R\})(x))` between {lean}`T` and its
+finite-rank truncation by $`\|T\| / \sqrt{R}` times the form norm $`\sqrt{q}` of {lean}`x`. -/
 theorem mul_norm_apply_projection_sq_le {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace 𝕜 F] (T : E →L[𝕜] F) {w : ι → ℝ} {c q : ℝ} (hc₀ : 0 ≤ c)
     (hc : ∀ i ∈ s, c ≤ w i) (hw : ∀ i ∉ s, 0 ≤ w i) {x : E}
@@ -355,11 +369,12 @@ section FormNorm
 variable {G F : Type*} [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [SeminormedAddCommGroup F]
   [NormedSpace 𝕜 F] {J : G →L[𝕜] E} {w : ι → ℝ}
 
-/-- **Truncation estimate for a vector of finite form norm.** Let `w` be a family of nonnegative
-weights and `x` a vector whose weighted sum of squared coordinates `∑ w i ‖⟪b i, x⟫‖²` is at most
-`r²`, so that `x` has form norm at most `r` for the operator with eigenvalues `w i` in the
-eigenbasis `b`. For every bounded operator `T` and every `R ≥ 0`,
-`R ‖T x - T (Π_R x)‖ ≤ ‖T‖ r`, where `Π_R = b.projection {i | w i ≤ R²}`. -/
+/-- *Truncation estimate for a vector of finite form norm.* Let {lean}`w` be a family of nonnegative
+weights and {lean}`x` a vector whose weighted sum of squared coordinates
+$`\sum_i w(i) \|\langle b(i), x\rangle\|^2` is at most $`r^2`, so that {lean}`x` has form norm at
+most {lean}`r` for the operator with eigenvalues $`w(i)` in the eigenbasis {lean}`b`. For every
+bounded operator {lean}`T` and every $`R \ge 0`, $`R \|T x - T (\Pi_R x)\| \le \|T\| r`, where
+$`\Pi_R = \operatorname{projection}_b(\{i \mid w(i) \le R^2\})`. -/
 theorem mul_norm_apply_sub_apply_projection_le_of_hasSum (hw : ∀ i, 0 ≤ w i) (T : E →L[𝕜] F)
     {R r q : ℝ} (hR : 0 ≤ R) (hr : 0 ≤ r) {x : E}
     (hx : HasSum (fun i ↦ w i * ‖⟪b i, x⟫_𝕜‖ ^ 2) q) (hq : q ≤ r ^ 2) :
@@ -373,11 +388,12 @@ theorem mul_norm_apply_sub_apply_projection_le_of_hasSum (hw : ∀ i, 0 ≤ w i)
   rw [hsub, ← pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero, mul_pow, mul_pow]
   exact h.trans (by gcongr)
 
-/-- **Truncation estimate in a form norm.** Let `J : G → E` be a bounded operator and `w` a family
-of nonnegative weights with `∑ w i ‖⟪b i, J v⟫‖² ≤ ‖v‖²` for every `v`, so that the form norm of
-the operator with eigenvalues `w i` in the eigenbasis `b` is bounded on `G` by the norm of `G`.
-For every bounded operator `T`, every `R ≥ 0` and every `v`,
-`R ‖T (J v) - T (Π_R (J v))‖ ≤ ‖T‖ ‖v‖`, where `Π_R = b.projection {i | w i ≤ R²}`. -/
+/-- *Truncation estimate in a form norm.* Let $`J : G \to E` be a bounded operator and {lean}`w` a
+family of nonnegative weights with $`\sum_i w(i) \|\langle b(i), J(v)\rangle\|^2 \le \|v\|^2` for
+every {lean}`v`, so that the form norm of the operator with eigenvalues $`w(i)` in the eigenbasis
+{lean}`b` is bounded on {lean}`G` by the norm of {lean}`G`. For every bounded operator {lean}`T`,
+every $`R \ge 0` and every {lean}`v`, $`R \|T (J v) - T (\Pi_R (J v))\| \le \|T\| \|v\|`, where
+$`\Pi_R = \operatorname{projection}_b(\{i \mid w(i) \le R^2\})`. -/
 theorem mul_norm_apply_sub_apply_projection_le (hw : ∀ i, 0 ≤ w i)
     (hJ : ∀ v, ∃ q ≤ ‖v‖ ^ 2, HasSum (fun i ↦ w i * ‖⟪b i, J v⟫_𝕜‖ ^ 2) q) (T : E →L[𝕜] F)
     {R : ℝ} (hR : 0 ≤ R) (v : G) :
@@ -385,10 +401,12 @@ theorem mul_norm_apply_sub_apply_projection_le (hw : ∀ i, 0 ≤ w i)
   have ⟨_, hq, hx⟩ := hJ v
   b.mul_norm_apply_sub_apply_projection_le_of_hasSum hw T hR (norm_nonneg v) hx hq
 
-/-- **Truncation estimate in the operator norm from a form domain.** Under the hypotheses of
-`HilbertBasis.mul_norm_apply_sub_apply_projection_le`, for every bounded operator `T` and `R > 0`,
-the operator `T ∘ Π_R ∘ J` approximates `T ∘ J`: `‖T ∘ J - T ∘ Π_R ∘ J‖ ≤ ‖T‖ / R`, where
-`Π_R = b.projection {i | w i ≤ R²}`. -/
+/-- *Truncation estimate in the operator norm from a form domain.* Under the hypotheses of
+{name}`HilbertBasis.mul_norm_apply_sub_apply_projection_le`, for every bounded operator {lean}`T`
+and $`R > 0`, the operator $`T \circ \Pi_R \circ J` approximates $`T \circ J`:
+$`\|T \circ J - T \circ \Pi_R \circ J\| \le \|T\| / R`, where
+$`\Pi_R = \operatorname{projection}_b(\{i \mid w(i) \le R^2\})`.
+-/
 theorem norm_comp_sub_comp_projection_comp_le (hw : ∀ i, 0 ≤ w i)
     (hJ : ∀ v, ∃ q ≤ ‖v‖ ^ 2, HasSum (fun i ↦ w i * ‖⟪b i, J v⟫_𝕜‖ ^ 2) q) (T : E →L[𝕜] F)
     {R : ℝ} (hR : 0 < R) : ‖T ∘L J - T ∘L b.projection {i | w i ≤ R ^ 2} ∘L J‖ ≤ ‖T‖ / R := by
@@ -397,9 +415,10 @@ theorem norm_comp_sub_comp_projection_comp_le (hw : ∀ i, 0 ≤ w i)
   simp only [sub_apply, ContinuousLinearMap.comp_apply]
   exact b.mul_norm_apply_sub_apply_projection_le hw hJ T hR.le v
 
-/-- **Norm convergence of truncations from a form domain.** Under the hypotheses of
-`HilbertBasis.mul_norm_apply_sub_apply_projection_le`, for every bounded operator `T` the operators
-`T ∘ b.projection {i | w i ≤ R²} ∘ J` converge to `T ∘ J` in the operator norm as `R → ∞`. -/
+/-- *Norm convergence of truncations from a form domain.* Under the hypotheses of
+{name}`HilbertBasis.mul_norm_apply_sub_apply_projection_le`, for every bounded operator {lean}`T`
+the operators $`T \circ \operatorname{projection}_b(\{i \mid w(i) \le R^2\}) \circ J` converge to
+$`T \circ J` in the operator norm as $`R \to \infty`. -/
 theorem tendsto_norm_comp_sub_comp_projection_comp (hw : ∀ i, 0 ≤ w i)
     (hJ : ∀ v, ∃ q ≤ ‖v‖ ^ 2, HasSum (fun i ↦ w i * ‖⟪b i, J v⟫_𝕜‖ ^ 2) q) (T : E →L[𝕜] F) :
     Filter.Tendsto (fun R : ℝ ↦ ‖T ∘L J - T ∘L b.projection {i | w i ≤ R ^ 2} ∘L J‖)

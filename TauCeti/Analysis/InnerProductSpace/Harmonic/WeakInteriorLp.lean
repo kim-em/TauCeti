@@ -12,22 +12,24 @@ import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # Quantitative Sobolev bounds for weakly harmonic remainders
 
 A weakly harmonic function with finite-dimensional real coefficients has the native harmonic
 representative given by Weyl's lemma. On a smaller ball its values and actual derivative are
-bounded by the outer `L¹` norm. For real-valued functions its restriction is represented in
-the native `W1p` space with the corresponding norm bound.
+bounded by the outer $`L^1` norm. For real-valued functions its restriction is represented in
+the native {name}`TauCeti.W1p` space with the corresponding norm bound.
 This supplies the harmonic-remainder step of local divergence-form Laplace regularity.
 
-The classical estimates allow Banach coefficients, and the weak representative estimate uses
-the finite-dimensional Weyl theorem. Only the bundled `W1p` statements specialize to real
+The classical estimates allow Banach coefficients, and the weak representative estimate uses the
+finite-dimensional Weyl theorem. Only the bundled {name}`TauCeti.W1p` statements specialize to real
 coefficients to match the real-valued native Sobolev carrier.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Sections 2.2.3 and 5.2.
+* L. C. Evans, _Partial Differential Equations_, Sections 2.2.3 and 5.2.
 -/
 
 public noncomputable section
@@ -42,7 +44,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-- The native harmonic representative of a weakly harmonic finite-dimensional vector function
 has uniform value and actual derivative bounds on an inner ball, controlled only by the outer
-`L¹` norm. -/
+$`L^1` norm. -/
 theorem WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_norm_and_norm_fderiv_le_integral_norm
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (c : E) {r R : ℝ} (hrR : r < R) (hRΩ : ball c R ⊆ Ω) :
@@ -63,7 +65,7 @@ theorem WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_norm_and_norm_fderiv_le_inte
   simpa only [hI] using hC (hv.mono hRΩ) hiV x hx
 
 /-- On each inner ball, a weakly harmonic real function has an actual native Sobolev
-representative in every `W^{1,p}`, with norm controlled by its outer `L¹` norm. The recorded
+representative in every $`W^{1,p}`, with norm controlled by its outer $`L^1` norm. The recorded
 gradient is the classical gradient of its harmonic representative. -/
 theorem WeaklyHarmonicOn.exists_W1p_value_ae_eq_norm_le_integral_norm
     (c : E) {r R : ℝ} (hrR : r < R) (hRΩ : ball c R ⊆ Ω)
@@ -107,8 +109,8 @@ theorem WeaklyHarmonicOn.exists_W1p_value_ae_eq_norm_le_integral_norm
         (Lp.norm_le_of_ae_bound (mul_nonneg C.coe_nonneg hI) hg)
     _ = _ := by rw [Real.coe_toNNReal _ (by positivity)]; ring
 
-/-- A weakly harmonic `Lᵠ` function has a native `W^{1,p}` representative on every inner ball,
-with norm bounded by the outer `Lᵠ` norm. This includes the `1 ≤ p ≤ q` exponents needed for
+/-- A weakly harmonic $`L^q` function has a native $`W^{1,p}` representative on every inner ball,
+with norm bounded by the outer $`L^q` norm. This includes the $`1 \le p \le q` exponents needed for
 the harmonic remainder of the divergence-form Laplace equation. -/
 theorem WeaklyHarmonicOn.exists_W1p_value_ae_eq_norm_le_eLpNorm
     (c : E) {r R : ℝ} (hrR : r < R) (hRΩ : ball c R ⊆ Ω)

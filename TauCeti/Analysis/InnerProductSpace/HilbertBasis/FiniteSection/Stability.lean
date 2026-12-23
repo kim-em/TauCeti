@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Normed.Operator.StableSequence
 import Mathlib.Data.Nat.Bitwise
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
+set_option doc.verso true
+
 /-!
 # Stability of the finite-section method
 
@@ -18,7 +20,7 @@ Let `T` be a bounded operator on a Hilbert space with a Hilbert basis `b` indexe
 `Aₙ = T.finiteSection b n` be its compression to the first `n + 1` coordinates. The finite-section
 method approximates the solution of `T x = y` by the solutions `xₙ` of the finite linear systems
 `Aₙ xₙ = Pₙ y`, where `Pₙ` keeps the first `n + 1` coordinates. The method applies when the
-sequence `Aₙ` is *stable* in the sense of `TauCeti.IsStableSequence`.
+sequence `Aₙ` is _stable_ in the sense of `TauCeti.IsStableSequence`.
 
 This file proves the basic theory of this situation.
 
@@ -49,9 +51,9 @@ by `TauCeti.IsStableSequence.exists_conditionNumber_le`.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   Sections 1.4 and 2.1.
-* R. Hagen, S. Roch and B. Silbermann, *C*-Algebras and Numerical Analysis*, Section 1.2.
+* R. Hagen, S. Roch and B. Silbermann, _C\*-Algebras and Numerical Analysis_, Section 1.2.
 -/
 
 public section
@@ -65,8 +67,8 @@ namespace ContinuousLinearMap
 
 variable {T : H →L[𝕜] H} {b : HilbertBasis ℕ 𝕜 H}
 
-/-- If the finite sections of `T` are eventually bounded below by `M⁻¹` uniformly, then so is
-`T`. -/
+/-- If the finite sections of {lean}`T` are eventually bounded below by $`M^{-1}` uniformly, then so
+is {lean}`T`. -/
 theorem norm_le_mul_norm_apply_of_finiteSection {M : ℝ}
     (hM : ∀ᶠ n in atTop, ∀ y, ‖y‖ ≤ M * ‖T.finiteSection b n y‖) (x : H) :
     ‖x‖ ≤ M * ‖T x‖ := by
@@ -75,8 +77,8 @@ theorem norm_le_mul_norm_apply_of_finiteSection {M : ℝ}
   simpa [zeroExtendedFiniteSection_apply, ← HilbertBasis.finiteInclusion_coordinateCutoff] using
     h (b.coordinateCutoff n x)
 
-/-- If the finite sections of `T` are eventually invertible with `‖Aₙ⁻¹‖ ≤ M`, then `T` is
-invertible and `‖T⁻¹‖ ≤ M`. -/
+/-- If the finite sections of {lean}`T` are eventually invertible with $`\|A_n^{-1}\| \le M`, then
+{lean}`T` is invertible and $`\|T^{-1}\| \le M`. -/
 theorem isUnit_and_norm_ringInverse_le_of_finiteSection {M : ℝ}
     (hM : ∀ᶠ n in atTop,
       IsUnit (T.finiteSection b n) ∧ ‖Ring.inverse (T.finiteSection b n)‖ ≤ M) :
@@ -106,9 +108,9 @@ theorem isUnit_of_isStableSequence_finiteSection (h : IsStableSequence (T.finite
   obtain ⟨M, hM⟩ := (isStableSequence_def _).mp h
   exact (isUnit_and_norm_ringInverse_le_of_finiteSection hM).1
 
-/-- The quasi-optimal error estimate of the finite-section method: if the `n`-th finite section
-`Aₙ` is invertible with `‖Aₙ⁻¹‖ ≤ M`, then the zero extension of the solution of
-`Aₙ xₙ = Pₙ (T x)` is within `(1 + M ‖T‖) ‖x - Pₙ x‖` of `x`. -/
+/-- The quasi-optimal error estimate of the finite-section method: if the {lean}`n`-th finite
+section $`A_n` is invertible with $`\|A_n^{-1}\| \le M`, then the zero extension of the solution of
+$`A_n x_n = P_n(T(x))` is within $`(1 + M \|T\|) \|x - P_n x\|` of {lean}`x`. -/
 theorem norm_finiteSection_solution_sub_le {M : ℝ} {n : ℕ} (hu : IsUnit (T.finiteSection b n))
     (hn : ‖Ring.inverse (T.finiteSection b n)‖ ≤ M) (x : H) :
     ‖b.finiteInclusion n (Ring.inverse (T.finiteSection b n) (b.coordinateCutoff n (T x))) - x‖ ≤
@@ -145,8 +147,8 @@ end ContinuousLinearMap
 
 namespace HilbertBasis
 
-/-- The unitary operator exchanging the basis vectors `b (2k)` and `b (2k + 1)` for every `k`
-has a singular finite section of every odd size `n + 1`: the last coordinate is sent outside the
+/-- The unitary operator exchanging the basis vectors $`b(2k)` and $`b(2k + 1)` for every $`k`
+has a singular finite section of every odd size $`n + 1`: the last coordinate is sent outside the
 section. -/
 theorem exists_mem_unitary_forall_even_not_isUnit_finiteSection (b : HilbertBasis ℕ 𝕜 H) :
     ∃ U ∈ unitary (H →L[𝕜] H), (∀ k, U (b k) = b (k ^^^ 1)) ∧

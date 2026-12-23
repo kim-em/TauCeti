@@ -9,47 +9,57 @@ public import TauCeti.Analysis.InnerProductSpace.LinearDistortion
 import TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finset
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submultiplicativity and comparison of the linear distortions
 
-Let `V`, `W`, `X` be oriented real inner product spaces of the same finite dimension `n`, and let
-`q_O` and `q_I` be the outer and inner distortions of a linear map (`Orientation.outerDistortion`,
-`Orientation.innerDistortion`). This file proves:
+Let $`V`, $`W`, $`X` be oriented real inner product spaces of the same finite dimension $`n`, and
+let $`q_O` and $`q_I` be the outer and inner distortions of a linear map
+({name}`Orientation.outerDistortion`, {name}`Orientation.innerDistortion`). This file proves:
 
-* **Submultiplicativity.** `q_O(B ∘ A) ≤ q_O(B) q_O(A)` for all `A`, `B` (in positive dimension,
-  with `0 · ∞ = 0`), and `q_I(B ∘ A) ≤ q_I(B) q_I(A)` when `J(A) ≥ 0`. Some sign hypothesis is
-  needed: a reflection `R` of the plane has `q_I(R) = 0` while `q_I(R ∘ R) = q_I(id) = 1`.
-* **The case `q_O ≤ 1`.** `q_O(A) ≤ 1` holds exactly when `A = 0` or
-  `A = c U` with `c > 0` and `U` a linear isometry with `J(U) = 1`; then `q_O(A) = 1` exactly in
-  the second case.
-* **The distortion inequalities.** For a real `K ≥ 0`, `q_O(A) ≤ K` iff `‖A‖ⁿ ≤ K J(A)` (in
-  positive dimension), and `q_I(A) ≤ K` iff `J(A) ≤ K ℓ(A)ⁿ`. The hypothesis `K ≥ 0` is needed:
-  a reflection `R` of the plane has `‖R‖² = 1 ≤ (-1) J(R)` while `q_O(R) = ∞`.
-* **Comparison of the exponents.** `q_I(A) ≤ q_O(A)ⁿ⁻¹`, and `q_O(A) ≤ q_I(A)ⁿ⁻¹` if `J(A) > 0`:
-  for such `A` both distortions lie between `‖A‖ / ℓ(A)` and its `(n - 1)`-st power.
-  In dimension `2` the two distortions of a map with `J(A) > 0` agree, and in every dimension
-  `q_I(A) = 1` iff `q_O(A) = 1`. For `J(A) > 0`, `q_I = q_Oⁿ⁻¹` exactly when the `n - 1` largest
-  singular values agree, and `q_O = q_Iⁿ⁻¹` exactly when the `n - 1` smallest ones agree.
+* *Submultiplicativity.* $`q_O(B \circ A) \le q_O(B) q_O(A)` for all $`A`, $`B` (in positive
+  dimension, with $`0 \cdot \infty = 0`), and $`q_I(B \circ A) \le q_I(B) q_I(A)` when
+  $`J(A) \ge 0`. Some sign hypothesis is needed: a reflection $`R` of the plane has $`q_I(R) = 0`
+  while $`q_I(R \circ R) = q_I(id) = 1`.
+* *The case $`q_O \le 1`.* $`q_O(A) \le 1` holds exactly when $`A = 0` or $`A = c U` with $`c > 0`
+  and $`U` a linear isometry with $`J(U) = 1`; then $`q_O(A) = 1` exactly in the second case.
+* *The distortion inequalities.* For a real $`K \ge 0`, $`q_O(A) \le K` iff $`\|A\|^n \le K J(A)`
+  (in positive dimension), and $`q_I(A) \le K` iff $`J(A) \le K \mathcal{l}(A)^n`. The hypothesis
+  $`K \ge 0` is needed: a reflection $`R` of the plane has $`\|R\|^2 = 1 \le (-1) J(R)` while
+  $`q_O(R) = \infty`.
+* *Comparison of the exponents.* $`q_I(A) \le q_O(A)^{n-1}`, and $`q_O(A) \le q_I(A)^{n-1}` if
+  $`J(A) > 0`: for such $`A` both distortions lie between $`\|A\| / \mathcal{l}(A)` and its
+  $`(n - 1)`-st power. In dimension $`2` the two distortions of a map with $`J(A) > 0` agree, and in
+  every dimension $`q_I(A) = 1` iff $`q_O(A) = 1`. For $`J(A) > 0`, $`q_I = q_O^{n-1}` exactly when
+  the $`n - 1` largest singular values agree, and $`q_O = q_I^{n-1}` exactly when the $`n - 1`
+  smallest ones agree.
 
 ## Main declarations
 
-* `Orientation.outerDistortion_comp_le`, `Orientation.innerDistortion_comp_le`:
+* {forward}`Orientation.outerDistortion_comp_le`, {forward}`Orientation.innerDistortion_comp_le`:
   submultiplicativity.
-* `Orientation.outerDistortion_le_one_iff`, `Orientation.outerDistortion_eq_one_iff`: the maps of
-  outer distortion at most `1`, and exactly `1`.
-* `Orientation.outerDistortion_le_ofReal_iff`, `Orientation.innerDistortion_le_iff`: the
-  distortion inequalities `‖A‖ⁿ ≤ K J(A)` and `J(A) ≤ K ℓ(A)ⁿ`.
-* `Orientation.ofReal_innerDistortion_le_outerDistortion_pow`,
-  `Orientation.outerDistortion_le_ofReal_innerDistortion_pow`: `q_I ≤ q_Oⁿ⁻¹` and `q_O ≤ q_Iⁿ⁻¹`.
-* `Orientation.outerDistortion_eq_ofReal_innerDistortion_of_fin_two`: `q_O = q_I` in dimension `2`.
-* `Orientation.innerDistortion_eq_one_iff_outerDistortion_eq_one`: `q_I(A) = 1` iff `q_O(A) = 1`.
-* `Orientation.ofReal_innerDistortion_eq_outerDistortion_pow_iff`,
-  `Orientation.outerDistortion_eq_ofReal_innerDistortion_pow_iff`: the equality cases.
+* {forward}`Orientation.outerDistortion_le_one_iff`,
+  {forward}`Orientation.outerDistortion_eq_one_iff`: the maps of outer distortion at most $`1`, and
+  exactly $`1`.
+* {forward}`Orientation.outerDistortion_le_ofReal_iff`,
+  {forward}`Orientation.innerDistortion_le_iff`: the distortion inequalities $`\|A\|^n \le K J(A)`
+  and $`J(A) \le K \mathcal{l}(A)^n`.
+* {forward}`Orientation.ofReal_innerDistortion_le_outerDistortion_pow`,
+  {forward}`Orientation.outerDistortion_le_ofReal_innerDistortion_pow`: $`q_I \le q_O^{n-1}` and
+  $`q_O \le q_I^{n-1}`.
+* {forward}`Orientation.outerDistortion_eq_ofReal_innerDistortion_of_fin_two`: $`q_O = q_I` in
+  dimension $`2`.
+* {forward}`Orientation.innerDistortion_eq_one_iff_outerDistortion_eq_one`: $`q_I(A) = 1` iff
+  $`q_O(A) = 1`.
+* {forward}`Orientation.ofReal_innerDistortion_eq_outerDistortion_pow_iff`,
+  {forward}`Orientation.outerDistortion_eq_ofReal_innerDistortion_pow_iff`: the equality cases.
 
 ## References
 
-* O. Martio, S. Rickman and J. Väisälä, *Definitions for quasiregular mappings*, Ann. Acad. Sci.
+* O. Martio, S. Rickman and J. Väisälä, _Definitions for quasiregular mappings_, Ann. Acad. Sci.
   Fenn. Ser. A I 448 (1969), Section 2, (2.21)–(2.22) and (2.25).
 -/
 
@@ -71,10 +81,10 @@ variable {V W X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Finit
 /-! ### Submultiplicativity -/
 
 omit [FiniteDimensional ℝ X] in
-/-- **Submultiplicativity of the outer distortion**: in positive dimension,
-`q_O(B ∘ A) ≤ q_O(B) q_O(A)`, with the convention `0 · ∞ = 0` of `ℝ≥0∞`. In dimension `0` it
-fails for two orientation-reversing maps, which have `q_O = 0` while their composition has
-`q_O = 1`. -/
+/-- *Submultiplicativity of the outer distortion*: in positive dimension,
+$`q_O(B \circ A) \le q_O(B) q_O(A)`, with the convention $`0 \cdot \infty = 0` of
+$`\mathbb{R}\ge0\infty`. In dimension $`0` it fails for two orientation-reversing maps, which have
+$`q_O = 0` while their composition has $`q_O = 1`. -/
 theorem outerDistortion_comp_le (hn : 0 < n) (A : V →ₗ[ℝ] W) (B : W →ₗ[ℝ] X) :
     oV.outerDistortion oX (B ∘ₗ A) ≤ oW.outerDistortion oX B * oV.outerDistortion oW A := by
   by_cases hBA : B ∘ₗ A = 0
@@ -110,10 +120,10 @@ theorem outerDistortion_comp_le (hn : 0 < n) (A : V →ₗ[ℝ] W) (B : W →ₗ
       rw [oV.outerDistortion_of_nonpos oW hJA hA,
         ENNReal.mul_top (oW.outerDistortion_ne_zero oX hB)]
 
-/-- **Submultiplicativity of the inner distortion**: `q_I(B ∘ A) ≤ q_I(B) q_I(A)` when
-`J(A) ≥ 0`. Some sign hypothesis is needed: a reflection `R` has `q_I(R) = 0`, while
-`q_I(R ∘ R) = 1`. No hypothesis on `J(B)` is needed: if `J(B ∘ A) = J(B) J(A) > 0` and
-`J(A) ≥ 0`, then both factors are positive. -/
+/-- *Submultiplicativity of the inner distortion*: $`q_I(B \circ A) \le q_I(B) q_I(A)` when
+$`J(A) \ge 0`. Some sign hypothesis is needed: a reflection $`R` has $`q_I(R) = 0`, while
+$`q_I(R \circ R) = 1`. No hypothesis on $`J(B)` is needed: if $`J(B \circ A) = J(B) J(A) > 0` and
+$`J(A) \ge 0`, then both factors are positive. -/
 theorem innerDistortion_comp_le {A : V →ₗ[ℝ] W} {B : W →ₗ[ℝ] X}
     (hA : 0 ≤ oV.orientedJacobian oW A) :
     oV.innerDistortion oX (B ∘ₗ A) ≤ oW.innerDistortion oX B * oV.innerDistortion oW A := by
@@ -140,8 +150,8 @@ theorem innerDistortion_comp_le {A : V →ₗ[ℝ] W} {B : W →ₗ[ℝ] X}
 /-! ### Maps of outer distortion at most one -/
 
 omit [FiniteDimensional ℝ W] [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- `q_O(A) ≤ 1` exactly when `A = 0` or `A` is a positive multiple of a
-linear isometry of oriented Jacobian `1`. -/
+/-- $`q_O(A) \le 1` exactly when $`A = 0` or {lean}`A` is a positive multiple of a
+linear isometry of oriented Jacobian $`1`. -/
 theorem outerDistortion_le_one_iff {A : V →ₗ[ℝ] W} :
     oV.outerDistortion oW A ≤ 1 ↔
       A = 0 ∨ ∃ c : ℝ, 0 < c ∧ ∃ U : V →ₗᵢ[ℝ] W,
@@ -185,8 +195,8 @@ theorem outerDistortion_le_one_iff {A : V →ₗ[ℝ] W} :
     · exact (oV.outerDistortion_smul_linearIsometry oW (pow_pos hc n) U hU).le
 
 omit [FiniteDimensional ℝ W] [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- `q_O(A) = 1` exactly when `A` is a positive multiple of a linear
-isometry of oriented Jacobian `1`. -/
+/-- $`q_O(A) = 1` exactly when {lean}`A` is a positive multiple of a linear
+isometry of oriented Jacobian $`1`. -/
 theorem outerDistortion_eq_one_iff {A : V →ₗ[ℝ] W} :
     oV.outerDistortion oW A = 1 ↔
       ∃ c : ℝ, 0 < c ∧ ∃ U : V →ₗᵢ[ℝ] W,
@@ -210,9 +220,9 @@ theorem outerDistortion_eq_one_iff {A : V →ₗ[ℝ] W} :
 /-! ### The distortion inequalities -/
 
 omit [FiniteDimensional ℝ W] [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- In positive dimension and for real `K ≥ 0`, `q_O(A) ≤ K` exactly when `‖A‖ⁿ ≤ K J(A)`. The
-hypothesis `K ≥ 0` is needed: an orientation-reversing isometry `R` of the plane satisfies
-`‖R‖² = 1 ≤ (-1) J(R)`, while `q_O(R) = ∞`. -/
+/-- In positive dimension and for real $`K \ge 0`, $`q_O(A) \le K` exactly when
+$`\|A\|^n \le K J(A)`. The hypothesis $`K \ge 0` is needed: an orientation-reversing isometry $`R`
+of the plane satisfies $`\|R\|^2 = 1 \le (-1) J(R)`, while $`q_O(R) = \infty`. -/
 theorem outerDistortion_le_ofReal_iff (hn : 0 < n) {K : ℝ} (hK : 0 ≤ K) {A : V →ₗ[ℝ] W} :
     oV.outerDistortion oW A ≤ ENNReal.ofReal K ↔
       ‖LinearMap.toContinuousLinearMap A‖ ^ n ≤ K * oV.orientedJacobian oW A := by
@@ -227,7 +237,7 @@ theorem outerDistortion_le_ofReal_iff (hn : 0 < n) {K : ℝ} (hK : 0 ≤ K) {A :
     (pow_pos (LinearMap.norm_toContinuousLinearMap_pos hA) n)
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- For real `K ≥ 0`, `q_I(A) ≤ K` exactly when `J(A) ≤ K ℓ(A)ⁿ`. -/
+/-- For real $`K \ge 0`, $`q_I(A) \le K` exactly when $`J(A) \le K \mathcal{l}(A)^n`. -/
 theorem innerDistortion_le_iff {K : ℝ} (hK : 0 ≤ K) {A : V →ₗ[ℝ] W} :
     oV.innerDistortion oW A ≤ K ↔ oV.orientedJacobian oW A ≤ K * A.minimalStretch ^ n := by
   by_cases hJ : 0 < oV.orientedJacobian oW A
@@ -240,7 +250,8 @@ theorem innerDistortion_le_iff {K : ℝ} (hK : 0 ≤ K) {A : V →ₗ[ℝ] W} :
 /-! ### Comparison of the exponents -/
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- The inner distortion is at most `(‖A‖ / ℓ(A))ⁿ⁻¹`, which is `(σ₁ / σₙ)ⁿ⁻¹` when `J(A) > 0`. -/
+/-- The inner distortion is at most $`(\|A\| / \mathcal{l}(A))^{n-1}`, which is
+$`(\sigma_1 / \sigma_n)^{n-1}` when $`J(A) > 0`. -/
 theorem innerDistortion_le_norm_div_minimalStretch_pow (A : V →ₗ[ℝ] W) :
     oV.innerDistortion oW A ≤
       (‖LinearMap.toContinuousLinearMap A‖ / A.minimalStretch) ^ (n - 1) := by
@@ -263,7 +274,8 @@ theorem innerDistortion_le_norm_div_minimalStretch_pow (A : V →ₗ[ℝ] W) :
     _ = _ := by ring
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- When `J(A) > 0`, the outer distortion is at most `(‖A‖ / ℓ(A))ⁿ⁻¹ = (σ₁ / σₙ)ⁿ⁻¹`. -/
+/-- When $`J(A) > 0`, the outer distortion is at most
+$`(\|A\| / \mathcal{l}(A))^{n-1} = (\sigma_1 / \sigma_n)^{n-1}`. -/
 theorem outerDistortion_le_ofReal_norm_div_minimalStretch_pow {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) :
     oV.outerDistortion oW A ≤
@@ -284,9 +296,9 @@ theorem outerDistortion_le_ofReal_norm_div_minimalStretch_pow {A : V →ₗ[ℝ]
     _ = _ := mul_comm _ _
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- **The inner distortion is at most the `(n - 1)`-st power of the outer distortion**: when
-`J(A) > 0`, each of the `n - 1` factors `σᵢ / σₙ` of `q_I(A)` is at most `σ₁ / σₙ ≤ q_O(A)`, and
-when `J(A) ≤ 0`, `q_I(A) = 0`. -/
+/-- *The inner distortion is at most the $`(n - 1)`-st power of the outer distortion*: when
+$`J(A) > 0`, each of the $`n - 1` factors $`\sigma_i / \sigma_n` of $`q_I(A)` is at most
+$`\sigma_1 / \sigma_n \le q_O(A)`, and when $`J(A) \le 0`, $`q_I(A) = 0`. -/
 theorem ofReal_innerDistortion_le_outerDistortion_pow (A : V →ₗ[ℝ] W) :
     ENNReal.ofReal (oV.innerDistortion oW A) ≤ oV.outerDistortion oW A ^ (n - 1) := by
   refine (ENNReal.ofReal_le_ofReal (oV.innerDistortion_le_norm_div_minimalStretch_pow oW A)).trans
@@ -295,9 +307,10 @@ theorem ofReal_innerDistortion_le_outerDistortion_pow (A : V →ₗ[ℝ] W) :
   exact pow_le_pow_left₀ (by simp) (oV.ofReal_norm_div_minimalStretch_le_outerDistortion oW A) _
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- **The outer distortion is at most the `(n - 1)`-st power of the inner distortion** when
-`J(A) > 0`: each of the `n - 1` factors `σ₁ / σᵢ` of `q_O(A)` is at most
-`σ₁ / σₙ ≤ q_I(A)`. For a nonzero `A` with `J(A) ≤ 0` it fails, since `q_O(A) = ∞`. -/
+/-- *The outer distortion is at most the $`(n - 1)`-st power of the inner distortion* when
+$`J(A) > 0`: each of the $`n - 1` factors $`\sigma_1 / \sigma_i` of $`q_O(A)` is at most
+$`\sigma_1 / \sigma_n \le q_I(A)`. For a nonzero {lean}`A` with $`J(A) \le 0` it fails, since
+$`q_O(A) = \infty`. -/
 theorem outerDistortion_le_ofReal_innerDistortion_pow {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) :
     oV.outerDistortion oW A ≤ ENNReal.ofReal (oV.innerDistortion oW A ^ (n - 1)) :=
@@ -307,8 +320,8 @@ theorem outerDistortion_le_ofReal_innerDistortion_pow {A : V →ₗ[ℝ] W}
       (oV.norm_div_minimalStretch_le_innerDistortion oW h) _))
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- In dimension `2` the outer and inner distortions of a map with `J(A) > 0` agree: both are
-`σ₁ / σ₂`. -/
+/-- In dimension $`2` the outer and inner distortions of a map with $`J(A) > 0` agree: both are
+$`\sigma_1 / \sigma_2`. -/
 theorem outerDistortion_eq_ofReal_innerDistortion_of_fin_two [Fact (finrank ℝ V = 2)]
     [Fact (finrank ℝ W = 2)] (oV : Orientation ℝ V (Fin 2)) (oW : Orientation ℝ W (Fin 2))
     {A : V →ₗ[ℝ] W} (h : 0 < oV.orientedJacobian oW A) :
@@ -317,7 +330,7 @@ theorem outerDistortion_eq_ofReal_innerDistortion_of_fin_two [Fact (finrank ℝ 
     ((oV.ofReal_innerDistortion_le_outerDistortion_pow oW A).trans_eq (by simp))
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- The inner distortion is `1` exactly when the outer distortion is `1`. -/
+/-- The inner distortion is $`1` exactly when the outer distortion is $`1`. -/
 theorem innerDistortion_eq_one_iff_outerDistortion_eq_one {A : V →ₗ[ℝ] W} :
     oV.innerDistortion oW A = 1 ↔ oV.outerDistortion oW A = 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -333,7 +346,7 @@ theorem innerDistortion_eq_one_iff_outerDistortion_eq_one {A : V →ₗ[ℝ] W} 
 /-! ### Equality cases of the comparison of the exponents -/
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- When `J(A) > 0`, every singular value `σᵢ` with `i < n` is positive. -/
+/-- When $`J(A) > 0`, every singular value $`\sigma_i` with $`i < n` is positive. -/
 private theorem singularValues_pos_of_orientedJacobian_pos {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) {i : ℕ} (hi : i < n) : 0 < A.singularValues i := by
   have hℓ := oV.minimalStretch_pos_of_orientedJacobian_ne_zero oW (by omega) h.ne'
@@ -341,8 +354,9 @@ private theorem singularValues_pos_of_orientedJacobian_pos {A : V →ₗ[ℝ] W}
   exact hℓ.trans_le (A.singularValues_antitone (by omega))
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- **Equality case of `q_I ≤ q_Oⁿ⁻¹`.** When `J(A) > 0`, `q_I(A) = q_O(A)ⁿ⁻¹` exactly when the
-`n - 1` largest singular values agree, `σ₀ = ⋯ = σₙ₋₂` (singular values indexed from `0`). -/
+/-- *Equality case of $`q_I \le q_O^{n-1}`.* When $`J(A) > 0`, $`q_I(A) = q_O(A)^{n-1}` exactly when
+the $`n - 1` largest singular values agree, $`\sigma_0 = \cdots = \sigma_{n-2}` (singular values
+indexed from $`0`). -/
 theorem ofReal_innerDistortion_eq_outerDistortion_pow_iff {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) :
     ENNReal.ofReal (oV.innerDistortion oW A) = oV.outerDistortion oW A ^ (n - 1) ↔
@@ -381,8 +395,9 @@ theorem ofReal_innerDistortion_eq_outerDistortion_pow_iff {A : V →ₗ[ℝ] W}
   · linear_combination (sₘ ^ (m + 1)) * h'
 
 omit [FiniteDimensional ℝ X] [Fact (finrank ℝ X = n)] in
-/-- **Equality case of `q_O ≤ q_Iⁿ⁻¹`.** When `J(A) > 0`, `q_O(A) = q_I(A)ⁿ⁻¹` exactly when the
-`n - 1` smallest singular values agree, `σ₁ = ⋯ = σₙ₋₁` (singular values indexed from `0`). -/
+/-- *Equality case of $`q_O \le q_I^{n-1}`.* When $`J(A) > 0`, $`q_O(A) = q_I(A)^{n-1}` exactly when
+the $`n - 1` smallest singular values agree, $`\sigma_1 = \cdots = \sigma_{n-1}` (singular values
+indexed from $`0`). -/
 theorem outerDistortion_eq_ofReal_innerDistortion_pow_iff {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) :
     oV.outerDistortion oW A = ENNReal.ofReal (oV.innerDistortion oW A ^ (n - 1)) ↔

@@ -8,37 +8,42 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Comp
 public import TauCeti.Analysis.SpecialFunctions.ConcaveTruncation
 import Mathlib.Analysis.Normed.Module.RCLike.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concave truncation of a harmonic function near infinity
 
-Let `h` be harmonic outside a ball in a finite-dimensional real inner product space `E`, with
-`h < 1` there and `h → 1` at infinity. This is the conformal factor of a negative-mass end
-`h ^ (4 / (n - 2)) δ` of a harmonically flat metric, whose expansion is
-`h = 1 + (m / 2) ‖x‖ ^ (2 - n) + O(‖x‖ ^ (1 - n))` with `m < 0`. Lohkamp replaces `h` by
-`F ∘ h` for a smooth concave truncation `F = TauCeti.concaveTruncation a b` with levels
-`a < b < 1`: the identity below `a` and constant above `b`. Then:
+Let $`h` be harmonic outside a ball in a finite-dimensional real inner product space $`E`, with
+$`h < 1` there and $`h \to 1` at infinity. This is the conformal factor of a negative-mass end
+$`h^{4 / (n - 2)} \delta` of a harmonically flat metric, whose expansion is
+$`h = 1 + (m / 2) \|x\|^{2 - n} + O(\|x\|^{1 - n})` with $`m < 0`. Lohkamp replaces $`h` by
+$`F \circ h` for a smooth concave truncation {forward_lean}`F = TauCeti.concaveTruncation a b` with
+levels $`a < b < 1`: the identity below $`a` and constant above $`b`. Then:
 
-* `F ∘ h` is superharmonic wherever `h` is harmonic
-  (`TauCeti.laplacian_concaveTruncation_comp_nonpos`), so by the conformal law
-  `Scal = aₙ u ^ (-(n + 2) / (n - 2)) (-Δ u)` for the flat metric rescaled by
-  `u ^ (4 / (n - 2))` (`TauCeti.Yamabe.scalarCurvature_rescale_eq_rpow_mul_conformalLaplacian`
-  with `TauCeti.Yamabe.conformalLaplacian_eq_conformalCoefficient_mul_neg_laplacian`), the
-  modified metric has nonnegative scalar curvature;
-* it is strictly superharmonic somewhere on a segment from a point where `h ≤ a` to a point where
-  `h ≥ b` (`TauCeti.exists_mem_openSegment_laplacian_concaveTruncation_comp_neg`), so the scalar
-  curvature becomes positive somewhere;
-* it equals `h` where `h ≤ a`, which allows gluing to the unmodified metric along a collar, and is
-  constant where `h ≥ b`, where the metric is a constant multiple of the Euclidean one.
+* $`F \circ h` is superharmonic wherever $`h` is harmonic
+  ({forward}`TauCeti.laplacian_concaveTruncation_comp_nonpos`), so by the conformal law
+  $`\operatorname{Scal} = a_n u^{-(n + 2) / (n - 2)} (-\Delta u)` for the flat metric rescaled by
+  $`u^{4 / (n - 2)}`
+  ({name (scope := "TauCeti.Analysis.PDE.Yamabe.ConformalLaplacian")}`TauCeti.Yamabe.scalarCurvature_rescale_eq_rpow_mul_conformalLaplacian`
+  with
+  {name (scope := "TauCeti.Analysis.PDE.Yamabe.ConformalLaplacian")}`TauCeti.Yamabe.conformalLaplacian_eq_conformalCoefficient_mul_neg_laplacian`),
+  the modified metric has nonnegative scalar curvature;
+* it is strictly superharmonic somewhere on a segment from a point where $`h \le a` to a point where
+  $`h \ge b` ({forward}`TauCeti.exists_mem_openSegment_laplacian_concaveTruncation_comp_neg`), so
+  the scalar curvature becomes positive somewhere;
+* it equals $`h` where $`h \le a`, which allows gluing to the unmodified metric along a collar, and
+  is constant where $`h \ge b`, where the metric is a constant multiple of the Euclidean one.
 
-`TauCeti.exists_concaveTruncation_comp_of_tendsto_one` chooses the levels and a radius for a given
-compact collar, as in the proof of Proposition 5.4 of Schoen–Yau.
+{forward}`TauCeti.exists_concaveTruncation_comp_of_tendsto_one` chooses the levels and a radius for
+a given compact collar, as in the proof of Proposition 5.4 of Schoen–Yau.
 
 ## References
 
-* J. Lohkamp, *Scalar curvature and hammocks*, Math. Ann. 313 (1999), 385–407,
+* J. Lohkamp, _Scalar curvature and hammocks_, Math. Ann. 313 (1999), 385–407,
   Proposition 6.1.
-* R. Schoen and S.-T. Yau, *Positive scalar curvature and minimal hypersurface singularities*,
+* R. Schoen and S.-T. Yau, _Positive scalar curvature and minimal hypersurface singularities_,
   arXiv:1704.05490, Proposition 5.4 and its proof.
 -/
 
@@ -52,23 +57,23 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {h : E → ℝ} {a b : ℝ}
 
-/-- The concave truncation `F` composed with a function `h` harmonic at `x` has Laplacian
-`F'' (h x) ‖∇h x‖²` at `x`. -/
+/-- The concave truncation $`F` composed with a function {lean}`h` harmonic at {lean}`x` has
+Laplacian $`F''(h(x)) \|\nabla h(x)\|^2` at {lean}`x`. -/
 theorem laplacian_concaveTruncation_comp {x : E} (hh : HarmonicAt h x) :
     Δ (concaveTruncation a b ∘ h) x =
       deriv (deriv (concaveTruncation a b)) (h x) * ‖∇ h x‖ ^ 2 :=
   hh.laplacian_comp (contDiff_concaveTruncation a b).contDiffAt
 
-/-- **The concave truncation of a harmonic function is superharmonic.** For `a ≤ b` and `h`
-harmonic at `x`, `Δ (concaveTruncation a b ∘ h) x ≤ 0`. -/
+/-- *The concave truncation of a harmonic function is superharmonic.* For $`a \le b` and {lean}`h`
+harmonic at {lean}`x`, {lean}`Δ (concaveTruncation a b ∘ h) x ≤ 0`. -/
 theorem laplacian_concaveTruncation_comp_nonpos (hab : a ≤ b) {x : E} (hh : HarmonicAt h x) :
     Δ (concaveTruncation a b ∘ h) x ≤ 0 :=
   hh.laplacian_comp_nonpos (contDiff_concaveTruncation a b).contDiffAt
     (deriv_deriv_concaveTruncation_nonpos hab _)
 
-/-- **Strict superharmonicity of the concave truncation.** For `a < b` and `h` harmonic near a
-segment `[p, q]` with `h p ≤ a` and `b ≤ h q`, the concave truncation of `h` has negative
-Laplacian at some point of the open segment `(p, q)`. -/
+/-- *Strict superharmonicity of the concave truncation.* For $`a < b` and {lean}`h` harmonic near a
+segment $`[p, q]` with {lean}`h p ≤ a` and {lean}`b ≤ h q`, the concave truncation of {lean}`h` has
+negative Laplacian at some point of the open segment $`(p, q)`. -/
 theorem exists_mem_openSegment_laplacian_concaveTruncation_comp_neg (hab : a < b) {p q : E}
     (hh : HarmonicOnNhd h (segment ℝ p q)) (hp : h p ≤ a) (hq : b ≤ h q) :
     ∃ y ∈ openSegment ℝ p q, Δ (concaveTruncation a b ∘ h) y < 0 := by
@@ -80,12 +85,13 @@ theorem exists_mem_openSegment_laplacian_concaveTruncation_comp_neg (hab : a < b
   exact ⟨y, hy, (laplacian_concaveTruncation_comp_nonpos hab.le
     (hh y (openSegment_subset_segment ℝ p q hy))).lt_of_ne hne⟩
 
-/-- **Lohkamp's choice of truncation levels.** Let `E` be nontrivial and let `h` be harmonic in a
-neighbourhood of `{x | R₀ ≤ ‖x‖}`, with
-`h < 1` there and `h → 1` at infinity, and let `K ⊆ {x | R₀ ≤ ‖x‖}` be compact, such as the
-collar `{x | R₀ ≤ ‖x‖ ≤ R₀ + 1}`. Then there are levels `0 < a < b < 1` and a radius `R₁` such
-that `F = concaveTruncation a b` satisfies `F ∘ h = h` on `K`, `F ∘ h` is the constant `F b` on
-`{x | R₁ ≤ ‖x‖}`, and `Δ (F ∘ h) < 0` at some point `x` with `R₀ < ‖x‖ < R₁`. -/
+/-- *Lohkamp's choice of truncation levels.* Let {lean}`E` be nontrivial and let {lean}`h` be
+harmonic in a neighbourhood of {lean}`{x : E | R₀ ≤ ‖x‖}`, with $`h < 1` there and $`h \to 1` at
+infinity, and let {lean}`K ⊆ {x | R₀ ≤ ‖x‖}` be compact, such as the collar
+$`\{x \mid R_0 \le \|x\| \le R_0 + 1\}`. Then there are levels $`0 < a < b < 1` and a radius $`R_1`
+such that {forward_lean}`F = concaveTruncation a b` satisfies $`F \circ h = h` on {lean}`K`,
+$`F \circ h` is the constant $`F(b)` on $`\{x \mid R_1 \le \|x\|\}`, and $`\Delta (F \circ h) < 0`
+at some point $`x` with $`R_0 < \|x\| < R_1`. -/
 theorem exists_concaveTruncation_comp_of_tendsto_one [Nontrivial E] {R₀ : ℝ}
     (hlt : ∀ x : E, R₀ ≤ ‖x‖ → h x < 1) (hh : HarmonicOnNhd h {x | R₀ ≤ ‖x‖})
     (hlim : Tendsto h (cocompact E) (𝓝 1)) {K : Set E} (hK : IsCompact K)

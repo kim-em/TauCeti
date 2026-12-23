@@ -10,20 +10,24 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sections in a Hilbert basis
 
-A countable Hilbert basis identifies the first `n + 1` coordinates with the genuine
-Euclidean space on `Fin (n + 1)`. Compression to these coordinates is contractive,
-commutes with adjoints, and its zero extension converges strongly to the original
-operator, together with its adjoint. The finite-coordinate projection is the coordinate
-projection `b.projection (Set.Iio (n + 1))`. This provides the common finite-section
-construction for native square-summable sequences and Hardy space via its Hilbert basis.
+A countable Hilbert basis identifies the first $`n + 1` coordinates with the genuine Euclidean space
+on {forward_lean}`Fin (n + 1)`. Compression to these coordinates is contractive, commutes with
+adjoints, and its zero extension converges strongly to the original operator, together with its
+adjoint. The finite-coordinate projection is the coordinate projection
+{name}`HilbertBasis.projection` of $`b` on the set {name}`Set.Iio` of indices below $`n + 1`. This
+provides the common finite-section construction for native square-summable sequences and Hardy space
+via its Hilbert basis.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   for the finite-section method.
 -/
 
@@ -37,7 +41,7 @@ variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
 
 namespace HilbertBasis
 
-/-- Include the first `n + 1` coordinates in the Hilbert space. -/
+/-- Include the first $`n + 1` coordinates in the Hilbert space. -/
 noncomputable def finiteInclusion (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) :
     EuclideanSpace 𝕜 (Fin (n + 1)) →ₗᵢ[𝕜] H :=
   (b.orthonormal.comp Fin.val Fin.val_injective).synthesisMapIsometry
@@ -57,7 +61,7 @@ theorem finiteInclusion_single (b : HilbertBasis ℕ 𝕜 H) (n : ℕ)
 
 variable [CompleteSpace H]
 
-/-- Restriction to the first `n + 1` Hilbert coordinates. -/
+/-- Restriction to the first $`n + 1` Hilbert coordinates. -/
 noncomputable def coordinateCutoff (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) :
     H →L[𝕜] EuclideanSpace 𝕜 (Fin (n + 1)) :=
   (b.finiteInclusion n).toContinuousLinearMap.adjoint
@@ -95,7 +99,7 @@ theorem norm_coordinateCutoff_le (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) :
   rw [coordinateCutoff, ContinuousLinearMap.adjoint.norm_map]
   exact (b.finiteInclusion n).norm_toContinuousLinearMap_le
 
-/-- The orthogonal projection retaining the first `n + 1` basis coordinates. -/
+/-- The orthogonal projection retaining the first $`n + 1` basis coordinates. -/
 noncomputable def finiteProjection (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) : H →L[𝕜] H :=
   (b.finiteInclusion n).toContinuousLinearMap ∘L b.coordinateCutoff n
 
@@ -136,8 +140,8 @@ theorem finiteProjection_basis (b : HilbertBasis ℕ 𝕜 H) (n i : ℕ) :
   simp [HilbertBasis.repr_apply_apply, orthonormal_iff_ite.mp b.orthonormal,
     ite_smul, Finset.mem_range]
 
-/-- The finite-section projection onto the first `n + 1` basis vectors is the coordinate
-projection onto the indices `i < n + 1`. -/
+/-- The finite-section projection onto the first $`n + 1` basis vectors is the coordinate
+projection onto the indices $`i < n + 1`. -/
 theorem finiteProjection_eq_projection (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) :
     b.finiteProjection n = b.projection (Set.Iio (n + 1)) := by
   ext1 x
@@ -171,9 +175,9 @@ theorem norm_finiteProjection_le (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) :
       · exact b.norm_coordinateCutoff_le n
     _ = 1 := by simp
 
-/-- The complementary projection `1 - Pₙ` of a finite-coordinate projection has norm exactly
-one: it is a contraction, and it fixes the basis vector `b (n + 1)`. Hence the projections `Pₙ`
-converge to `1` only strongly, never in norm. -/
+/-- The complementary projection $`1 - P_n` of a finite-coordinate projection has norm exactly one:
+it is a contraction, and it fixes the basis vector {lean}`b (n + 1)`. Hence the projections $`P_n`
+converge to $`1` only strongly, never in norm. -/
 theorem norm_one_sub_finiteProjection (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) :
     ‖1 - b.finiteProjection n‖ = 1 := by
   rw [finiteProjection_eq_projection, ← projection_compl]
@@ -194,7 +198,7 @@ variable [CompleteSpace H]
 
 namespace ContinuousLinearMap
 
-/-- Compress an operator to the first `n + 1` coordinates of a Hilbert basis. -/
+/-- Compress an operator to the first $`n + 1` coordinates of a Hilbert basis. -/
 noncomputable def finiteSection (T : H →L[𝕜] H) (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) :
     EuclideanSpace 𝕜 (Fin (n + 1)) →L[𝕜] EuclideanSpace 𝕜 (Fin (n + 1)) :=
   T.compression (b.finiteInclusion n).toContinuousLinearMap

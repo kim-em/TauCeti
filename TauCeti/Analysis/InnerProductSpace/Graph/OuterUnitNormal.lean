@@ -16,36 +16,41 @@ import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Topology.Algebra.Module.AddSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outer unit normal inside a graph patch
 
-Let `Ω` be a set in a real Hilbert space with a graph patch on an open set `U`:
+Let $`\Omega` be a set in a real Hilbert space with a graph patch on an open set $`U`:
 
-`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}`,
+$`U \cap \Omega = U \cap \{z \mid \gamma(z) < \langle z, \nu\rangle\}`,
 
-with `ν ≠ 0`, `γ` continuous on `U` and invariant along `ν` (see
-`TauCeti/Analysis/InnerProductSpace/Graph/Patch.lean`). At a frontier point `x ∈ U` where `γ` is
-differentiable, the set has exactly one outer unit normal, namely
+with $`\nu \ne 0`, $`\gamma` continuous on $`U` and invariant along $`\nu` (see
+{module}`TauCeti.Analysis.InnerProductSpace.Graph.Patch`). At a frontier point $`x \in U` where
+$`\gamma` is differentiable, the set has exactly one outer unit normal, namely
 
-`n = (∇γ(x) - ν) / ‖∇γ(x) - ν‖`
+$`n = (\nabla\gamma(x) - \nu) / \|\nabla\gamma(x) - \nu\|`
 
-(`TauCeti.isOuterUnitNormalAt_iff_of_inter_eq`): `∇γ(x) - ν` is the gradient at `x` of
-`γ - ⟪·, ν⟫`, which is negative on `Ω` and vanishes on the frontier. In the coordinates
-`(⟪z, ν⟫, z - ⟪z, ν⟫ ν)` of a boundary chart, where `Ω` lies above the graph of `γ`, this is the
-familiar `(-1, ∇γ) / √(1 + ‖∇γ‖²)` when `‖ν‖ = 1`. If `γ` is `C¹` on `U`, the outer unit normal is
-therefore continuous on the frontier inside the patch
-(`TauCeti.continuousOn_outerUnitNormal_of_inter_eq`).
+({forward}`TauCeti.isOuterUnitNormalAt_iff_of_inter_eq`): $`\nabla\gamma(x) - \nu` is the gradient
+at $`x` of $`\gamma - \langle \cdot, \nu\rangle`, which is negative on $`\Omega` and vanishes on the
+frontier. In the coordinates $`(\langle z, \nu\rangle, z - \langle z, \nu\rangle \nu)` of a boundary
+chart, where $`\Omega` lies above the graph of $`\gamma`, this is the familiar
+$`(-1, \nabla\gamma) / \sqrt{1 + \|\nabla\gamma\|^2}` when $`\|\nu\| = 1`. If $`\gamma` is $`C^1` on
+$`U`, the outer unit normal is therefore continuous on the frontier inside the patch
+({forward}`TauCeti.continuousOn_outerUnitNormal_of_inter_eq`).
 
-Existence is a first-order expansion of `γ - ⟪·, ν⟫` at `x`. Uniqueness uses the frontier curves
-`s ↦ x + s v + c(s) ν`, with `c(s)` chosen so that the point lies on the graph: their tangent
-vectors at `x` are `v + ⟪∇γ(x) - ν, v⟫ ν / ‖ν‖²`, and an outer unit normal must be orthogonal to
-all of them (`Set.IsOuterUnitNormalAt.inner_eq_zero_of_tendsto`). This forces it onto the line
-through `∇γ(x) - ν`, and the direction condition fixes the sign.
+Existence is a first-order expansion of $`\gamma - \langle \cdot, \nu\rangle` at $`x`. Uniqueness
+uses the frontier curves $`s \mapsto x + s v + c(s) \nu`, with $`c(s)` chosen so that the point lies
+on the graph: their tangent vectors at $`x` are
+$`v + \langle \nabla\gamma(x) - \nu, v\rangle \nu / \|\nu\|^2`, and an outer unit normal must be
+orthogonal to all of them ({name}`Set.IsOuterUnitNormalAt.inner_eq_zero_of_tendsto`). This forces it
+onto the line through $`\nabla\gamma(x) - \nu`, and the direction condition fixes the sign.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, §2.5 (the normal of a `C²`
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, §2.5 (the normal of a $`C^2`
   boundary in local charts).
 -/
 
@@ -61,8 +66,9 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
   {U Ω : Set F} {ν x : F} {γ : F → ℝ}
 
-/-- The vector `∇γ(y) - ν`, the gradient of `γ - ⟪·, ν⟫`, is nonzero: `γ` has no derivative along
-`ν`, so its inner product with `ν` is `-‖ν‖²`. -/
+/-- The vector $`\nabla\gamma(y) - \nu`, the gradient of $`\gamma - \langle \cdot, \nu\rangle`, is
+nonzero: {lean}`γ` has no derivative along {lean}`ν`, so its inner product with {lean}`ν` is
+$`-\|\nu\|^2`. -/
 private theorem gradient_sub_ne_zero (hν : ν ≠ 0) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (y : F) : ∇ γ y - ν ≠ 0 := fun h ↦ by
   have := congrArg (fun v ↦ ⟪v, ν⟫) h
@@ -71,8 +77,8 @@ private theorem gradient_sub_ne_zero (hν : ν ≠ 0) (hγν : ∀ z (t : ℝ), 
     neg_eq_zero] at this
   exact hν (inner_self_eq_zero.1 this)
 
-/-- Along the line `s ↦ x + s v`, the function `γ - ⟪·, ν⟫` has derivative `⟪∇γ(x) - ν, v⟫` at
-`s = 0`. -/
+/-- Along the line $`s \mapsto x + s v`, the function $`\gamma - \langle \cdot, \nu\rangle` has
+derivative {lean}`⟪∇ γ x - ν, v⟫` at $`s = 0`. -/
 private theorem hasDerivAt_sub_inner (hγ : DifferentiableAt ℝ γ x) (v : F) :
     HasDerivAt (fun s : ℝ ↦ γ (x + s • v) - ⟪x + s • v, ν⟫) ⟪∇ γ x - ν, v⟫ 0 := by
   have h1 : HasDerivAt (fun s : ℝ ↦ γ (x + s • v)) (fderiv ℝ γ x v) 0 :=
@@ -86,7 +92,10 @@ private theorem hasDerivAt_sub_inner (hγ : DifferentiableAt ℝ γ x) (v : F) :
   rw [inner_sub_left, inner_gradient_left, real_inner_comm v ν]
   exact h1.sub h2
 
-/-- At a point `x` of the graph, `(γ - ⟪·, ν⟫)(x + s v) / s → ⟪∇γ(x) - ν, v⟫` as `s → 0⁺`. -/
+/-- At a point {lean}`x` of the graph,
+$`(\gamma - \langle \cdot, \nu\rangle)(x + s v) / s \to \langle \nabla\gamma(x) - \nu, v\rangle` as
+$`s \to 0^+`.
+-/
 private theorem tendsto_slope_sub_inner (hγ : DifferentiableAt ℝ γ x) (hx0 : γ x = ⟪x, ν⟫)
     (v : F) :
     Tendsto (fun s : ℝ ↦ s⁻¹ * (γ (x + s • v) - ⟪x + s • v, ν⟫)) (𝓝[>] 0)
@@ -95,8 +104,9 @@ private theorem tendsto_slope_sub_inner (hγ : DifferentiableAt ℝ γ x) (hx0 :
     (nhdsGT_le_nhdsNE (0 : ℝ))
   simpa [hx0] using h
 
-/-- **Existence of the outer unit normal in a graph patch**: at a frontier point `x ∈ U` where `γ`
-is differentiable, `(∇γ(x) - ν) / ‖∇γ(x) - ν‖` is an outer unit normal. -/
+/-- *Existence of the outer unit normal in a graph patch*: at a frontier point $`x \in U` where
+{lean}`γ` is differentiable, $`(\nabla\gamma(x) - \nu) / \|\nabla\gamma(x) - \nu\|` is an outer unit
+normal. -/
 private theorem isOuterUnitNormalAt_of_inter_eq (hU : IsOpen U) (hν : ν ≠ 0)
     (hγ : ContinuousOn γ U) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}) (hxU : x ∈ U) (hx : x ∈ frontier Ω)
@@ -147,9 +157,10 @@ private theorem isOuterUnitNormalAt_of_inter_eq (hU : IsOpen U) (hν : ν ≠ 0)
       map_sub]
     linear_combination ‖∇ γ x - ν‖⁻¹ * (real_inner_comm y ν + hy + hx0 - real_inner_comm x ν)
 
-/-- In a graph patch, every outer unit normal at a frontier point `x ∈ U` where `γ` is
-differentiable is a multiple of `∇γ(x) - ν`: it is orthogonal to the tangent vectors
-`v + ⟪∇γ(x) - ν, v⟫ ν / ‖ν‖²` of the frontier curves `s ↦ x + s v + c(s) ν`. -/
+/-- In a graph patch, every outer unit normal at a frontier point $`x \in U` where {lean}`γ` is
+differentiable is a multiple of $`\nabla\gamma(x) - \nu`: it is orthogonal to the tangent vectors
+$`v + \langle \nabla\gamma(x) - \nu, v\rangle \nu / \|\nu\|^2` of the frontier curves
+$`s \mapsto x + s v + c(s) \nu`. -/
 private theorem eq_smul_of_isOuterUnitNormalAt (hU : IsOpen U) (hν : ν ≠ 0)
     (hγ : ContinuousOn γ U) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}) (hxU : x ∈ U) (hx : x ∈ frontier Ω)
@@ -187,10 +198,11 @@ private theorem eq_smul_of_isOuterUnitNormalAt (hU : IsOpen U) (hν : ν ≠ 0)
   rw [neg_smul, eq_neg_iff_add_eq_zero]
   exact hu0
 
-/-- **The outer unit normal in a graph patch.** Let `U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}` on an open set
-`U`, with `ν ≠ 0` and `γ` continuous on `U` and invariant along `ν`. At a frontier point `x ∈ U`
-where `γ` is differentiable, the outer unit normals of `Ω` at `x` are exactly the vector
-`(∇γ(x) - ν) / ‖∇γ(x) - ν‖`. -/
+/-- *The outer unit normal in a graph patch.* Let {lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}` on an open
+set {lean}`U`, with $`\nu \ne 0` and {lean}`γ` continuous on {lean}`U` and invariant along
+{lean}`ν`. At a frontier point $`x \in U` where {lean}`γ` is differentiable, the outer unit normals
+of {lean}`Ω` at {lean}`x` are exactly the vector
+$`(\nabla\gamma(x) - \nu) / \|\nabla\gamma(x) - \nu\|`. -/
 theorem isOuterUnitNormalAt_iff_of_inter_eq (hU : IsOpen U) (hν : ν ≠ 0)
     (hγ : ContinuousOn γ U) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}) (hxU : x ∈ U) (hx : x ∈ frontier Ω)
@@ -206,8 +218,8 @@ theorem isOuterUnitNormalAt_iff_of_inter_eq (hU : IsOpen U) (hν : ν ≠ 0)
   have h1 := hn₀.eq_one_of_smul (hn' ▸ hn)
   rw [hn', h1, one_smul]
 
-/-- **The formula for the outer unit normal in a graph patch**: at a frontier point `x ∈ U` where
-`γ` is differentiable, `Set.outerUnitNormal Ω x = (∇γ(x) - ν) / ‖∇γ(x) - ν‖`. -/
+/-- *The formula for the outer unit normal in a graph patch*: at a frontier point $`x \in U` where
+{lean}`γ` is differentiable, {lean}`Set.outerUnitNormal Ω x = ‖∇ γ x - ν‖⁻¹ • (∇ γ x - ν)`. -/
 theorem outerUnitNormal_eq_of_inter_eq (hU : IsOpen U) (hν : ν ≠ 0)
     (hγ : ContinuousOn γ U) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}) (hxU : x ∈ U) (hx : x ∈ frontier Ω)
@@ -216,8 +228,9 @@ theorem outerUnitNormal_eq_of_inter_eq (hU : IsOpen U) (hν : ν ≠ 0)
   Set.outerUnitNormal_eq_of_iff fun _ ↦
     isOuterUnitNormalAt_iff_of_inter_eq hU hν hγ hγν hΩ hxU hx hγx
 
-/-- **The outer unit normal is continuous in a `C¹` graph patch**: if `γ` is `C¹` on `U`, then
-`Set.outerUnitNormal Ω` is continuous on the frontier of `Ω` inside `U`. -/
+/-- *The outer unit normal is continuous in a $`C^1` graph patch*: if {lean}`γ` is $`C^1` on
+{lean}`U`, then {lean}`Set.outerUnitNormal Ω` is continuous on the frontier of {lean}`Ω` inside
+{lean}`U`. -/
 theorem continuousOn_outerUnitNormal_of_inter_eq (hU : IsOpen U) (hν : ν ≠ 0)
     (hγ : ContDiffOn ℝ 1 γ U) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}) :

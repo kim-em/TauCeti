@@ -7,58 +7,63 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.ZerothOrderMaximumPrinciple
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential decay of subsolutions of `-Δ + V` inside a ball
+# Exponential decay of subsolutions of $`-\Delta + V` inside a ball
 
-Let `u` be a function on a ball `B(x, R)` of a finite-dimensional real inner product space `E`
-of dimension `n`, and suppose that it is a subsolution of the screened operator `-Δ + V` with a
-constant forcing `K ≥ 0`,
+Let $`u` be a function on a ball $`B(x, R)` of a finite-dimensional real inner product space $`E` of
+dimension $`n`, and suppose that it is a subsolution of the screened operator $`-\Delta + V` with a
+constant forcing $`K \ge 0`,
 
-`V u - K ≤ Δ u`  on `B(x, R)`,  with `V ≥ c² > 0`,
+$`V u - K \le \Delta u`  on $`B(x, R)`,  with $`V \ge c^2 > 0`,
 
-and that `u ≤ M` with `M ≥ 0`. Then `u` is exponentially small at the centre, up to the forcing
-level `K / c²`:
+and that $`u \le M` with $`M \ge 0`. Then $`u` is exponentially small at the centre, up to the
+forcing level $`K / c^2`:
 
-`u x ≤ K / c² + exp (n / 8) M exp (-c R / 4)`
+$`u(x) \le K / c^2 + \exp(n / 8) M \exp(-c R / 4)`
 
-(`TauCeti.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_laplacian`). The forcing level is attained
-by the constant `K / c²`, which solves `c² u - K = Δ u`, and the factor `exp (-c R / 4)` records
-how far `x` is from the part of the boundary where `u` may be as large as `M`. Unlike the exterior
-decay of `TauCeti.Analysis.InnerProductSpace.Laplacian.ExponentialDecay`, nothing is assumed at
-infinity: the estimate is local, and the constants depend only on `n`.
+({forward}`TauCeti.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_laplacian`). The forcing level is
+attained by the constant $`K / c^2`, which solves $`c^2 u - K = \Delta u`, and the factor
+$`\exp(-c(R) / 4)` records how far $`x` is from the part of the boundary where $`u` may be as large
+as $`M`. Unlike the exterior decay of
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Laplacian.ExponentialDecay`, nothing is assumed
+at infinity: the estimate is local, and the constants depend only on $`n`.
 
-The proof compares `u - K / c²` with the Gaussian barrier
+The proof compares $`u - K / c^2` with the Gaussian barrier
 
-`g y = M exp (μ (‖y - x‖² - R²))`,  `μ = c² / (4 c R + 2 n)`,
+$`g(y) = M \exp(\mu (\|y - x\|^2 - R^2))`,  $`\mu = c^2 / (4 c R + 2 n)`,
 
-which equals `M` on the sphere `‖y - x‖ = R` and satisfies
-`Δ g = (4 μ² ‖y - x‖² + 2 n μ) g ≤ c² g` on the ball, by the choice of `μ`
-(`ContDiffAt.laplacian_comp_norm_sq`). So `g` is a supersolution of `-Δ + V`, and the comparison
-principle for `-Δ + V` (`TauCeti.le_of_mul_le_laplacian_le_of_le_frontier`) gives
-`u x - K / c² ≤ g x = M exp (-c² R² / (4 c R + 2 n))`
-(`TauCeti.le_div_sq_add_mul_exp_of_mul_sub_le_laplacian`), and
-`c² R² / (4 c R + 2 n) ≥ c R / 4 - n / 8`.
+which equals $`M` on the sphere $`\|y - x\| = R` and satisfies
+$`\Delta g = (4 \mu^2 \|y - x\|^2 + 2 n \mu) g \le c^2 g` on the ball, by the choice of $`\mu`
+({name}`ContDiffAt.laplacian_comp_norm_sq`). So $`g` is a supersolution of $`-\Delta + V`, and the
+comparison principle for $`-\Delta + V` ({name}`TauCeti.le_of_mul_le_laplacian_le_of_le_frontier`)
+gives $`u x - K / c^2 \le g x = M \exp (-c^2 R^2 / (4 c R + 2 n))`
+({forward}`TauCeti.le_div_sq_add_mul_exp_of_mul_sub_le_laplacian`), and
+$`c^2 R^2 / (4 c R + 2 n) \ge c R / 4 - n / 8`.
 
-Estimates of the form `C / r + C exp (-c √r d)`, with `d` the distance to the zero set of the
-spinor component `α`, run through Taubes's analysis of the Seiberg–Witten equations at large
-parameter `r`. This file is their comparison step: if a quantity bounded by `M` satisfies the
-screened inequality with `c²` proportional to `r` and `K` bounded on every ball avoiding the zero
-set, then the estimate on the ball of radius `R = d` gives exactly the two terms `K / c²`, of
-order `1 / r`, and `M exp (-c d / 4)`.
+Estimates of the form $`C / r + C \exp(-c \sqrt{r} d)`, with $`d` the distance to the zero set of
+the spinor component $`\alpha`, run through Taubes's analysis of the Seiberg–Witten equations at
+large parameter $`r`. This file is their comparison step: if a quantity bounded by $`M` satisfies
+the screened inequality with $`c^2` proportional to $`r` and $`K` bounded on every ball avoiding the
+zero set, then the estimate on the ball of radius $`R = d` gives exactly the two terms $`K / c^2`,
+of order $`1 / r`, and $`M \exp(-c d / 4)`.
 
 ## Main declarations
 
-* `TauCeti.le_div_sq_add_mul_exp_of_mul_sub_le_laplacian`: the estimate with the barrier exponent
-  `c² R² / (4 c R + 2 n)`, for `u` continuous on the closed ball with `u ≤ M` on the sphere.
-* `TauCeti.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_laplacian`: the estimate
-  `u x ≤ K / c² + exp (n / 8) M exp (-c R / 4)` for `u` bounded by `M` on the open ball.
+* {forward}`TauCeti.le_div_sq_add_mul_exp_of_mul_sub_le_laplacian`: the estimate with the barrier
+  exponent $`c^2 R^2 / (4 c R + 2 n)`, for $`u` continuous on the closed ball with $`u \le M` on the
+  sphere.
+* {forward}`TauCeti.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_laplacian`: the estimate
+  $`u(x) \le K / c^2 + \exp(n / 8) M \exp(-c R / 4)` for $`u` bounded by $`M` on the open ball.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer, Chapter 3 (the maximum principle and comparison with barriers).
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -72,8 +77,8 @@ open Metric Set Filter Topology InnerProductSpace Laplacian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The exponent `μ = c² / (4 c R s + 2 T)` of the Gaussian barrier satisfies
-`4 s² R² μ² + 2 T μ ≤ c²`. -/
+/-- The exponent $`\mu = c^2 / (4 c R s + 2 T)` of the Gaussian barrier satisfies
+$`4 s^2 R^2 \mu^2 + 2 T \mu \le c^2`. -/
 theorem four_mul_sq_mul_sq_mul_sq_add_two_mul_mul_le {c R s T : ℝ} (hc : 0 < c)
     (hR : 0 ≤ R) (hs : 0 ≤ s) (hT : 0 ≤ T) :
     4 * s ^ 2 * R ^ 2 * (c ^ 2 / (4 * c * R * s + 2 * T)) ^ 2 +
@@ -91,8 +96,9 @@ theorem four_mul_sq_mul_sq_mul_sq_add_two_mul_mul_le {c R s T : ℝ} (hc : 0 < c
     exact le_of_mul_le_mul_left this hc
   nlinarith [mul_le_mul_of_nonneg_left hle hsRμ]
 
-/-- The barrier exponent `c² s² / (4 c s σ + 2 (P + β s))` of the decay estimate on the ball of
-radius `s` is at least `c² s / (4 c σ + 2 β) - n / 8` when `0 ≤ P ≤ n σ²`. -/
+/-- The barrier exponent $`c^2 s^2 / (4 c s \sigma + 2 (P + \beta s))` of the decay estimate on the
+ball of radius {lean}`s` is at least $`c^2 s / (4 c \sigma + 2 \beta) - n / 8` when
+$`0 \le P \le n \sigma^2`. -/
 theorem neg_div_le_div_eight_add_neg_div {c s σ β P n : ℝ} (hc : 0 < c) (hs : 0 < s)
     (hσ : 0 ≤ σ) (hβ : 0 ≤ β) (hn : 0 ≤ n) (hP : 0 ≤ P) (hPn : P ≤ n * σ ^ 2) :
     -(c ^ 2 * s ^ 2 / (4 * c * s * σ + 2 * (P + β * s))) ≤
@@ -120,8 +126,9 @@ theorem neg_div_le_div_eight_add_neg_div {c s σ β P n : ℝ} (hc : 0 < c) (hs 
     nlinarith [mul_le_mul_of_nonneg_left hPn (sq_nonneg c), mul_le_mul_of_nonneg_left hA2 hn]
   linarith
 
-/-- The Gaussian barrier `M exp (μ (‖y - x‖² - R²))`, `μ = c² / (4 c R + 2 n)`, is a supersolution
-of `-Δ + c²` on the closed ball of radius `R` about `x`, for `M ≥ 0`. -/
+/-- The Gaussian barrier $`M \exp(\mu (\|y - x\|^2 - R^2))`, $`\mu = c^2 / (4 c R + 2 n)`, is a
+supersolution of $`-\Delta + c^2` on the closed ball of radius {lean}`R` about {lean}`x`, for
+$`M \ge 0`. -/
 private theorem laplacian_gaussian_barrier_le {x y : E} {c R M : ℝ} (hc : 0 < c) (hR : 0 ≤ R)
     (hM : 0 ≤ M) (hy : ‖y - x‖ ≤ R) :
     Δ (fun z : E ↦ M * Real.exp (c ^ 2 / (4 * c * R + 2 * Module.finrank ℝ E) *
@@ -159,8 +166,8 @@ private theorem laplacian_gaussian_barrier_le {x y : E} {c R M : ℝ} (hc : 0 < 
         nlinarith [mul_nonneg (sq_nonneg μ) hρy]
     _ ≤ c ^ 2 * ρ (‖y - x‖ ^ 2) := mul_le_mul_of_nonneg_right hμ hρy
 
-/-- In a zero-dimensional space, a subsolution of `-Δ + V` with `V ≥ c² > 0` and forcing `K ≥ 0`
-is at most `K / c²`, since its Laplacian vanishes. -/
+/-- In a zero-dimensional space, a subsolution of $`-\Delta + V` with $`V \ge c^2 > 0` and forcing
+$`K \ge 0` is at most $`K / c^2`, since its Laplacian vanishes. -/
 private theorem le_div_sq_of_subsingleton [Subsingleton E] {u V : E → ℝ} {x : E} {c K : ℝ}
     (hc : 0 < c) (hK : 0 ≤ K) (hV : c ^ 2 ≤ V x) (hsub : V x * u x - K ≤ Δ u x) :
     u x ≤ K / c ^ 2 := by
@@ -173,12 +180,12 @@ private theorem le_div_sq_of_subsingleton [Subsingleton E] {u V : E → ℝ} {x 
   · nlinarith [sq_nonneg c]
   · nlinarith
 
-/-- **Exponential decay of subsolutions of `-Δ + V` inside a ball, barrier form.** Let `u` be
-continuous on the closed ball of radius `R > 0` about `x` and `C²` on the open ball, where it
-satisfies `V u - K ≤ Δ u` for a potential `V ≥ c²`, `c > 0`, and a forcing `K ≥ 0`. If `u ≤ M` on
-the sphere, with `M ≥ 0`, then at the centre, with `n = dim E`,
+/-- *Exponential decay of subsolutions of $`-\Delta + V` inside a ball, barrier form.* Let {lean}`u`
+be continuous on the closed ball of radius $`R > 0` about {lean}`x` and $`C^2` on the open ball,
+where it satisfies $`V u - K \le \Delta u` for a potential $`V \ge c^2`, $`c > 0`, and a forcing
+$`K \ge 0`. If $`u \le M` on the sphere, with $`M \ge 0`, then at the centre, with $`n = \dim E`,
 
-`u x ≤ K / c² + M exp (-c² R² / (4 c R + 2 n))`. -/
+$`u x \le K / c^2 + M \exp (-c^2 R^2 / (4 c R + 2 n))`. -/
 theorem le_div_sq_add_mul_exp_of_mul_sub_le_laplacian {u V : E → ℝ} {x : E} {c R K M : ℝ}
     (hc : 0 < c) (hR : 0 < R) (hK : 0 ≤ K) (hM : 0 ≤ M)
     (hcont : ContinuousOn u (closedBall x R)) (hcd : ∀ y ∈ ball x R, ContDiffAt ℝ 2 u y)
@@ -231,11 +238,12 @@ theorem le_div_sq_add_mul_exp_of_mul_sub_le_laplacian {u V : E → ℝ} {x : E} 
   rw [hμR] at key
   linarith
 
-/-- **Exponential decay of subsolutions of `-Δ + V` inside a ball.** Let `u` be `C²` on the ball
-of radius `R > 0` about `x`, where it satisfies `V u - K ≤ Δ u` for a potential `V ≥ c²`, `c > 0`,
-and a forcing `K ≥ 0`, and is bounded by `M ≥ 0`. Then at the centre, with `n = dim E`,
+/-- *Exponential decay of subsolutions of $`-\Delta + V` inside a ball.* Let {lean}`u` be $`C^2` on
+the ball of radius $`R > 0` about {lean}`x`, where it satisfies $`V u - K \le \Delta u` for a
+potential $`V \ge c^2`, $`c > 0`, and a forcing $`K \ge 0`, and is bounded by $`M \ge 0`. Then at
+the centre, with $`n = \dim E`,
 
-`u x ≤ K / c² + exp (n / 8) M exp (-c R / 4)`. -/
+$`u(x) \le K / c^2 + \exp(n / 8) M \exp(-c R / 4)`. -/
 theorem le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_laplacian {u V : E → ℝ} {x : E}
     {c R K M : ℝ} (hc : 0 < c) (hR : 0 < R) (hK : 0 ≤ K) (hM : 0 ≤ M)
     (hcd : ∀ y ∈ ball x R, ContDiffAt ℝ 2 u y) (hV : ∀ y ∈ ball x R, c ^ 2 ≤ V y)

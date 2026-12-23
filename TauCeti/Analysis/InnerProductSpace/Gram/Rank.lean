@@ -7,30 +7,34 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel and the rank of a Gram matrix
 
-For a finite family `v` of vectors of an inner product space, the Gram matrix `Matrix.gram 𝕜 v`
-kills a coefficient vector `c` exactly when the combination `∑ i, c i • v i` vanishes
-(`Matrix.gram_mulVec_eq_zero_iff`): one direction is the identity
-`star c ⬝ᵥ gram 𝕜 v *ᵥ c = ⟪∑ i, c i • v i, ∑ i, c i • v i⟫`, the other reads the entries of
-`gram 𝕜 v *ᵥ c` as the inner products `⟪v i, ∑ j, c j • v j⟫`. So the kernel of the Gram matrix
-is the kernel of `Fintype.linearCombination 𝕜 v` (`Matrix.ker_mulVecLin_gram`), and by
-rank–nullity the rank of the Gram matrix is the dimension of the span of the family
-(`Matrix.rank_gram`), while its kernel has dimension the number of vectors minus that dimension
-(`Matrix.finrank_ker_mulVecLin_gram`).
+For a finite family $`v` of vectors of an inner product space, the Gram matrix {name}`Matrix.gram` 𝕜
+$`v` kills a coefficient vector $`c` exactly when the combination $`\sum_i c(i) \cdot v(i)` vanishes
+({forward}`Matrix.gram_mulVec_eq_zero_iff`): one direction is the identity
+$`\operatorname{star}(c) \cdot (\operatorname{gram}(\Bbbk, v)\, c) = \langle \sum_i c(i) \cdot v(i), \sum_i c(i) \cdot v(i) \rangle`,
+the other reads the entries of $`\operatorname{gram}(\Bbbk, v)\, c` as the inner products
+$`\langle v(i), \sum_j c(j) \cdot v(j) \rangle`. So the kernel of the Gram matrix is the kernel of
+{name}`Fintype.linearCombination` 𝕜 $`v` ({forward}`Matrix.ker_mulVecLin_gram`), and by rank–nullity
+the rank of the Gram matrix is the dimension of the span of the family
+({forward}`Matrix.rank_gram`), while its kernel has dimension the number of vectors minus that
+dimension ({forward}`Matrix.finrank_ker_mulVecLin_gram`).
 
-The second description of the entries needs no definiteness: over a seminormed inner product
-space the Gram matrix still factors through `Fintype.linearCombination 𝕜 v`, so its rank is at
-most the dimension of the span of the family (`Matrix.rank_gram_le`).
+The second description of the entries needs no definiteness: over a seminormed inner product space
+the Gram matrix still factors through {name}`Fintype.linearCombination` 𝕜 $`v`, so its rank is at
+most the dimension of the span of the family ({forward}`Matrix.rank_gram_le`).
 
-For equiangular lines, where the Gram matrix is `I + α S` for a Seidel matrix `S`, the kernel
-dimension is the multiplicity of the Seidel eigenvalue `-1/α`.
+For equiangular lines, where the Gram matrix is $`I + \alpha S` for a Seidel matrix $`S`, the kernel
+dimension is the multiplicity of the Seidel eigenvalue $`-1/\alpha`.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of graphs*, Springer, 2012, §10.6.1.
+* A. E. Brouwer, W. H. Haemers, _Spectra of graphs_, Springer, 2012, §10.6.1.
 -/
 
 public section
@@ -49,7 +53,7 @@ variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 /-- The rank of the Gram matrix of a finite family of vectors is at most the dimension of their
 span. This needs no definiteness of the inner product; over a normed space it is an equality,
-`Matrix.rank_gram`. -/
+{forward}`Matrix.rank_gram`. -/
 theorem rank_gram_le [Finite n] (v : n → E) :
     (gram 𝕜 v).rank ≤ finrank 𝕜 (Submodule.span 𝕜 (Set.range v)) := by
   have := Fintype.ofFinite n
@@ -64,8 +68,8 @@ end Seminormed
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype n]
 
-/-- The Gram matrix of a family `v` kills the coefficient vector `c` exactly when the linear
-combination `∑ i, c i • v i` vanishes. -/
+/-- The Gram matrix of a family {lean}`v` kills the coefficient vector {lean}`c` exactly when the
+linear combination {lean}`∑ i, c i • v i` vanishes. -/
 theorem gram_mulVec_eq_zero_iff {v : n → E} {c : n → 𝕜} :
     gram 𝕜 v *ᵥ c = 0 ↔ ∑ i, c i • v i = 0 := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -74,14 +78,14 @@ theorem gram_mulVec_eq_zero_iff {v : n → E} {c : n → 𝕜} :
   · ext i
     simp [mulVec, dotProduct, mul_comm _ (c _), ← inner_smul_right, ← inner_sum, h]
 
-/-- The kernel of the Gram matrix of a finite family `v` is the kernel of the linear combination
-map `c ↦ ∑ i, c i • v i`. -/
+/-- The kernel of the Gram matrix of a finite family {lean}`v` is the kernel of the linear
+combination map {lean}`fun c : n → 𝕜 => ∑ i, c i • v i`. -/
 theorem ker_mulVecLin_gram (v : n → E) :
     LinearMap.ker (gram 𝕜 v).mulVecLin = LinearMap.ker (Fintype.linearCombination 𝕜 v) := by
   ext c
   simp [gram_mulVec_eq_zero_iff, Fintype.linearCombination_apply]
 
-/-- The kernel of the Gram matrix of a family of `n` vectors has dimension `n` minus the
+/-- The kernel of the Gram matrix of a family of {lean}`n` vectors has dimension {lean}`n` minus the
 dimension of the span of the family. -/
 theorem finrank_ker_mulVecLin_gram (v : n → E) :
     finrank 𝕜 (LinearMap.ker (gram 𝕜 v).mulVecLin) =

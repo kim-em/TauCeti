@@ -25,52 +25,61 @@ import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjointMaximal
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The momentum operator on the half-line
 
-For a real `ℏ`, the momentum operator `P φ = iℏ φ'` on the Hilbert space `L²(0, ∞)`, with domain
-the test functions `C_c^∞(0, ∞)`, is `TauCeti.halfLineMomentum ℏ`. It is densely defined and, by
-integration by parts, symmetric. For `ℏ > 0` it is the standard example of a symmetric operator
-whose deficiency indices differ. Writing `P†` for its adjoint, the deficiency spaces are
+For a real {forward_lean}`ℏ`, the momentum operator $`P \varphi = i\hbar \varphi'` on the Hilbert
+space $`L^2(0, \infty)`, with domain the test functions $`C_c^{\infty}(0, \infty)`, is
+{forward_lean}`TauCeti.halfLineMomentum ℏ`. It is densely defined and, by integration by parts,
+symmetric. For {forward_lean}`ℏ > 0` it is the standard example of a symmetric operator whose
+deficiency indices differ. Writing $`P^\dagger` for its adjoint, the deficiency spaces are
 
-* `ker (P† - i) = 0`: a solution of `iℏ u' = i u` is `u = e^{q/ℏ} v`, which is not
-  square-integrable on `(0, ∞)` unless `v = 0`;
-* `ker (P† + i) = ℂ e^{-q/ℏ}`: the solutions of `iℏ u' = -i u` are square-integrable.
+* $`\ker(P^\dagger - i) = 0`: a solution of $`i\hbar u' = i u` is $`u = e^{q/\hbar} v`, which is not
+  square-integrable on $`(0, \infty)` unless $`v = 0`;
+* $`\ker(P^\dagger + i) = \mathbb{C} e^{-q/\hbar}`: the solutions of $`i\hbar u' = -i u` are
+  square-integrable.
 
-So the deficiency indices are `(0, 1)`. A self-adjoint extension `B` of `P` would satisfy
-`B ≤ P†`, and the surjectivity of `i - B` would force the two deficiency spaces to vanish together
-(`IsSelfAdjoint.ker_subScalar_adjoint_conj_eq_bot`). Hence `P` has no self-adjoint extension; in
-particular its closure is not self-adjoint, that is, `P` is not essentially self-adjoint.
+So the deficiency indices are $`(0, 1)`. A self-adjoint extension $`B` of $`P` would satisfy
+$`B \le P^\dagger`, and the surjectivity of $`i - B` would force the two deficiency spaces to vanish
+together ({name}`IsSelfAdjoint.ker_subScalar_adjoint_conj_eq_bot`). Hence $`P` has no self-adjoint
+extension; in particular its closure is not self-adjoint, that is, $`P` is not essentially
+self-adjoint.
 
-The elements of the domain of `P†` are only `L²` functions. Tested against real test functions,
-the equation `P† u = c ℏ i u` says that `u` is a distributional solution of `u' = c u` on `(0, ∞)`,
-and the du Bois-Reymond lemma identifies these solutions with the functions `e^{c q} v`.
+The elements of the domain of $`P^\dagger` are only $`L^2` functions. Tested against real test
+functions, the equation $`P^\dagger u = c \hbar i u` says that $`u` is a distributional solution of
+$`u' = c u` on $`(0, \infty)`, and the du Bois-Reymond lemma identifies these solutions with the
+functions $`e^{c q} v`.
 
-In geometric quantization with the prequantum operators `Q_f = iℏ ∇_{X_f} + f`, the operator `P`
-is the momentum `p` acting on the vertically polarized sections over the cotangent bundle of the
-half-line, written as functions of the position `q > 0`. The Hamiltonian flow of `p` translates
-`q` and leaves the half-line in finite time, and `P` shows that essential self-adjointness of
-prequantum operators can fail when the Hamiltonian flow is incomplete.
+In geometric quantization with the prequantum operators $`Q_f = i\hbar \nabla_{X_f} + f`, the
+operator $`P` is the momentum $`p` acting on the vertically polarized sections over the cotangent
+bundle of the half-line, written as functions of the position $`q > 0`. The Hamiltonian flow of $`p`
+translates $`q` and leaves the half-line in finite time, and $`P` shows that essential
+self-adjointness of prequantum operators can fail when the Hamiltonian flow is incomplete.
 
 ## Main declarations
 
-* `TauCeti.halfLineMomentum ℏ`: the operator `φ ↦ iℏ φ'` on `L²(0, ∞)` with domain `C_c^∞(0, ∞)`.
-* `TauCeti.mem_domain_halfLineMomentum_iff`, `TauCeti.halfLineMomentum_apply` and
-  `TauCeti.coeFn_halfLineMomentum_apply`: its domain and values.
-* `TauCeti.dense_domain_halfLineMomentum`, `TauCeti.isFormalAdjoint_halfLineMomentum`: it is
-  densely defined and symmetric.
-* `TauCeti.ker_subScalar_I_adjoint_halfLineMomentum_eq_bot`: the deficiency space `ker (P† - i)`
-  is `0`.
-* `TauCeti.halfLineMomentumDeficiencyVector`: the class of `e^{-q/ℏ}` in `L²(0, ∞)`, with
-  squared norm `ℏ / 2` (`TauCeti.norm_halfLineMomentumDeficiencyVector_sq`).
-* `TauCeti.mem_ker_subScalar_neg_I_adjoint_halfLineMomentum_iff`,
-  `TauCeti.ker_subScalar_neg_I_adjoint_halfLineMomentum_eq_span` and
-  `TauCeti.finrank_ker_subScalar_neg_I_adjoint_halfLineMomentum`: the deficiency space
-  `ker (P† + i)` consists of the multiples of `e^{-q/ℏ}`, and is a line.
-* `TauCeti.not_isSelfAdjoint_of_halfLineMomentum_le` and
-  `TauCeti.not_isSelfAdjoint_closure_halfLineMomentum`: `P` has no self-adjoint extension, and is
-  not essentially self-adjoint.
+* {forward_lean}`TauCeti.halfLineMomentum ℏ`: the operator $`\varphi \mapsto i\hbar \varphi'` on
+  $`L^2(0, \infty)` with domain $`C_c^{\infty}(0, \infty)`.
+* {forward}`TauCeti.mem_domain_halfLineMomentum_iff`, {forward}`TauCeti.halfLineMomentum_apply` and
+  {forward}`TauCeti.coeFn_halfLineMomentum_apply`: its domain and values.
+* {forward}`TauCeti.dense_domain_halfLineMomentum`,
+  {forward}`TauCeti.isFormalAdjoint_halfLineMomentum`: it is densely defined and symmetric.
+* {forward}`TauCeti.ker_subScalar_I_adjoint_halfLineMomentum_eq_bot`: the deficiency space
+  $`\ker(P^\dagger - i)` is $`0`.
+* {forward}`TauCeti.halfLineMomentumDeficiencyVector`: the class of $`e^{-q/\hbar}` in
+  $`L^2(0, \infty)`, with squared norm {forward_lean}`ℏ / 2`
+  ({forward}`TauCeti.norm_halfLineMomentumDeficiencyVector_sq`).
+* {forward}`TauCeti.mem_ker_subScalar_neg_I_adjoint_halfLineMomentum_iff`,
+  {forward}`TauCeti.ker_subScalar_neg_I_adjoint_halfLineMomentum_eq_span` and
+  {forward}`TauCeti.finrank_ker_subScalar_neg_I_adjoint_halfLineMomentum`: the deficiency space
+  $`\ker(P^\dagger + i)` consists of the multiples of $`e^{-q/\hbar}`, and is a line.
+* {forward}`TauCeti.not_isSelfAdjoint_of_halfLineMomentum_le` and
+  {forward}`TauCeti.not_isSelfAdjoint_closure_halfLineMomentum`: $`P` has no self-adjoint extension,
+  and is not essentially self-adjoint.
 
 ## References
 
@@ -98,15 +107,15 @@ local notation "ι₊" =>
   ((TestFunction.ambientToLp ℂ 2 (volume.restrict (Ioi (0 : ℝ))) : 𝓓(Ω₊, ℂ) →L[ℂ] L²₊) :
     𝓓(Ω₊, ℂ) →ₗ[ℂ] L²₊)
 
-/-! ### Test functions on the half-line in `L²` -/
+/-! ### Test functions on the half-line in $`L^2` -/
 
-/-- The `L²(0, ∞)` pairing with the class of a test function. -/
+/-- The $`L^2(0, \infty)` pairing with the class of a test function. -/
 private theorem inner_ambientToLp_Ioi (φ : 𝓓(Ω₊, ℂ)) (u : L²₊) :
     ⟪ι₊ φ, u⟫_ℂ = ∫ x in Ioi 0, conj (φ x) * u x := by
   rw [ContinuousLinearMap.coe_coe, TestFunction.inner_ambientToLp_left]
   simp_rw [RCLike.inner_apply']
 
-/-- Pairing with a real function vanishing off `(0, ∞)` is an integral over the whole line. -/
+/-- Pairing with a real function vanishing off $`(0, \infty)` is an integral over the whole line. -/
 private theorem setIntegral_conj_ofReal_mul {h : ℝ → ℝ} (hh : ∀ x ∉ Ioi (0 : ℝ), h x = 0)
     (f : ℝ → ℂ) : ∫ x in Ioi 0, conj ((h x : ℂ)) * f x = ∫ x, h x • f x := by
   rw [setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ by simp [hh x hx]]
@@ -114,7 +123,7 @@ private theorem setIntegral_conj_ofReal_mul {h : ℝ → ℝ} (hh : ∀ x ∉ Io
 
 /-! ### The operator -/
 
-/-- The operator `φ ↦ iℏ φ'` on the test functions on `(0, ∞)`. -/
+/-- The operator $`\varphi \mapsto i\hbar \varphi'` on the test functions on $`(0, \infty)`. -/
 private def momentumTest (ℏ : ℝ) : 𝓓(Ω₊, ℂ) →ₗ[ℂ] 𝓓(Ω₊, ℂ) :=
   (I * ℏ) • (TestFunction.lineDerivCLM ℂ (1 : ℝ) : 𝓓(Ω₊, ℂ) →L[ℂ] 𝓓(Ω₊, ℂ)).toLinearMap
 
@@ -127,29 +136,29 @@ private theorem momentumTest_apply_apply (ℏ : ℝ) (φ : 𝓓(Ω₊, ℂ)) (x 
   rw [momentumTest_apply, smul_apply, TestFunction.lineDerivOp_one_apply_eq_deriv,
     smul_eq_mul]
 
-/-- **The momentum operator on the half-line**: the operator `φ ↦ iℏ φ'` on `L²(0, ∞)`, with
-domain the classes of the test functions on `(0, ∞)`. -/
+/-- *The momentum operator on the half-line*: the operator $`\varphi \mapsto i\hbar \varphi'` on
+$`L^2(0, \infty)`, with domain the classes of the test functions on $`(0, \infty)`. -/
 def halfLineMomentum (ℏ : ℝ) : L²₊ →ₗ.[ℂ] L²₊ :=
   ι₊.domainOperator (ι₊ ∘ₗ momentumTest ℏ) TestFunction.ambientToLp_restrict_injective
 
 variable {ℏ : ℝ}
 
 /-- The domain of the half-line momentum consists of the classes of test functions on
-`(0, ∞)`. -/
+$`(0, \infty)`. -/
 theorem mem_domain_halfLineMomentum_iff {u : L²₊} :
     u ∈ (halfLineMomentum ℏ).domain ↔
       ∃ φ : 𝓓(Ω₊, ℂ), TestFunction.ambientToLp ℂ 2 (volume.restrict (Ioi (0 : ℝ))) φ = u := by
   simp only [halfLineMomentum, LinearMap.mem_domain_domainOperator_iff,
     ContinuousLinearMap.coe_coe]
 
-/-- The class of a test function on `(0, ∞)` lies in the domain of the half-line momentum. -/
+/-- The class of a test function on $`(0, \infty)` lies in the domain of the half-line momentum. -/
 @[simp]
 theorem ambientToLp_mem_domain_halfLineMomentum (φ : 𝓓(Ω₊, ℂ)) :
     TestFunction.ambientToLp ℂ 2 (volume.restrict (Ioi (0 : ℝ))) φ ∈ (halfLineMomentum ℏ).domain :=
   mem_domain_halfLineMomentum_iff.2 ⟨φ, rfl⟩
 
-/-- The half-line momentum sends the class of a test function `φ`, viewed through the linear
-map `ι₊`, to the class of `momentumTest ℏ φ`. -/
+/-- The half-line momentum sends the class of a test function {lean}`φ`, viewed through the linear
+map $`\iota_+`, to the class of {lean}`momentumTest ℏ φ`. -/
 private theorem halfLineMomentum_ambientToLp (φ : 𝓓(Ω₊, ℂ)) :
     halfLineMomentum ℏ ⟨ι₊ φ, ambientToLp_mem_domain_halfLineMomentum φ⟩ =
       ι₊ (momentumTest ℏ φ) := by
@@ -158,7 +167,8 @@ private theorem halfLineMomentum_ambientToLp (φ : 𝓓(Ω₊, ℂ)) :
   exact (LinearMap.domainOperator_apply_mk ι₊ (ι₊ ∘ₗ momentumTest ℏ)
     TestFunction.ambientToLp_restrict_injective φ _).trans (LinearMap.comp_apply _ _ φ)
 
-/-- The half-line momentum sends the class of a test function `φ` to the class of `iℏ φ'`. -/
+/-- The half-line momentum sends the class of a test function {lean}`φ` to the class of
+$`i\hbar \varphi'`. -/
 @[simp]
 theorem halfLineMomentum_apply (φ : 𝓓(Ω₊, ℂ)) :
     halfLineMomentum ℏ ⟨_, ambientToLp_mem_domain_halfLineMomentum φ⟩ =
@@ -166,8 +176,8 @@ theorem halfLineMomentum_apply (φ : 𝓓(Ω₊, ℂ)) :
   simpa only [ContinuousLinearMap.coe_coe, momentumTest_apply] using
     halfLineMomentum_ambientToLp (ℏ := ℏ) φ
 
-/-- A representative of the half-line momentum of the class of a test function `φ` is
-`q ↦ iℏ φ'(q)`. -/
+/-- A representative of the half-line momentum of the class of a test function {lean}`φ` is
+$`q \mapsto i\hbar \varphi'(q)`. -/
 theorem coeFn_halfLineMomentum_apply (φ : 𝓓(Ω₊, ℂ)) :
     halfLineMomentum ℏ ⟨_, ambientToLp_mem_domain_halfLineMomentum φ⟩ =ᵐ[volume.restrict
       (Ioi (0 : ℝ))] fun q ↦ I * ℏ * deriv φ q := by
@@ -177,8 +187,8 @@ theorem coeFn_halfLineMomentum_apply (φ : 𝓓(Ω₊, ℂ)) :
   filter_upwards [TestFunction.coeFn_ambientToLp (𝕜 := ℂ) (p := 2) (momentumTest ℏ φ)] with q hq
   rw [h, hq, momentumTest_apply_apply]
 
-/-- The half-line momentum is densely defined: an `L²(0, ∞)` function orthogonal to every test
-function vanishes. -/
+/-- The half-line momentum is densely defined: an $`L^2(0, \infty)` function orthogonal to every
+test function vanishes. -/
 theorem dense_domain_halfLineMomentum :
     Dense ((halfLineMomentum ℏ).domain : Set L²₊) := by
   rw [Submodule.dense_iff_topologicalClosure_eq_top, Submodule.topologicalClosure_eq_top_iff,
@@ -196,7 +206,7 @@ theorem dense_domain_halfLineMomentum :
 
 /-! ### Symmetry -/
 
-/-- **Integration by parts against a test function on `(0, ∞)`.** -/
+/-- *Integration by parts against a test function on $`(0, \infty)`.* -/
 private theorem setIntegral_conj_deriv_mul (φ : 𝓓(Ω₊, ℂ)) {h h' : ℝ → ℂ}
     (hh : ∀ x, HasDerivAt h (h' x) x) (hh' : Continuous h') :
     ∫ x in Ioi 0, conj (deriv φ x) * h x = -∫ x in Ioi 0, conj (φ x) * h' x := by
@@ -247,7 +257,8 @@ theorem isFormalAdjoint_halfLineMomentum :
 
 /-! ### The deficiency spaces -/
 
-/-- If `P† u = c ℏ i u`, then `u` is a distributional solution of `u' = c u` on `(0, ∞)`. -/
+/-- If $`P^\dagger u = c \hbar i u`, then {lean}`u` is a distributional solution of $`u' = c u` on
+$`(0, \infty)`. -/
 private theorem integral_deriv_add_mul_smul_eq_zero (hℏ : ℏ ≠ 0) {c : ℝ} {u : L²₊}
     (hu : u ∈ (halfLineMomentum ℏ)†.domain)
     (hAu : (halfLineMomentum ℏ)† ⟨u, hu⟩ = ((c : ℂ) * ℏ * I) • u) (g : ℝ → ℝ)
@@ -279,9 +290,9 @@ private theorem integral_deriv_add_mul_smul_eq_zero (hℏ : ℏ ≠ 0) {c : ℝ}
       deriv_of_notMem_tsupport fun h ↦ hx (hgs h)]] at h0
   exact (mul_eq_zero.mp h0).resolve_left (by simp [hℏ])
 
-/-- **The deficiency space `ker (P† - i)` of the half-line momentum vanishes.** A solution of
-`iℏ u' = i u` on `(0, ∞)` is a multiple of `e^{q/ℏ}`, which is square-integrable only if it is
-zero. -/
+/-- *The deficiency space $`\ker(P^\dagger - i)` of the half-line momentum vanishes.* A solution of
+$`i\hbar u' = i u` on $`(0, \infty)` is a multiple of $`e^{q/\hbar}`, which is square-integrable
+only if it is zero. -/
 theorem ker_subScalar_I_adjoint_halfLineMomentum_eq_bot (hℏ : 0 < ℏ) :
     ((halfLineMomentum ℏ)†.subScalar I).ker = ⊥ := by
   rw [Submodule.eq_bot_iff]
@@ -304,13 +315,14 @@ theorem ker_subScalar_I_adjoint_halfLineMomentum_eq_bot (hℏ : 0 < ℏ) :
   refine Lp.eq_zero_iff_ae_eq_zero.mpr (hv.trans (Eventually.of_forall fun x ↦ ?_))
   simp [hv0]
 
-/-- The decaying exponential `q ↦ e^{-q/ℏ}` and its derivative. -/
+/-- The decaying exponential $`q \mapsto e^{-q/\hbar}` and its derivative. -/
 private theorem hasDerivAt_ofReal_exp_neg_div (x : ℝ) :
     HasDerivAt (fun q : ℝ ↦ (Real.exp (-q / ℏ) : ℂ)) (-ℏ⁻¹ * Real.exp (-x / ℏ) : ℝ) x := by
   exact ((hasDerivAt_neg x).div_const ℏ).exp.ofReal_comp.congr_deriv (by congr 1; ring)
 
-/-- Pairing the momentum of a test function with a multiple of `e^{-q/ℏ}`: integration by parts
-turns `⟪iℏ φ', e^{-q/ℏ} v⟫` into `⟪φ, -i e^{-q/ℏ} v⟫`. -/
+/-- Pairing the momentum of a test function with a multiple of $`e^{-q/\hbar}`: integration by parts
+turns $`\langle i\hbar \varphi', e^{-q/\hbar} v\rangle` into
+$`\langle \varphi, -i e^{-q/\hbar} v\rangle`. -/
 private theorem inner_ambientToLp_Ioi_momentumTest_of_ae_eq (hℏ : ℏ ≠ 0) {u : L²₊} {v : ℂ}
     (hv : u =ᵐ[volume.restrict (Ioi (0 : ℝ))] fun q ↦ Real.exp (-q / ℏ) • v)
     (φ : 𝓓(Ω₊, ℂ)) : ⟪ι₊ (momentumTest ℏ φ), u⟫_ℂ = ⟪ι₊ φ, (-I) • u⟫_ℂ := by
@@ -345,8 +357,9 @@ private theorem inner_ambientToLp_Ioi_momentumTest_of_ae_eq (hℏ : ℏ ≠ 0) {
   push_cast
   field_simp
 
-/-- **The deficiency space `ker (P† + i)` of the half-line momentum** consists of the multiples
-of the square-integrable function `e^{-q/ℏ}`, the solutions of `iℏ u' = -i u` on `(0, ∞)`. -/
+/-- *The deficiency space $`\ker(P^\dagger + i)` of the half-line momentum* consists of the
+multiples of the square-integrable function $`e^{-q/\hbar}`, the solutions of $`i\hbar u' = -i u` on
+$`(0, \infty)`. -/
 theorem mem_ker_subScalar_neg_I_adjoint_halfLineMomentum_iff (hℏ : 0 < ℏ) {u : L²₊} :
     u ∈ ((halfLineMomentum ℏ)†.subScalar (-I)).ker ↔
       ∃ v : ℂ, u =ᵐ[volume.restrict (Ioi (0 : ℝ))] fun q ↦ Real.exp (-q / ℏ) • v := by
@@ -385,19 +398,21 @@ private theorem memLp_ofReal_exp_neg_div (hℏ : 0 < ℏ) :
   congr 1
   ring
 
-/-- **The deficiency vector of the half-line momentum**: for `ℏ > 0`, the class in `L²(0, ∞)` of
-the decaying exponential `q ↦ e^{-q/ℏ}`, which spans the deficiency space `ker (P† + i)`. -/
+/-- *The deficiency vector of the half-line momentum*: for {lean}`ℏ > 0`, the class in
+$`L^2(0, \infty)` of the decaying exponential $`q \mapsto e^{-q/\hbar}`, which spans the deficiency
+space $`\ker(P^\dagger + i)`. -/
 def halfLineMomentumDeficiencyVector (hℏ : 0 < ℏ) : L²₊ :=
   (memLp_ofReal_exp_neg_div hℏ).toLp _
 
-/-- A representative of the deficiency vector of the half-line momentum is `q ↦ e^{-q/ℏ}`. -/
+/-- A representative of the deficiency vector of the half-line momentum is
+$`q \mapsto e^{-q/\hbar}`. -/
 theorem coeFn_halfLineMomentumDeficiencyVector (hℏ : 0 < ℏ) :
     halfLineMomentumDeficiencyVector hℏ =ᵐ[volume.restrict (Ioi (0 : ℝ))]
       fun q ↦ (Real.exp (-q / ℏ) : ℂ) :=
   (memLp_ofReal_exp_neg_div hℏ).coeFn_toLp
 
-/-- The squared `L²(0, ∞)` norm of the deficiency vector `e^{-q/ℏ}` of the half-line momentum
-is `ℏ / 2`. -/
+/-- The squared $`L^2(0, \infty)` norm of the deficiency vector $`e^{-q/\hbar}` of the half-line
+momentum is {lean}`ℏ / 2`. -/
 theorem norm_halfLineMomentumDeficiencyVector_sq (hℏ : 0 < ℏ) :
     ‖halfLineMomentumDeficiencyVector hℏ‖ ^ 2 = ℏ / 2 := by
   rw [halfLineMomentumDeficiencyVector, MemLp.norm_toLp_sq]
@@ -421,8 +436,8 @@ theorem halfLineMomentumDeficiencyVector_ne_zero (hℏ : 0 < ℏ) :
   obtain ⟨x, hx⟩ := h.exists
   exact ofReal_ne_zero.2 (Real.exp_pos _).ne' hx
 
-/-- **The deficiency space `ker (P† + i)` of the half-line momentum** is the line spanned by the
-deficiency vector `e^{-q/ℏ}`. -/
+/-- *The deficiency space $`\ker(P^\dagger + i)` of the half-line momentum* is the line spanned by
+the deficiency vector $`e^{-q/\hbar}`. -/
 theorem ker_subScalar_neg_I_adjoint_halfLineMomentum_eq_span (hℏ : 0 < ℏ) :
     ((halfLineMomentum ℏ)†.subScalar (-I)).ker = ℂ ∙ halfLineMomentumDeficiencyVector hℏ := by
   ext u
@@ -439,15 +454,16 @@ theorem ker_subScalar_neg_I_adjoint_halfLineMomentum_eq_span (hℏ : 0 < ℏ) :
       coeFn_halfLineMomentumDeficiencyVector hℏ] with x h1 h2
     rw [h1, Pi.smul_apply, h2, smul_eq_mul, real_smul, mul_comm]
 
-/-- **The deficiency space `ker (P† + i)` of the half-line momentum is a line.** Together with
-`ker_subScalar_I_adjoint_halfLineMomentum_eq_bot`, the deficiency indices are `(0, 1)`. -/
+/-- *The deficiency space $`\ker(P^\dagger + i)` of the half-line momentum is a line.* Together with
+{name}`ker_subScalar_I_adjoint_halfLineMomentum_eq_bot`, the deficiency indices are $`(0, 1)`. -/
 theorem finrank_ker_subScalar_neg_I_adjoint_halfLineMomentum (hℏ : 0 < ℏ) :
     Module.finrank ℂ ((halfLineMomentum ℏ)†.subScalar (-I)).ker = 1 := by
   rw [ker_subScalar_neg_I_adjoint_halfLineMomentum_eq_span hℏ,
     finrank_span_singleton (halfLineMomentumDeficiencyVector_ne_zero hℏ)]
 
-/-- **The half-line momentum has no self-adjoint extension**: its deficiency spaces
-`ker (P† - i) = 0` and `ker (P† + i) ≅ ℂ` would have to vanish together. -/
+/-- *The half-line momentum has no self-adjoint extension*: its deficiency spaces
+$`\ker(P^\dagger - i) = 0` and $`\ker(P^\dagger + i) \cong \mathbb{C}` would have to vanish
+together. -/
 theorem not_isSelfAdjoint_of_halfLineMomentum_le (hℏ : 0 < ℏ) {B : L²₊ →ₗ.[ℂ] L²₊}
     (hB : halfLineMomentum ℏ ≤ B) : ¬ IsSelfAdjoint B := fun hBs ↦ by
   have h := hBs.ker_subScalar_adjoint_conj_eq_bot hB dense_domain_halfLineMomentum (c := I)
@@ -456,7 +472,7 @@ theorem not_isSelfAdjoint_of_halfLineMomentum_le (hℏ : 0 < ℏ) {B : L²₊ �
   rw [← conj_I, h, finrank_bot] at h1
   exact zero_ne_one h1
 
-/-- **The half-line momentum is not essentially self-adjoint**: its closure is not
+/-- *The half-line momentum is not essentially self-adjoint*: its closure is not
 self-adjoint. -/
 theorem not_isSelfAdjoint_closure_halfLineMomentum (hℏ : 0 < ℏ) :
     ¬ IsSelfAdjoint (halfLineMomentum ℏ).closure :=

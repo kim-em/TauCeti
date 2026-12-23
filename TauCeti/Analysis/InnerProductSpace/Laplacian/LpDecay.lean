@@ -10,52 +10,58 @@ public import TauCeti.Analysis.InnerProductSpace.Laplacian.MeanValueInequality
 import TauCeti.MeasureTheory.Function.Lp.BallAverage
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Decay at infinity of `Lᵖ` functions with bounded Laplacian
+# Decay at infinity of $`L^p` functions with bounded Laplacian
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
-let `f : E → ℝ` lie in `Lᵖ(μ)` for some `1 ≤ p < ∞`. Membership in `Lᵖ` alone does not make `f`
-small at infinity: `f` may have tall, thin spikes. A one-sided bound on the Laplacian excludes
-upward spikes. If `f` is `C²` near infinity and `Δ f ≥ -K` there, then `f` is eventually at
-most any `ε > 0` (`TauCeti.eventually_le_of_memLp_of_neg_le_laplacian`). Consequently, a
-two-sided bound `|Δ f| ≤ K` near infinity forces `f → 0` at infinity
-(`TauCeti.tendsto_cocompact_of_memLp_of_abs_laplacian_le`).
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, and
+let $`f : E \to \mathbb{R}` lie in $`L^p(\mu)` for some $`1 \le p < \infty`. Membership in $`L^p`
+alone does not make $`f` small at infinity: $`f` may have tall, thin spikes. A one-sided bound on
+the Laplacian excludes upward spikes. If $`f` is $`C^2` near infinity and $`\Delta f \ge -K` there,
+then $`f` is eventually at most any $`\varepsilon > 0`
+({forward}`TauCeti.eventually_le_of_memLp_of_neg_le_laplacian`). Consequently, a two-sided bound
+$`|\Delta f| \le K` near infinity forces $`f \to 0` at infinity
+({forward}`TauCeti.tendsto_cocompact_of_memLp_of_abs_laplacian_le`).
 
-The proof combines two estimates on a ball `B = ball x R` of a fixed small radius. The
-mean-value inequality for `Δ f ≥ -K`
-(`TauCeti.mul_le_setIntegral_ball_add_of_neg_le_laplacian`) bounds `f x` by the average of `f`
-over `B` plus `K R² / (2 (n + 2))`. The average of an `Lᵖ` function over balls of radius `R`
-tends to zero at infinity (`TauCeti.tendsto_ballAverage_cocompact`). Choosing `R` with
-`K R² ≤ ε` gives `f x ≤ ε` for all far points `x`.
+The proof combines two estimates on a ball $`B = \operatorname{ball}(x, R)` of a fixed small radius.
+The mean-value inequality for $`\Delta f \ge -K`
+({name}`TauCeti.mul_le_setIntegral_ball_add_of_neg_le_laplacian`) bounds $`f(x)` by the average of
+$`f` over $`B` plus $`K R^2 / (2 (n + 2))`. The average of an $`L^p` function over balls of radius
+$`R` tends to zero at infinity ({name}`TauCeti.tendsto_ballAverage_cocompact`). Choosing $`R` with
+$`K R^2 \le \varepsilon` gives $`f x \le \varepsilon` for all far points $`x`.
 
 This is how a solution of a semilinear elliptic equation, known to be square integrable from a
 variational construction, is shown to satisfy a boundary condition at infinity: the equation
 bounds the Laplacian once the solution is bounded, and this file turns that bound into decay.
 
 The same mean-value inequality, with the Cauchy–Schwarz bound
-`∫_B f ≤ √(μ B) (∫ f²)^(1/2)` in place of the decay of ball averages, bounds a square-integrable
-`C²` function with `Δ f ≥ -K` everywhere from above by its `L²` norm:
-`f x ≤ (∫ f²)^(1/2) / √(μ (ball 0 r)) + K r² / (2 (n + 2))` for every `x` and `r > 0`
-(`TauCeti.le_sqrt_integral_sq_div_add_of_neg_le_laplacian`). The bound depends on `f` only
-through `∫ f²` and `K`, so it is uniform over families with bounded `L²` norms. In particular,
-`C²` functions with a common bound `|Δ f| ≤ K` that tend to zero in `L²` tend to zero uniformly
-(`TauCeti.tendstoUniformly_zero_of_tendsto_integral_sq_of_abs_laplacian_le`).
+$`\int_B f \le \sqrt{\mu(B)} \left(\int f^2\right)^{1/2}` in place of the decay of ball averages,
+bounds a square-integrable $`C^2` function with $`\Delta f \ge -K` everywhere from above by its
+$`L^2` norm:
+$`f(x) \le \left(\int f^2\right)^{1/2} / \sqrt{\mu(\operatorname{ball}(0, r))} + K r^2 / (2 (n + 2))`
+for every $`x` and $`r > 0` ({forward}`TauCeti.le_sqrt_integral_sq_div_add_of_neg_le_laplacian`).
+The bound depends on $`f` only through $`\int f^2` and $`K`, so it is uniform over families with
+bounded $`L^2` norms. In particular, $`C^2` functions with a common bound $`|\Delta f| \le K` that
+tend to zero in $`L^2` tend to zero uniformly
+({forward}`TauCeti.tendstoUniformly_zero_of_tendsto_integral_sq_of_abs_laplacian_le`).
 
 ## Main results
 
-* `TauCeti.eventually_le_of_memLp_of_neg_le_laplacian`: `Δ f ≥ -K` near infinity gives
-  `f ≤ ε` near infinity, for every `ε > 0`.
-* `TauCeti.tendsto_cocompact_of_memLp_of_abs_laplacian_le`: `|Δ f| ≤ K` near infinity gives
-  `f → 0` at infinity.
-* `TauCeti.le_sqrt_integral_sq_div_add_of_neg_le_laplacian`: `Δ f ≥ -K` everywhere bounds `f`
-  above by its `L²` norm.
-* `TauCeti.tendstoUniformly_zero_of_tendsto_integral_sq_of_abs_laplacian_le`: functions with a
-  common bound `|Δ f| ≤ K` that tend to zero in `L²` tend to zero uniformly.
+* {forward}`TauCeti.eventually_le_of_memLp_of_neg_le_laplacian`: $`\Delta f \ge -K` near infinity
+  gives $`f \le \varepsilon` near infinity, for every $`\varepsilon > 0`.
+* {forward}`TauCeti.tendsto_cocompact_of_memLp_of_abs_laplacian_le`: $`|\Delta f| \le K` near
+  infinity gives $`f \to 0` at infinity.
+* {forward}`TauCeti.le_sqrt_integral_sq_div_add_of_neg_le_laplacian`: $`\Delta f \ge -K` everywhere
+  bounds $`f` above by its $`L^2` norm.
+* {forward}`TauCeti.tendstoUniformly_zero_of_tendsto_integral_sq_of_abs_laplacian_le`: functions
+  with a common bound $`|\Delta f| \le K` that tend to zero in $`L^2` tend to zero uniformly.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 2.1 (the mean-value inequality).
 -/
 
@@ -70,9 +76,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {f : E → ℝ}
   {p : ℝ≥0∞} {K : ℝ}
 
-/-- **Upper bound at infinity from a lower bound on the Laplacian.** If `f` lies in `Lᵖ`,
-`1 ≤ p < ∞`, and is `C²` with `Δ f ≥ -K` outside a compact set, then for every `ε > 0` the
-function `f` is at most `ε` outside some compact set. -/
+/-- *Upper bound at infinity from a lower bound on the Laplacian.* If {lean}`f` lies in $`L^p`,
+$`1 \le p < \infty`, and is $`C^2` with $`\Delta f \ge -K` outside a compact set, then for every
+$`\varepsilon > 0` the function {lean}`f` is at most {lean}`ε` outside some compact set. -/
 theorem eventually_le_of_memLp_of_neg_le_laplacian
     (hf : ∀ᶠ x in cocompact E, ContDiffAt ℝ 2 f x) (hfp : MemLp f p μ) (hp : 1 ≤ p)
     (hp' : p ≠ ∞) (hΔ : ∀ᶠ x in cocompact E, -K ≤ Δ f x) {ε : ℝ} (hε : 0 < ε) :
@@ -110,8 +116,9 @@ theorem eventually_le_of_memLp_of_neg_le_laplacian
     nlinarith [(Nat.cast_nonneg (Module.finrank ℝ E) : (0 : ℝ) ≤ _), mul_nonneg hK₀ (sq_nonneg R)]
   linarith
 
-/-- **Decay at infinity from a bound on the Laplacian.** If `f` lies in `Lᵖ`, `1 ≤ p < ∞`, and is
-`C²` with `|Δ f| ≤ K` outside a compact set, then `f → 0` at infinity. -/
+/-- *Decay at infinity from a bound on the Laplacian.* If {lean}`f` lies in $`L^p`,
+$`1 \le p < \infty`, and is $`C^2` with $`|\Delta f| \le K` outside a compact set, then $`f \to 0`
+at infinity. -/
 theorem tendsto_cocompact_of_memLp_of_abs_laplacian_le
     (hf : ∀ᶠ x in cocompact E, ContDiffAt ℝ 2 f x) (hfp : MemLp f p μ) (hp : 1 ≤ p)
     (hp' : p ≠ ∞) (hΔ : ∀ᶠ x in cocompact E, |Δ f x| ≤ K) :
@@ -130,9 +137,10 @@ theorem tendsto_cocompact_of_memLp_of_abs_laplacian_le
       (hΔ.mono fun x hx => neg_le_of_abs_le hx) (half_pos ha)] with x hx
     linarith
 
-/-- **A pointwise upper bound from the `L²` norm.** If `f` is `C²` and square integrable with
-`Δ f ≥ -K` everywhere, then for every `r > 0` and every point `x`,
-`f x ≤ (∫ f²)^(1/2) / √(μ (ball 0 r)) + K r² / (2 (n + 2))`, where `n` is the dimension. -/
+/-- *A pointwise upper bound from the $`L^2` norm.* If {lean}`f` is $`C^2` and square integrable
+with $`\Delta f \ge -K` everywhere, then for every $`r > 0` and every point {lean}`x`,
+$`f(x) \le \left(\int f^2\right)^{1/2} / \sqrt{\mu(\operatorname{ball}(0, r))} + K r^2 / (2 (n + 2))`,
+where $`n` is the dimension. -/
 theorem le_sqrt_integral_sq_div_add_of_neg_le_laplacian (hf : ContDiff ℝ 2 f)
     (hf2 : MemLp f 2 μ) (hΔ : ∀ x, -K ≤ Δ f x) {r : ℝ} (hr : 0 < r) (x : E) :
     f x ≤ √(∫ y, f y ^ 2 ∂μ) / √(μ.real (ball 0 r)) +
@@ -171,9 +179,9 @@ theorem le_sqrt_integral_sq_div_add_of_neg_le_laplacian (hf : ContDiff ℝ 2 f)
       _ = √(∫ y, f y ^ 2 ∂μ) * V := by rw [hsV]
   linarith
 
-/-- **Uniform convergence from `L²` convergence and a bound on the Laplacian.** If the functions
-`f i` are eventually `C²`, square integrable and satisfy `|Δ (f i)| ≤ K` everywhere, with one
-constant `K`, and `∫ (f i)² → 0`, then `f i → 0` uniformly. -/
+/-- *Uniform convergence from $`L^2` convergence and a bound on the Laplacian.* If the functions
+$`f(i)` are eventually $`C^2`, square integrable and satisfy $`|\Delta (f i)| \le K` everywhere,
+with one constant {lean}`K`, and $`\int f(i)^2 \to 0`, then $`f i \to 0` uniformly. -/
 theorem tendstoUniformly_zero_of_tendsto_integral_sq_of_abs_laplacian_le {ι : Type*}
     {l : Filter ι} {f : ι → E → ℝ} (hf : ∀ᶠ i in l, ContDiff ℝ 2 (f i))
     (hf2 : ∀ᶠ i in l, MemLp (f i) 2 μ) (hΔ : ∀ᶠ i in l, ∀ x, |Δ (f i) x| ≤ K)

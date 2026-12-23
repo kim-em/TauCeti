@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Comass
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating forms on orthonormal frames
@@ -18,29 +21,32 @@ with comass, the supremum of the absolute values on those frames. The formula in
 degree zero. On a finite-dimensional space, degrees greater than the dimension give an
 empty set, its real supremum is zero, and every alternating form vanishes.
 
-The bound criterion works for maps into any normed space, over `ℝ` or `ℂ` (any `RCLike`
-field); over `ℂ` the frames are unitary. Restriction to the span of an independent frame reduces
-it to the top-degree norm formula in an orthonormal basis; dependent frames give zero. No
-additional norm on alternating forms is introduced.
+The bound criterion works for maps into any normed space, over $`\mathbb{R}` or $`\mathbb{C}` (any
+{name}`RCLike` field); over $`\mathbb{C}` the frames are unitary. Restriction to the span of an
+independent frame reduces it to the top-degree norm formula in an orthonormal basis; dependent
+frames give zero. No additional norm on alternating forms is introduced.
 
-Two orthonormal frames `τ` and `τ'` of the same `k`-plane differ by an orthogonal change of frame,
-whose matrix is the overlap matrix `(⟪τ i, τ' j⟫)`: every alternating map takes the value
-`det (⟪τ i, τ' j⟫) • f τ` on `τ'` (`AlternatingMap.map_eq_det_inner_smul_of_mem_span`), and this
-determinant is `±1` (`Orthonormal.det_inner_eq_one_or_eq_neg_one`). Its sign
-`TauCeti.frameSign τ τ'` is therefore the factor by which alternating maps change
-(`AlternatingMap.map_eq_frameSign_smul_of_mem_span`). This is how the two orientations of a plane
-enter the integration of forms over oriented rectifiable sets.
+Two orthonormal frames $`\tau` and $`\tau'` of the same $`k`-plane differ by an orthogonal change of
+frame, whose matrix is the overlap matrix $`(\langle \tau_i, \tau'_j \rangle)`: every alternating
+map takes the value $`\det(\langle \tau_i, \tau'_j \rangle) \cdot f(\tau)` on $`\tau'`
+({forward}`AlternatingMap.map_eq_det_inner_smul_of_mem_span`), and this determinant is $`\pm1`
+({name}`Orthonormal.det_inner_eq_one_or_eq_neg_one`). Its sign
+$`\operatorname{frameSign}(\tau, \tau')` is therefore the factor by which alternating maps change
+({forward}`AlternatingMap.map_eq_frameSign_smul_of_mem_span`). This is how the two orientations of a
+plane enter the integration of forms over oriented rectifiable sets.
 
-In an orthonormal basis `t, e₁, …, eₖ` indexed by `Option ι`, a two-form satisfies
-`f(t, u) = ⟪∑ᵢ conj (f(t, eᵢ)) eᵢ, u⟫` (`AlternatingMap.apply_vecCons_eq_inner_sum`), so
-`∑ᵢ conj (f(t, eᵢ)) eᵢ` is the metric dual of the contraction `u ↦ f(t, u)`. Dually, expanding the
-first argument of a real alternating map in an orthonormal basis `(eⱼ)` gives
-`∑ⱼ ⟪eⱼ, y⟫ α(eⱼ, r) = α(y, r)` (`OrthonormalBasis.sum_inner_smul_apply_vecCons`).
+In an orthonormal basis $`t, e_1, \ldots, e_k` indexed by {forward_lean}`Option ι`, a two-form
+satisfies $`f(t, u) = \langle \sum_i \overline{f(t, e_i)}\, e_i, u \rangle`
+({forward}`AlternatingMap.apply_vecCons_eq_inner_sum`), so $`\sum_i \overline{f(t, e_i)}\, e_i` is
+the metric dual of the contraction $`u \mapsto f(t, u)`. Dually, expanding the first argument of a
+real alternating map in an orthonormal basis $`(e_j)` gives
+$`\sum_j \langle e_j, y \rangle \, \alpha(e_j, r) = \alpha(y, r)`
+({forward}`OrthonormalBasis.sum_inner_smul_apply_vecCons`).
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §1.8.1.
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, §II.3.
+* H. Federer, _Geometric Measure Theory_, §1.8.1.
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, §II.3.
 -/
 
 public section
@@ -54,8 +60,8 @@ section RCLike
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {k : ℕ}
 
-/-- A nonnegative bound for an alternating map on all orthonormal frames is a bound for
-its operator norm, even when the degree exceeds the dimension. Over `ℂ` the frames are unitary:
+/-- A nonnegative bound for an alternating map on all orthonormal frames is a bound for its operator
+norm, even when the degree exceeds the dimension. Over $`\mathbb{C}` the frames are unitary:
 orthonormal for the Hermitian inner product. -/
 theorem opNorm_le_iff_le_orthonormal {ω : E [⋀^Fin k]→L[𝕜] F} {C : ℝ} (hC : 0 ≤ C) :
     ‖ω‖ ≤ C ↔ ∀ v : Fin k → E, Orthonormal 𝕜 v → ‖ω v‖ ≤ C := by
@@ -113,7 +119,7 @@ theorem norm_eq_sSup_norm_orthonormal (ω : E [⋀^Fin k]→L[ℝ] F) :
     rw [hempty, Real.sSup_empty]
     exact hzero
 
-/-- **Comass equals the native operator norm**: the norm of a real alternating form is
+/-- *Comass equals the native operator norm*: the norm of a real alternating form is
 the supremum of its absolute values on orthonormal frames, in every degree. -/
 theorem norm_eq_sSup_abs_orthonormal (ω : E [⋀^Fin k]→L[ℝ] ℝ) :
     ‖ω‖ = sSup {r | ∃ v : Fin k → E, Orthonormal ℝ v ∧ r = |ω v|} := by
@@ -128,14 +134,16 @@ open scoped RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*} [Fintype ι]
   [DecidableEq ι]
 
-/-- The sign `±1` of the change of frame from `τ` to `τ'`, read off from the determinant of the
-overlap matrix `(⟪τ i, τ' j⟫)`. For two orthonormal frames of the same subspace this determinant is
-`±1` (`Orthonormal.det_inner_eq_one_or_eq_neg_one`), so it is the sign itself, and alternating maps
-change by it (`AlternatingMap.map_eq_frameSign_smul_of_mem_span`). -/
+/-- The sign $`\pm1` of the change of frame from {lean}`τ` to {lean}`τ'`, read off from the
+determinant of the overlap matrix $`(\langle \tau_i, \tau'_j \rangle)`. For two orthonormal frames
+of the same subspace this determinant is $`\pm1`
+({name}`Orthonormal.det_inner_eq_one_or_eq_neg_one`), so it is the sign itself, and alternating maps
+change by it ({forward}`AlternatingMap.map_eq_frameSign_smul_of_mem_span`). -/
 noncomputable def frameSign (τ τ' : ι → E) : ℤ :=
   if 0 ≤ (Matrix.of fun j i ↦ ⟪τ i, τ' j⟫).det then 1 else -1
 
-/-- `TauCeti.frameSign` is `1` when the overlap determinant is nonnegative and `-1` otherwise. -/
+/-- {name}`TauCeti.frameSign` is $`1` when the overlap determinant is nonnegative and $`-1`
+otherwise. -/
 theorem frameSign_def (τ τ' : ι → E) :
     frameSign τ τ' = if 0 ≤ (Matrix.of fun j i ↦ ⟪τ i, τ' j⟫).det then 1 else -1 :=
   (rfl)
@@ -155,10 +163,10 @@ open scoped RealInnerProductSpace
 variable {E N : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [AddCommGroup N]
   [Module ℝ N] {k : ℕ}
 
-/-- **Change of orthonormal frame.** If `τ` is an orthonormal family and every vector of `τ'` lies
-in its span, an alternating map takes on `τ'` the value `det (⟪τ i, τ' j⟫) • f τ`. For two
-orthonormal frames of the same plane the determinant is `±1`
-(`Orthonormal.det_inner_eq_one_or_eq_neg_one`). -/
+/-- *Change of orthonormal frame.* If {lean}`τ` is an orthonormal family and every vector of
+{lean}`τ'` lies in its span, an alternating map takes on {lean}`τ'` the value
+$`\det(\langle \tau_i, \tau'_j \rangle) \cdot f(\tau)`. For two orthonormal frames of the same plane
+the determinant is $`\pm1` ({name}`Orthonormal.det_inner_eq_one_or_eq_neg_one`). -/
 theorem map_eq_det_inner_smul_of_mem_span (f : E [⋀^Fin k]→ₗ[ℝ] N) {τ τ' : Fin k → E}
     (hτ : Orthonormal ℝ τ) (h : ∀ j, τ' j ∈ Submodule.span ℝ (range τ)) :
     f τ' = (Matrix.of fun j i ↦ ⟪τ i, τ' j⟫).det • f τ := by
@@ -166,9 +174,9 @@ theorem map_eq_det_inner_smul_of_mem_span (f : E [⋀^Fin k]→ₗ[ℝ] N) {τ �
     funext fun j ↦ (hτ.sum_inner_smul_eq_of_mem_span (h j)).symm]
   simpa using f.map_sum_smul (Matrix.of fun j i ↦ ⟪τ i, τ' j⟫) τ
 
-/-- **Change of orthonormal frame by a sign.** If `τ` and `τ'` are orthonormal frames and every
-vector of `τ'` lies in the span of `τ`, an alternating map takes on `τ'` the value
-`TauCeti.frameSign τ τ' • f τ`. -/
+/-- *Change of orthonormal frame by a sign.* If {lean}`τ` and {lean}`τ'` are orthonormal frames and
+every vector of {lean}`τ'` lies in the span of {lean}`τ`, an alternating map takes on {lean}`τ'` the
+value {lean}`TauCeti.frameSign τ τ' • f τ`. -/
 theorem map_eq_frameSign_smul_of_mem_span (f : E [⋀^Fin k]→ₗ[ℝ] N) {τ τ' : Fin k → E}
     (hτ : Orthonormal ℝ τ) (hτ' : Orthonormal ℝ τ')
     (h : ∀ j, τ' j ∈ Submodule.span ℝ (range τ)) : f τ' = TauCeti.frameSign τ τ' • f τ := by
@@ -179,9 +187,10 @@ theorem map_eq_frameSign_smul_of_mem_span (f : E [⋀^Fin k]→ₗ[ℝ] N) {τ �
 end
 
 open scoped ComplexConjugate InnerProductSpace in
-/-- **The metric dual of the contraction of a two-form.** In an orthonormal basis
-`t = b none, eᵢ = b (some i)`, the functional `u ↦ f(t, u)` of a two-form `f` is the inner
-product with `∑ᵢ conj (f(t, eᵢ)) eᵢ`; the coefficient `f(t, t)` of `t` vanishes by alternation. -/
+/-- *The metric dual of the contraction of a two-form.* In an orthonormal basis
+$`t = b(\operatorname{none}), e_i = b(\operatorname{some}(i))`, the functional $`u \mapsto f(t, u)`
+of a two-form {lean}`f` is the inner product with $`\sum_i \overline{f(t, e_i)}\, e_i`; the
+coefficient $`f(t, t)` of $`t` vanishes by alternation. -/
 theorem apply_vecCons_eq_inner_sum {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [Fintype ι] (f : E [⋀^Fin 2]→ₗ[𝕜] 𝕜)
     (b : OrthonormalBasis (Option ι) 𝕜 E) (u : E) :
@@ -203,8 +212,9 @@ namespace OrthonormalBasis
 
 open scoped RealInnerProductSpace
 
-/-- **Expanding the first vector in an orthonormal basis**: for a continuous alternating map `α`
-and an orthonormal basis `(eⱼ)`, `∑ⱼ ⟪eⱼ, y⟫ α(eⱼ, r) = α(y, r)`. -/
+/-- *Expanding the first vector in an orthonormal basis*: for a continuous alternating map {lean}`α`
+and an orthonormal basis $`(e_j)`,
+$`\sum_j \langle e_j, y \rangle \, \alpha(e_j, r) = \alpha(y, r)`. -/
 theorem sum_inner_smul_apply_vecCons {E ι F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [Fintype ι] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (b : OrthonormalBasis ι ℝ E) {k : ℕ} (α : E [⋀^Fin (k + 1)]→L[ℝ] F) (y : E)

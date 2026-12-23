@@ -12,42 +12,48 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.InnerProductSpace.LinearCombination
 import TauCeti.Analysis.Optimization.NonlinearProgramming.ConstraintQualification
 import TauCeti.Analysis.Optimization.NonlinearProgramming.KKTMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hard-margin support vector machine
 
-A labelled sample is a family of points `x : ι → E` in a real inner product space with real labels
-`y : ι → ℝ`. A pair `p = (w, b) : E × ℝ` is the affine classifier `v ↦ ⟪w, v⟫ + b`. The
-*hard-margin problem* asks for a pair of least `‖w‖` among the pairs with
-`1 ≤ y i * (⟪w, x i⟫ + b)` for every `i`. Its solutions are characterized by multiplier vectors
-supported on the *margin*, the indices where the constraint is active: this is the support-vector
-theorem, stated here with its converse and for arbitrary real labels.
+A labelled sample is a family of points $`x : \iota \to E` in a real inner product space with real
+labels $`y : \iota \to \mathbb{R}`. A pair $`p = (w, b) : E \times \mathbb{R}` is the affine
+classifier $`v \mapsto \langle w, v \rangle + b`. The _hard-margin problem_ asks for a pair of least
+$`\|w\|` among the pairs with $`1 \le y(i) \cdot (\langle w, x(i) \rangle + b)` for every $`i`. Its
+solutions are characterized by multiplier vectors supported on the _margin_, the indices where the
+constraint is active: this is the support-vector theorem, stated here with its converse and for
+arbitrary real labels.
 
 ## Main definitions
 
-* `TauCeti.hardFeasible x y`: the feasible set of the hard-margin problem.
-* `TauCeti.IsHardMarginSolution x y p`: `p` is feasible and of least weight norm among the
-  feasible pairs.
-* `TauCeti.classDistance x y`: the distance between the convex hulls of the points labelled `1`
-  and `-1`; it is `0` when a class is absent.
-* `TauCeti.marginSet x y p`: the indices `i` with `y i * (⟪w, x i⟫ + b) = 1`.
-* `TauCeti.IsMarginMultiplier x y p α`: `α` is nonnegative, vanishes off the margin of `p`,
-  satisfies `∑ i, α i * y i = 0` and expands `w` as `∑ i, (α i * y i) • x i`.
+* {forward}`TauCeti.hardFeasible` of $`x` and $`y`: the feasible set of the hard-margin problem.
+* {forward}`TauCeti.IsHardMarginSolution` of $`x`, $`y` and $`p`: $`p` is feasible and of least
+  weight norm among the feasible pairs.
+* {forward}`TauCeti.classDistance` of $`x` and $`y`: the distance between the convex hulls of the
+  points labelled $`1` and $`-1`; it is $`0` when a class is absent.
+* {forward}`TauCeti.marginSet` of $`x`, $`y` and $`p`: the indices $`i` with
+  $`y(i) \cdot (\langle w, x(i) \rangle + b) = 1`.
+* {forward}`TauCeti.IsMarginMultiplier` of $`x`, $`y`, $`p` and $`\alpha`: $`\alpha` is nonnegative,
+  vanishes off the margin of $`p`, satisfies $`\sum_i \alpha(i) \cdot y(i) = 0` and expands $`w` as
+  $`\sum_i (\alpha(i) \cdot y(i)) \cdot x(i)`.
 
 ## Main results
 
-* `TauCeti.IsMarginMultiplier.isHardMarginSolution`: a feasible pair with a multiplier vector
-  solves the hard-margin problem.
-* `TauCeti.IsHardMarginSolution.exists_isMarginMultiplier`: the support-vector theorem, every
-  solution has a multiplier vector; it follows from the Karush–Kuhn–Tucker conditions, which hold
-  since the constraints are affine.
-* `TauCeti.isHardMarginSolution_iff_exists_isMarginMultiplier`: the two together.
+* {forward}`TauCeti.IsMarginMultiplier.isHardMarginSolution`: a feasible pair with a multiplier
+  vector solves the hard-margin problem.
+* {forward}`TauCeti.IsHardMarginSolution.exists_isMarginMultiplier`: the support-vector theorem,
+  every solution has a multiplier vector; it follows from the Karush–Kuhn–Tucker conditions, which
+  hold since the constraints are affine.
+* {forward}`TauCeti.isHardMarginSolution_iff_exists_isMarginMultiplier`: the two together.
 
 ## References
 
-* S. Shalev-Shwartz and S. Ben-David, *Understanding Machine Learning*, Cambridge University
+* S. Shalev-Shwartz and S. Ben-David, _Understanding Machine Learning_, Cambridge University
   Press, 2014, (15.2), p. 204, and Theorem 15.8, p. 210.
-* M. Mohri, A. Rostamizadeh and A. Talwalkar, *Foundations of Machine Learning*, 2nd ed., MIT
+* M. Mohri, A. Rostamizadeh and A. Talwalkar, _Foundations of Machine Learning_, 2nd ed., MIT
   Press, 2018, (5.7), p. 82, and §5.2.2, (5.9)–(5.11), p. 83.
 -/
 
@@ -64,8 +70,8 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*}
 
-/-- The feasible set of the hard-margin problem: the pairs `(w, b)` with
-`1 ≤ y i * (⟪w, x i⟫ + b)` for every `i`. -/
+/-- The feasible set of the hard-margin problem: the pairs $`(w, b)` with
+$`1 \le y(i) \cdot (\langle w, x(i) \rangle + b)` for every $`i`. -/
 def hardFeasible (x : ι → E) (y : ι → ℝ) : Set (E × ℝ) :=
   {p | ∀ i, 1 ≤ y i * (inner ℝ p.1 (x i) + p.2)}
 
@@ -75,8 +81,8 @@ theorem mem_hardFeasible {x : ι → E} {y : ι → ℝ} {p : E × ℝ} :
     p ∈ hardFeasible x y ↔ ∀ i, 1 ≤ y i * (inner ℝ p.1 (x i) + p.2) :=
   Iff.rfl
 
-/-- `p` solves the hard-margin problem: it is feasible, and no feasible pair has a weight vector
-of smaller norm. -/
+/-- {lean}`p` solves the hard-margin problem: it is feasible, and no feasible pair has a weight
+vector of smaller norm. -/
 def IsHardMarginSolution (x : ι → E) (y : ι → ℝ) (p : E × ℝ) : Prop :=
   p ∈ hardFeasible x y ∧ ∀ q ∈ hardFeasible x y, ‖p.1‖ ≤ ‖q.1‖
 
@@ -85,9 +91,9 @@ theorem isHardMarginSolution_iff {x : ι → E} {y : ι → ℝ} {p : E × ℝ} 
     IsHardMarginSolution x y p ↔ p ∈ hardFeasible x y ∧ ∀ q ∈ hardFeasible x y, ‖p.1‖ ≤ ‖q.1‖ :=
   Iff.rfl
 
-/-- The distance between the convex hulls of the points labelled `1` and of the points labelled
-`-1`, as the distance from the origin to the difference of the two hulls. When one of the two
-classes is absent the difference is empty and the distance is `0`. -/
+/-- The distance between the convex hulls of the points labelled $`1` and of the points labelled
+$`-1`, as the distance from the origin to the difference of the two hulls. When one of the two
+classes is absent the difference is empty and the distance is $`0`. -/
 def classDistance (x : ι → E) (y : ι → ℝ) : ℝ :=
   Metric.infDist 0 (convexHull ℝ (x '' {i | y i = 1}) - convexHull ℝ (x '' {i | y i = -1}))
 
@@ -101,7 +107,8 @@ theorem classDistance_def (x : ι → E) (y : ι → ℝ) :
 theorem classDistance_nonneg (x : ι → E) (y : ι → ℝ) : 0 ≤ classDistance x y :=
   Metric.infDist_nonneg
 
-/-- The margin of the pair `p`: the indices `i` where `y i * (⟪w, x i⟫ + b) = 1`. -/
+/-- The margin of the pair {lean}`p`: the indices $`i` where
+$`y(i) \cdot (\langle w, x(i) \rangle + b) = 1`. -/
 def marginSet [Fintype ι] (x : ι → E) (y : ι → ℝ) (p : E × ℝ) : Finset ι :=
   {i | y i * (inner ℝ p.1 (x i) + p.2) = 1}
 
@@ -115,8 +122,8 @@ end Seminormed
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*}
 
-/-- The constraint `1 - y i * (⟪w, x i⟫ + b) ≤ 0` of the hard-margin problem, as a continuous
-affine map on `E × ℝ`. -/
+/-- The constraint $`1 - y(i) \cdot (\langle w, x(i) \rangle + b) \le 0` of the hard-margin problem,
+as a continuous affine map on $`E \times \mathbb{R}`. -/
 private def hardConstraint (x : ι → E) (y : ι → ℝ) (i : ι) : E × ℝ →ᴬ[ℝ] ℝ :=
   ContinuousAffineMap.const ℝ (E × ℝ) 1 -
     (y i • ((innerSL ℝ (x i)).comp (ContinuousLinearMap.fst ℝ E ℝ) +
@@ -128,7 +135,7 @@ private theorem hardConstraint_apply (x : ι → E) (y : ι → ℝ) (i : ι) (p
   simp [hardConstraint, real_inner_comm]
   ring
 
-/-- The derivative of the constraint map in the direction `v`. -/
+/-- The derivative of the constraint map in the direction {lean}`v`. -/
 private theorem fderiv_hardConstraint_apply (x : ι → E) (y : ι → ℝ) (i : ι) (p v : E × ℝ) :
     fderiv ℝ (hardConstraint x y i) p v = -(y i * (inner ℝ v.1 (x i) + v.2)) := by
   rw [ContinuousAffineMap.fderiv]
@@ -137,9 +144,9 @@ private theorem fderiv_hardConstraint_apply (x : ι → E) (y : ι → ℝ) (i :
 
 variable [Fintype ι]
 
-/-- `α` is a multiplier vector for the pair `p`: it is nonnegative, vanishes off the margin of
-`p`, satisfies `∑ i, α i * y i = 0`, and expands the weight vector as
-`p.1 = ∑ i, (α i * y i) • x i`. -/
+/-- {lean}`α` is a multiplier vector for the pair {lean}`p`: it is nonnegative, vanishes off the
+margin of {lean}`p`, satisfies {lean}`∑ i, α i * y i = 0`, and expands the weight vector as
+{lean}`p.1 = ∑ i, (α i * y i) • x i`. -/
 def IsMarginMultiplier (x : ι → E) (y : ι → ℝ) (p : E × ℝ) (α : ι → ℝ) : Prop :=
   (∀ i, 0 ≤ α i) ∧ (∀ i, α i ≠ 0 → i ∈ marginSet x y p) ∧ ∑ i, α i * y i = 0 ∧
     p.1 = ∑ i, (α i * y i) • x i
@@ -175,10 +182,11 @@ theorem IsMarginMultiplier.isHardMarginSolution {x : ι → E} {y : ι → ℝ} 
     exact norm_nonneg _
   · nlinarith
 
-/-- **The support-vector theorem.** Every solution of the hard-margin problem has a multiplier
-vector: its weight vector is `∑ i, (α i * y i) • x i` for some nonnegative `α` supported on its
-margin with `∑ i, α i * y i = 0`. So it is a nonnegative combination of the label-scaled points
-`y i • x i` on the margin; the coefficient of `x i` itself has the sign of `y i`. -/
+/-- *The support-vector theorem.* Every solution of the hard-margin problem has a multiplier vector:
+its weight vector is $`\sum_i (\alpha(i) \cdot y(i)) \cdot x(i)` for some nonnegative $`\alpha`
+supported on its margin with $`\sum_i \alpha(i) \cdot y(i) = 0`. So it is a nonnegative combination
+of the label-scaled points $`y i \cdot x i` on the margin; the coefficient of $`x(i)` itself has the
+sign of $`y(i)`. -/
 theorem IsHardMarginSolution.exists_isMarginMultiplier {x : ι → E} {y : ι → ℝ} {p : E × ℝ}
     (hp : IsHardMarginSolution x y p) : ∃ α, IsMarginMultiplier x y p α := by
   let g : ι → E × ℝ → ℝ := fun i ↦ hardConstraint x y i
@@ -226,7 +234,7 @@ theorem IsHardMarginSolution.exists_isMarginMultiplier {x : ι → E} {y : ι �
     rw [hS, real_inner_smul_left]
     linarith
 
-/-- **The support-vector theorem and its converse.** A feasible pair solves the hard-margin
+/-- *The support-vector theorem and its converse.* A feasible pair solves the hard-margin
 problem exactly when it has a multiplier vector. The labels are arbitrary real numbers. -/
 theorem isHardMarginSolution_iff_exists_isMarginMultiplier (x : ι → E) (y : ι → ℝ)
     {p : E × ℝ} (hp : p ∈ hardFeasible x y) :

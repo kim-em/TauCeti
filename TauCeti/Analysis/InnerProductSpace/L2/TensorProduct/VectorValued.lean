@@ -8,68 +8,78 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Map
 public import TauCeti.Analysis.InnerProductSpace.L2.TensorProduct
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.HilbertBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vector-valued `L²` of a product measure is the completed Hilbert tensor product
+# Vector-valued $`L^2` of a product measure is the completed Hilbert tensor product
 
-Let `V` and `W` be finite-dimensional inner product spaces over `𝕜` (`ℝ` or `ℂ`), and give
-`V ⊗[𝕜] W` Mathlib's tensor inner product `⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ * ⟪w, w'⟫`. For σ-finite
-measures `μ` and `ν` there is a unique unitary
+Let $`V` and $`W` be finite-dimensional inner product spaces over $`\mathbb{k}` ($`\mathbb{R}` or
+$`\mathbb{C}`), and give $`V \otimes_{\mathbb{k}} W` Mathlib's tensor inner product
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \cdot \langle w, w' \rangle`.
+For σ-finite measures $`\mu` and $`\nu` there is a unique unitary
 
-`Completion (L²(μ; V) ⊗[𝕜] L²(ν; W)) ≃ₗᵢ[𝕜] L²(μ ⊗ ν; V ⊗[𝕜] W)`
+$`\operatorname{Completion}(L^2(\mu; V) \otimes_{\mathbb{k}} L^2(\nu; W)) \simeq_{\mathbb{k}} L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)`,
+a $`\mathbb{k}`-linear isometric equivalence
 
-sending each elementary tensor `f ⊗ g` to the class of the pointwise tensor
-`(x, y) ↦ f x ⊗ g y` (`MeasureTheory.Lp.completedTensorProdTmulEquiv`). This is the vector-valued
-form of the scalar unitary `MeasureTheory.Lp.completedTensorProdEquiv`, and the form in which it
-applies to sections of vector bundles: a measurable isometric frame of a Hermitian vector bundle
-identifies its `L²` sections with `L²` functions valued in the model fibre, and the fibre of an
-external tensor product `E ⊠ F` over `(x, y)` is `E_x ⊗ F_y`. Consequently, if `(uᵢ)` and `(vⱼ)`
-are Hilbert bases of `L²(μ; V)` and `L²(ν; W)`, for instance eigenbases of elliptic operators on
-two compact manifolds read in frames, then the pointwise tensors `(x, y) ↦ uᵢ x ⊗ vⱼ y` form a
-Hilbert basis of `L²(μ ⊗ ν; V ⊗[𝕜] W)` (`HilbertBasis.prodTmul`): the product eigen-expansions are
-complete.
+sending each elementary tensor $`f \otimes g` to the class of the pointwise tensor
+$`(x, y) \mapsto f x \otimes g y` ({forward}`MeasureTheory.Lp.completedTensorProdTmulEquiv`). This
+is the vector-valued form of the scalar unitary {name}`MeasureTheory.Lp.completedTensorProdEquiv`,
+and the form in which it applies to sections of vector bundles: a measurable isometric frame of a
+Hermitian vector bundle identifies its $`L^2` sections with $`L^2` functions valued in the model
+fibre, and the fibre of an external tensor product $`E \boxtimes F` over $`(x, y)` is
+$`E_x \otimes F_y`. Consequently, if $`(u_i)` and $`(v_j)` are Hilbert bases of $`L^2(\mu; V)` and
+$`L^2(\nu; W)`, for instance eigenbases of elliptic operators on two compact manifolds read in
+frames, then the pointwise tensors $`(x, y) \mapsto u_i x \otimes v_j y` form a Hilbert basis of
+$`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)` ({forward}`HilbertBasis.prodTmul`): the product
+eigen-expansions are complete.
 
 The construction follows the scalar one.
 
-* The pointwise tensor `(x, y) ↦ f x ⊗ g y` of `f ∈ L²(μ; V)` and `g ∈ L²(ν; W)` is square
-  integrable for `μ ⊗ ν`, since `‖f x ⊗ g y‖ = ‖f x‖ * ‖g y‖`; this gives the bounded bilinear map
-  `MeasureTheory.Lp.prodTmulL`, with no finiteness assumption on the measures. For s-finite
+* The pointwise tensor $`(x, y) \mapsto f x \otimes g y` of $`f \in L^2(\mu; V)` and
+  $`g \in L^2(\nu; W)` is square integrable for $`\mu \otimes \nu`, since
+  $`\|f(x) \otimes g(y)\| = \|f(x)\| \cdot \|g(y)\|`; this gives the bounded bilinear map
+  {forward}`MeasureTheory.Lp.prodTmulL`, with no finiteness assumption on the measures. For s-finite
   measures Fubini's theorem turns the tensor inner product into the inner product of
-  `L²(μ ⊗ ν; V ⊗[𝕜] W)` (`MeasureTheory.Lp.inner_prodTmul`), so the induced linear map
-  `MeasureTheory.Lp.tensorProdTmul` on the algebraic tensor product is an isometry.
-* Elementary tensors are total (`MeasureTheory.Lp.eq_zero_of_forall_inner_prodTmul`). Let `h` be
-  orthogonal to every pointwise tensor, and let `eₖ = bᵢ ⊗ cⱼ` run through the tensor products of
-  orthonormal bases of `V` and `W`. Testing `h` against `(x, y) ↦ (φ x • bᵢ) ⊗ (ψ y • cⱼ)` shows
-  that the scalar function `p ↦ ⟪eₖ, h p⟫` is orthogonal to every pointwise product
-  `(x, y) ↦ φ x * ψ y`, so it vanishes by the scalar density theorem
-  `MeasureTheory.Lp.denseRange_tensorProdMul`. Since the `eₖ` form an orthonormal basis of
-  `V ⊗[𝕜] W`, the function `h` vanishes almost everywhere.
-* Hence the range of `tensorProdTmul` is dense, and the extension of the isometry to the
-  completion, whose range is complete, is onto.
+  $`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)` ({forward}`MeasureTheory.Lp.inner_prodTmul`), so
+  the induced linear map {forward}`MeasureTheory.Lp.tensorProdTmul` on the algebraic tensor product
+  is an isometry.
+* Elementary tensors are total ({forward}`MeasureTheory.Lp.eq_zero_of_forall_inner_prodTmul`). Let
+  $`h` be orthogonal to every pointwise tensor, and let $`e_k = b_i \otimes c_j` run through the
+  tensor products of orthonormal bases of $`V` and $`W`. Testing $`h` against
+  $`(x, y) \mapsto (\varphi x \cdot b_i) \otimes (\psi y \cdot c_j)` shows that the scalar function
+  $`p \mapsto \langle e_k, h(p) \rangle` is orthogonal to every pointwise product
+  $`(x, y) \mapsto \varphi(x) \cdot \psi(y)`, so it vanishes by the scalar density theorem
+  {name}`MeasureTheory.Lp.denseRange_tensorProdMul`. Since the $`e_k` form an orthonormal basis of
+  $`V \otimes_{\mathbb{k}} W`, the function $`h` vanishes almost everywhere.
+* Hence the range of {forward (full := MeasureTheory.Lp.tensorProdTmul)}`tensorProdTmul` is dense,
+  and the extension of the isometry to the completion, whose range is complete, is onto.
 
-Finite dimension is what makes `V ⊗[𝕜] W` complete. For infinite-dimensional Hilbert spaces the
-algebraic tensor product is not complete, nor is `L²` with values in it, while the completion on
-the left is.
+Finite dimension is what makes $`V \otimes_{\mathbb{k}} W` complete. For infinite-dimensional
+Hilbert spaces the algebraic tensor product is not complete, nor is $`L^2` with values in it, while
+the completion on the left is.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.prodTmul`: the pointwise tensor `(x, y) ↦ f x ⊗ g y` as an element of
-  `L²(μ ⊗ ν; V ⊗[𝕜] W)`, with `MeasureTheory.Lp.coeFn_prodTmul`,
-  `MeasureTheory.Lp.inner_prodTmul` and `MeasureTheory.Lp.norm_prodTmul`.
-* `MeasureTheory.Lp.prodTmulL`: the same as a bounded bilinear map of norm at most `1`.
-* `MeasureTheory.Lp.tensorProdTmul`: the induced linear map on the algebraic tensor product,
-  an isometry (`MeasureTheory.Lp.inner_tensorProdTmul`) with dense range
-  (`MeasureTheory.Lp.denseRange_tensorProdTmul`).
-* `MeasureTheory.Lp.completedTensorProdTmulEquiv`: the unitary from the completed tensor product
-  onto `L²(μ ⊗ ν; V ⊗[𝕜] W)`, characterized by its values on elementary tensors
-  (`MeasureTheory.Lp.eq_completedTensorProdTmulEquiv_iff`).
-* `HilbertBasis.prodTmul`: the Hilbert basis of pointwise tensors of two Hilbert bases.
+* {forward}`MeasureTheory.Lp.prodTmul`: the pointwise tensor $`(x, y) \mapsto f x \otimes g y` as an
+  element of $`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)`, with
+  {forward}`MeasureTheory.Lp.coeFn_prodTmul`, {forward}`MeasureTheory.Lp.inner_prodTmul` and
+  {forward}`MeasureTheory.Lp.norm_prodTmul`.
+* {forward}`MeasureTheory.Lp.prodTmulL`: the same as a bounded bilinear map of norm at most $`1`.
+* {forward}`MeasureTheory.Lp.tensorProdTmul`: the induced linear map on the algebraic tensor
+  product, an isometry ({forward}`MeasureTheory.Lp.inner_tensorProdTmul`) with dense range
+  ({forward}`MeasureTheory.Lp.denseRange_tensorProdTmul`).
+* {forward}`MeasureTheory.Lp.completedTensorProdTmulEquiv`: the unitary from the completed tensor
+  product onto $`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)`, characterized by its values on
+  elementary tensors ({forward}`MeasureTheory.Lp.eq_completedTensorProdTmulEquiv_iff`).
+* {forward}`HilbertBasis.prodTmul`: the Hilbert basis of pointwise tensors of two Hilbert bases.
 
 ## References
 
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, §II.4, Theorem II.10 and the example following it
-  (`L²(M₁, μ₁; H) ≅ L²(M₁, μ₁) ⊗ H`).
+  ($`L^2(M_1, \mu_1; H) \cong L^2(M_1, \mu_1) \otimes H`).
 -/
 
 public section
@@ -83,8 +93,8 @@ variable {𝕜 α β V W : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} {mβ 
 
 namespace MeasureTheory
 
-/-- The pointwise tensor `(x, y) ↦ f x ⊗ g y` of an `L²(μ)` function and an `L²(ν)` function is
-`L²` for the product measure `μ ⊗ ν`. -/
+/-- The pointwise tensor $`(x, y) \mapsto f x \otimes g y` of an $`L^2(\mu)` function and an
+$`L^2(\nu)` function is $`L^2` for the product measure $`\mu \otimes \nu`. -/
 theorem MemLp.tmul_prod {f : α → V} {g : β → W} (hf : MemLp f 2 μ) (hg : MemLp g 2 ν) :
     MemLp (fun p : α × β ↦ f p.1 ⊗ₜ[𝕜] g p.2) 2 (μ.prod ν) :=
   (hf.norm.mul_prod hg.norm).congr_norm
@@ -97,13 +107,15 @@ namespace Lp
 /-! ### The pointwise tensor -/
 
 variable (𝕜) in
-/-- The pointwise tensor `(x, y) ↦ F x ⊗ G y` of `F : L²(μ; V)` and `G : L²(ν; W)`, as a vector of
-`L²(μ ⊗ ν; V ⊗[𝕜] W)`. The scalar field is explicit, as in `TensorProduct.tmul`, since `F` and `G`
-do not determine it. -/
+/-- The pointwise tensor $`(x, y) \mapsto F x \otimes G y` of $`F \in L^2(\mu; V)` and
+$`G \in L^2(\nu; W)`, as a vector of $`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)`. The scalar
+field is explicit, as in {name}`TensorProduct.tmul`, since {lean}`F` and {lean}`G` do not determine
+it. -/
 noncomputable def prodTmul (F : Lp V 2 μ) (G : Lp W 2 ν) : Lp (V ⊗[𝕜] W) 2 (μ.prod ν) :=
   ((Lp.memLp F).tmul_prod (Lp.memLp G)).toLp _
 
-/-- The `Lp` representative of `prodTmul 𝕜 F G` is the pointwise tensor of the representatives. -/
+/-- The {name}`Lp` representative of {lean}`prodTmul 𝕜 F G` is the pointwise tensor of the
+representatives. -/
 theorem coeFn_prodTmul (F : Lp V 2 μ) (G : Lp W 2 ν) :
     ⇑(prodTmul 𝕜 F G) =ᵐ[μ.prod ν] fun p : α × β ↦ F p.1 ⊗ₜ[𝕜] G p.2 :=
   MemLp.coeFn_toLp _
@@ -171,40 +183,43 @@ theorem prodTmul_zero_left (G : Lp W 2 ν) : prodTmul 𝕜 (0 : Lp V 2 μ) G = 0
 theorem prodTmul_zero_right (F : Lp V 2 μ) : prodTmul 𝕜 F (0 : Lp W 2 ν) = 0 := by
   rw [← zero_smul 𝕜 (0 : Lp W 2 ν), prodTmul_smul_right, zero_smul]
 
-/-- **The pointwise tensor as a bounded bilinear map.** `prodTmulL F G = prodTmul 𝕜 F G`, packaged
-so that either factor can be fixed. Its operator norm is at most `1`; neither measure needs to be
-s-finite. -/
+/-- *The pointwise tensor as a bounded bilinear map.*
+$`\operatorname{prodTmulL}(F, G) = \operatorname{prodTmul}(\mathbb{k}, F, G)`, packaged so that
+either factor can be fixed. Its operator norm is at most $`1`; neither measure needs to be s-finite.
+-/
 noncomputable def prodTmulL : Lp V 2 μ →L[𝕜] Lp W 2 ν →L[𝕜] Lp (V ⊗[𝕜] W) 2 (μ.prod ν) :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂ 𝕜 (prodTmul 𝕜) prodTmul_add_left prodTmul_smul_left prodTmul_add_right
       prodTmul_smul_right)
     1 fun F G ↦ by simpa using norm_prodTmul_le F G
 
-/-- Applying the bilinear map `prodTmulL` gives the pointwise tensor. -/
+/-- Applying the bilinear map {name}`prodTmulL` gives the pointwise tensor. -/
 @[simp]
 theorem prodTmulL_apply (F : Lp V 2 μ) (G : Lp W 2 ν) :
     prodTmulL (𝕜 := 𝕜) F G = prodTmul 𝕜 F G :=
   LinearMap.mkContinuous₂_apply _ _ _ _
 
-/-- The bilinear map `prodTmulL` has operator norm at most one. -/
+/-- The bilinear map {name}`prodTmulL` has operator norm at most one. -/
 theorem norm_prodTmulL_le : ‖prodTmulL (𝕜 := 𝕜) (V := V) (W := W) (μ := μ) (ν := ν)‖ ≤ 1 :=
   LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
-/-- The linear map from the algebraic tensor product `L²(μ; V) ⊗[𝕜] L²(ν; W)` to
-`L²(μ ⊗ ν; V ⊗[𝕜] W)` sending `f ⊗ g` to the pointwise tensor `(x, y) ↦ f x ⊗ g y`. -/
+/-- The linear map from the algebraic tensor product $`L^2(\mu; V) \otimes_{\mathbb{k}} L^2(\nu; W)`
+to $`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)` sending $`f \otimes g` to the pointwise tensor
+$`(x, y) \mapsto f x \otimes g y`. -/
 noncomputable def tensorProdTmul :
     Lp V 2 μ ⊗[𝕜] Lp W 2 ν →ₗ[𝕜] Lp (V ⊗[𝕜] W) 2 (μ.prod ν) :=
   TensorProduct.lift (prodTmulL (𝕜 := 𝕜) (μ := μ) (ν := ν)).toLinearMap₁₂
 
-/-- On an elementary tensor, `tensorProdTmul` is the pointwise tensor. -/
+/-- On an elementary tensor, {name}`tensorProdTmul` is the pointwise tensor. -/
 @[simp]
 theorem tensorProdTmul_tmul (F : Lp V 2 μ) (G : Lp W 2 ν) :
     tensorProdTmul (F ⊗ₜ[𝕜] G) = prodTmul 𝕜 F G := by
   simp [tensorProdTmul]
 
-/-- Testing against the pointwise tensor of `φ • v` and `ψ • w` reads the coordinate of a vector
-of `L²(μ ⊗ ν; V ⊗[𝕜] W)` along `v ⊗ w`: it is the scalar inner product of the pointwise product
-of `φ` and `ψ` with `p ↦ ⟪v ⊗ w, h p⟫`. -/
+/-- Testing against the pointwise tensor of $`\varphi \cdot v` and $`\psi \cdot w` reads the
+coordinate of a vector of $`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)` along $`v \otimes w`: it
+is the scalar inner product of the pointwise product of {lean}`φ` and {lean}`ψ` with
+$`p \mapsto \langle v \otimes w, h(p) \rangle`. -/
 private theorem inner_prodTmul_toSpanSingleton (φ : Lp 𝕜 2 μ) (ψ : Lp 𝕜 2 ν) (v : V) (w : W)
     (h : Lp (V ⊗[𝕜] W) 2 (μ.prod ν)) :
     inner 𝕜 (prodTmul 𝕜 ((ContinuousLinearMap.toSpanSingleton 𝕜 v).compLp φ)
@@ -227,8 +242,9 @@ section SFinite
 
 variable [SFinite μ] [SFinite ν]
 
-/-- **The tensor inner-product identity.** By Fubini's theorem, the inner product of two pointwise
-tensors in `L²(μ ⊗ ν; V ⊗[𝕜] W)` is the product of the inner products of the factors. -/
+/-- *The tensor inner-product identity.* By Fubini's theorem, the inner product of two pointwise
+tensors in $`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)` is the product of the inner products of
+the factors. -/
 @[simp]
 theorem inner_prodTmul (F₁ F₂ : Lp V 2 μ) (G₁ G₂ : Lp W 2 ν) :
     inner 𝕜 (prodTmul 𝕜 F₁ G₁) (prodTmul 𝕜 F₂ G₂) = inner 𝕜 F₁ F₂ * inner 𝕜 G₁ G₂ := by
@@ -247,7 +263,7 @@ theorem norm_prodTmul (F : Lp V 2 μ) (G : Lp W 2 ν) :
 
 /-! ### The isometry on the algebraic tensor product -/
 
-/-- `tensorProdTmul` preserves inner products. -/
+/-- {name}`tensorProdTmul` preserves inner products. -/
 @[simp]
 theorem inner_tensorProdTmul (x y : Lp V 2 μ ⊗[𝕜] Lp W 2 ν) :
     inner 𝕜 (tensorProdTmul x) (tensorProdTmul y) = inner 𝕜 x y := by
@@ -258,26 +274,26 @@ theorem inner_tensorProdTmul (x y : Lp V 2 μ ⊗[𝕜] Lp W 2 ν) :
     | add y₁ y₂ h₁ h₂ => simp only [map_add, inner_add_right, h₁, h₂]
     | tmul F₂ G₂ => simp
 
-/-- `tensorProdTmul` as a linear isometry from the algebraic tensor product into
-`L²(μ ⊗ ν; V ⊗[𝕜] W)`. -/
+/-- {name}`tensorProdTmul` as a linear isometry from the algebraic tensor product into
+$`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)`. -/
 noncomputable def tensorProdTmulₗᵢ :
     Lp V 2 μ ⊗[𝕜] Lp W 2 ν →ₗᵢ[𝕜] Lp (V ⊗[𝕜] W) 2 (μ.prod ν) :=
   (tensorProdTmul (𝕜 := 𝕜) (V := V) (W := W) (μ := μ) (ν := ν)).isometryOfInner
     inner_tensorProdTmul
 
-/-- The linear isometry `tensorProdTmulₗᵢ` is the linear map `tensorProdTmul`. -/
+/-- The linear isometry {name}`tensorProdTmulₗᵢ` is the linear map {name}`tensorProdTmul`. -/
 @[simp]
 theorem coe_tensorProdTmulₗᵢ :
     ⇑(tensorProdTmulₗᵢ : Lp V 2 μ ⊗[𝕜] Lp W 2 ν →ₗᵢ[𝕜] Lp (V ⊗[𝕜] W) 2 (μ.prod ν)) =
       tensorProdTmul := by
   rw [tensorProdTmulₗᵢ, LinearMap.coe_isometryOfInner]
 
-/-- `tensorProdTmul` preserves norms. -/
+/-- {name}`tensorProdTmul` preserves norms. -/
 @[simp]
 theorem norm_tensorProdTmul (x : Lp V 2 μ ⊗[𝕜] Lp W 2 ν) : ‖tensorProdTmul x‖ = ‖x‖ := by
   simpa using tensorProdTmulₗᵢ.norm_map x
 
-/-- `tensorProdTmul` is injective. -/
+/-- {name}`tensorProdTmul` is injective. -/
 theorem tensorProdTmul_injective :
     Function.Injective
       (tensorProdTmul : Lp V 2 μ ⊗[𝕜] Lp W 2 ν → Lp (V ⊗[𝕜] W) 2 (μ.prod ν)) := by
@@ -289,9 +305,9 @@ variable [FiniteDimensional 𝕜 V] [FiniteDimensional 𝕜 W] [SigmaFinite μ] 
 
 /-! ### Elementary tensors are total -/
 
-/-- **Elementary tensors are total.** For finite-dimensional `V` and `W` and σ-finite measures, a
-vector of `L²(μ ⊗ ν; V ⊗[𝕜] W)` orthogonal to every pointwise tensor `(x, y) ↦ F x ⊗ G y` is
-zero. -/
+/-- *Elementary tensors are total.* For finite-dimensional {lean}`V` and {lean}`W` and σ-finite
+measures, a vector of $`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)` orthogonal to every
+pointwise tensor $`(x, y) \mapsto F x \otimes G y` is zero. -/
 theorem eq_zero_of_forall_inner_prodTmul {h : Lp (V ⊗[𝕜] W) 2 (μ.prod ν)}
     (hh : ∀ (F : Lp V 2 μ) (G : Lp W 2 ν), inner 𝕜 (prodTmul 𝕜 F G) h = 0) : h = 0 := by
   let b := (stdOrthonormalBasis 𝕜 V).tensorProduct (stdOrthonormalBasis 𝕜 W)
@@ -317,8 +333,9 @@ theorem eq_zero_of_forall_inner_prodTmul {h : Lp (V ⊗[𝕜] W) 2 (μ.prod ν)}
 
 /-! ### The unitary from the completed tensor product -/
 
-/-- For finite-dimensional `V` and `W` and σ-finite measures, finite sums of pointwise tensors
-`(x, y) ↦ f x ⊗ g y` are dense in `L²(μ ⊗ ν; V ⊗[𝕜] W)`. -/
+/-- For finite-dimensional {lean}`V` and {lean}`W` and σ-finite measures, finite sums of pointwise
+tensors $`(x, y) \mapsto f x \otimes g y` are dense in
+$`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)`. -/
 theorem denseRange_tensorProdTmul :
     DenseRange (tensorProdTmul : Lp V 2 μ ⊗[𝕜] Lp W 2 ν → Lp (V ⊗[𝕜] W) 2 (μ.prod ν)) := by
   have hbot : (LinearMap.range (tensorProdTmul (𝕜 := 𝕜) (V := V) (W := W) (μ := μ)
@@ -330,46 +347,49 @@ theorem denseRange_tensorProdTmul :
     Submodule.dense_iff_topologicalClosure_eq_top.2
       (Submodule.topologicalClosure_eq_top_iff.2 hbot)
 
-/-- **Vector-valued `L²` of a product measure is the completed Hilbert tensor product.** For
-finite-dimensional `V` and `W` and σ-finite `μ` and `ν`, the unitary from the completion of
-`L²(μ; V) ⊗[𝕜] L²(ν; W)` onto `L²(μ ⊗ ν; V ⊗[𝕜] W)` sending `f ⊗ g` to the pointwise tensor
-`(x, y) ↦ f x ⊗ g y`. -/
+/-- *Vector-valued $`L^2` of a product measure is the completed Hilbert tensor product.* For
+finite-dimensional {lean}`V` and {lean}`W` and σ-finite {lean}`μ` and {lean}`ν`, the unitary from
+the completion of $`L^2(\mu; V) \otimes_{\mathbb{k}} L^2(\nu; W)` onto
+$`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)` sending $`f \otimes g` to the pointwise tensor
+$`(x, y) \mapsto f x \otimes g y`. -/
 noncomputable def completedTensorProdTmulEquiv :
     Completion (Lp V 2 μ ⊗[𝕜] Lp W 2 ν) ≃ₗᵢ[𝕜] Lp (V ⊗[𝕜] W) 2 (μ.prod ν) :=
   LinearIsometryEquiv.ofSurjective _ <| tensorProdTmulₗᵢ.fromCompletion_surjective_of_denseRange <|
     coe_tensorProdTmulₗᵢ (𝕜 := 𝕜) (V := V) (W := W) (μ := μ) (ν := ν) ▸ denseRange_tensorProdTmul
 
-/-- On the algebraic tensor product, `completedTensorProdTmulEquiv` is `tensorProdTmul`. -/
+/-- On the algebraic tensor product, {name}`completedTensorProdTmulEquiv` is {name}`tensorProdTmul`.
+-/
 @[simp]
 theorem completedTensorProdTmulEquiv_coe (x : Lp V 2 μ ⊗[𝕜] Lp W 2 ν) :
     completedTensorProdTmulEquiv (x : Completion (Lp V 2 μ ⊗[𝕜] Lp W 2 ν)) = tensorProdTmul x :=
   (tensorProdTmulₗᵢ.fromCompletion_apply_coe x).trans (by rw [coe_tensorProdTmulₗᵢ])
 
-/-- `completedTensorProdTmulEquiv` sends `f ⊗ g` to the pointwise tensor `(x, y) ↦ f x ⊗ g y`. -/
+/-- {name}`completedTensorProdTmulEquiv` sends $`f \otimes g` to the pointwise tensor
+$`(x, y) \mapsto f x \otimes g y`. -/
 theorem completedTensorProdTmulEquiv_coe_tmul (F : Lp V 2 μ) (G : Lp W 2 ν) :
     completedTensorProdTmulEquiv ((F ⊗ₜ[𝕜] G : Lp V 2 μ ⊗[𝕜] Lp W 2 ν) :
       Completion (Lp V 2 μ ⊗[𝕜] Lp W 2 ν)) = prodTmul 𝕜 F G := by
   simp
 
-/-- The image of `f ⊗ g` under `completedTensorProdTmulEquiv` is represented almost everywhere
-by the pointwise tensor of representatives of `f` and `g`. -/
+/-- The image of $`f \otimes g` under {name}`completedTensorProdTmulEquiv` is represented almost
+everywhere by the pointwise tensor of representatives of $`f` and $`g`. -/
 theorem coeFn_completedTensorProdTmulEquiv_coe_tmul (F : Lp V 2 μ) (G : Lp W 2 ν) :
     ⇑(completedTensorProdTmulEquiv ((F ⊗ₜ[𝕜] G : Lp V 2 μ ⊗[𝕜] Lp W 2 ν) :
       Completion (Lp V 2 μ ⊗[𝕜] Lp W 2 ν))) =ᵐ[μ.prod ν] fun p ↦ F p.1 ⊗ₜ[𝕜] G p.2 := by
   rw [completedTensorProdTmulEquiv_coe_tmul]
   exact coeFn_prodTmul F G
 
-/-- The inverse of `completedTensorProdTmulEquiv` sends the pointwise tensor
-`(x, y) ↦ f x ⊗ g y` to `f ⊗ g`. -/
+/-- The inverse of {name}`completedTensorProdTmulEquiv` sends the pointwise tensor
+$`(x, y) \mapsto f x \otimes g y` to $`f \otimes g`. -/
 @[simp]
 theorem completedTensorProdTmulEquiv_symm_prodTmul (F : Lp V 2 μ) (G : Lp W 2 ν) :
     completedTensorProdTmulEquiv.symm (prodTmul 𝕜 F G) =
       ((F ⊗ₜ[𝕜] G : Lp V 2 μ ⊗[𝕜] Lp W 2 ν) : Completion (Lp V 2 μ ⊗[𝕜] Lp W 2 ν)) := by
   rw [LinearIsometryEquiv.symm_apply_eq, completedTensorProdTmulEquiv_coe_tmul]
 
-/-- **Uniqueness of the unitary.** A continuous linear map from the completed tensor product to
-`L²(μ ⊗ ν; V ⊗[𝕜] W)` is `completedTensorProdTmulEquiv` exactly when it sends every `f ⊗ g` to
-the pointwise tensor `(x, y) ↦ f x ⊗ g y`. -/
+/-- *Uniqueness of the unitary.* A continuous linear map from the completed tensor product to
+$`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)` is {name}`completedTensorProdTmulEquiv` exactly
+when it sends every $`f \otimes g` to the pointwise tensor $`(x, y) \mapsto f x \otimes g y`. -/
 theorem eq_completedTensorProdTmulEquiv_iff
     {T : Completion (Lp V 2 μ ⊗[𝕜] Lp W 2 ν) →L[𝕜] Lp (V ⊗[𝕜] W) 2 (μ.prod ν)} :
     T = completedTensorProdTmulEquiv.toContinuousLinearEquiv.toContinuousLinearMap ↔
@@ -394,22 +414,23 @@ open MeasureTheory.Lp
 variable [FiniteDimensional 𝕜 V] [FiniteDimensional 𝕜 W] [SigmaFinite μ] [SigmaFinite ν]
   {ι₁ ι₂ : Type*}
 
-/-- **The product Hilbert basis.** For finite-dimensional `V` and `W` and σ-finite `μ` and `ν`,
-the pointwise tensors `(x, y) ↦ b₁ i x ⊗ b₂ j y` of Hilbert bases of `L²(μ; V)` and `L²(ν; W)`
-form a Hilbert basis of `L²(μ ⊗ ν; V ⊗[𝕜] W)`, indexed by the product of the index types. -/
+/-- *The product Hilbert basis.* For finite-dimensional {lean}`V` and {lean}`W` and σ-finite
+{lean}`μ` and {lean}`ν`, the pointwise tensors $`(x, y) \mapsto b_1 i x \otimes b_2 j y` of Hilbert
+bases of $`L^2(\mu; V)` and $`L^2(\nu; W)` form a Hilbert basis of
+$`L^2(\mu \otimes \nu; V \otimes_{\mathbb{k}} W)`, indexed by the product of the index types. -/
 noncomputable def prodTmul (b₁ : HilbertBasis ι₁ 𝕜 (Lp V 2 μ))
     (b₂ : HilbertBasis ι₂ 𝕜 (Lp W 2 ν)) :
     HilbertBasis (ι₁ × ι₂) 𝕜 (Lp (V ⊗[𝕜] W) 2 (μ.prod ν)) :=
   (b₁.tensorProduct b₂).mapₗᵢ completedTensorProdTmulEquiv
 
-/-- The vector of `HilbertBasis.prodTmul` at `(i, j)` is the pointwise tensor of the corresponding
-factor vectors. -/
+/-- The vector of {name}`HilbertBasis.prodTmul` at $`(i, j)` is the pointwise tensor of the
+corresponding factor vectors. -/
 @[simp]
 theorem prodTmul_apply (b₁ : HilbertBasis ι₁ 𝕜 (Lp V 2 μ)) (b₂ : HilbertBasis ι₂ 𝕜 (Lp W 2 ν))
     (ij : ι₁ × ι₂) : b₁.prodTmul b₂ ij = MeasureTheory.Lp.prodTmul 𝕜 (b₁ ij.1) (b₂ ij.2) := by
   rw [prodTmul, mapₗᵢ_apply, tensorProduct_apply', completedTensorProdTmulEquiv_coe_tmul]
 
-/-- The vector of `HilbertBasis.prodTmul` at `(i, j)` is represented almost everywhere by the
+/-- The vector of {name}`HilbertBasis.prodTmul` at $`(i, j)` is represented almost everywhere by the
 pointwise tensor of representatives of the factor vectors. -/
 theorem coeFn_prodTmul (b₁ : HilbertBasis ι₁ 𝕜 (Lp V 2 μ)) (b₂ : HilbertBasis ι₂ 𝕜 (Lp W 2 ν))
     (ij : ι₁ × ι₂) :

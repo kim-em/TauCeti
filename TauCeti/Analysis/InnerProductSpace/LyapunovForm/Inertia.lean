@@ -11,66 +11,74 @@ public import TauCeti.Analysis.ODE.Linear
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inertia of a Lyapunov form
 
-Let `A` be a bounded operator on a real Hilbert space `E` with a Lyapunov form:
-a symmetric `S` and `c > 0` with `c ‖v‖² ≤ ⟪S (A v), v⟫` for all `v`. Along every solution
-`w(t) = exp (t • A) v` of `w' = A w`, the quadratic form `V(w) = ⟪S w, w⟫` increases at rate at
-least `2 c ‖w‖²`. The inertia theorem of Ostrowski and Schneider says that `S` then sees the
-splitting of `E` into the stable and unstable subspaces of the flow. On every real Hilbert space
-`S` is negative definite on the stable subspace and positive definite on the unstable one, and the
-stable vectors are exactly those whose forward orbit stays in the cone `{V ≤ 0}`. In finite
-dimensions:
+Let $`A` be a bounded operator on a real Hilbert space $`E` with a Lyapunov form: a symmetric $`S`
+and $`c > 0` with $`c \|v\|^2 \le \langle S(A(v)), v \rangle` for all $`v`. Along every solution
+$`w(t) = \exp (t \cdot A) v` of $`w' = A w`, the quadratic form $`V(w) = \langle S(w), w \rangle`
+increases at rate at least $`2 c \|w\|^2`. The inertia theorem of Ostrowski and Schneider says that
+$`S` then sees the splitting of $`E` into the stable and unstable subspaces of the flow. On every
+real Hilbert space $`S` is negative definite on the stable subspace and positive definite on the
+unstable one, and the stable vectors are exactly those whose forward orbit stays in the cone
+$`\{V \le 0\}`. In finite dimensions:
 
-* the number of negative eigenvalues of `S`, counted with multiplicity, is the dimension of the
-  stable subspace `A.stableSubspace` (`exp (t • A) v → 0` as `t → ∞`);
-* the number of positive eigenvalues of `S` is the dimension of the unstable subspace
-  `A.unstableSubspace` (`exp (t • A) v → 0` as `t → -∞`);
-* the two subspaces are complementary, so `E` is the direct sum of the stable and the unstable
+* the number of negative eigenvalues of $`S`, counted with multiplicity, is the dimension of the
+  stable subspace {name}`ContinuousLinearMap.stableSubspace` of $`A` ($`\exp (t \cdot A) v \to 0` as
+  $`t \to \infty`);
+* the number of positive eigenvalues of $`S` is the dimension of the unstable subspace
+  {name}`ContinuousLinearMap.unstableSubspace` of $`A` ($`\exp (t \cdot A) v \to 0` as
+  $`t \to -\infty`);
+* the two subspaces are complementary, so $`E` is the direct sum of the stable and the unstable
   subspace of every operator with a Lyapunov form.
 
-For a symmetric invertible `A` the form `S = A` gives back the count of the stable directions of
-`exp (t • A)` by the negative eigenvalues of `A`. In general the first item turns a count of
+For a symmetric invertible $`A` the form $`S = A` gives back the count of the stable directions of
+$`\exp (t \cdot A)` by the negative eigenvalues of $`A`. In general the first item turns a count of
 negative eigenvalues of a Lyapunov form, the quantity that coercive estimates for the operator
-`d/ds + A(s)` on the line naturally produce at the limits `A±`, into the dimension of the stable
-subspace of `A±`, which depends on `A±` alone and not on the chosen forms.
+$`\frac{d}{ds} + A(s)` on the line naturally produce at the limits $`A\pm`, into the dimension of
+the stable subspace of $`A\pm`, which depends on $`A\pm` alone and not on the chosen forms.
 
-The proof is dynamical and does not use the spectral decomposition of `A`. On the stable
-subspace `V` tends to `0` along the flow while increasing, so `S` is negative definite there; this
-bounds its dimension by the number of negative eigenvalues. Conversely, a vector whose forward
-orbit stays in the cone `{V ≤ 0}` lies in the stable subspace, since the increments of `V` over
-unit time dominate `‖w‖²` and tend to `0`
-(`ContinuousLinearMap.mem_stableSubspace_iff_forall_inner_nonpos`). The cone contains the
-negative spectral subspace `N` of `S`, so every vector of `exp (-n • A) N`, a subspace of the same
-dimension, has its orbit in the cone up to time `n`. A limit of orthonormal frames of these
-subspaces is an orthonormal frame of vectors whose whole forward orbits stay in the cone, which
-bounds the dimension of the stable subspace from below.
+The proof is dynamical and does not use the spectral decomposition of $`A`. On the stable subspace
+$`V` tends to $`0` along the flow while increasing, so $`S` is negative definite there; this bounds
+its dimension by the number of negative eigenvalues. Conversely, a vector whose forward orbit stays
+in the cone $`\{V \le 0\}` lies in the stable subspace, since the increments of $`V` over unit time
+dominate $`\|w\|^2` and tend to $`0`
+({forward}`ContinuousLinearMap.mem_stableSubspace_iff_forall_inner_nonpos`). The cone contains the
+negative spectral subspace $`N` of $`S`, so every vector of $`\exp (-n \cdot A) N`, a subspace of
+the same dimension, has its orbit in the cone up to time $`n`. A limit of orthonormal frames of
+these subspaces is an orthonormal frame of vectors whose whole forward orbits stay in the cone,
+which bounds the dimension of the stable subspace from below.
 
 ## Main results
 
-In the namespace `ContinuousLinearMap`, for `S` symmetric with `c ‖v‖² ≤ ⟪S (A v), v⟫`, `c > 0`,
-on a real Hilbert space:
+In the namespace {name}`ContinuousLinearMap`, for $`S` symmetric with
+$`c \|v\|^2 \le \langle S(A(v)), v \rangle`, $`c > 0`, on a real Hilbert space:
 
-* `inner_apply_self_neg_of_mem_stableSubspace`, `inner_apply_self_pos_of_mem_unstableSubspace`:
-  `S` is negative definite on the stable subspace and positive definite on the unstable one.
-* `mem_stableSubspace_iff_forall_inner_nonpos`, `mem_unstableSubspace_iff_forall_inner_nonneg`: a
-  vector is stable exactly when its forward orbit stays in the cone `{⟪S w, w⟫ ≤ 0}`, and unstable
-  exactly when its backward orbit stays in the cone `{⟪S w, w⟫ ≥ 0}`.
+* {forward (full := ContinuousLinearMap.inner_apply_self_neg_of_mem_stableSubspace)}`inner_apply_self_neg_of_mem_stableSubspace`,
+  {forward (full := ContinuousLinearMap.inner_apply_self_pos_of_mem_unstableSubspace)}`inner_apply_self_pos_of_mem_unstableSubspace`:
+  $`S` is negative definite on the stable subspace and positive definite on the unstable one.
+* {forward (full := ContinuousLinearMap.mem_stableSubspace_iff_forall_inner_nonpos)}`mem_stableSubspace_iff_forall_inner_nonpos`,
+  {forward (full := ContinuousLinearMap.mem_unstableSubspace_iff_forall_inner_nonneg)}`mem_unstableSubspace_iff_forall_inner_nonneg`:
+  a vector is stable exactly when its forward orbit stays in the cone
+  $`\{\langle S(w), w \rangle \le 0\}`, and unstable exactly when its backward orbit stays in the
+  cone $`\{\langle S(w), w \rangle \ge 0\}`.
 
 On a finite-dimensional space:
 
-* `finrank_stableSubspace_eq_finrank_pointSpectralSubspace_Iio`: the stable dimension is the
-  number of negative eigenvalues of `S`.
-* `finrank_unstableSubspace_eq_finrank_pointSpectralSubspace_Ioi`: the unstable dimension is the
-  number of positive eigenvalues of `S`.
+* {forward (full := ContinuousLinearMap.finrank_stableSubspace_eq_finrank_pointSpectralSubspace_Iio)}`finrank_stableSubspace_eq_finrank_pointSpectralSubspace_Iio`:
+  the stable dimension is the number of negative eigenvalues of $`S`.
+* {forward (full := ContinuousLinearMap.finrank_unstableSubspace_eq_finrank_pointSpectralSubspace_Ioi)}`finrank_unstableSubspace_eq_finrank_pointSpectralSubspace_Ioi`:
+  the unstable dimension is the number of positive eigenvalues of $`S`.
 
 ## References
 
-* A. Ostrowski and H. Schneider, *Some theorems on the inertia of general matrices*, J. Math. Anal.
-  Appl. **4** (1962), 72–84.
-* R. A. Horn and C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press, 1991,
+* A. Ostrowski and H. Schneider, _Some theorems on the inertia of general matrices_, J. Math. Anal.
+  Appl. *4* (1962), 72–84.
+* R. A. Horn and C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press, 1991,
   §2.4 (the inertia theorem).
 -/
 
@@ -100,9 +108,10 @@ private theorem monotone_inner_exp_smul_apply (hS : (S : E →ₗ[ℝ] E).IsSymm
       simp only [Pi.zero_apply]
       linarith
 
-/-- **Unit-time increments of the Lyapunov function are coercive.** There is `δ > 0` with
-`δ ‖v‖² ≤ ⟪S w(1), w(1)⟫ - ⟪S v, v⟫` for `w(1) = exp A v`. Up to time `1` the orbit has norm at
-least `‖v‖ / exp ‖A‖`, and the Lyapunov function grows at rate at least `2 c ‖w‖²`. -/
+/-- *Unit-time increments of the Lyapunov function are coercive.* There is $`\delta > 0` with
+$`\delta \|v\|^2 \le \langle S(w(1)), w(1) \rangle - \langle S(v), v \rangle` for
+$`w(1) = \exp(A, v)`. Up to time $`1` the orbit has norm at least $`\|v\| / \exp \|A\|`, and the
+Lyapunov function grows at rate at least $`2 c \|w\|^2`. -/
 private theorem exists_pos_forall_mul_norm_sq_le_inner_exp_sub
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) (hc : 0 < c) (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) :
     ∃ δ > 0, ∀ v : E, δ * ‖v‖ ^ 2 ≤
@@ -163,7 +172,7 @@ private theorem exists_pos_forall_inner_le_of_mem_stableSubspace
     ge_of_tendsto hlim ((eventually_ge_atTop 1).mono fun t ht ↦ hmono ht)
   linarith [hstep v]
 
-/-- **A Lyapunov form is negative definite on the stable subspace.** -/
+/-- *A Lyapunov form is negative definite on the stable subspace.* -/
 theorem inner_apply_self_neg_of_mem_stableSubspace (hS : (S : E →ₗ[ℝ] E).IsSymmetric)
     (hc : 0 < c) (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) {v : E} (hv : v ∈ A.stableSubspace)
     (hv0 : v ≠ 0) : ⟪S v, v⟫_ℝ < 0 := by
@@ -171,7 +180,7 @@ theorem inner_apply_self_neg_of_mem_stableSubspace (hS : (S : E →ₗ[ℝ] E).I
   have : 0 < δ * ‖v‖ ^ 2 := by positivity
   linarith [h v hv]
 
-/-- **A Lyapunov form is positive definite on the unstable subspace.** -/
+/-- *A Lyapunov form is positive definite on the unstable subspace.* -/
 theorem inner_apply_self_pos_of_mem_unstableSubspace (hS : (S : E →ₗ[ℝ] E).IsSymmetric)
     (hc : 0 < c) (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) {v : E}
     (hv : v ∈ A.unstableSubspace) (hv0 : v ≠ 0) : 0 < ⟪S v, v⟫_ℝ := by
@@ -182,9 +191,9 @@ theorem inner_apply_self_pos_of_mem_unstableSubspace (hS : (S : E →ₗ[ℝ] E)
 
 /-! ### The stable subspace as a cone -/
 
-/-- **The stable vectors are those whose forward orbit stays in the negative cone of a Lyapunov
-form.** A vector `v` lies in the stable subspace of `A` exactly when
-`⟪S w(t), w(t)⟫ ≤ 0` for all `t ≥ 0`, `w(t) = exp (t • A) v`. -/
+/-- *The stable vectors are those whose forward orbit stays in the negative cone of a Lyapunov
+form.* A vector {lean}`v` lies in the stable subspace of {lean}`A` exactly when
+$`\langle S(w(t)), w(t) \rangle \le 0` for all $`t \ge 0`, $`w(t) = \exp (t \cdot A) v`. -/
 theorem mem_stableSubspace_iff_forall_inner_nonpos (hS : (S : E →ₗ[ℝ] E).IsSymmetric) (hc : 0 < c)
     (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) {v : E} :
     v ∈ A.stableSubspace ↔ ∀ t : ℝ, 0 ≤ t → ⟪S (exp (t • A) v), exp (t • A) v⟫_ℝ ≤ 0 := by
@@ -219,9 +228,9 @@ theorem mem_stableSubspace_iff_forall_inner_nonpos (hS : (S : E →ₗ[ℝ] E).I
         (Real.continuous_sqrt.tendsto 0).comp hsq'
     exact mem_stableSubspace.2 (tendsto_zero_iff_norm_tendsto_zero.2 hnorm)
 
-/-- **The unstable vectors are those whose backward orbit stays in the positive cone of a
-Lyapunov form.** A vector `v` lies in the unstable subspace of `A` exactly when
-`0 ≤ ⟪S w(t), w(t)⟫` for all `t ≤ 0`, `w(t) = exp (t • A) v`. -/
+/-- *The unstable vectors are those whose backward orbit stays in the positive cone of a
+Lyapunov form.* A vector {lean}`v` lies in the unstable subspace of {lean}`A` exactly when
+$`0 \le \langle S(w(t)), w(t) \rangle` for all $`t \le 0`, $`w(t) = \exp (t \cdot A) v`. -/
 theorem mem_unstableSubspace_iff_forall_inner_nonneg (hS : (S : E →ₗ[ℝ] E).IsSymmetric)
     (hc : 0 < c) (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) {v : E} :
     v ∈ A.unstableSubspace ↔ ∀ t : ℝ, t ≤ 0 → 0 ≤ ⟪S (exp (t • A) v), exp (t • A) v⟫_ℝ := by
@@ -240,7 +249,7 @@ end CompleteSpace
 
 variable [FiniteDimensional ℝ E]
 
-/-- The stable subspace has at least as many dimensions as `S` has negative eigenvalues. -/
+/-- The stable subspace has at least as many dimensions as {lean}`S` has negative eigenvalues. -/
 private theorem finrank_pointSpectralSubspace_Iio_le_finrank_stableSubspace
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) (hc : 0 < c) (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) :
     finrank ℝ (Module.End.pointSpectralSubspace (S : E →ₗ[ℝ] E) (Iio 0)) ≤
@@ -290,10 +299,10 @@ private theorem finrank_pointSpectralSubspace_Iio_le_finrank_stableSubspace
     _ ≤ finrank ℝ A.stableSubspace :=
         Submodule.finrank_mono (Submodule.span_le.2 (range_subset_iff.2 hfs))
 
-/-- **The inertia theorem for the stable subspace.** If `S` is symmetric and
-`c ‖v‖² ≤ ⟪S (A v), v⟫` with `c > 0`, then the dimension of the stable subspace of `A`, on which
-`exp (t • A) v → 0` as `t → ∞`, is the number of negative eigenvalues of `S` counted with
-multiplicity. -/
+/-- *The inertia theorem for the stable subspace.* If {lean}`S` is symmetric and
+$`c \|v\|^2 \le \langle S(A(v)), v \rangle` with $`c > 0`, then the dimension of the stable subspace
+of {lean}`A`, on which $`\exp (t \cdot A) v \to 0` as $`t \to \infty`, is the number of negative
+eigenvalues of {lean}`S` counted with multiplicity. -/
 theorem finrank_stableSubspace_eq_finrank_pointSpectralSubspace_Iio
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) (hc : 0 < c) (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) :
     finrank ℝ A.stableSubspace =
@@ -318,10 +327,10 @@ theorem finrank_stableSubspace_eq_finrank_pointSpectralSubspace_Iio
   rw [hdisj, finrank_bot] at h₁
   omega
 
-/-- **The inertia theorem for the unstable subspace.** If `S` is symmetric and
-`c ‖v‖² ≤ ⟪S (A v), v⟫` with `c > 0`, then the dimension of the unstable subspace of `A`, on which
-`exp (t • A) v → 0` as `t → -∞`, is the number of positive eigenvalues of `S` counted with
-multiplicity. -/
+/-- *The inertia theorem for the unstable subspace.* If {lean}`S` is symmetric and
+$`c \|v\|^2 \le \langle S(A(v)), v \rangle` with $`c > 0`, then the dimension of the unstable
+subspace of {lean}`A`, on which $`\exp (t \cdot A) v \to 0` as $`t \to -\infty`, is the number of
+positive eigenvalues of {lean}`S` counted with multiplicity. -/
 theorem finrank_unstableSubspace_eq_finrank_pointSpectralSubspace_Ioi
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) (hc : 0 < c) (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) :
     finrank ℝ A.unstableSubspace =

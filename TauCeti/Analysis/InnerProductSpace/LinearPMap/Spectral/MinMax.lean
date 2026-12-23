@@ -9,55 +9,66 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Cutoff
 public import TauCeti.LinearAlgebra.LinearPMap.PointSpectralSubspace
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting eigenvalues by the min-max principle
 
-Let `A` be a symmetric partial linear map on an inner product space with a Hilbert basis `b` of
-eigenvectors, `A (b k) = λ k • b k` with `λ k` real, as for a self-adjoint operator with compact
-resolvent. This file counts the eigenvalues of `A` below a level `c`, with multiplicity, by the
-quadratic form of `A`: when only finitely many `λ k` are at most `c`, the largest dimension of a
-subspace of the domain on which `re ⟪A u, u⟫ ≤ c ‖u‖²` is the number of basis vectors with
-`λ k ≤ c`, which is the dimension of the point-spectral subspace
-`A.pointSpectralSubspace (Set.Iic c)` spanned by the eigenvectors with eigenvalue at most `c`. This
-is the min-max principle in the form used to count eigenvalues through test subspaces, as in
-Witten's analytic proof of the Morse inequalities.
+Let $`A` be a symmetric partial linear map on an inner product space with a Hilbert basis $`b` of
+eigenvectors, $`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real, as for a self-adjoint
+operator with compact resolvent. This file counts the eigenvalues of $`A` below a level $`c`, with
+multiplicity, by the quadratic form of $`A`: when only finitely many $`\lambda(k)` are at most $`c`,
+the largest dimension of a subspace of the domain on which
+$`\operatorname{re}\langle A(u), u\rangle \le c\,\|u\|^2` is the number of basis vectors with
+$`\lambda(k) \le c`, which is the dimension of the point-spectral subspace
+{name}`LinearPMap.pointSpectralSubspace` of $`A` selected by {name}`Set.Iic` $`c` spanned by the
+eigenvectors with eigenvalue at most $`c`. This is the min-max principle in the form used to count
+eigenvalues through test subspaces, as in Witten's analytic proof of the Morse inequalities.
 
-* **Coordinates of eigenvectors.** An eigenvector of `A` with eigenvalue `μ` is orthogonal to the
-  basis vectors `b k` with `λ k ≠ μ`
-  (`LinearPMap.IsFormalAdjoint.inner_eq_zero_of_mem_graph_of_hilbertBasis`), so every vector of the
-  point-spectral subspace selected by `Ω` is orthogonal to the `b k` with `λ k ∉ Ω`.
-* **Point-spectral subspaces.** The point-spectral subspace selected by `Ω` contains the `b k` with
-  `λ k ∈ Ω` (`LinearPMap.mem_pointSpectralSubspace_of_hilbertBasis`). When only finitely many
-  `λ k` lie in `Ω`, it is the span of these `b k`
-  (`LinearPMap.IsFormalAdjoint.pointSpectralSubspace_eq_span_image_of_hilbertBasis`). In every case
-  its dimension is the number of `k` with `λ k ∈ Ω`, both sides being `0` when there are infinitely
-  many (`LinearPMap.IsFormalAdjoint.finrank_pointSpectralSubspace_of_hilbertBasis`).
-* **The quadratic form below `c`.** On the point-spectral subspace selected by `Set.Iic c`, the
-  quadratic form satisfies `re ⟪A u, u⟫ ≤ c ‖u‖²`
-  (`IsFormalAdjoint.re_inner_le_of_mem_pointSpectralSubspace_Iic_of_hilbertBasis`), and every
-  subspace of the domain on which `re ⟪A u, u⟫ ≤ c ‖u‖²` has dimension at most the number of `k`
-  with `λ k ≤ c`, if that number is finite
-  (`LinearPMap.IsFormalAdjoint.rank_le_ncard_of_hilbertBasis`). Indeed a vector `u` of such a
-  subspace orthogonal to all `b k` with `λ k ≤ c` has
-  `0 ≤ ∑ (λ k - c) ‖⟪b k, u⟫‖² = re ⟪A u, u⟫ - c ‖u‖² ≤ 0` with every term nonnegative, so all its
-  coordinates vanish (`LinearPMap.IsFormalAdjoint.eq_zero_of_re_inner_le_of_hilbertBasis`).
-* **Squeezing.** If the eigenvectors with eigenvalue at most `ε` span a space of dimension at least
-  `N` and those with eigenvalue at most `Λ ≥ ε` one of dimension at most `N`, then there are exactly
-  `N` eigenvalues at most `ε` and none in `(ε, Λ]`
-  (`IsFormalAdjoint.finrank_pointSpectralSubspace_Iic_eq_and_Ioc_eq_bot_of_hilbertBasis`).
-* **Distance below a gap.** If moreover the eigenvalues are nonnegative and none lies in
-  `(ε, Λ]`, then a vector `u` of the domain and its orthogonal projection `Π u` onto the
-  point-spectral subspace selected by `Set.Iic ε` satisfy `Λ ‖u - Π u‖² ≤ re ⟪A u, u⟫`, so for
-  `Λ > 0` the vector `u` is within `(re ⟪A u, u⟫ / Λ) ^ (1 / 2)` of `Π u`
-  (`IsFormalAdjoint.mul_norm_sub_starProjection_sq_le_re_inner_of_hilbertBasis`). Applied to a
-  quasimode, whose quadratic form is small, this places it near the eigenvectors below the gap.
+* *Coordinates of eigenvectors.* An eigenvector of $`A` with eigenvalue $`\mu` is orthogonal to the
+  basis vectors $`b(k)` with $`\lambda(k) \ne \mu`
+  ({forward}`LinearPMap.IsFormalAdjoint.inner_eq_zero_of_mem_graph_of_hilbertBasis`), so every
+  vector of the point-spectral subspace selected by $`\Omega` is orthogonal to the $`b(k)` with
+  $`\lambda(k) \notin \Omega`.
+* *Point-spectral subspaces.* The point-spectral subspace selected by $`\Omega` contains the $`b(k)`
+  with $`\lambda(k) \in \Omega` ({forward}`LinearPMap.mem_pointSpectralSubspace_of_hilbertBasis`).
+  When only finitely many $`\lambda(k)` lie in $`\Omega`, it is the span of these $`b(k)`
+  ({forward}`LinearPMap.IsFormalAdjoint.pointSpectralSubspace_eq_span_image_of_hilbertBasis`). In
+  every case its dimension is the number of $`k` with $`\lambda(k) \in \Omega`, both sides being
+  $`0` when there are infinitely many
+  ({forward}`LinearPMap.IsFormalAdjoint.finrank_pointSpectralSubspace_of_hilbertBasis`).
+* *The quadratic form below $`c`.* On the point-spectral subspace selected by {name}`Set.Iic` $`c`,
+  the quadratic form satisfies $`\operatorname{re}\langle A(u), u\rangle \le c\,\|u\|^2`
+  ({forward (full := LinearPMap.IsFormalAdjoint.re_inner_le_of_mem_pointSpectralSubspace_Iic_of_hilbertBasis)}`IsFormalAdjoint.re_inner_le_of_mem_pointSpectralSubspace_Iic_of_hilbertBasis`),
+  and every subspace of the domain on which
+  $`\operatorname{re}\langle A(u), u\rangle \le c\,\|u\|^2` has dimension at most the number of $`k`
+  with $`\lambda(k) \le c`, if that number is finite
+  ({forward}`LinearPMap.IsFormalAdjoint.rank_le_ncard_of_hilbertBasis`). Indeed a vector $`u` of
+  such a subspace orthogonal to all $`b(k)` with $`\lambda(k) \le c` has
+  $`0 \le \sum_k (\lambda(k) - c)\,\|\langle b(k), u\rangle\|^2 = \operatorname{re}\langle A(u), u\rangle - c\,\|u\|^2 \le 0`
+  with every term nonnegative, so all its coordinates vanish
+  ({forward}`LinearPMap.IsFormalAdjoint.eq_zero_of_re_inner_le_of_hilbertBasis`).
+* *Squeezing.* If the eigenvectors with eigenvalue at most $`\varepsilon` span a space of dimension
+  at least $`N` and those with eigenvalue at most $`\Lambda \ge \varepsilon` one of dimension at
+  most $`N`, then there are exactly $`N` eigenvalues at most $`\varepsilon` and none in
+  $`(\varepsilon, \Lambda]`
+  ({forward (full := LinearPMap.IsFormalAdjoint.finrank_pointSpectralSubspace_Iic_eq_and_Ioc_eq_bot_of_hilbertBasis)}`IsFormalAdjoint.finrank_pointSpectralSubspace_Iic_eq_and_Ioc_eq_bot_of_hilbertBasis`).
+* *Distance below a gap.* If moreover the eigenvalues are nonnegative and none lies in
+  $`(\varepsilon, \Lambda]`, then a vector $`u` of the domain and its orthogonal projection $`\Pi u`
+  onto the point-spectral subspace selected by $`(-\infty, \varepsilon]` satisfy
+  $`\Lambda\,\|u - \Pi(u)\|^2 \le \operatorname{re}\langle A(u), u\rangle`, so for $`\Lambda > 0`
+  the vector $`u` is within $`(\operatorname{re}\langle A(u), u\rangle / \Lambda)^{1/2}` of $`\Pi u`
+  ({forward (full := LinearPMap.IsFormalAdjoint.mul_norm_sub_starProjection_sq_le_re_inner_of_hilbertBasis)}`IsFormalAdjoint.mul_norm_sub_starProjection_sq_le_re_inner_of_hilbertBasis`).
+  Applied to a quasimode, whose quadratic form is small, this places it near the eigenvectors below
+  the gap.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.1 (the min-max principle).
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (counting eigenvalues of the Witten Laplacian through test subspaces).
 -/
 
@@ -73,9 +84,9 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 /-! ### Coordinates of eigenvectors -/
 
-/-- Let `A` be symmetric with a Hilbert basis `b` of eigenvectors, `A (b k) = λ k • b k` with
-`λ k` real. An eigenvector `x` of `A` with eigenvalue `μ` is orthogonal to every `b k` with
-`λ k ≠ μ`. -/
+/-- Let {lean}`A` be symmetric with a Hilbert basis {lean}`b` of eigenvectors,
+$`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real. An eigenvector {lean}`x` of {lean}`A`
+with eigenvalue {lean}`μ` is orthogonal to every {lean}`b k` with $`\lambda(k) \ne \mu`. -/
 theorem IsFormalAdjoint.inner_eq_zero_of_mem_graph_of_hilbertBasis (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) {μ : ℝ} {x : E}
     (hx : (x, (μ : 𝕜) • x) ∈ A.graph) {k : κ} (hk : lam k ≠ μ) : ⟪b k, x⟫_𝕜 = 0 := by
@@ -84,9 +95,10 @@ theorem IsFormalAdjoint.inner_eq_zero_of_mem_graph_of_hilbertBasis (hA : A.IsFor
   exact hA.inner_eq_zero_of_apply_eq_smul (x := ⟨b k, hk'⟩) (y := ⟨x, hxd⟩) hAk
     ((image_iff hxd).2 hx).symm (by exact_mod_cast hk)
 
-/-- Let `A` be symmetric with a Hilbert basis `b` of eigenvectors, `A (b k) = λ k • b k` with
-`λ k` real. Every vector of the point-spectral subspace of `A` selected by `Ω` is orthogonal to the
-basis vectors `b k` with `λ k ∉ Ω`. -/
+/-- Let {lean}`A` be symmetric with a Hilbert basis {lean}`b` of eigenvectors,
+$`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real. Every vector of the point-spectral
+subspace of {lean}`A` selected by {lean}`Ω` is orthogonal to the basis vectors {lean}`b k` with
+$`\lambda(k) \notin \Omega`. -/
 theorem IsFormalAdjoint.inner_eq_zero_of_mem_pointSpectralSubspace_of_hilbertBasis
     (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) {Ω : Set ℝ} {x : E}
@@ -98,17 +110,19 @@ theorem IsFormalAdjoint.inner_eq_zero_of_mem_pointSpectralSubspace_of_hilbertBas
 
 /-! ### Point-spectral subspaces -/
 
-/-- Let `b` be a Hilbert basis of eigenvectors of `A`, `A (b k) = λ k • b k` with `λ k` real. If
-`λ k ∈ Ω`, then `b k` lies in the point-spectral subspace of `A` selected by `Ω`. -/
+/-- Let {lean}`b` be a Hilbert basis of eigenvectors of {lean}`A`,
+$`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real. If $`\lambda(k) \in \Omega`, then
+{lean}`b k` lies in the point-spectral subspace of {lean}`A` selected by {lean}`Ω`. -/
 theorem mem_pointSpectralSubspace_of_hilbertBasis
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) {Ω : Set ℝ} {k : κ}
     (hk : lam k ∈ Ω) : b k ∈ A.pointSpectralSubspace Ω := by
   obtain ⟨hk', hAk⟩ := hb k
   exact mem_pointSpectralSubspace_of_mem_graph hk (hAk ▸ A.mem_graph ⟨b k, hk'⟩)
 
-/-- Let `A` be symmetric with a Hilbert basis `b` of eigenvectors, `A (b k) = λ k • b k` with
-`λ k` real. If only finitely many `λ k` lie in `Ω`, the point-spectral subspace of `A` selected by
-`Ω` is the span of the basis vectors `b k` with `λ k ∈ Ω`. -/
+/-- Let {lean}`A` be symmetric with a Hilbert basis {lean}`b` of eigenvectors,
+$`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real. If only finitely many $`\lambda(k)` lie
+in {lean}`Ω`, the point-spectral subspace of {lean}`A` selected by {lean}`Ω` is the span of the
+basis vectors $`b(k)` with $`\lambda(k) \in \Omega`. -/
 theorem IsFormalAdjoint.pointSpectralSubspace_eq_span_image_of_hilbertBasis
     (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) {Ω : Set ℝ}
@@ -120,10 +134,11 @@ theorem IsFormalAdjoint.pointSpectralSubspace_eq_span_image_of_hilbertBasis
   rintro _ ⟨k, hk, rfl⟩
   exact mem_pointSpectralSubspace_of_hilbertBasis b hb hk
 
-/-- **Multiplicities in an eigenbasis.** Let `A` be symmetric with a Hilbert basis `b` of
-eigenvectors, `A (b k) = λ k • b k` with `λ k` real. The point-spectral subspace of `A` selected by
-`Ω` has dimension the number of `k` with `λ k ∈ Ω`. When there are infinitely many, it is
-infinite-dimensional and both sides are `0`. -/
+/-- *Multiplicities in an eigenbasis.* Let {lean}`A` be symmetric with a Hilbert basis {lean}`b` of
+eigenvectors, $`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real. The point-spectral
+subspace of {lean}`A` selected by {lean}`Ω` has dimension the number of $`k` with
+$`\lambda(k) \in \Omega`. When there are infinitely many, it is infinite-dimensional and both sides
+are $`0`. -/
 theorem IsFormalAdjoint.finrank_pointSpectralSubspace_of_hilbertBasis (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) (Ω : Set ℝ) :
     finrank 𝕜 (A.pointSpectralSubspace Ω) = {k | lam k ∈ Ω}.ncard := by
@@ -135,10 +150,11 @@ theorem IsFormalAdjoint.finrank_pointSpectralSubspace_of_hilbertBasis (hA : A.Is
 
 /-! ### The quadratic form below a level -/
 
-/-- **The quadratic form on the point-spectral subspace below `c`.** Let `A` be symmetric with a
-Hilbert basis `b` of eigenvectors, `A (b k) = λ k • b k` with `λ k` real. Every `u` in the
-point-spectral subspace of `A` selected by `Set.Iic c`, spanned by the eigenvectors with eigenvalue
-at most `c`, satisfies `re ⟪A u, u⟫ ≤ c ‖u‖²`. -/
+/-- *The quadratic form on the point-spectral subspace below {lean}`c`.* Let {lean}`A` be symmetric
+with a Hilbert basis {lean}`b` of eigenvectors, $`A(b(k)) = \lambda(k) \cdot b(k)` with
+$`\lambda(k)` real. Every {lean}`u` in the point-spectral subspace of {lean}`A` selected by
+{lean}`Set.Iic c`, spanned by the eigenvectors with eigenvalue at most {lean}`c`, satisfies
+$`\operatorname{re}\langle A(u), u\rangle \le c\,\|u\|^2`. -/
 theorem IsFormalAdjoint.re_inner_le_of_mem_pointSpectralSubspace_Iic_of_hilbertBasis
     (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) {c : ℝ} (u : A.domain)
@@ -151,9 +167,10 @@ theorem IsFormalAdjoint.re_inner_le_of_mem_pointSpectralSubspace_Iic_of_hilbertB
   · simp [hA.inner_eq_zero_of_mem_pointSpectralSubspace_of_hilbertBasis b hb hu
       (Set.notMem_Iic.2 hk)]
 
-/-- Let `A` be symmetric with a Hilbert basis `b` of eigenvectors, `A (b k) = λ k • b k` with
-`λ k` real. If `u` in the domain is orthogonal to every `b k` with `λ k ≤ c` and
-`re ⟪A u, u⟫ ≤ c ‖u‖²`, then `u = 0`. -/
+/-- Let {lean}`A` be symmetric with a Hilbert basis {lean}`b` of eigenvectors,
+$`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real. If {lean}`u` in the domain is orthogonal
+to every $`b(k)` with $`\lambda(k) \le c` and
+$`\operatorname{re}\langle A(u), u\rangle \le c\,\|u\|^2`, then $`u = 0`. -/
 theorem IsFormalAdjoint.eq_zero_of_re_inner_le_of_hilbertBasis (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) {c : ℝ} (u : A.domain)
     (hu : ∀ k, lam k ≤ c → ⟪b k, (u : E)⟫_𝕜 = 0) (hc : re ⟪A u, (u : E)⟫_𝕜 ≤ c * ‖(u : E)‖ ^ 2) :
@@ -174,12 +191,14 @@ theorem IsFormalAdjoint.eq_zero_of_re_inner_le_of_hilbertBasis (hA : A.IsFormalA
     nlinarith [sq_nonneg ‖⟪b k, (u : E)⟫_𝕜‖, sub_pos.2 hk]
   simpa using h0
 
-/-- **The min-max bound.** Let `A` be symmetric with a Hilbert basis `b` of eigenvectors,
-`A (b k) = λ k • b k` with `λ k` real, and suppose only finitely many `λ k` are at most `c`. Every
-subspace `W` of the domain of `A` on which `re ⟪A u, u⟫ ≤ c ‖u‖²` has dimension at most the number
-of `k` with `λ k ≤ c`, the dimension of the point-spectral subspace selected by `Set.Iic c`
-(`LinearPMap.IsFormalAdjoint.finrank_pointSpectralSubspace_of_hilbertBasis`), on which this bound
-holds (`IsFormalAdjoint.re_inner_le_of_mem_pointSpectralSubspace_Iic_of_hilbertBasis`). -/
+/-- *The min-max bound.* Let {lean}`A` be symmetric with a Hilbert basis {lean}`b` of eigenvectors,
+$`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real, and suppose only finitely many
+$`\lambda(k)` are at most {lean}`c`. Every subspace {lean}`W` of the domain of {lean}`A` on which
+$`\operatorname{re}\langle A(u), u\rangle \le c\,\|u\|^2` has dimension at most the number of $`k`
+with $`\lambda(k) \le c`, the dimension of the point-spectral subspace selected by {lean}`Set.Iic c`
+({name}`LinearPMap.IsFormalAdjoint.finrank_pointSpectralSubspace_of_hilbertBasis`), on which this
+bound holds ({name}`IsFormalAdjoint.re_inner_le_of_mem_pointSpectralSubspace_Iic_of_hilbertBasis`).
+-/
 theorem IsFormalAdjoint.rank_le_ncard_of_hilbertBasis (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) {c : ℝ}
     (hfin : {k | lam k ≤ c}.Finite) {W : Submodule 𝕜 E} (hW : W ≤ A.domain)
@@ -198,11 +217,12 @@ theorem IsFormalAdjoint.rank_le_ncard_of_hilbertBasis (hA : A.IsFormalAdjoint A)
   rw [← finrank_eq_rank, Set.ncard_eq_toFinset_card', Set.toFinset_card]
   exact_mod_cast (LinearMap.finrank_le_finrank_of_injective hφ).trans_eq (by simp)
 
-/-- **Squeezing the eigenvalue count.** Let `A` be symmetric with a Hilbert basis `b` of
-eigenvectors, `A (b k) = λ k • b k` with `λ k` real, let `ε ≤ Λ`, and suppose only finitely many
-`λ k` are at most `Λ`. If the eigenvectors with eigenvalue at most `ε` span a space of dimension at
-least `N` and those with eigenvalue at most `Λ` one of dimension at most `N`, then the former has
-dimension exactly `N` and `A` has no eigenvalue in `(ε, Λ]`. -/
+/-- *Squeezing the eigenvalue count.* Let {lean}`A` be symmetric with a Hilbert basis {lean}`b` of
+eigenvectors, $`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real, let
+$`\varepsilon \le \Lambda`, and suppose only finitely many $`\lambda(k)` are at most {lean}`Λ`. If
+the eigenvectors with eigenvalue at most {lean}`ε` span a space of dimension at least {lean}`N` and
+those with eigenvalue at most {lean}`Λ` one of dimension at most {lean}`N`, then the former has
+dimension exactly {lean}`N` and {lean}`A` has no eigenvalue in $`(\varepsilon, \Lambda]`. -/
 theorem IsFormalAdjoint.finrank_pointSpectralSubspace_Iic_eq_and_Ioc_eq_bot_of_hilbertBasis
     (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) {ε Λ : ℝ} (hεΛ : ε ≤ Λ)
@@ -227,12 +247,13 @@ theorem IsFormalAdjoint.finrank_pointSpectralSubspace_Iic_eq_and_Ioc_eq_bot_of_h
 
 /-! ### Distance to the point-spectral subspace below a gap -/
 
-/-- **Distance to the eigenvectors below a spectral gap.** Let `A` be symmetric with a Hilbert
-basis `b` of eigenvectors, `A (b k) = λ k • b k` with `λ k ≥ 0`, and suppose that `A` has no
-eigenvalue in `(ε, Λ]`. Let `Π` be the orthogonal projection onto the point-spectral subspace
-selected by `Set.Iic ε`, spanned by the eigenvectors with eigenvalue at most `ε`. Then every `u`
-in the domain satisfies `Λ ‖u - Π u‖² ≤ re ⟪A u, u⟫`: a vector whose quadratic form is small
-compared with `Λ ‖u‖²` is close to these eigenvectors. -/
+/-- *Distance to the eigenvectors below a spectral gap.* Let {lean}`A` be symmetric with a Hilbert
+basis {lean}`b` of eigenvectors, $`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k) \ge 0`, and
+suppose that {lean}`A` has no eigenvalue in $`(\varepsilon, \Lambda]`. Let $`\Pi` be the orthogonal
+projection onto the point-spectral subspace selected by {lean}`Set.Iic ε`, spanned by the
+eigenvectors with eigenvalue at most {lean}`ε`. Then every {lean}`u` in the domain satisfies
+$`\Lambda\,\|u - \Pi(u)\|^2 \le \operatorname{re}\langle A(u), u\rangle`: a vector whose quadratic
+form is small compared with $`\Lambda\,\|u\|^2` is close to these eigenvectors. -/
 theorem IsFormalAdjoint.mul_norm_sub_starProjection_sq_le_re_inner_of_hilbertBasis
     (hA : A.IsFormalAdjoint A)
     (hb : ∀ k, ∃ hk : b k ∈ A.domain, A ⟨b k, hk⟩ = (lam k : 𝕜) • b k) (hlam : ∀ k, 0 ≤ lam k)

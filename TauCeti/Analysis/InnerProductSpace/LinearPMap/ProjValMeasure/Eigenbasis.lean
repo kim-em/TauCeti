@@ -12,25 +12,32 @@ import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Eigenbasis
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral integrals in an eigenbasis and anticommutation
 
 This file provides eigenvector, diagonalization, and anticommutation laws for the bounded
-spectral integral `(A.spectralPVM hA).integral`:
+spectral integral {name}`TauCeti.ProjValMeasure.integral` of the spectral measure
+{name}`LinearPMap.spectralPVM` of a self-adjoint $`A`:
 
-* `LinearPMap.spectralPVM_integral_apply_of_apply_eq_smul`: on an eigenvector of `A` with real
-  eigenvalue `r`, `(A.spectralPVM hA).integral g` acts as multiplication by `g r`.
-* `LinearPMap.spectralPVM_proj_apply_of_apply_eq_smul`: on such an eigenvector, the spectral
-  projection of a Borel set `B` acts as multiplication by `1_B(r)`.
-* `LinearPMap.spectralPVM_integral_eq_diagonal`: in any orthonormal eigenbasis of `A`,
-  `(A.spectralPVM hA).integral g` is diagonal with entries `g (lam i)`.
-* `LinearPMap.spectralPVM_integral_apply_of_anticommute`: on an eigenvector of `A` with real
-  eigenvalue `r`, `(A.spectralPVM hA).integral g (γ x) = g (-r) • γ x` when `γ` preserves `D(A)`
-  and anticommutes with `A`.
-* `LinearPMap.mul_spectralPVM_integral_of_anticommute`: when `A` has compact resolvent, any bounded
-  operator preserving `D(A)` and anticommuting with `A` anticommutes with
-  `(A.spectralPVM hA).integral g` for odd `g`.
+* {forward}`LinearPMap.spectralPVM_integral_apply_of_apply_eq_smul`: on an eigenvector of $`A` with
+  real eigenvalue $`r`, $`\operatorname{integral}(\operatorname{spectralPVM}(A, hA), g)` acts as
+  multiplication by $`g(r)`.
+* {forward}`LinearPMap.spectralPVM_proj_apply_of_apply_eq_smul`: on such an eigenvector, the
+  spectral projection of a Borel set $`B` acts as multiplication by $`1_B(r)`.
+* {forward}`LinearPMap.spectralPVM_integral_eq_diagonal`: in any orthonormal eigenbasis of $`A`,
+  $`\operatorname{integral}(\operatorname{spectralPVM}(A, hA), g)` is diagonal with entries
+  $`g(\operatorname{lam}(i))`.
+* {forward}`LinearPMap.spectralPVM_integral_apply_of_anticommute`: on an eigenvector of $`A` with
+  real eigenvalue $`r`,
+  $`\operatorname{integral}(\operatorname{spectralPVM}(A, hA), g)(\gamma(x)) = g(-r) \cdot \gamma(x)`
+  when $`\gamma` preserves $`D(A)` and anticommutes with $`A`.
+* {forward}`LinearPMap.mul_spectralPVM_integral_of_anticommute`: when $`A` has compact resolvent,
+  any bounded operator preserving $`D(A)` and anticommuting with $`A` anticommutes with
+  $`\operatorname{integral}(\operatorname{spectralPVM}(A, hA), g)` for odd $`g`.
 -/
 
 public section
@@ -68,8 +75,8 @@ private theorem spectralPVM_diag_eq_smul_dirac (hA : IsSelfAdjoint A) (x : A.dom
         rw [hkernel, MeasureTheory.integral_smul_measure, ENNReal.toReal_ofReal (sq_nonneg _),
           Complex.real_smul, MeasureTheory.integral_dirac _ r, mul_comm, Complex.ofReal_pow]
 
-/-- On an eigenvector of `A` with real eigenvalue `r`, `(A.spectralPVM hA).integral g` acts as
-scalar multiplication by `g r`. -/
+/-- On an eigenvector of {lean}`A` with real eigenvalue {lean}`r`,
+{lean}`(A.spectralPVM hA).integral g` acts as scalar multiplication by {lean}`g r`. -/
 theorem spectralPVM_integral_apply_of_apply_eq_smul (hA : IsSelfAdjoint A)
     (g : BoundedBorelFunction ℝ) (x : A.domain) {r : ℝ} (hx : A x = (r : ℂ) • (x : H)) :
     (A.spectralPVM hA).integral g (x : H) = g r • (x : H) := by
@@ -82,15 +89,16 @@ theorem spectralPVM_integral_apply_of_apply_eq_smul (hA : IsSelfAdjoint A)
   rw [Filter.EventuallyEq, ae_dirac_eq]
   simp
 
-/-- On an eigenvector `x` of a self-adjoint `A` with real eigenvalue `r`, the spectral projection
-of a Borel set `B` acts as multiplication by `1_B(r)`. -/
+/-- On an eigenvector {lean}`x` of a self-adjoint {lean}`A` with real eigenvalue {lean}`r`, the
+spectral projection of a Borel set {lean}`B` acts as multiplication by $`1_B(r)`. -/
 theorem spectralPVM_proj_apply_of_apply_eq_smul (hA : IsSelfAdjoint A) {B : Set ℝ}
     (hB : MeasurableSet B) (x : A.domain) {r : ℝ} (hx : A x = (r : ℂ) • (x : H)) :
     (A.spectralPVM hA).proj B hB (x : H) = B.indicator (1 : ℝ → ℂ) r • (x : H) := by
   rw [← ProjValMeasure.integral_indicator, spectralPVM_integral_apply_of_apply_eq_smul hA _ x hx]
   simp [BoundedBorelFunction.indicator_apply]
 
-/-- Characterization of `(A.spectralPVM hA).integral` in any orthonormal eigenbasis of `A`. -/
+/-- Characterization of {lean}`(A.spectralPVM hA).integral` in any orthonormal eigenbasis of
+{lean}`A`. -/
 theorem spectralPVM_integral_eq_diagonal (hA : IsSelfAdjoint A)
     {ι : Type*} (b : HilbertBasis ι ℂ H) {lam : ι → ℝ}
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : ℂ) • b i)
@@ -100,9 +108,9 @@ theorem spectralPVM_integral_eq_diagonal (hA : IsSelfAdjoint A)
   obtain ⟨hj, hAj⟩ := hb j
   rw [spectralPVM_integral_apply_of_apply_eq_smul hA g ⟨_, hj⟩ hAj, b.diagonal_apply_self, hm j]
 
-/-- If a bounded operator `γ` preserves `D(A)` and anticommutes with `A` on `D(A)`, then on an
-eigenvector `x` of `A` with real eigenvalue `r`,
-`(A.spectralPVM hA).integral g (γ x) = g (-r) • γ x`. -/
+/-- If a bounded operator {lean}`γ` preserves $`D(A)` and anticommutes with {lean}`A` on $`D(A)`,
+then on an eigenvector {lean}`x` of {lean}`A` with real eigenvalue {lean}`r`,
+{lean}`(A.spectralPVM hA).integral g (γ x) = g (-r) • γ x`. -/
 theorem spectralPVM_integral_apply_of_anticommute (hA : IsSelfAdjoint A)
     {γ : H →L[ℂ] H} (hγdom : ∀ x ∈ A.domain, γ x ∈ A.domain)
     (hγA : ∀ x : A.domain, γ (A x) = -A ⟨γ x, hγdom x x.property⟩)
@@ -112,9 +120,10 @@ theorem spectralPVM_integral_apply_of_anticommute (hA : IsSelfAdjoint A)
   rw [← Complex.ofReal_neg] at hγeig
   exact spectralPVM_integral_apply_of_apply_eq_smul hA g ⟨γ x, hγdom x x.property⟩ hγeig
 
-/-- **Anticommutation with odd functions.** If `A` has compact resolvent and a bounded operator
-`γ` preserves the domain of `A` and anticommutes with `A` on `D(A)`, then `γ` anticommutes with
-`(A.spectralPVM hA).integral g` for every bounded Borel odd function `g`. -/
+/-- *Anticommutation with odd functions.* If {lean}`A` has compact resolvent and a bounded operator
+{lean}`γ` preserves the domain of {lean}`A` and anticommutes with {lean}`A` on $`D(A)`, then
+{lean}`γ` anticommutes with {lean}`(A.spectralPVM hA).integral g` for every bounded Borel odd
+function {lean}`g`. -/
 theorem mul_spectralPVM_integral_of_anticommute (hA : IsSelfAdjoint A) (h : A.HasCompactResolvent)
     {γ : H →L[ℂ] H} (hγdom : ∀ x ∈ A.domain, γ x ∈ A.domain)
     (hγA : ∀ x : A.domain, γ (A x) = -A ⟨γ x, hγdom x x.property⟩)

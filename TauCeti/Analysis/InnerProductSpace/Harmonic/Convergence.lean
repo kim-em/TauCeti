@@ -12,27 +12,30 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Basic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Converse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally uniform limits of harmonic functions
 
-Let `E` be a finite-dimensional real inner product space. This file proves that a locally uniform
-limit of harmonic functions on an open set `U`, with values in a finite-dimensional real normed
-space, is harmonic. For real-valued functions, the limit is continuous and inherits the
-mean-value property on small balls, so it is harmonic by the converse of the mean-value property
-(`TauCeti.harmonicOnNhd_of_setAverage_ball_eq`). The general case follows by taking coordinates
-in a basis of the codomain.
+Let $`E` be a finite-dimensional real inner product space. This file proves that a locally uniform
+limit of harmonic functions on an open set $`U`, with values in a finite-dimensional real normed
+space, is harmonic. For real-valued functions, the limit is continuous and inherits the mean-value
+property on small balls, so it is harmonic by the converse of the mean-value property
+({name}`TauCeti.harmonicOnNhd_of_setAverage_ball_eq`). The general case follows by taking
+coordinates in a basis of the codomain.
 
 ## Main declarations
 
-* `TauCeti.harmonicOnNhd_of_tendstoLocallyUniformlyOn`: a locally uniform limit of harmonic
+* {forward}`TauCeti.harmonicOnNhd_of_tendstoLocallyUniformlyOn`: a locally uniform limit of harmonic
   functions is harmonic.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 2.8.
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3.
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3.
 -/
 
 public section
@@ -44,7 +47,7 @@ open InnerProductSpace MeasureTheory Metric Set Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} {U : Set E}
 
-/-- The real-valued case of `harmonicOnNhd_of_tendstoLocallyUniformlyOn`. -/
+/-- The real-valued case of {forward}`harmonicOnNhd_of_tendstoLocallyUniformlyOn`. -/
 private theorem harmonicOnNhd_of_tendstoLocallyUniformlyOn_real {F : ι → E → ℝ} {f : E → ℝ}
     {p : Filter ι} [p.NeBot] (hU : IsOpen U)
     (hF : ∀ᶠ i in p, HarmonicOnNhd (F i) U) (hlim : TendstoLocallyUniformlyOn F f p U) :
@@ -84,10 +87,10 @@ private theorem harmonicOnNhd_of_tendstoLocallyUniformlyOn_real {F : ι → E �
     (havg.congr' (hF.mono fun i hi ↦ HarmonicOnNhd.setAverage_ball_eq (hi.mono hrU) hr.1))
     (hunif.tendsto_at (mem_closedBall_self hr.1.le))
 
-/-- **Locally uniform limits of harmonic functions are harmonic.** Let `F` be a
-finite-dimensional real normed space. If eventually along a nontrivial filter `p` the functions
-`g i : E → F` are harmonic on the open set `U`, and `g i` tends to `f` locally uniformly on `U`,
-then `f` is harmonic on `U`. -/
+/-- *Locally uniform limits of harmonic functions are harmonic.* Let {lean}`F` be a
+finite-dimensional real normed space. If eventually along a nontrivial filter {lean}`p` the
+functions $`g i : E \to F` are harmonic on the open set {lean}`U`, and $`g(i)` tends to {lean}`f`
+locally uniformly on {lean}`U`, then {lean}`f` is harmonic on {lean}`U`. -/
 theorem harmonicOnNhd_of_tendstoLocallyUniformlyOn {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] {g : ι → E → F} {f : E → F} {p : Filter ι}
     [p.NeBot] (hU : IsOpen U) (hg : ∀ᶠ i in p, HarmonicOnNhd (g i) U)

@@ -9,55 +9,61 @@ public import TauCeti.Analysis.InnerProductSpace.Harmonic.SemicontinuousSubharmo
 import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.MeanValueInequality
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subharmonicity from the sub-mean-value inequality on small balls
 
-Let `E` be a finite-dimensional real inner product space with its volume measure. A function
-`u : E → EReal` is subharmonic on `U` in the sense of `TauCeti.ESubharmonicOn` when it is upper
-semicontinuous, never `⊤`, and satisfies the sub-mean-value inequality on every sphere whose closed
-ball lies in `U`. This file shows that a local condition on small balls suffices: if at
-every interior point `x` of `U` the value `u x` is at most the mean of `u` over `ball x r` for
-arbitrarily small radii `r > 0`, the mean being taken with the extended-real integral
-`MeasureTheory.erealIntegral`, then `u` is subharmonic on `U`
-(`UpperSemicontinuousOn.eSubharmonicOn_of_frequently_mul_le_erealIntegral_ball`). This is the
-implication d) ⇒ b) of Demailly's Theorem-Definition 4.12. For continuous real-valued functions the
-hypothesis is the defining property of `TauCeti.SubharmonicOn`, and the agreement of the two
-notions is `TauCeti.eSubharmonicOn_coe_iff`.
+Let $`E` be a finite-dimensional real inner product space with its volume measure. A function
+$`u : E \to \operatorname{EReal}` is subharmonic on $`U` in the sense of
+{name}`TauCeti.ESubharmonicOn` when it is upper semicontinuous, never {lean}`(⊤ : EReal)`, and
+satisfies the sub-mean-value inequality on every sphere whose closed ball lies in $`U`. This file
+shows that a local condition on small balls suffices: if at every interior point $`x` of $`U` the
+value $`u(x)` is at most the mean of $`u` over $`\operatorname{ball}(x, r)` for arbitrarily small
+radii $`r > 0`, the mean being taken with the extended-real integral
+{name}`MeasureTheory.erealIntegral`, then $`u` is subharmonic on $`U`
+({forward}`UpperSemicontinuousOn.eSubharmonicOn_of_frequently_mul_le_erealIntegral_ball`). This is
+the implication d) ⇒ b) of Demailly's Theorem-Definition 4.12. For continuous real-valued functions
+the hypothesis is the defining property of {name}`TauCeti.SubharmonicOn`, and the agreement of the
+two notions is {name}`TauCeti.eSubharmonicOn_coe_iff`.
 
 The proof goes through the comparison principle on a ball
-(`UpperSemicontinuousOn.le_of_le_sphere_of_frequently_mul_le_erealIntegral_ball`): such a `u` lies
-below every harmonic function `h` that dominates it on the boundary sphere. If not, `u - h` is
-positive somewhere inside, and for small `ε > 0` the upper semicontinuous function
-`u - h + ε ‖· - c‖²` attains its maximum over the closed ball at an interior point `z₀`. On a small
-ball about `z₀` it lies below its value at `z₀`, so the sub-mean-value inequality for `u` and the
-mean-value property of `h` force the mean of `‖· - c‖²` over that ball to be at most its value at
-`z₀`. But `‖· - c‖²` has Laplacian `2n > 0`, so its mean over every ball exceeds its value at the
-centre (`TauCeti.mul_le_setIntegral_ball_add_of_neg_le_laplacian`). The quadratic perturbation
-makes the inequality strict, so no measure-theoretic analysis of the set where the maximum is
-attained is needed.
+({forward}`UpperSemicontinuousOn.le_of_le_sphere_of_frequently_mul_le_erealIntegral_ball`): such a
+$`u` lies below every harmonic function $`h` that dominates it on the boundary sphere. If not,
+$`u - h` is positive somewhere inside, and for small $`\varepsilon > 0` the upper semicontinuous
+function $`u - h + \varepsilon \|\cdot - c\|^2` attains its maximum over the closed ball at an
+interior point $`z_0`. On a small ball about $`z_0` it lies below its value at $`z_0`, so the
+sub-mean-value inequality for $`u` and the mean-value property of $`h` force the mean of
+$`\|\cdot - c\|^2` over that ball to be at most its value at $`z_0`. But $`\|\cdot - c\|^2` has
+Laplacian $`2n > 0`, so its mean over every ball exceeds its value at the centre
+({name}`TauCeti.mul_le_setIntegral_ball_add_of_neg_le_laplacian`). The quadratic perturbation makes
+the inequality strict, so no measure-theoretic analysis of the set where the maximum is attained is
+needed.
 
 The sub-mean-value inequality on a sphere then follows from the comparison principle against the
-harmonic extensions of the continuous majorants of `u` on the sphere
-(`TauCeti.mul_le_erealIntegral_toSphere_of_forall_le_of_harmonicOnNhd`), since the integral of `u`
-over the sphere is the infimum of the integrals of those majorants
-(`UpperSemicontinuous.erealIntegral_eq_iInf_integral`).
+harmonic extensions of the continuous majorants of $`u` on the sphere
+({forward}`TauCeti.mul_le_erealIntegral_toSphere_of_forall_le_of_harmonicOnNhd`), since the integral
+of $`u` over the sphere is the infimum of the integrals of those majorants
+({name}`UpperSemicontinuous.erealIntegral_eq_iInf_integral`).
 
 ## Main declarations
 
-* `TauCeti.mul_le_erealIntegral_toSphere_of_forall_le_of_harmonicOnNhd`: an upper semicontinuous
-  function, never `⊤` on a sphere, that lies at the centre below every harmonic function dominating
-  it on the sphere satisfies the sub-mean-value inequality on that sphere.
-* `UpperSemicontinuousOn.le_of_le_sphere_of_frequently_mul_le_erealIntegral_ball`: the comparison
-  principle on a ball for an upper semicontinuous function with the sub-mean-value inequality on
-  small balls.
-* `UpperSemicontinuousOn.eSubharmonicOn_of_frequently_mul_le_erealIntegral_ball`: the
+* {forward}`TauCeti.mul_le_erealIntegral_toSphere_of_forall_le_of_harmonicOnNhd`: an upper
+  semicontinuous function, never {lean}`(⊤ : EReal)` on a sphere, that lies at the centre below
+  every harmonic function dominating it on the sphere satisfies the sub-mean-value inequality on
+  that sphere.
+* {forward}`UpperSemicontinuousOn.le_of_le_sphere_of_frequently_mul_le_erealIntegral_ball`: the
+  comparison principle on a ball for an upper semicontinuous function with the sub-mean-value
+  inequality on small balls.
+* {forward}`UpperSemicontinuousOn.eSubharmonicOn_of_frequently_mul_le_erealIntegral_ball`: the
   sub-mean-value inequality on the balls of arbitrarily small radius about each interior point
   suffices for subharmonicity.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4,
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4,
   Theorem-Definition 4.12, d) ⇒ b).
 -/
 
@@ -70,10 +76,11 @@ open InnerProductSpace Laplacian MeasureTheory Metric Set Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {u : E → EReal} {U : Set E}
 
-/-- **The sub-mean-value inequality on a sphere from harmonic majorants.** Let `u : E → EReal` be
-upper semicontinuous on `sphere x r`, `0 < r`, and never `⊤` there. If `u x ≤ h x` for every
-function `h` harmonic on `ball x r` and continuous on `closedBall x r` that dominates `u` on the
-sphere, then `u` satisfies the sub-mean-value inequality on the sphere of radius `r` about `x`. -/
+/-- *The sub-mean-value inequality on a sphere from harmonic majorants.* Let {lean}`u : E → EReal`
+be upper semicontinuous on {lean}`sphere x r`, $`0 < r`, and never {lean}`(⊤ : EReal)` there. If
+$`u x \le h x` for every function $`h` harmonic on {lean}`ball x r` and continuous on
+{lean}`closedBall x r` that dominates {lean}`u` on the sphere, then {lean}`u` satisfies the
+sub-mean-value inequality on the sphere of radius {lean}`r` about {lean}`x`. -/
 theorem mul_le_erealIntegral_toSphere_of_forall_le_of_harmonicOnNhd {x : E} {r : ℝ} (hr : 0 < r)
     (hu : UpperSemicontinuousOn u (sphere x r)) (htop : ∀ y ∈ sphere x r, u y ≠ ⊤)
     (hcomp : ∀ h : E → ℝ, HarmonicOnNhd h (ball x r) → ContinuousOn h (closedBall x r) →
@@ -84,10 +91,10 @@ theorem mul_le_erealIntegral_toSphere_of_forall_le_of_harmonicOnNhd {x : E} {r :
     rw [EReal.coe_mul]
     exact mul_le_mul_of_nonneg_left (hcomp h hh hhc hle) (EReal.coe_nonneg.2 measureReal_nonneg)
 
-/-- A function lying below `h - ε ‖· - c‖²` on `ball z₀ ρ`, with `h` harmonic and `ε > 0`, and
-equal to it at `z₀`, violates the sub-mean-value inequality on that ball: the quadratic term has
-Laplacian `2nε`, so the mean of the majorant over the ball is strictly smaller than its value at the
-centre. -/
+/-- A function lying below $`h - \varepsilon \|\cdot - c\|^2` on {lean}`ball z₀ ρ`, with {lean}`h`
+harmonic and $`\varepsilon > 0`, and equal to it at {lean}`z₀`, violates the sub-mean-value
+inequality on that ball: the quadratic term has Laplacian $`2n\varepsilon`, so the mean of the
+majorant over the ball is strictly smaller than its value at the centre. -/
 private lemma erealIntegral_ball_lt_mul_of_le_sub_mul_norm_sub_sq [Nontrivial E] {z₀ c : E}
     {ρ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε) {h : E → ℝ} (hh : HarmonicOnNhd h (closedBall z₀ ρ))
     (hle : ∀ z ∈ ball z₀ ρ, u z ≤ ((h z - ε * ‖z - c‖ ^ 2 : ℝ) : EReal))
@@ -131,10 +138,11 @@ private lemma erealIntegral_ball_lt_mul_of_le_sub_mul_norm_sub_sq [Nontrivial E]
   nlinarith [mul_lt_mul_of_pos_left hI hε]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- If `u` is upper semicontinuous on `closedBall c r`, never `⊤` on `ball c r`, and lies below the
-continuous function `h` on `sphere c r` but not at some point of the closed ball, then for some
-`ε > 0` and real `M` the function `u` lies below `M + h - ε ‖· - c‖²` on the closed ball, with
-equality at a point of the open ball: a maximum point of `u - h + ε ‖· - c‖²`. -/
+/-- If {lean}`u` is upper semicontinuous on {lean}`closedBall c r`, never {lean}`(⊤ : EReal)` on
+{lean}`ball c r`, and lies below the continuous function {lean}`h` on {lean}`sphere c r` but not at
+some point of the closed ball, then for some $`\varepsilon > 0` and real $`M` the function {lean}`u`
+lies below $`M + h - \varepsilon \|\cdot - c\|^2` on the closed ball, with equality at a point of
+the open ball: a maximum point of $`u - h + \varepsilon \|\cdot - c\|^2`. -/
 private lemma exists_forall_le_add_sub_mul_norm_sub_sq {c : E} {r : ℝ}
     (hu : UpperSemicontinuousOn u (closedBall c r)) (htop : ∀ y ∈ ball c r, u y ≠ ⊤)
     {h : E → ℝ} (hhc : ContinuousOn h (closedBall c r)) (hle : ∀ y ∈ sphere c r, u y ≤ h y)
@@ -194,11 +202,12 @@ private lemma exists_forall_le_add_sub_mul_norm_sub_sq {c : E} {r : ℝ}
     congr 1
     ring
 
-/-- **The comparison principle on a ball, for the sub-mean-value inequality on small balls.**
-Let `u : E → EReal` be upper semicontinuous on `closedBall c r` and never `⊤` on `ball c r`, and
-suppose that at every point `y` of the open ball, `u y` is at most the mean of `u` over the balls
-about `y` of arbitrarily small radius. Then `u` lies below every function harmonic on `ball c r`
-and continuous on `closedBall c r` that dominates it on `sphere c r`. -/
+/-- *The comparison principle on a ball, for the sub-mean-value inequality on small balls.* Let
+{lean}`u : E → EReal` be upper semicontinuous on {lean}`closedBall c r` and never
+{lean}`(⊤ : EReal)` on {lean}`ball c r`, and suppose that at every point {lean}`y` of the open ball,
+{lean}`u y` is at most the mean of {lean}`u` over the balls about {lean}`y` of arbitrarily small
+radius. Then {lean}`u` lies below every function harmonic on {lean}`ball c r` and continuous on
+{lean}`closedBall c r` that dominates it on {lean}`sphere c r`. -/
 theorem _root_.UpperSemicontinuousOn.le_of_le_sphere_of_frequently_mul_le_erealIntegral_ball
     [Nontrivial E] {c : E} {r : ℝ} (hu : UpperSemicontinuousOn u (closedBall c r))
     (htop : ∀ y ∈ ball c r, u y ≠ ⊤)
@@ -222,10 +231,10 @@ theorem _root_.UpperSemicontinuousOn.le_of_le_sphere_of_frequently_mul_le_erealI
       hkey z (hρb.trans ball_subset_closedBall (ball_subset_closedBall hz))
   · simpa only [Pi.add_apply, add_sub_assoc] using hz₀eq
 
-/-- **The local criterion for subharmonicity on balls.** An upper semicontinuous function
-`u : E → EReal`, never `⊤` on `U`, such that at every interior point `x` of `U` the value `u x` is
-at most the mean of `u` over the balls about `x` of arbitrarily small radius, is subharmonic on
-`U`. -/
+/-- *The local criterion for subharmonicity on balls.* An upper semicontinuous function
+{lean}`u : E → EReal`, never {lean}`(⊤ : EReal)` on {lean}`U`, such that at every interior point
+$`x` of {lean}`U` the value $`u(x)` is at most the mean of {lean}`u` over the balls about $`x` of
+arbitrarily small radius, is subharmonic on {lean}`U`. -/
 theorem _root_.UpperSemicontinuousOn.eSubharmonicOn_of_frequently_mul_le_erealIntegral_ball
     (hu : UpperSemicontinuousOn u U) (htop : ∀ x ∈ U, u x ≠ ⊤)
     (hmean : ∀ x ∈ interior U, ∃ᶠ r : ℝ in 𝓝[>] 0,

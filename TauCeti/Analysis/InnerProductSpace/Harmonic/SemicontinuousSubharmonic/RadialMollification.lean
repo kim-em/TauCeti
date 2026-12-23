@@ -11,53 +11,57 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Calculus.BumpFunction.Radial
 import TauCeti.Analysis.Convolution.Basic
 import TauCeti.Analysis.Convolution.Radial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial mollifications of subharmonic functions
 
-A **radial mollifier** is a nonnegative kernel `ρ` of integral `1`, supported in `ball 0 R`,
-whose value `ρ y` depends only on `‖y‖`. A lower bound for the means of `f` over the spheres
-about `x` of radius less than `R` bounds the mollification `(ρ ⋆ f) x`
-(`Function.IsRadial.le_convolution_lsmul_of_mul_le_integral_toSphere`).
+A *radial mollifier* is a nonnegative kernel $`\rho` of integral $`1`, supported in
+$`\operatorname{ball}(0, R)`, whose value $`\rho y` depends only on $`\|y\|`. A lower bound for the
+means of $`f` over the spheres about $`x` of radius less than $`R` bounds the mollification
+$`(\rho \star f)(x)` ({name}`Function.IsRadial.le_convolution_lsmul_of_mul_le_integral_toSphere`).
 
-On an inner product space, for an upper semicontinuous subharmonic function `u : E → EReal`
-(`TauCeti.ESubharmonicOn`, with values in `[-∞, ∞)` and the sub-mean-value inequality on
-spheres), the mollifications of its real part `v = fun y ↦ (u y).toReal` by radial mollifiers lie
-above it,
+On an inner product space, for an upper semicontinuous subharmonic function
+$`u : E \to \operatorname{EReal}` ({name}`TauCeti.ESubharmonicOn`, with values in
+$`[-\infty, \infty)` and the sub-mean-value inequality on spheres), the mollifications of its real
+part $`v = y \mapsto \operatorname{toReal}(u(y))` by radial mollifiers lie above it,
 
-`u x ≤ (ρ ⋆ v) x` whenever `ball x R ⊆ U`
+$`u(x) \le (\rho \star v)(x)` whenever $`\operatorname{ball}(x, R) \subseteq U`
 
-(`TauCeti.ESubharmonicOn.le_convolution_lsmul_toReal`). The real part replaces `-∞` by `0`,
-which only increases it. When moreover `u ≠ -∞` almost everywhere on `U`, upper semicontinuity
-bounds the mollifications from above near `x`, and as the supports of the mollifiers shrink to
-`0`, the mollifications converge to `u x` from above in `EReal`, also at points where `u x = -∞`
-(`TauCeti.ESubharmonicOn.tendsto_convolution_lsmul_toReal`). With the smooth radial kernels of
-`MeasureTheory.Measure.exists_contDiff_radial_mollifier` this gives the regularisation of `u`:
-mollifications `ρ n ⋆ v` by smooth kernels, lying above `u` and converging to it at every point
-of `U` (`TauCeti.ESubharmonicOn.exists_contDiff_radial_tendsto_convolution_lsmul_toReal`).
+({forward}`TauCeti.ESubharmonicOn.le_convolution_lsmul_toReal`). The real part replaces $`-\infty`
+by $`0`, which only increases it. When moreover $`u \ne -\infty` almost everywhere on $`U`, upper
+semicontinuity bounds the mollifications from above near $`x`, and as the supports of the mollifiers
+shrink to $`0`, the mollifications converge to $`u(x)` from above in {name}`EReal`, also at points
+where $`u x = -\infty` ({forward}`TauCeti.ESubharmonicOn.tendsto_convolution_lsmul_toReal`). With
+the smooth radial kernels of {name}`MeasureTheory.Measure.exists_contDiff_radial_mollifier` this
+gives the regularisation of $`u`: mollifications $`\rho(n) \star v` by smooth kernels, lying above
+$`u` and converging to it at every point of $`U`
+({forward}`TauCeti.ESubharmonicOn.exists_contDiff_radial_tendsto_convolution_lsmul_toReal`).
 
-The hypotheses on `u` beyond subharmonicity, local integrability of `v` (which makes the
-convolutions exist) and `u ≠ -∞` almost everywhere, hold for every subharmonic function on a
-connected open set that is not identically `-∞` (Demailly, Theorem 4.17). The second cannot be
-dropped from the convergence: the constant `-∞` is subharmonic, its real part is `0`, and so are
-all its mollifications.
+The hypotheses on $`u` beyond subharmonicity, local integrability of $`v` (which makes the
+convolutions exist) and $`u \ne -\infty` almost everywhere, hold for every subharmonic function on a
+connected open set that is not identically $`-\infty` (Demailly, Theorem 4.17). The second cannot be
+dropped from the convergence: the constant $`-\infty` is subharmonic, its real part is $`0`, and so
+are all its mollifications.
 
-These facts let identities proved for the mollifications `ρ n ⋆ v`, which are smooth where they
-only see `v` inside `U`, pass to the limit; for instance Green's representation formula on a ball,
-whose limit is the Riesz representation of `u`.
+These facts let identities proved for the mollifications $`\rho(n) \star v`, which are smooth where
+they only see $`v` inside $`U`, pass to the limit; for instance Green's representation formula on a
+ball, whose limit is the Riesz representation of $`u`.
 
 ## Main declarations
 
-* `TauCeti.ESubharmonicOn.le_convolution_lsmul_toReal`: radial mollifications of the real part
-  of a subharmonic function lie above it.
-* `TauCeti.ESubharmonicOn.tendsto_convolution_lsmul_toReal`: they converge to it pointwise as
-  the supports of the mollifiers shrink to `0`.
-* `TauCeti.ESubharmonicOn.exists_contDiff_radial_tendsto_convolution_lsmul_toReal`: the
+* {forward}`TauCeti.ESubharmonicOn.le_convolution_lsmul_toReal`: radial mollifications of the real
+  part of a subharmonic function lie above it.
+* {forward}`TauCeti.ESubharmonicOn.tendsto_convolution_lsmul_toReal`: they converge to it pointwise
+  as the supports of the mollifiers shrink to $`0`.
+* {forward}`TauCeti.ESubharmonicOn.exists_contDiff_radial_tendsto_convolution_lsmul_toReal`: the
   regularisation by a sequence of smooth radial mollifiers.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, Theorems 4.17
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, Theorems 4.17
   and 4.18.
 -/
 
@@ -73,10 +77,11 @@ section Subharmonic
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {u : E → EReal} {U : Set E} {ρ : E → ℝ} {x : E} {R : ℝ}
 
-/-- **Radial mollifications lie above a subharmonic function.** Let `u` be subharmonic on `U` in
-the sense of functions with values in `[-∞, ∞)`, and let `ρ` be a nonnegative radial kernel of
-integral `1` supported in `ball 0 R`, with `ball x R ⊆ U`. If the mollification at `x` of the real
-part `v = fun y ↦ (u y).toReal` of `u` exists, then `u x ≤ (ρ ⋆ v) x`. -/
+/-- *Radial mollifications lie above a subharmonic function.* Let {lean}`u` be subharmonic on
+{lean}`U` in the sense of functions with values in $`[-\infty, \infty)`, and let {lean}`ρ` be a
+nonnegative radial kernel of integral $`1` supported in {lean}`ball 0 R`, with {lean}`ball x R ⊆ U`.
+If the mollification at {lean}`x` of the real part $`v = y \mapsto \operatorname{toReal}(u(y))` of
+{lean}`u` exists, then $`u(x) \le (\rho \star v)(x)`. -/
 theorem ESubharmonicOn.le_convolution_lsmul_toReal (hu : ESubharmonicOn u U)
     (hρr : ρ.IsRadial) (hρs : Function.support ρ ⊆ ball 0 R)
     (hρ0 : ∀ y, 0 ≤ ρ y) (hρ1 : ∫ y, ρ y = 1) (hxR : ball x R ⊆ U)
@@ -113,11 +118,12 @@ theorem ESubharmonicOn.le_convolution_lsmul_toReal (hu : ESubharmonicOn u U)
 
 variable {ι : Type*} {l : Filter ι} {ρ : ι → E → ℝ}
 
-/-- **Radial mollifications converge to a subharmonic function.** Let `u` be subharmonic on an
-open set `U` in the sense of functions with values in `[-∞, ∞)`, with `u ≠ -∞` almost everywhere
-on `U`, and let `x ∈ U`. Let `ρ i` be nonnegative radial kernels of integral `1` whose supports
-shrink to `0`, such that the mollifications `(ρ i ⋆ v) x` of the real part
-`v = fun y ↦ (u y).toReal` exist. Then `(ρ i ⋆ v) x` tends to `u x` in `EReal`, from above. -/
+/-- *Radial mollifications converge to a subharmonic function.* Let {lean}`u` be subharmonic on an
+open set {lean}`U` in the sense of functions with values in $`[-\infty, \infty)`, with
+$`u \ne -\infty` almost everywhere on {lean}`U`, and let $`x \in U`. Let $`\rho i` be nonnegative
+radial kernels of integral $`1` whose supports shrink to $`0`, such that the mollifications
+$`(\rho(i) \star v)(x)` of the real part $`v = y \mapsto \operatorname{toReal}(u(y))` exist. Then
+$`(\rho(i) \star v)(x)` tends to {lean}`u x` in {name}`EReal`, from above. -/
 theorem ESubharmonicOn.tendsto_convolution_lsmul_toReal (hu : ESubharmonicOn u U)
     (hU : IsOpen U) (hx : x ∈ U) (hbot : ∀ᵐ y, y ∈ U → u y ≠ ⊥)
     (hρr : ∀ᶠ i in l, (ρ i).IsRadial) (hρ0 : ∀ᶠ i in l, ∀ y, 0 ≤ ρ i y)
@@ -146,12 +152,14 @@ theorem ESubharmonicOn.tendsto_convolution_lsmul_toReal (hu : ESubharmonicOn u U
     with i h0 h1 hi hs
   exact (EReal.coe_le_coe_iff.2 (convolution_lsmul_le_of_ae_le hs h0 h1 hi hae)).trans_lt hc'c
 
-/-- **Regularisation of a subharmonic function by smooth radial mollifiers.** Let `u` be
-subharmonic on an open set `U` in the sense of functions with values in `[-∞, ∞)`, with
-`u ≠ -∞` almost everywhere on `U` and real part `v = fun y ↦ (u y).toReal` locally integrable on
-`U`. There are smooth nonnegative radial kernels `ρ n` of integral `1` supported in
-`ball 0 (1 / (n + 1))` such that `u x ≤ (ρ n ⋆ v) x` whenever `closedBall x (1 / (n + 1)) ⊆ U`,
-and `(ρ n ⋆ v) x` tends to `u x` from above in `EReal` at every `x ∈ U`. -/
+/-- *Regularisation of a subharmonic function by smooth radial mollifiers.* Let {lean}`u` be
+subharmonic on an open set {lean}`U` in the sense of functions with values in $`[-\infty, \infty)`,
+with $`u \ne -\infty` almost everywhere on {lean}`U` and real part
+$`v = y \mapsto \operatorname{toReal}(u(y))` locally integrable on {lean}`U`. There are smooth
+nonnegative radial kernels $`\rho n` of integral $`1` supported in
+{forward_lean}`ball 0 (1 / (n + 1))` such that $`u(x) \le (\rho(n) \star v)(x)` whenever
+$`\operatorname{closedBall}(x, 1 / (n + 1)) \subseteq U`, and $`(\rho(n) \star v)(x)` tends to
+$`u(x)` from above in {name}`EReal` at every $`x \in U`. -/
 theorem ESubharmonicOn.exists_contDiff_radial_tendsto_convolution_lsmul_toReal
     (hu : ESubharmonicOn u U) (hU : IsOpen U) (hbot : ∀ᵐ y, y ∈ U → u y ≠ ⊥)
     (hloc : LocallyIntegrableOn (fun y ↦ (u y).toReal) U) :

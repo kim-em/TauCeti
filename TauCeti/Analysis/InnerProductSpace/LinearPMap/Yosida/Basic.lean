@@ -8,29 +8,32 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Resolvent
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.Yosida
 public import Mathlib.Analysis.Normed.Group.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Imaginary-shift Yosida approximations of self-adjoint operators
 
-For a self-adjoint partial operator `A` and real `r`, set
-`A_r = -r² R(ir) - ir I`. The positive and negative shifts are obtained by choosing `r`
+For a self-adjoint partial operator $`A` and real $`r`, set
+$`A_r = -r^2 R(ir) - ir I`. The positive and negative shifts are obtained by choosing $`r`
 positive or negative. Their average is self-adjoint, and these averages commute pairwise.
-The scaled resolvents `ir R(ir)` converge strongly to the identity as `|r|` tends to infinity;
-hence the approximants converge to `A` on its domain. The estimates include the zero Hilbert
+The scaled resolvents $`ir R(ir)` converge strongly to the identity as $`|r|` tends to infinity;
+hence the approximants converge to $`A` on its domain. The estimates include the zero Hilbert
 space. No spectral measure is required.
 
 ## Provenance
 
-Adapted and generalized from
-`ForTauCeti/Analysis/InnerProductSpace/LinearPMap/YosidaApproximation.lean` in the Kitware DKPS
+Adapted and generalized from the file
+ForTauCeti/Analysis/InnerProductSpace/LinearPMap/YosidaApproximation.lean in the Kitware DKPS
 formalization (Jon Crall and Claude Opus 5, Apache-2.0). That file adapts the definitions and
-approximation arguments from Spectra's `YosidaHille/Approximation/{Helpers,Defs}.lean`,
-commit `8dbaaf6728d1342ae16acf79fd7eef7c59b37e63`. Original notice: Copyright (c) 2026
-Spectra Formalization Project; Authors: Adam Bornemann; Apache-2.0.
+approximation arguments from Spectra's the files Helpers.lean and Defs.lean in the
+YosidaHille/Approximation directory, commit 8dbaaf6728d1342ae16acf79fd7eef7c59b37e63. Original
+notice: Copyright (c) 2026 Spectra Formalization Project; Authors: Adam Bornemann; Apache-2.0.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I*, Chapter VIII.
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I_, Chapter VIII.
 -/
 
 public section
@@ -45,17 +48,17 @@ section NormedSpace
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
 variable (A : H →ₗ.[ℂ] H)
 
-/-- The imaginary-shift Yosida approximation `-r² R(ir) - ir I`. -/
+/-- The imaginary-shift Yosida approximation $`-r^2 R(ir) - ir I`. -/
 noncomputable def imaginaryYosidaApproximation (r : ℝ) : H →L[ℂ] H :=
   LinearPMap.yosidaApproximation A (I * r)
 
-/-- The imaginary-shift approximation is the generic Yosida approximation at `ir`. -/
+/-- The imaginary-shift approximation is the generic Yosida approximation at $`ir`. -/
 theorem imaginaryYosidaApproximation_eq_yosidaApproximation (r : ℝ) :
     A.imaginaryYosidaApproximation r = A.yosidaApproximation (I * r) := by
   rw [imaginaryYosidaApproximation]
 
-/-- The average of the positive- and negative-shift approximations; self-adjoint when `A` is
-(see `IsSelfAdjoint.isSelfAdjoint_symmetricYosidaApproximation`). -/
+/-- The average of the positive- and negative-shift approximations; self-adjoint when {lean}`A` is
+(see {forward}`IsSelfAdjoint.isSelfAdjoint_symmetricYosidaApproximation`). -/
 noncomputable def symmetricYosidaApproximation (r : ℝ) : H →L[ℂ] H :=
   (-((r : ℂ) ^ 2 / 2)) • (A.resolvent (I * r) + A.resolvent (-I * r))
 
@@ -108,7 +111,7 @@ theorem _root_.IsSelfAdjoint.norm_smul_resolvent_I_mul_le_one (hA : IsSelfAdjoin
       exact hA.norm_resolvent_I_mul_le hr
     _ = 1 := mul_inv_cancel₀ (abs_ne_zero.mpr hr)
 
-/-- The imaginary-shift approximation has norm at most `2 |r|`. -/
+/-- The imaginary-shift approximation has norm at most {lean}`2 * |r|`. -/
 theorem _root_.IsSelfAdjoint.norm_imaginaryYosidaApproximation_le
     (hA : IsSelfAdjoint A) (r : ℝ) : ‖A.imaginaryYosidaApproximation r‖ ≤ 2 * |r| := by
   have hres := hA.norm_smul_resolvent_I_mul_le_one r
@@ -155,7 +158,7 @@ theorem _root_.IsSelfAdjoint.commute_symmetricYosidaApproximation
     ((hcomm r (-s) hr (neg_ne_zero.mpr hs)).add_left
       (hcomm (-r) (-s) (neg_ne_zero.mpr hr) (neg_ne_zero.mpr hs)))
 
-/-- The normalized imaginary resolvents converge strongly to the identity as `|r| → ∞`. -/
+/-- The normalized imaginary resolvents converge strongly to the identity as $`|r| \to \infty`. -/
 theorem _root_.IsSelfAdjoint.tendsto_smul_resolvent_I_mul_apply
     (hA : IsSelfAdjoint A) (x : H) :
     Tendsto (fun r : ℝ => (I * (r : ℂ)) • A.resolvent (I * r) x) (cocompact ℝ) (𝓝 x) := by

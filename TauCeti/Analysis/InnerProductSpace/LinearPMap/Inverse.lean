@@ -8,25 +8,32 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse of an injective bounded self-adjoint operator
 
-Let `T` be an injective bounded self-adjoint operator on a Hilbert space `H`. Its inverse
-`A = ((T : H →ₗ[𝕜] H).toPMap ⊤).inverse`, defined on the range of `T` by `T (A x) = x`, is a
-self-adjoint unbounded operator (`ContinuousLinearMap.isSelfAdjoint_inverse_toPMap_top`). This is
-how self-adjoint realizations of elliptic operators are obtained from the solution operators of
-their boundary value problems, for instance the Dirichlet realization of `-Δ` as the inverse of
-the Dirichlet solution operator.
+Let $`T` be an injective bounded self-adjoint operator on a Hilbert space $`H`. Its inverse $`A`,
+the {name}`LinearPMap.inverse` of {name}`LinearMap.toPMap` applied to $`T` (viewed as a
+$`\Bbbk`-linear map $`H \to H`) with domain $`\top`, defined on the range of $`T` by $`T(A(x)) = x`,
+is a self-adjoint unbounded operator
+({forward}`ContinuousLinearMap.isSelfAdjoint_inverse_toPMap_top`). This is how self-adjoint
+realizations of elliptic operators are obtained from the solution operators of their boundary value
+problems, for instance the Dirichlet realization of $`-\Delta` as the inverse of the Dirichlet
+solution operator.
 
-The range of `T` is dense, since its orthogonal complement is the kernel of `T† = T`. On it `A` is
-symmetric: for `x = T a` and `y = T b`, `⟪A x, y⟫ = ⟪a, T b⟫ = ⟪T a, b⟫ = ⟪x, A y⟫`. Conversely, if
-`y` lies in the domain of the adjoint `A†` and `w = A† y`, then `⟪T w, z⟫ = ⟪w, T z⟫ = ⟪y, z⟫` for
-every `z`, so `y = T w` lies in the domain of `A`.
+The range of $`T` is dense, since its orthogonal complement is the kernel of $`T^\dagger = T`. On it
+$`A` is symmetric: for $`x = T(a)` and $`y = T(b)`,
+$`\langle A(x), y\rangle = \langle a, T(b)\rangle = \langle T(a), b\rangle = \langle x, A(y)\rangle`.
+Conversely, if $`y` lies in the domain of the adjoint $`A^\dagger` and $`w = A^\dagger(y)`, then
+$`\langle T(w), z\rangle = \langle w, T(z)\rangle = \langle y, z\rangle` for every $`z`, so
+$`y = T(w)` lies in the domain of $`A`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Chapter VIII.
 -/
 
@@ -38,7 +45,7 @@ open scoped InnerProductSpace LinearPMap
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- **The inverse of an injective bounded self-adjoint operator is self-adjoint.** -/
+/-- *The inverse of an injective bounded self-adjoint operator is self-adjoint.* -/
 theorem isSelfAdjoint_inverse_toPMap_top (T : H →L[𝕜] H) (hT : IsSelfAdjoint T)
     (hinj : Function.Injective T) : IsSelfAdjoint ((T : H →ₗ[𝕜] H).toPMap ⊤).inverse := by
   have hsymm := hT.isSymmetric

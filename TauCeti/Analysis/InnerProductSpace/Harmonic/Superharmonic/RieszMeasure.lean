@@ -8,38 +8,44 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Superharmonic
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.WeaklySubharmonic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.RieszMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz measure of a superharmonic function
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, let
-`Ω ⊆ E` be open, and let `s : E → (-∞, ⊤]` be superharmonic on `Ω` (`TauCeti.IsSuperharmonicOn`).
-Its real part is locally integrable on `Ω` and finite almost everywhere there
-(`TauCeti.IsSuperharmonicOn.locallyIntegrableOn`, `TauCeti.IsSuperharmonicOn.ae_ne_top`), and at
-almost every point it dominates its averages over balls
-(`TauCeti.IsSuperharmonicOn.ae_setAverage_toReal_le`). So the negative of the real part is weakly
-subharmonic (`TauCeti.IsSuperharmonicOn.weaklySubharmonicOn_neg_toReal`): the distributional
-Laplacian of a superharmonic function is a negative measure. Its negative is the **Riesz measure**
-`ν = TauCeti.rieszMeasure μ Ω (fun x ↦ -(s x).toReal)`, the unique regular measure on `Ω` with
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, let
+$`\Omega \subseteq E` be open, and let $`s : E \to (-\infty, \top]` be superharmonic on $`\Omega`
+({name}`TauCeti.IsSuperharmonicOn`). Its real part is locally integrable on $`\Omega` and finite
+almost everywhere there ({name}`TauCeti.IsSuperharmonicOn.locallyIntegrableOn`,
+{name}`TauCeti.IsSuperharmonicOn.ae_ne_top`), and at almost every point it dominates its averages
+over balls ({name}`TauCeti.IsSuperharmonicOn.ae_setAverage_toReal_le`). So the negative of the real
+part is weakly subharmonic ({forward}`TauCeti.IsSuperharmonicOn.weaklySubharmonicOn_neg_toReal`):
+the distributional Laplacian of a superharmonic function is a negative measure. Its negative is the
+*Riesz measure* $`\nu` $`=` {name}`TauCeti.rieszMeasure` applied to $`\mu`, $`\Omega` and
+$`x \mapsto -\operatorname{toReal}(s(x))`, the unique regular measure on $`\Omega` with
 
-`∫ Δφ * (s x).toReal ∂μ = -∫ φ dν`
+$`\int \Delta\varphi \cdot \operatorname{toReal}(s(x)) \, d\mu = -\int \varphi \, d\nu`
 
-for every test function `φ` on `Ω` (`TauCeti.IsSuperharmonicOn.integral_laplacian_mul_toReal_eq`,
-`TauCeti.IsSuperharmonicOn.rieszMeasure_eq`). Its mass on a compact set is bounded by the `L¹`
-norm of `s` near that set (`TauCeti.IsSuperharmonicOn.measureReal_rieszMeasure_le`).
+for every test function $`\varphi` on $`\Omega`
+({forward}`TauCeti.IsSuperharmonicOn.integral_laplacian_mul_toReal_eq`,
+{forward}`TauCeti.IsSuperharmonicOn.rieszMeasure_eq`). Its mass on a compact set is bounded by the
+$`L^1` norm of $`s` near that set
+({forward}`TauCeti.IsSuperharmonicOn.measureReal_rieszMeasure_le`).
 
-In the sign convention of subharmonic functions `u = -s` this is the statement that `Δu` is a
-positive Radon measure `μ_u`, the measure in the Riesz representation
-`u = P[u] - ∫ G(·, y) dμ_u(y)` of `u` on a ball. A harmonic function has Riesz measure zero
-(`TauCeti.WeaklyHarmonicOn.rieszMeasure_eq_zero`), and outside dimension two the Newtonian kernel
-with pole `a`, the fundamental solution of `-Δ`, has the Dirac mass at `a`
-(`TauCeti.rieszMeasure_neg_newtonianKernel_sub`).
+In the sign convention of subharmonic functions $`u = -s` this is the statement that $`\Delta u` is
+a positive Radon measure $`\mu_u`, the measure in the Riesz representation
+$`u = P[u] - \int G(\cdot, y) \, d\mu_u(y)` of $`u` on a ball. A harmonic function has Riesz measure
+zero ({name}`TauCeti.WeaklyHarmonicOn.rieszMeasure_eq_zero`), and outside dimension two the
+Newtonian kernel with pole $`a`, the fundamental solution of $`-\Delta`, has the Dirac mass at $`a`
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian")}`TauCeti.rieszMeasure_neg_newtonianKernel_sub`).
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4: Corollary 4.19 for
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4: Corollary 4.19 for
   the Riesz measure, and the proof of Proposition 4.21 for the mass bound.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §4.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §4.1.
 -/
 
 public section
@@ -53,8 +59,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {s : E → EReal}
 
-/-- **A superharmonic function has a nonpositive distributional Laplacian.** The negative of the
-real part of a superharmonic function on the open set `Ω` is weakly subharmonic on `Ω`. -/
+/-- *A superharmonic function has a nonpositive distributional Laplacian.* The negative of the real
+part of a superharmonic function on the open set {lean}`Ω` is weakly subharmonic on {lean}`Ω`. -/
 theorem IsSuperharmonicOn.weaklySubharmonicOn_neg_toReal (hs : IsSuperharmonicOn s Ω μ) :
     WeaklySubharmonicOn μ Ω fun x ↦ -(s x).toReal := by
   have hloc : LocallyIntegrableOn (fun x ↦ -(s x).toReal) Ω μ :=
@@ -67,9 +73,11 @@ theorem IsSuperharmonicOn.weaklySubharmonicOn_neg_toReal (hs : IsSuperharmonicOn
     exact neg_le_neg (hx hxΩ r hr hrΩ)
   simpa only [smul_eq_mul] using integral_laplacian_smul_nonneg_of_le_setAverage_ball hloc hsub hφ
 
-/-- **The Riesz measure of a superharmonic function.** For `s` superharmonic on `Ω` and every test
-function `φ` on `Ω`, `∫ Δφ * (s x).toReal ∂μ = -∫ φ dν`, where `ν` is the Riesz measure
-`rieszMeasure μ Ω (fun x ↦ -(s x).toReal)`, a regular measure on `Ω`. -/
+/-- *The Riesz measure of a superharmonic function.* For {lean}`s` superharmonic on {lean}`Ω` and
+every test function {lean}`φ` on {lean}`Ω`,
+$`\int \Delta\varphi \cdot \operatorname{toReal}(s(x)) \, d\mu = -\int \varphi \, d\nu`, where
+$`\nu` is the Riesz measure {lean}`rieszMeasure μ Ω (fun x ↦ -(s x).toReal)`, a regular measure on
+{lean}`Ω`. -/
 theorem IsSuperharmonicOn.integral_laplacian_mul_toReal_eq (hs : IsSuperharmonicOn s Ω μ)
     (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x * (s x).toReal ∂μ =
@@ -78,9 +86,11 @@ theorem IsSuperharmonicOn.integral_laplacian_mul_toReal_eq (hs : IsSuperharmonic
     ← integral_neg]
   simp only [mul_neg, neg_neg]
 
-/-- **Uniqueness of the Riesz measure of a superharmonic function.** A regular measure `ν` on `Ω`
-with `∫ Δφ * (s x).toReal ∂μ = -∫ φ dν` for every test function `φ` on `Ω` is the Riesz measure of
-the superharmonic function `s`. -/
+/-- *Uniqueness of the Riesz measure of a superharmonic function.* A regular measure {lean}`ν` on
+{lean}`Ω` with
+$`\int \Delta\varphi \cdot \operatorname{toReal}(s(x)) \, d\mu = -\int \varphi \, d\nu` for every
+test function $`\varphi` on {lean}`Ω` is the Riesz measure of the superharmonic function {lean}`s`.
+-/
 theorem IsSuperharmonicOn.rieszMeasure_eq (hs : IsSuperharmonicOn s Ω μ) {ν : Measure Ω}
     [ν.Regular]
     (hν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x * (s x).toReal ∂μ = -∫ x, φ x ∂ν) :
@@ -89,10 +99,11 @@ theorem IsSuperharmonicOn.rieszMeasure_eq (hs : IsSuperharmonicOn s Ω μ) {ν :
     rw [← neg_neg (∫ x, φ x ∂ν), ← hν φ, ← integral_neg]
     simp only [mul_neg]
 
-/-- **The mass bound of the Riesz measure of a superharmonic function.** Let `s` be superharmonic
-on `Ω`, let `ψ` be a nonnegative test function on `Ω` that is at least one on `K`, and let
-`|Δψ| ≤ C`. Then the Riesz measure of `s` gives `K` mass at most
-`C ∫_{tsupport ψ} |(s x).toReal| ∂μ`. -/
+/-- *The mass bound of the Riesz measure of a superharmonic function.* Let {lean}`s` be
+superharmonic on {lean}`Ω`, let {lean}`ψ` be a nonnegative test function on {lean}`Ω` that is at
+least one on {lean}`K`, and let $`|\Delta\psi| \le C`. Then the Riesz measure of {lean}`s` gives
+{lean}`K` mass at most
+$`C \int_{\operatorname{tsupport} \psi} |\operatorname{toReal}(s(x))| \, d\mu`. -/
 theorem IsSuperharmonicOn.measureReal_rieszMeasure_le (hs : IsSuperharmonicOn s Ω μ)
     {ψ : 𝓓(Ω, ℝ)} (hψ : ∀ x, 0 ≤ ψ x) {K : Set E} (hK : ∀ x ∈ K, 1 ≤ ψ x) {C : ℝ}
     (hC : ∀ x, |Δ (ψ : E → ℝ) x| ≤ C) :

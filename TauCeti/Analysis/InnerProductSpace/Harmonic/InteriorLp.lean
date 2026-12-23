@@ -10,13 +10,15 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import TauCeti.MeasureTheory.Measure.OpenPos
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-/-!
-# Interior value and derivative estimates from the harmonic `L¹` norm
+set_option doc.verso true
 
-The mean-value property controls harmonic values by an outer `L¹` norm. Applying the native
+/-!
+# Interior value and derivative estimates from the harmonic $`L^1` norm
+
+The mean-value property controls harmonic values by an outer $`L^1` norm. Applying the native
 bounded-oscillation estimate on smaller balls then controls the actual Fréchet derivative by
 the same outer norm. The constants depend only on the two radii, the domain dimension and
-the normalization of the additive Haar measure `μ`, and the estimates hold for Banach-valued
+the normalization of the additive Haar measure $`\mu`, and the estimates hold for Banach-valued
 harmonic functions.
 
 These are the harmonic-remainder estimates used after subtracting a particular solution of
@@ -24,7 +26,7 @@ the divergence-form Laplace equation in planar Cauchy–Riemann regularity.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3 (interior derivative estimates).
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3 (interior derivative estimates).
 -/
 
 public noncomputable section
@@ -37,7 +39,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {u : E → F}
 
 /-- The values and actual derivative of a harmonic function on an outer ball are uniformly
-bounded on an inner closed ball by the outer `L¹` norm. The constants are independent of the
+bounded on an inner closed ball by the outer $`L^1` norm. The constants are independent of the
 function and of its Banach codomain. -/
 theorem TauCeti.exists_norm_and_norm_fderiv_le_integral_norm_of_harmonicOnNhd
     (c : E) {r R : ℝ} (hrR : r < R) :
@@ -82,8 +84,8 @@ theorem TauCeti.exists_norm_and_norm_fderiv_le_integral_norm_of_harmonicOnNhd
   · exact hval.trans (by dsimp only [M]; nlinarith [mul_nonneg hA (mul_nonneg hV.le hI)])
   · exact hD.trans (by dsimp only [M]; nlinarith [inv_nonneg.mpr hV.le])
 
-/-- The harmonic interior value and derivative estimates in every `Lᵖ` norm, including the
-supremum norm. The right side uses the outer `L¹` norm and the inner-volume factor. -/
+/-- The harmonic interior value and derivative estimates in every $`L^p` norm, including the
+supremum norm. The right side uses the outer $`L^1` norm and the inner-volume factor. -/
 theorem TauCeti.exists_eLpNorm_and_eLpNorm_fderiv_le_integral_norm_of_harmonicOnNhd
     (c : E) {r R : ℝ} (hrR : r < R) :
     ∃ C : ℝ≥0, ∀ {u : E → F}, HarmonicOnNhd u (ball c R) → IntegrableOn u (ball c R) μ →

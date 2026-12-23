@@ -15,100 +15,116 @@ import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented Jacobian of a linear map
 
-For real inner product spaces `V` and `W` of the same finite dimension `n`, equipped with
-orientations `oV` and `oW`, a linear map `A : V →ₗ[ℝ] W` pulls the target oriented volume form
-`oW.volumeForm` back to a scalar multiple of `oV.volumeForm`. That scalar is the **oriented
-Jacobian** `oV.orientedJacobian oW A` (`J_{oV, oW}(A)`): for every `n`-tuple `v : Fin n → V`,
-$$
-  \mathrm{vol}_{o_W}(A v_0, \dots, A v_{n-1})
-    = J_{o_V, o_W}(A) \, \mathrm{vol}_{o_V}(v_0, \dots, v_{n-1}).
-$$
-Equivalently, `oV.orientedJacobian oW A = oW.volumeForm (A ∘ v) / oV.volumeForm v` on any linearly
-independent `n`-tuple `v : Fin n → V` (in particular, on any basis `b` of `V`); when `0 < n`, this
-simplifies to `oW.volumeForm (A ∘ b)` on any positively oriented orthonormal basis `b` of `V`. In
-dimension `0`, it takes value `1` when the two zero-dimensional orientations have the same sign
-relative to `Module.Oriented.positiveOrientation`, and `-1` otherwise.
+For real inner product spaces $`V` and $`W` of the same finite dimension $`n`, equipped with
+orientations $`o_V` and $`o_W`, an $`\mathbb{R}`-linear map $`A \colon V \to W` pulls the target
+oriented volume form $`\mathrm{vol}_{o_W}` back to a scalar multiple of $`\mathrm{vol}_{o_V}`. That scalar is the
+*oriented Jacobian* $`J_{o_V, o_W}(A)` ($`J_{o_V, o_W}(A)`): for every $`n`-tuple
+$`v \colon \operatorname{Fin}(n) \to V`,
+$$`\mathrm{vol}_{o_W}(A v_0, \dots, A v_{n-1}) = J_{o_V, o_W}(A) \, \mathrm{vol}_{o_V}(v_0, \dots, v_{n-1}).`
+Equivalently, $`J_{o_V, o_W}(A) = \mathrm{vol}_{o_W}(A \circ v) / \mathrm{vol}_{o_V}(v)` on any
+linearly independent $`n`-tuple $`v \colon \operatorname{Fin}(n) \to V` (in particular, on any basis
+$`b` of $`V`); when $`0 < n`, this simplifies to $`\mathrm{vol}_{o_W}(A \circ b)` on any positively
+oriented orthonormal basis $`b` of $`V`. In dimension $`0`, it takes value $`1` when the two
+zero-dimensional orientations have the same sign relative to
+{name}`Module.Oriented.positiveOrientation`, and $`-1` otherwise.
 
-Unlike `LinearMap.det`, the oriented Jacobian applies between *distinct* inner product spaces of
-equal dimension, such as the tangent spaces `T_x M` and `T_{f(x)} N` along a map `f : M → N`
-between oriented Riemannian `n`-manifolds. Unlike `LinearMap.normDet`, it retains the orientation
-sign needed for degree formulas and pullback of top-degree differential forms.
+Unlike {name}`LinearMap.det`, the oriented Jacobian applies between _distinct_ inner product spaces
+of equal dimension, such as the tangent spaces $`T_x M` and $`T_{f(x)} N` along a map $`f : M \to N`
+between oriented Riemannian $`n`-manifolds. Unlike {name}`LinearMap.normDet`, it retains the
+orientation sign needed for degree formulas and pullback of top-degree differential forms.
 
 ## Main definitions and results
 
-* `Orientation.orientedJacobian`: the signed volume factor `J_{oV, oW}(A) : ℝ` of `A : V →ₗ[ℝ] W`.
-* `Orientation.volumeForm_comp_eq`, `Orientation.volumeForm_compLinearMap`,
-  `Orientation.volumeFormL_compContinuousLinearMap`: pullback of the oriented volume form by `A`
-  multiplies it by `oV.orientedJacobian oW A`, and this property characterizes the scalar uniquely
-  (`Orientation.eq_orientedJacobian_of_volumeForm_compLinearMap`,
-  `Orientation.eq_orientedJacobian_of_volumeForm_comp_eq`).
-* `Orientation.orientedJacobian_eq_div`,
-  `Orientation.orientedJacobian_eq_volumeForm_of_orthonormal`,
-  `Orientation.orientedJacobian_eq_det_toMatrix_mul_div`,
-  `Orientation.orientedJacobian_eq_det_toMatrix`: evaluation in arbitrary bases and in oriented
-  orthonormal frames.
-* `Orientation.orientedJacobian_fin_zero_eq_ite`, `Orientation.orientedJacobian_fin_zero_self`,
-  `Orientation.abs_orientedJacobian_fin_zero`, `Orientation.orientedJacobian_fin_one_eq_inner`,
-  `Orientation.areaForm_comp_eq`: explicit formulas in dimensions `0`, `1`, and `2`;
-  `Orientation.areaForm_comp_eq_det_mul`: an endomorphism of an oriented plane multiplies the area
-  form by its determinant, so one of determinant one preserves it
-  (`Orientation.areaForm_comp_eq_of_det_eq_one`).
-* `Orientation.orientedJacobian_comp`, `Orientation.orientedJacobian_id`,
-  `Orientation.orientedJacobian_neg_left`, `Orientation.orientedJacobian_neg_right`,
-  `Orientation.orientedJacobian_smul`: multiplicativity under composition, reversal of either
-  orientation, and homogeneity of degree `n`; `Orientation.orientedJacobian_comp_of_left_eq_one`
-  and `Orientation.orientedJacobian_comp_of_right_eq_one` specialize multiplicativity to a factor
-  of oriented Jacobian `1`.
-* `Orientation.orientedJacobian_self`, `Orientation.orientedJacobian_eq_neg_det_of_ne`,
-  `Orientation.orientedJacobian_eq_det_comp_mul_div_volumeForm`,
-  `Orientation.orientedJacobian_eq_det_comp_mul_div_abs_volumeForm_of_map_eq_of_linearIndependent`,
-  `Orientation.orientedJacobian_eq_det_comp_mul_div_abs_volumeForm_of_map_eq`,
-  `Orientation.orientedJacobian_eq_det_comp_mul_div`,
-  `Orientation.orientedJacobian_comp_eq_div_mul_of_volumeForm_compLinearMap`: recovery of
-  `LinearMap.det` on a single oriented space, expression in terms of reference linear equivalences
-  (coordinate charts) over arbitrary real vector spaces or oriented inner product spaces, and
-  transformation under rescaling of the volume forms (changes of metric).
-* `Orientation.abs_orientedJacobian`, `Orientation.orientedJacobian_sq_eq_det_gram`,
-  `Orientation.orientedJacobian_sq`, `Orientation.orientedJacobian_adjoint`: agreement of
-  `|oV.orientedJacobian oW A|` with `LinearMap.normDet A`, Gram-determinant square formula, and
-  invariance under taking the adjoint; `Orientation.orientedJacobian_le_normDet`,
-  `Orientation.orientedJacobian_eq_normDet_of_nonneg`,
-  `Orientation.normDet_ne_zero_of_orientedJacobian_ne_zero` and
-  `Orientation.orientedJacobian_eq_prod_singularValues_of_nonneg` compare the oriented Jacobian
-  with `LinearMap.normDet A` and write a nonnegative one as the product of the singular values.
-* `Orientation.abs_orientedJacobian_toLinearMap_le`, `Orientation.abs_orientedJacobian_le`,
-  `Orientation.norm_apply_eq_of_abs_orientedJacobian_eq_norm_pow`,
-  `Orientation.abs_orientedJacobian_toLinearMap_eq_norm_pow_iff`: Hadamard's inequality
-  `|J(A)| ≤ ‖A‖ ^ n`, together with its sharp equality case (`A = 0` or `IsConformalMap A`).
-* `Orientation.contDiff_orientedJacobian`, `Orientation.continuous_orientedJacobian`: smoothness
-  and continuity of `A ↦ oV.orientedJacobian oW A.toLinearMap` on `V →L[ℝ] W`.
-* `Orientation.orientedJacobian_ne_zero_iff`, `Orientation.orientedJacobian_pos_iff`,
-  `Orientation.orientedJacobian_neg_iff`: characterizations of nonvanishing by bijectivity and of
-  positivity (negativity) by orientation preservation (reversal) along `Orientation.map`.
+* {forward}`Orientation.orientedJacobian`: the signed volume factor
+  $`J_{o_V, o_W}(A) \in \mathbb{R}` of $`A`, an $`\mathbb{R}`-linear map from $`V` to $`W`,.
+* {forward}`Orientation.volumeForm_comp_eq`, {forward}`Orientation.volumeForm_compLinearMap`,
+  {forward}`Orientation.volumeFormL_compContinuousLinearMap`: pullback of the oriented volume form
+  by $`A` multiplies it by $`J_{o_V, o_W}(A)`, and this property characterizes the scalar
+  uniquely ({forward}`Orientation.eq_orientedJacobian_of_volumeForm_compLinearMap`,
+  {forward}`Orientation.eq_orientedJacobian_of_volumeForm_comp_eq`).
+* {forward}`Orientation.orientedJacobian_eq_div`,
+  {forward}`Orientation.orientedJacobian_eq_volumeForm_of_orthonormal`,
+  {forward}`Orientation.orientedJacobian_eq_det_toMatrix_mul_div`,
+  {forward}`Orientation.orientedJacobian_eq_det_toMatrix`: evaluation in arbitrary bases and in
+  oriented orthonormal frames.
+* {forward}`Orientation.orientedJacobian_fin_zero_eq_ite`,
+  {forward}`Orientation.orientedJacobian_fin_zero_self`,
+  {forward}`Orientation.abs_orientedJacobian_fin_zero`,
+  {forward}`Orientation.orientedJacobian_fin_one_eq_inner`, {forward}`Orientation.areaForm_comp_eq`:
+  explicit formulas in dimensions $`0`, $`1`, and $`2`;
+  {forward}`Orientation.areaForm_comp_eq_det_mul`: an endomorphism of an oriented plane multiplies
+  the area form by its determinant, so one of determinant one preserves it
+  ({forward}`Orientation.areaForm_comp_eq_of_det_eq_one`).
+* {forward}`Orientation.orientedJacobian_comp`, {forward}`Orientation.orientedJacobian_id`,
+  {forward}`Orientation.orientedJacobian_neg_left`,
+  {forward}`Orientation.orientedJacobian_neg_right`, {forward}`Orientation.orientedJacobian_smul`:
+  multiplicativity under composition, reversal of either orientation, and homogeneity of degree
+  $`n`; {forward}`Orientation.orientedJacobian_comp_of_left_eq_one` and
+  {forward}`Orientation.orientedJacobian_comp_of_right_eq_one` specialize multiplicativity to a
+  factor of oriented Jacobian $`1`.
+* {forward}`Orientation.orientedJacobian_self`,
+  {forward}`Orientation.orientedJacobian_eq_neg_det_of_ne`,
+  {forward}`Orientation.orientedJacobian_eq_det_comp_mul_div_volumeForm`,
+  {forward}`Orientation.orientedJacobian_eq_det_comp_mul_div_abs_volumeForm_of_map_eq_of_linearIndependent`,
+  {forward}`Orientation.orientedJacobian_eq_det_comp_mul_div_abs_volumeForm_of_map_eq`,
+  {forward}`Orientation.orientedJacobian_eq_det_comp_mul_div`,
+  {forward}`Orientation.orientedJacobian_comp_eq_div_mul_of_volumeForm_compLinearMap`: recovery of
+  {name}`LinearMap.det` on a single oriented space, expression in terms of reference linear
+  equivalences (coordinate charts) over arbitrary real vector spaces or oriented inner product
+  spaces, and transformation under rescaling of the volume forms (changes of metric).
+* {forward}`Orientation.abs_orientedJacobian`,
+  {forward}`Orientation.orientedJacobian_sq_eq_det_gram`,
+  {forward}`Orientation.orientedJacobian_sq`, {forward}`Orientation.orientedJacobian_adjoint`:
+  agreement of $`|J_{o_V, o_W}(A)|` with {name}`LinearMap.normDet` of $`A`, Gram-determinant square
+  formula, and invariance under taking the adjoint;
+  {forward}`Orientation.orientedJacobian_le_normDet`,
+  {forward}`Orientation.orientedJacobian_eq_normDet_of_nonneg`,
+  {forward}`Orientation.normDet_ne_zero_of_orientedJacobian_ne_zero` and
+  {forward}`Orientation.orientedJacobian_eq_prod_singularValues_of_nonneg` compare the oriented
+  Jacobian with {name}`LinearMap.normDet` of $`A` and write a nonnegative one as the product of the
+  singular values.
+* {forward}`Orientation.abs_orientedJacobian_toLinearMap_le`,
+  {forward}`Orientation.abs_orientedJacobian_le`,
+  {forward}`Orientation.norm_apply_eq_of_abs_orientedJacobian_eq_norm_pow`,
+  {forward}`Orientation.abs_orientedJacobian_toLinearMap_eq_norm_pow_iff`: Hadamard's inequality
+  $`|J(A)| \le \|A\|^n`, together with its sharp equality case ($`A = 0` or {name}`IsConformalMap`
+  $`A`).
+* {forward}`Orientation.contDiff_orientedJacobian`,
+  {forward}`Orientation.continuous_orientedJacobian`: smoothness and continuity of
+  $`A \mapsto J_{o_V, o_W}(A)` on continuous $`\mathbb{R}`-linear maps from $`V` to $`W`.
+* {forward}`Orientation.orientedJacobian_ne_zero_iff`,
+  {forward}`Orientation.orientedJacobian_pos_iff`, {forward}`Orientation.orientedJacobian_neg_iff`:
+  characterizations of nonvanishing by bijectivity and of positivity (negativity) by orientation
+  preservation (reversal) along {name}`Orientation.map`.
 
 ## Implementation notes
 
-Following `Orientation.volumeForm` in Mathlib, the algebraic core assumes only
-`[Fact (Module.finrank ℝ V = n)]` and `[Fact (Module.finrank ℝ W = n)]` without separate
-`[FiniteDimensional]` typeclasses: when `n = m + 1`, finite-dimensionality is automatic via
-`FiniteDimensional.of_fact_finrank_eq_succ`, while in degree `0` the `Fin 0` volume forms are
-nonzero constants regardless of the ambient space. Hypotheses `[FiniteDimensional ℝ V]` and
-`[FiniteDimensional ℝ W]` are added only where `LinearMap.normDet`,
-`LinearMap.toContinuousLinearMap`, `LinearMap.adjoint`, the zero-dimensional Hadamard equality
-rigidity characterization (where `finrank ℝ V = 0` only implies `Subsingleton V` under
-`FiniteDimensional ℝ V`), or zero-dimensional bijectivity genuinely require them.
+Following {name}`Orientation.volumeForm` in Mathlib, the algebraic core assumes only a {name}`Fact`
+instance that {name}`Module.finrank` of $`V` over $`\mathbb{R}` is $`n` and a {name}`Fact` instance
+that {name}`Module.finrank` of $`W` over $`\mathbb{R}` is $`n` without separate
+{lean}`[FiniteDimensional]` typeclasses: when $`n = m + 1`, finite-dimensionality is automatic via
+{name}`FiniteDimensional.of_fact_finrank_eq_succ`, while in degree $`0` the {lean}`Fin 0` volume
+forms are nonzero constants regardless of the ambient space. Hypotheses that $`V` and $`W`
+are {name}`FiniteDimensional` over $`\mathbb{R}` are added only where {name}`LinearMap.normDet`,
+{name}`LinearMap.toContinuousLinearMap`, {name}`LinearMap.adjoint`, the zero-dimensional Hadamard
+equality rigidity characterization (where $`\operatorname{finrank}(\mathbb{R}, V) = 0` only implies
+{forward_lean}`Subsingleton V` when $`V` is {name}`FiniteDimensional`), or zero-dimensional
+bijectivity genuinely require them.
 
 ## References
 
-* O. Martio, S. Rickman, J. Väisälä, *Definitions for quasiregular mappings*, Ann. Acad. Sci.
+* O. Martio, S. Rickman, J. Väisälä, _Definitions for quasiregular mappings_, Ann. Acad. Sci.
   Fenn. Ser. A I 448 (1969), p. 6.
-* T. Iwaniec, G. Martin, *Geometric Function Theory and Non-linear Analysis*, Oxford University
+* T. Iwaniec, G. Martin, _Geometric Function Theory and Non-linear Analysis_, Oxford University
   Press, 2001, Chapters 4–6.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2012, Chapter 15.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2012, Chapter 15.
 -/
 
 public section
@@ -128,9 +144,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   {n : ℕ} [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)]
 
-/-- The **oriented Jacobian** `J_{oV, oW}(A)` of a linear map `A : V →ₗ[ℝ] W` between oriented real
-inner product spaces of the same dimension `n`: the unique scalar multiplying `oV.volumeForm` into
-the pullback `oW.volumeForm.compLinearMap A`. -/
+/-- The *oriented Jacobian* $`J_{o_V, o_W}(A)` of a linear map {lean}`A : V →ₗ[ℝ] W` between
+oriented real inner product spaces of the same dimension {lean}`n`: the unique scalar multiplying
+{lean}`oV.volumeForm` into the pullback {lean}`oW.volumeForm.compLinearMap A`. -/
 def orientedJacobian (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (A : V →ₗ[ℝ] W) : ℝ :=
   if hn : 0 < n then
@@ -138,8 +154,8 @@ def orientedJacobian (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (F
   else
     oW.volumeForm 0 / oV.volumeForm 0
 
-/-- Evaluating `oW.volumeForm` on the image of any `n`-tuple under `A` multiplies `oV.volumeForm`
-by `oV.orientedJacobian oW A`. -/
+/-- Evaluating {lean}`oW.volumeForm` on the image of any {lean}`n`-tuple under {lean}`A` multiplies
+{lean}`oV.volumeForm` by {lean}`oV.orientedJacobian oW A`. -/
 theorem volumeForm_comp_eq (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (A : V →ₗ[ℝ] W) (v : Fin n → V) :
     oW.volumeForm (A ∘ v) = oV.orientedJacobian oW A * oV.volumeForm v := by
@@ -158,8 +174,8 @@ theorem volumeForm_comp_eq (oV : Orientation ℝ V (Fin n)) (oW : Orientation �
     simpa only [AlternatingMap.compLinearMap_apply, ← Function.comp_def, smul_apply, smul_eq_mul,
       OrthonormalBasis.coe_toBasis, ← oV.volumeForm_robust b hb, hJ] using hpull
 
-/-- Pulling `oW.volumeForm` back along a linear map `A` multiplies `oV.volumeForm` by
-`oV.orientedJacobian oW A`. -/
+/-- Pulling {lean}`oW.volumeForm` back along a linear map {lean}`A` multiplies {lean}`oV.volumeForm`
+by {lean}`oV.orientedJacobian oW A`. -/
 theorem volumeForm_compLinearMap (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (A : V →ₗ[ℝ] W) :
     oW.volumeForm.compLinearMap A = oV.orientedJacobian oW A • oV.volumeForm := by
@@ -167,8 +183,8 @@ theorem volumeForm_compLinearMap (oV : Orientation ℝ V (Fin n)) (oW : Orientat
   simp only [AlternatingMap.compLinearMap_apply, ← Function.comp_def, smul_apply, smul_eq_mul]
   exact oV.volumeForm_comp_eq oW A v
 
-/-- Pulling the continuous volume form `oW.volumeFormL` back along a continuous linear map `A`
-multiplies `oV.volumeFormL` by `oV.orientedJacobian oW A.toLinearMap`. -/
+/-- Pulling the continuous volume form {lean}`oW.volumeFormL` back along a continuous linear map
+{lean}`A` multiplies {lean}`oV.volumeFormL` by {lean}`oV.orientedJacobian oW A.toLinearMap`. -/
 theorem volumeFormL_compContinuousLinearMap (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →L[ℝ] W) :
     oW.volumeFormL.compContinuousLinearMap A =
@@ -179,7 +195,8 @@ theorem volumeFormL_compContinuousLinearMap (oV : Orientation ℝ V (Fin n))
     ← ContinuousLinearMap.coe_coe]
   exact oV.volumeForm_comp_eq oW A.toLinearMap v
 
-/-- Uniqueness of the oriented Jacobian from evaluation on a single linearly independent `n`-tuple.
+/-- Uniqueness of the oriented Jacobian from evaluation on a single linearly independent
+{lean}`n`-tuple.
 -/
 theorem eq_orientedJacobian_of_volumeForm_comp_eq (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) {c : ℝ} {v : Fin n → V}
@@ -202,23 +219,24 @@ theorem eq_orientedJacobian_of_volumeForm_compLinearMap (oV : Orientation ℝ V 
       (by simpa only [AlternatingMap.compLinearMap_apply, ← Function.comp_def, smul_apply,
         smul_eq_mul, OrthonormalBasis.coe_toBasis] using congrArg (· b) hc)
 
-/-- On any linearly independent `n`-tuple `v`, the oriented Jacobian is the ratio of the target
-volume of `A ∘ v` to the source volume of `v`. -/
+/-- On any linearly independent {lean}`n`-tuple {lean}`v`, the oriented Jacobian is the ratio of the
+target volume of $`A \circ v` to the source volume of {lean}`v`. -/
 theorem orientedJacobian_eq_div_of_linearIndependent (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) {v : Fin n → V} (hv : LinearIndependent ℝ v) :
     oV.orientedJacobian oW A = oW.volumeForm (A ∘ v) / oV.volumeForm v := by
   rw [oV.volumeForm_comp_eq oW A v,
     mul_div_cancel_right₀ _ (oV.volumeForm_apply_ne_zero_iff.mpr hv)]
 
-/-- On any basis `b` of `V`, `oV.orientedJacobian oW A = oW.volumeForm (A ∘ b) / oV.volumeForm b`.
+/-- On any basis {lean}`b` of {lean}`V`,
+{lean}`oV.orientedJacobian oW A = oW.volumeForm (A ∘ b) / oV.volumeForm b`.
 -/
 theorem orientedJacobian_eq_div (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (A : V →ₗ[ℝ] W) (b : Basis (Fin n) ℝ V) :
     oV.orientedJacobian oW A = oW.volumeForm (A ∘ b) / oV.volumeForm b :=
   oV.orientedJacobian_eq_div_of_linearIndependent oW A b.linearIndependent
 
-/-- On a positively oriented orthonormal basis `b` of `V`, the oriented Jacobian is
-`oW.volumeForm (A ∘ b)`. -/
+/-- On a positively oriented orthonormal basis {lean}`b` of {lean}`V`, the oriented Jacobian is
+{lean}`oW.volumeForm (A ∘ b)`. -/
 theorem orientedJacobian_eq_volumeForm_of_orthonormal (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) (b : OrthonormalBasis (Fin n) ℝ V)
     (hb : b.toBasis.orientation = oV) :
@@ -227,8 +245,8 @@ theorem orientedJacobian_eq_volumeForm_of_orthonormal (oV : Orientation ℝ V (F
     rw [← oV.volumeFormL_apply, oV.volumeFormL_apply_orthonormal b hb]
   rw [oV.orientedJacobian_eq_div oW A b.toBasis, OrthonormalBasis.coe_toBasis, hb1, div_one]
 
-/-- On a negatively oriented orthonormal basis `b` of `V`, the oriented Jacobian is
-`-oW.volumeForm (A ∘ b)`. -/
+/-- On a negatively oriented orthonormal basis {lean}`b` of {lean}`V`, the oriented Jacobian is
+{lean}`-oW.volumeForm (A ∘ b)`. -/
 theorem orientedJacobian_eq_neg_volumeForm_of_orthonormal (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) (b : OrthonormalBasis (Fin n) ℝ V)
     (hb : b.toBasis.orientation ≠ oV) :
@@ -239,9 +257,9 @@ theorem orientedJacobian_eq_neg_volumeForm_of_orthonormal (oV : Orientation ℝ 
   rw [oV.orientedJacobian_eq_div oW A b.toBasis, OrthonormalBasis.coe_toBasis, hb_neg, div_neg,
     div_one]
 
-/-- In arbitrary bases `bV` of `V` and `bW` of `W`, the oriented Jacobian of `A` is the determinant
-of its matrix `A.toMatrix bV bW` multiplied by the ratio of target and source basis volumes
-`oW.volumeForm bW / oV.volumeForm bV`. -/
+/-- In arbitrary bases {lean}`bV` of {lean}`V` and {lean}`bW` of {lean}`W`, the oriented Jacobian of
+{lean}`A` is the determinant of its matrix {lean}`A.toMatrix bV bW` multiplied by the ratio of
+target and source basis volumes {lean}`oW.volumeForm bW / oV.volumeForm bV`. -/
 theorem orientedJacobian_eq_det_toMatrix_mul_div (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W)
     (bV : Basis (Fin n) ℝ V) (bW : Basis (Fin n) ℝ W) :
@@ -254,8 +272,9 @@ theorem orientedJacobian_eq_det_toMatrix_mul_div (oV : Orientation ℝ V (Fin n)
     ← LinearMap.toMatrix_eq_basisToMatrix]
   ring
 
-/-- In positively oriented orthonormal bases `bV` of `V` and `bW` of `W`, the oriented Jacobian of
-`A` is the determinant of its matrix `A.toMatrix bV.toBasis bW.toBasis`. -/
+/-- In positively oriented orthonormal bases {lean}`bV` of {lean}`V` and {lean}`bW` of {lean}`W`,
+the oriented Jacobian of {lean}`A` is the determinant of its matrix
+{lean}`A.toMatrix bV.toBasis bW.toBasis`. -/
 theorem orientedJacobian_eq_det_toMatrix (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W)
     (bV : OrthonormalBasis (Fin n) ℝ V) (hbV : bV.toBasis.orientation = oV)
@@ -272,7 +291,7 @@ theorem orientedJacobian_eq_det_toMatrix (oV : Orientation ℝ V (Fin n))
 
 end TwoSpaces
 
-/-! ### Explicit formulas in dimensions `0`, `1`, and `2` -/
+/-! ### Explicit formulas in dimensions $`0`, $`1`, and $`2` -/
 
 section ZeroDim
 
@@ -280,15 +299,16 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   [Fact (finrank ℝ V = 0)] [Fact (finrank ℝ W = 0)]
 
-/-- Between zero-dimensional spaces carrying `positiveOrientation`, the oriented Jacobian is `1`. -/
+/-- Between zero-dimensional spaces carrying {name}`positiveOrientation`, the oriented Jacobian is
+$`1`. -/
 @[simp]
 theorem orientedJacobian_fin_zero_pos_pos {A : V →ₗ[ℝ] W} :
     (positiveOrientation : Orientation ℝ V (Fin 0)).orientedJacobian positiveOrientation A = 1 := by
   simp [orientedJacobian]
 
 open Classical in
-/-- In dimension `0`, `oV.orientedJacobian oW A` is `1` if `oV` and `oW` have the same sign
-relative to `positiveOrientation`, and `-1` otherwise. -/
+/-- In dimension $`0`, {lean}`oV.orientedJacobian oW A` is $`1` if {lean}`oV` and {lean}`oW` have
+the same sign relative to {name}`positiveOrientation`, and $`-1` otherwise. -/
 theorem orientedJacobian_fin_zero_eq_ite (oV : Orientation ℝ V (Fin 0))
     (oW : Orientation ℝ W (Fin 0)) (A : V →ₗ[ℝ] W) :
     oV.orientedJacobian oW A =
@@ -301,7 +321,7 @@ theorem orientedJacobian_fin_zero_eq_ite (oV : Orientation ℝ V (Fin 0))
     rcases oW.eq_or_eq_neg_of_isEmpty with rfl | rfl <;>
     simp [orientedJacobian, hneV.symm, hneW.symm]
 
-/-- In dimension `0`, the oriented Jacobian has absolute value `1`. -/
+/-- In dimension $`0`, the oriented Jacobian has absolute value $`1`. -/
 @[simp]
 theorem abs_orientedJacobian_fin_zero (oV : Orientation ℝ V (Fin 0))
     (oW : Orientation ℝ W (Fin 0)) (A : V →ₗ[ℝ] W) :
@@ -309,22 +329,23 @@ theorem abs_orientedJacobian_fin_zero (oV : Orientation ℝ V (Fin 0))
   rw [oV.orientedJacobian_fin_zero_eq_ite oW A]
   split_ifs <;> norm_num
 
-/-- In dimension `0` a positive oriented Jacobian is `1`. -/
+/-- In dimension $`0` a positive oriented Jacobian is $`1`. -/
 theorem orientedJacobian_eq_one_of_fin_zero (oV : Orientation ℝ V (Fin 0))
     (oW : Orientation ℝ W (Fin 0)) {A : V →ₗ[ℝ] W} (h : 0 < oV.orientedJacobian oW A) :
     oV.orientedJacobian oW A = 1 := by
   simpa [abs_of_pos h] using oV.abs_orientedJacobian_fin_zero oW A
 
-/-- In dimension `0`, `oV.orientedJacobian oW A = 1` iff `oV` and `oW` have the same sign relative
-to `positiveOrientation` (`oV = positiveOrientation ↔ oW = positiveOrientation`). -/
+/-- In dimension $`0`, {lean}`oV.orientedJacobian oW A = 1` iff {lean}`oV` and {lean}`oW` have the
+same sign relative to {name}`positiveOrientation`
+({lean}`oV = positiveOrientation ↔ oW = positiveOrientation`). -/
 theorem orientedJacobian_fin_zero_eq_one_iff (oV : Orientation ℝ V (Fin 0))
     (oW : Orientation ℝ W (Fin 0)) (A : V →ₗ[ℝ] W) :
     oV.orientedJacobian oW A = 1 ↔ (oV = positiveOrientation ↔ oW = positiveOrientation) := by
   rw [oV.orientedJacobian_fin_zero_eq_ite oW A]
   split_ifs with h <;> norm_num [h]
 
-/-- In dimension `0`, `oV.orientedJacobian oW A = -1` iff exactly one of `oV`, `oW` equals
-`positiveOrientation`. -/
+/-- In dimension $`0`, {lean}`oV.orientedJacobian oW A = -1` iff exactly one of {lean}`oV`,
+{lean}`oW` equals {name}`positiveOrientation`. -/
 theorem orientedJacobian_fin_zero_eq_neg_one_iff (oV : Orientation ℝ V (Fin 0))
     (oW : Orientation ℝ W (Fin 0)) (A : V →ₗ[ℝ] W) :
     oV.orientedJacobian oW A = -1 ↔ ¬(oV = positiveOrientation ↔ oW = positiveOrientation) := by
@@ -332,8 +353,8 @@ theorem orientedJacobian_fin_zero_eq_neg_one_iff (oV : Orientation ℝ V (Fin 0)
   split_ifs with h <;> norm_num [h]
 
 open Classical in
-/-- For two orientations on the same zero-dimensional space, `o₁.orientedJacobian o₂ A` is `1` if
-`o₁ = o₂` and `-1` otherwise. -/
+/-- For two orientations on the same zero-dimensional space, {lean}`o₁.orientedJacobian o₂ A` is
+$`1` if $`o_1 = o_2` and $`-1` otherwise. -/
 theorem orientedJacobian_fin_zero_eq_ite' (o₁ o₂ : Orientation ℝ V (Fin 0)) (A : V →ₗ[ℝ] V) :
     o₁.orientedJacobian o₂ A = if o₁ = o₂ then 1 else -1 := by
   rw [o₁.orientedJacobian_fin_zero_eq_ite o₂ A]
@@ -345,7 +366,7 @@ theorem orientedJacobian_fin_zero_eq_ite' (o₁ o₂ : Orientation ℝ V (Fin 0)
     fun h ↦ h ▸ Iff.rfl⟩
 
 /-- For a single orientation on a zero-dimensional space, the oriented Jacobian of any endomorphism
-is `1`. -/
+is $`1`. -/
 @[simp]
 theorem orientedJacobian_fin_zero_self (o : Orientation ℝ V (Fin 0)) (A : V →ₗ[ℝ] V) :
     o.orientedJacobian o A = 1 := by
@@ -361,7 +382,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [Fact (finrank ℝ V = 1)] [Fact (finrank ℝ W = 1)]
 
 /-- Between oriented one-dimensional real inner product spaces with positively oriented unit basis
-vectors `bV 0` and `bW 0`, the oriented Jacobian of `A` is `⟪bW 0, A (bV 0)⟫`. -/
+vectors {lean}`bV 0` and {lean}`bW 0`, the oriented Jacobian of {lean}`A` is
+{lean}`⟪bW 0, A (bV 0)⟫`. -/
 theorem orientedJacobian_fin_one_eq_inner (oV : Orientation ℝ V (Fin 1))
     (oW : Orientation ℝ W (Fin 1)) (A : V →ₗ[ℝ] W)
     (bV : OrthonormalBasis (Fin 1) ℝ V) (hbV : bV.toBasis.orientation = oV)
@@ -378,8 +400,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   [Fact (finrank ℝ V = 2)] [Fact (finrank ℝ W = 2)]
 
-/-- Between oriented Euclidean planes, `A` scales the area form `Orientation.areaForm` by
-`oV.orientedJacobian oW A`. -/
+/-- Between oriented Euclidean planes, {lean}`A` scales the area form {name}`Orientation.areaForm`
+by {lean}`oV.orientedJacobian oW A`. -/
 theorem areaForm_comp_eq (oV : Orientation ℝ V (Fin 2))
     (oW : Orientation ℝ W (Fin 2)) (A : V →ₗ[ℝ] W) (x y : V) :
     oW.areaForm (A x) (A y) = oV.orientedJacobian oW A * oV.areaForm x y := by
@@ -397,8 +419,8 @@ variable {U V W : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   {n : ℕ} [Fact (finrank ℝ U = n)] [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)]
 
-/-- **Multiplicativity of the oriented Jacobian**: for three oriented spaces of dimension `n`,
-`J_{oU, oW}(B ∘ A) = J_{oV, oW}(B) * J_{oU, oV}(A)`. -/
+/-- *Multiplicativity of the oriented Jacobian*: for three oriented spaces of dimension {lean}`n`,
+$`J_{o_U, o_W}(B \circ A) = J_{o_V, o_W}(B) \cdot J_{o_U, o_V}(A)`. -/
 theorem orientedJacobian_comp (oU : Orientation ℝ U (Fin n)) (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : U →ₗ[ℝ] V) (B : V →ₗ[ℝ] W) :
     oU.orientedJacobian oW (B ∘ₗ A) = oV.orientedJacobian oW B * oU.orientedJacobian oV A := by
@@ -409,7 +431,7 @@ theorem orientedJacobian_comp (oU : Orientation ℝ U (Fin n)) (oV : Orientation
   rw [AlternatingMap.compLinearMap_apply, hcomp, oV.volumeForm_comp_eq oW B (A ∘ v),
     oU.volumeForm_comp_eq oV A v, smul_apply, smul_eq_mul, mul_assoc]
 
-/-- Postcomposing with a map of oriented Jacobian `1` (such as an orientation-preserving isometry)
+/-- Postcomposing with a map of oriented Jacobian $`1` (such as an orientation-preserving isometry)
 does not change the oriented Jacobian. -/
 theorem orientedJacobian_comp_of_left_eq_one (oU : Orientation ℝ U (Fin n))
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {B : V →ₗ[ℝ] W}
@@ -417,7 +439,7 @@ theorem orientedJacobian_comp_of_left_eq_one (oU : Orientation ℝ U (Fin n))
     oU.orientedJacobian oW (B ∘ₗ A) = oU.orientedJacobian oV A := by
   rw [oU.orientedJacobian_comp oV oW, hB, one_mul]
 
-/-- Precomposing with a map of oriented Jacobian `1` (such as an orientation-preserving isometry)
+/-- Precomposing with a map of oriented Jacobian $`1` (such as an orientation-preserving isometry)
 does not change the oriented Jacobian. -/
 theorem orientedJacobian_comp_of_right_eq_one (oU : Orientation ℝ U (Fin n))
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {A : U →ₗ[ℝ] V}
@@ -454,7 +476,7 @@ theorem orientedJacobian_neg_right (oV : Orientation ℝ V (Fin n)) (oW : Orient
     smul_apply, smul_eq_mul, neg_mul]
   rw [← Function.comp_def, oV.volumeForm_comp_eq oW A v]
 
-/-- Scaling `A` by `c : ℝ` multiplies its oriented Jacobian by `c ^ n`. -/
+/-- Scaling {lean}`A` by $`c : \mathbb{R}` multiplies its oriented Jacobian by $`c^n`. -/
 @[simp]
 theorem orientedJacobian_smul (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (c : ℝ) (A : V →ₗ[ℝ] W) :
@@ -466,13 +488,13 @@ theorem orientedJacobian_smul (oV : Orientation ℝ V (Fin n)) (oW : Orientation
   rw [AlternatingMap.compLinearMap_apply, hsmul, oW.volumeForm.map_smul_univ]
   simp [oV.volumeForm_comp_eq oW A v, mul_assoc]
 
-/-- Negating `A` multiplies its oriented Jacobian by `(-1) ^ n`. -/
+/-- Negating {lean}`A` multiplies its oriented Jacobian by $`(-1)^n`. -/
 theorem orientedJacobian_neg (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (A : V →ₗ[ℝ] W) :
     oV.orientedJacobian oW (-A) = (-1) ^ n * oV.orientedJacobian oW A := by
   simpa only [neg_one_smul] using oV.orientedJacobian_smul oW (-1) A
 
-/-- In positive dimension, the zero linear map has oriented Jacobian `0`. -/
+/-- In positive dimension, the zero linear map has oriented Jacobian $`0`. -/
 @[simp]
 theorem orientedJacobian_zero_of_pos (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (hn : 0 < n) :
@@ -488,8 +510,8 @@ theorem ne_zero_of_orientedJacobian_ne_zero (oV : Orientation ℝ V (Fin n))
 
 /-! ### Endomorphisms, inverses, and coordinate expressions -/
 
-/-- For a single orientation on `V`, the oriented Jacobian of an endomorphism `A` is
-`LinearMap.det A`. -/
+/-- For a single orientation on {lean}`V`, the oriented Jacobian of an endomorphism {lean}`A` is
+{lean}`LinearMap.det A`. -/
 @[simp low]
 theorem orientedJacobian_self (oV : Orientation ℝ V (Fin n)) (A : V →ₗ[ℝ] V) :
     oV.orientedJacobian oV A = A.det := by
@@ -499,13 +521,13 @@ theorem orientedJacobian_self (oV : Orientation ℝ V (Fin n)) (A : V →ₗ[ℝ
     have hb : b.toBasis.orientation = oV := oV.finOrthonormalBasis_orientation m.succ_pos Fact.out
     rw [oV.orientedJacobian_eq_det_toMatrix oV A b hb b hb, LinearMap.det_toMatrix]
 
-/-- The identity map has oriented Jacobian `1` with respect to a single orientation. -/
+/-- The identity map has oriented Jacobian $`1` with respect to a single orientation. -/
 theorem orientedJacobian_id (oV : Orientation ℝ V (Fin n)) :
     oV.orientedJacobian oV LinearMap.id = 1 := by
   simp
 
-/-- For two distinct orientations on `V`, the oriented Jacobian of an endomorphism `A` is
-`-LinearMap.det A`. -/
+/-- For two distinct orientations on {lean}`V`, the oriented Jacobian of an endomorphism {lean}`A`
+is {lean}`-LinearMap.det A`. -/
 theorem orientedJacobian_eq_neg_det_of_ne (o₁ o₂ : Orientation ℝ V (Fin n)) (h : o₁ ≠ o₂)
     (A : V →ₗ[ℝ] V) :
     o₁.orientedJacobian o₂ A = -A.det := by
@@ -513,12 +535,12 @@ theorem orientedJacobian_eq_neg_det_of_ne (o₁ o₂ : Orientation ℝ V (Fin n)
   rw [(o₂.ne_iff_eq_neg_of_card_eq_finrank o₁ hcard).mp h.symm]
   simp
 
-/-- For two distinct orientations on `V`, the identity map has oriented Jacobian `-1`. -/
+/-- For two distinct orientations on {lean}`V`, the identity map has oriented Jacobian $`-1`. -/
 theorem orientedJacobian_id_of_ne (o₁ o₂ : Orientation ℝ V (Fin n)) (h : o₁ ≠ o₂) :
     o₁.orientedJacobian o₂ LinearMap.id = -1 := by
   rw [o₁.orientedJacobian_eq_neg_det_of_ne o₂ h, LinearMap.det_id]
 
-/-- The oriented Jacobians of a linear equivalence and its inverse multiply to `1`. -/
+/-- The oriented Jacobians of a linear equivalence and its inverse multiply to $`1`. -/
 @[simp]
 theorem orientedJacobian_symm_mul (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (e : V ≃ₗ[ℝ] W) :
@@ -527,7 +549,7 @@ theorem orientedJacobian_symm_mul (oV : Orientation ℝ V (Fin n)) (oW : Orienta
   rw [← oV.orientedJacobian_comp oW oV e.toLinearMap e.symm.toLinearMap, hcomp,
     oV.orientedJacobian_id]
 
-/-- The oriented Jacobians of a linear equivalence and its inverse multiply to `1` in either order.
+/-- The oriented Jacobians of a linear equivalence and its inverse multiply to $`1` in either order.
 -/
 @[simp]
 theorem orientedJacobian_mul_symm (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
@@ -548,10 +570,11 @@ theorem orientedJacobian_symm (oV : Orientation ℝ V (Fin n)) (oW : Orientation
     oW.orientedJacobian oV e.symm.toLinearMap = (oV.orientedJacobian oW e.toLinearMap)⁻¹ :=
   eq_inv_of_mul_eq_one_left (oV.orientedJacobian_symm_mul oW e)
 
-/-- **Coordinate expression of the oriented Jacobian over an arbitrary real vector space**: given
-linear equivalences `eV : V ≃ₗ[ℝ] U` and `eW : W ≃ₗ[ℝ] U` to a common model space `U` with a basis
-`b`, `oV.orientedJacobian oW A` is the determinant of `eW ∘ A ∘ eV⁻¹` multiplied by the ratio of
-target and source volume forms on the transported frames `b.map eW.symm` and `b.map eV.symm`. -/
+/-- *Coordinate expression of the oriented Jacobian over an arbitrary real vector space*: given
+linear equivalences {lean}`eV : V ≃ₗ[ℝ] U` and {lean}`eW : W ≃ₗ[ℝ] U` to a common model space
+{lean}`U` with a basis {lean}`b`, {lean}`oV.orientedJacobian oW A` is the determinant of
+$`e_W \circ A \circ e_V^{-1}` multiplied by the ratio of target and source volume forms on the
+transported frames {lean}`b.map eW.symm` and {lean}`b.map eV.symm`. -/
 theorem orientedJacobian_eq_det_comp_mul_div_volumeForm
     {U : Type*} [AddCommGroup U] [Module ℝ U]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
@@ -563,10 +586,12 @@ theorem orientedJacobian_eq_det_comp_mul_div_volumeForm
     LinearMap.toMatrix_map_left, LinearMap.toMatrix_map_right, LinearEquiv.symm_symm,
     LinearMap.det_toMatrix]
 
-/-- **Coordinate expression of the oriented Jacobian on any linearly independent tuple**: given
-linear equivalences `eV : V ≃ₗ[ℝ] U` and `eW : W ≃ₗ[ℝ] U` to a common real vector space `U` and a
-linearly independent `n`-tuple `v : Fin n → U`, `oV.orientedJacobian oW A` is
-`(eW ∘ A ∘ eV⁻¹).det * (oW.volumeForm (eW⁻¹ ∘ v) / oV.volumeForm (eV⁻¹ ∘ v))`. -/
+/-- *Coordinate expression of the oriented Jacobian on any linearly independent tuple*: given linear
+equivalences {lean}`eV : V ≃ₗ[ℝ] U` and {lean}`eW : W ≃ₗ[ℝ] U` to a common real vector space
+{lean}`U` and a linearly independent {lean}`n`-tuple {lean}`v : Fin n → U`,
+{lean}`oV.orientedJacobian oW A` is
+$`\det(e_W \circ A \circ e_V^{-1}) \cdot (\mathrm{vol}_{o_W}(e_W^{-1} \circ v) / \mathrm{vol}_{o_V}(e_V^{-1} \circ v))`.
+-/
 theorem orientedJacobian_eq_det_comp_mul_div_volumeForm_of_linearIndependent
     {U : Type*} [AddCommGroup U] [Module ℝ U]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
@@ -588,10 +613,11 @@ theorem orientedJacobian_eq_det_comp_mul_div_volumeForm_of_linearIndependent
     have hb : ⇑b = v := coe_basisOfLinearIndependentOfCardEqFinrank hv hcard
     rw [oV.orientedJacobian_eq_det_comp_mul_div_volumeForm oW b eV eW A, b.coe_map, b.coe_map, hb]
 
-/-- When `eV : V ≃ₗ[ℝ] U` and `eW : W ≃ₗ[ℝ] U` transport `oV` and `oW` to the same orientation on
-`U`, the signs of the coordinate volume forms cancel on any linearly independent `n`-tuple
-`v : Fin n → U`, and `oV.orientedJacobian oW A` equals
-`(eW ∘ A ∘ eV⁻¹).det * (|oW.volumeForm (eW⁻¹ ∘ v)| / |oV.volumeForm (eV⁻¹ ∘ v)|)`. -/
+/-- When {lean}`eV : V ≃ₗ[ℝ] U` and {lean}`eW : W ≃ₗ[ℝ] U` transport {lean}`oV` and {lean}`oW` to
+the same orientation on {lean}`U`, the signs of the coordinate volume forms cancel on any linearly
+independent {lean}`n`-tuple {lean}`v : Fin n → U`, and {lean}`oV.orientedJacobian oW A` equals
+$`\det(e_W \circ A \circ e_V^{-1}) \cdot (|\mathrm{vol}_{o_W}(e_W^{-1} \circ v)| / |\mathrm{vol}_{o_V}(e_V^{-1} \circ v)|)`.
+-/
 theorem orientedJacobian_eq_det_comp_mul_div_abs_volumeForm_of_map_eq_of_linearIndependent
     {U : Type*} [AddCommGroup U] [Module ℝ U]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
@@ -624,9 +650,11 @@ theorem orientedJacobian_eq_det_comp_mul_div_abs_volumeForm_of_map_eq_of_linearI
       lt_of_le_of_ne (not_lt.mp (mt hpos.mpr hWpos)) hVne
     rw [abs_of_neg hWneg, abs_of_neg hVneg, neg_div_neg_eq]
 
-/-- When `eV : V ≃ₗ[ℝ] U` and `eW : W ≃ₗ[ℝ] U` transport `oV` and `oW` to the same orientation on
-`U`, the signs of the coordinate volume forms cancel and `oV.orientedJacobian oW A` equals
-`(eW ∘ A ∘ eV⁻¹).det * (|oW.volumeForm (b.map eW.symm)| / |oV.volumeForm (b.map eV.symm)|)`. -/
+/-- When {lean}`eV : V ≃ₗ[ℝ] U` and {lean}`eW : W ≃ₗ[ℝ] U` transport {lean}`oV` and {lean}`oW` to
+the same orientation on {lean}`U`, the signs of the coordinate volume forms cancel and
+{lean}`oV.orientedJacobian oW A` equals
+$`\det(e_W \circ A \circ e_V^{-1}) \cdot (|\mathrm{vol}_{o_W}(e_W^{-1} \circ b)| / |\mathrm{vol}_{o_V}(e_V^{-1} \circ b)|)`.
+-/
 theorem orientedJacobian_eq_det_comp_mul_div_abs_volumeForm_of_map_eq
     {U : Type*} [AddCommGroup U] [Module ℝ U]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
@@ -646,8 +674,8 @@ section PlaneEndomorphism
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 2)]
 
-/-- On an oriented Euclidean plane, an endomorphism `A` multiplies the area form by its
-determinant: `ω (A x) (A y) = det A * ω x y`. -/
+/-- On an oriented Euclidean plane, an endomorphism {lean}`A` multiplies the area form by its
+determinant: $`\omega(A(x), A(y)) = \det A \cdot \omega(x, y)`. -/
 theorem areaForm_comp_eq_det_mul (o : Orientation ℝ V (Fin 2)) (A : V →ₗ[ℝ] V) (x y : V) :
     o.areaForm (A x) (A y) = A.det * o.areaForm x y := by
   rw [o.areaForm_comp_eq o A x y, orientedJacobian_self]
@@ -666,10 +694,10 @@ variable {U V W : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   {n : ℕ} [Fact (finrank ℝ U = n)] [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)]
 
-/-- **Coordinate expression of the oriented Jacobian over an oriented inner product model space**:
-given linear equivalences `eV : V ≃ₗ[ℝ] U` and `eW : W ≃ₗ[ℝ] U` to `(U, oU)`,
-`oV.orientedJacobian oW A` is the determinant of `eW ∘ A ∘ eV⁻¹` multiplied by the ratio of the
-oriented Jacobians of `eV` and `eW`. -/
+/-- *Coordinate expression of the oriented Jacobian over an oriented inner product model space*:
+given linear equivalences {lean}`eV : V ≃ₗ[ℝ] U` and {lean}`eW : W ≃ₗ[ℝ] U` to {lean}`(U, oU)`,
+{lean}`oV.orientedJacobian oW A` is the determinant of $`e_W \circ A \circ e_V^{-1}` multiplied by
+the ratio of the oriented Jacobians of {lean}`eV` and {lean}`eW`. -/
 theorem orientedJacobian_eq_det_comp_mul_div (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (oU : Orientation ℝ U (Fin n))
     (eV : V ≃ₗ[ℝ] U) (eW : W ≃ₗ[ℝ] U) (A : V →ₗ[ℝ] W) :
@@ -696,10 +724,11 @@ variable {V V' W W' : Type*}
   {n : ℕ} [Fact (finrank ℝ V = n)] [Fact (finrank ℝ V' = n)]
   [Fact (finrank ℝ W = n)] [Fact (finrank ℝ W' = n)]
 
-/-- **Metric-rescaling formula**: if linear maps `iV : V' →ₗ[ℝ] V` and `jW : W →ₗ[ℝ] W'` rescale
-volume forms by `ρV` and `ρW` (`vol_{oV'} = ρV • iV^* vol_{oV}` and
-`jW^* vol_{oW'} = ρW • vol_{oW}`), then the oriented Jacobian of `jW ∘ A ∘ iV` equals
-`(ρW / ρV) * oV.orientedJacobian oW A`. -/
+/-- *Metric-rescaling formula*: if linear maps {lean}`iV : V' →ₗ[ℝ] V` and {lean}`jW : W →ₗ[ℝ] W'`
+rescale volume forms by {lean}`ρV` and {lean}`ρW`
+($`\mathrm{vol}_{o_{V'}} = \rho_V \cdot i_V^* \mathrm{vol}_{o_V}` and
+$`j_W^* \mathrm{vol}_{o_{W'}} = \rho_W \cdot \mathrm{vol}_{o_W}`), then the oriented Jacobian of
+{lean}`jW ∘ A ∘ iV` equals {lean}`(ρW / ρV) * oV.orientedJacobian oW A`. -/
 theorem orientedJacobian_comp_eq_div_mul_of_volumeForm_compLinearMap
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (oV' : Orientation ℝ V' (Fin n)) (oW' : Orientation ℝ W' (Fin n))
@@ -733,7 +762,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   {n : ℕ} [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)]
 
-/-- The absolute value of `oV.orientedJacobian oW A` is `LinearMap.normDet A`. -/
+/-- The absolute value of {lean}`oV.orientedJacobian oW A` is {lean}`LinearMap.normDet A`. -/
 theorem abs_orientedJacobian [FiniteDimensional ℝ V] (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) :
     |oV.orientedJacobian oW A| = A.normDet := by
@@ -747,24 +776,25 @@ theorem abs_orientedJacobian [FiniteDimensional ℝ V] (oV : Orientation ℝ V (
     rw [oV.orientedJacobian_eq_volumeForm_of_orthonormal oW A b hb,
       oW.abs_volumeForm_apply_eq_sqrt_det_gram, ← hsq, Real.sqrt_sq A.normDet_nonneg]
 
-/-- The oriented Jacobian is at most `LinearMap.normDet A`. -/
+/-- The oriented Jacobian is at most {lean}`LinearMap.normDet A`. -/
 theorem orientedJacobian_le_normDet [FiniteDimensional ℝ V] (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) : oV.orientedJacobian oW A ≤ A.normDet :=
   (le_abs_self _).trans_eq (oV.abs_orientedJacobian oW A)
 
-/-- When `J(A) ≥ 0`, the oriented Jacobian is `LinearMap.normDet A`. -/
+/-- When $`J(A) \ge 0`, the oriented Jacobian is {lean}`LinearMap.normDet A`. -/
 theorem orientedJacobian_eq_normDet_of_nonneg [FiniteDimensional ℝ V]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {A : V →ₗ[ℝ] W}
     (h : 0 ≤ oV.orientedJacobian oW A) : oV.orientedJacobian oW A = A.normDet :=
   (abs_of_nonneg h).symm.trans (oV.abs_orientedJacobian oW A)
 
-/-- When `J(A) ≠ 0`, `LinearMap.normDet A` is nonzero. -/
+/-- When $`J(A) \ne 0`, {lean}`LinearMap.normDet A` is nonzero. -/
 theorem normDet_ne_zero_of_orientedJacobian_ne_zero [FiniteDimensional ℝ V]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {A : V →ₗ[ℝ] W}
     (h : oV.orientedJacobian oW A ≠ 0) : A.normDet ≠ 0 :=
   oV.abs_orientedJacobian oW A ▸ abs_ne_zero.mpr h
 
-/-- When `J(A) ≥ 0`, the oriented Jacobian is the product `σ₁ ⋯ σₙ` of the singular values. -/
+/-- When $`J(A) \ge 0`, the oriented Jacobian is the product $`\sigma_1 \cdots \sigma_n` of the
+singular values. -/
 theorem orientedJacobian_eq_prod_singularValues_of_nonneg [FiniteDimensional ℝ V]
     [FiniteDimensional ℝ W] (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     {A : V →ₗ[ℝ] W} (h : 0 ≤ oV.orientedJacobian oW A) :
@@ -772,8 +802,8 @@ theorem orientedJacobian_eq_prod_singularValues_of_nonneg [FiniteDimensional ℝ
   rw [oV.orientedJacobian_eq_normDet_of_nonneg oW h, A.normDet_eq_prod_singularValues,
     (Fact.out : finrank ℝ V = n)]
 
-/-- On any orthonormal basis `b` of `V`, the square of `oV.orientedJacobian oW A` is the Gram
-determinant `(Matrix.gram ℝ (A ∘ b)).det`. -/
+/-- On any orthonormal basis {lean}`b` of {lean}`V`, the square of {lean}`oV.orientedJacobian oW A`
+is the Gram determinant {lean}`(Matrix.gram ℝ (A ∘ b)).det`. -/
 theorem orientedJacobian_sq_eq_det_gram {ι : Type*} [Fintype ι] [DecidableEq ι]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W)
     (b : OrthonormalBasis ι ℝ V) :
@@ -782,7 +812,7 @@ theorem orientedJacobian_sq_eq_det_gram {ι : Type*} [Fintype ι] [DecidableEq �
   rw [← sq_abs, oV.abs_orientedJacobian oW A]
   simpa only [RCLike.ofReal_real_eq_id, id, Function.comp_def] using A.normDet_sq_eq_det_gram b
 
-/-- The square of `oV.orientedJacobian oW A` equals `(A.adjoint ∘ₗ A).det`. -/
+/-- The square of {lean}`oV.orientedJacobian oW A` equals {lean}`(A.adjoint ∘ₗ A).det`. -/
 theorem orientedJacobian_sq [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) :
     oV.orientedJacobian oW A ^ 2 = (A.adjoint ∘ₗ A).det := by
@@ -790,7 +820,7 @@ theorem orientedJacobian_sq [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
   simpa only [RCLike.ofReal_real_eq_id, id] using A.normDet_sq
 
 /-- Taking the adjoint reverses the roles of the two oriented spaces without changing the signed
-oriented Jacobian: `J_{oW, oV}(A†) = J_{oV, oW}(A)`. -/
+oriented Jacobian: $`J_{o_W, o_V}(A^\dagger) = J_{o_V, o_W}(A)`. -/
 @[simp]
 theorem orientedJacobian_adjoint [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) :
@@ -807,8 +837,8 @@ theorem orientedJacobian_adjoint [FiniteDimensional ℝ V] [FiniteDimensional �
       oV.orientedJacobian_eq_det_toMatrix oW A bV hbV bW hbW,
       LinearMap.toMatrix_adjoint, Matrix.det_conjTranspose, star_trivial]
 
-/-- Every linear isometry between `n`-dimensional real inner product spaces has oriented Jacobian
-of absolute value `1`. -/
+/-- Every linear isometry between {lean}`n`-dimensional real inner product spaces has oriented
+Jacobian of absolute value $`1`. -/
 theorem abs_orientedJacobian_linearIsometry (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (f : V →ₗᵢ[ℝ] W) :
     |oV.orientedJacobian oW f.toLinearMap| = 1 := by
@@ -817,8 +847,8 @@ theorem abs_orientedJacobian_linearIsometry (oV : Orientation ℝ V (Fin n))
   · have : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ m
     rw [oV.abs_orientedJacobian oW f.toLinearMap, f.normDet_eq_one]
 
-/-- A linear isometric equivalence has oriented Jacobian `1` when the target carries the
-transported orientation `Orientation.map (Fin n) φ.toLinearEquiv oV`. -/
+/-- A linear isometric equivalence has oriented Jacobian $`1` when the target carries the
+transported orientation {lean}`Orientation.map (Fin n) φ.toLinearEquiv oV`. -/
 @[simp]
 theorem orientedJacobian_map_linearIsometryEquiv (oV : Orientation ℝ V (Fin n))
     (φ : V ≃ₗᵢ[ℝ] W) :
@@ -828,7 +858,7 @@ theorem orientedJacobian_map_linearIsometryEquiv (oV : Orientation ℝ V (Fin n)
   ext v
   simp [oV.volumeForm_map, Function.comp_def]
 
-/-- An orientation-preserving linear isometric equivalence has oriented Jacobian `1`. -/
+/-- An orientation-preserving linear isometric equivalence has oriented Jacobian $`1`. -/
 theorem orientedJacobian_linearIsometryEquiv_of_map_eq (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (φ : V ≃ₗᵢ[ℝ] W)
     (h : Orientation.map (Fin n) φ.toLinearEquiv oV = oW) :
@@ -836,7 +866,7 @@ theorem orientedJacobian_linearIsometryEquiv_of_map_eq (oV : Orientation ℝ V (
   subst h
   exact oV.orientedJacobian_map_linearIsometryEquiv φ
 
-/-- An orientation-reversing linear isometric equivalence has oriented Jacobian `-1`. -/
+/-- An orientation-reversing linear isometric equivalence has oriented Jacobian $`-1`. -/
 theorem orientedJacobian_linearIsometryEquiv_of_map_ne (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (φ : V ≃ₗᵢ[ℝ] W)
     (h : Orientation.map (Fin n) φ.toLinearEquiv oV ≠ oW) :
@@ -845,8 +875,8 @@ theorem orientedJacobian_linearIsometryEquiv_of_map_ne (oV : Orientation ℝ V (
   rw [(oW.ne_iff_eq_neg_of_card_eq_finrank _ hcard).mp h.symm]
   simp
 
-/-- **Basis-wise Hadamard inequality**: on any orthonormal basis `b` of `V`,
-`|oV.orientedJacobian oW A| ≤ ∏ i, ‖A (b i)‖`. -/
+/-- *Basis-wise Hadamard inequality*: on any orthonormal basis {lean}`b` of {lean}`V`,
+{lean}`|oV.orientedJacobian oW A| ≤ ∏ i, ‖A (b i)‖`. -/
 theorem abs_orientedJacobian_le_prod_norm {ι : Type*} [Fintype ι]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W)
     (b : OrthonormalBasis ι ℝ V) :
@@ -855,7 +885,7 @@ theorem abs_orientedJacobian_le_prod_norm {ι : Type*} [Fintype ι]
   rw [oV.abs_orientedJacobian oW A]
   exact A.normDet_le_prod_norm b
 
-/-- **Hadamard's inequality** for a continuous linear map: `|J(A)| ≤ ‖A‖ ^ n`. -/
+/-- *Hadamard's inequality* for a continuous linear map: $`|J(A)| \le \|A\|^n`. -/
 theorem abs_orientedJacobian_toLinearMap_le (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →L[ℝ] W) :
     |oV.orientedJacobian oW A.toLinearMap| ≤ ‖A‖ ^ n := by
@@ -865,15 +895,15 @@ theorem abs_orientedJacobian_toLinearMap_le (oV : Orientation ℝ V (Fin n))
     rw [oV.abs_orientedJacobian oW A.toLinearMap, ← Fact.out (p := finrank ℝ V = m + 1)]
     exact A.normDet_le_norm_pow
 
-/-- **Hadamard's inequality** for a linear map on a finite-dimensional domain:
-`|oV.orientedJacobian oW A| ≤ ‖A.toContinuousLinearMap‖ ^ n`. -/
+/-- *Hadamard's inequality* for a linear map on a finite-dimensional domain:
+{lean}`|oV.orientedJacobian oW A| ≤ ‖A.toContinuousLinearMap‖ ^ n`. -/
 theorem abs_orientedJacobian_le [FiniteDimensional ℝ V] (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (A : V →ₗ[ℝ] W) :
     |oV.orientedJacobian oW A| ≤ ‖A.toContinuousLinearMap‖ ^ n := by
   simpa using oV.abs_orientedJacobian_toLinearMap_le oW A.toContinuousLinearMap
 
 /-- A conformal continuous linear map achieves equality in Hadamard's inequality:
-`|oV.orientedJacobian oW A.toLinearMap| = ‖A‖ ^ n`. -/
+{lean}`|oV.orientedJacobian oW A.toLinearMap| = ‖A‖ ^ n`. -/
 theorem abs_orientedJacobian_of_isConformalMap (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) {A : V →L[ℝ] W} (hA : IsConformalMap A) :
     |oV.orientedJacobian oW A.toLinearMap| = ‖A‖ ^ n := by
@@ -883,8 +913,8 @@ theorem abs_orientedJacobian_of_isConformalMap (oV : Orientation ℝ V (Fin n))
     rw [oV.abs_orientedJacobian oW A.toLinearMap, ← Fact.out (p := finrank ℝ V = m + 1)]
     exact hA.normDet_eq_norm_pow
 
-/-- On a finite-dimensional domain `V`, equality `|J(A)| = ‖A‖ ^ n` in Hadamard's inequality
-forces `A` to scale the norm of every vector by `‖A‖`. -/
+/-- On a finite-dimensional domain {lean}`V`, equality $`|J(A)| = \|A\|^n` in Hadamard's inequality
+forces {lean}`A` to scale the norm of every vector by $`\|A\|`. -/
 theorem norm_apply_eq_of_abs_orientedJacobian_eq_norm_pow [FiniteDimensional ℝ V]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {A : V →L[ℝ] W}
     (heq : |oV.orientedJacobian oW A.toLinearMap| = ‖A‖ ^ n) (x : V) :
@@ -892,17 +922,17 @@ theorem norm_apply_eq_of_abs_orientedJacobian_eq_norm_pow [FiniteDimensional ℝ
   rw [oV.abs_orientedJacobian oW A.toLinearMap, ← Fact.out (p := finrank ℝ V = n)] at heq
   exact A.norm_apply_eq_of_normDet_eq_norm_pow heq x
 
-/-- **Equality case of Hadamard's inequality**: on a finite-dimensional domain `V`,
-`|oV.orientedJacobian oW A.toLinearMap| = ‖A‖ ^ n` holds if and only if `A = 0` or `A` is
-conformal (`IsConformalMap A`). -/
+/-- *Equality case of Hadamard's inequality*: on a finite-dimensional domain {lean}`V`,
+{lean}`|oV.orientedJacobian oW A.toLinearMap| = ‖A‖ ^ n` holds if and only if $`A = 0` or {lean}`A`
+is conformal ({lean}`IsConformalMap A`). -/
 theorem abs_orientedJacobian_toLinearMap_eq_norm_pow_iff [FiniteDimensional ℝ V]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) (A : V →L[ℝ] W) :
     |oV.orientedJacobian oW A.toLinearMap| = ‖A‖ ^ n ↔ A = 0 ∨ IsConformalMap A := by
   rw [oV.abs_orientedJacobian oW A.toLinearMap, ← Fact.out (p := finrank ℝ V = n)]
   exact A.normDet_eq_norm_pow_iff
 
-/-- The map `A ↦ oV.orientedJacobian oW A.toLinearMap` on `V →L[ℝ] W` is `C^k` for every
-`k : ℕ∞ω` (in particular smooth and analytic). -/
+/-- The map $`A \mapsto J_{o_V, o_W}(A)` on {lean}`V →L[ℝ] W` is $`C^k` for every
+{lean}`k : ℕ∞ω` (in particular smooth and analytic). -/
 theorem contDiff_orientedJacobian (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     {k : ℕ∞ω} :
     ContDiff ℝ k (fun A : V →L[ℝ] W ↦ oV.orientedJacobian oW A.toLinearMap) := by
@@ -922,8 +952,8 @@ theorem contDiff_orientedJacobian (oV : Orientation ℝ V (Fin n)) (oW : Orienta
     exact oW.volumeFormL.toContinuousMultilinearMap.contDiff.comp
       (contDiff_pi.mpr fun i ↦ (ContinuousLinearMap.apply ℝ W (b i)).contDiff)
 
-/-- The oriented Jacobian `A ↦ oV.orientedJacobian oW A.toLinearMap` depends continuously on
-`A : V →L[ℝ] W`. -/
+/-- The oriented Jacobian $`A \mapsto J_{o_V, o_W}(A)` depends continuously on
+$`A`, a continuous $`\mathbb{R}`-linear map from $`V` to $`W`. -/
 theorem continuous_orientedJacobian (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) :
     Continuous (fun A : V →L[ℝ] W ↦ oV.orientedJacobian oW A.toLinearMap) :=
@@ -931,8 +961,8 @@ theorem continuous_orientedJacobian (oV : Orientation ℝ V (Fin n))
 
 /-! ### Invertibility and orientation-preservation criteria -/
 
-/-- A linear equivalence `e : V ≃ₗ[ℝ] W` has positive oriented Jacobian if and only if it
-transports `oV` to `oW`. -/
+/-- A linear equivalence {lean}`e : V ≃ₗ[ℝ] W` has positive oriented Jacobian if and only if it
+transports {lean}`oV` to {lean}`oW`. -/
 theorem orientedJacobian_linearEquiv_pos_iff (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (e : V ≃ₗ[ℝ] W) :
     0 < oV.orientedJacobian oW e.toLinearMap ↔ Orientation.map (Fin n) e oV = oW := by
@@ -951,15 +981,16 @@ theorem orientedJacobian_linearEquiv_pos_iff (oV : Orientation ℝ V (Fin n))
     rw [oV.orientedJacobian_eq_volumeForm_of_orthonormal oW e.toLinearMap b hb, ← hmap,
       oW.volumeForm_apply_pos_iff, Basis.orientation_map, hb]
 
-/-- A linear equivalence `e : V ≃ₗ[ℝ] W` has negative oriented Jacobian if and only if it
-transports `oV` to `-oW`. -/
+/-- A linear equivalence {lean}`e : V ≃ₗ[ℝ] W` has negative oriented Jacobian if and only if it
+transports {lean}`oV` to {lean}`-oW`. -/
 theorem orientedJacobian_linearEquiv_neg_iff (oV : Orientation ℝ V (Fin n))
     (oW : Orientation ℝ W (Fin n)) (e : V ≃ₗ[ℝ] W) :
     oV.orientedJacobian oW e.toLinearMap < 0 ↔ Orientation.map (Fin n) e oV = -oW := by
   rw [← neg_pos, ← oV.orientedJacobian_neg_right oW e.toLinearMap,
     oV.orientedJacobian_linearEquiv_pos_iff (-oW) e]
 
-/-- An orientation-preserving linear equivalence has oriented Jacobian equal to its `normDet`. -/
+/-- An orientation-preserving linear equivalence has oriented Jacobian equal to its
+{name (full := LinearMap.normDet)}`normDet`. -/
 theorem orientedJacobian_linearEquiv_eq_normDet [FiniteDimensional ℝ V]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) (e : V ≃ₗ[ℝ] W)
     (h : Orientation.map (Fin n) e oV = oW) :
@@ -967,7 +998,8 @@ theorem orientedJacobian_linearEquiv_eq_normDet [FiniteDimensional ℝ V]
   rw [← oV.abs_orientedJacobian oW e.toLinearMap,
     abs_of_pos ((oV.orientedJacobian_linearEquiv_pos_iff oW e).mpr h)]
 
-/-- An orientation-reversing linear equivalence has oriented Jacobian equal to `-normDet`. -/
+/-- An orientation-reversing linear equivalence has oriented Jacobian equal to
+{lean}`-e.toLinearMap.normDet`. -/
 theorem orientedJacobian_linearEquiv_eq_neg_normDet [FiniteDimensional ℝ V]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) (e : V ≃ₗ[ℝ] W)
     (h : Orientation.map (Fin n) e oV ≠ oW) :
@@ -977,8 +1009,8 @@ theorem orientedJacobian_linearEquiv_eq_neg_normDet [FiniteDimensional ℝ V]
     abs_of_neg ((oV.orientedJacobian_linearEquiv_neg_iff oW e).mpr
       ((ne_iff_eq_neg_of_card_eq_finrank _ _ hcard).mp h)), neg_neg]
 
-/-- Between finite-dimensional real inner product spaces of the same dimension `n`, the oriented
-Jacobian vanishes if and only if `A` is not bijective. -/
+/-- Between finite-dimensional real inner product spaces of the same dimension {lean}`n`, the
+oriented Jacobian vanishes if and only if {lean}`A` is not bijective. -/
 theorem orientedJacobian_eq_zero_iff [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {A : V →ₗ[ℝ] W} :
     oV.orientedJacobian oW A = 0 ↔ ¬Function.Bijective A := by
@@ -990,16 +1022,17 @@ theorem orientedJacobian_eq_zero_iff [FiniteDimensional ℝ V] [FiniteDimensiona
   rw [← abs_eq_zero, oV.abs_orientedJacobian oW A, LinearMap.normDet_eq_zero_iff_ker_ne_bot,
     ne_eq, LinearMap.ker_eq_bot, hbij]
 
-/-- Between finite-dimensional real inner product spaces of the same dimension `n`, the oriented
-Jacobian is nonzero if and only if `A` is bijective. -/
+/-- Between finite-dimensional real inner product spaces of the same dimension {lean}`n`, the
+oriented Jacobian is nonzero if and only if {lean}`A` is bijective. -/
 theorem orientedJacobian_ne_zero_iff [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {A : V →ₗ[ℝ] W} :
     oV.orientedJacobian oW A ≠ 0 ↔ Function.Bijective A :=
   (oV.orientedJacobian_eq_zero_iff oW).not_left
 
-/-- Between finite-dimensional real inner product spaces of the same dimension `n`, the oriented
-Jacobian of `A` is positive if and only if `A` is invertible (`e : V ≃ₗ[ℝ] W` with
-`e.toLinearMap = A`) and transports `oV` to `oW`. -/
+/-- Between finite-dimensional real inner product spaces of the same dimension {lean}`n`, the
+oriented Jacobian of {lean}`A` is positive if and only if {lean}`A` is invertible (a linear
+equivalence $`e` from $`V` to $`W` with $`e = A` as linear maps) and transports {lean}`oV` to
+{lean}`oW`. -/
 theorem orientedJacobian_pos_iff [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {A : V →ₗ[ℝ] W} :
     0 < oV.orientedJacobian oW A ↔
@@ -1012,8 +1045,9 @@ theorem orientedJacobian_pos_iff [FiniteDimensional ℝ V] [FiniteDimensional �
   · rintro ⟨e, rfl, hmap⟩
     exact (oV.orientedJacobian_linearEquiv_pos_iff oW e).mpr hmap
 
-/-- Between finite-dimensional real inner product spaces of the same dimension `n`, the oriented
-Jacobian of `A` is negative if and only if `A` is invertible and transports `oV` to `-oW`. -/
+/-- Between finite-dimensional real inner product spaces of the same dimension {lean}`n`, the
+oriented Jacobian of {lean}`A` is negative if and only if {lean}`A` is invertible and transports
+{lean}`oV` to {lean}`-oW`. -/
 theorem orientedJacobian_neg_iff [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {A : V →ₗ[ℝ] W} :
     oV.orientedJacobian oW A < 0 ↔

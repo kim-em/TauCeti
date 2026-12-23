@@ -7,12 +7,16 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz pairings with a constant vector
 
-If `f` is `K`-Lipschitz on a set `s`, then its pairing `x ↦ ⟪f x, y⟫` with a constant vector `y`
-is `‖y‖₊ * K`-Lipschitz on `s` (`LipschitzOnWith.inner_const`), by the Cauchy–Schwarz inequality.
+If $`f` is $`K`-Lipschitz on a set $`s`, then its pairing $`x \mapsto \langle f(x), y \rangle` with
+a constant vector $`y` is $`\|y\|_+ \cdot K`-Lipschitz on $`s`
+({forward}`LipschitzOnWith.inner_const`), by the Cauchy–Schwarz inequality.
 -/
 
 public section
@@ -22,8 +26,8 @@ open scoped NNReal InnerProductSpace
 variable {α 𝕜 E : Type*} [PseudoEMetricSpace α] [RCLike 𝕜] [SeminormedAddCommGroup E]
   [InnerProductSpace 𝕜 E]
 
-/-- The pairing `x ↦ ⟪f x, y⟫` of a `K`-Lipschitz function on `s` with a constant vector `y` is
-`‖y‖₊ * K`-Lipschitz on `s`. -/
+/-- The pairing $`x \mapsto \langle f(x), y \rangle` of a {lean}`K`-Lipschitz function on {lean}`s`
+with a constant vector {lean}`y` is $`\|y\|_+ \cdot K`-Lipschitz on {lean}`s`. -/
 theorem LipschitzOnWith.inner_const {f : α → E} {K : ℝ≥0} {s : Set α}
     (hf : LipschitzOnWith K f s) (y : E) :
     LipschitzOnWith (‖y‖₊ * K) (fun x => ⟪f x, y⟫_𝕜) s := by

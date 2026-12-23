@@ -8,35 +8,40 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearDistortion.HilbertSchmidt
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sharpness of `q_O ≤ n^{n/2} q_S`
+# Sharpness of $`q_O \le n^{n/2} q_S`
 
-The outer distortion `q_O` and the Hilbert–Schmidt distortion `q_S` of a linear map satisfy
-`q_S ≤ q_O ≤ n^{n/2} q_S` (`Orientation.hilbertSchmidtDistortion_le_outerDistortion`,
-`Orientation.outerDistortion_le_mul_hilbertSchmidtDistortion`). This file shows that the
-constant `n^{n/2}` cannot be lowered, for every pair of orientations of the source and the
-target, using the stretch `diag(1, ε, …, ε)` from an orthonormal basis `b` to an orthonormal basis
-`b'` (`OrthonormalBasis.scaleTail`): for `0 < ε ≤ 1` its outer distortion is
-`n^{n/2} / (1 + (n - 1) ε²)^{n/2}` times its Hilbert–Schmidt distortion, and this factor tends to
-`n^{n/2}` as `ε → 0`.
+The outer distortion $`q_O` and the Hilbert–Schmidt distortion $`q_S` of a linear map satisfy
+$`q_S \le q_O \le n^{n/2} q_S` ({name}`Orientation.hilbertSchmidtDistortion_le_outerDistortion`,
+{name}`Orientation.outerDistortion_le_mul_hilbertSchmidtDistortion`). This file shows that the
+constant $`n^{n/2}` cannot be lowered, for every pair of orientations of the source and the target,
+using the stretch $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` from an orthonormal
+basis $`b` to an orthonormal basis $`b'` ({forward}`OrthonormalBasis.scaleTail`): for
+$`0 < \varepsilon \le 1` its outer distortion is $`n^{n/2} / (1 + (n - 1) \varepsilon^2)^{n/2}`
+times its Hilbert–Schmidt distortion, and this factor tends to $`n^{n/2}` as $`\varepsilon \to 0`.
 
-It also records worked examples on the plane and in dimension three: `q_O / q_S = 2 / (1 + ε²) → 2`
-for `diag(1, ε)`, never reaching `2`, and `q_O / q_S = 3^{3/2} / (1 + 2ε²)^{3/2} → 3^{3/2}` for
-`diag(1, ε, ε)`.
+It also records worked examples on the plane and in dimension three:
+$`q_O / q_S = 2 / (1 + \varepsilon^2) \to 2` for $`\operatorname{diag}(1, \varepsilon)`, never
+reaching $`2`, and $`q_O / q_S = 3^{3/2} / (1 + 2\varepsilon^2)^{3/2} \to 3^{3/2}` for
+$`\operatorname{diag}(1, \varepsilon, \varepsilon)`.
 
 ## Main declarations
 
-* `OrthonormalBasis.scaleTail`: the stretch `diag(1, ε, …, ε)`, which sends `b 0` to `b' 0` and
-  every other `b i` to `ε • b' i`.
-* `OrthonormalBasis.outerDistortion_scaleTail`: its outer distortion is
-  `n^{n/2} / (1 + (n - 1) ε²)^{n/2}` times its Hilbert–Schmidt distortion.
-* `Orientation.exists_mul_hilbertSchmidtDistortion_lt_outerDistortion`: for every `c < n^{n/2}`
-  there is a linear map with `J(A) > 0` and `c q_S(A) < q_O(A)`.
+* {forward}`OrthonormalBasis.scaleTail`: the stretch
+  $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)`, which sends $`b(0)` to $`b'(0)` and
+  every other $`b(i)` to $`\varepsilon \cdot b' i`.
+* {forward}`OrthonormalBasis.outerDistortion_scaleTail`: its outer distortion is
+  $`n^{n/2} / (1 + (n - 1) \varepsilon^2)^{n/2}` times its Hilbert–Schmidt distortion.
+* {forward}`Orientation.exists_mul_hilbertSchmidtDistortion_lt_outerDistortion`: for every
+  $`c < n^{n/2}` there is a linear map with $`J(A) > 0` and $`c q_S(A) < q_O(A)`.
 
 ## References
 
-* O. Martio, S. Rickman and J. Väisälä, *Definitions for quasiregular mappings*, Ann. Acad. Sci.
+* O. Martio, S. Rickman and J. Väisälä, _Definitions for quasiregular mappings_, Ann. Acad. Sci.
   Fenn. Ser. A I 448 (1969), Section 2, (2.24).
 -/
 
@@ -53,9 +58,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   {n : ℕ} [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)]
 
-/-- The stretch `diag(1, ε, …, ε)` from an orthonormal basis `b` of `V` to an orthonormal basis
-`b'` of `W`: it sends `b 0` to `b' 0` and every other `b i` to `ε • b' i`. For `ε → 0` it is the
-extremal family for `q_O ≤ n^{n/2} q_S`. -/
+/-- The stretch $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` from an orthonormal
+basis {lean}`b` of {lean}`V` to an orthonormal basis {lean}`b'` of {lean}`W`: it sends $`b(0)` to
+$`b'(0)` and every other $`b(i)` to $`\varepsilon \cdot b' i`. For $`\varepsilon \to 0` it is the
+extremal family for $`q_O \le n^{n/2} q_S`. -/
 def scaleTail (b : OrthonormalBasis (Fin n) ℝ V) (b' : OrthonormalBasis (Fin n) ℝ W) (ε : ℝ) :
     V →ₗ[ℝ] W :=
   toLin b.toBasis b'.toBasis (diagonal fun i ↦ if (i : ℕ) = 0 then 1 else ε)
@@ -72,7 +78,8 @@ variable (b : OrthonormalBasis (Fin n) ℝ V) (b' : OrthonormalBasis (Fin n) ℝ
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] [Fact (finrank ℝ V = n)]
   [Fact (finrank ℝ W = n)] in
-/-- `diag(1, ε, …, ε)` sends `b 0` to `b' 0` and every other basis vector `b i` to `ε • b' i`. -/
+/-- $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` sends $`b(0)` to $`b'(0)` and every
+other basis vector {lean}`b i` to {lean}`ε • b' i`. -/
 @[simp]
 theorem scaleTail_apply (ε : ℝ) (i : Fin n) :
     b.scaleTail b' ε (b i) = if (i : ℕ) = 0 then b' i else ε • b' i := by
@@ -81,8 +88,8 @@ theorem scaleTail_apply (ε : ℝ) (i : Fin n) :
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] [Fact (finrank ℝ V = n)]
   [Fact (finrank ℝ W = n)] in
-/-- `diag(1, ε, …, ε)` from `b` to `b'` is the one in `b` followed by the isometry carrying `b` to
-`b'`. -/
+/-- $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` from {lean}`b` to {lean}`b'` is the
+one in {lean}`b` followed by the isometry carrying {lean}`b` to {lean}`b'`. -/
 theorem scaleTail_eq_comp :
     b.scaleTail b' ε =
       ((b.repr.trans b'.repr.symm : V ≃ₗᵢ[ℝ] W) : V →ₗ[ℝ] W) ∘ₗ b.scaleTail b ε := by
@@ -91,7 +98,8 @@ theorem scaleTail_eq_comp :
   split_ifs <;> simp
 
 omit [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)] in
-/-- The singular values of `diag(1, ε, …, ε)` for `0 ≤ ε ≤ 1` are `1, ε, …, ε`. -/
+/-- The singular values of $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` for
+$`0 \le \varepsilon \le 1` are $`1, \varepsilon, \ldots, \varepsilon`. -/
 theorem singularValues_scaleTail (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) {k : ℕ}
     (hk : k < n) :
     (b.scaleTail b' ε).singularValues k = if k = 0 then 1 else ε := by
@@ -109,7 +117,8 @@ theorem singularValues_scaleTail (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) {k : �
   by_cases hk0 : k = 0 <;> simp [hk0, abs_of_nonneg hε₀]
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- The oriented Jacobian of `diag(1, ε, …, ε)` is `εⁿ⁻¹`. -/
+/-- The oriented Jacobian of $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` is
+$`\varepsilon^{n-1}`. -/
 @[simp]
 theorem orientedJacobian_scaleTail :
     b.toBasis.orientation.orientedJacobian b'.toBasis.orientation (b.scaleTail b' ε) =
@@ -122,7 +131,8 @@ theorem orientedJacobian_scaleTail :
   simp
 
 omit [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)] in
-/-- The operator norm of `diag(1, ε, …, ε)` for `0 ≤ ε ≤ 1` is `1`. -/
+/-- The operator norm of $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` for
+$`0 \le \varepsilon \le 1` is $`1`. -/
 theorem norm_toContinuousLinearMap_scaleTail (hn : 0 < n) (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) :
     ‖LinearMap.toContinuousLinearMap (b.scaleTail b' ε)‖ = 1 := by
   rw [norm_toContinuousLinearMap_eq_singularValues_zero,
@@ -130,15 +140,17 @@ theorem norm_toContinuousLinearMap_scaleTail (hn : 0 < n) (hε₀ : 0 ≤ ε) (h
   simp
 
 omit [FiniteDimensional ℝ W] [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)] in
-/-- The Frobenius norm of `diag(1, ε, …, ε)` is `√(1 + (n - 1) ε²)`. -/
+/-- The Frobenius norm of $`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` is
+$`\sqrt{1 + (n - 1) \varepsilon^2}`. -/
 theorem frobenius_scaleTail (hn : 0 < n) :
     frobenius ℝ V W (b.scaleTail b' ε) = √(1 + (n - 1 : ℕ) * ε ^ 2) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   rw [frobenius_apply b, Fin.sum_univ_succ]
   simp [norm_smul]
 
-/-- For `0 < ε ≤ 1`, the outer distortion of `diag(1, ε, …, ε)` is
-`n^{n/2} / (1 + (n - 1) ε²)^{n/2}` times its Hilbert–Schmidt distortion. -/
+/-- For $`0 < \varepsilon \le 1`, the outer distortion of
+$`\operatorname{diag}(1, \varepsilon, \ldots, \varepsilon)` is
+$`n^{n/2} / (1 + (n - 1) \varepsilon^2)^{n/2}` times its Hilbert–Schmidt distortion. -/
 theorem outerDistortion_scaleTail (hn : 0 < n) (hε₀ : 0 < ε) (hε₁ : ε ≤ 1) :
     b.toBasis.orientation.outerDistortion b'.toBasis.orientation (b.scaleTail b' ε) =
       ENNReal.ofReal (√(n : ℝ) ^ n / √(1 + (n - 1 : ℕ) * ε ^ 2) ^ n) *
@@ -164,9 +176,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   {n : ℕ} [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)]
 
-/-- **The constant `n^{n/2}` in `q_O ≤ n^{n/2} q_S` cannot be lowered**: for all orientations of
-`V` and `W` and every `c < n^{n/2}` there is a linear map `A : V → W` with `J(A) > 0` and
-`c q_S(A) < q_O(A)`. -/
+/-- *The constant $`n^{n/2}` in $`q_O \le n^{n/2} q_S` cannot be lowered*: for all orientations of
+{lean}`V` and {lean}`W` and every $`c < n^{n/2}` there is a linear map $`A : V \to W` with
+$`J(A) > 0` and $`c q_S(A) < q_O(A)`. -/
 theorem exists_mul_hilbertSchmidtDistortion_lt_outerDistortion (hn : 0 < n)
     (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n)) {c : ℝ}
     (hc : c < √(n : ℝ) ^ n) :

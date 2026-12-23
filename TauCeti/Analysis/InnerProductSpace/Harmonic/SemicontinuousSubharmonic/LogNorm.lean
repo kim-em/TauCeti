@@ -11,48 +11,53 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.SpecialFunctions.Integrability.Log
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm of the norm is subharmonic
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2`. Away from the
-origin the Laplacian of `x ↦ log ‖x‖` is `(n - 2) / ‖x‖²` (`TauCeti.laplacian_log_norm_of_ne`),
-which is nonnegative, so `x ↦ log ‖x - a‖` is a continuous subharmonic function on the complement
-of `a`; in the plane it is harmonic there. With the value `-∞` at the pole, that is, as the
-extended-real function `x ↦ log ‖x - a‖ₑ` (`ENNReal.log`), it is subharmonic on the whole space in
-the sense of `TauCeti.ESubharmonicOn`. The sub-mean-value inequality at the pole holds because the
-value there is `-∞`, and elsewhere it holds on the small spheres that avoid the pole; the local
-criterion `UpperSemicontinuousOn.eSubharmonicOn_of_frequently_mul_le_erealIntegral_toSphere` turns
-this into the inequality on every sphere, including those that enclose the pole.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2`. Away from the
+origin the Laplacian of $`x \mapsto \log \|x\|` is $`(n - 2) / \|x\|^2`
+({name}`TauCeti.laplacian_log_norm_of_ne`), which is nonnegative, so $`x \mapsto \log \|x - a\|` is
+a continuous subharmonic function on the complement of $`a`; in the plane it is harmonic there. With
+the value $`-\infty` at the pole, that is, as the extended-real function
+$`x \mapsto \log \|x - a\|_e` ({name}`ENNReal.log`), it is subharmonic on the whole space in the
+sense of {name}`TauCeti.ESubharmonicOn`. The sub-mean-value inequality at the pole holds because the
+value there is $`-\infty`, and elsewhere it holds on the small spheres that avoid the pole; the
+local criterion
+{name}`UpperSemicontinuousOn.eSubharmonicOn_of_frequently_mul_le_erealIntegral_toSphere` turns this
+into the inequality on every sphere, including those that enclose the pole.
 
-This function is the basic example of a subharmonic function taking the value `-∞`. Its integral
-over the sphere of radius `r` about the pole is the surface measure of the unit sphere times
-`log r`: its means there are `log r`, nondecreasing in `r` and tending to its value `-∞` at the
-pole as `r → 0`. It is nevertheless locally integrable (`TauCeti.locallyIntegrable_log_norm_sub`),
-and over a compact set its extended-real integral is the finite Bochner integral of
-`log ‖x - a‖`, the pole being a null set.
+This function is the basic example of a subharmonic function taking the value $`-\infty`. Its
+integral over the sphere of radius $`r` about the pole is the surface measure of the unit sphere
+times $`\log r`: its means there are $`\log r`, nondecreasing in $`r` and tending to its value
+$`-\infty` at the pole as $`r \to 0`. It is nevertheless locally integrable
+({name}`TauCeti.locallyIntegrable_log_norm_sub`), and over a compact set its extended-real integral
+is the finite Bochner integral of $`\log \|x - a\|`, the pole being a null set.
 
-In dimension one `log |x|` is concave on each half-line and is not subharmonic, so the hypothesis
-`2 ≤ n` is needed.
+In dimension one $`\log |x|` is concave on each half-line and is not subharmonic, so the hypothesis
+$`2 \le n` is needed.
 
 ## Main declarations
 
-* `TauCeti.subharmonicOn_log_norm_sub`: `x ↦ log ‖x - a‖` is subharmonic on the complement of
-  `a`.
-* `TauCeti.eSubharmonicOn_log_eNorm_sub`: `x ↦ log ‖x - a‖ₑ`, equal to `-∞` at `a`, is
-  subharmonic in the sense of functions with values in `[-∞, ∞)`.
-* `TauCeti.erealIntegral_toSphere_log_eNorm_sub`: its integral over the sphere of radius `r`
-  about `a` is the surface measure of the unit sphere times `log |r|`.
-* `TauCeti.monotoneOn_erealIntegral_toSphere_log_eNorm_sub` and
-  `TauCeti.tendsto_erealIntegral_toSphere_log_eNorm_sub`: these sphere integrals are nondecreasing
-  in the radius and tend to `-∞` as the radius tends to `0`.
-* `TauCeti.erealIntegral_restrict_log_eNorm_sub`: its extended-real integral over a compact set is
-  the Bochner integral of `log ‖x - a‖`, which is integrable there by
-  `TauCeti.locallyIntegrable_log_norm_sub`.
+* {forward}`TauCeti.subharmonicOn_log_norm_sub`: $`x \mapsto \log \|x - a\|` is subharmonic on the
+  complement of $`a`.
+* {forward}`TauCeti.eSubharmonicOn_log_eNorm_sub`: $`x \mapsto \log \|x - a\|_e`, equal to
+  $`-\infty` at $`a`, is subharmonic in the sense of functions with values in $`[-\infty, \infty)`.
+* {forward}`TauCeti.erealIntegral_toSphere_log_eNorm_sub`: its integral over the sphere of radius
+  $`r` about $`a` is the surface measure of the unit sphere times $`\log |r|`.
+* {forward}`TauCeti.monotoneOn_erealIntegral_toSphere_log_eNorm_sub` and
+  {forward}`TauCeti.tendsto_erealIntegral_toSphere_log_eNorm_sub`: these sphere integrals are
+  nondecreasing in the radius and tend to $`-\infty` as the radius tends to $`0`.
+* {forward}`TauCeti.erealIntegral_restrict_log_eNorm_sub`: its extended-real integral over a compact
+  set is the Bochner integral of $`\log \|x - a\|`, which is integrable there by
+  {name}`TauCeti.locallyIntegrable_log_norm_sub`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4.
 -/
 
 public section
@@ -64,8 +69,8 @@ open InnerProductSpace Laplacian MeasureTheory Metric Set Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- In dimension at least two, `x ↦ log ‖x - a‖` is subharmonic on the complement of `a`: it is
-smooth there, with Laplacian `(dim E - 2) / ‖x - a‖² ≥ 0`. -/
+/-- In dimension at least two, $`x \mapsto \log \|x - a\|` is subharmonic on the complement of
+{lean}`a`: it is smooth there, with Laplacian $`(\dim E - 2) / \|x - a\|^2 \ge 0`. -/
 theorem subharmonicOn_log_norm_sub (hE : 2 ≤ Module.finrank ℝ E) (a : E) :
     SubharmonicOn (fun x ↦ Real.log ‖x - a‖) {a}ᶜ := by
   have hcont : ∀ x ∈ ({a}ᶜ : Set E), ContDiffAt ℝ 2 (fun y ↦ Real.log ‖y - a‖) x := fun x hx ↦
@@ -79,9 +84,10 @@ theorem subharmonicOn_log_norm_sub (hE : 2 ≤ Module.finrank ℝ E) (a : E) :
   have : (2 : ℝ) ≤ Module.finrank ℝ E := by exact_mod_cast hE
   exact div_nonneg (by linarith) (sq_nonneg _)
 
-/-- **The logarithm of the norm is subharmonic.** In dimension at least two, the function
-`x ↦ log ‖x - a‖ₑ`, equal to `-∞` at `a`, is subharmonic on every set in the sense of functions
-with values in `[-∞, ∞)`, including on the sets containing the pole. -/
+/-- *The logarithm of the norm is subharmonic.* In dimension at least two, the function
+$`x \mapsto \log \|x - a\|_e`, equal to $`-\infty` at {lean}`a`, is subharmonic on every set in the
+sense of functions with values in $`[-\infty, \infty)`, including on the sets containing the pole.
+-/
 theorem eSubharmonicOn_log_eNorm_sub (hE : 2 ≤ Module.finrank ℝ E) (a : E) {U : Set E} :
     ESubharmonicOn (fun x ↦ ENNReal.log ‖x - a‖ₑ) U := by
   have : Nontrivial E := Module.nontrivial_of_finrank_pos (by omega : 0 < Module.finrank ℝ E)
@@ -103,10 +109,10 @@ theorem eSubharmonicOn_log_eNorm_sub (hE : 2 ≤ Module.finrank ℝ E) (a : E) {
   · exact (hoff.eventually_mul_le_erealIntegral_toSphere
       (isOpen_compl_singleton.mem_nhds hx)).frequently
 
-/-- **The sphere means of the logarithm of the norm about its pole.** The integral of
-`x ↦ log ‖x - a‖ₑ` over the sphere of radius `r` about `a` is the total surface measure of the unit
-sphere times `log |r|`: the mean of `log ‖x - a‖` over that sphere is `log |r|`, and `-∞` when
-`r = 0`. -/
+/-- *The sphere means of the logarithm of the norm about its pole.* The integral of
+$`x \mapsto \log \|x - a\|_e` over the sphere of radius {lean}`r` about {lean}`a` is the total
+surface measure of the unit sphere times $`\log |r|`: the mean of $`\log \|x - a\|` over that sphere
+is $`\log |r|`, and $`-\infty` when $`r = 0`. -/
 theorem erealIntegral_toSphere_log_eNorm_sub (a : E) (r : ℝ) :
     erealIntegral (volume : Measure E).toSphere (fun θ ↦ ENNReal.log ‖a + r • (θ : E) - a‖ₑ) =
       ((volume : Measure E).toSphere.real univ : EReal) * ENNReal.log ‖r‖ₑ := by
@@ -116,8 +122,8 @@ theorem erealIntegral_toSphere_log_eNorm_sub (a : E) (r : ℝ) :
   simp_rw [h]
   exact erealIntegral_const _
 
-/-- The integrals of `x ↦ log ‖x - a‖ₑ` over the spheres about its pole are nondecreasing in the
-radius. -/
+/-- The integrals of $`x \mapsto \log \|x - a\|_e` over the spheres about its pole are nondecreasing
+in the radius. -/
 theorem monotoneOn_erealIntegral_toSphere_log_eNorm_sub (a : E) :
     MonotoneOn (fun r : ℝ ↦
       erealIntegral (volume : Measure E).toSphere fun θ ↦ ENNReal.log ‖a + r • (θ : E) - a‖ₑ)
@@ -128,8 +134,8 @@ theorem monotoneOn_erealIntegral_toSphere_log_eNorm_sub (a : E) :
   rw [Real.eNorm_of_nonneg hr, Real.eNorm_of_nonneg hs]
   exact ENNReal.ofReal_le_ofReal hrs
 
-/-- The integrals of `x ↦ log ‖x - a‖ₑ` over the spheres about its pole tend to `-∞`, its value at
-the pole, as the radius tends to `0`. -/
+/-- The integrals of $`x \mapsto \log \|x - a\|_e` over the spheres about its pole tend to
+$`-\infty`, its value at the pole, as the radius tends to $`0`. -/
 theorem tendsto_erealIntegral_toSphere_log_eNorm_sub [Nontrivial E] (a : E) :
     Tendsto (fun r : ℝ ↦
       erealIntegral (volume : Measure E).toSphere fun θ ↦ ENNReal.log ‖a + r • (θ : E) - a‖ₑ)
@@ -144,10 +150,11 @@ theorem tendsto_erealIntegral_toSphere_log_eNorm_sub [Nontrivial E] (a : E) :
   rw [← EReal.coe_mul_bot_of_pos hσ]
   exact EReal.Tendsto.const_mul hlog (.inl (EReal.coe_ne_bot σ)) (.inl (EReal.coe_ne_top σ))
 
-/-- **The extended-real integral of the logarithm of the norm is its Bochner integral.** In
-positive dimension, over every compact set `K` the extended-real integral of `x ↦ log ‖x - a‖ₑ` is
-the Bochner integral of `log ‖x - a‖`: although the function equals `-∞` at `a`, a single point is
-a null set, and `log ‖x - a‖` is integrable on `K` by `TauCeti.locallyIntegrable_log_norm_sub`. -/
+/-- *The extended-real integral of the logarithm of the norm is its Bochner integral.* In positive
+dimension, over every compact set {lean}`K` the extended-real integral of
+$`x \mapsto \log \|x - a\|_e` is the Bochner integral of $`\log \|x - a\|`: although the function
+equals $`-\infty` at {lean}`a`, a single point is a null set, and $`\log \|x - a\|` is integrable on
+{lean}`K` by {name}`TauCeti.locallyIntegrable_log_norm_sub`. -/
 theorem erealIntegral_restrict_log_eNorm_sub [Nontrivial E] {μ : Measure E} [μ.IsAddHaarMeasure]
     {K : Set E} (hK : IsCompact K) (a : E) :
     erealIntegral (μ.restrict K) (fun x ↦ ENNReal.log ‖x - a‖ₑ) =

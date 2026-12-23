@@ -8,46 +8,55 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Eigenbasis
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One step of shifted inverse iteration
 
-Let `T` be an operator on a finite-dimensional inner product space over `𝕜 = ℝ` or `ℂ` with an
-orthonormal basis `b` of eigenvectors, `T (b i) = d i • b i`, and let `P` be the orthogonal
-projection onto the eigenspace of `λ`. One step of inverse iteration with shift `σ` replaces `x`
-by `y = (T - σ)⁻¹ x`. If every eigenvalue `d i ≠ λ` lies at distance at least `δ` from `λ`, then
+Let $`T` be an operator on a finite-dimensional inner product space over $`\mathbb{k} = \mathbb{R}`
+or $`\mathbb{C}` with an orthonormal basis $`b` of eigenvectors, $`T(b(i)) = d(i) \cdot b(i)`, and
+let $`P` be the orthogonal projection onto the eigenspace of $`\lambda`. One step of inverse
+iteration with shift $`\sigma` replaces $`x` by $`y = (T - \sigma)^{-1} x`. If every eigenvalue
+$`d(i) \ne \lambda` lies at distance at least $`\delta` from $`\lambda`, then
 
-  `(δ - ‖λ - σ‖) ‖P x‖ ‖y - P y‖ ≤ ‖λ - σ‖ ‖x - P x‖ ‖P y‖`.
+  $`(\delta - \|\lambda - \sigma\|) \|P x\| \|y - P y\| \le \|\lambda - \sigma\| \|x - P x\| \|P y\|`.
 
-When `‖λ - σ‖ < δ` and `P x ≠ 0`, this says that the step multiplies the tangent
-`‖x - P x‖ / ‖P x‖` of the angle between `x` and the eigenspace by at most
-`‖λ - σ‖ / (δ - ‖λ - σ‖)`; as `σ` approaches `λ` the factor tends to `0`, which is what makes
-the Rayleigh quotient shift converge fast. The inverse is Mathlib's `Ring.inverse`, which is `0`
-when `σ` is an eigenvalue; then `y = 0` and both sides vanish.
+When $`\|\lambda - \sigma\| < \delta` and $`P x \ne 0`, this says that the step multiplies the
+tangent $`\|x - P x\| / \|P x\|` of the angle between $`x` and the eigenspace by at most
+$`\|\lambda - \sigma\| / (\delta - \|\lambda - \sigma\|)`; as $`\sigma` approaches $`\lambda` the
+factor tends to $`0`, which is what makes the Rayleigh quotient shift converge fast. The inverse is
+Mathlib's {name}`Ring.inverse`, which is $`0` when $`\sigma` is an eigenvalue; then $`y = 0` and
+both sides vanish.
 
-The bound is read off coordinates in the eigenbasis. The projection `P` keeps the coordinates of
-index `i` with `d i = λ` and kills the others
-(`OrthonormalBasis.repr_starProjection_eigenspace_apply_of_eigenbasis`), so `P` commutes with `T`
-and `P x = (λ - σ) • P y` whenever `T y - σ • y = x`. On the other indices
-`‖d i - σ‖ ≥ ‖d i - λ‖ - ‖λ - σ‖ ≥ δ - ‖λ - σ‖`, which bounds `‖y - P y‖` by `‖x - P x‖`.
+The bound is read off coordinates in the eigenbasis. The projection $`P` keeps the coordinates of
+index $`i` with $`d(i) = \lambda` and kills the others
+({name}`OrthonormalBasis.repr_starProjection_eigenspace_apply_of_eigenbasis`), so $`P` commutes with
+$`T` and $`P x = (\lambda - \sigma) \cdot P y` whenever $`T y - \sigma \cdot y = x`. On the other
+indices
+$`\|d(i) - \sigma\| \ge \|d(i) - \lambda\| - \|\lambda - \sigma\| \ge \delta - \|\lambda - \sigma\|`,
+which bounds $`\|y - P y\|` by $`\|x - P x\|`.
 
-The bound is attained: for `T = diag(0, 1)`, `λ = 0`, `δ = 1`, `x = (1, 1)` and `σ = ε` with
-`0 < ε < 1`, `y = (-1/ε, 1/(1 - ε))` and both sides equal `1`. It fails if `δ` exceeds the gap:
-with `δ = 2`, `σ = 1/2` and the same `x`, `y = (-2, 2)`, the left side is `3` and the right side
-`1`.
+The bound is attained: for $`T = \operatorname{diag}(0, 1)`, $`\lambda = 0`, $`\delta = 1`,
+$`x = (1, 1)` and $`\sigma = \varepsilon` with $`0 < \varepsilon < 1`,
+$`y = (-1/\varepsilon, 1/(1 - \varepsilon))` and both sides equal $`1`. It fails if $`\delta`
+exceeds the gap: with $`\delta = 2`, $`\sigma = 1/2` and the same $`x`, $`y = (-2, 2)`, the left
+side is $`3` and the right side $`1`.
 
 ## Main results
 
-* `LinearMap.sub_mul_norm_starProjection_mul_norm_sub_le_of_sub_smul_eq`: the tangent bound for
-  any `y` with `T y - σ • y = x`.
-* `ContinuousLinearMap.sub_mul_norm_starProjection_mul_norm_inverse_apply_sub_le`: the tangent
-  bound for one step `y = (T - σ)⁻¹ x` of shifted inverse iteration.
+* {forward}`LinearMap.sub_mul_norm_starProjection_mul_norm_sub_le_of_sub_smul_eq`: the tangent bound
+  for any $`y` with $`T y - \sigma \cdot y = x`.
+* {forward}`ContinuousLinearMap.sub_mul_norm_starProjection_mul_norm_inverse_apply_sub_le`: the
+  tangent bound for one step $`y = (T - \sigma)^{-1} x` of shifted inverse iteration.
 
 ## References
 
-* Yousef Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
-  (4.5), p. 89, for the rate `|λ - σ| / |μ - σ|` of inverse iteration with a fixed shift.
-* Peter Arbenz, *Lecture Notes on Solving Large Scale Eigenvalue Problems*, ETH Zürich (2016),
+* Yousef Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011), (4.5),
+  p. 89, for the rate $`|\lambda - \sigma| / |\mu - \sigma|` of inverse iteration with a fixed
+  shift.
+* Peter Arbenz, _Lecture Notes on Solving Large Scale Eigenvalue Problems_, ETH Zürich (2016),
   proof of Theorem 7.14, pp. 141–142, reproducing Parlett's one-step bound in terms of the gap.
 -/
 
@@ -60,10 +69,12 @@ namespace LinearMap
 
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι]
 
-/-- **Tangent bound for a shifted inverse step.** Let `T` have an orthonormal eigenbasis `(b, d)`,
-let every eigenvalue `d i ≠ λ` lie at distance at least `δ` from `λ`, and let `P` be the orthogonal
-projection onto the eigenspace of `λ`. If `T y - σ • y = x`, then
-`(δ - ‖λ - σ‖) ‖P x‖ ‖y - P y‖ ≤ ‖λ - σ‖ ‖x - P x‖ ‖P y‖`. -/
+/-- *Tangent bound for a shifted inverse step.* Let {lean}`T` have an orthonormal eigenbasis
+$`(b, d)`, let every eigenvalue $`d(i) \ne \lambda` lie at distance at least {lean}`δ` from
+$`\lambda`, and let $`P` be the orthogonal projection onto the eigenspace of $`\lambda`. If
+{lean}`T y - σ • y = x`, then
+$`(\delta - \|\lambda - \sigma\|) \|P x\| \|y - P y\| \le \|\lambda - \sigma\| \|x - P x\| \|P y\|`.
+-/
 theorem sub_mul_norm_starProjection_mul_norm_sub_le_of_sub_smul_eq (T : E →ₗ[𝕜] E)
     (b : OrthonormalBasis ι 𝕜 E) (d : ι → 𝕜) (hbd : ∀ i, T (b i) = d i • b i) {lam σ : 𝕜}
     {δ : ℝ} (hδ : ∀ i, d i ≠ lam → δ ≤ ‖d i - lam‖)
@@ -112,13 +123,16 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι]
 
-/-- **One step of shifted inverse iteration.** Let `T` have an orthonormal eigenbasis `(b, d)`,
-let every eigenvalue `d i ≠ λ` lie at distance at least `δ` from `λ`, and let `P` be the orthogonal
-projection onto the eigenspace of `λ`. For every shift `σ` and every `x`, with
-`y = (T - σ)⁻¹ x` (Mathlib's `Ring.inverse`, `0` when `σ` is an eigenvalue),
-`(δ - ‖λ - σ‖) ‖P x‖ ‖y - P y‖ ≤ ‖λ - σ‖ ‖x - P x‖ ‖P y‖`. When `‖λ - σ‖ < δ` and `P x ≠ 0`, the
-step multiplies the tangent of the angle between `x` and the eigenspace by at most
-`‖λ - σ‖ / (δ - ‖λ - σ‖)` (Saad, (4.5); Arbenz, proof of Theorem 7.14). -/
+/-- *One step of shifted inverse iteration.* Let {lean}`T` have an orthonormal eigenbasis $`(b, d)`,
+let every eigenvalue $`d(i) \ne \lambda` lie at distance at least {lean}`δ` from $`\lambda`, and let
+$`P` be the orthogonal projection onto the eigenspace of $`\lambda`. For every shift {lean}`σ` and
+every {lean}`x`, with $`y = (T - \sigma)^{-1} x` (Mathlib's {name}`Ring.inverse`, $`0` when
+{lean}`σ` is an eigenvalue),
+$`(\delta - \|\lambda - \sigma\|) \|P x\| \|y - P y\| \le \|\lambda - \sigma\| \|x - P x\| \|P y\|`.
+When $`\|\lambda - \sigma\| < \delta` and $`P x \ne 0`, the step multiplies the tangent of the angle
+between {lean}`x` and the eigenspace by at most
+$`\|\lambda - \sigma\| / (\delta - \|\lambda - \sigma\|)` (Saad, (4.5); Arbenz, proof of Theorem
+7.14). -/
 theorem sub_mul_norm_starProjection_mul_norm_inverse_apply_sub_le (T : E →L[𝕜] E)
     (b : OrthonormalBasis ι 𝕜 E) (d : ι → 𝕜) (hbd : ∀ i, T (b i) = d i • b i) {lam σ : 𝕜}
     {δ : ℝ} (hδ : ∀ i, d i ≠ lam → δ ≤ ‖d i - lam‖)

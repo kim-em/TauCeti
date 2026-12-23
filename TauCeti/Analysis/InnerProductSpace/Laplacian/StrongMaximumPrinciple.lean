@@ -10,73 +10,79 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.HopfLemma
 import TauCeti.Analysis.Normed.Module.Ball.Touching
 import TauCeti.Topology.Connected.Basic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong maximum principle
 
-The weak maximum principles of `TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple`
-and `TauCeti.Analysis.InnerProductSpace.Laplacian.LowerOrderMaximumPrinciple` bound a subsolution
-by its frontier values; with a zeroth-order term `c ≥ 0`, by a nonnegative upper bound of its
-frontier values. This file proves the **strong maximum principle** in a finite-dimensional
-real inner product space, first for the operator `-Δ - b·∇ + c` with locally bounded drift `b` and
-locally bounded zeroth-order coefficient `c ≥ 0`, and then for the Laplacian: a `C²` subsolution
-`c u ≤ Δ u + ⟪b, ∇u⟫` on a preconnected open set that attains a nonnegative maximum over the set at
-some point of it is constant there. For the Laplacian the sign condition disappears, since a
-constant may be subtracted. The minimum principles, the strong comparison principles, and the
-harmonic specializations follow.
+The weak maximum principles of
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple` and
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.LowerOrderMaximumPrinciple` bound a
+subsolution by its frontier values; with a zeroth-order term $`c \ge 0`, by a nonnegative upper
+bound of its frontier values. This file proves the *strong maximum principle* in a
+finite-dimensional real inner product space, first for the operator $`-\Delta - b\cdot\nabla + c`
+with locally bounded drift $`b` and locally bounded zeroth-order coefficient $`c \ge 0`, and then
+for the Laplacian: a $`C^2` subsolution $`c u \le \Delta u + \langle b, \nabla u \rangle` on a
+preconnected open set that attains a nonnegative maximum over the set at some point of it is
+constant there. For the Laplacian the sign condition disappears, since a constant may be subtracted.
+The minimum principles, the strong comparison principles, and the harmonic specializations follow.
 
-The proof is the classical one via **Hopf's boundary-point lemma**
-(`TauCeti.fderiv_pos_of_mul_le_laplacian_add_fderiv_of_lt_ball_of_le_sphere`), and needs neither a
-mean-value property nor analyticity, so it works in every dimension and for variable lower-order
-coefficients. The local step is
-`TauCeti.eventually_eq_of_mul_le_laplacian_add_fderiv_of_isLocalMax`: near a local maximum `x`, if
-`u` took a smaller value at some point `x₂`, then the largest ball about `x₂` on which `u < u x`
-touches the level set `{u = u x}` at a point `x₀` of its sphere. There `u` is strictly below
-`u x₀` inside the ball and weakly below it on the sphere, so Hopf's lemma makes the outward
-derivative at `x₀` strictly positive; but `x₀` is again a local maximum, where the derivative
-vanishes. This touching-ball argument is
-`TauCeti.eventually_eq_of_isLocalMax_of_forall_not_lt_ball`. Hence `u` is locally constant near
-every point where it attains its maximum, and preconnectedness spreads this over the whole set
-(`IsPreconnected.eqOn_const_of_eventually_eq`).
+The proof is the classical one via *Hopf's boundary-point lemma*
+({name}`TauCeti.fderiv_pos_of_mul_le_laplacian_add_fderiv_of_lt_ball_of_le_sphere`), and needs
+neither a mean-value property nor analyticity, so it works in every dimension and for variable
+lower-order coefficients. The local step is
+{forward}`TauCeti.eventually_eq_of_mul_le_laplacian_add_fderiv_of_isLocalMax`: near a local maximum
+$`x`, if $`u` took a smaller value at some point $`x_2`, then the largest ball about $`x_2` on which
+$`u < u(x)` touches the level set $`\{u = u(x)\}` at a point $`x_0` of its sphere. There $`u` is
+strictly below $`u x_0` inside the ball and weakly below it on the sphere, so Hopf's lemma makes the
+outward derivative at $`x_0` strictly positive; but $`x_0` is again a local maximum, where the
+derivative vanishes. This touching-ball argument is
+{name}`TauCeti.eventually_eq_of_isLocalMax_of_forall_not_lt_ball`. Hence $`u` is locally constant
+near every point where it attains its maximum, and preconnectedness spreads this over the whole set
+({name}`IsPreconnected.eqOn_const_of_eventually_eq`).
 
-Unlike the planar statements of `TauCeti.Analysis.PDE.Harnack.StrongPrinciple`, which use the
-analyticity of planar harmonic functions, the results here need the set to be open: a subharmonic
-function may be constant near a local maximum and increase further away.
+Unlike the planar statements of {module -checked}`TauCeti.Analysis.PDE.Harnack.StrongPrinciple`,
+which use the analyticity of planar harmonic functions, the results here need the set to be open: a
+subharmonic function may be constant near a local maximum and increase further away.
 
 ## Main declarations
 
-* `TauCeti.eventually_eq_of_mul_le_laplacian_add_fderiv_of_isLocalMax`: a `C²` subsolution of
-  `-Δ - b·∇ + c` with a nonnegative local maximum is constant near it; its supersolution mirror
-  image is `TauCeti.eventually_eq_of_laplacian_add_fderiv_le_mul_of_isLocalMin`.
-* `TauCeti.eqOn_const_of_mul_le_laplacian_add_fderiv_of_isMaxOn`: **the strong maximum
-  principle** for `-Δ - b·∇ + c` on a preconnected open set.
-* `TauCeti.eqOn_const_of_laplacian_add_fderiv_le_mul_of_isMinOn`: the strong minimum principle
-  for supersolutions of `-Δ - b·∇ + c`.
-* `TauCeti.eqOn_of_laplacian_add_fderiv_sub_mul_le_of_le_of_eq`: the strong comparison principle
-  for `-Δ - b·∇ + c`, which needs no sign condition on `c`, `u` or `v`.
-* `TauCeti.eventually_eq_of_laplacian_nonneg_of_isLocalMax`: a function that is `C²` at a local
-  maximum point and subharmonic near it is constant near it; its superharmonic mirror image is
-  `TauCeti.eventually_eq_of_laplacian_nonpos_of_isLocalMin`.
-* `TauCeti.eqOn_const_of_laplacian_nonneg_of_isMaxOn`: the strong maximum principle for
+* {forward}`TauCeti.eventually_eq_of_mul_le_laplacian_add_fderiv_of_isLocalMax`: a $`C^2`
+  subsolution of $`-\Delta - b\cdot\nabla + c` with a nonnegative local maximum is constant near it;
+  its supersolution mirror image is
+  {forward}`TauCeti.eventually_eq_of_laplacian_add_fderiv_le_mul_of_isLocalMin`.
+* {forward}`TauCeti.eqOn_const_of_mul_le_laplacian_add_fderiv_of_isMaxOn`: *the strong maximum
+  principle* for $`-\Delta - b\cdot\nabla + c` on a preconnected open set.
+* {forward}`TauCeti.eqOn_const_of_laplacian_add_fderiv_le_mul_of_isMinOn`: the strong minimum
+  principle for supersolutions of $`-\Delta - b\cdot\nabla + c`.
+* {forward}`TauCeti.eqOn_of_laplacian_add_fderiv_sub_mul_le_of_le_of_eq`: the strong comparison
+  principle for $`-\Delta - b\cdot\nabla + c`, which needs no sign condition on $`c`, $`u` or $`v`.
+* {forward}`TauCeti.eventually_eq_of_laplacian_nonneg_of_isLocalMax`: a function that is $`C^2` at a
+  local maximum point and subharmonic near it is constant near it; its superharmonic mirror image is
+  {forward}`TauCeti.eventually_eq_of_laplacian_nonpos_of_isLocalMin`.
+* {forward}`TauCeti.eqOn_const_of_laplacian_nonneg_of_isMaxOn`: the strong maximum principle for
   subharmonic functions on a preconnected open set.
-* `TauCeti.eqOn_const_of_laplacian_nonpos_of_isMinOn`: the strong minimum principle for
+* {forward}`TauCeti.eqOn_const_of_laplacian_nonpos_of_isMinOn`: the strong minimum principle for
   superharmonic functions.
-* `TauCeti.eqOn_of_laplacian_le_of_le_of_eq`: the strong comparison principle for the Laplacian.
-* `TauCeti.eqOn_const_closure_of_laplacian_nonneg_of_isMaxOn`,
-  `TauCeti.eqOn_const_closure_of_laplacian_nonpos_of_isMinOn`,
-  `TauCeti.eqOn_closure_of_laplacian_le_of_le_of_eq`: the same three statements for functions
-  continuous up to the boundary, extremal (respectively dominated) over `closure U` at a point
-  of `U`.
-* `TauCeti.eqOn_const_of_harmonicOnNhd_of_isMaxOn_of_isOpen`,
-  `TauCeti.eqOn_const_of_harmonicOnNhd_of_isMinOn_of_isOpen`,
-  `TauCeti.eqOn_of_harmonicOnNhd_of_le_of_eq_of_isOpen`,
-  `TauCeti.eq_zero_on_of_harmonicOnNhd_of_nonneg_of_eq_zero_of_isOpen`,
-  `TauCeti.eq_zero_on_or_pos_on_of_harmonicOnNhd_of_nonneg`: the harmonic specializations.
+* {forward}`TauCeti.eqOn_of_laplacian_le_of_le_of_eq`: the strong comparison principle for the
+  Laplacian.
+* {forward}`TauCeti.eqOn_const_closure_of_laplacian_nonneg_of_isMaxOn`,
+  {forward}`TauCeti.eqOn_const_closure_of_laplacian_nonpos_of_isMinOn`,
+  {forward}`TauCeti.eqOn_closure_of_laplacian_le_of_le_of_eq`: the same three statements for
+  functions continuous up to the boundary, extremal (respectively dominated) over
+  $`\operatorname{closure}(U)` at a point of $`U`.
+* {forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isMaxOn_of_isOpen`,
+  {forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isMinOn_of_isOpen`,
+  {forward}`TauCeti.eqOn_of_harmonicOnNhd_of_le_of_eq_of_isOpen`,
+  {forward}`TauCeti.eq_zero_on_of_harmonicOnNhd_of_nonneg_of_eq_zero_of_isOpen`,
+  {forward}`TauCeti.eq_zero_on_or_pos_on_of_harmonicOnNhd_of_nonneg`: the harmonic specializations.
 
 ## References
 
-D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-Theorem 3.5; L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.4.2.
+D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+Theorem 3.5; L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.4.2.
 -/
 
 public section
@@ -93,10 +99,11 @@ section LowerOrder
 
 variable {U : Set E} {u v c : E → ℝ} {b : E → E} {a : E}
 
-/-- **Local strong maximum principle for `-Δ - b·∇ + c`.** Let `u` be `C²` at a local maximum
-point `x` with `0 ≤ u x`, and near `x` let `u` be a subsolution `c u ≤ Δ u + ⟪b, ∇u⟫` with
-coefficients bounded as `‖b‖ ≤ β` and `0 ≤ c ≤ γ`. Then `u` is constant on a neighbourhood of
-`x`. -/
+/-- *Local strong maximum principle for $`-\Delta - b\cdot\nabla + c`.* Let {lean}`u` be $`C^2` at a
+local maximum point {lean}`x` with {lean}`0 ≤ u x`, and near {lean}`x` let {lean}`u` be a
+subsolution $`c u \le \Delta u + \langle b, \nabla u \rangle` with coefficients bounded as
+$`\|b\| \le \beta` and $`0 \le c \le \gamma`. Then {lean}`u` is constant on a neighbourhood of
+{lean}`x`. -/
 theorem eventually_eq_of_mul_le_laplacian_add_fderiv_of_isLocalMax {x : E} {β γ : ℝ}
     (hcd : ContDiffAt ℝ 2 u x) (hc : ∀ᶠ y in 𝓝 x, 0 ≤ c y) (hcγ : ∀ᶠ y in 𝓝 x, c y ≤ γ)
     (hb : ∀ᶠ y in 𝓝 x, ‖b y‖ ≤ β)
@@ -125,9 +132,10 @@ theorem eventually_eq_of_mul_le_laplacian_add_fderiv_of_isLocalMax {x : E} {β �
   rw [hx₀max.fderiv_eq_zero] at hpos
   exact lt_irrefl _ hpos
 
-/-- **Local strong minimum principle for `-Δ - b·∇ + c`.** A `C²` supersolution
-`Δ u + ⟪b, ∇u⟫ ≤ c u` near a local minimum point `x` with `u x ≤ 0`, whose coefficients are bounded
-as `‖b‖ ≤ β` and `0 ≤ c ≤ γ` near `x`, is constant on a neighbourhood of `x`. -/
+/-- *Local strong minimum principle for $`-\Delta - b\cdot\nabla + c`.* A $`C^2` supersolution
+$`\Delta u + \langle b, \nabla u \rangle \le c u` near a local minimum point {lean}`x` with
+{lean}`u x ≤ 0`, whose coefficients are bounded as $`\|b\| \le \beta` and $`0 \le c \le \gamma` near
+{lean}`x`, is constant on a neighbourhood of {lean}`x`. -/
 theorem eventually_eq_of_laplacian_add_fderiv_le_mul_of_isLocalMin {x : E} {β γ : ℝ}
     (hcd : ContDiffAt ℝ 2 u x) (hc : ∀ᶠ y in 𝓝 x, 0 ≤ c y) (hcγ : ∀ᶠ y in 𝓝 x, c y ≤ γ)
     (hb : ∀ᶠ y in 𝓝 x, ‖b y‖ ≤ β)
@@ -142,13 +150,13 @@ theorem eventually_eq_of_laplacian_add_fderiv_le_mul_of_isLocalMin {x : E} {β �
     (neg_nonneg.mpr hnonpos) hmin.neg
   exact h.mono fun y hy => by simpa only [Pi.neg_apply, neg_inj] using hy
 
-/-- **Strong maximum principle for `-Δ - b·∇ + c`.** Let `U` be a preconnected open set, and let
-`b` and `c ≥ 0` be locally bounded on `U`. A function that is `C²` on `U`, is a subsolution
-`c u ≤ Δ u + ⟪b, ∇u⟫` there, and attains a nonnegative maximum over `U` at a point `a ∈ U`, is
-constant on `U`.
+/-- *Strong maximum principle for $`-\Delta - b\cdot\nabla + c`.* Let {lean}`U` be a preconnected
+open set, and let {lean}`b` and $`c \ge 0` be locally bounded on {lean}`U`. A function that is
+$`C^2` on {lean}`U`, is a subsolution $`c u \le \Delta u + \langle b, \nabla u \rangle` there, and
+attains a nonnegative maximum over {lean}`U` at a point $`a \in U`, is constant on {lean}`U`.
 
-The sign condition `0 ≤ u a` is needed only because of `c`: for `c = 0` it can be arranged by
-subtracting a constant. -/
+The sign condition {lean}`0 ≤ u a` is needed only because of {lean}`c`: for $`c = 0` it can be
+arranged by subtracting a constant. -/
 theorem eqOn_const_of_mul_le_laplacian_add_fderiv_of_isMaxOn (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hcd : ∀ x ∈ U, ContDiffAt ℝ 2 u x) (hc : ∀ x ∈ U, 0 ≤ c x)
     (hcbdd : ∀ x ∈ U, (𝓝 x).IsBoundedUnder (· ≤ ·) c)
@@ -168,10 +176,10 @@ theorem eqOn_const_of_mul_le_laplacian_add_fderiv_of_isMaxOn (hU : IsOpen U) (ha
     (eventually_map.mp hβ) (eventually_of_mem (hU.mem_nhds hx) hsub) (hxa ▸ hnonneg)
     (hxmax.isLocalMax (hU.mem_nhds hx))
 
-/-- **Strong minimum principle for `-Δ - b·∇ + c`.** Let `U` be a preconnected open set, and let
-`b` and `c ≥ 0` be locally bounded on `U`. A function that is `C²` on `U`, is a supersolution
-`Δ u + ⟪b, ∇u⟫ ≤ c u` there, and attains a nonpositive minimum over `U` at a point `a ∈ U`, is
-constant on `U`. -/
+/-- *Strong minimum principle for $`-\Delta - b\cdot\nabla + c`.* Let {lean}`U` be a preconnected
+open set, and let {lean}`b` and $`c \ge 0` be locally bounded on {lean}`U`. A function that is
+$`C^2` on {lean}`U`, is a supersolution $`\Delta u + \langle b, \nabla u \rangle \le c u` there, and
+attains a nonpositive minimum over {lean}`U` at a point $`a \in U`, is constant on {lean}`U`. -/
 theorem eqOn_const_of_laplacian_add_fderiv_le_mul_of_isMinOn (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hcd : ∀ x ∈ U, ContDiffAt ℝ 2 u x) (hc : ∀ x ∈ U, 0 ≤ c x)
     (hcbdd : ∀ x ∈ U, (𝓝 x).IsBoundedUnder (· ≤ ·) c)
@@ -189,11 +197,13 @@ theorem eqOn_const_of_laplacian_add_fderiv_le_mul_of_isMinOn (hU : IsOpen U) (ha
   intro x hx
   simpa only [Pi.neg_apply, const_apply, neg_inj] using h hx
 
-/-- **Strong comparison principle for `-Δ - b·∇ + c`.** Let `U` be a preconnected open set, let
-`b` be locally bounded and `c` locally bounded above on `U`, and let `u` and `v` be `C²` on `U`
-with `Δ v + ⟪b, ∇v⟫ - c v ≤ Δ u + ⟪b, ∇u⟫ - c u` there. If `u ≤ v` on `U` and they agree at a
-point of `U`, then they agree on all of `U`. No sign condition on `c`, `u` or `v` is needed: since
-`u - v ≤ 0`, the difference is a subsolution for the coefficient `max c 0`. -/
+/-- *Strong comparison principle for $`-\Delta - b\cdot\nabla + c`.* Let {lean}`U` be a preconnected
+open set, let {lean}`b` be locally bounded and {lean}`c` locally bounded above on {lean}`U`, and let
+{lean}`u` and {lean}`v` be $`C^2` on {lean}`U` with
+$`\Delta v + \langle b, \nabla v \rangle - c v \le \Delta u + \langle b, \nabla u \rangle - c u`
+there. If $`u \le v` on {lean}`U` and they agree at a point of {lean}`U`, then they agree on all of
+{lean}`U`. No sign condition on {lean}`c`, {lean}`u` or {lean}`v` is needed: since $`u - v \le 0`,
+the difference is a subsolution for the coefficient {lean}`max c 0`. -/
 theorem eqOn_of_laplacian_add_fderiv_sub_mul_le_of_le_of_eq (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hucd : ∀ x ∈ U, ContDiffAt ℝ 2 u x)
     (hvcd : ∀ x ∈ U, ContDiffAt ℝ 2 v x) (hcbdd : ∀ x ∈ U, (𝓝 x).IsBoundedUnder (· ≤ ·) c)
@@ -233,8 +243,8 @@ section Laplacian
 
 variable {U : Set E} {u v : E → ℝ} {a : E}
 
-/-- **Local strong maximum principle.** A function that is `C²` at a local maximum point `x` and
-subharmonic (`0 ≤ Δ u`) near `x` is constant on a neighbourhood of `x`. -/
+/-- *Local strong maximum principle.* A function that is $`C^2` at a local maximum point {lean}`x`
+and subharmonic ({lean}`0 ≤ Δ u`) near {lean}`x` is constant on a neighbourhood of {lean}`x`. -/
 theorem eventually_eq_of_laplacian_nonneg_of_isLocalMax {x : E} (hcd : ContDiffAt ℝ 2 u x)
     (hlap : ∀ᶠ y in 𝓝 x, 0 ≤ Δ u y) (hmax : IsLocalMax u x) :
     ∀ᶠ y in 𝓝 x, u y = u x := by
@@ -249,8 +259,8 @@ theorem eventually_eq_of_laplacian_nonneg_of_isLocalMax {x : E} (hcd : ContDiffA
     (by simp) (by simpa [IsLocalMax, IsMaxFilter] using hmax)
   exact h.mono fun y hy ↦ by simpa [sub_eq_zero] using hy
 
-/-- **Local strong minimum principle.** A function that is `C²` at a local minimum point `x` and
-superharmonic (`Δ u ≤ 0`) near `x` is constant on a neighbourhood of `x`. -/
+/-- *Local strong minimum principle.* A function that is $`C^2` at a local minimum point {lean}`x`
+and superharmonic ({lean}`Δ u ≤ 0`) near {lean}`x` is constant on a neighbourhood of {lean}`x`. -/
 theorem eventually_eq_of_laplacian_nonpos_of_isLocalMin {x : E} (hcd : ContDiffAt ℝ 2 u x)
     (hlap : ∀ᶠ y in 𝓝 x, Δ u y ≤ 0) (hmin : IsLocalMin u x) :
     ∀ᶠ y in 𝓝 x, u y = u x := by
@@ -261,9 +271,9 @@ theorem eventually_eq_of_laplacian_nonpos_of_isLocalMin {x : E} (hcd : ContDiffA
     hmin.neg
   exact h.mono fun y hy => by simpa only [Pi.neg_apply, neg_inj] using hy
 
-/-- **Strong maximum principle for subharmonic functions.** A function that is `C²` and
-subharmonic (`0 ≤ Δ u`) on a preconnected open set `U`, and attains its maximum over `U` at a
-point `a ∈ U`, is constant on `U`. -/
+/-- *Strong maximum principle for subharmonic functions.* A function that is $`C^2` and subharmonic
+({lean}`0 ≤ Δ u`) on a preconnected open set {lean}`U`, and attains its maximum over {lean}`U` at a
+point $`a \in U`, is constant on {lean}`U`. -/
 theorem eqOn_const_of_laplacian_nonneg_of_isMaxOn (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hcd : ∀ x ∈ U, ContDiffAt ℝ 2 u x)
     (hlap : ∀ x ∈ U, 0 ≤ Δ u x) (hmax : IsMaxOn u U a) :
@@ -282,9 +292,9 @@ theorem eqOn_const_of_laplacian_nonneg_of_isMaxOn (hU : IsOpen U) (ha : a ∈ U)
   intro x hx
   simpa [sub_eq_zero] using h hx
 
-/-- **Strong minimum principle for superharmonic functions.** A function that is `C²` and
-superharmonic (`Δ u ≤ 0`) on a preconnected open set `U`, and attains its minimum over `U` at a
-point `a ∈ U`, is constant on `U`. -/
+/-- *Strong minimum principle for superharmonic functions.* A function that is $`C^2` and
+superharmonic ({lean}`Δ u ≤ 0`) on a preconnected open set {lean}`U`, and attains its minimum over
+{lean}`U` at a point $`a \in U`, is constant on {lean}`U`. -/
 theorem eqOn_const_of_laplacian_nonpos_of_isMinOn (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hcd : ∀ x ∈ U, ContDiffAt ℝ 2 u x)
     (hlap : ∀ x ∈ U, Δ u x ≤ 0) (hmin : IsMinOn u U a) :
@@ -298,9 +308,10 @@ theorem eqOn_const_of_laplacian_nonpos_of_isMinOn (hU : IsOpen U) (ha : a ∈ U)
   intro x hx
   simpa only [Pi.neg_apply, const_apply, neg_inj] using h hx
 
-/-- **Strong comparison principle for the Laplacian.** Let `u` and `v` be `C²` on a preconnected
-open set `U`, with `u` at least as subharmonic as `v` there (`Δ v ≤ Δ u`). If `u ≤ v` on `U` and
-they agree at a point of `U`, then they agree on all of `U`. -/
+/-- *Strong comparison principle for the Laplacian.* Let {lean}`u` and {lean}`v` be $`C^2` on a
+preconnected open set {lean}`U`, with {lean}`u` at least as subharmonic as {lean}`v` there
+({lean}`Δ v ≤ Δ u`). If $`u \le v` on {lean}`U` and they agree at a point of {lean}`U`, then they
+agree on all of {lean}`U`. -/
 theorem eqOn_of_laplacian_le_of_le_of_eq (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hucd : ∀ x ∈ U, ContDiffAt ℝ 2 u x)
     (hvcd : ∀ x ∈ U, ContDiffAt ℝ 2 v x) (hlap : ∀ x ∈ U, Δ v x ≤ Δ u x)
@@ -319,9 +330,9 @@ theorem eqOn_of_laplacian_le_of_le_of_eq (hU : IsOpen U) (ha : a ∈ U)
   simp only [Pi.sub_apply, const_apply, heq, sub_self, sub_eq_zero] at hx'
   exact hx'
 
-/-- **Strong maximum principle up to the boundary.** If `u` is continuous on `closure U`, is `C²`
-and subharmonic on the preconnected open set `U`, and attains its maximum over `closure U` at a
-point `a ∈ U`, then `u` is constant on `closure U`. -/
+/-- *Strong maximum principle up to the boundary.* If {lean}`u` is continuous on {lean}`closure U`,
+is $`C^2` and subharmonic on the preconnected open set {lean}`U`, and attains its maximum over
+{lean}`closure U` at a point $`a \in U`, then {lean}`u` is constant on {lean}`closure U`. -/
 theorem eqOn_const_closure_of_laplacian_nonneg_of_isMaxOn (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hcont : ContinuousOn u (closure U))
     (hcd : ∀ x ∈ U, ContDiffAt ℝ 2 u x) (hlap : ∀ x ∈ U, 0 ≤ Δ u x)
@@ -331,9 +342,9 @@ theorem eqOn_const_closure_of_laplacian_nonneg_of_isMaxOn (hU : IsOpen U) (ha : 
     (hmax.of_subset subset_closure)).of_subset_closure hcont continuousOn_const subset_closure
     Subset.rfl
 
-/-- **Strong minimum principle up to the boundary.** If `u` is continuous on `closure U`, is `C²`
-and superharmonic on the preconnected open set `U`, and attains its minimum over `closure U` at a
-point `a ∈ U`, then `u` is constant on `closure U`. -/
+/-- *Strong minimum principle up to the boundary.* If {lean}`u` is continuous on {lean}`closure U`,
+is $`C^2` and superharmonic on the preconnected open set {lean}`U`, and attains its minimum over
+{lean}`closure U` at a point $`a \in U`, then {lean}`u` is constant on {lean}`closure U`. -/
 theorem eqOn_const_closure_of_laplacian_nonpos_of_isMinOn (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hcont : ContinuousOn u (closure U))
     (hcd : ∀ x ∈ U, ContDiffAt ℝ 2 u x) (hlap : ∀ x ∈ U, Δ u x ≤ 0)
@@ -343,9 +354,10 @@ theorem eqOn_const_closure_of_laplacian_nonpos_of_isMinOn (hU : IsOpen U) (ha : 
     (hmin.of_subset subset_closure)).of_subset_closure hcont continuousOn_const subset_closure
     Subset.rfl
 
-/-- **Strong comparison principle up to the boundary.** Let `u` and `v` be continuous on
-`closure U` and `C²` on the preconnected open set `U`, with `Δ v ≤ Δ u` on `U`. If `u ≤ v` on
-`closure U` and they agree at a point of `U`, then they agree on all of `closure U`. -/
+/-- *Strong comparison principle up to the boundary.* Let {lean}`u` and {lean}`v` be continuous on
+{lean}`closure U` and $`C^2` on the preconnected open set {lean}`U`, with {lean}`Δ v ≤ Δ u` on
+{lean}`U`. If $`u \le v` on {lean}`closure U` and they agree at a point of {lean}`U`, then they
+agree on all of {lean}`closure U`. -/
 theorem eqOn_closure_of_laplacian_le_of_le_of_eq (hU : IsOpen U) (ha : a ∈ U)
     (hUconn : IsPreconnected U) (hucont : ContinuousOn u (closure U))
     (hvcont : ContinuousOn v (closure U)) (hucd : ∀ x ∈ U, ContDiffAt ℝ 2 u x)
@@ -362,7 +374,7 @@ section Harmonic
 
 variable {Ω : Set E} {f g : E → ℝ} {a : E}
 
-/-- **Strong maximum principle for harmonic functions.** A real-valued harmonic function on a
+/-- *Strong maximum principle for harmonic functions.* A real-valued harmonic function on a
 preconnected open set that attains its maximum over the set at one of its points is constant
 there. -/
 theorem eqOn_const_of_harmonicOnNhd_of_isMaxOn_of_isOpen
@@ -372,7 +384,7 @@ theorem eqOn_const_of_harmonicOnNhd_of_isMaxOn_of_isOpen
   eqOn_const_of_laplacian_nonneg_of_isMaxOn hΩopen ha hΩconn (fun x hx => (hf x hx).1)
     (fun x hx => le_of_eq (hf x hx).2.eq_of_nhds.symm) hmax
 
-/-- **Strong minimum principle for harmonic functions.** A real-valued harmonic function on a
+/-- *Strong minimum principle for harmonic functions.* A real-valued harmonic function on a
 preconnected open set that attains its minimum over the set at one of its points is constant
 there. -/
 theorem eqOn_const_of_harmonicOnNhd_of_isMinOn_of_isOpen
@@ -382,7 +394,7 @@ theorem eqOn_const_of_harmonicOnNhd_of_isMinOn_of_isOpen
   eqOn_const_of_laplacian_nonpos_of_isMinOn hΩopen ha hΩconn (fun x hx => (hf x hx).1)
     (fun x hx => le_of_eq (hf x hx).2.eq_of_nhds) hmin
 
-/-- **Strong comparison principle for harmonic functions.** Two harmonic functions on a
+/-- *Strong comparison principle for harmonic functions.* Two harmonic functions on a
 preconnected open set, one below the other, that agree at one point of the set agree throughout
 it. -/
 theorem eqOn_of_harmonicOnNhd_of_le_of_eq_of_isOpen

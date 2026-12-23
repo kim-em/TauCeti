@@ -8,15 +8,19 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.Basic
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Conj
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary conjugation of the spectral measure of a self-adjoint operator
 
-Conjugating a self-adjoint partial linear map `A` by a linear isometric equivalence
-`U : H ≃ₗᵢ[ℂ] H'` conjugates its spectral projection-valued measure:
-`(A.conj U).spectralPVM (hA.conj U) = (A.spectralPVM hA).conj U` (`LinearPMap.spectralPVM_conj`),
-and hence conjugates its spectral projections (`LinearPMap.spectralPVM_proj_conj`) and bounded
-spectral integrals (`LinearPMap.spectralPVM_integral_conj`).
+Conjugating a self-adjoint partial linear map $`A` by a linear isometric equivalence
+$`U \colon H \to H'` conjugates its spectral projection-valued measure:
+$`\operatorname{spectralPVM}(\operatorname{conj}_U A) = \operatorname{conj}_U(\operatorname{spectralPVM}(A))`
+({forward}`LinearPMap.spectralPVM_conj`), and hence conjugates its spectral projections
+({forward}`LinearPMap.spectralPVM_proj_conj`) and bounded spectral integrals
+({forward}`LinearPMap.spectralPVM_integral_conj`).
 -/
 
 public section

@@ -13,46 +13,57 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
 import TauCeti.LinearAlgebra.Eigenspace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering the rank of a projection from a raising operator
 
-Suppose `T * adjoint T = d • (1 + c • e)` on a finite-dimensional real or complex inner
-product space, where `e` is idempotent and `c`, `d` are real. Taking determinants gives
-`‖det T‖² = |d| ^ dim M * |1 + c| ^ dim (range e)`.
+Suppose $`T \cdot \operatorname{adjoint}(T) = d \cdot (1 + c \cdot e)` on a finite-dimensional real
+or complex inner product space, where $`e` is idempotent and $`c`, $`d` are real. Taking
+determinants gives $`\|\det T\|^2 = |d|^{\dim M} \cdot |1 + c|^{\dim(\operatorname{range} e)}`.
 
-If `d ≠ 0`, `0 < 1 + c` and `c ≠ 0`, equal characteristic polynomials of two such operators
+If $`d \ne 0`, $`0 < 1 + c` and $`c \ne 0`, equal characteristic polynomials of two such operators
 force equal ranks of the projections. Equal positive power traces suffice as well: the
 relation makes both operators invertible, so those traces recover their dimensions.
 The spaces may have different dimensions initially, and no self-adjointness of the
 idempotents or normality of the raising operators is assumed.
 
-This is the rank-recovery step of `New.LineRelation.trace_mul_mean_eq` in
-`src/Lib/Adelic/TraceFormula/LineDeterminant.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
-In the trace comparison it is applied on the nonzero generalized eigenspaces of a commuting
-operator. The formalization here uses Newton's identities and the determinant formula for
-idempotents, without spectral decomposition of the raising operator.
+This is the rank-recovery step of [New.LineRelation.trace\_mul\_mean\_eq][LineDeterminant-346] in
+[src/Lib/Adelic/TraceFormula/LineDeterminant.lean][LineDeterminant] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]). In the trace comparison it is applied
+on the nonzero generalized eigenspaces of a commuting operator. The formalization here uses Newton's
+identities and the determinant formula for idempotents, without spectral decomposition of the
+raising operator.
 
 ## Traces from a raising operator
 
-On a complex space, let `A` commute with `T` and with `adjoint T`. Then `A` commutes with `e`,
-since `e` is a combination of `1` and `T * adjoint T`, and the trace of `A * e` is determined by
-the traces of the operators `A ^ l * T ^ i` with `l, i ≥ 1`, although these involve neither
-`adjoint T` nor `e` (`LinearMap.trace_mul_eq_of_trace_pow_mul_pow_eq_of_mul_adjoint_eq`). The
-argument runs through the generalized eigenspaces `M_α` of `A`, which `T`, `adjoint T` and `e`
-preserve.
+On a complex space, let $`A` commute with $`T` and with $`\operatorname{adjoint}(T)`. Then $`A`
+commutes with $`e`, since $`e` is a combination of $`1` and $`T \cdot \operatorname{adjoint}(T)`,
+and the trace of $`A \cdot e` is determined by the traces of the operators $`A^l \cdot T^i` with
+$`l, i \ge 1`, although these involve neither $`\operatorname{adjoint}(T)` nor $`e`
+({forward}`LinearMap.trace_mul_eq_of_trace_pow_mul_pow_eq_of_mul_adjoint_eq`). The argument runs
+through the generalized eigenspaces $`M_{\alpha}` of $`A`, which $`T`, $`\operatorname{adjoint}(T)`
+and $`e` preserve.
 
-* For `X` commuting with `A`, `tr (A ^ l * X) = ∑ α, α ^ l * tr (X|M_α)`, so the traces of
-  `A ^ l * T ^ i` determine the traces of the positive powers of `T` on each `M_α` with `α ≠ 0`
-  (`Module.End.trace_restrict_maxGenEigenspace_eq_of_trace_pow_succ_mul_eq`).
-* The relation restricts to `M_α`
-  (`LinearMap.restrict_mul_adjoint_restrict_eq_of_mul_adjoint_eq`), so by the rank recovery above
-  the rank `r_α` of `e` on `M_α` is determined.
-* Finally `tr (A * e) = ∑ α, α * r_α`.
+* For $`X` commuting with $`A`,
+  $`\operatorname{tr}(A^l \cdot X) = \sum_{\alpha} \alpha^l \cdot \operatorname{tr}(X|_{M_{\alpha}})`,
+  so the traces of $`A^l \cdot T^i` determine the traces of the positive powers of $`T` on each
+  $`M_{\alpha}` with $`\alpha \ne 0`
+  ({name}`Module.End.trace_restrict_maxGenEigenspace_eq_of_trace_pow_succ_mul_eq`).
+* The relation restricts to $`M_{\alpha}`
+  ({forward}`LinearMap.restrict_mul_adjoint_restrict_eq_of_mul_adjoint_eq`), so by the rank recovery
+  above the rank $`r_{\alpha}` of $`e` on $`M_{\alpha}` is determined.
+* Finally $`\operatorname{tr}(A \cdot e) = \sum_{\alpha} \alpha \cdot r_{\alpha}`.
 
-This is the assembly of `New.LineRelation.trace_mul_mean_eq`, whose argument through generalized
-eigenspaces is the one followed here; the Lean proofs are written independently.
+This is the assembly of [New.LineRelation.trace\_mul\_mean\_eq][LineDeterminant-346], whose argument
+through generalized eigenspaces is the one followed here; the Lean proofs are written independently.
+
+[LineDeterminant]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/LineDeterminant.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LineDeterminant-346]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/LineDeterminant.lean#L346
 -/
 
 public section
@@ -89,7 +100,7 @@ theorem det_ne_zero_of_mul_adjoint_eq {T e : Module.End 𝕜 M} (he : IsIdempote
   exact (ne_of_gt hpos) hnorm.symm
 
 /-- For two raising operators satisfying the same projection relation, their characteristic
-polynomials determine the ranks of the projections if `d ≠ 0`, `1 + c > 0` and `c ≠ 0`. -/
+polynomials determine the ranks of the projections if $`d \ne 0`, $`1 + c > 0` and $`c \ne 0`. -/
 theorem finrank_range_eq_of_charpoly_eq_of_mul_adjoint_eq
     {T e : Module.End 𝕜 M} {S f : Module.End 𝕜 N}
     (he : IsIdempotentElem e) (hf : IsIdempotentElem f)
@@ -130,9 +141,9 @@ namespace LinearMap
 variable {𝕜 M : Type*} [RCLike 𝕜] [NormedAddCommGroup M] [InnerProductSpace 𝕜 M]
   [FiniteDimensional 𝕜 M]
 
-/-- An endomorphism commuting with a raising operator `T` and with its adjoint commutes with the
-idempotent of the relation `T * adjoint T = d • (1 + c • e)` when `d ≠ 0` and `c ≠ 0`: `e` is a
-combination of `1` and `T * adjoint T`. -/
+/-- An endomorphism commuting with a raising operator {lean}`T` and with its adjoint commutes with
+the idempotent of the relation $`T \cdot \operatorname{adjoint}(T) = d \cdot (1 + c \cdot e)` when
+$`d \ne 0` and $`c \ne 0`: {lean}`e` is a combination of $`1` and {lean}`T * adjoint T`. -/
 theorem commute_of_mul_adjoint_eq {T e A : Module.End 𝕜 M} {d c : ℝ} (hd : d ≠ 0) (hc : c ≠ 0)
     (h : T * adjoint T = (d : 𝕜) • (1 + (c : 𝕜) • e)) (hAT : Commute A T)
     (hAT' : Commute A (adjoint T)) : Commute A e := by
@@ -144,8 +155,8 @@ theorem commute_of_mul_adjoint_eq {T e A : Module.End 𝕜 M} {d c : ℝ} (hd : 
   rw [he]
   exact ((hAT.mul_right hAT').sub_right ((Commute.one_right A).smul_right _)).smul_right _
 
-/-- The relation `T * adjoint T = d • (1 + c • e)` restricts to a subspace invariant under the
-raising operator, its adjoint and the idempotent. -/
+/-- The relation $`T \cdot \operatorname{adjoint}(T) = d \cdot (1 + c \cdot e)` restricts to a
+subspace invariant under the raising operator, its adjoint and the idempotent. -/
 theorem restrict_mul_adjoint_restrict_eq_of_mul_adjoint_eq {T e : Module.End 𝕜 M} {d c : ℝ}
     (h : T * adjoint T = (d : 𝕜) • (1 + (c : 𝕜) • e)) {W : Submodule 𝕜 M}
     (hT : ∀ x ∈ W, T x ∈ W) (hT' : ∀ x ∈ W, adjoint T x ∈ W) (he : ∀ x ∈ W, e x ∈ W) :
@@ -165,11 +176,12 @@ namespace LinearMap
 variable {M N : Type*} [NormedAddCommGroup M] [InnerProductSpace ℂ M] [FiniteDimensional ℂ M]
   [NormedAddCommGroup N] [InnerProductSpace ℂ N] [FiniteDimensional ℂ N]
 
-/-- **Traces from a raising operator.** Let `T * adjoint T = d • (1 + c • e)` and
-`S * adjoint S = d • (1 + c • f)` with idempotents `e`, `f` on complex spaces, the same real
-scalars, `d ≠ 0`, `1 + c > 0` and `c ≠ 0`, and let `A` commute with `T` and `adjoint T` and `B`
-with `S` and `adjoint S`. If `tr (A ^ l * T ^ i) = tr (B ^ l * S ^ i)` for all `l, i ≥ 1`, then
-`tr (A * e) = tr (B * f)`. -/
+/-- *Traces from a raising operator.* Let {lean}`T * adjoint T = d • (1 + c • e)` and
+{lean}`S * adjoint S = d • (1 + c • f)` with idempotents {lean}`e`, {lean}`f` on complex spaces, the
+same real scalars, $`d \ne 0`, $`1 + c > 0` and $`c \ne 0`, and let {lean}`A` commute with {lean}`T`
+and {lean}`adjoint T` and {lean}`B` with {lean}`S` and {lean}`adjoint S`. If
+$`tr (A^l \cdot T^i) = tr (B^l \cdot S^i)` for all $`l, i \ge 1`, then
+$`\operatorname{tr} (A \cdot e) = \operatorname{tr} (B \cdot f)`. -/
 theorem trace_mul_eq_of_trace_pow_mul_pow_eq_of_mul_adjoint_eq
     {T e A : Module.End ℂ M} {S f B : Module.End ℂ N}
     (he : IsIdempotentElem e) (hf : IsIdempotentElem f)

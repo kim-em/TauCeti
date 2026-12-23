@@ -8,38 +8,44 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading unit eigenvectors
 
-A *leading unit eigenvector* of a linear operator `M` on a real inner product space is a unit
-vector `u` maximizing the quadratic form on the unit sphere: `⟪v, M v⟫ ≤ ⟪u, M u⟫ ‖v‖²` for
-every `v`. For a symmetric `M` such a vector is an eigenvector for the largest eigenvalue
-`⟪u, M u⟫`, and in finite dimension one exists as soon as the space is nonzero.
+A _leading unit eigenvector_ of a linear operator $`M` on a real inner product space is a unit
+vector $`u` maximizing the quadratic form on the unit sphere:
+$`\langle v, M(v)\rangle \le \langle u, M(u)\rangle \|v\|^2` for every $`v`. For a symmetric $`M`
+such a vector is an eigenvector for the largest eigenvalue $`\langle u, M(u)\rangle`, and in finite
+dimension one exists as soon as the space is nonzero.
 
 ## Main declarations
 
-* `LinearMap.IsLeadingUnitEigenvector`: `u` is a unit maximizer of the quadratic form of `M`,
-  with `LinearMap.isLeadingUnitEigenvector_iff` and the constructor
-  `LinearMap.IsLeadingUnitEigenvector.of_norm_eq_one_of_le`.
-* `LinearMap.IsLeadingUnitEigenvector.inner_apply_add_inner_apply`: the first variation
-  `⟪w, M u⟫ + ⟪u, M w⟫ = 2 ⟪u, M u⟫ ⟪w, u⟫`.
-* `LinearMap.IsLeadingUnitEigenvector.apply_eq_smul`: for symmetric `M`,
-  `M u = ⟪u, M u⟫ u`.
-* `LinearMap.exists_isLeadingUnitEigenvector`: existence in a nonzero finite-dimensional space.
-* `LinearMap.IsLeadingUnitEigenvector.le_of_apply_eq_smul`: if the quadratic form is at most
-  `c ‖v‖²` on the orthogonal complement of some vector, every eigenvalue carried by an
-  eigenvector orthogonal to a leading unit eigenvector is at most `c`.
-* `LinearMap.IsLeadingUnitEigenvector.eq_or_eq_neg`: if no nonzero eigenvector for the largest
-  eigenvalue is orthogonal to `u`, the leading unit eigenvector is unique up to sign.
+* {forward}`LinearMap.IsLeadingUnitEigenvector`: $`u` is a unit maximizer of the quadratic form of
+  $`M`, with {forward}`LinearMap.isLeadingUnitEigenvector_iff` and the constructor
+  {forward}`LinearMap.IsLeadingUnitEigenvector.of_norm_eq_one_of_le`.
+* {forward}`LinearMap.IsLeadingUnitEigenvector.inner_apply_add_inner_apply`: the first variation
+  $`\langle w, M(u)\rangle + \langle u, M(w)\rangle = 2 \langle u, M(u)\rangle \langle w, u\rangle`.
+* {forward}`LinearMap.IsLeadingUnitEigenvector.apply_eq_smul`: for symmetric $`M`,
+  $`M(u) = \langle u, M(u)\rangle u`.
+* {forward}`LinearMap.exists_isLeadingUnitEigenvector`: existence in a nonzero finite-dimensional
+  space.
+* {forward}`LinearMap.IsLeadingUnitEigenvector.le_of_apply_eq_smul`: if the quadratic form is at
+  most $`c \|v\|^2` on the orthogonal complement of some vector, every eigenvalue carried by an
+  eigenvector orthogonal to a leading unit eigenvector is at most $`c`.
+* {forward}`LinearMap.IsLeadingUnitEigenvector.eq_or_eq_neg`: if no nonzero eigenvector for the
+  largest eigenvalue is orthogonal to $`u`, the leading unit eigenvector is unique up to sign.
 
 ## References
 
 * Existence and uniqueness up to sign are adapted from lean-CKSD
-  (<https://github.com/bjbraams/lean-CKSD>),
-  `CKSD/Nonparametric/HighDimensional/EigenvectorPerturbation.lean`:
-  `exists_unit_eigenvector_rayleigh_le` and
-  `mem_span_singleton_of_eigenvector_of_forall_inner_eq_zero`.
+  ({url}`https://github.com/bjbraams/lean-CKSD`),
+  [CKSD/Nonparametric/HighDimensional/EigenvectorPerturbation.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/HighDimensional/EigenvectorPerturbation.lean):
+  the source's existence lemma for a unit eigenvector maximizing the Rayleigh quotient and the
+  source's lemma placing an eigenvector orthogonal to the relevant vectors in the span of a single
+  vector.
 -/
 
 public section
@@ -50,21 +56,21 @@ namespace LinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {M : E →ₗ[ℝ] E} {u v : E}
 
-/-- A leading unit eigenvector of `M`: a unit vector `u` maximizing the Rayleigh quotient,
-`⟪v, M v⟫ ≤ ⟪u, M u⟫ ‖v‖²` for every `v`. -/
+/-- A leading unit eigenvector of {lean}`M`: a unit vector {lean}`u` maximizing the Rayleigh
+quotient, $`\langle v, M(v)\rangle \le \langle u, M(u)\rangle \|v\|^2` for every $`v`. -/
 def IsLeadingUnitEigenvector (M : E →ₗ[ℝ] E) (u : E) : Prop :=
   ‖u‖ = 1 ∧ ∀ v, ⟪v, M v⟫ ≤ ⟪u, M u⟫ * ‖v‖ ^ 2
 
-/-- `u` is a leading unit eigenvector of `M` if and only if `‖u‖ = 1` and
-`⟪v, M v⟫ ≤ ⟪u, M u⟫ ‖v‖²` for every `v`. -/
+/-- {lean}`u` is a leading unit eigenvector of {lean}`M` if and only if $`\|u\| = 1` and
+$`\langle v, M(v)\rangle \le \langle u, M(u)\rangle \|v\|^2` for every $`v`. -/
 theorem isLeadingUnitEigenvector_iff :
     M.IsLeadingUnitEigenvector u ↔ ‖u‖ = 1 ∧ ∀ v, ⟪v, M v⟫ ≤ ⟪u, M u⟫ * ‖v‖ ^ 2 :=
   Iff.rfl
 
 namespace IsLeadingUnitEigenvector
 
-/-- A unit vector `u` with `⟪v, M v⟫ ≤ ⟪u, M u⟫ ‖v‖²` for every `v` is a leading unit
-eigenvector of `M`. -/
+/-- A unit vector {lean}`u` with $`\langle v, M(v)\rangle \le \langle u, M(u)\rangle \|v\|^2` for
+every $`v` is a leading unit eigenvector of {lean}`M`. -/
 theorem of_norm_eq_one_of_le (h1 : ‖u‖ = 1) (h : ∀ v, ⟪v, M v⟫ ≤ ⟪u, M u⟫ * ‖v‖ ^ 2) :
     M.IsLeadingUnitEigenvector u :=
   isLeadingUnitEigenvector_iff.mpr ⟨h1, h⟩
@@ -73,7 +79,8 @@ theorem of_norm_eq_one_of_le (h1 : ‖u‖ = 1) (h : ∀ v, ⟪v, M v⟫ ≤ ⟪
 theorem norm_eq_one (hu : M.IsLeadingUnitEigenvector u) : ‖u‖ = 1 :=
   (isLeadingUnitEigenvector_iff.mp hu).1
 
-/-- The quadratic form of `M` is bounded by `⟪u, M u⟫ ‖v‖²` at a leading unit eigenvector `u`. -/
+/-- The quadratic form of {lean}`M` is bounded by $`\langle u, M(u)\rangle \|v\|^2` at a leading
+unit eigenvector {lean}`u`. -/
 theorem inner_self_apply_le (hu : M.IsLeadingUnitEigenvector u) (v : E) :
     ⟪v, M v⟫ ≤ ⟪u, M u⟫ * ‖v‖ ^ 2 :=
   (isLeadingUnitEigenvector_iff.mp hu).2 v
@@ -83,7 +90,7 @@ theorem neg (hu : M.IsLeadingUnitEigenvector u) : M.IsLeadingUnitEigenvector (-u
   refine of_norm_eq_one_of_le (by rw [norm_neg, hu.norm_eq_one]) fun v ↦ ?_
   simpa only [map_neg, inner_neg_neg] using hu.inner_self_apply_le v
 
-/-- Two leading unit eigenvectors of `M` have the same Rayleigh quotient. -/
+/-- Two leading unit eigenvectors of {lean}`M` have the same Rayleigh quotient. -/
 theorem inner_self_apply_eq (hu : M.IsLeadingUnitEigenvector u)
     (hv : M.IsLeadingUnitEigenvector v) : ⟪v, M v⟫ = ⟪u, M u⟫ := by
   have h₁ := hu.inner_self_apply_le v
@@ -92,9 +99,10 @@ theorem inner_self_apply_eq (hu : M.IsLeadingUnitEigenvector u)
   rw [hu.norm_eq_one, one_pow, mul_one] at h₂
   exact le_antisymm h₁ h₂
 
-/-- **First variation at a leading unit eigenvector.** For every `w`,
-`⟪w, M u⟫ + ⟪u, M w⟫ = 2 ⟪u, M u⟫ ⟪w, u⟫`: the quadratic form minus `⟪u, M u⟫ ‖·‖²` is
-nonpositive and vanishes at `u`, so its derivative at `u` vanishes. No symmetry is needed. -/
+/-- *First variation at a leading unit eigenvector.* For every {lean}`w`,
+{lean}`⟪w, M u⟫ + ⟪u, M w⟫ = 2 * ⟪u, M u⟫ * ⟪w, u⟫`: the quadratic form minus
+$`\langle u, M(u)\rangle \|\cdot\|^2` is nonpositive and vanishes at {lean}`u`, so its derivative at
+{lean}`u` vanishes. No symmetry is needed. -/
 theorem inner_apply_add_inner_apply (hu : M.IsLeadingUnitEigenvector u) (w : E) :
     ⟪w, M u⟫ + ⟪u, M w⟫ = 2 * ⟪u, M u⟫ * ⟪w, u⟫ := by
   set b := ⟪u, M u⟫
@@ -118,8 +126,8 @@ theorem inner_apply_add_inner_apply (hu : M.IsLeadingUnitEigenvector u) (w : E) 
   have ha : a = 0 := by rw [hat, ht0, zero_mul]
   linarith
 
-/-- A leading unit eigenvector `u` of a symmetric operator `M` is an eigenvector for the
-eigenvalue `⟪u, M u⟫`. -/
+/-- A leading unit eigenvector {lean}`u` of a symmetric operator {lean}`M` is an eigenvector for the
+eigenvalue {lean}`⟪u, M u⟫`. -/
 theorem apply_eq_smul (hM : M.IsSymmetric) (hu : M.IsLeadingUnitEigenvector u) :
     M u = ⟪u, M u⟫ • u := by
   refine ext_inner_left ℝ fun w ↦ ?_
@@ -128,10 +136,12 @@ theorem apply_eq_smul (hM : M.IsSymmetric) (hu : M.IsLeadingUnitEigenvector u) :
   rw [inner_smul_right]
   linarith
 
-/-- If the quadratic form of `M` is at most `c ‖v‖²` on the orthogonal complement of `x`, then
-every eigenvalue of `M` carried by a nonzero eigenvector orthogonal to a leading unit
-eigenvector `u` is at most `c`. The combination `⟪y, x⟫ u - ⟪u, x⟫ y` is orthogonal to `x`,
-and the quadratic form on it is at least `μ` times its squared norm. -/
+/-- If the quadratic form of {lean}`M` is at most $`c \|v\|^2` on the orthogonal complement of
+{lean}`x`, then every eigenvalue of {lean}`M` carried by a nonzero eigenvector orthogonal to a
+leading unit eigenvector {lean}`u` is at most {lean}`c`. The combination
+{lean}`⟪y, x⟫ • u - ⟪u, x⟫ • y` is orthogonal to {lean}`x`, and the quadratic form on it is at least
+{lean}`μ` times its squared norm.
+-/
 theorem le_of_apply_eq_smul (hu : M.IsLeadingUnitEigenvector u) {x : E}
     {c : ℝ} (hc : ∀ v, ⟪v, x⟫ = 0 → ⟪v, M v⟫ ≤ c * ‖v‖ ^ 2) {y : E} (hy0 : y ≠ 0)
     (hyu : ⟪y, u⟫ = 0) {μ : ℝ} (hy : M y = μ • y) : μ ≤ c := by
@@ -175,9 +185,9 @@ theorem le_of_apply_eq_smul (hu : M.IsLeadingUnitEigenvector u) {x : E}
     (add_pos_of_pos_of_nonneg hyx2 (mul_nonneg (sq_nonneg ⟪u, x⟫) hy2.le))
   nlinarith [mul_le_mul_of_nonneg_left hμb hyx2.le]
 
-/-- If no nonzero vector orthogonal to the leading unit eigenvector `u` of a symmetric `M` is an
-eigenvector for the largest eigenvalue `⟪u, M u⟫`, then every leading unit eigenvector of `M` is
-`u` or `-u`. -/
+/-- If no nonzero vector orthogonal to the leading unit eigenvector {lean}`u` of a symmetric
+{lean}`M` is an eigenvector for the largest eigenvalue {lean}`⟪u, M u⟫`, then every leading unit
+eigenvector of {lean}`M` is {lean}`u` or $`-u`. -/
 theorem eq_or_eq_neg (hM : M.IsSymmetric) (hu : M.IsLeadingUnitEigenvector u)
     (h : ∀ y, ⟪y, u⟫ = 0 → M y = ⟪u, M u⟫ • y → y = 0) (hv : M.IsLeadingUnitEigenvector v) :
     v = u ∨ v = -u := by

@@ -11,97 +11,122 @@ public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian
 -- Private: the spectral theorem and the distance to a cone are used only in proofs.
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Analysis.Convex.Cone.InfDist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cone of positive `(1,1)`-forms
+# The cone of positive $`(1,1)`-forms
 
-Let `V` be a finite-dimensional real inner product space with an orthogonal almost complex
-structure `J`, and represent a two-form by `η ∈ ⋀² V`, `η(u, w) = ⟪η, u ∧ w⟫`. The endomorphism
-`J` acts on two-forms as the derivation `D_J (u ∧ w) = J u ∧ w + u ∧ J w`
-(`exteriorPower.lieMap 2 J`), and `η` is `J`-invariant, `η(J u, J w) = η(u, w)`, exactly when
-`D_J η = 0`. A `J`-invariant two-form is a real `(1,1)`-form, and it is **positive** when
-`η(v, J v) ≥ 0` for every `v`. The positive `(1,1)`-forms form a closed pointed convex cone
-(`TauCeti.AlmostComplexStructure.positiveCone`) containing the Kähler form `ω` and the complex
-lines `v ∧ J v`.
+Let $`V` be a finite-dimensional real inner product space with an orthogonal almost complex
+structure $`J`, and represent a two-form by $`\eta \in \bigwedge^2 V`,
+$`\eta(u, w) = \langle \eta, u \land w \rangle`. The endomorphism $`J` acts on two-forms as the
+derivation $`D_J (u \land w) = J u \land w + u \land J w` ({name}`exteriorPower.lieMap` in degree 2
+applied to $`J`), and $`\eta` is $`J`-invariant, $`\eta(J u, J w) = \eta(u, w)`,
+exactly when $`D_J \eta = 0`. A $`J`-invariant two-form is a real $`(1,1)`-form, and it is
+*positive* when $`\eta(v, J v) \ge 0` for every $`v`.
+The positive $`(1,1)`-forms form a closed pointed convex cone
+({forward}`TauCeti.AlmostComplexStructure.positiveCone`) containing the Kähler form $`\omega` and
+the complex lines $`v \land J v`.
 
-A smooth two-form `Θ` on an almost complex four-manifold defines the current `ζ ↦ ∫ Θ ∧ ζ`, which
-is a positive `(1,1)`-current exactly when `Θ` takes values in this cone at every point. In
-Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, the normalized
-curvature currents are only approximately positive: their pointwise distance to the cone is
-controlled by two quantities, the anti-`J`-invariant part of the form and the negative part of its
-Hermitian form `B(v, v) = η(v, J v)`. This file proves that distance estimate and writes positive
-`(1,1)`-forms as nonnegative combinations of complex lines. The converse estimate, the control of
-the norm of a form by its pairing with a two-form `Ω` taming `J` and its distance to the cone, is
-in `TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.ComplexLineCone`.
+A smooth two-form $`\Theta` on an almost complex four-manifold defines the current
+$`\zeta \mapsto \int \Theta \land \zeta`, which is a positive $`(1,1)`-current exactly when
+$`\Theta` takes values in this cone at every point. In Taubes's passage from Seiberg–Witten
+solutions to pseudoholomorphic curves, the normalized curvature currents are only approximately
+positive: their pointwise distance to the cone is controlled by two quantities, the
+anti-$`J`-invariant part of the form and the negative part of its Hermitian form
+$`B(v, v) = \eta(v, J v)`. This file proves that distance estimate and writes positive
+$`(1,1)`-forms as nonnegative combinations of complex lines. The converse estimate, the control of
+the norm of a form by its pairing with a two-form $`\Omega` taming $`J` and its distance to the
+cone, is in {module -checked}`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.ComplexLineCone`.
 
-**Distance to the cone.** `D_J` satisfies `D_J³ = -4 D_J` (`lieMap_lieMap_lieMap`), so
-`η + D_J² η / 4` is `J`-invariant; it is the `(1,1)`-part of `η`, and `-D_J² η / 4` is its
-anti-`J`-invariant part, determined by `⟪D_J² η, u ∧ w⟫ = 2 (η(J u, J w) - η(u, w))`
-(`inner_lieMap_lieMap_ιMulti`). Since `D_J` is skew-adjoint and kills `v ∧ J v`, the
-anti-`J`-invariant part does not contribute to the Hermitian form (`hermitianForm_lieMap`).
-These facts about `D_J` live in `TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Basic` and
-`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian`.
-Adding `s ω` to the `(1,1)`-part raises the Hermitian form by `s g`. Hence, if
-`η(v, J v) ≥ -s ‖v‖²` with `s ≥ 0`, then
+*Distance to the cone.* $`D_J` satisfies $`D_J^3 = -4 D_J`
+({name (full := TauCeti.AlmostComplexStructure.lieMap_lieMap_lieMap)}`lieMap_lieMap_lieMap`), so
+$`\eta + D_J^2 \eta / 4` is $`J`-invariant; it is the $`(1,1)`-part of $`\eta`, and
+$`-D_J^2 \eta / 4` is its anti-$`J`-invariant part, determined by
+$`\langle D_J^2 \eta, u \land w \rangle = 2 (\eta(J u, J w) - \eta(u, w))`
+({name (full := TauCeti.AlmostComplexStructure.inner_lieMap_lieMap_ιMulti)}`inner_lieMap_lieMap_ιMulti`).
+Since $`D_J` is skew-adjoint and kills $`v \land J v`, the anti-$`J`-invariant part does not
+contribute to the Hermitian form
+({name (full := TauCeti.AlmostComplexStructure.hermitianForm_lieMap)}`hermitianForm_lieMap`). These
+facts about $`D_J` live in {module}`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Basic` and
+{module}`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian`. Adding $`s \omega` to the
+$`(1,1)`-part raises the Hermitian form by $`s g`. Hence, if $`\eta(v, J v) \ge -s \|v\|^2` with
+$`s \ge 0`, then
 
-`dist(η, positiveCone) ≤ ‖D_J² η‖ / 4 + s ‖ω‖`
+$`\operatorname{dist}(\eta, \operatorname{positiveCone}) \le \|D_J^2 \eta\| / 4 + s \|\omega\|`
 
-(`infDist_positiveCone_le`), in every dimension. Conversely, both quantities are controlled by the
-distance: `‖D_J² η‖ / 4 ≤ dist(η, positiveCone)` (`norm_lieMap_lieMap_le_four_mul_infDist`),
-since `D_J` kills the cone and `‖D_J² ξ‖ ≤ 4 ‖ξ‖`, and
-`η(v, J v) ≥ -dist(η, positiveCone) ‖v‖²` (`neg_infDist_mul_le_inner_ιMulti`), since
-`‖v ∧ J v‖ = ‖v‖²`. So a two-form close to the cone has a small anti-`J`-invariant part and a
-small negative Hermitian part.
+({forward (full := TauCeti.AlmostComplexStructure.infDist_positiveCone_le)}`infDist_positiveCone_le`),
+in every dimension. Conversely, both quantities are controlled by the distance:
+$`\|D_J^2 \eta\| / 4 \le \operatorname{dist}(\eta, \operatorname{positiveCone})`
+({forward (full := TauCeti.AlmostComplexStructure.norm_lieMap_lieMap_le_four_mul_infDist)}`norm_lieMap_lieMap_le_four_mul_infDist`),
+since $`D_J` kills the cone and $`\|D_J^2 \xi\| \le 4 \|\xi\|`, and
+$`\eta(v, J v) \ge -\operatorname{dist}(\eta, \operatorname{positiveCone}) \|v\|^2`
+({forward (full := TauCeti.AlmostComplexStructure.neg_infDist_mul_le_inner_ιMulti)}`neg_infDist_mul_le_inner_ιMulti`),
+since $`\|v \land J v\| = \|v\|^2`. So a two-form close to the cone has a small anti-$`J`-invariant
+part and a small negative Hermitian part.
 
-**Positive forms as combinations of complex lines.** For a positive `(1,1)`-form `κ`, the
-symmetric operator `T` with `⟪T u, w⟫ = κ(u, J w)` is positive semidefinite, and an orthonormal
-eigenbasis `b` of `T` writes `κ = (1 / 2) ∑ᵢ μᵢ bᵢ ∧ J bᵢ` with eigenvalues `μᵢ ≥ 0`: a
-nonnegative combination of unit complex lines (`exists_eq_smul_sum_of_mem_positiveCone`). The
-norm control of positive `(1,1)`-forms by a taming form `Ω`, and of every two-form `η` by
-`c₀ ‖η‖ ≤ ⟪Ω, η⟫ + (‖Ω‖ + c₀) dist(η, positiveCone)`, follows from this decomposition and lives in
-`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.ComplexLineCone`, where it is derived from
-the corresponding statements for the cone of complex lines of an arbitrary almost complex
-structure.
+*Positive forms as combinations of complex lines.* For a positive $`(1,1)`-form $`\kappa`, the
+symmetric operator $`T` with $`\langle T u, w \rangle = \kappa(u, J w)` is positive semidefinite,
+and an orthonormal eigenbasis $`b` of $`T` writes
+$`\kappa = \frac{1}{2} \sum_i \mu_i b_i \land J b_i` with eigenvalues $`\mu_i \ge 0`: a nonnegative
+combination of unit complex lines
+({forward (full := TauCeti.AlmostComplexStructure.exists_eq_smul_sum_of_mem_positiveCone)}`exists_eq_smul_sum_of_mem_positiveCone`).
+The norm control of positive $`(1,1)`-forms by a taming form $`\Omega`, and of every two-form
+$`\eta` by
+$`c_0 \|\eta\| \le \langle \Omega, \eta \rangle + (\|\Omega\| + c_0) \operatorname{dist}(\eta, \operatorname{positiveCone})`,
+follows from this decomposition and lives in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.ComplexLineCone`, where it is
+derived from the corresponding statements for the cone of complex lines of an arbitrary almost
+complex structure.
 
-**The two-form of a complex-valued covector.** For a real-linear `P : V → ℂ`, the two-form
-`Y(u, w) = Im (conj (P u) P w)` is `p₁ ∧ p₂` for the gradients `p₁`, `p₂` of `Re P` and `Im P`
-(`ContinuousLinearMap.inner_gradientWedge_ιMulti`). When `P` is `J`-linear, `p₂ = J p₁` and `Y`
-is positive; in general `Y` is at distance at most `‖Q‖ (‖P‖ + ‖P - Q‖)` from the cone, where `Q`
-is the `J`-antilinear part of `P` (`infDist_positiveCone_le_of_inner_ιMulti_eq_im`). Since the
-distance to the cone is subadditive and positively homogeneous, a nonnegative combination
-`a F + c Y` is then at distance at most `a dist(F, positiveCone) + c ‖Q‖ (‖P‖ + ‖P - Q‖)`
-(`infDist_positiveCone_le_of_inner_ιMulti_eq`). For a section `α` of a Hermitian line with
-`P = ∇_a α`, `Y` is the derivative term of the curvature of the cutoff current of Taubes's
-analysis.
+*The two-form of a complex-valued covector.* For a real-linear $`P : V \to \mathbb{C}`, the two-form
+$`Y(u, w) = \operatorname{Im}(\operatorname{conj}(P(u), P, w))` is $`p_1 \land p_2` for the
+gradients $`p_1`, $`p_2` of $`\operatorname{Re} P` and $`\operatorname{Im} P`
+({name}`ContinuousLinearMap.inner_gradientWedge_ιMulti`). When $`P` is $`J`-linear, $`p_2 = J p_1`
+and $`Y` is positive; in general $`Y` is at distance at most $`\|Q\| (\|P\| + \|P - Q\|)` from the
+cone, where $`Q` is the $`J`-antilinear part of $`P`
+({forward (full := TauCeti.AlmostComplexStructure.infDist_positiveCone_le_of_inner_ιMulti_eq_im)}`infDist_positiveCone_le_of_inner_ιMulti_eq_im`).
+Since the distance to the cone is subadditive and positively homogeneous, a nonnegative combination
+$`a F + c Y` is then at distance at most
+$`a \operatorname{dist}(F, \operatorname{positiveCone}) + c \|Q\| (\|P\| + \|P - Q\|)`
+({forward (full := TauCeti.AlmostComplexStructure.infDist_positiveCone_le_of_inner_ιMulti_eq)}`infDist_positiveCone_le_of_inner_ιMulti_eq`).
+For a section $`\alpha` of a Hermitian line with $`P = \nabla_a \alpha`, $`Y` is the derivative term
+of the curvature of the cutoff current of Taubes's analysis.
 
-**Dimension four.** For the complex orientation, a `J`-invariant two-form is `κ = c ω + κ⁻` with
-`c = ⟪ω, κ⟫ / 2` and `κ⁻ = (κ - ⋆κ) / 2` anti-self-dual
-(`eq_smul_kahlerForm_add_of_lieMap_eq_zero`), and it is positive exactly when `‖κ⁻‖ ≤ √2 c`
-(`mem_positiveCone_iff_norm_smul_sub_hodgeStar_le`), by the eigenvalue formula
-`TauCeti.AlmostComplexStructure.isLeast_hermitianForm_apply_self`: the positive cone is a round
-cone about `ω`.
+*Dimension four.* For the complex orientation, a $`J`-invariant two-form is
+$`\kappa = c \omega + \kappa^-` with $`c = \langle \omega, \kappa \rangle / 2` and
+$`\kappa^- = (\kappa - \star\kappa) / 2` anti-self-dual
+({name (full := TauCeti.AlmostComplexStructure.eq_smul_kahlerForm_add_of_lieMap_eq_zero)}`eq_smul_kahlerForm_add_of_lieMap_eq_zero`),
+and it is positive exactly when $`\|\kappa^-\| \le \sqrt{2} c`
+({forward (full := TauCeti.AlmostComplexStructure.mem_positiveCone_iff_norm_smul_sub_hodgeStar_le)}`mem_positiveCone_iff_norm_smul_sub_hodgeStar_le`),
+by the eigenvalue formula {name}`TauCeti.AlmostComplexStructure.isLeast_hermitianForm_apply_self`:
+the positive cone is a round cone about $`\omega`.
 
 The Hodge star preserves the cone
-(`hodgeStar_mem_positiveCone_iff`), so the positivity of the current `ζ ↦ ∫ Θ ∧ ζ`, whose
-representing two-vector is `⋆Θ`, is the positivity of `Θ`, and both have the same distance to the
-cone (`infDist_hodgeStar_positiveCone`).
+({forward (full := TauCeti.AlmostComplexStructure.hodgeStar_mem_positiveCone_iff)}`hodgeStar_mem_positiveCone_iff`),
+so the positivity of the current $`\zeta \mapsto \int \Theta \land \zeta`, whose representing
+two-vector is $`\star\Theta`, is the positivity of $`\Theta`, and both have the same distance to the
+cone
+({forward (full := TauCeti.AlmostComplexStructure.infDist_hodgeStar_positiveCone)}`infDist_hodgeStar_positiveCone`).
 
-Norms are Hilbert norms on `⋀² V`; they are comparable to the mass norm up to constants depending
-only on the dimension.
+Norms are Hilbert norms on $`\bigwedge^2 V`; they are comparable to the mass norm up to constants
+depending only on the dimension.
 
-As in `TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian`, the four-dimensional results
-take a positively oriented orthonormal basis `e` with `J e₀ = e₁` and `J e₂ = e₃` as a witness that
-the orientation is the complex one.
+As in {module}`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian`, the four-dimensional
+results take a positively oriented orthonormal basis $`e` with $`J e_0 = e_1` and $`J e_2 = e_3` as
+a witness that the orientation is the complex one.
 
 ## Main definitions
 
-* `TauCeti.AlmostComplexStructure.positiveCone J`: the cone of positive `(1,1)`-forms.
+* {forward}`TauCeti.AlmostComplexStructure.positiveCone` of $`J`: the cone of positive
+  $`(1,1)`-forms.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter III, §1 (positive forms
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter III, §1 (positive forms
   and currents).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -116,10 +141,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace TauCeti.AlmostComplexStructure
 
-/-! ### The cone of positive `(1,1)`-forms -/
+/-! ### The cone of positive $`(1,1)`-forms -/
 
-/-- The **cone of positive `(1,1)`-forms** of `J`: the two-forms `η` that are `J`-invariant,
-`D_J η = 0`, and nonnegative on complex lines, `η(v, J v) ≥ 0` for every `v`. -/
+/-- The *cone of positive $`(1,1)`-forms* of {lean}`J`: the two-forms $`\eta` that are
+{lean}`J`-invariant, $`D_J \eta = 0`, and nonnegative on complex lines, $`\eta(v, J v) \ge 0` for
+every $`v`. -/
 def positiveCone (J : AlmostComplexStructure V) : PointedCone ℝ (⋀[ℝ]^2 V) where
   carrier := {η | lieMap 2 J.toLinearMap η = 0 ∧ ∀ v, 0 ≤ ⟪η, ιMulti ℝ 2 ![v, J v]⟫}
   add_mem' := by
@@ -132,21 +158,21 @@ def positiveCone (J : AlmostComplexStructure V) : PointedCone ℝ (⋀[ℝ]^2 V)
     exact ⟨by rw [Nonneg.mk_smul, map_smul, hη, smul_zero], fun v ↦ by
       rw [Nonneg.mk_smul, real_inner_smul_left]; exact mul_nonneg hc (hη' v)⟩
 
-/-- Membership in the cone of positive `(1,1)`-forms. -/
+/-- Membership in the cone of positive $`(1,1)`-forms. -/
 @[simp]
 theorem mem_positiveCone {J : AlmostComplexStructure V} {η : ⋀[ℝ]^2 V} :
     η ∈ J.positiveCone ↔
       lieMap 2 J.toLinearMap η = 0 ∧ ∀ v, 0 ≤ ⟪η, ιMulti ℝ 2 ![v, J v]⟫ :=
   Iff.rfl
 
-/-- A `J`-invariant two-form is a positive `(1,1)`-form exactly when its Hermitian part is
+/-- A {lean}`J`-invariant two-form is a positive $`(1,1)`-form exactly when its Hermitian part is
 positive semidefinite. -/
 theorem mem_positiveCone_iff_hermitianForm {J : AlmostComplexStructure V} {η : ⋀[ℝ]^2 V} :
     η ∈ J.positiveCone ↔
       lieMap 2 J.toLinearMap η = 0 ∧ ∀ v, 0 ≤ J.hermitianForm η v v := by
   simp only [mem_positiveCone, hermitianForm_apply_self]
 
-/-- The cone of positive `(1,1)`-forms is closed. -/
+/-- The cone of positive $`(1,1)`-forms is closed. -/
 theorem isClosed_positiveCone (J : AlmostComplexStructure V) :
     IsClosed (J.positiveCone : Set (⋀[ℝ]^2 V)) := by
   have hD : Continuous (lieMap 2 J.toLinearMap) := LinearMap.continuous_of_finiteDimensional _
@@ -159,23 +185,24 @@ theorem isClosed_positiveCone (J : AlmostComplexStructure V) :
   exact (isClosed_singleton.preimage hD).inter
     (isClosed_iInter fun v ↦ isClosed_le continuous_const (continuous_id.inner continuous_const))
 
-/-- The Kähler form of an orthogonal `J` is a positive `(1,1)`-form. -/
+/-- The Kähler form of an orthogonal {lean}`J` is a positive $`(1,1)`-form. -/
 theorem kahlerForm_mem_positiveCone {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) : J.kahlerForm ∈ J.positiveCone :=
   ⟨lieMap_kahlerForm J, fun v ↦ by
     rw [inner_kahlerForm_ιMulti hJ]; exact real_inner_self_nonneg⟩
 
-/-- A complex line `v ∧ J v` is a positive `(1,1)`-form, for an orthogonal `J`. -/
+/-- A complex line $`v \land J v` is a positive $`(1,1)`-form, for an orthogonal {lean}`J`. -/
 theorem ιMulti_mem_positiveCone {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (v : V) : ιMulti ℝ 2 ![v, J v] ∈ J.positiveCone := by
   refine ⟨lieMap_ιMulti_apply J v, fun w ↦ ?_⟩
   rw [inner_ιMulti_two, hJ, inner_apply_left hJ]
   nlinarith [sq_nonneg ⟪v, w⟫, sq_nonneg ⟪v, J w⟫]
 
-/-- **Distance to the cone of positive `(1,1)`-forms.** For an orthogonal `J`, if
-`η(v, J v) ≥ -s ‖v‖²` for every `v`, with `s ≥ 0`, then the distance from `η` to the cone is at
-most `‖D_J² η‖ / 4 + s ‖ω‖`: the norm of the anti-`J`-invariant part of `η` plus `‖ω‖` times the
-negative part of its Hermitian form. The form `η + D_J² η / 4 + s ω` is positive. -/
+/-- *Distance to the cone of positive $`(1,1)`-forms.* For an orthogonal {lean}`J`, if
+$`\eta(v, J v) \ge -s \|v\|^2` for every $`v`, with $`s \ge 0`, then the distance from {lean}`η` to
+the cone is at most $`\|D_J^2 \eta\| / 4 + s \|\omega\|`: the norm of the anti-{lean}`J`-invariant
+part of {lean}`η` plus $`\|\omega\|` times the negative part of its Hermitian form. The form
+$`\eta + D_J^2 \eta / 4 + s \omega` is positive. -/
 theorem infDist_positiveCone_le {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {η : ⋀[ℝ]^2 V} {s : ℝ} (hs : 0 ≤ s)
     (h : ∀ v, -(s * ‖v‖ ^ 2) ≤ ⟪η, ιMulti ℝ 2 ![v, J v]⟫) :
@@ -203,9 +230,10 @@ theorem infDist_positiveCone_le {J : AlmostComplexStructure V}
         rw [norm_smul, norm_smul, Real.norm_of_nonneg (by norm_num), Real.norm_of_nonneg hs]
         ring
 
-/-- **The anti-`J`-invariant part is controlled by the distance to the cone.** For an orthogonal
-`J`, `‖D_J² η‖ ≤ 4 dist(η, positiveCone)`: the anti-`J`-invariant part `-D_J² η / 4` of `η` is no
-longer than its distance to the cone. `D_J` kills the cone and `‖D_J² ξ‖ ≤ 4 ‖ξ‖`. -/
+/-- *The anti-{lean}`J`-invariant part is controlled by the distance to the cone.* For an orthogonal
+{lean}`J`, $`\|D_J^2 \eta\| \le 4 \operatorname{dist}(\eta, \operatorname{positiveCone})`: the
+anti-{lean}`J`-invariant part $`-D_J^2 \eta / 4` of {lean}`η` is no longer than its distance to the
+cone. $`D_J` kills the cone and $`\|D_J^2 \xi\| \le 4 \|\xi\|`. -/
 theorem norm_lieMap_lieMap_le_four_mul_infDist {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (η : ⋀[ℝ]^2 V) :
     ‖lieMap 2 J.toLinearMap (lieMap 2 J.toLinearMap η)‖ ≤
@@ -220,10 +248,11 @@ theorem norm_lieMap_lieMap_le_four_mul_infDist {J : AlmostComplexStructure V}
     _ ≤ 4 * ‖η - κ‖ := norm_lieMap_lieMap_le hJ _
     _ = 4 * infDist η (J.positiveCone : Set (⋀[ℝ]^2 V)) := by rw [hd, dist_eq_norm]
 
-/-- **The negative Hermitian part is controlled by the distance to the cone.** For an orthogonal
-`J`, `η(v, J v) ≥ -dist(η, positiveCone) ‖v‖²` for every `v`: a positive `(1,1)`-form is
-nonnegative on `v ∧ J v`, and `‖v ∧ J v‖ = ‖v‖²`. With
-`norm_lieMap_lieMap_le_four_mul_infDist`, this is the converse of `infDist_positiveCone_le`. -/
+/-- *The negative Hermitian part is controlled by the distance to the cone.* For an orthogonal
+{lean}`J`, $`\eta(v, J v) \ge -\operatorname{dist}(\eta, \operatorname{positiveCone}) \|v\|^2` for
+every {lean}`v`: a positive $`(1,1)`-form is nonnegative on $`v \land J v`, and
+$`\|v \land J v\| = \|v\|^2`. With {name}`norm_lieMap_lieMap_le_four_mul_infDist`, this is the
+converse of {name}`infDist_positiveCone_le`. -/
 theorem neg_infDist_mul_le_inner_ιMulti {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (η : ⋀[ℝ]^2 V) (v : V) :
     -(infDist η (J.positiveCone : Set (⋀[ℝ]^2 V)) * ‖v‖ ^ 2) ≤ ⟪η, ιMulti ℝ 2 ![v, J v]⟫ := by
@@ -236,16 +265,16 @@ theorem neg_infDist_mul_le_inner_ιMulti {J : AlmostComplexStructure V}
   rw [inner_sub_left] at h
   linarith [hκ.2 v]
 
-/-! ### Positive `(1,1)`-forms as combinations of complex lines -/
+/-! ### Positive $`(1,1)`-forms as combinations of complex lines -/
 
 section Orthogonal
 
 variable {J : AlmostComplexStructure V} (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
 include hJ
 
-/-- **A positive `(1,1)`-form is a nonnegative combination of complex lines**:
-`κ = (1 / 2) ∑ᵢ μᵢ bᵢ ∧ J bᵢ` with `μᵢ ≥ 0`, for an orthonormal eigenbasis `b` of the symmetric
-operator `T` with `⟪T u, w⟫ = κ(u, J w)`. -/
+/-- *A positive $`(1,1)`-form is a nonnegative combination of complex lines*:
+$`\kappa = \frac{1}{2} \sum_i \mu_i b_i \land J b_i` with $`\mu_i \ge 0`, for an orthonormal
+eigenbasis $`b` of the symmetric operator $`T` with $`\langle T u, w \rangle = \kappa(u, J w)`. -/
 theorem exists_eq_smul_sum_of_mem_positiveCone {κ : ⋀[ℝ]^2 V}
     (hκ : κ ∈ J.positiveCone) :
     ∃ (b : OrthonormalBasis (Fin (finrank ℝ V)) ℝ V) (μ : Fin (finrank ℝ V) → ℝ),
@@ -285,14 +314,16 @@ theorem exists_eq_smul_sum_of_mem_positiveCone {κ : ⋀[ℝ]^2 V}
 
 /-! ### The two-form of a complex-valued covector -/
 
-/-- **The two-form `Im (conj (P u) P w)` is nearly a positive `(1,1)`-form.** Let `P` be a
-real-linear map `V → ℂ` and `Q` its `J`-antilinear part, in the sense that `P - Q` is `J`-linear
-(`TauCeti.IsComplexLinear`), `(P - Q)(J v) = i (P - Q)(v)`. The two-form
-`Y(u, w) = Im (conj (P u) P w)` is then at distance at most `‖Q‖ (‖P‖ + ‖P - Q‖)` from the
-positive cone. For `Q = 0`, `Y` is the positive form
-`p ∧ J p` with `p` the gradient of `Re P`. For a section `α` of a Hermitian line, with `P = ∇_a α`
-and `Q = ∂bar_a α`, this is the term `Im (conj ∇_a α ∧ ∇_a α)` of the curvature of the cutoff
-current. -/
+/-- *The two-form $`\operatorname{Im}(\operatorname{conj}(P(u), P, w))` is nearly a positive
+$`(1,1)`-form.* Let {lean}`P` be a real-linear map $`V \to \mathbb{C}` and {lean}`Q` its
+{lean}`J`-antilinear part, in the sense that $`P - Q` is {lean}`J`-linear
+({name}`TauCeti.IsComplexLinear`), $`(P - Q)(J v) = i (P - Q)(v)`. The two-form
+$`Y(u, w) = \operatorname{Im}(\operatorname{conj}(P(u), P, w))` is then at distance at most
+$`\|Q\| (\|P\| + \|P - Q\|)` from the positive cone. For $`Q = 0`, {lean}`Y` is the positive form
+$`p \land J p` with $`p` the gradient of $`\operatorname{Re} P`. For a section $`\alpha` of a
+Hermitian line, with $`P = \nabla_a \alpha` and $`Q = \bar\partial_a \alpha`, this is the term
+$`\operatorname{Im}(\operatorname{conj}(\nabla_a \alpha) \land \nabla_a \alpha)` of the curvature of
+the cutoff current. -/
 theorem infDist_positiveCone_le_of_inner_ιMulti_eq_im {P Q : V →L[ℝ] ℂ}
     (hPQ : IsComplexLinear J.toLinearMap (DistribSMul.toLinearMap ℝ ℂ Complex.I)
       ((P - Q : V →L[ℝ] ℂ) : V →ₗ[ℝ] ℂ)) {Y : ⋀[ℝ]^2 V}
@@ -337,14 +368,15 @@ theorem infDist_positiveCone_le_of_inner_ιMulti_eq_im {P Q : V →L[ℝ] ℂ}
               (norm_nonneg _))
     _ = ‖Q‖ * (‖P‖ + ‖P - Q‖) := by ring
 
-/-- **The distance to the positive cone of a combination with the two-form of a covector.** Let
-`P : V → ℂ` be real-linear and `Q` its `J`-antilinear part, so that `P - Q` is `J`-linear. If a
-two-form `Θ` is `a F + c Im (conj (P u) P w)` with `a, c ≥ 0`, then
+/-- *The distance to the positive cone of a combination with the two-form of a covector.* Let
+$`P : V \to \mathbb{C}` be real-linear and {lean}`Q` its {lean}`J`-antilinear part, so that $`P - Q`
+is {lean}`J`-linear. If a two-form {lean}`Θ` is
+$`a F + c \operatorname{Im}(\operatorname{conj}(P(u)) P(w))` with $`a, c \ge 0`, then
 
-`dist(Θ, positiveCone) ≤ a dist(F, positiveCone) + c ‖Q‖ (‖P‖ + ‖P - Q‖)`.
+$`\operatorname{dist}(\Theta, \operatorname{positiveCone}) \le a \operatorname{dist}(F, \operatorname{positiveCone}) + c \|Q\| (\|P\| + \|P - Q\|)`.
 
-For the cutoff current of Taubes's analysis, `a = 1 - χ(|α|²)`, `F = i F_a`, `c = 2 χ'(|α|²)`,
-`P = ∇_a α` and `Q = ∂bar_a α`. -/
+For the cutoff current of Taubes's analysis, $`a = 1 - \chi(|\alpha|^2)`, $`F = i F_a`,
+$`c = 2 \chi'(|\alpha|^2)`, $`P = \nabla_a \alpha` and $`Q = \bar\partial_a \alpha`. -/
 theorem infDist_positiveCone_le_of_inner_ιMulti_eq {Θ F : ⋀[ℝ]^2 V} {P Q : V →L[ℝ] ℂ} {a c : ℝ}
     (ha : 0 ≤ a) (hc : 0 ≤ c)
     (hPQ : IsComplexLinear J.toLinearMap (DistribSMul.toLinearMap ℝ ℂ Complex.I)
@@ -374,9 +406,9 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} {J : AlmostComplexStructure V}
   (he : e.toBasis.orientation = o)
 include h₀ h₂ he
 
-/-- **The positive cone in dimension four is a round cone**: a two-form `η` is a positive
-`(1,1)`-form exactly when it is `J`-invariant and its anti-self-dual part is bounded by its
-`ω`-component, `‖(η - ⋆η) / 2‖ ≤ √2 ⟪ω, η⟫ / 2`. -/
+/-- *The positive cone in dimension four is a round cone*: a two-form {lean}`η` is a positive
+$`(1,1)`-form exactly when it is {lean}`J`-invariant and its anti-self-dual part is bounded by its
+$`\omega`-component, $`\|(\eta - \star\eta) / 2\| \le \sqrt{2} \langle \omega, \eta \rangle / 2`. -/
 theorem mem_positiveCone_iff_norm_smul_sub_hodgeStar_le {η : ⋀[ℝ]^2 V} :
     η ∈ J.positiveCone ↔ lieMap 2 J.toLinearMap η = 0 ∧
       ‖(2⁻¹ : ℝ) • (η - o.hodgeStar hkl η)‖ ≤ √2 * (⟪J.kahlerForm, η⟫ / 2) := by
@@ -384,9 +416,9 @@ theorem mem_positiveCone_iff_norm_smul_sub_hodgeStar_le {η : ⋀[ℝ]^2 V} :
     ← forall_le_hermitianForm_apply_self_iff h₀ h₂ hkl he]
   simp only [hermitianForm_apply_self, neg_zero, zero_mul]
 
-/-- **The Hodge star preserves the cone of positive `(1,1)`-forms.** A positive `(1,1)`-form is
-`c ω + κ⁻` with `κ⁻` anti-self-dual and `‖κ⁻‖ ≤ √2 c`, and the star only changes the sign of
-`κ⁻`. -/
+/-- *The Hodge star preserves the cone of positive $`(1,1)`-forms.* A positive $`(1,1)`-form is
+$`c \omega + \kappa^-` with $`\kappa^-` anti-self-dual and $`\|\kappa^-\| \le \sqrt{2} c`, and the
+star only changes the sign of $`\kappa^-`. -/
 theorem hodgeStar_mem_positiveCone_iff {η : ⋀[ℝ]^2 V} :
     o.hodgeStar hkl η ∈ J.positiveCone ↔ η ∈ J.positiveCone := by
   have hJ := inner_apply_apply_of_orthonormalBasis h₀ h₂
@@ -406,7 +438,7 @@ theorem hodgeStar_mem_positiveCone_iff {η : ⋀[ℝ]^2 V} :
   refine ⟨fun h ↦ ?_, hdir η⟩
   simpa only [o.hodgeStar_hodgeStar_of_even even_two] using hdir _ h
 
-/-- A two-form and its Hodge star have the same distance to the cone of positive `(1,1)`-forms. -/
+/-- A two-form and its Hodge star have the same distance to the cone of positive $`(1,1)`-forms. -/
 theorem infDist_hodgeStar_positiveCone (η : ⋀[ℝ]^2 V) :
     infDist (o.hodgeStar hkl η) (J.positiveCone : Set (⋀[ℝ]^2 V)) =
       infDist η (J.positiveCone : Set (⋀[ℝ]^2 V)) := by

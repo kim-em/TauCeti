@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.AdjointComp.Core
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.SquareRoot.Basic
 import TauCeti.Analysis.Normed.Operator.LinearPMap.Graph.Core
 
+set_option doc.verso true
+
 /-!
 # The modulus of a closed densely defined operator
 
@@ -18,7 +20,7 @@ The domain of the adjoint product is a graph core for both operators.
 
 ## References
 
-* Konrad Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, GTM 265 (2012),
+* Konrad Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, GTM 265 (2012),
   §7.1, Lemma 7.1, pp. 137–138. The proof compares the graph norms on the common core.
 -/
 

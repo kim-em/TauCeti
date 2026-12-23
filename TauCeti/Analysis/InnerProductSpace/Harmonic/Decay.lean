@@ -20,135 +20,146 @@ import TauCeti.MeasureTheory.Integral.IntegrableOn
 import TauCeti.MeasureTheory.Measure.Haar.Average
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay estimates for harmonic functions on concentric balls
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, with an additive Haar
-measure `μ`, and let `u : E → F` be harmonic on the ball `B_R = ball x₀ R`. This file proves the
-two decay estimates on concentric balls `B_ρ ⊆ B_R` that a harmonic function satisfies:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, with an additive Haar
+measure $`\mu`, and let $`u : E \to F` be harmonic on the ball $`B_R = \operatorname{ball}(x_0, R)`.
+This file proves the two decay estimates on concentric balls $`B_{\rho} \subseteq B_R` that a
+harmonic function satisfies:
 
-`∫_{B_ρ} ‖u‖² ≤ 2ⁿ (ρ / R)ⁿ ∫_{B_R} ‖u‖²`,
+$`\int_{B_{\rho}} \|u\|^2 \le 2^n (\rho / R)^n \int_{B_R} \|u\|^2`,
 
-`∫_{B_ρ} ‖u - u_ρ‖² ≤ 2^(3n + 8) (n + 1)² (ρ / R)^(n + 2) ∫_{B_R} ‖u - c‖²`
+$`\int_{B_{\rho}} \|u - u_{\rho}\|^2 \le 2^{3n + 8} (n + 1)^2 (\rho / R)^{n + 2} \int_{B_R} \|u - c\|^2`
 
-for every `0 ≤ ρ ≤ R` and every constant `c`, where `u_ρ` is the average of `u` over `B_ρ`. The
-constants depend only on the dimension. The first estimate says that the `L²` mass of `u` on
-small balls decays like the volume, as it would for a bounded function; the second says that the
-`L²` mean oscillation decays two orders faster, as it would for a Lipschitz function.
+for every $`0 \le \rho \le R` and every constant $`c`, where $`u_{\rho}` is the average of $`u` over
+$`B_{\rho}`. The constants depend only on the dimension. The first estimate says that the $`L^2`
+mass of $`u` on small balls decays like the volume, as it would for a bounded function; the second
+says that the $`L^2` mean oscillation decays two orders faster, as it would for a Lipschitz
+function.
 
 These are the decay estimates of the frozen problem in the Campanato approach to elliptic
 regularity, when the frozen operator is the Laplacian. There a solution of a perturbed equation,
-such as Poisson's equation or an equation with variable coefficients, is compared on each ball
-with the harmonic function having the same boundary values. The decay exponents `n` and `n + 2`
-feed the iteration lemma `TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add`, whose
-output is a growth bound that Campanato's characterization of Hölder continuity
-(`TauCeti.MeasureTheory.exists_holderWith_ae_eq_iff_forall_setAverage_norm_sub_le`) turns into a
-Hölder estimate. The function `u` is only assumed square integrable on the open ball `B_R`, as for
-a harmonic function with prescribed `H¹` boundary values.
+such as Poisson's equation or an equation with variable coefficients, is compared on each ball with
+the harmonic function having the same boundary values. The decay exponents $`n` and $`n + 2` feed
+the iteration lemma
+{name (scope := "TauCeti.Analysis.SpecificLimits.DecayIteration")}`TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add`,
+whose output is a growth bound that Campanato's characterization of Hölder continuity
+({name (scope := "TauCeti.MeasureTheory.Function.Campanato")}`TauCeti.MeasureTheory.exists_holderWith_ae_eq_iff_forall_setAverage_norm_sub_le`)
+turns into a Hölder estimate. The function $`u` is only assumed square integrable on the open ball
+$`B_R`, as for a harmonic function with prescribed $`H^1` boundary values.
 
 ## The argument
 
 Everything rests on the mean-value property on balls
-(`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_eq`). Combined with the Cauchy–Schwarz
-inequality it gives the pointwise bound `μ(B(y, s)) ‖u y‖² ≤ ∫_{B(y, s)} ‖u‖²`, so `‖u‖²` is bounded
-on `B_{R/2}` by `2ⁿ / μ(B_R)` times `∫_{B_R} ‖u‖²`; integrating this bound over `B_ρ` gives the
-first estimate.
+({name}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_eq`). Combined with the Cauchy–Schwarz
+inequality it gives the pointwise bound $`\mu(B(y, s)) \|u(y)\|^2 \le \int_{B(y, s)} \|u\|^2`, so
+$`\|u\|^2` is bounded on $`B_{R/2}` by $`2^n / \mu(B_R)` times $`\int_{B_R} \|u\|^2`; integrating
+this bound over $`B_{\rho}` gives the first estimate.
 
-For the second, comparing the mean values of `u` over two balls `B(y, s)` and `B(z, s)` of the
-same radius leaves only the integrals of `u` over the two differences, each contained in a
-spherical shell of width `‖y - z‖` (the comparison behind Nelson's proof of Liouville's theorem).
-If `‖u‖ ≤ M` on both balls this gives the Lipschitz bound
-`‖u y - u z‖ ≤ 2ⁿ n M ‖y - z‖ / s` for `‖y - z‖ ≤ s`, the difference form of the interior gradient
-estimate. Letting `s → ∞` gives Liouville's theorem; values in an incomplete normed space are
-first embedded isometrically in its completion. Applied to `u - c`, with `M` from the pointwise
-bound, the Lipschitz bound controls the oscillation of `u` on `B_ρ` by `(ρ / R)` times the `L²`
-norm of `u - c` on `B_R`, for `ρ ≤ R / 8`. For larger `ρ` the estimate follows from replacing the
-average `u_ρ` by `c` (`TauCeti.setIntegral_norm_sub_setAverage_sq_le`).
+For the second, comparing the mean values of $`u` over two balls $`B(y, s)` and $`B(z, s)` of the
+same radius leaves only the integrals of $`u` over the two differences, each contained in a
+spherical shell of width $`\|y - z\|` (the comparison behind Nelson's proof of Liouville's theorem).
+If $`\|u\| \le M` on both balls this gives the Lipschitz bound
+$`\|u y - u z\| \le 2^n n M \|y - z\| / s` for $`\|y - z\| \le s`, the difference form of the
+interior gradient estimate. Letting $`s \to \infty` gives Liouville's theorem; values in an
+incomplete normed space are first embedded isometrically in its completion. Applied to $`u - c`,
+with $`M` from the pointwise bound, the Lipschitz bound controls the oscillation of $`u` on
+$`B_{\rho}` by $`(\rho / R)` times the $`L^2` norm of $`u - c` on $`B_R`, for $`\rho \le R / 8`. For
+larger $`\rho` the estimate follows from replacing the average $`u_{\rho}` by $`c`
+({name}`TauCeti.setIntegral_norm_sub_setAverage_sq_le`).
 
-The same Lipschitz bound, with the pointwise bound taken from the `L¹` form of the mean-value
-property (`InnerProductSpace.HarmonicOnNhd.norm_le_inv_measureReal_mul_integral_norm`), bounds the
-oscillation pointwise: for `8 ρ ≤ R`, every value of `u` on `B_ρ` lies within
-`2^(2n + 3) n (ρ / R) ⨍_{B_R} ‖u - c‖` of `u_ρ`. Since the right-hand side only involves the `L¹`
-mean, which Jensen's inequality bounds by every `L^γ` mean with `γ ≥ 1`, the mean oscillation in
-`L^γ` decays one order faster than the volume:
+The same Lipschitz bound, with the pointwise bound taken from the $`L^1` form of the mean-value
+property ({name}`InnerProductSpace.HarmonicOnNhd.norm_le_inv_measureReal_mul_integral_norm`), bounds
+the oscillation pointwise: for $`8 \rho \le R`, every value of $`u` on $`B_{\rho}` lies within
+$`2^{2n + 3} n (\rho / R) \mathop{⨍}_{B_R} \|u - c\|` of $`u_{\rho}`. Since the right-hand side only
+involves the $`L^1` mean, which Jensen's inequality bounds by every $`L^{\gamma}` mean with
+$`\gamma \ge 1`, the mean oscillation in $`L^{\gamma}` decays one order faster than the volume:
 
-`⨍_{B_ρ} ‖u - u_ρ‖^γ ≤ (2^(3n + 4) (n + 1) (ρ / R))^γ ⨍_{B_R} ‖u - c‖^γ`
+$`\mathop{⨍}_{B_{\rho}} \|u - u_{\rho}\|^{\gamma} \le (2^{3n + 4} (n + 1) (\rho / R))^{\gamma} \mathop{⨍}_{B_R} \|u - c\|^{\gamma}`
 
-for `‖u - c‖^γ` integrable on `B_R`. This is the decay needed when only `L^γ` integrability with
-`γ < 2` is available. Its case `γ = 1`, multiplied by the volumes of the balls, is the decay of the
-`L¹` mean oscillation:
+for $`\|u - c\|^{\gamma}` integrable on $`B_R`. This is the decay needed when only $`L^{\gamma}`
+integrability with $`\gamma < 2` is available. Its case $`\gamma = 1`, multiplied by the volumes of
+the balls, is the decay of the $`L^1` mean oscillation:
 
-`∫_{B_ρ} ‖u - u_ρ‖ ≤ 2^(3n + 4) (n + 1) (ρ / R)^(n + 1) ∫_{B_R} ‖u - c‖`
+$`\int_{B_{\rho}} \|u - u_{\rho}\| \le 2^{3n + 4} (n + 1) (\rho / R)^{n + 1} \int_{B_R} \|u - c\|`
 
-for `u` integrable on `B_R`.
+for $`u` integrable on $`B_R`.
 
 ## Linear changes of variables
 
 The estimates survive a linear change of variables, with constants depending on its condition
-number. If `e : E' ≃L[ℝ] E` is a continuous linear equivalence with `‖e⁻¹ x‖ ≤ a ‖x‖` and
-`‖e y‖ ≤ b ‖y‖`, and `u ∘ e` is harmonic on `e⁻¹(B_R)`, then `u` satisfies the three integral
-estimates with the factors `(a b)ⁿ`, `4 (a b)^(n + 2)` and `(a b)^(n + 1)` inserted, and the
-`L^γ` estimate with `(a b)^(n + 1)` inside the power. The ball `B_ρ` is
-pulled back into a ball of radius `a ρ` and a ball of radius `R / b` is pushed into `B_R`, and the
-harmonic estimates are applied for the Haar measure `μ.map e⁻¹`, for which `e` carries one
-integral to the other without a Jacobian factor. A second-order operator with constant elliptic
-coefficients becomes the Laplacian after such a change of variables, so this is the decay estimate
-for its solutions.
+number. If $`e`, from $`E'` to $`E` over $`\mathbb{R}`, is a continuous linear equivalence with
+$`\|e^{-1} x\| \le a \|x\|` and $`\|e y\| \le b \|y\|`, and $`u \circ e` is harmonic on
+$`e^{-1}(B_R)`, then $`u` satisfies the three integral estimates with the factors $`(a b)^n`,
+$`4 (a b)^{n + 2}` and $`(a b)^{n + 1}` inserted, and the $`L^{\gamma}` estimate with
+$`(a b)^{n + 1}` inside the power. The ball $`B_{\rho}` is pulled back into a ball of radius
+$`a \rho` and a ball of radius $`R / b` is pushed into $`B_R`, and the harmonic estimates are
+applied for the Haar measure $`\mu` pushed forward by $`e^{-1}`, for which $`e` carries one integral
+to the other without a Jacobian factor. A second-order operator with constant elliptic coefficients
+becomes the Laplacian after such a change of variables, so this is the decay estimate for its
+solutions.
 
-The same Lipschitz bound gives the decay of the `L^γ` mean oscillation for every `γ ≥ 1`, in
-averaged form:
+The same Lipschitz bound gives the decay of the $`L^{\gamma}` mean oscillation for every
+$`\gamma \ge 1`, in averaged form:
 
-`⨍_{B_ρ} ‖u - u_ρ‖^γ ≤ (2^(3n + 4) (n + 1) (a b)^(n + 1) ρ / R)^γ ⨍_{B_R} ‖u - c‖^γ`.
+$`\mathop{⨍}_{B_{\rho}} \|u - u_{\rho}\|^{\gamma} \le (2^{3n + 4} (n + 1) (a b)^{n + 1} \rho / R)^{\gamma} \mathop{⨍}_{B_R} \|u - c\|^{\gamma}`.
 
-For `8 a b ρ ≤ R` any two values of `u` on `B_ρ` differ by at most
-`2^(2n + 3) n (a b)^(n + 1) (ρ / R) ⨍_{B_R} ‖u - c‖`, so every value of `u` on `B_ρ` lies within
-that bound of `u_ρ`, and
-Jensen's inequality bounds that average by `(⨍_{B_R} ‖u - c‖^γ)^(1/γ)`; for larger `ρ` the
-average `u_ρ` is replaced by `c` (`TauCeti.setIntegral_norm_sub_setAverage_rpow_le_two_rpow_mul`).
-At `γ = 1`, multiplied by the volumes of the balls, this is the `L¹` estimate after the change of
-variables.
+For $`8 a b \rho \le R` any two values of $`u` on $`B_{\rho}` differ by at most
+$`2^{2n + 3} n (a b)^{n + 1} (\rho / R) \mathop{⨍}_{B_R} \|u - c\|`, so every value of $`u` on
+$`B_{\rho}` lies within that bound of $`u_{\rho}`, and Jensen's inequality bounds that average by
+$`(\mathop{⨍}_{B_R} \|u - c\|^{\gamma})^{1/\gamma}`; for larger $`\rho` the average $`u_{\rho}` is
+replaced by $`c` ({name}`TauCeti.setIntegral_norm_sub_setAverage_rpow_le_two_rpow_mul`). At
+$`\gamma = 1`, multiplied by the volumes of the balls, this is the $`L^1` estimate after the change
+of variables.
 
 ## Main declarations
 
-* `InnerProductSpace.HarmonicOnNhd.measureReal_ball_mul_norm_sq_le_setIntegral`: the pointwise bound
-  `μ(B(y, s)) ‖u y‖² ≤ ∫_{B(y, s)} ‖u‖²`.
-* `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sq_le`: decay of the `L²` mass with
-  exponent `n`.
-* `InnerProductSpace.HarmonicOnNhd.norm_sub_le_of_norm_le`: the Lipschitz bound for a bounded
-  harmonic function.
-* `InnerProductSpace.HarmonicOnNhd.lipschitzOnWith_ball_of_norm_le`: a harmonic function bounded
-  by `M` on `ball x (2 * r)` is Lipschitz on `ball x r` with constant `2ⁿ n M / r`.
-* `InnerProductSpace.HarmonicOnNhd.holderOnWith_ball_of_norm_le`: in the same situation, `u` is
-  `α`-Hölder on `ball x r` with constant `2ⁿ⁺¹ n M r^(-α)` for every `α ≤ 1`.
-* `InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le` and
-  `InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le_of_mem_ball`: the interior gradient
-  estimate `‖Du(y)‖ ≤ 2ⁿ n M / ρ`, at the centre of `ball y (2 ρ)` and at the points of
-  `ball x (R - 2 ρ)` for `u` bounded by `M` on `ball x R`.
-* `InnerProductSpace.HarmonicOnNhd.apply_eq_apply_of_bounded` and
-  `InnerProductSpace.HarmonicOnNhd.exists_const_forall_eq_of_bounded`: **Liouville's theorem** in
-  every dimension, a bounded harmonic function on `E` with values in any real normed space is
-  constant. Mathlib proves the planar case `E = ℂ`
-  (`InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant`).
-* `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`: decay of the `L²`
-  mean oscillation with exponent `n + 2`.
-* `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_le`: decay of the `L¹`
-  mean oscillation with exponent `n + 1`.
-* `InnerProductSpace.HarmonicOnNhd.norm_sub_setAverage_le_mul_setAverage`: the pointwise
-  oscillation bound by the `L¹` mean.
-* `InnerProductSpace.HarmonicOnNhd.setAverage_ball_norm_sub_setAverage_rpow_le`: decay of the
-  `L^γ` mean oscillation, for every `γ ≥ 1`.
-* `TauCeti.setIntegral_ball_norm_sq_le_of_harmonicOnNhd_comp`,
-  `TauCeti.setIntegral_ball_norm_sub_setAverage_sq_le_of_harmonicOnNhd_comp` and
-  `TauCeti.setIntegral_ball_norm_sub_setAverage_le_of_harmonicOnNhd_comp`: the three estimates
-  for `u` when `u ∘ e` is harmonic, `e` a continuous linear equivalence.
-* `TauCeti.norm_sub_le_of_harmonicOnNhd_comp` and
-  `TauCeti.setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp`: the pointwise
-  oscillation bound and the decay of the `L^γ` mean oscillation, `γ ≥ 1`, for `u` when `u ∘ e`
-  is harmonic.
-* `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le_add`:
-  the comparison step of the Campanato approach. A square-integrable `f` close in `L²(B_R)` to a
-  harmonic function inherits its decay, up to the distance `∫_{B_R} ‖f - u‖²`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.measureReal_ball_mul_norm_sq_le_setIntegral`: the
+  pointwise bound $`\mu(B(y, s)) \|u(y)\|^2 \le \int_{B(y, s)} \|u\|^2`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sq_le`: decay of the $`L^2` mass
+  with exponent $`n`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.norm_sub_le_of_norm_le`: the Lipschitz bound for a
+  bounded harmonic function.
+* {forward}`InnerProductSpace.HarmonicOnNhd.lipschitzOnWith_ball_of_norm_le`: a harmonic function
+  bounded by $`M` on $`\operatorname{ball}(x, 2 \cdot r)` is Lipschitz on
+  $`\operatorname{ball}(x, r)` with constant $`2^n n M / r`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.holderOnWith_ball_of_norm_le`: in the same situation,
+  $`u` is $`\alpha`-Hölder on $`\operatorname{ball}(x, r)` with constant $`2^{n+1} n M r^{-\alpha}`
+  for every $`\alpha \le 1`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le` and
+  {forward}`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le_of_mem_ball`: the interior
+  gradient estimate $`\|Du(y)\| \le 2^n n M / \rho`, at the centre of
+  $`\operatorname{ball}(y, 2 \rho)` and at the points of $`\operatorname{ball}(x, R - 2 \rho)` for
+  $`u` bounded by $`M` on $`\operatorname{ball}(x, R)`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.apply_eq_apply_of_bounded` and
+  {forward}`InnerProductSpace.HarmonicOnNhd.exists_const_forall_eq_of_bounded`: *Liouville's
+  theorem* in every dimension, a bounded harmonic function on $`E` with values in any real normed
+  space is constant. Mathlib proves the planar case $`E = \mathbb{C}`
+  ({name (scope := "Mathlib.Analysis.Complex.Harmonic.Liouville")}`InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant`).
+* {forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`: decay of
+  the $`L^2` mean oscillation with exponent $`n + 2`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_le`: decay of the
+  $`L^1` mean oscillation with exponent $`n + 1`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.norm_sub_setAverage_le_mul_setAverage`: the pointwise
+  oscillation bound by the $`L^1` mean.
+* {forward}`InnerProductSpace.HarmonicOnNhd.setAverage_ball_norm_sub_setAverage_rpow_le`: decay of
+  the $`L^{\gamma}` mean oscillation, for every $`\gamma \ge 1`.
+* {forward}`TauCeti.setIntegral_ball_norm_sq_le_of_harmonicOnNhd_comp`,
+  {forward}`TauCeti.setIntegral_ball_norm_sub_setAverage_sq_le_of_harmonicOnNhd_comp` and
+  {forward}`TauCeti.setIntegral_ball_norm_sub_setAverage_le_of_harmonicOnNhd_comp`: the three
+  estimates for $`u` when $`u \circ e` is harmonic, $`e` a continuous linear equivalence.
+* {forward}`TauCeti.norm_sub_le_of_harmonicOnNhd_comp` and
+  {forward}`TauCeti.setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp`: the
+  pointwise oscillation bound and the decay of the $`L^{\gamma}` mean oscillation, $`\gamma \ge 1`,
+  for $`u` when $`u \circ e` is harmonic.
+* {forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le_add`:
+  the comparison step of the Campanato approach. A square-integrable $`f` close in $`L^2(B_R)` to a
+  harmonic function inherits its decay, up to the distance $`\int_{B_R} \|f - u\|^2`.
 
 ## References
 
@@ -157,8 +168,8 @@ variables.
   Campanato approach to Schauder estimates).
 * M. Giaquinta, *Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic
   Systems*, Chapter III.
-* E. Nelson, *A proof of Liouville's theorem*, Proc. Amer. Math. Soc. 12 (1961), 995.
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3, Theorem 7 (estimates on
+* E. Nelson, _A proof of Liouville's theorem_, Proc. Amer. Math. Soc. 12 (1961), 995.
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3, Theorem 7 (estimates on
   derivatives) and Theorem 8 (Liouville's theorem).
 -/
 
@@ -173,9 +184,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {u : E → F}
 
-/-- **The pointwise `L²` bound for harmonic functions.** If `u` is harmonic on a neighbourhood of
-the closed ball `closedBall y s`, then the measure of the ball `ball y s` times `‖u y‖²` is at most
-the integral of `‖u‖²` over that ball. -/
+/-- *The pointwise $`L^2` bound for harmonic functions.* If {lean}`u` is harmonic on a neighbourhood
+of the closed ball {lean}`closedBall y s`, then the measure of the ball {lean}`ball y s` times
+$`\|u(y)\|^2` is at most the integral of $`\|u\|^2` over that ball. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.measureReal_ball_mul_norm_sq_le_setIntegral
     {y : E} {s : ℝ} (hu : HarmonicOnNhd u (closedBall y s)) :
     μ.real (ball y s) * ‖u y‖ ^ 2 ≤ ∫ x in ball y s, ‖u x‖ ^ 2 ∂μ := by
@@ -201,9 +212,9 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.measureReal_ball_mul_norm_sq_le_s
     exact setIntegral_nonneg measurableSet_ball fun _ _ ↦ by positivity
   · exact le_of_mul_le_mul_left h2 hpos
 
-/-- If `u` is harmonic on the ball `ball x₀ R` and `‖u‖²` is integrable there, then `‖u‖²` is
-bounded on the half ball `ball x₀ (R / 2)` by `2ⁿ / μ(ball 0 1) R⁻ⁿ` times its integral over
-`ball x₀ R`. -/
+/-- If {lean}`u` is harmonic on the ball {lean}`ball x₀ R` and $`\|u\|^2` is integrable there, then
+$`\|u\|^2` is bounded on the half ball {lean}`ball x₀ (R / 2)` by
+$`2^n / \mu(\operatorname{ball}(0, 1)) R^{-n}` times its integral over {lean}`ball x₀ R`. -/
 private lemma norm_sq_le_of_mem_ball_half {x₀ x : E} {R : ℝ} (hR : 0 < R)
     (hu : HarmonicOnNhd u (ball x₀ R)) (hint : IntegrableOn (fun x ↦ ‖u x‖ ^ 2) (ball x₀ R) μ)
     (hx : x ∈ ball x₀ (R / 2)) :
@@ -227,12 +238,12 @@ private lemma norm_sq_le_of_mem_ball_half {x₀ x : E} {R : ℝ} (hR : 0 < R)
         field_simp
     _ ≤ _ := by gcongr; exact h.trans hmono
 
-/-- **Decay of the `L²` mass of a harmonic function.** If `u` is harmonic on the ball
-`ball x₀ R` and `‖u‖²` is integrable there, then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^2` mass of a harmonic function.* If {lean}`u` is harmonic on the ball
+{lean}`ball x₀ R` and $`\|u\|^2` is integrable there, then for every $`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖u‖² ≤ 2ⁿ (ρ / R)ⁿ ∫_{ball x₀ R} ‖u‖²`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|u\|^2 \le 2^n (\rho / R)^n \int_{\operatorname{ball}(x_0, R)} \|u\|^2`,
 
-where `n` is the dimension of `E`. -/
+where $`n` is the dimension of {lean}`E`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sq_le {x₀ : E} {ρ R : ℝ}
     (hu : HarmonicOnNhd u (ball x₀ R)) (hint : IntegrableOn (fun x ↦ ‖u x‖ ^ 2) (ball x₀ R) μ)
     (hρ : 0 ≤ ρ) (hρR : ρ ≤ R) :
@@ -267,8 +278,10 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sq_le {x₀
             (ball_subset_ball hρR).eventuallySubset
       _ ≤ 2 ^ finrank ℝ E * (ρ / R) ^ finrank ℝ E * I := le_mul_of_one_le_left hI hle
 
-/-- Comparing the mean values of `u` over two balls of the same radius `s`: if `‖u‖ ≤ M` on both,
-then `μ(ball 0 s) ‖u y - u z‖ ≤ 2 M ((s + dist y z)ⁿ - sⁿ) μ(ball 0 1)`. -/
+/-- Comparing the mean values of {lean}`u` over two balls of the same radius {lean}`s`: if
+$`\|u\| \le M` on both, then
+$`\mu(\operatorname{ball}(0, s)) \|u(y) - u(z)\| \le 2 M ((s + \operatorname{dist}(y, z))^n - s^n) \mu(\operatorname{ball}(0, 1))`.
+-/
 private lemma mul_norm_sub_le_of_norm_le (μ : Measure E) [μ.IsAddHaarMeasure] {y z : E}
     {s M : ℝ} (hy : HarmonicOnNhd u (closedBall y s)) (hz : HarmonicOnNhd u (closedBall z s))
     (hM : ∀ x ∈ ball y s ∪ ball z s, ‖u x‖ ≤ M) (hs : 0 < s) :
@@ -311,14 +324,14 @@ private lemma mul_norm_sub_le_of_norm_le (μ : Measure E) [μ.IsAddHaarMeasure] 
     _ = _ := by ring
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The Lipschitz bound for bounded harmonic functions.** Let `u` be harmonic on neighbourhoods
-of the closed balls `closedBall y s` and `closedBall z s`, with `0 < s`, and let
-`‖u‖ ≤ M` on the open balls `ball y s` and `ball z s`. Then
+/-- *The Lipschitz bound for bounded harmonic functions.* Let {lean}`u` be harmonic on
+neighbourhoods of the closed balls {lean}`closedBall y s` and {lean}`closedBall z s`, with $`0 < s`,
+and let $`\|u\| \le M` on the open balls {lean}`ball y s` and {lean}`ball z s`. Then
 
-`‖u y - u z‖ ≤ 2ⁿ n M dist y z / s`,
+$`\|u y - u z\| \le 2^n n M \operatorname{dist} y z / s`,
 
-where `n` is the dimension of `E`. This is the difference form of the interior gradient estimate
-`|∇u| ≤ C M / s` for harmonic functions. -/
+where $`n` is the dimension of {lean}`E`. This is the difference form of the interior gradient
+estimate $`|\nabla u| \le C M / s` for harmonic functions. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_sub_le_of_norm_le {y z : E} {s M : ℝ}
     (hy : HarmonicOnNhd u (closedBall y s)) (hz : HarmonicOnNhd u (closedBall z s))
     (hM : ∀ x ∈ ball y s ∪ ball z s, ‖u x‖ ≤ M) (hs : 0 < s) :
@@ -376,9 +389,9 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_sub_le_of_norm_le {y z : E} 
   linarith
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The interior Lipschitz estimate for bounded harmonic functions.** A harmonic function
-bounded by `M` on `ball x (2 * r)` is Lipschitz on `ball x r` with constant `2ⁿ n M / r`, where `n`
-is the dimension of `E`. -/
+/-- *The interior Lipschitz estimate for bounded harmonic functions.* A harmonic function bounded by
+{lean}`M` on {lean}`ball x (2 * r)` is Lipschitz on {lean}`ball x r` with constant $`2^n n M / r`,
+where $`n` is the dimension of {lean}`E`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.lipschitzOnWith_ball_of_norm_le {x : E} {r M : ℝ}
     (hu : HarmonicOnNhd u (ball x (2 * r))) (hM : ∀ y ∈ ball x (2 * r), ‖u y‖ ≤ M) :
     LipschitzOnWith (2 ^ finrank ℝ E * finrank ℝ E * M / r).toNNReal u (ball x r) := by
@@ -399,13 +412,14 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.lipschitzOnWith_ball_of_norm_le {
   exact h.trans_eq (by ring)
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The interior Hölder estimates for bounded harmonic functions.** A harmonic function bounded
-by `M` on `ball x (2 * r)` is `α`-Hölder on `ball x r` with constant `2ⁿ⁺¹ n M r^(-α)` for every
-exponent `α ≤ 1`, where `n` is the dimension of `E`. The prefactor `2ⁿ⁺¹ n` does not depend on
-`α`, and every term scales like `u` under `u ↦ u(x + r ·)`. At `α = 1` this is, up to a factor
-`2`, the Lipschitz bound `InnerProductSpace.HarmonicOnNhd.lipschitzOnWith_ball_of_norm_le`; for
-smaller `α` it follows from that bound by `HolderOnWith.of_le`, since `ball x r` has diameter at
-most `2 r`. -/
+/-- *The interior Hölder estimates for bounded harmonic functions.* A harmonic function bounded by
+{lean}`M` on {lean}`ball x (2 * r)` is {lean}`α`-Hölder on {lean}`ball x r` with constant
+$`2^{n+1} n M r^{-\alpha}` for every exponent $`\alpha \le 1`, where $`n` is the dimension of
+{lean}`E`. The prefactor $`2^{n+1} n` does not depend on {lean}`α`, and every term scales like
+{lean}`u` under $`u \mapsto u(x + r \cdot)`. At $`\alpha = 1` this is, up to a factor $`2`, the
+Lipschitz bound {name}`InnerProductSpace.HarmonicOnNhd.lipschitzOnWith_ball_of_norm_le`; for smaller
+{lean}`α` it follows from that bound by {name}`HolderOnWith.of_le`, since {lean}`ball x r` has
+diameter at most {lean}`2 * r`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.holderOnWith_ball_of_norm_le {x : E} {r M : ℝ}
     {α : ℝ≥0} (hu : HarmonicOnNhd u (ball x (2 * r))) (hM : ∀ y ∈ ball x (2 * r), ‖u y‖ ≤ M)
     (hα : α ≤ 1) :
@@ -441,8 +455,8 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.holderOnWith_ball_of_norm_le {x :
     _ = _ := by ring
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The actual Fréchet derivative of a harmonic function bounded by `M` on `ball x (2 * ρ)`
-has norm at most `2ⁿ n M / ρ`, where `n` is the domain dimension. -/
+/-- The actual Fréchet derivative of a harmonic function bounded by {lean}`M` on
+{lean}`ball x (2 * ρ)` has norm at most $`2^n n M / \rho`, where $`n` is the domain dimension. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le {x : E} {ρ M : ℝ}
     (hu : HarmonicOnNhd u (ball x (2 * ρ)))
     (hM : ∀ y ∈ ball x (2 * ρ), ‖u y‖ ≤ M) (hρ : 0 < ρ) :
@@ -454,8 +468,9 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le {x : E}
   exact h.trans_eq (by ring)
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The gradient bound away from the centre: a harmonic function bounded by `M` on `ball x R` has
-`‖Du(y)‖ ≤ 2ⁿ n M / ρ` at every `y ∈ ball x (R - 2 ρ)`. -/
+/-- The gradient bound away from the centre: a harmonic function bounded by {lean}`M` on
+{lean}`ball x R` has $`\|Du(y)\| \le 2^n n M / \rho` at every
+$`y \in \operatorname{ball}(x, R - 2 \rho)`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le_of_mem_ball
     {x y : E} {R M ρ : ℝ} (hu : HarmonicOnNhd u (ball x R))
     (hM : ∀ z ∈ ball x R, ‖u z‖ ≤ M) (hρ : 0 < ρ) (hy : y ∈ ball x (R - 2 * ρ)) :
@@ -466,7 +481,7 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le_of_mem_
 
 omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace F] in
 open Filter in
-/-- **Liouville's theorem.** A bounded harmonic function on a finite-dimensional real inner
+/-- *Liouville's theorem.* A bounded harmonic function on a finite-dimensional real inner
 product space, with values in a real normed space, is constant. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.apply_eq_apply_of_bounded
     (hu : HarmonicOnNhd u univ) (hb : Bornology.IsBounded (range u)) (y z : E) : u y = u z := by
@@ -485,15 +500,15 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.apply_eq_apply_of_bounded
   exact sub_eq_zero.mp (norm_le_zero_iff.mp h0)
 
 omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace F] in
-/-- **Liouville's theorem.** A bounded harmonic function on a finite-dimensional real inner
+/-- *Liouville's theorem.* A bounded harmonic function on a finite-dimensional real inner
 product space, with values in a real normed space, is equal to a constant. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.exists_const_forall_eq_of_bounded
     (hu : HarmonicOnNhd u univ) (hb : Bornology.IsBounded (range u)) : ∃ c, ∀ x, u x = c :=
   ⟨u 0, fun x ↦ hu.apply_eq_apply_of_bounded hb x 0⟩
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- On `ball x₀ ρ` with `8 ρ ≤ R`, a function harmonic on `ball x₀ R` with `‖u - c‖ ≤ M` on
-`ball x₀ (R / 2)` oscillates by at most `2ⁿ⁺³ n M ρ / R`. -/
+/-- On {lean}`ball x₀ ρ` with $`8 \rho \le R`, a function harmonic on {lean}`ball x₀ R` with
+$`\|u - c\| \le M` on {lean}`ball x₀ (R / 2)` oscillates by at most $`2^{n+3} n M \rho / R`. -/
 private lemma norm_sub_le_of_mem_ball_of_eight_mul_le {x₀ y z : E} {ρ R M : ℝ} {c : F}
     (hu : HarmonicOnNhd u (ball x₀ R)) (hM : ∀ x ∈ ball x₀ (R / 2), ‖u x - c‖ ≤ M)
     (hρ : 0 < ρ) (h8 : 8 * ρ ≤ R) (hy : y ∈ ball x₀ ρ) (hz : z ∈ ball x₀ ρ) :
@@ -519,8 +534,8 @@ private lemma norm_sub_le_of_mem_ball_of_eight_mul_le {x₀ y z : E} {ρ R M : �
       ≤ 2 ^ finrank ℝ E * finrank ℝ E * M * (2 * ρ) / (R / 4) := by gcongr
     _ = _ := by field_simp; ring
 
-/-- For `8 ρ ≤ R`, a bound `‖u - c‖ ≤ M` on `ball x₀ (R / 2)` keeps every value of `u` on
-`ball x₀ ρ` within `2^(n + 3) n M ρ / R` of its average over that ball. -/
+/-- For $`8 \rho \le R`, a bound $`\|u - c\| \le M` on {lean}`ball x₀ (R / 2)` keeps every value of
+{lean}`u` on {lean}`ball x₀ ρ` within $`2^{n + 3} n M \rho / R` of its average over that ball. -/
 private lemma norm_sub_setAverage_le_of_mem_ball_of_eight_mul_le {x₀ y : E} {ρ R M : ℝ} {c : F}
     (hu : HarmonicOnNhd u (ball x₀ R)) (hM : ∀ x ∈ ball x₀ (R / 2), ‖u x - c‖ ≤ M)
     (hρ : 0 < ρ) (h8 : 8 * ρ ≤ R) (hy : y ∈ ball x₀ ρ) :
@@ -534,7 +549,8 @@ private lemma norm_sub_setAverage_le_of_mem_ball_of_eight_mul_le {x₀ y : E} {�
       exact norm_sub_le_of_mem_ball_of_eight_mul_le hu hM hρ h8 hy hz) hiu
   rwa [mem_closedBall, dist_eq_norm, norm_sub_rev] at h
 
-/-- The decay of the mean oscillation for small balls, `8 ρ ≤ R`, with constant `2^(3n + 6) n²`. -/
+/-- The decay of the mean oscillation for small balls, $`8 \rho \le R`, with constant
+$`2^{3n + 6} n^2`. -/
 private lemma setIntegral_ball_norm_sub_setAverage_sq_le_of_eight_mul_le {x₀ : E} {ρ R : ℝ}
     (hu : HarmonicOnNhd u (ball x₀ R)) {c : F}
     (hint : IntegrableOn (fun x ↦ ‖u x - c‖ ^ 2) (ball x₀ R) μ) (hρ : 0 < ρ) (h8 : 8 * ρ ≤ R) :
@@ -568,13 +584,15 @@ private lemma setIntegral_ball_norm_sub_setAverage_sq_le_of_eight_mul_le {x₀ :
         field_simp
         ring
 
-/-- **Decay of the `L²` mean oscillation of a harmonic function.** If `u` is harmonic on the ball
-`ball x₀ R` and `‖u - c‖²` is integrable there for some constant `c`, then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^2` mean oscillation of a harmonic function.* If {lean}`u` is harmonic on the
+ball {lean}`ball x₀ R` and $`\|u - c\|^2` is integrable there for some constant {lean}`c`, then for
+every $`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖u - u_ρ‖² ≤ 2^(3n + 8) (n + 1)² (ρ / R)^(n + 2) ∫_{ball x₀ R} ‖u - c‖²`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|u - u_{\rho}\|^2 \le 2^{3n + 8} (n + 1)^2 (\rho / R)^{n + 2} \int_{\operatorname{ball}(x_0, R)} \|u - c\|^2`,
 
-where `u_ρ` is the average of `u` over `ball x₀ ρ` and `n` is the dimension of `E`. Taking for `c`
-the average of `u` over `ball x₀ R` gives the Campanato decay estimate of the mean oscillation. -/
+where $`u_{\rho}` is the average of {lean}`u` over {lean}`ball x₀ ρ` and $`n` is the dimension of
+{lean}`E`. Taking for {lean}`c` the average of {lean}`u` over {lean}`ball x₀ R` gives the Campanato
+decay estimate of the mean oscillation. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le
     {x₀ : E} {ρ R : ℝ} (hu : HarmonicOnNhd u (ball x₀ R)) {c : F}
     (hint : IntegrableOn (fun x ↦ ‖u x - c‖ ^ 2) (ball x₀ R) μ) (hρ : 0 ≤ ρ) (hρR : ρ ≤ R) :
@@ -621,11 +639,12 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAver
 
 /-! ### The pointwise oscillation bound -/
 
-/-- **The pointwise oscillation bound.** If `u` is harmonic and integrable on the ball
-`ball x₀ R`, then for `8 ρ ≤ R` every value of `u` on `ball x₀ ρ` lies within
-`2^(2n + 3) n (ρ / R) ⨍_{ball x₀ R} ‖u - c‖` of the average of `u` over `ball x₀ ρ`, for every
-constant `c`, where `n` is the dimension of `E`. The right-hand side involves only the `L¹` mean
-of `u - c`, so this bounds the oscillation of `u` on `ball x₀ ρ` in every `L^γ` mean. -/
+/-- *The pointwise oscillation bound.* If {lean}`u` is harmonic and integrable on the ball
+{lean}`ball x₀ R`, then for $`8 \rho \le R` every value of {lean}`u` on {lean}`ball x₀ ρ` lies
+within $`2^{2n + 3} n (\rho / R) \mathop{⨍}_{\operatorname{ball}(x_0, R)} \|u - c\|` of the average
+of {lean}`u` over {lean}`ball x₀ ρ`, for every constant {lean}`c`, where $`n` is the dimension of
+{lean}`E`. The right-hand side involves only the $`L^1` mean of $`u - c`, so this bounds the
+oscillation of {lean}`u` on {lean}`ball x₀ ρ` in every $`L^{\gamma}` mean. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_sub_setAverage_le_mul_setAverage
     {x₀ y : E} {ρ R : ℝ} (hu : HarmonicOnNhd u (ball x₀ R)) (hi : IntegrableOn u (ball x₀ R) μ)
     (c : F) (h8 : 8 * ρ ≤ R) (hy : y ∈ ball x₀ ρ) :
@@ -652,7 +671,7 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_sub_setAverage_le_mul_setAve
   ring
 
 omit [BorelSpace E] in
-/-- In a zero-dimensional space `u` is constant, so it equals its average on every nonempty
+/-- In a zero-dimensional space {lean}`u` is constant, so it equals its average on every nonempty
 ball. -/
 private lemma sub_setAverage_ball_eq_zero_of_subsingleton [Subsingleton E] {x₀ x : E} {ρ : ℝ}
     (hx : x ∈ ball x₀ ρ) : u x - ⨍ y in ball x₀ ρ, u y ∂μ = 0 :=
@@ -670,7 +689,8 @@ variable {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E'] in
-/-- In a nontrivial space, the bounds `‖e⁻¹ x‖ ≤ a ‖x‖` and `‖e y‖ ≤ b ‖y‖` force `a, b > 0`. -/
+/-- In a nontrivial space, the bounds $`\|e^{-1} x\| \le a \|x\|` and $`\|e y\| \le b \|y\|` force
+$`a, b > 0`. -/
 private lemma pos_and_pos_of_norm_le [Nontrivial E] (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖)
     (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) : 0 < a ∧ 0 < b := by
   obtain ⟨x, hx⟩ := exists_ne (0 : E)
@@ -680,7 +700,8 @@ private lemma pos_and_pos_of_norm_le [Nontrivial E] (hae : ∀ x, ‖e.symm x‖
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E'] in
-/-- If `‖e y‖ ≤ b ‖y‖`, then `e` maps `ball (e⁻¹ x₀) (R / b)` into `ball x₀ R`. -/
+/-- If $`\|e y\| \le b \|y\|`, then {lean}`e` maps $`\operatorname{ball}(e^{-1}(x_0), R / b)` into
+{lean}`ball x₀ R`. -/
 private lemma ball_div_subset_preimage_ball (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) (hb : 0 < b) (x₀ : E)
     (R : ℝ) : ball (e.symm x₀) (R / b) ⊆ e ⁻¹' ball x₀ R := fun y hy ↦ by
   simpa [Real.coe_toNNReal _ hb.le, mul_div_cancel₀ _ hb.ne'] using
@@ -688,21 +709,23 @@ private lemma ball_div_subset_preimage_ball (hbe : ∀ y, ‖e y‖ ≤ b * ‖y
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E'] in
-/-- If `‖e⁻¹ x‖ ≤ a ‖x‖`, then `e⁻¹` maps `ball x₀ ρ` into `ball (e⁻¹ x₀) (a ρ)`. -/
+/-- If $`\|e^{-1} x\| \le a \|x\|`, then $`e^{-1}` maps {lean}`ball x₀ ρ` into
+$`\operatorname{ball}(e^{-1}(x_0), a(\rho))`. -/
 private lemma preimage_ball_subset_ball_mul (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (ha : 0 < a) (x₀ : E)
     (ρ : ℝ) : e ⁻¹' ball x₀ ρ ⊆ ball (e.symm x₀) (a * ρ) := fun y hy ↦ by
   simpa [Real.coe_toNNReal _ ha.le] using
     (AddMonoidHomClass.lipschitz_of_bound e.symm a hae).mapsTo_ball (by simpa using ha) _ _ hy
 
 omit [FiniteDimensional ℝ E] in
-/-- **Decay of the `L²` mass after a linear change of variables.** Let `e : E' ≃L[ℝ] E` be a
-continuous linear equivalence with `‖e.symm x‖ ≤ a ‖x‖` and `‖e y‖ ≤ b ‖y‖`, and let `u ∘ e`
-be harmonic on `e ⁻¹' ball x₀ R`, with `‖u‖²` integrable on `ball x₀ R`. Then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^2` mass after a linear change of variables.* Let {lean}`e : E' ≃L[ℝ] E` be a
+continuous linear equivalence with {lean}`∀ x, ‖e.symm x‖ ≤ a * ‖x‖` and $`\|e y\| \le b \|y\|`, and
+let $`u \circ e` be harmonic on {lean}`e ⁻¹' ball x₀ R`, with $`\|u\|^2` integrable on
+{lean}`ball x₀ R`. Then for every $`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖u‖² ≤ 2ⁿ (a b)ⁿ (ρ / R)ⁿ ∫_{ball x₀ R} ‖u‖²`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|u\|^2 \le 2^n (a b)^n (\rho / R)^n \int_{\operatorname{ball}(x_0, R)} \|u\|^2`,
 
-where `n` is the dimension of `E`. The constant depends on `e` only through the bound `a b` for
-its condition number. -/
+where $`n` is the dimension of {lean}`E`. The constant depends on {lean}`e` only through the bound
+{lean}`a * b` for its condition number. -/
 theorem setIntegral_ball_norm_sq_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E)
     (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) {x₀ : E}
     {ρ R : ℝ} (hu : HarmonicOnNhd (u ∘ e) (e ⁻¹' ball x₀ R))
@@ -766,15 +789,17 @@ theorem setIntegral_ball_norm_sq_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E)
       nlinarith
     exact hmono.trans (le_mul_of_one_le_left hI h1)
 
-/-- **Decay of the `L²` mean oscillation after a linear change of variables.** Let
-`e : E' ≃L[ℝ] E` be a continuous linear equivalence with `‖e.symm x‖ ≤ a ‖x‖` and
-`‖e y‖ ≤ b ‖y‖`, and let `u ∘ e` be harmonic on `e ⁻¹' ball x₀ R`, with `‖u - c‖²` integrable on
-`ball x₀ R` for some constant `c`. Then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^2` mean oscillation after a linear change of variables.* Let
+{lean}`e : E' ≃L[ℝ] E` be a continuous linear equivalence with {lean}`∀ x, ‖e.symm x‖ ≤ a * ‖x‖` and
+$`\|e y\| \le b \|y\|`, and let $`u \circ e` be harmonic on {lean}`e ⁻¹' ball x₀ R`, with
+$`\|u - c\|^2` integrable on {lean}`ball x₀ R` for some constant {lean}`c`. Then for every
+$`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖u - u_ρ‖² ≤ C (a b)^(n + 2) (ρ / R)^(n + 2) ∫_{ball x₀ R} ‖u - c‖²`
-with `C = 2^(3n + 10) (n + 1)²`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|u - u_{\rho}\|^2 \le C (a b)^{n + 2} (\rho / R)^{n + 2} \int_{\operatorname{ball}(x_0, R)} \|u - c\|^2`
+with $`C = 2^{3n + 10} (n + 1)^2`,
 
-where `u_ρ` is the average of `u` over `ball x₀ ρ` and `n` is the dimension of `E`. -/
+where $`u_{\rho}` is the average of {lean}`u` over {lean}`ball x₀ ρ` and $`n` is the dimension of
+{lean}`E`. -/
 theorem setIntegral_ball_norm_sub_setAverage_sq_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E)
     (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖)
     {x₀ : E} {ρ R : ℝ} (hu : HarmonicOnNhd (u ∘ e) (e ⁻¹' ball x₀ R)) {c : F}
@@ -888,7 +913,8 @@ theorem setIntegral_ball_norm_sub_setAverage_sq_le_of_harmonicOnNhd_comp (e : E'
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E'] in
-/-- In a nontrivial space, the bounds `‖e⁻¹ x‖ ≤ a ‖x‖` and `‖e y‖ ≤ b ‖y‖` force `1 ≤ a b`. -/
+/-- In a nontrivial space, the bounds $`\|e^{-1} x\| \le a \|x\|` and $`\|e y\| \le b \|y\|` force
+$`1 \le a b`. -/
 private lemma one_le_mul_of_norm_le [Nontrivial E] (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖)
     (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) : 1 ≤ a * b := by
   obtain ⟨-, hb⟩ := pos_and_pos_of_norm_le hae hbe
@@ -898,8 +924,8 @@ private lemma one_le_mul_of_norm_le [Nontrivial E] (hae : ∀ x, ‖e.symm x‖ 
     simpa using (hbe (e.symm x)).trans (mul_le_mul_of_nonneg_left (hae x) hb.le)
   nlinarith
 
-/-- If `‖e⁻¹ x‖ ≤ a ‖x‖`, then the Haar measure `μ.map e⁻¹` gives `ball 0 s` at least the
-`μ`-measure of `ball 0 (s / a)`. -/
+/-- If $`\|e^{-1} x\| \le a \|x\|`, then the Haar measure $`\mu` pushed forward by $`e^{-1}` gives
+{lean}`ball 0 s` at least the {lean}`μ`-measure of {lean}`ball 0 (s / a)`. -/
 private lemma mul_measureReal_ball_le_measureReal_map_symm_ball
     (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (ha : 0 < a) {s : ℝ} (hs : 0 < s) :
     (s / a) ^ finrank ℝ E * μ.real (ball (0 : E) 1) ≤ (μ.map e.symm).real (ball (0 : E') s) := by
@@ -915,8 +941,9 @@ private lemma mul_measureReal_ball_le_measureReal_map_symm_ball
       _ = s := by field_simp
 
 omit [CompleteSpace F] in
-/-- The mean-value bound after a linear change of variables: on `ball (e⁻¹ x₀) (R / (2 b))`,
-`‖u ∘ e - c‖ ≤ (2 a b)ⁿ ⨍_{ball x₀ R} ‖u - c‖`. -/
+/-- The mean-value bound after a linear change of variables: on
+$`\operatorname{ball}(e^{-1}(x_0), R / (2 b))`,
+$`\|u \circ e - c\| \le (2 a b)^n \mathop{⨍}_{\operatorname{ball}(x_0, R)} \|u - c\|`. -/
 private lemma norm_comp_sub_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E)
     (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) (ha : 0 < a) (hb : 0 < b)
     {x₀ : E} {R : ℝ} (hR : 0 < R) (hu : HarmonicOnNhd (u ∘ e) (e ⁻¹' ball x₀ R))
@@ -956,16 +983,16 @@ private lemma norm_comp_sub_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E)
         rw [hr_def, show R / b / 2 / a = R / (2 * (a * b)) by field_simp, div_pow]
         field_simp
 
-/-- **The oscillation of a harmonic function after a linear change of variables.** Let
-`e : E' ≃L[ℝ] E` be a continuous linear equivalence with `‖e.symm x‖ ≤ a ‖x‖` and
-`‖e y‖ ≤ b ‖y‖`, and let `u ∘ e` be harmonic on `e ⁻¹' ball x₀ R`, with `u` integrable on
-`ball x₀ R`. If `8 a b ρ ≤ R`, then for every constant `c` any two values of `u` on `ball x₀ ρ`
-differ by at most
+/-- *The oscillation of a harmonic function after a linear change of variables.* Let
+{lean}`e : E' ≃L[ℝ] E` be a continuous linear equivalence with {lean}`∀ x, ‖e.symm x‖ ≤ a * ‖x‖` and
+$`\|e y\| \le b \|y\|`, and let $`u \circ e` be harmonic on {lean}`e ⁻¹' ball x₀ R`, with {lean}`u`
+integrable on {lean}`ball x₀ R`. If $`8 a b \rho \le R`, then for every constant {lean}`c` any two
+values of {lean}`u` on {lean}`ball x₀ ρ` differ by at most
 
-`2^(2n + 3) n (a b)^(n + 1) (ρ / R) ⨍_{ball x₀ R} ‖u - c‖`,
+$`2^{2n + 3} n (a b)^{n + 1} (\rho / R) \mathop{⨍}_{\operatorname{ball}(x_0, R)} \|u - c\|`,
 
-where `n` is the dimension of `E`. This pointwise bound is what controls the mean oscillation of
-`u` on `ball x₀ ρ` in every `L^γ` at once. -/
+where $`n` is the dimension of {lean}`E`. This pointwise bound is what controls the mean oscillation
+of {lean}`u` on {lean}`ball x₀ ρ` in every $`L^{\gamma}` at once. -/
 theorem norm_sub_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E) (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖)
     (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) {x₀ : E} {ρ R : ℝ} (hu : HarmonicOnNhd (u ∘ e) (e ⁻¹' ball x₀ R))
     (hi : IntegrableOn u (ball x₀ R) μ) (c : F) (h8 : 8 * (a * b * ρ) ≤ R)
@@ -997,8 +1024,9 @@ theorem norm_sub_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E) (hae : ∀ x, ‖
   ring
 
 /-- The pointwise form of the decay after a linear change of variables in the main case
-`8 a ρ ≤ R / b`: every value of `u` on `ball x₀ ρ` lies within
-`2^(2n + 3) n (a b)^(n + 1) (ρ / R) ⨍_{ball x₀ R} ‖u - c‖` of the average of `u` over that ball. -/
+$`8 a \rho \le R / b`: every value of {lean}`u` on {lean}`ball x₀ ρ` lies within
+$`2^{2n + 3} n (a b)^{n + 1} (\rho / R) \mathop{⨍}_{\operatorname{ball}(x_0, R)} \|u - c\|` of the
+average of {lean}`u` over that ball. -/
 private lemma norm_sub_setAverage_le_of_harmonicOnNhd_comp_of_le (e : E' ≃L[ℝ] E)
     (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) (hb : 0 < b)
     {x₀ : E} {ρ R : ℝ} (hu : HarmonicOnNhd (u ∘ e) (e ⁻¹' ball x₀ R))
@@ -1023,8 +1051,10 @@ private lemma norm_sub_setAverage_le_of_harmonicOnNhd_comp_of_le (e : E' ≃L[�
       exact hosc x' hx') (hi.mono_set (ball_subset_ball hρR))
   rwa [mem_closedBall, dist_eq_norm, norm_sub_rev] at h
 
-/-- The `L^γ` decay after a linear change of variables in the main case `8 a ρ ≤ R / b`, from the
-pointwise bound and Jensen's inequality `(⨍_{ball x₀ R} ‖u - c‖)^γ ≤ ⨍_{ball x₀ R} ‖u - c‖^γ`. -/
+/-- The $`L^{\gamma}` decay after a linear change of variables in the main case
+$`8 a \rho \le R / b`, from the pointwise bound and Jensen's inequality
+$`(\mathop{⨍}_{\operatorname{ball}(x_0, R)} \|u - c\|)^{\gamma} \le \mathop{⨍}_{\operatorname{ball}(x_0, R)} \|u - c\|^{\gamma}`.
+-/
 private lemma setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp_of_le
     (e : E' ≃L[ℝ] E) (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) (ha : 0 < a)
     (hb : 0 < b) {x₀ : E} {ρ R γ : ℝ} (hu : HarmonicOnNhd (u ∘ e) (e ⁻¹' ball x₀ R)) (hγ : 1 ≤ γ)
@@ -1063,9 +1093,11 @@ private lemma setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp_
     _ = D ^ γ * (⨍ x in ball x₀ R, ‖u x - c‖ ∂μ) ^ γ := Real.mul_rpow hD hA
     _ ≤ _ := by gcongr
 
-/-- The `L^γ` decay after a linear change of variables in the remaining case `R / b < 8 a ρ`,
-where `ball x₀ ρ` is comparable to `ball x₀ R`: compare with the constant `c` and use
-`2^γ (R / ρ)ⁿ ≤ (2^(3n + 4) (n + 1) (a b)^(n + 1) ρ / R)^γ`, which holds since `1 ≤ a b`. -/
+/-- The $`L^{\gamma}` decay after a linear change of variables in the remaining case
+$`R / b < 8 a \rho`, where {lean}`ball x₀ ρ` is comparable to {lean}`ball x₀ R`: compare with the
+constant {lean}`c` and use
+$`2^{\gamma} (R / \rho)^n \le (2^{3n + 4} (n + 1) (a b)^{n + 1} \rho / R)^{\gamma}`, which holds
+since $`1 \le a b`. -/
 private lemma setAverage_ball_norm_sub_setAverage_rpow_le_of_lt (hb : 0 < b) (hab : 1 ≤ a * b)
     {x₀ : E} {ρ R γ : ℝ} (hγ : 1 ≤ γ) {c : F}
     (hmeas : AEStronglyMeasurable u (μ.restrict (ball x₀ R)))
@@ -1127,18 +1159,20 @@ private lemma setAverage_ball_norm_sub_setAverage_rpow_le_of_lt (hb : 0 < b) (ha
         gcongr
         exact average_nonneg fun _ ↦ by positivity
 
-/-- **Decay of the `L^γ` mean oscillation after a linear change of variables.** Let
-`e : E' ≃L[ℝ] E` be a continuous linear equivalence with `‖e.symm x‖ ≤ a ‖x‖` and
-`‖e y‖ ≤ b ‖y‖`, let `u ∘ e` be harmonic on `e ⁻¹' ball x₀ R`, let `1 ≤ γ`, and let `‖u - c‖ ^ γ`
-be integrable on `ball x₀ R` for a constant `c`. Then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^{\gamma}` mean oscillation after a linear change of variables.* Let
+{lean}`e : E' ≃L[ℝ] E` be a continuous linear equivalence with {lean}`∀ x, ‖e.symm x‖ ≤ a * ‖x‖` and
+$`\|e y\| \le b \|y\|`, let $`u \circ e` be harmonic on {lean}`e ⁻¹' ball x₀ R`, let
+$`1 \le \gamma`, and let $`\|u - c\|^{\gamma}` be integrable on {lean}`ball x₀ R` for a constant
+{lean}`c`. Then for every $`0 \le \rho \le R`,
 
-`⨍_{ball x₀ ρ} ‖u - u_ρ‖^γ ≤ (C (a b)^(n + 1) ρ / R)^γ ⨍_{ball x₀ R} ‖u - c‖^γ`
-with `C = 2^(3n + 4) (n + 1)`,
+$`\mathop{⨍}_{\operatorname{ball}(x_0, \rho)} \|u - u_{\rho}\|^{\gamma} \le (C (a b)^{n + 1} \rho / R)^{\gamma} \mathop{⨍}_{\operatorname{ball}(x_0, R)} \|u - c\|^{\gamma}`
+with $`C = 2^{3n + 4} (n + 1)`,
 
-where `u_ρ` is the average of `u` over `ball x₀ ρ` and `n` is the dimension of `E`: the `L^γ` mean
-oscillation decays like that of a Lipschitz function, with a constant depending on `e` only
-through the bound `a b` for its condition number. The bounds on `e` force `a, b > 0` unless `E` is
-zero-dimensional; the hypothesis `0 ≤ a b` covers that case. -/
+where $`u_{\rho}` is the average of {lean}`u` over {lean}`ball x₀ ρ` and $`n` is the dimension of
+{lean}`E`: the $`L^{\gamma}` mean oscillation decays like that of a Lipschitz function, with a
+constant depending on {lean}`e` only through the bound {lean}`a * b` for its condition number. The
+bounds on {lean}`e` force $`a, b > 0` unless {lean}`E` is zero-dimensional; the hypothesis
+$`0 \le a b` covers that case. -/
 theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E)
     (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) (hab : 0 ≤ a * b)
     {x₀ : E} {ρ R γ : ℝ} (hu : HarmonicOnNhd (u ∘ e) (e ⁻¹' ball x₀ R)) (hγ : 1 ≤ γ) {c : F}
@@ -1184,18 +1218,19 @@ theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp (e : E
   · exact setAverage_ball_norm_sub_setAverage_rpow_le_of_lt hb (one_le_mul_of_norm_le hae hbe) hγ
       hmeas hint hρ hρR h8
 
-/-- **Decay of the `L¹` mean oscillation after a linear change of variables.** Let
-`e : E' ≃L[ℝ] E` be a continuous linear equivalence with `‖e.symm x‖ ≤ a ‖x‖` and
-`‖e y‖ ≤ b ‖y‖`, and let `u ∘ e` be harmonic on `e ⁻¹' ball x₀ R`, with `u` integrable on
-`ball x₀ R`. Then for every constant `c` and every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^1` mean oscillation after a linear change of variables.* Let
+{lean}`e : E' ≃L[ℝ] E` be a continuous linear equivalence with {lean}`∀ x, ‖e.symm x‖ ≤ a * ‖x‖` and
+$`\|e y\| \le b \|y\|`, and let $`u \circ e` be harmonic on {lean}`e ⁻¹' ball x₀ R`, with {lean}`u`
+integrable on {lean}`ball x₀ R`. Then for every constant {lean}`c` and every $`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖u - u_ρ‖ ≤ C (a b)^(n + 1) (ρ / R)^(n + 1) ∫_{ball x₀ R} ‖u - c‖`
-with `C = 2^(3n + 4) (n + 1)`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|u - u_{\rho}\| \le C (a b)^{n + 1} (\rho / R)^{n + 1} \int_{\operatorname{ball}(x_0, R)} \|u - c\|`
+with $`C = 2^{3n + 4} (n + 1)`,
 
-where `u_ρ` is the average of `u` over `ball x₀ ρ` and `n` is the dimension of `E`. This is the
-case `γ = 1` of `TauCeti.setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp`,
-multiplied by the volumes of the balls. The hypothesis `0 ≤ a b` covers a zero-dimensional `E`,
-where the odd power `(a b)^(n + 1)` would otherwise be allowed to be negative. -/
+where $`u_{\rho}` is the average of {lean}`u` over {lean}`ball x₀ ρ` and $`n` is the dimension of
+{lean}`E`. This is the case $`\gamma = 1` of
+{name}`TauCeti.setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp`, multiplied by the
+volumes of the balls. The hypothesis $`0 \le a b` covers a zero-dimensional {lean}`E`, where the odd
+power $`(a b)^{n + 1}` would otherwise be allowed to be negative. -/
 theorem setIntegral_ball_norm_sub_setAverage_le_of_harmonicOnNhd_comp (e : E' ≃L[ℝ] E)
     (hae : ∀ x, ‖e.symm x‖ ≤ a * ‖x‖) (hbe : ∀ y, ‖e y‖ ≤ b * ‖y‖) (hab : 0 ≤ a * b)
     {x₀ : E} {ρ R : ℝ} (hu : HarmonicOnNhd (u ∘ e) (e ⁻¹' ball x₀ R))
@@ -1212,14 +1247,15 @@ theorem setIntegral_ball_norm_sub_setAverage_le_of_harmonicOnNhd_comp (e : E' �
 
 end LinearChange
 
-/-- **Decay of the `L^γ` mean oscillation of a harmonic function.** If `u` is harmonic on the ball
-`ball x₀ R`, `γ ≥ 1`, and `‖u - c‖ ^ γ` is integrable on `ball x₀ R` for a constant `c`, then for
-every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^{\gamma}` mean oscillation of a harmonic function.* If {lean}`u` is harmonic
+on the ball {lean}`ball x₀ R`, $`\gamma \ge 1`, and $`\|u - c\|^{\gamma}` is integrable on
+{lean}`ball x₀ R` for a constant {lean}`c`, then for every $`0 \le \rho \le R`,
 
-`⨍_{ball x₀ ρ} ‖u - u_ρ‖ ^ γ ≤ (2^(3n + 4) (n + 1) (ρ / R)) ^ γ ⨍_{ball x₀ R} ‖u - c‖ ^ γ`,
+$`\mathop{⨍}_{\operatorname{ball}(x_0, \rho)} \|u - u_{\rho}\|^{\gamma} \le (2^{3n + 4} (n + 1) (\rho / R))^{\gamma} \mathop{⨍}_{\operatorname{ball}(x_0, R)} \|u - c\|^{\gamma}`,
 
-where `u_ρ` is the average of `u` over `ball x₀ ρ` and `n` is the dimension of `E`. This is the
-case `e = id` of `TauCeti.setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp`. -/
+where $`u_{\rho}` is the average of {lean}`u` over {lean}`ball x₀ ρ` and $`n` is the dimension of
+{lean}`E`. This is the case $`e = \operatorname{id}` of
+{name}`TauCeti.setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.setAverage_ball_norm_sub_setAverage_rpow_le
     {x₀ : E} {ρ R γ : ℝ} (hu : HarmonicOnNhd u (ball x₀ R)) (hγ : 1 ≤ γ) {c : F}
     (hint : IntegrableOn (fun x ↦ ‖u x - c‖ ^ γ) (ball x₀ R) μ) (hρ : 0 ≤ ρ) (hρR : ρ ≤ R) :
@@ -1230,16 +1266,19 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.setAverage_ball_norm_sub_setAvera
     (ContinuousLinearEquiv.refl ℝ E) (a := 1) (b := 1) (by simp) (by simp) (by norm_num)
     (by simpa using hu) hγ hint hρ hρR
 
-/-- **Decay of the `L¹` mean oscillation of a harmonic function.** If `u` is harmonic and
-integrable on the ball `ball x₀ R`, then for every constant `c` and every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^1` mean oscillation of a harmonic function.* If {lean}`u` is harmonic and
+integrable on the ball {lean}`ball x₀ R`, then for every constant {lean}`c` and every
+$`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖u - u_ρ‖ ≤ 2^(3n + 4) (n + 1) (ρ / R)^(n + 1) ∫_{ball x₀ R} ‖u - c‖`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|u - u_{\rho}\| \le 2^{3n + 4} (n + 1) (\rho / R)^{n + 1} \int_{\operatorname{ball}(x_0, R)} \|u - c\|`,
 
-where `u_ρ` is the average of `u` over `ball x₀ ρ` and `n` is the dimension of `E`. This is the
-`L¹` counterpart of `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`:
-the mean oscillation decays one order faster than the volume, as for a Lipschitz function. It is
-the case `e = id` of `TauCeti.setIntegral_ball_norm_sub_setAverage_le_of_harmonicOnNhd_comp`, so
-the case `γ = 1` of `InnerProductSpace.HarmonicOnNhd.setAverage_ball_norm_sub_setAverage_rpow_le`
+where $`u_{\rho}` is the average of {lean}`u` over {lean}`ball x₀ ρ` and $`n` is the dimension of
+{lean}`E`. This is the $`L^1` counterpart of
+{name}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`: the mean
+oscillation decays one order faster than the volume, as for a Lipschitz function. It is the case
+$`e = \operatorname{id}` of
+{name}`TauCeti.setIntegral_ball_norm_sub_setAverage_le_of_harmonicOnNhd_comp`, so the case
+$`\gamma = 1` of {name}`InnerProductSpace.HarmonicOnNhd.setAverage_ball_norm_sub_setAverage_rpow_le`
 multiplied by the volumes of the balls. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_le
     {x₀ : E} {ρ R : ℝ} (hu : HarmonicOnNhd u (ball x₀ R)) (hi : IntegrableOn u (ball x₀ R) μ)
@@ -1261,12 +1300,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- **Comparison with a harmonic function.** Let `H` be harmonic on `B_r = ball x₀ r` in a space
-of dimension `n`, and let `f` and `H` be square integrable on `B_r`. For `0 < ρ ≤ r`, the square
-mean oscillation `ψ(t) = ∫_{B_t} ‖f - f_{B_t}‖²` of `f` decays like that of `H`, up to the
-distance `∫_{B_r} ‖f - H‖²` between them:
-`ψ(ρ) ≤ 4D (ρ / r)^(n + 2) ψ(r) + (4D + 2) ∫_{B_r} ‖f - H‖²`, where `D = 2^(3n + 8) (n + 1)²` is
-the constant of `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`. -/
+/-- *Comparison with a harmonic function.* Let {lean}`H` be harmonic on
+$`B_r = \operatorname{ball}(x_0, r)` in a space of dimension $`n`, and let {lean}`f` and {lean}`H`
+be square integrable on $`B_r`. For $`0 < \rho \le r`, the square mean oscillation
+$`\psi(t) = \int_{B_t} \|f - f_{B_t}\|^2` of {lean}`f` decays like that of {lean}`H`, up to the
+distance $`\int_{B_r} \|f - H\|^2` between them:
+$`\psi(\rho) \le 4D (\rho / r)^{n + 2} \psi(r) + (4D + 2) \int_{B_r} \|f - H\|^2`, where
+$`D = 2^{3n + 8} (n + 1)^2` is the constant of
+{name}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`. -/
 theorem setIntegral_ball_norm_sub_setAverage_sq_le_add {f H : E → F}
     {x₀ : E} {ρ r : ℝ} (hH : HarmonicOnNhd H (ball x₀ r)) (hf : MemLp f 2 (μ.restrict (ball x₀ r)))
     (hHm : MemLp H 2 (μ.restrict (ball x₀ r))) (hρ : 0 < ρ) (hρr : ρ ≤ r) :

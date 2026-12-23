@@ -7,76 +7,86 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Green
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.SpectrumParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first positive eigenvalue of a nonnegative operator with compact resolvent
 
-Let `A` be a self-adjoint operator with compact resolvent on a complex Hilbert space `H`, such as
+Let $`A` be a self-adjoint operator with compact resolvent on a complex Hilbert space $`H`, such as
 the realization of a formally self-adjoint elliptic operator on a closed manifold or the Laplacian
-of an elliptic complex, and suppose that `A` is nonnegative: `0 ≤ re ⟪A u, u⟫` on its domain. Its
-**first positive eigenvalue** `λ₁` (`LinearPMap.firstPositiveEigenvalue`) is the infimum of its
-positive eigenvalues, with the value `0` when there is none. This file shows that it controls `A`
-on the complement of its kernel, and that the constant is sharp.
+of an elliptic complex, and suppose that $`A` is nonnegative:
+$`0 \le \operatorname{re} \langle A u, u \rangle` on its domain. Its *first positive eigenvalue*
+$`\lambda_1` ({forward}`LinearPMap.firstPositiveEigenvalue`) is the infimum of its positive
+eigenvalues, with the value $`0` when there is none. This file shows that it controls $`A` on the
+complement of its kernel, and that the constant is sharp.
 
-* **The eigenvalues.** If `A` is symmetric and `H` has a Hilbert basis `(b k)` of eigenvectors,
-  `A (b k) = λ k • b k` with `λ k` real, then the eigenvalues of `A` are exactly the `λ k`
-  (`LinearPMap.IsFormalAdjoint.pointSpectrum_eq_range_of_hilbertBasis`, in
-  `TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Cutoff`).
-* **Attainment.** With compact resolvent, only finitely many `λ k` lie in any bounded set, so the
-  positive ones have a least element, and `λ₁` is the least positive eigenvalue as soon as there
-  is one (`IsSelfAdjoint.isLeast_firstPositiveEigenvalue`). For nonnegative `A` this happens
-  exactly when the complement of the kernel is nonzero, that is `ker A ≠ H`
-  (`IsSelfAdjoint.exists_pos_mem_pointSpectrum_iff_ker_ne_top`,
-  `IsSelfAdjoint.firstPositiveEigenvalue_pos_iff`): if every `λ k` vanished, the closed kernel
-  would contain the dense span of the basis.
-* **The spectral gap.** For nonnegative `A` and `u` in the domain orthogonal to `ker A`,
+* *The eigenvalues.* If $`A` is symmetric and $`H` has a Hilbert basis $`(b(k))` of eigenvectors,
+  $`A(b(k)) = \lambda(k) \cdot b(k)` with $`\lambda(k)` real, then the eigenvalues of $`A` are
+  exactly the $`\lambda(k)`
+  ({name}`LinearPMap.IsFormalAdjoint.pointSpectrum_eq_range_of_hilbertBasis`, in
+  {module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Cutoff`).
+* *Attainment.* With compact resolvent, only finitely many $`\lambda(k)` lie in any bounded set, so
+  the positive ones have a least element, and $`\lambda_1` is the least positive eigenvalue as soon
+  as there is one ({forward}`IsSelfAdjoint.isLeast_firstPositiveEigenvalue`). For nonnegative $`A`
+  this happens exactly when the complement of the kernel is nonzero, that is $`\ker A \ne H`
+  ({forward}`IsSelfAdjoint.exists_pos_mem_pointSpectrum_iff_ker_ne_top`,
+  {forward}`IsSelfAdjoint.firstPositiveEigenvalue_pos_iff`): if every $`\lambda(k)` vanished, the
+  closed kernel would contain the dense span of the basis.
+* *The spectral gap.* For nonnegative $`A` and $`u` in the domain orthogonal to $`\ker A`,
 
-  `λ₁ ‖u‖² ≤ re ⟪A u, u⟫` and `λ₁ ‖u‖ ≤ ‖A u‖`
+  $`\lambda_1 \|u\|^2 \le \operatorname{re} \langle A u, u \rangle` and
+  $`\lambda_1 \|u\| \le \|A u\|`
 
-  (`IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_sq_le_re_inner`,
-  `IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_le_norm_apply`): the coefficients of `u` vanish
-  on the eigenvectors with eigenvalue `0`, which lie in the kernel, and no eigenvalue lies in
-  `(0, λ₁)`. Equality holds on an eigenvector for `λ₁`, so `λ₁` is the minimum of the Rayleigh
-  quotient `re ⟪A u, u⟫` on the unit vectors of the domain orthogonal to the kernel
-  (`IsSelfAdjoint.isLeast_firstPositiveEigenvalue_re_inner`).
+  ({forward}`IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_sq_le_re_inner`,
+  {forward}`IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_le_norm_apply`): the coefficients of $`u`
+  vanish on the eigenvectors with eigenvalue $`0`, which lie in the kernel, and no eigenvalue lies
+  in $`(0, \lambda_1)`. Equality holds on an eigenvector for $`\lambda_1`, so $`\lambda_1` is the
+  minimum of the Rayleigh quotient $`\operatorname{re} \langle A u, u \rangle` on the unit vectors
+  of the domain orthogonal to the kernel
+  ({forward}`IsSelfAdjoint.isLeast_firstPositiveEigenvalue_re_inner`).
 
-* **The Green operator.** The Green operator `G` of `A` (`LinearPMap.greenOperator`), which vanishes
-  on `ker A` and inverts `A` on its orthogonal complement, has norm exactly `λ₁⁻¹` when `A` is
-  nonnegative (`LinearPMap.norm_greenOperator_eq_inv_firstPositiveEigenvalue`): the gap gives
-  `‖G‖ ≤ λ₁⁻¹`, and `G` multiplies an eigenvector for `λ₁` by `λ₁⁻¹`. When `ker A = H`, both sides
-  are `0`.
+* *The Green operator.* The Green operator $`G` of $`A` ({name}`LinearPMap.greenOperator`), which
+  vanishes on $`\ker A` and inverts $`A` on its orthogonal complement, has norm exactly
+  $`\lambda_1^{-1}` when $`A` is nonnegative
+  ({forward}`LinearPMap.norm_greenOperator_eq_inv_firstPositiveEigenvalue`): the gap gives
+  $`\|G\| \le \lambda_1^{-1}`, and $`G` multiplies an eigenvector for $`\lambda_1` by
+  $`\lambda_1^{-1}`. When $`\ker A = H`, both sides are $`0`.
 
-Nonnegativity cannot be dropped from the gap: for `A = -1` there is no positive eigenvalue, so
-`λ₁ = 0`, while `re ⟪A u, u⟫ = -‖u‖²`.
+Nonnegativity cannot be dropped from the gap: for $`A = -1` there is no positive eigenvalue, so
+$`\lambda_1 = 0`, while $`\operatorname{re} \langle A u, u \rangle = -\|u\|^2`.
 
 ## Main definitions
 
-* `LinearPMap.firstPositiveEigenvalue A`: the infimum of the positive eigenvalues of `A`.
+* {forward}`LinearPMap.firstPositiveEigenvalue` $`A`: the infimum of the positive eigenvalues of
+  $`A`.
 
 ## Main results
 
-* `LinearPMap.firstPositiveEigenvalue_eq_zero`, `LinearPMap.firstPositiveEigenvalue_le`,
-  `LinearPMap.le_firstPositiveEigenvalue`: the value `0` without positive eigenvalues, and the
-  bounds from the definition as an infimum.
-* `IsSelfAdjoint.isLeast_firstPositiveEigenvalue`: with compact resolvent, `λ₁` is the least
-  positive eigenvalue when there is one.
-* `IsSelfAdjoint.firstPositiveEigenvalue_pos_iff`: for nonnegative `A`, `0 < λ₁` iff
-  `ker A ≠ H`.
-* `IsSelfAdjoint.firstPositiveEigenvalue_pos_and_mem_pointSpectrum`: for nonnegative `A` with
-  `ker A ≠ H`, `λ₁` is a positive eigenvalue.
-* `IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_sq_le_re_inner`,
-  `IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_le_norm_apply`: the spectral gap on the
+* {forward}`LinearPMap.firstPositiveEigenvalue_eq_zero`,
+  {forward}`LinearPMap.firstPositiveEigenvalue_le`,
+  {forward}`LinearPMap.le_firstPositiveEigenvalue`: the value $`0` without positive eigenvalues, and
+  the bounds from the definition as an infimum.
+* {forward}`IsSelfAdjoint.isLeast_firstPositiveEigenvalue`: with compact resolvent, $`\lambda_1` is
+  the least positive eigenvalue when there is one.
+* {forward}`IsSelfAdjoint.firstPositiveEigenvalue_pos_iff`: for nonnegative $`A`, $`0 < \lambda_1`
+  iff $`\ker A \ne H`.
+* {forward}`IsSelfAdjoint.firstPositiveEigenvalue_pos_and_mem_pointSpectrum`: for nonnegative $`A`
+  with $`\ker A \ne H`, $`\lambda_1` is a positive eigenvalue.
+* {forward}`IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_sq_le_re_inner`,
+  {forward}`IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_le_norm_apply`: the spectral gap on the
   complement of the kernel.
-* `IsSelfAdjoint.isLeast_firstPositiveEigenvalue_re_inner`: `λ₁` is the minimum of the Rayleigh
-  quotient on the complement of the kernel.
-* `LinearPMap.norm_greenOperator_eq_inv_firstPositiveEigenvalue`: the Green operator has norm
-  `λ₁⁻¹`.
+* {forward}`IsSelfAdjoint.isLeast_firstPositiveEigenvalue_re_inner`: $`\lambda_1` is the minimum of
+  the Rayleigh quotient on the complement of the kernel.
+* {forward}`LinearPMap.norm_greenOperator_eq_inv_firstPositiveEigenvalue`: the Green operator has
+  norm $`\lambda_1^{-1}`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.1 (the min-max principle) and §XIII.14 (operators with compact resolvent).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Springer GTM 94,
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Springer GTM 94,
   Chapter 6 (the Hodge theorem: the Green operator of the Laplacian on the complement of the
   harmonic forms).
 -/
@@ -93,10 +103,11 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 /-! ### The definition -/
 
-/-- The **first positive eigenvalue** of a partial linear map `A`: the infimum of the positive real
-numbers `μ` that are eigenvalues of `A`. It is `0` when `A` has no positive eigenvalue. For a
-nonnegative self-adjoint operator with compact resolvent it is the least positive eigenvalue
-whenever the kernel is not the whole space (`IsSelfAdjoint.isLeast_firstPositiveEigenvalue`). -/
+/-- The *first positive eigenvalue* of a partial linear map {lean}`A`: the infimum of the positive
+real numbers $`\mu` that are eigenvalues of {lean}`A`. It is $`0` when {lean}`A` has no positive
+eigenvalue. For a nonnegative self-adjoint operator with compact resolvent it is the least positive
+eigenvalue whenever the kernel is not the whole space
+({forward}`IsSelfAdjoint.isLeast_firstPositiveEigenvalue`). -/
 noncomputable def firstPositiveEigenvalue (A : E →ₗ.[𝕜] E) : ℝ :=
   sInf {μ : ℝ | 0 < μ ∧ (μ : 𝕜) ∈ A.pointSpectrum}
 
@@ -119,7 +130,7 @@ theorem le_firstPositiveEigenvalue {c : ℝ} (hne : ∃ μ : ℝ, 0 < μ ∧ (μ
     c ≤ A.firstPositiveEigenvalue :=
   le_csInf hne fun μ hμ ↦ h μ hμ.1 hμ.2
 
-/-- Without a positive eigenvalue, the first positive eigenvalue takes the value `0`. -/
+/-- Without a positive eigenvalue, the first positive eigenvalue takes the value $`0`. -/
 theorem firstPositiveEigenvalue_eq_zero (h : ∀ μ : ℝ, 0 < μ → (μ : 𝕜) ∉ A.pointSpectrum) :
     A.firstPositiveEigenvalue = 0 := by
   have hempty : {μ : ℝ | 0 < μ ∧ (μ : 𝕜) ∈ A.pointSpectrum} = ∅ :=
@@ -127,7 +138,7 @@ theorem firstPositiveEigenvalue_eq_zero (h : ∀ μ : ℝ, 0 < μ → (μ : 𝕜
   rw [firstPositiveEigenvalue_def, hempty, Real.sInf_empty]
 
 /-- An operator vanishing on its whole domain has no positive eigenvalue, so its first positive
-eigenvalue takes the value `0`. -/
+eigenvalue takes the value $`0`. -/
 theorem firstPositiveEigenvalue_eq_zero_of_ker_eq_top (hker : A.ker = ⊤) :
     A.firstPositiveEigenvalue = 0 :=
   firstPositiveEigenvalue_eq_zero fun _ hμ hμA ↦
@@ -140,7 +151,7 @@ section HilbertBasis
 variable {κ : Type*} (b : HilbertBasis κ 𝕜 E) {lam : κ → ℝ}
 
 /-- With compact resolvent, a symmetric operator with a Hilbert basis of eigenvectors with real
-eigenvalues `λ k`, one of them positive, has a least positive eigenvalue, which is its first
+eigenvalues $`\lambda(k)`, one of them positive, has a least positive eigenvalue, which is its first
 positive eigenvalue. -/
 theorem HasCompactResolvent.isLeast_firstPositiveEigenvalue_of_hilbertBasis
     (h : A.HasCompactResolvent) (hA : A.IsFormalAdjoint A)
@@ -166,7 +177,7 @@ section SelfAdjoint
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {A : H →ₗ.[ℂ] H}
 
-/-- **The first positive eigenvalue is attained.** A self-adjoint operator with compact resolvent
+/-- *The first positive eigenvalue is attained.* A self-adjoint operator with compact resolvent
 and a positive eigenvalue has a least positive eigenvalue, its first positive eigenvalue. -/
 theorem _root_.IsSelfAdjoint.isLeast_firstPositiveEigenvalue (hA : IsSelfAdjoint A)
     (h : A.HasCompactResolvent) (hne : ∃ μ : ℝ, 0 < μ ∧ (μ : ℂ) ∈ A.pointSpectrum) :
@@ -214,9 +225,10 @@ theorem _root_.IsSelfAdjoint.firstPositiveEigenvalue_pos_iff (hA : IsSelfAdjoint
   ⟨fun hlt hker ↦ hlt.ne' (firstPositiveEigenvalue_eq_zero_of_ker_eq_top hker), fun hker ↦
     (hA.firstPositiveEigenvalue_pos_and_mem_pointSpectrum h hpos hker).1⟩
 
-/-- **The spectral gap of the quadratic form.** For a nonnegative self-adjoint operator `A` with
-compact resolvent and `u` in its domain orthogonal to its kernel, `λ₁ ‖u‖² ≤ re ⟪A u, u⟫`, where
-`λ₁` is the first positive eigenvalue. -/
+/-- *The spectral gap of the quadratic form.* For a nonnegative self-adjoint operator {lean}`A` with
+compact resolvent and {lean}`u` in its domain orthogonal to its kernel,
+$`\lambda_1 \|u\|^2 \le \operatorname{re} \langle A u, u \rangle`, where $`\lambda_1` is the first
+positive eigenvalue. -/
 theorem _root_.IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_sq_le_re_inner
     (hA : IsSelfAdjoint A) (h : A.HasCompactResolvent)
     (hpos : ∀ u : A.domain, 0 ≤ re ⟪A u, (u : H)⟫_ℂ) (u : A.domain) (hu : (u : H) ∈ A.kerᗮ) :
@@ -232,9 +244,9 @@ theorem _root_.IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_sq_le_re_inner
     exact absurd (firstPositiveEigenvalue_le h0 (mem_pointSpectrum_of_hilbertBasis b hb k))
       hk.not_ge
 
-/-- **The spectral gap on the complement of the kernel.** For a nonnegative self-adjoint operator
-`A` with compact resolvent and `u` in its domain orthogonal to its kernel, `λ₁ ‖u‖ ≤ ‖A u‖`, where
-`λ₁` is the first positive eigenvalue. -/
+/-- *The spectral gap on the complement of the kernel.* For a nonnegative self-adjoint operator
+{lean}`A` with compact resolvent and {lean}`u` in its domain orthogonal to its kernel,
+$`\lambda_1 \|u\| \le \|A u\|`, where $`\lambda_1` is the first positive eigenvalue. -/
 theorem _root_.IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_le_norm_apply
     (hA : IsSelfAdjoint A) (h : A.HasCompactResolvent)
     (hpos : ∀ u : A.domain, 0 ≤ re ⟪A u, (u : H)⟫_ℂ) (u : A.domain) (hu : (u : H) ∈ A.kerᗮ) :
@@ -247,10 +259,11 @@ theorem _root_.IsSelfAdjoint.firstPositiveEigenvalue_mul_norm_le_norm_apply
     _ ≤ re ⟪A u, (u : H)⟫_ℂ := hA.firstPositiveEigenvalue_mul_norm_sq_le_re_inner h hpos u hu
     _ ≤ ‖A u‖ * ‖(u : H)‖ := re_inner_le_norm _ _
 
-/-- **The variational characterization of the first positive eigenvalue.** For a nonnegative
-self-adjoint operator `A` with compact resolvent whose kernel is not the whole space, the first
-positive eigenvalue is the minimum of the Rayleigh quotient `re ⟪A u, u⟫` over the unit vectors
-`u` of the domain orthogonal to the kernel. -/
+/-- *The variational characterization of the first positive eigenvalue.* For a nonnegative
+self-adjoint operator {lean}`A` with compact resolvent whose kernel is not the whole space, the
+first positive eigenvalue is the minimum of the Rayleigh quotient
+$`\operatorname{re} \langle A u, u \rangle` over the unit vectors $`u` of the domain orthogonal to
+the kernel. -/
 theorem _root_.IsSelfAdjoint.isLeast_firstPositiveEigenvalue_re_inner (hA : IsSelfAdjoint A)
     (h : A.HasCompactResolvent) (hpos : ∀ u : A.domain, 0 ≤ re ⟪A u, (u : H)⟫_ℂ)
     (hker : A.ker ≠ ⊤) :
@@ -274,9 +287,9 @@ theorem _root_.IsSelfAdjoint.isLeast_firstPositiveEigenvalue_re_inner (hA : IsSe
   · rintro _ ⟨u, ⟨huK, hu1⟩, rfl⟩
     simpa [hu1] using hA.firstPositiveEigenvalue_mul_norm_sq_le_re_inner h hpos u huK
 
-/-- **The norm of the Green operator.** The Green operator of a nonnegative self-adjoint operator
-`A` with compact resolvent has norm `λ₁⁻¹`, where `λ₁` is the first positive eigenvalue. When the
-kernel is the whole space both sides are `0`. -/
+/-- *The norm of the Green operator.* The Green operator of a nonnegative self-adjoint operator
+{lean}`A` with compact resolvent has norm $`\lambda_1^{-1}`, where $`\lambda_1` is the first
+positive eigenvalue. When the kernel is the whole space both sides are $`0`. -/
 theorem norm_greenOperator_eq_inv_firstPositiveEigenvalue (hA : IsSelfAdjoint A)
     (h : A.HasCompactResolvent) (hpos : ∀ u : A.domain, 0 ≤ re ⟪A u, (u : H)⟫_ℂ) :
     ‖A.greenOperator hA h‖ = A.firstPositiveEigenvalue⁻¹ := by

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.Squar
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.Conj
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral.Conj
 
+set_option doc.verso true
+
 /-!
 # Unitary transport of positive-part square roots
 
@@ -18,7 +20,7 @@ between Hilbert spaces while retaining the original vector and both domain witne
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_,
   Sections 4.3 and 5.3.
 -/
 

@@ -10,14 +10,16 @@ public import Mathlib.Topology.Algebra.Module.LinearPMap
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
+set_option doc.verso true
+
 /-!
 # Orthogonal projection onto the graph of a closed operator
 
-Projecting `(z, 0)` onto the closed graph of `T` in the Hilbert product gives
-a weak equation on the domain of `T`, without assuming the domain is dense.
+Projecting $`(z, 0)` onto the closed graph of $`T` in the Hilbert product gives
+a weak equation on the domain of $`T`, without assuming the domain is dense.
 
-Adapted from the real Hilbert space argument in the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Semigroup/VonNeumann.lean).
+Adapted from the real Hilbert space argument in the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Semigroup/VonNeumann.lean).
 -/
 
 public section
@@ -35,8 +37,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- The projection of `(z, 0)` onto the graph of a closed operator `T` has the form `(u, T u)`,
-with `⟪z - u, v⟫ = ⟪T u, T v⟫` for every `v` in the domain of `T`. -/
+/-- The projection of $`(z, 0)` onto the graph of a closed operator {lean}`T` has the form
+$`(u, T(u))`, with $`\langle z - u, v\rangle = \langle T(u), T(v)\rangle` for every $`v` in the
+domain of {lean}`T`. -/
 theorem IsClosed.exists_inner_sub_eq_inner_map {T : E →ₗ.[𝕜] F} (hT : T.IsClosed) (z : E) :
     ∃ u : T.domain, ∀ v : T.domain, ⟪z - (u : E), (v : E)⟫ = ⟪T u, T v⟫ := by
   let e := WithLp.prodContinuousLinearEquiv 2 𝕜 E F

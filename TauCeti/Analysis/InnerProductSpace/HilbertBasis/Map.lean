@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 
+set_option doc.verso true
+
 /-!
 # Transporting Hilbert bases by linear isometric equivalences
 
-This file adds the Hilbert-basis analogue of `Basis.map`: a Hilbert basis of a Hilbert space
-can be transported across a linear isometric equivalence. It follows Mathlib's
-`OrthonormalBasis.map` API for transporting orthonormal bases. A typical use is moving a weighted
-orthogonal-polynomial basis across the isometry between the weighted and unweighted `L²` spaces.
+This file adds the Hilbert-basis analogue of {name (full := Module.Basis.map)}`Basis.map`: a Hilbert
+basis of a Hilbert space can be transported across a linear isometric equivalence. It follows
+Mathlib's {name}`OrthonormalBasis.map` API for transporting orthonormal bases. A typical use is
+moving a weighted orthogonal-polynomial basis across the isometry between the weighted and
+unweighted $`L^2` spaces.
 
 The API is intentionally small: the representation equality and pointwise simp lemmas expose the
 transport, while Mathlib's existing Hilbert-basis coordinate and Parseval lemmas supply the derived
@@ -33,13 +36,14 @@ protected noncomputable def mapₗᵢ (b : HilbertBasis ι 𝕜 E) (e : E ≃ₗ
     HilbertBasis ι 𝕜 F :=
   ofRepr (e.symm.trans b.repr)
 
-/-- The coordinate representation of `b.mapₗᵢ e` is `b.repr` after applying `e.symm`. -/
+/-- The coordinate representation of {lean}`b.mapₗᵢ e` is {lean}`b.repr` after applying
+{lean}`e.symm`. -/
 @[simp]
 theorem repr_mapₗᵢ (b : HilbertBasis ι 𝕜 E) (e : E ≃ₗᵢ[𝕜] F) :
     (b.mapₗᵢ e).repr = e.symm.trans b.repr :=
   (rfl)
 
-/-- The `i`th vector of the transported basis is the image of the `i`th vector. -/
+/-- The {lean}`i`th vector of the transported basis is the image of the {lean}`i`th vector. -/
 @[simp]
 theorem mapₗᵢ_apply (b : HilbertBasis ι 𝕜 E) (e : E ≃ₗᵢ[𝕜] F) (i : ι) :
     b.mapₗᵢ e i = e (b i) := by
@@ -47,7 +51,7 @@ theorem mapₗᵢ_apply (b : HilbertBasis ι 𝕜 E) (e : E ≃ₗᵢ[𝕜] F) (
   simp only [← HilbertBasis.repr_symm_single, repr_mapₗᵢ, LinearIsometryEquiv.symm_trans,
     LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.symm_symm]
 
-/-- Function-level form of `HilbertBasis.mapₗᵢ_apply`. -/
+/-- Function-level form of {name}`HilbertBasis.mapₗᵢ_apply`. -/
 @[simp]
 theorem coe_mapₗᵢ (b : HilbertBasis ι 𝕜 E) (e : E ≃ₗᵢ[𝕜] F) :
     ⇑(b.mapₗᵢ e) = e ∘ b :=

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion.HilbertSum
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.HilbertBasis
 
+set_option doc.verso true
+
 /-!
 # Countable Hilbert sums of copies of a Hilbert space
 

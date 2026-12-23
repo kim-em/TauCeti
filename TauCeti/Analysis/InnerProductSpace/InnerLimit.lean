@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak limits of bounded families from a dense set of test vectors
 
-Let `u i` be vectors of a real inner product space, eventually bounded by `C` along a nontrivial
-filter `l`. If the inner products `⟪u i, d⟫` converge along `l` for every `d` in a dense set `D`,
-then they converge for every vector `g`: near `g` lies some `d ∈ D`, and `⟪u i, g - d⟫` is at most
-`C ‖g - d‖` (`TauCeti.abs_inner_sub_inner_le_of_norm_le`). This is
-`TauCeti.exists_tendsto_inner_of_dense`. In a Hilbert space the limit is the inner product with a
-vector `w` of norm at most `C`, by the Fréchet–Riesz theorem
-(`TauCeti.exists_norm_le_forall_tendsto_inner`): the family converges weakly to `w`.
+Let $`u(i)` be vectors of a real inner product space, eventually bounded by $`C` along a nontrivial
+filter $`l`. If the inner products $`\langle u(i), d \rangle` converge along $`l` for every $`d` in
+a dense set $`D`, then they converge for every vector $`g`: near $`g` lies some $`d \in D`, and
+$`\langle u(i), g - d \rangle` is at most $`C \|g - d\|`
+({forward}`TauCeti.abs_inner_sub_inner_le_of_norm_le`). This is
+{forward}`TauCeti.exists_tendsto_inner_of_dense`. In a Hilbert space the limit is the inner product
+with a vector $`w` of norm at most $`C`, by the Fréchet–Riesz theorem
+({forward}`TauCeti.exists_norm_le_forall_tendsto_inner`): the family converges weakly to $`w`.
 
 Such limits identify, for instance, the values of weakly continuous representatives of weak
 solutions of evolution equations, which are first controlled only against smooth test vectors.
@@ -31,8 +35,9 @@ namespace TauCeti
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- Moving the second argument of a real inner product from `d` to `g` changes the inner product
-by at most `C δ` if the first argument has norm at most `C` and `dist g d ≤ δ`. -/
+/-- Moving the second argument of a real inner product from {lean}`d` to {lean}`g` changes the inner
+product by at most $`C \delta` if the first argument has norm at most {lean}`C` and
+{lean}`dist g d ≤ δ`. -/
 theorem abs_inner_sub_inner_le_of_norm_le {x g d : H} {C δ : ℝ} (hx : ‖x‖ ≤ C)
     (hgd : dist g d ≤ δ) : |⟪x, g⟫ - ⟪x, d⟫| ≤ C * δ := by
   rw [← inner_sub_right]
@@ -40,9 +45,9 @@ theorem abs_inner_sub_inner_le_of_norm_le {x g d : H} {C δ : ℝ} (hx : ‖x‖
     (mul_le_mul hx ?_ (norm_nonneg _) ((norm_nonneg _).trans hx))
   rwa [← dist_eq_norm]
 
-/-- If vectors `u i` of a real inner product space are eventually bounded by `C` along a nontrivial
-filter `l`, and `⟪u i, d⟫` converges along `l` for every `d` in a dense set, then `⟪u i, g⟫`
-converges along `l` for every `g`. -/
+/-- If vectors $`u(i)` of a real inner product space are eventually bounded by {lean}`C` along a
+nontrivial filter {lean}`l`, and $`\langle u(i), d \rangle` converges along {lean}`l` for every $`d`
+in a dense set, then $`\langle u(i), g \rangle` converges along {lean}`l` for every {lean}`g`. -/
 theorem exists_tendsto_inner_of_dense {ι : Type*} {l : Filter ι} [l.NeBot] {u : ι → H}
     {C : ℝ} (hC : ∀ᶠ i in l, ‖u i‖ ≤ C) {D : Set H} (hD : Dense D)
     (hlim : ∀ d ∈ D, ∃ L, Tendsto (fun i ↦ ⟪u i, d⟫) l (𝓝 L)) (g : H) :
@@ -66,10 +71,11 @@ theorem exists_tendsto_inner_of_dense {ι : Type*} {l : Filter ι} [l.NeBot] {u 
 
 variable [CompleteSpace H]
 
-/-- **Weak limits from a dense set.** Let vectors `u i` of a real Hilbert space `H` be eventually
-bounded by `C` along a nontrivial filter `l`. If `⟪u i, d⟫` converges along `l` for every `d` in a
-dense subset of `H`, then there is a vector `w` with `‖w‖ ≤ C` such that `⟪u i, g⟫ → ⟪w, g⟫` along
-`l` for every `g ∈ H`. -/
+/-- *Weak limits from a dense set.* Let vectors $`u(i)` of a real Hilbert space {lean}`H` be
+eventually bounded by {lean}`C` along a nontrivial filter {lean}`l`. If $`\langle u(i), d \rangle`
+converges along {lean}`l` for every $`d` in a dense subset of {lean}`H`, then there is a vector $`w`
+with $`\|w\| \le C` such that $`\langle u(i), g \rangle \to \langle w, g \rangle` along {lean}`l`
+for every $`g \in H`. -/
 theorem exists_norm_le_forall_tendsto_inner {ι : Type*} {l : Filter ι} [l.NeBot] {u : ι → H}
     {C : ℝ} (hC : ∀ᶠ i in l, ‖u i‖ ≤ C) {D : Set H} (hD : Dense D)
     (hlim : ∀ d ∈ D, ∃ L, Tendsto (fun i ↦ ⟪u i, d⟫) l (𝓝 L)) :

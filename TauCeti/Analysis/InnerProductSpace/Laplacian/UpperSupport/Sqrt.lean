@@ -9,20 +9,22 @@ public import TauCeti.Analysis.InnerProductSpace.Laplacian.UpperSupport.Basic
 import TauCeti.Analysis.Normed.Module.SqrtExpansion
 import TauCeti.Analysis.Normed.Module.Ball
 
+set_option doc.verso true
+
 /-!
 # Smooth touching upper supports from square-root inequalities
 
-One-sided quadratic expansions for scalar functions `F j`, together with `f ≤ √(F j)` near a
-point, give a smooth local upper support touching `f` there. The scales only need to tend to
+One-sided quadratic expansions for scalar functions $`F_j`, together with $`f \le \sqrt{F j}` near a
+point, give a smooth local upper support touching $`f` there. The scales only need to tend to
 the positive contact value; they are eventually positive without a separate lower-bound
 hypothesis. Scaled linear bounds control the derivative norm at the contact point, and a
 convergent bound on the normalized bilinear trace controls the Laplacian there. The full
 negative rank-one contribution to that trace is retained. The family may use any nontrivial
-filter, and no differentiability of `f` or `F j` is assumed.
+filter, and no differentiability of $`f` or $`F_j` is assumed.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 3.27–3.29:
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 3.27–3.29:
   the Euclidean analytic step for distance support barriers used in localization.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -122,9 +124,9 @@ end OperatorBounds
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-/-- One-sided square-root upper expansions yield a smooth touching local upper support.
-At `x₀` its derivative norm is at most `M` and its Laplacian is at most `Λ + ε`; the normalized
-trace bound retains the full rank-one subtraction. -/
+/-- One-sided square-root upper expansions yield a smooth touching local upper support. At
+{lean}`x₀` its derivative norm is at most {lean}`M` and its Laplacian is at most
+$`\Lambda + \varepsilon`; the normalized trace bound retains the full rank-one subtraction. -/
 theorem exists_contDiff_apply_eq_ge_norm_fderiv_le_laplacian_le_of_le_sqrt
     {κ : Type*} {l : Filter κ} [l.NeBot] (f : E → ℝ) (x₀ : E)
     (F : κ → E → ℝ) (c b : κ → ℝ) (L : κ → E →L[ℝ] ℝ)

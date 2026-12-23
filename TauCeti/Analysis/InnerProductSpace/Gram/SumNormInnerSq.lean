@@ -11,43 +11,50 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Data.Finset.CastCard
 import TauCeti.Analysis.InnerProductSpace.Gram.RowSum
 import TauCeti.Analysis.Matrix.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squared entries of a Gram matrix
 
-For a finite family `x : ι → E` in an inner product space over `𝕜` (`ℝ` or `ℂ`), the sum
-`∑ i, ∑ j, ‖⟪x i, x j⟫‖²` of the squared entries of its Gram matrix is bounded below in terms of
-the squared norms of the family, `(∑ i, ‖x i‖²)² ≤ d ∑ i, ∑ j, ‖⟪x i, x j⟫‖²`, and bounded above
-by the near-orthogonality of a family of unit vectors. Together they give the Welch bound for a
-nonempty family of `n` unit vectors with `‖⟪x i, x j⟫‖ ≤ α` for `i ≠ j` in a space of finite
-dimension `d`: `n ≤ d (1 + (n - 1) α²)`.
+For a finite family $`x : \iota \to E` in an inner product space over $`\mathbb{k}` ($`\mathbb{R}`
+or $`\mathbb{C}`), the sum $`\sum_i \sum_j \|\langle x(i), x(j)\rangle\|^2` of the squared entries
+of its Gram matrix is bounded below in terms of the squared norms of the family,
+$`\left(\sum_i \|x(i)\|^2\right)^2 \le d \sum_i \sum_j \|\langle x(i), x(j)\rangle\|^2`, and bounded
+above by the near-orthogonality of a family of unit vectors. Together they give the Welch bound for
+a nonempty family of $`n` unit vectors with $`\|\langle x(i), x(j)\rangle\| \le \alpha` for
+$`i \ne j` in a space of finite dimension $`d`: $`n \le d (1 + (n - 1) \alpha^2)`.
 
 ## Main statements
 
-* `Matrix.sum_sum_norm_inner_designCol_sq`, `Matrix.sq_sum_norm_designCol_sq_le`: the Gram
-  matrices `Aᴴ A` and `A Aᴴ` have the same squared entry sum, and
-  `(∑ j ‖a_j‖²)² ≤ m ∑ j, ∑ k |⟪a_j, a_k⟫|²` for the columns `a_j ∈ 𝕜ᵐ` of `A`.
-* `Matrix.sum_sum_norm_mul_conjTranspose_sub_smul_one_sq`: the squared entry sum of
-  `A Aᴴ - c I` in terms of the inner products and the norms of the columns of `A`.
-* `TauCeti.sq_sum_norm_sq_le_finrank_mul_sum_sum_norm_inner_sq`:
-  `(∑ i, ‖x i‖²)² ≤ d ∑ i, ∑ j, ‖⟪x i, x j⟫‖²`.
-* `TauCeti.sum_sum_norm_inner_sq_le_of_norm_inner_le`: for vectors of norm at most `1` with
-  `‖⟪x i, x j⟫‖ ≤ α` for `i ≠ j`, `∑ i, ∑ j, ‖⟪x i, x j⟫‖² ≤ n (1 + (n - 1) α²)`.
-* `TauCeti.card_le_finrank_mul_one_add_mul_sq`: the Welch bound `n ≤ d (1 + (n - 1) α²)`.
+* {forward}`Matrix.sum_sum_norm_inner_designCol_sq`, {forward}`Matrix.sq_sum_norm_designCol_sq_le`:
+  the Gram matrices $`A^H A` and $`A A^H` have the same squared entry sum, and
+  $`\left(\sum_j \|a_j\|^2\right)^2 \le m \sum_j \sum_k |\langle a_j, a_k\rangle|^2` for the columns
+  $`a_j \in \mathbb{k}^m` of $`A`.
+* {forward}`Matrix.sum_sum_norm_mul_conjTranspose_sub_smul_one_sq`: the squared entry sum of
+  $`A A^H - c I` in terms of the inner products and the norms of the columns of $`A`.
+* {forward}`TauCeti.sq_sum_norm_sq_le_finrank_mul_sum_sum_norm_inner_sq`:
+  $`\left(\sum_i \|x(i)\|^2\right)^2 \le d \sum_i \sum_j \|\langle x(i), x(j)\rangle\|^2`.
+* {forward}`TauCeti.sum_sum_norm_inner_sq_le_of_norm_inner_le`: for vectors of norm at most $`1`
+  with $`\|\langle x(i), x(j)\rangle\| \le \alpha` for $`i \ne j`,
+  $`\sum_i \sum_j \|\langle x(i), x(j)\rangle\|^2 \le n (1 + (n - 1) \alpha^2)`.
+* {forward}`TauCeti.card_le_finrank_mul_one_add_mul_sq`: the Welch bound
+  $`n \le d (1 + (n - 1) \alpha^2)`.
 
 ## Implementation notes
 
-The matrix inequality compares the traces of `A Aᴴ` and `(A Aᴴ)²` by Cauchy–Schwarz, following
+The matrix inequality compares the traces of $`A A^H` and $`(A A^H)^2` by Cauchy–Schwarz, following
 the proof of Foucart–Rauhut, Theorem 5.7. The inequality for a family is the matrix inequality in
 the coordinates of an orthonormal basis: the coordinate vectors of the family are the columns of a
-`d × n` matrix. The coherence bounds of
-`TauCeti.Analysis.Matrix.Coherence` are the special case of the columns of a matrix.
+$`d \times n` matrix. The coherence bounds of {module -checked}`TauCeti.Analysis.Matrix.Coherence`
+are the special case of the columns of a matrix.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Applied and
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Applied and
   Numerical Harmonic Analysis, Birkhäuser, 2013, Theorem 5.7, p. 114.
-* L. R. Welch, *Lower bounds on the maximum cross correlation of signals*,
+* L. R. Welch, _Lower bounds on the maximum cross correlation of signals_,
   IEEE Trans. Inform. Theory 20 (1974), 397–399.
 -/
 
@@ -62,8 +69,8 @@ namespace Matrix
 
 variable {𝕜 m ι : Type*} [RCLike 𝕜] [Fintype m] [Fintype ι]
 
-/-- The squared norms of the inner products of the columns of `A` sum to the squared norms of the
-entries of `A Aᴴ`: the Gram matrices `Aᴴ A` and `A Aᴴ` have the same squared entry sum. -/
+/-- The squared norms of the inner products of the columns of {lean}`A` sum to the squared norms of
+the entries of $`A A^H`: the Gram matrices $`A^H A` and $`A A^H` have the same squared entry sum. -/
 theorem sum_sum_norm_inner_designCol_sq (A : Matrix m ι 𝕜) :
     ∑ j, ∑ k, ‖⟪A.designCol j, A.designCol k⟫_𝕜‖ ^ 2 = ∑ p, ∑ q, ‖(A * Aᴴ) p q‖ ^ 2 := by
   -- The inner products of the columns are the entries of `Aᴴ * A`.
@@ -74,8 +81,8 @@ theorem sum_sum_norm_inner_designCol_sq (A : Matrix m ι 𝕜) :
     conjTranspose_conjTranspose, Matrix.mul_assoc]
   rw [trace_mul_comm Aᴴ, Matrix.mul_assoc, Matrix.mul_assoc]
 
-/-- The squared column norms and the inner products of the columns of `A : Matrix m ι 𝕜` satisfy
-`(∑ j ‖a_j‖²)² ≤ m ∑ j, ∑ k |⟪a_j, a_k⟫|²`. -/
+/-- The squared column norms and the inner products of the columns of {lean}`A : Matrix m ι 𝕜`
+satisfy $`\left(\sum_j \|a_j\|^2\right)^2 \le m \sum_j \sum_k |\langle a_j, a_k\rangle|^2`. -/
 theorem sq_sum_norm_designCol_sq_le (A : Matrix m ι 𝕜) :
     (∑ j, ‖A.designCol j‖ ^ 2) ^ 2 ≤
       Fintype.card m * ∑ j, ∑ k, ‖⟪A.designCol j, A.designCol k⟫_𝕜‖ ^ 2 := by
@@ -96,8 +103,9 @@ theorem sq_sum_norm_designCol_sq_le (A : Matrix m ι 𝕜) :
         exact single_le_sum (f := fun q ↦ ‖(A * Aᴴ) p q‖ ^ 2) (fun _ _ ↦ by positivity)
           (mem_univ p)
 
-/-- For a real `c`, the squared entries of `A Aᴴ - c I` sum to
-`∑ j, ∑ k |⟪a_j, a_k⟫|² - 2 c ∑ j ‖a_j‖² + c² m` for the columns `a_j ∈ 𝕜ᵐ` of `A`. -/
+/-- For a real {lean}`c`, the squared entries of $`A A^H - c I` sum to
+$`\sum_j \sum_k |\langle a_j, a_k\rangle|^2 - 2 c \sum_j \|a_j\|^2 + c^2 m` for the columns
+$`a_j \in \mathbb{k}^m` of {lean}`A`. -/
 theorem sum_sum_norm_mul_conjTranspose_sub_smul_one_sq [DecidableEq m] (A : Matrix m ι 𝕜)
     (c : ℝ) :
     ∑ p, ∑ q, ‖(A * Aᴴ - c • (1 : Matrix m m 𝕜)) p q‖ ^ 2 =
@@ -136,8 +144,8 @@ namespace TauCeti
 
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [Fintype ι]
 
-/-- For a finite family `x` in an inner product space of finite dimension `d`,
-`(∑ i, ‖x i‖²)² ≤ d ∑ i, ∑ j, ‖⟪x i, x j⟫‖²`. -/
+/-- For a finite family {lean}`x` in an inner product space of finite dimension $`d`,
+$`\left(\sum_i \|x(i)\|^2\right)^2 \le d \sum_i \sum_j \|\langle x(i), x(j)\rangle\|^2`. -/
 theorem sq_sum_norm_sq_le_finrank_mul_sum_sum_norm_inner_sq [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] (x : ι → E) :
     (∑ i, ‖x i‖ ^ 2) ^ 2 ≤ finrank 𝕜 E * ∑ i, ∑ j, ‖⟪x i, x j⟫_𝕜‖ ^ 2 := by
@@ -150,8 +158,8 @@ theorem sq_sum_norm_sq_le_finrank_mul_sum_sum_norm_inner_sq [NormedAddCommGroup 
   simpa only [hA, LinearIsometryEquiv.norm_map, LinearIsometryEquiv.inner_map_map,
     Fintype.card_fin] using A.sq_sum_norm_designCol_sq_le
 
-/-- For `n` vectors of norm at most `1` with `‖⟪x i, x j⟫‖ ≤ α` for `i ≠ j`, the squared entries
-of the Gram matrix sum to at most `n (1 + (n - 1) α²)`. -/
+/-- For $`n` vectors of norm at most $`1` with $`\|\langle x(i), x(j)\rangle\| \le \alpha` for
+$`i \ne j`, the squared entries of the Gram matrix sum to at most $`n (1 + (n - 1) \alpha^2)`. -/
 theorem sum_sum_norm_inner_sq_le_of_norm_inner_le [SeminormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {x : ι → E} (hx : ∀ i, ‖x i‖ ≤ 1) {α : ℝ}
     (hxα : ∀ i j, i ≠ j → ‖⟪x i, x j⟫_𝕜‖ ≤ α) :
@@ -170,9 +178,10 @@ theorem sum_sum_norm_inner_sq_le_of_norm_inner_le [SeminormedAddCommGroup E]
     _ = ((Fintype.card ι : ℝ) - 1) * α ^ 2 := by
         rw [nsmul_eq_mul, Finset.cast_card_erase_of_mem (Finset.mem_univ i), Finset.card_univ]
 
-/-- **The Welch bound** for a family: `n` unit vectors with `‖⟪x i, x j⟫‖ ≤ α` for `i ≠ j` in a
-space of finite dimension `d` satisfy `n ≤ d (1 + (n - 1) α²)`. The family must be nonempty: for
-the empty family the right-hand side can be negative. -/
+/-- *The Welch bound* for a family: $`n` unit vectors with
+$`\|\langle x(i), x(j)\rangle\| \le \alpha` for $`i \ne j` in a space of finite dimension $`d`
+satisfy $`n \le d (1 + (n - 1) \alpha^2)`. The family must be nonempty: for the empty family the
+right-hand side can be negative. -/
 theorem card_le_finrank_mul_one_add_mul_sq [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [FiniteDimensional 𝕜 E] [Nonempty ι] {x : ι → E} (hx : ∀ i, ‖x i‖ = 1) {α : ℝ}
     (hxα : ∀ i j, i ≠ j → ‖⟪x i, x j⟫_𝕜‖ ≤ α) :

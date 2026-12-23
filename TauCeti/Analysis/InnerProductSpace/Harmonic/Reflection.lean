@@ -17,6 +17,9 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.Analysis.Sobolev.WeakDeriv.MeasurePreserving
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz reflection principle
@@ -27,83 +30,91 @@ functions continuous up to the hyperplane.
 
 ## The weak form
 
-Let `H = normalHalfSpace a = {x | a < x.fst}` in the Euclidean product `ℝ × E`, let
-`ρ (t, y) = (2a - t, y)` be the reflection in its boundary hyperplane `{a} × E`, and let `U` be an
-open set with `ρ U ⊆ U`. Suppose `w` is weakly harmonic on `U ∩ H`, vanishes off `H`, and vanishes
-on the flat part `U ∩ {a} × E` of the boundary of `U ∩ H` in the Sobolev sense: `w` is weakly
-differentiable on all of `U`, with a weak gradient `G` vanishing off `H`. Then the odd reflection
+Let $`H` = {name}`TauCeti.normalHalfSpace` of $`a`, that is $`H = \{(t, y) \mid a < t\}` in the
+Euclidean product $`\mathbb{R} \times E`, let $`\rho (t, y) = (2a - t, y)` be the reflection in its
+boundary hyperplane $`\{a\} \times E`, and let $`U` be an open set with $`\rho U \subseteq U`.
+Suppose $`w` is weakly harmonic on $`U \cap H`, vanishes off $`H`, and vanishes on the flat part
+$`U \cap \{a\} \times E` of the boundary of $`U \cap H` in the Sobolev sense: $`w` is weakly
+differentiable on all of $`U`, with a weak gradient $`G` vanishing off $`H`. Then the odd reflection
 
-`x ↦ w x - w (ρ x)`
+$`x \mapsto w(x) - w(\rho(x))`
 
-is weakly harmonic on all of `U`; for this, only the condition on `G` is needed. By Weyl's lemma
-the odd reflection agrees almost everywhere with a harmonic function `h` on `U`. This `h` is odd
-under `ρ`, and on `U ∩ H` it agrees almost everywhere with `w`, and `∇h` with `G`.
+is weakly harmonic on all of $`U`; for this, only the condition on $`G` is needed. By Weyl's lemma
+the odd reflection agrees almost everywhere with a harmonic function $`h` on $`U`. This $`h` is odd
+under $`\rho`, and on $`U \cap H` it agrees almost everywhere with $`w`, and $`\nabla h` with $`G`.
 
-This is the classical Schwarz reflection principle for harmonic functions in `ℝⁿ`, in the weak
-form that boundary regularity uses. A weak solution of the Dirichlet problem on a half-ball,
+This is the classical Schwarz reflection principle for harmonic functions in $`\mathbb{R}^n`, in the
+weak form that boundary regularity uses. A weak solution of the Dirichlet problem on a half-ball,
 with zero boundary values on the flat part, becomes after reflection a harmonic function on the
 whole ball. Estimates for harmonic functions on balls, such as the Campanato decay estimates of
-`TauCeti.Analysis.InnerProductSpace.Harmonic.Decay`, can then be applied on balls centred on the
-flat boundary.
+{module}`TauCeti.Analysis.InnerProductSpace.Harmonic.Decay`, can then be applied on balls centred on
+the flat boundary.
 
 ## The classical form
 
-Let `ρ` be the reflection in the hyperplane `⟪y, ν⟫ = c` of a finite-dimensional real inner product
-space, `ν ≠ 0`, and let `Ω` be an open set with `ρ Ω ⊆ Ω`. If `v` is harmonic on the part of `Ω`
-above the hyperplane, continuous up to the hyperplane from above, and zero on the part of `Ω` in the
-hyperplane, then its odd reflection, equal to `v` on and above the hyperplane and to `-v ∘ ρ` below
-it, is harmonic on `Ω` (`TauCeti.harmonicOnNhd_ite_neg_comp_hyperplaneReflection`). Nothing is
-assumed of `v` near the hyperplane beyond continuity, which is the form in which classical
-solutions of the Dirichlet problem, given by Perron's method or a Poisson integral, are known to
-attain zero boundary values on a flat boundary portion.
+Let $`\rho` be the reflection in the hyperplane $`\langle y, \nu \rangle = c` of a
+finite-dimensional real inner product space, $`\nu \ne 0`, and let $`\Omega` be an open set with
+$`\rho \Omega \subseteq \Omega`. If $`v` is harmonic on the part of $`\Omega` above the hyperplane,
+continuous up to the hyperplane from above, and zero on the part of $`\Omega` in the hyperplane,
+then its odd reflection, equal to $`v` on and above the hyperplane and to $`-v \circ \rho` below it,
+is harmonic on $`\Omega` ({forward}`TauCeti.harmonicOnNhd_ite_neg_comp_hyperplaneReflection`).
+Nothing is assumed of $`v` near the hyperplane beyond continuity, which is the form in which
+classical solutions of the Dirichlet problem, given by Perron's method or a Poisson integral, are
+known to attain zero boundary values on a flat boundary portion.
 
-With `Ω` the whole space, the odd reflection of a function bounded and harmonic on the open
+With $`\Omega` the whole space, the odd reflection of a function bounded and harmonic on the open
 half-space, continuous up to the hyperplane and zero on it, is bounded and harmonic everywhere, so
 constant by Liouville's theorem, and hence zero
-(`TauCeti.eqOn_zero_of_harmonicOnNhd_halfSpace_of_isBounded_of_eq_zero`). This is the uniqueness
-of bounded solutions of the Dirichlet problem on a half-space.
+({forward}`TauCeti.eqOn_zero_of_harmonicOnNhd_halfSpace_of_isBounded_of_eq_zero`). This is the
+uniqueness of bounded solutions of the Dirichlet problem on a half-space.
 
 ## The argument
 
-For the weak form, given a test function `φ` on `U`, change variables by `ρ` in the second term:
-`∫ Δφ (w - w ∘ ρ) = ∫ Δψ w` with `ψ = φ - φ ∘ ρ`, since the Laplacian commutes with the isometry
-`ρ`. Integrating by parts on `U` gives `-∫ ⟪∇ψ, G⟫`, and it remains to show this vanishes. Now
-`ψ` vanishes on the hyperplane, because `ρ` fixes it pointwise, but `ψ` is not supported in `H`,
-so weak harmonicity on `U ∩ H` does not apply to it directly. Instead it applies to `η_n ψ`, with
-`η_n` the boundary cutoffs `TauCeti.normalCutoff a (n + 1)`, giving
-`∫ η_n ⟪∇ψ, G⟫ + ∫ ψ ⟪∇η_n, G⟫ = 0`. As `n → ∞` the first integral tends to `∫ ⟪∇ψ, G⟫`, because
-`G` vanishes off `H`. The second tends to zero, because `ψ` vanishes on the hyperplane
-(`TauCeti.tendsto_integral_mul_fderiv_normalCutoff_apply`). This is the cutoff argument of
-Brezis, Lemma 9.2, used in `TauCeti.Analysis.Sobolev.Trace.Reflection` for the even reflection.
+For the weak form, given a test function $`\varphi` on $`U`, change variables by $`\rho` in the
+second term: $`\int \Delta\varphi \, (w - w \circ \rho) = \int \Delta\psi \, w` with
+$`\psi = \varphi - \varphi \circ \rho`, since the Laplacian commutes with the isometry $`\rho`.
+Integrating by parts on $`U` gives $`-\int \langle \nabla\psi, G \rangle`, and it remains to show
+this vanishes. Now $`\psi` vanishes on the hyperplane, because $`\rho` fixes it pointwise, but
+$`\psi` is not supported in $`H`, so weak harmonicity on $`U \cap H` does not apply to it directly.
+Instead it applies to $`\eta_n \psi`, with $`\eta_n` the boundary cutoffs
+{forward_lean}`TauCeti.normalCutoff a (n + 1)`, giving
+$`\int \eta_n \langle \nabla\psi, G \rangle + \int \psi \langle \nabla\eta_n, G \rangle = 0`. As
+$`n \to \infty` the first integral tends to $`\int \langle \nabla\psi, G \rangle`, because $`G`
+vanishes off $`H`. The second tends to zero, because $`\psi` vanishes on the hyperplane
+({name}`TauCeti.tendsto_integral_mul_fderiv_normalCutoff_apply`). This is the cutoff argument of
+Brezis, Lemma 9.2, used in the trace reflection module of the Sobolev library for the even
+reflection.
 
-For the classical form it suffices, by locality, to show that the odd reflection `w` of `v` is
-harmonic on a ball `B` centred on the hyperplane, with closure in `Ω`. The function `w` is
-continuous on the closed ball and odd under `ρ`. Let `h` be the harmonic function on `B` with
-boundary values `w` (`TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`). Then
-`-h ∘ ρ` solves the same Dirichlet problem, so `h` is odd by uniqueness, and vanishes on the
-hyperplane. On the upper half of `B`, `h` and `v` are harmonic, continuous up to the boundary and
-agree on it, so they agree by the maximum principle
-(`TauCeti.eqOn_closure_of_laplacian_eq_of_eqOn_frontier`); by oddness `h = w` on all of `B`.
+For the classical form it suffices, by locality, to show that the odd reflection $`w` of $`v` is
+harmonic on a ball $`B` centred on the hyperplane, with closure in $`\Omega`. The function $`w` is
+continuous on the closed ball and odd under $`\rho`. Let $`h` be the harmonic function on $`B` with
+boundary values $`w`
+({name}`TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`). Then
+$`-h \circ \rho` solves the same Dirichlet problem, so $`h` is odd by uniqueness, and vanishes on
+the hyperplane. On the upper half of $`B`, $`h` and $`v` are harmonic, continuous up to the boundary
+and agree on it, so they agree by the maximum principle
+({name}`TauCeti.eqOn_closure_of_laplacian_eq_of_eqOn_frontier`); by oddness $`h = w` on all of $`B`.
 
 ## Main declarations
 
-* `TauCeti.WeaklyHarmonicOn.sub_comp_normalReflection`: the odd reflection of a function weakly
-  harmonic on `U ∩ H`, weakly differentiable on `U` with weak gradient vanishing off `H`, is weakly
-  harmonic on `U`.
-* `TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_of_inf_normalHalfSpace`: if such a function
-  also vanishes off `H`, it agrees almost everywhere on `U ∩ H` with a harmonic function on `U`
-  that is odd under `ρ`, and its weak gradient agrees there with the classical gradient.
-* `TauCeti.harmonicOnNhd_ite_neg_comp_hyperplaneReflection`: the classical form, the odd reflection
-  of a harmonic function continuous up to the hyperplane and zero on it is harmonic.
-* `TauCeti.eqOn_zero_of_harmonicOnNhd_halfSpace_of_isBounded_of_eq_zero`: Liouville's theorem on
-  a half-space, a bounded harmonic function continuous up to the hyperplane and zero on it
-  vanishes.
+* {forward}`TauCeti.WeaklyHarmonicOn.sub_comp_normalReflection`: the odd reflection of a function
+  weakly harmonic on $`U \cap H`, weakly differentiable on $`U` with weak gradient vanishing off
+  $`H`, is weakly harmonic on $`U`.
+* {forward}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_of_inf_normalHalfSpace`: if such a
+  function also vanishes off $`H`, it agrees almost everywhere on $`U \cap H` with a harmonic
+  function on $`U` that is odd under $`\rho`, and its weak gradient agrees there with the classical
+  gradient.
+* {forward}`TauCeti.harmonicOnNhd_ite_neg_comp_hyperplaneReflection`: the classical form, the odd
+  reflection of a harmonic function continuous up to the hyperplane and zero on it is harmonic.
+* {forward}`TauCeti.eqOn_zero_of_harmonicOnNhd_halfSpace_of_isBounded_of_eq_zero`: Liouville's
+  theorem on a half-space, a bounded harmonic function continuous up to the hyperplane and zero on
+  it vanishes.
 
 ## References
 
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137: the
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137: the
   Schwarz reflection principle for harmonic functions continuous up to the hyperplane.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Lemma 9.2.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Lemma 9.2.
 -/
 
 public section
@@ -117,8 +128,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {a : ℝ} {U : Opens (WithLp 2 (ℝ × E))}
   {w : WithLp 2 (ℝ × E) → ℝ} {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
 
-/-- The pairing of the weak gradient with the gradient of a test function on `U` vanishing on the
-hyperplane `{a} × E` is zero, when `w` is weakly harmonic on `U ∩ H` and `G` vanishes off `H`. -/
+/-- The pairing of the weak gradient with the gradient of a test function on {lean}`U` vanishing on
+the hyperplane $`\{a\} \times E` is zero, when {lean}`w` is weakly harmonic on $`U \cap H` and
+{lean}`G` vanishes off $`H`. -/
 private theorem integral_fderiv_apply_eq_zero
     (hharm : WeaklyHarmonicOn volume (U ⊓ normalHalfSpace a) w)
     (hw : HasWeakFDerivOn volume U w fun x => innerSL ℝ (G x))
@@ -182,12 +194,13 @@ private theorem integral_fderiv_apply_eq_zero
     simpa [hsplit] using hlayer'.neg
   exact tendsto_nhds_unique hcut hcut'
 
-/-- **The Schwarz reflection principle, weak form.** Let `U` be an open set mapped into itself by
-the reflection `ρ` in the hyperplane `{a} × E`, and let `w` be weakly harmonic on `U ∩ H`, where
-`H = {x | a < x.fst}`. Suppose that `w` is weakly differentiable on all of `U`, with weak gradient
-`G` vanishing almost everywhere on `U` off `H`; for instance, `w` has zero trace on the flat
-boundary `U ∩ {a} × E` and is extended by zero off `H`. Then the odd reflection
-`x ↦ w x - w (ρ x)` is weakly harmonic on `U`. -/
+/-- *The Schwarz reflection principle, weak form.* Let {lean}`U` be an open set mapped into itself
+by the reflection $`\rho` in the hyperplane $`\{a\} \times E`, and let {lean}`w` be weakly harmonic
+on $`U \cap H`, where $`H = \{(t, y) \mid a < t\}`. Suppose that {lean}`w` is weakly differentiable
+on all of {lean}`U`, with weak gradient {lean}`G` vanishing almost everywhere on {lean}`U` off $`H`;
+for instance, {lean}`w` has zero trace on the flat boundary $`U \cap \{a\} \times E` and is extended
+by zero off $`H`. Then the odd reflection $`x \mapsto w(x) - w(\rho(x))` is weakly harmonic on
+{lean}`U`. -/
 theorem WeaklyHarmonicOn.sub_comp_normalReflection
     (hharm : WeaklyHarmonicOn volume (U ⊓ normalHalfSpace a) w)
     (hU : MapsTo (normalReflection E a) U U)
@@ -244,13 +257,14 @@ theorem WeaklyHarmonicOn.sub_comp_normalReflection
         rw [hw'.integral_laplacian_smul_eq_neg_integral_inner, neg_eq_zero]
         simpa only [inner_gradient_left] using hzero
 
-/-- **The Schwarz reflection principle.** Let `U` be an open set mapped into itself by the
-reflection `ρ` in the hyperplane `{a} × E`, and let `w` be weakly harmonic on `U ∩ H`, where
-`H = {x | a < x.fst}`, and zero almost everywhere on `U` off `H`. Suppose that `w` is weakly
-differentiable on all of `U`, with weak gradient `G` vanishing almost everywhere on `U` off `H`,
-so that `w` vanishes on the flat boundary `U ∩ {a} × E` in the Sobolev sense. Then there is a
-function `h` harmonic on `U` and odd under `ρ` that agrees almost everywhere on `U ∩ H` with `w`,
-and whose gradient agrees almost everywhere on `U ∩ H` with `G`. -/
+/-- *The Schwarz reflection principle.* Let {lean}`U` be an open set mapped into itself by the
+reflection $`\rho` in the hyperplane $`\{a\} \times E`, and let {lean}`w` be weakly harmonic on
+$`U \cap H`, where $`H = \{(t, y) \mid a < t\}`, and zero almost everywhere on {lean}`U` off $`H`.
+Suppose that {lean}`w` is weakly differentiable on all of {lean}`U`, with weak gradient {lean}`G`
+vanishing almost everywhere on {lean}`U` off $`H`, so that {lean}`w` vanishes on the flat boundary
+$`U \cap \{a\} \times E` in the Sobolev sense. Then there is a function $`h` harmonic on {lean}`U`
+and odd under $`\rho` that agrees almost everywhere on $`U \cap H` with {lean}`w`, and whose
+gradient agrees almost everywhere on $`U \cap H` with {lean}`G`. -/
 theorem WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_of_inf_normalHalfSpace
     (hharm : WeaklyHarmonicOn volume (U ⊓ normalHalfSpace a) w)
     (hU : MapsTo (normalReflection E a) U U)
@@ -301,9 +315,9 @@ open Metric
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   {ν : F} {c : ℝ} {v : F → ℝ}
 
-/-- **An odd harmonic function with odd boundary values.** For boundary values `w` continuous on a
-closed ball centred on the hyperplane and odd under `ρ`, the Dirichlet problem on the ball has a
-solution that is odd under `ρ`. -/
+/-- *An odd harmonic function with odd boundary values.* For boundary values {lean}`w` continuous on
+a closed ball centred on the hyperplane and odd under $`\rho`, the Dirichlet problem on the ball has
+a solution that is odd under $`\rho`. -/
 private theorem exists_harmonicOnNhd_ball_eqOn_sphere_of_odd (hν : ν ≠ 0) {x : F}
     (hx : ⟪x, ν⟫_ℝ = c) {r : ℝ} (hr : 0 < r) {w : F → ℝ} (hwc : ContinuousOn w (closedBall x r))
     (hodd : ∀ y ∈ closedBall x r, w (hyperplaneReflection ν c y) = -w y) :
@@ -336,9 +350,9 @@ private theorem exists_harmonicOnNhd_ball_eqOn_sphere_of_odd (hν : ν ≠ 0) {x
     rw [mem_sphere, ← mem_sphere.1 hy, ← hρx, ρ.dist_map, hρx]
   rw [hHw hy, hHw hρy, hodd y (sphere_subset_closedBall hy), neg_neg]
 
-/-- **The Schwarz reflection principle on a ball centred on the hyperplane.** This is the case of
-`TauCeti.harmonicOnNhd_ite_neg_comp_hyperplaneReflection` that the general case reduces to, with
-continuity assumed up to the sphere. -/
+/-- *The Schwarz reflection principle on a ball centred on the hyperplane.* This is the case of
+{forward}`TauCeti.harmonicOnNhd_ite_neg_comp_hyperplaneReflection` that the general case reduces to,
+with continuity assumed up to the sphere. -/
 private theorem harmonicOnNhd_ite_neg_comp_hyperplaneReflection_ball (hν : ν ≠ 0) {x : F}
     (hx : ⟪x, ν⟫_ℝ = c) {r : ℝ} (hv : HarmonicOnNhd v (ball x r ∩ {y | c < ⟪y, ν⟫_ℝ}))
     (hvc : ContinuousOn v (closedBall x r ∩ {y | c ≤ ⟪y, ν⟫_ℝ}))
@@ -394,13 +408,14 @@ private theorem harmonicOnNhd_ite_neg_comp_hyperplaneReflection_ball (hν : ν �
   exact fun y hy ↦
     (harmonicAt_congr_nhds (eventuallyEq_of_mem (isOpen_ball.mem_nhds hy) hHw')).1 (hH y hy)
 
-/-- **The Schwarz reflection principle.** Let `ρ` be the reflection in the hyperplane
-`⟪y, ν⟫ = c`, let `Ω` be an open set with `ρ Ω ⊆ Ω`, and let `v` be harmonic on the part of `Ω`
-above the hyperplane, continuous up to the hyperplane from above, and zero on the part of `Ω` in
-the hyperplane. Then the odd reflection of `v`, equal to `v` on and above the hyperplane and to
-`-v ∘ ρ` below it, is harmonic on `Ω`. Unlike
-`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_of_inf_normalHalfSpace`, nothing is assumed of
-`v` near the hyperplane beyond continuity. -/
+/-- *The Schwarz reflection principle.* Let $`\rho` be the reflection in the hyperplane
+$`\langle y, \nu \rangle = c`, let {lean}`Ω` be an open set with $`\rho \Omega \subseteq \Omega`,
+and let {lean}`v` be harmonic on the part of {lean}`Ω` above the hyperplane, continuous up to the
+hyperplane from above, and zero on the part of {lean}`Ω` in the hyperplane. Then the odd reflection
+of {lean}`v`, equal to {lean}`v` on and above the hyperplane and to $`-v \circ \rho` below it, is
+harmonic on {lean}`Ω`. Unlike
+{name}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_of_inf_normalHalfSpace`, nothing is
+assumed of {lean}`v` near the hyperplane beyond continuity. -/
 theorem harmonicOnNhd_ite_neg_comp_hyperplaneReflection (hν : ν ≠ 0) {Ω : Set F}
     (hΩ : IsOpen Ω) (hρΩ : ∀ y ∈ Ω, hyperplaneReflection ν c y ∈ Ω)
     (hv : HarmonicOnNhd v (Ω ∩ {y | c < ⟪y, ν⟫_ℝ}))
@@ -430,10 +445,10 @@ theorem harmonicOnNhd_ite_neg_comp_hyperplaneReflection (hν : ν ≠ 0) {Ω : S
       (hv x ⟨hx, h⟩)
     simp [hy.le]
 
-/-- **Liouville's theorem on a half-space.** A function harmonic and bounded on the open
-half-space `c < ⟪y, ν⟫`, continuous up to the hyperplane `⟪y, ν⟫ = c` and zero on it, vanishes on
-the closed half-space. Boundedness cannot be dropped: `y ↦ ⟪y, ν⟫ - c` is harmonic, continuous and
-zero on the hyperplane. -/
+/-- *Liouville's theorem on a half-space.* A function harmonic and bounded on the open half-space
+$`c < \langle y, \nu \rangle`, continuous up to the hyperplane $`\langle y, \nu \rangle = c` and
+zero on it, vanishes on the closed half-space. Boundedness cannot be dropped:
+$`y \mapsto \langle y, \nu \rangle - c` is harmonic, continuous and zero on the hyperplane. -/
 theorem eqOn_zero_of_harmonicOnNhd_halfSpace_of_isBounded_of_eq_zero (hν : ν ≠ 0)
     (hv : HarmonicOnNhd v {y | c < ⟪y, ν⟫_ℝ}) (hvc : ContinuousOn v {y | c ≤ ⟪y, ν⟫_ℝ})
     (hvb : Bornology.IsBounded (v '' {y | c < ⟪y, ν⟫_ℝ}))

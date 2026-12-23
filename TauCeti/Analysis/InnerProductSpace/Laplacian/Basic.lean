@@ -18,121 +18,141 @@ import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calculus and geometric invariance of the Laplacian
 
-Mathlib's `Mathlib/Analysis/InnerProductSpace/Laplacian.lean` records that the Laplacian `Δ`
-commutes with *left* composition by a continuous linear map or equivalence acting on the
-*values* of a function (`ContDiffAt.laplacian_CLM_comp_left`, `laplacian_CLE_comp_left`).
-This file supplies the complementary *right* composition, acting on the *domain* variable: the
-geometric invariance of `Δ` under rigid motions and scalar homotheties of a Euclidean space:
-affine isometry equivalences, with orthogonal changes of variable (linear isometry equivalences)
-and translations as special cases, and affine homotheties with the expected quadratic scaling.
+Mathlib's {module}`Mathlib.Analysis.InnerProductSpace.Laplacian` records that the Laplacian
+$`\Delta` commutes with _left_ composition by a continuous linear map or equivalence acting on the
+_values_ of a function ({name}`ContDiffAt.laplacian_CLM_comp_left`,
+{name (full := InnerProductSpace.laplacian_CLE_comp_left)}`laplacian_CLE_comp_left`). This file
+supplies the complementary _right_ composition, acting on the _domain_ variable: the geometric
+invariance of $`\Delta` under rigid motions and scalar homotheties of a Euclidean space: affine
+isometry equivalences, with orthogonal changes of variable (linear isometry equivalences) and
+translations as special cases, and affine homotheties with the expected quadratic scaling.
 
-For an affine isometry equivalence `e : E ≃ᵃⁱ[ℝ] E'` and any `f : E' → F`,
+For an affine isometry equivalence $`e : E \simeq^{ai}_{\mathbb{R}} E'` and any $`f : E' \to F`,
 
-`Δ (f ∘ e) = (Δ f) ∘ e`.
+$`\Delta (f \circ e) = (\Delta f) \circ e`.
 
-In particular, for a linear isometry equivalence `l : E ≃ₗᵢ[ℝ] E'`,
+In particular, for a linear isometry equivalence $`l : E \simeq^{li}_{\mathbb{R}} E'`,
 
-`Δ (f ∘ l) = (Δ f) ∘ l`,
+$`\Delta (f \circ l) = (\Delta f) \circ l`,
 
-and for a translation by `a : E`,
+and for a translation by $`a : E`,
 
-`Δ (fun y ↦ f (y + a)) = fun y ↦ (Δ f) (y + a)`.
+$`\Delta (y \mapsto f(y + a)) = y \mapsto (\Delta f)(y + a)`.
 
-Under a general continuous linear equivalence `e : E ≃L[ℝ] E'` the Laplacian is no longer
-invariant: for an orthonormal basis `b` of `E`, `Δ (f ∘ e) x = ∑ᵢ D²f (e x) (e bᵢ, e bᵢ)`, a
-second-order operator with constant coefficients applied to `f`. For the map of an invertible
-square matrix `T` on `EuclideanSpace ℝ ι`, the coefficient matrix of that operator is `T Tᵀ`.
+Under a general continuous linear equivalence $`e : E \simeq^{L}_{\mathbb{R}} E'` the Laplacian is
+no longer invariant: for an orthonormal basis $`b` of $`E`,
+$`\Delta (f \circ e)(x) = \sum_i D^2 f(e(x))(e(b_i), e(b_i))`, a second-order operator with constant
+coefficients applied to $`f`. For the map of an invertible square matrix $`T` on
+{forward_lean}`EuclideanSpace ℝ ι`, the coefficient matrix of that operator is $`T T^T`.
 
-All of these identities hold with *no* differentiability hypothesis on `f`, because the underlying
-`iteratedFDeriv` composition laws are unconditional (the iterated derivative is junk-valued off
-the smooth locus, yet still transforms correctly under a linear change of variable). The harmonic
-corollaries, where smoothness re-enters, live in the companion files
-`TauCeti/Analysis/InnerProductSpace/Harmonic/Isometry.lean` and
-`TauCeti/Analysis/InnerProductSpace/Harmonic/Dilation.lean`.
+All of these identities hold with _no_ differentiability hypothesis on $`f`, because the underlying
+{name}`iteratedFDeriv` composition laws are unconditional (the iterated derivative is junk-valued
+off the smooth locus, yet still transforms correctly under a linear change of variable). The
+harmonic corollaries, where smoothness re-enters, live in the companion files
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Harmonic.Isometry` and
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Harmonic.Dilation`.
 
-The file also records the characterization `laplacian_eq_traceL` of the Laplacian as the trace
-`traceL` of the second Fréchet derivative and the base second-derivative computation
-`laplacian_norm_sq` (`Δ ‖x‖² = 2 · dim E`), a reusable characteristic value of the Laplacian on
-the squared norm, its chain-rule generalization `ContDiffAt.laplacian_comp_norm_sq` to radial
-functions `x ↦ ρ (‖x‖²)` and its product form `ContDiffAt.laplacian_mul_comp_norm_sq`, the
-Leibniz rules `ContDiffAt.laplacian_fun_mul` and `ContDiffAt.laplacian_fun_smul` for products
-with a scalar function, the chain rule
-`ContDiffAt.laplacian_comp` for a real function of a scalar function and its instance
-`ContDiffAt.laplacian_log` for the logarithm of a nonvanishing function, the companion rule
-`ContDiffAt.laplacian_norm_sq` for the squared norm of a vector-valued function, the commutation
-`ContDiffAt.laplacian_fderiv` of the Laplacian with the derivative and its iterate
-`ContDiff.laplacian_iteratedFDeriv`, and the locality
-statement `tsupport_laplacian_subset` that `Δ f` vanishes wherever `f` vanishes identically.
+The file also records the characterization
+{forward (full := TauCeti.laplacian_eq_traceL)}`laplacian_eq_traceL` of the Laplacian as the trace
+{name}`TauCeti.traceL` of the second Fréchet derivative and the base second-derivative computation
+{forward (full := TauCeti.laplacian_norm_sq)}`laplacian_norm_sq`
+($`\Delta \|x\|^2 = 2 \cdot \dim E`), a reusable characteristic value of the Laplacian on the
+squared norm, its chain-rule generalization {forward}`ContDiffAt.laplacian_comp_norm_sq` to radial
+functions $`x \mapsto \rho(\|x\|^2)` and its product form
+{forward}`ContDiffAt.laplacian_mul_comp_norm_sq`, the Leibniz rules
+{forward}`ContDiffAt.laplacian_fun_mul` and {forward}`ContDiffAt.laplacian_fun_smul` for products
+with a scalar function, the chain rule {forward}`ContDiffAt.laplacian_comp` for a real function of a
+scalar function and its instance {forward}`ContDiffAt.laplacian_log` for the logarithm of a
+nonvanishing function, the companion rule {forward}`ContDiffAt.laplacian_norm_sq` for the squared
+norm of a vector-valued function, the commutation {forward}`ContDiffAt.laplacian_fderiv` of the
+Laplacian with the derivative and its iterate {forward}`ContDiff.laplacian_iteratedFDeriv`, and the
+locality statement {forward (full := TauCeti.tsupport_laplacian_subset)}`tsupport_laplacian_subset`
+that $`\Delta f` vanishes wherever $`f` vanishes identically.
 
 ## Main declarations
 
-* `TauCeti.laplacian_comp_affineIsometryEquiv_right`: `Δ (f ∘ e) = (Δ f) ∘ e` for an
-  affine isometry equivalence `e`.
-* `TauCeti.laplacian_comp_linearIsometryEquiv_right`: `Δ (f ∘ l) = (Δ f) ∘ l` for an
-  isometry `l`.
-* `TauCeti.laplacian_comp_continuousLinearEquiv_right_apply`: for a general continuous linear
-  equivalence `e`, `Δ (f ∘ e) x = ∑ᵢ D²f (e x) (e bᵢ, e bᵢ)` along an orthonormal basis `b`.
-* `TauCeti.laplacian_comp_toEuclideanCLE_apply`: for an invertible matrix `T`, the Laplacian of
-  `u ∘ T` is the constant-coefficient operator with matrix `T Tᵀ` applied to `u`.
-* `TauCeti.laplacian_comp_ofLp_apply`: for a function `f` on the sup-normed `ι → ℝ` read on
-  `EuclideanSpace ℝ ι` through `WithLp.ofLp`, the Laplacian is `∑ᵢ ∂ᵢ∂ᵢ f`.
-* `TauCeti.laplacian_comp_add_right`: translation invariance of `Δ`.
-* `TauCeti.laplacian_comp_sub_left`: invariance of `Δ` under the point reflection `y ↦ a - y`.
-* `TauCeti.laplacian_comp_homothety_right`: `Δ` scales by `c ^ 2` under
-  `AffineMap.homothety a c`.
-* `TauCeti.laplacian_comp_smul_right`: the origin-centered homothety special case.
-* `TauCeti.laplacian_smul_comp_smul_right`: the rescaling `c⁻² f(c ·)` has Laplacian
-  `(Δ f)(c ·)`.
-* `TauCeti.laplacian_eq_traceL`: the Laplacian as the trace `TauCeti.traceL` of the second
-  Fréchet derivative (`TauCeti.traceL` and its API live in
-  `TauCeti/Analysis/InnerProductSpace/Trace/Continuous.lean`).
-* `TauCeti.laplacian_eq_traceL_iteratedFDeriv`: the same trace, as a continuous linear map
+* {forward}`TauCeti.laplacian_comp_affineIsometryEquiv_right`:
+  $`\Delta (f \circ e) = (\Delta f) \circ e` for an affine isometry equivalence $`e`.
+* {forward}`TauCeti.laplacian_comp_linearIsometryEquiv_right`:
+  $`\Delta (f \circ l) = (\Delta f) \circ l` for an isometry $`l`.
+* {forward}`TauCeti.laplacian_comp_continuousLinearEquiv_right_apply`: for a general continuous
+  linear equivalence $`e`, $`\Delta (f \circ e)(x) = \sum_i D^2 f(e(x))(e(b_i), e(b_i))` along an
+  orthonormal basis $`b`.
+* {forward}`TauCeti.laplacian_comp_toEuclideanCLE_apply`: for an invertible matrix $`T`, the
+  Laplacian of $`u \circ T` is the constant-coefficient operator with matrix $`T T^T` applied to
+  $`u`.
+* {forward}`TauCeti.laplacian_comp_ofLp_apply`: for a function $`f` on the sup-normed
+  $`\iota \to \mathbb{R}` read on {forward_lean}`EuclideanSpace ℝ ι` through {name}`WithLp.ofLp`,
+  the Laplacian is $`\sum_i \partial_i \partial_i f`.
+* {forward}`TauCeti.laplacian_comp_add_right`: translation invariance of $`\Delta`.
+* {forward}`TauCeti.laplacian_comp_sub_left`: invariance of $`\Delta` under the point reflection
+  $`y \mapsto a - y`.
+* {forward}`TauCeti.laplacian_comp_homothety_right`: $`\Delta` scales by $`c^2` under
+  {name}`AffineMap.homothety` with center $`a` and ratio $`c`.
+* {forward}`TauCeti.laplacian_comp_smul_right`: the origin-centered homothety special case.
+* {forward}`TauCeti.laplacian_smul_comp_smul_right`: the rescaling $`c^{-2} f(c \cdot)` has
+  Laplacian $`(\Delta f)(c \cdot)`.
+* {forward}`TauCeti.laplacian_eq_traceL`: the Laplacian as the trace {name}`TauCeti.traceL` of the
+  second Fréchet derivative ({name}`TauCeti.traceL` and its API live in
+  {module}`TauCeti.Analysis.InnerProductSpace.Trace.Continuous`).
+* {forward}`TauCeti.laplacian_eq_traceL_iteratedFDeriv`: the same trace, as a continuous linear map
   of the second iterated Fréchet derivative.
-* `TauCeti.laplacian_fun_sum`, `TauCeti.laplacian_sum`: the Laplacian of a finite sum of `C²`
-  functions is the sum of their Laplacians.
-* `ContinuousLinearMap.laplacian`: the Laplacian of a continuous linear map vanishes.
-* `TauCeti.norm_laplacian_le`, `TauCeti.norm_laplacian_sub_laplacian_le`: the Laplacian and its
-  differences are bounded by `dim E` times the second derivative and its differences;
-  `TauCeti.norm_laplacian_le_norm_iteratedFDeriv_two` states the first bound with the second
-  iterated derivative.
-* `ContDiffOn.continuousOn_laplacian`: the Laplacian of a `C²` function on an open set is
-  continuous there, `ContDiffAt.continuousAt_laplacian` its pointwise form and
-  `ContDiff.continuous_laplacian` its global form.
-* `TauCeti.laplacian_eq_sum_fderiv_fderiv_apply`: the Laplacian as the sum of the second
+* {forward}`TauCeti.laplacian_fun_sum`, {forward}`TauCeti.laplacian_sum`: the Laplacian of a finite
+  sum of $`C^2` functions is the sum of their Laplacians.
+* {forward}`ContinuousLinearMap.laplacian`: the Laplacian of a continuous linear map vanishes.
+* {forward}`TauCeti.norm_laplacian_le`, {forward}`TauCeti.norm_laplacian_sub_laplacian_le`: the
+  Laplacian and its differences are bounded by $`\dim E` times the second derivative and its
+  differences; {forward}`TauCeti.norm_laplacian_le_norm_iteratedFDeriv_two` states the first bound
+  with the second iterated derivative.
+* {forward}`ContDiffOn.continuousOn_laplacian`: the Laplacian of a $`C^2` function on an open set is
+  continuous there, {forward}`ContDiffAt.continuousAt_laplacian` its pointwise form and
+  {forward}`ContDiff.continuous_laplacian` its global form.
+* {forward}`TauCeti.laplacian_eq_sum_fderiv_fderiv_apply`: the Laplacian as the sum of the second
   directional derivatives along an orthonormal basis.
-* `TauCeti.laplacian_eq_fderiv_fderiv_apply_one_add_fderiv_fderiv_apply_I`: its planar form in
-  the orthonormal directions `1` and `I`.
-* `OrthonormalBasis.norm_gradient_fderiv_sub_le_of_laplacian`: the gradient of `∂_{b₀} f` moves
-  by at most `|Δf x - Δf y| + 2n D` when those of the `n` other `∂_{bᵢ} f` move by at most `D`.
-* `ContDiffAt.laplacian_fderiv`, `ContDiff.laplacian_iteratedFDeriv`: `Δ (Df) = D (Δ f)` and
-  `Δ (Dⁿ f) = Dⁿ (Δ f)`.
-* `TauCeti.laplacian_norm_sq`: `Δ (fun x => ‖x‖ ^ 2) x = 2 * dim E`, the Laplacian of the
-  squared norm.
-* `TauCeti.laplacian_norm_sub_sq`: its translate, `Δ (fun x => ‖x - c‖ ^ 2) x = 2 * dim E`.
-* `ContDiffAt.laplacian_comp_norm_sq`: the Laplacian of a radial function `x ↦ ρ (‖x‖ ^ 2)` is
-  `4 ‖x‖² ρ'' (‖x‖²) + 2 (dim E) ρ' (‖x‖²)`.
-* `ContDiffAt.laplacian_mul_comp_norm_sq`: the Laplacian of a product `h(x) ρ (‖x‖²)` of a scalar
-  function and a radial function.
-* `ContDiff.laplacian`: the Laplacian loses two derivatives at every regularity order.
-* `ContDiffAt.laplacian_fun_mul_complex`: the planar product rule in directions `1` and `I`,
-  for functions with values in a normed commutative `ℝ`-algebra such as `ℝ` or `ℂ`.
-* `ContDiffAt.laplacian_fun_mul`: the Leibniz rule `Δ (f g) = f Δg + 2 ⟪∇f, ∇g⟫ + g Δf`.
-* `ContDiffAt.laplacian_comp`: the chain rule `Δ (F ∘ q) = F''(q) ‖∇q‖² + F'(q) Δq` for a real
-  function `F` of a scalar function `q`.
-* `ContDiffAt.laplacian_log`: `Δ (log s) = Δs / s - ‖∇s‖² / s²` for a nonvanishing scalar
-  function `s`.
-* `ContDiffAt.laplacian_fun_smul`: its vector-valued form
-  `Δ (f • g) = f • Δg + 2 Dg(∇f) + Δf • g`.
-* `ContDiffAt.laplacian_norm_sq`: the Laplacian of a squared norm,
-  `Δ ‖f‖² = 2 ∑ᵢ ‖Df (bᵢ)‖² + 2 ⟪f, Δf⟫` for an orthonormal basis `b`.
-* `TauCeti.tsupport_laplacian_subset`: `tsupport (Δ f) ⊆ tsupport f`.
-* `TauCeti.laplacian_of_notMem_tsupport`: the Laplacian vanishes off the topological support.
-* `HasCompactSupport.laplacian`: the Laplacian of a compactly supported function is compactly
-  supported.
+* {forward}`TauCeti.laplacian_eq_fderiv_fderiv_apply_one_add_fderiv_fderiv_apply_I`: its planar form
+  in the orthonormal directions $`1` and $`I`.
+* {forward}`OrthonormalBasis.norm_gradient_fderiv_sub_le_of_laplacian`: the gradient of
+  $`\partial_{b_0} f` moves by at most $`|\Delta f(x) - \Delta f(y)| + 2 n D` when those of the $`n`
+  other $`\partial_{b_i} f` move by at most $`D`.
+* {forward}`ContDiffAt.laplacian_fderiv`, {forward}`ContDiff.laplacian_iteratedFDeriv`:
+  $`\Delta (D f) = D (\Delta f)` and $`\Delta (D^n f) = D^n (\Delta f)`.
+* {forward}`TauCeti.laplacian_norm_sq`: $`\Delta (x \mapsto \|x\|^2)(x) = 2 \cdot \dim E`, the
+  Laplacian of the squared norm.
+* {forward}`TauCeti.laplacian_norm_sub_sq`: its translate,
+  $`\Delta (x \mapsto \|x - c\|^2)(x) = 2 \cdot \dim E`.
+* {forward}`ContDiffAt.laplacian_comp_norm_sq`: the Laplacian of a radial function
+  $`x \mapsto \rho (\|x\|^2)` is $`4 \|x\|^2 \rho''(\|x\|^2) + 2 (\dim E) \rho'(\|x\|^2)`.
+* {forward}`ContDiffAt.laplacian_mul_comp_norm_sq`: the Laplacian of a product $`h(x) \rho(\|x\|^2)`
+  of a scalar function and a radial function.
+* {forward}`ContDiff.laplacian`: the Laplacian loses two derivatives at every regularity order.
+* {forward}`ContDiffAt.laplacian_fun_mul_complex`: the planar product rule in directions $`1` and
+  $`I`, for functions with values in a normed commutative $`\mathbb{R}`-algebra such as
+  $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`ContDiffAt.laplacian_fun_mul`: the Leibniz rule
+  $`\Delta (f g) = f \Delta g + 2 \langle \nabla f, \nabla g \rangle + g \Delta f`.
+* {forward}`ContDiffAt.laplacian_comp`: the chain rule
+  $`\Delta (F \circ q) = F''(q) \|\nabla q\|^2 + F'(q) \Delta q` for a real function $`F` of a
+  scalar function $`q`.
+* {forward}`ContDiffAt.laplacian_log`: $`\Delta (\log s) = \Delta s / s - \|\nabla s\|^2 / s^2` for
+  a nonvanishing scalar function $`s`.
+* {forward}`ContDiffAt.laplacian_fun_smul`: its vector-valued form
+  $`\Delta (f \bullet g) = f \bullet \Delta g + 2 Dg(\nabla f) + \Delta f \bullet g`.
+* {forward}`ContDiffAt.laplacian_norm_sq`: the Laplacian of a squared norm,
+  $`\Delta \|f\|^2 = 2 \sum_i \|Df(b_i)\|^2 + 2 \langle f, \Delta f \rangle` for an orthonormal
+  basis $`b`.
+* {forward}`TauCeti.tsupport_laplacian_subset`:
+  $`\operatorname{tsupport}(\Delta(f)) \subseteq \operatorname{tsupport}(f)`.
+* {forward}`TauCeti.laplacian_of_notMem_tsupport`: the Laplacian vanishes off the topological
+  support.
+* {forward}`HasCompactSupport.laplacian`: the Laplacian of a compactly supported function is
+  compactly supported.
 -/
 
 public section
@@ -148,27 +168,27 @@ variable
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- The Laplacian of a function is the trace of its second Fréchet derivative, expressed as the
-continuous linear map `traceL` of `fderiv ℝ (fderiv ℝ f) x`. -/
+continuous linear map {name}`traceL` of {lean}`fderiv ℝ (fderiv ℝ f) x`. -/
 theorem laplacian_eq_traceL (f : E → F) (x : E) :
     Δ f x = traceL (fderiv ℝ (fderiv ℝ f) x) := by
   rw [ContinuousLinearMap.traceL_apply, laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
   simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 /-- The Laplacian of a function is the trace of its second iterated Fréchet derivative, expressed
-as a continuous linear map of `iteratedFDeriv ℝ 2 f x` in the standard orthonormal basis. -/
+as a continuous linear map of {lean}`iteratedFDeriv ℝ 2 f x` in the standard orthonormal basis. -/
 theorem laplacian_eq_traceL_iteratedFDeriv (f : E → F) (x : E) :
     Δ f x = (∑ i, ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 => E) F
       ![stdOrthonormalBasis ℝ E i, stdOrthonormalBasis ℝ E i]) (iteratedFDeriv ℝ 2 f x) := by
   simp [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
 
-/-- The Laplacian at `x` of a finite sum of functions that are `C²` at `x` is the sum of their
-Laplacians. -/
+/-- The Laplacian at {lean}`x` of a finite sum of functions that are $`C^2` at {lean}`x` is the sum
+of their Laplacians. -/
 theorem laplacian_fun_sum {ι : Type*} {s : Finset ι} {f : ι → E → F} {x : E}
     (hf : ∀ i ∈ s, ContDiffAt ℝ 2 (f i) x) :
     Δ (fun y ↦ ∑ i ∈ s, f i y) x = ∑ i ∈ s, Δ (f i) x := by
   simp only [laplacian_eq_traceL_iteratedFDeriv, iteratedFDeriv_fun_sum_apply hf, map_sum]
 
-/-- The Laplacian of a finite sum, point-free form of `TauCeti.laplacian_fun_sum`. -/
+/-- The Laplacian of a finite sum, point-free form of {name}`TauCeti.laplacian_fun_sum`. -/
 theorem laplacian_sum {ι : Type*} {s : Finset ι} {f : ι → E → F} {x : E}
     (hf : ∀ i ∈ s, ContDiffAt ℝ 2 (f i) x) :
     Δ (∑ i ∈ s, f i) x = ∑ i ∈ s, Δ (f i) x := by
@@ -183,42 +203,42 @@ theorem _root_.ContinuousLinearMap.laplacian (L : E →L[ℝ] F) : Δ (L : E →
   simp
 
 /-- The Laplacian is bounded by the dimension times the second Fréchet derivative:
-`‖Δ f x‖ ≤ dim E * ‖D²f x‖`. -/
+$`\|\Delta f(x)\| \le \dim E \cdot \|D^2 f(x)\|`. -/
 theorem norm_laplacian_le (f : E → F) (x : E) :
     ‖Δ f x‖ ≤ Module.finrank ℝ E * ‖fderiv ℝ (fderiv ℝ f) x‖ := by
   rw [laplacian_eq_traceL]
   exact ContinuousLinearMap.norm_traceL_apply_le _
 
 /-- The Laplacian is bounded by the dimension times the second iterated Fréchet derivative:
-`‖Δ f x‖ ≤ dim E * ‖iteratedFDeriv ℝ 2 f x‖`. -/
+$`\|\Delta f(x)\| \le \dim E \cdot \|\operatorname{iteratedFDeriv}(\mathbb{R}, 2, f, x)\|`. -/
 theorem norm_laplacian_le_norm_iteratedFDeriv_two (f : E → F) (x : E) :
     ‖Δ f x‖ ≤ Module.finrank ℝ E * ‖iteratedFDeriv ℝ 2 f x‖ := by
   rw [← norm_iteratedFDeriv_fderiv, norm_iteratedFDeriv_one]
   exact norm_laplacian_le f x
 
 /-- Differences of the Laplacian are bounded by the dimension times the differences of the second
-Fréchet derivative: `‖Δ f x - Δ f y‖ ≤ dim E * ‖D²f x - D²f y‖`. -/
+Fréchet derivative: $`\|\Delta f(x) - \Delta f(y)\| \le \dim E \cdot \|D^2 f(x) - D^2 f(y)\|`. -/
 theorem norm_laplacian_sub_laplacian_le (f : E → F) (x y : E) :
     ‖Δ f x - Δ f y‖ ≤
       Module.finrank ℝ E * ‖fderiv ℝ (fderiv ℝ f) x - fderiv ℝ (fderiv ℝ f) y‖ := by
   rw [laplacian_eq_traceL, laplacian_eq_traceL, ← map_sub]
   exact ContinuousLinearMap.norm_traceL_apply_le _
 
-/-- The Laplacian of a function of class `C²` on an open set is continuous there. -/
+/-- The Laplacian of a function of class $`C^2` on an open set is continuous there. -/
 theorem _root_.ContDiffOn.continuousOn_laplacian {f : E → F} {s : Set E} (hf : ContDiffOn ℝ 2 f s)
     (hs : IsOpen s) : ContinuousOn (Δ f) s :=
   ((ContinuousLinearMap.continuous _).comp_continuousOn
     ((hf.fderiv_of_isOpen hs (by norm_num)).continuousOn_fderiv_of_isOpen hs le_rfl)).congr
     fun x _ => laplacian_eq_traceL f x
 
-/-- The Laplacian of a function of class `C²` at a point is continuous at that point. -/
+/-- The Laplacian of a function of class $`C^2` at a point is continuous at that point. -/
 theorem _root_.ContDiffAt.continuousAt_laplacian {f : E → F} {x : E} (hf : ContDiffAt ℝ 2 f x) :
     ContinuousAt (Δ f) x := by
   obtain ⟨u, hu, hfu⟩ := hf.contDiffOn le_rfl (by simp)
   obtain ⟨t, hts, ht, hxt⟩ := mem_nhds_iff.1 hu
   exact ((hfu.mono hts).continuousOn_laplacian ht).continuousAt (ht.mem_nhds hxt)
 
-/-- The Laplacian of a function of class `C²` is continuous. -/
+/-- The Laplacian of a function of class $`C^2` is continuous. -/
 theorem _root_.ContDiff.continuous_laplacian {f : E → F} (hf : ContDiff ℝ 2 f) :
     Continuous (Δ f) :=
   continuousOn_univ.1 (hf.contDiffOn.continuousOn_laplacian isOpen_univ)
@@ -235,15 +255,17 @@ theorem _root_.ContDiff.laplacian {n m : WithTop ℕ∞} {f : E → F}
   rw [hΔ]
   exact traceL.contDiff.comp hD
 
-/-- **The Laplacian in an orthonormal frame**: `Δ f x = ∑ᵢ D²f x (vᵢ, vᵢ)` is the sum of the second
-derivative of `f` at `x` on the pairs `(vᵢ, vᵢ)` of an orthonormal basis. -/
+/-- *The Laplacian in an orthonormal frame*: $`\Delta f(x) = \sum_i D^2 f(x)(v_i, v_i)` is the sum
+of the second derivative of {lean}`f` at {lean}`x` on the pairs $`(v_i, v_i)` of an orthonormal
+basis. -/
 theorem laplacian_eq_sum_fderiv_fderiv_orthonormalBasis {ι : Type*} [Fintype ι]
     (v : OrthonormalBasis ι ℝ E) (f : E → F) (x : E) :
     Δ f x = ∑ i, fderiv ℝ (fderiv ℝ f) x (v i) (v i) := by
   simp [laplacian_eq_iteratedFDeriv_orthonormalBasis f v, iteratedFDeriv_two_apply]
 
-/-- The Laplacian is the sum of the second directional derivatives along an orthonormal basis:
-if `fderiv ℝ f` is differentiable at `x`, then `Δ f x = ∑ᵢ ∂ᵥᵢ (∂ᵥᵢ f) x`. -/
+/-- The Laplacian is the sum of the second directional derivatives along an orthonormal basis: if
+{lean}`fderiv ℝ f` is differentiable at {lean}`x`, then
+$`\Delta f(x) = \sum_i \partial_{v_i} (\partial_{v_i} f)(x)`. -/
 theorem laplacian_eq_sum_fderiv_fderiv_apply {ι : Type*} [Fintype ι]
     (v : OrthonormalBasis ι ℝ E) {f : E → F} {x : E} (hf : DifferentiableAt ℝ (fderiv ℝ f) x) :
     Δ f x = ∑ i, fderiv ℝ (fun y => fderiv ℝ f y (v i)) x (v i) := by
@@ -253,11 +275,13 @@ theorem laplacian_eq_sum_fderiv_fderiv_apply {ι : Type*} [Fintype ι]
   simp
 
 open Gradient in
-/-- **The normal second derivatives from the Laplacian.** For an orthonormal basis `(bᵢ)` and a
-function `u` that is `C²` near `x` and `y`, the gradient of the derivative of `u` along `b₀` moves
-from `x` to `y` by at most `|Δu x - Δu y| + 2n D`, if the gradients of the derivatives along the
-remaining `n` basis vectors move by at most `D`. The derivative along `b₀` of `∂_{bᵢ}u` is that of
-`∂_{b₀}u` along `bᵢ`, and `∂²_{b₀}u = Δu - ∑_{i ≠ 0} ∂²_{bᵢ}u`. -/
+/-- *The normal second derivatives from the Laplacian.* For an orthonormal basis $`(b_i)` and a
+function {lean}`u` that is $`C^2` near {lean}`x` and {lean}`y`, the gradient of the derivative of
+{lean}`u` along $`b_0` moves from {lean}`x` to {lean}`y` by at most
+$`|\Delta u(x) - \Delta u(y)| + 2 n D`, if the gradients of the derivatives along the remaining
+{lean}`n` basis vectors move by at most {lean}`D`. The derivative along $`b_0` of
+$`\partial_{b_i} u` is that of $`\partial_{b_0} u` along $`b_i`, and
+$`\partial^2_{b_0} u = \Delta u - \sum_{i \ne 0} \partial^2_{b_i} u`. -/
 theorem _root_.OrthonormalBasis.norm_gradient_fderiv_sub_le_of_laplacian {n : ℕ}
     (b : OrthonormalBasis (Fin (n + 1)) ℝ E) {u : E → ℝ} {x y : E} (hx : ContDiffAt ℝ 2 u x)
     (hy : ContDiffAt ℝ 2 u y) {D : ℝ}
@@ -305,15 +329,17 @@ theorem _root_.OrthonormalBasis.norm_gradient_fderiv_sub_le_of_laplacian {n : �
 
 open Complex in
 /-- The Laplacian on the complex plane is the sum of the second directional derivatives in the
-orthonormal directions `1` and `I`, when `fderiv ℝ f` is differentiable at the point. -/
+orthonormal directions $`1` and {name}`I`, when {lean}`fderiv ℝ f` is differentiable at the point.
+-/
 theorem laplacian_eq_fderiv_fderiv_apply_one_add_fderiv_fderiv_apply_I {f : ℂ → F} {z : ℂ}
     (hf : DifferentiableAt ℝ (fderiv ℝ f) z) :
     Δ f z = fderiv ℝ (fun w ↦ fderiv ℝ f w 1) z 1 + fderiv ℝ (fun w ↦ fderiv ℝ f w I) z I := by
   rw [laplacian_eq_sum_fderiv_fderiv_apply orthonormalBasisOneI hf]
   simp [Fin.sum_univ_two]
 
-/-- **The Laplacian commutes with the derivative.** For a map of class `C³` at `x`,
-`Δ (Df) x = D (Δ f) x`: both sides are traces of the third derivative, which is symmetric. -/
+/-- *The Laplacian commutes with the derivative.* For a map of class $`C^3` at {lean}`x`,
+$`\Delta (D f)(x) = D (\Delta f)(x)`: both sides are traces of the third derivative, which is
+symmetric. -/
 theorem _root_.ContDiffAt.laplacian_fderiv {f : E → F} {x : E} (hf : ContDiffAt ℝ 3 f x) :
     Δ (fderiv ℝ f) x = fderiv ℝ (Δ f) x := by
   let b := stdOrthonormalBasis ℝ E
@@ -327,8 +353,8 @@ theorem _root_.ContDiffAt.laplacian_fderiv {f : E → F} {x : E} (hf : ContDiffA
   rw [hl, laplacian_eq_traceL, ContinuousLinearMap.traceL_apply, hΔ.fderiv_eq,
     fderiv_sum_fderiv_fderiv_apply hf (by simp) b v]
 
-/-- **The Laplacian commutes with iterated derivatives.** For a map of class `C^(n+2)`,
-`Δ (Dⁿ f) = Dⁿ (Δ f)`. -/
+/-- *The Laplacian commutes with iterated derivatives.* For a map of class $`C^{n+2}`,
+$`\Delta (D^n f) = D^n (\Delta f)`. -/
 theorem _root_.ContDiff.laplacian_iteratedFDeriv {f : E → F} {n : ℕ}
     (hf : ContDiff ℝ (n + 2) f) : Δ (iteratedFDeriv ℝ n f) = iteratedFDeriv ℝ n (Δ f) := by
   induction n with
@@ -356,11 +382,12 @@ private noncomputable abbrev smulLeftContinuousLinearEquiv (c : ℝ) (hc : c ≠
   ContinuousLinearEquiv.smulLeft (Units.mk0 c hc)
 
 omit [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E'] in
-/-- **The Laplacian after a linear change of variables.** For a continuous linear equivalence
-`e : E ≃L[ℝ] E'` and an orthonormal basis `b` of `E`,
-`Δ (f ∘ e) x = ∑ᵢ D²f (e x) (e bᵢ, e bᵢ)`. No differentiability hypothesis is needed. When `e`
-is an isometry, `e b` is again an orthonormal basis and this is `(Δ f) (e x)`; in general it is a
-second-order operator with constant coefficients applied to `f`. -/
+/-- *The Laplacian after a linear change of variables.* For a continuous linear equivalence
+{lean}`e : E ≃L[ℝ] E'` and an orthonormal basis {lean}`b` of {lean}`E`,
+$`\Delta (f \circ e)(x) = \sum_i D^2 f(e(x))(e(b_i), e(b_i))`. No differentiability hypothesis is
+needed. When {lean}`e` is an isometry, $`e(b)` is again an orthonormal basis and this is
+$`(\Delta f) (e x)`; in general it is a second-order operator with constant coefficients applied to
+{lean}`f`. -/
 theorem laplacian_comp_continuousLinearEquiv_right_apply [NormedSpace ℝ E'] {ι : Type*}
     [Fintype ι] (e : E ≃L[ℝ] E') (b : OrthonormalBasis ι ℝ E) (f : E' → F) (x : E) :
     Δ (f ∘ e) x = ∑ i, iteratedFDeriv ℝ 2 f (e x) ![e (b i), e (b i)] := by
@@ -373,10 +400,10 @@ theorem laplacian_comp_continuousLinearEquiv_right_apply [NormedSpace ℝ E'] {�
   funext j
   fin_cases j <;> rfl
 
-/-- **The Laplacian in the coordinates of `ι → ℝ`.** For a function `f` on the sup-normed space
-`ι → ℝ`, read on Euclidean space through `WithLp.ofLp`, the Laplacian is the sum
-`∑ᵢ ∂ᵢ∂ᵢ f` of the second derivatives of `f` along the coordinate vectors `Pi.single i 1`. No
-differentiability hypothesis is needed. -/
+/-- *The Laplacian in the coordinates of $`\iota \to \mathbb{R}`.* For a function {lean}`f` on the
+sup-normed space $`\iota \to \mathbb{R}`, read on Euclidean space through {name}`WithLp.ofLp`, the
+Laplacian is the sum $`\sum_i \partial_i \partial_i f` of the second derivatives of {lean}`f` along
+the coordinate vectors {name}`Pi.single` $`i` $`1`. No differentiability hypothesis is needed. -/
 theorem laplacian_comp_ofLp_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (f : (ι → ℝ) → F)
     (x : EuclideanSpace ℝ ι) :
     Δ (fun y : EuclideanSpace ℝ ι => f y.ofLp) x =
@@ -387,10 +414,11 @@ theorem laplacian_comp_ofLp_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (f 
     PiLp.ofLp_single] using h
 
 open Matrix in
-/-- **The Laplacian after a linear change of variables by a matrix.** For a square matrix `T`
-with nonzero determinant, `Δ (u ∘ T) y = ∑ᵢⱼ (T Tᵀ)ᵢⱼ ∂ᵢ∂ⱼu (T y)`: composing with `T` turns the
-Laplacian into the constant-coefficient operator with coefficient matrix `T Tᵀ`. No
-differentiability hypothesis is needed. -/
+/-- *The Laplacian after a linear change of variables by a matrix.* For a square matrix {lean}`T`
+with nonzero determinant,
+$`\Delta (u \circ T)(y) = \sum_{i j} (T T^T)_{i j} \partial_i \partial_j u(T y)`: composing with
+{lean}`T` turns the Laplacian into the constant-coefficient operator with coefficient matrix
+$`T T^T`. No differentiability hypothesis is needed. -/
 theorem laplacian_comp_toEuclideanCLE_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     (T : Matrix ι ι ℝ) (hT : T.det ≠ 0) (u : EuclideanSpace ℝ ι → F) (y : EuclideanSpace ℝ ι) :
     Δ (u ∘ T.toEuclideanCLE hT) y = ∑ i, ∑ j, (T * Tᵀ) i j •
@@ -419,9 +447,9 @@ theorem laplacian_comp_toEuclideanCLE_apply {ι : Type*} [Fintype ι] [Decidable
     _ = _ := Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun a _ =>
         Finset.sum_congr rfl fun k _ => by rw [mul_comm]
 
-/-- **Geometric invariance of the Laplacian under isometries.** For a linear isometry
-equivalence `l`, the Laplacian commutes with right composition by `l`:
-`Δ (f ∘ l) = (Δ f) ∘ l`. No differentiability hypothesis is needed. -/
+/-- *Geometric invariance of the Laplacian under isometries.* For a linear isometry
+equivalence {lean}`l`, the Laplacian commutes with right composition by {lean}`l`:
+{lean}`Δ (f ∘ l) = (Δ f) ∘ l`. No differentiability hypothesis is needed. -/
 theorem laplacian_comp_linearIsometryEquiv_right (l : E ≃ₗᵢ[ℝ] E') (f : E' → F) :
     Δ (f ∘ l) = (Δ f) ∘ l := by
   ext x
@@ -430,8 +458,8 @@ theorem laplacian_comp_linearIsometryEquiv_right (l : E ≃ₗᵢ[ℝ] E') (f : 
     laplacian_eq_iteratedFDeriv_orthonormalBasis f ((stdOrthonormalBasis ℝ E).map l)]
   simp [OrthonormalBasis.map_apply]
 
-/-- **Translation invariance of the Laplacian.** Shifting the argument by a constant `a`
-commutes with the Laplacian: `Δ (fun y ↦ f (y + a)) = fun y ↦ (Δ f) (y + a)`. No
+/-- *Translation invariance of the Laplacian.* Shifting the argument by a constant {lean}`a`
+commutes with the Laplacian: {lean}`Δ (fun y ↦ f (y + a)) = fun y ↦ (Δ f) (y + a)`. No
 differentiability hypothesis is needed. -/
 theorem laplacian_comp_add_right (f : E → F) (a : E) :
     Δ (fun y ↦ f (y + a)) = fun y ↦ (Δ f) (y + a) := by
@@ -440,9 +468,9 @@ theorem laplacian_comp_add_right (f : E → F) (a : E) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [iteratedFDeriv_comp_add_right']
 
-/-- **Geometric invariance of the Laplacian under affine isometries.** For an affine isometry
-equivalence `e`, the Laplacian commutes with right composition by `e`:
-`Δ (f ∘ e) = (Δ f) ∘ e`. No differentiability hypothesis is needed. -/
+/-- *Geometric invariance of the Laplacian under affine isometries.* For an affine isometry
+equivalence {lean}`e`, the Laplacian commutes with right composition by {lean}`e`:
+{lean}`Δ (f ∘ e) = (Δ f) ∘ e`. No differentiability hypothesis is needed. -/
 theorem laplacian_comp_affineIsometryEquiv_right (e : E ≃ᵃⁱ[ℝ] E') (f : E' → F) :
     Δ (f ∘ e) = (Δ f) ∘ e := by
   have hcomp : f ∘ e = (fun y ↦ f (y + e 0)) ∘ e.linearIsometryEquiv := by
@@ -458,18 +486,18 @@ theorem laplacian_comp_affineIsometryEquiv_right (e : E ≃ᵃⁱ[ℝ] E') (f : 
     simpa using e.map_vadd (0 : E) x
   simp [Function.comp_apply, hx]
 
-/-- **Invariance of the Laplacian under point reflections.** Reflecting the argument through a
-point, `y ↦ a - y`, commutes with the Laplacian:
-`Δ (fun y ↦ f (a - y)) = fun y ↦ (Δ f) (a - y)`. No differentiability hypothesis is needed. -/
+/-- *Invariance of the Laplacian under point reflections.* Reflecting the argument through a
+point, $`y \mapsto a - y`, commutes with the Laplacian:
+{lean}`Δ (fun y ↦ f (a - y)) = fun y ↦ (Δ f) (a - y)`. No differentiability hypothesis is needed. -/
 theorem laplacian_comp_sub_left (f : E → F) (a : E) :
     Δ (fun y ↦ f (a - y)) = fun y ↦ (Δ f) (a - y) :=
   laplacian_comp_affineIsometryEquiv_right (AffineIsometryEquiv.constVSub ℝ a) f
 
-/-- **Scaling law for the Laplacian under origin-centered dilation.**
+/-- *Scaling law for the Laplacian under origin-centered dilation.*
 
-Right-composition by `x ↦ c • x` multiplies the Laplacian by `c ^ 2`. The statement is
-unconditional in `f`, matching Mathlib's unconditional definition of `Δ` through iterated
-Fréchet derivatives. -/
+Right-composition by $`x \mapsto c \cdot x` multiplies the Laplacian by $`c^2`. The statement is
+unconditional in {lean}`f`, matching Mathlib's unconditional definition of $`\Delta` through
+iterated Fréchet derivatives. -/
 theorem laplacian_comp_smul_right (c : ℝ) (f : E → F) :
     Δ (fun x ↦ f (c • x)) = fun x ↦ c ^ 2 • (Δ f) (c • x) := by
   by_cases hc : c = 0
@@ -508,8 +536,8 @@ theorem laplacian_comp_smul_right (c : ℝ) (f : E → F) :
     change M (fun j => c • v j) = c ^ 2 • M v
     simpa [M, v, pow_two] using M.map_smul_univ (fun _ : Fin 2 => c) v
 
-/-- **Scale-invariant rescaling.** The rescaling `c⁻² f(c ·)` of a function `f` that is `C²` at
-`c • x` has Laplacian `(Δ f)(c • x)` at `x`. -/
+/-- *Scale-invariant rescaling.* The rescaling $`c^{-2} f(c \cdot)` of a function {lean}`f` that is
+$`C^2` at $`c \cdot x` has Laplacian $`(\Delta f)(c \cdot x)` at {lean}`x`. -/
 theorem laplacian_smul_comp_smul_right {f : E → F} {c : ℝ} (hc : c ≠ 0) {x : E}
     (hf : ContDiffAt ℝ 2 f (c • x)) :
     Δ ((c ^ 2)⁻¹ • fun y ↦ f (c • y)) x = Δ f (c • x) := by
@@ -518,9 +546,9 @@ theorem laplacian_smul_comp_smul_right {f : E → F} {c : ℝ} (hc : c ≠ 0) {x
   rw [laplacian_smul _ hcomp, laplacian_comp_smul_right, smul_smul,
     inv_mul_cancel₀ (pow_ne_zero 2 hc), one_smul]
 
-/-- **Scaling law for the Laplacian under a homothety.**
+/-- *Scaling law for the Laplacian under a homothety.*
 
-Right-composition by `AffineMap.homothety a c` multiplies the Laplacian by `c ^ 2`. -/
+Right-composition by {lean}`AffineMap.homothety a c` multiplies the Laplacian by $`c^2`. -/
 theorem laplacian_comp_homothety_right (a : E) (c : ℝ) (f : E → F) :
     Δ (fun x ↦ f (AffineMap.homothety a c x)) =
       fun x ↦ c ^ 2 • (Δ f) (AffineMap.homothety a c x) := by
@@ -542,8 +570,8 @@ theorem laplacian_norm_sq (x : E) :
   rw [laplacian_eq_traceL, fderiv_fderiv_norm_sq, map_nsmul, traceL_innerSL, nsmul_eq_mul,
     Nat.cast_ofNat]
 
-/-- The Laplacian of the squared distance to a point `c` is twice the dimension, by translation
-invariance of `TauCeti.laplacian_norm_sq`. -/
+/-- The Laplacian of the squared distance to a point {lean}`c` is twice the dimension, by
+translation invariance of {name}`TauCeti.laplacian_norm_sq`. -/
 @[simp]
 theorem laplacian_norm_sub_sq (c x : E) :
     Δ (fun y : E => ‖y - c‖ ^ 2) x = 2 * (Module.finrank ℝ E : ℝ) := by
@@ -551,8 +579,8 @@ theorem laplacian_norm_sub_sq (c x : E) :
   rw [congrFun (laplacian_comp_add_right (fun y : E => ‖y‖ ^ 2) (-c)) x, laplacian_norm_sq]
 
 open Gradient in
-/-- **The Leibniz rule for the Laplacian.** For scalar functions twice differentiable at `x`,
-`Δ (f g) = f Δg + 2 ⟪∇f, ∇g⟫ + g Δf` at `x`. -/
+/-- *The Leibniz rule for the Laplacian.* For scalar functions twice differentiable at {lean}`x`,
+$`\Delta (f g) = f \Delta g + 2 \langle \nabla f, \nabla g \rangle + g \Delta f` at {lean}`x`. -/
 theorem _root_.ContDiffAt.laplacian_fun_mul {f g : E → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f x)
     (hg : ContDiffAt ℝ 2 g x) :
     Δ (fun y ↦ f y * g y) x = f x * Δ g x + 2 * ⟪∇ f x, ∇ g x⟫_ℝ + g x * Δ f x := by
@@ -576,9 +604,10 @@ theorem _root_.ContDiffAt.laplacian_fun_mul {f g : E → ℝ} {x : E} (hf : Cont
   simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum]
 
 open Complex in
-/-- The product rule on the complex plane, with the mixed gradient term expressed in the
-orthonormal directions `1` and `I`, for functions with values in a normed commutative `ℝ`-algebra
-(such as `ℝ` or `ℂ`). Only twice differentiability at the point is needed. -/
+/-- The product rule on the complex plane, with the mixed gradient term expressed in the orthonormal
+directions $`1` and {name}`I`, for functions with values in a normed commutative
+$`\mathbb{R}`-algebra (such as $`\mathbb{R}` or $`\mathbb{C}`). Only twice differentiability at the
+point is needed. -/
 theorem _root_.ContDiffAt.laplacian_fun_mul_complex {𝔸 : Type*} [NormedCommRing 𝔸]
     [NormedAlgebra ℝ 𝔸] {f g : ℂ → 𝔸} {x : ℂ} (hf : ContDiffAt ℝ 2 f x)
     (hg : ContDiffAt ℝ 2 g x) :
@@ -596,10 +625,12 @@ theorem _root_.ContDiffAt.laplacian_fun_mul_complex {𝔸 : Type*} [NormedCommRi
   ring
 
 open Filter Gradient Topology in
-/-- **The chain rule for the Laplacian.** For a scalar function `q` twice differentiable at `x`
-and a real function `F` twice differentiable at `q x`,
-`Δ (F ∘ q) = F'' (q x) ‖∇q‖² + F' (q x) Δq` at `x`. Only the regularity of `F` at `q x` is
-used, so `F` may be singular elsewhere, as a negative power is at the origin. -/
+/-- *The chain rule for the Laplacian.* For a scalar function {lean}`q` twice differentiable at
+{lean}`x` and a real function {lean}`F` twice differentiable at {lean}`q x`,
+$`\Delta (F \circ q) = F''(q(x)) \|\nabla q\|^2 + F'(q(x)) \Delta q` at {lean}`x`. Only the
+regularity of {lean}`F` at {lean}`q x` is used, so {lean}`F` may be singular elsewhere, as a
+negative power is at the origin.
+-/
 theorem _root_.ContDiffAt.laplacian_comp {F : ℝ → ℝ} {q : E → ℝ} {x : E}
     (hF : ContDiffAt ℝ 2 F (q x)) (hq : ContDiffAt ℝ 2 q x) :
     Δ (F ∘ q) x = deriv (deriv F) (q x) * ‖∇ q x‖ ^ 2 + deriv F (q x) * Δ q x := by
@@ -636,9 +667,10 @@ theorem _root_.ContDiffAt.laplacian_comp {F : ℝ → ℝ} {q : E → ℝ} {x : 
   simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum]
 
 open Gradient in
-/-- **The Laplacian of a radial function.** For a function `ρ : ℝ → ℝ` that is `C²` at `‖x‖²`,
-the Laplacian of `y ↦ ρ (‖y‖ ^ 2)` at `x` is `4 ‖x‖² ρ'' (‖x‖²) + 2 (dim E) ρ' (‖x‖²)`. Only the
-regularity of `ρ` at `‖x‖²` is used, so `ρ` may be singular elsewhere. -/
+/-- *The Laplacian of a radial function.* For a function $`\rho : \mathbb{R} \to \mathbb{R}` that is
+$`C^2` at $`\|x\|^2`, the Laplacian of $`y \mapsto \rho (\|y\|^2)` at {lean}`x` is
+$`4 \|x\|^2 \rho''(\|x\|^2) + 2 (\dim E) \rho'(\|x\|^2)`. Only the regularity of {lean}`ρ` at
+$`\|x\|^2` is used, so {lean}`ρ` may be singular elsewhere. -/
 @[simp]
 theorem _root_.ContDiffAt.laplacian_comp_norm_sq {ρ : ℝ → ℝ} {x : E}
     (hρ : ContDiffAt ℝ 2 ρ (‖x‖ ^ 2)) :
@@ -654,12 +686,12 @@ theorem _root_.ContDiffAt.laplacian_comp_norm_sq {ρ : ℝ → ℝ} {x : E}
   ring
 
 open Gradient in
-/-- **The Laplacian of a function times a radial function.** For a scalar function `h` that is
-`C²` at `x` and a function `ρ : ℝ → ℝ` that is `C²` at `‖x‖²`, the Laplacian of
-`y ↦ h y ρ (‖y‖ ^ 2)` at `x` is
-`h (4 ‖x‖² ρ'' + 2 (dim E) ρ') + 4 ρ' Dh(x) x + ρ Δh`, with `ρ`, `ρ'`, `ρ''` evaluated at `‖x‖²`.
-When `h` is harmonic and homogeneous of degree `k`, so that `Dh(x) x = k h(x)`, this is
-`h (4 ‖x‖² ρ'' + (2 dim E + 4 k) ρ')`. -/
+/-- *The Laplacian of a function times a radial function.* For a scalar function {lean}`h` that is
+$`C^2` at {lean}`x` and a function $`\rho : \mathbb{R} \to \mathbb{R}` that is $`C^2` at $`\|x\|^2`,
+the Laplacian of $`y \mapsto h y \rho (\|y\|^2)` at {lean}`x` is
+$`h (4 \|x\|^2 \rho'' + 2 (\dim E) \rho') + 4 \rho' Dh(x) x + \rho \Delta h`, with {lean}`ρ`,
+$`\rho'`, $`\rho''` evaluated at $`\|x\|^2`. When {lean}`h` is harmonic and homogeneous of degree
+$`k`, so that $`Dh(x) x = k h(x)`, this is $`h (4 \|x\|^2 \rho'' + (2 \dim E + 4 k) \rho')`. -/
 theorem _root_.ContDiffAt.laplacian_mul_comp_norm_sq {h : E → ℝ} {ρ : ℝ → ℝ} {x : E}
     (hh : ContDiffAt ℝ 2 h x) (hρ : ContDiffAt ℝ 2 ρ (‖x‖ ^ 2)) :
     Δ (fun y : E ↦ h y * ρ (‖y‖ ^ 2)) x =
@@ -684,8 +716,9 @@ theorem _root_.ContDiffAt.laplacian_mul_comp_norm_sq {h : E → ℝ} {ρ : ℝ �
   ring
 
 open Gradient in
-/-- **The Laplacian of a logarithm.** For a scalar function `s` twice differentiable at `x` with
-`s x ≠ 0`, `Δ (log s) = Δs / s - ‖∇s‖² / s²` at `x`. -/
+/-- *The Laplacian of a logarithm.* For a scalar function {lean}`s` twice differentiable at
+{lean}`x` with {lean}`s x ≠ 0`, $`\Delta (\log s) = \Delta s / s - \|\nabla s\|^2 / s^2` at
+{lean}`x`. -/
 theorem _root_.ContDiffAt.laplacian_log {s : E → ℝ} {x : E} (hs : ContDiffAt ℝ 2 s x)
     (hs0 : s x ≠ 0) :
     Δ (fun y ↦ Real.log (s y)) x = Δ s x / s x - ‖∇ s x‖ ^ 2 / s x ^ 2 := by
@@ -696,9 +729,10 @@ theorem _root_.ContDiffAt.laplacian_log {s : E → ℝ} {x : E} (hs : ContDiffAt
   ring
 
 open Gradient in
-/-- **The Leibniz rule for the Laplacian**, vector-valued form.  For a scalar function `f` and a
-vector-valued function `g`, both twice differentiable at `x`,
-`Δ (f • g) = f • Δg + 2 • Dg(∇f) + Δf • g` at `x`. -/
+/-- *The Leibniz rule for the Laplacian*, vector-valued form. For a scalar function {lean}`f` and a
+vector-valued function {lean}`g`, both twice differentiable at {lean}`x`,
+$`\Delta (f \bullet g) = f \bullet \Delta g + 2 \bullet Dg(\nabla f) + \Delta f \bullet g` at
+{lean}`x`. -/
 theorem _root_.ContDiffAt.laplacian_fun_smul {f : E → ℝ} {g : E → F} {x : E}
     (hf : ContDiffAt ℝ 2 f x) (hg : ContDiffAt ℝ 2 g x) :
     Δ (fun y ↦ f y • g y) x = f x • Δ g x + (2 : ℝ) • fderiv ℝ g x (∇ f x) + Δ f x • g x := by
@@ -719,10 +753,10 @@ theorem _root_.ContDiffAt.laplacian_fun_smul {f : E → ℝ} {g : E → F} {x : 
   ring
 
 open Topology in
-/-- **The Laplacian of a squared norm.** For a function `f` with values in a real inner product
-space, twice differentiable at `x`, and any orthonormal basis `b` of `E`,
-`Δ ‖f‖² = 2 ∑ᵢ ‖Df (bᵢ)‖² + 2 ⟪f, Δf⟫` at `x`. The first term does not depend on `b`: it is
-twice the squared Hilbert--Schmidt norm of `Df x`. -/
+/-- *The Laplacian of a squared norm.* For a function {lean}`f` with values in a real inner product
+space, twice differentiable at {lean}`x`, and any orthonormal basis {lean}`b` of {lean}`E`,
+$`\Delta \|f\|^2 = 2 \sum_i \|Df(b_i)\|^2 + 2 \langle f, \Delta f \rangle` at {lean}`x`. The first
+term does not depend on {lean}`b`: it is twice the squared Hilbert--Schmidt norm of $`Df(x)`. -/
 theorem _root_.ContDiffAt.laplacian_norm_sq {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] {f : E → G} {x : E} (hf : ContDiffAt ℝ 2 f x) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) :
@@ -759,7 +793,7 @@ theorem _root_.ContDiffAt.laplacian_norm_sq {G : Type*} [NormedAddCommGroup G]
   simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, inner_sum]
 
 open Topology in
-/-- The Laplacian vanishes wherever the function vanishes identically: `Δ` is local. -/
+/-- The Laplacian vanishes wherever the function vanishes identically: $`\Delta` is local. -/
 theorem tsupport_laplacian_subset (f : E → F) : tsupport (Δ f) ⊆ tsupport f := by
   refine closure_minimal (fun x hx => ?_) (isClosed_tsupport f)
   by_contra hxf

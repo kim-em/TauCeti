@@ -7,41 +7,45 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of oblique projections
 
-A bounded idempotent operator `P` on an inner product space is an oblique projection: it projects
-onto its range along its kernel. If `P` is neither `0` nor `1`, the complementary projection
-`1 - P` has the same operator norm, `‖1 - P‖ = ‖P‖` (Kato's identity). In a general normed space
-this fails, and only `‖1 - P‖ ≤ 1 + ‖P‖` holds.
+A bounded idempotent operator $`P` on an inner product space is an oblique projection: it projects
+onto its range along its kernel. If $`P` is neither $`0` nor $`1`, the complementary projection
+$`1 - P` has the same operator norm, $`\|1 - P\| = \|P\|` (Kato's identity). In a general normed
+space this fails, and only $`\|1 - P\| \le 1 + \|P\|` holds.
 
-The identity is a statement about one pair of vectors at a time. For `a` and `b` nonzero, the
-vector `(‖b‖ / ‖a‖) • a + (‖a‖ / ‖b‖) • b` has the norm of `a + b`, because the coefficients of
-the cross term `re ⟪a, b⟫` agree. So for any two subspaces `M` and `N` with `M ≠ ⊥`, a bound
-`‖m‖ ≤ c * ‖m + n‖` for all `m ∈ M` and `n ∈ N` implies the complementary bound
-`‖n‖ ≤ c * ‖m + n‖`. This form needs neither that `M` and `N` span the space nor any completeness,
-and it gives the quasi-optimality constant `‖A‖ / α` of Galerkin methods with inf-sup constant
-`α` on an inner product space, where the projection onto the discrete space is only defined on a
-subspace.
+The identity is a statement about one pair of vectors at a time. For $`a` and $`b` nonzero, the
+vector $`(\|b\| / \|a\|) \cdot a + (\|a\| / \|b\|) \cdot b` has the norm of $`a + b`, because the
+coefficients of the cross term $`\operatorname{re} \langle a, b \rangle` agree. So for any two
+subspaces $`M` and $`N` with $`M \ne \bot`, a bound $`\|m\| \le c \cdot \|m + n\|` for all
+$`m \in M` and $`n \in N` implies the complementary bound $`\|n\| \le c \cdot \|m + n\|`. This form
+needs neither that $`M` and $`N` span the space nor any completeness, and it gives the
+quasi-optimality constant $`\|A\| / \alpha` of Galerkin methods with inf-sup constant $`\alpha` on
+an inner product space, where the projection onto the discrete space is only defined on a subspace.
 
 ## Main results
 
-* `TauCeti.norm_div_smul_add_div_smul`: for `a, b ≠ 0`,
-  `‖(‖b‖ / ‖a‖) • a + (‖a‖ / ‖b‖) • b‖ = ‖a + b‖`.
-* `TauCeti.norm_le_mul_norm_add_of_left`: for subspaces `M ≠ ⊥` and `N`, the bound
-  `‖m‖ ≤ c * ‖m + n‖` on `M × N` implies `‖n‖ ≤ c * ‖m + n‖` on `M × N`.
-* `IsIdempotentElem.norm_sub_apply_le`: for a nonzero idempotent `P`,
-  `‖x - P x‖ ≤ ‖P‖ * ‖x‖`.
-* `IsIdempotentElem.norm_one_sub`: for an idempotent `P ≠ 0, 1`, `‖1 - P‖ = ‖P‖`.
+* {forward}`TauCeti.norm_div_smul_add_div_smul`: for $`a, b \ne 0`,
+  $`\|(\|b\| / \|a\|) \cdot a + (\|a\| / \|b\|) \cdot b\| = \|a + b\|`.
+* {forward}`TauCeti.norm_le_mul_norm_add_of_left`: for subspaces $`M \ne \bot` and $`N`, the bound
+  $`\|m\| \le c \cdot \|m + n\|` on $`M \times N` implies $`\|n\| \le c \cdot \|m + n\|` on
+  $`M \times N`.
+* {forward}`IsIdempotentElem.norm_sub_apply_le`: for a nonzero idempotent $`P`,
+  $`\|x - P(x)\| \le \|P\| \cdot \|x\|`.
+* {forward}`IsIdempotentElem.norm_one_sub`: for an idempotent $`P \ne 0, 1`, $`\|1 - P\| = \|P\|`.
 
 ## References
 
-* T. Kato, *Estimation of iterated matrices, with application to the von Neumann condition*,
+* T. Kato, _Estimation of iterated matrices, with application to the von Neumann condition_,
   Numer. Math. 2 (1960), 22–29, Lemma 4.
-* D. B. Szyld, *The many proofs of an identity on the norm of oblique projections*,
+* D. B. Szyld, _The many proofs of an identity on the norm of oblique projections_,
   Numer. Algorithms 42 (2006), 309–323.
-* J. Xu and L. Zikatanov, *Some observations on Babuška and Brezzi theories*, Numer. Math. 94
+* J. Xu and L. Zikatanov, _Some observations on Babuška and Brezzi theories_, Numer. Math. 94
   (2003), 195–202, Lemma 5.
 -/
 
@@ -54,7 +58,7 @@ namespace TauCeti
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 /-- Exchanging the lengths of two nonzero vectors preserves the norm of their sum:
-`‖(‖b‖ / ‖a‖) • a + (‖a‖ / ‖b‖) • b‖ = ‖a + b‖`. -/
+$`\|(\|b\| / \|a\|) \cdot a + (\|a\| / \|b\|) \cdot b\| = \|a + b\|`. -/
 theorem norm_div_smul_add_div_smul {a b : E} (ha : a ≠ 0) (hb : b ≠ 0) :
     ‖((‖b‖ / ‖a‖ : ℝ) : 𝕜) • a + ((‖a‖ / ‖b‖ : ℝ) : 𝕜) • b‖ = ‖a + b‖ := by
   have : 0 < ‖a‖ := norm_pos_iff.mpr ha
@@ -67,9 +71,10 @@ theorem norm_div_smul_add_div_smul {a b : E} (ha : a ≠ 0) (hb : b ≠ 0) :
   field_simp
   ring
 
-/-- **Kato's principle** for a pair of subspaces of an inner product space. If `M ≠ ⊥` and
-`‖m‖ ≤ c * ‖m + n‖` for all `m ∈ M` and `n ∈ N`, then also `‖n‖ ≤ c * ‖m + n‖`: the projection
-onto `N` along `M`, defined on `M ⊔ N`, has the same bound as the projection onto `M` along `N`. -/
+/-- *Kato's principle* for a pair of subspaces of an inner product space. If $`M \ne \bot` and
+$`\|m\| \le c \cdot \|m + n\|` for all $`m \in M` and $`n \in N`, then also
+$`\|n\| \le c \cdot \|m + n\|`: the projection onto {lean}`N` along {lean}`M`, defined on
+$`M \sqcup N`, has the same bound as the projection onto {lean}`M` along {lean}`N`. -/
 theorem norm_le_mul_norm_add_of_left {M N : Submodule 𝕜 E} (hM : M ≠ ⊥) {c : ℝ}
     (h : ∀ m ∈ M, ∀ n ∈ N, ‖m‖ ≤ c * ‖m + n‖) {m n : E} (hm : m ∈ M) (hn : n ∈ N) :
     ‖n‖ ≤ c * ‖m + n‖ := by
@@ -95,8 +100,8 @@ namespace IsIdempotentElem
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {P : E →L[𝕜] E}
 
-/-- For a nonzero idempotent operator `P` on an inner product space, the complementary
-projection satisfies `‖x - P x‖ ≤ ‖P‖ * ‖x‖`. -/
+/-- For a nonzero idempotent operator {lean}`P` on an inner product space, the complementary
+projection satisfies {lean}`‖x - P x‖ ≤ ‖P‖ * ‖x‖`. -/
 theorem norm_sub_apply_le (hP : IsIdempotentElem P) (h0 : P ≠ 0) (x : E) :
     ‖x - P x‖ ≤ ‖P‖ * ‖x‖ := by
   have hPP : ∀ y, P (P y) = P y := fun y ↦ congr($(hP.eq) y)
@@ -112,12 +117,13 @@ theorem norm_sub_apply_le (hP : IsIdempotentElem P) (h0 : P ≠ 0) (x : E) :
   have hker : x - P x ∈ LinearMap.ker (P : E →ₗ[𝕜] E) := by simp [hPP]
   simpa using TauCeti.norm_le_mul_norm_add_of_left hM hbound (LinearMap.mem_range_self _ x) hker
 
-/-- For a nonzero idempotent operator `P` on an inner product space, `‖1 - P‖ ≤ ‖P‖`. -/
+/-- For a nonzero idempotent operator {lean}`P` on an inner product space, $`\|1 - P\| \le \|P\|`.
+-/
 theorem norm_one_sub_le (hP : IsIdempotentElem P) (h0 : P ≠ 0) : ‖1 - P‖ ≤ ‖P‖ :=
   (1 - P).opNorm_le_bound (norm_nonneg P) (hP.norm_sub_apply_le h0)
 
-/-- **Kato's identity.** An idempotent operator `P ≠ 0, 1` on an inner product space and the
-complementary projection `1 - P` have the same norm. -/
+/-- *Kato's identity.* An idempotent operator $`P \ne 0, 1` on an inner product space and the
+complementary projection $`1 - P` have the same norm. -/
 theorem norm_one_sub (hP : IsIdempotentElem P) (h0 : P ≠ 0) (h1 : P ≠ 1) :
     ‖1 - P‖ = ‖P‖ := by
   refine le_antisymm (hP.norm_one_sub_le h0) ?_

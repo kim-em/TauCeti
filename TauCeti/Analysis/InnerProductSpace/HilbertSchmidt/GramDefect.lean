@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 import TauCeti.LinearAlgebra.Dimension.RankNullity
 
+set_option doc.verso true
+
 /-!
 # Rank bounds from the Hilbert–Schmidt Gram defect
 
-For a map `A` out of a finite-dimensional inner product space, the squared Hilbert–Schmidt
-norm of `A† A - 1` bounds the dimension of its kernel. Consequently the image of any
+For a map $`A` out of a finite-dimensional inner product space, the squared Hilbert–Schmidt
+norm of $`A^\dagger A - 1` bounds the dimension of its kernel. Consequently the image of any
 subspace loses at most that much dimension, and the map is nonzero on any subspace whose
 dimension exceeds the defect. This strict criterion is the shape used to show that a
 Poincaré-type map is nonzero on a subspace of new forms whose dimension exceeds the defect.
 
-This nonvanishing argument follows Levent Alpöge's `Formalism.MainNotions.Lnk.dall_pos`
-and `Formalism.MainNotions.Lnk.unfolding_constant_pos_of_diagonal` in
+This nonvanishing argument follows Levent Alpöge's the source's lemma on positivity of the diagonal
+term and the source's lemma on positivity of the unfolding constant from the diagonal in
 [`TopDensityNGeSixteen.lean`][formalproof].
 
 [formalproof]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean

@@ -7,26 +7,33 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 public import TauCeti.Topology.Algebra.Module.LinearPMap.ArrowCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints of operators transported along unitaries
 
-For an operator `T : E →ₗ.[𝕜] F` between inner product spaces and linear isometric equivalences
-`a : E ≃ₗᵢ[𝕜] E'` and `c : F ≃ₗᵢ[𝕜] F'`, the transport `c T a⁻¹ : E' →ₗ.[𝕜] F'`
-(`LinearPMap.arrowCongr`) has adjoint `a T† c⁻¹`
-(`LinearPMap.adjoint_arrowCongr`). Hence unitary transport carries the kernel of `T†`, the
-cokernel of a closed operator with closed range, to its image under `c`. Unitary conjugation
-(`LinearPMap.adjoint_conj`) is the case `a = c`.
+For an operator $`T`, a partially defined $`\Bbbk`-linear map from $`E` to $`F`, between inner
+product spaces and linear isometric equivalences $`a` from $`E` to $`E'` and $`c` from $`F` to
+$`F'`, the transport $`c T a^{-1}`, a partially defined $`\Bbbk`-linear map from $`E'` to $`F'`
+({name}`LinearPMap.arrowCongr`) has adjoint $`a T^\dagger c^{-1}`
+({forward}`LinearPMap.adjoint_arrowCongr`). Hence unitary transport carries the kernel of
+$`T^\dagger`, the cokernel of a closed operator with closed range, to its image under $`c`. Unitary
+conjugation
+({name (scope := "TauCeti.Analysis.InnerProductSpace.LinearPMap.Constructions")}`LinearPMap.adjoint_conj`)
+is the case $`a = c`.
 
-The transport along `a` and `c` is written with the coercions through continuous linear
-equivalences, `T.arrowCongr ((a : E ≃L[𝕜] E') : E ≃ₗ[𝕜] E') ((c : F ≃L[𝕜] F') : F ≃ₗ[𝕜] F')`, the
-form in which the lemmas for continuous linear equivalences, such as
-`LinearPMap.dense_arrowCongr_domain_iff`, apply.
+The transport along $`a` and $`c` is written with the coercions through continuous linear
+equivalences, $`T` transported by {name}`LinearPMap.arrowCongr` along $`a` and $`c`, each coerced
+first to a continuous linear equivalence ($`E` to $`E'`, resp. $`F` to $`F'`) and then to a linear
+equivalence, the form in which the lemmas for continuous linear equivalences, such as
+{name}`LinearPMap.dense_arrowCongr_domain_iff`, apply.
 
 ## Main results
 
-* `LinearPMap.IsFormalAdjoint.arrowCongr`: unitary transport preserves formal adjointness.
-* `LinearPMap.adjoint_arrowCongr`: `(c T a⁻¹)† = a T† c⁻¹`.
+* {forward}`LinearPMap.IsFormalAdjoint.arrowCongr`: unitary transport preserves formal adjointness.
+* {forward}`LinearPMap.adjoint_arrowCongr`: $`(c T a^{-1})^\dagger = a T^\dagger c^{-1}`.
 -/
 
 public section
@@ -39,8 +46,8 @@ variable {𝕜 E F E' F' : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [NormedAddCommGroup F'] [InnerProductSpace 𝕜 F']
 
-/-- **Unitary transport preserves formal adjointness.** If `S` is a formal adjoint of `T`, then
-`a S c⁻¹` is a formal adjoint of `c T a⁻¹`. -/
+/-- *Unitary transport preserves formal adjointness.* If {lean}`S` is a formal adjoint of {lean}`T`,
+then $`a S c^{-1}` is a formal adjoint of $`c T a^{-1}`. -/
 theorem IsFormalAdjoint.arrowCongr {T : E →ₗ.[𝕜] F} {S : F →ₗ.[𝕜] E} (h : T.IsFormalAdjoint S)
     (a : E ≃ₗᵢ[𝕜] E') (c : F ≃ₗᵢ[𝕜] F') :
     (T.arrowCongr ((a : E ≃L[𝕜] E') : E ≃ₗ[𝕜] E') ((c : F ≃L[𝕜] F') : F ≃ₗ[𝕜] F')).IsFormalAdjoint
@@ -51,8 +58,8 @@ theorem IsFormalAdjoint.arrowCongr {T : E →ₗ.[𝕜] F} {S : F →ₗ.[𝕜] 
 
 variable [CompleteSpace E] [CompleteSpace E']
 
-/-- A vector lies in the domain of the adjoint of `c T a⁻¹` exactly when its preimage under `c`
-lies in the domain of `T†`. -/
+/-- A vector lies in the domain of the adjoint of $`c T a^{-1}` exactly when its preimage under
+{lean}`c` lies in the domain of {lean}`T†`. -/
 private theorem mem_adjoint_arrowCongr_domain_iff {T : E →ₗ.[𝕜] F} (a : E ≃ₗᵢ[𝕜] E')
     (c : F ≃ₗᵢ[𝕜] F') {y : F'} :
     y ∈ (T.arrowCongr ((a : E ≃L[𝕜] E') : E ≃ₗ[𝕜] E')
@@ -70,8 +77,8 @@ private theorem mem_adjoint_arrowCongr_domain_iff {T : E →ₗ.[𝕜] F} (a : E
   · simp [LinearIsometryEquiv.inner_map_eq_flip]
   · simp [LinearIsometryEquiv.inner_map_eq_flip]
 
-/-- **Adjoint of a unitary transport.** For linear isometric equivalences `a` and `c`,
-`(c T a⁻¹)† = a T† c⁻¹`. -/
+/-- *Adjoint of a unitary transport.* For linear isometric equivalences {lean}`a` and {lean}`c`,
+$`(c T a^{-1})^\dagger = a T^\dagger c^{-1}`. -/
 @[simp]
 theorem adjoint_arrowCongr (T : E →ₗ.[𝕜] F) (a : E ≃ₗᵢ[𝕜] E') (c : F ≃ₗᵢ[𝕜] F') :
     (T.arrowCongr ((a : E ≃L[𝕜] E') : E ≃ₗ[𝕜] E') ((c : F ≃L[𝕜] F') : F ≃ₗ[𝕜] F'))† =

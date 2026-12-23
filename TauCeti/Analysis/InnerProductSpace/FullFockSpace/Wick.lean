@@ -20,7 +20,8 @@ real or complex inner product space $`H` ({forward_lean}`[RCLike 𝕜]`, without
 complete), left annihilation kills the vacuum ($`\mathcal{l}(g)^* \Omega = 0`) and satisfies the
 Cuntz–Toeplitz identity
 $`\mathcal{l}(g)^* \mathcal{l}(f) = \langle g, f\rangle_{\mathbb{k}} \cdot 1`. Consequently, under
-the vacuum functional `FullFockSpace.vacuumState 𝕜 H`
+the vacuum functional
+{name (full := TauCeti.FullFockSpace.vacuumState)}`FullFockSpace.vacuumState` on $`\mathcal{F}(H)`
 ($`\omega_\Omega(T) = \langle \Omega, T \Omega\rangle_{\mathbb{k}}`), the expectation of an ordered
 product of sums
 $`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))`
@@ -32,9 +33,10 @@ the first position as weighted noncrossing pairings
 $`\omega_\Omega\left(\prod_{i \in s} (\mathcal{l}(f(i)) + \mathcal{l}(g(i))^*)\right) = \sum_{P \in \mathrm{NC}_2(s)} \prod_{(i, j) \in P} \langle g(i), f(j)\rangle_{\mathbb{k}}`.
 
 Specializing to $`g = f` gives the noncrossing-pairing expansion for products of self-adjoint field
-operators `FullFockSpace.field 𝕜 (f i)` and, for a single vector $`h : H`, the semicircular moment
-sequence $`\omega_\Omega(s(h)^n) = \|h\|^n \cdot \operatorname{catalan}(n / 2)` for even $`n` and
-$`0` for odd $`n`.
+operators $`s(f(i))` ({name (full := TauCeti.FullFockSpace.field)}`FullFockSpace.field`) and, for a
+single vector $`h : H`, the semicircular moment sequence
+$`\omega_\Omega(s(h)^n) = \|h\|^n \cdot \operatorname{catalan}(n / 2)` for even $`n` and $`0` for
+odd $`n`.
 
 ## Main results
 

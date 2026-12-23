@@ -14,32 +14,35 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.Kelvin
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
 import TauCeti.Geometry.Euclidean.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior Dirichlet problem for the unit sphere
 
-A solution of the exterior Dirichlet problem for the unit sphere with data `f` is a function `u`
-harmonic on `{‖x‖ > 1}`, continuous on `{‖x‖ ≥ 1}`, equal to `f` on the unit sphere and tending
-to `0` at infinity (`TauCeti.IsExteriorDirichletSolution`).
+A solution of the exterior Dirichlet problem for the unit sphere with data $`f` is a function $`u`
+harmonic on $`\{\|x\| > 1\}`, continuous on $`\{\|x\| \ge 1\}`, equal to $`f` on the unit sphere and
+tending to $`0` at infinity ({forward}`TauCeti.IsExteriorDirichletSolution`).
 
-In dimension `n ≥ 3` and for `f` continuous on the sphere a solution exists: it is the Kelvin
-transform `‖x‖ ^ (2 - n) v(x / ‖x‖²)` of the solution `v` of the Dirichlet problem in the unit
-ball, which tends to `0` at infinity because `|v|` is bounded. In every dimension two solutions
-agree on `{‖x‖ ≥ 1}`, by the uniqueness theorem for the complement of an arbitrary open set,
-`TauCeti.eqOn_compl_of_harmonicOnNhd_of_eqOn_frontier_of_tendsto`. The condition at infinity is
-needed: `0` and, for `n ≠ 2`, `1 - ‖x‖ ^ (2 - n)`, or, for `n = 2`, `log ‖x‖`, are harmonic on
-`{‖x‖ > 1}`, continuous up to the sphere and zero on it.
+In dimension $`n \ge 3` and for $`f` continuous on the sphere a solution exists: it is the Kelvin
+transform $`\|x\|^{2 - n} v(x / \|x\|^2)` of the solution $`v` of the Dirichlet problem in the unit
+ball, which tends to $`0` at infinity because $`|v|` is bounded. In every dimension two solutions
+agree on $`\{\|x\| \ge 1\}`, by the uniqueness theorem for the complement of an arbitrary open set,
+{name}`TauCeti.eqOn_compl_of_harmonicOnNhd_of_eqOn_frontier_of_tendsto`. The condition at infinity
+is needed: $`0` and, for $`n \ne 2`, $`1 - \|x\|^{2 - n}`, or, for $`n = 2`, $`\log \|x\|`, are
+harmonic on $`\{\|x\| > 1\}`, continuous up to the sphere and zero on it.
 
 ## Main results
 
-* `TauCeti.IsExteriorDirichletSolution.eqOn`: uniqueness.
-* `TauCeti.exists_isExteriorDirichletSolution`: existence in dimension at least three.
-* `TauCeti.exteriorDirichlet`: existence and uniqueness.
+* {forward}`TauCeti.IsExteriorDirichletSolution.eqOn`: uniqueness.
+* {forward}`TauCeti.exists_isExteriorDirichletSolution`: existence in dimension at least three.
+* {forward}`TauCeti.exteriorDirichlet`: existence and uniqueness.
 
 ## References
 
-* S. Axler, P. Bourdon and W. Ramey, *Harmonic function theory*, 2nd ed., Graduate Texts in
-  Mathematics **137**, Springer, 2001, Theorem 4.11 and the remark after it.
+* S. Axler, P. Bourdon and W. Ramey, _Harmonic function theory_, 2nd ed., Graduate Texts in
+  Mathematics *137*, Springer, 2001, Theorem 4.11 and the remark after it.
 -/
 
 public section
@@ -51,22 +54,22 @@ open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A solution of the exterior Dirichlet problem for the unit sphere with data `f`: harmonic
-outside the closed unit ball, continuous where `‖x‖ ≥ 1`, equal to `f` on the sphere, and
-tending to `0` at infinity. -/
+/-- A solution of the exterior Dirichlet problem for the unit sphere with data {lean}`f`: harmonic
+outside the closed unit ball, continuous where $`\|x\| \ge 1`, equal to {lean}`f` on the sphere, and
+tending to $`0` at infinity. -/
 def IsExteriorDirichletSolution (f u : E → ℝ) : Prop :=
   HarmonicOnNhd u {x | 1 < ‖x‖} ∧ ContinuousOn u {x | 1 ≤ ‖x‖} ∧ EqOn u f (sphere 0 1) ∧
     Tendsto u (cocompact E) (𝓝 0)
 
-/-- Unfolding `TauCeti.IsExteriorDirichletSolution`. -/
+/-- Unfolding {name}`TauCeti.IsExteriorDirichletSolution`. -/
 theorem isExteriorDirichletSolution_iff {f u : E → ℝ} :
     IsExteriorDirichletSolution f u ↔
       HarmonicOnNhd u {x | 1 < ‖x‖} ∧ ContinuousOn u {x | 1 ≤ ‖x‖} ∧ EqOn u f (sphere 0 1) ∧
         Tendsto u (cocompact E) (𝓝 0) :=
   Iff.rfl
 
-/-- **Uniqueness for the exterior Dirichlet problem.** Two solutions with the same data agree on
-`{‖x‖ ≥ 1}`. -/
+/-- *Uniqueness for the exterior Dirichlet problem.* Two solutions with the same data agree on
+$`\{\|x\| \ge 1\}`. -/
 theorem IsExteriorDirichletSolution.eqOn {f u v : E → ℝ} (hu : IsExteriorDirichletSolution f u)
     (hv : IsExteriorDirichletSolution f v) : EqOn u v {x | 1 ≤ ‖x‖} := by
   rcases subsingleton_or_nontrivial E with _ | _
@@ -84,8 +87,8 @@ theorem IsExteriorDirichletSolution.eqOn {f u v : E → ℝ} (hu : IsExteriorDir
   rw [frontier_ball 0 one_ne_zero]
   exact huf.trans hvf.symm
 
-/-- **Existence for the exterior Dirichlet problem.** In dimension at least three, for data `f`
-continuous on the unit sphere, the exterior Dirichlet problem with data `f` has a solution. -/
+/-- *Existence for the exterior Dirichlet problem.* In dimension at least three, for data {lean}`f`
+continuous on the unit sphere, the exterior Dirichlet problem with data {lean}`f` has a solution. -/
 theorem exists_isExteriorDirichletSolution (hn : 3 ≤ finrank ℝ E) {f : E → ℝ}
     (hf : ContinuousOn f (sphere 0 1)) : ∃ u, IsExteriorDirichletSolution f u := by
   obtain ⟨v, hvh, hvc, hvf⟩ := exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere hf
@@ -119,8 +122,8 @@ theorem exists_isExteriorDirichletSolution (hn : 3 ≤ finrank ℝ E) {f : E →
       mul_comm]
     exact mul_le_mul_of_nonneg_right (hM _ (hinv hx)) (Real.rpow_nonneg (norm_nonneg _) _)
 
-/-- **The exterior Dirichlet problem.** In dimension at least three, for data `f` continuous on
-the unit sphere, a solution exists, and two solutions agree where `‖x‖ ≥ 1`. -/
+/-- *The exterior Dirichlet problem.* In dimension at least three, for data {lean}`f` continuous on
+the unit sphere, a solution exists, and two solutions agree where $`\|x\| \ge 1`. -/
 theorem exteriorDirichlet (hn : 3 ≤ finrank ℝ E) {f : E → ℝ}
     (hf : ContinuousOn f (sphere 0 1)) :
     (∃ u, IsExteriorDirichletSolution f u) ∧

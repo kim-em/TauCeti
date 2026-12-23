@@ -22,57 +22,64 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Measure.Haar.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollifying functions with the sub-mean-value property
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
-let `U ⊆ E` be open. Consider a function `u`, locally integrable on `U`, with the
-**sub-mean-value property** at almost every point of `U`:
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, and
+let $`U \subseteq E` be open. Consider a function $`u`, locally integrable on $`U`, with the
+*sub-mean-value property* at almost every point of $`U`:
 
-`u x ≤ ⨍ z in ball x r, u z ∂μ` whenever `closedBall x r ⊆ U`.
+$`u(x) \le \frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} u(z) \, d\mu(z)`
+whenever $`\operatorname{closedBall}(x, r) \subseteq U`.
 
-Subharmonic functions with values in `[-∞, ∞)` have it once they are known to be locally
+Subharmonic functions with values in $`[-\infty, \infty)` have it once they are known to be locally
 integrable, after replacing them by their real parts; no semicontinuity is assumed here. This file
-proves that such a function has **nondecreasing ball means**: for every centre `y` and radii
-`0 < r ≤ R` with `closedBall y R ⊆ U`,
+proves that such a function has *nondecreasing ball means*: for every centre $`y` and radii
+$`0 < r \le R` with $`\operatorname{closedBall}(y, R) \subseteq U`,
 
-`⨍ z in ball y r, u z ∂μ ≤ ⨍ z in ball y R, u z ∂μ`.
+$`\frac{1}{\mu(\operatorname{ball}(y, r))} \int_{\operatorname{ball}(y, r)} u(z) \, d\mu(z) \le \frac{1}{\mu(\operatorname{ball}(y, R))} \int_{\operatorname{ball}(y, R)} u(z) \, d\mu(z)`.
 
-The centre `y` is arbitrary, not only one of the points where the sub-mean-value inequality holds.
+The centre $`y` is arbitrary, not only one of the points where the sub-mean-value inequality holds.
 
 ## The argument
 
-Mollify: `ρ ⋆ u`, with `ρ` a normalized smooth bump of outer radius `ε`, is smooth on the points
-whose closed `ε`-ball lies in `U` (`ContDiffBump.contDiffAt_normed_convolution`). It inherits the
-sub-mean-value property on small balls (`ContDiffBump.normed_convolution_le_setAverage_ball`): by
-Fubini and translation invariance, the average of `ρ ⋆ u` over `ball y r` is the `ρ`-weighted
-average over `t` of the averages of `u` over `ball (y - t) r`, and each of these is at least
-`u (y - t)` for almost every `t`.
+Mollify: $`\rho \star u`, with $`\rho` a normalized smooth bump of outer radius $`\varepsilon`, is
+smooth on the points whose closed $`\varepsilon`-ball lies in $`U`
+({name}`ContDiffBump.contDiffAt_normed_convolution`). It inherits the sub-mean-value property on
+small balls ({forward}`ContDiffBump.normed_convolution_le_setAverage_ball`): by Fubini and
+translation invariance, the average of $`\rho \star u` over $`\operatorname{ball}(y, r)` is the
+$`\rho`-weighted average over $`t` of the averages of $`u` over $`\operatorname{ball}(y - t, r)`,
+and each of these is at least $`u(y - t)` for almost every $`t`.
 
-A `C²` function with the sub-mean-value property at `x` has `Δ f x ≥ 0`
-(`TauCeti.laplacian_nonneg_of_frequently_le_setAverage`): if `Δ f < 0` near `x`, the quantitative
-mean-value inequality `TauCeti.mul_le_setIntegral_ball_add_of_neg_le_laplacian`, applied to `-f`,
-puts `f x` strictly above its averages over small balls. So the mollifications have nonnegative
-Laplacian (`ContDiffBump.laplacian_normed_convolution_nonneg`), and their ball averages increase
-with the radius (`TauCeti.setAverage_ball_le_setAverage_ball_of_laplacian_nonneg`). Letting the
-radius of the bump tend to `0`, the mollifications converge to `u` in `L¹` near `closedBall y R`,
-so their ball averages converge to those of `u`, and the inequality passes to the limit.
+A $`C^2` function with the sub-mean-value property at $`x` has $`\Delta f x \ge 0`
+({name}`TauCeti.laplacian_nonneg_of_frequently_le_setAverage`): if $`\Delta f < 0` near $`x`, the
+quantitative mean-value inequality {name}`TauCeti.mul_le_setIntegral_ball_add_of_neg_le_laplacian`,
+applied to $`-f`, puts $`f(x)` strictly above its averages over small balls. So the mollifications
+have nonnegative Laplacian ({forward}`ContDiffBump.laplacian_normed_convolution_nonneg`), and their
+ball averages increase with the radius
+({name}`TauCeti.setAverage_ball_le_setAverage_ball_of_laplacian_nonneg`). Letting the radius of the
+bump tend to $`0`, the mollifications converge to $`u` in $`L^1` near
+$`\operatorname{closedBall}(y, R)`, so their ball averages converge to those of $`u`, and the
+inequality passes to the limit.
 
 ## Main declarations
 
-* `ContDiffBump.normed_convolution_le_setAverage_ball`: mollification preserves the
+* {forward}`ContDiffBump.normed_convolution_le_setAverage_ball`: mollification preserves the
   sub-mean-value property.
-* `ContDiffBump.laplacian_normed_convolution_nonneg`: the mollification of a function with the
-  sub-mean-value property has nonnegative Laplacian.
-* `TauCeti.setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball`: **monotonicity of the
-  ball means** of a function with the sub-mean-value property.
-* `TauCeti.setAverage_ball_le_setAverage_ball_of_ae_setAverage_ball_le`: the ball means of a
-  function with the super-mean-value property decrease with the radius.
+* {forward}`ContDiffBump.laplacian_normed_convolution_nonneg`: the mollification of a function with
+  the sub-mean-value property has nonnegative Laplacian.
+* {forward}`TauCeti.setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball`: *monotonicity of
+  the ball means* of a function with the sub-mean-value property.
+* {forward}`TauCeti.setAverage_ball_le_setAverage_ball_of_ae_setAverage_ball_le`: the ball means of
+  a function with the super-mean-value property decrease with the radius.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, Theorem 4.18
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, Theorem 4.18
   (monotone means and regularisation of subharmonic functions).
 -/
 
@@ -87,10 +94,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace ContDiffBump
 
-/-- **Mollification preserves the sub-mean-value property.** Let `φ` be a smooth bump about the
-origin and `r > 0`. If `u` is integrable on `ball y (φ.rOut + r)` and has the sub-mean-value
-property on balls of radius `r` at almost every point of `ball y φ.rOut`, then the mollification
-`φ.normed μ ⋆ u` has it at `y`, on the ball of radius `r`. -/
+/-- *Mollification preserves the sub-mean-value property.* Let {lean}`φ` be a smooth bump about the
+origin and $`r > 0`. If {lean}`u` is integrable on {lean}`ball y (φ.rOut + r)` and has the
+sub-mean-value property on balls of radius {lean}`r` at almost every point of {lean}`ball y φ.rOut`,
+then the mollification {lean}`φ.normed μ ⋆ u` has it at {lean}`y`, on the ball of radius {lean}`r`.
+-/
 theorem normed_convolution_le_setAverage_ball (φ : ContDiffBump (0 : E)) {y : E} {r : ℝ}
     (hr : 0 < r) (hu : IntegrableOn u (ball y (φ.rOut + r)) μ)
     (hsub : ∀ᵐ x ∂μ, x ∈ ball y φ.rOut → u x ≤ ⨍ z in ball x r, u z ∂μ) :
@@ -147,11 +155,11 @@ theorem normed_convolution_le_setAverage_ball (φ : ContDiffBump (0 : E)) {y : E
   simp only [smul_eq_mul, hshift, ← havg]
   exact integral_mono_ae hA hB hae
 
-/-- **The mollification of a function with the sub-mean-value property has nonnegative
-Laplacian.** Let `u` be locally integrable on the open set `U`, with the sub-mean-value property at
-almost every point of `U` on every ball whose closure lies in `U`. Then the Laplacian of
-`φ.normed μ ⋆ u` is nonnegative at every point `y` with `closedBall y φ.rOut ⊆ U`, where the
-mollification is smooth by `ContDiffBump.contDiffAt_normed_convolution`. -/
+/-- *The mollification of a function with the sub-mean-value property has nonnegative Laplacian.*
+Let {lean}`u` be locally integrable on the open set {lean}`U`, with the sub-mean-value property at
+almost every point of {lean}`U` on every ball whose closure lies in {lean}`U`. Then the Laplacian of
+{lean}`φ.normed μ ⋆ u` is nonnegative at every point {lean}`y` with {lean}`closedBall y φ.rOut ⊆ U`,
+where the mollification is smooth by {name}`ContDiffBump.contDiffAt_normed_convolution`. -/
 theorem laplacian_normed_convolution_nonneg (φ : ContDiffBump (0 : E)) (hU : IsOpen U)
     (hu : LocallyIntegrableOn u U μ)
     (hsub : ∀ᵐ x ∂μ, x ∈ U → ∀ r, 0 < r → closedBall x r ⊆ U → u x ≤ ⨍ z in ball x r, u z ∂μ)
@@ -174,11 +182,12 @@ end ContDiffBump
 
 namespace TauCeti
 
-/-- **The ball means of a function with the sub-mean-value property increase with the radius.**
-Let `u` be locally integrable on the open set `U`, with `u x ≤ ⨍ z in ball x r, u z ∂μ` at almost
-every `x ∈ U` for every ball with `closedBall x r ⊆ U`. Then for every centre `y` and radii
-`0 < r ≤ R` with `closedBall y R ⊆ U`, the average of `u` over `ball y r` is at most its average
-over `ball y R`. -/
+/-- *The ball means of a function with the sub-mean-value property increase with the radius.* Let
+{lean}`u` be locally integrable on the open set {lean}`U`, with
+$`u(x) \le \frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} u(z) \, d\mu(z)`
+at almost every $`x \in U` for every ball with $`\operatorname{closedBall}(x, r) \subseteq U`. Then
+for every centre {lean}`y` and radii $`0 < r \le R` with {lean}`closedBall y R ⊆ U`, the average of
+{lean}`u` over {lean}`ball y r` is at most its average over {lean}`ball y R`. -/
 theorem setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball (hU : IsOpen U)
     (hu : LocallyIntegrableOn u U μ)
     (hsub : ∀ᵐ x ∂μ, x ∈ U → ∀ r, 0 < r → closedBall x r ⊆ U → u x ≤ ⨍ z in ball x r, u z ∂μ)
@@ -228,12 +237,13 @@ theorem setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball (hU : IsOpen
     rw [setIntegral_congr_fun measurableSet_ball fun z hz ↦ hfu (hyt hz)]
   exact le_of_tendsto_of_tendsto' (hlim hrR) (hlim le_rfl) hmono
 
-/-- **The ball means of a function with the super-mean-value property decrease with the radius.**
-Let `u` be locally integrable on the open set `U`, with `⨍ z in ball x r, u z ∂μ ≤ u x` at almost
-every `x ∈ U` for every ball with `closedBall x r ⊆ U`. Then for every centre `y` and radii
-`0 < r ≤ R` with `closedBall y R ⊆ U`, the average of `u` over `ball y R` is at most its average
-over `ball y r`. This is `TauCeti.setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball`
-for `-u`. -/
+/-- *The ball means of a function with the super-mean-value property decrease with the radius.* Let
+{lean}`u` be locally integrable on the open set {lean}`U`, with
+$`\frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} u(z) \, d\mu(z) \le u(x)`
+at almost every $`x \in U` for every ball with $`\operatorname{closedBall}(x, r) \subseteq U`. Then
+for every centre {lean}`y` and radii $`0 < r \le R` with {lean}`closedBall y R ⊆ U`, the average of
+{lean}`u` over {lean}`ball y R` is at most its average over {lean}`ball y r`. This is
+{name}`TauCeti.setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball` for $`-u`. -/
 theorem setAverage_ball_le_setAverage_ball_of_ae_setAverage_ball_le (hU : IsOpen U)
     (hu : LocallyIntegrableOn u U μ)
     (hsup : ∀ᵐ x ∂μ, x ∈ U → ∀ r, 0 < r → closedBall x r ⊆ U → ⨍ z in ball x r, u z ∂μ ≤ u x)

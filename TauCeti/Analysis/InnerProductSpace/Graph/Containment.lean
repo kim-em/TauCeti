@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 public import TauCeti.Topology.Connected.Basic
 
+set_option doc.verso true
+
 /-!
 # Containment in a Hilbert space graph chart
 
@@ -20,9 +22,10 @@ public noncomputable section
 open Metric Set
 open scoped InnerProductSpace
 
-/-- Suppose an open image of a parametrization `σ` is mapped by `f` to the graph over a horizontal
-ball of radius `ρ`. A preconnected set meeting the chart is contained in the chart if `f` is
-continuous on that set and maps it into the ambient ball of radius `ρ` about `c`. -/
+/-- Suppose an open image of a parametrization {lean}`σ` is mapped by {lean}`f` to the graph over a
+horizontal ball of radius {lean}`ρ`. A preconnected set meeting the chart is contained in the chart
+if {lean}`f` is continuous on that set and maps it into the ambient ball of radius {lean}`ρ` about
+{lean}`c`. -/
 theorem IsPreconnected.subset_image_of_isometry_graph
     {X : Type*} [TopologicalSpace X] [T2Space X]
     {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]

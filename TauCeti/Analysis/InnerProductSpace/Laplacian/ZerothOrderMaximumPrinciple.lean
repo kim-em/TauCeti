@@ -9,53 +9,63 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple
 -- Support only: the drift-free case is read off the lower-order principle.
 import TauCeti.Analysis.InnerProductSpace.Laplacian.LowerOrderMaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weak maximum principle for `-Δ + c` with a nonnegative zeroth-order term
+# The weak maximum principle for $`-\Delta + c` with a nonnegative zeroth-order term
 
-`TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple` proves the weak maximum
-principle for the bare Laplacian: a subharmonic (`0 ≤ Δ f`) function on a compact set is bounded on
-all of `K` by any bound it satisfies on `frontier K`. This file restores the zeroth-order term, i.e.
-it allows the operator `L u = -Δ u + c u` with a **nonnegative** coefficient `c`.
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple` proves the weak maximum
+principle for the bare Laplacian: a subharmonic ($`0 \le \Delta f`) function on a compact set is
+bounded on all of $`K` by any bound it satisfies on $`\operatorname{frontier}(K)`. This file
+restores the zeroth-order term, i.e. it allows the operator $`L u = -\Delta u + c u` with a
+*nonnegative* coefficient $`c`.
 
-The sign condition `c ≥ 0` is load-bearing: it is exactly what lets the maximum principle survive
-the extra term. A subsolution of `L`, `L f ≤ 0`, is a function with `c · f ≤ Δ f` on the interior,
-and the conclusion is one-sided in the standard `sup u ≤ sup_{∂} u⁺` shape: a subsolution bounded
-by a **nonnegative** `m` on the frontier is bounded by `m` throughout. (The nonnegativity of `m` is
-needed once `c ≠ 0`; on the set where `f ≤ 0 ≤ m` the estimate is automatic, and the argument only
-has to control the set where `f` is positive, where `c · f ≥ 0` makes `f` subharmonic.)
+The sign condition $`c \ge 0` is load-bearing: it is exactly what lets the maximum principle survive
+the extra term. A subsolution of $`L`, $`L f \le 0`, is a function with $`c \cdot f \le \Delta f` on
+the interior, and the conclusion is one-sided in the standard $`\sup u \le \sup_{\partial} u^+`
+shape: a subsolution bounded by a *nonnegative* $`m` on the frontier is bounded by $`m` throughout.
+(The nonnegativity of $`m` is needed once $`c \ne 0`; on the set where $`f \le 0 \le m` the estimate
+is automatic, and the argument only has to control the set where $`f` is positive, where
+$`c \cdot f \ge 0` makes $`f` subharmonic.)
 
-The weak maximum principle is the drift-free case (`b = 0`, `β = 0`) of
-`TauCeti.le_of_mul_le_laplacian_add_fderiv_le_frontier` of
-`TauCeti.Analysis.InnerProductSpace.Laplacian.LowerOrderMaximumPrinciple`; the remaining
+The weak maximum principle is the drift-free case ($`b = 0`, $`\beta = 0`) of
+{name}`TauCeti.le_of_mul_le_laplacian_add_fderiv_le_frontier` of
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.LowerOrderMaximumPrinciple`; the remaining
 statements on compact sets are deduced from it.
 
-On the whole space `E` there is no frontier. For a **positive** constant `c`, a bound on the
-function replaces the boundary condition: a `C²` subsolution of `-Δ + c` that is bounded above is
-nonpositive, and a supersolution that is bounded below is nonnegative. These statements are proved
-directly, by the second-derivative test at a maximum of the perturbation `f - δ ‖·‖²`.
+On the whole space $`E` there is no frontier. For a *positive* constant $`c`, a bound on the
+function replaces the boundary condition: a $`C^2` subsolution of $`-\Delta + c` that is bounded
+above is nonpositive, and a supersolution that is bounded below is nonnegative. These statements are
+proved directly, by the second-derivative test at a maximum of the perturbation
+$`f - \delta \|\cdot\|^2`.
 
 ## Main declarations
 
-* `TauCeti.le_of_mul_le_laplacian_le_frontier`: **weak maximum principle for `-Δ + c`, `c ≥ 0`**. A
-  continuous function that is `C²` on the interior with `c · f ≤ Δ f` (a subsolution of `-Δ + c`)
-  and `c ≥ 0` there is bounded by any nonnegative `m` it respects on `frontier K`.
-* `TauCeti.le_of_mul_le_laplacian_le_of_le_frontier`: **comparison principle for `-Δ + c`,
-  `c ≥ 0`**. A subsolution `f` and a supersolution `g` ordered by `f ≤ g` on `frontier K` stay
-  ordered `f ≤ g` on all of `K`.
-* `TauCeti.ge_of_laplacian_le_mul_ge_frontier`: the dual weak minimum principle for supersolutions
-  (`Δ f ≤ c · f`), bounded below by any nonpositive lower bound on the frontier.
-* `TauCeti.abs_le_of_laplacian_eq_mul_abs_le_frontier`: a solution of `-Δ u + c u = 0`
-  (`Δ f = c · f`) is bounded on `K` by any bound its absolute value respects on `frontier K`.
-* `TauCeti.eqOn_of_laplacian_sub_mul_eq_of_eqOn_frontier`: **uniqueness for the Dirichlet problem
-  for `-Δ + c`**. Two functions with the same `Δ · - c · ·` on the interior and the same boundary
-  values agree on `K`.
-* `TauCeti.nonpos_of_mul_le_laplacian_of_bddAbove`: **maximum principle on the whole space for
-  `-Δ + c`, `c > 0`**. A `C²` subsolution on all of `E` that is bounded above is nonpositive.
-* `TauCeti.nonneg_of_laplacian_le_mul_of_bddBelow`: the dual minimum principle on the whole space:
-  a `C²` supersolution of `-Δ + c`, `c > 0`, that is bounded below is nonnegative.
-* `TauCeti.eq_zero_of_laplacian_eq_mul_of_isBounded`: a bounded `C²` solution of `Δ f = c f` on
-  all of `E`, `c > 0`, vanishes.
+* {forward}`TauCeti.le_of_mul_le_laplacian_le_frontier`: *weak maximum principle for $`-\Delta + c`,
+  $`c \ge 0`*. A continuous function that is $`C^2` on the interior with $`c \cdot f \le \Delta f`
+  (a subsolution of $`-\Delta + c`) and $`c \ge 0` there is bounded by any nonnegative $`m` it
+  respects on $`\operatorname{frontier}(K)`.
+* {forward}`TauCeti.le_of_mul_le_laplacian_le_of_le_frontier`: *comparison principle for
+  $`-\Delta + c`, $`c \ge 0`*. A subsolution $`f` and a supersolution $`g` ordered by $`f \le g` on
+  $`\operatorname{frontier}(K)` stay ordered $`f \le g` on all of $`K`.
+* {forward}`TauCeti.ge_of_laplacian_le_mul_ge_frontier`: the dual weak minimum principle for
+  supersolutions ($`\Delta f \le c \cdot f`), bounded below by any nonpositive lower bound on the
+  frontier.
+* {forward}`TauCeti.abs_le_of_laplacian_eq_mul_abs_le_frontier`: a solution of
+  $`-\Delta u + c u = 0` ($`\Delta f = c \cdot f`) is bounded on $`K` by any bound its absolute
+  value respects on $`\operatorname{frontier}(K)`.
+* {forward}`TauCeti.eqOn_of_laplacian_sub_mul_eq_of_eqOn_frontier`: *uniqueness for the Dirichlet
+  problem for $`-\Delta + c`*. Two functions with the same $`\Delta \cdot - c \cdot \cdot` on the
+  interior and the same boundary values agree on $`K`.
+* {forward}`TauCeti.nonpos_of_mul_le_laplacian_of_bddAbove`: *maximum principle on the whole space
+  for $`-\Delta + c`, $`c > 0`*. A $`C^2` subsolution on all of $`E` that is bounded above is
+  nonpositive.
+* {forward}`TauCeti.nonneg_of_laplacian_le_mul_of_bddBelow`: the dual minimum principle on the whole
+  space: a $`C^2` supersolution of $`-\Delta + c`, $`c > 0`, that is bounded below is nonnegative.
+* {forward}`TauCeti.eq_zero_of_laplacian_eq_mul_of_isBounded`: a bounded $`C^2` solution of
+  $`\Delta f = c f` on all of $`E`, $`c > 0`, vanishes.
 -/
 
 public section
@@ -72,14 +82,15 @@ section Nontrivial
 
 variable [Nontrivial E]
 
-/-- **Weak maximum principle for the operator `-Δ + c` with `c ≥ 0`.**
+/-- *Weak maximum principle for the operator $`-\Delta + c` with $`c \ge 0`.*
 
-Let `K` be compact. If `f` is continuous on `K`, is `C²` on `interior K`, and is a subsolution of
-`-Δ + c` there (`c x * f x ≤ Δ f x`) with a nonnegative coefficient (`0 ≤ c x`), then any
-**nonnegative** bound `m` that `f` respects on `frontier K` bounds `f` on all of `K`.
+Let {lean}`K` be compact. If {lean}`f` is continuous on {lean}`K`, is $`C^2` on {lean}`interior K`,
+and is a subsolution of $`-\Delta + c` there ({lean}`c x * f x ≤ Δ f x`) with a nonnegative
+coefficient ({lean}`0 ≤ c x`), then any *nonnegative* bound {lean}`m` that {lean}`f` respects on
+{lean}`frontier K` bounds {lean}`f` on all of {lean}`K`.
 
-The nonnegativity of `m` cannot be dropped once `c ≠ 0`; it encodes the `sup u ≤ sup_{∂} u⁺` shape
-of the estimate. -/
+The nonnegativity of {lean}`m` cannot be dropped once $`c \ne 0`; it encodes the
+$`\sup u \le \sup_{\partial} u^+` shape of the estimate. -/
 theorem le_of_mul_le_laplacian_le_frontier {K : Set E} (hK : IsCompact K) {c f : E → ℝ} {m : ℝ}
     (hm : 0 ≤ m) (hcont : ContinuousOn f K) (hcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)
     (hc : ∀ ⦃x⦄, x ∈ interior K → 0 ≤ c x) (hsub : ∀ ⦃x⦄, x ∈ interior K → c x * f x ≤ Δ f x)
@@ -89,12 +100,13 @@ theorem le_of_mul_le_laplacian_le_frontier {K : Set E} (hK : IsCompact K) {c f :
   exact le_of_mul_le_laplacian_add_fderiv_le_frontier (b := 0) (β := 0) hK hm hcont hcd hc
     (fun _ _ => by simp) (fun y hy => by simpa using hsub hy) hbdry hxK
 
-/-- **Comparison principle for `-Δ + c` with `c ≥ 0`.**
+/-- *Comparison principle for $`-\Delta + c` with $`c \ge 0`.*
 
-Let `K` be compact and let `f`, `g` be continuous on `K` and `C²` on `interior K`, with a
-nonnegative coefficient `c` there. If `f` is a subsolution and `g` a supersolution of `-Δ + c`
-(`c · f ≤ Δ f` and `Δ g ≤ c · g`) and `f ≤ g` on `frontier K`, then `f ≤ g` on all of `K`. This is
-the two-function form of `le_of_mul_le_laplacian_le_frontier`. -/
+Let {lean}`K` be compact and let {lean}`f`, {lean}`g` be continuous on {lean}`K` and $`C^2` on
+{lean}`interior K`, with a nonnegative coefficient {lean}`c` there. If {lean}`f` is a subsolution
+and {lean}`g` a supersolution of $`-\Delta + c` ($`c \cdot f \le \Delta f` and
+$`\Delta g \le c \cdot g`) and $`f \le g` on {lean}`frontier K`, then $`f \le g` on all of
+{lean}`K`. This is the two-function form of {name}`le_of_mul_le_laplacian_le_frontier`. -/
 theorem le_of_mul_le_laplacian_le_of_le_frontier {K : Set E} (hK : IsCompact K) {c f g : E → ℝ}
     (hfcont : ContinuousOn f K) (hgcont : ContinuousOn g K)
     (hfcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)
@@ -118,11 +130,11 @@ theorem le_of_mul_le_laplacian_le_of_le_frontier {K : Set E} (hK : IsCompact K) 
   rw [Pi.sub_apply] at this
   linarith
 
-/-- **Weak minimum principle for supersolutions of `-Δ + c` with `c ≥ 0`.**
+/-- *Weak minimum principle for supersolutions of $`-\Delta + c` with $`c \ge 0`.*
 
-The dual of `le_of_mul_le_laplacian_le_frontier`: a continuous, `C²`, supersolution
-(`Δ f x ≤ c x * f x`) with a nonnegative coefficient is bounded below on `K` by any **nonpositive**
-lower bound it respects on `frontier K`. -/
+The dual of {name}`le_of_mul_le_laplacian_le_frontier`: a continuous, $`C^2`, supersolution
+({lean}`Δ f x ≤ c x * f x`) with a nonnegative coefficient is bounded below on {lean}`K` by any
+*nonpositive* lower bound it respects on {lean}`frontier K`. -/
 theorem ge_of_laplacian_le_mul_ge_frontier {K : Set E} (hK : IsCompact K) {c f : E → ℝ} {m : ℝ}
     (hm : m ≤ 0) (hcont : ContinuousOn f K) (hcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)
     (hc : ∀ ⦃x⦄, x ∈ interior K → 0 ≤ c x) (hsuper : ∀ ⦃x⦄, x ∈ interior K → Δ f x ≤ c x * f x)
@@ -139,9 +151,9 @@ theorem ge_of_laplacian_le_mul_ge_frontier {K : Set E} (hK : IsCompact K) {c f :
   rw [Pi.neg_apply] at hle
   linarith
 
-/-- A solution of `-Δ u + c u = 0` (`Δ f = c · f`) with `c ≥ 0`, continuous on a compact set `K` and
-`C²` on its interior, is bounded on `K` by any bound `M` its absolute value respects on
-`frontier K`. -/
+/-- A solution of $`-\Delta u + c u = 0` ($`\Delta f = c \cdot f`) with $`c \ge 0`, continuous on a
+compact set {lean}`K` and $`C^2` on its interior, is bounded on {lean}`K` by any bound {lean}`M` its
+absolute value respects on {lean}`frontier K`. -/
 theorem abs_le_of_laplacian_eq_mul_abs_le_frontier {K : Set E} (hK : IsCompact K) {c f : E → ℝ}
     {M : ℝ} (hM : 0 ≤ M) (hcont : ContinuousOn f K)
     (hcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x) (hc : ∀ ⦃x⦄, x ∈ interior K → 0 ≤ c x)
@@ -155,11 +167,12 @@ theorem abs_le_of_laplacian_eq_mul_abs_le_frontier {K : Set E} (hK : IsCompact K
   · exact le_of_mul_le_laplacian_le_frontier (c := c) hK hM hcont hcd hc
       (fun y hy => (hsol hy).ge) (fun y hy => (abs_le.mp (hbdry hy)).2) hxK
 
-/-- **Uniqueness for the Dirichlet problem for `-Δ + c` with `c ≥ 0`.**
+/-- *Uniqueness for the Dirichlet problem for $`-\Delta + c` with $`c \ge 0`.*
 
-If `f` and `g` are continuous on a compact set `K`, `C²` on `interior K` with the same source term
-`Δ · - c · ·` there (so both solve `-Δ u + c u = h` for one `h`), and agree on `frontier K`, then
-they agree on all of `K`. -/
+If {lean}`f` and {lean}`g` are continuous on a compact set {lean}`K`, $`C^2` on {lean}`interior K`
+with the same source term $`\Delta \cdot - c \cdot \cdot` there (so both solve
+$`-\Delta u + c u = h` for one $`h`), and agree on {lean}`frontier K`, then they agree on all of
+{lean}`K`. -/
 theorem eqOn_of_laplacian_sub_mul_eq_of_eqOn_frontier {K : Set E} (hK : IsCompact K)
     {c f g : E → ℝ} (hfcont : ContinuousOn f K) (hgcont : ContinuousOn g K)
     (hfcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)
@@ -183,13 +196,13 @@ end Nontrivial
 
 /-! ### The whole space
 
-On all of `E` there is no frontier. For a positive constant `c` a one-sided bound replaces the
-boundary condition: the perturbation `f - δ ‖·‖²` attains its maximum, where the second-derivative
-test bounds `c f` by `2 (dim E) δ`. -/
+On all of $`E` there is no frontier. For a positive constant $`c` a one-sided bound replaces the
+boundary condition: the perturbation $`f - \delta \|\cdot\|^2` attains its maximum, where the
+second-derivative test bounds $`c f` by $`2 (\dim E) \delta`. -/
 
-/-- **Maximum principle on the whole space for `-Δ + c`, `c > 0`.** A `C²` function on all of `E`
-that is bounded above and a subsolution of `-Δ + c` (`c f ≤ Δ f`) for a positive constant `c` is
-nonpositive. -/
+/-- *Maximum principle on the whole space for $`-\Delta + c`, $`c > 0`.* A $`C^2` function on all of
+{lean}`E` that is bounded above and a subsolution of $`-\Delta + c` ($`c f \le \Delta f`) for a
+positive constant {lean}`c` is nonpositive. -/
 theorem nonpos_of_mul_le_laplacian_of_bddAbove {c : ℝ} (hc : 0 < c) {f : E → ℝ}
     (hf : ContDiff ℝ 2 f) (hbdd : BddAbove (Set.range f)) (hsub : ∀ x, c * f x ≤ Δ f x) (x : E) :
     f x ≤ 0 := by
@@ -225,9 +238,9 @@ theorem nonpos_of_mul_le_laplacian_of_bddAbove {c : ℝ} (hc : 0 < c) {f : E →
   have hcont : Continuous fun δ : ℝ => δ * (2 * n / c + ‖x‖ ^ 2) := by fun_prop
   simpa using (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
 
-/-- **Minimum principle on the whole space for `-Δ + c`, `c > 0`.** A `C²` function on all of `E`
-that is bounded below and a supersolution of `-Δ + c` (`Δ f ≤ c f`) for a positive constant `c` is
-nonnegative. -/
+/-- *Minimum principle on the whole space for $`-\Delta + c`, $`c > 0`.* A $`C^2` function on all of
+{lean}`E` that is bounded below and a supersolution of $`-\Delta + c` ($`\Delta f \le c f`) for a
+positive constant {lean}`c` is nonnegative. -/
 theorem nonneg_of_laplacian_le_mul_of_bddBelow {c : ℝ} (hc : 0 < c) {f : E → ℝ}
     (hf : ContDiff ℝ 2 f) (hbdd : BddBelow (Set.range f)) (hsup : ∀ x, Δ f x ≤ c * f x) (x : E) :
     0 ≤ f x := by
@@ -239,8 +252,8 @@ theorem nonneg_of_laplacian_le_mul_of_bddBelow {c : ℝ} (hc : 0 < c) {f : E →
   · rw [laplacian_neg, Pi.neg_apply, Pi.neg_apply, mul_neg]
     exact neg_le_neg (hsup y)
 
-/-- **Liouville theorem for `-Δ + c`, `c > 0`.** A bounded `C²` solution of `Δ f = c f` on all
-of `E`, for a positive constant `c`, vanishes. -/
+/-- *Liouville theorem for $`-\Delta + c`, $`c > 0`.* A bounded $`C^2` solution of $`\Delta f = c f`
+on all of {lean}`E`, for a positive constant {lean}`c`, vanishes. -/
 theorem eq_zero_of_laplacian_eq_mul_of_isBounded {c : ℝ} (hc : 0 < c) {f : E → ℝ}
     (hf : ContDiff ℝ 2 f) (hbdd : Bornology.IsBounded (Set.range f))
     (hsol : ∀ x, Δ f x = c * f x) : f = 0 := by

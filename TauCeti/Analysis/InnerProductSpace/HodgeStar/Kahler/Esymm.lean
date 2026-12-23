@@ -12,46 +12,55 @@ public import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Esymm
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Complex
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of a (1,1)-form wedged with powers of the Kähler form
 
-Let `E` be a complex inner product space of dimension `n`, with `ω` the Kähler form of
-multiplication by `i` and the real inner product `Re ⟪·, ·⟫_ℂ`, and let `α` be a real two-form of
-type (1,1), with eigenvalues `λ[α]` of its Hermitian form `H_α` relative to the inner product. Then
-for `k + l = n`
+Let $`E` be a complex inner product space of dimension $`n`, with $`\omega` the Kähler form of
+multiplication by $`i` and the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, and let $`\alpha` be a real two-form
+of type (1,1), with eigenvalues $`\lambda[\alpha]` of its Hermitian form $`H_{\alpha}` relative to
+the inner product. Then for $`k + l = n`
 
-`α ^ k ∧ ω ^ l = (k! l! / n!) σ_k(λ[α]) ω ^ n`
+$`\alpha^k \land \omega^l = \frac{k!\, l!}{n!} \sigma_k(\lambda[\alpha]) \, \omega^n`
 
-(`TauCeti.AlmostComplexStructure.wedge_wedgePow_wedgePow_ofComplexModule`), where `σ_k` is the
-`k`-th elementary symmetric polynomial. This is the form identity
-`α ^ k ∧ ω ^ (n - k) = (k! (n - k)! / n!) σ_k(λ[α]) ω ^ n` of complex Hessian equations. For
-`k = n` it is `α ^ n = (∏ⱼ λⱼ[α]) ω ^ n`
-(`TauCeti.AlmostComplexStructure.wedgePow_ofComplexModule`), and for `k = 1` it is the trace
-identity `n α ∧ ω ^ (n - 1) = (∑ⱼ λⱼ[α]) ω ^ n`
-(`TauCeti.AlmostComplexStructure.nsmul_wedge_wedgePow_ofComplexModule`). For `n = 2` and
-`λ[α] = (λ₁, λ₂)` it reads `α ∧ ω = ((λ₁ + λ₂) / 2) ω ^ 2`.
+({forward}`TauCeti.AlmostComplexStructure.wedge_wedgePow_wedgePow_ofComplexModule`), where
+$`\sigma_k` is the $`k`-th elementary symmetric polynomial. This is the form identity
+$`\alpha^k \land \omega^{n - k} = \frac{k!\, (n - k)!}{n!} \sigma_k(\lambda[\alpha]) \, \omega^n` of
+complex Hessian equations. For $`k = n` it is
+$`\alpha^n = \left(\prod_j \lambda_j[\alpha]\right) \omega^n`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.TopPower")}`TauCeti.AlmostComplexStructure.wedgePow_ofComplexModule`),
+and for $`k = 1` it is the trace identity
+$`n \, \alpha \land \omega^{n - 1} = \left(\sum_j \lambda_j[\alpha]\right) \omega^n`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Trace")}`TauCeti.AlmostComplexStructure.nsmul_wedge_wedgePow_ofComplexModule`).
+For $`n = 2` and $`\lambda[\alpha] = (\lambda_1, \lambda_2)` it reads
+$`\alpha \land \omega = \frac{\lambda_1 + \lambda_2}{2} \, \omega^2`.
 
 Both sides are forms of top degree, so they are compared on the real frame
-`(u₁, i u₁, …, uₙ, i uₙ)` of an orthonormal eigenbasis `u` of `H_α`
-(`LinearMap.IsSymm.relEigenvectorBasis`), on which `ω ^ n` takes the value `n!`. On that frame
-both `α` and `ω` are diagonal: `α(uⱼ, uₖ) = ω(uⱼ, uₖ) = 0`, `α(uⱼ, i uₖ) = λⱼ δⱼₖ` and
-`ω(uⱼ, i uₖ) = δⱼₖ`. So `α ^ k ∧ ω ^ l` takes the value `k! l! σ_k(λ[α])` there
-(`ContinuousAlternatingMap.pairedWedge_wedgePow_wedgePow_apply_finProdFinEquiv`).
+$`(u_1, i u_1, \ldots, u_n, i u_n)` of an orthonormal eigenbasis $`u` of $`H_{\alpha}`
+({name}`LinearMap.IsSymm.relEigenvectorBasis`), on which $`\omega^n` takes the value $`n!`. On that
+frame both $`\alpha` and $`\omega` are diagonal: $`\alpha(u_j, u_k) = \omega(u_j, u_k) = 0`,
+$`\alpha(u_j, i u_k) = \lambda_j \delta_{jk}` and $`\omega(u_j, i u_k) = \delta_{jk}`. So
+$`\alpha^k \land \omega^l` takes the value $`k!\, l!\, \sigma_k(\lambda[\alpha])` there
+({name}`ContinuousAlternatingMap.pairedWedge_wedgePow_wedgePow_apply_finProdFinEquiv`).
 
-The two sides have degrees `2 k + 2 l` and `2 n`, so the identity is stated on every tuple of
-vectors, with the tuple reindexed along `2 n = 2 k + 2 l`.
+The two sides have degrees $`2k + 2l` and $`2n`, so the identity is stated on every tuple of
+vectors, with the tuple reindexed along $`2n = 2k + 2l`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.wedge_wedgePow_wedgePow_apply_complexRealFrame`: the value
-  `k! l! σ_k(λ[α])` of `α ^ k ∧ ω ^ l` on the real frame of the eigenbasis.
-* `TauCeti.AlmostComplexStructure.wedge_wedgePow_wedgePow_ofComplexModule`: the form identity
-  `α ^ k ∧ ω ^ l = (k! l! / n!) σ_k(λ[α]) ω ^ n`.
+* {forward}`TauCeti.AlmostComplexStructure.wedge_wedgePow_wedgePow_apply_complexRealFrame`: the
+  value $`k!\, l!\, \sigma_k(\lambda[\alpha])` of $`\alpha^k \land \omega^l` on the real frame of
+  the eigenbasis.
+* {forward}`TauCeti.AlmostComplexStructure.wedge_wedgePow_wedgePow_ofComplexModule`: the form
+  identity $`\alpha^k \land \omega^l = \frac{k!\, l!}{n!} \sigma_k(\lambda[\alpha]) \, \omega^n`.
 
 ## References
 
-* S. Dinew and S. Kołodziej, *A priori estimates for complex Hessian equations*, Anal. PDE 7
+* S. Dinew and S. Kołodziej, _A priori estimates for complex Hessian equations_, Anal. PDE 7
   (2014), read as arXiv:1112.3063v1 (the form identity, lines 33–35).
 -/
 
@@ -69,8 +78,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDim
   {α : E [⋀^Fin 2]→L[ℝ] ℝ} (hα : ∀ u v : E, α ![I • u, I • v] = α ![u, v])
 include hα
 
-/-- On the real frame `(u₁, i u₁, …, uₙ, i uₙ)` of the eigenbasis `u` of `H_α`, the form
-`α ^ k ∧ ω ^ l`, for `k + l = n`, takes the value `k! l! σ_k(λ[α])`. -/
+/-- On the real frame $`(u_1, i u_1, \ldots, u_n, i u_n)` of the eigenbasis $`u` of $`H_{\alpha}`,
+the form $`\alpha^k \land \omega^l`, for $`k + l = n`, takes the value
+$`k!\, l!\, \sigma_k(\lambda[\alpha])`. -/
 theorem wedge_wedgePow_wedgePow_apply_complexRealFrame {n k l : ℕ} (hn : finrank ℂ E = n)
     (hkl : k + l = n) :
     wedge (α.wedgePow k) ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow l)
@@ -92,11 +102,12 @@ theorem wedge_wedgePow_wedgePow_apply_complexRealFrame {n k l : ℕ} (hn : finra
     (alternatingFormEquiv_kahlerForm_vecCons_apply real_inner_ofComplexModule_ofComplexModule
       u.orthonormal.real)
 
-/-- **The form identity** `α ^ k ∧ ω ^ l = (k! l! / n!) σ_k(λ[α]) ω ^ n`: on a complex inner
-product space of dimension `n = k + l`, with `ω` the Kähler form of multiplication by `i`, a real
-two-form `α` of type (1,1) satisfies it on every tuple of `2 n` vectors, where `λ[α]` are the
-eigenvalues of the Hermitian form `H_α` relative to the inner product and `σ_k` is the `k`-th
-elementary symmetric polynomial. -/
+/-- *The form identity*
+$`\alpha^k \land \omega^l = \frac{k!\, l!}{n!} \sigma_k(\lambda[\alpha]) \, \omega^n`: on a complex
+inner product space of dimension $`n = k + l`, with $`\omega` the Kähler form of multiplication by
+$`i`, a real two-form {lean}`α` of type (1,1) satisfies it on every tuple of $`2n` vectors, where
+$`\lambda[\alpha]` are the eigenvalues of the Hermitian form $`H_{\alpha}` relative to the inner
+product and $`\sigma_k` is the {lean}`k`-th elementary symmetric polynomial. -/
 theorem wedge_wedgePow_wedgePow_ofComplexModule {n k l : ℕ} (hn : finrank ℂ E = n)
     (hkl : k + l = n) (v : Fin (2 * n) → E) :
     wedge (α.wedgePow k) ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow l)

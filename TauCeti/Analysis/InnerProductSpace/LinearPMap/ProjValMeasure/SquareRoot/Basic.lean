@@ -10,25 +10,27 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral.Commutant
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral.Mul
 
+set_option doc.verso true
+
 
 /-!
 # Square roots of positive parts of self-adjoint operators
 
-For every self-adjoint `A`, `A.sqrtPosPart` has the full finite-first-moment domain of
-`max(t, 0)` against the vector's diagonal spectral measure and nonnegative diagonal forms.
-For positive self-adjoint `A`, its adjoint product equals `A`, and it is the unique positive
-self-adjoint operator with that adjoint product. For positive `A`, its squared norm on every
-original-domain vector equals the original real diagonal form. Domain membership and the
-spectral norm formula are available independently of positivity of `A`.
+For every self-adjoint $`A`, {forward}`LinearPMap.sqrtPosPart` of $`A` has the full
+finite-first-moment domain of $`\max(t, 0)` against the vector's diagonal spectral measure and
+nonnegative diagonal forms. For positive self-adjoint $`A`, its adjoint product equals $`A`, and it
+is the unique positive self-adjoint operator with that adjoint product. For positive $`A`, its
+squared norm on every original-domain vector equals the original real diagonal form. Domain
+membership and the spectral norm formula are available independently of positivity of $`A`.
 
-For a self-adjoint `A`, every bounded operator that intertwines `A` with itself also
-intertwines `A.sqrtPosPart` with itself. When `A` is positive, `A` and `A.sqrtPosPart`
-have the same bounded commutant, including domain preservation and action equality on
-their full domains.
+For a self-adjoint $`A`, every bounded operator that intertwines $`A` with itself also intertwines
+{forward}`LinearPMap.sqrtPosPart` of $`A` with itself. When $`A` is positive, $`A` and
+{forward}`LinearPMap.sqrtPosPart` of $`A` have the same bounded commutant, including domain
+preservation and action equality on their full domains.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_,
   Graduate Texts in Mathematics 265, Springer (2012), §§4.3.2–4.3.3,
   pp. 75–83 (unbounded spectral integrals), and §5.3, pp. 91–98.
 -/
@@ -143,7 +145,7 @@ theorem _root_.IsSelfAdjoint.adjointComp_sqrtPosPart {A : H →ₗ.[ℂ] H}
   filter_upwards [hA.spectralPVM_ae_nonneg hpos] with t ht
   rw [max_eq_left ht]
 
-/-- Domain membership is finiteness of the first moment of the positive part `max(t, 0)`
+/-- Domain membership is finiteness of the first moment of the positive part $`\max(t, 0)`
 against the original vector's diagonal measure, without original second-moment admission. -/
 theorem _root_.IsSelfAdjoint.mem_sqrtPosPart_domain_iff {A : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A) (x : H) :
@@ -171,7 +173,7 @@ theorem _root_.IsSelfAdjoint.domain_le_sqrtPosPart_domain {A : H →ₗ.[ℂ] H}
   apply hd
   rwa [hA.spectralIntegral_ofReal_spectralPVM]
 
-/-- The squared root norm is the finite real value of the first moment of `max(t, 0)`
+/-- The squared root norm is the finite real value of the first moment of $`\max(t, 0)`
 against the original vector's diagonal measure. -/
 theorem _root_.IsSelfAdjoint.norm_sq_sqrtPosPart_apply {A : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A) (x : (A.sqrtPosPart hA).domain) :
@@ -188,7 +190,7 @@ theorem _root_.IsSelfAdjoint.norm_sq_sqrtPosPart_apply {A : H →ₗ.[ℂ] H}
     (A.spectralPVM hA).norm_sq_spectralIntegral_apply]
   simp only [norm_sqrtPosPart_multiplier_sq]
 
-/-- For positive `A`, the root's squared norm on each original-domain vector equals the
+/-- For positive {lean}`A`, the root's squared norm on each original-domain vector equals the
 original real diagonal form. -/
 theorem _root_.IsSelfAdjoint.norm_sq_sqrtPosPart_apply_eq_re_inner {A : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A)
@@ -210,9 +212,9 @@ theorem _root_.IsSelfAdjoint.norm_sq_sqrtPosPart_apply_eq_re_inner {A : H →ₗ
     _ = (inner ℂ (A x) (x : H)).re := by rw [hv]
 
 /-- Every positive self-adjoint operator with the same full adjoint product equals the root.
-Positivity of the competitor is necessary: on `H = ℂ`, the full-domain operator `Q = -1` is
-self-adjoint with `Q.adjointComp = 1`, but its quadratic form at `1` equals `-1`.
-Thus this operator cannot equal the positive root. -/
+Positivity of the competitor is necessary: on $`H = \mathbb{C}`, the full-domain operator $`Q = -1`
+is self-adjoint with {name}`LinearPMap.adjointComp` of $`Q` equal to $`1`, but its quadratic form at
+$`1` equals $`-1`. Thus this operator cannot equal the positive root. -/
 theorem _root_.IsSelfAdjoint.sqrtPosPart_eq_of_adjointComp_eq {A Q : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A) (hQ : IsSelfAdjoint Q)
     (hposQ : ∀ x : Q.domain, 0 ≤ (inner ℂ (Q x) (x : H)).re)

@@ -10,121 +10,135 @@ public import TauCeti.Analysis.InnerProductSpace.HodgeStar.AlternatingForm
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass control of approximately positive fields by a taming form
 
-Let `ξ` be a field of two-vectors on a measure space `X`, for instance the density of a current
-of degree two on a four-manifold, and let `J x` be an almost complex structure at each point, not
-necessarily orthogonal, with `‖J x v‖ ≤ K ‖v‖`. If a two-form `Ω` tames every `J x`,
-`Ω(v, J v) ≥ c₀ ‖v‖²`, and is bounded by `B`, then the pointwise estimate
-`TauCeti.AlmostComplexStructure.mul_norm_le_mul_inner_add_mul_infDist_complexLineCone` integrates
-to
+Let $`\xi` be a field of two-vectors on a measure space $`X`, for instance the density of a current
+of degree two on a four-manifold, and let $`J(x)` be an almost complex structure at each point, not
+necessarily orthogonal, with $`\|J x v\| \le K \|v\|`. If a two-form $`\Omega` tames every $`J(x)`,
+$`\Omega(v, J(v)) \ge c_0 \|v\|^2`, and is bounded by $`B`, then the pointwise estimate
+{name}`TauCeti.AlmostComplexStructure.mul_norm_le_mul_inner_add_mul_infDist_complexLineCone`
+integrates to
 
-`c₀ ∫ ‖ξ‖ ≤ K ∫ ⟪Ω, ξ⟫ + (K B + c₀) ∫ dist(ξ, cone(J))`
+$`c_0 \int \|\xi\| \le K \int \langle \Omega, \xi \rangle + (K B + c_0) \int \operatorname{dist}(\xi, \operatorname{cone}(J))`
 
-(`TauCeti.AlmostComplexStructure.mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`):
-the total norm is controlled by the pairing with `Ω` and the integrated distance to the cone of
-complex lines of `J`, its cone of positive `(1,1)` two-vectors. For an orthogonal `J`, this is the
-cone of positive `(1,1)`-forms and `K = 1`.
+({forward}`TauCeti.AlmostComplexStructure.mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`):
+the total norm is controlled by the pairing with $`\Omega` and the integrated distance to the cone
+of complex lines of $`J`, its cone of positive $`(1,1)` two-vectors. For an orthogonal $`J`, this is
+the cone of positive $`(1,1)`-forms and $`K = 1`.
 
-**The Kähler form.** For a fixed orthogonal `J` on a four-dimensional space, the Kähler two-vector
-`ω` tames `J` with `c₀ = 1` and has norm `√2`, so
+*The Kähler form.* For a fixed orthogonal $`J` on a four-dimensional space, the Kähler two-vector
+$`\omega` tames $`J` with $`c_0 = 1` and has norm $`\sqrt{2}`, so
 
-`∫ ‖ξ‖ ≤ ∫ ⟪ω, ξ⟫ + (√2 + 1) ∫ dist(ξ, positiveCone)`
+$`\int \|\xi\| \le \int \langle \omega, \xi \rangle + (\sqrt{2} + 1) \int \operatorname{dist}(\xi, \operatorname{positiveCone})`
 
-(`integral_norm_le_integral_inner_kahlerForm_add_mul_integral_infDist`, in the namespace
-`TauCeti.AlmostComplexStructure`), and, since the distance to the cone is at most the norm, the
-pairing with `ω` is almost nonnegative, `-(√2 ∫ dist(ξ, positiveCone)) ≤ ∫ ⟪ω, ξ⟫`
-(`TauCeti.AlmostComplexStructure.neg_sqrt_two_mul_integral_infDist_le_integral_inner_kahlerForm`).
-Hence if that pairing is at most `-a < 0` while the integrated distance is at most `K / √r`, then
-`r ≤ 2 K² / a²` (`TauCeti.AlmostComplexStructure.le_two_mul_sq_div_sq_of_integral_infDist_le`).
-The integrability of the distance to the cone used here holds along any integrable field and for
-any set containing `0` (`MeasureTheory.Integrable.infDist_of_zero_mem`).
+({forward (full := TauCeti.AlmostComplexStructure.integral_norm_le_integral_inner_kahlerForm_add_mul_integral_infDist)}`integral_norm_le_integral_inner_kahlerForm_add_mul_integral_infDist`,
+in the namespace {name}`TauCeti.AlmostComplexStructure`), and, since the distance to the cone is at
+most the norm, the pairing with $`\omega` is almost nonnegative,
+$`-\left(\sqrt{2} \int \operatorname{dist}(\xi, \operatorname{positiveCone})\right) \le \int \langle \omega, \xi \rangle`
+({forward}`TauCeti.AlmostComplexStructure.neg_sqrt_two_mul_integral_infDist_le_integral_inner_kahlerForm`).
+Hence if that pairing is at most $`-a < 0` while the integrated distance is at most $`K / \sqrt{r}`,
+then $`r \le 2 K^2 / a^2`
+({forward}`TauCeti.AlmostComplexStructure.le_two_mul_sq_div_sq_of_integral_infDist_le`). The
+integrability of the distance to the cone used here holds along any integrable field and for any set
+containing $`0` ({name}`MeasureTheory.Integrable.infDist_of_zero_mem`).
 
 In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, the dilated
-curvature currents are approximately positive for the normal linearization `J_N` of the almost
-complex structure along the curve, which is in general not orthogonal for the fixed rescaled
-metric, and their pairing with a taming form `Ω = k π^*ω_C + dλ` of `J_N`
-(`TauCeti.exists_forall_div_two_mul_norm_sq_le_normalLinearization`) is a topological quantity,
-`k m area(C)` for a current of transverse flux `m`. Its product-chart form is
-`TauCeti.integral_wedge_smul_compContinuousLinearMap_fst_add_extDeriv`, and its global form over a
-σ-compact preconnected surface with trivial normal line is
-`TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`. The cone defect is bounded by a
-small error plus a small multiple of the mass itself. A second theorem absorbs that multiple: if
-`∫ dist(ξ, cone(J)) ≤ ε + δ ∫ ‖ξ‖` with `(K B + c₀) δ < c₀` and `K B + c₀ ≥ 0`, then
+curvature currents are approximately positive for the normal linearization $`J_N` of the almost
+complex structure along the curve, which is in general not orthogonal for the fixed rescaled metric,
+and their pairing with a taming form $`\Omega = k \pi^* \omega_C + d\lambda` of $`J_N`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Taming")}`TauCeti.exists_forall_div_two_mul_norm_sq_le_normalLinearization`)
+is a topological quantity, $`k m \operatorname{area}(C)` for a current of transverse flux $`m`. Its
+product-chart form is
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.SliceMoment")}`TauCeti.integral_wedge_smul_compContinuousLinearMap_fst_add_extDeriv`,
+and its global form over a σ-compact preconnected surface with trivial normal line is
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Integration.FiberFlux")}`TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`.
+The cone defect is bounded by a small error plus a small multiple of the mass itself. A second
+theorem absorbs that multiple: if
+$`\int \operatorname{dist}(\xi, \operatorname{cone}(J)) \le \varepsilon + \delta \int \|\xi\|` with
+$`(K B + c_0) \delta < c_0` and $`K B + c_0 \ge 0`, then
 
-`∫ ‖ξ‖ ≤ (K ∫ ⟪Ω, ξ⟫ + (K B + c₀) ε) / (c₀ - (K B + c₀) δ)`
+$`\int \|\xi\| \le (K \int \langle \Omega, \xi \rangle + (K B + c_0) \varepsilon) / (c_0 - (K B + c_0) \delta)`
 
-(`TauCeti.AlmostComplexStructure.integral_norm_le_div_of_integral_infDist_le`).
+({forward}`TauCeti.AlmostComplexStructure.integral_norm_le_div_of_integral_infDist_le`).
 
-**Changing the almost complex structure.** The taming form is a form for the limit structure
-`J'`, such as `J_N`, while the cone defect is estimated for nearby structures `J`, such as the
-normal dilations `J_a`. If `Ω` tames `J'` with constant `c₀`, `‖Ω‖ ≤ B` and
-`‖J v - J' v‖ ≤ ε ‖v‖` with `ε B ≤ c₀`, then `Ω` tames `J` with constant `c₀ - ε B`, and
+*Changing the almost complex structure.* The taming form is a form for the limit structure $`J'`,
+such as $`J_N`, while the cone defect is estimated for nearby structures $`J`, such as the normal
+dilations $`J_a`. If $`\Omega` tames $`J'` with constant $`c_0`, $`\|\Omega\| \le B` and
+$`\|J v - J' v\| \le \varepsilon \|v\|` with $`\varepsilon B \le c_0`, then $`\Omega` tames $`J`
+with constant $`c_0 - \varepsilon B`, and
 
-`(c₀ - ε B) ∫ dist(ξ, cone(J')) ≤ c₀ ∫ dist(ξ, cone(J)) + ε B ∫ ‖ξ‖`
+$`(c_0 - \varepsilon B) \int \operatorname{dist}(\xi, \operatorname{cone}(J')) \le c_0 \int \operatorname{dist}(\xi, \operatorname{cone}(J)) + \varepsilon B \int \|\xi\|`
 
-(`TauCeti.AlmostComplexStructure.sub_mul_mul_integral_infDist_complexLineCone_le`). When `ε` is
-small compared with `c₀ / B` and `c₀² / ((K B + c₀) B)`, this gives
+({forward}`TauCeti.AlmostComplexStructure.sub_mul_mul_integral_infDist_complexLineCone_le`). When
+$`\varepsilon` is small compared with $`c_0 / B` and $`c_0^2 / ((K B + c_0) B)`, this gives
 
-`∫ dist(ξ, cone(J')) ≤ (1 + (2 B / c₀) ε) ∫ dist(ξ, cone(J)) + (2 B / c₀) ε ∫ ‖ξ‖`,
-`(c₀ / 2) ∫ ‖ξ‖ ≤ K ∫ ⟪Ω, ξ⟫ + 2 (K B + c₀) ∫ dist(ξ, cone(J))`
+$`\int \operatorname{dist}(\xi, \operatorname{cone}(J')) \le (1 + (2 B / c_0) \varepsilon) \int \operatorname{dist}(\xi, \operatorname{cone}(J)) + (2 B / c_0) \varepsilon \int \|\xi\|`,
+$`(c_0 / 2) \int \|\xi\| \le K \int \langle \Omega, \xi \rangle + 2 (K B + c_0) \int \operatorname{dist}(\xi, \operatorname{cone}(J))`
 
-(`TauCeti.AlmostComplexStructure.integral_infDist_complexLineCone_le_add_mul_integral_norm`,
-`TauCeti.AlmostComplexStructure.`
-`div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`), the second by
-absorbing a small multiple of the mass. The constants depend only on `c₀`, `K` and `B`, so they
-are uniform along a family of structures `Jᵢ i` converging to `J'` at a rate `ε i → 0` along a
-filter: both estimates then hold eventually, for every `ξ`
-(`TauCeti.AlmostComplexStructure.`
-`eventually_integral_infDist_complexLineCone_le_add_mul_integral_norm`,
-`TauCeti.AlmostComplexStructure.`
-`eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`). For the
-normal dilations of an almost complex structure along a curve, with `ε = O(a)`, see
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ConeDefect`.
+({forward}`TauCeti.AlmostComplexStructure.integral_infDist_complexLineCone_le_add_mul_integral_norm`,
+{name}`TauCeti.AlmostComplexStructure`.
+{forward (full := TauCeti.AlmostComplexStructure.div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist)}`div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`),
+the second by absorbing a small multiple of the mass. The constants depend only on $`c_0`, $`K` and
+$`B`, so they are uniform along a family of structures $`J_i i` converging to $`J'` at a rate
+$`\varepsilon i \to 0` along a filter: both estimates then hold eventually, for every $`\xi`
+({name}`TauCeti.AlmostComplexStructure`.
+{forward (full := TauCeti.AlmostComplexStructure.eventually_integral_infDist_complexLineCone_le_add_mul_integral_norm)}`eventually_integral_infDist_complexLineCone_le_add_mul_integral_norm`,
+{name}`TauCeti.AlmostComplexStructure`.
+{forward (full := TauCeti.AlmostComplexStructure.eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist)}`eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`).
+For the normal dilations of an almost complex structure along a curve, with $`\varepsilon = O(a)`,
+see {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ConeDefect`.
 
-**Currents given by two-forms.** A current of degree two with a density is a field `T` of
-two-forms, and its pairing with `Ω` is the integral of the top form `T ∧ Ω`, not of an inner
-product. On an oriented four-dimensional space let `ξ_T` be the two-vector representing `T`,
-`T(u, w) = ⟪ξ_T, u ∧ w⟫`. On a positively oriented orthonormal basis `b`,
-`(T ∧ Ω)(b) = ⟪ξ_Ω, ⋆ξ_T⟫` (`Orientation.wedge_apply_orthonormalBasis_eq_inner`), so `⋆ξ_T` is the
-two-vector density of the current `φ ↦ ∫ T ∧ φ`. The Hodge star is an isometry, so the two
-estimates above, applied to `⋆ξ_T`, hold with the wedge pairing:
+*Currents given by two-forms.* A current of degree two with a density is a field $`T` of two-forms,
+and its pairing with $`\Omega` is the integral of the top form $`T \land \Omega`, not of an inner
+product. On an oriented four-dimensional space let $`\xi_T` be the two-vector representing $`T`,
+$`T(u, w) = \langle \xi_T, u \wedge w \rangle`. On a positively oriented orthonormal basis $`b`,
+$`(T \wedge \Omega)(b) = \langle \xi_\Omega, \star\xi_T \rangle`
+({name}`Orientation.wedge_apply_orthonormalBasis_eq_inner`), so $`\star\xi_T` is the two-vector
+density of the current $`\varphi \mapsto \int T \wedge \varphi`. The Hodge star is an isometry, so
+the two estimates above, applied to $`\star\xi_T`, hold with the wedge pairing:
 
-`c₀ ∫ ‖ξ_T‖ ≤ K ∫ (T ∧ Ω)(b) + (K B + c₀) ∫ dist(⋆ξ_T, cone(J))`
+$`c_0 \int \|\xi_T\| \le K \int (T \wedge \Omega)(b) + (K B + c_0) \int \operatorname{dist}(\star\xi_T, \operatorname{cone}(J))`
 
-(`mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeStar`, in the namespace
-`TauCeti.AlmostComplexStructure` like the other results here), and the absorbed form
-`integral_norm_le_mul_integral_wedge_add_mul_div_of_integral_infDist_hodgeStar_le`. These are the
-forms in which the integral of `T ∧ Ω` can be replaced by its topological value `k m area(C)`.
-For a family `Tᵢ` whose pairing is at most `P` and whose cone defect is at most
-`εᵢ + δᵢ ∫ ‖ξ_(Tᵢ)‖` with `εᵢ, δᵢ → 0`, the absorbed form gives eventually
-`∫ ‖ξ_(Tᵢ)‖ ≤ 2 (K P + (K B + c₀)) / c₀`, a bound depending on the family only through `P`
-(`eventually_integral_norm_le_of_integral_infDist_hodgeStar_le`).
-When `J` has a positively oriented unitary frame, the Hodge star moreover preserves the cone of
-positive `(1,1)`-forms (`TauCeti.AlmostComplexStructure.infDist_hodgeStar_positiveCone`), and the
-cone defect may be read on `ξ_T` itself, the representation in which the cone defect of the cutoff
-current is estimated:
+({forward (full := TauCeti.AlmostComplexStructure.mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeStar)}`mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeStar`,
+in the namespace {name}`TauCeti.AlmostComplexStructure` like the other results here), and the
+absorbed form
+{forward (full := TauCeti.AlmostComplexStructure.integral_norm_le_mul_integral_wedge_add_mul_div_of_integral_infDist_hodgeStar_le)}`integral_norm_le_mul_integral_wedge_add_mul_div_of_integral_infDist_hodgeStar_le`.
+These are the forms in which the integral of $`T \land \Omega` can be replaced by its topological
+value $`k m \operatorname{area}(C)`. For a family $`T_i` whose pairing is at most $`P` and whose
+cone defect is at most $`\varepsilon_i + \delta_i \int \|\xi_{T_i}\|` with
+$`\varepsilon_i, \delta_i \to 0`, the absorbed form gives eventually
+$`\int \|\xi_{T_i}\| \le 2 (K P + (K B + c_0)) / c_0`, a bound depending on the family only through
+$`P`
+({forward (full := TauCeti.AlmostComplexStructure.eventually_integral_norm_le_of_integral_infDist_hodgeStar_le)}`eventually_integral_norm_le_of_integral_infDist_hodgeStar_le`).
+When $`J` has a positively oriented unitary frame, the Hodge star moreover preserves the cone of
+positive $`(1,1)`-forms ({name}`TauCeti.AlmostComplexStructure.infDist_hodgeStar_positiveCone`), and
+the cone defect may be read on $`\xi_T` itself, the representation in which the cone defect of the
+cutoff current is estimated:
 
-`c₀ ∫ ‖ξ_T‖ ≤ ∫ (T ∧ Ω)(b) + (B + c₀) ∫ dist(ξ_T, positiveCone)`
+$`c_0 \int \|\xi_T\| \le \int (T \wedge \Omega)(b) + (B + c_0) \int \operatorname{dist}(\xi_T, \operatorname{positiveCone})`
 
-(`TauCeti.AlmostComplexStructure.mul_integral_norm_le_integral_wedge_add_mul_integral_infDist`),
+({forward}`TauCeti.AlmostComplexStructure.mul_integral_norm_le_integral_wedge_add_mul_integral_infDist`),
 with the absorbed form
-`TauCeti.AlmostComplexStructure.integral_norm_le_integral_wedge_add_mul_div_of_integral_infDist_le`.
+{forward}`TauCeti.AlmostComplexStructure.integral_norm_le_integral_wedge_add_mul_div_of_integral_infDist_le`.
 
 The norm here is the inner product norm of two-vectors, which bounds the mass norm of the
 corresponding current up to a constant depending only on the dimension. The pointwise mass of a
-current is the mass norm of its two-vector density (here `⋆ξ_T`, which has the same inner product
-norm as `ξ_T`), the norm dual to the comass of forms. On an `n`-dimensional space the comass is
-at most the inner product norm (`ContinuousAlternatingMap.norm_le_sqrt_alternatingFormInner_self`)
-and at least `1 / √(n choose 2)` times it
-(`ContinuousAlternatingMap.sqrt_alternatingFormInner_self_le`), so dually the mass norm lies
-between the inner product norm and `√(n choose 2)` times it.
+current is the mass norm of its two-vector density (here $`\star\xi_T`, which has the same inner
+product norm as $`\xi_T`), the norm dual to the comass of forms. On an $`n`-dimensional space the
+comass is at most the inner product norm
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Comass")}`ContinuousAlternatingMap.norm_le_sqrt_alternatingFormInner_self`)
+and at least $`1 / \sqrt{\binom{n}{2}}` times it
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Comass")}`ContinuousAlternatingMap.sqrt_alternatingFormInner_self_le`),
+so dually the mass norm lies between the inner product norm and $`\sqrt{\binom{n}{2}}` times it.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -144,13 +158,14 @@ section TwoVector
 
 variable {Ω ξ : X → ⋀[ℝ]^2 V}
 
-/-- **Mass control by a taming form and the cone defect.** If, almost everywhere, `Ω x` tames the
-almost complex structure `J x` with constant `c₀ ≥ 0`, `‖J x v‖ ≤ K ‖v‖` and `‖Ω x‖ ≤ B`, then a
-field `ξ` of two-vectors satisfies
+/-- *Mass control by a taming form and the cone defect.* If, almost everywhere, $`\Omega x` tames
+the almost complex structure $`J(x)` with constant $`c_0 \ge 0`, $`\|J x v\| \le K \|v\|` and
+$`\|\Omega x\| \le B`, then a field {lean}`ξ` of two-vectors satisfies
 
-`c₀ ∫ ‖ξ‖ ≤ K ∫ ⟪Ω, ξ⟫ + (K B + c₀) ∫ dist(ξ, cone(J))`,
+$`c_0 \int \|\xi\| \le K \int \langle \Omega, \xi \rangle + (K B + c_0) \int \operatorname{dist}(\xi, \operatorname{cone}(J))`,
 
-where `cone(J x)` is the cone of complex lines of `J x`. No orthogonality of `J x` is needed. -/
+where $`\operatorname{cone}(J(x))` is the cone of complex lines of $`J(x)`. No orthogonality of
+$`J(x)` is needed. -/
 theorem mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist (hc₀ : 0 ≤ c₀)
     (hΩ : ∀ᵐ x ∂μ, ∀ v, c₀ * ‖v‖ ^ 2 ≤ ⟪Ω x, ιMulti ℝ 2 ![v, J x v]⟫)
     (hK : ∀ᵐ x ∂μ, ∀ v, ‖J x v‖ ≤ K * ‖v‖) (hB : ∀ᵐ x ∂μ, ‖Ω x‖ ≤ B)
@@ -164,12 +179,15 @@ theorem mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist (hc₀ 
   filter_upwards [hΩ, hK, hB] with x hΩx hKx hBx
   exact mul_norm_le_mul_inner_add_mul_infDist_complexLineCone hc₀ hΩx hKx hBx (ξ x)
 
-/-- **Absorption of a small multiple of the mass.** Under the hypotheses of
-`TauCeti.AlmostComplexStructure.mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`,
-with `K B + c₀ ≥ 0`, suppose the cone defect is at most `ε` plus a small multiple `δ` of the total
-norm, `∫ dist(ξ, cone(J)) ≤ ε + δ ∫ ‖ξ‖`, where `(K B + c₀) δ < c₀`. Then
+/-- *Absorption of a small multiple of the mass.* Under the hypotheses of
+{name}`TauCeti.AlmostComplexStructure.mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`,
+with $`K B + c_0 \ge 0`, suppose the cone defect is at most {lean}`ε` plus a small multiple
+{lean}`δ` of the total norm,
+$`\int \operatorname{dist}(\xi, \operatorname{cone}(J)) \le \varepsilon + \delta \int \|\xi\|`,
+where $`(K B + c_0) \delta < c_0`. Then
 
-`∫ ‖ξ‖ ≤ (K ∫ ⟪Ω, ξ⟫ + (K B + c₀) ε) / (c₀ - (K B + c₀) δ)`. -/
+$`\int \|\xi\| \le (K \int \langle \Omega, \xi \rangle + (K B + c_0) \varepsilon) / (c_0 - (K B + c_0) \delta)`.
+-/
 theorem integral_norm_le_div_of_integral_infDist_le (hc₀ : 0 ≤ c₀)
     (hΩ : ∀ᵐ x ∂μ, ∀ v, c₀ * ‖v‖ ^ 2 ≤ ⟪Ω x, ιMulti ℝ 2 ![v, J x v]⟫)
     (hK : ∀ᵐ x ∂μ, ∀ v, ‖J x v‖ ≤ K * ‖v‖) (hA : 0 ≤ K * B + c₀) (hB : ∀ᵐ x ∂μ, ‖Ω x‖ ≤ B)
@@ -191,15 +209,16 @@ section Change
 
 variable {J' : X → AlmostComplexStructure V} {ε : ℝ}
 
-/-- **The cone defect for a tamed almost complex structure through that of a nearby one.** Let
-`Ω x` tame `J' x` with constant `c₀`, `Ω x (v, J' x v) ≥ c₀ ‖v‖²`, with `‖Ω x‖ ≤ B`, and let `J x`
-be almost complex structures with `‖J x v - J' x v‖ ≤ ε ‖v‖`, `ε ≥ 0` and `ε B ≤ c₀`. Then
+/-- *The cone defect for a tamed almost complex structure through that of a nearby one.* Let
+$`\Omega x` tame $`J'(x)` with constant {lean}`c₀`, $`\Omega(x)(v, J'(x, v)) \ge c_0 \|v\|^2`, with
+$`\|\Omega x\| \le B`, and let $`J(x)` be almost complex structures with
+$`\|J x v - J' x v\| \le \varepsilon \|v\|`, $`\varepsilon \ge 0` and $`\varepsilon B \le c_0`. Then
 
-`(c₀ - ε B) ∫ dist(ξ, cone(J')) ≤ c₀ ∫ dist(ξ, cone(J)) + ε B ∫ ‖ξ‖`.
+$`(c_0 - \varepsilon B) \int \operatorname{dist}(\xi, \operatorname{cone}(J')) \le c_0 \int \operatorname{dist}(\xi, \operatorname{cone}(J)) + \varepsilon B \int \|\xi\|`.
 
-Here `Ω` tames the structures `J x` with constant `c₀ - ε B`
-(`TauCeti.AlmostComplexStructure.sub_mul_mul_norm_sq_le_inner_ιMulti`), and the cone defect moves
-by `TauCeti.AlmostComplexStructure.mul_integral_infDist_complexLineCone_le`. -/
+Here {lean}`Ω` tames the structures $`J(x)` with constant $`c_0 - \varepsilon B`
+({name}`TauCeti.AlmostComplexStructure.sub_mul_mul_norm_sq_le_inner_ιMulti`), and the cone defect
+moves by {name}`TauCeti.AlmostComplexStructure.mul_integral_infDist_complexLineCone_le`. -/
 theorem sub_mul_mul_integral_infDist_complexLineCone_le
     (hΩ : ∀ x v, c₀ * ‖v‖ ^ 2 ≤ ⟪Ω x, ιMulti ℝ 2 ![v, J' x v]⟫) (hB : ∀ x, ‖Ω x‖ ≤ B)
     (hε₀ : 0 ≤ ε) (hε : ∀ x v, ‖J x v - J' x v‖ ≤ ε * ‖v‖) (hc : ε * B ≤ c₀)
@@ -213,11 +232,14 @@ theorem sub_mul_mul_integral_infDist_complexLineCone_le
     (fun x v ↦ norm_sub_rev (J' x v) (J x v) ▸ hε x v) hD hξ
   rwa [sub_add_cancel] at h
 
-/-- **The cone defect for a tamed almost complex structure, up to `1 + O(ε)` and `O(ε)` times the
-mass.** Let `Ω x` tame `J' x` with constant `c₀ > 0`, with `‖Ω x‖ ≤ B` and `B ≥ 0`, and let `J x` be
-almost complex structures with `‖J x v - J' x v‖ ≤ ε ‖v‖`, `ε ≥ 0` and `ε B ≤ c₀ / 2`. Then
+/-- *The cone defect for a tamed almost complex structure, up to $`1 + O(\varepsilon)` and
+$`O(\varepsilon)` times the mass.* Let $`\Omega x` tame $`J'(x)` with constant $`c_0 > 0`, with
+$`\|\Omega x\| \le B` and $`B \ge 0`, and let $`J(x)` be almost complex structures with
+$`\|J x v - J' x v\| \le \varepsilon \|v\|`, $`\varepsilon \ge 0` and $`\varepsilon B \le c_0 / 2`.
+Then
 
-`∫ dist(ξ, cone(J')) ≤ (1 + (2 B / c₀) ε) ∫ dist(ξ, cone(J)) + (2 B / c₀) ε ∫ ‖ξ‖`. -/
+$`\int \operatorname{dist}(\xi, \operatorname{cone}(J')) \le (1 + (2 B / c_0) \varepsilon) \int \operatorname{dist}(\xi, \operatorname{cone}(J)) + (2 B / c_0) \varepsilon \int \|\xi\|`.
+-/
 theorem integral_infDist_complexLineCone_le_add_mul_integral_norm (hc₀ : 0 < c₀) (hB₀ : 0 ≤ B)
     (hΩ : ∀ x v, c₀ * ‖v‖ ^ 2 ≤ ⟪Ω x, ιMulti ℝ 2 ![v, J' x v]⟫) (hB : ∀ x, ‖Ω x‖ ≤ B)
     (hε₀ : 0 ≤ ε) (hε : ∀ x v, ‖J x v - J' x v‖ ≤ ε * ‖v‖) (hc : ε * B ≤ c₀ / 2)
@@ -241,16 +263,19 @@ theorem integral_infDist_complexLineCone_le_add_mul_integral_norm (hc₀ : 0 < c
       (c₀ * D + 2 * (ε * B) * (D + M)) / c₀ by field_simp; ring, le_div_iff₀ hc₀]
   nlinarith [mul_le_mul_of_nonneg_left hD'le hεB]
 
-/-- **Mass control through the cone defect of a nearby almost complex structure.** Let `Ω x` tame
-`J' x` with constant `c₀ > 0`, with `‖J' x v‖ ≤ K ‖v‖`, `‖Ω x‖ ≤ B` and `K B + c₀ ≥ 0`, and let
-`J x` be almost complex structures with `‖J x v - J' x v‖ ≤ ε ‖v‖`, where `ε ≥ 0` is small:
-`ε B ≤ c₀ / 2` and `4 (K B + c₀) ε B ≤ c₀²`. Then a field `ξ` of two-vectors satisfies
+/-- *Mass control through the cone defect of a nearby almost complex structure.* Let $`\Omega x`
+tame $`J'(x)` with constant $`c_0 > 0`, with $`\|J' x v\| \le K \|v\|`, $`\|\Omega x\| \le B` and
+$`K B + c_0 \ge 0`, and let $`J(x)` be almost complex structures with
+$`\|J x v - J' x v\| \le \varepsilon \|v\|`, where $`\varepsilon \ge 0` is small:
+$`\varepsilon B \le c_0 / 2` and $`4 (K B + c_0) \varepsilon B \le c_0^2`. Then a field {lean}`ξ` of
+two-vectors satisfies
 
-`(c₀ / 2) ∫ ‖ξ‖ ≤ K ∫ ⟪Ω, ξ⟫ + 2 (K B + c₀) ∫ dist(ξ, cone(J))`.
+$`(c_0 / 2) \int \|\xi\| \le K \int \langle \Omega, \xi \rangle + 2 (K B + c_0) \int \operatorname{dist}(\xi, \operatorname{cone}(J))`.
 
-The taming form is one for `J'`, while the cone defect is that for `J`. The proof inserts
-`TauCeti.AlmostComplexStructure.sub_mul_mul_integral_infDist_complexLineCone_le` into the absorbed
-mass control for `J'`, `TauCeti.AlmostComplexStructure.integral_norm_le_div_of_integral_infDist_le`.
+The taming form is one for {lean}`J'`, while the cone defect is that for {lean}`J`. The proof
+inserts {name}`TauCeti.AlmostComplexStructure.sub_mul_mul_integral_infDist_complexLineCone_le` into
+the absorbed mass control for {lean}`J'`,
+{name}`TauCeti.AlmostComplexStructure.integral_norm_le_div_of_integral_infDist_le`.
 -/
 theorem div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist (hc₀ : 0 < c₀)
     (hΩ : ∀ x v, c₀ * ‖v‖ ^ 2 ≤ ⟪Ω x, ιMulti ℝ 2 ![v, J' x v]⟫)
@@ -289,14 +314,16 @@ open Filter Topology
 
 variable {ι : Type*} {l : Filter ι} {Jᵢ : ι → X → AlmostComplexStructure V} {ε : ι → ℝ}
 
-/-- **The cone defect for a tamed almost complex structure along converging structures.** Let
-`Ω x` tame `J' x` with constant `c₀ > 0`, with `‖Ω x‖ ≤ B` and `B ≥ 0`, and let `Jᵢ i x` be almost
-complex structures, indexed along a filter `l`, with eventually `0 ≤ ε i` and
-`‖Jᵢ i x v - J' x v‖ ≤ ε i ‖v‖`, where `ε i → 0`. Then eventually, for every field `ξ`,
+/-- *The cone defect for a tamed almost complex structure along converging structures.* Let
+$`\Omega x` tame $`J'(x)` with constant $`c_0 > 0`, with $`\|\Omega x\| \le B` and $`B \ge 0`, and
+let $`J_i i x` be almost complex structures, indexed along a filter {lean}`l`, with eventually
+$`0 \le \varepsilon i` and $`\|J_i i x v - J' x v\| \le \varepsilon i \|v\|`, where
+$`\varepsilon i \to 0`. Then eventually, for every field $`\xi`,
 
-`∫ dist(ξ, cone(J')) ≤ (1 + (2 B / c₀) ε i) ∫ dist(ξ, cone(Jᵢ i)) + (2 B / c₀) ε i ∫ ‖ξ‖`.
+$`\int \operatorname{dist}(\xi, \operatorname{cone}(J')) \le (1 + (2 B / c_0) \varepsilon(i)) \int \operatorname{dist}(\xi, \operatorname{cone}(J_i(i))) + (2 B / c_0) \varepsilon(i) \int \|\xi\|`.
 
-Applied to `ε a = C |a|` along `𝓝[≠] 0`, this is a `1 + O(a)`, `O(a)` estimate. -/
+Applied to $`\varepsilon a = C |a|` along $`\mathcal{N}[\ne] 0`, this is a $`1 + O(a)`, $`O(a)`
+estimate. -/
 theorem eventually_integral_infDist_complexLineCone_le_add_mul_integral_norm (hc₀ : 0 < c₀)
     (hB₀ : 0 ≤ B) (hΩ : ∀ x v, c₀ * ‖v‖ ^ 2 ≤ ⟪Ω x, ιMulti ℝ 2 ![v, J' x v]⟫)
     (hB : ∀ x, ‖Ω x‖ ≤ B) (hε : Tendsto ε l (𝓝 0)) (hε₀ : ∀ᶠ i in l, 0 ≤ ε i)
@@ -313,12 +340,15 @@ theorem eventually_integral_infDist_complexLineCone_le_add_mul_integral_norm (hc
     with i hε₀i hJi hεi ξ hD hξ
   exact integral_infDist_complexLineCone_le_add_mul_integral_norm hc₀ hB₀ hΩ hB hε₀i hJi hεi hD hξ
 
-/-- **Mass control through the cone defect of converging almost complex structures.** Let `Ω x`
-tame `J' x` with constant `c₀ > 0`, with `‖J' x v‖ ≤ K ‖v‖`, `‖Ω x‖ ≤ B` and `K B + c₀ ≥ 0`, and let
-`Jᵢ i x` be almost complex structures, indexed along a filter `l`, with eventually `0 ≤ ε i` and
-`‖Jᵢ i x v - J' x v‖ ≤ ε i ‖v‖`, where `ε i → 0`. Then eventually, for every field `ξ`,
+/-- *Mass control through the cone defect of converging almost complex structures.* Let $`\Omega x`
+tame $`J'(x)` with constant $`c_0 > 0`, with $`\|J' x v\| \le K \|v\|`, $`\|\Omega x\| \le B` and
+$`K B + c_0 \ge 0`, and let $`J_i i x` be almost complex structures, indexed along a filter
+{lean}`l`, with eventually $`0 \le \varepsilon i` and
+$`\|J_i i x v - J' x v\| \le \varepsilon i \|v\|`, where $`\varepsilon i \to 0`. Then eventually,
+for every field $`\xi`,
 
-`(c₀ / 2) ∫ ‖ξ‖ ≤ K ∫ ⟪Ω, ξ⟫ + 2 (K B + c₀) ∫ dist(ξ, cone(Jᵢ i))`. -/
+$`(c_0 / 2) \int \|\xi\| \le K \int \langle \Omega, \xi \rangle + 2 (K B + c_0) \int \operatorname{dist}(\xi, \operatorname{cone}(J_i(i)))`.
+-/
 theorem eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist
     (hc₀ : 0 < c₀) (hΩ : ∀ x v, c₀ * ‖v‖ ^ 2 ≤ ⟪Ω x, ιMulti ℝ 2 ![v, J' x v]⟫)
     (hK : ∀ x v, ‖J' x v‖ ≤ K * ‖v‖) (hA : 0 ≤ K * B + c₀) (hB : ∀ x, ‖Ω x‖ ≤ B)
@@ -351,15 +381,17 @@ section KahlerForm
 
 variable {ξ : X → ⋀[ℝ]^2 V} [Fact (finrank ℝ V = 4)]
 
-/-- **Mass control by the Kähler form.** For an orthogonal almost complex structure `J₀` on a
-four-dimensional space, the Kähler two-vector `ω` tames `J₀` with constant one,
-`ω(v, J₀ v) = ‖v‖²`, and has norm `√2`, so an integrable field `ξ` of two-vectors satisfies
+/-- *Mass control by the Kähler form.* For an orthogonal almost complex structure {lean}`J₀` on a
+four-dimensional space, the Kähler two-vector $`\omega` tames {lean}`J₀` with constant one,
+$`\omega(v, J_0(v)) = \|v\|^2`, and has norm $`\sqrt{2}`, so an integrable field {lean}`ξ` of
+two-vectors satisfies
 
-`∫ ‖ξ‖ ≤ ∫ ⟪ω, ξ⟫ + (√2 + 1) ∫ dist(ξ, positiveCone)`.
+$`\int \|\xi\| \le \int \langle \omega, \xi \rangle + (\sqrt{2} + 1) \int \operatorname{dist}(\xi, \operatorname{positiveCone})`.
 
 This is the taming estimate
-`TauCeti.AlmostComplexStructure.mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`
-for `Ω = ω`, with the cone of complex lines of `J₀` identified with its positive cone. -/
+{name}`TauCeti.AlmostComplexStructure.mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`
+for $`\Omega = \omega`, with the cone of complex lines of {lean}`J₀` identified with its positive
+cone. -/
 theorem integral_norm_le_integral_inner_kahlerForm_add_mul_integral_infDist
     {J₀ : AlmostComplexStructure V} (hJ : ∀ v w, ⟪J₀ v, J₀ w⟫ = ⟪v, w⟫) (hξ : Integrable ξ μ) :
     ∫ x, ‖ξ x‖ ∂μ ≤ ∫ x, ⟪J₀.kahlerForm, ξ x⟫ ∂μ +
@@ -376,11 +408,13 @@ theorem integral_norm_le_integral_inner_kahlerForm_add_mul_integral_infDist
       hξ.infDist_of_zero_mem (zero_mem J₀.positiveCone))
   simpa only [one_mul, complexLineCone_eq_positiveCone hJ] using h
 
-/-- **The pairing with the Kähler form is almost nonnegative.** For an orthogonal almost complex
-structure `J₀` on a four-dimensional space and an integrable field `ξ` of two-vectors, the pairing
-with the Kähler two-vector `ω` is bounded below by the integrated distance to the positive cone:
+/-- *The pairing with the Kähler form is almost nonnegative.* For an orthogonal almost complex
+structure {lean}`J₀` on a four-dimensional space and an integrable field {lean}`ξ` of two-vectors,
+the pairing with the Kähler two-vector $`\omega` is bounded below by the integrated distance to the
+positive cone:
 
-`-(√2 ∫ dist(ξ, positiveCone)) ≤ ∫ ⟪ω, ξ⟫`. -/
+$`-\left(\sqrt{2} \int \operatorname{dist}(\xi, \operatorname{positiveCone})\right) \le \int \langle \omega, \xi \rangle`.
+-/
 theorem neg_sqrt_two_mul_integral_infDist_le_integral_inner_kahlerForm
     {J₀ : AlmostComplexStructure V} (hJ : ∀ v w, ⟪J₀ v, J₀ w⟫ = ⟪v, w⟫) (hξ : Integrable ξ μ) :
     -(√2 * ∫ x, infDist (ξ x) (J₀.positiveCone : Set (⋀[ℝ]^2 V)) ∂μ) ≤
@@ -390,10 +424,10 @@ theorem neg_sqrt_two_mul_integral_infDist_le_integral_inner_kahlerForm
     fun x ↦ infDist_le_norm_of_zero_mem (zero_mem J₀.positiveCone) (ξ x)
   linarith [integral_norm_le_integral_inner_kahlerForm_add_mul_integral_infDist hJ hξ]
 
-/-- **No large parameters for negative pairing.** Let `J₀` be orthogonal and let `ξ` be an
-integrable field of two-vectors whose integrated distance to the positive cone is at most `K / √r`.
-If the pairing of `ξ` with the Kähler two-vector is at most `-a` with `a > 0`, then
-`r ≤ 2 K² / a²`. -/
+/-- *No large parameters for negative pairing.* Let {lean}`J₀` be orthogonal and let {lean}`ξ` be an
+integrable field of two-vectors whose integrated distance to the positive cone is at most
+$`K / \sqrt{r}`. If the pairing of {lean}`ξ` with the Kähler two-vector is at most $`-a` with
+$`a > 0`, then $`r \le 2 K^2 / a^2`. -/
 theorem le_two_mul_sq_div_sq_of_integral_infDist_le {J₀ : AlmostComplexStructure V} {r a : ℝ}
     (hJ : ∀ v w, ⟪J₀ v, J₀ w⟫ = ⟪v, w⟫) (hξ : Integrable ξ μ) (hr : 0 < r) (ha : 0 < a)
     (hD : ∫ x, infDist (ξ x) (J₀.positiveCone : Set (⋀[ℝ]^2 V)) ∂μ ≤ K / √r)
@@ -421,29 +455,32 @@ variable [Fact (finrank ℝ V = 4)] {o : Orientation ℝ V (Fin 4)} (hkl : 2 + 2
   {T Ω : X → V [⋀^Fin 2]→L[ℝ] ℝ}
 
 include hkl hb in
-/-- The two-vector of `Ω` pairs with `⋆ξ_T` to `(T ∧ Ω)(b)`. -/
+/-- The two-vector of $`\Omega` pairs with $`\star\xi_T` to $`(T \land \Omega)(b)`. -/
 private theorem inner_hodgeStar_eq_wedge (α β : V [⋀^Fin 2]→L[ℝ] ℝ) :
     ⟪(alternatingFormEquiv V 2).symm β, o.hodgeStar hkl ((alternatingFormEquiv V 2).symm α)⟫ =
       α.wedge β b :=
   (o.wedge_apply_orthonormalBasis_eq_inner even_two hkl b hb α β).symm
 
 omit [Fact (finrank ℝ V = 4)] in
-/-- A field of two-forms that tames `J` almost everywhere, read on two-vectors. -/
+/-- A field of two-forms that tames {lean}`J` almost everywhere, read on two-vectors. -/
 private theorem ae_le_inner_ιMulti (hΩ : ∀ᵐ x ∂μ, ∀ v, c₀ * ‖v‖ ^ 2 ≤ Ω x ![v, J x v]) :
     ∀ᵐ x ∂μ, ∀ v, c₀ * ‖v‖ ^ 2 ≤ ⟪(alternatingFormEquiv V 2).symm (Ω x), ιMulti ℝ 2 ![v, J x v]⟫ :=
   hΩ.mono fun _ hx v ↦ by rw [inner_alternatingFormEquiv_symm_ιMulti]; exact hx v
 
 include hkl hb in
-/-- **Mass control of a field of two-forms by its wedge pairing with a taming form.** Let `T` and
-`Ω` be fields of two-forms on an oriented four-dimensional real inner product space, and write
-`ξ_T` for the two-vector representing `T`, `T(u, w) = ⟪ξ_T, u ∧ w⟫`, so that `⋆ξ_T` is the
-two-vector density of the current `φ ↦ ∫ T ∧ φ`. Suppose that, almost everywhere, `Ω x` tames the
-almost complex structure `J x` with constant `c₀ ≥ 0`, `‖J x v‖ ≤ K ‖v‖`, and the two-vector
-representing `Ω x` has norm at most `B`. Then, for a positively oriented orthonormal basis `b`,
+/-- *Mass control of a field of two-forms by its wedge pairing with a taming form.* Let {lean}`T`
+and {lean}`Ω` be fields of two-forms on an oriented four-dimensional real inner product space, and
+write $`\xi_T` for the two-vector representing {lean}`T`,
+$`T(u, w) = \langle \xi_T, u \wedge w \rangle`, so that $`\star\xi_T` is the two-vector density of
+the current $`\varphi \mapsto \int T \wedge \varphi`. Suppose that, almost everywhere, $`\Omega x`
+tames the almost complex structure $`J(x)` with constant $`c_0 \ge 0`, $`\|J x v\| \le K \|v\|`, and
+the two-vector representing $`\Omega x` has norm at most {lean}`B`. Then, for a positively oriented
+orthonormal basis {lean}`b`,
 
-`c₀ ∫ ‖ξ_T‖ ≤ K ∫ (T ∧ Ω)(b) + (K B + c₀) ∫ dist(⋆ξ_T, cone(J))`,
+$`c_0 \int \|\xi_T\| \le K \int (T \wedge \Omega)(b) + (K B + c_0) \int \operatorname{dist}(\star\xi_T, \operatorname{cone}(J))`,
 
-where `cone(J x)` is the cone of complex lines of `J x`. No orthogonality of `J x` is needed. -/
+where $`\operatorname{cone}(J(x))` is the cone of complex lines of $`J(x)`. No orthogonality of
+$`J(x)` is needed. -/
 theorem mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeStar (hc₀ : 0 ≤ c₀)
     (hΩ : ∀ᵐ x ∂μ, ∀ v, c₀ * ‖v‖ ^ 2 ≤ Ω x ![v, J x v]) (hK : ∀ᵐ x ∂μ, ∀ v, ‖J x v‖ ≤ K * ‖v‖)
     (hB : ∀ᵐ x ∂μ, ‖(alternatingFormEquiv V 2).symm (Ω x)‖ ≤ B)
@@ -462,12 +499,15 @@ theorem mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeSt
   simpa only [o.norm_hodgeStar, inner_hodgeStar_eq_wedge hkl hb] using h
 
 include hkl hb in
-/-- **Absorption of a small multiple of the mass, for the wedge pairing.** Under the hypotheses of
-`mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeStar`, with
-`K B + c₀ ≥ 0`, suppose the cone defect is at most `ε` plus a small multiple `δ` of the total norm,
-`∫ dist(⋆ξ_T, cone(J)) ≤ ε + δ ∫ ‖ξ_T‖`, where `(K B + c₀) δ < c₀`. Then
+/-- *Absorption of a small multiple of the mass, for the wedge pairing.* Under the hypotheses of
+{name}`mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeStar`, with
+$`K B + c_0 \ge 0`, suppose the cone defect is at most {lean}`ε` plus a small multiple {lean}`δ` of
+the total norm,
+$`\int \operatorname{dist}(\star\xi_T, \operatorname{cone}(J)) \le \varepsilon + \delta \int \|\xi_T\|`,
+where $`(K B + c_0) \delta < c_0`. Then
 
-`∫ ‖ξ_T‖ ≤ (K ∫ (T ∧ Ω)(b) + (K B + c₀) ε) / (c₀ - (K B + c₀) δ)`. -/
+$`\int \|\xi_T\| \le (K \int (T \wedge \Omega)(b) + (K B + c_0) \varepsilon) / (c_0 - (K B + c_0) \delta)`.
+-/
 theorem integral_norm_le_mul_integral_wedge_add_mul_div_of_integral_infDist_hodgeStar_le
     (hc₀ : 0 ≤ c₀) (hΩ : ∀ᵐ x ∂μ, ∀ v, c₀ * ‖v‖ ^ 2 ≤ Ω x ![v, J x v])
     (hK : ∀ᵐ x ∂μ, ∀ v, ‖J x v‖ ≤ K * ‖v‖) (hA : 0 ≤ K * B + c₀)
@@ -492,15 +532,16 @@ theorem integral_norm_le_mul_integral_wedge_add_mul_div_of_integral_infDist_hodg
 
 open Filter Topology in
 include hkl hb in
-/-- **Mass absorption along a family.** Under the hypotheses of
-`mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeStar`, with `c₀ > 0`,
-`K ≥ 0` and `B ≥ 0`, let `Tᵢ` be fields of two-forms, indexed along a filter, whose wedge pairing
-with `Ω` is eventually at most `P`, and whose cone defect is eventually at most
-`εᵢ + δᵢ ∫ ‖ξ_(Tᵢ)‖`, with `εᵢ → 0` and `δᵢ → 0`. Then eventually
+/-- *Mass absorption along a family.* Under the hypotheses of
+{name}`mul_integral_norm_le_mul_integral_wedge_add_mul_integral_infDist_hodgeStar`, with $`c_0 > 0`,
+$`K \ge 0` and $`B \ge 0`, let $`T_i` be fields of two-forms, indexed along a filter, whose wedge
+pairing with {lean}`Ω` is eventually at most {lean}`P`, and whose cone defect is eventually at most
+$`\varepsilon_i + \delta_i \int \|\xi_{T_i}\|`, with $`\varepsilon_i \to 0` and $`\delta_i \to 0`.
+Then eventually
 
-`∫ ‖ξ_(Tᵢ)‖ ≤ 2 (K P + (K B + c₀)) / c₀`.
+$`\int \|\xi_{T_i}\| \le 2 (K P + (K B + c_0)) / c_0`.
 
-The bound depends on the family only through `P`. -/
+The bound depends on the family only through {lean}`P`. -/
 theorem eventually_integral_norm_le_of_integral_infDist_hodgeStar_le {ι : Type*} {l : Filter ι}
     {T : ι → X → V [⋀^Fin 2]→L[ℝ] ℝ} {ε δ : ι → ℝ} {P : ℝ} (hc₀ : 0 < c₀) (hK₀ : 0 ≤ K)
     (hB₀ : 0 ≤ B) (hΩ : ∀ᵐ x ∂μ, ∀ v, c₀ * ‖v‖ ^ 2 ≤ Ω x ![v, J x v])
@@ -535,7 +576,7 @@ theorem eventually_integral_norm_le_of_integral_infDist_hodgeStar_le {ι : Type*
     mul_le_mul_of_nonneg_left hδi hM₀]
 
 omit [FiniteDimensional ℝ V] [Fact (finrank ℝ V = 4)] in
-/-- An almost complex structure with a unitary frame is orthogonal, so `K = 1` bounds it. -/
+/-- An almost complex structure with a unitary frame is orthogonal, so $`K = 1` bounds it. -/
 private theorem ae_norm_apply_le_one_mul
     (hJ : ∀ᵐ x ∂μ, ∃ e : OrthonormalBasis (Fin 4) ℝ V,
       J x (e 0) = e 1 ∧ J x (e 2) = e 3 ∧ e.toBasis.orientation = o) :
@@ -557,14 +598,16 @@ private theorem ae_infDist_hodgeStar_complexLineCone_eq
   exact infDist_hodgeStar_positiveCone h₀ h₂ hkl he _
 
 include hkl hb in
-/-- **Mass control of a field of two-forms by its wedge pairing with a taming form, for unitary
-frames.** Let `T` and `Ω` be fields of two-forms on an oriented four-dimensional real inner product
-space, and write `ξ_T` for the two-vector representing `T`, `T(u, w) = ⟪ξ_T, u ∧ w⟫`. Suppose
-that, almost everywhere, `J x` has a positively oriented unitary frame, `Ω x` tames `J x` with
-constant `c₀ ≥ 0` and the two-vector representing `Ω x` has norm at most `B`. Then, for a
-positively oriented orthonormal basis `b`,
+/-- *Mass control of a field of two-forms by its wedge pairing with a taming form, for unitary
+frames.* Let {lean}`T` and {lean}`Ω` be fields of two-forms on an oriented four-dimensional real
+inner product space, and write $`\xi_T` for the two-vector representing {lean}`T`,
+$`T(u, w) = \langle \xi_T, u \wedge w \rangle`. Suppose that, almost everywhere, $`J(x)` has a
+positively oriented unitary frame, $`\Omega x` tames $`J(x)` with constant $`c_0 \ge 0` and the
+two-vector representing $`\Omega x` has norm at most {lean}`B`. Then, for a positively oriented
+orthonormal basis {lean}`b`,
 
-`c₀ ∫ ‖ξ_T‖ ≤ ∫ (T ∧ Ω)(b) + (B + c₀) ∫ dist(ξ_T, positiveCone)`. -/
+$`c_0 \int \|\xi_T\| \le \int (T \wedge \Omega)(b) + (B + c_0) \int \operatorname{dist}(\xi_T, \operatorname{positiveCone})`.
+-/
 theorem mul_integral_norm_le_integral_wedge_add_mul_integral_infDist
     (hJ : ∀ᵐ x ∂μ, ∃ e : OrthonormalBasis (Fin 4) ℝ V,
       J x (e 0) = e 1 ∧ J x (e 2) = e 3 ∧ e.toBasis.orientation = o)
@@ -583,13 +626,16 @@ theorem mul_integral_norm_le_integral_wedge_add_mul_integral_infDist
   rwa [integral_congr_ae hdist, one_mul, one_mul] at h
 
 include hkl hb in
-/-- **Absorption of a small multiple of the mass, for the wedge pairing and unitary frames.**
-Under the hypotheses of
-`TauCeti.AlmostComplexStructure.mul_integral_norm_le_integral_wedge_add_mul_integral_infDist`,
-with `0 ≤ B`, suppose the cone defect is at most `ε` plus a small multiple `δ` of the total norm,
-`∫ dist(ξ_T, positiveCone) ≤ ε + δ ∫ ‖ξ_T‖`, where `(B + c₀) δ < c₀`. Then
+/-- *Absorption of a small multiple of the mass, for the wedge pairing and unitary frames.* Under
+the hypotheses of
+{name}`TauCeti.AlmostComplexStructure.mul_integral_norm_le_integral_wedge_add_mul_integral_infDist`,
+with $`0 \le B`, suppose the cone defect is at most {lean}`ε` plus a small multiple {lean}`δ` of the
+total norm,
+$`\int \operatorname{dist}(\xi_T, \operatorname{positiveCone}) \le \varepsilon + \delta \int \|\xi_T\|`,
+where $`(B + c_0) \delta < c_0`. Then
 
-`∫ ‖ξ_T‖ ≤ (∫ (T ∧ Ω)(b) + (B + c₀) ε) / (c₀ - (B + c₀) δ)`. -/
+$`\int \|\xi_T\| \le (\int (T \wedge \Omega)(b) + (B + c_0) \varepsilon) / (c_0 - (B + c_0) \delta)`.
+-/
 theorem integral_norm_le_integral_wedge_add_mul_div_of_integral_infDist_le
     (hJ : ∀ᵐ x ∂μ, ∃ e : OrthonormalBasis (Fin 4) ℝ V,
       J x (e 0) = e 1 ∧ J x (e 2) = e 3 ∧ e.toBasis.orientation = o)

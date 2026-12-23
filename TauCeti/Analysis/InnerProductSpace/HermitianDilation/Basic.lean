@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian dilation of a rectangular linear map
 
-A linear map `A : E →ₗ[𝕜] F` between finite-dimensional inner product spaces determines
-an endomorphism of the Hilbert direct sum `WithLp 2 (E × F)` with block matrix
-`[[0, A†], [A, 0]]`. The dilation is self-adjoint, even when `E` and `F` differ.
+A linear map $`A` from $`E` to $`F` over $`\Bbbk` between finite-dimensional inner product spaces
+determines an endomorphism of the Hilbert direct sum {forward_lean}`WithLp 2 (E × F)` with block
+matrix $`\begin{pmatrix} 0 & A^\dagger \\ A & 0 \end{pmatrix}`. The dilation is self-adjoint, even
+when $`E` and $`F` differ.
 
-The construction uses Mathlib's product linear maps and `LinearMap.withLpMap`. It respects
+The construction uses Mathlib's product linear maps and {name}`LinearMap.withLpMap`. It respects
 addition and subtraction, and its square is the block diagonal sum of the two Gram operators
-`A† A` and `A A†`. The dilation of a product `P A Q` is that of `A` between two block sums, and
-the dilation of `S A + A T` is a sum of two such products. These identities allow spectral arguments
-for self-adjoint operators to be applied to rectangular operators and their singular subspaces.
+$`A^\dagger A` and $`A A^\dagger`. The dilation of a product $`P A Q` is that of $`A` between two
+block sums, and the dilation of $`S A + A T` is a sum of two such products. These identities allow
+spectral arguments for self-adjoint operators to be applied to rectangular operators and their
+singular subspaces.
 
 ## Source
 
@@ -37,13 +42,13 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- The Hermitian dilation of `A` on the Hilbert `L²` product of its domain and codomain. -/
+/-- The Hermitian dilation of {lean}`A` on the Hilbert $`L^2` product of its domain and codomain. -/
 noncomputable def hermitianDilation (A : E →ₗ[𝕜] F) :
     WithLp 2 (E × F) →ₗ[𝕜] WithLp 2 (E × F) :=
   ((A.adjoint ∘ₗ LinearMap.snd 𝕜 E F).prod
     (A ∘ₗ LinearMap.fst 𝕜 E F)).withLpMap 2
 
-/-- The dilation interchanges the two summands, applying `A` and its adjoint. -/
+/-- The dilation interchanges the two summands, applying {lean}`A` and its adjoint. -/
 @[simp]
 theorem hermitianDilation_apply (A : E →ₗ[𝕜] F) (x : WithLp 2 (E × F)) :
     A.hermitianDilation x =
@@ -97,9 +102,9 @@ theorem hermitianDilation_comp_self (A : E →ₗ[𝕜] F) :
       ((A.adjoint ∘ₗ A).prodMap (A ∘ₗ A.adjoint)).withLpMap 2 := by
   ext x; simp
 
-/-- The dilation of a product `P A Q` is the dilation of `A` between block sums:
-`D(P A Q) = (Q† ⊕ P) D(A) (Q ⊕ P†)`. For self-adjoint `P` and `Q` this is the conjugation of `D(A)`
-by `Q ⊕ P`. -/
+/-- The dilation of a product $`P A Q` is the dilation of {lean}`A` between block sums:
+$`D(P A Q) = (Q^\dagger \oplus P) D(A) (Q \oplus P^\dagger)`. For self-adjoint {lean}`P` and
+{lean}`Q` this is the conjugation of $`D(A)` by $`Q \oplus P`. -/
 theorem hermitianDilation_comp_comp {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
     [FiniteDimensional 𝕜 G] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     [FiniteDimensional 𝕜 H] (P : F →ₗ[𝕜] G) (A : E →ₗ[𝕜] F) (Q : H →ₗ[𝕜] E) :
@@ -108,9 +113,9 @@ theorem hermitianDilation_comp_comp {G H : Type*} [NormedAddCommGroup G] [InnerP
         (Q.prodMap P.adjoint).withLpMap 2 := by
   ext x; simp [adjoint_comp]
 
-/-- The dilation of `S A + A T` in terms of the dilation of `A` and block sums:
-`D(S A + A T) = (T† ⊕ S) D(A) + D(A) (T ⊕ S†)`. For self-adjoint `S` and `T` this is the
-anticommutator of `D(A)` with `T ⊕ S`. -/
+/-- The dilation of $`S A + A T` in terms of the dilation of {lean}`A` and block sums:
+$`D(S A + A T) = (T^\dagger \oplus S) D(A) + D(A) (T \oplus S^\dagger)`. For self-adjoint {lean}`S`
+and {lean}`T` this is the anticommutator of $`D(A)` with $`T \oplus S`. -/
 theorem hermitianDilation_comp_add_comp (S : F →ₗ[𝕜] F) (A : E →ₗ[𝕜] F) (T : E →ₗ[𝕜] E) :
     (S ∘ₗ A + A ∘ₗ T).hermitianDilation =
       (T.adjoint.prodMap S).withLpMap 2 ∘ₗ A.hermitianDilation +

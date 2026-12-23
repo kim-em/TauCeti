@@ -8,25 +8,32 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of the squared norm of an orthogonal projection
 
-For a subspace `K` of a finite-dimensional real inner product space with orthogonal projection
-`P = K.starProjection`, the Laplacian of `y ↦ ‖P y‖²` is the constant `2 dim K`. For `K = ⊤` this
-is `TauCeti.laplacian_norm_sq`. Since `dim K + dim Kᗮ = dim E`, the quadratic polynomial
-`dim K ‖P_{Kᗮ} y‖² - dim Kᗮ ‖P_K y‖²` is therefore harmonic, which makes it a barrier for
-maximum principles adapted to an orthogonal splitting of `E`. For the line `K = ℝ v`, this gives
-the Laplacian `2 ‖v‖²` of the squared linear functional `⟪v, ·⟫²`.
+For a subspace $`K` of a finite-dimensional real inner product space with orthogonal projection $`P`
+given by {name}`Submodule.starProjection` of $`K`, the Laplacian of $`y \mapsto \|P y\|^2` is the
+constant $`2 \dim K`. For $`K = \top` this is {name}`TauCeti.laplacian_norm_sq`. Since
+$`\dim K + \dim K^\perp = \dim E`, the quadratic polynomial
+$`\dim K \, \|P_{K^\perp} y\|^2 - \dim K^\perp \, \|P_K y\|^2` is therefore harmonic, which makes it
+a barrier for maximum principles adapted to an orthogonal splitting of $`E`. For the line
+$`K = \mathbb{R} v`, this gives the Laplacian $`2 \|v\|^2` of the squared linear functional
+$`\langle v, \cdot \rangle^2`.
 
 ## Main results
 
-* `Submodule.laplacian_norm_starProjection_sq`: `Δ ‖P_K y‖² = 2 dim K`.
-* `TauCeti.laplacian_inner_sq`: `Δ ⟪v, y⟫² = 2 ‖v‖²`.
-* `TauCeti.laplacian_inner_sq_sub_inner_sq`: `Δ (⟪v, y⟫² - ⟪w, y⟫²) = 2 ‖v‖² - 2 ‖w‖²`, so this
-  quadratic polynomial is harmonic when `‖v‖ = ‖w‖`.
-* `TauCeti.laplacian_inner_mul_inner`: `Δ (⟪v, y⟫ ⟪w, y⟫) = 2 ⟪v, w⟫`, so this quadratic
-  polynomial is harmonic when `v` and `w` are orthogonal.
+* {forward}`Submodule.laplacian_norm_starProjection_sq`: $`\Delta \|P_K y\|^2 = 2 \dim K`.
+* {forward}`TauCeti.laplacian_inner_sq`: $`\Delta \langle v, y \rangle^2 = 2 \|v\|^2`.
+* {forward}`TauCeti.laplacian_inner_sq_sub_inner_sq`:
+  $`\Delta (\langle v, y \rangle^2 - \langle w, y \rangle^2) = 2 \|v\|^2 - 2 \|w\|^2`, so this
+  quadratic polynomial is harmonic when $`\|v\| = \|w\|`.
+* {forward}`TauCeti.laplacian_inner_mul_inner`:
+  $`\Delta (\langle v, y \rangle \langle w, y \rangle) = 2 \langle v, w \rangle`, so this quadratic
+  polynomial is harmonic when $`v` and $`w` are orthogonal.
 -/
 
 public section
@@ -39,7 +46,8 @@ open scoped RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 /-- The Laplacian of the squared norm of an orthogonal projection is twice the rank of the
-projection: `Δ ‖P_K y‖² = 2 dim K`. For `K = ⊤` this is `TauCeti.laplacian_norm_sq`. -/
+projection: $`\Delta \|P_K y\|^2 = 2 \dim K`. For $`K = \top` this is
+{name}`TauCeti.laplacian_norm_sq`. -/
 @[simp]
 theorem laplacian_norm_starProjection_sq (K : Submodule ℝ E) (x : E) :
     Δ (fun y ↦ ‖K.starProjection y‖ ^ 2) x = 2 * (Module.finrank ℝ K : ℝ) := by
@@ -59,14 +67,15 @@ open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The square of the linear functional `⟪v, ·⟫` is smooth. -/
+/-- The square of the linear functional {lean}`(⟪v, ·⟫ : E → ℝ)` is smooth. -/
 theorem contDiff_inner_sq {n : WithTop ℕ∞} (v : E) : ContDiff ℝ n fun y : E ↦ ⟪v, y⟫ ^ 2 :=
   (innerSL ℝ v).contDiff.pow 2
 
 variable [FiniteDimensional ℝ E]
 
-/-- The Laplacian of the square of the linear functional `⟪v, ·⟫` is `2 ‖v‖²`: up to the factor
-`‖v‖²`, it is the squared norm of the orthogonal projection onto the line `ℝ v`. -/
+/-- The Laplacian of the square of the linear functional {lean}`(⟪v, ·⟫ : E → ℝ)` is $`2 \|v\|^2`:
+up to the factor $`\|v\|^2`, it is the squared norm of the orthogonal projection onto the line
+$`\mathbb{R} v`. -/
 @[simp]
 theorem laplacian_inner_sq (v x : E) : Δ (fun y : E ↦ ⟪v, y⟫ ^ 2) x = 2 * ‖v‖ ^ 2 := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -84,16 +93,16 @@ theorem laplacian_inner_sq (v x : E) : Δ (fun y : E ↦ ⟪v, y⟫ ^ 2) x = 2 *
   push_cast
   ring
 
-/-- The quadratic polynomial `⟪v, ·⟫² - ⟪w, ·⟫²` has the constant Laplacian `2 ‖v‖² - 2 ‖w‖²`, so
-it is harmonic when `‖v‖ = ‖w‖`. -/
+/-- The quadratic polynomial $`\langle v, \cdot \rangle^2 - \langle w, \cdot \rangle^2` has the
+constant Laplacian $`2 \|v\|^2 - 2 \|w\|^2`, so it is harmonic when $`\|v\| = \|w\|`. -/
 @[simp]
 theorem laplacian_inner_sq_sub_inner_sq (v w x : E) :
     Δ (fun y : E ↦ ⟪v, y⟫ ^ 2 - ⟪w, y⟫ ^ 2) x = 2 * ‖v‖ ^ 2 - 2 * ‖w‖ ^ 2 := by
   rw [← laplacian_inner_sq v x, ← laplacian_inner_sq w x]
   exact (contDiff_inner_sq v).contDiffAt.laplacian_sub (contDiff_inner_sq w).contDiffAt
 
-/-- The quadratic polynomial `⟪v, ·⟫ ⟪w, ·⟫` has the constant Laplacian `2 ⟪v, w⟫`, so it is
-harmonic when `v` and `w` are orthogonal. -/
+/-- The quadratic polynomial {lean}`fun y : E => ⟪v, y⟫ * ⟪w, y⟫` has the constant Laplacian
+{lean}`(2 * ⟪v, w⟫ : ℝ)`, so it is harmonic when {lean}`v` and {lean}`w` are orthogonal. -/
 @[simp]
 theorem laplacian_inner_mul_inner (v w x : E) :
     Δ (fun y : E ↦ ⟪v, y⟫ * ⟪w, y⟫) x = 2 * ⟪v, w⟫ := by

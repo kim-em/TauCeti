@@ -7,77 +7,89 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Laplacian
 public import TauCeti.LinearAlgebra.LinearPMap.PointSpectralSubspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral subcomplexes of a Hilbert complex
 
-Let `d₀ : E →ₗ.[𝕜] F`, `d₁ : F →ₗ.[𝕜] G` and `d₂ : G →ₗ.[𝕜] K` be partial linear maps between
-inner product spaces, `E`, `F` and `G` complete, with `d₀` and `d₁` densely defined, `d₂`
-arbitrary, and `range d₀ ≤ ker d₁` and `range d₁ ≤ ker d₂`: two consecutive
-segments of a Hilbert complex, such as the `L²` de Rham complex or Witten's deformation
-`d_t = e^{-t f} d e^{t f}` of it. They have the Laplacians (`LinearPMap.hodgeLaplacian`)
+Let $`d_0` ($`\Bbbk`-linear, from $`E` to $`F`), $`d_1` ($`\Bbbk`-linear, from $`F` to $`G`) and
+$`d_2` ($`\Bbbk`-linear, from $`G` to $`K`) be partial linear maps between inner product spaces,
+$`E`, $`F` and $`G` complete, with $`d_0` and $`d_1` densely defined, $`d_2` arbitrary, and
+$`\operatorname{range} d_0 \le \ker d_1` and $`\operatorname{range} d_1 \le \ker d_2`: two
+consecutive segments of a Hilbert complex, such as the $`L^2` de Rham complex or Witten's
+deformation $`d_t = e^{-t f} d e^{t f}` of it. They have the Laplacians
+({name}`LinearPMap.hodgeLaplacian`)
 
-`Δ_F = d₀†† d₀† + d₁† d₁` on `F`, `Δ_G = d₁†† d₁† + d₂† d₂` on `G`.
+$`\Delta_F = d_0^{\dagger\dagger} d_0^{\dagger} + d_1^{\dagger} d_1` on $`F`,
+$`\Delta_G = d_1^{\dagger\dagger} d_1^{\dagger} + d_2^{\dagger} d_2` on $`G`.
 
-This file shows that, for `d₁` closed, **the differential and its adjoint commute with the
-Laplacians**: if `u` lies in the domain of `Δ_F` and `Δ_F u` in that of `d₁`, then `d₁ u` lies in
-the domain of `Δ_G` and `Δ_G (d₁ u) = d₁ (Δ_F u)`
-(`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`). Indeed `d₁ d₁† d₁ u = d₁ Δ_F u`, since
-`d₀†† d₀† u` lies in the closure of the range of `d₀`, hence in the kernel of the closed map `d₁`,
-while `d₂ d₁ u = 0`. Dually `Δ_F (d₁† w) = d₁† (Δ_G w)`
-(`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`), since the adjoint maps also form a
-complex, `range d₁† ≤ ker d₀†` (`LinearPMap.range_adjoint_le_ker_adjoint`, in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic`).
+This file shows that, for $`d_1` closed, *the differential and its adjoint commute with the
+Laplacians*: if $`u` lies in the domain of $`\Delta_F` and $`\Delta_F u` in that of $`d_1`, then
+$`d_1 u` lies in the domain of $`\Delta_G` and $`\Delta_G(d_1 u) = d_1(\Delta_F u)`
+({forward}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`). Indeed
+$`d_1 d_1^{\dagger} d_1 u = d_1 \Delta_F u`, since $`d_0^{\dagger\dagger} d_0^{\dagger} u` lies in
+the closure of the range of $`d_0`, hence in the kernel of the closed map $`d_1`, while
+$`d_2 d_1 u = 0`. Dually $`\Delta_F(d_1^{\dagger} w) = d_1^{\dagger}(\Delta_G w)`
+({forward}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`), since the adjoint maps also
+form a complex, $`\operatorname{range} d_1^{\dagger} \le \ker d_0^{\dagger}`
+({name}`LinearPMap.range_adjoint_le_ker_adjoint`, in
+{module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic`).
 
-Consequently `d₁` sends eigenvectors of `Δ_F` to eigenvectors of `Δ_G` with the same eigenvalue,
-and `d₁†` sends those of `Δ_G` to those of `Δ_F`. So for every set `Ω` of reals, `d₁` maps the
-point-spectral subspace of `Δ_F` selected by `Ω` (`LinearPMap.pointSpectralSubspace`, the span of
-the eigenvectors with eigenvalue in `Ω`) into that of `Δ_G`, and `d₁†` maps back
-(`LinearPMap.mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph` and
-`LinearPMap.mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph_adjoint`): these subspaces form
-a subcomplex. For the Witten complex and `Ω = [0, ε)` it is the subcomplex spanned by the
-eigenforms of small eigenvalue of the Witten Laplacian, the *small complex* of Witten's analytic
-approach to Morse theory.
+Consequently $`d_1` sends eigenvectors of $`\Delta_F` to eigenvectors of $`\Delta_G` with the same
+eigenvalue, and $`d_1^{\dagger}` sends those of $`\Delta_G` to those of $`\Delta_F`. So for every
+set $`\Omega` of reals, $`d_1` maps the point-spectral subspace of $`\Delta_F` selected by $`\Omega`
+({name}`LinearPMap.pointSpectralSubspace`, the span of the eigenvectors with eigenvalue in
+$`\Omega`) into that of $`\Delta_G`, and $`d_1^{\dagger}` maps back
+({forward}`LinearPMap.mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph` and
+{forward}`LinearPMap.mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph_adjoint`): these
+subspaces form a subcomplex. For the Witten complex and $`\Omega = [0, \varepsilon)` it is the
+subcomplex spanned by the eigenforms of small eigenvalue of the Witten Laplacian, the _small
+complex_ of Witten's analytic approach to Morse theory.
 
-The part of the subcomplex away from the eigenvalue `0` is **acyclic**: if `0 ∉ Ω`, every vector
-of the point-spectral subspace of `Δ_G` selected by `Ω` killed by `d₂` is `d₁ v` for a vector `v`
-of the point-spectral subspace of `Δ_F` selected by `Ω`
-(`LinearPMap.exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_of_mem_ker`), and dually
-for the adjoint complex
-(`LinearPMap.exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_adjoint_of_mem_ker`). For an
-eigenvector `u` of `Δ_G` with eigenvalue `μ ≠ 0`, the vector `v = μ⁻¹ d₁† u` is an eigenvector of
-`Δ_F` with `d₁ v = u - μ⁻¹ d₂† d₂ u`, so the point-spectral subspace of `Δ_G` lies in the image
-under `d₁` of that of `Δ_F` plus `range d₂†`
-(`LinearPMap.pointSpectralSubspace_hodgeLaplacian_le_map_sup_range_adjoint`, dually
-`LinearPMap.pointSpectralSubspace_hodgeLaplacian_le_map_adjoint_sup_range_adjoint_adjoint`). For
-`u` in it with `d₂ u = 0`, the correction lies in `range d₂† ⊓ ker d₂ = 0`
-(`LinearPMap.exists_mem_graph_of_mem_ker_of_mem_map_sup_range_adjoint`).
-On the other hand the harmonic space, which represents the reduced cohomology
-(`LinearPMap.harmonicSpaceEquivReducedCohomology`), is the kernel of the Laplacian, so it lies in
-the spectral subcomplex whenever `0 ∈ Ω`
-(`LinearPMap.harmonicSpace_le_pointSpectralSubspace_hodgeLaplacian`).
+The part of the subcomplex away from the eigenvalue $`0` is *acyclic*: if $`0 \notin \Omega`, every
+vector of the point-spectral subspace of $`\Delta_G` selected by $`\Omega` killed by $`d_2` is
+$`d_1 v` for a vector $`v` of the point-spectral subspace of $`\Delta_F` selected by $`\Omega`
+({forward}`LinearPMap.exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_of_mem_ker`), and
+dually for the adjoint complex
+({forward}`LinearPMap.exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_adjoint_of_mem_ker`).
+For an eigenvector $`u` of $`\Delta_G` with eigenvalue $`\mu \ne 0`, the vector
+$`v = \mu^{-1} d_1^{\dagger} u` is an eigenvector of $`\Delta_F` with
+$`d_1 v = u - \mu^{-1} d_2^{\dagger} d_2 u`, so the point-spectral subspace of $`\Delta_G` lies in
+the image under $`d_1` of that of $`\Delta_F` plus $`\operatorname{range} d_2^{\dagger}`
+({forward}`LinearPMap.pointSpectralSubspace_hodgeLaplacian_le_map_sup_range_adjoint`, dually
+{forward}`LinearPMap.pointSpectralSubspace_hodgeLaplacian_le_map_adjoint_sup_range_adjoint_adjoint`).
+For $`u` in it with $`d_2 u = 0`, the correction lies in
+$`\operatorname{range} d_2^{\dagger} \sqcap \ker d_2 = 0`
+({name}`LinearPMap.exists_mem_graph_of_mem_ker_of_mem_map_sup_range_adjoint`). On the other hand the
+harmonic space, which represents the reduced cohomology
+({name (scope := "TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Cohomology")}`LinearPMap.harmonicSpaceEquivReducedCohomology`),
+is the kernel of the Laplacian, so it lies in the spectral subcomplex whenever $`0 \in \Omega`
+({forward}`LinearPMap.harmonicSpace_le_pointSpectralSubspace_hodgeLaplacian`).
 
 ## Main results
 
-* `LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`: `Δ_G (d₁ u) = d₁ (Δ_F u)`.
-* `LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`: `Δ_F (d₁† w) = d₁† (Δ_G w)`.
-* `LinearPMap.mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph`,
-  `LinearPMap.mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph_adjoint`: `d₁` and `d₁†` map
-  point-spectral subspaces of the Laplacians into each other.
-* `LinearPMap.pointSpectralSubspace_hodgeLaplacian_le_map_sup_range_adjoint`,
-  `LinearPMap.pointSpectralSubspace_hodgeLaplacian_le_map_adjoint_sup_range_adjoint_adjoint`:
-  away from the eigenvalue `0` the point-spectral subspaces split into an exact and a coexact part.
-* `LinearPMap.exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_of_mem_ker`,
-  `LinearPMap.exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_adjoint_of_mem_ker`:
-  away from the eigenvalue `0` the spectral subcomplex and its adjoint are acyclic.
+* {forward}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`: $`\Delta_G(d_1 u) = d_1(\Delta_F u)`.
+* {forward}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`:
+  $`\Delta_F(d_1^{\dagger} w) = d_1^{\dagger}(\Delta_G w)`.
+* {forward}`LinearPMap.mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph`,
+  {forward}`LinearPMap.mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph_adjoint`: $`d_1` and
+  $`d_1^{\dagger}` map point-spectral subspaces of the Laplacians into each other.
+* {forward}`LinearPMap.pointSpectralSubspace_hodgeLaplacian_le_map_sup_range_adjoint`,
+  {forward}`LinearPMap.pointSpectralSubspace_hodgeLaplacian_le_map_adjoint_sup_range_adjoint_adjoint`:
+  away from the eigenvalue $`0` the point-spectral subspaces split into an exact and a coexact part.
+* {forward}`LinearPMap.exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_of_mem_ker`,
+  {forward}`LinearPMap.exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_adjoint_of_mem_ker`:
+  away from the eigenvalue $`0` the spectral subcomplex and its adjoint are acyclic.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2
   (the eigenforms of small eigenvalue as a subcomplex computing the cohomology).
 * B. Helffer, J. Sjöstrand, *Puits multiples en mécanique semi-classique IV : étude du complexe de
-  Witten*, Comm. Partial Differential Equations **10** (1985), 245–340 (the spectral subcomplex).
-* J. Brüning, M. Lesch, *Hilbert complexes*, J. Funct. Anal. 108 (1992), §2.
+  Witten*, Comm. Partial Differential Equations *10* (1985), 245–340 (the spectral subcomplex).
+* J. Brüning, M. Lesch, _Hilbert complexes_, J. Funct. Anal. 108 (1992), §2.
 -/
 
 public section
@@ -95,11 +107,13 @@ variable {𝕜 E F G K : Type*} [RCLike 𝕜]
 
 /-! ### The differential and its adjoint commute with the Laplacians -/
 
-/-- **The differential commutes with the Laplacians.** In two consecutive segments
-`range d₀ ≤ ker d₁`, `range d₁ ≤ ker d₂` of a Hilbert complex, with `d₀` densely defined and
-`d₁` closed and densely defined, let `u` lie in the domain of the Laplacian
-`Δ_F = d₀†† d₀† + d₁† d₁` with `w = Δ_F u` in the domain of `d₁`. Then `v = d₁ u` lies in the
-domain of the Laplacian `Δ_G = d₁†† d₁† + d₂† d₂`, and `Δ_G v = d₁ w`. -/
+/-- *The differential commutes with the Laplacians.* In two consecutive segments
+$`\operatorname{range} d_0 \le \ker d_1`, $`\operatorname{range} d_1 \le \ker d_2` of a Hilbert
+complex, with {lean}`d₀` densely defined and {lean}`d₁` closed and densely defined, let {lean}`u`
+lie in the domain of the Laplacian
+$`\Delta_F = d_0^{\dagger\dagger} d_0^{\dagger} + d_1^{\dagger} d_1` with $`w = \Delta_F u` in the
+domain of {lean}`d₁`. Then $`v = d_1 u` lies in the domain of the Laplacian
+$`\Delta_G = d_1^{\dagger\dagger} d_1^{\dagger} + d_2^{\dagger} d_2`, and $`\Delta_G v = d_1 w`. -/
 theorem mem_graph_hodgeLaplacian_of_mem_graph (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker)
@@ -117,11 +131,14 @@ theorem mem_graph_hodgeLaplacian_of_mem_graph (hd₀ : Dense (d₀.domain : Set 
   refine mem_graph_hodgeLaplacian_iff.2 ⟨c, z, 0, 0, hv'c, ?_, hv, d₂†.graph.zero_mem, add_zero z⟩
   rwa [adjoint_adjoint hc₁ hd₁]
 
-/-- **The adjoint differential commutes with the Laplacians.** In two consecutive segments
-`range d₀ ≤ ker d₁`, `range d₁ ≤ ker d₂` of a Hilbert complex, with `d₀` densely defined and `d₁`
-closed and densely defined, let `w` lie in the domain of the Laplacian
-`Δ_G = d₁†† d₁† + d₂† d₂` with `z = Δ_G w` in the domain of `d₁†`. Then `x = d₁† w` lies in the
-domain of the Laplacian `Δ_F = d₀†† d₀† + d₁† d₁`, and `Δ_F x = d₁† z`. -/
+/-- *The adjoint differential commutes with the Laplacians.* In two consecutive segments
+$`\operatorname{range} d_0 \le \ker d_1`, $`\operatorname{range} d_1 \le \ker d_2` of a Hilbert
+complex, with {lean}`d₀` densely defined and {lean}`d₁` closed and densely defined, let {lean}`w`
+lie in the domain of the Laplacian
+$`\Delta_G = d_1^{\dagger\dagger} d_1^{\dagger} + d_2^{\dagger} d_2` with $`z = \Delta_G w` in the
+domain of {lean}`d₁†`. Then $`x = d_1^{\dagger} w` lies in the domain of the Laplacian
+$`\Delta_F = d_0^{\dagger\dagger} d_0^{\dagger} + d_1^{\dagger} d_1`, and
+$`\Delta_F x = d_1^{\dagger} z`. -/
 theorem mem_graph_hodgeLaplacian_of_mem_graph_adjoint (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker)
@@ -142,9 +159,9 @@ theorem mem_graph_hodgeLaplacian_of_mem_graph_adjoint (hd₀ : Dense (d₀.domai
 
 /-! ### Eigenvectors and point-spectral subspaces -/
 
-/-- **The differential preserves eigenvectors of the Laplacians.** Under the hypotheses of
-`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`, if `Δ_F u = μ • u` then
-`Δ_G (d₁ u) = μ • d₁ u`. -/
+/-- *The differential preserves eigenvectors of the Laplacians.* Under the hypotheses of
+{name}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`, if $`\Delta_F u = \mu \cdot u` then
+$`\Delta_G(d_1 u) = \mu \cdot d_1 u`. -/
 theorem mem_graph_hodgeLaplacian_smul_of_mem_graph (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker) {μ : 𝕜}
@@ -152,9 +169,9 @@ theorem mem_graph_hodgeLaplacian_smul_of_mem_graph (hd₀ : Dense (d₀.domain :
     (v, μ • v) ∈ (hodgeLaplacian d₁ d₂).graph :=
   mem_graph_hodgeLaplacian_of_mem_graph hd₀ hc₁ hd₁ h₀₁ h₁₂ hΔ hu (d₁.graph.smul_mem μ hu)
 
-/-- **The adjoint differential preserves eigenvectors of the Laplacians.** Under the hypotheses of
-`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`, if `Δ_G w = μ • w` then
-`Δ_F (d₁† w) = μ • d₁† w`. -/
+/-- *The adjoint differential preserves eigenvectors of the Laplacians.* Under the hypotheses of
+{name}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`, if $`\Delta_G w = \mu \cdot w`
+then $`\Delta_F(d_1^{\dagger} w) = \mu \cdot d_1^{\dagger} w`. -/
 theorem mem_graph_hodgeLaplacian_smul_of_mem_graph_adjoint (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker) {μ : 𝕜}
@@ -163,9 +180,9 @@ theorem mem_graph_hodgeLaplacian_smul_of_mem_graph_adjoint (hd₀ : Dense (d₀.
   mem_graph_hodgeLaplacian_of_mem_graph_adjoint hd₀ hc₁ hd₁ h₀₁ h₁₂ hΔ hw
     (d₁†.graph.smul_mem μ hw)
 
-/-- **The spectral subcomplex.** Under the hypotheses of
-`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`, the differential `d₁` maps the point-spectral
-subspace of `Δ_F` selected by `Ω` into that of `Δ_G`. -/
+/-- *The spectral subcomplex.* Under the hypotheses of
+{name}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`, the differential {lean}`d₁` maps the
+point-spectral subspace of $`\Delta_F` selected by {lean}`Ω` into that of $`\Delta_G`. -/
 theorem mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker)
@@ -175,9 +192,9 @@ theorem mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph (hd₀ : Dense (d�
     (fun _ _ _ _ hΔ hxy ↦ mem_graph_hodgeLaplacian_smul_of_mem_graph hd₀ hc₁ hd₁ h₀₁ h₁₂ hΔ hxy)
     hu huv
 
-/-- **The adjoint spectral subcomplex.** Under the hypotheses of
-`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`, the adjoint `d₁†` maps the
-point-spectral subspace of `Δ_G` selected by `Ω` into that of `Δ_F`. -/
+/-- *The adjoint spectral subcomplex.* Under the hypotheses of
+{name}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`, the adjoint {lean}`d₁†` maps the
+point-spectral subspace of $`\Delta_G` selected by {lean}`Ω` into that of $`\Delta_F`. -/
 theorem mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph_adjoint
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker)
@@ -190,7 +207,7 @@ theorem mem_pointSpectralSubspace_hodgeLaplacian_of_mem_graph_adjoint
 
 omit [CompleteSpace G] in
 /-- The harmonic space lies in every point-spectral subspace of the Laplacian selected by a set
-containing `0`: it is the kernel of the Laplacian (`LinearPMap.ker_hodgeLaplacian`). -/
+containing $`0`: it is the kernel of the Laplacian ({name}`LinearPMap.ker_hodgeLaplacian`). -/
 theorem harmonicSpace_le_pointSpectralSubspace_hodgeLaplacian (hc₀ : d₀.IsClosable)
     (hd₁ : Dense (d₁.domain : Set F)) {Ω : Set ℝ} (hΩ : 0 ∈ Ω) :
     harmonicSpace d₀ d₁ ≤ (hodgeLaplacian d₀ d₁).pointSpectralSubspace Ω := by
@@ -198,13 +215,15 @@ theorem harmonicSpace_le_pointSpectralSubspace_hodgeLaplacian (hc₀ : d₀.IsCl
   rw [← ker_hodgeLaplacian hc₀ hd₁, mem_ker_iff_mem_graph] at hu
   exact mem_pointSpectralSubspace_of_mem_graph hΩ (by simpa using hu)
 
-/-! ### Acyclicity away from the eigenvalue `0` -/
+/-! ### Acyclicity away from the eigenvalue $`0` -/
 
-/-- **Spectral decomposition away from `0`.** Under the hypotheses of
-`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`, let `0 ∉ Ω`. Every vector of the
-point-spectral subspace of `Δ_G` selected by `Ω` is `d₁ v + g` with `v` in the point-spectral
-subspace of `Δ_F` selected by `Ω` and `g ∈ range d₂†`: for an eigenvector `u` with eigenvalue
-`μ ≠ 0`, the vector `v = μ⁻¹ d₁† u` has `d₁ v = μ⁻¹ d₁ d₁† u = u - μ⁻¹ d₂† d₂ u`. -/
+/-- *Spectral decomposition away from $`0`.* Under the hypotheses of
+{name}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`, let $`0 \notin \Omega`. Every
+vector of the point-spectral subspace of $`\Delta_G` selected by {lean}`Ω` is $`d_1 v + g` with $`v`
+in the point-spectral subspace of $`\Delta_F` selected by {lean}`Ω` and
+$`g \in \operatorname{range} d_2^{\dagger}`: for an eigenvector $`u` with eigenvalue $`\mu \ne 0`,
+the vector $`v = \mu^{-1} d_1^{\dagger} u` has
+$`d_1 v = \mu^{-1} d_1 d_1^{\dagger} u = u - \mu^{-1} d_2^{\dagger} d_2 u`. -/
 theorem pointSpectralSubspace_hodgeLaplacian_le_map_sup_range_adjoint
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker)
@@ -225,11 +244,14 @@ theorem pointSpectralSubspace_hodgeLaplacian_le_map_sup_range_adjoint
     (Submodule.smul_mem _ _ (mem_range_iff.2 ⟨v, hvc⟩))
   simpa [smul_comm (μ : 𝕜)] using (hodgeLaplacian d₀ d₁).graph.smul_mem (μ : 𝕜)⁻¹ ha
 
-/-- **Adjoint spectral decomposition away from `0`.** Under the hypotheses of
-`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`, let `0 ∉ Ω`. Every vector of the
-point-spectral subspace of `Δ_F` selected by `Ω` is `d₁† v + g` with `v` in the point-spectral
-subspace of `Δ_G` selected by `Ω` and `g ∈ range d₀††`: for an eigenvector `u` with eigenvalue
-`μ ≠ 0`, the vector `v = μ⁻¹ d₁ u` has `d₁† v = μ⁻¹ d₁† d₁ u = u - μ⁻¹ d₀†† d₀† u`. -/
+/-- *Adjoint spectral decomposition away from $`0`.* Under the hypotheses of
+{name}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`, let $`0 \notin \Omega`. Every vector of
+the point-spectral subspace of $`\Delta_F` selected by {lean}`Ω` is $`d_1^{\dagger} v + g` with $`v`
+in the point-spectral subspace of $`\Delta_G` selected by {lean}`Ω` and
+$`g \in \operatorname{range} d_0^{\dagger\dagger}`: for an eigenvector $`u` with eigenvalue
+$`\mu \ne 0`, the vector $`v = \mu^{-1} d_1 u` has
+$`d_1^{\dagger} v = \mu^{-1} d_1^{\dagger} d_1 u = u - \mu^{-1} d_0^{\dagger\dagger} d_0^{\dagger} u`.
+-/
 theorem pointSpectralSubspace_hodgeLaplacian_le_map_adjoint_sup_range_adjoint_adjoint
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker)
@@ -249,10 +271,11 @@ theorem pointSpectralSubspace_hodgeLaplacian_le_map_adjoint_sup_range_adjoint_ad
     (Submodule.smul_mem _ _ (mem_range_iff.2 ⟨a, hab⟩))
   simpa [smul_comm (μ : 𝕜)] using (hodgeLaplacian d₁ d₂).graph.smul_mem (μ : 𝕜)⁻¹ hv
 
-/-- **The spectral subcomplex is acyclic away from `0`.** Under the hypotheses of
-`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`, let `0 ∉ Ω`. Every vector `u` of the
-point-spectral subspace of `Δ_G` selected by `Ω` with `d₂ u = 0` is `d₁ v` for a vector `v` of the
-point-spectral subspace of `Δ_F` selected by `Ω`. -/
+/-- *The spectral subcomplex is acyclic away from $`0`.* Under the hypotheses of
+{name}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph_adjoint`, let $`0 \notin \Omega`. Every
+vector {lean}`u` of the point-spectral subspace of $`\Delta_G` selected by {lean}`Ω` with
+$`d_2 u = 0` is $`d_1 v` for a vector $`v` of the point-spectral subspace of $`\Delta_F` selected by
+{lean}`Ω`. -/
 theorem exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_of_mem_ker
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker)
@@ -262,10 +285,11 @@ theorem exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_of_mem_ker
   exists_mem_graph_of_mem_ker_of_mem_map_sup_range_adjoint h₁₂
     (pointSpectralSubspace_hodgeLaplacian_le_map_sup_range_adjoint hd₀ hc₁ hd₁ h₀₁ h₁₂ hΩ hu) hu₂
 
-/-- **The adjoint spectral subcomplex is acyclic away from `0`.** Under the hypotheses of
-`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`, let `0 ∉ Ω`. Every vector `u` of the
-point-spectral subspace of `Δ_F` selected by `Ω` with `d₀† u = 0` is `d₁† v` for a vector `v` of
-the point-spectral subspace of `Δ_G` selected by `Ω`. -/
+/-- *The adjoint spectral subcomplex is acyclic away from $`0`.* Under the hypotheses of
+{name}`LinearPMap.mem_graph_hodgeLaplacian_of_mem_graph`, let $`0 \notin \Omega`. Every vector
+{lean}`u` of the point-spectral subspace of $`\Delta_F` selected by {lean}`Ω` with
+$`d_0^{\dagger} u = 0` is $`d_1^{\dagger} v` for a vector $`v` of the point-spectral subspace of
+$`\Delta_G` selected by {lean}`Ω`. -/
 theorem exists_mem_pointSpectralSubspace_hodgeLaplacian_mem_graph_adjoint_of_mem_ker
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed) (hd₁ : Dense (d₁.domain : Set F))
     (h₀₁ : LinearMap.range d₀.toFun ≤ d₁.ker) (h₁₂ : LinearMap.range d₁.toFun ≤ d₂.ker)

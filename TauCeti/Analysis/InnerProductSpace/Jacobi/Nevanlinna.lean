@@ -6,29 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Jacobi.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Nevanlinna polynomials of a Jacobi matrix
 
-For two spectral parameters `z, w`, the four polynomials `Aₙ, Bₙ, Cₙ, Dₙ` describe the change
-from the solutions at `w` to those at `z`. We define them by finite sums of products of the
-first and second kinds, so that setting `w = 0` gives the partial sums for the Nevanlinna
+For two spectral parameters $`z, w`, the four polynomials $`A_n, B_n, C_n, D_n` describe the change
+from the solutions at $`w` to those at $`z`. We define them by finite sums of products of the
+first and second kinds, so that setting $`w = 0` gives the partial sums for the Nevanlinna
 functions of an indeterminate moment problem.
 
-* `nevAPoly_eq_wronskian` through `nevDPoly_eq_wronskian` give the four boundary formulas
-  when the off-diagonal entries through index `n` are nonzero. The last is the
-  Christoffel–Darboux formula in orthonormal normalization.
-* `firstKindSeq_succ_eq_nevDPoly_mul_sub` and `secondKindSeq_succ_eq_nevCPoly_mul_sub`
-  give variation of constants. They express the value at index `n + 1` in terms of sums
-  through `n`, as needed to propagate square summability between spectral parameters.
-* `nevAPoly_mul_nevDPoly_sub_nevBPoly_mul_nevCPoly` gives the determinant identity
-  `Aₙ Dₙ - Bₙ Cₙ = 1`. Like variation of constants it holds even for vanishing entries.
+* {forward (full := TauCeti.JacobiMatrix.nevAPoly_eq_wronskian)}`nevAPoly_eq_wronskian` through
+  {forward (full := TauCeti.JacobiMatrix.nevDPoly_eq_wronskian)}`nevDPoly_eq_wronskian` give the
+  four boundary formulas when the off-diagonal entries through index $`n` are nonzero. The last is
+  the Christoffel–Darboux formula in orthonormal normalization.
+* {forward (full := TauCeti.JacobiMatrix.firstKindSeq_succ_eq_nevDPoly_mul_sub)}`firstKindSeq_succ_eq_nevDPoly_mul_sub`
+  and
+  {forward (full := TauCeti.JacobiMatrix.secondKindSeq_succ_eq_nevCPoly_mul_sub)}`secondKindSeq_succ_eq_nevCPoly_mul_sub`
+  give variation of constants. They express the value at index $`n + 1` in terms of sums through
+  $`n`, as needed to propagate square summability between spectral parameters.
+* {forward (full := TauCeti.JacobiMatrix.nevAPoly_mul_nevDPoly_sub_nevBPoly_mul_nevCPoly)}`nevAPoly_mul_nevDPoly_sub_nevBPoly_mul_nevCPoly`
+  gives the determinant identity $`A_n D_n - B_n C_n = 1`. Like variation of constants it holds even
+  for vanishing entries.
 
 ## References
 
-* K. Schmüdgen, *The Moment Problem*, Springer, 2017, Proposition 5.24 and
+* K. Schmüdgen, _The Moment Problem_, Springer, 2017, Proposition 5.24 and
   Corollaries 5.26–5.27, pp. 109–112.
-* M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*,
+* M. E. H. Ismail, _Classical and Quantum Orthogonal Polynomials in One Variable_,
   Cambridge University Press, 2005, (21.1.9).
 -/
 
@@ -44,19 +51,19 @@ section Polynomials
 
 variable (a b : ℕ → ℝ) (n : ℕ) (z w : ℂ)
 
-/-- The finite Nevanlinna polynomial `Aₙ(z,w)`, pairing two solutions of the second kind. -/
+/-- The finite Nevanlinna polynomial $`A_n(z,w)`, pairing two solutions of the second kind. -/
 def nevAPoly : ℂ :=
   (z - w) * ∑ k ∈ range (n + 1), secondKindSeq a b z k * secondKindSeq a b w k
 
-/-- The finite Nevanlinna polynomial `Bₙ(z,w)`, with diagonal value `-1`. -/
+/-- The finite Nevanlinna polynomial $`B_n(z,w)`, with diagonal value $`-1`. -/
 def nevBPoly : ℂ :=
   -1 + (z - w) * ∑ k ∈ range (n + 1), firstKindSeq a b z k * secondKindSeq a b w k
 
-/-- The finite Nevanlinna polynomial `Cₙ(z,w)`, with diagonal value `1`. -/
+/-- The finite Nevanlinna polynomial $`C_n(z,w)`, with diagonal value $`1`. -/
 def nevCPoly : ℂ :=
   1 + (z - w) * ∑ k ∈ range (n + 1), secondKindSeq a b z k * firstKindSeq a b w k
 
-/-- The finite Nevanlinna polynomial `Dₙ(z,w)`, the Christoffel–Darboux kernel times `z - w`. -/
+/-- The finite Nevanlinna polynomial $`D_n(z,w)`, the Christoffel–Darboux kernel times $`z - w`. -/
 def nevDPoly : ℂ :=
   (z - w) * ∑ k ∈ range (n + 1), firstKindSeq a b z k * firstKindSeq a b w k
 
@@ -148,8 +155,8 @@ theorem nevAPoly_eq_wronskian :
     intro k hk
     rw [one_mul, jacobiExpr_secondKindSeq_apply (ha k hk)]
 
-/-- The Wronskian of the first kind at `z` and the second kind at `w` has constant term `-1`
-in the Green sum. -/
+/-- The Wronskian of the first kind at {lean}`z` and the second kind at {lean}`w` has constant term
+$`-1` in the Green sum. -/
 theorem nevBPoly_eq_wronskian :
     nevBPoly a b n z w = wronskian a (firstKindSeq a b z) (secondKindSeq a b w) n := by
   rw [nevBPoly_def, wronskian_eq_of_jacobiExpr (b := b) (z := z) (w := w) (c := 0) (d := 1)]
@@ -159,8 +166,8 @@ theorem nevBPoly_eq_wronskian :
   · intro k hk
     rw [one_mul, jacobiExpr_secondKindSeq_apply (ha k hk)]
 
-/-- The Wronskian of the second kind at `z` and the first kind at `w` has constant term `1`
-in the Green sum. -/
+/-- The Wronskian of the second kind at {lean}`z` and the first kind at {lean}`w` has constant term
+$`1` in the Green sum. -/
 theorem nevCPoly_eq_wronskian :
     nevCPoly a b n z w = wronskian a (secondKindSeq a b z) (firstKindSeq a b w) n := by
   rw [nevCPoly_eq_neg_nevBPoly, nevBPoly_eq_wronskian ha, wronskian_def, wronskian_def]
@@ -199,7 +206,7 @@ private theorem variation_of_constants {u : ℕ → ℂ} {s t : ℂ}
     simp only [hu hm hmn, hp, hq, mul_zero, sub_zero]
 
 /-- Variation of constants for the first kind (Schmüdgen 2017, (5.53)):
-`pₙ₊₁(z) = Dₙ(z,w) qₙ₊₁(w) - Bₙ(z,w) pₙ₊₁(w)`. -/
+$`p_{n+1}(z) = D_n(z,w) q_{n+1}(w) - B_n(z,w) p_{n+1}(w)`. -/
 theorem firstKindSeq_succ_eq_nevDPoly_mul_sub :
     firstKindSeq a b z (n + 1) = nevDPoly a b n z w * secondKindSeq a b w (n + 1) -
       nevBPoly a b n z w * firstKindSeq a b w (n + 1) :=
@@ -208,7 +215,7 @@ theorem firstKindSeq_succ_eq_nevDPoly_mul_sub :
     (fun {_} hm hmn ↦ (kindSeq_succ_eq_zero hm hmn b z).1)
 
 /-- Variation of constants for the second kind (Schmüdgen 2017, (5.54)):
-`qₙ₊₁(z) = Cₙ(z,w) qₙ₊₁(w) - Aₙ(z,w) pₙ₊₁(w)`. -/
+$`q_{n+1}(z) = C_n(z,w) q_{n+1}(w) - A_n(z,w) p_{n+1}(w)`. -/
 theorem secondKindSeq_succ_eq_nevCPoly_mul_sub :
     secondKindSeq a b z (n + 1) = nevCPoly a b n z w * secondKindSeq a b w (n + 1) -
       nevAPoly a b n z w * firstKindSeq a b w (n + 1) :=

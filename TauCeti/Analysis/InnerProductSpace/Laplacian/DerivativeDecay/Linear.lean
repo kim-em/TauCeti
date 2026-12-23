@@ -14,51 +14,56 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.SmulCommutator
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Prod
 import TauCeti.Analysis.Normed.Group.Prod
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of all derivatives of families of linear screened solutions
 
-Let `g : P × E → G` be a family of functions of `z ∈ E`, indexed by a parameter `p` in a
-finite-dimensional real normed space `P`, solving the linear screened equation
+Let $`g : P \times E \to G` be a family of functions of $`z \in E`, indexed by a parameter $`p` in a
+finite-dimensional real normed space $`P`, solving the linear screened equation
 
-`Δ_z g = V • g + Φ`
+$`\Delta_z g = V \cdot g + \Phi`
 
-outside a ball in `z`, uniformly for `p` in a ball, where `Δ_z` is the Laplacian in `z` at fixed
-`p`. Suppose that the potential satisfies `V ≥ a²`, that all joint derivatives of `V` in `(p, z)`
-are bounded, that all joint derivatives of the forcing `Φ` and `g` itself are at most a constant
-times `exp (-c ‖z‖)`, with `0 < c < a`. Then every joint derivative of `g` is at most a constant
-times `exp (-c ‖z‖)` for `‖z‖` beyond some radius, uniformly over every smaller ball of parameters
-(`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_smul_add`).
+outside a ball in $`z`, uniformly for $`p` in a ball, where $`\Delta_z` is the Laplacian in $`z` at
+fixed $`p`. Suppose that the potential satisfies $`V \ge a^2`, that all joint derivatives of $`V` in
+$`(p, z)` are bounded, that all joint derivatives of the forcing $`\Phi` and $`g` itself are at most
+a constant times $`\exp (-c \|z\|)`, with $`0 < c < a`. Then every joint derivative of $`g` is at
+most a constant times $`\exp (-c \|z\|)` for $`\|z\|` beyond some radius, uniformly over every
+smaller ball of parameters
+({forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_smul_add`).
 
 This is the linear counterpart of
-`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one`, and the proof
-is the same induction on the order. Since `Δ_z` commutes with joint derivatives
-(`ContDiff.laplacian_comp_prodMk_iteratedFDeriv`), the derivative `Dⁿ g` of order `n` solves
+{name}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one`, and the
+proof is the same induction on the order. Since $`\Delta_z` commutes with joint derivatives
+({name}`ContDiff.laplacian_comp_prodMk_iteratedFDeriv`), the derivative $`D^n g` of order $`n`
+solves
 
-`Δ_z Dⁿ g = V • Dⁿ g + (Cₙ + Dⁿ Φ)`,
+$`\Delta_z D^n g = V \cdot D^n g + (C_n + D^n \Phi)`,
 
-where the commutator `Cₙ = Dⁿ (V • g) - V • Dⁿ g` involves only derivatives of `g` of order below
-`n`, multiplied by derivatives of `V`. So once the derivatives of `g` of order at most `n` decay,
-the forcing of this equation has a decaying derivative, and the first-order estimate for families
-(`TauCeti.isBigO_fderiv_of_laplacian_eq_smul_add_prod`), which is also the inductive step of the
-Liouville-type equation, makes `Dⁿ⁺¹ g` decay.
-The rate is not lost along the induction.
+where the commutator $`C_n = D^n (V \cdot g) - V \cdot D^n g` involves only derivatives of $`g` of
+order below $`n`, multiplied by derivatives of $`V`. So once the derivatives of $`g` of order at
+most $`n` decay, the forcing of this equation has a decaying derivative, and the first-order
+estimate for families ({name}`TauCeti.isBigO_fderiv_of_laplacian_eq_smul_add_prod`), which is also
+the inductive step of the Liouville-type equation, makes $`D^{n+1} g` decay. The rate is not lost
+along the induction.
 
 In Taubes's plane-vortex theory this applies to the infinitesimal gauge transformations solving the
-gauge Laplacian equation `d₀* d₀ u = -Δ u + (|α|² / 4) u = f`, whose potential `|α|² / 4` tends
-to the vacuum value `1 / 4`.
+gauge Laplacian equation $`d_0^* d_0 u = -\Delta u + \frac{|\alpha|^2}{4} u = f`, whose potential
+$`|\alpha|^2 / 4` tends to the vacuum value $`1 / 4`.
 
 ## Main results
 
-* `TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_smul_add`: uniform
-  exponential decay, for `‖z‖` large, of all joint derivatives of a family of solutions of
-  `Δ_z g = V • g + Φ`.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_smul_add`: uniform
+  exponential decay, for $`\|z\|` large, of all joint derivatives of a family of solutions of
+  $`\Delta_z g = V \cdot g + \Phi`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer, Chapter 3 (comparison with barriers) and §7.11 (difference quotients).
 -/
 
@@ -78,9 +83,9 @@ section Commutator
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- The forcing `Cₙ + Dⁿ Φ` of the equation for `Dⁿ g` has a derivative that is `O(ρ)`, as long
-as the derivatives of `g` of order at most `n` and that of `Φ` of order `n + 1` are `O(ρ)` and
-those of `V` of order at most `n + 1` are bounded. -/
+/-- The forcing $`C_n + D^n \Phi` of the equation for $`D^n g` has a derivative that is $`O(\rho)`,
+as long as the derivatives of {lean}`g` of order at most {lean}`n` and that of {lean}`Φ` of order
+$`n + 1` are $`O(\rho)` and those of {lean}`V` of order at most $`n + 1` are bounded. -/
 private theorem isBigO_iteratedFDeriv_one_iteratedFDerivSmulCommutator_add {V : W → ℝ}
     {g Φ : W → G} {l : Filter W} {ρ : W → ℝ} (hV : ContDiff ℝ ∞ V) (hg : ContDiff ℝ ∞ g)
     (hΦ : ContDiff ℝ ∞ Φ) {n : ℕ} (hgn : ∀ i ≤ n, iteratedFDeriv ℝ i g =O[l] ρ)
@@ -102,9 +107,10 @@ section Family
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
 omit [FiniteDimensional ℝ P] in
-/-- **The equation for the derivatives of a family.** Where a smooth family solves
-`Δ_z g = V • g + Φ` on an open region, its derivative of order `n` solves
-`Δ_z Dⁿ g = V • Dⁿ g + (Cₙ + Dⁿ Φ)`, since `Δ_z` commutes with joint derivatives. -/
+/-- *The equation for the derivatives of a family.* Where a smooth family solves
+$`\Delta_z g = V \cdot g + \Phi` on an open region, its derivative of order {lean}`n` solves
+$`\Delta_z D^n g = V \cdot D^n g + (C_n + D^n \Phi)`, since $`\Delta_z` commutes with joint
+derivatives. -/
 private theorem laplacian_iteratedFDeriv_eq_of_laplacian_eq_smul_add_prod {g Φ : P × E → G}
     {V : P × E → ℝ} {r₂ R₁ : ℝ} (hg : ContDiff ℝ ∞ g) (hV : ContDiff ℝ ∞ V)
     (hΦ : ContDiff ℝ ∞ Φ)
@@ -126,11 +132,12 @@ private theorem laplacian_iteratedFDeriv_eq_of_laplacian_eq_smul_add_prod {g Φ 
   simp only [iteratedFDerivSmulCommutator_apply]
   abel
 
-/-- **The inductive step.** For a smooth family solving `Δ_z g = V • g + Φ` on the region
-`‖p‖ < r₂`, `‖z‖ > R₁`, with `V ≥ a²` there, if the derivatives of `g` of order at most `n` are
-`O(exp (-c ‖z‖))`, those of `V` of order at most `n + 1` bounded and that of `Φ` of order `n + 1`
-is `O(exp (-c ‖z‖))`, uniformly for `‖p‖ ≤ s + δ`, then the derivative of `g` of order `n + 1` is
-`O(exp (-c ‖z‖))` uniformly for `‖p‖ ≤ s`. -/
+/-- *The inductive step.* For a smooth family solving $`\Delta_z g = V \cdot g + \Phi` on the region
+$`\|p\| < r_2`, $`\|z\| > R_1`, with $`V \ge a^2` there, if the derivatives of {lean}`g` of order at
+most {lean}`n` are $`O(\exp (-c \|z\|))`, those of {lean}`V` of order at most $`n + 1` bounded and
+that of {lean}`Φ` of order $`n + 1` is $`O(\exp (-c \|z\|))`, uniformly for $`\|p\| \le s + \delta`,
+then the derivative of {lean}`g` of order $`n + 1` is $`O(\exp (-c \|z\|))` uniformly for
+$`\|p\| \le s`. -/
 private theorem isBigO_iteratedFDeriv_succ_of_laplacian_eq_smul_add_prod {g Φ : P × E → G}
     {V : P × E → ℝ} {a c r₂ R₁ s δ : ℝ} (hc : 0 < c) (hca : c < a) (hg : ContDiff ℝ ∞ g)
     (hV : ContDiff ℝ ∞ V) (hΦ : ContDiff ℝ ∞ Φ)
@@ -169,10 +176,11 @@ private theorem isBigO_iteratedFDeriv_succ_of_laplacian_eq_smul_add_prod {g Φ :
   -- `‖D Dⁿ g‖ = ‖Dⁿ⁺¹ g‖`; the two operator norms do not unify for `IsBigO.trans`.
   exact .of_bound K (hK.mono fun w hw ↦ by rwa [← norm_fderiv_iteratedFDeriv])
 
-/-- **All derivatives of a smooth family.** For a smooth family solving `Δ_z g = V • g + Φ` on
-the region `‖p‖ < r₂`, `‖z‖ > R₁`, with `V ≥ a²` there, if `g` and every derivative of `Φ` are
-`O(exp (-c ‖z‖))` and every derivative of `V` is bounded, uniformly for `‖p‖ ≤ s`, every
-`s < r₂`, then so are the derivatives of `g` of order at most `n`. -/
+/-- *All derivatives of a smooth family.* For a smooth family solving
+$`\Delta_z g = V \cdot g + \Phi` on the region $`\|p\| < r_2`, $`\|z\| > R_1`, with $`V \ge a^2`
+there, if {lean}`g` and every derivative of {lean}`Φ` are $`O(\exp (-c \|z\|))` and every derivative
+of {lean}`V` is bounded, uniformly for $`\|p\| \le s`, every $`s < r_2`, then so are the derivatives
+of {lean}`g` of order at most {lean}`n`. -/
 private theorem isBigO_iteratedFDeriv_of_laplacian_eq_smul_add_prod {g Φ : P × E → G}
     {V : P × E → ℝ} {a c r₂ R₁ : ℝ} (hc : 0 < c) (hca : c < a) (hg : ContDiff ℝ ∞ g)
     (hV : ContDiff ℝ ∞ V) (hΦ : ContDiff ℝ ∞ Φ)
@@ -200,15 +208,16 @@ private theorem isBigO_iteratedFDeriv_of_laplacian_eq_smul_add_prod {g Φ : P ×
     · exact isBigO_iteratedFDeriv_succ_of_laplacian_eq_smul_add_prod hc hca hg hV hΦ heq hVa hδ
         hδ₁ hsδ (ih (s + δ) hsδ) (fun i _ ↦ hVb (s + δ) hsδ i) (hΦd (s + δ) hsδ (n + 1))
 
-/-- **Uniform exponential decay of all derivatives of a family of solutions of
-`Δ_z g = V • g + Φ`.** Let `g, Φ : P × E → G` and `V : P × E → ℝ` be families of functions of
-`z ∈ E` indexed by a parameter `p` in a finite-dimensional real normed space `P`. Suppose that on
-the region `‖p‖ < r₁`, `‖z‖ > R₀` they are smooth and solve `Δ_z g = V • g + Φ`, where `Δ_z` is
-the Laplacian in `z` at fixed `p`, with `V ≥ a²`. Suppose also that there every joint derivative of
-`V` in `(p, z)` is bounded, every joint derivative of `Φ` and `g` itself are at most constants
-times `exp (-c ‖z‖)`, with `0 < c < a`. Then for every `r < r₁` and every order `n` there are `C`
-and `R` such that the joint derivatives of `g` of order at most `n` are at most `C exp (-c ‖z‖)`
-for `‖p‖ ≤ r` and `‖z‖ ≥ R`. -/
+/-- *Uniform exponential decay of all derivatives of a family of solutions of
+$`\Delta_z g = V \cdot g + \Phi`.* Let $`g, \Phi : P \times E \to G` and
+$`V : P \times E \to \mathbb{R}` be families of functions of $`z \in E` indexed by a parameter $`p`
+in a finite-dimensional real normed space {lean}`P`. Suppose that on the region $`\|p\| < r_1`,
+$`\|z\| > R_0` they are smooth and solve $`\Delta_z g = V \cdot g + \Phi`, where $`\Delta_z` is the
+Laplacian in $`z` at fixed $`p`, with $`V \ge a^2`. Suppose also that there every joint derivative
+of {lean}`V` in $`(p, z)` is bounded, every joint derivative of {lean}`Φ` and {lean}`g` itself are
+at most constants times $`\exp (-c \|z\|)`, with $`0 < c < a`. Then for every $`r < r_1` and every
+order {lean}`n` there are $`C` and $`R` such that the joint derivatives of {lean}`g` of order at
+most {lean}`n` are at most $`C \exp (-c \|z\|)` for $`\|p\| \le r` and $`\|z\| \ge R`. -/
 theorem exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_smul_add
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {g Φ : P × E → G} {V : P × E → ℝ} {a c r r₁ R₀ : ℝ} (hc : 0 < c) (hca : c < a)

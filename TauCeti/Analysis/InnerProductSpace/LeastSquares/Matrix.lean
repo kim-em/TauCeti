@@ -8,33 +8,36 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LeastSquares.Basic
 public import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Least-squares solutions of matrix equations
 
-For a matrix `A : Matrix m n 𝕜` over `ℝ` or `ℂ` and a right-hand side `b`, a least-squares
-solution of `A x ≈ b` is a least-squares solution for the linear map `Matrix.toEuclideanLin A`
-in the sense of `LinearMap.IsLeastSquares`: `x` minimizes the Euclidean residual
-`‖b - A x‖`. This file translates the characterizations of `LinearMap.IsLeastSquares` into
-matrix terms.
+For a matrix $`A`, an element of {name}`Matrix` $`m`, $`n`, $`\Bbbk` over $`\mathbb{R}` or
+$`\mathbb{C}` and a right-hand side $`b`, a least-squares solution of $`A x \approx b` is a
+least-squares solution for the linear map {name}`Matrix.toEuclideanLin` applied to $`A` in the sense
+of {name}`LinearMap.IsLeastSquares`: $`x` minimizes the Euclidean residual $`\|b - A x\|`. This file
+translates the characterizations of {name}`LinearMap.IsLeastSquares` into matrix terms.
 
 ## Main results
 
-* `Matrix.isLeastSquares_toEuclideanLin_tfae`: `x` is a least-squares solution if and only if
-  it solves the normal equations `Aᴴ A x = Aᴴ b`, if and only if the residual `b - A x` is
-  orthogonal to the range of `A`, if and only if `A x` is the orthogonal projection of `b` onto
-  the range of `A`.
-* `Matrix.exists_isLeastSquares_toEuclideanLin`: a least-squares solution exists, all of them
-  have the same fitted value `A x`, and the solution is unique exactly when `A` has full column
-  rank.
+* {forward}`Matrix.isLeastSquares_toEuclideanLin_tfae`: $`x` is a least-squares solution if and only
+  if it solves the normal equations $`A^H A x = A^H b`, if and only if the residual $`b - A x` is
+  orthogonal to the range of $`A`, if and only if $`A x` is the orthogonal projection of $`b` onto
+  the range of $`A`.
+* {forward}`Matrix.exists_isLeastSquares_toEuclideanLin`: a least-squares solution exists, all of
+  them have the same fitted value $`A x`, and the solution is unique exactly when $`A` has full
+  column rank.
 
 ## References
 
-* Å. Björck, *Numerical Methods for Least Squares Problems*, 2nd ed., SIAM, 2024,
+* Å. Björck, _Numerical Methods for Least Squares Problems_, 2nd ed., SIAM, 2024,
   Theorem 1.1.8, p. 7.
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   Theorem (4.8.1.3), p. 233.
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Theorem 11.1, p. 80.
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Theorem 11.1, p. 80.
 -/
 
 public section
@@ -45,10 +48,10 @@ open LinearMap
 
 variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq n]
 
-/-- **Characterizations of least-squares solutions.** For a matrix `A` over `ℝ` or `ℂ`, the
-following are equivalent: `x` minimizes `‖b - A x‖`; `x` solves the normal equations
-`Aᴴ A x = Aᴴ b`; the residual `b - A x` is orthogonal to every vector `A y`; and `A x` is the
-orthogonal projection of `b` onto the range of `A`. -/
+/-- *Characterizations of least-squares solutions.* For a matrix {lean}`A` over $`\mathbb{R}` or
+$`\mathbb{C}`, the following are equivalent: {lean}`x` minimizes $`\|b - A x\|`; {lean}`x` solves
+the normal equations $`A^H A x = A^H b`; the residual $`b - A x` is orthogonal to every vector
+$`A y`; and $`A x` is the orthogonal projection of {lean}`b` onto the range of {lean}`A`. -/
 theorem isLeastSquares_toEuclideanLin_tfae [DecidableEq m] (A : Matrix m n 𝕜)
     (b : EuclideanSpace 𝕜 m) (x : EuclideanSpace 𝕜 n) :
     List.TFAE
@@ -65,10 +68,10 @@ theorem isLeastSquares_toEuclideanLin_tfae [DecidableEq m] (A : Matrix m n 𝕜)
   tfae_have 1 ↔ 4 := isLeastSquares_iff_apply_eq_starProjection
   tfae_finish
 
-/-- **Existence and uniqueness of least-squares solutions.** For a matrix `A` over `ℝ` or `ℂ`
-and every right-hand side `b`, a least-squares solution exists, all least-squares solutions have
-the same fitted value `A x`, and the least-squares solution is unique if and only if `A` has
-full column rank. -/
+/-- *Existence and uniqueness of least-squares solutions.* For a matrix {lean}`A` over $`\mathbb{R}`
+or $`\mathbb{C}` and every right-hand side {lean}`b`, a least-squares solution exists, all
+least-squares solutions have the same fitted value $`A x`, and the least-squares solution is unique
+if and only if {lean}`A` has full column rank. -/
 theorem exists_isLeastSquares_toEuclideanLin (A : Matrix m n 𝕜) (b : EuclideanSpace 𝕜 m) :
     (∃ x, (toEuclideanLin A).IsLeastSquares b x) ∧
       (∀ x y, (toEuclideanLin A).IsLeastSquares b x → (toEuclideanLin A).IsLeastSquares b y →

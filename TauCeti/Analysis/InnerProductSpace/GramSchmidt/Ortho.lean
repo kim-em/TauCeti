@@ -9,33 +9,37 @@ public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gram-Schmidt process: coefficients, regularity, and projections
 
-Mathlib's `InnerProductSpace.gramSchmidt_triangular` records that, in the basis `b` it is fed,
-`gramSchmidt 𝕜 b i` has no component along `b j` for `i < j`.  This file supplies the diagonal
-companion: the component along `b i` itself is `1`, because the Gram-Schmidt step subtracts from
-`b i` only vectors spanned by the earlier basis vectors.  Together the two say that the matrix of
-the Gram-Schmidt process is lower unitriangular.
+Mathlib's {name}`InnerProductSpace.gramSchmidt_triangular` records that, in the basis $`b` it is
+fed, $`\operatorname{gramSchmidt}(\Bbbk, b, i)` has no component along $`b(j)` for $`i < j`. This
+file supplies the diagonal companion: the component along $`b(i)` itself is $`1`, because the
+Gram-Schmidt step subtracts from $`b(i)` only vectors spanned by the earlier basis vectors. Together
+the two say that the matrix of the Gram-Schmidt process is lower unitriangular.
 
 The file also proves that the Gram-Schmidt process, normalized or not, depends continuously on its
-input at every linearly independent family. Only an initial segment of the input has to be
-linearly independent: for the `n`-th Gram-Schmidt vector, the inputs strictly before `n`; for the
-`n`-th normalized one, the inputs up to and including `n`, as in Mathlib's
-`InnerProductSpace.gramSchmidt_ne_zero_coe`. Likewise only the inputs up to and including `n`
-have to vary continuously, since the `n`-th vector does not depend on later inputs. This
-independence keeps every denominator `‖gramSchmidt 𝕜 f i‖ ^ 2`, `i < n`, of the recursive formula
-`gramSchmidt_def''` away from zero, so continuity follows by well-founded induction on the index.
-This is what makes orthonormalization a continuous retraction of linearly independent frames onto
-orthonormal ones.
-The induction is the fixed-space form of the sectionwise argument of Patrick Massot and Michael
-Rothgang in Mathlib PR [#26221](https://github.com/leanprover-community/mathlib4/pull/26221), which
-`ContinuousWithinAt.gramSchmidt_bundle` adapts to continuous Riemannian vector bundles.
+input at every linearly independent family. Only an initial segment of the input has to be linearly
+independent: for the $`n`-th Gram-Schmidt vector, the inputs strictly before $`n`; for the $`n`-th
+normalized one, the inputs up to and including $`n`, as in Mathlib's
+{name}`InnerProductSpace.gramSchmidt_ne_zero_coe`. Likewise only the inputs up to and including $`n`
+have to vary continuously, since the $`n`-th vector does not depend on later inputs. This
+independence keeps every denominator $`\|\operatorname{gramSchmidt}(\Bbbk, f, i)\|^2`, $`i < n`, of
+the recursive formula {name (full := InnerProductSpace.gramSchmidt_def'')}`gramSchmidt_def''` away
+from zero, so continuity follows by well-founded induction on the index. This is what makes
+orthonormalization a continuous retraction of linearly independent frames onto orthonormal ones. The
+induction is the fixed-space form of the sectionwise argument of Patrick Massot and Michael Rothgang
+in Mathlib PR [#26221](https://github.com/leanprover-community/mathlib4/pull/26221), which
+{name (scope := "TauCeti.Topology.VectorBundle.GramSchmidt")}`ContinuousWithinAt.gramSchmidt_bundle`
+adapts to continuous Riemannian vector bundles.
 
 The same recursion preserves real smoothness under the same hypotheses: the norm
 is smooth away from zero, and each denominator stays nonzero. This also applies to complex
-inner-product spaces, with smoothness taken over `ℝ`.
+inner-product spaces, with smoothness taken over $`\mathbb{R}`.
 
 Projection onto the span of a finite family is the sum of the rank-one operators of its
 normalized Gram-Schmidt vectors, including any zero vectors. This gives a formula that
@@ -45,35 +49,41 @@ Linear isometries commute with the Gram-Schmidt process, normalized or not.
 
 ## Main results
 
-* `Module.Basis.repr_gramSchmidt_self_eq_one` — the Gram-Schmidt process leaves the coefficient of a
-  basis vector along itself equal to `1`.
-* `InnerProductSpace.gramSchmidt_eq_self_of_inner_eq_zero`,
-  `InnerProductSpace.gramSchmidtNormed_eq_self_of_inner_eq_zero` — the process fixes an input
-  (unit) vector orthogonal to all earlier inputs, so it fixes an orthonormal initial segment.
-* `ContinuousWithinAt.gramSchmidt`, `ContinuousWithinAt.gramSchmidtNormed` — Gram-Schmidt applied to
-  a family of vectors depending continuously on a parameter, up to the index, is continuous at
-  every parameter where the relevant initial segment of the family is linearly independent, with
-  `ContinuousAt`, `ContinuousOn` and `Continuous` variants for the normalized process.
-* `TauCeti.inner_gramSchmidt_eq_inner_of_inner_eq_zero`, `TauCeti.norm_gramSchmidt_le_norm`,
-  `TauCeti.norm_gramSchmidt_mem_Icc_of_inner_eq_zero` — pairing with a vector orthogonal to the
-  earlier inputs is unchanged by Gram-Schmidt, giving a lower norm bound; the original input
+* {forward}`Module.Basis.repr_gramSchmidt_self_eq_one` — the Gram-Schmidt process leaves the
+  coefficient of a basis vector along itself equal to $`1`.
+* {forward}`InnerProductSpace.gramSchmidt_eq_self_of_inner_eq_zero`,
+  {forward}`InnerProductSpace.gramSchmidtNormed_eq_self_of_inner_eq_zero` — the process fixes an
+  input (unit) vector orthogonal to all earlier inputs, so it fixes an orthonormal initial segment.
+* {forward}`ContinuousWithinAt.gramSchmidt`, {forward}`ContinuousWithinAt.gramSchmidtNormed` —
+  Gram-Schmidt applied to a family of vectors depending continuously on a parameter, up to the
+  index, is continuous at every parameter where the relevant initial segment of the family is
+  linearly independent, with {name}`ContinuousAt`, {name}`ContinuousOn` and {name}`Continuous`
+  variants for the normalized process.
+* {forward}`TauCeti.inner_gramSchmidt_eq_inner_of_inner_eq_zero`,
+  {forward}`TauCeti.norm_gramSchmidt_le_norm`,
+  {forward}`TauCeti.norm_gramSchmidt_mem_Icc_of_inner_eq_zero` — pairing with a vector orthogonal to
+  the earlier inputs is unchanged by Gram-Schmidt, giving a lower norm bound; the original input
   always gives an upper norm bound.
-* `InnerProductSpace.exists_norm_gramSchmidt_le_norm_of_mem_span_int` — a nonzero integer
+* {forward}`InnerProductSpace.exists_norm_gramSchmidt_le_norm_of_mem_span_int` — a nonzero integer
   combination of a family is at least as long as one of its Gram–Schmidt residuals, so the
   shortest residual of a lattice basis bounds the lattice's minimum from below.
-* `InnerProductSpace.inner_gramSchmidt_eq_norm_sq`,
-  `InnerProductSpace.inner_gramSchmidtNormed_eq_norm`,
-  `InnerProductSpace.inner_gramSchmidtOrthonormalBasis_eq_norm`,
-  `InnerProductSpace.gramSchmidtOrthonormalBasis_det_eq_prod_norm` — pairing the residual,
-  normalized vector, or `gramSchmidtOrthonormalBasis` vector with its original input gives its
-  squared norm or its residual norm, and the coordinate determinant in
-  `gramSchmidtOrthonormalBasis` is the product of the residual norms.
-* `ContDiffWithinAt.gramSchmidt`, `ContDiffWithinAt.gramSchmidtNormed` — the corresponding real
-  smoothness statements, with at-point, on-set and global versions for the normalized process.
-* `LinearIsometry.map_gramSchmidt`, `LinearIsometry.map_gramSchmidtNormed` — a linear isometry
-  maps the (normalized) Gram-Schmidt frame of a family to that of its image.
-* `InnerProductSpace.gramSchmidt_comp_orderIso` — reindexing a family along an order isomorphism
-  commutes with `gramSchmidt`.
+* {forward}`InnerProductSpace.inner_gramSchmidt_eq_norm_sq`,
+  {forward}`InnerProductSpace.inner_gramSchmidtNormed_eq_norm`,
+  {forward}`InnerProductSpace.inner_gramSchmidtOrthonormalBasis_eq_norm`,
+  {forward}`InnerProductSpace.gramSchmidtOrthonormalBasis_det_eq_prod_norm` — pairing the residual,
+  normalized vector, or
+  {name (full := InnerProductSpace.gramSchmidtOrthonormalBasis)}`gramSchmidtOrthonormalBasis` vector
+  with its original input gives its squared norm or its residual norm, and the coordinate
+  determinant in
+  {name (full := InnerProductSpace.gramSchmidtOrthonormalBasis)}`gramSchmidtOrthonormalBasis` is the
+  product of the residual norms.
+* {forward}`ContDiffWithinAt.gramSchmidt`, {forward}`ContDiffWithinAt.gramSchmidtNormed` — the
+  corresponding real smoothness statements, with at-point, on-set and global versions for the
+  normalized process.
+* {forward}`LinearIsometry.map_gramSchmidt`, {forward}`LinearIsometry.map_gramSchmidtNormed` — a
+  linear isometry maps the (normalized) Gram-Schmidt frame of a family to that of its image.
+* {forward}`InnerProductSpace.gramSchmidt_comp_orderIso` — reindexing a family along an order
+  isomorphism commutes with {forward_lean (ns := InnerProductSpace)}`gramSchmidt`.
 -/
 
 public section
@@ -86,8 +96,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrderBot ι]
 
 /-- The Gram-Schmidt process does not change the coefficient of a basis vector along itself:
-`gramSchmidt 𝕜 b i` differs from `b i` by a combination of the strictly earlier `gramSchmidt`
-vectors, each of which has no component along `b i`. -/
+{lean}`gramSchmidt 𝕜 b i` differs from {lean}`b i` by a combination of the strictly earlier
+{name}`gramSchmidt` vectors, each of which has no component along {lean}`b i`. -/
 @[simp]
 theorem _root_.Module.Basis.repr_gramSchmidt_self_eq_one (b : Basis ι 𝕜 E) (i : ι) :
     b.repr (gramSchmidt 𝕜 b i) i = 1 := by
@@ -198,7 +208,7 @@ theorem _root_.TauCeti.norm_gramSchmidt_mem_Icc_of_inner_eq_zero {f : ι → E} 
 
 /-- A nonzero integer combination of a family is at least as long as one of the family's
 Gram–Schmidt residuals. In particular, when the residuals of a basis of a lattice all have length
-at least `r`, so does every nonzero lattice vector. The family need not be linearly independent. -/
+at least $`r`, so does every nonzero lattice vector. The family need not be linearly independent. -/
 theorem exists_norm_gramSchmidt_le_norm_of_mem_span_int {f : ι → E} {x : E}
     (hx : x ∈ Submodule.span ℤ (Set.range f)) (hx0 : x ≠ 0) :
     ∃ k, ‖gramSchmidt 𝕜 f k‖ ≤ ‖x‖ := by
@@ -235,7 +245,7 @@ theorem inner_gramSchmidtNormed_eq_norm (f : ι → E) (j : ι) :
   · simp [gramSchmidtNormed, h]
   · simp [gramSchmidtNormed, inner_smul_left, h, sq]
 
-/-- Every vector of `gramSchmidtOrthonormalBasis` paired with its original input gives the
+/-- Every vector of {name}`gramSchmidtOrthonormalBasis` paired with its original input gives the
 corresponding Gram–Schmidt residual norm, even when the residual vanishes. -/
 @[simp]
 theorem inner_gramSchmidtOrthonormalBasis_eq_norm [Fintype ι] [FiniteDimensional 𝕜 E]
@@ -247,8 +257,8 @@ theorem inner_gramSchmidtOrthonormalBasis_eq_norm [Fintype ι] [FiniteDimensiona
     simp [hg]
   · rw [gramSchmidtOrthonormalBasis_apply h hi, inner_gramSchmidtNormed_eq_norm]
 
-/-- The determinant of a family `f` in the coordinates of its `gramSchmidtOrthonormalBasis` is the
-product of its Gram–Schmidt residual norms. -/
+/-- The determinant of a family {lean}`f` in the coordinates of its
+{name}`gramSchmidtOrthonormalBasis` is the product of its Gram–Schmidt residual norms. -/
 theorem gramSchmidtOrthonormalBasis_det_eq_prod_norm [Fintype ι] [DecidableEq ι]
     [FiniteDimensional 𝕜 E] (h : finrank 𝕜 E = Fintype.card ι) (f : ι → E) :
     (gramSchmidtOrthonormalBasis h f).toBasis.det f = ∏ i, (‖gramSchmidt 𝕜 f i‖ : 𝕜) := by
@@ -256,8 +266,9 @@ theorem gramSchmidtOrthonormalBasis_det_eq_prod_norm [Fintype ι] [DecidableEq �
   simp only [inner_gramSchmidtOrthonormalBasis_eq_norm]
 
 /-- The Gram–Schmidt process fixes an input vector orthogonal to all earlier inputs. This is the
-pointwise form of Mathlib's `InnerProductSpace.gramSchmidt_of_orthogonal`: every earlier
-Gram–Schmidt vector lies in the span of earlier inputs, so its projection of `f i` vanishes. -/
+pointwise form of Mathlib's {name}`InnerProductSpace.gramSchmidt_of_orthogonal`: every earlier
+Gram–Schmidt vector lies in the span of earlier inputs, so its projection of {lean}`f i` vanishes.
+-/
 theorem gramSchmidt_eq_self_of_inner_eq_zero {f : ι → E} {i : ι}
     (hf : ∀ j < i, inner 𝕜 (f j) (f i) = 0) : gramSchmidt 𝕜 f i = f i := by
   rw [gramSchmidt_def, sub_eq_self]

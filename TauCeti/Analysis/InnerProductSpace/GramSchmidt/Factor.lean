@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring finitely many vectors through orthogonal vectors
 
-Given finitely many vectors `vᵣ = (v k r)ₖ ∈ 𝕜^κ` over `𝕜 = ℝ` or `ℂ`, indexed by `r` in a
-finite type `ι`, the normalized Gram–Schmidt process produces vectors `eₜ ∈ 𝕜^κ`, `t ∈ ι`, that
-are pairwise orthogonal, each a unit vector or zero, and span every `vᵣ`. Writing
-`vᵣ = ∑ t, ⟪eₜ, vᵣ⟫ eₜ` gives a factorization `v k r = ∑ t, e t k * v' t r` with
-`∑ t r, ‖v' t r‖² = ∑ k r, ‖v k r‖²` (Parseval's identity for each `vᵣ`).
+Given finitely many vectors $`v_r = (v k r)_k \in \mathbb{k}^{\kappa}` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, indexed by $`r` in a finite type $`\iota`, the
+normalized Gram–Schmidt process produces vectors $`e_t \in \mathbb{k}^{\kappa}`, $`t \in \iota`,
+that are pairwise orthogonal, each a unit vector or zero, and span every $`v_r`. Writing
+$`v_r = \sum_t \langle e_t, v_r \rangle e_t` gives a factorization
+$`v(k, r) = \sum_t e(t, k) \cdot v'(t, r)` with
+$`\sum_{t, r} \|v'(t, r)\|^2 = \sum_{k, r} \|v(k, r)\|^2` (Parseval's identity for each $`v_r`).
 
 ## Main declarations
 
-* `InnerProductSpace.exists_orthogonal_factor`: the factorization `v = e v'`.
+* {forward}`InnerProductSpace.exists_orthogonal_factor`: the factorization $`v = e v'`.
 -/
 
 public section
@@ -30,8 +35,8 @@ namespace InnerProductSpace
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The factorization of `exists_orthogonal_factor` for vectors indexed by `Fin n`, where the
-Gram–Schmidt process applies. -/
+/-- The factorization of {forward}`exists_orthogonal_factor` for vectors indexed by {lean}`Fin n`,
+where the Gram–Schmidt process applies. -/
 private theorem exists_orthogonal_factor_fin {κ : Type*} [Fintype κ] {n : ℕ} (v : κ → Fin n → 𝕜) :
     ∃ (e : Fin n → κ → 𝕜) (v' : Fin n → Fin n → 𝕜),
       (∀ k r, v k r = ∑ t, e t k * v' t r) ∧
@@ -67,9 +72,9 @@ private theorem exists_orthogonal_factor_fin {κ : Type*} [Fintype κ] {n : ℕ}
     simp_rw [hparseval, EuclideanSpace.norm_sq_eq, c]
     exact Finset.sum_comm
 
-/-- **Gram–Schmidt factorization** of vectors `vᵣ = (v k r)ₖ ∈ 𝕜^κ` indexed by a finite type `ι`:
-`v k r = ∑ t, e t k * v' t r` for pairwise orthogonal vectors `e t` of norm at most `1`, with
-`∑ t r, ‖v' t r‖² = ∑ k r, ‖v k r‖²`. -/
+/-- *Gram–Schmidt factorization* of vectors $`v_r = (v k r)_k \in \mathbb{k}^{\kappa}` indexed by a
+finite type {lean}`ι`: $`v(k, r) = \sum_t e(t, k) \cdot v'(t, r)` for pairwise orthogonal vectors
+$`e(t)` of norm at most $`1`, with $`\sum_{t, r} \|v'(t, r)\|^2 = \sum_{k, r} \|v(k, r)\|^2`. -/
 theorem exists_orthogonal_factor {κ ι : Type*} [Fintype κ] [Fintype ι] (v : κ → ι → 𝕜) :
     ∃ (e : ι → κ → 𝕜) (v' : ι → ι → 𝕜),
       (∀ k r, v k r = ∑ t, e t k * v' t r) ∧

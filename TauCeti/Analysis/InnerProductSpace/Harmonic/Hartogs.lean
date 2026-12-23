@@ -7,40 +7,43 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Superharmonic
 import TauCeti.MeasureTheory.Integral.Lebesgue.BiUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hartogs dichotomy for sequences of superharmonic functions
 
-Let `s k` be superharmonic functions on a connected open set `Ω`, locally uniformly bounded
-below. Then either `s k → ⊤` locally uniformly on `Ω`, or some subsequence has locally bounded
-ball means: every point of `Ω` is the centre of a closed ball in `Ω` over which the means of
-the subsequence are eventually bounded above by a real constant
-(`TauCeti.forall_eventually_lt_or_exists_strictMono_ballMean_le`).
+Let $`s k` be superharmonic functions on a connected open set $`\Omega`, locally uniformly bounded
+below. Then either $`s k \to \top` locally uniformly on $`\Omega`, or some subsequence has locally
+bounded ball means: every point of $`\Omega` is the centre of a closed ball in $`\Omega` over which
+the means of the subsequence are eventually bounded above by a real constant
+({forward}`TauCeti.forall_eventually_lt_or_exists_strictMono_ballMean_le`).
 
-This is the first step of Hartogs' lemma, stated here for superharmonic rather than
-subharmonic functions. A subsequence is needed: for the constants `0, 1, 0, 2, 0, 3, …` the means
-at any ball are neither bounded nor tending to `⊤`.
+This is the first step of Hartogs' lemma, stated here for superharmonic rather than subharmonic
+functions. A subsequence is needed: for the constants $`0, 1, 0, 2, 0, 3, \ldots` the means at any
+ball are neither bounded nor tending to $`\top`.
 
-The proof follows Hörmander. The points of `Ω` at which some ball has eventually bounded means
+The proof follows Hörmander. The points of $`\Omega` at which some ball has eventually bounded means
 form an open set, because the means over smaller balls are controlled by the lower bound. The
-set is closed in `Ω`: bounded means give points where the functions are bounded, and the
+set is closed in $`\Omega`: bounded means give points where the functions are bounded, and the
 super-mean-value inequality at those points bounds the means over a ball around a nearby
-limit point. Failure of locally uniform divergence to `⊤` supplies the first such point.
+limit point. Failure of locally uniform divergence to $`\top` supplies the first such point.
 
 The ball means of a superharmonic function are the averages of its real part
-(`TauCeti.IsSuperharmonicOn.ballMean_eq_setAverage_toReal`), so a mean at most `C` and a lower
-bound `c` on a ball bound the `L¹` norm there by `μ(ball) (C + 2 |c|)`
-(`LowerSemicontinuousOn.setLIntegral_eNorm_toReal_ball_le`). Covering a compact set by
-finitely many balls, locally bounded means give boundedness in `L¹_loc(Ω)`
-(`TauCeti.exists_forall_setLIntegral_eNorm_toReal_le_of_eventually_ballMean_le`), and the
-dichotomy takes the form needed for the compactness step of Hartogs' lemma: either `s k → ⊤`
-locally uniformly, or a subsequence is bounded in `L¹_loc(Ω)`
-(`TauCeti.forall_eventually_lt_or_exists_strictMono_setLIntegral_eNorm_toReal_le`).
+({name}`TauCeti.IsSuperharmonicOn.ballMean_eq_setAverage_toReal`), so a mean at most $`C` and a
+lower bound $`c` on a ball bound the $`L^1` norm there by $`\mu(\operatorname{ball}) (C + 2 |c|)`
+({name}`LowerSemicontinuousOn.setLIntegral_eNorm_toReal_ball_le`). Covering a compact set by
+finitely many balls, locally bounded means give boundedness in $`L^1_{\mathrm{loc}}(\Omega)`
+({forward}`TauCeti.exists_forall_setLIntegral_eNorm_toReal_le_of_eventually_ballMean_le`), and the
+dichotomy takes the form needed for the compactness step of Hartogs' lemma: either $`s k \to \top`
+locally uniformly, or a subsequence is bounded in $`L^1_{\mathrm{loc}}(\Omega)`
+({forward}`TauCeti.forall_eventually_lt_or_exists_strictMono_setLIntegral_eNorm_toReal_le`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 4.1.9.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, Proposition 4.21.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 4.1.9.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, Proposition 4.21.
 -/
 
 public section
@@ -54,9 +57,9 @@ variable {E : Type*} [MetricSpace E] [ProperSpace E] [MeasurableSpace E] [OpensM
   {μ : Measure E} [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure]
   {Ω : Set E} {t : ℕ → E → EReal}
 
-/-- If superharmonic functions are bounded below by `c` on `closedBall w R ⊆ Ω`, and eventually
-each is at most `M` at some point of `ball w (R / 4)`, then their means over `ball w (R / 4)`
-are eventually bounded above. -/
+/-- If superharmonic functions are bounded below by {lean}`c` on {lean}`closedBall w R ⊆ Ω`, and
+eventually each is at most {lean}`M` at some point of {lean}`ball w (R / 4)`, then their means over
+{lean}`ball w (R / 4)` are eventually bounded above. -/
 private theorem exists_eventually_ballMean_le_of_eventually_exists_le
     (ht : ∀ j, IsSuperharmonicOn (t j) Ω μ) {w : E} {R c M : ℝ} (hR : 0 < R)
     (hRΩ : closedBall w R ⊆ Ω) (hc : ∀ j, ∀ y ∈ closedBall w R, (c : EReal) ≤ t j y)
@@ -78,7 +81,7 @@ private theorem exists_eventually_ballMean_le_of_eventually_exists_le
   have := sub_nonneg.2 hcM
   gcongr
 
-/-- The set of points of `Ω` at which some closed ball in `Ω` carries eventually bounded
+/-- The set of points of {lean}`Ω` at which some closed ball in {lean}`Ω` carries eventually bounded
 means is open. -/
 private theorem isOpen_setOf_exists_ballMean_le
     (hbdd : ∀ K ⊆ Ω, IsCompact K → ∃ c : ℝ, ∀ j, ∀ x ∈ K, (c : EReal) ≤ t j x) :
@@ -92,10 +95,10 @@ private theorem isOpen_setOf_exists_ballMean_le
   filter_upwards [hC] with j hj
   exact ballMean_le_of_ball_subset (by positivity) (hc j) (ball_subset_ball' (by linarith)) hj
 
-/-- A point `w` in the closure of the set of `isOpen_setOf_exists_ballMean_le`, with a closed
-ball `closedBall w R` in `Ω` on which the functions are bounded below, has eventually bounded
-means over `ball w (R / 4)`: bounded means at a nearby centre give nearby points where the
-functions are bounded above. -/
+/-- A point {lean}`w` in the closure of the set of {name}`isOpen_setOf_exists_ballMean_le`, with a
+closed ball {lean}`closedBall w R` in {lean}`Ω` on which the functions are bounded below, has
+eventually bounded means over {lean}`ball w (R / 4)`: bounded means at a nearby centre give nearby
+points where the functions are bounded above. -/
 private theorem exists_eventually_ballMean_le_of_mem_closure
     (ht : ∀ j, IsSuperharmonicOn (t j) Ω μ)
     (hbdd : ∀ K ⊆ Ω, IsCompact K → ∃ c : ℝ, ∀ j, ∀ x ∈ K, (c : EReal) ≤ t j x)
@@ -124,10 +127,10 @@ private theorem exists_eventually_ballMean_le_of_mem_closure
   rw [dist_comm] at hwa
   linarith [dist_triangle z a w]
 
-/-- **Hartogs dichotomy.** Let `s k` be superharmonic on a connected open set `Ω` and
-uniformly bounded below on each compact subset of `Ω`. Either `s k → ⊤` uniformly on each
-compact subset of `Ω`, or there is a subsequence whose ball means are locally bounded: each
-point of `Ω` is the centre of a closed ball in `Ω` over which the means of the subsequence are
+/-- *Hartogs dichotomy.* Let $`s k` be superharmonic on a connected open set {lean}`Ω` and uniformly
+bounded below on each compact subset of {lean}`Ω`. Either $`s k \to \top` uniformly on each compact
+subset of {lean}`Ω`, or there is a subsequence whose ball means are locally bounded: each point of
+{lean}`Ω` is the centre of a closed ball in {lean}`Ω` over which the means of the subsequence are
 eventually bounded above by a real constant. -/
 theorem forall_eventually_lt_or_exists_strictMono_ballMean_le {s : ℕ → E → EReal}
     (hs : ∀ k, IsSuperharmonicOn (s k) Ω μ) (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
@@ -168,13 +171,13 @@ theorem forall_eventually_lt_or_exists_strictMono_ballMean_le {s : ℕ → E →
     exact ⟨R / 4, by positivity, (closedBall_subset_closedBall (by linarith)).trans hRΩ,
       exists_eventually_ballMean_le_of_mem_closure ht htbdd hR hRΩ hc hwcl⟩
 
-/-! ### Boundedness in `L¹_loc` -/
+/-! ### Boundedness in $`L^1_{\mathrm{loc}}` -/
 
-/-- **Locally bounded means give boundedness in `L¹_loc`.** Let `s k` be superharmonic on an open
-set `Ω`, uniformly bounded below on each compact subset of `Ω`, and suppose every point of `Ω` is
-the centre of a closed ball in `Ω` over which the means of `s k` are eventually bounded above.
-Then the real parts of the `s k` are bounded in `L¹(K)` for every compact `K ⊆ Ω`, uniformly in
-`k`. -/
+/-- *Locally bounded means give boundedness in $`L^1_{\mathrm{loc}}`.* Let $`s k` be superharmonic
+on an open set {lean}`Ω`, uniformly bounded below on each compact subset of {lean}`Ω`, and suppose
+every point of {lean}`Ω` is the centre of a closed ball in {lean}`Ω` over which the means of $`s k`
+are eventually bounded above. Then the real parts of the $`s k` are bounded in $`L^1(K)` for every
+compact $`K \subseteq \Omega`, uniformly in $`k`. -/
 theorem exists_forall_setLIntegral_eNorm_toReal_le_of_eventually_ballMean_le
     {s : ℕ → E → EReal} (hs : ∀ k, IsSuperharmonicOn (s k) Ω μ) (hΩ : IsOpen Ω)
     (hbdd : ∀ K ⊆ Ω, IsCompact K → ∃ c : ℝ, ∀ k, ∀ x ∈ K, (c : EReal) ≤ s k x)
@@ -207,10 +210,11 @@ theorem exists_forall_setLIntegral_eNorm_toReal_le_of_eventually_ballMean_le
   exact ⟨M, fun k ↦ (ENNReal.coe_toNNReal (hfin k)).symm.trans_le
     (ENNReal.coe_le_coe.2 (hM ⟨k, rfl⟩))⟩
 
-/-- **Hartogs dichotomy in `L¹_loc`.** Let `s k` be superharmonic on a connected open set `Ω` and
-uniformly bounded below on each compact subset of `Ω`. Either `s k → ⊤` uniformly on each
-compact subset of `Ω`, or there is a subsequence whose real parts are bounded in `L¹(K)` for every
-compact `K ⊆ Ω`, uniformly along the subsequence. -/
+/-- *Hartogs dichotomy in $`L^1_{\mathrm{loc}}`.* Let $`s k` be superharmonic on a connected open
+set {lean}`Ω` and uniformly bounded below on each compact subset of {lean}`Ω`. Either
+$`s k \to \top` uniformly on each compact subset of {lean}`Ω`, or there is a subsequence whose real
+parts are bounded in $`L^1(K)` for every compact $`K \subseteq \Omega`, uniformly along the
+subsequence. -/
 theorem forall_eventually_lt_or_exists_strictMono_setLIntegral_eNorm_toReal_le
     {s : ℕ → E → EReal} (hs : ∀ k, IsSuperharmonicOn (s k) Ω μ) (hΩ : IsOpen Ω)
     (hconn : IsPreconnected Ω)

@@ -8,20 +8,26 @@ module
 public import Mathlib.Algebra.QuadraticDiscriminant
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The defect form of a bounded operator
 
-For a bounded operator `X : F →L[𝕜] E` between seminormed inner product spaces and a real `c` with
-`‖X‖ ≤ c`, the real form `(v, w) ↦ c² re ⟪v, w⟫ - re ⟪X v, X w⟫` is positive semidefinite, since
-its diagonal value `c² ‖v‖² - ‖X v‖²` is nonnegative by the definition of the operator norm. It
-therefore satisfies the Cauchy–Schwarz inequality. For `c = ‖X‖`, if a unit vector `v` nearly
-attains the norm of `X`, this makes `re ⟪X w, X v⟫` close to `‖X‖² re ⟪w, v⟫`, with an error of at
-most `‖X‖ ‖w‖ √(‖X‖² - ‖X v‖²)`.
+For a bounded operator $`X`, a continuous $`\Bbbk`-linear map from $`F` to $`E`, between seminormed
+inner product spaces and a real $`c` with $`\|X\| \le c`, the real form
+$`(v, w) \mapsto c^2 \operatorname{re}\langle v, w\rangle - \operatorname{re}\langle X(v), X(w)\rangle`
+is positive semidefinite, since its diagonal value $`c^2 \|v\|^2 - \|X(v)\|^2` is nonnegative by the
+definition of the operator norm. It therefore satisfies the Cauchy–Schwarz inequality. For
+$`c = \|X\|`, if a unit vector $`v` nearly attains the norm of $`X`, this makes
+$`\operatorname{re}\langle X(w), X(v)\rangle` close to
+$`\|X\|^2 \operatorname{re}\langle w, v\rangle`, with an error of at most
+$`\|X\| \|w\| \sqrt{\|X\|^2 - \|X(v)\|^2}`.
 
 ## Main statements
 
-* `ContinuousLinearMap.sq_mul_re_inner_sub_re_inner_sq_le_of_opNorm_le`: the Cauchy–Schwarz
+* {forward}`ContinuousLinearMap.sq_mul_re_inner_sub_re_inner_sq_le_of_opNorm_le`: the Cauchy–Schwarz
   inequality for the defect form of an operator.
 -/
 
@@ -35,10 +41,13 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] [SeminormedAddCommGroup F]
   [InnerProductSpace 𝕜 F]
 
-/-- **Cauchy–Schwarz for the defect form of an operator.** For `X : F →L[𝕜] E` and a real `c`
-with `‖X‖ ≤ c`, the real form `(v, w) ↦ c² re ⟪v, w⟫ - re ⟪X v, X w⟫` is positive semidefinite, so
-it satisfies the Cauchy–Schwarz inequality. In particular, for `c = ‖X‖` and a unit vector `v`,
-`re ⟪X w, X v⟫` differs from `‖X‖² re ⟪w, v⟫` by at most `‖X‖ ‖w‖ √(‖X‖² - ‖X v‖²)`. -/
+/-- *Cauchy–Schwarz for the defect form of an operator.* For {lean}`X : F →L[𝕜] E` and a real
+{lean}`c` with $`\|X\| \le c`, the real form
+$`(v, w) \mapsto c^2 \operatorname{re}\langle v, w\rangle - \operatorname{re}\langle X(v), X(w)\rangle`
+is positive semidefinite, so it satisfies the Cauchy–Schwarz inequality. In particular, for
+$`c = \|X\|` and a unit vector {lean}`v`, $`\operatorname{re}\langle X(w), X(v)\rangle` differs from
+$`\|X\|^2 \operatorname{re}\langle w, v\rangle` by at most
+$`\|X\| \|w\| \sqrt{\|X\|^2 - \|X(v)\|^2}`. -/
 theorem sq_mul_re_inner_sub_re_inner_sq_le_of_opNorm_le (X : F →L[𝕜] E) {c : ℝ} (hc : ‖X‖ ≤ c)
     (v w : F) :
     (c ^ 2 * RCLike.re ⟪v, w⟫_𝕜 - RCLike.re ⟪X v, X w⟫_𝕜) ^ 2 ≤

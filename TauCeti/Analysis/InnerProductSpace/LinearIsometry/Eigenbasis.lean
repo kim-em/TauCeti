@@ -8,33 +8,37 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Reindex
 public import TauCeti.Analysis.InnerProductSpace.LinearIsometry.PurePoint
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear isometries with simple pure point spectrum
 
-Let `U` be a linear isometry of a Hilbert space `H` over `𝕜 = ℝ` or `ℂ` whose eigenvectors span a
-dense subspace (`LinearIsometry.purePointSubspace U = ⊤`) and whose eigenvalues are simple: every
-eigenspace of `U` for an eigenvalue is a line. Choosing a unit vector in each eigenspace gives a
-Hilbert basis of `H` indexed by the eigenvalues of `U`, in which `U` is diagonal
-(`LinearIsometry.exists_hilbertBasis_apply_eq_smul`): eigenvectors for distinct eigenvalues are
-orthogonal, and each eigenspace is spanned by its chosen vector.
+Let $`U` be a linear isometry of a Hilbert space $`H` over $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}` whose eigenvectors span a dense subspace ({name}`LinearIsometry.purePointSubspace` of
+$`U` is $`\top`) and whose eigenvalues are simple: every eigenspace of $`U` for an eigenvalue is a
+line. Choosing a unit vector in each eigenspace gives a Hilbert basis of $`H` indexed by the
+eigenvalues of $`U`, in which $`U` is diagonal
+({forward}`LinearIsometry.exists_hilbertBasis_apply_eq_smul`): eigenvectors for distinct eigenvalues
+are orthogonal, and each eigenspace is spanned by its chosen vector.
 
-Two such isometries are therefore classified by their eigenvalues. If `U` and `U'` have the same
-eigenvalues, the unitary carrying the eigenbasis of `U` to that of `U'` intertwines them; conversely
-a unitary intertwining two endomorphisms carries eigenvectors to eigenvectors, so they have the
-same eigenvalues. Hence `V U = U' V` for some linear isometric equivalence `V : H ≃ₗᵢ[𝕜] H'`
-exactly when `U` and `U'` have the same eigenvalues
-(`LinearIsometry.exists_linearIsometryEquiv_iff_eigenvalues_eq`).
+Two such isometries are therefore classified by their eigenvalues. If $`U` and $`U'` have the same
+eigenvalues, the unitary carrying the eigenbasis of $`U` to that of $`U'` intertwines them;
+conversely a unitary intertwining two endomorphisms carries eigenvectors to eigenvectors, so they
+have the same eigenvalues. Hence $`V U = U' V` for some linear isometric equivalence
+$`V` from $`H` to $`H'` exactly when $`U` and $`U'` have the same eigenvalues
+({forward}`LinearIsometry.exists_linearIsometryEquiv_iff_eigenvalues_eq`).
 
 For the Koopman operator of an ergodic measure-preserving map with discrete spectrum, the
 eigenvalues are simple, and this is the spectral form of the Halmos–von Neumann theorem
-(`TauCeti.koopman_linearIsometryEquiv_iff_eigenvalues_eq`).
+({name (scope := "TauCeti.Dynamics.Ergodic.DiscreteSpectrum")}`TauCeti.koopman_linearIsometryEquiv_iff_eigenvalues_eq`).
 
 ## References
 
-* P. R. Halmos and J. von Neumann, *Operator methods in classical mechanics. II*, Ann. of Math.
-  (2) **43** (1942), 332–350.
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. R. Halmos and J. von Neumann, _Operator methods in classical mechanics. II_, Ann. of Math.
+  (2) *43* (1942), 332–350.
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, §3.3.
 -/
 
@@ -48,7 +52,7 @@ namespace LinearIsometry
 variable {𝕜 H H' : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
   [NormedAddCommGroup H'] [InnerProductSpace 𝕜 H'] (U : H →ₗᵢ[𝕜] H) (U' : H' →ₗᵢ[𝕜] H')
 
-/-- **An eigenbasis indexed by the eigenvalues.** A linear isometry of a Hilbert space whose
+/-- *An eigenbasis indexed by the eigenvalues.* A linear isometry of a Hilbert space whose
 eigenvectors span a dense subspace and whose eigenvalues are simple has a Hilbert basis consisting
 of one eigenvector for each eigenvalue. -/
 theorem exists_hilbertBasis_apply_eq_smul [CompleteSpace H] (hU : U.purePointSubspace = ⊤)
@@ -78,7 +82,7 @@ theorem exists_hilbertBasis_apply_eq_smul [CompleteSpace H] (hU : U.purePointSub
   rw [HilbertBasis.coe_mk]
   exact mem_eigenspace_iff.1 (hvE c)
 
-/-- **Classification of linear isometries with simple pure point spectrum.** Two linear
+/-- *Classification of linear isometries with simple pure point spectrum.* Two linear
 isometries of Hilbert spaces whose eigenvectors span dense subspaces and whose eigenvalues are
 simple are unitarily equivalent exactly when they have the same eigenvalues. -/
 theorem exists_linearIsometryEquiv_iff_eigenvalues_eq [CompleteSpace H] [CompleteSpace H']

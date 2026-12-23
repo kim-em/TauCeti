@@ -8,31 +8,36 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import TauCeti.Analysis.InnerProductSpace.Gram.ChangeOfFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram determinants of pairs
 
 The Gram determinant of two vectors, with inner products valued in a commutative ring, is
-`<u, u> * <v, v> - <u, v> * <v, u>`.  Over the reals this is
-`<u, u> * <v, v> - <u, v> ^ 2`, the squared area of the parallelogram spanned by the pair and the
+$`<u, u> \cdot <v, v> - <u, v> \cdot <v, u>`.  Over the reals this is
+$`<u, u> \cdot <v, v> - <u, v>^2`, the squared area of the parallelogram spanned by the pair and the
 denominator in the definition of sectional curvature.
 
 The results here specialize Mathlib's general Gram-matrix API to a pair, exposing the explicit
 formula without introducing a second notion of Gram determinant, and record invariance of the
-`2 × 2` Gram matrix of a pair under linear isometries (`LinearIsometry.gram_pair`).  The real Gram
-determinant `‖u‖² ‖v‖² - ⟪u, v⟫²` of a pair is also differentiated as a function of the pair
-(`TauCeti.hasStrictFDerivAt_sq_sub_inner_sq`); in mechanics it is the squared angular momentum
-`ℓ² = ‖q‖² ‖p‖² - ⟪q, p⟫²` of a phase-space point `(q, p)`.  Replacing the pair by
-`(a q + b p, c q + d p)` multiplies it by `(a d - b c)²`
-(`TauCeti.sq_sub_inner_sq_smul_add_smul`), so changes with `a d - b c = ±1` preserve it.
-A bilinear form `B = c ⟪·, ·⟫` has `(B(u, u) B(v, v) - B(u, v)²) / det Gram(u, v) = c²` on
-linearly independent pairs
-(`TauCeti.apply_self_mul_apply_self_sub_sq_div_det_gram_of_eq_mul_inner`).
+$`2 \times 2` Gram matrix of a pair under linear isometries ({forward}`LinearIsometry.gram_pair`).
+The real Gram determinant $`\|u\|^2 \|v\|^2 - \langle u, v\rangle^2` of a pair is also
+differentiated as a function of the pair ({forward}`TauCeti.hasStrictFDerivAt_sq_sub_inner_sq`); in
+mechanics it is the squared angular momentum $`\ell^2 = \|q\|^2 \|p\|^2 - \langle q, p\rangle^2` of
+a phase-space point $`(q, p)`. Replacing the pair by $`(a q + b p, c q + d p)` multiplies it by
+$`(a d - b c)^2` ({forward}`TauCeti.sq_sub_inner_sq_smul_add_smul`), so changes with
+$`a d - b c = \pm1` preserve it. A bilinear form $`B = c \langle \cdot, \cdot \rangle` has
+$`(B(u, u) B(v, v) - B(u, v)^2) / \det \operatorname{Gram}(u, v) = c^2` on linearly independent
+pairs ({forward}`TauCeti.apply_self_mul_apply_self_sub_sq_div_det_gram_of_eq_mul_inner`).
 
-Over any `RCLike` scalar field `𝕜`, `(Matrix.gram 𝕜 ![u, v]).det` is the real number
-`‖u‖² ‖v‖² - ‖⟪u, v⟫_𝕜‖²` coerced into `𝕜` (`TauCeti.rclike_det_gram_fin_two`); its real
-part vanishes iff Cauchy–Schwarz is saturated (`TauCeti.re_det_gram_fin_two_eq_zero_iff`)
-(adapted from `naype888-cloud/nava-robertson-schrodinger`, `D1_CauchyGramInequality`).
+Over any {name}`RCLike` scalar field $`\mathbb{k}`, $`\det \operatorname{Gram}_{\mathbb{k}}(u, v)`
+is the real number $`\|u\|^2 \|v\|^2 - \|\langle u, v\rangle_{\mathbb{k}}\|^2` coerced into
+$`\mathbb{k}` ({forward}`TauCeti.rclike_det_gram_fin_two`); its real part vanishes iff
+Cauchy–Schwarz is saturated ({forward}`TauCeti.re_det_gram_fin_two_eq_zero_iff`) (adapted from
+[naype888-cloud/nava-robertson-schrodinger](https://github.com/naype888-cloud/nava-robertson-schrodinger),
+the source's Cauchy–Gram inequality file).
 -/
 
 public section
@@ -44,7 +49,7 @@ namespace LinearIsometry
 variable {𝕜 E F : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F] (l : E →ₗᵢ[𝕜] F)
 
-/-- A linear isometry preserves the `2 × 2` Gram matrix of a pair. -/
+/-- A linear isometry preserves the $`2 \times 2` Gram matrix of a pair. -/
 @[simp]
 theorem gram_pair (u v : E) : Matrix.gram 𝕜 ![l u, l v] = Matrix.gram 𝕜 ![u, v] := by
   have hcomp : (![l u, l v] : Fin 2 → F) = l ∘ ![u, v] :=
@@ -77,7 +82,7 @@ section RCLike
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 /-- The Gram determinant of a pair in a real or complex inner-product space equals
-`‖u‖² ‖v‖² - ‖⟪u, v⟫_𝕜‖²` coerced into `𝕜`. -/
+$`\|u\|^2 \|v\|^2 - \|\langle u, v\rangle_{\mathbb{k}}\|^2` coerced into {lean}`𝕜`. -/
 theorem rclike_det_gram_fin_two (u v : E) :
     (Matrix.gram 𝕜 ![u, v]).det = ((‖u‖ ^ 2 * ‖v‖ ^ 2 - ‖⟪u, v⟫_𝕜‖ ^ 2 : ℝ) : 𝕜) := by
   have hvu : ⟪v, u⟫_𝕜 = (starRingEnd 𝕜) ⟪u, v⟫_𝕜 := (inner_conj_symm v u).symm
@@ -98,8 +103,10 @@ section Normed
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The partial gradients of the real Gram determinant `G(q, p) = ‖q‖² ‖p‖² - ⟪q, p⟫²` of a pair
-are `∇_q G = 2 ‖p‖² q - 2 ⟪q, p⟫ p` and `∇_p G = 2 ‖q‖² p - 2 ⟪q, p⟫ q`, as a strict derivative. -/
+/-- The partial gradients of the real Gram determinant
+$`G(q, p) = \|q\|^2 \|p\|^2 - \langle q, p\rangle^2` of a pair are
+$`\nabla_q G = 2 \|p\|^2 q - 2 \langle q, p\rangle p` and
+$`\nabla_p G = 2 \|q\|^2 p - 2 \langle q, p\rangle q`, as a strict derivative. -/
 theorem hasStrictFDerivAt_sq_sub_inner_sq (x : V × V) :
     HasStrictFDerivAt (fun y : V × V ↦ ‖y.1‖ ^ 2 * ‖y.2‖ ^ 2 - ⟪y.1, y.2⟫_ℝ ^ 2)
       ((innerSL ℝ ((2 * ‖x.2‖ ^ 2) • x.1 - (2 * ⟪x.1, x.2⟫_ℝ) • x.2)).coprod
@@ -111,8 +118,9 @@ theorem hasStrictFDerivAt_sq_sub_inner_sq (x : V × V) :
   simp [real_inner_comm]
   ring
 
-/-- If a bilinear form is `c` times the inner product, then
-`(B(u, u) B(v, v) - B(u, v)²) / det Gram(u, v) = c²` on linearly independent vectors. -/
+/-- If a bilinear form is {lean}`c` times the inner product, then
+$`(B(u, u) B(v, v) - B(u, v)^2) / \det \operatorname{Gram}(u, v) = c^2` on linearly independent
+vectors. -/
 theorem apply_self_mul_apply_self_sub_sq_div_det_gram_of_eq_mul_inner
     {B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ} {c : ℝ}
     (hB : ∀ u w, B u w = c * ⟪u, w⟫_ℝ) {u v : V} (huv : LinearIndependent ℝ ![u, v]) :
@@ -128,8 +136,9 @@ section Seminormed
 
 variable {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Replacing a pair `(q, p)` by `(a q + b p, c q + d p)` multiplies its real Gram determinant
-`‖q‖² ‖p‖² - ⟪q, p⟫²` by the square of the determinant `a d - b c` of the change of basis. -/
+/-- Replacing a pair $`(q, p)` by $`(a q + b p, c q + d p)` multiplies its real Gram determinant
+$`\|q\|^2 \|p\|^2 - \langle q, p\rangle^2` by the square of the determinant {lean}`a * d - b * c` of
+the change of basis. -/
 theorem sq_sub_inner_sq_smul_add_smul (a b c d : ℝ) (q p : V) :
     ‖a • q + b • p‖ ^ 2 * ‖c • q + d • p‖ ^ 2 - ⟪a • q + b • p, c • q + d • p⟫_ℝ ^ 2 =
       (a * d - b * c) ^ 2 * (‖q‖ ^ 2 * ‖p‖ ^ 2 - ⟪q, p⟫_ℝ ^ 2) := by

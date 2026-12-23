@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 public import TauCeti.Analysis.InnerProductSpace.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of partially defined operators
 
-A real partially defined operator `T` extends to `T.complexifyL2` on the Hilbert
-complexifications, with domain consisting exactly of vectors whose real and imaginary
-parts lie in `T.domain`. No boundedness of `T` is required. Complexification preserves
-and reflects density of the domain and closedness of the graph, and commutes with
-the adjoint, including its domain (also for Mathlib's non-dense zero-value convention).
-In particular it preserves and reflects self-adjointness.
+A real partially defined operator $`T` extends to {forward}`LinearPMap.complexifyL2` of $`T` on the
+Hilbert complexifications, with domain consisting exactly of vectors whose real and imaginary parts
+lie in the domain {name}`LinearPMap.domain` of $`T`. No boundedness of $`T` is required.
+Complexification preserves and reflects density of the domain and closedness of the graph, and
+commutes with the adjoint, including its domain (also for Mathlib's non-dense zero-value
+convention). In particular it preserves and reflects self-adjointness.
 
-The carrier is the existing `WithLp 2 (TauCeti.Complexification E)`, not the Taylor-norm
-complexification. These comparisons allow real unbounded operators to be treated by
+The carrier is the existing {forward_lean}`WithLp 2 (TauCeti.Complexification E)`, not the
+Taylor-norm complexification. These comparisons allow real unbounded operators to be treated by
 complex Hilbert-space spectral theory.
 
 ## References
 
-* J. Weidmann, *Linear Operators in Hilbert Spaces*, Chapters 2 and 5.
+* J. Weidmann, _Linear Operators in Hilbert Spaces_, Chapters 2 and 5.
 -/
 
 public section
@@ -62,8 +65,8 @@ def complexifyL2 (T : E →ₗ.[ℝ] F) :
 theorem complexifyL2_domain (T : E →ₗ.[ℝ] F) :
     T.complexifyL2.domain = T.domain.complexifyL2 := (rfl)
 
-/-- The coordinate criterion for membership in the complexified operator domain.
-The simplifier obtains this from `complexifyL2_domain` and `Submodule.mem_complexifyL2`. -/
+/-- The coordinate criterion for membership in the complexified operator domain. The simplifier
+obtains this from {name}`complexifyL2_domain` and {name}`Submodule.mem_complexifyL2`. -/
 theorem mem_complexifyL2_domain (T : E →ₗ.[ℝ] F) (z : WithLp 2 (Complexification E)) :
     z ∈ T.complexifyL2.domain ↔ z.ofLp.re ∈ T.domain ∧ z.ofLp.im ∈ T.domain := by
   rw [complexifyL2_domain, Submodule.mem_complexifyL2]

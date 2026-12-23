@@ -12,44 +12,51 @@ import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.LocalExtr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak maximum principle on a strip with Neumann boundary conditions
 
-Write `s + i t` for the coordinate on `ℂ`. The weak maximum principle
-(`TauCeti.le_of_laplacian_nonneg_of_lt_le_frontier`) bounds a subharmonic function on a compact
-set by a bound it satisfies on the whole frontier. This file proves the variant for the strip
-`ℝ × [0, 1]` in which no value is prescribed on the two boundary lines `t = 0` and `t = 1`.
-Instead the normal derivative `∂ₜ f` vanishes there, a homogeneous Neumann condition.
+Write $`s + i t` for the coordinate on $`\mathbb{C}`. The weak maximum principle
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple")}`TauCeti.le_of_laplacian_nonneg_of_lt_le_frontier`)
+bounds a subharmonic function on a compact set by a bound it satisfies on the whole frontier. This
+file proves the variant for the strip $`\mathbb{R} \times [0, 1]` in which no value is prescribed on
+the two boundary lines $`t = 0` and $`t = 1`. Instead the normal derivative $`\partial_t f` vanishes
+there, a homogeneous Neumann condition.
 
-Let `f` be continuous on the rectangle `[a, b] × [0, 1]`, bounded by `m` on the two vertical sides
-`s = a` and `s = b`, and, at the points where it exceeds `m`, `C²` and subharmonic inside the
-rectangle and differentiable within the rectangle with `∂ₜ f = 0` on the two horizontal sides.
-Then `f ≤ m` on the whole rectangle (`TauCeti.le_of_laplacian_nonneg_of_neumann_of_le_sides`).
-On the strip, a function bounded by `m` on both ends `|s| ≥ T` is bounded by `m` everywhere
-(`TauCeti.le_of_laplacian_nonneg_of_neumann_of_le_ends`). The hypotheses on the boundary lines
-are only imposed where `f` exceeds `m`, so a line along which `f ≤ m` (a Dirichlet bound) needs
-no derivative.
+Let $`f` be continuous on the rectangle $`[a, b] \times [0, 1]`, bounded by $`m` on the two vertical
+sides $`s = a` and $`s = b`, and, at the points where it exceeds $`m`, $`C^2` and subharmonic inside
+the rectangle and differentiable within the rectangle with $`\partial_t f = 0` on the two horizontal
+sides. Then $`f \le m` on the whole rectangle
+({forward}`TauCeti.le_of_laplacian_nonneg_of_neumann_of_le_sides`). On the strip, a function bounded
+by $`m` on both ends $`|s| \ge T` is bounded by $`m` everywhere
+({forward}`TauCeti.le_of_laplacian_nonneg_of_neumann_of_le_ends`). The hypotheses on the boundary
+lines are only imposed where $`f` exceeds $`m`, so a line along which $`f \le m` (a Dirichlet bound)
+needs no derivative.
 
-The proof perturbs `f` by a small multiple of the barrier
-`φ(z) = ℜ((z - i/2)²) + |z|² / 4 = s² - (t - 1/2)² + (s² + t²) / 4`, which has `Δφ = 1` and
-`∂ₜ φ = 1 - 3t/2`. A maximum of `f + ε φ` above the level `m` cannot lie in the interior, where
-the Laplacian of `f + ε φ` is positive, nor on the line `t = 0`, where its derivative into the
-rectangle is `ε > 0`, nor on the line `t = 1`, where its derivative into the rectangle is `ε / 2`.
+The proof perturbs $`f` by a small multiple of the barrier
+$`\varphi(z) = \operatorname{Re}((z - i/2)^2) + |z|^2 / 4 = s^2 - (t - 1/2)^2 + (s^2 + t^2) / 4`,
+which has $`\Delta\varphi = 1` and $`\partial_t \varphi = 1 - 3t/2`. A maximum of
+$`f + \varepsilon \varphi` above the level $`m` cannot lie in the interior, where the Laplacian of
+$`f + \varepsilon \varphi` is positive, nor on the line $`t = 0`, where its derivative into the
+rectangle is $`\varepsilon > 0`, nor on the line $`t = 1`, where its derivative into the rectangle
+is $`\varepsilon / 2`.
 
 This is the analytic core of the boundary maximum principle for holomorphic strips with
 boundary on exact Lagrangians that are cylindrical at infinity.
 
 ## Main results
 
-* `TauCeti.le_of_laplacian_nonneg_of_neumann_of_le_sides`: the weak maximum principle on the
-  rectangle `[a, b] × [0, 1]` with Neumann conditions on its horizontal sides.
-* `TauCeti.le_of_laplacian_nonneg_of_neumann_of_le_ends`: the same on the strip `ℝ × [0, 1]`,
-  for a function bounded by `m` on both of its ends.
+* {forward}`TauCeti.le_of_laplacian_nonneg_of_neumann_of_le_sides`: the weak maximum principle on
+  the rectangle $`[a, b] \times [0, 1]` with Neumann conditions on its horizontal sides.
+* {forward}`TauCeti.le_of_laplacian_nonneg_of_neumann_of_le_ends`: the same on the strip
+  $`\mathbb{R} \times [0, 1]`, for a function bounded by $`m` on both of its ends.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 3.1 (the weak maximum principle by perturbation with a strictly subharmonic barrier).
 -/
 
@@ -59,7 +66,8 @@ namespace TauCeti
 
 open InnerProductSpace Laplacian Topology Filter Complex Set
 
-/-- The barrier `φ(z) = ℜ((z - i/2)²) + |z|² / 4` of the Neumann maximum principle. -/
+/-- The barrier $`\varphi(z) = \operatorname{Re}((z - i/2)^2) + |z|^2 / 4` of the Neumann maximum
+principle. -/
 private noncomputable def neumannBarrier (z : ℂ) : ℝ := ((z - I / 2) ^ 2).re + 4⁻¹ * ‖z‖ ^ 2
 
 private theorem contDiff_neumannBarrier : ContDiff ℝ 2 neumannBarrier := by
@@ -88,9 +96,9 @@ private theorem fderiv_neumannBarrier_I (z : ℂ) :
   simp [Complex.inner, mul_re, mul_im]
   ring
 
-/-- Perturbing `f` by a small multiple of the Neumann barrier keeps a point of `Q` where `f`
-exceeds `m` above the level `m`, so a maximizer of the perturbation on the compact set `Q` has
-`m < f` there. -/
+/-- Perturbing {lean}`f` by a small multiple of the Neumann barrier keeps a point of {lean}`Q` where
+{lean}`f` exceeds {lean}`m` above the level {lean}`m`, so a maximizer of the perturbation on the
+compact set {lean}`Q` has $`m < f` there. -/
 private theorem exists_isMaxOn_add_neumannBarrier {Q : Set ℂ} (hQc : IsCompact Q) {f : ℂ → ℝ}
     (hf : ContinuousOn f Q) {m : ℝ} {z : ℂ} (hz : z ∈ Q) (hlt : m < f z) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ z₁ ∈ Q, m < f z₁ ∧
@@ -116,8 +124,8 @@ private theorem exists_isMaxOn_add_neumannBarrier {Q : Set ℂ} (hQc : IsCompact
   have h₂ := abs_le.mp (hφ z₁ hz₁)
   linarith
 
-/-- At a maximizer on a convex set `Q` of `f + ε φ`, the derivative of `f + ε φ` is nonpositive
-in every direction `v` with `z₁ + v ∈ Q`. -/
+/-- At a maximizer on a convex set {lean}`Q` of $`f + \varepsilon \varphi`, the derivative of
+$`f + \varepsilon \varphi` is nonpositive in every direction {lean}`v` with $`z_1 + v \in Q`. -/
 private theorem derivative_add_neumannBarrier_nonpos {Q : Set ℂ} (hQconv : Convex ℝ Q)
     {f : ℂ → ℝ} {f' : ℂ →L[ℝ] ℝ} {ε : ℝ} {z₁ : ℂ} (hz₁Q : z₁ ∈ Q)
     (hmax : IsMaxOn (fun w ↦ f w + ε * neumannBarrier w) Q z₁)
@@ -128,8 +136,8 @@ private theorem derivative_add_neumannBarrier_nonpos {Q : Set ℂ} (hQconv : Con
       ε).hasFDerivWithinAt)
     (mem_posTangentConeAt_of_segment_subset (hQconv.segment_subset hz₁Q hv))
 
-/-- In the interior, where `f` is `C²` with `0 ≤ Δ f`, `f + ε φ` has positive Laplacian and so
-no local maximum. -/
+/-- In the interior, where {lean}`f` is $`C^2` with {lean}`0 ≤ Δ f`, $`f + \varepsilon \varphi` has
+positive Laplacian and so no local maximum. -/
 private theorem not_isMaxOn_add_neumannBarrier_of_mem_interior {Q : Set ℂ} {f : ℂ → ℝ} {ε : ℝ}
     (hε : 0 < ε) {z₁ : ℂ} (hint : z₁ ∈ interior Q) (hcdf : ContDiffAt ℝ 2 f z₁)
     (hlap : 0 ≤ Δ f z₁) :
@@ -146,12 +154,12 @@ private theorem not_isMaxOn_add_neumannBarrier_of_mem_interior {Q : Set ℂ} {f 
   exact not_isLocalMax_of_laplacian_pos (hcdf.add hcdφ) hpos
     (hmax.isLocalMax (mem_interior_iff_mem_nhds.mp hint))
 
-/-- **The weak maximum principle on a rectangle with Neumann conditions on two sides.** Let `f`
-be continuous on the rectangle `Q = [a, b] × [0, 1]` and bounded by `m` on its vertical sides
-`ℜ z = a` and `ℜ z = b`. Suppose that at every point where `f` exceeds `m`, `f` is `C²` with
-`0 ≤ Δ f` if the point is interior, and `f` has a derivative `f' z` within `Q` with
-`f' z I = 0` if the point lies on a horizontal side `ℑ z = 0` or `ℑ z = 1`. Then `f ≤ m` on
-`Q`. -/
+/-- *The weak maximum principle on a rectangle with Neumann conditions on two sides.* Let {lean}`f`
+be continuous on the rectangle $`Q = [a, b] \times [0, 1]` and bounded by {lean}`m` on its vertical
+sides $`\mathfrak{R} z = a` and $`\mathfrak{R} z = b`. Suppose that at every point where {lean}`f`
+exceeds {lean}`m`, {lean}`f` is $`C^2` with {lean}`0 ≤ Δ f` if the point is interior, and {lean}`f`
+has a derivative {lean}`f' z` within $`Q` with {lean}`f' z I = 0` if the point lies on a horizontal
+side $`\mathfrak{I} z = 0` or $`\mathfrak{I} z = 1`. Then $`f \le m` on $`Q`. -/
 theorem le_of_laplacian_nonneg_of_neumann_of_le_sides {a b m : ℝ} {f : ℂ → ℝ}
     {f' : ℂ → ℂ →L[ℝ] ℝ} (hf : ContinuousOn f (Icc a b ×ℂ Icc 0 1))
     (hcd : ∀ z : ℂ, a < z.re → z.re < b → 0 < z.im → z.im < 1 → m < f z → ContDiffAt ℝ 2 f z)
@@ -197,11 +205,12 @@ theorem le_of_laplacian_nonneg_of_neumann_of_le_sides {a b m : ℝ} {f : ℂ →
     exact not_isMaxOn_add_neumannBarrier_of_mem_interior hεpos hint
       (hcd z₁ hre.1 hre.2 h0 h1 hfz₁) (hlap z₁ hre.1 hre.2 h0 h1 hfz₁) hmax
 
-/-- **The weak maximum principle on a strip with Neumann boundary conditions.** Let `f` be
-continuous on the strip `ℝ × [0, 1]` and bounded by `m` on both of its ends `|ℜ z| ≥ T`. Suppose
-that at every point where `f` exceeds `m`, `f` is `C²` with `0 ≤ Δ f` if the point is interior,
-and `f` has a derivative `f' z` within the strip with `f' z I = 0` if the point lies on a boundary
-line `ℑ z = 0` or `ℑ z = 1`. Then `f ≤ m` on the strip. -/
+/-- *The weak maximum principle on a strip with Neumann boundary conditions.* Let {lean}`f` be
+continuous on the strip $`\mathbb{R} \times [0, 1]` and bounded by {lean}`m` on both of its ends
+$`|\mathfrak{R} z| \ge T`. Suppose that at every point where {lean}`f` exceeds {lean}`m`, {lean}`f`
+is $`C^2` with {lean}`0 ≤ Δ f` if the point is interior, and {lean}`f` has a derivative {lean}`f' z`
+within the strip with {lean}`f' z I = 0` if the point lies on a boundary line $`\mathfrak{I} z = 0`
+or $`\mathfrak{I} z = 1`. Then $`f \le m` on the strip. -/
 theorem le_of_laplacian_nonneg_of_neumann_of_le_ends {T m : ℝ} {f : ℂ → ℝ}
     {f' : ℂ → ℂ →L[ℝ] ℝ} (hf : ContinuousOn f (univ ×ℂ Icc 0 1))
     (hcd : ∀ z : ℂ, 0 < z.im → z.im < 1 → m < f z → ContDiffAt ℝ 2 f z)

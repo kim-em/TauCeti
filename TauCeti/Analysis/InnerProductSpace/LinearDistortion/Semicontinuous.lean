@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearDistortion
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semicontinuity and measurability of the linear distortions
 
-For fixed orientations `oV`, `oW` of real inner product spaces of the same finite dimension, the
-outer distortion `q_O(A)` (`Orientation.outerDistortion`) is a lower semicontinuous function of
-`A : V →L[ℝ] W`, and both `q_O` and the inner distortion `q_I` (`Orientation.innerDistortion`)
-are Borel measurable.
+For fixed orientations $`oV`, $`oW` of real inner product spaces of the same finite dimension, the
+outer distortion $`q_O(A)` ({name}`Orientation.outerDistortion`) is a lower semicontinuous function
+of a continuous $`\mathbb{R}`-linear map $`A` from $`V` to $`W`, and both $`q_O` and the inner
+distortion $`q_I` ({name}`Orientation.innerDistortion`) are Borel measurable.
 
-Lower semicontinuity is all one can ask for: `q_O` is not continuous. Near a nonzero map `A` with
-`J(A) ≤ 0` the outer distortion tends to `∞ = q_O(A)`, since `‖B‖` stays away from `0` while
-`J(B)` is at most a small positive number; but in positive dimension `q_O(0) = 0`, while
-`q_O(t A) = q_O(A)` for every `t > 0`.
+Lower semicontinuity is all one can ask for: $`q_O` is not continuous. Near a nonzero map $`A` with
+$`J(A) \le 0` the outer distortion tends to $`\infty = q_O(A)`, since $`\|B\|` stays away from $`0`
+while $`J(B)` is at most a small positive number; but in positive dimension $`q_O(0) = 0`, while
+$`q_O(t A) = q_O(A)` for every $`t > 0`.
 
 ## Main declarations
 
-* `Orientation.lowerSemicontinuous_outerDistortion`: `A ↦ q_O(A)` is lower semicontinuous.
-* `Orientation.measurable_outerDistortion`, `Orientation.measurable_innerDistortion`: both
-  distortions are Borel measurable.
+* {forward}`Orientation.lowerSemicontinuous_outerDistortion`: $`A \mapsto q_O(A)` is lower
+  semicontinuous.
+* {forward}`Orientation.measurable_outerDistortion`,
+  {forward}`Orientation.measurable_innerDistortion`: both distortions are Borel measurable.
 -/
 
 public section
@@ -43,7 +47,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   {n : ℕ} [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)]
   (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
 
-/-- Near a nonzero map `A` with `J(A) ≤ 0`, the outer distortion exceeds every finite bound. -/
+/-- Near a nonzero map {lean}`A` with $`J(A) \le 0`, the outer distortion exceeds every finite
+bound. -/
 theorem eventually_lt_outerDistortion_of_nonpos {A : V →L[ℝ] W} (hA : A ≠ 0)
     (hJ : oV.orientedJacobian oW A.toLinearMap ≤ 0) {y : ℝ≥0∞} (hy : y < ⊤) :
     ∀ᶠ B : V →L[ℝ] W in 𝓝 A, y < oV.outerDistortion oW (B : V →ₗ[ℝ] W) := by
@@ -75,8 +80,8 @@ theorem eventually_lt_outerDistortion_of_nonpos {A : V →L[ℝ] W} (hA : A ≠ 
   · rw [oV.outerDistortion_of_nonpos oW (not_lt.mp hpos) hB0]
     exact ENNReal.coe_lt_top
 
-/-- **Lower semicontinuity of the outer distortion**: for fixed orientations,
-`A ↦ q_O(A)` is lower semicontinuous on `V →L[ℝ] W`. -/
+/-- *Lower semicontinuity of the outer distortion*: for fixed orientations,
+$`A \mapsto q_O(A)` is lower semicontinuous on {lean}`V →L[ℝ] W`. -/
 theorem lowerSemicontinuous_outerDistortion :
     LowerSemicontinuous fun A : V →L[ℝ] W ↦ oV.outerDistortion oW (A : V →ₗ[ℝ] W) := by
   intro A y hy
@@ -103,13 +108,15 @@ theorem lowerSemicontinuous_outerDistortion :
     (fun h ↦ hA (ContinuousLinearMap.coe_injective (by simpa using h)))] at hy
   exact oV.eventually_lt_outerDistortion_of_nonpos oW hA (not_lt.mp hJ) hy
 
-/-- The outer distortion is a Borel measurable function of `A : V →L[ℝ] W`. -/
+/-- The outer distortion is a Borel measurable function of a continuous $`\mathbb{R}`-linear map
+$`A` from $`V` to $`W`. -/
 theorem measurable_outerDistortion [MeasurableSpace (V →L[ℝ] W)]
     [OpensMeasurableSpace (V →L[ℝ] W)] :
     Measurable fun A : V →L[ℝ] W ↦ oV.outerDistortion oW (A : V →ₗ[ℝ] W) :=
   (oV.lowerSemicontinuous_outerDistortion oW).measurable
 
-/-- The inner distortion is a Borel measurable function of `A : V →L[ℝ] W`. -/
+/-- The inner distortion is a Borel measurable function of a continuous $`\mathbb{R}`-linear map
+$`A` from $`V` to $`W`. -/
 theorem measurable_innerDistortion [FiniteDimensional ℝ W] [MeasurableSpace (V →L[ℝ] W)]
     [OpensMeasurableSpace (V →L[ℝ] W)] :
     Measurable fun A : V →L[ℝ] W ↦ oV.innerDistortion oW (A : V →ₗ[ℝ] W) := by

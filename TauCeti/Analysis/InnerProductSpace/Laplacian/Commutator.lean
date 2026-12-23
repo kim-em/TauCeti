@@ -8,28 +8,31 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator of the Laplacian with a multiplication
 
-The commutator of the Laplacian `Δ` with multiplication by a scalar `C²` function `f` is a
-first-order operator: by the Leibniz rule `ContDiffAt.laplacian_fun_smul`,
+The commutator of the Laplacian $`\Delta` with multiplication by a scalar $`C^2` function $`f` is a
+first-order operator: by the Leibniz rule {name}`ContDiffAt.laplacian_fun_smul`,
 
-`Δ (f g) - f Δg = (Δf) g + 2 ∂_{∇f} g`.
+$`\Delta(fg) - f\,\Delta g = (\Delta f)\,g + 2\,\partial_{\nabla f} g`.
 
-Hence, if `‖∇f‖ ≤ K` and `‖g‖ ≤ M`, then for every measure and every `1 ≤ p`,
+Hence, if $`\|\nabla f\| \le K` and $`\|g\| \le M`, then for every measure and every $`1 \le p`,
 
-`‖Δ (f g) - f Δg‖_p ≤ M ‖Δf‖_p + 2 K ‖∇g‖_p`
+$`\|\Delta(fg) - f\,\Delta g\|_p \le M\,\|\Delta f\|_p + 2K\,\|\nabla g\|_p`
 
-(`TauCeti.eLpNorm_laplacian_smul_sub_smul_laplacian_le`): no more than one derivative falls on
-`g`, and no more than two on `f`. This is the Kato–Ponce commutator estimate
-(`TemperedDistribution.exists_besselPotential_smul_eq_and_norm_sub_smul_le`) at `s = 2`, with
-`J²` replaced by `Δ` and with explicit constants.
+({forward}`TauCeti.eLpNorm_laplacian_smul_sub_smul_laplacian_le`): no more than one derivative falls
+on $`g`, and no more than two on $`f`. This is the Kato–Ponce commutator estimate
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.KatoPonce")}`TemperedDistribution.exists_besselPotential_smul_eq_and_norm_sub_smul_le`)
+at $`s = 2`, with $`J^2` replaced by $`\Delta` and with explicit constants.
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
 -/
 
 public section
@@ -42,13 +45,14 @@ open scoped ENNReal Gradient Laplacian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The commutator of the Laplacian with a multiplication.** Let `f : E → ℝ` and `g : E → F`
-be of class `C²`, with `‖∇f‖ ≤ K` and `‖g‖ ≤ M` everywhere. For every measure `μ` and `1 ≤ p`,
-the commutator `Δ (f g) - f Δg = (Δf) g + 2 ∂_{∇f} g` satisfies
+/-- *The commutator of the Laplacian with a multiplication.* Let $`f : E \to \mathbb{R}` and
+$`g : E \to F` be of class $`C^2`, with $`\|\nabla f\| \le K` and $`\|g\| \le M` everywhere. For
+every measure {lean}`μ` and $`1 \le p`, the commutator
+$`\Delta(fg) - f\,\Delta g = (\Delta f)\,g + 2\,\partial_{\nabla f} g` satisfies
 
-`‖Δ (f g) - f Δg‖_p ≤ M ‖Δf‖_p + 2 K ‖∇g‖_p`,
+$`\|\Delta(fg) - f\,\Delta g\|_p \le M\,\|\Delta f\|_p + 2K\,\|\nabla g\|_p`,
 
-the Kato–Ponce estimate at `s = 2` with `J²` replaced by `Δ`. -/
+the Kato–Ponce estimate at $`s = 2` with $`J^2` replaced by $`\Delta`. -/
 theorem eLpNorm_laplacian_smul_sub_smul_laplacian_le {f : E → ℝ} {g : E → F}
     (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g) {K M : ℝ} (hfK : ∀ x, ‖∇ f x‖ ≤ K)
     (hgM : ∀ x, ‖g x‖ ≤ M) {p : ℝ≥0∞} (hp : 1 ≤ p) (μ : Measure E) :

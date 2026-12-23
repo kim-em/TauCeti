@@ -9,34 +9,39 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.InnerProductSpace.Orientation
 import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-adjoint endomorphisms and the Hodge star in dimension four
 
-Let `V` be an oriented real inner product space of dimension four. A skew-adjoint endomorphism,
+Let $`V` be an oriented real inner product space of dimension four. A skew-adjoint endomorphism,
 an infinitesimal rotation, annihilates the volume form when it acts on one argument at a time
-(`Orientation.alternatingDerivation_volumeForm_eq_zero`, in
-`TauCeti.Analysis.InnerProductSpace.Orientation`).
+({name}`Orientation.alternatingDerivation_volumeForm_eq_zero`, in
+{module}`TauCeti.Analysis.InnerProductSpace.Orientation`).
 This file draws the consequences for the Hodge star of two-forms.
 
-The Hodge dual of a two-form `F` with values in a vector space is given in an orthonormal basis
-`(eₖ)` by `(⋆F)(u ∧ w) = ½ ∑ₖ ∑ₗ vol(u, w, eₖ, eₗ) F(eₖ ∧ eₗ)`
-(`Orientation.vectorFormHodgeStar_apply_ιMulti_two`). Two facts about this frame expression hold
-for an arbitrary bilinear map `Θ` in place of `F`:
+The Hodge dual of a two-form $`F` with values in a vector space is given in an orthonormal basis
+$`(e_k)` by
+$`(\star F)(u \wedge w) = \frac{1}{2} \sum_k \sum_l \operatorname{vol}(u, w, e_k, e_l) F(e_k \wedge e_l)`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.HodgeStar.Bianchi")}`Orientation.vectorFormHodgeStar_apply_ιMulti_two`).
+Two facts about this frame expression hold for an arbitrary bilinear map $`\Theta` in place of $`F`:
 
-* the frame expression of `Θ` is the bilinear map with the given values on the basis, which may
-  be any basis `(eₖ)` (`Orientation.apply_eq_sum_sum_volumeForm_smul`): a bilinear map `Φ` with
-  `Φ(eᵢ, eⱼ) = ∑ₖ ∑ₗ vol(eᵢ, eⱼ, eₖ, eₗ) cₖₗ` satisfies `Φ(u, w) = ∑ₖ ∑ₗ vol(u, w, eₖ, eₗ) cₖₗ` for
-  all `u`, `w`;
-* it commutes with the derivation action of a skew-adjoint `A`, which applies `A` to one argument
-  at a time (`Orientation.sum_sum_volumeForm_smul_add_eq_sum_sum_add_smul`):
-  `∑ₖ ∑ₗ vol(u, w, eₖ, eₗ) (Θ(A eₖ, eₗ) + Θ(eₖ, A eₗ)) =
-    ∑ₖ ∑ₗ (vol(A u, w, eₖ, eₗ) + vol(u, A w, eₖ, eₗ)) Θ(eₖ, eₗ)`.
+* the frame expression of $`\Theta` is the bilinear map with the given values on the basis, which
+  may be any basis $`(e_k)` ({forward}`Orientation.apply_eq_sum_sum_volumeForm_smul`): a bilinear
+  map $`\Phi` with $`\Phi(e_i, e_j) = \sum_k \sum_l \operatorname{vol}(e_i, e_j, e_k, e_l) c_{kl}`
+  satisfies $`\Phi(u, w) = \sum_k \sum_l \operatorname{vol}(u, w, e_k, e_l) c_{kl}` for all $`u`,
+  $`w`;
+* it commutes with the derivation action of a skew-adjoint $`A`, which applies $`A` to one argument
+  at a time ({forward}`Orientation.sum_sum_volumeForm_smul_add_eq_sum_sum_add_smul`):
+  $`\sum_k \sum_l \operatorname{vol}(u, w, e_k, e_l) (\Theta(A e_k, e_l) + \Theta(e_k, A e_l)) = \sum_k \sum_l (\operatorname{vol}(A u, w, e_k, e_l) + \operatorname{vol}(u, A w, e_k, e_l)) \Theta(e_k, e_l)`.
 
 The second fact is the pointwise reason why the covariant derivative of a metric-compatible
 connection commutes with the Hodge star: in an orthonormal frame, such a connection differentiates
 the frame by a skew-adjoint endomorphism. It is the frame form of the commutation of the Hodge star
-with skew-adjoint derivations (`Orientation.hodgeStar_lieMap`).
+with skew-adjoint derivations
+({name (scope := "TauCeti.Analysis.InnerProductSpace.HodgeStar.Isometry")}`Orientation.hodgeStar_lieMap`).
 -/
 
 public section
@@ -54,7 +59,7 @@ section Four
 
 variable {ι : Type*} [Fintype ι] [Fact (finrank ℝ V = 4)] (o : Orientation ℝ V (Fin 4))
 
-/-- The volume of four vectors as a linear function of the vector in slot `i`. -/
+/-- The volume of four vectors as a linear function of the vector in slot {lean}`i`. -/
 private def volumeSlot (v : Fin 4 → V) (i : Fin 4) : V →ₗ[ℝ] ℝ :=
   o.volumeForm.toMultilinearMap.toLinearMap v i
 
@@ -67,7 +72,8 @@ private theorem volumeForm_eq_volumeSlot_one (u w c d : V) :
   rw [volumeSlot_apply, Matrix.update_vec4_one]
 
 /-- A bilinear map whose values on a basis are given by the frame expression
-`Φ(eᵢ, eⱼ) = ∑ₖ ∑ₗ vol(eᵢ, eⱼ, eₖ, eₗ) cₖₗ` is given by the same expression on all vectors. -/
+$`\Phi(e_i, e_j) = \sum_k \sum_l \operatorname{vol}(e_i, e_j, e_k, e_l) c_{kl}` is given by the same
+expression on all vectors. -/
 theorem apply_eq_sum_sum_volumeForm_smul (b : Basis ι ℝ V) (Φ : V →ₗ[ℝ] V →ₗ[ℝ] W) (c : ι → ι → W)
     (h : ∀ i j, Φ (b i) (b j) = ∑ k, ∑ l, o.volumeForm ![b i, b j, b k, b l] • c k l)
     (u w : V) : Φ u w = ∑ k, ∑ l, o.volumeForm ![u, w, b k, b l] • c k l := by
@@ -94,8 +100,8 @@ private theorem volumeSlot_three_apply (u w c p : V) :
     volumeSlot o ![u, w, c, 0] 3 p = o.volumeForm ![u, w, c, p] := by
   rw [volumeSlot_apply, Matrix.update_vec4_three]
 
-/-- A skew-adjoint `A` acting on the four arguments of the volume form one at a time sums to zero,
-written for the arguments `(u, w, c, d)`. -/
+/-- A skew-adjoint {lean}`A` acting on the four arguments of the volume form one at a time sums to
+zero, written for the arguments $`(u, w, c, d)`. -/
 private theorem volumeForm_add_volumeForm_eq_neg {A : V →ₗ[ℝ] V}
     (hA : ∀ u w, ⟪A u, w⟫ = -⟪u, A w⟫) (u w c d : V) :
     o.volumeForm ![A u, w, c, d] + o.volumeForm ![u, A w, c, d] =
@@ -106,12 +112,12 @@ private theorem volumeForm_add_volumeForm_eq_neg {A : V →ₗ[ℝ] V}
     Matrix.update_vec4_two, Matrix.update_vec4_three] at h
   linarith
 
-/-- **The frame expression of the Hodge dual commutes with skew-adjoint derivations.** For a
-skew-adjoint endomorphism `A`, an orthonormal basis `(eₖ)` and a bilinear map `Θ`,
-`∑ₖ ∑ₗ vol(u, w, eₖ, eₗ) (Θ(A eₖ, eₗ) + Θ(eₖ, A eₗ)) =
-  ∑ₖ ∑ₗ (vol(A u, w, eₖ, eₗ) + vol(u, A w, eₖ, eₗ)) Θ(eₖ, eₗ)`. For a two-form `Θ` the left side is
-twice the Hodge dual of `Θ ∘ A`, with `A` acting as a derivation on two-vectors, evaluated on
-`u ∧ w`, and the right side is twice the Hodge dual of `Θ` evaluated on `A u ∧ w + u ∧ A w`. -/
+/-- *The frame expression of the Hodge dual commutes with skew-adjoint derivations.* For a
+skew-adjoint endomorphism {lean}`A`, an orthonormal basis $`(e_k)` and a bilinear map {lean}`Θ`,
+$`\sum_k \sum_l \operatorname{vol}(u, w, e_k, e_l) (\Theta(A e_k, e_l) + \Theta(e_k, A e_l)) = \sum_k \sum_l (\operatorname{vol}(A u, w, e_k, e_l) + \operatorname{vol}(u, A w, e_k, e_l)) \Theta(e_k, e_l)`.
+For a two-form {lean}`Θ` the left side is twice the Hodge dual of $`\Theta \circ A`, with {lean}`A`
+acting as a derivation on two-vectors, evaluated on $`u \land w`, and the right side is twice the
+Hodge dual of {lean}`Θ` evaluated on $`A u \land w + u \land A w`. -/
 theorem sum_sum_volumeForm_smul_add_eq_sum_sum_add_smul
     (b : OrthonormalBasis ι ℝ V) {A : V →ₗ[ℝ] V} (hA : ∀ u w, ⟪A u, w⟫ = -⟪u, A w⟫)
     (Θ : V →ₗ[ℝ] V →ₗ[ℝ] W) (u w : V) :

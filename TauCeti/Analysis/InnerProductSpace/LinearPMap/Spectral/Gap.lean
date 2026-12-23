@@ -9,33 +9,38 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 public import Mathlib.Analysis.CStarAlgebra.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Resolvent
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.SpectralMapping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of self-adjoint partial linear maps across a spectral gap
 
-Let `A` be a self-adjoint partial linear map on a complex Hilbert space, and suppose that its
-spectrum avoids the real interval `(c - s, c + s)` for some `s > 0`. Then `c` is a resolvent
-point and `‖R(c)‖ ≤ s⁻¹`; equivalently, `s ‖x‖ ≤ ‖c • x - A x‖` on the domain of `A`.
+Let $`A` be a self-adjoint partial linear map on a complex Hilbert space, and suppose that its
+spectrum avoids the real interval $`(c - s, c + s)` for some $`s > 0`. Then $`c` is a resolvent
+point and $`\|R(c)\| \le s^{-1}`; equivalently, $`s \|x\| \le \|c \cdot x - A x\|` on the domain of
+$`A`.
 
-The resolvent `R(c)` is a bounded self-adjoint operator, so its norm is its spectral radius. A
-nonzero spectral value `μ` of `R(c)` corresponds to the spectral value `c - μ⁻¹` of `A`, which
-is real because `A` is self-adjoint; the gap forces `|μ⁻¹| ≥ s`, that is `|μ| ≤ s⁻¹`.
+The resolvent $`R(c)` is a bounded self-adjoint operator, so its norm is its spectral radius. A
+nonzero spectral value $`\mu` of $`R(c)` corresponds to the spectral value $`c - \mu^{-1}` of $`A`,
+which is real because $`A` is self-adjoint; the gap forces $`|\mu^{-1}| \ge s`, that is
+$`|\mu| \le s^{-1}`.
 
 This runs in the opposite direction to the lower-bound criterion
-`IsSelfAdjoint.norm_resolvent_le_of_norm_le`, which produces a resolvent bound from a lower bound
-for the shift. Such shifted inverses turn spectral separation into the operator estimates used in
-perturbation bounds for spectral subspaces.
+{name}`IsSelfAdjoint.norm_resolvent_le_of_norm_le`, which produces a resolvent bound from a lower
+bound for the shift. Such shifted inverses turn spectral separation into the operator estimates used
+in perturbation bounds for spectral subspaces.
 
 ## Main results
 
-* `IsSelfAdjoint.norm_resolvent_le_of_spectrum_gap`: if the spectrum avoids `(c - s, c + s)`, then
-  `‖R(c)‖ ≤ s⁻¹`.
-* `IsSelfAdjoint.mul_norm_le_norm_smul_sub_of_spectrum_gap`: under the same hypothesis,
-  `s ‖x‖ ≤ ‖c • x - A x‖` for every `x` in the domain.
+* {forward}`IsSelfAdjoint.norm_resolvent_le_of_spectrum_gap`: if the spectrum avoids
+  $`(c - s, c + s)`, then $`\|R(c)\| \le s^{-1}`.
+* {forward}`IsSelfAdjoint.mul_norm_le_norm_smul_sub_of_spectrum_gap`: under the same hypothesis,
+  $`s \|x\| \le \|c \cdot x - A x\|` for every $`x` in the domain.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Chapter VIII.
 -/
 
@@ -48,8 +53,8 @@ open _root_.LinearPMap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   {A : E →ₗ.[ℂ] E} {c s : ℝ}
 
-/-- If the spectrum of a self-adjoint partial linear map avoids `(c - s, c + s)`, then every
-spectral value of the resolvent `R(c)` has modulus at most `s⁻¹`. -/
+/-- If the spectrum of a self-adjoint partial linear map avoids $`(c - s, c + s)`, then every
+spectral value of the resolvent $`R(c)` has modulus at most $`s^{-1}`. -/
 private theorem norm_le_of_mem_spectrum_resolvent (hA : IsSelfAdjoint A) (hs : 0 < s)
     (hgap : ∀ t : ℝ, |t - c| < s → (t : ℂ) ∉ A.spectrum) (hc : (c : ℂ) ∈ A.continuousResolventSet)
     {μ : ℂ} (hμ : μ ∈ spectrum ℂ (A.resolvent (c : ℂ))) : ‖μ‖ ≤ s⁻¹ := by
@@ -75,10 +80,10 @@ private theorem norm_le_of_mem_spectrum_resolvent (hA : IsSelfAdjoint A) (hs : 0
     refine hA.mem_continuousResolventSet_of_im_ne_zero ?_
     simpa using him
 
-/-- **Resolvent bound across a spectral gap.** If the spectrum of a self-adjoint partial linear
-map on a complex Hilbert space avoids the real interval `(c - s, c + s)` with `s > 0`, then the
-resolvent at `c` has norm at most `s⁻¹`. The point `c` itself is a resolvent point, since it lies
-in the gap. -/
+/-- *Resolvent bound across a spectral gap.* If the spectrum of a self-adjoint partial linear map on
+a complex Hilbert space avoids the real interval $`(c - s, c + s)` with $`s > 0`, then the resolvent
+at {lean}`c` has norm at most $`s^{-1}`. The point {lean}`c` itself is a resolvent point, since it
+lies in the gap. -/
 theorem _root_.IsSelfAdjoint.norm_resolvent_le_of_spectrum_gap (hA : IsSelfAdjoint A)
     (hs : 0 < s) (hgap : ∀ t : ℝ, |t - c| < s → (t : ℂ) ∉ A.spectrum) :
     ‖A.resolvent (c : ℂ)‖ ≤ s⁻¹ := by
@@ -96,9 +101,9 @@ theorem _root_.IsSelfAdjoint.norm_resolvent_le_of_spectrum_gap (hA : IsSelfAdjoi
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal hμ'
 
-/-- **Lower bound across a spectral gap.** If the spectrum of a self-adjoint partial linear map on
-a complex Hilbert space avoids the real interval `(c - s, c + s)` with `s > 0`, then the shift
-`c - A` is bounded below by `s` on the domain. -/
+/-- *Lower bound across a spectral gap.* If the spectrum of a self-adjoint partial linear map on
+a complex Hilbert space avoids the real interval $`(c - s, c + s)` with $`s > 0`, then the shift
+$`c - A` is bounded below by {lean}`s` on the domain. -/
 theorem _root_.IsSelfAdjoint.mul_norm_le_norm_smul_sub_of_spectrum_gap (hA : IsSelfAdjoint A)
     (hs : 0 < s) (hgap : ∀ t : ℝ, |t - c| < s → (t : ℂ) ∉ A.spectrum) (x : A.domain) :
     s * ‖(x : E)‖ ≤ ‖(c : ℂ) • (x : E) - A x‖ := by

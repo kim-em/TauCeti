@@ -16,24 +16,29 @@ set_option doc.verso true
 
 Embedding a real inner product space $`H` isometrically into its $`L^2` complexification
 {forward_lean (ns := TauCeti.FullFockSpace)}`WithLp 2 (Complexification H)` via
-{name}`WithLp.complexificationOfRealₗᵢ` applied to $`H` attaches to each vector $`h : H` the bounded self-adjoint _real
-field operator_ $`\operatorname{realField}(h) = \operatorname{field}(\mathbb{C}, \operatorname{complexificationOfReal}(H, h))` on the
-complex Hilbert space $`\operatorname{FullFockSpace}(\mathbb{C}, \operatorname{WithLp}(2, \operatorname{Complexification}(H)))`.
+{name}`WithLp.complexificationOfRealₗᵢ` applied to $`H` attaches to each vector $`h : H` the bounded
+self-adjoint _real field operator_
+$`\operatorname{realField}(h) = \operatorname{field}(\mathbb{C}, \operatorname{complexificationOfReal}(H, h))`
+on the complex Hilbert space
+$`\operatorname{FullFockSpace}(\mathbb{C}, \operatorname{WithLp}(2, \operatorname{Complexification}(H)))`.
 
 Both $`\operatorname{field}(\mathbb{C})` and
 {forward (full := TauCeti.FullFockSpace.realField)}`FullFockSpace.realField` are
 $`\mathbb{R}`-linear (while $`\operatorname{field}(\mathbb{C})` is not $`\mathbb{C}`-linear because
 annihilation is conjugate-linear). Starting from a real inner product space $`H`,
 {forward (full := TauCeti.FullFockSpace.realField)}`realField` bundles into the continuous
-$`\mathbb{R}`-linear map `FullFockSpace.realFieldCLM H` of exact pointwise operator norm
-$`\|\operatorname{realField}(h)\| = 2 \|h\|`, and its second vacuum moments reproduce the real inner product:
-$`\operatorname{vacuumState}(\mathbb{C}, \_)(\operatorname{realField}(h) \cdot \operatorname{realField}(k)) = \langle h, k\rangle_{\mathbb{R}}`. No completeness assumption on $`H`
-is needed.
+$`\mathbb{R}`-linear map
+{forward_lean (ns := TauCeti)}`FullFockSpace.realFieldCLM H` of exact pointwise operator norm
+$`\|\operatorname{realField}(h)\| = 2 \|h\|`, and its second vacuum moments reproduce the real inner
+product:
+$`\operatorname{vacuumState}(\mathbb{C}, \_)(\operatorname{realField}(h) \cdot \operatorname{realField}(k)) = \langle h, k\rangle_{\mathbb{R}}`.
+No completeness assumption on $`H` is needed.
 
 ## Main definitions
 
 * {forward}`TauCeti.FullFockSpace.realField`: the self-adjoint real field operator on
-  $`\operatorname{FullFockSpace}(\mathbb{C}, \operatorname{WithLp}(2, \operatorname{Complexification}(H)))` attached to $`h : H`.
+  $`\operatorname{FullFockSpace}(\mathbb{C}, \operatorname{WithLp}(2, \operatorname{Complexification}(H)))`
+  attached to $`h : H`.
 * {forward}`TauCeti.FullFockSpace.realFieldCLM`:
   {forward (full := TauCeti.FullFockSpace.realField)}`realField` bundled as a continuous
   $`\mathbb{R}`-linear map into bounded operators on
@@ -179,7 +184,9 @@ theorem vacuumState_realField (h : H) :
     vacuumState ℂ (WithLp 2 (Complexification H)) (realField h) = 0 := by
   simp
 
-/-- Second vacuum moment of real field operators: $`\omega_\Omega(\operatorname{realField}(h) \cdot \operatorname{realField}(k)) = \langle h, k\rangle_{\mathbb{R}}`. -/
+/-- Second vacuum moment of real field operators:
+$`\omega_\Omega(\operatorname{realField}(h) \cdot \operatorname{realField}(k)) = \langle h, k\rangle_{\mathbb{R}}`.
+-/
 theorem vacuumState_realField_mul_realField (h k : H) :
     vacuumState ℂ (WithLp 2 (Complexification H)) (realField h * realField k) =
       (⟪h, k⟫_ℝ : ℂ) := by

@@ -13,35 +13,40 @@ import TauCeti.Analysis.LocallyConvex.WeakSpace.Basic
 import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
 import TauCeti.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krasnosel'skii–Mann iteration
 
-Let `T` be a nonexpansive map of a closed convex subset `D` of a real Hilbert space into itself,
-with a fixed point in `D`. The Krasnosel'skii–Mann iteration with relaxation parameters
-`θ n ∈ [0, 1]` is `x (n + 1) = x n + θ n • (T (x n) - x n)`. If `∑ θ n * (1 - θ n)` diverges and
-`x 0 ∈ D`, then the iterates are Fejér monotone with respect to the fixed points of `T` in `D`,
-the residuals `T (x n) - x n` tend to zero, and `x n` converges weakly to a fixed point of `T`
-in `D`. Weak convergence is convergence of `toWeakSpace ℝ E ∘ x` in Mathlib's weak topology
-`WeakSpace ℝ E`.
+Let $`T` be a nonexpansive map of a closed convex subset $`D` of a real Hilbert space into itself,
+with a fixed point in $`D`. The Krasnosel'skii–Mann iteration with relaxation parameters
+$`\theta n \in [0, 1]` is $`x(n + 1) = x(n) + \theta(n) \cdot (T(x(n)) - x(n))`. If
+$`\sum_n \theta(n) (1 - \theta(n))` diverges and $`x 0 \in D`, then the iterates are Fejér monotone
+with respect to the fixed points of $`T` in $`D`, the residuals $`T(x(n)) - x(n)` tend to zero, and
+$`x(n)` converges weakly to a fixed point of $`T` in $`D`. Weak convergence is convergence of
+$`\operatorname{toWeakSpace}(\mathbb{R}, E) \circ x` in Mathlib's weak topology
+$`\operatorname{WeakSpace}(\mathbb{R}, E)`.
 
-The limit is identified by the demiclosedness principle: a weak limit `z ∈ D` of a sequence in
-`D` along which the residual of a nonexpansive map tends to zero is a fixed point.
+The limit is identified by the demiclosedness principle: a weak limit $`z \in D` of a sequence in
+$`D` along which the residual of a nonexpansive map tends to zero is a fixed point.
 
 ## Main results
 
-* `LipschitzOnWith.apply_eq_self_of_tendsto_toWeakSpace`: the demiclosedness principle for a
-  map that is nonexpansive on a set `D`, in a real or complex inner product space.
-* `TauCeti.krasnoselskiiMann`: Fejér monotonicity, vanishing residuals and weak convergence to a
-  fixed point of the Krasnosel'skii–Mann iteration.
+* {forward}`LipschitzOnWith.apply_eq_self_of_tendsto_toWeakSpace`: the demiclosedness principle for
+  a map that is nonexpansive on a set $`D`, in a real or complex inner product space.
+* {forward}`TauCeti.krasnoselskiiMann`: Fejér monotonicity, vanishing residuals and weak convergence
+  to a fixed point of the Krasnosel'skii–Mann iteration.
 
 ## References
 
 * H. H. Bauschke and P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
   Spaces*, 2nd ed., CMS Books in Mathematics, Springer, 2017, Theorem 5.15, pp. 96–97.
-* The proofs are adapted from B. Braams, `lean-NASC`,
-  `NASC/Optimization/FirstOrderAndNewton.lean` (`exists_weakLimit_krasnoselskiiMann` and its
-  helpers), <https://github.com/bjbraams/lean-NASC>.
+* The proofs are adapted from B. Braams,
+  [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), the file FirstOrderAndNewton.lean in
+  the NASC/Optimization directory (the source's weak-limit theorem for the Krasnosel'skii–Mann
+  iteration and its helpers), {url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -53,9 +58,10 @@ section Demiclosed
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **Demiclosedness principle.** Let `T` be nonexpansive on a set `D` of an inner product space,
-`u` a sequence in `D` converging weakly to a point `z ∈ D`, and suppose the residuals
-`T (u n) - u n` tend to zero in norm. Then `z` is a fixed point of `T`. -/
+/-- *Demiclosedness principle.* Let {lean}`T` be nonexpansive on a set {lean}`D` of an inner product
+space, {lean}`u` a sequence in {lean}`D` converging weakly to a point $`z \in D`, and suppose the
+residuals {lean}`fun n ↦ T (u n) - u n` tend to zero in norm. Then {lean}`z` is a fixed point of
+{lean}`T`. -/
 theorem LipschitzOnWith.apply_eq_self_of_tendsto_toWeakSpace {T : E → E} {D : Set E}
     (hT : LipschitzOnWith 1 T D) {u : ℕ → E} (hu : ∀ n, u n ∈ D) {z : E} (hz : z ∈ D)
     (hres : Tendsto (fun n ↦ T (u n) - u n) atTop (𝓝 0))
@@ -99,9 +105,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- One Krasnosel'skii–Mann step `x + t • (T x - x)` with `t ≥ 0` toward the image of a map that
-does not increase the distance from `x` to `p` decreases the squared distance to `p` by
-`t * (1 - t) * ‖T x - x‖ ^ 2`. -/
+/-- One Krasnosel'skii–Mann step {lean}`x + t • (T x - x)` with $`t \ge 0` toward the image of a map
+that does not increase the distance from {lean}`x` to {lean}`p` decreases the squared distance to
+{lean}`p` by {lean}`t * (1 - t) * ‖T x - x‖ ^ 2`. -/
 private theorem norm_kmStep_sub_sq_le {T : E → E} {x p : E} (h : ‖T x - p‖ ≤ ‖x - p‖) {t : ℝ}
     (ht : 0 ≤ t) :
     ‖x + t • (T x - x) - p‖ ^ 2 ≤ ‖x - p‖ ^ 2 - t * (1 - t) * ‖T x - x‖ ^ 2 := by
@@ -113,7 +119,7 @@ private theorem norm_kmStep_sub_sq_le {T : E → E} {x p : E} (h : ‖T x - p‖
   nlinarith [pow_le_pow_left₀ (norm_nonneg _) h 2]
 
 /-- The residual of a nonexpansive map does not increase along a Krasnosel'skii–Mann step with
-`t ∈ [0, 1]` inside a convex set mapped into itself. -/
+$`t \in [0, 1]` inside a convex set mapped into itself. -/
 private theorem norm_kmStep_residual_le {T : E → E} {D : Set E} (hDc : Convex ℝ D)
     (hTD : MapsTo T D D) (hT : LipschitzOnWith 1 T D) {x : E} (hx : x ∈ D) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -130,8 +136,8 @@ private theorem norm_kmStep_residual_le {T : E → E} {D : Set E} (hDc : Convex 
         rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr ht.2)]
     _ = ‖T x - x‖ := by ring
 
-/-- The Krasnosel'skii–Mann iterates stay in `D`, are Fejér monotone with respect to the fixed
-points of `T` in `D`, and have residuals `T (x n) - x n` tending to zero. -/
+/-- The Krasnosel'skii–Mann iterates stay in {lean}`D`, are Fejér monotone with respect to the fixed
+points of {lean}`T` in {lean}`D`, and have residuals $`T(x(n)) - x(n)` tending to zero. -/
 private theorem krasnoselskiiMann_fejer_residual {D : Set E} (hDc : Convex ℝ D) {T : E → E}
     (hTD : MapsTo T D D) (hT : LipschitzOnWith 1 T D) (hfix : ∃ y ∈ D, T y = y) {θ : ℕ → ℝ}
     (hθ : ∀ n, θ n ∈ Icc (0 : ℝ) 1) (hdiv : ¬ Summable fun n ↦ θ n * (1 - θ n)) {x : ℕ → E}
@@ -172,11 +178,12 @@ private theorem krasnoselskiiMann_fejer_residual {D : Set E} (hDc : Convex ℝ D
 
 variable [CompleteSpace E]
 
-/-- **The Krasnosel'skii–Mann iteration.** Let `D` be a closed convex subset of a real Hilbert
-space and `T` a map of `D` into itself, nonexpansive on `D`, with a fixed point in `D`. Let
-`θ n ∈ [0, 1]` with `∑ θ n * (1 - θ n)` divergent, and let `x (n + 1) = x n + θ n • (T (x n) - x n)`
-with `x 0 ∈ D`. Then `x` is Fejér monotone with respect to the fixed points of `T` in `D`, the
-residuals `T (x n) - x n` tend to zero, and `x` converges weakly to a fixed point of `T` in `D`
+/-- *The Krasnosel'skii–Mann iteration.* Let {lean}`D` be a closed convex subset of a real Hilbert
+space and {lean}`T` a map of {lean}`D` into itself, nonexpansive on {lean}`D`, with a fixed point in
+{lean}`D`. Let $`\theta n \in [0, 1]` with $`\sum_n \theta(n) (1 - \theta(n))` divergent, and let
+$`x(n + 1) = x(n) + \theta(n) \cdot (T(x(n)) - x(n))` with {lean}`x 0 ∈ D`. Then {lean}`x` is Fejér
+monotone with respect to the fixed points of {lean}`T` in {lean}`D`, the residuals $`T(x(n)) - x(n)`
+tend to zero, and {lean}`x` converges weakly to a fixed point of {lean}`T` in {lean}`D`
 (Bauschke–Combettes, Theorem 5.15). -/
 theorem krasnoselskiiMann {D : Set E} (hD : IsClosed D) (hDc : Convex ℝ D) {T : E → E}
     (hTD : MapsTo T D D) (hT : LipschitzOnWith 1 T D) (hfix : ∃ y ∈ D, T y = y) {θ : ℕ → ℝ}

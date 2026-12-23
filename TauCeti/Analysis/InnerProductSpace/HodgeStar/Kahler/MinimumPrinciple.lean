@@ -7,66 +7,76 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.LowerEnvelope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimum principle for the Hermitian part of a field of two-forms
 
-Let `V` be a finite-dimensional real inner product space with an almost complex structure `J`, and
-let `F : E → ⋀² V` be a field of two-vectors on a finite-dimensional real inner product space `E`,
-such as the curvature `i F_a` of a connection read in a flat chart. Its Hermitian part
-`B_x(v, w) = (F x (v, J w) + F x (w, J v)) / 2` (`TauCeti.AlmostComplexStructure.hermitianForm`)
-is a field of symmetric bilinear forms, and a lower bound `B ≥ -C g` controls the anti-self-dual
-part of `F` in dimension four
-(`TauCeti.AlmostComplexStructure.norm_smul_sub_hodgeStar_le_of_forall_le_hermitianForm_apply_self`).
+Let $`V` be a finite-dimensional real inner product space with an almost complex structure $`J`, and
+let $`F \colon E \to \Lambda^2 V` be a field of two-vectors on a finite-dimensional real inner
+product space $`E`, such as the curvature $`i F_a` of a connection read in a flat chart. Its
+Hermitian part $`B_x(v, w) = (F(x)(v, J w) + F(x)(w, J v)) / 2`
+({name}`TauCeti.AlmostComplexStructure.hermitianForm`) is a field of symmetric bilinear forms, and a
+lower bound $`B \ge -C g` controls the anti-self-dual part of $`F` in dimension four
+({name}`TauCeti.AlmostComplexStructure.norm_smul_sub_hodgeStar_le_of_forall_le_hermitianForm_apply_self`).
 For the curvature of large-parameter Seiberg–Witten solutions this gives Taubes's refined bound
-`|F_a⁻| ≤ (r / (4 √2)) w₊ + C` (`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le`).
+$`|F_a^-| \le (r / (4 \sqrt{2})) w_+ + C`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature")}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le`).
 
-This file proves the lower bound on `B` by the minimum principle for its least eigenvalue
-(`TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`). Over a compact set
-`K`, if `B ≥ m` on unit vectors over `frontier K`, and at each interior point `x` and each unit
-vector `v` minimizing `B_x(w, w)` over the unit sphere with `B_x(v, v) < min m (-k / c₀)` there
-are a local unit section `w` through `v`, `C²` at `x`, and a drift vector `b` satisfying the
-barrier inequality
+This file proves the lower bound on $`B` by the minimum principle for its least eigenvalue
+({name}`TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`). Over a compact
+set $`K`, if $`B \ge m` on unit vectors over $`\operatorname{frontier}(K)`, and at each interior
+point $`x` and each unit vector $`v` minimizing $`B_x(w, w)` over the unit sphere with
+$`B_x(v, v) < \min m (-k / c_0)` there are a local unit section $`w` through $`v`, $`C^2` at $`x`,
+and a drift vector $`b` satisfying the barrier inequality
 
-`Δ (B_· (w ·, w ·)) x + D (B_· (w ·, w ·)) x b ≤ c x · B_x(v, v) + k`,  `c x ≥ c₀ > 0`,  `k ≥ 0`,
+$`\Delta (B_\cdot(w(\cdot), w(\cdot)))(x) + D(B_\cdot(w(\cdot), w(\cdot)))(x)(b) \le c(x) \cdot B_x(v, v) + k`,
+$`c x \ge c_0 > 0`, $`k \ge 0`,
 
-then `B_x(v, v) ≥ min m (-k / c₀) ‖v‖²` throughout `K` (the theorem
-`min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul_add` in the namespace
-`TauCeti.AlmostComplexStructure`).
-The barrier inequality is only required at minimizing unit vectors, that is at eigenvectors for the
-least eigenvalue of `B_x`; no regularity of that eigenvalue across eigenvalue crossings is needed.
-Here `J` is a fixed almost complex structure on the fiber `V`, as after trivializing by a unitary
-frame, and `w` may be any `C²` local unit section through `v`, for instance one that is constant in
-that trivialization.
-The regularity hypotheses are on `F` itself: continuity on `K`, and `C²` regularity at the interior
-points where the least eigenvalue drops below `min m (-k / c₀)`.
+then $`B_x(v, v) \ge \min(m, -k / c_0) \|v\|^2` throughout $`K` (the theorem
+{forward (full := TauCeti.AlmostComplexStructure.min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul_add)}`min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul_add`
+in the namespace {name}`TauCeti.AlmostComplexStructure`). The barrier inequality is only required at
+minimizing unit vectors, that is at eigenvectors for the least eigenvalue of $`B_x`; no regularity
+of that eigenvalue across eigenvalue crossings is needed. Here $`J` is a fixed almost complex
+structure on the fiber $`V`, as after trivializing by a unitary frame, and $`w` may be any $`C^2`
+local unit section through $`v`, for instance one that is constant in that trivialization. The
+regularity hypotheses are on $`F` itself: continuity on $`K`, and $`C^2` regularity at the interior
+points where the least eigenvalue drops below $`\min m (-k / c_0)`.
 
 The weak form (the theorem
-`mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_nonpos` in the same namespace)
-asks, at minimizing unit vectors `v` with `B_x(v, v) < m`, only for
-`Δ (B_· (w ·, w ·)) x + D (B_· (w ·, w ·)) x b ≤ 0` with a drift vector `‖b‖ ≤ β`, and concludes
-`B_x(v, v) ≥ m ‖v‖²` on `K`. It covers barrier inequalities
-`Δ (B_· (w ·, w ·)) ≤ c · B_x(v, v)` whose coefficient `c ≥ 0` may vanish, at the level `m ≤ 0`.
+{forward (full := TauCeti.AlmostComplexStructure.mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_nonpos)}`mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_nonpos`
+in the same namespace) asks, at minimizing unit vectors $`v` with $`B_x(v, v) < m`, only for
+$`\Delta (B_\cdot(w(\cdot), w(\cdot)))(x) + D(B_\cdot(w(\cdot), w(\cdot)))(x)(b) \le 0` with a drift
+vector $`\|b\| \le \beta`, and concludes $`B_x(v, v) \ge m \|v\|^2` on $`K`. It covers barrier
+inequalities $`\Delta (B_\cdot(w(\cdot), w(\cdot))) \le c \cdot B_x(v, v)` whose coefficient
+$`c \ge 0` may vanish, at the level $`m \le 0`.
 
-The positive lower bound `c₀` on the potential cannot be met where `c` vanishes, as at the zeros of
-the section `α` in the barrier inequality `Δ B(v, v) = (r / 2) |α|² B(v, v) - r |∇_v α|²` of the
-flat limits. The weak form with a nonnegative potential
-`min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul` only asks `c x ≥ 0`,
-with `k = 0` and drift vectors of bounded norm, and concludes `B_x(v, v) ≥ min m 0 ‖v‖²`. With a
-source `k ≥ 0` and no drift, on a set `K` inside a ball of radius `R` in a space of dimension `n`,
-the theorem `min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_le_mul_add` asks
-`Δ (B_· (w ·, w ·)) x ≤ c x · B_x(v, v) + k` with `c x ≥ 0` and concludes
-`B_x(v, v) ≥ (min m 0 - k R² / (2 n)) ‖v‖²`.
+The positive lower bound $`c_0` on the potential cannot be met where $`c` vanishes, as at the zeros
+of the section $`\alpha` in the barrier inequality
+$`\Delta B(v, v) = (r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2` of the flat limits. The weak
+form with a nonnegative potential
+{forward (full := TauCeti.AlmostComplexStructure.min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul)}`min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul`
+only asks $`c x \ge 0`, with $`k = 0` and drift vectors of bounded norm, and concludes
+$`B_x(v, v) \ge \min(m, 0) \|v\|^2`. With a source $`k \ge 0` and no drift, on a set $`K` inside a
+ball of radius $`R` in a space of dimension $`n`, the theorem
+{forward (full := TauCeti.AlmostComplexStructure.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_le_mul_add)}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_le_mul_add`
+asks $`\Delta (B_\cdot(w(\cdot), w(\cdot)))(x) \le c(x) \cdot B_x(v, v) + k` with $`c x \ge 0` and
+concludes $`B_x(v, v) \ge (\min(m, 0) - k R^2 / (2 n)) \|v\|^2`.
 
-All four rest on the continuity and regularity of `y ↦ B_y(v y, w y)` along fields of vectors,
-`continuousOn_hermitianForm_apply` and `contDiffAt_hermitianForm_apply` of
-`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian`.
+All four rest on the continuity and regularity of $`y \mapsto B_y(v y, w y)` along fields of
+vectors,
+{name (full := TauCeti.AlmostComplexStructure.continuousOn_hermitianForm_apply)}`continuousOn_hermitianForm_apply`
+and
+{name (full := TauCeti.AlmostComplexStructure.contDiffAt_hermitianForm_apply)}`contDiffAt_hermitianForm_apply`
+of {module}`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, §4.
 -/
 
@@ -79,14 +89,16 @@ namespace TauCeti.AlmostComplexStructure
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The minimum principle for the Hermitian part of a field of two-forms.** Let `F` be continuous
-on a compact set `K`, with Hermitian part `B_x = J.hermitianForm (F x)`. Suppose that
-`B_x(v, v) ≥ m` for `x ∈ frontier K` and unit `v`, and that at each interior point `x` and each
-unit `v` minimizing `B_x(u, u)` over the unit sphere with `B_x(v, v) < min m (-k / c₀)`, `F` is `C²`
-at `x`, `c x ≥ c₀`, and there are a local section `w` of the unit sphere through `v`, `C²` at `x`,
-and a drift vector `b` with `Δ (B_· (w ·, w ·)) x + D (B_· (w ·, w ·)) x b ≤ c x · B_x(v, v) + k`,
-where `c₀ > 0` and `k ≥ 0`. Then `B_x(v, v) ≥ min m (-k / c₀) ‖v‖²` for every `x ∈ K` and every
-`v`. -/
+/-- *The minimum principle for the Hermitian part of a field of two-forms.* Let {lean}`F` be
+continuous on a compact set {lean}`K`, with Hermitian part $`B_x` given by {lean}`J.hermitianForm`
+applied to $`F(x)`. Suppose that $`B_x(v, v) \ge m` for {lean}`x ∈ frontier K` and unit {lean}`v`,
+and that at each interior point {lean}`x` and each unit {lean}`v` minimizing $`B_x(u, u)` over the
+unit sphere with $`B_x(v, v) < \min m (-k / c_0)`, {lean}`F` is $`C^2` at {lean}`x`,
+{lean}`c x ≥ c₀`, and there are a local section $`w` of the unit sphere through {lean}`v`, $`C^2` at
+{lean}`x`, and a drift vector $`b` with
+$`\Delta (B_\cdot(w(\cdot), w(\cdot)))(x) + D(B_\cdot(w(\cdot), w(\cdot)))(x)(b) \le c(x) \cdot B_x(v, v) + k`,
+where $`c_0 > 0` and $`k \ge 0`. Then $`B_x(v, v) \ge \min(m, -k / c_0) \|v\|^2` for every
+$`x \in K` and every {lean}`v`. -/
 theorem min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul_add
     (J : AlmostComplexStructure V) {K : Set E} (hK : IsCompact K) {F : E → ⋀[ℝ]^2 V} {c : E → ℝ}
     {m k c₀ : ℝ} (hc₀ : 0 < c₀) (hk : 0 ≤ k) (hFc : ContinuousOn F K)
@@ -114,14 +126,15 @@ theorem min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_m
     refine ⟨w, hwx, hw, ?_, b, hle⟩
     exact J.contDiffAt_hermitianForm_apply (hFd hx hv hmin hlt) hwd hwd
 
-/-- **The weak minimum principle for the Hermitian part of a field of two-forms.** Let `F` be
-continuous on a compact set `K` in a nontrivial space `E`, with Hermitian part
-`B_x = J.hermitianForm (F x)`. Suppose that `B_x(v, v) ≥ m` for `x ∈ frontier K` and unit `v`, and
-that at each interior point `x` and each unit `v` minimizing `B_x(u, u)` over the unit sphere with
-`B_x(v, v) < m`, `F` is `C²` at `x` and there are a local section `w` of the unit sphere through
-`v`, `C²` at `x`, and a drift vector `b` with `‖b‖ ≤ β` and
-`Δ (B_· (w ·, w ·)) x + D (B_· (w ·, w ·)) x b ≤ 0`. Then `B_x(v, v) ≥ m ‖v‖²` for every `x ∈ K`
-and every `v`. -/
+/-- *The weak minimum principle for the Hermitian part of a field of two-forms.* Let {lean}`F` be
+continuous on a compact set {lean}`K` in a nontrivial space {lean}`E`, with Hermitian part $`B_x`
+given by {lean}`J.hermitianForm` applied to $`F(x)`. Suppose that $`B_x(v, v) \ge m` for
+{lean}`x ∈ frontier K` and unit {lean}`v`, and that at each interior point {lean}`x` and each unit
+{lean}`v` minimizing $`B_x(u, u)` over the unit sphere with $`B_x(v, v) < m`, {lean}`F` is $`C^2` at
+{lean}`x` and there are a local section $`w` of the unit sphere through {lean}`v`, $`C^2` at
+{lean}`x`, and a drift vector $`b` with $`\|b\| \le \beta` and
+$`\Delta (B_\cdot(w(\cdot), w(\cdot)))(x) + D(B_\cdot(w(\cdot), w(\cdot)))(x)(b) \le 0`. Then
+$`B_x(v, v) \ge m \|v\|^2` for every $`x \in K` and every {lean}`v`. -/
 theorem mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_nonpos [Nontrivial E]
     (J : AlmostComplexStructure V) {K : Set E} (hK : IsCompact K) {F : E → ⋀[ℝ]^2 V}
     {m β : ℝ} (hFc : ContinuousOn F K)
@@ -145,15 +158,18 @@ theorem mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_nonpos [
     refine ⟨w, hwx, hw, ?_, b, hb, hle⟩
     exact J.contDiffAt_hermitianForm_apply (hFd hx hv hmin hlt) hwd hwd
 
-/-- **The weak minimum principle for the Hermitian part of a field of two-forms, with a
-nonnegative potential.** Let `F` be continuous on a compact set `K` in a nontrivial space `E`, with
-Hermitian part `B_x = J.hermitianForm (F x)`. Suppose that `B_x(v, v) ≥ m` for `x ∈ frontier K`
-and unit `v`, and that at each interior point `x` and each unit `v` minimizing `B_x(u, u)` over the
-unit sphere with `B_x(v, v) < min m 0`, `F` is `C²` at `x`, `c x ≥ 0`, and there are a local section
-`w` of the unit sphere through `v`, `C²` at `x`, and a drift vector `b` with `‖b‖ ≤ β` and
-`Δ (B_· (w ·, w ·)) x + D (B_· (w ·, w ·)) x b ≤ c x · B_x(v, v)`. Then
-`B_x(v, v) ≥ min m 0 ‖v‖²` for every `x ∈ K` and every `v`. The potential `c` may vanish, as it
-does at the zeros of the section in the barrier inequality of Taubes's curvature estimate. -/
+/-- *The weak minimum principle for the Hermitian part of a field of two-forms, with a nonnegative
+potential.* Let {lean}`F` be continuous on a compact set {lean}`K` in a nontrivial space {lean}`E`,
+with Hermitian part $`B_x` given by {lean}`J.hermitianForm` applied to $`F(x)`. Suppose that
+$`B_x(v, v) \ge m` for {lean}`x ∈ frontier K` and unit {lean}`v`, and that at each interior point
+{lean}`x` and each unit {lean}`v` minimizing $`B_x(u, u)` over the unit sphere with
+$`B_x(v, v) < \min m 0`, {lean}`F` is $`C^2` at {lean}`x`, {lean}`c x ≥ 0`, and there are a local
+section $`w` of the unit sphere through {lean}`v`, $`C^2` at {lean}`x`, and a drift vector $`b` with
+$`\|b\| \le \beta` and
+$`\Delta (B_\cdot(w(\cdot), w(\cdot)))(x) + D(B_\cdot(w(\cdot), w(\cdot)))(x)(b) \le c(x) \cdot B_x(v, v)`.
+Then $`B_x(v, v) \ge \min(m, 0) \|v\|^2` for every $`x \in K` and every {lean}`v`. The potential
+{lean}`c` may vanish, as it does at the zeros of the section in the barrier inequality of Taubes's
+curvature estimate. -/
 theorem min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul
     [Nontrivial E] (J : AlmostComplexStructure V) {K : Set E} (hK : IsCompact K)
     {F : E → ⋀[ℝ]^2 V} {c : E → ℝ} {m β : ℝ} (hFc : ContinuousOn F K)
@@ -181,16 +197,18 @@ theorem min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_m
     refine ⟨w, hwx, hw, ?_, b, hb, hle⟩
     exact J.contDiffAt_hermitianForm_apply (hFd hx hv hmin hlt) hwd hwd
 
-/-- **The weak minimum principle for the Hermitian part of a field of two-forms, with a
-nonnegative potential and a source.** Let `F` be continuous on a compact set `K` lying in the closed
-ball of radius `R` about `y₀` in a nontrivial space `E` of dimension `n`, with Hermitian part
-`B_x = J.hermitianForm (F x)`. Suppose that `B_x(v, v) ≥ m` for `x ∈ frontier K` and unit `v`, and
-that at each interior point `x` and each unit `v` minimizing `B_x(u, u)` over the unit sphere with
-`B_x(v, v) < min m 0`, `F` is `C²` at `x`, `c x ≥ 0`, and there is a local section `w` of the unit
-sphere through `v`, `C²` at `x`, with `Δ (B_· (w ·, w ·)) x ≤ c x · B_x(v, v) + k`, where `k ≥ 0`.
-Then `B_x(v, v) ≥ (min m 0 - k R² / (2 n)) ‖v‖²` for every `x ∈ K` and every `v`. The potential
-`c` may vanish, as at the zeros of the section in the barrier inequality of a forced flat limit,
-where it cannot absorb the source `k`. -/
+/-- *The weak minimum principle for the Hermitian part of a field of two-forms, with a nonnegative
+potential and a source.* Let {lean}`F` be continuous on a compact set {lean}`K` lying in the closed
+ball of radius {lean}`R` about {lean}`y₀` in a nontrivial space {lean}`E` of dimension $`n`, with
+Hermitian part $`B_x` given by {lean}`J.hermitianForm` applied to $`F(x)`. Suppose that
+$`B_x(v, v) \ge m` for {lean}`x ∈ frontier K` and unit {lean}`v`, and that at each interior point
+{lean}`x` and each unit {lean}`v` minimizing $`B_x(u, u)` over the unit sphere with
+$`B_x(v, v) < \min m 0`, {lean}`F` is $`C^2` at {lean}`x`, {lean}`c x ≥ 0`, and there is a local
+section $`w` of the unit sphere through {lean}`v`, $`C^2` at {lean}`x`, with
+$`\Delta (B_\cdot(w(\cdot), w(\cdot)))(x) \le c(x) \cdot B_x(v, v) + k`, where $`k \ge 0`. Then
+$`B_x(v, v) \ge (\min(m, 0) - k R^2 / (2 n)) \|v\|^2` for every $`x \in K` and every {lean}`v`. The
+potential {lean}`c` may vanish, as at the zeros of the section in the barrier inequality of a forced
+flat limit, where it cannot absorb the source {lean}`k`. -/
 theorem min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_le_mul_add [Nontrivial E]
     (J : AlmostComplexStructure V) {K : Set E} (hK : IsCompact K) {y₀ : E} {R : ℝ}
     (hKR : K ⊆ closedBall y₀ R) {F : E → ⋀[ℝ]^2 V} {c : E → ℝ} {m k : ℝ} (hk : 0 ≤ k)

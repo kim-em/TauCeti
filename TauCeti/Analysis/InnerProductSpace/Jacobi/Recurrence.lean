@@ -7,44 +7,53 @@ module
 
 public import Mathlib.LinearAlgebra.Complex.Module
 public import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi difference expression and the polynomials of both kinds
 
-For real sequences `a b : ℕ → ℝ`, the *Jacobi expression* `τ` acts on complex sequences by
-`(τ u)₀ = a₀ u₁ + b₀ u₀` and `(τ u)ₙ₊₁ = aₙ₊₁ uₙ₊₂ + bₙ₊₁ uₙ₊₁ + aₙ uₙ`. The polynomials of the
-first kind `pₙ` and of the second kind `qₙ` satisfy
-`pₙ₊₂ = ((X - bₙ₊₁) pₙ₊₁ - aₙ pₙ) / aₙ₊₁`, with `p₀ = 1`, `p₁ = (X - b₀) / a₀` and `q₀ = 0`,
-`q₁ = 1 / a₀`. This file proves the algebraic identities that relate them.
+For real sequences $`a b : \mathbb{N} \to \mathbb{R}`, the _Jacobi expression_ $`\tau` acts on
+complex sequences by $`(\tau u)_0 = a_0 u_1 + b_0 u_0` and
+$`(\tau u)_{n+1} = a_{n+1} u_{n+2} + b_{n+1} u_{n+1} + a_n u_n`. The polynomials of the first kind
+$`p_n` and of the second kind $`q_n` satisfy
+$`p_{n+2} = ((X - b_{n+1}) p_{n+1} - a_n p_n) / a_{n+1}`, with $`p_0 = 1`, $`p_1 = (X - b_0) / a_0`
+and $`q_0 = 0`, $`q_1 = 1 / a_0`. This file proves the algebraic identities that relate them.
 
 ## Main definitions
 
-* `TauCeti.JacobiMatrix.jacobiSeq`, `TauCeti.JacobiMatrix.jacobiExpr`: the Jacobi expression,
-  as a function of sequences and as a `ℂ`-linear map.
-* `TauCeti.JacobiMatrix.firstKind`, `TauCeti.JacobiMatrix.secondKind`: the polynomials
-  `pₙ` and `qₙ`.
-* `TauCeti.JacobiMatrix.firstKindSeq`, `TauCeti.JacobiMatrix.secondKindSeq`: the sequences
-  `p_z = (pₙ(z))ₙ` and `q_z = (qₙ(z))ₙ` for `z : ℂ`.
-* `TauCeti.JacobiMatrix.wronskian`: the Wronskian `W(γ, β)ₙ = aₙ (γₙ₊₁ βₙ - γₙ βₙ₊₁)`.
+* {forward}`TauCeti.JacobiMatrix.jacobiSeq`, {forward}`TauCeti.JacobiMatrix.jacobiExpr`: the Jacobi
+  expression, as a function of sequences and as a $`\mathbb{C}`-linear map.
+* {forward}`TauCeti.JacobiMatrix.firstKind`, {forward}`TauCeti.JacobiMatrix.secondKind`: the
+  polynomials $`p_n` and $`q_n`.
+* {forward}`TauCeti.JacobiMatrix.firstKindSeq`, {forward}`TauCeti.JacobiMatrix.secondKindSeq`: the
+  sequences $`p_z = (p_n(z))_n` and $`q_z = (q_n(z))_n` for $`z : \mathbb{C}`.
+* {forward}`TauCeti.JacobiMatrix.wronskian`: the Wronskian
+  $`W(\gamma, \beta)_n = a_n (\gamma_{n+1} \beta_n - \gamma_n \beta_{n+1})`.
 
 ## Main statements
 
-* `TauCeti.JacobiMatrix.firstKind_eq_C_mul_monicThreeTerm`,
-  `TauCeti.JacobiMatrix.secondKind_eq_C_mul_corecursive`, and their conjunction
-  `TauCeti.JacobiMatrix.firstKind_eq_monicThreeTerm`: `pₙ = (a₀ ⋯ aₙ₋₁)⁻¹ Pₙ` and
-  `qₙ = (a₀ ⋯ aₙ₋₁)⁻¹ Qₙ`, where `Pₙ = Polynomial.monicThreeTerm b β n`,
-  `Qₙ = Polynomial.corecursive b β n` and `βₖ = aₖ₋₁²`, for every real sequence `a`.
-* `TauCeti.JacobiMatrix.jacobiExpr_firstKindSeq`: `τ p_z = z p_z` and `τ q_z = e₀ + z q_z`
-  when no `aₙ` vanishes; `TauCeti.JacobiMatrix.jacobiExpr_firstKindSeq_apply` and
-  `TauCeti.JacobiMatrix.jacobiExpr_secondKindSeq_apply` give them at an index `k` with `aₖ ≠ 0`.
-* `TauCeti.JacobiMatrix.sum_jacobiExpr_mul_sub`: the Green sum
-  `∑_{k ≤ n} ((τ γ)ₖ βₖ - γₖ (τ β)ₖ) = W(γ, β)ₙ`.
-* `TauCeti.JacobiMatrix.wronskian_secondKindSeq_firstKindSeq`: the Wronskian of the two kinds,
-  `aₙ (qₙ₊₁(z) pₙ(z) - qₙ(z) pₙ₊₁(z)) = 1` when `a₀, ..., aₙ` do not vanish.
+* {forward}`TauCeti.JacobiMatrix.firstKind_eq_C_mul_monicThreeTerm`,
+  {forward}`TauCeti.JacobiMatrix.secondKind_eq_C_mul_corecursive`, and their conjunction
+  {forward}`TauCeti.JacobiMatrix.firstKind_eq_monicThreeTerm`:
+  $`p_n = (a_0 \cdots a_{n-1})^{-1} P_n` and $`q_n = (a_0 \cdots a_{n-1})^{-1} Q_n`, where
+  $`P_n = \operatorname{monicThreeTerm}(b, \beta, n)`,
+  $`Q_n = \operatorname{corecursive}(b, \beta, n)` and $`\beta_k = a_{k-1}^2`, for every real
+  sequence $`a`.
+* {forward}`TauCeti.JacobiMatrix.jacobiExpr_firstKindSeq`: $`\tau p_z = z p_z` and
+  $`\tau q_z = e_0 + z q_z` when no $`a_n` vanishes;
+  {forward}`TauCeti.JacobiMatrix.jacobiExpr_firstKindSeq_apply` and
+  {forward}`TauCeti.JacobiMatrix.jacobiExpr_secondKindSeq_apply` give them at an index $`k` with
+  $`a_k \ne 0`.
+* {forward}`TauCeti.JacobiMatrix.sum_jacobiExpr_mul_sub`: the Green sum
+  $`\sum_{k \le n} ((\tau \gamma)_k \beta_k - \gamma_k (\tau \beta)_k) = W(\gamma, \beta)_n`.
+* {forward}`TauCeti.JacobiMatrix.wronskian_secondKindSeq_firstKindSeq`: the Wronskian of the two
+  kinds, $`a_n (q_{n+1}(z) p_n(z) - q_n(z) p_{n+1}(z)) = 1` when $`a_0, \ldots, a_n` do not vanish.
 
 ## References
 
-* K. Schmüdgen, *The Moment Problem*, Graduate Texts in Mathematics 277, Springer, Cham, 2017.
+* K. Schmüdgen, _The Moment Problem_, Graduate Texts in Mathematics 277, Springer, Cham, 2017.
 -/
 
 public section
@@ -55,8 +64,8 @@ open Finset Polynomial
 
 namespace TauCeti.JacobiMatrix
 
-/-- The Jacobi difference expression on complex sequences:
-`(τ u)₀ = a₀ u₁ + b₀ u₀`, `(τ u)ₙ₊₁ = aₙ₊₁ uₙ₊₂ + bₙ₊₁ uₙ₊₁ + aₙ uₙ`. -/
+/-- The Jacobi difference expression on complex sequences: $`(\tau u)_0 = a_0 u_1 + b_0 u_0`,
+$`(\tau u)_{n+1} = a_{n+1} u_{n+2} + b_{n+1} u_{n+1} + a_n u_n`. -/
 def jacobiSeq (a b : ℕ → ℝ) (u : ℕ → ℂ) : ℕ → ℂ
   | 0 => a 0 * u 1 + b 0 * u 0
   | n + 1 => a (n + 1) * u (n + 2) + b (n + 1) * u (n + 1) + a n * u n
@@ -71,29 +80,30 @@ def jacobiExpr (a b : ℕ → ℝ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) whe
     funext n
     cases n <;> simp only [jacobiSeq, Pi.smul_apply, smul_eq_mul, RingHom.id_apply] <;> ring
 
-/-- The polynomials of the first kind, `p₀ = 1`, `p₁ = (X - b₀)/a₀`,
-`p_{n+2} = ((X - b_{n+1}) p_{n+1} - aₙ pₙ)/a_{n+1}` (Schmüdgen 2017, Proposition 5.6). -/
+/-- The polynomials of the first kind, $`p_0 = 1`, $`p_1 = (X - b_0)/a_0`,
+$`p_{n+2} = ((X - b_{n+1}) p_{n+1} - a_n p_n)/a_{n+1}` (Schmüdgen 2017, Proposition 5.6). -/
 def firstKind (a b : ℕ → ℝ) : ℕ → ℝ[X]
   | 0 => 1
   | 1 => C (a 0)⁻¹ * (X - C (b 0))
   | n + 2 => C (a (n + 1))⁻¹ *
       ((X - C (b (n + 1))) * firstKind a b (n + 1) - C (a n) * firstKind a b n)
 
-/-- The polynomials of the second kind, `q₀ = 0`, `q₁ = 1/a₀`, with the recurrence of the
-first kind (Schmüdgen 2017, §5.4, with `s₀ = 1`). -/
+/-- The polynomials of the second kind, $`q_0 = 0`, $`q_1 = 1/a_0`, with the recurrence of the
+first kind (Schmüdgen 2017, §5.4, with $`s_0 = 1`). -/
 def secondKind (a b : ℕ → ℝ) : ℕ → ℝ[X]
   | 0 => 0
   | 1 => C (a 0)⁻¹
   | n + 2 => C (a (n + 1))⁻¹ *
       ((X - C (b (n + 1))) * secondKind a b (n + 1) - C (a n) * secondKind a b n)
 
-/-- The sequence `p_z = (pₙ(z))ₙ`. -/
+/-- The sequence $`p_z = (p_n(z))_n`. -/
 def firstKindSeq (a b : ℕ → ℝ) (z : ℂ) : ℕ → ℂ := fun n ↦ aeval z (firstKind a b n)
 
-/-- The sequence `q_z = (qₙ(z))ₙ`. -/
+/-- The sequence $`q_z = (q_n(z))_n`. -/
 def secondKindSeq (a b : ℕ → ℝ) (z : ℂ) : ℕ → ℂ := fun n ↦ aeval z (secondKind a b n)
 
-/-- The Wronskian `W(γ, β)ₙ = aₙ (γₙ₊₁ βₙ - γₙ βₙ₊₁)` (Schmüdgen 2017, §5.5). -/
+/-- The Wronskian $`W(\gamma, \beta)_n = a_n (\gamma_{n+1} \beta_n - \gamma_n \beta_{n+1})`
+(Schmüdgen 2017, §5.5). -/
 def wronskian (a : ℕ → ℝ) (γ β : ℕ → ℂ) (n : ℕ) : ℂ :=
   a n * (γ (n + 1) * β n - γ n * β (n + 1))
 
@@ -191,8 +201,9 @@ end Equations
 
 /-! ### The monic form -/
 
-/-- The step of the monic form: for all `P₀ P₁`, with `c = a₀ ⋯ aₙ₋₁`,
-`aₙ₊₁⁻¹ ((X - bₙ₊₁) (c aₙ)⁻¹ P₁ - aₙ c⁻¹ P₀) = (c aₙ aₙ₊₁)⁻¹ ((X - bₙ₊₁) P₁ - aₙ² P₀)`. -/
+/-- The step of the monic form: for all $`P_0 P_1`, with $`c = a_0 \cdots a_{n-1}`,
+$`a_{n+1}^{-1} ((X - b_{n+1}) (c a_n)^{-1} P_1 - a_n c^{-1} P_0) = (c a_n a_{n+1})^{-1} ((X - b_{n+1}) P_1 - a_n^2 P_0)`.
+-/
 private theorem C_inv_prod_mul_add_two (a b : ℕ → ℝ) (n : ℕ) (P₀ P₁ : ℝ[X]) :
     C (a (n + 1))⁻¹ * ((X - C (b (n + 1))) *
         (C (∏ k ∈ range (n + 1), a k)⁻¹ * P₁) - C (a n) * (C (∏ k ∈ range n, a k)⁻¹ * P₀)) =
@@ -209,8 +220,9 @@ private theorem C_inv_prod_mul_add_two (a b : ℕ → ℝ) (n : ℕ) (P₀ P₁ 
     rw [← C_mul, ← C_mul, ← C_mul, h₂]
   linear_combination (-(X - C (b (n + 1))) * P₁) * e₁ + P₀ * e₂
 
-/-- The monic form of the first kind: `pₙ = (a₀ ⋯ aₙ₋₁)⁻¹ Pₙ`, where
-`Pₙ = Polynomial.monicThreeTerm b β n` and `βₖ = aₖ₋₁²`, for every real sequence `a`. -/
+/-- The monic form of the first kind: $`p_n = (a_0 \cdots a_{n-1})^{-1} P_n`, where
+$`P_n = \operatorname{monicThreeTerm}(b, \beta, n)` and $`\beta_k = a_{k-1}^2`, for every real
+sequence {lean}`a`. -/
 theorem firstKind_eq_C_mul_monicThreeTerm (a b : ℕ → ℝ) (n : ℕ) :
     firstKind a b n = C (∏ k ∈ range n, a k)⁻¹ * monicThreeTerm b (fun k ↦ a (k - 1) ^ 2) n := by
   induction n using Nat.twoStepInduction with
@@ -220,8 +232,10 @@ theorem firstKind_eq_C_mul_monicThreeTerm (a b : ℕ → ℝ) (n : ℕ) :
     rw [firstKind_add_two, ih₁, ih₀, monicThreeTerm_add_two, C_inv_prod_mul_add_two]
     simp only [Nat.add_sub_cancel]
 
-/-- The monic form of the second kind: `qₙ = (a₀ ⋯ aₙ₋₁)⁻¹ Qₙ`, where
-`Qₙ = Polynomial.corecursive b β n` and `βₖ = aₖ₋₁²`, for every real sequence `a`. -/
+/-- The monic form of the second kind: $`q_n = (a_0 \cdots a_{n-1})^{-1} Q_n`, where
+$`Q_n = \operatorname{corecursive}(b, \beta, n)` and $`\beta_k = a_{k-1}^2`, for every real sequence
+{lean}`a`.
+-/
 theorem secondKind_eq_C_mul_corecursive (a b : ℕ → ℝ) (n : ℕ) :
     secondKind a b n = C (∏ k ∈ range n, a k)⁻¹ * corecursive b (fun k ↦ a (k - 1) ^ 2) n := by
   induction n using Nat.twoStepInduction with
@@ -231,9 +245,10 @@ theorem secondKind_eq_C_mul_corecursive (a b : ℕ → ℝ) (n : ℕ) :
     rw [secondKind_add_two, ih₁, ih₀, corecursive_add_two, C_inv_prod_mul_add_two]
     simp only [Nat.add_sub_cancel]
 
-/-- The monic form of both kinds: `pₙ = (a₀ ⋯ aₙ₋₁)⁻¹ Pₙ` and `qₙ = (a₀ ⋯ aₙ₋₁)⁻¹ Qₙ`, where
-`Pₙ = Polynomial.monicThreeTerm b β n`, `Qₙ = Polynomial.corecursive b β n` and `βₖ = aₖ₋₁²`,
-for every real sequence `a` (Schmüdgen 2017, Corollary 5.7, for the leading coefficient). -/
+/-- The monic form of both kinds: $`p_n = (a_0 \cdots a_{n-1})^{-1} P_n` and
+$`q_n = (a_0 \cdots a_{n-1})^{-1} Q_n`, where $`P_n = \operatorname{monicThreeTerm}(b, \beta, n)`,
+$`Q_n = \operatorname{corecursive}(b, \beta, n)` and $`\beta_k = a_{k-1}^2`, for every real sequence
+{lean}`a` (Schmüdgen 2017, Corollary 5.7, for the leading coefficient). -/
 theorem firstKind_eq_monicThreeTerm (a b : ℕ → ℝ) (n : ℕ) :
     firstKind a b n =
         C (∏ k ∈ range n, a k)⁻¹ * monicThreeTerm b (fun k ↦ a (k - 1) ^ 2) n ∧
@@ -241,8 +256,8 @@ theorem firstKind_eq_monicThreeTerm (a b : ℕ → ℝ) (n : ℕ) :
         C (∏ k ∈ range n, a k)⁻¹ * corecursive b (fun k ↦ a (k - 1) ^ 2) n :=
   ⟨firstKind_eq_C_mul_monicThreeTerm a b n, secondKind_eq_C_mul_corecursive a b n⟩
 
-/-- If the off-diagonal entry at index `m` vanishes, both kinds vanish at every index
-`n + 1` with `m ≤ n`. -/
+/-- If the off-diagonal entry at index {lean}`m` vanishes, both kinds vanish at every index
+$`n + 1` with $`m \le n`. -/
 theorem kindSeq_succ_eq_zero {a : ℕ → ℝ} {m n : ℕ} (hm : a m = 0) (hmn : m ≤ n)
     (b : ℕ → ℝ) (z : ℂ) :
     firstKindSeq a b z (n + 1) = 0 ∧ secondKindSeq a b z (n + 1) = 0 := by
@@ -253,7 +268,8 @@ theorem kindSeq_succ_eq_zero {a : ℕ → ℝ} {m n : ℕ} (hm : a m = 0) (hmn :
 
 /-! ### The eigen-relations -/
 
-/-- The eigen-relation of the first kind at one index: `(τ p_z)ₖ = z pₖ(z)` when `aₖ ≠ 0`. -/
+/-- The eigen-relation of the first kind at one index: $`(\tau p_z)_k = z p_k(z)` when $`a_k \ne 0`.
+-/
 theorem jacobiExpr_firstKindSeq_apply {a : ℕ → ℝ} {k : ℕ} (hk : a k ≠ 0) (b : ℕ → ℝ) (z : ℂ) :
     jacobiExpr a b (firstKindSeq a b z) k = z * firstKindSeq a b z k := by
   have hk' : (a k : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hk
@@ -264,8 +280,8 @@ theorem jacobiExpr_firstKindSeq_apply {a : ℕ → ℝ} {k : ℕ} (hk : a k ≠ 
   · rw [jacobiExpr_apply, jacobiSeq_succ, firstKindSeq_add_two, mul_inv_cancel_left₀ hk']
     ring
 
-/-- The eigen-relation of the second kind at one index: `(τ q_z)ₖ = (e₀)ₖ + z qₖ(z)` when
-`aₖ ≠ 0`. -/
+/-- The eigen-relation of the second kind at one index: $`(\tau q_z)_k = (e_0)_k + z q_k(z)` when
+$`a_k \ne 0`. -/
 theorem jacobiExpr_secondKindSeq_apply {a : ℕ → ℝ} {k : ℕ} (hk : a k ≠ 0) (b : ℕ → ℝ)
     (z : ℂ) :
     jacobiExpr a b (secondKindSeq a b z) k =
@@ -279,8 +295,8 @@ theorem jacobiExpr_secondKindSeq_apply {a : ℕ → ℝ} {k : ℕ} (hk : a k ≠
       Pi.single_eq_of_ne k.succ_ne_zero]
     ring
 
-/-- `p_z` and `q_z` solve the recurrence: `τ p_z = z p_z` and `τ q_z = e₀ + z q_z` for every
-complex `z`, when no `aₙ` vanishes (Schmüdgen 2017, Lemma 5.16). -/
+/-- $`p_z` and $`q_z` solve the recurrence: $`\tau p_z = z p_z` and $`\tau q_z = e_0 + z q_z` for
+every complex {lean}`z`, when no $`a_n` vanishes (Schmüdgen 2017, Lemma 5.16). -/
 theorem jacobiExpr_firstKindSeq {a : ℕ → ℝ} (ha : ∀ n, a n ≠ 0) (b : ℕ → ℝ) (z : ℂ) :
     jacobiExpr a b (firstKindSeq a b z) = z • firstKindSeq a b z ∧
       jacobiExpr a b (secondKindSeq a b z) = Pi.single 0 1 + z • secondKindSeq a b z :=
@@ -289,7 +305,9 @@ theorem jacobiExpr_firstKindSeq {a : ℕ → ℝ} (ha : ∀ n, a n ≠ 0) (b : �
 
 /-! ### The Green sum and the Wronskian -/
 
-/-- The Green sum `∑_{k ≤ n} ((τγ)ₖ βₖ - γₖ (τβ)ₖ) = W(γ, β)ₙ` (Schmüdgen 2017, Lemma 5.23). -/
+/-- The Green sum
+$`\sum_{k \le n} ((\tau\gamma)_k \beta_k - \gamma_k (\tau\beta)_k) = W(\gamma, \beta)_n` (Schmüdgen
+2017, Lemma 5.23). -/
 theorem sum_jacobiExpr_mul_sub (a b : ℕ → ℝ) (γ β : ℕ → ℂ) (n : ℕ) :
     ∑ k ∈ range (n + 1), (jacobiExpr a b γ k * β k - γ k * jacobiExpr a b β k) =
       wronskian a γ β n := by
@@ -303,7 +321,7 @@ theorem sum_jacobiExpr_mul_sub (a b : ℕ → ℝ) (γ β : ℕ → ℂ) (n : �
       wronskian_def, wronskian_def]
     ring
 
-/-- Green's identity for two solutions with respective source terms `c e₀` and `d e₀`.
+/-- Green's identity for two solutions with respective source terms $`c e_0` and $`d e_0`.
 The boundary contribution at zero accounts for the constants in the mixed kernels. -/
 theorem wronskian_eq_of_jacobiExpr {a : ℕ → ℝ} {n : ℕ} {b : ℕ → ℝ} {u v : ℕ → ℂ}
     {z w c d : ℂ}
@@ -320,8 +338,8 @@ theorem wronskian_eq_of_jacobiExpr {a : ℕ → ℝ} {n : ℕ} {b : ℕ → ℝ}
     rw [hu k hkn, hv k hkn, Pi.single_eq_of_ne hk₀]
     ring
 
-/-- The Wronskian of the two kinds: `aₙ (qₙ₊₁(z) pₙ(z) - qₙ(z) pₙ₊₁(z)) = 1` when
-`a₀, ..., aₙ` do not vanish (Schmüdgen 2017, Corollary 5.25). -/
+/-- The Wronskian of the two kinds: $`a_n (q_{n+1}(z) p_n(z) - q_n(z) p_{n+1}(z)) = 1` when
+$`a_0, \ldots, a_n` do not vanish (Schmüdgen 2017, Corollary 5.25). -/
 theorem wronskian_secondKindSeq_firstKindSeq {a : ℕ → ℝ} {n : ℕ} (ha : ∀ k ≤ n, a k ≠ 0)
     (b : ℕ → ℝ) (z : ℂ) :
     wronskian a (secondKindSeq a b z) (firstKindSeq a b z) n = 1 := by

@@ -7,47 +7,56 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Normed.Module.HahnBanach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lions' representation theorem
 
-Lax–Milgram solves `B u v = ℓ v` when the bilinear form `B` is defined and coercive on a single
-Hilbert space. **Lions' representation theorem** is the version in which the solution and the
-test vectors live in different spaces: the solution `u` is sought in a Hilbert space `H`, while
-the test vectors `φ` range over a vector space `Φ`, which need carry no topology, that is
-mapped into `H` by `j`. The form `E φ u` must be continuous in `u` for each fixed `φ`, and
-coercive on the diagonal, `c p(φ)² ≤ E φ (j φ)`, for a function `p : Φ → ℝ` dominating
-`‖j φ‖` (in applications, a norm on `Φ`). Then every functional `ℓ` on `Φ` bounded by `p` is
-represented: there is `u ∈ H` with `E φ u = ℓ φ` for every `φ`.
+Lax–Milgram solves $`B u v = \mathcal{l} v` when the bilinear form $`B` is defined and coercive on a
+single Hilbert space. *Lions' representation theorem* is the version in which the solution and the
+test vectors live in different spaces: the solution $`u` is sought in a Hilbert space $`H`, while
+the test vectors $`\varphi` range over a vector space $`\Phi`, which need carry no topology, that is
+mapped into $`H` by $`j`. The form $`E \varphi u` must be continuous in $`u` for each fixed
+$`\varphi`, and coercive on the diagonal, $`c p(\varphi)^2 \le E \varphi (j \varphi)`, for a
+function $`p : \Phi \to \mathbb{R}` dominating $`\|j \varphi\|` (in applications, a norm on
+$`\Phi`). Then every functional $`\mathcal{l}` on $`\Phi` bounded by $`p` is represented: there is
+$`u \in H` with $`E \varphi u = \mathcal{l} \varphi` for every $`\varphi`.
 
-Unlike Lax–Milgram, the theorem gives no uniqueness, and it needs neither continuity of `E` in
-`φ` nor completeness of the test space. This is what makes it applicable to evolution equations.
-For `u' + A(t) u = f` with `u(0) = u₀` in a Gelfand triple `V ↪ H ↪ V*`, one takes `L²(0, T; V)`
-for the Hilbert space and the `C¹` functions `φ : ℝ → V` with `φ(T) = 0` for the test space,
-with `E φ u = ∫ (A(t) u φ - ⟪u, φ'⟫)`: integrating by parts,
-`E φ φ = ½ ‖φ(0)‖² + ∫ A(t) φ φ` is coercive for `p φ = (‖φ‖²_{L²(V)} + ‖φ(0)‖²)^{1/2}`, which
-also bounds the right-hand side `ℓ φ = ∫ f φ + ⟪u₀, φ(0)⟫`
-(`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`).
+Unlike Lax–Milgram, the theorem gives no uniqueness, and it needs neither continuity of $`E` in
+$`\varphi` nor completeness of the test space. This is what makes it applicable to evolution
+equations. For $`u' + A(t) u = f` with $`u(0) = u_0` in a Gelfand triple
+$`V \hookrightarrow H \hookrightarrow V^*`, one takes $`L^2(0, T; V)` for the Hilbert space and the
+$`C^1` functions $`\varphi : \mathbb{R} \to V` with $`\varphi(T) = 0` for the test space, with
+$`E(\varphi, u) = \int (A(t) u \varphi - \langle u, \varphi' \rangle)`: integrating by parts,
+$`E(\varphi, \varphi) = \frac{1}{2} \|\varphi(0)\|^2 + \int A(t) \varphi \varphi` is coercive for
+$`p(\varphi) = (\|\varphi\|^2_{L^2(V)} + \|\varphi(0)\|^2)^{1/2}`, which also bounds the right-hand
+side $`\ell(\varphi) = \int f \varphi + \langle u_0, \varphi(0) \rangle`
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Existence")}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`).
 
 ## The proof
 
-By the Fréchet–Riesz theorem, `E φ u = ⟪T φ, u⟫` for a linear map `T : Φ → H`. Coercivity and
-Cauchy–Schwarz give `c p(φ)² ≤ ⟪T φ, j φ⟫ ≤ ‖T φ‖ p(φ)`, so `c p(φ) ≤ ‖T φ‖`, and therefore
-`|ℓ φ| ≤ (M / c) ‖T φ‖`. In particular `ℓ` vanishes on the kernel of `T`, so `T φ ↦ ℓ φ` is a
-well-defined functional on the range of `T`, of norm at most `M / c`. Its Hahn–Banach
-extension to `H` is represented, again by Fréchet–Riesz, by the vector `u` sought.
+By the Fréchet–Riesz theorem, $`E(\varphi, u) = \langle T \varphi, u \rangle` for a linear map
+$`T : \Phi \to H`. Coercivity and Cauchy–Schwarz give
+$`c\, p(\varphi)^2 \le \langle T \varphi, j \varphi \rangle \le \|T \varphi\|\, p(\varphi)`, so
+$`c p(\varphi) \le \|T \varphi\|`, and therefore $`|\mathcal{l} \varphi| \le (M / c) \|T \varphi\|`.
+In particular $`\mathcal{l}` vanishes on the kernel of $`T`, so
+$`T \varphi \mapsto \mathcal{l} \varphi` is a well-defined functional on the range of $`T`, of norm
+at most $`M / c`. Its Hahn–Banach extension to $`H` is represented, again by Fréchet–Riesz, by the
+vector $`u` sought.
 
 ## Main declarations
 
-* `LinearMap.exists_forall_apply_eq_and_norm_le_of_coercive`: Lions' representation theorem,
-  with the bound `‖u‖ ≤ M / c` on the solution.
+* {forward}`LinearMap.exists_forall_apply_eq_and_norm_le_of_coercive`: Lions' representation
+  theorem, with the bound $`\|u\| \le M / c` on the solution.
 
 ## References
 
-* J.-L. Lions, *Équations différentielles opérationnelles et problèmes aux limites*,
-  Grundlehren **111**, Springer, 1961.
+* J.-L. Lions, _Équations différentielles opérationnelles et problèmes aux limites_,
+  Grundlehren *111*, Springer, 1961.
 * R. E. Showalter, *Monotone Operators in Banach Space and Nonlinear Partial Differential
-  Equations*, Mathematical Surveys and Monographs **49**, AMS, 1997, Chapter III, Section 2.
+  Equations*, Mathematical Surveys and Monographs *49*, AMS, 1997, Chapter III, Section 2.
 -/
 
 public section
@@ -59,15 +68,17 @@ namespace LinearMap
 variable {Φ H : Type*} [AddCommGroup Φ] [Module ℝ Φ] [NormedAddCommGroup H]
   [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- **Lions' representation theorem.** Let `H` be a real Hilbert space, `Φ` a real vector space
-with a map `j : Φ → H` and a function `p : Φ → ℝ` dominating it, `‖j φ‖ ≤ p φ`, and let `E` assign
-to each `φ ∈ Φ` a continuous linear functional on `H` that is coercive on the diagonal,
-`c p(φ)² ≤ E φ (j φ)` with `c > 0`. Then every linear functional `ℓ` on `Φ` with
-`|ℓ φ| ≤ M p(φ)` is represented by some `u ∈ H`, in the sense that `E φ u = ℓ φ` for every
-`φ ∈ Φ`, and `u` can be chosen with `‖u‖ ≤ M / c`.
+/-- *Lions' representation theorem.* Let {lean}`H` be a real Hilbert space, {lean}`Φ` a real vector
+space with a map $`j : \Phi \to H` and a function $`p : \Phi \to \mathbb{R}` dominating it,
+$`\|j \varphi\| \le p \varphi`, and let {lean}`E` assign to each $`\varphi \in \Phi` a continuous
+linear functional on {lean}`H` that is coercive on the diagonal,
+$`c p(\varphi)^2 \le E \varphi (j \varphi)` with $`c > 0`. Then every linear functional {lean}`ℓ` on
+{lean}`Φ` with $`|\mathcal{l} \varphi| \le M p(\varphi)` is represented by some $`u \in H`, in the
+sense that $`E \varphi u = \mathcal{l} \varphi` for every $`\varphi \in \Phi`, and $`u` can be
+chosen with $`\|u\| \le M / c`.
 
-No continuity of `E` in `φ`, completeness of `Φ` or uniqueness of `u` is claimed; the test space
-`Φ` carries no topology at all. -/
+No continuity of {lean}`E` in $`\varphi`, completeness of {lean}`Φ` or uniqueness of $`u` is
+claimed; the test space {lean}`Φ` carries no topology at all. -/
 theorem exists_forall_apply_eq_and_norm_le_of_coercive (E : Φ →ₗ[ℝ] StrongDual ℝ H) (j : Φ → H)
     (p : Φ → ℝ) (ℓ : Φ →ₗ[ℝ] ℝ) {c M : ℝ} (hc : 0 < c) (hM : 0 ≤ M)
     (hE : ∀ φ, c * p φ ^ 2 ≤ E φ (j φ)) (hj : ∀ φ, ‖j φ‖ ≤ p φ)

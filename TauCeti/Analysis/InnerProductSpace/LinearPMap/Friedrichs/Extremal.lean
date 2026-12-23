@@ -8,46 +8,52 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Friedrichs.Basic
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Resolvent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extremality of the Friedrichs extension
 
-Let `S` be a densely defined symmetric partial operator on a Hilbert space `E` over `𝕜`
-(`[RCLike 𝕜]`) with lower bound `γ`. Among the semibounded self-adjoint extensions `T` of `S`,
-the Friedrichs extension `S_F` is the largest in form order (Krein's theorem). This file proves it
-in resolvent order: if `T` has lower bound `γ'`, then for every real `t` below `γ` and `γ'`,
-`T.resolvent t ≤ S_F.resolvent t` in the Loewner order, for Tau Ceti's resolvent
-`R(t) = (t I - ·)⁻¹`. Equivalently `(S_F - t)⁻¹ ≤ (T - t)⁻¹`.
+Let $`S` be a densely defined symmetric partial operator on a Hilbert space $`E` over $`\mathbb{k}`
+({forward_lean}`[RCLike 𝕜]`) with lower bound $`\gamma`. Among the semibounded self-adjoint
+extensions $`T` of $`S`, the Friedrichs extension $`S_F` is the largest in form order (Krein's
+theorem). This file proves it in resolvent order: if $`T` has lower bound $`\gamma'`, then for every
+real $`t` below $`\gamma` and $`\gamma'`, $`R_T(t) \le R_{S_F}(t)` in the Loewner order,
+for Tau Ceti's resolvent $`R(t) = (t I - \cdot)^{-1}`. Equivalently
+$`(S_F - t)^{-1} \le (T - t)^{-1}`.
 
-The proof is variational and needs no separability. Put `g = -h` for `h : E`, and let `y_T` and
-`y_F` solve `(T - t) y = g` and `(S_F - t) y = g`, so that `⟪h, R(t) h⟫ = -⟪g, y⟫`.
+The proof is variational and needs no separability. Put $`g = -h` for $`h : E`, and let $`y_T` and
+$`y_F` solve $`(T - t) y = g` and $`(S_F - t) y = g`, so that
+$`\langle h, R(t) h \rangle = -\langle g, y \rangle`.
 
-* For `u` in the domain of `T`, positivity of `T - t` at `y_T - u` gives
-  `2 re ⟪g, u⟫ - re ⟪(T - t) u, u⟫ ≤ re ⟪g, y_T⟫`
-  (`LinearPMap.IsFormalAdjoint.two_mul_re_inner_sub_le`). Since `S ≤ T`, this holds for `u` in
-  the domain of `S`, where `T u = S u`.
-* `y_F` is the image of a vector `w` of the form completion of `S`, and the left side, written
-  through the closed form of `S_F` and the inclusion of the form completion, is a continuous
-  function of the form-completion vector. The domain of `S` is dense there, so the inequality
-  holds at `w` (`LinearPMap.two_mul_re_inner_sub_le_friedrichsExtension`), where its left side is
-  `re ⟪g, y_F⟫`.
+* For $`u` in the domain of $`T`, positivity of $`T - t` at $`y_T - u` gives
+  $`2 \operatorname{re} \langle g, u \rangle - \operatorname{re} \langle (T - t) u, u \rangle \le \operatorname{re} \langle g, y_T \rangle`
+  ({name}`LinearPMap.IsFormalAdjoint.two_mul_re_inner_sub_le`). Since $`S \le T`, this holds for
+  $`u` in the domain of $`S`, where $`T u = S u`.
+* $`y_F` is the image of a vector $`w` of the form completion of $`S`, and the left side, written
+  through the closed form of $`S_F` and the inclusion of the form completion, is a continuous
+  function of the form-completion vector. The domain of $`S` is dense there, so the inequality holds
+  at $`w` ({forward}`LinearPMap.two_mul_re_inner_sub_le_friedrichsExtension`), where its left side
+  is $`\operatorname{re} \langle g, y_F \rangle`.
 
-Hence `re ⟪g, y_F⟫ ≤ re ⟪g, y_T⟫`, which is the resolvent inequality.
+Hence $`\operatorname{re} \langle g, y_F \rangle \le \operatorname{re} \langle g, y_T \rangle`,
+which is the resolvent inequality.
 
 ## Main results
 
-* `LinearPMap.two_mul_re_inner_sub_le_friedrichsExtension`: the variational inequality passes
-  from the domain of `S` to the domain of `S_F`.
-* `LinearPMap.resolvent_le_resolvent_friedrichsExtension`: Krein's extremal property of the
+* {forward}`LinearPMap.two_mul_re_inner_sub_le_friedrichsExtension`: the variational inequality
+  passes from the domain of $`S` to the domain of $`S_F`.
+* {forward}`LinearPMap.resolvent_le_resolvent_friedrichsExtension`: Krein's extremal property of the
   Friedrichs extension in resolvent order.
-* `LinearPMap.exists_isSelfAdjoint_extension_forall_resolvent_le`: existence of a self-adjoint
-  extension with the same lower bound that is extremal in resolvent order.
+* {forward}`LinearPMap.exists_isSelfAdjoint_extension_forall_resolvent_le`: existence of a
+  self-adjoint extension with the same lower bound that is extremal in resolvent order.
 
 ## References
 
 * J. Eckhardt, F. Gesztesy, R. Nichols and G. Teschl, *Weyl–Titchmarsh theory for Sturm–Liouville
   operators with distributional potentials*, arXiv:1208.4677v3, Theorem 12.1 and (12.8).
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), Chapter VI, §2.3.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), Chapter VI, §2.3.
 -/
 
 public section
@@ -60,9 +66,10 @@ namespace LinearPMap
 
 variable [CompleteSpace E] {S : E →ₗ.[𝕜] E} {γ : ℝ}
 
-/-- **The variational inequality passes to the Friedrichs extension.** If
-`2 re ⟪g, u⟫ - re ⟪(S - t) u, u⟫ ≤ c` for every `u` in the domain of `S`, then the same bound
-holds with `S_F` in place of `S` at every `x` in the domain of the Friedrichs extension `S_F`. -/
+/-- *The variational inequality passes to the Friedrichs extension.* If
+$`2 \operatorname{re} \langle g, u \rangle - \operatorname{re} \langle (S - t) u, u \rangle \le c`
+for every $`u` in the domain of {lean}`S`, then the same bound holds with $`S_F` in place of
+{lean}`S` at every {lean}`x` in the domain of the Friedrichs extension $`S_F`. -/
 theorem two_mul_re_inner_sub_le_friedrichsExtension (hS : S.IsSymmetricBoundedBelow γ)
     (hdense : Dense (S.domain : Set E)) {t c : ℝ} {g : E}
     (h : ∀ u : S.domain,
@@ -84,10 +91,11 @@ theorem two_mul_re_inner_sub_le_friedrichsExtension (hS : S.IsSymmetricBoundedBe
         friedrichsInclusion_toFriedrichsSpace, re_inner_apply_sub_smul_self] using h u
   rwa [re_inner_apply_sub_smul_self, ← hw, inner_friedrichsExtension hS hdense hw]
 
-/-- **Krein's extremal property of the Friedrichs extension**, in resolvent order. Let `S` be
-densely defined and symmetric with lower bound `γ`, and `T` a self-adjoint extension of `S` with
-some lower bound `γ'`. For every real `t` below both `γ` and `γ'`, `T.resolvent t ≤ S_F.resolvent t`
-in the Loewner order, where `R(t) = (t I - ·)⁻¹`; equivalently `(S_F - t)⁻¹ ≤ (T - t)⁻¹`. -/
+/-- *Krein's extremal property of the Friedrichs extension*, in resolvent order. Let {lean}`S` be
+densely defined and symmetric with lower bound {lean}`γ`, and {lean}`T` a self-adjoint extension of
+{lean}`S` with some lower bound {lean}`γ'`. For every real {lean}`t` below both {lean}`γ` and
+{lean}`γ'`, $`R_T(t) \le R_{S_F}(t)` in the Loewner order, where
+$`R(t) = (t I - \cdot)^{-1}`; equivalently $`(S_F - t)^{-1} \le (T - t)^{-1}`. -/
 theorem resolvent_le_resolvent_friedrichsExtension (hS : S.IsSymmetricBoundedBelow γ)
     (hdense : Dense (S.domain : Set E)) {T : E →ₗ.[𝕜] E} (hT : IsSelfAdjoint T) (hST : S ≤ T)
     {γ' : ℝ} (hTγ : ∀ x : T.domain, γ' * ‖(x : E)‖ ^ 2 ≤ RCLike.re ⟪T x, (x : E)⟫_𝕜) {t : ℝ}
@@ -128,10 +136,10 @@ theorem resolvent_le_resolvent_friedrichsExtension (hS : S.IsSymmetricBoundedBel
   rw [hre, hre]
   linarith
 
-/-- **The Friedrichs extension is extremal.** A densely defined symmetric partial operator `S`
-with lower bound `γ` has a self-adjoint extension `S_F` with the same lower bound such that every
-self-adjoint extension `T` of `S` with lower bound `γ` satisfies `T.resolvent t ≤ S_F.resolvent t`
-for every real `t < γ`. -/
+/-- *The Friedrichs extension is extremal.* A densely defined symmetric partial operator {lean}`S`
+with lower bound {lean}`γ` has a self-adjoint extension $`S_F` with the same lower bound such that
+every self-adjoint extension $`T` of {lean}`S` with lower bound {lean}`γ` satisfies
+$`R_T(t) \le R_{S_F}(t)` for every real $`t < \gamma`. -/
 theorem exists_isSelfAdjoint_extension_forall_resolvent_le (S : E →ₗ.[𝕜] E)
     (hdense : Dense (S.domain : Set E)) (hsym : S.IsFormalAdjoint S) (γ : ℝ)
     (hγ : ∀ x : S.domain, γ * ‖(x : E)‖ ^ 2 ≤ RCLike.re ⟪S x, (x : E)⟫_𝕜) :

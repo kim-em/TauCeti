@@ -10,54 +10,62 @@ public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 public import TauCeti.Analysis.InnerProductSpace.Complexification
 public import TauCeti.Analysis.InnerProductSpace.Compression
 public import TauCeti.Analysis.InnerProductSpace.LyapunovForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic operators have Lyapunov forms
 
-In finite dimensions, a bounded operator `A` on a real inner product space has a Lyapunov form
-(`ContinuousLinearMap.HasLyapunovForm`: a symmetric `S` and `c > 0` with
-`c ‖v‖² ≤ ⟪S (A v), v⟫`) exactly when `A` is *hyperbolic*, that is, when its complexification has
-no eigenvalue on the imaginary axis. In real terms, there are no `ω : ℝ` and `v, w : E`, not both
-zero, with `A v = -ω w` and `A w = ω v`. The forward implication is
-`ContinuousLinearMap.HasLyapunovForm.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`; this file
+In finite dimensions, a bounded operator $`A` on a real inner product space has a Lyapunov form
+({name}`ContinuousLinearMap.HasLyapunovForm`: a symmetric $`S` and $`c > 0` with
+$`c \|v\|^2 \le \langle S(A(v)), v\rangle`) exactly when $`A` is _hyperbolic_, that is, when its
+complexification has no eigenvalue on the imaginary axis. In real terms, there are no
+$`\omega : \mathbb{R}` and $`v, w : E`, not both zero, with $`A v = -\omega w` and
+$`A w = \omega v`. The forward implication is
+{name}`ContinuousLinearMap.HasLyapunovForm.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`; this file
 proves the converse, the existence half of the inertia theorem of Ostrowski and Schneider.
 
-The construction is first carried out over `ℂ`, by induction on the dimension, along a unitary
-triangularization. Let `u` be a unit eigenvector of `A`, with eigenvalue `λ`, and let `K = u^⊥`.
-In the splitting `F = ℂ u ⊕ K`, `A` is block upper triangular,
+The construction is first carried out over $`\mathbb{C}`, by induction on the dimension, along a
+unitary triangularization. Let $`u` be a unit eigenvector of $`A`, with eigenvalue $`\lambda`, and
+let $`K = u^\perp`. In the splitting $`F = \mathbb{C} u \oplus K`, $`A` is block upper triangular,
 
-`A (a u + k) = (λ a + ⟪u, A k⟫) u + Q k`,
+$`A(a u + k) = (\lambda a + \langle u, A(k)\rangle) u + Q(k)`,
 
-where `Q` is the compression of `A` to `K`. Every eigenvalue of `Q` is an eigenvalue of `A`, by
-`ContinuousLinearMap.hasEigenvalue_of_hasEigenvalue_compression_orthogonal_span_singleton`, so `Q`
-has a Lyapunov form `S_K` by induction. Then `S = re λ • P_u + t • S_K P_K`, with `P_u` and `P_K`
-the orthogonal projections, satisfies
+where $`Q` is the compression of $`A` to $`K`. Every eigenvalue of $`Q` is an eigenvalue of $`A`, by
+{name}`ContinuousLinearMap.hasEigenvalue_of_hasEigenvalue_compression_orthogonal_span_singleton`, so
+$`Q` has a Lyapunov form $`S_K` by induction. Then
+$`S = \operatorname{re} \lambda \cdot P_u + t \cdot S_K P_K`, with $`P_u` and $`P_K` the orthogonal
+projections, satisfies
 
-`re ⟪S (A v), v⟫ ≥ (re λ)² |a|² - |re λ| ‖A‖ |a| ‖k‖ + t c_K ‖k‖²`,
+$`\operatorname{re} \langle S(A(v)), v\rangle \ge (\operatorname{re} \lambda)^2 |a|^2 - |\operatorname{re} \lambda| \|A\| |a| \|k\| + t c_K \|k\|^2`,
 
-and for `t` large the right side is at least `(re λ)² ‖v‖² / 2`. Over `ℝ`, the operator is
-complexified (`ContinuousLinearMap.complexifyL2`); the absence of imaginary eigen-pairs says that
-the complexification has no eigenvalue on the imaginary axis, and the real part of its complex
-Lyapunov form, restricted to real vectors, is a real Lyapunov form of `A`.
+and for $`t` large the right side is at least $`(\operatorname{re} \lambda)^2 \|v\|^2 / 2`. Over
+$`\mathbb{R}`, the operator is complexified ({name}`ContinuousLinearMap.complexifyL2`); the absence
+of imaginary eigen-pairs says that the complexification has no eigenvalue on the imaginary axis, and
+the real part of its complex Lyapunov form, restricted to real vectors, is a real Lyapunov form of
+$`A`.
 
-Combined with `TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`, this shows
-that `d/ds + A(s)` is Fredholm from `W^{1,2}` to `L²` for every continuous family `A` whose limits
-at `±∞` are hyperbolic.
+Combined with
+{name (scope := "TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov")}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`,
+this shows that $`\frac{d}{ds} + A(s)` is Fredholm from $`W^{1,2}` to $`L^2` for every continuous
+family $`A` whose limits at $`\pm\infty` are hyperbolic.
 
 ## Main declarations
 
-* `ContinuousLinearMap.exists_isSymmetric_forall_mul_norm_sq_le_re_inner_of_re_ne_zero`: an
-  operator on a finite-dimensional complex inner product space without eigenvalues on the
-  imaginary axis has a self-adjoint `S` and `c > 0` with `c ‖v‖² ≤ re ⟪S (A v), v⟫`.
-* `ContinuousLinearMap.hasLyapunovForm_iff_forall_eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`:
-  on a finite-dimensional real inner product space, `A` has a Lyapunov form if and only if it has
+* {forward}`ContinuousLinearMap.exists_isSymmetric_forall_mul_norm_sq_le_re_inner_of_re_ne_zero`: an
+  operator on a finite-dimensional complex inner product space without eigenvalues on the imaginary
+  axis has a self-adjoint $`S` and $`c > 0` with
+  $`c \|v\|^2 \le \operatorname{re} \langle S(A(v)), v\rangle`.
+* {forward}`ContinuousLinearMap.hasLyapunovForm_iff_forall_eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`:
+  on a finite-dimensional real inner product space, $`A` has a Lyapunov form if and only if it has
   no purely imaginary eigenvalue.
 
 ## References
 
-* A. Ostrowski and H. Schneider, *Some theorems on the inertia of general matrices*, J. Math. Anal.
-  Appl. **4** (1962), 72–84.
-* R. A. Horn and C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press, 1991,
+* A. Ostrowski and H. Schneider, _Some theorems on the inertia of general matrices_, J. Math. Anal.
+  Appl. *4* (1962), 72–84.
+* R. A. Horn and C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press, 1991,
   §2.4 (the inertia theorem).
 -/
 
@@ -72,10 +80,12 @@ section Complex
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- The block form of the quadratic form `re ⟪S (A v), v⟫` along `F = ℂ u ⊕ u^⊥`, for a unit
-eigenvector `u` of `A` and `S = s • P_u + t • S_K P_K`: writing `v = a u + k` with `k ∈ u^⊥` and
-`b = ⟪u, A k⟫`, it equals `s (re λ |a|² + re (conj b * a)) + t re ⟪S_K (Q k), k⟫`, where `Q` is the
-compression of `A` to `u^⊥`. -/
+/-- The block form of the quadratic form $`\operatorname{re} \langle S(A(v)), v\rangle` along
+$`F = \mathbb{C} u \oplus u^\perp`, for a unit eigenvector {lean}`u` of {lean}`A` and
+$`S = s \cdot P_u + t \cdot S_K P_K`: writing $`v = a u + k` with $`k \in u^\perp` and
+$`b = \langle u, A(k)\rangle`, it equals
+$`s (\operatorname{re} \lambda |a|^2 + \operatorname{re}(\overline{b} a)) + t \operatorname{re} \langle S_K(Q(k)), k\rangle`,
+where $`Q` is the compression of {lean}`A` to $`u^\perp`. -/
 private theorem re_inner_apply_eq_of_compression {A : F →L[ℂ] F} {u : F} {lam : ℂ}
     (hu : ‖u‖ = 1) (hAu : A u = lam • u) (SK : (ℂ ∙ u)ᗮ →L[ℂ] (ℂ ∙ u)ᗮ) (s t : ℝ) (v : F) :
     (⟪((s : ℂ) • (ℂ ∙ u).starProjection + (t : ℂ) •
@@ -109,10 +119,12 @@ private theorem re_inner_apply_eq_of_compression {A : F →L[ℂ] F} {u : F} {la
     Complex.conj_re, Complex.conj_im]
   ring
 
-/-- **The inductive step.** If `u` is a unit eigenvector of `A`, with eigenvalue `λ`, and `S_K` is a
-Lyapunov form, with constant `c_K`, of the compression of `A` to `u^⊥`, then
-`S = re λ • P_u + t • S_K P_K` with `t = ((re λ)² + ‖A‖²) / (2 c_K)` satisfies
-`(re λ)² / 2 • ‖v‖² ≤ re ⟪S (A v), v⟫`. -/
+/-- *The inductive step.* If {lean}`u` is a unit eigenvector of {lean}`A`, with eigenvalue
+$`\lambda`, and $`S_K` is a Lyapunov form, with constant $`c_K`, of the compression of {lean}`A` to
+$`u^\perp`, then $`S = \operatorname{re} \lambda \cdot P_u + t \cdot S_K P_K` with
+$`t = ((\operatorname{re} \lambda)^2 + \|A\|^2) / (2 c_K)` satisfies
+$`(\operatorname{re} \lambda)^2 / 2 \cdot \|v\|^2 \le \operatorname{re} \langle S(A(v)), v\rangle`.
+-/
 private theorem mul_norm_sq_le_re_inner_of_compression {A : F →L[ℂ] F} {u : F} {lam : ℂ}
     (hu : ‖u‖ = 1) (hAu : A u = lam • u) {SK : (ℂ ∙ u)ᗮ →L[ℂ] (ℂ ∙ u)ᗮ} {cK : ℝ} (hcK : 0 < cK)
     (hQ : ∀ k, cK * ‖k‖ ^ 2 ≤
@@ -153,7 +165,7 @@ private theorem mul_norm_sq_le_re_inner_of_compression {A : F →L[ℂ] F} {u : 
   nlinarith [sq_nonneg (|lam.re| * ‖a‖ - M * ‖k‖)]
 
 /-- The induction on the dimension behind
-`ContinuousLinearMap.exists_isSymmetric_forall_mul_norm_sq_le_re_inner_of_re_ne_zero`. -/
+{forward}`ContinuousLinearMap.exists_isSymmetric_forall_mul_norm_sq_le_re_inner_of_re_ne_zero`. -/
 private theorem exists_isSymmetric_forall_mul_norm_sq_le_re_inner_aux (n : ℕ) :
     ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F],
       finrank ℂ F = n → ∀ A : F →L[ℂ] F,
@@ -199,9 +211,10 @@ private theorem exists_isSymmetric_forall_mul_norm_sq_le_re_inner_aux (n : ℕ) 
     · rw [← inner_orthogonalProjectionOnto_eq_of_mem_left, hSK.apply_clm,
         inner_orthogonalProjectionOnto_eq_of_mem_right]
 
-/-- **Lyapunov forms over `ℂ`.** If no eigenvalue of an operator `A` on a finite-dimensional
-complex inner product space lies on the imaginary axis, then there are a self-adjoint `S` and
-`c > 0` with `c ‖v‖² ≤ re ⟪S (A v), v⟫` for every `v`. -/
+/-- *Lyapunov forms over $`\mathbb{C}`.* If no eigenvalue of an operator {lean}`A` on a
+finite-dimensional complex inner product space lies on the imaginary axis, then there are a
+self-adjoint $`S` and $`c > 0` with $`c \|v\|^2 \le \operatorname{re} \langle S(A(v)), v\rangle` for
+every $`v`. -/
 theorem exists_isSymmetric_forall_mul_norm_sq_le_re_inner_of_re_ne_zero [FiniteDimensional ℂ F]
     (A : F →L[ℂ] F) (hA : ∀ μ, Module.End.HasEigenvalue (A : Module.End ℂ F) μ → μ.re ≠ 0) :
     ∃ S : F →L[ℂ] F, (S : F →ₗ[ℂ] F).IsSymmetric ∧
@@ -215,10 +228,11 @@ section Real
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {A : E →L[ℝ] E}
 
-/-- **Hyperbolic operators have Lyapunov forms.** On a finite-dimensional real inner product
-space, an operator `A` has a Lyapunov form if and only if it has no purely imaginary eigenvalue:
-there are no `ω` and `v, w`, not both zero, with `A v = -ω • w` and `A w = ω • v`. This is the
-existence half of the inertia theorem of Ostrowski and Schneider. -/
+/-- *Hyperbolic operators have Lyapunov forms.* On a finite-dimensional real inner product space, an
+operator {lean}`A` has a Lyapunov form if and only if it has no purely imaginary eigenvalue: there
+are no $`\omega` and $`v, w`, not both zero, with $`A v = -\omega \cdot w` and
+$`A w = \omega \cdot v`. This is the existence half of the inertia theorem of Ostrowski and
+Schneider. -/
 theorem hasLyapunovForm_iff_forall_eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul :
     A.HasLyapunovForm ↔
       ∀ (ω : ℝ) (v w : E), A v = -ω • w → A w = ω • v → v = 0 ∧ w = 0 := by

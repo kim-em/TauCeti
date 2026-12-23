@@ -11,26 +11,30 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjointMaximal
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.AdjointComp
 import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral.Mul
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical spectral measures of self-adjoint operators and real multipliers
 
 The integral of the real coordinate against the canonical spectral PVM equals the original
-self-adjoint partial operator, including its full domain. Bounded spectral cuts converge in
-the graph, and maximality of self-adjoint operators identifies the two partial maps.
-`IsSelfAdjoint.eq_spectralPVM_of_spectralIntegral_ofReal_eq` identifies any PVM representing
-the whole real coordinate operator with its canonical PVM.
-`IsSelfAdjoint.spectralPVM_eq_map_of_spectralIntegral_ofReal_eq` identifies the canonical PVM
-of a whole real multiplier with the pushforward PVM under that multiplier.
-`IsSelfAdjoint.smul_eq_spectralIntegral` expresses multiplication by a nonzero complex scalar
-through the canonical coordinate spectral integral, domains included.
-`IsSelfAdjoint.spectralPVM_adjointComp_eq_map_sq` identifies the canonical PVM of `Q.adjointComp`
-with the pushforward of the self-adjoint `Q`'s PVM under `t ↦ t²`, without positivity of `Q`.
+self-adjoint partial operator, including its full domain. Bounded spectral cuts converge in the
+graph, and maximality of self-adjoint operators identifies the two partial maps.
+{forward}`IsSelfAdjoint.eq_spectralPVM_of_spectralIntegral_ofReal_eq` identifies any PVM
+representing the whole real coordinate operator with its canonical PVM.
+{forward}`IsSelfAdjoint.spectralPVM_eq_map_of_spectralIntegral_ofReal_eq` identifies the canonical
+PVM of a whole real multiplier with the pushforward PVM under that multiplier.
+{forward}`IsSelfAdjoint.smul_eq_spectralIntegral` expresses multiplication by a nonzero complex
+scalar through the canonical coordinate spectral integral, domains included.
+{forward}`IsSelfAdjoint.spectralPVM_adjointComp_eq_map_sq` identifies the canonical PVM of
+$`Q^* Q` with the pushforward of the self-adjoint $`Q`'s PVM under $`t \mapsto t^2`, without
+positivity of $`Q`.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw–Hill (1991), Theorem 13.30.
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Section 5.5,
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw–Hill (1991), Theorem 13.30.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Section 5.5,
   and §5.2, pp. 89–90, for uniqueness of the coordinate representation.
 -/
 
@@ -106,7 +110,7 @@ theorem _root_.IsSelfAdjoint.spectralIntegral_ofReal_spectralPVM (hA : IsSelfAdj
 
 /-- A nonzero scalar multiple of a self-adjoint operator is the coordinate spectral integral
 with the coordinate multiplied by that scalar, with equality of domains. The scalar is any
-nonzero complex number; the real-symbol form is one `Complex.ofReal_mul` away. -/
+nonzero complex number; the real-symbol form is one {name}`Complex.ofReal_mul` away. -/
 theorem _root_.IsSelfAdjoint.smul_eq_spectralIntegral (hA : IsSelfAdjoint A)
     {c : ℂ} (hc : c ≠ 0) :
     c • A = (A.spectralPVM hA).spectralIntegral
@@ -164,7 +168,7 @@ theorem _root_.IsSelfAdjoint.spectralPVM_eq_map_of_spectralIntegral_ofReal_eq
   exact (P.spectralIntegral_map f hf
     (f := fun t : ℝ ↦ (t : ℂ)) Complex.continuous_ofReal.measurable).trans hcoord
 
-/-- Squaring any self-adjoint operator pushes its canonical PVM forward by `t ↦ t²`.
+/-- Squaring any self-adjoint operator pushes its canonical PVM forward by $`t \mapsto t^2`.
 No positivity premise is imposed on the original operator. -/
 theorem _root_.IsSelfAdjoint.spectralPVM_adjointComp_eq_map_sq {Q : H →ₗ.[ℂ] H}
     (hQ : IsSelfAdjoint Q) :

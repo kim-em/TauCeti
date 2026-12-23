@@ -17,28 +17,33 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Integral
 import TauCeti.Analysis.Sobolev.W1p.Extension
 import TauCeti.Analysis.Sobolev.W1p.Truncation
 import TauCeti.Analysis.SpecialFunctions.SmoothAbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic functions with zero Sobolev trace on the unit ball
 
-Let `E` be a nontrivial finite-dimensional real inner product space with an additive Haar measure
-`μ`. If a function `u` in `W^{1,p}_0` of the open unit ball, for some `p ≥ 1`, has a harmonic
-representative `h`, then `u = 0` and `h` vanishes on the ball. This holds already at the
-`W^{1,1}_0` endpoint.
+Let $`E` be a nontrivial finite-dimensional real inner product space with an additive Haar measure
+$`\mu`. If a function $`u` in $`W^{1,p}_0` of the open unit ball, for some $`p \ge 1`, has a
+harmonic representative $`h`, then $`u = 0` and $`h` vanishes on the ball. This holds already at the
+$`W^{1,1}_0` endpoint.
 
 ## Main declaration
 
-* `TauCeti.W1p0.eq_zero_and_eqOn_of_harmonicOnNhd_unitBall`: both the Sobolev function and its
-  harmonic representative vanish.
+* {forward}`TauCeti.W1p0.eq_zero_and_eqOn_of_harmonicOnNhd_unitBall`: both the Sobolev function and
+  its harmonic representative vanish.
 
 ## Implementation notes
 
-By the finite-measure inclusion it suffices to treat `p = 1`. The smooth approximation
-`TauCeti.smoothAbs 1` of the absolute value preserves zero trace and, composed with `h`, gives a
-nonnegative subharmonic function `g`. Testing `g` against interior cutoffs of the torsion function
-`1 - ‖z‖ ^ 2` and passing to the limit gives `∫ ⟪∇g, ∇(1 - ‖z‖²)⟫ ≤ 0` over the ball, while the
-weak integration-by-parts identity of the zero-trace function gives
-`∫ ⟪∇g, ∇(1 - ‖z‖²)⟫ = 2 dim E ∫ g`. Hence `∫ g = 0`, so `g`, and with it `h`, vanishes.
+By the finite-measure inclusion it suffices to treat $`p = 1`. The smooth approximation
+{lean}`TauCeti.smoothAbs 1` of the absolute value preserves zero trace and, composed with $`h`,
+gives a nonnegative subharmonic function $`g`. Testing $`g` against interior cutoffs of the torsion
+function $`1 - \|z\|^2` and passing to the limit gives
+$`\int \langle \nabla g, \nabla(1 - \|z\|^2) \rangle \le 0` over the ball, while the weak
+integration-by-parts identity of the zero-trace function gives
+$`\int \langle \nabla g, \nabla(1 - \|z\|^2) \rangle = 2 \dim E \int g`. Hence $`\int g = 0`, so
+$`g`, and with it $`h`, vanishes.
 -/
 
 public section
@@ -89,7 +94,7 @@ private theorem positivePrimitive_nonneg {m : ℝ} (hm : 0 ≤ m) (t : ℝ) :
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The torsion function `1 - ‖z‖ ^ 2` of the unit ball. -/
+/-- The torsion function $`1 - \|z\|^2` of the unit ball. -/
 private def ballTorsion (z : E) : ℝ := 1 - ‖z‖ ^ 2
 
 private theorem ballTorsion_eq : (ballTorsion : E → ℝ) = (fun _ ↦ 1) - fun x ↦ ‖x‖ ^ 2 := rfl
@@ -168,7 +173,7 @@ variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasur
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
 /-- Almost-everywhere statements on the unit ball do not depend on whether it is written as
-`unitBallOpens E` or as `ball 0 1`. -/
+{lean}`unitBallOpens E` or as {lean}`ball 0 1`. -/
 private theorem ae_restrict_unitBallOpens :
     ae (μ.restrict (unitBallOpens E : Set E)) = ae (μ.restrict (ball (0 : E) 1)) := by
   rw [coe_unitBallOpens]
@@ -316,9 +321,9 @@ private theorem ae_eq_zero_of_harmonic_zeroTrace_one [Nontrivial E]
       (fun z _ ↦ smoothAbs_nonneg 1 (h z)) ⟨_, hcomp⟩ hv] with z hz using
     (smoothAbs_eq_zero_iff zero_le_one (h z)).mp hz
 
-/-- Let `u ∈ W^{1,p}_0` of the open unit ball of a nontrivial finite-dimensional real inner product
-space, with `p ≥ 1`. If `u` agrees almost everywhere with a function `h` that is harmonic on the
-ball, then `u = 0` and `h` vanishes on the ball. -/
+/-- Let $`u \in W^{1,p}_0` of the open unit ball of a nontrivial finite-dimensional real inner
+product space, with $`p \ge 1`. If {lean}`u` agrees almost everywhere with a function {lean}`h` that
+is harmonic on the ball, then $`u = 0` and {lean}`h` vanishes on the ball. -/
 theorem W1p0.eq_zero_and_eqOn_of_harmonicOnNhd_unitBall [Nontrivial E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {h : E → ℝ} (hh : HarmonicOnNhd h (ball 0 1)) (u : W1p0 μ (unitBallOpens E) p)
     (hu : W1p.value (u : W1p μ (unitBallOpens E) p) =ᵐ[μ.restrict (ball 0 1)] h) :

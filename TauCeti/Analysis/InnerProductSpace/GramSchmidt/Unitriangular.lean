@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 
+set_option doc.verso true
+
 /-!
 # Gram–Schmidt invariance under unitriangular changes
 
@@ -16,9 +18,10 @@ is changed by a linear combination of strictly earlier vectors. Conversely, equa
 residuals forces exactly such changes, even for dependent families. For ordered frames this
 allows the residuals to be used without choosing a representative of the unitriangular orbit.
 
-The application to Bessel frames is `New.orthoFrame_besselS_mul` in
-`grh/src/New/Spanning/Bessel/Basic.lean` of lsernau/grh-lean
-(revision `72fead102f663d5c7a407964a13dc0cf9d977207`).
+The application to Bessel frames is the project's Bessel-frame lemma in
+[grh/src/New/Spanning/Bessel/Basic.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean)
+of lsernau/grh-lean (revision
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207)).
 -/
 
 public section

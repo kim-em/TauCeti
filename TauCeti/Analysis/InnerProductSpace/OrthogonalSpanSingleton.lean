@@ -8,66 +8,77 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Analysis.InnerProductSpace.Projection.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperplane orthogonal to a vector, and projections onto lines
 
-Let `E` be an inner product space of dimension `n + 1` and `v` a nonzero vector of `E`. Its
-orthogonal hyperplane `(𝕜 ∙ v)ᗮ` has dimension `n`, so every space `W` of dimension `n` maps
-isomorphically onto it. Composing with the inclusion and the orthogonal projection gives a
-continuous linear map `L : W → E` with values orthogonal to `v` and a left inverse `P` of `L`
-that kills `v`.
+Let $`E` be an inner product space of dimension $`n + 1` and $`v` a nonzero vector of $`E`. Its
+orthogonal hyperplane $`(\mathbb{k} \cdot v)^\perp` has dimension $`n`, so every space $`W` of
+dimension $`n` maps isomorphically onto it. Composing with the inclusion and the orthogonal
+projection gives a continuous linear map $`L : W \to E` with values orthogonal to $`v` and a left
+inverse $`P` of $`L` that kills $`v`.
 
-In dimension at least two, `(𝕜 ∙ v)ᗮ` contains a nonzero vector, and in rank at least two,
-possibly infinite, it contains a unit vector.
+In dimension at least two, $`(\mathbb{k} \cdot v)^\perp` contains a nonzero vector, and in rank at
+least two, possibly infinite, it contains a unit vector.
 
-In a seminormed inner product space, the explicit formula `z - (⟪ν, z⟫ / ‖ν‖²) ν` is orthogonal to
-`ν` and does not increase norms, and neither does the explicit line-projection formula
-`(⟪ν, z⟫ / ‖ν‖²) ν`. When `‖ν‖ ≠ 0` these are the projections onto `(𝕜 ∙ ν)ᗮ` and onto the line
-`𝕜 ∙ ν`; in a normed space they are `z - (𝕜 ∙ ν).starProjection z` and
-`(𝕜 ∙ ν).starProjection z`, and a linear map `ℓ` takes the projection of `a` onto the line
-`𝕜 ∙ ν` to `⟪ν, a⟫ • ℓ (ν / ‖ν‖²)`.
+In a seminormed inner product space, the explicit formula
+$`z - (\langle \nu, z \rangle / \|\nu\|^2) \nu` is orthogonal to $`\nu` and does not increase norms,
+and neither does the explicit line-projection formula $`(\langle \nu, z \rangle / \|\nu\|^2) \nu`.
+When $`\|\nu\| \ne 0` these are the projections onto $`(\mathbb{k} \cdot \nu)^\perp` and onto the
+line $`\mathbb{k} \cdot \nu`; in a normed space they are $`z` minus the
+{name}`Submodule.starProjection` of $`\mathbb{k} \cdot \nu` at $`z` and the
+{name}`Submodule.starProjection` of $`\mathbb{k} \cdot \nu` at $`z`, and a linear map $`\mathcal{l}`
+takes the projection of $`a` onto the line $`\mathbb{k} \cdot \nu` to
+$`\langle \nu, a \rangle \cdot \ell(\nu / \|\nu\|^2)`.
 
-The orthogonal projection onto `(𝕜 ∙ v)ᗮ` takes values orthogonal to `v`, and for a unit vector
-`e` every `z` is `⟪e, z⟫ e` plus its projection onto `(𝕜 ∙ e)ᗮ`.
+The orthogonal projection onto $`(\mathbb{k} \cdot v)^\perp` takes values orthogonal to $`v`, and
+for a unit vector $`e` every $`z` is $`\langle e, z \rangle e` plus its projection onto
+$`(\mathbb{k} \cdot e)^\perp`.
 
-In a real inner product space of dimension two, `(ℝ ∙ v)ᗮ` is a line, so its unit vectors are a
-unit vector `w` orthogonal to `v` and its negative `-w`.
+In a real inner product space of dimension two, $`(\mathbb{R} \cdot v)^\perp` is a line, so its unit
+vectors are a unit vector $`w` orthogonal to $`v` and its negative $`-w`.
 
 ## Main results
 
-* `LinearMap.range_eq_orthogonal_span_singleton_of_finrank_add_one`: the range of an injective
-  codimension-one map is the hyperplane orthogonal to any nonzero normal vector.
-* `TauCeti.exists_leftInverse_inner_eq_zero_of_finrank_eq`: maps `L : W → E` with values
-  orthogonal to `v` and `P : E → W` with `P ∘ L = id` and `P v = 0`.
-* `TauCeti.exists_ne_zero_mem_orthogonal_singleton`: a nonzero vector orthogonal to `v` when
-  `2 ≤ finrank 𝕜 E`.
-* `TauCeti.exists_ne_zero_mem_orthogonal_pair`: a nonzero vector orthogonal to `v` and `w` when
-  `3 ≤ finrank 𝕜 E`.
-* `TauCeti.exists_norm_eq_one_inner_eq_zero_of_one_lt_rank`,
-  `TauCeti.exists_norm_eq_one_mem_orthogonal_singleton`: in rank at least two, possibly infinite,
-  every vector has an orthogonal unit vector.
-* `TauCeti.inner_sub_div_norm_sq_smul_self_eq_zero`, `TauCeti.norm_sub_div_norm_sq_smul_self_le`:
-  the explicit formula `z - (⟪ν, z⟫ / ‖ν‖²) ν` is orthogonal to `ν` and does not increase norms,
-  in a seminormed inner product space.
-* `TauCeti.norm_inner_div_norm_sq_smul_self_le`: the explicit line-projection formula
-  `(⟪ν, z⟫ / ‖ν‖²) ν` does not increase norms, in a seminormed inner product space.
-* `TauCeti.apply_starProjection_singleton`: a linear map `ℓ` at the projection onto the line
-  `𝕜 ∙ ν` is `⟪ν, a⟫ • ℓ (ν / ‖ν‖²)`.
-* `TauCeti.inner_mul_inner_eq_inner_self_mul_inner_starProjection`: the pairing of two
+* {forward}`LinearMap.range_eq_orthogonal_span_singleton_of_finrank_add_one`: the range of an
+  injective codimension-one map is the hyperplane orthogonal to any nonzero normal vector.
+* {forward}`TauCeti.exists_leftInverse_inner_eq_zero_of_finrank_eq`: maps $`L : W \to E` with values
+  orthogonal to $`v` and $`P : E \to W` with $`P \circ L = id` and $`P(v) = 0`.
+* {forward}`TauCeti.exists_ne_zero_mem_orthogonal_singleton`: a nonzero vector orthogonal to $`v`
+  when $`2 \le \operatorname{finrank}(\mathbb{k}, E)`.
+* {forward}`TauCeti.exists_ne_zero_mem_orthogonal_pair`: a nonzero vector orthogonal to $`v` and
+  $`w` when $`3 \le \operatorname{finrank}(\mathbb{k}, E)`.
+* {forward}`TauCeti.exists_norm_eq_one_inner_eq_zero_of_one_lt_rank`,
+  {forward}`TauCeti.exists_norm_eq_one_mem_orthogonal_singleton`: in rank at least two, possibly
+  infinite, every vector has an orthogonal unit vector.
+* {forward}`TauCeti.inner_sub_div_norm_sq_smul_self_eq_zero`,
+  {forward}`TauCeti.norm_sub_div_norm_sq_smul_self_le`: the explicit formula
+  $`z - (\langle \nu, z \rangle / \|\nu\|^2) \nu` is orthogonal to $`\nu` and does not increase
+  norms, in a seminormed inner product space.
+* {forward}`TauCeti.norm_inner_div_norm_sq_smul_self_le`: the explicit line-projection formula
+  $`(\langle \nu, z \rangle / \|\nu\|^2) \nu` does not increase norms, in a seminormed inner product
+  space.
+* {forward}`TauCeti.apply_starProjection_singleton`: a linear map $`\mathcal{l}` at the projection
+  onto the line $`\mathbb{k} \cdot \nu` is $`\langle \nu, a \rangle \cdot \ell(\nu / \|\nu\|^2)`.
+* {forward}`TauCeti.inner_mul_inner_eq_inner_self_mul_inner_starProjection`: the pairing of two
   projections onto a line, multiplied by the squared norm of its spanning vector, equals the
   product of the two pairings with that vector.
-* `TauCeti.inner_starProjection_orthogonal_singleton_eq_zero`,
-  `TauCeti.inner_starProjection_orthogonal_singleton_smul_eq_zero`: the projection onto
-  `(𝕜 ∙ v)ᗮ`, or onto `(𝕜 ∙ c v)ᗮ` for `c ≠ 0`, is orthogonal to `v`.
-* `TauCeti.inner_smul_add_starProjection_eq`: `⟪e, z⟫ e + P z = z` for a unit vector `e` and the
-  projection `P` onto `(𝕜 ∙ e)ᗮ`.
-* `TauCeti.inner_smul_add_smul_eq_and_norm_sq_eq`: for orthonormal `η` and `ζ`, `b ζ + a η` has
-  inner product `a` with `η` and squared norm `b² + a²`.
-* `TauCeti.inner_eq_and_norm_eq_sqrt_smul_add_smul`: for orthonormal `η` and `ζ`, every `x` has
-  the inner product with `η` and the norm of `√(‖x‖² - ⟪η, x⟫²) ζ + ⟪η, x⟫ η`.
-* `TauCeti.orthogonal_span_singleton_inter_sphere_eq_pair`: in a real inner product space of
-  dimension two, the unit vectors orthogonal to `v ≠ 0` are `w` and `-w`.
+* {forward}`TauCeti.inner_starProjection_orthogonal_singleton_eq_zero`,
+  {forward}`TauCeti.inner_starProjection_orthogonal_singleton_smul_eq_zero`: the projection onto
+  $`(\mathbb{k} \cdot v)^\perp`, or onto $`(\mathbb{k} \cdot c v)^\perp` for $`c \ne 0`, is
+  orthogonal to $`v`.
+* {forward}`TauCeti.inner_smul_add_starProjection_eq`: $`\langle e, z \rangle e + P(z) = z` for a
+  unit vector $`e` and the projection $`P` onto $`(\mathbb{k} \cdot e)^\perp`.
+* {forward}`TauCeti.inner_smul_add_smul_eq_and_norm_sq_eq`: for orthonormal $`\eta` and $`\zeta`,
+  $`b \zeta + a \eta` has inner product $`a` with $`\eta` and squared norm $`b^2 + a^2`.
+* {forward}`TauCeti.inner_eq_and_norm_eq_sqrt_smul_add_smul`: for orthonormal $`\eta` and $`\zeta`,
+  every $`x` has the inner product with $`\eta` and the norm of
+  $`\sqrt{\|x\|^2 - \langle \eta, x \rangle^2}\, \zeta + \langle \eta, x \rangle \eta`.
+* {forward}`TauCeti.orthogonal_span_singleton_inter_sphere_eq_pair`: in a real inner product space
+  of dimension two, the unit vectors orthogonal to $`v \ne 0` are $`w` and $`-w`.
 -/
 
 public section
@@ -98,10 +109,11 @@ namespace TauCeti
 variable {𝕜 W E : Type*} [RCLike 𝕜] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   [FiniteDimensional 𝕜 W] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- If `E` has dimension `n + 1` and `W` has dimension `n`, then for every nonzero `v : E` there
-are a continuous linear map `L : W → E` with values orthogonal to `v` and a left inverse
-`P : E → W` of `L` with `P v = 0`: `L` is an isomorphism of `W` onto `(𝕜 ∙ v)ᗮ` followed by the
-inclusion, and `P` is its inverse after the orthogonal projection. -/
+/-- If {lean}`E` has dimension $`n + 1` and {lean}`W` has dimension {lean}`n`, then for every
+nonzero $`v : E` there are a continuous linear map $`L : W \to E` with values orthogonal to
+{lean}`v` and a left inverse $`P : E \to W` of $`L` with $`P(v) = 0`: $`L` is an isomorphism of
+{lean}`W` onto {lean}`(𝕜 ∙ v)ᗮ` followed by the inclusion, and $`P` is its inverse after the
+orthogonal projection. -/
 theorem exists_leftInverse_inner_eq_zero_of_finrank_eq {n : ℕ} [Fact (finrank 𝕜 E = n + 1)]
     (hW : finrank 𝕜 W = n) {v : E} (hv : v ≠ 0) :
     ∃ (L : W →L[𝕜] E) (P : E →L[𝕜] W),
@@ -117,7 +129,7 @@ theorem exists_leftInverse_inner_eq_zero_of_finrank_eq {n : ℕ} [Fact (finrank 
   · exact Submodule.inner_left_of_mem_orthogonal (Submodule.mem_span_singleton_self v)
       (A w).property
 
-/-- In dimension at least two, every vector `v` has a nonzero orthogonal vector. -/
+/-- In dimension at least two, every vector {lean}`v` has a nonzero orthogonal vector. -/
 theorem exists_ne_zero_mem_orthogonal_singleton (hE : 2 ≤ finrank 𝕜 E) (v : E) :
     ∃ w ∈ (𝕜 ∙ v)ᗮ, w ≠ 0 := by
   have : FiniteDimensional 𝕜 E := Module.finite_of_finrank_pos (by omega)
@@ -127,8 +139,8 @@ theorem exists_ne_zero_mem_orthogonal_singleton (hE : 2 ≤ finrank 𝕜 E) (v :
   have : finrank 𝕜 (𝕜 ∙ v) ≤ 1 := (finrank_span_le_card ({v} : Set E)).trans (by simp)
   omega
 
-/-- In dimension at least three, any two vectors `v` and `w` have a common nonzero orthogonal
-vector. -/
+/-- In dimension at least three, any two vectors {lean}`v` and {lean}`w` have a common nonzero
+orthogonal vector. -/
 theorem exists_ne_zero_mem_orthogonal_pair (hE : 3 ≤ finrank 𝕜 E) (v w : E) :
     ∃ u ∈ (Submodule.span 𝕜 {v, w})ᗮ, u ≠ 0 := by
   classical
@@ -140,7 +152,8 @@ theorem exists_ne_zero_mem_orthogonal_pair (hE : 3 ≤ finrank 𝕜 E) (v w : E)
   exact ⟨u, hu.1, by rintro rfl; simp at hun⟩
 
 /-- In rank at least two, possibly infinite, every vector has an orthogonal unit vector: the
-orthogonal complement of the line `𝕜 ∙ v` is not trivial, since the line is not the whole space. -/
+orthogonal complement of the line $`\mathbb{k} \cdot v` is not trivial, since the line is not the
+whole space. -/
 theorem exists_norm_eq_one_inner_eq_zero_of_one_lt_rank (hE : 1 < Module.rank 𝕜 E) (v : E) :
     ∃ e : E, ‖e‖ = 1 ∧ ⟪v, e⟫_𝕜 = 0 := by
   obtain ⟨e, he, he₀⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (p := (𝕜 ∙ v)ᗮ) fun h ↦ by
@@ -162,9 +175,10 @@ section Seminormed
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The explicit formula `z - (⟪ν, z⟫ / ‖ν‖²) ν` is orthogonal to `ν`. When `‖ν‖ ≠ 0` it is the
-projection onto the subspace orthogonal to `ν`, and in a normed space it is
-`z - (𝕜 ∙ ν).starProjection z`, by `Submodule.starProjection_singleton`. -/
+/-- The explicit formula $`z - (\langle \nu, z \rangle / \|\nu\|^2) \nu` is orthogonal to {lean}`ν`.
+When $`\|\nu\| \ne 0` it is the projection onto the subspace orthogonal to {lean}`ν`, and in a
+normed space it is $`z` minus the {name}`Submodule.starProjection` of $`\mathbb{k} \cdot \nu` at
+$`z`, by {name}`Submodule.starProjection_singleton`. -/
 @[simp]
 theorem inner_sub_div_norm_sq_smul_self_eq_zero (z ν : E) :
     ⟪z - (⟪ν, z⟫_𝕜 / (‖ν‖ : 𝕜) ^ 2) • ν, ν⟫_𝕜 = 0 := by
@@ -173,8 +187,8 @@ theorem inner_sub_div_norm_sq_smul_self_eq_zero (z ν : E) :
   rw [inner_eq_zero_symm]
   simp [inner_sub_right, inner_smul_right, hν]
 
-/-- The explicit formula `z - (⟪ν, z⟫ / ‖ν‖²) ν` for the projection onto the subspace orthogonal
-to `ν` does not increase norms. -/
+/-- The explicit formula $`z - (\langle \nu, z \rangle / \|\nu\|^2) \nu` for the projection onto the
+subspace orthogonal to {lean}`ν` does not increase norms. -/
 theorem norm_sub_div_norm_sq_smul_self_le (z ν : E) :
     ‖z - (⟪ν, z⟫_𝕜 / (‖ν‖ : 𝕜) ^ 2) • ν‖ ≤ ‖z‖ := by
   set a := ⟪ν, z⟫_𝕜 / (‖ν‖ : 𝕜) ^ 2
@@ -185,9 +199,10 @@ theorem norm_sub_div_norm_sq_smul_self_le (z ν : E) :
   rw [mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _), h]
   exact le_add_of_nonneg_right (mul_self_nonneg _)
 
-/-- The explicit line-projection formula `(⟪ν, z⟫ / ‖ν‖²) ν` does not increase norms. When
-`‖ν‖ ≠ 0` it is the projection onto the line spanned by `ν`, and in a normed space it is
-`(𝕜 ∙ ν).starProjection z`, by `Submodule.starProjection_singleton`. -/
+/-- The explicit line-projection formula $`(\langle \nu, z \rangle / \|\nu\|^2) \nu` does not
+increase norms. When $`\|\nu\| \ne 0` it is the projection onto the line spanned by {lean}`ν`, and
+in a normed space it is the {name}`Submodule.starProjection` of $`\mathbb{k} \cdot \nu` at $`z`, by
+{name}`Submodule.starProjection_singleton`. -/
 theorem norm_inner_div_norm_sq_smul_self_le (z ν : E) : ‖(⟪ν, z⟫_𝕜 / (‖ν‖ : 𝕜) ^ 2) • ν‖ ≤ ‖z‖ := by
   rcases eq_or_ne ‖ν‖ 0 with hν | hν
   · simp [hν]
@@ -202,15 +217,15 @@ section Projection
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- A linear map at the projection of `a` onto the line `𝕜 ∙ ν` is
-`⟪ν, a⟫ • ℓ (ν / ‖ν‖²)`. -/
+/-- A linear map at the projection of {lean}`a` onto the line $`\mathbb{k} \cdot \nu` is
+$`\langle \nu, a \rangle \cdot \ell(\nu / \|\nu\|^2)`. -/
 theorem apply_starProjection_singleton {M F : Type*} [AddCommMonoid M] [Module 𝕜 M]
     [FunLike F E M] [LinearMapClass F 𝕜 E M] (ℓ : F) (ν a : E) :
     ℓ ((𝕜 ∙ ν).starProjection a) = ⟪ν, a⟫_𝕜 • ℓ (((‖ν‖ : 𝕜) ^ 2)⁻¹ • ν) := by
   rw [Submodule.starProjection_singleton, RCLike.ofReal_pow, div_eq_mul_inv, ← smul_smul, map_smul]
 
-/-- The pairing of two projections onto the span of `v`, multiplied by `⟪v, v⟫`, is the
-product of the corresponding pairings with `v`. -/
+/-- The pairing of two projections onto the span of {lean}`v`, multiplied by {lean}`⟪v, v⟫_𝕜`, is
+the product of the corresponding pairings with {lean}`v`. -/
 theorem inner_mul_inner_eq_inner_self_mul_inner_starProjection (v x y : E) :
     ⟪x, v⟫_𝕜 * ⟪v, y⟫_𝕜 =
       ⟪v, v⟫_𝕜 * ⟪(𝕜 ∙ v).starProjection x, (𝕜 ∙ v).starProjection y⟫_𝕜 := by
@@ -225,19 +240,21 @@ theorem inner_mul_inner_eq_inner_self_mul_inner_starProjection (v x y : E) :
 
 variable (𝕜)
 
-/-- The orthogonal projection onto `(𝕜 ∙ v)ᗮ` is orthogonal to `v`. -/
+/-- The orthogonal projection onto {lean}`(𝕜 ∙ v)ᗮ` is orthogonal to {lean}`v`. -/
 theorem inner_starProjection_orthogonal_singleton_eq_zero (v z : E) :
     ⟪(𝕜 ∙ v)ᗮ.starProjection z, v⟫_𝕜 = 0 :=
   Submodule.mem_orthogonal_singleton_iff_inner_left.1 (Submodule.starProjection_apply_mem _ z)
 
-/-- For `c ≠ 0`, the orthogonal projection onto `(𝕜 ∙ c v)ᗮ` is orthogonal to `v`. -/
+/-- For $`c \ne 0`, the orthogonal projection onto $`(\mathbb{k} \cdot c v)^\perp` is orthogonal to
+{lean}`v`. -/
 theorem inner_starProjection_orthogonal_singleton_smul_eq_zero {c : 𝕜} (hc : c ≠ 0) (v z : E) :
     ⟪(𝕜 ∙ (c • v))ᗮ.starProjection z, v⟫_𝕜 = 0 := by
   have h := inner_starProjection_orthogonal_singleton_eq_zero 𝕜 (c • v) z
   rw [inner_smul_right, mul_eq_zero] at h
   exact h.resolve_left hc
 
-/-- For a unit vector `e`, every `z` is `⟪e, z⟫ e` plus its projection onto `(𝕜 ∙ e)ᗮ`. -/
+/-- For a unit vector {lean}`e`, every {lean}`z` is $`\langle e, z \rangle e` plus its projection
+onto {lean}`(𝕜 ∙ e)ᗮ`. -/
 theorem inner_smul_add_starProjection_eq {e : E} (he : ‖e‖ = 1) (z : E) :
     ⟪e, z⟫_𝕜 • e + (𝕜 ∙ e)ᗮ.starProjection z = z := by
   rw [← Submodule.starProjection_unit_singleton 𝕜 he,
@@ -249,8 +266,8 @@ section Real
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- For orthonormal `η` and `ζ`, the vector `b ζ + a η` has inner product `a` with `η` and squared
-norm `b² + a²`. -/
+/-- For orthonormal {lean}`η` and {lean}`ζ`, the vector $`b \zeta + a \eta` has inner product
+{lean}`a` with {lean}`η` and squared norm $`b^2 + a^2`. -/
 theorem inner_smul_add_smul_eq_and_norm_sq_eq {η ζ : E} (hη : ‖η‖ = 1) (hζ : ‖ζ‖ = 1)
     (hηζ : ⟪η, ζ⟫_ℝ = 0) (a b : ℝ) :
     ⟪η, b • ζ + a • η⟫_ℝ = a ∧ ‖b • ζ + a • η‖ ^ 2 = b ^ 2 + a ^ 2 := by
@@ -260,8 +277,10 @@ theorem inner_smul_add_smul_eq_and_norm_sq_eq {η ζ : E} (hη : ‖η‖ = 1) (
   · rw [norm_smul_add_smul_sq_real_inner, real_inner_comm, hηζ, hζ, hη]
     ring
 
-/-- For orthonormal `η` and `ζ`, every vector `x` has the same inner product with `η` and the same
-norm as the vector `√(‖x‖² - ⟪η, x⟫²) ζ + ⟪η, x⟫ η` of the plane spanned by `η` and `ζ`. -/
+/-- For orthonormal {lean}`η` and {lean}`ζ`, every vector {lean}`x` has the same inner product with
+{lean}`η` and the same norm as the vector
+$`\sqrt{\|x\|^2 - \langle \eta, x \rangle^2}\, \zeta + \langle \eta, x \rangle \eta` of the plane
+spanned by {lean}`η` and {lean}`ζ`. -/
 theorem inner_eq_and_norm_eq_sqrt_smul_add_smul {η ζ : E} (hη : ‖η‖ = 1) (hζ : ‖ζ‖ = 1)
     (hηζ : ⟪η, ζ⟫_ℝ = 0) (x : E) :
     ⟪η, x⟫_ℝ = ⟪η, √(‖x‖ ^ 2 - ⟪η, x⟫_ℝ ^ 2) • ζ + ⟪η, x⟫_ℝ • η⟫_ℝ ∧
@@ -286,7 +305,7 @@ open Set Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- In a real inner product space of dimension two, the unit vectors orthogonal to a nonzero
-vector `v` are `w` and `-w`, for any unit vector `w` orthogonal to `v`. -/
+vector {lean}`v` are {lean}`w` and $`-w`, for any unit vector {lean}`w` orthogonal to {lean}`v`. -/
 theorem orthogonal_span_singleton_inter_sphere_eq_pair [Fact (finrank ℝ E = 2)] {v w : E}
     (hv : v ≠ 0) (hw : ‖w‖ = 1) (hvw : ⟪v, w⟫_ℝ = 0) :
     ((ℝ ∙ v)ᗮ ∩ sphere (0 : E) 1 : Set E) = {w, -w} := by

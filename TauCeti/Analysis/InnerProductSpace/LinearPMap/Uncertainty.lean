@@ -9,6 +9,9 @@ public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 public import TauCeti.Analysis.InnerProductSpace.Complex.Basic
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 
@@ -16,54 +19,63 @@ import TauCeti.LinearAlgebra.LinearPMap.Basic
 
 ## i. Overview
 
-This file proves the commutator uncertainty inequality on exact operator domains via `LinearPMap`
-and `LinearPMap.IsFormalAdjoint`, and eigenvector exclusion for canonical pairs `[P, Q] ψ = i ψ`
-on a complex inner-product space. The exclusion uses
-`LinearPMap.IsFormalAdjoint.inner_commutator_eq_zero_of_apply_eq_smul` from
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint`.
+This file proves the commutator uncertainty inequality on exact operator domains via
+{name}`LinearPMap` and {name}`LinearPMap.IsFormalAdjoint`, and eigenvector exclusion for canonical
+pairs $`[P, Q] \psi = i \psi` on a complex inner-product space. The exclusion uses
+{name}`LinearPMap.IsFormalAdjoint.inner_commutator_eq_zero_of_apply_eq_smul` from
+{module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint`.
 
 It also defines expectation, centered image and standard deviation for partial linear operators
-(read as statistics for unit vectors `‖ψ‖ = 1`),
-and proves the Robertson–Schrödinger inequality with covariance term on `D(AB) ∩ D(BA)`,
+(read as statistics for unit vectors $`\|\psi\| = 1`),
+and proves the Robertson–Schrödinger inequality with covariance term on $`D(AB) \cap D(BA)`,
 for all real shifts.
 
 ## ii. Key results
 
-- `LinearPMap.IsFormalAdjoint.commutator_uncertainty` :
-  `(1 / 2) * ‖⟪ψ, A (B ψ) - B (A ψ)⟫‖ ≤ ‖A ψ - a • ψ‖ * ‖B ψ - b • ψ‖` on `D(AB) ∩ D(BA)`
-  for formally self-adjoint `A, B`.
-- `LinearPMap.IsFormalAdjoint.canonical_commutator_lower_bound` :
-  `(1 / 2) * ‖ψ‖ ^ 2 ≤ ‖P ψ - a • ψ‖ * ‖Q ψ - b • ψ‖` for all real `a, b`, for formally
-  self-adjoint `P, Q` with `P (Q ψ) - Q (P ψ) = I • ψ` on `D(PQ) ∩ D(QP)`.
-- `LinearPMap.IsFormalAdjoint.not_eigenvector_left_and_right_of_canonical_commutator` :
-  no nonzero vector in `D(PQ) ∩ D(QP)` with `[P, Q] ψ = I • ψ` for formally self-adjoint
-  `P, Q` is an eigenvector of `P` or `Q`.
-- `LinearPMap.expectation`, `LinearPMap.centeredApply`, `LinearPMap.stddev` : expectation,
-  centered image and standard deviation of a partial linear operator (read as statistics for
-  unit vectors), with
-  evaluation lemmas `expectation_def`, `centeredApply_def`, `stddev_def` and `stddev_nonneg`,
-  `stddev_eq_zero_iff`, and `stddev_sq_eq` (for `‖ψ‖ = 1`).
-- `LinearPMap.IsFormalAdjoint.inner_self_apply_eq_ofReal_expectation` : for formally self-adjoint
-  `A`, the diagonal inner product `⟪ψ, A ψ⟫_ℂ` is the real expectation.
-- `LinearPMap.IsFormalAdjoint.robertson_schrodinger_le` :
-  for formally self-adjoint `A, B : E →ₗ.[ℂ] E`, `ψ` in `D(AB) ∩ D(BA)` and real shifts
-  `a, b`, the squared commutator and covariance terms are bounded by
-  `(‖(A - a) ψ‖ * ‖(B - b) ψ‖) ^ 2`.
-- `LinearPMap.IsFormalAdjoint.robertson_schrodinger_expectation_le` : the `a = ⟨A⟩_ψ`,
-  `b = ⟨B⟩_ψ` instance, stated with `centeredApply` and `stddev`.
+- {forward}`LinearPMap.IsFormalAdjoint.commutator_uncertainty` :
+  $`\frac{1}{2} \|\langle \psi, A(B(\psi)) - B(A(\psi)) \rangle\| \le \|A(\psi) - a \cdot \psi\| \cdot \|B(\psi) - b \cdot \psi\|`
+  on $`D(AB) \cap D(BA)` for formally self-adjoint $`A, B`.
+- {forward}`LinearPMap.IsFormalAdjoint.canonical_commutator_lower_bound` :
+  $`\frac{1}{2} \|\psi\|^2 \le \|P(\psi) - a \cdot \psi\| \cdot \|Q(\psi) - b \cdot \psi\|` for all
+  real $`a, b`, for formally self-adjoint $`P, Q` with $`P(Q(\psi)) - Q(P(\psi)) = I \cdot \psi` on
+  $`D(PQ) \cap D(QP)`.
+- {forward}`LinearPMap.IsFormalAdjoint.not_eigenvector_left_and_right_of_canonical_commutator` : no
+  nonzero vector in $`D(PQ) \cap D(QP)` with $`[P, Q] \psi = I \cdot \psi` for formally self-adjoint
+  $`P, Q` is an eigenvector of $`P` or $`Q`.
+- {forward}`LinearPMap.expectation`, {forward}`LinearPMap.centeredApply`,
+  {forward}`LinearPMap.stddev` : expectation, centered image and standard deviation of a partial
+  linear operator (read as statistics for unit vectors), with evaluation lemmas
+  {forward (full := LinearPMap.expectation_def)}`expectation_def`,
+  {forward (full := LinearPMap.centeredApply_def)}`centeredApply_def`,
+  {forward (full := LinearPMap.stddev_def)}`stddev_def` and
+  {forward (full := LinearPMap.stddev_nonneg)}`stddev_nonneg`,
+  {forward (full := LinearPMap.stddev_eq_zero_iff)}`stddev_eq_zero_iff`, and
+  {forward (full := LinearPMap.stddev_sq_eq)}`stddev_sq_eq` (for $`\|\psi\| = 1`).
+- {forward}`LinearPMap.IsFormalAdjoint.inner_self_apply_eq_ofReal_expectation` : for formally
+  self-adjoint $`A`, the diagonal inner product $`\langle \psi, A(\psi) \rangle_{\mathbb{C}}` is the
+  real expectation.
+- {forward}`LinearPMap.IsFormalAdjoint.robertson_schrodinger_le` : for formally self-adjoint
+  $`A, B`, partial $`\mathbb{C}`-linear maps from $`E` to $`E`,, $`\psi` in $`D(AB) \cap D(BA)` and
+  real shifts $`a, b`, the squared commutator and covariance terms are bounded by
+  $`(\|(A - a)\psi\| \cdot \|(B - b)\psi\|)^2`.
+- {forward}`LinearPMap.IsFormalAdjoint.robertson_schrodinger_expectation_le` : the
+  $`a = \langle A\rangle_{\psi}`, $`b = \langle B\rangle_{\psi}` instance, stated with
+  {forward (full := LinearPMap.centeredApply)}`centeredApply` and
+  {forward (full := LinearPMap.stddev)}`stddev`.
 
-The form inequality `|Im ⟪(A - a) ψ, (B - b) ψ⟫| ≤ ‖(A - a) ψ‖ * ‖(B - b) ψ‖` for
-`ψ ∈ D(A) ∩ D(B)` and real shifts `a, b` is `TauCeti.abs_im_inner_le_norm` applied to the two
-centred vectors `A ⟨ψ, hψA⟩ - (a : ℂ) • ψ` and `B ⟨ψ, hψB⟩ - (b : ℂ) • ψ`; equality holds exactly
-in the case of `TauCeti.abs_im_inner_eq_norm_iff`.
+The form inequality
+$`|\operatorname{Im} \langle (A - a)\psi, (B - b)\psi \rangle| \le \|(A - a)\psi\| \cdot \|(B - b)\psi\|`
+for $`\psi \in D(A) \cap D(B)` and real shifts $`a, b` is {name}`TauCeti.abs_im_inner_le_norm`
+applied to the two centred vectors $`A(\psi) - a \cdot \psi` and $`B(\psi) - b \cdot \psi`; equality
+holds exactly in the case of {name}`TauCeti.abs_im_inner_eq_norm_iff`.
 
 ## iii. References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Theorem 8.2.
-* M. Cipollina, `Physlib.QuantumMechanics.Operators.Uncertainty` in Physlib
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Theorem 8.2.
+* M. Cipollina, the module Physlib.QuantumMechanics.Operators.Uncertainty in Physlib
   (https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Uncertainty.lean):
-  Robertson and Robertson–Schrödinger bounds for symmetric partial linear maps. This file proves
-  the commutator form and the Robertson–Schrödinger form independently, over Mathlib alone.
+  Robertson and Robertson–Schrödinger bounds for symmetric partial linear maps. This file proves the
+  commutator form and the Robertson–Schrödinger form independently, over Mathlib alone.
 
 -/
 
@@ -107,9 +119,10 @@ private lemma two_mul_im_inner_smul_sub_eq_norm_commutator {A B : E →ₗ.[ℂ]
     simp
   rw [← hnorm, ← him, hdiff]
 
-/-- **Commutator uncertainty inequality** (Teschl, Theorem 8.2): for formally self-adjoint
-operators `A, B` and `ψ` in the common product domain `D(AB) ∩ D(BA)`,
-`(1 / 2) * ‖⟪ψ, [A, B] ψ⟫‖ ≤ ‖A ψ - a • ψ‖ * ‖B ψ - b • ψ‖`. -/
+/-- *Commutator uncertainty inequality* (Teschl, Theorem 8.2): for formally self-adjoint operators
+$`A, B` and {lean}`ψ` in the common product domain $`D(AB) \cap D(BA)`,
+$`\frac{1}{2} \|\langle \psi, [A, B]\psi \rangle\| \le \|A(\psi) - a \cdot \psi\| \cdot \|B(\psi) - b \cdot \psi\|`.
+-/
 public theorem commutator_uncertainty {A B : E →ₗ.[ℂ] E}
     (hA : A.IsFormalAdjoint A) (hB : B.IsFormalAdjoint B) (a b : ℝ) {ψ : E}
     (hψA : ψ ∈ A.domain) (hψB : ψ ∈ B.domain)
@@ -121,11 +134,13 @@ public theorem commutator_uncertainty {A B : E →ₗ.[ℂ] E}
   linarith [TauCeti.abs_im_inner_le_norm ((a : ℂ) • ψ - A ⟨ψ, hψA⟩)
     ((b : ℂ) • ψ - B ⟨ψ, hψB⟩)]
 
-/-- **Homogeneous canonical commutator bound**: if `P, Q` are formally self-adjoint with
-`P (Q ψ) - Q (P ψ) = I • ψ` on `D(PQ) ∩ D(QP)`, then for all real `a, b`,
-`(1 / 2) * ‖ψ‖ ^ 2 ≤ ‖P ψ - a • ψ‖ * ‖Q ψ - b • ψ‖`. For a unit vector `ψ` and `a, b` the
-expectations of `P, Q`, the right side is the uncertainty product `Δ_ψ P · Δ_ψ Q`, so
-`Δ_ψ P · Δ_ψ Q ≥ ½`; for a nonzero `ψ`, divide by `‖ψ‖²`. -/
+/-- *Homogeneous canonical commutator bound*: if $`P, Q` are formally self-adjoint with
+$`P(Q(\psi)) - Q(P(\psi)) = I \cdot \psi` on $`D(PQ) \cap D(QP)`, then for all real $`a, b`,
+$`\frac{1}{2} \|\psi\|^2 \le \|P(\psi) - a \cdot \psi\| \cdot \|Q(\psi) - b \cdot \psi\|`. For a
+unit vector {lean}`ψ` and $`a, b` the expectations of $`P, Q`, the right side is the uncertainty
+product $`\Delta_{\psi} P \cdot \Delta_{\psi} Q`, so
+$`\Delta_{\psi} P \cdot \Delta_{\psi} Q \ge \frac{1}{2}`; for a nonzero {lean}`ψ`, divide by
+$`\|\psi\|^2`. -/
 public theorem canonical_commutator_lower_bound {P Q : E →ₗ.[ℂ] E}
     (hP : P.IsFormalAdjoint P) (hQ : Q.IsFormalAdjoint Q) (a b : ℝ) {ψ : E}
     (hψP : ψ ∈ P.domain) (hψQ : ψ ∈ Q.domain)
@@ -135,9 +150,9 @@ public theorem canonical_commutator_lower_bound {P Q : E →ₗ.[ℂ] E}
   have h := commutator_uncertainty hP hQ a b hψP hψQ hPQ_dom hQP_dom
   simpa [hPQ, inner_smul_right, inner_self_eq_norm_sq_to_K, norm_mul] using h
 
-/-- **Eigenvector exclusion for canonical pairs**: a nonzero vector `ψ` in `D(PQ) ∩ D(QP)` with
-`P (Q ψ) - Q (P ψ) = I • ψ` for formally self-adjoint `P, Q` cannot be an eigenvector of `P` or
-of `Q`. -/
+/-- *Eigenvector exclusion for canonical pairs*: a nonzero vector {lean}`ψ` in $`D(PQ) \cap D(QP)`
+with $`P(Q(\psi)) - Q(P(\psi)) = I \cdot \psi` for formally self-adjoint $`P, Q` cannot be an
+eigenvector of {lean}`P` or of {lean}`Q`. -/
 public theorem not_eigenvector_left_and_right_of_canonical_commutator {P Q : E →ₗ.[ℂ] E}
     (hP : P.IsFormalAdjoint P) (hQ : Q.IsFormalAdjoint Q) {ψ : E}
     (hψ : ψ ≠ 0) (hψP : ψ ∈ P.domain) (hψQ : ψ ∈ Q.domain)
@@ -163,34 +178,36 @@ namespace LinearPMap
 
 /-! ### Expectation, standard deviation, and uncertainty inequalities -/
 
-/-- The real expectation value `Re ⟪ψ, A ψ⟫_ℂ` of a partial linear operator `A` in a vector
-`ψ ∈ A.domain`. Its reading as a mean assumes a unit vector `‖ψ‖ = 1`. -/
+/-- The real expectation value $`\operatorname{Re} \langle \psi, A(\psi) \rangle_{\mathbb{C}}` of a
+partial linear operator {lean}`A` in a vector {lean}`ψ ∈ A.domain`. Its reading as a mean assumes a
+unit vector $`\|\psi\| = 1`. -/
 public noncomputable def expectation (A : E →ₗ.[ℂ] E) (ψ : E)
     (hψA : ψ ∈ A.domain) : ℝ :=
   (⟪ψ, A ⟨ψ, hψA⟩⟫_ℂ).re
 
-/-- The centered image `(A - ⟨A⟩_ψ • id) ψ` of a vector `ψ ∈ A.domain`. -/
+/-- The centered image $`(A - \langle A\rangle_{\psi} \cdot id) \psi` of a vector
+{lean}`ψ ∈ A.domain`. -/
 public noncomputable def centeredApply (A : E →ₗ.[ℂ] E) (ψ : E)
     (hψA : ψ ∈ A.domain) : E :=
   A ⟨ψ, hψA⟩ - (expectation A ψ hψA : ℂ) • ψ
 
-/-- The standard deviation `Δ_ψ A = ‖(A - ⟨A⟩_ψ) ψ‖` in a vector `ψ ∈ A.domain`. Its reading as
-a standard deviation assumes a unit vector `‖ψ‖ = 1`. -/
+/-- The standard deviation $`\Delta_{\psi} A = \|(A - \langle A\rangle_{\psi}) \psi\|` in a vector
+{lean}`ψ ∈ A.domain`. Its reading as a standard deviation assumes a unit vector $`\|\psi\| = 1`. -/
 public noncomputable def stddev (A : E →ₗ.[ℂ] E) (ψ : E)
     (hψA : ψ ∈ A.domain) : ℝ :=
   ‖centeredApply A ψ hψA‖
 
-/-- Evaluation of `expectation`. -/
+/-- Evaluation of {name}`expectation`. -/
 public theorem expectation_def (A : E →ₗ.[ℂ] E) (ψ : E) (hψA : ψ ∈ A.domain) :
     expectation A ψ hψA = (⟪ψ, A ⟨ψ, hψA⟩⟫_ℂ).re := by
   rfl
 
-/-- Evaluation of `centeredApply`. -/
+/-- Evaluation of {name}`centeredApply`. -/
 public theorem centeredApply_def (A : E →ₗ.[ℂ] E) (ψ : E) (hψA : ψ ∈ A.domain) :
     centeredApply A ψ hψA = A ⟨ψ, hψA⟩ - (expectation A ψ hψA : ℂ) • ψ := by
   rfl
 
-/-- Evaluation of `stddev`. -/
+/-- Evaluation of {name}`stddev`. -/
 public theorem stddev_def (A : E →ₗ.[ℂ] E) (ψ : E) (hψA : ψ ∈ A.domain) :
     stddev A ψ hψA = ‖centeredApply A ψ hψA‖ := by
   rfl
@@ -200,12 +217,13 @@ public theorem stddev_nonneg (A : E →ₗ.[ℂ] E) (ψ : E) (hψA : ψ ∈ A.do
     0 ≤ stddev A ψ hψA :=
   norm_nonneg _
 
-/-- The standard deviation vanishes exactly when `ψ` is an eigenvector for the expectation. -/
+/-- The standard deviation vanishes exactly when {lean}`ψ` is an eigenvector for the expectation. -/
 public theorem stddev_eq_zero_iff (A : E →ₗ.[ℂ] E) (ψ : E) (hψA : ψ ∈ A.domain) :
     stddev A ψ hψA = 0 ↔ A ⟨ψ, hψA⟩ = (expectation A ψ hψA : ℂ) • ψ := by
   rw [stddev_def, norm_eq_zero, centeredApply_def, sub_eq_zero]
 
-/-- For a unit vector `ψ`, the squared standard deviation is `‖A ψ‖² - ⟨A⟩_ψ²`. -/
+/-- For a unit vector {lean}`ψ`, the squared standard deviation is
+$`\|A(\psi)\|^2 - \langle A\rangle_{\psi}^2`. -/
 public theorem stddev_sq_eq (A : E →ₗ.[ℂ] E) (ψ : E) (hψA : ψ ∈ A.domain) (hψ : ‖ψ‖ = 1) :
     stddev A ψ hψA ^ 2 = ‖A ⟨ψ, hψA⟩‖ ^ 2 - expectation A ψ hψA ^ 2 := by
   have hre : (⟪A ⟨ψ, hψA⟩, ψ⟫_ℂ).re = expectation A ψ hψA := by
@@ -217,7 +235,7 @@ public theorem stddev_sq_eq (A : E →ₗ.[ℂ] E) (ψ : E) (hψA : ψ ∈ A.dom
 
 namespace IsFormalAdjoint
 
-/-- For a formally self-adjoint `A`, the diagonal inner product is the real expectation. -/
+/-- For a formally self-adjoint {lean}`A`, the diagonal inner product is the real expectation. -/
 public theorem inner_self_apply_eq_ofReal_expectation {A : E →ₗ.[ℂ] E}
     (hA : A.IsFormalAdjoint A) (ψ : E) (hψA : ψ ∈ A.domain) :
     (⟪ψ, A ⟨ψ, hψA⟩⟫_ℂ) = ((expectation A ψ hψA : ℝ) : ℂ) := by
@@ -227,9 +245,11 @@ public theorem inner_self_apply_eq_ofReal_expectation {A : E →ₗ.[ℂ] E}
   · simp
   · rw [him, Complex.ofReal_im]
 
-/-- **Robertson–Schrödinger uncertainty inequality** on exact operator domains: for formally
-self-adjoint `A, B : E →ₗ.[ℂ] E`, `ψ` in `D(AB) ∩ D(BA)` and real shifts `a, b`,
-`((1/2) * ‖⟪ψ, [A, B] ψ⟫‖)² + (Re ⟪(A - a) ψ, (B - b) ψ⟫)² ≤ (‖(A - a) ψ‖ * ‖(B - b) ψ‖)²`. -/
+/-- *Robertson–Schrödinger uncertainty inequality* on exact operator domains: for formally
+self-adjoint $`A, B`, partial $`\mathbb{C}`-linear maps from $`E` to $`E`,, {lean}`ψ` in
+$`D(AB) \cap D(BA)` and real shifts $`a, b`,
+$`\left(\frac{1}{2} \|\langle \psi, [A, B]\psi \rangle\|\right)^2 + (\operatorname{Re} \langle (A - a)\psi, (B - b)\psi \rangle)^2 \le (\|(A - a)\psi\| \cdot \|(B - b)\psi\|)^2`.
+-/
 public theorem robertson_schrodinger_le {A B : E →ₗ.[ℂ] E}
     (hA : A.IsFormalAdjoint A) (hB : B.IsFormalAdjoint B) (a b : ℝ) {ψ : E}
     (hψA : ψ ∈ A.domain) (hψB : ψ ∈ B.domain)
@@ -246,9 +266,10 @@ public theorem robertson_schrodinger_le {A B : E →ₗ.[ℂ] E}
   rw [← hcomm, hrev, hsq, norm_sub_rev (A ⟨ψ, hψA⟩), norm_sub_rev (B ⟨ψ, hψB⟩)]
   exact TauCeti.im_inner_sq_add_re_inner_sq_le_norm_mul_norm_sq _ _
 
-/-- **Robertson–Schrödinger inequality at the expectations**: the `a = ⟨A⟩_ψ`, `b = ⟨B⟩_ψ`
-instance of `robertson_schrodinger_le`, stated with `centeredApply` and `stddev`. It holds for
-every `ψ` in the domain; only the statistical reading of `⟨A⟩_ψ` and `stddev` assumes `‖ψ‖ = 1`. -/
+/-- *Robertson–Schrödinger inequality at the expectations*: the $`a = \langle A\rangle_{\psi}`,
+$`b = \langle B\rangle_{\psi}` instance of {name}`robertson_schrodinger_le`, stated with
+{name}`centeredApply` and {name}`stddev`. It holds for every {lean}`ψ` in the domain; only the
+statistical reading of $`\langle A\rangle_{\psi}` and {name}`stddev` assumes $`\|\psi\| = 1`. -/
 public theorem robertson_schrodinger_expectation_le {A B : E →ₗ.[ℂ] E}
     (hA : A.IsFormalAdjoint A) (hB : B.IsFormalAdjoint B) {ψ : E}
     (hψA : ψ ∈ A.domain) (hψB : ψ ∈ B.domain)

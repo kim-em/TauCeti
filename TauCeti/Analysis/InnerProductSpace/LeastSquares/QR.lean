@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LeastSquares.Matrix
 public import TauCeti.Analysis.Matrix.QR
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Least-squares solutions by QR factorization
 
-If `A = Q R` with `Qᴴ Q = 1` and `R` square and nonsingular, then the least-squares problem
-`A x ≈ b` has the unique solution `x = R⁻¹ Qᴴ b`: substituting `A = Q R` in the normal equations
-`Aᴴ A x = Aᴴ b` and using `Qᴴ Q = 1` reduces them to `Rᴴ R x = Rᴴ Qᴴ b`, and `Rᴴ` is invertible.
-No triangularity of `R` is needed; for a reduced QR factorization (`Matrix.IsReducedQR`) the
-solution is obtained by back substitution in `R x = Qᴴ b`.
+If $`A = Q R` with $`Q^H Q = 1` and $`R` square and nonsingular, then the least-squares problem
+$`A x \approx b` has the unique solution $`x = R^{-1} Q^H b`: substituting $`A = Q R` in the normal
+equations $`A^H A x = A^H b` and using $`Q^H Q = 1` reduces them to $`R^H R x = R^H Q^H b`, and
+$`R^H` is invertible. No triangularity of $`R` is needed; for a reduced QR factorization
+({name}`Matrix.IsReducedQR`) the solution is obtained by back substitution in $`R x = Q^H b`.
 
 ## Main results
 
-* `Matrix.isLeastSquares_toEuclideanLin_iff_of_eq_mul`: if `A = Q R`, `Qᴴ Q = 1` and
-  `det R ≠ 0`, then `x` is a least-squares solution of `A x ≈ b` exactly when
-  `x = R⁻¹ Qᴴ b`.
-* `Matrix.isLeastSquares_toEuclideanLin_iff_of_isReducedQR`: the same for a reduced QR
-  factorization with `det R ≠ 0`.
+* {forward}`Matrix.isLeastSquares_toEuclideanLin_iff_of_eq_mul`: if $`A = Q R`, $`Q^H Q = 1` and
+  $`\det R \ne 0`, then $`x` is a least-squares solution of $`A x \approx b` exactly when
+  $`x = R^{-1} Q^H b`.
+* {forward}`Matrix.isLeastSquares_toEuclideanLin_iff_of_isReducedQR`: the same for a reduced QR
+  factorization with $`\det R \ne 0`.
 
-The argument is adapted from B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>),
-commit 8efdbf7, `NASC/DirectMethods.lean` (`NASC.minimizesLeastSquares_iff_of_thinQR`), here
-stated for `LinearMap.IsLeastSquares`, for any finite row index type, and for a general
-nonsingular `R` (no triangularity).
+The argument is adapted from B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), commit 8efdbf7,
+[NASC/DirectMethods.lean][DirectMethods] (the source's theorem on minimizing least squares via a
+thin QR factorization), here stated for {name}`LinearMap.IsLeastSquares`, for any finite row index
+type, and for a general nonsingular $`R` (no triangularity).
 
 ## References
 
-* Å. Björck, *Numerical Methods for Least Squares Problems*, 2nd ed., SIAM, 2024,
+* Å. Björck, _Numerical Methods for Least Squares Problems_, 2nd ed., SIAM, 2024,
   Theorem 2.2.5, p. 56 (real case).
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Algorithm 11.2, p. 83.
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Algorithm 11.2, p. 83.
+
+[DirectMethods]: https://github.com/bjbraams/lean-NASC/blob/8efdbf7f67c0737f3a53a409e7c9b200b24c4896/NASC/DirectMethods.lean
 -/
 
 public section
@@ -43,9 +49,10 @@ namespace Matrix
 
 variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq n]
 
-/-- **Least squares by an orthonormal factorization.** If `A = Q R`, where `Q` has orthonormal
-columns (`Qᴴ Q = 1`) and the square factor `R` is nonsingular, then `x` is a least-squares
-solution of `A x ≈ b` if and only if `x = R⁻¹ Qᴴ b`; in particular the solution is unique. -/
+/-- *Least squares by an orthonormal factorization.* If $`A = Q R`, where {lean}`Q` has orthonormal
+columns ($`Q^H Q = 1`) and the square factor {lean}`R` is nonsingular, then {lean}`x` is a
+least-squares solution of $`A x \approx b` if and only if $`x = R^{-1} Q^H b`; in particular the
+solution is unique. -/
 theorem isLeastSquares_toEuclideanLin_iff_of_eq_mul [DecidableEq m] {A Q : Matrix m n 𝕜}
     {R : Matrix n n 𝕜} (hQ : Qᴴ * Q = 1) (hA : A = Q * R) (hR : R.det ≠ 0)
     (b : EuclideanSpace 𝕜 m) (x : EuclideanSpace 𝕜 n) :
@@ -73,9 +80,9 @@ theorem isLeastSquares_toEuclideanLin_iff_of_eq_mul [DecidableEq m] {A Q : Matri
     rw [← LinearMap.comp_apply, ← toLpLin_mul_same, mul_nonsing_inv R hRu, toLpLin_one,
       LinearMap.id_apply]
 
-/-- **Least squares by QR factorization** (Björck, Theorem 2.2.5; Trefethen–Bau,
-Algorithm 11.2). If `A = Q R` is a reduced QR factorization with `det R ≠ 0`, then `x` is a
-least-squares solution of `A x ≈ b` if and only if `x = R⁻¹ Qᴴ b`. -/
+/-- *Least squares by QR factorization* (Björck, Theorem 2.2.5; Trefethen–Bau, Algorithm 11.2). If
+$`A = Q R` is a reduced QR factorization with {lean}`det R ≠ 0`, then {lean}`x` is a least-squares
+solution of $`A x \approx b` if and only if $`x = R^{-1} Q^H b`. -/
 theorem isLeastSquares_toEuclideanLin_iff_of_isReducedQR [DecidableEq m] {k : ℕ}
     {A Q : Matrix m (Fin k) 𝕜} {R : Matrix (Fin k) (Fin k) 𝕜} (h : IsReducedQR A Q R)
     (hR : R.det ≠ 0) (b : EuclideanSpace 𝕜 m) (x : EuclideanSpace 𝕜 (Fin k)) :

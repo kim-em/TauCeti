@@ -16,59 +16,66 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.StrongMaximumPrinciple
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.SubMeanValue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous subharmonic functions
 
-Let `E` be a finite-dimensional real inner product space with its volume measure. This file
-defines continuous subharmonic functions `u : E → ℝ` on a set `U` by the local sub-mean-value
-inequality: `u` is continuous on `U`, and at every `x ∈ U` the value `u x` is at most the average
-of `u` over `ball x r` for arbitrarily small radii `r > 0`. No differentiability is assumed, so
-the class is closed under pointwise maxima, which is what Perron's method for the Dirichlet
-problem needs.
+Let $`E` be a finite-dimensional real inner product space with its volume measure. This file defines
+continuous subharmonic functions $`u : E \to \mathbb{R}` on a set $`U` by the local sub-mean-value
+inequality: $`u` is continuous on $`U`, and at every $`x \in U` the value $`u(x)` is at most the
+average of $`u` over $`\operatorname{ball}(x, r)` for arbitrarily small radii $`r > 0`. No
+differentiability is assumed, so the class is closed under pointwise maxima, which is what Perron's
+method for the Dirichlet problem needs.
 
-The main result is the **comparison principle**: a subharmonic function on a bounded open set
-`U` that lies below a harmonic function `h` on `frontier U`, both continuous on `closure U`, lies
-below `h` on all of `closure U`. Applied to balls, it shows that the definition used here implies
-the one of Gilbarg–Trudinger, Section 2.8: a subharmonic function lies below every harmonic
-function that dominates it on the boundary sphere of a ball. The proof reduces to the maximum
-principle for the sub-mean-value property on a compact superlevel set
-(`IsCompact.exists_mem_frontier_isMaxOn_of_le_setAverage_ball`).
+The main result is the *comparison principle*: a subharmonic function on a bounded open set $`U`
+that lies below a harmonic function $`h` on $`\operatorname{frontier}(U)`, both continuous on
+$`\operatorname{closure}(U)`, lies below $`h` on all of $`\operatorname{closure}(U)`. Applied to
+balls, it shows that the definition used here implies the one of Gilbarg–Trudinger, Section 2.8: a
+subharmonic function lies below every harmonic function that dominates it on the boundary sphere of
+a ball. The proof reduces to the maximum principle for the sub-mean-value property on a compact
+superlevel set ({name}`IsCompact.exists_mem_frontier_isMaxOn_of_le_setAverage_ball`).
 
-The comparison principle also holds between a subharmonic function `u` and a *superharmonic*
-function `w` (one with `-w` subharmonic): if `u ≤ w` on `frontier U`, both continuous on
-`closure U`, then `u ≤ w` on `closure U`. This is the form needed to compare members of the Perron
-family with upper barriers.
+The comparison principle also holds between a subharmonic function $`u` and a _superharmonic_
+function $`w` (one with $`-w` subharmonic): if $`u \le w` on $`\operatorname{frontier}(U)`, both
+continuous on $`\operatorname{closure}(U)`, then $`u \le w` on $`\operatorname{closure}(U)`. This is
+the form needed to compare members of the Perron family with upper barriers.
 
 ## Main declarations
 
-* `TauCeti.SubharmonicOn`: continuous functions with the local sub-mean-value inequality.
-* `InnerProductSpace.HarmonicOnNhd.subharmonicOn`: harmonic functions are subharmonic.
-* `TauCeti.SubharmonicOn.frequently_le_setAverage_of_le`: a continuous function touching a
+* {forward}`TauCeti.SubharmonicOn`: continuous functions with the local sub-mean-value inequality.
+* {forward}`InnerProductSpace.HarmonicOnNhd.subharmonicOn`: harmonic functions are subharmonic.
+* {forward}`TauCeti.SubharmonicOn.frequently_le_setAverage_of_le`: a continuous function touching a
   subharmonic function from above satisfies the sub-mean-value inequality at the contact point.
-* `TauCeti.SubharmonicOn.congr`, `TauCeti.subharmonicOn_of_locally_subharmonicOn`: on open sets,
-  subharmonicity depends only on the values of the function, and it is a local property.
-* `ConvexOn.subharmonicOn`: a convex function on an open set is subharmonic, by Jensen's
+* {forward}`TauCeti.SubharmonicOn.congr`, {forward}`TauCeti.subharmonicOn_of_locally_subharmonicOn`:
+  on open sets, subharmonicity depends only on the values of the function, and it is a local
+  property.
+* {forward}`ConvexOn.subharmonicOn`: a convex function on an open set is subharmonic, by Jensen's
   inequality, since the centre of a ball is its barycentre.
-* `ContDiffOn.subharmonicOn_of_laplacian_nonneg`: a `C²` function with nonnegative Laplacian on an
-  open set is subharmonic, by the sub-mean-value inequality on balls.
-* `TauCeti.SubharmonicOn.sup`: the pointwise maximum of two subharmonic functions is subharmonic.
-* `TauCeti.SubharmonicOn.const_smul`: a nonnegative multiple of a subharmonic function is
+* {forward}`ContDiffOn.subharmonicOn_of_laplacian_nonneg`: a $`C^2` function with nonnegative
+  Laplacian on an open set is subharmonic, by the sub-mean-value inequality on balls.
+* {forward}`TauCeti.SubharmonicOn.sup`: the pointwise maximum of two subharmonic functions is
   subharmonic.
-* `TauCeti.SubharmonicOn.sub_harmonicOnNhd`: subtracting a harmonic function preserves
+* {forward}`TauCeti.SubharmonicOn.const_smul`: a nonnegative multiple of a subharmonic function is
+  subharmonic.
+* {forward}`TauCeti.SubharmonicOn.sub_harmonicOnNhd`: subtracting a harmonic function preserves
   subharmonicity.
-* `TauCeti.SubharmonicOn.le_of_le_frontier`: the comparison principle on a bounded open set.
-* `TauCeti.eqOn_closure_of_laplacian_eq_of_eqOn_frontier`: uniqueness for Poisson's equation on a
-  bounded open set.
-* `TauCeti.SubharmonicOn.le_of_le_sphere`: the comparison principle on a ball.
-* `TauCeti.SubharmonicOn.le_of_le_frontier_of_subharmonicOn_neg`: the comparison principle
+* {forward}`TauCeti.SubharmonicOn.le_of_le_frontier`: the comparison principle on a bounded open
+  set.
+* {forward}`TauCeti.eqOn_closure_of_laplacian_eq_of_eqOn_frontier`: uniqueness for Poisson's
+  equation on a bounded open set.
+* {forward}`TauCeti.SubharmonicOn.le_of_le_sphere`: the comparison principle on a ball.
+* {forward}`TauCeti.SubharmonicOn.le_of_le_frontier_of_subharmonicOn_neg`: the comparison principle
   between a subharmonic and a superharmonic function on a bounded open set.
-* `TauCeti.SubharmonicOn.le_of_forall_frontier_eventually_le`: the same comparison principle with
-  boundary conditions in `limsup` form, for functions not continuous up to the boundary.
+* {forward}`TauCeti.SubharmonicOn.le_of_forall_frontier_eventually_le`: the same comparison
+  principle with boundary conditions in $`\limsup` form, for functions not continuous up to the
+  boundary.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8.
 -/
 
@@ -81,9 +88,10 @@ open InnerProductSpace MeasureTheory Metric Set Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {u v w h : E → ℝ} {U V : Set E}
 
-/-- A function `u` is **subharmonic** on `U` if it is continuous on `U` and satisfies the local
-sub-mean-value inequality there: at every `x ∈ U`, the value `u x` is at most the average of `u`
-over `ball x r` for arbitrarily small radii `r > 0`. -/
+/-- A function {lean}`u` is *subharmonic* on {lean}`U` if it is continuous on {lean}`U` and
+satisfies the local sub-mean-value inequality there: at every $`x \in U`, the value $`u(x)` is at
+most the average of {lean}`u` over $`\operatorname{ball}(x, r)` for arbitrarily small radii
+$`r > 0`. -/
 structure SubharmonicOn (u : E → ℝ) (U : Set E) : Prop where
   /-- A subharmonic function is continuous. -/
   continuousOn : ContinuousOn u U
@@ -116,8 +124,8 @@ theorem SubharmonicOn.congr (hu : SubharmonicOn u U) (hU : IsOpen U) (h : EqOn v
   rwa [h hx, setAverage_congr_fun measurableSet_ball
     (ae_of_all _ fun y hy ↦ h (hεU (ball_subset_ball hrε.2.le hy)))]
 
-/-- Subharmonicity is a local property: a function subharmonic on `U ∩ V` for an open
-neighbourhood `V` of each point of `U` is subharmonic on `U`. -/
+/-- Subharmonicity is a local property: a function subharmonic on $`U \cap V` for an open
+neighbourhood $`V` of each point of {lean}`U` is subharmonic on {lean}`U`. -/
 theorem subharmonicOn_of_locally_subharmonicOn
     (h : ∀ x ∈ U, ∃ V, IsOpen V ∧ x ∈ V ∧ SubharmonicOn u (U ∩ V)) : SubharmonicOn u U := by
   refine ⟨continuousOn_of_locally_continuousOn fun x hx ↦ ?_, fun x hx ↦ ?_⟩
@@ -126,8 +134,9 @@ theorem subharmonicOn_of_locally_subharmonicOn
   · obtain ⟨V, -, hxV, hu⟩ := h x hx
     exact hu.frequently_le_setAverage x ⟨hx, hxV⟩
 
-/-- **A convex function is subharmonic.** If `g` is convex on the open set `U`, then `g` is
-subharmonic on `U`; it is automatically continuous there, `E` being finite-dimensional. -/
+/-- *A convex function is subharmonic.* If {lean}`g` is convex on the open set {lean}`U`, then
+{lean}`g` is subharmonic on {lean}`U`; it is automatically continuous there, {lean}`E` being
+finite-dimensional. -/
 theorem _root_.ConvexOn.subharmonicOn {g : E → ℝ} (hg : ConvexOn ℝ U g) (hU : IsOpen U) :
     SubharmonicOn g U := by
   have hgc := hg.continuousOn hU
@@ -148,8 +157,8 @@ theorem _root_.ConvexOn.subharmonicOn {g : E → ℝ} (hg : ConvexOn ℝ U g) (h
   rwa [setAverage_ball_id (measure_ball_pos volume x hr.1).ne' measure_ball_lt_top.ne] at hJ
 
 open Laplacian in
-/-- **A `C²` function with nonnegative Laplacian is subharmonic.** If `u` is `C²` on the open set
-`U` and `0 ≤ Δ u` on `U`, then `u` is subharmonic on `U`. -/
+/-- *A $`C^2` function with nonnegative Laplacian is subharmonic.* If {lean}`u` is $`C^2` on the
+open set {lean}`U` and {lean}`0 ≤ Δ u` on {lean}`U`, then {lean}`u` is subharmonic on {lean}`U`. -/
 theorem _root_.ContDiffOn.subharmonicOn_of_laplacian_nonneg (hu : ContDiffOn ℝ 2 u U)
     (hU : IsOpen U) (hΔ : ∀ x ∈ U, 0 ≤ Δ u x) : SubharmonicOn u U := by
   refine ⟨hu.continuousOn, fun x hx ↦ ?_⟩
@@ -166,8 +175,9 @@ theorem _root_.ContDiffOn.subharmonicOn_of_laplacian_nonneg (hu : ContDiffOn ℝ
   rw [setAverage_eq, smul_eq_mul, le_inv_mul_iff₀ hpos]
   exact h
 
-/-- A function `w`, continuous on the open set `U`, that lies above a subharmonic function `v` on
-`U` and touches it at `x ∈ U` satisfies the sub-mean-value inequality at `x`. -/
+/-- A function {lean}`w`, continuous on the open set {lean}`U`, that lies above a subharmonic
+function {lean}`v` on {lean}`U` and touches it at $`x \in U` satisfies the sub-mean-value inequality
+at {lean}`x`. -/
 theorem SubharmonicOn.frequently_le_setAverage_of_le (hv : SubharmonicOn v U) (hU : IsOpen U)
     (hw : ContinuousOn w U) (hvw : ∀ y ∈ U, v y ≤ w y) {x : E} (hx : x ∈ U) (hwx : w x = v x) :
     ∃ᶠ r in 𝓝[>] 0, w x ≤ ⨍ y in ball x r, w y := by
@@ -218,9 +228,9 @@ theorem SubharmonicOn.sub_harmonicOnNhd (hu : SubharmonicOn u U) (hh : HarmonicO
 
 variable [Nontrivial E]
 
-/-- **The comparison principle for subharmonic functions.** Let `U` be a bounded open set, `u`
-subharmonic and `h` harmonic on `U`, both continuous on `closure U`. If `u ≤ h` on `frontier U`,
-then `u ≤ h` on `closure U`. -/
+/-- *The comparison principle for subharmonic functions.* Let {lean}`U` be a bounded open set,
+{lean}`u` subharmonic and {lean}`h` harmonic on {lean}`U`, both continuous on {lean}`closure U`. If
+$`u \le h` on {lean}`frontier U`, then $`u \le h` on {lean}`closure U`. -/
 theorem SubharmonicOn.le_of_le_frontier (hU : IsOpen U) (hUb : Bornology.IsBounded U)
     (hu : SubharmonicOn u U) (huc : ContinuousOn u (closure U)) (hh : HarmonicOnNhd h U)
     (hhc : ContinuousOn h (closure U)) (hle : ∀ x ∈ frontier U, u x ≤ h x) :
@@ -261,11 +271,12 @@ theorem SubharmonicOn.le_of_le_frontier (hU : IsOpen U) (hUb : Bornology.IsBound
   exact (disjoint_left.1 disjoint_interior_frontier (mem_interior_iff_mem_nhds.2 hnhds)) hz
 
 open Laplacian in
-/-- **Uniqueness for Poisson's equation on a bounded open set.** Let `U` be a bounded open set and
-let `u`, `v` be of class `C²` on `U` and continuous on `closure U`. If `Δu = Δv` on `U` and
-`u = v` on `frontier U`, then `u = v` on `closure U`. Unlike
-`TauCeti.eqOn_of_laplacian_eqOn_of_eqOn_frontier`, nothing is assumed at points of
-`interior (closure U)` outside `U`. -/
+/-- *Uniqueness for Poisson's equation on a bounded open set.* Let {lean}`U` be a bounded open set
+and let {lean}`u`, {lean}`v` be of class $`C^2` on {lean}`U` and continuous on {lean}`closure U`. If
+$`\Delta u = \Delta v` on {lean}`U` and $`u = v` on {lean}`frontier U`, then $`u = v` on
+{lean}`closure U`. Unlike
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Laplacian.Comparison")}`TauCeti.eqOn_of_laplacian_eqOn_of_eqOn_frontier`,
+nothing is assumed at points of {lean}`interior (closure U)` outside {lean}`U`. -/
 theorem eqOn_closure_of_laplacian_eq_of_eqOn_frontier (hU : IsOpen U)
     (hUb : Bornology.IsBounded U) (hu : ContDiffOn ℝ 2 u U) (hv : ContDiffOn ℝ 2 v U)
     (huc : ContinuousOn u (closure U)) (hvc : ContinuousOn v (closure U))
@@ -286,9 +297,9 @@ theorem eqOn_closure_of_laplacian_eq_of_eqOn_frontier (hU : IsOpen U)
   simp only [Pi.sub_apply, Pi.neg_apply] at h₁ h₂
   linarith
 
-/-- **The comparison principle on a ball.** A function subharmonic on `ball c r` and continuous
-on `closedBall c r` lies below every function harmonic on `ball c r` and continuous on
-`closedBall c r` that dominates it on `sphere c r`. -/
+/-- *The comparison principle on a ball.* A function subharmonic on {lean}`ball c r` and continuous
+on {lean}`closedBall c r` lies below every function harmonic on {lean}`ball c r` and continuous on
+{lean}`closedBall c r` that dominates it on {lean}`sphere c r`. -/
 theorem SubharmonicOn.le_of_le_sphere {c : E} {r : ℝ} (hu : SubharmonicOn u (ball c r))
     (huc : ContinuousOn u (closedBall c r)) (hh : HarmonicOnNhd h (ball c r))
     (hhc : ContinuousOn h (closedBall c r)) (hle : ∀ x ∈ sphere c r, u x ≤ h x) :
@@ -301,10 +312,11 @@ theorem SubharmonicOn.le_of_le_sphere {c : E} {r : ℝ} (hu : SubharmonicOn u (b
   exact hu.le_of_le_frontier isOpen_ball isBounded_ball huc hh hhc
     (by rwa [frontier_ball c hr.ne'])
 
-/-- If `u` is subharmonic and `-w` is subharmonic on `ball c r`, both continuous on
-`closedBall c r`, and `u - w` on `sphere c r` is at most its value at the centre, then `u - w` is
-constant on `sphere c r`. The harmonic liftings of `u` and `-w` lie above them, and their sum is
-harmonic, agrees with `u - w` on the sphere and attains its maximum at the centre. -/
+/-- If {lean}`u` is subharmonic and $`-w` is subharmonic on {lean}`ball c r`, both continuous on
+{lean}`closedBall c r`, and $`u - w` on {lean}`sphere c r` is at most its value at the centre, then
+$`u - w` is constant on {lean}`sphere c r`. The harmonic liftings of {lean}`u` and $`-w` lie above
+them, and their sum is harmonic, agrees with $`u - w` on the sphere and attains its maximum at the
+centre. -/
 private lemma SubharmonicOn.sub_eq_of_mem_sphere {c : E} {r : ℝ} (hr : 0 < r)
     (hu : SubharmonicOn u (ball c r)) (huc : ContinuousOn u (closedBall c r))
     (hw : SubharmonicOn (-w) (ball c r)) (hwc : ContinuousOn w (closedBall c r))
@@ -338,10 +350,10 @@ private lemma SubharmonicOn.sub_eq_of_mem_sphere {c : E} {r : ℝ} (hr : 0 < r)
   rw [← hH x hx, hconst (sphere_subset_closedBall hx), Function.const_apply]
   exact le_antisymm (hHle c hc) hHc
 
-/-- **The comparison principle between a subharmonic and a superharmonic function.** Let `U` be
-a bounded open set, `u` subharmonic on `U` and `w` superharmonic on `U` (that is, `-w` is
-subharmonic), both continuous on `closure U`. If `u ≤ w` on `frontier U`, then `u ≤ w` on
-`closure U`. -/
+/-- *The comparison principle between a subharmonic and a superharmonic function.* Let {lean}`U` be
+a bounded open set, {lean}`u` subharmonic on {lean}`U` and {lean}`w` superharmonic on {lean}`U`
+(that is, $`-w` is subharmonic), both continuous on {lean}`closure U`. If $`u \le w` on
+{lean}`frontier U`, then $`u \le w` on {lean}`closure U`. -/
 theorem SubharmonicOn.le_of_le_frontier_of_subharmonicOn_neg (hU : IsOpen U)
     (hUb : Bornology.IsBounded U) (hu : SubharmonicOn u U) (huc : ContinuousOn u (closure U))
     (hw : SubharmonicOn (-w) U) (hwc : ContinuousOn w (closure U))
@@ -385,10 +397,11 @@ theorem SubharmonicOn.le_of_le_frontier_of_subharmonicOn_neg (hU : IsOpen U)
   have hS : S = univ := IsClopen.eq_univ ⟨hSc, hSo⟩ ⟨z, hz, rfl⟩
   exact NormedSpace.unbounded_univ ℝ E (hS ▸ hUb.subset hSU)
 
-/-- **The comparison principle with boundary conditions in `limsup` form.** Let `u` be
-subharmonic and `w` superharmonic on a bounded open set `U`. If, at every `z ∈ frontier U` and for
-every `δ > 0`, eventually `u ≤ w + δ` as `x → z` within `U`, then `u ≤ w` on `U`. Neither function
-needs to extend continuously to `closure U`. -/
+/-- *The comparison principle with boundary conditions in {name}`limsup` form.* Let {lean}`u` be
+subharmonic and {lean}`w` superharmonic on a bounded open set {lean}`U`. If, at every
+$`z \in \operatorname{frontier}(U)` and for every $`\delta > 0`, eventually $`u \le w + \delta` as
+$`x \to z` within {lean}`U`, then $`u \le w` on {lean}`U`. Neither function needs to extend
+continuously to {lean}`closure U`. -/
 theorem SubharmonicOn.le_of_forall_frontier_eventually_le (hU : IsOpen U)
     (hUb : Bornology.IsBounded U) (hu : SubharmonicOn u U) (hw : SubharmonicOn (-w) U)
     (hle : ∀ z ∈ frontier U, ∀ δ > 0, ∀ᶠ x in 𝓝[U] z, u x ≤ w x + δ) :

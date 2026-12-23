@@ -8,38 +8,42 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.GraphSpace
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed range and the Poincaré inequality
 
-The range of a closed partial linear map `T : E →ₗ.[𝕜] F` from a Hilbert space to a Banach space
-is closed exactly when `T` satisfies a **Poincaré inequality** `‖u‖ ≤ c ‖T u‖`, for some `c > 0`
-and every `u` in the domain of `T` orthogonal to its kernel. For the exterior derivative of a
-Hilbert complex, this is the closed range condition of Arnold, Falk and Winther.
+The range of a closed partial linear map $`T` (a {name}`LinearPMap`) from a Hilbert space $`E` to a
+Banach space $`F` over $`𝕜` is closed exactly when $`T` satisfies a *Poincaré inequality*
+$`\|u\| \le c \|T u\|`, for some $`c > 0` and every $`u` in the domain of $`T` orthogonal to
+its kernel. For the exterior derivative of a Hilbert complex,
+this is the closed range condition of Arnold, Falk and Winther.
 
 A Poincaré inequality follows from compactness: if the vectors of the domain orthogonal to the
-kernel with `‖u‖ ≤ 1` and `‖T u‖ ≤ 1` form a relatively compact set, a sequence violating the
-inequality would converge, after normalization, to a unit vector both in the kernel and orthogonal
-to it. Between Hilbert spaces, the **closed range theorem** says that a closed densely defined `T`
-has closed range exactly when its adjoint does: a Poincaré inequality for `T†` gives one for `T` by
-duality, as `(ker T)ᗮ` is then the range of `T†`.
+kernel with $`\|u\| \le 1` and $`\|T u\| \le 1` form a relatively compact set, a sequence violating
+the inequality would converge, after normalization, to a unit vector both in the kernel and
+orthogonal to it. Between Hilbert spaces, the *closed range theorem* says that a closed densely
+defined $`T` has closed range exactly when its adjoint does: a Poincaré inequality for $`T^\dagger`
+gives one for $`T` by duality, as $`(\ker T)^\perp` is then the range of $`T^\dagger`.
 
 ## Main results
 
-* `LinearPMap.isClosed_range_of_norm_le_mul_norm`: a Poincaré inequality closes the range; the
-  target need not be complete.
-* `LinearPMap.exists_norm_le_mul_norm_of_isClosed_range`: a closed range gives a Poincaré
-  inequality when `F` is complete, by the open mapping theorem on the graph space.
-* `LinearPMap.isClosed_range_iff_exists_norm_le_mul_norm`: the two together.
-* `LinearPMap.exists_norm_le_mul_norm_of_isCompact_closure`: compactness gives a Poincaré
+* {forward}`LinearPMap.isClosed_range_of_norm_le_mul_norm`: a Poincaré inequality closes the range;
+  the target need not be complete.
+* {forward}`LinearPMap.exists_norm_le_mul_norm_of_isClosed_range`: a closed range gives a Poincaré
+  inequality when $`F` is complete, by the open mapping theorem on the graph space.
+* {forward}`LinearPMap.isClosed_range_iff_exists_norm_le_mul_norm`: the two together.
+* {forward}`LinearPMap.exists_norm_le_mul_norm_of_isCompact_closure`: compactness gives a Poincaré
   inequality.
-* `LinearPMap.isClosed_range_adjoint_iff`: the closed range theorem.
+* {forward}`LinearPMap.isClosed_range_adjoint_iff`: the closed range theorem.
 
 ## References
 
 * D. N. Arnold, R. S. Falk, R. Winther, *Finite element exterior calculus: from Hodge theory to
   numerical stability*, Bull. Amer. Math. Soc. 47 (2010), §3.1.
-* J. Brüning, M. Lesch, *Hilbert complexes*, J. Funct. Anal. 108 (1992).
+* J. Brüning, M. Lesch, _Hilbert complexes_, J. Funct. Anal. 108 (1992).
 -/
 
 public section
@@ -57,9 +61,9 @@ section Normed
 
 variable [NormedSpace 𝕜 F] {T : E →ₗ.[𝕜] F}
 
-/-- **A Poincaré inequality closes the range.** If a closed partial linear map `T` from a Hilbert
-space satisfies `‖u‖ ≤ c ‖T u‖` for every `u` in its domain orthogonal to its kernel, then its
-range is closed. -/
+/-- *A Poincaré inequality closes the range.* If a closed partial linear map {lean}`T` from a
+Hilbert space satisfies $`\|u\| \le c \|T u\|` for every $`u` in its domain orthogonal to its
+kernel, then its range is closed. -/
 theorem isClosed_range_of_norm_le_mul_norm (hT : T.IsClosed) {c : ℝ}
     (hc : ∀ u : T.domain, (u : E) ∈ T.kerᗮ → ‖(u : E)‖ ≤ c * ‖T u‖) :
     _root_.IsClosed (LinearMap.range T.toFun : Set F) := by
@@ -95,10 +99,10 @@ theorem isClosed_range_of_norm_le_mul_norm (hT : T.IsClosed) {c : ℝ}
     (Eventually.of_forall fun n ↦ ?_)⟩
   simpa only [hTv, SetLike.mem_coe] using T.mem_graph (v n)
 
-/-- **A closed range gives a Poincaré inequality.** If a closed partial linear map `T` from a
-Hilbert space to a Banach space has closed range, then for some `c > 0`, `‖u‖ ≤ c ‖T u‖` for
-every `u` in its domain orthogonal to its kernel. This is the open mapping theorem for `T` on its
-graph space. -/
+/-- *A closed range gives a Poincaré inequality.* If a closed partial linear map {lean}`T` from a
+Hilbert space to a Banach space has closed range, then for some $`c > 0`, $`\|u\| \le c \|T u\|` for
+every $`u` in its domain orthogonal to its kernel. This is the open mapping theorem for {lean}`T` on
+its graph space. -/
 theorem exists_norm_le_mul_norm_of_isClosed_range [CompleteSpace F] (hT : T.IsClosed)
     (hR : _root_.IsClosed (LinearMap.range T.toFun : Set F)) :
     ∃ c > 0, ∀ u : T.domain, (u : E) ∈ T.kerᗮ → ‖(u : E)‖ ≤ c * ‖T u‖ := by
@@ -130,9 +134,9 @@ theorem exists_norm_le_mul_norm_of_isClosed_range [CompleteSpace F] (hT : T.IsCl
     exact (T.norm_graphFst_apply_le z).trans hzle
   nlinarith [norm_nonneg (u : E), norm_nonneg (w : E), sq_nonneg ‖(w : E) - u‖]
 
-/-- **Closed range is a Poincaré inequality.** A closed partial linear map `T` from a Hilbert
-space to a Banach space has closed range if and only if, for some `c > 0`, `‖u‖ ≤ c ‖T u‖` for
-every `u` in its domain orthogonal to its kernel. -/
+/-- *Closed range is a Poincaré inequality.* A closed partial linear map {lean}`T` from a Hilbert
+space to a Banach space has closed range if and only if, for some $`c > 0`, $`\|u\| \le c \|T u\|`
+for every $`u` in its domain orthogonal to its kernel. -/
 theorem isClosed_range_iff_exists_norm_le_mul_norm [CompleteSpace F] (hT : T.IsClosed) :
     _root_.IsClosed (LinearMap.range T.toFun : Set F) ↔
       ∃ c > 0, ∀ u : T.domain, (u : E) ∈ T.kerᗮ → ‖(u : E)‖ ≤ c * ‖T u‖ :=
@@ -140,10 +144,11 @@ theorem isClosed_range_iff_exists_norm_le_mul_norm [CompleteSpace F] (hT : T.IsC
     isClosed_range_of_norm_le_mul_norm hT hc⟩
 
 omit [CompleteSpace E] in
-/-- **Compactness gives a Poincaré inequality.** Let `T` be a closed partial linear map from a
-Hilbert space. If every `u` in the domain of `T`, orthogonal to its kernel, with `‖u‖ ≤ 1` and
-`‖T u‖ ≤ 1`, lies in a set `s` with compact closure, then for some `c > 0`, `‖u‖ ≤ c ‖T u‖` for
-every `u` in the domain of `T` orthogonal to its kernel. -/
+/-- *Compactness gives a Poincaré inequality.* Let {lean}`T` be a closed partial linear map from a
+Hilbert space. If every $`u` in the domain of {lean}`T`, orthogonal to its kernel, with
+$`\|u\| \le 1` and $`\|T u\| \le 1`, lies in a set {lean}`s` with compact closure, then for some
+$`c > 0`, $`\|u\| \le c \|T u\|` for every $`u` in the domain of {lean}`T` orthogonal to its kernel.
+-/
 theorem exists_norm_le_mul_norm_of_isCompact_closure (hT : T.IsClosed) {s : Set E}
     (hs : IsCompact (_root_.closure s))
     (hsub : ∀ u : T.domain, (u : E) ∈ T.kerᗮ → ‖(u : E)‖ ≤ 1 → ‖T u‖ ≤ 1 → (u : E) ∈ s) :
@@ -185,9 +190,10 @@ section Adjoint
 
 variable [InnerProductSpace 𝕜 F] [CompleteSpace F] {T : E →ₗ.[𝕜] F}
 
-/-- **A closed range for the adjoint gives a Poincaré inequality.** If the adjoint of a
-closed densely defined partial linear map `T` between Hilbert spaces has closed range, then for
-some `c > 0`, `‖u‖ ≤ c ‖T u‖` for every `u` in the domain of `T` orthogonal to its kernel. -/
+/-- *A closed range for the adjoint gives a Poincaré inequality.* If the adjoint of a closed densely
+defined partial linear map {lean}`T` between Hilbert spaces has closed range, then for some
+$`c > 0`, $`\|u\| \le c \|T u\|` for every $`u` in the domain of {lean}`T` orthogonal to its kernel.
+-/
 theorem exists_norm_le_mul_norm_of_isClosed_range_adjoint (hT : T.IsClosed)
     (hd : Dense (T.domain : Set E)) (hR : _root_.IsClosed (LinearMap.range T†.toFun : Set E)) :
     ∃ c > 0, ∀ u : T.domain, (u : E) ∈ T.kerᗮ → ‖(u : E)‖ ≤ c * ‖T u‖ := by
@@ -224,7 +230,7 @@ theorem isClosed_range_of_isClosed_range_adjoint (hT : T.IsClosed)
   have ⟨_, _, hc⟩ := exists_norm_le_mul_norm_of_isClosed_range_adjoint hT hd hR
   isClosed_range_of_norm_le_mul_norm hT hc
 
-/-- **The closed range theorem.** A closed densely defined partial linear map between Hilbert
+/-- *The closed range theorem.* A closed densely defined partial linear map between Hilbert
 spaces has closed range if and only if its adjoint does. -/
 theorem isClosed_range_adjoint_iff (hT : T.IsClosed) (hd : Dense (T.domain : Set E)) :
     _root_.IsClosed (LinearMap.range T†.toFun : Set E) ↔

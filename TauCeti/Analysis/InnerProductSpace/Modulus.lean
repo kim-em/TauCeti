@@ -13,60 +13,71 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.RealAlgebra
 import Mathlib.Analysis.InnerProductSpace.Completion
 
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modulus of a bounded operator
 
-For a bounded operator `T : E →L[𝕜] F` between Hilbert spaces over `RCLike 𝕜`, the source Gram
-operator `T† T` is positive, and its positive square root is the *modulus*
-`|T| = √(T† T) : E →L[𝕜] E` of `T`. The modulus measures the size of `T` on the source space:
-`‖|T| x‖ = ‖T x‖` for every `x`, so `|T|` and `T` have the same kernel and the same operator norm.
-It is the input to the polar decomposition `T = U |T|` of a bounded operator, whose factor `U`
-is the canonical factor `T.factorThru |T|` of `T` through its modulus.
+For a bounded operator $`T`, a continuous $`\mathbb{k}`-linear map from $`E` to $`F`, between
+Hilbert spaces over {forward_lean}`RCLike 𝕜`, the source Gram operator $`T^\dagger T` is positive,
+and its positive square root is the _modulus_ $`|T| = \sqrt{T^\dagger T}` (a continuous
+$`\mathbb{k}`-linear map from $`E` to itself) of $`T`. The modulus measures the size of $`T` on the
+source space: $`\||T| x\| = \|T x\|` for every $`x`, so $`|T|` and $`T` have the same kernel and the
+same operator norm. It is the input to the polar decomposition $`T = U |T|` of a bounded operator,
+whose factor $`U` is the canonical factor $`\operatorname{factorThru}(T, |T|)` of $`T` through its
+modulus.
 
 The square root is the one of the continuous functional calculus,
-`ContinuousLinearMap.instContinuousFunctionalCalculusRCLikeIsSelfAdjoint`. That calculus is
-stated for a real algebra structure on `E →L[𝕜] E` compatible with the `𝕜`-action; the
-definition uses `ContinuousLinearMap.realAlgebra`, obtained by restricting scalars along `ℝ → 𝕜`,
-so that `T.modulus` makes sense over every `RCLike` field and its API needs no structure beyond
-the Hilbert spaces. Any other compatible real algebra structure, such as Mathlib's own at `𝕜 = ℝ`
-and `𝕜 = ℂ`, gives the same square root (`ContinuousLinearMap.modulus_eq_sqrt`).
+{name}`ContinuousLinearMap.instContinuousFunctionalCalculusRCLikeIsSelfAdjoint`. That calculus is
+stated for a real algebra structure on the continuous $`\mathbb{k}`-linear maps from $`E` to itself
+compatible with the $`\mathbb{k}`-action; the definition uses
+{name}`ContinuousLinearMap.realAlgebra`, obtained by restricting scalars along
+$`\mathbb{R} \to \mathbb{k}`, so that {forward}`ContinuousLinearMap.modulus` of $`T` makes sense
+over every {name}`RCLike` field and its API needs no structure beyond the Hilbert spaces. Any other
+compatible real algebra structure, such as Mathlib's own at $`\mathbb{k} = \mathbb{R}` and
+$`\mathbb{k} = \mathbb{C}`, gives the same square root
+({forward}`ContinuousLinearMap.modulus_eq_sqrt`).
 
 No finite dimension is assumed. For linear maps between finite-dimensional spaces the modulus
-`LinearMap.operatorAbs` is built from an eigenbasis instead.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot")}`LinearMap.operatorAbs` is
+built from an eigenbasis instead.
 
 ## Main declarations
 
-* `ContinuousLinearMap.modulus`: the modulus `|T| = √(T† T)` of a bounded operator.
-* `ContinuousLinearMap.modulus_eq_sqrt`: `|T| = CFC.sqrt (T† T)` for every real algebra structure
-  compatible with the `𝕜`-action; `ContinuousLinearMap.modulus_eq_abs`: for an endomorphism,
-  `|T|` is the absolute value `CFC.abs T`.
-* `ContinuousLinearMap.isPositive_modulus`, `ContinuousLinearMap.isSelfAdjoint_modulus`: the
-  modulus is positive and self-adjoint.
-* `ContinuousLinearMap.modulus_comp_modulus`: `|T| |T| = T† T`.
-* `ContinuousLinearMap.modulus_smul`: `|c T| = ‖c‖ |T|`.
-* `ContinuousLinearMap.eq_modulus_iff`: the modulus is the unique positive square root of
-  `T† T`; in particular `ContinuousLinearMap.IsPositive.modulus_eq`: a positive operator is its
-  own modulus.
-* `ContinuousLinearMap.isPositive_iff_exists_eq_adjoint_comp_self`: an operator is positive exactly
-  when it is a Gram operator `S† S`.
-* `ContinuousLinearMap.norm_modulus_apply`: `‖|T| x‖ = ‖T x‖`; consequently
-  `ContinuousLinearMap.ker_modulus`: `ker |T| = ker T`, so that in finite dimension
-  `ContinuousLinearMap.isUnit_modulus_iff_injective`: `|T|` is invertible exactly when `T` is
-  injective,
-  `ContinuousLinearMap.topologicalClosure_range_modulus`: the closure of the range of `|T|` is
-  `(ker T)ᗮ`, and
-  `ContinuousLinearMap.norm_modulus`: `‖|T|‖ = ‖T‖`.
-* `ContinuousLinearMap.commute_modulus_of_commute`: an endomorphism commuting with `T† T`
-  commutes with `|T|`.
-* `ContinuousLinearMap.norm_modulus_comp`, `ContinuousLinearMap.norm_comp_modulus`: the
-  composition laws `‖|T| D‖ = ‖T D‖` and `‖D |T|‖ = ‖D T†‖`.
-* `ContinuousLinearMap.continuous_modulus`: on real Hilbert spaces, `|T|` depends continuously
-  on `T`.
+* {forward}`ContinuousLinearMap.modulus`: the modulus $`|T| = \sqrt{T^\dagger T}` of a bounded
+  operator.
+* {forward}`ContinuousLinearMap.modulus_eq_sqrt`: $`|T| = \sqrt{T^\dagger T}`, computed by
+  {name}`CFC.sqrt`, for every real algebra structure compatible with the $`\mathbb{k}`-action;
+  {forward}`ContinuousLinearMap.modulus_eq_abs`: for an endomorphism, $`|T|` is the absolute value
+  {name}`CFC.abs` of $`T`.
+* {forward}`ContinuousLinearMap.isPositive_modulus`,
+  {forward}`ContinuousLinearMap.isSelfAdjoint_modulus`: the modulus is positive and self-adjoint.
+* {forward}`ContinuousLinearMap.modulus_comp_modulus`: $`|T|\,|T| = T^\dagger T`.
+* {forward}`ContinuousLinearMap.modulus_smul`: $`|c T| = \|c\| |T|`.
+* {forward}`ContinuousLinearMap.eq_modulus_iff`: the modulus is the unique positive square root of
+  $`T^\dagger T`; in particular {forward}`ContinuousLinearMap.IsPositive.modulus_eq`: a positive
+  operator is its own modulus.
+* {forward}`ContinuousLinearMap.isPositive_iff_exists_eq_adjoint_comp_self`: an operator is positive
+  exactly when it is a Gram operator $`S^\dagger S`.
+* {forward}`ContinuousLinearMap.norm_modulus_apply`: $`\||T| x\| = \|T x\|`; consequently
+  {forward}`ContinuousLinearMap.ker_modulus`: $`\ker |T| = \ker T`, so that in finite dimension
+  {forward}`ContinuousLinearMap.isUnit_modulus_iff_injective`: $`|T|` is invertible exactly when
+  $`T` is injective, {forward}`ContinuousLinearMap.topologicalClosure_range_modulus`: the closure of
+  the range of $`|T|` is $`(\ker T)^\perp`, and {forward}`ContinuousLinearMap.norm_modulus`:
+  $`\||T|\| = \|T\|`.
+* {forward}`ContinuousLinearMap.commute_modulus_of_commute`: an endomorphism commuting with
+  $`T^\dagger T` commutes with $`|T|`.
+* {forward}`ContinuousLinearMap.norm_modulus_comp`,
+  {forward}`ContinuousLinearMap.norm_comp_modulus`: the composition laws $`\||T| D\| = \|T D\|` and
+  $`\|D\,|T|\| = \|D\,T^\dagger\|`.
+* {forward}`ContinuousLinearMap.continuous_modulus`: on real Hilbert spaces, $`|T|` depends
+  continuously on $`T`.
 
 ## References
 
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   ed., Academic Press (1980), §VI.4.
 -/
 
@@ -86,12 +97,12 @@ section RealAlgebra
 -- scalars along `ℝ → 𝕜`; `modulus_eq_sqrt` below removes this choice from the public API.
 attribute [local instance] realAlgebra realIsScalarTower
 
-/-- The **modulus** `|T| = √(T† T)` of a bounded operator `T` between Hilbert spaces: the positive
-square root of the source Gram operator `T† T`.
+/-- The *modulus* $`|T| = \sqrt{T^\dagger T}` of a bounded operator {lean}`T` between Hilbert
+spaces: the positive square root of the source Gram operator $`T^\dagger T`.
 
 The square root is taken in the continuous functional calculus for the real algebra structure
-`ContinuousLinearMap.realAlgebra`; `ContinuousLinearMap.modulus_eq_sqrt` identifies it with the
-square root for any other compatible real algebra structure. -/
+{name}`ContinuousLinearMap.realAlgebra`; {forward}`ContinuousLinearMap.modulus_eq_sqrt` identifies
+it with the square root for any other compatible real algebra structure. -/
 noncomputable def modulus (T : E →L[𝕜] F) : E →L[𝕜] E :=
   CFC.sqrt (T† ∘L T)
 
@@ -99,30 +110,32 @@ noncomputable def modulus (T : E →L[𝕜] F) : E →L[𝕜] E :=
 theorem modulus_nonneg (T : E →L[𝕜] F) : 0 ≤ T.modulus :=
   CFC.sqrt_nonneg _
 
-/-- The square of the modulus is the source Gram operator: `|T| |T| = T† T`. -/
+/-- The square of the modulus is the source Gram operator: $`|T|\,|T| = T^\dagger T`. -/
 @[simp]
 theorem modulus_comp_modulus (T : E →L[𝕜] F) : T.modulus ∘L T.modulus = T† ∘L T :=
   CFC.sqrt_mul_sqrt_self _ (nonneg_iff_isPositive.2 (isPositive_adjoint_comp_self T))
 
-/-- Applying the modulus twice is applying the source Gram operator: `|T| (|T| x) = T† (T x)`. -/
+/-- Applying the modulus twice is applying the source Gram operator:
+$`|T|(|T|(x)) = T^\dagger(T(x))`. -/
 @[simp]
 theorem modulus_modulus_apply (T : E →L[𝕜] F) (x : E) : T.modulus (T.modulus x) = (T†) (T x) :=
   congr($(T.modulus_comp_modulus) x)
 
-/-- **Uniqueness of the modulus.** The modulus is the unique positive operator whose square is
-the source Gram operator `T† T`. -/
+/-- *Uniqueness of the modulus.* The modulus is the unique positive operator whose square is
+the source Gram operator $`T^\dagger T`. -/
 theorem eq_modulus_iff {T : E →L[𝕜] F} {S : E →L[𝕜] E} :
     S = T.modulus ↔ S.IsPositive ∧ S ∘L S = T† ∘L T := by
   refine ⟨?_, fun ⟨hS, h⟩ ↦ (CFC.sqrt_unique h (nonneg_iff_isPositive.2 hS)).symm⟩
   rintro rfl
   exact ⟨nonneg_iff_isPositive.1 T.modulus_nonneg, T.modulus_comp_modulus⟩
 
-/-- An endomorphism commuting with the source Gram operator `T† T` commutes with the modulus. -/
+/-- An endomorphism commuting with the source Gram operator $`T^\dagger T` commutes with the
+modulus. -/
 theorem commute_modulus_of_commute {T : E →L[𝕜] F} {S : E →L[𝕜] E}
     (h : Commute S (T† ∘L T)) : Commute S T.modulus :=
   (h.symm.cfcₙ_nnreal NNReal.sqrt).symm
 
-/-- The source Gram operator `T† T` of an invertible operator is strictly positive. -/
+/-- The source Gram operator $`T^\dagger T` of an invertible operator is strictly positive. -/
 theorem isStrictlyPositive_adjoint_comp_self_of_isInvertible {T : E →L[𝕜] F}
     (hT : T.IsInvertible) : IsStrictlyPositive (T† ∘L T) :=
   IsStrictlyPositive.iff_of_unital.mpr ⟨nonneg_iff_isPositive.mpr T.isPositive_adjoint_comp_self,
@@ -133,9 +146,9 @@ theorem isStrictlyPositive_modulus_of_isInvertible {T : E →L[𝕜] F} (hT : T.
     IsStrictlyPositive T.modulus :=
   (isStrictlyPositive_adjoint_comp_self_of_isInvertible hT).sqrt
 
-/-- **Positive operators are Gram operators.** A bounded operator on a Hilbert space is positive
-exactly when it is `S† S` for some bounded operator `S`; one may take `S` to be its positive
-square root. -/
+/-- *Positive operators are Gram operators.* A bounded operator on a Hilbert space is positive
+exactly when it is $`S^\dagger S` for some bounded operator $`S`; one may take $`S` to be its
+positive square root. -/
 theorem isPositive_iff_exists_eq_adjoint_comp_self {T : E →L[𝕜] E} :
     T.IsPositive ↔ ∃ S : E →L[𝕜] E, T = S† ∘L S := by
   refine ⟨fun hT ↦ ⟨CFC.sqrt T, ?_⟩, ?_⟩
@@ -178,7 +191,7 @@ theorem modulus_zero : (0 : E →L[𝕜] F).modulus = 0 :=
 theorem modulus_neg (T : E →L[𝕜] F) : (-T).modulus = T.modulus :=
   (eq_modulus_iff.2 ⟨T.isPositive_modulus, by simp⟩).symm
 
-/-- Scaling an operator by `c` scales its modulus by `‖c‖`: `|c T| = ‖c‖ |T|`. -/
+/-- Scaling an operator by {lean}`c` scales its modulus by $`\|c\|`: $`|c T| = \|c\| |T|`. -/
 @[simp]
 theorem modulus_smul (c : 𝕜) (T : E →L[𝕜] F) : (c • T).modulus = (‖c‖ : 𝕜) • T.modulus := by
   refine (eq_modulus_iff.2 ⟨T.isPositive_modulus.smul_of_nonneg (by simp), ?_⟩).symm
@@ -186,8 +199,8 @@ theorem modulus_smul (c : 𝕜) (T : E →L[𝕜] F) : (c • T).modulus = (‖c
     sq]
 
 /-- The modulus is natural under linear isometric equivalences of the source and target:
-`|e₁ T e₂⁻¹| = e₂ |T| e₂⁻¹`. In particular the modulus commutes with conjugation by a linear
-isometric equivalence. -/
+$`|e_1 T e_2^{-1}| = e_2 |T| e_2^{-1}`. In particular the modulus commutes with conjugation by a
+linear isometric equivalence. -/
 theorem modulus_conj {E' F' : Type*} [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E']
     [CompleteSpace E'] [NormedAddCommGroup F'] [InnerProductSpace 𝕜 F'] [CompleteSpace F']
     (e₁ : F ≃ₗᵢ[𝕜] F') (e₂ : E ≃ₗᵢ[𝕜] E') (T : E →L[𝕜] F) :
@@ -201,19 +214,20 @@ theorem modulus_conj {E' F' : Type*} [NormedAddCommGroup E'] [InnerProductSpace 
     ext x
     simp [modulus_modulus_apply]
 
-/-- The modulus is the square root `CFC.sqrt (T† T)` of the continuous functional calculus, for
-every real algebra structure on `E →L[𝕜] E` compatible with the `𝕜`-action. -/
+/-- The modulus is the square root {lean}`CFC.sqrt (T† ∘L T)` of the continuous functional calculus,
+for every real algebra structure on {lean}`E →L[𝕜] E` compatible with the {lean}`𝕜`-action. -/
 theorem modulus_eq_sqrt [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
     (T : E →L[𝕜] F) : T.modulus = CFC.sqrt (T† ∘L T) :=
   (CFC.sqrt_unique T.modulus_comp_modulus T.modulus_nonneg).symm
 
-/-- The modulus of an endomorphism `T` is its absolute value `CFC.abs T = √(star T * T)`, for
-every real algebra structure on `E →L[𝕜] E` compatible with the `𝕜`-action. -/
+/-- The modulus of an endomorphism {lean}`T` is its absolute value {name}`CFC.abs` of $`T`, that is
+$`\sqrt{\operatorname{star}(T) \cdot T}`, for every real algebra structure on {lean}`E →L[𝕜] E`
+compatible with the {lean}`𝕜`-action. -/
 theorem modulus_eq_abs [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
     (T : E →L[𝕜] E) : T.modulus = CFC.abs T := by
   rw [modulus_eq_sqrt, CFC.abs, star_eq_adjoint, mul_def]
 
-/-- The modulus has the same pointwise norms as the operator: `‖|T| x‖ = ‖T x‖`. -/
+/-- The modulus has the same pointwise norms as the operator: $`\||T| x\| = \|T x\|`. -/
 @[simp]
 theorem norm_modulus_apply (T : E →L[𝕜] F) (x : E) : ‖T.modulus x‖ = ‖T x‖ := by
   refine adjoint_comp_self_eq_adjoint_comp_self_iff.1 ?_ x
@@ -226,7 +240,7 @@ theorem ker_modulus (T : E →L[𝕜] F) : T.modulus.ker = T.ker := by
   simp only [LinearMap.mem_ker, coe_coe, ← norm_eq_zero (a := T.modulus x),
     ← norm_eq_zero (a := T x), norm_modulus_apply]
 
-/-- In finite dimension the modulus `|T|` of an operator is invertible exactly when `T` is
+/-- In finite dimension the modulus $`|T|` of an operator is invertible exactly when {lean}`T` is
 injective. -/
 theorem isUnit_modulus_iff_injective [FiniteDimensional 𝕜 E] {T : E →L[𝕜] F} :
     IsUnit T.modulus ↔ Function.Injective T := by
@@ -239,7 +253,7 @@ theorem orthogonal_range_modulus (T : E →L[𝕜] F) : T.modulus.rangeᗮ = T.k
   rw [orthogonal_range, adjoint_modulus, ker_modulus]
 
 /-- The closure of the range of the modulus is the orthogonal complement of the kernel of the
-operator. This is the initial space of the polar factor of `T`. -/
+operator. This is the initial space of the polar factor of {lean}`T`. -/
 @[simp]
 theorem topologicalClosure_range_modulus (T : E →L[𝕜] F) :
     T.modulus.range.topologicalClosure = T.kerᗮ := by
@@ -250,15 +264,15 @@ theorem topologicalClosure_range_modulus (T : E →L[𝕜] F) :
 theorem norm_modulus (T : E →L[𝕜] F) : ‖T.modulus‖ = ‖T‖ :=
   opNorm_ext _ _ T.norm_modulus_apply
 
-/-- Precomposition law for the modulus: `‖|T| D‖ = ‖T D‖` for every bounded operator `D` into
-the source of `T`. -/
+/-- Precomposition law for the modulus: $`\||T| D\| = \|T D\|` for every bounded operator {lean}`D`
+into the source of {lean}`T`. -/
 @[simp]
 theorem norm_modulus_comp {G : Type*} [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
     (T : E →L[𝕜] F) (D : G →L[𝕜] E) : ‖T.modulus ∘L D‖ = ‖T ∘L D‖ :=
   opNorm_ext _ _ fun x ↦ T.norm_modulus_apply (D x)
 
-/-- Postcomposition law for the modulus: `‖D |T|‖ = ‖D T†‖` for every bounded operator `D` out of
-the source of `T` into an inner product space, which need not be complete. -/
+/-- Postcomposition law for the modulus: $`\|D\,|T|\| = \|D\,T^\dagger\|` for every bounded operator
+{lean}`D` out of the source of {lean}`T` into an inner product space, which need not be complete. -/
 theorem norm_comp_modulus {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
     (T : E →L[𝕜] F) (D : E →L[𝕜] G) : ‖D ∘L T.modulus‖ = ‖D ∘L T†‖ := by
   -- The embedding into the completion preserves norms, so we may assume `G` is complete.

@@ -10,92 +10,107 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjointMaximal
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Compact
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Characterization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator represented by a closed sesquilinear form
 
-Let `V` be a complete inner-product space (the form domain), `H` a Hilbert space, `j : V →L[𝕜] H`
-a continuous injective linear map with dense range, and `q : V →L⋆[𝕜] V →L[𝕜] 𝕜` a bounded
-sesquilinear form (conjugate-linear in its first slot, linear in its second) admitting a real shift
-`α : ℝ` for which the Fréchet--Riesz operator of `q_α(u, v) = q u v + α ⟪j u, j v⟫_𝕜`
-(`ContinuousLinearMap.shiftedForm`) is invertible — in particular, any shifted-coercive form
-satisfying
+Let $`V` be a complete inner-product space (the form domain), $`H` a Hilbert space, $`j : V \to H` a
+continuous injective linear map with dense range, and $`q`, a continuous conjugate-linear map from
+$`V` into the continuous $`\mathbb{k}`-linear functionals on $`V`, a bounded sesquilinear form
+(conjugate-linear in its first slot, linear in its second) admitting a real shift
+$`\alpha : \mathbb{R}` for which the Fréchet--Riesz operator of
+$`q_{\alpha}(u, v) = q(u, v) + \alpha \langle j(u), j(v) \rangle_{\mathbb{k}}`
+({forward}`ContinuousLinearMap.shiftedForm`) is invertible — in particular, any shifted-coercive
+form satisfying
 
-`c * ‖u‖ ^ 2 ≤ re (q u u) + ω * ‖j u‖ ^ 2` (`0 < c`, `ω ≤ α`),
+$`c \cdot \|u\|^2 \le \operatorname{re}(q(u, u)) + \omega \cdot \|j(u)\|^2` ($`0 < c`,
+$`\omega \le \alpha`),
 
-by `ContinuousLinearMap.isUnit_continuousLinearMapOfBilin_shiftedForm`.
+by {forward}`ContinuousLinearMap.isUnit_continuousLinearMapOfBilin_shiftedForm`.
 
-By the **first representation theorem** of Kato and Teschl, `q` represents a closed densely defined
-partial linear operator `A = j.closedFormOperator hj hdense q` on `H` whose graph consists
-of all pairs `(x, h) ∈ H × H` for which some `u : V` satisfies `j u = x` and
-`∀ v : V, q u v = ⟪h, j v⟫_𝕜`:
+By the *first representation theorem* of Kato and Teschl, $`q` represents a closed densely defined
+partial linear operator $`A`, given by {forward}`ContinuousLinearMap.closedFormOperator` applied to
+$`j`, the injectivity and density hypotheses hj and hdense, and $`q`, on $`H` whose graph consists
+of all pairs $`(x, h) \in H \times H` for which some $`u : V` satisfies $`j(u) = x` and
+$`\forall v : V,\ q(u, v) = \langle h, j(v) \rangle_{\mathbb{k}}`:
 
-* the definition of `closedFormDomain` and `closedFormOperator`, its graph characterization, its
-  formal self-adjointness when `q` is Hermitian, its maximality uniqueness against self-adjoint
-  restrictions when `H` is complete (`ContinuousLinearMap.eq_closedFormOperator_of_isSelfAdjoint`),
-  and its semibounded lower bound require neither completeness of `V` nor an inner product on `V`
-  nor any coercivity witness, so the operator is canonically independent of `(ω, c)`;
-* whenever the shifted form `q_α` has invertible Fréchet--Riesz operator, its `H`-forcing
-  Lax--Milgram solution operator `S_α` (`InnerProductSpace.formSolutionOperator`) inverts `A + α I`
-  on `H`, placing `-α` in the resolvent set of `A` with `A.resolvent (-α) = -S_α` and making `A`
-  closed (even without completeness of `H`), densely defined (when `H` is complete), and of compact
-  resolvent whenever `j` is a compact operator (all without assuming `q` is Hermitian);
-* when `q` is Hermitian (`∀ u v, q u v = star (q v u)`), `A` is symmetric and `A + α I` is
-  surjective, so the real-shift self-adjointness criterion
-  (`LinearPMap.IsFormalAdjoint.isSelfAdjoint_of_surjective_add_smul`) makes `A` self-adjoint, and
-  `ContinuousLinearMap.existsUnique_selfAdjoint_of_closed_form` packages existence and uniqueness
-  under shifted coercivity.
+* the definition of {forward (full := ContinuousLinearMap.closedFormDomain)}`closedFormDomain` and
+  {forward (full := ContinuousLinearMap.closedFormOperator)}`closedFormOperator`, its graph
+  characterization, its formal self-adjointness when $`q` is Hermitian, its maximality uniqueness
+  against self-adjoint restrictions when $`H` is complete
+  ({forward}`ContinuousLinearMap.eq_closedFormOperator_of_isSelfAdjoint`), and its semibounded lower
+  bound require neither completeness of $`V` nor an inner product on $`V` nor any coercivity
+  witness, so the operator is canonically independent of $`(\omega, c)`;
+* whenever the shifted form $`q_{\alpha}` has invertible Fréchet--Riesz operator, its $`H`-forcing
+  Lax--Milgram solution operator $`S_{\alpha}` ({name}`InnerProductSpace.formSolutionOperator`)
+  inverts $`A + \alpha I` on $`H`, placing $`-\alpha` in the resolvent set of $`A` with
+  $`\operatorname{resolvent}(A, -\alpha) = -S_{\alpha}` and making $`A` closed (even without
+  completeness of $`H`), densely defined (when $`H` is complete), and of compact resolvent whenever
+  $`j` is a compact operator (all without assuming $`q` is Hermitian);
+* when $`q` is Hermitian ($`\forall u\, v,\ q(u, v) = \operatorname{star}(q(v, u))`), $`A` is
+  symmetric and $`A + \alpha I` is surjective, so the real-shift self-adjointness criterion
+  ({name}`LinearPMap.IsFormalAdjoint.isSelfAdjoint_of_surjective_add_smul`) makes $`A` self-adjoint,
+  and {forward}`ContinuousLinearMap.existsUnique_selfAdjoint_of_closed_form` packages existence and
+  uniqueness under shifted coercivity.
 
 ## Main declarations
 
-* `ContinuousLinearMap.closedFormDomain` and `ContinuousLinearMap.closedFormOperator`: the domain
-  and partial linear operator attached to `(j, q)`, characterized by
-  `ContinuousLinearMap.mem_graph_closedFormOperator_iff`,
-  `ContinuousLinearMap.eq_closedFormOperator_of_mem_graph_iff`,
-  `ContinuousLinearMap.closedFormOperator_apply_eq`, and
-  `ContinuousLinearMap.inner_closedFormOperator`.
-* `ContinuousLinearMap.isFormalAdjoint_closedFormOperator`,
-  `ContinuousLinearMap.eq_closedFormOperator_of_isSelfAdjoint`,
-  `ContinuousLinearMap.neg_mul_norm_sq_le_re_inner_closedFormOperator`,
-  `ContinuousLinearMap.re_inner_closedFormOperator_nonneg`,
-  `ContinuousLinearMap.ker_closedFormOperator_eq_bot`, and
-  `ContinuousLinearMap.ker_closedFormOperator_eq_bot_of_coercive`: symmetry and maximal-symmetry
-  uniqueness for Hermitian forms, semibounded lower bounds and nonnegativity, and injectivity for
-  forms without nonzero isotropic vectors, such as coercive forms.
-* `ContinuousLinearMap.shiftedForm`: the shifted sesquilinear form `q + α ⟪j ·, j ·⟫_𝕜`, with
-  `ContinuousLinearMap.shiftedForm_zero`, `ContinuousLinearMap.shiftedForm_shiftedForm`,
-  `ContinuousLinearMap.shiftedForm_sub_shiftedForm`,
-  `ContinuousLinearMap.mul_norm_sq_le_re_shiftedForm_self`,
-  `ContinuousLinearMap.shiftedForm_eq_star`,
-  `ContinuousLinearMap.closedFormDomain_shiftedForm`, and
-  `ContinuousLinearMap.closedFormOperator_shiftedForm`.
-* `ContinuousLinearMap.closedFormOperator_smul_id_smul_innerSL`: along `j = a • id`, the scalar
-  form `b ⟪·, ·⟫_𝕜` represents the everywhere defined operator `(conj b / ‖a‖ ^ 2) • id`.
-* `ContinuousLinearMap.isUnit_continuousLinearMapOfBilin_shiftedForm`: shifted coercivity gives
-  invertibility of the Fréchet--Riesz operator of `shiftedForm j q α` for all `α ≥ ω`.
-* `ContinuousLinearMap.range_formSolutionOperator_shiftedForm`,
-  `ContinuousLinearMap.formSolutionOperator_shiftedForm_mem_domain`,
-  `ContinuousLinearMap.closedFormOperator_formSolutionOperator_shiftedForm`,
-  `ContinuousLinearMap.formSolutionOperator_shiftedForm_apply_add_smul`,
-  `ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`,
-  `ContinuousLinearMap.neg_ofReal_mem_continuousResolventSet_closedFormOperator`,
-  `ContinuousLinearMap.resolvent_closedFormOperator_neg_ofReal`,
-  `ContinuousLinearMap.norm_resolvent_closedFormOperator_neg_ofReal_le`,
-  `ContinuousLinearMap.isClosed_closedFormOperator`,
-  `ContinuousLinearMap.dense_domain_closedFormOperator`, and
-  `ContinuousLinearMap.hasCompactResolvent_closedFormOperator`: range, domain/action/left-inverse
-  normal forms, resolvent, closedness, density, and compact resolvent of `closedFormOperator` for
-  any invertible real shift without assuming `q` is Hermitian.
-* `ContinuousLinearMap.isSelfAdjoint_closedFormOperator` and
-  `ContinuousLinearMap.existsUnique_selfAdjoint_of_closed_form`: self-adjointness and unique
-  operator representation for Hermitian closed forms.
+* {forward}`ContinuousLinearMap.closedFormDomain` and
+  {forward}`ContinuousLinearMap.closedFormOperator`: the domain and partial linear operator attached
+  to $`(j, q)`, characterized by {forward}`ContinuousLinearMap.mem_graph_closedFormOperator_iff`,
+  {forward}`ContinuousLinearMap.eq_closedFormOperator_of_mem_graph_iff`,
+  {forward}`ContinuousLinearMap.closedFormOperator_apply_eq`, and
+  {forward}`ContinuousLinearMap.inner_closedFormOperator`.
+* {forward}`ContinuousLinearMap.isFormalAdjoint_closedFormOperator`,
+  {forward}`ContinuousLinearMap.eq_closedFormOperator_of_isSelfAdjoint`,
+  {forward}`ContinuousLinearMap.neg_mul_norm_sq_le_re_inner_closedFormOperator`,
+  {forward}`ContinuousLinearMap.re_inner_closedFormOperator_nonneg`,
+  {forward}`ContinuousLinearMap.ker_closedFormOperator_eq_bot`, and
+  {forward}`ContinuousLinearMap.ker_closedFormOperator_eq_bot_of_coercive`: symmetry and
+  maximal-symmetry uniqueness for Hermitian forms, semibounded lower bounds and nonnegativity, and
+  injectivity for forms without nonzero isotropic vectors, such as coercive forms.
+* {forward}`ContinuousLinearMap.shiftedForm`: the shifted sesquilinear form
+  $`q + \alpha \langle j(\cdot), j(\cdot) \rangle_{\mathbb{k}}`, with
+  {forward}`ContinuousLinearMap.shiftedForm_zero`,
+  {forward}`ContinuousLinearMap.shiftedForm_shiftedForm`,
+  {forward}`ContinuousLinearMap.shiftedForm_sub_shiftedForm`,
+  {forward}`ContinuousLinearMap.mul_norm_sq_le_re_shiftedForm_self`,
+  {forward}`ContinuousLinearMap.shiftedForm_eq_star`,
+  {forward}`ContinuousLinearMap.closedFormDomain_shiftedForm`, and
+  {forward}`ContinuousLinearMap.closedFormOperator_shiftedForm`.
+* {forward}`ContinuousLinearMap.closedFormOperator_smul_id_smul_innerSL`: along $`j = a \cdot id`,
+  the scalar form $`b \langle \cdot, \cdot \rangle_{\mathbb{k}}` represents the everywhere defined
+  operator $`(\operatorname{conj}(b) / \|a\|^2) \cdot \operatorname{id}`.
+* {forward}`ContinuousLinearMap.isUnit_continuousLinearMapOfBilin_shiftedForm`: shifted coercivity
+  gives invertibility of the Fréchet--Riesz operator of
+  {forward_lean (ns := ContinuousLinearMap)}`shiftedForm j q α` for all $`\alpha \ge \omega`.
+* {forward}`ContinuousLinearMap.range_formSolutionOperator_shiftedForm`,
+  {forward}`ContinuousLinearMap.formSolutionOperator_shiftedForm_mem_domain`,
+  {forward}`ContinuousLinearMap.closedFormOperator_formSolutionOperator_shiftedForm`,
+  {forward}`ContinuousLinearMap.formSolutionOperator_shiftedForm_apply_add_smul`,
+  {forward}`ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`,
+  {forward}`ContinuousLinearMap.neg_ofReal_mem_continuousResolventSet_closedFormOperator`,
+  {forward}`ContinuousLinearMap.resolvent_closedFormOperator_neg_ofReal`,
+  {forward}`ContinuousLinearMap.norm_resolvent_closedFormOperator_neg_ofReal_le`,
+  {forward}`ContinuousLinearMap.isClosed_closedFormOperator`,
+  {forward}`ContinuousLinearMap.dense_domain_closedFormOperator`, and
+  {forward}`ContinuousLinearMap.hasCompactResolvent_closedFormOperator`: range,
+  domain/action/left-inverse normal forms, resolvent, closedness, density, and compact resolvent of
+  {forward (full := ContinuousLinearMap.closedFormOperator)}`closedFormOperator` for any invertible
+  real shift without assuming $`q` is Hermitian.
+* {forward}`ContinuousLinearMap.isSelfAdjoint_closedFormOperator` and
+  {forward}`ContinuousLinearMap.existsUnique_selfAdjoint_of_closed_form`: self-adjointness and
+  unique operator representation for Hermitian closed forms.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, 2nd ed., AMS (2014), §2.3, Theorem 2.13.
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), Chapter VI, §2.1,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, 2nd ed., AMS (2014), §2.3, Theorem 2.13.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), Chapter VI, §2.1,
   Theorem 2.1.
-* J. K. Hunter, *Notes on Partial Differential Equations*, Chapter 4, §4.8 and §4.10
+* J. K. Hunter, _Notes on Partial Differential Equations_, Chapter 4, §4.8 and §4.10
   (Theorem 4.25).
 -/
 
@@ -114,8 +129,9 @@ section Definition
 variable {𝕜 V H : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- The operator domain of a sesquilinear form `q` on `V` along `j : V →L[𝕜] H`: the vectors
-`x = j u` whose functional `v ↦ q u v` is represented in `H` as `v ↦ ⟪h, j v⟫_𝕜`. -/
+/-- The operator domain of a sesquilinear form {lean}`q` on {lean}`V` along {lean}`j : V →L[𝕜] H`:
+the vectors $`x = j(u)` whose functional $`v \mapsto q u v` is represented in {lean}`H` as
+$`v \mapsto \langle h, j(v) \rangle_{\mathbb{k}}`. -/
 def closedFormDomain (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) : Submodule 𝕜 H where
   carrier := {x : H | ∃ u : V, j u = x ∧ ∃ h : H, ∀ v : V, q u v = ⟪h, j v⟫_𝕜}
   zero_mem' := ⟨0, map_zero j, 0, fun v => by simp⟩
@@ -127,19 +143,19 @@ def closedFormDomain (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜
     rintro c _ ⟨u, rfl, h, hh⟩
     exact ⟨c • u, map_smul j c u, c • h, fun v => by simp [hh v, inner_smul_left]⟩
 
-/-- Membership in `closedFormDomain j q`. -/
+/-- Membership in {lean}`closedFormDomain j q`. -/
 @[simp]
 theorem mem_closedFormDomain_iff (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {x : H} :
     x ∈ closedFormDomain j q ↔ ∃ u : V, j u = x ∧ ∃ h : H, ∀ v : V, q u v = ⟪h, j v⟫_𝕜 :=
   Iff.rfl
 
-/-- Every vector in `closedFormDomain j q` lies in the range of `j`. -/
+/-- Every vector in {lean}`closedFormDomain j q` lies in the range of {lean}`j`. -/
 theorem closedFormDomain_le_range (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) :
     closedFormDomain j q ≤ LinearMap.range (j : V →ₗ[𝕜] H) := by
   rintro x ⟨u, rfl, _⟩
   exact ⟨u, rfl⟩
 
-/-- Chosen `H`-representative of `x : closedFormDomain j q`. -/
+/-- Chosen {lean}`H`-representative of {lean}`x : closedFormDomain j q`. -/
 private def closedFormRep (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     (x : closedFormDomain j q) : H :=
   x.property.choose_spec.2.choose
@@ -152,10 +168,11 @@ private theorem closedFormRep_eq (j : V →L[𝕜] H) (hj : Function.Injective j
   refine hdense.eq_of_inner_left 𝕜 fun v => ?_
   rw [closedFormRep, ← x.property.choose_spec.2.choose_spec v, hu_eq, hu v]
 
-/-- **The partial linear operator represented by a sesquilinear form.** Given an injective
-continuous linear map `j : V →L[𝕜] H` with dense range and a bounded sesquilinear form
-`q : V →L⋆[𝕜] V →L[𝕜] 𝕜`, `closedFormOperator j hj hdense q` has domain `closedFormDomain j q`
-and sends `j u` to the unique `h : H` satisfying `∀ v, q u v = ⟪h, j v⟫_𝕜`. -/
+/-- *The partial linear operator represented by a sesquilinear form.* Given an injective continuous
+linear map {lean}`j : V →L[𝕜] H` with dense range and a bounded sesquilinear form
+{lean}`q : V →L⋆[𝕜] V →L[𝕜] 𝕜`, {lean}`closedFormOperator j hj hdense q` has domain
+{lean}`closedFormDomain j q` and sends $`j(u)` to the unique $`h : H` satisfying
+$`\forall v,\ q(u, v) = \langle h, j(v) \rangle_{\mathbb{k}}`. -/
 def closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j) (hdense : DenseRange j)
     (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) : H →ₗ.[𝕜] H where
   domain := closedFormDomain j q
@@ -175,28 +192,29 @@ def closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j) (hdense 
         · rw [map_smul, hx, Submodule.coe_smul]
         · simp [hh v, inner_smul_left] }
 
-/-- The domain of `closedFormOperator` is `closedFormDomain`. -/
+/-- The domain of {name}`closedFormOperator` is {name}`closedFormDomain`. -/
 @[simp]
 theorem domain_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) :
     (closedFormOperator j hj hdense q).domain = closedFormDomain j q :=
   (rfl)
 
-/-- Membership in the domain of `closedFormOperator`. -/
+/-- Membership in the domain of {name}`closedFormOperator`. -/
 theorem mem_domain_closedFormOperator_iff (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {x : H} :
     x ∈ (closedFormOperator j hj hdense q).domain ↔
       ∃ u : V, j u = x ∧ ∃ h : H, ∀ v : V, q u v = ⟪h, j v⟫_𝕜 :=
   Iff.rfl
 
-/-- If `q u · = ⟪h, j ·⟫_𝕜`, then `j u` lies in the domain of `closedFormOperator`. -/
+/-- If {lean}`∀ v, q u v = ⟪h, j v⟫_𝕜`, then {lean}`j u` lies in the domain of
+{name}`closedFormOperator`. -/
 theorem apply_mem_domain_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {u : V} {h : H}
     (hu : ∀ v : V, q u v = ⟪h, j v⟫_𝕜) :
     j u ∈ (closedFormOperator j hj hdense q).domain :=
   ⟨u, rfl, h, hu⟩
 
-/-- Action of `closedFormOperator` on a represented vector. -/
+/-- Action of {name}`closedFormOperator` on a represented vector. -/
 theorem closedFormOperator_apply_eq (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     {x : (closedFormOperator j hj hdense q).domain} {u : V} {h : H} (hx : j u = x)
@@ -204,8 +222,8 @@ theorem closedFormOperator_apply_eq (j : V →L[𝕜] H) (hj : Function.Injectiv
     closedFormOperator j hj hdense q x = h :=
   closedFormRep_eq j hj hdense q x hx hu
 
-/-- **Form identity of `closedFormOperator`.** If `j u = x` for `x` in the domain, then
-`⟪A x, j v⟫_𝕜 = q u v` for all `v : V`. -/
+/-- *Form identity of {name}`closedFormOperator`.* If {lean}`j u = x` for {lean}`x` in the domain,
+then $`\langle A x, j(v) \rangle_{\mathbb{k}} = q(u, v)` for all $`v : V`. -/
 theorem inner_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     {x : (closedFormOperator j hj hdense q).domain} {u : V} (hx : j u = x) (v : V) :
@@ -214,7 +232,7 @@ theorem inner_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j
   have hu : u = u' := hj (hx.trans hx'.symm)
   rw [closedFormOperator_apply_eq j hj hdense q hx' hh, hu, hh v]
 
-/-- **Graph characterization of `closedFormOperator`.** -/
+/-- *Graph characterization of {name}`closedFormOperator`.* -/
 theorem mem_graph_closedFormOperator_iff (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {p : H × H} :
     p ∈ (closedFormOperator j hj hdense q).graph ↔
@@ -229,8 +247,8 @@ theorem mem_graph_closedFormOperator_iff (j : V →L[𝕜] H) (hj : Function.Inj
     have hmem := apply_mem_domain_closedFormOperator j hj hdense q hu
     exact ⟨⟨j u, hmem⟩, rfl, closedFormOperator_apply_eq j hj hdense q (x := ⟨j u, hmem⟩) rfl hu⟩
 
-/-- Any partial linear operator whose graph is the form relation of `(j, q)` equals
-`closedFormOperator j hj hdense q`. -/
+/-- Any partial linear operator whose graph is the form relation of $`(j, q)` equals
+{lean}`closedFormOperator j hj hdense q`. -/
 theorem eq_closedFormOperator_of_mem_graph_iff (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {A : H →ₗ.[𝕜] H}
     (hA : ∀ x h : H, (x, h) ∈ A.graph ↔
@@ -240,8 +258,8 @@ theorem eq_closedFormOperator_of_mem_graph_iff (j : V →L[𝕜] H) (hj : Functi
   ext ⟨x, h⟩
   rw [hA x h, mem_graph_closedFormOperator_iff]
 
-/-- **Symmetry of `closedFormOperator`.** If `q` is Hermitian, `closedFormOperator` is formally
-self-adjoint. -/
+/-- *Symmetry of {name}`closedFormOperator`.* If {lean}`q` is Hermitian, {name}`closedFormOperator`
+is formally self-adjoint. -/
 theorem isFormalAdjoint_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     (hHermitian : ∀ u v, q u v = star (q v u)) :
@@ -259,10 +277,12 @@ theorem isFormalAdjoint_closedFormOperator (j : V →L[𝕜] H) (hj : Function.I
     _ = ⟪j u, closedFormOperator j hj hdense q y⟫_𝕜 := inner_conj_symm _ _
     _ = ⟪(x : H), closedFormOperator j hj hdense q y⟫_𝕜 := by rw [hx]
 
-/-- **Maximality uniqueness of `closedFormOperator`.** Any self-adjoint partial linear operator `T`
-on a Hilbert space `H` whose domain vectors come from `V` via `j` and satisfy
-`q u v = ⟪T x, j v⟫_𝕜` is already equal to `closedFormOperator j hj hdense q` (without assuming
-the reverse graph inclusion, an inner product or completeness on `V`, or coercivity). -/
+/-- *Maximality uniqueness of {name}`closedFormOperator`.* Any self-adjoint partial linear operator
+{lean}`T` on a Hilbert space {lean}`H` whose domain vectors come from {lean}`V` via {lean}`j` and
+satisfy $`q(u, v) = \langle T x, j(v) \rangle_{\mathbb{k}}` is already equal to
+{lean}`closedFormOperator j hj hdense q` (without assuming the reverse graph inclusion, an inner
+product or completeness on {lean}`V`, or coercivity).
+-/
 theorem eq_closedFormOperator_of_isSelfAdjoint [CompleteSpace H] (j : V →L[𝕜] H)
     (hj : Function.Injective j) (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     (hHermitian : ∀ u v, q u v = star (q v u)) {T : H →ₗ.[𝕜] H} (hT : IsSelfAdjoint T)
@@ -275,8 +295,8 @@ theorem eq_closedFormOperator_of_isSelfAdjoint [CompleteSpace H] (j : V →L[�
   obtain ⟨x, rfl, rfl⟩ := (LinearPMap.mem_graph_iff T).mp hab
   exact (mem_graph_closedFormOperator_iff j hj hdense q).mpr (hrep x)
 
-/-- If `γ * ‖j u‖ ^ 2 ≤ re (q u u)` on `V`, then `closedFormOperator` is bounded below by `γ` on
-its domain. -/
+/-- If {lean}`∀ u, γ * ‖j u‖ ^ 2 ≤ RCLike.re (q u u)` on {lean}`V`, then {name}`closedFormOperator`
+is bounded below by {lean}`γ` on its domain. -/
 theorem mul_norm_sq_le_re_inner_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {γ : ℝ}
     (hγ : ∀ u : V, γ * ‖j u‖ ^ 2 ≤ RCLike.re (q u u))
@@ -287,8 +307,10 @@ theorem mul_norm_sq_le_re_inner_closedFormOperator (j : V →L[𝕜] H) (hj : Fu
   rw [← hx, congrArg RCLike.re h]
   exact hγ u
 
-/-- A shifted coercivity bound `c * ‖u‖ ^ 2 ≤ re (q u u) + ω * ‖j u‖ ^ 2` (`0 ≤ c`) gives the
-lower bound `-ω * ‖x‖ ^ 2 ≤ re ⟪A x, x⟫_𝕜` on the domain of `closedFormOperator`. -/
+/-- A shifted coercivity bound
+$`c \cdot \|u\|^2 \le \operatorname{re}(q(u, u)) + \omega \cdot \|j(u)\|^2` ($`0 \le c`) gives the
+lower bound $`-\omega \cdot \|x\|^2 \le \operatorname{re} \langle A x, x \rangle_{\mathbb{k}}` on
+the domain of {name}`closedFormOperator`. -/
 theorem neg_mul_norm_sq_le_re_inner_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {ω c : ℝ} (hc : 0 ≤ c)
     (hcoercive : ∀ u : V, c * ‖u‖ ^ 2 ≤ RCLike.re (q u u) + ω * ‖j u‖ ^ 2)
@@ -298,8 +320,8 @@ theorem neg_mul_norm_sq_le_re_inner_closedFormOperator (j : V →L[𝕜] H) (hj 
   have h0 : 0 ≤ c * ‖u‖ ^ 2 := mul_nonneg hc (sq_nonneg _)
   linarith [hcoercive u]
 
-/-- If `re (q u u)` is nonnegative on `V`, then so is the quadratic form of `closedFormOperator`
-on its domain. -/
+/-- If $`\operatorname{re}(q(u, u))` is nonnegative on {lean}`V`, then so is the quadratic form of
+{name}`closedFormOperator` on its domain. -/
 theorem re_inner_closedFormOperator_nonneg (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (hq : ∀ u : V, 0 ≤ RCLike.re (q u u))
     (x : (closedFormOperator j hj hdense q).domain) :
@@ -307,8 +329,8 @@ theorem re_inner_closedFormOperator_nonneg (j : V →L[𝕜] H) (hj : Function.I
   simpa using mul_norm_sq_le_re_inner_closedFormOperator j hj hdense q (γ := 0)
     (fun u => by simpa using hq u) x
 
-/-- **Injectivity of `closedFormOperator`.** If `q` has no nonzero isotropic vectors, as for a
-coercive form, then the kernel of `closedFormOperator` is trivial. -/
+/-- *Injectivity of {name}`closedFormOperator`.* If {lean}`q` has no nonzero isotropic vectors, as
+for a coercive form, then the kernel of {name}`closedFormOperator` is trivial. -/
 theorem ker_closedFormOperator_eq_bot (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (hdef : ∀ u, q u u = 0 → u = 0) :
     (closedFormOperator j hj hdense q).ker = ⊥ := by
@@ -326,7 +348,8 @@ section Coercive
 variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- The operator of a coercive form, `c * ‖u‖ ^ 2 ≤ re (q u u)` with `0 < c`, is injective. -/
+/-- The operator of a coercive form, {lean}`∀ u, c * ‖u‖ ^ 2 ≤ RCLike.re (q u u)` with $`0 < c`, is
+injective. -/
 theorem ker_closedFormOperator_eq_bot_of_coercive (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {c : ℝ} (hc : 0 < c)
     (hcoercive : ∀ u : V, c * ‖u‖ ^ 2 ≤ RCLike.re (q u u)) :
@@ -343,31 +366,35 @@ section ShiftedForm
 variable {𝕜 V H : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [SeminormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- The shifted sesquilinear form `q_α(u, v) = q u v + α ⟪j u, j v⟫_𝕜` for `α : ℝ`. -/
+/-- The shifted sesquilinear form
+$`q_{\alpha}(u, v) = q(u, v) + \alpha \langle j(u), j(v) \rangle_{\mathbb{k}}` for
+$`\alpha : \mathbb{R}`.
+-/
 def shiftedForm (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (α : ℝ) : V →L⋆[𝕜] V →L[𝕜] 𝕜 :=
   q + (α : 𝕜) • (innerSL 𝕜).bilinearComp j j
 
-/-- Pointwise evaluation of `shiftedForm`. -/
+/-- Pointwise evaluation of {name}`shiftedForm`. -/
 @[simp]
 theorem shiftedForm_apply (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (α : ℝ) (u v : V) :
     shiftedForm j q α u v = q u v + (α : 𝕜) * ⟪j u, j v⟫_𝕜 :=
   (rfl)
 
-/-- Shifting `q` by `0` leaves `q` unchanged. -/
+/-- Shifting {lean}`q` by $`0` leaves {lean}`q` unchanged. -/
 @[simp]
 theorem shiftedForm_zero (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) :
     shiftedForm j q 0 = q := by
   ext u v
   simp
 
-/-- Iterated scalar shifts of `q` add their shift parameters. -/
+/-- Iterated scalar shifts of {lean}`q` add their shift parameters. -/
 @[simp]
 theorem shiftedForm_shiftedForm (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (α β : ℝ) :
     shiftedForm j (shiftedForm j q α) β = shiftedForm j q (α + β) := by
   ext u v
   simp [add_mul, add_assoc]
 
-/-- **Comparison of two shifts.** The shifts by `α` and `β` differ by `(α - β) ⟪j ·, j ·⟫_𝕜`. -/
+/-- *Comparison of two shifts.* The shifts by {lean}`α` and {lean}`β` differ by
+$`(\alpha - \beta) \langle j(\cdot), j(\cdot) \rangle_{\mathbb{k}}`. -/
 theorem shiftedForm_sub_shiftedForm (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (α β : ℝ) :
     shiftedForm j q α - shiftedForm j q β =
       ((α - β : ℝ) : 𝕜) • (innerSL 𝕜).bilinearComp j j := by
@@ -376,20 +403,23 @@ theorem shiftedForm_sub_shiftedForm (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V 
     smul_eq_mul, RCLike.ofReal_sub]
   ring
 
-/-- Diagonal real part of `shiftedForm`: `re (q_α u u) = re (q u u) + α * ‖j u‖ ^ 2`. -/
+/-- Diagonal real part of {name}`shiftedForm`:
+$`\operatorname{re}(q_{\alpha}(u, u)) = \operatorname{re}(q(u, u)) + \alpha \cdot \|j(u)\|^2`. -/
 theorem re_shiftedForm_self (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (α : ℝ) (u : V) :
     RCLike.re (shiftedForm j q α u u) = RCLike.re (q u u) + α * ‖j u‖ ^ 2 := by
   rw [shiftedForm_apply, map_add, RCLike.re_ofReal_mul, inner_self_eq_norm_sq]
 
-/-- Shifting a Hermitian form by a real multiple of `⟪j ·, j ·⟫_𝕜` preserves conjugate symmetry. -/
+/-- Shifting a Hermitian form by a real multiple of
+$`\langle j(\cdot), j(\cdot) \rangle_{\mathbb{k}}` preserves conjugate symmetry. -/
 theorem shiftedForm_eq_star (j : V →L[𝕜] H) {q : V →L⋆[𝕜] V →L[𝕜] 𝕜}
     (hHermitian : ∀ u v, q u v = star (q v u)) (α : ℝ) (u v : V) :
     shiftedForm j q α u v = star (shiftedForm j q α v u) := by
   rw [shiftedForm_apply, shiftedForm_apply, star_add, star_mul', ← hHermitian u v]
   simp only [RCLike.star_def, RCLike.conj_ofReal, inner_conj_symm]
 
-/-- If `c * ‖u‖ ^ 2 ≤ re (q u u) + ω * ‖j u‖ ^ 2` and `ω ≤ α`, then `shiftedForm j q α`
-dominates `c * ‖u‖ ^ 2` on the diagonal. -/
+/-- If $`c \cdot \|u\|^2 \le \operatorname{re}(q(u, u)) + \omega \cdot \|j(u)\|^2` and
+$`\omega \le \alpha`, then {lean}`shiftedForm j q α` dominates $`c \cdot \|u\|^2` on the diagonal.
+-/
 theorem mul_norm_sq_le_re_shiftedForm_self (j : V →L[𝕜] H) {q : V →L⋆[𝕜] V →L[𝕜] 𝕜} {ω α c : ℝ}
     (hα : ω ≤ α) (hcoercive : ∀ u, c * ‖u‖ ^ 2 ≤ RCLike.re (q u u) + ω * ‖j u‖ ^ 2) (u : V) :
     c * ‖u‖ ^ 2 ≤ RCLike.re (shiftedForm j q α u u) := by
@@ -405,7 +435,8 @@ section ShiftedOperator
 variable {𝕜 V H : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- Shifting `q` by a real multiple of `⟪j ·, j ·⟫_𝕜` leaves `closedFormDomain` unchanged. -/
+/-- Shifting {lean}`q` by a real multiple of $`\langle j(\cdot), j(\cdot) \rangle_{\mathbb{k}}`
+leaves {name}`closedFormDomain` unchanged. -/
 @[simp]
 theorem closedFormDomain_shiftedForm (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (α : ℝ) :
     closedFormDomain j (shiftedForm j q α) = closedFormDomain j q := by
@@ -420,8 +451,9 @@ theorem closedFormDomain_shiftedForm (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V
     refine ⟨h + (α : 𝕜) • j u, fun v => ?_⟩
     rw [inner_add_left, inner_smul_left, RCLike.conj_ofReal, hh v]
 
-/-- Shifting `q` by `α` shifts `closedFormOperator` by `+(α : 𝕜) • I`, i.e.
-`LinearPMap.subScalar _ (-(α : 𝕜))`. -/
+/-- Shifting {lean}`q` by {lean}`α` shifts {name}`closedFormOperator` by
+$`+(\alpha : \mathbb{k}) \cdot I`, i.e.
+{lean}`LinearPMap.subScalar (closedFormOperator j hj hdense q) (-(α : 𝕜))`. -/
 theorem closedFormOperator_shiftedForm (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) (α : ℝ) :
     closedFormOperator j hj hdense (shiftedForm j q α) =
@@ -444,10 +476,12 @@ section ScalarForm
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **The represented operator of a scalar form.** Along `j = a • id`, which is injective only for
-`a ≠ 0` unless `H` is trivial, the form `q(u, v) = b ⟪u, v⟫_𝕜` represents the everywhere defined
-operator `(conj b / ‖a‖ ^ 2) • id`: for `x = a u` the representative `h` must satisfy
-`b ⟪u, v⟫ = ⟪h, a v⟫` for all `v`, so `h = conj (b / a) • u = (conj b / ‖a‖ ^ 2) • x`. -/
+/-- *The represented operator of a scalar form.* Along $`j = a \cdot id`, which is injective only
+for $`a \ne 0` unless {lean}`H` is trivial, the form
+$`q(u, v) = b \langle u, v \rangle_{\mathbb{k}}` represents the everywhere defined operator
+$`(\operatorname{conj}(b) / \|a\|^2) \cdot \operatorname{id}`: for $`x = a u` the representative
+$`h` must satisfy $`b \langle u, v \rangle = \langle h, a v \rangle` for all $`v`, so
+$`h = \operatorname{conj}(b / a) \cdot u = (\operatorname{conj}(b) / \|a\|^2) \cdot x`. -/
 theorem closedFormOperator_smul_id_smul_innerSL {a : 𝕜} (b : 𝕜)
     (hj : Function.Injective (a • ContinuousLinearMap.id 𝕜 H))
     (hdense : DenseRange (a • ContinuousLinearMap.id 𝕜 H)) :
@@ -491,8 +525,8 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [CompleteSpace V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- If `c * ‖u‖ ^ 2 ≤ re (q u u) + ω * ‖j u‖ ^ 2` (`0 < c`) and `ω ≤ α`, then the Fréchet--Riesz
-operator of `shiftedForm j q α` is a unit. -/
+/-- If $`c \cdot \|u\|^2 \le \operatorname{re}(q(u, u)) + \omega \cdot \|j(u)\|^2` ($`0 < c`) and
+$`\omega \le \alpha`, then the Fréchet--Riesz operator of {lean}`shiftedForm j q α` is a unit. -/
 theorem isUnit_continuousLinearMapOfBilin_shiftedForm (j : V →L[𝕜] H)
     {q : V →L⋆[𝕜] V →L[𝕜] 𝕜} {ω α c : ℝ} (hc : 0 < c) (hα : ω ≤ α)
     (hcoercive : ∀ u, c * ‖u‖ ^ 2 ≤ RCLike.re (q u u) + ω * ‖j u‖ ^ 2) :
@@ -512,8 +546,8 @@ private theorem apply_formSolutionMap_shiftedForm (j : V →L[𝕜] H) (q : V �
     RCLike.conj_ofReal, ← hsol]
   ring
 
-/-- The range of the `H`-forcing solution operator of `shiftedForm j q α` is
-`closedFormDomain j q`. -/
+/-- The range of the {lean}`H`-forcing solution operator of {lean}`shiftedForm j q α` is
+{lean}`closedFormDomain j q`. -/
 @[simp]
 theorem range_formSolutionOperator_shiftedForm (j : V →L[𝕜] H) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     {α : ℝ} (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α))) :
@@ -532,8 +566,8 @@ theorem range_formSolutionOperator_shiftedForm (j : V →L[𝕜] H) (q : V →L�
         rw [shiftedForm_apply, hu v, inner_add_left, inner_smul_left, RCLike.conj_ofReal]
     simp only [coe_coe, InnerProductSpace.formSolutionOperator_apply, ← hsol]
 
-/-- The `H`-forcing solution operator of `shiftedForm j q α` maps `H` into the domain of
-`closedFormOperator`. -/
+/-- The {lean}`H`-forcing solution operator of {lean}`shiftedForm j q α` maps {lean}`H` into the
+domain of {name}`closedFormOperator`. -/
 theorem formSolutionOperator_shiftedForm_mem_domain (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α))) (h : H) :
@@ -542,8 +576,8 @@ theorem formSolutionOperator_shiftedForm_mem_domain (j : V →L[𝕜] H) (hj : F
   rw [domain_closedFormOperator, ← range_formSolutionOperator_shiftedForm j q hunit]
   exact LinearMap.mem_range_self _ h
 
-/-- Action of `closedFormOperator` on an element in the image of the `H`-forcing solution operator
-of `shiftedForm j q α`. -/
+/-- Action of {name}`closedFormOperator` on an element in the image of the {lean}`H`-forcing
+solution operator of {lean}`shiftedForm j q α`. -/
 @[simp]
 theorem closedFormOperator_formSolutionOperator_shiftedForm (j : V →L[𝕜] H)
     (hj : Function.Injective j) (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α : ℝ}
@@ -557,8 +591,8 @@ theorem closedFormOperator_formSolutionOperator_shiftedForm (j : V →L[𝕜] H)
     (InnerProductSpace.formSolutionOperator_apply (shiftedForm j q α) hunit j h).symm
     (apply_formSolutionMap_shiftedForm j q hunit h)
 
-/-- The `H`-forcing solution operator of `shiftedForm j q α` left-inverts `A + α I` on the domain
-of `closedFormOperator`. -/
+/-- The {lean}`H`-forcing solution operator of {lean}`shiftedForm j q α` left-inverts
+$`A + \alpha I` on the domain of {name}`closedFormOperator`. -/
 @[simp]
 theorem formSolutionOperator_shiftedForm_apply_add_smul (j : V →L[𝕜] H)
     (hj : Function.Injective j) (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α : ℝ}
@@ -574,9 +608,9 @@ theorem formSolutionOperator_shiftedForm_apply_add_smul (j : V →L[𝕜] H)
       inner_smul_left, RCLike.conj_ofReal, ← hx]
   rw [InnerProductSpace.formSolutionOperator_apply, ← hsol, hx]
 
-/-- **Resolvent identity at `-α`.** Minus the `H`-forcing solution operator of `shiftedForm j q α`
-is the resolvent of `closedFormOperator` at `-(α : 𝕜)`, without assuming `q` is Hermitian or `H`
-is complete. -/
+/-- *Resolvent identity at $`-\alpha`.* Minus the {lean}`H`-forcing solution operator of
+{lean}`shiftedForm j q α` is the resolvent of {name}`closedFormOperator` at
+$`-(\alpha : \mathbb{k})`, without assuming {lean}`q` is Hermitian or {lean}`H` is complete. -/
 theorem isResolventAt_closedFormOperator_neg_ofReal (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α))) :
@@ -594,15 +628,15 @@ theorem isResolventAt_closedFormOperator_neg_ofReal (j : V →L[𝕜] H) (hj : F
     rw [hshift, _root_.neg_apply, map_neg, neg_neg,
       formSolutionOperator_shiftedForm_apply_add_smul]
 
-/-- Whenever `shiftedForm j q α` has invertible Fréchet--Riesz operator, `-(α : 𝕜)` lies in the
-resolvent set of `closedFormOperator`. -/
+/-- Whenever {lean}`shiftedForm j q α` has invertible Fréchet--Riesz operator,
+$`-(\alpha : \mathbb{k})` lies in the resolvent set of {name}`closedFormOperator`. -/
 theorem neg_ofReal_mem_continuousResolventSet_closedFormOperator (j : V →L[𝕜] H)
     (hj : Function.Injective j) (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α))) :
     (-(α : 𝕜)) ∈ (closedFormOperator j hj hdense q).continuousResolventSet :=
   (isResolventAt_closedFormOperator_neg_ofReal j hj hdense q hunit).mem_continuousResolventSet
 
-/-- Formula for the resolvent of `closedFormOperator` at `-(α : 𝕜)`. -/
+/-- Formula for the resolvent of {name}`closedFormOperator` at $`-(\alpha : \mathbb{k})`. -/
 theorem resolvent_closedFormOperator_neg_ofReal (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α))) :
@@ -611,8 +645,9 @@ theorem resolvent_closedFormOperator_neg_ofReal (j : V →L[𝕜] H) (hj : Funct
   LinearPMap.resolvent_eq_of_isResolventAt
     (isResolventAt_closedFormOperator_neg_ofReal j hj hdense q hunit)
 
-/-- Norm bound `‖R(-α)‖ ≤ c⁻¹ * ‖j‖ ^ 2` on the resolvent of `closedFormOperator` from a lower
-norm bound `c * ‖u‖ ≤ ‖B_α♯ u‖` on the shifted form's Fréchet--Riesz operator. -/
+/-- Norm bound $`\|R(-\alpha)\| \le c^{-1} \cdot \|j\|^2` on the resolvent of
+{name}`closedFormOperator` from a lower norm bound $`c \cdot \|u\| \le \|B_{\alpha}^{\sharp} u\|` on
+the shifted form's Fréchet--Riesz operator. -/
 theorem norm_resolvent_closedFormOperator_neg_ofReal_le (j : V →L[𝕜] H)
     (hj : Function.Injective j) (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α c : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α)))
@@ -622,9 +657,9 @@ theorem norm_resolvent_closedFormOperator_neg_ofReal_le (j : V →L[𝕜] H)
   rw [resolvent_closedFormOperator_neg_ofReal j hj hdense q hunit, norm_neg]
   exact InnerProductSpace.norm_formSolutionOperator_le _ hunit hc hle j
 
-/-- **Closedness of `closedFormOperator`.** Whenever some real shift `shiftedForm j q α` has
-invertible Fréchet--Riesz operator, `closedFormOperator` is closed (even without Hermiticity of `q`
-or completeness of `H`). -/
+/-- *Closedness of {name}`closedFormOperator`.* Whenever some real shift {lean}`shiftedForm j q α`
+has invertible Fréchet--Riesz operator, {name}`closedFormOperator` is closed (even without
+Hermiticity of {lean}`q` or completeness of {lean}`H`). -/
 theorem isClosed_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α))) :
@@ -632,9 +667,9 @@ theorem isClosed_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injectiv
   LinearPMap.isClosed_of_mem_continuousResolventSet
     (neg_ofReal_mem_continuousResolventSet_closedFormOperator j hj hdense q hunit)
 
-/-- **Compact resolvent.** If the inclusion `j : V →L[𝕜] H` is a compact operator and some real
-shift `shiftedForm j q α` has invertible Fréchet--Riesz operator, `closedFormOperator` has compact
-resolvent. -/
+/-- *Compact resolvent.* If the inclusion {lean}`j : V →L[𝕜] H` is a compact operator and some real
+shift {lean}`shiftedForm j q α` has invertible Fréchet--Riesz operator, {name}`closedFormOperator`
+has compact resolvent. -/
 theorem hasCompactResolvent_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (hcompact : IsCompactOperator j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     {α : ℝ} (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α))) :
@@ -648,9 +683,9 @@ section CompleteTarget
 
 variable [CompleteSpace H]
 
-/-- **Dense domain of `closedFormOperator`.** On a Hilbert space `H`, whenever some real shift
-`shiftedForm j q α` has invertible Fréchet--Riesz operator, `closedFormOperator` is densely defined
-(without assuming Hermiticity or coercivity of `q`). -/
+/-- *Dense domain of {name}`closedFormOperator`.* On a Hilbert space {lean}`H`, whenever some real
+shift {lean}`shiftedForm j q α` has invertible Fréchet--Riesz operator, {name}`closedFormOperator`
+is densely defined (without assuming Hermiticity or coercivity of {lean}`q`). -/
 theorem dense_domain_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜) {α : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin (shiftedForm j q α))) :
@@ -659,8 +694,9 @@ theorem dense_domain_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Inje
     hj hdense).mono
     (Set.range_subset_iff.mpr (formSolutionOperator_shiftedForm_mem_domain j hj hdense q hunit))
 
-/-- **First representation theorem: self-adjointness.** For a Hermitian bounded sesquilinear form
-`q` with an invertible real shift `shiftedForm j q α`, `closedFormOperator` is self-adjoint. -/
+/-- *First representation theorem: self-adjointness.* For a Hermitian bounded sesquilinear form
+{lean}`q` with an invertible real shift {lean}`shiftedForm j q α`, {name}`closedFormOperator` is
+self-adjoint. -/
 theorem isSelfAdjoint_closedFormOperator (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) (q : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     (hHermitian : ∀ u v, q u v = star (q v u)) {α : ℝ}
@@ -674,11 +710,12 @@ end CompleteTarget
 
 end Representation
 
-/-- **First representation theorem for closed Hermitian forms** (Teschl, Theorem 2.13; Kato,
-Chapter VI, Theorem 2.1). A bounded Hermitian sesquilinear form `q` on a complete inner-product
-space `V`, with a continuous injective dense inclusion `j : V →L[𝕜] H` into a Hilbert space `H`
-and a positive shifted coercivity bound `c * ‖u‖ ^ 2 ≤ re (q u u) + α * ‖j u‖ ^ 2` (`0 < c`),
-represents a unique self-adjoint partial operator on `H`. -/
+/-- *First representation theorem for closed Hermitian forms* (Teschl, Theorem 2.13; Kato, Chapter
+VI, Theorem 2.1). A bounded Hermitian sesquilinear form {lean}`q` on a complete inner-product space
+{lean}`V`, with a continuous injective dense inclusion {lean}`j : V →L[𝕜] H` into a Hilbert space
+{lean}`H` and a positive shifted coercivity bound
+$`c \cdot \|u\|^2 \le \operatorname{re}(q(u, u)) + \alpha \cdot \|j(u)\|^2` ($`0 < c`), represents a
+unique self-adjoint partial operator on {lean}`H`. -/
 theorem existsUnique_selfAdjoint_of_closed_form
     {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] [CompleteSpace H]

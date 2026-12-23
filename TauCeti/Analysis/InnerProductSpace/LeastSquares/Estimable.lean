@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.LeastSquares.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimable functionals of least-squares solutions
 
-For a design `X`, a parameter functional `b ↦ ⟪c, b⟫` is estimable if it depends only on the
-mean `X b`. In finite dimensions this amounts to `c` lying in the range of the adjoint of `X`.
-Equivalently, the functional has the same value at every least-squares solution for a given
-observation. This value can be evaluated on the fitted observation, or by pairing the observation
-with an observation-space coefficient projected onto the range of the design.
+For a design $`X`, a parameter functional $`b \mapsto \langle c, b \rangle` is estimable if it
+depends only on the mean $`X(b)`. In finite dimensions this amounts to $`c` lying in the range of
+the adjoint of $`X`. Equivalently, the functional has the same value at every least-squares solution
+for a given observation. This value can be evaluated on the fitted observation, or by pairing the
+observation with an observation-space coefficient projected onto the range of the design.
 
-In `TauCeti.Analysis.InnerProductSpace.Adjoint`, `LinearMap.surjective_adjoint_iff_injective`
+In {module -checked}`TauCeti.Analysis.InnerProductSpace.Adjoint`,
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Adjoint")}`LinearMap.surjective_adjoint_iff_injective`
 shows that every parameter functional is estimable exactly when the design is injective.
-`LinearMap.mem_range_adjoint_iff_exists_inner_apply_eq` gives the representation on the mean
-space, and `LinearMap.forall_inner_apply_eq_iff_eq_adjoint_apply` identifies a specified
-coefficient.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Adjoint")}`LinearMap.mem_range_adjoint_iff_exists_inner_apply_eq`
+gives the representation on the mean space, and
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Adjoint")}`LinearMap.forall_inner_apply_eq_iff_eq_adjoint_apply`
+identifies a specified coefficient.
 
 ## Main results
 
-* `LinearMap.IsLeastSquares.mem_orthogonal_ker_iff_forall_inner_eq` characterizes the
+* {forward}`LinearMap.IsLeastSquares.mem_orthogonal_ker_iff_forall_inner_eq` characterizes the
   functionals that agree with the value at a given least-squares solution.
-* `LinearMap.mem_range_adjoint_iff_forall_isLeastSquares_inner_eq` characterizes estimability by
-  agreement across all least-squares solutions in finite dimensions.
-* `LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection_right` evaluates an estimable
-  functional on the fitted observation.
-* `LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection` evaluates an estimable
+* {forward}`LinearMap.mem_range_adjoint_iff_forall_isLeastSquares_inner_eq` characterizes
+  estimability by agreement across all least-squares solutions in finite dimensions.
+* {forward}`LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection_right` evaluates an
+  estimable functional on the fitted observation.
+* {forward}`LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection` evaluates an estimable
   functional using a projected observation-space coefficient.
 -/
 
@@ -43,8 +48,9 @@ namespace LinearMap
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] {X : E →ₗ[𝕜] F} {y : F} {b c : E}
 
-/-- Given a least-squares solution `b`, the functional `b' ↦ ⟪c, b'⟫` agrees with its value at `b`
-on all least-squares solutions precisely when `c` is orthogonal to the kernel of the design. -/
+/-- Given a least-squares solution {lean}`b`, the functional {lean}`fun b' ↦ ⟪c, b'⟫_𝕜` agrees with
+its value at {lean}`b` on all least-squares solutions precisely when {lean}`c` is orthogonal to the
+kernel of the design. -/
 theorem IsLeastSquares.mem_orthogonal_ker_iff_forall_inner_eq (hb : X.IsLeastSquares y b) :
     c ∈ X.kerᗮ ↔ ∀ b', X.IsLeastSquares y b' → ⟪c, b'⟫_𝕜 = ⟪c, b⟫_𝕜 := by
   constructor
@@ -70,14 +76,15 @@ theorem mem_range_adjoint_iff_forall_isLeastSquares_inner_eq (X : E →ₗ[𝕜]
   obtain ⟨b, hb⟩ := X.exists_isLeastSquares y
   exact hb.mem_orthogonal_ker_iff_forall_inner_eq.mpr fun b' hb' ↦ h b' b hb' hb
 
-/-- An estimable functional with parameter coefficient `X.adjoint a` is evaluated at a
-least-squares solution by pairing `a` with the fitted observation. -/
+/-- An estimable functional with parameter coefficient {lean}`X.adjoint a` is evaluated at a
+least-squares solution by pairing {lean}`a` with the fitted observation. -/
 theorem IsLeastSquares.inner_adjoint_eq_inner_starProjection_right (hb : X.IsLeastSquares y b)
     (a : F) : ⟪X.adjoint a, b⟫_𝕜 = ⟪a, X.range.starProjection y⟫_𝕜 := by
   rw [adjoint_inner_left, isLeastSquares_iff_apply_eq_starProjection.mp hb]
 
-/-- An estimable functional with parameter coefficient `X.adjoint a` is evaluated at a
-least-squares solution by pairing `y` with the projection of `a` onto the range of `X`. -/
+/-- An estimable functional with parameter coefficient {lean}`X.adjoint a` is evaluated at a
+least-squares solution by pairing {lean}`y` with the projection of {lean}`a` onto the range of
+{lean}`X`. -/
 theorem IsLeastSquares.inner_adjoint_eq_inner_starProjection (hb : X.IsLeastSquares y b)
     (a : F) : ⟪X.adjoint a, b⟫_𝕜 = ⟪X.range.starProjection a, y⟫_𝕜 := by
   rw [hb.inner_adjoint_eq_inner_starProjection_right, X.range.inner_starProjection_left_eq_right]

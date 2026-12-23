@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double adjoints of submodules and densely defined operators
@@ -18,24 +21,25 @@ As a consequence, the adjoint of a closable partial linear map has dense domain.
 
 ## Main results
 
-* `Submodule.le_adjoint_adjoint`: double adjoints contain the original submodule.
-* `Submodule.adjoint_adjoint_eq_topologicalClosure`: the double adjoint is the
+* {forward}`Submodule.le_adjoint_adjoint`: double adjoints contain the original submodule.
+* {forward}`Submodule.adjoint_adjoint_eq_topologicalClosure`: the double adjoint is the
   topological closure.
-* `Submodule.adjoint_adjoint`: equality for complete submodules.
-* `LinearPMap.dense_adjoint_domain`: a closable operator has a densely defined
+* {forward}`Submodule.adjoint_adjoint`: equality for complete submodules.
+* {forward}`LinearPMap.dense_adjoint_domain`: a closable operator has a densely defined
   adjoint.
-* `LinearPMap.le_adjoint_adjoint`, `LinearPMap.isClosable_of_dense_adjoint_domain`: a densely
-  defined operator with densely defined adjoint is contained in its double adjoint, hence closable.
-* `LinearPMap.tendsto_inner_apply_of_isClosable`: for closable `A`, a family `uᵢ → 0` of
-  `dom A` with `‖A uᵢ‖` eventually bounded has `A uᵢ → 0` weakly.
-* `LinearPMap.adjoint_adjoint_eq_closure`: `T†† = closure T` for a closable densely defined
-  operator.
-* `LinearPMap.adjoint_adjoint`, `LinearPMap.adjoint_adjoint_apply`: `T†† = T` for a closed
-  densely defined operator.
+* {forward}`LinearPMap.le_adjoint_adjoint`,
+  {forward}`LinearPMap.isClosable_of_dense_adjoint_domain`: a densely defined operator with densely
+  defined adjoint is contained in its double adjoint, hence closable.
+* {forward}`LinearPMap.tendsto_inner_apply_of_isClosable`: for closable $`A`, a family $`u_i \to 0`
+  of $`\operatorname{dom}(A)` with $`\|A u_i\|` eventually bounded has $`A u_i \to 0` weakly.
+* {forward}`LinearPMap.adjoint_adjoint_eq_closure`:
+  $`T^{\dagger\dagger} = \operatorname{closure}(T)` for a closable densely defined operator.
+* {forward}`LinearPMap.adjoint_adjoint`, {forward}`LinearPMap.adjoint_adjoint_apply`:
+  $`T^{\dagger\dagger} = T` for a closed densely defined operator.
 
 ## Provenance
 
-Adapted from the Kitware DKPS formalization, originally authored in `ForTauCeti`
+Adapted from the Kitware DKPS formalization, originally authored in ForTauCeti
 (copyright (c) 2026 Kitware, Inc.; authors Jon Crall and Claude Opus 5; Apache-2.0).
 
 -/
@@ -63,8 +67,8 @@ theorem le_adjoint_adjoint (g : Submodule 𝕜 (E × F)) : g ≤ g.adjoint.adjoi
   simp only [map_sub, inner_conj_symm, map_zero] at h2
   exact sub_eq_zero.mpr (sub_eq_zero.mp h2).symm
 
-/-- Transport of the double adjoint to the `L²` product: a point of `g.adjoint.adjoint` lies in
-the double orthogonal complement of the copy of `g` in `WithLp 2 (E × F)`. -/
+/-- Transport of the double adjoint to the $`L^2` product: a point of {lean}`g.adjoint.adjoint` lies
+in the double orthogonal complement of the copy of {lean}`g` in {lean}`WithLp 2 (E × F)`. -/
 private theorem toLp_mem_orthogonal_orthogonal_of_mem_adjoint_adjoint {g : Submodule 𝕜 (E × F)}
     {x : E × F} (hx : x ∈ g.adjoint.adjoint) :
     WithLp.toLp 2 x ∈ (g.comap (WithLp.linearEquiv 2 𝕜 (E × F)).toLinearMap)ᗮᗮ := by
@@ -97,15 +101,15 @@ theorem adjoint_adjoint_eq_topologicalClosure [CompleteSpace E] [CompleteSpace F
     rw [Submodule.adjoint, map_coe, LinearEquiv.coe_toLinearMap, LinearEquiv.image_eq_preimage_symm]
     exact (isClosed_orthogonal _).preimage (WithLp.prod_continuous_toLp _ _ _)
 
-/-- **Involutivity of the submodule adjoint on complete submodules.**
+/-- *Involutivity of the submodule adjoint on complete submodules.*
 
-This is the graph-level statement that makes the unbounded-operator adjoint
-theory close on itself: with `LinearPMap.adjoint_graph_eq_graph_adjoint` it says
-`Γ(T††) = Γ(T)` for closed densely defined `T`. Only the submodule needs to be complete, not
-the ambient spaces: the proof applies `Submodule.orthogonal_orthogonal`, whose
-`HasOrthogonalProjection` hypothesis a complete submodule satisfies through
-`Submodule.HasOrthogonalProjection.ofCompleteSpace`. In complete ambient spaces, apply it to a
-closed submodule through `IsClosed.isComplete`. -/
+This is the graph-level statement that makes the unbounded-operator adjoint theory close on itself:
+with {name}`LinearPMap.adjoint_graph_eq_graph_adjoint` it says
+$`\Gamma(T^{\dagger\dagger}) = \Gamma(T)` for closed densely defined $`T`. Only the submodule needs
+to be complete, not the ambient spaces: the proof applies {name}`Submodule.orthogonal_orthogonal`,
+whose {name}`HasOrthogonalProjection` hypothesis a complete submodule satisfies through
+{name}`Submodule.HasOrthogonalProjection.ofCompleteSpace`. In complete ambient spaces, apply it to a
+closed submodule through {name}`IsClosed.isComplete`. -/
 @[simp]
 theorem adjoint_adjoint (g : Submodule 𝕜 (E × F)) (hg : IsComplete (g : Set (E × F))) :
     g.adjoint.adjoint = g := by
@@ -128,12 +132,12 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **von Neumann's theorem.** The adjoint of a closable partial linear map between
+/-- *von Neumann's theorem.* The adjoint of a closable partial linear map between
 complete inner product spaces has dense domain.
 
-No density of `T.domain` is needed: the domain of `T.adjoint` is
-`{y | Continuous ((innerₛₗ 𝕜 y).comp T.toFun)}` whether or not `T` is densely defined
-(only the values of `T.adjoint` are junk off the densely defined case). -/
+No density of {lean}`T.domain` is needed: the domain of {lean}`T.adjoint` is
+{lean}`{y | Continuous ((innerₛₗ 𝕜 y).comp T.toFun)}` whether or not {lean}`T` is densely defined
+(only the values of {lean}`T.adjoint` are junk off the densely defined case). -/
 theorem dense_adjoint_domain {T : E →ₗ.[𝕜] F} (hTc : T.IsClosable) :
     Dense (T.adjoint.domain : Set F) := by
   rw [Submodule.dense_iff_topologicalClosure_eq_top,
@@ -161,34 +165,35 @@ theorem le_adjoint_adjoint {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E
   (adjoint_isFormalAdjoint hd).le_adjoint hd'
 
 /-- A densely defined partial linear map with densely defined adjoint is closable: it is contained
-in its double adjoint, which is closed. This is the converse of `LinearPMap.dense_adjoint_domain`
-for densely defined maps. -/
+in its double adjoint, which is closed. This is the converse of
+{name}`LinearPMap.dense_adjoint_domain` for densely defined maps. -/
 theorem isClosable_of_dense_adjoint_domain {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E))
     (hd' : Dense (T.adjoint.domain : Set F)) : T.IsClosable :=
   isClosable_iff_exists_closed_extension.2 ⟨_, adjoint_isClosed hd', le_adjoint_adjoint hd hd'⟩
 
-/-- **The double adjoint is the closure.** For a closable densely defined partial linear map `T`
-between Hilbert spaces, `T†† = closure T`. -/
+/-- *The double adjoint is the closure.* For a closable densely defined partial linear map {lean}`T`
+between Hilbert spaces, {lean}`T†† = closure T`. -/
 theorem adjoint_adjoint_eq_closure {T : E →ₗ.[𝕜] F} (hT : T.IsClosable)
     (hd : Dense (T.domain : Set E)) : T.adjoint.adjoint = T.closure := by
   apply eq_of_eq_graph
   rw [adjoint_graph_eq_graph_adjoint (dense_adjoint_domain hT), adjoint_graph_eq_graph_adjoint hd,
     Submodule.adjoint_adjoint_eq_topologicalClosure, hT.graph_closure_eq_closure_graph]
 
-/-- **The adjoint of a closed operator is involutive.** For a closed densely defined partial linear
-map `T` between Hilbert spaces, `T†† = T`. -/
+/-- *The adjoint of a closed operator is involutive.* For a closed densely defined partial linear
+map {lean}`T` between Hilbert spaces, {lean}`T†† = T`. -/
 theorem adjoint_adjoint {T : E →ₗ.[𝕜] F} (hT : T.IsClosed) (hd : Dense (T.domain : Set E)) :
     T.adjoint.adjoint = T :=
   (adjoint_adjoint_eq_closure hT.isClosable hd).trans hT.closure_eq
 
-/-- For a closed densely defined `T`, the double adjoint `T††` evaluates as `T` on `dom T`. -/
+/-- For a closed densely defined {lean}`T`, the double adjoint {lean}`T††` evaluates as {lean}`T` on
+$`\operatorname{dom}(T)`. -/
 theorem adjoint_adjoint_apply {T : E →ₗ.[𝕜] F} (hT : T.IsClosed) (hd : Dense (T.domain : Set E))
     (x : T.domain) : T.adjoint.adjoint ⟨x, (adjoint_adjoint hT hd).symm ▸ x.property⟩ = T x :=
   (adjoint_adjoint hT hd).le.2 rfl
 
-/-- For a closable `A` and a family `uᵢ → 0` of `dom A` with `‖A uᵢ‖` eventually bounded, the
-vectors `A uᵢ` tend to zero weakly: they do so against the dense domain of the adjoint
-(`LinearPMap.dense_adjoint_domain`), and they are bounded. -/
+/-- For a closable {lean}`A` and a family $`u_i \to 0` of $`\operatorname{dom}(A)` with $`\|A u_i\|`
+eventually bounded, the vectors $`A u_i` tend to zero weakly: they do so against the dense domain of
+the adjoint ({name}`LinearPMap.dense_adjoint_domain`), and they are bounded. -/
 theorem tendsto_inner_apply_of_isClosable {A : E →ₗ.[𝕜] F} (hA : A.IsClosable) {ι : Type*}
     {l : Filter ι} {u : ι → A.domain} {C : ℝ} (hu : Tendsto (fun i ↦ (u i : E)) l (𝓝 0))
     (hAu : ∀ᶠ i in l, ‖A (u i)‖ ≤ C) (k : F) : Tendsto (fun i ↦ ⟪A (u i), k⟫_𝕜) l (𝓝 0) := by

@@ -9,15 +9,18 @@ public import TauCeti.Analysis.InnerProductSpace.LinearDistortion.HilbertSchmidt
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Planar
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 
+set_option doc.verso true
+
 /-!
 # Checks for the Hilbert–Schmidt distortion of a linear map
 
-Worked examples for `Orientation.hilbertSchmidtDistortion` (`q_S`) on a real inner product plane
-`E` with an orthonormal basis `e`, oriented by `e` on both sides, writing `toLin e e M` for the
-operator with matrix `M` in that basis:
+Worked examples for {name}`Orientation.hilbertSchmidtDistortion` ($`q_S`) on a real inner product
+plane $`E` with an orthonormal basis $`e`, oriented by $`e` on both sides, writing
+$`\operatorname{toLin}(e, e, M)` for the operator with matrix $`M` in that basis:
 
-* `diag(2, 1)` has `‖A‖_HS² = 5` and `J(A) = 2`, so `q_S(A) = 5/4`, while `q_O(A) = 2`;
-* the reflection `diag(-1, 1)` has `q_S = ∞`, and the zero map has `q_S = 0`.
+* $`\operatorname{diag}(2, 1)` has $`\|A\|_{HS}^2 = 5` and $`J(A) = 2`, so $`q_S(A) = 5/4`, while
+  $`q_O(A) = 2`;
+* the reflection $`\operatorname{diag}(-1, 1)` has $`q_S = \infty`, and the zero map has $`q_S = 0`.
 -/
 
 public section

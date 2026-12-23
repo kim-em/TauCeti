@@ -10,18 +10,20 @@ public import TauCeti.Analysis.Normed.Operator.Compact.StrongConvergence
 import TauCeti.Analysis.Normed.Operator.DunfordPettis.Basic
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Compact operators and finite reflections
 
-For finite reflections `Wₙ` in a countable Hilbert basis, compact operators `K` and `L`
-satisfy `K Wₙ L → 0` in operator norm. A single compact factor gives strong convergence
-`K Wₙ x → 0`, and hence `Wₙ K Wₙ x → 0`. Since `Wₙ Pₙ = Pₙ Wₙ = Wₙ`, the latter
-also gives strong convergence of the reflected finite compressions `Wₙ Pₙ K Pₙ Wₙ`.
+For finite reflections $`W_n` in a countable Hilbert basis, compact operators $`K` and $`L`
+satisfy $`K W_n L \to 0` in operator norm. A single compact factor gives strong convergence
+$`K W_n x \to 0`, and hence $`W_n K W_n x \to 0`. Since $`W_n P_n = P_n W_n = W_n`, the latter
+also gives strong convergence of the reflected finite compressions $`W_n P_n K P_n W_n`.
 These limits separate the two compact boundary remainders in finite-section algebras.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   for compact remainders in the finite-section method.
 -/
 
@@ -62,7 +64,7 @@ theorem tendsto_compact_comp_finiteReflection_comp_compact (b : HilbertBasis ℕ
       (fun x ↦ b.tendsto_compact_comp_finiteReflection_apply K hK x) L hL
 
 /-- Reflected compact compressions converge strongly to zero. The equalities
-`Wₙ Pₙ = Pₙ Wₙ = Wₙ` identify this with the reflected finite-section remainder. -/
+$`W_n P_n = P_n W_n = W_n` identify this with the reflected finite-section remainder. -/
 theorem tendsto_finiteReflection_comp_compact_comp_finiteReflection_apply
     (b : HilbertBasis ℕ 𝕜 H) (K : H →L[𝕜] H) (hK : IsCompactOperator K) (x : H) :
     Tendsto (fun n ↦ b.finiteReflection n (K (b.finiteReflection n x))) atTop (𝓝 0) := by

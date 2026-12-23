@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining an orthonormal pair to an orthonormal family of pairs
 
-A family of orthonormal pairs `(q k, p k)`, indexed by `Fin r`, is recorded as the single family
-`Sum.elim q p`. Prepending a pair `(q₀, p₀)` with `Fin.cons` keeps it orthonormal exactly when the
-new pair is orthonormal and orthogonal to every old vector. This is the inductive step when planes
-spanned by orthonormal pairs are split off one at a time, as in the real normal form of commuting
-skew-symmetric maps.
+A family of orthonormal pairs $`(q(k), p(k))`, indexed by {forward_lean}`Fin r`, is recorded as the
+single family {forward_lean}`Sum.elim q p`. Prepending a pair $`(q_0, p_0)` with {name}`Fin.cons`
+keeps it orthonormal exactly when the new pair is orthonormal and orthogonal to every old vector.
+This is the inductive step when planes spanned by orthonormal pairs are split off one at a time, as
+in the real normal form of commuting skew-symmetric maps.
 
 ## Main results
 
-* `TauCeti.orthonormal_sum_elim_cons_iff`: `Sum.elim (Fin.cons q₀ q) (Fin.cons p₀ p)` is
-  orthonormal if and only if `(q₀, p₀)` is orthonormal, orthogonal to every `q k` and `p k`, and
-  `Sum.elim q p` is orthonormal.
+* {forward}`TauCeti.orthonormal_sum_elim_cons_iff`:
+  {forward_lean}`Sum.elim (Fin.cons q₀ q) (Fin.cons p₀ p)` is orthonormal if and only if
+  $`(q_0, p_0)` is orthonormal, orthogonal to every $`q(k)` and $`p(k)`, and
+  {forward_lean}`Sum.elim q p` is orthonormal.
 -/
 
 public section
@@ -31,9 +35,9 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Prepending a pair `(q₀, p₀)` to a family of pairs `(q k, p k)` gives an orthonormal family
-`Sum.elim (Fin.cons q₀ q) (Fin.cons p₀ p)` if and only if `(q₀, p₀)` is orthonormal, both vectors
-are orthogonal to every `q k` and `p k`, and `Sum.elim q p` is orthonormal. -/
+/-- Prepending a pair $`(q_0, p_0)` to a family of pairs $`(q(k), p(k))` gives an orthonormal family
+{lean}`Sum.elim (Fin.cons q₀ q) (Fin.cons p₀ p)` if and only if $`(q_0, p_0)` is orthonormal, both
+vectors are orthogonal to every $`q(k)` and $`p(k)`, and {lean}`Sum.elim q p` is orthonormal. -/
 theorem orthonormal_sum_elim_cons_iff {r : ℕ} {q₀ p₀ : E} {q p : Fin r → E} :
     Orthonormal 𝕜 (Sum.elim (Fin.cons q₀ q : Fin (r + 1) → E) (Fin.cons p₀ p)) ↔
       (‖q₀‖ = 1 ∧ ‖p₀‖ = 1 ∧ ⟪q₀, p₀⟫_𝕜 = 0) ∧

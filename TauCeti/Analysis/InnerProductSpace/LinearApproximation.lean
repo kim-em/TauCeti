@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner products along a linear approximation
 
-If a vector `y'` follows the linear expansion `y + A (z - x)` up to `ε * ‖z - x‖`, and `z` lies on
-the segment `x + t • h`, then pairing with `h` gives `⟪h, y'⟫ = ⟪h, y⟫ + t * ⟪h, A h⟫` up to
-`ε * ‖h‖ ^ 2`.
+If a vector $`y'` follows the linear expansion $`y + A(z - x)` up to $`\varepsilon \cdot \|z - x\|`,
+and $`z` lies on the segment $`x + t \cdot h`, then pairing with $`h` gives
+$`\langle h, y' \rangle = \langle h, y \rangle + t \cdot \langle h, A(h) \rangle` up to
+$`\varepsilon \cdot \|h\|^2`.
 
 ## Main results
 
-* `TauCeti.abs_inner_sub_inner_sub_mul_le`: the bound on the pairing with `h`.
+* {forward}`TauCeti.abs_inner_sub_inner_sub_mul_le`: the bound on the pairing with $`h`.
 -/
 
 public section
@@ -27,9 +31,10 @@ open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Along the segment `x + t • h`, a vector `y'` which follows the expansion
-`y + A (z - x)` up to `ε * ‖z - x‖` satisfies `⟪h, y'⟫ = ⟪h, y⟫ + t * ⟪h, A h⟫` up to
-`ε * ‖h‖ ^ 2`. -/
+/-- Along the segment $`x + t \cdot h`, a vector {lean}`y'` which follows the expansion
+{lean}`y + A (z - x)` up to $`\varepsilon \cdot \|z - x\|` satisfies
+$`\langle h, y' \rangle = \langle h, y \rangle + t \cdot \langle h, A(h) \rangle` up to
+$`\varepsilon \cdot \|h\|^2`. -/
 theorem abs_inner_sub_inner_sub_mul_le {z x y y' h : E} {A : E →ₗ[ℝ] E} {t ε : ℝ}
     (hε : 0 ≤ ε) (hz : z - x = t • h) (hzh : ‖z - x‖ ≤ ‖h‖)
     (hb : ‖y' - y - A (z - x)‖ ≤ ε * ‖z - x‖) :

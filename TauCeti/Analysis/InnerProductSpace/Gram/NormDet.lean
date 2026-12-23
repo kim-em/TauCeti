@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.NormDet
 
+set_option doc.verso true
+
 /-!
 # Gram determinants of images of vector families
 
@@ -16,13 +18,17 @@ For a linearly independent family of this size, the ratio of the Gram determinan
 by applying two maps is independent of the family. The codomains can be different and need not
 be finite-dimensional.
 
-The ratio is the identity used to compare twists in `New.TwistedLattice.covolume_add_index_nonneg`
-in `grh/src/New/Reduction/Lattices/TwistedLattice.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
-The family formula adapts `New.det_gram_comp` from
-`src/Lib/General/LinearAlgebra/GramDeterminant.lean` in the
-[Lean RH formalization](https://github.com/leanprover-community/riemann-hypothesis)
+The ratio is the identity used to compare twists in
+[New.TwistedLattice.covolume\_add\_index\_nonneg][TwistedLattice-477] in
+[grh/src/New/Reduction/Lattices/TwistedLattice.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+The family formula adapts the source's lemma on the Gram determinant of a composition (in the
+namespace New) from
+[src/Lib/General/LinearAlgebra/GramDeterminant.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/0cc806d931b0e5b9119b14b6e2412697b84cfb38/src/Lib/General/LinearAlgebra/GramDeterminant.lean)
+in the [Lean RH formalization](https://github.com/leanprover-community/riemann-hypothesis)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[TwistedLattice-477]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L477
 -/
 
 public section
@@ -33,8 +39,8 @@ variable {𝕜 U V W ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
   [NormedAddCommGroup U] [InnerProductSpace 𝕜 U] [FiniteDimensional 𝕜 U]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 
-/-- The Gram determinant of the image of a family of `finrank 𝕜 U` vectors is the
-original Gram determinant times the square of the norm determinant of the map. -/
+/-- The Gram determinant of the image of a family of $`\operatorname{finrank}(\mathbb{k}, U)`
+vectors is the original Gram determinant times the square of the norm determinant of the map. -/
 theorem det_gram_comp_eq_normDet_sq_mul (f : U →ₗ[𝕜] V) (v : ι → U)
     (h_card : Module.finrank 𝕜 U = Fintype.card ι) :
     (Matrix.gram 𝕜 (f ∘ v)).det = (↑(f.normDet ^ 2) : 𝕜) * (Matrix.gram 𝕜 v).det := by
@@ -49,8 +55,8 @@ theorem det_gram_comp_eq_normDet_sq_mul (f : U →ₗ[𝕜] V) (v : ι → U)
   rw [← h_comp, A.normDet_comp_of_finrank_eq f (by simp [h_card]), mul_pow,
     RCLike.ofReal_mul, h_gram]
 
-/-- For a linearly independent family of `finrank 𝕜 U` vectors, the ratio of the Gram
-determinants of its images under two maps is the ratio of the squared norm determinants.
+/-- For a linearly independent family of $`\operatorname{finrank}(\mathbb{k}, U)` vectors, the ratio
+of the Gram determinants of its images under two maps is the ratio of the squared norm determinants.
 The identity also holds for a noninjective denominator map, since both denominators then vanish. -/
 theorem det_gram_comp_div_det_gram_comp [NormedAddCommGroup W]
     [InnerProductSpace 𝕜 W] (f : U →ₗ[𝕜] V) (g : U →ₗ[𝕜] W) (v : ι → U)

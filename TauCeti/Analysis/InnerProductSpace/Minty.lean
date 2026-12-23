@@ -11,36 +11,42 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.Convex.EffectiveDomain.Basic
 import TauCeti.Analysis.Convex.FenchelRockafellar
 import TauCeti.Analysis.Convex.StrictConvexSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minty's theorem
 
-A monotone set `Γ ⊆ E × E` in a real Hilbert space, monotone for the inner product, is maximal
-monotone exactly when `ran (Id + Γ) = E`, that is, when every `z` splits as `z = x + u` with
-`(x, u) ∈ Γ`. This is what makes the resolvents of maximal monotone operators defined everywhere.
+A monotone set $`\Gamma \subseteq E \times E` in a real Hilbert space, monotone for the inner
+product, is maximal monotone exactly when $`\operatorname{ran}(\operatorname{Id} + \Gamma) = E`,
+that is, when every $`z` splits as $`z = x + u` with $`(x, u) \in \Gamma`. This is what makes the
+resolvents of maximal monotone operators defined everywhere.
 
 The direction from the range condition to maximality holds in every real inner product space
-(`TauCeti.maximal_isMonotoneSet_of_forall_exists`). For the converse we may translate `z` to `0`.
-The Fitzpatrick function `F` of a maximal monotone `Γ` satisfies `F (x, u) ≥ ⟪x, u⟫`, so
-`F + ‖·‖² / 2` is nonnegative on `E × E`. Fenchel–Rockafellar duality then gives a continuous linear
-functional, represented by a pair `(a, b)`, with `⟪a, y⟫ + ⟪b, v⟫ + ⟪y, v⟫ ≥ (‖a‖² + ‖b‖²) / 2` for
-all `(y, v) ∈ Γ`. Hence `(-b, -a)` is monotonically related to `Γ`, so it lies in `Γ`, and
-evaluating at it forces `a + b = 0`.
+({forward}`TauCeti.maximal_isMonotoneSet_of_forall_exists`). For the converse we may translate $`z`
+to $`0`. The Fitzpatrick function $`F` of a maximal monotone $`\Gamma` satisfies
+$`F(x, u) \ge \langle x, u \rangle`, so $`F + \|\cdot\|^2 / 2` is nonnegative on $`E \times E`.
+Fenchel–Rockafellar duality then gives a continuous linear functional, represented by a pair
+$`(a, b)`, with
+$`\langle a, y \rangle + \langle b, v \rangle + \langle y, v \rangle \ge (\|a\|^2 + \|b\|^2) / 2`
+for all $`(y, v) \in \Gamma`. Hence $`(-b, -a)` is monotonically related to $`\Gamma`, so it lies in
+$`\Gamma`, and evaluating at it forces $`a + b = 0`.
 
 ## Main results
 
-* `TauCeti.maximal_isMonotoneSet_of_forall_exists`: a monotone set with `ran (Id + Γ) = E` is
-  maximal monotone.
-* `TauCeti.maximal_isMonotoneSet_iff`: **Minty's theorem**.
+* {forward}`TauCeti.maximal_isMonotoneSet_of_forall_exists`: a monotone set with
+  $`\operatorname{ran}(\operatorname{Id} + \Gamma) = E` is maximal monotone.
+* {forward}`TauCeti.maximal_isMonotoneSet_iff`: *Minty's theorem*.
 
 ## References
 
 * H. H. Bauschke and P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
   Spaces*, 2nd ed., CMS Books in Mathematics, Springer, 2017, Theorem 21.1, p. 369.
-* G. J. Minty, Monotone (nonlinear) operators in Hilbert space, *Duke Math. J.* 29 (1962),
+* G. J. Minty, Monotone (nonlinear) operators in Hilbert space, _Duke Math. J._ 29 (1962),
   341–346.
 * S. Simons and C. Zălinescu, A new proof for Rockafellar's characterization of maximal monotone
-  operators, *Proc. Amer. Math. Soc.* 132 (2004), 2969–2972.
+  operators, _Proc. Amer. Math. Soc._ 132 (2004), 2969–2972.
 -/
 
 public section
@@ -52,8 +58,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Γ : Set (E × E)}
 
-/-- The easy direction of Minty's theorem: a monotone set `Γ` such that every `z` is `x + u` for
-some `(x, u) ∈ Γ` is maximal monotone. -/
+/-- The easy direction of Minty's theorem: a monotone set {lean}`Γ` such that every $`z` is $`x + u`
+for some $`(x, u) \in \Gamma` is maximal monotone. -/
 theorem maximal_isMonotoneSet_of_forall_exists (hΓ : IsMonotoneSet (innerₗ E) Γ)
     (h : ∀ z, ∃ x, (x, z - x) ∈ Γ) : Maximal (IsMonotoneSet (innerₗ E)) Γ := by
   refine maximal_isMonotoneSet_iff_forall_mem.2 ⟨hΓ, fun p hp ↦ ?_⟩
@@ -67,9 +73,9 @@ theorem maximal_isMonotoneSet_of_forall_exists (hΓ : IsMonotoneSet (innerₗ E)
   convert hx using 1
   ext <;> simp [hle]
 
-/-- Fenchel–Rockafellar duality for the Fitzpatrick function `f` of a maximal monotone `Γ` and
-`g (y, v) = (‖y‖² + ‖v‖²) / 2`: since `f + g ≥ 0`, some continuous linear functional `φ` on
-`E × E` has `f⋆ (-φ) + g⋆ φ ≤ 0`. -/
+/-- Fenchel–Rockafellar duality for the Fitzpatrick function $`f` of a maximal monotone {lean}`Γ`
+and $`g(y, v) = (\|y\|^2 + \|v\|^2) / 2`: since $`f + g \ge 0`, some continuous linear functional
+$`\varphi` on $`E \times E` has $`f^\star(-\varphi) + g^\star(\varphi) \le 0`. -/
 private theorem exists_neg_fenchelConjugate_fitzpatrick_sub_nonneg
     (hΓ : Maximal (IsMonotoneSet (innerₗ E)) Γ) :
     ∃ φ : StrongDual ℝ (E × E), (0 : EReal) ≤
@@ -104,9 +110,10 @@ private theorem exists_neg_fenchelConjugate_fitzpatrick_sub_nonneg
 
 variable [CompleteSpace E]
 
-/-- The dual step of Minty's theorem: for a maximal monotone `Γ` there are `a` and `b` with
-`(‖a‖² + ‖b‖²) / 2 ≤ ⟪a, y⟫ + ⟪b, v⟫ + ⟪y, v⟫` for every `(y, v) ∈ Γ`. The pair `(a, b)`
-represents the dual solution of `exists_neg_fenchelConjugate_fitzpatrick_sub_nonneg`. -/
+/-- The dual step of Minty's theorem: for a maximal monotone {lean}`Γ` there are $`a` and $`b` with
+$`(\|a\|^2 + \|b\|^2) / 2 \le \langle a, y \rangle + \langle b, v \rangle + \langle y, v \rangle`
+for every $`(y, v) \in \Gamma`. The pair $`(a, b)` represents the dual solution of
+{name}`exists_neg_fenchelConjugate_fitzpatrick_sub_nonneg`. -/
 private theorem exists_forall_mem_le_inner_add_inner_add_inner
     (hΓ : Maximal (IsMonotoneSet (innerₗ E)) Γ) :
     ∃ a b : E, ∀ q ∈ Γ, ‖a‖ ^ 2 / 2 + ‖b‖ ^ 2 / 2 ≤ ⟪a, q.1⟫ + ⟪b, q.2⟫ + ⟪q.1, q.2⟫ := by
@@ -131,8 +138,8 @@ private theorem exists_forall_mem_le_inner_add_inner_add_inner
   simp only [hφab, innerₗ_apply_apply, real_inner_self_eq_norm_sq] at h1
   linarith
 
-/-- For a maximal monotone `Γ` there is `x` with `(x, -x) ∈ Γ`: the case `z = 0` of Minty's
-theorem. -/
+/-- For a maximal monotone {lean}`Γ` there is $`x` with $`(x, -x) \in \Gamma`: the case $`z = 0` of
+Minty's theorem. -/
 private theorem exists_mem_neg_of_maximal (hΓ : Maximal (IsMonotoneSet (innerₗ E)) Γ) :
     ∃ x, (x, -x) ∈ Γ := by
   obtain ⟨a, b, hab⟩ := exists_forall_mem_le_inner_add_inner_add_inner hΓ
@@ -153,9 +160,10 @@ private theorem exists_mem_neg_of_maximal (hΓ : Maximal (IsMonotoneSet (inner�
   refine ⟨-b, ?_⟩
   simpa [neg_eq_of_add_eq_zero_right hab0] using hmem
 
-/-- **Minty's theorem** (Bauschke–Combettes, Theorem 21.1): in a real Hilbert space a monotone
-set `Γ ⊆ E × E` is maximal monotone if and only if `ran (Id + Γ) = E`, that is, every `z` is
-`x + u` for some `(x, u) ∈ Γ`. -/
+/-- *Minty's theorem* (Bauschke–Combettes, Theorem 21.1): in a real Hilbert space a monotone set
+$`\Gamma \subseteq E \times E` is maximal monotone if and only if
+$`\operatorname{ran}(\operatorname{Id} + \Gamma) = E`, that is, every $`z` is $`x + u` for some
+$`(x, u) \in \Gamma`. -/
 theorem maximal_isMonotoneSet_iff (hΓ : IsMonotoneSet (innerₗ E) Γ) :
     Maximal (IsMonotoneSet (innerₗ E)) Γ ↔ ∀ z, ∃ x, (x, z - x) ∈ Γ := by
   refine ⟨fun h z ↦ ?_, maximal_isMonotoneSet_of_forall_exists hΓ⟩

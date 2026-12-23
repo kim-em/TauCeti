@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Unitriangular
 
+set_option doc.verso true
+
 /-!
 # Operator norm bounds for Gram–Schmidt residuals
 
@@ -19,8 +21,10 @@ in reverse gives a lower bound for a continuous linear equivalence. In particula
 the image of an orthonormal frame has residual norms between the reciprocal norm
 of the inverse and the norm of the operator.
 
-The orthonormal-frame application is the estimate used in `New.norm_orthoFrame_mem_Icc`
-in `grh/src/New/Spanning/Bessel/Basic.lean` of lsernau/grh-lean (revision `72fead1`).
+The orthonormal-frame application is the estimate used in the source's lemma bounding the norm of
+the orthonormal frame in
+[grh/src/New/Spanning/Bessel/Basic.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Bessel/Basic.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section

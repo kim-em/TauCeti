@@ -8,37 +8,47 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Contraction
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Isometry
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge star of a wedge, and the cross product
 
-Let `V` be an oriented real inner product space of dimension `k + 1 + l`. For `u : V`, exterior
-multiplication `ε_u = u ∧ ·` followed by the Hodge star gives maps `⋆ ∘ ε_u : ⋀ᵏ V → ⋀ˡ V` and
-`⋆ ∘ ε_u : ⋀ˡ V → ⋀ᵏ V`. Since `⋆` is an isometry with `⋆⋆ = ±1`, and
-`ι_u (⋆x) = ± ⋆(u ∧ x)`, they are adjoint up to sign:
+Let $`V` be an oriented real inner product space of dimension $`k + 1 + l`. For $`u : V`, exterior
+multiplication $`\varepsilon_u = u \land \cdot` followed by the Hodge star gives maps
+$`\star \circ \varepsilon_u : \textstyle\bigwedge^k V \to \bigwedge^l V` and
+$`\star \circ \varepsilon_u : \textstyle\bigwedge^l V \to \bigwedge^k V`. Since $`\star` is an
+isometry with $`\star\star = \pm 1`, and $`\iota_u(\star x) = \pm \star(u \wedge x)`, they are
+adjoint up to sign:
 
-`⟪⋆(u ∧ x), y⟫ = (-1) ^ (k * l) ⟪x, ⋆(u ∧ y)⟫`
+$`\langle \star(u \wedge x), y \rangle = (-1)^{k l} \langle x, \star(u \wedge y) \rangle`
 
-(`Orientation.inner_hodgeStar_wedgeLeft`). In odd dimension `2k + 1` the map `⋆ ∘ ε_u` sends
-`⋀ᵏ V` to itself, and it is self-adjoint for even `k` and skew-adjoint for odd `k`.
+({forward}`Orientation.inner_hodgeStar_wedgeLeft`). In odd dimension $`2k + 1` the map
+$`\star \circ \varepsilon_u` sends $`\textstyle\bigwedge^k V` to itself, and it is self-adjoint for
+even $`k` and skew-adjoint for odd $`k`.
 
-In dimension three (`k = l = 1`) the map `v ↦ ⋆(u ∧ v)` on `⋀¹ V`, identified with `V`, is the
-cross product `v ↦ u × v`: it is characterized by the triple product
-`⟪⋆(u ∧ v), w⟫ = vol(u, v, w)` (`Orientation.inner_hodgeStar_wedgeLeft_ιMulti`), and it is
-skew-adjoint. This is the pointwise form of `curl = ⋆ d` on one-forms.
+In dimension three ($`k = l = 1`) the map $`v \mapsto \star(u \wedge v)` on
+$`\textstyle\bigwedge^1 V`, identified with $`V`, is the cross product $`v \mapsto u \times v`: it
+is characterized by the triple product
+$`\langle \star(u \wedge v), w \rangle = \operatorname{vol}(u, v, w)`
+({forward}`Orientation.inner_hodgeStar_wedgeLeft_ιMulti`), and it is skew-adjoint. This is the
+pointwise form of $`\operatorname{curl} = \star d` on one-forms.
 
 ## Main results
 
-* `Orientation.inner_hodgeStar_wedgeLeft`: `⟪⋆(u ∧ x), y⟫ = (-1) ^ (k * l) ⟪x, ⋆(u ∧ y)⟫` for
-  `x ∈ ⋀ᵏ V` and `y ∈ ⋀ˡ V` in dimension `k + 1 + l`.
-* `Orientation.adjoint_hodgeStar_comp_wedgeLeft`: in dimension `2k + 1`, the adjoint of
-  `⋆ ∘ ε_u : ⋀ᵏ V → ⋀ᵏ V` is `(-1) ^ k ⋆ ∘ ε_u`.
-* `Orientation.inner_hodgeStar_wedgeLeft_ιMulti`: in dimension three,
-  `⟪⋆(u ∧ v), w⟫ = vol(u, v, w)`.
+* {forward}`Orientation.inner_hodgeStar_wedgeLeft`:
+  $`\langle \star(u \wedge x), y \rangle = (-1)^{k l} \langle x, \star(u \wedge y) \rangle` for
+  $`x \in \textstyle\bigwedge^k V` and $`y \in \textstyle\bigwedge^l V` in dimension $`k + 1 + l`.
+* {forward}`Orientation.adjoint_hodgeStar_comp_wedgeLeft`: in dimension $`2k + 1`, the adjoint of
+  $`\star \circ \varepsilon_u : \textstyle\bigwedge^k V \to \bigwedge^k V` is
+  $`(-1)^k \star \circ \varepsilon_u`.
+* {forward}`Orientation.inner_hodgeStar_wedgeLeft_ιMulti`: in dimension three,
+  $`\langle \star(u \wedge v), w \rangle = \operatorname{vol}(u, v, w)`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1 (the Hodge star).
 -/
 
@@ -57,9 +67,11 @@ section Adjoint
 
 variable {n : ℕ} [Fact (finrank ℝ V = n)] (o : Orientation ℝ V (Fin n))
 
-/-- **`⋆ ∘ ε_u` is adjoint to `⋆ ∘ ε_u` up to sign**: in dimension `k + 1 + l`, for `x ∈ ⋀ᵏ V` and
-`y ∈ ⋀ˡ V`, `⟪⋆(u ∧ x), y⟫ = (-1) ^ (k * l) ⟪x, ⋆(u ∧ y)⟫`. In dimension three this is the
-skew-symmetry `⟪u × v, w⟫ = -⟪v, u × w⟫` of the cross product. -/
+/-- *$`\star \circ \varepsilon_u` is adjoint to $`\star \circ \varepsilon_u` up to sign*: in
+dimension $`k + 1 + l`, for $`x \in \textstyle\bigwedge^k V` and $`y \in \textstyle\bigwedge^l V`,
+$`\langle \star(u \wedge x), y \rangle = (-1)^{k l} \langle x, \star(u \wedge y) \rangle`. In
+dimension three this is the skew-symmetry
+$`\langle u \times v, w \rangle = -\langle v, u \times w \rangle` of the cross product. -/
 theorem inner_hodgeStar_wedgeLeft (u : V) {k l : ℕ} (hkl : k + 1 + l = finrank ℝ V)
     (hlk : l + 1 + k = finrank ℝ V) (x : ⋀[ℝ]^k V) (y : ⋀[ℝ]^l V) :
     ⟪o.hodgeStar hkl (ExteriorAlgebra.wedgeLeft u k x), y⟫ =
@@ -80,7 +92,8 @@ theorem inner_hodgeStar_wedgeLeft (u : V) {k l : ℕ} (hkl : k + 1 + l = finrank
         rw [o.inner_hodgeStar_hodgeStar, inner_wedgeLeft_eq_inner_koszulDifferential,
           o.koszulDifferential_hodgeStar u hlk' hlk, real_inner_smul_right, ← mul_assoc, hsign]
 
-/-- The adjoint of `⋆ ∘ ε_u : ⋀ᵏ V → ⋀ᵏ V` in dimension `2k + 1` is `(-1) ^ k ⋆ ∘ ε_u`. -/
+/-- The adjoint of $`\star \circ \varepsilon_u : \textstyle\bigwedge^k V \to \bigwedge^k V` in
+dimension $`2k + 1` is $`(-1)^k \star \circ \varepsilon_u`. -/
 theorem adjoint_hodgeStar_comp_wedgeLeft (u : V) {k : ℕ} (hk : k + 1 + k = finrank ℝ V) :
     LinearMap.adjoint ((o.hodgeStar hk).toLinearMap ∘ₗ ExteriorAlgebra.wedgeLeft u k) =
       (-1 : ℝ) ^ k • ((o.hodgeStar hk).toLinearMap ∘ₗ ExteriorAlgebra.wedgeLeft u k) := by
@@ -99,9 +112,9 @@ section DimensionThree
 
 variable [Fact (finrank ℝ V = 3)] (o : Orientation ℝ V (Fin 3))
 
-/-- **The Hodge star of a wedge in dimension three is the cross product**: for vectors `u, v, w`
-of an oriented three-dimensional inner product space, `⟪⋆(u ∧ v), w⟫ = vol(u, v, w)`, the
-triple product. -/
+/-- *The Hodge star of a wedge in dimension three is the cross product*: for vectors $`u, v, w` of
+an oriented three-dimensional inner product space,
+$`\langle \star(u \wedge v), w \rangle = \operatorname{vol}(u, v, w)`, the triple product. -/
 theorem inner_hodgeStar_wedgeLeft_ιMulti (u v w : V) :
     ⟪o.hodgeStar (Fact.out : finrank ℝ V = 3).symm
         (ExteriorAlgebra.wedgeLeft u 1 (ιMulti ℝ 1 ![v])), ιMulti ℝ 1 ![w]⟫ =

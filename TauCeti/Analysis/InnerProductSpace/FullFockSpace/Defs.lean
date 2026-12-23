@@ -29,7 +29,8 @@ developed in {module -checked}`TauCeti.Analysis.InnerProductSpace.FullFockSpace.
 
 ## Main definitions
 
-* `TauCeti.FullFockSpace 𝕜 H`: the full Fock space `lp (CompletedTensorPower 𝕜 H) 2`.
+* {forward}`TauCeti.FullFockSpace`: the full Fock space over $`H`, the space {name}`lp` (with
+  $`p = 2`) of square-summable families of the grades {name}`TauCeti.CompletedTensorPower`.
 
 ## References
 

@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Contraction
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated Laplacians
 
-On a finite-dimensional real inner product space `E`, the derivatives of the `r`-th iterated
-Laplacian `Δ^[r] f` of a map of class `C^n` (which is of class `C^(n - 2r)`, by
-`ContDiff.iterate_laplacian`) are controlled by those of `f`: pointwise,
-`‖D^m Δ^[r] f x‖ ≤ (dim E)^r ‖D^(m + 2r) f x‖`, and the same bound holds for the differences
-of these derivatives at two points. In particular a Hölder bound on `D^(m + 2r) f` gives one on
-`D^m Δ^[r] f`. These bound the data `D^m Δ^r g` whose Cauchy potentials are the time
-derivatives `∂ₜ^r D^m u` of the solution of the heat equation with initial datum `g`.
+On a finite-dimensional real inner product space $`E`, the derivatives of the $`r`-th iterated
+Laplacian $`\Delta^r f` of a map of class $`C^n` (which is of class $`C^{n - 2r}`, by
+{name}`ContDiff.iterate_laplacian`) are controlled by those of $`f`: pointwise,
+$`\|D^m \Delta^r f x\| \le (\dim E)^r \|D^{m + 2r} f x\|`, and the same bound holds for the
+differences of these derivatives at two points. In particular a Hölder bound on $`D^{m + 2r} f`
+gives one on $`D^m \Delta^r f`. These bound the data $`D^m \Delta^r g` whose Cauchy potentials are
+the time derivatives $`\partial_t^r D^m u` of the solution of the heat equation with initial datum
+$`g`.
 
 ## Main declarations
 
-* `TauCeti.norm_iteratedFDeriv_iterate_laplacian_le`: the pointwise bound.
-* `TauCeti.norm_iteratedFDeriv_iterate_laplacian_sub_le`: the bound on differences.
+* {forward}`TauCeti.norm_iteratedFDeriv_iterate_laplacian_le`: the pointwise bound.
+* {forward}`TauCeti.norm_iteratedFDeriv_iterate_laplacian_sub_le`: the bound on differences.
 -/
 
 public section
@@ -35,7 +39,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- The derivatives of an iterated Laplacian are pointwise controlled by those of the map:
-`‖D^m Δ^[r] f x‖ ≤ (dim E)^r ‖D^(m + 2r) f x‖` for `f` of class `C^n`, `m + 2r ≤ n`. -/
+$`\|D^m \Delta^r f x\| \le (\dim E)^r \|D^{m + 2r} f x\|` for {lean}`f` of class $`C^n`,
+$`m + 2r \le n`. -/
 theorem norm_iteratedFDeriv_iterate_laplacian_le {f : E → F} {n : ℕ} (hf : ContDiff ℝ n f)
     {r m : ℕ} (h : m + 2 * r ≤ n) (x : E) :
     ‖iteratedFDeriv ℝ m (Δ^[r] f) x‖ ≤
@@ -51,9 +56,9 @@ theorem norm_iteratedFDeriv_iterate_laplacian_le {f : E → F} {n : ℕ} (hf : C
       pow_succ', mul_assoc, show m + 2 * (r + 1) = 1 + 1 + m + 2 * r by omega]
     exact mul_le_mul_of_nonneg_left (ih (by omega)) (Nat.cast_nonneg _)
 
-/-- The differences of the derivatives of an iterated Laplacian are controlled by those of the
-map: `‖D^m Δ^[r] f x - D^m Δ^[r] f y‖ ≤ (dim E)^r ‖D^(m + 2r) f x - D^(m + 2r) f y‖` for `f` of
-class `C^n`, `m + 2r ≤ n`. -/
+/-- The differences of the derivatives of an iterated Laplacian are controlled by those of the map:
+$`\|D^m \Delta^r f x - D^m \Delta^r f y\| \le (\dim E)^r \|D^{m + 2r} f x - D^{m + 2r} f y\|` for
+{lean}`f` of class $`C^n`, $`m + 2r \le n`. -/
 theorem norm_iteratedFDeriv_iterate_laplacian_sub_le {f : E → F} {n : ℕ} (hf : ContDiff ℝ n f)
     {r m : ℕ} (h : m + 2 * r ≤ n) (x y : E) :
     ‖iteratedFDeriv ℝ m (Δ^[r] f) x - iteratedFDeriv ℝ m (Δ^[r] f) y‖ ≤

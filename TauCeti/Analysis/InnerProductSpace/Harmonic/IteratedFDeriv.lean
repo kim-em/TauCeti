@@ -14,50 +14,55 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.Analytic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Deriv
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior derivative estimates of every order
 
-Let `E` be a real inner product space of finite dimension `n`, and let `u : E → F` be harmonic on
-the ball `ball x R`, with values in a finite-dimensional real normed space `F`. This file proves
-the interior estimates for derivatives of every order `k`:
+Let $`E` be a real inner product space of finite dimension $`n`, and let $`u : E \to F` be harmonic
+on the ball $`\operatorname{ball}(x, R)`, with values in a finite-dimensional real normed space
+$`F`. This file proves the interior estimates for derivatives of every order $`k`:
 
-* if `‖u‖ ≤ M` on `ball x R`, then
-  `‖D^k u(x)‖ ≤ (2ⁿ⁺¹ n k / R)^k M`
-  (`InnerProductSpace.HarmonicOnNhd.norm_iteratedFDeriv_le_of_norm_le`);
-* with the `L¹` norm on `ball x r` for an additive Haar measure `μ`,
-  `‖D^k u(x)‖ ≤ 2ⁿ (2ⁿ⁺² n k)^k / (μ(B₁) r^(n+k)) ∫_{B(x,r)} ‖u‖ dμ`
-  (`InnerProductSpace.HarmonicOnNhd.norm_iteratedFDeriv_le_integral_norm`), where `μ(B₁)` is the
-  measure of the unit ball.
+* if $`\|u\| \le M` on $`\operatorname{ball}(x, R)`, then
+  $`\|D^k u(x)\| \le (2^{n+1} n k / R)^k M`
+  ({forward}`InnerProductSpace.HarmonicOnNhd.norm_iteratedFDeriv_le_of_norm_le`);
+* with the $`L^1` norm on $`\operatorname{ball}(x, r)` for an additive Haar measure $`\mu`,
+  $`\|D^k u(x)\| \le \frac{2^n (2^{n+2} n k)^k}{\mu(B_1) r^{n+k}} \int_{B(x,r)} \|u\| \, d\mu`
+  ({forward}`InnerProductSpace.HarmonicOnNhd.norm_iteratedFDeriv_le_integral_norm`), where
+  $`\mu(B_1)` is the measure of the unit ball.
 
 Consequently, if harmonic functions converge locally uniformly to a harmonic function on an open
 set, so do their derivatives of every order
-(`TendstoLocallyUniformlyOn.iteratedFDeriv_of_harmonicOnNhd`).
+({forward}`TendstoLocallyUniformlyOn.iteratedFDeriv_of_harmonicOnNhd`).
 
-Here `D^k u(x)` is the iterated Fréchet derivative `iteratedFDeriv ℝ k u x`, whose operator norm
-bounds every partial derivative `∂^α u(x)` with `|α| = k`. The constants depend only on `n` and
-`k`, and the estimates are scale-invariant: they carry the factor `R^{-k}`, respectively
-`r^{-n-k}`.
+Here $`D^k u(x)` is the iterated Fréchet derivative
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, k, u, x)`, whose operator norm bounds every partial
+derivative $`\partial^\alpha u(x)` with $`|\alpha| = k`. The constants depend only on $`n` and $`k`,
+and the estimates are scale-invariant: they carry the factor $`R^{-k}`, respectively $`r^{-n-k}`.
 
 ## The argument
 
-The gradient bound `‖Du(y)‖ ≤ 2ⁿ n M / ρ` for a harmonic function bounded by `M` on `ball y (2ρ)`
-(`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le`), in its translated form
-`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le_of_mem_ball`, is iterated, as in Evans.
-Peel off the innermost derivative: `D^(k+1) u(x)(m₀, …, m_k) = D^k (∂_{m_k} u)(x)(m₀, …, m_{k-1})`,
-the directional derivative `∂_v u` is again harmonic
-(`InnerProductSpace.HarmonicOnNhd.fderiv_apply`), and on `ball x (R k / (k + 1))` it is bounded by
-`2ⁿ⁺¹ n (k + 1) M ‖v‖ / R`, by the gradient bound on balls of radius `R / (k + 1)`. Splitting
-`ball x R` into `k + 1` shells of equal width gives the constant `(2ⁿ⁺¹ n (k + 1) / R)^(k+1)`.
-Vector-valued functions are reduced to scalar ones by the continuous linear functionals on `F`; this
-uses that a harmonic function with values in a finite-dimensional space is smooth
-(`InnerProductSpace.HarmonicAt.analyticAt`). The `L¹` estimate follows from the supremum estimate on
-`ball x (r / 2)` and the mean-value bound
-`InnerProductSpace.HarmonicOnNhd.norm_le_inv_measureReal_mul_integral_norm`.
+The gradient bound $`\|Du(y)\| \le 2^n n M / \rho` for a harmonic function bounded by $`M` on
+$`\operatorname{ball}(y, 2\rho)`
+({name}`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le`), in its translated form
+{name}`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le_of_mem_ball`, is iterated, as in
+Evans. Peel off the innermost derivative:
+$`D^{k+1} u(x)(m_0, \ldots, m_k) = D^k (\partial_{m_k} u)(x)(m_0, \ldots, m_{k-1})`, the directional
+derivative $`\partial_v u` is again harmonic ({name}`InnerProductSpace.HarmonicOnNhd.fderiv_apply`),
+and on $`\operatorname{ball}(x, R(k) / (k + 1))` it is bounded by $`2^{n+1} n (k + 1) M \|v\| / R`,
+by the gradient bound on balls of radius $`R / (k + 1)`. Splitting $`\operatorname{ball}(x, R)` into
+$`k + 1` shells of equal width gives the constant $`(2^{n+1} n (k + 1) / R)^{k+1}`. Vector-valued
+functions are reduced to scalar ones by the continuous linear functionals on $`F`; this uses that a
+harmonic function with values in a finite-dimensional space is smooth
+({name}`InnerProductSpace.HarmonicAt.analyticAt`). The $`L^1` estimate follows from the supremum
+estimate on $`\operatorname{ball}(x, r / 2)` and the mean-value bound
+{name}`InnerProductSpace.HarmonicOnNhd.norm_le_inv_measureReal_mul_integral_norm`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.2.3, Theorem 7 (estimates on
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.2.3, Theorem 7 (estimates on
   derivatives).
 -/
 
@@ -126,10 +131,10 @@ private theorem HarmonicOnNhd.norm_iteratedFDeriv_le_of_norm_le_real (k : ℕ) :
       _ ≤ c ^ k * (c * M * ‖v‖) * ∏ i, ‖Fin.init m i‖ := by gcongr
       _ = _ := by simp [v, Fin.init]; ring
 
-/-- **Interior derivative estimates of every order.** Let `u` be harmonic on `ball x R`, with
-values in a finite-dimensional real normed space, and bounded by `M` there. Then the `k`-th
-iterated Fréchet derivative of `u` at the centre satisfies
-`‖D^k u(x)‖ ≤ (2ⁿ⁺¹ n k / R)^k M`, where `n` is the dimension of `E`. -/
+/-- *Interior derivative estimates of every order.* Let {lean}`u` be harmonic on {lean}`ball x R`,
+with values in a finite-dimensional real normed space, and bounded by {lean}`M` there. Then the
+{lean}`k`-th iterated Fréchet derivative of {lean}`u` at the centre satisfies
+$`\|D^k u(x)\| \le (2^{n+1} n k / R)^k M`, where $`n` is the dimension of {lean}`E`. -/
 theorem HarmonicOnNhd.norm_iteratedFDeriv_le_of_norm_le [FiniteDimensional ℝ F] {u : E → F}
     {x : E} {R M : ℝ} (hu : HarmonicOnNhd u (ball x R)) (hM : ∀ y ∈ ball x R, ‖u y‖ ≤ M)
     (hR : 0 < R) (k : ℕ) :
@@ -149,12 +154,12 @@ theorem HarmonicOnNhd.norm_iteratedFDeriv_le_of_norm_le [FiniteDimensional ℝ F
     _ ≤ C * (‖ℓ‖ * M) * ∏ i, ‖m i‖ := by gcongr
     _ = C * M * (∏ i, ‖m i‖) * ‖ℓ‖ := by ring
 
-/-- **Interior derivative estimates of every order, in the `L¹` norm.** Let `u` be harmonic on
-`ball x r` and integrable there for an additive Haar measure `μ`, with values in a
-finite-dimensional real normed space. Then the `k`-th iterated Fréchet derivative of `u` at the
-centre satisfies
-`‖D^k u(x)‖ ≤ 2ⁿ (2ⁿ⁺² n k)^k / (μ(B₁) r^(n+k)) ∫_{B(x,r)} ‖u‖ dμ`,
-where `n` is the dimension of `E` and `μ(B₁)` is the measure of the unit ball. -/
+/-- *Interior derivative estimates of every order, in the $`L^1` norm.* Let {lean}`u` be harmonic on
+{lean}`ball x r` and integrable there for an additive Haar measure {lean}`μ`, with values in a
+finite-dimensional real normed space. Then the {lean}`k`-th iterated Fréchet derivative of {lean}`u`
+at the centre satisfies
+$`\|D^k u(x)\| \le \frac{2^n (2^{n+2} n k)^k}{\mu(B_1) r^{n+k}} \int_{B(x,r)} \|u\| \, d\mu`, where
+$`n` is the dimension of {lean}`E` and $`\mu(B_1)` is the measure of the unit ball. -/
 theorem HarmonicOnNhd.norm_iteratedFDeriv_le_integral_norm [FiniteDimensional ℝ F]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → F} {x : E}
     {r : ℝ} (hu : HarmonicOnNhd u (ball x r)) (hi : IntegrableOn u (ball x r) μ) (hr : 0 < r)
@@ -181,10 +186,11 @@ theorem HarmonicOnNhd.norm_iteratedFDeriv_le_integral_norm [FiniteDimensional �
   field_simp
   ring
 
-/-- **Locally uniform convergence of harmonic functions upgrades to all derivatives.** If,
-eventually along `l`, the functions `u i` are harmonic on an open set `U` and converge locally
-uniformly on `U` to a function `f` harmonic on `U`, then for every `k` their `k`-th iterated
-Fréchet derivatives converge locally uniformly on `U` to that of `f`. -/
+/-- *Locally uniform convergence of harmonic functions upgrades to all derivatives.* If, eventually
+along {lean}`l`, the functions $`u(i)` are harmonic on an open set {lean}`U` and converge locally
+uniformly on {lean}`U` to a function {lean}`f` harmonic on {lean}`U`, then for every {lean}`k` their
+{lean}`k`-th iterated Fréchet derivatives converge locally uniformly on {lean}`U` to that of
+{lean}`f`. -/
 theorem _root_.TendstoLocallyUniformlyOn.iteratedFDeriv_of_harmonicOnNhd [FiniteDimensional ℝ F]
     {ι : Type*} {l : Filter ι} {u : ι → E → F} {f : E → F} {U : Set E}
     (hlim : TendstoLocallyUniformlyOn u f l U) (hu : ∀ᶠ i in l, HarmonicOnNhd (u i) U)

@@ -11,42 +11,45 @@ public import TauCeti.LinearAlgebra.LinearPMap.DomainPow
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Compact
 import Mathlib.Analysis.Real.Cardinality
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of a symmetric operator from the resolvents of its square
 
-Let `A` be a symmetric partial linear map on an inner product space and let `Q` be its square:
-`Q` is defined on the domain `D(A²)` of the vectors `x ∈ D(A)` with `A x ∈ D(A)`, and
-`Q x = A (A x)` there. If `t ^ 2` lies in the resolvent set of `Q`, then `t` lies in the resolvent
-set of `A`, by the factorization `t ^ 2 - A² = (t - A) (t + A)`:
-`R(t, A) = (t + A) R(t ^ 2, Q)`, that is
-`R(t, A) y = t • R(t ^ 2, Q) y + A (R(t ^ 2, Q) y)`
-(`LinearPMap.IsFormalAdjoint.resolvent_apply_of_sq_mem_continuousResolventSet`).
+Let $`A` be a symmetric partial linear map on an inner product space and let $`Q` be its square:
+$`Q` is defined on the domain $`D(A^2)` of the vectors $`x \in D(A)` with $`A x \in D(A)`, and
+$`Q(x) = A(A(x))` there. If $`t^2` lies in the resolvent set of $`Q`, then $`t` lies in the
+resolvent set of $`A`, by the factorization $`t^2 - A^2 = (t - A) (t + A)`:
+$`R(t, A) = (t + A) R(t^2, Q)`, that is $`R(t, A) y = t \cdot R(t^2, Q) y + A (R(t^2, Q) y)`
+({forward}`LinearPMap.IsFormalAdjoint.resolvent_apply_of_sq_mem_continuousResolventSet`).
 
-The second summand is bounded because `A` is symmetric: for `v = R(t ^ 2, Q) y`,
-`‖A v‖ ^ 2 = re ⟪v, A (A v)⟫ = re ⟪v, t ^ 2 • v - y⟫ ≤ ‖v‖ ‖t ^ 2 • v - y‖`
-(`LinearPMap.IsFormalAdjoint.norm_apply_sq_le`).
-The same inequality is an interpolation estimate between the compact operator `R(t ^ 2, Q)` and the
-bounded operator `t ^ 2 • R(t ^ 2, Q) - 1`. So when `Q` has compact resolvent on a Hilbert space,
-so has `A` (`LinearPMap.IsFormalAdjoint.hasCompactResolvent_of_hasCompactResolvent_sq`): the
-spectrum of `Q` is countable, so a suitable point `t ^ 2` with `t` real always exists.
+The second summand is bounded because $`A` is symmetric: for $`v = R(t^2, Q) y`,
+$`\|A(v)\|^2 = \operatorname{re} \langle v, A(A(v)) \rangle = \operatorname{re} \langle v, t^2 \cdot v - y \rangle \le \|v\| \, \|t^2 \cdot v - y\|`
+({name}`LinearPMap.IsFormalAdjoint.norm_apply_sq_le`). The same inequality is an interpolation
+estimate between the compact operator $`R(t^2, Q)` and the bounded operator
+$`t^2 \cdot R(t^2, Q) - 1`. So when $`Q` has compact resolvent on a Hilbert space, so has $`A`
+({forward}`LinearPMap.IsFormalAdjoint.hasCompactResolvent_of_hasCompactResolvent_sq`): the spectrum
+of $`Q` is countable, so a suitable point $`t^2` with $`t` real always exists.
 
-This is how the compactness of the resolvent passes from a tensor sum `S² ⊗ 1 + 1 ⊗ T²`, a diagonal
-operator in a product basis, to the graded tensor sum `S ⊗ 1 + Γ ⊗ T` whose square it is.
+This is how the compactness of the resolvent passes from a tensor sum
+$`S^2 \otimes 1 + 1 \otimes T^2`, a diagonal operator in a product basis, to the graded tensor sum
+$`S \otimes 1 + \Gamma \otimes T` whose square it is.
 
 ## Main results
 
-* `LinearPMap.IsFormalAdjoint.mem_continuousResolventSet_of_sq_mem_continuousResolventSet`: `t` is a
-  resolvent point of `A` when `t ^ 2` is a resolvent point of `A²`.
-* `LinearPMap.IsFormalAdjoint.resolvent_apply_of_sq_mem_continuousResolventSet`: the formula
-  `R(t, A) = (t + A) R(t ^ 2, A²)`.
-* `LinearPMap.IsFormalAdjoint.hasCompactResolvent_of_hasCompactResolvent_sq`: `A` has compact
-  resolvent when `A²` has.
+* {forward}`LinearPMap.IsFormalAdjoint.mem_continuousResolventSet_of_sq_mem_continuousResolventSet`:
+  $`t` is a resolvent point of $`A` when $`t^2` is a resolvent point of $`A^2`.
+* {forward}`LinearPMap.IsFormalAdjoint.resolvent_apply_of_sq_mem_continuousResolventSet`: the
+  formula $`R(t, A) = (t + A) R(t^2, A^2)`.
+* {forward}`LinearPMap.IsFormalAdjoint.hasCompactResolvent_of_hasCompactResolvent_sq`: $`A` has
+  compact resolvent when $`A^2` has.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Chapter III, §6.8 (compact resolvents).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* T. Kato, _Perturbation Theory for Linear Operators_, Chapter III, §6.8 (compact resolvents).
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.14.
 -/
 
@@ -61,12 +64,12 @@ namespace LinearPMap.IsFormalAdjoint
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
   {A Q : H →ₗ.[𝕜] H} {t : 𝕜}
 
-/-- The resolvent of `A²` at `t ^ 2` takes values in the domain of `A²`. -/
+/-- The resolvent of $`A^2` at $`t^2` takes values in the domain of $`A^2`. -/
 private theorem resolvent_mem_domainPow_two (hQ : A.domainPow 2 = Q.domain)
     (hz : t ^ 2 ∈ Q.continuousResolventSet) (y : H) : Q.resolvent (t ^ 2) y ∈ A.domainPow 2 :=
   hQ.ge (resolvent_mem_domain hz y)
 
-/-- The linear map `y ↦ A (R(t ^ 2, A²) y)`. -/
+/-- The linear map $`y \mapsto A (R(t^2, A^2) y)`. -/
 private def applyResolvent (hQ : A.domainPow 2 = Q.domain) (hz : t ^ 2 ∈ Q.continuousResolventSet) :
     H →ₗ[𝕜] H :=
   A.toFun.comp ((Q.resolvent (t ^ 2) : H →ₗ[𝕜] H).codRestrict A.domain
@@ -78,7 +81,7 @@ private theorem applyResolvent_apply (hQ : A.domainPow 2 = Q.domain)
       A.domainPow_succ_le_domain 1 (resolvent_mem_domainPow_two hQ hz y)⟩ :=
   (rfl)
 
-/-- `A (R(t ^ 2, A²) y)` lies in the domain of `A`. -/
+/-- $`A (R(t^2, A^2) y)` lies in the domain of {lean}`A`. -/
 private theorem applyResolvent_mem_domain (hQ : A.domainPow 2 = Q.domain)
     (hz : t ^ 2 ∈ Q.continuousResolventSet) (y : H) : applyResolvent hQ hz y ∈ A.domain :=
   A.domainPow_succ_le_domain 0 (apply_mem_domainPow (resolvent_mem_domainPow_two hQ hz y))
@@ -90,7 +93,7 @@ variable (hA : A.IsFormalAdjoint A) (hQ : A.domainPow 2 = Q.domain)
   (hz : t ^ 2 ∈ Q.continuousResolventSet)
 
 include hAQ in
-/-- `A (A (R(t ^ 2, A²) y)) = t ^ 2 • R(t ^ 2, A²) y - y`. -/
+/-- $`A (A (R(t^2, A^2) y)) = t^2 \cdot R(t^2, A^2) y - y`. -/
 private theorem apply_applyResolvent (y : H) :
     A ⟨applyResolvent hQ hz y, applyResolvent_mem_domain hQ hz y⟩ =
       t ^ 2 • Q.resolvent (t ^ 2) y - y := by
@@ -98,8 +101,8 @@ private theorem apply_applyResolvent (y : H) :
   exact hAQ _ (resolvent_mem_domainPow_two hQ hz y)
 
 include hA hAQ in
-/-- The interpolation inequality at `v = R(t ^ 2, A²) y`:
-`‖A v‖ ^ 2 = re ⟪v, A (A v)⟫ ≤ ‖v‖ ‖t ^ 2 • v - y‖`. -/
+/-- The interpolation inequality at $`v = R(t^2, A^2) y`:
+$`\|A(v)\|^2 = \operatorname{re} \langle v, A(A(v)) \rangle \le \|v\| \, \|t^2 \cdot v - y\|`. -/
 private theorem norm_applyResolvent_sq_le (y : H) :
     ‖applyResolvent hQ hz y‖ ^ 2 ≤
       ‖Q.resolvent (t ^ 2) y‖ * ‖t ^ 2 • Q.resolvent (t ^ 2) y - y‖ := by
@@ -109,14 +112,14 @@ private theorem norm_applyResolvent_sq_le (y : H) :
 
 include hA hAQ in
 /-- The interpolation inequality in square-root form:
-`‖A v‖ ≤ √(‖v‖ ‖t ^ 2 • v - y‖)` for `v = R(t ^ 2, A²) y`. -/
+$`\|A v\| \le \sqrt{\|v\| \|t^2 \cdot v - y\|}` for $`v = R(t^2, A^2) y`. -/
 private theorem norm_applyResolvent_le_sqrt (y : H) :
     ‖applyResolvent hQ hz y‖ ≤
       √(‖Q.resolvent (t ^ 2) y‖ * ‖t ^ 2 • Q.resolvent (t ^ 2) y - y‖) :=
   (Real.le_sqrt (norm_nonneg _) (by positivity)).2 (norm_applyResolvent_sq_le hA hQ hAQ hz y)
 
 include hA hAQ in
-/-- The bound `‖A (R(t ^ 2, A²) y)‖ ≤ C ‖y‖`. -/
+/-- The bound $`\|A (R(t^2, A^2) y)\| \le C \|y\|`. -/
 private theorem exists_norm_applyResolvent_le :
     ∃ C, ∀ y, ‖applyResolvent hQ hz y‖ ≤ C * ‖y‖ := by
   set R := Q.resolvent (t ^ 2)
@@ -129,7 +132,7 @@ private theorem exists_norm_applyResolvent_le :
   calc ‖R y‖ * ‖t ^ 2 • R y - y‖ ≤ (‖R‖ * ‖y‖) * (‖t ^ 2 • R - 1‖ * ‖y‖) := by gcongr
     _ = ‖R‖ * ‖t ^ 2 • R - 1‖ * ‖y‖ ^ 2 := by ring
 
-/-- `y ↦ A (R(t ^ 2, A²) y)` as a continuous linear map. -/
+/-- $`y \mapsto A (R(t^2, A^2) y)` as a continuous linear map. -/
 private def applyResolventCLM : H →L[𝕜] H :=
   (applyResolvent hQ hz).mkContinuousOfExistsBound (exists_norm_applyResolvent_le hA hQ hAQ hz)
 
@@ -138,8 +141,8 @@ private theorem applyResolventCLM_apply (y : H) :
   LinearMap.mkContinuousOfExistsBound_apply _ _ y
 
 include hAQ hz in
-/-- `t ^ 2 - A² = (t - A) (t + A)` leaves no kernel to `t - A`: if `A x = t • x`, then
-`A (A x) = t ^ 2 • x`, so `x = 0`. -/
+/-- $`t^2 - A^2 = (t - A) (t + A)` leaves no kernel to $`t - A`: if {lean}`A x = t • x`, then
+$`A(A(x)) = t^2 \cdot x`, so $`x = 0`. -/
 private theorem eq_zero_of_smul_sub_apply_eq_zero (x : A.domain) (hx : t • (x : H) - A x = 0) :
     x = 0 := by
   have hAx : A x = t • (x : H) := (sub_eq_zero.1 hx).symm
@@ -157,7 +160,7 @@ private theorem eq_zero_of_smul_sub_apply_eq_zero (x : A.domain) (hx : t • (x 
   exact this
 
 include hA hAQ in
-/-- **`R(t, A) = (t + A) R(t ^ 2, A²)`.** -/
+/-- *$`R(t, A) = (t + A) R(t^2, A^2)`.* -/
 private theorem isResolventAt :
     IsResolventAt A t (t • Q.resolvent (t ^ 2) + applyResolventCLM hA hQ hAQ hz) := by
   set R := Q.resolvent (t ^ 2)
@@ -188,15 +191,16 @@ private theorem isResolventAt :
   exact sub_eq_zero.1 (congrArg Subtype.val h0)
 
 include hA hAQ hz in
-/-- **A resolvent point of `A²` gives a resolvent point of `A`.** If `A` is symmetric and
-`t ^ 2` lies in the resolvent set of its square `A²`, then `t` lies in the resolvent set of `A`. -/
+/-- *A resolvent point of $`A^2` gives a resolvent point of {lean}`A`.* If {lean}`A` is symmetric
+and $`t^2` lies in the resolvent set of its square $`A^2`, then {lean}`t` lies in the resolvent set
+of {lean}`A`. -/
 theorem mem_continuousResolventSet_of_sq_mem_continuousResolventSet :
     t ∈ A.continuousResolventSet :=
   (isResolventAt hA hQ hAQ hz).mem_continuousResolventSet
 
 include hA hAQ in
-/-- **`R(t, A) = (t + A) R(t ^ 2, A²)`.** For a symmetric `A` and a resolvent point `t ^ 2` of its
-square `A²`, `R(t, A) y = t • R(t ^ 2, A²) y + A (R(t ^ 2, A²) y)`. -/
+/-- *$`R(t, A) = (t + A) R(t^2, A^2)`.* For a symmetric {lean}`A` and a resolvent point $`t^2` of
+its square $`A^2`, $`R(t, A) y = t \cdot R(t^2, A^2) y + A (R(t^2, A^2) y)`. -/
 theorem resolvent_apply_of_sq_mem_continuousResolventSet (y : H) :
     A.resolvent t y = t • Q.resolvent (t ^ 2) y +
       A ⟨Q.resolvent (t ^ 2) y,
@@ -205,10 +209,10 @@ theorem resolvent_apply_of_sq_mem_continuousResolventSet (y : H) :
     FunLike.coe_smul, Pi.add_apply, Pi.smul_apply, applyResolventCLM_apply, applyResolvent_apply]
 
 include hA hAQ hz in
-/-- At a resolvent point `t ^ 2` of `A²` where `A²` has a compact resolvent, the resolvent
-`R(t, A) = t • R(t ^ 2, A²) + A R(t ^ 2, A²)` is compact. The second summand is compact by
-interpolation between the compact operator `R(t ^ 2, A²)` and the bounded operator
-`t ^ 2 • R(t ^ 2, A²) - 1`. -/
+/-- At a resolvent point $`t^2` of $`A^2` where $`A^2` has a compact resolvent, the resolvent
+$`R(t, A) = t \cdot R(t^2, A^2) + A R(t^2, A^2)` is compact. The second summand is compact by
+interpolation between the compact operator $`R(t^2, A^2)` and the bounded operator
+$`t^2 \cdot R(t^2, A^2) - 1`. -/
 private theorem isCompactOperator_resolvent [CompleteSpace H] (hQc : Q.HasCompactResolvent) :
     IsCompactOperator (A.resolvent t) := by
   set R := Q.resolvent (t ^ 2)
@@ -224,8 +228,9 @@ private theorem isCompactOperator_resolvent [CompleteSpace H] (hQc : Q.HasCompac
   exact (hRc.smul t).add hK
 
 include hA hAQ in
-/-- **Compact resolvent of a symmetric operator from that of its square.** If `A` is symmetric on a
-Hilbert space and its square `A²` has compact resolvent, then `A` has compact resolvent. -/
+/-- *Compact resolvent of a symmetric operator from that of its square.* If {lean}`A` is symmetric
+on a Hilbert space and its square $`A^2` has compact resolvent, then {lean}`A` has compact
+resolvent. -/
 theorem hasCompactResolvent_of_hasCompactResolvent_sq [CompleteSpace H]
     (hQc : Q.HasCompactResolvent) : A.HasCompactResolvent := by
   obtain ⟨s, hs, hsQ⟩ : ∃ s ∈ Set.Ioo (0 : ℝ) 1, (s : 𝕜) ∉ Q.spectrum := by

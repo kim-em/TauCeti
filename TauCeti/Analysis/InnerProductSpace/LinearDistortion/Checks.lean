@@ -8,28 +8,33 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearDistortion
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Planar
 
+set_option doc.verso true
+
 /-!
 # Checks for the outer and inner distortion of a linear map
 
-Worked examples for `Orientation.outerDistortion` (`q_O`) and `Orientation.innerDistortion`
-(`q_I`), mostly on a real inner product plane `E` with an orthonormal basis `e`, oriented by `e`
-on both sides, writing `toLin e e M` for the operator with matrix `M` in that basis. The
-dimension-`3` Checks use an orthonormal basis `f` of a `3`-dimensional space `F` in the same way,
-and the dimension-`1` Check an oriented line `L`:
+Worked examples for {name}`Orientation.outerDistortion` ($`q_O`) and
+{name}`Orientation.innerDistortion` ($`q_I`), mostly on a real inner product plane $`E` with an
+orthonormal basis $`e`, oriented by $`e` on both sides, writing $`\operatorname{toLin}(e, e, M)` for
+the operator with matrix $`M` in that basis. The dimension-$`3` Checks use an orthonormal basis $`f`
+of a $`3`-dimensional space $`F` in the same way, and the dimension-$`1` Check an oriented line
+$`L`:
 
-* `diag(2, 1)` has `‖A‖ = 2`, `J(A) = 2` and `ℓ(A) = 1`, so `q_O(A) = 4 / 2 = 2` and
-  `q_I(A) = 2 / 1 = 2`;
-* the reflection `R = diag(-1, 1)` has `q_O(R) = ∞` and `q_I(R) = 0`, while the naive quotient
-  `‖R‖² / J(R)` is `-1`; the distortion inequality `‖R‖² ≤ K J(R)` holds for `K = -1`, which is
-  why its comparison with `q_O ≤ K` needs `K ≥ 0`;
-* the zero map has `q_O(0) = q_I(0) = 0`;
-* `R ∘ R = id` has `q_I(id) = 1`, larger than `q_I(R) q_I(R) = 0`: submultiplicativity of `q_I`
-  needs `J ≥ 0`;
-* `-id` has `q_O(-id) = 1` on the plane, and `q_O(-id) = ∞` on an oriented space of dimension `3`;
-* the projection `diag(1, 0)` has `J = 0`, so `q_O = ∞` and `q_I = 0`;
-* in dimension `3`, `diag(2, 1, 1)` has `q_O = 4 = q_I²`, `diag(1, 1, 1/2)` has `q_I = 4 = q_O²`,
-  and `diag(3, 2, 1)` has `q_O = 9/2`, `q_I = 6`, with `q_I < q_O²` and `q_O < q_I²`;
-* in dimension `1`, `a · id` with `a > 0` has `q_O = q_I = 1`.
+* $`\operatorname{diag}(2, 1)` has $`\|A\| = 2`, $`J(A) = 2` and $`\mathcal{l}(A) = 1`, so
+  $`q_O(A) = 4 / 2 = 2` and $`q_I(A) = 2 / 1 = 2`;
+* the reflection $`R = \operatorname{diag}(-1, 1)` has $`q_O(R) = \infty` and $`q_I(R) = 0`, while
+  the naive quotient $`\|R\|^2 / J(R)` is $`-1`; the distortion inequality $`\|R\|^2 \le K J(R)`
+  holds for $`K = -1`, which is why its comparison with $`q_O \le K` needs $`K \ge 0`;
+* the zero map has $`q_O(0) = q_I(0) = 0`;
+* $`R \circ R = id` has $`q_I(id) = 1`, larger than $`q_I(R) q_I(R) = 0`: submultiplicativity of
+  $`q_I` needs $`J \ge 0`;
+* $`-\operatorname{id}` has $`q_O(-id) = 1` on the plane, and $`q_O(-id) = \infty` on an oriented
+  space of dimension $`3`;
+* the projection $`\operatorname{diag}(1, 0)` has $`J = 0`, so $`q_O = \infty` and $`q_I = 0`;
+* in dimension $`3`, $`\operatorname{diag}(2, 1, 1)` has $`q_O = 4 = q_I^2`,
+  $`\operatorname{diag}(1, 1, 1/2)` has $`q_I = 4 = q_O^2`, and $`\operatorname{diag}(3, 2, 1)` has
+  $`q_O = 9/2`, $`q_I = 6`, with $`q_I < q_O^2` and $`q_O < q_I^2`;
+* in dimension $`1`, $`a \cdot id` with $`a > 0` has $`q_O = q_I = 1`.
 -/
 
 public section
@@ -146,13 +151,14 @@ example :
 
 section Three
 
-/-! ### Checks in dimension three -/
+/-! ## Checks in dimension three -/
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [Fact (finrank ℝ F = 3)] (f : OrthonormalBasis (Fin 3) ℝ F)
 
 omit [Fact (finrank ℝ F = 3)] in
-/-- The singular values of `diag(d₀, d₁, d₂)` with `d₀ ≥ d₁ ≥ d₂ ≥ 0` are `d₀, d₁, d₂`. -/
+/-- The singular values of $`\operatorname{diag}(d_0, d_1, d_2)` with $`d_0 \ge d_1 \ge d_2 \ge 0`
+are $`d_0, d_1, d_2`. -/
 theorem singularValues_toLin_diagonal_fin_three {d₀ d₁ d₂ : ℝ} (h₂ : 0 ≤ d₂) (h₁₂ : d₂ ≤ d₁)
     (h₀₁ : d₁ ≤ d₀) :
     (toLin f.toBasis f.toBasis (diagonal ![d₀, d₁, d₂])).singularValues 0 = d₀ ∧
@@ -168,8 +174,8 @@ theorem singularValues_toLin_diagonal_fin_three {d₀ d₁ d₂ : ℝ} (h₂ : 0
   exact ⟨by simpa [abs_of_nonneg h₀] using h 0, by simpa [abs_of_nonneg h₁] using h 1,
     by simpa [abs_of_nonneg h₂] using h 2⟩
 
-/-- The outer and inner distortion of `diag(d₀, d₁, d₂)` with `d₀ ≥ d₁ ≥ d₂ > 0`:
-`q_O = d₀³ / (d₀ d₁ d₂)` and `q_I = d₀ d₁ d₂ / d₂³`. -/
+/-- The outer and inner distortion of $`\operatorname{diag}(d_0, d_1, d_2)` with
+$`d_0 \ge d_1 \ge d_2 > 0`: $`q_O = d_0^3 / (d_0 d_1 d_2)` and $`q_I = d_0 d_1 d_2 / d_2^3`. -/
 theorem outerDistortion_innerDistortion_toLin_diagonal_fin_three {d₀ d₁ d₂ : ℝ} (h₂ : 0 < d₂)
     (h₁₂ : d₂ ≤ d₁) (h₀₁ : d₁ ≤ d₀) :
     f.toBasis.orientation.outerDistortion f.toBasis.orientation

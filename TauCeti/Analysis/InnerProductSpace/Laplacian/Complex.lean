@@ -11,24 +11,30 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.IteratedDeriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.PlaneWave
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian on the complex plane and holomorphic functions
 
-The complex plane `ℂ` is a real inner product space, so Mathlib's Laplacian `Δ` acts on functions
-on `ℂ`. This file records how it acts on functions of one real coordinate and on separated
-products of them. (Its behaviour under a holomorphic change of variables is
-`TauCeti.laplacian_comp_eq_norm_deriv_sq_smul`.)
+The complex plane $`\mathbb{C}` is a real inner product space, so Mathlib's Laplacian $`\Delta` acts
+on functions on $`\mathbb{C}`. This file records how it acts on functions of one real coordinate and
+on separated products of them. (Its behaviour under a holomorphic change of variables is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Laplacian")}`TauCeti.laplacian_comp_eq_norm_deriv_sq_smul`.)
 
-* `TauCeti.laplacian_comp_re`, `TauCeti.laplacian_comp_im`: for every `Y : ℝ → F`, the Laplacian
-  of `w ↦ Y (Re w)` is `Y'' (Re w)`, and that of `w ↦ Y (Im w)` is `Y'' (Im w)`. These are the
-  plane waves `TauCeti.laplacian_comp_inner` in the directions `1` and `I`.
-* `ContDiffAt.laplacian_mul_comp_re_im`: for `X`, `Θ : ℝ → 𝔸` of class `C²` at `Re w` and
-  `Im w`, the Laplacian of the separated product `w ↦ X (Re w) Θ (Im w)` is
-  `X'' (Re w) Θ (Im w) + X (Re w) Θ'' (Im w)`. It is the product rule
-  `ContDiffAt.laplacian_fun_mul_complex`, whose mixed terms vanish by
-  `TauCeti.fderiv_comp_inner`; `Differentiable.laplacian_mul_comp_ofReal_re_im` is the case of
-  entire `X`, `Θ : ℂ → ℂ` restricted to the real axis.
+* {forward}`TauCeti.laplacian_comp_re`, {forward}`TauCeti.laplacian_comp_im`: for every
+  $`Y : \mathbb{R} \to F`, the Laplacian of $`w \mapsto Y(\operatorname{Re} w)` is
+  $`Y''(\operatorname{Re} w)`, and that of $`w \mapsto Y(\operatorname{Im} w)` is
+  $`Y''(\operatorname{Im} w)`. These are the plane waves {name}`TauCeti.laplacian_comp_inner` in the
+  directions $`1` and $`I`.
+* {forward}`ContDiffAt.laplacian_mul_comp_re_im`: for $`X`, $`\Theta : \mathbb{R} \to \mathbb{A}` of
+  class $`C^2` at $`\operatorname{Re} w` and $`\operatorname{Im} w`, the Laplacian of the separated
+  product $`w \mapsto X(\operatorname{Re} w)\, \Theta(\operatorname{Im} w)` is
+  $`X''(\operatorname{Re} w)\, \Theta(\operatorname{Im} w) + X(\operatorname{Re} w)\, \Theta''(\operatorname{Im} w)`.
+  It is the product rule {name}`ContDiffAt.laplacian_fun_mul_complex`, whose mixed terms vanish by
+  {name}`TauCeti.fderiv_comp_inner`; {forward}`Differentiable.laplacian_mul_comp_ofReal_re_im` is
+  the case of entire $`X`, $`\Theta : \mathbb{C} \to \mathbb{C}` restricted to the real axis.
 -/
 
 public section
@@ -41,20 +47,25 @@ section Coordinates
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- For every `Y : ℝ → F`, the Laplacian of `w ↦ Y (Re w)` is `Y'' (Re w)`. -/
+/-- For every $`Y : \mathbb{R} \to F`, the Laplacian of $`w \mapsto Y(\operatorname{Re} w)` is
+$`Y''(\operatorname{Re} w)`. -/
 theorem laplacian_comp_re (Y : ℝ → F) (w : ℂ) :
     Δ (fun z : ℂ ↦ Y z.re) w = deriv (deriv Y) w.re := by
   simpa [Complex.inner] using laplacian_comp_inner Y (1 : ℂ) w
 
-/-- For every `Y : ℝ → F`, the Laplacian of `w ↦ Y (Im w)` is `Y'' (Im w)`. -/
+/-- For every $`Y : \mathbb{R} \to F`, the Laplacian of $`w \mapsto Y(\operatorname{Im} w)` is
+$`Y''(\operatorname{Im} w)`. -/
 theorem laplacian_comp_im (Y : ℝ → F) (w : ℂ) :
     Δ (fun z : ℂ ↦ Y z.im) w = deriv (deriv Y) w.im := by
   simpa [Complex.inner] using laplacian_comp_inner Y I w
 
 end Coordinates
 
-/-- For `X`, `Θ : ℝ → 𝔸` of class `C²` at `Re w` and `Im w`, the Laplacian of the separated
-product `z ↦ X (Re z) Θ (Im z)` at `w` is `X'' (Re w) Θ (Im w) + X (Re w) Θ'' (Im w)`. -/
+/-- For {lean}`X`, $`\Theta : \mathbb{R} \to \mathbb{A}` of class $`C^2` at $`\operatorname{Re} w`
+and $`\operatorname{Im} w`, the Laplacian of the separated product
+$`z \mapsto X(\operatorname{Re} z)\, \Theta(\operatorname{Im} z)` at {lean}`w` is
+$`X''(\operatorname{Re} w)\, \Theta(\operatorname{Im} w) + X(\operatorname{Re} w)\, \Theta''(\operatorname{Im} w)`.
+-/
 theorem _root_.ContDiffAt.laplacian_mul_comp_re_im {𝔸 : Type*} [NormedCommRing 𝔸]
     [NormedAlgebra ℝ 𝔸] {X Θ : ℝ → 𝔸} {w : ℂ} (hX : ContDiffAt ℝ 2 X w.re)
     (hΘ : ContDiffAt ℝ 2 Θ w.im) :
@@ -70,8 +81,10 @@ theorem _root_.ContDiffAt.laplacian_mul_comp_re_im {𝔸 : Type*} [NormedCommRin
   rw [hXr.laplacian_fun_mul_complex hΘi, hX', hΘ', laplacian_comp_re, laplacian_comp_im]
   ring
 
-/-- For entire `X`, `Θ : ℂ → ℂ`, the Laplacian of the separated product `w ↦ X (Re w) Θ (Im w)`
-is `X'' (Re w) Θ (Im w) + X (Re w) Θ'' (Im w)`. -/
+/-- For entire {lean}`X`, $`\Theta : \mathbb{C} \to \mathbb{C}`, the Laplacian of the separated
+product $`w \mapsto X(\operatorname{Re} w)\, \Theta(\operatorname{Im} w)` is
+$`X''(\operatorname{Re} w)\, \Theta(\operatorname{Im} w) + X(\operatorname{Re} w)\, \Theta''(\operatorname{Im} w)`.
+-/
 theorem _root_.Differentiable.laplacian_mul_comp_ofReal_re_im {X Θ : ℂ → ℂ}
     (hX : Differentiable ℂ X) (hΘ : Differentiable ℂ Θ) (w : ℂ) :
     Δ (fun w : ℂ ↦ X w.re * Θ w.im) w =

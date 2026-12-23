@@ -6,48 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of a Hilbert complex
 
-Let `d₀ : E →ₗ.[𝕜] F` and `d₁ : F →ₗ.[𝕜] G` be one segment of a Hilbert complex: densely defined
-partial linear maps between Hilbert spaces, with `d₁` closed and `range d₀ ≤ ker d₁`. Its
-**cohomology** at `F` is the quotient `ker d₁ ⧸ range d₀`, and its **reduced cohomology** is
-`ker d₁ ⧸ closure (range d₀)`. Both are written here as quotients of the subspace `ker d₁` by the
-pullback of `range d₀`, respectively of its closure, along the inclusion `ker d₁ → F`.
+Let $`d_0`, a partial $`\Bbbk`-linear map from $`E` to $`F`, and $`d_1`, a partial $`\Bbbk`-linear
+map from $`F` to $`G`, be one segment of a Hilbert complex: densely defined partial linear maps
+between Hilbert spaces, with $`d_1` closed and $`\operatorname{range} d_0 \le \ker d_1`. Its
+*cohomology* at $`F` is the quotient $`\ker d_1 / \operatorname{range} d_0`, and its *reduced
+cohomology* is $`\ker d_1 / \operatorname{closure}(\operatorname{range} d_0)`. Both are written here
+as quotients of the subspace $`\ker d_1` by the pullback of $`\operatorname{range} d_0`,
+respectively of its closure, along the inclusion $`\ker d_1 \to F`.
 
 This file shows that each class has exactly one representative in the harmonic space
-`LinearPMap.harmonicSpace d₀ d₁ = ker d₁ ⊓ ker d₀†`, the orthogonal projection onto the harmonic
-space of any representative:
+$`\operatorname{harmonicSpace}(d_0, d_1) = \ker d_1 \sqcap \ker d_0^\dagger`, the orthogonal
+projection onto the harmonic space of any representative:
 
-* `LinearPMap.harmonicSpaceEquivReducedCohomology`: the class map from the harmonic space to the
-  reduced cohomology is a linear equivalence, whose inverse sends the class of `k ∈ ker d₁` to the
-  orthogonal projection of `k` onto the harmonic space
-  (`LinearPMap.coe_harmonicSpaceEquivReducedCohomology_symm_mk`). This is the weak Hodge
-  decomposition `ker d₁ = closure (range d₀) ⊕ harmonicSpace d₀ d₁`
-  (`LinearPMap.topologicalClosure_range_sup_harmonicSpace`) read on the quotient.
-* `LinearPMap.harmonicSpaceEquivCohomology`: when `range d₀` is closed, the reduced cohomology is
-  the cohomology, so the harmonic space represents the cohomology itself.
-* `LinearPMap.CompactProperty.finiteDimensional_cohomology`: under the compactness property
-  `LinearPMap.CompactProperty` at `ε = id`, with `d₀` closed, the cohomology is finite
-  dimensional, since the range of `d₀` is then closed and the harmonic space finite dimensional.
+* {forward}`LinearPMap.harmonicSpaceEquivReducedCohomology`: the class map from the harmonic space
+  to the reduced cohomology is a linear equivalence, whose inverse sends the class of
+  $`k \in \ker d_1` to the orthogonal projection of $`k` onto the harmonic space
+  ({forward}`LinearPMap.coe_harmonicSpaceEquivReducedCohomology_symm_mk`). This is the weak Hodge
+  decomposition
+  $`\ker d_1 = \operatorname{closure}(\operatorname{range} d_0) \oplus \operatorname{harmonicSpace}(d_0, d_1)`
+  ({name}`LinearPMap.topologicalClosure_range_sup_harmonicSpace`) read on the quotient.
+* {forward}`LinearPMap.harmonicSpaceEquivCohomology`: when $`\operatorname{range} d_0` is closed,
+  the reduced cohomology is the cohomology, so the harmonic space represents the cohomology itself.
+* {forward}`LinearPMap.CompactProperty.finiteDimensional_cohomology`: under the compactness property
+  {name}`LinearPMap.CompactProperty` at $`\varepsilon = id`, with $`d_0` closed, the cohomology is
+  finite dimensional, since the range of $`d_0` is then closed and the harmonic space finite
+  dimensional.
 
-When the range of `d₀` is closed, the weak Hodge decomposition holds without closure,
-`ker d₁ = range d₀ ⊕ harmonicSpace d₀ d₁` (`LinearPMap.range_sup_harmonicSpace_of_isClosed`). The
-Hodge splitting by the Green operator of the Laplacian is
-`LinearPMap.starProjection_harmonicSpace_add_adjointComp_add_adjointComp_greenOperator`, in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Laplacian`.
+When the range of $`d_0` is closed, the weak Hodge decomposition holds without closure,
+$`\ker d_1 = \operatorname{range} d_0 \oplus \operatorname{harmonicSpace}(d_0, d_1)`
+({name}`LinearPMap.range_sup_harmonicSpace_of_isClosed`). The Hodge splitting by the Green operator
+of the Laplacian is
+{name (scope := "TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Laplacian")}`LinearPMap.starProjection_harmonicSpace_add_adjointComp_add_adjointComp_greenOperator`,
+in {module -checked}`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Laplacian`.
 
-For the `L²` realization of an elliptic complex on a closed manifold, where the compactness
+For the $`L^2` realization of an elliptic complex on a closed manifold, where the compactness
 property comes from the elliptic estimate for the Laplacian and Rellich's theorem, these give the
 finite dimensionality of its cohomology and its representation by harmonic sections.
 
 ## References
 
-* J. Brüning, M. Lesch, *Hilbert complexes*, J. Funct. Anal. 108 (1992), §2.
+* J. Brüning, M. Lesch, _Hilbert complexes_, J. Funct. Anal. 108 (1992), §2.
 * D. N. Arnold, R. S. Falk, R. Winther, *Finite element exterior calculus: from Hodge theory to
   numerical stability*, Bull. Amer. Math. Soc. 47 (2010), §3.1.
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §5 (Hodge theory of elliptic complexes and the Green operator).
 -/
 
@@ -68,7 +76,8 @@ section Cohomology
 
 variable {d₀ : E →ₗ.[𝕜] F} {d₁ : F →ₗ.[𝕜] G}
 
-/-- Sending a harmonic vector to its class in `ker d₁ ⧸ closure (range d₀)` is bijective. -/
+/-- Sending a harmonic vector to its class in
+$`\ker d_1 / \operatorname{closure}(\operatorname{range} d_0)` is bijective. -/
 private theorem bijective_mkQ_comp_inclusion_harmonicSpace (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
     Function.Bijective
@@ -86,9 +95,10 @@ private theorem bijective_mkQ_comp_inclusion_harmonicSpace (hd₀ : Dense (d₀.
     refine ⟨⟨b, hb⟩, (Submodule.Quotient.eq _).2 ?_⟩
     simpa [← hab] using neg_mem ha
 
-/-- **Harmonic representatives of reduced cohomology.** For `d₀` densely defined, `d₁` closed and
-`range d₀ ≤ ker d₁`, sending a harmonic vector to its class is a linear equivalence from the
-harmonic space `ker d₁ ⊓ ker d₀†` onto the reduced cohomology `ker d₁ ⧸ closure (range d₀)`. -/
+/-- *Harmonic representatives of reduced cohomology.* For {lean}`d₀` densely defined, {lean}`d₁`
+closed and $`\operatorname{range} d_0 \le \ker d_1`, sending a harmonic vector to its class is a
+linear equivalence from the harmonic space {lean}`ker d₁ ⊓ ker d₀†` onto the reduced cohomology
+$`\ker d_1 / \operatorname{closure}(\operatorname{range} d_0)`. -/
 def harmonicSpaceEquivReducedCohomology (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker) :
     harmonicSpace d₀ d₁ ≃ₗ[𝕜]
@@ -103,7 +113,7 @@ theorem harmonicSpaceEquivReducedCohomology_apply (hd₀ : Dense (d₀.domain : 
       Submodule.Quotient.mk ⟨h, harmonicSpace_le_ker h.property⟩ :=
   (rfl)
 
-/-- **The harmonic representative of a reduced cohomology class** is the orthogonal projection onto
+/-- *The harmonic representative of a reduced cohomology class* is the orthogonal projection onto
 the harmonic space of any of its representatives. -/
 @[simp]
 theorem coe_harmonicSpaceEquivReducedCohomology_symm_mk (hd₀ : Dense (d₀.domain : Set E))
@@ -125,9 +135,10 @@ theorem coe_harmonicSpaceEquivReducedCohomology_symm_mk (hd₀ : Dense (d₀.dom
     simpa [← hab] using ha
   rw [hsymm]
 
-/-- **Harmonic representatives of cohomology.** For `d₀` densely defined with closed range, `d₁`
-closed and `range d₀ ≤ ker d₁`, sending a harmonic vector to its class is a linear equivalence from
-the harmonic space `ker d₁ ⊓ ker d₀†` onto the cohomology `ker d₁ ⧸ range d₀`. -/
+/-- *Harmonic representatives of cohomology.* For {lean}`d₀` densely defined with closed range,
+{lean}`d₁` closed and $`\operatorname{range} d_0 \le \ker d_1`, sending a harmonic vector to its
+class is a linear equivalence from the harmonic space {lean}`ker d₁ ⊓ ker d₀†` onto the cohomology
+$`\ker d_1 / \operatorname{range} d_0`. -/
 def harmonicSpaceEquivCohomology (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)
     (hR : _root_.IsClosed (LinearMap.range d₀.toFun : Set F)) :
@@ -144,7 +155,7 @@ theorem harmonicSpaceEquivCohomology_apply (hd₀ : Dense (d₀.domain : Set E))
   rw [harmonicSpaceEquivCohomology, LinearEquiv.trans_apply,
     harmonicSpaceEquivReducedCohomology_apply, Submodule.quotEquivOfEq_mk]
 
-/-- **The harmonic representative of a cohomology class** is the orthogonal projection onto the
+/-- *The harmonic representative of a cohomology class* is the orthogonal projection onto the
 harmonic space of any of its representatives. -/
 @[simp]
 theorem coe_harmonicSpaceEquivCohomology_symm_mk (hd₀ : Dense (d₀.domain : Set E))
@@ -155,9 +166,10 @@ theorem coe_harmonicSpaceEquivCohomology_symm_mk (hd₀ : Dense (d₀.domain : S
       (harmonicSpace d₀ d₁).starProjection k :=
   coe_harmonicSpaceEquivReducedCohomology_symm_mk hd₀ hc₁ hcomplex k
 
-/-- **The cohomology is finite dimensional.** If `d₀` and `d₁` have the compactness property at
-`ε = id`, with `d₀` closed and densely defined, `d₁` closed and `range d₀ ≤ ker d₁`, the
-cohomology `ker d₁ ⧸ range d₀` is finite dimensional. -/
+/-- *The cohomology is finite dimensional.* If {lean}`d₀` and {lean}`d₁` have the compactness
+property at $`\varepsilon = id`, with {lean}`d₀` closed and densely defined, {lean}`d₁` closed and
+$`\operatorname{range} d_0 \le \ker d_1`, the cohomology $`\ker d_1 / \operatorname{range} d_0` is
+finite dimensional. -/
 theorem CompactProperty.finiteDimensional_cohomology
     (h : CompactProperty d₀ d₁ (ContinuousLinearMap.id 𝕜 F)) (hc₀ : d₀.IsClosed)
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)

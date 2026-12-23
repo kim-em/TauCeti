@@ -10,51 +10,62 @@ public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.Pi
 public import TauCeti.MeasureTheory.Integral.PiSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise products of `L²` functions on a finite product measure
+# Pointwise products of $`L^2` functions on a finite product measure
 
-For a finite family of σ-finite measures `μ i` and `L²(μ i)` functions `f i`, the pointwise product
-`x ↦ ∏ i, f i (x i)` belongs to `L²(Measure.pi μ)`, the assignment factors the inner product as a
-tensor, and coordinatewise Hilbert bases multiply to a Hilbert basis `TauCeti.piHilbertBasis` of
-`L²(Measure.pi μ)`. This is the `Fintype`-indexed analogue of the binary product basis
-`HilbertBasis.prod`.
+For a finite family of σ-finite measures $`\mu i` and $`L^2(\mu i)` functions $`f_i`, the pointwise
+product $`x \mapsto \prod_i f_i(x_i)` belongs to $`L^2(\operatorname{Measure.pi}\,\mu)`, the
+assignment factors the inner product as a tensor, and coordinatewise Hilbert bases multiply to a
+Hilbert basis {forward}`TauCeti.piHilbertBasis` of $`L^2(\operatorname{Measure.pi}\,\mu)`. This is
+the {name}`Fintype`-indexed analogue of the binary product basis
+{name (scope := "TauCeti.Analysis.InnerProductSpace.L2.Product")}`TauCeti.HilbertBasis.prod`.
 
 ## Main definitions
 
-* `TauCeti.L2piMul` — the pointwise product `x ↦ ∏ i, F i (x i)` as a vector of `L²(Measure.pi μ)`.
-* `TauCeti.piHilbertBasis` — the Hilbert basis of `L²(Measure.pi μ)` built from coordinatewise
-  Hilbert bases.
+* {forward}`TauCeti.L2piMul` — the pointwise product $`x \mapsto \prod_i F_i(x_i)` as a vector of
+  $`L^2(\operatorname{Measure.pi}\,\mu)`.
+* {forward}`TauCeti.piHilbertBasis` — the Hilbert basis of $`L^2(\operatorname{Measure.pi}\,\mu)`
+  built from coordinatewise Hilbert bases.
 
 ## Main statements
 
-* `TauCeti.memLp_pi_prod` — the pointwise product of `L²` functions is `L²` for the product measure.
-* `TauCeti.integrable_L2piMul_mul` — a product of `L²` factors times an `L²` function is integrable.
-* `TauCeti.inner_L2piMul` — the inner product of two tensors factors coordinatewise.
-* `TauCeti.orthonormal_L2piMul` — coordinatewise orthonormal families multiply to an orthonormal
-  family.
-* `TauCeti.orthogonal_span_range_L2piMul_eq_bot` — the basis tensors have trivial orthogonal
-  complement.
-* `TauCeti.piHilbertBasis_apply`, `TauCeti.coeFn_piHilbertBasis` — the `k`-th basis vector is the
-  tensor of the `k i`-th coordinate basis vectors, a.e. equal to `∏ i, b i (k i)`.
-* `TauCeti.coeFn_piHilbertBasis_of_ae_eq` — coordinatewise a.e. identifications of the basis
-  vectors transfer to the product basis vector.
-* `TauCeti.piHilbertBasis_repr_L2piMul` — the coordinates of a tensor are the products of its
-  coordinatewise coordinates.
+* {forward}`TauCeti.memLp_pi_prod` — the pointwise product of $`L^2` functions is $`L^2` for the
+  product measure.
+* {forward}`TauCeti.integrable_L2piMul_mul` — a product of $`L^2` factors times an $`L^2` function
+  is integrable.
+* {forward}`TauCeti.inner_L2piMul` — the inner product of two tensors factors coordinatewise.
+* {forward}`TauCeti.orthonormal_L2piMul` — coordinatewise orthonormal families multiply to an
+  orthonormal family.
+* {forward}`TauCeti.orthogonal_span_range_L2piMul_eq_bot` — the basis tensors have trivial
+  orthogonal complement.
+* {forward}`TauCeti.piHilbertBasis_apply`, {forward}`TauCeti.coeFn_piHilbertBasis` — the $`k`-th
+  basis vector is the tensor of the $`k_i`-th coordinate basis vectors, a.e. equal to
+  $`\prod_i b_i(k_i)`.
+* {forward}`TauCeti.coeFn_piHilbertBasis_of_ae_eq` — coordinatewise a.e. identifications of the
+  basis vectors transfer to the product basis vector.
+* {forward}`TauCeti.piHilbertBasis_repr_L2piMul` — the coordinates of a tensor are the products of
+  its coordinatewise coordinates.
 
 ## Implementation notes
 
-Orthonormality follows from Mathlib's Fubini theorem `integral_fintype_prod_eq_prod`.
-Completeness assumes no countability of the index types `κ i` and runs in three steps:
+Orthonormality follows from Mathlib's Fubini theorem
+{name (full := MeasureTheory.integral_fintype_prod_eq_prod)}`integral_fintype_prod_eq_prod`.
+Completeness assumes no countability of the index types $`\kappa i` and runs in three steps:
 
-1. `TauCeti.inner_L2piMul_eq_zero_of_forall_basis` — orthogonality to the *basis* tensors upgrades
-   to orthogonality to *every* elementary tensor, by `Finset` induction on the coordinates, pushing
-   a basis expansion of one slot through the continuous linear map `TauCeti.L2piMulSlot`.
-2. `TauCeti.setIntegral_pi_eq_zero_of_forall_inner` — testing against indicators, since a tensor of
-   indicators is the indicator of the box.
-3. `TauCeti.setIntegral_eq_zero_of_forall_inner_pi` — the Dynkin (π-λ) step
-   `TauCeti.setIntegral_eq_zero_of_isPiSystem` applied to `isPiSystem_pi` inside a finite box,
-   followed by a monotone exhaustion along `∏ i, spanningSets (μ i) n`.
+1. {forward}`TauCeti.inner_L2piMul_eq_zero_of_forall_basis` — orthogonality to the _basis_ tensors
+   upgrades to orthogonality to _every_ elementary tensor, by {name}`Finset` induction on the
+   coordinates, pushing a basis expansion of one slot through the continuous linear map
+   {forward}`TauCeti.L2piMulSlot`.
+2. {forward}`TauCeti.setIntegral_pi_eq_zero_of_forall_inner` — testing against indicators, since a
+   tensor of indicators is the indicator of the box.
+3. {forward}`TauCeti.setIntegral_eq_zero_of_forall_inner_pi` — the Dynkin (π-λ) step
+   {name}`TauCeti.setIntegral_eq_zero_of_isPiSystem` applied to {name}`isPiSystem_pi` inside a
+   finite box, followed by a monotone exhaustion along
+   $`\prod_i \operatorname{spanningSets}(\mu_i, n)`.
 -/
 
 public section
@@ -70,7 +81,8 @@ section NormedCommRing
 
 variable [NormedCommRing 𝕜]
 
-/-- The pointwise product `x ↦ ∏ i, f i (x i)` of `L²` functions is `L²` for the product measure. -/
+/-- The pointwise product {lean}`fun x : ∀ i, α i => ∏ i, f i (x i)` of $`L^2` functions is $`L^2`
+for the product measure. -/
 theorem memLp_pi_prod {f : ∀ i, α i → 𝕜} (hf : ∀ i, MemLp (f i) 2 (μ i)) :
     MemLp (fun x : ∀ i, α i => ∏ i, f i (x i)) 2 (Measure.pi μ) := by
   have hmeas : AEStronglyMeasurable (fun x : ∀ i, α i => ∏ i, f i (x i)) (Measure.pi μ) :=
@@ -91,17 +103,18 @@ theorem memLp_pi_prod {f : ∀ i, α i → 𝕜} (hf : ∀ i, MemLp (f i) 2 (μ 
   gcongr
   exact Finset.norm_prod_le' _ Finset.univ_nonempty _
 
-/-- The pointwise product `x ↦ ∏ i, F i (x i)` of a family of `L²(μ i)` vectors, as a vector of
-`L²(Measure.pi μ)`. -/
+/-- The pointwise product {lean}`fun x : ∀ i, α i => ∏ i, F i (x i)` of a family of $`L^2(\mu i)`
+vectors, as a vector of $`L^2(\operatorname{Measure.pi}\,\mu)`. -/
 noncomputable def L2piMul (F : ∀ i, Lp 𝕜 2 (μ i)) : Lp 𝕜 2 (Measure.pi μ) :=
   (memLp_pi_prod (fun i => Lp.memLp (F i))).toLp _
 
-/-- The `Lp` representative of `L2piMul F` is the pointwise product of the representatives. -/
+/-- The {name}`Lp` representative of {lean}`L2piMul F` is the pointwise product of the
+representatives. -/
 theorem coeFn_L2piMul (F : ∀ i, Lp 𝕜 2 (μ i)) :
     ⇑(L2piMul F) =ᵐ[Measure.pi μ] fun x : ∀ i, α i => ∏ i, F i (x i) :=
   MemLp.coeFn_toLp _
 
-/-- A pointwise product of coordinatewise `L²` functions times an `L²` function on the product
+/-- A pointwise product of coordinatewise $`L^2` functions times an $`L^2` function on the product
 space is integrable. -/
 theorem integrable_L2piMul_mul (F : ∀ i, Lp 𝕜 2 (μ i)) (f : Lp 𝕜 2 (Measure.pi μ)) :
     Integrable (fun x : ∀ i, α i => (∏ i, F i (x i)) * f x) (Measure.pi μ) :=
@@ -111,7 +124,7 @@ section Slot
 
 variable [DecidableEq ι]
 
-/-- Splitting off the `j`-th coordinate of a tensor. -/
+/-- Splitting off the {lean}`j`-th coordinate of a tensor. -/
 theorem coeFn_L2piMul_update (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (v : Lp 𝕜 2 (μ j)) :
     ⇑(L2piMul (Function.update F j v)) =ᵐ[Measure.pi μ]
       fun x : ∀ i, α i => v (x j) * ∏ i ∈ Finset.univ.erase j, F i (x i) := by
@@ -119,7 +132,7 @@ theorem coeFn_L2piMul_update (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (v : Lp 𝕜
   rw [hx, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), Function.update_self]
   simp +contextual [Finset.prod_congr rfl, Function.update_of_ne]
 
-/-- The tensor is additive in the `j`-th coordinate. -/
+/-- The tensor is additive in the {lean}`j`-th coordinate. -/
 @[simp]
 theorem L2piMul_update_add (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (v w : Lp 𝕜 2 (μ j)) :
     L2piMul (Function.update F j (v + w))
@@ -132,7 +145,7 @@ theorem L2piMul_update_add (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (v w : Lp 𝕜
     with x h h1 h2 hadd hv
   rw [h, hadd, Pi.add_apply, h1, h2, hv, Pi.add_apply, add_mul]
 
-/-- The tensor is homogeneous in the `j`-th coordinate. -/
+/-- The tensor is homogeneous in the {lean}`j`-th coordinate. -/
 @[simp]
 theorem L2piMul_update_smul (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (c : 𝕜) (v : Lp 𝕜 2 (μ j)) :
     L2piMul (Function.update F j (c • v)) = c • L2piMul (Function.update F j v) := by
@@ -143,7 +156,7 @@ theorem L2piMul_update_smul (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (c : 𝕜) (v
     with x h h1 hsmul hv
   rw [h, hsmul, Pi.smul_apply, h1, hv, Pi.smul_apply, smul_eq_mul, smul_eq_mul, mul_assoc]
 
-/-- The tensor vanishes when its `j`-th coordinate does. -/
+/-- The tensor vanishes when its {lean}`j`-th coordinate does. -/
 @[simp]
 theorem L2piMul_update_zero (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) :
     L2piMul (Function.update F j 0) = 0 := by
@@ -155,7 +168,7 @@ end NormedCommRing
 
 variable [RCLike 𝕜]
 
-/-- **The tensor inner-product identity, `Fintype`-indexed.** The inner product of two pointwise
+/-- *The tensor inner-product identity, {name}`Fintype`-indexed.* The inner product of two pointwise
 products factors as the product of the coordinatewise inner products. -/
 @[simp]
 theorem inner_L2piMul (F G : ∀ i, Lp 𝕜 2 (μ i)) :
@@ -173,8 +186,9 @@ theorem inner_L2piMul (F G : ∀ i, Lp 𝕜 2 (μ i)) :
     _ = ∏ i, inner 𝕜 (F i) (G i) :=
           Finset.prod_congr rfl fun i _ => (L2.inner_def _ _).symm
 
-/-- **Orthonormality of the tensor family, `Fintype`-indexed.** Coordinatewise orthonormal families
-multiply to an orthonormal family of `L²(Measure.pi μ)`, indexed by the dependent function type. -/
+/-- *Orthonormality of the tensor family, {name}`Fintype`-indexed.* Coordinatewise orthonormal
+families multiply to an orthonormal family of $`L^2(\operatorname{Measure.pi}\,\mu)`, indexed by the
+dependent function type. -/
 theorem orthonormal_L2piMul {κ : ι → Type*} {b : ∀ i, κ i → Lp 𝕜 2 (μ i)}
     (hb : ∀ i, Orthonormal 𝕜 (b i)) :
     Orthonormal 𝕜 (fun k : ∀ i, κ i => L2piMul (fun i => b i (k i))) := by
@@ -193,13 +207,13 @@ section Slot
 
 variable [DecidableEq ι]
 
-/-- The norm of a tensor with its `j`-th coordinate replaced. -/
+/-- The norm of a tensor with its {lean}`j`-th coordinate replaced. -/
 theorem norm_L2piMul_update (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (v : Lp 𝕜 2 (μ j)) :
     ‖L2piMul (Function.update F j v)‖ = (∏ i ∈ Finset.univ.erase j, ‖F i‖) * ‖v‖ := by
   rw [norm_L2piMul, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), Function.update_self, mul_comm]
   simp +contextual [Finset.prod_congr rfl, Function.update_of_ne]
 
-/-- Tensoring with all coordinates but `j` held fixed, as a continuous linear map. -/
+/-- Tensoring with all coordinates but {lean}`j` held fixed, as a continuous linear map. -/
 noncomputable def L2piMulSlot (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) :
     Lp 𝕜 2 (μ j) →L[𝕜] Lp 𝕜 2 (Measure.pi μ) :=
   LinearMap.mkContinuous
@@ -208,7 +222,7 @@ noncomputable def L2piMulSlot (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) :
       map_smul' := fun c v => L2piMul_update_smul j F c v }
     (∏ i ∈ Finset.univ.erase j, ‖F i‖) fun v => le_of_eq (norm_L2piMul_update j F v)
 
-/-- `L2piMulSlot` applies as the tensor. -/
+/-- {name}`L2piMulSlot` applies as the tensor. -/
 @[simp]
 theorem L2piMulSlot_apply (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (v : Lp 𝕜 2 (μ j)) :
     L2piMulSlot j F v = L2piMul (Function.update F j v) :=
@@ -216,8 +230,8 @@ theorem L2piMulSlot_apply (j : ι) (F : ∀ i, Lp 𝕜 2 (μ i)) (v : Lp 𝕜 2 
 
 end Slot
 
-/-- **Basis tensors detect all tensors.** A vector orthogonal to every tensor built from
-coordinatewise Hilbert bases is orthogonal to *every* elementary tensor. -/
+/-- *Basis tensors detect all tensors.* A vector orthogonal to every tensor built from
+coordinatewise Hilbert bases is orthogonal to _every_ elementary tensor. -/
 theorem inner_L2piMul_eq_zero_of_forall_basis {κ : ι → Type*}
     (b : ∀ i, HilbertBasis (κ i) 𝕜 (Lp 𝕜 2 (μ i))) {h : Lp 𝕜 2 (Measure.pi μ)}
     (hz : ∀ k : ∀ i, κ i, inner 𝕜 h (L2piMul (fun i => b i (k i))) = 0)
@@ -270,8 +284,8 @@ theorem setIntegral_pi_eq_zero_of_forall_inner {h : Lp 𝕜 2 (Measure.pi μ)}
     _ = inner 𝕜 (L2piMul F) h := (L2.inner_def _ _).symm
     _ = 0 := hz F
 
-/-- Orthogonality to every elementary tensor makes the integral of `h` vanish on the intersection
-of any measurable set with a product box of spanning sets. -/
+/-- Orthogonality to every elementary tensor makes the integral of {lean}`h` vanish on the
+intersection of any measurable set with a product box of spanning sets. -/
 private theorem setIntegral_inter_univ_pi_spanningSets_eq_zero {h : Lp 𝕜 2 (Measure.pi μ)}
     (hz : ∀ F : ∀ i, Lp 𝕜 2 (μ i), inner 𝕜 (L2piMul F) h = 0) {u : Set (∀ i, α i)}
     (hu : MeasurableSet u) (n : ℕ) :
@@ -317,8 +331,8 @@ theorem setIntegral_eq_zero_of_forall_inner_pi {h : Lp 𝕜 2 (Measure.pi μ)}
   simp only [setIntegral_inter_univ_pi_spanningSets_eq_zero hz hu] at htend
   exact tendsto_nhds_unique htend tendsto_const_nhds
 
-/-- **Completeness of the tensor family.** The tensors built from coordinatewise Hilbert bases have
-trivial orthogonal complement in `L²(Measure.pi μ)`. -/
+/-- *Completeness of the tensor family.* The tensors built from coordinatewise Hilbert bases have
+trivial orthogonal complement in $`L^2(\operatorname{Measure.pi}\,\mu)`. -/
 theorem orthogonal_span_range_L2piMul_eq_bot {κ : ι → Type*}
     (b : ∀ i, HilbertBasis (κ i) 𝕜 (Lp 𝕜 2 (μ i))) :
     (Submodule.span 𝕜 (Set.range fun k : ∀ i, κ i => L2piMul fun i => b i (k i)))ᗮ = ⊥ := by
@@ -336,14 +350,16 @@ theorem orthogonal_span_range_L2piMul_eq_bot {κ : ι → Type*}
   rw [Lp.ext_iff]
   exact hae.trans (Lp.coeFn_zero 𝕜 2 (Measure.pi μ)).symm
 
-/-- **The `Fintype`-indexed product Hilbert basis.** Pointwise products of coordinatewise Hilbert
-bases form a Hilbert basis of `L²(Measure.pi μ)`, indexed by the dependent function type. -/
+/-- *The {name}`Fintype`-indexed product Hilbert basis.* Pointwise products of coordinatewise
+Hilbert bases form a Hilbert basis of $`L^2(\operatorname{Measure.pi}\,\mu)`, indexed by the
+dependent function type. -/
 noncomputable def piHilbertBasis {κ : ι → Type*} (b : ∀ i, HilbertBasis (κ i) 𝕜 (Lp 𝕜 2 (μ i))) :
     HilbertBasis (∀ i, κ i) 𝕜 (Lp 𝕜 2 (Measure.pi μ)) :=
   HilbertBasis.mkOfOrthogonalEqBot (orthonormal_L2piMul fun i => (b i).orthonormal)
     (orthogonal_span_range_L2piMul_eq_bot b)
 
-/-- The `k`-th vector of `piHilbertBasis` is the tensor of the `k i`-th basis vectors. -/
+/-- The {lean}`k`-th vector of {name}`piHilbertBasis` is the tensor of the $`k_i`-th basis vectors.
+-/
 @[simp]
 theorem piHilbertBasis_apply {κ : ι → Type*}
     (b : ∀ i, HilbertBasis (κ i) 𝕜 (Lp 𝕜 2 (μ i))) (k : ∀ i, κ i) :
@@ -360,16 +376,17 @@ theorem piHilbertBasis_repr_L2piMul {κ : ι → Type*}
   rw [HilbertBasis.repr_apply_apply, piHilbertBasis_apply, inner_L2piMul]
   exact Finset.prod_congr rfl fun i _ => (HilbertBasis.repr_apply_apply (b i) (F i) (k i)).symm
 
-/-- The `k`-th vector of `piHilbertBasis` is a.e. the pointwise product `∏ i, b i (k i)`. -/
+/-- The {lean}`k`-th vector of {name}`piHilbertBasis` is a.e. the pointwise product
+$`\prod_i b_i(k_i)`. -/
 theorem coeFn_piHilbertBasis {κ : ι → Type*}
     (b : ∀ i, HilbertBasis (κ i) 𝕜 (Lp 𝕜 2 (μ i))) (k : ∀ i, κ i) :
     ⇑(piHilbertBasis b k) =ᵐ[Measure.pi μ] fun x : ∀ i, α i => ∏ i, b i (k i) (x i) := by
   rw [piHilbertBasis_apply]
   exact coeFn_L2piMul _
 
-/-- If each coordinate basis vector `b i (k i)` is a.e. equal to a function `f i`, then the `k`-th
-vector of `piHilbertBasis` is a.e. the pointwise product `∏ i, f i`, by
-`MeasureTheory.Measure.ae_eq_pi`. -/
+/-- If each coordinate basis vector $`b_i(k_i)` is a.e. equal to a function $`f_i`, then the
+{lean}`k`-th vector of {name}`piHilbertBasis` is a.e. the pointwise product $`\prod_i f_i`, by
+{name}`MeasureTheory.Measure.ae_eq_pi`. -/
 theorem coeFn_piHilbertBasis_of_ae_eq {κ : ι → Type*}
     (b : ∀ i, HilbertBasis (κ i) 𝕜 (Lp 𝕜 2 (μ i))) {k : ∀ i, κ i} {f : ∀ i, α i → 𝕜}
     (hf : ∀ i, ⇑(b i (k i)) =ᵐ[μ i] f i) :

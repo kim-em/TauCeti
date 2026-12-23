@@ -10,26 +10,30 @@ public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 public import TauCeti.LinearAlgebra.Eigenspace.ContinuousLinearMap
 import Mathlib.Analysis.InnerProductSpace.MeanErgodic
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean ergodic theorems for a contraction
 
-For a continuous linear map `T` of norm at most `1` on a Hilbert space and a scalar `c` of modulus
-`1`, the twisted averages `N⁻¹ ∑_{n < N} c⁻ⁿ Tⁿ x` converge to the orthogonal projection of `x`
-onto the eigenspace `ker (T - c)`
-(`ContinuousLinearMap.tendsto_twistedAverage_starProjection_eigenspace`). This is Mathlib's von
-Neumann mean ergodic theorem `ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection`
-applied to the contraction `c⁻¹ T`, whose fixed points are the eigenvectors of `T` for `c`.
+For a continuous linear map $`T` of norm at most $`1` on a Hilbert space and a scalar $`c` of
+modulus $`1`, the twisted averages $`N^{-1} \sum_{n < N} c^{-n} T^n x` converge to the orthogonal
+projection of $`x` onto the eigenspace $`\ker (T - c)`
+({forward}`ContinuousLinearMap.tendsto_twistedAverage_starProjection_eigenspace`). This is Mathlib's
+von Neumann mean ergodic theorem
+{name}`ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection` applied to the contraction
+$`c^{-1} T`, whose fixed points are the eigenvectors of $`T` for $`c`.
 
 Subtracting the mean ergodic theorem from the identity, the Cesàro means
-`N⁻¹ ∑_{k < N} (1 - T ^ k)` of a contraction `T` converge strongly to the orthogonal projection onto
-the orthogonal complement of the fixed vectors of `T`
-(`ContinuousLinearMap.tendsto_cesaro_one_sub_pow`), and they have norm at most `2`
-(`ContinuousLinearMap.norm_cesaro_one_sub_pow_le`).
+$`N^{-1} \sum_{k < N} (1 - T^k)` of a contraction $`T` converge strongly to the orthogonal
+projection onto the orthogonal complement of the fixed vectors of $`T`
+({forward}`ContinuousLinearMap.tendsto_cesaro_one_sub_pow`), and they have norm at most $`2`
+({forward}`ContinuousLinearMap.norm_cesaro_one_sub_pow_le`).
 
 ## References
 
-* J. von Neumann, *Proof of the quasi-ergodic hypothesis*, Proc. Natl. Acad. Sci. USA 18 (1932),
+* J. von Neumann, _Proof of the quasi-ergodic hypothesis_, Proc. Natl. Acad. Sci. USA 18 (1932),
   70–82.
 -/
 
@@ -42,10 +46,10 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
 
-/-- **Twisted mean ergodic theorem** for a contraction. For a continuous linear map `T` of norm at
-most `1` on a Hilbert space and a scalar `c` of modulus `1`, the twisted averages
-`N⁻¹ ∑_{n < N} c⁻ⁿ Tⁿ x` converge to the orthogonal projection of `x` onto the eigenspace of `T`
-for `c`. -/
+/-- *Twisted mean ergodic theorem* for a contraction. For a continuous linear map {lean}`T` of norm
+at most $`1` on a Hilbert space and a scalar {lean}`c` of modulus $`1`, the twisted averages
+$`N^{-1} \sum_{n < N} c^{-n} T^n x` converge to the orthogonal projection of {lean}`x` onto the
+eigenspace of {lean}`T` for {lean}`c`. -/
 theorem tendsto_twistedAverage_starProjection_eigenspace (T : E →L[𝕜] E) (hT : ‖T‖ ≤ 1) {c : 𝕜}
     (hc : ‖c‖ = 1) (x : E) :
     Tendsto (fun N : ℕ ↦ (N : 𝕜)⁻¹ • ∑ n ∈ range N, c⁻¹ ^ n • (T ^ n) x) atTop
@@ -66,7 +70,8 @@ theorem tendsto_twistedAverage_starProjection_eigenspace (T : E →L[𝕜] E) (h
   simp only [birkhoffAverage, birkhoffSum, _root_.id, ← pow_apply_eq_iterate, smul_pow, smul_apply]
 
 omit [InnerProductSpace 𝕜 E] [CompleteSpace E] in
-/-- For a contraction `T`, the Cesàro means `N⁻¹ ∑_{k < N} (1 - T ^ k)` have norm at most `2`. -/
+/-- For a contraction {lean}`T`, the Cesàro means $`N^{-1} \sum_{k < N} (1 - T^k)` have norm at most
+$`2`. -/
 theorem norm_cesaro_one_sub_pow_le [NormedSpace 𝕜 E] (T : E →L[𝕜] E) (hT : ‖T‖ ≤ 1) (N : ℕ) :
     ‖(N : 𝕜)⁻¹ • ∑ k ∈ range N, (1 - T ^ k)‖ ≤ 2 := by
   have hk : ∀ k, ‖1 - T ^ k‖ ≤ 2 := fun k ↦ by
@@ -82,10 +87,10 @@ theorem norm_cesaro_one_sub_pow_le [NormedSpace 𝕜 E] (T : E →L[𝕜] E) (hT
   refine (norm_sum_le _ _).trans ?_
   simpa [mul_comm] using sum_le_sum fun k (_ : k ∈ range N) ↦ hk k
 
-/-- For a contraction `T`, the Cesàro means `N⁻¹ ∑_{k < N} (1 - T ^ k)` converge strongly to the
-orthogonal projection onto the orthogonal complement of the fixed vectors of `T`. This is the mean
-ergodic theorem `ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection` subtracted
-from the identity. -/
+/-- For a contraction {lean}`T`, the Cesàro means $`N^{-1} \sum_{k < N} (1 - T^k)` converge strongly
+to the orthogonal projection onto the orthogonal complement of the fixed vectors of {lean}`T`. This
+is the mean ergodic theorem {name}`ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection`
+subtracted from the identity. -/
 theorem tendsto_cesaro_one_sub_pow (T : E →L[𝕜] E) (hT : ‖T‖ ≤ 1) (x : E) :
     Tendsto (fun N : ℕ ↦ ((N : 𝕜)⁻¹ • ∑ k ∈ range N, (1 - T ^ k)) x) atTop
       (𝓝 ((T.eqLocus (1 : E →L[𝕜] E))ᗮ.starProjection x)) := by

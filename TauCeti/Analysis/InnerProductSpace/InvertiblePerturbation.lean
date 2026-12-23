@@ -8,19 +8,23 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.InnerProductSpace.OperatorIdentities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perturbations of scalar multiples of unitaries
 
-An operator `T` between Hilbert spaces with `T† T = T T† = c` for a real scalar `c > 0` is `√c`
-times a unitary: it multiplies norms by `√c` and is onto. Every operator within `√c` of `T` in
-operator norm is therefore invertible, by the perturbation criterion
-`ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt`.
+An operator $`T` between Hilbert spaces with $`T^\dagger T = T T^\dagger = c` for a real scalar
+$`c > 0` is $`\sqrt{c}` times a unitary: it multiplies norms by $`\sqrt{c}` and is onto. Every
+operator within $`\sqrt{c}` of $`T` in operator norm is therefore invertible, by the perturbation
+criterion {name}`ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt`.
 
 ## Main statements
 
-* `ContinuousLinearMap.isInvertible_of_norm_sub_lt_sqrt`: if `T† T = T T† = c` for a real scalar
-  `c`, every operator within `√c` of `T` is invertible.
+* {forward}`ContinuousLinearMap.isInvertible_of_norm_sub_lt_sqrt`: if
+  $`T^\dagger T = T T^\dagger = c` for a real scalar $`c`, every operator within $`\sqrt{c}` of $`T`
+  is invertible.
 -/
 
 public section
@@ -32,9 +36,10 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Operators close to a scalar multiple of a unitary are invertible.** If `T† T = T T† = c` for
-a real scalar `c`, then every operator within `√c` of `T` in operator norm is invertible. The
-hypothesis `‖S - T‖ < √c` forces `c > 0`, so `T` multiplies norms by `√c` and is onto. -/
+/-- *Operators close to a scalar multiple of a unitary are invertible.* If
+$`T^\dagger T = T T^\dagger = c` for a real scalar {lean}`c`, then every operator within $`\sqrt{c}`
+of {lean}`T` in operator norm is invertible. The hypothesis $`\|S - T\| < \sqrt{c}` forces $`c > 0`,
+so {lean}`T` multiplies norms by $`\sqrt{c}` and is onto. -/
 theorem isInvertible_of_norm_sub_lt_sqrt {T S : E →L[𝕜] F} {c : ℝ}
     (hT : T.adjoint ∘L T = (c : 𝕜) • 1) (hT' : T ∘L T.adjoint = (c : 𝕜) • 1)
     (hS : ‖S - T‖ < √c) : S.IsInvertible := by

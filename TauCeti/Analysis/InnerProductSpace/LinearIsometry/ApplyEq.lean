@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear isometries sending a vector to a vector of the same norm
 
 Two finite-dimensional real inner product spaces of the same dimension are linearly isometric,
-through `OrthonormalBasis.equiv` applied to their standard orthonormal bases. Composing with the
-reflection in the hyperplane orthogonal to a difference of two vectors of the same norm
-(`Submodule.reflection_sub`), such an isometry can be chosen to send any prescribed vector to any
-prescribed vector of the same norm (`TauCeti.exists_linearIsometryEquiv_apply_eq`). For instance,
-a two-dimensional real inner product space is identified with `ℂ` by a linear isometry sending a
-given vector to the negative real axis. A nonzero real continuous linear functional can likewise
-be made positive on a prescribed nonzero direction after changing coordinates by a linear isometry
-(`ContinuousLinearMap.exists_linearIsometryEquiv_pos_symm_apply`).
+through {name}`OrthonormalBasis.equiv` applied to their standard orthonormal bases. Composing with
+the reflection in the hyperplane orthogonal to a difference of two vectors of the same norm
+({name}`Submodule.reflection_sub`), such an isometry can be chosen to send any prescribed vector to
+any prescribed vector of the same norm ({forward}`TauCeti.exists_linearIsometryEquiv_apply_eq`). For
+instance, a two-dimensional real inner product space is identified with $`\mathbb{C}` by a linear
+isometry sending a given vector to the negative real axis. A nonzero real continuous linear
+functional can likewise be made positive on a prescribed nonzero direction after changing
+coordinates by a linear isometry
+({forward}`ContinuousLinearMap.exists_linearIsometryEquiv_pos_symm_apply`).
 -/
 
 public section
@@ -32,7 +36,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
 /-- Between finite-dimensional real inner product spaces of the same dimension, there is a linear
-isometry equivalence sending a given vector `v` to any given vector `w` of the same norm. -/
+isometry equivalence sending a given vector {lean}`v` to any given vector {lean}`w` of the same
+norm. -/
 theorem exists_linearIsometryEquiv_apply_eq (h : finrank ℝ E = finrank ℝ F) {v : E} {w : F}
     (hvw : ‖v‖ = ‖w‖) : ∃ L : E ≃ₗᵢ[ℝ] F, L v = w := by
   let l : E ≃ₗᵢ[ℝ] F := (stdOrthonormalBasis ℝ E).equiv (stdOrthonormalBasis ℝ F) (finCongr h)

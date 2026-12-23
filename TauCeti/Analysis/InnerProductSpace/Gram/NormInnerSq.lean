@@ -9,29 +9,36 @@ public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import TauCeti.Analysis.InnerProductSpace.Gram.Rank
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Rank.Hadamard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension bounds from the squared norms of inner products
 
-For a finite family `x` of `n` vectors, consider the real matrix `(‖⟪x i, x j⟫‖ ^ 2)`. If its rows
-are linearly independent, the family lives in a space of dimension `d` with `2 n ≤ d (d + 1)`
-over `ℝ` and `n ≤ d ^ 2` over `ℂ`.
+For a finite family $`x` of $`n` vectors, consider the real matrix
+$`(\lVert\langle x(i), x(j)\rangle\rVert^2)`. If its rows are linearly independent, the family lives
+in a space of dimension $`d` with $`2 n \le d (d + 1)` over $`\mathbb{R}` and $`n \le d^2` over
+$`\mathbb{C}`.
 
-Over `ℝ` the matrix is the entrywise square `G ⊙ G` of the Gram matrix `G`, which has rank at
-most `d` (`Matrix.rank_gram_le`), and an entrywise square of a matrix of rank `r` has rank at most
-`r (r + 1) / 2` (`Matrix.two_mul_rank_hadamard_self_le`). Over `ℂ` its image in `ℂ`
-is the entrywise product `G ⊙ conj G`, of rank at most `d ^ 2` (`Matrix.rank_hadamard_le`).
+Over $`\mathbb{R}` the matrix is the entrywise square $`G \odot G` of the Gram matrix $`G`, which
+has rank at most $`d` ({name}`Matrix.rank_gram_le`), and an entrywise square of a matrix of rank
+$`r` has rank at most $`r(r + 1) / 2` ({name}`Matrix.two_mul_rank_hadamard_self_le`). Over
+$`\mathbb{C}` its image in $`\mathbb{C}` is the entrywise product $`G \odot \operatorname{conj}(G)`,
+of rank at most $`d^2` ({name}`Matrix.rank_hadamard_le`).
 
 These are the linear-algebraic halves of the absolute bounds for equiangular lines.
 
 ## Main results
 
-* `TauCeti.two_mul_card_le_of_linearIndependent_norm_inner_sq`: over `ℝ`, `2 n ≤ d (d + 1)`.
-* `TauCeti.card_le_sq_of_linearIndependent_norm_inner_sq`: over `ℂ`, `n ≤ d ^ 2`.
+* {forward}`TauCeti.two_mul_card_le_of_linearIndependent_norm_inner_sq`: over $`\mathbb{R}`,
+  $`2 n \le d (d + 1)`.
+* {forward}`TauCeti.card_le_sq_of_linearIndependent_norm_inner_sq`: over $`\mathbb{C}`,
+  $`n \le d^2`.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of graphs*, Springer, 2012, Theorem 10.6.1 and
+* A. E. Brouwer, W. H. Haemers, _Spectra of graphs_, Springer, 2012, Theorem 10.6.1 and
   Proposition 10.6.2.
 -/
 
@@ -49,8 +56,9 @@ section Real
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {x : ι → E}
 
-/-- If the rows of the matrix `(‖⟪x i, x j⟫‖ ^ 2)` of a family of `n` vectors in a real inner
-product space of dimension `d` are linearly independent, then `2 n ≤ d (d + 1)`. -/
+/-- If the rows of the matrix $`(\lVert\langle x(i), x(j)\rangle\rVert^2)` of a family of $`n`
+vectors in a real inner product space of dimension $`d` are linearly independent, then
+$`2 n \le d (d + 1)`. -/
 theorem two_mul_card_le_of_linearIndependent_norm_inner_sq
     (hx : LinearIndependent ℝ fun i j => ‖⟪x i, x j⟫_ℝ‖ ^ 2) :
     2 * Fintype.card ι ≤ finrank ℝ E * (finrank ℝ E + 1) := by
@@ -73,8 +81,9 @@ section Complex
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] {x : ι → E}
 
-/-- If the rows of the real matrix `(‖⟪x i, x j⟫‖ ^ 2)` of a family of `n` vectors in a complex
-inner product space of dimension `d` are linearly independent, then `n ≤ d ^ 2`. -/
+/-- If the rows of the real matrix $`(\lVert\langle x(i), x(j)\rangle\rVert^2)` of a family of $`n`
+vectors in a complex inner product space of dimension $`d` are linearly independent, then
+$`n \le d^2`. -/
 theorem card_le_sq_of_linearIndependent_norm_inner_sq
     (hx : LinearIndependent ℝ fun i j => ‖⟪x i, x j⟫_ℂ‖ ^ 2) :
     Fintype.card ι ≤ finrank ℂ E ^ 2 := by

@@ -9,30 +9,35 @@ public import TauCeti.Analysis.Complex.Pick.Herglotz.Finite
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.Basic
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Herglotz measure of a resolvent matrix element
 
-Let `A` be a self-adjoint partial linear map on a complex Hilbert space and `v` a vector. In the
-resolvent convention `(A - z)⁻¹ = -R(z)`, where `R(z) = (z - A)⁻¹` is `LinearPMap.resolvent`, the
-function `F_v(z) = ⟪v, (A - z)⁻¹ v⟫` is the resolvent transform of the diagonal spectral measure
-`μ_v` of `A` (`IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform`). It has nonnegative
-imaginary part on the upper half-plane and `y ‖F_v(i y)‖ ≤ μ_v(ℝ)`, so in every Herglotz
-representation `F_v z = a + b z + ∫ ((t - z)⁻¹ - t / (1 + t ^ 2)) dν(t)` with `ν` of finite
-weighted mass `∫ (1 + t ^ 2)⁻¹ dν < ∞`, the measure `ν` is finite and `F_v` is its resolvent
-transform. By Stieltjes inversion the measure is then `μ_v`
-(`IsSelfAdjoint.eq_spectralPVM_diag_of_eq_subtractedResolventKernel_add`).
+Let $`A` be a self-adjoint partial linear map on a complex Hilbert space and $`v` a vector. In the
+resolvent convention $`(A - z)^{-1} = -R(z)`, where $`R(z) = (z - A)^{-1}` is
+{name}`LinearPMap.resolvent`, the function $`F_v(z) = \langle v, (A - z)^{-1} v \rangle` is the
+resolvent transform of the diagonal spectral measure $`\mu_v` of $`A`
+({name}`IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform`). It has nonnegative
+imaginary part on the upper half-plane and $`y \|F_v(i y)\| \le \mu_v(\mathbb{R})`, so in every
+Herglotz representation
+$`F_v(z) = a + b z + \int \left((t - z)^{-1} - \frac{t}{1 + t^2}\right) d\nu(t)` with $`\nu` of
+finite weighted mass $`\int (1 + t^2)^{-1} \, d\nu < \infty`, the measure $`\nu` is finite and
+$`F_v` is its resolvent transform. By Stieltjes inversion the measure is then $`\mu_v`
+({forward}`IsSelfAdjoint.eq_spectralPVM_diag_of_eq_subtractedResolventKernel_add`).
 
-Polarization then reconstructs the whole spectral measure from these Herglotz measures: if `ν_v`
-is the Herglotz measure of `F_v` for every `v`, then for every Borel set `B`
-`⟪ψ, P_A(B) ξ⟫ = ¼ (ν_(ξ+ψ)(B) + i ν_(ξ+iψ)(B) - ν_(ξ-ψ)(B) - i ν_(ξ-iψ)(B))`
-(`IsSelfAdjoint.inner_spectralPVM_proj_eq_of_eq_subtractedResolventKernel_add`).
+Polarization then reconstructs the whole spectral measure from these Herglotz measures: if $`\nu_v`
+is the Herglotz measure of $`F_v` for every $`v`, then for every Borel set $`B`
+$`\langle \psi, P_A(B) \xi \rangle = \frac{1}{4} \left(\nu_{\xi+\psi}(B) + i \nu_{\xi+i\psi}(B) - \nu_{\xi-\psi}(B) - i \nu_{\xi-i\psi}(B)\right)`
+({forward}`IsSelfAdjoint.inner_spectralPVM_proj_eq_of_eq_subtractedResolventKernel_add`).
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, §3.4, Theorem 3.20 and the discussion of
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, §3.4, Theorem 3.20 and the discussion of
   spectral measures there.
-* N. I. Akhiezer, *The Classical Moment Problem*, §3.1, for Stieltjes inversion.
+* N. I. Akhiezer, _The Classical Moment Problem_, §3.1, for Stieltjes inversion.
 -/
 
 public section
@@ -47,9 +52,11 @@ namespace LinearPMap
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {A : H →ₗ.[ℂ] H}
 
-/-- **The Herglotz measure of a resolvent matrix element is the spectral measure.** If
-`⟪v, (A - z)⁻¹ v⟫ = a + b z + ∫ ((t - z)⁻¹ - t / (1 + t ^ 2)) dν(t)` on the upper half-plane, with
-`ν` of finite weighted mass, then `ν` is the diagonal spectral measure `μ_v` of `A`. -/
+/-- *The Herglotz measure of a resolvent matrix element is the spectral measure.* If
+$`\langle v, (A - z)^{-1} v \rangle = a + b z + \int \left((t - z)^{-1} - \frac{t}{1 + t^2}\right) d\nu(t)`
+on the upper half-plane, with $`\nu` of finite weighted mass, then $`\nu` is the diagonal spectral
+measure $`\mu_v` of {lean}`A`.
+-/
 theorem _root_.IsSelfAdjoint.eq_spectralPVM_diag_of_eq_subtractedResolventKernel_add
     (hA : IsSelfAdjoint A) (v : H) {a b : ℝ} {nu : Measure ℝ}
     (hnu : ∫⁻ t, ENNReal.ofReal (1 + t ^ 2)⁻¹ ∂nu < ⊤)
@@ -70,11 +77,13 @@ theorem _root_.IsSelfAdjoint.eq_spectralPVM_diag_of_eq_subtractedResolventKernel
   have hm := eq_resolventTransform_of_eq_subtractedResolventKernel_add_of_bound hrep hbound
   exact Measure.ext_of_resolventTransform fun z hz ↦ (hm z hz).symm.trans (hF z hz)
 
-/-- **Polarization reconstructs the spectral measure from the Herglotz measures.** If for every
-vector `v` the resolvent matrix element `⟪v, (A - z)⁻¹ v⟫` has a Herglotz representation
-`a v + b v z + ∫ ((t - z)⁻¹ - t / (1 + t ^ 2)) dν_v(t)` on the upper half-plane, with `ν_v` of
-finite weighted mass, then every matrix element of the spectral projection `P_A(B)` is the
-polarization `¼ (ν_(ξ+ψ)(B) + i ν_(ξ+iψ)(B) - ν_(ξ-ψ)(B) - i ν_(ξ-iψ)(B))`. -/
+/-- *Polarization reconstructs the spectral measure from the Herglotz measures.* If for every vector
+$`v` the resolvent matrix element $`\langle v, (A - z)^{-1} v \rangle` has a Herglotz representation
+$`a(v) + b(v) z + \int \left((t - z)^{-1} - \frac{t}{1 + t^2}\right) d\nu_v(t)` on the upper
+half-plane, with $`\nu_v` of finite weighted mass, then every matrix element of the spectral
+projection $`P_A(B)` is the polarization
+$`\frac{1}{4} \left(\nu_{\xi+\psi}(B) + i \nu_{\xi+i\psi}(B) - \nu_{\xi-\psi}(B) - i \nu_{\xi-i\psi}(B)\right)`.
+-/
 theorem _root_.IsSelfAdjoint.inner_spectralPVM_proj_eq_of_eq_subtractedResolventKernel_add
     (hA : IsSelfAdjoint A) {a b : H → ℝ} {nu : H → Measure ℝ}
     (hnu : ∀ v, ∫⁻ t, ENNReal.ofReal (1 + t ^ 2)⁻¹ ∂nu v < ⊤)

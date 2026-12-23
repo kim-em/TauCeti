@@ -7,35 +7,44 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Trace
 import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.ProjectionBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Near isometries in mean square
 
-A linear map `A : S → T` out of a finite-dimensional inner product space is a *near isometry with
-error `ε`* if on every subspace `U ⊆ S` its squared Hilbert–Schmidt norm `‖A pr_U‖²` is at least
-`dim U - ε dim S`. Here `‖·‖` is the Frobenius (Hilbert–Schmidt) seminorm
-`TauCeti.UnitarilyInvariantSeminorm.frobenius` and `pr_U` is the orthogonal projection onto `U`.
-An isometry is a near isometry with error `0`. The notion only asks that `A` loses little of the
-squared length of an orthonormal basis of each subspace, on average over the basis.
+A linear map $`A : S \to T` out of a finite-dimensional inner product space is a *near isometry with
+error $`\varepsilon`* if on every subspace $`U \subseteq S` its squared Hilbert–Schmidt norm
+$`\|A\, pr_U\|^2` is at least $`\dim U - \varepsilon \dim S`. Here $`\|\cdot\|` is the Frobenius
+(Hilbert–Schmidt) seminorm {name}`TauCeti.UnitarilyInvariantSeminorm.frobenius` and $`pr_U` is the
+orthogonal projection onto $`U`. An isometry is a near isometry with error $`0`. The notion only
+asks that $`A` loses little of the squared length of an orthonormal basis of each subspace, on
+average over the basis.
 
 ## Main definitions and results
 
-* `LinearMap.IsNearIsometry A ε`: `A` is a near isometry with error `ε`.
-* `LinearMap.isNearIsometry_of_sq_frobenius_le`: if `‖A† A - 1‖² ≤ ε² dim S` with `ε ≥ 0`, then `A`
-  is a near isometry with error `ε`.
-* `LinearMap.IsNearIsometry.comp_of_isSymmetricProjection`: if `pr` is an orthogonal projection of
-  the target with `‖(1 - pr) A‖² ≤ δ dim S`, then `pr A` is a near isometry with error `ε + δ`.
+* {forward}`LinearMap.IsNearIsometry` applied to $`A` and $`ε`: $`A` is a near isometry with error
+  $`\varepsilon`.
+* {forward}`LinearMap.isNearIsometry_of_sq_frobenius_le`: if
+  $`\|A^\dagger A - 1\|^2 \le \varepsilon^2 \dim S` with $`\varepsilon \ge 0`, then $`A` is a near
+  isometry with error $`\varepsilon`.
+* {forward}`LinearMap.IsNearIsometry.comp_of_isSymmetricProjection`: if $`\operatorname{pr}` is an
+  orthogonal projection of the target with $`\|(1 - \operatorname{pr}) A\|^2 \le \delta \dim S`,
+  then $`\operatorname{pr}(A)` is a near isometry with error $`\varepsilon + \delta`.
 
 ## References
 
-These results are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic PBC), file `src/New/Spanning/SecondMoment/FewTranslates.lean`
-(`New.IsNearIsometry`, `New.isNearIsometry_of_hilbertSchmidtNorm_le`,
-`New.IsNearIsometry.proj_comp`, `New.hilbertSchmidtNorm_one_sub_mul_comp_sq_le`), where they are
-stated over `ℂ` with a Hilbert–Schmidt norm of its own; here they are stated over any `RCLike`
-field with Tau Ceti's Frobenius seminorm. The underlying idea, rank bounds from second moments of
-frames, goes back to L. R. Welch, *Lower bounds on the maximum cross correlation of signals*,
-IEEE Trans. Inform. Theory 20 (1974), 397–399.
+These results are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic PBC), file
+[src/New/Spanning/SecondMoment/FewTranslates.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/New/Spanning/SecondMoment/FewTranslates.lean)
+(the source's definition of a near isometry, its criterion for near isometries from a
+Hilbert–Schmidt norm bound, its lemma on composing a near isometry with a projection, its auxiliary
+Hilbert–Schmidt bound for the complementary projection), where they are stated over $`\mathbb{C}`
+with a Hilbert–Schmidt norm of its own; here they are stated over any {name}`RCLike` field with Tau
+Ceti's Frobenius seminorm. The underlying idea, rank bounds from second moments of frames, goes back
+to L. R. Welch, _Lower bounds on the maximum cross correlation of signals_, IEEE Trans. Inform.
+Theory 20 (1974), 397–399.
 -/
 
 public section
@@ -50,8 +59,10 @@ variable {𝕜 S T : Type*} [RCLike 𝕜]
   [NormedAddCommGroup S] [InnerProductSpace 𝕜 S] [FiniteDimensional 𝕜 S]
   [NormedAddCommGroup T] [InnerProductSpace 𝕜 T]
 
-/-- `A` is a *near isometry with error `ε`*: on every subspace `U` of the source, the squared
-Frobenius (Hilbert–Schmidt) seminorm `‖A pr_U‖²` is at least `dim U - ε dim S`. -/
+/-- {lean}`A` is a _near isometry with error {lean}`ε`_: on every subspace $`U` of the source, the
+squared Frobenius (Hilbert–Schmidt) seminorm $`\|A\, pr_U\|^2` is at least
+$`\dim U - \varepsilon \dim S`.
+-/
 def IsNearIsometry (A : S →ₗ[𝕜] T) (ε : ℝ) : Prop :=
   ∀ U : Submodule 𝕜 S, (finrank 𝕜 U : ℝ) - ε * finrank 𝕜 S ≤
     UnitarilyInvariantSeminorm.frobenius 𝕜 S T (A ∘ₗ (U.starProjection : S →ₗ[𝕜] S)) ^ 2
@@ -61,7 +72,7 @@ theorem isNearIsometry_iff {A : S →ₗ[𝕜] T} {ε : ℝ} :
       UnitarilyInvariantSeminorm.frobenius 𝕜 S T (A ∘ₗ (U.starProjection : S →ₗ[𝕜] S)) ^ 2 :=
   Iff.rfl
 
-/-- A near isometry with error `ε` is one with any larger error. -/
+/-- A near isometry with error {lean}`ε` is one with any larger error. -/
 theorem IsNearIsometry.mono {A : S →ₗ[𝕜] T} {ε ε' : ℝ} (hA : A.IsNearIsometry ε) (h : ε ≤ ε') :
     A.IsNearIsometry ε' :=
   fun U ↦ le_trans (by gcongr) (hA U)
@@ -75,7 +86,7 @@ theorem IsNearIsometry.linearIsometry_comp {G : Type*} [NormedAddCommGroup G]
   rw [comp_assoc, frobenius_linearIsometry_comp]
   exact hA U
 
-/-- A near isometry `A` with error `ε < 1` out of a nonzero space is not zero. -/
+/-- A near isometry {lean}`A` with error $`\varepsilon < 1` out of a nonzero space is not zero. -/
 theorem IsNearIsometry.ne_zero [Nontrivial S] {A : S →ₗ[𝕜] T} {ε : ℝ} (hA : A.IsNearIsometry ε)
     (hε : ε < 1) : A ≠ 0 := by
   -- The case `U = S` reads `(1 - ε) dim S ≤ ‖A‖²`.
@@ -87,8 +98,8 @@ theorem IsNearIsometry.ne_zero [Nontrivial S] {A : S →ₗ[𝕜] T} {ε : ℝ} 
 
 variable [FiniteDimensional 𝕜 T]
 
-/-- **Near isometries from a small defect.** If `‖A† A - 1‖² ≤ ε² dim S` with `ε ≥ 0`, then `A` is a
-near isometry with error `ε`. -/
+/-- *Near isometries from a small defect.* If $`\|A^\dagger A - 1\|^2 \le \varepsilon^2 \dim S` with
+$`\varepsilon \ge 0`, then {lean}`A` is a near isometry with error {lean}`ε`. -/
 theorem isNearIsometry_of_sq_frobenius_le {A : S →ₗ[𝕜] T} {ε : ℝ} (hε : 0 ≤ ε)
     (h : UnitarilyInvariantSeminorm.frobenius 𝕜 S S (A.adjoint ∘ₗ A - 1) ^ 2 ≤
       ε ^ 2 * finrank 𝕜 S) :
@@ -107,9 +118,10 @@ theorem isNearIsometry_of_sq_frobenius_le {A : S →ₗ[𝕜] T} {ε : ℝ} (hε
       _ = (ε * finrank 𝕜 S) ^ 2 := by ring
   linarith [(abs_le.1 (A.abs_sq_frobenius_comp_starProjection_sub_finrank_le U)).1]
 
-/-- **Projecting a near isometry.** If `A` is a near isometry with error `ε` and the orthogonal
-projection `pr` of the target misses at most `δ dim S` of the squared Frobenius seminorm of `A`,
-that is `‖(1 - pr) A‖² ≤ δ dim S`, then `pr A` is a near isometry with error `ε + δ`. -/
+/-- *Projecting a near isometry.* If {lean}`A` is a near isometry with error {lean}`ε` and the
+orthogonal projection {lean}`pr` of the target misses at most $`\delta \dim S` of the squared
+Frobenius seminorm of {lean}`A`, that is $`\|(1 - \operatorname{pr}) A\|^2 \le \delta \dim S`, then
+$`\operatorname{pr}(A)` is a near isometry with error $`\varepsilon + \delta`. -/
 theorem IsNearIsometry.comp_of_isSymmetricProjection {A : S →ₗ[𝕜] T} {ε δ : ℝ}
     (hA : A.IsNearIsometry ε) {pr : T →ₗ[𝕜] T} (hpr : pr.IsSymmetricProjection)
     (h_rest : UnitarilyInvariantSeminorm.frobenius 𝕜 S T ((1 - pr) ∘ₗ A) ^ 2 ≤

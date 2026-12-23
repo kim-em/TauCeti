@@ -8,57 +8,62 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.SemicontinuousSubharmonic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Mollification
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local integrability and ball means of upper semicontinuous subharmonic functions
 
-Let `E` be a finite-dimensional real inner product space with its volume measure, `U ⊆ E` open,
-and `u : E → EReal` subharmonic on `U` in the sense of `TauCeti.ESubharmonicOn` (upper
-semicontinuous, never `⊤`, with the sub-mean-value inequality on spheres). Then:
+Let $`E` be a finite-dimensional real inner product space with its volume measure, $`U \subseteq E`
+open, and $`u : E \to \overline{\mathbb{R}}` subharmonic on $`U` in the sense of
+{name}`TauCeti.ESubharmonicOn` (upper semicontinuous, never $`\top`, with the sub-mean-value
+inequality on spheres). Then:
 
-* `TauCeti.ESubharmonicOn.locallyIntegrableOn`: the real part of `u` is locally integrable on `U`;
-* `TauCeti.ESubharmonicOn.le_setAverage_toReal`: `u x` is at most the Lebesgue average of `u` over
-  every ball `B(x, r)` whose closure lies in `U` (this one needs no hypothesis on `U`), and
-  `TauCeti.ESubharmonicOn.ae_toReal_le_setAverage_toReal` is the resulting sub-mean-value property
-  of the real part of `u` almost everywhere;
-* `TauCeti.ESubharmonicOn.setAverage_toReal_le_setAverage_toReal` and
-  `TauCeti.ESubharmonicOn.monotoneOn_setAverage_toReal`: these averages are nondecreasing in the
-  radius.
+* {forward}`TauCeti.ESubharmonicOn.locallyIntegrableOn`: the real part of $`u` is locally integrable
+  on $`U`;
+* {forward}`TauCeti.ESubharmonicOn.le_setAverage_toReal`: $`u(x)` is at most the Lebesgue average of
+  $`u` over every ball $`B(x, r)` whose closure lies in $`U` (this one needs no hypothesis on $`U`),
+  and {forward}`TauCeti.ESubharmonicOn.ae_toReal_le_setAverage_toReal` is the resulting
+  sub-mean-value property of the real part of $`u` almost everywhere;
+* {forward}`TauCeti.ESubharmonicOn.setAverage_toReal_le_setAverage_toReal` and
+  {forward}`TauCeti.ESubharmonicOn.monotoneOn_setAverage_toReal`: these averages are nondecreasing
+  in the radius.
 
-Suppose moreover that `u` is finite somewhere on each connected component of `U`; on a
-preconnected `U` this says that `u` is not identically `⊥`. Then:
+Suppose moreover that $`u` is finite somewhere on each connected component of $`U`; on a
+preconnected $`U` this says that $`u` is not identically $`\bot`. Then:
 
-* `TauCeti.ESubharmonicOn.ae_ne_bot`: the set `{u = ⊥}` is null in `U`. Without this hypothesis,
-  `TauCeti.ESubharmonicOn.ae_ne_bot_of_exists_ne_bot` says the same of the union of the components
-  where `u` is finite somewhere.
+* {forward}`TauCeti.ESubharmonicOn.ae_ne_bot`: the set $`\{u = \bot\}` is null in $`U`. Without this
+  hypothesis, {forward}`TauCeti.ESubharmonicOn.ae_ne_bot_of_exists_ne_bot` says the same of the
+  union of the components where $`u` is finite somewhere.
 
-At a single point `x`, only the connected component of `x` in `U` matters: if `u` is finite
+At a single point $`x`, only the connected component of $`x` in $`U` matters: if $`u` is finite
 somewhere on it, then
 
-* `TauCeti.ESubharmonicOn.erealIntegral_ball_eq_setIntegral_toReal`: the extended-real integral of
-  `u` over a ball `B(x, r)` whose closure lies in `U` is the Lebesgue integral of its real part, so
-  in particular it is finite;
-* `TauCeti.ESubharmonicOn.tendsto_setAverage_toReal`: the ball averages tend to `u x` as the radius
-  tends to `0`, also when `u x = ⊥`.
+* {forward}`TauCeti.ESubharmonicOn.erealIntegral_ball_eq_setIntegral_toReal`: the extended-real
+  integral of $`u` over a ball $`B(x, r)` whose closure lies in $`U` is the Lebesgue integral of its
+  real part, so in particular it is finite;
+* {forward}`TauCeti.ESubharmonicOn.tendsto_setAverage_toReal`: the ball averages tend to $`u(x)` as
+  the radius tends to $`0`, also when $`u x = \bot`.
 
-All of these come from the superharmonic function `-u`
-(`TauCeti.ESubharmonicOn.isSuperharmonicOn_neg`), applied on each connected component of `U`
-where `u` is finite somewhere; on the other components `u` is `⊥` and its real part vanishes.
+All of these come from the superharmonic function $`-u`
+({name}`TauCeti.ESubharmonicOn.isSuperharmonicOn_neg`), applied on each connected component of $`U`
+where $`u` is finite somewhere; on the other components $`u` is $`\bot` and its real part vanishes.
 Local integrability, finiteness almost everywhere and the limit of the ball means are those of
-`TauCeti.IsSuperharmonicOn`, and the monotonicity of the means is that of functions with the
+{name}`TauCeti.IsSuperharmonicOn`, and the monotonicity of the means is that of functions with the
 sub-mean-value property almost everywhere
-(`TauCeti.setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball`), which applies to the real
-part of `u`.
+({name}`TauCeti.setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball`), which applies to the
+real part of $`u`.
 
-The hypotheses on the components cannot be dropped: the function equal to `0` on one ball and to
-`⊥` on a disjoint one is subharmonic on their union, not `⊥` everywhere, and not finite almost
-everywhere
-(`TauCeti.Examples.DisjointBalls.eSubharmonicOn_and_ne_bot_and_not_ae_ne_bot_indicator_ball`);
-at the centre of the second ball its ball integrals are `⊥` and its ball averages are `0`.
+The hypotheses on the components cannot be dropped: the function equal to $`0` on one ball and to
+$`\bot` on a disjoint one is subharmonic on their union, not $`\bot` everywhere, and not finite
+almost everywhere
+({name (scope := "TauCeti.Examples.Analysis.InnerProductSpace.Harmonic.DisjointBalls")}`TauCeti.Examples.DisjointBalls.eSubharmonicOn_and_ne_bot_and_not_ae_ne_bot_indicator_ball`);
+at the centre of the second ball its ball integrals are $`\bot` and its ball averages are $`0`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, Theorem 4.17 (local
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, Theorem 4.17 (local
   integrability) and Theorem 4.18 (monotone means).
 -/
 
@@ -72,16 +77,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {u : E → EReal} {U : Set E} {x : E} {r R : ℝ}
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- If `u` is finite somewhere on the connected component `C` of `x` in `U`, then it is finite
-somewhere on the connected component in `C` of each point of `C`, which is `C` itself. -/
+/-- If {lean}`u` is finite somewhere on the connected component $`C` of {lean}`x` in {lean}`U`, then
+it is finite somewhere on the connected component in $`C` of each point of $`C`, which is $`C`
+itself. -/
 private theorem exists_ne_bot_connectedComponentIn_connectedComponentIn
     (h : ∃ y ∈ connectedComponentIn U x, u y ≠ ⊥) :
     ∀ z ∈ connectedComponentIn U x,
       ∃ y ∈ connectedComponentIn (connectedComponentIn U x) z, u y ≠ ⊥ := fun z hz ↦ by
   rwa [isPreconnected_connectedComponentIn.connectedComponentIn hz]
 
-/-- Local integrability under the hypothesis that `u` is finite somewhere on each connected
-component of `U`. -/
+/-- Local integrability under the hypothesis that {lean}`u` is finite somewhere on each connected
+component of {lean}`U`. -/
 private theorem ESubharmonicOn.locallyIntegrableOn_of_exists_ne_bot (hu : ESubharmonicOn u U)
     (hU : IsOpen U) (hfin : ∀ x ∈ U, ∃ y ∈ connectedComponentIn U x, u y ≠ ⊥) :
     LocallyIntegrableOn (fun y ↦ (u y).toReal) U := by
@@ -90,10 +96,10 @@ private theorem ESubharmonicOn.locallyIntegrableOn_of_exists_ne_bot (hu : ESubha
   convert h using 2
   simp
 
-/-- **Local integrability.** A subharmonic function on an open set `U` has locally integrable real
-part on `U`. On a connected component of `U` where `u` is finite somewhere this is
-`TauCeti.IsSuperharmonicOn.locallyIntegrableOn` for `-u`; on the others the real part of `u`
-vanishes. -/
+/-- *Local integrability.* A subharmonic function on an open set {lean}`U` has locally integrable
+real part on {lean}`U`. On a connected component of {lean}`U` where {lean}`u` is finite somewhere
+this is {name}`TauCeti.IsSuperharmonicOn.locallyIntegrableOn` for $`-u`; on the others the real part
+of {lean}`u` vanishes. -/
 theorem ESubharmonicOn.locallyIntegrableOn (hu : ESubharmonicOn u U) (hU : IsOpen U) :
     LocallyIntegrableOn (fun y ↦ (u y).toReal) U := by
   intro x hx
@@ -109,9 +115,9 @@ theorem ESubharmonicOn.locallyIntegrableOn (hu : ESubharmonicOn u U) (hU : IsOpe
     exact ⟨C, self_mem_nhdsWithin, integrableOn_zero.congr_fun
       (fun y hy ↦ by simp [hC y hy]) hCo.measurableSet⟩
 
-/-- **Finiteness almost everywhere, componentwise.** A subharmonic function on an open set `U` is
-finite at almost every point of `U` whose connected component in `U` contains a point where it is
-finite. -/
+/-- *Finiteness almost everywhere, componentwise.* A subharmonic function on an open set {lean}`U`
+is finite at almost every point of {lean}`U` whose connected component in {lean}`U` contains a point
+where it is finite. -/
 theorem ESubharmonicOn.ae_ne_bot_of_exists_ne_bot (hu : ESubharmonicOn u U) (hU : IsOpen U) :
     ∀ᵐ y ∂(volume : Measure E).restrict U, (∃ z ∈ connectedComponentIn U y, u z ≠ ⊥) → u y ≠ ⊥ := by
   -- The exceptional set is locally contained in the set where `u = ⊥` on a connected component
@@ -131,17 +137,17 @@ theorem ESubharmonicOn.ae_ne_bot_of_exists_ne_bot (hu : ESubharmonicOn u U) (hU 
     ae_restrict_mem hU.measurableSet] with y hy hyU hfin hbot
   exact hy ⟨hyU, hbot, hfin⟩
 
-/-- **Finiteness almost everywhere.** A subharmonic function on an open set `U`, finite somewhere
-on each connected component of `U`, is finite at almost every point of `U`. -/
+/-- *Finiteness almost everywhere.* A subharmonic function on an open set {lean}`U`, finite
+somewhere on each connected component of {lean}`U`, is finite at almost every point of {lean}`U`. -/
 theorem ESubharmonicOn.ae_ne_bot (hu : ESubharmonicOn u U) (hU : IsOpen U)
     (hfin : ∀ x ∈ U, ∃ y ∈ connectedComponentIn U x, u y ≠ ⊥) :
     ∀ᵐ y ∂(volume : Measure E).restrict U, u y ≠ ⊥ := by
   filter_upwards [hu.ae_ne_bot_of_exists_ne_bot hU, ae_restrict_mem hU.measurableSet] with y hy hyU
   exact hy (hfin y hyU)
 
-/-- On a ball `B(x, r)` whose closure lies in `U`, the extended-real integral of a subharmonic
-function, finite somewhere on the connected component of `x` in `U`, is the Lebesgue integral of
-its real part. In particular it is finite. -/
+/-- On a ball $`B(x, r)` whose closure lies in {lean}`U`, the extended-real integral of a
+subharmonic function, finite somewhere on the connected component of {lean}`x` in {lean}`U`, is the
+Lebesgue integral of its real part. In particular it is finite. -/
 theorem ESubharmonicOn.erealIntegral_ball_eq_setIntegral_toReal (hu : ESubharmonicOn u U)
     (hU : IsOpen U) (hfin : ∃ y ∈ connectedComponentIn U x, u y ≠ ⊥)
     (hxr : closedBall x r ⊆ U) :
@@ -167,9 +173,9 @@ theorem ESubharmonicOn.erealIntegral_ball_eq_setIntegral_toReal (hu : ESubharmon
     exact (EReal.coe_toReal (hu.ne_top y (hxr (ball_subset_closedBall hyB))) hy).symm
   rw [erealIntegral_congr_ae hae, erealIntegral_coe hint]
 
-/-- **The sub-mean-value inequality for Lebesgue averages.** If `u` is subharmonic on `U`, then
-`u x` is at most the average of the real part of `u` over every ball `B(x, r)` whose closure lies
-in `U`. -/
+/-- *The sub-mean-value inequality for Lebesgue averages.* If {lean}`u` is subharmonic on {lean}`U`,
+then {lean}`u x` is at most the average of the real part of {lean}`u` over every ball $`B(x, r)`
+whose closure lies in {lean}`U`. -/
 theorem ESubharmonicOn.le_setAverage_toReal (hu : ESubharmonicOn u U) (hr : 0 < r)
     (hxr : closedBall x r ⊆ U) :
     u x ≤ ((⨍ y in ball x r, (u y).toReal : ℝ) : EReal) := by
@@ -185,11 +191,11 @@ theorem ESubharmonicOn.le_setAverage_toReal (hu : ESubharmonicOn u U) (hr : 0 < 
     EReal.coe_neg, EReal.neg_le_neg_iff] at h
   rwa [setAverage_eq]
 
-/-- **The sub-mean-value property of the real part.** If `u` is subharmonic on the open set `U`,
-then at almost every `x ∈ U` the real part of `u` is at most its average over every ball
-`B(x, r)` whose closure lies in `U`. This is the hypothesis under which
-`TauCeti.exists_regular_forall_integral_laplacian_smul_eq` makes the distributional Laplacian a
-measure. -/
+/-- *The sub-mean-value property of the real part.* If {lean}`u` is subharmonic on the open set
+{lean}`U`, then at almost every $`x \in U` the real part of {lean}`u` is at most its average over
+every ball $`B(x, r)` whose closure lies in {lean}`U`. This is the hypothesis under which
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Harmonic.RieszMeasure")}`TauCeti.exists_regular_forall_integral_laplacian_smul_eq`
+makes the distributional Laplacian a measure. -/
 theorem ESubharmonicOn.ae_toReal_le_setAverage_toReal (hu : ESubharmonicOn u U) (hU : IsOpen U) :
     ∀ᵐ x ∂(volume : Measure E), x ∈ U → ∀ r, 0 < r → closedBall x r ⊆ U →
       (u x).toReal ≤ ⨍ y in ball x r, (u y).toReal := by
@@ -210,26 +216,28 @@ theorem ESubharmonicOn.ae_toReal_le_setAverage_toReal (hu : ESubharmonicOn u U) 
   · rw [← EReal.coe_le_coe_iff, EReal.coe_toReal (hu.ne_top x hxU) hbot]
     exact hu.le_setAverage_toReal hr hxr
 
-/-- **Monotonicity of the ball means.** If `u` is subharmonic on the open set `U`, then for
-`0 < r ≤ R` with `closedBall x R ⊆ U` the average of the real part of `u` over `B(x, r)` is at
-most its average over `B(x, R)`. -/
+/-- *Monotonicity of the ball means.* If {lean}`u` is subharmonic on the open set {lean}`U`, then
+for $`0 < r \le R` with {lean}`closedBall x R ⊆ U` the average of the real part of {lean}`u` over
+$`B(x, r)` is at most its average over $`B(x, R)`. -/
 theorem ESubharmonicOn.setAverage_toReal_le_setAverage_toReal (hu : ESubharmonicOn u U)
     (hU : IsOpen U) (hr : 0 < r) (hrR : r ≤ R) (hR : closedBall x R ⊆ U) :
     ⨍ y in ball x r, (u y).toReal ≤ ⨍ y in ball x R, (u y).toReal :=
   setAverage_ball_le_setAverage_ball_of_ae_le_setAverage_ball hU (hu.locallyIntegrableOn hU)
     (hu.ae_toReal_le_setAverage_toReal hU) hr hrR hR
 
-/-- **Monotonicity of the ball means**, as `MonotoneOn`: if `closedBall x R ⊆ U`, the average of
-the real part of `u` over `B(x, r)` is a nondecreasing function of `r ∈ (0, R]`. -/
+/-- *Monotonicity of the ball means*, as {name}`MonotoneOn`: if {lean}`closedBall x R ⊆ U`, the
+average of the real part of {lean}`u` over $`B(x, r)` is a nondecreasing function of
+$`r \in (0, R]`. -/
 theorem ESubharmonicOn.monotoneOn_setAverage_toReal (hu : ESubharmonicOn u U) (hU : IsOpen U)
     (hR : closedBall x R ⊆ U) :
     MonotoneOn (fun r ↦ ⨍ y in ball x r, (u y).toReal) (Ioc 0 R) :=
   fun _ hr _ hs hrs ↦ hu.setAverage_toReal_le_setAverage_toReal hU hr.1 hrs
     ((closedBall_subset_closedBall hs.2).trans hR)
 
-/-- **The ball means tend to the value at the centre.** If `u` is subharmonic on the open set `U`
-and finite somewhere on the connected component of `x` in `U` (which forces `x ∈ U`), then the
-averages of the real part of `u` over `B(x, r)` tend to `u x` as `r → 0⁺`, also when `u x = ⊥`. -/
+/-- *The ball means tend to the value at the centre.* If {lean}`u` is subharmonic on the open set
+{lean}`U` and finite somewhere on the connected component of {lean}`x` in {lean}`U` (which forces
+$`x \in U`), then the averages of the real part of {lean}`u` over $`B(x, r)` tend to {lean}`u x` as
+$`r \to 0^+`, also when {lean}`u x = ⊥`. -/
 theorem ESubharmonicOn.tendsto_setAverage_toReal (hu : ESubharmonicOn u U) (hU : IsOpen U)
     (hfin : ∃ y ∈ connectedComponentIn U x, u y ≠ ⊥) :
     Tendsto (fun r ↦ ((⨍ y in ball x r, (u y).toReal : ℝ) : EReal)) (𝓝[>] 0) (𝓝 (u x)) := by

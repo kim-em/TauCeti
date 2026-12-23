@@ -16,66 +16,83 @@ public import TauCeti.LinearAlgebra.LinearPMap.DomainPow
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 import TauCeti.Analysis.InnerProductSpace.Spectral.BlockSum
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermitian dilation of an unbounded operator
 
-A partially defined operator `T : E →ₗ.[𝕜] F` between Hilbert spaces determines the partially
-defined operator on the Hilbert direct sum `WithLp 2 (E × F)` with block matrix
+A partially defined operator $`T` from $`E` to $`F` over $`\Bbbk` between Hilbert spaces determines
+the partially defined operator on the Hilbert direct sum {forward_lean}`WithLp 2 (E × F)` with block
+matrix
 
-`D_T = [[0, T†], [T, 0]]`, `D_T (x, y) = (T† y, T x)`,
+$`D_T = [[0, T^\dagger], [T, 0]]`, $`D_T(x, y) = (T^\dagger y, T x)`,
 
-on the domain `dom T × dom T†`. When `T` is closed and densely defined, `D_T` is self-adjoint
-(`LinearPMap.isSelfAdjoint_hermitianDilation`). This is how a closed operator between two
-different spaces, such as an elliptic operator `P : H¹(E₀) → L²(E₁)` between sections of two
-bundles, is turned into a self-adjoint operator on one space: the graded operator
-`[[0, P†], [P, 0]]` on `L²(E₀ ⊕ E₁)`. The two diagonal blocks of its square are the
-nonnegative self-adjoint operators `T†T` and `TT†` (`LinearPMap.adjointComp`), and its kernel is
-`ker T × ker T†`. Since `ker T† = (range T)ᗮ` (`LinearPMap.orthogonal_range_eq_ker_adjoint`), the
-kernel and the cokernel of `T` appear as the zero modes of `D_T` in the two summands.
+on the domain $`\operatorname{dom} T \times \operatorname{dom} T^\dagger`. When $`T` is closed and
+densely defined, $`D_T` is self-adjoint ({forward}`LinearPMap.isSelfAdjoint_hermitianDilation`).
+This is how a closed operator between two different spaces, such as an elliptic operator
+$`P : H^1(E_0) \to L^2(E_1)` between sections of two bundles, is turned into a self-adjoint operator
+on one space: the graded operator $`[[0, P^\dagger], [P, 0]]` on $`L^2(E_0 \oplus E_1)`. The two
+diagonal blocks of its square are the nonnegative self-adjoint operators $`T^\dagger T` and
+$`T T^\dagger` ({name}`LinearPMap.adjointComp`), and its kernel is $`\ker T \times \ker T^\dagger`.
+Since $`\ker T^\dagger = (\operatorname{range} T)^\perp`
+({name}`LinearPMap.orthogonal_range_eq_ker_adjoint`), the kernel and the cokernel of $`T` appear as
+the zero modes of $`D_T` in the two summands.
 
 For bounded operators between finite-dimensional spaces the same block matrix is
-`LinearMap.hermitianDilation`. Here `D_T` is the direct sum `T ⊕ T†` of
-`LinearPMap.withLpProdMap` followed by the swap of the two summands.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.HermitianDilation.Basic")}`LinearMap.hermitianDilation`.
+Here $`D_T` is the direct sum $`T \oplus T^\dagger` of {name}`LinearPMap.withLpProdMap` followed by
+the swap of the two summands.
 
 ## Main declarations
 
-* `LinearPMap.hermitianDilation`: the operator `(x, y) ↦ (T† y, T x)` on `dom T × dom T†`.
-* `LinearPMap.mem_hermitianDilation_domain`: its domain is `dom T × dom T†`.
-* `LinearPMap.hermitianDilation_apply_eq_swap`: `D_T` evaluates as `T ⊕ T†` followed by the swap.
-* `LinearPMap.hermitianDilation_apply_toLp`: `D_T (x, y) = (T† y, T x)`.
-* `LinearPMap.mem_graph_hermitianDilation_iff`: the graph of `D_T` in terms of the graphs of `T`
-  and `T†`.
-* `LinearPMap.norm_hermitianDilation_apply_sq`: `‖D_T (x, y)‖² = ‖T† y‖² + ‖T x‖²`.
-* `LinearPMap.mem_ker_hermitianDilation`: `ker D_T = ker T × ker T†`.
-* `LinearPMap.hermitianDilation_eq_domainOperator`: if `T` and `T†` are operators `ι x ↦ A x` and
-  `ι' y ↦ B y` on common domains, then `D_T` is `(ι x, ι' y) ↦ (B y, A x)`.
-* `LinearPMap.isFormalAdjoint_hermitianDilation`: `D_T` is symmetric when `T` is densely defined.
-* `LinearPMap.adjoint_hermitianDilation`, `LinearPMap.isSelfAdjoint_hermitianDilation`: `D_T` is
-  self-adjoint when `T` is closed and densely defined.
-* `LinearPMap.mem_domainPow_two_hermitianDilation`,
-  `LinearPMap.hermitianDilation_apply_hermitianDilation`: `D_T² = T†T ⊕ TT†`, with domain
-  `dom (T†T) × dom (TT†)`.
-* `LinearPMap.hasCore_hermitianDilation`: cores of `T` and of `T†` give a core of `D_T`.
-* `LinearPMap.withLpProdMap_id_neg_mem_graph_hermitianDilation`: `D_T` anticommutes with the
-  grading `Γ = 1 ⊕ -1`, so it exchanges the even summand `E` and the odd summand `F`;
-  `LinearPMap.eq_neg_of_inner_withLpProdMap_id_neg_ne_zero`: so `Γ` only connects eigenvectors of
-  `D_T` with opposite eigenvalues.
-* `LinearPMap.kerHermitianDilationEvenEquiv`, `LinearPMap.kerHermitianDilationOddEquiv`: the even
-  and odd parts of `ker D_T` are `ker T` and `ker T†`, so these are finite-dimensional when
-  `ker D_T` is (`LinearPMap.finiteDimensional_ker_of_hermitianDilation`,
-  `LinearPMap.finiteDimensional_ker_adjoint_of_hermitianDilation`);
-  `LinearPMap.finrank_ker_hermitianDilation_inf_eigenspace_one` and
-  `LinearPMap.finrank_ker_hermitianDilation_inf_eigenspace_neg_one`: so the difference of their
-  dimensions is the index of `T` when `T` has closed range.
+* {forward}`LinearPMap.hermitianDilation`: the operator $`(x, y) \mapsto (T^\dagger y, T x)` on
+  $`\operatorname{dom} T \times \operatorname{dom} T^\dagger`.
+* {forward}`LinearPMap.mem_hermitianDilation_domain`: its domain is
+  $`\operatorname{dom} T \times \operatorname{dom} T^\dagger`.
+* {forward}`LinearPMap.hermitianDilation_apply_eq_swap`: $`D_T` evaluates as $`T \oplus T^\dagger`
+  followed by the swap.
+* {forward}`LinearPMap.hermitianDilation_apply_toLp`: $`D_T(x, y) = (T^\dagger y, T x)`.
+* {forward}`LinearPMap.mem_graph_hermitianDilation_iff`: the graph of $`D_T` in terms of the graphs
+  of $`T` and $`T^\dagger`.
+* {forward}`LinearPMap.norm_hermitianDilation_apply_sq`:
+  $`\|D_T(x, y)\|^2 = \|T^\dagger y\|^2 + \|T x\|^2`.
+* {forward}`LinearPMap.mem_ker_hermitianDilation`: $`\ker D_T = \ker T \times \ker T^\dagger`.
+* {forward}`LinearPMap.hermitianDilation_eq_domainOperator`: if $`T` and $`T^\dagger` are operators
+  $`\iota x \mapsto A x` and $`\iota' y \mapsto B y` on common domains, then $`D_T` is
+  $`(\iota x, \iota' y) \mapsto (B y, A x)`.
+* {forward}`LinearPMap.isFormalAdjoint_hermitianDilation`: $`D_T` is symmetric when $`T` is densely
+  defined.
+* {forward}`LinearPMap.adjoint_hermitianDilation`,
+  {forward}`LinearPMap.isSelfAdjoint_hermitianDilation`: $`D_T` is self-adjoint when $`T` is closed
+  and densely defined.
+* {forward}`LinearPMap.mem_domainPow_two_hermitianDilation`,
+  {forward}`LinearPMap.hermitianDilation_apply_hermitianDilation`:
+  $`D_T^2 = T^\dagger T \oplus T T^\dagger`, with domain
+  $`\operatorname{dom}(T^\dagger T) \times \operatorname{dom}(T T^\dagger)`.
+* {forward}`LinearPMap.hasCore_hermitianDilation`: cores of $`T` and of $`T^\dagger` give a core of
+  $`D_T`.
+* {forward}`LinearPMap.withLpProdMap_id_neg_mem_graph_hermitianDilation`: $`D_T` anticommutes with
+  the grading $`\Gamma = 1 \oplus -1`, so it exchanges the even summand $`E` and the odd summand
+  $`F`; {forward}`LinearPMap.eq_neg_of_inner_withLpProdMap_id_neg_ne_zero`: so $`\Gamma` only
+  connects eigenvectors of $`D_T` with opposite eigenvalues.
+* {forward}`LinearPMap.kerHermitianDilationEvenEquiv`,
+  {forward}`LinearPMap.kerHermitianDilationOddEquiv`: the even and odd parts of $`\ker D_T` are
+  $`\ker T` and $`\ker T^\dagger`, so these are finite-dimensional when $`\ker D_T` is
+  ({forward}`LinearPMap.finiteDimensional_ker_of_hermitianDilation`,
+  {forward}`LinearPMap.finiteDimensional_ker_adjoint_of_hermitianDilation`);
+  {forward}`LinearPMap.finrank_ker_hermitianDilation_inf_eigenspace_one` and
+  {forward}`LinearPMap.finrank_ker_hermitianDilation_inf_eigenspace_neg_one`: so the difference of
+  their dimensions is the index of $`T` when $`T` has closed range.
 
-The self-adjointness uses `T†† = T` for closed densely defined `T`
-(`LinearPMap.adjoint_adjoint`).
+The self-adjointness uses $`T^{\dagger\dagger} = T` for closed densely defined $`T`
+({name}`LinearPMap.adjoint_adjoint`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9,
-  where the operators `[[0, P*], [P, 0]]` of two elliptic operators are combined to compute the
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  where the operators $`[[0, P^*], [P, 0]]` of two elliptic operators are combined to compute the
   index of their external product.
 -/
 
@@ -91,33 +108,35 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The *Hermitian dilation* `D_T = [[0, T†], [T, 0]]` of a partially defined operator `T`, the
-operator `(x, y) ↦ (T† y, T x)` on the `L²` direct sum `WithLp 2 (E × F)`, defined on
-`dom T × dom T†`: the direct sum `T ⊕ T†` followed by the swap of the two summands. -/
+/-- The _Hermitian dilation_ $`D_T = [[0, T^\dagger], [T, 0]]` of a partially defined operator
+{lean}`T`, the operator $`(x, y) \mapsto (T^\dagger y, T x)` on the $`L^2` direct sum
+{lean}`WithLp 2 (E × F)`, defined on $`\operatorname{dom} T \times \operatorname{dom} T^\dagger`:
+the direct sum $`T \oplus T^\dagger` followed by the swap of the two summands. -/
 def hermitianDilation (T : E →ₗ.[𝕜] F) : WithLp 2 (E × F) →ₗ.[𝕜] WithLp 2 (E × F) :=
   (LinearIsometryEquiv.withLpProdComm 2 𝕜 F E).toLinearEquiv.toLinearMap.compPMap
     (T.withLpProdMap 2 T†)
 
 variable {T : E →ₗ.[𝕜] F}
 
-/-- The domain of the Hermitian dilation is `dom T × dom T†`. -/
+/-- The domain of the Hermitian dilation is
+$`\operatorname{dom} T \times \operatorname{dom} T^\dagger`. -/
 @[simp]
 theorem mem_hermitianDilation_domain {u : WithLp 2 (E × F)} :
     u ∈ T.hermitianDilation.domain ↔ u.fst ∈ T.domain ∧ u.snd ∈ T†.domain :=
   mem_withLpProdMap_domain
 
 /-- The first component of a vector in the domain of the Hermitian dilation, as a vector of
-`dom T`. -/
+$`\operatorname{dom}(T)`. -/
 abbrev hermitianDilationFst (u : T.hermitianDilation.domain) : T.domain :=
   ⟨(u : WithLp 2 (E × F)).fst, (mem_hermitianDilation_domain.mp u.property).1⟩
 
 /-- The second component of a vector in the domain of the Hermitian dilation, as a vector of
-`dom T†`. -/
+$`\operatorname{dom} T^\dagger`. -/
 abbrev hermitianDilationSnd (u : T.hermitianDilation.domain) : T†.domain :=
   ⟨(u : WithLp 2 (E × F)).snd, (mem_hermitianDilation_domain.mp u.property).2⟩
 
-/-- The Hermitian dilation evaluates as the direct sum `T ⊕ T†` followed by the swap of the two
-summands. -/
+/-- The Hermitian dilation evaluates as the direct sum $`T \oplus T^\dagger` followed by the swap of
+the two summands. -/
 theorem hermitianDilation_apply_eq_swap (u : (T.withLpProdMap 2 T†).domain) :
     T.hermitianDilation
         ⟨u, mem_hermitianDilation_domain.mpr (mem_withLpProdMap_domain.mp u.property)⟩ =
@@ -128,7 +147,7 @@ theorem hermitianDilation_apply_eq_swap (u : (T.withLpProdMap 2 T†).domain) :
   -- What is left is `⟨↑u, _⟩ = u`: `compPMap` keeps the domain, so this is subtype eta.
   rfl
 
-/-- The first component of `D_T (x, y)` is `T† y`. -/
+/-- The first component of $`D_T (x, y)` is $`T^\dagger y`. -/
 @[simp]
 theorem fst_hermitianDilation_apply (u : T.hermitianDilation.domain) :
     (T.hermitianDilation u).fst = T† (hermitianDilationSnd u) := by
@@ -137,7 +156,7 @@ theorem fst_hermitianDilation_apply (u : T.hermitianDilation.domain) :
   rw [WithLp.toLp_fst, withLpProdMap_apply_snd] at h
   exact h
 
-/-- The second component of `D_T (x, y)` is `T x`. -/
+/-- The second component of $`D_T (x, y)` is $`T x`. -/
 @[simp]
 theorem snd_hermitianDilation_apply (u : T.hermitianDilation.domain) :
     (T.hermitianDilation u).snd = T (hermitianDilationFst u) := by
@@ -146,28 +165,30 @@ theorem snd_hermitianDilation_apply (u : T.hermitianDilation.domain) :
   rw [WithLp.toLp_snd, withLpProdMap_apply_fst] at h
   exact h
 
-/-- The Hermitian dilation sends `(x, y)` to `(T† y, T x)`. -/
+/-- The Hermitian dilation sends $`(x, y)` to $`(T^\dagger y, T x)`. -/
 theorem hermitianDilation_apply (u : T.hermitianDilation.domain) :
     T.hermitianDilation u =
       WithLp.toLp 2 (T† (hermitianDilationSnd u), T (hermitianDilationFst u)) :=
   WithLp.ofLp_injective 2 (Prod.ext (fst_hermitianDilation_apply u) (snd_hermitianDilation_apply u))
 
-/-- The Hermitian dilation on a pair `(x, y)` with `x ∈ dom T` and `y ∈ dom T†`. -/
+/-- The Hermitian dilation on a pair $`(x, y)` with $`x \in \operatorname{dom}(T)` and
+$`y \in \operatorname{dom} T^\dagger`.
+-/
 theorem hermitianDilation_apply_toLp (x : T.domain) (y : T†.domain) :
     T.hermitianDilation ⟨WithLp.toLp 2 ((x : E), (y : F)),
       mem_hermitianDilation_domain.mpr ⟨x.property, y.property⟩⟩ =
       WithLp.toLp 2 (T† y, T x) :=
   hermitianDilation_apply _
 
-/-- The graph norm identity `‖D_T (x, y)‖² = ‖T† y‖² + ‖T x‖²`. -/
+/-- The graph norm identity $`\|D_T(x, y)\|^2 = \|T^\dagger y\|^2 + \|T x\|^2`. -/
 theorem norm_hermitianDilation_apply_sq (u : T.hermitianDilation.domain) :
     ‖T.hermitianDilation u‖ ^ 2 =
       ‖T† (hermitianDilationSnd u)‖ ^ 2 + ‖T (hermitianDilationFst u)‖ ^ 2 := by
   rw [hermitianDilation_apply]
   exact WithLp.prod_norm_sq_eq_of_L2 _
 
-/-- The graph of the Hermitian dilation: `((x, y), (a, b))` lies on it exactly when `(x, b)` lies
-on the graph of `T` and `(y, a)` on the graph of `T†`. -/
+/-- The graph of the Hermitian dilation: $`((x, y), (a, b))` lies on it exactly when $`(x, b)` lies
+on the graph of {lean}`T` and $`(y, a)` on the graph of {lean}`T†`. -/
 theorem mem_graph_hermitianDilation_iff {z : WithLp 2 (E × F) × WithLp 2 (E × F)} :
     z ∈ T.hermitianDilation.graph ↔
       (z.1.fst, z.2.snd) ∈ T.graph ∧ (z.1.snd, z.2.fst) ∈ T†.graph := by
@@ -188,7 +209,7 @@ theorem mem_graph_hermitianDilation_iff {z : WithLp 2 (E × F) × WithLp 2 (E ×
   · rw [h]
     exact WithLp.ofLp_injective 2 (Prod.ext (by simp) (by simp))
 
-/-- The kernel of the Hermitian dilation is `ker T × ker T†`. -/
+/-- The kernel of the Hermitian dilation is {lean}`ker T × ker T†`. -/
 @[simp]
 theorem mem_ker_hermitianDilation {u : WithLp 2 (E × F)} :
     u ∈ T.hermitianDilation.ker ↔ u.fst ∈ T.ker ∧ u.snd ∈ T†.ker := by
@@ -207,10 +228,11 @@ theorem mem_ker_hermitianDilation {u : WithLp 2 (E × F)} :
     · simpa using hTy
     · simpa using hTx
 
-/-- **The Hermitian dilation on a common domain.** If `T` is the operator `ι x ↦ A x` on the range
-of an injective `ι : D → E` and `T†` is the operator `ι' y ↦ B y` on the range of an injective
-`ι' : D' → F`, then `D_T` is the operator `(ι x, ι' y) ↦ (B y, A x)` on the range of
-`ι × ι' : D × D' → E ⊕ F`. -/
+/-- *The Hermitian dilation on a common domain.* If {lean}`T` is the operator $`\iota x \mapsto A x`
+on the range of an injective $`\iota : D \to E` and {lean}`T†` is the operator
+$`\iota' y \mapsto B y` on the range of an injective $`\iota' : D' \to F`, then $`D_T` is the
+operator $`(\iota x, \iota' y) \mapsto (B y, A x)` on the range of
+$`\iota \times \iota' : D \times D' \to E \oplus F`. -/
 theorem hermitianDilation_eq_domainOperator {D D' : Type*} [AddCommMonoid D] [Module 𝕜 D]
     [AddCommMonoid D'] [Module 𝕜 D'] {ι : D →ₗ[𝕜] E} {A : D →ₗ[𝕜] F} {hι : Function.Injective ι}
     {ι' : D' →ₗ[𝕜] F} {B : D' →ₗ[𝕜] E} {hι' : Function.Injective ι'}
@@ -231,7 +253,8 @@ theorem hermitianDilation_eq_domainOperator {D D' : Type*} [AddCommMonoid D] [Mo
     exact ⟨⟨x, congrArg WithLp.fst h₁, congrArg WithLp.snd h₂⟩,
       ⟨y, congrArg WithLp.snd h₁, congrArg WithLp.fst h₂⟩⟩
 
-/-- The domain of the Hermitian dilation is dense when the domains of `T` and of `T†` are. -/
+/-- The domain of the Hermitian dilation is dense when the domains of {lean}`T` and of {lean}`T†`
+are. -/
 theorem dense_hermitianDilation_domain (hT : Dense (T.domain : Set E))
     (hT' : Dense (T†.domain : Set F)) :
     Dense (T.hermitianDilation.domain : Set (WithLp 2 (E × F))) :=
@@ -250,7 +273,7 @@ theorem isFormalAdjoint_hermitianDilation (hT : Dense (T.domain : Set E)) :
 variable [CompleteSpace F]
 
 /-- The Hermitian dilation of a closed densely defined operator is self-adjoint:
-`[[0, T†], [T, 0]]† = [[0, T†], [T, 0]]`. -/
+$`[[0, T^\dagger], [T, 0]]^\dagger = [[0, T^\dagger], [T, 0]]`. -/
 theorem adjoint_hermitianDilation (hT : T.IsClosed) (hd : Dense (T.domain : Set E)) :
     T.hermitianDilation† = T.hermitianDilation := by
   have hd' := dense_adjoint_domain hT.isClosable
@@ -291,12 +314,13 @@ theorem adjoint_hermitianDilation (hT : T.IsClosed) (hd : Dense (T.domain : Set 
   · simpa [← adjoint_apply_eq hd' ⟨_, hfst' w⟩ (key w).2] using
       adjoint_adjoint_apply hT hd (hermitianDilationFst ⟨w, hu⟩)
 
-/-- **The Hermitian dilation of a closed densely defined operator is self-adjoint.** -/
+/-- *The Hermitian dilation of a closed densely defined operator is self-adjoint.* -/
 theorem isSelfAdjoint_hermitianDilation (hT : T.IsClosed) (hd : Dense (T.domain : Set E)) :
     IsSelfAdjoint T.hermitianDilation :=
   adjoint_hermitianDilation hT hd
 
-/-- The domain of `D_T²` is `dom (T†T) × dom (TT†)`. -/
+/-- The domain of $`D_T^2` is
+$`\operatorname{dom}(T^\dagger T) \times \operatorname{dom}(T T^\dagger)`. -/
 theorem mem_domainPow_two_hermitianDilation (hT : T.IsClosed) (hd : Dense (T.domain : Set E))
     {u : WithLp 2 (E × F)} :
     u ∈ T.hermitianDilation.domainPow 2 ↔
@@ -306,8 +330,8 @@ theorem mem_domainPow_two_hermitianDilation (hT : T.IsClosed) (hd : Dense (T.dom
     fst_hermitianDilation_apply, snd_hermitianDilation_apply]
   tauto
 
-/-- `D_T² = T†T ⊕ TT†`: applying the Hermitian dilation twice applies `T†T` to the first
-component and `TT†` to the second. -/
+/-- $`D_T^2 = T^\dagger T \oplus T T^\dagger`: applying the Hermitian dilation twice applies
+$`T^\dagger T` to the first component and $`T T^\dagger` to the second. -/
 theorem hermitianDilation_apply_hermitianDilation (hT : T.IsClosed)
     (hd : Dense (T.domain : Set E)) {u : WithLp 2 (E × F)}
     (hu : u ∈ T.hermitianDilation.domainPow 2) :
@@ -322,9 +346,10 @@ theorem hermitianDilation_apply_hermitianDilation (hT : T.IsClosed)
       hermitianDilationFst, fst_hermitianDilation_apply]
     exact (adjoint_adjoint_apply hT hd _).symm
 
-/-- **Cores of the Hermitian dilation.** If `S` is a core of a closed densely defined operator `T`
-and `S'` is a core of `T†`, then `S × S'` is a core of the Hermitian dilation. For instance,
-smooth sections form a core of `[[0, P†], [P, 0]]` once they form cores of `P` and of `P†`. -/
+/-- *Cores of the Hermitian dilation.* If {lean}`S` is a core of a closed densely defined operator
+{lean}`T` and {lean}`S'` is a core of {lean}`T†`, then $`S \times S'` is a core of the Hermitian
+dilation. For instance, smooth sections form a core of $`[[0, P^\dagger], [P, 0]]` once they form
+cores of $`P` and of $`P^\dagger`. -/
 theorem hasCore_hermitianDilation (hT : T.IsClosed) (hd : Dense (T.domain : Set E))
     {S : Submodule 𝕜 E} {S' : Submodule 𝕜 F} (hS : T.HasCore S) (hS' : T†.HasCore S') :
     T.hermitianDilation.HasCore
@@ -370,12 +395,12 @@ theorem hasCore_hermitianDilation (hT : T.IsClosed) (hd : Dense (T.domain : Set 
     exact ⟨hgT hp₁, hgT' hp₂⟩
   exact _root_.closure_mono himage (image_closure_subset_closure_image hΦ ⟨_, hmem, rfl⟩)
 
-/-! ### The grading `1 ⊕ -1` -/
+/-! ### The grading $`1 \oplus -1` -/
 
 omit [CompleteSpace F] in
-/-- **The Hermitian dilation is odd.** `D_T` anticommutes with the grading `Γ = 1 ⊕ -1` of
-`E ⊕ F`, `Γ (x, y) = (x, -y)`: if `D_T u = w` then `D_T (Γ u) = -Γ w`. So `D_T` maps the even
-summand `E` to the odd summand `F` and back. -/
+/-- *The Hermitian dilation is odd.* $`D_T` anticommutes with the grading $`\Gamma = 1 \oplus -1` of
+$`E \oplus F`, $`\Gamma (x, y) = (x, -y)`: if $`D_T u = w` then $`D_T(\Gamma u) = -\Gamma w`. So
+$`D_T` maps the even summand {lean}`E` to the odd summand {lean}`F` and back. -/
 theorem withLpProdMap_id_neg_mem_graph_hermitianDilation {u w : WithLp 2 (E × F)}
     (h : (u, w) ∈ T.hermitianDilation.graph) :
     ((ContinuousLinearMap.id 𝕜 E).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 F) u,
@@ -386,10 +411,11 @@ theorem withLpProdMap_id_neg_mem_graph_hermitianDilation {u w : WithLp 2 (E × F
   simpa using T†.graph.neg_mem h.2
 
 omit [CompleteSpace F] in
-/-- In a family of eigenvectors `b i` of the Hermitian dilation `D_T` of a densely defined operator,
-with real eigenvalues `λ i`, the grading `Γ = 1 ⊕ -1` only connects eigenvectors with opposite
-eigenvalues: `Γ` maps eigenvectors for `λ` to eigenvectors for `-λ`, since `D_T` anticommutes with
-it, and eigenvectors of the symmetric operator `D_T` for different eigenvalues are orthogonal. -/
+/-- In a family of eigenvectors {lean}`b i` of the Hermitian dilation $`D_T` of a densely defined
+operator, with real eigenvalues $`\lambda(i)`, the grading $`\Gamma = 1 \oplus -1` only connects
+eigenvectors with opposite eigenvalues: $`\Gamma` maps eigenvectors for $`\lambda` to eigenvectors
+for $`-\lambda`, since $`D_T` anticommutes with it, and eigenvectors of the symmetric operator
+$`D_T` for different eigenvalues are orthogonal. -/
 theorem eq_neg_of_inner_withLpProdMap_id_neg_ne_zero (hT : Dense (T.domain : Set E)) {ι : Type*}
     {lam : ι → ℝ} {b : ι → WithLp 2 (E × F)}
     (hb : ∀ i, ∃ hi : b i ∈ T.hermitianDilation.domain,
@@ -412,9 +438,9 @@ theorem eq_neg_of_inner_withLpProdMap_id_neg_ne_zero (hT : Dense (T.domain : Set
 variable (T)
 
 omit [CompleteSpace F] in
-/-- **The even part of the kernel of the Hermitian dilation** is `ker T`: `x ↦ (x, 0)` identifies
-`ker T` with the vectors of `ker D_T = ker T × ker T†` fixed by the grading `Γ = 1 ⊕ -1`
-(`LinearPMap.coe_kerHermitianDilationEvenEquiv_apply`). -/
+/-- *The even part of the kernel of the Hermitian dilation* is {lean}`ker T`: $`x \mapsto (x, 0)`
+identifies {lean}`ker T` with the vectors of $`\ker D_T = \ker T \times \ker T^\dagger` fixed by the
+grading $`\Gamma = 1 \oplus -1` ({forward}`LinearPMap.coe_kerHermitianDilationEvenEquiv_apply`). -/
 def kerHermitianDilationEvenEquiv :
     T.ker ≃ₗ[𝕜] ↥(T.hermitianDilation.ker ⊓ Module.End.eigenspace
       ((ContinuousLinearMap.id 𝕜 E).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 F) :
@@ -435,7 +461,7 @@ def kerHermitianDilationEvenEquiv :
         ← Submodule.map_comap_eq, hcomap]))
 
 omit [CompleteSpace F] in
-/-- `LinearPMap.kerHermitianDilationEvenEquiv` sends `x ∈ ker T` to `(x, 0)`. -/
+/-- {name}`LinearPMap.kerHermitianDilationEvenEquiv` sends $`x \in \ker T` to $`(x, 0)`. -/
 @[simp]
 theorem coe_kerHermitianDilationEvenEquiv_apply (x : T.ker) :
     (T.kerHermitianDilationEvenEquiv x : WithLp 2 (E × F)) = WithLp.toLp 2 ((x : E), 0) := by
@@ -444,9 +470,10 @@ theorem coe_kerHermitianDilationEvenEquiv_apply (x : T.ker) :
   simp
 
 omit [CompleteSpace F] in
-/-- **The odd part of the kernel of the Hermitian dilation** is `ker T†`: `y ↦ (0, y)` identifies
-`ker T†` with the vectors of `ker D_T = ker T × ker T†` negated by the grading `Γ = 1 ⊕ -1`
-(`LinearPMap.coe_kerHermitianDilationOddEquiv_apply`). -/
+/-- *The odd part of the kernel of the Hermitian dilation* is {lean}`ker T†`: $`y \mapsto (0, y)`
+identifies {lean}`ker T†` with the vectors of $`\ker D_T = \ker T \times \ker T^\dagger` negated by
+the grading $`\Gamma = 1 \oplus -1` ({forward}`LinearPMap.coe_kerHermitianDilationOddEquiv_apply`).
+-/
 def kerHermitianDilationOddEquiv :
     T†.ker ≃ₗ[𝕜] ↥(T.hermitianDilation.ker ⊓ Module.End.eigenspace
       ((ContinuousLinearMap.id 𝕜 E).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 F) :
@@ -465,7 +492,7 @@ def kerHermitianDilationOddEquiv :
         ← Submodule.map_comap_eq, hcomap]))
 
 omit [CompleteSpace F] in
-/-- `LinearPMap.kerHermitianDilationOddEquiv` sends `y ∈ ker T†` to `(0, y)`. -/
+/-- {name}`LinearPMap.kerHermitianDilationOddEquiv` sends $`y \in \ker T^\dagger` to $`(0, y)`. -/
 @[simp]
 theorem coe_kerHermitianDilationOddEquiv_apply (y : T†.ker) :
     (T.kerHermitianDilationOddEquiv y : WithLp 2 (E × F)) = WithLp.toLp 2 (0, (y : F)) := by
@@ -474,19 +501,19 @@ theorem coe_kerHermitianDilationOddEquiv_apply (y : T†.ker) :
   simp
 
 omit [CompleteSpace F] in
-/-- `ker T` is finite-dimensional when the kernel of the Hermitian dilation is. -/
+/-- {lean}`ker T` is finite-dimensional when the kernel of the Hermitian dilation is. -/
 theorem finiteDimensional_ker_of_hermitianDilation [FiniteDimensional 𝕜 T.hermitianDilation.ker] :
     FiniteDimensional 𝕜 T.ker :=
   T.kerHermitianDilationEvenEquiv.symm.finiteDimensional
 
 omit [CompleteSpace F] in
-/-- `ker T†` is finite-dimensional when the kernel of the Hermitian dilation is. -/
+/-- {lean}`ker T†` is finite-dimensional when the kernel of the Hermitian dilation is. -/
 theorem finiteDimensional_ker_adjoint_of_hermitianDilation
     [FiniteDimensional 𝕜 T.hermitianDilation.ker] : FiniteDimensional 𝕜 T†.ker :=
   T.kerHermitianDilationOddEquiv.symm.finiteDimensional
 
 omit [CompleteSpace F] in
-/-- The even part of the kernel of the Hermitian dilation has the dimension of `ker T`. -/
+/-- The even part of the kernel of the Hermitian dilation has the dimension of {lean}`ker T`. -/
 theorem finrank_ker_hermitianDilation_inf_eigenspace_one :
     Module.finrank 𝕜 ↥(T.hermitianDilation.ker ⊓ Module.End.eigenspace
         ((ContinuousLinearMap.id 𝕜 E).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 F) :
@@ -495,7 +522,7 @@ theorem finrank_ker_hermitianDilation_inf_eigenspace_one :
   T.kerHermitianDilationEvenEquiv.finrank_eq.symm
 
 omit [CompleteSpace F] in
-/-- The odd part of the kernel of the Hermitian dilation has the dimension of `ker T†`. -/
+/-- The odd part of the kernel of the Hermitian dilation has the dimension of {lean}`ker T†`. -/
 theorem finrank_ker_hermitianDilation_inf_eigenspace_neg_one :
     Module.finrank 𝕜 ↥(T.hermitianDilation.ker ⊓ Module.End.eigenspace
         ((ContinuousLinearMap.id 𝕜 E).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 F) :

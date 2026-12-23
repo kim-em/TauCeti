@@ -6,45 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram matrices under a change of family
 
 Composing an arbitrary indexed family with a linear isometry leaves its Gram matrix unchanged
-(`LinearIsometry.gram_comp`). For a finite family `v` in an inner product space over `𝕜` (`ℝ` or
-`ℂ`) and a matrix `U`, the family `w k = ∑ j, U k j • v j` has Gram matrix
-`U.map conj * gram 𝕜 v * Uᵀ`, by
-sesquilinearity of the inner product (conjugate-linear in the first argument); `U` may be
-rectangular. For square `U`, taking determinants,
-`det (gram 𝕜 w) = ‖det U‖ ^ 2 * det (gram 𝕜 v)`, and over `ℝ` this reads
-`det (gram ℝ w) = (det U) ^ 2 * det (gram ℝ v)`.
+({forward}`LinearIsometry.gram_comp`). For a finite family $`v` in an inner product space over
+$`\mathbb{k}` ($`\mathbb{R}` or $`\mathbb{C}`) and a matrix $`U`, the family
+$`w(k) = \sum_j U(k, j) \cdot v(j)` has Gram matrix
+$`\overline{U} \cdot \operatorname{gram}(\mathbb{k}, v) \cdot U^{\mathsf{T}}` (with $`\overline{U}`
+the entrywise conjugate of $`U`), by sesquilinearity of the inner product (conjugate-linear in the
+first argument); $`U` may be rectangular. For square $`U`, taking determinants,
+$`\det(\operatorname{gram}(\mathbb{k}, w)) = \|\det U\|^2 \cdot \det(\operatorname{gram}(\mathbb{k}, v))`,
+and over $`\mathbb{R}` this reads
+$`\det(\operatorname{gram}(\mathbb{R}, w)) = (\det U)^2 \cdot \det(\operatorname{gram}(\mathbb{R}, v))`.
 
-Neither linear independence of `v` nor any hypothesis on the dimension of the space is needed: for
-dependent `v` both determinants vanish. When the family is the rows of a matrix `A` in Euclidean
-space the real identity is `Matrix.det_mul_transpose_mul_left` in
-`TauCeti.LinearAlgebra.Matrix.Gram.Basic`; the statements here concern a family in an arbitrary
-inner product space, where no coordinate matrix is given.
+Neither linear independence of $`v` nor any hypothesis on the dimension of the space is needed: for
+dependent $`v` both determinants vanish. When the family is the rows of a matrix $`A` in Euclidean
+space the real identity is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Gram.Basic")}`Matrix.det_mul_transpose_mul_left` in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Gram.Basic`; the statements here concern a family in
+an arbitrary inner product space, where no coordinate matrix is given.
 
 ## Main results
 
-* `LinearIsometry.gram_comp`: a linear isometry preserves the Gram matrix of any indexed family.
-* `Matrix.of_inner_sum_smul`: independent changes of the two families in a matrix of inner
+* {forward}`LinearIsometry.gram_comp`: a linear isometry preserves the Gram matrix of any indexed
+  family.
+* {forward}`Matrix.of_inner_sum_smul`: independent changes of the two families in a matrix of inner
   products act by a conjugated matrix on the left and a transposed matrix on the right.
-* `Matrix.det_of_inner_sum_smul` and `Matrix.det_of_inner_sum_smul_same`: determinant factorization
-  for the inner-product matrix of two linearly transformed families.
-* `Matrix.gram_sum_smul`: the Gram matrix of `fun k ↦ ∑ j, U k j • v j` is
-  `U.map conj * gram 𝕜 v * Uᵀ`, for a possibly rectangular `U`.
-* `Matrix.det_gram_sum_smul`: its determinant is `‖det U‖ ^ 2 * det (gram 𝕜 v)`.
-* `Matrix.det_gram_matrix_smul`: over `ℝ`, the determinant is `det U ^ 2 * det (gram ℝ v)`.
-* `Matrix.det_gram_sum_smul_of_det_eq_one`, `Matrix.det_gram_smul`: a change of determinant one,
-  such as a unitriangular one, preserves the Gram determinant, and rescaling `v i` by `r i`
-  multiplies it by `∏ i, ‖r i‖ ^ 2`.
+* {forward}`Matrix.det_of_inner_sum_smul` and {forward}`Matrix.det_of_inner_sum_smul_same`:
+  determinant factorization for the inner-product matrix of two linearly transformed families.
+* {forward}`Matrix.gram_sum_smul`: the Gram matrix of $`k \mapsto \sum_j U(k, j) \cdot v(j)` is
+  $`\overline{U} \cdot \operatorname{gram}(\mathbb{k}, v) \cdot U^{\mathsf{T}}` (with
+  $`\overline{U}` the entrywise conjugate of $`U`), for a possibly rectangular $`U`.
+* {forward}`Matrix.det_gram_sum_smul`: its determinant is
+  $`\|\det U\|^2 \cdot \det(\operatorname{gram}(\mathbb{k}, v))`.
+* {forward}`Matrix.det_gram_matrix_smul`: over $`\mathbb{R}`, the determinant is
+  $`\det U^2 \cdot \det(\operatorname{gram}(\mathbb{R}, v))`.
+* {forward}`Matrix.det_gram_sum_smul_of_det_eq_one`, {forward}`Matrix.det_gram_smul`: a change of
+  determinant one, such as a unitriangular one, preserves the Gram determinant, and rescaling
+  $`v(i)` by $`r(i)` multiplies it by $`\prod_i \|r(i)\|^2`.
 
 ## References
 
-* J. S. Milne, *Algebraic Number Theory*, Chapter 2, Review of bilinear forms, formula (6): for a
-  bilinear form and a family `f_k = ∑_i a_{ki} e_i`, the matrix of values on the `f` is
-  `A (ψ(e_i, e_j)) Aᵀ`.
+* J. S. Milne, _Algebraic Number Theory_, Chapter 2, Review of bilinear forms, formula (6): for a
+  bilinear form and a family $`f_k = \sum_i a_{ki} e_i`, the matrix of values on the $`f` is
+  $`A (\psi(e_i, e_j)) A^T`.
 -/
 
 public section
@@ -81,18 +91,20 @@ theorem of_inner_sum_smul {κ μ ν : Type*} [Fintype κ]
     Matrix.mul_apply, map_apply, transpose_apply, sum_mul, mul_sum]
   exact sum_congr rfl fun _ _ ↦ sum_congr rfl fun _ _ ↦ by ac_rfl
 
-/-- **The Gram matrix under a change of family.** The Gram matrix of `w k = ∑ j, U k j • v j` is
-`U.map conj * gram 𝕜 v * Uᵀ`; the conjugate appears because the inner product is conjugate-linear
-in its first argument. The coefficient matrix `U` may be rectangular: the new family `w` can have
-any index type `κ`. -/
+/-- *The Gram matrix under a change of family.* The Gram matrix of
+$`w(k) = \sum_j U(k, j) \cdot v(j)` is
+$`\overline{U} \cdot \operatorname{gram}(\mathbb{k}, v) \cdot U^{\mathsf{T}}`; the conjugate appears
+because the inner product is conjugate-linear in its first argument. The coefficient matrix
+{lean}`U` may be rectangular: the new family $`w` can have any index type {lean}`κ`. -/
 theorem gram_sum_smul {κ : Type*} (U : Matrix κ ι 𝕜) (v : ι → E) :
     gram 𝕜 (fun i ↦ ∑ j, U i j • v j) = U.map (starRingEnd 𝕜) * gram 𝕜 v * Uᵀ := by
   simpa only [gram] using of_inner_sum_smul U U v v
 
 variable [DecidableEq ι]
 
-/-- The determinant of the inner-product matrix of two linearly transformed families `U • x` and
-`V • y` factors as `starRingEnd 𝕜 U.det * det (of fun i j ↦ ⟪x i, y j⟫_𝕜) * V.det`. -/
+/-- The determinant of the inner-product matrix of two linearly transformed families $`U \cdot x`
+and $`V \cdot y` factors as {lean}`starRingEnd 𝕜 U.det * det (of fun i j ↦ ⟪x i, y j⟫_𝕜) * V.det`.
+-/
 theorem det_of_inner_sum_smul (U V : Matrix ι ι 𝕜) (x y : ι → E) :
     (of fun i k ↦ ⟪∑ j, U i j • x j, ∑ j, V k j • y j⟫_𝕜).det =
       starRingEnd 𝕜 U.det * (of fun i j ↦ ⟪x i, y j⟫_𝕜).det * V.det := by
@@ -100,23 +112,25 @@ theorem det_of_inner_sum_smul (U V : Matrix ι ι 𝕜) (x y : ι → E) :
     ((starRingEnd 𝕜).map_det U).symm
   rw [of_inner_sum_smul, det_mul, det_mul, det_transpose, hconj]
 
-/-- The determinant of the inner-product matrix of two linear transformations `U • x` and `V • x`
-of the same family `x` factors as `starRingEnd 𝕜 U.det * (gram 𝕜 x).det * V.det`. -/
+/-- The determinant of the inner-product matrix of two linear transformations $`U \cdot x` and
+$`V \cdot x` of the same family {lean}`x` factors as
+{lean}`starRingEnd 𝕜 U.det * (gram 𝕜 x).det * V.det`. -/
 theorem det_of_inner_sum_smul_same (U V : Matrix ι ι 𝕜) (x : ι → E) :
     (of fun i k ↦ ⟪∑ j, U i j • x j, ∑ j, V k j • x j⟫_𝕜).det =
       starRingEnd 𝕜 U.det * (gram 𝕜 x).det * V.det := by
   rw [gram, det_of_inner_sum_smul]
 
-/-- **The Gram determinant under a change of family.** For `w i = ∑ j, U i j • v j`,
-`det (gram 𝕜 w) = ‖det U‖ ^ 2 * det (gram 𝕜 v)`, with no independence or dimension
-hypothesis. -/
+/-- *The Gram determinant under a change of family.* For $`w(i) = \sum_j U(i, j) \cdot v(j)`,
+$`\det(\operatorname{gram}(\mathbb{k}, w)) = \|\det U\|^2 \cdot \det(\operatorname{gram}(\mathbb{k}, v))`,
+with no independence or dimension hypothesis. -/
 theorem det_gram_sum_smul (U : Matrix ι ι 𝕜) (v : ι → E) :
     (gram 𝕜 (fun i ↦ ∑ j, U i j • v j)).det = ((‖U.det‖ ^ 2 : ℝ) : 𝕜) * (gram 𝕜 v).det := by
   rw [gram, det_of_inner_sum_smul_same, mul_right_comm, RCLike.conj_mul, RCLike.ofReal_pow]
 
-/-- **The real Gram determinant under a change of family.** For `w i = ∑ j, U i j • v j` in a real
-inner product space, `det (gram ℝ w) = det U ^ 2 * det (gram ℝ v)`, with no independence or
-dimension hypothesis. -/
+/-- *The real Gram determinant under a change of family.* For $`w(i) = \sum_j U(i, j) \cdot v(j)` in
+a real inner product space,
+$`\det(\operatorname{gram}(\mathbb{R}, w)) = \det U^2 \cdot \det(\operatorname{gram}(\mathbb{R}, v))`,
+with no independence or dimension hypothesis. -/
 theorem det_gram_matrix_smul {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
     (U : Matrix ι ι ℝ) (v : ι → F) :
     (gram ℝ (fun i ↦ ∑ j, U i j • v j)).det = U.det ^ 2 * (gram ℝ v).det := by
@@ -128,7 +142,9 @@ theorem det_gram_sum_smul_of_det_eq_one {U : Matrix ι ι 𝕜} (hU : U.det = 1)
     (gram 𝕜 (fun i ↦ ∑ j, U i j • v j)).det = (gram 𝕜 v).det := by
   rw [det_gram_sum_smul, hU, norm_one, one_pow, RCLike.ofReal_one, one_mul]
 
-/-- Rescaling the vector `v i` by `r i` multiplies the Gram determinant by `∏ i, ‖r i‖ ^ 2`. -/
+/-- Rescaling the vector $`v(i)` by $`r(i)` multiplies the Gram determinant by
+{lean}`∏ i, ‖r i‖ ^ 2`.
+-/
 theorem det_gram_smul (r : ι → 𝕜) (v : ι → E) :
     (gram 𝕜 (fun i ↦ r i • v i)).det = ((∏ i, ‖r i‖ ^ 2 : ℝ) : 𝕜) * (gram 𝕜 v).det := by
   have h := det_gram_sum_smul (diagonal r) v

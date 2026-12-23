@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Affine.ContinuousAffineMap
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
 
+set_option doc.verso true
+
 /-!
 # Strict epigraphs of finite families of affine inequalities
 

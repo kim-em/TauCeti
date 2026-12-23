@@ -20,76 +20,89 @@ import TauCeti.Analysis.Convex.Caratheodory
 import TauCeti.Analysis.InnerProductSpace.Contraction.Basic
 import TauCeti.Analysis.InnerProductSpace.Frame.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-volume ellipsoids
 
-Let `E` be a finite-dimensional inner product space and `F` a normed space of the same dimension.
-For a continuous linear equivalence `T : E ≃L[𝕜] F`, the image `T(B)` of the Euclidean unit ball
-`B` of `E` is an ellipsoid in `F`, and it lies in the closed unit ball of `F` exactly when
-`‖T‖ ≤ 1`. Volumes of such images are compared through determinants on `E`: since
-`S = T ∘ (T⁻¹ ∘ S)`, for every Haar measure on `F` the volume of `S(B)` is that of `T(B)` times
-`|det (T⁻¹ ∘ S)|` over `ℝ`, and times `|det (T⁻¹ ∘ S)|²` over `ℂ`. Comparing determinants
-therefore needs no volume on `F` and no choice of basis.
+Let $`E` be a finite-dimensional inner product space and $`F` a normed space of the same dimension.
+For a continuous linear equivalence $`T` from $`E` to $`F`, the image $`T(B)` of the Euclidean unit
+ball $`B` of $`E` is an ellipsoid in $`F`, and it lies in the closed unit ball of $`F` exactly when
+$`\|T\| \le 1`. Volumes of such images are compared through determinants on $`E`: since
+$`S = T \circ (T^{-1} \circ S)`, for every Haar measure on $`F` the volume of $`S(B)` is that of
+$`T(B)` times $`|\det (T^{-1} \circ S)|` over $`\mathbb{R}`, and times $`|\det (T^{-1} \circ S)|^2`
+over $`\mathbb{C}`. Comparing determinants therefore needs no volume on $`F` and no choice of basis.
 
-`ContinuousLinearEquiv.IsMaxVolumeEllipsoid T` says that `T` is a contraction whose ellipsoid has
-maximal volume in this sense among the images of the Euclidean ball under all contractions
-`S : E →L[𝕜] F`. These are the ellipsoids of John's theorem; when `T` is one, the norm
-`x ↦ ‖T x‖` on `E` is in *John's position*: its closed unit ball contains the Euclidean unit ball,
-which is the inscribed ellipsoid of maximal volume.
+{forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid` applied to $`T` says that $`T` is a
+contraction whose ellipsoid has maximal volume in this sense among the images of the Euclidean ball
+under all contractions $`S`, continuous $`\Bbbk`-linear maps from $`E` to $`F`. These are the
+ellipsoids of John's theorem; when $`T` is one, the norm $`x \mapsto \|T x\|` on $`E` is in _John's
+position_: its closed unit ball contains the Euclidean unit ball, which is the inscribed ellipsoid
+of maximal volume.
 
 Neither the definition nor the existence theorem uses an inner product: the definition makes sense
 over any nontrivially normed field, and the existence theorem holds over any locally compact one.
 
-**John's theorem** describes a maximal-volume ellipsoid `T` through its contact points, the unit
-vectors `u` with `‖T u‖ = 1`: there are finitely many contact points `uᵢ` and positive weights `cᵢ`
-with `∑ cᵢ ⟪uᵢ, x⟫ uᵢ = x` for every `x`, and then `∑ cᵢ = n` where `n` is the dimension. This is
-the first-order optimality condition for the volume: if no such decomposition existed, separating
-the identity from the convex hull of the rank-one maps `x ↦ ⟪u, x⟫ u` would give an operator `H`
-with `re (trace H) ≤ 0` and `re ⟪u, H u⟫ > 0` at every contact point, and a small multiple of
-`T ∘ (1 - δ H)` would then be a contraction of larger volume. Pairing the decomposition with `x`
-gives `‖x‖² = ∑ cᵢ ‖⟪uᵢ, x⟫‖² ≤ n ‖T x‖²`, so `‖T⁻¹‖ ≤ √n` and every `n`-dimensional normed space
-is at Banach–Mazur distance at most `√n` from the Euclidean space of the same dimension.
+*John's theorem* describes a maximal-volume ellipsoid $`T` through its contact points, the unit
+vectors $`u` with $`\|T u\| = 1`: there are finitely many contact points $`u_i` and positive weights
+$`c_i` with $`\sum_i c_i \langle u_i, x \rangle u_i = x` for every $`x`, and then $`\sum_i c_i = n`
+where $`n` is the dimension. This is the first-order optimality condition for the volume: if no such
+decomposition existed, separating the identity from the convex hull of the rank-one maps
+$`x \mapsto \langle u, x \rangle u` would give an operator $`H` with
+$`re(\operatorname{trace}(H)) \le 0` and $`\operatorname{re} \langle u, H u \rangle > 0` at every
+contact point, and a small multiple of $`T \circ (1 - \delta H)` would then be a contraction of
+larger volume. Pairing the decomposition with $`x` gives
+$`\|x\|^2 = \sum_i c_i \|\langle u_i, x \rangle\|^2 \le n \|T x\|^2`, so $`\|T^{-1}\| \le \sqrt{n}`
+and every $`n`-dimensional normed space is at Banach–Mazur distance at most $`\sqrt{n}` from the
+Euclidean space of the same dimension.
 
 ## Main declarations
 
-* `ContinuousLinearEquiv.IsMaxVolumeEllipsoid`: `T` is a contraction maximizing the determinant.
-* `TauCeti.exists_isMaxVolumeEllipsoid`: between finite-dimensional spaces of equal dimension a
-  maximal-volume ellipsoid exists, by compactness of the unit ball of `E →L[𝕜] F`.
-* `ContinuousLinearEquiv.IsMaxVolumeEllipsoid.isMaxVolumeEllipsoid_iff`: a contraction is maximal
-  exactly when its determinant relative to a maximal one has norm one.
-* `ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_eq_one`: over `ℝ` or `ℂ`, a maximal
-  contraction from a nonzero space has norm one.
-* `ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_norm_eq_one_and_norm_apply_eq_one`: it has a
-  contact point, a unit vector `u` with `‖T u‖ = 1`.
-* `ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_contact_re_inner_apply_nonpos`: over an inner
-  product space, for every operator `H` with `re (trace H) ≤ 0` some contact point `u` has
-  `re ⟪u, H u⟫ ≤ 0`.
-* `ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_sum_rankOne_eq_id`: **John's theorem**, the
-  decomposition `∑ cᵢ • rankOne uᵢ uᵢ = 1` of the identity over contact points `uᵢ` with positive
-  weights `cᵢ` summing to the dimension.
-* `ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_symm_le_sqrt_finrank`: `‖T⁻¹‖ ≤ √n`.
-* `ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_innerSL_comp_symm_le_one`: at a contact point
-  `u`, the functional `y ↦ ⟪u, T⁻¹ y⟫` on `F` has norm at most one.
-* `TauCeti.banachMazurDist_le_sqrt_finrank` and
-  `TauCeti.banachMazurDist_euclideanSpace_le_sqrt_finrank`: an `n`-dimensional normed space is at
-  Banach–Mazur distance at most `√n` from an `n`-dimensional inner product space, in particular
-  from `EuclideanSpace 𝕜 (Fin n)`.
-* `TauCeti.exists_sum_smul_eq_of_finiteDimensional`: John's theorem applied to the dual of an
-  `n`-dimensional normed space `F`, giving a decomposition `∑ cᵢ φᵢ(z) wᵢ = z` of the identity of
-  `F` with `‖wᵢ‖ ≤ 1` and `‖∑ cᵢ bᵢ φᵢ(z)‖ ≤ √n (maxᵢ ‖bᵢ‖) ‖z‖`.
+* {forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid`: $`T` is a contraction maximizing the
+  determinant.
+* {forward}`TauCeti.exists_isMaxVolumeEllipsoid`: between finite-dimensional spaces of equal
+  dimension a maximal-volume ellipsoid exists, by compactness of the unit ball of the space of
+  continuous $`\Bbbk`-linear maps $`E \to F`.
+* {forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.isMaxVolumeEllipsoid_iff`: a contraction is
+  maximal exactly when its determinant relative to a maximal one has norm one.
+* {forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_eq_one`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, a maximal contraction from a nonzero space has norm one.
+* {forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_norm_eq_one_and_norm_apply_eq_one`: it
+  has a contact point, a unit vector $`u` with $`\|T u\| = 1`.
+* {forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_contact_re_inner_apply_nonpos`: over
+  an inner product space, for every operator $`H` with $`re(\operatorname{trace}(H)) \le 0` some
+  contact point $`u` has $`\operatorname{re} \langle u, H u \rangle \le 0`.
+* {forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_sum_rankOne_eq_id`: *John's theorem*,
+  the decomposition $`\sum_i c_i \cdot \operatorname{rankOne}(u_i, u_i) = 1` of the identity over
+  contact points $`u_i` with positive weights $`c_i` summing to the dimension.
+* {forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_symm_le_sqrt_finrank`:
+  $`\|T^{-1}\| \le \sqrt{n}`.
+* {forward}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_innerSL_comp_symm_le_one`: at a contact
+  point $`u`, the functional $`y \mapsto \langle u, T^{-1} y \rangle` on $`F` has norm at most one.
+* {forward}`TauCeti.banachMazurDist_le_sqrt_finrank` and
+  {forward}`TauCeti.banachMazurDist_euclideanSpace_le_sqrt_finrank`: an $`n`-dimensional normed
+  space is at Banach–Mazur distance at most $`\sqrt{n}` from an $`n`-dimensional inner product
+  space, in particular from {forward_lean}`EuclideanSpace 𝕜 (Fin n)`.
+* {forward}`TauCeti.exists_sum_smul_eq_of_finiteDimensional`: John's theorem applied to the dual of
+  an $`n`-dimensional normed space $`F`, giving a decomposition $`\sum_i c_i \varphi_i(z) w_i = z`
+  of the identity of $`F` with $`\|w_i\| \le 1` and
+  $`\|\sum_i c_i b_i \varphi_i(z)\| \le \sqrt{n} (\max_i \|b_i\|) \|z\|`.
 
-At a contact point `u` of John's position, the inequalities
-`ContinuousLinearMap.re_inner_le_norm_mul_norm_apply` and
-`ContinuousLinearMap.norm_inner_le_norm_mul_norm_apply` of
-`TauCeti.Analysis.InnerProductSpace.Contraction.Basic` show that `re ⟪·, u⟫` is a support
-functional of the unit ball of the norm `x ↦ ‖T x‖`, and that `‖⟪u, x⟫‖ ≤ ‖T x‖`.
+At a contact point $`u` of John's position, the inequalities
+{name}`ContinuousLinearMap.re_inner_le_norm_mul_norm_apply` and
+{name}`ContinuousLinearMap.norm_inner_le_norm_mul_norm_apply` of
+{module}`TauCeti.Analysis.InnerProductSpace.Contraction.Basic` show that
+$`\operatorname{re} \langle \cdot, u \rangle` is a support functional of the unit ball of the norm
+$`x \mapsto \|T x\|`, and that $`\|\langle u, x \rangle\| \le \|T x\|`.
 
 ## References
 
-* K. Ball, *An Elementary Introduction to Modern Convex Geometry*, Lecture 3, Theorem 3.1. The
-  proof of John's theorem follows its separation argument, phrased for operators over `ℝ` or `ℂ`.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §13.1.
+* K. Ball, _An Elementary Introduction to Modern Convex Geometry_, Lecture 3, Theorem 3.1. The proof
+  of John's theorem follows its separation argument, phrased for operators over $`\mathbb{R}` or
+  $`\mathbb{C}`.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §13.1.
 -/
 
 public section
@@ -105,12 +118,13 @@ section NormedField
 variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A continuous linear equivalence `T : E ≃L[𝕜] F` from a finite-dimensional space is a
-*maximal-volume ellipsoid* if it is a contraction and, for every contraction `S : E →L[𝕜] F`, the
-determinant of `T⁻¹ ∘ S` has norm at most one. When `E` is an inner product space, `T` maps the
-Euclidean unit ball onto an ellipsoid of maximal volume among the ellipsoids contained in the closed
-unit ball of `F`. Finite dimensionality is required because determinants are only meaningful there:
-`LinearMap.det` is constantly `1` on infinite-dimensional spaces. -/
+/-- A continuous linear equivalence {lean}`T : E ≃L[𝕜] F` from a finite-dimensional space is a
+_maximal-volume ellipsoid_ if it is a contraction and, for every contraction $`S`, continuous
+$`\Bbbk`-linear maps from $`E` to $`F`, the determinant of $`T^{-1} \circ S` has norm at most one.
+When {lean}`E` is an inner product space, {lean}`T` maps the Euclidean unit ball onto an ellipsoid
+of maximal volume among the ellipsoids contained in the closed unit ball of {lean}`F`. Finite
+dimensionality is required because determinants are only meaningful there: {name}`LinearMap.det` is
+constantly $`1` on infinite-dimensional spaces. -/
 structure IsMaxVolumeEllipsoid [FiniteDimensional 𝕜 E] (T : E ≃L[𝕜] F) : Prop where
   /-- The ellipsoid lies in the closed unit ball. -/
   norm_le_one : ‖(T : E →L[𝕜] F)‖ ≤ 1
@@ -133,8 +147,8 @@ theorem norm_det_eq_one (hT : T.IsMaxVolumeEllipsoid) {U : E ≃L[𝕜] F}
   nlinarith [norm_nonneg ((T.symm : F →L[𝕜] E).comp (U : E →L[𝕜] F)).det,
     norm_nonneg ((U.symm : F →L[𝕜] E).comp (T : E →L[𝕜] F)).det]
 
-/-- Given a maximal-volume ellipsoid `T`, a contraction `U` is a maximal-volume ellipsoid exactly
-when the determinant of `T⁻¹ ∘ U` has norm one. -/
+/-- Given a maximal-volume ellipsoid {lean}`T`, a contraction {lean}`U` is a maximal-volume
+ellipsoid exactly when the determinant of $`T^{-1} \circ U` has norm one. -/
 theorem isMaxVolumeEllipsoid_iff (hT : T.IsMaxVolumeEllipsoid) {U : E ≃L[𝕜] F}
     (hU : ‖(U : E →L[𝕜] F)‖ ≤ 1) :
     U.IsMaxVolumeEllipsoid ↔ ‖((T.symm : F →L[𝕜] E).comp (U : E →L[𝕜] F)).det‖ = 1 := by
@@ -156,7 +170,7 @@ open ContinuousLinearEquiv
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [LocallyCompactSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Existence of maximal-volume ellipsoids.** Between finite-dimensional normed spaces of equal
+/-- *Existence of maximal-volume ellipsoids.* Between finite-dimensional normed spaces of equal
 dimension over a locally compact field, some continuous linear equivalence is a maximal-volume
 ellipsoid. -/
 theorem exists_isMaxVolumeEllipsoid [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
@@ -208,8 +222,9 @@ namespace ContinuousLinearEquiv.IsMaxVolumeEllipsoid
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 E] {T : E ≃L[𝕜] F}
 
-/-- Over `ℝ` or `ℂ`, a maximal-volume ellipsoid from a nonzero finite-dimensional space has
-norm one: a contraction of norm `a < 1` could be enlarged by the factor `a⁻¹`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, a maximal-volume ellipsoid from a nonzero
+finite-dimensional space has norm one: a contraction of norm $`a < 1` could be enlarged by the
+factor $`a^{-1}`. -/
 theorem norm_eq_one [Nontrivial E] (hT : T.IsMaxVolumeEllipsoid) : ‖(T : E →L[𝕜] F)‖ = 1 := by
   refine le_antisymm hT.norm_le_one (not_lt.1 fun ha ↦ ?_)
   set a := ‖(T : E →L[𝕜] F)‖
@@ -225,8 +240,9 @@ theorem norm_eq_one [Nontrivial E] (hT : T.IsMaxVolumeEllipsoid) : ‖(T : E →
     RCLike.norm_ofReal, abs_of_pos (inv_pos.2 ha₀)] at h
   exact (one_lt_pow₀ (one_lt_inv₀ ha₀ |>.2 ha) hn.ne').not_ge h
 
-/-- **Contact points.** Over `ℝ` or `ℂ`, a maximal-volume ellipsoid from a nonzero
-finite-dimensional space touches the unit sphere of `F`: some unit vector `u` has `‖T u‖ = 1`. -/
+/-- *Contact points.* Over $`\mathbb{R}` or $`\mathbb{C}`, a maximal-volume ellipsoid from a nonzero
+finite-dimensional space touches the unit sphere of {lean}`F`: some unit vector $`u` has
+$`\|T u\| = 1`. -/
 theorem exists_norm_eq_one_and_norm_apply_eq_one [Nontrivial E] (hT : T.IsMaxVolumeEllipsoid) :
     ∃ u : E, ‖u‖ = 1 ∧ ‖T u‖ = 1 := by
   have : ProperSpace E := FiniteDimensional.proper_rclike 𝕜 E
@@ -252,8 +268,9 @@ open scoped InnerProductSpace
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 E] {T : E ≃L[𝕜] F}
 
-/-- If a continuous function `φ` exceeds `s` at every contact point, then away from the contact
-points, where `φ ≤ s`, the norm `‖T x‖` of a unit vector is bounded by `1 - r` for some `r > 0`. -/
+/-- If a continuous function {lean}`φ` exceeds {lean}`s` at every contact point, then away from the
+contact points, where $`\varphi \le s`, the norm $`\|T x\|` of a unit vector is bounded by $`1 - r`
+for some $`r > 0`. -/
 private theorem exists_norm_apply_le_one_sub (hT : T.IsMaxVolumeEllipsoid) {φ : E → ℝ}
     (hφ : Continuous φ) {s : ℝ} (hs : ∀ x, ‖x‖ = 1 → ‖T x‖ = 1 → s < φ x) :
     ∃ r, 0 < r ∧ ∀ x, ‖x‖ = 1 → φ x ≤ s → ‖T x‖ ≤ 1 - r := by
@@ -275,11 +292,11 @@ private theorem exists_norm_apply_le_one_sub (hT : T.IsMaxVolumeEllipsoid) {φ :
   have : ‖T x‖ ≤ ‖T y‖ := hymax ⟨mem_sphere_zero_iff_norm.2 hx, hxs⟩
   linarith
 
-/-- **First-order optimality of a maximal-volume ellipsoid.** For every operator `H` on `E` with
-`re (trace H) ≤ 0`, some contact point `u`, a unit vector with `‖T u‖ = 1`, has
-`re ⟪u, H u⟫ ≤ 0`. Otherwise, for small `δ > 0`, a multiple of `T ∘ (1 - δ H)` would be a
-contraction of larger volume. This is the dual form of John's theorem
-`exists_sum_rankOne_eq_id`. -/
+/-- *First-order optimality of a maximal-volume ellipsoid.* For every operator {lean}`H` on
+{lean}`E` with $`re(\operatorname{trace}(H)) \le 0`, some contact point $`u`, a unit vector with
+$`\|T u\| = 1`, has $`\operatorname{re} \langle u, H u \rangle \le 0`. Otherwise, for small
+$`\delta > 0`, a multiple of $`T \circ (1 - \delta H)` would be a contraction of larger volume. This
+is the dual form of John's theorem {forward}`exists_sum_rankOne_eq_id`. -/
 theorem exists_contact_re_inner_apply_nonpos [Nontrivial E] (hT : T.IsMaxVolumeEllipsoid)
     (H : E →L[𝕜] E) (hH : re (LinearMap.trace 𝕜 E H) ≤ 0) :
     ∃ u : E, ‖u‖ = 1 ∧ ‖T u‖ = 1 ∧ re ⟪u, H u⟫_𝕜 ≤ 0 := by
@@ -326,10 +343,11 @@ theorem exists_contact_re_inner_apply_nonpos [Nontrivial E] (hT : T.IsMaxVolumeE
   have h₇ : 0 ≤ δ * -re (LinearMap.trace 𝕜 E H) := mul_nonneg hδ.le (neg_nonneg.2 hH)
   nlinarith
 
-/-- In the coordinates of an orthonormal basis `b`, the identity divided by the dimension is a
-convex combination of the matrices `(⟪bⱼ, u⟫ ⟪u, bₖ⟫)ⱼₖ` of the maps `x ↦ ⟪u, x⟫ u` at contact
-points `u`. Otherwise a functional separating it from their convex hull, which is compact, would
-give an operator contradicting `exists_contact_re_inner_apply_nonpos`. -/
+/-- In the coordinates of an orthonormal basis {lean}`b`, the identity divided by the dimension is a
+convex combination of the matrices $`(\langle b_j, u \rangle \langle u, b_k \rangle)_{jk}` of the
+maps $`x \mapsto \langle u, x \rangle u` at contact points $`u`. Otherwise a functional separating
+it from their convex hull, which is compact, would give an operator contradicting
+{name}`exists_contact_re_inner_apply_nonpos`. -/
 private theorem inv_finrank_smul_mem_convexHull [Nontrivial E] (hT : T.IsMaxVolumeEllipsoid)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) :
     (finrank 𝕜 E : ℝ)⁻¹ • (fun p : ι × ι ↦ ⟪b p.1, b p.2⟫_𝕜) ∈
@@ -372,14 +390,15 @@ private theorem inv_finrank_smul_mem_convexHull [Nontrivial E] (hT : T.IsMaxVolu
   have := hfQ (M u) (subset_convexHull ℝ _ ⟨u, ⟨mem_sphere_zero_iff_norm.2 hu, hTu⟩, rfl⟩)
   linarith [hHu u hu]
 
-/-- **John's theorem.** A maximal-volume ellipsoid `T : E ≃L[𝕜] F` decomposes the identity of the
-inner product space `E` over its contact points: there are unit vectors `uᵢ` with `‖T uᵢ‖ = 1` and
-positive weights `cᵢ` summing to the dimension of `E` such that `∑ cᵢ ⟪uᵢ, x⟫ uᵢ = x` for every
-`x`.
+/-- *John's theorem.* A maximal-volume ellipsoid {lean}`T : E ≃L[𝕜] F` decomposes the identity of
+the inner product space {lean}`E` over its contact points: there are unit vectors $`u_i` with
+$`\|T u_i\| = 1` and positive weights $`c_i` summing to the dimension of {lean}`E` such that
+$`\sum_i c_i \langle u_i, x \rangle u_i = x` for every $`x`.
 
-In terms of the norm `x ↦ ‖T x‖` on `E`, whose closed unit ball is then in John's position, the
-`uᵢ` are points of the Euclidean unit sphere on the boundary of that ball, and `re ⟪·, uᵢ⟫` is a
-support functional of the ball at `uᵢ` (`ContinuousLinearMap.re_inner_le_norm_mul_norm_apply`). -/
+In terms of the norm $`x \mapsto \|T x\|` on {lean}`E`, whose closed unit ball is then in John's
+position, the $`u_i` are points of the Euclidean unit sphere on the boundary of that ball, and
+$`\operatorname{re} \langle \cdot, u_i \rangle` is a support functional of the ball at $`u_i`
+({name}`ContinuousLinearMap.re_inner_le_norm_mul_norm_apply`). -/
 theorem exists_sum_rankOne_eq_id (hT : T.IsMaxVolumeEllipsoid) :
     ∃ (m : ℕ) (u : Fin m → E) (c : Fin m → ℝ), (∀ i, ‖u i‖ = 1 ∧ ‖T (u i)‖ = 1) ∧
       (∀ i, 0 < c i) ∧ ∑ i, c i = finrank 𝕜 E ∧
@@ -423,8 +442,9 @@ theorem exists_sum_rankOne_eq_id (hT : T.IsMaxVolumeEllipsoid) :
         push_cast
         exact mul_inv_cancel_left₀ hn' _
 
-/-- Pairing John's decomposition with `x` gives `‖x‖² = ∑ cᵢ ‖⟪uᵢ, x⟫‖² ≤ n ‖T x‖²`: a
-maximal-volume ellipsoid `T` satisfies `‖x‖ ≤ √n ‖T x‖`, where `n` is the dimension. -/
+/-- Pairing John's decomposition with {lean}`x` gives
+$`\|x\|^2 = \sum_i c_i \|\langle u_i, x \rangle\|^2 \le n \|T x\|^2`: a maximal-volume ellipsoid
+{lean}`T` satisfies $`\|x\| \le \sqrt{n} \|T x\|`, where $`n` is the dimension. -/
 theorem norm_le_sqrt_finrank_mul_norm_apply (hT : T.IsMaxVolumeEllipsoid) (x : E) :
     ‖x‖ ≤ √(finrank 𝕜 E) * ‖T x‖ := by
   obtain ⟨m, u, c, hu, hc, hcsum, hid⟩ := hT.exists_sum_rankOne_eq_id
@@ -446,15 +466,16 @@ theorem norm_le_sqrt_finrank_mul_norm_apply (hT : T.IsMaxVolumeEllipsoid) (x : E
     ← Real.sqrt_mul (Nat.cast_nonneg _)]
   exact Real.sqrt_le_sqrt hle
 
-/-- The inverse of a maximal-volume ellipsoid has norm at most `√n`, where `n` is the
+/-- The inverse of a maximal-volume ellipsoid has norm at most $`\sqrt{n}`, where $`n` is the
 dimension. -/
 theorem norm_symm_le_sqrt_finrank (hT : T.IsMaxVolumeEllipsoid) :
     ‖(T.symm : F →L[𝕜] E)‖ ≤ √(finrank 𝕜 E) :=
   ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _) fun y ↦ by
     simpa using hT.norm_le_sqrt_finrank_mul_norm_apply (T.symm y)
 
-/-- At a contact point `u` of a maximal-volume ellipsoid `T`, the *contact functional*
-`y ↦ ⟪u, T⁻¹ y⟫` on `F` has norm at most one, since `‖⟪u, x⟫‖ ≤ ‖T x‖`. -/
+/-- At a contact point {lean}`u` of a maximal-volume ellipsoid {lean}`T`, the _contact functional_
+$`y \mapsto \langle u, T^{-1} y \rangle` on {lean}`F` has norm at most one, since
+$`\|\langle u, x \rangle\| \le \|T x\|`. -/
 theorem norm_innerSL_comp_symm_le_one (hT : T.IsMaxVolumeEllipsoid) {u : E} (hu : ‖u‖ = 1)
     (hTu : ‖T u‖ = 1) : ‖(innerSL 𝕜 u).comp (T.symm : F →L[𝕜] E)‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y ↦ ?_
@@ -469,8 +490,8 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
 
-/-- **John's distance bound.** A finite-dimensional normed space `F` is at Banach–Mazur distance at
-most `√n` from any inner product space `E` of the same dimension `n`. -/
+/-- *John's distance bound.* A finite-dimensional normed space {lean}`F` is at Banach–Mazur distance
+at most $`\sqrt{n}` from any inner product space {lean}`E` of the same dimension $`n`. -/
 theorem banachMazurDist_le_sqrt_finrank (h : finrank 𝕜 E = finrank 𝕜 F) :
     banachMazurDist 𝕜 E F ≤ √(finrank 𝕜 E) := by
   obtain ⟨T, hT⟩ := exists_isMaxVolumeEllipsoid h
@@ -480,8 +501,8 @@ theorem banachMazurDist_le_sqrt_finrank (h : finrank 𝕜 E = finrank 𝕜 F) :
         mul_le_mul hT.norm_le_one hT.norm_symm_le_sqrt_finrank (norm_nonneg _) zero_le_one
     _ = √(finrank 𝕜 E) := one_mul _
 
-/-- An `n`-dimensional normed space is at Banach–Mazur distance at most `√n` from
-`EuclideanSpace 𝕜 (Fin n)`. -/
+/-- An $`n`-dimensional normed space is at Banach–Mazur distance at most $`\sqrt{n}` from
+{forward_lean}`EuclideanSpace 𝕜 (Fin n)`. -/
 theorem banachMazurDist_euclideanSpace_le_sqrt_finrank :
     banachMazurDist 𝕜 F (EuclideanSpace 𝕜 (Fin (finrank 𝕜 F))) ≤ √(finrank 𝕜 F) := by
   rw [banachMazurDist_comm]
@@ -490,11 +511,13 @@ theorem banachMazurDist_euclideanSpace_le_sqrt_finrank :
 
 open scoped InnerProductSpace
 
-/-- **John's theorem on the dual**, read back in an `n`-dimensional normed space `F`: there are
-functionals `φᵢ`, vectors `wᵢ` of norm at most one and weights `cᵢ` with `∑ cᵢ φᵢ(z) wᵢ = z`, such
-that `‖∑ cᵢ bᵢ φᵢ(z)‖ ≤ √n B ‖z‖` whenever all `‖bᵢ‖ ≤ B`. The `φᵢ` are the images of the contact
-points of a maximal-volume ellipsoid `S : ℓ²ₙ → F*`, and the `wᵢ` represent the contact functionals
-on `F*`, which are evaluations because `F` is reflexive. -/
+/-- *John's theorem on the dual*, read back in an $`n`-dimensional normed space {lean}`F`: there are
+functionals $`\varphi_i`, vectors $`w_i` of norm at most one and weights $`c_i` with
+$`\sum_i c_i \varphi_i(z) w_i = z`, such that
+$`\|\sum_i c_i b_i \varphi_i(z)\| \le \sqrt{n} B \|z\|` whenever all $`\|b_i\| \le B`. The
+$`\varphi_i` are the images of the contact points of a maximal-volume ellipsoid
+$`S : \mathcal{l}^2_n \to F^*`, and the $`w_i` represent the contact functionals on $`F^*`, which
+are evaluations because {lean}`F` is reflexive. -/
 theorem exists_sum_smul_eq_of_finiteDimensional :
     ∃ (k : ℕ) (c : Fin k → ℝ) (φ : Fin k → StrongDual 𝕜 F) (w : Fin k → F),
       (∀ i, ‖w i‖ ≤ 1) ∧ (∀ z, ∑ i, ((c i : 𝕜) * φ i z) • w i = z) ∧

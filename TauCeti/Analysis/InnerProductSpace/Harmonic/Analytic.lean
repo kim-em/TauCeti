@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Analysis.PDE.PoissonIntegral.Analytic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic functions are real analytic
 
-Let `E` be a finite-dimensional real inner product space. This file proves that a function
-`f : E → F`, with `F` finite-dimensional, which is harmonic at a point is real analytic there
-(`InnerProductSpace.HarmonicAt.analyticAt`). Mathlib proves this for `E = ℂ` by writing a harmonic
-function locally as the real part of a holomorphic one (`HarmonicAt.analyticAt`); that argument has
-no analogue in other dimensions. Consequently harmonic functions satisfy unique continuation: two
-functions harmonic on a connected open set which agree near one of its points agree on all of it,
-by applying Mathlib's identity principle `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` to
-`InnerProductSpace.HarmonicOnNhd.analyticOnNhd`. This is how potentials of distributions, which
-are harmonic off the support, are shown to vanish on whole components of the complement of the
-support.
+Let $`E` be a finite-dimensional real inner product space. This file proves that a function
+$`f : E \to F`, with $`F` finite-dimensional, which is harmonic at a point is real analytic there
+({forward}`InnerProductSpace.HarmonicAt.analyticAt`). Mathlib proves this for $`E = \mathbb{C}` by
+writing a harmonic function locally as the real part of a holomorphic one
+({forward (full := InnerProductSpace.HarmonicAt.analyticAt)}`HarmonicAt.analyticAt`); that argument
+has no analogue in other dimensions. Consequently harmonic functions satisfy unique continuation:
+two functions harmonic on a connected open set which agree near one of its points agree on all of
+it, by applying Mathlib's identity principle
+{name (scope := "Mathlib.Analysis.Analytic.Uniqueness")}`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`
+to {forward}`InnerProductSpace.HarmonicOnNhd.analyticOnNhd`. This is how potentials of
+distributions, which are harmonic off the support, are shown to vanish on whole components of the
+complement of the support.
 
 ## The argument
 
-By the Poisson representation `TauCeti.eqOn_ballPoissonIntegral_of_harmonicOnNhd`, a function
-harmonic near the closed unit ball of `ℝⁿ` is, in the open ball, the Poisson integral of its
-boundary values, which is real analytic there (`TauCeti.analyticOnNhd_ballPoissonIntegral`). A
-general harmonic function is reduced to this case by an isometry with `ℝⁿ`, a translation and a
-dilation.
+By the Poisson representation {name}`TauCeti.eqOn_ballPoissonIntegral_of_harmonicOnNhd`, a function
+harmonic near the closed unit ball of $`\mathbb{R}^n` is, in the open ball, the Poisson integral of
+its boundary values, which is real analytic there
+({name}`TauCeti.analyticOnNhd_ballPoissonIntegral`). A general harmonic function is reduced to this
+case by an isometry with $`\mathbb{R}^n`, a translation and a dilation.
 
 ## Main declarations
 
-* `InnerProductSpace.HarmonicAt.analyticAt`, `InnerProductSpace.HarmonicOnNhd.analyticOnNhd`:
-  harmonic functions are real analytic.
+* {forward}`InnerProductSpace.HarmonicAt.analyticAt`,
+  {forward}`InnerProductSpace.HarmonicOnNhd.analyticOnNhd`: harmonic functions are real analytic.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3, Theorem 10.
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Chapter 1.
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3, Theorem 10.
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Chapter 1.
 -/
 
 public section
@@ -94,7 +99,7 @@ private theorem HarmonicAt.analyticAt_real {f : E → ℝ} (hf : HarmonicAt f x)
     (L.analyticAt _).comp (analyticAt_id.sub analyticAt_const)
   exact AnalyticAt.comp (f := fun z ↦ L (z - x)) (by simpa using hv₀) hψ
 
-/-- **Harmonic functions are real analytic.** A function on a finite-dimensional real inner
+/-- *Harmonic functions are real analytic.* A function on a finite-dimensional real inner
 product space, with values in a finite-dimensional real normed space, which is harmonic at a
 point is real analytic there. -/
 theorem HarmonicAt.analyticAt (hf : HarmonicAt f x) : AnalyticAt ℝ f x := by
@@ -105,7 +110,7 @@ theorem HarmonicAt.analyticAt (hf : HarmonicAt f x) : AnalyticAt ℝ f x := by
     ((hf.comp_CLM ((ContinuousLinearMap.proj i).comp c.toContinuousLinearMap)).analyticAt_real)
   simpa [Function.comp_def] using (c.symm.toContinuousLinearMap.analyticAt _).comp hc
 
-/-- **Harmonic functions are real analytic.** A function harmonic on a neighbourhood of a set is
+/-- *Harmonic functions are real analytic.* A function harmonic on a neighbourhood of a set is
 real analytic there. -/
 theorem HarmonicOnNhd.analyticOnNhd {s : Set E} (hf : HarmonicOnNhd f s) :
     AnalyticOnNhd ℝ f s :=

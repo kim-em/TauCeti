@@ -8,54 +8,61 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Diagonal
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Cutoff
 import TauCeti.Order.Northcott.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectrum and resolvent of diagonal operators
 
-Let `b` be a Hilbert basis of an inner product space `E` and `c : ι → 𝕜` a family of scalars. The
-diagonal operator `b.diagonalPMap c` multiplies the `i`-th coordinate by `c i`. This file computes
-its spectral data.
+Let $`b` be a Hilbert basis of an inner product space $`E` and $`c : \iota \to \mathbb{k}` a family
+of scalars. The diagonal operator {name}`HilbertBasis.diagonalPMap` of $`b` and $`c` multiplies the
+$`i`-th coordinate by $`c i`. This file computes its spectral data.
 
-* **Resolvent.** `z • I - b.diagonalPMap c` has a bounded inverse exactly when `z` stays at a
-  positive distance from all the coefficients, `δ ≤ ‖z - c i‖` for some `δ > 0` and every `i`
-  (`HilbertBasis.mem_continuousResolventSet_diagonalPMap_iff`). The inverse is then the bounded
-  diagonal operator with entries `(z - c i)⁻¹` (`HilbertBasis.inner_resolvent_diagonalPMap`).
-  Conversely, the resolvent sends `b i` to `(z - c i)⁻¹ • b i`, so its norm bounds `‖z - c i‖⁻¹`.
-* **Spectrum.** Hence the spectrum is the closure of the set of coefficients
-  (`HilbertBasis.spectrum_diagonalPMap`). For instance the coefficients `1 / (n + 1)` give the
-  spectrum `{0} ∪ {1 / (n + 1)}`, which contains `0` although `0` is not an eigenvalue.
-* **Compact resolvent.** `b.diagonalPMap c` has compact resolvent exactly when the coefficient
-  norms form a Northcott family, that is, only finitely many `i` satisfy `‖c i‖ ≤ R`, for every `R`
-  (`HilbertBasis.hasCompactResolvent_diagonalPMap_iff`). One direction is the finiteness of the
-  eigenvalues of an operator with compact resolvent in a bounded set
-  (`LinearPMap.HasCompactResolvent.northcott_norm_of_orthonormal`). For the other, the Northcott
-  property leaves only finitely many coefficients in the ball of radius `2`, so some real point
-  `z` of `[0, 1]` lies outside the closure of the coefficients. The resolvent at `z` is the
-  diagonal operator with entries `(z - c i)⁻¹`, which tend to zero along the cofinite filter, and
-  such a diagonal operator is compact (`HilbertBasis.isCompactOperator_diagonal_iff`).
+* *Resolvent.* $`z \cdot I` minus {name}`HilbertBasis.diagonalPMap` of $`b` and $`c` has a bounded
+  inverse exactly when $`z` stays at a positive distance from all the coefficients,
+  $`\delta \le \|z - c i\|` for some $`\delta > 0` and every $`i`
+  ({forward}`HilbertBasis.mem_continuousResolventSet_diagonalPMap_iff`). The inverse is then the
+  bounded diagonal operator with entries $`(z - c i)^{-1}`
+  ({forward}`HilbertBasis.inner_resolvent_diagonalPMap`). Conversely, the resolvent sends $`b i` to
+  $`(z - c i)^{-1} \cdot b i`, so its norm bounds $`\|z - c i\|^{-1}`.
+* *Spectrum.* Hence the spectrum is the closure of the set of coefficients
+  ({forward}`HilbertBasis.spectrum_diagonalPMap`). For instance the coefficients $`1 / (n + 1)` give
+  the spectrum $`\{0\} \cup \{1 / (n + 1)\}`, which contains $`0` although $`0` is not an
+  eigenvalue.
+* *Compact resolvent.* {name}`HilbertBasis.diagonalPMap` of $`b` and $`c` has compact resolvent
+  exactly when the coefficient norms form a Northcott family, that is, only finitely many $`i`
+  satisfy $`\|c i\| \le R`, for every $`R`
+  ({forward}`HilbertBasis.hasCompactResolvent_diagonalPMap_iff`). One direction is the finiteness of
+  the eigenvalues of an operator with compact resolvent in a bounded set
+  ({name}`LinearPMap.HasCompactResolvent.northcott_norm_of_orthonormal`). For the other, the
+  Northcott property leaves only finitely many coefficients in the ball of radius $`2`, so some real
+  point $`z` of $`[0, 1]` lies outside the closure of the coefficients. The resolvent at $`z` is the
+  diagonal operator with entries $`(z - c i)^{-1}`, which tend to zero along the cofinite filter,
+  and such a diagonal operator is compact ({name}`HilbertBasis.isCompactOperator_diagonal_iff`).
 
 Every self-adjoint operator with a Hilbert basis of eigenvectors is the diagonal operator of its
-eigenvalues (`IsSelfAdjoint.eq_diagonalPMap`), and diagonal operators model the tensor sums
-`A ⊗ 1 + 1 ⊗ B` of such operators. The compact resolvent criterion therefore reduces the
-compactness of the resolvent of a tensor sum to counting pairs of eigenvalues
-(`Northcott.prod_add`).
+eigenvalues ({name}`IsSelfAdjoint.eq_diagonalPMap`), and diagonal operators model the tensor sums
+$`A \otimes 1 + 1 \otimes B` of such operators. The compact resolvent criterion therefore reduces
+the compactness of the resolvent of a tensor sum to counting pairs of eigenvalues
+({name (scope := "TauCeti.Order.Northcott.Prod")}`Northcott.prod_add`).
 
 ## Main results
 
-* `HilbertBasis.mem_continuousResolventSet_diagonalPMap_iff`: the resolvent set of a diagonal
-  operator.
-* `HilbertBasis.inner_resolvent_diagonalPMap`: the coordinates of the resolvent.
-* `HilbertBasis.spectrum_diagonalPMap`: the spectrum is the closure of the coefficients.
-* `HilbertBasis.hasCompactResolvent_diagonalPMap_iff`: the compact resolvent criterion.
-* `HilbertBasis.northcott_sq_of_hasCompactResolvent_diagonalPMap`: the squared coefficients of a
-  diagonal operator with real coefficients and compact resolvent have only finitely many members
-  below every bound.
+* {forward}`HilbertBasis.mem_continuousResolventSet_diagonalPMap_iff`: the resolvent set of a
+  diagonal operator.
+* {forward}`HilbertBasis.inner_resolvent_diagonalPMap`: the coordinates of the resolvent.
+* {forward}`HilbertBasis.spectrum_diagonalPMap`: the spectrum is the closure of the coefficients.
+* {forward}`HilbertBasis.hasCompactResolvent_diagonalPMap_iff`: the compact resolvent criterion.
+* {forward}`HilbertBasis.northcott_sq_of_hasCompactResolvent_diagonalPMap`: the squared coefficients
+  of a diagonal operator with real coefficients and compact resolvent have only finitely many
+  members below every bound.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   §VIII.3 (the spectrum of a multiplication operator is the essential range of the multiplier).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.14, Theorem XIII.64 (compact resolvent and eigenvalues tending to infinity).
 -/
 
@@ -73,8 +80,8 @@ variable {ι 𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductS
 
 /-! ### The resolvent -/
 
-/-- The bounded family `(z - c i)⁻¹`, for `z` at distance at least `δ > 0` from every
-coefficient. -/
+/-- The bounded family $`(z - c i)^{-1}`, for {lean}`z` at distance at least $`\delta > 0` from
+every coefficient. -/
 private def resolventEntries (z : 𝕜) {δ : ℝ} (hδ : 0 < δ) (hz : ∀ i, δ ≤ ‖z - c i‖) :
     ℓ^∞(ι, 𝕜) :=
   ⟨fun i ↦ (z - c i)⁻¹, memℓp_infty ⟨δ⁻¹, by
@@ -87,14 +94,15 @@ private theorem resolventEntries_apply {δ : ℝ} (hδ : 0 < δ) (hz : ∀ i, δ
     resolventEntries c z hδ hz i = (z - c i)⁻¹ :=
   rfl
 
-/-- The coordinates of the diagonal operator with entries `(z - c i)⁻¹`. -/
+/-- The coordinates of the diagonal operator with entries {lean}`(z - c i)⁻¹`. -/
 private theorem inner_diagonal_resolventEntries {δ : ℝ} (hδ : 0 < δ) (hz : ∀ i, δ ≤ ‖z - c i‖)
     (y : E) (i : ι) :
     ⟪b i, b.diagonal (resolventEntries c z hδ hz) y⟫_𝕜 = (z - c i)⁻¹ * ⟪b i, y⟫_𝕜 := by
   rw [← b.repr_apply_apply, repr_diagonal, b.repr_apply_apply, resolventEntries_apply]
 
-/-- If `z` lies at distance at least `δ > 0` from every coefficient, the diagonal operator with
-entries `(z - c i)⁻¹` inverts `z • I - b.diagonalPMap c`. -/
+/-- If {lean}`z` lies at distance at least $`\delta > 0` from every coefficient, the diagonal
+operator with entries $`(z - c i)^{-1}` inverts $`z \cdot I` minus {name}`HilbertBasis.diagonalPMap`
+of $`b` and $`c`. -/
 private theorem isResolventAt_diagonal_resolventEntries {δ : ℝ} (hδ : 0 < δ)
     (hz : ∀ i, δ ≤ ‖z - c i‖) :
     IsResolventAt (b.diagonalPMap c) z (b.diagonal (resolventEntries c z hδ hz)) := by
@@ -110,8 +118,9 @@ private theorem isResolventAt_diagonal_resolventEntries {δ : ℝ} (hδ : 0 < δ
       inner_smul_right, hp' i]
     field_simp [hne i]
 
-/-- **The resolvent set of a diagonal operator.** `z • I - b.diagonalPMap c` has a bounded inverse
-if and only if `z` lies at a positive distance from all the coefficients `c i`. -/
+/-- *The resolvent set of a diagonal operator.* $`z \cdot I` minus {name}`HilbertBasis.diagonalPMap`
+of $`b` and $`c` has a bounded inverse if and only if {lean}`z` lies at a positive distance from all
+the coefficients $`c i`. -/
 theorem mem_continuousResolventSet_diagonalPMap_iff :
     z ∈ (b.diagonalPMap c).continuousResolventSet ↔ ∃ δ > 0, ∀ i, δ ≤ ‖z - c i‖ := by
   refine ⟨fun h ↦ ?_, fun ⟨δ, hδ, hz⟩ ↦
@@ -129,8 +138,8 @@ theorem mem_continuousResolventSet_diagonalPMap_iff :
     linarith
   exact inv_le_of_inv_le₀ (norm_pos_iff.2 hne) hle
 
-/-- **The resolvent of a diagonal operator.** On the resolvent set, the resolvent of
-`b.diagonalPMap c` at `z` is diagonal, with entries `(z - c i)⁻¹`. -/
+/-- *The resolvent of a diagonal operator.* On the resolvent set, the resolvent of
+{lean}`b.diagonalPMap c` at {lean}`z` is diagonal, with entries {lean}`(z - c i)⁻¹`. -/
 @[simp]
 theorem inner_resolvent_diagonalPMap (hz : z ∈ (b.diagonalPMap c).continuousResolventSet) (x : E)
     (i : ι) :
@@ -139,7 +148,7 @@ theorem inner_resolvent_diagonalPMap (hz : z ∈ (b.diagonalPMap c).continuousRe
   rw [resolvent_eq_of_isResolventAt (b.isResolventAt_diagonal_resolventEntries c hδ hzδ),
     inner_diagonal_resolventEntries]
 
-/-- **The spectrum of a diagonal operator** is the closure of the set of its coefficients. -/
+/-- *The spectrum of a diagonal operator* is the closure of the set of its coefficients. -/
 theorem spectrum_diagonalPMap : (b.diagonalPMap c).spectrum = closure (Set.range c) := by
   ext z
   rw [mem_spectrum_iff, mem_continuousResolventSet_diagonalPMap_iff, Metric.mem_closure_range_iff]
@@ -147,7 +156,7 @@ theorem spectrum_diagonalPMap : (b.diagonalPMap c).spectrum = closure (Set.range
 
 /-! ### Compact resolvent -/
 
-/-- If only finitely many coefficients have norm at most `2`, some real point of `[0, 1]` lies
+/-- If only finitely many coefficients have norm at most $`2`, some real point of $`[0, 1]` lies
 outside the closure of the coefficients. -/
 private theorem exists_ofReal_notMem_closure_range [Northcott fun i ↦ ‖c i‖] :
     ∃ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 ∧ (t : 𝕜) ∉ closure (Set.range c) := by
@@ -168,8 +177,8 @@ private theorem exists_ofReal_notMem_closure_range [Northcott fun i ↦ ‖c i�
   rw [abs_of_nonneg ht.1] at h2'
   linarith [ht.2]
 
-/-- **Compact resolvent of a diagonal operator.** `b.diagonalPMap c` has compact resolvent if and
-only if only finitely many coefficients satisfy `‖c i‖ ≤ R`, for every `R`. -/
+/-- *Compact resolvent of a diagonal operator.* {lean}`b.diagonalPMap c` has compact resolvent if
+and only if only finitely many coefficients satisfy $`\|c i\| \le R`, for every $`R`. -/
 theorem hasCompactResolvent_diagonalPMap_iff :
     (b.diagonalPMap c).HasCompactResolvent ↔ Northcott fun i ↦ ‖c i‖ := by
   refine ⟨fun h ↦ h.northcott_norm_of_orthonormal b.orthonormal fun i ↦
@@ -193,9 +202,9 @@ theorem hasCompactResolvent_diagonalPMap_iff :
   simpa only [resolventEntries_apply, norm_inv] using h0
 
 variable {b} in
-/-- **The squared eigenvalues of an operator with compact resolvent.** If the diagonal operator
-`b.diagonalPMap λ` with real coefficients has compact resolvent, then only finitely many of the
-squares `λ i ²` lie below every bound. -/
+/-- *The squared eigenvalues of an operator with compact resolvent.* If the diagonal operator
+$`\operatorname{diagonalPMap}(b, \lambda)` with real coefficients has compact resolvent, then only
+finitely many of the squares $`(\lambda i)^2` lie below every bound. -/
 theorem northcott_sq_of_hasCompactResolvent_diagonalPMap {lam : ι → ℝ}
     (h : (b.diagonalPMap fun i ↦ (lam i : 𝕜)).HasCompactResolvent) :
     Northcott fun i ↦ lam i ^ 2 :=

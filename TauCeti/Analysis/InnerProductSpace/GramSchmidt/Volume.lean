@@ -12,44 +12,48 @@ import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
 import TauCeti.Analysis.InnerProductSpace.InfDist
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Extension
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of a family close to a low-dimensional subspace
 
-For a family `h₀, …, h_(k-1)` in a real inner product space, the product of the norms of its
-Gram–Schmidt vectors `∏ ‖gramSchmidt ℝ h i‖` is the `k`-dimensional volume of the parallelepiped
-spanned by the family. If every `h i` has norm at most `a` and lies within distance `b` of a
-subspace `W` of rank at most `m ≤ k`, then
+For a family $`h_0, \ldots, h_{k-1}` in a real inner product space, the product of the norms of its
+Gram–Schmidt vectors $`\prod_i \|\operatorname{gramSchmidt}(\mathbb{R}, h, i)\|` is the
+$`k`-dimensional volume of the parallelepiped spanned by the family. If every $`h(i)` has norm at
+most $`a` and lies within distance $`b` of a subspace $`W` of rank at most $`m \le k`, then
 
-`∏ ‖gramSchmidt ℝ h i‖ ^ 2 ≤ (k / m) ^ m (k / (k - m)) ^ (k - m) a ^ (2 m) b ^ (2 (k - m))`.
+$`\prod_i \|\operatorname{gramSchmidt}(\mathbb{R}, h, i)\|^2 \le (k / m)^m (k / (k - m))^{k - m} a^{2 m} b^{2 (k - m)}`.
 
-So a family that is almost contained in an `m`-dimensional subspace has small volume, with the
-distance `b` entering only to the power `k - m`.
+So a family that is almost contained in an $`m`-dimensional subspace has small volume, with the
+distance $`b` entering only to the power $`k - m`.
 
-The proof works in the span `Y` of the family, of dimension `k` when the volume is nonzero. The
-volume is the absolute determinant of the family in any orthonormal basis of `Y`. Choose one whose
-first `k - m` vectors are orthogonal to `W`, possible since the vectors of `Y` orthogonal to `W`
-form a subspace of dimension at least `k - m`. Hadamard's inequality bounds the determinant by the
+The proof works in the span $`Y` of the family, of dimension $`k` when the volume is nonzero. The
+volume is the absolute determinant of the family in any orthonormal basis of $`Y`. Choose one whose
+first $`k - m` vectors are orthogonal to $`W`, possible since the vectors of $`Y` orthogonal to $`W`
+form a subspace of dimension at least $`k - m`. Hadamard's inequality bounds the determinant by the
 product of the Euclidean norms of the rows of the coordinate matrix. The arithmetic–geometric mean
-inequality bounds the products over the first `k - m` rows and the last `m` rows separately: the
-first rows measure the components orthogonal to `W`, of total squared norm at most `k b ^ 2`, and
-all the rows together have total squared norm at most `k a ^ 2`.
+inequality bounds the products over the first $`k - m` rows and the last $`m` rows separately: the
+first rows measure the components orthogonal to $`W`, of total squared norm at most $`k b^2`, and
+all the rows together have total squared norm at most $`k a^2`.
 
 This is the lemma behind the product inequality of DeVore, Petrova and Wojtaszczyk for the weak
 greedy algorithm.
 
 ## Main results
 
-* `InnerProductSpace.prod_norm_gramSchmidt_sq_le_prod_sum_norm_inner_sq`: Hadamard's inequality
-  for the rows of the coordinate matrix, `∏ ‖gramSchmidt 𝕜 h i‖ ^ 2 ≤ ∏ x, ∑ i, ‖⟪B x, h i⟫‖ ^ 2`
-  for an orthonormal basis `B` of an `n`-dimensional space over `ℝ` or `ℂ`.
-* `InnerProductSpace.prod_norm_gramSchmidt_sq_le`: the volume bound above.
+* {forward}`InnerProductSpace.prod_norm_gramSchmidt_sq_le_prod_sum_norm_inner_sq`: Hadamard's
+  inequality for the rows of the coordinate matrix,
+  $`\prod_i \|\operatorname{gramSchmidt}(\Bbbk, h, i)\|^2 \le \prod_x \sum_i \|\langle B(x), h(i)\rangle\|^2`
+  for an orthonormal basis $`B` of an $`n`-dimensional space over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`InnerProductSpace.prod_norm_gramSchmidt_sq_le`: the volume bound above.
 
 ## References
 
 * R. DeVore, G. Petrova and P. Wojtaszczyk, *Greedy algorithms for reduced bases in Banach
   spaces*, Constructive Approximation 37 (2013), 455–466, the lemma on lower triangular matrices.
-* A. Cohen and R. DeVore, *Approximation of high-dimensional parametric PDEs*, Acta Numerica 24
+* A. Cohen and R. DeVore, _Approximation of high-dimensional parametric PDEs_, Acta Numerica 24
   (2015), proof of Theorem 8.3, p. 138.
 -/
 
@@ -62,10 +66,11 @@ namespace InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Hadamard's inequality for the rows of the coordinate matrix.** For `n` vectors `h i` in
-an `n`-dimensional inner product space and any orthonormal basis `B`, the squared volume
-`∏ ‖gramSchmidt 𝕜 h i‖ ^ 2` is at most the product over the basis vectors `B x` of the sums
-`∑ i, ‖⟪B x, h i⟫‖ ^ 2` of the squared coordinates of the family along `B x`. -/
+/-- *Hadamard's inequality for the rows of the coordinate matrix.* For {lean}`n` vectors $`h(i)` in
+an {lean}`n`-dimensional inner product space and any orthonormal basis {lean}`B`, the squared volume
+{lean}`∏ i, ‖gramSchmidt 𝕜 h i‖ ^ 2` is at most the product over the basis vectors $`B(x)` of the
+sums $`\sum_i \|\langle B(x), h(i)\rangle\|^2` of the squared coordinates of the family along
+$`B(x)`. -/
 theorem prod_norm_gramSchmidt_sq_le_prod_sum_norm_inner_sq {𝕜 F ι : Type*} [RCLike 𝕜]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [Fintype ι] {n : ℕ} (hF : finrank 𝕜 F = n)
     (B : OrthonormalBasis ι 𝕜 F) (h : Fin n → F) :
@@ -95,9 +100,10 @@ theorem prod_norm_gramSchmidt_sq_le_prod_sum_norm_inner_sq {𝕜 F ι : Type*} [
         pow_le_pow_left₀ (Finset.prod_nonneg fun _ _ ↦ norm_nonneg _) hdet 2
     _ = ∏ x, ∑ i, ‖inner 𝕜 (B x) (h i)‖ ^ 2 := by simp only [← Finset.prod_pow, hrow]
 
-/-- A family of `l + m` vectors with no vanishing Gram–Schmidt vector has an orthonormal basis `B`
-of its span whose first `l` vectors are orthogonal to a subspace `W` of dimension at most `m`, and
-its squared volume is at most the product of its coordinate sums `∑ i, ⟪B x, h i⟫ ^ 2`. -/
+/-- A family of $`l + m` vectors with no vanishing Gram–Schmidt vector has an orthonormal basis $`B`
+of its span whose first {lean}`l` vectors are orthogonal to a subspace {lean}`W` of dimension at
+most {lean}`m`, and its squared volume is at most the product of its coordinate sums
+$`\sum_i \langle B(x), h(i)\rangle^2`. -/
 private theorem exists_orthonormalBasis_prod_norm_gramSchmidt_sq_le {l m : ℕ}
     {h : Fin (l + m) → E} (h0 : ∀ i, gramSchmidt ℝ h i ≠ 0) {W : Submodule ℝ E}
     [FiniteDimensional ℝ W] (hW : finrank ℝ W ≤ m) :
@@ -131,9 +137,9 @@ private theorem exists_orthonormalBasis_prod_norm_gramSchmidt_sq_le {l m : ℕ}
   have hvol := prod_norm_gramSchmidt_sq_le_prod_sum_norm_inner_sq hY B h'
   simpa only [hgs, Submodule.coe_inner, hh', Real.norm_eq_abs, sq_abs] using hvol
 
-/-- If the squared coordinates of each of `k` vectors `h i` along `p` vectors `u j` sum to at
-most `c`, then by the arithmetic–geometric mean inequality the product over `j` of the coordinate
-sums `∑ i, ⟪u j, h i⟫ ^ 2` is at most `(k c / p) ^ p`. -/
+/-- If the squared coordinates of each of {lean}`k` vectors $`h(i)` along {lean}`p` vectors $`u(j)`
+sum to at most {lean}`c`, then by the arithmetic–geometric mean inequality the product over $`j` of
+the coordinate sums $`\sum_i \langle u(j), h(i)\rangle^2` is at most $`(k c / p)^p`. -/
 private theorem prod_sum_inner_sq_le {p k : ℕ} (u : Fin p → E) (h : Fin k → E) {c : ℝ}
     (hc : ∀ i, ∑ j, ⟪u j, h i⟫ ^ 2 ≤ c) :
     ∏ j, ∑ i, ⟪u j, h i⟫ ^ 2 ≤ (k * c / p) ^ p := by
@@ -144,10 +150,10 @@ private theorem prod_sum_inner_sq_le {p k : ℕ} (u : Fin p → E) (h : Fin k �
   rw [Finset.sum_comm]
   exact (Finset.sum_le_card_nsmul _ _ c fun i _ ↦ hc i).trans_eq (by simp)
 
-/-- **The volume of a family close to a low-dimensional subspace.** If each of the `k` vectors
-`h i` has norm at most `a` and lies within distance `b` of a subspace `W` of rank at most `m ≤ k`,
-then the squared volume `∏ ‖gramSchmidt ℝ h i‖ ^ 2` of the family is at most
-`(k / m) ^ m (k / (k - m)) ^ (k - m) a ^ (2 m) b ^ (2 (k - m))`. -/
+/-- *The volume of a family close to a low-dimensional subspace.* If each of the {lean}`k` vectors
+$`h(i)` has norm at most {lean}`a` and lies within distance {lean}`b` of a subspace {lean}`W` of
+rank at most $`m \le k`, then the squared volume {lean}`∏ i, ‖gramSchmidt ℝ h i‖ ^ 2` of the family
+is at most $`(k / m)^m (k / (k - m))^{k - m} a^{2 m} b^{2 (k - m)}`. -/
 theorem prod_norm_gramSchmidt_sq_le {k m : ℕ} (hmk : m ≤ k) (h : Fin k → E)
     {W : Submodule ℝ E} (hW : Module.rank ℝ W ≤ m) {a b : ℝ} (ha : ∀ i, ‖h i‖ ≤ a)
     (hb : ∀ i, infDist (h i) W ≤ b) :

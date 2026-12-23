@@ -7,45 +7,54 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison principle and Dirichlet uniqueness for the Laplacian
 
-`TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple` proves the weak maximum
-principle: a continuous, `C²`, subharmonic (`0 ≤ Δ f`) function on a compact set is bounded on all
-of `K` by any bound it respects on `frontier K`. This file turns that one-sided statement into the
-two-function **comparison principle** and its consequence, **uniqueness for the Dirichlet problem**.
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple` proves the weak maximum
+principle: a continuous, $`C^2`, subharmonic ($`0 \le \Delta f`) function on a compact set is
+bounded on all of $`K` by any bound it respects on $`\operatorname{frontier}(K)`. This file turns
+that one-sided statement into the two-function *comparison principle* and its consequence,
+*uniqueness for the Dirichlet problem*.
 
-Applied to the difference `f - g`, the weak maximum principle says: if `Δ g ≤ Δ f` on the interior
-and `f ≤ g` on the frontier, then `f ≤ g` throughout `K`. Comparing in both directions gives that a
-solution of the Poisson equation `Δ u = h` in `interior K` is determined on all of `K` by its
-boundary values on `frontier K`; specialized to `h = 0` this is uniqueness of the Dirichlet problem
+Applied to the difference $`f - g`, the weak maximum principle says: if $`\Delta g \le \Delta f` on
+the interior and $`f \le g` on the frontier, then $`f \le g` throughout $`K`. Comparing in both
+directions gives that a solution of the Poisson equation $`\Delta u = h` in
+$`\operatorname{interior}(K)` is determined on all of $`K` by its boundary values on
+$`\operatorname{frontier}(K)`; specialized to $`h = 0` this is uniqueness of the Dirichlet problem
 for the Laplace equation. The maximum and minimum of a harmonic function are attained on the
-frontier, so a harmonic function is bounded by the supremum of `|·|` over `frontier K`.
+frontier, so a harmonic function is bounded by the supremum of $`|\cdot|` over
+$`\operatorname{frontier}(K)`.
 
 ## Main declarations
 
-* `TauCeti.le_of_laplacian_le_of_le_frontier`: **comparison principle**. If `Δ g ≤ Δ f` on the
-  interior of a compact set and `f ≤ g` on its frontier, then `f ≤ g` on all of `K`.
-* `TauCeti.eqOn_of_laplacian_eqOn_of_eqOn_frontier`: **uniqueness for the Poisson equation**. Two
-  functions with the same Laplacian on the interior and the same boundary values agree on `K`.
-* `TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier`: **uniqueness of the Dirichlet problem** for the
-  Laplace equation: two harmonic functions with the same boundary values agree on `K`.
-* `TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier_of_isLittleO`,
-  `TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier_of_tendsto`: uniqueness of the Dirichlet problem
-  on a closed set, compact or not, when the difference of the two functions is negligible at
-  infinity against a superharmonic barrier, or tends to `0` at infinity.
-* `TauCeti.exists_mem_frontier_isMaxOn_of_harmonicOnNhd` /
-  `TauCeti.exists_mem_frontier_isMinOn_of_harmonicOnNhd`: a harmonic function attains its
+* {forward}`TauCeti.le_of_laplacian_le_of_le_frontier`: *comparison principle*. If
+  $`\Delta g \le \Delta f` on the interior of a compact set and $`f \le g` on its frontier, then
+  $`f \le g` on all of $`K`.
+* {forward}`TauCeti.eqOn_of_laplacian_eqOn_of_eqOn_frontier`: *uniqueness for the Poisson equation*.
+  Two functions with the same Laplacian on the interior and the same boundary values agree on $`K`.
+* {forward}`TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier`: *uniqueness of the Dirichlet problem*
+  for the Laplace equation: two harmonic functions with the same boundary values agree on $`K`.
+* {forward}`TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier_of_isLittleO`,
+  {forward}`TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier_of_tendsto`: uniqueness of the Dirichlet
+  problem on a closed set, compact or not, when the difference of the two functions is negligible at
+  infinity against a superharmonic barrier, or tends to $`0` at infinity.
+* {forward}`TauCeti.exists_mem_frontier_isMaxOn_of_harmonicOnNhd` /
+  {forward}`TauCeti.exists_mem_frontier_isMinOn_of_harmonicOnNhd`: a harmonic function attains its
   maximum and its minimum on the frontier.
-* `TauCeti.abs_le_of_harmonicOnNhd_of_abs_le_frontier`: a harmonic function is bounded on `K` by any
-  bound its absolute value respects on `frontier K`.
-* `TauCeti.laplacian_add_mul_sub_norm_sub_sq_div`: the barrier
-  `ε + C (R² - ‖y - y₀‖²) / (2 dim E)` has Laplacian `-C`.
-* `TauCeti.le_add_mul_sq_sub_div_of_neg_le_laplacian`: a function with `Δ v ≥ -C` on a ball of
-  radius `R` about `c` and `v ≤ M` on its sphere is at most `M + C (R² - ‖x - c‖²) / (2 dim E)`.
-* `TauCeti.abs_le_add_mul_sq_div_of_abs_laplacian_le`: a function with `|Δ u| ≤ C` on a ball of
-  radius `R` and `|u| ≤ ε` outside it is bounded by `ε + C R² / (2 dim E)`.
+* {forward}`TauCeti.abs_le_of_harmonicOnNhd_of_abs_le_frontier`: a harmonic function is bounded on
+  $`K` by any bound its absolute value respects on $`\operatorname{frontier}(K)`.
+* {forward}`TauCeti.laplacian_add_mul_sub_norm_sub_sq_div`: the barrier
+  $`\varepsilon + C (R^2 - \|y - y_0\|^2) / (2 \dim E)` has Laplacian $`-C`.
+* {forward}`TauCeti.le_add_mul_sq_sub_div_of_neg_le_laplacian`: a function with $`\Delta v \ge -C`
+  on a ball of radius $`R` about $`c` and $`v \le M` on its sphere is at most
+  $`M + C (R^2 - \|x - c\|^2) / (2 \dim E)`.
+* {forward}`TauCeti.abs_le_add_mul_sq_div_of_abs_laplacian_le`: a function with $`|\Delta u| \le C`
+  on a ball of radius $`R` and $`|u| \le \varepsilon` outside it is bounded by
+  $`\varepsilon + C R^2 / (2 \dim E)`.
 -/
 
 public section
@@ -62,12 +71,13 @@ section Nontrivial
 
 variable [Nontrivial E] {K : Set E} {f g : E → ℝ}
 
-/-- **Comparison principle for the Laplacian.**
+/-- *Comparison principle for the Laplacian.*
 
-Let `K` be compact, and let `f`, `g` be continuous on `K` and `C²` on `interior K`. If `f` is at
-least as subharmonic as `g` there (`Δ g ≤ Δ f`) and `f ≤ g` on `frontier K`, then `f ≤ g` on all of
-`K`. This is the two-function form of the weak maximum principle
-`le_of_laplacian_nonneg_le_frontier`, applied to the difference `f - g`. -/
+Let {lean}`K` be compact, and let {lean}`f`, {lean}`g` be continuous on {lean}`K` and $`C^2` on
+{lean}`interior K`. If {lean}`f` is at least as subharmonic as {lean}`g` there ({lean}`Δ g ≤ Δ f`)
+and $`f \le g` on {lean}`frontier K`, then $`f \le g` on all of {lean}`K`. This is the two-function
+form of the weak maximum principle {name}`le_of_laplacian_nonneg_le_frontier`, applied to the
+difference $`f - g`. -/
 theorem le_of_laplacian_le_of_le_frontier (hK : IsCompact K)
     (hfcont : ContinuousOn f K) (hgcont : ContinuousOn g K)
     (hfcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)
@@ -89,11 +99,12 @@ theorem le_of_laplacian_le_of_le_frontier (hK : IsCompact K)
   rw [Pi.sub_apply] at this
   linarith
 
-/-- **Uniqueness for the Poisson equation.**
+/-- *Uniqueness for the Poisson equation.*
 
-If `f` and `g` are continuous on a compact set `K`, `C²` on `interior K` with the *same* Laplacian
-there, and agree on `frontier K`, then they agree on all of `K`. A solution of `Δ u = h` in
-`interior K` is thus determined by its boundary values. -/
+If {lean}`f` and {lean}`g` are continuous on a compact set {lean}`K`, $`C^2` on {lean}`interior K`
+with the _same_ Laplacian there, and agree on {lean}`frontier K`, then they agree on all of
+{lean}`K`. A solution of $`\Delta u = h` in {lean}`interior K` is thus determined by its boundary
+values. -/
 theorem eqOn_of_laplacian_eqOn_of_eqOn_frontier (hK : IsCompact K)
     (hfcont : ContinuousOn f K) (hgcont : ContinuousOn g K)
     (hfcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)
@@ -114,14 +125,14 @@ section Harmonic
 variable [Nontrivial E] {K : Set E} {f g : E → ℝ}
 
 omit [Nontrivial E] in
-/-- The Laplacian of a function harmonic near `x` vanishes at `x`. -/
+/-- The Laplacian of a function harmonic near {lean}`x` vanishes at {lean}`x`. -/
 private theorem laplacian_eq_zero_of_harmonicAt {x : E} (hf : HarmonicAt f x) : Δ f x = 0 := by
   simpa using hf.2.self_of_nhds
 
-/-- **Uniqueness of the Dirichlet problem for the Laplace equation.**
+/-- *Uniqueness of the Dirichlet problem for the Laplace equation.*
 
-Two functions that are harmonic on the interior of a compact set `K`, continuous on `K`, and equal
-on `frontier K` are equal on all of `K`. -/
+Two functions that are harmonic on the interior of a compact set {lean}`K`, continuous on {lean}`K`,
+and equal on {lean}`frontier K` are equal on all of {lean}`K`. -/
 theorem eqOn_of_harmonicOnNhd_of_eqOn_frontier (hK : IsCompact K)
     (hfcont : ContinuousOn f K) (hgcont : ContinuousOn g K)
     (hf : HarmonicOnNhd f (interior K)) (hg : HarmonicOnNhd g (interior K))
@@ -138,14 +149,14 @@ variable (hK : IsCompact K) (hne : K.Nonempty)
 
 include hK hne hcont hf
 
-/-- A function harmonic on the interior of a nonempty compact set and continuous on `K` attains its
-maximum on `frontier K`. -/
+/-- A function harmonic on the interior of a nonempty compact set and continuous on {lean}`K`
+attains its maximum on {lean}`frontier K`. -/
 theorem exists_mem_frontier_isMaxOn_of_harmonicOnNhd : ∃ x ∈ frontier K, IsMaxOn f K x :=
   exists_mem_frontier_isMaxOn_of_laplacian_nonneg hK hne hcont
     (fun x hx => (hf x hx).1) (fun x hx => (laplacian_eq_zero_of_harmonicAt (hf x hx)).ge)
 
-/-- A function harmonic on the interior of a nonempty compact set and continuous on `K` attains its
-minimum on `frontier K`. -/
+/-- A function harmonic on the interior of a nonempty compact set and continuous on {lean}`K`
+attains its minimum on {lean}`frontier K`. -/
 theorem exists_mem_frontier_isMinOn_of_harmonicOnNhd : ∃ x ∈ frontier K, IsMinOn f K x :=
   exists_mem_frontier_isMinOn_of_laplacian_nonpos hK hne hcont
     (fun x hx => (hf x hx).1) (fun x hx => (laplacian_eq_zero_of_harmonicAt (hf x hx)).le)
@@ -158,11 +169,11 @@ open Asymptotics Filter Set
 
 variable [Nontrivial E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {K : Set E}
 
-/-- **Uniqueness for the Dirichlet problem on a closed set, with a barrier at infinity.** Let `f`
-and `g` be harmonic on the interior of a closed set `K`, continuous on `K` and equal on
-`frontier K`. If `f - g = o(h)` at infinity in `K` for a function `h`, continuous on `K`, `C²` and
-superharmonic on `interior K`, and nonnegative at the points of `K` near infinity, then `f = g` on
-`K`. -/
+/-- *Uniqueness for the Dirichlet problem on a closed set, with a barrier at infinity.* Let
+{lean}`f` and {lean}`g` be harmonic on the interior of a closed set {lean}`K`, continuous on
+{lean}`K` and equal on {lean}`frontier K`. If $`f - g = o(h)` at infinity in {lean}`K` for a
+function {lean}`h`, continuous on {lean}`K`, $`C^2` and superharmonic on {lean}`interior K`, and
+nonnegative at the points of {lean}`K` near infinity, then $`f = g` on {lean}`K`. -/
 theorem eqOn_of_harmonicOnNhd_of_eqOn_frontier_of_isLittleO {f g : E → F}
     {h : E → ℝ} (hK : IsClosed K) (hfc : ContinuousOn f K) (hgc : ContinuousOn g K)
     (hf : HarmonicOnNhd f (interior K)) (hg : HarmonicOnNhd g (interior K))
@@ -185,9 +196,10 @@ theorem eqOn_of_harmonicOnNhd_of_eqOn_frontier_of_isLittleO {f g : E → F}
   refine SeparatingDual.eq_zero_of_forall_dual_eq_zero (R := ℝ) fun φ ↦ ?_
   exact (key φ).antisymm (by simpa using key (-φ))
 
-/-- **Uniqueness for the Dirichlet problem on a closed set, with decay at infinity.** Two functions
-harmonic on the interior of a closed set `K`, continuous on `K` and equal on `frontier K`, whose
-difference tends to `0` at infinity in `K`, are equal on `K`. -/
+/-- *Uniqueness for the Dirichlet problem on a closed set, with decay at infinity.* Two functions
+harmonic on the interior of a closed set {lean}`K`, continuous on {lean}`K` and equal on
+{lean}`frontier K`, whose difference tends to $`0` at infinity in {lean}`K`, are equal on {lean}`K`.
+-/
 theorem eqOn_of_harmonicOnNhd_of_eqOn_frontier_of_tendsto {f g : E → F}
     (hK : IsClosed K) (hfc : ContinuousOn f K) (hgc : ContinuousOn g K)
     (hf : HarmonicOnNhd f (interior K)) (hg : HarmonicOnNhd g (interior K))
@@ -203,9 +215,10 @@ section Bound
 
 variable [Nontrivial E] {K : Set E} {f : E → ℝ} {M : ℝ}
 
-/-- A function harmonic on the interior of a compact set `K` and continuous on `K` is bounded on all
-of `K` by any bound `M` its absolute value respects on `frontier K`. This is the two-sided
-consequence of the maximum principle for harmonic functions. -/
+/-- A function harmonic on the interior of a compact set {lean}`K` and continuous on {lean}`K` is
+bounded on all of {lean}`K` by any bound {lean}`M` its absolute value respects on
+{lean}`frontier K`. This is the two-sided consequence of the maximum principle for harmonic
+functions. -/
 theorem abs_le_of_harmonicOnNhd_of_abs_le_frontier (hK : IsCompact K)
     (hcont : ContinuousOn f K) (hf : HarmonicOnNhd f (interior K))
     (hbdry : ∀ ⦃x⦄, x ∈ frontier K → |f x| ≤ M) :
@@ -226,8 +239,8 @@ section BallBound
 
 variable [Nontrivial E] {u : E → ℝ} {C ε R : ℝ}
 
-/-- The barrier `ε + C (R² - ‖y - y₀‖²) / (2 dim E)` on the ball of radius `R` about `y₀` has
-Laplacian `-C`. -/
+/-- The barrier $`\varepsilon + C (R^2 - \|y - y_0\|^2) / (2 \dim E)` on the ball of radius
+{lean}`R` about {lean}`y₀` has Laplacian $`-C`. -/
 theorem laplacian_add_mul_sub_norm_sub_sq_div (ε C R : ℝ) (y₀ y : E) :
     Δ (fun y : E ↦ (ε + C * (R ^ 2 - ‖y - y₀‖ ^ 2) / (2 * Module.finrank ℝ E) : ℝ)) y = -C := by
   have hw : ContDiff ℝ 2 fun y : E ↦ ‖y - y₀‖ ^ 2 := (contDiff_id.sub contDiff_const).norm_sq ℝ
@@ -244,10 +257,11 @@ theorem laplacian_add_mul_sub_norm_sub_sq_div (ε C R : ℝ) (y₀ y : E) :
   simp [laplacian_norm_sub_sq]
   field_simp
 
-/-- **A lower bound on the Laplacian bounds a function above on a ball.** Let `v` be continuous on
-the closed ball of radius `R` about `c` and `C²` on the open ball, with `Δ v ≥ -C` there, and
-suppose `v ≤ M` on the sphere. Then `v x ≤ M + C (R² - ‖x - c‖²) / (2 dim E)` on the closed ball,
-in particular `v ≤ M + C R² / (2 dim E)` when `C ≥ 0`. -/
+/-- *A lower bound on the Laplacian bounds a function above on a ball.* Let {lean}`v` be continuous
+on the closed ball of radius {lean}`R` about {lean}`c` and $`C^2` on the open ball, with
+$`\Delta v \ge -C` there, and suppose $`v \le M` on the sphere. Then
+$`v(x) \le M + C (R^2 - \|x - c\|^2) / (2 \dim E)` on the closed ball, in particular
+$`v \le M + C R^2 / (2 \dim E)` when $`C \ge 0`. -/
 theorem le_add_mul_sq_sub_div_of_neg_le_laplacian {v : E → ℝ} {c : E} {M : ℝ}
     (hcont : ContinuousOn v (Metric.closedBall c R))
     (hv : ∀ x ∈ Metric.ball c R, ContDiffAt ℝ 2 v x)
@@ -267,9 +281,10 @@ theorem le_add_mul_sq_sub_div_of_neg_le_laplacian {v : E → ℝ} {c : E} {M : �
   have hy : y ∈ Metric.sphere c R := Metric.frontier_closedBall_subset_sphere hy
   simpa [hg, mem_sphere_iff_norm.1 hy] using hM y hy
 
-/-- **A bounded Laplacian and smallness outside a ball bound a function.** Let `u` be continuous
-on the closed ball of radius `R ≥ 0` about the origin and `C²` on the open ball, with `|Δ u| ≤ C`
-there, and suppose `|u| ≤ ε` wherever `‖x‖ ≥ R`. Then `|u| ≤ ε + C R² / (2 dim E)` everywhere.
+/-- *A bounded Laplacian and smallness outside a ball bound a function.* Let {lean}`u` be continuous
+on the closed ball of radius $`R \ge 0` about the origin and $`C^2` on the open ball, with
+$`|\Delta u| \le C` there, and suppose $`|u| \le \varepsilon` wherever $`\|x\| \ge R`. Then
+$`|u| \le \varepsilon + C R^2 / (2 \dim E)` everywhere.
 -/
 theorem abs_le_add_mul_sq_div_of_abs_laplacian_le (hR : 0 ≤ R)
     (hcont : ContinuousOn u (Metric.closedBall 0 R))

@@ -8,67 +8,71 @@ module
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 public import Mathlib.Analysis.Matrix.Hermitian
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.GeneralizedInverse.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore–Penrose inverse
 
-For linear maps `A : E → F` and `B : F → E` between inner product spaces, `B` is a
-*Moore–Penrose inverse* of `A` when the four Penrose conditions hold:
+For linear maps $`A : E \to F` and $`B : F \to E` between inner product spaces, $`B` is a
+_Moore–Penrose inverse_ of $`A` when the four Penrose conditions hold:
 
-```text
+```
 A B A = A     B A B = B     A B is symmetric     B A is symmetric
 ```
 
-Here symmetric means `LinearMap.IsSymmetric`, that is `⟪A B x, y⟫ = ⟪x, A B y⟫` for all `x` and
-`y`, which makes sense without assuming that adjoints exist. When the spaces are
-finite-dimensional, the last two conditions are the usual Penrose equations `(A B)† = A B` and
-`(B A)† = B A`. The symmetric idempotents `A B` and `B A` are the orthogonal projections onto the
-ranges of `A` and of `B`.
-This file records the relation as the predicate `LinearMap.IsMoorePenroseInverse`, shows that it
-determines `B` uniquely, that it is symmetric in `A` and `B`, and that it is compatible with
-adjoints. For maps between finite-dimensional spaces, `LinearMap.moorePenroseInverse A` is the
-singular-system construction
+Here symmetric means {name}`LinearMap.IsSymmetric`, that is
+$`\langle A B x, y\rangle = \langle x, A B y\rangle` for all $`x` and $`y`, which makes sense
+without assuming that adjoints exist. When the spaces are finite-dimensional, the last two
+conditions are the usual Penrose equations $`(A B)^\dagger = A B` and $`(B A)^\dagger = B A`. The
+symmetric idempotents $`A B` and $`B A` are the orthogonal projections onto the ranges of $`A` and
+of $`B`. This file records the relation as the predicate {forward}`LinearMap.IsMoorePenroseInverse`,
+shows that it determines $`B` uniquely, that it is symmetric in $`A` and $`B`, and that it is
+compatible with adjoints. For maps between finite-dimensional spaces,
+{forward}`LinearMap.moorePenroseInverse` applied to $`A` is the singular-system construction
 
-`A⁺ y = ∑ᵢ σᵢ⁻² ⟪A vᵢ, y⟫ vᵢ = ∑ᵢ σᵢ⁻¹ ⟪uᵢ, y⟫ vᵢ`,
+$`A^+ y = \sum_i \sigma_i^{-2} \langle A v_i, y\rangle v_i = \sum_i \sigma_i^{-1} \langle u_i, y\rangle v_i`,
 
-where `(vᵢ) = A.rightSingularBasis` is the ordered orthonormal eigenbasis of `A† A`, `σᵢ` are the
-singular values of `A`, and `uᵢ = σᵢ⁻¹ A vᵢ = A.leftSingularVector i` are the left singular
-vectors. In words, `A⁺` inverts each nonzero singular
-value and sends the zero ones to zero. Every Moore–Penrose inverse of `A` equals `A⁺`.
+where $`(v_i)`, given by {name}`LinearMap.rightSingularBasis` of $`A`, is the ordered orthonormal
+eigenbasis of $`A^\dagger A`, $`\sigma_i` are the singular values of $`A`, and
+$`u_i = \sigma_i^{-1} A v_i`, given by {name}`LinearMap.leftSingularVector` of $`A` at $`i`, are the
+left singular vectors. In words, $`A^+` inverts each nonzero singular value and sends the zero ones
+to zero. Every Moore–Penrose inverse of $`A` equals $`A^+`.
 
 The relation reduces to familiar one-sided inverses in the injective, surjective, and invertible
-cases: `A⁺ A = 1` for injective `A`, `A A⁺ = 1` for surjective `A`, and `A⁺ = A⁻¹` for a linear
-equivalence.
+cases: $`A^+ A = 1` for injective $`A`, $`A A^+ = 1` for surjective $`A`, and $`A^+ = A^{-1}` for a
+linear equivalence.
 
 ## Main definitions
 
-* `LinearMap.IsMoorePenroseInverse A B`: the four Penrose conditions.
-* `LinearMap.moorePenroseInverse A`: the Moore–Penrose inverse of a map between
-  finite-dimensional inner product spaces, built from its singular system.
+* {forward}`LinearMap.IsMoorePenroseInverse` applied to $`A` and $`B`: the four Penrose conditions.
+* {forward}`LinearMap.moorePenroseInverse` applied to $`A`: the Moore–Penrose inverse of a map
+  between finite-dimensional inner product spaces, built from its singular system.
 
 ## Main statements
 
-* `LinearMap.IsMoorePenroseInverse.unique`: Moore–Penrose inverses are unique. This holds in
-  arbitrary inner product spaces.
-* `LinearMap.isMoorePenroseInverse_adjoint_iff`: `B` is a Moore–Penrose inverse of `A` if and
-  only if `B†` is one of `A†`.
-* `LinearMap.IsMoorePenroseInverse.apply_eq_zero_iff`: the kernel of a Moore–Penrose inverse of
-  `A` is the orthogonal complement of the range of `A`; for `A⁺` it is the kernel of `A†`
-  (`LinearMap.moorePenroseInverse_apply_eq_zero_iff`).
-* `LinearMap.isMoorePenroseInverse_moorePenroseInverse`: the singular-system construction
+* {forward}`LinearMap.IsMoorePenroseInverse.unique`: Moore–Penrose inverses are unique. This holds
+  in arbitrary inner product spaces.
+* {forward}`LinearMap.isMoorePenroseInverse_adjoint_iff`: $`B` is a Moore–Penrose inverse of $`A` if
+  and only if $`B^\dagger` is one of $`A^\dagger`.
+* {forward}`LinearMap.IsMoorePenroseInverse.apply_eq_zero_iff`: the kernel of a Moore–Penrose
+  inverse of $`A` is the orthogonal complement of the range of $`A`; for $`A^+` it is the kernel of
+  $`A^\dagger` ({forward}`LinearMap.moorePenroseInverse_apply_eq_zero_iff`).
+* {forward}`LinearMap.isMoorePenroseInverse_moorePenroseInverse`: the singular-system construction
   satisfies the Penrose equations.
-* `LinearMap.isMoorePenroseInverse_iff_eq_moorePenroseInverse`: the Penrose equations
-  characterize `A⁺`.
-* `ContinuousLinearMap.HasGeneralizedInverse.isMoorePenroseInverse_generalizedInverse`: the
+* {forward}`LinearMap.isMoorePenroseInverse_iff_eq_moorePenroseInverse`: the Penrose equations
+  characterize $`A^+`.
+* {forward}`ContinuousLinearMap.HasGeneralizedInverse.isMoorePenroseInverse_generalizedInverse`: the
   generalized inverse of a continuous linear map attached to the orthogonal complements of its
-  kernel and of its range is a Moore–Penrose inverse; between finite-dimensional spaces it is
-  `A⁺` (`ContinuousLinearMap.HasGeneralizedInverse.generalizedInverse_eq_moorePenroseInverse`).
+  kernel and of its range is a Moore–Penrose inverse; between finite-dimensional spaces it is $`A^+`
+  ({forward}`ContinuousLinearMap.HasGeneralizedInverse.generalizedInverse_eq_moorePenroseInverse`).
 
 ## References
 
-* R. Penrose, *A generalized inverse for matrices*, Proc. Cambridge Philos. Soc. **51** (1955),
+* R. Penrose, _A generalized inverse for matrices_, Proc. Cambridge Philos. Soc. *51* (1955),
   406–413.
-* A. Ben-Israel, T. N. E. Greville, *Generalized Inverses: Theory and Applications*, 2nd ed.,
+* A. Ben-Israel, T. N. E. Greville, _Generalized Inverses: Theory and Applications_, 2nd ed.,
   CMS Books in Mathematics, Springer (2003), Chapter 1.
 -/
 
@@ -87,43 +91,43 @@ section Seminormed
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- `IsMoorePenroseInverse A B` states that `B` is a Moore–Penrose inverse of `A`: the four
-Penrose conditions hold, namely `A B A = A`, `B A B = B`, and the compositions `A B` and `B A`
-are symmetric in the sense of `LinearMap.IsSymmetric`. In finite dimension the last two
-conditions are the adjoint equations `(A B)† = A B` and `(B A)† = B A`. -/
+/-- {lean}`IsMoorePenroseInverse A B` states that {lean}`B` is a Moore–Penrose inverse of {lean}`A`:
+the four Penrose conditions hold, namely $`A B A = A`, $`B A B = B`, and the compositions $`A B` and
+$`B A` are symmetric in the sense of {name}`LinearMap.IsSymmetric`. In finite dimension the last two
+conditions are the adjoint equations $`(A B)^\dagger = A B` and $`(B A)^\dagger = B A`. -/
 structure IsMoorePenroseInverse (A : E →ₗ[𝕜] F) (B : F →ₗ[𝕜] E) : Prop where
-  /-- `B` is a generalized inverse of `A`. -/
+  /-- {lean}`B` is a generalized inverse of {lean}`A`. -/
   comp_comp_self : A ∘ₗ B ∘ₗ A = A
-  /-- `A` is a generalized inverse of `B`. -/
+  /-- {lean}`A` is a generalized inverse of {lean}`B`. -/
   comp_comp_self' : B ∘ₗ A ∘ₗ B = B
-  /-- The idempotent `A B` onto the range of `A` is symmetric. -/
+  /-- The idempotent $`A B` onto the range of {lean}`A` is symmetric. -/
   isSymmetric_comp : (A ∘ₗ B).IsSymmetric
-  /-- The idempotent `B A` onto the range of `B` is symmetric. -/
+  /-- The idempotent $`B A` onto the range of {lean}`B` is symmetric. -/
   isSymmetric_comp' : (B ∘ₗ A).IsSymmetric
 
 namespace IsMoorePenroseInverse
 
 variable {A : E →ₗ[𝕜] F} {B C : F →ₗ[𝕜] E}
 
-/-- Pointwise form of `A B A = A`. -/
+/-- Pointwise form of $`A B A = A`. -/
 theorem apply_apply_apply (h : IsMoorePenroseInverse A B) (x : E) : A (B (A x)) = A x :=
   LinearMap.congr_fun h.comp_comp_self x
 
-/-- Pointwise form of `B A B = B`. -/
+/-- Pointwise form of $`B A B = B`. -/
 theorem apply_apply_apply' (h : IsMoorePenroseInverse A B) (y : F) : B (A (B y)) = B y :=
   LinearMap.congr_fun h.comp_comp_self' y
 
-/-- The Moore–Penrose relation is symmetric: if `B` is a Moore–Penrose inverse of `A`, then `A`
-is a Moore–Penrose inverse of `B`. -/
+/-- The Moore–Penrose relation is symmetric: if {lean}`B` is a Moore–Penrose inverse of {lean}`A`,
+then {lean}`A` is a Moore–Penrose inverse of {lean}`B`. -/
 protected theorem symm (h : IsMoorePenroseInverse A B) : IsMoorePenroseInverse B A :=
   ⟨h.comp_comp_self', h.comp_comp_self, h.isSymmetric_comp', h.isSymmetric_comp⟩
 
-/-- If `A` is injective, a Moore–Penrose inverse of `A` is a left inverse. -/
+/-- If {lean}`A` is injective, a Moore–Penrose inverse of {lean}`A` is a left inverse. -/
 theorem comp_eq_id_of_injective (h : IsMoorePenroseInverse A B) (hA : Function.Injective A) :
     B ∘ₗ A = .id :=
   LinearMap.ext fun x ↦ hA (h.apply_apply_apply x)
 
-/-- If `A` is surjective, a Moore–Penrose inverse of `A` is a right inverse. -/
+/-- If {lean}`A` is surjective, a Moore–Penrose inverse of {lean}`A` is a right inverse. -/
 theorem comp_eq_id_of_surjective (h : IsMoorePenroseInverse A B) (hA : Function.Surjective A) :
     A ∘ₗ B = .id :=
   LinearMap.ext fun y ↦ by
@@ -165,7 +169,7 @@ namespace IsMoorePenroseInverse
 
 variable {A : E →ₗ[𝕜] F} {B C : F →ₗ[𝕜] E}
 
-/-- **Uniqueness of the Moore–Penrose inverse.** A linear map between inner product spaces has
+/-- *Uniqueness of the Moore–Penrose inverse.* A linear map between inner product spaces has
 at most one Moore–Penrose inverse. -/
 theorem unique (hB : IsMoorePenroseInverse A B) (hC : IsMoorePenroseInverse A C) : B = C := by
   -- The symmetric idempotents `A B` and `A C` absorb each other, so they agree.
@@ -184,8 +188,8 @@ theorem unique (hB : IsMoorePenroseInverse A B) (hC : IsMoorePenroseInverse A C)
   rw [← hB.apply_apply_apply' y, ← hC.apply_apply_apply' y]
   exact (LinearMap.congr_fun hBA (B y)).trans (congrArg C (LinearMap.congr_fun hAB y))
 
-/-- The kernel of a Moore–Penrose inverse `B` of `A` is the orthogonal complement of the range
-of `A`. -/
+/-- The kernel of a Moore–Penrose inverse {lean}`B` of {lean}`A` is the orthogonal complement of the
+range of {lean}`A`. -/
 theorem apply_eq_zero_iff (h : IsMoorePenroseInverse A B) {y : F} :
     B y = 0 ↔ y ∈ (LinearMap.range A)ᗮ := by
   simp only [Submodule.mem_orthogonal, LinearMap.mem_range, forall_exists_index,
@@ -198,8 +202,8 @@ theorem apply_eq_zero_iff (h : IsMoorePenroseInverse A B) {y : F} :
       simpa [inner_eq_zero_symm.1 (hy (B w))] using h.isSymmetric_comp y w
     rw [← h.apply_apply_apply' y, hAB, map_zero]
 
-/-- The Moore–Penrose relation is compatible with adjoints: if `B` is a Moore–Penrose inverse of
-`A`, then `B†` is a Moore–Penrose inverse of `A†`. -/
+/-- The Moore–Penrose relation is compatible with adjoints: if {lean}`B` is a Moore–Penrose inverse
+of {lean}`A`, then $`B^\dagger` is a Moore–Penrose inverse of $`A^\dagger`. -/
 protected theorem adjoint [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
     (h : IsMoorePenroseInverse A B) : IsMoorePenroseInverse A.adjoint B.adjoint where
   comp_comp_self := by rw [← adjoint_comp, ← adjoint_comp, comp_assoc, h.comp_comp_self]
@@ -213,16 +217,16 @@ protected theorem adjoint [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
 
 end IsMoorePenroseInverse
 
-/-- `B` is a Moore–Penrose inverse of `A` if and only if `B†` is a Moore–Penrose inverse
-of `A†`. -/
+/-- {lean}`B` is a Moore–Penrose inverse of {lean}`A` if and only if $`B^\dagger` is a Moore–Penrose
+inverse of $`A^\dagger`. -/
 theorem isMoorePenroseInverse_adjoint_iff [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
     {A : E →ₗ[𝕜] F} {B : F →ₗ[𝕜] E} :
     IsMoorePenroseInverse A.adjoint B.adjoint ↔ IsMoorePenroseInverse A B :=
   ⟨fun h ↦ by simpa using h.adjoint, .adjoint⟩
 
-/-- The generalized inverse of a continuous linear map `T` attached to the orthogonal complements
-of its kernel and of its range is a Moore–Penrose inverse of `T`: composed with `T` on either
-side it is an orthogonal projection, hence symmetric. -/
+/-- The generalized inverse of a continuous linear map {lean}`T` attached to the orthogonal
+complements of its kernel and of its range is a Moore–Penrose inverse of {lean}`T`: composed with
+{lean}`T` on either side it is an orthogonal projection, hence symmetric. -/
 theorem _root_.ContinuousLinearMap.HasGeneralizedInverse.isMoorePenroseInverse_generalizedInverse
     {T : E →L[𝕜] F} (hT : T.HasGeneralizedInverse) (hC : T.ker.IsTopCompl T.kerᗮ)
     (hQ : T.rangeᗮ.IsTopCompl T.range) :
@@ -248,15 +252,15 @@ section Construction
 
 variable [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
 
-/-- The **Moore–Penrose inverse** of a linear map `A` between finite-dimensional inner product
-spaces: `A⁺ y = ∑ᵢ σᵢ⁻² ⟪A vᵢ, y⟫ vᵢ`, where `(vᵢ)` is the right singular basis of `A`
-(the ordered orthonormal eigenbasis of `A† A`) and `σᵢ` are the singular values of `A`. Indices
-with `σᵢ = 0` contribute nothing. -/
+/-- The *Moore–Penrose inverse* of a linear map {lean}`A` between finite-dimensional inner product
+spaces: $`A^+ y = \sum_i \sigma_i^{-2} \langle A v_i, y\rangle v_i`, where $`(v_i)` is the right
+singular basis of {lean}`A` (the ordered orthonormal eigenbasis of $`A^\dagger A`) and $`\sigma_i`
+are the singular values of {lean}`A`. Indices with $`\sigma_i = 0` contribute nothing. -/
 noncomputable def moorePenroseInverse (A : E →ₗ[𝕜] F) : F →ₗ[𝕜] E :=
   ∑ i : Fin (finrank 𝕜 E), ((A.singularValues i ^ 2 : ℝ) : 𝕜)⁻¹ •
     (rankOne 𝕜 (A.rightSingularBasis i) (A (A.rightSingularBasis i))).toLinearMap
 
-/-- The singular expansion of `A⁺ y`. -/
+/-- The singular expansion of $`A^+ y`. -/
 theorem moorePenroseInverse_apply (A : E →ₗ[𝕜] F) (y : F) :
     A.moorePenroseInverse y = ∑ i : Fin (finrank 𝕜 E), ((A.singularValues i ^ 2 : ℝ) : 𝕜)⁻¹ •
       ⟪A (A.rightSingularBasis i), y⟫ • A.rightSingularBasis i := by
@@ -270,7 +274,7 @@ private theorem moorePenroseInverse_apply_apply (x : E) :
         ⟪A.rightSingularBasis i, x⟫ • A.rightSingularBasis i := by
   simp only [moorePenroseInverse_apply, inner_apply_rightSingularBasis, mul_smul]
 
-/-- The singular-system construction `A⁺` is a Moore–Penrose inverse of `A`. -/
+/-- The singular-system construction $`A^+` is a Moore–Penrose inverse of {lean}`A`. -/
 @[simp]
 theorem isMoorePenroseInverse_moorePenroseInverse :
     IsMoorePenroseInverse A A.moorePenroseInverse where
@@ -307,14 +311,14 @@ theorem isMoorePenroseInverse_moorePenroseInverse :
     rw [this]
     exact isSymmetric_sum _ fun i _ ↦ (isSymmetric_rankOne_self _).smul (by simp)
 
-/-- **Characterization of the Moore–Penrose inverse.** A map satisfies the four Penrose
-equations for `A` if and only if it is `A⁺`. -/
+/-- *Characterization of the Moore–Penrose inverse.* A map satisfies the four Penrose
+equations for {lean}`A` if and only if it is $`A^+`. -/
 theorem isMoorePenroseInverse_iff_eq_moorePenroseInverse {B : F →ₗ[𝕜] E} :
     IsMoorePenroseInverse A B ↔ B = A.moorePenroseInverse :=
   ⟨fun h ↦ h.unique A.isMoorePenroseInverse_moorePenroseInverse,
     fun h ↦ h ▸ A.isMoorePenroseInverse_moorePenroseInverse⟩
 
-/-- The kernel of `A⁺` is the kernel of `A†`. -/
+/-- The kernel of $`A^+` is the kernel of $`A^\dagger`. -/
 theorem moorePenroseInverse_apply_eq_zero_iff {y : F} :
     A.moorePenroseInverse y = 0 ↔ A.adjoint y = 0 := by
   rw [A.isMoorePenroseInverse_moorePenroseInverse.apply_eq_zero_iff, LinearMap.orthogonal_range,
@@ -336,14 +340,14 @@ theorem _root_.LinearEquiv.moorePenroseInverse_eq_symm (e : E ≃ₗ[𝕜] F) :
     (e : E →ₗ[𝕜] F).moorePenroseInverse = e.symm :=
   ((isMoorePenroseInverse_iff_eq_moorePenroseInverse _).mp e.isMoorePenroseInverse).symm
 
-/-- The Moore–Penrose inverse is involutive: `(A⁺)⁺ = A`. -/
+/-- The Moore–Penrose inverse is involutive: $`(A^+)^+ = A`. -/
 @[simp]
 theorem moorePenroseInverse_moorePenroseInverse :
     A.moorePenroseInverse.moorePenroseInverse = A :=
   ((isMoorePenroseInverse_iff_eq_moorePenroseInverse _).mp
     A.isMoorePenroseInverse_moorePenroseInverse.symm).symm
 
-/-- The Moore–Penrose inverse commutes with adjoints: `(A†)⁺ = (A⁺)†`. -/
+/-- The Moore–Penrose inverse commutes with adjoints: $`(A^\dagger)^+ = (A^+)^\dagger`. -/
 @[simp]
 theorem moorePenroseInverse_adjoint :
     A.adjoint.moorePenroseInverse = A.moorePenroseInverse.adjoint :=
@@ -355,8 +359,9 @@ theorem moorePenroseInverse_adjoint :
 theorem moorePenroseInverse_zero : (0 : E →ₗ[𝕜] F).moorePenroseInverse = 0 :=
   ((isMoorePenroseInverse_iff_eq_moorePenroseInverse _).mp isMoorePenroseInverse_zero).symm
 
-/-- Between finite-dimensional inner product spaces, the generalized inverse of `T` attached to
-the orthogonal complements of its kernel and of its range is the Moore–Penrose inverse of `T`. -/
+/-- Between finite-dimensional inner product spaces, the generalized inverse of {lean}`T` attached
+to the orthogonal complements of its kernel and of its range is the Moore–Penrose inverse of
+{lean}`T`. -/
 theorem _root_.ContinuousLinearMap.HasGeneralizedInverse.generalizedInverse_eq_moorePenroseInverse
     {T : E →L[𝕜] F} (hT : T.HasGeneralizedInverse) (hC : T.ker.IsTopCompl T.kerᗮ)
     (hQ : T.rangeᗮ.IsTopCompl T.range) :

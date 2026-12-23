@@ -10,66 +10,79 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Separation
 public import TauCeti.Analysis.Normed.Operator.Resolvent.RealSpectrum
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Conj
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bottom of the spectrum
 
-The **bottom of the spectrum** of a partial linear map `A` is `λ₀(A) = inf σ(A)`, the infimum of
-the real points of its spectrum (`LinearPMap.spectralBottom`). It is the meaningful number for a
-self-adjoint `A` that is bounded below on a nonzero Hilbert space: then the spectrum is real,
-nonempty, closed and bounded below, so `λ₀(A)` is its least element. Otherwise `λ₀(A)` is the junk
-value `sInf ∅ = 0` or the infimum of a set that is not bounded below, and the theorems below that
-depend on the value carry the hypotheses `Nontrivial H` and `BddBelow (realSpectrum A)`.
+The *bottom of the spectrum* of a partial linear map $`A` is $`\lambda_0(A) = \inf \sigma(A)`, the
+infimum of the real points of its spectrum ({forward}`LinearPMap.spectralBottom`). It is the
+meaningful number for a self-adjoint $`A` that is bounded below on a nonzero Hilbert space: then the
+spectrum is real, nonempty, closed and bounded below, so $`\lambda_0(A)` is its least element.
+Otherwise $`\lambda_0(A)` is the junk value {lean}`sInf ∅ = 0` or the infimum of a set that is not
+bounded below, and the theorems below that depend on the value carry the hypotheses
+{forward_lean}`Nontrivial H` and $`\operatorname{BddBelow}(\operatorname{realSpectrum}(A))`.
 
-For a self-adjoint `A` and a real `γ`, three conditions are equivalent: the form bound
-`γ ‖x‖² ≤ re ⟪A x, x⟫` on `dom A`, the inclusion `σ(A) ⊆ [γ, ∞)` and the vanishing
-`P_A((-∞, γ)) = 0` of the spectral measure (`IsSelfAdjoint.realSpectrum_subset_Ici_iff`,
-`IsSelfAdjoint.realSpectrum_subset_Ici_iff_spectralPVM_proj_Iio_eq_zero`). Consequently `A` is
-bounded below exactly when its spectrum is, and then `γ ≤ λ₀(A)` holds exactly when `γ` is a lower
-bound of the quadratic form (`IsSelfAdjoint.le_spectralBottom_iff`). This is the variational
-characterisation of the bottom of the spectrum:
+For a self-adjoint $`A` and a real $`\gamma`, three conditions are equivalent: the form bound
+$`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` on $`\operatorname{dom}(A)`, the
+inclusion $`\sigma(A) \subseteq [\gamma, \infty)` and the vanishing $`P_A((-\infty, \gamma)) = 0` of
+the spectral measure ({forward}`IsSelfAdjoint.realSpectrum_subset_Ici_iff`,
+{forward}`IsSelfAdjoint.realSpectrum_subset_Ici_iff_spectralPVM_proj_Iio_eq_zero`). Consequently
+$`A` is bounded below exactly when its spectrum is, and then $`\gamma \le \lambda_0(A)` holds
+exactly when $`\gamma` is a lower bound of the quadratic form
+({forward}`IsSelfAdjoint.le_spectralBottom_iff`). This is the variational characterisation of the
+bottom of the spectrum:
 
-`λ₀(A) = inf {re ⟪A x, x⟫ : x ∈ dom A, ‖x‖ = 1}`,
+$`\lambda_0(A) = \inf \{\operatorname{re} \langle A(x), x \rangle : x \in \operatorname{dom}(A), \|x\| = 1\}`,
 
-where the infimum may be taken over the unit vectors of any core of `A`
-(`IsSelfAdjoint.isGLB_spectralBottom_of_hasCore`), since the quadratic form is continuous for the
-graph norm. The infimum need not be attained.
+where the infimum may be taken over the unit vectors of any core of $`A`
+({forward}`IsSelfAdjoint.isGLB_spectralBottom_of_hasCore`), since the quadratic form is continuous
+for the graph norm. The infimum need not be attained.
 
 The bottom of the spectrum is invariant under conjugation by continuous linear equivalences, in
-particular by unitaries (`LinearPMap.spectralBottom_conj`). Under a bounded self-adjoint
-perturbation `V` it moves within the numerical range of `V`:
-`λ₀(A) + m ≤ λ₀(A + V) ≤ λ₀(A) + M` whenever `m ‖x‖² ≤ re ⟪V x, x⟫ ≤ M ‖x‖²`, so it moves by at
-most `‖V‖`, and a real shift `A + c` moves it by exactly `c`. Under a symmetric perturbation `W`
-with relative bound `b < 1` (the Kato–Rellich setting), `λ₀(A + W)` is at least
-`γ - max (a / (1 - b)) (a + b |γ|)` for every lower bound `γ` of `A`.
+particular by unitaries ({forward}`LinearPMap.spectralBottom_conj`). Under a bounded self-adjoint
+perturbation $`V` it moves within the numerical range of $`V`:
+$`\lambda_0(A) + m \le \lambda_0(A + V) \le \lambda_0(A) + M` whenever
+$`m \|x\|^2 \le \operatorname{re} \langle V(x), x \rangle \le M \|x\|^2`, so it moves by at most
+$`\|V\|`, and a real shift $`A + c` moves it by exactly $`c`. Under a symmetric perturbation $`W`
+with relative bound $`b < 1` (the Kato–Rellich setting), $`\lambda_0(A + W)` is at least
+$`\gamma - \max (a / (1 - b)) (a + b |\gamma|)` for every lower bound $`\gamma` of $`A`.
 
 ## Main declarations
 
-* `LinearPMap.spectralBottom`: the bottom of the spectrum `λ₀(A)`.
-* `IsSelfAdjoint.realSpectrum_subset_Ici_iff`: `σ(A) ⊆ [γ, ∞)` iff `γ` bounds the form below.
-* `IsSelfAdjoint.bddBelow_realSpectrum_iff`: `A` is bounded below exactly when its spectrum is.
-* `IsSelfAdjoint.realSpectrum_nonempty`: a self-adjoint operator on a nonzero Hilbert space has
-  nonempty spectrum.
-* `IsSelfAdjoint.isLeast_spectralBottom`: `λ₀(A)` is the least point of the spectrum.
-* `IsSelfAdjoint.le_spectralBottom_iff`: `γ ≤ λ₀(A)` iff `γ ‖x‖² ≤ re ⟪A x, x⟫` on `dom A`.
-* `IsSelfAdjoint.isGLB_spectralBottom_of_hasCore`, `IsSelfAdjoint.spectralBottom_eq_sInf`: the
-  variational characterisation, over a core and over the whole domain.
-* `LinearPMap.HasCore.mul_norm_sq_le_re_inner`: a lower bound of the form on a core holds on the
-  whole domain.
-* `LinearPMap.spectralBottom_conj`: invariance under conjugation.
-* `IsSelfAdjoint.bddBelow_realSpectrum_perturb_bounded_iff`,
-  `IsSelfAdjoint.spectralBottom_add_le_spectralBottom_perturb_bounded`,
-  `IsSelfAdjoint.spectralBottom_perturb_bounded_le`,
-  `IsSelfAdjoint.abs_spectralBottom_perturb_bounded_sub_le`,
-  `IsSelfAdjoint.spectralBottom_perturb_ofReal_smul_one`: bounded perturbations and real shifts.
-* `IsSelfAdjoint.sub_max_le_spectralBottom_add_of_isRelativelyBounded`: the Kato–Rellich lower
-  bound for `λ₀(A + W)`.
+* {forward}`LinearPMap.spectralBottom`: the bottom of the spectrum $`\lambda_0(A)`.
+* {forward}`IsSelfAdjoint.realSpectrum_subset_Ici_iff`: $`\sigma(A) \subseteq [\gamma, \infty)` iff
+  $`\gamma` bounds the form below.
+* {forward}`IsSelfAdjoint.bddBelow_realSpectrum_iff`: $`A` is bounded below exactly when its
+  spectrum is.
+* {forward}`IsSelfAdjoint.realSpectrum_nonempty`: a self-adjoint operator on a nonzero Hilbert space
+  has nonempty spectrum.
+* {forward}`IsSelfAdjoint.isLeast_spectralBottom`: $`\lambda_0(A)` is the least point of the
+  spectrum.
+* {forward}`IsSelfAdjoint.le_spectralBottom_iff`: $`\gamma \le \lambda_0(A)` iff
+  $`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` on $`\operatorname{dom}(A)`.
+* {forward}`IsSelfAdjoint.isGLB_spectralBottom_of_hasCore`,
+  {forward}`IsSelfAdjoint.spectralBottom_eq_sInf`: the variational characterisation, over a core and
+  over the whole domain.
+* {forward}`LinearPMap.HasCore.mul_norm_sq_le_re_inner`: a lower bound of the form on a core holds
+  on the whole domain.
+* {forward}`LinearPMap.spectralBottom_conj`: invariance under conjugation.
+* {forward}`IsSelfAdjoint.bddBelow_realSpectrum_perturb_bounded_iff`,
+  {forward}`IsSelfAdjoint.spectralBottom_add_le_spectralBottom_perturb_bounded`,
+  {forward}`IsSelfAdjoint.spectralBottom_perturb_bounded_le`,
+  {forward}`IsSelfAdjoint.abs_spectralBottom_perturb_bounded_sub_le`,
+  {forward}`IsSelfAdjoint.spectralBottom_perturb_ofReal_smul_one`: bounded perturbations and real
+  shifts.
+* {forward}`IsSelfAdjoint.sub_max_le_spectralBottom_add_of_isRelativelyBounded`: the Kato–Rellich
+  lower bound for $`\lambda_0(A + W)`.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Graduate Studies in Mathematics 99,
-  AMS 2009, Theorem 4.10 (with `n = 1`) and Theorem 6.4.
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), Chapter V, §4.1.
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Graduate Studies in Mathematics 99,
+  AMS 2009, Theorem 4.10 (with $`n = 1`) and Theorem 6.4.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), Chapter V, §4.1.
 -/
 
 public section
@@ -88,8 +101,10 @@ section RCLike
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {A : E →ₗ.[𝕜] E}
 
-/-- **Homogeneity of form bounds.** If `γ ≤ re ⟪A x, x⟫` for the unit vectors `x` of a subspace
-`D` of the domain, then `γ ‖x‖² ≤ re ⟪A x, x⟫` for every `x ∈ D ∩ dom A`. -/
+/-- *Homogeneity of form bounds.* If $`\gamma \le \operatorname{re} \langle A(x), x \rangle` for the
+unit vectors {lean}`x` of a subspace {lean}`D` of the domain, then
+$`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` for every
+$`x \in D \cap \operatorname{dom}(A)`. -/
 theorem mul_norm_sq_le_re_inner_of_norm_eq_one {D : Submodule 𝕜 E} {γ : ℝ}
     (h : ∀ x : A.domain, (x : E) ∈ D → ‖(x : E)‖ = 1 → γ ≤ RCLike.re ⟪A x, (x : E)⟫_𝕜)
     (x : A.domain) (hx : (x : E) ∈ D) : γ * ‖(x : E)‖ ^ 2 ≤ RCLike.re ⟪A x, (x : E)⟫_𝕜 := by
@@ -104,9 +119,10 @@ theorem mul_norm_sq_le_re_inner_of_norm_eq_one {D : Submodule 𝕜 E} {γ : ℝ}
   field_simp at hx'
   exact hx'
 
-/-- **Form bounds extend from a core.** If `γ ‖x‖² ≤ re ⟪A x, x⟫` on a core `D` of `A`, then the
-same bound holds on the whole domain of `A`: the quadratic form is continuous for the graph
-norm, in which `D` is dense. -/
+/-- *Form bounds extend from a core.* If
+$`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` on a core {lean}`D` of {lean}`A`,
+then the same bound holds on the whole domain of {lean}`A`: the quadratic form is continuous for the
+graph norm, in which {lean}`D` is dense. -/
 theorem HasCore.mul_norm_sq_le_re_inner {D : Submodule 𝕜 E} (hD : A.HasCore D) {γ : ℝ}
     (h : ∀ x : A.domain, (x : E) ∈ D → γ * ‖(x : E)‖ ^ 2 ≤ RCLike.re ⟪A x, (x : E)⟫_𝕜)
     (x : A.domain) : γ * ‖(x : E)‖ ^ 2 ≤ RCLike.re ⟪A x, (x : E)⟫_𝕜 := by
@@ -114,8 +130,10 @@ theorem HasCore.mul_norm_sq_le_re_inner {D : Submodule 𝕜 E} (hD : A.HasCore D
   exact le_of_tendsto_of_tendsto' ((hz.norm.pow 2).const_mul γ)
     ((RCLike.continuous_re.tendsto _).comp (hAz.inner hz)) fun n ↦ h (z n) (hzD n)
 
-/-- **A lower bound of the form bounds the real spectrum.** If a self-adjoint `A` satisfies
-`γ ‖x‖² ≤ re ⟪A x, x⟫` on its domain, then every real point of its spectrum is at least `γ`. -/
+/-- *A lower bound of the form bounds the real spectrum.* If a self-adjoint {lean}`A` satisfies
+$`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` on its domain, then every real point
+of its spectrum is at least {lean}`γ`.
+-/
 theorem _root_.IsSelfAdjoint.realSpectrum_subset_Ici [CompleteSpace E] (hA : IsSelfAdjoint A)
     {γ : ℝ} (hγ : ∀ x : A.domain, γ * ‖(x : E)‖ ^ 2 ≤ RCLike.re ⟪A x, (x : E)⟫_𝕜) :
     realSpectrum A ⊆ Set.Ici γ := fun _ ht ↦
@@ -140,10 +158,10 @@ section Definition
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The **bottom of the spectrum** `λ₀(A) = inf σ(A)` of a partial linear map: the infimum of the
-real points of its spectrum. It is meaningful for a self-adjoint operator bounded below on a
-nonzero space, where it is the least point of the spectrum
-(`IsSelfAdjoint.isLeast_spectralBottom`); otherwise it is a junk value. -/
+/-- The *bottom of the spectrum* $`\lambda_0(A) = \inf \sigma(A)` of a partial linear map: the
+infimum of the real points of its spectrum. It is meaningful for a self-adjoint operator bounded
+below on a nonzero space, where it is the least point of the spectrum
+({forward}`IsSelfAdjoint.isLeast_spectralBottom`); otherwise it is a junk value. -/
 def spectralBottom (A : E →ₗ.[𝕜] E) : ℝ :=
   sInf (realSpectrum A)
 
@@ -175,8 +193,10 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-! ### Semiboundedness through the spectrum and the spectral measure -/
 
-/-- **Spectral inclusion and the lower form bound.** The real spectrum of a self-adjoint `A` lies
-in `[γ, ∞)` exactly when `γ ‖x‖² ≤ re ⟪A x, x⟫` for every `x ∈ dom A`. -/
+/-- *Spectral inclusion and the lower form bound.* The real spectrum of a self-adjoint {lean}`A`
+lies in $`[\gamma, \infty)` exactly when
+$`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` for every
+$`x \in \operatorname{dom}(A)`. -/
 theorem _root_.IsSelfAdjoint.realSpectrum_subset_Ici_iff (hA : IsSelfAdjoint A) (γ : ℝ) :
     realSpectrum A ⊆ Set.Ici γ ↔ ∀ x : A.domain, γ * ‖(x : H)‖ ^ 2 ≤ re ⟪A x, x⟫_ℂ := by
   refine ⟨fun h ↦ (hA.spectralPVM_proj_Iio_eq_zero_iff γ).1 ?_, hA.realSpectrum_subset_Ici⟩
@@ -185,8 +205,8 @@ theorem _root_.IsSelfAdjoint.realSpectrum_subset_Ici_iff (hA : IsSelfAdjoint A) 
   by_contra hres
   exact not_le.2 hs (h (mem_realSpectrum_iff.2 ((A.mem_spectrum_iff _).2 hres)))
 
-/-- **Spectral inclusion and the spectral measure.** The real spectrum of a self-adjoint `A` lies
-in `[γ, ∞)` exactly when its spectral measure vanishes on `(-∞, γ)`. -/
+/-- *Spectral inclusion and the spectral measure.* The real spectrum of a self-adjoint {lean}`A`
+lies in $`[\gamma, \infty)` exactly when its spectral measure vanishes on $`(-\infty, \gamma)`. -/
 theorem _root_.IsSelfAdjoint.realSpectrum_subset_Ici_iff_spectralPVM_proj_Iio_eq_zero
     (hA : IsSelfAdjoint A) (γ : ℝ) :
     realSpectrum A ⊆ Set.Ici γ ↔ (A.spectralPVM hA).proj (Set.Iio γ) measurableSet_Iio = 0 := by
@@ -198,8 +218,8 @@ theorem _root_.IsSelfAdjoint.bddBelow_realSpectrum_iff (hA : IsSelfAdjoint A) :
   ⟨fun ⟨γ, hγ⟩ ↦ ⟨γ, (hA.realSpectrum_subset_Ici_iff γ).1 fun _ ht ↦ Set.mem_Ici.2 (hγ ht)⟩,
     fun ⟨γ, hγ⟩ ↦ ⟨γ, fun _ ht ↦ Set.mem_Ici.1 (hA.realSpectrum_subset_Ici hγ ht)⟩⟩
 
-/-- **The spectrum is nonempty.** A self-adjoint operator on a nonzero Hilbert space has a real
-point in its spectrum: otherwise its spectral measure would vanish on all of `ℝ`. -/
+/-- *The spectrum is nonempty.* A self-adjoint operator on a nonzero Hilbert space has a real
+point in its spectrum: otherwise its spectral measure would vanish on all of $`\mathbb{R}`. -/
 theorem _root_.IsSelfAdjoint.realSpectrum_nonempty [Nontrivial H] (hA : IsSelfAdjoint A) :
     (realSpectrum A).Nonempty := by
   by_contra h
@@ -228,8 +248,10 @@ theorem _root_.IsSelfAdjoint.spectralBottom_mem_realSpectrum [Nontrivial H] (hA 
     (hbdd : BddBelow (realSpectrum A)) : A.spectralBottom ∈ realSpectrum A :=
   (hA.isLeast_spectralBottom hbdd).1
 
-/-- **Lower bounds of the bottom of the spectrum.** For a self-adjoint `A` bounded below on a
-nonzero Hilbert space, `γ ≤ λ₀(A)` exactly when `γ ‖x‖² ≤ re ⟪A x, x⟫` for every `x ∈ dom A`. -/
+/-- *Lower bounds of the bottom of the spectrum.* For a self-adjoint {lean}`A` bounded below on a
+nonzero Hilbert space, $`\gamma \le \lambda_0(A)` exactly when
+$`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` for every
+$`x \in \operatorname{dom}(A)`. -/
 theorem _root_.IsSelfAdjoint.le_spectralBottom_iff [Nontrivial H] (hA : IsSelfAdjoint A)
     (hbdd : BddBelow (realSpectrum A)) :
     γ ≤ A.spectralBottom ↔ ∀ x : A.domain, γ * ‖(x : H)‖ ^ 2 ≤ re ⟪A x, x⟫_ℂ := by
@@ -237,15 +259,17 @@ theorem _root_.IsSelfAdjoint.le_spectralBottom_iff [Nontrivial H] (hA : IsSelfAd
     le_csInf_iff hbdd hA.realSpectrum_nonempty]
   simp only [Set.subset_def, Set.mem_Ici]
 
-/-- For a self-adjoint `A` bounded below on a nonzero Hilbert space, `γ ≤ λ₀(A)` exactly when the
-spectral measure of `A` vanishes on `(-∞, γ)`. -/
+/-- For a self-adjoint {lean}`A` bounded below on a nonzero Hilbert space,
+$`\gamma \le \lambda_0(A)` exactly when the spectral measure of {lean}`A` vanishes on
+$`(-\infty, \gamma)`. -/
 theorem _root_.IsSelfAdjoint.le_spectralBottom_iff_spectralPVM_proj_Iio_eq_zero [Nontrivial H]
     (hA : IsSelfAdjoint A) (hbdd : BddBelow (realSpectrum A)) :
     γ ≤ A.spectralBottom ↔ (A.spectralPVM hA).proj (Set.Iio γ) measurableSet_Iio = 0 := by
   rw [hA.le_spectralBottom_iff hbdd, hA.spectralPVM_proj_Iio_eq_zero_iff]
 
-/-- **The bottom of the spectrum bounds the form.** If a self-adjoint `A` is bounded below, then
-`λ₀(A) ‖x‖² ≤ re ⟪A x, x⟫` for every `x ∈ dom A`. -/
+/-- *The bottom of the spectrum bounds the form.* If a self-adjoint {lean}`A` is bounded below, then
+$`\lambda_0(A) \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` for every
+$`x \in \operatorname{dom}(A)`. -/
 theorem _root_.IsSelfAdjoint.spectralBottom_mul_norm_sq_le_re_inner (hA : IsSelfAdjoint A)
     (hbdd : BddBelow (realSpectrum A)) (x : A.domain) :
     A.spectralBottom * ‖(x : H)‖ ^ 2 ≤ re ⟪A x, x⟫_ℂ := by
@@ -253,9 +277,9 @@ theorem _root_.IsSelfAdjoint.spectralBottom_mul_norm_sq_le_re_inner (hA : IsSelf
   · simp [Subsingleton.elim (x : H) 0]
   · exact (hA.le_spectralBottom_iff hbdd).1 le_rfl x
 
-/-- **The variational characterisation over a core.** For a self-adjoint `A` bounded below on a
-nonzero Hilbert space and a core `D` of `A`, the bottom of the spectrum is the greatest lower bound
-of `re ⟪A x, x⟫` over the unit vectors `x ∈ D`. -/
+/-- *The variational characterisation over a core.* For a self-adjoint {lean}`A` bounded below on a
+nonzero Hilbert space and a core {lean}`D` of {lean}`A`, the bottom of the spectrum is the greatest
+lower bound of $`\operatorname{re} \langle A(x), x \rangle` over the unit vectors $`x \in D`. -/
 theorem _root_.IsSelfAdjoint.isGLB_spectralBottom_of_hasCore [Nontrivial H]
     (hA : IsSelfAdjoint A) (hbdd : BddBelow (realSpectrum A)) {D : Submodule ℂ H}
     (hD : A.HasCore D) :
@@ -267,9 +291,10 @@ theorem _root_.IsSelfAdjoint.isGLB_spectralBottom_of_hasCore [Nontrivial H]
   · exact hD.mul_norm_sq_le_re_inner <| mul_norm_sq_le_re_inner_of_norm_eq_one
       fun x hxD hx ↦ hγ ⟨x, ⟨hxD, hx⟩, rfl⟩
 
-/-- **The variational characterisation.** For a self-adjoint `A` bounded below on a nonzero
-Hilbert space, the bottom of the spectrum is the greatest lower bound of `re ⟪A x, x⟫` over the
-unit vectors `x ∈ dom A`. -/
+/-- *The variational characterisation.* For a self-adjoint {lean}`A` bounded below on a nonzero
+Hilbert space, the bottom of the spectrum is the greatest lower bound of
+$`\operatorname{re} \langle A(x), x \rangle` over the unit vectors $`x \in \operatorname{dom}(A)`.
+-/
 theorem _root_.IsSelfAdjoint.isGLB_spectralBottom [Nontrivial H] (hA : IsSelfAdjoint A)
     (hbdd : BddBelow (realSpectrum A)) :
     IsGLB ((fun x : A.domain ↦ re ⟪A x, x⟫_ℂ) '' {x | ‖(x : H)‖ = 1}) A.spectralBottom := by
@@ -277,8 +302,10 @@ theorem _root_.IsSelfAdjoint.isGLB_spectralBottom [Nontrivial H] (hA : IsSelfAdj
   rw [hA.isClosed.closure_eq] at hcore
   simpa using hA.isGLB_spectralBottom_of_hasCore hbdd hcore
 
-/-- **The bottom of the spectrum is the infimum of the form.** For a self-adjoint `A` bounded below
-on a nonzero Hilbert space, `λ₀(A) = inf {re ⟪A x, x⟫ : x ∈ dom A, ‖x‖ = 1}`. -/
+/-- *The bottom of the spectrum is the infimum of the form.* For a self-adjoint {lean}`A` bounded
+below on a nonzero Hilbert space,
+$`\lambda_0(A) = \inf \{\operatorname{re} \langle A(x), x \rangle : x \in \operatorname{dom}(A), \|x\| = 1\}`.
+-/
 theorem _root_.IsSelfAdjoint.spectralBottom_eq_sInf [Nontrivial H] (hA : IsSelfAdjoint A)
     (hbdd : BddBelow (realSpectrum A)) :
     A.spectralBottom = sInf ((fun x : A.domain ↦ re ⟪A x, x⟫_ℂ) '' {x | ‖(x : H)‖ = 1}) :=
@@ -290,8 +317,8 @@ section Perturbation
 
 variable {V : H →L[ℂ] H}
 
-/-- A bounded self-adjoint perturbation `A + V` of a self-adjoint `A` is bounded below exactly when
-`A` is: its spectral support moves by at most `‖V‖`. -/
+/-- A bounded self-adjoint perturbation $`A + V` of a self-adjoint {lean}`A` is bounded below
+exactly when {lean}`A` is: its spectral support moves by at most $`\|V\|`. -/
 theorem _root_.IsSelfAdjoint.bddBelow_realSpectrum_perturb_bounded_iff (hA : IsSelfAdjoint A)
     (hV : IsSelfAdjoint V) :
     BddBelow (realSpectrum (V.toLinearMap +ᵥ A)) ↔ BddBelow (realSpectrum A) := by
@@ -307,8 +334,9 @@ theorem _root_.IsSelfAdjoint.bddBelow_realSpectrum_perturb_bounded_iff (hA : IsS
       ((hA.realSpectrum_subset_Ici_iff_spectralPVM_proj_Iio_eq_zero γ).1
         fun _ hs ↦ Set.mem_Ici.2 (hγ hs))
 
-/-- **Lower bound for the bottom of the spectrum under a bounded perturbation.** If
-`m ‖x‖² ≤ re ⟪V x, x⟫` for a bounded self-adjoint `V`, then `λ₀(A) + m ≤ λ₀(A + V)`. -/
+/-- *Lower bound for the bottom of the spectrum under a bounded perturbation.* If
+$`m \|x\|^2 \le \operatorname{re} \langle V(x), x \rangle` for a bounded self-adjoint {lean}`V`,
+then $`\lambda_0(A) + m \le \lambda_0(A + V)`. -/
 theorem _root_.IsSelfAdjoint.spectralBottom_add_le_spectralBottom_perturb_bounded [Nontrivial H]
     (hA : IsSelfAdjoint A) (hV : IsSelfAdjoint V) (hbdd : BddBelow (realSpectrum A)) {m : ℝ}
     (hVm : ∀ x : H, m * ‖x‖ ^ 2 ≤ re ⟪V x, x⟫_ℂ) :
@@ -318,8 +346,9 @@ theorem _root_.IsSelfAdjoint.spectralBottom_add_le_spectralBottom_perturb_bounde
   exact hA.spectralPVM_proj_Iio_perturb_bounded_eq_zero hV
     ((hA.le_spectralBottom_iff_spectralPVM_proj_Iio_eq_zero hbdd).1 le_rfl) hVm
 
-/-- **Upper bound for the bottom of the spectrum under a bounded perturbation.** If
-`re ⟪V x, x⟫ ≤ M ‖x‖²` for a bounded self-adjoint `V`, then `λ₀(A + V) ≤ λ₀(A) + M`. -/
+/-- *Upper bound for the bottom of the spectrum under a bounded perturbation.* If
+$`\operatorname{re} \langle V(x), x \rangle \le M \|x\|^2` for a bounded self-adjoint {lean}`V`,
+then $`\lambda_0(A + V) \le \lambda_0(A) + M`. -/
 theorem _root_.IsSelfAdjoint.spectralBottom_perturb_bounded_le [Nontrivial H]
     (hA : IsSelfAdjoint A) (hV : IsSelfAdjoint V) (hbdd : BddBelow (realSpectrum A)) {M : ℝ}
     (hVM : ∀ x : H, re ⟪V x, x⟫_ℂ ≤ M * ‖x‖ ^ 2) :
@@ -330,9 +359,9 @@ theorem _root_.IsSelfAdjoint.spectralBottom_perturb_bounded_le [Nontrivial H]
     ((hAV.le_spectralBottom_iff_spectralPVM_proj_Iio_eq_zero
       ((hA.bddBelow_realSpectrum_perturb_bounded_iff hV).2 hbdd)).1 le_rfl) hVM
 
-/-- **A bounded self-adjoint perturbation moves the bottom of the spectrum by at most its norm:**
-`|λ₀(A + V) - λ₀(A)| ≤ ‖V‖`. No further hypothesis is needed: on the zero space, or when `A` is
-not bounded below, both bottoms take the junk value `0`. -/
+/-- *A bounded self-adjoint perturbation moves the bottom of the spectrum by at most its norm:*
+$`|\lambda_0(A + V) - \lambda_0(A)| \le \|V\|`. No further hypothesis is needed: on the zero space,
+or when {lean}`A` is not bounded below, both bottoms take the junk value $`0`. -/
 theorem _root_.IsSelfAdjoint.abs_spectralBottom_perturb_bounded_sub_le (hA : IsSelfAdjoint A)
     (hV : IsSelfAdjoint V) :
     |(V.toLinearMap +ᵥ A).spectralBottom - A.spectralBottom| ≤ ‖V‖ := by
@@ -353,7 +382,8 @@ theorem _root_.IsSelfAdjoint.abs_spectralBottom_perturb_bounded_sub_le (hA : IsS
   rw [abs_sub_le_iff]
   constructor <;> linarith
 
-/-- **A real shift moves the bottom of the spectrum by the shift:** `λ₀(A + c) = λ₀(A) + c`. -/
+/-- *A real shift moves the bottom of the spectrum by the shift:*
+$`\lambda_0(A + c) = \lambda_0(A) + c`. -/
 theorem _root_.IsSelfAdjoint.spectralBottom_perturb_ofReal_smul_one [Nontrivial H]
     (hA : IsSelfAdjoint A) (hbdd : BddBelow (realSpectrum A)) (c : ℝ) :
     (((c : ℂ) • (1 : H →L[ℂ] H)).toLinearMap +ᵥ A).spectralBottom = A.spectralBottom + c := by
@@ -373,11 +403,13 @@ section KatoRellich
 
 variable {W : H →ₗ.[ℂ] H}
 
-/-- **The Kato–Rellich lower bound for the bottom of the spectrum.** Let `A` be self-adjoint with
-`γ ‖x‖² ≤ re ⟪A x, x⟫` on `dom A`, and let `W` be symmetric with `dom A ⊆ dom W` and
-`‖W x‖ ≤ a * ‖x‖ + b * ‖A x‖` on `dom A`, where `0 ≤ a` and `0 ≤ b < 1`. Then the bottom of the
-spectrum of the self-adjoint operator `A + W` is at least `γ - max (a / (1 - b)) (a + b * |γ|)`.
-For `γ = λ₀(A)` this bounds `λ₀(A + W)` below in terms of `λ₀(A)`. -/
+/-- *The Kato–Rellich lower bound for the bottom of the spectrum.* Let {lean}`A` be self-adjoint
+with $`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` on $`\operatorname{dom}(A)`,
+and let {lean}`W` be symmetric with $`\operatorname{dom}(A) \subseteq \operatorname{dom}(W)` and
+$`\|W(x)\| \le a \|x\| + b \|A(x)\|` on $`\operatorname{dom}(A)`, where $`0 \le a` and
+$`0 \le b < 1`. Then the bottom of the spectrum of the self-adjoint operator $`A + W` is at least
+{lean}`γ - max (a / (1 - b)) (a + b * |γ|)`. For $`\gamma = \lambda_0(A)` this bounds
+$`\lambda_0(A + W)` below in terms of $`\lambda_0(A)`. -/
 theorem _root_.IsSelfAdjoint.sub_max_le_spectralBottom_add_of_isRelativelyBounded [Nontrivial H]
     (hA : IsSelfAdjoint A) (hW : W.IsFormalAdjoint W) {a b : ℝ}
     (hAW : W.IsRelativelyBounded A a b) (ha : 0 ≤ a) (hb₀ : 0 ≤ b) (hb : b < 1)

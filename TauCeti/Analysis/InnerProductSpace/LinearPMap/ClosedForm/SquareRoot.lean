@@ -8,60 +8,67 @@ module
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedForm.Basic
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square root of the operator of a closed form
 
-Let `q` be a bounded sesquilinear form on a complex Hilbert space `V`, coercive in the sense that
-`c ‖u‖ ^ 2 ≤ re (q u u)` for some `c > 0`, and let `j : V → H` be a continuous injective linear map
-with dense range into a complex Hilbert space `H`. By the first representation theorem, `q`
-represents a closed operator `A = j.closedFormOperator hj hdense q` on `H`
-(`ContinuousLinearMap.closedFormOperator`), with `⟪A (j u), j v⟫ = q u v` on its domain. When `A`
-is self-adjoint, as it is for Hermitian `q`, and has compact resolvent, as it does when `j` is
-compact, it is strictly positive, and its spectral square root `A^{1/2}`
-(`LinearPMap.posPow`) is defined.
+Let $`q` be a bounded sesquilinear form on a complex Hilbert space $`V`, coercive in the sense that
+$`c \|u\|^2 \le re (q u u)` for some $`c > 0`, and let $`j : V \to H` be a continuous injective
+linear map with dense range into a complex Hilbert space $`H`. By the first representation theorem,
+$`q` represents a closed operator $`A = \operatorname{closedFormOperator}(j, hj, hdense, q)` on $`H`
+({name}`ContinuousLinearMap.closedFormOperator`), with $`\langle A(j(u)), j(v)\rangle = q(u, v)` on
+its domain. When $`A` is self-adjoint, as it is for Hermitian $`q`, and has compact resolvent, as it
+does when $`j` is compact, it is strictly positive, and its spectral square root $`A^{1/2}`
+({name}`LinearPMap.posPow`) is defined.
 
-**Kato's second representation theorem** identifies the domain of `A^{1/2}` with the form domain:
+*Kato's second representation theorem* identifies the domain of $`A^{1/2}` with the form domain:
 
-`dom A^{1/2} = j(V)` (`ContinuousLinearMap.domain_posPow_half_closedFormOperator`),
+$`\operatorname{dom}(A)^{1/2} = j(V)`
+({forward}`ContinuousLinearMap.domain_posPow_half_closedFormOperator`),
 
-and `A^{1/2}` represents the form:
+and $`A^{1/2}` represents the form:
 
-`⟪A^{1/2} (j u), A^{1/2} (j v)⟫ = q u v` for all `u v : V`
-(`ContinuousLinearMap.inner_posPow_half_closedFormOperator`).
+$`\langle A^{1/2}(j(u)), A^{1/2}(j(v))\rangle = q(u, v)` for all $`u, v \in V`
+({forward}`ContinuousLinearMap.inner_posPow_half_closedFormOperator`).
 
-So the domain of `A` is in general strictly smaller than `j(V)`, but the domain of its square root
-is exactly `j(V)`, and `v ↦ A^{1/2} (j v)` is an isometry from `V` with the norm `(re q v v)^{1/2}`
-into `H`. This is how the first Sobolev domain of a form-realized operator is identified: for an
-energy form on a first-order Sobolev space `V = H¹`, such as `⟪∇u, ∇v⟫ + ⟪u, v⟫` for `1 + ∇*∇`, it
-identifies the domain of the square root with `H¹`.
+So the domain of $`A` is in general strictly smaller than $`j(V)`, but the domain of its square root
+is exactly $`j(V)`, and $`v \mapsto A^{1/2} (j v)` is an isometry from $`V` with the norm
+$`(re q v v)^{1/2}` into $`H`. This is how the first Sobolev domain of a form-realized operator is
+identified: for an energy form on a first-order Sobolev space $`V = H^1`, such as
+$`\langle \nabla u, \nabla v\rangle + \langle u, v\rangle` for $`1 + \nabla\cdot\nabla`, it
+identifies the domain of the square root with $`H^1`.
 
 ## The argument
 
-Write `K = A^{-1/2}` (`LinearPMap.negPow`) and `S : H → V` for the Lax--Milgram solution map,
-`q (S h) v = ⟪h, j v⟫`, so that `j (S h)` lies in the domain of `A` with `A (j (S h)) = h`. Then
-`K (K h) = A⁻¹ h = j (S h)`, hence
+Write $`K = A^{-1/2}` ({name}`LinearPMap.negPow`) and $`S : H \to V` for the Lax--Milgram solution
+map, $`q(S(h), v) = \langle h, j(v)\rangle`, so that $`j(S(h))` lies in the domain of $`A` with
+$`A(j(S(h))) = h`. Then $`K(K(h)) = A^{-1}(h) = j(S(h))`, hence
 
-`⟪K h, K h'⟫ = ⟪h, j (S h')⟫ = q (S h) (S h')`,
+$`\langle K(h), K(h')\rangle = \langle h, j(S(h'))\rangle = q(S(h), S(h'))`,
 
-and in particular `‖K h‖ ^ 2 ≤ ‖q‖ ‖S h‖ ^ 2`. Since `S` has dense range
-(`InnerProductSpace.denseRange_formSolutionMap`), `K` therefore factors as `F ∘ S` for a bounded
-operator `F : V → H`, the continuous extension of `S h ↦ K h`, and by density `K (F v) = j v` and
-`⟪F u, F v⟫ = q u v`. The first identity places `j v` in the domain `range K` of `A^{1/2}`, with
-`A^{1/2} (j v) = F v`. By coercivity `F` is bounded below, so its range is closed; it contains the
-dense range of `K`, so `F` is surjective, and every `K y = K (F v) = j v` lies in `j(V)`.
+and in particular $`\|K h\|^2 \le \|q\| \|S h\|^2`. Since $`S` has dense range
+({name}`InnerProductSpace.denseRange_formSolutionMap`), $`K` therefore factors as $`F \circ S` for a
+bounded operator $`F : V \to H`, the continuous extension of $`S h \mapsto K h`, and by density
+$`K(F(v)) = j(v)` and $`\langle F(u), F(v)\rangle = q(u, v)`. The first identity places $`j(v)` in
+the domain $`\operatorname{range} K` of $`A^{1/2}`, with $`A^{1/2} (j v) = F v`. By coercivity $`F`
+is bounded below, so its range is closed; it contains the dense range of $`K`, so $`F` is
+surjective, and every $`K(y) = K(F(v)) = j(v)` lies in $`j(V)`.
 
 ## Main results
 
-* `ContinuousLinearMap.domain_posPow_half_closedFormOperator`: the domain of `A^{1/2}` is `j(V)`.
-* `ContinuousLinearMap.apply_mem_domain_posPow_half_closedFormOperator`: `j v` lies in the domain
-  of `A^{1/2}` for every `v : V`.
-* `ContinuousLinearMap.inner_posPow_half_closedFormOperator`:
-  `⟪A^{1/2} (j u), A^{1/2} (j v)⟫ = q u v`.
+* {forward}`ContinuousLinearMap.domain_posPow_half_closedFormOperator`: the domain of $`A^{1/2}` is
+  $`j(V)`.
+* {forward}`ContinuousLinearMap.apply_mem_domain_posPow_half_closedFormOperator`: $`j(v)` lies in
+  the domain of $`A^{1/2}` for every $`v : V`.
+* {forward}`ContinuousLinearMap.inner_posPow_half_closedFormOperator`:
+  $`\langle A^{1/2}(j(u)), A^{1/2}(j(v))\rangle = q(u, v)`.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), Chapter VI, §2.6,
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), Chapter VI, §2.6,
   Theorem 2.23 (the second representation theorem).
 -/
 
@@ -97,9 +104,9 @@ variable [CompleteSpace V] [CompleteSpace H]
   (hA : IsSelfAdjoint (closedFormOperator j hj hdense q))
   (h : (closedFormOperator j hj hdense q).HasCompactResolvent)
 
-/-- The square root `A^{-1/2}` of the inverse of the operator of a coercive form composes with
-itself to the solution operator: `A^{-1/2} (A^{-1/2} f) = j (S f)`, where `S f` solves
-`q (S f) v = ⟪f, j v⟫`. -/
+/-- The square root $`A^{-1/2}` of the inverse of the operator of a coercive form composes with
+itself to the solution operator: $`A^{-1/2}(A^{-1/2}(f)) = j(S(f))`, where $`S(f)` solves
+$`q(S(f), v) = \langle f, j(v)\rangle`. -/
 private theorem negPow_half_negPow_half_apply (f : H) :
     (closedFormOperator j hj hdense q).negPow hA h (1 / 2)
         ((closedFormOperator j hj hdense q).negPow hA h (1 / 2) f) =
@@ -120,8 +127,8 @@ private theorem negPow_half_negPow_half_apply (f : H) :
           (ker_closedFormOperator_eq_bot_of_coercive _ _ _ _ hc hcoercive)]
         exact formSolutionOperator_apply _ _ _ _
 
-/-- The square root `A^{-1/2}` of the inverse represents the form on the range of the solution
-map: `⟪A^{-1/2} f, A^{-1/2} f'⟫ = q (S f) (S f')`. -/
+/-- The square root $`A^{-1/2}` of the inverse represents the form on the range of the solution
+map: $`\langle A^{-1/2}(f), A^{-1/2}(f')\rangle = q(S(f), S(f'))`. -/
 private theorem inner_negPow_half_apply (f f' : H) :
     ⟪(closedFormOperator j hj hdense q).negPow hA h (1 / 2) f,
         (closedFormOperator j hj hdense q).negPow hA h (1 / 2) f'⟫_ℂ =
@@ -134,10 +141,10 @@ private theorem inner_negPow_half_apply (f f' : H) :
     ← apply_formSolutionMap (shiftedForm j q 0) (isUnit_shiftedForm_zero hc hcoercive) j f]
   simp
 
-/-- The square root of the operator of a coercive form, read on the form domain: a bounded
-operator `F : V → H` with `A^{-1/2} (F v) = j v` and `⟪F u, F v⟫ = q u v`, whose range contains
-that of `A^{-1/2}`. It is the continuous extension of `S f ↦ A^{-1/2} f` along the solution map
-`S`, whose range is dense. -/
+/-- The square root of the operator of a coercive form, read on the form domain: a bounded operator
+$`F : V \to H` with $`A^{-1/2} (F v) = j v` and $`\langle F(u), F(v)\rangle = q(u, v)`, whose range
+contains that of $`A^{-1/2}`. It is the continuous extension of $`S f \mapsto A^{-1/2} f` along the
+solution map $`S`, whose range is dense. -/
 private theorem exists_negPow_half_comp_eq :
     ∃ F : V →L[ℂ] H,
       (∀ v, (closedFormOperator j hj hdense q).negPow hA h (1 / 2) (F v) = j v) ∧
@@ -168,11 +175,12 @@ private theorem exists_negPow_half_comp_eq :
     simp only [hFS]
     exact inner_negPow_half_apply hc hcoercive hA h f f'
 
-/-- **Kato's second representation theorem: the domain of the square root.** Let `q` be a coercive
-bounded sesquilinear form on a complex Hilbert space `V`, `c ‖u‖ ^ 2 ≤ re (q u u)` with `c > 0`,
-and `j : V → H` a continuous injective linear map with dense range into a complex Hilbert space
-`H`. If the operator `A` represented by `q` along `j` is self-adjoint and has compact resolvent,
-the domain of its square root `A^{1/2}` is the form domain `j(V)`. -/
+/-- *Kato's second representation theorem: the domain of the square root.* Let {lean}`q` be a
+coercive bounded sesquilinear form on a complex Hilbert space {lean}`V`, $`c \|u\|^2 \le re (q u u)`
+with $`c > 0`, and $`j : V \to H` a continuous injective linear map with dense range into a complex
+Hilbert space {lean}`H`. If the operator $`A` represented by {lean}`q` along {lean}`j` is
+self-adjoint and has compact resolvent, the domain of its square root $`A^{1/2}` is the form domain
+$`j(V)`. -/
 theorem domain_posPow_half_closedFormOperator :
     ((closedFormOperator j hj hdense q).posPow hA h (1 / 2)).domain =
       LinearMap.range (j : V →ₗ[ℂ] H) := by
@@ -200,17 +208,17 @@ theorem domain_posPow_half_closedFormOperator :
   obtain ⟨v, hv⟩ := Set.eq_univ_iff_forall.mp hsurj y
   exact ⟨v, by rw [← hy, ← hv]; exact (hKF v).symm⟩
 
-/-- Every vector `j v` of the form domain lies in the domain of the square root `A^{1/2}` of the
-operator represented by a coercive form `q` along `j`. -/
+/-- Every vector {lean}`j v` of the form domain lies in the domain of the square root $`A^{1/2}` of
+the operator represented by a coercive form {lean}`q` along {lean}`j`. -/
 theorem apply_mem_domain_posPow_half_closedFormOperator (v : V) :
     j v ∈ ((closedFormOperator j hj hdense q).posPow hA h (1 / 2)).domain := by
   rw [domain_posPow_half_closedFormOperator hc hcoercive hA h]
   exact LinearMap.mem_range_self _ v
 
-/-- **Kato's second representation theorem: the square root represents the form.** For the
-operator `A` represented by a coercive form `q` along `j`, self-adjoint with compact resolvent,
-`⟪A^{1/2} (j u), A^{1/2} (j v)⟫ = q u v` for all `u v : V`. In particular
-`‖A^{1/2} (j v)‖ ^ 2 = re (q v v)`. -/
+/-- *Kato's second representation theorem: the square root represents the form.* For the operator
+$`A` represented by a coercive form {lean}`q` along {lean}`j`, self-adjoint with compact resolvent,
+$`\langle A^{1/2}(j(u)), A^{1/2}(j(v))\rangle = q(u, v)` for all $`u, v \in V`. In particular
+$`\|A^{1/2} (j v)\|^2 = re (q v v)`. -/
 theorem inner_posPow_half_closedFormOperator (u v : V)
     (hu : j u ∈ ((closedFormOperator j hj hdense q).posPow hA h (1 / 2)).domain)
     (hv : j v ∈ ((closedFormOperator j hj hdense q).posPow hA h (1 / 2)).domain) :

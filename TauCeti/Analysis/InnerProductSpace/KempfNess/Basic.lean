@@ -11,56 +11,69 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Exponential
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal vectors of linear groups on a real inner product space
 
-Let `V` be a real Hilbert space and `G` a subgroup of `GL(V) = (V →L[ℝ] V)ˣ`. Its *symmetric
-part* `𝔭 = Subgroup.symmetricPart G` is the set of self-adjoint operators `A` whose exponential
-line `t ↦ exp (t A)` lies in `G`; it is the intersection of the exponential-line set
-`Subgroup.linearLieAlgebra G` with the self-adjoint operators, which for a closed `G` is
-`𝔤 ∩ Sym(V)`. A vector `v` is *minimal* (`Subgroup.minimalVectors G`) when `⟪A v, v⟫ = 0` for
-every `A ∈ 𝔭`. The group has a *polar decomposition* (`Subgroup.HasPolarDecomposition G`) when
-every `g ∈ G` is `k exp A` with `k ∈ G` an isometry and `A ∈ 𝔭`, that is `G = K exp 𝔭` for
-`K = G ∩ O(V)`. A closed subgroup with a polar decomposition is a real reductive linear group in
+Let $`V` be a real Hilbert space and $`G` a subgroup of
+$`\mathrm{GL}(V) = (V \to_{L[\mathbb{R}]} V)^\times`. Its *symmetric part* $`\mathfrak{p}`
+({forward}`Subgroup.symmetricPart` of $`G`) is the set of self-adjoint operators $`A` whose
+exponential line $`t \mapsto \exp(t A)` lies in $`G`; it is the intersection of the
+exponential-line set {name}`Subgroup.linearLieAlgebra` of $`G` with the self-adjoint operators,
+which for a closed $`G` is $`\mathfrak{g} \cap \operatorname{Sym}(V)`. A vector $`v` is _minimal_
+({forward}`Subgroup.minimalVectors` of $`G`) when $`\langle A v, v \rangle = 0` for every
+$`A \in \mathfrak{p}`. The group has a _polar decomposition_
+({forward}`Subgroup.HasPolarDecomposition` of $`G`) when every $`g \in G` is $`k \exp A` with
+$`k \in G` an isometry and $`A \in \mathfrak{p}`, that is $`G = K \exp \mathfrak{p}` for
+$`K = G \cap O(V)`. A closed subgroup with a polar decomposition is a real reductive linear group in
 the sense of Böhm–Lafuente.
 
-The minimal vectors are the starting point of real geometric invariant theory: they are exactly
-the vectors of least norm in their orbit (`Subgroup.minimalVectors_eq_normMinimizers`). One
-inclusion holds for every subgroup and needs no finite-dimensionality: along `t ↦ exp (t A) v`
-the squared norm has derivative `2 ⟪A v, v⟫` at `t = 0`, which vanishes at a norm minimizer. For
-the other, `g = k exp A` with `k` isometric gives `‖g v‖ = ‖exp A v‖`, and in finite dimension
-`‖exp A v‖² ≥ ‖v‖² + 2 ⟪A v, v⟫ = ‖v‖²` for a minimal `v`
-(`LinearMap.IsSymmetric.norm_sq_add_two_mul_inner_le_norm_exp_apply_sq`).
+The minimal vectors are the starting point of real geometric invariant theory: they are exactly the
+vectors of least norm in their orbit ({forward}`Subgroup.minimalVectors_eq_normMinimizers`). One
+inclusion holds for every subgroup and needs no finite-dimensionality: along
+$`t \mapsto \exp(t A)\, v` the squared norm has derivative $`2 \langle A v, v \rangle` at $`t = 0`,
+which vanishes at a norm minimizer. For the other, $`g = k \exp A` with $`k` isometric gives
+$`\|g v\| = \|\exp A v\|`, and in finite dimension
+$`\|\exp A v\|^2 \ge \|v\|^2 + 2 \langle A v, v \rangle = \|v\|^2` for a minimal $`v`
+({name}`LinearMap.IsSymmetric.norm_sq_add_two_mul_inner_le_norm_exp_apply_sq`).
 
-The two extreme cases are recorded: for the whole group `GL(V)` the identity lies in `𝔭`, so only
-`0` is minimal (`Subgroup.minimalVectors_top`), while for a group of isometries every vector is
-minimal and `𝔭 = 0` (`Subgroup.minimalVectors_eq_univ_of_forall_norm_apply_eq`,
-`Subgroup.symmetricPart_eq_zero_of_forall_norm_apply_eq`).
+The two extreme cases are recorded: for the whole group $`\operatorname{GL}(V)` the identity lies in
+$`\mathfrak{p}`, so only $`0` is minimal ({forward}`Subgroup.minimalVectors_top`), while for a group
+of isometries every vector is minimal and $`\mathfrak{p} = 0`
+({forward}`Subgroup.minimalVectors_eq_univ_of_forall_norm_apply_eq`,
+{forward}`Subgroup.symmetricPart_eq_zero_of_forall_norm_apply_eq`).
 
 ## Main definitions
 
-* `Subgroup.symmetricPart G`: the self-adjoint operators whose exponential line lies in `G`.
-* `Subgroup.minimalVectors G`: the vectors `v` with `⟪A v, v⟫ = 0` for every `A ∈ 𝔭`.
-* `Subgroup.HasPolarDecomposition G`: every element of `G` is `k exp A` with `k ∈ G` isometric and
-  `A ∈ 𝔭`.
+* {forward}`Subgroup.symmetricPart` of $`G`: the self-adjoint operators whose exponential line lies
+  in $`G`.
+* {forward}`Subgroup.minimalVectors` of $`G`: the vectors $`v` with $`\langle A v, v \rangle = 0`
+  for every $`A \in \mathfrak{p}`.
+* {forward}`Subgroup.HasPolarDecomposition` of $`G`: every element of $`G` is $`k \exp A` with
+  $`k \in G` isometric and $`A \in \mathfrak{p}`.
 
 ## Main results
 
-* `Subgroup.isClosed_minimalVectors`, `Subgroup.smul_mem_minimalVectors`: the minimal vectors form
-  a closed cone.
-* `Subgroup.minimalVectors_eq_univ_iff`: every vector is minimal exactly when `𝔭 = 0`.
-* `Subgroup.mem_minimalVectors_of_forall_norm_le`: a vector of least norm in its orbit is minimal.
-* `Subgroup.norm_le_norm_apply_of_mem_minimalVectors`: for a group with a polar decomposition on a
-  finite-dimensional space, a minimal vector has least norm in its orbit.
-* `Subgroup.minimalVectors_eq_normMinimizers`: hence the minimal vectors are the norm minimizers.
+* {forward}`Subgroup.isClosed_minimalVectors`, {forward}`Subgroup.smul_mem_minimalVectors`: the
+  minimal vectors form a closed cone.
+* {forward}`Subgroup.minimalVectors_eq_univ_iff`: every vector is minimal exactly when
+  $`\mathfrak{p} = 0`.
+* {forward}`Subgroup.mem_minimalVectors_of_forall_norm_le`: a vector of least norm in its orbit is
+  minimal.
+* {forward}`Subgroup.norm_le_norm_apply_of_mem_minimalVectors`: for a group with a polar
+  decomposition on a finite-dimensional space, a minimal vector has least norm in its orbit.
+* {forward}`Subgroup.minimalVectors_eq_normMinimizers`: hence the minimal vectors are the norm
+  minimizers.
 
 ## References
 
-* C. Böhm and R. A. Lafuente, *Real geometric invariant theory*, in *Differential geometry in
+* C. Böhm and R. A. Lafuente, _Real geometric invariant theory_, in *Differential geometry in
   the large*, London Math. Soc. Lecture Note Ser. 463, Cambridge University Press (2021), §1
   (condition (1)) and Lemma 5.1.
-* R. W. Richardson and P. J. Slodowy, *Minimum vectors for real reductive algebraic groups*,
+* R. W. Richardson and P. J. Slodowy, _Minimum vectors for real reductive algebraic groups_,
   J. London Math. Soc. (2) 42 (1990), 409–429.
 -/
 
@@ -77,9 +90,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
 /-! ### The symmetric part -/
 
 variable (G) in
-/-- The symmetric part `𝔭` of a subgroup `G ⊆ GL(V)`: the self-adjoint operators `A` whose
-exponential line `t ↦ exp (t A)` lies in `G`. For a closed subgroup this is the intersection
-`𝔤 ∩ Sym(V)` of the Lie algebra of `G` with the symmetric operators. -/
+/-- The symmetric part $`\mathfrak{p}` of a subgroup $`G \subseteq \operatorname{GL}(V)`: the
+self-adjoint operators $`A` whose exponential line $`t \mapsto \exp(t A)` lies in {lean}`G`. For a
+closed subgroup this is the intersection $`\mathfrak{g} \cap \operatorname{Sym}(V)` of the Lie
+algebra of {lean}`G` with the symmetric operators. -/
 def symmetricPart : Set (V →L[ℝ] V) :=
   {A | IsSelfAdjoint A ∧ A ∈ G.linearLieAlgebra}
 
@@ -87,8 +101,8 @@ def symmetricPart : Set (V →L[ℝ] V) :=
 theorem mem_symmetricPart : A ∈ G.symmetricPart ↔ IsSelfAdjoint A ∧ A ∈ G.linearLieAlgebra :=
   Iff.rfl
 
-/-- An operator lies in the symmetric part of `G` exactly when it is symmetric and every
-exponential `exp (t A)`, `t ∈ ℝ`, is an element of `G`. -/
+/-- An operator lies in the symmetric part of {lean}`G` exactly when it is symmetric and every
+exponential $`\exp(t(A))`, $`t \in \mathbb{R}`, is an element of {lean}`G`. -/
 theorem mem_symmetricPart_iff :
     A ∈ G.symmetricPart ↔
       (A : V →ₗ[ℝ] V).IsSymmetric ∧ ∀ t : ℝ, ∃ g ∈ G, (g : V →L[ℝ] V) = exp (t • A) := by
@@ -98,13 +112,13 @@ theorem mem_symmetricPart_iff :
 theorem zero_mem_symmetricPart : (0 : V →L[ℝ] V) ∈ G.symmetricPart :=
   ⟨.zero _, zero_mem_linearLieAlgebra⟩
 
-/-- The exponential of an element of the symmetric part is an element of `G`. -/
+/-- The exponential of an element of the symmetric part is an element of {lean}`G`. -/
 theorem exists_mem_eq_exp_of_mem_symmetricPart (hA : A ∈ G.symmetricPart) :
     ∃ g ∈ G, (g : V →L[ℝ] V) = exp A := by
   simpa using (mem_symmetricPart_iff.1 hA).2 1
 
-/-- `K exp 𝔭 ⊆ G`: the product of an element of `G` with the exponential of an element of the
-symmetric part is an element of `G`. -/
+/-- $`K \exp \mathfrak{p} \subseteq G`: the product of an element of {lean}`G` with the exponential
+of an element of the symmetric part is an element of {lean}`G`. -/
 theorem exists_mem_eq_mul_exp_of_mem_symmetricPart {k : (V →L[ℝ] V)ˣ} (hk : k ∈ G)
     (hA : A ∈ G.symmetricPart) : ∃ g ∈ G, (g : V →L[ℝ] V) = k * exp A := by
   obtain ⟨g, hg, hgA⟩ := exists_mem_eq_exp_of_mem_symmetricPart hA
@@ -114,7 +128,8 @@ theorem exists_mem_eq_mul_exp_of_mem_symmetricPart {k : (V →L[ℝ] V)ˣ} (hk :
 theorem smul_mem_symmetricPart (c : ℝ) (hA : A ∈ G.symmetricPart) : c • A ∈ G.symmetricPart :=
   ⟨(IsSelfAdjoint.all c).smul hA.1, smul_mem_linearLieAlgebra c hA.2⟩
 
-/-- The symmetric part of the whole group `GL(V)` consists of all self-adjoint operators. -/
+/-- The symmetric part of the whole group $`\operatorname{GL}(V)` consists of all self-adjoint
+operators. -/
 @[simp]
 theorem symmetricPart_top :
     (⊤ : Subgroup (V →L[ℝ] V)ˣ).symmetricPart = {A | IsSelfAdjoint A} :=
@@ -123,10 +138,10 @@ theorem symmetricPart_top :
 /-! ### Minimal vectors -/
 
 variable (G) in
-/-- The minimal vectors of a subgroup `G ⊆ GL(V)`: the vectors `v` with `⟪A v, v⟫ = 0` for every
-`A` in the symmetric part of `G`. For a group with a polar decomposition on a finite-dimensional
-space they are exactly the vectors of least norm in their orbit
-(`Subgroup.minimalVectors_eq_normMinimizers`). -/
+/-- The minimal vectors of a subgroup $`G \subseteq \operatorname{GL}(V)`: the vectors $`v` with
+$`\langle A v, v \rangle = 0` for every $`A` in the symmetric part of {lean}`G`. For a group with a
+polar decomposition on a finite-dimensional space they are exactly the vectors of least norm in
+their orbit ({forward}`Subgroup.minimalVectors_eq_normMinimizers`). -/
 def minimalVectors : Set V :=
   {v | ∀ A ∈ G.symmetricPart, ⟪A v, v⟫_ℝ = 0}
 
@@ -156,8 +171,8 @@ theorem minimalVectors_eq_univ_iff : G.minimalVectors = univ ↔ G.symmetricPart
   · rw [h, mem_singleton_iff] at hA
     simp [hA]
 
-/-- For the whole group `GL(V)` the only minimal vector is `0`: the identity lies in the
-symmetric part, and `⟪v, v⟫ = 0` forces `v = 0`. -/
+/-- For the whole group $`\operatorname{GL}(V)` the only minimal vector is $`0`: the identity lies
+in the symmetric part, and $`\langle v, v \rangle = 0` forces $`v = 0`. -/
 @[simp]
 theorem minimalVectors_top : (⊤ : Subgroup (V →L[ℝ] V)ˣ).minimalVectors = {0} := by
   refine Subset.antisymm (fun v hv ↦ ?_) (singleton_subset_iff.2 zero_mem_minimalVectors)
@@ -166,9 +181,9 @@ theorem minimalVectors_top : (⊤ : Subgroup (V →L[ℝ] V)ˣ).minimalVectors =
 
 /-! ### Minimal vectors are the norm minimizers -/
 
-/-- **A vector of least norm in its orbit is minimal.** This holds for every subgroup `G` of
-`GL(V)`: the squared norm along `t ↦ exp (t A) v` is minimal at `t = 0`, where its derivative is
-`2 ⟪A v, v⟫`. -/
+/-- *A vector of least norm in its orbit is minimal.* This holds for every subgroup {lean}`G` of
+$`\operatorname{GL}(V)`: the squared norm along $`t \mapsto \exp(t A)\, v` is minimal at $`t = 0`,
+where its derivative is $`2 \langle A v, v \rangle`. -/
 theorem mem_minimalVectors_of_forall_norm_le (hv : ∀ g ∈ G, ‖v‖ ≤ ‖(g : V →L[ℝ] V) v‖) :
     v ∈ G.minimalVectors := by
   intro A hA
@@ -186,9 +201,10 @@ theorem mem_minimalVectors_of_forall_norm_le (hv : ∀ g ∈ G, ‖v‖ ≤ ‖(
   linarith
 
 variable (G) in
-/-- A subgroup `G ⊆ GL(V)` has a polar decomposition `G = K exp 𝔭` when every `g ∈ G` is
-`k exp A` with `k ∈ G` an isometry and `A` in the symmetric part `𝔭` of `G`. Together with
-closedness this is the definition of a real reductive linear group of Böhm–Lafuente. -/
+/-- A subgroup $`G \subseteq \operatorname{GL}(V)` has a polar decomposition
+$`G = K \exp \mathfrak{p}` when every $`g \in G` is $`k \exp A` with $`k \in G` an isometry and $`A`
+in the symmetric part $`\mathfrak{p}` of {lean}`G`. Together with closedness this is the definition
+of a real reductive linear group of Böhm–Lafuente. -/
 def HasPolarDecomposition : Prop :=
   ∀ g ∈ G, ∃ k ∈ G, (∀ v : V, ‖(k : V →L[ℝ] V) v‖ = ‖v‖) ∧
     ∃ A ∈ G.symmetricPart, (g : V →L[ℝ] V) = k * exp A
@@ -204,9 +220,9 @@ theorem hasPolarDecomposition_of_forall_norm_apply_eq
     (h : ∀ g ∈ G, ∀ v : V, ‖(g : V →L[ℝ] V) v‖ = ‖v‖) : G.HasPolarDecomposition :=
   fun g hg ↦ ⟨g, hg, h g hg, 0, zero_mem_symmetricPart, by rw [exp_zero, mul_one]⟩
 
-/-- **A minimal vector has least norm in its orbit.** For a subgroup of `GL(V)` with a polar
-decomposition `G = K exp 𝔭` on a finite-dimensional space, write `g = k exp A`; then
-`‖g v‖ = ‖exp A v‖ ≥ ‖v‖` because `⟪A v, v⟫ = 0`. -/
+/-- *A minimal vector has least norm in its orbit.* For a subgroup of $`\operatorname{GL}(V)` with a
+polar decomposition $`G = K \exp \mathfrak{p}` on a finite-dimensional space, write $`g = k \exp A`;
+then $`\|g v\| = \|\exp A v\| \ge \|v\|` because $`\langle A v, v \rangle = 0`. -/
 theorem norm_le_norm_apply_of_mem_minimalVectors [FiniteDimensional ℝ V]
     (hG : G.HasPolarDecomposition) (hv : v ∈ G.minimalVectors) {g : (V →L[ℝ] V)ˣ} (hg : g ∈ G) :
     ‖v‖ ≤ ‖(g : V →L[ℝ] V) v‖ := by
@@ -214,10 +230,10 @@ theorem norm_le_norm_apply_of_mem_minimalVectors [FiniteDimensional ℝ V]
   rw [hgk, mul_apply_eq_comp, hk]
   exact hA.1.isSymmetric.norm_le_norm_exp_apply_of_inner_eq_zero (hv A hA)
 
-/-- **Minimal vectors minimize the norm on their orbit** (Böhm–Lafuente, Lemma 5.1). For a
-subgroup of `GL(V)` with a polar decomposition `G = K exp 𝔭`, on a finite-dimensional real inner
-product space, `v` is minimal exactly when `‖v‖ ≤ ‖g v‖` for every `g ∈ G`. In particular this
-holds for every real reductive linear group. -/
+/-- *Minimal vectors minimize the norm on their orbit* (Böhm–Lafuente, Lemma 5.1). For a subgroup of
+$`\operatorname{GL}(V)` with a polar decomposition $`G = K \exp \mathfrak{p}`, on a
+finite-dimensional real inner product space, $`v` is minimal exactly when $`\|v\| \le \|g v\|` for
+every $`g \in G`. In particular this holds for every real reductive linear group. -/
 theorem minimalVectors_eq_normMinimizers [FiniteDimensional ℝ V]
     (hG : G.HasPolarDecomposition) :
     G.minimalVectors = {v | ∀ g ∈ G, ‖v‖ ≤ ‖(g : V →L[ℝ] V) v‖} :=
@@ -229,7 +245,7 @@ theorem minimalVectors_eq_univ_of_forall_norm_apply_eq
     (h : ∀ g ∈ G, ∀ v : V, ‖(g : V →L[ℝ] V) v‖ = ‖v‖) : G.minimalVectors = univ :=
   eq_univ_of_forall fun v ↦ mem_minimalVectors_of_forall_norm_le fun g hg ↦ (h g hg v).ge
 
-/-- The symmetric part of a group of isometries is zero: a self-adjoint `A` whose exponential
+/-- The symmetric part of a group of isometries is zero: a self-adjoint $`A` whose exponential
 line consists of isometries vanishes. -/
 theorem symmetricPart_eq_zero_of_forall_norm_apply_eq
     (h : ∀ g ∈ G, ∀ v : V, ‖(g : V →L[ℝ] V) v‖ = ‖v‖) : G.symmetricPart = {0} :=

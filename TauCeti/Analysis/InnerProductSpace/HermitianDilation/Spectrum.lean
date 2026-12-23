@@ -11,59 +11,68 @@ public import TauCeti.Analysis.InnerProductSpace.SingularValues
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Data.Finset.Card
 import TauCeti.Order.Monotone.FiberCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral transfer for the Hermitian dilation
 
-For a linear map `A : E →ₗ[𝕜] F` between finite-dimensional inner product spaces, the Hermitian
-dilation `D = [[0, A†], [A, 0]]` on `WithLp 2 (E × F)` is self-adjoint, and its spectral data
-recover the singular data of `A`. A vector `(x, y)` is an eigenvector of `D` for `μ` exactly when
-`A† y = μ x` and `A x = μ y`. Then `A† A x = μ² x` and `A A† y = μ² y`, and conversely every
-eigenvector `x` of `A† A` for `μ²` extends to the eigenvector `(x, μ⁻¹ A x)` of `D` for `μ`.
+For a linear map $`A`, $`\Bbbk`-linear from $`E` to $`F`, between finite-dimensional inner product
+spaces, the Hermitian dilation $`D = \begin{pmatrix} 0 & A^\dagger \\ A & 0 \end{pmatrix}` on
+{forward_lean}`WithLp 2 (E × F)` is self-adjoint, and its spectral data recover the singular data of
+$`A`. A vector $`(x, y)` is an eigenvector of $`D` for $`\mu` exactly when $`A^\dagger y = \mu x`
+and $`A x = \mu y`. Then $`A^\dagger A x = \mu^2 x` and $`A A^\dagger y = \mu^2 y`, and conversely
+every eigenvector $`x` of $`A^\dagger A` for $`\mu^2` extends to the eigenvector
+$`(x, \mu^{-1} A x)` of $`D` for $`\mu`.
 
 Consequently:
 
-* the two coordinate projections map the eigenspace of `D` for a real `μ` onto the eigenspaces of
-  `A† A` and of `A A†` for `μ²`, and they are injective on it when `μ ≠ 0`, so that for every
-  nonzero singular value `σ` the eigenvalues `±σ` of `D` have the multiplicity of the eigenvalue
-  `σ²` of `A† A`;
-* the coordinate projections map the point-spectral subspace of `D` selected by `Ω` onto the right
-  and left singular subspaces of `A` selected by the squared values `{μ² | μ ∈ Ω}`;
-* for a set `Λ` of squared singular values, the point-spectral subspace of `D` selected by the
-  symmetric set `{μ | μ² ∈ Λ}`, which is the sum of its positive and negative spectral blocks
-  together with the kernel of `D` when `0 ∈ Λ`, is the product of the right and left singular
-  subspaces of `A` selected by `Λ`;
-* if `A vᵢ = σᵢ uᵢ` and `A† uᵢ = σᵢ vᵢ` are the singular relations, then `(vᵢ, uᵢ)` and
-  `(vᵢ, -uᵢ)` are eigenvectors of `D` for `σᵢ` and `-σᵢ`;
-* with `N = dim E + dim F`, the decreasingly ordered eigenvalues of `D` are the singular values of
-  `A`, then zeros, then the negated singular values in increasing order: the eigenvalue at index
-  `i` is `σᵢ - σ_{N - 1 - i}`, since the ranks of `A` and `A†` are at most `N / 2`.
+* the two coordinate projections map the eigenspace of $`D` for a real $`\mu` onto the eigenspaces
+  of $`A^\dagger A` and of $`A A^\dagger` for $`\mu^2`, and they are injective on it when
+  $`\mu \ne 0`, so that for every nonzero singular value $`\sigma` the eigenvalues $`\pm\sigma` of
+  $`D` have the multiplicity of the eigenvalue $`\sigma^2` of $`A^\dagger A`;
+* the coordinate projections map the point-spectral subspace of $`D` selected by $`\Omega` onto the
+  right and left singular subspaces of $`A` selected by the squared values
+  $`\{\mu^2 \mid \mu \in \Omega\}`;
+* for a set $`\Lambda` of squared singular values, the point-spectral subspace of $`D` selected by
+  the symmetric set $`\{\mu \mid \mu^2 \in \Lambda\}`, which is the sum of its positive and negative
+  spectral blocks together with the kernel of $`D` when $`0 \in \Lambda`, is the product of the
+  right and left singular subspaces of $`A` selected by $`\Lambda`;
+* if $`A v_i = \sigma_i u_i` and $`A^\dagger u_i = \sigma_i v_i` are the singular relations, then
+  $`(v_i, u_i)` and $`(v_i, -u_i)` are eigenvectors of $`D` for $`\sigma_i` and $`-\sigma_i`;
+* with $`N = \dim E + \dim F`, the decreasingly ordered eigenvalues of $`D` are the singular values
+  of $`A`, then zeros, then the negated singular values in increasing order: the eigenvalue at index
+  $`i` is $`\sigma_i - \sigma_{N - 1 - i}`, since the ranks of $`A` and $`A^\dagger` are at most
+  $`N / 2`.
 
 These identities transfer spectral-subspace perturbation bounds for the self-adjoint operators
-`D(A)` and `D(Â)` to the left and right singular subspaces of rectangular maps.
+$`D(A)` and $`D(\hat{A})` to the left and right singular subspaces of rectangular maps.
 
 ## Main statements
 
-* `LinearMap.mem_eigenspace_hermitianDilation_iff`: the block form of the eigenvector equation.
-* `LinearMap.map_fstₗ_eigenspace_hermitianDilation`,
-  `LinearMap.map_sndₗ_eigenspace_hermitianDilation`: the coordinate images of an eigenspace.
-* `LinearMap.finrank_eigenspace_hermitianDilation_eq_adjoint_comp_self`,
-  `LinearMap.finrank_eigenspace_hermitianDilation_eq_self_comp_adjoint`: multiplicities.
-* `LinearMap.hasEigenvalue_hermitianDilation_iff`: nonzero eigenvalues of `D` are the square roots
-  of nonzero eigenvalues of `A† A`.
-* `LinearMap.map_fstₗ_pointSpectralSubspace_hermitianDilation`,
-  `LinearMap.map_sndₗ_pointSpectralSubspace_hermitianDilation`: spectral subspaces of `D` project
-  onto singular subspaces of `A`.
-* `LinearMap.mem_pointSpectralSubspace_hermitianDilation_preimage_sq_iff`: the symmetric spectral
-  block of `D` is the product of the corresponding singular subspaces.
-* `LinearMap.eigenvalues_hermitianDilation`: the ordered eigenvalues of `D`.
+* {forward}`LinearMap.mem_eigenspace_hermitianDilation_iff`: the block form of the eigenvector
+  equation.
+* {forward}`LinearMap.map_fstₗ_eigenspace_hermitianDilation`,
+  {forward}`LinearMap.map_sndₗ_eigenspace_hermitianDilation`: the coordinate images of an
+  eigenspace.
+* {forward}`LinearMap.finrank_eigenspace_hermitianDilation_eq_adjoint_comp_self`,
+  {forward}`LinearMap.finrank_eigenspace_hermitianDilation_eq_self_comp_adjoint`: multiplicities.
+* {forward}`LinearMap.hasEigenvalue_hermitianDilation_iff`: nonzero eigenvalues of $`D` are the
+  square roots of nonzero eigenvalues of $`A^\dagger A`.
+* {forward}`LinearMap.map_fstₗ_pointSpectralSubspace_hermitianDilation`,
+  {forward}`LinearMap.map_sndₗ_pointSpectralSubspace_hermitianDilation`: spectral subspaces of $`D`
+  project onto singular subspaces of $`A`.
+* {forward}`LinearMap.mem_pointSpectralSubspace_hermitianDilation_preimage_sq_iff`: the symmetric
+  spectral block of $`D` is the product of the corresponding singular subspaces.
+* {forward}`LinearMap.eigenvalues_hermitianDilation`: the ordered eigenvalues of $`D`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   §7.3, Theorem 7.3.3.
 * Y. Yu, T. Wang, and R. J. Samworth, *A useful variant of the Davis--Kahan theorem for
-  statisticians*, Biometrika **102** (2015), 315--323.
+  statisticians*, Biometrika *102* (2015), 315--323.
 -/
 
 public section
@@ -80,16 +89,17 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 
 /-! ### Eigenvectors of the dilation -/
 
-/-- A vector `(x, y)` is an eigenvector of the Hermitian dilation for `μ` exactly when
-`A† y = μ x` and `A x = μ y`. -/
+/-- A vector $`(x, y)` is an eigenvector of the Hermitian dilation for {lean}`μ` exactly when
+$`A^\dagger y = \mu x` and $`A x = \mu y`. -/
 theorem mem_eigenspace_hermitianDilation_iff {z : WithLp 2 (E × F)} {μ : 𝕜} :
     z ∈ eigenspace A.hermitianDilation μ ↔
       A.adjoint z.snd = μ • z.fst ∧ A z.fst = μ • z.snd := by
   rw [mem_eigenspace_iff, ← (WithLp.ofLp_injective 2).eq_iff, Prod.ext_iff]
   simp [hermitianDilation_apply]
 
-/-- An eigenvector `x` of `A† A` for `μ²` extends to the eigenvector `(x, μ⁻¹ A x)` of the
-Hermitian dilation for `μ`. When `μ = 0` the second coordinate is `0`, as `A x = 0`. -/
+/-- An eigenvector {lean}`x` of $`A^\dagger A` for $`\mu^2` extends to the eigenvector
+$`(x, \mu^{-1} A x)` of the Hermitian dilation for {lean}`μ`. When $`\mu = 0` the second coordinate
+is $`0`, as {lean}`A x = 0`. -/
 theorem toLp_inv_smul_apply_mem_eigenspace_hermitianDilation {μ : ℝ} {x : E}
     (hx : x ∈ eigenspace (A.adjoint ∘ₗ A) ((μ ^ 2 : ℝ) : 𝕜)) :
     WithLp.toLp 2 (x, (μ : 𝕜)⁻¹ • A x) ∈ eigenspace A.hermitianDilation (μ : 𝕜) := by
@@ -108,8 +118,10 @@ theorem toLp_inv_smul_apply_mem_eigenspace_hermitianDilation {μ : ℝ} {x : E}
       field_simp
     · rw [mul_inv_cancel₀ hμ', one_smul]
 
-/-- An eigenvector `y` of `A A†` for `μ²` extends to the eigenvector `(μ⁻¹ A† y, y)` of the
-Hermitian dilation for `μ`. When `μ = 0` the first coordinate is `0`, as `A† y = 0`. -/
+/-- An eigenvector {lean}`y` of $`A A^\dagger` for $`\mu^2` extends to the eigenvector
+$`(\mu^{-1} A^\dagger y, y)` of the Hermitian dilation for {lean}`μ`. When $`\mu = 0` the first
+coordinate is $`0`, as $`A^\dagger y = 0`.
+-/
 theorem toLp_inv_smul_adjoint_apply_mem_eigenspace_hermitianDilation {μ : ℝ} {y : F}
     (hy : y ∈ eigenspace (A ∘ₗ A.adjoint) ((μ ^ 2 : ℝ) : 𝕜)) :
     WithLp.toLp 2 ((μ : 𝕜)⁻¹ • A.adjoint y, y) ∈ eigenspace A.hermitianDilation (μ : 𝕜) := by
@@ -128,8 +140,8 @@ theorem toLp_inv_smul_adjoint_apply_mem_eigenspace_hermitianDilation {μ : ℝ} 
       push_cast
       field_simp
 
-/-- The first coordinate projection maps the eigenspace of the Hermitian dilation for a real `μ`
-onto the eigenspace of `A† A` for `μ²`. -/
+/-- The first coordinate projection maps the eigenspace of the Hermitian dilation for a real
+{lean}`μ` onto the eigenspace of $`A^\dagger A` for $`\mu^2`. -/
 @[simp]
 theorem map_fstₗ_eigenspace_hermitianDilation (μ : ℝ) :
     (eigenspace A.hermitianDilation (μ : 𝕜)).map (WithLp.fstₗ 2 𝕜 E F) =
@@ -142,8 +154,8 @@ theorem map_fstₗ_eigenspace_hermitianDilation (μ : ℝ) :
   push_cast
   ring_nf
 
-/-- The second coordinate projection maps the eigenspace of the Hermitian dilation for a real `μ`
-onto the eigenspace of `A A†` for `μ²`. -/
+/-- The second coordinate projection maps the eigenspace of the Hermitian dilation for a real
+{lean}`μ` onto the eigenspace of $`A A^\dagger` for $`\mu^2`. -/
 @[simp]
 theorem map_sndₗ_eigenspace_hermitianDilation (μ : ℝ) :
     (eigenspace A.hermitianDilation (μ : 𝕜)).map (WithLp.sndₗ 2 𝕜 E F) =
@@ -158,8 +170,9 @@ theorem map_sndₗ_eigenspace_hermitianDilation (μ : ℝ) :
 
 /-! ### Multiplicities and eigenvalues -/
 
-/-- For `μ ≠ 0`, the eigenvalue `μ` of the Hermitian dilation has the multiplicity of the
-eigenvalue `μ²` of `A† A`: the first coordinate projection is injective on the eigenspace. -/
+/-- For $`\mu \ne 0`, the eigenvalue {lean}`μ` of the Hermitian dilation has the multiplicity of the
+eigenvalue $`\mu^2` of $`A^\dagger A`: the first coordinate projection is injective on the
+eigenspace. -/
 theorem finrank_eigenspace_hermitianDilation_eq_adjoint_comp_self {μ : ℝ} (hμ : μ ≠ 0) :
     finrank 𝕜 (eigenspace A.hermitianDilation (μ : 𝕜)) =
       finrank 𝕜 (eigenspace (A.adjoint ∘ₗ A) ((μ ^ 2 : ℝ) : 𝕜)) := by
@@ -174,8 +187,9 @@ theorem finrank_eigenspace_hermitianDilation_eq_adjoint_comp_self {μ : ℝ} (h�
   rw [← A.map_fstₗ_eigenspace_hermitianDilation μ, ← finrank_range_of_inj hinj, range_comp,
     Submodule.range_subtype]
 
-/-- For `μ ≠ 0`, the eigenvalue `μ` of the Hermitian dilation has the multiplicity of the
-eigenvalue `μ²` of `A A†`: the second coordinate projection is injective on the eigenspace. -/
+/-- For $`\mu \ne 0`, the eigenvalue {lean}`μ` of the Hermitian dilation has the multiplicity of the
+eigenvalue $`\mu^2` of $`A A^\dagger`: the second coordinate projection is injective on the
+eigenspace. -/
 theorem finrank_eigenspace_hermitianDilation_eq_self_comp_adjoint {μ : ℝ} (hμ : μ ≠ 0) :
     finrank 𝕜 (eigenspace A.hermitianDilation (μ : 𝕜)) =
       finrank 𝕜 (eigenspace (A ∘ₗ A.adjoint) ((μ ^ 2 : ℝ) : 𝕜)) := by
@@ -190,15 +204,15 @@ theorem finrank_eigenspace_hermitianDilation_eq_self_comp_adjoint {μ : ℝ} (h�
   rw [← A.map_sndₗ_eigenspace_hermitianDilation μ, ← finrank_range_of_inj hinj, range_comp,
     Submodule.range_subtype]
 
-/-- A nonzero real `μ` is an eigenvalue of the Hermitian dilation exactly when `μ²` is an
-eigenvalue of `A† A`, that is, when `|μ|` is a nonzero singular value of `A`. -/
+/-- A nonzero real {lean}`μ` is an eigenvalue of the Hermitian dilation exactly when $`\mu^2` is an
+eigenvalue of $`A^\dagger A`, that is, when $`|\mu|` is a nonzero singular value of {lean}`A`. -/
 theorem hasEigenvalue_hermitianDilation_iff {μ : ℝ} (hμ : μ ≠ 0) :
     HasEigenvalue A.hermitianDilation (μ : 𝕜) ↔
       HasEigenvalue (A.adjoint ∘ₗ A) ((μ ^ 2 : ℝ) : 𝕜) := by
   simp only [hasEigenvalue_iff, ne_eq, ← Submodule.finrank_eq_zero,
     A.finrank_eigenspace_hermitianDilation_eq_adjoint_comp_self hμ]
 
-/-- The singular pair `(vᵢ, uᵢ)` is an eigenvector of the Hermitian dilation for `σᵢ`. -/
+/-- The singular pair $`(v_i, u_i)` is an eigenvector of the Hermitian dilation for $`\sigma_i`. -/
 theorem hermitianDilation_toLp_rightSingularBasis_leftSingularVector (i : Fin (finrank 𝕜 E)) :
     A.hermitianDilation (WithLp.toLp 2 (A.rightSingularBasis i, A.leftSingularVector i)) =
       ((A.singularValues i : ℝ) : 𝕜) •
@@ -206,8 +220,8 @@ theorem hermitianDilation_toLp_rightSingularBasis_leftSingularVector (i : Fin (f
   rw [← mem_eigenspace_iff, mem_eigenspace_hermitianDilation_iff]
   exact ⟨A.adjoint_leftSingularVector i, A.apply_rightSingularBasis i⟩
 
-/-- The reflected singular pair `(vᵢ, -uᵢ)` is an eigenvector of the Hermitian dilation for
-`-σᵢ`. -/
+/-- The reflected singular pair $`(v_i, -u_i)` is an eigenvector of the Hermitian dilation for
+$`-\sigma_i`. -/
 theorem hermitianDilation_toLp_rightSingularBasis_neg_leftSingularVector
     (i : Fin (finrank 𝕜 E)) :
     A.hermitianDilation (WithLp.toLp 2 (A.rightSingularBasis i, -A.leftSingularVector i)) =
@@ -217,7 +231,7 @@ theorem hermitianDilation_toLp_rightSingularBasis_neg_leftSingularVector
     WithLp.toLp_snd, map_neg, A.adjoint_leftSingularVector, A.apply_rightSingularBasis]
   simp
 
-/-- Every singular value `σᵢ` of `A`, including zero, is an eigenvalue of its Hermitian
+/-- Every singular value $`\sigma_i` of {lean}`A`, including zero, is an eigenvalue of its Hermitian
 dilation. -/
 theorem hasEigenvalue_hermitianDilation_singularValues (i : Fin (finrank 𝕜 E)) :
     HasEigenvalue A.hermitianDilation ((A.singularValues i : ℝ) : 𝕜) := by
@@ -227,7 +241,7 @@ theorem hasEigenvalue_hermitianDilation_singularValues (i : Fin (finrank 𝕜 E)
   · intro h
     exact A.rightSingularBasis.orthonormal.ne_zero i (by simpa using congrArg WithLp.fst h)
 
-/-- The negative `-σᵢ` of every singular value of `A` is an eigenvalue of its Hermitian
+/-- The negative $`-\sigma_i` of every singular value of {lean}`A` is an eigenvalue of its Hermitian
 dilation. -/
 theorem hasEigenvalue_hermitianDilation_neg_singularValues (i : Fin (finrank 𝕜 E)) :
     HasEigenvalue A.hermitianDilation ((-A.singularValues i : ℝ) : 𝕜) := by
@@ -241,7 +255,8 @@ theorem hasEigenvalue_hermitianDilation_neg_singularValues (i : Fin (finrank �
 /-! ### Spectral subspaces -/
 
 /-- The first coordinate projection maps the point-spectral subspace of the Hermitian dilation
-selected by `Ω` onto the right singular subspace of `A` selected by the squares of `Ω`. -/
+selected by {lean}`Ω` onto the right singular subspace of {lean}`A` selected by the squares of
+{lean}`Ω`. -/
 @[simp]
 theorem map_fstₗ_pointSpectralSubspace_hermitianDilation (Ω : Set ℝ) :
     (pointSpectralSubspace A.hermitianDilation Ω).map (WithLp.fstₗ 2 𝕜 E F) =
@@ -250,7 +265,8 @@ theorem map_fstₗ_pointSpectralSubspace_hermitianDilation (Ω : Set ℝ) :
     Submodule.map_iSup, map_fstₗ_eigenspace_hermitianDilation, iSup_image]
 
 /-- The second coordinate projection maps the point-spectral subspace of the Hermitian dilation
-selected by `Ω` onto the left singular subspace of `A` selected by the squares of `Ω`. -/
+selected by {lean}`Ω` onto the left singular subspace of {lean}`A` selected by the squares of
+{lean}`Ω`. -/
 @[simp]
 theorem map_sndₗ_pointSpectralSubspace_hermitianDilation (Ω : Set ℝ) :
     (pointSpectralSubspace A.hermitianDilation Ω).map (WithLp.sndₗ 2 𝕜 E F) =
@@ -258,9 +274,10 @@ theorem map_sndₗ_pointSpectralSubspace_hermitianDilation (Ω : Set ℝ) :
   simp only [pointSpectralSubspace_eq_iSup, leftSingularSubspace_eq_pointSpectralSubspace,
     Submodule.map_iSup, map_sndₗ_eigenspace_hermitianDilation, iSup_image]
 
-/-- A pair of eigenvectors of `A† A` and `A A†` for a common value `ν ∈ Λ` lies in the spectral
-block of the dilation selected by `{μ | μ² ∈ Λ}`: with `σ = √ν`, it is the average of eigenvectors
-of the dilation for `σ` and for `-σ`. -/
+/-- A pair of eigenvectors of $`A^\dagger A` and $`A A^\dagger` for a common value
+$`\nu \in \Lambda` lies in the spectral block of the dilation selected by
+$`\{\mu \mid \mu^2 \in \Lambda\}`: with $`\sigma = \sqrt{\nu}`, it is the average of eigenvectors of
+the dilation for $`\sigma` and for $`-\sigma`. -/
 private theorem toLp_mem_pointSpectralSubspace_hermitianDilation_preimage_sq {Λ : Set ℝ} {ν : ℝ}
     (hν : ν ∈ Λ) {x : E} {y : F} (hx : x ∈ eigenspace (A.adjoint ∘ₗ A) (ν : 𝕜))
     (hy : y ∈ eigenspace (A ∘ₗ A.adjoint) (ν : 𝕜)) :
@@ -293,10 +310,11 @@ private theorem toLp_mem_pointSpectralSubspace_hermitianDilation_preimage_sq {Λ
   ext <;> simp only [WithLp.ofLp_smul, WithLp.ofLp_add, Prod.smul_fst, Prod.smul_snd,
     Prod.fst_add, Prod.snd_add, RCLike.ofReal_neg, inv_neg, neg_smul] <;> module
 
-/-- The point-spectral subspace of the Hermitian dilation selected by `{μ | μ² ∈ Λ}` consists of
-the pairs `(x, y)` with `x` in the right and `y` in the left singular subspace of `A` selected by
-`Λ`. The selecting set is symmetric under `μ ↦ -μ`, so this block contains the positive and the
-negative spectral blocks of the dilation together. -/
+/-- The point-spectral subspace of the Hermitian dilation selected by
+$`\{\mu \mid \mu^2 \in \Lambda\}` consists of the pairs $`(x, y)` with $`x` in the right and $`y` in
+the left singular subspace of {lean}`A` selected by {lean}`Λ`. The selecting set is symmetric under
+$`\mu \mapsto -\mu`, so this block contains the positive and the negative spectral blocks of the
+dilation together. -/
 theorem mem_pointSpectralSubspace_hermitianDilation_preimage_sq_iff (Λ : Set ℝ)
     {z : WithLp 2 (E × F)} :
     z ∈ pointSpectralSubspace A.hermitianDilation ((· ^ 2) ⁻¹' Λ) ↔
@@ -331,10 +349,10 @@ theorem mem_pointSpectralSubspace_hermitianDilation_preimage_sq_iff (Λ : Set �
 
 open Finset
 
-/-- **Eigenvalues of the Hermitian dilation.** With `N = dim E + dim F`, the decreasingly ordered
-eigenvalues of the Hermitian dilation are the singular values `σ₀ ≥ σ₁ ≥ ⋯` of `A`, then zeros,
-then the negated singular values in increasing order: the eigenvalue at index `i` is
-`σᵢ - σ_{N - 1 - i}`, and at most one of the two terms is nonzero. -/
+/-- *Eigenvalues of the Hermitian dilation.* With $`N = \dim E + \dim F`, the decreasingly ordered
+eigenvalues of the Hermitian dilation are the singular values $`\sigma_0 \ge \sigma_1 \ge \cdots` of
+{lean}`A`, then zeros, then the negated singular values in increasing order: the eigenvalue at index
+{lean}`i` is $`\sigma_i - \sigma_{N - 1 - i}`, and at most one of the two terms is nonzero. -/
 theorem eigenvalues_hermitianDilation {N : ℕ} (hN : finrank 𝕜 (WithLp 2 (E × F)) = N)
     (i : Fin N) :
     A.isSymmetric_hermitianDilation.eigenvalues hN i =

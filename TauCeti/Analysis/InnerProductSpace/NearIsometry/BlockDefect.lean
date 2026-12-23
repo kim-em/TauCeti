@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.NearIsometry.Basic
 
+set_option doc.verso true
+
 /-!
 # From residual Gram blocks to near isometry
 
-In an unfolded Poincaré calculation, the entries of `P† P` are normalized amplitudes in an
+In an unfolded Poincaré calculation, the entries of $`P^\dagger P` are normalized amplitudes in an
 orthonormal basis indexed by classes and coefficient coordinates. A bound on the squared norms
 of the residual blocks after subtracting the full identity gives a near-isometry estimate.
 
-The normalization is that of `New.Filling.HasAmplitudeBlocks` and
-`New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le` in
-`grh/src/New/Spanning/Unfolding/Moments.lean` of lsernau/grh-lean at `72fead1`.
+The normalization is that of the source's amplitude-block predicate New.Filling.HasAmplitudeBlocks
+and the source's Hilbert–Schmidt bound
+New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le in
+[grh/src/New/Spanning/Unfolding/Moments.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Moments.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -30,8 +34,8 @@ variable {𝕜 S T C I : Type*} [RCLike 𝕜]
   [NormedAddCommGroup T] [InnerProductSpace 𝕜 T] [Fintype C] [Fintype I]
 
 /-- A bound on the scaled Gram residuals gives a near isometry. The residuals subtract the
-coefficients of the identity on the full product-indexed basis: the model block is the identity
-for `c = d` and zero for `c ≠ d`. The error budget includes the normalization factor `‖z‖²`. -/
+coefficients of the identity on the full product-indexed basis: the model block is the identity for
+$`c = d` and zero for $`c \ne d`. The error budget includes the normalization factor $`\|z\|^2`. -/
 theorem isNearIsometry_of_sq_frobenius_gram_residual_le (P : S →ₗ[𝕜] T)
     (b : OrthonormalBasis (C × I) 𝕜 S) (z : 𝕜) (A : C → C → Matrix I I 𝕜)
     (hA : ∀ c d i j, ⟪P (b (d, j)), P (b (c, i))⟫_𝕜 - ⟪b (d, j), b (c, i)⟫_𝕜 =

@@ -22,85 +22,100 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of all derivatives of solutions of screened equations
 
-Let `g` be a function on a finite-dimensional real inner product space `E`, with values in a real
+Let $`g` be a function on a finite-dimensional real inner product space $`E`, with values in a real
 normed space, solving
 
-`Δ g = V • g + Φ`
+$`\Delta g = V \cdot g + \Phi`
 
-outside a ball, where the potential satisfies `V ≥ a²` and has a bounded derivative. If `g` and the
-derivative of the forcing `Φ` decay like `exp (-c ‖x‖)` for some `0 < c < a`, then so does the
-derivative of `g` (`TauCeti.isBigO_fderiv_of_laplacian_eq_smul_add`). The proof compares
-translates: `D = g (· + h) - g` solves the same equation up to a forcing of size
-`‖h‖ exp (-c ‖x‖)`, so the forced exterior comparison principle for vector-valued functions
-(`TauCeti.norm_le_mul_exp_add_div_mul_exp_of_norm_laplacian_sub_smul_le`) bounds `D` by `‖h‖`
-times the same exponential. Dividing by `‖h‖` bounds the derivative.
+outside a ball, where the potential satisfies $`V \ge a^2` and has a bounded derivative. If $`g` and
+the derivative of the forcing $`\Phi` decay like $`\exp (-c \|x\|)` for some $`0 < c < a`, then so
+does the derivative of $`g` ({forward}`TauCeti.isBigO_fderiv_of_laplacian_eq_smul_add`). The proof
+compares translates: $`D = g (\cdot + h) - g` solves the same equation up to a forcing of size
+$`\|h\| \exp (-c \|x\|)`, so the forced exterior comparison principle for vector-valued functions
+({name}`TauCeti.norm_le_mul_exp_add_div_mul_exp_of_norm_laplacian_sub_smul_le`) bounds $`D` by
+$`\|h\|` times the same exponential. Dividing by $`\|h\|` bounds the derivative.
 
 Iterating this gives the regularity at infinity of the Liouville-type equation
 
-`Δ ℓ = κ (exp ℓ - 1)`,
+$`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`,
 
-the scalar equation of the plane vortex: if `ℓ` is smooth near infinity and decays like
-`exp (-c ‖x‖)` with `c² < κ`, then every iterated derivative of `ℓ` and of `exp ℓ - 1` decays like
-`exp (-c ‖x‖)` (`TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one`,
-`TauCeti.isBigO_iteratedFDeriv_exp_sub_one_of_laplacian_eq_exp_sub_one`). The `n`-th derivative
-`Dⁿℓ` solves `Δ Dⁿℓ = κ exp ℓ • Dⁿℓ + κ Cₙ`, where the commutator `Cₙ = Dⁿ (exp ℓ) - exp ℓ • Dⁿℓ`
-involves only derivatives of order below `n`, so each step of the induction is an instance of the
-derivative estimate above. Since `D (exp ℓ) = exp ℓ • D ℓ`, this commutator is a case of the
-commutator `Dᵏ (V • g) - V • Dᵏ g` of a derivative with multiplication by a scalar function
-(`TauCeti.iteratedFDerivSmulCommutator`), whose derivatives are `O(ρ)` along any filter once those
-of `g` are `O(ρ)` and those of `V` bounded
-(`TauCeti.isBigO_iteratedFDeriv_iteratedFDerivSmulCommutator`). The rate is not lost along the
+the scalar equation of the plane vortex: if $`\mathcal{l}` is smooth near infinity and decays like
+$`\exp (-c \|x\|)` with $`c^2 < \kappa`, then every iterated derivative of $`\mathcal{l}` and of
+$`\exp \mathcal{l} - 1` decays like $`\exp (-c \|x\|)`
+({forward}`TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one`,
+{forward}`TauCeti.isBigO_iteratedFDeriv_exp_sub_one_of_laplacian_eq_exp_sub_one`). The $`n`-th
+derivative $`D^n\mathcal{l}` solves
+$`\Delta D^n\mathcal{l} = \kappa \exp \mathcal{l} \cdot D^n\mathcal{l} + \kappa C_n`, where the
+commutator $`C_n = D^n(\exp \mathcal{l}) - \exp \mathcal{l} \cdot D^n\mathcal{l}` involves only
+derivatives of order below $`n`, so each step of the induction is an instance of the derivative
+estimate above. Since $`D(\exp \mathcal{l}) = \exp \mathcal{l} \cdot D \mathcal{l}`, this commutator
+is a case of the commutator $`D^k (V \cdot g) - V \cdot D^k g` of a derivative with multiplication
+by a scalar function ({name}`TauCeti.iteratedFDerivSmulCommutator`), whose derivatives are
+$`O(\rho)` along any filter once those of $`g` are $`O(\rho)` and those of $`V` bounded
+({name}`TauCeti.isBigO_iteratedFDeriv_iteratedFDerivSmulCommutator`). The rate is not lost along the
 induction.
 
-Two solutions `ℓ₁`, `ℓ₂` of `Δ ℓ = κ (exp ℓ - 1)` outside a ball, tending to `0` at infinity,
-approach each other at the rate `c` wherever `κ exp ℓᵢ ≥ c²`: their difference solves
-`Δ u = V u` with `V` the difference quotient of `κ exp`, which is at least `c²`, so both `u` and
-`-u` are subsolutions of `-Δ + V`, and `|u|` is at most its supremum on the boundary sphere times
-`exp (-c (‖x‖ - R))` (`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`).
+Two solutions $`\mathcal{l}_1`, $`\mathcal{l}_2` of
+$`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` outside a ball, tending to $`0` at infinity,
+approach each other at the rate $`c` wherever $`\kappa \exp \mathcal{l}_i \ge c^2`: their difference
+solves $`\Delta u = V u` with $`V` the difference quotient of $`\kappa \exp`, which is at least
+$`c^2`, so both $`u` and $`-u` are subsolutions of $`-\Delta + V`, and $`|u|` is at most its
+supremum on the boundary sphere times $`\exp (-c (\|x\| - R))`
+({forward}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`).
 
-**Families.** The derivative estimate is proved for a family `g : P × E → G` of functions of
-`z ∈ E` indexed by a parameter `p` in a finite-dimensional real normed space `P`, solving
-`Δ_z g = V • g + Φ`, where `Δ_z` is the Laplacian in `z` at fixed `p`. With hypotheses uniform
-for `‖p‖ ≤ r + δ`, the joint derivative of `g` in `(p, z)` decays like `exp (-c ‖z‖)` uniformly
-for `‖p‖ ≤ r` (`TauCeti.exists_forall_norm_fderiv_le_mul_exp_of_laplacian_eq_smul_add`): the
-translates `g (w + h) - g w` are now taken in both variables. A single function is the constant
-family. Since `Δ_z` commutes with joint derivatives
-(`ContDiff.laplacian_comp_prodMk_iteratedFDeriv`), a family of solutions of
-`Δ_z ℓ = κ (exp ℓ - 1)` that is smooth and decays like `exp (-c ‖z‖)` uniformly on a region
-`‖p‖ < r₁`, `‖z‖ > R₀` has all its joint derivatives decaying at the same rate, uniformly for
-`‖p‖ ≤ r < r₁` (`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one`).
-No bound on the derivative is assumed: at first order, the difference of two translates of the
-family solves the unforced linear equation of the comparison above. These are the estimates for
-the derivatives in the divisor and the point of families of plane vortices; the estimates for a
-single solution of `Δ ℓ = κ (exp ℓ - 1)` are the case of the constant family.
+*Families.* The derivative estimate is proved for a family $`g : P \times E \to G` of functions of
+$`z \in E` indexed by a parameter $`p` in a finite-dimensional real normed space $`P`, solving
+$`\Delta_z g = V \cdot g + \Phi`, where $`\Delta_z` is the Laplacian in $`z` at fixed $`p`. With
+hypotheses uniform for $`\|p\| \le r + \delta`, the joint derivative of $`g` in $`(p, z)` decays
+like $`\exp (-c \|z\|)` uniformly for $`\|p\| \le r`
+({forward}`TauCeti.exists_forall_norm_fderiv_le_mul_exp_of_laplacian_eq_smul_add`): the translates
+$`g(w + h) - g(w)` are now taken in both variables. A single function is the constant family. Since
+$`\Delta_z` commutes with joint derivatives ({name}`ContDiff.laplacian_comp_prodMk_iteratedFDeriv`),
+a family of solutions of $`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` that is smooth and
+decays like $`\exp (-c \|z\|)` uniformly on a region $`\|p\| < r_1`, $`\|z\| > R_0` has all its
+joint derivatives decaying at the same rate, uniformly for $`\|p\| \le r < r_1`
+({forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one`). No
+bound on the derivative is assumed: at first order, the difference of two translates of the family
+solves the unforced linear equation of the comparison above. These are the estimates for the
+derivatives in the divisor and the point of families of plane vortices; the estimates for a single
+solution of $`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` are the case of the constant
+family.
 
 ## Main results
 
-* `TauCeti.isBigO_fderiv_of_laplacian_eq_smul_add`: exponential decay of the derivative of a
-  decaying solution of `Δ g = V • g + Φ`.
-* `TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one`: exponential decay of all iterated
-  derivatives of a decaying solution of `Δ ℓ = κ (exp ℓ - 1)`.
-* `TauCeti.isBigO_iteratedFDeriv_exp_sub_one_of_laplacian_eq_exp_sub_one`: the same for
-  `exp ℓ - 1`.
-* `TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`: two solutions of
-  `Δ ℓ = κ (exp ℓ - 1)` with `κ exp ℓᵢ ≥ c²` outside the ball of radius `R`, within `M` of each
-  other on its boundary, are within `M exp (-c (‖x‖ - R))` of each other outside it.
-* `TauCeti.exists_forall_norm_fderiv_le_mul_exp_of_laplacian_eq_smul_add`: uniform exponential
-  decay of the joint derivative of a family of solutions of `Δ_z g = V • g + Φ`.
-* `TauCeti.isBigO_fderiv_of_laplacian_eq_smul_add_prod`: the same along the filters
-  `𝓟 (closedBall 0 s) ×ˢ cocompact E`; the inductive step for all derivatives of families.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one`: uniform
-  exponential decay of all joint derivatives of a family of solutions of `Δ_z ℓ = κ (exp ℓ - 1)`.
+* {forward}`TauCeti.isBigO_fderiv_of_laplacian_eq_smul_add`: exponential decay of the derivative of
+  a decaying solution of $`\Delta g = V \cdot g + \Phi`.
+* {forward}`TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one`: exponential decay of all
+  iterated derivatives of a decaying solution of
+  $`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`.
+* {forward}`TauCeti.isBigO_iteratedFDeriv_exp_sub_one_of_laplacian_eq_exp_sub_one`: the same for
+  $`\exp \mathcal{l} - 1`.
+* {forward}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`: two solutions of
+  $`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` with $`\kappa \exp \mathcal{l}_i \ge c^2`
+  outside the ball of radius $`R`, within $`M` of each other on its boundary, are within
+  $`M \exp (-c (\|x\| - R))` of each other outside it.
+* {forward}`TauCeti.exists_forall_norm_fderiv_le_mul_exp_of_laplacian_eq_smul_add`: uniform
+  exponential decay of the joint derivative of a family of solutions of
+  $`\Delta_z g = V \cdot g + \Phi`.
+* {forward}`TauCeti.isBigO_fderiv_of_laplacian_eq_smul_add_prod`: the same along the filters
+  $`\mathcal{P}(\operatorname{closedBall}(0, s)) \times \operatorname{cocompact}(E)`; the inductive
+  step for all derivatives of families.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one`:
+  uniform exponential decay of all joint derivatives of a family of solutions of
+  $`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer, Chapter 3 (comparison with barriers) and §7.11 (difference quotients).
 -/
 
@@ -118,17 +133,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Translates of families of forced screened solutions
 
-The estimates of this file are proved for families `g : P × E → G` of functions of `z ∈ E`
-indexed by a parameter `p` in a finite-dimensional real normed space `P`, with constants uniform
-over a ball of parameters. A single function is the constant family. -/
+The estimates of this file are proved for families $`g : P \times E \to G` of functions of
+$`z \in E` indexed by a parameter $`p` in a finite-dimensional real normed space $`P`, with
+constants uniform over a ball of parameters. A single function is the constant family. -/
 
 section Family
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- A family that is `C¹` on the region `‖p‖ ≤ r + δ`, `‖z‖ ≥ R` is uniformly Lipschitz near a
-bounded part of it: there is `M` with `‖f (w + h) - f w‖ ≤ M ‖h‖` for `‖w.1‖ ≤ r`,
-`R + δ ≤ ‖w.2‖ ≤ R₁` and `‖h‖ ≤ δ`. -/
+/-- A family that is $`C^1` on the region $`\|p\| \le r + \delta`, $`\|z\| \ge R` is uniformly
+Lipschitz near a bounded part of it: there is $`M` with $`\|f (w + h) - f w\| \le M \|h\|` for
+$`\|w_1\| \le r`, $`R + \delta \le \|w_2\| \le R_1` and $`\|h\| \le \delta`. -/
 private theorem exists_norm_sub_le_mul_of_contDiffAt {F' : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] {f : P × E → F'} {r δ R R₁ : ℝ}
     (hf : ∀ w : P × E, ‖w.1‖ ≤ r + δ → R ≤ ‖w.2‖ → ContDiffAt ℝ 1 f w) :
@@ -161,9 +176,9 @@ private theorem exists_norm_sub_le_mul_of_contDiffAt {F' : Type*}
   simpa using h
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
-/-- The points within `‖h‖ ≤ δ ≤ 1` of `(p, y)`, with `‖p‖ ≤ r` and `‖y‖ ≥ R + 1`, lie in the
-region `‖p‖ ≤ r + δ`, `‖z‖ ≥ R`, and the weight `exp (-c ‖z‖)` there is at most `exp c` times
-its value at `y`. -/
+/-- The points within $`\|h\| \le \delta \le 1` of $`(p, y)`, with $`\|p\| \le r` and
+$`\|y\| \ge R + 1`, lie in the region $`\|p\| \le r + \delta`, $`\|z\| \ge R`, and the weight
+$`\exp (-c \|z\|)` there is at most $`\exp c` times its value at {lean}`y`. -/
 private theorem mem_region_of_mem_closedBall {r δ R c : ℝ} (hδ₁ : δ ≤ 1) (hc : 0 ≤ c) {p : P}
     (hp : ‖p‖ ≤ r) {h : P × E} (hh : ‖h‖ ≤ δ) {y : E} (hy : R + 1 ≤ ‖y‖) {z : P × E}
     (hz : z ∈ closedBall (p, y) ‖h‖) :
@@ -176,10 +191,11 @@ private theorem mem_region_of_mem_closedBall {r δ R c : ℝ} (hδ₁ : δ ≤ 1
   nlinarith
 
 omit [FiniteDimensional ℝ P] in
-/-- **The forcing of the equation for a translate.** Under the hypotheses of
-`TauCeti.exists_norm_sub_le_mul_exp_of_laplacian_eq_smul_add`, the difference
-`D = g ((p, ·) + h) - g (p, ·)` of two members of the family solves `Δ D = V (p, ·) • D` up to a
-forcing of size `‖h‖ (L Kg + KΦ) exp c exp (-c ‖y‖)` outside the ball of radius `R + 1`. -/
+/-- *The forcing of the equation for a translate.* Under the hypotheses of
+{forward}`TauCeti.exists_norm_sub_le_mul_exp_of_laplacian_eq_smul_add`, the difference
+$`D = g ((p, \cdot) + h) - g (p, \cdot)` of two members of the family solves
+$`\Delta D = V (p, \cdot) \cdot D` up to a forcing of size
+$`\|h\| (L K_g + K_\Phi) \exp c \exp(-c \|y\|)` outside the ball of radius $`R + 1`. -/
 private theorem norm_laplacian_sub_smul_translate_le {g Φ : P × E → G} {V : P × E → ℝ}
     {c r δ R L Kg KΦ : ℝ} (hc : 0 < c) (hδ₁ : δ ≤ 1) (hL : 0 ≤ L) (hKg : 0 ≤ Kg)
     (hKΦ : 0 ≤ KΦ) (hg : ∀ w : P × E, ‖w.1‖ ≤ r + δ → R ≤ ‖w.2‖ → ContDiffAt ℝ 2 g w)
@@ -237,12 +253,13 @@ private theorem norm_laplacian_sub_smul_translate_le {g Φ : P × E → G} {V : 
           (KΦ * (Real.exp c * Real.exp (-(c * ‖y‖)))) * ‖h‖ := by gcongr
     _ = ‖h‖ * ((L * Kg + KΦ) * Real.exp c) * Real.exp (-(c * ‖y‖)) := by ring
 
-/-- **Translates of a family of forced screened solutions.** Let `g : P × E → G` solve
-`Δ_z g = V • g + Φ` on the region `‖p‖ ≤ r + δ`, `‖z‖ ≥ R ≥ 1`, where `Δ_z` is the Laplacian in
-`z`, `V ≥ a²` has derivative at most `L`, `g` is at most `Kg exp (-c ‖z‖)` and the derivative of
-`Φ` at most `KΦ exp (-c ‖z‖)`, with `0 < c < a` and `0 < δ ≤ 1`. Then the differences
-`g (w + h) - g w` with `‖h‖ ≤ δ` are at most `‖h‖` times a fixed multiple of `exp (-c ‖w.2‖)`
-for `‖w.1‖ ≤ r` and `‖w.2‖ ≥ R + 1`. -/
+/-- *Translates of a family of forced screened solutions.* Let $`g : P \times E \to G` solve
+$`\Delta_z g = V \cdot g + \Phi` on the region $`\|p\| \le r + \delta`, $`\|z\| \ge R \ge 1`, where
+$`\Delta_z` is the Laplacian in $`z`, $`V \ge a^2` has derivative at most {lean}`L`, {lean}`g` is at
+most $`K_g \exp(-c \|z\|)` and the derivative of {lean}`Φ` at most $`K_\Phi \exp(-c \|z\|)`, with
+$`0 < c < a` and $`0 < \delta \le 1`. Then the differences $`g(w + h) - g(w)` with
+$`\|h\| \le \delta` are at most $`\|h\|` times a fixed multiple of $`\exp(-c \|w_2\|)` for
+$`\|w_1\| \le r` and $`\|w_2\| \ge R + 1`. -/
 private theorem exists_norm_sub_le_mul_exp_of_laplacian_eq_smul_add {g Φ : P × E → G}
     {V : P × E → ℝ} {a c r δ R L Kg KΦ : ℝ} (hc : 0 < c) (hca : c < a) (hδ : 0 < δ)
     (hδ₁ : δ ≤ 1) (hR : 1 ≤ R) (hL : 0 ≤ L) (hKg : 0 ≤ Kg) (hKΦ : 0 ≤ KΦ)
@@ -301,12 +318,13 @@ private theorem exists_norm_sub_le_mul_exp_of_laplacian_eq_smul_add {g Φ : P ×
   rw [exp_neg_mul_sub]
   ring
 
-/-- **Exponential decay of the derivatives of a family of forced screened solutions, uniformly in
-the parameter.** Let `g : P × E → G` solve `Δ_z g = V • g + Φ` on the region `‖p‖ ≤ r + δ`,
-`‖z‖ ≥ R ≥ 1`, where `Δ_z` is the Laplacian in `z ∈ E` at fixed `p`, `V ≥ a²` has derivative at
-most `L`, `g` is at most `Kg exp (-c ‖z‖)` and the derivative of `Φ` at most
-`KΦ exp (-c ‖z‖)`, with `0 < c < a` and `0 < δ ≤ 1`. Then the joint derivative of `g` in
-`(p, z)` is at most `K exp (-c ‖z‖)` for `‖p‖ ≤ r` and `‖z‖ ≥ R + 1`. -/
+/-- *Exponential decay of the derivatives of a family of forced screened solutions, uniformly in the
+parameter.* Let $`g : P \times E \to G` solve $`\Delta_z g = V \cdot g + \Phi` on the region
+$`\|p\| \le r + \delta`, $`\|z\| \ge R \ge 1`, where $`\Delta_z` is the Laplacian in $`z \in E` at
+fixed $`p`, $`V \ge a^2` has derivative at most {lean}`L`, {lean}`g` is at most
+$`K_g \exp(-c \|z\|)` and the derivative of {lean}`Φ` at most $`K_\Phi \exp(-c \|z\|)`, with
+$`0 < c < a` and $`0 < \delta \le 1`. Then the joint derivative of {lean}`g` in $`(p, z)` is at most
+$`K \exp (-c \|z\|)` for $`\|p\| \le r` and $`\|z\| \ge R + 1`. -/
 theorem exists_forall_norm_fderiv_le_mul_exp_of_laplacian_eq_smul_add {g Φ : P × E → G}
     {V : P × E → ℝ} {a c r δ R L Kg KΦ : ℝ} (hc : 0 < c) (hca : c < a) (hδ : 0 < δ)
     (hδ₁ : δ ≤ 1) (hR : 1 ≤ R) (hL : 0 ≤ L) (hKg : 0 ≤ Kg) (hKΦ : 0 ≤ KΦ)
@@ -327,14 +345,14 @@ theorem exists_forall_norm_fderiv_le_mul_exp_of_laplacian_eq_smul_add {g Φ : P 
   exact ⟨K, hK₀, fun w hw₁ hw₂ ↦
     norm_fderiv_le_of_forall_norm_sub_le hδ (by positivity) (hK w hw₁ hw₂)⟩
 
-/-- **Exponential decay of the derivatives of a family of forced screened solutions, as an
-asymptotic bound.** The form of
-`TauCeti.exists_forall_norm_fderiv_le_mul_exp_of_laplacian_eq_smul_add` along the filters
-`𝓟 (closedBall 0 s) ×ˢ cocompact E`: if eventually along `𝓟 (closedBall 0 (s + δ)) ×ˢ cocompact E`
-the family `g` is `C²`, solves `Δ_z g = V • g + Φ` with `V ≥ a²`, and `V`, `Φ` are
-differentiable, and there `g` and `D Φ` are `O(exp (-c ‖z‖))` and `D V` is bounded, with
-`0 < c < a` and `0 < δ ≤ 1`, then `D g` is `O(exp (-c ‖z‖))` along
-`𝓟 (closedBall 0 s) ×ˢ cocompact E`. -/
+/-- *Exponential decay of the derivatives of a family of forced screened solutions, as an asymptotic
+bound.* The form of {name}`TauCeti.exists_forall_norm_fderiv_le_mul_exp_of_laplacian_eq_smul_add`
+along the filters {lean}`𝓟 (closedBall 0 s) ×ˢ cocompact E`: if eventually along
+{lean}`𝓟 (closedBall 0 (s + δ)) ×ˢ cocompact E` the family {lean}`g` is $`C^2`, solves
+$`\Delta_z g = V \cdot g + \Phi` with $`V \ge a^2`, and {lean}`V`, {lean}`Φ` are differentiable, and
+there {lean}`g` and $`D \Phi` are $`O(\exp (-c \|z\|))` and $`D V` is bounded, with $`0 < c < a` and
+$`0 < \delta \le 1`, then $`D g` is $`O(\exp (-c \|z\|))` along
+{lean}`𝓟 (closedBall 0 s) ×ˢ cocompact E`. -/
 theorem isBigO_fderiv_of_laplacian_eq_smul_add_prod {g Φ : P × E → G} {V : P × E → ℝ}
     {a c s δ : ℝ} (hc : 0 < c) (hca : c < a) (hδ : 0 < δ) (hδ₁ : δ ≤ 1)
     (hg : ∀ᶠ w in 𝓟 (closedBall (0 : P) (s + δ)) ×ˢ cocompact E, ContDiffAt ℝ 2 g w)
@@ -381,10 +399,10 @@ theorem isBigO_fderiv_of_laplacian_eq_smul_add_prod {g Φ : P × E → G} {V : P
 
 end Family
 
-/-- **Exponential decay of the derivative of a forced screened solution.** Let `g : E → G` solve
-`Δ g = V • g + Φ` outside a compact set, where `V ≥ a²` has a bounded derivative there. If `g`
-and the derivative of the forcing `Φ` are `O(exp (-c ‖x‖))` at infinity with `0 < c < a`, then
-so is the derivative of `g`. -/
+/-- *Exponential decay of the derivative of a forced screened solution.* Let $`g : E \to G` solve
+{lean}`Δ g = V • g + Φ` outside a compact set, where $`V \ge a^2` has a bounded derivative there. If
+{lean}`g` and the derivative of the forcing {lean}`Φ` are $`O(\exp (-c \|x\|))` at infinity with
+$`0 < c < a`, then so is the derivative of {lean}`g`. -/
 theorem isBigO_fderiv_of_laplacian_eq_smul_add {g Φ : E → G} {V : E → ℝ} {a c : ℝ}
     (hc : 0 < c) (hca : c < a) (hg : ∀ᶠ x in cocompact E, ContDiffAt ℝ 2 g x)
     (hVd : ∀ᶠ x in cocompact E, DifferentiableAt ℝ V x)
@@ -431,10 +449,10 @@ theorem isBigO_fderiv_of_laplacian_eq_smul_add {g Φ : E → G} {V : E → ℝ} 
   simpa only [Prod.mk_add_mk, add_zero, Prod.norm_def, norm_zero, max_eq_right (norm_nonneg _)]
     using this
 
-/-! ### All derivatives of solutions of `Δ ℓ = κ (exp ℓ - 1)` -/
+/-! ### All derivatives of solutions of $`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` -/
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- A rate strictly between `c > 0` and `√κ`, when `c² < κ`. -/
+/-- A rate strictly between $`c > 0` and $`\sqrt{\kappa}`, when $`c^2 < \kappa`. -/
 private theorem exists_lt_and_sq_lt {c κ : ℝ} (hc : 0 < c) (hcκ : c ^ 2 < κ) :
     ∃ a, c < a ∧ a ^ 2 < κ := by
   have ha2 : Real.sqrt ((c ^ 2 + κ) / 2) ^ 2 = (c ^ 2 + κ) / 2 := Real.sq_sqrt (by nlinarith)
@@ -445,8 +463,9 @@ section Commutator
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- The commutator `Dᵏ (exp ℓ) - exp ℓ • Dᵏ ℓ`. It involves only derivatives of `ℓ` of order
-below `k` (`isBigO_iteratedFDeriv_expCommutator`). -/
+/-- The commutator $`D^k(\exp \mathcal{l}) - \exp \mathcal{l} \cdot D^k \mathcal{l}`. It involves
+only derivatives of {lean}`ℓ` of order below {lean}`k`
+({forward}`TauCeti.isBigO_iteratedFDeriv_expCommutator`). -/
 private def expCommutator (ℓ : W → ℝ) (k : ℕ) (x : W) : W [×k]→L[ℝ] ℝ :=
   iteratedFDeriv ℝ k (fun y ↦ Real.exp (ℓ y)) x - Real.exp (ℓ x) • iteratedFDeriv ℝ k ℓ x
 
@@ -455,8 +474,9 @@ private theorem contDiff_expCommutator {ℓ : W → ℝ} (hℓ : ContDiff ℝ �
   ((Real.contDiff_exp.comp hℓ).iteratedFDeriv_right (by simp)).sub
     ((Real.contDiff_exp.comp hℓ).smul (hℓ.iteratedFDeriv_right (by simp)))
 
-/-- Since `D (exp ℓ) = exp ℓ • D ℓ`, the commutator `Cₖ₊₁` is the commutator of order `k` of
-`exp ℓ` and `D ℓ`, up to the currying isometry. -/
+/-- Since $`D(\exp \mathcal{l}) = \exp \mathcal{l} \cdot D \mathcal{l}`, the commutator $`C_{k+1}`
+is the commutator of order {lean}`k` of $`\exp \mathcal{l}` and $`D \mathcal{l}`, up to the currying
+isometry. -/
 private theorem expCommutator_succ {ℓ : W → ℝ} (hℓ : ContDiff ℝ ∞ ℓ) (k : ℕ) :
     expCommutator ℓ (k + 1) = (continuousMultilinearCurryRightEquiv' ℝ k W ℝ).symm ∘
       iteratedFDerivSmulCommutator (fun y ↦ Real.exp (ℓ y)) (fderiv ℝ ℓ) k := by
@@ -467,9 +487,9 @@ private theorem expCommutator_succ {ℓ : W → ℝ} (hℓ : ContDiff ℝ ∞ �
     Function.comp_apply, hD]
   rw [LinearIsometryEquiv.map_sub, LinearIsometryEquiv.map_smul]
 
-/-- Along any filter, the commutators `Cₖ` are `O(ρ)` with their derivatives, as long as the
-derivatives of `ℓ` of order at most `n` are `O(ρ)` and those of `exp ℓ` are bounded, where
-`j + k ≤ n + 1`. -/
+/-- Along any filter, the commutators $`C_k` are $`O(\rho)` with their derivatives, as long as the
+derivatives of {lean}`ℓ` of order at most {lean}`n` are $`O(\rho)` and those of $`\exp \mathcal{l}`
+are bounded, where $`j + k \le n + 1`. -/
 private theorem isBigO_iteratedFDeriv_expCommutator {ℓ : W → ℝ} {l : Filter W} {ρ : W → ℝ}
     (hℓ : ContDiff ℝ ∞ ℓ) {n : ℕ} (hℓn : ∀ i ≤ n, iteratedFDeriv ℝ i ℓ =O[l] ρ)
     (hen : ∀ i ≤ n, iteratedFDeriv ℝ i (fun y ↦ Real.exp (ℓ y)) =O[l]
@@ -497,10 +517,11 @@ private theorem isBigO_iteratedFDeriv_expCommutator {ℓ : W → ℝ} {l : Filte
 
 end Commutator
 
-/-! ### Comparison of two solutions of `Δ ℓ = κ (exp ℓ - 1)` -/
+/-! ### Comparison of two solutions of $`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` -/
 
-/-- Where two `C²` functions solve `Δ ℓ = κ (exp ℓ - 1)`, their difference satisfies
-`Δ (ℓ₁ - ℓ₂) = κ (exp ℓ₁ - exp ℓ₂)`. -/
+/-- Where two $`C^2` functions solve $`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`, their
+difference satisfies
+$`\Delta(\mathcal{l}_1 - \mathcal{l}_2) = \kappa(\exp \mathcal{l}_1 - \exp \mathcal{l}_2)`. -/
 theorem laplacian_sub_eq_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : E → ℝ} {κ : ℝ} {x : E}
     (h₁ : ContDiffAt ℝ 2 ℓ₁ x) (h₂ : ContDiffAt ℝ 2 ℓ₂ x)
     (hΔ₁ : Δ ℓ₁ x = κ * (Real.exp (ℓ₁ x) - 1)) (hΔ₂ : Δ ℓ₂ x = κ * (Real.exp (ℓ₂ x) - 1)) :
@@ -508,7 +529,7 @@ theorem laplacian_sub_eq_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : E → ℝ}
   rw [h₁.laplacian_sub h₂, hΔ₁, hΔ₂]
   ring
 
-/-- One side of `TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`. -/
+/-- One side of {forward}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`. -/
 private theorem sub_le_mul_exp_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : E → ℝ} {κ R c M : ℝ}
     (hR : 0 < R) (hc : 0 ≤ c) (hM : 0 ≤ M) (h₁ : ∀ x, R ≤ ‖x‖ → ContDiffAt ℝ 2 ℓ₁ x)
     (h₂ : ∀ x, R ≤ ‖x‖ → ContDiffAt ℝ 2 ℓ₂ x)
@@ -530,15 +551,16 @@ private theorem sub_le_mul_exp_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : E �
     (fun w hw ↦ (h₁ w hw.le).sub (h₂ w hw.le)) (fun w hw ↦ (hV w hw).1) hsub hbd
     (by simpa using hlim₁.sub hlim₂) hx
 
-/-- **Comparison of two solutions of `Δ ℓ = κ (exp ℓ - 1)` outside a ball.** Let `ℓ₁` and `ℓ₂`
-be `C²` solutions of `Δ ℓ = κ (exp ℓ - 1)` outside the ball of radius `R > 0`, tending to `0` at
-infinity, with `κ exp ℓᵢ ≥ c²` there for a rate `c ≥ 0`. If `|ℓ₁ - ℓ₂| ≤ M` on the boundary
-sphere, then for `‖x‖ ≥ R`,
+/-- *Comparison of two solutions of $`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` outside a
+ball.* Let {lean}`ℓ₁` and {lean}`ℓ₂` be $`C^2` solutions of
+$`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` outside the ball of radius $`R > 0`, tending
+to $`0` at infinity, with $`\kappa \exp \mathcal{l}_i \ge c^2` there for a rate $`c \ge 0`. If
+$`|\mathcal{l}_1 - \mathcal{l}_2| \le M` on the boundary sphere, then for $`\|x\| \ge R`,
 
-`|ℓ₁ x - ℓ₂ x| ≤ M exp (-c (‖x‖ - R))`.
+$`|\mathcal{l}_1 x - \mathcal{l}_2 x| \le M \exp (-c (\|x\| - R))`.
 
-The difference solves `Δ u = V u` for the difference quotient `V` of `κ exp`, which is at least
-`c²`, so `u` and `-u` are subsolutions of `-Δ + V`. -/
+The difference solves $`\Delta u = V u` for the difference quotient $`V` of $`\kappa \exp`, which is
+at least $`c^2`, so $`u` and $`-u` are subsolutions of $`-\Delta + V`. -/
 theorem abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : E → ℝ} {κ R c M : ℝ}
     (hR : 0 < R) (hc : 0 ≤ c) (h₁ : ∀ x, R ≤ ‖x‖ → ContDiffAt ℝ 2 ℓ₁ x)
     (h₂ : ∀ x, R ≤ ‖x‖ → ContDiffAt ℝ 2 ℓ₂ x)
@@ -557,27 +579,29 @@ theorem abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : E → �
     (fun w hw ↦ (le_abs_self _).trans ((abs_sub_comm _ _).trans_le (hbd w hw))) hx
   linarith
 
-/-! ### All derivatives of families of solutions of `Δ ℓ = κ (exp ℓ - 1)` -/
+/-! ### All derivatives of families of solutions of
+$`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` -/
 
 section FamilyExp
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
 omit [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
-/-- A family that is `O(exp (-c ‖z‖))` along `𝓟 (closedBall 0 s) ×ˢ cocompact E` tends to zero
-there, so `κ exp ℓ` tends to `κ`. -/
+/-- A family that is $`O(\exp (-c \|z\|))` along {lean}`𝓟 (closedBall 0 s) ×ˢ cocompact E` tends to
+zero there, so $`\kappa \exp \mathcal{l}` tends to {lean}`κ`. -/
 private theorem tendsto_const_mul_exp_of_isBigO {ℓ : P × E → ℝ} {κ c s : ℝ} (hc : 0 < c)
     (hℓ : ℓ =O[𝓟 (closedBall (0 : P) s) ×ˢ cocompact E] fun w ↦ Real.exp (-(c * ‖w.2‖))) :
     Tendsto (fun w ↦ κ * Real.exp (ℓ w)) (𝓟 (closedBall (0 : P) s) ×ˢ cocompact E) (𝓝 κ) := by
   simpa using ((Real.continuous_exp.tendsto 0).comp
     (hℓ.trans_tendsto ((tendsto_exp_neg_mul_norm_cocompact hc).comp tendsto_snd))).const_mul κ
 
-/-- **Translates of a family of solutions of `Δ_z ℓ = κ (exp ℓ - 1)`.** If on the region
-`‖p‖ ≤ s + δ`, `‖z‖ ≥ R ≥ 1` a smooth family solves `Δ_z ℓ = κ (exp ℓ - 1)`, is at most
-`C exp (-c ‖z‖)` and has `κ exp ℓ ≥ c²`, then the differences `ℓ (w + h) - ℓ w` with `‖h‖ ≤ δ`
-are at most `‖h‖` times a fixed multiple of `exp (-c ‖w.2‖)` for `‖w.1‖ ≤ s` and
-`‖w.2‖ ≥ R + 1`: two translates solve the unforced comparison of
-`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`. -/
+/-- *Translates of a family of solutions of
+$`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`.* If on the region $`\|p\| \le s + \delta`,
+$`\|z\| \ge R \ge 1` a smooth family solves $`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`,
+is at most $`C \exp (-c \|z\|)` and has $`\kappa \exp \mathcal{l} \ge c^2`, then the differences
+$`\mathcal{l} (w + h) - \mathcal{l} w` with $`\|h\| \le \delta` are at most $`\|h\|` times a fixed
+multiple of $`\exp(-c \|w_2\|)` for $`\|w_1\| \le s` and $`\|w_2\| \ge R + 1`: two translates solve
+the unforced comparison of {name}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`. -/
 private theorem exists_norm_sub_le_mul_exp_of_laplacian_eq_exp_sub_one_prod {ℓ : P × E → ℝ}
     {κ c s δ R C : ℝ} (hc : 0 < c) (hℓ : ContDiff ℝ ∞ ℓ) (hδ₁ : δ ≤ 1) (hR : 1 ≤ R)
     (hreg : ∀ (q : P) (y : E), ‖q‖ ≤ s + δ → R ≤ ‖y‖ →
@@ -627,9 +651,9 @@ private theorem exists_norm_sub_le_mul_exp_of_laplacian_eq_exp_sub_one_prod {ℓ
   rw [exp_neg_mul_sub]
   ring
 
-/-- **The first derivative.** The difference of two translates of a family of solutions of
-`Δ_z ℓ = κ (exp ℓ - 1)` solves a linear screened equation, so the first derivative of a decaying
-family decays at the same rate, uniformly in the parameter. -/
+/-- *The first derivative.* The difference of two translates of a family of solutions of
+$`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` solves a linear screened equation, so the
+first derivative of a decaying family decays at the same rate, uniformly in the parameter. -/
 private theorem isBigO_fderiv_of_laplacian_eq_exp_sub_one_prod {ℓ : P × E → ℝ}
     {κ c r₂ R₁ s : ℝ} (hc : 0 < c) (hcκ : c ^ 2 < κ) (hℓ : ContDiff ℝ ∞ ℓ)
     (heq : ∀ w : P × E, ‖w.1‖ < r₂ → R₁ < ‖w.2‖ →
@@ -659,9 +683,11 @@ private theorem isBigO_fderiv_of_laplacian_eq_exp_sub_one_prod {ℓ : P × E →
   exact norm_fderiv_le_of_forall_norm_sub_le hδ (by positivity) (hK w hw₁ hw₂)
 
 omit [FiniteDimensional ℝ P] in
-/-- **The equation for the derivatives of a family.** Where a smooth family solves
-`Δ_z ℓ = κ (exp ℓ - 1)` on an open region, its derivative of order `n ≥ 1` solves
-`Δ_z Dⁿℓ = κ exp ℓ • Dⁿℓ + κ Cₙ`, since `Δ_z` commutes with joint derivatives. -/
+/-- *The equation for the derivatives of a family.* Where a smooth family solves
+$`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` on an open region, its derivative of order
+$`n \ge 1` solves
+$`\Delta_z D^n\mathcal{l} = \kappa \exp \mathcal{l} \cdot D^n\mathcal{l} + \kappa C_n`, since
+$`\Delta_z` commutes with joint derivatives. -/
 private theorem laplacian_iteratedFDeriv_eq_of_laplacian_eq_exp_sub_one_prod {ℓ : P × E → ℝ}
     {κ r₂ R₁ : ℝ} (hℓ : ContDiff ℝ ∞ ℓ)
     (heq : ∀ w : P × E, ‖w.1‖ < r₂ → R₁ < ‖w.2‖ →
@@ -685,11 +711,13 @@ private theorem laplacian_iteratedFDeriv_eq_of_laplacian_eq_exp_sub_one_prod {�
   rw [smul_sub, mul_smul]
   abel
 
-/-- **The inductive step.** For a smooth family solving `Δ_z ℓ = κ (exp ℓ - 1)` on the region
-`‖p‖ < r₂`, `‖z‖ > R₁`, if the derivatives of `ℓ` of order at most `n ≥ 1` are
-`O(exp (-c ‖z‖))` and those of `exp ℓ` bounded uniformly for `‖p‖ ≤ s + δ`, then so is the
-derivative of order `n + 1` for `‖p‖ ≤ s`: `Dⁿℓ` solves
-`Δ_z Dⁿℓ = κ exp ℓ • Dⁿℓ + κ Cₙ`. -/
+/-- *The inductive step.* For a smooth family solving
+$`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` on the region $`\|p\| < r_2`,
+$`\|z\| > R_1`, if the derivatives of {lean}`ℓ` of order at most $`n \ge 1` are
+$`O(\exp (-c \|z\|))` and those of $`\exp \mathcal{l}` bounded uniformly for
+$`\|p\| \le s + \delta`, then so is the derivative of order $`n + 1` for $`\|p\| \le s`:
+$`D^n\mathcal{l}` solves
+$`\Delta_z D^n\mathcal{l} = \kappa \exp \mathcal{l} \cdot D^n\mathcal{l} + \kappa C_n`. -/
 private theorem isBigO_iteratedFDeriv_succ_of_laplacian_eq_exp_sub_one_prod {ℓ : P × E → ℝ}
     {κ c r₂ R₁ s δ : ℝ} (hc : 0 < c) (hcκ : c ^ 2 < κ) (hℓ : ContDiff ℝ ∞ ℓ)
     (heq : ∀ w : P × E, ‖w.1‖ < r₂ → R₁ < ‖w.2‖ →
@@ -732,10 +760,11 @@ private theorem isBigO_iteratedFDeriv_succ_of_laplacian_eq_exp_sub_one_prod {ℓ
   -- `‖D Dⁿℓ‖ = ‖Dⁿ⁺¹ℓ‖`; the two operator norms do not unify for `IsBigO.trans`.
   exact .of_bound K (hK.mono fun w hw ↦ by rwa [← norm_fderiv_iteratedFDeriv])
 
-/-- **All derivatives of a smooth family.** For a smooth family solving `Δ_z ℓ = κ (exp ℓ - 1)`
-on the region `‖p‖ < r₂`, `‖z‖ > R₁` and decaying like `exp (-c ‖z‖)` uniformly for `‖p‖ ≤ s`,
-every `s < r₂`, the derivatives of `ℓ` of order at most `n` are `O(exp (-c ‖z‖))` and those of
-`exp ℓ` bounded, uniformly for `‖p‖ ≤ s`. -/
+/-- *All derivatives of a smooth family.* For a smooth family solving
+$`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` on the region $`\|p\| < r_2`, $`\|z\| > R_1`
+and decaying like $`\exp (-c \|z\|)` uniformly for $`\|p\| \le s`, every $`s < r_2`, the derivatives
+of {lean}`ℓ` of order at most {lean}`n` are $`O(\exp (-c \|z\|))` and those of $`\exp \mathcal{l}`
+bounded, uniformly for $`\|p\| \le s`. -/
 private theorem isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one_prod {ℓ : P × E → ℝ}
     {κ c r₂ R₁ : ℝ} (hc : 0 < c) (hcκ : c ^ 2 < κ) (hℓ : ContDiff ℝ ∞ ℓ)
     (heq : ∀ w : P × E, ‖w.1‖ < r₂ → R₁ < ‖w.2‖ →
@@ -790,14 +819,16 @@ private theorem isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one_prod {ℓ : P 
     · exact ((hℓ.of_le (by simp)).isBigO_iteratedFDeriv_succ_exp (fun i _ hi ↦ hℓall i hi)
         fun i hi ↦ (ihe i hi).mono hmono).trans (hρ1 s)
 
-/-- **Uniform exponential decay of all derivatives of a family of solutions of
-`Δ ℓ = κ (exp ℓ - 1)`.** Let `ℓ : P × E → ℝ` be a family of functions of `z ∈ E` indexed by a
-parameter `p` in a finite-dimensional real normed space `P`. Suppose that on the region
-`‖p‖ < r₁`, `‖z‖ > R₀` it is smooth, solves `Δ_z ℓ = κ (exp ℓ - 1)`, where `Δ_z` is the Laplacian
-in `z` at fixed `p`, and is at most `K exp (-c ‖z‖)` in absolute value, with `0 < c` and
-`c² < κ`. Then for every `r < r₁` and every order `n` there are `C` and `R` such that the
-joint derivatives of `ℓ` in `(p, z)` of order at most `n` are at most `C exp (-c ‖z‖)` for
-`‖p‖ ≤ r` and `‖z‖ ≥ R`. -/
+/-- *Uniform exponential decay of all derivatives of a family of solutions of
+$`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`.* Let
+$`\mathcal{l} : P \times E \to \mathbb{R}` be a family of functions of $`z \in E` indexed by a
+parameter $`p` in a finite-dimensional real normed space {lean}`P`. Suppose that on the region
+$`\|p\| < r_1`, $`\|z\| > R_0` it is smooth, solves
+$`\Delta_z \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`, where $`\Delta_z` is the Laplacian in $`z`
+at fixed $`p`, and is at most $`K \exp (-c \|z\|)` in absolute value, with $`0 < c` and
+$`c^2 < \kappa`. Then for every $`r < r_1` and every order {lean}`n` there are $`C` and $`R` such
+that the joint derivatives of {lean}`ℓ` in $`(p, z)` of order at most {lean}`n` are at most
+$`C \exp (-c \|z\|)` for $`\|p\| \le r` and $`\|z\| \ge R`. -/
 theorem exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one
     {ℓ : P × E → ℝ} {κ c r r₁ R₀ K : ℝ} (hc : 0 < c) (hcκ : c ^ 2 < κ) (hr : r < r₁)
     (hℓ : ∀ w : P × E, ‖w.1‖ < r₁ → R₀ < ‖w.2‖ → ContDiffAt ℝ ∞ ℓ w)
@@ -831,14 +862,16 @@ theorem exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one
 
 end FamilyExp
 
-/-! ### All derivatives of a single solution of `Δ ℓ = κ (exp ℓ - 1)`
+/-! ### All derivatives of a single solution of
+$`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`
 
-A single function is the constant family over `ℝ`. -/
+A single function is the constant family over $`\mathbb{R}`. -/
 
-/-- **Exponential decay of all derivatives of solutions of `Δ ℓ = κ (exp ℓ - 1)`.** Let `ℓ` be
-smooth outside a compact set and solve `Δ ℓ = κ (exp ℓ - 1)` there. If `ℓ` is `O(exp (-c ‖x‖))`
-at infinity with `0 < c` and `c² < κ`, then every iterated derivative of `ℓ` is
-`O(exp (-c ‖x‖))`. -/
+/-- *Exponential decay of all derivatives of solutions of
+$`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`.* Let {lean}`ℓ` be smooth outside a compact
+set and solve $`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)` there. If {lean}`ℓ` is
+$`O(\exp (-c \|x\|))` at infinity with $`0 < c` and $`c^2 < \kappa`, then every iterated derivative
+of {lean}`ℓ` is $`O(\exp (-c \|x\|))`. -/
 theorem isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one {ℓ : E → ℝ} {κ c : ℝ} (hc : 0 < c)
     (hcκ : c ^ 2 < κ) (hℓ : ∀ᶠ x in cocompact E, ContDiffAt ℝ ∞ ℓ x)
     (heq : ∀ᶠ x in cocompact E, Δ ℓ x = κ * (Real.exp (ℓ x) - 1))
@@ -859,9 +892,9 @@ theorem isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one {ℓ : E → ℝ} {κ 
   have h := hCR ((0 : ℝ), x) (by simp) hx n le_rfl
   rwa [Prod.norm_iteratedFDeriv_comp_snd, ← Real.norm_of_nonneg (Real.exp_pos _).le] at h
 
-/-- **Exponential decay of all derivatives of `exp ℓ - 1`** for a solution of
-`Δ ℓ = κ (exp ℓ - 1)`, under the hypotheses of
-`TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one`. -/
+/-- *Exponential decay of all derivatives of $`\exp \mathcal{l} - 1`* for a solution of
+$`\Delta \mathcal{l} = \kappa (\exp \mathcal{l} - 1)`, under the hypotheses of
+{name}`TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one`. -/
 theorem isBigO_iteratedFDeriv_exp_sub_one_of_laplacian_eq_exp_sub_one {ℓ : E → ℝ} {κ c : ℝ}
     (hc : 0 < c) (hcκ : c ^ 2 < κ) (hℓ : ∀ᶠ x in cocompact E, ContDiffAt ℝ ∞ ℓ x)
     (heq : ∀ᶠ x in cocompact E, Δ ℓ x = κ * (Real.exp (ℓ x) - 1))

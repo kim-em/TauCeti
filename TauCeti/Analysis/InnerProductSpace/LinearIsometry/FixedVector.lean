@@ -7,35 +7,39 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import TauCeti.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of linear isometries
 
-Let `f` be a linear isometry of a real inner product space `V` of dimension `n`. Its inverse is
-its adjoint, so `f - 1 = f ∘ (1 - f)†` and `det (f - 1) = det f * det (1 - f)`. Since
-`det (1 - f) = (-1) ^ n * det (f - 1)`, if `det f ≠ (-1) ^ n` then `det (f - 1) = 0`, and `f`
-fixes a nonzero vector: an orientation-preserving isometry of an odd-dimensional space, or an
-orientation-reversing isometry of an even-dimensional space, has a nonzero fixed vector.
+Let $`f` be a linear isometry of a real inner product space $`V` of dimension $`n`. Its inverse is
+its adjoint, so $`f - 1 = f \circ (1 - f)^\dagger` and $`\det (f - 1) = \det f \cdot \det (1 - f)`.
+Since $`\det (1 - f) = (-1)^n \cdot \det (f - 1)`, if $`\det f \ne (-1)^n` then $`\det (f - 1) = 0`,
+and $`f` fixes a nonzero vector: an orientation-preserving isometry of an odd-dimensional space, or
+an orientation-reversing isometry of an even-dimensional space, has a nonzero fixed vector.
 
-If instead `det f = (-1) ^ n` and `f` fixes a nonzero vector `u`, composing `f` with the
-reflection in the hyperplane `uᗮ` gives an isometry of determinant `-(-1) ^ n`. Its nonzero fixed
-vectors are orthogonal to `u` and fixed by `f`. This is the linear algebra of Synge's theorem:
-the holonomy of a closed geodesic fixes its velocity, and a second fixed vector orthogonal to it
-is the initial value of a closed parallel normal field.
+If instead $`\det f = (-1)^n` and $`f` fixes a nonzero vector $`u`, composing $`f` with the
+reflection in the hyperplane $`u^\perp` gives an isometry of determinant $`-(-1)^n`. Its nonzero
+fixed vectors are orthogonal to $`u` and fixed by $`f`. This is the linear algebra of Synge's
+theorem: the holonomy of a closed geodesic fixes its velocity, and a second fixed vector orthogonal
+to it is the initial value of a closed parallel normal field.
 
 ## Main results
 
-* `LinearIsometryEquiv.det_sub_one_eq_det_mul_det_one_sub`: `det (f - 1) = det f * det (1 - f)`.
-* `LinearIsometryEquiv.det_sub_one_eq_zero_of_det_ne`: if `det f ≠ (-1) ^ n`, then
-  `det (f - 1) = 0`.
-* `LinearIsometryEquiv.exists_ne_zero_apply_eq_self_of_det_ne`: if `det f ≠ (-1) ^ n`, then `f`
-  fixes a nonzero vector.
-* `LinearIsometryEquiv.exists_ne_zero_inner_eq_zero_apply_eq_self`: if `det f = (-1) ^ n` and `f`
-  fixes a nonzero vector `u`, then `f` fixes a nonzero vector orthogonal to `u`.
+* {forward}`LinearIsometryEquiv.det_sub_one_eq_det_mul_det_one_sub`:
+  $`\det (f - 1) = \det f \cdot \det (1 - f)`.
+* {forward}`LinearIsometryEquiv.det_sub_one_eq_zero_of_det_ne`: if $`\det f \ne (-1)^n`, then
+  $`\det (f - 1) = 0`.
+* {forward}`LinearIsometryEquiv.exists_ne_zero_apply_eq_self_of_det_ne`: if $`\det f \ne (-1)^n`,
+  then $`f` fixes a nonzero vector.
+* {forward}`LinearIsometryEquiv.exists_ne_zero_inner_eq_zero_apply_eq_self`: if $`\det f = (-1)^n`
+  and $`f` fixes a nonzero vector $`u`, then $`f` fixes a nonzero vector orthogonal to $`u`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 9, Lemma 3.7 and the proof
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 9, Lemma 3.7 and the proof
   of Synge's theorem.
 -/
 
@@ -47,8 +51,8 @@ namespace LinearIsometryEquiv
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- For a linear isometry `f` of a real inner product space, `det (f - 1) = det f * det (1 - f)`.
-In infinite dimension both sides are `1`. -/
+/-- For a linear isometry {lean}`f` of a real inner product space,
+$`\det (f - 1) = \det f \cdot \det (1 - f)`. In infinite dimension both sides are $`1`. -/
 theorem det_sub_one_eq_det_mul_det_one_sub (f : V ≃ₗᵢ[ℝ] V) :
     (f.toLinearMap - 1).det = f.toLinearMap.det * (1 - f.toLinearMap).det := by
   by_cases hV : FiniteDimensional ℝ V
@@ -61,8 +65,8 @@ theorem det_sub_one_eq_det_mul_det_one_sub (f : V ≃ₗᵢ[ℝ] V) :
     rw [h, LinearMap.det_comp, LinearMap.det_adjoint, star_trivial]
   · simp [LinearMap.det_eq_one_of_not_module_finite hV]
 
-/-- A linear isometry `f` of an `n`-dimensional real inner product space with
-`det f ≠ (-1) ^ n` satisfies `det (f - 1) = 0`. -/
+/-- A linear isometry {lean}`f` of an $`n`-dimensional real inner product space with
+$`\det f \ne (-1)^n` satisfies $`\det (f - 1) = 0`. -/
 theorem det_sub_one_eq_zero_of_det_ne {f : V ≃ₗᵢ[ℝ] V}
     (hf : f.toLinearMap.det ≠ (-1) ^ finrank ℝ V) : (f.toLinearMap - 1).det = 0 := by
   have h := f.det_sub_one_eq_det_mul_det_one_sub
@@ -73,8 +77,8 @@ theorem det_sub_one_eq_zero_of_det_ne {f : V ≃ₗᵢ[ℝ] V}
     linear_combination h
   rw [(mul_eq_zero.mp h2).resolve_right (sub_ne_zero.mpr hf.symm), mul_zero]
 
-/-- **Fixed vectors of linear isometries.** A linear isometry of an `n`-dimensional real inner
-product space whose determinant is not `(-1) ^ n` fixes a nonzero vector. -/
+/-- *Fixed vectors of linear isometries.* A linear isometry of an $`n`-dimensional real inner
+product space whose determinant is not $`(-1)^n` fixes a nonzero vector. -/
 theorem exists_ne_zero_apply_eq_self_of_det_ne {f : V ≃ₗᵢ[ℝ] V}
     (hf : f.toLinearMap.det ≠ (-1) ^ finrank ℝ V) : ∃ v ≠ 0, f v = v := by
   have h := det_sub_one_eq_zero_of_det_ne hf
@@ -85,9 +89,9 @@ theorem exists_ne_zero_apply_eq_self_of_det_ne {f : V ≃ₗᵢ[ℝ] V}
     Submodule.exists_mem_ne_zero_of_ne_bot (LinearMap.det_eq_zero_iff_ker_ne_bot.mp h)
   exact ⟨v, hv0, sub_eq_zero.mp (by simpa using hv)⟩
 
-/-- **A second fixed vector.** A linear isometry `f` of an `n`-dimensional real inner product
-space with `det f = (-1) ^ n` which fixes a nonzero vector `u` also fixes a nonzero vector
-orthogonal to `u`. -/
+/-- *A second fixed vector.* A linear isometry {lean}`f` of an $`n`-dimensional real inner product
+space with $`\det f = (-1)^n` which fixes a nonzero vector {lean}`u` also fixes a nonzero vector
+orthogonal to {lean}`u`. -/
 theorem exists_ne_zero_inner_eq_zero_apply_eq_self [FiniteDimensional ℝ V] {f : V ≃ₗᵢ[ℝ] V}
     {u : V} (hu : u ≠ 0) (hfu : f u = u) (hf : f.toLinearMap.det = (-1) ^ finrank ℝ V) :
     ∃ v ≠ 0, inner ℝ v u = 0 ∧ f v = v := by

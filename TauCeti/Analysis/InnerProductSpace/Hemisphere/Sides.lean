@@ -8,24 +8,29 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import TauCeti.Topology.JordanCurve.Sides
 import TauCeti.Analysis.InnerProductSpace.Hemisphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open hemispheres are sides of the equator
 
-In the unit sphere of a real inner product space, the open hemispheres around `p` and `-p` are a
-pair of sides of the equator `{x | ⟪x, p⟫ = 0}` in the sense of `TauCeti.IsSidePair`
-(`TauCeti.isSidePair_setOf_inner_eq_zero`). The closure conditions come from
-`TauCeti.closure_setOf_inner_pos`: the closure of each open hemisphere is the closed hemisphere.
+In the unit sphere of a real inner product space, the open hemispheres around $`p` and $`-p` are a
+pair of sides of the equator $`\{x \mid \langle x, p \rangle = 0\}` in the sense of
+{name}`TauCeti.IsSidePair` ({forward}`TauCeti.isSidePair_setOf_inner_eq_zero`). The closure
+conditions come from {name}`TauCeti.closure_setOf_inner_pos`: the closure of each open hemisphere is
+the closed hemisphere.
 
-This is kept apart from `TauCeti/Analysis/InnerProductSpace/Hemisphere.lean` so that the
+This is kept apart from {module}`TauCeti.Analysis.InnerProductSpace.Hemisphere` so that the
 hemisphere file, imported throughout the library, does not depend on Jordan curves. It is the model
-case of the Jordan separation of the 2-sphere (`TauCeti.hasJordanSeparation_sphere`), where a
-homeomorphism of the sphere carries a great circle onto an arbitrary Jordan curve.
+case of the Jordan separation of the 2-sphere
+({name (scope := "TauCeti.Analysis.Complex.Conformal.Jordan.SphereSeparation")}`TauCeti.hasJordanSeparation_sphere`),
+where a homeomorphism of the sphere carries a great circle onto an arbitrary Jordan curve.
 
 ## Main results
 
-* `TauCeti.isSidePair_setOf_inner_eq_zero`: the open hemispheres around `p` and `-p` are a pair
-  of sides of the equator.
+* {forward}`TauCeti.isSidePair_setOf_inner_eq_zero`: the open hemispheres around $`p` and $`-p` are
+  a pair of sides of the equator.
 -/
 
 public section
@@ -35,9 +40,10 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **The open hemispheres around `p` and `-p` are a pair of sides of the equator.** They are
-disjoint open subsets of the unit sphere covering the complement of the equator `{x | ⟪x, p⟫ = 0}`,
-and every point of the equator is a limit of points of each of them. -/
+/-- *The open hemispheres around {lean}`p` and $`-p` are a pair of sides of the equator.* They are
+disjoint open subsets of the unit sphere covering the complement of the equator
+$`\{x \mid \langle x, p \rangle = 0\}`, and every point of the equator is a limit of points of each
+of them. -/
 theorem isSidePair_setOf_inner_eq_zero {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (p : sphere (0 : E) 1) :
     IsSidePair {x : sphere (0 : E) 1 | ⟪(x : E), (p : E)⟫ = 0}

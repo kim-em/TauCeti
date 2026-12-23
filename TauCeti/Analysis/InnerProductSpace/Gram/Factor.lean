@@ -9,65 +9,80 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import TauCeti.Analysis.Normed.Operator.Extend
 public import TauCeti.Analysis.InnerProductSpace.PartialIsometry
 public import TauCeti.Analysis.Normed.Operator.RangeClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring a bounded operator through another one
 
-Let `A : E →L[𝕜] G` and `T : E →L[𝕜] F` be bounded operators with a common source, where
-`G` is an inner product space and `F` is a Banach space. Suppose `‖T x‖ ≤ C * ‖A x‖` for every
-`x` and some nonnegative `C`, and the closure of the range of `A` admits an orthogonal projection,
-as it does when `G` is complete. Then the rule `A x ↦ T x` is well defined and bounded on the
-range of `A`. It extends by continuity to the closure `K` of that range, and by zero on `Kᗮ`.
-The canonical factor `T.factorThru A : G →L[𝕜] F` satisfies `T.factorThru A ∘L A = T` and
-`‖T.factorThru A‖ ≤ C`. It is the unique bounded operator `V` with `V ∘L A = T` that vanishes on
-`(range A)ᗮ`. This is the elementary direction of Douglas's factorization lemma.
+Let $`A`, a continuous $`\Bbbk`-linear map from $`E` to $`G`, and $`T`, a continuous $`\Bbbk`-linear
+map from $`E` to $`F`, be bounded operators with a common source, where $`G` is an inner product
+space and $`F` is a Banach space. Suppose $`\|T(x)\| \le C \|A(x)\|` for every $`x` and some
+nonnegative $`C`, and the closure of the range of $`A` admits an orthogonal projection, as it does
+when $`G` is complete. Then the rule $`A x \mapsto T x` is well defined and bounded on the range of
+$`A`. It extends by continuity to the closure $`K` of that range, and by zero on $`K^{\perp}`. The
+canonical factor $`\operatorname{factorThru}(T, A)`, a continuous $`\Bbbk`-linear map from $`G` to
+$`F`, satisfies $`\operatorname{factorThru}(T, A) \circ A = T` and
+$`\|\operatorname{factorThru}(T, A)\| \le C`. It is the unique bounded operator $`V` with
+$`V \circ A = T` that vanishes on $`(\operatorname{range} A)^{\perp}`. This is the elementary
+direction of Douglas's factorization lemma.
 
-When `‖T x‖ = ‖A x‖` for every `x`, the factor is isometric on `K` and is a contraction. When
-`F` and `G` are complete inner product spaces, the adjoint carries `T` back to `A`:
-`(T.factorThru A)† ∘L T = A`. The norm equality follows from equal Gram operators `A† A = T† T`
-when `E` is also a complete inner product space. Applied to a self-adjoint square root `A` of
-`T† T`, this is the Gram-contraction factorization of `T`. Applied to the modulus `A = |T|`, the
-factor is the polar partial isometry of `T`.
+When $`\|T x\| = \|A x\|` for every $`x`, the factor is isometric on $`K` and is a contraction. When
+$`F` and $`G` are complete inner product spaces, the adjoint carries $`T` back to $`A`:
+$`\operatorname{factorThru}(T, A)^{\dagger} \circ T = A`. The norm equality follows from equal Gram
+operators $`A^{\dagger} A = T^{\dagger} T` when $`E` is also a complete inner product space. Applied
+to a self-adjoint square root $`A` of $`T^{\dagger} T`, this is the Gram-contraction factorization
+of $`T`. Applied to the modulus $`A = |T|`, the factor is the polar partial isometry of $`T`.
 
 For complete inner product spaces in this isometric case, the factor is a partial isometry with
-initial space the closure of the range of `A` and final space the closure of the range of `T`;
-its initial and final projections are the orthogonal projections onto these spaces. When `A` is
-a normal endomorphism, for instance self-adjoint, the initial space is `(ker T)ᗮ`. When `A` has
-dense range the factor is an isometry. Independently of the isometric case, the factor is `T A⁻¹`
-when `A` is invertible, for a normal endomorphism `A`, any `V` with `V ∘L A = T` vanishing on
-`ker T` equals the factor, and for an endomorphism `A` with `‖T x‖ ≤ ‖A x‖` the factor `U`
-satisfies `‖T - U‖ ≤ ‖A - 1‖`.
+initial space the closure of the range of $`A` and final space the closure of the range of $`T`; its
+initial and final projections are the orthogonal projections onto these spaces. When $`A` is a
+normal endomorphism, for instance self-adjoint, the initial space is $`(\ker T)^{\perp}`. When $`A`
+has dense range the factor is an isometry. Independently of the isometric case, the factor is
+$`T A^{-1}` when $`A` is invertible, for a normal endomorphism $`A`, any $`V` with $`V \circ A = T`
+vanishing on $`\ker T` equals the factor, and for an endomorphism $`A` with $`\|T x\| \le \|A x\|`
+the factor $`U` satisfies $`\|T - U\| \le \|A - 1\|`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.factorThru`: the canonical factor of `T` through `A`.
-* `ContinuousLinearMap.factorThru_comp`: `T.factorThru A ∘L A = T` under a norm bound.
-* `ContinuousLinearMap.factorThru_compLeftInverse_apply`: the factor of `f.compLeftInverse g`
-  through the inclusion of the range of `g` sends `g x` to `f x`.
-* `ContinuousLinearMap.eq_factorThru`: uniqueness of the factor vanishing on `(range A)ᗮ`.
-* `ContinuousLinearMap.adjoint_factorThru_comp`: `(T.factorThru A)† ∘L T = A` when
-  `‖T x‖ = ‖A x‖` for every `x`.
-* `ContinuousLinearMap.isPartialIsometry_factorThru`: the factor is a partial isometry when
-  `‖T x‖ = ‖A x‖` for every `x`.
-* `ContinuousLinearMap.adjoint_factorThru_comp_factorThru`,
-  `ContinuousLinearMap.factorThru_comp_adjoint_factorThru`: its initial and final projections.
-* `ContinuousLinearMap.ker_factorThru`, `ContinuousLinearMap.range_factorThru`: its kernel is
-  `(range A)ᗮ` and its range is the closure of the range of `T`.
-* `ContinuousLinearMap.ker_factorThru_of_isStarNormal`: for normal `A`, its kernel is `ker T`.
-* `ContinuousLinearMap.factorThru_eq_comp_inverse`: for invertible `A`, the factor is `T A⁻¹`.
-* `ContinuousLinearMap.norm_sub_factorThru_le`: `‖T - T.factorThru A‖ ≤ ‖A - 1‖`.
-* `ContinuousLinearMap.adjoint_comp_self_eq_adjoint_comp_self_iff`: equal Gram operators are
-  equivalent to equal pointwise norms.
-* `ContinuousLinearMap.exists_contraction_of_gram_eq`: equal Gram operators `A† A = T† T` give a
-  contraction `W` with contractive adjoint, `W ∘L A = T`, and `W† ∘L T = A`.
+* {forward}`ContinuousLinearMap.factorThru`: the canonical factor of $`T` through $`A`.
+* {forward}`ContinuousLinearMap.factorThru_comp`: $`\operatorname{factorThru}(T, A) \circ A = T`
+  under a norm bound.
+* {forward}`ContinuousLinearMap.factorThru_compLeftInverse_apply`: the factor of
+  $`\operatorname{compLeftInverse}(f, g)` through the inclusion of the range of $`g` sends $`g(x)`
+  to $`f(x)`.
+* {forward}`ContinuousLinearMap.eq_factorThru`: uniqueness of the factor vanishing on
+  $`(\operatorname{range} A)^{\perp}`.
+* {forward}`ContinuousLinearMap.adjoint_factorThru_comp`:
+  $`\operatorname{factorThru}(T, A)^{\dagger} \circ T = A` when $`\|T x\| = \|A x\|` for every $`x`.
+* {forward}`ContinuousLinearMap.isPartialIsometry_factorThru`: the factor is a partial isometry when
+  $`\|T x\| = \|A x\|` for every $`x`.
+* {forward}`ContinuousLinearMap.adjoint_factorThru_comp_factorThru`,
+  {forward}`ContinuousLinearMap.factorThru_comp_adjoint_factorThru`: its initial and final
+  projections.
+* {forward}`ContinuousLinearMap.ker_factorThru`, {forward}`ContinuousLinearMap.range_factorThru`:
+  its kernel is $`(\operatorname{range} A)^{\perp}` and its range is the closure of the range of
+  $`T`.
+* {forward}`ContinuousLinearMap.ker_factorThru_of_isStarNormal`: for normal $`A`, its kernel is
+  $`\ker T`.
+* {forward}`ContinuousLinearMap.factorThru_eq_comp_inverse`: for invertible $`A`, the factor is
+  $`T A^{-1}`.
+* {forward}`ContinuousLinearMap.norm_sub_factorThru_le`:
+  $`\|T - \operatorname{factorThru}(T, A)\| \le \|A - 1\|`.
+* {forward}`ContinuousLinearMap.adjoint_comp_self_eq_adjoint_comp_self_iff`: equal Gram operators
+  are equivalent to equal pointwise norms.
+* {forward}`ContinuousLinearMap.exists_contraction_of_gram_eq`: equal Gram operators
+  $`A^{\dagger} A = T^{\dagger} T` give a contraction $`W` with contractive adjoint,
+  $`W \circ A = T`, and $`W^{\dagger} \circ T = A`.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), the treatment of
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), the treatment of
   partial isometries and the polar decomposition.
 
 * R. G. Douglas, *On majorization, factorization, and range inclusion of operators on Hilbert
-  space*, Proc. Amer. Math. Soc. **17** (1966), 413–415.
+  space*, Proc. Amer. Math. Soc. *17* (1966), 413–415.
 -/
 
 public section
@@ -93,10 +108,11 @@ private theorem orthogonalProjectionOnto_apply_apply (A : E →L[𝕜] G)
   simpa using Submodule.orthogonalProjectionOnto_mem_subspace_eq_self
     ((A : E →ₗ[𝕜] G).toRangeClosure x)
 
-/-- The canonical factor of `T` through `A`. On the closure of the range of `A` it is the
-continuous extension of the rule `A x ↦ T x`, and it vanishes on the orthogonal complement of
-that range. It satisfies `T.factorThru A ∘L A = T` whenever `‖T x‖ ≤ C * ‖A x‖` for some `C`
-and every `x` (`factorThru_comp`); without such a bound its value is unspecified. -/
+/-- The canonical factor of {lean}`T` through {lean}`A`. On the closure of the range of {lean}`A` it
+is the continuous extension of the rule $`A x \mapsto T x`, and it vanishes on the orthogonal
+complement of that range. It satisfies {lean}`T.factorThru A ∘L A = T` whenever
+$`\|T(x)\| \le C \|A(x)\|` for some $`C` and every $`x` ({forward}`factorThru_comp`); without such a
+bound its value is unspecified. -/
 def factorThru (T : E →L[𝕜] F) (A : E →L[𝕜] G)
     [A.range.topologicalClosure.HasOrthogonalProjection] : G →L[𝕜] F :=
   (T : E →ₗ[𝕜] F).extendOfNorm ((A : E →ₗ[𝕜] G).toRangeClosure) ∘L
@@ -110,7 +126,7 @@ private theorem factorThru_apply_eq (y : G) :
       (A.range.topologicalClosure.orthogonalProjectionOnto y) :=
   rfl
 
-/-- Under a norm bound, the factor sends `A x` to `T x`. -/
+/-- Under a norm bound, the factor sends {lean}`A x` to {lean}`T x`. -/
 @[simp]
 theorem factorThru_apply_apply (h : ∃ C, ∀ x, ‖T x‖ ≤ C * ‖A x‖) (x : E) :
     T.factorThru A (A x) = T x := by
@@ -118,13 +134,15 @@ theorem factorThru_apply_apply (h : ∃ C, ∀ x, ‖T x‖ ≤ C * ‖A x‖) (
   exact LinearMap.extendOfNorm_eq ((A : E →ₗ[𝕜] G).denseRange_toRangeClosure)
     (by simpa only [LinearMap.norm_toRangeClosure, coe_coe] using h) x
 
-/-- Under a norm bound `‖T x‖ ≤ C * ‖A x‖`, the operator `T` factors through `A`. -/
+/-- Under a norm bound $`\|T(x)\| \le C \|A(x)\|`, the operator {lean}`T` factors through {lean}`A`.
+-/
 theorem factorThru_comp (h : ∃ C, ∀ x, ‖T x‖ ≤ C * ‖A x‖) : T.factorThru A ∘L A = T := by
   ext x
   exact factorThru_apply_apply h x
 
-/-- Under a bound `‖f x‖ ≤ C * ‖g x‖` for linear maps on a space without topology, the factor of
-`f.compLeftInverse g` through the inclusion of the range of `g` sends `g x` to `f x`. -/
+/-- Under a bound $`\|f(x)\| \le C \|g(x)\|` for linear maps on a space without topology, the factor
+of {lean}`f.compLeftInverse g` through the inclusion of the range of {lean}`g` sends {lean}`g x` to
+{lean}`f x`. -/
 theorem factorThru_compLeftInverse_apply {Φ : Type*} [AddCommGroup Φ] [Module 𝕜 Φ]
     {f : Φ →ₗ[𝕜] F} {g : Φ →ₗ[𝕜] G}
     [(LinearMap.range g).subtypeL.range.topologicalClosure.HasOrthogonalProjection]
@@ -135,14 +153,14 @@ theorem factorThru_compLeftInverse_apply {Φ : Type*} [AddCommGroup Φ] [Module 
     ⟨C, LinearMap.norm_compLeftInverse_apply_le hC⟩ ⟨g x, LinearMap.mem_range_self g x⟩
   rwa [LinearMap.compLeftInverse_apply_of_bdd _ _ ⟨C, hC⟩ x _ rfl] at this
 
-/-- The factor vanishes on the orthogonal complement of the range of `A`. -/
+/-- The factor vanishes on the orthogonal complement of the range of {lean}`A`. -/
 @[simp]
 theorem factorThru_apply_of_mem_orthogonal {y : G} (hy : y ∈ A.rangeᗮ) :
     T.factorThru A y = 0 := by
   rw [factorThru_apply_eq, Submodule.orthogonalProjectionOnto_eq_zero_iff.2
     (by rwa [Submodule.orthogonal_closure]), map_zero]
 
-/-- A bound `‖T x‖ ≤ C * ‖A x‖` bounds the norm of the factor by `C`. -/
+/-- A bound $`\|T(x)\| \le C \|A(x)\|` bounds the norm of the factor by {lean}`C`. -/
 theorem norm_factorThru_le {C : ℝ} (hC : 0 ≤ C) (h : ∀ x, ‖T x‖ ≤ C * ‖A x‖) :
     ‖T.factorThru A‖ ≤ C := by
   calc ‖T.factorThru A‖
@@ -155,8 +173,8 @@ theorem norm_factorThru_le {C : ℝ} (hC : 0 ≤ C) (h : ∀ x, ‖T x‖ ≤ C 
       · exact Submodule.orthogonalProjectionOnto_norm_le _
     _ = C := mul_one C
 
-/-- A bounded operator `V` with `V ∘L A = T` that vanishes on the orthogonal complement of the
-range of `A` is the canonical factor of `T` through `A`. -/
+/-- A bounded operator {lean}`V` with {lean}`V ∘L A = T` that vanishes on the orthogonal complement
+of the range of {lean}`A` is the canonical factor of {lean}`T` through {lean}`A`. -/
 theorem eq_factorThru {V : G →L[𝕜] F} (hV : V ∘L A = T) (hV₀ : ∀ y ∈ A.rangeᗮ, V y = 0) :
     V = T.factorThru A := by
   have hbound : ∃ C, ∀ x, ‖T x‖ ≤ C * ‖A x‖ := ⟨‖V‖, fun x ↦ by
@@ -173,8 +191,8 @@ theorem eq_factorThru {V : G →L[𝕜] F} (hV : V ∘L A = T) (hV₀ : ∀ y �
   rw [map_add, map_add, hclosure (by rwa [← Submodule.topologicalClosure_coe]), hV₀ v hv,
     factorThru_apply_of_mem_orthogonal hv]
 
-/-- If `‖T x‖ = ‖A x‖` for every `x`, the factor is isometric on the closure of the range
-of `A`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x`, the factor is isometric on the closure of the range
+of {lean}`A`. -/
 theorem norm_factorThru_apply (h : ∀ x, ‖T x‖ = ‖A x‖) {y : G}
     (hy : y ∈ A.range.topologicalClosure) : ‖T.factorThru A y‖ = ‖y‖ := by
   have hbound : ∃ C, ∀ x, ‖T x‖ ≤ C * ‖A x‖ := ⟨1, fun x ↦ by rw [one_mul, h x]⟩
@@ -183,8 +201,8 @@ theorem norm_factorThru_apply (h : ∀ x, ‖T x‖ = ‖A x‖) {y : G}
   rintro _ ⟨x, rfl⟩
   rw [Set.mem_ofPred_eq, coe_coe, factorThru_apply_apply hbound, h x]
 
-/-- If `‖T x‖ = ‖A x‖` for every `x`, the kernel of the factor of `T` through `A` is the
-orthogonal complement of the range of `A`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x`, the kernel of the factor of {lean}`T` through {lean}`A`
+is the orthogonal complement of the range of {lean}`A`. -/
 theorem ker_factorThru (h : ∀ x, ‖T x‖ = ‖A x‖) : (T.factorThru A).ker = A.rangeᗮ := by
   refine le_antisymm (fun y hy ↦ ?_) fun y hy ↦ factorThru_apply_of_mem_orthogonal hy
   -- Split `y = u + v` with `u` in the closure of the range of `A` and `v ∈ (range A)ᗮ`; the
@@ -195,14 +213,14 @@ theorem ker_factorThru (h : ∀ x, ‖T x‖ = ‖A x‖) : (T.factorThru A).ker
     ← norm_eq_zero, norm_factorThru_apply h hu, norm_eq_zero] at hy
   rwa [hy, zero_add]
 
-/-- If `‖T x‖ = ‖A x‖` for every `x`, the initial space of the factor of `T` through `A` is the
-closure of the range of `A`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x`, the initial space of the factor of {lean}`T` through
+{lean}`A` is the closure of the range of {lean}`A`. -/
 theorem orthogonal_ker_factorThru (h : ∀ x, ‖T x‖ = ‖A x‖) :
     (T.factorThru A).kerᗮ = A.range.topologicalClosure := by
   rw [ker_factorThru h, ← Submodule.orthogonal_closure A.range, Submodule.orthogonal_orthogonal]
 
-/-- If `‖T x‖ = ‖A x‖` for every `x` and `A` has dense range, the factor of `T` through `A`
-preserves norms. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x` and {lean}`A` has dense range, the factor of {lean}`T`
+through {lean}`A` preserves norms. -/
 theorem norm_factorThru_apply_of_denseRange (h : ∀ x, ‖T x‖ = ‖A x‖) (hA : DenseRange A)
     (y : G) : ‖T.factorThru A y‖ = ‖y‖ := by
   refine norm_factorThru_apply h ?_
@@ -219,8 +237,8 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
   {T : E →L[𝕜] F} {A : E →L[𝕜] G} [CompleteSpace A.range.topologicalClosure]
 
-/-- If `‖T x‖ = ‖A x‖` for every `x` and the closure of the range of `A` is complete,
-the range of the factor of `T` through `A` is the closure of the range of `T`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x` and the closure of the range of {lean}`A` is complete,
+the range of the factor of {lean}`T` through {lean}`A` is the closure of the range of {lean}`T`. -/
 theorem range_factorThru (h : ∀ x, ‖T x‖ = ‖A x‖) :
     (T.factorThru A).range = T.range.topologicalClosure := by
   replace h (x : E) : ‖(T : E →ₗ[𝕜] F) x‖ = ‖(A : E →ₗ[𝕜] G).toRangeClosure x‖ :=
@@ -263,8 +281,8 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
   {T : E →L[𝕜] F} {A : E →L[𝕜] G}
 
-/-- If `‖T x‖ = ‖A x‖` for every `x`, the adjoint of the factor of `T` through `A` carries `T`
-back to `A`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x`, the adjoint of the factor of {lean}`T` through {lean}`A`
+carries {lean}`T` back to {lean}`A`. -/
 theorem adjoint_factorThru_comp (h : ∀ x, ‖T x‖ = ‖A x‖) : (T.factorThru A)† ∘L T = A := by
   -- The extension of `A x ↦ T x` from the range of `A` to its closure is a linear isometry.
   replace h (x : E) : ‖(T : E →ₗ[𝕜] F) x‖ = ‖(A : E →ₗ[𝕜] G).toRangeClosure x‖ :=
@@ -281,21 +299,22 @@ theorem adjoint_factorThru_comp (h : ∀ x, ‖T x‖ = ‖A x‖) : (T.factorTh
   rw [comp_apply, adjoint_inner_left, factorThru_apply_eq, hV, hTx, LinearIsometry.inner_map_map,
     Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left, LinearMap.coe_toRangeClosure, coe_coe]
 
-/-- If `‖T x‖ = ‖A x‖` for every `x`, the factor of `T` through `A` is a partial isometry. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x`, the factor of {lean}`T` through {lean}`A` is a partial
+isometry. -/
 theorem isPartialIsometry_factorThru (h : ∀ x, ‖T x‖ = ‖A x‖) :
     (T.factorThru A).IsPartialIsometry :=
   isPartialIsometry_iff_norm_map.2 fun _ hy ↦
     norm_factorThru_apply h (orthogonal_ker_factorThru h ▸ hy)
 
-/-- If `‖T x‖ = ‖A x‖` for every `x`, the initial projection of the factor of `T` through `A` is
-the orthogonal projection onto the closure of the range of `A`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x`, the initial projection of the factor of {lean}`T`
+through {lean}`A` is the orthogonal projection onto the closure of the range of {lean}`A`. -/
 theorem adjoint_factorThru_comp_factorThru (h : ∀ x, ‖T x‖ = ‖A x‖) :
     (T.factorThru A)† ∘L T.factorThru A = A.range.topologicalClosure.starProjection := by
   simpa only [orthogonal_ker_factorThru h] using
     (isPartialIsometry_factorThru h).adjoint_comp_self_eq_starProjection
 
-/-- If `‖T x‖ = ‖A x‖` for every `x`, the final projection of the factor of `T` through `A` is
-the orthogonal projection onto the closure of the range of `T`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x`, the final projection of the factor of {lean}`T` through
+{lean}`A` is the orthogonal projection onto the closure of the range of {lean}`T`. -/
 theorem factorThru_comp_adjoint_factorThru (h : ∀ x, ‖T x‖ = ‖A x‖) :
     T.factorThru A ∘L (T.factorThru A)† = T.range.topologicalClosure.starProjection := by
   have hK : (T.factorThru A).range.topologicalClosure = T.range.topologicalClosure := by
@@ -315,15 +334,15 @@ section Normed
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   {T : E →L[𝕜] F} {A : E →L[𝕜] E}
 
-/-- If `A` is invertible, the factor of `T` through `A` is `T A⁻¹`. -/
+/-- If {lean}`A` is invertible, the factor of {lean}`T` through {lean}`A` is $`T A^{-1}`. -/
 theorem factorThru_eq_comp_inverse (hA : IsUnit A) : T.factorThru A = T ∘L Ring.inverse A := by
   have hT : T.factorThru A ∘L A = T := factorThru_comp ⟨‖T ∘L Ring.inverse A‖, fun x ↦ by
     simpa only [← comp_apply, comp_assoc, ← mul_def, Ring.inverse_mul_cancel A hA, one_def,
       comp_id] using (T ∘L Ring.inverse A).le_opNorm (A x)⟩
   rw [← hT, comp_assoc, ← mul_def, Ring.mul_inverse_cancel A hA, one_def, comp_id, hT]
 
-/-- If `‖T x‖ ≤ ‖A x‖` for every `x`, the factor `U` of `T` through `A` satisfies
-`‖T - U‖ ≤ ‖A - 1‖`. -/
+/-- If $`\|T x\| \le \|A x\|` for every $`x`, the factor $`U` of {lean}`T` through {lean}`A`
+satisfies $`\|T - U\| \le \|A - 1\|`. -/
 theorem norm_sub_factorThru_le (h : ∀ x, ‖T x‖ ≤ ‖A x‖) : ‖T - T.factorThru A‖ ≤ ‖A - 1‖ := by
   have hU : ‖T.factorThru A‖ ≤ 1 :=
     norm_factorThru_le zero_le_one fun x ↦ by rw [one_mul]; exact h x
@@ -334,16 +353,18 @@ theorem norm_sub_factorThru_le (h : ∀ x, ‖T x‖ ≤ ‖A x‖) : ‖T - T.f
     _ ≤ 1 * ‖A - 1‖ := by gcongr
     _ = ‖A - 1‖ := one_mul _
 
-/-- If `‖T x‖ = ‖A x‖` for every `x` and `A` is normal, for instance self-adjoint, the factor of
-`T` through `A` has the same kernel as `T`. Its initial space is therefore `(ker T)ᗮ`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x` and {lean}`A` is normal, for instance self-adjoint, the
+factor of {lean}`T` through {lean}`A` has the same kernel as {lean}`T`. Its initial space is
+therefore $`(\ker T)^{\perp}`. -/
 theorem ker_factorThru_of_isStarNormal (h : ∀ x, ‖T x‖ = ‖A x‖) (hA : IsStarNormal A) :
     (T.factorThru A).ker = T.ker := by
   rw [ker_factorThru h, IsStarNormal.orthogonal_range hA]
   ext x
   rw [LinearMap.mem_ker, LinearMap.mem_ker, coe_coe, coe_coe, ← norm_eq_zero, ← h x, norm_eq_zero]
 
-/-- If `A` is normal, for instance self-adjoint, a bounded operator `V` with `V ∘L A = T` that
-vanishes on `ker T` is the canonical factor of `T` through `A`. -/
+/-- If {lean}`A` is normal, for instance self-adjoint, a bounded operator {lean}`V` with
+{lean}`V ∘L A = T` that vanishes on $`\ker T` is the canonical factor of {lean}`T` through
+{lean}`A`. -/
 theorem eq_factorThru_of_isStarNormal (hA : IsStarNormal A)
     {V : E →L[𝕜] F} (hV : V ∘L A = T) (hV₀ : ∀ y ∈ T.ker, V y = 0) : V = T.factorThru A :=
   eq_factorThru hV fun y hy ↦ hV₀ y <| by
@@ -355,8 +376,9 @@ end Normed
 variable [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   {T : E →L[𝕜] F} {A : E →L[𝕜] E}
 
-/-- If `‖T x‖ = ‖A x‖` for every `x` and `A` is normal, for instance self-adjoint, the initial
-projection of the factor of `T` through `A` is the orthogonal projection onto `(ker T)ᗮ`. -/
+/-- If $`\|T x\| = \|A x\|` for every $`x` and {lean}`A` is normal, for instance self-adjoint, the
+initial projection of the factor of {lean}`T` through {lean}`A` is the orthogonal projection onto
+$`(\ker T)^{\perp}`. -/
 theorem adjoint_factorThru_comp_factorThru_of_isStarNormal (h : ∀ x, ‖T x‖ = ‖A x‖)
     (hA : IsStarNormal A) :
     (T.factorThru A)† ∘L T.factorThru A = T.kerᗮ.starProjection := by
@@ -384,9 +406,10 @@ theorem adjoint_comp_self_eq_adjoint_comp_self_iff {T : E →L[𝕜] F} {A : E �
     inner_self_eq_norm_sq_to_K, sub_eq_zero, ← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)]
   norm_cast
 
-/-- **Gram-contraction factorization.** If `A† A = T† T`, then `T` factors as `W ∘L A` through
-a contraction `W` with contractive adjoint, and `W†` carries `T` back to `A`. In particular this
-applies to a self-adjoint `A : E →L[𝕜] E` with `A ∘L A = T† ∘L T`. -/
+/-- *Gram-contraction factorization.* If $`A^{\dagger} A = T^{\dagger} T`, then {lean}`T` factors as
+$`W \circ A` through a contraction $`W` with contractive adjoint, and $`W^{\dagger}` carries
+{lean}`T` back to {lean}`A`. In particular this applies to a self-adjoint {lean}`A : E →L[𝕜] E` with
+$`A \circ A = T^{\dagger} \circ T`. -/
 theorem exists_contraction_of_gram_eq {T : E →L[𝕜] F} {A : E →L[𝕜] G}
     (h : A† ∘L A = T† ∘L T) :
     ∃ W : G →L[𝕜] F, ‖W‖ ≤ 1 ∧ ‖W†‖ ≤ 1 ∧ W ∘L A = T ∧ W† ∘L T = A := by

@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Trace.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.KulkarniNomizu
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting a Kulkarni–Nomizu product with the inner product
 
-On a finite-dimensional real inner product space `W` of dimension `n`, contracting the first and
-fourth arguments of the Kulkarni–Nomizu product `h ⊙ g` of a bilinear form `h` with the inner
-product `g` gives
+On a finite-dimensional real inner product space $`W` of dimension $`n`, contracting the first and
+fourth arguments of the Kulkarni–Nomizu product $`h \odot g` of a bilinear form $`h` with the inner
+product $`g` gives
 
-`∑ᵢ (h ⊙ g)(eᵢ, y, z, eᵢ) = (n - 2) h(y, z) + (tr_g h) g(y, z)`
+$`\sum_i (h \odot g)(e_i, y, z, e_i) = (n - 2)\, h(y, z) + (\operatorname{tr}_g h)\, g(y, z)`
 
-for every orthonormal basis `(eᵢ)`. This is the Ricci-type contraction of `h ⊙ g`; it is the
-identity that determines the Schouten tensor of a Riemannian metric as the unique bilinear form
-`P` with `Ric = (n - 2) P + (tr_g P) g`, and that makes the Weyl tensor trace-free.
+for every orthonormal basis $`(e_i)`. This is the Ricci-type contraction of $`h \odot g`; it is the
+identity that determines the Schouten tensor of a Riemannian metric as the unique bilinear form $`P`
+with $`\operatorname{Ric} = (n - 2) P + (\operatorname{tr}_g P)\, g`, and that makes the Weyl tensor
+trace-free.
 
-Taking the trace once more shows that in dimension at least `3` the map `h ↦ h ⊙ g` is injective
-(`LinearMap.BilinForm.kulkarniNomizu_innerₗ_eq_zero_iff`): a bilinear form whose Kulkarni–Nomizu
-product with the inner product vanishes is zero. In dimension `2` this fails, since there
-`(h ⊙ g)` only sees the trace of `h`.
+Taking the trace once more shows that in dimension at least $`3` the map $`h \mapsto h \odot g` is
+injective ({forward}`LinearMap.BilinForm.kulkarniNomizu_innerₗ_eq_zero_iff`): a bilinear form whose
+Kulkarni–Nomizu product with the inner product vanishes is zero. In dimension $`2` this fails, since
+there $`(h \odot g)` only sees the trace of $`h`.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
 -/
 
 public section
@@ -40,7 +44,7 @@ namespace LinearMap.BilinForm
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
 /-- In an orthonormal basis, contracting the first and fourth arguments of the Kulkarni–Nomizu
-product of `h` with the inner product gives `(n - 2) h + (tr h) g`. -/
+product of {lean}`h` with the inner product gives $`(n - 2) h + (\operatorname{tr} h) g`. -/
 theorem sum_kulkarniNomizu_innerₗ {ι : Type*} [Fintype ι] (h : BilinForm ℝ W)
     (b : OrthonormalBasis ι ℝ W) (y z : W) :
     ∑ j, kulkarniNomizu h (innerₗ W) (b j) y z (b j) =
@@ -61,8 +65,8 @@ theorem sum_kulkarniNomizu_innerₗ {ι : Type*} [Fintype ι] (h : BilinForm ℝ
     ← LinearMap.BilinMap.metricTrace_eq_sum h b]
   ring
 
-/-- **In dimension at least `3`, the Kulkarni–Nomizu product with the inner product is
-injective**: `h ⊙ g = 0` only for `h = 0`. -/
+/-- *In dimension at least $`3`, the Kulkarni–Nomizu product with the inner product is
+injective*: $`h \odot g = 0` only for $`h = 0`. -/
 @[simp]
 theorem kulkarniNomizu_innerₗ_eq_zero_iff (hW : 3 ≤ Module.finrank ℝ W) {h : BilinForm ℝ W} :
     kulkarniNomizu h (innerₗ W) = 0 ↔ h = 0 := by

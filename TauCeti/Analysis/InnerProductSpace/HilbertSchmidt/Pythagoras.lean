@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 
 import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pythagoras for Hilbert–Schmidt energy
@@ -17,34 +20,42 @@ Hilbert–Schmidt energy of every operator composed with that family. On the sou
 norm-splitting condition is imposed on the adjoints. Together these give a two-sided splitting
 of the energy into operator blocks.
 
-The index types are arbitrary and all sums take values in `ℝ≥0∞`. The identities therefore
-apply to infinite orthogonal decompositions and to operators of infinite energy, without
-summability assumptions. Orthogonal projections onto a subspace and its orthogonal complement
-give the binary splitting formulas.
-For an operator of finite energy, the splitting by an orthogonal projection `p` becomes
-Pythagoras for the norm, `‖T‖_HS² = ‖p T‖_HS² + ‖(1 - p) T‖_HS²`. Applied to `p` and to the
-pieces `(1 - p) T` and `p (1 - q) T` of `(1 - p q) T`, it bounds the energy removed by `p q`:
-`‖(1 - p q) T‖_HS² ≤ ‖(1 - p) T‖_HS² + ‖(1 - q) T‖_HS²` for every operator `q` on the target.
+The index types are arbitrary and all sums take values in $`\mathbb{R}\ge0\infty`. The identities
+therefore apply to infinite orthogonal decompositions and to operators of infinite energy, without
+summability assumptions. Orthogonal projections onto a subspace and its orthogonal complement give
+the binary splitting formulas. For an operator of finite energy, the splitting by an orthogonal
+projection $`p` becomes Pythagoras for the norm,
+$`\|T\|_{\mathrm{HS}}^2 = \|p T\|_{\mathrm{HS}}^2 + \|(1 - p) T\|_{\mathrm{HS}}^2`. Applied to $`p`
+and to the pieces $`(1 - p) T` and $`p (1 - q) T` of $`(1 - p q) T`, it bounds the energy removed by
+$`p q`:
+$`\|(1 - p q) T\|_{\mathrm{HS}}^2 \le \|(1 - p) T\|_{\mathrm{HS}}^2 + \|(1 - q) T\|_{\mathrm{HS}}^2`
+for every operator $`q` on the target.
 
-Applying `sq_hilbertSchmidtNorm_eq_comp_add_one_sub_comp` to a commutator with an orthogonal
-projection gives `sq_hilbertSchmidtNorm_commutator_eq_add`, the splitting into its off-diagonal
-blocks. For the projection `P` onto a finite-dimensional subspace both blocks have finite rank, and
-`sq_hilbertSchmidtNorm_commutator_starProjection` gives
-`‖P T - T P‖_HS² = ‖(1 - P) T P‖_HS² + ‖(1 - P) T† P‖_HS²` for every operator `T`.
+Applying
+{forward (full := ContinuousLinearMap.sq_hilbertSchmidtNorm_eq_comp_add_one_sub_comp)}`sq_hilbertSchmidtNorm_eq_comp_add_one_sub_comp`
+to a commutator with an orthogonal projection gives
+{forward (full := ContinuousLinearMap.sq_hilbertSchmidtNorm_commutator_eq_add)}`sq_hilbertSchmidtNorm_commutator_eq_add`,
+the splitting into its off-diagonal blocks. For the projection $`P` onto a finite-dimensional
+subspace both blocks have finite rank, and
+{forward (full := ContinuousLinearMap.sq_hilbertSchmidtNorm_commutator_starProjection)}`sq_hilbertSchmidtNorm_commutator_starProjection`
+gives
+$`\|P T - T P\|_{\mathrm{HS}}^2 = \|(1 - P) T P\|_{\mathrm{HS}}^2 + \|(1 - P) T^\dagger P\|_{\mathrm{HS}}^2`
+for every operator $`T`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), no. 865; [arXiv:math/0304009v2](https://arxiv.org/abs/math/0304009v2),
   Lemma 2.1.
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   revised edition, Academic Press, 1980, Section VI.6.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, American Mathematical
+* B. Simon, _Trace Ideals and Their Applications_, second edition, American Mathematical
   Society, 2005, Section 2.
-* The bound for `1 - p q` follows the statement `New.hilbertSchmidtNorm_one_sub_mul_comp_sq_le`
-  in the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207.
+* The bound for $`1 - p q` follows the statement of the source bounding
+  $`\|(1 - p q) T\|_{\mathrm{HS}}^2` in the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
 public section
@@ -109,9 +120,10 @@ theorem hilbertSchmidtEnergy_comp_starProjection_add_orthogonal (T : E →L[𝕜
     (isSelfAdjoint_starProjection Uᗮ).star_eq] using
     hilbertSchmidtEnergy_starProjection_comp_add_orthogonal (adjoint T) c U
 
-/-- **Pythagoras for the Hilbert–Schmidt norm.** For an orthogonal projection `p` of the target
-and an operator `T` of finite energy, `‖T‖_HS² = ‖p T‖_HS² + ‖(1 - p) T‖_HS²`. On a
-finite-dimensional source the energy hypothesis is `hilbertSchmidtEnergy_ne_top`. -/
+/-- *Pythagoras for the Hilbert–Schmidt norm.* For an orthogonal projection {lean}`p` of the target
+and an operator {lean}`T` of finite energy,
+$`\|T\|_{\mathrm{HS}}^2 = \|p T\|_{\mathrm{HS}}^2 + \|(1 - p) T\|_{\mathrm{HS}}^2`. On a
+finite-dimensional source the energy hypothesis is {name}`hilbertSchmidtEnergy_ne_top`. -/
 theorem sq_hilbertSchmidtNorm_eq_comp_add_one_sub_comp {p : F →L[𝕜] F}
     (hp : IsStarProjection p) (T : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E)
     (h : T.hilbertSchmidtEnergy b ≠ ∞) :
@@ -124,11 +136,11 @@ theorem sq_hilbertSchmidtNorm_eq_comp_add_one_sub_comp {p : F →L[𝕜] F}
   rw [← ENNReal.toReal_add h.1 h.2, hsum]
 
 omit [CompleteSpace F] in
-/-- For an orthogonal projection `P` and an operator `T` whose commutator with `P` has
-finite Hilbert–Schmidt energy, the squared Hilbert–Schmidt norm of the commutator is the
-sum of the squared norms of its two off-diagonal blocks. This is the decomposition used
-in the proof of N. P. Brown's Lemma 2.1 (arXiv numbering). In finite dimension, the energy
-hypothesis follows from `hilbertSchmidtEnergy_ne_top`. -/
+/-- For an orthogonal projection {lean}`P` and an operator {lean}`T` whose commutator with {lean}`P`
+has finite Hilbert–Schmidt energy, the squared Hilbert–Schmidt norm of the commutator is the sum of
+the squared norms of its two off-diagonal blocks. This is the decomposition used in the proof of N.
+P. Brown's Lemma 2.1 (arXiv numbering). In finite dimension, the energy hypothesis follows from
+{name}`hilbertSchmidtEnergy_ne_top`. -/
 theorem sq_hilbertSchmidtNorm_commutator_eq_add (T : E →L[𝕜] E)
     {P : E →L[𝕜] E} (hP : IsStarProjection P) (b : HilbertBasis ι 𝕜 E)
     (h : (P * T - T * P).hilbertSchmidtEnergy b ≠ ∞) :
@@ -143,12 +155,14 @@ theorem sq_hilbertSchmidtNorm_commutator_eq_add (T : E →L[𝕜] E)
     sq_hilbertSchmidtNorm_eq_comp_add_one_sub_comp hP (P * T - T * P) b h
 
 omit [CompleteSpace F] in
-/-- **The commutator with a finite-rank projection.** For the orthogonal projection `P` onto a
-finite-dimensional subspace `K` and the projection `Q = 1 - P` onto `Kᗮ`,
-`‖P T - T P‖_HS² = ‖Q T P‖_HS² + ‖Q T† P‖_HS²` for every operator `T`: both blocks of the
-commutator have finite rank, so its energy is finite. This is the Hilbert–Schmidt splitting used
-in the proof of N. P. Brown's Lemma 2.1 (arXiv numbering); the lemma itself, which divides by
-`dim K = Tr(P)`, is `CompletelyPositiveMap.sq_hilbertSchmidtNorm_commutator_div_finrank`. -/
+/-- *The commutator with a finite-rank projection.* For the orthogonal projection $`P` onto a
+finite-dimensional subspace {lean}`K` and the projection $`Q = 1 - P` onto {lean}`Kᗮ`,
+$`\|P T - T P\|_{\mathrm{HS}}^2 = \|Q T P\|_{\mathrm{HS}}^2 + \|Q T^\dagger P\|_{\mathrm{HS}}^2` for
+every operator {lean}`T`: both blocks of the commutator have finite rank, so its energy is finite.
+This is the Hilbert–Schmidt splitting used in the proof of N. P. Brown's Lemma 2.1 (arXiv
+numbering); the lemma itself, which divides by $`\dim K = \operatorname{Tr}(P)`, is
+{name (scope := "TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Compression.Commutator")}`CompletelyPositiveMap.sq_hilbertSchmidtNorm_commutator_div_finrank`.
+-/
 theorem sq_hilbertSchmidtNorm_commutator_starProjection (T : E →L[𝕜] E) (K : Submodule 𝕜 E)
     [FiniteDimensional 𝕜 K] :
     (K.starProjection * T - T * K.starProjection).hilbertSchmidtNorm ^ 2 =
@@ -181,9 +195,10 @@ theorem sq_hilbertSchmidtNorm_commutator_starProjection (T : E →L[𝕜] E) (K 
     (by simpa [ENNReal.rpow_eq_top_iff] using hC), ← Submodule.starProjection_orthogonal', hblock,
     add_comm]
 
-/-- **Energy removed by a product with a projection.** For an orthogonal projection `p`, any
-operator `q` on the target and an operator `T` of finite energy,
-`‖(1 - p q) T‖_HS² ≤ ‖(1 - p) T‖_HS² + ‖(1 - q) T‖_HS²`. -/
+/-- *Energy removed by a product with a projection.* For an orthogonal projection {lean}`p`, any
+operator {lean}`q` on the target and an operator {lean}`T` of finite energy,
+$`\|(1 - p q) T\|_{\mathrm{HS}}^2 \le \|(1 - p) T\|_{\mathrm{HS}}^2 + \|(1 - q) T\|_{\mathrm{HS}}^2`.
+-/
 theorem sq_hilbertSchmidtNorm_one_sub_mul_comp_le {p : F →L[𝕜] F} (hp : IsStarProjection p)
     (q : F →L[𝕜] F) (T : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E)
     (h : T.hilbertSchmidtEnergy b ≠ ∞) :

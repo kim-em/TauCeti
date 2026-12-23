@@ -10,52 +10,66 @@ public import TauCeti.Analysis.InnerProductSpace.HodgeLaplacian
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Basic
 public import TauCeti.RingTheory.KoszulComplex.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge, contraction and the Hodge star
 
-On a finite-dimensional real inner product space `V`, exterior multiplication `ε_u : x ↦ u ∧ x` by
-a vector `u` and the contraction `ι_u` by the functional `⟪u, ·⟫` are adjoint for the inner
-product of the exterior powers: `⟪u ∧ x, y⟫ = ⟪x, ι_u y⟫`. Here `ε_u` is
-`TauCeti.ExteriorAlgebra.wedgeLeft u` and `ι_u` is the Koszul differential
-`TauCeti.koszulDifferential (innerₗ V u)`, the contraction `⋀ᵏ⁺¹ V → ⋀ᵏ V`. Together with the
-Koszul homotopy identity `TauCeti.wedgeLeft_comp_koszulDifferential_add`, read with
-`φ = ⟪u, ·⟫`, this says that `ε_u ε_u* + ε_u* ε_u = ‖u‖²`.
+On a finite-dimensional real inner product space $`V`, exterior multiplication
+$`\varepsilon_u : x \mapsto u \land x` by a vector $`u` and the contraction $`\iota_u` by the
+functional $`\langle u, \cdot \rangle` are adjoint for the inner product of the exterior powers:
+$`\langle u \land x, y \rangle = \langle x, \iota_u y \rangle`. Here $`\varepsilon_u` is
+{name}`TauCeti.ExteriorAlgebra.wedgeLeft` applied to $`u` and $`\iota_u` is the Koszul differential
+{name}`TauCeti.koszulDifferential` applied to {name}`innerₗ` of $`V` and $`u`, the contraction
+$`\bigwedge^{k+1} V \to \bigwedge^k V`. Together with the Koszul homotopy identity
+{name}`TauCeti.wedgeLeft_comp_koszulDifferential_add`, read with
+$`\varphi = \langle u, \cdot \rangle`, this says that
+$`\varepsilon_u \varepsilon_u^* + \varepsilon_u^* \varepsilon_u = \|u\|^2`.
 
-On an oriented space the Hodge star intertwines the two operations up to sign: for `x ∈ ⋀ᵏ V`,
-`ι_u (⋆x) = (-1) ^ k ⋆(u ∧ x)`, and for `x ∈ ⋀ᵏ⁺¹ V`, `⋆(ι_u x) = (-1) ^ k u ∧ ⋆x`. Consequently
-the contraction is conjugate to exterior multiplication by the Hodge star: on `p`-forms of an
-`m`-dimensional space, `ι_u = (-1) ^ (m (p + 1)) ⋆ ε_u ⋆`. These are the pointwise identities
-behind the principal symbols of the exterior derivative `d`, its formal adjoint `d*` and the
-Hodge Laplacian `d d* + d* d`: up to the factor `i`, the symbol of `d` is `ε_ξ`, that of `d*` is
-the adjoint contraction `ι_ξ`, and the formula `d* = (-1) ^ (m (p + 1) + 1) ⋆ d ⋆` on `p`-forms has
-the identity above as its symbol.
+On an oriented space the Hodge star intertwines the two operations up to sign: for
+$`x \in \bigwedge^k V`, $`\iota_u(\star x) = (-1)^k \star(u \land x)`, and for
+$`x \in \bigwedge^{k+1} V`, $`\star(\iota_u x) = (-1)^k u \land \star x`. Consequently the
+contraction is conjugate to exterior multiplication by the Hodge star: on $`p`-forms of an
+$`m`-dimensional space, $`\iota_u = (-1)^{m(p+1)} \star \varepsilon_u \star`. These are the
+pointwise identities behind the principal symbols of the exterior derivative $`d`, its formal
+adjoint $`d^*` and the Hodge Laplacian $`d d^* + d^* d`: up to the factor $`i`, the symbol of $`d`
+is $`\varepsilon_{\xi}`, that of $`d^*` is the adjoint contraction $`\iota_{\xi}`, and the formula
+$`d^* = (-1)^{m(p+1)+1} \star d \star` on $`p`-forms has the identity above as its symbol.
 
-In dimension four, on self-dual two-vectors, `ι_u β = ⋆(u ∧ β)`. For a self-dual two-form `ω` with
-covariant derivative `∇ω` in an orthonormal frame `eₖ`, `dω = ∑ₖ eₖ ∧ ∇_{eₖ} ω` and
-`d*ω = -∑ₖ ι_{eₖ} ∇_{eₖ} ω`, so this is the pointwise reason why a closed self-dual two-form is
-coclosed.
+In dimension four, on self-dual two-vectors, $`\iota_u \beta = \star(u \land \beta)`. For a
+self-dual two-form $`\omega` with covariant derivative $`\nabla\omega` in an orthonormal frame
+$`e_k`, $`d\omega = \sum_k e_k \land \nabla_{e_k} \omega` and
+$`d^*\omega = -\sum_k \iota_{e_k} \nabla_{e_k} \omega`, so this is the pointwise reason why a closed
+self-dual two-form is coclosed.
 
 ## Main results
 
-* `TauCeti.inner_wedgeLeft_eq_inner_koszulDifferential`: `⟪u ∧ x, y⟫ = ⟪x, ι_u y⟫` in every
-  degree, and `TauCeti.adjoint_wedgeLeft`: the adjoint of `ε_u` is `ι_u`.
-* `TauCeti.toContinuousLinearMap_wedgeLeft_comp_wedgeLeft`: `ε_u ε_u = 0` as bounded operators.
-* `TauCeti.hodgeLaplacian_wedgeLeft`: `ε_u ε_u* + ε_u* ε_u = ‖u‖²` in positive degrees, and
-  `TauCeti.adjoint_wedgeLeft_comp_wedgeLeft_zero`: `ε_u* ε_u = ‖u‖²` on scalars, as identities of
-  bounded operators.
-* `Orientation.koszulDifferential_hodgeStar`: `ι_u (⋆x) = (-1) ^ k ⋆(u ∧ x)` for `x ∈ ⋀ᵏ V`.
-* `Orientation.hodgeStar_koszulDifferential`: `⋆(ι_u x) = (-1) ^ k u ∧ ⋆x` for `x ∈ ⋀ᵏ⁺¹ V`.
-* `Orientation.koszulDifferential_eq_smul_hodgeStar_wedgeLeft_hodgeStar`: on `⋀ᵏ⁺¹ V` with
-  `m = finrank ℝ V`, `ι_u = (-1) ^ (m k) ⋆ ε_u ⋆`.
-* `Orientation.ι_twoVectorContraction_of_hodgeStar_eq_self`: in dimension four, the contraction
-  `u ⌟ β` of a self-dual two-vector is `⋆(u ∧ β)`, and
-  `Orientation.sum_twoVectorContraction_eq_zero_of_hodgeStar_eq_self`: for self-dual `βₖ`,
-  `∑ₖ uₖ ∧ βₖ = 0` implies `∑ₖ uₖ ⌟ βₖ = 0`.
+* {forward}`TauCeti.inner_wedgeLeft_eq_inner_koszulDifferential`:
+  $`\langle u \land x, y \rangle = \langle x, \iota_u y \rangle` in every degree, and
+  {forward}`TauCeti.adjoint_wedgeLeft`: the adjoint of $`\varepsilon_u` is $`\iota_u`.
+* {forward}`TauCeti.toContinuousLinearMap_wedgeLeft_comp_wedgeLeft`:
+  $`\varepsilon_u \varepsilon_u = 0` as bounded operators.
+* {forward}`TauCeti.hodgeLaplacian_wedgeLeft`:
+  $`\varepsilon_u \varepsilon_u^* + \varepsilon_u^* \varepsilon_u = \|u\|^2` in positive degrees,
+  and {forward}`TauCeti.adjoint_wedgeLeft_comp_wedgeLeft_zero`:
+  $`\varepsilon_u^* \varepsilon_u = \|u\|^2` on scalars, as identities of bounded operators.
+* {forward}`Orientation.koszulDifferential_hodgeStar`: $`\iota_u(\star x) = (-1)^k \star(u \land x)`
+  for $`x \in \bigwedge^k V`.
+* {forward}`Orientation.hodgeStar_koszulDifferential`: $`\star(\iota_u x) = (-1)^k u \land \star x`
+  for $`x \in \bigwedge^{k+1} V`.
+* {forward}`Orientation.koszulDifferential_eq_smul_hodgeStar_wedgeLeft_hodgeStar`: on
+  $`\bigwedge^{k+1} V` with $`m = \operatorname{finrank}(\mathbb{R}, V)`,
+  $`\iota_u = (-1)^{m k} \star \varepsilon_u \star`.
+* {forward}`Orientation.ι_twoVectorContraction_of_hodgeStar_eq_self`: in dimension four, the
+  contraction $`u \lrcorner \beta` of a self-dual two-vector is $`\star(u \land \beta)`, and
+  {forward}`Orientation.sum_twoVectorContraction_eq_zero_of_hodgeStar_eq_self`: for self-dual
+  $`\beta_k`, $`\sum_k u_k \land \beta_k = 0` implies $`\sum_k u_k \lrcorner \beta_k = 0`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1 and §6.2.
 -/
 
@@ -70,8 +84,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace TauCeti
 
-/-- **Wedging with a vector is adjoint to contracting with it**: for `u : V`, `x ∈ ⋀ⁿ V` and
-`y ∈ ⋀ⁿ⁺¹ V`, `⟪u ∧ x, y⟫ = ⟪x, ι_u y⟫`, where `ι_u` is the contraction by `⟪u, ·⟫`. -/
+/-- *Wedging with a vector is adjoint to contracting with it*: for $`u : V`, $`x \in \bigwedge^n V`
+and $`y \in \bigwedge^{n+1} V`, $`\langle u \land x, y \rangle = \langle x, \iota_u y \rangle`,
+where $`\iota_u` is the contraction by $`\langle u, \cdot \rangle`. -/
 theorem inner_wedgeLeft_eq_inner_koszulDifferential (u : V) (n : ℕ) (x : ⋀[ℝ]^n V)
     (y : ⋀[ℝ]^(n + 1) V) :
     ⟪ExteriorAlgebra.wedgeLeft u n x, y⟫ = ⟪x, koszulDifferential (innerₗ V u) n y⟫ := by
@@ -85,13 +100,15 @@ theorem inner_wedgeLeft_eq_inner_koszulDifferential (u : V) (n : ℕ) (x : ⋀[�
       Fin.removeNth, Matrix.submatrix]
   exact LinearMap.congr_fun₂ key x y
 
-/-- The adjoint of exterior multiplication by `u` is the contraction by `⟪u, ·⟫`. -/
+/-- The adjoint of exterior multiplication by {lean}`u` is the contraction by
+$`\langle u, \cdot \rangle`. -/
 theorem adjoint_wedgeLeft (u : V) (n : ℕ) :
     LinearMap.adjoint (ExteriorAlgebra.wedgeLeft u n) = koszulDifferential (innerₗ V u) n :=
   ((LinearMap.eq_adjoint_iff _ _).2 fun y x ↦ by
     rw [real_inner_comm, ← inner_wedgeLeft_eq_inner_koszulDifferential, real_inner_comm]).symm
 
-/-- Exterior multiplication by `u` squares to zero as a bounded operator, `u ∧ u ∧ x = 0`. -/
+/-- Exterior multiplication by {lean}`u` squares to zero as a bounded operator,
+$`u \land u \land x = 0`. -/
 @[simp]
 theorem toContinuousLinearMap_wedgeLeft_comp_wedgeLeft (u : V) (n : ℕ) :
     (ExteriorAlgebra.wedgeLeft (R := ℝ) u (n + 1)).toContinuousLinearMap ∘L
@@ -99,9 +116,11 @@ theorem toContinuousLinearMap_wedgeLeft_comp_wedgeLeft (u : V) (n : ℕ) :
   ContinuousLinearMap.ext fun v ↦
     LinearMap.congr_fun (ExteriorAlgebra.wedgeLeft_comp_wedgeLeft u n) v
 
-/-- **Exterior multiplication and its adjoint anticommute to `‖u‖²`**: on `⋀ⁿ⁺¹ V`, the Laplacian
-`ε_u ε_u* + ε_u* ε_u` of `⋀ⁿ V → ⋀ⁿ⁺¹ V → ⋀ⁿ⁺² V` is `‖u‖²`, where `ε_u = u ∧ ·` and `ε_u*` is the
-contraction by `⟪u, ·⟫`. -/
+/-- *Exterior multiplication and its adjoint anticommute to $`\|u\|^2`*: on $`\bigwedge^{n+1} V`,
+the Laplacian $`\varepsilon_u \varepsilon_u^* + \varepsilon_u^* \varepsilon_u` of
+$`\bigwedge^n V \to \bigwedge^{n+1} V \to \bigwedge^{n+2} V` is $`\|u\|^2`, where
+$`\varepsilon_u = u \land \cdot` and $`\varepsilon_u^*` is the contraction by
+$`\langle u, \cdot \rangle`. -/
 theorem hodgeLaplacian_wedgeLeft (u : V) (n : ℕ) :
     (ExteriorAlgebra.wedgeLeft (R := ℝ) u n).toContinuousLinearMap.hodgeLaplacian
         (ExteriorAlgebra.wedgeLeft (R := ℝ) u (n + 1)).toContinuousLinearMap =
@@ -112,8 +131,9 @@ theorem hodgeLaplacian_wedgeLeft (u : V) (n : ℕ) :
     simpa [adjoint_wedgeLeft, real_inner_self_eq_norm_sq] using
       LinearMap.congr_fun (wedgeLeft_comp_koszulDifferential_add (innerₗ V u) u n) v
 
-/-- On scalars `⋀⁰ V`, `ε_u* ε_u = ‖u‖²`, where `ε_u = u ∧ ·` and `ε_u*` is the contraction by
-`⟪u, ·⟫`. -/
+/-- On scalars $`\bigwedge^0 V`, $`\varepsilon_u^* \varepsilon_u = \|u\|^2`, where
+$`\varepsilon_u = u \land \cdot` and $`\varepsilon_u^*` is the contraction by
+$`\langle u, \cdot \rangle`. -/
 theorem adjoint_wedgeLeft_comp_wedgeLeft_zero (u : V) :
     ContinuousLinearMap.adjoint (ExteriorAlgebra.wedgeLeft (R := ℝ) u 0).toContinuousLinearMap ∘L
         (ExteriorAlgebra.wedgeLeft (R := ℝ) u 0).toContinuousLinearMap =
@@ -131,7 +151,8 @@ open TauCeti
 
 variable {n : ℕ} [Fact (finrank ℝ V = n)] (o : Orientation ℝ V (Fin n))
 
-/-- **Contraction of a Hodge star**: for `x ∈ ⋀ᵏ V`, `ι_u (⋆x) = (-1) ^ k ⋆(u ∧ x)`. -/
+/-- *Contraction of a Hodge star*: for $`x \in \bigwedge^k V`,
+$`\iota_u(\star x) = (-1)^k \star(u \land x)`. -/
 theorem koszulDifferential_hodgeStar (u : V) {k l : ℕ} (hkl : k + (l + 1) = finrank ℝ V)
     (hkl' : k + 1 + l = finrank ℝ V) (x : ⋀[ℝ]^k V) :
     koszulDifferential (innerₗ V u) l (o.hodgeStar hkl x) =
@@ -153,7 +174,8 @@ theorem koszulDifferential_hodgeStar (u : V) {k l : ℕ} (hkl : k + (l + 1) = fi
     wedgePairing_apply_eq_of_coe_mul_eq _ hkl' _ _ z (by simp [z])]
   simp
 
-/-- **Hodge star of a contraction**: for `x ∈ ⋀ᵏ⁺¹ V`, `⋆(ι_u x) = (-1) ^ k u ∧ ⋆x`. -/
+/-- *Hodge star of a contraction*: for $`x \in \bigwedge^{k+1} V`,
+$`\star(\iota_u x) = (-1)^k u \land \star x`. -/
 theorem hodgeStar_koszulDifferential (u : V) {k l : ℕ} (hkl : k + (l + 1) = finrank ℝ V)
     (hkl' : k + 1 + l = finrank ℝ V) (x : ⋀[ℝ]^(k + 1) V) :
     o.hodgeStar hkl (koszulDifferential (innerₗ V u) k x) =
@@ -171,9 +193,10 @@ theorem hodgeStar_koszulDifferential (u : V) {k l : ℕ} (hkl : k + (l + 1) = fi
   congr 2
   ring
 
-/-- **The contraction is conjugate to exterior multiplication by the Hodge star**: on `⋀ᵏ⁺¹ V`,
-`ι_u = (-1) ^ (m k) ⋆ ε_u ⋆` with `m = finrank ℝ V`. For `p = k + 1` the sign is
-`(-1) ^ (m (p + 1))`, the pointwise form of `d* = (-1) ^ (m (p + 1) + 1) ⋆ d ⋆` on `p`-forms. -/
+/-- *The contraction is conjugate to exterior multiplication by the Hodge star*: on
+$`\bigwedge^{k+1} V`, $`\iota_u = (-1)^{m k} \star \varepsilon_u \star` with
+$`m = \operatorname{finrank}(\mathbb{R}, V)`. For $`p = k + 1` the sign is $`(-1)^{m (p + 1)}`, the
+pointwise form of $`d^* = (-1)^{m(p+1)+1} \star d \star` on $`p`-forms. -/
 theorem koszulDifferential_eq_smul_hodgeStar_wedgeLeft_hodgeStar (u : V) {k l : ℕ}
     (hkl : k + 1 + l = finrank ℝ V) (hlk : l + 1 + k = finrank ℝ V) (x : ⋀[ℝ]^(k + 1) V) :
     koszulDifferential (innerₗ V u) k x =
@@ -190,9 +213,9 @@ theorem koszulDifferential_eq_smul_hodgeStar_wedgeLeft_hodgeStar (u : V) {k l : 
   have he : (k + 1) * l + (k + 1 + l) * k = l + 2 * (k * l + j) := by nlinarith [hj]
   simp [he, pow_add, pow_mul]
 
-/-- **The contraction of a self-dual two-vector is the Hodge star of a wedge**: in dimension four,
-if `⋆β = β` then `u ⌟ β = ⋆(u ∧ β)`, with `u ⌟ β` the vector `TauCeti.twoVectorContraction β u`
-read in `⋀¹ V`. -/
+/-- *The contraction of a self-dual two-vector is the Hodge star of a wedge*: in dimension four, if
+$`\star\beta = \beta` then $`u \lrcorner \beta = \star(u \land \beta)`, with $`u \lrcorner \beta`
+the vector {lean}`TauCeti.twoVectorContraction β u` read in $`\bigwedge^1 V`. -/
 theorem ι_twoVectorContraction_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     {β : ⋀[ℝ]^2 V} (hβ : o.hodgeStar hkl β = β) (u : V) :
     _root_.ExteriorAlgebra.ι ℝ (twoVectorContraction β u) =
@@ -203,8 +226,9 @@ theorem ι_twoVectorContraction_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ 
   rw [ι_twoVectorContraction, ← coe_koszulDifferential_apply, h]
   simp
 
-/-- **A closed self-dual two-form is coclosed, pointwise**: in dimension four, if the two-vectors
-`βₖ` are self-dual and `∑ₖ uₖ ∧ βₖ = 0`, then `∑ₖ uₖ ⌟ βₖ = 0`. -/
+/-- *A closed self-dual two-form is coclosed, pointwise*: in dimension four, if the two-vectors
+$`\beta_k` are self-dual and $`\sum_k u_k \land \beta_k = 0`, then
+$`\sum_k u_k \lrcorner \beta_k = 0`. -/
 theorem sum_twoVectorContraction_eq_zero_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     {ι : Type*} {s : Finset ι} {β : ι → ⋀[ℝ]^2 V} (hβ : ∀ k ∈ s, o.hodgeStar hkl (β k) = β k)
     {u : ι → V} (h : ∑ k ∈ s, ExteriorAlgebra.wedgeLeft (u k) 2 (β k) = 0) :

@@ -10,6 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import TauCeti.Analysis.InnerProductSpace.LinearCombination
 import Mathlib.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram rigidity
@@ -20,19 +23,20 @@ families, this gives an isometry between their spans sending corresponding vecto
 other. No independence, finiteness of the index type, or completeness is needed.
 
 When the first family has dense linear span and the target space is complete, the span isometry
-extends uniquely by continuity to a linear isometry `E →ₗᵢ[𝕜] F` (`linearIsometryOfInnerEq`),
-via Mathlib's `LinearMap.extendOfIsometry`. No completeness of the source or countability of the
-index type is needed.
+extends uniquely by continuity to a $`\Bbbk`-linear isometry $`E \to F`
+({forward (full := TauCeti.linearIsometryOfInnerEq)}`linearIsometryOfInnerEq`), via Mathlib's
+{name}`LinearMap.extendOfIsometry`. No completeness of the source or countability of the index type
+is needed.
 
 For families in a common finite-dimensional inner-product space, the span isometry extends
 to an ambient isometry. Thus equality of Gram matrices characterizes equivalence under an
 ambient linear isometric equivalence, including dependent families and zero vectors.
 
-The range construction uses Mathlib's `LinearMap.quotKerEquivRange`; the finite-dimensional
-ambient extension uses `LinearIsometry.extend`, and the infinite-dimensional dense-span extension
-uses `LinearMap.extendOfIsometry`. The mathematical result is the usual Gram characterization of
-unitary equivalence, as in T.-Y. Chien and S. Waldron, *A characterization of projective unitary
-equivalence of finite frames and applications*, SIAM J. Discrete Math. 30 (2016).
+The range construction uses Mathlib's {name}`LinearMap.quotKerEquivRange`; the finite-dimensional
+ambient extension uses {name}`LinearIsometry.extend`, and the infinite-dimensional dense-span
+extension uses {name}`LinearMap.extendOfIsometry`. The mathematical result is the usual Gram
+characterization of unitary equivalence, as in T.-Y. Chien and S. Waldron, *A characterization of
+projective unitary equivalence of finite frames and applications*, SIAM J. Discrete Math. 30 (2016).
 -/
 
 public section
@@ -56,8 +60,8 @@ theorem ker_eq_of_inner_self_eq {S : M →ₗ[𝕜] E} {T : M →ₗ[𝕜] F}
   have hzero : ⟪S x, S x⟫_𝕜 = 0 ↔ ⟪T x, T x⟫_𝕜 = 0 := by rw [h x]
   simpa only [LinearMap.mem_ker, inner_self_eq_zero] using hzero
 
-/-- The canonical range isometry induced by equal pullback inner products, sending `S x`
-to `T x`. -/
+/-- The canonical range isometry induced by equal pullback inner products, sending $`S(x)`
+to $`T(x)`. -/
 def rangeEquivOfInnerEq {S : M →ₗ[𝕜] E} {T : M →ₗ[𝕜] F}
     (h : ∀ x y, ⟪S x, S y⟫_𝕜 = ⟪T x, T y⟫_𝕜) : S.range ≃ₗᵢ[𝕜] T.range :=
   (S.quotKerEquivRange.symm ≪≫ₗ

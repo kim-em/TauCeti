@@ -7,43 +7,51 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.NormPow
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of homogeneous zonal functions
 
-Fix a unit vector `e` of a finite-dimensional real inner product space `E` of dimension `n`, and
-write `t = ⟪e, x⟫ / ‖x‖` for the cosine of the angle between `x ≠ 0` and `e`. A function
+Fix a unit vector $`e` of a finite-dimensional real inner product space $`E` of dimension $`n`, and
+write $`t = \langle e, x\rangle / \|x\|` for the cosine of the angle between $`x \ne 0` and $`e`. A
+function
 
-`x ↦ ‖x‖ ^ μ * F (⟪e, x⟫ / ‖x‖)`
+$`x \mapsto \|x\|^{\mu} F(\langle e, x\rangle / \|x\|)`
 
-is positively homogeneous of degree `μ` and, on each sphere about the origin, depends only on the
-angle with `e`. Away from the origin its Laplacian is
+is positively homogeneous of degree $`\mu` and, on each sphere about the origin, depends only on the
+angle with $`e`. Away from the origin its Laplacian is
 
-`Δ (‖x‖ ^ μ F(t)) = ‖x‖ ^ (μ - 2) (μ (μ + n - 2) F(t) + (1 - t²) F''(t) - (n - 1) t F'(t))`.
+$`\Delta (\|x\|^{\mu} F(t)) = \|x\|^{\mu - 2} (\mu (\mu + n - 2) F(t) + (1 - t^2) F''(t) - (n - 1) t F'(t))`.
 
-The first term is the Laplacian of the radial factor `‖x‖ ^ μ`; the other two are the
-Laplace–Beltrami operator of the unit sphere applied to the zonal function `F(t)`. No mixed term
-appears, because the gradient of the radial factor is parallel to `x` while the gradient of the
-angular factor `t` is orthogonal to `x`. Only the regularity of `F` at the value `t` is used.
+The first term is the Laplacian of the radial factor $`\|x\|^{\mu}`; the other two are the
+Laplace–Beltrami operator of the unit sphere applied to the zonal function $`F(t)`. No mixed term
+appears, because the gradient of the radial factor is parallel to $`x` while the gradient of the
+angular factor $`t` is orthogonal to $`x`. Only the regularity of $`F` at the value $`t` is used.
 
-Since radial and angular variables separate, a choice of `F` making the bracket nonpositive for
-`t` in an interval `[-1, c]` gives a function superharmonic on the cone
-`{x | ⟪e, x⟫ < c ‖x‖}`. This is how barriers are built at boundary points satisfying an exterior
-cone condition.
+Since radial and angular variables separate, a choice of $`F` making the bracket nonpositive for
+$`t` in an interval $`[-1, c]` gives a function superharmonic on the cone
+$`\{x \mid \langle e, x\rangle < c \|x\|\}`. This is how barriers are built at boundary points
+satisfying an exterior cone condition.
 
 ## Main declarations
 
-* `TauCeti.hasGradientAt_inner_div_norm`: the gradient of `x ↦ ⟪e, x⟫ / ‖x‖` away from the
-  origin, `‖x‖⁻¹ e - (⟪e, x⟫ / ‖x‖³) x`.
-* `TauCeti.inner_gradient_inner_div_norm_self`, `TauCeti.norm_sq_gradient_inner_div_norm`: this
-  gradient is orthogonal to `x`, and for a unit vector `e` its squared norm is `(1 - t²) / ‖x‖²`.
-* `TauCeti.laplacian_inner_div_norm`: its Laplacian, `-(n - 1) ⟪e, x⟫ / ‖x‖³`.
-* `TauCeti.laplacian_norm_rpow_mul_comp_inner_div_norm`: the Laplacian of `‖x‖ ^ μ F(t)`.
+* {forward}`TauCeti.hasGradientAt_inner_div_norm`: the gradient of
+  $`x \mapsto \langle e, x\rangle / \|x\|` away from the origin,
+  $`\|x\|^{-1} e - (\langle e, x\rangle / \|x\|^3) x`.
+* {forward}`TauCeti.inner_gradient_inner_div_norm_self`,
+  {forward}`TauCeti.norm_sq_gradient_inner_div_norm`: this gradient is orthogonal to $`x`, and for a
+  unit vector $`e` its squared norm is $`(1 - t^2) / \|x\|^2`.
+* {forward}`TauCeti.laplacian_inner_div_norm`: its Laplacian,
+  $`-(n - 1) \langle e, x\rangle / \|x\|^3`.
+* {forward}`TauCeti.laplacian_norm_rpow_mul_comp_inner_div_norm`: the Laplacian of
+  $`\|x\|^{\mu} F(t)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 2.8 and the problems of Chapter 2 (barriers of the form `r ^ μ f(θ)` at a cone
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Section 2.8 and the problems of Chapter 2 (barriers of the form $`r^{\mu} f(\theta)` at a cone
   vertex).
 -/
 
@@ -58,7 +66,8 @@ open scoped RealInnerProductSpace Gradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e x : E}
 
-/-- The quotient `⟪e, x⟫ / ‖x‖` is the dipole-type product `⟪e, x⟫ ‖x‖ ^ (-1)`. -/
+/-- The quotient $`\langle e, x\rangle / \|x\|` is the dipole-type product
+$`\langle e, x\rangle \|x\|^{-1}`. -/
 private theorem inner_div_norm_eq_inner_mul_norm_rpow (e : E) :
     (fun y : E ↦ ⟪e, y⟫_ℝ / ‖y‖) = fun y ↦ ⟪e, y⟫_ℝ * ‖y‖ ^ (-1 : ℝ) := by
   funext y
@@ -69,8 +78,8 @@ private theorem norm_rpow_neg_one_sub_two (x : E) : ‖x‖ ^ ((-1 : ℝ) - 2) =
   rw [← Real.rpow_natCast, ← Real.rpow_neg (norm_nonneg _)]
   norm_num
 
-/-- Away from the origin, the gradient of `x ↦ ⟪e, x⟫ / ‖x‖` is
-`‖x‖⁻¹ e - (⟪e, x⟫ / ‖x‖ ^ 3) x`. -/
+/-- Away from the origin, the gradient of $`x \mapsto \langle e, x\rangle / \|x\|` is
+{lean}`‖x‖⁻¹ • e - (⟪e, x⟫_ℝ / ‖x‖ ^ 3) • x`. -/
 theorem hasGradientAt_inner_div_norm [CompleteSpace E] (e : E) (hx : x ≠ 0) :
     HasGradientAt (fun y : E ↦ ⟪e, y⟫_ℝ / ‖y‖) (‖x‖⁻¹ • e - (⟪e, x⟫_ℝ / ‖x‖ ^ 3) • x) x := by
   have hr : ‖x‖ ≠ 0 := norm_ne_zero_iff.2 hx
@@ -85,8 +94,8 @@ theorem hasGradientAt_inner_div_norm [CompleteSpace E] (e : E) (hx : x ≠ 0) :
   field_simp
   ring
 
-/-- The gradient of `x ↦ ⟪e, x⟫ / ‖x‖` is orthogonal to `x`, since the function is constant on
-rays from the origin. -/
+/-- The gradient of $`x \mapsto \langle e, x\rangle / \|x\|` is orthogonal to {lean}`x`, since the
+function is constant on rays from the origin. -/
 theorem inner_gradient_inner_div_norm_self [CompleteSpace E] (e : E) (hx : x ≠ 0) :
     ⟪∇ (fun y : E ↦ ⟪e, y⟫_ℝ / ‖y‖) x, x⟫_ℝ = 0 := by
   have hr : ‖x‖ ≠ 0 := norm_ne_zero_iff.2 hx
@@ -95,8 +104,9 @@ theorem inner_gradient_inner_div_norm_self [CompleteSpace E] (e : E) (hx : x ≠
   field_simp
   ring
 
-/-- For a unit vector `e`, the squared norm of the gradient of `x ↦ ⟪e, x⟫ / ‖x‖` is
-`(1 - t²) / ‖x‖²` with `t = ⟪e, x⟫ / ‖x‖`. -/
+/-- For a unit vector {lean}`e`, the squared norm of the gradient of
+$`x \mapsto \langle e, x\rangle / \|x\|` is $`(1 - t^2) / \|x\|^2` with
+$`t = \langle e, x\rangle / \|x\|`. -/
 theorem norm_sq_gradient_inner_div_norm [CompleteSpace E] (he : ‖e‖ = 1) (hx : x ≠ 0) :
     ‖∇ (fun y : E ↦ ⟪e, y⟫_ℝ / ‖y‖) x‖ ^ 2 = (1 - (⟪e, x⟫_ℝ / ‖x‖) ^ 2) / ‖x‖ ^ 2 := by
   have hr : ‖x‖ ≠ 0 := norm_ne_zero_iff.2 hx
@@ -108,20 +118,20 @@ theorem norm_sq_gradient_inner_div_norm [CompleteSpace E] (he : ‖e‖ = 1) (hx
 
 variable [FiniteDimensional ℝ E]
 
-/-- Away from the origin, the Laplacian of `x ↦ ⟪e, x⟫ / ‖x‖` is
-`-(dim E - 1) ⟪e, x⟫ / ‖x‖ ^ 3`. -/
+/-- Away from the origin, the Laplacian of $`x \mapsto \langle e, x\rangle / \|x\|` is
+$`-(\dim E - 1) \langle e, x\rangle / \|x\|^3`. -/
 theorem laplacian_inner_div_norm (e : E) (hx : x ≠ 0) :
     Δ (fun y : E ↦ ⟪e, y⟫_ℝ / ‖y‖) x = -(Module.finrank ℝ E - 1) * ⟪e, x⟫_ℝ / ‖x‖ ^ 3 := by
   rw [inner_div_norm_eq_inner_mul_norm_rpow, laplacian_inner_mul_norm_rpow_of_ne e (-1) hx,
     norm_rpow_neg_one_sub_two]
   ring
 
-/-- **The Laplacian of a homogeneous zonal function.** Let `e` be a unit vector and `x ≠ 0`, and
-put `t = ⟪e, x⟫ / ‖x‖`. If `F` is `C²` at `t`, then
+/-- *The Laplacian of a homogeneous zonal function.* Let {lean}`e` be a unit vector and $`x \ne 0`,
+and put $`t = \langle e, x\rangle / \|x\|`. If {lean}`F` is $`C^2` at $`t`, then
 
-`Δ (‖x‖ ^ μ F(t)) = ‖x‖ ^ (μ - 2) (μ (μ + n - 2) F(t) + (1 - t²) F''(t) - (n - 1) t F'(t))`,
+$`\Delta (\|x\|^{\mu} F(t)) = \|x\|^{\mu - 2} (\mu (\mu + n - 2) F(t) + (1 - t^2) F''(t) - (n - 1) t F'(t))`,
 
-where `n = dim E`. -/
+where $`n = \dim E`. -/
 theorem laplacian_norm_rpow_mul_comp_inner_div_norm {F : ℝ → ℝ} (he : ‖e‖ = 1) (hx : x ≠ 0)
     (μ : ℝ) (hF : ContDiffAt ℝ 2 F (⟪e, x⟫_ℝ / ‖x‖)) :
     Δ (fun y : E ↦ ‖y‖ ^ μ * F (⟪e, y⟫_ℝ / ‖y‖)) x =

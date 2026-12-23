@@ -10,26 +10,33 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
 import TauCeti.Analysis.InnerProductSpace.OrthonormalSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of an operator diagonal in a Hilbert basis
 
-Let `b` be a Hilbert basis of an inner product space `E` and let `T` be a bounded operator on `E`
-that is diagonal in it, `T bᵢ = aᵢ • bᵢ` for every `i`. Then `T` multiplies the `i`-th coordinate
-of every vector by `aᵢ` (`HilbertBasis.inner_apply_of_apply_eq_smul`), so a vector is an
-eigenvector of `T` for `μ` exactly when its coordinates vanish at the indices with `aᵢ ≠ μ`
-(`HilbertBasis.mem_eigenspace_iff_forall_inner_eq_zero`). Hence the `μ`-eigenspace of `T` is the
-closed span of the basis vectors of eigenvalue `μ`
-(`HilbertBasis.eigenspace_eq_topologicalClosure_span_image`), and their span when only finitely
-many basis vectors have eigenvalue `μ` (`HilbertBasis.eigenspace_eq_span_image`). In particular the
-**multiplicity** of `μ`, the dimension of its eigenspace, is the number of basis vectors of
-eigenvalue `μ` (`HilbertBasis.finrank_eigenspace_eq_ncard`); when there are infinitely many, both
-sides are `0`.
+Let $`b` be a Hilbert basis of an inner product space $`E` and let $`T` be a bounded operator on
+$`E` that is diagonal in it, $`T b_i = a_i \cdot b_i` for every $`i`. Then $`T` multiplies the
+$`i`-th coordinate of every vector by $`a_i` ({forward}`HilbertBasis.inner_apply_of_apply_eq_smul`),
+so a vector is an eigenvector of $`T` for $`\mu` exactly when its coordinates vanish at the indices
+with $`a_i \ne \mu` ({forward}`HilbertBasis.mem_eigenspace_iff_forall_inner_eq_zero`). Hence the
+$`\mu`-eigenspace of $`T` is the closed span of the basis vectors of eigenvalue $`\mu`
+({forward}`HilbertBasis.eigenspace_eq_topologicalClosure_span_image`), and their span when only
+finitely many basis vectors have eigenvalue $`\mu`
+({forward}`HilbertBasis.eigenspace_eq_span_image`). In particular the *multiplicity* of $`\mu`, the
+dimension of its eigenspace, is the number of basis vectors of eigenvalue $`\mu`
+({forward}`HilbertBasis.finrank_eigenspace_eq_ncard`); when there are infinitely many, both sides
+are $`0`.
 
-Neither symmetry of `T` nor distinctness of the `aᵢ` is assumed. This is the Hilbert-space form of
-`Module.Basis.eigenspace_eq_span_image` and `Module.Basis.finrank_eigenspace_eq_card` for an
-algebraic basis. It applies to the orthonormal eigenbases of compact self-adjoint operators, in
-which the multiplicities of the eigenvalues can be read off the listing of the eigenvalues.
+Neither symmetry of $`T` nor distinctness of the $`a_i` is assumed. This is the Hilbert-space form
+of
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis")}`Module.Basis.eigenspace_eq_span_image`
+and
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis")}`Module.Basis.finrank_eigenspace_eq_card`
+for an algebraic basis. It applies to the orthonormal eigenbases of compact self-adjoint operators,
+in which the multiplicities of the eigenvalues can be read off the listing of the eigenvalues.
 -/
 
 public section
@@ -42,8 +49,9 @@ namespace HilbertBasis
 variable {ι 𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   (b : HilbertBasis ι 𝕜 E) {T : E →L[𝕜] E} {a : ι → 𝕜}
 
-/-- **An operator diagonal in a Hilbert basis scales the coordinates**: if `T bᵢ = aᵢ • bᵢ` for
-every `i`, then the `i`-th coordinate of `T x` is `aᵢ` times that of `x`. -/
+/-- *An operator diagonal in a Hilbert basis scales the coordinates*: if $`T b_i = a_i \cdot b_i`
+for every {lean}`i`, then the {lean}`i`-th coordinate of {lean}`T x` is $`a_i` times that of
+{lean}`x`. -/
 theorem inner_apply_of_apply_eq_smul (hT : ∀ i, T (b i) = a i • b i) (x : E) (i : ι) :
     ⟪b i, T x⟫_𝕜 = a i * ⟪b i, x⟫_𝕜 := by
   have h := (b.hasSum_inner_smul_apply T x).mapL (innerSL 𝕜 (b i))
@@ -51,9 +59,9 @@ theorem inner_apply_of_apply_eq_smul (hT : ∀ i, T (b i) = a i • b i) (x : E)
   · simp [hT, b.orthonormal.inner_eq_zero (Ne.symm hj)]
   · simp [hT, inner_self_eq_norm_sq_to_K, b.orthonormal.norm_eq_one, mul_comm]
 
-/-- **The eigenvectors of an operator diagonal in a Hilbert basis**: if `T bᵢ = aᵢ • bᵢ` for every
-`i`, then `x` is an eigenvector of `T` for `μ` (or zero) exactly when its coordinates vanish at
-every index with `aᵢ ≠ μ`. -/
+/-- *The eigenvectors of an operator diagonal in a Hilbert basis*: if $`T b_i = a_i \cdot b_i` for
+every $`i`, then {lean}`x` is an eigenvector of {lean}`T` for {lean}`μ` (or zero) exactly when its
+coordinates vanish at every index with $`a_i \ne \mu`. -/
 theorem mem_eigenspace_iff_forall_inner_eq_zero (hT : ∀ i, T (b i) = a i • b i) {μ : 𝕜}
     {x : E} :
     x ∈ eigenspace (T : E →ₗ[𝕜] E) μ ↔ ∀ i, a i ≠ μ → ⟪b i, x⟫_𝕜 = 0 := by
@@ -70,9 +78,9 @@ theorem mem_eigenspace_iff_forall_inner_eq_zero (hT : ∀ i, T (b i) = a i • b
     rcases eq_or_ne (a i) μ with h | h <;>
       simp [inner_sub_right, inner_smul_right, b.inner_apply_of_apply_eq_smul hT, h, hx i]
 
-/-- **The eigenspaces of an operator diagonal in a Hilbert basis**: if `T bᵢ = aᵢ • bᵢ` for every
-`i`, then the `μ`-eigenspace of `T` is the closed span of the basis vectors `bᵢ` with
-`aᵢ = μ`. -/
+/-- *The eigenspaces of an operator diagonal in a Hilbert basis*: if $`T b_i = a_i \cdot b_i` for
+every $`i`, then the {lean}`μ`-eigenspace of {lean}`T` is the closed span of the basis vectors
+$`b_i` with $`a_i = \mu`. -/
 theorem eigenspace_eq_topologicalClosure_span_image (hT : ∀ i, T (b i) = a i • b i) (μ : 𝕜) :
     eigenspace (T : E →ₗ[𝕜] E) μ = (Submodule.span 𝕜 (b '' {i | a i = μ})).topologicalClosure := by
   have hc : {i | a i = μ} = {i | a i ≠ μ}ᶜ := by
@@ -82,9 +90,9 @@ theorem eigenspace_eq_topologicalClosure_span_image (hT : ∀ i, T (b i) = a i �
   ext x
   simp [b.mem_eigenspace_iff_forall_inner_eq_zero hT, Submodule.mem_orthogonal_span_range_iff]
 
-/-- **The eigenspaces of an operator diagonal in a Hilbert basis, finite case**: if
-`T bᵢ = aᵢ • bᵢ` for every `i` and only finitely many `aᵢ` equal `μ`, then the `μ`-eigenspace of
-`T` is the span of the basis vectors `bᵢ` with `aᵢ = μ`. -/
+/-- *The eigenspaces of an operator diagonal in a Hilbert basis, finite case*: if
+$`T b_i = a_i \cdot b_i` for every $`i` and only finitely many $`a_i` equal {lean}`μ`, then the
+{lean}`μ`-eigenspace of {lean}`T` is the span of the basis vectors $`b_i` with $`a_i = \mu`. -/
 theorem eigenspace_eq_span_image (hT : ∀ i, T (b i) = a i • b i) {μ : 𝕜}
     (hμ : {i | a i = μ}.Finite) :
     eigenspace (T : E →ₗ[𝕜] E) μ = Submodule.span 𝕜 (b '' {i | a i = μ}) := by
@@ -93,10 +101,10 @@ theorem eigenspace_eq_span_image (hT : ∀ i, T (b i) = a i • b i) {μ : 𝕜}
   rw [b.eigenspace_eq_topologicalClosure_span_image hT,
     (Submodule.isClosed_of_finiteDimensional _).submodule_topologicalClosure_eq]
 
-/-- **The multiplicities of an operator diagonal in a Hilbert basis**: if `T bᵢ = aᵢ • bᵢ` for every
-`i`, then the dimension of the `μ`-eigenspace of `T` is the number of indices `i` with `aᵢ = μ`.
-When there are infinitely many such indices, the eigenspace is infinite-dimensional and both sides
-are `0`. -/
+/-- *The multiplicities of an operator diagonal in a Hilbert basis*: if $`T b_i = a_i \cdot b_i` for
+every $`i`, then the dimension of the {lean}`μ`-eigenspace of {lean}`T` is the number of indices
+$`i` with $`a_i = \mu`. When there are infinitely many such indices, the eigenspace is
+infinite-dimensional and both sides are $`0`. -/
 theorem finrank_eigenspace_eq_ncard (hT : ∀ i, T (b i) = a i • b i) (μ : 𝕜) :
     finrank 𝕜 (eigenspace (T : E →ₗ[𝕜] E) μ) = {i | a i = μ}.ncard := by
   by_cases hμ : {i | a i = μ}.Finite

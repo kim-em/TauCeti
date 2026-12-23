@@ -16,63 +16,69 @@ import TauCeti.Analysis.Distribution.OrderZero
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.MeanValueInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz measure of a function with the sub-mean-value property
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, let
-`Ω ⊆ E` be open, and let `u` be locally integrable on `Ω` and satisfy the **sub-mean-value
-inequality on balls**: for almost every `x ∈ Ω`,
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, let
+$`\Omega \subseteq E` be open, and let $`u` be locally integrable on $`\Omega` and satisfy the
+*sub-mean-value inequality on balls*: for almost every $`x \in \Omega`,
 
-`u x ≤ ⨍ y in ball x r, u y ∂μ` for every `r > 0` with `closedBall x r ⊆ Ω`.
+$`u(x) \le \frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} u(y) \, d\mu(y)`
+for every $`r > 0` with $`\operatorname{closedBall}(x, r) \subseteq \Omega`.
 
-This file proves that the distributional Laplacian of `u` is nonnegative on `Ω`,
-`∫ Δφ • u ∂μ ≥ 0` for every nonnegative test function `φ`, and hence that it is a positive Radon
-measure `ν` on `Ω`, the **Riesz measure** of `u`: `∫ Δφ • u ∂μ = ∫ φ ∂ν` for every test function
-`φ`. A nonnegative cutoff `ψ` equal to one on a compact `K ⊆ Ω` bounds its mass on `K`,
-`ν K ≤ ∫ Δψ • u ∂μ ≤ ‖Δψ‖_∞ ∫_{tsupport ψ} |u| ∂μ`.
+This file proves that the distributional Laplacian of $`u` is nonnegative on $`\Omega`,
+$`\int \Delta\varphi \cdot u \, d\mu \ge 0` for every nonnegative test function $`\varphi`, and
+hence that it is a positive Radon measure $`\nu` on $`\Omega`, the *Riesz measure* of $`u`:
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \, d\nu` for every test function $`\varphi`. A
+nonnegative cutoff $`\psi` equal to one on a compact $`K \subseteq \Omega` bounds its mass on $`K`,
+$`\nu(K) \le \int \Delta\psi \cdot u \, d\mu \le \|\Delta\psi\|_\infty \int_{\operatorname{tsupport}(\psi)} |u| \, d\mu`.
 
-The hypothesis is the sub-mean-value inequality of subharmonic functions, in the form that holds
-for continuous ones and, once they are known to be locally integrable and finite almost everywhere,
-for the upper semicontinuous ones with values in `[-∞, ∞)` that are not identically `-∞` on a
-connected `Ω` (Demailly, Chapter I, §4). It is stated almost everywhere so that the null set where
-the latter are `-∞` does not matter.
+The hypothesis is the sub-mean-value inequality of subharmonic functions, in the form that holds for
+continuous ones and, once they are known to be locally integrable and finite almost everywhere, for
+the upper semicontinuous ones with values in $`[-\infty, \infty)` that are not identically
+$`-\infty` on a connected $`\Omega` (Demailly, Chapter I, §4). It is stated almost everywhere so
+that the null set where the latter are $`-\infty` does not matter.
 
 ## The argument
 
-The argument rests on the **second-order expansion of ball integrals**: for `f` of class `C²`
-near `closedBall x r`, in dimension `n`,
+The argument rests on the *second-order expansion of ball integrals*: for $`f` of class $`C^2`
+near $`\operatorname{closedBall}(x, r)`, in dimension $`n`,
 
-`|∫_{ball x r} f - μ(ball x r) f x - r² / (2 (n + 2)) μ(ball x r) Δ f x|
-  ≤ r² / (2 (n + 2)) μ(ball x r) sup_{y ∈ ball x r} |Δ f y - Δ f x|`
-(`TauCeti.abs_setIntegral_ball_sub_mul_sub_mul_laplacian_le`).
+$`\left|\int_{\operatorname{ball}(x, r)} f - \mu(\operatorname{ball}(x, r)) f(x) - r^2 / (2 (n + 2)) \, \mu(\operatorname{ball}(x, r)) \Delta f(x)\right| \le r^2 / (2 (n + 2)) \, \mu(\operatorname{ball}(x, r)) \sup_{y \in \operatorname{ball}(x, r)} |\Delta f(y) - \Delta f(x)|`
+({name}`TauCeti.abs_setIntegral_ball_sub_mul_sub_mul_laplacian_le`).
 
-For a nonnegative test function `φ` and a small radius `r`, write `V = μ(ball 0 r)`. The
-sub-mean-value inequality gives `φ y (∫_{ball y r} u - V u y) ≥ 0` for almost every `y`. Integrating
-and exchanging the order of integration, which is a pairing of a convolution with the
-indicator of a ball (`MeasureTheory.integral_mul_setIntegral_ball_eq`),
+For a nonnegative test function $`\varphi` and a small radius $`r`, write
+$`V = \mu(\operatorname{ball}(0, r))`. The sub-mean-value inequality gives
+$`\varphi(y) \left(\int_{\operatorname{ball}(y, r)} u - V u(y)\right) \ge 0` for almost every $`y`.
+Integrating and exchanging the order of integration, which is a pairing of a convolution with the
+indicator of a ball ({name}`MeasureTheory.integral_mul_setIntegral_ball_eq`),
 
-`0 ≤ ∫ φ (∫_{ball · r} u - V u) = ∫ u (∫_{ball · r} φ - V φ)`.
+$`0 \le \int \varphi \left(\int_{\operatorname{ball}(\cdot, r)} u - V u\right) = \int u \left(\int_{\operatorname{ball}(\cdot, r)} \varphi - V \varphi\right)`.
 
-By the expansion applied to `φ`, the right side is `r² V / (2 (n + 2))` times
-`∫ u Δφ + O(ω(r) ∫_L |u|)`, where `ω` is the modulus of continuity of `Δφ` and `L` a compact
-neighbourhood of the support of `φ` in `Ω`. Dividing by `r² V / (2 (n + 2))` and letting `r` tend
-to zero gives `∫ Δφ • u ≥ 0`. The measure is then the Riesz–Markov–Kakutani representation of
-this nonnegative functional (`Distribution.forall_nonneg_iff_exists_regular`).
+By the expansion applied to $`\varphi`, the right side is $`r^2 V / (2 (n + 2))` times
+$`\int u \, \Delta\varphi + O\left(\omega(r) \int_L |u|\right)`, where $`\omega` is the modulus of
+continuity of $`\Delta\varphi` and $`L` a compact neighbourhood of the support of $`\varphi` in
+$`\Omega`. Dividing by $`r^2 V / (2 (n + 2))` and letting $`r` tend to zero gives
+$`\int \Delta\varphi \cdot u \ge 0`. The measure is then the Riesz–Markov–Kakutani representation of
+this nonnegative functional ({name}`Distribution.forall_nonneg_iff_exists_regular`).
 
 ## Main declarations
 
-* `TauCeti.integral_laplacian_smul_nonneg_of_le_setAverage_ball`: the distributional Laplacian of a
-  locally integrable function with the sub-mean-value property is nonnegative.
-* `TauCeti.exists_regular_forall_integral_laplacian_smul_eq`: it is a regular measure on `Ω`, the
-  Riesz measure.
-* `TauCeti.measureReal_le_integral_laplacian_smul`: the mass bound of the Riesz measure on a
-  compact set by the pairing with a cutoff, which
-  `TestFunction.norm_integral_laplacian_smul_le_mul_setIntegral_norm` bounds by `∫ |u|`.
+* {forward}`TauCeti.integral_laplacian_smul_nonneg_of_le_setAverage_ball`: the distributional
+  Laplacian of a locally integrable function with the sub-mean-value property is nonnegative.
+* {forward}`TauCeti.exists_regular_forall_integral_laplacian_smul_eq`: it is a regular measure on
+  $`\Omega`, the Riesz measure.
+* {forward}`TauCeti.measureReal_le_integral_laplacian_smul`: the mass bound of the Riesz measure on
+  a compact set by the pairing with a cutoff, which
+  {name}`TestFunction.norm_integral_laplacian_smul_le_mul_setIntegral_norm` bounds by $`\int |u|`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4: Corollary 4.19 for
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4: Corollary 4.19 for
   the Riesz measure, and the proof of Proposition 4.21 for the mass bound.
 -/
 
@@ -88,8 +94,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The distributional Laplacian -/
 
-/-- If `V g ≤ ∫_{ball · r} g` wherever the nonnegative `φ` is nonzero, with `V = μ(ball 0 r)`,
-then exchanging the ball integrals gives `0 ≤ ∫ g (∫_{ball · r} φ - V φ)`. -/
+/-- If $`V g \le \int_{\operatorname{ball}(\cdot, r)} g` wherever the nonnegative {lean}`φ` is
+nonzero, with $`V = \mu(\operatorname{ball}(0, r))`, then exchanging the ball integrals gives
+$`0 \le \int g \left(\int_{\operatorname{ball}(\cdot, r)} \varphi - V \varphi\right)`. -/
 private lemma integral_mul_setIntegral_ball_sub_nonneg {φ g : E → ℝ} (hφ : Continuous φ)
     (hφc : HasCompactSupport φ) (hφ0 : ∀ x, 0 ≤ φ x) (hg : Integrable g μ)
     (hgc : HasCompactSupport g) {r : ℝ}
@@ -120,9 +127,10 @@ private lemma integral_mul_setIntegral_ball_sub_nonneg {φ g : E → ℝ} (hφ :
   rw [integral_sub hgA hgφ, ← h1]
   linarith [hmono, integral_mul_setIntegral_ball_eq (μ := μ) hφ hφc hg hgc r]
 
-/-- The core estimate: if `g` is integrable with compact support and has the sub-mean-value
-property on the balls of radius at most `δ` centred where the nonnegative `C²` function `φ` of
-compact support is nonzero, then `∫ g Δφ ≥ -η ∫ |g|` for every `η > 0`. -/
+/-- The core estimate: if {lean}`g` is integrable with compact support and has the sub-mean-value
+property on the balls of radius at most {lean}`δ` centred where the nonnegative $`C^2` function
+{lean}`φ` of compact support is nonzero, then $`\int g \, \Delta\varphi \ge -\eta \int |g|` for
+every $`\eta > 0`. -/
 private lemma neg_mul_le_integral_mul_laplacian {φ g : E → ℝ} (hφ : ContDiff ℝ 2 φ)
     (hφc : HasCompactSupport φ) (hφ0 : ∀ x, 0 ≤ φ x) (hg : Integrable g μ)
     (hgc : HasCompactSupport g) {δ : ℝ} (hδ : 0 < δ)
@@ -176,10 +184,11 @@ private lemma neg_mul_le_integral_mul_laplacian {φ g : E → ℝ} (hφ : ContDi
     linarith [hnonneg.trans hupper]
   linarith [(mul_nonneg_iff_of_pos_left hcV).1 h]
 
-/-- **A function with the sub-mean-value property has a nonnegative distributional Laplacian.** Let
-`u` be locally integrable on the open set `Ω` and, at almost every `x ∈ Ω`, at most its average over
-every ball `ball x r` whose closure lies in `Ω`. Then `∫ Δφ • u ∂μ ≥ 0` for every nonnegative test
-function `φ` on `Ω`. -/
+/-- *A function with the sub-mean-value property has a nonnegative distributional Laplacian.* Let
+{lean}`u` be locally integrable on the open set {lean}`Ω` and, at almost every $`x \in \Omega`, at
+most its average over every ball $`\operatorname{ball}(x, r)` whose closure lies in {lean}`Ω`. Then
+$`\int \Delta\varphi \cdot u \, d\mu \ge 0` for every nonnegative test function {lean}`φ` on
+{lean}`Ω`. -/
 theorem integral_laplacian_smul_nonneg_of_le_setAverage_ball {Ω : Opens E} {u : E → ℝ}
     (hu : LocallyIntegrableOn u Ω μ)
     (hsub : ∀ᵐ x ∂μ, x ∈ Ω → ∀ r, 0 < r → closedBall x r ⊆ Ω → u x ≤ ⨍ y in ball x r, u y ∂μ)
@@ -227,10 +236,11 @@ theorem integral_laplacian_smul_nonneg_of_le_setAverage_ball {Ω : Opens E} {u :
 
 /-! ### The Riesz measure -/
 
-/-- **The Riesz measure of a function with the sub-mean-value property.** Let `u` be locally
-integrable on the open set `Ω` and, at almost every `x ∈ Ω`, at most its average over every ball
-`ball x r` whose closure lies in `Ω`. Then its distributional Laplacian on `Ω` is a regular measure
-`ν` on `Ω`: `∫ Δφ • u ∂μ = ∫ φ dν` for every test function `φ`. -/
+/-- *The Riesz measure of a function with the sub-mean-value property.* Let {lean}`u` be locally
+integrable on the open set {lean}`Ω` and, at almost every $`x \in \Omega`, at most its average over
+every ball $`\operatorname{ball}(x, r)` whose closure lies in {lean}`Ω`. Then its distributional
+Laplacian on {lean}`Ω` is a regular measure $`\nu` on {lean}`Ω`:
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \, d\nu` for every test function $`\varphi`. -/
 theorem exists_regular_forall_integral_laplacian_smul_eq {Ω : Opens E} {u : E → ℝ}
     (hu : LocallyIntegrableOn u Ω μ)
     (hsub : ∀ᵐ x ∂μ, x ∈ Ω → ∀ r, 0 < r → closedBall x r ⊆ Ω → u x ≤ ⨍ y in ball x r, u y ∂μ) :
@@ -248,9 +258,10 @@ theorem exists_regular_forall_integral_laplacian_smul_eq {Ω : Opens E} {u : E �
   exact ⟨ν, hν, fun φ ↦ (hT φ).symm.trans (h φ)⟩
 
 omit [μ.IsAddHaarMeasure] in
-/-- **The mass bound of the Riesz measure.** If the distributional Laplacian of `u` on `Ω` is the
-measure `ν`, then for a set `K` in `Ω`, such as a compact one, and a nonnegative test function `ψ`
-that is at least one on `K`, `ν K ≤ ∫ Δψ • u ∂μ`. -/
+/-- *The mass bound of the Riesz measure.* If the distributional Laplacian of {lean}`u` on {lean}`Ω`
+is the measure {lean}`ν`, then for a set {lean}`K` in {lean}`Ω`, such as a compact one, and a
+nonnegative test function {lean}`ψ` that is at least one on {lean}`K`,
+$`\nu(K) \le \int \Delta\psi \cdot u \, d\mu`. -/
 theorem measureReal_le_integral_laplacian_smul {Ω : Opens E} {u : E → ℝ} {ν : Measure Ω}
     [IsFiniteMeasureOnCompacts ν]
     (hν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = ∫ x, φ x ∂ν) {K : Set Ω}

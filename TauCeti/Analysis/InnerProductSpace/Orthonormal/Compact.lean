@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closedness and compactness of orthonormal families
 
-For an inner product space `E` over `𝕜`, `{f : ι → E | Orthonormal 𝕜 f}` is closed in the product
-topology (`TauCeti.isClosed_setOfPred_orthonormal`), and compact when `E` is finite-dimensional
-(`TauCeti.isCompact_setOfPred_orthonormal`).
+For an inner product space $`E` over $`\mathbb{k}`,
+$`\{f : \iota \to E \mid f \text{ is orthonormal over } \mathbb{k}\}` is closed in the product
+topology ({forward}`TauCeti.isClosed_setOfPred_orthonormal`), and compact when $`E` is
+finite-dimensional ({forward}`TauCeti.isCompact_setOfPred_orthonormal`).
 
 ## References
 
-* N. Bourbaki, *Topological Vector Spaces*, Chapters 1–5, Springer (1987), Chapter V, §2.
+* N. Bourbaki, _Topological Vector Spaces_, Chapters 1–5, Springer (1987), Chapter V, §2.
 -/
 
 public section
@@ -29,7 +33,7 @@ namespace TauCeti
 
 variable {𝕜 ι E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The set of orthonormal `ι`-tuples is closed in the product topology. -/
+/-- The set of orthonormal {lean}`ι`-tuples is closed in the product topology. -/
 theorem isClosed_setOfPred_orthonormal : IsClosed {f : ι → E | Orthonormal 𝕜 f} := by
   have heq : {f : ι → E | Orthonormal 𝕜 f} = (⋂ i : ι, {f : ι → E | ‖f i‖ = 1}) ∩
       (⋂ (i : ι) (j : ι) (_ : i ≠ j), {f : ι → E | ⟪f i, f j⟫_𝕜 = 0}) := by
@@ -39,7 +43,8 @@ theorem isClosed_setOfPred_orthonormal : IsClosed {f : ι → E | Orthonormal �
     continuous_const).inter (isClosed_iInter fun i ↦ isClosed_iInter fun j ↦ isClosed_iInter fun _ ↦
       isClosed_eq (Continuous.inner (continuous_apply i) (continuous_apply j)) continuous_const)
 
-/-- On a finite-dimensional inner product space, the set of orthonormal `ι`-tuples is compact. -/
+/-- On a finite-dimensional inner product space, the set of orthonormal {lean}`ι`-tuples is compact.
+-/
 theorem isCompact_setOfPred_orthonormal [FiniteDimensional 𝕜 E] :
     IsCompact {f : ι → E | Orthonormal 𝕜 f} := by
   have : ProperSpace E := FiniteDimensional.proper_rclike 𝕜 E

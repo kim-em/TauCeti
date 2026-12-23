@@ -7,47 +7,59 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 public import TauCeti.Analysis.InnerProductSpace.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert–Schmidt inner product
 
-For two linear maps `A B : W →L[ℝ] V` out of a finite-dimensional real inner product space, the
-**Hilbert–Schmidt inner product** is `⟪A, B⟫_HS = ∑ᵢ ⟪A eᵢ, B eᵢ⟫` for any orthonormal basis `eᵢ`
-of the source. It is defined as the metric trace `LinearMap.BilinMap.metricTrace` of the bilinear
-form `(u, v) ↦ ⟪A u, B v⟫`, so it does not depend on a basis. It is symmetric and bilinear, and on
-the diagonal it is the square of the Frobenius seminorm
-`TauCeti.UnitarilyInvariantSeminorm.frobenius` and of the Hilbert–Schmidt norm
-`ContinuousLinearMap.hilbertSchmidtNorm`.
+For two linear maps $`A, B : W \to V` out of a finite-dimensional real inner product space, the
+*Hilbert–Schmidt inner product* is
+$`\langle A, B\rangle_{\mathrm{HS}} = \sum_i \langle A(e_i), B(e_i)\rangle` for any orthonormal
+basis $`e_i` of the source. It is defined as the metric trace {name}`LinearMap.BilinMap.metricTrace`
+of the bilinear form $`(u, v) \mapsto \langle A(u), B(v)\rangle`, so it does not depend on a basis.
+It is symmetric and bilinear, and on the diagonal it is the square of the Frobenius seminorm
+{name}`TauCeti.UnitarilyInvariantSeminorm.frobenius` and of the Hilbert–Schmidt norm
+{name}`ContinuousLinearMap.hilbertSchmidtNorm`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.hilbertSchmidtInner`: the Hilbert–Schmidt inner product `⟪A, B⟫_HS`.
-* `ContinuousLinearMap.hilbertSchmidtInnerL`: the continuous linear functional `B ↦ ⟪A, B⟫_HS`.
-* `ContinuousLinearMap.hilbertSchmidtInnerSL`: the continuous bilinear map `(A, B) ↦ ⟪A, B⟫_HS`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner`: the Hilbert–Schmidt inner product
+  $`\langle A, B\rangle_{\mathrm{HS}}`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInnerL`: the continuous linear functional
+  $`B \mapsto \langle A, B\rangle_{\mathrm{HS}}`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInnerSL`: the continuous bilinear map
+  $`(A, B) \mapsto \langle A, B\rangle_{\mathrm{HS}}`.
 
 ## Main statements
 
-* `ContinuousLinearMap.hilbertSchmidtInner_eq_sum`: `⟪A, B⟫_HS = ∑ᵢ ⟪A eᵢ, B eᵢ⟫` in any
-  orthonormal basis.
-* `ContinuousLinearMap.hilbertSchmidtInner_eq_sum_sum_inner_mul_inner`: the sum of products of
-  matrix coefficients in independently chosen source and target orthonormal bases.
-* `ContinuousLinearMap.hilbertSchmidtInner_comm`: symmetry.
-* `ContinuousLinearMap.hilbertSchmidtInner_add_left`,
-  `ContinuousLinearMap.hilbertSchmidtInner_sub_left`,
-  `ContinuousLinearMap.hilbertSchmidtInner_neg_left`,
-  `ContinuousLinearMap.hilbertSchmidtInner_smul_left` and their right-hand versions: bilinearity.
-* `ContinuousLinearMap.hilbertSchmidtInner_self_eq_sq_frobenius` and
-  `ContinuousLinearMap.hilbertSchmidtInner_self_eq_sq_hilbertSchmidtNorm`: `⟪A, A⟫_HS = ‖A‖_F²`
-  and `⟪A, A⟫_HS = ‖A‖_HS²`.
-* `ContinuousLinearMap.hilbertSchmidtInner_adjoint_right`: `⟪A, B†⟫_HS = tr (B ∘ A)`.
-* `ContinuousLinearMap.hilbertSchmidtInner_rankOne_left` and
-  `ContinuousLinearMap.hilbertSchmidtInner_rankOne_right`: `⟪x ⊗ y, A⟫_HS = ⟪x, A y⟫` for the
-  rank-one map `x ⊗ y = InnerProductSpace.rankOne ℝ x y`, and its mirror image.
-* `ContinuousLinearMap.hilbertSchmidtInner_self_nonneg` and
-  `ContinuousLinearMap.hilbertSchmidtInner_self_eq_zero_iff`: positive definiteness.
-* `ContinuousLinearMap.continuous_hilbertSchmidtInner`: joint continuity.
-* `ContinuousLinearMap.abs_hilbertSchmidtInner_le_finrank_mul_norm_mul_norm`:
-  `|⟪A, B⟫_HS| ≤ d ‖A‖ ‖B‖` with `d` the dimension of the source.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner_eq_sum`:
+  $`\langle A, B\rangle_{\mathrm{HS}} = \sum_i \langle A(e_i), B(e_i)\rangle` in any orthonormal
+  basis.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner_eq_sum_sum_inner_mul_inner`: the sum of products
+  of matrix coefficients in independently chosen source and target orthonormal bases.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner_comm`: symmetry.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner_add_left`,
+  {forward}`ContinuousLinearMap.hilbertSchmidtInner_sub_left`,
+  {forward}`ContinuousLinearMap.hilbertSchmidtInner_neg_left`,
+  {forward}`ContinuousLinearMap.hilbertSchmidtInner_smul_left` and their right-hand versions:
+  bilinearity.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner_self_eq_sq_frobenius` and
+  {forward}`ContinuousLinearMap.hilbertSchmidtInner_self_eq_sq_hilbertSchmidtNorm`:
+  $`\langle A, A\rangle_{\mathrm{HS}} = \|A\|_F^2` and
+  $`\langle A, A\rangle_{\mathrm{HS}} = \|A\|_{\mathrm{HS}}^2`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner_adjoint_right`:
+  $`\langle A, B^\dagger\rangle_{\mathrm{HS}} = \operatorname{tr}(B \circ A)`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner_rankOne_left` and
+  {forward}`ContinuousLinearMap.hilbertSchmidtInner_rankOne_right`:
+  $`\langle x \otimes y, A\rangle_{\mathrm{HS}} = \langle x, A(y)\rangle` for the rank-one map
+  $`x \otimes y = \operatorname{rankOne}_{\mathbb{R}}(x, y)`, and its mirror image.
+* {forward}`ContinuousLinearMap.hilbertSchmidtInner_self_nonneg` and
+  {forward}`ContinuousLinearMap.hilbertSchmidtInner_self_eq_zero_iff`: positive definiteness.
+* {forward}`ContinuousLinearMap.continuous_hilbertSchmidtInner`: joint continuity.
+* {forward}`ContinuousLinearMap.abs_hilbertSchmidtInner_le_finrank_mul_norm_mul_norm`:
+  $`|\langle A, B\rangle_{\mathrm{HS}}| \le d\,\|A\|\,\|B\|` with $`d` the dimension of the source.
 -/
 
 public section
@@ -59,20 +71,23 @@ namespace ContinuousLinearMap
 variable {W V : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The **Hilbert–Schmidt inner product** `⟪A, B⟫_HS = ∑ᵢ ⟪A eᵢ, B eᵢ⟫` of two linear maps out of
-a finite-dimensional real inner product space, for any orthonormal basis `eᵢ` of the source
-(`ContinuousLinearMap.hilbertSchmidtInner_eq_sum`): the metric trace of the bilinear form
-`(u, v) ↦ ⟪A u, B v⟫`, so it does not depend on a basis. -/
+/-- The *Hilbert–Schmidt inner product*
+$`\langle A, B\rangle_{\mathrm{HS}} = \sum_i \langle A(e_i), B(e_i)\rangle` of two linear maps out
+of a finite-dimensional real inner product space, for any orthonormal basis $`e_i` of the source
+({forward}`ContinuousLinearMap.hilbertSchmidtInner_eq_sum`): the metric trace of the bilinear form
+$`(u, v) \mapsto \langle A(u), B(v)\rangle`, so it does not depend on a basis. -/
 noncomputable def hilbertSchmidtInner (A B : W →L[ℝ] V) : ℝ :=
   LinearMap.BilinMap.metricTrace ((innerₗ V).compl₁₂ (A : W →ₗ[ℝ] V) (B : W →ₗ[ℝ] V))
 
-/-- The Hilbert–Schmidt inner product is the metric trace of `(u, v) ↦ ⟪A u, B v⟫`. -/
+/-- The Hilbert–Schmidt inner product is the metric trace of
+$`(u, v) \mapsto \langle A(u), B(v)\rangle`. -/
 theorem hilbertSchmidtInner_def (A B : W →L[ℝ] V) :
     A.hilbertSchmidtInner B =
       LinearMap.BilinMap.metricTrace ((innerₗ V).compl₁₂ (A : W →ₗ[ℝ] V) (B : W →ₗ[ℝ] V)) :=
   (rfl)
 
-/-- The Hilbert–Schmidt inner product in an orthonormal basis: `⟪A, B⟫_HS = ∑ᵢ ⟪A eᵢ, B eᵢ⟫`. -/
+/-- The Hilbert–Schmidt inner product in an orthonormal basis:
+$`\langle A, B\rangle_{\mathrm{HS}} = \sum_i \langle A(e_i), B(e_i)\rangle`. -/
 theorem hilbertSchmidtInner_eq_sum (A B : W →L[ℝ] V) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ W) : A.hilbertSchmidtInner B = ∑ i, ⟪A (b i), B (b i)⟫_ℝ := by
   simp only [hilbertSchmidtInner_def, LinearMap.BilinMap.metricTrace_eq_sum _ b,
@@ -152,13 +167,14 @@ theorem hilbertSchmidtInner_neg_right (A B : W →L[ℝ] V) :
     A.hilbertSchmidtInner (-B) = -A.hilbertSchmidtInner B := by
   simpa using hilbertSchmidtInner_smul_right (-1) A B
 
-/-- The Hilbert–Schmidt inner product `(A, B) ↦ ⟪A, B⟫_HS` as a continuous bilinear map. -/
+/-- The Hilbert–Schmidt inner product $`(A, B) \mapsto \langle A, B\rangle_{\mathrm{HS}}` as a
+continuous bilinear map. -/
 noncomputable def hilbertSchmidtInnerSL : (W →L[ℝ] V) →L[ℝ] (W →L[ℝ] V) →L[ℝ] ℝ :=
   ∑ i, (innerSL ℝ (E := V)).bilinearComp (apply ℝ V (stdOrthonormalBasis ℝ W i))
     (apply ℝ V (stdOrthonormalBasis ℝ W i))
 
-/-- The Hilbert–Schmidt inner product `B ↦ ⟪A, B⟫_HS` with a fixed left argument, as a continuous
-linear functional. -/
+/-- The Hilbert–Schmidt inner product $`B \mapsto \langle A, B\rangle_{\mathrm{HS}}` with a fixed
+left argument, as a continuous linear functional. -/
 noncomputable def hilbertSchmidtInnerL (A : W →L[ℝ] V) : (W →L[ℝ] V) →L[ℝ] ℝ :=
   hilbertSchmidtInnerSL A
 
@@ -179,7 +195,8 @@ theorem continuous_hilbertSchmidtInner :
   simpa using (hilbertSchmidtInnerSL (W := W) (V := V)).isBoundedBilinearMap.continuous
 
 /-- The Hilbert–Schmidt inner product is controlled by the operator norms:
-`|⟪A, B⟫_HS| ≤ d ‖A‖ ‖B‖`, where `d` is the dimension of the source. -/
+$`|\langle A, B\rangle_{\mathrm{HS}}| \le d\,\|A\|\,\|B\|`, where $`d` is the dimension of the
+source. -/
 theorem abs_hilbertSchmidtInner_le_finrank_mul_norm_mul_norm (A B : W →L[ℝ] V) :
     |A.hilbertSchmidtInner B| ≤ Module.finrank ℝ W * ‖A‖ * ‖B‖ := by
   set b := stdOrthonormalBasis ℝ W
@@ -193,7 +210,7 @@ theorem abs_hilbertSchmidtInner_le_finrank_mul_norm_mul_norm (A B : W →L[ℝ] 
     _ = _ := by simp
 
 /-- On the diagonal, the Hilbert–Schmidt inner product is the square of the Frobenius seminorm:
-`⟪A, A⟫_HS = ‖A‖_F²`. -/
+$`\langle A, A\rangle_{\mathrm{HS}} = \|A\|_F^2`. -/
 theorem hilbertSchmidtInner_self_eq_sq_frobenius (A : W →L[ℝ] V) :
     A.hilbertSchmidtInner A =
       TauCeti.UnitarilyInvariantSeminorm.frobenius ℝ W V A.toLinearMap ^ 2 := by
@@ -202,7 +219,7 @@ theorem hilbertSchmidtInner_self_eq_sq_frobenius (A : W →L[ℝ] V) :
   simp
 
 /-- On the diagonal, the Hilbert–Schmidt inner product is the square of the Hilbert–Schmidt norm:
-`⟪A, A⟫_HS = ‖A‖_HS²`. -/
+$`\langle A, A\rangle_{\mathrm{HS}} = \|A\|_{\mathrm{HS}}^2`. -/
 theorem hilbertSchmidtInner_self_eq_sq_hilbertSchmidtNorm (A : W →L[ℝ] V) :
     A.hilbertSchmidtInner A = A.hilbertSchmidtNorm ^ 2 := by
   rw [hilbertSchmidtInner_self_eq_sq_frobenius, hilbertSchmidtNorm_eq_frobenius]
@@ -212,8 +229,10 @@ theorem hilbertSchmidtInner_self_nonneg (A : W →L[ℝ] V) : 0 ≤ A.hilbertSch
   rw [hilbertSchmidtInner_self_eq_sq_frobenius]
   exact sq_nonneg _
 
-/-- Pairing with a rank-one map: `⟪x ⊗ y, A⟫_HS = ⟪x, A y⟫`, where
-`InnerProductSpace.rankOne ℝ x y = ⟪y, ·⟫ • x` has the matrix coefficients `xⱼ yₖ`. -/
+/-- Pairing with a rank-one map:
+$`\langle x \otimes y, A\rangle_{\mathrm{HS}} = \langle x, A(y)\rangle`, where
+{lean}`InnerProductSpace.rankOne ℝ x y` $`= \langle y, \cdot\rangle\, x` has the matrix coefficients
+$`x_j y_k`. -/
 @[simp]
 theorem hilbertSchmidtInner_rankOne_left (x : V) (y : W) (A : W →L[ℝ] V) :
     (InnerProductSpace.rankOne ℝ x y).hilbertSchmidtInner A = ⟪x, A y⟫_ℝ := by
@@ -222,15 +241,16 @@ theorem hilbertSchmidtInner_rankOne_left (x : V) (y : W) (A : W →L[ℝ] V) :
   simp [hilbertSchmidtInner_eq_sum _ _ b, inner_smul_left, inner_sum, inner_smul_right,
     real_inner_comm]
 
-/-- Pairing with a rank-one map: `⟪A, x ⊗ y⟫_HS = ⟪A y, x⟫`, where
-`InnerProductSpace.rankOne ℝ x y = ⟪y, ·⟫ • x`. -/
+/-- Pairing with a rank-one map:
+$`\langle A, x \otimes y\rangle_{\mathrm{HS}} = \langle A(y), x\rangle`, where
+{lean}`InnerProductSpace.rankOne ℝ x y` $`= \langle y, \cdot\rangle\, x`. -/
 @[simp]
 theorem hilbertSchmidtInner_rankOne_right (A : W →L[ℝ] V) (x : V) (y : W) :
     A.hilbertSchmidtInner (InnerProductSpace.rankOne ℝ x y) = ⟪A y, x⟫_ℝ := by
   rw [hilbertSchmidtInner_comm, hilbertSchmidtInner_rankOne_left, real_inner_comm]
 
-/-- The Hilbert–Schmidt inner product is positive definite: `⟪A, A⟫_HS = 0` exactly when
-`A = 0`. -/
+/-- The Hilbert–Schmidt inner product is positive definite: $`\langle A, A\rangle_{\mathrm{HS}} = 0`
+exactly when $`A = 0`. -/
 @[simp]
 theorem hilbertSchmidtInner_self_eq_zero_iff (A : W →L[ℝ] V) :
     A.hilbertSchmidtInner A = 0 ↔ A = 0 := by
@@ -247,7 +267,8 @@ section Adjoint
 
 variable [CompleteSpace V]
 
-/-- Pairing with an adjoint is a trace: `⟪A, B†⟫_HS = tr (B ∘ A)`. -/
+/-- Pairing with an adjoint is a trace:
+$`\langle A, B^\dagger\rangle_{\mathrm{HS}} = \operatorname{tr}(B \circ A)`. -/
 theorem hilbertSchmidtInner_adjoint_right (A : W →L[ℝ] V) (B : V →L[ℝ] W) :
     A.hilbertSchmidtInner (adjoint B) = LinearMap.trace ℝ W (B ∘L A).toLinearMap := by
   set b := stdOrthonormalBasis ℝ W

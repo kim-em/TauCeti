@@ -15,17 +15,21 @@ import Mathlib.Tactic.Module
 import TauCeti.Analysis.InnerProductSpace.Spectral.Commuting
 import TauCeti.Data.Fintype.Fiber
 import TauCeti.LinearAlgebra.Charpoly.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral theorems for commuting normal operators
 
-A linear operator `T` on a finite-dimensional complex inner product space is **normal** when it
-commutes with its adjoint, `IsStarNormal T`. The spectral theorem says that `T` is then
-diagonalized by an orthonormal basis: there is an orthonormal basis of eigenvectors of `T`.
-Mathlib proves this for symmetric (self-adjoint) operators,
-`LinearMap.IsSymmetric.eigenvectorBasis`; this file extends it to normal ones.
+A linear operator $`T` on a finite-dimensional complex inner product space is *normal* when it
+commutes with its adjoint, {name}`IsStarNormal` $`T`. The spectral theorem says that $`T` is then
+diagonalized by an orthonormal basis: there is an orthonormal basis of eigenvectors of $`T`. Mathlib
+proves this for symmetric (self-adjoint) operators,
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Spectrum")}`LinearMap.IsSymmetric.eigenvectorBasis`;
+this file extends it to normal ones.
 
-The family theorem `TauCeti.exists_orthonormalBasis_apply_eq_smul_of_pairwise_commute`
+The family theorem {forward}`TauCeti.exists_orthonormalBasis_apply_eq_smul_of_pairwise_commute`
 constructs a common orthonormal eigenbasis for any commuting family of normal operators,
 including infinite families. It applies Mathlib's joint-eigenspace decomposition to all real
 and imaginary parts; Fuglede's theorem ensures that these parts commute. The single-operator
@@ -34,41 +38,42 @@ spectral theorem follows by taking a singleton family.
 Unlike the self-adjoint case, the eigenvalues are complex, and the statement is specific to
 complex scalars: a rotation of the real plane is normal but has no real eigenvector.
 
-*Eigenspaces of bounded normal operators.* For a normal bounded operator `T` on a Hilbert space,
-`‖(T - μ) x‖ = ‖(T - μ)† x‖`, so `T x = μ x` exactly when `T† x = conj μ x`
-(`IsStarNormal.adjoint_apply_eq_smul_iff`). Consequently the eigenspaces of `T` are mutually
-orthogonal (`IsStarNormal.orthogonalFamily_eigenspaces`), and the orthogonal complement of all of
-them is invariant under `T`. Over `ℂ`, the eigenspace of `T` at `μ` is the joint eigenspace of its
-real part `ℜ T` at `re μ` and its imaginary part `ℑ T` at `im μ`. These facts need no finite
-dimensionality.
+_Eigenspaces of bounded normal operators._ For a normal bounded operator $`T` on a Hilbert space,
+$`\|(T - \mu) x\| = \|(T - \mu)^\dagger x\|`, so $`T x = \mu x` exactly when
+$`T^\dagger x = \overline{\mu} x` ({forward}`IsStarNormal.adjoint_apply_eq_smul_iff`). Consequently
+the eigenspaces of $`T` are mutually orthogonal
+({forward}`IsStarNormal.orthogonalFamily_eigenspaces`), and the orthogonal complement of all of them
+is invariant under $`T`. Over $`\mathbb{C}`, the eigenspace of $`T` at $`\mu` is the joint
+eigenspace of its real part $`\mathfrak{R} T` at $`re \mu` and its imaginary part $`\mathfrak{I} T`
+at $`im \mu`. These facts need no finite dimensionality.
 
 ## Main results
 
-* `TauCeti.exists_orthonormalBasis_apply_eq_smul_of_pairwise_commute`: a common orthonormal
+* {forward}`TauCeti.exists_orthonormalBasis_apply_eq_smul_of_pairwise_commute`: a common orthonormal
   eigenbasis for any commuting family of normal operators.
 
-* `LinearMap.exists_orthonormalBasis_apply_eq_smul_of_isStarNormal`: **the spectral theorem for
-  normal operators**, a normal operator on a finite-dimensional complex inner product space has
+* {forward}`LinearMap.exists_orthonormalBasis_apply_eq_smul_of_isStarNormal`: *the spectral theorem
+  for normal operators*, a normal operator on a finite-dimensional complex inner product space has
   an orthonormal basis of eigenvectors, indexed by any finite type of the right cardinality.
 
-* `LinearMap.exists_orthonormalBasis_apply_eq_smul_of_map_eq_roots`: the spectral theorem with
-  a prescribed listing of the eigenvalues, the roots of the characteristic polynomial with
+* {forward}`LinearMap.exists_orthonormalBasis_apply_eq_smul_of_map_eq_roots`: the spectral theorem
+  with a prescribed listing of the eigenvalues, the roots of the characteristic polynomial with
   multiplicity.
 
-* `LinearMap.rootMultiplicity_charpoly_of_isStarNormal`: the algebraic multiplicity of an
+* {forward}`LinearMap.rootMultiplicity_charpoly_of_isStarNormal`: the algebraic multiplicity of an
   eigenvalue of a normal operator is its geometric multiplicity, since a normal operator is
-  semisimple (`LinearMap.isFinitelySemisimple_of_isStarNormal`).
+  semisimple ({forward}`LinearMap.isFinitelySemisimple_of_isStarNormal`).
 
-* `IsStarNormal.adjoint_apply_eq_smul_iff`: for a normal bounded operator `T`,
-  `T† x = conj μ • x ↔ T x = μ • x`.
+* {forward}`IsStarNormal.adjoint_apply_eq_smul_iff`: for a normal bounded operator $`T`,
+  $`T^\dagger x = \overline{\mu} \cdot x \iff T x = \mu \cdot x`.
 
-* `IsStarNormal.orthogonalFamily_eigenspaces` and `IsStarNormal.orthogonalFamily_iInf_eigenspaces`:
-  the eigenspaces of a normal bounded operator and the joint eigenspaces of a family of such
-  operators are mutually orthogonal.
+* {forward}`IsStarNormal.orthogonalFamily_eigenspaces` and
+  {forward}`IsStarNormal.orthogonalFamily_iInf_eigenspaces`: the eigenspaces of a normal bounded
+  operator and the joint eigenspaces of a family of such operators are mutually orthogonal.
 
 ## References
 
-* S. Axler, *Linear Algebra Done Right*, 3rd ed., Springer (2015), Theorem 7.24 (the complex
+* S. Axler, _Linear Algebra Done Right_, 3rd ed., Springer (2015), Theorem 7.24 (the complex
   spectral theorem).
 -/
 
@@ -86,8 +91,8 @@ section Normal
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] {T : E →L[𝕜] E}
 
-/-- A vector is an eigenvector of the adjoint of a normal operator `T` with eigenvalue `conj μ`
-exactly when it is an eigenvector of `T` with eigenvalue `μ`. -/
+/-- A vector is an eigenvector of the adjoint of a normal operator {lean}`T` with eigenvalue
+{lean}`conj μ` exactly when it is an eigenvector of {lean}`T` with eigenvalue {lean}`μ`. -/
 theorem adjoint_apply_eq_smul_iff (hT : IsStarNormal T) (μ : 𝕜) (x : E) :
     adjoint T x = conj μ • x ↔ T x = μ • x := by
   have hN : IsStarNormal (T - μ • 1) :=
@@ -95,8 +100,8 @@ theorem adjoint_apply_eq_smul_iff (hT : IsStarNormal T) (μ : 𝕜) (x : E) :
   simpa [sub_eq_zero, ← star_eq_adjoint] using
     ContinuousLinearMap.IsStarNormal.adjoint_apply_eq_zero_iff hN x
 
-/-- The eigenspace of the adjoint of a normal operator at `conj μ` is the eigenspace of the
-operator at `μ`. -/
+/-- The eigenspace of the adjoint of a normal operator at {lean}`conj μ` is the eigenspace of the
+operator at {lean}`μ`. -/
 theorem eigenspace_adjoint (hT : IsStarNormal T) (μ : 𝕜) :
     eigenspace (adjoint T : Module.End 𝕜 E) (conj μ) = eigenspace (T : Module.End 𝕜 E) μ := by
   ext x
@@ -143,8 +148,8 @@ section Complex
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   {T : E →L[ℂ] E}
 
-/-- The eigenspace of a normal operator at `μ` is the joint eigenspace of its real part at
-`re μ` and its imaginary part at `im μ`. -/
+/-- The eigenspace of a normal operator at {lean}`μ` is the joint eigenspace of its real part at
+$`re \mu` and its imaginary part at $`im \mu`. -/
 theorem eigenspace_eq_eigenspace_realPart_inf_eigenspace_imaginaryPart (hT : IsStarNormal T)
     (μ : ℂ) :
     eigenspace (T : Module.End ℂ E) μ =
@@ -180,10 +185,10 @@ variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 namespace LinearMap
 
-/-- On a joint eigenspace of the real and imaginary parts of `T`, where `ℜ T` acts by `a` and
-`ℑ T` by `b`, the operator `T` acts by `a + i b`. Normality is not needed here; finite
-dimensionality only enters because the adjoint, hence `ℜ T` and `ℑ T`, is defined on
-finite-dimensional spaces. -/
+/-- On a joint eigenspace of the real and imaginary parts of {lean}`T`, where {lean}`ℜ T` acts by
+{lean}`a` and {lean}`ℑ T` by {lean}`b`, the operator {lean}`T` acts by $`a + i b`. Normality is not
+needed here; finite dimensionality only enters because the adjoint, hence {lean}`ℜ T` and
+{lean}`ℑ T`, is defined on finite-dimensional spaces. -/
 theorem apply_eq_smul_of_mem_eigenspace_realPart_imaginaryPart (T : E →ₗ[ℂ] E)
     {a b : ℂ} {v : E} (ha : v ∈ eigenspace (ℜ T : E →ₗ[ℂ] E) a)
     (hb : v ∈ eigenspace (ℑ T : E →ₗ[ℂ] E) b) :
@@ -206,8 +211,8 @@ theorem star_right_of_isStarNormal {T S : E →ₗ[ℂ] E} [IsStarNormal S]
   rw [← toContinuousLinearMap_star] at hs
   exact hs.of_map (Module.End.toContinuousLinearMap (𝕜 := ℂ) E).injective
 
-/-- If `T` is normal and commutes with `S`, then the real and imaginary parts of `T` and `S`
-commute in all four combinations. -/
+/-- If {lean}`T` is normal and commutes with {lean}`S`, then the real and imaginary parts of
+{lean}`T` and {lean}`S` commute in all four combinations. -/
 theorem realPart_imaginaryPart_of_isStarNormal {T S : E →ₗ[ℂ] E}
     [IsStarNormal T] (h : Commute T S) :
     Commute (ℜ T : E →ₗ[ℂ] E) (ℜ S : E →ₗ[ℂ] E) ∧
@@ -265,7 +270,7 @@ end TauCeti
 
 namespace LinearMap
 
-/-- **The spectral theorem for normal operators.** A normal operator on a finite-dimensional
+/-- *The spectral theorem for normal operators.* A normal operator on a finite-dimensional
 complex inner product space has an orthonormal basis of eigenvectors. The basis may be indexed by
 any finite type whose cardinality is the dimension of the space. -/
 theorem exists_orthonormalBasis_apply_eq_smul_of_isStarNormal (T : E →ₗ[ℂ] E) [IsStarNormal T]
@@ -298,10 +303,10 @@ end LinearMap
 
 namespace LinearMap
 
-/-- **The spectral theorem for normal operators, with a prescribed listing of the eigenvalues.**
-If `α : ι → ℂ` lists the roots of the characteristic polynomial of a normal operator `T`, with
-multiplicity, then `T` has an orthonormal basis `b` of eigenvectors indexed by `ι` with
-`T (b i) = α i • b i`. -/
+/-- *The spectral theorem for normal operators, with a prescribed listing of the eigenvalues.* If
+$`\alpha : \iota \to \mathbb{C}` lists the roots of the characteristic polynomial of a normal
+operator {lean}`T`, with multiplicity, then {lean}`T` has an orthonormal basis $`b` of eigenvectors
+indexed by {lean}`ι` with $`T(b(i)) = \alpha(i) \cdot b(i)`. -/
 theorem exists_orthonormalBasis_apply_eq_smul_of_map_eq_roots (T : E →ₗ[ℂ] E) [IsStarNormal T]
     {ι : Type*} [Fintype ι] {α : ι → ℂ}
     (hα : Multiset.map α Finset.univ.val = T.charpoly.roots) :

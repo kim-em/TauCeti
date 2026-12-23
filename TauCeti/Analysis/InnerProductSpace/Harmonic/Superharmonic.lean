@@ -13,43 +13,55 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic
 import TauCeti.Topology.Instances.EReal
 import TauCeti.Topology.Instances.EReal.Affine
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superharmonic functions and their envelopes
 
-A superharmonic function can have poles of value `⊤`. We use `EReal` and test the mean
-inequality against continuous minorants on closed balls. This avoids any integrability
-assumption on the function. The requirement that each connected component contain a finite
-point rules out entire components of poles.
+A superharmonic function can have poles of value {lean}`(⊤ : EReal)`. We use {name}`EReal` and test
+the mean inequality against continuous minorants on closed balls. This avoids any integrability
+assumption on the function. The requirement that each connected component contain a finite point
+rules out entire components of poles.
 
-* `IsSuperharmonicOn.tendsto_ballMean` recovers the function pointwise from its ball means,
-  including at poles.
-* `IsSuperharmonicOn.le_of_ae_le` and `IsSuperharmonicOn.eqOn_of_ae_eq`: on an open set, a
-  superharmonic function is determined by its almost-everywhere class. It dominates at every
-  point each lower semicontinuous function that it dominates almost everywhere, so two
+* {forward (full := TauCeti.IsSuperharmonicOn.tendsto_ballMean)}`IsSuperharmonicOn.tendsto_ballMean`
+  recovers the function pointwise from its ball means, including at poles.
+* {forward (full := TauCeti.IsSuperharmonicOn.le_of_ae_le)}`IsSuperharmonicOn.le_of_ae_le` and
+  {forward (full := TauCeti.IsSuperharmonicOn.eqOn_of_ae_eq)}`IsSuperharmonicOn.eqOn_of_ae_eq`: on
+  an open set, a superharmonic function is determined by its almost-everywhere class. It dominates
+  at every point each lower semicontinuous function that it dominates almost everywhere, so two
   superharmonic functions equal almost everywhere are equal.
-* `IsSuperharmonicOn.inf` and `IsSuperharmonicOn.iSup_of_directed` give stability under
-  minima and increasing limits, with the component condition imposed on the limit.
-* `IsSuperharmonicOn.comp_add_smul`: for Haar measure on a finite-dimensional real normed
-  space, superharmonicity is invariant under the homotheties `y ↦ c + t • y`, `t ≠ 0`.
-* `IsSuperharmonicOn.lscRegularization_iInf` gives the superharmonic lower envelope of a
-  nonempty family locally uniformly bounded below. This is the operation used in balayage,
-  where the raw infimum may fail to be lower semicontinuous.
-* `IsSuperharmonicOn.locallyIntegrableOn` and `IsSuperharmonicOn.ae_ne_top`: on an open set a
-  superharmonic function has locally integrable real part and its poles form a null set.
+* {forward (full := TauCeti.IsSuperharmonicOn.inf)}`IsSuperharmonicOn.inf` and
+  {forward (full := TauCeti.IsSuperharmonicOn.iSup_of_directed)}`IsSuperharmonicOn.iSup_of_directed`
+  give stability under minima and increasing limits, with the component condition imposed on the
+  limit.
+* {forward (full := TauCeti.IsSuperharmonicOn.comp_add_smul)}`IsSuperharmonicOn.comp_add_smul`: for
+  Haar measure on a finite-dimensional real normed space, superharmonicity is invariant under the
+  homotheties $`y \mapsto c + t \cdot y`, $`t \ne 0`.
+* {forward (full := TauCeti.IsSuperharmonicOn.lscRegularization_iInf)}`IsSuperharmonicOn.lscRegularization_iInf`
+  gives the superharmonic lower envelope of a nonempty family locally uniformly bounded below. This
+  is the operation used in balayage, where the raw infimum may fail to be lower semicontinuous.
+* {forward (full := TauCeti.IsSuperharmonicOn.locallyIntegrableOn)}`IsSuperharmonicOn.locallyIntegrableOn`
+  and {forward (full := TauCeti.IsSuperharmonicOn.ae_ne_top)}`IsSuperharmonicOn.ae_ne_top`: on an
+  open set a superharmonic function has locally integrable real part and its poles form a null set.
   Consequently its ball means are ordinary Lebesgue averages
-  (`IsSuperharmonicOn.ballMean_eq_setAverage_toReal`), so it satisfies the super-mean-value
-  inequality for those averages (`IsSuperharmonicOn.setAverage_toReal_le`), and its real part
-  satisfies it at almost every point (`IsSuperharmonicOn.ae_setAverage_toReal_le`). Since these
-  averages add, the sum of two superharmonic functions on an open set is superharmonic
-  (`IsSuperharmonicOn.add`).
-* `IsSuperharmonicOn.mono`: superharmonicity on an open set passes to every open subset, because
-  the poles are too few to fill a connected component of the subset.
-* `IsSuperharmonicOn.sub_harmonicOnNhd`: subtracting a harmonic function preserves
-  superharmonicity, by the mean-value property of the harmonic function.
-* `IsOpen.not_isSuperharmonicOn_indicator_top` shows that the function equal to `⊤` on an open
-  set and to `0` off it is not superharmonic near the frontier of that set, because ball means do
-  not discard poles.
+  ({forward (full := TauCeti.IsSuperharmonicOn.ballMean_eq_setAverage_toReal)}`IsSuperharmonicOn.ballMean_eq_setAverage_toReal`),
+  so it satisfies the super-mean-value inequality for those averages
+  ({forward (full := TauCeti.IsSuperharmonicOn.setAverage_toReal_le)}`IsSuperharmonicOn.setAverage_toReal_le`),
+  and its real part satisfies it at almost every point
+  ({forward (full := TauCeti.IsSuperharmonicOn.ae_setAverage_toReal_le)}`IsSuperharmonicOn.ae_setAverage_toReal_le`).
+  Since these averages add, the sum of two superharmonic functions on an open set is superharmonic
+  ({forward (full := TauCeti.IsSuperharmonicOn.add)}`IsSuperharmonicOn.add`).
+* {forward (full := TauCeti.IsSuperharmonicOn.mono)}`IsSuperharmonicOn.mono`: superharmonicity on an
+  open set passes to every open subset, because the poles are too few to fill a connected component
+  of the subset.
+* {forward (full := TauCeti.IsSuperharmonicOn.sub_harmonicOnNhd)}`IsSuperharmonicOn.sub_harmonicOnNhd`:
+  subtracting a harmonic function preserves superharmonicity, by the mean-value property of the
+  harmonic function.
+* {forward}`IsOpen.not_isSuperharmonicOn_indicator_top` shows that the function equal to
+  {lean}`(⊤ : EReal)` on an open set and to $`0` off it is not superharmonic near the frontier of
+  that set, because ball means do not discard poles.
 
 The definition and the order operations make sense for general metric measure spaces.
 For lower envelopes we use translation invariance of Haar measure to move ball means
@@ -67,9 +79,9 @@ section Metric
 variable {E : Type*} [MetricSpace E] [MeasurableSpace E] {μ : Measure E}
   {Ω : Set E} {s t : E → EReal} {x : E} {r : ℝ}
 
-/-- An extended-real superharmonic function on `Ω` is lower semicontinuous, never `⊥`,
-dominates its ball means, and is finite somewhere on each connected component of `Ω`.
-The measure defaults to volume. -/
+/-- An extended-real superharmonic function on {lean}`Ω` is lower semicontinuous, never
+{lean}`(⊥ : EReal)`, dominates its ball means, and is finite somewhere on each connected component
+of {lean}`Ω`. The measure defaults to volume. -/
 structure IsSuperharmonicOn (s : E → EReal) (Ω : Set E) (μ : Measure E := by volume_tac) :
     Prop where
   /-- Lower semicontinuity relative to the domain. -/
@@ -254,11 +266,11 @@ theorem IsSuperharmonicOn.eqOn_of_ae_eq [μ.IsOpenPosMeasure] (hs : IsSuperharmo
     (hs.le_of_ae_le hΩ ht.lowerSemicontinuousOn h.symm.le x hx)
 
 omit [ProperSpace E] [IsFiniteMeasureOnCompacts μ] in
-/-- The function equal to `⊤` on an open set `U` and to `0` off it is lower semicontinuous and
-never `⊥`, yet it is not superharmonic on any set that is a neighbourhood of a frontier point
-`x` of `U`: its means over all sufficiently small balls about `x` are `⊤`, which exceeds its
-value `0` at `x`.
-Averaging after replacing `⊤` by `0` would give the mean `0` there instead and admit it. -/
+/-- The function equal to {lean}`(⊤ : EReal)` on an open set {lean}`U` and to $`0` off it is lower
+semicontinuous and never {lean}`(⊥ : EReal)`, yet it is not superharmonic on any set that is a
+neighbourhood of a frontier point {lean}`x` of {lean}`U`: its means over all sufficiently small
+balls about {lean}`x` are {lean}`(⊤ : EReal)`, which exceeds its value $`0` at {lean}`x`. Averaging
+after replacing {lean}`(⊤ : EReal)` by $`0` would give the mean $`0` there instead and admit it. -/
 theorem _root_.IsOpen.not_isSuperharmonicOn_indicator_top [IsLocallyFiniteMeasure μ]
     [μ.IsOpenPosMeasure] {U : Set E} (hU : IsOpen U) (hx : Ω ∈ 𝓝 x) (hxU : x ∈ frontier U) :
     ¬ IsSuperharmonicOn (U.indicator fun _ ↦ ⊤) Ω μ := by
@@ -284,9 +296,9 @@ section Homothety
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Set E} {s : E → EReal}
 
-/-- **Superharmonicity is invariant under homotheties.** For an additive Haar measure and `t ≠ 0`,
-if `s` is superharmonic on `Ω`, then `y ↦ s (c + t • y)` is superharmonic on the preimage of `Ω`
-under `y ↦ c + t • y`. -/
+/-- *Superharmonicity is invariant under homotheties.* For an additive Haar measure and $`t \ne 0`,
+if {lean}`s` is superharmonic on {lean}`Ω`, then $`y \mapsto s (c + t \cdot y)` is superharmonic on
+the preimage of {lean}`Ω` under $`y \mapsto c + t \cdot y`. -/
 theorem IsSuperharmonicOn.comp_add_smul (hs : IsSuperharmonicOn s Ω μ) (c : E) {t : ℝ}
     (ht : t ≠ 0) :
     IsSuperharmonicOn (fun y ↦ s (c + t • y)) ((fun y ↦ c + t • y) ⁻¹' Ω) μ where
@@ -315,7 +327,7 @@ end Homothety
 
 section Integrability
 
-/-! ### Local integrability -/
+/-! ## Local integrability -/
 
 variable {E : Type*} [MetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E] [ProperSpace E]
   {μ : Measure E} [IsFiniteMeasureOnCompacts μ] {Ω : Set E} {s : E → EReal} {x : E} {r : ℝ}
@@ -367,8 +379,8 @@ private theorem IsSuperharmonicOn.exists_mem_ball_ne_top (hs : IsSuperharmonicOn
   rw [dist_comm]
   linarith
 
-/-- **Local integrability.** A superharmonic function on an open set has locally integrable real
-part there. See Demailly, *Complex Analytic and Differential Geometry*, Chapter I, Theorem 4.17,
+/-- *Local integrability.* A superharmonic function on an open set has locally integrable real
+part there. See Demailly, _Complex Analytic and Differential Geometry_, Chapter I, Theorem 4.17,
 for subharmonic functions. -/
 theorem IsSuperharmonicOn.locallyIntegrableOn (hs : IsSuperharmonicOn s Ω μ) (hΩ : IsOpen Ω) :
     LocallyIntegrableOn (fun y ↦ (s y).toReal) Ω μ := fun x hx ↦ by
@@ -397,7 +409,7 @@ private theorem IsSuperharmonicOn.integrableOn_ball_and_ae_ne_top (hs : IsSuperh
       (isCompact_closedBall x r)).mono_set ball_subset_closedBall,
     ae_restrict_of_ae_restrict_of_subset (ball_subset_closedBall.trans hsub) (hs.ae_ne_top hΩ)⟩
 
-/-- **Restriction to an open subset.** A superharmonic function on an open set is superharmonic
+/-- *Restriction to an open subset.* A superharmonic function on an open set is superharmonic
 on every open subset. Its poles form a null set, so every connected component of the subset, being
 open and nonempty, contains a point where the function is finite. -/
 theorem IsSuperharmonicOn.mono [LocallyConnectedSpace E] {V : Set E}
@@ -422,17 +434,18 @@ theorem IsSuperharmonicOn.ballMean_eq_setAverage_toReal (hs : IsSuperharmonicOn 
     (fun y hy ↦ hs.ne_bot y (hsub hy))
     (ne_top_of_le_ne_top (EReal.coe_ne_top _) (ballMean_le_setAverage_toReal hint hae))
 
-/-- **Super-mean-value inequality for Lebesgue averages.** A superharmonic function on an open
-set dominates the average of its real part over every open ball `ball x r` whose closed ball
-`closedBall x r` lies in the set. -/
+/-- *Super-mean-value inequality for Lebesgue averages.* A superharmonic function on an open
+set dominates the average of its real part over every open ball {lean}`ball x r` whose closed ball
+{lean}`closedBall x r` lies in the set. -/
 theorem IsSuperharmonicOn.setAverage_toReal_le (hs : IsSuperharmonicOn s Ω μ) (hΩ : IsOpen Ω)
     (hr : 0 < r) (hsub : closedBall x r ⊆ Ω) :
     ((⨍ y in ball x r, (s y).toReal ∂μ : ℝ) : EReal) ≤ s x :=
   (hs.ballMean_eq_setAverage_toReal hΩ hsub).symm.trans_le (hs.ballMean_le hr hsub)
 
-/-- **The real part has the super-mean-value property almost everywhere.** For a superharmonic
-function on an open set, at almost every point `x` of the set, which is not a pole, the real part
-dominates its average over every open ball `ball x r` whose closed ball lies in the set. -/
+/-- *The real part has the super-mean-value property almost everywhere.* For a superharmonic
+function on an open set, at almost every point $`x` of the set, which is not a pole, the real part
+dominates its average over every open ball $`\operatorname{ball}(x, r)` whose closed ball lies in
+the set. -/
 theorem IsSuperharmonicOn.ae_setAverage_toReal_le (hs : IsSuperharmonicOn s Ω μ)
     (hΩ : IsOpen Ω) :
     ∀ᵐ x ∂μ, x ∈ Ω → ∀ r, 0 < r → closedBall x r ⊆ Ω →
@@ -441,7 +454,7 @@ theorem IsSuperharmonicOn.ae_setAverage_toReal_le (hs : IsSuperharmonicOn s Ω �
   rw [← EReal.coe_le_coe_iff, EReal.coe_toReal (hx hxΩ) (hs.ne_bot x hxΩ)]
   exact hs.setAverage_toReal_le hΩ hr hsub
 
-/-- **The sum of two superharmonic functions is superharmonic** on an open set `Ω` in a locally
+/-- *The sum of two superharmonic functions is superharmonic* on an open set {lean}`Ω` in a locally
 connected space. -/
 theorem IsSuperharmonicOn.add [LocallyConnectedSpace E] {t : E → EReal}
     (hs : IsSuperharmonicOn s Ω μ) (ht : IsSuperharmonicOn t Ω μ) (hΩ : IsOpen Ω) :
@@ -476,9 +489,9 @@ theorem IsSuperharmonicOn.add [LocallyConnectedSpace E] {t : E → EReal}
 
 end Integrability
 
-/-- The function equal to `⊤` on the open unit ball and to `0` outside it is not superharmonic
-on the whole space: it fails the super-mean-value inequality at every point of the unit
-sphere. -/
+/-- The function equal to {lean}`(⊤ : EReal)` on the open unit ball and to $`0` outside it is not
+superharmonic on the whole space: it fails the super-mean-value inequality at every point of the
+unit sphere. -/
 theorem not_isSuperharmonicOn_indicator_ball_top {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Nontrivial E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {μ : Measure E} [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] :
@@ -539,7 +552,7 @@ theorem ballMean_lscRegularization_le (hΩ : IsOpen Ω)
     (closedBall_subset_closedBall' (by linarith [mem_ball.1 hz] : r + dist z x ≤ R)).trans hsub'
   exact (ballMean_mono fun y _ ↦ lscRegularization_le u y).trans (hu hr hz')
 
-/-- **Lower envelope theorem.** For a nonempty family of superharmonic functions locally
+/-- *Lower envelope theorem.* For a nonempty family of superharmonic functions locally
 uniformly bounded below on an open set, the lower semicontinuous regularization of the
 pointwise infimum is superharmonic there. It is finite somewhere on each component because
 it lies below every member of the family. -/

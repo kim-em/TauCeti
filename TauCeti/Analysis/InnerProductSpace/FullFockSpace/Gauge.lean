@@ -19,7 +19,8 @@ set_option doc.verso true
 Given an inner product space $`H` over $`\mathbb{k}` ($`\mathbb{R}` or $`\mathbb{C}`) and a bounded
 operator $`T`, a continuous $`\mathbb{k}`-linear map from $`H` to $`H`, the _free_ (or _left_)
 _gauge_ (_conservation_) operator {forward}`ContinuousLinearMap.gauge` of $`T` ($`\Lambda(T)`) on
-`FullFockSpace 𝕜 H` kills the vacuum vector ($`\Lambda(T)(\operatorname{vacuum}) = 0`) and acts as
+the full Fock space {name (full := TauCeti.FullFockSpace)}`FullFockSpace` of $`H` over $`\mathbb{k}`
+kills the vacuum vector ($`\Lambda(T)(\operatorname{vacuum}) = 0`) and acts as
 $`T \otimes id` on the first (leftmost) tensor factor of each positive completed tensor grade:
 $`\Lambda(T)(\operatorname{creation}_{\mathbb{k}}(h, x)) = \operatorname{creation}_{\mathbb{k}}(T(h), x)`.
 
@@ -30,8 +31,8 @@ $`\operatorname{annihilation}_{\mathbb{k}}(h) \circ (\Lambda(T) \circ \operatorn
 
 ## Main definitions
 
-* {forward}`ContinuousLinearMap.gauge`: the bounded free gauge operator $`\Lambda(T)` on
-  `FullFockSpace 𝕜 H`.
+* {forward}`ContinuousLinearMap.gauge`: the bounded free gauge operator $`\Lambda(T)` on the full
+  Fock space {name (full := TauCeti.FullFockSpace)}`FullFockSpace` of $`H` over $`\mathbb{k}`.
 * {forward}`TauCeti.FullFockSpace.gaugeₗᵢ`: the bundled linear isometric embedding
   $`T \mapsto \Lambda(T)`.
 

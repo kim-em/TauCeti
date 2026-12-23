@@ -7,50 +7,56 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.SchurHorn
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The von Neumann trace inequality and the Hoffman–Wielandt inequality
 
-Let `T` and `S` be symmetric endomorphisms of an `n`-dimensional inner product space over `ℝ` or
-`ℂ`, with eigenvalues `λ₀ ≥ ⋯ ≥ λₙ₋₁` and `μ₀ ≥ ⋯ ≥ μₙ₋₁` listed in decreasing order.
+Let $`T` and $`S` be symmetric endomorphisms of an $`n`-dimensional inner product space over
+$`\mathbb{R}` or $`\mathbb{C}`, with eigenvalues $`\lambda_0 \ge \cdots \ge \lambda_{n-1}` and
+$`\mu_0 \ge \cdots \ge \mu_{n-1}` listed in decreasing order.
 
-The diagonal `dₖ = Re⟪S eₖ, eₖ⟫` of `S` in an orthonormal basis `(eₖ)` is the image of the
-spectrum `μ` under the doubly stochastic Schur weight matrix of `(eₖ)` and an eigenbasis of `S`.
-Doubly stochastic averaging cannot increase a sorted pairing, so for every decreasing weight
-sequence `c`,
+The diagonal $`d_k = \operatorname{Re}\langle S e_k, e_k\rangle` of $`S` in an orthonormal basis
+$`(e_k)` is the image of the spectrum $`\mu` under the doubly stochastic Schur weight matrix of
+$`(e_k)` and an eigenbasis of $`S`. Doubly stochastic averaging cannot increase a sorted pairing, so
+for every decreasing weight sequence $`c`,
 
-`∑ₖ cₖ dₖ ≤ ∑ₖ cₖ μₖ`
+$`\sum_k c_k d_k \le \sum_k c_k \mu_k`
 
-(`LinearMap.IsSymmetric.sum_mul_re_inner_apply_self_le_sum_mul_eigenvalues`, in the Schur–Horn
+({name}`LinearMap.IsSymmetric.sum_mul_re_inner_apply_self_le_sum_mul_eigenvalues`, in the Schur–Horn
 file).
 
-Taking `(eₖ)` to be an eigenbasis of `T` and `c = λ` gives the **von Neumann trace inequality**
-`Re tr (T S) ≤ ∑ᵢ λᵢ μᵢ`.
+Taking $`(e_k)` to be an eigenbasis of $`T` and $`c = \lambda` gives the *von Neumann trace
+inequality* $`\operatorname{Re} \operatorname{tr}(T S) \le \sum_i \lambda_i \mu_i`.
 
-Expanding `∑ₖ ‖(T - S) eₖ‖² = ∑ᵢ λᵢ² - 2 Re tr (T S) + ∑ᵢ μᵢ²` then gives the
-**Hoffman–Wielandt inequality**: the squared Euclidean distance between the sorted spectra is at
-most the squared Frobenius distance between the operators,
+Expanding
+$`\sum_k \|(T - S) e_k\|^2 = \sum_i \lambda_i^2 - 2 \operatorname{Re} \operatorname{tr}(T S) + \sum_i \mu_i^2`
+then gives the *Hoffman–Wielandt inequality*: the squared Euclidean distance between the sorted
+spectra is at most the squared Frobenius distance between the operators,
 
-`∑ᵢ (λᵢ - μᵢ)² ≤ ∑ₖ ‖T eₖ - S eₖ‖²`,
+$`\sum_i (\lambda_i - \mu_i)^2 \le \sum_k \|T e_k - S e_k\|^2`,
 
-for every orthonormal basis `(eₖ)`.
+for every orthonormal basis $`(e_k)`.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.sum_eigenvalues_mul_re_inner_apply_self_le`: for `e` an eigenbasis of
-  `T`, `∑ₖ λₖ Re⟪S eₖ, eₖ⟫ ≤ ∑ₖ λₖ μₖ`.
-* `LinearMap.IsSymmetric.re_trace_comp_le_sum_eigenvalues_mul_eigenvalues`: the von Neumann trace
-  inequality `Re tr (T S) ≤ ∑ᵢ λᵢ μᵢ`.
-* `LinearMap.IsSymmetric.sum_sq_eigenvalues_sub_le_sum_sq_norm_apply`: the Hoffman–Wielandt
-  inequality `∑ᵢ (λᵢ - μᵢ)² ≤ ∑ₖ ‖T eₖ - S eₖ‖²`.
+* {forward}`LinearMap.IsSymmetric.sum_eigenvalues_mul_re_inner_apply_self_le`: for $`e` an
+  eigenbasis of $`T`,
+  $`\sum_k \lambda_k \operatorname{Re}\langle S e_k, e_k\rangle \le \sum_k \lambda_k \mu_k`.
+* {forward}`LinearMap.IsSymmetric.re_trace_comp_le_sum_eigenvalues_mul_eigenvalues`: the von Neumann
+  trace inequality $`\operatorname{Re} \operatorname{tr}(T S) \le \sum_i \lambda_i \mu_i`.
+* {forward}`LinearMap.IsSymmetric.sum_sq_eigenvalues_sub_le_sum_sq_norm_apply`: the Hoffman–Wielandt
+  inequality $`\sum_i (\lambda_i - \mu_i)^2 \le \sum_k \|T e_k - S e_k\|^2`.
 
 ## References
 
-* J. von Neumann, *Some matrix-inequalities and metrization of matric-space*, Tomsk Univ. Rev. **1**
+* J. von Neumann, _Some matrix-inequalities and metrization of matric-space_, Tomsk Univ. Rev. *1*
   (1937), 286–300.
-* A. J. Hoffman, H. W. Wielandt, *The variation of the spectrum of a normal matrix*, Duke Math. J.
-  **20** (1953), 37–39.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VI.4.
+* A. J. Hoffman, H. W. Wielandt, _The variation of the spectrum of a normal matrix_, Duke Math. J.
+  *20* (1953), 37–39.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VI.4.
 -/
 
 public section
@@ -63,9 +69,9 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] [Fintype ι] {T S : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **The von Neumann trace core.** For symmetric `T` and `S`, pairing the eigenvalues of `T`
-with the diagonal of `S` in an eigenbasis of `T` gives at most the sorted pairing
-`∑ᵢ λᵢ(T) λᵢ(S)` of the two spectra. -/
+/-- *The von Neumann trace core.* For symmetric {lean}`T` and {lean}`S`, pairing the eigenvalues of
+{lean}`T` with the diagonal of {lean}`S` in an eigenbasis of {lean}`T` gives at most the sorted
+pairing $`\sum_i \lambda_i(T) \lambda_i(S)` of the two spectra. -/
 theorem sum_eigenvalues_mul_re_inner_apply_self_le (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) :
     ∑ k, hT.eigenvalues hn k *
@@ -73,8 +79,9 @@ theorem sum_eigenvalues_mul_re_inner_apply_self_le (hT : T.IsSymmetric) (hS : S.
       ∑ i, hT.eigenvalues hn i * hS.eigenvalues hn i :=
   hS.sum_mul_re_inner_apply_self_le_sum_mul_eigenvalues hn _ (hT.eigenvalues_antitone hn)
 
-/-- **The von Neumann trace inequality.** For symmetric `T` and `S` with eigenvalues listed in
-decreasing order, `Re tr (T S) ≤ ∑ᵢ λᵢ(T) λᵢ(S)`. -/
+/-- *The von Neumann trace inequality.* For symmetric {lean}`T` and {lean}`S` with eigenvalues
+listed in decreasing order,
+$`\operatorname{Re} \operatorname{tr}(T S) \le \sum_i \lambda_i(T) \lambda_i(S)`. -/
 theorem re_trace_comp_le_sum_eigenvalues_mul_eigenvalues (hT : T.IsSymmetric)
     (hS : S.IsSymmetric) (hn : finrank 𝕜 E = n) :
     RCLike.re (trace 𝕜 E (T ∘ₗ S)) ≤ ∑ i, hT.eigenvalues hn i * hS.eigenvalues hn i := by
@@ -85,9 +92,11 @@ theorem re_trace_comp_le_sum_eigenvalues_mul_eigenvalues (hT : T.IsSymmetric)
   rw [comp_apply, ← hT, inner_re_symm (𝕜 := 𝕜) (S _)]
   simp [hT.apply_eigenvectorBasis, inner_smul_left]
 
-/-- **The Hoffman–Wielandt inequality.** For symmetric `T` and `S` with eigenvalues listed in
-decreasing order and every orthonormal basis `e`, the squared Euclidean distance between the two
-spectra is at most the squared Frobenius distance `∑ₖ ‖T eₖ - S eₖ‖²` between the operators. -/
+/-- *The Hoffman–Wielandt inequality.* For symmetric {lean}`T` and {lean}`S` with eigenvalues listed
+in decreasing order and every orthonormal basis {lean}`e`, the squared Euclidean distance between
+the two spectra is at most the squared Frobenius distance $`\sum_k \|T e_k - S e_k\|^2` between the
+operators.
+-/
 theorem sum_sq_eigenvalues_sub_le_sum_sq_norm_apply (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) (e : OrthonormalBasis ι 𝕜 E) :
     ∑ i, (hT.eigenvalues hn i - hS.eigenvalues hn i) ^ 2 ≤ ∑ k, ‖T (e k) - S (e k)‖ ^ 2 := by

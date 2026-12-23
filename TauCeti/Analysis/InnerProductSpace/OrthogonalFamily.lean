@@ -11,54 +11,67 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import Mathlib.Order.SuccPred.Int
 import Mathlib.Order.Filter.AtTopBot.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal families from orthogonal vectors
 
-The squared norm of a finite sum of pairwise orthogonal vectors is the sum of their squared
-norms, `‖∑ i ∈ s, v i‖² = ∑ i ∈ s, ‖v i‖²`, and passing to the limit gives the same identity for a
-convergent series of pairwise orthogonal vectors. Both hold in a seminormed inner product space.
-Without orthogonality, `‖∑ i ∈ s, v i‖²` is the real part of `∑ i ∈ s, ∑ j ∈ s, ⟪v i, v j⟫`
-(`TauCeti.norm_sum_sq_eq_re_sum_inner`); the Hadamard-pairing Gram bounds use this identity.
-Splitting off the diagonal, it is `∑ i ∈ s, ‖v i‖²` plus the real parts of `⟪v i, v j⟫` over
-ordered pairs of distinct indices (`TauCeti.norm_sum_sq_eq_sum_norm_sq_add_sum_offDiag`), from
-which the orthogonal case follows.
+The squared norm of a finite sum of pairwise orthogonal vectors is the sum of their squared norms,
+$`\|\sum_{i \in s} v(i)\|^2 = \sum_{i \in s} \|v(i)\|^2`, and passing to the limit gives the same
+identity for a convergent series of pairwise orthogonal vectors. Both hold in a seminormed inner
+product space. Without orthogonality, $`\|\sum_{i \in s} v(i)\|^2` is the real part of
+$`\sum_{i \in s} \sum_{j \in s} \langle v(i), v(j) \rangle`
+({forward}`TauCeti.norm_sum_sq_eq_re_sum_inner`); the Hadamard-pairing Gram bounds use this
+identity. Splitting off the diagonal, it is $`\sum_{i \in s} \|v(i)\|^2` plus the real parts of
+$`\langle v(i), v(j) \rangle` over ordered pairs of distinct indices
+({forward}`TauCeti.norm_sum_sq_eq_sum_norm_sq_add_sum_offDiag`), from which the orthogonal case
+follows.
 
-Vectors are pairwise orthogonal exactly when their spans form an `OrthogonalFamily`
-(`orthogonalFamily_span_singleton_iff`); this equivalence also holds in a seminormed inner product
-space. When the space is normed, it allows orthogonal-series results for subspaces to apply
-directly to a vector family, including one with zero terms: the span of a zero vector is the zero
-subspace. The normed hypothesis is needed there because Mathlib's `OrthogonalFamily` lemmas ask
-each subspace to be a `NormedAddCommGroup`, which a cyclic span is only when the space is normed.
+Vectors are pairwise orthogonal exactly when their spans form an {name}`OrthogonalFamily`
+({forward (full := TauCeti.orthogonalFamily_span_singleton_iff)}`orthogonalFamily_span_singleton_iff`);
+this equivalence also holds in a seminormed inner product space. When the space is normed, it allows
+orthogonal-series results for subspaces to apply directly to a vector family, including one with
+zero terms: the span of a zero vector is the zero subspace. The normed hypothesis is needed there
+because Mathlib's {name}`OrthogonalFamily` lemmas ask each subspace to be a
+{name}`NormedAddCommGroup`, which a cyclic span is only when the space is normed.
 
 For the vectors themselves, completeness is enough: finite Pythagoras gives
-`summable_iff_summable_norm_sq_of_pairwise_inner_eq_zero`, the summability criterion in terms of
-squared norms, without requiring the seminorm to separate points; rescaling the vectors keeps
-them pairwise orthogonal (`TauCeti.pairwise_inner_smul_eq_zero`). Dominated convergence of the
-coefficients then gives convergence of the sums `∑ᵢ a t i • v i`
-(`TauCeti.tendsto_tsum_smul_of_pairwise_inner_eq_zero`).
+{forward (full := TauCeti.summable_iff_summable_norm_sq_of_pairwise_inner_eq_zero)}`summable_iff_summable_norm_sq_of_pairwise_inner_eq_zero`,
+the summability criterion in terms of squared norms, without requiring the seminorm to separate
+points; rescaling the vectors keeps them pairwise orthogonal
+({forward}`TauCeti.pairwise_inner_smul_eq_zero`). Dominated convergence of the coefficients then
+gives convergence of the sums $`\sum_i a(t, i) \cdot v(i)`
+({forward}`TauCeti.tendsto_tsum_smul_of_pairwise_inner_eq_zero`).
 
 Normalizing the nonzero vectors of a pairwise orthogonal family gives an orthonormal family.
-Bessel's inequality for that family reads `∑ i ∈ s, ‖⟪v i, x⟫‖² / ‖v i‖² ≤ ‖x‖²`
-(`TauCeti.sum_sq_norm_inner_div_le_of_pairwise_inner_eq_zero`), where zero vectors are allowed.
+Bessel's inequality for that family reads
+$`\sum_{i \in s} \|\langle v(i), x \rangle\|^2 / \|v(i)\|^2 \le \|x\|^2`
+({forward}`TauCeti.sum_sq_norm_inner_div_le_of_pairwise_inner_eq_zero`), where zero vectors are
+allowed.
 
-The residue classes modulo `L` give the almost-orthogonal version: if `⟪v i, v j⟫ = 0` whenever
-`i + L ≤ j`, then `‖∑ i ∈ s, v i‖² ≤ L ∑ i ∈ s, ‖v i‖²`
-(`TauCeti.norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero`). For a family with summable
-squared norms the series `∑ v i` then converges in a complete space
-(`TauCeti.summable_of_inner_eq_zero`), with `‖∑' i, v i‖² ≤ L ∑' i, ‖v i‖²`
-(`TauCeti.norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero`). These are stated for families
-indexed by `ℤ`; the `_nat` versions treat families indexed by `ℕ`. This is the form in which a
-decomposition into pieces with almost disjoint frequency supports, such as Littlewood–Paley
-blocks, is controlled in `L²`.
+The residue classes modulo $`L` give the almost-orthogonal version: if
+$`\langle v(i), v(j) \rangle = 0` whenever $`i + L \le j`, then
+$`\|\sum_{i \in s} v(i)\|^2 \le L \sum_{i \in s} \|v(i)\|^2`
+({forward}`TauCeti.norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero`). For a family with summable
+squared norms the series $`\sum v(i)` then converges in a complete space
+({forward}`TauCeti.summable_of_inner_eq_zero`), with $`\|\sum_i v(i)\|^2 \le L \sum_i \|v(i)\|^2`
+({forward}`TauCeti.norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero`). These are stated for
+families indexed by $`\mathbb{Z}`; the versions for families indexed by $`\mathbb{N}` are
+{forward}`TauCeti.norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero_nat`,
+{forward}`TauCeti.summable_of_inner_eq_zero_nat` and
+{forward}`TauCeti.norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero_nat`. This is the form in which
+a decomposition into pieces with almost disjoint frequency supports, such as Littlewood–Paley
+blocks, is controlled in $`L^2`.
 
-For a sequence `X : ℤ → E` whose increments `X j - X (j - 1)` are orthogonal to the preceding
-terms `X (j - 1)`, finite Pythagoras telescopes to
-`‖X b‖² = ‖X a‖² + ∑_{a < j ≤ b} ‖X j - X (j - 1)‖²`
-(`TauCeti.norm_sq_eq_norm_sq_add_sum_Ioc_of_inner_sub_eq_zero`). If `X` has limits `l` at `-∞` and
-`u` at `+∞`, the squared norms of all increments sum to `‖u‖² - ‖l‖²`
-(`TauCeti.hasSum_norm_sub_sq_of_inner_sub_eq_zero`); applied in `L²`, this is the norm identity
-for the differences of a square-integrable Hilbert-valued martingale.
+For a sequence $`X : \mathbb{Z} \to E` whose increments $`X(j) - X(j - 1)` are orthogonal to the
+preceding terms $`X(j - 1)`, finite Pythagoras telescopes to
+$`\|X(b)\|^2 = \|X(a)\|^2 + \sum_{a < j \le b} \|X(j) - X(j - 1)\|^2`
+({forward}`TauCeti.norm_sq_eq_norm_sq_add_sum_Ioc_of_inner_sub_eq_zero`). If $`X` has limits $`l` at
+$`-\infty` and $`u` at $`+\infty`, the squared norms of all increments sum to $`\|u\|^2 - \|l\|^2`
+({forward}`TauCeti.hasSum_norm_sub_sq_of_inner_sub_eq_zero`); applied in $`L^2`, this is the norm
+identity for the differences of a square-integrable Hilbert-valued martingale.
 -/
 
 public section
@@ -92,7 +105,7 @@ theorem norm_sum_sq_eq_sum_norm_sq_add_sum_offDiag (s : Finset ι) (v : ι → E
     Finset.sum_diag]
   simp only [inner_self_eq_norm_sq]
 
-/-- **Pythagoras for pairwise orthogonal vectors.** The squared norm of a finite sum of pairwise
+/-- *Pythagoras for pairwise orthogonal vectors.* The squared norm of a finite sum of pairwise
 orthogonal vectors is the sum of their squared norms. Only the vectors indexed by the finite set
 need to be pairwise orthogonal. -/
 theorem norm_sum_sq_eq_sum_norm_sq_of_pairwise_inner_eq_zero {v : ι → E} {s : Finset ι}
@@ -103,16 +116,16 @@ theorem norm_sum_sq_eq_sum_norm_sq_of_pairwise_inner_eq_zero {v : ι → E} {s :
   obtain ⟨h₁, h₂, hne⟩ := Finset.mem_offDiag.mp hp
   rw [hv h₁ h₂ hne, map_zero]
 
-/-- **Pythagoras for an orthogonal series.** If pairwise orthogonal vectors sum to `y`, then
-their squared norms sum to `‖y‖²`. -/
+/-- *Pythagoras for an orthogonal series.* If pairwise orthogonal vectors sum to {lean}`y`, then
+their squared norms sum to $`\|y\|^2`. -/
 theorem hasSum_norm_sq_of_pairwise_inner_eq_zero {v : ι → E}
     (hv : Pairwise fun i j ↦ ⟪v i, v j⟫_𝕜 = 0) {y : E} (hy : HasSum v y) :
     HasSum (fun i ↦ ‖v i‖ ^ 2) (‖y‖ ^ 2) :=
   ((Filter.Tendsto.norm hy).pow 2).congr fun _ ↦
     norm_sum_sq_eq_sum_norm_sq_of_pairwise_inner_eq_zero (hv.set_pairwise _)
 
-/-- In a complete seminormed inner product space, a pairwise orthogonal family `v` is summable
-if and only if its squared norms `‖v i‖ ^ 2` are summable. -/
+/-- In a complete seminormed inner product space, a pairwise orthogonal family {lean}`v` is summable
+if and only if its squared norms $`\|v i\|^2` are summable. -/
 theorem summable_iff_summable_norm_sq_of_pairwise_inner_eq_zero [CompleteSpace E] {v : ι → E}
     (hv : Pairwise fun i j ↦ ⟪v i, v j⟫_𝕜 = 0) :
     Summable v ↔ Summable (fun i ↦ ‖v i‖ ^ 2) := by
@@ -127,9 +140,10 @@ theorem summable_iff_summable_norm_sq_of_pairwise_inner_eq_zero [CompleteSpace E
     simpa only [Real.norm_of_nonneg hnonneg] using hs t ht
   exact (pow_lt_pow_iff_left₀ (norm_nonneg _) hε.le two_ne_zero).1 hsq
 
-/-- **Almost orthogonal vectors.** If `⟪v i, v j⟫ = 0` for `i, j ∈ s` with `i + L ≤ j`, then
-`‖∑ i ∈ s, v i‖² ≤ L ∑ i ∈ s, ‖v i‖²`: the vectors whose indices have a fixed residue modulo `L`
-are pairwise orthogonal, and there are `L` residues. -/
+/-- *Almost orthogonal vectors.* If $`\langle v(i), v(j) \rangle = 0` for $`i, j \in s` with
+$`i + L \le j`, then $`\|\sum_{i \in s} v(i)\|^2 \le L \sum_{i \in s} \|v(i)\|^2`: the vectors whose
+indices have a fixed residue modulo {lean}`L` are pairwise orthogonal, and there are {lean}`L`
+residues. -/
 theorem norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero {v : ℤ → E} {L : ℕ} {s : Finset ℤ}
     (hv : ∀ i ∈ s, ∀ j ∈ s, i + L ≤ j → ⟪v i, v j⟫_𝕜 = 0) :
     ‖∑ i ∈ s, v i‖ ^ 2 ≤ L * ∑ i ∈ s, ‖v i‖ ^ 2 := by
@@ -174,8 +188,10 @@ theorem norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero {v : ℤ → E} {L : ℕ
         simp_rw [norm_sum_sq_eq_sum_norm_sq_of_pairwise_inner_eq_zero (hw _), hsq,
           Finset.sum_fiberwise_of_maps_to hmaps]
 
-/-- The `ℕ`-indexed case of `norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero`: if
-`⟪v i, v j⟫ = 0` for `i, j ∈ s` with `i + L ≤ j`, then `‖∑ i ∈ s, v i‖² ≤ L ∑ i ∈ s, ‖v i‖²`. -/
+/-- The $`\mathbb{N}`-indexed case of {name}`norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero`: if
+$`\langle v(i), v(j) \rangle = 0` for $`i, j \in s` with $`i + L \le j`, then
+$`\|\sum_{i \in s} v(i)\|^2 \le L \sum_{i \in s} \|v(i)\|^2`.
+-/
 theorem norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero_nat {v : ℕ → E} {L : ℕ} {s : Finset ℕ}
     (hv : ∀ i ∈ s, ∀ j ∈ s, i + L ≤ j → ⟪v i, v j⟫_𝕜 = 0) :
     ‖∑ i ∈ s, v i‖ ^ 2 ≤ L * ∑ i ∈ s, ‖v i‖ ^ 2 := by
@@ -186,8 +202,9 @@ theorem norm_sum_sq_le_mul_sum_norm_sq_of_inner_eq_zero_nat {v : ℕ → E} {L :
       exact hv i hi j hj (by omega)
   simpa using h
 
-/-- **Almost orthogonal series converge.** In a complete space, if `⟪v i, v j⟫ = 0` whenever
-`i + L ≤ j` and the squared norms `‖v i‖²` are summable, then so are the `v i`. -/
+/-- *Almost orthogonal series converge.* In a complete space, if $`\langle v(i), v(j) \rangle = 0`
+whenever $`i + L \le j` and the squared norms $`\|v(i)\|^2` are summable, then so are the $`v(i)`.
+-/
 theorem summable_of_inner_eq_zero [CompleteSpace E] {v : ℤ → E} {L : ℕ}
     (hv : ∀ i j : ℤ, i + L ≤ j → ⟪v i, v j⟫_𝕜 = 0) (hsq : Summable fun i ↦ ‖v i‖ ^ 2) :
     Summable v := by
@@ -204,8 +221,8 @@ theorem summable_of_inner_eq_zero [CompleteSpace E] {v : ℤ → E} {L : ℕ}
     _ < (L + 1) * (ε ^ 2 / (L + 1)) := by gcongr
     _ = ε ^ 2 := by field_simp
 
-/-- **Almost orthogonal series.** If `⟪v i, v j⟫ = 0` whenever `i + L ≤ j` and the squared norms
-`‖v i‖²` are summable, then `‖∑' i, v i‖² ≤ L ∑' i, ‖v i‖²`. -/
+/-- *Almost orthogonal series.* If $`\langle v(i), v(j) \rangle = 0` whenever $`i + L \le j` and the
+squared norms $`\|v(i)\|^2` are summable, then $`\|\sum_i v(i)\|^2 \le L \sum_i \|v(i)\|^2`. -/
 theorem norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero {v : ℤ → E} {L : ℕ}
     (hv : ∀ i j : ℤ, i + L ≤ j → ⟪v i, v j⟫_𝕜 = 0) (hsq : Summable fun i ↦ ‖v i‖ ^ 2) :
     ‖∑' i, v i‖ ^ 2 ≤ L * ∑' i, ‖v i‖ ^ 2 := by
@@ -217,7 +234,8 @@ theorem norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero {v : ℤ → E} {L : �
   · rw [tsum_eq_zero_of_not_summable h, norm_zero, zero_pow two_ne_zero]
     exact mul_nonneg (Nat.cast_nonneg L) (tsum_nonneg fun i ↦ by positivity)
 
-/-- Extending an almost orthogonal `ℕ`-indexed family by zero to `ℤ` keeps it almost orthogonal. -/
+/-- Extending an almost orthogonal $`\mathbb{N}`-indexed family by zero to $`\mathbb{Z}` keeps it
+almost orthogonal. -/
 private theorem inner_extend_natCast_eq_zero {v : ℕ → E} {L : ℕ}
     (hv : ∀ i j, i + L ≤ j → ⟪v i, v j⟫_𝕜 = 0) (i j : ℤ) (hij : i + L ≤ j) :
     ⟪Function.extend Nat.cast v 0 i, Function.extend Nat.cast v 0 j⟫_𝕜 = 0 := by
@@ -230,7 +248,7 @@ private theorem inner_extend_natCast_eq_zero {v : ℕ → E} {L : ℕ}
     · simp [Function.extend_apply' _ _ _ hj]
   · simp [Function.extend_apply' _ _ _ hi]
 
-/-- Extending a family by zero to `ℤ` extends its squared norms by zero. -/
+/-- Extending a family by zero to $`\mathbb{Z}` extends its squared norms by zero. -/
 private theorem norm_sq_extend_natCast (v : ℕ → E) :
     (fun i ↦ ‖Function.extend ((↑) : ℕ → ℤ) v 0 i‖ ^ 2) =
       Function.extend ((↑) : ℕ → ℤ) (fun i ↦ ‖v i‖ ^ 2) 0 := by
@@ -240,7 +258,7 @@ private theorem norm_sq_extend_natCast (v : ℕ → E) :
     rw [Nat.cast_injective.extend_apply, Nat.cast_injective.extend_apply]
   · simp [Function.extend_apply' _ _ _ hi]
 
-/-- The `ℕ`-indexed case of `summable_of_inner_eq_zero`. -/
+/-- The $`\mathbb{N}`-indexed case of {name}`summable_of_inner_eq_zero`. -/
 theorem summable_of_inner_eq_zero_nat [CompleteSpace E] {v : ℕ → E} {L : ℕ}
     (hv : ∀ i j, i + L ≤ j → ⟪v i, v j⟫_𝕜 = 0) (hsq : Summable fun i ↦ ‖v i‖ ^ 2) :
     Summable v :=
@@ -249,7 +267,7 @@ theorem summable_of_inner_eq_zero_nat [CompleteSpace E] {v : ℕ → E} {L : ℕ
       rw [norm_sq_extend_natCast]
       exact (summable_extend_zero Nat.cast_injective).2 hsq
 
-/-- The `ℕ`-indexed case of `norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero`. -/
+/-- The $`\mathbb{N}`-indexed case of {name}`norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero`. -/
 theorem norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero_nat {v : ℕ → E} {L : ℕ}
     (hv : ∀ i j, i + L ≤ j → ⟪v i, v j⟫_𝕜 = 0) (hsq : Summable fun i ↦ ‖v i‖ ^ 2) :
     ‖∑' i, v i‖ ^ 2 ≤ L * ∑' i, ‖v i‖ ^ 2 := by
@@ -260,9 +278,9 @@ theorem norm_tsum_sq_le_mul_tsum_norm_sq_of_inner_eq_zero_nat {v : ℕ → E} {L
   rwa [norm_sq_extend_natCast, tsum_extend_zero Nat.cast_injective,
     tsum_extend_zero Nat.cast_injective] at h
 
-/-- **Pythagoras along increments orthogonal to the past.** If each increment
-`X j - X (j - 1)` with `a < j ≤ b` is orthogonal to the preceding term `X (j - 1)`, then the
-squared norm of `X b` is that of `X a` plus the squared norms of these increments. -/
+/-- *Pythagoras along increments orthogonal to the past.* If each increment
+$`X(j) - X(j - 1)` with $`a < j \le b` is orthogonal to the preceding term $`X(j - 1)`, then the
+squared norm of {lean}`X b` is that of {lean}`X a` plus the squared norms of these increments. -/
 theorem norm_sq_eq_norm_sq_add_sum_Ioc_of_inner_sub_eq_zero {X : ℤ → E} {a b : ℤ} (hab : a ≤ b)
     (hX : ∀ j ∈ Finset.Ioc a b, ⟪X (j - 1), X j - X (j - 1)⟫_𝕜 = 0) :
     ‖X b‖ ^ 2 = ‖X a‖ ^ 2 + ∑ j ∈ Finset.Ioc a b, ‖X j - X (j - 1)‖ ^ 2 := by
@@ -278,10 +296,10 @@ theorem norm_sq_eq_norm_sq_add_sum_Ioc_of_inner_sub_eq_zero {X : ℤ → E} {a b
       Finset.sum_insert (by simp), add_sub_cancel_right]
     ring
 
-/-- **Pythagoras along increments orthogonal to the past, two-sided form.** If each increment
-`X j - X (j - 1)` of `X : ℤ → E` is orthogonal to the preceding term `X (j - 1)`, and `X` tends to
-`l` at `-∞` and to `u` at `+∞`, then the squared norms of the increments sum to
-`‖u‖ ^ 2 - ‖l‖ ^ 2`. -/
+/-- *Pythagoras along increments orthogonal to the past, two-sided form.* If each increment
+$`X(j) - X(j - 1)` of $`X : \mathbb{Z} \to E` is orthogonal to the preceding term $`X(j - 1)`, and
+{lean}`X` tends to {lean}`l` at $`-\infty` and to {lean}`u` at $`+\infty`, then the squared norms of
+the increments sum to $`\|u\|^2 - \|l\|^2`. -/
 theorem hasSum_norm_sub_sq_of_inner_sub_eq_zero {X : ℤ → E} {l u : E}
     (hX : ∀ j, ⟪X (j - 1), X j - X (j - 1)⟫_𝕜 = 0) (hl : Tendsto X atBot (𝓝 l))
     (hu : Tendsto X atTop (𝓝 u)) :
@@ -335,10 +353,10 @@ theorem pairwise_inner_smul_eq_zero {v : ι → E} (hv : Pairwise fun i j ↦ �
     (c : ι → 𝕜) : Pairwise fun i j ↦ ⟪c i • v i, c j • v j⟫_𝕜 = 0 := fun i j hij ↦ by
   simp [inner_smul_left, inner_smul_right, hv hij]
 
-/-- **Dominated convergence for orthogonal series.** Let `v` be a pairwise orthogonal family in a
-complete space. If the coefficients `a t i` are bounded in norm by `B i` for all `t` near the
-filter, with `∑ᵢ B i² ‖v i‖² < ∞`, and converge to `b i` for each `i`, then the sums
-`∑ᵢ a t i • v i` converge to `∑ᵢ b i • v i`. -/
+/-- *Dominated convergence for orthogonal series.* Let {lean}`v` be a pairwise orthogonal family in
+a complete space. If the coefficients $`a(t, i)` are bounded in norm by $`B(i)` for all $`t` near
+the filter, with $`\sum_i B(i)^2 \|v(i)\|^2 < \infty`, and converge to $`b(i)` for each $`i`, then
+the sums $`\sum_i a(t, i) \cdot v(i)` converge to $`\sum_i b(i) \cdot v(i)`. -/
 theorem tendsto_tsum_smul_of_pairwise_inner_eq_zero [CompleteSpace E] {α : Type*} {l : Filter α}
     {v : ι → E} (hv : Pairwise fun i j ↦ ⟪v i, v j⟫_𝕜 = 0) {a : α → ι → 𝕜} {b : ι → 𝕜}
     {B : ι → ℝ} (hB : Summable fun i ↦ B i ^ 2 * ‖v i‖ ^ 2) (ha : ∀ᶠ t in l, ∀ i, ‖a t i‖ ≤ B i)
@@ -377,8 +395,8 @@ end Seminormed
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **Normalizing an orthogonal family.** If the vectors `vᵢ` are pairwise orthogonal, then the
-normalized nonzero vectors `‖vᵢ‖⁻¹ vᵢ` are orthonormal. -/
+/-- *Normalizing an orthogonal family.* If the vectors $`v_i` are pairwise orthogonal, then the
+normalized nonzero vectors $`\|v_i\|^{-1} v_i` are orthonormal. -/
 theorem orthonormal_inv_norm_smul_of_pairwise_inner_eq_zero {v : ι → E}
     (hv : Pairwise fun i j ↦ ⟪v i, v j⟫_𝕜 = 0) :
     Orthonormal 𝕜 fun i : {i // v i ≠ 0} ↦ ((‖v i‖⁻¹ : ℝ) : 𝕜) • v i := by
@@ -386,8 +404,9 @@ theorem orthonormal_inv_norm_smul_of_pairwise_inner_eq_zero {v : ι → E}
   · simp [norm_smul, i.property]
   · simp [inner_smul_left, inner_smul_right, hv (Subtype.coe_ne_coe.mpr hij)]
 
-/-- **Bessel's inequality for an orthogonal family.** If the vectors `vᵢ` are pairwise orthogonal,
-then `∑ i ∈ s, ‖⟪vᵢ, x⟫‖² / ‖vᵢ‖² ≤ ‖x‖²`. Indices with `vᵢ = 0` contribute `0`. -/
+/-- *Bessel's inequality for an orthogonal family.* If the vectors $`v_i` are pairwise orthogonal,
+then $`\sum_{i \in s} \|\langle v_i, x \rangle\|^2 / \|v_i\|^2 \le \|x\|^2`. Indices with $`v_i = 0`
+contribute $`0`. -/
 theorem sum_sq_norm_inner_div_le_of_pairwise_inner_eq_zero {v : ι → E}
     (hv : Pairwise fun i j ↦ ⟪v i, v j⟫_𝕜 = 0) (s : Finset ι) (x : E) :
     ∑ i ∈ s, ‖⟪v i, x⟫_𝕜‖ ^ 2 / ‖v i‖ ^ 2 ≤ ‖x‖ ^ 2 := by

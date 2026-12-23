@@ -11,54 +11,63 @@ public import TauCeti.Analysis.InnerProductSpace.L2.Product
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.Normed.Operator.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` of a product measure is the completed Hilbert tensor product
+# $`L^2` of a product measure is the completed Hilbert tensor product
 
-For σ-finite measures `μ` and `ν`, the space `L²(μ ⊗ ν)` is the completed Hilbert tensor product
-of `L²(μ)` and `L²(ν)`: there is a unique unitary
+For σ-finite measures $`\mu` and $`\nu`, the space $`L^2(\mu \otimes \nu)` is the completed Hilbert
+tensor product of $`L^2(\mu)` and $`L^2(\nu)`: there is a unique unitary
 
-`Completion (L²(μ) ⊗[𝕜] L²(ν)) ≃ₗᵢ[𝕜] L²(μ ⊗ ν)`
+$`\operatorname{Completion}(L^2(\mu) \otimes_{\mathbb{k}} L^2(\nu)) \simeq L^2(\mu \otimes \nu)`, a
+$`\mathbb{k}`-linear isometric equivalence
 
-sending each elementary tensor `f ⊗ g` to the class of the pointwise product
-`(x, y) ↦ f x * g y` (`MeasureTheory.Lp.completedTensorProdEquiv`). Here `L²(μ) ⊗[𝕜] L²(ν)` is the
-algebraic tensor product with Mathlib's tensor inner product
-`⟪f₁ ⊗ g₁, f₂ ⊗ g₂⟫ = ⟪f₁, f₂⟫ * ⟪g₁, g₂⟫`, and `Completion` is its uniform completion. This is the
-form in which operators on the two factors, such as elliptic operators on two compact manifolds,
-act on functions on the product: an operator acting on each factor separately is an operator on
-the completed tensor product, and this unitary carries it to `L²` of the product.
+sending each elementary tensor $`f \otimes g` to the class of the pointwise product
+$`(x, y) \mapsto f(x) \cdot g(y)` ({forward}`MeasureTheory.Lp.completedTensorProdEquiv`). Here
+$`L^2(\mu) \otimes_{\mathbb{k}} L^2(\nu)` is the algebraic tensor product with Mathlib's tensor
+inner product
+$`\langle f_1 \otimes g_1, f_2 \otimes g_2 \rangle = \langle f_1, f_2 \rangle \cdot \langle g_1, g_2 \rangle`,
+and {name (full := UniformSpace.Completion)}`Completion` is its uniform completion. This is the form
+in which operators on the two factors, such as elliptic operators on two compact manifolds, act on
+functions on the product: an operator acting on each factor separately is an operator on the
+completed tensor product, and this unitary carries it to $`L^2` of the product.
 
 The construction has two steps.
 
 * By Fubini's theorem the pointwise product preserves the tensor inner product
-  (`MeasureTheory.Lp.inner_prodMul`), so the linear map
-  `MeasureTheory.Lp.tensorProdMul : L²(μ) ⊗[𝕜] L²(ν) →ₗ[𝕜] L²(μ ⊗ ν)` induced by it is an isometry
-  (`MeasureTheory.Lp.tensorProdMulₗᵢ`). This needs only s-finite measures.
-* Pointwise products of two Hilbert bases form a Hilbert basis of `L²(μ ⊗ ν)`
-  (`HilbertBasis.prod`), so the range of `tensorProdMul` is dense
-  (`MeasureTheory.Lp.denseRange_tensorProdMul`). The extension of the isometry to the completion
-  has complete, hence closed, range, so it is onto.
+  ({name}`MeasureTheory.Lp.inner_prodMul`), so the $`\mathbb{k}`-linear map
+  {forward}`MeasureTheory.Lp.tensorProdMul`,
+  $`L^2(\mu) \otimes_{\mathbb{k}} L^2(\nu) \to L^2(\mu \otimes \nu)`, induced by it is an isometry
+  ({forward}`MeasureTheory.Lp.tensorProdMulₗᵢ`). This needs only s-finite measures.
+* Pointwise products of two Hilbert bases form a Hilbert basis of $`L^2(\mu \otimes \nu)`
+  ({name}`HilbertBasis.prod`), so the range of
+  {forward (full := MeasureTheory.Lp.tensorProdMul)}`tensorProdMul` is dense
+  ({forward}`MeasureTheory.Lp.denseRange_tensorProdMul`). The extension of the isometry to the
+  completion has complete, hence closed, range, so it is onto.
 
 No separability is assumed: the Hilbert bases may have any index type.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.tensorProdMul`: the linear map `f ⊗ g ↦ (x, y) ↦ f x * g y` on the algebraic
-  tensor product, with `MeasureTheory.Lp.inner_tensorProdMul` and
-  `MeasureTheory.Lp.norm_tensorProdMul`.
-* `MeasureTheory.Lp.tensorProdMulₗᵢ`: the same map as a linear isometry.
-* `MeasureTheory.Lp.denseRange_tensorProdMul`: its range is dense for σ-finite measures.
-* `MeasureTheory.Lp.completedTensorProdEquiv`: the unitary from the completed tensor product onto
-  `L²(μ ⊗ ν)`, with its values `MeasureTheory.Lp.completedTensorProdEquiv_coe_tmul` on elementary
-  tensors, their almost everywhere representatives
-  `MeasureTheory.Lp.coeFn_completedTensorProdEquiv_coe_tmul`, and the inverse
-  `MeasureTheory.Lp.completedTensorProdEquiv_symm_prodMul`.
-* `MeasureTheory.Lp.eq_completedTensorProdEquiv_iff`: it is the only continuous linear map from
-  the completed tensor product with these values on elementary tensors.
+* {forward}`MeasureTheory.Lp.tensorProdMul`: the linear map
+  $`f \otimes g \mapsto ((x, y) \mapsto f(x) \cdot g(y))` on the algebraic tensor product, with
+  {forward}`MeasureTheory.Lp.inner_tensorProdMul` and
+  {forward}`MeasureTheory.Lp.norm_tensorProdMul`.
+* {forward}`MeasureTheory.Lp.tensorProdMulₗᵢ`: the same map as a linear isometry.
+* {forward}`MeasureTheory.Lp.denseRange_tensorProdMul`: its range is dense for σ-finite measures.
+* {forward}`MeasureTheory.Lp.completedTensorProdEquiv`: the unitary from the completed tensor
+  product onto $`L^2(\mu \otimes \nu)`, with its values
+  {forward}`MeasureTheory.Lp.completedTensorProdEquiv_coe_tmul` on elementary tensors, their almost
+  everywhere representatives {forward}`MeasureTheory.Lp.coeFn_completedTensorProdEquiv_coe_tmul`,
+  and the inverse {forward}`MeasureTheory.Lp.completedTensorProdEquiv_symm_prodMul`.
+* {forward}`MeasureTheory.Lp.eq_completedTensorProdEquiv_iff`: it is the only continuous linear map
+  from the completed tensor product with these values on elementary tensors.
 
 ## References
 
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, §II.4, Theorem II.10.
 -/
 
@@ -76,12 +85,13 @@ section NontriviallyNormedField
 
 variable [NontriviallyNormedField 𝕜]
 
-/-- The linear map from the algebraic tensor product `L²(μ) ⊗[𝕜] L²(ν)` to `L²(μ ⊗ ν)` sending
-`f ⊗ g` to the pointwise product `(x, y) ↦ f x * g y`. -/
+/-- The linear map from the algebraic tensor product $`L^2(\mu) \otimes_{\mathbb{k}} L^2(\nu)` to
+$`L^2(\mu \otimes \nu)` sending $`f \otimes g` to the pointwise product
+$`(x, y) \mapsto f(x) \cdot g(y)`. -/
 noncomputable def tensorProdMul : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν →ₗ[𝕜] Lp 𝕜 2 (μ.prod ν) :=
   TensorProduct.lift (prodMulL 𝕜 (A := 𝕜) (μ := μ) (ν := ν)).toLinearMap₁₂
 
-/-- On an elementary tensor, `tensorProdMul` is the pointwise product. -/
+/-- On an elementary tensor, {name}`tensorProdMul` is the pointwise product. -/
 @[simp]
 theorem tensorProdMul_tmul (F : Lp 𝕜 2 μ) (G : Lp 𝕜 2 ν) :
     tensorProdMul (F ⊗ₜ[𝕜] G) = prodMul F G := by
@@ -91,9 +101,10 @@ end NontriviallyNormedField
 
 variable [RCLike 𝕜] [SFinite μ] [SFinite ν]
 
-/-- `tensorProdMul` preserves inner products: by Fubini's theorem the pointwise product turns the
-tensor inner product `⟪f₁ ⊗ g₁, f₂ ⊗ g₂⟫ = ⟪f₁, f₂⟫ * ⟪g₁, g₂⟫` into the inner product of
-`L²(μ ⊗ ν)`. -/
+/-- {name}`tensorProdMul` preserves inner products: by Fubini's theorem the pointwise product turns
+the tensor inner product
+$`\langle f_1 \otimes g_1, f_2 \otimes g_2 \rangle = \langle f_1, f_2 \rangle \cdot \langle g_1, g_2 \rangle`
+into the inner product of $`L^2(\mu \otimes \nu)`. -/
 @[simp]
 theorem inner_tensorProdMul (x y : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) :
     inner 𝕜 (tensorProdMul x) (tensorProdMul y) = inner 𝕜 x y := by
@@ -104,7 +115,8 @@ theorem inner_tensorProdMul (x y : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) :
     | add y₁ y₂ h₁ h₂ => simp only [map_add, inner_add_right, h₁, h₂]
     | tmul F₂ G₂ => simp
 
-/-- `tensorProdMul` as a linear isometry from the algebraic tensor product into `L²(μ ⊗ ν)`. -/
+/-- {name}`tensorProdMul` as a linear isometry from the algebraic tensor product into
+$`L^2(\mu \otimes \nu)`. -/
 noncomputable def tensorProdMulₗᵢ : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν →ₗᵢ[𝕜] Lp 𝕜 2 (μ.prod ν) :=
   tensorProdMul.isometryOfInner inner_tensorProdMul
 
@@ -113,20 +125,20 @@ theorem coe_tensorProdMulₗᵢ :
     ⇑(tensorProdMulₗᵢ : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν →ₗᵢ[𝕜] Lp 𝕜 2 (μ.prod ν)) = tensorProdMul := by
   rw [tensorProdMulₗᵢ, LinearMap.coe_isometryOfInner]
 
-/-- `tensorProdMul` preserves norms. -/
+/-- {name}`tensorProdMul` preserves norms. -/
 @[simp]
 theorem norm_tensorProdMul (x : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) : ‖tensorProdMul x‖ = ‖x‖ := by
   simpa using tensorProdMulₗᵢ.norm_map x
 
-/-- `tensorProdMul` is injective. -/
+/-- {name}`tensorProdMul` is injective. -/
 theorem tensorProdMul_injective :
     Function.Injective (tensorProdMul : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν → Lp 𝕜 2 (μ.prod ν)) := by
   simpa using (tensorProdMulₗᵢ (𝕜 := 𝕜) (μ := μ) (ν := ν)).injective
 
 omit [SFinite μ] [SFinite ν] in
-/-- For σ-finite measures, finite sums of pointwise products `(x, y) ↦ f x * g y` are dense in
-`L²(μ ⊗ ν)`: the range of `tensorProdMul` contains the span of the product Hilbert basis built
-from any Hilbert bases of `L²(μ)` and `L²(ν)`. -/
+/-- For σ-finite measures, finite sums of pointwise products $`(x, y) \mapsto f(x) \cdot g(y)` are
+dense in $`L^2(\mu \otimes \nu)`: the range of {name}`tensorProdMul` contains the span of the
+product Hilbert basis built from any Hilbert bases of $`L^2(\mu)` and $`L^2(\nu)`. -/
 theorem denseRange_tensorProdMul [SigmaFinite μ] [SigmaFinite ν] :
     DenseRange (tensorProdMul : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν → Lp 𝕜 2 (μ.prod ν)) := by
   obtain ⟨w₁, b₁, -⟩ := exists_hilbertBasis 𝕜 (Lp 𝕜 2 μ)
@@ -141,45 +153,47 @@ theorem denseRange_tensorProdMul [SigmaFinite μ] [SigmaFinite ν] :
 
 variable [SigmaFinite μ] [SigmaFinite ν]
 
-/-- **`L²` of a product measure is the completed Hilbert tensor product.** For σ-finite `μ` and
-`ν`, the unitary from the completion of `L²(μ) ⊗[𝕜] L²(ν)` onto `L²(μ ⊗ ν)` sending `f ⊗ g` to the
-pointwise product `(x, y) ↦ f x * g y`. -/
+/-- *$`L^2` of a product measure is the completed Hilbert tensor product.* For σ-finite {lean}`μ`
+and {lean}`ν`, the unitary from the completion of $`L^2(\mu) \otimes_{\mathbb{k}} L^2(\nu)` onto
+$`L^2(\mu \otimes \nu)` sending $`f \otimes g` to the pointwise product
+$`(x, y) \mapsto f(x) \cdot g(y)`. -/
 noncomputable def completedTensorProdEquiv :
     Completion (Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) ≃ₗᵢ[𝕜] Lp 𝕜 2 (μ.prod ν) :=
   LinearIsometryEquiv.ofSurjective _ <| tensorProdMulₗᵢ.fromCompletion_surjective_of_denseRange
     denseRange_tensorProdMul
 
-/-- On the algebraic tensor product, `completedTensorProdEquiv` is `tensorProdMul`. -/
+/-- On the algebraic tensor product, {name}`completedTensorProdEquiv` is {name}`tensorProdMul`. -/
 @[simp]
 theorem completedTensorProdEquiv_coe (x : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) :
     completedTensorProdEquiv (x : Completion (Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν)) = tensorProdMul x :=
   tensorProdMulₗᵢ.fromCompletion_apply_coe x
 
-/-- `completedTensorProdEquiv` sends `f ⊗ g` to the pointwise product `(x, y) ↦ f x * g y`. -/
+/-- {name}`completedTensorProdEquiv` sends $`f \otimes g` to the pointwise product
+$`(x, y) \mapsto f(x) \cdot g(y)`. -/
 theorem completedTensorProdEquiv_coe_tmul (F : Lp 𝕜 2 μ) (G : Lp 𝕜 2 ν) :
     completedTensorProdEquiv ((F ⊗ₜ[𝕜] G : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) :
       Completion (Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν)) = prodMul F G := by
   simp
 
-/-- The image of `f ⊗ g` under `completedTensorProdEquiv` is represented almost everywhere by
-the pointwise product of representatives of `f` and `g`. -/
+/-- The image of $`f \otimes g` under {name}`completedTensorProdEquiv` is represented almost
+everywhere by the pointwise product of representatives of $`f` and $`g`. -/
 theorem coeFn_completedTensorProdEquiv_coe_tmul (F : Lp 𝕜 2 μ) (G : Lp 𝕜 2 ν) :
     ⇑(completedTensorProdEquiv ((F ⊗ₜ[𝕜] G : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) :
       Completion (Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν))) =ᵐ[μ.prod ν] fun p ↦ F p.1 * G p.2 := by
   rw [completedTensorProdEquiv_coe_tmul]
   exact coeFn_prodMul F G
 
-/-- The inverse of `completedTensorProdEquiv` sends the pointwise product
-`(x, y) ↦ f x * g y` to `f ⊗ g`. -/
+/-- The inverse of {name}`completedTensorProdEquiv` sends the pointwise product
+$`(x, y) \mapsto f(x) \cdot g(y)` to $`f \otimes g`. -/
 @[simp]
 theorem completedTensorProdEquiv_symm_prodMul (F : Lp 𝕜 2 μ) (G : Lp 𝕜 2 ν) :
     completedTensorProdEquiv.symm (prodMul F G) =
       ((F ⊗ₜ[𝕜] G : Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) : Completion (Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν)) := by
   rw [LinearIsometryEquiv.symm_apply_eq, completedTensorProdEquiv_coe_tmul]
 
-/-- **Uniqueness of the unitary.** A continuous linear map from the completed tensor product to
-`L²(μ ⊗ ν)` is `completedTensorProdEquiv` exactly when it sends every `f ⊗ g` to the pointwise
-product `(x, y) ↦ f x * g y`. -/
+/-- *Uniqueness of the unitary.* A continuous linear map from the completed tensor product to
+$`L^2(\mu \otimes \nu)` is {name}`completedTensorProdEquiv` exactly when it sends every
+$`f \otimes g` to the pointwise product $`(x, y) \mapsto f(x) \cdot g(y)`. -/
 theorem eq_completedTensorProdEquiv_iff
     {T : Completion (Lp 𝕜 2 μ ⊗[𝕜] Lp 𝕜 2 ν) →L[𝕜] Lp 𝕜 2 (μ.prod ν)} :
     T = completedTensorProdEquiv.toContinuousLinearEquiv.toContinuousLinearMap ↔

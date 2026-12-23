@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frob
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Schatten
 public import TauCeti.Analysis.InnerProductSpace.KyFan
 
+set_option doc.verso true
+
 /-!
 # Hoffman–Wielandt inequality for singular values
 
@@ -21,13 +23,13 @@ summation by parts.
 
 ## References
 
-* J. von Neumann, *Some matrix-inequalities and metrization of matric-space*, Tomsk Univ. Rev.
-  **1** (1937), 286–300.
-* A. J. Hoffman and H. W. Wielandt, *The variation of the spectrum of a normal matrix*,
-  Duke Math. J. **20** (1953), 37–39.
-* L. Mirsky, *Symmetric gauge functions and unitarily invariant norms*, Quart. J. Math. **11**
+* J. von Neumann, _Some matrix-inequalities and metrization of matric-space_, Tomsk Univ. Rev.
+  *1* (1937), 286–300.
+* A. J. Hoffman and H. W. Wielandt, _The variation of the spectrum of a normal matrix_,
+  Duke Math. J. *20* (1953), 37–39.
+* L. Mirsky, _Symmetric gauge functions and unitarily invariant norms_, Quart. J. Math. *11*
   (1960), 50–59.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), Chapter IV.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), Chapter IV.
 -/
 
 public section
@@ -41,7 +43,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [FiniteDimensional 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [FiniteDimensional 𝕜 F]
 
-/-- **The singular-value Hoffman–Wielandt inequality** when the domain dimension does not exceed
+/-- *The singular-value Hoffman–Wielandt inequality* when the domain dimension does not exceed
 the codomain dimension. The squared distance between the ordered singular values is at most the
 squared Frobenius seminorm of the difference. -/
 private theorem sum_sq_singularValues_sub_le_sq_frobenius_apply_sub_of_finrank_le
@@ -98,7 +100,7 @@ private theorem sum_sq_singularValues_sub_le_sq_frobenius_apply_sub_of_finrank_l
     hexpSum, hBbasis]
   nlinarith [hcross]
 
-/-- **The singular-value Hoffman–Wielandt inequality** for arbitrary finite-dimensional maps.
+/-- *The singular-value Hoffman–Wielandt inequality* for arbitrary finite-dimensional maps.
 The sum may run over any initial segment of the singular values: beyond the smaller dimension,
 both maps' singular values are zero. -/
 theorem sum_sq_singularValues_sub_le_sq_frobenius_apply_sub

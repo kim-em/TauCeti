@@ -9,92 +9,106 @@ public import TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Comparison
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.Order.LocalExtr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimum principle for lower envelopes and least eigenvalues
 
-Let `q : E → ι → ℝ` be a family of functions on a finite-dimensional real inner product space `E`,
-indexed by a compact set `S` of parameters and jointly continuous. Its **lower envelope**
-`x ↦ min_{s ∈ S} q x s` is continuous but in general not differentiable, so the maximum principle
-cannot be applied to it directly. It can be tested instead: if `(x₀, s₀)` minimizes `q` over
-`K × S` with `x₀` in the interior of `K`, and `γ` is a local section of `S` through `s₀`, then `x₀`
-is an interior local minimum of `y ↦ q y (γ y)` (`TauCeti.isLocalMin_of_isMinOn_prod`). If this
-function is `C²` at `x₀`, its first derivative vanishes and its Laplacian is nonnegative there
-(`TauCeti.laplacian_nonneg_of_isLocalMin`). The parameter `s₀` is a minimizing
-parameter at `x₀`, so a differential inequality need only be checked at minimizing parameters,
-along any convenient section through them, for instance a moving frame.
+Let $`q : E \to \iota \to \mathbb{R}` be a family of functions on a finite-dimensional real inner
+product space $`E`, indexed by a compact set $`S` of parameters and jointly continuous. Its *lower
+envelope* $`x \mapsto \min_{s \in S} q x s` is continuous but in general not differentiable, so the
+maximum principle cannot be applied to it directly. It can be tested instead: if $`(x_0, s_0)`
+minimizes $`q` over $`K \times S` with $`x_0` in the interior of $`K`, and $`\gamma` is a local
+section of $`S` through $`s_0`, then $`x_0` is an interior local minimum of
+$`y \mapsto q(y, \gamma(y))` ({name}`TauCeti.isLocalMin_of_isMinOn_prod`). If this function is
+$`C^2` at $`x_0`, its first derivative vanishes and its Laplacian is nonnegative there
+({name}`TauCeti.laplacian_nonneg_of_isLocalMin`). The parameter $`s_0` is a minimizing parameter at
+$`x_0`, so a differential inequality need only be checked at minimizing parameters, along any
+convenient section through them, for instance a moving frame.
 
 This gives a strict minimum principle for lower envelopes
-(`TauCeti.ge_of_laplacian_add_fderiv_neg_of_isMinOn`): let `K` and `S` be compact and `q` jointly
-continuous on `K × S`. If `q ≥ m` on `frontier K` and, at each interior point `x` and each
-parameter `s` minimizing `q x` with `q x s < m`, some section `γ` through `s`, with
-`y ↦ q y (γ y)` `C²` at `x`, and some drift vector `b` satisfy
-`Δ (q · γ) x + D (q · γ) x b < 0`, then `q ≥ m` on `K × S`. Its quantitative form
-(`TauCeti.min_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`), for the same compact `K` and
-`S` and jointly continuous `q`, assumes, at minimizing parameters with `q x s < min m (-k / c₀)`, a
-section `γ` through `s` with `y ↦ q y (γ y)` `C²` at `x` and a drift vector `b` such that
+({forward}`TauCeti.ge_of_laplacian_add_fderiv_neg_of_isMinOn`): let $`K` and $`S` be compact and
+$`q` jointly continuous on $`K \times S`. If $`q \ge m` on $`\operatorname{frontier}(K)` and, at
+each interior point $`x` and each parameter $`s` minimizing $`q(x)` with $`q(x, s) < m`, some
+section $`\gamma` through $`s`, with $`y \mapsto q(y, \gamma(y))` $`C^2` at $`x`, and some drift
+vector $`b` satisfy $`\Delta (q \cdot \gamma) x + D (q \cdot \gamma) x b < 0`, then $`q \ge m` on
+$`K \times S`. Its quantitative form
+({forward}`TauCeti.min_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`), for the same compact $`K`
+and $`S` and jointly continuous $`q`, assumes, at minimizing parameters with
+$`q x s < \min m (-k / c_0)`, a section $`\gamma` through $`s` with $`y \mapsto q(y, \gamma(y))`
+$`C^2` at $`x` and a drift vector $`b` such that
 
-`Δ (q · γ) x + D (q · γ) x b ≤ c x · q x s + k`,  `c x ≥ c₀ > 0`,  `k ≥ 0`,
+$`\Delta (q \cdot \gamma) x + D (q \cdot \gamma) x b \le c x \cdot q x s + k`, $`c x \ge c_0 > 0`,
+$`k \ge 0`,
 
-and concludes `q ≥ min m (-k / c₀)` on `K × S`. At a minimizing point the Laplacian is nonnegative
-and the derivative vanishes, so a negative minimum `μ` satisfies `0 ≤ c₀ μ + k`.
+and concludes $`q \ge \min m (-k / c_0)` on $`K \times S`. At a minimizing point the Laplacian is
+nonnegative and the derivative vanishes, so a negative minimum $`\mu` satisfies
+$`0 \le c_0 \mu + k`.
 
-The **weak** form (`TauCeti.ge_of_laplacian_add_fderiv_nonpos_of_isMinOn`) needs no positive
-coefficient: on a nontrivial space, if at minimizing parameters with `q x s < m` some section `γ`
-through `s` and some drift vector `b` with `‖b‖ ≤ β` satisfy only `Δ (q · γ) x + D (q · γ) x b ≤ 0`,
-then `q ≥ m` on `K × S`. The proof applies the strict form to `q - ε w` for the exponential barrier
-`w = exp ((β + 1) ⟪u, ·⟫)` of `TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple`,
-which does not depend on the parameter, and lets `ε → 0`. This is the form that applies where the
-coefficient `c x` of the quantitative form may vanish, as long as `c x ≥ 0` and `k = 0`, with the
-level `min m 0` (`TauCeti.min_le_of_laplacian_add_fderiv_le_mul_of_isMinOn`). A source `k ≥ 0`
-that a vanishing potential cannot absorb, `Δ (q · γ) x ≤ c x · q x s + k` with `c x ≥ 0`, costs
-`k R² / (2 n)` on a set `K` inside a ball of radius `R` in a space `E` of dimension `n`: the weak
-form applies to `q + φ` for the barrier `φ = k (R² - ‖· - y₀‖²) / (2 n)`, which is nonnegative on
-`K` and has Laplacian `-k` (`TauCeti.laplacian_add_mul_sub_norm_sub_sq_div`), and gives
-`q ≥ min m 0 - k R² / (2 n)` (`TauCeti.min_sub_le_of_laplacian_le_mul_add_of_isMinOn`).
+The *weak* form ({forward}`TauCeti.ge_of_laplacian_add_fderiv_nonpos_of_isMinOn`) needs no positive
+coefficient: on a nontrivial space, if at minimizing parameters with $`q(x, s) < m` some section
+$`\gamma` through $`s` and some drift vector $`b` with $`\|b\| \le \beta` satisfy only
+$`\Delta (q \cdot \gamma) x + D (q \cdot \gamma) x b \le 0`, then $`q \ge m` on $`K \times S`. The
+proof applies the strict form to $`q - \varepsilon w` for the exponential barrier
+$`w = \exp((\beta + 1) \langle u, \cdot \rangle)` of
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple`, which does not depend
+on the parameter, and lets $`\varepsilon \to 0`. This is the form that applies where the coefficient
+$`c(x)` of the quantitative form may vanish, as long as $`c x \ge 0` and $`k = 0`, with the level
+{forward_lean}`min m 0` ({forward}`TauCeti.min_le_of_laplacian_add_fderiv_le_mul_of_isMinOn`). A
+source $`k \ge 0` that a vanishing potential cannot absorb,
+$`\Delta (q \cdot \gamma) x \le c x \cdot q x s + k` with $`c x \ge 0`, costs $`k R^2 / (2 n)` on a
+set $`K` inside a ball of radius $`R` in a space $`E` of dimension $`n`: the weak form applies to
+$`q + \varphi` for the barrier $`\varphi = k (R^2 - \|\cdot - y_0\|^2) / (2 n)`, which is
+nonnegative on $`K` and has Laplacian $`-k` ({name}`TauCeti.laplacian_add_mul_sub_norm_sub_sq_div`),
+and gives $`q \ge \min m 0 - k R^2 / (2 n)`
+({forward}`TauCeti.min_sub_le_of_laplacian_le_mul_add_of_isMinOn`).
 
-The main application is to a field of bilinear forms `B : E → BilinForm ℝ V` on a proper real
-normed space `V`. The quadratic form `(x, v) ↦ B x v v` restricted to the unit sphere of `V` is a
-family as above, and the conclusion is the lower bound `B x v v ≥ min m (-k / c₀) ‖v‖²` for every
-`v` (`TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`). When `V` is an
-inner product space and `B x` is symmetric, the lower envelope is the **least eigenvalue** of
-`B x`, a minimizing parameter is a unit eigenvector for it, and the conclusion bounds the least
+The main application is to a field of bilinear forms
+$`B : E \to \operatorname{BilinForm}(\mathbb{R}, V)` on a proper real normed space $`V`. The
+quadratic form $`(x, v) \mapsto B x v v` restricted to the unit sphere of $`V` is a family as above,
+and the conclusion is the lower bound $`B(x)(v, v) \ge \min(m, -k / c_0) \|v\|^2` for every $`v`
+({forward}`TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`). When $`V` is
+an inner product space and $`B(x)` is symmetric, the lower envelope is the *least eigenvalue* of
+$`B(x)`, a minimizing parameter is a unit eigenvector for it, and the conclusion bounds the least
 eigenvalue from below. Testing with a minimizing eigenvector avoids any regularization of the least
 eigenvalue across eigenvalue crossings. This is the elliptic form of Hamilton's maximum principle
 for tensors, the mechanism by which Taubes bounds the Hermitian part of the curvature of
 large-parameter Seiberg–Witten solutions from below. The weak form for a nonnegative potential is
-`TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_of_isMinOn`, and with a source
-`TauCeti.min_sub_mul_norm_sq_le_of_laplacian_le_mul_add_of_isMinOn`.
+{forward}`TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_of_isMinOn`, and with a source
+{forward}`TauCeti.min_sub_mul_norm_sq_le_of_laplacian_le_mul_add_of_isMinOn`.
 
 ## Main results
 
-* `TauCeti.ge_of_laplacian_add_fderiv_neg_of_isMinOn`: the strict minimum principle for lower
-  envelopes over compact `K` and `S`, tested along sections `γ` with `y ↦ q y (γ y)` `C²`.
-* `TauCeti.min_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`: the quantitative minimum
-  principle for lower envelopes over compact `K` and `S`, tested along sections `γ` with
-  `y ↦ q y (γ y)` `C²`.
-* `TauCeti.ge_of_laplacian_add_fderiv_nonpos_of_isMinOn`: the weak minimum principle for lower
-  envelopes, with a bounded drift.
-* `TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`: the minimum principle
-  for the quadratic form of a field of bilinear forms, a lower bound on the least eigenvalue when
-  the forms are symmetric.
-* `TauCeti.mul_norm_sq_le_of_laplacian_add_fderiv_nonpos_of_isMinOn`: its weak form.
-* `TauCeti.min_le_of_laplacian_add_fderiv_le_mul_of_isMinOn`: the weak minimum principle for lower
-  envelopes with a nonnegative potential.
-* `TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_of_isMinOn`: its form for the quadratic
-  form of a field of bilinear forms.
-* `TauCeti.min_sub_le_of_laplacian_le_mul_add_of_isMinOn`: the weak minimum principle for lower
-  envelopes with a nonnegative potential and a source, on a set inside a ball.
-* `TauCeti.min_sub_mul_norm_sq_le_of_laplacian_le_mul_add_of_isMinOn`: its form for the quadratic
-  form of a field of bilinear forms.
+* {forward}`TauCeti.ge_of_laplacian_add_fderiv_neg_of_isMinOn`: the strict minimum principle for
+  lower envelopes over compact $`K` and $`S`, tested along sections $`\gamma` with
+  $`y \mapsto q(y, \gamma(y))` $`C^2`.
+* {forward}`TauCeti.min_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`: the quantitative minimum
+  principle for lower envelopes over compact $`K` and $`S`, tested along sections $`\gamma` with
+  $`y \mapsto q(y, \gamma(y))` $`C^2`.
+* {forward}`TauCeti.ge_of_laplacian_add_fderiv_nonpos_of_isMinOn`: the weak minimum principle for
+  lower envelopes, with a bounded drift.
+* {forward}`TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`: the minimum
+  principle for the quadratic form of a field of bilinear forms, a lower bound on the least
+  eigenvalue when the forms are symmetric.
+* {forward}`TauCeti.mul_norm_sq_le_of_laplacian_add_fderiv_nonpos_of_isMinOn`: its weak form.
+* {forward}`TauCeti.min_le_of_laplacian_add_fderiv_le_mul_of_isMinOn`: the weak minimum principle
+  for lower envelopes with a nonnegative potential.
+* {forward}`TauCeti.min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_of_isMinOn`: its form for the
+  quadratic form of a field of bilinear forms.
+* {forward}`TauCeti.min_sub_le_of_laplacian_le_mul_add_of_isMinOn`: the weak minimum principle for
+  lower envelopes with a nonnegative potential and a source, on a set inside a ball.
+* {forward}`TauCeti.min_sub_mul_norm_sq_le_of_laplacian_le_mul_add_of_isMinOn`: its form for the
+  quadratic form of a field of bilinear forms.
 
 ## References
 
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, §4.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 3, Theorem 3.1, for the perturbation proof of the weak form.
 -/
 
@@ -107,11 +121,13 @@ open InnerProductSpace Laplacian Set Metric Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} [TopologicalSpace ι]
 
-/-- **The strict minimum principle for lower envelopes.** Let `K` and `S` be compact and let `q` be
-jointly continuous on `K × S`. Suppose that `q ≥ m` on `frontier K × S`, and that at each interior
-point `x` and each parameter `s` minimizing `q x` over `S` with `q x s < m`, there are a local
-section `γ` of `S` through `s`, with `y ↦ q y (γ y)` `C²` at `x`, and a drift vector `b` such that
-`Δ (q · γ) x + D (q · γ) x b < 0`. Then `q ≥ m` on `K × S`. -/
+/-- *The strict minimum principle for lower envelopes.* Let {lean}`K` and {lean}`S` be compact and
+let {lean}`q` be jointly continuous on $`K \times S`. Suppose that $`q \ge m` on
+{lean}`frontier K × S`, and that at each interior point {lean}`x` and each parameter {lean}`s`
+minimizing {lean}`q x` over {lean}`S` with {lean}`q x s < m`, there are a local section $`\gamma` of
+{lean}`S` through {lean}`s`, with $`y \mapsto q(y, \gamma(y))` $`C^2` at {lean}`x`, and a drift
+vector $`b` such that $`\Delta (q \cdot \gamma) x + D (q \cdot \gamma) x b < 0`. Then $`q \ge m` on
+$`K \times S`. -/
 theorem ge_of_laplacian_add_fderiv_neg_of_isMinOn {K : Set E} (hK : IsCompact K) {S : Set ι}
     (hS : IsCompact S) {q : E → ι → ℝ} {m : ℝ}
     (hcont : ContinuousOn (fun p : E × ι ↦ q p.1 p.2) (K ×ˢ S))
@@ -135,12 +151,14 @@ theorem ge_of_laplacian_add_fderiv_neg_of_isMinOn {K : Set E} (hK : IsCompact K)
   exact not_isLocalMin_of_laplacian_add_fderiv_neg hcd hlt
     (isLocalMin_of_isMinOn_prod hint hmin hγx hγ)
 
-/-- **The minimum principle for lower envelopes.** Let `K` and `S` be compact and let `q` be
-jointly continuous on `K × S`. Suppose that `q ≥ m` on `frontier K × S`, and that at each interior
-point `x` and each parameter `s` minimizing `q x` over `S` with `q x s < min m (-k / c₀)`, we have
-`c x ≥ c₀` and there are a local section `γ` of `S` through `s`, with `y ↦ q y (γ y)` `C²` at `x`,
-and a drift vector `b` such that `Δ (q · γ) x + D (q · γ) x b ≤ c x · q x s + k`, where `c₀ > 0`
-and `k ≥ 0`. Then `q ≥ min m (-k / c₀)` on `K × S`. -/
+/-- *The minimum principle for lower envelopes.* Let {lean}`K` and {lean}`S` be compact and let
+{lean}`q` be jointly continuous on $`K \times S`. Suppose that $`q \ge m` on {lean}`frontier K × S`,
+and that at each interior point {lean}`x` and each parameter {lean}`s` minimizing {lean}`q x` over
+{lean}`S` with {lean}`q x s < min m (-k / c₀)`, we have {lean}`c x ≥ c₀` and there are a local
+section $`\gamma` of {lean}`S` through {lean}`s`, with $`y \mapsto q(y, \gamma(y))` $`C^2` at
+{lean}`x`, and a drift vector $`b` such that
+$`\Delta (q \cdot \gamma) x + D (q \cdot \gamma) x b \le c x \cdot q x s + k`, where $`c_0 > 0` and
+$`k \ge 0`. Then $`q \ge \min m (-k / c_0)` on $`K \times S`. -/
 theorem min_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn {K : Set E} (hK : IsCompact K)
     {S : Set ι} (hS : IsCompact S) {q : E → ι → ℝ} {c : E → ℝ} {m k c₀ : ℝ} (hc₀ : 0 < c₀)
     (hk : 0 ≤ k)
@@ -165,12 +183,13 @@ theorem min_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn {K : Set E} (hK : I
   rw [lt_neg, div_lt_iff₀ hc₀] at hμ
   linarith
 
-/-- **The weak minimum principle for lower envelopes.** Let `K` and `S` be compact, in a nontrivial
-space `E`, and let `q` be jointly continuous on `K × S`. Suppose that `q ≥ m` on `frontier K × S`,
-and that at each interior point `x` and each parameter `s` minimizing `q x` over `S` with
-`q x s < m`, there are a local section `γ` of `S` through `s`, with `y ↦ q y (γ y)` `C²` at `x`,
-and a drift vector `b` with `‖b‖ ≤ β` such that `Δ (q · γ) x + D (q · γ) x b ≤ 0`. Then `q ≥ m`
-on `K × S`. -/
+/-- *The weak minimum principle for lower envelopes.* Let {lean}`K` and {lean}`S` be compact, in a
+nontrivial space {lean}`E`, and let {lean}`q` be jointly continuous on $`K \times S`. Suppose that
+$`q \ge m` on {lean}`frontier K × S`, and that at each interior point {lean}`x` and each parameter
+{lean}`s` minimizing {lean}`q x` over {lean}`S` with {lean}`q x s < m`, there are a local section
+$`\gamma` of {lean}`S` through {lean}`s`, with $`y \mapsto q(y, \gamma(y))` $`C^2` at {lean}`x`, and
+a drift vector $`b` with $`\|b\| \le \beta` such that
+$`\Delta (q \cdot \gamma) x + D (q \cdot \gamma) x b \le 0`. Then $`q \ge m` on $`K \times S`. -/
 theorem ge_of_laplacian_add_fderiv_nonpos_of_isMinOn [Nontrivial E] {K : Set E}
     (hK : IsCompact K) {S : Set ι} (hS : IsCompact S) {q : E → ι → ℝ} {m β : ℝ}
     (hcont : ContinuousOn (fun p : E × ι ↦ q p.1 p.2) (K ×ˢ S))
@@ -208,16 +227,19 @@ theorem ge_of_laplacian_add_fderiv_nonpos_of_isMinOn [Nontrivial E] {K : Set E}
   · simp only [smul_eq_mul]
     nlinarith [hbdry hy ht, hwW (hK.isClosed.frontier_subset hy)]
 
-/-- **The weak minimum principle for lower envelopes with a nonnegative potential.** Let `K` and `S`
-be compact, in a nontrivial space `E`, and let `q` be jointly continuous on `K × S`. Suppose that
-`q ≥ m` on `frontier K × S`, and that at each interior point `x` and each parameter `s` minimizing
-`q x` over `S` with `q x s < min m 0`, we have `c x ≥ 0` and there are a local section `γ` of `S`
-through `s`, with `y ↦ q y (γ y)` `C²` at `x`, and a drift vector `b` with `‖b‖ ≤ β` such that
-`Δ (q · γ) x + D (q · γ) x b ≤ c x · q x s`. Then `q ≥ min m 0` on `K × S`.
+/-- *The weak minimum principle for lower envelopes with a nonnegative potential.* Let {lean}`K` and
+{lean}`S` be compact, in a nontrivial space {lean}`E`, and let {lean}`q` be jointly continuous on
+$`K \times S`. Suppose that $`q \ge m` on {lean}`frontier K × S`, and that at each interior point
+{lean}`x` and each parameter {lean}`s` minimizing {lean}`q x` over {lean}`S` with
+{lean}`q x s < min m 0`, we have {lean}`c x ≥ 0` and there are a local section $`\gamma` of
+{lean}`S` through {lean}`s`, with $`y \mapsto q(y, \gamma(y))` $`C^2` at {lean}`x`, and a drift
+vector $`b` with $`\|b\| \le \beta` such that
+$`\Delta (q \cdot \gamma) x + D (q \cdot \gamma) x b \le c x \cdot q x s`. Then $`q \ge \min m 0` on
+$`K \times S`.
 
-Unlike `TauCeti.min_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`, the potential `c` may
-vanish: where `q` is negative, `c · q ≤ 0` and the weak principle
-`TauCeti.ge_of_laplacian_add_fderiv_nonpos_of_isMinOn` applies. -/
+Unlike {name}`TauCeti.min_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn`, the potential {lean}`c`
+may vanish: where {lean}`q` is negative, $`c \cdot q \le 0` and the weak principle
+{name}`TauCeti.ge_of_laplacian_add_fderiv_nonpos_of_isMinOn` applies. -/
 theorem min_le_of_laplacian_add_fderiv_le_mul_of_isMinOn [Nontrivial E] {K : Set E}
     (hK : IsCompact K) {S : Set ι} (hS : IsCompact S) {q : E → ι → ℝ} {c : E → ℝ} {m β : ℝ}
     (hcont : ContinuousOn (fun p : E × ι ↦ q p.1 p.2) (K ×ˢ S))
@@ -237,16 +259,18 @@ theorem min_le_of_laplacian_add_fderiv_le_mul_of_isMinOn [Nontrivial E] {K : Set
   exact ⟨γ, hγx, hγ, hcd, b, hb, hle.trans (mul_nonpos_of_nonneg_of_nonpos (hc hx hs hmin hlt)
     (hlt.le.trans (min_le_right _ _)))⟩
 
-/-- **The weak minimum principle for lower envelopes with a nonnegative potential and a source.**
-Let `K` and `S` be compact, with `K` in the closed ball of radius `R` about `y₀` in a nontrivial
-space `E` of dimension `n`, and let `q` be jointly continuous on `K × S`. Suppose that `q ≥ m` on
-`frontier K × S`, and that at each interior point `x` and each parameter `s` minimizing `q x` over
-`S` with `q x s < min m 0`, we have `c x ≥ 0` and there is a local section `γ` of `S` through `s`,
-with `y ↦ q y (γ y)` `C²` at `x`, such that `Δ (q · γ) x ≤ c x · q x s + k`, where `k ≥ 0`. Then
-`q ≥ min m 0 - k R² / (2 n)` on `K × S`.
+/-- *The weak minimum principle for lower envelopes with a nonnegative potential and a source.* Let
+{lean}`K` and {lean}`S` be compact, with {lean}`K` in the closed ball of radius {lean}`R` about
+{lean}`y₀` in a nontrivial space {lean}`E` of dimension $`n`, and let {lean}`q` be jointly
+continuous on $`K \times S`. Suppose that $`q \ge m` on {lean}`frontier K × S`, and that at each
+interior point {lean}`x` and each parameter {lean}`s` minimizing {lean}`q x` over {lean}`S` with
+{lean}`q x s < min m 0`, we have {lean}`c x ≥ 0` and there is a local section $`\gamma` of {lean}`S`
+through {lean}`s`, with $`y \mapsto q(y, \gamma(y))` $`C^2` at {lean}`x`, such that
+$`\Delta (q \cdot \gamma) x \le c x \cdot q x s + k`, where $`k \ge 0`. Then
+$`q \ge \min m 0 - k R^2 / (2 n)` on $`K \times S`.
 
-The potential `c` may vanish, so it need not absorb the source `k`: the source costs at most
-`k R² / (2 n)` below the frontier bound. -/
+The potential {lean}`c` may vanish, so it need not absorb the source {lean}`k`: the source costs at
+most $`k R^2 / (2 n)` below the frontier bound. -/
 theorem min_sub_le_of_laplacian_le_mul_add_of_isMinOn [Nontrivial E] {K : Set E}
     (hK : IsCompact K) {y₀ : E} {R : ℝ} (hKR : K ⊆ closedBall y₀ R) {S : Set ι}
     (hS : IsCompact S) {q : E → ι → ℝ} {c : E → ℝ} {m k : ℝ} (hk : 0 ≤ k)
@@ -300,16 +324,19 @@ theorem min_sub_le_of_laplacian_le_mul_add_of_isMinOn [Nontrivial E] {K : Set E}
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [ProperSpace V]
 
-/-- **The minimum principle for the quadratic form of a field of bilinear forms.** Let `B` be a
-field of bilinear forms on `V` over a compact set `K`, with `(x, v) ↦ B x v v` continuous on
-`K × sphere 0 1`. Suppose that `B x v v ≥ m` for `x ∈ frontier K` and unit `v`, and that at each
-interior point `x` and each unit `v` minimizing `B x u u` over the unit sphere with
-`B x v v < min m (-k / c₀)`, we have `c x ≥ c₀` and there are a local section `w` of the unit
-sphere through `v`, with `y ↦ B y (w y) (w y)` `C²` at `x`, and a drift vector `b` such that the
-differential inequality `Δ (B · (w ·) (w ·)) x + D (B · (w ·) (w ·)) x b ≤ c x · B x v v + k`
-holds, where `c₀ > 0` and `k ≥ 0`. Then `B x v v ≥ min m (-k / c₀) ‖v‖²` on `K` for every `v`.
-When `V` is an inner product space and each `B x` is symmetric, this bounds the least eigenvalue
-of `B x` from below, and the minimizing `v` are its unit eigenvectors. -/
+/-- *The minimum principle for the quadratic form of a field of bilinear forms.* Let {lean}`B` be a
+field of bilinear forms on {lean}`V` over a compact set {lean}`K`, with $`(x, v) \mapsto B x v v`
+continuous on {lean}`K × sphere 0 1`. Suppose that {lean}`B x v v ≥ m` for {lean}`x ∈ frontier K`
+and unit {lean}`v`, and that at each interior point {lean}`x` and each unit {lean}`v` minimizing
+$`B(x)(u, u)` over the unit sphere with {lean}`B x v v < min m (-k / c₀)`, we have {lean}`c x ≥ c₀`
+and there are a local section $`w` of the unit sphere through {lean}`v`, with
+$`y \mapsto B(y)(w(y), w(y))` $`C^2` at {lean}`x`, and a drift vector $`b` such that the
+differential inequality
+$`\Delta (B \cdot (w \cdot) (w \cdot)) x + D (B \cdot (w \cdot) (w \cdot)) x b \le c x \cdot B x v v + k`
+holds, where $`c_0 > 0` and $`k \ge 0`. Then $`B(x)(v, v) \ge \min(m, -k / c_0) \|v\|^2` on
+{lean}`K` for every {lean}`v`. When {lean}`V` is an inner product space and each {lean}`B x` is
+symmetric, this bounds the least eigenvalue of {lean}`B x` from below, and the minimizing {lean}`v`
+are its unit eigenvectors. -/
 theorem min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn {K : Set E}
     (hK : IsCompact K) {B : E → LinearMap.BilinForm ℝ V} {c : E → ℝ} {m k c₀ : ℝ} (hc₀ : 0 < c₀)
     (hk : 0 ≤ k)
@@ -330,14 +357,15 @@ theorem min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_add_of_isMinOn {K : Se
   have : FiniteDimensional ℝ V := .of_locallyCompactSpace ℝ
   exact (B x).mul_norm_sq_le_of_forall_mem_sphere (fun u hu ↦ hunit hu) v
 
-/-- **The weak minimum principle for the quadratic form of a field of bilinear forms.** Let `B` be
-a field of bilinear forms on `V` over a compact set `K` in a nontrivial space `E`, with
-`(x, v) ↦ B x v v` continuous on `K × sphere 0 1`. Suppose that `B x v v ≥ m` for
-`x ∈ frontier K` and unit `v`, and that at each interior point `x` and each unit `v` minimizing
-`B x u u` over the unit sphere with `B x v v < m`, there are a local section `w` of the unit sphere
-through `v`, with `y ↦ B y (w y) (w y)` `C²` at `x`, and a drift vector `b` with `‖b‖ ≤ β` such
-that `Δ (B · (w ·) (w ·)) x + D (B · (w ·) (w ·)) x b ≤ 0`. Then `B x v v ≥ m ‖v‖²` on `K` for
-every `v`. -/
+/-- *The weak minimum principle for the quadratic form of a field of bilinear forms.* Let {lean}`B`
+be a field of bilinear forms on {lean}`V` over a compact set {lean}`K` in a nontrivial space
+{lean}`E`, with $`(x, v) \mapsto B x v v` continuous on {lean}`K × sphere 0 1`. Suppose that
+{lean}`B x v v ≥ m` for {lean}`x ∈ frontier K` and unit {lean}`v`, and that at each interior point
+{lean}`x` and each unit {lean}`v` minimizing $`B(x)(u, u)` over the unit sphere with
+{lean}`B x v v < m`, there are a local section $`w` of the unit sphere through {lean}`v`, with
+$`y \mapsto B(y)(w(y), w(y))` $`C^2` at {lean}`x`, and a drift vector $`b` with $`\|b\| \le \beta`
+such that $`\Delta (B \cdot (w \cdot) (w \cdot)) x + D (B \cdot (w \cdot) (w \cdot)) x b \le 0`.
+Then $`B(x)(v, v) \ge m \|v\|^2` on {lean}`K` for every {lean}`v`. -/
 theorem mul_norm_sq_le_of_laplacian_add_fderiv_nonpos_of_isMinOn [Nontrivial E] {K : Set E}
     (hK : IsCompact K) {B : E → LinearMap.BilinForm ℝ V} {m β : ℝ}
     (hcont : ContinuousOn (fun p : E × V ↦ B p.1 p.2 p.2) (K ×ˢ sphere 0 1))
@@ -355,16 +383,18 @@ theorem mul_norm_sq_le_of_laplacian_add_fderiv_nonpos_of_isMinOn [Nontrivial E] 
   have : FiniteDimensional ℝ V := .of_locallyCompactSpace ℝ
   exact (B x).mul_norm_sq_le_of_forall_mem_sphere (fun u hu ↦ hunit hu) v
 
-/-- **The weak minimum principle for the quadratic form of a field of bilinear forms, with a
-nonnegative potential.** Let `B` be a field of bilinear forms on `V` over a compact set `K` in a
-nontrivial space `E`, with `(x, v) ↦ B x v v` continuous on `K × sphere 0 1`. Suppose that
-`B x v v ≥ m` for `x ∈ frontier K` and unit `v`, and that at each interior point `x` and each unit
-`v` minimizing `B x u u` over the unit sphere with `B x v v < min m 0`, we have `c x ≥ 0` and there
-are a local section `w` of the unit sphere through `v`, with `y ↦ B y (w y) (w y)` `C²` at `x`, and
-a drift vector `b` with `‖b‖ ≤ β` such that
-`Δ (B · (w ·) (w ·)) x + D (B · (w ·) (w ·)) x b ≤ c x · B x v v`. Then `B x v v ≥ min m 0 ‖v‖²` on
-`K` for every `v`. When `V` is an inner product space and each `B x` is symmetric, this bounds the
-least eigenvalue of `B x` from below by `min m 0`, also where the potential `c` vanishes. -/
+/-- *The weak minimum principle for the quadratic form of a field of bilinear forms, with a
+nonnegative potential.* Let {lean}`B` be a field of bilinear forms on {lean}`V` over a compact set
+{lean}`K` in a nontrivial space {lean}`E`, with $`(x, v) \mapsto B x v v` continuous on
+{lean}`K × sphere 0 1`. Suppose that {lean}`B x v v ≥ m` for {lean}`x ∈ frontier K` and unit
+{lean}`v`, and that at each interior point {lean}`x` and each unit {lean}`v` minimizing
+$`B(x)(u, u)` over the unit sphere with {lean}`B x v v < min m 0`, we have {lean}`c x ≥ 0` and there
+are a local section $`w` of the unit sphere through {lean}`v`, with $`y \mapsto B(y)(w(y), w(y))`
+$`C^2` at {lean}`x`, and a drift vector $`b` with $`\|b\| \le \beta` such that
+$`\Delta (B \cdot (w \cdot) (w \cdot)) x + D (B \cdot (w \cdot) (w \cdot)) x b \le c x \cdot B x v v`.
+Then $`B(x)(v, v) \ge \min(m, 0) \|v\|^2` on {lean}`K` for every {lean}`v`. When {lean}`V` is an
+inner product space and each {lean}`B x` is symmetric, this bounds the least eigenvalue of
+{lean}`B x` from below by {lean}`min m 0`, also where the potential {lean}`c` vanishes. -/
 theorem min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_of_isMinOn [Nontrivial E] {K : Set E}
     (hK : IsCompact K) {B : E → LinearMap.BilinForm ℝ V} {c : E → ℝ} {m β : ℝ}
     (hcont : ContinuousOn (fun p : E × V ↦ B p.1 p.2 p.2) (K ×ˢ sphere 0 1))
@@ -384,17 +414,19 @@ theorem min_mul_norm_sq_le_of_laplacian_add_fderiv_le_mul_of_isMinOn [Nontrivial
   have : FiniteDimensional ℝ V := .of_locallyCompactSpace ℝ
   exact (B x).mul_norm_sq_le_of_forall_mem_sphere (fun u hu ↦ hunit hu) v
 
-/-- **The weak minimum principle for the quadratic form of a field of bilinear forms, with a
-nonnegative potential and a source.** Let `B` be a field of bilinear forms on `V` over a compact
-set `K` lying in the closed ball of radius `R` about `y₀` in a nontrivial space `E` of dimension
-`n`, with `(x, v) ↦ B x v v` continuous on `K × sphere 0 1`. Suppose that `B x v v ≥ m` for
-`x ∈ frontier K` and unit `v`, and that at each interior point `x` and each unit `v` minimizing
-`B x u u` over the unit sphere with `B x v v < min m 0`, we have `c x ≥ 0` and there is a local
-section `w` of the unit sphere through `v`, with `y ↦ B y (w y) (w y)` `C²` at `x`, such that
-`Δ (B · (w ·) (w ·)) x ≤ c x · B x v v + k`, where `k ≥ 0`. Then
-`B x v v ≥ (min m 0 - k R² / (2 n)) ‖v‖²` on `K` for every `v`. When `V` is an inner product space
-and each `B x` is symmetric, this bounds the least eigenvalue of `B x` from below, also where the
-potential `c` vanishes and cannot absorb the source. -/
+/-- *The weak minimum principle for the quadratic form of a field of bilinear forms, with a
+nonnegative potential and a source.* Let {lean}`B` be a field of bilinear forms on {lean}`V` over a
+compact set {lean}`K` lying in the closed ball of radius {lean}`R` about {lean}`y₀` in a nontrivial
+space {lean}`E` of dimension $`n`, with $`(x, v) \mapsto B x v v` continuous on
+{lean}`K × sphere 0 1`. Suppose that {lean}`B x v v ≥ m` for {lean}`x ∈ frontier K` and unit
+{lean}`v`, and that at each interior point {lean}`x` and each unit {lean}`v` minimizing
+$`B(x)(u, u)` over the unit sphere with {lean}`B x v v < min m 0`, we have {lean}`c x ≥ 0` and there
+is a local section $`w` of the unit sphere through {lean}`v`, with $`y \mapsto B(y)(w(y), w(y))`
+$`C^2` at {lean}`x`, such that $`\Delta (B \cdot (w \cdot) (w \cdot)) x \le c x \cdot B x v v + k`,
+where $`k \ge 0`. Then $`B(x)(v, v) \ge (\min(m, 0) - k R^2 / (2 n)) \|v\|^2` on {lean}`K` for every
+{lean}`v`. When {lean}`V` is an inner product space and each {lean}`B x` is symmetric, this bounds
+the least eigenvalue of {lean}`B x` from below, also where the potential {lean}`c` vanishes and
+cannot absorb the source. -/
 theorem min_sub_mul_norm_sq_le_of_laplacian_le_mul_add_of_isMinOn [Nontrivial E] {K : Set E}
     (hK : IsCompact K) {y₀ : E} {R : ℝ} (hKR : K ⊆ closedBall y₀ R)
     {B : E → LinearMap.BilinForm ℝ V} {c : E → ℝ} {m k : ℝ} (hk : 0 ≤ k)

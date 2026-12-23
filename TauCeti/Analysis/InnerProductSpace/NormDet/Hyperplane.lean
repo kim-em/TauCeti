@@ -9,21 +9,27 @@ public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.Analysis.InnerProductSpace.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobian of the projection between two hyperplanes
 
-For unit vectors `ν` and `e` in a finite-dimensional real inner product space, the orthogonal
-projection onto the hyperplane `(ℝ ∙ e)ᗮ`, restricted to the hyperplane `(ℝ ∙ ν)ᗮ`, has Jacobian
-`LinearMap.normDet` equal to `|⟪ν, e⟫|`, the cosine of the angle between the hyperplanes
-(`LinearMap.normDet_domRestrict_orthogonalProjectionOnto`). This is the tangential Jacobian of the
-projection onto `(ℝ ∙ e)ᗮ` along a hypersurface with unit normal `ν`, the factor in the area
-formula that slices a hypersurface by the lines parallel to `e`.
+For unit vectors $`\nu` and $`e` in a finite-dimensional real inner product space, the orthogonal
+projection onto the hyperplane $`(\mathbb{R} \cdot e)^{\perp}`, restricted to the hyperplane
+$`(\mathbb{R} \cdot \nu)^{\perp}`, has Jacobian {name}`LinearMap.normDet` equal to
+$`|\langle \nu, e \rangle|`, the cosine of the angle between the hyperplanes
+({forward}`LinearMap.normDet_domRestrict_orthogonalProjectionOnto`). This is the tangential Jacobian
+of the projection onto $`(\mathbb{R} \cdot e)^{\perp}` along a hypersurface with unit normal $`\nu`,
+the factor in the area formula that slices a hypersurface by the lines parallel to $`e`.
 
-The computation rests on a general fact (`LinearMap.normDet_eq_sqrt_one_sub_norm_sq_of_inner`): a
-linear map whose Gram form is `⟪v, w⟫ - ⟪a, v⟫ ⟪a, w⟫` has Jacobian `√(1 - ‖a‖²)`, since in an
-orthonormal basis its Gram matrix is a rank-one perturbation of the identity, whose determinant is
-given by the matrix determinant lemma `Matrix.det_one_add_replicateCol_mul_replicateRow`.
+The computation rests on a general fact
+({forward}`LinearMap.normDet_eq_sqrt_one_sub_norm_sq_of_inner`): a linear map whose Gram form is
+$`\langle v, w \rangle - \langle a, v \rangle \langle a, w \rangle` has Jacobian
+$`\sqrt{1 - \|a\|^2}`, since in an orthonormal basis its Gram matrix is a rank-one perturbation of
+the identity, whose determinant is given by the matrix determinant lemma
+{name}`Matrix.det_one_add_replicateCol_mul_replicateRow`.
 -/
 
 public section
@@ -35,8 +41,9 @@ namespace LinearMap
 variable {U F : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDimensional ℝ U]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **`normDet` of a rank-one contraction of the Gram form.** If the Gram form of `f` is the
-inner product minus the square of the functional `⟪a, ·⟫`, then `f.normDet = √(1 - ‖a‖²)`. -/
+/-- *{name}`normDet` of a rank-one contraction of the Gram form.* If the Gram form of {lean}`f` is
+the inner product minus the square of the functional {lean}`(⟪a, ·⟫)`, then
+$`\operatorname{normDet}(f) = \sqrt{1 - \|a\|^2}`. -/
 theorem normDet_eq_sqrt_one_sub_norm_sq_of_inner (f : U →ₗ[ℝ] F) (a : U)
     (hf : ∀ v w, ⟪f v, f w⟫ = ⟪v, w⟫ - ⟪a, v⟫ * ⟪a, w⟫) :
     f.normDet = √(1 - ‖a‖ ^ 2) := by
@@ -60,8 +67,9 @@ theorem normDet_eq_sqrt_one_sub_norm_sq_of_inner (f : U →ₗ[ℝ] F) (a : U)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Projecting one hyperplane onto another.** For unit vectors `ν` and `e`, the orthogonal
-projection onto `(ℝ ∙ e)ᗮ`, restricted to the hyperplane `(ℝ ∙ ν)ᗮ`, has Jacobian `|⟪ν, e⟫|`. -/
+/-- *Projecting one hyperplane onto another.* For unit vectors {lean}`ν` and {lean}`e`, the
+orthogonal projection onto {lean}`(ℝ ∙ e)ᗮ`, restricted to the hyperplane {lean}`(ℝ ∙ ν)ᗮ`, has
+Jacobian {lean}`|⟪ν, e⟫|`. -/
 theorem normDet_domRestrict_orthogonalProjectionOnto {ν e : E} (hν : ‖ν‖ = 1) (he : ‖e‖ = 1) :
     ((ℝ ∙ e)ᗮ.orthogonalProjectionOnto.toLinearMap.domRestrict (ℝ ∙ ν)ᗮ).normDet =
       |⟪ν, e⟫| := by

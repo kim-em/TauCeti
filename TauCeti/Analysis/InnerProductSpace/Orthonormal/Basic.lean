@@ -8,41 +8,46 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.Bases
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairwise distance, countability, and elementary constructions for orthonormal families
 
-Two distinct vectors of an orthonormal family in an inner product space sit at squared distance `2`,
-hence at distance `√2` (`Orthonormal.norm_sub_sq`, `Orthonormal.norm_sub_eq_sqrt_two`,
-`Orthonormal.dist_eq_sqrt_two`). Consequently the range of an orthonormal family carries the
-discrete subspace topology (`Orthonormal.discreteTopology_range`), and the open balls of radius
-`√2 / 2` around its members are pairwise disjoint, so in a separable inner product space every
-orthonormal family is countable (`Orthonormal.countable_of_separableSpace`), and more generally
-any orthonormal family has lifted index cardinality at most that of any dense-range map
-(`Orthonormal.lift_mk_le_of_denseRange`), or at most `max (#ι) ℵ₀` under a continuous dense-range
-map from a topological module densely spanned by `ι`
-(`Orthonormal.lift_mk_le_max_aleph0_of_denseRange`).
+Two distinct vectors of an orthonormal family in an inner product space sit at squared distance
+$`2`, hence at distance $`\sqrt{2}` ({forward}`Orthonormal.norm_sub_sq`,
+{forward}`Orthonormal.norm_sub_eq_sqrt_two`, {forward}`Orthonormal.dist_eq_sqrt_two`). Consequently
+the range of an orthonormal family carries the discrete subspace topology
+({forward}`Orthonormal.discreteTopology_range`), and the open balls of radius $`\sqrt{2} / 2` around
+its members are pairwise disjoint, so in a separable inner product space every orthonormal family is
+countable ({forward}`Orthonormal.countable_of_separableSpace`), and more generally any orthonormal
+family has lifted index cardinality at most that of any dense-range map
+({forward}`Orthonormal.lift_mk_le_of_denseRange`), or at most $`\max(\#\iota, \aleph_0)` under a
+continuous dense-range map from a topological module densely spanned by $`\iota`
+({forward}`Orthonormal.lift_mk_le_max_aleph0_of_denseRange`).
 
-Independently of separability, Bessel's inequality `Orthonormal.inner_products_summable` implies
-that any vector pairs nontrivially with at most countably many members of an orthonormal family
-(`Orthonormal.countable_support_inner_left`, `Orthonormal.countable_support_inner_right`). Together,
-these two countability properties characterize separability of inner product spaces carrying a
-Hilbert basis and bound basis-overlap supports in arbitrary Hilbert spaces to prove invariance of
-Hilbert-basis cardinality.
+Independently of separability, Bessel's inequality {name}`Orthonormal.inner_products_summable`
+implies that any vector pairs nontrivially with at most countably many members of an orthonormal
+family ({forward}`Orthonormal.countable_support_inner_left`,
+{forward}`Orthonormal.countable_support_inner_right`). Together, these two countability properties
+characterize separability of inner product spaces carrying a Hilbert basis and bound basis-overlap
+supports in arbitrary Hilbert spaces to prove invariance of Hilbert-basis cardinality.
 
-The file also records elementary constructions: nonemptiness of `{f : ι → E | Orthonormal 𝕜 f}`
-in finite dimension (`TauCeti.nonempty_setOfPred_orthonormal_iff`), completing a unit vector to an
-orthonormal pair in the plane of a second unit vector
-(`TauCeti.exists_orthonormal_pair_eq_inner_smul_add_sqrt_smul`), extracting orthonormal pairs
-(`Orthonormal.pair`), normalized orthogonal sums from a real orthonormal four-tuple
-(`Orthonormal.inv_sqrt_two_add_pair`), and orthonormal bases from orthonormal families of `dim E`
-vectors (`Orthonormal.exists_orthonormalBasis_coe_eq`).
+The file also records elementary constructions: nonemptiness of
+$`\{f : \iota \to E \mid \operatorname{Orthonormal}(\Bbbk, f)\}` in finite dimension
+({forward}`TauCeti.nonempty_setOfPred_orthonormal_iff`), completing a unit vector to an orthonormal
+pair in the plane of a second unit vector
+({forward}`TauCeti.exists_orthonormal_pair_eq_inner_smul_add_sqrt_smul`), extracting orthonormal
+pairs ({forward}`Orthonormal.pair`), normalized orthogonal sums from a real orthonormal four-tuple
+({forward}`Orthonormal.inv_sqrt_two_add_pair`), and orthonormal bases from orthonormal families of
+$`\dim E` vectors ({forward}`Orthonormal.exists_orthonormalBasis_coe_eq`).
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Chapter I, §4.
-* P. R. Halmos, *A Hilbert Space Problem Book*, 2nd ed., Problem 7.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, §II.3.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Chapter I, §4.
+* P. R. Halmos, _A Hilbert Space Problem Book_, 2nd ed., Problem 7.
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, §II.3.
 -/
 
 public section
@@ -55,8 +60,8 @@ namespace TauCeti
 
 variable {𝕜 ι E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- On a finite-dimensional inner product space, an orthonormal `ι`-tuple exists iff
-`Fintype.card ι ≤ Module.finrank 𝕜 E`. -/
+/-- On a finite-dimensional inner product space, an orthonormal {lean}`ι`-tuple exists iff
+{lean}`Fintype.card ι ≤ Module.finrank 𝕜 E`. -/
 theorem nonempty_setOfPred_orthonormal_iff [Fintype ι] [FiniteDimensional 𝕜 E] :
     {f : ι → E | Orthonormal 𝕜 f}.Nonempty ↔ Fintype.card ι ≤ Module.finrank 𝕜 E := by
   refine ⟨fun ⟨f, hf⟩ ↦ hf.linearIndependent.fintype_card_le_finrank, fun h ↦ ?_⟩
@@ -64,9 +69,10 @@ theorem nonempty_setOfPred_orthonormal_iff [Fintype ι] [FiniteDimensional 𝕜 
   exact ⟨fun i ↦ stdOrthonormalBasis 𝕜 E (emb i),
     (stdOrthonormalBasis 𝕜 E).orthonormal.comp emb emb.injective⟩
 
-/-- A unit vector `u` completes to an orthonormal pair `u, w` spanning the plane of a second unit
-vector `v ≠ ±u`, with `v = ⟪u, v⟫ • u + √(1 - ⟪u, v⟫ ^ 2) • w`: take
-`w = (v - ⟪u, v⟫ • u) / √(1 - ⟪u, v⟫ ^ 2)`. -/
+/-- A unit vector {lean}`u` completes to an orthonormal pair $`u, w` spanning the plane of a second
+unit vector $`v \ne \pm u`, with
+$`v = \langle u, v\rangle \cdot u + \sqrt{1 - \langle u, v\rangle^2} \cdot w`: take
+$`w = (v - \langle u, v\rangle \cdot u) / \sqrt{1 - \langle u, v\rangle^2}`. -/
 theorem exists_orthonormal_pair_eq_inner_smul_add_sqrt_smul {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] {u v : F} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h₁ : ⟪u, v⟫_ℝ ≠ 1)
     (h₂ : ⟪u, v⟫_ℝ ≠ -1) :
@@ -96,18 +102,18 @@ namespace Orthonormal
 variable {𝕜 : Type*} {E : Type*} {ι : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E]
   [InnerProductSpace 𝕜 E] {v : ι → E}
 
-/-- Two distinct vectors of an orthonormal family have `‖v i - v j‖ ^ 2 = 2`. -/
+/-- Two distinct vectors of an orthonormal family have {lean}`‖v i - v j‖ ^ 2 = 2`. -/
 theorem norm_sub_sq (hv : Orthonormal 𝕜 v) {i j : ι} (hij : i ≠ j) :
     ‖v i - v j‖ ^ 2 = 2 := by
   rw [@_root_.norm_sub_sq 𝕜, hv.norm_eq_one i, hv.norm_eq_one j, hv.inner_eq_zero hij]
   norm_num
 
-/-- Two distinct vectors of an orthonormal family satisfy `‖v i - v j‖ = √2`. -/
+/-- Two distinct vectors of an orthonormal family satisfy {lean}`‖v i - v j‖ = √2`. -/
 theorem norm_sub_eq_sqrt_two (hv : Orthonormal 𝕜 v) {i j : ι} (hij : i ≠ j) :
     ‖v i - v j‖ = √2 := by
   rw [← Real.sqrt_sq (norm_nonneg _), hv.norm_sub_sq hij]
 
-/-- Two distinct vectors of an orthonormal family sit at distance `√2`. -/
+/-- Two distinct vectors of an orthonormal family sit at distance $`\sqrt{2}`. -/
 theorem dist_eq_sqrt_two (hv : Orthonormal 𝕜 v) {i j : ι} (hij : i ≠ j) :
     dist (v i) (v j) = √2 := by
   rw [dist_eq_norm, hv.norm_sub_eq_sqrt_two hij]
@@ -119,14 +125,14 @@ theorem discreteTopology_range (hv : Orthonormal 𝕜 v) : DiscreteTopology (Set
       subst hi hj
       exact (hv.dist_eq_sqrt_two fun hij ↦ hne (Subtype.ext (congrArg v hij))).symm.le
 
-/-- **Countable Fourier support.** Every vector has nonzero inner product with at most countably
+/-- *Countable Fourier support.* Every vector has nonzero inner product with at most countably
 many members of an orthonormal family. -/
 theorem countable_support_inner_left (hv : Orthonormal 𝕜 v) (x : E) :
     (Function.support fun i ↦ ⟪v i, x⟫_𝕜).Countable := by
   refine (hv.inner_products_summable x).countable_support.mono fun i hi ↦ ?_
   exact pow_ne_zero 2 (norm_ne_zero_iff.2 hi)
 
-/-- Right-hand inner-product form of `Orthonormal.countable_support_inner_left`. -/
+/-- Right-hand inner-product form of {name}`Orthonormal.countable_support_inner_left`. -/
 theorem countable_support_inner_right (hv : Orthonormal 𝕜 v) (x : E) :
     (Function.support fun i ↦ ⟪x, v i⟫_𝕜).Countable := by
   refine (hv.countable_support_inner_left x).mono fun i (hi : ⟪x, v i⟫_𝕜 ≠ 0) ↦ ?_
@@ -138,8 +144,8 @@ private theorem pairwise_disjoint_ball (hv : Orthonormal 𝕜 v) :
     Pairwise (Function.onFun Disjoint fun i ↦ Metric.ball (v i) (√2 / 2)) :=
   fun _ _ hij ↦ Metric.ball_disjoint_ball (by rw [add_halves, hv.dist_eq_sqrt_two hij])
 
-/-- If `ψ : α → E` has dense range, then any orthonormal family `v : ι → E` has lifted index
-cardinality at most `#α`. -/
+/-- If $`\psi : \alpha \to E` has dense range, then any orthonormal family $`v : \iota \to E` has
+lifted index cardinality at most {lean}`#α`. -/
 theorem lift_mk_le_of_denseRange {𝕜 E : Type*} {ι : Type u} {α : Type v}
     [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     {v : ι → E} (hv : Orthonormal 𝕜 v) {ψ : α → E} (hψ : DenseRange ψ) :
@@ -147,9 +153,9 @@ theorem lift_mk_le_of_denseRange {𝕜 E : Type*} {ι : Type u} {α : Type v}
   hv.pairwise_disjoint_ball.lift_mk_le_of_isOpen_disjoint_of_denseRange
     (fun _ ↦ Metric.isOpen_ball) (fun i ↦ ⟨v i, Metric.mem_ball_self (by positivity)⟩) hψ
 
-/-- **Density-character bound.** If `E` is a topological `𝕜`-module densely spanned by `w : ι → E`
-and `f : E → F` is continuous with dense range, then any orthonormal family `v : κ → F` has index
-cardinality at most `max (#ι) ℵ₀`. -/
+/-- *Density-character bound.* If {lean}`E` is a topological {lean}`𝕜`-module densely spanned by
+$`w : \iota \to E` and $`f : E \to F` is continuous with dense range, then any orthonormal family
+$`v : \kappa \to F` has index cardinality at most {lean}`max (#ι) ℵ₀`. -/
 theorem lift_mk_le_max_aleph0_of_denseRange {𝕜 E F : Type*} {ι : Type u} {κ : Type v}
     [RCLike 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E] [ContinuousAdd E]
     [ContinuousSMul 𝕜 E] [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
@@ -186,8 +192,9 @@ theorem pair {f : ι → E} (hf : Orthonormal 𝕜 f) {i j : ι} (hij : i ≠ j)
     Orthonormal 𝕜 ![f i, f j] := by
   simp [hf.norm_eq_one i, hf.norm_eq_one j, hf.inner_eq_zero hij]
 
-/-- For an orthonormal four-tuple `![x₁, x₂, y₁, y₂]` in a real inner product space, the
-normalized sums `(√2)⁻¹ • (x₁ + x₂)` and `(√2)⁻¹ • (y₁ + y₂)` form an orthonormal pair. -/
+/-- For an orthonormal four-tuple {lean}`![x₁, x₂, y₁, y₂]` in a real inner product space, the
+normalized sums $`(\sqrt{2})^{-1} \cdot (x_1 + x_2)` and $`(\sqrt{2})^{-1} \cdot (y_1 + y_2)` form
+an orthonormal pair. -/
 theorem inv_sqrt_two_add_pair {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {x₁ x₂ y₁ y₂ : V} (h : Orthonormal ℝ ![x₁, x₂, y₁, y₂]) :
     Orthonormal ℝ ![(√2)⁻¹ • (x₁ + x₂), (√2)⁻¹ • (y₁ + y₂)] := by

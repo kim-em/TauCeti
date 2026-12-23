@@ -14,45 +14,50 @@ import TauCeti.MeasureTheory.Function.Lp.BallAverage
 import TauCeti.MeasureTheory.Function.Lp.Subsequence
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.LocallyNull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superharmonic representatives of functions with the super-mean-value property
 
-Let `U` be an open subset of a finite-dimensional real inner product space with an additive Haar
-measure `μ`, and let `f : E → ℝ` be locally integrable on `U` with the **super-mean-value
-property** at almost every point of `U`:
+Let $`U` be an open subset of a finite-dimensional real inner product space with an additive Haar
+measure $`\mu`, and let $`f : E \to \mathbb{R}` be locally integrable on $`U` with the
+*super-mean-value property* at almost every point of $`U`:
 
-`⨍ z in ball x r, f z ∂μ ≤ f x` whenever `closedBall x r ⊆ U`.
+$`\frac{1}{\mu(\operatorname{ball}(x, r))}\int_{\operatorname{ball}(x, r)} f(z)\,d\mu(z) \le f(x)`
+whenever $`\operatorname{closedBall}(x, r) \subseteq U`.
 
 Such a function is a superharmonic function up to a null set. Its ball means decrease with the
-radius, so they converge at every point of `U` as the radius tends to `0`. The limit `s`, with
-values in `(-∞, ⊤]`, is superharmonic in the sense of `TauCeti.IsSuperharmonicOn` and equals `f`
-almost everywhere on `U` by the Lebesgue differentiation theorem
-(`TauCeti.exists_isSuperharmonicOn_ae_eq_of_ae_setAverage_ball_le`).
+radius, so they converge at every point of $`U` as the radius tends to $`0`. The limit $`s`, with
+values in $`(-\infty, \top]`, is superharmonic in the sense of {name}`TauCeti.IsSuperharmonicOn` and
+equals $`f` almost everywhere on $`U` by the Lebesgue differentiation theorem
+({forward}`TauCeti.exists_isSuperharmonicOn_ae_eq_of_ae_setAverage_ball_le`).
 
-This is how a limit of superharmonic functions in `L¹_loc(U)` becomes superharmonic, as in
-Hartogs' lemma. The super-mean-value property, in this almost-everywhere form, passes to limits in
-`L¹_loc(U)` (`TauCeti.ae_setAverage_ball_le_of_tendsto_setLIntegral_enorm_sub`). The value of the
-limit at a point is at most the `liminf` of any functions dominating the ball means of the
-sequence there (`TauCeti.le_liminf_of_tendsto_setLIntegral_enorm_sub`). For superharmonic
-functions `sₖ`, each value `sₖ x` dominates the ball averages of the real part of `sₖ`, and this
-is the inequality `s x ≤ liminf sₖ x` of Hartogs' lemma; it may be strict, even on a dense set.
+This is how a limit of superharmonic functions in $`L^1_{\mathrm{loc}}(U)` becomes superharmonic, as
+in Hartogs' lemma. The super-mean-value property, in this almost-everywhere form, passes to limits
+in $`L^1_{\mathrm{loc}}(U)`
+({forward}`TauCeti.ae_setAverage_ball_le_of_tendsto_setLIntegral_enorm_sub`). The value of the limit
+at a point is at most the $`\liminf` of any functions dominating the ball means of the sequence
+there ({forward}`TauCeti.le_liminf_of_tendsto_setLIntegral_enorm_sub`). For superharmonic functions
+$`s_k`, each value $`s_k x` dominates the ball averages of the real part of $`s_k`, and this is the
+inequality $`s x \le \liminf s_k x` of Hartogs' lemma; it may be strict, even on a dense set.
 
 ## Main results
 
-* `TauCeti.exists_isSuperharmonicOn_ae_eq_of_ae_setAverage_ball_le`: a locally integrable function
-  with the super-mean-value property at almost every point has a superharmonic representative,
-  which is the limit of its ball means at every point and dominates them.
-* `TauCeti.ae_setAverage_ball_le_of_tendsto_setLIntegral_enorm_sub`: the super-mean-value property
-  almost everywhere is closed under convergence in `L¹_loc(U)`.
-* `TauCeti.le_liminf_of_tendsto_setLIntegral_enorm_sub`: the pointwise `liminf` inequality for
-  limits in `L¹_loc(U)`.
+* {forward}`TauCeti.exists_isSuperharmonicOn_ae_eq_of_ae_setAverage_ball_le`: a locally integrable
+  function with the super-mean-value property at almost every point has a superharmonic
+  representative, which is the limit of its ball means at every point and dominates them.
+* {forward}`TauCeti.ae_setAverage_ball_le_of_tendsto_setLIntegral_enorm_sub`: the super-mean-value
+  property almost everywhere is closed under convergence in $`L^1_{\mathrm{loc}}(U)`.
+* {forward}`TauCeti.le_liminf_of_tendsto_setLIntegral_enorm_sub`: the pointwise $`\liminf`
+  inequality for limits in $`L^1_{\mathrm{loc}}(U)`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, Theorem 4.18 and
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, Theorem 4.18 and
   Proposition 4.21.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 4.1.9.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 4.1.9.
 -/
 
 public section
@@ -66,10 +71,12 @@ section Metric
 variable {E : Type*} [MetricSpace E] [ProperSpace E] [MeasurableSpace E]
   {μ : Measure E} {U : Set E} {ι : Type*} {l : Filter ι} {f : ι → E → ℝ} {g : E → ℝ}
 
-/-- **The super-mean-value property passes to limits in `L¹_loc`.** If the functions `f n`, locally
-integrable on the open set `U`, satisfy `⨍ z in ball x r, f n z ∂μ ≤ f n x` at almost every
-`x ∈ U` for every ball with `closedBall x r ⊆ U`, and `f n → g` in `L¹_loc(U)`, then `g` satisfies
-the same inequality at almost every point of `U`. -/
+/-- *The super-mean-value property passes to limits in $`L^1_{\mathrm{loc}}`.* If the functions
+$`f(n)`, locally integrable on the open set {lean}`U`, satisfy
+$`\frac{1}{\mu(\operatorname{ball}(x, r))}\int_{\operatorname{ball}(x, r)} f(n, z)\,d\mu(z) \le f(n, x)`
+at almost every $`x \in U` for every ball with $`\operatorname{closedBall}(x, r) \subseteq U`, and
+$`f n \to g` in $`L^1_{\mathrm{loc}}(U)`, then {lean}`g` satisfies the same inequality at almost
+every point of {lean}`U`. -/
 theorem ae_setAverage_ball_le_of_tendsto_setLIntegral_enorm_sub [OpensMeasurableSpace E]
     (hU : IsOpen U)
     {f : ℕ → E → ℝ} (hf : ∀ n, LocallyIntegrableOn (f n) U μ) (hg : LocallyIntegrableOn g U μ)
@@ -93,15 +100,16 @@ theorem ae_setAverage_ball_le_of_tendsto_setLIntegral_enorm_sub [OpensMeasurable
       (isCompact_closedBall x r) hsub ball_subset_closedBall).comp hφ.tendsto_atTop) hx
     fun j ↦ hxsup _ (hKU hxK) r hr hsub
 
-/-- **Hartogs' `liminf` inequality.** Let `f i → g` in `L¹_loc(U)`, and let `a` be the limit of the
-averages of `g` over the balls `ball x r` as `r → 0⁺`, where `U` is a neighbourhood of `x`. If each
-`b i` dominates the averages of `f i` over the balls about `x` whose closures lie in `U`, then
-`a ≤ liminf b`.
+/-- *Hartogs' {name}`liminf` inequality.* Let $`f i \to g` in $`L^1_{\mathrm{loc}}(U)`, and let
+{lean}`a` be the limit of the averages of {lean}`g` over the balls $`\operatorname{ball}(x, r)` as
+$`r \to 0^+`, where {lean}`U` is a neighbourhood of {lean}`x`. If each $`b(i)` dominates the
+averages of $`f(i)` over the balls about {lean}`x` whose closures lie in {lean}`U`, then
+$`a \le \liminf b`.
 
-Take `b i = sᵢ x` for superharmonic functions `sᵢ` whose real parts `fᵢ` have their ball averages
-at most `sᵢ x`, and `a = s x` for the superharmonic representative `s` of `g` given by
-`TauCeti.exists_isSuperharmonicOn_ae_eq_of_ae_setAverage_ball_le`. Then this is the inequality
-`s x ≤ liminf sᵢ x` of Hartogs' lemma. -/
+Take $`b i = s_i x` for superharmonic functions $`s_i` whose real parts $`f_i` have their ball
+averages at most $`s_i x`, and $`a = s(x)` for the superharmonic representative $`s` of {lean}`g`
+given by {forward}`TauCeti.exists_isSuperharmonicOn_ae_eq_of_ae_setAverage_ball_le`. Then this is
+the inequality $`s x \le \liminf s_i x` of Hartogs' lemma. -/
 theorem le_liminf_of_tendsto_setLIntegral_enorm_sub {x : E} {a : EReal} {b : ι → EReal}
     (hf : ∀ i, LocallyIntegrableOn (f i) U μ) (hg : LocallyIntegrableOn g U μ)
     (hlim : ∀ K, IsCompact K → K ⊆ U → Tendsto (fun i ↦ ∫⁻ y in K, ‖f i y - g y‖ₑ ∂μ) l (𝓝 0))
@@ -127,9 +135,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {f : E → ℝ}
   {U : Set E}
 
-/-- The supremum of the averages of `f` over the balls about `x` whose closures lie in `U`. For
-a function with the super-mean-value property it is the limit of these averages as the radius
-tends to `0`. -/
+/-- The supremum of the averages of {lean}`f` over the balls about {lean}`x` whose closures lie in
+{lean}`U`. For a function with the super-mean-value property it is the limit of these averages as
+the radius tends to $`0`. -/
 private noncomputable def supSetAverageBall (μ : Measure E) (U : Set E) (f : E → ℝ) (x : E) :
     EReal :=
   ⨆ (r : ℝ) (_ : 0 < r ∧ closedBall x r ⊆ U), ((⨍ z in ball x r, f z ∂μ : ℝ) : EReal)
@@ -149,9 +157,9 @@ private theorem exists_lt_setAverage_ball_of_lt_supSetAverageBall {x : E} {a : E
   obtain ⟨⟨hr0, hsub⟩, hr⟩ := lt_iSup_iff.1 hr
   exact ⟨r, hr0, hsub, hr⟩
 
-/-- For a function with the super-mean-value property, `supSetAverageBall` is lower
-semicontinuous: below its value at `x` lies the average over some ball about `x`, the average
-over the ball of half the radius is larger, and it is continuous in the centre. -/
+/-- For a function with the super-mean-value property, {name}`supSetAverageBall` is lower
+semicontinuous: below its value at {lean}`x` lies the average over some ball about {lean}`x`, the
+average over the ball of half the radius is larger, and it is continuous in the centre. -/
 private theorem lowerSemicontinuousOn_supSetAverageBall (hU : IsOpen U)
     (hf : LocallyIntegrableOn f U μ)
     (hsup : ∀ᵐ x ∂μ, x ∈ U → ∀ r, 0 < r → closedBall x r ⊆ U → ⨍ z in ball x r, f z ∂μ ≤ f x) :
@@ -172,11 +180,13 @@ private theorem lowerSemicontinuousOn_supSetAverageBall (hU : IsOpen U)
   rw [mem_ball] at hyx
   linarith
 
-/-- **Superharmonic representative.** Let `f` be locally integrable on the open set `U`, with
-the super-mean-value property `⨍ z in ball x r, f z ∂μ ≤ f x` at almost every `x ∈ U`, for every
-ball with `closedBall x r ⊆ U`. Then there is a superharmonic function `s` on `U` that equals `f`
-almost everywhere on `U`. At every point `x ∈ U`, the value `s x` is the limit of the averages
-of `f` over `ball x r` as `r → 0⁺`, and it dominates each of these averages. -/
+/-- *Superharmonic representative.* Let {lean}`f` be locally integrable on the open set {lean}`U`,
+with the super-mean-value property
+$`\frac{1}{\mu(\operatorname{ball}(x, r))}\int_{\operatorname{ball}(x, r)} f(z)\,d\mu(z) \le f(x)`
+at almost every $`x \in U`, for every ball with $`\operatorname{closedBall}(x, r) \subseteq U`. Then
+there is a superharmonic function $`s` on {lean}`U` that equals {lean}`f` almost everywhere on
+{lean}`U`. At every point $`x \in U`, the value $`s(x)` is the limit of the averages of {lean}`f`
+over $`\operatorname{ball}(x, r)` as $`r \to 0^+`, and it dominates each of these averages. -/
 theorem exists_isSuperharmonicOn_ae_eq_of_ae_setAverage_ball_le (hU : IsOpen U)
     (hf : LocallyIntegrableOn f U μ)
     (hsup : ∀ᵐ x ∂μ, x ∈ U → ∀ r, 0 < r → closedBall x r ⊆ U → ⨍ z in ball x r, f z ∂μ ≤ f x) :

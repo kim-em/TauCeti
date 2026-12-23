@@ -7,14 +7,20 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Hilbert bases
 
-Given Hilbert bases `b` of `E` and `c` of `F`, their orthogonal direct sum `b.prodLp c` is a
-Hilbert basis of the `L²` product `WithLp 2 (E × F)` indexed by `ι ⊕ κ`. This is the
-Hilbert-basis counterpart of `OrthonormalBasis.prod` (named `prodLp` to distinguish it from
-`HilbertBasis.prod` on `L²(μ ⊗ ν)`).
+Given Hilbert bases $`b` of $`E` and $`c` of $`F`, their orthogonal direct sum
+{forward}`HilbertBasis.prodLp` of $`b` and $`c` is a Hilbert basis of the $`L^2` product
+{forward_lean}`WithLp 2 (E × F)` indexed by $`\iota \oplus \kappa`. This is the Hilbert-basis
+counterpart of {name}`OrthonormalBasis.prod` (named {forward (full := HilbertBasis.prodLp)}`prodLp`
+to distinguish it from
+{name (scope := "TauCeti.Analysis.InnerProductSpace.L2.Product")}`HilbertBasis.prod` on
+$`L^2(\mu \otimes \nu)`).
 -/
 
 public section
@@ -27,8 +33,8 @@ variable {ι κ 𝕜 E F : Type*} [RCLike 𝕜]
 
 namespace HilbertBasis
 
-/-- The Hilbert basis of the `L²` product `WithLp 2 (E × F)` formed from Hilbert bases of `E` and
-`F`. -/
+/-- The Hilbert basis of the $`L^2` product {lean}`WithLp 2 (E × F)` formed from Hilbert bases of
+{lean}`E` and {lean}`F`. -/
 protected noncomputable def prodLp (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F) :
     HilbertBasis (ι ⊕ κ) 𝕜 (WithLp 2 (E × F)) :=
   haveI : CompleteSpace E := b.completeSpace
@@ -58,7 +64,7 @@ protected noncomputable def prodLp (b : HilbertBasis ι 𝕜 E) (c : HilbertBasi
           simpa [c.repr_apply_apply, WithLp.prod_inner_apply] using
             hx _ (Submodule.subset_span ⟨Sum.inr j, rfl⟩))
 
-/-- The left basis vectors of `b.prodLp c` are `(b i, 0)`. -/
+/-- The left basis vectors of {lean}`b.prodLp c` are {lean}`(b i, 0)`. -/
 @[simp]
 theorem prodLp_apply_inl (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F) (i : ι) :
     b.prodLp c (Sum.inl i) = WithLp.toLp 2 (b i, (0 : F)) := by
@@ -66,7 +72,7 @@ theorem prodLp_apply_inl (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 
   have : CompleteSpace F := c.completeSpace
   exact congrFun (HilbertBasis.coe_mkOfOrthogonalEqBot _ _) (Sum.inl i)
 
-/-- The right basis vectors of `b.prodLp c` are `(0, c j)`. -/
+/-- The right basis vectors of {lean}`b.prodLp c` are {lean}`(0, c j)`. -/
 @[simp]
 theorem prodLp_apply_inr (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F) (j : κ) :
     b.prodLp c (Sum.inr j) = WithLp.toLp 2 ((0 : E), c j) := by
@@ -74,8 +80,8 @@ theorem prodLp_apply_inr (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 
   have : CompleteSpace F := c.completeSpace
   exact congrFun (HilbertBasis.coe_mkOfOrthogonalEqBot _ _) (Sum.inr j)
 
-/-- Coordinates of `x` in `b.prodLp c` on the left summand agree with `b.repr` on the first
-component. -/
+/-- Coordinates of {lean}`x` in {lean}`b.prodLp c` on the left summand agree with {lean}`b.repr` on
+the first component. -/
 @[simp]
 theorem repr_prodLp_inl (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F)
     (x : WithLp 2 (E × F)) (i : ι) :
@@ -83,8 +89,8 @@ theorem repr_prodLp_inl (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F
   rw [(b.prodLp c).repr_apply_apply, b.repr_apply_apply, prodLp_apply_inl, WithLp.prod_inner_apply]
   simp
 
-/-- Coordinates of `x` in `b.prodLp c` on the right summand agree with `c.repr` on the second
-component. -/
+/-- Coordinates of {lean}`x` in {lean}`b.prodLp c` on the right summand agree with {lean}`c.repr` on
+the second component. -/
 @[simp]
 theorem repr_prodLp_inr (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F)
     (x : WithLp 2 (E × F)) (j : κ) :
@@ -92,7 +98,7 @@ theorem repr_prodLp_inr (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F
   rw [(b.prodLp c).repr_apply_apply, c.repr_apply_apply, prodLp_apply_inr, WithLp.prod_inner_apply]
   simp
 
-/-- On finite index types, `HilbertBasis.prodLp` agrees with `OrthonormalBasis.prod`. -/
+/-- On finite index types, {name}`HilbertBasis.prodLp` agrees with {name}`OrthonormalBasis.prod`. -/
 @[simp]
 theorem toOrthonormalBasis_prodLp [Fintype ι] [Fintype κ] (b : HilbertBasis ι 𝕜 E)
     (c : HilbertBasis κ 𝕜 F) :

@@ -10,55 +10,58 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 import TauCeti.Analysis.Normed.Module.CoveringNumber
 import TauCeti.Order.Interval.Set.GreedyCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Narrow cones and the counting argument of Vojta's method
 
-Let `E` be a real inner product space of finite dimension `n` and `c > 0`. A *narrow cone* is a
-set any two vectors `x`, `y` of which satisfy `(1 - 1 / c) ‖x‖ ‖y‖ ≤ ⟪x, y⟫`. The space `E` is a
-union of at most `(1 + √(8 c)) ^ n` narrow cones: put `η = (2 c)^(-1/2)` and take an `η`-net of
-the unit sphere with at most `(1 + 2 / η) ^ n = (1 + √(8 c)) ^ n` points; two unit vectors within
-`η` of the same point of the net are at distance at most `2 η`, so their inner product is at least
-`1 - 2 η ^ 2 = 1 - 1 / c`.
+Let $`E` be a real inner product space of finite dimension $`n` and $`c > 0`. A _narrow cone_ is a
+set any two vectors $`x`, $`y` of which satisfy $`(1 - 1 / c) \|x\| \|y\| \le \langle x, y \rangle`.
+The space $`E` is a union of at most $`(1 + \sqrt{8 c})^n` narrow cones: put $`\eta = (2 c)^{-1/2}`
+and take an $`\eta`-net of the unit sphere with at most $`(1 + 2 / \eta)^n = (1 + \sqrt{8 c})^n`
+points; two unit vectors within $`\eta` of the same point of the net are at distance at most
+$`2 \eta`, so their inner product is at least $`1 - 2 \eta^2 = 1 - 1 / c`.
 
 This covering is the first step of the counting argument in the quantitative Vojta method of
-Bombieri and Rémond. There `E` is `Γ ⊗ ℝ` for a subgroup `Γ` of finite rank of the points of an
-abelian variety, with the Néron–Tate inner product, and the points to be counted are the points
-of large height of a subvariety lying in `Γ`. Two inequalities constrain them inside one narrow
-cone:
+Bombieri and Rémond. There $`E` is $`\Gamma \otimes \mathbb{R}` for a subgroup $`\Gamma` of finite
+rank of the points of an abelian variety, with the Néron–Tate inner product, and the points to be
+counted are the points of large height of a subvariety lying in $`\Gamma`. Two inequalities
+constrain them inside one narrow cone:
 
-* a *gap principle* (Mumford's inequality): for each point `P`, fewer than `N` other points `Q`
-  of the cone satisfy `|P| ≤ |Q| ≤ (1 + 1 / c) |P|`;
-* *Vojta's inequality*: there is no chain of `r + 1` points of the cone whose norms grow at each
-  step by a factor at least `c`.
+* a _gap principle_ (Mumford's inequality): for each point $`P`, fewer than $`N` other points $`Q`
+  of the cone satisfy $`|P| \le |Q| \le (1 + 1 / c) |P|`;
+* _Vojta's inequality_: there is no chain of $`r + 1` points of the cone whose norms grow at each
+  step by a factor at least $`c`.
 
-Choose `M` with `c ≤ (1 + 1 / c) ^ M`. Ordering the points of a cone by norm, the gap principle
-makes the norm grow by a factor `1 + 1 / c` within every `N` steps, hence by a factor `c` within
-every `M N` steps; so a cone with more than `r M N` points contains a chain forbidden by Vojta's
+Choose $`M` with $`c \le (1 + 1 / c)^M`. Ordering the points of a cone by norm, the gap principle
+makes the norm grow by a factor $`1 + 1 / c` within every $`N` steps, hence by a factor $`c` within
+every $`M N` steps; so a cone with more than $`r M N` points contains a chain forbidden by Vojta's
 inequality. Summing over the cones bounds the number of points by
-`(1 + √(8 c)) ^ n · r M N`.
+$`(1 + \sqrt{8 c})^n \cdot r M N`.
 
-The points are counted as indices of a family of vectors, not as vectors: distinct points of `Γ`
-differing by a torsion point have the same image in `E`. This is why the growth chains here are
-extracted from bounds on gap sets of indices, with
-`Finset.exists_fin_chain_mul_le_of_card_filter_lt`, rather than from the greedy cover of a set of
-distinct reals in `Finset.card_le_mul_of_not_exists_chain`.
+The points are counted as indices of a family of vectors, not as vectors: distinct points of
+$`\Gamma` differing by a torsion point have the same image in $`E`. This is why the growth chains
+here are extracted from bounds on gap sets of indices, with
+{name}`Finset.exists_fin_chain_mul_le_of_card_filter_lt`, rather than from the greedy cover of a set
+of distinct reals in {name}`Finset.card_le_mul_of_not_exists_chain`.
 
 ## Main results
 
-* `TauCeti.exists_finset_card_le_forall_mul_norm_le_inner`: the covering of `E` by at most
-  `(1 + √(8 c)) ^ n` narrow cones, given as a colouring of `E` by the points of a finite set.
-* `TauCeti.card_le_of_card_filter_lt_of_not_exists_chain`: the counting bound
-  `(1 + √(8 c)) ^ n · r M N` for a finite family of vectors satisfying the gap principle and
+* {forward}`TauCeti.exists_finset_card_le_forall_mul_norm_le_inner`: the covering of $`E` by at most
+  $`(1 + \sqrt{8 c})^n` narrow cones, given as a colouring of $`E` by the points of a finite set.
+* {forward}`TauCeti.card_le_of_card_filter_lt_of_not_exists_chain`: the counting bound
+  $`(1 + \sqrt{8 c})^n \cdot r M N` for a finite family of vectors satisfying the gap principle and
   admitting no Vojta chain.
 
 ## References
 
-* E. Bombieri, *The Mordell conjecture revisited*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 17
+* E. Bombieri, _The Mordell conjecture revisited_, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 17
   (1990), 615–640.
-* G. Rémond, *Décompte dans une conjecture de Lang*, Invent. Math. 142 (2000), 513–545.
-* Z. Gao, T. Ge, L. Kühne, *The uniform Mordell–Lang conjecture*, Appendix A.5, Step 1.
-* V. Dimitrov, Z. Gao, P. Habegger, *Uniformity in Mordell–Lang for curves*, Ann. of Math. 194
+* G. Rémond, _Décompte dans une conjecture de Lang_, Invent. Math. 142 (2000), 513–545.
+* Z. Gao, T. Ge, L. Kühne, _The uniform Mordell–Lang conjecture_, Appendix A.5, Step 1.
+* V. Dimitrov, Z. Gao, P. Habegger, _Uniformity in Mordell–Lang for curves_, Ann. of Math. 194
   (2021), proof of Proposition 8.1.
 -/
 
@@ -71,10 +74,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Covering by narrow cones.** For `c > 0`, a real inner product space `E` of finite dimension
-`n` is covered by at most `(1 + √(8 c)) ^ n` narrow cones: there are a finite set `W` with at
-most that many points and a map `κ`, sending every nonzero vector into `W`, such that any two
-vectors `x`, `y` with `κ x = κ y` satisfy `(1 - 1 / c) ‖x‖ ‖y‖ ≤ ⟪x, y⟫`. -/
+/-- *Covering by narrow cones.* For $`c > 0`, a real inner product space {lean}`E` of finite
+dimension $`n` is covered by at most $`(1 + \sqrt{8 c})^n` narrow cones: there are a finite set $`W`
+with at most that many points and a map $`\kappa`, sending every nonzero vector into $`W`, such that
+any two vectors $`x`, $`y` with $`\kappa x = \kappa y` satisfy
+$`(1 - 1 / c) \|x\| \|y\| \le \langle x, y \rangle`. -/
 theorem exists_finset_card_le_forall_mul_norm_le_inner [FiniteDimensional ℝ E] {c : ℝ}
     (hc : 0 < c) :
     ∃ W : Finset E, (#W : ℝ) ≤ (1 + √(8 * c)) ^ finrank ℝ E ∧ ∃ κ : E → E,
@@ -127,17 +131,18 @@ theorem exists_finset_card_le_forall_mul_norm_le_inner [FiniteDimensional ℝ E]
         mul_le_mul_of_nonneg_right hle (by positivity)
     _ = ⟪x, y⟫_ℝ := by field_simp
 
-/-- **The counting argument of Vojta's method.** Let `f` be a family of vectors of a real inner
-product space of finite dimension `n`, indexed by a finite set `s`, and let `c ≥ 0` and `M` with
-`c ≤ (1 + 1 / c) ^ M`. Suppose
+/-- *The counting argument of Vojta's method.* Let {lean}`f` be a family of vectors of a real inner
+product space of finite dimension $`n`, indexed by a finite set {lean}`s`, and let $`c \ge 0` and
+{lean}`M` with $`c \le (1 + 1 / c)^M`. Suppose
 
-* (gap principle) for every `i ∈ s` fewer than `N` indices `j ≠ i` of `s` satisfy
-  `(1 - 1 / c) ‖f i‖ ‖f j‖ ≤ ⟪f i, f j⟫` and `‖f i‖ ≤ ‖f j‖ ≤ (1 + 1 / c) ‖f i‖`;
-* (Vojta's inequality) there are no indices `v 0, …, v r` in `s` whose vectors pairwise satisfy
-  `(1 - 1 / c) ‖f (v k)‖ ‖f (v l)‖ ≤ ⟪f (v k), f (v l)⟫` and with
-  `c ‖f (v k)‖ ≤ ‖f (v (k + 1))‖` for every `k < r`.
+* (gap principle) for every $`i \in s` fewer than {lean}`N` indices $`j \ne i` of {lean}`s` satisfy
+  $`(1 - 1 / c) \|f(i)\| \|f(j)\| \le \langle f(i), f(j) \rangle` and
+  $`\|f i\| \le \|f j\| \le (1 + 1 / c) \|f i\|`;
+* (Vojta's inequality) there are no indices $`v 0, \ldots, v r` in {lean}`s` whose vectors pairwise
+  satisfy $`(1 - 1 / c) \|f(v(k))\| \|f(v(l))\| \le \langle f(v(k)), f(v(l)) \rangle` and with
+  $`c \|f (v k)\| \le \|f (v (k + 1))\|` for every $`k < r`.
 
-Then `s` has at most `(1 + √(8 c)) ^ n · r M N` elements. -/
+Then {lean}`s` has at most $`(1 + \sqrt{8 c})^n \cdot r M N` elements. -/
 theorem card_le_of_card_filter_lt_of_not_exists_chain [FiniteDimensional ℝ E] {I : Type*}
     [DecidableEq I] (f : I → E) (s : Finset I) {c : ℝ} (hc : 0 ≤ c) {r M N : ℕ}
     (hM : c ≤ (1 + c⁻¹) ^ M)

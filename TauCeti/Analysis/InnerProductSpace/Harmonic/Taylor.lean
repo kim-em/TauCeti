@@ -14,55 +14,62 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.Basic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Convergence
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Dilation
 import TauCeti.Analysis.InnerProductSpace.Harmonic.IteratedFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor polynomials of harmonic functions are harmonic
 
-Let `f : E → F` be harmonic at a point `x` of a finite-dimensional real inner product space
-`E`, with values in a real normed space `F`, and let `∑ₖ pₖ` be a power series of `f` at `x`.
-Each homogeneous term `y ↦ pₖ (y, …, y)` is then harmonic on all of `E`
-(`HasFPowerSeriesAt.harmonicAt_apply`), and so is every Taylor polynomial `p.partialSum n`
-(`HasFPowerSeriesAt.harmonicAt_partialSum`). Combined with the convergence of
-the partial sums (`HasFPowerSeriesOnBall.tendstoLocallyUniformlyOn`), a function represented by a
-power series on `eball x r` that is harmonic at `x` is harmonic on the whole ball
-(`HasFPowerSeriesOnBall.harmonicOnNhd`). When `F` is finite-dimensional, interior derivative
-estimates (`TendstoLocallyUniformlyOn.iteratedFDeriv_of_harmonicOnNhd`) upgrade this to locally
-uniform convergence of all iterated derivatives on `eball 0 r`
-(`HasFPowerSeriesOnBall.tendstoLocallyUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`) and
-uniform convergence on every smaller closed ball `closedBall 0 s`
-(`HasFPowerSeriesOnBall.tendstoUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`). This applies
-to every harmonic function with values in a finite-dimensional space, which is analytic
-(`InnerProductSpace.HarmonicAt.analyticAt`), and is how functionals that annihilate global harmonic
-polynomials are seen to annihilate exterior multipole expansions of potentials.
+Let $`f : E \to F` be harmonic at a point $`x` of a finite-dimensional real inner product space
+$`E`, with values in a real normed space $`F`, and let $`\sum_k p_k` be a power series of $`f` at
+$`x`. Each homogeneous term $`y \mapsto p_k (y, \ldots, y)` is then harmonic on all of $`E`
+({forward}`HasFPowerSeriesAt.harmonicAt_apply`), and so is every Taylor polynomial
+{name}`FormalMultilinearSeries.partialSum` of $`p` with $`n` terms
+({forward}`HasFPowerSeriesAt.harmonicAt_partialSum`). Combined with the convergence of the partial
+sums ({name}`HasFPowerSeriesOnBall.tendstoLocallyUniformlyOn`), a function represented by a power
+series on $`\operatorname{eball}(x, r)` that is harmonic at $`x` is harmonic on the whole ball
+({forward}`HasFPowerSeriesOnBall.harmonicOnNhd`). When $`F` is finite-dimensional, interior
+derivative estimates ({name}`TendstoLocallyUniformlyOn.iteratedFDeriv_of_harmonicOnNhd`) upgrade
+this to locally uniform convergence of all iterated derivatives on $`\operatorname{eball}(0, r)`
+({forward}`HasFPowerSeriesOnBall.tendstoLocallyUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`)
+and uniform convergence on every smaller closed ball $`\operatorname{closedBall}(0, s)`
+({forward}`HasFPowerSeriesOnBall.tendstoUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`). This
+applies to every harmonic function with values in a finite-dimensional space, which is analytic
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Harmonic.Analytic")}`InnerProductSpace.HarmonicAt.analyticAt`),
+and is how functionals that annihilate global harmonic polynomials are seen to annihilate exterior
+multipole expansions of potentials.
 
 ## The argument
 
-For real-valued `f`, argue by strong induction on `k`: the terms of degree below `k` are
-harmonic. For `t ≠ 0` the rescaled remainders
+For real-valued $`f`, argue by strong induction on $`k`: the terms of degree below $`k` are
+harmonic. For $`t \ne 0` the rescaled remainders
 
-`gₜ y = t⁻ᵏ (f (x + t • y) - ∑_{j < k} tʲ pⱼ (y, …, y))`
+$`g_t y = t^{-k} (f (x + t \cdot y) - \sum_{j < k} t^j p_j (y, \ldots, y))`
 
-are therefore harmonic on any fixed ball once `t` is small, harmonicity being invariant under
-dilations and translations. Homogeneity of the terms turns `gₜ y - pₖ (y, …, y)` into `t⁻ᵏ` times
-the Taylor remainder of order `k + 1` at `t • y`, which is `O (t)` uniformly on the ball. Locally
-uniform limits of harmonic functions are harmonic, so `pₖ` is harmonic on every ball. For general
-`F`, the Laplacian of `pₖ` vanishes because it does after composition with every continuous
-linear functional on `F`.
+are therefore harmonic on any fixed ball once $`t` is small, harmonicity being invariant under
+dilations and translations. Homogeneity of the terms turns $`g_t y - p_k (y, \ldots, y)` into
+$`t^{-k}` times the Taylor remainder of order $`k + 1` at $`t \cdot y`, which is $`O(t)` uniformly
+on the ball. Locally uniform limits of harmonic functions are harmonic, so $`p_k` is harmonic on
+every ball. For general $`F`, the Laplacian of $`p_k` vanishes because it does after composition
+with every continuous linear functional on $`F`.
 
 ## Main declarations
 
-* `HasFPowerSeriesAt.harmonicAt_apply`: the homogeneous terms of the power series of a harmonic
-  function are harmonic everywhere.
-* `HasFPowerSeriesAt.harmonicAt_partialSum`: so are its Taylor polynomials.
-* `HasFPowerSeriesOnBall.harmonicOnNhd`: a function with a power series on `eball x r` that is
-  harmonic at `x` is harmonic on `eball x r`.
-* `HasFPowerSeriesOnBall.tendstoLocallyUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt` and
-  `HasFPowerSeriesOnBall.tendstoUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`: locally
-  uniform and closed-ball uniform convergence of all iterated derivatives of the Taylor polynomials.
+* {forward}`HasFPowerSeriesAt.harmonicAt_apply`: the homogeneous terms of the power series of a
+  harmonic function are harmonic everywhere.
+* {forward}`HasFPowerSeriesAt.harmonicAt_partialSum`: so are its Taylor polynomials.
+* {forward}`HasFPowerSeriesOnBall.harmonicOnNhd`: a function with a power series on
+  $`\operatorname{eball}(x, r)` that is harmonic at $`x` is harmonic on
+  $`\operatorname{eball}(x, r)`.
+* {forward}`HasFPowerSeriesOnBall.tendstoLocallyUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`
+  and {forward}`HasFPowerSeriesOnBall.tendstoUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`:
+  locally uniform and closed-ball uniform convergence of all iterated derivatives of the Taylor
+  polynomials.
 
 ## References
 
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Chapters 1 and 5.
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Chapters 1 and 5.
 -/
 
 public section
@@ -75,7 +82,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace HasFPowerSeriesAt
 
-/-- The scalar case of `HasFPowerSeriesAt.harmonicAt_apply`, by strong induction on the degree. -/
+/-- The scalar case of {forward}`HasFPowerSeriesAt.harmonicAt_apply`, by strong induction on the
+degree. -/
 private theorem harmonicAt_apply_real {f : E → ℝ} {p : FormalMultilinearSeries ℝ E ℝ}
     (hp : HasFPowerSeriesAt f p x) (hf : HarmonicAt f x) (k : ℕ) (z : E) :
     HarmonicAt (fun y ↦ p k fun _ ↦ y) z := by
@@ -102,9 +110,9 @@ private theorem harmonicAt_apply_real {f : E → ℝ} {p : FormalMultilinearSeri
     (harmonicAt_comp_smul_right_iff t ht).2 (hsum _)
   simpa [Pi.smul_def] using (hf'.sub hp').const_smul (c := (t ^ k)⁻¹)
 
-/-- **The homogeneous Taylor terms of a harmonic function are harmonic.** If `f` is harmonic at
-`x` with power series `∑ₖ pₖ` there, then for every `k` the homogeneous polynomial function
-`y ↦ pₖ (y, …, y)` is harmonic at every point of `E`. -/
+/-- *The homogeneous Taylor terms of a harmonic function are harmonic.* If {lean}`f` is harmonic at
+{lean}`x` with power series $`\sum_k p_k` there, then for every {lean}`k` the homogeneous polynomial
+function $`y \mapsto p_k (y, \ldots, y)` is harmonic at every point of {lean}`E`. -/
 theorem harmonicAt_apply (hp : HasFPowerSeriesAt f p x) (hf : HarmonicAt f x) (k : ℕ) (z : E) :
     HarmonicAt (fun y ↦ p k fun _ ↦ y) z := by
   have hcd : ContDiff ℝ 2 (fun y : E ↦ p k fun _ ↦ y) :=
@@ -117,9 +125,9 @@ theorem harmonicAt_apply (hp : HasFPowerSeriesAt f p x) (hf : HarmonicAt f x) (k
   rw [← Function.comp_apply (f := ℓ), ← hcd.contDiffAt.laplacian_CLM_comp_left]
   simpa [Function.comp_def] using hℓ.2.self_of_nhds
 
-/-- **The Taylor polynomials of a harmonic function are harmonic.** If `f` is harmonic at `x`
-with power series `p` there, every partial sum `p.partialSum n` is harmonic at every point of
-`E`. -/
+/-- *The Taylor polynomials of a harmonic function are harmonic.* If {lean}`f` is harmonic at
+{lean}`x` with power series {lean}`p` there, every partial sum {lean}`p.partialSum n` is harmonic at
+every point of {lean}`E`. -/
 theorem harmonicAt_partialSum (hp : HasFPowerSeriesAt f p x) (hf : HarmonicAt f x) (n : ℕ)
     (z : E) : HarmonicAt (p.partialSum n) z :=
   HarmonicAt.sum fun k _ ↦ hp.harmonicAt_apply hf k z
@@ -132,8 +140,8 @@ open scoped ENNReal
 
 variable {r : ℝ≥0∞}
 
-/-- The scalar case of `HasFPowerSeriesOnBall.harmonicOnNhd`, from locally uniform convergence of
-the harmonic Taylor polynomials. -/
+/-- The scalar case of {forward}`HasFPowerSeriesOnBall.harmonicOnNhd`, from locally uniform
+convergence of the harmonic Taylor polynomials. -/
 private theorem harmonicOnNhd_real {f : E → ℝ} {p : FormalMultilinearSeries ℝ E ℝ}
     (hp : HasFPowerSeriesOnBall f p x r) (hf : HarmonicAt f x) :
     HarmonicOnNhd f (eball x r) := by
@@ -145,9 +153,9 @@ private theorem harmonicOnNhd_real {f : E → ℝ} {p : FormalMultilinearSeries 
   rw [hsub, harmonicAt_comp_add_right_iff]
   exact hp.hasFPowerSeriesAt.harmonicAt_partialSum hf n _
 
-/-- **A function with a power series on a ball that is harmonic at the center is harmonic on the
-whole ball.** Every Taylor polynomial is harmonic everywhere and the partial sums converge locally
-uniformly to `f` on `eball x r`. -/
+/-- *A function with a power series on a ball that is harmonic at the center is harmonic on the
+whole ball.* Every Taylor polynomial is harmonic everywhere and the partial sums converge locally
+uniformly to {lean}`f` on {lean}`eball x r`. -/
 theorem harmonicOnNhd [CompleteSpace F] (hp : HasFPowerSeriesOnBall f p x r)
     (hf : HarmonicAt f x) : HarmonicOnNhd f (eball x r) := by
   intro y hy
@@ -158,10 +166,10 @@ theorem harmonicOnNhd [CompleteSpace F] (hp : HasFPowerSeriesOnBall f p x r)
   rw [← Function.comp_apply (f := ℓ), ← (hp.analyticOnNhd z hz).contDiffAt.laplacian_CLM_comp_left]
   simpa [Function.comp_def] using hℓ.2.self_of_nhds
 
-/-- **Locally uniform `C^k` convergence of the Taylor polynomials of a harmonic function.**
-If `f` is harmonic at `x` and represented by `p` on `eball x r`, then on `eball 0 r` the `k`-th
-iterated Fréchet derivatives of `p.partialSum N` converge locally uniformly to those of
-`y ↦ f (x + y)`. -/
+/-- *Locally uniform $`C^k` convergence of the Taylor polynomials of a harmonic function.* If
+{lean}`f` is harmonic at {lean}`x` and represented by {lean}`p` on {lean}`eball x r`, then on
+{lean}`eball 0 r` the {lean}`k`-th iterated Fréchet derivatives of {lean}`p.partialSum` $`N`
+converge locally uniformly to those of $`y \mapsto f (x + y)`. -/
 theorem tendstoLocallyUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt [FiniteDimensional ℝ F]
     (hp : HasFPowerSeriesOnBall f p x r) (hf : HarmonicAt f x) (k : ℕ) :
     TendstoLocallyUniformlyOn (fun N ↦ iteratedFDeriv ℝ k (p.partialSum N))
@@ -179,10 +187,11 @@ theorem tendstoLocallyUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt [Finit
   exact hp.tendstoLocallyUniformlyOn.iteratedFDeriv_of_harmonicOnNhd (.of_forall hP) hF
     isOpen_eball k
 
-/-- **Uniform `C^k` convergence of the Taylor polynomials of a harmonic function on closed balls.**
-If `f` is harmonic at `x` and represented by `p` on `eball x r`, then for every real `s` with
-`ENNReal.ofReal s < r`, the `k`-th iterated Fréchet derivatives of `p.partialSum N` converge
-uniformly on `closedBall 0 s` to those of `y ↦ f (x + y)`. -/
+/-- *Uniform $`C^k` convergence of the Taylor polynomials of a harmonic function on closed balls.*
+If {lean}`f` is harmonic at {lean}`x` and represented by {lean}`p` on {lean}`eball x r`, then for
+every real {lean}`s` with {lean}`ENNReal.ofReal s < r`, the {lean}`k`-th iterated Fréchet
+derivatives of {lean}`p.partialSum` $`N` converge uniformly on {lean}`closedBall 0 s` to those of
+$`y \mapsto f (x + y)`. -/
 theorem tendstoUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt [FiniteDimensional ℝ F]
     (hp : HasFPowerSeriesOnBall f p x r) (hf : HarmonicAt f x)
     {s : ℝ} (hs : ENNReal.ofReal s < r) (k : ℕ) :

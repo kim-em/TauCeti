@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous linear maps are harmonic
 
-On a finite-dimensional real inner product space `E`, the Laplacian of a continuous linear map
-`ℓ : E →L[ℝ] F` vanishes (`ContinuousLinearMap.laplacian`), so `ℓ` is harmonic everywhere. Together
-with Mathlib's `InnerProductSpace.harmonicOnNhd_const` and `InnerProductSpace.HarmonicOnNhd.add`,
-this makes every affine function, such as `x ↦ 1 + ⟪e, x⟫`, harmonic. Affine functions are the
-basic test cases of the maximum principles and of Harnack's inequality.
+On a finite-dimensional real inner product space $`E`, the Laplacian of a continuous linear map
+$`\ell : E \to_{L[\mathbb{R}]} F` vanishes ({name}`ContinuousLinearMap.laplacian`), so
+$`\mathcal{l}` is harmonic everywhere. Together with Mathlib's
+{name}`InnerProductSpace.harmonicOnNhd_const` and {name}`InnerProductSpace.HarmonicOnNhd.add`, this
+makes every affine function, such as $`x \mapsto 1 + \langle e, x \rangle`, harmonic. Affine
+functions are the basic test cases of the maximum principles and of Harnack's inequality.
 
 ## Main declarations
 
-* `ContinuousLinearMap.harmonicAt`, `ContinuousLinearMap.harmonicOnNhd`: a continuous linear map
-  is harmonic at every point.
+* {forward}`ContinuousLinearMap.harmonicAt`, {forward}`ContinuousLinearMap.harmonicOnNhd`: a
+  continuous linear map is harmonic at every point.
 -/
 
 public section

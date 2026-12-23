@@ -13,42 +13,47 @@ public import TauCeti.Analysis.InnerProductSpace.Laplacian.MaximumPrinciple
 public import Mathlib.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.InnerProductSpace.Laplacian.LocalExtr
 import TauCeti.Topology.Frontier.SuperlevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak maximum principle for subharmonic functions
 
-`TauCeti.Analysis.InnerProductSpace.Laplacian.MaximumPrinciple` proves the *strict* boundary
-maximum principle: a `C²` function with `0 < Δ f` on the interior of a compact set attains its
-maximum on the frontier. That strict hypothesis is only a warm-up; the theorem PDE theory
-actually uses is the **weak maximum principle**, which relaxes `0 < Δ f` to the borderline
-`0 ≤ Δ f` (subharmonic). This file supplies it, in bound form and in the extremum (`∃`) form.
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.MaximumPrinciple` proves the _strict_ boundary
+maximum principle: a $`C^2` function with $`0 < \Delta f` on the interior of a compact set attains
+its maximum on the frontier. That strict hypothesis is only a warm-up; the theorem PDE theory
+actually uses is the *weak maximum principle*, which relaxes $`0 < \Delta f` to the borderline
+$`0 \le \Delta f` (subharmonic). This file supplies it, in bound form and in the extremum
+($`\exists`) form.
 
 ## Main declarations
 
-* `TauCeti.le_of_laplacian_nonneg_le_frontier`: **weak maximum principle**. A continuous function
-  on a compact set that is `C²` and subharmonic (`0 ≤ Δ f`) on the interior is bounded on all of
-  `K` by any bound it satisfies on `frontier K`.
-* `TauCeti.le_of_laplacian_nonneg_of_lt_le_frontier`: the same bound when `f` is only known to be
-  `C²` and subharmonic at the interior points where it exceeds the bound.
-* `TauCeti.ge_of_laplacian_nonpos_ge_frontier`: the dual weak minimum principle for superharmonic
-  functions (`Δ f ≤ 0`).
-* `TauCeti.ge_of_laplacian_nonpos_of_lt_ge_frontier`: the dual of the bound above a level, for
-  `f` only known to be `C²` and superharmonic at the interior points where it is below the bound.
-* `TauCeti.le_of_laplacian_nonneg_of_lt_le_strip`: the bound above a level on the closed strip
-  `ℝ × [0, 1]` of the complex plane, for a function bounded on the two boundary lines and on the
-  two ends of the strip.
-* `TauCeti.exists_mem_frontier_isMaxOn_of_laplacian_nonneg` /
-  `TauCeti.exists_mem_frontier_isMinOn_of_laplacian_nonpos`: on a nonempty compact set in a
+* {forward}`TauCeti.le_of_laplacian_nonneg_le_frontier`: *weak maximum principle*. A continuous
+  function on a compact set that is $`C^2` and subharmonic ($`0 \le \Delta f`) on the interior is
+  bounded on all of $`K` by any bound it satisfies on $`\operatorname{frontier}(K)`.
+* {forward}`TauCeti.le_of_laplacian_nonneg_of_lt_le_frontier`: the same bound when $`f` is only
+  known to be $`C^2` and subharmonic at the interior points where it exceeds the bound.
+* {forward}`TauCeti.ge_of_laplacian_nonpos_ge_frontier`: the dual weak minimum principle for
+  superharmonic functions ($`\Delta f \le 0`).
+* {forward}`TauCeti.ge_of_laplacian_nonpos_of_lt_ge_frontier`: the dual of the bound above a level,
+  for $`f` only known to be $`C^2` and superharmonic at the interior points where it is below the
+  bound.
+* {forward}`TauCeti.le_of_laplacian_nonneg_of_lt_le_strip`: the bound above a level on the closed
+  strip $`\mathbb{R} \times [0, 1]` of the complex plane, for a function bounded on the two boundary
+  lines and on the two ends of the strip.
+* {forward}`TauCeti.exists_mem_frontier_isMaxOn_of_laplacian_nonneg` /
+  {forward}`TauCeti.exists_mem_frontier_isMinOn_of_laplacian_nonpos`: on a nonempty compact set in a
   nontrivial finite-dimensional real inner product space, a subharmonic (resp. superharmonic)
   function attains a maximum (resp. minimum) on the frontier.
-* `InnerProductSpace.HarmonicOnNhd.eq_zero_of_tendsto_cocompact`: a harmonic function on a
+* {forward}`InnerProductSpace.HarmonicOnNhd.eq_zero_of_tendsto_cocompact`: a harmonic function on a
   nontrivial finite-dimensional space that tends to zero at infinity vanishes identically.
-* `TauCeti.nonpos_of_tendsto_cocompact_of_laplacian_nonneg`,
-  `TauCeti.eq_zero_of_tendsto_cocompact_of_mul_laplacian_nonneg`: the same Liouville argument for
-  a real `C²` function satisfying only the sign condition `0 ≤ f · Δ f`, as differences of
-  solutions of monotone semilinear equations do.
-* `TauCeti.le_of_laplacian_nonneg_of_eventually_le_add_mul`: the weak maximum principle on a
-  closed set, compact or not, for functions dominated at infinity by every positive multiple of a
+* {forward}`TauCeti.nonpos_of_tendsto_cocompact_of_laplacian_nonneg`,
+  {forward}`TauCeti.eq_zero_of_tendsto_cocompact_of_mul_laplacian_nonneg`: the same Liouville
+  argument for a real $`C^2` function satisfying only the sign condition $`0 \le f \cdot \Delta f`,
+  as differences of solutions of monotone semilinear equations do.
+* {forward}`TauCeti.le_of_laplacian_nonneg_of_eventually_le_add_mul`: the weak maximum principle on
+  a closed set, compact or not, for functions dominated at infinity by every positive multiple of a
   superharmonic barrier.
 -/
 
@@ -62,9 +67,10 @@ open InnerProductSpace Laplacian Topology RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The Laplacian of the perturbation `f + ε‖·‖²` at a point where `f` is `C²`: it exceeds `Δ f` by
-the contribution `ε * (2 * dim E)` of the strictly convex term `ε‖·‖²`. This is the computation the
-bare-Laplacian and the `-Δ + c` weak maximum principles both run on the perturbed function. -/
+/-- The Laplacian of the perturbation $`f + \varepsilon \|\cdot\|^2` at a point where {lean}`f` is
+$`C^2`: it exceeds {lean}`Δ f` by the contribution $`\varepsilon \cdot (2 \cdot \dim E)` of the
+strictly convex term $`\varepsilon \|\cdot\|^2`. This is the computation the bare-Laplacian and the
+$`-\Delta + c` weak maximum principles both run on the perturbed function. -/
 theorem laplacian_add_const_smul_norm_sq {f : E → ℝ} {x : E} (ε : ℝ) (hf : ContDiffAt ℝ 2 f x) :
     Δ (fun y : E => f y + ε • ‖y‖ ^ 2) x = Δ f x + ε * (2 * (Module.finrank ℝ E : ℝ)) := by
   have hεsq : ContDiffAt ℝ 2 (fun z : E => ε • ‖z‖ ^ 2) x :=
@@ -79,10 +85,11 @@ section Nontrivial
 
 variable [Nontrivial E]
 
-/-- **Weak maximum principle for subharmonic functions.**
+/-- *Weak maximum principle for subharmonic functions.*
 
-Let `K` be compact. If `f` is continuous on `K`, is `C²` on `interior K`, and is subharmonic
-there (`0 ≤ Δ f`), then any bound `m` that `f` respects on `frontier K` bounds `f` on all of `K`. -/
+Let {lean}`K` be compact. If {lean}`f` is continuous on {lean}`K`, is $`C^2` on {lean}`interior K`,
+and is subharmonic there ({lean}`0 ≤ Δ f`), then any bound {lean}`m` that {lean}`f` respects on
+{lean}`frontier K` bounds {lean}`f` on all of {lean}`K`. -/
 theorem le_of_laplacian_nonneg_le_frontier {K : Set E} (hK : IsCompact K) {f : E → ℝ} {m : ℝ}
     (hcont : ContinuousOn f K) (hcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)
     (hlap : ∀ ⦃x⦄, x ∈ interior K → 0 ≤ Δ f x) (hbdry : ∀ ⦃x⦄, x ∈ frontier K → f x ≤ m) :
@@ -109,11 +116,12 @@ theorem le_of_laplacian_nonneg_le_frontier {K : Set E} (hK : IsCompact K) {f : E
   exact ⟨z, hK.isClosed.frontier_subset hzfr,
     by simpa only [smul_eq_mul] using isMaxOn_iff.mp hzmax x hxK, hbdry hzfr⟩
 
-/-- **Weak maximum principle above a level.**
+/-- *Weak maximum principle above a level.*
 
-Let `K` be compact and `f` continuous on `K`, with `f ≤ m` on `frontier K`. If `f` is `C²` and
-subharmonic (`0 ≤ Δ f`) at the interior points of `K` where `m < f`, then `f ≤ m` on all of `K`.
-Nothing is assumed about `f` at interior points where `f ≤ m`. -/
+Let {lean}`K` be compact and {lean}`f` continuous on {lean}`K`, with $`f \le m` on
+{lean}`frontier K`. If {lean}`f` is $`C^2` and subharmonic ({lean}`0 ≤ Δ f`) at the interior points
+of {lean}`K` where $`m < f`, then $`f \le m` on all of {lean}`K`. Nothing is assumed about {lean}`f`
+at interior points where $`f \le m`. -/
 theorem le_of_laplacian_nonneg_of_lt_le_frontier {K : Set E} (hK : IsCompact K) {f : E → ℝ}
     {m : ℝ} (hcont : ContinuousOn f K)
     (hcd : ∀ ⦃x⦄, x ∈ interior K → m < f x → ContDiffAt ℝ 2 f x)
@@ -125,10 +133,11 @@ theorem le_of_laplacian_nonneg_of_lt_le_frontier {K : Set E} (hK : IsCompact K) 
       (hcont.mono Set.inter_subset_left) (fun _ hy => hcd (hint hy).1 (hint hy).2)
       (fun _ hy => hlap (hint hy).1 (hint hy).2) hfr
 
-/-- **Weak minimum principle for superharmonic functions.**
+/-- *Weak minimum principle for superharmonic functions.*
 
-The dual of `le_of_laplacian_nonneg_le_frontier`: a continuous, `C²`, superharmonic (`Δ f ≤ 0`)
-function on a compact set is bounded below on `K` by any lower bound it respects on `frontier K`.
+The dual of {name}`le_of_laplacian_nonneg_le_frontier`: a continuous, $`C^2`, superharmonic
+({lean}`Δ f ≤ 0`) function on a compact set is bounded below on {lean}`K` by any lower bound it
+respects on {lean}`frontier K`.
 -/
 theorem ge_of_laplacian_nonpos_ge_frontier {K : Set E} (hK : IsCompact K) {f : E → ℝ} {m : ℝ}
     (hcont : ContinuousOn f K) (hcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)
@@ -143,11 +152,12 @@ theorem ge_of_laplacian_nonpos_ge_frontier {K : Set E} (hK : IsCompact K) {f : E
   simp only [Pi.neg_apply] at hle
   linarith
 
-/-- **Weak minimum principle below a level.**
+/-- *Weak minimum principle below a level.*
 
-The dual of `le_of_laplacian_nonneg_of_lt_le_frontier`: let `K` be compact and `f` continuous on
-`K`, with `m ≤ f` on `frontier K`. If `f` is `C²` and superharmonic (`Δ f ≤ 0`) at the interior
-points of `K` where `f < m`, then `m ≤ f` on all of `K`. -/
+The dual of {name}`le_of_laplacian_nonneg_of_lt_le_frontier`: let {lean}`K` be compact and {lean}`f`
+continuous on {lean}`K`, with $`m \le f` on {lean}`frontier K`. If {lean}`f` is $`C^2` and
+superharmonic ({lean}`Δ f ≤ 0`) at the interior points of {lean}`K` where $`f < m`, then $`m \le f`
+on all of {lean}`K`. -/
 theorem ge_of_laplacian_nonpos_of_lt_ge_frontier {K : Set E} (hK : IsCompact K) {f : E → ℝ}
     {m : ℝ} (hcont : ContinuousOn f K)
     (hcd : ∀ ⦃x⦄, x ∈ interior K → f x < m → ContDiffAt ℝ 2 f x)
@@ -163,10 +173,10 @@ theorem ge_of_laplacian_nonpos_of_lt_ge_frontier {K : Set E} (hK : IsCompact K) 
   simp only [Pi.neg_apply] at hle
   linarith
 
-/-- A subharmonic (`0 ≤ Δ f`) continuous function on a nonempty compact set in a nontrivial
+/-- A subharmonic ({lean}`0 ≤ Δ f`) continuous function on a nonempty compact set in a nontrivial
 finite-dimensional real inner product space attains a maximum on the frontier. This is the
-`∃`-form of the weak maximum principle, mirroring
-`exists_mem_frontier_isMaxOn_of_laplacian_pos` for the strict case. -/
+$`\exists`-form of the weak maximum principle, mirroring
+{name}`exists_mem_frontier_isMaxOn_of_laplacian_pos` for the strict case. -/
 theorem exists_mem_frontier_isMaxOn_of_laplacian_nonneg {K : Set E} (hK : IsCompact K)
     (hne : K.Nonempty) {f : E → ℝ} (hcont : ContinuousOn f K)
     (hcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x) (hlap : ∀ ⦃x⦄, x ∈ interior K → 0 ≤ Δ f x) :
@@ -175,7 +185,7 @@ theorem exists_mem_frontier_isMaxOn_of_laplacian_nonneg {K : Set E} (hK : IsComp
     (hcont.mono hK.isClosed.frontier_subset) fun hbdry =>
     le_of_laplacian_nonneg_le_frontier hK hcont hcd hlap hbdry
 
-/-- A superharmonic (`Δ f ≤ 0`) continuous function on a nonempty compact set in a nontrivial
+/-- A superharmonic ({lean}`Δ f ≤ 0`) continuous function on a nonempty compact set in a nontrivial
 finite-dimensional real inner product space attains a minimum on the frontier. -/
 theorem exists_mem_frontier_isMinOn_of_laplacian_nonpos {K : Set E} (hK : IsCompact K)
     (hne : K.Nonempty) {f : E → ℝ} (hcont : ContinuousOn f K)
@@ -189,9 +199,9 @@ theorem exists_mem_frontier_isMinOn_of_laplacian_nonpos {K : Set E} (hK : IsComp
   have := isMaxOn_iff.mp hzmax y hyK
   simpa using neg_le_neg this
 
-/-- **A harmonic function on the whole space that vanishes at infinity is zero.** If `f` is
-harmonic on a nontrivial finite-dimensional real inner product space and `f x → 0` as `x → ∞`,
-then `f = 0`. -/
+/-- *A harmonic function on the whole space that vanishes at infinity is zero.* If {lean}`f` is
+harmonic on a nontrivial finite-dimensional real inner product space and $`f x \to 0` as
+$`x \to \infty`, then $`f = 0`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.eq_zero_of_tendsto_cocompact {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} (hf : HarmonicOnNhd f Set.univ)
     (h : Filter.Tendsto f (Filter.cocompact E) (𝓝 0)) : f = 0 := by
@@ -232,9 +242,10 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.eq_zero_of_tendsto_cocompact {F :
   rw [Real.dist_eq, sub_zero]
   exact abs_le.2 ⟨hge, hle⟩
 
-/-- **A function vanishing at infinity that is subharmonic where positive is nonpositive.** If a
-`C²` function `f` on a nontrivial finite-dimensional real inner product space satisfies
-`0 ≤ Δ f x` wherever `0 < f x`, and `f x → 0` as `x → ∞`, then `f ≤ 0` everywhere. -/
+/-- *A function vanishing at infinity that is subharmonic where positive is nonpositive.* If a
+$`C^2` function {lean}`f` on a nontrivial finite-dimensional real inner product space satisfies
+{lean}`0 ≤ Δ f x` wherever {lean}`0 < f x`, and $`f x \to 0` as $`x \to \infty`, then $`f \le 0`
+everywhere. -/
 theorem nonpos_of_tendsto_cocompact_of_laplacian_nonneg {f : E → ℝ} (hf : ContDiff ℝ 2 f)
     (hpos : ∀ x, 0 < f x → 0 ≤ Δ f x) (h : Filter.Tendsto f (Filter.cocompact E) (𝓝 0))
     (x : E) : f x ≤ 0 := by
@@ -254,11 +265,11 @@ theorem nonpos_of_tendsto_cocompact_of_laplacian_nonneg {f : E → ℝ} (hf : Co
     (half_le_self hx.le : f x / 2 ≤ f x)
   linarith
 
-/-- **Liouville theorem under the sign condition `f · Δ f ≥ 0`.** A `C²` function on a nontrivial
-finite-dimensional real inner product space which tends to zero at infinity and satisfies
-`0 ≤ f x * Δ f x` everywhere vanishes identically. The sign condition holds for solutions of
-`Δ f = c f` with `c ≥ 0`, and for differences of solutions of semilinear equations `Δ u = F(x, u)`
-with `F` nondecreasing in `u`. -/
+/-- *Liouville theorem under the sign condition $`f \cdot \Delta f \ge 0`.* A $`C^2` function on a
+nontrivial finite-dimensional real inner product space which tends to zero at infinity and satisfies
+$`0 \le f(x) \cdot \Delta(f, x)` everywhere vanishes identically. The sign condition holds for
+solutions of $`\Delta f = c f` with $`c \ge 0`, and for differences of solutions of semilinear
+equations $`\Delta u = F(x, u)` with $`F` nondecreasing in $`u`. -/
 theorem eq_zero_of_tendsto_cocompact_of_mul_laplacian_nonneg {f : E → ℝ} (hf : ContDiff ℝ 2 f)
     (hsign : ∀ x, 0 ≤ f x * Δ f x) (h : Filter.Tendsto f (Filter.cocompact E) (𝓝 0)) :
     f = 0 := by
@@ -278,9 +289,9 @@ open Filter Metric Set
 
 variable {K : Set E}
 
-/-- The case of a fixed multiple `ε h` of the barrier in
-`TauCeti.le_of_laplacian_nonneg_of_eventually_le_add_mul`, by the weak maximum principle on
-`K ∩ closedBall 0 R` for a large radius `R`. -/
+/-- The case of a fixed multiple $`\varepsilon h` of the barrier in
+{forward}`TauCeti.le_of_laplacian_nonneg_of_eventually_le_add_mul`, by the weak maximum principle on
+{forward_lean}`K ∩ closedBall 0 R` for a large radius $`R`. -/
 private theorem le_add_mul_of_laplacian_nonneg_of_eventually {u h : E → ℝ} {m ε : ℝ}
     (hK : IsClosed K) (hu : ContinuousOn u K) (hh : ContinuousOn h K) (hε : 0 ≤ ε)
     (hud : ∀ x ∈ interior K, m < u x → ContDiffAt ℝ 2 u x)
@@ -315,11 +326,12 @@ private theorem le_add_mul_of_laplacian_nonneg_of_eventually {u h : E → ℝ} {
       simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at hv
       linarith
 
-/-- **The weak maximum principle on a closed set, with a barrier at infinity.** Let `K` be closed
-and let `u` be continuous on `K` and, at the points of `interior K` where `u > m`, `C²` and
-subharmonic. Let `h` be continuous on `K`, and `C²` and superharmonic on `interior K`. If `u ≤ m` on
-`frontier K` and, for every `ε > 0`, `u ≤ m + ε h` at the points of `K` near infinity, then `u ≤ m`
-on `K`. No sign condition on `h` is needed. -/
+/-- *The weak maximum principle on a closed set, with a barrier at infinity.* Let {lean}`K` be
+closed and let {lean}`u` be continuous on {lean}`K` and, at the points of {lean}`interior K` where
+$`u > m`, $`C^2` and subharmonic. Let {lean}`h` be continuous on {lean}`K`, and $`C^2` and
+superharmonic on {lean}`interior K`. If $`u \le m` on {lean}`frontier K` and, for every
+$`\varepsilon > 0`, $`u \le m + \varepsilon h` at the points of {lean}`K` near infinity, then
+$`u \le m` on {lean}`K`. No sign condition on {lean}`h` is needed. -/
 theorem le_of_laplacian_nonneg_of_eventually_le_add_mul {u h : E → ℝ} {m : ℝ}
     (hK : IsClosed K) (hu : ContinuousOn u K) (hh : ContinuousOn h K)
     (hud : ∀ x ∈ interior K, m < u x → ContDiffAt ℝ 2 u x)
@@ -368,11 +380,12 @@ end Barrier
 end Nontrivial
 
 open Complex Set in
-/-- **The weak maximum principle on a strip, above a level.** Let `f` be continuous on the closed
-strip `ℝ × [0, 1]` of the complex plane and `C²` and subharmonic at the points of the open strip
-where it exceeds `m`. If `f ≤ m` on the two boundary lines `ℑ z = 0` and `ℑ z = 1`, and also on
-the two ends `|ℜ z| ≥ T` of the strip, then `f ≤ m` on the whole closed strip. The proof applies
-`TauCeti.le_of_laplacian_nonneg_of_lt_le_frontier` on rectangles `[-S, S] × [0, 1]`. -/
+/-- *The weak maximum principle on a strip, above a level.* Let {lean}`f` be continuous on the
+closed strip $`\mathbb{R} \times [0, 1]` of the complex plane and $`C^2` and subharmonic at the
+points of the open strip where it exceeds {lean}`m`. If $`f \le m` on the two boundary lines
+$`\mathfrak{I} z = 0` and $`\mathfrak{I} z = 1`, and also on the two ends $`|\mathfrak{R} z| \ge T`
+of the strip, then $`f \le m` on the whole closed strip. The proof applies
+{name}`TauCeti.le_of_laplacian_nonneg_of_lt_le_frontier` on rectangles $`[-S, S] \times [0, 1]`. -/
 theorem le_of_laplacian_nonneg_of_lt_le_strip {f : ℂ → ℝ} {m T : ℝ}
     (hcont : ContinuousOn f (univ ×ℂ Icc 0 1))
     (hcd : ∀ ⦃z : ℂ⦄, 0 < z.im → z.im < 1 → m < f z → ContDiffAt ℝ 2 f z)

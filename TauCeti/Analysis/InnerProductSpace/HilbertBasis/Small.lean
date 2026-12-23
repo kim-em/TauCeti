@@ -6,16 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.l2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert bases of small Hilbert spaces
 
-If the underlying type of a Hilbert space `E` is `w`-small, then so is every Hilbert basis index
-set, being a subset of `E`. Reindexing along `equivShrink` gives a Hilbert basis of `E` indexed
-by a type in the universe `w`, `exists_hilbertBasis_of_small`, and hence a linear isometric
-equivalence of `E` with `ℓ²(ι, 𝕜)` for some `ι : Type w`. In particular a complete subspace whose
-underlying set is `w`-small is the range of a linear isometry from a Hilbert space in the universe
-`w`, `Submodule.exists_linearIsometry_range_eq`.
+If the underlying type of a Hilbert space $`E` is $`w`-small, then so is every Hilbert basis index
+set, being a subset of $`E`. Reindexing along {name}`equivShrink` gives a Hilbert basis of $`E`
+indexed by a type in the universe $`w`,
+{forward (full := TauCeti.exists_hilbertBasis_of_small)}`exists_hilbertBasis_of_small`, and hence a
+linear isometric equivalence of $`E` with $`\mathcal{l}^2(\iota, \mathbb{k})` for some
+$`\iota : \operatorname{Type} w`. In particular a complete subspace whose underlying set is
+$`w`-small is the range of a linear isometry from a Hilbert space in the universe $`w`,
+{forward}`Submodule.exists_linearIsometry_range_eq`.
 
 This realizes a Hilbert space spanned by few vectors, for instance a cyclic subspace of a
 representation, as a Hilbert space in a prescribed universe.
@@ -27,8 +32,8 @@ universe w v
 
 namespace TauCeti
 
-/-- A Hilbert space whose underlying type is `w`-small has a Hilbert basis indexed by a type in the
-universe `w`. -/
+/-- A Hilbert space whose underlying type is $`w`-small has a Hilbert basis indexed by a type in the
+universe $`w`. -/
 theorem exists_hilbertBasis_of_small (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] [Small.{w} E] :
     ∃ ι : Type w, Nonempty (HilbertBasis ι 𝕜 E) := by
@@ -40,9 +45,9 @@ theorem exists_hilbertBasis_of_small (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCo
 
 end TauCeti
 
-/-- A complete subspace of an inner product space whose underlying set is `w`-small is the range
-of a linear isometry from a Hilbert space in the universe `w` (or that of `𝕜`, if larger), namely
-`ℓ²` over a Hilbert basis of the subspace. -/
+/-- A complete subspace of an inner product space whose underlying set is $`w`-small is the range of
+a linear isometry from a Hilbert space in the universe $`w` (or that of {lean}`𝕜`, if larger),
+namely $`\mathcal{l}^2` over a Hilbert basis of the subspace. -/
 theorem Submodule.exists_linearIsometry_range_eq {𝕜 : Type v} {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (W : Submodule 𝕜 E) [CompleteSpace W]
     [Small.{w} (W : Set E)] :

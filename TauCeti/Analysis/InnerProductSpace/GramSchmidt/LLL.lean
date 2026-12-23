@@ -6,39 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # LLL-reduced families
 
-For an ordered family `b₀, …, b_(n-1)` in a real inner product space with Gram–Schmidt residuals
-`b*ᵢ = gramSchmidt ℝ b i`, the Gram–Schmidt coefficients `μᵢⱼ = ⟪bᵢ, b*ⱼ⟫ / ‖b*ⱼ‖²` express each
-input in the orthogonal frame, `bᵢ = b*ᵢ + ∑_{j < i} μᵢⱼ b*ⱼ`. The family is *LLL-reduced*, in the
-sense of Lenstra, Lenstra and Lovász with parameters `δ = 3/4` and `η = 1/2`, when it is linearly
-independent, size-reduced (`|μᵢⱼ| ≤ 1/2` for `j < i`) and satisfies the Lovász condition
-`(3/4 - μ²ᵢⱼ) ‖b*ⱼ‖² ≤ ‖b*ᵢ‖²` for consecutive indices `i = j + 1`.
+For an ordered family $`b_0, \ldots, b_{n-1}` in a real inner product space with Gram–Schmidt
+residuals $`b^*_i = \operatorname{gramSchmidt}(\mathbb{R}, b, i)`, the Gram–Schmidt coefficients
+$`\mu_{ij} = \langle b_i, b^*_j \rangle / \|b^*_j\|^2` express each input in the orthogonal frame,
+$`b_i = b^*_i + \sum_{j < i} \mu_{ij} b^*_j`. The family is _LLL-reduced_, in the sense of Lenstra,
+Lenstra and Lovász with parameters $`\delta = 3/4` and $`\eta = 1/2`, when it is linearly
+independent, size-reduced ($`|\mu_{ij}| \le 1/2` for $`j < i`) and satisfies the Lovász condition
+$`(3/4 - \mu_{ij}^2) \|b^*_j\|^2 \le \|b^*_i\|^2` for consecutive indices $`i = j + 1`.
 
 The squared lengths of the residuals of an LLL-reduced family decay at most geometrically,
-`‖b*ⱼ‖² ≤ 2 ^ (i - j) ‖b*ᵢ‖²` for `j ≤ i`. Combined with the fact that a nonzero integer
-combination of the family is at least as long as one of its residuals
-(`InnerProductSpace.exists_norm_gramSchmidt_le_norm_of_mem_span_int`), this shows that the first
-vector of an LLL-reduced basis of a lattice is a shortest nonzero lattice vector up to the factor
-`2 ^ ((n - 1) / 2)`: `‖b₀‖² ≤ 2 ^ (n - 1) ‖x‖²` for every nonzero `x` in the integer span of `b`.
+$`\|b^*_j\|^2 \le 2^{i - j} \|b^*_i\|^2` for $`j \le i`. Combined with the fact that a nonzero
+integer combination of the family is at least as long as one of its residuals
+({name}`InnerProductSpace.exists_norm_gramSchmidt_le_norm_of_mem_span_int`), this shows that the
+first vector of an LLL-reduced basis of a lattice is a shortest nonzero lattice vector up to the
+factor $`2^{(n - 1) / 2}`: $`\|b_0\|^2 \le 2^{n - 1} \|x\|^2` for every nonzero $`x` in the integer
+span of $`b`.
 
 ## Main definitions
 
-* `InnerProductSpace.lllCoefficient b i j`: the Gram–Schmidt coefficient `μᵢⱼ`.
-* `InnerProductSpace.IsLLLReduced b`: the family `b : Fin n → E` is LLL-reduced at `δ = 3/4`.
+* {forward}`InnerProductSpace.lllCoefficient` $`b` $`i` $`j`: the Gram–Schmidt coefficient
+  $`\mu_{ij}`.
+* {forward}`InnerProductSpace.IsLLLReduced` $`b`: the family $`b : \operatorname{Fin}(n) \to E` is
+  LLL-reduced at $`\delta = 3/4`.
 
 ## Main results
 
-* `InnerProductSpace.gramSchmidt_add_sum_lllCoefficient_smul`: `b*ᵢ + ∑_{j < i} μᵢⱼ b*ⱼ = bᵢ`.
-* `InnerProductSpace.norm_gramSchmidt_sq_pos`: the denominators `‖b*ⱼ‖²` of a linearly
-  independent family are strictly positive.
-* `InnerProductSpace.IsLLLReduced.norm_gramSchmidt_sq_le_two_pow_mul`: the residuals of an
-  LLL-reduced family satisfy `‖b*ⱼ‖² ≤ 2 ^ (i - j) ‖b*ᵢ‖²` for `j ≤ i`.
-* `InnerProductSpace.IsLLLReduced.norm_sq_le_two_pow_mul_norm_sq`: the LLL approximation factor
-  `‖b₀‖² ≤ 2 ^ (n - 1) ‖x‖²` for every nonzero `x` in the integer span of an LLL-reduced family.
-* `Orthonormal.isLLLReduced`: an orthonormal family is LLL-reduced.
+* {forward}`InnerProductSpace.gramSchmidt_add_sum_lllCoefficient_smul`:
+  $`b^*_i + \sum_{j < i} \mu_{ij} b^*_j = b_i`.
+* {forward}`InnerProductSpace.norm_gramSchmidt_sq_pos`: the denominators $`\|b^*_j\|^2` of a
+  linearly independent family are strictly positive.
+* {forward}`InnerProductSpace.IsLLLReduced.norm_gramSchmidt_sq_le_two_pow_mul`: the residuals of an
+  LLL-reduced family satisfy $`\|b^*_j\|^2 \le 2^{i - j} \|b^*_i\|^2` for $`j \le i`.
+* {forward}`InnerProductSpace.IsLLLReduced.norm_sq_le_two_pow_mul_norm_sq`: the LLL approximation
+  factor $`\|b_0\|^2 \le 2^{n - 1} \|x\|^2` for every nonzero $`x` in the integer span of an
+  LLL-reduced family.
+* {forward}`Orthonormal.isLLLReduced`: an orthonormal family is LLL-reduced.
 
 ## References
 
@@ -59,16 +68,18 @@ section Coefficient
 
 variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrderBot ι]
 
-/-- The Gram–Schmidt coefficient `μᵢⱼ = ⟪bᵢ, b*ⱼ⟫ / ‖b*ⱼ‖²` of an ordered family `b`, where
-`b*ⱼ = gramSchmidt ℝ b j`. It is the coordinate of `bᵢ` along `b*ⱼ` for `j < i`; it is `1` on the
-diagonal when `b*ᵢ ≠ 0`, `0` for `i < j`, and `0` by the convention `x / 0 = 0` when `b*ⱼ = 0`. -/
+/-- The Gram–Schmidt coefficient $`\mu_{ij} = \langle b_i, b^*_j \rangle / \|b^*_j\|^2` of an
+ordered family {lean}`b`, where $`b^*_j = \operatorname{gramSchmidt}(\mathbb{R}, b, j)`. It is the
+coordinate of $`b_i` along $`b^*_j` for $`j < i`; it is $`1` on the diagonal when $`b^*_i \ne 0`,
+$`0` for $`i < j`, and $`0` by the convention $`x / 0 = 0` when $`b^*_j = 0`. -/
 noncomputable def lllCoefficient (b : ι → E) (i j : ι) : ℝ :=
   inner ℝ (b i) (gramSchmidt ℝ b j) / ‖gramSchmidt ℝ b j‖ ^ 2
 
 theorem lllCoefficient_def (b : ι → E) (i j : ι) :
     lllCoefficient b i j = inner ℝ (b i) (gramSchmidt ℝ b j) / ‖gramSchmidt ℝ b j‖ ^ 2 := (rfl)
 
-/-- Multiplying `μᵢⱼ` by `‖b*ⱼ‖²` recovers the pairing `⟪bᵢ, b*ⱼ⟫`, also when `b*ⱼ = 0`. -/
+/-- Multiplying $`\mu_{ij}` by $`\|b^*_j\|^2` recovers the pairing $`\langle b_i, b^*_j \rangle`,
+also when $`b^*_j = 0`. -/
 theorem lllCoefficient_mul_norm_sq (b : ι → E) (i j : ι) :
     lllCoefficient b i j * ‖gramSchmidt ℝ b j‖ ^ 2 = inner ℝ (b i) (gramSchmidt ℝ b j) := by
   by_cases h : gramSchmidt ℝ b j = 0
@@ -76,20 +87,20 @@ theorem lllCoefficient_mul_norm_sq (b : ι → E) (i j : ι) :
   · rw [lllCoefficient_def, div_mul_cancel₀ _ (by positivity)]
 
 /-- Each input is its Gram–Schmidt residual plus the earlier residuals weighted by the
-Gram–Schmidt coefficients: `b*ᵢ + ∑_{j < i} μᵢⱼ b*ⱼ = bᵢ`. -/
+Gram–Schmidt coefficients: $`b^*_i + \sum_{j < i} \mu_{ij} b^*_j = b_i`. -/
 theorem gramSchmidt_add_sum_lllCoefficient_smul (b : ι → E) (i : ι) :
     gramSchmidt ℝ b i + ∑ j ∈ Iio i, lllCoefficient b i j • gramSchmidt ℝ b j = b i := by
   conv_rhs => rw [gramSchmidt_def'' ℝ b i]
   simp only [lllCoefficient_def, real_inner_comm, RCLike.ofReal_real_eq_id, id]
 
-/-- The diagonal Gram–Schmidt coefficient is `1` when the residual is nonzero. -/
+/-- The diagonal Gram–Schmidt coefficient is $`1` when the residual is nonzero. -/
 @[simp]
 theorem lllCoefficient_self {b : ι → E} {i : ι} (h : gramSchmidt ℝ b i ≠ 0) :
     lllCoefficient b i i = 1 := by
   rw [lllCoefficient_def, real_inner_comm, inner_gramSchmidt_eq_norm_sq,
     RCLike.ofReal_real_eq_id, id, div_self (by positivity)]
 
-/-- The Gram–Schmidt coefficients above the diagonal vanish: `μᵢⱼ = 0` for `i < j`. -/
+/-- The Gram–Schmidt coefficients above the diagonal vanish: $`\mu_{ij} = 0` for $`i < j`. -/
 @[simp]
 theorem lllCoefficient_eq_zero_of_lt (b : ι → E) {i j : ι} (h : i < j) :
     lllCoefficient b i j = 0 := by
@@ -102,8 +113,8 @@ theorem lllCoefficient_eq_zero_of_orthogonal {b : ι → E}
     lllCoefficient b i j = 0 := by
   rw [lllCoefficient_def, gramSchmidt_of_orthogonal ℝ hb, hb h, zero_div]
 
-/-- The denominator `‖b*ⱼ‖²` of the Gram–Schmidt coefficients of a linearly independent family is
-strictly positive. -/
+/-- The denominator $`\|b^*_j\|^2` of the Gram–Schmidt coefficients of a linearly independent family
+is strictly positive. -/
 theorem norm_gramSchmidt_sq_pos {b : ι → E} (hb : LinearIndependent ℝ b) (j : ι) :
     0 < ‖gramSchmidt ℝ b j‖ ^ 2 :=
   pow_pos (norm_pos_iff.mpr (gramSchmidt_ne_zero j hb)) 2
@@ -112,17 +123,17 @@ end Coefficient
 
 variable {n : ℕ}
 
-/-- A family `b : Fin n → E` is *LLL-reduced* (at the Lovász parameter `δ = 3/4` and the size
-parameter `η = 1/2`) when it is linearly independent, size-reduced, `|μᵢⱼ| ≤ 1/2` for `j < i`,
-and satisfies the Lovász condition `(3/4 - μ²ᵢⱼ) ‖b*ⱼ‖² ≤ ‖b*ᵢ‖²` for consecutive indices
-`i = j + 1`. Here `μᵢⱼ = lllCoefficient b i j` and `b*ⱼ = gramSchmidt ℝ b j`. The empty family is
-LLL-reduced. -/
+/-- A family {lean}`b : Fin n → E` is _LLL-reduced_ (at the Lovász parameter $`\delta = 3/4` and the
+size parameter $`\eta = 1/2`) when it is linearly independent, size-reduced, $`|\mu_{ij}| \le 1/2`
+for $`j < i`, and satisfies the Lovász condition $`(3/4 - \mu_{ij}^2) \|b^*_j\|^2 \le \|b^*_i\|^2`
+for consecutive indices $`i = j + 1`. Here $`\mu_{ij} = \operatorname{lllCoefficient}(b, i, j)` and
+$`b^*_j = \operatorname{gramSchmidt}(\mathbb{R}, b, j)`. The empty family is LLL-reduced. -/
 structure IsLLLReduced (b : Fin n → E) : Prop where
   /-- An LLL-reduced family is linearly independent. -/
   linearIndependent : LinearIndependent ℝ b
   /-- An LLL-reduced family is size-reduced. -/
   abs_lllCoefficient_le {i j : Fin n} : j < i → |lllCoefficient b i j| ≤ 1 / 2
-  /-- The Lovász condition at `δ = 3/4` for consecutive indices. -/
+  /-- The Lovász condition at $`\delta = 3/4` for consecutive indices. -/
   lovasz {i j : Fin n} : j.val + 1 = i.val →
     (3 / 4 - lllCoefficient b i j ^ 2) * ‖gramSchmidt ℝ b j‖ ^ 2 ≤ ‖gramSchmidt ℝ b i‖ ^ 2
 
@@ -130,7 +141,7 @@ namespace IsLLLReduced
 
 variable {b : Fin n → E}
 
-/-- The diagonal Gram–Schmidt coefficients of an LLL-reduced family are `1`. -/
+/-- The diagonal Gram–Schmidt coefficients of an LLL-reduced family are $`1`. -/
 theorem lllCoefficient_self (hb : IsLLLReduced b) (i : Fin n) : lllCoefficient b i i = 1 :=
   InnerProductSpace.lllCoefficient_self (gramSchmidt_ne_zero i hb.linearIndependent)
 
@@ -144,8 +155,8 @@ theorem norm_gramSchmidt_sq_le_two_mul (hb : IsLLLReduced b) {i j : Fin n}
     nlinarith [sq_abs (lllCoefficient b i j), abs_nonneg (lllCoefficient b i j)]
   nlinarith [hb.lovasz hij, sq_nonneg ‖gramSchmidt ℝ b j‖]
 
-/-- **Decay of the Gram–Schmidt lengths of an LLL-reduced family**: for `j ≤ i`, the squared
-length of the `j`-th Gram–Schmidt residual is at most `2 ^ (i - j)` times that of the `i`-th. -/
+/-- *Decay of the Gram–Schmidt lengths of an LLL-reduced family*: for $`j \le i`, the squared length
+of the {lean}`j`-th Gram–Schmidt residual is at most $`2^{i - j}` times that of the {lean}`i`-th. -/
 theorem norm_gramSchmidt_sq_le_two_pow_mul (hb : IsLLLReduced b) {i j : Fin n} (hji : j ≤ i) :
     ‖gramSchmidt ℝ b j‖ ^ 2 ≤ 2 ^ (i.val - j.val) * ‖gramSchmidt ℝ b i‖ ^ 2 := by
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (Fin.le_def.mp hji)
@@ -163,9 +174,9 @@ theorem norm_gramSchmidt_sq_le_two_pow_mul (hb : IsLLLReduced b) {i j : Fin n} (
           have hexp : k.val - j.val + 1 = i.val - j.val := by simp [k]; omega
           rw [← mul_assoc, ← pow_succ, hexp]
 
-/-- **The LLL approximation factor**: the first vector `b₀` of an LLL-reduced family is a shortest
-nonzero vector of its integer span up to the factor `2 ^ ((n - 1) / 2)`, that is,
-`‖b₀‖² ≤ 2 ^ (n - 1) ‖x‖²` for every nonzero `x` in the integer span of `b`. -/
+/-- *The LLL approximation factor*: the first vector $`b_0` of an LLL-reduced family is a shortest
+nonzero vector of its integer span up to the factor $`2^{(n - 1) / 2}`, that is,
+$`\|b_0\|^2 \le 2^{n - 1} \|x\|^2` for every nonzero {lean}`x` in the integer span of {lean}`b`. -/
 theorem norm_sq_le_two_pow_mul_norm_sq (hb : IsLLLReduced b) (hn : 0 < n) {x : E}
     (hx : x ∈ Submodule.span ℤ (Set.range b)) (hx0 : x ≠ 0) :
     ‖b ⟨0, hn⟩‖ ^ 2 ≤ 2 ^ (n - 1) * ‖x‖ ^ 2 := by
@@ -186,7 +197,7 @@ end IsLLLReduced
 end InnerProductSpace
 
 /-- An orthonormal family is LLL-reduced: its Gram–Schmidt residuals are the family itself, all
-off-diagonal Gram–Schmidt coefficients vanish and all residuals have length `1`. -/
+off-diagonal Gram–Schmidt coefficients vanish and all residuals have length $`1`. -/
 theorem Orthonormal.isLLLReduced {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {n : ℕ} {b : Fin n → E} (hb : Orthonormal ℝ b) : InnerProductSpace.IsLLLReduced b where
   linearIndependent := hb.linearIndependent

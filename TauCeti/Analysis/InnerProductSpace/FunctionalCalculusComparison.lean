@@ -23,44 +23,47 @@ there are two functional calculi for a symmetric operator $`T`: the spectral sum
 {name}`LinearMap.IsSymmetric.cfc`, defined for every real function through an orthonormal
 eigenbasis, and Mathlib's continuous functional calculus $`\operatorname{cfc}(f, T)` of the
 self-adjoint bounded operator $`T`. Likewise there are two square roots of a positive operator and
-two moduli `√(A† A)` of a linear map. This file proves that the two constructions coincide after the
-identification {name}`LinearMap.toContinuousLinearMap` of linear maps with bounded operators, so
-that results proved for either can be used for both.
+two moduli $`\sqrt{A^\dagger A}` of a linear map. This file proves that the two constructions
+coincide after the identification {name}`LinearMap.toContinuousLinearMap` of linear maps with
+bounded operators, so that results proved for either can be used for both.
 
 The comparison rests on the eigenvector description of the continuous functional calculus. The
 spectrum of a finite-dimensional operator is finite, so $`\operatorname{cfc}(f, T)` acts on every
 eigenvector of $`T` for the eigenvalue $`\mu` as multiplication by $`f \mu`
-(`TauCeti.cfc_smul_of_smul_eq_algebraMap_smul`), which characterizes the spectral sum
-(`LinearMap.IsSymmetric.eq_cfc_iff`). In particular no continuity of `f` is needed.
+({name}`TauCeti.cfc_smul_of_smul_eq_algebraMap_smul`), which characterizes the spectral sum
+({name}`LinearMap.IsSymmetric.eq_cfc_iff`). In particular no continuity of $`f` is needed.
 
 The statements are uniform in the scalar field. They assume a real algebra structure on
-`E →L[𝕜] E` compatible with the `𝕜`-scalars and a continuous functional calculus over `ℝ` for
-self-adjoint operators, the setting of Mathlib's star order on bounded operators
-(`Mathlib.Analysis.InnerProductSpace.StarOrder`); the square-root statements also assume that
-this order makes `E →L[𝕜] E` a star-ordered ring. At `𝕜 = ℂ` all of this is Mathlib's structure
-on the complex `C⋆`-algebra `E →L[ℂ] E`, and at `𝕜 = ℝ` it is supplied by
-`ContinuousLinearMap.instContinuousFunctionalCalculusRealIsSelfAdjoint`. Completeness of `E`,
-automatic in finite dimension, is assumed because Mathlib's adjoint on `E →L[𝕜] E` requires it.
-The exception is `LinearMap.toContinuousLinearMap_operatorAbs_eq_modulus`, which omits the
-real-algebra, functional-calculus and star-ordered-ring instances and needs only completeness of
-both `E` and `F`.
+$`E \to_{L[\mathbb{k}]} E` compatible with the $`\mathbb{k}`-scalars and a continuous functional
+calculus over {lean}`ℝ` for self-adjoint operators, the setting of Mathlib's star order on bounded
+operators ({module}`Mathlib.Analysis.InnerProductSpace.StarOrder`); the square-root statements
+also assume that this order makes $`E \to_{L[\mathbb{k}]} E` a star-ordered ring. At
+$`\mathbb{k} = \mathbb{C}` all of this is Mathlib's structure on the complex $`C^\star`-algebra
+$`E \to_{L[\mathbb{C}]} E`, and at $`\mathbb{k} = \mathbb{R}` it is supplied by
+{name}`ContinuousLinearMap.instContinuousFunctionalCalculusRealIsSelfAdjoint`. Completeness of
+$`E`, automatic in finite dimension, is assumed because Mathlib's adjoint on
+$`E \to_{L[\mathbb{k}]} E` requires it. The exception is
+{forward}`LinearMap.toContinuousLinearMap_operatorAbs_eq_modulus`, which omits the real-algebra,
+functional-calculus and star-ordered-ring instances and needs only completeness of both $`E` and
+$`F`.
 
 ## Main results
 
-* `ContinuousLinearMap.cfc_apply_of_apply_eq_smul`: if `T x = μ x`, then `f(T) x = f(μ) x`.
-* `LinearMap.IsSymmetric.toContinuousLinearMap_cfc`: the finite spectral calculus `f(T)` is the
-  continuous functional calculus `cfc f T`.
-* `ContinuousLinearMap.cfc_indicator_eq_starProjection`: the spectral projector
-  `cfc (Ω.indicator 1) T` of a self-adjoint `T` is the orthogonal projection onto the point-spectral
-  subspace `Module.End.pointSpectralSubspace T Ω`.
-* `LinearMap.IsPositive.toContinuousLinearMap_sqrt`: the finite positive square root is
-  `CFC.sqrt`.
-* `LinearMap.toContinuousLinearMap_operatorAbs`: the finite modulus of a rectangular map `A` is
-  the square root `CFC.sqrt (A† A)` of its source Gram operator.
-* `LinearMap.toContinuousLinearMap_operatorAbs_eq_cfcAbs`: the finite modulus of an endomorphism
-  is its absolute value `CFC.abs` in the `C⋆`-algebra sense.
-* `LinearMap.toContinuousLinearMap_operatorAbs_eq_modulus`: the finite and bounded modulus
-  constructions coincide for every finite-dimensional real or complex inner product space.
+* {forward}`ContinuousLinearMap.cfc_apply_of_apply_eq_smul`: if $`T(x) = \mu x`, then
+  $`f(T)(x) = f(\mu) x`.
+* {forward}`LinearMap.IsSymmetric.toContinuousLinearMap_cfc`: the finite spectral calculus
+  $`f(T)` is the continuous functional calculus $`\operatorname{cfc}(f, T)`.
+* {forward}`ContinuousLinearMap.cfc_indicator_eq_starProjection`: the spectral projector
+  $`\operatorname{cfc}(\mathbf{1}_\Omega, T)` of a self-adjoint $`T` is the orthogonal projection
+  onto the point-spectral subspace {name}`Module.End.pointSpectralSubspace` of $`T` for $`\Omega`.
+* {forward}`LinearMap.IsPositive.toContinuousLinearMap_sqrt`: the finite positive square root is
+  {name}`CFC.sqrt`.
+* {forward}`LinearMap.toContinuousLinearMap_operatorAbs`: the finite modulus of a rectangular map
+  $`A` is the square root {name}`CFC.sqrt` of its source Gram operator $`A^\dagger A`.
+* {forward}`LinearMap.toContinuousLinearMap_operatorAbs_eq_cfcAbs`: the finite modulus of an
+  endomorphism is its absolute value {name}`CFC.abs` in the $`C^\star`-algebra sense.
+* {forward}`LinearMap.toContinuousLinearMap_operatorAbs_eq_modulus`: the finite and bounded
+  modulus constructions coincide for every finite-dimensional real or complex inner product space.
 -/
 
 public section
@@ -122,7 +125,7 @@ theorem IsPositive.toContinuousLinearMap_sqrt {T : E →ₗ[𝕜] E} (hT : T.IsP
 
 omit [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)] in
 /-- The finite modulus $`|A|` of a rectangular linear map {lean}`A` is the
-continuous-functional-calculus square root of the source Gram operator `A† A`. -/
+continuous-functional-calculus square root of the source Gram operator {lean}`A.adjoint ∘ₗ A`. -/
 theorem toContinuousLinearMap_operatorAbs (A : E →ₗ[𝕜] F) :
     toContinuousLinearMap A.operatorAbs =
       CFC.sqrt (toContinuousLinearMap A.adjoint ∘L toContinuousLinearMap A) := by
@@ -132,8 +135,8 @@ theorem toContinuousLinearMap_operatorAbs (A : E →ₗ[𝕜] F) :
 
 omit [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)] in
 /-- *The finite modulus is the absolute value.* For an endomorphism {lean}`A` of a
-finite-dimensional space, the finite modulus `|A| = √(A† A)` is the absolute value `CFC.abs A` of
-{lean}`A` in the bounded operators. -/
+finite-dimensional space, the finite modulus $`|A| = \sqrt{A^\dagger A}` is the absolute value
+{lean}`CFC.abs (toContinuousLinearMap A)` of {lean}`A` in the bounded operators. -/
 theorem toContinuousLinearMap_operatorAbs_eq_cfcAbs (A : E →ₗ[𝕜] E) :
     toContinuousLinearMap A.operatorAbs = CFC.abs (toContinuousLinearMap A) := by
   rw [toContinuousLinearMap_operatorAbs, CFC.abs, ContinuousLinearMap.star_eq_adjoint,

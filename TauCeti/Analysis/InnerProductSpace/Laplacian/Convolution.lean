@@ -16,72 +16,81 @@ import TauCeti.Analysis.Calculus.BumpFunction.Normed
 import TauCeti.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.Analysis.Convolution.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of a convolution
 
 On a finite-dimensional real inner product space, convolution with a locally integrable function
-commutes with the Laplacian on `C²` functions with compact support:
+commutes with the Laplacian on $`C^2` functions with compact support:
 
-`Δ (f ⋆ g) = f ⋆ Δ g`.
+$`\Delta (f \star g) = f \star \Delta g`.
 
-Each second directional derivative passes onto `g` by the rule `∂ᵥ (f ⋆ g) = f ⋆ ∂ᵥ g`
-(`HasCompactSupport.fderiv_convolution_right_apply`), and the Laplacian is their sum along an
-orthonormal basis (`TauCeti.laplacian_eq_sum_fderiv_fderiv_apply`).
+Each second directional derivative passes onto $`g` by the rule
+$`\partial_v (f \star g) = f \star \partial_v g`
+({name}`HasCompactSupport.fderiv_convolution_right_apply`), and the Laplacian is their sum along an
+orthonormal basis ({name}`TauCeti.laplacian_eq_sum_fderiv_fderiv_apply`).
 
-This is how a convolution against a fundamental solution, such as the Newtonian potential, is
-shown to solve Poisson's equation: the Laplacian moves onto the smooth compactly supported
-factor, where the distributional identity for the kernel applies
-(`TauCeti.laplacian_convolution_eq_neg_of_integral_laplacian_mul`). For rough `f`, pairing with
-`Δφ` and exchanging the integrals instead moves the Laplacian onto the kernel, so that
-`-Δ (K ⋆ f) = f` in the sense of distributions
-(`TauCeti.integral_laplacian_mul_convolution_of_forall_integral_laplacian_mul_sub`).
+This is how a convolution against a fundamental solution, such as the Newtonian potential, is shown
+to solve Poisson's equation: the Laplacian moves onto the smooth compactly supported factor, where
+the distributional identity for the kernel applies
+({forward}`TauCeti.laplacian_convolution_eq_neg_of_integral_laplacian_mul`). For rough $`f`, pairing
+with $`\Delta\varphi` and exchanging the integrals instead moves the Laplacian onto the kernel, so
+that $`-\Delta (K \star f) = f` in the sense of distributions
+({forward}`TauCeti.integral_laplacian_mul_convolution_of_forall_integral_laplacian_mul_sub`).
 
-It is also how a distributional solution of `Δu = v` on an open set `Ω` is regularized: the
-Laplacian of the mollification `ρ ⋆ u` at `y` is the pairing of `u` with the Laplacian of the
-reflected translate `t ↦ ρ (y - t)` (`TauCeti.reflectTranslateTestFunction`), a test function on
-`Ω` when `y - t ∈ Ω` for every `t` in the support of `ρ`. At such points
-`Δ (ρ ⋆ u) y = (ρ ⋆ v) y`
-(`TauCeti.laplacian_convolution_apply_eq_of_integral_laplacian_smul_eq`); when `Ω` is the whole
-space, this holds everywhere.
+It is also how a distributional solution of $`\Delta u = v` on an open set $`\Omega` is regularized:
+the Laplacian of the mollification $`\rho \star u` at $`y` is the pairing of $`u` with the Laplacian
+of the reflected translate $`t \mapsto \rho (y - t)` ({name}`TauCeti.reflectTranslateTestFunction`),
+a test function on $`\Omega` when $`y - t \in \Omega` for every $`t` in the support of $`\rho`. At
+such points $`\Delta (\rho \star u)(y) = (\rho \star v)(y)`
+({forward}`TauCeti.laplacian_convolution_apply_eq_of_integral_laplacian_smul_eq`); when $`\Omega` is
+the whole space, this holds everywhere.
 
-The same holds when the distributional Laplacian of a function `u`, locally integrable on `Ω`, is a
-measure `ν` on `Ω`, as for the Riesz measure of a subharmonic function: at such points
-`Δ (ρ ⋆ u) y = ∫ ρ (y - t) dν(t)`
-(`TauCeti.laplacian_convolution_apply_eq_integral_of_integral_laplacian_smul_eq`). If `ν` is finite
-on compact sets, the Laplacians of the mollifications `ρ_ε ⋆ u` therefore converge to `ν` against
-every continuous function with compact support in `Ω`
-(`TauCeti.tendsto_integral_laplacian_normed_convolution_smul`), since the mollifications of `ν`
-do (`ContDiffBump.tendsto_integral_integral_normed_sub_smul`). This is the convergence
-`μ_{u ∗ ρ_ε} → μ_u` of the Riesz measures used to pass to the limit in Green's representation of
-`u ∗ ρ_ε` (Demailly, Chapter I, Proposition 4.22).
+The same holds when the distributional Laplacian of a function $`u`, locally integrable on
+$`\Omega`, is a measure $`\nu` on $`\Omega`, as for the Riesz measure of a subharmonic function: at
+such points $`\Delta (\rho \star u)(y) = \int \rho(y - t) \, d\nu(t)`
+({forward}`TauCeti.laplacian_convolution_apply_eq_integral_of_integral_laplacian_smul_eq`). If
+$`\nu` is finite on compact sets, the Laplacians of the mollifications $`\rho_{\varepsilon} \star u`
+therefore converge to $`\nu` against every continuous function with compact support in $`\Omega`
+({forward}`TauCeti.tendsto_integral_laplacian_normed_convolution_smul`), since the mollifications of
+$`\nu` do ({name}`ContDiffBump.tendsto_integral_integral_normed_sub_smul`). This is the convergence
+$`\mu_{u * \rho_{\varepsilon}} \to \mu_u` of the Riesz measures used to pass to the limit in Green's
+representation of $`u * \rho_{\varepsilon}` (Demailly, Chapter I, Proposition 4.22).
 
 ## Main declarations
 
-* `HasCompactSupport.laplacian_convolution_right`: `Δ (f ⋆[L, μ] g) = f ⋆[L, μ] Δ g`.
-* `TauCeti.laplacian_convolution_eq_neg_of_integral_laplacian_mul`: if `-ΔK = δ` in the sense of
-  distributions, then `-Δ (K ⋆ f) = f` for every `C²` function `f` with compact support.
-* `TauCeti.integral_laplacian_mul_convolution_of_forall_integral_laplacian_mul_sub`: if
-  `∫ Δφ (x) K(x - t) dx = -φ t` for every pole `t`, then `∫ Δφ (K ⋆ f) = -∫ φ f` for every
-  integrable `f` with compact support.
-* `TauCeti.laplacian_reflectTranslateTestFunction`: the Laplacian of the reflected translate
-  `t ↦ ρ (y - t)` is `t ↦ Δρ (y - t)`.
-* `TauCeti.laplacian_convolution_apply_eq_of_integral_laplacian_smul_eq`: if `Δu = v` in the sense
-  of distributions on `Ω` and `ρ` is smooth with compact support, then
-  `Δ (ρ ⋆ u) y = (ρ ⋆ v) y` whenever `y - t ∈ Ω` for every `t` in the support of `ρ`.
-* `TauCeti.laplacian_convolution_apply_eq_integral_of_integral_laplacian_smul_eq`: if `Δu = ν` in
-  the sense of distributions on `Ω` for a measure `ν` on `Ω`, then `Δ (ρ ⋆ u) y = ∫ ρ (y - t) dν(t)`
-  at the same points.
-* `TauCeti.eventually_continuousOn_laplacian_normed_convolution`: for `u` locally integrable on an
-  open `U`, the Laplacians of the mollifications `ρ_ε ⋆ u` are continuous on each compact subset of
-  `U` once `ρ_ε` is small enough.
-* `TauCeti.tendsto_integral_laplacian_normed_convolution_smul`: if moreover `ν` is finite on
-  compact sets, then `∫ Δ (ρ_ε ⋆ u) • g → ∫ g dν` as the normalized bumps `ρ_ε` shrink, for every
-  continuous `g` with compact support in `Ω`.
+* {forward}`HasCompactSupport.laplacian_convolution_right`:
+  $`\Delta (f \star_{L, \mu} g) = f \star_{L, \mu} \Delta g`.
+* {forward}`TauCeti.laplacian_convolution_eq_neg_of_integral_laplacian_mul`: if
+  $`-\Delta K = \delta` in the sense of distributions, then $`-\Delta (K \star f) = f` for every
+  $`C^2` function $`f` with compact support.
+* {forward}`TauCeti.integral_laplacian_mul_convolution_of_forall_integral_laplacian_mul_sub`: if
+  $`\int \Delta\varphi(x) K(x - t) \, dx = -\varphi(t)` for every pole $`t`, then
+  $`\int \Delta\varphi \, (K \star f) = -\int \varphi f` for every integrable $`f` with compact
+  support.
+* {forward}`TauCeti.laplacian_reflectTranslateTestFunction`: the Laplacian of the reflected
+  translate $`t \mapsto \rho (y - t)` is $`t \mapsto \Delta\rho(y - t)`.
+* {forward}`TauCeti.laplacian_convolution_apply_eq_of_integral_laplacian_smul_eq`: if
+  $`\Delta u = v` in the sense of distributions on $`\Omega` and $`\rho` is smooth with compact
+  support, then $`\Delta (\rho \star u)(y) = (\rho \star v)(y)` whenever $`y - t \in \Omega` for
+  every $`t` in the support of $`\rho`.
+* {forward}`TauCeti.laplacian_convolution_apply_eq_integral_of_integral_laplacian_smul_eq`: if
+  $`\Delta u = \nu` in the sense of distributions on $`\Omega` for a measure $`\nu` on $`\Omega`,
+  then $`\Delta (\rho \star u)(y) = \int \rho(y - t) \, d\nu(t)` at the same points.
+* {forward}`TauCeti.eventually_continuousOn_laplacian_normed_convolution`: for $`u` locally
+  integrable on an open $`U`, the Laplacians of the mollifications $`\rho_{\varepsilon} \star u` are
+  continuous on each compact subset of $`U` once $`\rho_{\varepsilon}` is small enough.
+* {forward}`TauCeti.tendsto_integral_laplacian_normed_convolution_smul`: if moreover $`\nu` is
+  finite on compact sets, then
+  $`\int \Delta (\rho_{\varepsilon} \star u) \cdot g \to \int g \, d\nu` as the normalized bumps
+  $`\rho_{\varepsilon}` shrink, for every continuous $`g` with compact support in $`\Omega`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4 (Corollary 4.19 and
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4 (Corollary 4.19 and
   Proposition 4.22).
 -/
 
@@ -95,8 +104,8 @@ variable {E E₀ E' F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] 
   [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → E₀} {g : E → E'}
 
-/-- **The Laplacian of a convolution.** If `f` is locally integrable and `g` is `C²` with compact
-support, then `Δ (f ⋆ g) = f ⋆ Δ g`. -/
+/-- *The Laplacian of a convolution.* If {lean}`f` is locally integrable and {lean}`g` is $`C^2`
+with compact support, then $`\Delta (f \star g) = f \star \Delta g`. -/
 theorem HasCompactSupport.laplacian_convolution_right (L : E₀ →L[ℝ] E' →L[ℝ] F)
     (hcg : HasCompactSupport g) (hf : LocallyIntegrable f μ) (hg : ContDiff ℝ 2 g) :
     Δ (f ⋆[L, μ] g) = f ⋆[L, μ] Δ g := by
@@ -127,10 +136,11 @@ theorem HasCompactSupport.laplacian_convolution_right (L : E₀ →L[ℝ] E' →
 
 namespace TauCeti
 
-/-- **Convolution with a fundamental solution solves Poisson's equation.** Let `K` be locally
-integrable with `-ΔK = δ` in the sense of distributions, tested against real `C²` functions with
-compact support: `∫ Δφ(y) K(x - y) dy = -φ x` for every such `φ` and every `x`. Then for every
-`f` of class `C²` with compact support, `Δ (K ⋆ f) = -f`. -/
+/-- *Convolution with a fundamental solution solves Poisson's equation.* Let {lean}`K` be locally
+integrable with $`-\Delta K = \delta` in the sense of distributions, tested against real $`C^2`
+functions with compact support: $`\int \Delta\varphi(y) K(x - y) \, dy = -\varphi(x)` for every such
+$`\varphi` and every $`x`. Then for every {lean}`f` of class $`C^2` with compact support,
+{lean}`Δ (K ⋆ f) = -f`. -/
 theorem laplacian_convolution_eq_neg_of_integral_laplacian_mul [μ.IsNegInvariant]
     [CompleteSpace F] {K : E → ℝ} {f : E → F} (hK : LocallyIntegrable K μ)
     (hKΔ : ∀ φ : E → ℝ, ContDiff ℝ 2 φ → HasCompactSupport φ → ∀ x,
@@ -154,10 +164,12 @@ theorem laplacian_convolution_eq_neg_of_integral_laplacian_mul [μ.IsNegInvarian
         rw [hKΔ _ hφf (hc.comp_left φ.map_zero) x]
         simp
 
-/-- **Convolution with a fundamental solution solves Poisson's equation weakly.** Let `K` be
-locally integrable and let `φ` be `C²` with compact support, with `∫ Δφ (x) K(x - t) dx = -φ t`
-for every pole `t`, as when `-ΔK = δ` in the sense of distributions. Then for every integrable `f`
-with compact support, `∫ Δφ (K ⋆ f) = -∫ φ f`: tested against `φ`, `-Δ (K ⋆ f) = f`. -/
+/-- *Convolution with a fundamental solution solves Poisson's equation weakly.* Let {lean}`K` be
+locally integrable and let {lean}`φ` be $`C^2` with compact support, with
+$`\int \Delta\varphi(x) K(x - t) \, dx = -\varphi(t)` for every pole $`t`, as when
+$`-\Delta K = \delta` in the sense of distributions. Then for every integrable {lean}`f` with
+compact support, $`\int \Delta\varphi \, (K \star f) = -\int \varphi f`: tested against {lean}`φ`,
+{lean}`-Δ (K ⋆ f) = f`. -/
 theorem integral_laplacian_mul_convolution_of_forall_integral_laplacian_mul_sub
     [μ.IsNegInvariant] {K φ f : E → ℝ} (hK : LocallyIntegrable K μ)
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
@@ -169,8 +181,8 @@ theorem integral_laplacian_mul_convolution_of_forall_integral_laplacian_mul_sub
   simp_rw [hΔ, mul_neg, mul_comm]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The Laplacian of the reflected translate `t ↦ ρ (y - t)` is the reflected translate of the
-Laplacian of `ρ`. -/
+/-- The Laplacian of the reflected translate $`t \mapsto \rho (y - t)` is the reflected translate of
+the Laplacian of {lean}`ρ`. -/
 @[simp]
 theorem laplacian_reflectTranslateTestFunction {Ω : TopologicalSpace.Opens E} (ρ : E → F)
     (y : E) (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ)
@@ -182,10 +194,11 @@ theorem laplacian_reflectTranslateTestFunction {Ω : TopologicalSpace.Opens E} (
   rw [hcomp]
   exact congrFun (laplacian_comp_sub_left ρ y) t
 
-/-- **Mollifying a distributional solution of `Δu = v`.** Let `Δu = v` in the sense of
-distributions on the open set `Ω`: `∫ Δφ • u = ∫ φ • v` for every test function `φ` on `Ω`. If `ρ`
-is smooth with compact support and `y - t ∈ Ω` for every `t` in the support of `ρ`, then the
-mollification `ρ ⋆ u` satisfies `Δ (ρ ⋆ u) y = (ρ ⋆ v) y`. -/
+/-- *Mollifying a distributional solution of $`\Delta u = v`.* Let $`\Delta u = v` in the sense of
+distributions on the open set {lean}`Ω`: $`\int \Delta\varphi \cdot u = \int \varphi \cdot v` for
+every test function $`\varphi` on {lean}`Ω`. If {lean}`ρ` is smooth with compact support and
+$`y - t \in \Omega` for every $`t` in the support of {lean}`ρ`, then the mollification {lean}`ρ ⋆ u`
+satisfies {lean}`Δ (ρ ⋆ u) y = (ρ ⋆ v) y`. -/
 theorem laplacian_convolution_apply_eq_of_integral_laplacian_smul_eq [μ.IsNegInvariant]
     {Ω : TopologicalSpace.Opens E} {u v : E → F} (hu : LocallyIntegrable u μ)
     (huv : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = ∫ x, (φ : E → ℝ) x • v x ∂μ)
@@ -197,12 +210,13 @@ theorem laplacian_convolution_apply_eq_of_integral_laplacian_smul_eq [μ.IsNegIn
   simpa only [flip_apply, lsmul_apply, reflectTranslateTestFunction_apply,
     laplacian_reflectTranslateTestFunction] using huv (reflectTranslateTestFunction ρ y hρ hρc hy)
 
-/-- **Mollifying a function whose distributional Laplacian is a measure.** Let `u` be locally
-integrable on the open set `Ω`, with distributional Laplacian the measure `ν` on `Ω`:
-`∫ Δφ • u = ∫ φ dν` for every test function `φ` on `Ω`. If `ρ` is smooth with compact support and
-`y - t ∈ Ω` for every `t` in the support of `ρ`, then `Δ (ρ ⋆ u) y = ∫ ρ (y - t) dν(t)`. Only the
-values of `u` near `y - tsupport ρ` enter, so `u` need not be integrable near the frontier of
-`Ω`. -/
+/-- *Mollifying a function whose distributional Laplacian is a measure.* Let {lean}`u` be locally
+integrable on the open set {lean}`Ω`, with distributional Laplacian the measure {lean}`ν` on
+{lean}`Ω`: $`\int \Delta\varphi \cdot u = \int \varphi \, d\nu` for every test function $`\varphi`
+on {lean}`Ω`. If {lean}`ρ` is smooth with compact support and $`y - t \in \Omega` for every $`t` in
+the support of {lean}`ρ`, then $`\Delta (\rho \star u)(y) = \int \rho(y - t) \, d\nu(t)`. Only the
+values of {lean}`u` near $`y - \operatorname{tsupport}(\rho)` enter, so {lean}`u` need not be
+integrable near the frontier of {lean}`Ω`. -/
 theorem laplacian_convolution_apply_eq_integral_of_integral_laplacian_smul_eq [μ.IsNegInvariant]
     {Ω : TopologicalSpace.Opens E} {u : E → ℝ} (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω}
     (huν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = ∫ t, (φ : E → ℝ) t ∂ν)
@@ -239,9 +253,10 @@ theorem laplacian_convolution_apply_eq_integral_of_integral_laplacian_smul_eq [�
     simp [image_eq_zero_of_notMem_tsupport hyt]
 
 omit [SFinite μ] in
-/-- **Mollifications have continuous Laplacians on compact sets.** Let `u` be locally integrable on
-the open set `U`. If the normalized bumps `ρ i` have outer radii tending to `0`, then for every
-compact `K ⊆ U` the Laplacian of the mollification `ρ i ⋆ u` is eventually continuous on `K`. -/
+/-- *Mollifications have continuous Laplacians on compact sets.* Let {lean}`u` be locally integrable
+on the open set {lean}`U`. If the normalized bumps $`\rho i` have outer radii tending to $`0`, then
+for every compact $`K \subseteq U` the Laplacian of the mollification $`\rho(i) \star u` is
+eventually continuous on {lean}`K`. -/
 theorem eventually_continuousOn_laplacian_normed_convolution {U K : Set E} (hU : IsOpen U)
     {u : E → F} (hu : LocallyIntegrableOn u U μ) (hK : IsCompact K) (hKU : K ⊆ U) {ι : Type*}
     {l : Filter ι} {ρ : ι → ContDiffBump (0 : E)} (hρ : Tendsto (fun i ↦ (ρ i).rOut) l (𝓝 0)) :
@@ -253,11 +268,12 @@ theorem eventually_continuousOn_laplacian_normed_convolution {U K : Set E} (hU :
     |>.continuousAt_laplacian.continuousWithinAt)
 
 omit [SFinite μ] [μ.IsAddLeftInvariant] in
-/-- **The Laplacians of the mollifications converge to the Riesz measure.** Let `u` be locally
-integrable on the open set `Ω`, with distributional Laplacian a measure `ν` on `Ω` that is finite on
-compact sets: `∫ Δφ • u = ∫ φ dν` for every test function `φ` on `Ω`. If the normalized bumps
-`ρ i` have outer radii tending to `0`, then `∫ Δ (ρ i ⋆ u) • g → ∫ g dν` for every continuous
-`g` with compact support in `Ω`, with values in any Banach space. -/
+/-- *The Laplacians of the mollifications converge to the Riesz measure.* Let {lean}`u` be locally
+integrable on the open set {lean}`Ω`, with distributional Laplacian a measure {lean}`ν` on {lean}`Ω`
+that is finite on compact sets: $`\int \Delta\varphi \cdot u = \int \varphi \, d\nu` for every test
+function $`\varphi` on {lean}`Ω`. If the normalized bumps $`\rho i` have outer radii tending to
+$`0`, then $`\int \Delta (\rho(i) \star u) \cdot g \to \int g \, d\nu` for every continuous
+{lean}`g` with compact support in {lean}`Ω`, with values in any Banach space. -/
 theorem tendsto_integral_laplacian_normed_convolution_smul [μ.IsAddHaarMeasure]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     {Ω : TopologicalSpace.Opens E} {u : E → ℝ} (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω}

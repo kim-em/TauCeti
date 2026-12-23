@@ -17,96 +17,104 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential decay of subsolutions of `-Δ + c²` outside and into a ball
+# Exponential decay of subsolutions of $`-\Delta + c^2` outside and into a ball
 
-Let `u` be a subsolution of the screened operator `-Δ + c²` for some `c ≥ 0`, that is `c² u ≤ Δ u`,
-on a region of a finite-dimensional real inner product space. Such a function decays exponentially
-away from the boundary of the region. This file proves this at rate `c` outside a ball, and at
-every rate below `c` inside a ball.
+Let $`u` be a subsolution of the screened operator $`-\Delta + c^2` for some $`c \ge 0`, that is
+$`c^2 u \le \Delta u`, on a region of a finite-dimensional real inner product space. Such a function
+decays exponentially away from the boundary of the region. This file proves this at rate $`c`
+outside a ball, and at every rate below $`c` inside a ball.
 
-**Outside a ball.** If `u` is defined on the exterior `‖x‖ ≥ R`, with `u → 0` at infinity, and
-`u ≤ M` on the sphere `‖x‖ = R`, with `M ≥ 0`, then
+*Outside a ball.* If $`u` is defined on the exterior $`\|x\| \ge R`, with $`u \to 0` at infinity,
+and $`u \le M` on the sphere $`\|x\| = R`, with $`M \ge 0`, then
 
-`u x ≤ M exp (-c (‖x‖ - R))` for `‖x‖ ≥ R`.
+$`u x \le M \exp (-c (\|x\| - R))` for $`\|x\| \ge R`.
 
-The barrier `M exp (-c (‖x‖ - R))` is a supersolution of `-Δ + c²` away from the origin: its
-Laplacian is `(c² - (dim E - 1) c / ‖x‖)` times itself (`ContDiffAt.laplacian_comp_norm`). The
-comparison principle for `-Δ + c²` on the compact annuli `R ≤ ‖x‖ ≤ R'`
-(`TauCeti.le_of_mul_le_laplacian_le_of_le_frontier`) and the limit at infinity, which controls the
-outer sphere as `R' → ∞`, then give the bound.
+The barrier $`M \exp (-c (\|x\| - R))` is a supersolution of $`-\Delta + c^2` away from the origin:
+its Laplacian is $`(c^2 - (\dim E - 1) c / \|x\|)` times itself
+({name}`ContDiffAt.laplacian_comp_norm`). The comparison principle for $`-\Delta + c^2` on the
+compact annuli $`R \le \|x\| \le R'` ({name}`TauCeti.le_of_mul_le_laplacian_le_of_le_frontier`) and
+the limit at infinity, which controls the outer sphere as $`R' \to \infty`, then give the bound.
 
-The exterior bound holds for subsolutions of `-Δ + V` with a variable potential `V ≥ c²`, since
-the barrier is nonnegative and hence also a supersolution of `-Δ + V`. Such potentials arise for
-solutions of a linear equation `Δ u = V u` of indefinite sign, to which the constant form does not
-apply: both `u` and `-u` are subsolutions of `-Δ + V`, so `|u|` decays at the rate `c`.
+The exterior bound holds for subsolutions of $`-\Delta + V` with a variable potential $`V \ge c^2`,
+since the barrier is nonnegative and hence also a supersolution of $`-\Delta + V`. Such potentials
+arise for solutions of a linear equation $`\Delta u = V u` of indefinite sign, to which the constant
+form does not apply: both $`u` and $`-u` are subsolutions of $`-\Delta + V`, so $`|u|` decays at the
+rate $`c`.
 
-Outside a ball, a forcing of size `B exp (-c ‖x‖)` is absorbed when the potential is bounded
-below by `a²` with `a > c > 0`: then `u x ≤ M exp (-c (‖x‖ - R)) + B / (a² - c²) exp (-c ‖x‖)`.
-This forced version is what differentiating a screened equation produces. Outside a large disc
-the logarithmic modulus defect `-log |α|²` of a plane vortex is such a subsolution for every rate
-`c < 1 / 2`.
+Outside a ball, a forcing of size $`B \exp (-c \|x\|)` is absorbed when the potential is bounded
+below by $`a^2` with $`a > c > 0`: then
+$`u x \le M \exp (-c (\|x\| - R)) + B / (a^2 - c^2) \exp (-c \|x\|)`. This forced version is what
+differentiating a screened equation produces. Outside a large disc the logarithmic modulus defect
+$`-\log |\alpha|^2` of a plane vortex is such a subsolution for every rate $`c < 1 / 2`.
 
-**Inside a ball.** If `V u ≤ Δ u` with `V ≥ c²` on a closed ball of radius `R` about `z`, and
-`u ≤ M` on its boundary sphere with `M ≥ 0`, then `u` is exponentially small at the centre: for
-every rate `0 ≤ k < c`,
+*Inside a ball.* If $`V u \le \Delta u` with $`V \ge c^2` on a closed ball of radius $`R` about
+$`z`, and $`u \le M` on its boundary sphere with $`M \ge 0`, then $`u` is exponentially small at the
+centre: for every rate $`0 \le k < c`,
 
-`u z ≤ 2 M exp (-k (R - n c / (c² - k²)))`,  `n = dim E`,
+$`u z \le 2 M \exp (-k (R - n c / (c^2 - k^2)))`,  $`n = \dim E`,
 
-with a constant depending only on `n`, `c` and `k`. Here no condition at infinity is needed, and
-nothing is assumed about `u` outside the ball. The barrier is
-`y ↦ cosh (k √(‖y - z‖² + a²))`, which is smooth for `a > 0` and a supersolution of
-`-Δ + (k² + n k / a)`; the choice `a = n c / (c² - k²)` makes `k² + n k / a ≤ c²`. A constant
-forcing `V u - B ≤ Δ u`, `B ≥ 0`, adds `B / c²` to the bound, since `u - B / c²` is then an unforced
-subsolution. Such interior bounds express that a massive field is exponentially close to its
-vacuum deep inside a region where the screening potential stays bounded below, for instance
-far from the zeros of a vortex.
+with a constant depending only on $`n`, $`c` and $`k`. Here no condition at infinity is needed, and
+nothing is assumed about $`u` outside the ball. The barrier is
+$`y \mapsto \cosh(k \sqrt{\|y - z\|^2 + a^2})`, which is smooth for $`a > 0` and a supersolution of
+$`-\Delta + (k^2 + n k / a)`; the choice $`a = n c / (c^2 - k^2)` makes $`k^2 + n k / a \le c^2`. A
+constant forcing $`V u - B \le \Delta u`, $`B \ge 0`, adds $`B / c^2` to the bound, since
+$`u - B / c^2` is then an unforced subsolution. Such interior bounds express that a massive field is
+exponentially close to its vacuum deep inside a region where the screening potential stays bounded
+below, for instance far from the zeros of a vortex.
 
-**Inside a ball, above a threshold.** The interior bound also holds when `u` is only assumed `C²`
-and a subsolution at the points of the open ball where `u > 0`, as for positive parts: for every
-`κ < 1`,
+*Inside a ball, above a threshold.* The interior bound also holds when $`u` is only assumed $`C^2`
+and a subsolution at the points of the open ball where $`u > 0`, as for positive parts: for every
+$`\kappa < 1`,
 
-`u x ≤ N M exp (-κ c R)`,
+$`u(x) \le N M \exp(-\kappa c R)`,
 
-with a constant `N` depending only on the space and `κ`, not on `c`, `R` or `u`. Here the barrier
-is a sum `∑_θ cosh (c ⟪θ, y - x⟫)` of plane waves along finitely many unit vectors `θ`, an
-eigenfunction of `Δ` with eigenvalue `c²` (`TauCeti.laplacian_cosh_inner_sub`). The directions
-are chosen so that every unit vector `v` has `⟪θ, v⟫ ≥ κ` for one of them, so on the boundary
-sphere one plane wave is at least `exp (κ c R) / 2`, while at the centre the barrier is the number
-of plane waves. Where `u > 0`, `V u ≤ Δ u` with `V ≥ c²` already gives `c² u ≤ Δ u`, so these
-bounds are stated for the constant potential `c²`. A constant source `K ≥ 0`,
-`c² u ≤ Δ u + K` with `c > 0`, assumed where `u > K / c²`, costs the additive term `K / c²`. For
-the large-parameter Seiberg–Witten equations the screening rate is of order `√r`, and this bound
-has the shape `C / r + C exp (-c √r R)` of Taubes's estimates on balls of radius `R` missing the
-zeros of the spinor.
+with a constant $`N` depending only on the space and $`\kappa`, not on $`c`, $`R` or $`u`. Here the
+barrier is a sum $`\sum_\theta \cosh(c \langle \theta, y - x \rangle)` of plane waves along finitely
+many unit vectors $`\theta`, an eigenfunction of $`\Delta` with eigenvalue $`c^2`
+({name}`TauCeti.laplacian_cosh_inner_sub`). The directions are chosen so that every unit vector $`v`
+has $`\langle \theta, v \rangle \ge \kappa` for one of them, so on the boundary sphere one plane
+wave is at least $`\exp(\kappa(c, R)) / 2`, while at the centre the barrier is the number of plane
+waves. Where $`u > 0`, $`V u \le \Delta u` with $`V \ge c^2` already gives $`c^2 u \le \Delta u`, so
+these bounds are stated for the constant potential $`c^2`. A constant source $`K \ge 0`,
+$`c^2 u \le \Delta u + K` with $`c > 0`, assumed where $`u > K / c^2`, costs the additive term
+$`K / c^2`. For the large-parameter Seiberg–Witten equations the screening rate is of order
+$`\sqrt{r}`, and this bound has the shape $`C / r + C \exp(-c \sqrt{r} R)` of Taubes's estimates on
+balls of radius $`R` missing the zeros of the spinor.
 
 ## Main declarations
 
-* `TauCeti.le_mul_exp_of_mul_le_laplacian`: a subsolution of `-Δ + V`, `V ≥ c²`, on the exterior of
-  a ball which tends to zero at infinity is bounded by `M exp (-c (‖x‖ - R))`.
-* `TauCeti.le_mul_exp_of_sq_mul_le_laplacian`: the case of the constant potential `c²`.
-* `TauCeti.le_mul_exp_add_div_mul_exp_of_mul_sub_le_laplacian`: the version with a forcing of
-  size `B exp (-c ‖x‖)` and a potential `V ≥ a² > c²`.
-* `TauCeti.norm_le_mul_exp_add_div_mul_exp_of_norm_laplacian_sub_smul_le`: the same bound for the
-  norm of a vector-valued `D` with `‖Δ D - V • D‖ ≤ B exp (-c ‖x‖)`.
-* `TauCeti.le_mul_cosh_div_cosh_of_mul_le_laplacian`: a subsolution of `-Δ + V`,
-  `V ≥ k² + n k / a`, on a closed ball is bounded at the centre by
-  `M cosh (k a) / cosh (k √(R² + a²))`.
-* `TauCeti.le_two_mul_mul_exp_of_mul_le_laplacian`: a subsolution of `-Δ + V`, `V ≥ c²`, on a
-  closed ball is bounded at the centre by `2 M exp (-k (R - n c / (c² - k²)))` for `0 ≤ k < c`.
-* `TauCeti.le_div_sq_add_two_mul_mul_exp_of_mul_sub_le_laplacian`: the same with a constant
-  forcing `B`, at the cost of `B / c²`.
-* `TauCeti.exists_forall_le_mul_mul_exp_of_sq_mul_le_laplacian`: a subsolution of `-Δ + c²` where
-  it is positive on a ball of radius `R` is bounded at the centre by `N M exp (-κ c R)`.
-* `TauCeti.exists_forall_le_div_sq_add_mul_mul_exp_of_sq_mul_le_laplacian_add`: the same with a
-  constant source `K`, with the bound `K / c² + N M exp (-κ c R)`.
+* {forward}`TauCeti.le_mul_exp_of_mul_le_laplacian`: a subsolution of $`-\Delta + V`, $`V \ge c^2`,
+  on the exterior of a ball which tends to zero at infinity is bounded by
+  $`M \exp (-c (\|x\| - R))`.
+* {forward}`TauCeti.le_mul_exp_of_sq_mul_le_laplacian`: the case of the constant potential $`c^2`.
+* {forward}`TauCeti.le_mul_exp_add_div_mul_exp_of_mul_sub_le_laplacian`: the version with a forcing
+  of size $`B \exp (-c \|x\|)` and a potential $`V \ge a^2 > c^2`.
+* {forward}`TauCeti.norm_le_mul_exp_add_div_mul_exp_of_norm_laplacian_sub_smul_le`: the same bound
+  for the norm of a vector-valued $`D` with $`\|\Delta D - V \cdot D\| \le B \exp (-c \|x\|)`.
+* {forward}`TauCeti.le_mul_cosh_div_cosh_of_mul_le_laplacian`: a subsolution of $`-\Delta + V`,
+  $`V \ge k^2 + n k / a`, on a closed ball is bounded at the centre by
+  $`M \cosh(k a) / \cosh(k \sqrt{R^2 + a^2})`.
+* {forward}`TauCeti.le_two_mul_mul_exp_of_mul_le_laplacian`: a subsolution of $`-\Delta + V`,
+  $`V \ge c^2`, on a closed ball is bounded at the centre by
+  $`2 M \exp (-k (R - n c / (c^2 - k^2)))` for $`0 \le k < c`.
+* {forward}`TauCeti.le_div_sq_add_two_mul_mul_exp_of_mul_sub_le_laplacian`: the same with a constant
+  forcing $`B`, at the cost of $`B / c^2`.
+* {forward}`TauCeti.exists_forall_le_mul_mul_exp_of_sq_mul_le_laplacian`: a subsolution of
+  $`-\Delta + c^2` where it is positive on a ball of radius $`R` is bounded at the centre by
+  $`N M \exp(-\kappa c R)`.
+* {forward}`TauCeti.exists_forall_le_div_sq_add_mul_mul_exp_of_sq_mul_le_laplacian_add`: the same
+  with a constant source $`K`, with the bound $`K / c^2 + N M \exp(-\kappa c R)`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer, Chapter 3 (the maximum principle and comparison with barriers).
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -120,8 +128,8 @@ open Filter Metric Set Topology InnerProductSpace Laplacian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The barrier `A exp (-c ‖x‖) + ε` is a supersolution of `-Δ + c²` away from the origin when
-`A ≥ 0`, `c ≥ 0` and `ε ≥ 0`. -/
+/-- The barrier $`A \exp (-c \|x\|) + \varepsilon` is a supersolution of $`-\Delta + c^2` away from
+the origin when $`A \ge 0`, $`c \ge 0` and $`\varepsilon \ge 0`. -/
 private theorem laplacian_exp_barrier_le {A c ε : ℝ} (hA : 0 ≤ A) (hc : 0 ≤ c) (hε : 0 ≤ ε)
     {x : E} (hx : x ≠ 0) :
     Δ (fun y : E ↦ A * Real.exp (-(c * ‖y‖)) + ε) x ≤
@@ -151,10 +159,11 @@ private theorem laplacian_exp_barrier_le {A c ε : ℝ} (hA : 0 ≤ A) (hc : 0 �
   rw [hneg, mul_add]
   linarith
 
-/-- **Exponential decay of subsolutions of `-Δ + V` with `V ≥ c²`.** Let `u` be continuous on the
-exterior `‖x‖ ≥ R` of a ball of radius `R > 0`, `C²` on `‖x‖ > R`, with `V u ≤ Δ u` there for a
-potential `V ≥ c²`, `c ≥ 0`, and `u → 0` at infinity. If `u ≤ M` on the sphere `‖x‖ = R`, with
-`M ≥ 0`, then `u x ≤ M exp (-c (‖x‖ - R))` for every `x` with `‖x‖ ≥ R`. -/
+/-- *Exponential decay of subsolutions of $`-\Delta + V` with $`V \ge c^2`.* Let {lean}`u` be
+continuous on the exterior $`\|x\| \ge R` of a ball of radius $`R > 0`, $`C^2` on $`\|x\| > R`, with
+$`V u \le \Delta u` there for a potential $`V \ge c^2`, $`c \ge 0`, and $`u \to 0` at infinity. If
+$`u \le M` on the sphere $`\|x\| = R`, with $`M \ge 0`, then $`u x \le M \exp (-c (\|x\| - R))` for
+every {lean}`x` with $`\|x\| \ge R`. -/
 theorem le_mul_exp_of_mul_le_laplacian {u V : E → ℝ} {R c M : ℝ} (hR : 0 < R) (hc : 0 ≤ c)
     (hM : 0 ≤ M) (hcont : ContinuousOn u {x | R ≤ ‖x‖})
     (hcd : ∀ x, R < ‖x‖ → ContDiffAt ℝ 2 u x) (hV : ∀ x, R < ‖x‖ → c ^ 2 ≤ V x)
@@ -208,10 +217,11 @@ theorem le_mul_exp_of_mul_le_laplacian {u V : E → ℝ} {R c M : ℝ} (hR : 0 <
     rw [← hbar, hy', sub_self, mul_zero, neg_zero, Real.exp_zero, mul_one]
     linarith
 
-/-- **Exponential decay of subsolutions of `-Δ + c²`.** Let `u` be continuous on the exterior
-`‖x‖ ≥ R` of a ball of radius `R > 0`, `C²` on `‖x‖ > R`, with `c² u ≤ Δ u` there for some `c ≥ 0`
-and `u → 0` at infinity. If `u ≤ M` on the sphere `‖x‖ = R`, with `M ≥ 0`, then
-`u x ≤ M exp (-c (‖x‖ - R))` for every `x` with `‖x‖ ≥ R`. -/
+/-- *Exponential decay of subsolutions of $`-\Delta + c^2`.* Let {lean}`u` be continuous on the
+exterior $`\|x\| \ge R` of a ball of radius $`R > 0`, $`C^2` on $`\|x\| > R`, with
+$`c^2 u \le \Delta u` there for some $`c \ge 0` and $`u \to 0` at infinity. If $`u \le M` on the
+sphere $`\|x\| = R`, with $`M \ge 0`, then $`u x \le M \exp (-c (\|x\| - R))` for every {lean}`x`
+with $`\|x\| \ge R`. -/
 theorem le_mul_exp_of_sq_mul_le_laplacian {u : E → ℝ} {R c M : ℝ} (hR : 0 < R) (hc : 0 ≤ c)
     (hM : 0 ≤ M) (hcont : ContinuousOn u {x | R ≤ ‖x‖})
     (hcd : ∀ x, R < ‖x‖ → ContDiffAt ℝ 2 u x) (hsub : ∀ x, R < ‖x‖ → c ^ 2 * u x ≤ Δ u x)
@@ -221,15 +231,17 @@ theorem le_mul_exp_of_sq_mul_le_laplacian {u : E → ℝ} {R c M : ℝ} (hR : 0 
   le_mul_exp_of_mul_le_laplacian (V := fun _ ↦ c ^ 2) hR hc hM hcont hcd (fun _ _ ↦ le_rfl) hsub
     hbdry hlim hx
 
-/-- **Exponential decay of forced subsolutions of `-Δ + V`.** Let `u` be continuous on the exterior
-`‖x‖ ≥ R` of a ball of radius `R > 0`, `C²` on `‖x‖ > R`, and `u → 0` at infinity. Suppose that
-`V u - B exp (-c ‖x‖) ≤ Δ u` there for a potential `V ≥ a²` and a forcing constant `B ≥ 0`, where
-`0 < c < a`. If `u ≤ M` on the sphere `‖x‖ = R`, with `M ≥ 0`, then for every `x` with `‖x‖ ≥ R`,
+/-- *Exponential decay of forced subsolutions of $`-\Delta + V`.* Let {lean}`u` be continuous on the
+exterior $`\|x\| \ge R` of a ball of radius $`R > 0`, $`C^2` on $`\|x\| > R`, and $`u \to 0` at
+infinity. Suppose that $`V u - B \exp (-c \|x\|) \le \Delta u` there for a potential $`V \ge a^2`
+and a forcing constant $`B \ge 0`, where $`0 < c < a`. If $`u \le M` on the sphere $`\|x\| = R`,
+with $`M \ge 0`, then for every {lean}`x` with $`\|x\| \ge R`,
 
-`u x ≤ M exp (-c (‖x‖ - R)) + B / (a² - c²) exp (-c ‖x‖)`.
+$`u x \le M \exp (-c (\|x\| - R)) + B / (a^2 - c^2) \exp (-c \|x\|)`.
 
-The margin `a² - c²` between the potential and the rate absorbs the forcing: the barrier
-`B / (a² - c²) exp (-c ‖x‖)` is a supersolution of `-Δ + V` with forcing `B exp (-c ‖x‖)`. -/
+The margin $`a^2 - c^2` between the potential and the rate absorbs the forcing: the barrier
+$`B / (a^2 - c^2) \exp (-c \|x\|)` is a supersolution of $`-\Delta + V` with forcing
+$`B \exp (-c \|x\|)`. -/
 theorem le_mul_exp_add_div_mul_exp_of_mul_sub_le_laplacian {u V : E → ℝ} {R a c M B : ℝ}
     (hR : 0 < R) (hc : 0 < c) (hca : c < a) (hM : 0 ≤ M) (hB : 0 ≤ B)
     (hcont : ContinuousOn u {x | R ≤ ‖x‖}) (hcd : ∀ x, R < ‖x‖ → ContDiffAt ℝ 2 u x)
@@ -274,15 +286,16 @@ theorem le_mul_exp_add_div_mul_exp_of_mul_sub_le_laplacian {u V : E → ℝ} {R 
     rw [Pi.sub_def]
     simpa only [sub_zero] using hlim.sub hexp
 
-/-- **Forced exterior comparison for vector-valued functions.** Let `D : E → G` be `C²` outside
-the open ball of radius `R > 0` and tend to zero at infinity, with `‖Δ D - V • D‖ ≤ B exp (-c ‖x‖)`
-outside the closed ball for a potential `V ≥ a²` and rates `0 < c < a`. If `‖D‖ ≤ M` on the
-boundary sphere, then for `‖x‖ ≥ R`,
+/-- *Forced exterior comparison for vector-valued functions.* Let $`D : E \to G` be $`C^2` outside
+the open ball of radius $`R > 0` and tend to zero at infinity, with
+$`\|\Delta D - V \cdot D\| \le B \exp (-c \|x\|)` outside the closed ball for a potential
+$`V \ge a^2` and rates $`0 < c < a`. If $`\|D\| \le M` on the boundary sphere, then for
+$`\|x\| \ge R`,
 
-`‖D x‖ ≤ M exp (-c (‖x‖ - R)) + B / (a² - c²) exp (-c ‖x‖)`.
+$`\|D x\| \le M \exp (-c (\|x\| - R)) + B / (a^2 - c^2) \exp (-c \|x\|)`.
 
-Each norming functional of `D` is a forced subsolution of `-Δ + V`, to which
-`TauCeti.le_mul_exp_add_div_mul_exp_of_mul_sub_le_laplacian` applies. -/
+Each norming functional of {lean}`D` is a forced subsolution of $`-\Delta + V`, to which
+{name}`TauCeti.le_mul_exp_add_div_mul_exp_of_mul_sub_le_laplacian` applies. -/
 theorem norm_le_mul_exp_add_div_mul_exp_of_norm_laplacian_sub_smul_le {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {D : E → G} {V : E → ℝ} {R a c M B : ℝ}
     (hR : 0 < R) (hc : 0 < c) (hca : c < a) (hM : 0 ≤ M) (hB : 0 ≤ B)
@@ -319,27 +332,30 @@ theorem norm_le_mul_exp_add_div_mul_exp_of_norm_laplacian_sub_smul_le {G : Type*
 
 /-! ### Decay into a ball -/
 
-/-- The inner function `t ↦ √(t + a²)` of the barrier profile has derivative `1 / (2 √(t + a²))`. -/
+/-- The inner function $`t \mapsto \sqrt{t + a^2}` of the barrier profile has derivative
+$`1 / (2 \sqrt{t + a^2})`. -/
 private theorem hasDerivAt_sqrt_add {a t : ℝ} (ht : 0 < t + a ^ 2) :
     HasDerivAt (fun s ↦ √(s + a ^ 2)) (1 / (2 * √(t + a ^ 2))) t :=
   ((hasDerivAt_id' t).add_const (a ^ 2)).sqrt ht.ne'
 
-/-- The profile `t ↦ cosh (k √(t + a²))` of the interior barrier is `C²` where `t + a² > 0`. -/
+/-- The profile $`t \mapsto \cosh(k \sqrt{t + a^2})` of the interior barrier is $`C^2` where
+$`t + a^2 > 0`. -/
 private theorem contDiffAt_cosh_mul_sqrt_add {a k t : ℝ} (ht : 0 < t + a ^ 2) :
     ContDiffAt ℝ 2 (fun s ↦ Real.cosh (k * √(s + a ^ 2))) t := by
   have : ContDiffAt ℝ 2 (fun s : ℝ ↦ √(s + a ^ 2)) t :=
     (Real.contDiffAt_sqrt ht.ne').comp t (contDiffAt_id.add contDiffAt_const)
   exact (this.const_smul k).cosh
 
-/-- The profile `t ↦ cosh (k √(t + a²))` of the interior barrier, as a function of the squared
-distance `t` to the centre, has derivative `k sinh (k S) / (2 S)`, `S = √(t + a²)`. -/
+/-- The profile $`t \mapsto \cosh(k \sqrt{t + a^2})` of the interior barrier, as a function of the
+squared distance {lean}`t` to the centre, has derivative $`k \sinh(k S) / (2 S)`,
+$`S = \sqrt{t + a^2}`. -/
 private theorem hasDerivAt_cosh_mul_sqrt_add {a k t : ℝ} (ht : 0 < t + a ^ 2) :
     HasDerivAt (fun s ↦ Real.cosh (k * √(s + a ^ 2)))
       (k * Real.sinh (k * √(t + a ^ 2)) / (2 * √(t + a ^ 2))) t := by
   convert (((hasDerivAt_sqrt_add ht).const_mul k).cosh) using 1
   ring
 
-/-- The second derivative of the barrier profile `t ↦ cosh (k √(t + a²))`. -/
+/-- The second derivative of the barrier profile $`t \mapsto \cosh(k \sqrt{t + a^2})`. -/
 private theorem hasDerivAt_deriv_cosh_mul_sqrt_add {a k t : ℝ} (ht : 0 < t + a ^ 2) :
     HasDerivAt (deriv fun s ↦ Real.cosh (k * √(s + a ^ 2)))
       (k ^ 2 * Real.cosh (k * √(t + a ^ 2)) / (4 * √(t + a ^ 2) ^ 2) -
@@ -360,8 +376,8 @@ private theorem hasDerivAt_deriv_cosh_mul_sqrt_add {a k t : ℝ} (ht : 0 < t + a
   ring
 
 open Gradient in
-/-- The interior barrier `y ↦ cosh (k √(‖y - z‖² + a²))`, with `a > 0` and `k ≥ 0`, is a
-supersolution of `-Δ + (k² + n k / a)`, where `n = dim E`. -/
+/-- The interior barrier $`y \mapsto \cosh(k \sqrt{\|y - z\|^2 + a^2})`, with $`a > 0` and
+$`k \ge 0`, is a supersolution of $`-\Delta + (k^2 + n k / a)`, where $`n = \dim E`. -/
 private theorem laplacian_cosh_barrier_le {a k : ℝ} (ha : 0 < a) (hk : 0 ≤ k) (z x : E) :
     Δ (fun y : E ↦ Real.cosh (k * √(‖y - z‖ ^ 2 + a ^ 2))) x ≤
       (k ^ 2 + Module.finrank ℝ E * k / a) * Real.cosh (k * √(‖x - z‖ ^ 2 + a ^ 2)) := by
@@ -410,14 +426,14 @@ section Interior
 
 variable [Nontrivial E]
 
-/-- **Decay of subsolutions of `-Δ + V` into a ball, with an explicit barrier.** Let `u` be
-continuous on the closed ball of radius `R ≥ 0` about `z`, `C²` on the open ball, with `V u ≤ Δ u`
-there for a potential `V ≥ k² + n k / a`, where `n = dim E`, `a > 0` and `k ≥ 0`. If `u ≤ M` on
-the sphere, with `M ≥ 0`, then at the centre
+/-- *Decay of subsolutions of $`-\Delta + V` into a ball, with an explicit barrier.* Let {lean}`u`
+be continuous on the closed ball of radius $`R \ge 0` about {lean}`z`, $`C^2` on the open ball, with
+$`V u \le \Delta u` there for a potential $`V \ge k^2 + n k / a`, where $`n = \dim E`, $`a > 0` and
+$`k \ge 0`. If $`u \le M` on the sphere, with $`M \ge 0`, then at the centre
 
-`u z ≤ M cosh (k a) / cosh (k √(R² + a²))`.
+$`u(z) \le M \cosh(k a) / \cosh(k \sqrt{R^2 + a^2})`.
 
-The barrier is `y ↦ cosh (k √(‖y - z‖² + a²))`. -/
+The barrier is $`y \mapsto \cosh(k \sqrt{\|y - z\|^2 + a^2})`. -/
 theorem le_mul_cosh_div_cosh_of_mul_le_laplacian {u V : E → ℝ} {z : E} {R a k M : ℝ}
     (hR : 0 ≤ R) (ha : 0 < a) (hk : 0 ≤ k) (hM : 0 ≤ M) (hcont : ContinuousOn u (closedBall z R))
     (hcd : ∀ x ∈ ball z R, ContDiffAt ℝ 2 u x)
@@ -466,13 +482,15 @@ theorem le_mul_cosh_div_cosh_of_mul_le_laplacian {u V : E → ℝ} {z : E} {R a 
     rw [div_mul_cancel₀ _ (Real.cosh_pos _).ne']
     exact hbdry y (by rwa [mem_sphere, dist_eq_norm])
 
-/-- **Decay of subsolutions of `-Δ + V` into a ball.** Let `u` be continuous on the closed ball of
-radius `R ≥ 0` about `z`, `C²` on the open ball, with `V u ≤ Δ u` there for a potential `V ≥ c²`.
-If `u ≤ M` on the sphere, with `M ≥ 0`, then for every rate `0 ≤ k < c`, at the centre
+/-- *Decay of subsolutions of $`-\Delta + V` into a ball.* Let {lean}`u` be continuous on the closed
+ball of radius $`R \ge 0` about {lean}`z`, $`C^2` on the open ball, with $`V u \le \Delta u` there
+for a potential $`V \ge c^2`. If $`u \le M` on the sphere, with $`M \ge 0`, then for every rate
+$`0 \le k < c`, at the centre
 
-`u z ≤ 2 M exp (-k (R - n c / (c² - k²)))`,
+$`u z \le 2 M \exp (-k (R - n c / (c^2 - k^2)))`,
 
-where `n = dim E`. The constant depends only on `n`, `c` and `k`, not on `u`, `V`, `z` or `R`. -/
+where $`n = \dim E`. The constant depends only on $`n`, {lean}`c` and {lean}`k`, not on {lean}`u`,
+{lean}`V`, {lean}`z` or {lean}`R`. -/
 theorem le_two_mul_mul_exp_of_mul_le_laplacian {u V : E → ℝ} {z : E} {R c k M : ℝ}
     (hR : 0 ≤ R) (hk : 0 ≤ k) (hkc : k < c) (hM : 0 ≤ M) (hcont : ContinuousOn u (closedBall z R))
     (hcd : ∀ x ∈ ball z R, ContDiffAt ℝ 2 u x) (hV : ∀ x ∈ ball z R, c ^ 2 ≤ V x)
@@ -515,14 +533,14 @@ theorem le_two_mul_mul_exp_of_mul_le_laplacian {u V : E → ℝ} {z : E} {R c k 
     _ ≤ M * (2 * Real.exp (-(k * (R - a)))) := mul_le_mul_of_nonneg_left hratio hM
     _ = 2 * M * Real.exp (-(k * (R - a))) := by ring
 
-/-- **Decay of forced subsolutions of `-Δ + V` into a ball.** Let `u` be continuous on the closed
-ball of radius `R ≥ 0` about `z`, `C²` on the open ball, with `V u - B ≤ Δ u` there for a potential
-`V ≥ c²` and a forcing constant `B ≥ 0`. If `u ≤ M` on the sphere, with `M ≥ 0`, then for every
-rate `0 ≤ k < c`, at the centre
+/-- *Decay of forced subsolutions of $`-\Delta + V` into a ball.* Let {lean}`u` be continuous on the
+closed ball of radius $`R \ge 0` about {lean}`z`, $`C^2` on the open ball, with
+$`V u - B \le \Delta u` there for a potential $`V \ge c^2` and a forcing constant $`B \ge 0`. If
+$`u \le M` on the sphere, with $`M \ge 0`, then for every rate $`0 \le k < c`, at the centre
 
-`u z ≤ B / c² + 2 M exp (-k (R - n c / (c² - k²)))`,
+$`u z \le B / c^2 + 2 M \exp (-k (R - n c / (c^2 - k^2)))`,
 
-where `n = dim E`. -/
+where $`n = \dim E`. -/
 theorem le_div_sq_add_two_mul_mul_exp_of_mul_sub_le_laplacian {u V : E → ℝ} {z : E}
     {R c k M B : ℝ} (hR : 0 ≤ R) (hk : 0 ≤ k) (hkc : k < c) (hM : 0 ≤ M) (hB : 0 ≤ B)
     (hcont : ContinuousOn u (closedBall z R)) (hcd : ∀ x ∈ ball z R, ContDiffAt ℝ 2 u x)
@@ -563,15 +581,15 @@ end Interior
 section PlaneWaveBarrier
 
 omit [FiniteDimensional ℝ E] in
-/-- The plane wave `cosh (c ⟪θ, z - x⟫)` is `C²`. -/
+/-- The plane wave $`\cosh(c \langle \theta, z - x \rangle)` is $`C^2`. -/
 private theorem contDiff_cosh_mul_inner_sub (c : ℝ) (θ x : E) :
     ContDiff ℝ 2 (fun z ↦ Real.cosh (c * ⟪θ, z - x⟫_ℝ)) :=
   -- `fun_prop` has no rules for the inner product, so the composition is assembled by hand.
   Real.contDiff_cosh.comp
     (contDiff_const.mul (contDiff_const.inner ℝ (contDiff_id.sub contDiff_const)))
 
-/-- A sum of plane waves `∑_θ cosh (c ⟪θ, z - x⟫)` along unit vectors `θ` is an eigenfunction of
-`Δ` with eigenvalue `c²`. -/
+/-- A sum of plane waves $`\sum_\theta \cosh(c \langle \theta, z - x \rangle)` along unit vectors
+$`\theta` is an eigenfunction of $`\Delta` with eigenvalue $`c^2`. -/
 private theorem laplacian_sum_cosh_mul_inner_sub {S : Finset E} (hS : ∀ θ ∈ S, ‖θ‖ = 1) (c : ℝ)
     (x y : E) :
     Δ (fun z ↦ ∑ θ ∈ S, Real.cosh (c * ⟪θ, z - x⟫_ℝ)) y =
@@ -584,8 +602,10 @@ private theorem laplacian_sum_cosh_mul_inner_sub {S : Finset E} (hS : ∀ θ ∈
   simp [laplacian_cosh_inner_sub, norm_smul, hS θ hθ]
 
 omit [FiniteDimensional ℝ E] in
-/-- On the sphere `‖y - x‖ = R`, the sum of the plane waves `cosh (c ⟪θ, y - x⟫)` over directions
-`θ` as in `exists_finset_forall_exists_le_inner` is at least `exp (κ c R) / 2`. -/
+/-- On the sphere $`\|y - x\| = R`, the sum of the plane waves
+$`\cosh(c \langle \theta, y - x \rangle)` over directions $`\theta` as in
+{name}`exists_finset_forall_exists_le_inner` is at least $`\exp(\kappa(c, R)) / 2`.
+-/
 private theorem exp_div_two_le_sum_cosh_mul_inner_sub {S : Finset E} {κ : ℝ}
     (hS : ∀ v : E, ‖v‖ = 1 → ∃ θ ∈ S, κ ≤ ⟪θ, v⟫_ℝ) {x y : E} {R c : ℝ} (hR : 0 < R)
     (hc : 0 ≤ c) (hy : y ∈ sphere x R) :
@@ -604,17 +624,17 @@ private theorem exp_div_two_le_sum_cosh_mul_inner_sub {S : Finset E} {κ : ℝ}
 
 variable [Nontrivial E]
 
-/-- **Exponential decay inside a ball of subsolutions of `-Δ + c²`.** For every `κ < 1` there is
-a constant `N`, depending only on `E` and `κ`, with the following property. Let `u` be continuous
-on the closed ball of radius `R ≥ 0` about `x` and, at the points of the open ball where `u > 0`,
-`C²` with `c² u ≤ Δ u`, `c ≥ 0`. If `u ≤ M` on the boundary sphere, with `M ≥ 0`, then at the
-centre
+/-- *Exponential decay inside a ball of subsolutions of $`-\Delta + c^2`.* For every $`\kappa < 1`
+there is a constant $`N`, depending only on {lean}`E` and {lean}`κ`, with the following property.
+Let $`u` be continuous on the closed ball of radius $`R \ge 0` about $`x` and, at the points of the
+open ball where $`u > 0`, $`C^2` with $`c^2 u \le \Delta u`, $`c \ge 0`. If $`u \le M` on the
+boundary sphere, with $`M \ge 0`, then at the centre
 
-`u x ≤ N M exp (-κ c R)`.
+$`u(x) \le N M \exp(-\kappa c R)`.
 
-The constant does not depend on `c`, `R`, `x` or `u`, so the bound is uniform as the screening
-rate `c` grows. A subsolution of `-Δ + V` with `V ≥ c²` where `u > 0` is in particular one of
-`-Δ + c²` there. -/
+The constant does not depend on $`c`, $`R`, $`x` or $`u`, so the bound is uniform as the screening
+rate $`c` grows. A subsolution of $`-\Delta + V` with $`V \ge c^2` where $`u > 0` is in particular
+one of $`-\Delta + c^2` there. -/
 theorem exists_forall_le_mul_mul_exp_of_sq_mul_le_laplacian {κ : ℝ} (hκ : κ < 1) :
     ∃ N : ℝ, 0 < N ∧ ∀ ⦃u : E → ℝ⦄ ⦃x : E⦄ ⦃R c M : ℝ⦄, 0 ≤ R → 0 ≤ c → 0 ≤ M →
       ContinuousOn u (closedBall x R) → (∀ y ∈ ball x R, 0 < u y → ContDiffAt ℝ 2 u y) →
@@ -665,16 +685,18 @@ theorem exists_forall_le_mul_mul_exp_of_sq_mul_le_laplacian {κ : ℝ} (hκ : κ
   have : 0 ≤ M * Real.exp (-(κ * c * R)) := by positivity
   nlinarith
 
-/-- **Exponential decay inside a ball of subsolutions of `-Δ + c²` with a source.** For every
-`κ < 1` there is a constant `N`, depending only on `E` and `κ`, with the following property. Let
-`u` be continuous on the closed ball of radius `R ≥ 0` about `x` and, at the points of the open
-ball where `u > K / c²`, `C²` with `c² u ≤ Δ u + K` for a constant `K ≥ 0` and `c > 0`. If
-`u ≤ M` on the boundary sphere, with `M ≥ 0`, then at the centre
+/-- *Exponential decay inside a ball of subsolutions of $`-\Delta + c^2` with a source.* For every
+$`\kappa < 1` there is a constant $`N`, depending only on {lean}`E` and {lean}`κ`, with the
+following property. Let $`u` be continuous on the closed ball of radius $`R \ge 0` about $`x` and,
+at the points of the open ball where $`u > K / c^2`, $`C^2` with $`c^2 u \le \Delta u + K` for a
+constant $`K \ge 0` and $`c > 0`. If $`u \le M` on the boundary sphere, with $`M \ge 0`, then at the
+centre
 
-`u x ≤ K / c² + N M exp (-κ c R)`.
+$`u(x) \le K / c^2 + N M \exp(-\kappa c R)`.
 
-This is the form in which the bound is used for large-parameter equations, where `c` is of order
-`√r`: the first term is of order `K / r` and the second decays exponentially in `√r R`. -/
+This is the form in which the bound is used for large-parameter equations, where $`c` is of order
+$`\sqrt{r}`: the first term is of order $`K / r` and the second decays exponentially in
+$`\sqrt{r} R`. -/
 theorem exists_forall_le_div_sq_add_mul_mul_exp_of_sq_mul_le_laplacian_add {κ : ℝ}
     (hκ : κ < 1) :
     ∃ N : ℝ, 0 < N ∧ ∀ ⦃u : E → ℝ⦄ ⦃x : E⦄ ⦃R c M K : ℝ⦄, 0 ≤ R → 0 < c → 0 ≤ M → 0 ≤ K →

@@ -9,43 +9,50 @@ public import TauCeti.Analysis.InnerProductSpace.NearIsometry.Basic
 public import TauCeti.Algebra.Module.LinearMap.BigOperators
 public import TauCeti.LinearAlgebra.Spreading
 public import TauCeti.RepresentationTheory.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One translate from a second moment
 
-Let a finite group `Γ` act unitarily on a finite-dimensional inner product space `T` by `ρ`, let
-`T₀ ⊆ T` be a subspace whose orthogonal projection `pr₀` commutes with every `ρ s`, and let
-`B : S → T` be linear. Suppose that `pr₀ B` is a near isometry with error `ε` and that the second
-moment of the operators `B† ρ(s) B` is nearly as small as Cauchy–Schwarz allows:
-`dim T₀ · ∑_s ‖B† ρ(s) B‖² ≤ #Γ (1 + ε) (dim S)²`. Then the translates `pr₀ ρ(s) B : S → T₀`
-spread with error `3ε/2` (`TauCeti.IsSpread`): for every subspace `F ⊆ T₀` of share `α`, the
-preimage of `F` under one of them has dimension at most `((1 + α) / 2 + 3ε/2) dim S`.
+Let a finite group $`\Gamma` act unitarily on a finite-dimensional inner product space $`T` by
+$`\rho`, let $`T_0 \subseteq T` be a subspace whose orthogonal projection $`pr_0` commutes with
+every $`\rho s`, and let $`B : S \to T` be linear. Suppose that $`pr_0 B` is a near isometry with
+error $`\varepsilon` and that the second moment of the operators $`B^\dagger \rho(s) B` is nearly as
+small as Cauchy–Schwarz allows:
+$`\dim T_0 \cdot \sum_s \|B^\dagger \rho(s) B\|^2 \le \#\Gamma (1 + \varepsilon) (\dim S)^2`. Then
+the translates $`pr_0 \rho(s) B : S \to T_0` spread with error $`3\varepsilon/2`
+({name}`TauCeti.IsSpread`): for every subspace $`F \subseteq T_0` of share $`\alpha`, the preimage
+of $`F` under one of them has dimension at most $`((1 + \alpha) / 2 + 3\varepsilon/2) \dim S`.
 
-Here `‖·‖` is the Frobenius (Hilbert–Schmidt) seminorm. The proof: `s ↦ ‖pr_F ρ(s) B‖²` is the
-Hilbert–Schmidt inner product of `pr_F` with `ρ(s) B B† ρ(s)⁻¹`, and the Gram matrix of these
-operators is `(‖B† ρ(s⁻¹ t) B‖²)_{s,t}`, so Cauchy–Schwarz bounds the mean of `‖pr_F ρ(s) B‖²` by
-`(α + 1 + ε) / 2 · dim S`. One `s` is at most the mean, and on the preimage of `F` the near
-isometry turns that bound into a bound for the dimension.
+Here $`\|\cdot\|` is the Frobenius (Hilbert–Schmidt) seminorm. The proof:
+$`s \mapsto \|pr_F \rho(s) B\|^2` is the Hilbert–Schmidt inner product of $`pr_F` with
+$`\rho(s) B B^\dagger \rho(s)^{-1}`, and the Gram matrix of these operators is
+$`(\|B^\dagger \rho(s^{-1} t) B\|^2)_{s,t}`, so Cauchy–Schwarz bounds the mean of
+$`\|pr_F \rho(s) B\|^2` by $`(\alpha + 1 + \varepsilon) / 2 \cdot \dim S`. One $`s` is at most the
+mean, and on the preimage of $`F` the near isometry turns that bound into a bound for the dimension.
 
 ## Main results
 
-* `TauCeti.sum_trace_adjoint_comp_eq_card_mul_sum_sq_frobenius`: the Gram identity
-  `∑_{s,t} tr ((ρ(s) B B† ρ(s)⁻¹)† ρ(t) B B† ρ(t)⁻¹) = #Γ ∑_s ‖B† ρ(s) B‖²`.
-* `TauCeti.sq_sum_sq_frobenius_starProjection_comp_le`: Cauchy–Schwarz,
-  `(∑_s ‖pr_F ρ(s) B‖²)² ≤ dim F · #Γ ∑_s ‖B† ρ(s) B‖²`.
-* `TauCeti.isSpread_of_sum_sq_frobenius_le`: the translates `pr₀ ρ(s) B` spread with error
-  `3ε/2`.
+* {forward}`TauCeti.sum_trace_adjoint_comp_eq_card_mul_sum_sq_frobenius`: the Gram identity
+  $`\sum_{s,t} \operatorname{tr}((\rho(s) B B^\dagger \rho(s)^{-1})^\dagger \rho(t) B B^\dagger \rho(t)^{-1}) = \#\Gamma \sum_s \|B^\dagger \rho(s) B\|^2`.
+* {forward}`TauCeti.sq_sum_sq_frobenius_starProjection_comp_le`: Cauchy–Schwarz,
+  $`(\sum_s \|pr_F \rho(s) B\|^2)^2 \le \dim F \cdot \#\Gamma \sum_s \|B^\dagger \rho(s) B\|^2`.
+* {forward}`TauCeti.isSpread_of_sum_sq_frobenius_le`: the translates $`pr_0 \rho(s) B` spread with
+  error $`3\varepsilon/2`.
 
 ## References
 
-These results are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic PBC), file `src/New/Spanning/SecondMoment/FewTranslates.lean`
-(`New.inner_hilbertSchmidtVector_translate`, `New.sq_sum_hilbertSchmidtNorm_orthoProj_comp_le`,
-`New.isSpread_of_second_moment`), where they are stated over `ℂ` through an embedding of linear
-maps into a Euclidean space; here the Hilbert–Schmidt inner product is the trace `tr (X† Y)` and
-the field is any `RCLike` field. The method, rank bounds from second moments of frames, goes back
-to L. R. Welch, *Lower bounds on the maximum cross correlation of signals*, IEEE Trans. Inform.
-Theory 20 (1974), 397–399.
+These results are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic PBC), file
+[src/New/Spanning/SecondMoment/FewTranslates.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Spanning/SecondMoment/FewTranslates.lean)
+(the source's inner-product lemma for translated Hilbert–Schmidt vectors, its Cauchy–Schwarz lemma
+for orthogonal projections, its second-moment spreading theorem), where they are stated over
+$`\mathbb{C}` through an embedding of linear maps into a Euclidean space; here the Hilbert–Schmidt
+inner product is the trace $`\operatorname{tr}(X^\dagger Y)` and the field is any {name}`RCLike`
+field. The method, rank bounds from second moments of frames, goes back to L. R. Welch, _Lower
+bounds on the maximum cross correlation of signals_, IEEE Trans. Inform. Theory 20 (1974), 397–399.
 -/
 
 public section
@@ -61,9 +68,9 @@ variable {𝕜 S T Γ : Type*} [RCLike 𝕜]
   [NormedAddCommGroup T] [InnerProductSpace 𝕜 T] [FiniteDimensional 𝕜 T]
   [Group Γ] {ρ : Representation 𝕜 Γ T}
 
-/-- **Gram entries of the translates.** If `ρ s` preserves norms, the Hilbert–Schmidt inner
-product of `(ρ(s) B)(ρ(s) B)†` and `(ρ(t) B)(ρ(t) B)†` is the squared Frobenius seminorm of
-`B† ρ(s⁻¹ t) B`. -/
+/-- *Gram entries of the translates.* If {lean}`ρ s` preserves norms, the Hilbert–Schmidt inner
+product of $`(\rho(s) B)(\rho(s) B)^\dagger` and $`(\rho(t) B)(\rho(t) B)^\dagger` is the squared
+Frobenius seminorm of $`B^\dagger \rho(s^{-1} t) B`. -/
 theorem trace_adjoint_comp_eq_sq_frobenius_adjoint_comp_comp
     (B : S →ₗ[𝕜] T) (s t : Γ) (hρ : ∀ x, ‖ρ s x‖ = ‖x‖) :
     trace 𝕜 T (((ρ s ∘ₗ B) ∘ₗ (ρ s ∘ₗ B).adjoint).adjoint ∘ₗ ((ρ t ∘ₗ B) ∘ₗ (ρ t ∘ₗ B).adjoint)) =
@@ -81,8 +88,9 @@ theorem trace_adjoint_comp_eq_sq_frobenius_adjoint_comp_comp
     _ = trace 𝕜 S ((X.adjoint ∘ₗ Y).adjoint ∘ₗ X.adjoint ∘ₗ Y) := by
         simp only [adjoint_comp, adjoint_adjoint, comp_assoc]
 
-/-- **The Gram identity.** Summed over all pairs, the Hilbert–Schmidt inner products of the
-translates `ρ(s) B B† ρ(s)⁻¹` give `#Γ` times the second moment `∑_s ‖B† ρ(s) B‖²`. -/
+/-- *The Gram identity.* Summed over all pairs, the Hilbert–Schmidt inner products of the translates
+$`\rho(s) B B^\dagger \rho(s)^{-1}` give {forward_lean}`#Γ` times the second moment
+$`\sum_s \|B^\dagger \rho(s) B\|^2`. -/
 theorem sum_trace_adjoint_comp_eq_card_mul_sum_sq_frobenius [Fintype Γ]
     (hρ : ∀ s x, ‖ρ s x‖ = ‖x‖) (B : S →ₗ[𝕜] T) :
     trace 𝕜 T ((∑ s : Γ, (ρ s ∘ₗ B) ∘ₗ (ρ s ∘ₗ B).adjoint).adjoint ∘ₗ
@@ -100,8 +108,9 @@ theorem sum_trace_adjoint_comp_eq_card_mul_sum_sq_frobenius [Fintype Γ]
   rw [Fintype.sum_congr _ _ h_row, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     RCLike.ofReal_mul, RCLike.ofReal_natCast, RCLike.ofReal_sum]
 
-/-- **Cauchy–Schwarz for the translates.** For a finite group acting by norm-preserving
-operators and a subspace `F` of the target, `(∑_s ‖pr_F ρ(s) B‖²)² ≤ dim F · #Γ ∑_s ‖B† ρ(s) B‖²`.
+/-- *Cauchy–Schwarz for the translates.* For a finite group acting by norm-preserving operators and
+a subspace {lean}`F` of the target,
+$`(\sum_s \|pr_F \rho(s) B\|^2)^2 \le \dim F \cdot \#\Gamma \sum_s \|B^\dagger \rho(s) B\|^2`.
 -/
 theorem sq_sum_sq_frobenius_starProjection_comp_le [Fintype Γ] (hρ : ∀ s x, ‖ρ s x‖ = ‖x‖)
     (B : S →ₗ[𝕜] T) (F : Submodule 𝕜 T) :
@@ -128,8 +137,9 @@ theorem sq_sum_sq_frobenius_starProjection_comp_le [Fintype Γ] (hρ : ∀ s x, 
     _ = _ := by rw [mul_pow, sq_frobenius_starProjection, h_norm]
 
 /-- The mean bound of the second-moment argument: if
-`dim T₀ · ∑_s ‖B† ρ(s) B‖² ≤ #Γ (1 + ε) (dim S)²` and `F ⊆ T` has dimension `α dim T₀`, then
-`∑_s ‖pr_F ρ(s) B‖² ≤ #Γ · (α + 1 + ε) / 2 · dim S`. -/
+$`\dim T_0 \cdot \sum_s \|B^\dagger \rho(s) B\|^2 \le \#\Gamma (1 + \varepsilon) (\dim S)^2` and
+$`F \subseteq T` has dimension $`\alpha \dim T_0`, then
+$`\sum_s \|pr_F \rho(s) B\|^2 \le \#\Gamma \cdot (\alpha + 1 + \varepsilon) / 2 \cdot \dim S`. -/
 private theorem sum_sq_frobenius_starProjection_comp_le [Fintype Γ] (hρ : ∀ s x, ‖ρ s x‖ = ‖x‖)
     {B : S →ₗ[𝕜] T} {ε α d : ℝ} (hε : 0 ≤ ε) (hα : 0 ≤ α)
     (h_moment : d * ∑ s : Γ,
@@ -155,8 +165,9 @@ private theorem sum_sq_frobenius_starProjection_comp_le [Fintype Γ] (hρ : ∀ 
     _ = (Fintype.card Γ * ((α + 1 + ε) / 2 * finrank 𝕜 S)) ^ 2 := by ring
 
 omit [FiniteDimensional 𝕜 S] in
-/-- On the preimage of `F₀ ⊆ T₀` under `pr₀ ρ(s) B`, the maps `pr₀ B` and `pr_F ρ(s) B` have equal
-pointwise norms, where `F` is `F₀` as a subspace of `T`. -/
+/-- On the preimage of $`F_0 \subseteq T_0` under $`pr_0 \rho(s) B`, the maps $`pr_0 B` and
+$`pr_F \rho(s) B` have equal pointwise norms, where $`F` is {lean}`F₀` as a subspace of {lean}`T`.
+-/
 private theorem norm_orthogonalProjectionOnto_apply_eq (hρ : ∀ s x, ‖ρ s x‖ = ‖x‖)
     {T₀ : Submodule 𝕜 T}
     (h_comm : ∀ s x, T₀.starProjection (ρ s x) = ρ s (T₀.starProjection x))
@@ -172,11 +183,13 @@ private theorem norm_orthogonalProjectionOnto_apply_eq (hρ : ∀ s x, ‖ρ s x
       Submodule.starProjection_eq_self_iff.2 h_mem]
   rw [h_eq, h_comm, hρ, Submodule.starProjection_apply, Submodule.norm_coe]
 
-/-- **One translate from a second moment.** Let a finite group `Γ` act on `T` by norm-preserving
-operators `ρ s`, let `T₀ ⊆ T` be a subspace whose orthogonal projection `pr₀` commutes with every
-`ρ s`, and let `B : S → T` be linear with `ε ≥ 0`. Suppose that `pr₀ B : S → T₀` is a near isometry
-with error `ε` and that `dim T₀ · ∑_s ‖B† ρ(s) B‖² ≤ #Γ (1 + ε) (dim S)²`. Then the family of maps
-`pr₀ ρ(s) B : S → T₀`, `s ∈ Γ`, spreads with error `3ε/2`. -/
+/-- *One translate from a second moment.* Let a finite group {lean}`Γ` act on {lean}`T` by
+norm-preserving operators $`\rho s`, let $`T_0 \subseteq T` be a subspace whose orthogonal
+projection $`pr_0` commutes with every $`\rho s`, and let $`B : S \to T` be linear with
+$`\varepsilon \ge 0`. Suppose that $`pr_0 B : S \to T_0` is a near isometry with error {lean}`ε` and
+that $`\dim T_0 \cdot \sum_s \|B^\dagger \rho(s) B\|^2 \le \#\Gamma (1 + \varepsilon) (\dim S)^2`.
+Then the family of maps $`pr_0 \rho(s) B : S \to T_0`, $`s \in \Gamma`, spreads with error
+$`3\varepsilon/2`. -/
 theorem isSpread_of_sum_sq_frobenius_le [Fintype Γ] (hρ : ∀ s x, ‖ρ s x‖ = ‖x‖)
     {T₀ : Submodule 𝕜 T}
     (h_comm : ∀ s x, T₀.starProjection (ρ s x) = ρ s (T₀.starProjection x))

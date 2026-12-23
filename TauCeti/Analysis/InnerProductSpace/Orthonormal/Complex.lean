@@ -9,46 +9,59 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 public import TauCeti.LinearAlgebra.Complex.Orientation
 import TauCeti.Analysis.InnerProductSpace.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real and complex orthonormality on Hermitian inner product spaces
 
-Let `E` be a seminormed group carrying both an `RCLike` inner product over `𝕜` (in particular `ℂ`)
-and a real inner product for the same norm. Because `⟪x, y⟫_ℝ = RCLike.re ⟪x, y⟫_𝕜`
-(`TauCeti.inner_real_eq_re_inner`), unit length is the same over `ℝ` and over `𝕜`, while over `ℂ`
-orthogonality `⟪x, y⟫_ℂ = 0` splits into `⟪x, y⟫_ℝ = 0` and `Im ⟪x, y⟫_ℂ = 0`.
+Let $`E` be a seminormed group carrying both an {name}`RCLike` inner product over $`\mathbb{k}` (in
+particular $`\mathbb{C}`) and a real inner product for the same norm. Because
+$`\langle x, y\rangle_{\mathbb{R}} = \operatorname{re} \langle x, y\rangle_{\mathbb{k}}`
+({name}`TauCeti.inner_real_eq_re_inner`), unit length is the same over $`\mathbb{R}` and over
+$`\mathbb{k}`, while over $`\mathbb{C}` orthogonality $`\langle x, y\rangle_{\mathbb{C}} = 0` splits
+into $`\langle x, y\rangle_{\mathbb{R}} = 0` and
+$`\operatorname{Im} \langle x, y\rangle_{\mathbb{C}} = 0`.
 
-Consequently, every `𝕜`-orthonormal family is `ℝ`-orthonormal (`Orthonormal.real`), and an
-`ℝ`-orthonormal family `v` is `ℂ`-orthonormal (unitary) if and only if the imaginary parts of its
-complex inner products vanish (`Orthonormal.complex_iff`). Since `Im ⟪x, x⟫_ℂ = 0` holds
-unconditionally by Hermitian symmetry, the imaginary condition may be written either pairwise for
-`i ≠ j` or for all `i, j` (`Orthonormal.complex_iff_forall_im_inner_eq_zero`).
+Consequently, every $`\mathbb{k}`-orthonormal family is $`\mathbb{R}`-orthonormal
+({forward}`Orthonormal.real`), and an $`\mathbb{R}`-orthonormal family $`v` is
+$`\mathbb{C}`-orthonormal (unitary) if and only if the imaginary parts of its complex inner products
+vanish ({forward}`Orthonormal.complex_iff`). Since
+$`\operatorname{Im} \langle x, x\rangle_{\mathbb{C}} = 0` holds unconditionally by Hermitian
+symmetry, the imaginary condition may be written either pairwise for $`i \ne j` or for all $`i, j`
+({forward}`Orthonormal.complex_iff_forall_im_inner_eq_zero`).
 
-Over `ℂ`, a complex orthonormal family `v` moreover gives the real orthonormal family
-`(v i, I • v i)` (`Orthonormal.complexToReal`), indexed by `ι × Fin 2` as the real basis
-`Module.Basis.complexToReal` underlying a complex basis. For a complex orthonormal basis `b` this is
-the real orthonormal basis `b.complexToReal`, whose underlying basis is `b.toBasis.complexToReal`
-(`OrthonormalBasis.toBasis_complexToReal`).
+Over $`\mathbb{C}`, a complex orthonormal family $`v` moreover gives the real orthonormal family
+$`(v i, I \cdot v i)` ({forward}`Orthonormal.complexToReal`), indexed by {forward_lean}`ι × Fin 2`
+as the real basis {name}`Module.Basis.complexToReal` underlying a complex basis. For a complex
+orthonormal basis $`b` this is the real orthonormal basis {forward}`OrthonormalBasis.complexToReal`
+of $`b`, whose underlying basis is {name}`Module.Basis.complexToReal` of the basis
+{name}`OrthonormalBasis.toBasis` of $`b` ({forward}`OrthonormalBasis.toBasis_complexToReal`).
 
 ## Main definitions
 
-* `OrthonormalBasis.complexToReal`: the real orthonormal basis `(b i, I • b i)` underlying a complex
-  orthonormal basis `b`.
+* {forward}`OrthonormalBasis.complexToReal`: the real orthonormal basis $`(b i, I \cdot b i)`
+  underlying a complex orthonormal basis $`b`.
 
 ## Main results
 
-* `Orthonormal.real`: every `𝕜`-orthonormal family (for `[RCLike 𝕜]`) is `ℝ`-orthonormal.
-* `Orthonormal.complex_iff`, `Orthonormal.complex_iff_forall_im_inner_eq_zero`: an `ℝ`-orthonormal
-  family is `ℂ`-orthonormal if and only if `Im ⟪v i, v j⟫_ℂ = 0` (pairwise for `i ≠ j`, or for all
-  `i, j`).
-* `Orthonormal.complex_iff_forall_real_inner_I_smul_eq_zero`: equivalently, `⟪I • v i, v j⟫_ℝ = 0`
-  for all `i, j`; for a `ℂ`-orthonormal family this is `Orthonormal.real_inner_I_smul_eq_zero`,
-  or `Orthonormal.real_inner_ofComplexModule_eq_zero` with the complex structure
-  `TauCeti.AlmostComplexStructure.ofComplexModule E` in place of `I • ·`.
-* `Orthonormal.complexToReal`: the family `(v i, I • v i)` of a complex orthonormal family `v` is
-  real orthonormal.
-* `OrthonormalBasis.complexToReal_apply`, `OrthonormalBasis.complexToReal_repr_apply`: the vectors
-  and coordinates of `b.complexToReal`.
+* {forward}`Orthonormal.real`: every $`\mathbb{k}`-orthonormal family (for
+  {forward_lean}`[RCLike 𝕜]`) is $`\mathbb{R}`-orthonormal.
+* {forward}`Orthonormal.complex_iff`, {forward}`Orthonormal.complex_iff_forall_im_inner_eq_zero`: an
+  $`\mathbb{R}`-orthonormal family is $`\mathbb{C}`-orthonormal if and only if
+  $`\operatorname{Im} \langle v(i), v(j)\rangle_{\mathbb{C}} = 0` (pairwise for $`i \ne j`, or for
+  all $`i, j`).
+* {forward}`Orthonormal.complex_iff_forall_real_inner_I_smul_eq_zero`: equivalently,
+  $`\langle I \cdot v(i), v(j)\rangle_{\mathbb{R}} = 0` for all $`i, j`; for a
+  $`\mathbb{C}`-orthonormal family this is {forward}`Orthonormal.real_inner_I_smul_eq_zero`, or
+  {forward}`Orthonormal.real_inner_ofComplexModule_eq_zero` with the complex structure
+  {name}`TauCeti.AlmostComplexStructure.ofComplexModule` of $`E` in place of $`I \cdot \cdot`.
+* {forward}`Orthonormal.complexToReal`: the family $`(v i, I \cdot v i)` of a complex orthonormal
+  family $`v` is real orthonormal.
+* {forward}`OrthonormalBasis.complexToReal_apply`,
+  {forward}`OrthonormalBasis.complexToReal_repr_apply`: the vectors and coordinates of
+  `b.complexToReal`.
 -/
 
 public section
@@ -58,8 +71,8 @@ open scoped InnerProductSpace
 
 namespace Orthonormal
 
-/-- Every `𝕜`-orthonormal family (over an `RCLike` field `𝕜`, in particular `ℂ`) is
-`ℝ`-orthonormal for any real inner product sharing the same norm. -/
+/-- Every {lean}`𝕜`-orthonormal family (over an {name}`RCLike` field {lean}`𝕜`, in particular
+$`\mathbb{C}`) is $`\mathbb{R}`-orthonormal for any real inner product sharing the same norm. -/
 theorem real {𝕜 E ι : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [InnerProductSpace ℝ E] {v : ι → E} (hv : Orthonormal 𝕜 v) : Orthonormal ℝ v :=
   ⟨hv.1, fun {_ _} hij ↦ by
@@ -70,8 +83,8 @@ section Complex
 
 variable {E ι : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℂ E] [InnerProductSpace ℝ E]
 
-/-- An `ℝ`-orthonormal family is `ℂ`-orthonormal if and only if the off-diagonal imaginary parts
-`Im ⟪v i, v j⟫_ℂ` vanish. -/
+/-- An $`\mathbb{R}`-orthonormal family is $`\mathbb{C}`-orthonormal if and only if the off-diagonal
+imaginary parts $`\operatorname{Im} \langle v(i), v(j)\rangle_{\mathbb{C}}` vanish. -/
 theorem complex_iff {v : ι → E} (hv : Orthonormal ℝ v) :
     Orthonormal ℂ v ↔ Pairwise fun i j ↦ (⟪v i, v j⟫_ℂ).im = 0 := by
   refine ⟨fun hc _ _ hij ↦ by dsimp only; rw [hc.2 hij, Complex.zero_im],
@@ -81,8 +94,9 @@ theorem complex_iff {v : ι → E} (hv : Orthonormal ℝ v) :
   · rw [← RCLike.re_to_complex, ← TauCeti.inner_real_eq_re_inner ℂ, hv.2 hij, Complex.zero_re]
   · rw [him hij, Complex.zero_im]
 
-/-- An `ℝ`-orthonormal family is `ℂ`-orthonormal if and only if `Im ⟪v i, v j⟫_ℂ = 0` for all
-`i, j`, including `i = j`. -/
+/-- An $`\mathbb{R}`-orthonormal family is $`\mathbb{C}`-orthonormal if and only if
+$`\operatorname{Im} \langle v(i), v(j)\rangle_{\mathbb{C}} = 0` for all $`i, j`, including $`i = j`.
+-/
 theorem complex_iff_forall_im_inner_eq_zero {v : ι → E} (hv : Orthonormal ℝ v) :
     Orthonormal ℂ v ↔ ∀ i j, (⟪v i, v j⟫_ℂ).im = 0 := by
   rw [hv.complex_iff]
@@ -91,20 +105,23 @@ theorem complex_iff_forall_im_inner_eq_zero {v : ι → E} (hv : Orthonormal ℝ
   · subst hij; exact inner_self_im (𝕜 := ℂ) (v i)
   · exact hp hij
 
-/-- An `ℝ`-orthonormal family `v` is `ℂ`-orthonormal if and only if every `I • v i` is
-`ℝ`-orthogonal to every `v j`: the real frame `(v i, I • v i)` is then orthonormal. -/
+/-- An $`\mathbb{R}`-orthonormal family {lean}`v` is $`\mathbb{C}`-orthonormal if and only if every
+$`I \cdot v i` is $`\mathbb{R}`-orthogonal to every $`v(j)`: the real frame $`(v i, I \cdot v i)` is
+then orthonormal. -/
 theorem complex_iff_forall_real_inner_I_smul_eq_zero {v : ι → E} (hv : Orthonormal ℝ v) :
     Orthonormal ℂ v ↔ ∀ i j, ⟪Complex.I • v i, v j⟫_ℝ = 0 := by
   rw [hv.complex_iff_forall_im_inner_eq_zero]
   simp [TauCeti.inner_real_eq_re_inner ℂ, inner_smul_left]
 
-/-- In a `ℂ`-orthonormal family `v`, every `I • v i` is `ℝ`-orthogonal to every `v j`. -/
+/-- In a $`\mathbb{C}`-orthonormal family {lean}`v`, every $`I \cdot v i` is
+$`\mathbb{R}`-orthogonal to every {lean}`v j`. -/
 theorem real_inner_I_smul_eq_zero {v : ι → E} (hv : Orthonormal ℂ v) (i j : ι) :
     ⟪Complex.I • v i, v j⟫_ℝ = 0 :=
   (hv.real.complex_iff_forall_real_inner_I_smul_eq_zero).1 hv i j
 
-/-- In a `ℂ`-orthonormal family `v`, the image of every `v i` under the complex structure of
-multiplication by `i` is `ℝ`-orthogonal to every `v j`. -/
+/-- In a $`\mathbb{C}`-orthonormal family {lean}`v`, the image of every {lean}`v i` under the
+complex structure of multiplication by {lean}`i` is $`\mathbb{R}`-orthogonal to every {lean}`v j`.
+-/
 theorem real_inner_ofComplexModule_eq_zero [IsScalarTower ℝ ℂ E] {v : ι → E}
     (hv : Orthonormal ℂ v) (i j : ι) :
     ⟪TauCeti.AlmostComplexStructure.ofComplexModule E (v i), v j⟫_ℝ = 0 := by
@@ -118,8 +135,9 @@ section ComplexToReal
 
 variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [InnerProductSpace ℝ E]
 
-/-- The family `(v i, I • v i)`, indexed by `ι × Fin 2` as in `Module.Basis.complexToReal`, of a
-complex orthonormal family `v` is orthonormal for any real inner product with the same norm. -/
+/-- The family $`(v i, I \cdot v i)`, indexed by {lean}`ι × Fin 2` as in
+{name}`Module.Basis.complexToReal`, of a complex orthonormal family {lean}`v` is orthonormal for any
+real inner product with the same norm. -/
 theorem Orthonormal.complexToReal {v : ι → E} (hv : Orthonormal ℂ v) :
     Orthonormal ℝ fun p : ι × Fin 2 ↦ Complex.basisOneI p.2 • v p.1 := by
   classical
@@ -133,30 +151,31 @@ namespace OrthonormalBasis
 
 variable [Fintype ι] [IsScalarTower ℝ ℂ E]
 
-/-- The real orthonormal basis underlying a complex orthonormal basis `b`: its vectors are `b i` at
-index `(i, 0)` and `I • b i` at index `(i, 1)`. -/
+/-- The real orthonormal basis underlying a complex orthonormal basis {lean}`b`: its vectors are
+$`b(i)` at index $`(i, 0)` and $`I \cdot b i` at index $`(i, 1)`. -/
 noncomputable def complexToReal (b : OrthonormalBasis ι ℂ E) : OrthonormalBasis (ι × Fin 2) ℝ E :=
   b.toBasis.complexToReal.toOrthonormalBasis <| by
     convert b.orthonormal.complexToReal using 1
     funext ⟨i, k⟩
     simp
 
-/-- The basis underlying `b.complexToReal` is the real basis `b.toBasis.complexToReal`. -/
+/-- The basis underlying {lean}`b.complexToReal` is the real basis {lean}`b.toBasis.complexToReal`.
+-/
 @[simp]
 theorem toBasis_complexToReal (b : OrthonormalBasis ι ℂ E) :
     b.complexToReal.toBasis = b.toBasis.complexToReal :=
   Basis.toBasis_toOrthonormalBasis _ _
 
-/-- The vectors of `b.complexToReal` are `Complex.basisOneI k • b i`, that is, `b i` and
-`I • b i`. -/
+/-- The vectors of {lean}`b.complexToReal` are {lean}`Complex.basisOneI k • b i`, that is,
+{lean}`b i` and $`I \cdot b i`. -/
 @[simp]
 theorem complexToReal_apply (b : OrthonormalBasis ι ℂ E) (i : ι) (k : Fin 2) :
     b.complexToReal (i, k) = Complex.basisOneI k • b i := by
   rw [← OrthonormalBasis.coe_toBasis, toBasis_complexToReal, Basis.complexToReal_apply,
     OrthonormalBasis.coe_toBasis]
 
-/-- The real coordinates of a vector in `b.complexToReal` are the real and imaginary parts of its
-complex coordinates in `b`. -/
+/-- The real coordinates of a vector in {lean}`b.complexToReal` are the real and imaginary parts of
+its complex coordinates in {lean}`b`. -/
 @[simp]
 theorem complexToReal_repr_apply (b : OrthonormalBasis ι ℂ E) (x : E) (i : ι) (k : Fin 2) :
     b.complexToReal.repr x (i, k) = Complex.basisOneI.repr (b.repr x i) k := by

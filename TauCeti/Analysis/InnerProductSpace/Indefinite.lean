@@ -10,28 +10,30 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import TauCeti.Analysis.Calculus.Bilinear
 public import TauCeti.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Linearization of changes of indefinite quadratic coordinates
 
 A local change of coordinates fixing the origin and preserving
-`Q(u,v) = -‖u‖² + ‖v‖²` has a derivative preserving the same quadratic form.
-Its negative column `u ↦ (A u, B u)` consequently satisfies
-`‖A u‖² - ‖B u‖² = ‖u‖²`; we call such a column an *isometric negative
-column*, meaning that it pulls `Q` back to `-‖u‖²`, not that it preserves the
-product norm. In particular `A` expands norms and, in finite
+$`Q(u,v) = -\|u\|^2 + \|v\|^2` has a derivative preserving the same quadratic form.
+Its negative column $`u \mapsto (A u, B u)` consequently satisfies
+$`\|A u\|^2 - \|B u\|^2 = \|u\|^2`; we call such a column an *isometric negative
+column*, meaning that it pulls $`Q` back to $`-\|u\|^2`, not that it preserves the
+product norm. In particular $`A` expands norms and, in finite
 dimension, is invertible. The image of the negative coordinate plane is the graph
-of `B ∘ A⁻¹`, which strictly decreases the norm of every nonzero vector.
+of $`B \circ A^{-1}`, which strictly decreases the norm of every nonzero vector.
 
 These facts permit comparison of the negative disks of two Morse coordinate systems:
 the invertible negative block has a polar part, while contracting the positive
-coordinate of the linearized disk never increases `Q`. Only the negative column's
+coordinate of the linearized disk never increases $`Q`. Only the negative column's
 quadratic identity is needed for the linear statements; an ambient linear isomorphism
 is not assumed. The calculus statement supplies that identity for local transitions.
 Zero-dimensional factors are allowed.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §§2–3.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §§2–3.
 -/
 
 public section

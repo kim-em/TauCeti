@@ -8,28 +8,34 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of a composite with a nonlinear change of variables
 
-For a map `φ : E → G` between real inner product spaces and a function `f : G → F`, both twice
-differentiable at the relevant points, the second-order chain rule gives
+For a map $`\varphi : E \to G` between real inner product spaces and a function $`f : G \to F`, both
+twice differentiable at the relevant points, the second-order chain rule gives
 
-`Δ (f ∘ φ) x = ∑ᵢ D²f (φ x) (Dφ bᵢ, Dφ bᵢ) + Df (φ x) (Δ φ x)`
+$`\Delta (f \circ \varphi)(x) = \sum_i D^2 f(\varphi(x))(D\varphi\, b_i, D\varphi\, b_i) + Df(\varphi(x))(\Delta \varphi(x))`
 
-for any orthonormal basis `b` of `E` (`ContDiffAt.laplacian_fun_comp`). Here `Δ φ` is Mathlib's
-Laplacian of the vector-valued map `φ`. When `φ` is a linear equivalence the second term vanishes
-and this is `TauCeti.laplacian_comp_continuousLinearEquiv_right_apply`.
+for any orthonormal basis $`b` of $`E` ({forward}`ContDiffAt.laplacian_fun_comp`). Here
+$`\Delta \varphi` is Mathlib's Laplacian of the vector-valued map $`\varphi`. When $`\varphi` is a
+linear equivalence the second term vanishes and this is
+{name}`TauCeti.laplacian_comp_continuousLinearEquiv_right_apply`.
 
-When the derivative of `φ` at `x` is a scalar multiple `a • L` of a linear isometry equivalence
-`L` (a conformal map), the vectors `L bᵢ` form an orthonormal basis of `G`, so the first term is
-`a² Δ f (φ x)` (`ContDiffAt.laplacian_fun_comp_of_fderiv_eq_smul`). This is the computation
-behind the transformation of the Laplacian under inversion in a sphere and the Kelvin transform.
+When the derivative of $`\varphi` at $`x` is a scalar multiple $`a \cdot L` of a linear isometry
+equivalence $`L` (a conformal map), the vectors $`L b_i` form an orthonormal basis of $`G`, so the
+first term is $`a^2 \Delta f(\varphi(x))`
+({forward}`ContDiffAt.laplacian_fun_comp_of_fderiv_eq_smul`). This is the computation behind the
+transformation of the Laplacian under inversion in a sphere and the Kelvin transform.
 
-For `φ y = ‖y‖²` read as a complex number and `g` complex differentiable, the chain rule gives
-`Δ (g (‖y‖²)) x = 4 ‖x‖² g′′(‖x‖²) + 2 (dim E) g′(‖x‖²)`
-(`ContDiffAt.laplacian_comp_ofReal_norm_sq`), with the derivative and smoothness of the complex
-squared norm in `TauCeti.hasFDerivAt_ofReal_norm_sq` and `TauCeti.contDiff_ofReal_norm_sq`.
+For $`\varphi(y) = \|y\|^2` read as a complex number and $`g` complex differentiable, the chain rule
+gives $`\Delta (g(\|y\|^2))(x) = 4 \|x\|^2 g''(\|x\|^2) + 2 (\dim E) g'(\|x\|^2)`
+({forward}`ContDiffAt.laplacian_comp_ofReal_norm_sq`), with the derivative and smoothness of the
+complex squared norm in {forward}`TauCeti.hasFDerivAt_ofReal_norm_sq` and
+{forward}`TauCeti.contDiff_ofReal_norm_sq`.
 -/
 
 public section
@@ -43,9 +49,11 @@ variable
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The chain rule for the Laplacian.** For maps `φ : E → G` and `f : G → F`, twice
-differentiable at `x` and at `φ x` respectively, and an orthonormal basis `b` of `E`,
-`Δ (f ∘ φ) x = ∑ᵢ D²f (φ x) (Dφ bᵢ, Dφ bᵢ) + Df (φ x) (Δ φ x)`. -/
+/-- *The chain rule for the Laplacian.* For maps $`\varphi : E \to G` and $`f : G \to F`, twice
+differentiable at {lean}`x` and at {lean}`φ x` respectively, and an orthonormal basis {lean}`b` of
+{lean}`E`,
+$`\Delta (f \circ \varphi)(x) = \sum_i D^2 f(\varphi(x))(D\varphi\, b_i, D\varphi\, b_i) + Df(\varphi(x))(\Delta \varphi(x))`.
+-/
 theorem _root_.ContDiffAt.laplacian_fun_comp {f : G → F} {φ : E → G} {x : E}
     (hf : ContDiffAt ℝ 2 f (φ x)) (hφ : ContDiffAt ℝ 2 φ x) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) :
@@ -62,9 +70,11 @@ theorem _root_.ContDiffAt.laplacian_fun_comp {f : G → F} {φ : E → G} {x : E
     congrFun (laplacian_eq_iteratedFDeriv_orthonormalBasis φ b) x, map_sum]
   simp_rw [hterm, Finset.sum_add_distrib]
 
-/-- **The Laplacian after a conformal change of variables.** If `φ : E → G` and `f : G → F` are
-twice differentiable at `x` and at `φ x`, and the derivative of `φ` at `x` is `a • L` for a linear
-isometry equivalence `L : E ≃ₗᵢ[ℝ] G`, then `Δ (f ∘ φ) x = a² Δ f (φ x) + Df (φ x) (Δ φ x)`. -/
+/-- *The Laplacian after a conformal change of variables.* If $`\varphi : E \to G` and
+$`f : G \to F` are twice differentiable at {lean}`x` and at {lean}`φ x`, and the derivative of
+{lean}`φ` at {lean}`x` is $`a \cdot L` for a linear isometry equivalence {lean}`L : E ≃ₗᵢ[ℝ] G`,
+then $`\Delta (f \circ \varphi)(x) = a^2 \Delta f(\varphi(x)) + Df(\varphi(x))(\Delta \varphi(x))`.
+-/
 theorem _root_.ContDiffAt.laplacian_fun_comp_of_fderiv_eq_smul
     {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
     {f : G → F} {φ : E → G} {x : E} (hf : ContDiffAt ℝ 2 f (φ x)) (hφ : ContDiffAt ℝ 2 φ x)
@@ -81,7 +91,8 @@ theorem _root_.ContDiffAt.laplacian_fun_comp_of_fderiv_eq_smul
 
 omit [FiniteDimensional ℝ E] in
 open Complex in
-/-- The squared norm, read as a complex number, has derivative `v ↦ 2 ⟪x, v⟫` at `x`. -/
+/-- The squared norm, read as a complex number, has derivative $`v \mapsto 2 \langle x, v \rangle`
+at {lean}`x`. -/
 theorem hasFDerivAt_ofReal_norm_sq (x : E) :
     HasFDerivAt (fun y : E ↦ ((‖y‖ ^ 2 : ℝ) : ℂ)) (ofRealCLM.comp ((2 : ℝ) • innerSL ℝ x)) x := by
   have hn : HasFDerivAt (fun y : E ↦ ‖y‖ ^ 2) ((2 : ℝ) • innerSL ℝ x) x := by
@@ -97,10 +108,10 @@ theorem contDiff_ofReal_norm_sq {k : WithTop ℕ∞} :
   ofRealCLM.contDiff.comp (contDiff_norm_sq ℝ)
 
 open Complex in
-/-- **The Laplacian of a holomorphic function of the squared norm.** If `g : ℂ → V` is complex
-twice differentiable at `‖x‖²`, then the Laplacian of `y ↦ g (‖y‖²)` at `x` is
-`4 ‖x‖² g′′(‖x‖²) + 2 (dim E) g′(‖x‖²)`. This is the form of
-`ContDiffAt.laplacian_comp_norm_sq` for a complex profile. -/
+/-- *The Laplacian of a holomorphic function of the squared norm.* If $`g : \mathbb{C} \to V` is
+complex twice differentiable at $`\|x\|^2`, then the Laplacian of $`y \mapsto g(\|y\|^2)` at
+{lean}`x` is $`4 \|x\|^2 g''(\|x\|^2) + 2 (\dim E) g'(\|x\|^2)`. This is the form of
+{name}`ContDiffAt.laplacian_comp_norm_sq` for a complex profile. -/
 theorem _root_.ContDiffAt.laplacian_comp_ofReal_norm_sq {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] {g : ℂ → V} {x : E} (hg : ContDiffAt ℂ 2 g (‖x‖ ^ 2 : ℝ)) :
     Δ (fun y : E ↦ g (‖y‖ ^ 2 : ℝ)) x =

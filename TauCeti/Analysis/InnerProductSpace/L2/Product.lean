@@ -11,61 +11,66 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import TauCeti.MeasureTheory.Function.Lp.Product
 public import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise products of `L²` functions on a product measure
+# Pointwise products of $`L^2` functions on a product measure
 
-For an `L²(μ)` function `f` and an `L²(ν)` function `g`, the pointwise product
-`(x, y) ↦ f x * g y` belongs to `L²(μ ⊗ ν)`; this is the `p = 2` case of the `Lᵖ` construction
-`MeasureTheory.Lp.prodMul` from `TauCeti.MeasureTheory.Function.Lp.Product`. On s-finite measures
-the assignment factors the inner product as a tensor:
-`⟪f₁ ⊗ g₁, f₂ ⊗ g₂⟫ = ⟪f₁, f₂⟫ * ⟪g₁, g₂⟫`.
-Consequently the products of two orthonormal families are an orthonormal family of `L²(μ ⊗ ν)`.
+For an $`L^2(\mu)` function $`f` and an $`L^2(\nu)` function $`g`, the pointwise product
+$`(x, y) \mapsto f(x) g(y)` belongs to $`L^2(\mu \otimes \nu)`; this is the $`p = 2` case of the
+$`L^p` construction {name}`MeasureTheory.Lp.prodMul` from
+{module}`TauCeti.MeasureTheory.Function.Lp.Product`. On s-finite measures the assignment factors the
+inner product as a tensor:
+$`\langle f_1 \otimes g_1, f_2 \otimes g_2 \rangle = \langle f_1, f_2 \rangle \cdot \langle g_1, g_2 \rangle`.
+Consequently the products of two orthonormal families are an orthonormal family of
+$`L^2(\mu \otimes \nu)`.
 
 For σ-finite factors the products of two Hilbert bases form a Hilbert basis
-`HilbertBasis.prod` of `L²(μ ⊗ ν)`. Its index type is the product of the factor index types,
-and its basis vectors are the concrete pointwise products of the factor vectors.
+{forward}`HilbertBasis.prod` of $`L^2(\mu \otimes \nu)`. Its index type is the product of the factor
+index types, and its basis vectors are the concrete pointwise products of the factor vectors.
 
-`TauCeti.MeasureTheory.Function.Lp.Product` states the construction for every exponent `p` and
-values in any nonunital normed ring, together with its additive and scalar laws, norm and
+{module}`TauCeti.MeasureTheory.Function.Lp.Product` states the construction for every exponent $`p`
+and values in any nonunital normed ring, together with its additive and scalar laws, norm and
 vanishing criteria for tensors and product kernels, and the bounded bilinear map
-`MeasureTheory.Lp.prodMulL`. This file uses it with `p = 2` and values in `𝕜`.
+{name}`MeasureTheory.Lp.prodMulL`. This file uses it with $`p = 2` and values in $`\mathbb{k}`.
 
-The tensor family has dense linear span in `L²(μ ⊗ ν)` for arbitrary factor index types. Thus
-expansions in the product Hilbert basis are available without countability assumptions on either
-basis. The vanishing-integral lemmas relate orthogonality to all elementary tensors to the
-integrals of representatives over finite-measure rectangles and measurable sets.
-For a finite measure on a product `X × Y`, the indicators of measurable rectangles are total in
-`L²` (`MeasureTheory.Lp.eq_zero_of_forall_inner_indicatorConstLp_prod`).
+The tensor family has dense linear span in $`L^2(\mu \otimes \nu)` for arbitrary factor index types.
+Thus expansions in the product Hilbert basis are available without countability assumptions on
+either basis. The vanishing-integral lemmas relate orthogonality to all elementary tensors to the
+integrals of representatives over finite-measure rectangles and measurable sets. For a finite
+measure on a product $`X \times Y`, the indicators of measurable rectangles are total in $`L^2`
+({forward}`MeasureTheory.Lp.eq_zero_of_forall_inner_indicatorConstLp_prod`).
 
-The scalars are generic over `[RCLike 𝕜]`, so a single construction serves both the real and
-complex `L²` spaces.
+The scalars are generic over {forward_lean}`[RCLike 𝕜]`, so a single construction serves both the
+real and complex $`L^2` spaces.
 
 ## Main definitions
 
-* `HilbertBasis.prod` — the Hilbert basis of `L²(μ ⊗ ν)` built from Hilbert bases of the
-  factors.
+* {forward}`HilbertBasis.prod` — the Hilbert basis of $`L^2(\mu \otimes \nu)` built from Hilbert
+  bases of the factors.
 
 ## Main statements
 
-* `MeasureTheory.Lp.inner_prodMul` — the inner product of two tensors factors as a product of inner
-  products.
-* `MeasureTheory.Lp.inner_prodKernel` — the inner product of two product kernels factors.
-* `Orthonormal.prodMul` — products of orthonormal families are orthonormal.
-* `HilbertBasis.orthogonal_span_range_prodMul_eq_bot` — the basis tensors have trivial orthogonal
-  complement.
-* `TauCeti.setIntegral_prod_eq_zero_of_forall_inner` — orthogonality to every elementary tensor
-  implies vanishing integrals over finite-measure rectangles.
-* `TauCeti.setIntegral_eq_zero_of_forall_inner` — orthogonality to every elementary tensor implies
-  vanishing integrals over all measurable sets of finite measure.
-* `MeasureTheory.Lp.eq_zero_of_forall_inner_indicatorConstLp_prod` — indicators of measurable
-  rectangles are total in `L²` of a finite measure on a product space.
-* `HilbertBasis.prod_apply` — the `(i, j)` basis vector is the tensor `b₁ i ⊗ b₂ j`;
-  `HilbertBasis.coeFn_prod` gives its a.e. representative.
+* {forward}`MeasureTheory.Lp.inner_prodMul` — the inner product of two tensors factors as a product
+  of inner products.
+* {forward}`MeasureTheory.Lp.inner_prodKernel` — the inner product of two product kernels factors.
+* {forward}`Orthonormal.prodMul` — products of orthonormal families are orthonormal.
+* {forward}`HilbertBasis.orthogonal_span_range_prodMul_eq_bot` — the basis tensors have trivial
+  orthogonal complement.
+* {forward}`TauCeti.setIntegral_prod_eq_zero_of_forall_inner` — orthogonality to every elementary
+  tensor implies vanishing integrals over finite-measure rectangles.
+* {forward}`TauCeti.setIntegral_eq_zero_of_forall_inner` — orthogonality to every elementary tensor
+  implies vanishing integrals over all measurable sets of finite measure.
+* {forward}`MeasureTheory.Lp.eq_zero_of_forall_inner_indicatorConstLp_prod` — indicators of
+  measurable rectangles are total in $`L^2` of a finite measure on a product space.
+* {forward}`HilbertBasis.prod_apply` — the $`(i, j)` basis vector is the tensor
+  $`b_1 i \otimes b_2 j`; {forward}`HilbertBasis.coeFn_prod` gives its a.e. representative.
 
 ## References
 
-* `MeasureTheory.Lp.inner_prodKernel` is adapted from the inner-product factorization in
+* {forward}`MeasureTheory.Lp.inner_prodKernel` is adapted from the inner-product factorization in
   TauCetiProject/TauCeti#50819 by sqrt-of-2.
 -/
 
@@ -78,8 +83,8 @@ variable {𝕜 α β : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} {mβ : Me
 
 namespace MeasureTheory.Lp
 
-/-- **The tensor inner-product identity.** The inner product of two pointwise-product vectors in
-`L²(μ ⊗ ν)` factors as the product of the inner products of the factors. -/
+/-- *The tensor inner-product identity.* The inner product of two pointwise-product vectors in
+$`L^2(\mu \otimes \nu)` factors as the product of the inner products of the factors. -/
 @[simp]
 theorem inner_prodMul [SFinite μ] [SFinite ν] (F₁ F₂ : Lp 𝕜 2 μ) (G₁ G₂ : Lp 𝕜 2 ν) :
     inner 𝕜 (prodMul F₁ G₁) (prodMul F₂ G₂) = inner 𝕜 F₁ F₂ * inner 𝕜 G₁ G₂ := by
@@ -113,9 +118,9 @@ theorem inner_prodKernel {γ δ : Type*} {mγ : MeasurableSpace γ} {mδ : Measu
 
 end MeasureTheory.Lp
 
-/-- **Orthonormality of the tensor family.** If `b` and `c` are orthonormal families of `L²(μ)` and
-`L²(ν)`, their pointwise products form an orthonormal family of `L²(μ ⊗ ν)`, indexed by the product
-of index types. -/
+/-- *Orthonormality of the tensor family.* If {lean}`b` and {lean}`c` are orthonormal families of
+$`L^2(\mu)` and $`L^2(\nu)`, their pointwise products form an orthonormal family of
+$`L^2(\mu \otimes \nu)`, indexed by the product of index types. -/
 theorem Orthonormal.prodMul [SFinite μ] [SFinite ν] {ι₁ ι₂ : Type*}
     {b : ι₁ → Lp 𝕜 2 μ} {c : ι₂ → Lp 𝕜 2 ν} (hb : Orthonormal 𝕜 b) (hc : Orthonormal 𝕜 c) :
     Orthonormal 𝕜 (fun ij : ι₁ × ι₂ => prodMul (b ij.1) (c ij.2)) := by
@@ -128,7 +133,7 @@ theorem Orthonormal.prodMul [SFinite μ] [SFinite ν] {ι₁ ι₂ : Type*}
 
 namespace HilbertBasis
 
-/-- **Basis tensors detect all tensors.** A vector orthogonal to every tensor built from two Hilbert
+/-- *Basis tensors detect all tensors.* A vector orthogonal to every tensor built from two Hilbert
 bases is orthogonal to every elementary tensor. Thus the basis tensors suffice for testing
 orthogonality to the family of elementary tensors. -/
 theorem inner_prodMul_eq_zero_of_forall_basis {ι₁ ι₂ : Type*}
@@ -162,7 +167,7 @@ theorem setIntegral_prod_eq_zero_of_forall_inner {h : Lp 𝕜 2 (μ.prod ν)}
   have := hz (indicatorConstLp 2 hA hμA (1 : 𝕜)) (indicatorConstLp 2 hB hνB (1 : 𝕜))
   rwa [prodMul_indicatorConstLp, mul_one, L2.inner_indicatorConstLp_one] at this
 
-/-- **Orthogonality kills the part of a measurable set inside a finite-measure box.** -/
+/-- *Orthogonality kills the part of a measurable set inside a finite-measure box.* -/
 private theorem setIntegral_inter_prod_eq_zero [SFinite ν] {h : Lp 𝕜 2 (μ.prod ν)}
     (hz : ∀ (F : Lp 𝕜 2 μ) (G : Lp 𝕜 2 ν), inner 𝕜 (prodMul F G) h = 0)
     {u : Set (α × β)} (hu : MeasurableSet u)
@@ -215,9 +220,9 @@ end TauCeti
 
 namespace MeasureTheory
 
-/-- **Indicators of rectangles are total in `L²` of a product space.** For a finite measure `ρ` on
-`X × Y`, a vector of `L²(ρ)` orthogonal to the indicator of every measurable rectangle `A ×ˢ B`
-vanishes. -/
+/-- *Indicators of rectangles are total in $`L^2` of a product space.* For a finite measure
+{lean}`ρ` on $`X \times Y`, a vector of $`L^2(\rho)` orthogonal to the indicator of every measurable
+rectangle {forward_lean}`A ×ˢ B` vanishes. -/
 theorem Lp.eq_zero_of_forall_inner_indicatorConstLp_prod {X Y : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] {ρ : Measure (X × Y)} [IsFiniteMeasure ρ] (w : Lp 𝕜 2 ρ)
     (h : ∀ (A : Set X) (B : Set Y) (hA : MeasurableSet A) (hB : MeasurableSet B),
@@ -239,9 +244,9 @@ namespace HilbertBasis
 
 open TauCeti
 
-/-- **Completeness of the tensor family.** The tensors built from two Hilbert bases have trivial
-orthogonal complement in `L²(μ ⊗ ν)`. Together with orthonormality, this supplies the completeness
-condition for the product Hilbert basis. -/
+/-- *Completeness of the tensor family.* The tensors built from two Hilbert bases have trivial
+orthogonal complement in $`L^2(\mu \otimes \nu)`. Together with orthonormality, this supplies the
+completeness condition for the product Hilbert basis. -/
 theorem orthogonal_span_range_prodMul_eq_bot [SigmaFinite μ] [SigmaFinite ν] {ι₁ ι₂ : Type*}
     (b₁ : HilbertBasis ι₁ 𝕜 (Lp 𝕜 2 μ)) (b₂ : HilbertBasis ι₂ 𝕜 (Lp 𝕜 2 ν)) : (Submodule.span 𝕜
       (Set.range (fun ij : ι₁ × ι₂ => prodMul (b₁ ij.1) (b₂ ij.2))))ᗮ = ⊥ := by
@@ -261,8 +266,8 @@ theorem orthogonal_span_range_prodMul_eq_bot [SigmaFinite μ] [SigmaFinite ν] {
   rw [Lp.ext_iff]
   exact hae.trans (Lp.coeFn_zero 𝕜 2 (μ.prod ν)).symm
 
-/-- **The product Hilbert basis.** Pointwise products of two Hilbert bases form a Hilbert basis of
-`L²(μ ⊗ ν)`, indexed by the product of the index types. -/
+/-- *The product Hilbert basis.* Pointwise products of two Hilbert bases form a Hilbert basis of
+$`L^2(\mu \otimes \nu)`, indexed by the product of the index types. -/
 noncomputable def prod [SigmaFinite μ] [SigmaFinite ν] {ι₁ ι₂ : Type*}
     (b₁ : HilbertBasis ι₁ 𝕜 (Lp 𝕜 2 μ)) (b₂ : HilbertBasis ι₂ 𝕜 (Lp 𝕜 2 ν)) :
     HilbertBasis (ι₁ × ι₂) 𝕜 (Lp 𝕜 2 (μ.prod ν)) :=
@@ -270,14 +275,16 @@ noncomputable def prod [SigmaFinite μ] [SigmaFinite ν] {ι₁ ι₂ : Type*}
     (b₁.orthonormal.prodMul b₂.orthonormal)
     (orthogonal_span_range_prodMul_eq_bot b₁ b₂)
 
-/-- The vector of `HilbertBasis.prod` at `ij` is the tensor of the corresponding factor vectors. -/
+/-- The vector of {name}`HilbertBasis.prod` at {lean}`ij` is the tensor of the corresponding factor
+vectors. -/
 @[simp]
 theorem prod_apply [SigmaFinite μ] [SigmaFinite ν] {ι₁ ι₂ : Type*}
     (b₁ : HilbertBasis ι₁ 𝕜 (Lp 𝕜 2 μ)) (b₂ : HilbertBasis ι₂ 𝕜 (Lp 𝕜 2 ν)) (ij : ι₁ × ι₂) :
     prod b₁ b₂ ij = prodMul (b₁ ij.1) (b₂ ij.2) := by
   rw [prod, HilbertBasis.coe_mkOfOrthogonalEqBot]
 
-/-- The vector of `HilbertBasis.prod` at `ij` is a.e. the pointwise product of its factors. -/
+/-- The vector of {name}`HilbertBasis.prod` at {lean}`ij` is a.e. the pointwise product of its
+factors. -/
 theorem coeFn_prod [SigmaFinite μ] [SigmaFinite ν] {ι₁ ι₂ : Type*}
     (b₁ : HilbertBasis ι₁ 𝕜 (Lp 𝕜 2 μ)) (b₂ : HilbertBasis ι₂ 𝕜 (Lp 𝕜 2 ν)) (ij : ι₁ × ι₂) :
     ⇑(prod b₁ b₂ ij) =ᵐ[μ.prod ν] fun q : α × β => b₁ ij.1 q.1 * b₂ ij.2 q.2 := by

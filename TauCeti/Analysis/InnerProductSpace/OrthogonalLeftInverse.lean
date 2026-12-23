@@ -11,67 +11,72 @@ public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import TauCeti.Algebra.Star.Projection.Idempotent
 public import TauCeti.Analysis.Calculus.ContDiff.Adjoint
 public import TauCeti.Analysis.Normed.Operator.Splitting.RangeComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal left inverse of an operator into a Hilbert space
 
-Let `L : E →L[𝕜] F` be an operator from a normed space into a Hilbert space with a continuous
-left inverse, for instance an injective operator with closed range out of a Banach space
-(`ContinuousLinearMap.HasLeftInverse.of_injective_of_isClosed_range`). Among its continuous left
-inverses exactly one vanishes on the orthogonal complement of its range: the *orthogonal left
-inverse* `ContinuousLinearMap.orthogonalLeftInverse L`. Then `L ∘ R` is the orthogonal projection
-onto the range of `L` and `1 - L ∘ R` the orthogonal projection onto its complement, the cokernel.
+Let $`L`, a continuous $`\Bbbk`-linear map from $`E` to $`F`, be an operator from a normed space
+into a Hilbert space with a continuous left inverse, for instance an injective operator with closed
+range out of a Banach space
+({forward}`ContinuousLinearMap.HasLeftInverse.of_injective_of_isClosed_range`). Among its continuous
+left inverses exactly one vanishes on the orthogonal complement of its range: the *orthogonal left
+inverse* {forward}`ContinuousLinearMap.orthogonalLeftInverse` of $`L`. Then $`L \circ R` is the
+orthogonal projection onto the range of $`L` and $`1 - L \circ R` the orthogonal projection onto its
+complement, the cokernel.
 
-It is computed from any continuous left inverse `K`. The operator `e = L ∘ K` is an idempotent
-with the range of `L`, and its range projection
-`Π = e e† (1 - (e - e†)²)⁻¹` (`TauCeti.idempotentRangeProjection`) is the orthogonal projection
-onto that range. The denominator `1 + x x†`, `x = e - e†`, is invertible for every operator `e` of
-a Hilbert space (`ContinuousLinearMap.isUnit_idempotentProjectionDenom`), since
-`⟪(1 + x x†) v, v⟫ = ‖v‖² + ‖x† v‖²`. Then `R = K Π`
-(`ContinuousLinearMap.orthogonalLeftInverse_eq_comp_idempotentRangeProjection`).
+It is computed from any continuous left inverse $`K`. The operator $`e = L \circ K` is an idempotent
+with the range of $`L`, and its range projection $`\Pi = e e^\dagger (1 - (e - e^\dagger)^2)^{-1}`
+({name}`TauCeti.idempotentRangeProjection`) is the orthogonal projection onto that range. The
+denominator $`1 + x x^\dagger`, $`x = e - e^\dagger`, is invertible for every operator $`e` of a
+Hilbert space ({forward}`ContinuousLinearMap.isUnit_idempotentProjectionDenom`), since
+$`\langle (1 + x x^\dagger) v, v \rangle = \|v\|^2 + \|x^\dagger v\|^2`. Then $`R = K \Pi`
+({forward}`ContinuousLinearMap.orthogonalLeftInverse_eq_comp_idempotentRangeProjection`).
 
-The formula shows that `R` depends smoothly on `L`. Near an operator `L₀` with a left inverse
-`K₀`, the left inverses `(K₀ L)⁻¹ K₀` of `L` along `ker K₀`
-(`ContinuousLinearMap.leftInverseAlong`) are smooth in `L`, and so is the range projection.
-Hence, over `ℝ`, the orthogonal left inverse is a `C^n` function of the operator on the open set
-of operators with a continuous left inverse
-(`ContinuousLinearMap.contDiffAt_orthogonalLeftInverse`).
-No inner product on `E` is needed; typically `E` is a Sobolev space and `F` a space of `L²`
-classes, and `R` inverts an injective elliptic operator on its range.
+The formula shows that $`R` depends smoothly on $`L`. Near an operator $`L_0` with a left inverse
+$`K_0`, the left inverses $`(K_0 L)^{-1} K_0` of $`L` along $`\ker K_0`
+({name}`ContinuousLinearMap.leftInverseAlong`) are smooth in $`L`, and so is the range projection.
+Hence, over $`\mathbb{R}`, the orthogonal left inverse is a $`C^n` function of the operator on the
+open set of operators with a continuous left inverse
+({forward}`ContinuousLinearMap.contDiffAt_orthogonalLeftInverse`). No inner product on $`E` is
+needed; typically $`E` is a Sobolev space and $`F` a space of $`L^2` classes, and $`R` inverts an
+injective elliptic operator on its range.
 
 ## Main definitions
 
-* `ContinuousLinearMap.orthogonalLeftInverse L`: the left inverse of `L` vanishing on the
-  orthogonal complement of its range, and `0` if `L` has no continuous left inverse.
+* {forward}`ContinuousLinearMap.orthogonalLeftInverse` of $`L`: the left inverse of $`L` vanishing
+  on the orthogonal complement of its range, and $`0` if $`L` has no continuous left inverse.
 
 ## Main results
 
-* `ContinuousLinearMap.isUnit_idempotentProjectionDenom`: the denominator of the range projection
-  formula is invertible for every operator of a Hilbert space.
-* `ContinuousLinearMap.orthogonalLeftInverse_comp_self`,
-  `ContinuousLinearMap.orthogonalLeftInverse_apply_eq_zero`: `R` is a left inverse of `L` and
-  vanishes on the orthogonal complement of the range.
-* `ContinuousLinearMap.eq_orthogonalLeftInverse`: these two properties characterize it.
-* `ContinuousLinearMap.orthogonalLeftInverse_apply_of_apply_eq`: linear equivalences of the
+* {forward}`ContinuousLinearMap.isUnit_idempotentProjectionDenom`: the denominator of the range
+  projection formula is invertible for every operator of a Hilbert space.
+* {forward}`ContinuousLinearMap.orthogonalLeftInverse_comp_self`,
+  {forward}`ContinuousLinearMap.orthogonalLeftInverse_apply_eq_zero`: $`R` is a left inverse of $`L`
+  and vanishes on the orthogonal complement of the range.
+* {forward}`ContinuousLinearMap.eq_orthogonalLeftInverse`: these two properties characterize it.
+* {forward}`ContinuousLinearMap.orthogonalLeftInverse_apply_of_apply_eq`: linear equivalences of the
   sources and linear isometry equivalences of the targets that intertwine two operators intertwine
   their orthogonal left inverses.
-* `ContinuousLinearMap.ker_orthogonalLeftInverse`: the kernel of `R` is the orthogonal complement
-  of the range of `L`.
-* `ContinuousLinearMap.comp_orthogonalLeftInverse_eq_starProjection`,
-  `ContinuousLinearMap.id_sub_comp_orthogonalLeftInverse_eq_starProjection_orthogonal`: `L ∘ R` is
-  the orthogonal projection onto the range of `L`, and `1 - L ∘ R` the orthogonal projection onto
-  its orthogonal complement; the range admits this projection by
-  `ContinuousLinearMap.HasLeftInverse.hasOrthogonalProjection_range`.
-* `ContinuousLinearMap.orthogonalLeftInverse_starProjection_range`: `R` is unchanged by the
-  orthogonal projection onto the range of `L`.
-* `ContinuousLinearMap.contDiffAt_orthogonalLeftInverse`: over `ℝ`, `R` is a `C^n` function of
-  `L`.
+* {forward}`ContinuousLinearMap.ker_orthogonalLeftInverse`: the kernel of $`R` is the orthogonal
+  complement of the range of $`L`.
+* {forward}`ContinuousLinearMap.comp_orthogonalLeftInverse_eq_starProjection`,
+  {forward}`ContinuousLinearMap.id_sub_comp_orthogonalLeftInverse_eq_starProjection_orthogonal`:
+  $`L \circ R` is the orthogonal projection onto the range of $`L`, and $`1 - L \circ R` the
+  orthogonal projection onto its orthogonal complement; the range admits this projection by
+  {forward}`ContinuousLinearMap.HasLeftInverse.hasOrthogonalProjection_range`.
+* {forward}`ContinuousLinearMap.orthogonalLeftInverse_starProjection_range`: $`R` is unchanged by
+  the orthogonal projection onto the range of $`L`.
+* {forward}`ContinuousLinearMap.contDiffAt_orthogonalLeftInverse`: over $`\mathbb{R}`, $`R` is a
+  $`C^n` function of $`L`.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, second edition, Springer, 1976,
+* T. Kato, _Perturbation Theory for Linear Operators_, second edition, Springer, 1976,
   Chapter I, §4.6.
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Cambridge University Press,
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Cambridge University Press,
   1998, Proposition 4.6.2.
 -/
 
@@ -87,8 +92,9 @@ section RCLike
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [CompleteSpace F]
 
-/-- **The denominator of the range projection formula is invertible** for every operator `e` of a
-Hilbert space: it is `1 + x x†` with `x = e - e†`, and `⟪(1 + x x†) v, v⟫ = ‖v‖² + ‖x† v‖²`. -/
+/-- *The denominator of the range projection formula is invertible* for every operator {lean}`e` of
+a Hilbert space: it is $`1 + x x^\dagger` with $`x = e - e^\dagger`, and
+$`\langle (1 + x x^\dagger) v, v \rangle = \|v\|^2 + \|x^\dagger v\|^2`. -/
 theorem isUnit_idempotentProjectionDenom (e : F →L[𝕜] F) :
     IsUnit (idempotentProjectionDenom e) := by
   rw [idempotentProjectionDenom_eq, star_eq_adjoint (e - star e)]
@@ -103,9 +109,10 @@ theorem isUnit_idempotentProjectionDenom (e : F →L[𝕜] F) :
 
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] {L : E →L[𝕜] F} {K R : F →L[𝕜] E}
 
-/-- The properties of `K Π`, for a left inverse `K` of `L` and the range projection `Π` of the
-idempotent `L K`: it is a left inverse of `L`, it vanishes on the orthogonal complement of the
-range, `L K Π = Π`, `Π` is a star projection, and `f - Π f` is orthogonal to the range. -/
+/-- The properties of $`K \Pi`, for a left inverse {lean}`K` of {lean}`L` and the range projection
+$`\Pi` of the idempotent {lean}`L ∘L K`: it is a left inverse of {lean}`L`, it vanishes on the
+orthogonal complement of the range, $`L K \Pi = \Pi`, $`\Pi` is a star projection, and $`f - \Pi f`
+is orthogonal to the range. -/
 private theorem comp_idempotentRangeProjection_spec (hK : K ∘L L = .id 𝕜 E) :
     (K ∘L idempotentRangeProjection (L ∘L K)) ∘L L = .id 𝕜 E ∧
       (∀ f, (∀ x, ⟪L x, f⟫_𝕜 = 0) → (K ∘L idempotentRangeProjection (L ∘L K)) f = 0) ∧
@@ -134,9 +141,9 @@ private theorem comp_idempotentRangeProjection_spec (hK : K ∘L L = .id 𝕜 E)
     rw [← heP, comp_apply, comp_apply, ← inner_conj_symm, hf, map_zero]
   rw [comp_apply, inner_self_eq_zero.1 (h1.trans h2), map_zero]
 
-/-- For a continuous left inverse `K` of `L`, every continuous left inverse `R` of `L` vanishing on
-the orthogonal complement of the range of `L` is `K Π`, where `Π` is the range projection of the
-idempotent `L K`. -/
+/-- For a continuous left inverse {lean}`K` of {lean}`L`, every continuous left inverse {lean}`R` of
+{lean}`L` vanishing on the orthogonal complement of the range of {lean}`L` is $`K \Pi`, where $`\Pi`
+is the range projection of the idempotent {lean}`L ∘L K`. -/
 private theorem eq_comp_idempotentRangeProjection (hK : K ∘L L = .id 𝕜 E) (hR : R ∘L L = .id 𝕜 E)
     (hR0 : ∀ f, (∀ x, ⟪L x, f⟫_𝕜 = 0) → R f = 0) :
     R = K ∘L idempotentRangeProjection (L ∘L K) := by
@@ -150,24 +157,24 @@ private theorem eq_comp_idempotentRangeProjection (hK : K ∘L L = .id 𝕜 E) (
   rw [map_add, ← comp_apply R L, hR, id_apply, hR0 _ (horth · f), add_zero]
 
 open Classical in
-/-- **The orthogonal left inverse** of an operator `L` into a Hilbert space: the continuous left
-inverse of `L` vanishing on the orthogonal complement of its range, when `L` has a continuous
-left inverse (`ContinuousLinearMap.orthogonalLeftInverse_comp_self`,
-`ContinuousLinearMap.orthogonalLeftInverse_apply_eq_zero`), and `0` otherwise
-(`ContinuousLinearMap.orthogonalLeftInverse_of_not_hasLeftInverse`). -/
+/-- *The orthogonal left inverse* of an operator {lean}`L` into a Hilbert space: the continuous left
+inverse of {lean}`L` vanishing on the orthogonal complement of its range, when {lean}`L` has a
+continuous left inverse ({forward}`ContinuousLinearMap.orthogonalLeftInverse_comp_self`,
+{forward}`ContinuousLinearMap.orthogonalLeftInverse_apply_eq_zero`), and $`0` otherwise
+({forward}`ContinuousLinearMap.orthogonalLeftInverse_of_not_hasLeftInverse`). -/
 noncomputable def orthogonalLeftInverse (L : E →L[𝕜] F) : F →L[𝕜] E :=
   if h : L.HasLeftInverse then
     h.leftInverse ∘L idempotentRangeProjection (L ∘L h.leftInverse)
   else 0
 
-/-- Without a continuous left inverse, the orthogonal left inverse is `0`. -/
+/-- Without a continuous left inverse, the orthogonal left inverse is $`0`. -/
 theorem orthogonalLeftInverse_of_not_hasLeftInverse (h : ¬L.HasLeftInverse) :
     L.orthogonalLeftInverse = 0 := by
   simp [orthogonalLeftInverse, h]
 
-/-- **The orthogonal left inverse from any left inverse.** If `K` is a continuous left inverse of
-`L`, then the orthogonal left inverse of `L` is `K Π`, where `Π` is the range projection of the
-idempotent `L K`. -/
+/-- *The orthogonal left inverse from any left inverse.* If {lean}`K` is a continuous left inverse
+of {lean}`L`, then the orthogonal left inverse of {lean}`L` is $`K \Pi`, where $`\Pi` is the range
+projection of the idempotent {lean}`L ∘L K`. -/
 theorem orthogonalLeftInverse_eq_comp_idempotentRangeProjection (hK : K ∘L L = .id 𝕜 E) :
     L.orthogonalLeftInverse = K ∘L idempotentRangeProjection (L ∘L K) := by
   have h : L.HasLeftInverse := ⟨K, fun x ↦ by rw [← comp_apply K L, hK, id_apply]⟩
@@ -175,9 +182,9 @@ theorem orthogonalLeftInverse_eq_comp_idempotentRangeProjection (hK : K ∘L L =
   simp only [orthogonalLeftInverse, h, ↓reduceDIte]
   exact eq_comp_idempotentRangeProjection hK hR hR0
 
-/-- The properties of the orthogonal left inverse `R` of `L`: it is a left inverse, it vanishes on
-the orthogonal complement of the range, `L R` is a star projection, and `f - L (R f)` is
-orthogonal to the range. -/
+/-- The properties of the orthogonal left inverse $`R` of {lean}`L`: it is a left inverse, it
+vanishes on the orthogonal complement of the range, $`L R` is a star projection, and $`f - L(R(f))`
+is orthogonal to the range. -/
 private theorem orthogonalLeftInverse_spec (h : L.HasLeftInverse) :
     L.orthogonalLeftInverse ∘L L = .id 𝕜 E ∧
       (∀ f, (∀ x, ⟪L x, f⟫_𝕜 = 0) → L.orthogonalLeftInverse f = 0) ∧
@@ -189,16 +196,16 @@ private theorem orthogonalLeftInverse_spec (h : L.HasLeftInverse) :
   rw [← comp_apply L, hLR]
   exact horth x f
 
-/-- **Characterization of the orthogonal left inverse.** A continuous left inverse of `L` vanishing
-on the orthogonal complement of its range is the orthogonal left inverse. -/
+/-- *Characterization of the orthogonal left inverse.* A continuous left inverse of {lean}`L`
+vanishing on the orthogonal complement of its range is the orthogonal left inverse. -/
 theorem eq_orthogonalLeftInverse (hR : R ∘L L = .id 𝕜 E)
     (hR0 : ∀ f, (∀ x, ⟪L x, f⟫_𝕜 = 0) → R f = 0) : R = L.orthogonalLeftInverse := by
   rw [orthogonalLeftInverse_eq_comp_idempotentRangeProjection hR]
   exact eq_comp_idempotentRangeProjection hR hR hR0
 
-/-- `L ∘ R` is a star projection: the orthogonal projection onto the range of `L`
-(`ContinuousLinearMap.comp_orthogonalLeftInverse_eq_starProjection`), and `0` when `L` has no
-continuous left inverse. -/
+/-- $`L \circ R` is a star projection: the orthogonal projection onto the range of {lean}`L`
+({forward}`ContinuousLinearMap.comp_orthogonalLeftInverse_eq_starProjection`), and $`0` when
+{lean}`L` has no continuous left inverse. -/
 theorem isStarProjection_comp_orthogonalLeftInverse :
     IsStarProjection (L ∘L L.orthogonalLeftInverse) := by
   by_cases h : L.HasLeftInverse
@@ -223,14 +230,14 @@ theorem orthogonalLeftInverse_apply_eq_zero {f : F} (hf : ∀ x, ⟪L x, f⟫_�
     L.orthogonalLeftInverse f = 0 :=
   (orthogonalLeftInverse_spec h).2.1 f hf
 
-/-- The star projection `L ∘ R` has the range of `L`. -/
+/-- The star projection $`L \circ R` has the range of {lean}`L`. -/
 theorem range_comp_orthogonalLeftInverse : (L ∘L L.orthogonalLeftInverse).range = L.range := by
   refine le_antisymm (LinearMap.range_comp_le_range _ _) ?_
   rintro _ ⟨x, rfl⟩
   exact ⟨L x, by simp [h]⟩
 
-/-- The component `f - L (R f)` of `f` is orthogonal to the range of `L`: `L R` is the orthogonal
-projection onto the range and `1 - L R` the orthogonal projection onto the cokernel. -/
+/-- The component $`f - L(R(f))` of {lean}`f` is orthogonal to the range of {lean}`L`: $`L R` is the
+orthogonal projection onto the range and $`1 - L R` the orthogonal projection onto the cokernel. -/
 theorem inner_apply_sub_apply_orthogonalLeftInverse_eq_zero (x : E) (f : F) :
     ⟪L x, f - L (L.orthogonalLeftInverse f)⟫_𝕜 = 0 :=
   (orthogonalLeftInverse_spec h).2.2.2 x f
@@ -245,14 +252,14 @@ theorem ker_orthogonalLeftInverse : L.orthogonalLeftInverse.ker = L.rangeᗮ := 
 
 /-- The range of an operator into a Hilbert space with a continuous left inverse is closed, so it
 admits an orthogonal projection. This supplies the instance argument of
-`comp_orthogonalLeftInverse_eq_starProjection` and
-`id_sub_comp_orthogonalLeftInverse_eq_starProjection_orthogonal`. -/
+{forward}`comp_orthogonalLeftInverse_eq_starProjection` and
+{forward}`id_sub_comp_orthogonalLeftInverse_eq_starProjection_orthogonal`. -/
 theorem HasLeftInverse.hasOrthogonalProjection_range : L.range.HasOrthogonalProjection :=
   have : CompleteSpace L.range := h.isClosed_range.completeSpace_coe
   inferInstance
 
-/-- **`L ∘ R` is the orthogonal projection onto the range of `L`.** The instance argument is
-`HasLeftInverse.hasOrthogonalProjection_range`. -/
+/-- *$`L \circ R` is the orthogonal projection onto the range of {lean}`L`.* The instance argument
+is {name}`HasLeftInverse.hasOrthogonalProjection_range`. -/
 theorem comp_orthogonalLeftInverse_eq_starProjection [L.range.HasOrthogonalProjection] :
     L ∘L L.orthogonalLeftInverse = L.range.starProjection := by
   ext f
@@ -263,15 +270,15 @@ theorem comp_orthogonalLeftInverse_eq_starProjection [L.range.HasOrthogonalProje
   exact inner_apply_sub_apply_orthogonalLeftInverse_eq_zero h x f
 
 /-- The orthogonal left inverse only sees the component in the range: it is unchanged by the
-orthogonal projection onto the range of `L`. -/
+orthogonal projection onto the range of {lean}`L`. -/
 @[simp]
 theorem orthogonalLeftInverse_starProjection_range [L.range.HasOrthogonalProjection] (f : F) :
     L.orthogonalLeftInverse (L.range.starProjection f) = L.orthogonalLeftInverse f := by
   rw [← comp_orthogonalLeftInverse_eq_starProjection h, comp_apply,
     orthogonalLeftInverse_apply_self h]
 
-/-- **`1 - L ∘ R` is the orthogonal projection onto the orthogonal complement of the range of
-`L`**, the cokernel of `L`. -/
+/-- *$`1 - L \circ R` is the orthogonal projection onto the orthogonal complement of the range of
+{lean}`L`*, the cokernel of {lean}`L`. -/
 theorem id_sub_comp_orthogonalLeftInverse_eq_starProjection_orthogonal
     [L.range.HasOrthogonalProjection] :
     .id 𝕜 F - L ∘L L.orthogonalLeftInverse = L.rangeᗮ.starProjection := by
@@ -279,9 +286,10 @@ theorem id_sub_comp_orthogonalLeftInverse_eq_starProjection_orthogonal
 
 omit h
 
-/-- **The orthogonal left inverse is equivariant.** If a linear equivalence `Λ` of the sources and
-a linear isometry equivalence `G` of the targets intertwine `L` and `L'`, `L' ∘ Λ = G ∘ L`, then
-they intertwine the orthogonal left inverses: `L'⁺ ∘ G = Λ ∘ L⁺`. -/
+/-- *The orthogonal left inverse is equivariant.* If a linear equivalence {lean}`Λ` of the sources
+and a linear isometry equivalence {lean}`G` of the targets intertwine {lean}`L` and {lean}`L'`,
+$`L' \circ \Lambda = G \circ L`, then they intertwine the orthogonal left inverses:
+$`L'^+ \circ G = \Lambda \circ L^+`. -/
 theorem orthogonalLeftInverse_apply_of_apply_eq {E' F' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] [NormedAddCommGroup F'] [InnerProductSpace 𝕜 F'] [CompleteSpace F']
     {L' : E' →L[𝕜] F'} (hL : L.HasLeftInverse) (hL' : L'.HasLeftInverse) (Λ : E ≃ₗ[𝕜] E')
@@ -296,7 +304,7 @@ theorem orthogonalLeftInverse_apply_of_apply_eq {E' F' : Type*} [NormedAddCommGr
   rw [hΛ, LinearIsometryEquiv.inner_map_map,
     inner_apply_sub_apply_orthogonalLeftInverse_eq_zero hL]
 
-/-- **Operators with closed range into a Hilbert space have continuous left inverses.** An
+/-- *Operators with closed range into a Hilbert space have continuous left inverses.* An
 injective operator with closed range from a Banach space into a Hilbert space has a continuous
 left inverse: its range is complemented by its orthogonal complement. -/
 theorem HasLeftInverse.of_injective_of_isClosed_range [CompleteSpace E] (hinj : Injective L)
@@ -335,9 +343,9 @@ theorem contDiff_idempotentRangeProjection :
   simp_rw [idempotentRangeProjection_def]
   exact (contDiff_id.mul hs).mul hi
 
-/-- **The orthogonal left inverse is a smooth function of the operator.** Over `ℝ`, at every
-operator `L` from a Banach space into a Hilbert space with a continuous left inverse, the
-orthogonal left inverse is `C^n` in the operator. -/
+/-- *The orthogonal left inverse is a smooth function of the operator.* Over $`\mathbb{R}`, at every
+operator {lean}`L` from a Banach space into a Hilbert space with a continuous left inverse, the
+orthogonal left inverse is $`C^n` in the operator. -/
 theorem contDiffAt_orthogonalLeftInverse {L : E →L[ℝ] F} (h : L.HasLeftInverse) :
     ContDiffAt ℝ n (orthogonalLeftInverse : (E →L[ℝ] F) → F →L[ℝ] E) L := by
   set K := h.leftInverse
@@ -360,8 +368,8 @@ theorem _root_.ContDiffAt.orthogonalLeftInverse {L : X → E →L[ℝ] F} {x : X
     ContDiffAt ℝ n (fun y ↦ (L y).orthogonalLeftInverse) x :=
   (contDiffAt_orthogonalLeftInverse h).comp x hL
 
-/-- The orthogonal left inverses of a `C^n` family of operators with continuous left inverses form
-a `C^n` family. -/
+/-- The orthogonal left inverses of a $`C^n` family of operators with continuous left inverses form
+a $`C^n` family. -/
 theorem _root_.ContDiff.orthogonalLeftInverse {L : X → E →L[ℝ] F} (hL : ContDiff ℝ n L)
     (h : ∀ x, (L x).HasLeftInverse) : ContDiff ℝ n fun y ↦ (L y).orthogonalLeftInverse :=
   contDiff_iff_contDiffAt.2 fun x ↦ hL.contDiffAt.orthogonalLeftInverse (h x)

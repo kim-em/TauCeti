@@ -6,40 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric invariance of the Hilbert–Schmidt energy and norm
 
-Composing a bounded operator `T` on the left with a norm-preserving map `U` does not change any
-of its columns' norms `‖T bᵢ‖`, so it preserves the Hilbert–Schmidt energy `E_b(T) = ∑' i, ‖T bᵢ‖ₑ²`
-exactly. Dually, composing on the right with a *coisometry* `V`, a map whose adjoint `V†`
-preserves norms, preserves the energy: passing to adjoints turns `T V` into `V† T†`, and the energy
-is invariant under adjoints. Together these give the two-sided invariance `‖U T V‖_HS = ‖T‖_HS`.
-Unitary operators are both isometries and coisometries, so in particular the Hilbert–Schmidt norm
-is invariant under unitary conjugation.
+Composing a bounded operator $`T` on the left with a norm-preserving map $`U` does not change any of
+its columns' norms $`\|T b_i\|`, so it preserves the Hilbert–Schmidt energy
+$`E_b(T) = \sum_i \|T b_i\|_e^2` exactly. Dually, composing on the right with a _coisometry_ $`V`, a
+map whose adjoint $`V^\dagger` preserves norms, preserves the energy: passing to adjoints turns
+$`T V` into $`V^\dagger T^\dagger`, and the energy is invariant under adjoints. Together these give
+the two-sided invariance $`\|U T V\|_{HS} = \|T\|_{HS}`. Unitary operators are both isometries and
+coisometries, so in particular the Hilbert–Schmidt norm is invariant under unitary conjugation.
 
-All statements are equalities in `ℝ≥0∞` or of real Hilbert–Schmidt norms, and hold for operators of
-infinite energy as well; no finiteness hypothesis is needed.
+All statements are equalities in $`\mathbb{R}\ge0\infty` or of real Hilbert–Schmidt norms, and hold
+for operators of infinite energy as well; no finiteness hypothesis is needed.
 
 ## Main results
 
-* `ContinuousLinearMap.hilbertSchmidtEnergy_isometry_comp`: `E_b(U T) = E_b(T)` when `U` preserves
-  norms.
-* `ContinuousLinearMap.hilbertSchmidtEnergy_comp_coisometry`: `E_b(T V) = E_c(T)` when `V†`
+* {forward}`ContinuousLinearMap.hilbertSchmidtEnergy_isometry_comp`: $`E_b(U T) = E_b(T)` when $`U`
   preserves norms.
-* `ContinuousLinearMap.hilbertSchmidtEnergy_isometry_comp_coisometry`: `E_b(U T V) = E_c(T)`.
-* `ContinuousLinearMap.hilbertSchmidtNorm_comp_starProjection`: `‖T ∘ pr_U‖_HS = ‖T ∘ ι_U‖_HS`
-  for the orthogonal projection `pr_U` onto a complete subspace `U` and its inclusion `ι_U`.
-* `ContinuousLinearMap.hilbertSchmidtNorm_isometry_comp`,
-  `ContinuousLinearMap.hilbertSchmidtNorm_comp_coisometry` and
-  `ContinuousLinearMap.hilbertSchmidtNorm_isometry_comp_coisometry`: the corresponding identities
-  `‖U T‖_HS = ‖T‖_HS`, `‖T V‖_HS = ‖T‖_HS` and `‖U T V‖_HS = ‖T‖_HS`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtEnergy_comp_coisometry`: $`E_b(T V) = E_c(T)` when
+  $`V^\dagger` preserves norms.
+* {forward}`ContinuousLinearMap.hilbertSchmidtEnergy_isometry_comp_coisometry`:
+  $`E_b(U T V) = E_c(T)`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtNorm_comp_starProjection`:
+  $`\|T \circ pr_U\|_{HS} = \|T \circ \iota_U\|_{HS}` for the orthogonal projection $`pr_U` onto a
+  complete subspace $`U` and its inclusion $`\iota_U`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtNorm_isometry_comp`,
+  {forward}`ContinuousLinearMap.hilbertSchmidtNorm_comp_coisometry` and
+  {forward}`ContinuousLinearMap.hilbertSchmidtNorm_isometry_comp_coisometry`: the corresponding
+  identities $`\|U T\|_{HS} = \|T\|_{HS}`, $`\|T V\|_{HS} = \|T\|_{HS}` and
+  $`\|U T V\|_{HS} = \|T\|_{HS}`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, Section VI.6.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, Mathematical Surveys and
+* B. Simon, _Trace Ideals and Their Applications_, second edition, Mathematical Surveys and
   Monographs 120, American Mathematical Society, 2005, Section 2.
 -/
 
@@ -55,7 +61,8 @@ variable {𝕜 E F G H ι ι' : Type*} [RCLike 𝕜]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **Left isometric invariance of the energy.** If `U` preserves norms, then `E_b(U T) = E_b(T)`.
+/-- *Left isometric invariance of the energy.* If {lean}`U` preserves norms, then
+$`E_b(U T) = E_b(T)`.
 -/
 theorem hilbertSchmidtEnergy_isometry_comp (U : F →L[𝕜] G) (hU : ∀ x, ‖U x‖ = ‖x‖)
     (T : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E) :
@@ -65,8 +72,8 @@ theorem hilbertSchmidtEnergy_isometry_comp (U : F →L[𝕜] G) (hU : ∀ x, ‖
 variable [CompleteSpace E] [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- **Left isometric invariance of the Hilbert–Schmidt norm.** If `U` preserves norms, then
-`‖U T‖_HS = ‖T‖_HS`. -/
+/-- *Left isometric invariance of the Hilbert–Schmidt norm.* If {lean}`U` preserves norms, then
+$`\|U T\|_{HS} = \|T\|_{HS}`. -/
 theorem hilbertSchmidtNorm_isometry_comp (U : F →L[𝕜] G) (hU : ∀ x, ‖U x‖ = ‖x‖)
     (T : E →L[𝕜] F) :
     (U ∘L T).hilbertSchmidtNorm = T.hilbertSchmidtNorm := by
@@ -74,8 +81,9 @@ theorem hilbertSchmidtNorm_isometry_comp (U : F →L[𝕜] G) (hU : ∀ x, ‖U 
   rw [hilbertSchmidtNorm_eq_sqrt _ b, hilbertSchmidtNorm_eq_sqrt _ b,
     hilbertSchmidtEnergy_isometry_comp U hU]
 
-/-- **Right coisometric invariance of the energy.** If the adjoint of `V` preserves norms, then
-`E_b(T V) = E_c(T)`, where `b` and `c` are Hilbert bases of the sources of `V` and `T`. -/
+/-- *Right coisometric invariance of the energy.* If the adjoint of {lean}`V` preserves norms, then
+$`E_b(T V) = E_c(T)`, where {lean}`b` and {lean}`c` are Hilbert bases of the sources of {lean}`V`
+and {lean}`T`. -/
 theorem hilbertSchmidtEnergy_comp_coisometry (T : F →L[𝕜] G) (V : E →L[𝕜] F)
     (hV : ∀ x, ‖adjoint V x‖ = ‖x‖) (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis ι' 𝕜 F) :
     (T ∘L V).hilbertSchmidtEnergy b = T.hilbertSchmidtEnergy c := by
@@ -86,8 +94,8 @@ theorem hilbertSchmidtEnergy_comp_coisometry (T : F →L[𝕜] G) (V : E →L[�
   rw [← hilbertSchmidtEnergy_adjoint _ b d, ← hilbertSchmidtEnergy_adjoint _ c d, adjoint_comp,
     hilbertSchmidtEnergy_isometry_comp _ hV]
 
-/-- **Right coisometric invariance of the Hilbert–Schmidt norm.** If the adjoint of `V` preserves
-norms, then `‖T V‖_HS = ‖T‖_HS`. -/
+/-- *Right coisometric invariance of the Hilbert–Schmidt norm.* If the adjoint of {lean}`V`
+preserves norms, then $`\|T V\|_{HS} = \|T\|_{HS}`. -/
 theorem hilbertSchmidtNorm_comp_coisometry (T : F →L[𝕜] G) (V : E →L[𝕜] F)
     (hV : ∀ x, ‖adjoint V x‖ = ‖x‖) :
     (T ∘L V).hilbertSchmidtNorm = T.hilbertSchmidtNorm := by
@@ -97,9 +105,9 @@ theorem hilbertSchmidtNorm_comp_coisometry (T : F →L[𝕜] G) (V : E →L[𝕜
     hilbertSchmidtEnergy_comp_coisometry T V hV b c]
 
 omit [CompleteSpace F] in
-/-- **Compression to a subspace.** For a complete subspace `U` of the source, composing with the
-orthogonal projection onto `U` gives the Hilbert–Schmidt norm of the restriction of `T` to `U`:
-`‖T ∘ pr_U‖_HS = ‖T ∘ ι_U‖_HS`. -/
+/-- *Compression to a subspace.* For a complete subspace {lean}`U` of the source, composing with the
+orthogonal projection onto {lean}`U` gives the Hilbert–Schmidt norm of the restriction of {lean}`T`
+to {lean}`U`: $`\|T \circ pr_U\|_{HS} = \|T \circ \iota_U\|_{HS}`. -/
 theorem hilbertSchmidtNorm_comp_starProjection (T : E →L[𝕜] F) (U : Submodule 𝕜 E)
     [CompleteSpace U] :
     (T ∘L U.starProjection).hilbertSchmidtNorm = (T ∘L U.subtypeL).hilbertSchmidtNorm := by
@@ -108,17 +116,17 @@ theorem hilbertSchmidtNorm_comp_starProjection (T : E →L[𝕜] F) (U : Submodu
   exact hilbertSchmidtNorm_comp_coisometry _ _ fun x ↦ by
     simp [Submodule.adjoint_orthogonalProjectionOnto]
 
-/-- **Two-sided isometric invariance of the energy.** If `U` and the adjoint of `V` preserve
-norms, then `E_b(U T V) = E_c(T)`. -/
+/-- *Two-sided isometric invariance of the energy.* If {lean}`U` and the adjoint of {lean}`V`
+preserve norms, then $`E_b(U T V) = E_c(T)`. -/
 theorem hilbertSchmidtEnergy_isometry_comp_coisometry (U : G →L[𝕜] H) (hU : ∀ x, ‖U x‖ = ‖x‖)
     (T : F →L[𝕜] G) (V : E →L[𝕜] F) (hV : ∀ x, ‖adjoint V x‖ = ‖x‖) (b : HilbertBasis ι 𝕜 E)
     (c : HilbertBasis ι' 𝕜 F) :
     (U ∘L T ∘L V).hilbertSchmidtEnergy b = T.hilbertSchmidtEnergy c := by
   rw [hilbertSchmidtEnergy_isometry_comp U hU, hilbertSchmidtEnergy_comp_coisometry T V hV b c]
 
-/-- **Two-sided isometric invariance of the Hilbert–Schmidt norm.** If `U` and the adjoint of `V`
-preserve norms, then `‖U T V‖_HS = ‖T‖_HS`. In particular the Hilbert–Schmidt norm is invariant
-under conjugation by unitaries. -/
+/-- *Two-sided isometric invariance of the Hilbert–Schmidt norm.* If {lean}`U` and the adjoint of
+{lean}`V` preserve norms, then $`\|U T V\|_{HS} = \|T\|_{HS}`. In particular the Hilbert–Schmidt
+norm is invariant under conjugation by unitaries. -/
 theorem hilbertSchmidtNorm_isometry_comp_coisometry (U : G →L[𝕜] H)
     (hU : ∀ x, ‖U x‖ = ‖x‖) (T : F →L[𝕜] G) (V : E →L[𝕜] F) (hV : ∀ x, ‖adjoint V x‖ = ‖x‖) :
     (U ∘L T ∘L V).hilbertSchmidtNorm = T.hilbertSchmidtNorm := by

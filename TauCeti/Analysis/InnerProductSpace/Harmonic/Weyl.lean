@@ -24,71 +24,78 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Convolution
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl's lemma
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
-let `Ω ⊆ E` be open. A function `u` locally integrable on `Ω` is **weakly harmonic** there
-(`TauCeti.WeaklyHarmonicOn`) if
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, and
+let $`\Omega \subseteq E` be open. A function $`u` locally integrable on $`\Omega` is *weakly
+harmonic* there ({forward}`TauCeti.WeaklyHarmonicOn`) if
 
-`∫ Δφ • u ∂μ = 0` for every test function `φ ∈ 𝓓(Ω)`,
+$`\int \Delta\varphi \cdot u \, d\mu = 0` for every test function
+$`\varphi \in \mathcal{D}(\Omega)`,
 
-that is, if its distributional Laplacian vanishes on `Ω`. Every harmonic function is weakly
-harmonic (`InnerProductSpace.HarmonicOnNhd.weaklyHarmonicOn`). **Weyl's lemma** is
-the converse for finite-dimensional real normed coefficient spaces: a weakly harmonic function
-agrees almost everywhere on `Ω` with a function harmonic on `Ω`, that is, twice continuously
-differentiable with vanishing Laplacian. No differentiability
-of `u` is assumed, so a locally integrable distributional solution of `Δu = 0` is, after
-modification on a null set, a classical one.
+that is, if its distributional Laplacian vanishes on $`\Omega`. Every harmonic function is weakly
+harmonic ({forward}`InnerProductSpace.HarmonicOnNhd.weaklyHarmonicOn`). *Weyl's lemma* is the
+converse for finite-dimensional real normed coefficient spaces: a weakly harmonic function agrees
+almost everywhere on $`\Omega` with a function harmonic on $`\Omega`, that is, twice continuously
+differentiable with vanishing Laplacian. No differentiability of $`u` is assumed, so a locally
+integrable distributional solution of $`\Delta u = 0` is, after modification on a null set, a
+classical one.
 
-For a function continuous on `Ω` no modification is needed, and harmonicity on `Ω` is equivalent
-to weak harmonicity there (`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`).
+For a function continuous on $`\Omega` no modification is needed, and harmonicity on $`\Omega` is
+equivalent to weak harmonicity there ({forward}`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`).
 
 ## The argument
 
-Fix a closed ball `closedBall x (3R) ⊆ Ω`, let `f` be `u` cut off to it, and mollify:
-`uₙ = ρₙ ⋆ f` with `ρₙ` a normalized smooth bump of radius `rₙ → 0`, `rₙ ≤ R`. Each `uₙ` is
-smooth, and on `ball x (2R)` its Laplacian is `∫ Δρₙ(y - t) u(t) dt`, the pairing of `u` with the
-Laplacian of the test function `t ↦ ρₙ(y - t)`, so it vanishes: `uₙ` is harmonic there. By the
-mean-value property, `uₙ y` is the average of `uₙ` over `ball y R` for `y ∈ ball x R`, so
+Fix a closed ball $`\operatorname{closedBall}(x, 3R) \subseteq \Omega`, let $`f` be $`u` cut off to
+it, and mollify: $`u_n = \rho_n \star f` with $`\rho_n` a normalized smooth bump of radius
+$`r_n \to 0`, $`r_n \le R`. Each $`u_n` is smooth, and on $`\operatorname{ball}(x, 2R)` its
+Laplacian is $`\int \Delta\rho_n(y - t)\, u(t)\, dt`, the pairing of $`u` with the Laplacian of the
+test function $`t \mapsto \rho_n(y - t)`, so it vanishes: $`u_n` is harmonic there. By the
+mean-value property, $`u_n y` is the average of $`u_n` over $`\operatorname{ball}(y, R)` for
+$`y \in \operatorname{ball}(x, R)`, so
 
-`|uₙ y - ⨍_{ball y R} f| ≤ ‖uₙ - f‖_{L¹} / μ(ball 0 R)`,
+$`\left|u_n(y) - \unicode{x2A0F}_{\operatorname{ball}(y, R)} f\right| \le \|u_n - f\|_{L^1} / \mu(\operatorname{ball}(0, R))`,
 
-and `uₙ → f` in `L¹` makes the convergence of `uₙ` to `y ↦ ⨍_{ball y R} f` uniform on `ball x R`.
-A locally uniform limit of harmonic functions is harmonic, and since also `uₙ → f` almost
-everywhere (Lebesgue differentiation), this limit is a harmonic function equal to `u` almost
-everywhere on `ball x R`.
+and $`u_n \to f` in $`L^1` makes the convergence of $`u_n` to
+$`y \mapsto \unicode{x2A0F}_{\operatorname{ball}(y, R)} f` uniform on $`\operatorname{ball}(x, R)`.
+A locally uniform limit of harmonic functions is harmonic, and since also $`u_n \to f` almost
+everywhere (Lebesgue differentiation), this limit is a harmonic function equal to $`u` almost
+everywhere on $`\operatorname{ball}(x, R)`.
 
-For real-valued functions, these local harmonic representatives are glued by the limit of the
-ball averages of `u`: near each point, the average of `u` over every small ball about `y` equals
-the value at `y` of the
-local representative, by its mean-value property. This defines a single function, harmonic on `Ω`
-and equal to `u` almost everywhere on `Ω`. For finite-dimensional coefficients, apply the scalar
-result to each continuous coordinate functional and reconstruct by a finite sum.
+For real-valued functions, these local harmonic representatives are glued by the limit of the ball
+averages of $`u`: near each point, the average of $`u` over every small ball about $`y` equals the
+value at $`y` of the local representative, by its mean-value property. This defines a single
+function, harmonic on $`\Omega` and equal to $`u` almost everywhere on $`\Omega`. For
+finite-dimensional coefficients, apply the scalar result to each continuous coordinate functional
+and reconstruct by a finite sum.
 
 ## Main declarations
 
-* `TauCeti.WeaklyHarmonicOn`: weak harmonicity on an open set.
-* `TauCeti.WeaklyHarmonicOn.mono`, `TauCeti.WeaklyHarmonicOn.congr_ae`,
-  `TauCeti.WeaklyHarmonicOn.add`, …: weak harmonicity is local, depends only on the a.e. class of
-  the function on `Ω`, and is closed under the linear operations.
-* `TauCeti.WeaklyHarmonicOn.clm_comp`: continuous linear maps preserve weak harmonicity.
-* `TauCeti.weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq`: two functions with the same
+* {forward}`TauCeti.WeaklyHarmonicOn`: weak harmonicity on an open set.
+* {forward}`TauCeti.WeaklyHarmonicOn.mono`, {forward}`TauCeti.WeaklyHarmonicOn.congr_ae`,
+  {forward}`TauCeti.WeaklyHarmonicOn.add`, …: weak harmonicity is local, depends only on the a.e.
+  class of the function on $`\Omega`, and is closed under the linear operations.
+* {forward}`TauCeti.WeaklyHarmonicOn.clm_comp`: continuous linear maps preserve weak harmonicity.
+* {forward}`TauCeti.weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq`: two functions with the same
   distributional Laplacian differ by a weakly harmonic function.
-* `TauCeti.HasWeakLineDerivOn.weaklyHarmonicOn`,
-  `TauCeti.HasWeakFDerivOn.weaklyHarmonicOn`: weak derivatives of weakly harmonic functions
+* {forward}`TauCeti.HasWeakLineDerivOn.weaklyHarmonicOn`,
+  {forward}`TauCeti.HasWeakFDerivOn.weaklyHarmonicOn`: weak derivatives of weakly harmonic functions
   are weakly harmonic.
-* `TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`: **Weyl's lemma**.
-* `TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`: a continuous function is harmonic on `Ω` if and
-  only if it is weakly harmonic there.
+* {forward}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`: *Weyl's lemma*.
+* {forward}`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`: a continuous function is harmonic on
+  $`\Omega` if and only if it is weakly harmonic there.
 
 ## References
 
-* H. Weyl, *The method of orthogonal projection in potential theory*, Duke Math. J. **7** (1940),
+* H. Weyl, _The method of orthogonal projection in potential theory_, Duke Math. J. *7* (1940),
   411–444.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 4.4.1.
-* G. B. Folland, *Introduction to Partial Differential Equations*, 2nd ed., Corollary 2.20.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 4.4.1.
+* G. B. Folland, _Introduction to Partial Differential Equations_, 2nd ed., Corollary 2.20.
 -/
 
 public section
@@ -103,38 +110,41 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] {μ : Measure E} {Ω : Opens E} {F : Type*} [NormedAddCommGroup F]
   [NormedSpace ℝ F] {w : E → F}
 
-/-- `WeaklyHarmonicOn μ Ω u` says that `u` is **weakly harmonic** on the open set `Ω`: it is
-locally integrable on `Ω` and its distributional Laplacian vanishes there, that is,
-`∫ Δφ • u ∂μ = 0` for every test function `φ ∈ 𝓓(Ω)`.
+/-- {lean}`WeaklyHarmonicOn μ Ω u` says that {lean}`u` is *weakly harmonic* on the open set
+{lean}`Ω`: it is locally integrable on {lean}`Ω` and its distributional Laplacian vanishes there,
+that is, $`\int \Delta\varphi \cdot u \, d\mu = 0` for every test function
+$`\varphi \in \mathcal{D}(\Omega)`.
 
-Local integrability is part of the definition because `MeasureTheory.integral` is `0` on a
+Local integrability is part of the definition because {name}`MeasureTheory.integral` is $`0` on a
 non-integrable function, so without it the identity would hold for junk reasons. -/
 def WeaklyHarmonicOn (μ : Measure E) (Ω : Opens E) (u : E → F) : Prop :=
   LocallyIntegrableOn u Ω μ ∧ ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = 0
 
-/-- The constructor-and-eliminator form of `WeaklyHarmonicOn`. The definition is sealed by the
+/-- The constructor-and-eliminator form of {name}`WeaklyHarmonicOn`. The definition is sealed by the
 module system, so downstream modules use this theorem rather than unfolding it. -/
 theorem weaklyHarmonicOn_iff :
     WeaklyHarmonicOn μ Ω w ↔
       LocallyIntegrableOn w Ω μ ∧ ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • w x ∂μ = 0 :=
   Iff.rfl
 
-/-- A weakly harmonic function on `Ω` is locally integrable on `Ω`. -/
+/-- A weakly harmonic function on {lean}`Ω` is locally integrable on {lean}`Ω`. -/
 theorem WeaklyHarmonicOn.locallyIntegrableOn (h : WeaklyHarmonicOn μ Ω w) :
     LocallyIntegrableOn w Ω μ := h.1
 
-/-- The identity defining weak harmonicity: `∫ Δφ • w ∂μ = 0` for every test function on `Ω`. -/
+/-- The identity defining weak harmonicity: $`\int \Delta\varphi \cdot w \, d\mu = 0` for every test
+function on {lean}`Ω`.
+-/
 theorem WeaklyHarmonicOn.integral_laplacian_smul_eq_zero (h : WeaklyHarmonicOn μ Ω w)
     (φ : 𝓓(Ω, ℝ)) : ∫ x, Δ (φ : E → ℝ) x • w x ∂μ = 0 := h.2 φ
 
-/-- A weakly harmonic function on `Ω` is weakly harmonic on every smaller open set: weak
+/-- A weakly harmonic function on {lean}`Ω` is weakly harmonic on every smaller open set: weak
 harmonicity is a local notion. -/
 theorem WeaklyHarmonicOn.mono {Ω' : Opens E} (h : WeaklyHarmonicOn μ Ω w) (hΩ : Ω' ≤ Ω) :
     WeaklyHarmonicOn μ Ω' w :=
   ⟨h.locallyIntegrableOn.mono_set hΩ, fun φ ↦ h.integral_laplacian_smul_eq_zero
     ⟨φ, φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset.trans hΩ⟩⟩
 
-/-- The zero function is weakly harmonic, for every `μ`. -/
+/-- The zero function is weakly harmonic, for every {lean}`μ`. -/
 @[simp]
 theorem weaklyHarmonicOn_zero : WeaklyHarmonicOn μ Ω (0 : E → F) :=
   ⟨locallyIntegrableOn_zero, fun _ ↦ by simp⟩
@@ -152,9 +162,10 @@ theorem WeaklyHarmonicOn.const_smul (h : WeaklyHarmonicOn μ Ω w) (c : ℝ) :
     simp only [Pi.smul_apply, smul_comm _ c, integral_smul, h.integral_laplacian_smul_eq_zero φ,
       smul_zero]⟩
 
-/-- **Weak derivatives of weakly harmonic functions are weakly harmonic.** If `w` is weakly
-harmonic on `Ω` and `w'` is a weak derivative of `w` in the direction `v` on `Ω`, then `w'` is
-weakly harmonic on `Ω`: the Laplacian commutes with `∂_v` on test functions. -/
+/-- *Weak derivatives of weakly harmonic functions are weakly harmonic.* If {lean}`w` is weakly
+harmonic on {lean}`Ω` and {lean}`w'` is a weak derivative of {lean}`w` in the direction {lean}`v` on
+{lean}`Ω`, then {lean}`w'` is weakly harmonic on {lean}`Ω`: the Laplacian commutes with
+$`\partial_v` on test functions. -/
 theorem HasWeakLineDerivOn.weaklyHarmonicOn {w' : E → F} {v : E}
     (h : HasWeakLineDerivOn μ Ω w w' v) (hw : WeaklyHarmonicOn μ Ω w) :
     WeaklyHarmonicOn μ Ω w' := by
@@ -183,8 +194,8 @@ theorem HasWeakFDerivOn.weaklyHarmonicOn {W : E → E →L[ℝ] F}
   exact (h.hasWeakLineDerivOn v).weaklyHarmonicOn hw |>.integral_laplacian_smul_eq_zero φ
 
 omit [OpensMeasurableSpace E] in
-/-- Replacing `w` by a function agreeing with it almost everywhere on `Ω` preserves weak
-harmonicity: only the restriction of `w` to `Ω` is seen. -/
+/-- Replacing {lean}`w` by a function agreeing with it almost everywhere on {lean}`Ω` preserves weak
+harmonicity: only the restriction of {lean}`w` to {lean}`Ω` is seen. -/
 theorem WeaklyHarmonicOn.congr_ae {w' : E → F} (h : WeaklyHarmonicOn μ Ω w)
     (hw : w =ᵐ[μ.restrict Ω] w') : WeaklyHarmonicOn μ Ω w' := by
   refine ⟨h.locallyIntegrableOn.congr hw, fun φ ↦ ?_⟩
@@ -211,8 +222,8 @@ theorem WeaklyHarmonicOn.sub {w₁ w₂ : E → F} (h₁ : WeaklyHarmonicOn μ �
     (h₂ : WeaklyHarmonicOn μ Ω w₂) : WeaklyHarmonicOn μ Ω (w₁ - w₂) := by
   simpa [sub_eq_add_neg] using h₁.add h₂.neg
 
-/-- Two functions locally integrable on `Ω` with the same distributional Laplacian on `Ω` differ
-by a weakly harmonic function. -/
+/-- Two functions locally integrable on {lean}`Ω` with the same distributional Laplacian on
+{lean}`Ω` differ by a weakly harmonic function. -/
 theorem weaklyHarmonicOn_sub_of_integral_laplacian_smul_eq {w₁ w₂ : E → F}
     (h₁ : LocallyIntegrableOn w₁ Ω μ) (h₂ : LocallyIntegrableOn w₂ Ω μ)
     (h : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • w₁ x ∂μ = ∫ x, Δ (φ : E → ℝ) x • w₂ x ∂μ) :
@@ -234,7 +245,7 @@ end OpensMeasurable
 
 variable [BorelSpace E] [μ.IsAddHaarMeasure]
 
-/-- **A harmonic function is weakly harmonic.** -/
+/-- *A harmonic function is weakly harmonic.* -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.weaklyHarmonicOn
     (h : HarmonicOnNhd w Ω) : WeaklyHarmonicOn μ Ω w :=
   ⟨h.contDiffOn.continuousOn.locallyIntegrableOn Ω.isOpen.measurableSet,
@@ -242,10 +253,12 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.weaklyHarmonicOn
 
 variable {u : E → ℝ}
 
-/-- The Laplacian of a mollification of `u` vanishes at `y` when `u` is weakly harmonic on `Ω`:
-if the closed ball of radius `φ.rOut` about `y` lies in `Ω` and `f` agrees with `u` there, then
-`Δ (ρ ⋆ f) y = ∫ Δρ(y - t) f(t) dt` is the pairing of `u` with the Laplacian of the test function
-`t ↦ ρ(y - t)` on `Ω`, where `ρ` is the normalized bump `φ.normed μ`. -/
+/-- The Laplacian of a mollification of {lean}`u` vanishes at {lean}`y` when {lean}`u` is weakly
+harmonic on {lean}`Ω`: if the closed ball of radius {lean}`φ.rOut` about {lean}`y` lies in {lean}`Ω`
+and {lean}`f` agrees with {lean}`u` there, then
+$`\Delta(\rho \star f)(y) = \int \Delta\rho(y - t)\, f(t)\, dt` is the pairing of {lean}`u` with the
+Laplacian of the test function $`t \mapsto \rho(y - t)` on {lean}`Ω`, where $`\rho` is the
+normalized bump {lean}`φ.normed μ`. -/
 private theorem laplacian_normed_convolution_eq_zero
     (hΔ : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = 0) (φ : ContDiffBump (0 : E))
     {f : E → ℝ} (hf : Integrable f μ) {y : E} (hyΩ : closedBall y φ.rOut ⊆ Ω)
@@ -272,9 +285,10 @@ private theorem laplacian_normed_convolution_eq_zero
       exact mem_closedBall'.2 h'
     rw [hρ0, zero_mul, zero_mul]
 
-/-- A mollification of `u` is harmonic on every open set `s` whose points `y` have
-`closedBall y φ.rOut ⊆ Ω`, provided the mollified function `f` agrees with `u` on those balls and
-`u` is weakly harmonic on `Ω`. -/
+/-- A mollification of {lean}`u` is harmonic on every open set {lean}`s` whose points $`y` have
+$`\operatorname{closedBall}(y, r) \subseteq \Omega` for $`r` = {lean}`φ.rOut`, provided the
+mollified function {lean}`f` agrees with {lean}`u` on those balls and {lean}`u` is weakly harmonic
+on {lean}`Ω`. -/
 private theorem harmonicOnNhd_normed_convolution
     (hΔ : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = 0) (φ : ContDiffBump (0 : E))
     {f : E → ℝ} (hf : Integrable f μ) {s : Set E} (hs : IsOpen s)
@@ -285,9 +299,9 @@ private theorem harmonicOnNhd_normed_convolution
     eventually_of_mem (hs.mem_nhds hy) fun z hz ↦
       laplacian_normed_convolution_eq_zero hΔ φ hf (hsΩ z hz) (hfu z hz)⟩
 
-/-- The mean-value property turns `L¹` closeness into uniform closeness: if `U` is harmonic near
-`closedBall y R`, then `U y` differs from the average of `f` over `ball y R` by at most
-`‖U - f‖₁ / μ(ball 0 R)`. -/
+/-- The mean-value property turns $`L^1` closeness into uniform closeness: if {lean}`U` is harmonic
+near {lean}`closedBall y R`, then {lean}`U y` differs from the average of {lean}`f` over
+{lean}`ball y R` by at most $`\|U - f\|_1 / \mu(\operatorname{ball}(0, R))`. -/
 private theorem dist_setAverage_ball_le_of_harmonicOnNhd {U f : E → ℝ} {y : E} {R : ℝ}
     (hR : 0 < R) (hU : HarmonicOnNhd U (closedBall y R)) (hf : Integrable f μ)
     (hUf : Integrable (U - f) μ) :
@@ -308,9 +322,9 @@ private theorem dist_setAverage_ball_le_of_harmonicOnNhd {U f : E → ℝ} {y : 
         rw [eLpNorm_one_eq_lintegral_eNorm hUf.aestronglyMeasurable]
         exact integral_norm_eq_lintegral_eNorm hUf.aestronglyMeasurable
 
-/-- **Weyl's lemma near a point.** If `u` is weakly harmonic on `Ω` and
-`closedBall x (3 * R) ⊆ Ω`, then `u` agrees almost everywhere on `ball x R` with a function
-harmonic on `ball x R`. -/
+/-- *Weyl's lemma near a point.* If {lean}`u` is weakly harmonic on {lean}`Ω` and
+{lean}`closedBall x (3 * R) ⊆ Ω`, then {lean}`u` agrees almost everywhere on {lean}`ball x R` with a
+function harmonic on {lean}`ball x R`. -/
 private theorem exists_harmonicOnNhd_ball_ae_eq (hu : LocallyIntegrableOn u Ω μ)
     (hΔ : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = 0) {x : E} {R : ℝ} (hR : 0 < R)
     (hxΩ : closedBall x (3 * R) ⊆ Ω) :
@@ -363,9 +377,10 @@ private theorem exists_harmonicOnNhd_ball_ae_eq (hu : LocallyIntegrableOn u Ω �
   rw [← indicator_of_mem hyK u]
   exact tendsto_nhds_unique hy (hunif.tendsto_at hyx)
 
-/-- **Weyl's lemma.** Let `u` be weakly harmonic on the open set `Ω`: locally integrable there,
-with `∫ Δφ • u ∂μ = 0` for every test function `φ ∈ 𝓓(Ω)`. Then `u` agrees almost everywhere on
-`Ω` with a function harmonic on `Ω`. -/
+/-- *Weyl's lemma.* Let {lean}`u` be weakly harmonic on the open set {lean}`Ω`: locally integrable
+there, with $`\int \Delta\varphi \cdot u \, d\mu = 0` for every test function
+$`\varphi \in \mathcal{D}(\Omega)`. Then {lean}`u` agrees almost everywhere on {lean}`Ω` with a
+function harmonic on {lean}`Ω`. -/
 private theorem exists_harmonicOnNhd_ae_eq_real (hw : WeaklyHarmonicOn μ Ω u) :
     ∃ v : E → ℝ, HarmonicOnNhd v Ω ∧ u =ᵐ[μ.restrict Ω] v := by
   obtain ⟨hu, hΔ⟩ := hw
@@ -410,7 +425,7 @@ private theorem exists_harmonicOnNhd_ae_eq_real (hw : WeaklyHarmonicOn μ Ω u) 
     refine Classical.not_imp.2 ⟨ball_subset_ball (half_le_self (hR x hxΩ).le) hyB, ?_⟩
     rwa [← hv x hxΩ hyB]
 
-/-- **Weyl's lemma with finite-dimensional coefficients.** A weakly harmonic function with
+/-- *Weyl's lemma with finite-dimensional coefficients.* A weakly harmonic function with
 values in a finite-dimensional real normed space agrees almost everywhere with a function
 harmonic on the same open set. No differentiability of the original function is assumed. -/
 theorem WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq [FiniteDimensional ℝ F]
@@ -429,9 +444,10 @@ theorem WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq [FiniteDimensional ℝ F]
   conv_lhs => rw [← b.sum_repr (w x)]
   exact Finset.sum_congr rfl fun i _ => by rw [hx i]
 
-/-- **Weyl's lemma for continuous functions.** A function continuous on the open set `Ω` is
-harmonic on `Ω` if and only if it is weakly harmonic there: `∫ Δφ • u ∂μ = 0` for every test
-function `φ ∈ 𝓓(Ω)`. -/
+/-- *Weyl's lemma for continuous functions.* A function continuous on the open set {lean}`Ω` is
+harmonic on {lean}`Ω` if and only if it is weakly harmonic there:
+$`\int \Delta\varphi \cdot u \, d\mu = 0` for every test function
+$`\varphi \in \mathcal{D}(\Omega)`. -/
 theorem harmonicOnNhd_iff_weaklyHarmonicOn [FiniteDimensional ℝ F] (hu : ContinuousOn w Ω) :
     HarmonicOnNhd w Ω ↔ WeaklyHarmonicOn μ Ω w := by
   refine ⟨HarmonicOnNhd.weaklyHarmonicOn, fun hw ↦ ?_⟩

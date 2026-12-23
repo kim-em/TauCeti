@@ -9,70 +9,76 @@ public import TauCeti.Analysis.InnerProductSpace.OrientedJacobian
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Least
 import TauCeti.Algebra.Module.LinearMap.Defs
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outer and inner distortion of a linear map
 
-Let `V` and `W` be oriented real inner product spaces of the same finite dimension `n`, with
-orientations `oV` and `oW`, and let `A : V →ₗ[ℝ] W` be linear, with operator norm `‖A‖`, minimal
-stretch `ℓ(A)` (`LinearMap.minimalStretch`) and oriented Jacobian `J(A)`
-(`Orientation.orientedJacobian`). The **outer distortion** `q_O(A) ∈ [0, ∞]` and the **inner
-distortion** `q_I(A) ∈ [0, ∞)` are
+Let $`V` and $`W` be oriented real inner product spaces of the same finite dimension $`n`, with
+orientations $`o_V` and $`o_W`, and let $`A : V \to W` be linear, with operator norm $`\|A\|`,
+minimal stretch $`\ell(A)` ({name}`LinearMap.minimalStretch`) and oriented Jacobian $`J(A)`
+({name}`Orientation.orientedJacobian`). The _outer distortion_ $`q_O(A) \in [0, \infty]` and the
+_inner distortion_ $`q_I(A) \in [0, \infty)` are
 
-    q_O(A) = ‖A‖ⁿ / J(A)   if J(A) > 0,     q_O(A) = 0   if A = 0 and J(A) ≤ 0,
-    q_O(A) = ∞             if A ≠ 0 and J(A) ≤ 0;
-    q_I(A) = J(A) / ℓ(A)ⁿ  if J(A) > 0,     q_I(A) = 0   if J(A) ≤ 0.
+$$`q_O(A) = \begin{cases} \|A\|^n / J(A) & \text{if } J(A) > 0, \\ 0 & \text{if } A = 0 \text{ and } J(A) \le 0, \\ \infty & \text{if } A \ne 0 \text{ and } J(A) \le 0; \end{cases} \qquad q_I(A) = \begin{cases} J(A) / \ell(A)^n & \text{if } J(A) > 0, \\ 0 & \text{if } J(A) \le 0. \end{cases}`
 
 They are the pointwise quotients whose essential suprema are the outer and inner dilatations of a
-quasiregular map. In positive dimension `J(0) = 0`, so `q_O(0) = 0`: the quotient `0 / 0` counts
-as `0`, which makes constant maps `1`-quasiregular. An orientation-reversing or singular nonzero
-map has `q_O = ∞` and `q_I = 0`; for instance the reflection `diag(-1, 1)` of `ℝ²` has
-`‖R‖² / J(R) = -1`, while `q_O(R) = ∞`.
+quasiregular map. In positive dimension $`J(0) = 0`, so $`q_O(0) = 0`: the quotient $`0 / 0`
+counts as $`0`, which makes constant maps $`1`-quasiregular. An orientation-reversing or singular
+nonzero map has $`q_O = \infty` and $`q_I = 0`; for instance the reflection
+$`R = \operatorname{diag}(-1, 1)` of $`\mathbb{R}^2` has $`\|R\|^2 / J(R) = -1`, while
+$`q_O(R) = \infty`.
 
-When `J(A) > 0` all singular values `σ₁ ≥ ⋯ ≥ σₙ` of `A` are positive, `J(A) = σ₁ ⋯ σₙ`, and
+When $`J(A) > 0` all singular values $`\sigma_1 \ge \cdots \ge \sigma_n` of $`A` are positive,
+$`J(A) = \sigma_1 \cdots \sigma_n`, and
 
-    q_O(A) = σ₁ⁿ / (σ₁ ⋯ σₙ),     q_I(A) = (σ₁ ⋯ σₙ) / σₙⁿ,
+$$`q_O(A) = \frac{\sigma_1^n}{\sigma_1 \cdots \sigma_n}, \qquad q_I(A) = \frac{\sigma_1 \cdots \sigma_n}{\sigma_n^n},`
 
-both at least `σ₁ / σₙ = ‖A‖ / ℓ(A) ≥ 1`.
+both at least $`\sigma_1 / \sigma_n = \|A\| / \ell(A) \ge 1`.
 
 ## Main declarations
 
-* `Orientation.outerDistortion`, `Orientation.innerDistortion`: `q_O(A)` and `q_I(A)`.
-* `Orientation.outerDistortion_eq_top_iff`, `Orientation.outerDistortion_eq_zero_iff`: when
-  `q_O(A)` is infinite or zero.
-* `Orientation.innerDistortion_eq_zero_iff`, `Orientation.innerDistortion_pos_iff`: `q_I(A)`
-  vanishes exactly when `J(A) ≤ 0`.
-* `Orientation.outerDistortion_eq_ofReal_prod_singularValues`,
-  `Orientation.innerDistortion_eq_prod_singularValues`: the singular-value formulas.
-* `Orientation.ofReal_norm_div_minimalStretch_le_outerDistortion`,
-  `Orientation.norm_div_minimalStretch_le_innerDistortion`: the outer distortion is always at
-  least `‖A‖ / ℓ(A)`, and so is the inner distortion when `J(A) > 0`.
-* `Orientation.one_le_outerDistortion`, `Orientation.one_le_innerDistortion`: both distortions are
-  at least `1` when `J(A) > 0`.
-* `Orientation.outerDistortion_linearIsometry_comp`,
-  `Orientation.outerDistortion_comp_linearIsometryEquiv`, `Orientation.outerDistortion_smul`
-  and their inner analogues: invariance under orientation-preserving isometries on either side and
-  under scalars `c` with `cⁿ > 0`.
-* `Orientation.outerDistortion_smul_of_pow_neg`, `Orientation.innerDistortion_smul_of_pow_neg`:
-  scaling a map with `J(A) ≥ 0` by `c` with `cⁿ < 0` (a negative scalar in odd dimension) makes
-  `q_I = 0`, and also makes `q_O = ∞` when `A ≠ 0`.
-* `Orientation.outerDistortion_neg_neg`, `Orientation.innerDistortion_neg_neg`: reversing both
-  orientations changes neither distortion.
-* `Orientation.outerDistortion_id`: the identity has outer distortion `1`.
-* `Orientation.outerDistortion_linearIsometry`, `Orientation.outerDistortion_smul_linearIsometry`:
-  a linear isometry `U` of oriented Jacobian `1`, and any multiple `c • U` with `cⁿ > 0`, has outer
-  distortion `1`.
-* `Orientation.outerDistortion_linearIsometryEquiv`,
-  `Orientation.outerDistortion_linearIsometryEquiv_of_neg`: an isometric isomorphism has outer
-  distortion `1` if it preserves orientation, and (in positive dimension) `∞` if it reverses
-  orientation.
-* `Orientation.innerDistortion_linearIsometryEquiv`,
-  `Orientation.innerDistortion_smul_linearIsometryEquiv`: an orientation-preserving isometric
-  isomorphism `U`, and any multiple `c • U` with `cⁿ > 0`, has inner distortion `1`.
+* {forward}`Orientation.outerDistortion`, {forward}`Orientation.innerDistortion`: $`q_O(A)` and
+  $`q_I(A)`.
+* {forward}`Orientation.outerDistortion_eq_top_iff`,
+  {forward}`Orientation.outerDistortion_eq_zero_iff`: when $`q_O(A)` is infinite or zero.
+* {forward}`Orientation.innerDistortion_eq_zero_iff`,
+  {forward}`Orientation.innerDistortion_pos_iff`: $`q_I(A)` vanishes exactly when $`J(A) \le 0`.
+* {forward}`Orientation.outerDistortion_eq_ofReal_prod_singularValues`,
+  {forward}`Orientation.innerDistortion_eq_prod_singularValues`: the singular-value formulas.
+* {forward}`Orientation.ofReal_norm_div_minimalStretch_le_outerDistortion`,
+  {forward}`Orientation.norm_div_minimalStretch_le_innerDistortion`: the outer distortion is always
+  at least $`\|A\| / \ell(A)`, and so is the inner distortion when $`J(A) > 0`.
+* {forward}`Orientation.one_le_outerDistortion`, {forward}`Orientation.one_le_innerDistortion`: both
+  distortions are at least $`1` when $`J(A) > 0`.
+* {forward}`Orientation.outerDistortion_linearIsometry_comp`,
+  {forward}`Orientation.outerDistortion_comp_linearIsometryEquiv`,
+  {forward}`Orientation.outerDistortion_smul` and their inner analogues: invariance under
+  orientation-preserving isometries on either side and under scalars $`c` with $`c^n > 0`.
+* {forward}`Orientation.outerDistortion_smul_of_pow_neg`,
+  {forward}`Orientation.innerDistortion_smul_of_pow_neg`: scaling a map with $`J(A) \ge 0` by $`c`
+  with $`c^n < 0` (a negative scalar in odd dimension) makes $`q_I = 0`, and also makes
+  $`q_O = \infty` when $`A \ne 0`.
+* {forward}`Orientation.outerDistortion_neg_neg`, {forward}`Orientation.innerDistortion_neg_neg`:
+  reversing both orientations changes neither distortion.
+* {forward}`Orientation.outerDistortion_id`: the identity has outer distortion $`1`.
+* {forward}`Orientation.outerDistortion_linearIsometry`,
+  {forward}`Orientation.outerDistortion_smul_linearIsometry`: a linear isometry $`U` of oriented
+  Jacobian $`1`, and any multiple $`c \cdot U` with $`c^n > 0`, has outer distortion $`1`.
+* {forward}`Orientation.outerDistortion_linearIsometryEquiv`,
+  {forward}`Orientation.outerDistortion_linearIsometryEquiv_of_neg`: an isometric isomorphism has
+  outer distortion $`1` if it preserves orientation, and (in positive dimension) $`\infty` if it
+  reverses orientation.
+* {forward}`Orientation.innerDistortion_linearIsometryEquiv`,
+  {forward}`Orientation.innerDistortion_smul_linearIsometryEquiv`: an orientation-preserving
+  isometric isomorphism $`U`, and any multiple $`c \cdot U` with $`c^n > 0`, has inner distortion
+  $`1`.
 
 ## References
 
-* O. Martio, S. Rickman and J. Väisälä, *Definitions for quasiregular mappings*, Ann. Acad. Sci.
+* O. Martio, S. Rickman and J. Väisälä, _Definitions for quasiregular mappings_, Ann. Acad. Sci.
   Fenn. Ser. A I 448 (1969), Section 2, (2.21)–(2.22).
 -/
 
@@ -90,10 +96,10 @@ variable {V W X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Finit
   [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   {n : ℕ} [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)] [Fact (finrank ℝ X = n)]
 
-/-- The **outer distortion** `q_O(A) ∈ [0, ∞]` of a linear map `A` between oriented real inner
-product spaces of the same dimension `n`: `‖A‖ⁿ / J(A)` when the oriented Jacobian `J(A)` is
-positive, `0` for the zero map when `J(A) ≤ 0` (in positive dimension this is every zero map), and
-`∞` for a nonzero map with `J(A) ≤ 0`. -/
+/-- The *outer distortion* $`q_O(A) \in [0, \infty]` of a linear map {lean}`A` between oriented real
+inner product spaces of the same dimension {lean}`n`: $`\|A\|^n / J(A)` when the oriented Jacobian
+$`J(A)` is positive, $`0` for the zero map when $`J(A) \le 0` (in positive dimension this is every
+zero map), and $`\infty` for a nonzero map with $`J(A) \le 0`. -/
 def outerDistortion (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (A : V →ₗ[ℝ] W) : ℝ≥0∞ :=
   open Classical in
@@ -124,13 +130,13 @@ theorem outerDistortion_of_nonpos {A : V →ₗ[ℝ] W} (h : oV.orientedJacobian
     (hA : A ≠ 0) : oV.outerDistortion oW A = ⊤ := by
   simp [outerDistortion_def, h.not_gt, hA]
 
-/-- In positive dimension the zero map has outer distortion `0`. In dimension `0` and for
-orientations of the same sign it is `1` instead. -/
+/-- In positive dimension the zero map has outer distortion $`0`. In dimension $`0` and for
+orientations of the same sign it is $`1` instead. -/
 @[simp]
 theorem outerDistortion_zero (hn : 0 < n) : oV.outerDistortion oW 0 = 0 := by
   simp [outerDistortion_def, oV.orientedJacobian_zero_of_pos oW hn]
 
-/-- The zero map has outer distortion `0` when `J(0) ≤ 0`. -/
+/-- The zero map has outer distortion $`0` when $`J(0) \le 0`. -/
 theorem outerDistortion_zero_of_nonpos (h : oV.orientedJacobian oW (0 : V →ₗ[ℝ] W) ≤ 0) :
     oV.outerDistortion oW 0 = 0 := by
   simp [outerDistortion_def, h.not_gt]
@@ -139,7 +145,7 @@ theorem outerDistortion_ne_top_of_pos {A : V →ₗ[ℝ] W} (h : 0 < oV.oriented
     oV.outerDistortion oW A ≠ ⊤ := by
   simp [oV.outerDistortion_of_pos oW h]
 
-/-- The outer distortion is infinite exactly for the nonzero maps with `J(A) ≤ 0`. -/
+/-- The outer distortion is infinite exactly for the nonzero maps with $`J(A) \le 0`. -/
 theorem outerDistortion_eq_top_iff {A : V →ₗ[ℝ] W} :
     oV.outerDistortion oW A = ⊤ ↔ A ≠ 0 ∧ oV.orientedJacobian oW A ≤ 0 := by
   rw [outerDistortion_def]
@@ -179,8 +185,8 @@ theorem orientedJacobian_pos_of_outerDistortion_ne_zero_of_ne_top {A : V →ₗ[
     exact h0 (oV.outerDistortion_zero_of_nonpos oW (not_lt.mp hJ))
   · exact htop ((oV.outerDistortion_eq_top_iff oW).mpr ⟨hA, not_lt.mp hJ⟩)
 
-/-- When `J(A) > 0`, the outer distortion is at least `1`: Hadamard's inequality
-`J(A) ≤ ‖A‖ⁿ`. -/
+/-- When $`J(A) > 0`, the outer distortion is at least $`1`: Hadamard's inequality
+$`J(A) \le \|A\|^n`. -/
 theorem one_le_outerDistortion {A : V →ₗ[ℝ] W} (h : 0 < oV.orientedJacobian oW A) :
     1 ≤ oV.outerDistortion oW A := by
   rw [oV.outerDistortion_of_pos oW h, ENNReal.one_le_ofReal, one_le_div h]
@@ -196,9 +202,9 @@ theorem outerDistortion_neg_neg (A : V →ₗ[ℝ] W) :
 
 variable [FiniteDimensional ℝ W] [FiniteDimensional ℝ X]
 
-/-- The **inner distortion** `q_I(A) ∈ [0, ∞)` of a linear map `A` between oriented real inner
-product spaces of the same dimension `n`: `J(A) / ℓ(A)ⁿ` when the oriented Jacobian `J(A)` is
-positive, where `ℓ(A)` is the minimal stretch, and `0` otherwise. -/
+/-- The *inner distortion* $`q_I(A) \in [0, \infty)` of a linear map {lean}`A` between oriented real
+inner product spaces of the same dimension {lean}`n`: $`J(A) / \mathcal{l}(A)^n` when the oriented
+Jacobian $`J(A)` is positive, where $`\mathcal{l}(A)` is the minimal stretch, and $`0` otherwise. -/
 def innerDistortion (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (A : V →ₗ[ℝ] W) : ℝ :=
   if 0 < oV.orientedJacobian oW A then
@@ -227,7 +233,7 @@ theorem innerDistortion_of_nonpos {A : V →ₗ[ℝ] W} (h : oV.orientedJacobian
     oV.innerDistortion oW A = 0 := by
   simp [innerDistortion_def, h.not_gt]
 
-/-- In positive dimension the zero map has inner distortion `0`. -/
+/-- In positive dimension the zero map has inner distortion $`0`. -/
 @[simp]
 theorem innerDistortion_zero (hn : 0 < n) : oV.innerDistortion oW 0 = 0 :=
   oV.innerDistortion_of_nonpos oW (oV.orientedJacobian_zero_of_pos oW hn).le
@@ -240,7 +246,7 @@ theorem innerDistortion_nonneg (A : V →ₗ[ℝ] W) : 0 ≤ oV.innerDistortion 
 
 /-! ### Singular-value formulas and lower bounds -/
 
-/-- The outer distortion of a map with `J(A) > 0` is `σ₁ⁿ / (σ₁ ⋯ σₙ)`. -/
+/-- The outer distortion of a map with $`J(A) > 0` is $`\sigma_1^n / (\sigma_1 \cdots \sigma_n)`. -/
 theorem outerDistortion_eq_ofReal_prod_singularValues {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) :
     oV.outerDistortion oW A =
@@ -248,7 +254,7 @@ theorem outerDistortion_eq_ofReal_prod_singularValues {A : V →ₗ[ℝ] W}
   rw [oV.outerDistortion_of_pos oW h, A.norm_toContinuousLinearMap_eq_singularValues_zero,
     oV.orientedJacobian_eq_prod_singularValues_of_nonneg oW h.le]
 
-/-- The inner distortion of a map with `J(A) > 0` is `(σ₁ ⋯ σₙ) / σₙⁿ`. -/
+/-- The inner distortion of a map with $`J(A) > 0` is $`(\sigma_1 \cdots \sigma_n) / \sigma_n^n`. -/
 theorem innerDistortion_eq_prod_singularValues {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) :
     oV.innerDistortion oW A =
@@ -256,22 +262,23 @@ theorem innerDistortion_eq_prod_singularValues {A : V →ₗ[ℝ] W}
   rw [oV.innerDistortion_of_pos oW h, A.minimalStretch_def,
     oV.orientedJacobian_eq_prod_singularValues_of_nonneg oW h.le, (Fact.out : finrank ℝ V = n)]
 
-/-- When `J(A) ≠ 0` in positive dimension, the minimal stretch is positive. -/
+/-- When $`J(A) \ne 0` in positive dimension, the minimal stretch is positive. -/
 theorem minimalStretch_pos_of_orientedJacobian_ne_zero (hn : 0 < n) {A : V →ₗ[ℝ] W}
     (h : oV.orientedJacobian oW A ≠ 0) : 0 < A.minimalStretch :=
   A.minimalStretch_pos_of_normDet_ne_zero ((Fact.out : finrank ℝ V = n) ▸ hn)
     (oV.normDet_ne_zero_of_orientedJacobian_ne_zero oW h)
 
-/-- When `J(A) ≠ 0`, the power `ℓ(A)ⁿ` is positive (in dimension `0` it is `1`). -/
+/-- When $`J(A) \ne 0`, the power $`\mathcal{l}(A)^n` is positive (in dimension $`0` it is $`1`). -/
 theorem minimalStretch_pow_pos_of_orientedJacobian_ne_zero {A : V →ₗ[ℝ] W}
     (h : oV.orientedJacobian oW A ≠ 0) : 0 < A.minimalStretch ^ n := by
   rcases n.eq_zero_or_pos with rfl | hn
   · simp
   · exact pow_pos (oV.minimalStretch_pos_of_orientedJacobian_ne_zero oW hn h) n
 
-/-- In positive dimension, `‖A‖ ^ (n - 1) * ℓ(A)` bounds the oriented Jacobian from above:
-`σ₁ ⋯ σₙ ≤ σ₁ⁿ⁻¹ σₙ` (`LinearMap.normDet_le_norm_pow_mul_minimalStretch`). In dimension `0` the
-right side is `0` while `J(A) = ±1`. -/
+/-- In positive dimension, $`\|A\|^{n - 1} \cdot \mathcal{l}(A)` bounds the oriented Jacobian from
+above: $`\sigma_1 \cdots \sigma_n \le \sigma_1^{n-1} \sigma_n`
+({name}`LinearMap.normDet_le_norm_pow_mul_minimalStretch`). In dimension $`0` the right side is $`0`
+while $`J(A) = \pm1`. -/
 theorem orientedJacobian_le_norm_pow_mul_minimalStretch (hn : 0 < n) (A : V →ₗ[ℝ] W) :
     oV.orientedJacobian oW A ≤
       ‖LinearMap.toContinuousLinearMap A‖ ^ (n - 1) * A.minimalStretch := by
@@ -279,8 +286,9 @@ theorem orientedJacobian_le_norm_pow_mul_minimalStretch (hn : 0 < n) (A : V →�
   rw [(Fact.out : finrank ℝ V = n)] at hA
   exact (oV.orientedJacobian_le_normDet oW A).trans hA
 
-/-- When `J(A) ≥ 0`, `‖A‖ * ℓ(A) ^ (n - 1)` bounds the oriented Jacobian from below:
-`σ₁ σₙⁿ⁻¹ ≤ σ₁ ⋯ σₙ` (`LinearMap.norm_mul_minimalStretch_pow_le_normDet`). -/
+/-- When $`J(A) \ge 0`, $`\|A\| \cdot \mathcal{l}(A)^{n - 1}` bounds the oriented Jacobian from
+below: $`\sigma_1 \sigma_n^{n-1} \le \sigma_1 \cdots \sigma_n`
+({name}`LinearMap.norm_mul_minimalStretch_pow_le_normDet`). -/
 theorem norm_mul_minimalStretch_pow_le_orientedJacobian {A : V →ₗ[ℝ] W}
     (h : 0 ≤ oV.orientedJacobian oW A) :
     ‖LinearMap.toContinuousLinearMap A‖ * A.minimalStretch ^ (n - 1) ≤
@@ -288,8 +296,9 @@ theorem norm_mul_minimalStretch_pow_le_orientedJacobian {A : V →ₗ[ℝ] W}
   have hA := A.norm_mul_minimalStretch_pow_le_normDet
   rwa [(Fact.out : finrank ℝ V = n), ← oV.orientedJacobian_eq_normDet_of_nonneg oW h] at hA
 
-/-- The outer distortion is at least `‖A‖ / ℓ(A)`, which is `σ₁ / σₙ` when `J(A) > 0`. If
-`J(A) ≤ 0`, the bound is trivial: either `A = 0` and the left side vanishes, or `q_O(A) = ∞`. -/
+/-- The outer distortion is at least $`\|A\| / \mathcal{l}(A)`, which is $`\sigma_1 / \sigma_n` when
+$`J(A) > 0`. If $`J(A) \le 0`, the bound is trivial: either $`A = 0` and the left side vanishes, or
+$`q_O(A) = \infty`. -/
 theorem ofReal_norm_div_minimalStretch_le_outerDistortion (A : V →ₗ[ℝ] W) :
     ENNReal.ofReal (‖LinearMap.toContinuousLinearMap A‖ / A.minimalStretch) ≤
       oV.outerDistortion oW A := by
@@ -311,7 +320,8 @@ theorem ofReal_norm_div_minimalStretch_le_outerDistortion (A : V →ₗ[ℝ] W) 
   exact mul_le_mul_of_nonneg_left (oV.orientedJacobian_le_norm_pow_mul_minimalStretch oW hn A)
     (norm_nonneg _)
 
-/-- When `J(A) > 0`, the inner distortion is at least `‖A‖ / ℓ(A) = σ₁ / σₙ`. -/
+/-- When $`J(A) > 0`, the inner distortion is at least
+$`\|A\| / \mathcal{l}(A) = \sigma_1 / \sigma_n`. -/
 theorem norm_div_minimalStretch_le_innerDistortion {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) :
     ‖LinearMap.toContinuousLinearMap A‖ / A.minimalStretch ≤ oV.innerDistortion oW A := by
@@ -326,7 +336,7 @@ theorem norm_div_minimalStretch_le_innerDistortion {A : V →ₗ[ℝ] W}
   exact mul_le_mul_of_nonneg_right (oV.norm_mul_minimalStretch_pow_le_orientedJacobian oW h.le)
     hℓ.le
 
-/-- When `J(A) > 0`, the inner distortion is at least `1`: `ℓ(A)ⁿ ≤ J(A)`. -/
+/-- When $`J(A) > 0`, the inner distortion is at least $`1`: $`\mathcal{l}(A)^n \le J(A)`. -/
 theorem one_le_innerDistortion {A : V →ₗ[ℝ] W} (h : 0 < oV.orientedJacobian oW A) :
     1 ≤ oV.innerDistortion oW A := by
   rw [oV.innerDistortion_of_pos oW h,
@@ -334,7 +344,7 @@ theorem one_le_innerDistortion {A : V →ₗ[ℝ] W} (h : 0 < oV.orientedJacobia
   have := A.minimalStretch_pow_le_normDet
   rwa [(Fact.out : finrank ℝ V = n), ← oV.orientedJacobian_eq_normDet_of_nonneg oW h.le] at this
 
-/-- The inner distortion vanishes exactly when `J(A) ≤ 0`. -/
+/-- The inner distortion vanishes exactly when $`J(A) \le 0`. -/
 theorem innerDistortion_eq_zero_iff {A : V →ₗ[ℝ] W} :
     oV.innerDistortion oW A = 0 ↔ oV.orientedJacobian oW A ≤ 0 := by
   refine ⟨fun h ↦ not_lt.mp fun hJ ↦ ?_, oV.innerDistortion_of_nonpos oW⟩
@@ -342,7 +352,7 @@ theorem innerDistortion_eq_zero_iff {A : V →ₗ[ℝ] W} :
   rw [h] at this
   exact zero_lt_one.not_ge this
 
-/-- The inner distortion is positive exactly when `J(A) > 0`. -/
+/-- The inner distortion is positive exactly when $`J(A) > 0`. -/
 theorem innerDistortion_pos_iff {A : V →ₗ[ℝ] W} :
     0 < oV.innerDistortion oW A ↔ 0 < oV.orientedJacobian oW A := by
   rw [(oV.innerDistortion_nonneg oW A).lt_iff_ne', Ne, innerDistortion_eq_zero_iff, not_le]
@@ -350,7 +360,7 @@ theorem innerDistortion_pos_iff {A : V →ₗ[ℝ] W} :
 /-! ### Invariance under isometries and scalars -/
 
 omit [FiniteDimensional ℝ W] [FiniteDimensional ℝ X] in
-/-- Postcomposing with a linear isometry of oriented Jacobian `1` (orientation-preserving) changes
+/-- Postcomposing with a linear isometry of oriented Jacobian $`1` (orientation-preserving) changes
 no outer distortion. -/
 theorem outerDistortion_linearIsometry_comp (U : W →ₗᵢ[ℝ] X)
     (hU : oW.orientedJacobian oX U.toLinearMap = 1) (A : V →ₗ[ℝ] W) :
@@ -360,7 +370,7 @@ theorem outerDistortion_linearIsometry_comp (U : W →ₗᵢ[ℝ] X)
     LinearMap.comp_eq_zero_iff_of_injective U.injective]
 
 omit [FiniteDimensional ℝ W] in
-/-- Precomposing with an isometric isomorphism of oriented Jacobian `1` (orientation-preserving)
+/-- Precomposing with an isometric isomorphism of oriented Jacobian $`1` (orientation-preserving)
 changes no outer distortion. -/
 theorem outerDistortion_comp_linearIsometryEquiv (U : X ≃ₗᵢ[ℝ] V)
     (hU : oX.orientedJacobian oV (U : X →ₗ[ℝ] V) = 1) (A : V →ₗ[ℝ] W) :
@@ -369,7 +379,7 @@ theorem outerDistortion_comp_linearIsometryEquiv (U : X ≃ₗᵢ[ℝ] V)
     LinearMap.norm_toContinuousLinearMap_comp_linearIsometryEquiv,
     LinearMap.comp_eq_zero_iff_of_surjective (f := (U : X →ₗ[ℝ] V)) U.surjective]
 
-/-- Postcomposing with a linear isometry of oriented Jacobian `1` (orientation-preserving) changes
+/-- Postcomposing with a linear isometry of oriented Jacobian $`1` (orientation-preserving) changes
 no inner distortion. -/
 theorem innerDistortion_linearIsometry_comp (U : W →ₗᵢ[ℝ] X)
     (hU : oW.orientedJacobian oX U.toLinearMap = 1) (A : V →ₗ[ℝ] W) :
@@ -377,7 +387,7 @@ theorem innerDistortion_linearIsometry_comp (U : W →ₗᵢ[ℝ] X)
   rw [innerDistortion_def, innerDistortion_def, oV.orientedJacobian_comp_of_left_eq_one oW oX hU,
     LinearMap.minimalStretch_linearIsometry_comp]
 
-/-- Precomposing with an isometric isomorphism of oriented Jacobian `1` (orientation-preserving)
+/-- Precomposing with an isometric isomorphism of oriented Jacobian $`1` (orientation-preserving)
 changes no inner distortion. -/
 theorem innerDistortion_comp_linearIsometryEquiv (U : X ≃ₗᵢ[ℝ] V)
     (hU : oX.orientedJacobian oV (U : X →ₗ[ℝ] V) = 1) (A : V →ₗ[ℝ] W) :
@@ -386,8 +396,8 @@ theorem innerDistortion_comp_linearIsometryEquiv (U : X ≃ₗᵢ[ℝ] V)
     LinearMap.minimalStretch_comp_linearIsometryEquiv]
 
 omit [FiniteDimensional ℝ W] in
-/-- Scaling by `c` with `cⁿ > 0` (any `c > 0`, and any `c ≠ 0` in even dimension) changes no outer
-distortion. -/
+/-- Scaling by {lean}`c` with $`c^n > 0` (any $`c > 0`, and any $`c \ne 0` in even dimension)
+changes no outer distortion. -/
 theorem outerDistortion_smul {c : ℝ} (hc : 0 < c ^ n) (A : V →ₗ[ℝ] W) :
     oV.outerDistortion oW (c • A) = oV.outerDistortion oW A := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -400,8 +410,8 @@ theorem outerDistortion_smul {c : ℝ} (hc : 0 < c ^ n) (A : V →ₗ[ℝ] W) :
   simp only [oV.orientedJacobian_smul oW, map_smul, norm_smul, Real.norm_eq_abs, mul_pow, hpow,
     mul_div_mul_left _ _ hc.ne', mul_pos_iff_of_pos_left hc]
 
-/-- Scaling by `c` with `cⁿ > 0` (any `c > 0`, and any `c ≠ 0` in even dimension) changes no inner
-distortion. -/
+/-- Scaling by {lean}`c` with $`c^n > 0` (any $`c > 0`, and any $`c \ne 0` in even dimension)
+changes no inner distortion. -/
 theorem innerDistortion_smul {c : ℝ} (hc : 0 < c ^ n) (A : V →ₗ[ℝ] W) :
     oV.innerDistortion oW (c • A) = oV.innerDistortion oW A := by
   have hpow : |c| ^ n = c ^ n := by rw [pow_abs, abs_of_pos hc]
@@ -409,7 +419,7 @@ theorem innerDistortion_smul {c : ℝ} (hc : 0 < c ^ n) (A : V →ₗ[ℝ] W) :
     Real.norm_eq_abs, mul_pow, hpow, mul_div_mul_left _ _ hc.ne', mul_pos_iff_of_pos_left hc]
 
 omit [FiniteDimensional ℝ W] in
-/-- Scaling a nonzero map with `J(A) ≥ 0` by `c` with `cⁿ < 0` (a negative scalar in odd
+/-- Scaling a nonzero map with $`J(A) \ge 0` by {lean}`c` with $`c^n < 0` (a negative scalar in odd
 dimension) makes the outer distortion infinite. -/
 theorem outerDistortion_smul_of_pow_neg {c : ℝ} (hc : c ^ n < 0) {A : V →ₗ[ℝ] W}
     (h : 0 ≤ oV.orientedJacobian oW A) (hA : A ≠ 0) : oV.outerDistortion oW (c • A) = ⊤ := by
@@ -419,8 +429,8 @@ theorem outerDistortion_smul_of_pow_neg {c : ℝ} (hc : c ^ n < 0) {A : V →ₗ
   rw [oV.orientedJacobian_smul oW]
   exact mul_nonpos_of_nonpos_of_nonneg hc.le h
 
-/-- Scaling a map with `J(A) ≥ 0` by `c` with `cⁿ < 0` (a negative scalar in odd dimension) makes
-the inner distortion `0`. -/
+/-- Scaling a map with $`J(A) \ge 0` by {lean}`c` with $`c^n < 0` (a negative scalar in odd
+dimension) makes the inner distortion $`0`. -/
 theorem innerDistortion_smul_of_pow_neg {c : ℝ} (hc : c ^ n < 0) {A : V →ₗ[ℝ] W}
     (h : 0 ≤ oV.orientedJacobian oW A) : oV.innerDistortion oW (c • A) = 0 := by
   refine oV.innerDistortion_of_nonpos oW ?_
@@ -429,7 +439,7 @@ theorem innerDistortion_smul_of_pow_neg {c : ℝ} (hc : c ^ n < 0) {A : V →ₗ
 
 /-! ### Isometries -/
 
-/-- The identity has outer distortion `1`. -/
+/-- The identity has outer distortion $`1`. -/
 @[simp]
 theorem outerDistortion_id : oV.outerDistortion oV LinearMap.id = 1 := by
   rw [oV.outerDistortion_of_pos oV (by simp)]
@@ -442,7 +452,7 @@ theorem outerDistortion_id : oV.outerDistortion oV LinearMap.id = 1 := by
   simp [hid]
 
 omit [FiniteDimensional ℝ W] in
-/-- A linear isometry of oriented Jacobian `1` has outer distortion `1`. -/
+/-- A linear isometry of oriented Jacobian $`1` has outer distortion $`1`. -/
 theorem outerDistortion_linearIsometry (U : V →ₗᵢ[ℝ] W)
     (hU : oV.orientedJacobian oW U.toLinearMap = 1) :
     oV.outerDistortion oW U.toLinearMap = 1 := by
@@ -451,21 +461,21 @@ theorem outerDistortion_linearIsometry (U : V →ₗᵢ[ℝ] W)
   rw [h, oV.outerDistortion_id]
 
 omit [FiniteDimensional ℝ W] in
-/-- An orientation-preserving isometric isomorphism has outer distortion `1`. -/
+/-- An orientation-preserving isometric isomorphism has outer distortion $`1`. -/
 theorem outerDistortion_linearIsometryEquiv (U : V ≃ₗᵢ[ℝ] W)
     (hU : oV.orientedJacobian oW (U : V →ₗ[ℝ] W) = 1) :
     oV.outerDistortion oW (U : V →ₗ[ℝ] W) = 1 :=
   oV.outerDistortion_linearIsometry oW U.toLinearIsometry hU
 
 omit [FiniteDimensional ℝ W] in
-/-- A multiple `c • U` with `cⁿ > 0` (any `c > 0`, and any `c ≠ 0` in even dimension) of a linear
-isometry `U` of oriented Jacobian `1` has outer distortion `1`. -/
+/-- A multiple $`c \cdot U` with $`c^n > 0` (any $`c > 0`, and any $`c \ne 0` in even dimension) of
+a linear isometry {lean}`U` of oriented Jacobian $`1` has outer distortion $`1`. -/
 theorem outerDistortion_smul_linearIsometry {c : ℝ} (hc : 0 < c ^ n) (U : V →ₗᵢ[ℝ] W)
     (hU : oV.orientedJacobian oW U.toLinearMap = 1) :
     oV.outerDistortion oW (c • U.toLinearMap) = 1 :=
   (oV.outerDistortion_smul oW hc _).trans (oV.outerDistortion_linearIsometry oW U hU)
 
-/-- An orientation-preserving isometric isomorphism has inner distortion `1`. -/
+/-- An orientation-preserving isometric isomorphism has inner distortion $`1`. -/
 theorem innerDistortion_linearIsometryEquiv (U : V ≃ₗᵢ[ℝ] W)
     (hU : oV.orientedJacobian oW (U : V →ₗ[ℝ] W) = 1) :
     oV.innerDistortion oW (U : V →ₗ[ℝ] W) = 1 := by
@@ -480,8 +490,8 @@ theorem innerDistortion_linearIsometryEquiv (U : V ≃ₗᵢ[ℝ] W)
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ (Fact.out : finrank ℝ V = m + 1)
   simp [LinearMap.minimalStretch_id]
 
-/-- A multiple `c • U` with `cⁿ > 0` (any `c > 0`, and any `c ≠ 0` in even dimension) of an
-orientation-preserving isometric isomorphism `U` has inner distortion `1`. -/
+/-- A multiple $`c \cdot U` with $`c^n > 0` (any $`c > 0`, and any $`c \ne 0` in even dimension) of
+an orientation-preserving isometric isomorphism {lean}`U` has inner distortion $`1`. -/
 theorem innerDistortion_smul_linearIsometryEquiv {c : ℝ} (hc : 0 < c ^ n) (U : V ≃ₗᵢ[ℝ] W)
     (hU : oV.orientedJacobian oW (U : V →ₗ[ℝ] W) = 1) :
     oV.innerDistortion oW (c • (U : V →ₗ[ℝ] W)) = 1 :=
@@ -489,14 +499,15 @@ theorem innerDistortion_smul_linearIsometryEquiv {c : ℝ} (hc : 0 < c ^ n) (U :
 
 omit [FiniteDimensional ℝ W] in
 /-- In positive dimension an orientation-reversing isometric isomorphism, such as the reflection
-`diag(-1, 1)` of `ℝ²`, has infinite outer distortion, although `‖U‖ⁿ / J(U) = -1`. -/
+$`\operatorname{diag}(-1, 1)` of $`\mathbb{R}^2`, has infinite outer distortion, although
+$`\|U\|^n / J(U) = -1`. -/
 theorem outerDistortion_linearIsometryEquiv_of_neg (hn : 0 < n) (U : V ≃ₗᵢ[ℝ] W)
     (hU : oV.orientedJacobian oW (U : V →ₗ[ℝ] W) = -1) :
     oV.outerDistortion oW (U : V →ₗ[ℝ] W) = ⊤ := by
   refine oV.outerDistortion_of_nonpos oW (by rw [hU]; norm_num)
     (oV.ne_zero_of_orientedJacobian_ne_zero oW hn (by rw [hU]; norm_num))
 
-/-- An orientation-reversing isometric isomorphism has inner distortion `0`. -/
+/-- An orientation-reversing isometric isomorphism has inner distortion $`0`. -/
 theorem innerDistortion_linearIsometryEquiv_of_neg (U : V ≃ₗᵢ[ℝ] W)
     (hU : oV.orientedJacobian oW (U : V →ₗ[ℝ] W) = -1) :
     oV.innerDistortion oW (U : V →ₗ[ℝ] W) = 0 :=

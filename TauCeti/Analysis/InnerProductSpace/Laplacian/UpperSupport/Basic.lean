@@ -10,6 +10,8 @@ import TauCeti.Analysis.Calculus.FDeriv.QuadraticMap
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Ultrafilter
 
+set_option doc.verso true
+
 /-!
 # Smooth touching upper supports from approximate quadratic bounds
 
@@ -21,7 +23,7 @@ differentiability of the supported function is assumed.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 3.27–3.29:
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 3.27–3.29:
   the Euclidean analytic step for the distance support barriers used in localization.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -42,8 +44,8 @@ private local instance : NormedAddCommGroup (E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
 /-- A quadratic upper expansion with arbitrarily small quadratic error admits a smooth touching
-local upper support. Its derivative at `x₀` is `a` and its Laplacian there is at most
-`traceL B + ε`. -/
+local upper support. Its derivative at {lean}`x₀` is {lean}`a` and its Laplacian there is at most
+{lean}`traceL B + ε`. -/
 theorem exists_contDiff_apply_eq_ge_fderiv_eq_laplacian_le
     (f : E → ℝ) (x₀ : E) (a : E →L[ℝ] ℝ) (B : E →L[ℝ] E →L[ℝ] ℝ)
     (hmajor : ∀ μ > 0, ∀ᶠ x in 𝓝 x₀, f x ≤ f x₀ + a (x - x₀) +
@@ -82,9 +84,9 @@ theorem exists_contDiff_apply_eq_ge_fderiv_eq_laplacian_le
       div_mul_cancel₀ ε (by positivity)
     linarith
 
-/-- Uniformly bounded approximate linear and bilinear coefficients with arbitrarily small
-quadratic upper errors yield a smooth touching local upper support. Its derivative norm at `x₀`
-is at most `K` and its Laplacian there is at most `Λ + ε`. -/
+/-- Uniformly bounded approximate linear and bilinear coefficients with arbitrarily small quadratic
+upper errors yield a smooth touching local upper support. Its derivative norm at {lean}`x₀` is at
+most {lean}`K` and its Laplacian there is at most $`\Lambda + \varepsilon`. -/
 theorem exists_contDiff_apply_eq_ge_norm_fderiv_le_laplacian_le
     {κ : Type*} {l : Filter κ} [l.NeBot] (f : E → ℝ) (x₀ : E)
     (c b : κ → ℝ) (A : κ → E →L[ℝ] ℝ) (H : κ → E →L[ℝ] E →L[ℝ] ℝ)

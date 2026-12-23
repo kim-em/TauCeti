@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian as a contraction of iterated derivatives
 
-On a finite-dimensional real inner product space `E` with standard orthonormal basis `(eᵢ)`, the
-contraction of the last two arguments of an `(n + 2)`-multilinear map,
+On a finite-dimensional real inner product space $`E` with standard orthonormal basis $`(e_i)`, the
+contraction of the last two arguments of an $`(n + 2)`-multilinear map,
 
-`A ↦ (v ↦ ∑ᵢ A (v, eᵢ, eᵢ))`,
+$`A \mapsto (v \mapsto \sum_i A(v, e_i, e_i))`,
 
-is a continuous linear map `TauCeti.traceLastTwoL` from `(n + 2)`-multilinear to `n`-multilinear
-maps. It computes the derivatives of a Laplacian from those of the function: for `f` of class
-`C^(m + 2)`,
+is a continuous linear map {forward}`TauCeti.traceLastTwoL` from $`(n + 2)`-multilinear to
+$`n`-multilinear maps. It computes the derivatives of a Laplacian from those of the function: for
+$`f` of class $`C^{m + 2}`,
 
-`D^m (Δ f) x = traceLastTwoL (D^(m + 2) f x)`
+$`D^m (\Delta f)(x) = \operatorname{traceLastTwoL}(D^{m + 2} f(x))`
 
-(`ContDiff.iteratedFDeriv_laplacian`), and since the Laplacian commutes with derivatives
-(`ContDiff.laplacian_iteratedFDeriv`), also `Δ (D^m f) x = traceLastTwoL (D^(m + 2) f x)`
-(`ContDiff.laplacian_iteratedFDeriv_eq_traceLastTwoL`). Iterating, the `r`-fold contraction
-`TauCeti.iteratedTraceLastTwoL r m` sends `D^(m + 2r) f x` to `D^m (Δ^[r] f) x`
-(`ContDiff.iteratedFDeriv_iterate_laplacian`), and `Δ^[r]` loses `2r` derivatives
-(`ContDiff.iterate_laplacian`).
+({forward}`ContDiff.iteratedFDeriv_laplacian`), and since the Laplacian commutes with derivatives
+({name}`ContDiff.laplacian_iteratedFDeriv`), also
+$`\Delta (D^m f)(x) = \operatorname{traceLastTwoL}(D^{m + 2} f(x))`
+({forward}`ContDiff.laplacian_iteratedFDeriv_eq_traceLastTwoL`). Iterating, the $`r`-fold
+contraction {forward}`TauCeti.iteratedTraceLastTwoL` applied to $`r` and $`m` sends
+$`D^{m + 2r} f x` to $`D^m (\Delta^r f) x` ({forward}`ContDiff.iteratedFDeriv_iterate_laplacian`),
+and $`\Delta^r` loses $`2r` derivatives ({forward}`ContDiff.iterate_laplacian`).
 
 Being continuous and linear, the contraction carries bounds, continuity and Hölder estimates of
-`D^(m + 2r) f` over to `D^m (Δ^[r] f)`. This is how the time derivatives `∂ₜ^r D^m u = D^m Δ^r u`
-of solutions of the heat equation are controlled by their spatial derivatives.
+$`D^{m + 2r} f` over to $`D^m (\Delta^r f)`. This is how the time derivatives
+$`\partial_t^r D^m u = D^m \Delta^r u` of solutions of the heat equation are controlled by their
+spatial derivatives.
 -/
 
 public section
@@ -45,9 +50,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable (E F) in
-/-- The contraction `A ↦ (v ↦ ∑ᵢ A (v, eᵢ, eᵢ))` of the last two arguments of an
-`(n + 2)`-multilinear map in the standard orthonormal basis `(eᵢ)` of `E`, as a continuous linear
-map. It is `traceL` applied after separating the last two arguments. -/
+/-- The contraction $`A \mapsto (v \mapsto \sum_i A(v, e_i, e_i))` of the last two arguments of an
+$`(n + 2)`-multilinear map in the standard orthonormal basis $`(e_i)` of {lean}`E`, as a continuous
+linear map. It is {name}`traceL` applied after separating the last two arguments. -/
 def traceLastTwoL (n : ℕ) : (E [×(n + 2)]→L[ℝ] F) →L[ℝ] (E [×n]→L[ℝ] F) :=
   (ContinuousLinearMap.compContinuousMultilinearMapL ℝ (fun _ : Fin n ↦ E)
       (E →L[ℝ] E →L[ℝ] F) F traceL).comp
@@ -65,8 +70,9 @@ theorem traceLastTwoL_apply {n : ℕ} (A : E [×(n + 2)]→L[ℝ] F) (v : Fin n 
   simp [traceLastTwoL, ContinuousLinearMap.traceL_apply]
 
 variable (E F) in
-/-- The `r`-fold contraction `traceLastTwoL`, from `(m + 2r)`-multilinear maps to `m`-multilinear
-maps: it sends `D^(m + 2r) f x` to `D^m (Δ^[r] f) x` (`ContDiff.iteratedFDeriv_iterate_laplacian`).
+/-- The {lean}`r`-fold contraction {name}`traceLastTwoL`, from $`(m + 2r)`-multilinear maps to
+{lean}`m`-multilinear maps: it sends $`D^{m + 2r} f x` to $`D^m (\Delta^r f) x`
+({forward}`ContDiff.iteratedFDeriv_iterate_laplacian`).
 -/
 def iteratedTraceLastTwoL : (r m : ℕ) → (E [×(m + 2 * r)]→L[ℝ] F) →L[ℝ] (E [×m]→L[ℝ] F)
   | 0, _ => ContinuousLinearMap.id ℝ _
@@ -82,8 +88,9 @@ theorem iteratedTraceLastTwoL_succ (r m : ℕ) :
       (iteratedTraceLastTwoL E F r m).comp (traceLastTwoL E F (m + 2 * r)) :=
   (rfl)
 
-/-- **Derivatives of the Laplacian.** For `f` of class `C^(m + 2)`, the `m`-th derivative of
-`Δ f` is the contraction of the last two arguments of the `(m + 2)`-th derivative of `f`. -/
+/-- *Derivatives of the Laplacian.* For {lean}`f` of class $`C^{m + 2}`, the {lean}`m`-th derivative
+of {lean}`Δ f` is the contraction of the last two arguments of the $`(m + 2)`-th derivative of
+{lean}`f`. -/
 theorem _root_.ContDiff.iteratedFDeriv_laplacian {f : E → F} {m : ℕ} (hf : ContDiff ℝ (m + 2) f)
     (x : E) :
     iteratedFDeriv ℝ m (Δ f) x = traceLastTwoL E F m (iteratedFDeriv ℝ (m + 2) f x) := by
@@ -98,15 +105,16 @@ theorem _root_.ContDiff.iteratedFDeriv_laplacian {f : E → F} {m : ℕ} (hf : C
   rw [iteratedFDeriv_succ_apply_right, iteratedFDeriv_succ_apply_right]
   simp only [Fin.init_snoc, Fin.snoc_last]
 
-/-- **The Laplacian of a derivative.** For `f` of class `C^(m + 2)`, the Laplacian of `D^m f` is
-the contraction of the last two arguments of `D^(m + 2) f`. -/
+/-- *The Laplacian of a derivative.* For {lean}`f` of class $`C^{m + 2}`, the Laplacian of $`D^m f`
+is the contraction of the last two arguments of $`D^{m + 2} f`. -/
 theorem _root_.ContDiff.laplacian_iteratedFDeriv_eq_traceLastTwoL {f : E → F} {m : ℕ}
     (hf : ContDiff ℝ (m + 2) f) (x : E) :
     Δ (iteratedFDeriv ℝ m f) x = traceLastTwoL E F m (iteratedFDeriv ℝ (m + 2) f x) := by
   rw [hf.laplacian_iteratedFDeriv, hf.iteratedFDeriv_laplacian]
 
-/-- **Derivatives of iterated Laplacians.** For `f` of class `C^(m + 2r)`, the `m`-th derivative
-of `Δ^[r] f` is the `r`-fold contraction of the `(m + 2r)`-th derivative of `f`. -/
+/-- *Derivatives of iterated Laplacians.* For {lean}`f` of class $`C^{m + 2r}`, the {lean}`m`-th
+derivative of $`\Delta^r f` is the {lean}`r`-fold contraction of the $`(m + 2r)`-th derivative of
+{lean}`f`. -/
 theorem _root_.ContDiff.iteratedFDeriv_iterate_laplacian {f : E → F} {r m : ℕ}
     (hf : ContDiff ℝ (m + 2 * r) f) (x : E) :
     iteratedFDeriv ℝ m (Δ^[r] f) x =
@@ -122,8 +130,8 @@ theorem _root_.ContDiff.iteratedFDeriv_iterate_laplacian {f : E → F} {r m : �
     -- agree definitionally (`Nat.mul_succ`, `Nat.add_assoc`); `rfl` unfolds that arithmetic.
     rfl
 
-/-- **Regularity of iterated Laplacians.** The `r`-fold Laplacian loses `2r` derivatives: for `f`
-of class `C^n` and `m + 2r ≤ n`, `Δ^[r] f` is of class `C^m`. -/
+/-- *Regularity of iterated Laplacians.* The {lean}`r`-fold Laplacian loses $`2r` derivatives: for
+{lean}`f` of class $`C^n` and $`m + 2r \le n`, $`\Delta^r f` is of class $`C^m`. -/
 theorem _root_.ContDiff.iterate_laplacian {n m : WithTop ℕ∞} {f : E → F} {r : ℕ}
     (hf : ContDiff ℝ n f) (hm : m + 2 * r ≤ n) : ContDiff ℝ m (Δ^[r] f) := by
   induction r generalizing m with

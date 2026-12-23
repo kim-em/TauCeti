@@ -15,86 +15,97 @@ public import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 import TauCeti.Algebra.Order.BigOperators.Sum.ByParts
 import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ky Fan sums of singular values
 
-For a linear map `A : E →ₗ[𝕜] F` between finite-dimensional inner product spaces, the Ky Fan
-`k`-sum `A.kyFanSum k = ∑_{i < k} σᵢ(A)` is the sum of its `k` largest singular values. This file
-proves Ky Fan's maximum principle: for orthonormal families `(uᵢ)` in `F` and `(vᵢ)` in `E` with
-`k` members,
+For a linear map $`A : E \to F` between finite-dimensional inner product spaces, the Ky Fan $`k`-sum
+$`\operatorname{kyFanSum}(A, k) = \sum_{i < k} \sigma_i(A)` is the sum of its $`k` largest singular
+values. This file proves Ky Fan's maximum principle: for orthonormal families $`(u_i)` in $`F` and
+$`(v_i)` in $`E` with $`k` members,
 
-  `‖∑ᵢ ⟪uᵢ, A vᵢ⟫‖ ≤ σ₀(A) + ⋯ + σₖ₋₁(A)`,
+  $`\left\|\sum_i \langle u_i, A v_i\rangle\right\| \le \sigma_0(A) + \cdots + \sigma_{k-1}(A)`,
 
 with equality attained by the leading singular pairs. The resulting variational characterization
-`LinearMap.kyFanSum_le_iff` exhibits each Ky Fan sum as a supremum of the seminorms
-`A ↦ ‖∑ᵢ ⟪uᵢ, A vᵢ⟫‖`, so the Ky Fan sums inherit the triangle inequality, homogeneity, and
-invariance under isometric changes of coordinates, with no comparison of individual singular
-values. The same weight argument gives Ky Fan's trace inequality for a symmetric operator: over an
-orthonormal family with `k` members, the diagonal entries `re ⟪T wᵢ, wᵢ⟫` sum to at most the sum
-of the `k` largest eigenvalues of `T`, with equality for the leading eigenvectors. Applied to `-T`
-it gives the minimum principle: these sums are at least the sum of the `k` smallest eigenvalues,
-with equality for the trailing eigenvectors.
+{forward}`LinearMap.kyFanSum_le_iff` exhibits each Ky Fan sum as a supremum of the seminorms
+$`A \mapsto \left\|\sum_i \langle u_i, A v_i\rangle\right\|`, so the Ky Fan sums inherit the
+triangle inequality, homogeneity, and invariance under isometric changes of coordinates, with no
+comparison of individual singular values. The same weight argument gives Ky Fan's trace inequality
+for a symmetric operator: over an orthonormal family with $`k` members, the diagonal entries
+$`\operatorname{re} \langle T w_i, w_i\rangle` sum to at most the sum of the $`k` largest
+eigenvalues of $`T`, with equality for the leading eigenvectors. Applied to $`-T` it gives the
+minimum principle: these sums are at least the sum of the $`k` smallest eigenvalues, with equality
+for the trailing eigenvectors.
 
-The bound expands `A` in its singular system `A x = ∑ⱼ σⱼ ⟪vⱼ', x⟫ uⱼ'`. The total weight that the
-two families place on the `j`-th singular pair is at most `1` by Bessel's inequality, and the
-weights add up to at most `k` by Parseval's identity; such weights against the antitone sequence
-of singular values give at most the sum of its first `k` terms
-(`LinearMap.sum_singularValues_mul_le_kyFanSum`).
+The bound expands $`A` in its singular system $`A x = \sum_j \sigma_j \langle v_j', x\rangle u_j'`.
+The total weight that the two families place on the $`j`-th singular pair is at most $`1` by
+Bessel's inequality, and the weights add up to at most $`k` by Parseval's identity; such weights
+against the antitone sequence of singular values give at most the sum of its first $`k` terms
+({forward}`LinearMap.sum_singularValues_mul_le_kyFanSum`).
 
 ## Main declarations
 
-* `LinearMap.kyFanSum`: the Ky Fan `k`-sum of singular values.
-* `LinearMap.norm_sum_inner_le_kyFanSum`: Ky Fan's maximum principle, the upper bound.
-* `LinearMap.sum_re_inner_apply_le_kyFanSum`: the corresponding upper bound for the real parts
-  of the diagonal pairings.
-* `LinearMap.sum_antitone_mul_re_inner_le_sum_mul_singularValues`: the same bound with the
+* {forward}`LinearMap.kyFanSum`: the Ky Fan $`k`-sum of singular values.
+* {forward}`LinearMap.norm_sum_inner_le_kyFanSum`: Ky Fan's maximum principle, the upper bound.
+* {forward}`LinearMap.sum_re_inner_apply_le_kyFanSum`: the corresponding upper bound for the real
+  parts of the diagonal pairings.
+* {forward}`LinearMap.sum_antitone_mul_re_inner_le_sum_mul_singularValues`: the same bound with the
   diagonal pairings weighted by an antitone nonnegative sequence.
-* `LinearMap.exists_orthonormal_sum_inner_eq_kyFanSum`: the leading singular pairs attain it.
-* `LinearMap.IsPositive.exists_orthonormal_sum_re_inner_eq_kyFanSum`: for a positive endomorphism
-  a single orthonormal family attains it on the diagonal, `∑ᵢ re ⟪vᵢ, A vᵢ⟫ = σ₀(A) + ⋯ + σₖ₋₁(A)`.
-* `LinearMap.norm_sum_inner_add_inner_le_kyFanSum`: the upper bound for families transformed by two
-  pairs of symmetric operators whose squared norms add up to at most the identity.
-* `LinearMap.norm_trace_comp_linearIsometryEquiv_le_kyFanSum`,
-  `LinearMap.exists_linearIsometryEquiv_trace_comp_eq_kyFanSum`: for an endomorphism `A` of an
-  `n`-dimensional space, `σ₀(A) + ⋯ + σₙ₋₁(A)` is the largest value of `‖tr (A Q)‖` over
-  isometric automorphisms `Q`, and it is attained with `tr (A Q)` real.
-* `LinearMap.re_trace_comp_le_sum_singularValues_mul_singularValues`: von Neumann's trace
-  inequality `re tr (B A) ≤ ∑ᵢ σᵢ(B) σᵢ(A)`.
-* `LinearMap.kyFanSum_le_iff`: the variational characterization.
-* `LinearMap.kyFanSum_add_le`: the Ky Fan triangle inequality.
-* `LinearMap.isWeaklyMajorizedBy_singularValues_add`: its restatement as the weak majorization
-  `σ(A + B) ≺w σ(A) + σ(B)`.
-* `LinearMap.kyFanSum_smul`, `LinearMap.kyFanSum_adjoint`,
-  `LinearMap.kyFanSum_linearIsometryEquiv_comp`, `LinearMap.kyFanSum_comp_linearIsometryEquiv`:
-  homogeneity, and invariance under adjoints and isometric changes of coordinates.
-* `LinearMap.kyFanSum_subtype_comp_comp_orthogonalProjectionOnto`: extending a map by zero
+* {forward}`LinearMap.exists_orthonormal_sum_inner_eq_kyFanSum`: the leading singular pairs attain
+  it.
+* {forward}`LinearMap.IsPositive.exists_orthonormal_sum_re_inner_eq_kyFanSum`: for a positive
+  endomorphism a single orthonormal family attains it on the diagonal,
+  $`\sum_i \operatorname{re} \langle v_i, A v_i\rangle = \sigma_0(A) + \cdots + \sigma_{k-1}(A)`.
+* {forward}`LinearMap.norm_sum_inner_add_inner_le_kyFanSum`: the upper bound for families
+  transformed by two pairs of symmetric operators whose squared norms add up to at most the
+  identity.
+* {forward}`LinearMap.norm_trace_comp_linearIsometryEquiv_le_kyFanSum`,
+  {forward}`LinearMap.exists_linearIsometryEquiv_trace_comp_eq_kyFanSum`: for an endomorphism $`A`
+  of an $`n`-dimensional space, $`\sigma_0(A) + \cdots + \sigma_{n-1}(A)` is the largest value of
+  $`\|tr (A Q)\|` over isometric automorphisms $`Q`, and it is attained with
+  $`\operatorname{tr}(A(Q))` real.
+* {forward}`LinearMap.re_trace_comp_le_sum_singularValues_mul_singularValues`: von Neumann's trace
+  inequality $`\operatorname{re} \operatorname{tr}(B A) \le \sum_i \sigma_i(B) \sigma_i(A)`.
+* {forward}`LinearMap.kyFanSum_le_iff`: the variational characterization.
+* {forward}`LinearMap.kyFanSum_add_le`: the Ky Fan triangle inequality.
+* {forward}`LinearMap.isWeaklyMajorizedBy_singularValues_add`: its restatement as the weak
+  majorization $`\sigma(A + B) \prec_w \sigma(A) + \sigma(B)`.
+* {forward}`LinearMap.kyFanSum_smul`, {forward}`LinearMap.kyFanSum_adjoint`,
+  {forward}`LinearMap.kyFanSum_linearIsometryEquiv_comp`,
+  {forward}`LinearMap.kyFanSum_comp_linearIsometryEquiv`: homogeneity, and invariance under adjoints
+  and isometric changes of coordinates.
+* {forward}`LinearMap.kyFanSum_subtype_comp_comp_orthogonalProjectionOnto`: extending a map by zero
   between source and target ambient spaces preserves its Ky Fan sums.
-* `LinearMap.IsSymmetric.sum_re_inner_apply_self_le_sum_eigenvalues`: Ky Fan's trace inequality.
-* `LinearMap.IsSymmetric.isGreatest_sum_re_inner_apply_self`: Ky Fan's maximum principle, the sum
-  of the `k` largest eigenvalues as the largest diagonal sum along `k` orthonormal vectors.
-* `LinearMap.IsSymmetric.sum_eigenvalues_rev_le_sum_re_inner_apply_self`,
-  `LinearMap.IsSymmetric.isLeast_sum_re_inner_apply_self`: Ky Fan's minimum principle, the sum
-  of the `k` smallest eigenvalues as the least such diagonal sum.
-* `LinearMap.IsSymmetric.prefixSum_eigenvalues_smul_add_smul_le`,
-  `LinearMap.IsSymmetric.prefixSum_eigenvalues_add_le`: the sum of the `k` largest eigenvalues is
-  a convex and subadditive function of a symmetric operator.
+* {forward}`LinearMap.IsSymmetric.sum_re_inner_apply_self_le_sum_eigenvalues`: Ky Fan's trace
+  inequality.
+* {forward}`LinearMap.IsSymmetric.isGreatest_sum_re_inner_apply_self`: Ky Fan's maximum principle,
+  the sum of the $`k` largest eigenvalues as the largest diagonal sum along $`k` orthonormal
+  vectors.
+* {forward}`LinearMap.IsSymmetric.sum_eigenvalues_rev_le_sum_re_inner_apply_self`,
+  {forward}`LinearMap.IsSymmetric.isLeast_sum_re_inner_apply_self`: Ky Fan's minimum principle, the
+  sum of the $`k` smallest eigenvalues as the least such diagonal sum.
+* {forward}`LinearMap.IsSymmetric.prefixSum_eigenvalues_smul_add_smul_le`,
+  {forward}`LinearMap.IsSymmetric.prefixSum_eigenvalues_add_le`: the sum of the $`k` largest
+  eigenvalues is a convex and subadditive function of a symmetric operator.
 
 ## Provenance
 
 The zero-extension Ky Fan identity is adapted from
-`ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean` in the
+the file ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean in the
 AIQ-Kitware DKPS formalization (Apache-2.0; Jon Crall and GPT-6).
 
 ## References
 
 * K. Fan, *Maximum properties and inequalities for the eigenvalues of completely continuous
-  operators*, Proc. Nat. Acad. Sci. U.S.A. **37** (1951), 760–766.
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+  operators*, Proc. Nat. Acad. Sci. U.S.A. *37* (1951), 760–766.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Section 3.4.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
-* J. von Neumann, *Some matrix-inequalities and metrization of matric-space*, Tomsk Univ. Rev.
-  **1** (1937), 286–300.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
+* J. von Neumann, _Some matrix-inequalities and metrization of matric-space_, Tomsk Univ. Rev.
+  *1* (1937), 286–300.
 -/
 
 public section
@@ -111,8 +122,8 @@ variable {𝕜 E F E' F' : Type*} [RCLike 𝕜]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- The **Ky Fan `k`-sum** of `A`: the sum `σ₀(A) + ⋯ + σₖ₋₁(A)` of its `k` largest singular
-values. -/
+/-- The *Ky Fan {lean}`k`-sum* of {lean}`A`: the sum $`\sigma_0(A) + \cdots + \sigma_{k-1}(A)` of
+its {lean}`k` largest singular values. -/
 noncomputable def kyFanSum (A : E →ₗ[𝕜] F) (k : ℕ) : ℝ :=
   ∑ i ∈ Finset.range k, A.singularValues i
 
@@ -140,8 +151,8 @@ theorem kyFanSum_mono (A : E →ₗ[𝕜] F) : Monotone A.kyFanSum := fun _ _ h 
   sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr h) fun i _ _ ↦
     A.singularValues_nonneg i
 
-/-- Only the first `rank A` singular values can be nonzero, so the Ky Fan sums stop growing at the
-rank. -/
+/-- Only the first {lean}`rank A` singular values can be nonzero, so the Ky Fan sums stop growing at
+the rank. -/
 @[simp]
 theorem kyFanSum_min_finrank_range (A : E →ₗ[𝕜] F) (k : ℕ) :
     A.kyFanSum (min k (finrank 𝕜 (range A))) = A.kyFanSum k := by
@@ -149,14 +160,15 @@ theorem kyFanSum_min_finrank_range (A : E →ₗ[𝕜] F) (k : ℕ) :
   simp only [Finset.mem_range, lt_min_iff, not_and, not_lt] at hik hi
   exact A.singularValues_eq_zero_iff_le_finrank_range.mpr (hi hik)
 
-/-- Taking the adjoint preserves every Ky Fan sum, since `A` and `adjoint A` have the same
-singular values. -/
+/-- Taking the adjoint preserves every Ky Fan sum, since {lean}`A` and {lean}`adjoint A` have the
+same singular values. -/
 @[simp]
 theorem kyFanSum_adjoint (A : E →ₗ[𝕜] F) (k : ℕ) : (adjoint A).kyFanSum k = A.kyFanSum k := by
   simp [kyFanSum_def]
 
-/-- Weights `cⱼ ∈ [0, 1]` of total mass at most `k` on the singular values of `A` give at most the
-Ky Fan `k`-sum: `∑ⱼ σⱼ cⱼ ≤ σ₀ + ⋯ + σₖ₋₁`. -/
+/-- Weights $`c_j \in [0, 1]` of total mass at most {lean}`k` on the singular values of {lean}`A`
+give at most the Ky Fan {lean}`k`-sum: $`\sum_j \sigma_j c_j \le \sigma_0 + \cdots + \sigma_{k-1}`.
+-/
 theorem sum_singularValues_mul_le_kyFanSum (A : E →ₗ[𝕜] F) {k : ℕ} {c : Fin (finrank 𝕜 E) → ℝ}
     (hc0 : ∀ j, 0 ≤ c j) (hc1 : ∀ j, c j ≤ 1) (hck : ∑ j, c j ≤ k) :
     ∑ j : Fin (finrank 𝕜 E), A.singularValues j * c j ≤ A.kyFanSum k := by
@@ -182,10 +194,10 @@ theorem sum_singularValues_mul_le_kyFanSum (A : E →ₗ[𝕜] F) {k : ℕ} {c :
     rw [← h1, Nat.cast_min]
     exact le_min hck hcard
 
-/-- The expansion step of `LinearMap.norm_sum_inner_add_inner_le_kyFanSum`: writing `A` in its
-singular system and bounding each coefficient by the arithmetic-geometric mean inequality, the sum
-is at most the singular values weighted by the averages of the weights `a` and `b` that the pairs
-place on the right and left singular vectors. -/
+/-- The expansion step of {forward}`LinearMap.norm_sum_inner_add_inner_le_kyFanSum`: writing
+{lean}`A` in its singular system and bounding each coefficient by the arithmetic-geometric mean
+inequality, the sum is at most the singular values weighted by the averages of the weights {lean}`a`
+and {lean}`b` that the pairs place on the right and left singular vectors. -/
 private theorem norm_sum_inner_add_inner_le_sum_singularValues_mul {ι : Type*} [Fintype ι]
     (A : E →ₗ[𝕜] F) {P₁ Q₁ : F →ₗ[𝕜] F} {P₂ Q₂ : E →ₗ[𝕜] E} {u : ι → F} {v : ι → E}
     (a b : Fin (finrank 𝕜 E) → ℝ)
@@ -216,16 +228,18 @@ private theorem norm_sum_inner_add_inner_le_sum_singularValues_mul {ι : Type*} 
           ‖⟪A.leftSingularVector j, P₁ (u i)⟫‖, two_mul_le_add_sq
           ‖⟪A.rightSingularBasis j, Q₂ (v i)⟫‖ ‖⟪A.leftSingularVector j, Q₁ (u i)⟫‖]
 
-/-- **Ky Fan's maximum principle for pairs of contractions.** Let `P₁, Q₁` be symmetric operators
-on `F` with `‖P₁ y‖² + ‖Q₁ y‖² ≤ ‖y‖²` for every `y`, and `P₂, Q₂` symmetric operators on `E` with
-`‖P₂ x‖² + ‖Q₂ x‖² ≤ ‖x‖²` for every `x`. For orthonormal families `(uᵢ)` in `F` and `(vᵢ)` in `E`
-with `k` members, `‖∑ᵢ (⟪P₁ uᵢ, A (P₂ vᵢ)⟫ + ⟪Q₁ uᵢ, A (Q₂ vᵢ)⟫)‖` is at most the Ky Fan `k`-sum of
-`A`.
+/-- *Ky Fan's maximum principle for pairs of contractions.* Let $`P_1, Q_1` be symmetric operators
+on {lean}`F` with $`\|P_1 y\|^2 + \|Q_1 y\|^2 \le \|y\|^2` for every $`y`, and $`P_2, Q_2` symmetric
+operators on {lean}`E` with $`\|P_2 x\|^2 + \|Q_2 x\|^2 \le \|x\|^2` for every $`x`. For orthonormal
+families $`(u_i)` in {lean}`F` and $`(v_i)` in {lean}`E` with $`k` members,
+$`\left\|\sum_i \left(\langle P_1 u_i, A (P_2 v_i)\rangle + \langle Q_1 u_i, A (Q_2 v_i)\rangle\right)\right\|`
+is at most the Ky Fan $`k`-sum of {lean}`A`.
 
-With `P₁ = P₂ = 1` and `Q₁ = Q₂ = 0` this is Ky Fan's maximum principle
-`LinearMap.norm_sum_inner_le_kyFanSum`. For symmetric `S` on `F` and `T` on `E` with eigenvalues
-`αᵢ` and `βⱼ`, taking `P₁ = sin (τ S)`, `Q₁ = cos (τ S)`, `P₂ = cos (τ T)` and `Q₂ = -sin (τ T)`,
-it bounds sums twisted by the phases `sin (τ (αᵢ - βⱼ))`, without passing to complex scalars. -/
+With $`P_1 = P_2 = 1` and $`Q_1 = Q_2 = 0` this is Ky Fan's maximum principle
+{forward}`LinearMap.norm_sum_inner_le_kyFanSum`. For symmetric $`S` on {lean}`F` and $`T` on
+{lean}`E` with eigenvalues $`\alpha_i` and $`\beta_j`, taking $`P_1 = \sin(\tau(S))`,
+$`Q_1 = \cos(\tau(S))`, $`P_2 = \cos(\tau(T))` and $`Q_2 = -\sin(\tau(T))`, it bounds sums twisted
+by the phases $`\sin (\tau (\alpha_i - \beta_j))`, without passing to complex scalars. -/
 theorem norm_sum_inner_add_inner_le_kyFanSum {ι : Type*} [Fintype ι] (A : E →ₗ[𝕜] F)
     {P₁ Q₁ : F →ₗ[𝕜] F} {P₂ Q₂ : E →ₗ[𝕜] E} (hP₁ : P₁.IsSymmetric) (hQ₁ : Q₁.IsSymmetric)
     (hP₂ : P₂.IsSymmetric) (hQ₂ : Q₂.IsSymmetric) (h₁ : ∀ y, ‖P₁ y‖ ^ 2 + ‖Q₁ y‖ ^ 2 ≤ ‖y‖ ^ 2)
@@ -279,16 +293,17 @@ theorem norm_sum_inner_add_inner_le_kyFanSum {ι : Type*} [Fintype ι] (A : E �
     (by rw [← sum_div, sum_add_distrib]; linarith))
 
 
-/-- **Ky Fan's maximum principle**, the upper bound: for orthonormal families `(uᵢ)` in `F` and
-`(vᵢ)` in `E` with `k` members, `‖∑ᵢ ⟪uᵢ, A vᵢ⟫‖` is at most the Ky Fan `k`-sum of `A`. -/
+/-- *Ky Fan's maximum principle*, the upper bound: for orthonormal families $`(u_i)` in {lean}`F`
+and $`(v_i)` in {lean}`E` with $`k` members, $`\left\|\sum_i \langle u_i, A v_i\rangle\right\|` is
+at most the Ky Fan $`k`-sum of {lean}`A`. -/
 theorem norm_sum_inner_le_kyFanSum {ι : Type*} [Fintype ι] (A : E →ₗ[𝕜] F) {u : ι → F}
     {v : ι → E} (hu : Orthonormal 𝕜 u) (hv : Orthonormal 𝕜 v) :
     ‖∑ i, ⟪u i, A (v i)⟫‖ ≤ A.kyFanSum (Fintype.card ι) := by
   simpa using A.norm_sum_inner_add_inner_le_kyFanSum IsSymmetric.one IsSymmetric.zero
     IsSymmetric.one IsSymmetric.zero (fun y ↦ by simp) (fun x ↦ by simp) hu hv
 
-/-- The real diagonal pairing of two orthonormal families under `A` is bounded by the Ky Fan sum
-of its singular values. -/
+/-- The real diagonal pairing of two orthonormal families under {lean}`A` is bounded by the Ky Fan
+sum of its singular values. -/
 theorem sum_re_inner_apply_le_kyFanSum {ι : Type*} [Fintype ι] (A : E →ₗ[𝕜] F)
     (u : ι → F) (v : ι → E) (hu : Orthonormal 𝕜 u) (hv : Orthonormal 𝕜 v) :
     ∑ i : ι, RCLike.re (inner 𝕜 (u i) (A (v i))) ≤ A.kyFanSum (Fintype.card ι) := by
@@ -298,9 +313,9 @@ theorem sum_re_inner_apply_le_kyFanSum {ι : Type*} [Fintype ι] (A : E →ₗ[�
     _ ≤ ‖∑ i : ι, inner 𝕜 (u i) (A (v i))‖ := RCLike.re_le_norm _
     _ ≤ A.kyFanSum (Fintype.card ι) := A.norm_sum_inner_le_kyFanSum hu hv
 
-/-- **Weighted Ky Fan trace core.** If the partial real diagonal pairings of two orthonormal
+/-- *Weighted Ky Fan trace core.* If the partial real diagonal pairings of two orthonormal
 families are bounded by the Ky Fan sums, pairing them with weights that are antitone on the first
-`n` indices and nonnegative at the last one is bounded by the same weighted pairing with the
+{lean}`n` indices and nonnegative at the last one is bounded by the same weighted pairing with the
 singular values. -/
 theorem sum_antitone_mul_re_inner_le_sum_mul_singularValues (B : E →ₗ[𝕜] F) {n : ℕ}
     (u : Fin n → F) (v : Fin n → E) (hu : Orthonormal 𝕜 u) (hv : Orthonormal 𝕜 v)
@@ -334,9 +349,10 @@ theorem sum_antitone_mul_re_inner_le_sum_mul_singularValues (B : E →ₗ[𝕜] 
     ← Fin.sum_univ_eq_sum_range (fun i ↦ w i * g i)] at hcross
   simpa [f, g] using hcross
 
-/-- **Ky Fan's maximum principle**, attainment: the first `k` right singular vectors and the
+/-- *Ky Fan's maximum principle*, attainment: the first {lean}`k` right singular vectors and the
 corresponding unit left singular vectors, completed where the singular value vanishes, are
-orthonormal families with `∑ᵢ ⟪uᵢ, A vᵢ⟫ = σ₀(A) + ⋯ + σₖ₋₁(A)`. -/
+orthonormal families with
+$`\sum_i \langle u_i, A v_i\rangle = \sigma_0(A) + \cdots + \sigma_{k-1}(A)`. -/
 theorem exists_orthonormal_sum_inner_eq_kyFanSum (A : E →ₗ[𝕜] F) {k : ℕ}
     (hkE : k ≤ finrank 𝕜 E) (hkF : k ≤ finrank 𝕜 F) :
     ∃ (u : Fin k → F) (v : Fin k → E), Orthonormal 𝕜 u ∧ Orthonormal 𝕜 v ∧
@@ -355,9 +371,10 @@ theorem exists_orthonormal_sum_inner_eq_kyFanSum (A : E →ₗ[𝕜] F) {k : ℕ
       inner_leftSingularVector]
     simp [hσ]
 
-/-- **Ky Fan's maximum principle for positive endomorphisms**, attainment: for a positive
-endomorphism `A` of a finite-dimensional space and `k ≤ dim E`, some orthonormal family of `k`
-vectors has `∑ᵢ re ⟪vᵢ, A vᵢ⟫ = σ₀(A) + ⋯ + σₖ₋₁(A)`. -/
+/-- *Ky Fan's maximum principle for positive endomorphisms*, attainment: for a positive endomorphism
+{lean}`A` of a finite-dimensional space and $`k \le \dim E`, some orthonormal family of {lean}`k`
+vectors has
+$`\sum_i \operatorname{re} \langle v_i, A v_i\rangle = \sigma_0(A) + \cdots + \sigma_{k-1}(A)`. -/
 theorem IsPositive.exists_orthonormal_sum_re_inner_eq_kyFanSum {A : E →ₗ[𝕜] E}
     (hA : A.IsPositive) {k : ℕ} (hk : k ≤ finrank 𝕜 E) :
     ∃ v : Fin k → E, Orthonormal 𝕜 v ∧ ∑ i, RCLike.re ⟪v i, A (v i)⟫ = A.kyFanSum k := by
@@ -374,18 +391,19 @@ theorem IsPositive.exists_orthonormal_sum_re_inner_eq_kyFanSum {A : E →ₗ[�
       exact Finset.sum_le_sum fun i _ ↦ hA.two_mul_re_inner_le _ _
     linarith
 
-/-- For an endomorphism `A` of an `n`-dimensional inner product space and an isometric automorphism
-`Q`, `‖tr (A Q)‖ ≤ σ₀(A) + ⋯ + σₙ₋₁(A)`, the sum of all singular values of `A`. -/
+/-- For an endomorphism {lean}`A` of an $`n`-dimensional inner product space and an isometric
+automorphism {lean}`Q`, $`\|tr (A Q)\| \le \sigma_0(A) + \cdots + \sigma_{n-1}(A)`, the sum of all
+singular values of {lean}`A`. -/
 theorem norm_trace_comp_linearIsometryEquiv_le_kyFanSum (A : E →ₗ[𝕜] E) (Q : E ≃ₗᵢ[𝕜] E) :
     ‖trace 𝕜 E (A ∘ₗ (Q : E →ₗ[𝕜] E))‖ ≤ A.kyFanSum (finrank 𝕜 E) := by
   let b := stdOrthonormalBasis 𝕜 E
   rw [trace_eq_sum_inner _ b]
   simpa using A.norm_sum_inner_le_kyFanSum b.orthonormal (b.orthonormal.comp_linearIsometryEquiv Q)
 
-/-- For an endomorphism `A` of an `n`-dimensional inner product space, some isometric automorphism
-`Q` has `tr (A Q) = σ₀(A) + ⋯ + σₙ₋₁(A)`, the sum of all singular values of `A`. By
-`LinearMap.norm_trace_comp_linearIsometryEquiv_le_kyFanSum` this is the largest value of
-`‖tr (A Q)‖` over isometric automorphisms `Q`. -/
+/-- For an endomorphism {lean}`A` of an $`n`-dimensional inner product space, some isometric
+automorphism $`Q` has $`tr(A(Q)) = \sigma_0(A) + \cdots + \sigma_{n-1}(A)`, the sum of all singular
+values of {lean}`A`. By {name}`LinearMap.norm_trace_comp_linearIsometryEquiv_le_kyFanSum` this is
+the largest value of $`\|tr (A Q)\|` over isometric automorphisms $`Q`. -/
 theorem exists_linearIsometryEquiv_trace_comp_eq_kyFanSum (A : E →ₗ[𝕜] E) :
     ∃ Q : E ≃ₗᵢ[𝕜] E, trace 𝕜 E (A ∘ₗ (Q : E →ₗ[𝕜] E)) = (A.kyFanSum (finrank 𝕜 E) : 𝕜) := by
   obtain ⟨u, v, hu, hv, h⟩ := A.exists_orthonormal_sum_inner_eq_kyFanSum le_rfl le_rfl
@@ -400,9 +418,10 @@ theorem exists_linearIsometryEquiv_trace_comp_eq_kyFanSum (A : E →ₗ[𝕜] E)
   rw [trace_eq_sum_inner _ bu, ← h]
   simp [bu, hQ]
 
-/-- Von Neumann's trace inequality `re tr (B A) ≤ ∑ᵢ σᵢ(B) σᵢ(A)` when the domain of `A` is at
-most as large as its codomain, so that `A` maps its right singular vectors to an orthonormal
-family. -/
+/-- Von Neumann's trace inequality
+$`\operatorname{re} \operatorname{tr}(B A) \le \sum_i \sigma_i(B) \sigma_i(A)` when the domain of
+{lean}`A` is at most as large as its codomain, so that {lean}`A` maps its right singular vectors to
+an orthonormal family. -/
 private theorem re_trace_comp_le_sum_singularValues_mul_singularValues_of_finrank_le
     (B : F →ₗ[𝕜] E) (A : E →ₗ[𝕜] F) (hEF : finrank 𝕜 E ≤ finrank 𝕜 F) :
     RCLike.re (trace 𝕜 E (B ∘ₗ A)) ≤
@@ -423,8 +442,9 @@ private theorem re_trace_comp_le_sum_singularValues_mul_singularValues_of_finran
   simp only [comp_apply, hAv, map_smul, inner_smul_right, RCLike.re_ofReal_mul]
   simpa only [mul_comm (B.singularValues _)] using h
 
-/-- **Von Neumann's trace inequality** for singular values: for linear maps `A : E → F` and
-`B : F → E` between finite-dimensional inner product spaces, `re tr (B A) ≤ ∑ᵢ σᵢ(B) σᵢ(A)`. -/
+/-- *Von Neumann's trace inequality* for singular values: for linear maps $`A : E \to F` and
+$`B : F \to E` between finite-dimensional inner product spaces,
+$`\operatorname{re} \operatorname{tr}(B A) \le \sum_i \sigma_i(B) \sigma_i(A)`. -/
 theorem re_trace_comp_le_sum_singularValues_mul_singularValues (B : F →ₗ[𝕜] E)
     (A : E →ₗ[𝕜] F) :
     RCLike.re (trace 𝕜 E (B ∘ₗ A)) ≤
@@ -441,9 +461,9 @@ theorem re_trace_comp_le_sum_singularValues_mul_singularValues (B : F →ₗ[�
   refine Finset.sum_subset (Finset.range_mono hFE) fun i _ hi ↦ ?_
   rw [A.singularValues_of_finrank_le_right (by simpa using hi), mul_zero]
 
-/-- The **variational characterization** of the Ky Fan sums: `A.kyFanSum k ≤ c` exactly when
-`‖∑ᵢ ⟪uᵢ, A vᵢ⟫‖ ≤ c` for all orthonormal families `(uᵢ)` in `F` and `(vᵢ)` in `E` with at most
-`k` members. -/
+/-- The *variational characterization* of the Ky Fan sums: {lean}`A.kyFanSum k ≤ c` exactly when
+$`\left\|\sum_i \langle u_i, A v_i\rangle\right\| \le c` for all orthonormal families $`(u_i)` in
+{lean}`F` and $`(v_i)` in {lean}`E` with at most {lean}`k` members. -/
 theorem kyFanSum_le_iff (A : E →ₗ[𝕜] F) {k : ℕ} {c : ℝ} :
     A.kyFanSum k ≤ c ↔ ∀ m ≤ k, ∀ (u : Fin m → F) (v : Fin m → E), Orthonormal 𝕜 u →
       Orthonormal 𝕜 v → ‖∑ i, ⟪u i, A (v i)⟫‖ ≤ c := by
@@ -459,7 +479,7 @@ theorem kyFanSum_le_iff (A : E →ₗ[𝕜] F) {k : ℕ} {c : ℝ} :
     rwa [huv, RCLike.norm_ofReal, abs_of_nonneg (A.kyFanSum_nonneg m),
       kyFanSum_min_finrank_range] at this
 
-/-- The **Ky Fan triangle inequality**: `Kₖ(A + B) ≤ Kₖ(A) + Kₖ(B)` for every `k`. -/
+/-- The *Ky Fan triangle inequality*: $`K_k(A + B) \le K_k(A) + K_k(B)` for every {lean}`k`. -/
 theorem kyFanSum_add_le (A B : E →ₗ[𝕜] F) (k : ℕ) :
     (A + B).kyFanSum k ≤ A.kyFanSum k + B.kyFanSum k := by
   refine (kyFanSum_le_iff _).mpr fun m hm u v hu hv ↦ ?_
@@ -470,9 +490,9 @@ theorem kyFanSum_add_le (A B : E →ₗ[𝕜] F) (k : ℕ) :
   exact (norm_add_le _ _).trans
     (add_le_add (hA.trans (A.kyFanSum_mono hm)) (hB.trans (B.kyFanSum_mono hm)))
 
-/-- **Singular-value triangle majorization.** For every length `n`, the first `n` singular values
-of `A + B` are weakly majorized by the coordinatewise sums of the first `n` singular values of `A`
-and of `B`. -/
+/-- *Singular-value triangle majorization.* For every length {lean}`n`, the first {lean}`n` singular
+values of $`A + B` are weakly majorized by the coordinatewise sums of the first {lean}`n` singular
+values of {lean}`A` and of {lean}`B`. -/
 theorem isWeaklyMajorizedBy_singularValues_add (A B : E →ₗ[𝕜] F) (n : ℕ) :
     TauCeti.IsWeaklyMajorizedBy (fun i : Fin n ↦ (A + B).singularValues i)
       (fun i : Fin n ↦ A.singularValues i + B.singularValues i) where
@@ -486,7 +506,7 @@ theorem isWeaklyMajorizedBy_singularValues_add (A B : E →ₗ[𝕜] F) (n : ℕ
       sum_add_distrib]
     exact kyFanSum_add_le A B (min k n)
 
-/-- The Ky Fan sums are absolutely homogeneous: `Kₖ(c • A) = ‖c‖ Kₖ(A)`. -/
+/-- The Ky Fan sums are absolutely homogeneous: $`K_k(c \cdot A) = \|c\| K_k(A)`. -/
 @[simp]
 theorem kyFanSum_smul (c : 𝕜) (A : E →ₗ[𝕜] F) (k : ℕ) :
     (c • A).kyFanSum k = ‖c‖ * A.kyFanSum k := by
@@ -534,7 +554,7 @@ theorem kyFanSum_comp_linearIsometryEquiv (A : E →ₗ[𝕜] F) (V : E' ≃ₗ�
     rw [Fintype.card_fin] at h
     simpa using h.trans (kyFanSum_mono _ hm)
 
-/-- Extending a map `T : U → W` by zero on `Uᗮ`, then including the image
+/-- Extending a map $`T : U \to W` by zero on {lean}`Uᗮ`, then including the image
 in the target ambient space, does not change its Ky Fan singular-value sums. -/
 @[simp]
 theorem kyFanSum_subtype_comp_comp_orthogonalProjectionOnto
@@ -559,9 +579,9 @@ namespace IsSymmetric
 
 variable {T : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **Ky Fan's trace inequality**: for a symmetric `T` and an orthonormal family `(wᵢ)` with `k`
-members, `∑ᵢ re ⟪T wᵢ, wᵢ⟫` is at most the sum `λ₀ + ⋯ + λₖ₋₁` of the `k` largest eigenvalues
-of `T`. -/
+/-- *Ky Fan's trace inequality*: for a symmetric {lean}`T` and an orthonormal family $`(w_i)` with
+$`k` members, $`\sum_i \operatorname{re} \langle T w_i, w_i\rangle` is at most the sum
+$`\lambda_0 + \cdots + \lambda_{k-1}` of the $`k` largest eigenvalues of {lean}`T`. -/
 theorem sum_re_inner_apply_self_le_sum_eigenvalues (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n)
     {ι : Type*} [Fintype ι] {w : ι → E} (hw : Orthonormal 𝕜 w) :
     ∑ i, RCLike.re ⟪T (w i), w i⟫ ≤
@@ -597,9 +617,10 @@ theorem sum_re_inner_apply_self_le_sum_eigenvalues (hT : T.IsSymmetric) (hn : fi
           (sum_subset (Finset.range_subset_range.mpr hk) fun j _ hj ↦ by simp_all)
         simp [Finset.mem_range.mp hj]
 
-/-- **Ky Fan's maximum principle**: for a symmetric `T` on an `n`-dimensional space and `k ≤ n`,
-the sum `λ₀ + ⋯ + λₖ₋₁` of the `k` largest eigenvalues of `T` is the largest value of
-`∑ᵢ re ⟪T wᵢ, wᵢ⟫` over orthonormal families `(wᵢ)` with `k` members. -/
+/-- *Ky Fan's maximum principle*: for a symmetric {lean}`T` on an {lean}`n`-dimensional space and
+$`k \le n`, the sum $`\lambda_0 + \cdots + \lambda_{k-1}` of the {lean}`k` largest eigenvalues of
+{lean}`T` is the largest value of $`\sum_i \operatorname{re} \langle T w_i, w_i\rangle` over
+orthonormal families $`(w_i)` with {lean}`k` members. -/
 theorem isGreatest_sum_re_inner_apply_self (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) {k : ℕ}
     (hk : k ≤ n) :
     IsGreatest {s | ∃ w : Fin k → E, Orthonormal 𝕜 w ∧ ∑ i, RCLike.re ⟪T (w i), w i⟫ = s}
@@ -610,18 +631,19 @@ theorem isGreatest_sum_re_inner_apply_self (hT : T.IsSymmetric) (hn : finrank �
   · rintro _ ⟨w, hw, rfl⟩
     simpa using hT.sum_re_inner_apply_self_le_sum_eigenvalues hn hw
 
-/-- **Ky Fan's minimum principle**, the lower bound: for a symmetric `T` and an orthonormal family
-`(wᵢ)` with `k` members, `∑ᵢ re ⟪T wᵢ, wᵢ⟫` is at least the sum `λₙ₋₁ + ⋯ + λₙ₋ₖ` of the `k`
-smallest eigenvalues of `T`. -/
+/-- *Ky Fan's minimum principle*, the lower bound: for a symmetric {lean}`T` and an orthonormal
+family $`(w_i)` with $`k` members, $`\sum_i \operatorname{re} \langle T w_i, w_i\rangle` is at least
+the sum $`\lambda_{n-1} + \cdots + \lambda_{n-k}` of the $`k` smallest eigenvalues of {lean}`T`. -/
 theorem sum_eigenvalues_rev_le_sum_re_inner_apply_self (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) {ι : Type*} [Fintype ι] {w : ι → E} (hw : Orthonormal 𝕜 w) :
     ∑ j ∈ univ.filter fun j : Fin n ↦ (j : ℕ) < Fintype.card ι, hT.eigenvalues hn j.rev ≤
       ∑ i, RCLike.re ⟪T (w i), w i⟫ := by
   simpa [hT.eigenvalues_neg hn] using hT.neg.sum_re_inner_apply_self_le_sum_eigenvalues hn hw
 
-/-- **Ky Fan's minimum principle**: for a symmetric `T` on an `n`-dimensional space and `k ≤ n`,
-the sum `λₙ₋₁ + ⋯ + λₙ₋ₖ` of the `k` smallest eigenvalues of `T` is the least value of
-`∑ᵢ re ⟪T wᵢ, wᵢ⟫` over orthonormal families `(wᵢ)` with `k` members. -/
+/-- *Ky Fan's minimum principle*: for a symmetric {lean}`T` on an {lean}`n`-dimensional space and
+$`k \le n`, the sum $`\lambda_{n-1} + \cdots + \lambda_{n-k}` of the {lean}`k` smallest eigenvalues
+of {lean}`T` is the least value of $`\sum_i \operatorname{re} \langle T w_i, w_i\rangle` over
+orthonormal families $`(w_i)` with {lean}`k` members. -/
 theorem isLeast_sum_re_inner_apply_self (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) {k : ℕ}
     (hk : k ≤ n) :
     IsLeast {s | ∃ w : Fin k → E, Orthonormal 𝕜 w ∧ ∑ i, RCLike.re ⟪T (w i), w i⟫ = s}
@@ -634,9 +656,10 @@ theorem isLeast_sum_re_inner_apply_self (hT : T.IsSymmetric) (hn : finrank 𝕜 
   · rintro _ ⟨w, hw, rfl⟩
     simpa using hT.sum_eigenvalues_rev_le_sum_re_inner_apply_self hn hw
 
-/-- **Convexity of the Ky Fan sums of eigenvalues**: for symmetric `S`, `T` and `a, b ≥ 0`, the
-sum of the `k` largest eigenvalues of `a • S + b • T` is at most `a` times the sum of the `k`
-largest eigenvalues of `S` plus `b` times that of `T`. -/
+/-- *Convexity of the Ky Fan sums of eigenvalues*: for symmetric {lean}`S`, {lean}`T` and
+$`a, b \ge 0`, the sum of the {lean}`k` largest eigenvalues of $`a \cdot S + b \cdot T` is at most
+{lean}`a` times the sum of the {lean}`k` largest eigenvalues of {lean}`S` plus {lean}`b` times that
+of {lean}`T`. -/
 theorem prefixSum_eigenvalues_smul_add_smul_le {S : E →ₗ[𝕜] E} (hS : S.IsSymmetric)
     (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (k : ℕ) :
     TauCeti.prefixSum k (((hS.smul (RCLike.conj_ofReal a)).add
@@ -658,8 +681,9 @@ theorem prefixSum_eigenvalues_smul_add_smul_le {S : E →ₗ[𝕜] E} (hS : S.Is
     RCLike.conj_ofReal, map_add, RCLike.re_ofReal_mul, sum_add_distrib, ← mul_sum]
   exact add_le_add (mul_le_mul_of_nonneg_left (hle hS) ha) (mul_le_mul_of_nonneg_left (hle hT) hb)
 
-/-- **Subadditivity of the Ky Fan sums of eigenvalues**: for symmetric `S`, `T`, the sum of the
-`k` largest eigenvalues of `S + T` is at most the sum of those of `S` and of `T`. -/
+/-- *Subadditivity of the Ky Fan sums of eigenvalues*: for symmetric {lean}`S`, {lean}`T`, the sum
+of the {lean}`k` largest eigenvalues of $`S + T` is at most the sum of those of {lean}`S` and of
+{lean}`T`. -/
 theorem prefixSum_eigenvalues_add_le {S : E →ₗ[𝕜] E} (hS : S.IsSymmetric) (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (k : ℕ) :
     TauCeti.prefixSum k ((hS.add hT).eigenvalues hn) ≤
@@ -668,7 +692,8 @@ theorem prefixSum_eigenvalues_add_le {S : E →ₗ[𝕜] E} (hS : S.IsSymmetric)
   rwa [eigenvalues_congr (S₁ := ((1 : ℝ) : 𝕜) • S + ((1 : ℝ) : 𝕜) • T) (by simp) _ (hS.add hT),
     one_mul, one_mul] at h
 
-/-- The eigenvalues of a sum add up: `∑ᵢ λᵢ(T + S) = ∑ᵢ λᵢ(T) + ∑ᵢ λᵢ(S)`. -/
+/-- The eigenvalues of a sum add up:
+$`\sum_i \lambda_i(T + S) = \sum_i \lambda_i(T) + \sum_i \lambda_i(S)`. -/
 theorem sum_eigenvalues_add {S : E →ₗ[𝕜] E} (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) :
     ∑ i, (hT.add hS).eigenvalues hn i = ∑ i, hT.eigenvalues hn i + ∑ i, hS.eigenvalues hn i := by

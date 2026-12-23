@@ -8,31 +8,37 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple
 -- Support only: the shared maximizer step is proof machinery, not part of this file's API.
 import TauCeti.Analysis.InnerProductSpace.Laplacian.BarrierMaximizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximum principles with drift and a nonnegative zeroth-order term
 
-This file combines the two lower-order extensions of the Laplacian maximum principle.  For the
-operator `-Δ - b·∇ + c`, a nonnegative zeroth-order coefficient and a bounded drift preserve the
-weak maximum principle.  The sign condition on `c` and the nonnegativity of the frontier bound are
-explicit, as required for the standard estimate `sup u ≤ sup (u⁺|∂Ω)`.
+This file combines the two lower-order extensions of the Laplacian maximum principle. For the
+operator $`-\Delta - b\cdot\nabla + c`, a nonnegative zeroth-order coefficient and a bounded drift
+preserve the weak maximum principle. The sign condition on $`c` and the nonnegativity of the
+frontier bound are explicit, as required for the standard estimate
+$`\sup u \le \sup (u^+|\partial\Omega)`.
 
-Following Gilbarg--Trudinger, *Elliptic Partial Differential Equations of Second Order*, Chapter 3,
-the proof adapts the weak-principle argument from `DriftMaximumPrinciple`: it perturbs a subsolution
-by the same positive exponential barrier. At a positive interior maximum, its derivative vanishes
-and its Laplacian is nonpositive, while the subsolution inequality, `c ≥ 0`, and strict positivity
-of the barrier give the opposite strict inequality.
+Following Gilbarg--Trudinger, _Elliptic Partial Differential Equations of Second Order_, Chapter 3,
+the proof adapts the weak-principle argument from
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple`: it perturbs a
+subsolution by the same positive exponential barrier. At a positive interior maximum, its derivative
+vanishes and its Laplacian is nonpositive, while the subsolution inequality, $`c \ge 0`, and strict
+positivity of the barrier give the opposite strict inequality.
 
 ## Main declarations
 
-* `TauCeti.le_of_mul_le_laplacian_add_fderiv_le_frontier`: the weak maximum principle for
-  `-Δ - b·∇ + c`.
-* `TauCeti.ge_of_laplacian_add_fderiv_le_mul_ge_frontier` and
-  `TauCeti.abs_le_of_laplacian_add_fderiv_eq_mul_abs_le_frontier`: its lower and two-sided forms.
-* `TauCeti.le_of_laplacian_add_fderiv_sub_mul_le_laplacian_add_fderiv_sub_mul_of_le_frontier`:
+* {forward}`TauCeti.le_of_mul_le_laplacian_add_fderiv_le_frontier`: the weak maximum principle for
+  $`-\Delta - b\cdot\nabla + c`.
+* {forward}`TauCeti.ge_of_laplacian_add_fderiv_le_mul_ge_frontier` and
+  {forward}`TauCeti.abs_le_of_laplacian_add_fderiv_eq_mul_abs_le_frontier`: its lower and two-sided
+  forms.
+* {forward}`TauCeti.le_of_laplacian_add_fderiv_sub_mul_le_laplacian_add_fderiv_sub_mul_of_le_frontier`:
   the corresponding comparison principle.
-* `TauCeti.eqOn_of_laplacian_add_fderiv_sub_mul_eq_of_eqOn_frontier`: Dirichlet uniqueness for
-  equal operator values.
+* {forward}`TauCeti.eqOn_of_laplacian_add_fderiv_sub_mul_eq_of_eqOn_frontier`: Dirichlet uniqueness
+  for equal operator values.
 -/
 
 public section
@@ -46,11 +52,11 @@ open InnerProductSpace Laplacian Topology RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [Nontrivial E]
 
-/-- **Weak maximum principle for `-Δ - b·∇ + c`.**
+/-- *Weak maximum principle for $`-\Delta - b\cdot\nabla + c`.*
 
-If `c` is nonnegative, `b` has norm at most `β` on the interior of a compact set, and
-`c x * f x ≤ Δ f x + fderiv ℝ f x (b x)`, then every nonnegative frontier bound for `f` is a
-bound on the whole set. -/
+If {lean}`c` is nonnegative, {lean}`b` has norm at most {lean}`β` on the interior of a compact set,
+and {lean}`c x * f x ≤ Δ f x + fderiv ℝ f x (b x)`, then every nonnegative frontier bound for
+{lean}`f` is a bound on the whole set. -/
 theorem le_of_mul_le_laplacian_add_fderiv_le_frontier {K : Set E} (hK : IsCompact K)
     {c f : E → ℝ} {b : E → E} {β m : ℝ} (hm : 0 ≤ m) (hcont : ContinuousOn f K)
     (hcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x) (hc : ∀ ⦃x⦄, x ∈ interior K → 0 ≤ c x)
@@ -72,8 +78,8 @@ theorem le_of_mul_le_laplacian_add_fderiv_le_frontier {K : Set E} (hK : IsCompac
   refine ⟨z, hzK, ?_, hfz⟩
   simpa only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using isMaxOn_iff.mp hzmax x hxK
 
-/-- **Weak minimum principle for `-Δ - b·∇ + c`.** This is the negation-dual of
-`le_of_mul_le_laplacian_add_fderiv_le_frontier`. -/
+/-- *Weak minimum principle for $`-\Delta - b\cdot\nabla + c`.* This is the negation-dual of
+{name}`le_of_mul_le_laplacian_add_fderiv_le_frontier`. -/
 theorem ge_of_laplacian_add_fderiv_le_mul_ge_frontier {K : Set E} (hK : IsCompact K)
     {c f : E → ℝ} {b : E → E} {β m : ℝ} (hm : m ≤ 0) (hcont : ContinuousOn f K)
     (hcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x) (hc : ∀ ⦃x⦄, x ∈ interior K → 0 ≤ c x)
@@ -92,7 +98,7 @@ theorem ge_of_laplacian_add_fderiv_le_mul_ge_frontier {K : Set E} (hK : IsCompac
       linarith [hsuper hy]) (fun y hy => by simpa using neg_le_neg (hbdry hy)) hx
   simpa using neg_le_neg h
 
-/-- A solution of `-Δ f - b·∇f + c f = 0` is bounded in absolute value by every
+/-- A solution of $`-\Delta f - b\cdot\nabla f + c f = 0` is bounded in absolute value by every
 bound for its absolute value on the frontier. -/
 theorem abs_le_of_laplacian_add_fderiv_eq_mul_abs_le_frontier {K : Set E} (hK : IsCompact K)
     {c f : E → ℝ} {b : E → E} {β M : ℝ} (hcont : ContinuousOn f K)
@@ -110,9 +116,9 @@ theorem abs_le_of_laplacian_add_fderiv_eq_mul_abs_le_frontier {K : Set E} (hK : 
     le_of_mul_le_laplacian_add_fderiv_le_frontier hK hM hcont hcd hc hb
       (fun y hy => (hsol hy).ge) (fun y hy => (abs_le.mp (hbdry hy)).2) hx⟩
 
-/-- **Comparison principle for `-Δ - b·∇ + c`.** Functions acted on by the same lower-order
-coefficients are ordered on a compact set when their operator values and frontier values are
-ordered. -/
+/-- *Comparison principle for $`-\Delta - b\cdot\nabla + c`.* Functions acted on by the same
+lower-order coefficients are ordered on a compact set when their operator values and frontier values
+are ordered. -/
 theorem le_of_laplacian_add_fderiv_sub_mul_le_laplacian_add_fderiv_sub_mul_of_le_frontier
     {K : Set E} (hK : IsCompact K) {c f g : E → ℝ}
     {b : E → E} {β : ℝ} (hfcont : ContinuousOn f K) (hgcont : ContinuousOn g K)
@@ -133,8 +139,8 @@ theorem le_of_laplacian_add_fderiv_sub_mul_le_laplacian_add_fderiv_sub_mul_of_le
       linarith [hL hy]) (fun y hy => sub_nonpos.mpr (hbdry hy)) hx
   exact sub_nonpos.mp h
 
-/-- **Dirichlet uniqueness for `-Δ - b·∇ + c`.** Equal operator values and equal frontier data
-force two functions to agree throughout the compact set. -/
+/-- *Dirichlet uniqueness for $`-\Delta - b\cdot\nabla + c`.* Equal operator values and equal
+frontier data force two functions to agree throughout the compact set. -/
 theorem eqOn_of_laplacian_add_fderiv_sub_mul_eq_of_eqOn_frontier {K : Set E} (hK : IsCompact K)
     {c f g : E → ℝ} {b : E → E} {β : ℝ} (hfcont : ContinuousOn f K) (hgcont : ContinuousOn g K)
     (hfcd : ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 f x)

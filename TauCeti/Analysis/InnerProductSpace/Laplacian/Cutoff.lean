@@ -10,26 +10,31 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilated cutoffs with Laplacian bounds
 
-In a finite-dimensional real inner product space, dilating a fixed smooth bump by `R` gives cutoffs
-`χ_R`, equal to `1` on `ball 0 R` and to `0` off `closedBall 0 (2R)`, with
-`‖Dχ_R‖ = O(1/R)` and `|Δχ_R| = O(1/R²)` uniformly in `R`
-(`TauCeti.exists_forall_contDiff_cutoff_ball_norm_laplacian_le`). These are the truncations used
-to localize solutions of the Poisson equation: the error `Δ(χ_R u) - χ_R Δu` lives on the annulus
-`R ≤ ‖x‖ ≤ 2R` and is controlled by the decay of `u` and `Du` there.
+In a finite-dimensional real inner product space, dilating a fixed smooth bump by $`R` gives cutoffs
+$`\chi_R`, equal to $`1` on $`\operatorname{ball}(0, R)` and to $`0` off
+$`\operatorname{closedBall}(0, 2R)`, with $`\|D\chi_R\| = O(1/R)` and $`|\Delta\chi_R| = O(1/R^2)`
+uniformly in $`R` ({forward}`TauCeti.exists_forall_contDiff_cutoff_ball_norm_laplacian_le`). These
+are the truncations used to localize solutions of the Poisson equation: the error
+$`\Delta(\chi_R u) - \chi_R \Delta u` lives on the annulus $`R \le \|x\| \le 2R` and is controlled
+by the decay of $`u` and $`Du` there.
 
-In dimension two the bound `|Δχ_R| = O(1/R²)` makes `∫ |Δχ_R|` bounded uniformly in `R`, so
-`∫ Δχ_R f → 0` for every `f` tending to `0` at infinity
-(`TauCeti.tendsto_integral_laplacian_smul_of_tendsto_cocompact`). This lets identities tested
-against `χ_R` pass to `R → ∞`. The same holds for the cutoffs `χ_R h` of a harmonic weight `h`
-which, with its derivative, grows at most like `‖x‖ᵏ`, against every `f` with `‖x‖ᵏ⁺¹ f → 0`
-(`TauCeti.tendsto_integral_laplacian_mul_smul_of_tendsto_cocompact`): then
-`Δ(χ_R h) = h Δχ_R + 2 ⟪∇χ_R, ∇h⟫` is `O(Rᵏ⁻¹)` on the annulus `R ≤ ‖x‖ ≤ 2R`. This lets
-identities tested against `χ_R h` pass to `R → ∞`, giving the moments of a distribution against
-harmonic polynomials.
+In dimension two the bound $`|\Delta\chi_R| = O(1/R^2)` makes $`\int |\Delta\chi_R|` bounded
+uniformly in $`R`, so $`\int \Delta\chi_R f \to 0` for every $`f` tending to $`0` at infinity
+({forward}`TauCeti.tendsto_integral_laplacian_smul_of_tendsto_cocompact`). This lets identities
+tested against $`\chi_R` pass to $`R \to \infty`. The same holds for the cutoffs $`\chi_R h` of a
+harmonic weight $`h` which, with its derivative, grows at most like $`\|x\|^k`, against every $`f`
+with $`\|x\|^{k+1} f \to 0`
+({forward}`TauCeti.tendsto_integral_laplacian_mul_smul_of_tendsto_cocompact`): then
+$`\Delta(\chi_R h) = h \Delta\chi_R + 2 \langle \nabla\chi_R, \nabla h \rangle` is $`O(R^{k-1})` on
+the annulus $`R \le \|x\| \le 2R`. This lets identities tested against $`\chi_R h` pass to
+$`R \to \infty`, giving the moments of a distribution against harmonic polynomials.
 -/
 
 public section
@@ -41,11 +46,12 @@ open scoped ContDiff Laplacian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Dilated cutoffs with Laplacian bounds.** There is a constant `C` such that for every `R > 0`
-some smooth compactly supported `χ` equals `1` near every point of `ball 0 R`, equals `0` near
-every point outside `closedBall 0 (2R)`, and satisfies `0 ≤ χ ≤ 1`, `‖Dχ‖ ≤ C / R` and
-`|Δχ| ≤ C / R²`. The cutoff is `x ↦ b (R⁻¹ • x)` for a fixed smooth bump `b` equal to `1` on
-`closedBall 0 1` and supported in `closedBall 0 2`. -/
+/-- *Dilated cutoffs with Laplacian bounds.* There is a constant $`C` such that for every $`R > 0`
+some smooth compactly supported $`\chi` equals $`1` near every point of {forward_lean}`ball 0 R`,
+equals $`0` near every point outside $`\operatorname{closedBall}(0, 2R)`, and satisfies
+$`0 \le \chi \le 1`, $`\|D\chi\| \le C / R` and $`|\Delta\chi| \le C / R^2`. The cutoff is
+$`x \mapsto b (R^{-1} \cdot x)` for a fixed smooth bump $`b` equal to $`1` on {lean}`closedBall 0 1`
+and supported in {lean}`closedBall 0 2`. -/
 theorem exists_forall_contDiff_cutoff_ball_norm_laplacian_le :
     ∃ C : ℝ, ∀ R : ℝ, 0 < R → ∃ χ : E → ℝ,
       ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ (∀ x, ‖x‖ < R → χ =ᶠ[𝓝 x] fun _ => 1) ∧
@@ -92,8 +98,9 @@ open InnerProductSpace
 variable [MeasurableSpace E] [BorelSpace E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {ι : Type*} {l : Filter ι} {χ : ι → E → ℝ} {R : ι → ℝ}
 
-/-- In a two-dimensional space, a function bounded by `a / r²` and supported in
-`closedBall 0 (2 * r)` has integral of norm at most `4 a μ(closedBall 0 1)`. -/
+/-- In a two-dimensional space, a function bounded by $`a / r^2` and supported in
+{lean}`closedBall 0 (2 * r)` has integral of norm at most
+$`4 a \mu(\operatorname{closedBall}(0, 1))`. -/
 private theorem norm_integral_le_of_norm_le_indicator_closedBall (μ : Measure E)
     [μ.IsAddHaarMeasure] (hE : Module.finrank ℝ E = 2) {f : E → F} {r a : ℝ} (hr : 0 < r)
     (hf : ∀ x, ‖f x‖ ≤ (closedBall (0 : E) (2 * r)).indicator (fun _ ↦ a / r ^ 2) x) :
@@ -106,10 +113,11 @@ private theorem norm_integral_le_of_norm_le_indicator_closedBall (μ : Measure E
   field_simp
   ring
 
-/-- **Laplacians of planar cutoffs against decaying functions.** In a two-dimensional space, let
-the cutoffs `χ i` equal `1` near `ball 0 (R i)` and `0` near the complement of
-`closedBall 0 (2 * R i)`, with `|Δ χ i| ≤ C / (R i)²` and `R i → ∞`. Then `∫ Δ χ i • f → 0` for
-every `f` tending to `0` at infinity, since `∫ |Δ χ i|` is bounded uniformly in `i`. -/
+/-- *Laplacians of planar cutoffs against decaying functions.* In a two-dimensional space, let the
+cutoffs $`\chi i` equal $`1` near $`\operatorname{ball}(0, R(i))` and $`0` near the complement of
+$`\operatorname{closedBall}(0, 2 \cdot R(i))`, with $`|\Delta \chi i| \le C / (R i)^2` and
+$`R i \to \infty`. Then $`\int \Delta \chi i \cdot f \to 0` for every {lean}`f` tending to $`0` at
+infinity, since $`\int |\Delta \chi i|` is bounded uniformly in $`i`. -/
 theorem tendsto_integral_laplacian_smul_of_tendsto_cocompact (μ : Measure E)
     [μ.IsAddHaarMeasure] (hE : Module.finrank ℝ E = 2) {C : ℝ} (hR : Tendsto R l atTop)
     (hχ1 : ∀ i x, ‖x‖ < R i → χ i =ᶠ[𝓝 x] fun _ => 1)
@@ -155,8 +163,8 @@ theorem tendsto_integral_laplacian_smul_of_tendsto_cocompact (μ : Measure E)
       nlinarith [mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hV) (le_max_right C 0)]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Off the annulus `r ≤ ‖x‖ ≤ 2r`, where the cutoff `χ` is locally constant, `Δ (χ h) = 0` for a
-harmonic `h`. -/
+/-- Off the annulus $`r \le \|x\| \le 2r`, where the cutoff {lean}`χ` is locally constant,
+$`\Delta (\chi h) = 0` for a harmonic {lean}`h`. -/
 private theorem laplacian_mul_eq_zero_of_lt_or_lt {χ h : E → ℝ} {x : E} {r : ℝ}
     (hχ1 : ‖x‖ < r → χ =ᶠ[𝓝 x] fun _ => 1) (hχ0 : 2 * r < ‖x‖ → χ =ᶠ[𝓝 x] fun _ => 0)
     (hΔ : Δ h = 0) (hx : ‖x‖ < r ∨ 2 * r < ‖x‖) : Δ (fun y ↦ χ y * h y) x = 0 := by
@@ -170,9 +178,11 @@ private theorem laplacian_mul_eq_zero_of_lt_or_lt {χ h : E → ℝ} {x : E} {r 
 omit [MeasurableSpace E] [BorelSpace E] in
 open Gradient in
 /-- The pointwise estimate behind
-`TauCeti.tendsto_integral_laplacian_mul_smul_of_tendsto_cocompact`. Let `1 ≤ r ≤ ‖x‖`,
-`‖Dχ x‖ ≤ C / r`, `|Δχ x| ≤ C / r²`, `|h x| ≤ c ‖x‖ᵏ`, `‖Dh x‖ ≤ c ‖x‖ᵏ`, `Δh x = 0` and
-`‖x‖ᵏ⁺¹ ‖f x‖ ≤ ε`. Then `‖Δ (χ h) x • f x‖ ≤ 3 c C ε / r²`. -/
+{forward}`TauCeti.tendsto_integral_laplacian_mul_smul_of_tendsto_cocompact`. Let
+$`1 \le r \le \|x\|`, $`\|D\chi(x)\| \le C / r`, $`|\Delta\chi(x)| \le C / r^2`,
+$`|h(x)| \le c \|x\|^k`, $`\|Dh(x)\| \le c \|x\|^k`, $`\Delta h(x) = 0` and
+$`\|x\|^{k+1} \|f(x)\| \le \varepsilon`. Then
+$`\|\Delta (\chi h) x \cdot f x\| \le 3 c C \varepsilon / r^2`. -/
 private theorem norm_laplacian_mul_smul_le {χ h : E → ℝ} {f : E → F} {x : E} {r c C ε : ℝ}
     {k : ℕ} (hχ : ContDiffAt ℝ 2 χ x) (hh : ContDiffAt ℝ 2 h x) (hΔ : Δ h x = 0) (hr : 1 ≤ r)
     (hxr : r ≤ ‖x‖) (hc : 0 ≤ c) (hC : 0 ≤ C) (hχD : ‖fderiv ℝ χ x‖ ≤ C / r)
@@ -205,11 +215,14 @@ private theorem norm_laplacian_mul_smul_le {χ h : E → ℝ} {f : E → F} {x :
         linarith [show 2 / r + 1 / r = 3 / r by ring]
     _ = 3 * c * C * ε / r ^ 2 := by ring
 
-/-- **Laplacians of planar cutoffs of harmonic weights against decaying functions.** In a
-two-dimensional space, let the `C²` cutoffs `χ i` equal `1` near `ball 0 (R i)` and `0` near the
-complement of `closedBall 0 (2 * R i)`, with `‖Dχ i‖ ≤ C / R i`, `|Δ χ i| ≤ C / (R i)²` and
-`R i → ∞`. Let `h` be a `C²` harmonic function such that `h` and `Dh` are `O(‖x‖ᵏ)` at infinity.
-Then `∫ Δ (χ i h) • f → 0` for every `f` such that `‖x‖ᵏ⁺¹ f x → 0` at infinity. -/
+/-- *Laplacians of planar cutoffs of harmonic weights against decaying functions.* In a
+two-dimensional space, let the $`C^2` cutoffs $`\chi i` equal $`1` near
+$`\operatorname{ball}(0, R(i))` and $`0` near the complement of
+$`\operatorname{closedBall}(0, 2 \cdot R(i))`, with $`\|D\chi i\| \le C / R i`,
+$`|\Delta \chi i| \le C / (R i)^2` and $`R i \to \infty`. Let {lean}`h` be a $`C^2` harmonic
+function such that {lean}`h` and $`Dh` are $`O(\|x\|^k)` at infinity. Then
+$`\int \Delta (\chi i h) \cdot f \to 0` for every {lean}`f` such that $`\|x\|^{k+1} f(x) \to 0` at
+infinity. -/
 theorem tendsto_integral_laplacian_mul_smul_of_tendsto_cocompact (μ : Measure E)
     [μ.IsAddHaarMeasure] (hE : Module.finrank ℝ E = 2) {C : ℝ} (hR : Tendsto R l atTop)
     (hχ : ∀ i, ContDiff ℝ 2 (χ i)) (hχ1 : ∀ i x, ‖x‖ < R i → χ i =ᶠ[𝓝 x] fun _ => 1)

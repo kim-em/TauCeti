@@ -11,70 +11,85 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Real.QuadraticLocalBound
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mean-value inequality for `Δ w ≥ -A w²`
+# The mean-value inequality for $`\Delta w \ge -A w^2`
 
-Let `E` be a real inner product space of dimension two with an additive Haar measure `μ`, and let
-`w ≥ 0` be a `C²` function on a ball `ball x₀ r` with
+Let $`E` be a real inner product space of dimension two with an additive Haar measure $`\mu`, and
+let $`w \ge 0` be a $`C^2` function on a ball $`\operatorname{ball}(x_0, r)` with
 
-`Δ w ≥ -A w²`.
+$`\Delta w \ge -A w^2`.
 
-The **mean-value inequality** says that if the integral of `w` over the ball is small,
-`8 A ∫ w < μ (ball 0 1)`, then `w` is controlled at the centre by its average:
+The *mean-value inequality* says that if the integral of $`w` over the ball is small,
+$`8 A \int w < \mu(\operatorname{ball}(0, 1))`, then $`w` is controlled at the centre by its
+average:
 
-`μ (ball x₀ r) * w x₀ ≤ 8 * ∫ x in ball x₀ r, w x ∂μ`.
+$`\mu(\operatorname{ball}(x_0, r)) \cdot w(x_0) \le 8 \int_{\operatorname{ball}(x_0, r)} w(x) \, d\mu`.
 
-For Lebesgue measure on `ℂ`, with `r > 0` and `A > 0`, this is `w x₀ ≤ 8 / (π r²) ∫ w` under
-`∫ w < π / (8 A)`. Applied to the energy density `w = |du|²` of a `J`-holomorphic curve, which
-satisfies such a differential inequality, it bounds the derivative of a curve with small energy
-pointwise; this is the analytic input to bubbling and Gromov compactness. The nonlinearity `w²` is
-critical in dimension two: both sides of the hypothesis and the conclusion scale in the same way
-under dilations, which is why the smallness condition does not depend on `r`.
+For Lebesgue measure on $`\mathbb{C}`, with $`r > 0` and $`A > 0`, this is
+$`w(x_0) \le \frac{8}{\pi r^2} \int w` under $`\int w < \pi / (8 A)`. Applied to the energy density
+$`w = |du|^2` of a $`J`-holomorphic curve, which satisfies such a differential inequality, it bounds
+the derivative of a curve with small energy pointwise; this is the analytic input to bubbling and
+Gromov compactness. The nonlinearity $`w^2` is critical in dimension two: both sides of the
+hypothesis and the conclusion scale in the same way under dilations, which is why the smallness
+condition does not depend on $`r`.
 
 The proof has two steps.
 
-* **A quadratic correction.** If `Δ w ≥ -K` on `ball x₀ R`, then `w + K ‖x - x₀‖² / (2n)` has
-  nonnegative Laplacian, and the sub-mean-value inequality
-  `TauCeti.mul_le_setIntegral_ball_of_laplacian_nonneg` together with
-  `∫ x in ball x₀ R, ‖x - x₀‖² = n R² μ (ball x₀ R) / (n + 2)` gives
-  `μ (ball x₀ R) * w x₀ ≤ ∫ w + K R² μ (ball x₀ R) / (2 (n + 2))`, in any dimension `n`.
-* **Choosing the centre.** The continuous function `(r - ρ)² w z` on the compact set
-  `{(ρ, z) | 0 ≤ ρ ≤ r, dist z x₀ ≤ ρ}` attains its maximum at some `(ρ, z)`. With
-  `c = w z` and `ε = (r - ρ) / 2`, maximality gives `r² w x₀ ≤ 4 ε² c` and `w ≤ 4 c` on
-  `closedBall z ε`, so `Δ w ≥ -16 A c²` there. The first step on a ball `ball z δ` with `δ ≤ ε`
-  and `4 A c δ² ≤ 1` gives `δ² c μ (ball 0 1) ≤ 2 ∫ w`. If `δ = ε` is allowed, this together with
-  `r² w x₀ ≤ 4 ε² c` is the claim; otherwise `δ² = 1 / (4 A c)` contradicts the smallness of
-  `∫ w`.
+* *A quadratic correction.* If $`\Delta w \ge -K` on $`\operatorname{ball}(x_0, R)`, then
+  $`w + K \|x - x_0\|^2 / (2n)` has nonnegative Laplacian, and the sub-mean-value inequality
+  {name}`TauCeti.mul_le_setIntegral_ball_of_laplacian_nonneg` together with
+  $`\int_{\operatorname{ball}(x_0, R)} \|x - x_0\|^2 = n R^2 \mu(\operatorname{ball}(x_0, R)) / (n + 2)`
+  gives
+  $`\mu(\operatorname{ball}(x_0, R)) \cdot w(x_0) \le \int w + K R^2 \mu(\operatorname{ball}(x_0, R)) / (2 (n + 2))`,
+  in any dimension $`n`.
+* *Choosing the centre.* The continuous function $`(r - \rho)^2 w z` on the compact set
+  $`\{(\rho, z) \mid 0 \le \rho \le r,\ \operatorname{dist}(z, x_0) \le \rho\}` attains its maximum
+  at some $`(\rho, z)`. With $`c = w(z)` and $`\varepsilon = (r - \rho) / 2`, maximality gives
+  $`r^2 w x_0 \le 4 \varepsilon^2 c` and $`w \le 4 c` on
+  $`\operatorname{closedBall}(z, \varepsilon)`, so $`\Delta w \ge -16 A c^2` there. The first step
+  on a ball $`\operatorname{ball}(z, \delta)` with $`\delta \le \varepsilon` and
+  $`4 A c \delta^2 \le 1` gives $`\delta^2 c \, \mu(\operatorname{ball}(0, 1)) \le 2 \int w`. If
+  $`\delta = \varepsilon` is allowed, this together with $`r^2 w x_0 \le 4 \varepsilon^2 c` is the
+  claim; otherwise $`\delta^2 = 1 / (4 A c)` contradicts the smallness of $`\int w`.
 
-Applied to `-f`, the inequality for `Δ w ≥ -K` also gives a converse of the sub-mean-value
-inequality: a function `C²` near `x` with `f x` at most its averages over arbitrarily small balls
-about `x` has `Δ f x ≥ 0` (`TauCeti.laplacian_nonneg_of_frequently_le_setAverage`), since
-`Δ f < 0` near `x` would put `f x` strictly above these averages.
+Applied to $`-f`, the inequality for $`\Delta w \ge -K` also gives a converse of the sub-mean-value
+inequality: a function $`C^2` near $`x` with $`f(x)` at most its averages over arbitrarily small
+balls about $`x` has $`\Delta f x \ge 0`
+({forward}`TauCeti.laplacian_nonneg_of_frequently_le_setAverage`), since $`\Delta f < 0` near $`x`
+would put $`f(x)` strictly above these averages.
 
-For the linear inequality `Δ w ≥ -A w` with `w ≥ 0`, the function `w + κ` with `κ > 0`
-satisfies `Δ (w + κ) ≥ -(A / κ) (w + κ)²`. On a ball with `16 A μ (ball x₀ r) ≤ μ (ball 0 1)`,
-the quadratic inequality applies as soon as `κ > 16 A ∫ w / μ (ball 0 1)`, and letting `κ` decrease
-to this value gives `μ (ball x₀ r) * w x₀ ≤ 15 ∫ w` without any smallness condition on `∫ w`.
+For the linear inequality $`\Delta w \ge -A w` with $`w \ge 0`, the function $`w + \kappa` with
+$`\kappa > 0` satisfies $`\Delta (w + \kappa) \ge -(A / \kappa) (w + \kappa)^2`. On a ball with
+$`16 A \mu (\operatorname{ball}(x_0, r)) \le \mu(\operatorname{ball}(0, 1))`, the quadratic
+inequality applies as soon as $`\kappa > 16 A \int w / \mu(\operatorname{ball}(0, 1))`, and letting
+$`\kappa` decrease to this value gives
+$`\mu(\operatorname{ball}(x_0, r)) \cdot w(x_0) \le 15 \int w` without any smallness condition on
+$`\int w`.
 
 ## Main declarations
 
-* `TauCeti.mul_le_setIntegral_ball_add_of_neg_le_laplacian`: the mean-value inequality for
-  `Δ w ≥ -K`, in any dimension.
-* `TauCeti.laplacian_nonneg_of_frequently_le_setAverage`: a `C²` function with the
-  sub-mean-value inequality on arbitrarily small balls about `x` has nonnegative Laplacian at `x`.
-* `TauCeti.abs_setIntegral_ball_sub_mul_sub_mul_laplacian_le`: the second-order expansion of the
-  integral of a `C²` function over a ball, from the mean-value inequality for `f` and `-f`.
-* `TauCeti.mul_le_eight_mul_setIntegral_ball_of_neg_mul_sq_le_laplacian`: **the mean-value
-  inequality** for `Δ w ≥ -A w²` in dimension two.
-* `TauCeti.mul_le_fifteen_mul_setIntegral_ball_of_neg_mul_le_laplacian`: the linear version for
-  `Δ w ≥ -A w` on balls with `16 A μ (ball x₀ r) ≤ μ (ball 0 1)`, which needs no smallness of
-  `∫ w`.
+* {forward}`TauCeti.mul_le_setIntegral_ball_add_of_neg_le_laplacian`: the mean-value inequality for
+  $`\Delta w \ge -K`, in any dimension.
+* {forward}`TauCeti.laplacian_nonneg_of_frequently_le_setAverage`: a $`C^2` function with the
+  sub-mean-value inequality on arbitrarily small balls about $`x` has nonnegative Laplacian at $`x`.
+* {forward}`TauCeti.abs_setIntegral_ball_sub_mul_sub_mul_laplacian_le`: the second-order expansion
+  of the integral of a $`C^2` function over a ball, from the mean-value inequality for $`f` and
+  $`-f`.
+* {forward}`TauCeti.mul_le_eight_mul_setIntegral_ball_of_neg_mul_sq_le_laplacian`: *the mean-value
+  inequality* for $`\Delta w \ge -A w^2` in dimension two.
+* {forward}`TauCeti.mul_le_fifteen_mul_setIntegral_ball_of_neg_mul_le_laplacian`: the linear version
+  for $`\Delta w \ge -A w` on balls with
+  $`16 A \mu (\operatorname{ball}(x_0, r)) \le \mu(\operatorname{ball}(0, 1))`, which needs no
+  smallness of $`\int w`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.3 (the mean-value inequality).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.3 (the mean-value inequality).
 -/
 
 public section
@@ -86,9 +101,11 @@ open InnerProductSpace Laplacian MeasureTheory Metric Set Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **The mean-value inequality for `Δ w ≥ -K`.** If `w` is `C²` on the ball `ball x₀ R`,
-continuous on its closure, and `Δ w ≥ -K` on the ball, then, in dimension `n`,
-`μ (ball x₀ R) * w x₀ ≤ ∫ x in ball x₀ R, w x ∂μ + K R² / (2 (n + 2)) * μ (ball x₀ R)`. -/
+/-- *The mean-value inequality for $`\Delta w \ge -K`.* If {lean}`w` is $`C^2` on the ball
+{lean}`ball x₀ R`, continuous on its closure, and $`\Delta w \ge -K` on the ball, then, in dimension
+$`n`,
+$`\mu(\operatorname{ball}(x_0, R)) \cdot w(x_0) \le \int_{\operatorname{ball}(x_0, R)} w(x) \, d\mu + \frac{K R^2}{2 (n + 2)} \mu(\operatorname{ball}(x_0, R))`.
+-/
 theorem mul_le_setIntegral_ball_add_of_neg_le_laplacian {w : E → ℝ} {x₀ : E}
     {R K : ℝ} (hw : ContDiffOn ℝ 2 w (ball x₀ R)) (hwc : ContinuousOn w (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, -K ≤ Δ w x) :
@@ -140,9 +157,9 @@ theorem mul_le_setIntegral_ball_add_of_neg_le_laplacian {w : E → ℝ} {x₀ : 
   calc μ.real (ball x₀ R) * w x₀ ≤ _ := hsub
     _ = _ := by rw [hc_def]; field_simp
 
-/-- **The Laplacian of a function with the sub-mean-value property is nonnegative.** If `f` is
-`C²` near `x` and `f x` is at most the average of `f` over `ball x r` for arbitrarily small radii
-`r > 0`, then `Δ f x ≥ 0`. -/
+/-- *The Laplacian of a function with the sub-mean-value property is nonnegative.* If {lean}`f` is
+$`C^2` near {lean}`x` and {lean}`f x` is at most the average of {lean}`f` over
+$`\operatorname{ball}(x, r)` for arbitrarily small radii $`r > 0`, then {lean}`Δ f x ≥ 0`. -/
 theorem laplacian_nonneg_of_frequently_le_setAverage {f : E → ℝ} {x : E}
     (hf : ContDiffAt ℝ 2 f x) (h : ∃ᶠ r in 𝓝[>] 0, f x ≤ ⨍ y in ball x r, f y ∂μ) :
     0 ≤ Δ f x := by
@@ -172,11 +189,11 @@ theorem laplacian_nonneg_of_frequently_le_setAverage {f : E → ℝ} {x : E}
       (pow_pos hrδ.1 2)) hn) hpos
   linarith
 
-/-- **The second-order expansion of ball integrals.** If `f` is `C²` on the ball `ball x₀ R`,
-continuous on its closure, and its Laplacian stays within `η` of `Δ f x₀` on the ball, then, in
-dimension `n`, the integral of `f` over the ball is
-`μ(ball x₀ R) f x₀ + R² / (2 (n + 2)) μ(ball x₀ R) Δ f x₀` up to an error of at most
-`R² / (2 (n + 2)) μ(ball x₀ R) η`. -/
+/-- *The second-order expansion of ball integrals.* If {lean}`f` is $`C^2` on the ball
+{lean}`ball x₀ R`, continuous on its closure, and its Laplacian stays within {lean}`η` of
+{lean}`Δ f x₀` on the ball, then, in dimension $`n`, the integral of {lean}`f` over the ball is
+$`\mu(\operatorname{ball}(x_0, R)) f(x_0) + \frac{R^2}{2 (n + 2)} \mu(\operatorname{ball}(x_0, R)) \Delta f(x_0)`
+up to an error of at most $`\frac{R^2}{2 (n + 2)} \mu(\operatorname{ball}(x_0, R)) \eta`. -/
 theorem abs_setIntegral_ball_sub_mul_sub_mul_laplacian_le {f : E → ℝ} {x₀ : E} {R η : ℝ}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, |Δ f x - Δ f x₀| ≤ η) :
@@ -197,10 +214,11 @@ theorem abs_setIntegral_ball_sub_mul_sub_mul_laplacian_le {f : E → ℝ} {x₀ 
   · linear_combination h₂
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Choice of the centre.** For `w` continuous on `closedBall x₀ r`, a maximum `(ρ, z)` of
-`(r - ρ) ^ 2 * w z` over `{(ρ, z) | 0 ≤ ρ ≤ r, dist z x₀ ≤ ρ}` satisfies
-`r ^ 2 * w x₀ ≤ (r - ρ) ^ 2 * w z`, and `((r - ρ) / 2) ^ 2 * w y ≤ (r - ρ) ^ 2 * w z` for every
-`y` within `(r - ρ) / 2` of `z`. -/
+/-- *Choice of the centre.* For {lean}`w` continuous on {lean}`closedBall x₀ r`, a maximum
+$`(\rho, z)` of $`(r - \rho)^2 w(z)` over
+$`\{(\rho, z) \mid 0 \le \rho \le r,\ \operatorname{dist}(z, x_0) \le \rho\}` satisfies
+$`r^2 w(x_0) \le (r - \rho)^2 w(z)`, and $`((r - \rho) / 2)^2 w(y) \le (r - \rho)^2 w(z)` for every
+$`y` within $`(r - \rho) / 2` of $`z`. -/
 private lemma exists_center {w : E → ℝ} {x₀ : E} {r : ℝ} (hr : 0 < r)
     (hwc : ContinuousOn w (closedBall x₀ r)) :
     ∃ ρ z, 0 ≤ ρ ∧ ρ ≤ r ∧ dist z x₀ ≤ ρ ∧ r ^ 2 * w x₀ ≤ (r - ρ) ^ 2 * w z ∧
@@ -231,9 +249,10 @@ private lemma exists_center {w : E → ℝ} {x₀ : E} {r : ℝ} (hr : 0 < r)
   have hrad : r - (ρ + (r - ρ) / 2) = (r - ρ) / 2 := by ring
   rwa [hrad] at h
 
-/-- **The local estimate.** In dimension two, if `0 ≤ w ≤ 4 c` and `Δ w ≥ -A w²` on `ball z δ`,
-with `A ≥ 0`, then `δ² μ (ball 0 1) w z ≤ ∫ w + 2 A c² δ² (δ² μ (ball 0 1))`, the integral
-being over `ball z δ`. -/
+/-- *The local estimate.* In dimension two, if $`0 \le w \le 4 c` and $`\Delta w \ge -A w^2` on
+{lean}`ball z δ`, with $`A \ge 0`, then
+$`\delta^2 \mu(\operatorname{ball}(0, 1)) w(z) \le \int w + 2 A c^2 \delta^2 (\delta^2 \mu(\operatorname{ball}(0, 1)))`,
+the integral being over {lean}`ball z δ`. -/
 private lemma local_estimate (hE : Module.finrank ℝ E = 2) {w : E → ℝ} {z : E} {δ A c : ℝ}
     (hδ : 0 ≤ δ) (hA : 0 ≤ A) (hw : ContDiffOn ℝ 2 w (ball z δ))
     (hwc : ContinuousOn w (closedBall z δ)) (hw0 : ∀ y ∈ ball z δ, 0 ≤ w y)
@@ -250,9 +269,9 @@ private lemma local_estimate (hE : Module.finrank ℝ E = 2) {w : E → ℝ} {z 
   calc δ ^ 2 * μ.real (ball (0 : E) 1) * w z ≤ _ := hK
     _ = _ := by push_cast; ring
 
-/-- **The local bound on small balls around the centre.** In the situation of
-`exists_center`, with `w ≥ 0` and `Δ w ≥ -A w²` on `ball x₀ r`, every `ball z δ` with
-`δ ≤ ε` satisfies the local estimate with `c = w z`. -/
+/-- *The local bound on small balls around the centre.* In the situation of {name}`exists_center`,
+with $`w \ge 0` and $`\Delta w \ge -A w^2` on {lean}`ball x₀ r`, every {lean}`ball z δ` with
+$`\delta \le \varepsilon` satisfies the local estimate with $`c = w(z)`. -/
 private lemma local_bound (hE : Module.finrank ℝ E = 2) {w : E → ℝ} {x₀ z : E} {r ε A : ℝ}
     (hε : 0 < ε) (hA : 0 ≤ A) (hw : ContDiffOn ℝ 2 w (ball x₀ r))
     (hwc : ContinuousOn w (closedBall x₀ r)) (hw0 : ∀ x ∈ ball x₀ r, 0 ≤ w x)
@@ -277,11 +296,12 @@ private lemma local_bound (hE : Module.finrank ℝ E = 2) {w : E → ℝ} {x₀ 
       (ball_subset_closedBall.trans (hsub δ hδε)).eventuallySubset
   linarith
 
-/-- **The mean-value inequality.** Let `E` be two-dimensional, and let `w` be `C²` on the ball
-`ball x₀ r`, continuous on its closure, nonnegative on the ball, with `Δ w ≥ -A w²` there. If
-`8 A ∫ w < μ (ball 0 1)` over the ball, then `μ (ball x₀ r) * w x₀ ≤ 8 ∫ w`. For Lebesgue measure
-on `ℂ`, where `μ (ball 0 1) = π`, and for `r > 0` and `A > 0`, this is `w x₀ ≤ 8 / (π r²) ∫ w`
-under `∫ w < π / (8 A)`. -/
+/-- *The mean-value inequality.* Let {lean}`E` be two-dimensional, and let {lean}`w` be $`C^2` on
+the ball {lean}`ball x₀ r`, continuous on its closure, nonnegative on the ball, with
+$`\Delta w \ge -A w^2` there. If $`8 A \int w < \mu(\operatorname{ball}(0, 1))` over the ball, then
+$`\mu(\operatorname{ball}(x_0, r)) \cdot w(x_0) \le 8 \int w`. For Lebesgue measure on
+$`\mathbb{C}`, where $`\mu(\operatorname{ball}(0, 1)) = \pi`, and for $`r > 0` and $`A > 0`, this is
+$`w(x_0) \le \frac{8}{\pi r^2} \int w` under $`\int w < \pi / (8 A)`. -/
 theorem mul_le_eight_mul_setIntegral_ball_of_neg_mul_sq_le_laplacian
     (hE : Module.finrank ℝ E = 2) {w : E → ℝ} {x₀ : E} {r A : ℝ}
     (hw : ContDiffOn ℝ 2 w (ball x₀ r)) (hwc : ContinuousOn w (closedBall x₀ r))
@@ -335,14 +355,17 @@ theorem mul_le_eight_mul_setIntegral_ball_of_neg_mul_sq_le_laplacian
   · -- Otherwise `δ ^ 2 = 1 / (4 A' c) < ε ^ 2` gives `V ≤ 8 A' I`, contradicting smallness.
     exact (false_of_quadratic_local_bound hA' hc hε hloc hcase hsmall').elim
 
-/-- **The mean-value inequality for `Δ w ≥ -A w`.** Let `w ≥ 0` be `C²` on the ball `ball x₀ r`,
-continuous on its closure, with `Δ w ≥ -A w` on the ball, in dimension two. If the ball is small
-for `A`, `16 A μ (ball x₀ r) ≤ μ (ball 0 1)`, then `w` is controlled at the centre by its integral:
+/-- *The mean-value inequality for $`\Delta w \ge -A w`.* Let $`w \ge 0` be $`C^2` on the ball
+{lean}`ball x₀ r`, continuous on its closure, with $`\Delta w \ge -A w` on the ball, in dimension
+two. If the ball is small for {lean}`A`,
+$`16 A \mu (\operatorname{ball}(x_0, r)) \le \mu(\operatorname{ball}(0, 1))`, then {lean}`w` is
+controlled at the centre by its integral:
 
-`μ (ball x₀ r) * w x₀ ≤ 15 * ∫ x in ball x₀ r, w x ∂μ`.
+$`\mu(\operatorname{ball}(x_0, r)) \cdot w(x_0) \le 15 \int_{\operatorname{ball}(x_0, r)} w(x) \, d\mu`.
 
-For Lebesgue measure on `ℂ` the smallness condition is `16 A r² ≤ 1`. Unlike the inequality for
-`Δ w ≥ -A w²`, no smallness of `∫ w` is needed, and the bound is linear in `∫ w`. -/
+For Lebesgue measure on $`\mathbb{C}` the smallness condition is $`16 A r^2 \le 1`. Unlike the
+inequality for $`\Delta w \ge -A w^2`, no smallness of $`\int w` is needed, and the bound is linear
+in $`\int w`. -/
 theorem mul_le_fifteen_mul_setIntegral_ball_of_neg_mul_le_laplacian
     (hE : Module.finrank ℝ E = 2) {w : E → ℝ} {x₀ : E} {r A : ℝ}
     (hw : ContDiffOn ℝ 2 w (ball x₀ r)) (hwc : ContinuousOn w (closedBall x₀ r))

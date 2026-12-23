@@ -7,73 +7,80 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Least-squares solutions
 
-Let `X : E →ₗ[𝕜] F` be a linear map into an inner product space, for instance the design of a
-linear model, and let `y : F`. A vector `b : E` is a *least-squares solution* when `X b` is a
-point of the range of `X` nearest to `y`, that is `‖y - X b‖ ≤ ‖y - X b'‖` for every `b'`. No
-rank condition is imposed on `X`.
+Let $`X`, a $`\Bbbk`-linear map from $`E` to $`F`, be a linear map into an inner product space, for
+instance the design of a linear model, and let $`y : F`. A vector $`b : E` is a _least-squares
+solution_ when $`X b` is a point of the range of $`X` nearest to $`y`, that is
+$`\|y - X b\| \le \|y - X b'\|` for every $`b'`. No rank condition is imposed on $`X`.
 
-The least-squares solutions are the vectors whose residual `y - X b` is orthogonal to the range
-of `X`. When the range has an orthogonal projection, they are equivalently the vectors whose
-fitted value `X b` is the orthogonal projection of `y` onto the range. When `E` and `F` are
+The least-squares solutions are the vectors whose residual $`y - X b` is orthogonal to the range of
+$`X`. When the range has an orthogonal projection, they are equivalently the vectors whose fitted
+value $`X b` is the orthogonal projection of $`y` onto the range. When $`E` and $`F` are
 finite-dimensional inner product spaces, they are the solutions of the normal equations
-`X† (X b) = X† y`. All solutions differ by elements of the kernel of `X`. A solution exists when
-the range has an orthogonal projection. When `E` is also an inner product space and both the
-range and the kernel of `X` have orthogonal projections, exactly one solution lies in the
+$`X^\dagger (X b) = X^\dagger y`. All solutions differ by elements of the kernel of $`X`. A solution
+exists when the range has an orthogonal projection. When $`E` is also an inner product space and
+both the range and the kernel of $`X` have orthogonal projections, exactly one solution lies in the
 orthogonal complement of the kernel, and that one is the unique least-squares solution of least
-norm. When `E` and `F` are finite-dimensional inner product spaces, both orthogonal
-projections exist.
+norm. When $`E` and $`F` are finite-dimensional inner product spaces, both orthogonal projections
+exist.
 
 ## Main definitions
 
-* `LinearMap.IsLeastSquares X y b`: `b` minimizes `‖y - X b‖`.
+* {forward}`LinearMap.IsLeastSquares` $`X` $`y` $`b`: $`b` minimizes $`\|y - X b\|`.
 
 ## Main statements
 
-* `LinearMap.isLeastSquares_iff_sub_mem_orthogonal_range`: `b` is a least-squares solution if
-  and only if the residual `y - X b` is orthogonal to the range of `X`.
-* `LinearMap.apply_eq_zero_of_apply_mem_orthogonal_range`: a value of `X` orthogonal to the range
-  of `X` is zero.
-* `LinearMap.IsLeastSquares.apply_eq`: all least-squares solutions have the same fitted value.
-* `LinearMap.isLeastSquares_iff_apply_eq_starProjection`: when `range X` has an orthogonal
-  projection, `b` is a least-squares solution if and only if `X b` is the orthogonal projection
-  of `y` onto the range of `X`.
-* `LinearMap.isLeastSquares_iff_adjoint_apply`: when `E` and `F` are finite-dimensional inner
-  product spaces, `b` is a least-squares solution if and only if it solves the normal equations
-  `X† (X b) = X† y`; `ContinuousLinearMap.isLeastSquares_iff_adjoint_apply` is the same statement
-  for a bounded operator between Hilbert spaces.
-* `LinearMap.exists_isLeastSquares`: a least-squares solution exists when `range X` has an
-  orthogonal projection.
-* `LinearMap.IsLeastSquares.isLeastSquares_iff_sub_mem_ker`: the least-squares solutions form
-  the coset `b + ker X` of any one of them.
-* `LinearMap.existsUnique_isLeastSquares_iff_injective`: when `range X` has an orthogonal
-  projection, the solution is unique if and only if `X` is injective.
+* {forward}`LinearMap.isLeastSquares_iff_sub_mem_orthogonal_range`: $`b` is a least-squares solution
+  if and only if the residual $`y - X b` is orthogonal to the range of $`X`.
+* {forward}`LinearMap.apply_eq_zero_of_apply_mem_orthogonal_range`: a value of $`X` orthogonal to
+  the range of $`X` is zero.
+* {forward}`LinearMap.IsLeastSquares.apply_eq`: all least-squares solutions have the same fitted
+  value.
+* {forward}`LinearMap.isLeastSquares_iff_apply_eq_starProjection`: when $`\operatorname{range} X`
+  has an orthogonal projection, $`b` is a least-squares solution if and only if $`X b` is the
+  orthogonal projection of $`y` onto the range of $`X`.
+* {forward}`LinearMap.isLeastSquares_iff_adjoint_apply`: when $`E` and $`F` are finite-dimensional
+  inner product spaces, $`b` is a least-squares solution if and only if it solves the normal
+  equations $`X^\dagger (X b) = X^\dagger y`;
+  {forward}`ContinuousLinearMap.isLeastSquares_iff_adjoint_apply` is the same statement for a
+  bounded operator between Hilbert spaces.
+* {forward}`LinearMap.exists_isLeastSquares`: a least-squares solution exists when
+  $`\operatorname{range} X` has an orthogonal projection.
+* {forward}`LinearMap.IsLeastSquares.isLeastSquares_iff_sub_mem_ker`: the least-squares solutions
+  form the coset $`b + \ker X` of any one of them.
+* {forward}`LinearMap.existsUnique_isLeastSquares_iff_injective`: when $`\operatorname{range} X` has
+  an orthogonal projection, the solution is unique if and only if $`X` is injective.
 
-The remaining statements take `E` to be an inner product space as well.
+The remaining statements take $`E` to be an inner product space as well.
 
-* `LinearMap.eq_of_mem_orthogonal_ker`, `LinearMap.exists_mem_orthogonal_ker_apply_eq`: for any
-  linear map `X` from an inner product space, `X` is injective on `(ker X)ᗮ`, and when `ker X` has
-  an orthogonal projection every value of `X` is attained on `(ker X)ᗮ`. These two statements
-  need no inner product on the target.
+* {forward}`LinearMap.eq_of_mem_orthogonal_ker`,
+  {forward}`LinearMap.exists_mem_orthogonal_ker_apply_eq`: for any linear map $`X` from an inner
+  product space, $`X` is injective on $`(\ker X)^\perp`, and when $`\ker X` has an orthogonal
+  projection every value of $`X` is attained on $`(\ker X)^\perp`. These two statements need no
+  inner product on the target.
 
-* `LinearMap.IsLeastSquares.eq_of_mem_orthogonal_ker`: at most one least-squares solution lies
-  in `(ker X)ᗮ`. This statement needs no orthogonal projection.
-* `LinearMap.existsUnique_isLeastSquares_mem_orthogonal_ker`: when `range X` and `ker X` have
-  orthogonal projections, exactly one least-squares solution lies in `(ker X)ᗮ`.
-* `LinearMap.IsLeastSquares.norm_le_of_mem_orthogonal_ker`,
-  `LinearMap.IsLeastSquares.eq_of_norm_le`: a least-squares solution in `(ker X)ᗮ` has the least
-  norm, and every least-squares solution of at most its norm is equal to it. These two
+* {forward}`LinearMap.IsLeastSquares.eq_of_mem_orthogonal_ker`: at most one least-squares solution
+  lies in $`(\ker X)^\perp`. This statement needs no orthogonal projection.
+* {forward}`LinearMap.existsUnique_isLeastSquares_mem_orthogonal_ker`: when
+  $`\operatorname{range} X` and $`\ker X` have orthogonal projections, exactly one least-squares
+  solution lies in $`(\ker X)^\perp`.
+* {forward}`LinearMap.IsLeastSquares.norm_le_of_mem_orthogonal_ker`,
+  {forward}`LinearMap.IsLeastSquares.eq_of_norm_le`: a least-squares solution in $`(\ker X)^\perp`
+  has the least norm, and every least-squares solution of at most its norm is equal to it. These two
   statements need no orthogonal projection.
 
 The value of the least-squares objective itself is in
-`TauCeti.Analysis.Optimization.LeastSquares`.
+{module -checked}`TauCeti.Analysis.Optimization.LeastSquares`.
 
 ## References
 
-* A. Ben-Israel, T. N. E. Greville, *Generalized Inverses: Theory and Applications*, 2nd ed.,
+* A. Ben-Israel, T. N. E. Greville, _Generalized Inverses: Theory and Applications_, 2nd ed.,
   CMS Books in Mathematics, Springer (2003), Chapter 3.
 -/
 
@@ -90,12 +97,12 @@ section Def
 variable {R : Type*} [Semiring R] [AddCommMonoid E] [Module R E] [SeminormedAddCommGroup F]
   [Module R F]
 
-/-- `b` is a *least-squares solution* for the linear map `X` and the vector `y`: it minimizes
-the residual norm `‖y - X b‖` over the source space. -/
+/-- {lean}`b` is a _least-squares solution_ for the linear map {lean}`X` and the vector {lean}`y`:
+it minimizes the residual norm {lean}`‖y - X b‖` over the source space. -/
 def IsLeastSquares (X : E →ₗ[R] F) (y : F) (b : E) : Prop :=
   ∀ b' : E, ‖y - X b‖ ≤ ‖y - X b'‖
 
-/-- Unfolding lemma for `LinearMap.IsLeastSquares`. -/
+/-- Unfolding lemma for {name}`LinearMap.IsLeastSquares`. -/
 theorem isLeastSquares_def {X : E →ₗ[R] F} {y : F} {b : E} :
     X.IsLeastSquares y b ↔ ∀ b' : E, ‖y - X b‖ ≤ ‖y - X b'‖ :=
   Iff.rfl
@@ -107,8 +114,8 @@ section General
 variable [AddCommMonoid E] [Module 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   {X : E →ₗ[𝕜] F} {y : F} {b b' : E}
 
-/-- `b` is a least-squares solution if and only if the residual `y - X b` is orthogonal to the
-range of `X`. -/
+/-- {lean}`b` is a least-squares solution if and only if the residual {lean}`y - X b` is orthogonal
+to the range of {lean}`X`. -/
 theorem isLeastSquares_iff_sub_mem_orthogonal_range :
     X.IsLeastSquares y b ↔ y - X b ∈ (range X)ᗮ := by
   -- The proof follows `ContinuousLinearMap.forall_norm_sub_apply_le_iff_adjoint_apply_sub_eq_zero`,
@@ -119,7 +126,7 @@ theorem isLeastSquares_iff_sub_mem_orthogonal_range :
     le_antisymm_iff, and_iff_left (ciInf_le hb ⟨X b, b, rfl⟩), le_ciInf_iff hb]
   simp [isLeastSquares_def]
 
-/-- A value of `X` that is orthogonal to the range of `X` is zero. -/
+/-- A value of {lean}`X` that is orthogonal to the range of {lean}`X` is zero. -/
 theorem apply_eq_zero_of_apply_mem_orthogonal_range (h : X b ∈ (range X)ᗮ) : X b = 0 :=
   disjoint_def.mp (range X).orthogonal_disjoint _ (mem_range_self X b) h
 
@@ -132,8 +139,9 @@ theorem IsLeastSquares.apply_eq (hb : X.IsLeastSquares y b) (hb' : X.IsLeastSqua
   exact sub_eq_zero.mp <| disjoint_def.mp (range X).orthogonal_disjoint _
     (sub_mem (mem_range_self X b) (mem_range_self X b')) h
 
-/-- When the range of `X` has an orthogonal projection, `b` is a least-squares solution if and
-only if the fitted value `X b` is the orthogonal projection of `y` onto the range of `X`. -/
+/-- When the range of {lean}`X` has an orthogonal projection, {lean}`b` is a least-squares solution
+if and only if the fitted value {lean}`X b` is the orthogonal projection of {lean}`y` onto the range
+of {lean}`X`. -/
 theorem isLeastSquares_iff_apply_eq_starProjection [(range X).HasOrthogonalProjection] :
     X.IsLeastSquares y b ↔ X b = (range X).starProjection y := by
   rw [isLeastSquares_iff_sub_mem_orthogonal_range]
@@ -157,8 +165,8 @@ section Kernel
 variable [AddCommGroup E] [Module 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   {X : E →ₗ[𝕜] F} {y : F} {b b' : E}
 
-/-- Given one least-squares solution `b`, the least-squares solutions are exactly the vectors
-of the coset `b + ker X`. -/
+/-- Given one least-squares solution {lean}`b`, the least-squares solutions are exactly the vectors
+of the coset $`b + \ker X`. -/
 theorem IsLeastSquares.isLeastSquares_iff_sub_mem_ker (hb : X.IsLeastSquares y b) :
     X.IsLeastSquares y b' ↔ b' - b ∈ ker X := by
   refine ⟨fun hb' ↦ by rw [mem_ker, map_sub, hb'.apply_eq hb, sub_self], fun h ↦ ?_⟩
@@ -167,8 +175,8 @@ theorem IsLeastSquares.isLeastSquares_iff_sub_mem_ker (hb : X.IsLeastSquares y b
   exact isLeastSquares_iff_sub_mem_orthogonal_range.mp hb
 
 variable (X y) in
-/-- When the range of `X` has an orthogonal projection, the least-squares solution is unique if
-and only if `X` is injective. -/
+/-- When the range of {lean}`X` has an orthogonal projection, the least-squares solution is unique
+if and only if {lean}`X` is injective. -/
 theorem existsUnique_isLeastSquares_iff_injective [(range X).HasOrthogonalProjection] :
     (∃! b, X.IsLeastSquares y b) ↔ Function.Injective X := by
   rw [← ker_eq_bot, Submodule.eq_bot_iff]
@@ -186,15 +194,16 @@ variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [AddCommGroup F] [Mod
   {X : E →ₗ[𝕜] F} {u v : E}
 
 /-- A linear map is injective on the orthogonal complement of its kernel: two vectors of
-`(ker X)ᗮ` with the same image under `X` are equal. -/
+{lean}`(ker X)ᗮ` with the same image under {lean}`X` are equal. -/
 theorem eq_of_mem_orthogonal_ker (hu : u ∈ (ker X)ᗮ) (hv : v ∈ (ker X)ᗮ) (h : X u = X v) :
     u = v :=
   sub_eq_zero.mp <| disjoint_def.mp (ker X).orthogonal_disjoint _
     (by rw [mem_ker, map_sub, h, sub_self]) (sub_mem hu hv)
 
 variable (X) in
-/-- When the kernel of `X` has an orthogonal projection, every value `X v` of `X` is also attained
-in the orthogonal complement of the kernel, by the component of `v` orthogonal to the kernel. -/
+/-- When the kernel of {lean}`X` has an orthogonal projection, every value {lean}`X v` of {lean}`X`
+is also attained in the orthogonal complement of the kernel, by the component of {lean}`v`
+orthogonal to the kernel. -/
 theorem exists_mem_orthogonal_ker_apply_eq [(ker X).HasOrthogonalProjection] (v : E) :
     ∃ u ∈ (ker X)ᗮ, X u = X v := by
   obtain ⟨k, hk, u, hu, rfl⟩ := (ker X).exists_add_mem_mem_orthogonal v
@@ -222,9 +231,9 @@ theorem IsLeastSquares.norm_le_of_mem_orthogonal_ker (hb : X.IsLeastSquares y b)
   rw [mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _), h]
   exact le_add_of_nonneg_right (mul_self_nonneg _)
 
-/-- A least-squares solution in the orthogonal complement of the kernel is the only
-least-squares solution of least norm: every least-squares solution `b'` with `‖b'‖ ≤ ‖b‖` is
-equal to `b`. -/
+/-- A least-squares solution in the orthogonal complement of the kernel is the only least-squares
+solution of least norm: every least-squares solution {lean}`b'` with $`\|b'\| \le \|b\|` is equal to
+{lean}`b`. -/
 theorem IsLeastSquares.eq_of_norm_le (hb : X.IsLeastSquares y b) (hbk : b ∈ (ker X)ᗮ)
     (hb' : X.IsLeastSquares y b') (hle : ‖b'‖ ≤ ‖b‖) : b' = b := by
   refine eq_of_norm_le_re_inner_eq_norm_sq (𝕜 := 𝕜) hle ?_
@@ -233,10 +242,11 @@ theorem IsLeastSquares.eq_of_norm_le (hb : X.IsLeastSquares y b) (hbk : b ∈ (k
     inner_self_eq_norm_sq]
 
 variable (X y) in
-/-- When the range and the kernel of `X` have orthogonal projections, exactly one least-squares
-solution lies in the orthogonal complement of the kernel. By
-`LinearMap.IsLeastSquares.norm_le_of_mem_orthogonal_ker` and
-`LinearMap.IsLeastSquares.eq_of_norm_le` it is the unique least-squares solution of least norm. -/
+/-- When the range and the kernel of {lean}`X` have orthogonal projections, exactly one
+least-squares solution lies in the orthogonal complement of the kernel. By
+{name}`LinearMap.IsLeastSquares.norm_le_of_mem_orthogonal_ker` and
+{name}`LinearMap.IsLeastSquares.eq_of_norm_le` it is the unique least-squares solution of least
+norm. -/
 theorem existsUnique_isLeastSquares_mem_orthogonal_ker [(range X).HasOrthogonalProjection]
     [(ker X).HasOrthogonalProjection] :
     ∃! b, X.IsLeastSquares y b ∧ b ∈ (ker X)ᗮ := by
@@ -254,8 +264,9 @@ variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional �
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   {X : E →ₗ[𝕜] F} {y : F} {b : E}
 
-/-- **Normal equations.** For a linear map `X` of any rank between finite-dimensional inner
-product spaces, `b` is a least-squares solution if and only if `X† (X b) = X† y`. -/
+/-- *Normal equations.* For a linear map {lean}`X` of any rank between finite-dimensional inner
+product spaces, {lean}`b` is a least-squares solution if and only if
+$`X^\dagger (X b) = X^\dagger y`. -/
 theorem isLeastSquares_iff_adjoint_apply :
     X.IsLeastSquares y b ↔ X.adjoint (X b) = X.adjoint y := by
   rw [isLeastSquares_iff_sub_mem_orthogonal_range, orthogonal_range, mem_ker, map_sub,
@@ -271,8 +282,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   {X : E →L[𝕜] F} {y : F} {b : E}
 
-/-- **Normal equations for a bounded operator.** For a bounded linear map `X` of any rank between
-Hilbert spaces, `b` is a least-squares solution if and only if `X† (X b) = X† y`. -/
+/-- *Normal equations for a bounded operator.* For a bounded linear map {lean}`X` of any rank
+between Hilbert spaces, {lean}`b` is a least-squares solution if and only if
+$`X^\dagger (X b) = X^\dagger y`. -/
 theorem isLeastSquares_iff_adjoint_apply :
     (X : E →ₗ[𝕜] F).IsLeastSquares y b ↔ adjoint X (X b) = adjoint X y := by
   have h : (LinearMap.range (X : E →ₗ[𝕜] F))ᗮ = LinearMap.ker (adjoint X : F →ₗ[𝕜] E) :=

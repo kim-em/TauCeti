@@ -7,55 +7,69 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Isometry
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Pythagoras
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Near isometries and the Hilbert–Schmidt defect
 
-Let `A : S →L[𝕜] T` be a linear map out of a finite-dimensional inner product space. An isometry
-satisfies `‖A ∘ pr_U‖_HS² = dim U` for every subspace `U ≤ S`, where `pr_U` is the orthogonal
-projection onto `U` and `‖·‖_HS` the Hilbert–Schmidt norm. We call `A` a **near isometry with
-error `ε`** if `‖A ∘ pr_U‖_HS² ≥ dim U - ε · dim S` for every subspace `U`.
+Let a continuous $`\Bbbk`-linear map $`A` from $`S` to $`T` be a linear map out of a
+finite-dimensional inner product space. An isometry satisfies
+$`\|A \circ \operatorname{pr}_U\|_{HS}^2 = \dim U` for every subspace $`U \le S`, where $`pr_U` is
+the orthogonal projection onto $`U` and $`\|\cdot\|_{HS}` the Hilbert–Schmidt norm. We call $`A` a
+*near isometry with error $`\varepsilon`* if
+$`\|A \circ \operatorname{pr}_U\|_{HS}^2 \ge \dim U - \varepsilon \cdot \dim S` for every subspace
+$`U`.
 
-The Hilbert–Schmidt size of the defect `A† A - 1` controls this error. For a unit vector `f`,
-`‖A f‖² = 1 + re ⟪f, (A† A - 1) f⟫ ≥ 1 - ‖(A† A - 1) f‖`; summing over an orthonormal basis of `U`
-and applying Cauchy–Schwarz to the sum
-(`ContinuousLinearMap.sum_norm_apply_le_sqrt_card_mul_hilbertSchmidtNorm`) gives
-`‖A ∘ pr_U‖_HS² ≥ dim U - √(dim U) · ‖A† A - 1‖_HS`. Hence `‖A† A - 1‖_HS² ≤ ε² dim S` with
-`ε ≥ 0` makes `A` a near isometry with error `ε`.
+The Hilbert–Schmidt size of the defect $`A^\dagger A - 1` controls this error. For a unit vector
+$`f`,
+$`\|A(f)\|^2 = 1 + \operatorname{re} \langle f, (A^\dagger A - 1)(f) \rangle \ge 1 - \|(A^\dagger A - 1)(f)\|`;
+summing over an orthonormal basis of $`U` and applying Cauchy–Schwarz to the sum
+({name}`ContinuousLinearMap.sum_norm_apply_le_sqrt_card_mul_hilbertSchmidtNorm`) gives
+$`\|A \circ \operatorname{pr}_U\|_{HS}^2 \ge \dim U - \sqrt{\dim U} \cdot \|A^\dagger A - 1\|_{HS}`.
+Hence $`\|A^\dagger A - 1\|_{HS}^2 \le \varepsilon^2 \dim S` with $`\varepsilon \ge 0` makes $`A` a
+near isometry with error $`\varepsilon`.
 
-Following a near isometry by an orthogonal projection `p` of the target costs at most the
-normalised energy `‖(1 - p) A‖_HS² / dim S` that `p` removes, by Pythagoras for the
-Hilbert–Schmidt norm (`ContinuousLinearMap.sq_hilbertSchmidtNorm_eq_comp_add_one_sub_comp`). The
-energy removed by a product `p q` is bounded in the same file
-(`ContinuousLinearMap.sq_hilbertSchmidtNorm_one_sub_mul_comp_le`).
+Following a near isometry by an orthogonal projection $`p` of the target costs at most the
+normalised energy $`\|(1 - p) A\|_{HS}^2 / \dim S` that $`p` removes, by Pythagoras for the
+Hilbert–Schmidt norm ({name}`ContinuousLinearMap.sq_hilbertSchmidtNorm_eq_comp_add_one_sub_comp`).
+The energy removed by a product $`p q` is bounded in the same file
+({name}`ContinuousLinearMap.sq_hilbertSchmidtNorm_one_sub_mul_comp_le`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.IsNearIsometry A ε`: `A` is a near isometry with error `ε`.
+* {forward_lean}`ContinuousLinearMap.IsNearIsometry A ε`: $`A` is a near isometry with
+  error $`\varepsilon`.
 
 ## Main results
 
-* `ContinuousLinearMap.isNearIsometry_of_one_le` and
-  `ContinuousLinearMap.isNearIsometry_zero_of_isometry`: every map is a near isometry with error
-  `ε ≥ 1`, and an isometry is one with error `0`.
-* `ContinuousLinearMap.finrank_sub_sqrt_mul_le_sq_hilbertSchmidtNorm_comp_starProjection`:
-  `dim U - √(dim U) · ‖A† A - 1‖_HS ≤ ‖A ∘ pr_U‖_HS²`.
-* `ContinuousLinearMap.finrank_sub_mul_sqrt_le_sq_hilbertSchmidtNorm_comp_starProjection` and
-  `ContinuousLinearMap.isNearIsometry_of_sq_hilbertSchmidtNorm_le`: if
-  `‖A† A - 1‖_HS² ≤ ε² dim S` with `ε ≥ 0`, then `‖A ∘ pr_U‖_HS² ≥ dim U - ε √(dim U · dim S)`
-  for every `U`, so `A` is a near isometry with error `ε`.
-* `ContinuousLinearMap.IsNearIsometry.isStarProjection_comp`: if `A` is a near isometry with error
-  `ε`, `p` is an orthogonal projection and `‖(1 - p) A‖_HS² ≤ δ dim S`, then `p A` is a near
-  isometry with error `ε + δ`.
+* {forward}`ContinuousLinearMap.isNearIsometry_of_one_le` and
+  {forward}`ContinuousLinearMap.isNearIsometry_zero_of_isometry`: every map is a near isometry with
+  error $`\varepsilon \ge 1`, and an isometry is one with error $`0`.
+* {forward}`ContinuousLinearMap.finrank_sub_sqrt_mul_le_sq_hilbertSchmidtNorm_comp_starProjection`:
+  $`\dim U - \sqrt{\dim U} \cdot \|A^\dagger A - 1\|_{HS} \le \|A \circ \operatorname{pr}_U\|_{HS}^2`.
+* {forward}`ContinuousLinearMap.finrank_sub_mul_sqrt_le_sq_hilbertSchmidtNorm_comp_starProjection`
+  and {forward}`ContinuousLinearMap.isNearIsometry_of_sq_hilbertSchmidtNorm_le`: if
+  $`\|A^\dagger A - 1\|_{HS}^2 \le \varepsilon^2 \dim S` with $`\varepsilon \ge 0`, then
+  $`\|A \circ \operatorname{pr}_U\|_{HS}^2 \ge \dim U - \varepsilon \sqrt{\dim U \cdot \dim S}` for
+  every $`U`, so $`A` is a near isometry with error $`\varepsilon`.
+* {forward}`ContinuousLinearMap.IsNearIsometry.isStarProjection_comp`: if $`A` is a near isometry
+  with error $`\varepsilon`, $`p` is an orthogonal projection and
+  $`\|(1 - p) A\|_{HS}^2 \le \delta \dim S`, then $`p A` is a near isometry with error
+  $`\varepsilon + \delta`.
 
 ## References
 
-* L. R. Welch, *Lower bounds on the maximum cross correlation of signals*, IEEE Transactions on
+* L. R. Welch, _Lower bounds on the maximum cross correlation of signals_, IEEE Transactions on
   Information Theory 20 (1974), 397–399.
-* The statements follow the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `New/Spanning/SecondMoment/FewTranslates.lean`
-  (`New.hilbertSchmidtNorm`, `New.IsNearIsometry`, `New.isNearIsometry_of_hilbertSchmidtNorm_le`,
-  `New.IsNearIsometry.proj_comp`).
+* The statements follow the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [New/Spanning/SecondMoment/FewTranslates.lean][FewTranslates] (the source's Hilbert–Schmidt norm,
+  the source's near-isometry predicate, the source's lemma deriving a near isometry from a
+  Hilbert–Schmidt bound, the source's lemma on composing a near isometry with a projection).
+
+[FewTranslates]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/FewTranslates.lean
 -/
 
 public section
@@ -69,34 +83,37 @@ variable {𝕜 S T : Type*} [RCLike 𝕜]
   [NormedAddCommGroup S] [InnerProductSpace 𝕜 S] [FiniteDimensional 𝕜 S] [CompleteSpace S]
   [NormedAddCommGroup T] [InnerProductSpace 𝕜 T]
 
-/-- A linear map `A : S →L[𝕜] T` out of a finite-dimensional inner product space is a **near
-isometry with error `ε`** if `‖A ∘ pr_U‖_HS² ≥ dim U - ε · dim S` for every subspace `U` of `S`,
-where `pr_U` is the orthogonal projection onto `U` and `‖·‖_HS` is the Hilbert–Schmidt norm
-`ContinuousLinearMap.hilbertSchmidtNorm`. -/
+/-- A linear map {lean}`A : S →L[𝕜] T` out of a finite-dimensional inner product space is a *near
+isometry with error {lean}`ε`* if
+$`\|A \circ \operatorname{pr}_U\|_{HS}^2 \ge \dim U - \varepsilon \cdot \dim S` for every subspace
+$`U` of {lean}`S`, where $`pr_U` is the orthogonal projection onto $`U` and $`\|\cdot\|_{HS}` is the
+Hilbert–Schmidt norm {name}`ContinuousLinearMap.hilbertSchmidtNorm`. -/
 def IsNearIsometry (A : S →L[𝕜] T) (ε : ℝ) : Prop :=
   ∀ U : Submodule 𝕜 S,
     (finrank 𝕜 U : ℝ) - ε * finrank 𝕜 S ≤ (A ∘L U.starProjection).hilbertSchmidtNorm ^ 2
 
-/-- Unfolding lemma for `ContinuousLinearMap.IsNearIsometry`. -/
+/-- Unfolding lemma for {name}`ContinuousLinearMap.IsNearIsometry`. -/
 theorem isNearIsometry_iff (A : S →L[𝕜] T) (ε : ℝ) :
     A.IsNearIsometry ε ↔ ∀ U : Submodule 𝕜 S,
       (finrank 𝕜 U : ℝ) - ε * finrank 𝕜 S ≤ (A ∘L U.starProjection).hilbertSchmidtNorm ^ 2 :=
   Iff.rfl
 
-/-- A near isometry with error `ε` is one with every larger error. -/
+/-- A near isometry with error {lean}`ε` is one with every larger error. -/
 theorem IsNearIsometry.mono {A : S →L[𝕜] T} {ε ε' : ℝ} (hA : A.IsNearIsometry ε)
     (hε : ε ≤ ε') : A.IsNearIsometry ε' := fun U ↦ by
   have : ε * finrank 𝕜 S ≤ ε' * finrank 𝕜 S := by gcongr
   linarith [hA U]
 
-/-- Every linear map is a near isometry with error `ε ≥ 1`, since `dim U ≤ dim S`. -/
+/-- Every linear map is a near isometry with error $`\varepsilon \ge 1`, since $`\dim U \le \dim S`.
+-/
 theorem isNearIsometry_of_one_le (A : S →L[𝕜] T) {ε : ℝ} (hε : 1 ≤ ε) :
     A.IsNearIsometry ε := fun U ↦ by
   have hU : (finrank 𝕜 U : ℝ) ≤ finrank 𝕜 S := by exact_mod_cast U.finrank_le
   have : (finrank 𝕜 S : ℝ) ≤ ε * finrank 𝕜 S := le_mul_of_one_le_left (Nat.cast_nonneg _) hε
   linarith [sq_nonneg (A ∘L U.starProjection).hilbertSchmidtNorm]
 
-/-- An isometry is a near isometry with error `0`: it has `‖A ∘ pr_U‖_HS² = dim U`. -/
+/-- An isometry is a near isometry with error $`0`: it has
+$`\|A \circ \operatorname{pr}_U\|_{HS}^2 = \dim U`. -/
 theorem isNearIsometry_zero_of_isometry {A : S →L[𝕜] T} (hA : Isometry A) :
     A.IsNearIsometry 0 := fun U ↦ by
   rw [zero_mul, sub_zero, hilbertSchmidtNorm_comp_starProjection,
@@ -109,7 +126,7 @@ section Defect
 variable [CompleteSpace T]
 
 omit [FiniteDimensional 𝕜 S] in
-/-- For a unit vector `f`, `‖A f‖² ≥ 1 - ‖(A† A - 1) f‖`. -/
+/-- For a unit vector {lean}`f`, $`\|A(f)\|^2 \ge 1 - \|(A^\dagger A - 1)(f)\|`. -/
 private theorem one_sub_norm_le_norm_sq (A : S →L[𝕜] T) {f : S} (hf : ‖f‖ = 1) :
     1 - ‖(adjoint A ∘L A - 1) f‖ ≤ ‖A f‖ ^ 2 := by
   have h : ‖A f‖ ^ 2 = 1 + re ⟪f, (adjoint A ∘L A - 1) f⟫_𝕜 := by
@@ -121,8 +138,9 @@ private theorem one_sub_norm_le_norm_sq (A : S →L[𝕜] T) {f : S} (hf : ‖f�
   rw [h]
   linarith [neg_abs_le (re ⟪f, (adjoint A ∘L A - 1) f⟫_𝕜)]
 
-/-- **The Hilbert–Schmidt defect bounds the loss on every subspace.** For every subspace `U`,
-`dim U - √(dim U) · ‖A† A - 1‖_HS ≤ ‖A ∘ pr_U‖_HS²`. -/
+/-- *The Hilbert–Schmidt defect bounds the loss on every subspace.* For every subspace {lean}`U`,
+$`\dim U - \sqrt{\dim U} \cdot \|A^\dagger A - 1\|_{HS} \le \|A \circ \operatorname{pr}_U\|_{HS}^2`.
+-/
 theorem finrank_sub_sqrt_mul_le_sq_hilbertSchmidtNorm_comp_starProjection (A : S →L[𝕜] T)
     (U : Submodule 𝕜 S) :
     (finrank 𝕜 U : ℝ) - √(finrank 𝕜 U) * (adjoint A ∘L A - 1).hilbertSchmidtNorm ≤
@@ -143,8 +161,9 @@ theorem finrank_sub_sqrt_mul_le_sq_hilbertSchmidtNorm_comp_starProjection (A : S
     Submodule.subtype_apply] at hcs
   linarith
 
-/-- If `‖A† A - 1‖_HS² ≤ ε² · dim S` with `ε ≥ 0`, then
-`‖A ∘ pr_U‖_HS² ≥ dim U - ε · √(dim U · dim S)` for every subspace `U`. -/
+/-- If $`\|A^\dagger A - 1\|_{HS}^2 \le \varepsilon^2 \cdot \dim S` with $`\varepsilon \ge 0`, then
+$`\|A \circ \operatorname{pr}_U\|_{HS}^2 \ge \dim U - \varepsilon \cdot \sqrt{\dim U \cdot \dim S}`
+for every subspace {lean}`U`. -/
 theorem finrank_sub_mul_sqrt_le_sq_hilbertSchmidtNorm_comp_starProjection {A : S →L[𝕜] T}
     {ε : ℝ} (hε : 0 ≤ ε)
     (h : (adjoint A ∘L A - 1).hilbertSchmidtNorm ^ 2 ≤ ε ^ 2 * finrank 𝕜 S)
@@ -160,8 +179,9 @@ theorem finrank_sub_mul_sqrt_le_sq_hilbertSchmidtNorm_comp_starProjection {A : S
     gcongr
   linarith [finrank_sub_sqrt_mul_le_sq_hilbertSchmidtNorm_comp_starProjection A U]
 
-/-- **A small Hilbert–Schmidt defect gives a near isometry.** If `‖A† A - 1‖_HS² ≤ ε² · dim S`
-with `ε ≥ 0`, then `A` is a near isometry with error `ε`. -/
+/-- *A small Hilbert–Schmidt defect gives a near isometry.* If
+$`\|A^\dagger A - 1\|_{HS}^2 \le \varepsilon^2 \cdot \dim S` with $`\varepsilon \ge 0`, then
+{lean}`A` is a near isometry with error {lean}`ε`. -/
 theorem isNearIsometry_of_sq_hilbertSchmidtNorm_le {A : S →L[𝕜] T} {ε : ℝ} (hε : 0 ≤ ε)
     (h : (adjoint A ∘L A - 1).hilbertSchmidtNorm ^ 2 ≤ ε ^ 2 * finrank 𝕜 S) :
     A.IsNearIsometry ε := fun U ↦ by
@@ -179,9 +199,9 @@ section Projection
 
 variable [CompleteSpace T]
 
-/-- **Projecting a near isometry.** If `A` is a near isometry with error `ε`, `p` is an orthogonal
-projection of the target and `‖(1 - p) A‖_HS² ≤ δ · dim S`, then `p A` is a near isometry with
-error `ε + δ`. -/
+/-- *Projecting a near isometry.* If {lean}`A` is a near isometry with error {lean}`ε`, {lean}`p` is
+an orthogonal projection of the target and $`\|(1 - p) A\|_{HS}^2 \le \delta \cdot \dim S`, then
+$`p A` is a near isometry with error $`\varepsilon + \delta`. -/
 theorem IsNearIsometry.isStarProjection_comp {A : S →L[𝕜] T} {ε δ : ℝ}
     (hA : A.IsNearIsometry ε) {p : T →L[𝕜] T} (hp : IsStarProjection p)
     (hδ : ((1 - p) ∘L A).hilbertSchmidtNorm ^ 2 ≤ δ * finrank 𝕜 S) :

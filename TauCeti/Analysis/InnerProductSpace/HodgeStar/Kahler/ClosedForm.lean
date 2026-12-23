@@ -13,50 +13,53 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplacian of a closed `J`-invariant two-form
+# The Laplacian of a closed $`J`-invariant two-form
 
-Let `V` be a finite-dimensional real inner product space with an orthogonal almost complex
-structure `J`, and let `G` be a field of real two-forms on `V` that is closed, `dG = 0`, and
-`J`-invariant, `G(J p, J q) = G(p, q)`: a closed real `(1,1)`-form, such as the curvature of a
+Let $`V` be a finite-dimensional real inner product space with an orthogonal almost complex
+structure $`J`, and let $`G` be a field of real two-forms on $`V` that is closed, $`dG = 0`, and
+$`J`-invariant, $`G(J p, J q) = G(p, q)`: a closed real $`(1,1)`-form, such as the curvature of a
 connection whose self-dual part is a multiple of the Kähler form. Its trace is the function
-`tr G = ∑ᵢ G(fᵢ, J fᵢ)`, for any orthonormal basis `f`.
+$`\operatorname{tr} G = \sum_i G(f_i, J f_i)`, for any orthonormal basis $`f`.
 
 On a Kähler manifold the Kähler identities express the Hodge Laplacian of such a form through its
-trace, `Δ G = d d^c (tr G)` up to sign and normalization conventions. On flat `V` with constant `J`
-this reads, on the pair `(v, J v)`,
+trace, $`\Delta G = d d^c (\operatorname{tr} G)` up to sign and normalization conventions. On flat
+$`V` with constant $`J` this reads, on the pair $`(v, J v)`,
 
-`Δ (G(v, J v)) = (D² tr G(v, v) + D² tr G(J v, J v)) / 2`
+$`\Delta (G(v, J v)) = (D^2 tr G(v, v) + D^2 tr G(J v, J v)) / 2`
 
-for every vector `v`, with `Δ` the Euclidean Laplacian and `D²` the second derivative
-(`TauCeti.AlmostComplexStructure.laplacian_apply_eq_of_extDeriv_eq_zero`). The value
-`G(v, J v)` is the Hermitian part of `G` on `v`, so this computes the Laplacian of the Hermitian
-part of a closed `(1,1)`-form from the second derivatives of a single function, its trace. For the
+for every vector $`v`, with $`\Delta` the Euclidean Laplacian and $`D^2` the second derivative
+({forward}`TauCeti.AlmostComplexStructure.laplacian_apply_eq_of_extDeriv_eq_zero`). The value
+$`G(v, J v)` is the Hermitian part of $`G` on $`v`, so this computes the Laplacian of the Hermitian
+part of a closed $`(1,1)`-form from the second derivatives of a single function, its trace. For the
 curvature of solutions of the flat large-parameter limit equations of Seiberg–Witten theory, the
 curvature equation expresses this trace through the modulus of the spinor, so the identity computes
 the Laplacian of the Hermitian part of the curvature from that modulus. On a symplectic
-four-manifold, the spinor component off the canonical line, a non-constant `J`, background
+four-manifold, the spinor component off the canonical line, a non-constant $`J`, background
 curvature and forcing add further terms, which are not treated here.
 
-The proof is linear algebra on the second derivative `T = D²G(x)`. Closedness gives
-`T(u, a)(p, q) - T(u, p)(a, q) + T(u, q)(a, p) = 0`, `J`-invariance passes to `T`, and the
-symmetry of second derivatives gives `T(u, a) = T(a, u)`. Moving `J` across the sum over an
-orthonormal basis, `∑ᵢ β(J fᵢ, fᵢ) = -∑ᵢ β(fᵢ, J fᵢ)` for every bilinear form `β`
-(`TauCeti.AlmostComplexStructure.sum_apply_apply_left_eq_neg`), these turn the divergence of each
-first derivative into a derivative of the trace. The closedness relation for `T` is
-`TauCeti.fderiv_fderiv_apply_sub_add_eq_zero`.
+The proof is linear algebra on the second derivative $`T = D^2G(x)`. Closedness gives
+$`T(u, a)(p, q) - T(u, p)(a, q) + T(u, q)(a, p) = 0`, $`J`-invariance passes to $`T`, and the
+symmetry of second derivatives gives $`T(u, a) = T(a, u)`. Moving $`J` across the sum over an
+orthonormal basis, $`\sum_i \beta(J f_i, f_i) = -\sum_i \beta(f_i, J f_i)` for every bilinear form
+$`\beta` ({name}`TauCeti.AlmostComplexStructure.sum_apply_apply_left_eq_neg`), these turn the
+divergence of each first derivative into a derivative of the trace. The closedness relation for $`T`
+is {name}`TauCeti.fderiv_fderiv_apply_sub_add_eq_zero`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.laplacian_apply_eq_of_extDeriv_eq_zero`: the Laplacian of
-  `G(v, J v)` for a closed `J`-invariant two-form `G`, `C²` at the point.
+* {forward}`TauCeti.AlmostComplexStructure.laplacian_apply_eq_of_extDeriv_eq_zero`: the Laplacian of
+  $`G(v, J v)` for a closed $`J`-invariant two-form $`G`, $`C^2` at the point.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §7 (the
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §7 (the
   Kähler identities).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 3.
 -/
 
@@ -70,9 +73,10 @@ namespace TauCeti.AlmostComplexStructure
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (J : AlmostComplexStructure V)
 
-/-- The divergence of the derivative `S` of a closed `J`-invariant two-form is a derivative of its
-trace: if `S a (p, q) - S p (a, q) + S q (a, p) = 0` and `S a (J p, J q) = S a (p, q)`, then
-`∑ᵢ S w (fᵢ, J fᵢ) = 2 ∑ᵢ S fᵢ (fᵢ, J w)`. -/
+/-- The divergence of the derivative {lean}`S` of a closed {lean}`J`-invariant two-form is a
+derivative of its trace: if {lean}`∀ a p q, S a ![p, q] - S p ![a, q] + S q ![a, p] = 0` and
+{lean}`∀ a p q, S a ![J p, J q] = S a ![p, q]`, then
+$`\sum_i S(w)(f_i, J f_i) = 2 \sum_i S(f_i)(f_i, J w)`. -/
 private theorem sum_apply_eq_two_mul_sum (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (S : V →L[ℝ] V [⋀^Fin 2]→L[ℝ] ℝ)
     (hS : ∀ a p q, S a ![p, q] - S p ![a, q] + S q ![a, p] = 0)
@@ -95,8 +99,8 @@ private theorem sum_apply_eq_two_mul_sum (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w
 
 variable {J}
 
-/-- If a two-form field `G`, `C²` at `x`, is `J`-invariant near `x`, then so is each second
-derivative of `G` at `x`. -/
+/-- If a two-form field {lean}`G`, $`C^2` at {lean}`x`, is {lean}`J`-invariant near {lean}`x`, then
+so is each second derivative of {lean}`G` at {lean}`x`. -/
 private theorem fderiv_fderiv_apply_apply_apply_eq {G : V → V [⋀^Fin 2]→L[ℝ] ℝ} {x : V}
     (hG : ContDiffAt ℝ 2 G x) (hGJ : ∀ᶠ y in 𝓝 x, ∀ p q, G y ![J p, J q] = G y ![p, q])
     (u a p q : V) :
@@ -109,14 +113,14 @@ private theorem fderiv_fderiv_apply_apply_apply_eq {G : V → V [⋀^Fin 2]→L[
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The Laplacian of the Hermitian part of a closed `(1,1)`-form.** Let `J` be an almost complex
-structure preserving the inner product, and let `G` be a field of two-forms, `C²` at `x`, closed
-and `J`-invariant near `x`. Then, for every vector `v` and every orthonormal basis `f`, with the
-trace `tr G = ∑ᵢ G(fᵢ, J fᵢ)`,
+/-- *The Laplacian of the Hermitian part of a closed $`(1,1)`-form.* Let {lean}`J` be an almost
+complex structure preserving the inner product, and let {lean}`G` be a field of two-forms, $`C^2` at
+{lean}`x`, closed and {lean}`J`-invariant near {lean}`x`. Then, for every vector {lean}`v` and every
+orthonormal basis {lean}`f`, with the trace $`\operatorname{tr} G = \sum_i G(f_i, J f_i)`,
 
-`Δ (G(v, J v)) = (D² tr G(v, v) + D² tr G(J v, J v)) / 2`
+$`\Delta (G(v, J v)) = (D^2 tr G(v, v) + D^2 tr G(J v, J v)) / 2`
 
-at `x`. This is the flat form of the Kähler identity for closed `(1,1)`-forms. -/
+at {lean}`x`. This is the flat form of the Kähler identity for closed $`(1,1)`-forms. -/
 theorem laplacian_apply_eq_of_extDeriv_eq_zero (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     {G : V → V [⋀^Fin 2]→L[ℝ] ℝ} {x : V} (hG : ContDiffAt ℝ 2 G x)
     (hdG : ∀ᶠ y in 𝓝 x, extDeriv G y = 0)

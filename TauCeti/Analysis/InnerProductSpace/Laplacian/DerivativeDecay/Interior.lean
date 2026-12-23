@@ -8,52 +8,60 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.DerivativeDecay
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior decay of solutions of `Δ ℓ = κ (exp ℓ - 1)` and of their gradients
+# Interior decay of solutions of $`\Delta \ell = \kappa (\exp \ell - 1)` and of their gradients
 
-Let `ℓ` solve the scalar equation `Δ ℓ = κ (exp ℓ - 1)` on a ball `B(z, R)` of a
-finite-dimensional real inner product space `E` of dimension `n`, with `κ exp ℓ ≥ c²` there. For
-the logarithmic modulus `ℓ = log |α|²` of a vortex this is the region where `|α|²` stays above
-`c² / κ`. This file proves that the gradient of `ℓ` is exponentially small at the centre: for
-every rate `0 ≤ k < c`, if `‖Dℓ‖ ≤ L` on the ball, then
+Let $`\mathcal{l}` solve the scalar equation $`\Delta \ell = \kappa (\exp \ell - 1)` on a ball
+$`B(z, R)` of a finite-dimensional real inner product space $`E` of dimension $`n`, with
+$`\kappa \exp \mathcal{l} \ge c^2` there. For the logarithmic modulus $`\ell = \log |\alpha|^2` of a
+vortex this is the region where $`|\alpha|^2` stays above $`c^2 / \kappa`. This file proves that the
+gradient of $`\mathcal{l}` is exponentially small at the centre: for every rate $`0 \le k < c`, if
+$`\|D\ell\| \le L` on the ball, then
 
-`‖Dℓ(z)‖ ≤ 2 L exp (-k (R - n c / (c² - k²)))`
+$`\|D\ell(z)\| \le 2 L \exp(-k (R - n c / (c^2 - k^2)))`
 
-(`TauCeti.norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`). Only the `C²` regularity
-of `ℓ` on the ball is used.
+({forward}`TauCeti.norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`). Only the $`C^2`
+regularity of $`\mathcal{l}` on the ball is used.
 
-**Two solutions.** The difference `u = ℓ₁ - ℓ₂` of two solutions solves `Δ u = V u`, where `V` is
-the difference quotient of `κ exp` between the values of `ℓ₁` and `ℓ₂`
-(`TauCeti.exists_forall_le_and_mul_sub_eq_mul_exp_sub_exp`). It lies between the values of
-`κ exp ℓᵢ`, so `V ≥ c²`, and `u` and `-u` are subsolutions of `-Δ + V`. The interior decay
-estimate for such subsolutions (`TauCeti.le_two_mul_mul_exp_of_mul_le_laplacian`) bounds `|u|` at
-the centre by twice its supremum on the boundary sphere times `exp (-k (R - n c / (c² - k²)))`
-(`TauCeti.abs_sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`). This is the interior
+*Two solutions.* The difference $`u = \mathcal{l}_1 - \mathcal{l}_2` of two solutions solves
+$`\Delta u = V u`, where $`V` is the difference quotient of $`\kappa \exp` between the values of
+$`\mathcal{l}_1` and $`\mathcal{l}_2`
+({name}`TauCeti.exists_forall_le_and_mul_sub_eq_mul_exp_sub_exp`). It lies between the values of
+$`\kappa \exp \mathcal{l}_i`, so $`V \ge c^2`, and $`u` and $`-u` are subsolutions of
+$`-\Delta + V`. The interior decay estimate for such subsolutions
+({name}`TauCeti.le_two_mul_mul_exp_of_mul_le_laplacian`) bounds $`|u|` at the centre by twice its
+supremum on the boundary sphere times $`\exp (-k (R - n c / (c^2 - k^2)))`
+({forward}`TauCeti.abs_sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`). This is the interior
 counterpart of the comparison outside a ball,
-`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`.
+{name}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`.
 
-**The gradient.** For a translation `t v`, the translate `ℓ (· + t v)` solves the same equation
-on the ball `B(z, R - 2 t ‖v‖)`, and on its boundary sphere it differs from `ℓ` by at most
-`L t ‖v‖`, by the mean value inequality. The comparison of the two solutions bounds the difference
-quotient `(ℓ (z + t v) - ℓ z) / t` at the centre, and letting `t → 0` bounds `Dℓ(z) v`. This is
-the method of difference quotients, as in the exterior estimate of
-`TauCeti.Vortex.exists_eventually_norm_fderiv_log_normSq_le_mul_exp`, and needs neither a third
-derivative of `ℓ` nor a commutation of `Δ` with derivatives.
+*The gradient.* For a translation $`t v`, the translate $`\ell(\cdot + t v)` solves the same
+equation on the ball $`B(z, R - 2 t \|v\|)`, and on its boundary sphere it differs from
+$`\mathcal{l}` by at most $`L t \|v\|`, by the mean value inequality. The comparison of the two
+solutions bounds the difference quotient $`(\ell(z + t v) - \ell(z)) / t` at the centre, and letting
+$`t \to 0` bounds $`D\ell(z)\, v`. This is the method of difference quotients, as in the exterior
+estimate of
+{name (scope := "TauCeti.Analysis.PDE.Vortex.DerivativeDecay")}`TauCeti.Vortex.exists_eventually_norm_fderiv_log_normSq_le_mul_exp`,
+and needs neither a third derivative of $`\mathcal{l}` nor a commutation of $`\Delta` with
+derivatives.
 
 ## Main results
 
-* `TauCeti.abs_sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`: two solutions of
-  `Δ ℓ = κ (exp ℓ - 1)` on a ball, within `M` of each other on its boundary sphere, are within
-  `2 M exp (-k (R - n c / (c² - k²)))` of each other at its centre.
-* `TauCeti.norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`: the gradient of a solution
-  is exponentially small at the centre of the ball.
+* {forward}`TauCeti.abs_sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`: two solutions of
+  $`\Delta \ell = \kappa (\exp \ell - 1)` on a ball, within $`M` of each other on its boundary
+  sphere, are within $`2 M \exp (-k (R - n c / (c^2 - k^2)))` of each other at its centre.
+* {forward}`TauCeti.norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`: the gradient of a
+  solution is exponentially small at the centre of the ball.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer, Chapter 3 (comparison with barriers) and §7.11 (difference quotients).
 -/
 
@@ -68,7 +76,7 @@ open Filter Metric Set Topology InnerProductSpace Laplacian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [Nontrivial E]
 
-/-- One side of `TauCeti.abs_sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`. -/
+/-- One side of {forward}`TauCeti.abs_sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`. -/
 private theorem sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : E → ℝ}
     {κ R c k M : ℝ} {z : E} (hR : 0 ≤ R) (hk : 0 ≤ k) (hkc : k < c) (hM : 0 ≤ M)
     (hcont₁ : ContinuousOn ℓ₁ (closedBall z R)) (hcont₂ : ContinuousOn ℓ₂ (closedBall z R))
@@ -88,14 +96,16 @@ private theorem sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ�
   rw [laplacian_sub_eq_of_laplacian_eq_exp_sub_one (h₁ x hx) (h₂ x hx) (hΔ₁ x hx) (hΔ₂ x hx),
     Pi.sub_apply, (hV x hx).2]
 
-/-- **Comparison of two solutions of `Δ ℓ = κ (exp ℓ - 1)` inside a ball.** Let `ℓ₁` and `ℓ₂` be
-continuous on the closed ball of radius `R ≥ 0` about `z` and `C²` solutions of
-`Δ ℓ = κ (exp ℓ - 1)` on the open ball, with `κ exp ℓᵢ ≥ c²` there. If `|ℓ₁ - ℓ₂| ≤ M` on the
-boundary sphere, then for every rate `0 ≤ k < c`, at the centre
+/-- *Comparison of two solutions of $`\Delta \ell = \kappa (\exp \ell - 1)` inside a ball.* Let
+{lean}`ℓ₁` and {lean}`ℓ₂` be continuous on the closed ball of radius $`R \ge 0` about {lean}`z` and
+$`C^2` solutions of $`\Delta \ell = \kappa (\exp \ell - 1)` on the open ball, with
+$`\kappa \exp \mathcal{l}_i \ge c^2` there. If $`|\mathcal{l}_1 - \mathcal{l}_2| \le M` on the
+boundary sphere, then for every rate $`0 \le k < c`, at the centre
 
-`|ℓ₁ z - ℓ₂ z| ≤ 2 M exp (-k (R - n c / (c² - k²)))`,  `n = dim E`.
+$`|\mathcal{l}_1 z - \mathcal{l}_2 z| \le 2 M \exp (-k (R - n c / (c^2 - k^2)))`,  $`n = \dim E`.
 
-This is the interior counterpart of `TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`. -/
+This is the interior counterpart of {name}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`.
+-/
 theorem abs_sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : E → ℝ}
     {κ R c k M : ℝ} {z : E} (hR : 0 ≤ R) (hk : 0 ≤ k) (hkc : k < c)
     (hcont₁ : ContinuousOn ℓ₁ (closedBall z R)) (hcont₂ : ContinuousOn ℓ₂ (closedBall z R))
@@ -115,11 +125,13 @@ theorem abs_sub_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one {ℓ₁ ℓ₂ : 
     hΔ₂ hΔ₁ hc₂ hc₁ fun x hx ↦ (le_abs_self _).trans ((abs_sub_comm _ _).trans_le (hbd x hx))
   linarith
 
-/-- **A solution and its translate.** Under the hypotheses of
-`TauCeti.norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`, for `v ≠ 0` and `t > 0` with
-`2 t ‖v‖ < R`, the translate `ℓ (· + t v)` solves the same equation on the ball of radius
-`R - 2 t ‖v‖` about `z`, and differs from `ℓ` by at most `L t ‖v‖` on its boundary sphere, so
-`|ℓ (z + t v) - ℓ z| ≤ 2 L t ‖v‖ exp (-k (R - 2 t ‖v‖ - n c / (c² - k²)))`. -/
+/-- *A solution and its translate.* Under the hypotheses of
+{forward}`TauCeti.norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`, for $`v \ne 0` and
+$`t > 0` with $`2 t \|v\| < R`, the translate $`\ell(\cdot + t v)` solves the same equation on the
+ball of radius $`R - 2 t \|v\|` about {lean}`z`, and differs from {lean}`ℓ` by at most $`L t \|v\|`
+on its boundary sphere, so
+$`|\mathcal{l} (z + t v) - \mathcal{l} z| \le 2 L t \|v\| \exp (-k (R - 2 t \|v\| - n c / (c^2 - k^2)))`.
+-/
 private theorem abs_sub_le_two_mul_mul_exp_of_add_smul {ℓ : E → ℝ} {κ R c k L t : ℝ} {z v : E}
     (hk : 0 ≤ k) (hkc : k < c) (hℓ : ∀ x ∈ ball z R, ContDiffAt ℝ 2 ℓ x)
     (hΔ : ∀ x ∈ ball z R, Δ ℓ x = κ * (Real.exp (ℓ x) - 1))
@@ -165,14 +177,15 @@ private theorem abs_sub_le_two_mul_mul_exp_of_add_smul {ℓ : E → ℝ} {κ R c
       rwa [add_sub_cancel_left, htv, Real.norm_eq_abs] at hmv)
   simpa [sub_sub] using h
 
-/-- **Interior decay of the gradient of a solution of `Δ ℓ = κ (exp ℓ - 1)`.** Let `ℓ` be a `C²`
-solution of `Δ ℓ = κ (exp ℓ - 1)` on the open ball of radius `R > 0` about `z`, with
-`κ exp ℓ ≥ c²` and `‖Dℓ‖ ≤ L` there. Then for every rate `0 ≤ k < c`, at the centre
+/-- *Interior decay of the gradient of a solution of $`\Delta \ell = \kappa (\exp \ell - 1)`.* Let
+{lean}`ℓ` be a $`C^2` solution of $`\Delta \ell = \kappa (\exp \ell - 1)` on the open ball of radius
+$`R > 0` about {lean}`z`, with $`\kappa \exp \mathcal{l} \ge c^2` and $`\|D\ell\| \le L` there. Then
+for every rate $`0 \le k < c`, at the centre
 
-`‖Dℓ(z)‖ ≤ 2 L exp (-k (R - n c / (c² - k²)))`,  `n = dim E`.
+$`\|D\ell(z)\| \le 2 L \exp(-k (R - n c / (c^2 - k^2)))`,  $`n = \dim E`.
 
-The difference quotients `(ℓ (z + t v) - ℓ z) / t` are bounded by the comparison of `ℓ` with its
-translates, and tend to `Dℓ(z) v` as `t → 0⁺`. -/
+The difference quotients $`(\ell(z + t v) - \ell(z)) / t` are bounded by the comparison of {lean}`ℓ`
+with its translates, and tend to $`D\ell(z)\, v` as $`t \to 0^+`. -/
 theorem norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one {ℓ : E → ℝ}
     {κ R c k L : ℝ} {z : E} (hR : 0 < R) (hk : 0 ≤ k) (hkc : k < c)
     (hℓ : ∀ x ∈ ball z R, ContDiffAt ℝ 2 ℓ x)

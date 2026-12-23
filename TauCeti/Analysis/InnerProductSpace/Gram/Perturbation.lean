@@ -7,38 +7,40 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
+set_option doc.verso true
+
 /-!
 # Perturbation of Gram operators
 
-For bounded maps `A, B : E →L[𝕜] F` between real or complex Hilbert spaces, the source Gram
-operators `A† A` and `B† B` satisfy
+For bounded maps $`A, B : E \to_{L[\Bbbk]} F` between real or complex Hilbert spaces,
+the source Gram operators $`A^\dagger A` and $`B^\dagger B` satisfy
 
-`‖A† A - B† B‖ ≤ (‖A‖ + ‖B‖) * ‖A - B‖`.
+$`\|A^\dagger A - B^\dagger B\| \le (\|A\| + \|B\|) \cdot \|A - B\|`.
 
-The same bound holds for the target Gram operators `A A†` and `B B†`. These estimates transfer
-control of a rectangular operator perturbation to its positive Gram operators, whose spectra
-determine the squared singular values. They apply in arbitrary dimension, including trivial
-source or target spaces. In finite dimension, pointwise bounds on algebraic linear maps give
-corresponding pointwise Gram perturbation estimates. The target-Gram version
-assumes a nontrivial source to infer nonnegativity of the pointwise bounds.
+The same bound holds for the target Gram operators $`A A^\dagger` and $`B B^\dagger`. These
+estimates transfer control of a rectangular operator perturbation to its positive Gram operators,
+whose spectra determine the squared singular values. They apply in arbitrary dimension, including
+trivial source or target spaces. In finite dimension, pointwise bounds on algebraic linear maps give
+corresponding pointwise Gram perturbation estimates. The target-Gram version assumes a nontrivial
+source to infer nonnegativity of the pointwise bounds.
 
-The identities expose the two terms linear in the perturbation `A - B`. The target-space
+The identities expose the two terms linear in the perturbation $`A - B`. The target-space
 statements follow from the source-space statements by taking adjoints. The proofs use Mathlib's
 isometric adjoint equivalence and the submultiplicativity of the operator norm.
 
 ## Provenance
 
 The pointwise source-Gram perturbation estimate for finite-dimensional linear maps is adapted
-from `ForTauCeti/Analysis/InnerProductSpace/Singular/Subspace.lean` in the AIQ-Kitware DKPS
+from the file ForTauCeti/Analysis/InnerProductSpace/Singular/Subspace.lean in the AIQ-Kitware DKPS
 formalization (Kitware, Inc.; Apache-2.0), by Jon Crall and Claude Opus 4.8.
 
 The pointwise target-Gram estimate is extracted from the left singular-vector bound adapted
-from `YuWangSamworth2015/YuWangSamworth2015/Rectangular/Theorem4.lean` in the same Kitware
+from the file YuWangSamworth2015/YuWangSamworth2015/Rectangular/Theorem4.lean in the same Kitware
 formalization (Jon Crall and GPT 5.6 High; Apache-2.0).
 
 ## References
 
-* G. W. Stewart and J.-G. Sun, *Matrix Perturbation Theory*, Academic Press (1990), Chapter I
+* G. W. Stewart and J.-G. Sun, _Matrix Perturbation Theory_, Academic Press (1990), Chapter I
   (norm estimates for matrix products).
 -/
 
@@ -51,7 +53,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
 /-- The difference of the source Gram operators is the sum of two products with the
-perturbation `A - B`. -/
+perturbation $`A - B`. -/
 theorem adjoint_comp_self_sub_adjoint_comp_self (A B : E →L[𝕜] F) :
     A.adjoint ∘L A - B.adjoint ∘L B =
       A.adjoint ∘L (A - B) + (A - B).adjoint ∘L B := by
@@ -59,7 +61,7 @@ theorem adjoint_comp_self_sub_adjoint_comp_self (A B : E →L[𝕜] F) :
   abel
 
 /-- The difference of the target Gram operators is the sum of two products with the
-perturbation `A - B`. -/
+perturbation $`A - B`. -/
 theorem self_comp_adjoint_sub_self_comp_adjoint (A B : E →L[𝕜] F) :
     A ∘L A.adjoint - B ∘L B.adjoint =
       A ∘L (A - B).adjoint + (A - B) ∘L B.adjoint := by
@@ -91,8 +93,8 @@ end ContinuousLinearMap
 
 namespace LinearMap
 
-/-- Pointwise bounds on two linear maps out of a nontrivial space, and on their difference,
-bound the factor `(‖A‖ + ‖B‖) * ‖A - B‖` of the operator-norm Gram perturbation estimates. -/
+/-- Pointwise bounds on two linear maps out of a nontrivial space, and on their difference, bound
+the factor $`(\|A\| + \|B\|) \cdot \|A - B\|` of the operator-norm Gram perturbation estimates. -/
 private theorem norm_add_norm_mul_norm_sub_toContinuousLinearMap_le {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] [Nontrivial E]
@@ -115,9 +117,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- **Pointwise source-Gram perturbation bound.** Bounds on two rectangular linear maps and
-on their difference imply
-`‖(A† A - B† B) x‖ ≤ (a + b) ε ‖x‖` for each `x` in the source. -/
+/-- *Pointwise source-Gram perturbation bound.* Bounds on two rectangular linear maps and on their
+difference imply $`\|(A^\dagger A - B^\dagger B)(x)\| \le (a + b) \varepsilon \|x\|` for each
+{lean}`x` in the source. -/
 theorem norm_adjoint_comp_self_sub_adjoint_comp_self_apply_le (A B : E →ₗ[𝕜] F)
     {a b ε : ℝ}
     (hA : ∀ x, ‖A x‖ ≤ a * ‖x‖) (hB : ∀ x, ‖B x‖ ≤ b * ‖x‖)
@@ -135,9 +137,9 @@ theorem norm_adjoint_comp_self_sub_adjoint_comp_self_apply_le (A B : E →ₗ[�
     LinearMap.sub_apply, LinearMap.comp_apply] using
     (ContinuousLinearMap.le_of_opNorm_le _ hGram x)
 
-/-- **Pointwise target-Gram perturbation bound.** Bounds on two rectangular linear maps and
-on their difference imply `‖(A A† - B B†) x‖ ≤ (a + b) ε ‖x‖` for each target vector.
-The nontrivial source ensures that the three pointwise bounds have nonnegative constants. -/
+/-- *Pointwise target-Gram perturbation bound.* Bounds on two rectangular linear maps and on their
+difference imply $`\|(A A^\dagger - B B^\dagger)(x)\| \le (a + b) \varepsilon \|x\|` for each target
+vector. The nontrivial source ensures that the three pointwise bounds have nonnegative constants. -/
 theorem norm_self_comp_adjoint_sub_self_comp_adjoint_apply_le [Nontrivial E]
     (A B : E →ₗ[𝕜] F) {a b ε : ℝ}
     (hA : ∀ x, ‖A x‖ ≤ a * ‖x‖) (hB : ∀ x, ‖B x‖ ≤ b * ‖x‖)

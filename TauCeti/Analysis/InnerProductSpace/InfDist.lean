@@ -8,27 +8,35 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing with a vector and the distance to a set
 
-Let `s` be a nonempty set in a real inner product space on which the pairing `⟪y, ·⟫` is at least
-`c`. Since `⟪y, ·⟫` is `‖y‖`-Lipschitz, every point `x` satisfies
-`⟪y, x⟫ ≥ c - ‖y‖ dist(x, s)` (`TauCeti.sub_mul_infDist_le_inner`). For a cone `s` and `c = 0`,
-this says that a vector of the inner dual of `s` pairs with `x` at least `-‖y‖ dist(x, s)`: points
-near the cone pair almost nonnegatively with its dual.
+Let $`s` be a nonempty set in a real inner product space on which the pairing
+$`\langle y, \cdot \rangle` is at least $`c`. Since $`\langle y, \cdot \rangle` is
+$`\|y\|`-Lipschitz, every point $`x` satisfies
+$`\langle y, x \rangle \ge c - \|y\| \operatorname{dist}(x, s)`
+({forward}`TauCeti.sub_mul_infDist_le_inner`). For a cone $`s` and $`c = 0`, this says that a vector
+of the inner dual of $`s` pairs with $`x` at least $`-\|y\| \operatorname{dist}(x, s)`: points near
+the cone pair almost nonnegatively with its dual.
 
-If moreover `⟪y, ·⟫` controls the norm on `s`, `c₀ ‖κ‖ ≤ ⟪y, κ⟫` with `c₀ ≥ 0`, then it controls
-the norm everywhere up to the distance to `s`: `c₀ ‖x‖ ≤ ⟪y, x⟫ + (‖y‖ + c₀) dist(x, s)`
-(`TauCeti.mul_norm_le_inner_add_mul_infDist`). For the cone of positive `(1,1)`-forms of an almost
-complex structure and a taming form `y`, this bounds the mass of a two-vector by its pairing with
-the taming form and its distance to the cone.
+If moreover $`\langle y, \cdot \rangle` controls the norm on $`s`,
+$`c_0 \|\kappa\| \le \langle y, \kappa \rangle` with $`c_0 \ge 0`, then it controls the norm
+everywhere up to the distance to $`s`:
+$`c_0 \|x\| \le \langle y, x \rangle + (\|y\| + c_0) \operatorname{dist}(x, s)`
+({forward}`TauCeti.mul_norm_le_inner_add_mul_infDist`). For the cone of positive $`(1,1)`-forms of
+an almost complex structure and a taming form $`y`, this bounds the mass of a two-vector by its
+pairing with the taming form and its distance to the cone.
 
-Relative to a subspace `W`, Bessel's inequality bounds the squared coordinates of `x` along an
-orthonormal family in `Wᗮ` by the squared distance from `x` to `W`
-(`TauCeti.sum_inner_sq_le_infDist_sq`): these coordinates do not change when `x` is replaced by
-`x - w` for any `w ∈ W`. In the same way, a vector `w ∈ Wᗮ` pairs with any `z` to at most `‖w‖`
-times the distance from `z` to `W` (`TauCeti.norm_inner_le_norm_mul_infDist`), over `ℝ` or `ℂ`.
+Relative to a subspace $`W`, Bessel's inequality bounds the squared coordinates of $`x` along an
+orthonormal family in $`W^\perp` by the squared distance from $`x` to $`W`
+({forward}`TauCeti.sum_inner_sq_le_infDist_sq`): these coordinates do not change when $`x` is
+replaced by $`x - w` for any $`w \in W`. In the same way, a vector $`w \in W^\perp` pairs with any
+$`z` to at most $`\|w\|` times the distance from $`z` to $`W`
+({forward}`TauCeti.norm_inner_le_norm_mul_infDist`), over $`\mathbb{R}` or $`\mathbb{C}`.
 -/
 
 public section
@@ -38,8 +46,9 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **Pairing away from a set**: if `⟪y, κ⟫ ≥ c` for every `κ` in a nonempty set `s`, then
-`⟪y, x⟫ ≥ c - ‖y‖ dist(x, s)` for every `x`. -/
+/-- *Pairing away from a set*: if $`\langle y, \kappa \rangle \ge c` for every $`\kappa` in a
+nonempty set {lean}`s`, then $`\langle y, x \rangle \ge c - \|y\| \operatorname{dist}(x, s)` for
+every {lean}`x`. -/
 theorem sub_mul_infDist_le_inner {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
     {s : Set F} (hs : s.Nonempty) {y : F} {c : ℝ} (hy : ∀ κ ∈ s, c ≤ ⟪y, κ⟫) (x : F) :
     c - ‖y‖ * infDist x s ≤ ⟪y, x⟫ := by
@@ -59,8 +68,10 @@ theorem sub_mul_infDist_le_inner {F : Type*} [SeminormedAddCommGroup F] [InnerPr
     rw [inner_sub_right] at h
     linarith [hy κ hκ]
 
-/-- **Norm control away from a set**: if `c₀ ‖κ‖ ≤ ⟪y, κ⟫` for every `κ` in a nonempty set `s`,
-with `c₀ ≥ 0`, then `c₀ ‖x‖ ≤ ⟪y, x⟫ + (‖y‖ + c₀) dist(x, s)` for every `x`. -/
+/-- *Norm control away from a set*: if $`c_0 \|\kappa\| \le \langle y, \kappa \rangle` for every
+$`\kappa` in a nonempty set {lean}`s`, with $`c_0 \ge 0`, then
+$`c_0 \|x\| \le \langle y, x \rangle + (\|y\| + c_0) \operatorname{dist}(x, s)` for every {lean}`x`.
+-/
 theorem mul_norm_le_inner_add_mul_infDist {F : Type*} [SeminormedAddCommGroup F]
     [InnerProductSpace ℝ F] {s : Set F} (hs : s.Nonempty) {y : F} {c₀ : ℝ} (hc₀ : 0 ≤ c₀)
     (hy : ∀ κ ∈ s, c₀ * ‖κ‖ ≤ ⟪y, κ⟫) (x : F) :
@@ -85,8 +96,8 @@ theorem mul_norm_le_inner_add_mul_infDist {F : Type*} [SeminormedAddCommGroup F]
     rw [div_le_iff₀ hA] at h
     linarith
 
-/-- The sum of the squared coordinates of `x` along an orthonormal family whose vectors are
-orthogonal to `W` is at most the squared distance from `x` to `W`. -/
+/-- The sum of the squared coordinates of {lean}`x` along an orthonormal family whose vectors are
+orthogonal to {lean}`W` is at most the squared distance from {lean}`x` to {lean}`W`. -/
 theorem sum_inner_sq_le_infDist_sq {F ι : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (s : Finset ι) {u : ι → F} (hu : Orthonormal ℝ u) {W : Submodule ℝ F} (huW : ∀ j, u j ∈ Wᗮ)
     (x : F) : ∑ j ∈ s, ⟪u j, x⟫ ^ 2 ≤ infDist x W ^ 2 := by
@@ -104,8 +115,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 open scoped InnerProductSpace
 
-/-- A vector `w` orthogonal to a subspace `P` pairs with any vector `z` to at most `‖w‖` times the
-distance from `z` to `P`. -/
+/-- A vector {lean}`w` orthogonal to a subspace {lean}`P` pairs with any vector {lean}`z` to at most
+$`\|w\|` times the distance from {lean}`z` to {lean}`P`. -/
 theorem norm_inner_le_norm_mul_infDist {P : Submodule 𝕜 E} {w : E} (hw : w ∈ Pᗮ) (z : E) :
     ‖⟪w, z⟫_𝕜‖ ≤ ‖w‖ * Metric.infDist z (P : Set E) := by
   rcases eq_or_ne w 0 with rfl | hw0

@@ -19,37 +19,43 @@ import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
 import TauCeti.Analysis.InnerProductSpace.Trace.Free
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous oriented volume forms
 
-This file packages Mathlib's oriented volume form as a continuous alternating map.  The
-construction is shared by the manifold Riemannian volume form and the planar complex area form.
-Contraction by a vector has comass equal to its norm (`Orientation.norm_volumeFormL_curryLeft`).
+This file packages Mathlib's oriented volume form as a continuous alternating map. The construction
+is shared by the manifold Riemannian volume form and the planar complex area form. Contraction by a
+vector has comass equal to its norm ({forward}`Orientation.norm_volumeFormL_curryLeft`).
 
 It also evaluates the volume form on an arbitrary, not necessarily orthonormal, family of vectors:
 its absolute value is the square root of the Gram determinant, it vanishes exactly on linearly
-dependent families, and on a basis its sign records whether the basis is positively oriented. In
-a coordinate frame of a Riemannian manifold this is the familiar formula
-`vol = ±√(det g) dx¹ ∧ ⋯ ∧ dxⁿ`. A linear endomorphism scales the volume form by its determinant
-(`Orientation.volumeForm_comp_linearMap`). Infinitesimally, the derivation action of an
-endomorphism `A`, applying `A` to one argument at a time and summing, multiplies the volume form
-by its trace, `∑ᵢ vol(v₁, …, A vᵢ, …, vₙ) = tr A · vol(v₁, …, vₙ)`
-(`Orientation.alternatingDerivation_volumeForm_eq_trace_smul`), so a skew-adjoint `A`, an
-infinitesimal rotation, annihilates it (`Orientation.alternatingDerivation_volumeForm_eq_zero`).
-A linear equivalence to another inner product space, oriented by transport, preserves positivity
-of the volume form (`Orientation.volumeForm_map_comp_pos_iff`).
+dependent families, and on a basis its sign records whether the basis is positively oriented. In a
+coordinate frame of a Riemannian manifold this is the familiar formula
+$`\operatorname{vol} = \pm\sqrt{\det g} dx^1 \land \cdots \land dx^n`. A linear endomorphism scales
+the volume form by its determinant ({forward}`Orientation.volumeForm_comp_linearMap`).
+Infinitesimally, the derivation action of an endomorphism $`A`, applying $`A` to one argument at a
+time and summing, multiplies the volume form by its trace,
+$`\sum_i \operatorname{vol}(v_1, \ldots, A v_i, \ldots, v_n) = \operatorname{tr} A \cdot \operatorname{vol}(v_1, \ldots, v_n)`
+({forward}`Orientation.alternatingDerivation_volumeForm_eq_trace_smul`), so a skew-adjoint $`A`, an
+infinitesimal rotation, annihilates it
+({forward}`Orientation.alternatingDerivation_volumeForm_eq_zero`). A linear equivalence to another
+inner product space, oriented by transport, preserves positivity of the volume form
+({forward}`Orientation.volumeForm_map_comp_pos_iff`).
 
 Two oriented inner product spaces of the same positive finite dimension are related by an
 orientation-preserving linear isometric equivalence
-(`Orientation.exists_linearIsometryEquiv_map_eq`). So every orientation of an inner product space
-is transported from a given orientation of a model space by some orthonormal frame.
+({forward}`Orientation.exists_linearIsometryEquiv_map_eq`). So every orientation of an inner product
+space is transported from a given orientation of a model space by some orthonormal frame.
 
-The orthogonal complement `(ℝ ∙ p)ᗮ` of a nonzero vector `p` is oriented with `p` as positive
-normal: a basis of `(ℝ ∙ p)ᗮ` is positive exactly when `p` followed by it is a positive basis of
-the whole space (`Orientation.orthogonalSpanSingleton`,
-`Orientation.orientation_eq_orthogonalSpanSingleton_iff`). This orients the tangent hyperplanes of
-spheres.
+The orthogonal complement $`(\mathbb{R} \cdot p)^\perp` of a nonzero vector $`p` is oriented with
+$`p` as positive normal: a basis of $`(\mathbb{R} \cdot p)^\perp` is positive exactly when $`p`
+followed by it is a positive basis of the whole space
+({forward}`Orientation.orthogonalSpanSingleton`,
+{forward}`Orientation.orientation_eq_orthogonalSpanSingleton_iff`). This orients the tangent
+hyperplanes of spheres.
 -/
 
 public section
@@ -68,7 +74,7 @@ def volumeFormL (o : Orientation ℝ E (Fin n)) : E [⋀^Fin n]→L[ℝ] ℝ :=
   o.volumeForm.mkContinuous 1 fun v ↦ by
     simpa only [Real.norm_eq_abs, one_mul] using o.abs_volumeForm_apply_le v
 
-/-- Evaluation of `volumeFormL` is the underlying oriented volume form. -/
+/-- Evaluation of {name}`volumeFormL` is the underlying oriented volume form. -/
 @[simp]
 theorem volumeFormL_apply (o : Orientation ℝ E (Fin n)) (v : Fin n → E) :
     o.volumeFormL v = o.volumeForm v := (rfl)
@@ -90,7 +96,7 @@ theorem volumeForm_cons_succ_orthonormalBasis {k : ℕ}
     real_inner_comm v (b 0)]
   simp only [Fin.val_zero, pow_zero, one_mul, smul_eq_mul, OrthonormalBasis.coe_toBasis]
 
-/-- `volumeFormL` evaluates to one on a positively oriented orthonormal basis. -/
+/-- {name}`volumeFormL` evaluates to one on a positively oriented orthonormal basis. -/
 theorem volumeFormL_apply_orthonormal (o : Orientation ℝ E (Fin n))
     (b : OrthonormalBasis (Fin n) ℝ E) (hb : b.toBasis.orientation = o) :
     o.volumeFormL b = 1 := by
@@ -147,8 +153,8 @@ theorem eq_volumeFormL_of_apply_orthonormal (o : Orientation ℝ E (Fin n))
   rw [ContinuousAlternatingMap.apply_eq_det_mul ω b.toBasis, hω', mul_one,
     volumeFormL_apply, o.volumeForm_robust b hb]
 
-/-- **The volume of a family of vectors is the square root of its Gram determinant**, up to
-sign: `|vol v| = √(det ⟪vᵢ, vⱼ⟫)`. -/
+/-- *The volume of a family of vectors is the square root of its Gram determinant*, up to
+sign: $`|\operatorname{vol}(v)| = \sqrt{\det \langle v_i, v_j \rangle}`. -/
 theorem abs_volumeForm_apply_eq_sqrt_det_gram (o : Orientation ℝ E (Fin n)) (v : Fin n → E) :
     |o.volumeForm v| = √(Matrix.gram ℝ v).det := by
   rcases n with - | n
@@ -212,8 +218,8 @@ theorem volumeForm_apply_eq_neg_sqrt_det_gram (o : Orientation ℝ E (Fin n))
   have h := (-o).volumeForm_apply_eq_sqrt_det_gram b hb'
   rwa [volumeForm_neg_orientation, neg_apply, neg_eq_iff_eq_neg] at h
 
-/-- The volume form scales under a linear endomorphism `f` by its determinant:
-`vol(f v₁, …, f vₙ) = det f · vol(v₁, …, vₙ)`. -/
+/-- The volume form scales under a linear endomorphism {lean}`f` by its determinant:
+$`\operatorname{vol}(f v_1, \ldots, f v_n) = \det f \cdot \operatorname{vol}(v_1, \ldots, v_n)`. -/
 theorem volumeForm_comp_linearMap (o : Orientation ℝ E (Fin n)) (f : E →ₗ[ℝ] E)
     (v : Fin n → E) :
     o.volumeForm (f ∘ v) = LinearMap.det f * o.volumeForm v := by
@@ -224,29 +230,33 @@ theorem volumeForm_comp_linearMap (o : Orientation ℝ E (Fin n)) (f : E →ₗ[
   let b := Module.finBasisOfFinrankEq ℝ E (Fact.out : Module.finrank ℝ E = n + 1)
   exact congr($(AlternatingMap.compLinearMap_eq_det_smul b o.volumeForm f) v)
 
-/-- **An endomorphism acts on the volume form by its trace**: the derivation
-`A.alternatingDerivation`, applying `A` to one argument at a time and summing, multiplies the
-volume form by `tr A`, that is, `∑ᵢ vol(v₁, …, A vᵢ, …, vₙ) = tr A · vol(v₁, …, vₙ)`. This is the
-infinitesimal form of `Orientation.volumeForm_comp_linearMap`. -/
+/-- *An endomorphism acts on the volume form by its trace*: the derivation
+{name (scope := "TauCeti.LinearAlgebra.Alternating.Derivation")}`LinearMap.alternatingDerivation` of
+$`A`, applying {lean}`A` to one argument at a time and summing, multiplies the volume form by
+$`\operatorname{tr} A`, that is,
+$`\sum_i \operatorname{vol}(v_1, \ldots, A v_i, \ldots, v_n) = \operatorname{tr} A \cdot \operatorname{vol}(v_1, \ldots, v_n)`.
+This is the infinitesimal form of {name}`Orientation.volumeForm_comp_linearMap`. -/
 theorem alternatingDerivation_volumeForm_eq_trace_smul (o : Orientation ℝ E (Fin n))
     (A : E →ₗ[ℝ] E) :
     A.alternatingDerivation o.volumeForm = LinearMap.trace ℝ E A • o.volumeForm := by
   obtain rfl : Module.finrank ℝ E = n := Fact.out
   exact A.alternatingDerivation_eq_trace_smul o.volumeForm
 
-/-- **A skew-adjoint endomorphism annihilates the volume form**: the derivation
-`A.alternatingDerivation`, applying `A` to one argument at a time and summing, sends the volume
-form to zero, that is, `∑ᵢ vol(v₁, …, A vᵢ, …, vₙ) = 0`. This is the infinitesimal form of the
-invariance of the volume form under rotations. -/
+/-- *A skew-adjoint endomorphism annihilates the volume form*: the derivation
+{name (scope := "TauCeti.LinearAlgebra.Alternating.Derivation")}`LinearMap.alternatingDerivation` of
+$`A`, applying {lean}`A` to one argument at a time and summing, sends the volume form to zero, that
+is, $`\sum_i \operatorname{vol}(v_1, \ldots, A v_i, \ldots, v_n) = 0`. This is the infinitesimal
+form of the invariance of the volume form under rotations. -/
 theorem alternatingDerivation_volumeForm_eq_zero (o : Orientation ℝ E (Fin n)) {A : E →ₗ[ℝ] E}
     (hA : ∀ u w, ⟪A u, w⟫ = -⟪u, A w⟫) :
     A.alternatingDerivation o.volumeForm = 0 := by
   rw [o.alternatingDerivation_volumeForm_eq_trace_smul,
     LinearMap.trace_eq_zero_of_inner_left_eq_neg hA, zero_smul]
 
-/-- A linear equivalence `f` preserves positivity of the volume form when the target carries the
-transported orientation: the volume form of `o.map f` is positive on the image of a family of
-vectors exactly when the volume form of `o` is positive on the family. -/
+/-- A linear equivalence {lean}`f` preserves positivity of the volume form when the target carries
+the transported orientation: the volume form of {lean}`Orientation.map (Fin n) f o` is positive on
+the image of a family of vectors exactly when the volume form of {lean}`o` is positive on the
+family. -/
 theorem volumeForm_map_comp_pos_iff {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [Fact (Module.finrank ℝ F = n)] (o : Orientation ℝ E (Fin n)) (f : E ≃ₗ[ℝ] F)
     (v : Fin n → E) :
@@ -301,7 +311,8 @@ variable {m : ℕ}
 
 variable [Fact (Module.finrank ℝ E = m + 1)]
 
-/-- The top form `w ↦ vol(p, w₀, …, wₘ₋₁)` on the orthogonal complement of `p`. -/
+/-- The top form $`w \mapsto \operatorname{vol}(p, w_0, \ldots, w_{m-1})` on the orthogonal
+complement of {lean}`p`. -/
 private def orthogonalSpanSingletonForm (o : Orientation ℝ E (Fin (m + 1))) (p : E) :
     (ℝ ∙ p)ᗮ [⋀^Fin m]→ₗ[ℝ] ℝ :=
   (o.volumeForm.curryLeft p).compLinearMap (ℝ ∙ p)ᗮ.subtype
@@ -322,11 +333,11 @@ private theorem orthogonalSpanSingletonForm_apply_ne_zero (o : Orientation ℝ E
     (LinearIndependent.finCons_orthogonal_span_singleton hp
       (b.linearIndependent.map' _ (Submodule.ker_subtype _)) fun i ↦ (b i).property)
 
-/-- The orientation of the orthogonal complement `(ℝ ∙ p)ᗮ` of a nonzero vector `p` of an
-oriented space for which `p` is a positive normal: a basis `b` of `(ℝ ∙ p)ᗮ` is positive exactly
-when `p, b₀, …, bₘ₋₁` is a positive basis of the whole space
-(`Orientation.orientation_eq_orthogonalSpanSingleton_iff`). For the unit sphere, this is the
-orientation of the tangent hyperplane at `p` for which the outward normal comes first. -/
+/-- The orientation of the orthogonal complement {lean}`(ℝ ∙ p)ᗮ` of a nonzero vector {lean}`p` of
+an oriented space for which {lean}`p` is a positive normal: a basis $`b` of {lean}`(ℝ ∙ p)ᗮ` is
+positive exactly when $`p, b_0, \ldots, b_{m-1}` is a positive basis of the whole space
+({forward}`Orientation.orientation_eq_orthogonalSpanSingleton_iff`). For the unit sphere, this is
+the orientation of the tangent hyperplane at {lean}`p` for which the outward normal comes first. -/
 def orthogonalSpanSingleton (o : Orientation ℝ E (Fin (m + 1))) {p : E} (hp : p ≠ 0) :
     Orientation ℝ (ℝ ∙ p)ᗮ (Fin m) :=
   have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ m
@@ -335,8 +346,9 @@ def orthogonalSpanSingleton (o : Orientation ℝ E (Fin (m + 1))) {p : E} (hp : 
       (Module.finBasisOfFinrankEq ℝ _ (Submodule.finrank_orthogonal_span_singleton hp))
       (by simp [h])
 
-/-- A basis `b` of `(ℝ ∙ p)ᗮ` is positive for `o.orthogonalSpanSingleton hp` exactly when
-`p, b₀, …, bₘ₋₁` has positive volume, that is, is a positive basis for `o`. -/
+/-- A basis {lean}`b` of {lean}`(ℝ ∙ p)ᗮ` is positive for {lean}`o.orthogonalSpanSingleton hp`
+exactly when $`p, b_0, \ldots, b_{m-1}` has positive volume, that is, is a positive basis for
+{lean}`o`. -/
 theorem orientation_eq_orthogonalSpanSingleton_iff (o : Orientation ℝ E (Fin (m + 1)))
     {p : E} (hp : p ≠ 0) (b : Module.Basis (Fin m) ℝ (ℝ ∙ p)ᗮ) :
     b.orientation = o.orthogonalSpanSingleton hp ↔

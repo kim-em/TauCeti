@@ -8,29 +8,33 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing linear combinations by their Gram kernels
 
-`TauCeti.inner_sum_smul_sum_smul` and `TauCeti.inner_linearCombination_linearCombination`
-expand inner products of linear combinations into double sums weighted by the pairwise inner
-products. When the two combinations use the same family, these entries form its Gram kernel.
-Thus families with the same Gram kernel give the same inner products of linear combinations
-for the same finitely supported coefficients (`Finsupp.inner_linearCombination_eq_of_inner_eq`),
-and hence the same norms. This comparison applies in seminormed inner product spaces and is
-useful for comparing realizations of a positive-definite kernel before constructing an isometry
-between their closed spans.
+{forward}`TauCeti.inner_sum_smul_sum_smul` and
+{forward}`TauCeti.inner_linearCombination_linearCombination` expand inner products of linear
+combinations into double sums weighted by the pairwise inner products. When the two combinations use
+the same family, these entries form its Gram kernel. Thus families with the same Gram kernel give
+the same inner products of linear combinations for the same finitely supported coefficients
+({forward}`Finsupp.inner_linearCombination_eq_of_inner_eq`), and hence the same norms. This
+comparison applies in seminormed inner product spaces and is useful for comparing realizations of a
+positive-definite kernel before constructing an isometry between their closed spans.
 
-A weighted sum of values `⟪v, x i⟫ + c` of an affine function is `⟪v, ∑ aᵢ xᵢ⟫ + c ∑ aᵢ`
-(`TauCeti.sum_mul_inner_add`).
+A weighted sum of values $`\langle v, x_i \rangle + c` of an affine function is
+$`\langle v, \sum a_i x_i \rangle + c \sum a_i` ({forward}`TauCeti.sum_mul_inner_add`).
 
-In a real inner product space, the squared norm of a linear combination `g = ∑ sᵢ aᵢ` is
-`∑ sᵢ ⟪g, aᵢ⟫` (`Finset.norm_sum_smul_sq`). So for nonnegative coefficients, `g` vanishes as soon
-as `∑ sᵢ ⟪g, aᵢ⟫² = 0` (`Finset.sum_smul_eq_zero_of_sum_mul_inner_sq_eq_zero`).
+In a real inner product space, the squared norm of a linear combination $`g = \sum s_i a_i` is
+$`\sum s_i \langle g, a_i \rangle` ({forward}`Finset.norm_sum_smul_sq`). So for nonnegative
+coefficients, $`g` vanishes as soon as $`\sum s_i \langle g, a_i \rangle^2 = 0`
+({forward}`Finset.sum_smul_eq_zero_of_sum_mul_inner_sq_eq_zero`).
 
-For real points `p_k` at a common distance `d` from each other, the Gram kernel acts on
-sum-zero coefficient vectors as `d²/2` times the identity
-(`TauCeti.inner_sum_smul_sum_smul_of_norm_sub_eq`).
+For real points $`p_k` at a common distance $`d` from each other, the Gram kernel acts on
+sum-zero coefficient vectors as $`d^2/2` times the identity
+({forward}`TauCeti.inner_sum_smul_sum_smul_of_norm_sub_eq`).
 -/
 
 public section
@@ -39,7 +43,7 @@ open InnerProductSpace
 
 namespace TauCeti
 
-/-- The squared nonnegative norm is the real self-inner product viewed in `ℝ≥0`. -/
+/-- The squared nonnegative norm is the real self-inner product viewed in $`\mathbb{R}\ge0`. -/
 theorem nnNorm_sq_eq_toNNReal_inner {E : Type*} [SeminormedAddCommGroup E]
     [InnerProductSpace ℝ E] (x : E) : ‖x‖₊ ^ 2 = (⟪x, x⟫_ℝ).toNNReal := by
   rw [real_inner_self_eq_norm_sq, Real.toNNReal_pow (norm_nonneg _), norm_toNNReal]
@@ -47,7 +51,7 @@ theorem nnNorm_sq_eq_toNNReal_inner {E : Type*} [SeminormedAddCommGroup E]
 variable {𝕜 E ι κ : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 /-- The inner product of two finite linear combinations is a double sum of pairwise inner
-products, with the left coefficients conjugated by `star`. -/
+products, with the left coefficients conjugated by {name}`star`. -/
 theorem inner_sum_smul_sum_smul (φ : ι → E) (ψ : κ → E) (s : Finset ι) (t : Finset κ)
     (a : ι → 𝕜) (b : κ → 𝕜) :
     ⟪∑ i ∈ s, a i • φ i, ∑ j ∈ t, b j • ψ j⟫_𝕜 =
@@ -62,15 +66,16 @@ theorem inner_sum_smul_sum_smul (φ : ι → E) (ψ : κ → E) (s : Finset ι) 
       simp only [inner_smul_right, inner_smul_left, starRingEnd_apply]
       ac_rfl
 
-/-- A weighted sum of values of the affine function `z ↦ ⟪v, z⟫ + c`: it is the inner product of
-`v` with the weighted sum of the points, plus `c` times the sum of the weights. -/
+/-- A weighted sum of values of the affine function {lean}`fun z => ⟪v, z⟫_𝕜 + c`: it is the inner
+product of {lean}`v` with the weighted sum of the points, plus {lean}`c` times the sum of the
+weights. -/
 theorem sum_mul_inner_add (s : Finset ι) (a : ι → 𝕜) (x : ι → E) (v : E) (c : 𝕜) :
     ∑ i ∈ s, a i * (⟪v, x i⟫_𝕜 + c) = ⟪v, ∑ i ∈ s, a i • x i⟫_𝕜 + c * ∑ i ∈ s, a i := by
   simp only [mul_add, Finset.sum_add_distrib, inner_sum, inner_smul_right, ← Finset.sum_mul,
     mul_comm c]
 
-/-- The inner product of two `Finsupp.linearCombination`s is a double sum over the coefficient
-supports, with the left coefficients conjugated by `star`. -/
+/-- The inner product of two {name}`Finsupp.linearCombination`s is a double sum over the coefficient
+supports, with the left coefficients conjugated by {name}`star`. -/
 theorem inner_linearCombination_linearCombination (φ : ι → E) (ψ : κ → E)
     (a : ι →₀ 𝕜) (b : κ →₀ 𝕜) :
     ⟪Finsupp.linearCombination 𝕜 φ a, Finsupp.linearCombination 𝕜 ψ b⟫_𝕜 =
@@ -78,11 +83,11 @@ theorem inner_linearCombination_linearCombination (φ : ι → E) (ψ : κ → E
   simpa only [Finsupp.linearCombination_apply, Finsupp.sum] using
     inner_sum_smul_sum_smul φ ψ a.support b.support a b
 
-/-- **Gram identity for equally spaced points.** If the points `p_k` are at common distance `d`
-from each other, then for coefficient vectors `z`, `w` summing to zero,
-`⟪Σ_k z_k p_k, Σ_l w_l p_l⟫ = (d² / 2) Σ_k z_k w_k`: on sum-zero vectors the Gram matrix
-`⟪p_k, p_l⟫` acts as `d²/2` times the identity. This specialises Mathlib's
-`inner_sum_smul_sum_smul_of_sum_eq_zero`. -/
+/-- *Gram identity for equally spaced points.* If the points $`p_k` are at common distance {lean}`d`
+from each other, then for coefficient vectors {lean}`z`, {lean}`w` summing to zero,
+$`\langle \sum_k z_k p_k, \sum_l w_l p_l \rangle = (d^2 / 2) \sum_k z_k w_k`: on sum-zero vectors
+the Gram matrix $`\langle p_k, p_l \rangle` acts as $`d^2/2` times the identity. This specialises
+Mathlib's {name}`inner_sum_smul_sum_smul_of_sum_eq_zero`. -/
 theorem inner_sum_smul_sum_smul_of_norm_sub_eq {F ι : Type*} [SeminormedAddCommGroup F]
     [InnerProductSpace ℝ F] [Fintype ι] {p : ι → F} {d : ℝ}
     (hp : ∀ i j, i ≠ j → ‖p i - p j‖ = d) {z w : ι → ℝ} (hz : ∑ k, z k = 0)
@@ -129,15 +134,16 @@ namespace Finset
 
 variable {ι E : Type*}
 
-/-- The squared norm of a real linear combination `g = ∑ sᵢ aᵢ` is `∑ sᵢ ⟪g, aᵢ⟫`. -/
+/-- The squared norm of a real linear combination $`g = \sum s_i a_i` is
+$`\sum s_i \langle g, a_i \rangle`. -/
 theorem norm_sum_smul_sq [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] (T : Finset ι)
     (a : ι → E) (s : ι → ℝ) :
     ‖∑ i ∈ T, s i • a i‖ ^ 2 = ∑ i ∈ T, s i * ⟪∑ j ∈ T, s j • a j, a i⟫_ℝ := by
   rw [← real_inner_self_eq_norm_sq, inner_sum]
   simp only [inner_smul_right]
 
-/-- A real linear combination `g = ∑ sᵢ aᵢ` with nonnegative coefficients vanishes as soon as
-`∑ sᵢ ⟪g, aᵢ⟫² = 0`. -/
+/-- A real linear combination $`g = \sum s_i a_i` with nonnegative coefficients vanishes as soon as
+$`\sum s_i \langle g, a_i \rangle^2 = 0`. -/
 theorem sum_smul_eq_zero_of_sum_mul_inner_sq_eq_zero [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {T : Finset ι} {a : ι → E} {s : ι → ℝ} (hs : ∀ i ∈ T, 0 ≤ s i)
     (h : ∑ i ∈ T, s i * ⟪∑ j ∈ T, s j • a j, a i⟫_ℝ ^ 2 = 0) : ∑ i ∈ T, s i • a i = 0 := by

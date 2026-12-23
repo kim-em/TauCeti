@@ -9,58 +9,64 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 public import TauCeti.Analysis.InnerProductSpace.Projection.DualNorm
 public import TauCeti.Analysis.InnerProductSpace.Projection.Acute.Isometry
 public import TauCeti.Analysis.RCLike.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deficiency subspaces of a symmetric operator on half-planes
 
-For a partial linear map `S` on an inner product space over `RCLike 𝕜` and a scalar `z`, the
-*deficiency subspace* `N_z(S)` (`LinearPMap.deficiencySubspace`) is the orthogonal complement of
-the range of the shift `x ↦ conj z • x - S x`. When `S` is densely defined on a Hilbert space it
-is the eigenspace `ker (S† - z)` of the adjoint (`LinearPMap.mem_deficiencySubspace_iff_adjoint`),
-so the classical deficiency spaces of a symmetric operator are `N₊ = N_i = ker (S† - i)` and
-`N₋ = N_{-i} = ker (S† + i)`.
+For a partial linear map $`S` on an inner product space over {forward_lean}`RCLike 𝕜` and a scalar
+$`z`, the _deficiency subspace_ $`N_z(S)` ({name}`LinearPMap.deficiencySubspace`) is the orthogonal
+complement of the range of the shift $`x \mapsto \operatorname{conj}(z) \cdot x - S(x)`. When $`S`
+is densely defined on a Hilbert space it is the eigenspace $`\ker(S^\dagger - z)` of the adjoint
+({name}`LinearPMap.mem_deficiencySubspace_iff_adjoint`), so the classical deficiency spaces of a
+symmetric operator are $`N_+ = N_i = \ker(S^\dagger - i)` and $`N_- = N_{-i} = \ker(S^\dagger + i)`.
 
-The main result is von Neumann's theorem that, for a symmetric `S` on a Hilbert space, the
-deficiency subspace is constant up to unitary equivalence on each open half-plane: if `z` and `w`
-both have positive or both have negative imaginary part, then `N_z(S)` and `N_w(S)` are linearly
-isometrically equivalent. Consequently every unitary invariant of `N_z(S)`, such as its Hilbert
-dimension (the cardinality of a Hilbert basis) or its `finrank`, is constant on each open
-half-plane. No closedness, density or dimension hypothesis on `S` is needed.
+The main result is von Neumann's theorem that, for a symmetric $`S` on a Hilbert space, the
+deficiency subspace is constant up to unitary equivalence on each open half-plane: if $`z` and $`w`
+both have positive or both have negative imaginary part, then $`N_z(S)` and $`N_w(S)` are linearly
+isometrically equivalent. Consequently every unitary invariant of $`N_z(S)`, such as its Hilbert
+dimension (the cardinality of a Hilbert basis) or its {name (full := Module.finrank)}`finrank`, is
+constant on each open half-plane. No closedness, density or dimension hypothesis on $`S` is needed.
 
-The proof is quantitative. For `u ∈ N_w(S)` and `v` in the closure of the range of
-`conj z - S`, symmetry gives `|im z| ‖⟪u, v⟫‖ ≤ ‖w - z‖ ‖u‖ ‖v‖`, so the directed gap from
-`N_w(S)` to `N_z(S)` satisfies `|im z| ‖P_{N_z(S)ᗮ} P_{N_w(S)}‖ ≤ ‖w - z‖`
-(`LinearPMap.IsFormalAdjoint.abs_im_mul_directedProjectionGap_deficiencySubspace_le`); for
-`im z ≠ 0` it is therefore at most `‖w - z‖ / |im z|`. Applying this estimate in both directions,
-if `‖w - z‖ < min |im z| |im w|` then both directed gaps are less than one, so neither subspace
-contains a nonzero vector orthogonal to the other. The pair is then acute and the two are
-unitarily equivalent (`Submodule.IsAcute.nonempty_linearIsometryEquiv`); connectedness spreads
-this over each half-plane.
+The proof is quantitative. For $`u \in N_w(S)` and $`v` in the closure of the range of
+$`\operatorname{conj}(z) - S`, symmetry gives
+$`|\operatorname{im}(z)| \, \|\langle u, v \rangle\| \le \|w - z\| \, \|u\| \, \|v\|`, so the
+directed gap from $`N_w(S)` to $`N_z(S)` satisfies
+$`|\operatorname{im}(z)| \, \|P_{N_z(S)^\perp} P_{N_w(S)}\| \le \|w - z\|`
+({forward}`LinearPMap.IsFormalAdjoint.abs_im_mul_directedProjectionGap_deficiencySubspace_le`); for
+$`im z \ne 0` it is therefore at most $`\|w - z\| / |im z|`. Applying this estimate in both
+directions, if $`\|w - z\| < \min |im z| |im w|` then both directed gaps are less than one, so
+neither subspace contains a nonzero vector orthogonal to the other. The pair is then acute and the
+two are unitarily equivalent ({name}`Submodule.IsAcute.nonempty_linearIsometryEquiv`); connectedness
+spreads this over each half-plane.
 
-The definition of `N_z(S)` and its basic API (membership, the adjoint eigenspace description and
-the vanishing criteria `LinearPMap.deficiencySubspace_eq_bot_iff_denseRange` and
-`LinearPMap.IsFormalAdjoint.deficiencySubspace_eq_bot_iff_smul_sub_surjective`) live with the
-other shift API in `TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint`. Von Neumann's
-self-adjointness criterion in terms of deficiency subspaces (in the namespace
-`LinearPMap.IsFormalAdjoint`,
-`isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot`) lives with the
-resolvent criteria in `TauCeti.Analysis.InnerProductSpace.LinearPMap.SymmetricSpectrum`.
+The definition of $`N_z(S)` and its basic API (membership, the adjoint eigenspace description and
+the vanishing criteria {name}`LinearPMap.deficiencySubspace_eq_bot_iff_denseRange` and
+{name}`LinearPMap.IsFormalAdjoint.deficiencySubspace_eq_bot_iff_smul_sub_surjective`) live with the
+other shift API in {module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint`. Von
+Neumann's self-adjointness criterion in terms of deficiency subspaces (in the namespace
+{name}`LinearPMap.IsFormalAdjoint`,
+{name (scope := "TauCeti.Analysis.InnerProductSpace.LinearPMap.SymmetricSpectrum")}`LinearPMap.IsFormalAdjoint.isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot`)
+lives with the resolvent criteria in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.LinearPMap.SymmetricSpectrum`.
 
 ## Main results
 
-* `LinearPMap.IsFormalAdjoint.abs_im_mul_directedProjectionGap_deficiencySubspace_le`: for
-  symmetric `S`, `|im z| ‖P_{N_z(S)ᗮ} P_{N_w(S)}‖ ≤ ‖w - z‖`.
-* `LinearPMap.IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace`: for symmetric
-  `S`, the deficiency subspaces at two points of a preconnected set of nonreal scalars are
-  linearly isometrically equivalent.
-* `LinearPMap.IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace_of_im_pos` and
-  `..._of_im_neg`: the same on the open upper and lower half-planes.
+* {forward}`LinearPMap.IsFormalAdjoint.abs_im_mul_directedProjectionGap_deficiencySubspace_le`: for
+  symmetric $`S`, $`|\operatorname{im}(z)| \, \|P_{N_z(S)^\perp} P_{N_w(S)}\| \le \|w - z\|`.
+* {forward}`LinearPMap.IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace`: for
+  symmetric $`S`, the deficiency subspaces at two points of a preconnected set of nonreal scalars
+  are linearly isometrically equivalent.
+* {forward}`LinearPMap.IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace_of_im_pos`
+  and {name}`LinearPMap.IsFormalAdjoint`: the same on the open upper and lower half-planes.
 
 ## References
 
 * M. Reed, B. Simon, *Methods of Modern Mathematical Physics II: Fourier Analysis,
   Self-Adjointness*, Academic Press (1975), §X.1.
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, AMS (2009), §2.6.
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, AMS (2009), §2.6.
 -/
 
 public section
@@ -75,9 +81,10 @@ open scoped InnerProductSpace
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {S : E →ₗ.[𝕜] E} {z w : 𝕜}
 
-/-- **Deficiency vectors almost annihilate nearby shifted ranges.** For symmetric `S`, a vector
-`u` of the deficiency subspace `N_w(S)` and a vector `v` in the closure of the range of
-`conj z - S` satisfy `|im z| ‖⟪u, v⟫‖ ≤ ‖w - z‖ ‖u‖ ‖v‖`. -/
+/-- *Deficiency vectors almost annihilate nearby shifted ranges.* For symmetric {lean}`S`, a vector
+{lean}`u` of the deficiency subspace $`N_w(S)` and a vector {lean}`v` in the closure of the range of
+$`\operatorname{conj}(z) - S` satisfy
+$`|\operatorname{im}(z)| \, \|\langle u, v \rangle\| \le \|w - z\| \, \|u\| \, \|v\|`. -/
 theorem IsFormalAdjoint.abs_im_mul_norm_inner_le_of_mem_deficiencySubspace
     (hS : S.IsFormalAdjoint S) {u v : E} (hu : u ∈ S.deficiencySubspace w)
     (hv : v ∈ (LinearMap.range (S.smulSub (starRingEnd 𝕜 z))).topologicalClosure) :
@@ -106,9 +113,10 @@ theorem IsFormalAdjoint.abs_im_mul_norm_inner_le_of_mem_deficiencySubspace
         rw [smulSub_apply]
         gcongr
 
-/-- **Directed gap between deficiency subspaces.** For symmetric `S` on a Hilbert space, the
-directed gap `‖P_{N_z(S)ᗮ} P_{N_w(S)}‖` from `N_w(S)` to `N_z(S)` satisfies
-`|im z| ‖P_{N_z(S)ᗮ} P_{N_w(S)}‖ ≤ ‖w - z‖`; for nonreal `z` it is at most `‖w - z‖ / |im z|`. -/
+/-- *Directed gap between deficiency subspaces.* For symmetric {lean}`S` on a Hilbert space, the
+directed gap $`\|P_{N_z(S)^\perp} P_{N_w(S)}\|` from $`N_w(S)` to $`N_z(S)` satisfies
+$`|\operatorname{im}(z)| \, \|P_{N_z(S)^\perp} P_{N_w(S)}\| \le \|w - z\|`; for nonreal {lean}`z` it
+is at most {lean}`‖w - z‖ / |im z|`. -/
 theorem IsFormalAdjoint.abs_im_mul_directedProjectionGap_deficiencySubspace_le [CompleteSpace E]
     (hS : S.IsFormalAdjoint S) (z w : 𝕜) :
     |im z| * Submodule.directedProjectionGap (S.deficiencySubspace w) (S.deficiencySubspace z) ≤
@@ -126,8 +134,8 @@ theorem IsFormalAdjoint.abs_im_mul_directedProjectionGap_deficiencySubspace_le [
     _ ≤ (‖w - z‖ * ‖u‖ * ‖v‖) / |im z| := by gcongr
     _ = ‖w - z‖ / |im z| * ‖u‖ * ‖v‖ := by ring
 
-/-- For symmetric `S` on a Hilbert space and `‖w - z‖ < |im z|`, no nonzero vector of `N_w(S)`
-is orthogonal to `N_z(S)`. -/
+/-- For symmetric {lean}`S` on a Hilbert space and {lean}`‖w - z‖ < |im z|`, no nonzero vector of
+$`N_w(S)` is orthogonal to $`N_z(S)`. -/
 theorem IsFormalAdjoint.disjoint_deficiencySubspace_orthogonal [CompleteSpace E]
     (hS : S.IsFormalAdjoint S) (h : ‖w - z‖ < |im z|) :
     Disjoint (S.deficiencySubspace w) (S.deficiencySubspace z)ᗮ := by
@@ -136,9 +144,9 @@ theorem IsFormalAdjoint.disjoint_deficiencySubspace_orthogonal [CompleteSpace E]
   have := hS.abs_im_mul_directedProjectionGap_deficiencySubspace_le z w
   nlinarith
 
-/-- **Deficiency subspaces at nearby points are unitarily equivalent.** For symmetric `S` on a
-Hilbert space, if `‖w - z‖ < |im z|` and `‖w - z‖ < |im w|`, then `N_z(S)` and `N_w(S)` are
-linearly isometrically equivalent. -/
+/-- *Deficiency subspaces at nearby points are unitarily equivalent.* For symmetric {lean}`S` on a
+Hilbert space, if {lean}`‖w - z‖ < |im z|` and {lean}`‖w - z‖ < |im w|`, then $`N_z(S)` and
+$`N_w(S)` are linearly isometrically equivalent. -/
 theorem IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace_of_norm_sub_lt
     [CompleteSpace E] (hS : S.IsFormalAdjoint S) (hz : ‖w - z‖ < |im z|)
     (hw : ‖w - z‖ < |im w|) :
@@ -147,8 +155,8 @@ theorem IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace_of_norm_
     ⟨hS.disjoint_deficiencySubspace_orthogonal (norm_sub_rev z w ▸ hw),
       hS.disjoint_deficiencySubspace_orthogonal hz⟩).nonempty_linearIsometryEquiv
 
-/-- **Constancy of the deficiency subspaces.** For symmetric `S` on a Hilbert space, the
-deficiency subspaces `N_z(S)` and `N_w(S)` at two points of a preconnected set of nonreal scalars
+/-- *Constancy of the deficiency subspaces.* For symmetric {lean}`S` on a Hilbert space, the
+deficiency subspaces $`N_z(S)` and $`N_w(S)` at two points of a preconnected set of nonreal scalars
 are linearly isometrically equivalent. -/
 theorem IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace [CompleteSpace E]
     (hS : S.IsFormalAdjoint S) {s : Set 𝕜} (hs : IsPreconnected s) (hs₀ : ∀ z ∈ s, im z ≠ 0)
@@ -167,9 +175,9 @@ theorem IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace [Complet
     linarith [abs_sub_abs_le_abs_sub (im z) (im w), abs_sub_comm (im w) (im z)]
   linarith
 
-/-- **Von Neumann's theorem on the upper half-plane.** For symmetric `S` on a Hilbert space, the
+/-- *Von Neumann's theorem on the upper half-plane.* For symmetric {lean}`S` on a Hilbert space, the
 deficiency subspaces at any two points of the open upper half-plane are linearly isometrically
-equivalent; in particular all are equivalent to `N₊ = N_i(S)` when `𝕜 = ℂ`. -/
+equivalent; in particular all are equivalent to $`N_+ = N_i(S)` when $`\mathbb{k} = \mathbb{C}`. -/
 theorem IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace_of_im_pos
     [CompleteSpace E] (hS : S.IsFormalAdjoint S) (hz : 0 < im z) (hw : 0 < im w) :
     Nonempty (S.deficiencySubspace z ≃ₗᵢ[𝕜] S.deficiencySubspace w) :=
@@ -177,9 +185,10 @@ theorem IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace_of_im_po
     (convex_halfSpace_im_gt 0).isPreconnected
     (fun _ h ↦ ne_of_gt h) hz hw
 
-/-- **Von Neumann's theorem on the lower half-plane.** For symmetric `S` on a Hilbert space, the
+/-- *Von Neumann's theorem on the lower half-plane.* For symmetric {lean}`S` on a Hilbert space, the
 deficiency subspaces at any two points of the open lower half-plane are linearly isometrically
-equivalent; in particular all are equivalent to `N₋ = N_{-i}(S)` when `𝕜 = ℂ`. -/
+equivalent; in particular all are equivalent to $`N_- = N_{-i}(S)` when $`\mathbb{k} = \mathbb{C}`.
+-/
 theorem IsFormalAdjoint.nonempty_linearIsometryEquiv_deficiencySubspace_of_im_neg
     [CompleteSpace E] (hS : S.IsFormalAdjoint S) (hz : im z < 0) (hw : im w < 0) :
     Nonempty (S.deficiencySubspace z ≃ₗᵢ[𝕜] S.deficiencySubspace w) :=

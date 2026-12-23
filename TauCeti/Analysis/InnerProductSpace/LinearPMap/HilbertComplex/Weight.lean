@@ -7,41 +7,50 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Coercive
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight independence of the compactness property
 
-Let `d₀ : E →ₗ.[𝕜] F` and `d₁ : F →ₗ.[𝕜] G` be partial linear maps between Hilbert spaces, with
-`d₀` densely defined, `d₁` closed and `range d₀ ≤ ker d₁`. A **weight** on `F` is a bounded
-operator `ε` with `c ‖u‖² ≤ re ⟪ε u, u⟫` for some `c > 0`; when `ε` is self-adjoint, `⟪ε ·, ·⟫`
-is an inner product on `F` equivalent to the given one, and the adjoint of `d₀` for it is
-`d₀† ∘ ε`. The compactness property `LinearPMap.CompactProperty d₀ d₁ ε` with weight `ε` is the
-compactness of `dom d₁ ∩ dom (d₀† ∘ ε)`, with its graph norm, in `F`.
+Let $`d_0` from $`E` to $`F` and $`d_1` from $`F` to $`G` (over $`\mathbb{K}`) be partial linear
+maps between Hilbert spaces, with $`d_0` densely defined, $`d_1` closed and
+$`\operatorname{range} d_0 \le \ker d_1`. A *weight* on $`F` is a bounded operator $`\varepsilon`
+with $`c \|u\|^2 \le \operatorname{re} \langle \varepsilon u, u \rangle` for some $`c > 0`; when
+$`\varepsilon` is self-adjoint, $`\langle \varepsilon \cdot, \cdot \rangle` is an inner product on
+$`F` equivalent to the given one, and the adjoint of $`d_0` for it is
+$`d_0^\dagger \circ \varepsilon`. The compactness property {name}`LinearPMap.CompactProperty` of d₀,
+d₁ and ε with weight $`\varepsilon` is the compactness of
+$`\operatorname{dom} d_1 \cap \operatorname{dom}(d_0^\dagger \circ \varepsilon)`, with its graph
+norm, in $`F`.
 
 This file proves that the compactness property does not depend on the weight
-(`LinearPMap.compactProperty_iff_of_coercive`): it holds for one weight exactly when it holds for
-any other, in particular for `ε = id` (`LinearPMap.compactProperty_iff_compactProperty_id`), where
-the consequences of `TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic` apply:
-closed ranges, Poincaré inequalities and a finite-dimensional harmonic space. Self-adjointness of
-the weights is not needed. In Picard's proof of his compactness theorem for the `L²` de Rham
-complex on a bounded Lipschitz domain, a bi-Lipschitz change of variables turns the codifferential
-into a weighted one, and this result removes the weight.
+({forward}`LinearPMap.compactProperty_iff_of_coercive`): it holds for one weight exactly when it
+holds for any other, in particular for $`\varepsilon = id`
+({forward}`LinearPMap.compactProperty_iff_compactProperty_id`), where the consequences of
+{module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic` apply: closed ranges,
+Poincaré inequalities and a finite-dimensional harmonic space. Self-adjointness of the weights is
+not needed. In Picard's proof of his compactness theorem for the $`L^2` de Rham complex on a bounded
+Lipschitz domain, a bi-Lipschitz change of variables turns the codifferential into a weighted one,
+and this result removes the weight.
 
-The proof compares the decompositions `F = K ⊕ ker (d₀† ∘ ε)` for the two weights, where
-`K = closure (range d₀)` lies in `ker d₁` and `ker (d₀† ∘ ε)` is the preimage of `Kᗮ` under `ε`.
-Each decomposition is Lax–Milgram for the compression of the weight to `K`
-(`ContinuousLinearMap.exists_mem_sub_mem_orthogonal_of_coercive`). The component of a bounded
-sequence in `ker (d₀† ∘ ε')` differs by an element of `K` from a sequence bounded in the graph norm
-of weight `ε`, and determines it continuously; the component in `K` is the solution of a
-Lax–Milgram problem whose data are again bounded in that graph norm.
+The proof compares the decompositions $`F = K \oplus \ker(d_0^\dagger \circ \varepsilon)` for the
+two weights, where $`K = \operatorname{closure}(\operatorname{range} d_0)` lies in $`\ker d_1` and
+$`\ker(d_0^\dagger \circ \varepsilon)` is the preimage of $`K^\perp` under $`\varepsilon`. Each
+decomposition is Lax–Milgram for the compression of the weight to $`K`
+({name}`ContinuousLinearMap.exists_mem_sub_mem_orthogonal_of_coercive`). The component of a bounded
+sequence in $`\ker(d_0^\dagger \circ \varepsilon')` differs by an element of $`K` from a sequence
+bounded in the graph norm of weight $`\varepsilon`, and determines it continuously; the component in
+$`K` is the solution of a Lax–Milgram problem whose data are again bounded in that graph norm.
 
 ## Main results
 
-* `LinearPMap.CompactProperty.of_coercive`: the compactness property passes from one weight to
-  another.
-* `LinearPMap.compactProperty_iff_of_coercive` and
-  `LinearPMap.compactProperty_iff_compactProperty_id`: the compactness property is independent of
-  the weight.
+* {forward}`LinearPMap.CompactProperty.of_coercive`: the compactness property passes from one weight
+  to another.
+* {forward}`LinearPMap.compactProperty_iff_of_coercive` and
+  {forward}`LinearPMap.compactProperty_iff_compactProperty_id`: the compactness property is
+  independent of the weight.
 
 ## References
 
@@ -66,9 +75,9 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
 
 variable {K : Submodule 𝕜 F}
 
-/-- **The decomposition for a weight `N`.** For `K ≤ ker d₁`, every `u ∈ dom d₁` splits as
-`u = x + (u - x)` with `x ∈ K` bounded by `‖N‖ ‖u‖ / c`, `N (u - x)` orthogonal to `K`, and
-`d₁ (u - x) = d₁ u`. -/
+/-- *The decomposition for a weight {lean}`N`.* For {lean}`K ≤ ker d₁`, every
+$`u \in \operatorname{dom}(d_1)` splits as $`u = x + (u - x)` with $`x \in K` bounded by
+$`\|N\| \|u\| / c`, $`N(u - x)` orthogonal to {lean}`K`, and $`d_1 (u - x) = d_1 u`. -/
 private theorem exists_mem_sub_mem_orthogonal_apply_eq [CompleteSpace K] (hKker : K ≤ d₁.ker)
     {N : F →L[𝕜] F} {c : ℝ} (hc : 0 < c) (hN : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜) {u : F}
     (hu : u ∈ d₁.domain) {B : ℝ} (hB : ‖u‖ ≤ B) :
@@ -83,9 +92,9 @@ private theorem exists_mem_sub_mem_orthogonal_apply_eq [CompleteSpace K] (hKker 
   · rw [sub_sub_cancel]
     exact hKker hxK
 
-/-- The component of the decomposition for the weight `ε'` outside `K`: under the compactness
-property with weight `ε`, a sequence `y` of `dom d₁` with `ε' y ⟂ K`, bounded together with
-`d₁ y`, has a convergent subsequence. -/
+/-- The component of the decomposition for the weight {lean}`ε'` outside {lean}`K`: under the
+compactness property with weight {lean}`ε`, a sequence {lean}`y` of $`\operatorname{dom}(d_1)` with
+$`\varepsilon' y \perp K`, bounded together with $`d_1 y`, has a convergent subsequence. -/
 private theorem exists_tendsto_subseq_of_mem_orthogonal [CompleteSpace K]
     (h : CompactProperty d₀ d₁ ε) (hKker : K ≤ d₁.ker) (hKo : Kᗮ = d₀†.ker) {c c' : ℝ}
     (hc : 0 < c) (hε : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪ε z, z⟫_𝕜) (hc' : 0 < c')
@@ -121,9 +130,10 @@ private theorem exists_tendsto_subseq_of_mem_orthogonal [CompleteSpace K]
     (fun i ↦ K.neg_mem (haK _)) (fun i ↦ hao' _) ha₀K ha₀o ((ε'.continuous.tendsto b₀).comp hb)
   exact ⟨b₀ - a₀, φ, hφ, (hb.sub ha₀).congr fun i ↦ by simp⟩
 
-/-- The component of the decomposition for the weight `ε'` in `K`: under the compactness property
-with weight `ε`, a sequence `x` of `K` with `ε' x ∈ dom d₀†`, bounded together with `d₀† (ε' x)`,
-has a convergent subsequence. -/
+/-- The component of the decomposition for the weight {lean}`ε'` in {lean}`K`: under the compactness
+property with weight {lean}`ε`, a sequence {lean}`x` of {lean}`K` with
+$`\varepsilon' x \in \operatorname{dom} d_0^\dagger`, bounded together with
+$`d_0^\dagger(\varepsilon' x)`, has a convergent subsequence. -/
 private theorem exists_tendsto_subseq_of_mem [CompleteSpace K] (h : CompactProperty d₀ d₁ ε)
     (hKker : K ≤ d₁.ker) (hKo : Kᗮ = d₀†.ker) {c c' : ℝ} (hc : 0 < c)
     (hε : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪ε z, z⟫_𝕜) (hc' : 0 < c')
@@ -158,10 +168,10 @@ private theorem exists_tendsto_subseq_of_mem [CompleteSpace K] (h : CompactPrope
   exact ⟨x₀, φ, hφ, ε'.tendsto_of_coercive_of_sub_mem_orthogonal hc' hε' (x := x ∘ φ)
     (fun i ↦ hxK _) (fun i ↦ hzo' _) hx₀K hx₀o ((ε.continuous.tendsto z₀).comp hz)⟩
 
-/-- **The compactness property passes between weights.** Let `d₀` be densely defined, `d₁`
-closed and `range d₀ ≤ ker d₁`. If the pair has the compactness property with a weight `ε`, it
-has it with every weight `ε'`; both weights are bounded with `c ‖u‖² ≤ re ⟪ε u, u⟫` for some
-`c > 0`. -/
+/-- *The compactness property passes between weights.* Let {lean}`d₀` be densely defined, {lean}`d₁`
+closed and $`\operatorname{range} d_0 \le \ker d_1`. If the pair has the compactness property with a
+weight {lean}`ε`, it has it with every weight {lean}`ε'`; both weights are bounded with
+$`c \|u\|^2 \le \operatorname{re} \langle \varepsilon u, u \rangle` for some $`c > 0`. -/
 theorem CompactProperty.of_coercive [CompleteSpace F] (h : CompactProperty d₀ d₁ ε)
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)
@@ -192,10 +202,10 @@ theorem CompactProperty.of_coercive [CompleteSpace F] (h : CompactProperty d₀ 
   exact ⟨x₀ + y₀, φ ∘ ψ, hφ.comp hψ, (hxlim.add (hy.comp hψ.tendsto_atTop)).congr fun i ↦ by
     simp⟩
 
-/-- **Weight independence of the compactness property.** For `d₀` densely defined, `d₁` closed
-and `range d₀ ≤ ker d₁`, the compactness property holds with a weight `ε` if and only if it holds
-with a weight `ε'`, where both weights are bounded with `c ‖u‖² ≤ re ⟪ε u, u⟫` for some
-`c > 0`. -/
+/-- *Weight independence of the compactness property.* For {lean}`d₀` densely defined, {lean}`d₁`
+closed and $`\operatorname{range} d_0 \le \ker d_1`, the compactness property holds with a weight
+{lean}`ε` if and only if it holds with a weight {lean}`ε'`, where both weights are bounded with
+$`c \|u\|^2 \le \operatorname{re} \langle \varepsilon u, u \rangle` for some $`c > 0`. -/
 theorem compactProperty_iff_of_coercive [CompleteSpace F] (hd₀ : Dense (d₀.domain : Set E))
     (hc₁ : d₁.IsClosed) (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)
     (hε : ∃ c > 0, ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪ε z, z⟫_𝕜)
@@ -203,9 +213,10 @@ theorem compactProperty_iff_of_coercive [CompleteSpace F] (hd₀ : Dense (d₀.d
     CompactProperty d₀ d₁ ε ↔ CompactProperty d₀ d₁ ε' :=
   ⟨fun h ↦ h.of_coercive hd₀ hc₁ hcomplex hε hε', fun h ↦ h.of_coercive hd₀ hc₁ hcomplex hε' hε⟩
 
-/-- **The compactness property with a weight is the unweighted one.** For `d₀` densely defined,
-`d₁` closed and `range d₀ ≤ ker d₁`, the compactness property holds with a weight `ε`, bounded
-with `c ‖u‖² ≤ re ⟪ε u, u⟫` for some `c > 0`, if and only if it holds with `ε = id`. -/
+/-- *The compactness property with a weight is the unweighted one.* For {lean}`d₀` densely defined,
+{lean}`d₁` closed and $`\operatorname{range} d_0 \le \ker d_1`, the compactness property holds with
+a weight {lean}`ε`, bounded with $`c \|u\|^2 \le \operatorname{re} \langle \varepsilon u, u \rangle`
+for some $`c > 0`, if and only if it holds with $`\varepsilon = id`. -/
 theorem compactProperty_iff_compactProperty_id [CompleteSpace F]
     (hd₀ : Dense (d₀.domain : Set E)) (hc₁ : d₁.IsClosed)
     (hcomplex : LinearMap.range d₀.toFun ≤ d₁.ker)

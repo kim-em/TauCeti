@@ -11,48 +11,56 @@ public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
 public import TauCeti.Analysis.InnerProductSpace.RelativeEigenvalues.HermitianForm
 public import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace identity for the normalized Kähler powers
 
-Let `J` be an orthogonal almost complex structure on a real inner product space `V` of dimension
-`2n`, with Kähler form `ω(u, w) = ⟪J u, w⟫`, and let `u₁, …, uₙ` be a basis that is orthonormal
-for the Hermitian metric of `J`. For every real two-form `α`,
+Let $`J` be an orthogonal almost complex structure on a real inner product space $`V` of dimension
+$`2n`, with Kähler form $`\omega(u, w) = \langle J u, w \rangle`, and let $`u_1, \ldots, u_n` be a
+basis that is orthonormal for the Hermitian metric of $`J`. For every real two-form $`\alpha`,
 
-`α ∧ ω ^ (n - 1) / (n - 1)! = (∑ᵢ α(uᵢ, J uᵢ)) · ω ^ n / n!`
+$`\alpha \land \omega^{n - 1} / (n - 1)! = \left(\sum_i \alpha(u_i, J u_i)\right) \cdot \omega^n / n!`
 
-(`TauCeti.AlmostComplexStructure.wedge_kahlerPowerForm`), that is,
-`n α ∧ ω ^ (n - 1) = (tr_ω α) ω ^ n` with `tr_ω α = ∑ᵢ α(uᵢ, J uᵢ)`. When `α` is invariant under
-`J`, the sum is the trace `∑ᵢ Re H_α(uᵢ, uᵢ)` of its Hermitian form, the sum of the eigenvalues of
-`α` relative to the metric; for `α = ω` it is `n`.
+({forward}`TauCeti.AlmostComplexStructure.wedge_kahlerPowerForm`), that is,
+$`n \alpha \land \omega^{n - 1} = (tr_{\omega} \alpha) \omega^n` with
+$`tr_{\omega} \alpha = \sum_i \alpha(u_i, J u_i)`. When $`\alpha` is invariant under $`J`, the sum
+is the trace $`\sum_i \operatorname{Re} H_{\alpha}(u_i, u_i)` of its Hermitian form, the sum of the
+eigenvalues of $`\alpha` relative to the metric; for $`\alpha = \omega` it is $`n`.
 
 Both sides are forms of top degree, so the left side is its value on the basis
-`(u₁, J u₁, …, uₙ, J uₙ)` times `ω ^ n / n!`
-(`TauCeti.AlmostComplexStructure.eq_smul_kahlerPowerForm`). That value is `∑ᵢ α(uᵢ, J uᵢ)` by the
-value of a two-form wedged with a power of `ω` on a symplectic basis
-(`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_finProdFinEquiv`).
+$`(u_1, J u_1, \ldots, u_n, J u_n)` times $`\omega^n / n!`
+({name}`TauCeti.AlmostComplexStructure.eq_smul_kahlerPowerForm`). That value is
+$`\sum_i \alpha(u_i, J u_i)` by the value of a two-form wedged with a power of $`\omega` on a
+symplectic basis ({name}`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_finProdFinEquiv`).
 
-On a complex inner product space `E` of dimension `n`, with `J` multiplication by `i` and the real
-inner product `Re ⟪·, ·⟫_ℂ`, a two-form `α` of type (1,1) has the eigenvalues `λ[α]` of its
-Hermitian form `H_α` relative to the inner product, and their sum is `∑ᵢ α(uᵢ, i uᵢ)` for any
-orthonormal basis `u` (`ContinuousAlternatingMap.sum_relEigenvalues_hermitianSesqForm`). So the
-trace identity reads `n α ∧ ω ^ (n - 1) = (∑ⱼ λⱼ[α]) ω ^ n`
-(`TauCeti.AlmostComplexStructure.nsmul_wedge_wedgePow_ofComplexModule`).
+On a complex inner product space $`E` of dimension $`n`, with $`J` multiplication by $`i` and the
+real inner product $`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, a two-form
+$`\alpha` of type (1,1) has the eigenvalues $`\lambda[\alpha]` of its Hermitian form $`H_{\alpha}`
+relative to the inner product, and their sum is $`\sum_i \alpha(u_i, i u_i)` for any orthonormal
+basis $`u` ({name}`ContinuousAlternatingMap.sum_relEigenvalues_hermitianSesqForm`). So the trace
+identity reads $`n \alpha \land \omega^{n - 1} = \left(\sum_j \lambda_j[\alpha]\right) \omega^n`
+({forward}`TauCeti.AlmostComplexStructure.nsmul_wedge_wedgePow_ofComplexModule`).
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.wedge_kahlerPowerForm_apply_complexRealFrame`: the value
-  of `α ∧ ω ^ m / m!` on the frame of `m + 1` Hermitian-orthonormal vectors is
-  `∑ᵢ α(uᵢ, J uᵢ)`.
-* `TauCeti.AlmostComplexStructure.wedge_kahlerPowerForm`: the trace identity in top degree.
-* `TauCeti.AlmostComplexStructure.wedge_kahlerPowerForm_ofComplexModule`: on a complex inner
-  product space, `α ∧ ω ^ (n - 1) / (n - 1)! = (∑ⱼ λⱼ[α]) · ω ^ n / n!` for `α` of type (1,1).
-* `TauCeti.AlmostComplexStructure.nsmul_wedge_wedgePow_ofComplexModule`: the same identity
-  without the factorials, `n α ∧ ω ^ (n - 1) = (∑ⱼ λⱼ[α]) ω ^ n`.
+* {forward}`TauCeti.AlmostComplexStructure.wedge_kahlerPowerForm_apply_complexRealFrame`: the value
+  of $`\alpha \land \omega^m / m!` on the frame of $`m + 1` Hermitian-orthonormal vectors is
+  $`\sum_i \alpha(u_i, J u_i)`.
+* {forward}`TauCeti.AlmostComplexStructure.wedge_kahlerPowerForm`: the trace identity in top degree.
+* {forward}`TauCeti.AlmostComplexStructure.wedge_kahlerPowerForm_ofComplexModule`: on a complex
+  inner product space,
+  $`\alpha \land \omega^{n - 1} / (n - 1)! = \left(\sum_j \lambda_j[\alpha]\right) \cdot \omega^n / n!`
+  for $`\alpha` of type (1,1).
+* {forward}`TauCeti.AlmostComplexStructure.nsmul_wedge_wedgePow_ofComplexModule`: the same identity
+  without the factorials,
+  $`n \alpha \land \omega^{n - 1} = \left(\sum_j \lambda_j[\alpha]\right) \omega^n`.
 
 ## References
 
-* G. Székelyhidi, *Fully non-linear elliptic equations on compact Hermitian manifolds*,
+* G. Székelyhidi, _Fully non-linear elliptic equations on compact Hermitian manifolds_,
   J. Differential Geom. 109 (2018), Section 2.
 -/
 
@@ -70,8 +78,8 @@ namespace TauCeti.AlmostComplexStructure
 variable {J : AlmostComplexStructure V} (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
 include hJ
 
-/-- The value of `α ∧ ω ^ m / m!` on the frame `(u₀, J u₀, …, uₘ, J uₘ)` of a family that is
-orthonormal for the Hermitian metric of `J` is `∑ᵢ α(uᵢ, J uᵢ)`. -/
+/-- The value of $`\alpha \land \omega^m / m!` on the frame $`(u_0, J u_0, \ldots, u_m, J u_m)` of a
+family that is orthonormal for the Hermitian metric of {lean}`J` is $`\sum_i \alpha(u_i, J u_i)`. -/
 theorem wedge_kahlerPowerForm_apply_complexRealFrame {m : ℕ} {u : Fin (m + 1) → V}
     (hu : Orthonormal ℝ u) (hJu : ∀ i j, ⟪J (u i), u j⟫ = 0) (α : V [⋀^Fin 2]→L[ℝ] ℝ) :
     wedge (J.kahlerPowerForm m) α (J.complexRealFrame u) = ∑ i, α ![u i, J (u i)] := by
@@ -86,9 +94,11 @@ theorem wedge_kahlerPowerForm_apply_complexRealFrame {m : ℕ} {u : Fin (m + 1) 
   simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one]
   field_simp
 
-/-- **The trace identity** `n α ∧ ω ^ (n - 1) = (tr_ω α) ω ^ n`, normalized: on a space of
-dimension `2 (m + 1)` with a basis `u` that is orthonormal for the Hermitian metric of `J`,
-`α ∧ ω ^ m / m! = (∑ᵢ α(uᵢ, J uᵢ)) · ω ^ (m + 1) / (m + 1)!`. -/
+/-- *The trace identity* $`n \alpha \land \omega^{n - 1} = (tr_{\omega} \alpha) \omega^n`,
+normalized: on a space of dimension $`2 (m + 1)` with a basis {lean}`u` that is orthonormal for the
+Hermitian metric of {lean}`J`,
+$`\alpha \land \omega^m / m! = \left(\sum_i \alpha(u_i, J u_i)\right) \cdot \omega^{m + 1} / (m + 1)!`.
+-/
 theorem wedge_kahlerPowerForm {m : ℕ} (hm : finrank ℝ V = 2 * (m + 1))
     {u : Fin (m + 1) → V} (hu : Orthonormal ℝ u) (hJu : ∀ i j, ⟪J (u i), u j⟫ = 0)
     (α : V [⋀^Fin 2]→L[ℝ] ℝ) :
@@ -110,10 +120,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDim
   {α : E [⋀^Fin 2]→L[ℝ] ℝ} (hα : ∀ u v : E, α ![I • u, I • v] = α ![u, v])
 include hα
 
-/-- **The trace identity through eigenvalues**, normalized: on a complex inner product space of
-dimension `m + 1`, with `ω` the Kähler form of multiplication by `i`, a real two-form `α` of type
-(1,1) satisfies `α ∧ ω ^ m / m! = (∑ⱼ λⱼ[α]) · ω ^ (m + 1) / (m + 1)!`, where `λ[α]` are the
-eigenvalues of the Hermitian form `H_α` relative to the inner product. -/
+/-- *The trace identity through eigenvalues*, normalized: on a complex inner product space of
+dimension $`m + 1`, with $`\omega` the Kähler form of multiplication by $`i`, a real two-form
+{lean}`α` of type (1,1) satisfies
+$`\alpha \land \omega^m / m! = \left(\sum_j \lambda_j[\alpha]\right) \cdot \omega^{m + 1} / (m + 1)!`,
+where $`\lambda[\alpha]` are the eigenvalues of the Hermitian form $`H_{\alpha}` relative to the
+inner product. -/
 theorem wedge_kahlerPowerForm_ofComplexModule {m : ℕ} (hm : finrank ℂ E = m + 1) :
     wedge ((ofComplexModule E).kahlerPowerForm m) α =
       (∑ j, (isSymm_hermitianSesqForm hα).relEigenvalues hm j) •
@@ -126,10 +138,11 @@ theorem wedge_kahlerPowerForm_ofComplexModule {m : ℕ} (hm : finrank ℂ E = m 
       b.orthonormal.real_inner_ofComplexModule_eq_zero α]
   simp only [ofComplexModule_apply]
 
-/-- **The trace identity through eigenvalues** `n α ∧ ω ^ (n - 1) = (∑ⱼ λⱼ[α]) ω ^ n` on a
-complex inner product space of dimension `n = m + 1`, for `ω` the Kähler form of multiplication by
-`i` and a real two-form `α` of type (1,1), with `λ[α]` the eigenvalues of `H_α` relative to the
-inner product. -/
+/-- *The trace identity through eigenvalues*
+$`n \alpha \land \omega^{n - 1} = \left(\sum_j \lambda_j[\alpha]\right) \omega^n` on a complex inner
+product space of dimension $`n = m + 1`, for $`\omega` the Kähler form of multiplication by $`i` and
+a real two-form {lean}`α` of type (1,1), with $`\lambda[\alpha]` the eigenvalues of $`H_{\alpha}`
+relative to the inner product. -/
 theorem nsmul_wedge_wedgePow_ofComplexModule {m : ℕ} (hm : finrank ℂ E = m + 1) :
     (m + 1) • wedge ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow m) α =
       (∑ j, (isSymm_hermitianSesqForm hα).relEigenvalues hm j) •

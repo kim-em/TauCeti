@@ -10,25 +10,30 @@ public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.GraphProjection
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The operator `T†T` for a closed densely defined operator
+# The operator $`T^\dagger T` for a closed densely defined operator
 
-For a partially defined operator `T`, the domain of `LinearPMap.adjointComp T` consists
-of the vectors `x` in the domain of `T` for which `T x` belongs to the domain of `T†`.
-If `T` is closed and densely defined between real or complex Hilbert spaces, then
-`T†T` is densely defined, nonnegative and self-adjoint. The graph of `T†T` is the composite of
-the graphs of `T` and `T†` (`LinearPMap.mem_graph_adjointComp_iff`), and for densely defined `T`
-the kernel of `T†T` is that of `T` (`LinearPMap.ker_adjointComp`).
+For a partially defined operator $`T`, the domain of $`T^\dagger T`
+({forward}`LinearPMap.adjointComp`) consists of the vectors $`x` in the domain of $`T` for which
+$`T x` belongs to the domain of $`T^\dagger`. If $`T`
+is closed and densely defined between real or complex Hilbert spaces, then $`T^\dagger T` is densely
+defined, nonnegative and self-adjoint. The graph of $`T^\dagger T` is the composite of the graphs of
+$`T` and $`T^\dagger` ({forward}`LinearPMap.mem_graph_adjointComp_iff`), and for densely defined
+$`T` the kernel of $`T^\dagger T` is that of $`T` ({forward}`LinearPMap.ker_adjointComp`).
 
-Projecting `(z, 0)` onto the closed graph of `T` gives a solution of
-`x + T†T x = z`. This surjectivity and the form identity give density of the
+Projecting $`(z, 0)` onto the closed graph of $`T` gives a solution of
+$`x + T^\dagger T x = z`. This surjectivity and the form identity give density of the
 composition domain, then equality with the adjoint.
 
 ## References
 
-* Joachim Weidmann, *Linear Operators in Hilbert Spaces*, Chapter 5.
-* Adapted from the [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Semigroup),
+* Joachim Weidmann, _Linear Operators in Hilbert Spaces_, Chapter 5.
+* Adapted from the [KLS
+  formalization](https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Semigroup),
   which gives the real Hilbert space argument.
 -/
 
@@ -45,7 +50,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The composition `T†T` on its maximal domain. -/
+/-- The composition $`T^\dagger T` on its maximal domain. -/
 def adjointComp (T : E →ₗ.[𝕜] F) : E →ₗ.[𝕜] E :=
   let D := (Submodule.comap T.toFun T†.domain).map T.domain.subtype
   T†.comp (T.domRestrict D) fun x ↦ by
@@ -54,7 +59,7 @@ def adjointComp (T : E →ₗ.[𝕜] F) : E →ₗ.[𝕜] E :=
     rw [h]
     exact hy'
 
-/-- The domain of `adjointComp T` is precisely the maximal composition domain. -/
+/-- The domain of {lean}`adjointComp T` is precisely the maximal composition domain. -/
 theorem mem_adjointComp_domain {T : E →ₗ.[𝕜] F} {x : E} :
     x ∈ T.adjointComp.domain ↔ ∃ hx : x ∈ T.domain, T ⟨x, hx⟩ ∈ T†.domain := by
   -- Composition preserves the restricted domain; `domRestrict` intersects it with `T.domain`.
@@ -65,11 +70,11 @@ theorem mem_adjointComp_domain {T : E →ₗ.[𝕜] F} {x : E} :
   · rintro ⟨hx, h⟩
     exact ⟨⟨⟨x, hx⟩, h, rfl⟩, hx⟩
 
-/-- Every vector in the domain of `T†T` belongs to the domain of `T`. -/
+/-- Every vector in the domain of $`T^\dagger T` belongs to the domain of {lean}`T`. -/
 theorem adjointComp_domain_le (T : E →ₗ.[𝕜] F) : T.adjointComp.domain ≤ T.domain :=
   fun _ hx ↦ (mem_adjointComp_domain.mp hx).choose
 
-/-- Evaluating `adjointComp T` at `x` applies `T†` to `T x`. -/
+/-- Evaluating {lean}`adjointComp T` at {lean}`x` applies {lean}`T†` to $`T x`. -/
 @[simp]
 theorem adjointComp_apply (T : E →ₗ.[𝕜] F) (x : (adjointComp T).domain) :
     adjointComp T x = T† ⟨T ⟨x, adjointComp_domain_le T x.property⟩,
@@ -78,8 +83,8 @@ theorem adjointComp_apply (T : E →ₗ.[𝕜] F) (x : (adjointComp T).domain) :
   -- by proof irrelevance of the membership witnesses.
   (rfl)
 
-/-- `(x, z)` lies on the graph of `T†T` exactly when `(x, y)` lies on the graph of `T` and
-`(y, z)` on that of `T†` for some `y`. -/
+/-- $`(x, z)` lies on the graph of $`T^\dagger T` exactly when $`(x, y)` lies on the graph of
+{lean}`T` and $`(y, z)` on that of {lean}`T†` for some $`y`. -/
 theorem mem_graph_adjointComp_iff {T : E →ₗ.[𝕜] F} {x z : E} :
     (x, z) ∈ T.adjointComp.graph ↔ ∃ y, (x, y) ∈ T.graph ∧ (y, z) ∈ T†.graph := by
   simp only [← exists_apply_eq_iff_mem_graph]
@@ -90,7 +95,7 @@ theorem mem_graph_adjointComp_iff {T : E →ₗ.[𝕜] F} {x z : E} :
   · rintro ⟨_, ⟨hx, rfl⟩, hy, rfl⟩
     exact ⟨mem_adjointComp_domain.2 ⟨hx, hy⟩, adjointComp_apply T ⟨x, _⟩⟩
 
-/-- `T†T x` lies in the range of `T†`. -/
+/-- $`T^\dagger T x` lies in the range of {lean}`T†`. -/
 theorem adjointComp_mem_range_adjoint (T : E →ₗ.[𝕜] F) (x : T.adjointComp.domain) :
     T.adjointComp x ∈ LinearMap.range T†.toFun := by
   rw [adjointComp_apply]
@@ -98,7 +103,8 @@ theorem adjointComp_mem_range_adjoint (T : E →ₗ.[𝕜] F) (x : T.adjointComp
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- The form identity for `T†T` needs density of the domain of `T`, but not closedness. -/
+/-- The form identity for $`T^\dagger T` needs density of the domain of {lean}`T`, but not
+closedness. -/
 theorem inner_adjointComp {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E))
     (x : (adjointComp T).domain) {y : E} (hy : y ∈ T.domain) :
     ⟪adjointComp T x, y⟫ =
@@ -106,14 +112,14 @@ theorem inner_adjointComp {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E)
   rw [adjointComp_apply]
   exact adjoint_isFormalAdjoint hd _ ⟨y, hy⟩
 
-/-- The quadratic form of `T†T` is nonnegative when `T` is densely defined. -/
+/-- The quadratic form of $`T^\dagger T` is nonnegative when {lean}`T` is densely defined. -/
 theorem re_inner_adjointComp_nonneg {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E))
     (x : T.adjointComp.domain) : 0 ≤ RCLike.re ⟪T.adjointComp x, (x : E)⟫ := by
   rw [inner_adjointComp hd x (T.adjointComp_domain_le x.property)]
   exact inner_self_nonneg
 
-/-- The maximal-domain operator `T†T` is a formal adjoint of itself. When `T` is not densely
-defined, `T†` is the zero map on its domain, and so is `T†T`. -/
+/-- The maximal-domain operator $`T^\dagger T` is a formal adjoint of itself. When {lean}`T` is not
+densely defined, {lean}`T†` is the zero map on its domain, and so is $`T^\dagger T`. -/
 theorem isFormalAdjoint_adjointComp (T : E →ₗ.[𝕜] F) :
     (adjointComp T).IsFormalAdjoint (adjointComp T) := by
   intro x y
@@ -126,7 +132,7 @@ theorem isFormalAdjoint_adjointComp (T : E →ₗ.[𝕜] F) :
   · rw [adjointComp_apply, adjointComp_apply, adjoint_apply_of_not_dense hd,
       adjoint_apply_of_not_dense hd, inner_zero_left, inner_zero_right]
 
-/-- The kernel of `T†T` is the kernel of `T` when `T` is densely defined. -/
+/-- The kernel of $`T^\dagger T` is the kernel of {lean}`T` when {lean}`T` is densely defined. -/
 theorem ker_adjointComp {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E)) :
     T.adjointComp.ker = T.ker := by
   ext x
@@ -145,16 +151,16 @@ theorem ker_adjointComp {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E)) 
 
 variable [CompleteSpace F]
 
-/-- For a densely defined closable `T`, the vector `T†† T† y` lies in the closure of the range of
-`T`, the orthogonal complement of `ker T†`. -/
+/-- For a densely defined closable {lean}`T`, the vector $`T^{\dagger\dagger} T^\dagger y` lies in
+the closure of the range of {lean}`T`, the orthogonal complement of {lean}`ker T†`. -/
 theorem adjointComp_adjoint_mem_topologicalClosure_range {T : E →ₗ.[𝕜] F}
     (hd : Dense (T.domain : Set E)) (hc : T.IsClosable) (y : T†.adjointComp.domain) :
     T†.adjointComp y ∈ (LinearMap.range T.toFun).topologicalClosure := by
   rw [topologicalClosure_range_eq_orthogonal_ker_adjoint hd, adjointComp_apply]
   exact (adjoint_isFormalAdjoint (dense_adjoint_domain hc)).apply_mem_orthogonal_ker _
 
-/-- For a closed densely defined `T`, every vector is `x + T†T x` for a point in the maximal
-composition domain. -/
+/-- For a closed densely defined {lean}`T`, every vector is $`x + T^\dagger T x` for a point in the
+maximal composition domain. -/
 theorem surjective_add_adjointComp (T : E →ₗ.[𝕜] F) (hT : T.IsClosed)
     (hd : Dense (T.domain : Set E)) :
     Function.Surjective (fun x : (adjointComp T).domain ↦ (x : E) + adjointComp T x) := by
@@ -169,7 +175,8 @@ theorem surjective_add_adjointComp (T : E →ₗ.[𝕜] F) (hT : T.IsClosed)
   rw [adjoint_apply_eq hd _ hu]
   abel
 
-/-- The maximal domain of `T†T` is dense for a closed densely defined operator `T`. -/
+/-- The maximal domain of $`T^\dagger T` is dense for a closed densely defined operator {lean}`T`.
+-/
 theorem dense_adjointComp_domain (T : E →ₗ.[𝕜] F) (hT : T.IsClosed)
     (hd : Dense (T.domain : Set E)) : Dense ((adjointComp T).domain : Set E) := by
   rw [Submodule.dense_iff_topologicalClosure_eq_top, Submodule.topologicalClosure_eq_top_iff,
@@ -194,8 +201,8 @@ theorem dense_adjointComp_domain (T : E →ₗ.[𝕜] F) (hT : T.IsClosed)
   rw [← hx, hx']
   simp
 
-/-- **Von Neumann's theorem:** `T†T` on its maximal domain is self-adjoint when `T` is closed
-and densely defined. -/
+/-- *Von Neumann's theorem:* $`T^\dagger T` on its maximal domain is self-adjoint when {lean}`T` is
+closed and densely defined. -/
 theorem isSelfAdjoint_adjointComp (T : E →ₗ.[𝕜] F) (hT : T.IsClosed)
     (hd : Dense (T.domain : Set E)) : IsSelfAdjoint (adjointComp T) := by
   have hdA := dense_adjointComp_domain T hT hd

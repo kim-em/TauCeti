@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded spectral multipliers of a self-adjoint partial operator
 
@@ -16,11 +18,11 @@ coordinate. This gives bounded spectral cuts and the inverse across a vector spe
 
 ## Provenance
 
-Adapted from Kitware's DKPS formalization, `SpectralMeasure.lean`,
-`SpectralCutOperator.lean` and `SpectralGapInverse.lean` at `797408205`.
+Adapted from Kitware's DKPS formalization, SpectralMeasure.lean,
+SpectralCutOperator.lean and SpectralGapInverse.lean at 797408205.
 The latter preserves Adam Bornemann's Spectra idea of a cut-off reciprocal
-(`SpectralTheory/Calculus/SpectralGapInverse.lean`, Spectra commit
-`8dbaaf6728d1342ae16acf79fd7eef7c59b37e63`; Apache-2.0). The present proofs use
+(SpectralTheory/Calculus/SpectralGapInverse.lean, Spectra commit
+8dbaaf6728d1342ae16acf79fd7eef7c59b37e63; Apache-2.0). The present proofs use
 Tau Ceti's accepted projection-valued measure and bounded integral, rather than the donor's
 separate Borel-calculus facade. No unbounded spectral-integral carrier is introduced.
 -/
@@ -106,7 +108,7 @@ private def cutSymbol (B : Set ℝ) (hB : MeasurableSet B) (c r : ℝ)
       · rw [Set.indicator_of_notMem hs, norm_zero]
         exact hr⟩
 
-/-- The bounded spectral cut of `A - c` on a measurable set contained in the radius-r
+/-- The bounded spectral cut of $`A - c` on a measurable set contained in the radius-r
 interval around c. -/
 def spectralCut (A : H →ₗ.[ℂ] H) (hA : IsSelfAdjoint A) (B : Set ℝ)
     (hB : MeasurableSet B) (c r : ℝ) (hr : 0 ≤ r) (hcr : ∀ s ∈ B, |s - c| ≤ r) :
@@ -137,7 +139,7 @@ theorem _root_.IsSelfAdjoint.norm_spectralCut_le (hA : IsSelfAdjoint A) (B : Set
     exact hr
 
 /-- The spectral projection onto a bounded spectral set lands in the domain, and on its
-range the bounded spectral cut acts as `A - c`, expressed as membership in the graph. -/
+range the bounded spectral cut acts as $`A - c`, expressed as membership in the graph. -/
 theorem _root_.IsSelfAdjoint.mem_graph_spectralCut (hA : IsSelfAdjoint A) (B : Set ℝ)
     (hB : MeasurableSet B) (c r : ℝ) (hr : 0 ≤ r) (hcr : ∀ s ∈ B, |s - c| ≤ r) (x : H) :
     ((A.spectralPVM hA).proj B hB x,
@@ -167,7 +169,8 @@ private def reciprocalSymbol (δ : ℝ) (hδ : 0 < δ) : BoundedBorelFunction �
           one_div_le_one_div_of_le hδ hs
       · simp only [norm_zero]; positivity⟩
 
-/-- The bounded reciprocal spectral multiplier outside `(-δ, δ)`, zero inside that interval. -/
+/-- The bounded reciprocal spectral multiplier outside $`(-\delta, \delta)`, zero inside that
+interval. -/
 def spectralGapInverse (A : H →ₗ.[ℂ] H) (hA : IsSelfAdjoint A) (δ : ℝ) (hδ : 0 < δ) :
     H →L[ℂ] H := (A.spectralPVM hA).integral (reciprocalSymbol δ hδ)
 
@@ -201,7 +204,7 @@ theorem _root_.IsSelfAdjoint.norm_spectralGapInverse_apply_le (hA : IsSelfAdjoin
   (ContinuousLinearMap.le_opNorm _ x).trans (mul_le_mul_of_nonneg_right
     (hA.norm_spectralGapInverse_le δ hδ) (norm_nonneg x))
 
-/-- The reciprocal cut-off solves `A y = x` whenever the diagonal spectral measure of x
+/-- The reciprocal cut-off solves $`A(y) = x` whenever the diagonal spectral measure of x
 gives no mass to the gap. In particular, y belongs to the actual domain of A. -/
 theorem _root_.IsSelfAdjoint.mem_graph_spectralGapInverse (hA : IsSelfAdjoint A)
     (δ : ℝ) (hδ : 0 < δ) (x : H)

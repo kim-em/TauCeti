@@ -16,47 +16,57 @@ import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.Analysis.InnerProductSpace.Projection.MetricProj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum margin is the distance to the convex hull
 
-Let `a : ι → E` be a nonempty finite family in a real inner product space. The margin of a
-direction `w` on `a` is the least inner product `⟪w, a i⟫` (`TauCeti.margin`). This file proves
-that the largest margin of a direction in the closed unit ball is the distance
-`Metric.infDist 0 (convexHull ℝ (Set.range a))` from the origin to the convex hull of the family,
-and that, when this distance is positive, a nearest point `c` of the hull gives the only
-maximizing direction `‖c‖⁻¹ • c` (`TauCeti.isGreatest_margin`).
+Let $`a : \iota \to E` be a nonempty finite family in a real inner product space. The margin of a
+direction $`w` on $`a` is the least inner product $`\langle w, a(i) \rangle`
+({forward}`TauCeti.margin`). This file proves that the largest margin of a direction in the closed
+unit ball is the distance
+$`\operatorname{infDist}(0, \operatorname{convexHull}_{\mathbb{R}}(\operatorname{range}(a)))` from
+the origin to the convex hull of the family, and that, when this distance is positive, a nearest
+point $`c` of the hull gives the only maximizing direction $`\|c\|^{-1} \cdot c`
+({forward}`TauCeti.isGreatest_margin`).
 
-The upper bound holds because the half-space `{z | margin a w ≤ ⟪w, z⟫}` is convex and contains
-the family, hence the hull, and `⟪w, c⟫ ≤ ‖c‖` for `‖w‖ ≤ 1`. The lower bound comes from the
-variational inequality of a nearest point `c` of the hull, which gives `‖c‖ ^ 2 ≤ ⟪c, a i⟫` for
-every `i`. A nearest point exists because the hull of a finite set is compact.
+The upper bound holds because the half-space
+$`\{z \mid \operatorname{margin}(a, w) \le \langle w, z \rangle\}` is convex and contains the
+family, hence the hull, and $`\langle w, c \rangle \le \|c\|` for $`\|w\| \le 1`. The lower bound
+comes from the variational inequality of a nearest point $`c` of the hull, which gives
+$`\|c\|^2 \le \langle c, a(i) \rangle` for every $`i`. A nearest point exists because the hull of a
+finite set is compact.
 
-The closed unit ball cannot be replaced by the unit sphere: for the family `(1, -1)` in `ℝ` the
-origin lies in the hull, the largest margin is `0`, attained only at `w = 0`, and every unit
-direction has margin `-1`.
+The closed unit ball cannot be replaced by the unit sphere: for the family $`(1, -1)` in
+$`\mathbb{R}` the origin lies in the hull, the largest margin is $`0`, attained only at $`w = 0`,
+and every unit direction has margin $`-1`.
 
 ## Main definitions
 
-* `TauCeti.margin a w`: the least inner product `⟪w, a i⟫` over a nonempty finite family `a`.
+* {forward}`TauCeti.margin` applied to $`a` and $`w`: the least inner product
+  $`\langle w, a(i) \rangle` over a nonempty finite family $`a`.
 
 ## Main results
 
-* `TauCeti.le_margin_iff`, `TauCeti.lt_margin_iff`, `TauCeti.margin_le_iff`,
-  `TauCeti.margin_lt_iff`, `TauCeti.margin_le_inner`, `TauCeti.exists_margin_eq_inner`: the
-  margin is the least of the inner products `⟪w, a i⟫`.
-* `TauCeti.margin_zero`, `TauCeti.margin_smul_of_nonneg`: the margin of the zero direction is `0`,
-  and the margin is positively homogeneous in the direction.
-* `TauCeti.margin_le_inner_of_mem_convexHull`: the margin is at most `⟪w, c⟫` for every point `c`
-  of the convex hull of the family.
-* `TauCeti.margin_le_infDist`: a direction in the closed unit ball has margin at most the
+* {forward}`TauCeti.le_margin_iff`, {forward}`TauCeti.lt_margin_iff`,
+  {forward}`TauCeti.margin_le_iff`, {forward}`TauCeti.margin_lt_iff`,
+  {forward}`TauCeti.margin_le_inner`, {forward}`TauCeti.exists_margin_eq_inner`: the margin is the
+  least of the inner products $`\langle w, a(i) \rangle`.
+* {forward}`TauCeti.margin_zero`, {forward}`TauCeti.margin_smul_of_nonneg`: the margin of the zero
+  direction is $`0`, and the margin is positively homogeneous in the direction.
+* {forward}`TauCeti.margin_le_inner_of_mem_convexHull`: the margin is at most
+  $`\langle w, c \rangle` for every point $`c` of the convex hull of the family.
+* {forward}`TauCeti.margin_le_infDist`: a direction in the closed unit ball has margin at most the
   distance from the origin to the convex hull.
-* `TauCeti.margin_inv_norm_smul_eq`: a nearest point `c` of the hull to the origin gives the
-  direction `‖c‖⁻¹ • c` of margin `‖c‖`.
-* `TauCeti.eq_inv_norm_smul_of_margin_eq`: if `c` lies in the hull and `0 < ‖c‖`, the only
-  direction in the closed unit ball with margin `‖c‖` is `‖c‖⁻¹ • c`.
-* `TauCeti.isGreatest_margin`: the maximum margin over the closed unit ball is the distance from
-  the origin to the convex hull, and for a positive distance the maximizing direction is unique.
+* {forward}`TauCeti.margin_inv_norm_smul_eq`: a nearest point $`c` of the hull to the origin gives
+  the direction $`\|c\|^{-1} \cdot c` of margin $`\|c\|`.
+* {forward}`TauCeti.eq_inv_norm_smul_of_margin_eq`: if $`c` lies in the hull and $`0 < \|c\|`, the
+  only direction in the closed unit ball with margin $`\|c\|` is $`\|c\|^{-1} \cdot c`.
+* {forward}`TauCeti.isGreatest_margin`: the maximum margin over the closed unit ball is the distance
+  from the origin to the convex hull, and for a positive distance the maximizing direction is
+  unique.
 -/
 
 public section
@@ -72,51 +82,52 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The margin of the direction `w` on a nonempty finite family `a`: the least inner product
-`⟪w, a i⟫`. -/
+/-- The margin of the direction {lean}`w` on a nonempty finite family {lean}`a`: the least inner
+product $`\langle w, a(i) \rangle`. -/
 noncomputable def margin (a : ι → E) (w : E) : ℝ :=
   univ.inf' univ_nonempty fun i => ⟪w, a i⟫
 
-/-- The margin of `w` on `a` is the infimum over `Finset.univ` of the inner products
-`⟪w, a i⟫`. -/
+/-- The margin of {lean}`w` on {lean}`a` is the infimum over {name}`Finset.univ` of the inner
+products $`\langle w, a(i) \rangle`. -/
 theorem margin_def (a : ι → E) (w : E) :
     margin a w = univ.inf' univ_nonempty fun i => ⟪w, a i⟫ :=
   (rfl)
 
-/-- A real number is at most the margin of `w` on `a` if and only if it is at most each inner
-product `⟪w, a i⟫`. -/
+/-- A real number is at most the margin of {lean}`w` on {lean}`a` if and only if it is at most each
+inner product $`\langle w, a(i) \rangle`. -/
 @[simp]
 theorem le_margin_iff {a : ι → E} {w : E} {r : ℝ} : r ≤ margin a w ↔ ∀ i, r ≤ ⟪w, a i⟫ := by
   simp [margin_def]
 
-/-- A real number is less than the margin of `w` on `a` if and only if it is less than each inner
-product `⟪w, a i⟫`. -/
+/-- A real number is less than the margin of {lean}`w` on {lean}`a` if and only if it is less than
+each inner product $`\langle w, a(i) \rangle`. -/
 @[simp]
 theorem lt_margin_iff {a : ι → E} {w : E} {r : ℝ} : r < margin a w ↔ ∀ i, r < ⟪w, a i⟫ := by
   simp [margin_def]
 
-/-- The margin of `w` on `a` is at most a real number `r` if and only if some inner product
-`⟪w, a i⟫` is at most `r`. -/
+/-- The margin of {lean}`w` on {lean}`a` is at most a real number {lean}`r` if and only if some
+inner product $`\langle w, a(i) \rangle` is at most {lean}`r`. -/
 @[simp]
 theorem margin_le_iff {a : ι → E} {w : E} {r : ℝ} : margin a w ≤ r ↔ ∃ i, ⟪w, a i⟫ ≤ r := by
   simp [margin_def]
 
-/-- The margin of `w` on `a` is less than a real number `r` if and only if some inner product
-`⟪w, a i⟫` is less than `r`. -/
+/-- The margin of {lean}`w` on {lean}`a` is less than a real number {lean}`r` if and only if some
+inner product $`\langle w, a(i) \rangle` is less than {lean}`r`. -/
 @[simp]
 theorem margin_lt_iff {a : ι → E} {w : E} {r : ℝ} : margin a w < r ↔ ∃ i, ⟪w, a i⟫ < r := by
   simp [margin_def]
 
-/-- The margin of `w` on `a` is at most each inner product `⟪w, a i⟫`. -/
+/-- The margin of {lean}`w` on {lean}`a` is at most each inner product {lean}`⟪w, a i⟫`. -/
 theorem margin_le_inner (a : ι → E) (w : E) (i : ι) : margin a w ≤ ⟪w, a i⟫ :=
   le_margin_iff.1 le_rfl i
 
-/-- The margin of `w` on `a` is attained: it is the inner product `⟪w, a i⟫` for some `i`. -/
+/-- The margin of {lean}`w` on {lean}`a` is attained: it is the inner product
+$`\langle w, a(i) \rangle` for some $`i`. -/
 theorem exists_margin_eq_inner (a : ι → E) (w : E) : ∃ i, margin a w = ⟪w, a i⟫ :=
   let ⟨i, _, h⟩ := exists_mem_eq_inf' univ_nonempty fun i => ⟪w, a i⟫
   ⟨i, h⟩
 
-/-- The zero direction has margin `0` on every family. -/
+/-- The zero direction has margin $`0` on every family. -/
 @[simp]
 theorem margin_zero (a : ι → E) : margin a 0 = 0 := by
   simp [margin_def]
@@ -128,8 +139,8 @@ theorem margin_smul_of_nonneg (a : ι → E) (w : E) {c : ℝ} (hc : 0 ≤ c) :
   exact (apply_inf'_eq_inf'_comp univ_nonempty (fun x => c * x) fun _ _ =>
     (monotone_mul_left_of_nonneg hc).map_min).symm
 
-/-- The margin of `w` on `a` is at most `⟪w, c⟫` for every point `c` of the convex hull of the
-family. -/
+/-- The margin of {lean}`w` on {lean}`a` is at most {lean}`⟪w, c⟫` for every point {lean}`c` of the
+convex hull of the family. -/
 theorem margin_le_inner_of_mem_convexHull (a : ι → E) (w : E) {c : E}
     (hc : c ∈ convexHull ℝ (range a)) : margin a w ≤ ⟪w, c⟫ := by
   refine convexHull_min (t := {z | margin a w ≤ ⟪w, z⟫})
@@ -156,8 +167,8 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- A nearest point `c` of the convex hull of the family to the origin gives the direction
-`‖c‖⁻¹ • c` of margin `‖c‖`. -/
+/-- A nearest point {lean}`c` of the convex hull of the family to the origin gives the direction
+{lean}`‖c‖⁻¹ • c` of margin $`\|c\|`. -/
 theorem margin_inv_norm_smul_eq (a : ι → E) {c : E} (hc : c ∈ convexHull ℝ (range a))
     (hnorm : ‖c‖ = infDist 0 (convexHull ℝ (range a))) : margin a (‖c‖⁻¹ • c) = ‖c‖ := by
   refine le_antisymm (margin_le_norm_of_mem_convexHull a ?_ hc) (le_margin_iff.2 fun i => ?_)
@@ -171,8 +182,9 @@ theorem margin_inv_norm_smul_eq (a : ι → E) {c : E} (hc : c ∈ convexHull �
     calc ‖c‖ = ‖c‖⁻¹ * ‖c‖ ^ 2 := by rw [sq, ← mul_assoc, inv_mul_mul_self]
       _ ≤ ‖c‖⁻¹ * ⟪c, a i⟫ := mul_le_mul_of_nonneg_left hle (inv_nonneg.2 (norm_nonneg c))
 
-/-- **Uniqueness of the maximizing direction.** If `c` is a point of the convex hull of the
-family with `0 < ‖c‖`, then a direction in the closed unit ball with margin `‖c‖` is `‖c‖⁻¹ • c`.
+/-- *Uniqueness of the maximizing direction.* If {lean}`c` is a point of the convex hull of the
+family with $`0 < \|c\|`, then a direction in the closed unit ball with margin $`\|c\|` is
+{lean}`‖c‖⁻¹ • c`.
 -/
 theorem eq_inv_norm_smul_of_margin_eq (a : ι → E) {c : E} (hc : c ∈ convexHull ℝ (range a))
     (hpos : 0 < ‖c‖) {w : E} (hw : ‖w‖ ≤ 1) (hmargin : margin a w = ‖c‖) : w = ‖c‖⁻¹ • c := by
@@ -183,10 +195,10 @@ theorem eq_inv_norm_smul_of_margin_eq (a : ι → E) {c : E} (hc : c ∈ convexH
     rw [inner_eq_norm_mul_iff_real.1 (by rw [hw₁] at h₂ ⊢; linarith), hw₁, one_smul]
   exact (eq_inv_smul_iff₀ hpos.ne').2 hsmul
 
-/-- **The maximum margin is the distance to the convex hull.** Over the closed unit ball, the
+/-- *The maximum margin is the distance to the convex hull.* Over the closed unit ball, the
 largest margin on a nonempty finite family is the distance from the origin to the convex hull of
-the family. When this distance is positive, every point `c` of the hull at that distance gives
-the only maximizing direction `‖c‖⁻¹ • c`. -/
+the family. When this distance is positive, every point $`c` of the hull at that distance gives
+the only maximizing direction $`\|c\|^{-1} \cdot c`. -/
 theorem isGreatest_margin (a : ι → E) :
     IsGreatest (margin a '' closedBall 0 1) (infDist 0 (convexHull ℝ (range a))) ∧
       ∀ c ∈ convexHull ℝ (range a), ‖c‖ = infDist 0 (convexHull ℝ (range a)) →

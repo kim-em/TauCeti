@@ -18,98 +18,113 @@ import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean-value property and the sub-mean-value inequality
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
-let `u : E → F` be harmonic on a neighbourhood of the closed ball `closedBall x₀ R`. This file
-proves the **mean-value property**: `u x₀` is the average of `u` over the sphere of radius `R`
-about `x₀`, and the average of `u` over the ball of radius `R` about `x₀`,
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, and
+let $`u : E \to F` be harmonic on a neighbourhood of the closed ball
+$`\operatorname{closedBall}(x_0, R)`. This file proves the *mean-value property*: $`u x_0` is the
+average of $`u` over the sphere of radius $`R` about $`x_0`, and the average of $`u` over the ball
+of radius $`R` about $`x_0`,
 
-`⨍ θ ∈ S, u (x₀ + R • θ) ∂μ.toSphere = u x₀` and `⨍ x in ball x₀ R, u x ∂μ = u x₀`.
+$`\frac{1}{\mu_S(S)} \int_{S} u(x_0 + R \cdot \theta)\, d\mu_S(\theta) = u(x_0)` and
+$`\frac{1}{\mu(\operatorname{ball}(x_0, R))} \int_{\operatorname{ball}(x_0, R)} u(x)\, d\mu(x) = u(x_0)`.
 
-The sphere of radius `R` about `x₀` is parametrized by the unit sphere `S` through
-`θ ↦ x₀ + R • θ`, and carries Mathlib's surface measure `μ.toSphere`, the measure that makes
-`μ` the product of the surface and radial measures in polar coordinates. Only the sphere average
-needs `E ≠ 0`: in the trivial space the unit sphere is empty, and the integral identities hold
-with both sides zero.
+The sphere of radius $`R` about $`x_0` is parametrized by the unit sphere $`S` through
+$`\theta \mapsto x_0 + R \cdot \theta`, and carries Mathlib's surface measure $`\mu_S`, the
+measure that makes $`\mu` the product of the surface and radial measures in polar coordinates. Only
+the sphere average needs $`E \ne 0`: in the trivial space the unit sphere is empty, and the integral
+identities hold with both sides zero.
 
 ## The argument
 
-Write `Φ s = ∫ θ ∈ S, u (s • θ) ∂μ.toSphere` for the sphere integral at radius `s` about the
-origin. The classical proof differentiates `Φ` in `s` and evaluates `Φ'` by the divergence theorem
-on the ball; the proof here instead shows that the *distributional* derivative of `Φ` on `(0, R)`
-vanishes, and then applies the du Bois-Reymond lemma
-`ContinuousOn.exists_eqOn_const_Ioo_of_integral_deriv_smul_eq_zero`. No divergence theorem is
+Write $`\Phi(s) = \int_S u(s \cdot \theta)\, d\mu_S(\theta)` for the sphere integral at radius $`s`
+about the origin. The classical proof differentiates $`\Phi` in $`s` and evaluates $`\Phi'` by the
+divergence theorem on the ball; the proof here instead shows that the _distributional_ derivative of
+$`\Phi` on $`(0, R)` vanishes, and then applies the du Bois-Reymond lemma
+{name}`ContinuousOn.exists_eqOn_const_Ioo_of_integral_deriv_smul_eq_zero`. No divergence theorem is
 needed.
 
 A harmonic function is weakly harmonic
-(`InnerProductSpace.HarmonicOnNhd.integral_laplacian_smul_eq_zero`): `∫ Δχ • u ∂μ = 0` for every
-test function `χ` supported in the ball. Taking `χ` radial, `χ x = ρ (‖x‖ ^ 2)`, the Laplacian
-`Δχ x = 4 ‖x‖² ρ'' (‖x‖²) + 2 n ρ' (‖x‖²)` is radial too (`ContDiffAt.laplacian_comp_norm_sq`),
-and integrating in polar coordinates with the radial variable
-outermost (`TauCeti.integral_eq_integral_Ioi_integral_toSphere`) turns the identity into
+({name}`InnerProductSpace.HarmonicOnNhd.integral_laplacian_smul_eq_zero`):
+$`\int \Delta\chi \cdot u \, d\mu = 0` for every test function $`\chi` supported in the ball. Taking
+$`\chi` radial, $`\chi x = \rho (\|x\|^2)`, the Laplacian
+$`\Delta\chi(x) = 4 \|x\|^2 \rho''(\|x\|^2) + 2 n \rho'(\|x\|^2)` is radial too
+({name}`ContDiffAt.laplacian_comp_norm_sq`), and integrating in polar coordinates with the radial
+variable outermost ({name}`TauCeti.integral_eq_integral_Ioi_integral_toSphere`) turns the identity
+into
 
-`∫ s in (0, ∞), s ^ (n - 1) (4 s² ρ'' (s²) + 2 n ρ' (s²)) • Φ s = 0`,
+$`\int_{(0, \infty)} s^{n-1} \left(4 s^2 \rho''(s^2) + 2 n \rho'(s^2)\right) \cdot \Phi(s) = 0`,
 
-whose weight is `2 (s ^ n ρ' (s ^ 2))'`. Every test function `ψ` on `(0, R)` is of the form
-`ψ s = s ^ n ρ' (s ^ 2)` for such a `ρ`, namely the primitive of `t ↦ ψ (√t) / (√t) ^ n`, so
-`∫ ψ' • Φ = 0` for all of them, and `Φ` is constant on `(0, R)`. Continuity of `Φ` on `[0, R]`
-gives `Φ R = Φ 0 = μ.toSphere(S) • u 0`; integrating the sphere identity over the radii `s < R`, in
-polar coordinates once more, gives the ball version.
+whose weight is $`2 (s^n \rho' (s^2))'`. Every test function $`\psi` on $`(0, R)` is of the form
+$`\psi s = s^n \rho' (s^2)` for such a $`\rho`, namely the primitive of
+$`t \mapsto \psi (\sqrt{t}) / (\sqrt{t})^n`, so $`\int \psi' \cdot \Phi = 0` for all of them, and
+$`\Phi` is constant on $`(0, R)`. Continuity of $`\Phi` on $`[0, R]` gives
+$`\Phi(R) = \Phi(0) = \mu_S(S) \cdot u(0)`; integrating the sphere identity over the radii $`s < R`,
+in polar coordinates once more, gives the ball version.
 
-The same computation applies to any `C²` function, with Green's identity
-`∫ Δχ • u = ∫ χ • Δu` (`ContDiffOn.integral_laplacian_smul_eq_integral_smul_laplacian`) in place
-of weak harmonicity: `2 ∫ ψ' • Φ = ∫ χ • Δu`, and the radial `χ` is nonpositive when `ψ` is
-nonnegative. So if `Δ f ≥ 0` on the ball, the distributional derivative of `Φ` is nonnegative,
-`Φ` is nondecreasing by the monotone du Bois-Reymond lemma
-`ContinuousOn.monotoneOn_of_integral_deriv_mul_nonpos`, and `Φ 0 ≤ Φ R` is the **sub-mean-value
-inequality** `μ.toSphere(S) * f 0 ≤ ∫ θ ∈ S, f (R • θ) ∂μ.toSphere`, with its ball version
-`μ (ball 0 R) * f 0 ≤ ∫ x in ball 0 R, f x ∂μ`. These hold for `f` of class `C²` on the open ball
-and continuous on its closure, with no regularity assumed on the boundary sphere. Monotonicity of
-`Φ` also bounds the integral over the ball by the last sphere integral,
-`μ.toSphere(S) * ∫ x in ball 0 R, f x ∂μ ≤ μ (ball 0 R) * Φ R`, and the averages of `f` over
-the balls `ball 0 r` increase with `r`: below the radius `r` the weighted average of `Φ` is at
-most `Φ r`, and between `r` and `R` it is at least `Φ r`.
+The same computation applies to any $`C^2` function, with Green's identity
+$`\int \Delta\chi \cdot u = \int \chi \cdot \Delta u`
+({name}`ContDiffOn.integral_laplacian_smul_eq_integral_smul_laplacian`) in place of weak
+harmonicity: $`2 \int \psi' \cdot \Phi = \int \chi \cdot \Delta u`, and the radial $`\chi` is
+nonpositive when $`\psi` is nonnegative. So if $`\Delta f \ge 0` on the ball, the distributional
+derivative of $`\Phi` is nonnegative, $`\Phi` is nondecreasing by the monotone du Bois-Reymond lemma
+{name}`ContinuousOn.monotoneOn_of_integral_deriv_mul_nonpos`, and $`\Phi 0 \le \Phi R` is the
+*sub-mean-value inequality* $`\mu_S(S) \, f(0) \le \int_S f(R \cdot \theta)\, d\mu_S(\theta)`, with
+its ball version
+$`\mu(\operatorname{ball}(0, R)) \, f(0) \le \int_{\operatorname{ball}(0, R)} f(x)\, d\mu(x)`. These
+hold for $`f` of class $`C^2` on the open ball and continuous on its closure, with no regularity
+assumed on the boundary sphere. Monotonicity of $`\Phi` also bounds the integral over the ball by
+the last sphere integral,
+$`\mu_S(S) \int_{\operatorname{ball}(0, R)} f(x)\, d\mu(x) \le \mu(\operatorname{ball}(0, R)) \, \Phi(R)`,
+and the averages of $`f` over the balls $`\operatorname{ball}(0, r)` increase with $`r`: below the
+radius $`r` the weighted average of $`\Phi` is at most $`\Phi r`, and between $`r` and $`R` it is at
+least $`\Phi r`.
 
-The same identity bounds the growth of `Φ` from above by the mass of `Δ f`. The radial `χ`
-attached to a nonnegative `ψ` supported in `(a, R)` is bounded by `2 (∫ ψ) / a ^ (n - 1)`
-(`TauCeti.integral_abs_div_sqrt_pow_le`), so `-∫ ψ' • Φ ≤ (∫ ψ) / a ^ (n - 1) * ∫_{ball 0 R} Δ f`,
-and `s ↦ c s - Φ s` is monotone on `(a, R)` for `c = (∫_{ball 0 R} Δ f) / a ^ (n - 1)`:
-`Φ r₂ - Φ r₁ ≤ (r₂ - r₁) / a ^ (n - 1) * ∫_{ball 0 R} Δ f` for `a < r₁ ≤ r₂ < R`. Letting `a`
-tend to `r₁` gives the same bound with `r₁ ^ (n - 1)` in place of `a ^ (n - 1)`, for
-`0 < r₁ ≤ r₂ < R`.
+The same identity bounds the growth of $`\Phi` from above by the mass of $`\Delta f`. The radial
+$`\chi` attached to a nonnegative $`\psi` supported in $`(a, R)` is bounded by
+$`2 \left(\int \psi\right) / a^{n-1}` ({name}`TauCeti.integral_abs_div_sqrt_pow_le`), so
+$`-\int \psi' \cdot \Phi \le \left(\int \psi\right) / a^{n-1} \cdot \int_{\operatorname{ball}(0, R)} \Delta f`,
+and $`s \mapsto c s - \Phi s` is monotone on $`(a, R)` for
+$`c = \left(\int_{\operatorname{ball}(0, R)} \Delta f\right) / a^{n-1}`:
+$`\Phi(r_2) - \Phi(r_1) \le (r_2 - r_1) / a^{n-1} \cdot \int_{\operatorname{ball}(0, R)} \Delta f`
+for $`a < r_1 \le r_2 < R`. Letting $`a` tend to $`r_1` gives the same bound with $`r_1^{n - 1}` in
+place of $`a^{n - 1}`, for $`0 < r_1 \le r_2 < R`.
 
 ## Main declarations
 
-* `InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq`,
-  `InnerProductSpace.HarmonicOnNhd.average_toSphere_eq`: **the mean-value property on spheres**,
+* {forward}`InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq`,
+  {forward}`InnerProductSpace.HarmonicOnNhd.average_toSphere_eq`: *the mean-value property on
+  spheres*, in integral and in average form.
+* {forward}`InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq_of_continuousOn`: the mean-value
+  property on the boundary sphere of a ball, for a function harmonic inside and continuous up to the
+  sphere.
+* {forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_eq`,
+  {forward}`InnerProductSpace.HarmonicOnNhd.setAverage_ball_eq`: *the mean-value property on balls*,
   in integral and in average form.
-* `InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq_of_continuousOn`: the mean-value property
-  on the boundary sphere of a ball, for a function harmonic inside and continuous up to the sphere.
-* `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_eq`,
-  `InnerProductSpace.HarmonicOnNhd.setAverage_ball_eq`: **the mean-value property on balls**, in
-  integral and in average form.
-* `TauCeti.mul_le_integral_toSphere_of_laplacian_nonneg`,
-  `TauCeti.le_average_toSphere_of_laplacian_nonneg`: **the sub-mean-value inequality on spheres**
-  for functions with nonnegative Laplacian, in integral and in average form.
-* `TauCeti.mul_le_setIntegral_ball_of_laplacian_nonneg`,
-  `TauCeti.le_setAverage_ball_of_laplacian_nonneg`: **the sub-mean-value inequality on balls**,
-  in integral and in average form.
-* `TauCeti.integral_toSphere_le_integral_toSphere_of_laplacian_nonneg`: the sphere integrals of a
-  function with nonnegative Laplacian increase with the radius.
-* `TauCeti.mul_setIntegral_ball_le_mul_integral_toSphere_of_laplacian_nonneg`: its average over a
-  ball is at most its average over the boundary sphere.
-* `TauCeti.setAverage_ball_le_setAverage_ball_of_laplacian_nonneg`: its averages over concentric
-  balls increase with the radius.
-* `TauCeti.integral_toSphere_sub_integral_toSphere_le`: the increase of its sphere integrals
-  between two radii is bounded by the integral of its Laplacian over a larger ball.
+* {forward}`TauCeti.mul_le_integral_toSphere_of_laplacian_nonneg`,
+  {forward}`TauCeti.le_average_toSphere_of_laplacian_nonneg`: *the sub-mean-value inequality on
+  spheres* for functions with nonnegative Laplacian, in integral and in average form.
+* {forward}`TauCeti.mul_le_setIntegral_ball_of_laplacian_nonneg`,
+  {forward}`TauCeti.le_setAverage_ball_of_laplacian_nonneg`: *the sub-mean-value inequality on
+  balls*, in integral and in average form.
+* {forward}`TauCeti.integral_toSphere_le_integral_toSphere_of_laplacian_nonneg`: the sphere
+  integrals of a function with nonnegative Laplacian increase with the radius.
+* {forward}`TauCeti.mul_setIntegral_ball_le_mul_integral_toSphere_of_laplacian_nonneg`: its average
+  over a ball is at most its average over the boundary sphere.
+* {forward}`TauCeti.setAverage_ball_le_setAverage_ball_of_laplacian_nonneg`: its averages over
+  concentric balls increase with the radius.
+* {forward}`TauCeti.integral_toSphere_sub_integral_toSphere_le`: the increase of its sphere
+  integrals between two radii is bounded by the integral of its Laplacian over a larger ball.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.2, Theorem 2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.2, Theorem 2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 2.1.
 -/
 
@@ -126,10 +141,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 /-! ### The radial derivative of the sphere integrals -/
 
-/-- The distributional derivative of the sphere integrals `Φ s = ∫ θ, u (s • θ) ∂μ.toSphere` of a
-`C²` function on `ball 0 R` is computed by the Laplacian: for every test function `ψ` on `(0, R)`
-there is a radial `χ`, vanishing outside the ball and nonpositive when `ψ` is nonnegative, with
-`∫ χ • Δu = 2 • ∫ ψ' • Φ`. -/
+/-- The distributional derivative of the sphere integrals
+$`\Phi(s) = \int u(s \cdot \theta)\, d\mu_S(\theta)` (with $`\mu_S` the surface measure on the unit
+sphere) of a $`C^2` function on {lean}`ball 0 R` is computed by the Laplacian: for every test
+function {lean}`ψ` on $`(0, R)` there is a radial $`\chi`, vanishing outside the ball and
+nonpositive when {lean}`ψ` is nonnegative, with
+$`\int \chi \cdot \Delta u = 2 \int \psi' \cdot \Phi`. -/
 private lemma exists_integral_smul_laplacian_eq_two_smul_integral_deriv_smul [Nontrivial E]
     (hu : ContDiffOn ℝ 2 u (ball (0 : E) R)) (hR : 0 < R) {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψs : tsupport ψ ⊆ Ioo 0 R) :
@@ -226,10 +243,11 @@ private lemma integral_toSphere_eq_of_harmonicOnNhd_zero [Nontrivial E]
     _ = Φ 0 := (hIcc ⟨le_rfl, hR.le⟩).symm
     _ = μ.toSphere.real univ • u 0 := by simp [hΦ_def, integral_const]
 
-/-- **The mean-value property on spheres.** If `u` is harmonic on a neighbourhood of the closed
-ball `closedBall x₀ R`, `0 ≤ R`, then the integral of `u` over the sphere of radius `R` about `x₀`,
-parametrized by the unit sphere with the surface measure `μ.toSphere`, is the total surface
-measure times `u x₀`. (In the trivial space the unit sphere is empty and both sides vanish.) -/
+/-- *The mean-value property on spheres.* If {lean}`u` is harmonic on a neighbourhood of the closed
+ball {lean}`closedBall x₀ R`, $`0 \le R`, then the integral of {lean}`u` over the sphere of radius
+{lean}`R` about {lean}`x₀`, parametrized by the unit sphere with the surface measure
+{lean}`μ.toSphere`, is the total surface measure times {lean}`u x₀`. (In the trivial space the unit
+sphere is empty and both sides vanish.) -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq {x₀ : E}
     (hu : HarmonicOnNhd u (closedBall x₀ R)) (hR : 0 ≤ R) :
     ∫ θ : sphere (0 : E) 1, u (x₀ + R • (θ : E)) ∂μ.toSphere = μ.toSphere.real univ • u x₀ := by
@@ -239,10 +257,10 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq {x₀ : E}
     ((harmonicOnNhd_comp_add_right_closedBall_zero_iff x₀ R).mpr hu) hR
   simpa [add_comm] using h
 
-/-- **The mean-value property on the boundary sphere.** If `u` is harmonic on the open ball
-`ball x₀ R`, `0 < R`, and continuous on the closed ball, then the integral of `u` over the sphere
-of radius `R` about `x₀`, parametrized by the unit sphere with the surface measure `μ.toSphere`,
-is the total surface measure times `u x₀`. -/
+/-- *The mean-value property on the boundary sphere.* If {lean}`u` is harmonic on the open ball
+{lean}`ball x₀ R`, $`0 < R`, and continuous on the closed ball, then the integral of {lean}`u` over
+the sphere of radius {lean}`R` about {lean}`x₀`, parametrized by the unit sphere with the surface
+measure {lean}`μ.toSphere`, is the total surface measure times {lean}`u x₀`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq_of_continuousOn {x₀ : E}
     (hu : HarmonicOnNhd u (ball x₀ R)) (huc : ContinuousOn u (closedBall x₀ R)) (hR : 0 < R) :
     ∫ θ : sphere (0 : E) 1, u (x₀ + R • (θ : E)) ∂μ.toSphere = μ.toSphere.real univ • u x₀ := by
@@ -272,9 +290,9 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq_of_continuou
     exact (hu.mono (closedBall_subset_ball hρ.2)).integral_toSphere_eq hρ.1.le
   exact tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (heq.mono fun _ h ↦ h.symm))
 
-/-- **The mean-value property on spheres, average form.** A function harmonic on a neighbourhood
-of the closed ball `closedBall x₀ R`, `0 ≤ R`, in a nontrivial space has value `u x₀` at the
-centre equal to its average over the sphere of radius `R` about `x₀`. -/
+/-- *The mean-value property on spheres, average form.* A function harmonic on a neighbourhood of
+the closed ball {lean}`closedBall x₀ R`, $`0 \le R`, in a nontrivial space has value {lean}`u x₀` at
+the centre equal to its average over the sphere of radius {lean}`R` about {lean}`x₀`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.average_toSphere_eq [Nontrivial E] {x₀ : E}
     (hu : HarmonicOnNhd u (closedBall x₀ R)) (hR : 0 ≤ R) :
     ⨍ θ : sphere (0 : E) 1, u (x₀ + R • (θ : E)) ∂μ.toSphere = u x₀ := by
@@ -292,9 +310,10 @@ private lemma setIntegral_ball_eq_of_harmonicOnNhd_zero [Nontrivial E]
         (hu.mono (closedBall_subset_closedBall hs.2.le)) hs.1.le],
     integral_smul_const, smul_smul, integral_Ioo_pow_mul_toSphere_real_univ]
 
-/-- **The mean-value property on balls.** If `u` is harmonic on a neighbourhood of the closed
-ball `closedBall x₀ R`, then the integral of `u` over the open ball of radius `R` about `x₀` is
-the measure of the ball times `u x₀`. (For `R ≤ 0` the ball is empty and both sides vanish.) -/
+/-- *The mean-value property on balls.* If {lean}`u` is harmonic on a neighbourhood of the closed
+ball {lean}`closedBall x₀ R`, then the integral of {lean}`u` over the open ball of radius {lean}`R`
+about {lean}`x₀` is the measure of the ball times {lean}`u x₀`. (For $`R \le 0` the ball is empty
+and both sides vanish.) -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.setIntegral_ball_eq {x₀ : E}
     (hu : HarmonicOnNhd u (closedBall x₀ R)) :
     ∫ x in ball x₀ R, u x ∂μ = μ.real (ball x₀ R) • u x₀ := by
@@ -307,9 +326,9 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.setIntegral_ball_eq {x₀ : E}
   rw [zero_add] at h
   rw [Measure.addHaar_real_ball_center, ← h, setIntegral_ball_eq_setIntegral_ball_zero_add]
 
-/-- **The mean-value property on balls, average form.** A function harmonic on a neighbourhood
-of the closed ball `closedBall x₀ R`, `0 < R`, has value `u x₀` at the centre equal to its average
-over the open ball of radius `R` about `x₀`. -/
+/-- *The mean-value property on balls, average form.* A function harmonic on a neighbourhood of the
+closed ball {lean}`closedBall x₀ R`, $`0 < R`, has value {lean}`u x₀` at the centre equal to its
+average over the open ball of radius {lean}`R` about {lean}`x₀`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.setAverage_ball_eq {x₀ : E}
     (hu : HarmonicOnNhd u (closedBall x₀ R)) (hR : 0 < R) :
     ⨍ x in ball x₀ R, u x ∂μ = u x₀ := by
@@ -321,10 +340,10 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.setAverage_ball_eq {x₀ : E}
 
 end MeanValue
 
-/-! ### An `L¹` bound on harmonic values -/
+/-! ### An $`L^1` bound on harmonic values -/
 
-/-- A harmonic value is bounded by the `L¹` norm on any containing open set, using a ball
-of fixed radius around the evaluation point. Completeness of `F` is not needed. -/
+/-- A harmonic value is bounded by the $`L^1` norm on any containing open set, using a ball
+of fixed radius around the evaluation point. Completeness of {lean}`F` is not needed. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.norm_le_inv_measureReal_mul_integral_norm
     {s : Set E} (hu : HarmonicOnNhd u s) (hi : IntegrableOn u s μ) {x : E} {ρ : ℝ}
     (hρ : 0 < ρ) (hx : closedBall x ρ ⊆ s) :
@@ -404,7 +423,8 @@ private lemma mul_le_integral_toSphere_of_laplacian_nonneg_zero [Nontrivial E]
   simpa [integral_const] using h
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The hypotheses of the sub-mean-value inequality on `ball x₀ R`, translated to the origin. -/
+/-- The hypotheses of the sub-mean-value inequality on {lean}`ball x₀ R`, translated to the origin.
+-/
 private lemma comp_add_right_of_laplacian_nonneg {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, 0 ≤ Δ f x) :
@@ -418,10 +438,11 @@ private lemma comp_add_right_of_laplacian_nonneg {x₀ : E}
       rw [laplacian_comp_add_right]
       exact hΔ _ (by simpa [mem_ball, dist_eq_norm] using hy)⟩
 
-/-- **The sub-mean-value inequality on spheres.** If `f` is `C²` on the ball `ball x₀ R`,
-continuous on its closure, and has nonnegative Laplacian on the ball, then `f x₀` times the total
-surface measure is at most the integral of `f` over the sphere of radius `R` about `x₀`,
-parametrized by the unit sphere with the surface measure `μ.toSphere`. -/
+/-- *The sub-mean-value inequality on spheres.* If {lean}`f` is $`C^2` on the ball
+{lean}`ball x₀ R`, continuous on its closure, and has nonnegative Laplacian on the ball, then
+{lean}`f x₀` times the total surface measure is at most the integral of {lean}`f` over the sphere of
+radius {lean}`R` about {lean}`x₀`, parametrized by the unit sphere with the surface measure
+{lean}`μ.toSphere`. -/
 theorem mul_le_integral_toSphere_of_laplacian_nonneg {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, 0 ≤ Δ f x) (hR : 0 ≤ R) :
@@ -432,9 +453,9 @@ theorem mul_le_integral_toSphere_of_laplacian_nonneg {x₀ : E}
   have h := mul_le_integral_toSphere_of_laplacian_nonneg_zero (μ := μ) hf' hfc' hΔ' hR
   simpa [add_comm] using h
 
-/-- **The sub-mean-value inequality on spheres, average form.** A function which is `C²` on the
-ball `ball x₀ R`, continuous on its closure, and has nonnegative Laplacian on the ball, is at most
-its average over the sphere of radius `R` about `x₀` at the centre. -/
+/-- *The sub-mean-value inequality on spheres, average form.* A function which is $`C^2` on the ball
+{lean}`ball x₀ R`, continuous on its closure, and has nonnegative Laplacian on the ball, is at most
+its average over the sphere of radius {lean}`R` about {lean}`x₀` at the centre. -/
 theorem le_average_toSphere_of_laplacian_nonneg [Nontrivial E] {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, 0 ≤ Δ f x) (hR : 0 ≤ R) :
@@ -452,9 +473,9 @@ private lemma mul_le_setIntegral_ball_of_laplacian_nonneg_zero [Nontrivial E]
       (hf.mono (ball_subset_ball hs.2.le)) (hfc.mono (closedBall_subset_closedBall hs.2.le))
       (fun x hx ↦ hΔ x (ball_subset_ball hs.2.le hx)) hs.1.le
 
-/-- **The sub-mean-value inequality on balls.** If `f` is `C²` on the ball `ball x₀ R`,
+/-- *The sub-mean-value inequality on balls.* If {lean}`f` is $`C^2` on the ball {lean}`ball x₀ R`,
 continuous on its closure, and has nonnegative Laplacian on the ball, then the measure of the ball
-times `f x₀` is at most the integral of `f` over the ball. -/
+times {lean}`f x₀` is at most the integral of {lean}`f` over the ball. -/
 theorem mul_le_setIntegral_ball_of_laplacian_nonneg {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, 0 ≤ Δ f x) :
@@ -469,8 +490,8 @@ theorem mul_le_setIntegral_ball_of_laplacian_nonneg {x₀ : E}
   rw [Measure.addHaar_real_ball_center, setIntegral_ball_eq_setIntegral_ball_zero_add]
   exact h
 
-/-- **The sub-mean-value inequality on balls, average form.** A function which is `C²` on the
-ball `ball x₀ R`, `0 < R`, continuous on its closure, and has nonnegative Laplacian on the ball,
+/-- *The sub-mean-value inequality on balls, average form.* A function which is $`C^2` on the ball
+{lean}`ball x₀ R`, $`0 < R`, continuous on its closure, and has nonnegative Laplacian on the ball,
 is at most its average over the ball at the centre. -/
 theorem le_setAverage_ball_of_laplacian_nonneg {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
@@ -484,10 +505,10 @@ theorem le_setAverage_ball_of_laplacian_nonneg {x₀ : E}
 
 /-! ### Growth of the sphere integrals -/
 
-/-- **The sphere integrals of a subharmonic function increase with the radius.** If `f` is `C²`
-on the ball `ball x₀ R`, continuous on its closure, and has nonnegative Laplacian on the ball,
-then its integral over the sphere of radius `s` about `x₀` is at most its integral over the
-sphere of radius `R`, for `0 ≤ s ≤ R`. -/
+/-- *The sphere integrals of a subharmonic function increase with the radius.* If {lean}`f` is
+$`C^2` on the ball {lean}`ball x₀ R`, continuous on its closure, and has nonnegative Laplacian on
+the ball, then its integral over the sphere of radius {lean}`s` about {lean}`x₀` is at most its
+integral over the sphere of radius {lean}`R`, for $`0 \le s \le R`. -/
 theorem integral_toSphere_le_integral_toSphere_of_laplacian_nonneg {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, 0 ≤ Δ f x) {s : ℝ} (hs : 0 ≤ s) (hsR : s ≤ R) :
@@ -518,11 +539,11 @@ private lemma mul_setIntegral_ball_le_of_laplacian_nonneg_zero [Nontrivial E]
         mul_le_mul_of_nonneg_left h measureReal_nonneg
     _ = _ := by rw [mul_left_comm, mul_inv_cancel_left₀ μ.toSphere_real_univ_pos.ne']
 
-/-- **The integral over a ball is bounded by the sphere integral.** If `f` is `C²` on the ball
-`ball x₀ R`, continuous on its closure, and has nonnegative Laplacian on the ball, then the total
-surface measure times the integral of `f` over the ball is at most the measure of the ball times
-the integral of `f` over the boundary sphere: the average of `f` over the ball is at most its
-average over the sphere. -/
+/-- *The integral over a ball is bounded by the sphere integral.* If {lean}`f` is $`C^2` on the ball
+{lean}`ball x₀ R`, continuous on its closure, and has nonnegative Laplacian on the ball, then the
+total surface measure times the integral of {lean}`f` over the ball is at most the measure of the
+ball times the integral of {lean}`f` over the boundary sphere: the average of {lean}`f` over the
+ball is at most its average over the sphere. -/
 theorem mul_setIntegral_ball_le_mul_integral_toSphere_of_laplacian_nonneg {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, 0 ≤ Δ f x) :
@@ -535,10 +556,10 @@ theorem mul_setIntegral_ball_le_mul_integral_toSphere_of_laplacian_nonneg {x₀ 
   rw [Measure.addHaar_real_ball_center, setIntegral_ball_eq_setIntegral_ball_zero_add]
   simpa [add_comm] using h
 
-/-- The averages of a subharmonic function over balls about the origin increase with the radius,
-in cross-multiplied form. In polar coordinates the ball integrals are `∫₀ᵗ sⁿ⁻¹ Φ s ds`, with `Φ`
-the nondecreasing sphere integrals, and the claim compares the averages of `Φ` against the weight
-`sⁿ⁻¹` on `(0, r)` and on `(0, R)`. -/
+/-- The averages of a subharmonic function over balls about the origin increase with the radius, in
+cross-multiplied form. In polar coordinates the ball integrals are $`\int_0^t s^{n-1} \Phi(s)\, ds`,
+with $`\Phi` the nondecreasing sphere integrals, and the claim compares the averages of $`\Phi`
+against the weight $`s^{n-1}` on $`(0, r)` and on $`(0, R)`. -/
 private lemma mul_setIntegral_ball_le_mul_setIntegral_ball_of_laplacian_nonneg_zero
     [Nontrivial E] (hf : ContDiffOn ℝ 2 f (ball (0 : E) R))
     (hfc : ContinuousOn f (closedBall (0 : E) R)) (hΔ : ∀ x ∈ ball (0 : E) R, 0 ≤ Δ f x) {r : ℝ}
@@ -596,10 +617,10 @@ private lemma mul_setIntegral_ball_le_mul_setIntegral_ball_of_laplacian_nonneg_z
     nlinarith [mul_le_mul_of_nonneg_left h₁ hV₂, mul_le_mul_of_nonneg_left h₂ hV₁]
   nlinarith [mul_le_mul_of_nonneg_left key (measureReal_nonneg : 0 ≤ μ.toSphere.real univ)]
 
-/-- **The averages of a subharmonic function over concentric balls increase with the radius.** If
-`f` is `C²` on the ball `ball x₀ R`, continuous on its closure, and has nonnegative Laplacian on
-the ball, then its average over `ball x₀ r` is at most its average over `ball x₀ R`, for
-`0 < r ≤ R`. -/
+/-- *The averages of a subharmonic function over concentric balls increase with the radius.* If
+{lean}`f` is $`C^2` on the ball {lean}`ball x₀ R`, continuous on its closure, and has nonnegative
+Laplacian on the ball, then its average over {lean}`ball x₀ r` is at most its average over
+{lean}`ball x₀ R`, for $`0 < r \le R`. -/
 theorem setAverage_ball_le_setAverage_ball_of_laplacian_nonneg {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, 0 ≤ Δ f x) {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) :
@@ -622,10 +643,12 @@ theorem setAverage_ball_le_setAverage_ball_of_laplacian_nonneg {x₀ : E}
     div_le_div_iff₀ (hpos hr) (hpos (hr.trans_le hrR))]
   linarith
 
-/-- For a nonnegative test function `ψ` on `(a, R)`, `a > 0`, the sphere integrals
-`Φ s = ∫ θ, f (s • θ) ∂μ.toSphere` of a subharmonic function about the origin satisfy
-`-∫ ψ' Φ ≤ (∫ ψ) / a ^ (n - 1) * ∫_{ball 0 R} Δ f`: the distributional derivative of `Φ` is at
-most `(∫_{ball 0 R} Δ f) / a ^ (n - 1)` on `(a, R)`. -/
+/-- For a nonnegative test function {lean}`ψ` on $`(a, R)`, $`a > 0`, the sphere integrals
+$`\Phi(s) = \int f(s \cdot \theta)\, d\mu_S(\theta)` (with $`\mu_S` the surface measure on the unit
+sphere) of a subharmonic function about the origin satisfy
+$`-\int \psi' \Phi \le \left(\int \psi\right) / a^{n-1} \cdot \int_{\operatorname{ball}(0, R)} \Delta f`:
+the distributional derivative of $`\Phi` is at most
+$`\left(\int_{\operatorname{ball}(0, R)} \Delta f\right) / a^{n-1}` on $`(a, R)`. -/
 private lemma neg_integral_deriv_mul_integral_toSphere_le [Nontrivial E]
     (hf : ContDiffOn ℝ 2 f (ball (0 : E) R)) (hΔ : ∀ x ∈ ball (0 : E) R, 0 ≤ Δ f x)
     (hΔi : IntegrableOn (Δ f) (ball (0 : E) R) μ) (hR : 0 < R) {a : ℝ} (ha : 0 < a)
@@ -662,7 +685,7 @@ private lemma neg_integral_deriv_mul_integral_toSphere_le [Nontrivial E]
     _ = (∫ s, ψ s) / a ^ (Module.finrank ℝ E - 1) * D := by ring
 
 /-- The increment bound for the sphere integrals about the origin, with an auxiliary inner
-radius `a < r₁`. -/
+radius $`a < r_1`. -/
 private lemma integral_toSphere_sub_le_of_lt_zero [Nontrivial E]
     (hf : ContDiffOn ℝ 2 f (ball (0 : E) R)) (hfc : ContinuousOn f (closedBall (0 : E) R))
     (hΔ : ∀ x ∈ ball (0 : E) R, 0 ≤ Δ f x) (hΔi : IntegrableOn (Δ f) (ball (0 : E) R) μ)
@@ -729,11 +752,11 @@ private lemma integral_toSphere_sub_le_zero [Nontrivial E]
   filter_upwards [Ioo_mem_nhdsLT hr₁] with a ha
   exact integral_toSphere_sub_le_of_lt_zero hf hfc hΔ hΔi ha.1 ha.2 hr hr₂R
 
-/-- **Growth of the sphere integrals of a subharmonic function.** Let `f` be `C²` on the ball
-`ball x₀ R`, continuous on its closure, with nonnegative and integrable Laplacian on the ball.
-For radii `0 < r₁ ≤ r₂ < R`, the integrals of `f` over the spheres of radii `r₁` and `r₂`
-about `x₀` differ by at most `(r₂ - r₁) / r₁ ^ (n - 1)` times the integral of `Δ f` over the
-ball, `n` being the dimension. -/
+/-- *Growth of the sphere integrals of a subharmonic function.* Let {lean}`f` be $`C^2` on the ball
+{lean}`ball x₀ R`, continuous on its closure, with nonnegative and integrable Laplacian on the ball.
+For radii $`0 < r_1 \le r_2 < R`, the integrals of {lean}`f` over the spheres of radii {lean}`r₁`
+and {lean}`r₂` about {lean}`x₀` differ by at most $`(r_2 - r_1) / r_1^{n - 1}` times the integral of
+{lean}`Δ f` over the ball, $`n` being the dimension. -/
 theorem integral_toSphere_sub_integral_toSphere_le {x₀ : E}
     (hf : ContDiffOn ℝ 2 f (ball x₀ R)) (hfc : ContinuousOn f (closedBall x₀ R))
     (hΔ : ∀ x ∈ ball x₀ R, 0 ≤ Δ f x) (hΔi : IntegrableOn (Δ f) (ball x₀ R) μ)

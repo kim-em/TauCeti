@@ -8,25 +8,38 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.ProdLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The adjoint of `x ↦ (f x, g x)` into a Hilbert direct sum
+# The adjoint of $`x \mapsto (f x, g x)` into a Hilbert direct sum
 
-For densely defined partial linear maps `f : E →ₗ.[𝕜] E'` and `g : E →ₗ.[𝕜] F'` between inner
-product spaces, let `T = f.withLpProd 2 g` be the partial linear map `x ↦ (f x, g x)` into the
-Hilbert direct sum `WithLp 2 (E' × F')`, on `dom f ∩ dom g`. Pairing with `T` splits into the two
-components, `⟪(a, b), T x⟫ = ⟪a, f x⟫ + ⟪b, g x⟫`. Hence `dom f† × dom g†` lies in the domain of
-`T†`, and when `dom f ∩ dom g` is dense, `T†` acts there by `(a, b) ↦ f† a + g† b`.
+For densely defined partial linear maps $`f` from $`E` to $`E'` and $`g` from $`E` to $`F'` between
+inner product spaces, let $`T`, given by {name}`LinearPMap.withLpProd` of $`f`, $`2` and $`g`, be
+the partial linear map $`x \mapsto (f x, g x)` into the Hilbert direct sum
+{forward_lean}`WithLp 2 (E' × F')`, on $`\operatorname{dom}(f) \cap \operatorname{dom}(g)`. Pairing
+with $`T` splits into the two components,
+$`\langle (a, b), T(x) \rangle = \langle a, f(x) \rangle + \langle b, g(x) \rangle`. Hence
+$`\operatorname{dom}(f^\dagger) \times \operatorname{dom}(g^\dagger)` lies in the domain of
+$`T^\dagger`, and when $`\operatorname{dom}(f) \cap \operatorname{dom}(g)` is dense, $`T^\dagger`
+acts there by $`(a, b) \mapsto f^\dagger(a) + g^\dagger(b)`.
 
-The domain of `T†` can be strictly larger than `dom f† × dom g†`. For the operator
-`u ↦ (d₀† u, d₁ u)` of a Hilbert complex the two agree, which is how the Laplacian of a Hilbert
-complex is shown to be self-adjoint.
+The domain of $`T^\dagger` can be strictly larger than
+$`\operatorname{dom}(f^\dagger) \times \operatorname{dom}(g^\dagger)`. For the operator
+$`u \mapsto (d_0^\dagger(u), d_1(u))` of a Hilbert complex the two agree, which is how the Laplacian
+of a Hilbert complex is shown to be self-adjoint.
 
 ## Main results
 
-* `LinearPMap.inner_toLp_withLpProd_apply`: `⟪(a, b), T x⟫ = ⟪a, f x⟫ + ⟪b, g x⟫`.
-* `LinearPMap.toLp_mem_adjoint_withLpProd_domain`: `dom f† × dom g†` lies in `dom T†`.
-* `LinearPMap.adjoint_withLpProd_apply_toLp`: on `dom f† × dom g†`, `T† (a, b) = f† a + g† b`.
+* {forward}`LinearPMap.inner_toLp_withLpProd_apply`:
+  $`\langle (a, b), T(x) \rangle = \langle a, f(x) \rangle + \langle b, g(x) \rangle`.
+* {forward}`LinearPMap.toLp_mem_adjoint_withLpProd_domain`:
+  $`\operatorname{dom}(f^\dagger) \times \operatorname{dom}(g^\dagger)` lies in
+  $`\operatorname{dom}(T^\dagger)`.
+* {forward}`LinearPMap.adjoint_withLpProd_apply_toLp`: on
+  $`\operatorname{dom}(f^\dagger) \times \operatorname{dom}(g^\dagger)`,
+  $`T^\dagger(a, b) = f^\dagger(a) + g^\dagger(b)`.
 -/
 
 public section
@@ -43,8 +56,8 @@ variable {𝕜 E E' F' : Type*} [RCLike 𝕜]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- Pairing with `x ↦ (f x, g x)` in the Hilbert direct sum splits into the two components:
-`⟪(a, b), (f x, g x)⟫ = ⟪a, f x⟫ + ⟪b, g x⟫`. -/
+/-- Pairing with $`x \mapsto (f x, g x)` in the Hilbert direct sum splits into the two components:
+$`\langle (a, b), (f(x), g(x)) \rangle = \langle a, f(x) \rangle + \langle b, g(x) \rangle`. -/
 theorem inner_toLp_withLpProd_apply (a : E') (b : F') (x : (f.withLpProd 2 g).domain) :
     ⟪WithLp.toLp 2 (a, b), f.withLpProd 2 g x⟫ =
       ⟪a, f ⟨x, withLpProd_domain_le_left x.property⟩⟫ +
@@ -53,8 +66,9 @@ theorem inner_toLp_withLpProd_apply (a : E') (b : F') (x : (f.withLpProd 2 g).do
 
 variable [CompleteSpace E]
 
-/-- For densely defined `f` and `g`, the pairs `(a, b)` with `a ∈ dom f†` and `b ∈ dom g†` lie in
-the domain of the adjoint of `x ↦ (f x, g x)`. -/
+/-- For densely defined {lean}`f` and {lean}`g`, the pairs $`(a, b)` with
+$`a \in \operatorname{dom}(f^\dagger)` and $`b \in \operatorname{dom}(g^\dagger)` lie in the domain
+of the adjoint of $`x \mapsto (f x, g x)`. -/
 theorem toLp_mem_adjoint_withLpProd_domain (hf : Dense (f.domain : Set E))
     (hg : Dense (g.domain : Set E)) {a : E'} {b : F'} (ha : a ∈ f†.domain) (hb : b ∈ g†.domain) :
     WithLp.toLp 2 (a, b) ∈ (f.withLpProd 2 g)†.domain := by
@@ -64,8 +78,10 @@ theorem toLp_mem_adjoint_withLpProd_domain (hf : Dense (f.domain : Set E))
     (adjoint_isFormalAdjoint hf ⟨a, ha⟩ ⟨x, withLpProd_domain_le_left x.property⟩)
     (adjoint_isFormalAdjoint hg ⟨b, hb⟩ ⟨x, withLpProd_domain_le_right x.property⟩)
 
-/-- When `dom f ∩ dom g` is dense, the adjoint of `x ↦ (f x, g x)` acts on `dom f† × dom g†` by
-`(a, b) ↦ f† a + g† b`. -/
+/-- When $`\operatorname{dom}(f) \cap \operatorname{dom}(g)` is dense, the adjoint of
+$`x \mapsto (f x, g x)` acts on
+$`\operatorname{dom}(f^\dagger) \times \operatorname{dom}(g^\dagger)` by
+$`(a, b) \mapsto f^\dagger(a) + g^\dagger(b)`. -/
 theorem adjoint_withLpProd_apply_toLp (hfg : Dense ((f.withLpProd 2 g).domain : Set E))
     {a : E'} {b : F'} (ha : a ∈ f†.domain) (hb : b ∈ g†.domain) :
     (f.withLpProd 2 g)† ⟨WithLp.toLp 2 (a, b), toLp_mem_adjoint_withLpProd_domain

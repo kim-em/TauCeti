@@ -10,31 +10,37 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 public import TauCeti.Topology.Algebra.Module.LinearPMap.CommonDomain
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-adjoint operators on a common domain
 
-Let `H` be an inner product space and `ι, A : D →L H` bounded operators with `ι` injective, so
-that `LinearMap.domainOperator ι A hι` of the underlying linear maps is the unbounded operator on
-`H` with domain `range ι` acting by `ι x ↦ A x`. This file translates the symmetry and
-self-adjointness of that operator into conditions on the pair `(ι, A)`.
+Let $`H` be an inner product space and $`\iota, A : D \to L H` bounded operators with $`\iota`
+injective, so that {name}`LinearMap.domainOperator` applied to ι, A and hι of the underlying linear
+maps is the unbounded operator on $`H` with domain $`\operatorname{range}(\iota)` acting by
+$`\iota x \mapsto A x`. This file translates the symmetry and self-adjointness of that operator into
+conditions on the pair $`(\iota, A)`.
 
-* It is symmetric exactly when `⟪A x, ι y⟫ = ⟪ι x, A y⟫` for all `x, y : D`
-  (`LinearMap.isFormalAdjoint_domainOperator_iff`), the symmetry hypothesis of the
-  common-domain trajectory operators `TauCeti.WeakDerivStep.domainTrajectoryOperator`. Then
-  solutions of `A x = c • ι x` for distinct real `c` have orthogonal images under `ι`
-  (`ContinuousLinearMap.inner_eq_zero_of_apply_eq_smul`).
-* On a Hilbert space, a symmetric pair for which `c • ι - A` is surjective at one real `c`, for
-  instance a pair with `A` invertible, gives a self-adjoint operator
-  (`ContinuousLinearMap.isSelfAdjoint_domainOperator`,
-  `ContinuousLinearMap.isSelfAdjoint_domainOperator_of_isInvertible`).
-* Conversely, for a self-adjoint operator and complete `D`, every nonreal shift `c • ι - A` is
-  invertible (`ContinuousLinearMap.isInvertible_smul_sub_of_isSelfAdjoint_domainOperator`).
+* It is symmetric exactly when $`\langle A x, \iota y \rangle = \langle \iota x, A y \rangle` for
+  all $`x, y : D` ({forward}`LinearMap.isFormalAdjoint_domainOperator_iff`), the symmetry hypothesis
+  of the common-domain trajectory operators
+  {name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain")}`TauCeti.WeakDerivStep.domainTrajectoryOperator`.
+  Then solutions of $`A x = c \cdot \iota x` for distinct real $`c` have orthogonal images under
+  $`\iota` ({forward}`ContinuousLinearMap.inner_eq_zero_of_apply_eq_smul`).
+* On a Hilbert space, a symmetric pair for which $`c \cdot \iota - A` is surjective at one real
+  $`c`, for instance a pair with $`A` invertible, gives a self-adjoint operator
+  ({forward}`ContinuousLinearMap.isSelfAdjoint_domainOperator`,
+  {forward}`ContinuousLinearMap.isSelfAdjoint_domainOperator_of_isInvertible`).
+* Conversely, for a self-adjoint operator and complete $`D`, every nonreal shift
+  $`c \cdot \iota - A` is invertible
+  ({forward}`ContinuousLinearMap.isInvertible_smul_sub_of_isSelfAdjoint_domainOperator`).
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, Section 4 (paths of self-adjoint operators on a fixed domain `W ⊂ H`).
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, Section 4 (paths of self-adjoint operators on a fixed domain $`W \subset H`).
 -/
 
 public section
@@ -79,9 +85,10 @@ section Topological
 
 variable [AddCommGroup D] [Module 𝕜 D] [TopologicalSpace D] {ι A : D →L[𝕜] H} {hι : Injective ι}
 
-/-- **Orthogonality of eigenvectors on a common domain.** If `⟪A x, ι y⟫ = ⟪ι x, A y⟫` for all
-`x y : D`, then solutions of `A x = c • ι x` and `A y = d • ι y` for distinct real scalars `c` and
-`d` have orthogonal images under `ι`. -/
+/-- *Orthogonality of eigenvectors on a common domain.* If
+$`\langle A x, \iota y \rangle = \langle \iota x, A y \rangle` for all $`x, y : D`, then solutions
+of $`A x = c \cdot \iota x` and $`A y = d \cdot \iota y` for distinct real scalars {lean}`c` and
+{lean}`d` have orthogonal images under {lean}`ι`. -/
 theorem inner_eq_zero_of_apply_eq_smul (hsymm : ∀ x y, ⟪A x, ι y⟫ = ⟪ι x, A y⟫) {c d : ℝ}
     (hcd : c ≠ d) {x y : D} (hx : A x = (c : 𝕜) • ι x) (hy : A y = (d : 𝕜) • ι y) :
     ⟪ι x, ι y⟫ = 0 := by
@@ -90,9 +97,10 @@ theorem inner_eq_zero_of_apply_eq_smul (hsymm : ∀ x y, ⟪A x, ι y⟫ = ⟪ι
   have h' : ((c : 𝕜) - d) * ⟪ι x, ι y⟫ = 0 := by rw [sub_mul, h, sub_self]
   exact (mul_eq_zero.1 h').resolve_left (sub_ne_zero.2 (RCLike.ofReal_injective.ne hcd))
 
-/-- **Self-adjointness on a common domain.** On a Hilbert space `H`, if `⟪A x, ι y⟫ = ⟪ι x, A y⟫`
-for all `x y : D` and the shift `c • ι - A` is surjective at a real scalar `c`, then
-`LinearMap.domainOperator ι A hι` is self-adjoint. -/
+/-- *Self-adjointness on a common domain.* On a Hilbert space {lean}`H`, if
+$`\langle A x, \iota y \rangle = \langle \iota x, A y \rangle` for all $`x, y : D` and the shift
+$`c \cdot \iota - A` is surjective at a real scalar {lean}`c`, then {name}`LinearMap.domainOperator`
+applied to ι, A and hι is self-adjoint. -/
 theorem isSelfAdjoint_domainOperator [CompleteSpace H] (hsymm : ∀ x y, ⟪A x, ι y⟫ = ⟪ι x, A y⟫)
     {c : 𝕜} (hc : RCLike.im c = 0) (hsurj : Surjective (c • ι - A)) :
     IsSelfAdjoint (ι.toLinearMap.domainOperator A.toLinearMap hι) := by
@@ -102,8 +110,9 @@ theorem isSelfAdjoint_domainOperator [CompleteSpace H] (hsymm : ∀ x y, ⟪A x,
   exact ⟨⟨ι x, LinearMap.apply_mem_domain_domainOperator _ _ hι x⟩,
     smul_sub_domainOperator_apply rfl⟩
 
-/-- On a Hilbert space `H`, if `⟪A x, ι y⟫ = ⟪ι x, A y⟫` for all `x y : D` and `A` is invertible,
-then `LinearMap.domainOperator ι A hι` is self-adjoint. -/
+/-- On a Hilbert space {lean}`H`, if $`\langle A x, \iota y \rangle = \langle \iota x, A y \rangle`
+for all $`x, y : D` and {lean}`A` is invertible, then {name}`LinearMap.domainOperator` applied to ι,
+A and hι is self-adjoint. -/
 theorem isSelfAdjoint_domainOperator_of_isInvertible [CompleteSpace H]
     (hsymm : ∀ x y, ⟪A x, ι y⟫ = ⟪ι x, A y⟫) (h : A.IsInvertible) :
     IsSelfAdjoint (ι.toLinearMap.domainOperator A.toLinearMap hι) :=
@@ -117,8 +126,9 @@ section Normed
 
 variable [NormedAddCommGroup D] [NormedSpace 𝕜 D] {ι A : D →L[𝕜] H} {hι : Injective ι}
 
-/-- If `LinearMap.domainOperator ι A hι` is self-adjoint on a Hilbert space and `D` is complete,
-then the shift `c • ι - A` is invertible at every nonreal scalar `c`. -/
+/-- If {name}`LinearMap.domainOperator` applied to ι, A and hι is self-adjoint on a Hilbert space
+and {lean}`D` is complete, then the shift $`c \cdot \iota - A` is invertible at every nonreal scalar
+{lean}`c`. -/
 theorem isInvertible_smul_sub_of_isSelfAdjoint_domainOperator [CompleteSpace D] [CompleteSpace H]
     (h : IsSelfAdjoint (ι.toLinearMap.domainOperator A.toLinearMap hι)) {c : 𝕜}
     (hc : RCLike.im c ≠ 0) :

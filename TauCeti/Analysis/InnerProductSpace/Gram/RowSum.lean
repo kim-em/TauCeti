@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram row sums and Selberg's inequality
 
-For a finite family `y : ι → E` in an inner product space over `𝕜` (`ℝ` or `ℂ`), write
-`rᵢ = ∑ⱼ ‖⟪yᵢ, yⱼ⟫‖` for the sum of the absolute values of the `i`-th row of the Gram matrix
-`Matrix.gram 𝕜 y`. These row sums control the family as if it were orthogonal: a linear
-combination satisfies `‖∑ᵢ cᵢ yᵢ‖² ≤ ∑ᵢ |cᵢ|² rᵢ`, and Selberg's inequality
-`∑ᵢ |⟪x, yᵢ⟫|² / rᵢ ≤ ‖x‖²` generalizes Bessel's inequality to arbitrary finite families. The
-family may be empty, have repetitions or zero vectors, and be linearly dependent; a zero row
-contributes zero because real division by zero is zero. No completeness or finite dimensionality
-is assumed, and except for the characterization of vanishing row sums the space may be
-seminormed.
+For a finite family $`y : \iota \to E` in an inner product space over $`\mathbb{k}` ($`\mathbb{R}`
+or $`\mathbb{C}`), write $`r_i = \sum_j \|\langle y_i, y_j\rangle\|` for the sum of the absolute
+values of the $`i`-th row of the Gram matrix $`\operatorname{gram}_{\mathbb{k}}(y)`. These row sums
+control the family as if it were orthogonal: a linear combination satisfies
+$`\|\sum_i c_i y_i\|^2 \le \sum_i |c_i|^2 r_i`, and Selberg's inequality
+$`\sum_i |\langle x, y_i\rangle|^2 / r_i \le \|x\|^2` generalizes Bessel's inequality to arbitrary
+finite families. The family may be empty, have repetitions or zero vectors, and be linearly
+dependent; a zero row contributes zero because real division by zero is zero. No completeness or
+finite dimensionality is assumed, and except for the characterization of vanishing row sums the
+space may be seminormed.
 
 Bounding every row sum by a common constant gives the unweighted inequality
-`∑ᵢ |⟪x, yᵢ⟫|² ≤ C ‖x‖²`. In the large sieve the vectors are exponential or character vectors,
-and the off-diagonal Gram entries are the exponential or character sums to be estimated.
+$`\sum_i |\langle x, y_i\rangle|^2 \le C \|x\|^2`. In the large sieve the vectors are exponential or
+character vectors, and the off-diagonal Gram entries are the exponential or character sums to be
+estimated.
 
 ## Main results
 
-* `TauCeti.sum_norm_inner_eq_zero_iff`, `TauCeti.sum_norm_inner_pos_iff`: a Gram row sum
-  vanishes exactly at a zero vector (at a vector of zero norm in a seminormed space:
-  `TauCeti.sum_norm_inner_eq_zero_iff_norm_eq_zero`).
-* `TauCeti.norm_sum_smul_sq_le_sum_norm_sq_mul_sum_norm_inner`: the Gram-row bound
-  `‖∑ᵢ cᵢ yᵢ‖² ≤ ∑ᵢ |cᵢ|² rᵢ`.
-* `TauCeti.norm_sub_sum_smul_sq_le`: Selberg's projection defect bound
-  `‖x - ∑ᵢ (⟪yᵢ, x⟫ / rᵢ) yᵢ‖² ≤ ‖x‖² - ∑ᵢ |⟪x, yᵢ⟫|² / rᵢ`.
-* `TauCeti.sum_norm_inner_sq_div_le_norm_sq`: Selberg's inequality.
-* `TauCeti.sum_norm_inner_sq_le_of_row_le`: the uniform row-sum inequality, with its
-  specializations `TauCeti.sum_norm_inner_sq_le_iSup_mul_norm_sq` (the largest row sum) and
-  `TauCeti.sum_norm_inner_sq_le_of_norm_sq_le_of_sum_erase_le` (diagonal plus off-diagonal bounds).
+* {forward}`TauCeti.sum_norm_inner_eq_zero_iff`, {forward}`TauCeti.sum_norm_inner_pos_iff`: a Gram
+  row sum vanishes exactly at a zero vector (at a vector of zero norm in a seminormed space:
+  {forward}`TauCeti.sum_norm_inner_eq_zero_iff_norm_eq_zero`).
+* {forward}`TauCeti.norm_sum_smul_sq_le_sum_norm_sq_mul_sum_norm_inner`: the Gram-row bound
+  $`\|\sum_i c_i y_i\|^2 \le \sum_i |c_i|^2 r_i`.
+* {forward}`TauCeti.norm_sub_sum_smul_sq_le`: Selberg's projection defect bound
+  $`\|x - \sum_i (\langle y_i, x\rangle / r_i) y_i\|^2 \le \|x\|^2 - \sum_i |\langle x, y_i\rangle|^2 / r_i`.
+* {forward}`TauCeti.sum_norm_inner_sq_div_le_norm_sq`: Selberg's inequality.
+* {forward}`TauCeti.sum_norm_inner_sq_le_of_row_le`: the uniform row-sum inequality, with its
+  specializations {forward}`TauCeti.sum_norm_inner_sq_le_iSup_mul_norm_sq` (the largest row sum) and
+  {forward}`TauCeti.sum_norm_inner_sq_le_of_norm_sq_le_of_sum_erase_le` (diagonal plus off-diagonal
+  bounds).
 
 ## References
 
-* E. Bombieri, *A note on the large sieve*, Acta Arith. 18 (1971), 401–404, Proposition 1 and its
+* E. Bombieri, _A note on the large sieve_, Acta Arith. 18 (1971), 401–404, Proposition 1 and its
   proof, attributed there to A. Selberg. The coefficient displayed after equation (4) divides by
-  the square of the row sum; the argument needs the row sum `rᵢ` itself, which is used here.
+  the square of the row sum; the argument needs the row sum $`r_i` itself, which is used here.
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
   sums*, Ann. of Math. 191 (2020), 355–392, Theorem 7 (the maximal-row form).
 -/
@@ -60,7 +66,7 @@ section Seminormed
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The diagonal Gram entry `‖⟪v, v⟫‖` is the squared norm of `v`. -/
+/-- The diagonal Gram entry {lean}`‖⟪v, v⟫_𝕜‖` is the squared norm of {lean}`v`. -/
 theorem norm_inner_self_eq_norm_sq (v : E) : ‖⟪v, v⟫_𝕜‖ = ‖v‖ ^ 2 := by
   rw [← inner_self_re_eq_norm, inner_self_eq_norm_sq]
 
@@ -70,8 +76,8 @@ theorem norm_sq_le_sum_norm_inner (y : ι → E) (i : ι) :
   (norm_inner_self_eq_norm_sq (y i)).symm.trans_le <|
     single_le_sum (f := fun j ↦ ‖⟪y i, y j⟫_𝕜‖) (fun _ _ ↦ norm_nonneg _) (mem_univ i)
 
-/-- A Gram row sum `∑ j, ‖⟪y i, y j⟫‖` vanishes exactly when `y i` has zero norm. In a normed
-space this is `sum_norm_inner_eq_zero_iff`. -/
+/-- A Gram row sum $`\sum_j \|\langle y(i), y(j)\rangle\|` vanishes exactly when {lean}`y i` has
+zero norm. In a normed space this is {forward}`sum_norm_inner_eq_zero_iff`. -/
 theorem sum_norm_inner_eq_zero_iff_norm_eq_zero (y : ι → E) (i : ι) :
     ∑ j, ‖⟪y i, y j⟫_𝕜‖ = 0 ↔ ‖y i‖ = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ sum_eq_zero fun j _ ↦ by simp [inner_eq_zero_of_left _ h]⟩
@@ -79,9 +85,9 @@ theorem sum_norm_inner_eq_zero_iff_norm_eq_zero (y : ι → E) (i : ι) :
   rw [h] at this
   exact pow_eq_zero_iff two_ne_zero |>.mp (le_antisymm this (sq_nonneg _))
 
-/-- **The Gram-row bound.** The squared norm of a finite linear combination is at most the
-sum of the squared coefficients weighted by the Gram row sums `∑ j, ‖⟪y i, y j⟫‖`. No
-orthogonality is assumed; equality holds for repeated unit vectors with all coefficients `1`. -/
+/-- *The Gram-row bound.* The squared norm of a finite linear combination is at most the sum of the
+squared coefficients weighted by the Gram row sums $`\sum_j \|\langle y(i), y(j)\rangle\|`. No
+orthogonality is assumed; equality holds for repeated unit vectors with all coefficients $`1`. -/
 theorem norm_sum_smul_sq_le_sum_norm_sq_mul_sum_norm_inner (y : ι → E) (c : ι → 𝕜) :
     ‖∑ i, c i • y i‖ ^ 2 ≤ ∑ i, ‖c i‖ ^ 2 * ∑ j, ‖⟪y i, y j⟫_𝕜‖ := by
   set g : ι → ι → ℝ := fun i j ↦ ‖⟪y i, y j⟫_𝕜‖
@@ -108,9 +114,10 @@ theorem norm_sum_smul_sq_le_sum_norm_sq_mul_sum_norm_inner (y : ι → E) (c : �
         simp_rw [← sum_div, sum_add_distrib, hswap, mul_sum]
         ring
 
-/-- **Selberg's projection defect bound.** Projecting `x` onto the family with the coefficients
-`⟪y i, x⟫ / rᵢ`, where `rᵢ = ∑ j, ‖⟪y i, y j⟫‖` is the Gram row sum, leaves a defect of squared
-norm at most `‖x‖² - ∑ i, ‖⟪x, y i⟫‖² / rᵢ`. -/
+/-- *Selberg's projection defect bound.* Projecting {lean}`x` onto the family with the coefficients
+$`\langle y(i), x\rangle / r_i`, where $`r_i = \sum_j \|\langle y(i), y(j)\rangle\|` is the Gram row
+sum, leaves a defect of squared norm at most $`\|x\|^2 - \sum_i \|\langle x, y(i)\rangle\|^2 / r_i`.
+-/
 theorem norm_sub_sum_smul_sq_le (y : ι → E) (x : E) :
     ‖x - ∑ i, (⟪y i, x⟫_𝕜 / ((∑ j, ‖⟪y i, y j⟫_𝕜‖ : ℝ) : 𝕜)) • y i‖ ^ 2 ≤
       ‖x‖ ^ 2 - ∑ i, ‖⟪x, y i⟫_𝕜‖ ^ 2 / ∑ j, ‖⟪y i, y j⟫_𝕜‖ := by
@@ -138,17 +145,18 @@ theorem norm_sub_sum_smul_sq_le (y : ι → E) (x : E) :
   rw [norm_sub_sq (𝕜 := 𝕜), hcross]
   linarith
 
-/-- **Selberg's inequality.** For every finite family `y` and every vector `x`,
-`∑ i, ‖⟪x, y i⟫‖² / rᵢ ≤ ‖x‖²`, where `rᵢ = ∑ j, ‖⟪y i, y j⟫‖` is the Gram row sum. Zero rows
-contribute zero. For an orthonormal family every row sum is one, and this is Bessel's
-inequality. -/
+/-- *Selberg's inequality.* For every finite family {lean}`y` and every vector {lean}`x`,
+$`\sum_i \|\langle x, y(i)\rangle\|^2 / r_i \le \|x\|^2`, where
+$`r_i = \sum_j \|\langle y(i), y(j)\rangle\|` is the Gram row sum. Zero rows contribute zero. For an
+orthonormal family every row sum is one, and this is Bessel's inequality. -/
 theorem sum_norm_inner_sq_div_le_norm_sq (y : ι → E) (x : E) :
     ∑ i, ‖⟪x, y i⟫_𝕜‖ ^ 2 / ∑ j, ‖⟪y i, y j⟫_𝕜‖ ≤ ‖x‖ ^ 2 := by
   linarith [norm_sub_sum_smul_sq_le (𝕜 := 𝕜) y x,
     sq_nonneg ‖x - ∑ i, (⟪y i, x⟫_𝕜 / ((∑ j, ‖⟪y i, y j⟫_𝕜‖ : ℝ) : 𝕜)) • y i‖]
 
-/-- **The uniform Gram-row inequality.** If every Gram row sum `∑ j, ‖⟪y i, y j⟫‖` is at most a
-nonnegative constant `C`, then `∑ i, ‖⟪x, y i⟫‖² ≤ C ‖x‖²`. -/
+/-- *The uniform Gram-row inequality.* If every Gram row sum $`\sum_j \|\langle y(i), y(j)\rangle\|`
+is at most a nonnegative constant {lean}`C`, then
+$`\sum_i \|\langle x, y(i)\rangle\|^2 \le C \|x\|^2`. -/
 theorem sum_norm_inner_sq_le_of_row_le (y : ι → E) (x : E) {C : ℝ} (hC : 0 ≤ C)
     (hrow : ∀ i, ∑ j, ‖⟪y i, y j⟫_𝕜‖ ≤ C) :
     ∑ i, ‖⟪x, y i⟫_𝕜‖ ^ 2 ≤ C * ‖x‖ ^ 2 := by
@@ -164,17 +172,19 @@ theorem sum_norm_inner_sq_le_of_row_le (y : ι → E) (x : E) {C : ℝ} (hC : 0 
     _ = C * ∑ i, ‖⟪x, y i⟫_𝕜‖ ^ 2 / ∑ j, ‖⟪y i, y j⟫_𝕜‖ := (mul_sum ..).symm
     _ ≤ C * ‖x‖ ^ 2 := mul_le_mul_of_nonneg_left (sum_norm_inner_sq_div_le_norm_sq y x) hC
 
-/-- **The maximal-row Gram inequality.** `∑ i, ‖⟪x, y i⟫‖² ≤ (⨆ i, rᵢ) ‖x‖²`, where
-`rᵢ = ∑ j, ‖⟪y i, y j⟫‖` is the Gram row sum. For an empty family both sides are zero. -/
+/-- *The maximal-row Gram inequality.*
+$`\sum_i \|\langle x, y(i)\rangle\|^2 \le (\sup_i r_i) \|x\|^2`, where
+$`r_i = \sum_j \|\langle y(i), y(j)\rangle\|` is the Gram row sum. For an empty family both sides
+are zero. -/
 theorem sum_norm_inner_sq_le_iSup_mul_norm_sq (y : ι → E) (x : E) :
     ∑ i, ‖⟪x, y i⟫_𝕜‖ ^ 2 ≤ (⨆ i, ∑ j, ‖⟪y i, y j⟫_𝕜‖) * ‖x‖ ^ 2 :=
   sum_norm_inner_sq_le_of_row_le y x
     (Real.iSup_nonneg fun i ↦ sum_nonneg fun j _ ↦ norm_nonneg ⟪y i, y j⟫_𝕜)
     fun i ↦ le_ciSup (f := fun i ↦ ∑ j, ‖⟪y i, y j⟫_𝕜‖) (Set.finite_range _).bddAbove i
 
-/-- **The diagonal/off-diagonal Gram inequality.** If `‖y i‖² ≤ D` and the off-diagonal row sum
-`∑_{j ≠ i} ‖⟪y i, y j⟫‖` is at most `O` for every `i`, and `0 ≤ D + O`, then
-`∑ i, ‖⟪x, y i⟫‖² ≤ (D + O) ‖x‖²`. -/
+/-- *The diagonal/off-diagonal Gram inequality.* If $`\|y(i)\|^2 \le D` and the off-diagonal row sum
+$`\sum_{j \ne i} \|\langle y(i), y(j)\rangle\|` is at most {lean}`O` for every $`i`, and
+$`0 \le D + O`, then $`\sum_i \|\langle x, y(i)\rangle\|^2 \le (D + O) \|x\|^2`. -/
 theorem sum_norm_inner_sq_le_of_norm_sq_le_of_sum_erase_le [DecidableEq ι] (y : ι → E) (x : E)
     {D O : ℝ} (hDO : 0 ≤ D + O) (hD : ∀ i, ‖y i‖ ^ 2 ≤ D)
     (hO : ∀ i, ∑ j ∈ univ.erase i, ‖⟪y i, y j⟫_𝕜‖ ≤ O) :
@@ -189,14 +199,14 @@ section Normed
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- A Gram row sum `∑ j, ‖⟪y i, y j⟫‖` vanishes exactly when `y i = 0`. -/
+/-- A Gram row sum $`\sum_j \|\langle y(i), y(j)\rangle\|` vanishes exactly when {lean}`y i = 0`. -/
 @[simp]
 theorem sum_norm_inner_eq_zero_iff (y : ι → E) (i : ι) :
     ∑ j, ‖⟪y i, y j⟫_𝕜‖ = 0 ↔ y i = 0 := by
   rw [sum_norm_inner_eq_zero_iff_norm_eq_zero, norm_eq_zero]
 
-/-- A Gram row sum `∑ j, ‖⟪y i, y j⟫‖` is positive exactly when `y i ≠ 0`, even for a linearly
-dependent family. -/
+/-- A Gram row sum $`\sum_j \|\langle y(i), y(j)\rangle\|` is positive exactly when {lean}`y i ≠ 0`,
+even for a linearly dependent family. -/
 theorem sum_norm_inner_pos_iff (y : ι → E) (i : ι) :
     0 < ∑ j, ‖⟪y i, y j⟫_𝕜‖ ↔ y i ≠ 0 := by
   rw [(sum_nonneg fun j _ ↦ norm_nonneg ⟪y i, y j⟫_𝕜).lt_iff_ne', Ne,

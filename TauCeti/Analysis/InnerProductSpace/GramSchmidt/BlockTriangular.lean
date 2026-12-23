@@ -12,33 +12,45 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Order.Prod.Lex.Basic
 import TauCeti.Analysis.Matrix.LDL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block-triangular Gram–Schmidt orthonormalization for matrices
 
-For an `n × k` matrix `X` over `𝕜 = ℝ` or `ℂ` (`[RCLike 𝕜]`) with linearly independent columns
-(`Function.Injective X.mulVec`) and a column weight `wt : k → α` valued in a preorder `α`,
-normalizing the positive-definite Gram matrix `Xᴴ * X` in a linear order refining `wt` produces an
-invertible `k × k` matrix `b : GL k 𝕜` that is block upper triangular for `wt`
-(`b.val.BlockTriangular wt`, i.e. `b.val i j = 0` whenever `wt j < wt i`) and renders the columns
-of `X * b.val` orthonormal (`(X * b.val)ᴴ * (X * b.val) = 1`).
+For an $`n \times k` matrix $`X` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`
+({forward_lean}`[RCLike 𝕜]`) with linearly independent columns ({name}`Function.Injective` for
+{name}`Matrix.mulVec` of $`X`) and a column weight $`wt : k \to \alpha` valued in a preorder
+$`\alpha`, normalizing the positive-definite Gram matrix $`X^\mathsf{H} X` in a linear order
+refining $`wt` produces an invertible $`k \times k` matrix $`b : \operatorname{GL} k \mathbb{k}`
+that is block upper triangular for $`wt` ({name}`Units.val` of $`b` is
+{name}`Matrix.BlockTriangular` for $`wt`, i.e. $`b_{ij} = 0` whenever
+$`\operatorname{wt}(j) < \operatorname{wt}(i)`) and renders the columns of $`X b` orthonormal
+($`(X b)^\mathsf{H} (X b) = 1`).
 
 ## Main results
 
-* `Matrix.exists_blockTriangular_conjTranspose_mul_self_eq_one_of_injective`: if
-  `X : Matrix n k 𝕜` has injective `X.mulVec` and `wt : k → α` is a column weight into a preorder,
-  there is `b : GL k 𝕜` with `b.val.BlockTriangular wt` and `(X * b.val)ᴴ * (X * b.val) = 1`.
+* {forward}`Matrix.exists_blockTriangular_conjTranspose_mul_self_eq_one_of_injective`: if
+  {forward_lean}`(X : Matrix n k 𝕜)` has injective {name}`Matrix.mulVec` of $`X` and
+  $`wt : k \to \alpha` is a column weight into a preorder, there is
+  $`b : \operatorname{GL} k \mathbb{k}` with {name}`Units.val` of $`b` is
+  {name}`Matrix.BlockTriangular` for $`wt` and $`(X b)^\mathsf{H} (X b) = 1`.
 
 ## Provenance
 
-Adapted from `New.exists_orthonormal_mul` in
-`grh/src/Lib/General/LinearAlgebra/PolarDecomposition.lean`
-(https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/LinearAlgebra/PolarDecomposition.lean)
-of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), which builds on Mathlib's `LDL.lowerInv`
-and `IsWellFounded.wellOrderExtension`. Here the result is generalized from `ℂ` to `[RCLike 𝕜]`,
-from left-invertibility to injectivity of `X.mulVec`, and from a linear order to any `[Preorder α]`,
-using `Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_mul_eq_one` with a lexicographic
-order refinement combining the strict-predecessor count and a `Fin` tie-breaker.
+Adapted from the source's orthonormal-multiplication theorem in
+[grh/src/Lib/General/LinearAlgebra/PolarDecomposition.lean][PolarDecomposition]
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
+PBC), which builds on Mathlib's {name}`LDL.lowerInv` and
+{name (scope := "Mathlib.Order.Extension.Well")}`IsWellFounded.wellOrderExtension`. Here the result
+is generalized from $`\mathbb{C}` to {forward_lean}`[RCLike 𝕜]`, from left-invertibility to
+injectivity of {name}`Matrix.mulVec` of $`X`, and from a linear order to any
+{forward_lean}`[Preorder α]`, using
+{name}`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_mul_eq_one` with a lexicographic
+order refinement combining the strict-predecessor count and a {name}`Fin` tie-breaker.
+
+[PolarDecomposition]: https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/LinearAlgebra/PolarDecomposition.lean
 -/
 
 public section
@@ -49,10 +61,11 @@ open scoped ComplexOrder
 
 variable {𝕜 n k α : Type*} [RCLike 𝕜] [Fintype n] [Fintype k] [DecidableEq k] [Preorder α]
 
-/-- **Block-triangular Gram–Schmidt orthonormalization.** If `X : Matrix n k 𝕜` over `ℝ` or `ℂ` has
-injective `X.mulVec` and `wt : k → α` is a column weight into a preorder, then there is an
-invertible `b : GL k 𝕜`, block upper triangular for `wt`, such that the columns of `X * b.val` are
-orthonormal: `(X * b.val)ᴴ * (X * b.val) = 1`. -/
+/-- *Block-triangular Gram–Schmidt orthonormalization.* If {lean}`X : Matrix n k 𝕜` over
+$`\mathbb{R}` or $`\mathbb{C}` has injective {lean}`X.mulVec` and $`wt : k \to \alpha` is a column
+weight into a preorder, then there is an invertible $`b : \operatorname{GL} k \mathbb{k}`, block
+upper triangular for {lean}`wt`, such that the columns of $`X b` are orthonormal:
+$`(X b)^\mathsf{H} (X b) = 1`. -/
 theorem exists_blockTriangular_conjTranspose_mul_self_eq_one_of_injective (wt : k → α)
     {X : Matrix n k 𝕜} (hX : Function.Injective X.mulVec) :
     ∃ b : GL k 𝕜, b.val.BlockTriangular wt ∧ (X * b.val)ᴴ * (X * b.val) = 1 := by

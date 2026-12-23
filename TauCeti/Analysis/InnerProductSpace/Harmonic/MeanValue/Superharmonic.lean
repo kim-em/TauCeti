@@ -12,34 +12,39 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.MinimumPrinciple
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sphere means of superharmonic functions
 
-Let `s` be superharmonic on `Ω` (`TauCeti.IsSuperharmonicOn`), possibly with poles of value `⊤`,
-and let `closedBall x R ⊆ Ω`. Its means over the spheres about `x`, taken by continuous minorants
-(`TauCeti.sphereMean`), are nonincreasing in the radius on `(0, R]`, bounded by `s x`, and tend to
-`s x` as the radius tends to `0`. In the sign of subharmonic functions `u = -s`, these are the
-nondecreasing sphere means of `u` with limit `u x`.
+Let $`s` be superharmonic on $`\Omega` ({name}`TauCeti.IsSuperharmonicOn`), possibly with poles of
+value {lean}`(⊤ : EReal)`, and let $`\operatorname{closedBall}(x, R) \subseteq \Omega`. Its means
+over the spheres about $`x`, taken by continuous minorants ({name}`TauCeti.sphereMean`), are
+nonincreasing in the radius on $`(0, R]`, bounded by $`s(x)`, and tend to $`s(x)` as the radius
+tends to $`0`. In the sign of subharmonic functions $`u = -s`, these are the nondecreasing sphere
+means of $`u` with limit $`u(x)`.
 
-The comparison uses the Dirichlet problem on the ball. A continuous minorant `φ` of `s` on
-`sphere x R` has a harmonic extension `h` to `ball x R`, continuous up to the sphere. The comparison
-principle for superharmonic functions puts `h` below `s` in the ball, and the mean-value property of
-`h` on the smaller spheres turns this into a comparison of means: the average of `φ` over
-`sphere x R` is `h x`, which is also the average of `h` over every `sphere x r` with `r < R`. The
-limit at the centre comes from lower semicontinuity of `s`.
+The comparison uses the Dirichlet problem on the ball. A continuous minorant $`\varphi` of $`s` on
+$`\operatorname{sphere}(x, R)` has a harmonic extension $`h` to $`\operatorname{ball}(x, R)`,
+continuous up to the sphere. The comparison principle for superharmonic functions puts $`h` below
+$`s` in the ball, and the mean-value property of $`h` on the smaller spheres turns this into a
+comparison of means: the average of $`\varphi` over $`\operatorname{sphere}(x, R)` is $`h(x)`, which
+is also the average of $`h` over every $`\operatorname{sphere}(x, r)` with $`r < R`. The limit at
+the centre comes from lower semicontinuity of $`s`.
 
 ## Main declarations
 
-* `TauCeti.IsSuperharmonicOn.sphereMean_le`: the super-mean-value inequality on spheres.
-* `TauCeti.IsSuperharmonicOn.antitoneOn_sphereMean`: the sphere means are nonincreasing in the
-  radius.
-* `TauCeti.IsSuperharmonicOn.tendsto_sphereMean`: the sphere means tend to the value at the
+* {forward}`TauCeti.IsSuperharmonicOn.sphereMean_le`: the super-mean-value inequality on spheres.
+* {forward}`TauCeti.IsSuperharmonicOn.antitoneOn_sphereMean`: the sphere means are nonincreasing in
+  the radius.
+* {forward}`TauCeti.IsSuperharmonicOn.tendsto_sphereMean`: the sphere means tend to the value at the
   centre.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, Theorem 4.18.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, Theorem 4.18.
 -/
 
 public section
@@ -52,9 +57,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {s : E → EReal} {Ω : Set E} {x : E} {R : ℝ}
 
-/-- A continuous minorant `φ` of a superharmonic function `s` on `sphere x R` has a harmonic
-extension `h` to `ball x R` that lies below `s` in the ball, with `h x` the average of `φ` over the
-sphere. -/
+/-- A continuous minorant {lean}`φ` of a superharmonic function {lean}`s` on {lean}`sphere x R` has
+a harmonic extension $`h` to {lean}`ball x R` that lies below {lean}`s` in the ball, with $`h(x)`
+the average of {lean}`φ` over the sphere. -/
 private theorem IsSuperharmonicOn.exists_harmonicOnNhd_le [Nontrivial E]
     (hs : IsSuperharmonicOn s Ω) (hR : 0 < R) (hsub : closedBall x R ⊆ Ω) {φ : C(E, ℝ)}
     (hφ : ∀ y ∈ sphere x R, (φ y : EReal) ≤ s y) :
@@ -84,16 +89,17 @@ private theorem IsSuperharmonicOn.exists_harmonicOnNhd_le [Nontrivial E]
     rw [average_eq, hφh, hh.integral_toSphere_eq_of_continuousOn hhc hR, smul_smul,
       inv_mul_cancel₀ μ.toSphere_real_univ_pos.ne', one_smul]
 
-/-- **The super-mean-value inequality on spheres.** A superharmonic function dominates its mean
-over every sphere `sphere x R`, `0 < R`, whose closed ball lies in the domain. -/
+/-- *The super-mean-value inequality on spheres.* A superharmonic function dominates its mean
+over every sphere {lean}`sphere x R`, $`0 < R`, whose closed ball lies in the domain. -/
 theorem IsSuperharmonicOn.sphereMean_le [Nontrivial E] (hs : IsSuperharmonicOn s Ω) (hR : 0 < R)
     (hsub : closedBall x R ⊆ Ω) : sphereMean s x R μ ≤ s x :=
   TauCeti.sphereMean_le fun _ hφ ↦ by
     obtain ⟨h, -, hle, havg⟩ := hs.exists_harmonicOnNhd_le (μ := μ) hR hsub hφ
     exact havg ▸ hle x (mem_ball_self hR)
 
-/-- **Monotonicity of the sphere means.** If a superharmonic function `s` has `closedBall x R` in
-its domain, its means over the spheres `sphere x r` are nonincreasing in `r ∈ (0, R]`. -/
+/-- *Monotonicity of the sphere means.* If a superharmonic function {lean}`s` has
+{lean}`closedBall x R` in its domain, its means over the spheres $`\operatorname{sphere}(x, r)` are
+nonincreasing in $`r \in (0, R]`. -/
 theorem IsSuperharmonicOn.antitoneOn_sphereMean (hs : IsSuperharmonicOn s Ω)
     (hsub : closedBall x R ⊆ Ω) : AntitoneOn (fun r ↦ sphereMean s x r μ) (Ioc 0 R) := by
   intro r hr R' hR' hrR'
@@ -116,9 +122,9 @@ theorem IsSuperharmonicOn.antitoneOn_sphereMean (hs : IsSuperharmonicOn s Ω)
     ← (hhr.continuousOn.mono sphere_subset_closedBall).sphereMean_coe_eq_average hr.1.le]
   exact sphereMean_mono fun y hy ↦ hle y (hball (sphere_subset_closedBall hy))
 
-/-- **Limit of the sphere means.** At a point `x` of the interior of its domain, a superharmonic
-function is the limit of its means over the spheres `sphere x r` as `r → 0⁺`, also where it takes
-the value `⊤`. -/
+/-- *Limit of the sphere means.* At a point {lean}`x` of the interior of its domain, a superharmonic
+function is the limit of its means over the spheres $`\operatorname{sphere}(x, r)` as $`r \to 0^+`,
+also where it takes the value {lean}`(⊤ : EReal)`. -/
 theorem IsSuperharmonicOn.tendsto_sphereMean [Nontrivial E] (hs : IsSuperharmonicOn s Ω)
     (hx : Ω ∈ 𝓝 x) : Tendsto (fun r ↦ sphereMean s x r μ) (𝓝[>] 0) (𝓝 (s x)) := by
   have : NeZero μ.toSphere := ⟨μ.toSphere_ne_zero⟩

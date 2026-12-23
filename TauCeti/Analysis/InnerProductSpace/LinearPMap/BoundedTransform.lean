@@ -17,28 +17,34 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.InvSqrtAdd
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Sylvester
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded transform and Baaj–Julg commutator theorem
 
-For a self-adjoint `A : H →ₗ.[ℂ] H`, the **bounded transform**
-`F_A = A (1 + A²)⁻¹/²` (`LinearPMap.boundedTransform`) is a self-adjoint contraction satisfying
-`1 - F_A² = (1 + A²)⁻¹`. When `A` has compact resolvent and `T : H →L[ℂ] H` solves a
-domain-aware Sylvester equation `SylvesterEquation A A T C` (`[A, T] = C` on `D(A)`), `[F_A, T]`
-is compact with `‖[F_A, T]‖ ≤ ‖C‖`.
+For a self-adjoint $`A`, a partially defined $`\mathbb{C}`-linear operator on $`H`,, the *bounded
+transform* $`F_A = A (1 + A^2)^{-1/2}` ({forward}`LinearPMap.boundedTransform`) is a self-adjoint
+contraction satisfying $`1 - F_A^2 = (1 + A^2)^{-1}`. When $`A` has compact resolvent and $`T`, a
+continuous $`\mathbb{C}`-linear operator on $`H`, solves a domain-aware Sylvester equation
+{name}`LinearPMap.SylvesterEquation` for $`A`, $`A`, $`T`, $`C` ($`[A, T] = C` on $`D(A)`),
+$`[F_A, T]` is compact with $`\|[F_A, T]\| \le \|C\|`.
 
 ## Main definitions & results
 
-* `LinearPMap.boundedTransform`, `LinearPMap.boundedTransform_eq_spectralPVM_integral`,
-  `LinearPMap.isSelfAdjoint_boundedTransform`, `LinearPMap.norm_boundedTransform_le_one`,
-  `LinearPMap.one_sub_boundedTransform_mul_self`.
-* `LinearPMap.isCompactOperator_commutator_boundedTransform`,
-  `LinearPMap.norm_commutator_boundedTransform_le`: the Baaj–Julg commutator theorem.
+* {forward}`LinearPMap.boundedTransform`,
+  {forward}`LinearPMap.boundedTransform_eq_spectralPVM_integral`,
+  {forward}`LinearPMap.isSelfAdjoint_boundedTransform`,
+  {forward}`LinearPMap.norm_boundedTransform_le_one`,
+  {forward}`LinearPMap.one_sub_boundedTransform_mul_self`.
+* {forward}`LinearPMap.isCompactOperator_commutator_boundedTransform`,
+  {forward}`LinearPMap.norm_commutator_boundedTransform_le`: the Baaj–Julg commutator theorem.
 
 ## References
 
-* S. Baaj and P. Julg, *C. R. Acad. Sci. Paris Sér. I Math.* 296 (1983), 875–878.
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, §2.
+* S. Baaj and P. Julg, _C. R. Acad. Sci. Paris Sér. I Math._ 296 (1983), 875–878.
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, §2.
 -/
 
 public section
@@ -53,7 +59,7 @@ namespace LinearPMap
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {A : H →ₗ.[ℂ] H}
 
-/-! ### The bounded transform `A (1 + A²)⁻¹/²` -/
+/-! ### The bounded transform $`A (1 + A^2)^{-1/2}` -/
 
 section BoundedTransform
 
@@ -64,15 +70,17 @@ private def boundedTransformSymbol : BoundedBorelFunction ℝ :=
       simpa only [Complex.norm_real, Real.norm_eq_abs, add_comm 1 (t ^ 2)] using
         Real.abs_div_sqrt_sq_add_le_one zero_le_one t⟩
 
-/-- The **bounded transform** (or Woronowicz–Baaj–Julg transform) `F_A = A (1 + A²)⁻¹/²` of a
-self-adjoint operator `A`, defined as the bounded spectral integral of `t ↦ t / √(1 + t²)`. -/
+/-- The *bounded transform* (or Woronowicz–Baaj–Julg transform) $`F_A = A (1 + A^2)^{-1/2}` of a
+self-adjoint operator {lean}`A`, defined as the bounded spectral integral of
+$`t \mapsto t / \sqrt{1 + t^2}`. -/
 def boundedTransform (A : H →ₗ.[ℂ] H) (hA : IsSelfAdjoint A) : H →L[ℂ] H :=
   (A.spectralPVM hA).integral boundedTransformSymbol
 
 variable (hA : IsSelfAdjoint A)
 
-/-- **`F_A` is a spectral integral.** For a self-adjoint operator `A`, `A.boundedTransform hA` is
-the spectral integral of any bounded Borel symbol equal to `t ↦ t / √(1 + t²)`. -/
+/-- *$`F_A` is a spectral integral.* For a self-adjoint operator {lean}`A`,
+{lean}`A.boundedTransform hA` is the spectral integral of any bounded Borel symbol equal to
+$`t \mapsto t / \sqrt{1 + t^2}`. -/
 theorem boundedTransform_eq_spectralPVM_integral (f : BoundedBorelFunction ℝ)
     (hf : ∀ t : ℝ, f t = ((t / Real.sqrt (1 + t ^ 2) : ℝ) : ℂ)) :
     A.boundedTransform hA = (A.spectralPVM hA).integral f := by
@@ -81,8 +89,8 @@ theorem boundedTransform_eq_spectralPVM_integral (f : BoundedBorelFunction ℝ)
   ext t
   simp [boundedTransformSymbol, hf]
 
-/-- In any orthonormal eigenbasis of `A`, the bounded transform acts diagonally by
-`λᵢ / √(1 + λᵢ²)`. -/
+/-- In any orthonormal eigenbasis of {lean}`A`, the bounded transform acts diagonally by
+$`\lambda_i / \sqrt{1 + \lambda_i^2}`. -/
 theorem boundedTransform_eq_diagonal {ι : Type*} (b : HilbertBasis ι ℂ H) {lam : ι → ℝ}
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : ℂ) • b i)
     (m : ℓ^∞(ι, ℂ)) (hm : ∀ i, m i = ((lam i / Real.sqrt (1 + lam i ^ 2) : ℝ) : ℂ)) :
@@ -90,8 +98,8 @@ theorem boundedTransform_eq_diagonal {ι : Type*} (b : HilbertBasis ι ℂ H) {l
   spectralPVM_integral_eq_diagonal hA b hb boundedTransformSymbol m fun i ↦ by
     simpa only [boundedTransformSymbol, BoundedBorelFunction.ofFunction_apply] using hm i
 
-/-- On an eigenvector of `A` with real eigenvalue `r`, the bounded transform multiplies by
-`r / √(1 + r²)`. -/
+/-- On an eigenvector of {lean}`A` with real eigenvalue {lean}`r`, the bounded transform multiplies
+by $`r / \sqrt{1 + r^2}`. -/
 theorem boundedTransform_apply_of_apply_eq_smul (x : A.domain) {r : ℝ}
     (hx : A x = (r : ℂ) • (x : H)) :
     A.boundedTransform hA x = ((r / Real.sqrt (1 + r ^ 2) : ℝ) : ℂ) • (x : H) := by
@@ -110,14 +118,14 @@ theorem isSelfAdjoint_boundedTransform : IsSelfAdjoint (A.boundedTransform hA) :
 theorem star_boundedTransform : star (A.boundedTransform hA) = A.boundedTransform hA :=
   (A.isSelfAdjoint_boundedTransform hA).star_eq
 
-/-- The bounded transform is a contraction: `‖A (1 + A²)⁻¹/²‖ ≤ 1`. -/
+/-- The bounded transform is a contraction: $`\|A (1 + A^2)^{-1/2}\| \le 1`. -/
 theorem norm_boundedTransform_le_one : ‖A.boundedTransform hA‖ ≤ 1 :=
   (A.spectralPVM hA).norm_integral_le zero_le_one fun t ↦ by
     simpa only [boundedTransformSymbol, BoundedBorelFunction.ofFunction_apply,
       Complex.norm_real, Real.norm_eq_abs, add_comm 1 (t ^ 2)] using
       Real.abs_div_sqrt_sq_add_le_one zero_le_one t
 
-/-- **`1 - F_A² = (1 + A²)⁻¹`.** -/
+/-- *$`1 - F_A^2 = (1 + A^2)^{-1}`.* -/
 theorem one_sub_boundedTransform_mul_self :
     1 - A.boundedTransform hA * A.boundedTransform hA = A.invOneAddSq := by
   have hlhs : 1 - A.boundedTransform hA * A.boundedTransform hA =
@@ -131,12 +139,13 @@ theorem one_sub_boundedTransform_mul_self :
     field_simp; ring
   simpa [boundedTransformSymbol] using congrArg Complex.ofReal hid
 
-/-- **`F_A² - 1 = -(1 + A²)⁻¹`.** -/
+/-- *$`F_A^2 - 1 = -(1 + A^2)^{-1}`.* -/
 theorem boundedTransform_mul_self_sub_one :
     A.boundedTransform hA * A.boundedTransform hA - 1 = -A.invOneAddSq := by
   rw [← neg_sub, one_sub_boundedTransform_mul_self]
 
-/-- If `A` has compact resolvent, the defect `F_A² - 1` of the bounded transform is compact. -/
+/-- If {lean}`A` has compact resolvent, the defect $`F_A^2 - 1` of the bounded transform is compact.
+-/
 theorem isCompactOperator_boundedTransform_mul_self_sub_one (h : A.HasCompactResolvent) :
     IsCompactOperator ⇑(A.boundedTransform hA * A.boundedTransform hA - 1) := by
   rw [boundedTransform_mul_self_sub_one, FunLike.coe_neg]
@@ -149,8 +158,8 @@ theorem boundedTransform_conj {H' : Type*} [NormedAddCommGroup H']
       U.conjStarAlgEquiv (A.boundedTransform hA) :=
   spectralPVM_integral_conj hA U boundedTransformSymbol
 
-/-- If `A` has compact resolvent, any bounded operator preserving `D(A)` and anticommuting with `A`
-anticommutes with `F_A`. -/
+/-- If {lean}`A` has compact resolvent, any bounded operator preserving $`D(A)` and anticommuting
+with {lean}`A` anticommutes with $`F_A`. -/
 theorem mul_boundedTransform_of_anticommute (h : A.HasCompactResolvent) {γ : H →L[ℂ] H}
     (hγdom : ∀ x ∈ A.domain, γ x ∈ A.domain)
     (hγA : ∀ x : A.domain, γ (A x) = -A ⟨γ x, hγdom x x.property⟩) :
@@ -380,8 +389,10 @@ private theorem commutator_boundedTransform_eq_integral (h : A.HasCompactResolve
     integral_sub (integrableOn_bjKernel (lam i)) (integrableOn_bjKernel (lam j)),
     integral_bjKernel, Complex.coe_algebraMap]
 
-/-- **Baaj–Julg compactness theorem.** If `A` has compact resolvent and `T`, `C` satisfy the
-domain-aware Sylvester equation `A T - T A = C`, then `[F_A, T]` is a compact operator. -/
+/-- *Baaj–Julg compactness theorem.* If {lean}`A` has compact resolvent and {lean}`T`, {lean}`C`
+satisfy the domain-aware Sylvester equation $`A T - T A = C`, then $`[F_A, T]` is a compact
+operator.
+-/
 theorem isCompactOperator_commutator_boundedTransform (h : A.HasCompactResolvent)
     {T C : H →L[ℂ] H} (hTC : SylvesterEquation A A T C) :
     IsCompactOperator ⇑(A.boundedTransform hA * T - T * A.boundedTransform hA) := by
@@ -396,8 +407,8 @@ theorem isCompactOperator_commutator_boundedTransform (h : A.HasCompactResolvent
   rw [bjIntegrand, ← Complex.coe_smul]
   exact (compactOperator (RingHom.id ℂ) H H).smul_mem _ hcomm
 
-/-- **Baaj–Julg norm estimate.** If `A` has compact resolvent and `T`, `C` satisfy the
-domain-aware Sylvester equation `A T - T A = C`, then `‖[F_A, T]‖ ≤ ‖C‖`. -/
+/-- *Baaj–Julg norm estimate.* If {lean}`A` has compact resolvent and {lean}`T`, {lean}`C` satisfy
+the domain-aware Sylvester equation $`A T - T A = C`, then $`\|[F_A, T]\| \le \|C\|`. -/
 theorem norm_commutator_boundedTransform_le (h : A.HasCompactResolvent)
     {T C : H →L[ℂ] H} (hTC : SylvesterEquation A A T C) :
     ‖A.boundedTransform hA * T - T * A.boundedTransform hA‖ ≤ ‖C‖ := by

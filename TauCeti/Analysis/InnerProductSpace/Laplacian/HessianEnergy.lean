@@ -12,21 +12,28 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Trace
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.GradientEnergy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` norm of the Hessian is the `L²` norm of the Laplacian
+# The $`L^2` norm of the Hessian is the $`L^2` norm of the Laplacian
 
-For a compactly supported `C²` function `φ`, the derivative of the gradient field `u = ∇φ` is the
-Hessian `D²φ`, which is self-adjoint. Its antisymmetric part vanishes, so the gradient-energy
-identity `‖∇u‖²_{L²(μ)} = ½ ‖∇u - (∇u)†‖²_{L²(μ)} + ‖div u‖²_{L²(μ)}` of
-`TauCeti.HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two_add_trace_sq`,
-which holds for an additive Haar measure `μ`, puts all of the energy into the divergence
-`div u = Δφ = tr D²φ`. The Hessian energy uses the pointwise Hilbert–Schmidt norm `‖D²φ‖_HS`.
+For a compactly supported $`C^2` function $`\varphi`, the derivative of the gradient field
+$`u = \nabla\varphi` is the Hessian $`D^2\varphi`, which is self-adjoint. Its antisymmetric part
+vanishes, so the gradient-energy identity
+$`\|\nabla u\|^2_{L^2(\mu)} = \tfrac{1}{2} \|\nabla u - (\nabla u)^\dagger\|^2_{L^2(\mu)} + \|\operatorname{div} u\|^2_{L^2(\mu)}`
+of
+{name}`TauCeti.HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two_add_trace_sq`,
+which holds for an additive Haar measure $`\mu`, puts all of the energy into the divergence
+$`\operatorname{div} u = \Delta\varphi = \operatorname{tr} D^2\varphi`. The Hessian energy uses the
+pointwise Hilbert–Schmidt norm $`\|D^2\varphi\|_{HS}`.
 
 ## Main statements
 
-* `ContDiff.integral_sq_hilbertSchmidtNorm_hessianOperator_eq_integral_laplacian_sq`:
-  for an additive Haar measure `μ`, the classical `L²` identity `∫ ‖D²φ‖_HS² dμ = ∫ (Δφ)² dμ`.
+* {forward}`ContDiff.integral_sq_hilbertSchmidtNorm_hessianOperator_eq_integral_laplacian_sq`: for
+  an additive Haar measure $`\mu`, the classical $`L^2` identity
+  $`\int \|D^2\varphi\|_{HS}^2 \, d\mu = \int (\Delta\varphi)^2 \, d\mu`.
 -/
 
 public section
@@ -39,9 +46,10 @@ namespace ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {φ : E → ℝ}
 
-/-- **The `L²` norm of the Hessian is the `L²` norm of the Laplacian.** For a compactly supported
-`C²` function `φ` and an additive Haar measure `μ`, `∫ ‖D²φ‖_HS² dμ = ∫ (Δφ)² dμ`, with the
-pointwise Hilbert–Schmidt norm of the Hessian. -/
+/-- *The $`L^2` norm of the Hessian is the $`L^2` norm of the Laplacian.* For a compactly supported
+$`C^2` function {lean}`φ` and an additive Haar measure {lean}`μ`,
+$`\int \|D^2\varphi\|_{HS}^2 \, d\mu = \int (\Delta\varphi)^2 \, d\mu`, with the pointwise
+Hilbert–Schmidt norm of the Hessian. -/
 theorem integral_sq_hilbertSchmidtNorm_hessianOperator_eq_integral_laplacian_sq
     (hφ : ContDiff ℝ 2 φ) (hc : HasCompactSupport φ) :
     ∫ x, (hessianOperator φ x).hilbertSchmidtNorm ^ 2 ∂μ = ∫ x, Δ φ x ^ 2 ∂μ := by

@@ -8,24 +8,29 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 import TauCeti.Analysis.InnerProductSpace.OrthonormalSplitting
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff dimension of affine subspaces cut out by inner products
 
-In a real inner product space `E`, the set of solutions `z` of the equations `⟪z - x, v i⟫ = 0`
-for an arbitrary family `v : ι → E` is the translate by `x` of the orthogonal complement of
-`span ℝ (range v)`; a zero vector `v i` imposes no constraint. Translation and the inclusion of a
-subspace are isometries, so when that orthogonal complement is finite-dimensional, the Hausdorff
-dimension of the solution set is its dimension. In a finite-dimensional space, for a linearly
-independent family it is `finrank ℝ E - Nat.card ι`.
+In a real inner product space $`E`, the set of solutions $`z` of the equations
+$`\langle z - x, v(i) \rangle = 0` for an arbitrary family $`v : \iota \to E` is the translate by
+$`x` of the orthogonal complement of $`\operatorname{span}_{\mathbb{R}}(\operatorname{range}(v))`; a
+zero vector $`v(i)` imposes no constraint. Translation and the inclusion of a subspace are
+isometries, so when that orthogonal complement is finite-dimensional, the Hausdorff dimension of the
+solution set is its dimension. In a finite-dimensional space, for a linearly independent family it
+is $`\operatorname{finrank}_{\mathbb{R}}(E) - \operatorname{card}(\iota)`.
 
 ## Main statements
 
-* `TauCeti.dimH_setOf_forall_inner_sub_eq_zero` — the solution set through `x` with normals `v`
-  has Hausdorff dimension `finrank ℝ (span ℝ (range v))ᗮ`;
-* `TauCeti.dimH_setOf_forall_inner_sub_eq_zero_of_linearIndependent` — for a linearly independent
-  family of normals in a finite-dimensional space, the Hausdorff dimension is
-  `finrank ℝ E - Nat.card ι`.
+* {forward}`TauCeti.dimH_setOf_forall_inner_sub_eq_zero` — the solution set through $`x` with
+  normals $`v` has Hausdorff dimension
+  $`\operatorname{finrank}_{\mathbb{R}}((\operatorname{span}_{\mathbb{R}}(\operatorname{range}(v)))^{\perp})`;
+* {forward}`TauCeti.dimH_setOf_forall_inner_sub_eq_zero_of_linearIndependent` — for a linearly
+  independent family of normals in a finite-dimensional space, the Hausdorff dimension is
+  $`\operatorname{finrank}_{\mathbb{R}}(E) - \operatorname{card}(\iota)`.
 -/
 
 public section
@@ -37,9 +42,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The set of solutions `z` of the equations `⟪z - x, v i⟫ = 0` has Hausdorff dimension equal to
-the dimension of the orthogonal complement of the span of the `v i`, provided that complement is
-finite-dimensional. Zero vectors `v i` impose no constraint. -/
+/-- The set of solutions $`z` of the equations $`\langle z - x, v(i) \rangle = 0` has Hausdorff
+dimension equal to the dimension of the orthogonal complement of the span of the $`v(i)`, provided
+that complement is finite-dimensional. Zero vectors $`v(i)` impose no constraint. -/
 theorem dimH_setOf_forall_inner_sub_eq_zero {ι : Type*} (v : ι → E)
     [FiniteDimensional ℝ (Submodule.span ℝ (range v))ᗮ] (x : E) :
     dimH {z : E | ∀ i, ⟪z - x, v i⟫ = 0} =
@@ -60,8 +65,9 @@ theorem dimH_setOf_forall_inner_sub_eq_zero {ι : Type*} (v : ι → E)
       exact Submodule.mem_orthogonal_span_range_iff.1 w.property i
   rw [hrange, ← image_univ, hf.dimH_image, Real.dimH_univ_eq_finrank]
 
-/-- In a finite-dimensional space, the set of solutions `z` of the equations `⟪z - x, v i⟫ = 0`
-for a linearly independent family `v` has Hausdorff dimension `finrank ℝ E - Nat.card ι`. -/
+/-- In a finite-dimensional space, the set of solutions $`z` of the equations
+$`\langle z - x, v(i) \rangle = 0` for a linearly independent family {lean}`v` has Hausdorff
+dimension {lean}`finrank ℝ E - Nat.card ι`. -/
 theorem dimH_setOf_forall_inner_sub_eq_zero_of_linearIndependent [FiniteDimensional ℝ E]
     {ι : Type*} {v : ι → E} (hv : LinearIndependent ℝ v) (x : E) :
     dimH {z : E | ∀ i, ⟪z - x, v i⟫ = 0} = ((finrank ℝ E - Nat.card ι : ℕ) : ℝ≥0∞) := by

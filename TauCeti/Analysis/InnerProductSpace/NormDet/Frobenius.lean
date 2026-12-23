@@ -8,26 +8,33 @@ module
 public import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Frobenius bound for the norm determinant
 
-For a real or complex linear map `A` with source of finite dimension `d` and arbitrary target,
-`LinearMap.normDet_le_frobenius_div_sqrt_pow` bounds the norm determinant by `(‖A‖_F / √d)ᵈ`,
-where `‖A‖_F` is the Frobenius norm. If `d = 0`, both sides equal one.
+For a real or complex linear map $`A` with source of finite dimension $`d` and arbitrary target,
+{forward}`LinearMap.normDet_le_frobenius_div_sqrt_pow` bounds the norm determinant by
+$`(\|A\|_F / \sqrt{d})^d`, where $`\|A\|_F` is the Frobenius norm. If $`d = 0`, both sides equal
+one.
 
-Over `ℝ`, `A.normDet` is the factor by which `A` scales `d`-dimensional volume. Over `ℂ`,
-it is the norm of the induced map on the `d`th complex exterior power. The factor for
-`2d`-dimensional real volume is then `A.normDet ^ 2`.
+Over $`\mathbb{R}`,
+{name (scope := "Mathlib.Analysis.InnerProductSpace.NormDet")}`LinearMap.normDet` of $`A` is the
+factor by which $`A` scales $`d`-dimensional volume. Over $`\mathbb{C}`, it is the norm of the
+induced map on the $`d`th complex exterior power. The factor for $`2d`-dimensional real volume is
+then the square of {name (scope := "Mathlib.Analysis.InnerProductSpace.NormDet")}`LinearMap.normDet`
+of $`A`.
 -/
 
 public section
 
 open Module TauCeti.UnitarilyInvariantSeminorm
 
-/-- For a map with source of dimension `d`, the norm determinant is at most `(‖A‖_F / √d)ᵈ`.
-Apply Hadamard's inequality to an orthonormal basis and bound the geometric mean of the
-lengths of its images by their root mean square. -/
+/-- For a map with source of dimension $`d`, the norm determinant is at most
+$`(\|A\|_F / \sqrt{d})^d`. Apply Hadamard's inequality to an orthonormal basis and bound the
+geometric mean of the lengths of its images by their root mean square. -/
 theorem LinearMap.normDet_le_frobenius_div_sqrt_pow {𝕜 E F : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] (A : E →ₗ[𝕜] F) :

@@ -15,86 +15,99 @@ import TauCeti.Analysis.Normed.Module.Ball.Radial.Extension
 import TauCeti.Data.Set.InjOnUnion
 import TauCeti.Order.Interval.Set.ProjIcc
 import TauCeti.Topology.ContinuousMap.Glue.ClosedEmbeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed hemispheres of a unit sphere
 
-For a unit vector `p` of a real inner product space `E`, the closed hemisphere
-`{x ∈ S | 0 ≤ ⟪x, p⟫}` of the unit sphere `S` of `E` is homeomorphic to the closed unit ball of
-the hyperplane `(ℝ ∙ p)ᗮ`. The homeomorphism removes the component of `x` along `p`; its inverse
-lifts a point `y` of the ball to `y + √(1 - ‖y‖²) • p`.
+For a unit vector $`p` of a real inner product space $`E`, the closed hemisphere
+$`\{x \in S \mid 0 \le \langle x, p \rangle\}` of the unit sphere $`S` of $`E` is homeomorphic to
+the closed unit ball of the hyperplane $`(\mathbb{R} \cdot p)^\perp`. The homeomorphism removes the
+component of $`x` along $`p`; its inverse lifts a point $`y` of the ball to
+$`y + \sqrt{1 - \|y\|^2} \cdot p`.
 
-The closed hemispheres around `p` and `-p` cover the sphere and meet in the equator, the unit
-sphere of `(ℝ ∙ p)ᗮ`, included in `S` by `TauCeti.equatorInclusion (p : E)`. Closed hemispheres
-are the discs out of which the sphere is built in the inductive computations of the homology
-of the complement of an embedded sphere.
+The closed hemispheres around $`p` and $`-p` cover the sphere and meet in the equator, the unit
+sphere of $`(\mathbb{R} \cdot p)^\perp`, included in $`S` by {forward}`TauCeti.equatorInclusion`
+applied to $`p` as a vector of $`E`. Closed hemispheres are the discs out of which the sphere is
+built in the inductive computations of the homology of the complement of an embedded sphere.
 
-Conversely, a space covered by two closed discs which meet exactly along their boundary spheres is
-a sphere, whatever the homeomorphism by which the boundary spheres are matched: the first disc is
-sent onto the closed hemisphere around `p`, and the second onto the closed hemisphere around `-p`
-after the radial extension of the matching homeomorphism (`Homeomorph.radialExtension`). This is
-how a manifold built from two discs, such as one carrying a Morse function with exactly two
-critical points, is recognized as a sphere.
+Conversely, a space covered by two closed discs which meet exactly along their boundary spheres is a
+sphere, whatever the homeomorphism by which the boundary spheres are matched: the first disc is sent
+onto the closed hemisphere around $`p`, and the second onto the closed hemisphere around $`-p` after
+the radial extension of the matching homeomorphism ({name}`Homeomorph.radialExtension`). This is how
+a manifold built from two discs, such as one carrying a Morse function with exactly two critical
+points, is recognized as a sphere.
 
-When the equator is nonempty, every point of the unit sphere is `√(1 - t²) • u + t • p` for a
-point `u` of the equator and a height `t ∈ [-1, 1]`, and this latitude parametrization is injective
-off the poles `p` and `-p` (`TauCeti.latitude`). The equator is empty when `E` has dimension one,
-and then the latitude map reaches no point.
+When the equator is nonempty, every point of the unit sphere is
+$`\sqrt{1 - t^2} \cdot u + t \cdot p` for a point $`u` of the equator and a height $`t \in [-1, 1]`,
+and this latitude parametrization is injective off the poles $`p` and $`-p`
+({forward}`TauCeti.latitude`). The equator is empty when $`E` has dimension one, and then the
+latitude map reaches no point.
 
-More generally, for `-1 < c < 1` the closed cap `{x | c ≤ ⟪x, p⟫}` is a disc
-(`TauCeti.sphericalCapHomeomorph`), by a homeomorphism adapted to the latitude parametrization: the
-point at height `t` over `u` goes to `√((1 - t) / (1 - c)) • u`, so the meridian arcs of the cap
-become the radii of the ball. Below the equator the orthogonal projection is not injective on the
-cap, so this rescaling replaces it. Such caps are the compactified descending sets of the poles of
-functions of the height on the sphere.
+More generally, for $`-1 < c < 1` the closed cap $`\{x \mid c \le \langle x, p \rangle\}` is a disc
+({forward}`TauCeti.sphericalCapHomeomorph`), by a homeomorphism adapted to the latitude
+parametrization: the point at height $`t` over $`u` goes to $`\sqrt{(1 - t) / (1 - c)} \cdot u`, so
+the meridian arcs of the cap become the radii of the ball. Below the equator the orthogonal
+projection is not injective on the cap, so this rescaling replaces it. Such caps are the
+compactified descending sets of the poles of functions of the height on the sphere.
 
 ## Main definitions
 
-* `TauCeti.hemisphereHomeomorph p`: the closed hemisphere around `p` is homeomorphic to the closed
-  unit ball of `(ℝ ∙ p)ᗮ`.
-* `TauCeti.equatorInclusion p`: for any vector `p` and radius `r`, the inclusion of the sphere
-  of radius `r` in `(ℝ ∙ p)ᗮ` into the sphere of radius `r` in `E`.
-* `TauCeti.latitude p u t`: the point `√(1 - t²) • u + t • p` of the unit sphere at height `t`
-  over the point `u` of the equator, with `t` clamped to `[-1, 1]`.
-* `TauCeti.latitudeHomeomorphComplPair p`: `TauCeti.latitude p` as a homeomorphism from
-  `S((ℝ ∙ p)ᗮ) × (-1, 1)` onto the complement of `{p, -p}` in `S(E)`.
-* `TauCeti.latitudeHomeomorphParallel p ht`: for `t ∈ (-1, 1)`, `TauCeti.latitude p · t` as a
-  homeomorphism from `S((ℝ ∙ p)ᗮ)` onto the parallel `{z | ⟪z, p⟫ = t}` of `S(E)`.
-* `TauCeti.sphericalCapHomeomorph p hc`: for `c ∈ (-1, 1)`, the closed cap `{x | c ≤ ⟪x, p⟫}` is
-  homeomorphic to the closed unit ball of `(ℝ ∙ p)ᗮ`, by a homeomorphism carrying the meridian
-  arcs of the cap onto the radii of the ball.
+* {forward}`TauCeti.hemisphereHomeomorph` $`p`: the closed hemisphere around $`p` is homeomorphic to
+  the closed unit ball of $`(\mathbb{R} \cdot p)^\perp`.
+* {forward}`TauCeti.equatorInclusion` $`p`: for any vector $`p` and radius $`r`, the inclusion of
+  the sphere of radius $`r` in $`(\mathbb{R} \cdot p)^\perp` into the sphere of radius $`r` in $`E`.
+* {forward}`TauCeti.latitude` applied to $`p`, $`u`, $`t`: the point
+  $`\sqrt{1 - t^2} \cdot u + t \cdot p` of the unit sphere at height $`t` over the point $`u` of the
+  equator, with $`t` clamped to $`[-1, 1]`.
+* {forward}`TauCeti.latitudeHomeomorphComplPair` $`p`: {forward}`TauCeti.latitude` at $`p` as a
+  homeomorphism from $`S((\mathbb{R} \cdot p)^\perp) \times (-1, 1)` onto the complement of
+  $`\{p, -p\}` in $`S(E)`.
+* {forward}`TauCeti.latitudeHomeomorphParallel` applied to $`p` and $`ht`: for $`t \in (-1, 1)`,
+  {forward}`TauCeti.latitude` at $`p` with the height $`t` fixed as a homeomorphism from
+  $`S((\mathbb{R} \cdot p)^\perp)` onto the parallel $`\{z \mid \langle z, p \rangle = t\}` of
+  $`S(E)`.
+* {forward}`TauCeti.sphericalCapHomeomorph` applied to $`p` and $`hc`: for $`c \in (-1, 1)`, the
+  closed cap $`\{x \mid c \le \langle x, p \rangle\}` is homeomorphic to the closed unit ball of
+  $`(\mathbb{R} \cdot p)^\perp`, by a homeomorphism carrying the meridian arcs of the cap onto the
+  radii of the ball.
 
 ## Main results
 
-* `TauCeti.coe_hemisphereHomeomorph_apply` and `TauCeti.coe_hemisphereHomeomorph_symm_apply`:
-  the formulas for the homeomorphism and its inverse.
-* `TauCeti.norm_hemisphereHomeomorph_apply_eq_one_iff`: the homeomorphism carries exactly the
-  equator onto the boundary sphere of the ball.
-* `TauCeti.frontier_setOf_inner_nonneg`: the equator is the frontier of each closed hemisphere.
-* `TauCeti.closure_setOf_inner_pos`: the closed hemisphere is the closure of the open one.
-* `TauCeti.range_equatorInclusion`: the equator is the intersection of the closed hemispheres
-  around `p` and `-p`.
-* `TauCeti.isometry_equatorInclusion`: the equator inclusion preserves distances.
-* `TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`: two closed discs glued along their
-  boundary spheres form a sphere.
-* `TauCeti.exists_homeomorph_sphere_of_union_closedBall_orthogonal`: the gluing homeomorphism
-  identifies both discs with the standard closed hemispheres, preserving the first disc's
-  coordinates.
-* `TauCeti.exists_latitude_eq` and `TauCeti.eq_and_eq_of_latitude_eq`: the latitude map is
-  surjective when the equator is nonempty, and injective off the poles.
-* `TauCeti.sphericalCapHomeomorph_apply_of_eq_latitude`: `TauCeti.sphericalCapHomeomorph p hc`
-  sends the point at height `t` of the meridian through `u` to `√((1 - t) / (1 - c)) • u`.
-* `TauCeti.norm_sphericalCapHomeomorph_apply_eq_one_iff`,
-  `TauCeti.norm_sphericalCapHomeomorph_apply_lt_one_iff`: it carries the boundary parallel onto
-  the boundary sphere and the open cap onto the open ball.
-* `TauCeti.coe_latitudeHomeomorphComplPair_apply`,
-  `TauCeti.coe_fst_latitudeHomeomorphComplPair_symm_apply`, and
-  `TauCeti.coe_snd_latitudeHomeomorphComplPair_symm_apply`: the formulas for
-  `TauCeti.latitudeHomeomorphComplPair` and its inverse.
+* {forward}`TauCeti.coe_hemisphereHomeomorph_apply` and
+  {forward}`TauCeti.coe_hemisphereHomeomorph_symm_apply`: the formulas for the homeomorphism and its
+  inverse.
+* {forward}`TauCeti.norm_hemisphereHomeomorph_apply_eq_one_iff`: the homeomorphism carries exactly
+  the equator onto the boundary sphere of the ball.
+* {forward}`TauCeti.frontier_setOf_inner_nonneg`: the equator is the frontier of each closed
+  hemisphere.
+* {forward}`TauCeti.closure_setOf_inner_pos`: the closed hemisphere is the closure of the open one.
+* {forward}`TauCeti.range_equatorInclusion`: the equator is the intersection of the closed
+  hemispheres around $`p` and $`-p`.
+* {forward}`TauCeti.isometry_equatorInclusion`: the equator inclusion preserves distances.
+* {forward}`TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`: two closed discs glued along
+  their boundary spheres form a sphere.
+* {forward}`TauCeti.exists_homeomorph_sphere_of_union_closedBall_orthogonal`: the gluing
+  homeomorphism identifies both discs with the standard closed hemispheres, preserving the first
+  disc's coordinates.
+* {forward}`TauCeti.exists_latitude_eq` and {forward}`TauCeti.eq_and_eq_of_latitude_eq`: the
+  latitude map is surjective when the equator is nonempty, and injective off the poles.
+* {forward}`TauCeti.sphericalCapHomeomorph_apply_of_eq_latitude`:
+  {forward}`TauCeti.sphericalCapHomeomorph` applied to $`p` and $`hc` sends the point at height $`t`
+  of the meridian through $`u` to $`\sqrt{(1 - t) / (1 - c)} \cdot u`.
+* {forward}`TauCeti.norm_sphericalCapHomeomorph_apply_eq_one_iff`,
+  {forward}`TauCeti.norm_sphericalCapHomeomorph_apply_lt_one_iff`: it carries the boundary parallel
+  onto the boundary sphere and the open cap onto the open ball.
+* {forward}`TauCeti.coe_latitudeHomeomorphComplPair_apply`,
+  {forward}`TauCeti.coe_fst_latitudeHomeomorphComplPair_symm_apply`, and
+  {forward}`TauCeti.coe_snd_latitudeHomeomorphComplPair_symm_apply`: the formulas for
+  {forward}`TauCeti.latitudeHomeomorphComplPair` and its inverse.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   proof of Theorem 4.1, for the gluing of two discs along their boundary spheres.
 -/
 
@@ -113,8 +126,8 @@ section Hemisphere
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p : sphere (0 : E) 1)
 
-/-- Removing from a point of the unit sphere its component along a unit vector `p` gives a vector
-orthogonal to `p` of norm at most one. -/
+/-- Removing from a point of the unit sphere its component along a unit vector {lean}`p` gives a
+vector orthogonal to {lean}`p` of norm at most one. -/
 private lemma sub_inner_smul_mem_closedBall (x : sphere (0 : E) 1) :
     (x : E) - ⟪(x : E), (p : E)⟫ • (p : E) ∈ (ℝ ∙ (p : E))ᗮ ∧
       ‖(x : E) - ⟪(x : E), (p : E)⟫ • (p : E)‖ ^ 2 = 1 - ⟪(x : E), (p : E)⟫ ^ 2 := by
@@ -123,15 +136,17 @@ private lemma sub_inner_smul_mem_closedBall (x : sphere (0 : E) 1) :
   · simp [norm_sub_sq_real, real_inner_smul_right, norm_smul]
     ring
 
-/-- A vector `y` orthogonal to `p`, lifted by `t` in the direction of `p`, lands on the unit
-sphere when `‖y‖² + t² = 1`. -/
+/-- A vector {lean}`y` orthogonal to {lean}`p`, lifted by {lean}`t` in the direction of {lean}`p`,
+lands on the unit sphere when $`\|y\|^2 + t^2 = 1`. -/
 private lemma norm_add_smul_eq_one {y : E} (hy : y ∈ (ℝ ∙ (p : E))ᗮ) {t : ℝ}
     (h : ‖y‖ ^ 2 + t ^ 2 = 1) : ‖y + t • (p : E)‖ = 1 := by
   rw [← pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero]
   exact (norm_add_smul_sq (p : E) (norm_eq_of_mem_sphere p) ⟨y, hy⟩ t).trans h
 
-/-- Lifting a point `y` of the closed unit ball of `(ℝ ∙ p)ᗮ` by `√(1 - ‖y‖²)` in the direction
-of `p` lands on the unit sphere, with inner product `√(1 - ‖y‖²)` against `p`. -/
+/-- Lifting a point {lean}`y` of the closed unit ball of $`(\mathbb{R} \cdot p)^\perp` by
+$`\sqrt{1 - \|y\|^2}` in the direction of {lean}`p` lands on the unit sphere, with inner product
+$`\sqrt{1 - \|y\|^2}` against {lean}`p`.
+-/
 private lemma add_sqrt_smul_mem_sphere (y : closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     ‖((y : (ℝ ∙ (p : E))ᗮ) : E) + √(1 - ‖(y : (ℝ ∙ (p : E))ᗮ)‖ ^ 2) • (p : E)‖ = 1 ∧
       ⟪((y : (ℝ ∙ (p : E))ᗮ) : E) + √(1 - ‖(y : (ℝ ∙ (p : E))ᗮ)‖ ^ 2) • (p : E), (p : E)⟫ =
@@ -145,11 +160,12 @@ private lemma add_sqrt_smul_mem_sphere (y : closedBall (0 : (ℝ ∙ (p : E))ᗮ
   rw [Submodule.norm_coe, Real.sq_sqrt (by linarith)]
   ring
 
-/-- **The closed hemisphere around `p` is a disc.** For a point `p` of the unit sphere of a real
-inner product space `E`, the closed hemisphere `{x | 0 ≤ ⟪x, p⟫}` of the unit sphere is
-homeomorphic to the closed unit ball of the orthogonal complement `(ℝ ∙ p)ᗮ`. The homeomorphism
-sends `x` to `x - ⟪x, p⟫ • p` (`TauCeti.coe_hemisphereHomeomorph_apply`), and its inverse sends `y`
-to `y + √(1 - ‖y‖²) • p` (`TauCeti.coe_hemisphereHomeomorph_symm_apply`). -/
+/-- *The closed hemisphere around {lean}`p` is a disc.* For a point {lean}`p` of the unit sphere of
+a real inner product space {lean}`E`, the closed hemisphere $`\{x \mid 0 \le \langle x, p \rangle\}`
+of the unit sphere is homeomorphic to the closed unit ball of the orthogonal complement
+$`(\mathbb{R} \cdot p)^\perp`. The homeomorphism sends $`x` to $`x - \langle x, p \rangle \cdot p`
+({forward}`TauCeti.coe_hemisphereHomeomorph_apply`), and its inverse sends $`y` to
+$`y + \sqrt{1 - \|y\|^2} \cdot p` ({forward}`TauCeti.coe_hemisphereHomeomorph_symm_apply`). -/
 def hemisphereHomeomorph :
     {x : sphere (0 : E) 1 // 0 ≤ ⟪(x : E), (p : E)⟫} ≃ₜ closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1 where
   toFun x := ⟨⟨_, (sub_inner_smul_mem_closedBall p x).1⟩, mem_closedBall_zero_iff.2 <|
@@ -169,23 +185,24 @@ def hemisphereHomeomorph :
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- `TauCeti.hemisphereHomeomorph p` removes the component along `p`. -/
+/-- {lean}`TauCeti.hemisphereHomeomorph p` removes the component along {lean}`p`. -/
 @[simp]
 theorem coe_hemisphereHomeomorph_apply (x : {x : sphere (0 : E) 1 // 0 ≤ ⟪(x : E), (p : E)⟫}) :
     ((hemisphereHomeomorph p x : (ℝ ∙ (p : E))ᗮ) : E) =
       ((x : sphere (0 : E) 1) : E) - ⟪((x : sphere (0 : E) 1) : E), (p : E)⟫ • (p : E) :=
   (rfl)
 
-/-- The inverse of `TauCeti.hemisphereHomeomorph p` lifts a point `y` of the closed unit ball of
-`(ℝ ∙ p)ᗮ` to `y + √(1 - ‖y‖²) • p`. -/
+/-- The inverse of {lean}`TauCeti.hemisphereHomeomorph p` lifts a point {lean}`y` of the closed unit
+ball of $`(\mathbb{R} \cdot p)^\perp` to $`y + \sqrt{1 - \|y\|^2} \cdot p`. -/
 @[simp]
 theorem coe_hemisphereHomeomorph_symm_apply (y : closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     (((hemisphereHomeomorph p).symm y : sphere (0 : E) 1) : E) =
       ((y : (ℝ ∙ (p : E))ᗮ) : E) + √(1 - ‖(y : (ℝ ∙ (p : E))ᗮ)‖ ^ 2) • (p : E) :=
   (rfl)
 
-/-- `TauCeti.hemisphereHomeomorph p` sends a point of the closed hemisphere to the boundary sphere
-of the ball exactly when the point lies on the equator, that is, is orthogonal to `p`. -/
+/-- {lean}`TauCeti.hemisphereHomeomorph p` sends a point of the closed hemisphere to the boundary
+sphere of the ball exactly when the point lies on the equator, that is, is orthogonal to {lean}`p`.
+-/
 theorem norm_hemisphereHomeomorph_apply_eq_one_iff
     (x : {x : sphere (0 : E) 1 // 0 ≤ ⟪(x : E), (p : E)⟫}) :
     ‖(hemisphereHomeomorph p x : (ℝ ∙ (p : E))ᗮ)‖ = 1 ↔
@@ -200,13 +217,13 @@ section Equator
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p : E) {r : ℝ}
 
-/-- The inclusion of the equator, the sphere of radius `r` in `(ℝ ∙ p)ᗮ`, into the sphere of
-radius `r` in `E`. The vector `p` need not be a unit vector. -/
+/-- The inclusion of the equator, the sphere of radius {lean}`r` in {lean}`(ℝ ∙ p)ᗮ`, into the
+sphere of radius {lean}`r` in {lean}`E`. The vector {lean}`p` need not be a unit vector. -/
 def equatorInclusion : sphere (0 : (ℝ ∙ p)ᗮ) r → sphere (0 : E) r :=
   fun y ↦ ⟨((y : (ℝ ∙ p)ᗮ) : E), mem_sphere_zero_iff_norm.2
     ((Submodule.norm_coe _).trans (norm_eq_of_mem_sphere y))⟩
 
-/-- `TauCeti.equatorInclusion p` is the inclusion of `(ℝ ∙ p)ᗮ` into `E`. -/
+/-- {lean}`TauCeti.equatorInclusion p` is the inclusion of {lean}`(ℝ ∙ p)ᗮ` into {lean}`E`. -/
 @[simp]
 theorem coe_equatorInclusion_apply (y : sphere (0 : (ℝ ∙ p)ᗮ) r) :
     (equatorInclusion p y : E) = ((y : (ℝ ∙ p)ᗮ) : E) :=
@@ -221,8 +238,8 @@ theorem isometry_equatorInclusion : Isometry (equatorInclusion (r := r) p) :=
 theorem continuous_equatorInclusion : Continuous (equatorInclusion (r := r) p) :=
   (isometry_equatorInclusion p).continuous
 
-/-- The equator is the set of points of the sphere orthogonal to `p`, the intersection of the two
-closed hemispheres around `p` and `-p`. -/
+/-- The equator is the set of points of the sphere orthogonal to {lean}`p`, the intersection of the
+two closed hemispheres around {lean}`p` and $`-p`. -/
 theorem range_equatorInclusion :
     range (equatorInclusion p) = {x : sphere (0 : E) r | 0 ≤ ⟪(x : E), p⟫} ∩
       {x : sphere (0 : E) r | 0 ≤ ⟪(x : E), -p⟫} := by
@@ -244,9 +261,9 @@ variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p : sphere (0 : E) 1)
 
 section Latitude
 
-/-- The point of the unit sphere at height `t` over a point `u` of the equator orthogonal to `p`,
-`√(1 - t²) • u + t • p`, with `t` clamped to `[-1, 1]`: the pole `p` for `t ≥ 1` and `-p` for
-`t ≤ -1`. -/
+/-- The point of the unit sphere at height {lean}`t` over a point {lean}`u` of the equator
+orthogonal to {lean}`p`, $`\sqrt{1 - t^2} \cdot u + t \cdot p`, with {lean}`t` clamped to
+$`[-1, 1]`: the pole {lean}`p` for $`t \ge 1` and $`-p` for $`t \le -1`. -/
 def latitude (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (t : ℝ) : sphere (0 : E) 1 :=
   ⟨√(1 - (projIcc (-1 : ℝ) 1 (by norm_num) t : ℝ) ^ 2) • ((u : (ℝ ∙ (p : E))ᗮ) : E) +
       (projIcc (-1 : ℝ) 1 (by norm_num) t : ℝ) • (p : E), by
@@ -265,19 +282,19 @@ theorem continuous_latitude {X : Type*} [TopologicalSpace X]
   refine Continuous.subtype_mk ?_ _
   fun_prop
 
-/-- For `t ∈ [-1, 1]`, the latitude map is `√(1 - t²) • u + t • p`. -/
+/-- For $`t \in [-1, 1]`, the latitude map is $`\sqrt{1 - t^2} \cdot u + t \cdot p`. -/
 theorem coe_latitude_of_mem (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) {t : ℝ}
     (ht : t ∈ Icc (-1 : ℝ) 1) :
     (latitude p u t : E) = √(1 - t ^ 2) • ((u : (ℝ ∙ (p : E))ᗮ) : E) + t • (p : E) := by
   simp [latitude, projIcc_of_mem _ ht]
 
-/-- For `t ≥ 1`, the latitude map is the pole `p`. -/
+/-- For $`t \ge 1`, the latitude map is the pole {lean}`p`. -/
 theorem latitude_of_one_le (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) {t : ℝ} (ht : 1 ≤ t) :
     latitude p u t = p := by
   ext1
   simp [latitude, projIcc_of_right_le _ ht]
 
-/-- For `t ≤ -1`, the latitude map is the pole `-p`. -/
+/-- For $`t \le -1`, the latitude map is the pole $`-p`. -/
 theorem latitude_of_le_neg_one (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) {t : ℝ}
     (ht : t ≤ -1) : latitude p u t = -p := by
   ext1
@@ -291,7 +308,7 @@ theorem inner_latitude (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (t : ℝ) :
     Submodule.mem_orthogonal_singleton_iff_inner_left.1 (u : (ℝ ∙ (p : E))ᗮ).property
   simp [latitude, inner_add_left, inner_smul_left, hu]
 
-/-- The latitude map hits the equator exactly at height `0`. -/
+/-- The latitude map hits the equator exactly at height $`0`. -/
 theorem inner_latitude_eq_zero_iff (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (t : ℝ) :
     ⟪(latitude p u t : E), (p : E)⟫ = 0 ↔ t = 0 := by
   rw [inner_latitude]
@@ -299,7 +316,7 @@ theorem inner_latitude_eq_zero_iff (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (t 
   rintro rfl
   rw [projIcc_of_mem _ ⟨by norm_num, by norm_num⟩]
 
-/-- The latitude map hits a pole exactly when the parameter lies outside `(-1, 1)`. -/
+/-- The latitude map hits a pole exactly when the parameter lies outside $`(-1, 1)`. -/
 theorem latitude_mem_pair_iff (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (t : ℝ) :
     latitude p u t ∈ ({p, -p} : Set (sphere (0 : E) 1)) ↔ t ∉ Ioo (-1 : ℝ) 1 := by
   refine ⟨fun h ht ↦ ?_, fun ht ↦ ?_⟩
@@ -327,7 +344,7 @@ theorem eq_and_eq_of_latitude_eq {u u' : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1} {t
   exact Subtype.ext (Subtype.ext (smul_right_injective E hpos.ne' h₂))
 
 /-- If the equator is nonempty, every point of the unit sphere is a point of the latitude map with
-parameter in `[-1, 1]`; the poles are reached over the given point `u₀` of the equator. -/
+parameter in $`[-1, 1]`; the poles are reached over the given point {lean}`u₀` of the equator. -/
 theorem exists_latitude_eq (u₀ : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (z : sphere (0 : E) 1) :
     ∃ u t, t ∈ Icc (-1 : ℝ) 1 ∧ latitude p u t = z := by
   classical
@@ -349,7 +366,7 @@ theorem exists_latitude_eq (u₀ : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (z : sph
   rw [coe_latitude_of_mem p u hs, ← hwn', ← Submodule.coe_smul, hu, Submodule.coe_mk,
     sub_add_cancel]
 
-/-- The frontier of the closed hemisphere around `p` in the unit sphere is the equator. -/
+/-- The frontier of the closed hemisphere around {lean}`p` in the unit sphere is the equator. -/
 theorem frontier_setOf_inner_nonneg :
     frontier {x : sphere (0 : E) 1 | 0 ≤ ⟪(x : E), (p : E)⟫} =
       range (equatorInclusion (p : E)) := by
@@ -368,7 +385,8 @@ theorem frontier_setOf_inner_nonneg :
       (continuous_latitude p continuous_const continuous_id) (by simp) fun t (ht : t < 0) ↦ ?_⟩
     simp [coe_projIcc, ht]
 
-/-- The closure of the open hemisphere around `p` in the unit sphere is the closed hemisphere. -/
+/-- The closure of the open hemisphere around {lean}`p` in the unit sphere is the closed hemisphere.
+-/
 theorem closure_setOf_inner_pos :
     closure {x : sphere (0 : E) 1 | 0 < ⟪(x : E), (p : E)⟫} =
       {x : sphere (0 : E) 1 | 0 ≤ ⟪(x : E), (p : E)⟫} := by
@@ -386,8 +404,8 @@ theorem closure_setOf_inner_pos :
   exact ⟨fun hx ↦ hx.elim le_of_lt And.right,
     fun hx ↦ hx.lt_or_eq.imp_right fun hx ↦ ⟨hx.ge, hx.le⟩⟩
 
-/-- The inner product of `z : S(E)` against `p : S(E)` lies strictly between `-1` and `1` if and
-only if `z` is neither `p` nor `-p`. -/
+/-- The inner product of $`z : S(E)` against $`p : S(E)` lies strictly between $`-1` and $`1` if and
+only if {lean}`z` is neither {lean}`p` nor $`-p`. -/
 theorem inner_mem_Ioo_iff_notMem_pair {z : sphere (0 : E) 1} :
     ⟪(z : E), (p : E)⟫ ∈ Ioo (-1 : ℝ) 1 ↔ z ∉ ({p, -p} : Set (sphere (0 : E) 1)) := by
   have h1 :=
@@ -399,8 +417,8 @@ theorem inner_mem_Ioo_iff_notMem_pair {z : sphere (0 : E) 1} :
   rw [h1, ← h2]
   exact and_comm
 
-/-- Inverse of `TauCeti.latitudeHomeomorphComplPair`: recovers the equatorial direction and height
-from a non-polar point of the unit sphere. -/
+/-- Inverse of {forward}`TauCeti.latitudeHomeomorphComplPair`: recovers the equatorial direction and
+height from a non-polar point of the unit sphere. -/
 private def latitudeComplPairInv
     (z : (({p, -p} : Set (sphere (0 : E) 1))ᶜ : Set (sphere (0 : E) 1))) :
     sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × Ioo (-1 : ℝ) 1 :=
@@ -430,8 +448,8 @@ private lemma continuous_latitudeComplPairInv : Continuous (latitudeComplPairInv
     exact (Real.sqrt_pos.2 (by nlinarith [hs.1, hs.2])).ne'
   exact ((hinv_cont.smul hw_cont).subtype_mk _).prodMk (hs_cont.subtype_mk _)
 
-/-- **The latitude map is a homeomorphism off the poles.** `TauCeti.latitude p` identifies
-`S((ℝ ∙ p)ᗮ) × (-1, 1)` with the complement of `{p, -p}` in `S(E)`. -/
+/-- *The latitude map is a homeomorphism off the poles.* {lean}`TauCeti.latitude p` identifies
+$`S((\mathbb{R} \cdot p)^\perp) \times (-1, 1)` with the complement of $`\{p, -p\}` in $`S(E)`. -/
 def latitudeHomeomorphComplPair :
     (sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × Ioo (-1 : ℝ) 1) ≃ₜ
       (({p, -p} : Set (sphere (0 : E) 1))ᶜ : Set (sphere (0 : E) 1)) where
@@ -459,15 +477,15 @@ def latitudeHomeomorphComplPair :
     (continuous_latitude p continuous_fst (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
   continuous_invFun := continuous_latitudeComplPairInv p
 
-/-- `TauCeti.latitudeHomeomorphComplPair p` evaluates `TauCeti.latitude p`. -/
+/-- {lean}`TauCeti.latitudeHomeomorphComplPair p` evaluates {lean}`TauCeti.latitude p`. -/
 @[simp]
 theorem coe_latitudeHomeomorphComplPair_apply
     (q : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × Ioo (-1 : ℝ) 1) :
     (latitudeHomeomorphComplPair p q : sphere (0 : E) 1) = latitude p q.1 q.2 :=
   (rfl)
 
-/-- The equatorial component of `(TauCeti.latitudeHomeomorphComplPair p).symm z` rescales the
-orthogonal projection of `z` onto `(ℝ ∙ p)ᗮ` to unit length. -/
+/-- The equatorial component of {lean}`(TauCeti.latitudeHomeomorphComplPair p).symm z` rescales the
+orthogonal projection of {lean}`z` onto $`(\mathbb{R} \cdot p)^\perp` to unit length. -/
 @[simp]
 theorem coe_fst_latitudeHomeomorphComplPair_symm_apply
     (z : (({p, -p} : Set (sphere (0 : E) 1))ᶜ : Set (sphere (0 : E) 1))) :
@@ -476,8 +494,8 @@ theorem coe_fst_latitudeHomeomorphComplPair_symm_apply
         (((z : sphere (0 : E) 1) : E) - ⟪((z : sphere (0 : E) 1) : E), (p : E)⟫ • (p : E)) :=
   (rfl)
 
-/-- The height component of `(TauCeti.latitudeHomeomorphComplPair p).symm z` is the inner product
-with `p`. -/
+/-- The height component of {lean}`(TauCeti.latitudeHomeomorphComplPair p).symm z` is the inner
+product with {lean}`p`. -/
 @[simp]
 theorem coe_snd_latitudeHomeomorphComplPair_symm_apply
     (z : (({p, -p} : Set (sphere (0 : E) 1))ᶜ : Set (sphere (0 : E) 1))) :
@@ -485,14 +503,15 @@ theorem coe_snd_latitudeHomeomorphComplPair_symm_apply
       ⟪((z : sphere (0 : E) 1) : E), (p : E)⟫ :=
   (rfl)
 
-/-- A point of the parallel `{⟪z, p⟫ = t}`, for `t ∈ (-1, 1)`, is not a pole. -/
+/-- A point of the parallel $`\{\langle z, p \rangle = t\}`, for $`t \in (-1, 1)`, is not a pole. -/
 private theorem notMem_pair_of_inner_eq {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) {z : sphere (0 : E) 1}
     (hz : ⟪(z : E), (p : E)⟫ = t) : z ∉ ({p, -p} : Set (sphere (0 : E) 1)) :=
   (inner_mem_Ioo_iff_notMem_pair p).1 (hz ▸ ht)
 
-/-- **The parallels of the unit sphere are copies of the equator.** For `t ∈ (-1, 1)`, the latitude
-map at height `t`, `u ↦ √(1 - t²) • u + t • p`, is a homeomorphism from the unit sphere of
-`(ℝ ∙ p)ᗮ` onto the parallel `{z | ⟪z, p⟫ = t}` of `S(E)`. -/
+/-- *The parallels of the unit sphere are copies of the equator.* For $`t \in (-1, 1)`, the latitude
+map at height {lean}`t`, $`u \mapsto \sqrt{1 - t^2} \cdot u + t \cdot p`, is a homeomorphism from
+the unit sphere of $`(\mathbb{R} \cdot p)^\perp` onto the parallel
+$`\{z \mid \langle z, p \rangle = t\}` of $`S(E)`. -/
 def latitudeHomeomorphParallel {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) :
     sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 ≃ₜ {z : sphere (0 : E) 1 | ⟪(z : E), (p : E)⟫ = t} where
   toFun u := ⟨latitude p u t, by
@@ -520,15 +539,16 @@ def latitudeHomeomorphParallel {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) :
     refine continuous_fst.comp ((latitudeHomeomorphComplPair p).symm.continuous.comp ?_)
     exact continuous_subtypeVal.subtype_mk _
 
-/-- `TauCeti.latitudeHomeomorphParallel p ht` evaluates the latitude map at height `t`. -/
+/-- {lean}`TauCeti.latitudeHomeomorphParallel p ht` evaluates the latitude map at height {lean}`t`.
+-/
 @[simp]
 theorem coe_latitudeHomeomorphParallel_apply {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1)
     (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     (latitudeHomeomorphParallel p ht u : sphere (0 : E) 1) = latitude p u t :=
   (rfl)
 
-/-- The inverse of `TauCeti.latitudeHomeomorphParallel p ht` rescales the orthogonal projection of
-`z` onto `(ℝ ∙ p)ᗮ` to unit length. -/
+/-- The inverse of {lean}`TauCeti.latitudeHomeomorphParallel p ht` rescales the orthogonal
+projection of {lean}`z` onto $`(\mathbb{R} \cdot p)^\perp` to unit length. -/
 @[simp]
 theorem coe_latitudeHomeomorphParallel_symm_apply {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1)
     (z : {z : sphere (0 : E) 1 | ⟪(z : E), (p : E)⟫ = t}) :
@@ -545,14 +565,16 @@ section SphericalCap
 
 variable {c : ℝ}
 
-/-- On the cap `{c ≤ ⟪x, p⟫}` with `-1 < c < 1`, the factor `(1 - c) (1 + ⟪x, p⟫)` is positive. -/
+/-- On the cap $`\{c \le \langle x, p \rangle\}` with $`-1 < c < 1`, the factor
+{lean}`(1 - c) * (1 + ⟪(x : E), (p : E)⟫)` is positive. -/
 private lemma one_sub_mul_one_add_inner_pos (hc : c ∈ Ioo (-1 : ℝ) 1) {x : sphere (0 : E) 1}
     (hx : c ≤ ⟪(x : E), (p : E)⟫) : 0 < (1 - c) * (1 + ⟪(x : E), (p : E)⟫) :=
   mul_pos (by linarith [hc.2]) (by linarith [hc.1])
 
-/-- The point of `(ℝ ∙ p)ᗮ` assigned to a point `x` of the cap `{c ≤ ⟪x, p⟫}`: the component of `x`
-orthogonal to `p`, divided by `√((1 - c) (1 + ⟪x, p⟫))`. Its squared norm is
-`(1 - ⟪x, p⟫) / (1 - c)`. -/
+/-- The point of $`(\mathbb{R} \cdot p)^\perp` assigned to a point {lean}`x` of the cap
+$`\{c \le \langle x, p \rangle\}`: the component of {lean}`x` orthogonal to {lean}`p`, divided by
+$`\sqrt{(1 - c)(1 + \langle x, p \rangle)}`. Its squared norm is
+$`(1 - \langle x, p \rangle) / (1 - c)`. -/
 private def sphericalCapToBall (x : sphere (0 : E) 1) : (ℝ ∙ (p : E))ᗮ :=
   (√((1 - c) * (1 + ⟪(x : E), (p : E)⟫)))⁻¹ • ⟨_, (sub_inner_smul_mem_closedBall p x).1⟩
 
@@ -568,9 +590,9 @@ private lemma norm_sphericalCapToBall_sq (hc : c ∈ Ioo (-1 : ℝ) 1) {x : sphe
   field_simp
   ring
 
-/-- The point of the unit sphere assigned to a point `y` of `(ℝ ∙ p)ᗮ`:
-`√((1 - c) (2 - (1 - c) ‖y‖²)) • y + (1 - (1 - c) ‖y‖²) • p`. For `‖y‖ ≤ 1` and `c < 1` it has
-norm one and inner product `1 - (1 - c) ‖y‖²` with `p`. -/
+/-- The point of the unit sphere assigned to a point {lean}`y` of $`(\mathbb{R} \cdot p)^\perp`:
+$`\sqrt{(1 - c)(2 - (1 - c)\|y\|^2)} \cdot y + (1 - (1 - c)\|y\|^2) \cdot p`. For $`\|y\| \le 1` and
+$`c < 1` it has norm one and inner product $`1 - (1 - c)\|y\|^2` with {lean}`p`. -/
 private def sphericalCapOfBall (c : ℝ) (y : (ℝ ∙ (p : E))ᗮ) : E :=
   √((1 - c) * (2 - (1 - c) * ‖y‖ ^ 2)) • (y : E) + (1 - (1 - c) * ‖y‖ ^ 2) • (p : E)
 
@@ -590,19 +612,22 @@ private lemma norm_sphericalCapOfBall (hc : c ∈ Ioo (-1 : ℝ) 1) {y : (ℝ �
     Real.sq_sqrt (mul_nonneg hc₁.le (by linarith [hc.1]))]
   ring
 
-/-- **A spherical cap is a disc.** For a point `p` of the unit sphere of a real inner product space
-`E` and `-1 < c < 1`, the cap `{x | c ≤ ⟪x, p⟫}` of the unit sphere is homeomorphic to the closed
-unit ball of `(ℝ ∙ p)ᗮ`. The homeomorphism sends `x` to the component of `x` orthogonal to `p`,
-divided by `√((1 - c) (1 + ⟪x, p⟫))` (`TauCeti.coe_sphericalCapHomeomorph_apply`); its inverse
-lifts `y` to `√((1 - c) (2 - (1 - c) ‖y‖²)) • y + (1 - (1 - c) ‖y‖²) • p`
-(`TauCeti.coe_sphericalCapHomeomorph_symm_apply`), at height `1 - (1 - c) ‖y‖²`.
+/-- *A spherical cap is a disc.* For a point {lean}`p` of the unit sphere of a real inner product
+space {lean}`E` and $`-1 < c < 1`, the cap $`\{x \mid c \le \langle x, p \rangle\}` of the unit
+sphere is homeomorphic to the closed unit ball of $`(\mathbb{R} \cdot p)^\perp`. The homeomorphism
+sends $`x` to the component of $`x` orthogonal to {lean}`p`, divided by
+$`\sqrt{(1 - c)(1 + \langle x, p \rangle)}` ({forward}`TauCeti.coe_sphericalCapHomeomorph_apply`);
+its inverse lifts $`y` to
+$`\sqrt{(1 - c)(2 - (1 - c)\|y\|^2)} \cdot y + (1 - (1 - c)\|y\|^2) \cdot p`
+({forward}`TauCeti.coe_sphericalCapHomeomorph_symm_apply`), at height $`1 - (1 - c)\|y\|^2`.
 
-The homeomorphism is radial: it sends the point at height `t` of the meridian through `u` to
-`√((1 - t) / (1 - c)) • u` (`TauCeti.sphericalCapHomeomorph_apply_of_eq_latitude`), so each
-meridian arc of the cap, from `p` down to the boundary parallel `{⟪x, p⟫ = c}`, becomes the
-radius of the ball through `u`. For `c = 0` the orthogonal projection
-`TauCeti.hemisphereHomeomorph p` is another radial homeomorphism of the closed hemisphere; for
-`c < 0` the orthogonal projection is not injective on the cap. -/
+The homeomorphism is radial: it sends the point at height $`t` of the meridian through $`u` to
+$`\sqrt{(1 - t) / (1 - c)} \cdot u`
+({forward}`TauCeti.sphericalCapHomeomorph_apply_of_eq_latitude`), so each meridian arc of the cap,
+from {lean}`p` down to the boundary parallel $`\{\langle x, p \rangle = c\}`, becomes the radius of
+the ball through $`u`. For $`c = 0` the orthogonal projection {lean}`TauCeti.hemisphereHomeomorph p`
+is another radial homeomorphism of the closed hemisphere; for $`c < 0` the orthogonal projection is
+not injective on the cap. -/
 def sphericalCapHomeomorph (hc : c ∈ Ioo (-1 : ℝ) 1) :
     {x : sphere (0 : E) 1 // c ≤ ⟪(x : E), (p : E)⟫} ≃ₜ closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1 where
   toFun x := ⟨sphericalCapToBall (c := c) p x, mem_closedBall_zero_iff.2 <|
@@ -652,8 +677,8 @@ def sphericalCapHomeomorph (hc : c ∈ Ioo (-1 : ℝ) 1) :
 
 variable (hc : c ∈ Ioo (-1 : ℝ) 1)
 
-/-- `TauCeti.sphericalCapHomeomorph p hc` divides the component orthogonal to `p` by
-`√((1 - c) (1 + ⟪x, p⟫))`. -/
+/-- {lean}`TauCeti.sphericalCapHomeomorph p hc` divides the component orthogonal to {lean}`p` by
+$`\sqrt{(1 - c)(1 + \langle x, p \rangle)}`. -/
 @[simp]
 theorem coe_sphericalCapHomeomorph_apply (x : {x : sphere (0 : E) 1 // c ≤ ⟪(x : E), (p : E)⟫}) :
     ((sphericalCapHomeomorph p hc x : (ℝ ∙ (p : E))ᗮ) : E) =
@@ -661,8 +686,8 @@ theorem coe_sphericalCapHomeomorph_apply (x : {x : sphere (0 : E) 1 // c ≤ ⟪
         (((x : sphere (0 : E) 1) : E) - ⟪((x : sphere (0 : E) 1) : E), (p : E)⟫ • (p : E)) :=
   (rfl)
 
-/-- The inverse of `TauCeti.sphericalCapHomeomorph p hc` lifts `y` to
-`√((1 - c) (2 - (1 - c) ‖y‖²)) • y + (1 - (1 - c) ‖y‖²) • p`. -/
+/-- The inverse of {lean}`TauCeti.sphericalCapHomeomorph p hc` lifts {lean}`y` to
+$`\sqrt{(1 - c)(2 - (1 - c)\|y\|^2)} \cdot y + (1 - (1 - c)\|y\|^2) \cdot p`. -/
 @[simp]
 theorem coe_sphericalCapHomeomorph_symm_apply (y : closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     (((sphericalCapHomeomorph p hc).symm y : sphere (0 : E) 1) : E) =
@@ -670,23 +695,23 @@ theorem coe_sphericalCapHomeomorph_symm_apply (y : closedBall (0 : (ℝ ∙ (p :
         (1 - (1 - c) * ‖(y : (ℝ ∙ (p : E))ᗮ)‖ ^ 2) • (p : E) :=
   (rfl)
 
-/-- The inverse of `TauCeti.sphericalCapHomeomorph p hc` lifts `y` to height `1 - (1 - c) ‖y‖²`
-along `p`. -/
+/-- The inverse of {lean}`TauCeti.sphericalCapHomeomorph p hc` lifts {lean}`y` to height
+$`1 - (1 - c)\|y\|^2` along {lean}`p`. -/
 theorem inner_sphericalCapHomeomorph_symm_apply (y : closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     ⟪(((sphericalCapHomeomorph p hc).symm y : sphere (0 : E) 1) : E), (p : E)⟫ =
       1 - (1 - c) * ‖(y : (ℝ ∙ (p : E))ᗮ)‖ ^ 2 :=
   inner_sphericalCapOfBall p _
 
-/-- The squared norm of the image of `x` under `TauCeti.sphericalCapHomeomorph p hc` is
-`(1 - ⟪x, p⟫) / (1 - c)`. -/
+/-- The squared norm of the image of {lean}`x` under {lean}`TauCeti.sphericalCapHomeomorph p hc` is
+$`(1 - \langle x, p \rangle) / (1 - c)`. -/
 theorem norm_sphericalCapHomeomorph_apply_sq
     (x : {x : sphere (0 : E) 1 // c ≤ ⟪(x : E), (p : E)⟫}) :
     ‖(sphericalCapHomeomorph p hc x : (ℝ ∙ (p : E))ᗮ)‖ ^ 2 =
       (1 - ⟪((x : sphere (0 : E) 1) : E), (p : E)⟫) / (1 - c) :=
   norm_sphericalCapToBall_sq p hc x.property
 
-/-- `TauCeti.sphericalCapHomeomorph p hc` sends a point of the cap to the boundary sphere of the
-ball exactly when the point lies on the boundary parallel `{⟪x, p⟫ = c}`. -/
+/-- {lean}`TauCeti.sphericalCapHomeomorph p hc` sends a point of the cap to the boundary sphere of
+the ball exactly when the point lies on the boundary parallel $`\{\langle x, p \rangle = c\}`. -/
 theorem norm_sphericalCapHomeomorph_apply_eq_one_iff
     (x : {x : sphere (0 : E) 1 // c ≤ ⟪(x : E), (p : E)⟫}) :
     ‖(sphericalCapHomeomorph p hc x : (ℝ ∙ (p : E))ᗮ)‖ = 1 ↔
@@ -695,8 +720,8 @@ theorem norm_sphericalCapHomeomorph_apply_eq_one_iff
     norm_sphericalCapHomeomorph_apply_sq, div_eq_one_iff_eq (by linarith [hc.2])]
   constructor <;> intro h <;> linarith
 
-/-- `TauCeti.sphericalCapHomeomorph p hc` sends exactly the open cap `{c < ⟪x, p⟫}` into the open
-ball. -/
+/-- {lean}`TauCeti.sphericalCapHomeomorph p hc` sends exactly the open cap
+$`\{c < \langle x, p \rangle\}` into the open ball. -/
 theorem norm_sphericalCapHomeomorph_apply_lt_one_iff
     (x : {x : sphere (0 : E) 1 // c ≤ ⟪(x : E), (p : E)⟫}) :
     ‖(sphericalCapHomeomorph p hc x : (ℝ ∙ (p : E))ᗮ)‖ < 1 ↔
@@ -705,7 +730,8 @@ theorem norm_sphericalCapHomeomorph_apply_lt_one_iff
     norm_sphericalCapHomeomorph_apply_sq, div_lt_one (by linarith [hc.2])]
   constructor <;> intro h <;> linarith
 
-/-- `TauCeti.sphericalCapHomeomorph p hc` sends exactly the pole `p` to the centre of the ball. -/
+/-- {lean}`TauCeti.sphericalCapHomeomorph p hc` sends exactly the pole {lean}`p` to the centre of
+the ball. -/
 theorem sphericalCapHomeomorph_apply_eq_zero_iff
     (x : {x : sphere (0 : E) 1 // c ≤ ⟪(x : E), (p : E)⟫}) :
     (sphericalCapHomeomorph p hc x : (ℝ ∙ (p : E))ᗮ) = 0 ↔ (x : sphere (0 : E) 1) = p := by
@@ -719,10 +745,10 @@ theorem sphericalCapHomeomorph_apply_eq_zero_iff
   rw [h, inner_eq_one_iff_of_norm_eq_one (norm_eq_of_mem_sphere _) (norm_eq_of_mem_sphere p),
     Subtype.ext_iff]
 
-/-- **`TauCeti.sphericalCapHomeomorph p hc` is radial.** It sends the point `latitude p u t` of
-the meridian through `u` to `√((1 - t) / (1 - c)) • u`: the meridian arc of the cap through `u`
-becomes the radius of the ball through `u`, from the centre at the pole `p` to `u` on the
-boundary parallel. -/
+/-- *{lean}`TauCeti.sphericalCapHomeomorph p hc` is radial.* It sends the point
+{lean}`latitude p u t` of the meridian through {lean}`u` to $`\sqrt{(1 - t) / (1 - c)} \cdot u`: the
+meridian arc of the cap through {lean}`u` becomes the radius of the ball through {lean}`u`, from the
+centre at the pole {lean}`p` to {lean}`u` on the boundary parallel. -/
 theorem sphericalCapHomeomorph_apply_of_eq_latitude
     (x : {x : sphere (0 : E) 1 // c ≤ ⟪(x : E), (p : E)⟫}) {u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1}
     {t : ℝ} (hx : (x : sphere (0 : E) 1) = latitude p u t) :
@@ -761,8 +787,8 @@ end SphericalCap
 
 section Gluing
 
-/-- The inverse of `TauCeti.hemisphereHomeomorph p` lifts `y` to height `√(1 - ‖y‖²)` along
-`p`. -/
+/-- The inverse of {lean}`TauCeti.hemisphereHomeomorph p` lifts {lean}`y` to height
+$`\sqrt{1 - \|y\|^2}` along {lean}`p`. -/
 private theorem inner_coe_hemisphereHomeomorph_symm_apply (y : closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     ⟪(((hemisphereHomeomorph p).symm y : sphere (0 : E) 1) : E), (p : E)⟫ =
       √(1 - ‖(y : (ℝ ∙ (p : E))ᗮ)‖ ^ 2) := by
@@ -770,7 +796,7 @@ private theorem inner_coe_hemisphereHomeomorph_symm_apply (y : closedBall (0 : (
   exact (add_sqrt_smul_mem_sphere p y).2
 
 /-- Every point of the sphere lies in the image of the closed ball under the inverse of
-`TauCeti.hemisphereHomeomorph p`, or under that map composed with the antipode. -/
+{lean}`TauCeti.hemisphereHomeomorph p`, or under that map composed with the antipode. -/
 private theorem exists_eq_hemisphereHomeomorph_symm_or_neg (y : sphere (0 : E) 1) :
     ∃ v : closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1,
       y = (hemisphereHomeomorph p).symm v ∨ y = -(hemisphereHomeomorph p).symm v := by
@@ -783,12 +809,12 @@ private theorem exists_eq_hemisphereHomeomorph_symm_or_neg (y : sphere (0 : E) 1
 
 variable {X : Type*} [TopologicalSpace X] {A B : Set X}
 
-/-- **Two discs form the standard hemisphere pair.** Let `A` and `B` be closed subsets
-covering `X`, each identified with the closed unit ball of the orthogonal complement of a
-unit vector `p`, and meeting exactly along their boundary spheres. There is a homeomorphism
-onto the sphere carrying exactly `A` to the closed positive hemisphere and exactly `B` to
-the closed negative hemisphere. On `A` it agrees with the prescribed coordinates followed
-by the inverse of `TauCeti.hemisphereHomeomorph p`. -/
+/-- *Two discs form the standard hemisphere pair.* Let {lean}`A` and {lean}`B` be closed subsets
+covering {lean}`X`, each identified with the closed unit ball of the orthogonal complement of a unit
+vector {lean}`p`, and meeting exactly along their boundary spheres. There is a homeomorphism onto
+the sphere carrying exactly {lean}`A` to the closed positive hemisphere and exactly {lean}`B` to the
+closed negative hemisphere. On {lean}`A` it agrees with the prescribed coordinates followed by the
+inverse of {lean}`TauCeti.hemisphereHomeomorph p`. -/
 theorem exists_homeomorph_sphere_of_union_closedBall_orthogonal
     (hA : IsClosed A) (hB : IsClosed B) (hAB : A ∪ B = univ)
     (eA : A ≃ₜ closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1) (eB : B ≃ₜ closedBall (0 : (ℝ ∙ (p : E))ᗮ) 1)
@@ -902,13 +928,13 @@ theorem exists_homeomorph_sphere_of_union_closedBall_orthogonal
   refine ⟨h, ?_⟩
   simpa only [hh] using And.intro hg_A (And.intro hupper hlower)
 
-/-- **Two discs glued along their boundary spheres form a sphere.** Let `X` be covered by two
-closed sets `A` and `B`, each homeomorphic to the closed unit ball of a real inner product space
-`F` of dimension `n`, such that `A ∩ B` corresponds to the unit sphere under both
-homeomorphisms. Then `X` is homeomorphic to the unit sphere of any real inner product space of
-dimension `n + 1`. The gluing homeomorphism of the boundary spheres is arbitrary: it extends
-radially over the disc (`Homeomorph.radialExtension`). For `n = 0`, `A` and `B` are points and
-`X` is the two-point sphere `S⁰`. -/
+/-- *Two discs glued along their boundary spheres form a sphere.* Let {lean}`X` be covered by two
+closed sets {lean}`A` and {lean}`B`, each homeomorphic to the closed unit ball of a real inner
+product space {lean}`F` of dimension $`n`, such that $`A \cap B` corresponds to the unit sphere
+under both homeomorphisms. Then {lean}`X` is homeomorphic to the unit sphere of any real inner
+product space of dimension $`n + 1`. The gluing homeomorphism of the boundary spheres is arbitrary:
+it extends radially over the disc ({name}`Homeomorph.radialExtension`). For $`n = 0`, {lean}`A` and
+{lean}`B` are points and {lean}`X` is the two-point sphere $`S^0`. -/
 theorem nonempty_homeomorph_sphere_of_union_closedBall {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (hF : Module.finrank ℝ E = Module.finrank ℝ F + 1)

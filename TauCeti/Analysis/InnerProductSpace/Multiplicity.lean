@@ -9,24 +9,26 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.RingTheory.Morita.ModuleEnd
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Sesquilinear forms across Morita evaluation
 
-Suppose `A` acts on a finite-dimensional inner product space `S` as its full endomorphism
-algebra. Any sesquilinear form `K` on the multiplicity space `Hom_A(S, E)` extends uniquely
-to a form `H` on `E` with `H (T s) (U t) = inner 𝕜 s t * K T U`. This is the tensor-product
-form transported through `TauCeti.isotypicTensorEquivOfBijective`.
+Suppose $`A` acts on a finite-dimensional inner product space $`S` as its full endomorphism algebra.
+Any sesquilinear form $`K` on the multiplicity space $`\operatorname{Hom}_A(S, E)` extends uniquely
+to a form $`H` on $`E` with $`H(T(s), U(t)) = \operatorname{inner}(\mathbb{k}, s, t) \cdot K(T, U)`.
+This is the tensor-product form transported through {name}`TauCeti.isotypicTensorEquivOfBijective`.
 
-In an orthonormal basis `(bᵢ)` of `S`, the components of a vector `x` are the intertwiners
-`homOfDual h bᵢ* x`, and `H x y` is the sum of their `K`-pairings. The characterization
-makes this construction independent of the basis. Positive definite Hermitian forms give
-positive definite Hermitian extensions. Neither finite-dimensionality nor topology on `E`
-is required; zero modules are included.
+In an orthonormal basis $`(b_i)` of $`S`, the components of a vector $`x` are the intertwiners
+$`\operatorname{homOfDual}(h, b_i^*, x)`, and $`H(x, y)` is the sum of their $`K`-pairings. The
+characterization makes this construction independent of the basis. Positive definite Hermitian forms
+give positive definite Hermitian extensions. Neither finite-dimensionality nor topology on $`E` is
+required; zero modules are included.
 
 ## References
 
-* T. Y. Lam, *Lectures on Modules and Rings*, GTM 189 (1999), Chapter 7.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* T. Y. Lam, _Lectures on Modules and Rings_, GTM 189 (1999), Chapter 7.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -41,7 +43,7 @@ variable {𝕜 A S E : Type*} [RCLike 𝕜] [Semiring A] [Algebra 𝕜 A]
   [AddCommGroup E] [Module 𝕜 E] [Module A E] [IsScalarTower 𝕜 A E]
 
 /-- Every multiplicity form extends uniquely across Morita evaluation when the action on
-`S` is an algebra isomorphism. No positivity or symmetry is needed. -/
+{lean}`S` is an algebra isomorphism. No positivity or symmetry is needed. -/
 theorem existsUnique_sesqForm_of_bijective_lsmul
     (hbij : Function.Bijective (Algebra.lsmul 𝕜 𝕜 S : A →ₐ[𝕜] Module.End 𝕜 S))
     (K : (S →ₗ[A] E) →ₗ⋆[𝕜] (S →ₗ[A] E) →ₗ[𝕜] 𝕜) :

@@ -12,31 +12,40 @@ public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
 import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge products with the Kähler form on a Hermitian four-space
 
-Let `V` be a four-dimensional real inner product space with an orthogonal complex structure `J`,
-oriented as a complex space, and let `ω` be its Kähler form. This file evaluates two wedge
-products of forms on a positively oriented unitary frame `e`, `J e₀ = e₁`, `J e₂ = e₃`, through
-the Hodge star of `ω` and of the complex line `x ∧ J x`.
+Let $`V` be a four-dimensional real inner product space with an orthogonal complex structure $`J`,
+oriented as a complex space, and let $`\omega` be its Kähler form. This file evaluates two wedge
+products of forms on a positively oriented unitary frame $`e`, $`J e_0 = e_1`, $`J e_2 = e_3`,
+through the Hodge star of $`\omega` and of the complex line $`x \land J x`.
 
-It also computes the Hodge star of a covector through `ω`: `⋆x^♭ = ω ∧ (J x)^♭`, which is
-`⋆x = ω ∧ J x` in `⋀³ V`. Since `ω` is self-dual, the star of the four-form `ω ∧ β` is the inner
-product `⟪ω, β⟫`. On an almost-Kähler four-manifold these two identities turn the codifferential
-`d*a = -⋆d⋆a` of a one-form `a` into `-⟪ω, d(J a)⟫`, because `dω = 0`.
+It also computes the Hodge star of a covector through $`\omega`:
+$`\star x^\flat = \omega \land (J x)^\flat`, which is $`\star x = \omega \land J x` in
+$`\textstyle\bigwedge^3 V`. Since $`\omega` is self-dual, the star of the four-form
+$`\omega \land \beta` is the inner product $`\langle \omega, \beta \rangle`. On an almost-Kähler
+four-manifold these two identities turn the codifferential $`d^* a = -\star d \star a` of a one-form
+$`a` into $`-\langle \omega, d(J a) \rangle`, because $`d\omega = 0`.
 
 ## Main results
 
-In the namespace `TauCeti.AlmostComplexStructure`:
+In the namespace {name}`TauCeti.AlmostComplexStructure`:
 
-* `wedge_alternatingFormEquiv_kahlerForm_apply`: `ω ∧ β = ⟪ω, β⟫ vol`.
-* `wedge_wedge_ofSubsingleton_innerSL_apply`:
-  `(J x)^♭ ∧ x^♭ ∧ β = (β(x, J x) - ‖x‖² ⟪ω, β⟫) vol`.
-* `hodgeStar_ιMulti_one_eq_wedge_kahlerForm`: `⋆x = ω ∧ J x` for a vector `x`.
-* `formHodgeStar_ofSubsingleton_innerSL`: `⋆x^♭ = ω ∧ (J x)^♭` for the covector `x^♭ = ⟪x, ·⟫`.
-* `formHodgeStar_wedge_alternatingFormEquiv_kahlerForm_apply_zero`: `⋆(ω ∧ β) = ⟪ω, β⟫` for a
-  two-form `β`.
+* {forward (full := TauCeti.AlmostComplexStructure.wedge_alternatingFormEquiv_kahlerForm_apply)}`wedge_alternatingFormEquiv_kahlerForm_apply`:
+  $`\omega \land \beta = \langle \omega, \beta \rangle \operatorname{vol}`.
+* {forward (full := TauCeti.AlmostComplexStructure.wedge_wedge_ofSubsingleton_innerSL_apply)}`wedge_wedge_ofSubsingleton_innerSL_apply`:
+  $`(J x)^\flat \land x^\flat \land \beta = (\beta(x, J x) - \|x\|^2 \langle \omega, \beta \rangle) \operatorname{vol}`.
+* {forward (full := TauCeti.AlmostComplexStructure.hodgeStar_ιMulti_one_eq_wedge_kahlerForm)}`hodgeStar_ιMulti_one_eq_wedge_kahlerForm`:
+  $`\star x = \omega \land J x` for a vector $`x`.
+* {forward (full := TauCeti.AlmostComplexStructure.formHodgeStar_ofSubsingleton_innerSL)}`formHodgeStar_ofSubsingleton_innerSL`:
+  $`\star x^\flat = \omega \land (J x)^\flat` for the covector
+  $`x^\flat = \langle x, \cdot \rangle`.
+* {forward (full := TauCeti.AlmostComplexStructure.formHodgeStar_wedge_alternatingFormEquiv_kahlerForm_apply_zero)}`formHodgeStar_wedge_alternatingFormEquiv_kahlerForm_apply_zero`:
+  $`\star(\omega \land \beta) = \langle \omega, \beta \rangle` for a two-form $`\beta`.
 -/
 
 public section
@@ -52,8 +61,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) (hkl : 2 + 2 = finrank ℝ V)
 
 include h₀ h₂ in
-/-- **`ω ∧ β = ⟪ω, β⟫ vol`**: the wedge of the Kähler form with a two-form `β`, evaluated on a
-positively oriented unitary frame, is the inner product of `ω` with `β`. -/
+/-- *$`\omega \land \beta = \langle \omega, \beta \rangle \operatorname{vol}`*: the wedge of the
+Kähler form with a two-form {lean}`β`, evaluated on a positively oriented unitary frame, is the
+inner product of $`\omega` with {lean}`β`. -/
 theorem wedge_alternatingFormEquiv_kahlerForm_apply (β : V [⋀^Fin 2]→L[ℝ] ℝ) :
     wedge (alternatingFormEquiv V 2 J.kahlerForm) β (e ∘ finCongr (hkl.trans Fact.out)) =
       ⟪J.kahlerForm, (alternatingFormEquiv V 2).symm β⟫ := by
@@ -63,9 +73,12 @@ theorem wedge_alternatingFormEquiv_kahlerForm_apply (β : V [⋀^Fin 2]→L[ℝ]
     hodgeStar_kahlerForm h₀ h₂ hkl he, alternatingFormInner_apply, LinearEquiv.symm_apply_apply]
 
 include h₀ h₂ in
-/-- **`(J x)^♭ ∧ x^♭ ∧ β = (β(x, J x) - ‖x‖² ⟪ω, β⟫) vol`**: the wedge of the covectors of `J x`
-and `x` with a two-form `β`, evaluated on a positively oriented unitary frame. Here
-`β(x, J x) - ‖x‖² ⟪ω, β⟫ = -⟪⋆(x ∧ J x), β⟫`. -/
+/-- *$`(J x)^\flat \land x^\flat \land \beta =`
+$`(\beta(x, J x) - \|x\|^2 \langle \omega, \beta \rangle) \operatorname{vol}`*:
+the wedge of the covectors of {lean}`J x` and {lean}`x` with a two-form {lean}`β`, evaluated on a
+positively oriented unitary frame. Here
+$`\beta(x, J x) - \|x\|^2 \langle \omega, \beta \rangle = -\langle \star(x \land J x), \beta \rangle`.
+-/
 theorem wedge_wedge_ofSubsingleton_innerSL_apply (x : V) (β : V [⋀^Fin 2]→L[ℝ] ℝ) :
     wedge (wedge (ofSubsingleton ℝ V ℝ (0 : Fin 1) (innerSL ℝ (J x)))
       (ofSubsingleton ℝ V ℝ (0 : Fin 1) (innerSL ℝ x))) β (e ∘ finCongr (hkl.trans Fact.out)) =
@@ -95,8 +108,9 @@ theorem wedge_wedge_ofSubsingleton_innerSL_apply (x : V) (β : V [⋀^Fin 2]→L
 variable {o : Orientation ℝ V (Fin 4)}
 
 include h₀ h₂ in
-/-- **The Hodge star of a vector is `ω ∧ J x`**: for the complex orientation, `⋆x = ω ∧ J x` in
-`⋀³ V`. In a unitary frame, `⋆e₀ = e₁ ∧ e₂ ∧ e₃ = ω ∧ e₁`. -/
+/-- *The Hodge star of a vector is $`\omega \land J x`*: for the complex orientation,
+$`\star x = \omega \land J x` in $`\textstyle\bigwedge^3 V`. In a unitary frame,
+$`\star e_0 = e_1 \land e_2 \land e_3 = \omega \land e_1`. -/
 theorem hodgeStar_ιMulti_one_eq_wedge_kahlerForm (he : e.toBasis.orientation = o)
     (hkl : 1 + 3 = finrank ℝ V) (x : V) :
     o.hodgeStar hkl (ιMulti ℝ 1 ![x]) =
@@ -127,8 +141,9 @@ theorem hodgeStar_ιMulti_one_eq_wedge_kahlerForm (he : e.toBasis.orientation = 
   ring
 
 include h₀ h₂ in
-/-- **The Hodge star of a covector is `ω ∧ (J x)^♭`**: for the complex orientation, the Hodge star
-of the covector `x^♭ = ⟪x, ·⟫` is the wedge of the Kähler form with the covector of `J x`. -/
+/-- *The Hodge star of a covector is $`\omega \land (J x)^\flat`*: for the complex orientation, the
+Hodge star of the covector $`x^\flat = \langle x, \cdot \rangle` is the wedge of the Kähler form
+with the covector of {lean}`J x`. -/
 theorem formHodgeStar_ofSubsingleton_innerSL (he : e.toBasis.orientation = o)
     (hkl : 1 + 3 = finrank ℝ V) (x : V) :
     o.formHodgeStar hkl (ofSubsingleton ℝ V ℝ (0 : Fin 1) (innerSL ℝ x)) =
@@ -140,8 +155,9 @@ theorem formHodgeStar_ofSubsingleton_innerSL (he : e.toBasis.orientation = o)
   exact alternatingFormEquiv_wedge (k := 2) (l := 1) _ _
 
 include h₀ h₂ in
-/-- **`⋆(ω ∧ β) = ⟪ω, β⟫`**: for the complex orientation, the Hodge star of the four-form `ω ∧ β`
-is the inner product of the Kähler form with the two-form `β`. -/
+/-- *$`\star(\omega \land \beta) = \langle \omega, \beta \rangle`*: for the complex orientation, the
+Hodge star of the four-form $`\omega \land \beta` is the inner product of the Kähler form with the
+two-form {lean}`β`. -/
 theorem formHodgeStar_wedge_alternatingFormEquiv_kahlerForm_apply_zero
     (he : e.toBasis.orientation = o)
     (hkl : 2 + 2 + 0 = finrank ℝ V) (β : V [⋀^Fin 2]→L[ℝ] ℝ) :

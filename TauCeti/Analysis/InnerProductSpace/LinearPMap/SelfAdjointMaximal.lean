@@ -8,22 +8,26 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearPMap
 public import TauCeti.LinearAlgebra.LinearPMap.Shift
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximality of self-adjoint partial operators
 
 Taking the adjoint reverses extension order on densely defined partial linear maps
-(`LinearPMap.adjoint_anti`). Consequently, a self-adjoint partial operator on a Hilbert space over
-an `RCLike` scalar field has no proper formally self-adjoint extension
-(`LinearPMap.eq_of_le_of_isFormalAdjoint`) and in particular no proper self-adjoint extension
-(`LinearPMap.eq_of_le_of_isSelfAdjoint`). If a densely defined `A` has a self-adjoint extension,
-then the deficiency space `ker (A† - c)` vanishes for a nonreal `c` only if `ker (A† - conj c)`
-does (`IsSelfAdjoint.ker_subScalar_adjoint_conj_eq_bot`): an operator with exactly one vanishing
+({forward}`LinearPMap.adjoint_anti`). Consequently, a self-adjoint partial operator on a Hilbert
+space over an {name}`RCLike` scalar field has no proper formally self-adjoint extension
+({forward}`LinearPMap.eq_of_le_of_isFormalAdjoint`) and in particular no proper self-adjoint
+extension ({forward}`LinearPMap.eq_of_le_of_isSelfAdjoint`). If a densely defined $`A` has a
+self-adjoint extension, then the deficiency space $`\ker(A^\dagger - c)` vanishes for a nonreal $`c`
+only if $`\ker(A^\dagger - \operatorname{conj}(c))` does
+({forward}`IsSelfAdjoint.ker_subScalar_adjoint_conj_eq_bot`): an operator with exactly one vanishing
 deficiency space has no self-adjoint extension.
 
 Adapted from the Kitware DKPS formalization,
-`ForTauCeti/Analysis/InnerProductSpace/LinearPMap/SelfAdjointMaximal.lean`,
-and generalized from `ℂ` to arbitrary `RCLike` scalars.
+ForTauCeti/Analysis/InnerProductSpace/LinearPMap/SelfAdjointMaximal.lean,
+and generalized from $`\mathbb{C}` to arbitrary {name}`RCLike` scalars.
 -/
 
 public section
@@ -53,10 +57,11 @@ theorem eq_of_le_of_isSelfAdjoint {A B : H →ₗ.[𝕜] H}
   eq_of_le_of_isFormalAdjoint hA hB.isFormalAdjoint hAB
 
 open scoped ComplexConjugate in
-/-- **Deficiency spaces of an operator with a self-adjoint extension.** Let `B` be a self-adjoint
-extension of a densely defined `A` and `c` a nonreal scalar. If `ker (A† - c) = 0`, then
-`ker (A† - conj c) = 0`. So an operator whose deficiency spaces `ker (A† - c)` and
-`ker (A† - conj c)` do not vanish together has no self-adjoint extension. -/
+/-- *Deficiency spaces of an operator with a self-adjoint extension.* Let {lean}`B` be a
+self-adjoint extension of a densely defined {lean}`A` and {lean}`c` a nonreal scalar. If
+{lean}`(A†.subScalar c).ker = ⊥`, then {lean}`(A†.subScalar (conj c)).ker = ⊥`. So an operator whose
+deficiency spaces $`\ker(A^\dagger - c)` and $`\ker(A^\dagger - \operatorname{conj}(c))` do not
+vanish together has no self-adjoint extension. -/
 theorem _root_.IsSelfAdjoint.ker_subScalar_adjoint_conj_eq_bot {A B : H →ₗ.[𝕜] H}
     (hB : IsSelfAdjoint B) (hAB : A ≤ B) (hA : Dense (A.domain : Set H)) {c : 𝕜}
     (hc : RCLike.im c ≠ 0) (h : (A†.subScalar c).ker = ⊥) : (A†.subScalar (conj c)).ker = ⊥ := by

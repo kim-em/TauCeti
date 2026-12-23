@@ -9,35 +9,41 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Analysis.InnerProductSpace.Gram.ChangeOfFamily
 public import TauCeti.Analysis.InnerProductSpace.Gram.Fischer
 import TauCeti.Analysis.InnerProductSpace.Gram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram determinants of a family completed by a second family
 
-Let `u` be a finite family spanning a subspace `W` of an inner product space, and let `v` be a
-second finite family. The Gram determinant of the concatenated family `(u, v)` is the Gram
-determinant of `u` times the Gram determinant of the projections of the `v j` to `Wᗮ`
-(`Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`). Subtracting from each `v j` its
-component in `W`, a combination of the `u i`, is a block unitriangular change of family, and the
-resulting family is the orthogonal concatenation of `u` and the projected family, whose Gram matrix
-is block diagonal.
+Let $`u` be a finite family spanning a subspace $`W` of an inner product space, and let $`v` be a
+second finite family. The Gram determinant of the concatenated family $`(u, v)` is the Gram
+determinant of $`u` times the Gram determinant of the projections of the $`v(j)` to $`W^\perp`
+({forward}`Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`). Subtracting from each $`v(j)`
+its component in $`W`, a combination of the $`u(i)`, is a block unitriangular change of family, and
+the resulting family is the orthogonal concatenation of $`u` and the projected family, whose Gram
+matrix is block diagonal.
 
 This is the Gram-matrix form of the statement that the volume of a parallelepiped is the volume of
 a face times the height over it. Applied to a lattice basis whose first vectors span a subspace
-`W`, it computes the covolume of the projection of the lattice to `Wᗮ`. No independence or
+$`W`, it computes the covolume of the projection of the lattice to $`W^\perp`. No independence or
 finite-dimensionality hypothesis is needed, and either family may be empty.
 
 ## Main results
 
-* `Matrix.gram_starProjection_orthogonal_sub_of_le`: for nested subspaces `K ≤ K'` admitting
-  orthogonal projections,
-  `gram 𝕜 (fun i ↦ Kᗮ.starProjection (v i)) - gram 𝕜 (fun i ↦ K'ᗮ.starProjection (v i))` equals
-  `gram 𝕜 (fun i ↦ K'.starProjection (v i) - K.starProjection (v i))`.
-* `Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`: if `span (range u) = W`, then
-  `det (gram (Sum.elim u v)) = det (gram u) * det (gram (fun j ↦ Wᗮ.starProjection (v j)))`.
+* {forward}`Matrix.gram_starProjection_orthogonal_sub_of_le`: for nested subspaces $`K \le K'`
+  admitting orthogonal projections,
+  $`\operatorname{gram}_{\Bbbk}(i \mapsto \operatorname{starProjection}_{K^\perp}(v(i))) - \operatorname{gram}_{\Bbbk}(i \mapsto \operatorname{starProjection}_{K'^\perp}(v(i)))`
+  equals
+  $`\operatorname{gram}_{\Bbbk}(i \mapsto \operatorname{starProjection}_{K'}(v(i)) - \operatorname{starProjection}_{K}(v(i)))`.
+* {forward}`Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`: if
+  $`\operatorname{span}(\operatorname{range}(u)) = W`, then
+  $`\det(\operatorname{gram}(\operatorname{Sum.elim}(u, v)))` equals
+  $`\det(\operatorname{gram}(u)) \cdot \det(\operatorname{gram}(j \mapsto \operatorname{starProjection}_{W^\perp}(v(j))))`.
 
 ## References
 
-* T. Horesh and Y. Karasik, *Equidistribution of primitive lattices in ℝⁿ*, Q. J. Math. 74
+* T. Horesh and Y. Karasik, _Equidistribution of primitive lattices in ℝⁿ_, Q. J. Math. 74
   (2023), 1253–1294, Proposition B.4, p. 1290.
 -/
 
@@ -48,9 +54,9 @@ open scoped InnerProductSpace
 
 namespace Matrix
 
-/-- For nested subspaces `K ≤ K'` admitting orthogonal projections, projecting onto `Kᗮ` rather
-than `K'ᗮ` increases the Gram matrix by the Gram matrix of the projection difference
-`K'.starProjection - K.starProjection`. -/
+/-- For nested subspaces $`K \le K'` admitting orthogonal projections, projecting onto {lean}`Kᗮ`
+rather than {lean}`K'ᗮ` increases the Gram matrix by the Gram matrix of the projection difference
+{lean}`K'.starProjection - K.starProjection`. -/
 theorem gram_starProjection_orthogonal_sub_of_le {𝕜 E ι : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {K K' : Submodule 𝕜 E}
     [K.HasOrthogonalProjection] [K'.HasOrthogonalProjection] (h : K ≤ K') (v : ι → E) :
@@ -71,9 +77,9 @@ theorem gram_starProjection_orthogonal_sub_of_le {𝕜 E ι : Type*} [RCLike �
 variable {𝕜 E ι κ : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- **The Gram determinant of a completed family.** If a finite family `u` spans `W`, then the Gram
-determinant of the concatenation of `u` and `v` is the Gram determinant of `u` times the Gram
-determinant of the orthogonal projections of the `v j` to `Wᗮ`. -/
+/-- *The Gram determinant of a completed family.* If a finite family {lean}`u` spans {lean}`W`, then
+the Gram determinant of the concatenation of {lean}`u` and {lean}`v` is the Gram determinant of
+{lean}`u` times the Gram determinant of the orthogonal projections of the $`v(j)` to {lean}`Wᗮ`. -/
 theorem det_gram_sumElim_eq_mul_det_gram_starProjection (u : ι → E) (v : κ → E)
     {W : Submodule 𝕜 E} [W.HasOrthogonalProjection] (hu : span 𝕜 (Set.range u) = W) :
     (gram 𝕜 (Sum.elim u v)).det =

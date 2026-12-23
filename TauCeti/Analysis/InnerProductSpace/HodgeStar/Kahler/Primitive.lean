@@ -13,59 +13,69 @@ import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Dimension
 import TauCeti.LinearAlgebra.ExteriorPower.NumberOperator
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise hard Lefschetz, primitive `k`-vectors and the Lefschetz decomposition
+# Pointwise hard Lefschetz, primitive $`k`-vectors and the Lefschetz decomposition
 
-Let `V` be a finite-dimensional real inner product space with an orthogonal almost complex
-structure `J`, of complex dimension `n = J.complexFinrank`, so that `dim V = 2n`, and let
-`ω ∈ ⋀² V` be its Kähler two-vector. The Lefschetz operator `L = ω ∧ ·` and its adjoint `Λ`
-(`TauCeti.AlmostComplexStructure.lefschetz`, `TauCeti.AlmostComplexStructure.dualLefschetz`)
-satisfy `[Λ, L] = (n - k) Id` on `⋀ᵏ V`. Together with the counting operator `H = (k - n) Id` on
-`⋀ᵏ V`, the operators `L` and `Λ` therefore form an `sl₂`-triple acting on the exterior algebra.
-This file draws the linear-algebraic consequences of the `sl₂` representation theory.
+Let $`V` be a finite-dimensional real inner product space with an orthogonal almost complex
+structure $`J`, of complex dimension $`n`, the {name}`TauCeti.AlmostComplexStructure.complexFinrank`
+of $`J`, so that $`\dim V = 2n`, and let $`\omega \in \bigwedge^2 V` be its Kähler two-vector. The
+Lefschetz operator $`L = \omega \land \cdot` and its adjoint $`\Lambda`
+({name}`TauCeti.AlmostComplexStructure.lefschetz`,
+{name}`TauCeti.AlmostComplexStructure.dualLefschetz`) satisfy
+$`[\Lambda, L] = (n - k) \operatorname{Id}` on $`\bigwedge^k V`. Together with the counting operator
+$`H = (k - n) \operatorname{Id}` on $`\bigwedge^k V`, the operators $`L` and $`\Lambda` therefore
+form an $`sl_2`-triple acting on the exterior algebra. This file draws the linear-algebraic
+consequences of the $`sl_2` representation theory.
 
-* **Pointwise hard Lefschetz.** The power `L^j : ⋀ᵏ V → ⋀ᵏ⁺²ʲ V`
-  (`TauCeti.AlmostComplexStructure.lefschetzPow`) is injective when `k + j ≤ n`, and bijective
-  when `k + j = n`. In particular `L^(n-k) : ⋀ᵏ V → ⋀²ⁿ⁻ᵏ V` is an isomorphism for `k ≤ n`.
-* **Primitive `k`-vectors.** The primitive subspace `Pᵏ ⊆ ⋀ᵏ V`
-  (`TauCeti.AlmostComplexStructure.primitive`) is the kernel of `L^(n+1-k)` (truncated
-  subtraction). In degrees `k ≥ 2` it is the kernel of `Λ`; it is all of `⋀ᵏ V` for `k < 2`, and it
-  vanishes for `k > n`.
-* **One step of the Lefschetz decomposition.** Since `Λ` is the adjoint of `L`, the primitive
-  subspace is the orthogonal complement of the image of `L`, so `⋀ᵏ⁺² V = L(⋀ᵏ V) ⊕ Pᵏ⁺²`,
-  orthogonally. The operator `L : ⋀ᵏ V → ⋀ᵏ⁺² V` is injective for `k < n`, which gives
-  `dim Pᵏ⁺² = C(2n, k + 2) - C(2n, k)`. This holds for every `k`, the right-hand side being a
-  truncated difference: from degree `n + 1` on both sides vanish.
-* **The Lefschetz decomposition.** On a primitive `j`-vector `p`, the operator `Λ L` acts on
-  `Lⁱ p` by the scalar `(i + 1)(n - j - i)`. Hence `L` and `Λ` move between the **Lefschetz
-  summands** `Lⁱ Pᵏ⁻²ⁱ ⊆ ⋀ᵏ V` (`TauCeti.AlmostComplexStructure.lefschetzSummand`), the
-  `k`-vectors `ωⁱ ∧ p` with `p` primitive: `L` maps `Lⁱ Pᵏ⁻²ⁱ` onto `Lⁱ⁺¹ Pᵏ⁻²ⁱ` and `Λ` maps it
-  back into `Lⁱ⁻¹ Pᵏ⁻²ⁱ`. Iterating the one-step decomposition, the summands span `⋀ᵏ V`, and
-  moving the factors `L` across the inner product shows that they are pairwise orthogonal. So
-  `⋀ᵏ V = ⊕ᵢ Lⁱ Pᵏ⁻²ⁱ`, an orthogonal internal direct sum, in which only the summands with
-  `k - n ≤ i ≤ k / 2` are nonzero.
+* *Pointwise hard Lefschetz.* The power $`L^j : \bigwedge^k V \to \bigwedge^{k+2j} V`
+  ({forward}`TauCeti.AlmostComplexStructure.lefschetzPow`) is injective when $`k + j \le n`, and
+  bijective when $`k + j = n`. In particular $`L^{n-k} : \bigwedge^k V \to \bigwedge^{2n-k} V` is an
+  isomorphism for $`k \le n`.
+* *Primitive $`k`-vectors.* The primitive subspace $`P^k \subseteq \bigwedge^k V`
+  ({forward}`TauCeti.AlmostComplexStructure.primitive`) is the kernel of $`L^{n+1-k}` (truncated
+  subtraction). In degrees $`k \ge 2` it is the kernel of $`\Lambda`; it is all of $`\bigwedge^k V`
+  for $`k < 2`, and it vanishes for $`k > n`.
+* *One step of the Lefschetz decomposition.* Since $`\Lambda` is the adjoint of $`L`, the primitive
+  subspace is the orthogonal complement of the image of $`L`, so
+  $`\bigwedge^{k+2} V = L(\bigwedge^k V) \oplus P^{k+2}`, orthogonally. The operator
+  $`L : \bigwedge^k V \to \bigwedge^{k+2} V` is injective for $`k < n`, which gives
+  $`\dim P^{k+2} = C(2n, k + 2) - C(2n, k)`. This holds for every $`k`, the right-hand side being a
+  truncated difference: from degree $`n + 1` on both sides vanish.
+* *The Lefschetz decomposition.* On a primitive $`j`-vector $`p`, the operator $`\Lambda L` acts on
+  $`L^i p` by the scalar $`(i + 1)(n - j - i)`. Hence $`L` and $`\Lambda` move between the
+  *Lefschetz summands* $`L^i P^{k-2i} \subseteq \bigwedge^k V`
+  ({forward}`TauCeti.AlmostComplexStructure.lefschetzSummand`), the $`k`-vectors $`\omega^i \land p`
+  with $`p` primitive: $`L` maps $`L^i P^{k-2i}` onto $`L^{i+1} P^{k-2i}` and $`\Lambda` maps it
+  back into $`L^{i-1} P^{k-2i}`. Iterating the one-step decomposition, the summands span
+  $`\bigwedge^k V`, and moving the factors $`L` across the inner product shows that they are
+  pairwise orthogonal. So $`\bigwedge^k V = \bigoplus_i L^i P^{k-2i}`, an orthogonal internal direct
+  sum, in which only the summands with $`k - n \le i \le k / 2` are nonzero.
 
-At a point of a Hermitian manifold, `V` is the tangent space with its metric and complex
+At a point of a Hermitian manifold, $`V` is the tangent space with its metric and complex
 structure. The pointwise hard Lefschetz isomorphism on forms is what, on a compact Kähler manifold,
 passes to harmonic forms and gives the hard Lefschetz theorem in cohomology, and the primitive
 decomposition of forms is the setting of the Hodge–Riemann bilinear relations.
 
 ## Implementation notes
 
-The three operators are realized on the whole exterior algebra: `L` as left multiplication by `ω`,
-`Λ` as `(1/2) ∑ᵢ ι_{J bᵢ} ι_{bᵢ}` for the standard orthonormal basis `b`, and `H` as the number
-operator `∑ᵢ ε_{bᵢ} ι_{bᵢ}` minus `n`. Their `sl₂` relations are checked on each exterior power
-from `[Λ, L] = (n - k) Id`, and the injectivity of powers of a raising operator on the
-eigenspaces of `H` (`TauCeti.Sl2.injOn_e_pow_eigenspace_neg`,
-`TauCeti.Sl2.injOn_f_pow_eigenspace`) does the rest. Bijectivity then follows from
-`dim ⋀ᵏ V = (2n choose k) = (2n choose 2n-k) = dim ⋀²ⁿ⁻ᵏ V`.
+The three operators are realized on the whole exterior algebra: $`L` as left multiplication by
+$`\omega`, $`\Lambda` as $`\frac{1}{2} \sum_i \iota_{J b_i} \iota_{b_i}` for the standard
+orthonormal basis $`b`, and $`H` as the number operator $`\sum_i \varepsilon_{b_i} \iota_{b_i}`
+minus $`n`. Their $`sl_2` relations are checked on each exterior power from
+$`[\Lambda, L] = (n - k) \operatorname{Id}`, and the injectivity of powers of a raising operator on
+the eigenspaces of $`H` ({name}`TauCeti.Sl2.injOn_e_pow_eigenspace_neg`,
+{name}`TauCeti.Sl2.injOn_f_pow_eigenspace`) does the rest. Bijectivity then follows from
+$`\dim \bigwedge^k V = \binom{2n}{k} = \binom{2n}{2n-k} = \dim \bigwedge^{2n-k} V`.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §1.2, Proposition 1.2.30
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §1.2, Proposition 1.2.30
   (pointwise hard Lefschetz and the Lefschetz decomposition).
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley (1978), Chapter 0, §7.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley (1978), Chapter 0, §7.
 -/
 
 public section
@@ -83,8 +93,9 @@ variable (J : AlmostComplexStructure V)
 
 /-! ### Powers of the Lefschetz operator -/
 
-/-- The power `L^j = ω^j ∧ ·` of the Lefschetz operator, from the `k`-th exterior power to the
-`(k + 2j)`-th: exterior multiplication by the `j`-th power of the Kähler two-vector `ω`. -/
+/-- The power $`L^j = \omega^j \land \cdot` of the Lefschetz operator, from the {lean}`k`-th
+exterior power to the $`(k + 2j)`-th: exterior multiplication by the {lean}`j`-th power of the
+Kähler two-vector $`\omega`. -/
 def lefschetzPow (j k : ℕ) : ⋀[ℝ]^k V →ₗ[ℝ] ⋀[ℝ]^(k + 2 * j) V :=
   (LinearMap.mulLeft ℝ ((J.kahlerForm : ExteriorAlgebra ℝ V) ^ j)).restrict fun _ hx ↦ by
     rw [LinearMap.mulLeft_apply]
@@ -92,59 +103,62 @@ def lefschetzPow (j k : ℕ) : ⋀[ℝ]^k V →ₗ[ℝ] ⋀[ℝ]^(k + 2 * j) V :
     rw [smul_eq_mul]
     ring
 
-/-- The power `L^j` of the Lefschetz operator is left multiplication by `ω^j` in the exterior
+/-- The power $`L^j` of the Lefschetz operator is left multiplication by $`\omega^j` in the exterior
 algebra. -/
 @[simp]
 theorem coe_lefschetzPow_apply (j k : ℕ) (x : ⋀[ℝ]^k V) :
     (J.lefschetzPow j k x : ExteriorAlgebra ℝ V) = (J.kahlerForm : ExteriorAlgebra ℝ V) ^ j * x :=
   (rfl)
 
-/-- `L^0` is the identity. -/
+/-- $`L^0` is the identity. -/
 theorem coe_lefschetzPow_zero_apply (k : ℕ) (x : ⋀[ℝ]^k V) :
     (J.lefschetzPow 0 k x : ExteriorAlgebra ℝ V) = x := by
   rw [coe_lefschetzPow_apply, pow_zero, one_mul]
 
-/-- `L^(j+1) = L ∘ L^j`. -/
+/-- $`L^{j+1} = L \circ L^j`. -/
 theorem coe_lefschetzPow_succ_apply (j k : ℕ) (x : ⋀[ℝ]^k V) :
     (J.lefschetzPow (j + 1) k x : ExteriorAlgebra ℝ V) =
       J.lefschetz (k + 2 * j) (J.lefschetzPow j k x) := by
   simp [pow_succ', mul_assoc]
 
-/-- The `j`-th power `ωʲ` of the Kähler two-vector, as an element of `⋀²ʲ V`. -/
+/-- The {lean}`j`-th power $`\omega^j` of the Kähler two-vector, as an element of
+$`\bigwedge^{2j} V`. -/
 def kahlerFormPow (j : ℕ) : ⋀[ℝ]^(2 * j) V :=
   ⟨(J.kahlerForm : ExteriorAlgebra ℝ V) ^ j, by
     have h := SetLike.pow_mem_graded j J.kahlerForm.property
     rwa [smul_eq_mul, mul_comm] at h⟩
 
-/-- `ωʲ ∈ ⋀²ʲ V` is the `j`-th power of `ω` in the exterior algebra. -/
+/-- $`\omega^j \in \bigwedge^{2j} V` is the {lean}`j`-th power of $`\omega` in the exterior algebra.
+-/
 @[simp]
 theorem coe_kahlerFormPow (j : ℕ) :
     (J.kahlerFormPow j : ExteriorAlgebra ℝ V) = (J.kahlerForm : ExteriorAlgebra ℝ V) ^ j :=
   (rfl)
 
-/-- The power `L^j` of the Lefschetz operator is also exterior multiplication by `ωʲ` on the
-right, `L^j x = x ∧ ωʲ`, since `ω` is central
-(`TauCeti.AlmostComplexStructure.commute_kahlerForm`). -/
+/-- The power $`L^j` of the Lefschetz operator is also exterior multiplication by $`\omega^j` on the
+right, $`L^j x = x \land \omega^j`, since $`\omega` is central
+({name}`TauCeti.AlmostComplexStructure.commute_kahlerForm`). -/
 theorem lefschetzPow_eq_wedge (j k : ℕ) (x : ⋀[ℝ]^k V) :
     J.lefschetzPow j k x = exteriorPower.wedge ℝ V k (2 * j) x (J.kahlerFormPow j) :=
   Subtype.ext <| by
     rw [coe_lefschetzPow_apply, coe_wedge, coe_kahlerFormPow,
       ((J.commute_kahlerForm x).pow_left j).eq]
 
-/-! ### The `sl₂`-triple on the exterior algebra -/
+/-! ### The $`sl_2`-triple on the exterior algebra -/
 
 /-- The Lefschetz operator on the whole exterior algebra. -/
 private def lefAlg : Module.End ℝ (ExteriorAlgebra ℝ V) :=
   LinearMap.mulLeft ℝ (J.kahlerForm : ExteriorAlgebra ℝ V)
 
-/-- The dual Lefschetz operator on the whole exterior algebra, `(1/2) ∑ᵢ ι_{J bᵢ} ι_{bᵢ}` for the
-standard orthonormal basis `b`. -/
+/-- The dual Lefschetz operator on the whole exterior algebra,
+$`\frac{1}{2} \sum_i \iota_{J b_i} \iota_{b_i}` for the standard orthonormal basis $`b`. -/
 private def dualLefAlg : Module.End ℝ (ExteriorAlgebra ℝ V) :=
   (2⁻¹ : ℝ) • ∑ i, contractLeft (Q := (0 : QuadraticForm ℝ V))
       (innerₗ V (J (stdOrthonormalBasis ℝ V i))) ∘ₗ
     contractLeft (Q := (0 : QuadraticForm ℝ V)) (innerₗ V (stdOrthonormalBasis ℝ V i))
 
-/-- The counting operator `H = (k - n) Id` on `⋀ᵏ V`, as the number operator minus `n`. -/
+/-- The counting operator $`H = (k - n) \operatorname{Id}` on $`\bigwedge^k V`, as the number
+operator minus $`n`. -/
 private def weightAlg (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : Module.End ℝ (ExteriorAlgebra ℝ V) :=
   ∑ i, LinearMap.mulLeft ℝ (ExteriorAlgebra.ι ℝ (stdOrthonormalBasis ℝ V i)) ∘ₗ
@@ -176,15 +190,15 @@ private theorem lefAlg_pow_apply (j : ℕ) (x : ExteriorAlgebra ℝ V) :
     (J.lefAlg ^ j) x = (J.kahlerForm : ExteriorAlgebra ℝ V) ^ j * x := by
   rw [lefAlg, LinearMap.pow_mulLeft, LinearMap.mulLeft_apply]
 
-/-- The `k`-th exterior power lies in the `(k - n)`-eigenspace of the counting operator. -/
+/-- The {lean}`k`-th exterior power lies in the $`(k - n)`-eigenspace of the counting operator. -/
 private theorem mem_eigenspace {k : ℕ} {x : ExteriorAlgebra ℝ V} (hx : x ∈ ⋀[ℝ]^k V) :
     x ∈ (weightAlg V).eigenspace ((k : ℝ) - J.complexFinrank) := by
   rw [Module.End.mem_eigenspace_iff, weightAlg_apply hx, J.finrank_real_eq_two_mul_complexFinrank]
   push_cast
   ring_nf
 
-/-- In degree `k ≤ n`, the `k`-th exterior power lies in the `-(n - k)`-eigenspace of the counting
-operator. -/
+/-- In degree $`k \le n`, the {lean}`k`-th exterior power lies in the $`-(n - k)`-eigenspace of the
+counting operator. -/
 private theorem mem_eigenspace_neg {k : ℕ} (hk : k ≤ J.complexFinrank) {x : ExteriorAlgebra ℝ V}
     (hx : x ∈ ⋀[ℝ]^k V) :
     x ∈ (weightAlg V).eigenspace (-((J.complexFinrank - k : ℕ) : ℝ)) := by
@@ -195,7 +209,7 @@ private theorem mem_eigenspace_neg {k : ℕ} (hk : k ≤ J.complexFinrank) {x : 
 variable {J} (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
 include hJ
 
-/-- `[L, Λ] = (k - n) Id` on `⋀ᵏ V`. -/
+/-- $`[L, \Lambda] = (k - n) \operatorname{Id}` on $`\bigwedge^k V`. -/
 private theorem commutator_apply {k : ℕ} {x : ExteriorAlgebra ℝ V} (hx : x ∈ ⋀[ℝ]^k V) :
     J.lefAlg (J.dualLefAlg x) - J.dualLefAlg (J.lefAlg x) =
       ((k : ℝ) - (finrank ℝ V : ℝ) / 2) • x := by
@@ -234,13 +248,13 @@ private theorem hef : J.lefAlg * J.dualLefAlg - J.dualLefAlg * J.lefAlg = weight
   simp only [LinearMap.sub_apply, mul_apply_eq_comp, commutator_apply hJ hx,
     weightAlg_apply hx]
 
-/-- A vector of positive weight killed by `Λ` is zero. -/
+/-- A vector of positive weight killed by $`\Lambda` is zero. -/
 private theorem eq_zero_of_dualLefAlg_eq_zero {p : ℕ} (hp : 1 ≤ p) {x : ExteriorAlgebra ℝ V}
     (hx : x ∈ (weightAlg V).eigenspace (p : ℝ)) (hΛ : J.dualLefAlg x = 0) : x = 0 :=
   Sl2.injOn_f_pow_eigenspace hhe hhf (hef hJ) hp hx (zero_mem _) (by simpa using hΛ)
 
-/-- **`Λ` commutes with `L^(i+1)` on the `-i`-eigenspace**, by
-`Λ L^(i+1) = L^(i+1) Λ - (i + 1) L^i (H + i)`. -/
+/-- *$`\Lambda` commutes with $`L^{i+1}` on the $`-i`-eigenspace*, by
+$`\Lambda L^{i+1} = L^{i+1} \Lambda - (i + 1) L^i (H + i)`. -/
 private theorem dualLefAlg_lefAlg_pow {i : ℕ} {x : ExteriorAlgebra ℝ V}
     (hx : x ∈ (weightAlg V).eigenspace (-(i : ℝ))) :
     J.dualLefAlg ((J.lefAlg ^ (i + 1)) x) = (J.lefAlg ^ (i + 1)) (J.dualLefAlg x) := by
@@ -253,8 +267,8 @@ private theorem dualLefAlg_lefAlg_pow {i : ℕ} {x : ExteriorAlgebra ℝ V}
 
 /-! ### Pointwise hard Lefschetz -/
 
-/-- **`L^j` is injective on `⋀ᵏ V` for `k + j ≤ n`**, where `n` is the complex dimension: the
-powers of the Lefschetz operator up to the middle degree are injective. -/
+/-- *$`L^j` is injective on $`\bigwedge^k V` for $`k + j \le n`*, where $`n` is the complex
+dimension: the powers of the Lefschetz operator up to the middle degree are injective. -/
 theorem lefschetzPow_injective {j k : ℕ} (h : k + j ≤ J.complexFinrank) :
     Function.Injective (J.lefschetzPow j k) := by
   intro x y hxy
@@ -263,15 +277,16 @@ theorem lefschetzPow_injective {j k : ℕ} (h : k + j ≤ J.complexFinrank) :
     (J.mem_eigenspace_neg (by omega) y.property) ?_)
   simpa [lefAlg_pow_apply] using congrArg Subtype.val hxy
 
-/-- **`L` is injective on `⋀ᵏ V` for `k < n`**, the complex dimension. -/
+/-- *$`L` is injective on $`\bigwedge^k V` for $`k < n`*, the complex dimension. -/
 theorem lefschetz_injective {k : ℕ} (h : k + 1 ≤ J.complexFinrank) :
     Function.Injective (J.lefschetz k) := fun x y hxy ↦
   lefschetzPow_injective hJ (j := 1) h <| Subtype.ext <| by
     rw [coe_lefschetzPow_apply, coe_lefschetzPow_apply, pow_one, ← coe_lefschetz_apply,
       ← coe_lefschetz_apply, hxy]
 
-/-- **Pointwise hard Lefschetz.** For `k + j = n`, the complex dimension, the power
-`L^j : ⋀ᵏ V → ⋀ᵏ⁺²ʲ V = ⋀²ⁿ⁻ᵏ V` of the Lefschetz operator is a linear isomorphism. -/
+/-- *Pointwise hard Lefschetz.* For $`k + j = n`, the complex dimension, the power
+$`L^j : \bigwedge^k V \to \bigwedge^{k+2j} V = \bigwedge^{2n-k} V` of the Lefschetz operator is a
+linear isomorphism. -/
 theorem lefschetzPow_bijective {j k : ℕ} (h : k + j = J.complexFinrank) :
     Function.Bijective (J.lefschetzPow j k) := by
   have hinj := lefschetzPow_injective hJ h.le
@@ -281,27 +296,29 @@ theorem lefschetzPow_bijective {j k : ℕ} (h : k + j = J.complexFinrank) :
   congr 1
   omega
 
-/-! ### Primitive `k`-vectors -/
+/-! ### Primitive $`k`-vectors -/
 
 omit hJ in
 variable (J) in
-/-- The **primitive `k`-vectors** of an almost complex structure `J` of complex dimension `n`:
-the kernel of `L^(n+1-k) : ⋀ᵏ V → ⋀^(k + 2(n+1-k)) V`, with truncated subtraction `n + 1 - k`.
-For `k > n` the exponent is zero and `L^0` is the identity, so the kernel is zero
-(`TauCeti.AlmostComplexStructure.primitive_eq_bot`). With `J` orthogonal, in degrees `k ≥ 2` these
-are the `k`-vectors killed by the dual Lefschetz operator `Λ`
-(`TauCeti.AlmostComplexStructure.primitive_add_two_eq_ker_dualLefschetz`). -/
+/-- The *primitive {lean}`k`-vectors* of an almost complex structure {lean}`J` of complex dimension
+$`n`: the kernel of $`L^{n+1-k} : \bigwedge^k V \to \bigwedge^{k + 2(n+1-k)} V`, with truncated
+subtraction $`n + 1 - k`. For $`k > n` the exponent is zero and $`L^0` is the identity, so the
+kernel is zero ({forward}`TauCeti.AlmostComplexStructure.primitive_eq_bot`). With {lean}`J`
+orthogonal, in degrees $`k \ge 2` these are the {lean}`k`-vectors killed by the dual Lefschetz
+operator $`\Lambda`
+({forward}`TauCeti.AlmostComplexStructure.primitive_add_two_eq_ker_dualLefschetz`). -/
 def primitive (k : ℕ) : Submodule ℝ (⋀[ℝ]^k V) :=
   LinearMap.ker (J.lefschetzPow (J.complexFinrank + 1 - k) k)
 
 omit hJ in
-/-- A `k`-vector is primitive exactly when `L^(n+1-k)` kills it. -/
+/-- A {lean}`k`-vector is primitive exactly when $`L^{n+1-k}` kills it. -/
 theorem mem_primitive_iff {k : ℕ} {x : ⋀[ℝ]^k V} :
     x ∈ J.primitive k ↔ J.lefschetzPow (J.complexFinrank + 1 - k) k x = 0 :=
   LinearMap.mem_ker
 
 omit hJ in
-/-- **There are no nonzero primitive `k`-vectors in degrees `k > n`**, the complex dimension. -/
+/-- *There are no nonzero primitive {lean}`k`-vectors in degrees $`k > n`*, the complex dimension.
+-/
 theorem primitive_eq_bot {k : ℕ} (hk : J.complexFinrank < k) : J.primitive k = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun x hx ↦ Subtype.ext ?_
   have h := congrArg Subtype.val (mem_primitive_iff.mp hx)
@@ -309,7 +326,7 @@ theorem primitive_eq_bot {k : ℕ} (hk : J.complexFinrank < k) : J.primitive k =
     one_mul] at h
 
 omit hJ in
-/-- **Every `k`-vector of degree `k < 2` is primitive.** -/
+/-- *Every {lean}`k`-vector of degree $`k < 2` is primitive.* -/
 theorem primitive_eq_top_of_lt_two {k : ℕ} (hk : k < 2) : J.primitive k = ⊤ := by
   refine Submodule.eq_top_iff'.mpr fun x ↦ mem_primitive_iff.mpr ?_
   -- The target `⋀ᵏ⁺²⁽ⁿ⁺¹⁻ᵏ⁾ V` has degree above `dim V = 2n`, so it is zero.
@@ -317,8 +334,8 @@ theorem primitive_eq_top_of_lt_two {k : ℕ} (hk : k < 2) : J.primitive k = ⊤ 
   rw [J.finrank_real_eq_two_mul_complexFinrank]
   omega
 
-/-- **Primitive `k`-vectors are those killed by `Λ`.** For `k ≥ 2`, a `k`-vector `x` satisfies
-`L^(n+1-k) x = 0` exactly when `Λ x = 0`. -/
+/-- *Primitive {lean}`k`-vectors are those killed by $`\Lambda`.* For $`k \ge 2`, a {lean}`k`-vector
+$`x` satisfies $`L^{n+1-k} x = 0` exactly when $`\Lambda x = 0`. -/
 theorem primitive_add_two_eq_ker_dualLefschetz (k : ℕ) :
     J.primitive (k + 2) = LinearMap.ker (J.dualLefschetz k) := by
   ext x
@@ -358,31 +375,32 @@ theorem primitive_add_two_eq_ker_dualLefschetz (k : ℕ) :
         ring
       · rw [dualLefAlg_lefAlg_pow hJ hx, h0, map_zero]
 
-/-- A `(k + 2)`-vector is primitive exactly when `Λ` kills it. -/
+/-- A $`(k + 2)`-vector is primitive exactly when $`\Lambda` kills it. -/
 theorem mem_primitive_add_two_iff {k : ℕ} {x : ⋀[ℝ]^(k + 2) V} :
     x ∈ J.primitive (k + 2) ↔ J.dualLefschetz k x = 0 := by
   rw [primitive_add_two_eq_ker_dualLefschetz hJ, LinearMap.mem_ker]
 
 /-! ### One step of the Lefschetz decomposition -/
 
-/-- **Primitive `k`-vectors are orthogonal to the image of `L`**: in degree `k + 2`, the primitive
-subspace is the orthogonal complement of `L(⋀ᵏ V)`. -/
+/-- *Primitive {lean}`k`-vectors are orthogonal to the image of $`L`*: in degree $`k + 2`, the
+primitive subspace is the orthogonal complement of $`L(\bigwedge^k V)`. -/
 theorem primitive_add_two_eq_orthogonal_range_lefschetz (k : ℕ) :
     J.primitive (k + 2) = (LinearMap.range (J.lefschetz k))ᗮ := by
   rw [primitive_add_two_eq_ker_dualLefschetz hJ, LinearMap.orthogonal_range, adjoint_lefschetz]
 
-/-- **One step of the Lefschetz decomposition**, `⋀ᵏ⁺² V = L(⋀ᵏ V) ⊕ Pᵏ⁺²`: every `(k + 2)`-vector
-is uniquely the sum of a vector `ω ∧ y` in the image of `L` and a primitive `(k + 2)`-vector, and
-the two summands are orthogonal
-(`TauCeti.AlmostComplexStructure.primitive_add_two_eq_orthogonal_range_lefschetz`). -/
+/-- *One step of the Lefschetz decomposition*,
+$`\bigwedge^{k+2} V = L(\bigwedge^k V) \oplus P^{k+2}`: every $`(k + 2)`-vector is uniquely the sum
+of a vector $`\omega \land y` in the image of $`L` and a primitive $`(k + 2)`-vector, and the two
+summands are orthogonal
+({name}`TauCeti.AlmostComplexStructure.primitive_add_two_eq_orthogonal_range_lefschetz`). -/
 theorem isCompl_range_lefschetz_primitive (k : ℕ) :
     IsCompl (LinearMap.range (J.lefschetz k)) (J.primitive (k + 2)) := by
   rw [primitive_add_two_eq_orthogonal_range_lefschetz hJ]
   exact Submodule.isCompl_orthogonal _
 
 include hJ in
-/-- **The primitive `(k + 2)`-vectors have dimension `C(2n, k + 2) - C(2n, k)`**, where `n` is the
-complex dimension. From degree `n + 1` on both sides vanish, the right-hand side as a truncated
+/-- *The primitive $`(k + 2)`-vectors have dimension $`C(2n, k + 2) - C(2n, k)`*, where $`n` is the
+complex dimension. From degree $`n + 1` on both sides vanish, the right-hand side as a truncated
 difference. -/
 theorem finrank_primitive_add_two (k : ℕ) :
     finrank ℝ (J.primitive (k + 2)) =
@@ -397,9 +415,9 @@ theorem finrank_primitive_add_two (k : ℕ) :
   · rw [primitive_eq_bot (by omega), finrank_bot] at h ⊢
     omega
 
-/-! ### `Λ L` on the image of a primitive vector -/
+/-! ### $`\Lambda L` on the image of a primitive vector -/
 
-/-- A primitive vector, read in the exterior algebra, is killed by `Λ`. -/
+/-- A primitive vector, read in the exterior algebra, is killed by $`\Lambda`. -/
 private theorem dualLefAlg_eq_zero_of_mem_primitive {j : ℕ} {p : ⋀[ℝ]^j V}
     (hp : p ∈ J.primitive j) : J.dualLefAlg p = 0 := by
   obtain hj | hj := lt_or_ge j 2
@@ -407,8 +425,10 @@ private theorem dualLefAlg_eq_zero_of_mem_primitive {j : ℕ} {p : ⋀[ℝ]^j V}
   · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hj
     rw [J.dualLefAlg_apply_coe, (mem_primitive_add_two_iff hJ).mp hp, ZeroMemClass.coe_zero]
 
-/-- `Λ (ωⁱ⁺¹ ∧ p) = (i + 1)(n - j - i) ωⁱ ∧ p` for a `j`-vector `p` killed by `Λ`: the
-commutation formula `Λ Lⁱ⁺¹ = Lⁱ⁺¹ Λ - (i + 1) Lⁱ (H + i)` on the `(j - n)`-eigenvector `p`. -/
+/-- $`\Lambda (\omega^{i+1} \land p) = (i + 1)(n - j - i) \omega^i \land p` for a {lean}`j`-vector
+{lean}`p` killed by $`\Lambda`: the commutation formula
+$`\Lambda L^{i+1} = L^{i+1} \Lambda - (i + 1) L^i (H + i)` on the $`(j - n)`-eigenvector {lean}`p`.
+-/
 private theorem dualLefAlg_kahlerForm_pow_succ_mul {j : ℕ} {p : ExteriorAlgebra ℝ V}
     (hp : p ∈ ⋀[ℝ]^j V) (hΛ : J.dualLefAlg p = 0) (i : ℕ) :
     J.dualLefAlg ((J.kahlerForm : ExteriorAlgebra ℝ V) ^ (i + 1) * p) =
@@ -424,10 +444,11 @@ private theorem dualLefAlg_kahlerForm_pow_succ_mul {j : ℕ} {p : ExteriorAlgebr
   push_cast
   ring
 
-/-- **`Λ L` acts on `Lⁱ p` by `(i + 1)(n - j - i)`** for a primitive `j`-vector `p`, where `n` is
-the complex dimension: `Λ (ω ∧ ωⁱ ∧ p) = (i + 1)(n - j - i) ωⁱ ∧ p`. This is the `sl₂` relation
-that makes `L` and `Λ` raise and lower along the strings `p, L p, L² p, …` of the Lefschetz
-decomposition. -/
+/-- *$`\Lambda L` acts on $`L^i p` by $`(i + 1)(n - j - i)`* for a primitive {lean}`j`-vector
+{lean}`p`, where $`n` is the complex dimension:
+$`\Lambda (\omega \land \omega^i \land p) = (i + 1)(n - j - i) \omega^i \land p`. This is the
+$`sl_2` relation that makes $`L` and $`\Lambda` raise and lower along the strings
+$`p, L p, L^2 p, \ldots` of the Lefschetz decomposition. -/
 theorem dualLefschetz_lefschetz_lefschetzPow {i j : ℕ} {p : ⋀[ℝ]^j V} (hp : p ∈ J.primitive j) :
     J.dualLefschetz (j + 2 * i) (J.lefschetz (j + 2 * i) (J.lefschetzPow i j p)) =
       (((i : ℝ) + 1) * ((J.complexFinrank : ℝ) - j - i)) • J.lefschetzPow i j p := by
@@ -441,48 +462,49 @@ theorem dualLefschetz_lefschetz_lefschetzPow {i j : ℕ} {p : ⋀[ℝ]^j V} (hp 
 omit hJ
 
 variable (J) in
-/-- The **Lefschetz summand** `Lⁱ Pᵏ⁻²ⁱ` of `⋀ᵏ V`: the `k`-vectors `ωⁱ ∧ p` with `p` a primitive
-`(k - 2i)`-vector. It is zero when `2i > k`
-(`TauCeti.AlmostComplexStructure.lefschetzSummand_eq_bot`) and when `k - i > n`, the complex
-dimension
-(`TauCeti.AlmostComplexStructure.lefschetzSummand_eq_bot_of_complexFinrank_lt`). -/
+/-- The *Lefschetz summand* $`L^i P^{k-2i}` of $`\bigwedge^k V`: the {lean}`k`-vectors
+$`\omega^i \land p` with $`p` a primitive $`(k - 2i)`-vector. It is zero when $`2i > k`
+({forward}`TauCeti.AlmostComplexStructure.lefschetzSummand_eq_bot`) and when $`k - i > n`, the
+complex dimension
+({forward}`TauCeti.AlmostComplexStructure.lefschetzSummand_eq_bot_of_complexFinrank_lt`). -/
 def lefschetzSummand (k i : ℕ) : Submodule ℝ (⋀[ℝ]^k V) :=
   ((J.primitive (k - 2 * i)).map (LinearMap.mulLeft ℝ ((J.kahlerForm : ExteriorAlgebra ℝ V) ^ i) ∘ₗ
     (⋀[ℝ]^(k - 2 * i) V).subtype)).comap (⋀[ℝ]^k V).subtype
 
-/-- A `k`-vector lies in the Lefschetz summand `Lⁱ Pᵏ⁻²ⁱ` exactly when it is `ωⁱ ∧ p` for a
-primitive `(k - 2i)`-vector `p`. -/
+/-- A {lean}`k`-vector lies in the Lefschetz summand $`L^i P^{k-2i}` exactly when it is
+$`\omega^i \land p` for a primitive $`(k - 2i)`-vector $`p`. -/
 theorem mem_lefschetzSummand_iff {k i : ℕ} {x : ⋀[ℝ]^k V} :
     x ∈ J.lefschetzSummand k i ↔
       ∃ p ∈ J.primitive (k - 2 * i), (J.kahlerForm : ExteriorAlgebra ℝ V) ^ i * p = x := by
   simp [lefschetzSummand]
 
-/-- A `(j + 2i)`-vector lies in the Lefschetz summand `Lⁱ Pʲ` exactly when it is `Lⁱ p` for a
-primitive `j`-vector `p`. -/
+/-- A $`(j + 2i)`-vector lies in the Lefschetz summand $`L^i P^j` exactly when it is $`L^i p` for a
+primitive {lean}`j`-vector $`p`. -/
 theorem mem_lefschetzSummand_add_iff {i j : ℕ} {x : ⋀[ℝ]^(j + 2 * i) V} :
     x ∈ J.lefschetzSummand (j + 2 * i) i ↔ ∃ p ∈ J.primitive j, J.lefschetzPow i j p = x := by
   rw [mem_lefschetzSummand_iff, Nat.add_sub_cancel]
   simp only [Subtype.ext_iff, coe_lefschetzPow_apply]
 
-/-- `Lⁱ` maps a primitive `j`-vector into the Lefschetz summand `Lⁱ Pʲ` of `⋀ʲ⁺²ⁱ V`. -/
+/-- $`L^i` maps a primitive {lean}`j`-vector into the Lefschetz summand $`L^i P^j` of
+$`\bigwedge^{j+2i} V`. -/
 theorem lefschetzPow_mem_lefschetzSummand {i j : ℕ} {p : ⋀[ℝ]^j V} (hp : p ∈ J.primitive j) :
     J.lefschetzPow i j p ∈ J.lefschetzSummand (j + 2 * i) i :=
   mem_lefschetzSummand_add_iff.mpr ⟨p, hp, rfl⟩
 
-/-- `L (ωⁱ ∧ p) = ωⁱ⁺¹ ∧ p`. -/
+/-- $`L (\omega^i \land p) = \omega^{i+1} \land p`. -/
 private theorem coe_lefschetz_eq_kahlerForm_pow_succ_mul {i k : ℕ} {x : ⋀[ℝ]^k V}
     {p : ExteriorAlgebra ℝ V} (hpx : (J.kahlerForm : ExteriorAlgebra ℝ V) ^ i * p = x) :
     (J.lefschetz k x : ExteriorAlgebra ℝ V) = J.kahlerForm ^ (i + 1) * p := by
   rw [coe_lefschetz_apply, ← hpx, ← mul_assoc, ← pow_succ']
 
-/-- The summand `L⁰ Pᵏ` is the primitive subspace `Pᵏ`. -/
+/-- The summand $`L^0 P^k` is the primitive subspace $`P^k`. -/
 @[simp]
 theorem lefschetzSummand_zero (k : ℕ) : J.lefschetzSummand k 0 = J.primitive k := by
   ext x
   rw [mem_lefschetzSummand_iff, mul_zero, Nat.sub_zero]
   simp
 
-/-- **`Lⁱ Pᵏ⁻²ⁱ` vanishes for `2i > k`.** -/
+/-- *$`L^i P^{k-2i}` vanishes for $`2i > k`.* -/
 theorem lefschetzSummand_eq_bot {k i : ℕ} (h : k < 2 * i) : J.lefschetzSummand k i = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun x hx ↦ Subtype.ext ?_
   obtain ⟨p, -, hpx⟩ := mem_lefschetzSummand_iff.mp hx
@@ -493,8 +515,8 @@ theorem lefschetzSummand_eq_bot {k i : ℕ} (h : k < 2 * i) : J.lefschetzSummand
     ((DirectSum.Decomposition.isInternal fun l : ℕ ↦ ⋀[ℝ]^l V).submodule_iSupIndep.pairwiseDisjoint
       (by omega : k ≠ k - 2 * i + 2 * i)) _ x.property hmem)
 
-/-- **`Lⁱ Pᵏ⁻²ⁱ` vanishes for `k - i > n`**, the complex dimension: `Lⁱ` kills the primitive
-`j`-vectors when `j + i > n`. -/
+/-- *$`L^i P^{k-2i}` vanishes for $`k - i > n`*, the complex dimension: $`L^i` kills the primitive
+$`j`-vectors when $`j + i > n`. -/
 theorem lefschetzSummand_eq_bot_of_complexFinrank_lt {k i : ℕ} (h : J.complexFinrank < k - i) :
     J.lefschetzSummand k i = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun x hx ↦ Subtype.ext ?_
@@ -507,15 +529,15 @@ theorem lefschetzSummand_eq_bot_of_complexFinrank_lt {k i : ℕ} (h : J.complexF
     rw [← pow_add, Nat.sub_add_cancel (by omega)]
   rw [ZeroMemClass.coe_zero, ← hpx, hi, mul_assoc, hp', mul_zero]
 
-/-- **`L` maps `Lⁱ Pᵏ⁻²ⁱ` into `Lⁱ⁺¹ Pᵏ⁻²ⁱ`**, the next summand in degree `k + 2`. -/
+/-- *$`L` maps $`L^i P^{k-2i}` into $`L^{i+1} P^{k-2i}`*, the next summand in degree $`k + 2`. -/
 theorem lefschetz_mem_lefschetzSummand {k i : ℕ} {x : ⋀[ℝ]^k V} (hx : x ∈ J.lefschetzSummand k i) :
     J.lefschetz k x ∈ J.lefschetzSummand (k + 2) (i + 1) := by
   obtain ⟨p, hp, hpx⟩ := mem_lefschetzSummand_iff.mp hx
   rw [mem_lefschetzSummand_iff, show k + 2 - 2 * (i + 1) = k - 2 * i by omega]
   exact ⟨p, hp, (J.coe_lefschetz_eq_kahlerForm_pow_succ_mul hpx).symm⟩
 
-/-- **`L` maps `Lⁱ Pᵏ⁻²ⁱ` onto `Lⁱ⁺¹ Pᵏ⁻²ⁱ`**: the summand `Lⁱ⁺¹ Pᵏ⁻²ⁱ` of `⋀ᵏ⁺² V` is the image
-under `L` of the summand `Lⁱ Pᵏ⁻²ⁱ` of `⋀ᵏ V`. -/
+/-- *$`L` maps $`L^i P^{k-2i}` onto $`L^{i+1} P^{k-2i}`*: the summand $`L^{i+1} P^{k-2i}` of
+$`\bigwedge^{k+2} V` is the image under $`L` of the summand $`L^i P^{k-2i}` of $`\bigwedge^k V`. -/
 theorem lefschetzSummand_add_two_succ (k i : ℕ) :
     J.lefschetzSummand (k + 2) (i + 1) = (J.lefschetzSummand k i).map (J.lefschetz k) := by
   refine le_antisymm (fun x hx ↦ ?_) (Submodule.map_le_iff_le_comap.mpr fun _ ↦
@@ -531,7 +553,8 @@ theorem lefschetzSummand_add_two_succ (k i : ℕ) :
     rw [← coe_lefschetzPow_succ_apply, coe_lefschetzPow_apply, hpx]⟩
 
 include hJ in
-/-- **`Λ` maps `Lⁱ⁺¹ Pᵏ⁻²ⁱ` into `Lⁱ Pᵏ⁻²ⁱ`**, the previous summand in degree `k`. -/
+/-- *$`\Lambda` maps $`L^{i+1} P^{k-2i}` into $`L^i P^{k-2i}`*, the previous summand in degree
+{lean}`k`. -/
 theorem dualLefschetz_mem_lefschetzSummand {k i : ℕ} {x : ⋀[ℝ]^(k + 2) V}
     (hx : x ∈ J.lefschetzSummand (k + 2) (i + 1)) :
     J.dualLefschetz k x ∈ J.lefschetzSummand k i := by
@@ -546,9 +569,9 @@ theorem dualLefschetz_mem_lefschetzSummand {k i : ℕ} {x : ⋀[ℝ]^(k + 2) V}
     Submodule.coe_smul, mul_smul_comm]
 
 include hJ in
-/-- Vectors of the summands `Lⁱ Pᵏ⁻²ⁱ` and `Lⁱ' Pᵏ⁻²ⁱ'` with `i < i'` are orthogonal. Write the
-second as `L y`; then `⟪x, L y⟫ = ⟪Λ x, y⟫`, and `Λ x` lies in `Lⁱ⁻¹ Pᵏ⁻²ⁱ` (or vanishes, for
-`i = 0`, as `x` is primitive). -/
+/-- Vectors of the summands $`L^i P^{k-2i}` and $`L^{i'} P^{k-2i'}` with $`i < i'` are orthogonal.
+Write the second as $`L y`; then $`\langle x, L y \rangle = \langle \Lambda x, y \rangle`, and
+$`\Lambda x` lies in $`L^{i-1} P^{k-2i}` (or vanishes, for $`i = 0`, as {lean}`x` is primitive). -/
 private theorem inner_eq_zero_of_mem_lefschetzSummand_of_lt {i i' k : ℕ} (hii' : i < i')
     {x y : ⋀[ℝ]^k V} (hx : x ∈ J.lefschetzSummand k i) (hy : y ∈ J.lefschetzSummand k i') :
     ⟪x, y⟫ = 0 := by
@@ -570,7 +593,7 @@ private theorem inner_eq_zero_of_mem_lefschetzSummand_of_lt {i i' k : ℕ} (hii'
 termination_by i
 
 include hJ in
-/-- **The Lefschetz summands of `⋀ᵏ V` are pairwise orthogonal.** -/
+/-- *The Lefschetz summands of $`\bigwedge^k V` are pairwise orthogonal.* -/
 theorem isOrtho_lefschetzSummand {k i i' : ℕ} (h : i ≠ i') :
     J.lefschetzSummand k i ⟂ J.lefschetzSummand k i' := by
   refine Submodule.isOrtho_iff_inner_eq.mpr fun x hx y hy ↦ ?_
@@ -580,15 +603,15 @@ theorem isOrtho_lefschetzSummand {k i i' : ℕ} (h : i ≠ i') :
     exact inner_eq_zero_of_mem_lefschetzSummand_of_lt hJ h hy hx
 
 include hJ in
-/-- The Lefschetz summands of `⋀ᵏ V` form an orthogonal family. -/
+/-- The Lefschetz summands of $`\bigwedge^k V` form an orthogonal family. -/
 theorem orthogonalFamily_lefschetzSummand (k : ℕ) :
     OrthogonalFamily ℝ (fun i ↦ J.lefschetzSummand k i)
       fun i ↦ (J.lefschetzSummand k i).subtypeₗᵢ :=
   orthogonalFamily_iff_pairwise.mpr fun _ _ h ↦ isOrtho_lefschetzSummand hJ h
 
 include hJ in
-/-- **The Lefschetz summands span `⋀ᵏ V`**: every `k`-vector is a sum `∑ᵢ ωⁱ ∧ pᵢ` with `pᵢ` a
-primitive `(k - 2i)`-vector. -/
+/-- *The Lefschetz summands span $`\bigwedge^k V`*: every {lean}`k`-vector is a sum
+$`\sum_i \omega^i \land p_i` with $`p_i` a primitive $`(k - 2i)`-vector. -/
 theorem iSup_lefschetzSummand_eq_top (k : ℕ) : ⨆ i, J.lefschetzSummand k i = ⊤ := by
   induction k using Nat.strong_induction_on with
   | _ k ih =>
@@ -604,10 +627,11 @@ theorem iSup_lefschetzSummand_eq_top (k : ℕ) : ⨆ i, J.lefschetzSummand k i =
   exact le_iSup _ (i + 1)
 
 include hJ in
-/-- **The Lefschetz decomposition** `⋀ᵏ V = ⨁ᵢ Lⁱ Pᵏ⁻²ⁱ`: every `k`-vector is uniquely a sum
-`∑ᵢ ωⁱ ∧ pᵢ` of vectors of the Lefschetz summands, which are moreover pairwise orthogonal
-(`TauCeti.AlmostComplexStructure.orthogonalFamily_lefschetzSummand`). Only the summands with
-`k - n ≤ i ≤ k / 2` are nonzero. -/
+/-- *The Lefschetz decomposition* $`\bigwedge^k V = \bigoplus_i L^i P^{k-2i}`: every
+{lean}`k`-vector is uniquely a sum $`\sum_i \omega^i \land p_i` of vectors of the Lefschetz
+summands, which are moreover pairwise orthogonal
+({name}`TauCeti.AlmostComplexStructure.orthogonalFamily_lefschetzSummand`). Only the summands with
+$`k - n \le i \le k / 2` are nonzero. -/
 theorem isInternal_lefschetzSummand (k : ℕ) : DirectSum.IsInternal (J.lefschetzSummand k) :=
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top
     (orthogonalFamily_lefschetzSummand hJ k).independent (iSup_lefschetzSummand_eq_top hJ k)

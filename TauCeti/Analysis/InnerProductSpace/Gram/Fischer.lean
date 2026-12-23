@@ -9,12 +9,14 @@ public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import TauCeti.Analysis.Matrix.PosSemidef.Basic
 public import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 
+set_option doc.verso true
+
 /-!
 # The overlapping-family Gram determinant inequality
 
-For three finite families `u`, `v`, `w`, the product of the Gram determinants
-of `u` and `(u,v,w)` is at most the product for `(u,v)` and `(u,w)`.
-Taking `u` to be a basis of an intersection and completing it to bases of two
+For three finite families $`u`, $`v`, $`w`, the product of the Gram determinants
+of $`u` and $`(u,v,w)` is at most the product for $`(u,v)` and $`(u,w)`.
+Taking $`u` to be a basis of an intersection and completing it to bases of two
 subspaces gives the archimedean determinant estimate for subspace-height
 submodularity. No independence or finite-dimensional ambient-space hypothesis
 is needed; empty and dependent families are included.
@@ -23,7 +25,7 @@ is needed; empty and dependent families are included.
 
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative
   Subspace Theorem*, §6.1, (6.12).
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, §7.8.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, §7.8.
 -/
 
 public section

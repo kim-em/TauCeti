@@ -3477,3 +3477,5 @@
 2026-12-23 14:59:52 pause: avail 35 GB, swap free 15 GB, load 362
 2026-12-23 14:59:54 pause: avail 35 GB, swap free 14 GB, load 354
 2026-12-23 15:00:25 pause: avail 32 GB, swap free 17 GB, load 348
+2026-12-23 15:23:06 chunk 14 done in 2684s: 500 files, chunk cost $43.87, escalated 113, errors 0; total 20107 files, $1285.48
+2026-12-23 15:23:07 chunk 15: 500 files from TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler/Taming.lean to TauCeti/Analysis/InnerProductSpace/Sphere/Hersch/Smooth.lean

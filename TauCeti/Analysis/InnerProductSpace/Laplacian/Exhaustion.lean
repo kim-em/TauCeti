@@ -10,44 +10,50 @@ import Mathlib.Analysis.Normed.Group.FunctionSeries
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Analytic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Basic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solving Poisson's equation along an exhaustion
 
-Let `Ω` be a subset of a finite-dimensional real inner product space, exhausted by sets
-`K n ⊆ interior (K (n + 1))`, so that `Ω` is open, and let `F` be a finite-dimensional real
-normed space. Suppose `uₙ : E → F` is of class `C^k`, `k ≥ 2`, at every point of `K n` and solves
-Poisson's equation `Δuₙ = f` near `K n`. Two successive local solutions differ near `K n` by a
-harmonic function. If `Hₙ` is harmonic on all of `Ω` and approximates `uₙ₊₁ - uₙ` uniformly on
-`K n` with summable errors, then the corrected telescoping series
+Let $`\Omega` be a subset of a finite-dimensional real inner product space, exhausted by sets
+$`K(n) \subseteq \operatorname{interior}(K(n + 1))`, so that $`\Omega` is open, and let $`F` be a
+finite-dimensional real normed space. Suppose $`u_n : E \to F` is of class $`C^k`, $`k \ge 2`, at
+every point of $`K(n)` and solves Poisson's equation $`\Delta u_n = f` near $`K(n)`. Two successive
+local solutions differ near $`K(n)` by a harmonic function. If $`H_n` is harmonic on all of
+$`\Omega` and approximates $`u_{n+1} - u_n` uniformly on $`K(n)` with summable errors, then the
+corrected telescoping series
 
-`v = u₀ + ∑ₙ (uₙ₊₁ - uₙ - Hₙ)`
+$`v = u_0 + \sum_n (u_{n+1} - u_n - H_n)`
 
-is of class `C^k` on `Ω` and solves `Δv = f` on all of `Ω`.
+is of class $`C^k` on $`\Omega` and solves $`\Delta v = f` on all of $`\Omega`.
 
-This is the step that turns approximation of harmonic functions on the sets of an exhaustion
-(Runge approximation) into global solvability of Poisson's equation on `Ω`, and from there into
-surjectivity of the top-degree Dolbeault operator. Local solutions near compact sets are provided
-by `TauCeti.exists_contDiff_laplacian_eventuallyEq_nhdsSet`, and compact exhaustions by sets with
-no relatively compact holes, the setting of harmonic Runge approximation, which would supply the
-`Hₙ`, by `IsOpen.exists_isFilledIn_compact_exhaustion`.
+This is the step that turns approximation of harmonic functions on the sets of an exhaustion (Runge
+approximation) into global solvability of Poisson's equation on $`\Omega`, and from there into
+surjectivity of the top-degree Dolbeault operator. Local solutions near compact sets are provided by
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Poisson")}`TauCeti.exists_contDiff_laplacian_eventuallyEq_nhdsSet`,
+and compact exhaustions by sets with no relatively compact holes, the setting of harmonic Runge
+approximation, which would supply the $`H_n`, by
+{name (scope := "TauCeti.Analysis.Normed.Module.Exhaustion")}`IsOpen.exists_isFilledIn_compact_exhaustion`.
 
-Only uniform approximation on each `K n` is needed. On `interior (K N)` the tail
-`∑_{n ≥ N} (uₙ₊₁ - uₙ - Hₙ)` is a uniform limit of harmonic functions, hence harmonic
-(`TauCeti.harmonicOnNhd_of_tendstoLocallyUniformlyOn`) and real analytic
-(`InnerProductSpace.HarmonicAt.analyticAt`), so near each point `v` is `u_N` plus a harmonic
+Only uniform approximation on each $`K(n)` is needed. On $`\operatorname{interior}(K(N))` the tail
+$`\sum_{n \ge N} (u_{n+1} - u_n - H_n)` is a uniform limit of harmonic functions, hence harmonic
+({name}`TauCeti.harmonicOnNhd_of_tendstoLocallyUniformlyOn`) and real analytic
+({name}`InnerProductSpace.HarmonicAt.analyticAt`), so near each point $`v` is $`u_N` plus a harmonic
 function.
 
 ## Main declarations
 
-* `TauCeti.contDiffOn_add_tsum_sub_sub_of_harmonicOnNhd`: `v` is of class `C^k` on `Ω`.
-* `TauCeti.laplacian_add_tsum_sub_sub_eq_of_harmonicOnNhd`: `Δv = f` on `Ω`.
+* {forward}`TauCeti.contDiffOn_add_tsum_sub_sub_of_harmonicOnNhd`: $`v` is of class $`C^k` on
+  $`\Omega`.
+* {forward}`TauCeti.laplacian_add_tsum_sub_sub_eq_of_harmonicOnNhd`: $`\Delta v = f` on $`\Omega`.
 
 ## References
 
 * B. Malgrange, *Existence et approximation des solutions des équations aux dérivées partielles
   et des équations de convolution*, Ann. Inst. Fourier 6 (1955–1956), 271–355.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., Section 1.4
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., Section 1.4
   (the same telescoping argument for the inhomogeneous Cauchy–Riemann equation on plane
   domains).
 -/
@@ -61,8 +67,8 @@ open InnerProductSpace Laplacian Filter Set Topology
 variable {E F : Type*} [NormedAddCommGroup F] {Ω : Set E} {K : ℕ → Set E} {u H : ℕ → E → F}
   {f : E → F} {ε : ℕ → ℝ} {k : WithTop ℕ∞}
 
-/-- At a point of `K N`, the corrected differences of index at least `N` are bounded by the
-errors. -/
+/-- At a point of {lean}`K N`, the corrected differences of index at least {lean}`N` are bounded by
+the errors. -/
 private theorem norm_sub_sub_le (hK : Monotone K)
     (hHu : ∀ n, ∀ x ∈ K n, ‖u (n + 1) x - u n x - H n x‖ ≤ ε n) {N : ℕ} {x : E} (hx : x ∈ K N)
     (m : ℕ) : ‖u (m + N + 1) x - u (m + N) x - H (m + N) x‖ ≤ ε (m + N) :=
@@ -70,8 +76,8 @@ private theorem norm_sub_sub_le (hK : Monotone K)
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedSpace ℝ F]
 
-/-- Two local solutions of `Δu = f` differ by a harmonic function, and so do their differences
-corrected by a harmonic function. -/
+/-- Two local solutions of $`\Delta u = f` differ by a harmonic function, and so do their
+differences corrected by a harmonic function. -/
 private theorem harmonicOnNhd_sub_sub (hK : ∀ n, K n ⊆ interior (K (n + 1)))
     (hKΩ : ⋃ n, K n = Ω) (hk : 2 ≤ k) (hu : ∀ n, ∀ x ∈ K n, ContDiffAt ℝ k (u n) x)
     (huf : ∀ n, Δ (u n) =ᶠ[𝓝ˢ (K n)] f) (hH : ∀ n, HarmonicOnNhd (H n) Ω) (n : ℕ) :
@@ -86,7 +92,7 @@ private theorem harmonicOnNhd_sub_sub (hK : ∀ n, K n ⊆ interior (K (n + 1)))
 
 variable [FiniteDimensional ℝ F]
 
-/-- Near each point of `Ω`, the corrected telescoping series is a local solution `u_N` plus a
+/-- Near each point of {lean}`Ω`, the corrected telescoping series is a local solution $`u_N` plus a
 harmonic function. -/
 private theorem exists_harmonicAt_eventuallyEq_add (hK : ∀ n, K n ⊆ interior (K (n + 1)))
     (hKΩ : ⋃ n, K n = Ω) (hk : 2 ≤ k)
@@ -124,11 +130,12 @@ private theorem exists_harmonicAt_eventuallyEq_add (hK : ∀ n, K n ⊆ interior
     Finset.sum_range_sub (fun n ↦ u n y)]
   abel
 
-/-- **Regularity of the corrected telescoping series.** Let `Ω` be exhausted by sets
-`K n ⊆ interior (K (n + 1))`. Let `uₙ`, with values in a finite-dimensional real normed space,
-be of class `C^k`, `k ≥ 2`, at every point of `K n`, with `Δuₙ = f` near `K n`, and let `Hₙ` be
-harmonic on `Ω` with `‖uₙ₊₁ - uₙ - Hₙ‖ ≤ εₙ` on `K n`, where `ε` is summable.
-Then `v = u₀ + ∑ₙ (uₙ₊₁ - uₙ - Hₙ)` is of class `C^k` on `Ω`. -/
+/-- *Regularity of the corrected telescoping series.* Let {lean}`Ω` be exhausted by sets
+$`K(n) \subseteq \operatorname{interior}(K(n + 1))`. Let $`u_n`, with values in a finite-dimensional
+real normed space, be of class $`C^k`, $`k \ge 2`, at every point of $`K(n)`, with $`\Delta u_n = f`
+near $`K(n)`, and let $`H_n` be harmonic on {lean}`Ω` with
+$`\|u_{n+1} - u_n - H_n\| \le \varepsilon_n` on $`K(n)`, where {lean}`ε` is summable. Then
+$`v = u_0 + \sum_n (u_{n+1} - u_n - H_n)` is of class $`C^k` on {lean}`Ω`. -/
 theorem contDiffOn_add_tsum_sub_sub_of_harmonicOnNhd
     (hK : ∀ n, K n ⊆ interior (K (n + 1))) (hKΩ : ⋃ n, K n = Ω) (hk : 2 ≤ k)
     (hu : ∀ n, ∀ x ∈ K n, ContDiffAt ℝ k (u n) x)
@@ -139,11 +146,12 @@ theorem contDiffOn_add_tsum_sub_sub_of_harmonicOnNhd
   obtain ⟨N, hxN, w, hw, hv⟩ := exists_harmonicAt_eventuallyEq_add hK hKΩ hk hu huf hH hε hHu hx
   exact (((hu N x hxN).add hw.analyticAt.contDiffAt).congr_of_eventuallyEq hv).contDiffWithinAt
 
-/-- **Poisson's equation along an exhaustion.** Let `Ω` be exhausted by sets
-`K n ⊆ interior (K (n + 1))`. Let `uₙ`, with values in a finite-dimensional real normed space,
-be of class `C^k`, `k ≥ 2`, at every point of `K n`, with `Δuₙ = f` near `K n`, and let `Hₙ` be
-harmonic on `Ω` with `‖uₙ₊₁ - uₙ - Hₙ‖ ≤ εₙ` on `K n`, where `ε` is summable.
-Then `v = u₀ + ∑ₙ (uₙ₊₁ - uₙ - Hₙ)` solves `Δv = f` on all of `Ω`. -/
+/-- *Poisson's equation along an exhaustion.* Let {lean}`Ω` be exhausted by sets
+$`K(n) \subseteq \operatorname{interior}(K(n + 1))`. Let $`u_n`, with values in a finite-dimensional
+real normed space, be of class $`C^k`, $`k \ge 2`, at every point of $`K(n)`, with $`\Delta u_n = f`
+near $`K(n)`, and let $`H_n` be harmonic on {lean}`Ω` with
+$`\|u_{n+1} - u_n - H_n\| \le \varepsilon_n` on $`K(n)`, where {lean}`ε` is summable. Then
+$`v = u_0 + \sum_n (u_{n+1} - u_n - H_n)` solves $`\Delta v = f` on all of {lean}`Ω`. -/
 theorem laplacian_add_tsum_sub_sub_eq_of_harmonicOnNhd
     (hK : ∀ n, K n ⊆ interior (K (n + 1))) (hKΩ : ⋃ n, K n = Ω) (hk : 2 ≤ k)
     (hu : ∀ n, ∀ x ∈ K n, ContDiffAt ℝ k (u n) x)

@@ -7,59 +7,67 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair shift and a self-adjointness criterion
 
-Over `ℂ` the classical self-adjointness criterion of von Neumann asks that the deficiency operators
-`B ± i μ` of a symmetric operator be surjective. To treat real and complex scalars uniformly we use
-their real form instead. For a partial linear map `B` and `μ : ℝ`, the *pair shift* is
+Over $`\mathbb{C}` the classical self-adjointness criterion of von Neumann asks that the deficiency
+operators $`B \pm i \mu` of a symmetric operator be surjective. To treat real and complex scalars
+uniformly we use their real form instead. For a partial linear map $`B` and $`\mu : \mathbb{R}`, the
+_pair shift_ is
 
-`B.pairShift μ (x, y) = (μ • x - B y, B x + μ • y)`,
+$`\operatorname{pairShift}(B, \mu)(x, y) = (\mu \cdot x - B y, B x + \mu \cdot y)`,
 
-which is the operator `μ + i B` on the complexification `E ⊕ i E` written in real coordinates,
-so it makes sense over every `RCLike` field. For symmetric `B` it satisfies
+which is the operator $`\mu + i B` on the complexification $`E \oplus i E` written in real
+coordinates, so it makes sense over every {name}`RCLike` field. For symmetric $`B` it satisfies
 
-`‖μ • x - B y‖² + ‖B x + μ • y‖² = μ² (‖x‖² + ‖y‖²) + ‖B x‖² + ‖B y‖²`,
+$`\|\mu \cdot x - B y\|^2 + \|B x + \mu \cdot y\|^2 = \mu^2 (\|x\|^2 + \|y\|^2) + \|B x\|^2 + \|B y\|^2`,
 
-and for `μ ≠ 0` it characterizes self-adjointness: a symmetric `B` is self-adjoint exactly when
-`B.pairShift μ` is surjective (`LinearPMap.IsFormalAdjoint.isSelfAdjoint_iff_surjective_pairShift`).
-Surjectivity of the pair shift of a self-adjoint `A` comes from the orthogonal decomposition of the
-`L²` product along the closed graph of `A`.
+and for $`\mu \ne 0` it characterizes self-adjointness: a symmetric $`B` is self-adjoint exactly
+when $`\operatorname{pairShift}(B, \mu)` is surjective
+({forward}`LinearPMap.IsFormalAdjoint.isSelfAdjoint_iff_surjective_pairShift`). Surjectivity of the
+pair shift of a self-adjoint $`A` comes from the orthogonal decomposition of the $`L^2` product
+along the closed graph of $`A`.
 
 ## Main declarations
 
-* `LinearPMap.pairShift`: the pair shift `(x, y) ↦ (μ • x - B y, B x + μ • y)`.
-* `LinearPMap.IsFormalAdjoint.norm_smul_sub_sq_add_norm_add_smul_sq`: its norm identity.
-* `LinearPMap.IsFormalAdjoint.re_inner_pairShift`: its real-part identity
-  `re (⟪x, (B.pairShift μ (x, y)).1⟫ + ⟪y, (B.pairShift μ (x, y)).2⟫) = μ (‖x‖² + ‖y‖²)`.
-* `LinearPMap.IsFormalAdjoint.dense_domain_of_surjective_pairShift`: a symmetric map with a
+* {forward}`LinearPMap.pairShift`: the pair shift
+  $`(x, y) \mapsto (\mu \cdot x - B y, B x + \mu \cdot y)`.
+* {forward}`LinearPMap.IsFormalAdjoint.norm_smul_sub_sq_add_norm_add_smul_sq`: its norm identity.
+* {forward}`LinearPMap.IsFormalAdjoint.re_inner_pairShift`: its real-part identity
+  $`\operatorname{re}(\langle x, (\operatorname{pairShift}(B, \mu)(x, y))_1 \rangle + \langle y, (\operatorname{pairShift}(B, \mu)(x, y))_2 \rangle) = \mu (\|x\|^2 + \|y\|^2)`.
+* {forward}`LinearPMap.IsFormalAdjoint.dense_domain_of_surjective_pairShift`: a symmetric map with a
   surjective pair shift is densely defined.
-* `LinearPMap.IsFormalAdjoint.isSelfAdjoint_of_surjective_pairShift` and
-  `IsSelfAdjoint.surjective_pairShift`: the self-adjointness criterion and its converse, combined
-  in `LinearPMap.IsFormalAdjoint.isSelfAdjoint_iff_surjective_pairShift`.
-* `LinearPMap.isSelfAdjoint_of_surjective_addSub`: von Neumann's criterion over `ℂ`, a symmetric
-  map with `A + i` and `A - i` surjective is self-adjoint.
+* {forward}`LinearPMap.IsFormalAdjoint.isSelfAdjoint_of_surjective_pairShift` and
+  {forward}`IsSelfAdjoint.surjective_pairShift`: the self-adjointness criterion and its converse,
+  combined in {forward}`LinearPMap.IsFormalAdjoint.isSelfAdjoint_iff_surjective_pairShift`.
+* {forward}`LinearPMap.isSelfAdjoint_of_surjective_addSub`: von Neumann's criterion over
+  $`\mathbb{C}`, a symmetric map with $`A + i` and $`A - i` surjective is self-adjoint.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Academic Press (1980), Theorem VIII.3 (the basic criterion for self-adjointness).
 
 ## Provenance
 
-The formulation of `LinearPMap.isSelfAdjoint_of_surjective_addSub` is adapted from
-[`ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean)
+The formulation of {forward}`LinearPMap.isSelfAdjoint_of_surjective_addSub` is adapted from
+[ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean)
 and
-[`ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Stone.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Stone.lean)
-in the AIQ-Kitware DKPS formalization (copyright (c) 2026 Kitware, Inc.;
-authors Jon Crall and Claude Opus 5; Apache-2.0). The donor `Basic.lean`
+[ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Stone.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Stone.lean)
+in the AIQ-Kitware DKPS formalization (copyright (c) 2026 Kitware, Inc.; authors Jon Crall and
+Claude Opus 5; Apache-2.0). The donor
+[`Basic.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/OneParameterUnitaryGroup/Basic.lean)
 credits the earlier
-[`Spectra/OneParameterUnitaryGroup/Basic.lean`](https://github.com/adambornemann-glitch/Spectra/blob/8dbaaf6728d1342ae16acf79fd7eef7c59b37e63/Spectra/OneParameterUnitaryGroup/Basic.lean)
-at commit `8dbaaf6728d1342ae16acf79fd7eef7c59b37e63` (copyright (c) 2026
-Spectra Formalization Project; author Adam Bornemann; Apache-2.0).
-The proof here is new: it reduces to
-`LinearPMap.IsFormalAdjoint.isSelfAdjoint_of_surjective_pairShift`.
+[Spectra/OneParameterUnitaryGroup/Basic.lean](https://github.com/adambornemann-glitch/Spectra/blob/8dbaaf6728d1342ae16acf79fd7eef7c59b37e63/Spectra/OneParameterUnitaryGroup/Basic.lean)
+at commit [8dbaaf6728d1342ae16acf79fd7eef7c59b37e63][Spectra-8dbaaf6] (copyright (c) 2026 Spectra
+Formalization Project; author Adam Bornemann; Apache-2.0). The proof here is new: it reduces to
+{forward}`LinearPMap.IsFormalAdjoint.isSelfAdjoint_of_surjective_pairShift`.
+
+[Spectra-8dbaaf6]: https://github.com/adambornemann-glitch/Spectra/tree/8dbaaf6728d1342ae16acf79fd7eef7c59b37e63
 -/
 
 public section
@@ -72,9 +80,9 @@ namespace LinearPMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The *pair shift* `(x, y) ↦ (μ • x - B y, B x + μ • y)` of a partial linear map `B`, defined on
-pairs of vectors in the domain of `B`. It is the operator `μ + i B` on the complexification of `E`,
-written in real coordinates. -/
+/-- The _pair shift_ $`(x, y) \mapsto (\mu \cdot x - B y, B x + \mu \cdot y)` of a partial linear
+map {lean}`B`, defined on pairs of vectors in the domain of {lean}`B`. It is the operator
+$`\mu + i B` on the complexification of {lean}`E`, written in real coordinates. -/
 def pairShift (B : E →ₗ.[𝕜] E) (μ : ℝ) : B.domain × B.domain →ₗ[𝕜] E × E :=
   ((μ : 𝕜) • (B.domain.subtype ∘ₗ LinearMap.fst 𝕜 _ _) - B.toFun ∘ₗ LinearMap.snd 𝕜 _ _).prod
     (B.toFun ∘ₗ LinearMap.fst 𝕜 _ _ + (μ : 𝕜) • (B.domain.subtype ∘ₗ LinearMap.snd 𝕜 _ _))
@@ -89,7 +97,8 @@ namespace IsFormalAdjoint
 variable {B : E →ₗ.[𝕜] E}
 
 /-- The norm identity of the pair shift of a symmetric partial linear map:
-`‖μ • x - B y‖² + ‖B x + μ • y‖² = μ² (‖x‖² + ‖y‖²) + ‖B x‖² + ‖B y‖²`. -/
+$`\|\mu \cdot x - B y\|^2 + \|B x + \mu \cdot y\|^2 = \mu^2 (\|x\|^2 + \|y\|^2) + \|B x\|^2 + \|B y\|^2`.
+-/
 theorem norm_smul_sub_sq_add_norm_add_smul_sq (hB : B.IsFormalAdjoint B) (μ : ℝ)
     (x y : B.domain) :
     ‖(μ : 𝕜) • (x : E) - B y‖ ^ 2 + ‖B x + (μ : 𝕜) • (y : E)‖ ^ 2 =
@@ -100,7 +109,8 @@ theorem norm_smul_sub_sq_add_norm_add_smul_sq (hB : B.IsFormalAdjoint B) (μ : �
   ring
 
 /-- The real-part identity of the pair shift of a symmetric partial linear map:
-`re (⟪x, μ • x - B y⟫ + ⟪y, B x + μ • y⟫) = μ (‖x‖² + ‖y‖²)`. -/
+$`\operatorname{re}(\langle x, \mu \cdot x - B y \rangle + \langle y, B x + \mu \cdot y \rangle) = \mu (\|x\|^2 + \|y\|^2)`.
+-/
 theorem re_inner_pairShift (hB : B.IsFormalAdjoint B) (μ : ℝ) (x y : B.domain) :
     RCLike.re (⟪(x : E), (B.pairShift μ (x, y)).1⟫_𝕜 + ⟪(y : E), (B.pairShift μ (x, y)).2⟫_𝕜) =
       μ * (‖(x : E)‖ ^ 2 + ‖(y : E)‖ ^ 2) := by
@@ -110,7 +120,7 @@ theorem re_inner_pairShift (hB : B.IsFormalAdjoint B) (μ : ℝ) (x y : B.domain
     _root_.map_sub, RCLike.re_ofReal_mul, inner_self_eq_norm_sq, hsym]
   ring
 
-/-- A symmetric partial linear map whose pair shift is surjective, for some `μ ≠ 0`, is densely
+/-- A symmetric partial linear map whose pair shift is surjective, for some $`\mu \ne 0`, is densely
 defined. -/
 theorem dense_domain_of_surjective_pairShift [CompleteSpace E] (hB : B.IsFormalAdjoint B)
     {μ : ℝ} (hμ : μ ≠ 0) (h : Function.Surjective (B.pairShift μ)) :
@@ -127,9 +137,9 @@ theorem dense_domain_of_surjective_pairShift [CompleteSpace E] (hB : B.IsFormalA
   subst hx hy
   simpa [eq_comm] using congrArg Prod.fst hxy
 
-/-- **A self-adjointness criterion.** A symmetric partial linear map on a Hilbert space whose pair
-shift is surjective for some `μ ≠ 0` is self-adjoint. This is the real form of von Neumann's
-criterion that `B ± i μ` be surjective. -/
+/-- *A self-adjointness criterion.* A symmetric partial linear map on a Hilbert space whose pair
+shift is surjective for some $`\mu \ne 0` is self-adjoint. This is the real form of von Neumann's
+criterion that $`B \pm i \mu` be surjective. -/
 theorem isSelfAdjoint_of_surjective_pairShift [CompleteSpace E] (hB : B.IsFormalAdjoint B)
     {μ : ℝ} (hμ : μ ≠ 0) (h : Function.Surjective (B.pairShift μ)) : IsSelfAdjoint B := by
   have hdense := hB.dense_domain_of_surjective_pairShift hμ h
@@ -165,7 +175,7 @@ theorem isSelfAdjoint_of_surjective_pairShift [CompleteSpace E] (hB : B.IsFormal
 end IsFormalAdjoint
 
 open WithLp in
-/-- The pair shift of a self-adjoint partial linear map is surjective for every `μ ≠ 0`. -/
+/-- The pair shift of a self-adjoint partial linear map is surjective for every $`\mu \ne 0`. -/
 theorem _root_.IsSelfAdjoint.surjective_pairShift [CompleteSpace E] {A : E →ₗ.[𝕜] E}
     (hA : IsSelfAdjoint A) {μ : ℝ} (hμ : μ ≠ 0) : Function.Surjective (A.pairShift μ) := by
   rintro ⟨u, v⟩
@@ -208,7 +218,7 @@ theorem _root_.IsSelfAdjoint.surjective_pairShift [CompleteSpace E] {A : E →�
   · simp [LinearPMap.map_smul, hy₂, hx₁, hu, smul_smul, hμ']
   · simp [hx₂, hy₁, hv, smul_smul, hμ']
 
-/-- **Self-adjointness through the pair shift.** For `μ ≠ 0`, a symmetric partial linear map on a
+/-- *Self-adjointness through the pair shift.* For $`\mu \ne 0`, a symmetric partial linear map on a
 Hilbert space is self-adjoint exactly when its pair shift is surjective. -/
 theorem IsFormalAdjoint.isSelfAdjoint_iff_surjective_pairShift [CompleteSpace E]
     {B : E →ₗ.[𝕜] E} (hB : B.IsFormalAdjoint B) {μ : ℝ} (hμ : μ ≠ 0) :
@@ -216,9 +226,9 @@ theorem IsFormalAdjoint.isSelfAdjoint_iff_surjective_pairShift [CompleteSpace E]
   ⟨fun h ↦ h.surjective_pairShift hμ, hB.isSelfAdjoint_of_surjective_pairShift hμ⟩
 
 open Complex in
-/-- **Von Neumann's criterion.** A symmetric partial linear map on a complex Hilbert space is
-self-adjoint if its shifts by `+i` and `-i` are surjective. This is the pair-shift criterion at
-`μ = 1`. -/
+/-- *Von Neumann's criterion.* A symmetric partial linear map on a complex Hilbert space is
+self-adjoint if its shifts by $`+i` and $`-i` are surjective. This is the pair-shift criterion at
+$`\mu = 1`. -/
 theorem isSelfAdjoint_of_surjective_addSub {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] (A : H →ₗ.[ℂ] H) (hsym : A.IsFormalAdjoint A)
     (hplus : ∀ φ : H, ∃ ψ : A.domain, A ψ + I • (ψ : H) = φ)

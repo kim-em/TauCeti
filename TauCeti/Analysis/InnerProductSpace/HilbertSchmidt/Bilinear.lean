@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert–Schmidt energy of a bilinear map
@@ -16,7 +19,7 @@ bases in both input slots. It is independent of the chosen bases when the output
 product space. This is the squared Hilbert–Schmidt norm of tensors such as a second fundamental
 form; the output need not be finite-dimensional.
 
-The main results are `ContinuousLinearMap.bilinearHilbertSchmidtEnergy_eq_sum`, its zero
+The main results are {forward}`ContinuousLinearMap.bilinearHilbertSchmidtEnergy_eq_sum`, its zero
 criterion, its scaling law, and invariance under linear isometric equivalences of the inputs
 and linear isometries of the output.
 -/
@@ -41,7 +44,7 @@ local instance bilinearCompleteSpace₂ : CompleteSpace E₂ := FiniteDimensiona
 
 /-- The full ordered two-slot Hilbert–Schmidt energy of a continuous bilinear map, defined
 as the squared Frobenius seminorm of its tensor-product linearization. It is computed in any
-pair of orthonormal bases by `bilinearHilbertSchmidtEnergy_eq_sum`. -/
+pair of orthonormal bases by {forward}`bilinearHilbertSchmidtEnergy_eq_sum`. -/
 def bilinearHilbertSchmidtEnergy (T : E →L[𝕜] E₂ →L[𝕜] F) : ℝ :=
   TauCeti.UnitarilyInvariantSeminorm.frobenius 𝕜 (E ⊗[𝕜] E₂) F
     (TensorProduct.lift T.toLinearMap₁₂) ^ 2
@@ -53,8 +56,8 @@ theorem bilinearHilbertSchmidtEnergy_def (T : E →L[𝕜] E₂ →L[𝕜] F) :
         (TensorProduct.lift T.toLinearMap₁₂) ^ 2 :=
   (rfl)
 
-/-- The energy is `∑ i, ∑ j, ‖T (b₁ i) (b₂ j)‖ ^ 2` for any orthonormal bases `b₁` of `E`
-and `b₂` of `E₂`, chosen independently. -/
+/-- The energy is {lean}`∑ i, ∑ j, ‖T (b₁ i) (b₂ j)‖ ^ 2` for any orthonormal bases {lean}`b₁` of
+{lean}`E` and {lean}`b₂` of {lean}`E₂`, chosen independently. -/
 theorem bilinearHilbertSchmidtEnergy_eq_sum {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂]
     (b₁ : OrthonormalBasis ι₁ 𝕜 E) (b₂ : OrthonormalBasis ι₂ 𝕜 E₂)
     (T : E →L[𝕜] E₂ →L[𝕜] F) :
@@ -76,7 +79,7 @@ theorem bilinearHilbertSchmidtEnergy_flip (T : E →L[𝕜] E₂ →L[𝕜] F) :
   exact Finset.sum_comm
 
 /-- The energy is the sum of squared one-slot Hilbert–Schmidt norms of the slices
-`T (b₁ i)`. -/
+{lean}`fun i => T (b₁ i)`. -/
 theorem bilinearHilbertSchmidtEnergy_eq_sum_sq_hilbertSchmidtNorm
     {ι₁ : Type*} [Fintype ι₁] (b₁ : OrthonormalBasis ι₁ 𝕜 E)
     (T : E →L[𝕜] E₂ →L[𝕜] F) :

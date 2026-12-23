@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively bounded perturbations of closed forms (KLMN)
 
-Let `q` be a bounded sesquilinear form on a form domain `V` with a continuous injective dense
-inclusion `j : V →L[𝕜] H`, satisfying the shifted coercivity bound
-`c * ‖u‖ ^ 2 ≤ re (q u u) + ω * ‖j u‖ ^ 2` with `0 < c`, so that `q` is a closed semibounded form
-whose form norm is equivalent to the norm of `V`. Let `b` be a second bounded sesquilinear form on
-`V` that is *relatively form bounded* with respect to `q` with bound `a < 1`: for some real shift
-`α` and some `C`,
+Let $`q` be a bounded sesquilinear form on a form domain $`V` with a continuous injective dense
+inclusion $`j`, a continuous $`\Bbbk`-linear map from $`V` to $`H`,, satisfying the shifted
+coercivity bound $`c \cdot \|u\|^2 \le \operatorname{re}(q(u, u)) + \omega \cdot \|j(u)\|^2` with
+$`0 < c`, so that $`q` is a closed semibounded form whose form norm is equivalent to the norm of
+$`V`. Let $`b` be a second bounded sesquilinear form on $`V` that is _relatively form bounded_ with
+respect to $`q` with bound $`a < 1`: for some real shift $`\alpha` and some $`C`,
 
-`‖b u u‖ ≤ a * re (q_α u u) + C * ‖j u‖ ^ 2`, where `q_α = ContinuousLinearMap.shiftedForm j q α`.
+$`\|b(u, u)\| \le a \cdot \operatorname{re}(q_\alpha(u, u)) + C \cdot \|j(u)\|^2`, where $`q_\alpha`
+is {name}`ContinuousLinearMap.shiftedForm` applied to $`j`, $`q` and $`\alpha`.
 
-The **KLMN theorem** (Kato, Lions, Lax, Milgram, Nelson) says that the sum `q + b` is again a
-closed semibounded form on the same form domain: it satisfies the shifted coercivity bound
-`(1 - a) * c * ‖u‖ ^ 2 ≤ re ((q + b) u u) + ((1 - a) * ω + a * α + C) * ‖j u‖ ^ 2`
-(`ContinuousLinearMap.mul_norm_sq_le_re_add_self`). Consequently, when `q` and `b` are Hermitian,
-the operator represented by `q + b` (`ContinuousLinearMap.closedFormOperator` of `q + b`) is
-self-adjoint and bounded below by `-((1 - a) * ω + a * α + C)`, and it is the unique self-adjoint
-operator whose graph is described by `q + b`
-(`ContinuousLinearMap.existsUnique_selfAdjoint_of_closed_form_add`).
+The *KLMN theorem* (Kato, Lions, Lax, Milgram, Nelson) says that the sum $`q + b` is again a closed
+semibounded form on the same form domain: it satisfies the shifted coercivity bound
+$`(1 - a) \cdot c \cdot \|u\|^2 \le \operatorname{re}((q + b)(u, u)) + ((1 - a) \cdot \omega + a \cdot \alpha + C) \cdot \|j(u)\|^2`
+({forward}`ContinuousLinearMap.mul_norm_sq_le_re_add_self`). Consequently, when $`q` and $`b` are
+Hermitian, the operator represented by $`q + b` ({name}`ContinuousLinearMap.closedFormOperator` of
+$`q + b`) is self-adjoint and bounded below by $`-((1 - a) \cdot \omega + a \cdot \alpha + C)`, and
+it is the unique self-adjoint operator whose graph is described by $`q + b`
+({forward}`ContinuousLinearMap.existsUnique_selfAdjoint_of_closed_form_add`).
 
 The represented operator is described by its graph through the sum form. It is not identified here
 with an algebraic sum of operators: that needs a theorem on the domains of the summands.
 
 ## Main results
 
-* `ContinuousLinearMap.mul_norm_sq_le_re_add_self`: shifted coercivity of the sum form.
-* `ContinuousLinearMap.isSelfAdjoint_closedFormOperator_add`: the operator of the sum form is
-  self-adjoint.
-* `ContinuousLinearMap.neg_mul_norm_sq_le_re_inner_closedFormOperator_add`: its lower bound.
-* `ContinuousLinearMap.existsUnique_selfAdjoint_of_closed_form_add`: the KLMN theorem.
+* {forward}`ContinuousLinearMap.mul_norm_sq_le_re_add_self`: shifted coercivity of the sum form.
+* {forward}`ContinuousLinearMap.isSelfAdjoint_closedFormOperator_add`: the operator of the sum form
+  is self-adjoint.
+* {forward}`ContinuousLinearMap.neg_mul_norm_sq_le_re_inner_closedFormOperator_add`: its lower
+  bound.
+* {forward}`ContinuousLinearMap.existsUnique_selfAdjoint_of_closed_form_add`: the KLMN theorem.
 
 ## References
 
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics II*, Theorem X.17.
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), Chapter VI, §1.6,
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics II_, Theorem X.17.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), Chapter VI, §1.6,
   Theorem 1.33.
 -/
 
@@ -59,10 +64,12 @@ section Coercive
 variable {𝕜 V H : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [SeminormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **Coercivity of a relatively form-bounded perturbation.** If
-`c * ‖u‖ ^ 2 ≤ re (q u u) + ω * ‖j u‖ ^ 2` and `b` is form bounded relative to `q` with bound
-`a < 1`, that is `‖b u u‖ ≤ a * re (q_α u u) + C * ‖j u‖ ^ 2`, then `q + b` satisfies the shifted
-coercivity bound with constant `(1 - a) * c` and shift `(1 - a) * ω + a * α + C`. -/
+/-- *Coercivity of a relatively form-bounded perturbation.* If
+$`c \cdot \|u\|^2 \le \operatorname{re}(q(u, u)) + \omega \cdot \|j(u)\|^2` and {lean}`b` is form
+bounded relative to {lean}`q` with bound $`a < 1`, that is
+$`\|b(u, u)\| \le a \cdot \operatorname{re}(q_\alpha(u, u)) + C \cdot \|j(u)\|^2`, then $`q + b`
+satisfies the shifted coercivity bound with constant $`(1 - a) \cdot c` and shift
+$`(1 - a) \cdot \omega + a \cdot \alpha + C`. -/
 theorem mul_norm_sq_le_re_add_self (j : V →L[𝕜] H) {q b : V →L⋆[𝕜] V →L[𝕜] 𝕜}
     {ω α a C c : ℝ} (ha : a < 1)
     (hcoercive : ∀ u, c * ‖u‖ ^ 2 ≤ RCLike.re (q u u) + ω * ‖j u‖ ^ 2)
@@ -83,8 +90,8 @@ section LowerBound
 variable {𝕜 V H : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **KLMN, lower bound.** Under the hypotheses of the KLMN theorem, the operator represented by
-`q + b` is bounded below by `-((1 - a) * ω + a * α + C)`. -/
+/-- *KLMN, lower bound.* Under the hypotheses of the KLMN theorem, the operator represented by
+$`q + b` is bounded below by $`-((1 - a) \cdot \omega + a \cdot \alpha + C)`. -/
 theorem neg_mul_norm_sq_le_re_inner_closedFormOperator_add (j : V →L[𝕜] H)
     (hj : Function.Injective j) (hdense : DenseRange j) {q b : V →L⋆[𝕜] V →L[𝕜] 𝕜}
     {ω α a C c : ℝ} (hc : 0 ≤ c) (ha : a < 1)
@@ -105,7 +112,7 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
 /-- Under the hypotheses of the KLMN theorem, the Fréchet--Riesz operator of the sum form shifted by
-`(1 - a) * ω + a * α + C` is invertible. -/
+$`(1 - a) \cdot \omega + a \cdot \alpha + C` is invertible. -/
 theorem isUnit_continuousLinearMapOfBilin_shiftedForm_add (j : V →L[𝕜] H)
     {q b : V →L⋆[𝕜] V →L[𝕜] 𝕜} {ω α a C c : ℝ} (hc : 0 < c) (ha : a < 1)
     (hcoercive : ∀ u, c * ‖u‖ ^ 2 ≤ RCLike.re (q u u) + ω * ‖j u‖ ^ 2)
@@ -117,9 +124,9 @@ theorem isUnit_continuousLinearMapOfBilin_shiftedForm_add (j : V →L[𝕜] H)
 
 variable [CompleteSpace H]
 
-/-- **KLMN, self-adjointness.** For Hermitian `q` and `b` with `b` form bounded relative to the
-shifted-coercive form `q` with bound `a < 1`, the operator represented by `q + b` is
-self-adjoint. -/
+/-- *KLMN, self-adjointness.* For Hermitian {lean}`q` and {lean}`b` with {lean}`b` form bounded
+relative to the shifted-coercive form {lean}`q` with bound $`a < 1`, the operator represented by
+$`q + b` is self-adjoint. -/
 theorem isSelfAdjoint_closedFormOperator_add (j : V →L[𝕜] H) (hj : Function.Injective j)
     (hdense : DenseRange j) {q b : V →L⋆[𝕜] V →L[𝕜] 𝕜}
     (hq : ∀ u v, q u v = star (q v u)) (hb_herm : ∀ u v, b u v = star (b v u))
@@ -133,12 +140,14 @@ theorem isSelfAdjoint_closedFormOperator_add (j : V →L[𝕜] H) (hj : Function
 
 end Representation
 
-/-- **The KLMN theorem** (Reed–Simon, Theorem X.17; Kato, Chapter VI, Theorem 1.33). Let `q` be
-a bounded Hermitian form on a complete inner-product space `V`, with a continuous injective dense
-inclusion `j : V →L[𝕜] H` into a Hilbert space and a shifted coercivity bound
-`c * ‖u‖ ^ 2 ≤ re (q u u) + ω * ‖j u‖ ^ 2` (`0 < c`). Let `b` be a bounded Hermitian form on `V`
-with `‖b u u‖ ≤ a * re (q_α u u) + C * ‖j u‖ ^ 2` for some `a < 1`. Then `q + b` represents a
-unique self-adjoint partial operator on `H`, bounded below by `-((1 - a) * ω + a * α + C)`. -/
+/-- *The KLMN theorem* (Reed–Simon, Theorem X.17; Kato, Chapter VI, Theorem 1.33). Let {lean}`q` be
+a bounded Hermitian form on a complete inner-product space {lean}`V`, with a continuous injective
+dense inclusion {lean}`j : V →L[𝕜] H` into a Hilbert space and a shifted coercivity bound
+$`c \cdot \|u\|^2 \le \operatorname{re}(q(u, u)) + \omega \cdot \|j(u)\|^2` ($`0 < c`). Let
+{lean}`b` be a bounded Hermitian form on {lean}`V` with
+$`\|b(u, u)\| \le a \cdot \operatorname{re}(q_\alpha(u, u)) + C \cdot \|j(u)\|^2` for some $`a < 1`.
+Then $`q + b` represents a unique self-adjoint partial operator on {lean}`H`, bounded below by
+$`-((1 - a) \cdot \omega + a \cdot \alpha + C)`. -/
 theorem existsUnique_selfAdjoint_of_closed_form_add
     {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] [CompleteSpace H]

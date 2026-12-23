@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 import TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton
 
+set_option doc.verso true
+
 /-!
 # Orthonormal bases of the range of a codimension-one linear isometry
 
-For a codimension-one linear isometry with nonzero normal `ν`, an orthonormal family in the
-orthogonal complement of `ν` of the same cardinality as the dimension of the source lifts to
+For a codimension-one linear isometry with nonzero normal $`\nu`, an orthonormal family in the
+orthogonal complement of $`\nu` of the same cardinality as the dimension of the source lifts to
 an orthonormal basis of the source. This identifies the transported endpoint frames in the
 second-variation proof of Frankel's theorem. The lifting construction also works for any linear
 isometry and an orthonormal family in its range.
 
 Adapted from Ayush Khaitan's Frankel endpoint construction in ColdingMinicozziTheory
-at commit `8da69b450845`.
+at commit 8da69b450845.
 https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/8da69b450845
 -/
 

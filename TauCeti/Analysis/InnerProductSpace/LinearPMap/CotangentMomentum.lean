@@ -18,57 +18,69 @@ import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjointMaximal
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The momentum operator on the cotangent bundle of the half-line
 
-The cotangent bundle of the half-line is `T*(0, ∞) = (0, ∞) × ℝ`, with position `q > 0` and
-momentum `p`, and its Liouville measure is `dq dp`. For a real `ℏ`, the momentum operator
-`P φ = iℏ ∂φ/∂q` on `L²((0, ∞) × ℝ)`, with domain the test functions `C_c^∞((0, ∞) × ℝ)`, is
-`TauCeti.cotangentHalfLineMomentum ℏ`. It is densely defined and, by integration by parts in `q`,
-symmetric. For `ℏ > 0`, writing `P†` for its adjoint, its deficiency spaces are
+The cotangent bundle of the half-line is $`T\cdot(0, \infty) = (0, \infty) \times \mathbb{R}`, with
+position $`q > 0` and momentum $`p`, and its Liouville measure is $`dq\,dp`. For a real
+{forward_lean}`ℏ`, the momentum operator $`P \varphi = i\hbar \, \partial\varphi/\partial q` on
+$`L^2((0, \infty) \times \mathbb{R})`, with domain the test functions
+$`C_c^{\infty}((0, \infty) \times \mathbb{R})`, is
+{forward_lean}`TauCeti.cotangentHalfLineMomentum ℏ`. It is densely defined and, by integration by
+parts in $`q`, symmetric. For {forward_lean}`ℏ > 0`, writing $`P^\dagger` for its adjoint, its
+deficiency spaces are
 
-* `ker (P† - i) = 0`;
-* `ker (P† + i) = {e^{-q/ℏ} g(p) : g ∈ L²(ℝ)}`, the tensor product of the deficiency vector
-  `e^{-q/ℏ}` of the momentum on the half-line (`TauCeti.halfLineMomentumDeficiencyVector`) with
-  `L²(ℝ)`, which is infinite-dimensional.
+* $`\ker(P^\dagger - i) = 0`;
+* $`\ker(P^\dagger + i) = \{e^{-q/\hbar} g(p) : g \in L^2(\mathbb{R})\}`, the tensor product of the
+  deficiency vector $`e^{-q/\hbar}` of the momentum on the half-line
+  ({name}`TauCeti.halfLineMomentumDeficiencyVector`) with $`L^2(\mathbb{R})`, which is
+  infinite-dimensional.
 
-So the deficiency indices are `(0, ∞)`, against `(0, 1)` for the momentum `iℏ d/dq` on `L²(0, ∞)`
-(`TauCeti.halfLineMomentum`). As there, a self-adjoint extension would force the two deficiency
-spaces to vanish together, so `P` has no self-adjoint extension and is not essentially
-self-adjoint.
+So the deficiency indices are $`(0, \infty)`, against $`(0, 1)` for the momentum $`i\hbar \, d/dq`
+on $`L^2(0, \infty)` ({name}`TauCeti.halfLineMomentum`). As there, a self-adjoint extension would
+force the two deficiency spaces to vanish together, so $`P` has no self-adjoint extension and is not
+essentially self-adjoint.
 
 The deficiency spaces are computed slice by slice in the momentum variable. Fubini's theorem for
-Bochner spaces identifies `L²((0, ∞) × ℝ)` with `L²((0, ∞); L²(ℝ))`, sending `u` to
-`U(q) = u(q, ·)` (`MeasureTheory.Lp.curryₗᵢ`). Testing `P† u = c ℏ i u` against the products
-`ψ(p) g(q)` of test functions shows that `U` is a distributional solution of `U' = c U` with
-values in `L²(ℝ)`, hence `U(q) = e^{c q} g` for some `g ∈ L²(ℝ)`; this is square-integrable on
-`(0, ∞)` only when `c < 0` or `g = 0`. Conversely, integration by parts in `q` shows that
-`e^{-q/ℏ} g(p)` lies in `ker (P† + i)` for every `g`.
+Bochner spaces identifies $`L^2((0, \infty) \times \mathbb{R})` with
+$`L^2((0, \infty); L^2(\mathbb{R}))`, sending $`u` to $`U(q) = u(q, \cdot)`
+({name}`MeasureTheory.Lp.curryₗᵢ`). Testing $`P^\dagger u = c \hbar i u` against the products
+$`\psi(p) g(q)` of test functions shows that $`U` is a distributional solution of $`U' = c U` with
+values in $`L^2(\mathbb{R})`, hence $`U(q) = e^{c q} g` for some $`g \in L^2(\mathbb{R})`; this is
+square-integrable on $`(0, \infty)` only when $`c < 0` or $`g = 0`. Conversely, integration by parts
+in $`q` shows that $`e^{-q/\hbar} g(p)` lies in $`\ker(P^\dagger + i)` for every $`g`.
 
-In geometric quantization, with the exact prequantum connection `∇ = d + iθ/ℏ` for the
-tautological form `θ = p dq` on `T*(0, ∞)`, the Hamiltonian vector field of the momentum `p` is
-`∂/∂q`, and the prequantum operator `Q_p = iℏ ∇_{∂/∂q} + p` is `iℏ ∂/∂q`. So `P` is `Q_p` on the
-compactly supported smooth sections of the prequantum line. The Hamiltonian flow of `p`
-translates `q` and leaves `T*(0, ∞)` in finite time, and `P` shows that essential
+In geometric quantization, with the exact prequantum connection $`\nabla = d + i\theta/\hbar` for
+the tautological form $`\theta = p dq` on $`T\cdot(0, \infty)`, the Hamiltonian vector field of the
+momentum $`p` is $`\partial/\partial q`, and the prequantum operator
+$`Q_p = i\hbar \nabla_{\partial/\partial q} + p` is $`i\hbar \, \partial/\partial q`. So $`P` is
+$`Q_p` on the compactly supported smooth sections of the prequantum line. The Hamiltonian flow of
+$`p` translates $`q` and leaves $`T\cdot(0, \infty)` in finite time, and $`P` shows that essential
 self-adjointness of prequantum operators can fail when the Hamiltonian flow is incomplete.
 
 ## Main declarations
 
-* `TauCeti.cotangentHalfLineMomentum ℏ`: the operator `φ ↦ iℏ ∂φ/∂q` on `L²((0, ∞) × ℝ)` with
-  domain `C_c^∞((0, ∞) × ℝ)`.
-* `TauCeti.mem_domain_cotangentHalfLineMomentum_iff`, `TauCeti.cotangentHalfLineMomentum_apply`
-  and `TauCeti.coeFn_cotangentHalfLineMomentum_apply`: its domain and values.
-* `TauCeti.dense_domain_cotangentHalfLineMomentum`,
-  `TauCeti.isFormalAdjoint_cotangentHalfLineMomentum`: it is densely defined and symmetric.
-* `TauCeti.ker_subScalar_I_adjoint_cotangentHalfLineMomentum_eq_bot`: the deficiency space
-  `ker (P† - i)` is `0`.
-* `TauCeti.ker_subScalar_neg_I_adjoint_cotangentHalfLineMomentum_eq_range`: the deficiency space
-  `ker (P† + i)` is the image of `g ↦ e^{-q/ℏ} g(p)` on `L²(ℝ)`, and
-  `TauCeti.not_finiteDimensional_ker_subScalar_neg_I_adjoint_cotangentHalfLineMomentum`: it is
-  infinite-dimensional.
-* `TauCeti.not_isSelfAdjoint_of_cotangentHalfLineMomentum_le` and
-  `TauCeti.not_isSelfAdjoint_closure_cotangentHalfLineMomentum`: `P` has no self-adjoint
+* {forward_lean}`TauCeti.cotangentHalfLineMomentum ℏ`: the operator
+  $`\varphi \mapsto i\hbar \, \partial\varphi/\partial q` on $`L^2((0, \infty) \times \mathbb{R})`
+  with domain $`C_c^{\infty}((0, \infty) \times \mathbb{R})`.
+* {forward}`TauCeti.mem_domain_cotangentHalfLineMomentum_iff`,
+  {forward}`TauCeti.cotangentHalfLineMomentum_apply` and
+  {forward}`TauCeti.coeFn_cotangentHalfLineMomentum_apply`: its domain and values.
+* {forward}`TauCeti.dense_domain_cotangentHalfLineMomentum`,
+  {forward}`TauCeti.isFormalAdjoint_cotangentHalfLineMomentum`: it is densely defined and symmetric.
+* {forward}`TauCeti.ker_subScalar_I_adjoint_cotangentHalfLineMomentum_eq_bot`: the deficiency space
+  $`\ker(P^\dagger - i)` is $`0`.
+* {forward}`TauCeti.ker_subScalar_neg_I_adjoint_cotangentHalfLineMomentum_eq_range`: the deficiency
+  space $`\ker(P^\dagger + i)` is the image of $`g \mapsto e^{-q/\hbar} g(p)` on $`L^2(\mathbb{R})`,
+  and
+  {forward}`TauCeti.not_finiteDimensional_ker_subScalar_neg_I_adjoint_cotangentHalfLineMomentum`: it
+  is infinite-dimensional.
+* {forward}`TauCeti.not_isSelfAdjoint_of_cotangentHalfLineMomentum_le` and
+  {forward}`TauCeti.not_isSelfAdjoint_closure_cotangentHalfLineMomentum`: $`P` has no self-adjoint
   extension, and is not essentially self-adjoint.
 
 ## References
@@ -114,31 +126,34 @@ local notation "curryT" =>
 
 /-! ### The Liouville measure as a restriction of Lebesgue measure -/
 
-/-- The Liouville measure on `(0, ∞) × ℝ` is Lebesgue measure on `ℝ × ℝ` restricted to
-`(0, ∞) × ℝ`. -/
+/-- The Liouville measure on $`(0, \infty) \times \mathbb{R}` is Lebesgue measure on
+$`\mathbb{R} \times \mathbb{R}` restricted to $`(0, \infty) \times \mathbb{R}`. -/
 private theorem prod_restrict_Ioi_eq : μT = volume.restrict (Ioi (0 : ℝ) ×ˢ univ) := by
   rw [Measure.volume_eq_prod, ← Measure.prod_restrict, Measure.restrict_univ]
 
-/-- An integral over `(0, ∞) × ℝ` of a function vanishing off `(0, ∞) × ℝ` is an integral over
-the whole plane. -/
+/-- An integral over $`(0, \infty) \times \mathbb{R}` of a function vanishing off
+$`(0, \infty) \times \mathbb{R}` is an integral over the whole plane. -/
 private theorem integral_prod_restrict_Ioi_eq {F : ℝ × ℝ → ℂ}
     (hF : ∀ z ∉ Ioi (0 : ℝ) ×ˢ univ, F z = 0) : ∫ z, F z ∂μT = ∫ z, F z := by
   rw [prod_restrict_Ioi_eq, setIntegral_eq_integral_of_forall_compl_eq_zero hF]
 
-/-- A function integrable on `(0, ∞) × ℝ` and vanishing off it is integrable on the plane. -/
+/-- A function integrable on $`(0, \infty) \times \mathbb{R}` and vanishing off it is integrable on
+the plane. -/
 private theorem integrable_of_integrable_prod_restrict_Ioi {F : ℝ × ℝ → ℂ}
     (hF : ∀ z ∉ Ioi (0 : ℝ) ×ˢ univ, F z = 0) (h : Integrable F μT) : Integrable F := by
   rw [prod_restrict_Ioi_eq] at h
   exact IntegrableOn.integrable_of_forall_notMem_eq_zero h hF
 
-/-- A test function on `(0, ∞) × ℝ` vanishes off `(0, ∞) × ℝ`. -/
+/-- A test function on $`(0, \infty) \times \mathbb{R}` vanishes off
+$`(0, \infty) \times \mathbb{R}`. -/
 private theorem apply_eq_zero_of_notMem (φ : 𝓓(T₊, ℂ)) {z : ℝ × ℝ}
     (hz : z ∉ Ioi (0 : ℝ) ×ˢ univ) : φ z = 0 :=
   image_eq_zero_of_notMem_tsupport fun h ↦ hz (φ.tsupport_subset h)
 
-/-! ### Test functions on `(0, ∞) × ℝ` in `L²` -/
+/-! ### Test functions on $`(0, \infty) \times \mathbb{R}` in $`L^2` -/
 
-/-- A test function on `(0, ∞) × ℝ` is determined by its class in `L²((0, ∞) × ℝ)`. -/
+/-- A test function on $`(0, \infty) \times \mathbb{R}` is determined by its class in
+$`L^2((0, \infty) \times \mathbb{R})`. -/
 private theorem ambientToLp_injective :
     Function.Injective (TestFunction.ambientToLp ℂ 2 μT : 𝓓(T₊, ℂ) → L²T) := by
   refine (injective_iff_map_eq_zero _).2 fun φ hφ ↦
@@ -149,7 +164,7 @@ private theorem ambientToLp_injective :
   rw [prod_restrict_Ioi_eq] at hae
   exact (TestFunction.coeFn_ambientToLp φ).trans hae
 
-/-- The `L²((0, ∞) × ℝ)` pairing with the class of a test function. -/
+/-- The $`L^2((0, \infty) \times \mathbb{R})` pairing with the class of a test function. -/
 private theorem inner_ambientToLp_left (φ : 𝓓(T₊, ℂ)) (u : L²T) :
     ⟪ιT φ, u⟫_ℂ = ∫ z, conj (φ z) * u z ∂μT := by
   rw [ContinuousLinearMap.coe_coe, TestFunction.inner_ambientToLp_left]
@@ -162,9 +177,10 @@ private theorem inner_ambientToLp_ambientToLp (φ ψ : 𝓓(T₊, ℂ)) :
   filter_upwards [TestFunction.coeFn_ambientToLp (𝕜 := ℂ) (p := 2) (ν := μT) ψ] with z hz
   rw [ContinuousLinearMap.coe_coe, hz]
 
-/-- **Integration by parts in `q` against a test function on `(0, ∞) × ℝ`.** If `W` has the
-derivative `W'` in the direction `∂/∂q` on the support of `φ`, and `W`, `W'` are square-integrable
-on `(0, ∞) × ℝ`, then `∫ conj (∂φ/∂q) W = -∫ conj φ W'`. -/
+/-- *Integration by parts in $`q` against a test function on $`(0, \infty) \times \mathbb{R}`.* If
+{lean}`W` has the derivative {lean}`W'` in the direction $`\partial/\partial q` on the support of
+{lean}`φ`, and {lean}`W`, {lean}`W'` are square-integrable on $`(0, \infty) \times \mathbb{R}`, then
+$`\int \overline{\partial\varphi/\partial q} \, W = -\int \overline{\varphi} \, W'`. -/
 private theorem integral_conj_lineDerivOp_mul (φ : 𝓓(T₊, ℂ)) {W W' : ℝ × ℝ → ℂ}
     (hW : ∀ z ∈ tsupport φ, HasLineDerivAt ℝ W (W' z) z e₁) (hWm : MemLp W 2 μT)
     (hW'm : MemLp W' 2 μT) :
@@ -194,7 +210,8 @@ private theorem integral_conj_lineDerivOp_mul (φ : 𝓓(T₊, ℂ)) {W W' : ℝ
 
 /-! ### The operator -/
 
-/-- The operator `φ ↦ iℏ ∂φ/∂q` on the test functions on `(0, ∞) × ℝ`. -/
+/-- The operator $`\varphi \mapsto i\hbar \, \partial\varphi/\partial q` on the test functions on
+$`(0, \infty) \times \mathbb{R}`. -/
 private def cotangentMomentumTest (ℏ : ℝ) : 𝓓(T₊, ℂ) →ₗ[ℂ] 𝓓(T₊, ℂ) :=
   (I * ℏ) • (TestFunction.lineDerivCLM ℂ e₁ : 𝓓(T₊, ℂ) →L[ℂ] 𝓓(T₊, ℂ)).toLinearMap
 
@@ -206,24 +223,25 @@ private theorem cotangentMomentumTest_apply_apply (ℏ : ℝ) (φ : 𝓓(T₊, �
     cotangentMomentumTest ℏ φ z = I * ℏ * ∂_{e₁} φ z := by
   rw [cotangentMomentumTest_apply, smul_apply, smul_eq_mul]
 
-/-- **The momentum operator on the cotangent bundle of the half-line**: the operator
-`φ ↦ iℏ ∂φ/∂q` on `L²((0, ∞) × ℝ)`, for the Liouville measure `dq dp`, with domain the classes of
-the test functions on `(0, ∞) × ℝ`. -/
+/-- *The momentum operator on the cotangent bundle of the half-line*: the operator
+$`\varphi \mapsto i\hbar \, \partial\varphi/\partial q` on $`L^2((0, \infty) \times \mathbb{R})`,
+for the Liouville measure $`dq\,dp`, with domain the classes of the test functions on
+$`(0, \infty) \times \mathbb{R}`. -/
 def cotangentHalfLineMomentum (ℏ : ℝ) : L²T →ₗ.[ℂ] L²T :=
   LinearMap.domainOperator ιT (ιT ∘ₗ cotangentMomentumTest ℏ) ambientToLp_injective
 
 variable {ℏ : ℝ}
 
-/-- The domain of the momentum on `T*(0, ∞)` consists of the classes of test functions on
-`(0, ∞) × ℝ`. -/
+/-- The domain of the momentum on $`T\cdot(0, \infty)` consists of the classes of test functions on
+$`(0, \infty) \times \mathbb{R}`. -/
 theorem mem_domain_cotangentHalfLineMomentum_iff {u : L²T} :
     u ∈ (cotangentHalfLineMomentum ℏ).domain ↔
       ∃ φ : 𝓓(T₊, ℂ), TestFunction.ambientToLp ℂ 2 μT φ = u := by
   simp only [cotangentHalfLineMomentum, LinearMap.mem_domain_domainOperator_iff,
     ContinuousLinearMap.coe_coe]
 
-/-- The class of a test function on `(0, ∞) × ℝ` lies in the domain of the momentum on
-`T*(0, ∞)`. -/
+/-- The class of a test function on $`(0, \infty) \times \mathbb{R}` lies in the domain of the
+momentum on $`T\cdot(0, \infty)`. -/
 @[simp]
 theorem ambientToLp_mem_domain_cotangentHalfLineMomentum (φ : 𝓓(T₊, ℂ)) :
     TestFunction.ambientToLp ℂ 2 μT φ ∈ (cotangentHalfLineMomentum ℏ).domain :=
@@ -238,8 +256,8 @@ private theorem cotangentHalfLineMomentum_ambientToLp (φ : 𝓓(T₊, ℂ)) :
   exact (LinearMap.domainOperator_apply_mk ιT (ιT ∘ₗ cotangentMomentumTest ℏ)
     ambientToLp_injective φ _).trans (LinearMap.comp_apply _ _ φ)
 
-/-- The momentum on `T*(0, ∞)` sends the class of a test function `φ` to the class of
-`iℏ ∂φ/∂q`. -/
+/-- The momentum on $`T\cdot(0, \infty)` sends the class of a test function {lean}`φ` to the class
+of $`i\hbar \, \partial\varphi/\partial q`. -/
 @[simp]
 theorem cotangentHalfLineMomentum_apply (φ : 𝓓(T₊, ℂ)) :
     cotangentHalfLineMomentum ℏ ⟨_, ambientToLp_mem_domain_cotangentHalfLineMomentum φ⟩ =
@@ -247,8 +265,8 @@ theorem cotangentHalfLineMomentum_apply (φ : 𝓓(T₊, ℂ)) :
   simpa only [ContinuousLinearMap.coe_coe, cotangentMomentumTest_apply] using
     cotangentHalfLineMomentum_ambientToLp (ℏ := ℏ) φ
 
-/-- A representative of the momentum on `T*(0, ∞)` of the class of a test function `φ` is
-`(q, p) ↦ iℏ ∂φ/∂q (q, p)`. -/
+/-- A representative of the momentum on $`T\cdot(0, \infty)` of the class of a test function
+{lean}`φ` is $`(q, p) \mapsto i\hbar \, \partial\varphi/\partial q (q, p)`. -/
 theorem coeFn_cotangentHalfLineMomentum_apply (φ : 𝓓(T₊, ℂ)) :
     cotangentHalfLineMomentum ℏ ⟨_, ambientToLp_mem_domain_cotangentHalfLineMomentum φ⟩ =ᵐ[μT]
       fun z ↦ I * ℏ * lineDeriv ℝ (φ : ℝ × ℝ → ℂ) z e₁ := by
@@ -257,8 +275,8 @@ theorem coeFn_cotangentHalfLineMomentum_apply (φ : 𝓓(T₊, ℂ)) :
     ((I * ℏ) • ∂_{e₁} φ)] with z hz
   rw [hz, smul_apply, smul_eq_mul, TestFunction.lineDerivOp_apply]
 
-/-- The momentum on `T*(0, ∞)` is densely defined: an `L²((0, ∞) × ℝ)` function orthogonal to
-every test function vanishes. -/
+/-- The momentum on $`T\cdot(0, \infty)` is densely defined: an
+$`L^2((0, \infty) \times \mathbb{R})` function orthogonal to every test function vanishes. -/
 theorem dense_domain_cotangentHalfLineMomentum :
     Dense ((cotangentHalfLineMomentum ℏ).domain : Set L²T) := by
   rw [Submodule.dense_iff_topologicalClosure_eq_top, Submodule.topologicalClosure_eq_top_iff,
@@ -284,7 +302,7 @@ theorem dense_domain_cotangentHalfLineMomentum :
   rw [← prod_restrict_Ioi_eq] at h
   exact Lp.eq_zero_iff_ae_eq_zero.mpr h
 
-/-- The momentum on `T*(0, ∞)` is symmetric, by integration by parts in `q`. -/
+/-- The momentum on $`T\cdot(0, \infty)` is symmetric, by integration by parts in $`q`. -/
 theorem isFormalAdjoint_cotangentHalfLineMomentum :
     (cotangentHalfLineMomentum ℏ).IsFormalAdjoint (cotangentHalfLineMomentum ℏ) := by
   refine (LinearMap.isFormalAdjoint_domainOperator_iff
@@ -306,13 +324,15 @@ theorem isFormalAdjoint_cotangentHalfLineMomentum :
 
 /-! ### The deficiency spaces -/
 
-/-- `(0, ∞) × ℝ` contains the product of the open sets `(0, ∞)` and `ℝ`. -/
+/-- $`(0, \infty) \times \mathbb{R}` contains the product of the open sets $`(0, \infty)` and
+$`\mathbb{R}`. -/
 private theorem Ioi_prod_univ_subset :
     ((Ω₊ : Opens ℝ) : Set ℝ) ×ˢ ((⊤ : Opens ℝ) : Set ℝ) ⊆ (T₊ : Set (ℝ × ℝ)) :=
   fun _ h ↦ ⟨h.1, mem_univ _⟩
 
-/-- If `P† u = c ℏ i u`, then `u` is a distributional solution of `∂u/∂q = c u` on
-`(0, ∞) × ℝ`, tested against the products `ψ(p) h(q)` with `h = g' + c g`. -/
+/-- If $`P^\dagger u = c \hbar i u`, then {lean}`u` is a distributional solution of
+$`\partial u/\partial q = c u` on $`(0, \infty) \times \mathbb{R}`, tested against the products
+$`\psi(p) h(q)` with $`h = g' + c g`. -/
 private theorem integral_mul_smul_eq_zero (hℏ : ℏ ≠ 0) {c : ℝ} {u : L²T}
     (hu : u ∈ (cotangentHalfLineMomentum ℏ)†.domain)
     (hAu : (cotangentHalfLineMomentum ℏ)† ⟨u, hu⟩ = ((c : ℂ) * ℏ * I) • u) (g : 𝓓(Ω₊, ℝ))
@@ -351,8 +371,8 @@ private theorem integral_mul_smul_eq_zero (hℏ : ℏ ≠ 0) {c : ℝ} {u : L²T
   rw [integral_const_mul] at h0
   exact (mul_eq_zero.mp h0).resolve_left (by simp [hℏ])
 
-/-- If `P† u = c ℏ i u`, then the slices `U(q) = u(q, ·)` form a distributional solution of
-`U' = c U` on `(0, ∞)` with values in `L²(ℝ)`. -/
+/-- If $`P^\dagger u = c \hbar i u`, then the slices $`U(q) = u(q, \cdot)` form a distributional
+solution of $`U' = c U` on $`(0, \infty)` with values in $`L^2(\mathbb{R})`. -/
 private theorem integral_smul_curry_eq_zero (hℏ : ℏ ≠ 0) {c : ℝ} {u : L²T}
     (hu : u ∈ (cotangentHalfLineMomentum ℏ)†.domain)
     (hAu : (cotangentHalfLineMomentum ℏ)† ⟨u, hu⟩ = ((c : ℂ) * ℏ * I) • u) (g : 𝓓(Ω₊, ℝ)) :
@@ -384,8 +404,8 @@ private theorem integral_smul_curry_eq_zero (hℏ : ℏ ≠ 0) {c : ℝ} {u : L�
   rw [← integral_prod _ hint]
   simpa only [hh] using integral_mul_smul_eq_zero hℏ hu hAu g ψ
 
-/-- If `P† u = c ℏ i u`, then the slices of `u` are `u(q, ·) = e^{c q} v` for some
-`v ∈ L²(ℝ)`. -/
+/-- If $`P^\dagger u = c \hbar i u`, then the slices of {lean}`u` are $`u(q, \cdot) = e^{c q} v` for
+some $`v \in L^2(\mathbb{R})`. -/
 private theorem exists_ae_eq_exp_smul (hℏ : ℏ ≠ 0) {c : ℝ} {u : L²T}
     (hu : u ∈ (cotangentHalfLineMomentum ℏ)†.domain)
     (hAu : (cotangentHalfLineMomentum ℏ)† ⟨u, hu⟩ = ((c : ℂ) * ℏ * I) • u) :
@@ -395,9 +415,9 @@ private theorem exists_ae_eq_exp_smul (hℏ : ℏ ≠ 0) {c : ℝ} {u : L²T}
     ).exists_ae_eq_exp_smul_Ioi_of_integral_deriv_add_mul_smul_eq_zero c
       fun g hg hgc hgs ↦ integral_smul_curry_eq_zero hℏ hu hAu ⟨g, hg, hgc, hgs⟩
 
-/-- **The deficiency space `ker (P† - i)` of the momentum on `T*(0, ∞)` vanishes.** The slices
-of a solution of `iℏ ∂u/∂q = i u` are `e^{q/ℏ} v`, which is square-integrable in `q` only if
-`v = 0`. -/
+/-- *The deficiency space $`\ker(P^\dagger - i)` of the momentum on $`T\cdot(0, \infty)` vanishes.*
+The slices of a solution of $`i\hbar \, \partial u/\partial q = i u` are $`e^{q/\hbar} v`, which is
+square-integrable in $`q` only if $`v = 0`. -/
 theorem ker_subScalar_I_adjoint_cotangentHalfLineMomentum_eq_bot (hℏ : 0 < ℏ) :
     ((cotangentHalfLineMomentum ℏ)†.subScalar I).ker = ⊥ := by
   rw [Submodule.eq_bot_iff]
@@ -420,8 +440,8 @@ theorem ker_subScalar_I_adjoint_cotangentHalfLineMomentum_eq_bot (hℏ : 0 < ℏ
   refine Lp.eq_zero_iff_ae_eq_zero.mpr (hv.trans (Eventually.of_forall fun x ↦ ?_))
   simp [hv0]
 
-/-- The decaying exponential `q ↦ e^{-q/ℏ}` times a function of `p`, and its derivative in the
-direction `∂/∂q`. -/
+/-- The decaying exponential $`q \mapsto e^{-q/\hbar}` times a function of $`p`, and its derivative
+in the direction $`\partial/\partial q`. -/
 private theorem hasLineDerivAt_exp_neg_div_mul (g : ℝ → ℂ) (z : ℝ × ℝ) :
     HasLineDerivAt ℝ (fun z : ℝ × ℝ ↦ (Real.exp (-z.1 / ℏ) : ℂ) * g z.2)
       (-ℏ⁻¹ * ((Real.exp (-z.1 / ℏ) : ℂ) * g z.2)) z e₁ := by
@@ -436,8 +456,9 @@ private theorem hasLineDerivAt_exp_neg_div_mul (g : ℝ → ℂ) (z : ℝ × ℝ
   push_cast
   ring
 
-/-- Integration by parts in `q` against `e^{-q/ℏ} g(p)`, for `g ∈ L²(ℝ)`: the pairing
-`⟪iℏ ∂φ/∂q, e^{-q/ℏ} g⟫` is `⟪φ, -i e^{-q/ℏ} g⟫`. -/
+/-- Integration by parts in $`q` against $`e^{-q/\hbar} g(p)`, for $`g \in L^2(\mathbb{R})`: the
+pairing $`\langle i\hbar \, \partial\varphi/\partial q, e^{-q/\hbar} g \rangle` is
+$`\langle \varphi, -i e^{-q/\hbar} g \rangle`. -/
 private theorem inner_cotangentMomentumTest_prodMul (hℏ : 0 < ℏ)
     (g : Lp ℂ 2 (volume : Measure ℝ)) (φ : 𝓓(T₊, ℂ)) :
     ⟪ιT (cotangentMomentumTest ℏ φ), Lp.prodMul (halfLineMomentumDeficiencyVector hℏ) g⟫_ℂ =
@@ -477,7 +498,8 @@ private theorem inner_cotangentMomentumTest_prodMul (hℏ : 0 < ℏ)
   push_cast
   linear_combination (-I * ∫ z, conj (φ z) * W z ∂μT) * mul_inv_cancel₀ hℏ'
 
-/-- For `g ∈ L²(ℝ)`, the function `e^{-q/ℏ} g(p)` lies in the deficiency space `ker (P† + i)`. -/
+/-- For $`g \in L^2(\mathbb{R})`, the function $`e^{-q/\hbar} g(p)` lies in the deficiency space
+$`\ker(P^\dagger + i)`. -/
 private theorem prodMul_mem_ker_subScalar_neg_I (hℏ : 0 < ℏ) (g : Lp ℂ 2 (volume : Measure ℝ)) :
     Lp.prodMul (halfLineMomentumDeficiencyVector hℏ) g ∈
       ((cotangentHalfLineMomentum ℏ)†.subScalar (-I)).ker := by
@@ -495,9 +517,10 @@ private theorem prodMul_mem_ker_subScalar_neg_I (hℏ : 0 < ℏ) (g : Lp ℂ 2 (
   exact LinearPMap.mem_ker_subScalar_iff.mpr
     ⟨hdom, LinearPMap.adjoint_apply_eq dense_domain_cotangentHalfLineMomentum _ hcond⟩
 
-/-- **The deficiency space `ker (P† + i)` of the momentum on `T*(0, ∞)`** consists of the
-functions `e^{-q/ℏ} g(p)` with `g ∈ L²(ℝ)`: it is the image of `L²(ℝ)` under the tensor product
-with the deficiency vector `e^{-q/ℏ}` of the momentum on the half-line. -/
+/-- *The deficiency space $`\ker(P^\dagger + i)` of the momentum on $`T\cdot(0, \infty)`* consists
+of the functions $`e^{-q/\hbar} g(p)` with $`g \in L^2(\mathbb{R})`: it is the image of
+$`L^2(\mathbb{R})` under the tensor product with the deficiency vector $`e^{-q/\hbar}` of the
+momentum on the half-line. -/
 theorem ker_subScalar_neg_I_adjoint_cotangentHalfLineMomentum_eq_range (hℏ : 0 < ℏ) :
     ((cotangentHalfLineMomentum ℏ)†.subScalar (-I)).ker =
       LinearMap.range ((Lp.prodMulL ℂ (halfLineMomentumDeficiencyVector hℏ) :
@@ -520,9 +543,10 @@ theorem ker_subScalar_neg_I_adjoint_cotangentHalfLineMomentum_eq_range (hℏ : 0
   · rintro ⟨v, rfl⟩
     exact prodMul_mem_ker_subScalar_neg_I hℏ v
 
-/-- **The deficiency space `ker (P† + i)` of the momentum on `T*(0, ∞)` is
-infinite-dimensional.** Together with `ker_subScalar_I_adjoint_cotangentHalfLineMomentum_eq_bot`,
-the deficiency indices are `(0, ∞)`. -/
+/-- *The deficiency space $`\ker(P^\dagger + i)` of the momentum on $`T\cdot(0, \infty)` is
+infinite-dimensional.* Together with
+{name}`ker_subScalar_I_adjoint_cotangentHalfLineMomentum_eq_bot`, the deficiency indices are
+$`(0, \infty)`. -/
 theorem not_finiteDimensional_ker_subScalar_neg_I_adjoint_cotangentHalfLineMomentum
     (hℏ : 0 < ℏ) :
     ¬ FiniteDimensional ℂ ((cotangentHalfLineMomentum ℏ)†.subScalar (-I)).ker := by
@@ -546,9 +570,9 @@ theorem not_finiteDimensional_ker_subScalar_neg_I_adjoint_cotangentHalfLineMomen
     (by exact_mod_cast hjk)
   simpa only [Function.onFun, Int.cast_natCast] using h
 
-/-- **The momentum on `T*(0, ∞)` has no self-adjoint extension**: its deficiency spaces
-`ker (P† - i) = 0` and `ker (P† + i)`, which is infinite-dimensional, would have to vanish
-together. -/
+/-- *The momentum on $`T\cdot(0, \infty)` has no self-adjoint extension*: its deficiency spaces
+$`\ker(P^\dagger - i) = 0` and $`\ker(P^\dagger + i)`, which is infinite-dimensional, would have to
+vanish together. -/
 theorem not_isSelfAdjoint_of_cotangentHalfLineMomentum_le (hℏ : 0 < ℏ) {B : L²T →ₗ.[ℂ] L²T}
     (hB : cotangentHalfLineMomentum ℏ ≤ B) : ¬ IsSelfAdjoint B := fun hBs ↦ by
   have h := hBs.ker_subScalar_adjoint_conj_eq_bot hB dense_domain_cotangentHalfLineMomentum
@@ -557,7 +581,7 @@ theorem not_isSelfAdjoint_of_cotangentHalfLineMomentum_le (hℏ : 0 < ℏ) {B : 
   rw [← conj_I, h] at h1
   exact h1 inferInstance
 
-/-- **The momentum on `T*(0, ∞)` is not essentially self-adjoint**: its closure is not
+/-- *The momentum on $`T\cdot(0, \infty)` is not essentially self-adjoint*: its closure is not
 self-adjoint. -/
 theorem not_isSelfAdjoint_closure_cotangentHalfLineMomentum (hℏ : 0 < ℏ) :
     ¬ IsSelfAdjoint (cotangentHalfLineMomentum ℏ).closure :=

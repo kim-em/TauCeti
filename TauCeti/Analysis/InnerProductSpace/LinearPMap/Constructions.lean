@@ -17,40 +17,43 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ArrowCongr
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded perturbations and unitary conjugation of partial linear maps
 
-* `LinearPMap.isSelfAdjoint_toPMap_top`: a bounded self-adjoint operator,
+* {forward}`LinearPMap.isSelfAdjoint_toPMap_top`: a bounded self-adjoint operator,
   viewed as a partial map on the full domain, is self-adjoint.
-* `LinearPMap.isSelfAdjoint_zero`: the zero operator, defined everywhere, is self-adjoint.
-* `LinearPMap.isSelfAdjoint_perturb_bounded`: adding a bounded self-adjoint
+* {forward}`LinearPMap.isSelfAdjoint_zero`: the zero operator, defined everywhere, is self-adjoint.
+* {forward}`LinearPMap.isSelfAdjoint_perturb_bounded`: adding a bounded self-adjoint
   operator to a self-adjoint partial map preserves self-adjointness.
-* `LinearPMap.adjoint_conj`: for any partial map `A` and a linear isometric
-  equivalence `U`, the adjoint of the conjugate `U A U⁻¹` (see `LinearPMap.conj`)
-  is `U A† U⁻¹`, the case `a = c` of `LinearPMap.adjoint_arrowCongr`.
-* `LinearPMap.isSelfAdjoint_conj_iff`: `U A U⁻¹` is self-adjoint exactly when
-  `A` is.
-* `LinearPMap.re_inner_conj_nonneg`: `U A U⁻¹` has nonnegative quadratic form when
-  `A` has.
+* {forward}`LinearPMap.adjoint_conj`: for any partial map $`A` and a linear isometric
+  equivalence $`U`, the adjoint of the conjugate $`U A U^{-1}` (see {name}`LinearPMap.conj`)
+  is $`U A^\dagger U^{-1}`, the case $`a = c` of {name}`LinearPMap.adjoint_arrowCongr`.
+* {forward}`LinearPMap.isSelfAdjoint_conj_iff`: $`U A U^{-1}` is self-adjoint exactly when
+  $`A` is.
+* {forward}`LinearPMap.re_inner_conj_nonneg`: $`U A U^{-1}` has nonnegative quadratic form when
+  $`A` has.
 
 The algebraic, domain-defined perturbation API is in
-`TauCeti.LinearAlgebra.LinearPMap.Perturbation`, and conjugation by linear and
-continuous linear equivalences in `TauCeti.LinearAlgebra.LinearPMap.Conj` and
-`TauCeti.Topology.Algebra.Module.LinearPMap.Conj`.
+{module -checked}`TauCeti.LinearAlgebra.LinearPMap.Perturbation`, and conjugation by linear and
+continuous linear equivalences in {module}`TauCeti.LinearAlgebra.LinearPMap.Conj` and
+{module}`TauCeti.Topology.Algebra.Module.LinearPMap.Conj`.
 
 ## Provenance
 
-* **Original repository:** Spectra, commit `8dbaaf6728d1342ae16acf79fd7eef7c59b37e63`.
-* **Original declarations:** `Spectra.Operator.perturbedOp` (with
-  `perturbedOp_domain`, `perturbedOp_apply`) in `Spectra/Operator/KatoRellich.lean`;
-  the self-adjointness obligation inside `Spectra.Operator.SelfAdjointOperator.ofBounded`
-  in `Spectra/Operator/Bounded.lean`.
-* **Original authors / copyright / licence:** Copyright (c) 2026 Spectra
-  Formalization Project, Apache 2.0.  Apache 2.0 §4(b): **modified** — see below.
+* *Original repository:* Spectra, commit 8dbaaf6728d1342ae16acf79fd7eef7c59b37e63.
+* *Original declarations:* Spectra.Operator.perturbedOp (with
+  perturbedOp_domain, perturbedOp_apply) in Spectra/Operator/KatoRellich.lean;
+  the self-adjointness obligation inside Spectra.Operator.SelfAdjointOperator.ofBounded
+  in Spectra/Operator/Bounded.lean.
+* *Original authors / copyright / licence:* Copyright (c) 2026 Spectra
+  Formalization Project, Apache 2.0.  Apache 2.0 §4(b): *modified* — see below.
   §4(c): notices retained here and in the file header.
-* **Adaptation:** the bounded self-adjointness result is stated using Mathlib's
-  `LinearPMap` and its `VAdd` operation.
+* *Adaptation:* the bounded self-adjointness result is stated using Mathlib's
+  {name}`LinearPMap` and its {name}`VAdd` operation.
 -/
 
 public section
@@ -69,7 +72,8 @@ section Bounded
 
 variable [CompleteSpace H]
 
-/-- A bounded self-adjoint operator is self-adjoint as a partial map on `⊤`. -/
+/-- A bounded self-adjoint operator is self-adjoint as a partial map on {lean}`(⊤ : Submodule 𝕜 H)`.
+-/
 theorem isSelfAdjoint_toPMap_top {T : H →L[𝕜] H} (hT : IsSelfAdjoint T) :
     IsSelfAdjoint ((T : H →ₗ[𝕜] H).toPMap ⊤) := by
   have hdense : Dense ((⊤ : Submodule 𝕜 H) : Set H) := by
@@ -80,14 +84,14 @@ theorem isSelfAdjoint_toPMap_top {T : H →L[𝕜] H} (hT : IsSelfAdjoint T) :
     ContinuousLinearMap.toPMap_adjoint_eq_adjoint_toPMap_of_dense T hdense, hTadj]
 
 /-- The zero operator, defined everywhere, is self-adjoint: it is the bounded self-adjoint
-operator `0` as a partial map on `⊤`. -/
+operator $`0` as a partial map on {lean}`(⊤ : Submodule 𝕜 H)`. -/
 theorem isSelfAdjoint_zero : IsSelfAdjoint (0 : H →ₗ.[𝕜] H) := by
   have h : (0 : H →ₗ.[𝕜] H) = ((0 : H →L[𝕜] H) : H →ₗ[𝕜] H).toPMap ⊤ := by
     ext <;> simp [zero_apply]
   rw [h]
   exact isSelfAdjoint_toPMap_top (IsSelfAdjoint.zero _)
 
-/-- **Bounded Kato--Rellich.** Adding a bounded self-adjoint endomorphism to a
+/-- *Bounded Kato--Rellich.* Adding a bounded self-adjoint endomorphism to a
 self-adjoint partial map preserves self-adjointness and its domain. -/
 theorem isSelfAdjoint_perturb_bounded {A : H →ₗ.[𝕜] H} (hA : IsSelfAdjoint A)
     {T : H →L[𝕜] H} (hT : IsSelfAdjoint T) :
@@ -147,9 +151,10 @@ section Conj
 
 variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace 𝕜 H']
 
-/-! The conjugate `U A U⁻¹` by a linear isometric equivalence `U` is written
-`A.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')`, the form in which the conjugation lemmas for continuous
-linear equivalences (density, closedness, resolvents, spectra) apply. -/
+/-! The conjugate $`U A U^{-1}` by a linear isometric equivalence $`U` is written
+{lean}`fun (A : H →ₗ.[𝕜] H) (U : H ≃ₗᵢ[𝕜] H') => A.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')`, the form
+in which the conjugation lemmas for continuous linear equivalences (density, closedness, resolvents,
+spectra) apply. -/
 
 /-- Conjugation by a linear isometric equivalence preserves formal adjointness. -/
 theorem IsFormalAdjoint.conj {T S : H →ₗ.[𝕜] H} (h : T.IsFormalAdjoint S) (U : H ≃ₗᵢ[𝕜] H') :
@@ -158,7 +163,7 @@ theorem IsFormalAdjoint.conj {T S : H →ₗ.[𝕜] H} (h : T.IsFormalAdjoint S)
   simpa only [arrowCongr_self] using h.arrowCongr U U
 
 /-- Conjugation by a linear isometric equivalence preserves nonnegativity of the quadratic form:
-`⟪U A U⁻¹ y, y⟫ = ⟪A (U⁻¹ y), U⁻¹ y⟫`. -/
+$`\langle U A U^{-1} y, y \rangle = \langle A(U^{-1} y), U^{-1} y \rangle`. -/
 theorem re_inner_conj_nonneg {A : H →ₗ.[𝕜] H} (U : H ≃ₗᵢ[𝕜] H')
     (hA : ∀ x : A.domain, 0 ≤ RCLike.re ⟪A x, (x : H)⟫_𝕜)
     (y : (A.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')).domain) :
@@ -167,8 +172,8 @@ theorem re_inner_conj_nonneg {A : H →ₗ.[𝕜] H} (U : H ≃ₗᵢ[𝕜] H')
 
 variable [CompleteSpace H] [CompleteSpace H']
 
-/-- **Adjoint of a unitary conjugate.** For a linear isometric equivalence `U`,
-`(U A U⁻¹)† = U A† U⁻¹`. -/
+/-- *Adjoint of a unitary conjugate.* For a linear isometric equivalence {lean}`U`,
+$`(U A U^{-1})^\dagger = U A^\dagger U^{-1}`. -/
 @[simp]
 theorem adjoint_conj (A : H →ₗ.[𝕜] H) (U : H ≃ₗᵢ[𝕜] H') :
     (A.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H'))† = (A†).conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H') := by
@@ -179,14 +184,14 @@ theorem _root_.IsSelfAdjoint.conj {A : H →ₗ.[𝕜] H} (hA : IsSelfAdjoint A)
     (U : H ≃ₗᵢ[𝕜] H') : IsSelfAdjoint (A.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')) := by
   rw [isSelfAdjoint_def, adjoint_conj, isSelfAdjoint_def.1 hA]
 
-/-- A unitary conjugate `U A U⁻¹` is self-adjoint exactly when `A` is. -/
+/-- A unitary conjugate $`U A U^{-1}` is self-adjoint exactly when {lean}`A` is. -/
 @[simp]
 theorem isSelfAdjoint_conj_iff {A : H →ₗ.[𝕜] H} (U : H ≃ₗᵢ[𝕜] H') :
     IsSelfAdjoint (A.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')) ↔ IsSelfAdjoint A :=
   ⟨fun h ↦ by simpa using h.conj U.symm, (·.conj U)⟩
 
-/-- If `T : H →L[𝕜] H` preserves the domain of `D`, then `U.conjStarAlgEquiv T` preserves the
-domain of `D.conj U`. -/
+/-- If {lean}`T : H →L[𝕜] H` preserves the domain of {lean}`D`, then {lean}`U.conjStarAlgEquiv T`
+preserves the domain of {lean}`D.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')`. -/
 theorem conjStarAlgEquiv_mem_conj_domain (U : H ≃ₗᵢ[𝕜] H') (D : H →ₗ.[𝕜] H)
     {T : H →L[𝕜] H} (hT : ∀ {x : H}, x ∈ D.domain → T x ∈ D.domain)
     {y : H'} (hy : y ∈ (D.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')).domain) :
@@ -194,7 +199,8 @@ theorem conjStarAlgEquiv_mem_conj_domain (U : H ≃ₗᵢ[𝕜] H') (D : H →�
   rw [LinearIsometryEquiv.conjStarAlgEquiv_apply]
   exact conj_mem_domain (U : H ≃L[𝕜] H') D hT hy
 
-/-- Evaluating `D.conj U` on `(U.conjStarAlgEquiv T) y` applies `U` to `D (T (U.symm y))`. -/
+/-- Evaluating {lean}`D.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')` on {lean}`(U.conjStarAlgEquiv T) y`
+applies {lean}`U` to $`D(T(U^{-1}(y)))`. -/
 theorem conj_apply_conjStarAlgEquiv (U : H ≃ₗᵢ[𝕜] H') (D : H →ₗ.[𝕜] H)
     {T : H →L[𝕜] H} (hT : ∀ {x : H}, x ∈ D.domain → T x ∈ D.domain)
     (y : (D.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')).domain)
@@ -208,7 +214,8 @@ theorem conj_apply_conjStarAlgEquiv (U : H ≃ₗᵢ[𝕜] H') (D : H →ₗ.[�
     LinearIsometryEquiv.coe_toContinuousLinearEquiv] using
     conj_apply_comp_conj (U : H ≃L[𝕜] H') D hT y
 
-/-- Evaluating `U.conjStarAlgEquiv T` on `(D.conj U) y` applies `U` to `T (D (U.symm y))`. -/
+/-- Evaluating {lean}`U.conjStarAlgEquiv T` on {lean}`D.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H') y`
+applies {lean}`U` to $`T(D(U^{-1}(y)))`. -/
 theorem conjStarAlgEquiv_apply_conj (U : H ≃ₗᵢ[𝕜] H') (D : H →ₗ.[𝕜] H)
     (T : H →L[𝕜] H) (y : (D.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H')).domain) :
     U.conjStarAlgEquiv T (D.conj ((U : H ≃L[𝕜] H') : H ≃ₗ[𝕜] H') y) =

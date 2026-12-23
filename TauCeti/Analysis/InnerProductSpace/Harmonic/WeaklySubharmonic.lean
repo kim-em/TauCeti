@@ -14,45 +14,52 @@ import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly subharmonic functions and their Riesz measures
 
-Let `E` be a finite-dimensional real inner product space with a measure `μ`, and let `Ω ⊆ E` be
-open. A function `u` locally integrable on `Ω` is **weakly subharmonic** there
-(`TauCeti.WeaklySubharmonicOn`) if its distributional Laplacian is nonnegative on `Ω`:
+Let $`E` be a finite-dimensional real inner product space with a measure $`\mu`, and let
+$`\Omega \subseteq E` be open. A function $`u` locally integrable on $`\Omega` is *weakly
+subharmonic* there ({forward}`TauCeti.WeaklySubharmonicOn`) if its distributional Laplacian is
+nonnegative on $`\Omega`:
 
-`0 ≤ ∫ Δφ * u ∂μ` for every nonnegative test function `φ ∈ 𝓓(Ω)`.
+$`0 \le \int \Delta\varphi \cdot u \, d\mu` for every nonnegative test function
+$`\varphi \in \mathcal{D}(\Omega)`.
 
 A nonnegative distribution is a positive Radon measure
-(`Distribution.forall_nonneg_iff_exists_regular`), so the distributional Laplacian of a weakly
-subharmonic function is a measure, its **Riesz measure**: there is exactly one regular measure
-`ν` on `Ω` with `∫ Δφ * u ∂μ = ∫ φ dν` for every test function `φ`
-(`TauCeti.WeaklySubharmonicOn.existsUnique_regular`), and conversely a locally integrable function
-whose distributional Laplacian is a positive measure is weakly subharmonic
-(`TauCeti.weaklySubharmonicOn_iff_exists_regular`). The measure is named
-`TauCeti.rieszMeasure μ Ω u`
-(`TauCeti.WeaklySubharmonicOn.integral_laplacian_mul_eq_integral_rieszMeasure`,
-`TauCeti.WeaklySubharmonicOn.rieszMeasure_eq`); it depends only on the almost-everywhere class of
-`u` on `Ω` and vanishes for weakly harmonic `u`. Testing against a cutoff bounds the mass of the
-Riesz measure on a compact set by an `L¹` norm of `u`: if `0 ≤ ψ`, `ψ ≥ 1` on `K` and
-`|Δψ| ≤ C`, then `ν(K) ≤ ∫ ψ dν = ∫ Δψ * u ∂μ ≤ C ∫_{tsupport ψ} |u| ∂μ`
-(`TestFunction.measureReal_le_integral`,
-`TauCeti.integral_laplacian_mul_le_mul_setIntegral_abs`,
-`TauCeti.WeaklySubharmonicOn.measureReal_rieszMeasure_le`). This is the bound through which
-`L¹_loc` bounds on families of subharmonic functions become bounds on their Riesz measures.
+({name}`Distribution.forall_nonneg_iff_exists_regular`), so the distributional Laplacian of a weakly
+subharmonic function is a measure, its *Riesz measure*: there is exactly one regular measure $`\nu`
+on $`\Omega` with $`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \, d\nu` for every test
+function $`\varphi` ({forward}`TauCeti.WeaklySubharmonicOn.existsUnique_regular`), and conversely a
+locally integrable function whose distributional Laplacian is a positive measure is weakly
+subharmonic ({forward}`TauCeti.weaklySubharmonicOn_iff_exists_regular`). The measure is named
+$`\operatorname{rieszMeasure}(\mu, \Omega, u)`
+({forward}`TauCeti.WeaklySubharmonicOn.integral_laplacian_mul_eq_integral_rieszMeasure`,
+{forward}`TauCeti.WeaklySubharmonicOn.rieszMeasure_eq`); it depends only on the almost-everywhere
+class of $`u` on $`\Omega` and vanishes for weakly harmonic $`u`. Testing against a cutoff bounds
+the mass of the Riesz measure on a compact set by an $`L^1` norm of $`u`: if $`0 \le \psi`,
+$`\psi \ge 1` on $`K` and $`|\Delta\psi| \le C`, then
+$`\nu(K) \le \int \psi \, d\nu = \int \Delta\psi \cdot u \, d\mu \le C \int_{\operatorname{tsupport} \psi} |u| \, d\mu`
+({name}`TestFunction.measureReal_le_integral`,
+{forward}`TauCeti.integral_laplacian_mul_le_mul_setIntegral_abs`,
+{forward}`TauCeti.WeaklySubharmonicOn.measureReal_rieszMeasure_le`). This is the bound through which
+$`L^1_{\mathrm{loc}}` bounds on families of subharmonic functions become bounds on their Riesz
+measures.
 
-For a function of class `C²` on `Ω`, weak subharmonicity is the classical condition `0 ≤ Δu` on
-`Ω` (`TauCeti.weaklySubharmonicOn_iff_laplacian_nonneg`). Weak subharmonicity depends only on
-the almost-everywhere class of `u` on `Ω`. Every weakly harmonic function is weakly subharmonic,
-and weakly subharmonic functions form a convex cone.
+For a function of class $`C^2` on $`\Omega`, weak subharmonicity is the classical condition
+$`0 \le \Delta u` on $`\Omega` ({forward}`TauCeti.weaklySubharmonicOn_iff_laplacian_nonneg`). Weak
+subharmonicity depends only on the almost-everywhere class of $`u` on $`\Omega`. Every weakly
+harmonic function is weakly subharmonic, and weakly subharmonic functions form a convex cone.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 2.1.7
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 2.1.7
   (positive distributions are measures) and §4.1 (the Laplacian of a subharmonic function is a
   positive measure).
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, Corollary 4.19
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, Corollary 4.19
   and the proof of Proposition 4.21 (the Riesz measure and its mass bound).
 -/
 
@@ -66,40 +73,41 @@ open scoped Distributions
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] {μ : Measure E} {Ω : Opens E} {u v : E → ℝ}
 
-/-- `WeaklySubharmonicOn μ Ω u` says that `u` is **weakly subharmonic** on the open set `Ω`: it
-is locally integrable on `Ω` and its distributional Laplacian is nonnegative there, that is,
-`0 ≤ ∫ Δφ * u ∂μ` for every nonnegative test function `φ ∈ 𝓓(Ω)`.
+/-- {lean}`WeaklySubharmonicOn μ Ω u` says that {lean}`u` is *weakly subharmonic* on the open set
+{lean}`Ω`: it is locally integrable on {lean}`Ω` and its distributional Laplacian is nonnegative
+there, that is, $`0 \le \int \Delta\varphi \cdot u \, d\mu` for every nonnegative test function
+$`\varphi \in \mathcal{D}(\Omega)`.
 
-Local integrability is part of the definition because `MeasureTheory.integral` is `0` on a
+Local integrability is part of the definition because {name}`MeasureTheory.integral` is $`0` on a
 non-integrable function, so without it the inequality would hold for junk reasons. -/
 def WeaklySubharmonicOn (μ : Measure E) (Ω : Opens E) (u : E → ℝ) : Prop :=
   LocallyIntegrableOn u Ω μ ∧
     ∀ φ : 𝓓(Ω, ℝ), (∀ x, 0 ≤ φ x) → 0 ≤ ∫ x, Δ (φ : E → ℝ) x * u x ∂μ
 
-/-- The constructor-and-eliminator form of `WeaklySubharmonicOn`. The definition is sealed by the
-module system, so downstream modules use this theorem rather than unfolding it. -/
+/-- The constructor-and-eliminator form of {name}`WeaklySubharmonicOn`. The definition is sealed by
+the module system, so downstream modules use this theorem rather than unfolding it. -/
 theorem weaklySubharmonicOn_iff :
     WeaklySubharmonicOn μ Ω u ↔ LocallyIntegrableOn u Ω μ ∧
       ∀ φ : 𝓓(Ω, ℝ), (∀ x, 0 ≤ φ x) → 0 ≤ ∫ x, Δ (φ : E → ℝ) x * u x ∂μ :=
   Iff.rfl
 
-/-- A weakly subharmonic function on `Ω` is locally integrable on `Ω`. -/
+/-- A weakly subharmonic function on {lean}`Ω` is locally integrable on {lean}`Ω`. -/
 theorem WeaklySubharmonicOn.locallyIntegrableOn (h : WeaklySubharmonicOn μ Ω u) :
     LocallyIntegrableOn u Ω μ := h.1
 
-/-- The inequality defining weak subharmonicity: `0 ≤ ∫ Δφ * u ∂μ` for every nonnegative test
-function on `Ω`. -/
+/-- The inequality defining weak subharmonicity: $`0 \le \int \Delta\varphi \cdot u \, d\mu` for
+every nonnegative test function on {lean}`Ω`. -/
 theorem WeaklySubharmonicOn.integral_laplacian_mul_nonneg (h : WeaklySubharmonicOn μ Ω u)
     {φ : 𝓓(Ω, ℝ)} (hφ : ∀ x, 0 ≤ φ x) : 0 ≤ ∫ x, Δ (φ : E → ℝ) x * u x ∂μ := h.2 φ hφ
 
-/-- A weakly subharmonic function on `Ω` is weakly subharmonic on every smaller open set. -/
+/-- A weakly subharmonic function on {lean}`Ω` is weakly subharmonic on every smaller open set. -/
 theorem WeaklySubharmonicOn.mono {Ω' : Opens E} (h : WeaklySubharmonicOn μ Ω u) (hΩ : Ω' ≤ Ω) :
     WeaklySubharmonicOn μ Ω' u :=
   ⟨h.locallyIntegrableOn.mono_set hΩ, fun φ hφ ↦ h.integral_laplacian_mul_nonneg
     (φ := ⟨φ, φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset.trans hΩ⟩) hφ⟩
 
-/-- Replacing `u` by a function agreeing with it almost everywhere on `Ω` preserves weak
-subharmonicity: only the restriction of `u` to `Ω` is seen. -/
+/-- Replacing {lean}`u` by a function agreeing with it almost everywhere on {lean}`Ω` preserves weak
+subharmonicity: only the restriction of {lean}`u` to {lean}`Ω` is seen. -/
 theorem WeaklySubharmonicOn.congr_ae (h : WeaklySubharmonicOn μ Ω u)
     (hu : u =ᵐ[μ.restrict Ω] v) : WeaklySubharmonicOn μ Ω v := by
   refine ⟨h.locallyIntegrableOn.congr hu, fun φ hφ ↦ ?_⟩
@@ -115,7 +123,7 @@ theorem WeaklyHarmonicOn.weaklySubharmonicOn (h : WeaklyHarmonicOn μ Ω u) :
     WeaklySubharmonicOn μ Ω u :=
   ⟨h.locallyIntegrableOn, fun φ _ ↦ (h.integral_laplacian_smul_eq_zero φ).ge⟩
 
-/-- The zero function is weakly subharmonic, for every `μ`. -/
+/-- The zero function is weakly subharmonic, for every {lean}`μ`. -/
 @[simp]
 theorem weaklySubharmonicOn_zero : WeaklySubharmonicOn μ Ω 0 :=
   weaklyHarmonicOn_zero.weaklySubharmonicOn
@@ -143,10 +151,11 @@ theorem WeaklySubharmonicOn.add (hu : WeaklySubharmonicOn μ Ω u)
   rw [integral_add hiu hiv]
   exact add_nonneg (hu.integral_laplacian_mul_nonneg hφ) (hv.integral_laplacian_mul_nonneg hφ)
 
-/-- **The `L¹` bound for a pairing with a Laplacian.** If `u` is locally integrable on `Ω` and
-`|Δψ| ≤ C` for a test function `ψ` on `Ω`, then `∫ Δψ * u ∂μ ≤ C ∫_{tsupport ψ} |u| ∂μ`. Together
-with `TestFunction.measureReal_le_integral` it bounds the Riesz measure of a weakly
-subharmonic function on a compact set by the `L¹` norm of the function near that set. -/
+/-- *The $`L^1` bound for a pairing with a Laplacian.* If {lean}`u` is locally integrable on
+{lean}`Ω` and $`|\Delta\psi| \le C` for a test function {lean}`ψ` on {lean}`Ω`, then
+$`\int \Delta\psi \cdot u \, d\mu \le C \int_{\operatorname{tsupport} \psi} |u| \, d\mu`. Together
+with {name}`TestFunction.measureReal_le_integral` it bounds the Riesz measure of a weakly
+subharmonic function on a compact set by the $`L^1` norm of the function near that set. -/
 theorem integral_laplacian_mul_le_mul_setIntegral_abs (hu : LocallyIntegrableOn u Ω μ)
     (ψ : 𝓓(Ω, ℝ)) {C : ℝ} (hC : ∀ x, |Δ (ψ : E → ℝ) x| ≤ C) :
     ∫ x, Δ (ψ : E → ℝ) x * u x ∂μ ≤ C * ∫ x in tsupport ψ, |u x| ∂μ := by
@@ -162,9 +171,10 @@ theorem integral_laplacian_mul_le_mul_setIntegral_abs (hu : LocallyIntegrableOn 
 
 variable [BorelSpace E]
 
-/-- **A function is weakly subharmonic exactly when its distributional Laplacian is a positive
-measure.** A function `u` locally integrable on `Ω` is weakly subharmonic there if and only if
-there is a regular measure `ν` on `Ω` with `∫ Δφ * u ∂μ = ∫ φ dν` for every test function `φ`.
+/-- *A function is weakly subharmonic exactly when its distributional Laplacian is a positive
+measure.* A function {lean}`u` locally integrable on {lean}`Ω` is weakly subharmonic there if and
+only if there is a regular measure $`\nu` on {lean}`Ω` with
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \, d\nu` for every test function $`\varphi`.
 -/
 theorem weaklySubharmonicOn_iff_exists_regular (hu : LocallyIntegrableOn u Ω μ) :
     WeaklySubharmonicOn μ Ω u ↔ ∃ ν : Measure Ω, ν.Regular ∧
@@ -179,9 +189,11 @@ theorem weaklySubharmonicOn_iff_exists_regular (hu : LocallyIntegrableOn u Ω μ
   simp only [← hT]
   exact Distribution.forall_nonneg_iff_exists_regular T
 
-/-- **The Riesz measure of a weakly subharmonic function.** The distributional Laplacian of a
-weakly subharmonic function `u` on `Ω` is a positive Radon measure: there is exactly one regular
-measure `ν` on `Ω` with `∫ Δφ * u ∂μ = ∫ φ dν` for every test function `φ`. -/
+/-- *The Riesz measure of a weakly subharmonic function.* The distributional Laplacian of a weakly
+subharmonic function {lean}`u` on {lean}`Ω` is a positive Radon measure: there is exactly one
+regular measure $`\nu` on {lean}`Ω` with
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \, d\nu` for every test function $`\varphi`.
+-/
 theorem WeaklySubharmonicOn.existsUnique_regular (h : WeaklySubharmonicOn μ Ω u) :
     ∃! ν : Measure Ω, ν.Regular ∧
       ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x * u x ∂μ = ∫ x, φ x ∂ν := by
@@ -190,11 +202,11 @@ theorem WeaklySubharmonicOn.existsUnique_regular (h : WeaklySubharmonicOn μ Ω 
     Measure.ext_of_integral_eq_on_testFunction fun φ ↦ (hν'u φ).symm.trans (hνu φ)⟩
 
 open Classical in
-/-- The **Riesz measure** of `u` on `Ω`. When `u` is weakly subharmonic on `Ω` it is the
-distributional Laplacian of `u`, the unique regular measure `ν` on `Ω` with
-`∫ Δφ * u ∂μ = ∫ φ dν` for every test function `φ`
-(`TauCeti.WeaklySubharmonicOn.integral_laplacian_mul_eq_integral_rieszMeasure`,
-`TauCeti.WeaklySubharmonicOn.rieszMeasure_eq`). Otherwise it is the zero measure. -/
+/-- The *Riesz measure* of {lean}`u` on {lean}`Ω`. When {lean}`u` is weakly subharmonic on {lean}`Ω`
+it is the distributional Laplacian of {lean}`u`, the unique regular measure $`\nu` on {lean}`Ω` with
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \, d\nu` for every test function $`\varphi`
+({forward}`TauCeti.WeaklySubharmonicOn.integral_laplacian_mul_eq_integral_rieszMeasure`,
+{forward}`TauCeti.WeaklySubharmonicOn.rieszMeasure_eq`). Otherwise it is the zero measure. -/
 noncomputable def rieszMeasure (μ : Measure E) (Ω : Opens E) (u : E → ℝ) : Measure Ω :=
   if h : WeaklySubharmonicOn μ Ω u then h.existsUnique_regular.exists.choose else 0
 
@@ -219,24 +231,25 @@ theorem rieszMeasure_of_not_weaklySubharmonicOn (h : ¬ WeaklySubharmonicOn μ �
     rieszMeasure μ Ω u = 0 := by
   rw [rieszMeasure, dite_eq_right h]
 
-/-- **The Riesz measure is the distributional Laplacian.** For `u` weakly subharmonic on `Ω`,
-`∫ Δφ * u ∂μ = ∫ φ dν` for every test function `φ`, where `ν = rieszMeasure μ Ω u`. -/
+/-- *The Riesz measure is the distributional Laplacian.* For {lean}`u` weakly subharmonic on
+{lean}`Ω`, $`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \, d\nu` for every test function
+{lean}`φ`, where $`\nu = \operatorname{rieszMeasure}(\mu, \Omega, u)`. -/
 theorem WeaklySubharmonicOn.integral_laplacian_mul_eq_integral_rieszMeasure
     (h : WeaklySubharmonicOn μ Ω u) (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x * u x ∂μ = ∫ x, φ x ∂rieszMeasure μ Ω u :=
   h.regular_rieszMeasure_and.2 φ
 
-/-- **Uniqueness of the Riesz measure.** A regular measure on `Ω` representing the distributional
-Laplacian of a weakly subharmonic function `u` is its Riesz measure. -/
+/-- *Uniqueness of the Riesz measure.* A regular measure on {lean}`Ω` representing the
+distributional Laplacian of a weakly subharmonic function {lean}`u` is its Riesz measure. -/
 theorem WeaklySubharmonicOn.rieszMeasure_eq (h : WeaklySubharmonicOn μ Ω u) {ν : Measure Ω}
     [ν.Regular] (hν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x * u x ∂μ = ∫ x, φ x ∂ν) :
     rieszMeasure μ Ω u = ν :=
   Measure.ext_of_integral_eq_on_testFunction fun φ ↦
     (h.integral_laplacian_mul_eq_integral_rieszMeasure φ).symm.trans (hν φ)
 
-/-- **Identifying the Riesz measure from a distributional identity.** If `u` is locally integrable
-on `Ω` and a regular measure `ν` on `Ω` represents its distributional Laplacian, then `u` is
-weakly subharmonic on `Ω` and `ν` is its Riesz measure. -/
+/-- *Identifying the Riesz measure from a distributional identity.* If {lean}`u` is locally
+integrable on {lean}`Ω` and a regular measure {lean}`ν` on {lean}`Ω` represents its distributional
+Laplacian, then {lean}`u` is weakly subharmonic on {lean}`Ω` and {lean}`ν` is its Riesz measure. -/
 theorem rieszMeasure_eq_of_locallyIntegrableOn (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω}
     [ν.Regular] (hν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x * u x ∂μ = ∫ x, φ x ∂ν) :
     rieszMeasure μ Ω u = ν :=
@@ -253,7 +266,7 @@ theorem WeaklyHarmonicOn.rieszMeasure_eq_zero (h : WeaklyHarmonicOn μ Ω u) :
 theorem rieszMeasure_zero : rieszMeasure μ Ω 0 = 0 :=
   weaklyHarmonicOn_zero.rieszMeasure_eq_zero
 
-/-- The Riesz measure only depends on the almost-everywhere class of `u` on `Ω`. -/
+/-- The Riesz measure only depends on the almost-everywhere class of {lean}`u` on {lean}`Ω`. -/
 theorem rieszMeasure_congr_ae (huv : u =ᵐ[μ.restrict Ω] v) :
     rieszMeasure μ Ω u = rieszMeasure μ Ω v := by
   by_cases h : WeaklySubharmonicOn μ Ω u
@@ -282,8 +295,8 @@ theorem WeaklySubharmonicOn.rieszMeasure_add (hu : WeaklySubharmonicOn μ Ω u)
       hu.integral_laplacian_mul_eq_integral_rieszMeasure,
       hv.integral_laplacian_mul_eq_integral_rieszMeasure]
 
-/-- The Riesz measure of `c • u` is `c` times the Riesz measure of `u`, for `u` weakly
-subharmonic and `0 ≤ c`. -/
+/-- The Riesz measure of $`c \cdot u` is {lean}`c` times the Riesz measure of {lean}`u`, for
+{lean}`u` weakly subharmonic and $`0 \le c`. -/
 theorem WeaklySubharmonicOn.rieszMeasure_const_smul (h : WeaklySubharmonicOn μ Ω u) {c : ℝ}
     (hc : 0 ≤ c) : rieszMeasure μ Ω (c • u) = ENNReal.ofReal c • rieszMeasure μ Ω u := by
   have := Measure.Regular.smul (μ := rieszMeasure μ Ω u) (ENNReal.ofReal_ne_top (r := c))
@@ -292,9 +305,10 @@ theorem WeaklySubharmonicOn.rieszMeasure_const_smul (h : WeaklySubharmonicOn μ 
   rw [integral_smul_measure, ENNReal.toReal_ofReal hc, smul_eq_mul,
     h.integral_laplacian_mul_eq_integral_rieszMeasure]
 
-/-- **The mass bound of the Riesz measure.** Let `u` be weakly subharmonic on `Ω`, let `ψ` be a
-nonnegative test function on `Ω` that is at least one on `K`, and let `|Δψ| ≤ C`. Then the Riesz
-measure of `u` gives `K` mass at most `C ∫_{tsupport ψ} |u| ∂μ`. -/
+/-- *The mass bound of the Riesz measure.* Let {lean}`u` be weakly subharmonic on {lean}`Ω`, let
+{lean}`ψ` be a nonnegative test function on {lean}`Ω` that is at least one on {lean}`K`, and let
+$`|\Delta\psi| \le C`. Then the Riesz measure of {lean}`u` gives {lean}`K` mass at most
+$`C \int_{\operatorname{tsupport} \psi} |u| \, d\mu`. -/
 theorem WeaklySubharmonicOn.measureReal_rieszMeasure_le (h : WeaklySubharmonicOn μ Ω u)
     {ψ : 𝓓(Ω, ℝ)} (hψ : ∀ x, 0 ≤ ψ x) {K : Set E} (hK : ∀ x ∈ K, 1 ≤ ψ x) {C : ℝ}
     (hC : ∀ x, |Δ (ψ : E → ℝ) x| ≤ C) :
@@ -308,9 +322,9 @@ theorem WeaklySubharmonicOn.measureReal_rieszMeasure_le (h : WeaklySubharmonicOn
 
 variable [μ.IsAddHaarMeasure]
 
-/-- **A `C²` function is weakly subharmonic exactly when its Laplacian is nonnegative.** For `u`
-of class `C²` on `Ω`, `u` is weakly subharmonic on `Ω` if and only if `0 ≤ Δu x` for every
-`x ∈ Ω`. -/
+/-- *A $`C^2` function is weakly subharmonic exactly when its Laplacian is nonnegative.* For
+{lean}`u` of class $`C^2` on {lean}`Ω`, {lean}`u` is weakly subharmonic on {lean}`Ω` if and only if
+$`0 \le \Delta u(x)` for every $`x \in \Omega`. -/
 theorem weaklySubharmonicOn_iff_laplacian_nonneg (hu : ContDiffOn ℝ 2 u Ω) :
     WeaklySubharmonicOn μ Ω u ↔ ∀ x ∈ Ω, 0 ≤ Δ u x := by
   refine ⟨fun h x hx ↦ ?_, fun h ↦ ⟨hu.continuousOn.locallyIntegrableOn Ω.isOpen.measurableSet,

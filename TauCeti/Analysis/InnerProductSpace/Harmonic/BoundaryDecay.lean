@@ -11,78 +11,87 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.Deriv
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.Average.InnerProduct
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay estimates for harmonic functions on half-balls
 
-Let `H = normalHalfSpace a = {x | a < x.fst}` in the Euclidean product `ℝ × E`, of dimension `n`,
-let `x₀` be a point of its boundary hyperplane `{a} × E`, and write `B_t⁺ = ball x₀ t ∩ H` for
-the half-balls centred at `x₀`. This file proves the Campanato decay estimates on half-balls for
-the gradient of a harmonic function vanishing on the flat part of the boundary. In the form
-used for boundary regularity, `w` is weakly harmonic on `B_r⁺` and has zero boundary values on
-`ball x₀ r ∩ ({a} × E)` in the Sobolev sense, with weak gradient `G`. Then for `0 ≤ t ≤ r`,
+Let $`H = \operatorname{normalHalfSpace}(a) = \{x \mid a < \operatorname{fst}(x)\}` in the Euclidean
+product $`\mathbb{R} \times E`, of dimension $`n`, let $`x_0` be a point of its boundary hyperplane
+$`\{a\} \times E`, and write $`B_t^+ = \operatorname{ball}(x_0, t) \cap H` for the half-balls
+centred at $`x_0`. This file proves the Campanato decay estimates on half-balls for the gradient of
+a harmonic function vanishing on the flat part of the boundary. In the form used for boundary
+regularity, $`w` is weakly harmonic on $`B_r^+` and has zero boundary values on
+$`\operatorname{ball}(x_0, r) \cap (\{a\} \times E)` in the Sobolev sense, with weak gradient $`G`.
+Then for $`0 \le t \le r`,
 
-`∫_{B_t⁺} ‖G‖² ≤ 2ⁿ (t / r)ⁿ ∫_{B_r⁺} ‖G‖²`,
+$`\int_{B_t^+} \|G\|^2 \le 2^n (t / r)^n \int_{B_r^+} \|G\|^2`,
 
-`∫_{B_t⁺} ‖G - m_t‖² ≤ 2^(3n + 8) (n + 1)² (t / r)^(n + 2) ∫_{B_r⁺} ‖G - (c, 0)‖²`
+$`\int_{B_t^+} \|G - m_t\|^2 \le 2^{3n + 8} (n + 1)^2 (t / r)^{n + 2} \int_{B_r^+} \|G - (c, 0)\|^2`
 
-for every `c : ℝ`, where `m_t = ((G_t).fst, 0)` is the normal part of the average `G_t` of `G`
-over `B_t⁺`. The constants are those of the interior estimates on balls.
+for every $`c : \mathbb{R}`, where $`m_t = (\operatorname{fst}(G_t), 0)` is the normal part of the
+average $`G_t` of $`G` over $`B_t^+`. The constants are those of the interior estimates on balls.
 
-Only constants normal to the hyperplane are compared with `G` on the right. The tangential
-derivatives of `w` vanish on the flat boundary, so a tangential constant cannot approximate `G`
-near `x₀`. The decay is therefore bounded by the square mean distance from `G` to the normal
-constants on `B_r⁺`, not by the plain oscillation of `G` on `B_r⁺`, which also allows tangential
-constants. The vector `m_t` is the best normal constant on `B_t⁺` in square mean
-(`TauCeti.setIntegral_norm_sub_toLp_fst_setAverage_sq_le`), so the left-hand side, as a function
-of `t`, is nondecreasing and dominates the square mean oscillation of `G` on `B_t⁺`. It is the
-quantity iterated in Campanato's approach to Schauder estimates up to a flat boundary, where a
-solution of Poisson's equation on a half-ball with zero boundary values is compared with its
+Only constants normal to the hyperplane are compared with $`G` on the right. The tangential
+derivatives of $`w` vanish on the flat boundary, so a tangential constant cannot approximate $`G`
+near $`x_0`. The decay is therefore bounded by the square mean distance from $`G` to the normal
+constants on $`B_r^+`, not by the plain oscillation of $`G` on $`B_r^+`, which also allows
+tangential constants. The vector $`m_t` is the best normal constant on $`B_t^+` in square mean
+({name}`TauCeti.setIntegral_norm_sub_toLp_fst_setAverage_sq_le`), so the left-hand side, as a
+function of $`t`, is nondecreasing and dominates the square mean oscillation of $`G` on $`B_t^+`. It
+is the quantity iterated in Campanato's approach to Schauder estimates up to a flat boundary, where
+a solution of Poisson's equation on a half-ball with zero boundary values is compared with its
 harmonic replacement; the comparison step is
-`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le_add`.
+{forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le_add`.
 
 ## The argument
 
 By the Schwarz reflection principle
-(`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_of_inf_normalHalfSpace`) the odd reflection
-of `w` is a harmonic function `h` on the whole ball `ball x₀ r`, with `∇h = G` on `B_r⁺`. Let
-`ρ` be the reflection in `{a} × E` and `R` its linear part. Since `h ∘ ρ = -h`, the gradient
-`K = ∇h`, which is harmonic, satisfies `K ∘ ρ = -R ∘ K`
-(`TauCeti.gradient_normalReflection_of_forall_eq_neg`). For a normal vector `m` we have
-`R m = -m`, so `‖K (ρ x) - m‖ = ‖K x - m‖`, and the ball `ball x₀ t` is invariant under `ρ`.
-Hence each square integral over `ball x₀ t` is twice the one over `B_t⁺`
-(`TauCeti.setIntegral_eq_two_smul_setIntegral_inter_normalHalfSpace`). The average of `K` over
-`ball x₀ t` is a normal vector, because `ρ` preserves the ball and the measure. The interior decay
-estimates on `ball x₀ t ⊆ ball x₀ r`
-(`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sq_le` and
-`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`) then give the
+({name}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq_of_inf_normalHalfSpace`) the odd
+reflection of $`w` is a harmonic function $`h` on the whole ball $`\operatorname{ball}(x_0, r)`,
+with $`\nabla h = G` on $`B_r^+`. Let $`\rho` be the reflection in $`\{a\} \times E` and $`R` its
+linear part. Since $`h \circ \rho = -h`, the gradient $`K = \nabla h`, which is harmonic, satisfies
+$`K \circ \rho = -R \circ K` ({name}`TauCeti.gradient_normalReflection_of_forall_eq_neg`). For a
+normal vector $`m` we have $`R(m) = -m`, so $`\|K (\rho x) - m\| = \|K x - m\|`, and the ball
+$`\operatorname{ball}(x_0, t)` is invariant under $`\rho`. Hence each square integral over
+$`\operatorname{ball}(x_0, t)` is twice the one over $`B_t^+`
+({name}`TauCeti.setIntegral_eq_two_smul_setIntegral_inter_normalHalfSpace`). The average of $`K`
+over $`\operatorname{ball}(x_0, t)` is a normal vector, because $`\rho` preserves the ball and the
+measure. The interior decay estimates on
+$`\operatorname{ball}(x_0, t) \subseteq \operatorname{ball}(x_0, r)`
+({name}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sq_le` and
+{name}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`) then give the
 estimates on half-balls.
 
 ## Main declarations
 
-* `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_inter_normalHalfSpace_norm_sq_le`: decay of
-  the `L²` mass on half-balls, with exponent `n`, for a harmonic function whose norm is invariant
-  under `ρ`.
-* `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le`: decay
-  of the `L²` distance to the best normal constant on half-balls, with exponent `n + 2`, for a
-  harmonic vector field `K` with `K ∘ ρ = -R ∘ K`.
-* `InnerProductSpace.HarmonicOnNhd.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le_add`:
-  the comparison step. A field close in `L²(B_r⁺)` to such a harmonic `K` inherits its decay, up
+* {forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_inter_normalHalfSpace_norm_sq_le`:
+  decay of the $`L^2` mass on half-balls, with exponent $`n`, for a harmonic function whose norm is
+  invariant under $`\rho`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le`:
+  decay of the $`L^2` distance to the best normal constant on half-balls, with exponent $`n + 2`,
+  for a harmonic vector field $`K` with $`K \circ \rho = -R \circ K`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le_add`:
+  the comparison step. A field close in $`L^2(B_r^+)` to such a harmonic $`K` inherits its decay, up
   to the distance between them.
-* `TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ball_ae_eq`: the weak gradient of a weakly
-  harmonic function vanishing on the flat boundary agrees on `B_r⁺` with a harmonic field `K`
-  on `ball x₀ r` with `K ∘ ρ = -R ∘ K`, to which the results above apply.
-* `TauCeti.WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sq_le` and
-  `TauCeti.WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le`: the two decay
-  estimates for the weak gradient of a weakly harmonic function vanishing on the flat boundary.
+* {forward}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ball_ae_eq`: the weak gradient of a weakly
+  harmonic function vanishing on the flat boundary agrees on $`B_r^+` with a harmonic field $`K` on
+  $`\operatorname{ball}(x_0, r)` with $`K \circ \rho = -R \circ K`, to which the results above
+  apply.
+* {forward}`TauCeti.WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sq_le` and
+  {forward}`TauCeti.WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le`: the two
+  decay estimates for the weak gradient of a weakly harmonic function vanishing on the flat
+  boundary.
 
 ## References
 
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 5.1 and Section 5.4 (decay estimates at a
   flat boundary and boundary regularity by Campanato's method).
-* S. Campanato, *Equazioni ellittiche del II ordine e spazi `𝓛^{(2,λ)}`*, Ann. Mat. Pura Appl.
-  69 (1965), 321–381.
+* S. Campanato, _Equazioni ellittiche del II ordine e spazi $`\mathcal{L}^{(2,\lambda)}`_, Ann. Mat.
+  Pura Appl. 69 (1965), 321–381.
 -/
 
 public section
@@ -102,8 +111,8 @@ section HalfBall
 variable {x₀ : WithLp 2 (ℝ × E)} {r t : ℝ}
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- If `K ∘ ρ = -R ∘ K` on the ball, the distance from `K` to a normal vector `(c, 0)` is
-invariant under the reflection `ρ`. -/
+/-- If $`K \circ \rho = -R \circ K` on the ball, the distance from {lean}`K` to a normal vector
+$`(c, 0)` is invariant under the reflection $`\rho`. -/
 private theorem norm_comp_normalReflection_sub_toLp {K : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     (hodd : ∀ x ∈ ball x₀ r, K (normalReflection E a x) = -normalLinearReflection E (K x))
     {x : WithLp 2 (ℝ × E)} (hx : x ∈ ball x₀ r) (c : ℝ) :
@@ -115,8 +124,8 @@ private theorem norm_comp_normalReflection_sub_toLp {K : WithLp 2 (ℝ × E) →
   simp only [normalLinearReflection_apply, WithLp.toLp_fst, WithLp.toLp_snd, ← WithLp.toLp_sub,
     ← WithLp.toLp_neg, Prod.mk_sub_mk, Prod.neg_mk, sub_zero, neg_neg, neg_sub]
 
-/-- If `K ∘ ρ = -R ∘ K` on `ball x₀ r` with `x₀` on the hyperplane, the average of `K` over a
-smaller concentric ball is normal to the hyperplane. -/
+/-- If $`K \circ \rho = -R \circ K` on {lean}`ball x₀ r` with {lean}`x₀` on the hyperplane, the
+average of {lean}`K` over a smaller concentric ball is normal to the hyperplane. -/
 private theorem setAverage_ball_eq_toLp_fst {K : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     (hx₀ : x₀.fst = a)
     (hodd : ∀ x ∈ ball x₀ r, K (normalReflection E a x) = -normalLinearReflection E (K x))
@@ -141,14 +150,14 @@ open MeasureTheory Metric Module Set TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {a : ℝ} {x₀ : WithLp 2 (ℝ × E)} {r t : ℝ}
 
-/-- **Decay of the `L²` mass on half-balls.** Let `x₀` lie on the hyperplane `{a} × E` and let
-`u` be harmonic on `ball x₀ r`, with `‖u‖` invariant under the reflection `ρ` in the hyperplane,
-as for a harmonic function that is odd or even under `ρ`, and with `‖u‖²` integrable on
-`ball x₀ r ∩ H`. Then for every `0 ≤ t ≤ r`,
+/-- *Decay of the $`L^2` mass on half-balls.* Let {lean}`x₀` lie on the hyperplane $`\{a\} \times E`
+and let {lean}`u` be harmonic on {lean}`ball x₀ r`, with $`\|u\|` invariant under the reflection
+$`\rho` in the hyperplane, as for a harmonic function that is odd or even under $`\rho`, and with
+$`\|u\|^2` integrable on $`\operatorname{ball}(x_0, r) \cap H`. Then for every $`0 \le t \le r`,
 
-`∫_{ball x₀ t ∩ H} ‖u‖² ≤ 2ⁿ (t / r)ⁿ ∫_{ball x₀ r ∩ H} ‖u‖²`,
+$`\int_{\operatorname{ball}(x_0, t) \cap H} \|u\|^2 \le 2^n (t / r)^n \int_{\operatorname{ball}(x_0, r) \cap H} \|u\|^2`,
 
-where `n` is the dimension of `ℝ × E`. -/
+where $`n` is the dimension of $`\mathbb{R} \times E`. -/
 theorem setIntegral_ball_inter_normalHalfSpace_norm_sq_le
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {u : WithLp 2 (ℝ × E) → F} (hu : HarmonicOnNhd u (ball x₀ r)) (hx₀ : x₀.fst = a)
@@ -172,16 +181,17 @@ theorem setIntegral_ball_inter_normalHalfSpace_norm_sq_le
       (mapsTo_normalReflection_ball hx₀ r) (hsq r le_rfl) hint, smul_eq_mul, smul_eq_mul] at hdecay
   linarith
 
-/-- **Decay on half-balls of the distance to the best normal constant.** Let `x₀` lie on the
-hyperplane `{a} × E`, and let `K` be a harmonic vector field on `ball x₀ r` which transforms
-under the reflection `ρ` in the hyperplane by minus its linear part `R`, `K ∘ ρ = -R ∘ K`, as the
-gradient of a harmonic function odd under `ρ` does. Write `B_s⁺ = ball x₀ s ∩ H`. If
-`‖K - (c, 0)‖²` is integrable on `B_r⁺`, then for every `0 ≤ t ≤ r`,
+/-- *Decay on half-balls of the distance to the best normal constant.* Let {lean}`x₀` lie on the
+hyperplane $`\{a\} \times E`, and let {lean}`K` be a harmonic vector field on {lean}`ball x₀ r`
+which transforms under the reflection $`\rho` in the hyperplane by minus its linear part $`R`,
+$`K \circ \rho = -R \circ K`, as the gradient of a harmonic function odd under $`\rho` does. Write
+$`B_s^+ = \operatorname{ball}(x_0, s) \cap H`. If $`\|K - (c, 0)\|^2` is integrable on $`B_r^+`,
+then for every $`0 \le t \le r`,
 
-`∫_{B_t⁺} ‖K - m_t‖² ≤ 2^(3n + 8) (n + 1)² (t / r)^(n + 2) ∫_{B_r⁺} ‖K - (c, 0)‖²`,
+$`\int_{B_t^+} \|K - m_t\|^2 \le 2^{3n + 8} (n + 1)^2 (t / r)^{n + 2} \int_{B_r^+} \|K - (c, 0)\|^2`,
 
-where `m_t = ((K_t).fst, 0)` is the normal part of the average `K_t` of `K` over `B_t⁺`, and `n`
-is the dimension of `ℝ × E`. -/
+where $`m_t = (\operatorname{fst}(K_t), 0)` is the normal part of the average $`K_t` of {lean}`K`
+over $`B_t^+`, and $`n` is the dimension of $`\mathbb{R} \times E`. -/
 theorem setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le
     {K : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} (hK : HarmonicOnNhd K (ball x₀ r))
     (hx₀ : x₀.fst = a)
@@ -230,16 +240,18 @@ theorem setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le
     (hmem.mono_measure (Measure.restrict_mono hsub le_rfl)) d
   linarith
 
-/-- **Comparison with a harmonic field on half-balls.** Let `x₀` lie on the hyperplane `{a} × E`
-and let `K` be harmonic on `ball x₀ r` with `K ∘ ρ = -R ∘ K`, where `ρ` is the reflection in the
-hyperplane and `R` its linear part. Let `f` and `K` be square integrable on `B_r⁺ = ball x₀ r ∩ H`.
-For `0 ≤ t ≤ r`, the square distance `φ(s) = ∫_{B_s⁺} ‖f - ((f_s).fst, 0)‖²` of `f` to its best
-normal constant on `B_s⁺`, where `f_s` is the average of `f` over `B_s⁺`, decays like that of
-`K`, up to the distance `∫_{B_r⁺} ‖f - K‖²` between them:
+/-- *Comparison with a harmonic field on half-balls.* Let {lean}`x₀` lie on the hyperplane
+$`\{a\} \times E` and let {lean}`K` be harmonic on {lean}`ball x₀ r` with
+$`K \circ \rho = -R \circ K`, where $`\rho` is the reflection in the hyperplane and $`R` its linear
+part. Let {lean}`f` and {lean}`K` be square integrable on
+$`B_r^+ = \operatorname{ball}(x_0, r) \cap H`. For $`0 \le t \le r`, the square distance
+$`\varphi(s) = \int_{B_s^+} \|f - (\operatorname{fst}(f_s), 0)\|^2` of {lean}`f` to its best normal
+constant on $`B_s^+`, where $`f_s` is the average of {lean}`f` over $`B_s^+`, decays like that of
+{lean}`K`, up to the distance $`\int_{B_r^+} \|f - K\|^2` between them:
 
-`φ(t) ≤ 4D (t / r)^(n + 2) φ(r) + (4D + 2) ∫_{B_r⁺} ‖f - K‖²`,
+$`\varphi(t) \le 4D (t / r)^{n + 2} \varphi(r) + (4D + 2) \int_{B_r^+} \|f - K\|^2`,
 
-where `D = 2^(3n + 8) (n + 1)²` and `n` is the dimension of `ℝ × E`. -/
+where $`D = 2^{3n + 8} (n + 1)^2` and $`n` is the dimension of $`\mathbb{R} \times E`. -/
 theorem setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le_add
     {K f : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} (hK : HarmonicOnNhd K (ball x₀ r))
     (hx₀ : x₀.fst = a)
@@ -293,13 +305,15 @@ section WeaklyHarmonic
 variable {U : Opens (WithLp 2 (ℝ × E))} {w : WithLp 2 (ℝ × E) → ℝ}
   {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} {x₀ : WithLp 2 (ℝ × E)} {r t : ℝ}
 
-/-- **Harmonic representative of the weak gradient.** Let `w` be weakly harmonic on `U ∩ H`, where
-`U` is an open set mapped into itself by the reflection `ρ` in `{a} × E`, with zero boundary
-values on the flat part: `w` is weakly differentiable on `U` with weak gradient `G`, and `w` and
-`G` vanish almost everywhere on `U` off `H`. If `ball x₀ r ⊆ U`, then `G` agrees almost
-everywhere on `ball x₀ r ∩ H` with a harmonic field `K` on `ball x₀ r` satisfying
-`K ∘ ρ = -R ∘ K`, where `R` is the linear part of `ρ`: the gradient of the odd reflection of `w`.
-Such a `K` satisfies the hypotheses of the half-ball decay estimates for harmonic fields. -/
+/-- *Harmonic representative of the weak gradient.* Let {lean}`w` be weakly harmonic on $`U \cap H`,
+where {lean}`U` is an open set mapped into itself by the reflection $`\rho` in $`\{a\} \times E`,
+with zero boundary values on the flat part: {lean}`w` is weakly differentiable on {lean}`U` with
+weak gradient {lean}`G`, and {lean}`w` and {lean}`G` vanish almost everywhere on {lean}`U` off $`H`.
+If {lean}`ball x₀ r ⊆ U`, then {lean}`G` agrees almost everywhere on
+$`\operatorname{ball}(x_0, r) \cap H` with a harmonic field $`K` on {lean}`ball x₀ r` satisfying
+$`K \circ \rho = -R \circ K`, where $`R` is the linear part of $`\rho`: the gradient of the odd
+reflection of {lean}`w`. Such a $`K` satisfies the hypotheses of the half-ball decay estimates for
+harmonic fields. -/
 theorem WeaklyHarmonicOn.exists_harmonicOnNhd_ball_ae_eq
     (hharm : WeaklyHarmonicOn volume (U ⊓ normalHalfSpace a) w)
     (hU : MapsTo (normalReflection E a) U U)
@@ -318,15 +332,16 @@ theorem WeaklyHarmonicOn.exists_harmonicOnNhd_ball_ae_eq
     rw [Opens.coe_inf]
     exact inter_subset_inter_left _ hball
 
-/-- **Decay of the `L²` mass of the gradient on half-balls.** Let `w` be weakly harmonic on
-`U ∩ H`, where `U` is an open set mapped into itself by the reflection `ρ` in `{a} × E`, with zero
-boundary values on the flat part: `w` is weakly differentiable on `U` with weak gradient `G`, and
-`w` and `G` vanish almost everywhere on `U` off `H`. If `x₀` lies on the hyperplane,
-`ball x₀ r ⊆ U` and `‖G‖²` is integrable on `ball x₀ r ∩ H`, then for every `0 ≤ t ≤ r`,
+/-- *Decay of the $`L^2` mass of the gradient on half-balls.* Let {lean}`w` be weakly harmonic on
+$`U \cap H`, where {lean}`U` is an open set mapped into itself by the reflection $`\rho` in
+$`\{a\} \times E`, with zero boundary values on the flat part: {lean}`w` is weakly differentiable on
+{lean}`U` with weak gradient {lean}`G`, and {lean}`w` and {lean}`G` vanish almost everywhere on
+{lean}`U` off $`H`. If {lean}`x₀` lies on the hyperplane, {lean}`ball x₀ r ⊆ U` and $`\|G\|^2` is
+integrable on $`\operatorname{ball}(x_0, r) \cap H`, then for every $`0 \le t \le r`,
 
-`∫_{ball x₀ t ∩ H} ‖G‖² ≤ 2ⁿ (t / r)ⁿ ∫_{ball x₀ r ∩ H} ‖G‖²`,
+$`\int_{\operatorname{ball}(x_0, t) \cap H} \|G\|^2 \le 2^n (t / r)^n \int_{\operatorname{ball}(x_0, r) \cap H} \|G\|^2`,
 
-where `n` is the dimension of `ℝ × E`. -/
+where $`n` is the dimension of $`\mathbb{R} \times E`. -/
 theorem WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sq_le
     (hharm : WeaklyHarmonicOn volume (U ⊓ normalHalfSpace a) w)
     (hU : MapsTo (normalReflection E a) U U)
@@ -350,16 +365,18 @@ theorem WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sq_le
     (hint.congr_fun_ae (hKG.mono fun x hx => by simp only [hx])) ht htr
   rw [hodd x hx, norm_neg, LinearIsometryEquiv.norm_map]
 
-/-- **Decay of the gradient on half-balls.** Let `w` be weakly harmonic on `U ∩ H`, where `U` is
-an open set mapped into itself by the reflection `ρ` in `{a} × E`, with zero boundary values on
-the flat part: `w` is weakly differentiable on `U` with weak gradient `G`, and `w` and `G` vanish
-almost everywhere on `U` off `H`. Write `B_s⁺ = ball x₀ s ∩ H`. If `x₀` lies on the hyperplane,
-`ball x₀ r ⊆ U` and `‖G - (c, 0)‖²` is integrable on `B_r⁺`, then for every `0 ≤ t ≤ r`,
+/-- *Decay of the gradient on half-balls.* Let {lean}`w` be weakly harmonic on $`U \cap H`, where
+{lean}`U` is an open set mapped into itself by the reflection $`\rho` in $`\{a\} \times E`, with
+zero boundary values on the flat part: {lean}`w` is weakly differentiable on {lean}`U` with weak
+gradient {lean}`G`, and {lean}`w` and {lean}`G` vanish almost everywhere on {lean}`U` off $`H`.
+Write $`B_s^+ = \operatorname{ball}(x_0, s) \cap H`. If {lean}`x₀` lies on the hyperplane,
+{lean}`ball x₀ r ⊆ U` and $`\|G - (c, 0)\|^2` is integrable on $`B_r^+`, then for every
+$`0 \le t \le r`,
 
-`∫_{B_t⁺} ‖G - m_t‖² ≤ 2^(3n + 8) (n + 1)² (t / r)^(n + 2) ∫_{B_r⁺} ‖G - (c, 0)‖²`,
+$`\int_{B_t^+} \|G - m_t\|^2 \le 2^{3n + 8} (n + 1)^2 (t / r)^{n + 2} \int_{B_r^+} \|G - (c, 0)\|^2`,
 
-where `m_t = ((G_t).fst, 0)` is the normal part of the average `G_t` of `G` over `B_t⁺`, and `n`
-is the dimension of `ℝ × E`. -/
+where $`m_t = (\operatorname{fst}(G_t), 0)` is the normal part of the average $`G_t` of {lean}`G`
+over $`B_t^+`, and $`n` is the dimension of $`\mathbb{R} \times E`. -/
 theorem WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le
     (hharm : WeaklyHarmonicOn volume (U ⊓ normalHalfSpace a) w)
     (hU : MapsTo (normalReflection E a) U U)

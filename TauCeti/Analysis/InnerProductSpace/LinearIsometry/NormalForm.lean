@@ -13,45 +13,51 @@ import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.NormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real normal form of an orthogonal transformation
 
-Every orthogonal transformation `U` of a finite-dimensional real inner product space `E` is, in a
-suitable orthonormal basis, block diagonal with `1 × 1` blocks `±1` and `2 × 2` rotation blocks
-`!![cos θ, -sin θ; sin θ, cos θ]` with `0 < θ < π`: the space splits orthogonally into lines that
-`U` fixes or reverses and planes that `U` rotates. Equivalently, every real orthogonal matrix is
-conjugate, by an orthogonal matrix, to such a block matrix,
-`TauCeti.diagonalRotationBlockMatrix ε θ` with every `ε j = ±1`. Over `ℂ` the rotation by `θ`
-has the eigenvalues `e^(±iθ)`, so the angles record the nonreal eigenvalues of `U` in conjugate
-pairs and the signs `ε` its real eigenvalues.
+Every orthogonal transformation $`U` of a finite-dimensional real inner product space $`E` is, in a
+suitable orthonormal basis, block diagonal with $`1 \times 1` blocks $`\pm1` and $`2 \times 2`
+rotation blocks $`\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}`
+with $`0 < \theta < \pi`: the space splits orthogonally into lines that $`U` fixes or reverses and
+planes that $`U` rotates. Equivalently, every real orthogonal matrix is conjugate, by an orthogonal
+matrix, to such a block matrix,
+{forward_lean}`TauCeti.diagonalRotationBlockMatrix (ε : Fin s → ℝ) (θ : Fin r → ℝ)` with every
+$`\varepsilon j = \pm1`. Over $`\mathbb{C}` the rotation by $`\theta` has the eigenvalues
+$`e^{\pm i\theta}`, so the angles record the nonreal eigenvalues of $`U` in conjugate pairs and the
+signs $`\varepsilon` its real eigenvalues.
 
 This is the conjugacy statement behind the detection of representations of the orthogonal group
-`O(n)` by its block subgroups `O(1)^a × SO(2)^b`: every element of `O(n)` is conjugate into one
-of them.
+$`O(n)` by its block subgroups $`O(1)^a \times \operatorname{SO}(2)^b`: every element of $`O(n)` is
+conjugate into one of them.
 
 The proof reduces to the real normal form of commuting skew-symmetric maps,
-`TauCeti.exists_orthonormal_apply_eq_smul_of_skew`. Write `U†` for the adjoint, so that
-`U† U = U U† = 1`. The maps `A = U - U†` and `A ∘ S`, with `S = U + U†`, are skew-symmetric and
-commute, and their common kernel is `ker A`. On each plane `span(q, p)` of their normal form, `A`
-acts as a nonzero multiple of the quarter turn and `S` as a scalar, so `U = (S + A) / 2` acts as a
-rotation. On `ker A` the map `U` agrees with `U†`, so it is a self-adjoint isometry, and its
-eigenvalues are `±1`.
+{name}`TauCeti.exists_orthonormal_apply_eq_smul_of_skew`. Write $`U^\dagger` for the adjoint, so
+that $`U^\dagger U = U U^\dagger = 1`. The maps $`A = U - U^\dagger` and $`A \circ S`, with
+$`S = U + U^\dagger`, are skew-symmetric and commute, and their common kernel is $`\ker A`. On each
+plane $`\operatorname{span}(q, p)` of their normal form, $`A` acts as a nonzero multiple of the
+quarter turn and $`S` as a scalar, so $`U = (S + A) / 2` acts as a rotation. On $`\ker A` the map
+$`U` agrees with $`U^\dagger`, so it is a self-adjoint isometry, and its eigenvalues are $`\pm1`.
 
 ## Main results
 
-* `LinearIsometry.exists_orthonormalBasis_apply_eq_cos_smul_add_sin_smul`: the normal form of an
-  orthogonal transformation, stated on an orthonormal basis.
-* `LinearIsometry.exists_orthonormalBasis_toMatrix_eq_diagonalRotationBlockMatrix`: the same, as
-  the matrix of the transformation in that basis.
-* `Matrix.exists_mem_orthogonalGroup_transpose_mul_mul_eq_reindex_diagonalRotationBlockMatrix`:
-  every real orthogonal matrix is orthogonally conjugate to a `diagonalRotationBlockMatrix`.
+* {forward}`LinearIsometry.exists_orthonormalBasis_apply_eq_cos_smul_add_sin_smul`: the normal form
+  of an orthogonal transformation, stated on an orthonormal basis.
+* {forward}`LinearIsometry.exists_orthonormalBasis_toMatrix_eq_diagonalRotationBlockMatrix`: the
+  same, as the matrix of the transformation in that basis.
+* {forward}`Matrix.exists_mem_orthogonalGroup_transpose_mul_mul_eq_reindex_diagonalRotationBlockMatrix`:
+  every real orthogonal matrix is orthogonally conjugate to a
+  {name (full := TauCeti.diagonalRotationBlockMatrix)}`diagonalRotationBlockMatrix`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   Section 2.5 (real normal matrices and their block-diagonal normal form).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. **87** (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. *87* (1968),
   484–530, §4.
 -/
 
@@ -66,9 +72,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   (U : E →ₗᵢ[ℝ] E)
 
 omit [FiniteDimensional ℝ E] in
-/-- If an orthogonal transformation `U` acts on an orthonormal pair `q, p` by
-`U q = c q + d p` and `U p = -d q + c p` with `d ≠ 0`, it is a rotation of the plane
-`span(q, p)` by an angle in `(0, π)`, after possibly replacing `p` by `-p`. -/
+/-- If an orthogonal transformation {lean}`U` acts on an orthonormal pair $`q, p` by
+{lean}`U q = c • q + d • p` and {lean}`U p = -d • q + c • p` with $`d \ne 0`, it is a rotation of
+the plane $`\operatorname{span}(q, p)` by an angle in $`(0, \pi)`, after possibly replacing
+{lean}`p` by $`-p`. -/
 private theorem exists_rotation_of_apply_eq {q p : E} {c d : ℝ} (hq : ‖q‖ = 1) (hp : ‖p‖ = 1)
     (hqp : ⟪q, p⟫_ℝ = 0) (hd : d ≠ 0) (h₁ : U q = c • q + d • p) (h₂ : U p = -d • q + c • p) :
     ∃ θ ∈ Set.Ioo 0 π, ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
@@ -95,8 +102,9 @@ private theorem exists_rotation_of_apply_eq {q p : E} {c d : ℝ} (hq : ‖q‖ 
   · refine ⟨1, .inl rfl, ?_, ?_⟩ <;>
       simp only [hcos, hsin, abs_of_pos hd, map_smul, h₁, h₂] <;> module
 
-/-- The real eigenvalue part of the normal form: on the subspace where `U` agrees with its adjoint,
-`U` is self-adjoint, so it has an orthonormal basis of eigenvectors, with eigenvalues `±1`. -/
+/-- The real eigenvalue part of the normal form: on the subspace where {lean}`U` agrees with its
+adjoint, {lean}`U` is self-adjoint, so it has an orthonormal basis of eigenvectors, with eigenvalues
+$`\pm1`. -/
 private theorem exists_orthonormalBasis_ker_sub_adjoint :
     ∃ (e : OrthonormalBasis (Fin (finrank ℝ (LinearMap.ker (U.toLinearMap -
         LinearMap.adjoint U.toLinearMap)))) ℝ
@@ -127,7 +135,7 @@ private theorem exists_orthonormalBasis_ker_sub_adjoint :
     exact (abs_eq zero_le_one).1 hn
   · exact h
 
-/-- `U - U†` and `U + U†` commute, since `U† U = U U† = 1`. -/
+/-- $`U - U^\dagger` and $`U + U^\dagger` commute, since $`U^\dagger U = U U^\dagger = 1`. -/
 private theorem sub_adjoint_apply_add_adjoint_apply (x : E) :
     (U.toLinearMap - LinearMap.adjoint U.toLinearMap)
         ((U.toLinearMap + LinearMap.adjoint U.toLinearMap) x) =
@@ -138,10 +146,11 @@ private theorem sub_adjoint_apply_add_adjoint_apply (x : E) :
   abel
 
 omit [FiniteDimensional ℝ E] in
-/-- Let `S` be a symmetric map commuting with `A`, and `u` a map with `S + A = 2 u`. On an
-orthonormal pair `q, p` orthogonal to `ker A`, on which `A` and `A ∘ S` act as the multiples `a₀`
-and `a₁` of the quarter turn `q ↦ p ↦ -q`, the factor `a₀` is nonzero, `S` is the scalar
-`a₁ / a₀`, and so `u` acts as `c • 1 + d • J` with `c = a₁ / a₀ / 2` and `d = a₀ / 2`. -/
+/-- Let {lean}`S` be a symmetric map commuting with {lean}`A`, and {lean}`u` a map with
+{lean}`S + A = (2 : ℝ) • u`. On an orthonormal pair $`q, p` orthogonal to $`\ker A`, on which
+{lean}`A` and $`A \circ S` act as the multiples {lean}`a₀` and {lean}`a₁` of the quarter turn
+$`q \mapsto p \mapsto -q`, the factor {lean}`a₀` is nonzero, {lean}`S` is the scalar $`a_1 / a_0`,
+and so {lean}`u` acts as $`c \cdot 1 + d \cdot J` with $`c = a_1 / a_0 / 2` and $`d = a_0 / 2`. -/
 private theorem apply_eq_of_skew {A S u : E →ₗ[ℝ] E} (hS : ∀ x y, ⟪S x, y⟫_ℝ = ⟪x, S y⟫_ℝ)
     (hAS : ∀ x, A (S x) = S (A x)) (hu : ∀ x, S x + A x = (2 : ℝ) • u x) {q p : E}
     (hq : ‖q‖ = 1) (hqA : ∀ z, A z = 0 → ⟪z, q⟫_ℝ = 0) (hpA : ∀ z, A z = 0 → ⟪z, p⟫_ℝ = 0)
@@ -171,8 +180,8 @@ private theorem apply_eq_of_skew {A S u : E →ₗ[ℝ] E} (hS : ∀ x y, ⟪S x
     by linear_combination (norm := module) (1 / 2 : ℝ) • hp'.symm⟩
 
 /-- The rotation part of the normal form: there are pairwise orthogonal planes with orthonormal
-bases `(q k, p k)` that `U` rotates by angles in `(0, π)`, and the orthogonal complement of all of
-them is the subspace where `U` agrees with its adjoint. -/
+bases $`(q(k), p(k))` that {lean}`U` rotates by angles in $`(0, \pi)`, and the orthogonal complement
+of all of them is the subspace where {lean}`U` agrees with its adjoint. -/
 private theorem exists_orthonormal_rotation :
     ∃ (r : ℕ) (q p : Fin r → E) (θ : Fin r → ℝ), Orthonormal ℝ (Sum.elim q p) ∧
       (∀ k, θ k ∈ Set.Ioo 0 π) ∧
@@ -231,11 +240,12 @@ private theorem exists_orthonormal_rotation :
     rw [← Set.neg_singleton, Submodule.span_neg]
   exact ⟨r, q, _, θ, hon.orthonormal_of_forall_eq_or_eq_neg hw, hθ, hrot, by rw [hspan, hWK]⟩
 
-/-- **Real normal form of an orthogonal transformation.** Every linear isometry `U` of a
+/-- *Real normal form of an orthogonal transformation.* Every linear isometry {lean}`U` of a
 finite-dimensional real inner product space has an orthonormal basis, indexed by
-`Fin s ⊕ Fin 2 × Fin r`, consisting of eigenvectors `b (.inl j)` with eigenvalues `ε j = ±1` and
-of `r` pairs `b (.inr (0, k))`, `b (.inr (1, k))` spanning planes that `U` rotates by angles
-`θ k ∈ (0, π)`. -/
+{forward_lean}`Fin s ⊕ Fin 2 × Fin r`, consisting of eigenvectors $`b(\operatorname{inl}(j))` with
+eigenvalues $`\varepsilon j = \pm1` and of $`r` pairs $`b(\operatorname{inr}(0, k))`,
+$`b(\operatorname{inr}(1, k))` spanning planes that {lean}`U` rotates by angles
+$`\theta k \in (0, \pi)`. -/
 theorem exists_orthonormalBasis_apply_eq_cos_smul_add_sin_smul :
     ∃ (s r : ℕ) (b : OrthonormalBasis (Fin s ⊕ Fin 2 × Fin r) ℝ E) (ε : Fin s → ℝ)
       (θ : Fin r → ℝ), (∀ j, ε j = 1 ∨ ε j = -1) ∧ (∀ k, θ k ∈ Set.Ioo 0 π) ∧
@@ -279,10 +289,10 @@ theorem exists_orthonormalBasis_apply_eq_cos_smul_add_sin_smul :
   · simpa [f] using he j
   · simpa [f, g] using hrot k
 
-/-- **Real normal form of an orthogonal transformation**, as a matrix. Every linear isometry `U`
+/-- *Real normal form of an orthogonal transformation*, as a matrix. Every linear isometry {lean}`U`
 of a finite-dimensional real inner product space has, in a suitable orthonormal basis, the matrix
-`TauCeti.diagonalRotationBlockMatrix ε θ`, with signs `ε j = ±1` and rotation angles
-`θ k ∈ (0, π)`. -/
+{forward_lean}`TauCeti.diagonalRotationBlockMatrix (ε : Fin s → ℝ) (θ : Fin r → ℝ)`, with signs
+$`\varepsilon j = \pm1` and rotation angles $`\theta k \in (0, \pi)`. -/
 theorem exists_orthonormalBasis_toMatrix_eq_diagonalRotationBlockMatrix :
     ∃ (s r : ℕ) (b : OrthonormalBasis (Fin s ⊕ Fin 2 × Fin r) ℝ E) (ε : Fin s → ℝ)
       (θ : Fin r → ℝ), (∀ j, ε j = 1 ∨ ε j = -1) ∧ (∀ k, θ k ∈ Set.Ioo 0 π) ∧
@@ -301,10 +311,11 @@ theorem exists_orthonormalBasis_toMatrix_eq_diagonalRotationBlockMatrix :
 end LinearIsometry
 
 open TauCeti in
-/-- **Real normal form of an orthogonal matrix.** Every real orthogonal matrix `A` is conjugate by
-an orthogonal matrix `P` to a block matrix `TauCeti.diagonalRotationBlockMatrix ε θ` with signs
-`ε j = ±1` and rotation angles `θ k ∈ (0, π)`, after reindexing its rows and columns along an
-equivalence `Fin s ⊕ Fin 2 × Fin r ≃ n`. -/
+/-- *Real normal form of an orthogonal matrix.* Every real orthogonal matrix {lean}`A` is conjugate
+by an orthogonal matrix $`P` to a block matrix
+{forward_lean}`TauCeti.diagonalRotationBlockMatrix (ε : Fin s → ℝ) (θ : Fin r → ℝ)` with signs
+$`\varepsilon j = \pm1` and rotation angles $`\theta k \in (0, \pi)`, after reindexing its rows and
+columns along an equivalence {forward_lean}`Fin s ⊕ Fin 2 × Fin r ≃ n`. -/
 theorem Matrix.exists_mem_orthogonalGroup_transpose_mul_mul_eq_reindex_diagonalRotationBlockMatrix
     {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A ∈ orthogonalGroup n ℝ) :
     ∃ (s r : ℕ) (e : Fin s ⊕ Fin 2 × Fin r ≃ n) (ε : Fin s → ℝ) (θ : Fin r → ℝ),

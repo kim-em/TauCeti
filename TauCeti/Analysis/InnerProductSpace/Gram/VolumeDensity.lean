@@ -10,37 +10,42 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume density of a bilinear form in a basis
 
-For a basis `b` of a real normed space `F` and a continuous bilinear form `g` on `F`, the volume
-density of `g` in the basis `b` is the square root of the Gram determinant `det (g (b i) (b j))`.
+For a basis $`b` of a real normed space $`F` and a continuous bilinear form $`g` on $`F`, the volume
+density of $`g` in the basis $`b` is the square root of the Gram determinant $`\det(g(b(i), b(j)))`.
 For a metric written in coordinates it is the coefficient of the Riemannian volume with respect to
-the Haar measure of `F` normalized by `b`, as for `TauCeti.chartVolumeDensity` in a chart.
+the Haar measure of $`F` normalized by $`b`, as for
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Basic")}`TauCeti.chartVolumeDensity`
+in a chart.
 
-The density depends smoothly on `g` wherever the Gram determinant does not vanish, in particular
+The density depends smoothly on $`g` wherever the Gram determinant does not vanish, in particular
 near every positive definite form, and the density of the inner product in an orthonormal basis is
 one.
 
 ## Main results
 
-* `Module.Basis.metricVolumeDensity`: the square root of the Gram determinant of `g` in the
-  basis `b`.
-* `Module.Basis.metricVolumeDensity_innerSL_eq_sqrt_det_gram`: the volume density of the inner
-  product in a basis is the square root of its Gram determinant.
-* `OrthonormalBasis.metricVolumeDensity_innerSL`: the density of the inner product in an
+* {forward}`Module.Basis.metricVolumeDensity`: the square root of the Gram determinant of $`g` in
+  the basis $`b`.
+* {forward}`Module.Basis.metricVolumeDensity_innerSL_eq_sqrt_det_gram`: the volume density of the
+  inner product in a basis is the square root of its Gram determinant.
+* {forward}`OrthonormalBasis.metricVolumeDensity_innerSL`: the density of the inner product in an
   orthonormal basis is one.
-* `Module.Basis.metricVolumeDensity_change_basis`: the density scales by the absolute
+* {forward}`Module.Basis.metricVolumeDensity_change_basis`: the density scales by the absolute
   determinant of the change-of-basis matrix.
-* `Module.Basis.contDiffAt_metricVolumeDensity`: the density is smooth in the form wherever the
-  Gram determinant is nonzero.
-* `Module.Basis.contDiffAt_metricVolumeDensity_innerSL`: smoothness at the inner product in
+* {forward}`Module.Basis.contDiffAt_metricVolumeDensity`: the density is smooth in the form wherever
+  the Gram determinant is nonzero.
+* {forward}`Module.Basis.contDiffAt_metricVolumeDensity_innerSL`: smoothness at the inner product in
   any basis.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Proposition 2.41.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Proposition 2.41.
 -/
 
 public section
@@ -55,7 +60,9 @@ namespace Module.Basis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The volume density `√ det (g (b i) (b j))` of a bilinear form `g` in the basis `b`. -/
+/-- The volume density {lean}`√(Matrix.det fun i j ↦ g (b i) (b j))` of a bilinear form {lean}`g` in
+the basis {lean}`b`.
+-/
 def metricVolumeDensity (b : Module.Basis ι ℝ F) (g : F →L[ℝ] F →L[ℝ] ℝ) : ℝ :=
   √(Matrix.det fun i j ↦ g (b i) (b j))
 
@@ -162,8 +169,8 @@ theorem metricVolumeDensity_innerSL_pos {F : Type*} [NormedAddCommGroup F]
   simp only [ContinuousLinearMap.toBilinForm_apply]
   exact real_inner_comm w v
 
-/-- The volume density of the inner product in a basis `b` is the square root of the Gram
-determinant of `b`. -/
+/-- The volume density of the inner product in a basis {lean}`b` is the square root of the Gram
+determinant of {lean}`b`. -/
 theorem metricVolumeDensity_innerSL_eq_sqrt_det_gram {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (b : Module.Basis ι ℝ F) :
     b.metricVolumeDensity (innerSL ℝ) = √(Matrix.gram ℝ b).det := by

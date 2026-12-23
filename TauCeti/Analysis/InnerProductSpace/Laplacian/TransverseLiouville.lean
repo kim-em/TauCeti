@@ -9,55 +9,62 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Projection
 import TauCeti.Analysis.InnerProductSpace.Projection.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville theorems for functions decaying in transverse directions
 
-Let `E` be a finite-dimensional real inner product space and `K ≠ ⊥` a subspace, with orthogonal
-projection `P = K.starProjection`. Split a point as `x = b + n` with `n = P x` the *transverse*
-coordinate and `b ∈ Kᗮ` the *base* coordinate, as for `ℂ_base × ℂ_normal`. This file proves that
-a function bounded above which is subharmonic where it is positive, and whose positive part tends
-to zero as `‖P x‖ → ∞` uniformly in the base coordinate, is nonpositive
-(`TauCeti.nonpos_of_eventually_comap_norm_starProjection_le_of_laplacian_nonneg`). Consequently a
-bounded `C²` function with `0 ≤ f · Δ f` that tends to zero transversally vanishes identically
-(`TauCeti.eq_zero_of_tendsto_comap_norm_starProjection_of_mul_laplacian_nonneg`).
+Let $`E` be a finite-dimensional real inner product space and $`K \ne \bot` a subspace, with
+orthogonal projection $`P` = {name}`Submodule.starProjection` of $`K`. Split a point as $`x = b + n`
+with $`n = P(x)` the _transverse_ coordinate and $`b \in K^\perp` the _base_ coordinate, as for
+$`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`. This file proves that a function
+bounded above which is subharmonic where it is positive, and whose positive part tends to zero as
+$`\|P x\| \to \infty` uniformly in the base coordinate, is nonpositive
+({forward}`TauCeti.nonpos_of_eventually_comap_norm_starProjection_le_of_laplacian_nonneg`).
+Consequently a bounded $`C^2` function with $`0 \le f \cdot \Delta f` that tends to zero
+transversally vanishes identically
+({forward}`TauCeti.eq_zero_of_tendsto_comap_norm_starProjection_of_mul_laplacian_nonneg`).
 
-The decay is only assumed transversally: `f` need not tend to zero along the base, so the
-cocompact Liouville theorem `TauCeti.eq_zero_of_tendsto_cocompact_of_mul_laplacian_nonneg` does not
-apply; boundedness is assumed instead. The sign condition `0 ≤ f · Δ f` holds for the difference
-`f = u₁ - u₂` of two solutions of a semilinear equation `Δ u = F(x, u)` with `F` nondecreasing in
-`u`. The typical instance is the logarithm `w = log |α₁|² - log |α₂|²` of the ratio of two
-vortex-type sections with the same zeros over `ℂ × ℂ`, which satisfies `Δ w = c |α₂|² (e^w - 1)`
-with `c ≥ 0`. When `w` is `C²` and bounded and both sections tend to the vacuum `|α| = 1` in the
-normal direction, uniformly along the base, the theorem gives `w = 0`, so the two sections have the
-same modulus `|α₁| = |α₂|`; identifying the sections and connections themselves up to gauge needs a
-separate argument.
+The decay is only assumed transversally: $`f` need not tend to zero along the base, so the cocompact
+Liouville theorem {name}`TauCeti.eq_zero_of_tendsto_cocompact_of_mul_laplacian_nonneg` does not
+apply; boundedness is assumed instead. The sign condition $`0 \le f \cdot \Delta f` holds for the
+difference $`f = u_1 - u_2` of two solutions of a semilinear equation $`\Delta u = F(x, u)` with
+$`F` nondecreasing in $`u`. The typical instance is the logarithm
+$`w = \log |\alpha_1|^2 - \log |\alpha_2|^2` of the ratio of two vortex-type sections with the same
+zeros over $`\mathbb{C} \times \mathbb{C}`, which satisfies $`\Delta w = c |\alpha_2|^2 (e^w - 1)`
+with $`c \ge 0`. When $`w` is $`C^2` and bounded and both sections tend to the vacuum
+$`|\alpha| = 1` in the normal direction, uniformly along the base, the theorem gives $`w = 0`, so
+the two sections have the same modulus $`|\alpha_1| = |\alpha_2|`; identifying the sections and
+connections themselves up to gauge needs a separate argument.
 
 ## Main results
 
-* `TauCeti.nonpos_of_eventually_comap_norm_starProjection_le_of_laplacian_nonneg`: a function
-  bounded above, `C²` and subharmonic where it is positive, whose positive part tends to zero
-  transversally, is nonpositive.
-* `TauCeti.eq_zero_of_tendsto_comap_norm_starProjection_of_mul_laplacian_nonneg`: a bounded `C²`
-  function with `0 ≤ f · Δ f` tending to zero transversally vanishes.
+* {forward}`TauCeti.nonpos_of_eventually_comap_norm_starProjection_le_of_laplacian_nonneg`: a
+  function bounded above, $`C^2` and subharmonic where it is positive, whose positive part tends to
+  zero transversally, is nonpositive.
+* {forward}`TauCeti.eq_zero_of_tendsto_comap_norm_starProjection_of_mul_laplacian_nonneg`: a bounded
+  $`C^2` function with $`0 \le f \cdot \Delta f` tending to zero transversally vanishes.
 
 ## Implementation notes
 
-The Liouville theorem is proved by a maximum principle with a harmonic barrier. With `n = dim K`
-and `d = dim Kᗮ`, the quadratic polynomial `n ‖b‖² - d ‖P x‖²` is harmonic, because the Laplacian
-of the squared norm of an orthogonal projection is twice the rank of the projection
-(`Submodule.laplacian_norm_starProjection_sq`). On the compact box where the base coordinate is at
-most `L` from a point `x₀` and the transverse coordinate is at most `R`
-(`Submodule.isCompact_starProjection_box`), a positive multiple of this polynomial, shifted by a
-constant, dominates `f` on the whole boundary: on the transverse faces because `f` is small there,
-and on the base faces because it is at least `sup f` there. The weak maximum principle gives the
-bound at `x₀`, which is `O(1 / L²)` above the transverse bound, and `L → ∞` concludes.
+The Liouville theorem is proved by a maximum principle with a harmonic barrier. With $`n = \dim K`
+and $`d = \dim K^\perp`, the quadratic polynomial $`n \|b\|^2 - d \|P x\|^2` is harmonic, because
+the Laplacian of the squared norm of an orthogonal projection is twice the rank of the projection
+({name}`Submodule.laplacian_norm_starProjection_sq`). On the compact box where the base coordinate
+is at most $`L` from a point $`x_0` and the transverse coordinate is at most $`R`
+({name}`Submodule.isCompact_starProjection_box`), a positive multiple of this polynomial, shifted by
+a constant, dominates $`f` on the whole boundary: on the transverse faces because $`f` is small
+there, and on the base faces because it is at least $`\sup f` there. The weak maximum principle
+gives the bound at $`x_0`, which is $`O(1 / L^2)` above the transverse bound, and $`L \to \infty`
+concludes.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer, 2001, §3.1 (the weak maximum principle and barrier comparison).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -70,9 +77,9 @@ open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The barrier `a + b (dim K ‖P_{Kᗮ} (z - x₀)‖² - dim Kᗮ ‖P_K (z - x₀)‖² + e)` is harmonic: by
-`Submodule.laplacian_norm_starProjection_sq` the two squared norms have Laplacians `2 dim Kᗮ` and
-`2 dim K`, which cancel. -/
+/-- The barrier $`a + b (\dim K \|P_{K^\perp} (z - x_0)\|^2 - \dim K^\perp \|P_K (z - x_0)\|^2 + e)`
+is harmonic: by {name}`Submodule.laplacian_norm_starProjection_sq` the two squared norms have
+Laplacians $`2 \dim K^\perp` and $`2 \dim K`, which cancel. -/
 private theorem laplacian_barrier (K : Submodule ℝ E) (x₀ : E) (a b e : ℝ) (y : E) :
     Δ (fun z ↦ a + b * (Module.finrank ℝ K * ‖Kᗮ.starProjection (z - x₀)‖ ^ 2 -
       Module.finrank ℝ Kᗮ * ‖K.starProjection (z - x₀)‖ ^ 2 + e)) y = 0 := by
@@ -102,9 +109,10 @@ private theorem laplacian_barrier (K : Submodule ℝ E) (x₀ : E) (a b e : ℝ)
     smul_eq_mul, smul_eq_mul]
   ring
 
-/-- The barrier step of the transverse Liouville theorem. If `f ≤ M` everywhere, `f ≤ ε` where
-`‖P y‖ ≥ R`, and `‖P x₀‖ ≤ R`, then `f x₀ ≤ ε + M (dim Kᗮ) (2 R)² / ((dim K) L²)` for every `L > 0`:
-the weak maximum principle on the box `‖P_{Kᗮ} (y - x₀)‖ ≤ L`, `‖P y‖ ≤ R` against a harmonic
+/-- The barrier step of the transverse Liouville theorem. If $`f \le M` everywhere,
+$`f \le \varepsilon` where $`\|P y\| \ge R`, and $`\|P x_0\| \le R`, then
+$`f(x_0) \le \varepsilon + M (\dim K^\perp) (2 R)^2 / ((\dim K) L^2)` for every $`L > 0`: the weak
+maximum principle on the box $`\|P_{K^\perp} (y - x_0)\| \le L`, $`\|P y\| \le R` against a harmonic
 quadratic barrier. -/
 private theorem le_add_div_of_barrier {K : Submodule ℝ E} (hn : 0 < Module.finrank ℝ K)
     {f : E → ℝ} (hcont : Continuous f) (hcd : ∀ x, 0 < f x → ContDiffAt ℝ 2 f x)
@@ -177,11 +185,11 @@ private theorem le_add_div_of_barrier {K : Submodule ℝ E} (hn : 0 < Module.fin
   rw [Pi.sub_apply, sub_nonpos, hψx₀] at hmax
   exact hmax
 
-/-- **Liouville theorem for transverse decay.** Let `K ≠ ⊥` be a subspace of a finite-dimensional
-real inner product space. A continuous function `f` that is bounded above, `C²` and subharmonic
-at the points where it is positive, and whose positive part tends to zero as the transverse
-coordinate `‖K.starProjection x‖` tends to infinity, uniformly in the remaining coordinates, is
-nonpositive. No decay along `Kᗮ` is assumed. -/
+/-- *Liouville theorem for transverse decay.* Let $`K \ne \bot` be a subspace of a
+finite-dimensional real inner product space. A continuous function {lean}`f` that is bounded above,
+$`C^2` and subharmonic at the points where it is positive, and whose positive part tends to zero as
+the transverse coordinate {lean}`‖K.starProjection x‖` tends to infinity, uniformly in the remaining
+coordinates, is nonpositive. No decay along {lean}`Kᗮ` is assumed. -/
 theorem nonpos_of_eventually_comap_norm_starProjection_le_of_laplacian_nonneg
     {K : Submodule ℝ E} (hK : K ≠ ⊥) {f : E → ℝ} (hcont : Continuous f)
     (hcd : ∀ x, 0 < f x → ContDiffAt ℝ 2 f x) (hlap : ∀ x, 0 < f x → 0 ≤ Δ f x)
@@ -216,11 +224,12 @@ theorem nonpos_of_eventually_comap_norm_starProjection_le_of_laplacian_nonneg
     nlinarith
   linarith
 
-/-- **Liouville theorem for transverse decay under the sign condition `f · Δ f ≥ 0`.** Let
-`K ≠ ⊥` be a subspace of a finite-dimensional real inner product space. A bounded `C²` function
-with `0 ≤ f x * Δ f x` everywhere that tends to zero as `‖K.starProjection x‖ → ∞`, uniformly in
-the remaining coordinates, vanishes identically. The sign condition holds for differences of
-solutions of semilinear equations `Δ u = F(x, u)` with `F` nondecreasing in `u`. -/
+/-- *Liouville theorem for transverse decay under the sign condition $`f \cdot \Delta f \ge 0`.* Let
+$`K \ne \bot` be a subspace of a finite-dimensional real inner product space. A bounded $`C^2`
+function with $`0 \le f(x) \cdot \Delta(f, x)` everywhere that tends to zero as
+$`\|P_K(x)\| \to \infty`, where $`P_K` is {name}`Submodule.starProjection` of $`K`, uniformly in the
+remaining coordinates, vanishes identically. The sign condition holds for differences of solutions
+of semilinear equations $`\Delta u = F(x, u)` with $`F` nondecreasing in $`u`. -/
 theorem eq_zero_of_tendsto_comap_norm_starProjection_of_mul_laplacian_nonneg
     {K : Submodule ℝ E} (hK : K ≠ ⊥) {f : E → ℝ} (hf : ContDiff ℝ 2 f)
     (hsign : ∀ x, 0 ≤ f x * Δ f x) (hbdd : Bornology.IsBounded (range f))

@@ -12,51 +12,58 @@ import TauCeti.Analysis.Convex.SpectralFunction
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.TopPower
 import TauCeti.Analysis.PDE.FullyNonlinear.HessianCone
 import TauCeti.Analysis.PDE.FullyNonlinear.HessianCone.Concave
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gårding's mixed inequality for (1,1)-forms
 
-Let `E` be a complex inner product space of dimension `n`, with `ω` the Kähler form of
-multiplication by `i`, and let `M_k` be the polarization of `α ↦ σ_k(λ[α])` on real (1,1)-forms
-(`TauCeti.AlmostComplexStructure.mixedEsymm`). **Gårding's mixed inequality** says that for
-`λ[α]` in the closure of `Γ_k` and `λ[β] ∈ Γ_k`
+Let $`E` be a complex inner product space of dimension $`n`, with $`\omega` the Kähler form of
+multiplication by $`i`, and let $`M_k` be the polarization of
+$`\alpha \mapsto \sigma_k(\lambda[\alpha])` on real (1,1)-forms
+({name}`TauCeti.AlmostComplexStructure.mixedEsymm`). *Gårding's mixed inequality* says that for
+$`\lambda[\alpha]` in the closure of $`\Gamma_k` and $`\lambda[\beta] \in \Gamma_k`
 
-`M_k(α, β, …, β) ≥ σ_k(λ[α]) ^ (1 / k) · σ_k(λ[β]) ^ ((k - 1) / k)`,
+$`M_k(\alpha, \beta, \ldots, \beta) \ge \sigma_k(\lambda[\alpha])^{1 / k} \cdot \sigma_k(\lambda[\beta])^{(k - 1) / k}`,
 
 so that, by the mixed form identity
-`α ∧ β ^ (k - 1) ∧ ω ^ (n - k) = (k! (n - k)! / n!) · M_k(α, β, …, β) · ω ^ n`
-(`TauCeti.AlmostComplexStructure.wedge_wedgeProd_wedgePow_ofComplexModule`),
+$`\alpha \land \beta^{k - 1} \land \omega^{n - k} = (k! (n - k)! / n!) \cdot M_k(\alpha, \beta, \ldots, \beta) \cdot \omega^n`
+({name}`TauCeti.AlmostComplexStructure.wedge_wedgeProd_wedgePow_ofComplexModule`),
 
-`α ∧ β ^ (k - 1) ∧ ω ^ (n - k) ≥ (k! (n - k)! / n!) · σ_k(λ[α]) ^ (1 / k) ·
-  σ_k(λ[β]) ^ ((k - 1) / k) · ω ^ n`
+$`\alpha \land \beta^{k - 1} \land \omega^{n - k} \ge \frac{k! (n - k)!}{n!} \cdot \sigma_k(\lambda[\alpha])^{1 / k} \cdot \sigma_k(\lambda[\beta])^{(k - 1) / k} \cdot \omega^n`
 
-on every tuple on which `ω ^ n` is nonnegative.
+on every tuple on which $`\omega^n` is nonnegative.
 
-The proof is the first-order form of a concavity. The function `F(γ) = σ_k(λ[γ]) ^ (1 / k)` is
-concave along segments of forms with eigenvalues in `Γ_k`: `σ_k ^ (1 / k)` is concave on `Γ_k`
-(`TauCeti.concaveOn_esymm_rpow`), and a concave symmetric function of the eigenvalues is concave
-in the operator (`LinearMap.IsSymmetric.le_apply_eigenvalues_smul_add_smul`). So
-`g(t) = F(β + t (α - β))` lies above its chord on `[0, 1]`, and its right derivative at `0` is at
-least `F(α) - F(β)`. By `M_k` as a derivative
-(`TauCeti.AlmostComplexStructure.hasDerivAt_esymm_relEigenvalues_add_smul_cons`) and
-multilinearity, `g'(0) = σ_k(λ[β]) ^ (1 / k - 1) · (M_k(α, β, …, β) - σ_k(λ[β]))`, and the
-inequality follows for `λ[α] ∈ Γ_k`. For `λ[α]` in the closure, apply it to `α + ε ω`, whose
-eigenvalues `λ[α] + ε` lie in `Γ_k`, and let `ε → 0⁺`.
+The proof is the first-order form of a concavity. The function
+$`F(\gamma) = \sigma_k(\lambda[\gamma])^{1 / k}` is concave along segments of forms with eigenvalues
+in $`\Gamma_k`: $`\sigma_k^{1 / k}` is concave on $`\Gamma_k`
+({name}`TauCeti.concaveOn_esymm_rpow`), and a concave symmetric function of the eigenvalues is
+concave in the operator ({name}`LinearMap.IsSymmetric.le_apply_eigenvalues_smul_add_smul`). So
+$`g(t) = F(\beta + t (\alpha - \beta))` lies above its chord on $`[0, 1]`, and its right derivative
+at $`0` is at least $`F(\alpha) - F(\beta)`. By $`M_k` as a derivative
+({name}`TauCeti.AlmostComplexStructure.hasDerivAt_esymm_relEigenvalues_add_smul_cons`) and
+multilinearity,
+$`g'(0) = \sigma_k(\lambda[\beta])^{1 / k - 1} \cdot (M_k(\alpha, \beta, \ldots, \beta) - \sigma_k(\lambda[\beta]))`,
+and the inequality follows for $`\lambda[\alpha] \in \Gamma_k`. For $`\lambda[\alpha]` in the
+closure, apply it to $`\alpha + \varepsilon \omega`, whose eigenvalues
+$`\lambda[\alpha] + \varepsilon` lie in $`\Gamma_k`, and let $`\varepsilon \to 0^+`.
 
 ## Main results
 
-All results are in the namespace `TauCeti.AlmostComplexStructure`.
+All results are in the namespace {name}`TauCeti.AlmostComplexStructure`.
 
-* `rpow_mul_rpow_le_mixedEsymm_cons`: Gårding's mixed inequality for `M_k`, `λ[α], λ[β] ∈ Γ_k`.
-* `rpow_mul_rpow_le_mixedEsymm_cons_of_mem_closure`: the same for `λ[α]` in the closure of
-  `Γ_k`.
-* `rpow_mul_rpow_mul_wedgePow_le_wedge_wedgeProd_cons`: its form version,
-  `α ∧ β ^ (k - 1) ∧ ω ^ (n - k) ≥ (k! (n - k)! / n!) σ_k(λ[α]) ^ (1 / k)
-  σ_k(λ[β]) ^ ((k - 1) / k) ω ^ n`.
+* {forward (full := TauCeti.AlmostComplexStructure.rpow_mul_rpow_le_mixedEsymm_cons)}`rpow_mul_rpow_le_mixedEsymm_cons`:
+  Gårding's mixed inequality for $`M_k`, $`\lambda[\alpha], \lambda[\beta] \in \Gamma_k`.
+* {forward (full := TauCeti.AlmostComplexStructure.rpow_mul_rpow_le_mixedEsymm_cons_of_mem_closure)}`rpow_mul_rpow_le_mixedEsymm_cons_of_mem_closure`:
+  the same for $`\lambda[\alpha]` in the closure of $`\Gamma_k`.
+* {forward (full := TauCeti.AlmostComplexStructure.rpow_mul_rpow_mul_wedgePow_le_wedge_wedgeProd_cons)}`rpow_mul_rpow_mul_wedgePow_le_wedge_wedgeProd_cons`:
+  its form version,
+  $`\alpha \land \beta^{k - 1} \land \omega^{n - k} \ge \frac{k! (n - k)!}{n!} \sigma_k(\lambda[\alpha])^{1 / k} \sigma_k(\lambda[\beta])^{(k - 1) / k} \omega^n`.
 
 ## References
 
-* S. Dinew and S. Kołodziej, *A priori estimates for complex Hessian equations*, Anal. PDE 7
+* S. Dinew and S. Kołodziej, _A priori estimates for complex Hessian equations_, Anal. PDE 7
   (2014), read as arXiv:1112.3063v1 (Gårding's inequality for the mixed forms, lines 165–172,
   and Proposition 1.7, lines 259–263).
 -/
@@ -73,8 +80,9 @@ attribute [local instance] InnerProductSpace.complexToReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- The chord inequality for `γ ↦ σ_{m+1}(λ[γ]) ^ (1 / (m + 1))` on the segment from `β` to `α`,
-from its concavity on the forms with eigenvalues in `Γ_{m+1}`. -/
+/-- The chord inequality for $`\gamma \mapsto \sigma_{m+1}(\lambda[\gamma])^{1 / (m + 1)}` on the
+segment from {lean}`β` to {lean}`α`, from its concavity on the forms with eigenvalues in
+$`\Gamma_{m+1}`. -/
 private theorem chord_le_rpow_esymm {n m : ℕ} (hn : finrank ℂ E = n) {α β : realOneOneForms E}
     (hα : (isSymm_hermitianSesqForm (realOneOneForms_apply_I_smul α)).relEigenvalues hn ∈
       hessianCone n (m + 1))
@@ -99,8 +107,9 @@ private theorem chord_le_rpow_esymm {n m : ℕ} (hn : finrank ℂ E = n) {α β 
     LinearMap.IsSymm.relEigenvalues_def]
   exact hconc
 
-/-- Multilinearity of `M_{m+1}` in its first slot: `M(α - β, β, …, β) = M(α, β, …, β) -
-σ_{m+1}(λ[β])`. -/
+/-- Multilinearity of $`M_{m+1}` in its first slot:
+$`M(\alpha - \beta, \beta, \ldots, \beta) = M(\alpha, \beta, \ldots, \beta) - \sigma_{m+1}(\lambda[\beta])`.
+-/
 private theorem mixedEsymm_cons_sub {n m : ℕ} (hn : finrank ℂ E = n) (α β : realOneOneForms E) :
     mixedEsymm hn (Fin.cons (α - β) fun _ : Fin m ↦ β) =
       mixedEsymm hn (Fin.cons α fun _ : Fin m ↦ β) -
@@ -110,9 +119,10 @@ private theorem mixedEsymm_cons_sub {n m : ℕ} (hn : finrank ℂ E = n) (α β 
     funext fun i ↦ Fin.cases rfl (fun _ ↦ rfl) i
   rw [eq_sub_iff_add_eq, ← mixedEsymm_const, ← hβ, ← mixedEsymm_cons_add, sub_add_cancel α β]
 
-/-- **Gårding's mixed inequality.** On a complex inner product space of dimension `n`, real
-(1,1)-forms `α` and `β` with `λ[α], λ[β] ∈ Γ_{m+1}` satisfy
-`σ_{m+1}(λ[α]) ^ (1 / (m + 1)) · σ_{m+1}(λ[β]) ^ (m / (m + 1)) ≤ M_{m+1}(α, β, …, β)`. -/
+/-- *Gårding's mixed inequality.* On a complex inner product space of dimension {lean}`n`, real
+(1,1)-forms {lean}`α` and {lean}`β` with $`\lambda[\alpha], \lambda[\beta] \in \Gamma_{m+1}` satisfy
+$`\sigma_{m+1}(\lambda[\alpha])^{1 / (m + 1)} \cdot \sigma_{m+1}(\lambda[\beta])^{m / (m + 1)} \le M_{m+1}(\alpha, \beta, \ldots, \beta)`.
+-/
 theorem rpow_mul_rpow_le_mixedEsymm_cons {n m : ℕ} (hn : finrank ℂ E = n)
     {α β : realOneOneForms E}
     (hα : (isSymm_hermitianSesqForm (realOneOneForms_apply_I_smul α)).relEigenvalues hn ∈
@@ -163,10 +173,11 @@ theorem rpow_mul_rpow_le_mixedEsymm_cons {n m : ℕ} (hn : finrank ℂ E = n)
       linear_combination (mixedEsymm hn (Fin.cons α fun _ : Fin m ↦ β) - P β) *
         ((m + 1) * c * hpow + hm)
 
-/-- **Gårding's mixed inequality on the closed cone.** On a complex inner product space of
-dimension `n`, real (1,1)-forms `α` and `β` with `λ[α]` in the closure of `Γ_{m+1}` and
-`λ[β] ∈ Γ_{m+1}` satisfy
-`σ_{m+1}(λ[α]) ^ (1 / (m + 1)) · σ_{m+1}(λ[β]) ^ (m / (m + 1)) ≤ M_{m+1}(α, β, …, β)`. -/
+/-- *Gårding's mixed inequality on the closed cone.* On a complex inner product space of dimension
+{lean}`n`, real (1,1)-forms {lean}`α` and {lean}`β` with $`\lambda[\alpha]` in the closure of
+$`\Gamma_{m+1}` and $`\lambda[\beta] \in \Gamma_{m+1}` satisfy
+$`\sigma_{m+1}(\lambda[\alpha])^{1 / (m + 1)} \cdot \sigma_{m+1}(\lambda[\beta])^{m / (m + 1)} \le M_{m+1}(\alpha, \beta, \ldots, \beta)`.
+-/
 theorem rpow_mul_rpow_le_mixedEsymm_cons_of_mem_closure {n m : ℕ} (hn : finrank ℂ E = n)
     {α β : realOneOneForms E}
     (hα : (isSymm_hermitianSesqForm (realOneOneForms_apply_I_smul α)).relEigenvalues hn ∈
@@ -218,12 +229,14 @@ theorem rpow_mul_rpow_le_mixedEsymm_cons_of_mem_closure {n m : ℕ} (hn : finran
   have h0 : (μ + fun _ ↦ (0 : ℝ)) = μ := by ext; simp
   simpa [h0] using h
 
-/-- **Gårding's mixed inequality for forms.** On a complex inner product space of dimension `n`,
-with `ω` the Kähler form of multiplication by `i`, real (1,1)-forms `α` and `β` with
-`λ[α]` in the closure of `Γ_{m+1}` and `λ[β] ∈ Γ_{m+1}` satisfy, for `(m + 1) + l = n` and on
-every tuple `v` of `2 n` vectors with `ω ^ n (v) ≥ 0`,
-`((m + 1)! l! / n!) σ_{m+1}(λ[α]) ^ (1 / (m + 1)) σ_{m+1}(λ[β]) ^ (m / (m + 1)) ω ^ n (v) ≤
-(α ∧ β ^ m ∧ ω ^ l)(v)`, where `α ∧ β ^ m` is the wedge product of the family `(α, β, …, β)`. -/
+/-- *Gårding's mixed inequality for forms.* On a complex inner product space of dimension {lean}`n`,
+with $`\omega` the Kähler form of multiplication by $`i`, real (1,1)-forms {lean}`α` and {lean}`β`
+with $`\lambda[\alpha]` in the closure of $`\Gamma_{m+1}` and $`\lambda[\beta] \in \Gamma_{m+1}`
+satisfy, for $`(m + 1) + l = n` and on every tuple {lean}`v` of {lean}`2 * n` vectors with
+$`\omega^n (v) \ge 0`,
+$`\frac{(m + 1)! \, l!}{n!} \sigma_{m+1}(\lambda[\alpha])^{1 / (m + 1)} \sigma_{m+1}(\lambda[\beta])^{m / (m + 1)} \omega^n (v) \le (\alpha \land \beta^m \land \omega^l)(v)`,
+where $`\alpha \land \beta^m` is the wedge product of the family $`(\alpha, \beta, \ldots, \beta)`.
+-/
 theorem rpow_mul_rpow_mul_wedgePow_le_wedge_wedgeProd_cons {n m l : ℕ}
     (hn : finrank ℂ E = n) (hml : m + 1 + l = n) {α β : realOneOneForms E}
     (hα : (isSymm_hermitianSesqForm (realOneOneForms_apply_I_smul α)).relEigenvalues hn ∈

@@ -12,61 +12,72 @@ import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Schatten
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # The Hilbert–Schmidt distortion of a linear map
 
-Let `V` and `W` be oriented real inner product spaces of the same finite dimension `n`, and let
-`A : V →ₗ[ℝ] W` be linear, with Hilbert–Schmidt (Frobenius) norm
-`‖A‖_HS = (σ₁² + ⋯ + σₙ²)^{1/2}` (`TauCeti.UnitarilyInvariantSeminorm.frobenius`) and oriented
-Jacobian `J(A)`. The **Hilbert–Schmidt distortion** is
+Let $`V` and $`W` be oriented real inner product spaces of the same finite dimension $`n`, and
+let $`A \colon V \to W` be linear, with Hilbert–Schmidt (Frobenius) norm
+$`\|A\|_{\mathrm{HS}} = (\sigma_1^2 + \cdots + \sigma_n^2)^{1/2}`
+({name}`TauCeti.UnitarilyInvariantSeminorm.frobenius`) and oriented Jacobian $`J(A)`. The
+*Hilbert–Schmidt distortion* is
 
-    q_S(A) = ‖A‖_HSⁿ / (n^{n/2} J(A))   if J(A) > 0,     q_S(A) = 0   if A = 0 and J(A) ≤ 0,
-    q_S(A) = ∞                           if A ≠ 0 and J(A) ≤ 0,
+$$`q_S(A) = \begin{cases}
+  \|A\|_{\mathrm{HS}}^n / (n^{n/2} J(A)) & \text{if } J(A) > 0, \\
+  0 & \text{if } A = 0 \text{ and } J(A) \le 0, \\
+  \infty & \text{if } A \ne 0 \text{ and } J(A) \le 0,
+\end{cases}`
 
 the normalisation of the distortion inequality by the Hilbert–Schmidt norm, as in
-Martio–Rickman–Väisälä (2.23). It compares with the outer distortion `q_O(A)`
-(`Orientation.outerDistortion`) by `q_S(A) ≤ q_O(A) ≤ n^{n/2} q_S(A)` (Martio–Rickman–Väisälä
-(2.24)), since `‖A‖ ≤ ‖A‖_HS ≤ √n ‖A‖`. When `J(A) > 0` it is at least `1`: by the inequality of
-arithmetic and geometric means on the `σᵢ²`, `J(A) = σ₁ ⋯ σₙ ≤ (‖A‖_HS / √n)ⁿ`. For example
-`q_S(diag(2, 1)) = 5/4` while `q_O(diag(2, 1)) = 2`.
+Martio–Rickman–Väisälä (2.23). It compares with the outer distortion $`q_O(A)`
+({name}`Orientation.outerDistortion`) by $`q_S(A) \le q_O(A) \le n^{n/2} q_S(A)`
+(Martio–Rickman–Väisälä (2.24)), since $`\|A\| \le \|A\|_{\mathrm{HS}} \le \sqrt{n} \|A\|`. When
+$`J(A) > 0` it is at least $`1`: by the inequality of arithmetic and geometric means on the
+$`\sigma_i^2`, $`J(A) = \sigma_1 \cdots \sigma_n \le (\|A\|_{\mathrm{HS}} / \sqrt{n})^n`. For
+example $`q_S(\operatorname{diag}(2, 1)) = 5/4` while $`q_O(\operatorname{diag}(2, 1)) = 2`.
 
 The lower bound follows from the Frobenius estimate for the norm determinant
-(`LinearMap.normDet_le_frobenius_div_sqrt_pow` in
-`TauCeti.Analysis.InnerProductSpace.NormDet.Frobenius`).
+({name}`LinearMap.normDet_le_frobenius_div_sqrt_pow` in
+{module}`TauCeti.Analysis.InnerProductSpace.NormDet.Frobenius`).
 The distortion estimates only need a finite-dimensional source and equality of the finranks.
 In positive dimension the common finrank forces the target to be finite-dimensional. When
-`n = 0`, both distortions agree by definition, even if the target is infinite-dimensional.
+$`n = 0`, both distortions agree by definition, even if the target is infinite-dimensional.
 The singular-value formula itself uses finite-dimensionality of both spaces.
 
 ## Main declarations
 
-* `Orientation.hilbertSchmidtDistortion`: `q_S(A)`.
-* `Orientation.hilbertSchmidtDistortion_eq_top_iff`,
-  `Orientation.hilbertSchmidtDistortion_eq_zero_iff`: `q_S(A) = ∞` exactly for nonzero `A` with
-  `J(A) ≤ 0`, and in positive dimension `q_S(A) = 0` exactly for `A = 0`.
-* `Orientation.hilbertSchmidtDistortion_eq_ofReal_singularValues`: the singular-value formula
-  `q_S(A) = (σ₁² + ⋯ + σₙ²)^{n/2} / (n^{n/2} σ₁ ⋯ σₙ)` when `J(A) > 0`.
-* `Orientation.orientedJacobian_le_frobenius_div_sqrt_pow`: `J(A) ≤ (‖A‖_HS / √n)ⁿ`.
-* `Orientation.one_le_hilbertSchmidtDistortion`: `q_S(A) ≥ 1` when `J(A) > 0`.
-* `Orientation.hilbertSchmidtDistortion_le_outerDistortion`,
-  `Orientation.outerDistortion_le_mul_hilbertSchmidtDistortion`: `q_S ≤ q_O ≤ n^{n/2} q_S`, with
-  `Orientation.outerDistortion_lt_mul_hilbertSchmidtDistortion`: the upper bound is strict when
-  `J(A) > 0` and `n ≥ 2`.
-* `Orientation.hilbertSchmidtDistortion_eq_one_iff_outerDistortion_eq_one`: `q_S(A) = 1` iff
-  `q_O(A) = 1`, the equality case of `q_S ≥ 1`; `Orientation.hilbertSchmidtDistortion_id`.
-* `Orientation.hilbertSchmidtDistortion_smul`,
-  `Orientation.hilbertSchmidtDistortion_linearIsometry_comp`,
-  `Orientation.hilbertSchmidtDistortion_comp_linearIsometryEquiv`: the invariances of `q_S`
-  under positive scaling (`cⁿ > 0`) and orientation-preserving isometries;
-  `Orientation.hilbertSchmidtDistortion_neg_neg` (reversing both orientations) and
-  `Orientation.hilbertSchmidtDistortion_smul_of_pow_neg` (`cⁿ < 0` makes `q_S` infinite for
-  nonzero `A` with `J(A) ≥ 0`).
-* `Orientation.hilbertSchmidtDistortion_smul_linearIsometry`: a scalar multiple of a linear
-  isometry has Hilbert–Schmidt distortion `1` if the multiple has positive Jacobian.
+* {forward}`Orientation.hilbertSchmidtDistortion`: $`q_S(A)`.
+* {forward}`Orientation.hilbertSchmidtDistortion_eq_top_iff`,
+  {forward}`Orientation.hilbertSchmidtDistortion_eq_zero_iff`: $`q_S(A) = \infty` exactly for
+  nonzero $`A` with $`J(A) \le 0`, and in positive dimension $`q_S(A) = 0` exactly for $`A = 0`.
+* {forward}`Orientation.hilbertSchmidtDistortion_eq_ofReal_singularValues`: the singular-value
+  formula $`q_S(A) = (\sigma_1^2 + \cdots + \sigma_n^2)^{n/2} / (n^{n/2} \sigma_1 \cdots \sigma_n)`
+  when $`J(A) > 0`.
+* {forward}`Orientation.orientedJacobian_le_frobenius_div_sqrt_pow`:
+  $`J(A) \le (\|A\|_{\mathrm{HS}} / \sqrt{n})^n`.
+* {forward}`Orientation.one_le_hilbertSchmidtDistortion`: $`q_S(A) \ge 1` when $`J(A) > 0`.
+* {forward}`Orientation.hilbertSchmidtDistortion_le_outerDistortion`,
+  {forward}`Orientation.outerDistortion_le_mul_hilbertSchmidtDistortion`:
+  $`q_S \le q_O \le n^{n/2} q_S`, with
+  {forward}`Orientation.outerDistortion_lt_mul_hilbertSchmidtDistortion`: the upper bound is
+  strict when $`J(A) > 0` and $`n \ge 2`.
+* {forward}`Orientation.hilbertSchmidtDistortion_eq_one_iff_outerDistortion_eq_one`:
+  $`q_S(A) = 1` iff $`q_O(A) = 1`, the equality case of $`q_S \ge 1`;
+  {forward}`Orientation.hilbertSchmidtDistortion_id`.
+* {forward}`Orientation.hilbertSchmidtDistortion_smul`,
+  {forward}`Orientation.hilbertSchmidtDistortion_linearIsometry_comp`,
+  {forward}`Orientation.hilbertSchmidtDistortion_comp_linearIsometryEquiv`: the invariances of
+  $`q_S` under positive scaling ($`c^n > 0`) and orientation-preserving isometries;
+  {forward}`Orientation.hilbertSchmidtDistortion_neg_neg` (reversing both orientations) and
+  {forward}`Orientation.hilbertSchmidtDistortion_smul_of_pow_neg` ($`c^n < 0` makes $`q_S`
+  infinite for nonzero $`A` with $`J(A) \ge 0`).
+* {forward}`Orientation.hilbertSchmidtDistortion_smul_linearIsometry`: a scalar multiple of a
+  linear isometry has Hilbert–Schmidt distortion $`1` if the multiple has positive Jacobian.
 
 ## References
 
-* O. Martio, S. Rickman and J. Väisälä, *Definitions for quasiregular mappings*, Ann. Acad. Sci.
+* O. Martio, S. Rickman and J. Väisälä, _Definitions for quasiregular mappings_, Ann. Acad. Sci.
   Fenn. Ser. A I 448 (1969), Section 2, (2.23)–(2.24).
 -/
 
@@ -77,7 +88,7 @@ noncomputable section
 open Module TauCeti.UnitarilyInvariantSeminorm
 open scoped ENNReal
 
-/-! ### The distortion and its defining cases -/
+/-! # The distortion and its defining cases -/
 
 namespace Orientation
 
@@ -85,10 +96,11 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   {n : ℕ} [Fact (finrank ℝ V = n)] [Fact (finrank ℝ W = n)]
 
-/-- The **Hilbert–Schmidt distortion** `q_S(A) ∈ [0, ∞]` of a linear map `A` between oriented
-real inner product spaces of the same dimension `n`: `‖A‖_HSⁿ / (n^{n/2} J(A))` when the oriented
-Jacobian `J(A)` is positive, where `‖A‖_HS` is the Frobenius norm, `0` for the zero map when
-`J(A) ≤ 0`, and `∞` for a nonzero map with `J(A) ≤ 0`. -/
+/-- The *Hilbert–Schmidt distortion* $`q_S(A) \in [0, \infty]` of a linear map {lean}`A` between
+oriented real inner product spaces of the same dimension {lean}`n`:
+$`\|A\|_{\mathrm{HS}}^n / (n^{n/2} J(A))` when the oriented Jacobian $`J(A)` is positive, where
+$`\|A\|_{\mathrm{HS}}` is the Frobenius norm, $`0` for the zero map when $`J(A) \le 0`, and
+$`\infty` for a nonzero map with $`J(A) \le 0`. -/
 def hilbertSchmidtDistortion (oV : Orientation ℝ V (Fin n)) (oW : Orientation ℝ W (Fin n))
     (A : V →ₗ[ℝ] W) : ℝ≥0∞ :=
   open Classical in
@@ -118,34 +130,34 @@ theorem hilbertSchmidtDistortion_of_nonpos {A : V →ₗ[ℝ] W} (h : oV.oriente
     (hA : A ≠ 0) : oV.hilbertSchmidtDistortion oW A = ⊤ := by
   simp [hilbertSchmidtDistortion_def, h.not_gt, hA]
 
-/-- In positive dimension the zero map has Hilbert–Schmidt distortion `0`. -/
+/-- In positive dimension the zero map has Hilbert–Schmidt distortion $`0`. -/
 @[simp]
 theorem hilbertSchmidtDistortion_zero (hn : 0 < n) : oV.hilbertSchmidtDistortion oW 0 = 0 := by
   simp [hilbertSchmidtDistortion_def, oV.orientedJacobian_zero_of_pos oW hn]
 
-/-- When `J(A) > 0`, the Hilbert–Schmidt distortion is finite. -/
+/-- When $`J(A) > 0`, the Hilbert–Schmidt distortion is finite. -/
 theorem hilbertSchmidtDistortion_ne_top_of_pos {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) : oV.hilbertSchmidtDistortion oW A ≠ ⊤ := by
   rw [oV.hilbertSchmidtDistortion_of_pos oW h]
   exact ENNReal.ofReal_ne_top
 
-/-- The Hilbert–Schmidt distortion is infinite exactly for the nonzero maps with `J(A) ≤ 0`. -/
+/-- The Hilbert–Schmidt distortion is infinite exactly for the nonzero maps with $`J(A) \le 0`. -/
 theorem hilbertSchmidtDistortion_eq_top_iff {A : V →ₗ[ℝ] W} :
     oV.hilbertSchmidtDistortion oW A = ⊤ ↔ A ≠ 0 ∧ oV.orientedJacobian oW A ≤ 0 := by
   rw [hilbertSchmidtDistortion_def]
   split_ifs <;> simp_all
 
-/-! ### Singular values and the lower bound -/
+/-! # Singular values and the lower bound -/
 
-/-- The oriented Jacobian is at most `(‖A‖_HS / √n)ⁿ` by the Frobenius bound on the
-norm determinant. -/
+/-- The oriented Jacobian is at most $`(\|A\|_{\mathrm{HS}} / \sqrt{n})^n` by the Frobenius bound on
+the norm determinant. -/
 theorem orientedJacobian_le_frobenius_div_sqrt_pow (A : V →ₗ[ℝ] W) :
     oV.orientedJacobian oW A ≤ (frobenius ℝ V W A / √(n : ℝ)) ^ n := by
   refine (oV.orientedJacobian_le_normDet oW A).trans ?_
   simpa only [(Fact.out : finrank ℝ V = n)] using A.normDet_le_frobenius_div_sqrt_pow
 
-/-- The singular-value formula: when `J(A) > 0`,
-`q_S(A) = (σ₁² + ⋯ + σₙ²)^{n/2} / (n^{n/2} σ₁ ⋯ σₙ)`. -/
+/-- The singular-value formula: when $`J(A) > 0`,
+$`q_S(A) = (\sigma_1^2 + \cdots + \sigma_n^2)^{n/2} / (n^{n/2} \sigma_1 \cdots \sigma_n)`. -/
 theorem hilbertSchmidtDistortion_eq_ofReal_singularValues [FiniteDimensional ℝ W]
     {A : V →ₗ[ℝ] W} (h : 0 < oV.orientedJacobian oW A) :
     oV.hilbertSchmidtDistortion oW A =
@@ -155,7 +167,7 @@ theorem hilbertSchmidtDistortion_eq_ofReal_singularValues [FiniteDimensional ℝ
     A.frobenius_apply_eq_sqrt_sum_range_sq_singularValues,
     oV.orientedJacobian_eq_prod_singularValues_of_nonneg oW h.le, (Fact.out : finrank ℝ V = n)]
 
-/-- When `J(A) > 0`, the Hilbert–Schmidt distortion is at least `1`. -/
+/-- When $`J(A) > 0`, the Hilbert–Schmidt distortion is at least $`1`. -/
 theorem one_le_hilbertSchmidtDistortion {A : V →ₗ[ℝ] W} (h : 0 < oV.orientedJacobian oW A) :
     1 ≤ oV.hilbertSchmidtDistortion oW A := by
   have hc := Real.sqrt_natCast_pow_self_pos n
@@ -163,7 +175,7 @@ theorem one_le_hilbertSchmidtDistortion {A : V →ₗ[ℝ] W} (h : 0 < oV.orient
     mul_comm, ← le_div_iff₀ hc, ← div_pow]
   exact oV.orientedJacobian_le_frobenius_div_sqrt_pow oW A
 
-/-! ### Comparison with the outer distortion -/
+/-! # Comparison with the outer distortion -/
 
 private theorem hilbertSchmidtDistortion_eq_outerDistortion_of_fin_zero
     (hn : n = 0) (A : V →ₗ[ℝ] W) :
@@ -171,7 +183,8 @@ private theorem hilbertSchmidtDistortion_eq_outerDistortion_of_fin_zero
   subst n
   simp only [hilbertSchmidtDistortion_def, outerDistortion_def, pow_zero, one_mul]
 
-/-- The Hilbert–Schmidt distortion is at most the outer distortion: `‖A‖_HS ≤ √n ‖A‖`. -/
+/-- The Hilbert–Schmidt distortion is at most the outer distortion:
+$`\|A\|_{\mathrm{HS}} \le \sqrt{n} \|A\|`. -/
 theorem hilbertSchmidtDistortion_le_outerDistortion (A : V →ₗ[ℝ] W) :
     oV.hilbertSchmidtDistortion oW A ≤ oV.outerDistortion oW A := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -199,8 +212,8 @@ private theorem mul_hilbertSchmidtDistortion_of_pos {A : V →ₗ[ℝ] W}
   rw [oV.hilbertSchmidtDistortion_of_pos oW h, ← ENNReal.ofReal_mul hc.le,
     ← mul_div_assoc, mul_div_mul_left _ _ hc.ne']
 
-/-- The outer distortion is at most `n^{n/2}` times the Hilbert–Schmidt distortion:
-`‖A‖ ≤ ‖A‖_HS`. -/
+/-- The outer distortion is at most $`n^{n/2}` times the Hilbert–Schmidt distortion:
+$`\|A\| \le \|A\|_{\mathrm{HS}}`. -/
 theorem outerDistortion_le_mul_hilbertSchmidtDistortion (A : V →ₗ[ℝ] W) :
     oV.outerDistortion oW A ≤
       ENNReal.ofReal (√(n : ℝ) ^ n) * oV.hilbertSchmidtDistortion oW A := by
@@ -226,8 +239,9 @@ theorem hilbertSchmidtDistortion_eq_zero_iff (hn : 0 < n) {A : V →ₗ[ℝ] W} 
     fun h ↦ h ▸ oV.hilbertSchmidtDistortion_zero oW hn⟩
   simpa [h] using oV.outerDistortion_le_mul_hilbertSchmidtDistortion oW A
 
-/-- For `J(A) > 0` in dimension `n ≥ 2` the bound `q_O(A) ≤ n^{n/2} q_S(A)` is strict: the
-second singular value is positive, so `‖A‖ = σ₁ < (σ₁² + ⋯ + σₙ²)^{1/2} = ‖A‖_HS`. -/
+/-- For $`J(A) > 0` in dimension $`n \ge 2` the bound $`q_O(A) \le n^{n/2} q_S(A)` is strict: the
+second singular value is positive, so
+$`\|A\| = \sigma_1 < (\sigma_1^2 + \cdots + \sigma_n^2)^{1/2} = \|A\|_{\mathrm{HS}}`. -/
 theorem outerDistortion_lt_mul_hilbertSchmidtDistortion (hn : 2 ≤ n) {A : V →ₗ[ℝ] W}
     (h : 0 < oV.orientedJacobian oW A) :
     oV.outerDistortion oW A <
@@ -242,10 +256,10 @@ theorem outerDistortion_lt_mul_hilbertSchmidtDistortion (hn : 2 ≤ n) {A : V �
     ENNReal.ofReal_lt_ofReal_iff (div_pos (pow_pos ((norm_nonneg _).trans_lt hlt) n) h)]
   exact div_lt_div_of_pos_right (pow_lt_pow_left₀ hlt (norm_nonneg _) hn'.ne') h
 
-/-! ### The equality case -/
+/-! # The equality case -/
 
-/-- **Equality case of `q_S ≥ 1`.** The Hilbert–Schmidt distortion is `1` exactly when the outer
-distortion is `1`: by the equality case of the inequality of arithmetic and geometric means, all
+/-- *Equality case of $`q_S \ge 1`.* The Hilbert–Schmidt distortion is $`1` exactly when the outer
+distortion is $`1`: by the equality case of the inequality of arithmetic and geometric means, all
 the singular values agree. -/
 theorem hilbertSchmidtDistortion_eq_one_iff_outerDistortion_eq_one {A : V →ₗ[ℝ] W} :
     oV.hilbertSchmidtDistortion oW A = 1 ↔ oV.outerDistortion oW A = 1 := by
@@ -279,13 +293,13 @@ theorem hilbertSchmidtDistortion_eq_one_iff_outerDistortion_eq_one {A : V →ₗ
     exact le_antisymm (h ▸ oV.hilbertSchmidtDistortion_le_outerDistortion oW A)
       (oV.one_le_hilbertSchmidtDistortion oW hJ)
 
-/-- The identity has Hilbert–Schmidt distortion `1`. -/
+/-- The identity has Hilbert–Schmidt distortion $`1`. -/
 @[simp]
 theorem hilbertSchmidtDistortion_id :
     oV.hilbertSchmidtDistortion oV LinearMap.id = 1 :=
   (oV.hilbertSchmidtDistortion_eq_one_iff_outerDistortion_eq_one oV).mpr oV.outerDistortion_id
 
-/-! ### Invariance -/
+/-! # Invariance -/
 
 /-- Reversing both orientations changes no Hilbert–Schmidt distortion. -/
 @[simp]
@@ -293,7 +307,7 @@ theorem hilbertSchmidtDistortion_neg_neg (A : V →ₗ[ℝ] W) :
     (-oV).hilbertSchmidtDistortion (-oW) A = oV.hilbertSchmidtDistortion oW A := by
   simp [hilbertSchmidtDistortion_def]
 
-/-- Scaling by `c` with `cⁿ > 0` changes no Hilbert–Schmidt distortion. -/
+/-- Scaling by {lean}`c` with $`c^n > 0` changes no Hilbert–Schmidt distortion. -/
 theorem hilbertSchmidtDistortion_smul {c : ℝ} (hc : 0 < c ^ n) (A : V →ₗ[ℝ] W) :
     oV.hilbertSchmidtDistortion oW (c • A) = oV.hilbertSchmidtDistortion oW A := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -306,7 +320,7 @@ theorem hilbertSchmidtDistortion_smul {c : ℝ} (hc : 0 < c ^ n) (A : V →ₗ[�
   simp only [oV.orientedJacobian_smul oW, map_smul_eq_mul, Real.norm_eq_abs, mul_pow, hpow,
     mul_left_comm (√(n : ℝ) ^ n), mul_div_mul_left _ _ hc.ne', mul_pos_iff_of_pos_left hc]
 
-/-- Scaling a nonzero map with `J(A) ≥ 0` by `c` with `cⁿ < 0` (a negative scalar in odd
+/-- Scaling a nonzero map with $`J(A) \ge 0` by {lean}`c` with $`c^n < 0` (a negative scalar in odd
 dimension) makes the Hilbert–Schmidt distortion infinite. -/
 theorem hilbertSchmidtDistortion_smul_of_pow_neg {c : ℝ} (hc : c ^ n < 0) {A : V →ₗ[ℝ] W}
     (h : 0 ≤ oV.orientedJacobian oW A) (hA : A ≠ 0) :
@@ -322,7 +336,7 @@ section Composition
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [Fact (finrank ℝ X = n)] (oX : Orientation ℝ X (Fin n))
 
-/-- Postcomposing with a linear isometry of oriented Jacobian `1` (orientation-preserving) changes
+/-- Postcomposing with a linear isometry of oriented Jacobian $`1` (orientation-preserving) changes
 no Hilbert–Schmidt distortion. -/
 theorem hilbertSchmidtDistortion_linearIsometry_comp (U : W →ₗᵢ[ℝ] X)
     (hU : oW.orientedJacobian oX U.toLinearMap = 1) (A : V →ₗ[ℝ] W) :
@@ -331,7 +345,7 @@ theorem hilbertSchmidtDistortion_linearIsometry_comp (U : W →ₗᵢ[ℝ] X)
     oV.orientedJacobian_comp_of_left_eq_one oW oX hU, LinearMap.frobenius_linearIsometry_comp,
     LinearMap.comp_eq_zero_iff_of_injective U.injective]
 
-/-- Precomposing with an isometric isomorphism of oriented Jacobian `1` (orientation-preserving)
+/-- Precomposing with an isometric isomorphism of oriented Jacobian $`1` (orientation-preserving)
 changes no Hilbert–Schmidt distortion. -/
 theorem hilbertSchmidtDistortion_comp_linearIsometryEquiv (U : X ≃ₗᵢ[ℝ] V)
     (hU : oX.orientedJacobian oV (U : X →ₗ[ℝ] V) = 1) (A : V →ₗ[ℝ] W) :
@@ -345,7 +359,7 @@ theorem hilbertSchmidtDistortion_comp_linearIsometryEquiv (U : X ≃ₗᵢ[ℝ] 
 
 end Composition
 
-/-- A scalar multiple of a linear isometry has distortion `1` whenever the multiple
+/-- A scalar multiple of a linear isometry has distortion $`1` whenever the multiple
 preserves orientation. In odd dimension this includes a negative multiple of an
 orientation-reversing isometry. -/
 theorem hilbertSchmidtDistortion_smul_linearIsometry {c : ℝ} (U : V →ₗᵢ[ℝ] W)

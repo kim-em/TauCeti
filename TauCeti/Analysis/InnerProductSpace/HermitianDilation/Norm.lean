@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HermitianDilation.Basic
 public import TauCeti.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator norm of a Hermitian dilation
 
-For a rectangular linear map `A` between finite-dimensional real or complex inner product
-spaces, its Hermitian dilation on `WithLp 2 (E × F)` preserves the operator norm.
+For a rectangular linear map $`A` between finite-dimensional real or complex inner product
+spaces, its Hermitian dilation on {forward_lean}`WithLp 2 (E × F)` preserves the operator norm.
 In particular, the difference of two dilations has exactly the same operator norm as the
 difference of the rectangular maps.
 
-Moreover, a nonnegative pointwise norm bound holds for `A` if and only if it holds for
+Moreover, a nonnegative pointwise norm bound holds for $`A` if and only if it holds for
 its Hermitian dilation.
 
 ## References
@@ -25,7 +28,7 @@ its Hermitian dilation.
   statisticians*, Biometrika 102 (2015), 315--323.
 * AIQ-Kitware DKPS formalization (Apache-2.0):
   https://github.com/AIQ-Kitware/aiq-dkps-formalization
-  (`YuWangSamworth2015/YuWangSamworth2015/Core/SingularSubspace.lean`).
+  (file YuWangSamworth2015/YuWangSamworth2015/Core/SingularSubspace.lean).
 -/
 
 public section

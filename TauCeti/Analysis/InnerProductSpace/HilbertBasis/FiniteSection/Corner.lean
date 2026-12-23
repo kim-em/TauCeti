@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.FiniteSection.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite operators and their orthogonal corners
 
-A finite operator `A` on the first `n + 1` coordinates extends to the ambient Hilbert space
-as `J A J†`, where `J = b.finiteInclusion n`. The isometric map `J.cornerEmbedding` preserves
-composition and adjoints and takes the finite identity to `b.finiteProjection n`.
+A finite operator $`A` on the first $`n + 1` coordinates extends to the ambient Hilbert space as
+$`J A J^\dagger`, where $`J` = {name}`HilbertBasis.finiteInclusion` applied to $`b` and $`n`. The
+isometric map {forward}`LinearIsometry.cornerEmbedding` of $`J` preserves composition and adjoints
+and takes the finite identity to $`\operatorname{finiteProjection}(b, n)`.
 
-Compression by `ContinuousLinearMap.finiteSection` and this extension are mutually inverse
-on the corner `P T P = T`. In particular, the operator norm of a finite matrix agrees exactly
+Compression by {name}`ContinuousLinearMap.finiteSection` and this extension are mutually inverse
+on the corner $`P T P = T`. In particular, the operator norm of a finite matrix agrees exactly
 with that of its zero extension. This lets finite-section formulas be read as equalities of
 operators on one fixed Hilbert space, without losing their finite-dimensional identity.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   for zero extension and corner compression in the finite-section method.
 -/
 

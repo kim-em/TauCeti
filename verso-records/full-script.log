@@ -97,3 +97,4 @@
 2026-12-23 14:17:23 batch 9200/66829 in 2197s, avail 50 GB, load 350
 2026-12-23 14:53:04 batch 9600/66829 in 2141s, avail 37 GB, load 353
 2026-12-23 14:53:04 pause (avail 37 GB, load 353)
+2026-12-23 15:26:23 batch 10000/66829 in 1939s, avail 52 GB, load 368

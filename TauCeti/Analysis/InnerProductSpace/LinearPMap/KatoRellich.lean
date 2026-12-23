@@ -11,42 +11,49 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Resolvent
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.Relative.Bound
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.Relative.Core
 public import TauCeti.Analysis.Normed.Operator.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kato–Rellich theorem
 
-Let `A` be a self-adjoint partial linear map on a Hilbert space and `V` a symmetric partial linear
-map that is relatively bounded with respect to `A`: `dom A ⊆ dom V` and
-`‖V x‖ ≤ a * ‖x‖ + b * ‖A x‖` on `dom A`. If `b < 1`, then `A + V` is self-adjoint on `dom A`
-(`IsSelfAdjoint.add_of_isRelativelyBounded`). The scalar field is any `RCLike` field, so the real
-case is included.
+Let $`A` be a self-adjoint partial linear map on a Hilbert space and $`V` a symmetric partial linear
+map that is relatively bounded with respect to $`A`:
+$`\operatorname{dom}(A) \subseteq \operatorname{dom}(V)` and $`\|V(x)\| \le a \|x\| + b \|A(x)\|` on
+$`\operatorname{dom}(A)`. If $`b < 1`, then $`A + V` is self-adjoint on $`\operatorname{dom}(A)`
+({forward}`IsSelfAdjoint.add_of_isRelativelyBounded`). The scalar field is any {name}`RCLike` field,
+so the real case is included.
 
-Over `ℂ` the classical proof perturbs the deficiency operators `A ± i μ`. To treat real and
-complex scalars uniformly we use their real form, the pair shift
-`B.pairShift μ (x, y) = (μ • x - B y, B x + μ • y)` of
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.PairShift`: a symmetric `B` is self-adjoint exactly
-when its pair shift is surjective for some `μ ≠ 0`. The perturbation `V` changes the pair shift of
-`A` by a map whose norm is at most `(a / μ + b)` times that of the pair shift, and `a / μ + b < 1`
-once `μ` is large, so surjectivity survives (`LinearMap.surjective_add_of_norm_le`).
+Over $`\mathbb{C}` the classical proof perturbs the deficiency operators $`A \pm i \mu`. To treat
+real and complex scalars uniformly we use their real form, the pair shift
+$`\operatorname{pairShift}(B, \mu)(x, y) = (\mu \cdot x - B(y), B(x) + \mu \cdot y)` of
+{module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.PairShift`: a symmetric $`B` is self-adjoint
+exactly when its pair shift is surjective for some $`\mu \ne 0`. The perturbation $`V` changes the
+pair shift of $`A` by a map whose norm is at most $`(a / \mu + b)` times that of the pair shift, and
+$`a / \mu + b < 1` once $`\mu` is large, so surjectivity survives
+({name}`LinearMap.surjective_add_of_norm_le`).
 
 ## Main declarations
 
-* `IsSelfAdjoint.surjective_pairShift_add`: the pair shift of `A + V` is surjective when
-  `a / μ + b < 1`.
-* `IsSelfAdjoint.add_of_isRelativelyBounded`: the **Kato–Rellich theorem**.
-* `IsSelfAdjoint.hasCore_add_of_isRelativelyBounded`: every core of `A` is a core of `A + V`;
-  `IsSelfAdjoint.hasCore_perturb_bounded`: the same for a bounded self-adjoint `V`.
-* `IsSelfAdjoint.ofReal_mem_continuousResolventSet_add_of_isRelativelyBounded`: if `A` is bounded
-  below by `γ`, `a ≥ 0` and `0 ≤ b < 1`, every real `t < γ - max (a / (1 - b)) (a + b |γ|)` is a
-  resolvent point of `A + V`. The shift `t - A` dominates both `(γ - t) ‖x‖` and
-  `‖A x‖ / max 1 (|γ| / (γ - t))`, so `t - (A + V)` stays bounded below.
+* {forward}`IsSelfAdjoint.surjective_pairShift_add`: the pair shift of $`A + V` is surjective when
+  $`a / \mu + b < 1`.
+* {forward}`IsSelfAdjoint.add_of_isRelativelyBounded`: the *Kato–Rellich theorem*.
+* {forward}`IsSelfAdjoint.hasCore_add_of_isRelativelyBounded`: every core of $`A` is a core of
+  $`A + V`; {forward}`IsSelfAdjoint.hasCore_perturb_bounded`: the same for a bounded self-adjoint
+  $`V`.
+* {forward}`IsSelfAdjoint.ofReal_mem_continuousResolventSet_add_of_isRelativelyBounded`: if $`A` is
+  bounded below by $`\gamma`, $`a \ge 0` and $`0 \le b < 1`, every real
+  $`t < \gamma - \max (a / (1 - b)) (a + b |\gamma|)` is a resolvent point of $`A + V`. The shift
+  $`t - A` dominates both $`(\gamma - t) \|x\|` and $`\|A x\| / \max 1 (|\gamma| / (\gamma - t))`,
+  so $`t - (A + V)` stays bounded below.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, 2nd ed., Springer (1976), Theorem V.4.3.
+* T. Kato, _Perturbation Theory for Linear Operators_, 2nd ed., Springer (1976), Theorem V.4.3.
 * M. Reed and B. Simon, *Methods of Modern Mathematical Physics II: Fourier Analysis,
   Self-Adjointness*, Academic Press (1975), Theorem X.12.
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Springer (2012),
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Springer (2012),
   Theorem 8.5.
 -/
 
@@ -60,8 +67,9 @@ namespace LinearPMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- A relative bound in the form used for the pair shift: if `‖V x‖ ≤ a * ‖x‖ + b * ‖A x‖` with
-`a, b ≥ 0` and `μ > 0`, then `‖V x‖² ≤ (a / μ + b)² (μ² ‖x‖² + ‖A x‖²)`. -/
+/-- A relative bound in the form used for the pair shift: if $`\|V(x)\| \le a \|x\| + b \|A(x)\|`
+with $`a, b \ge 0` and $`\mu > 0`, then
+$`\|V(x)\|^2 \le (a / \mu + b)^2 (\mu^2 \|x\|^2 + \|A(x)\|^2)`. -/
 private theorem sq_norm_apply_le_of_isRelativelyBounded {A V : E →ₗ.[𝕜] E} {a b : ℝ}
     (hAV : V.IsRelativelyBounded A a b) (ha : 0 ≤ a) (hb : 0 ≤ b) {μ : ℝ} (hμ : 0 < μ)
     (x : A.domain) :
@@ -82,9 +90,11 @@ private theorem sq_norm_apply_le_of_isRelativelyBounded {A V : E →ₗ.[𝕜] E
     _ = _ := by ring
 
 open WithLp in
-/-- **The pair shift survives a relatively bounded perturbation.** Let `A` be self-adjoint and let
-`‖V x‖ ≤ a * ‖x‖ + b * ‖A x‖` on `dom A ⊆ dom V`, with `a, b ≥ 0`. If `μ > 0` and
-`a / μ + b < 1`, then the pair shift of `A + V` is surjective. -/
+/-- *The pair shift survives a relatively bounded perturbation.* Let {lean}`A` be self-adjoint and
+let $`\|V(x)\| \le a \|x\| + b \|A(x)\|` on
+$`\operatorname{dom}(A) \subseteq \operatorname{dom}(V)`, with $`a, b \ge 0`. If $`\mu > 0` and
+$`a / \mu + b < 1`, then the pair shift of $`A + V` is surjective.
+-/
 theorem _root_.IsSelfAdjoint.surjective_pairShift_add [CompleteSpace E] {A V : E →ₗ.[𝕜] E}
     (hA : IsSelfAdjoint A) {a b : ℝ} (hAV : V.IsRelativelyBounded A a b) (ha : 0 ≤ a)
     (hb : 0 ≤ b) {μ : ℝ} (hμ : 0 < μ) (hθ : a / μ + b < 1) :
@@ -121,10 +131,12 @@ theorem _root_.IsSelfAdjoint.surjective_pairShift_add [CompleteSpace E] {A V : E
       Prod.mk_add_mk] <;>
     abel
 
-/-- **The Kato–Rellich theorem.** Let `A` be a self-adjoint partial linear map on a Hilbert space
-and `V` a symmetric partial linear map that is relatively bounded with respect to `A` with
-constants `a` and `b < 1`, that is `dom A ⊆ dom V` and `‖V x‖ ≤ a * ‖x‖ + b * ‖A x‖` on `dom A`.
-Then `A + V`, whose domain is `dom A`, is self-adjoint. -/
+/-- *The Kato–Rellich theorem.* Let {lean}`A` be a self-adjoint partial linear map on a Hilbert
+space and {lean}`V` a symmetric partial linear map that is relatively bounded with respect to
+{lean}`A` with constants {lean}`a` and $`b < 1`, that is
+$`\operatorname{dom}(A) \subseteq \operatorname{dom}(V)` and $`\|V(x)\| \le a \|x\| + b \|A(x)\|` on
+$`\operatorname{dom}(A)`. Then $`A + V`, whose domain is $`\operatorname{dom}(A)`, is self-adjoint.
+-/
 theorem _root_.IsSelfAdjoint.add_of_isRelativelyBounded [CompleteSpace E] {A V : E →ₗ.[𝕜] E}
     (hA : IsSelfAdjoint A) (hV : V.IsFormalAdjoint V) {a b : ℝ}
     (hAV : V.IsRelativelyBounded A a b) (hb : b < 1) : IsSelfAdjoint (A + V) := by
@@ -143,26 +155,28 @@ theorem _root_.IsSelfAdjoint.add_of_isRelativelyBounded [CompleteSpace E] {A V :
     hA.surjective_pairShift_add (hAV.mono (le_max_left a 0) (le_max_left b 0))
       (le_max_right _ _) (le_max_right _ _) hμ hθ
 
-/-- **Cores in the Kato–Rellich theorem.** Under the hypotheses of the Kato–Rellich theorem, every
-core of `A` is a core of the self-adjoint operator `A + V`. -/
+/-- *Cores in the Kato–Rellich theorem.* Under the hypotheses of the Kato–Rellich theorem, every
+core of {lean}`A` is a core of the self-adjoint operator $`A + V`. -/
 theorem _root_.IsSelfAdjoint.hasCore_add_of_isRelativelyBounded [CompleteSpace E]
     {A V : E →ₗ.[𝕜] E} (hA : IsSelfAdjoint A) (hV : V.IsFormalAdjoint V) {a b : ℝ}
     (hAV : V.IsRelativelyBounded A a b) (hb : b < 1) {S : Submodule 𝕜 E} (hS : A.HasCore S) :
     (A + V).HasCore S :=
   hS.add_of_isRelativelyBounded hAV (hA.add_of_isRelativelyBounded hV hAV hb).isClosed
 
-/-- **Cores under bounded perturbations.** If `A` is self-adjoint and `T` is a bounded self-adjoint
-operator, every core of `A` is a core of the self-adjoint operator `T +ᵥ A`. -/
+/-- *Cores under bounded perturbations.* If {lean}`A` is self-adjoint and {lean}`T` is a bounded
+self-adjoint operator, every core of {lean}`A` is a core of the self-adjoint operator
+{lean}`(T : E →ₗ[𝕜] E) +ᵥ A`. -/
 theorem _root_.IsSelfAdjoint.hasCore_perturb_bounded [CompleteSpace E] {A : E →ₗ.[𝕜] E}
     (hA : IsSelfAdjoint A) {T : E →L[𝕜] E} (hT : IsSelfAdjoint T) {S : Submodule 𝕜 E}
     (hS : A.HasCore S) : ((T : E →ₗ[𝕜] E) +ᵥ A).HasCore S :=
   hS.vadd_of_isClosed T (isSelfAdjoint_perturb_bounded hA hT).isClosed
 
-/-- **Resolvent points below the Kato–Rellich lower bound.** Let `A` be self-adjoint with
-`γ ‖x‖² ≤ re ⟪A x, x⟫` on `dom A`, and let `V` be symmetric with `dom A ⊆ dom V` and
-`‖V x‖ ≤ a * ‖x‖ + b * ‖A x‖` on `dom A`, where `0 ≤ a` and `0 ≤ b < 1`. Then every real
-`t < γ - max (a / (1 - b)) (a + b * |γ|)` is a resolvent point of the self-adjoint operator
-`A + V`. -/
+/-- *Resolvent points below the Kato–Rellich lower bound.* Let {lean}`A` be self-adjoint with
+$`\gamma \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` on $`\operatorname{dom}(A)`, and let
+{lean}`V` be symmetric with $`\operatorname{dom}(A) \subseteq \operatorname{dom}(V)` and
+$`\|V(x)\| \le a \|x\| + b \|A(x)\|` on $`\operatorname{dom}(A)`, where $`0 \le a` and
+$`0 \le b < 1`. Then every real {lean}`t < γ - max (a / (1 - b)) (a + b * |γ|)` is a resolvent point
+of the self-adjoint operator $`A + V`. -/
 theorem _root_.IsSelfAdjoint.ofReal_mem_continuousResolventSet_add_of_isRelativelyBounded
     [CompleteSpace E] {A V : E →ₗ.[𝕜] E} (hA : IsSelfAdjoint A) (hV : V.IsFormalAdjoint V)
     {a b γ t : ℝ}

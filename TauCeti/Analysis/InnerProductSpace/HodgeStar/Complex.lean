@@ -8,38 +8,44 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Isometry
 public import TauCeti.LinearAlgebra.BilinearForm.Complexification
 public import TauCeti.LinearAlgebra.ExteriorPower.AlmostComplexType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex-linear Hodge star and the conjugate Hodge star
 
-The real Hodge star extends complex-linearly to `ℂ ⊗[ℝ] ⋀[ℝ]^k V`. The Gram metric on
-this space is the sesquilinear complexification of the real exterior-power inner product;
-it is conjugate-linear in the first slot. The volume coefficient of a wedge of complementary
-complexified exterior powers is `Orientation.complexWedgePairing`.
+The real Hodge star extends complex-linearly to
+$`\mathbb{C} \otimes_{\mathbb{R}} \textstyle\bigwedge_{\mathbb{R}}^k V`. The Gram metric on this
+space is the sesquilinear complexification of the real exterior-power inner product; it is
+conjugate-linear in the first slot. The volume coefficient of a wedge of complementary complexified
+exterior powers is {forward}`Orientation.complexWedgePairing`.
 
-These conventions distinguish two operators. The complex-linear `Orientation.complexHodgeStar`
-satisfies `α ∧ *β = B_ℂ(α, β) vol = h(conj α, β) vol`, where `B_ℂ` is the bilinear
-extension of the real Gram product. The conjugate-linear `Orientation.barHodgeStar` is
-`β ↦ *(conj β)` and satisfies `α ∧ barStar β = h(β, α) vol`. Both have square
-`(-1)^(k*l)` in complementary degrees and preserve the Gram metric (the latter with
-conjugation). These pointwise identities supply the pairing conventions for complex-valued
-forms; no integrability or almost complex structure on `V` is required.
+These conventions distinguish two operators. The complex-linear
+{forward}`Orientation.complexHodgeStar` satisfies
+$`\alpha \wedge *\beta = B_{\mathbb{C}}(\alpha, \beta)\, \operatorname{vol} = h(\overline{\alpha}, \beta)\, \operatorname{vol}`,
+where $`B_{\mathbb{C}}` is the bilinear extension of the real Gram product. The conjugate-linear
+{forward}`Orientation.barHodgeStar` is $`\beta \mapsto *(\overline{\beta})` and satisfies
+$`\alpha \wedge \operatorname{barStar}(\beta) = h(\beta, \alpha)\, \operatorname{vol}`. Both have
+square $`(-1)^{k\cdot l}` in complementary degrees and preserve the Gram metric (the latter with
+conjugation). These pointwise identities supply the pairing conventions for complex-valued forms; no
+integrability or almost complex structure on $`V` is required.
 
-For an orthogonal complex structure `J` on `V`, of real dimension `2 * m`, the two stars obey the
-**type law**: `*` maps the `(p,q)`-vectors (`exteriorPower.typeSubmodule`) onto the
-`(m - q, m - p)`-vectors, and `barStar` onto the `(m - p, m - q)`-vectors. This needs only that `J`
-is skew-adjoint: its derivation action commutes with the real star
-(`Orientation.hodgeStar_lieMap`), so `*` preserves its eigenvalue `(p - q) * I` while changing the
-degree to the complementary one, and conjugation negates the eigenvalue.
+For an orthogonal complex structure $`J` on $`V`, of real dimension $`2 \cdot m`, the two stars obey
+the *type law*: $`*` maps the $`(p,q)`-vectors ({name}`exteriorPower.typeSubmodule`) onto the
+$`(m - q, m - p)`-vectors, and $`\operatorname{barStar}` onto the $`(m - p, m - q)`-vectors. This
+needs only that $`J` is skew-adjoint: its derivation action commutes with the real star
+({name}`Orientation.hodgeStar_lieMap`), so $`*` preserves its eigenvalue $`(p - q) \cdot I` while
+changing the degree to the complementary one, and conjugation negates the eigenvalue.
 
 All constructions use the tensor complexification, Mathlib's scalar extension of linear maps,
-and `LinearMap.BilinForm.sesqComplexification`. In particular, the exterior-power metric is
+and {name}`LinearMap.BilinForm.sesqComplexification`. In particular, the exterior-power metric is
 the Gram-determinant metric, not the sum over all ordered tuples.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, §6.1.
-* D. Huybrechts, *Complex Geometry: An Introduction*, §1.2.
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, §6.1.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §1.2.
 -/
 
 public noncomputable section
@@ -122,7 +128,8 @@ theorem complexWedgePairing_complexHodgeStar {k l : ℕ} (hkl : k + l = finrank 
     | add y z hy hz => simp [hy, hz]
   | add x z hx hz => simp [hx, hz]
 
-/-- The conjugate Hodge star `β ↦ *(conj β)`, conjugate-linear in the coefficients. -/
+/-- The conjugate Hodge star $`\beta \mapsto *(\overline{\beta})`, conjugate-linear in the
+coefficients. -/
 def barHodgeStar {k l : ℕ} (hkl : k + l = finrank ℝ V) :
     ℂ ⊗[ℝ] ⋀[ℝ]^k V →ₗ⋆[ℂ] ℂ ⊗[ℝ] ⋀[ℝ]^l V :=
   (o.complexHodgeStar hkl).toLinearMap.comp (tmulConj _)
@@ -157,7 +164,7 @@ theorem sesqComplexification_barHodgeStar {k l : ℕ} (hkl : k + l = finrank ℝ
   rw [barHodgeStar_apply, barHodgeStar_apply, sesqComplexification_complexHodgeStar,
     LinearMap.BilinForm.sesqComplexification_tmulConj_tmulConj]
 
-/-- The conjugate-star wedge identity has the Hermitian slots in the order `h(β, α)`. -/
+/-- The conjugate-star wedge identity has the Hermitian slots in the order $`h(\beta, \alpha)`. -/
 theorem complexWedgePairing_barHodgeStar {k l : ℕ} (hkl : k + l = finrank ℝ V)
     (x y : ℂ ⊗[ℝ] ⋀[ℝ]^k V) :
     o.complexWedgePairing hkl x (o.barHodgeStar hkl y) =
@@ -212,10 +219,11 @@ theorem barHodgeStar_lieMap {k l : ℕ} (hkl : k + l = finrank ℝ V) {A : V →
   rw [barHodgeStar_apply, barHodgeStar_apply, tmulConj_baseChange,
     o.complexHodgeStar_lieMap hkl hA]
 
-/-- **The type law for the complex Hodge star.** For a skew-adjoint endomorphism `J`, such as an
-orthogonal complex structure, `*` maps the `k`-vectors of type `(p,q)` onto the `l`-vectors of
-type `(p',q')` whenever `p' - q' = p - q`. If `finrank ℝ V = 2 * m` and `p, q ≤ m`, this is
-`(p', q') = (m - q, m - p)`. -/
+/-- *The type law for the complex Hodge star.* For a skew-adjoint endomorphism {lean}`J`, such as an
+orthogonal complex structure, $`*` maps the {lean}`k`-vectors of type $`(p,q)` onto the
+{lean}`l`-vectors of type $`(p',q')` whenever $`p' - q' = p - q`. If
+$`\operatorname{finrank}(\mathbb{R}, V) = 2 \cdot m` and $`p, q \le m`, this is
+$`(p', q') = (m - q, m - p)`. -/
 theorem complexHodgeStar_mem_typeSubmodule_iff {k l : ℕ} (hkl : k + l = finrank ℝ V)
     {J : V →ₗ[ℝ] V} (hJ : ∀ u w, ⟪J u, w⟫ = -⟪u, J w⟫) {p q p' q' : ℕ} (hpq : p + q = k)
     (hpq' : p' + q' = l) (h : p + q' = p' + q) {x : ℂ ⊗[ℝ] ⋀[ℝ]^k V} :
@@ -226,10 +234,11 @@ theorem complexHodgeStar_mem_typeSubmodule_iff {k l : ℕ} (hkl : k + l = finran
   rw [mem_typeSubmodule hpq', mem_typeSubmodule hpq, ← o.complexHodgeStar_lieMap hkl hJ, hc,
     ← map_smul, (o.complexHodgeStar hkl).injective.eq_iff]
 
-/-- **The type law for the conjugate Hodge star.** For a skew-adjoint endomorphism `J`, such as an
-orthogonal complex structure, `barStar` maps the `k`-vectors of type `(p,q)` onto the `l`-vectors of
-type `(p',q')` whenever `p' - q' = q - p`. If `finrank ℝ V = 2 * m` and `p, q ≤ m`, this is
-`(p', q') = (m - p, m - q)`. -/
+/-- *The type law for the conjugate Hodge star.* For a skew-adjoint endomorphism {lean}`J`, such as
+an orthogonal complex structure, $`\operatorname{barStar}` maps the {lean}`k`-vectors of type
+$`(p,q)` onto the {lean}`l`-vectors of type $`(p',q')` whenever $`p' - q' = q - p`. If
+$`\operatorname{finrank}(\mathbb{R}, V) = 2 \cdot m` and $`p, q \le m`, this is
+$`(p', q') = (m - p, m - q)`. -/
 theorem barHodgeStar_mem_typeSubmodule_iff {k l : ℕ} (hkl : k + l = finrank ℝ V)
     {J : V →ₗ[ℝ] V} (hJ : ∀ u w, ⟪J u, w⟫ = -⟪u, J w⟫) {p q p' q' : ℕ} (hpq : p + q = k)
     (hpq' : p' + q' = l) (h : q + q' = p' + p) {x : ℂ ⊗[ℝ] ⋀[ℝ]^k V} :

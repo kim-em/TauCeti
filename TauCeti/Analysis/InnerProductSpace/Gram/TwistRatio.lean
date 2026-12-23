@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import TauCeti.Analysis.Normed.Field.PowerModulus
 import TauCeti.Analysis.InnerProductSpace.Gram.ChainRatio
 
+set_option doc.verso true
+
 /-!
 # Gram determinant ratios with a common twist factor
 
@@ -19,10 +21,10 @@ chain and the single lifts. Taking ratios with respect to the trivial twist also
 normalizations that depend only on the lift index. The codomains of the lifts may depend on the
 twist, for instance when the level of the lifted forms depends on its conductor.
 
-The comparison is the one in `New.Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq`
-in [`New/Determinant/Chain/NormOfChain.lean` of lsernau/grh-lean][short-proof]. The reciprocal
-formula corresponds to `New.Data.exists_chainDeterminant_one_div_eq` in
-[`New/Determinant/Twist/LongForms.lean`][short-proof-inverse].
+The comparison is the one in the source's lemma on the positivity and ratio of chain determinants
+in [New/Determinant/Chain/NormOfChain.lean of lsernau/grh-lean][short-proof]. The reciprocal
+formula corresponds to the source's lemma giving the reciprocal of a chain determinant in
+[New/Determinant/Twist/LongForms.lean][short-proof-inverse].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/NormOfChain.lean
 [short-proof-inverse]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
@@ -56,10 +58,11 @@ variable {𝕜 U : Type*} [RCLike 𝕜]
 
 include hdim hdet hf hg ha hinj hmod hN hR₀
 
-/-- The ratio of the squared norm determinant of twist `i` to that of the reference twist `i₀`
-is the product of the single-lift ratios times `(N(i)^(e/2) * |R(i)|)^finrank 𝕜 U`, for one
-integer `e` independent of `i`. The modulus is normalized by `N i₀ = 1` and `|R i₀| = 1`.
-Only the reference chain needs to be injective; there is no nonvanishing assumption on `q`. -/
+/-- The ratio of the squared norm determinant of twist $`i` to that of the reference twist
+{lean}`i₀` is the product of the single-lift ratios times
+$`(N(i)^{e/2} \cdot |R(i)|)^{\operatorname{finrank}_{\Bbbk}(U)}`, for one integer $`e` independent
+of $`i`. The modulus is normalized by {lean}`N i₀ = 1` and {lean}`|R i₀| = 1`. Only the reference
+chain needs to be injective; there is no nonvanishing assumption on {lean}`q`. -/
 theorem exists_normDet_sq_div_eq_pow_mul_prod_of_hasNormUpToPower :
     ∃ e : ℤ, ∀ i, (f i).normDet ^ 2 / (f i₀).normDet ^ 2 =
       (((N i : ℕ) : ℝ) ^ ((e : ℝ) / 2) * |R i|) ^ finrank 𝕜 U *

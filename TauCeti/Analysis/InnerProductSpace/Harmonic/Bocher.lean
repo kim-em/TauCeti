@@ -15,50 +15,55 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Analysis.Normed.MulAction
 import TauCeti.Analysis.PDE.Harnack.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic functions on a punctured ball: spherical means and Harnack ratios
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` with an additive Haar
-measure `μ`, and let `u` be harmonic on the punctured ball `B_R(x₀) ∖ {x₀}`. This file proves the
-two lemmas on such functions that lead to Bôcher's theorem on isolated singularities of positive
-harmonic functions.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` with an additive Haar
+measure $`\mu`, and let $`u` be harmonic on the punctured ball $`B_R(x_0) \setminus \{x_0\}`. This
+file proves the two lemmas on such functions that lead to Bôcher's theorem on isolated singularities
+of positive harmonic functions.
 
-* **Spherical means.** For `n ≠ 2` the integral of `u` over the sphere of radius `s` about `x₀`,
-  against the surface measure `μ.toSphere` of the unit sphere `S`, has the form `α + β s ^ (2 - n)`
-  for `0 < s < R` (`InnerProductSpace.HarmonicOnNhd.exists_integral_toSphere_eq_add_mul_rpow`).
-* **Harnack ratios on spheres.** If `n ≥ 2`, there is `c > 0`, depending only on `E`, such that
-  every nonnegative harmonic `u` on `B_R(x₀) ∖ {x₀}` satisfies `c u(y) ≤ u(x)` whenever
-  `0 < ‖x - x₀‖ = ‖y - x₀‖ ≤ R / 2`
-  (`TauCeti.harnack_inequality_sphere_of_harmonicOnNhd_ball_sdiff_singleton`).
+* *Spherical means.* For $`n \ne 2` the integral of $`u` over the sphere of radius $`s` about
+  $`x_0`, against the surface measure {name (full := MeasureTheory.Measure.toSphere)}`toSphere`
+  of $`\mu` on the unit sphere $`S`, has the form $`\alpha + \beta s^{2 - n}` for $`0 < s < R`
+  ({forward}`InnerProductSpace.HarmonicOnNhd.exists_integral_toSphere_eq_add_mul_rpow`).
+* *Harnack ratios on spheres.* If $`n \ge 2`, there is $`c > 0`, depending only on $`E`, such that
+  every nonnegative harmonic $`u` on $`B_R(x_0) \setminus \{x_0\}` satisfies $`c u(y) \le u(x)`
+  whenever $`0 < \|x - x_0\| = \|y - x_0\| \le R / 2`
+  ({forward}`TauCeti.harnack_inequality_sphere_of_harmonicOnNhd_ball_sdiff_singleton`).
 
 ## The argument
 
-Let `x₀ = 0`; the general case follows by translation. The source differentiates the spherical mean
-in the radius; here no derivative in the radius is taken. A `C¹` vector field `V` that is divergence
-free on `B_R ∖ {0}` has the same flux `Φ_V(s) = s ^ (n - 1) ∫_{θ ∈ S} ⟪V (s θ), θ⟫` through all the
-spheres `‖x‖ = s`, `0 < s < R` (`TauCeti.flux_sphere_eq_of_trace_fderiv_eq_zero`).
-Apply this to the two fields of Green's second identity, `∇u` and
-`u ∇g - g ∇u` with `g(x) = ‖x‖ ^ (2 - n)`, which are divergence free because `Δu = 0` and
-`Δg = 0` away from the origin. With `F(s) = ∫_{θ ∈ S} u (s θ)`, the second flux is
-`(2 - n) F(s) - s ^ (2 - n) Φ_{∇u}(s)`; both fluxes are constant, so
-`F(s) = α + β s ^ (2 - n)`.
+Let $`x_0 = 0`; the general case follows by translation. The source differentiates the spherical
+mean in the radius; here no derivative in the radius is taken. A $`C^1` vector field $`V` that is
+divergence free on $`B_R \setminus \{0\}` has the same flux
+$`\Phi_V(s) = s^{n - 1} \int_{\theta \in S} \langle V(s \theta), \theta \rangle` through all the
+spheres $`\|x\| = s`, $`0 < s < R` ({name}`TauCeti.flux_sphere_eq_of_trace_fderiv_eq_zero`). Apply
+this to the two fields of Green's second identity, $`\nabla u` and $`u \nabla g - g \nabla u` with
+$`g(x) = \|x\|^{2 - n}`, which are divergence free because $`\Delta u = 0` and $`\Delta g = 0` away
+from the origin. With $`F(s) = \int_{\theta \in S} u(s \theta)`, the second flux is
+$`(2 - n) F(s) - s^{2 - n} \Phi_{\nabla u}(s)`; both fluxes are constant, so
+$`F(s) = \alpha + \beta s^{2 - n}`.
 
-For the Harnack ratio, Harnack's inequality on the compact sphere `‖x‖ = 1 / 2` inside the
-connected punctured unit ball (`IsCompact.harnack_inequality`) gives a constant `C` valid for all
-nonnegative harmonic functions; it applies to the functions `z ↦ u (x₀ + l z)`, `0 < l ≤ R`, which
-carries it to every sphere `‖x - x₀‖ = l / 2`.
+For the Harnack ratio, Harnack's inequality on the compact sphere $`\|x\| = 1 / 2` inside the
+connected punctured unit ball ({name}`IsCompact.harnack_inequality`) gives a constant $`C` valid for
+all nonnegative harmonic functions; it applies to the functions $`z \mapsto u(x_0 + l z)`,
+$`0 < l \le R`, which carries it to every sphere $`\|x - x_0\| = l / 2`.
 
 ## Main results
 
-* `InnerProductSpace.HarmonicOnNhd.exists_integral_toSphere_eq_add_mul_rpow`: the spherical
-  integrals of a function harmonic on a punctured ball are `α + β s ^ (2 - n)`.
-* `TauCeti.harnack_inequality_sphere_of_harmonicOnNhd_ball_sdiff_singleton`: Harnack's inequality
-  on the spheres about the puncture.
+* {forward}`InnerProductSpace.HarmonicOnNhd.exists_integral_toSphere_eq_add_mul_rpow`: the spherical
+  integrals of a function harmonic on a punctured ball are $`\alpha + \beta s^{2 - n}`.
+* {forward}`TauCeti.harnack_inequality_sphere_of_harmonicOnNhd_ball_sdiff_singleton`: Harnack's
+  inequality on the spheres about the puncture.
 
 ## References
 
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd edition, Springer GTM 137,
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd edition, Springer GTM 137,
   2001, Lemmas 3.10 and 3.11, pp. 51–52.
 -/
 
@@ -71,13 +76,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- The field `u ∇g - g ∇u` of Green's second identity for `g = ‖x‖ ^ (2 - n)`, written as
-`(2 - n) u(x) ‖x‖ ^ (-n) x - ‖x‖ ^ (2 - n) ∇u(x)`, where `n` is the dimension of `E`. -/
+/-- The field $`u \nabla g - g \nabla u` of Green's second identity for $`g = \|x\|^{2 - n}`,
+written as $`(2 - n) u(x) \|x\|^{-n} x - \|x\|^{2 - n} \nabla u(x)`, where $`n` is the dimension of
+{lean}`E`. -/
 private noncomputable def greenField (u : E → ℝ) (x : E) : E :=
   ((2 - finrank ℝ E : ℝ) * u x) • (‖x‖ ^ (-(finrank ℝ E : ℝ)) • x) -
     ‖x‖ ^ (2 - (finrank ℝ E : ℝ)) • ∇ u x
 
-/-- Away from the origin, the Green field of a `C²` function is `C¹`. -/
+/-- Away from the origin, the Green field of a $`C^2` function is $`C^1`. -/
 private theorem contDiffAt_greenField {u : E → ℝ} {x : E} (hx : x ≠ 0) (hu : ContDiffAt ℝ 2 u x) :
     ContDiffAt ℝ 1 (greenField u) x := by
   unfold greenField
@@ -85,8 +91,8 @@ private theorem contDiffAt_greenField {u : E → ℝ} {x : E} (hx : x ≠ 0) (hu
     ((contDiffAt_norm_rpow_of_ne _ hx).smul contDiffAt_id)).sub
       ((contDiffAt_norm_rpow_of_ne _ hx).smul (hu.gradient_right (m := 1) le_rfl))
 
-/-- The Green field of `u` is divergence free where `u` is `C²` with `Δu = 0`, away from the
-origin. -/
+/-- The Green field of {lean}`u` is divergence free where {lean}`u` is $`C^2` with $`\Delta u = 0`,
+away from the origin. -/
 private theorem trace_fderiv_greenField_eq_zero {u : E → ℝ} {x : E} (hx : x ≠ 0)
     (hu : ContDiffAt ℝ 2 u x) (hΔ : Δ u x = 0) :
     LinearMap.trace ℝ E (fderiv ℝ (greenField u) x : E →ₗ[ℝ] E) = 0 := by
@@ -121,10 +127,11 @@ private theorem trace_fderiv_greenField_eq_zero {u : E → ℝ} {x : E} (hx : x 
   rw [fderiv_fun_sub (hχ.fun_smul hφ) (hg.fun_smul hgu), ContinuousLinearMap.toLinearMap_sub,
     map_sub, h₁, h₂, sub_self]
 
-/-- **Harnack's inequality on the spheres about a puncture.** Let `E` have dimension at least `2`.
-There is a constant `c > 0`, depending only on `E`, such that for every centre `x₀` and radius `R`,
-every function `u` harmonic and nonnegative on `ball x₀ R \ {x₀}` satisfies `c u(y) ≤ u(x)`
-whenever `0 < ‖x - x₀‖ = ‖y - x₀‖` and `2 ‖x - x₀‖ ≤ R`. -/
+/-- *Harnack's inequality on the spheres about a puncture.* Let {lean}`E` have dimension at least
+$`2`. There is a constant $`c > 0`, depending only on {lean}`E`, such that for every centre $`x_0`
+and radius $`R`, every function $`u` harmonic and nonnegative on
+$`\operatorname{ball}(x_0, R) \setminus \{x_0\}` satisfies $`c u(y) \le u(x)` whenever
+$`0 < \|x - x_0\| = \|y - x_0\|` and $`2 \|x - x_0\| \le R`. -/
 theorem harnack_inequality_sphere_of_harmonicOnNhd_ball_sdiff_singleton (hE : 1 < finrank ℝ E) :
     ∃ c > 0, ∀ {x₀ : E} {R : ℝ} {u : E → ℝ}, HarmonicOnNhd u (ball x₀ R \ {x₀}) →
       (∀ z ∈ ball x₀ R \ {x₀}, 0 ≤ u z) →
@@ -158,12 +165,14 @@ theorem harnack_inequality_sphere_of_harmonicOnNhd_ball_sdiff_singleton (hE : 1 
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- The flux `s ^ (n - 1) ∫_{θ ∈ S} ⟪V (s θ), θ⟫ dμ.toSphere` of the field `V` through the sphere
-of radius `s` about the origin, where `n` is the dimension of `E` and `S` is the unit sphere. -/
+/-- The flux $`s^{n - 1} \int_{\theta \in S} \langle V(s \theta), \theta \rangle`, integrated
+against {lean}`μ.toSphere`, of the field {lean}`V` through the sphere of radius {lean}`s` about the
+origin, where $`n` is the dimension of {lean}`E` and $`S` is the unit sphere. -/
 private noncomputable def sphereFlux (μ : Measure E) (V : E → E) (s : ℝ) : ℝ :=
   s ^ (finrank ℝ E - 1) * ∫ θ : sphere (0 : E) 1, ⟪V (s • (θ : E)), θ⟫ ∂μ.toSphere
 
-/-- `TauCeti.flux_sphere_eq_of_trace_fderiv_eq_zero` at the origin, in terms of `sphereFlux`. -/
+/-- {name}`TauCeti.flux_sphere_eq_of_trace_fderiv_eq_zero` at the origin, in terms of
+{name}`sphereFlux`. -/
 private theorem sphereFlux_eq_of_trace_fderiv_eq_zero {R : ℝ} {V : E → E}
     (hV : ∀ x ∈ ball (0 : E) R \ {0}, ContDiffAt ℝ 1 V x)
     (hdiv : ∀ x ∈ ball (0 : E) R \ {0}, LinearMap.trace ℝ E (fderiv ℝ V x : E →ₗ[ℝ] E) = 0)
@@ -171,8 +180,8 @@ private theorem sphereFlux_eq_of_trace_fderiv_eq_zero {R : ℝ} {V : E → E}
   simpa only [sphereFlux, zero_add] using
     flux_sphere_eq_of_trace_fderiv_eq_zero (μ := μ) 0 hV hdiv hs ht
 
-/-- The flux of the Green field of `u` through the sphere of radius `s > 0` is `(2 - n)` times the
-spherical integral of `u` minus `s ^ (2 - n)` times the flux of `∇u`. -/
+/-- The flux of the Green field of {lean}`u` through the sphere of radius $`s > 0` is $`(2 - n)`
+times the spherical integral of {lean}`u` minus $`s^{2 - n}` times the flux of $`\nabla u`. -/
 private theorem sphereFlux_greenField [Nontrivial E] {u : E → ℝ} {s : ℝ} (hs : 0 < s)
     (hu : ∀ θ : sphere (0 : E) 1, ContinuousAt u (s • (θ : E)))
     (hgu : ∀ θ : sphere (0 : E) 1, ContinuousAt (∇ u) (s • (θ : E))) :
@@ -199,7 +208,9 @@ private theorem sphereFlux_greenField [Nontrivial E] {u : E → ℝ} {s : ℝ} (
   linear_combination (2 - finrank ℝ E : ℝ) *
     (∫ θ : sphere (0 : E) 1, u (s • (θ : E)) ∂μ.toSphere) * hs1
 
-/-- The case `x₀ = 0` of `exists_integral_toSphere_eq_add_mul_rpow`. -/
+/-- The case $`x_0 = 0` of
+{forward (full := InnerProductSpace.HarmonicOnNhd.exists_integral_toSphere_eq_add_mul_rpow)}`exists_integral_toSphere_eq_add_mul_rpow`.
+-/
 private theorem exists_integral_toSphere_eq_add_mul_rpow_zero (hn : finrank ℝ E ≠ 2)
     {u : E → ℝ} {R : ℝ} (hu : HarmonicOnNhd u (ball (0 : E) R \ {0})) :
     ∃ α β : ℝ, ∀ s ∈ Ioo 0 R,
@@ -234,10 +245,11 @@ private theorem exists_integral_toSphere_eq_add_mul_rpow_zero (hn : finrank ℝ 
   field_simp
   linear_combination -h
 
-/-- **Spherical integrals on a punctured ball.** Let `E` have dimension `n ≠ 2`. If `u` is harmonic
-on `ball x₀ R \ {x₀}`, there are reals `α`, `β` with
-`∫_{θ ∈ S} u (x₀ + s θ) dμ.toSphere = α + β s ^ (2 - n)` for every `0 < s < R`, where `S` is the
-unit sphere with the surface measure `μ.toSphere`. -/
+/-- *Spherical integrals on a punctured ball.* Let {lean}`E` have dimension $`n \ne 2`. If {lean}`u`
+is harmonic on {lean}`ball x₀ R \ {x₀}`, there are reals $`\alpha`, $`\beta` with
+$`\int_{\theta \in S} u(x_0 + s \theta) = \alpha + \beta s^{2 - n}` (integrating against
+{lean}`μ.toSphere`) for every $`0 < s < R`, where $`S` is the unit sphere with the surface measure
+{lean}`μ.toSphere`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.exists_integral_toSphere_eq_add_mul_rpow
     (hn : finrank ℝ E ≠ 2) {u : E → ℝ} {x₀ : E} {R : ℝ}
     (hu : HarmonicOnNhd u (ball x₀ R \ {x₀})) :

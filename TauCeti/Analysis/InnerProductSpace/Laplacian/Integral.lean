@@ -15,33 +15,39 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability and integration of Laplacians
 
 The Laplacian of a compactly supported twice continuously differentiable function has integral
-zero. More generally, an integrable `C²` scalar function whose Laplacian is bounded below by an
+zero. More generally, an integrable $`C^2` scalar function whose Laplacian is bounded below by an
 integrable function has an integrable Laplacian. Dilated cutoffs turn the one-sided
-bound into a global mass bound. The Laplacian of an integrable `C²` function, when integrable,
+bound into a global mass bound. The Laplacian of an integrable $`C^2` function, when integrable,
 has integral zero.
 These statements allow integrated Bochner estimates without
 assuming derivative decay at infinity.
 
-Green's first identity `∫ ⟪∇u, ∇v⟫ = -∫ v Δu` holds for a compactly supported `C¹` function `v`
-and a function `u` that is `C²` near the support of `v`, with no condition on `u` at infinity. So
-does its form for a continuous bilinear pairing `B` of vector-valued maps,
-`∫ B (Δ u) v = -∫ ∑ᵢ B (∂ᵢ u) (∂ᵢ v)`.
+Green's first identity $`\int \langle \nabla u, \nabla v \rangle = -\int v \, \Delta u` holds for a
+compactly supported $`C^1` function $`v` and a function $`u` that is $`C^2` near the support of
+$`v`, with no condition on $`u` at infinity. So does its form for a continuous bilinear pairing $`B`
+of vector-valued maps, $`\int B(\Delta u, v) = -\int \sum_i B(\partial_i u, \partial_i v)`.
 
-For a `C²` function `0 < g ≤ 1` with `1 - g`, `log g` and `Δ log g` integrable, the identity
-`Δ g = g Δ log g + ‖∇g‖² / g` and the vanishing of `∫ Δ g` and `∫ Δ log g` give Green's identity
-for `log g`: the energy density `‖∇g‖² / g` is integrable
-(`TauCeti.integrable_norm_gradient_sq_div`) and `∫ ‖∇g‖² / g = ∫ (1 - g) Δ log g`
-(`TauCeti.integral_norm_gradient_sq_div_eq`).
+For a $`C^2` function $`0 < g \le 1` with $`1 - g`, $`\log g` and $`\Delta \log g` integrable, the
+identity $`\Delta g = g \, \Delta \log g + \|\nabla g\|^2 / g` and the vanishing of $`\int \Delta g`
+and $`\int \Delta \log g` give Green's identity for $`\log g`: the energy density
+$`\|\nabla g\|^2 / g` is integrable ({forward}`TauCeti.integrable_norm_gradient_sq_div`) and
+$`\int \|\nabla g\|^2 / g = \int (1 - g) \, \Delta \log g`
+({forward}`TauCeti.integral_norm_gradient_sq_div_eq`).
 
 The file also provides compactly supported integration-by-parts identities for divergences and
-Laplacians: `TauCeti.integral_mul_finrank_add_inner_gradient` for `∇·(x u)`,
-`TauCeti.integral_mul_inner_gradient_eq_neg_integral_mul` for `p ⟪∇h, ∇f⟫`, and
-`TauCeti.integral_mul_laplacian_sub_mul_laplacian` for `f (h Δp - p Δh)`.
+Laplacians: {forward}`TauCeti.integral_mul_finrank_add_inner_gradient` for $`\nabla\cdot(x u)`,
+{forward}`TauCeti.integral_mul_inner_gradient_eq_neg_integral_mul` for
+$`p \, \langle \nabla h, \nabla f \rangle`, and
+{forward}`TauCeti.integral_mul_laplacian_sub_mul_laplacian` for
+$`f \, (h \, \Delta p - p \, \Delta h)`.
 -/
 
 public section
@@ -56,10 +62,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {f : E → F}
 
-/-- **Green's first identity for a bilinear pairing.** For a continuous bilinear map `B`, an
-orthonormal basis `b`, a compactly supported `C¹` map `v` and a map `u` that is `C²` at every
-point of the support of `v`, `∫ B (Δ u) v = -∫ ∑ᵢ B (∂_{bᵢ} u) (∂_{bᵢ} v)`. Nothing is assumed
-about `u` away from the support of `v`. -/
+/-- *Green's first identity for a bilinear pairing.* For a continuous bilinear map {lean}`B`, an
+orthonormal basis {lean}`b`, a compactly supported $`C^1` map {lean}`v` and a map {lean}`u` that is
+$`C^2` at every point of the support of {lean}`v`,
+$`\int B(\Delta u, v) = -\int \sum_i B(\partial_{b_i} u, \partial_{b_i} v)`. Nothing is assumed
+about {lean}`u` away from the support of {lean}`v`. -/
 theorem integral_bilinear_laplacian_eq_neg_integral_sum_fderiv {V W ι : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
     [Fintype ι] (b : OrthonormalBasis ι ℝ E) (B : F →L[ℝ] V →L[ℝ] W) {u : E → F} {v : E → V}
@@ -94,10 +101,11 @@ theorem integral_bilinear_laplacian_eq_neg_integral_sum_fderiv {V W ι : Type*}
   rw [integral_bilinear_fderiv_apply_eq_neg_integral_fderiv_fderiv_apply B
     (fun x _ ↦ hu₁.contDiffAt) hv hvc (b i) (b i), neg_neg]
 
-/-- **Green's first identity against a compactly supported function.** For a compactly supported
-`C¹` function `v` and a function `u` that is `C²` at every point of the support of `v`,
-`∫ ⟪∇u, ∇v⟫ = -∫ v Δu`. No integrability or decay of `u` is needed, and nothing is assumed about
-`u` away from the support of `v`. -/
+/-- *Green's first identity against a compactly supported function.* For a compactly supported
+$`C^1` function {lean}`v` and a function {lean}`u` that is $`C^2` at every point of the support of
+{lean}`v`, $`\int \langle \nabla u, \nabla v \rangle = -\int v \, \Delta u`. No integrability or
+decay of {lean}`u` is needed, and nothing is assumed about {lean}`u` away from the support of
+{lean}`v`. -/
 theorem integral_inner_gradient_eq_neg_integral_mul_laplacian {u v : E → ℝ}
     (hu : ∀ x ∈ tsupport v, ContDiffAt ℝ 2 u x) (hv : ContDiff ℝ 1 v) (hvc : HasCompactSupport v) :
     ∫ x, ⟪∇ u x, ∇ v x⟫_ℝ ∂μ = -∫ x, v x * Δ u x ∂μ := by
@@ -125,9 +133,10 @@ private theorem integral_eq_neg_integral_of_eq_sum {α ι : Type*} [MeasurableSp
     ← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun i _ ↦ h i
 
-/-- **Integration by parts for the radial divergence `d u + ⟪x, ∇ u⟫`.** For a compactly supported
-`C¹` function `f` and a function `u` that is `C¹` at every point of `tsupport f`,
-`∫ f (d u + ⟪x, ∇ u⟫) = -∫ ⟪x, ∇ f⟫ u`. -/
+/-- *Integration by parts for the radial divergence $`d \, u + \langle x, \nabla u \rangle`.* For a
+compactly supported $`C^1` function {lean}`f` and a function {lean}`u` that is $`C^1` at every point
+of {lean}`tsupport f`,
+$`\int f \, (d \, u + \langle x, \nabla u \rangle) = -\int \langle x, \nabla f \rangle \, u`. -/
 theorem integral_mul_finrank_add_inner_gradient {f u : E → ℝ}
     (hu : ∀ x ∈ tsupport f, ContDiffAt ℝ 1 u x) (hf : ContDiff ℝ 1 f)
     (hfc : HasCompactSupport f) :
@@ -202,9 +211,11 @@ private theorem integral_mul_fderiv_add_eq_neg_coord {f p₁ h : E → ℝ}
     simp [(hf.contDiffAt.hasFDerivAt_fderiv_apply le_rfl v).fderiv]
   simp [hd.fderiv, h2, mul_comm]
 
-/-- **Integration by parts for `p ⟪∇ h, ∇ f⟫` against a compactly supported `C²` test
-function.** For `p` and `h` that are `C¹` near `tsupport f`,
-`∫ p ⟪∇ h, ∇ f⟫ = -∫ h (⟪∇ p, ∇ f⟫ + p Δ f)`. -/
+/-- *Integration by parts for $`p \, \langle \nabla h, \nabla f \rangle` against a compactly
+supported $`C^2` test function.* For {lean}`p` and {lean}`h` that are $`C^1` near
+{lean}`tsupport f`,
+$`\int p \, \langle \nabla h, \nabla f \rangle = -\int h \, (\langle \nabla p, \nabla f \rangle + p \, \Delta f)`.
+-/
 theorem integral_mul_inner_gradient_eq_neg_integral_mul {f p h : E → ℝ}
     (hp : ∀ x ∈ tsupport f, ContDiffAt ℝ 1 p x) (hh : ∀ x ∈ tsupport f, ContDiffAt ℝ 1 h x)
     (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f) :
@@ -310,9 +321,11 @@ private theorem integral_mul_inner_sub_mul_inner {f p₁ h₁ p h : E → ℝ}
     ← neg_sub (∫ x, f x * h₁ x * Δ p₁ x ∂μ), ← integral_sub hint₃ hint₄]
   simp_rw [hrhs]
 
-/-- **Integration by parts for the antisymmetric commutator `f (Δ p * h - p * Δ h)`.**
-For `p` and `h` that are `C²` near `tsupport f` and a compactly supported `C²` test function `f`,
-`∫ f (Δ p * h - p * Δ h) = -2 * ∫ h ⟪∇ p, ∇ f⟫ - ∫ h p Δ f`. -/
+/-- *Integration by parts for the antisymmetric commutator
+$`f(\Delta(p) \cdot h - p \cdot \Delta(h))`.* For {lean}`p` and {lean}`h` that are $`C^2` near
+{lean}`tsupport f` and a compactly supported $`C^2` test function {lean}`f`,
+$`\int f \, (\Delta p \cdot h - p \cdot \Delta h) = -2 \int h \, \langle \nabla p, \nabla f \rangle - \int h \, p \, \Delta f`.
+-/
 theorem integral_mul_laplacian_sub_mul_laplacian {f p h : E → ℝ}
     (hp : ∀ x ∈ tsupport f, ContDiffAt ℝ 2 p x) (hh : ∀ x ∈ tsupport f, ContDiffAt ℝ 2 h x)
     (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f) :
@@ -351,15 +364,16 @@ theorem integral_mul_laplacian_sub_mul_laplacian {f p h : E → ℝ}
     simpa only [mul_add, mul_assoc] using integral_add hintA hintC
   linarith
 
-/-- On a ball, the Laplacian of a `C²` function plus an integrable function is integrable. -/
+/-- On a ball, the Laplacian of a $`C^2` function plus an integrable function is integrable. -/
 private theorem integrableOn_laplacian_add_ball {f g : E → ℝ} (hf : ContDiff ℝ 2 f)
     (hgi : Integrable g μ) (r : ℝ) : IntegrableOn (fun x ↦ Δ f x + g x) (ball 0 r) μ :=
   ((hf.continuous_laplacian.continuousOn.integrableOn_compact
     (isCompact_closedBall 0 r)).mono_set ball_subset_closedBall).add hgi.integrableOn
 
-/-- The mass of `Δ f + g` on a ball is bounded using a cutoff `χ` that is `1` on the ball and
-whose Laplacian is at most `C / R ^ 2`, when `Δ f + g` is nonnegative: both derivatives move to
-the cutoff by Green's identity, so no first-derivative integrability is needed. -/
+/-- The mass of {lean}`Δ f + g` on a ball is bounded using a cutoff {lean}`χ` that is $`1` on the
+ball and whose Laplacian is at most $`C / R^2`, when {lean}`Δ f + g` is nonnegative: both
+derivatives move to the cutoff by Green's identity, so no first-derivative integrability is needed.
+-/
 private theorem integral_ball_laplacian_add_le {f g χ : E → ℝ} {C R : ℝ}
     (hf : ContDiff ℝ 2 f) (hfi : Integrable f μ) (hgi : Integrable g μ)
     (hle : ∀ x, -g x ≤ Δ f x) (hC0 : 0 ≤ C) (hR : 1 ≤ R) (hχ : ContDiff ℝ ∞ χ)
@@ -414,7 +428,7 @@ private theorem integral_ball_laplacian_add_le {f g χ : E → ℝ} {C R : ℝ}
         exact mul_le_of_le_one_left (abs_nonneg _) (hχrange x).2)
     _ = _ := by rw [integral_const_mul]
 
-/-- An integrable `C²` function with an integrable lower bound on its Laplacian has
+/-- An integrable $`C^2` function with an integrable lower bound on its Laplacian has
 an integrable Laplacian. No bounds on its first derivatives at infinity are required. -/
 theorem integrable_laplacian_of_integrable_of_le {f g : E → ℝ} (hf : ContDiff ℝ 2 f)
     (hfi : Integrable f μ) (hgi : Integrable g μ)
@@ -438,9 +452,10 @@ theorem integrable_laplacian_of_integrable_of_le {f g : E → ℝ} (hf : ContDif
       (by simp) hχ hχc hχ1 hΔ hχrange
   simpa only [Pi.sub_def, add_sub_cancel_right] using hki.sub hgi
 
-/-- If `f` is an integrable `C²` function and `Δ f` is integrable, then `∫ Δ f = 0`; no decay
-of the first derivatives of `f` at infinity is assumed. The statement omits the integrability of
-`Δ f` because the Bochner integral of a non-integrable function is `0` anyway. -/
+/-- If {lean}`f` is an integrable $`C^2` function and {lean}`Δ f` is integrable, then
+{lean}`∫ x, Δ f x ∂μ = 0`; no decay of the first derivatives of {lean}`f` at infinity is assumed.
+The statement omits the integrability of {lean}`Δ f` because the Bochner integral of a
+non-integrable function is $`0` anyway. -/
 theorem integral_laplacian_eq_zero_of_integrable (hf : ContDiff ℝ 2 f)
     (hfi : Integrable f μ) : ∫ x, Δ f x ∂μ = 0 := by
   by_cases hΔ : Integrable (Δ f) μ
@@ -477,13 +492,13 @@ theorem integral_laplacian_eq_zero_of_integrable (hf : ContDiff ℝ 2 f)
       (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
   exact tendsto_nhds_unique h₁ h₂
 
-/-- The integral of the Laplacian of a compactly supported `C²` function vanishes. -/
+/-- The integral of the Laplacian of a compactly supported $`C^2` function vanishes. -/
 theorem integral_laplacian_eq_zero_of_hasCompactSupport (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) : ∫ x, Δ f x ∂μ = 0 :=
   integral_laplacian_eq_zero_of_integrable hf (hf.continuous.integrable_of_hasCompactSupport hc)
 
-/-- The common computation behind `TauCeti.integrable_norm_gradient_sq_div` and
-`TauCeti.integral_norm_gradient_sq_div_eq`. -/
+/-- The common computation behind {forward}`TauCeti.integrable_norm_gradient_sq_div` and
+{forward}`TauCeti.integral_norm_gradient_sq_div_eq`. -/
 private theorem integrable_and_integral_norm_gradient_sq_div_eq {g : E → ℝ}
     (hg : ContDiff ℝ 2 g) (hg₀ : ∀ x, 0 < g x) (hg₁ : ∀ x, g x ≤ 1)
     (hgi : Integrable (fun x ↦ 1 - g x) μ) (hwi : Integrable (fun x ↦ Real.log (g x)) μ)
@@ -529,10 +544,11 @@ private theorem integrable_and_integral_norm_gradient_sq_div_eq {g : E → ℝ}
       Δ (fun y ↦ Real.log (g y)) x - Δ (fun y ↦ Real.log (g y)) x * g x)),
     integral_sub hΔwi hgΔwi, h₁]
 
-/-- **The energy density of `log g` is integrable.** For a `C²` function `0 < g ≤ 1` such that
-`1 - g`, `log g` and `Δ log g` are integrable, `‖∇g‖² / g = g ‖∇ log g‖²` is integrable. Since
-`Δ g = g Δ log g + ‖∇g‖² / g ≥ -|Δ log g|`, this follows from
-`TauCeti.integrable_laplacian_of_integrable_of_le`, with no decay of the derivatives at
+/-- *The energy density of $`\log g` is integrable.* For a $`C^2` function $`0 < g \le 1` such that
+$`1 - g`, $`\log g` and $`\Delta \log g` are integrable,
+$`\|\nabla g\|^2 / g = g \, \|\nabla \log g\|^2` is integrable. Since
+$`\Delta g = g \, \Delta \log g + \|\nabla g\|^2 / g \ge -|\Delta \log g|`, this follows from
+{name}`TauCeti.integrable_laplacian_of_integrable_of_le`, with no decay of the derivatives at
 infinity. -/
 theorem integrable_norm_gradient_sq_div {g : E → ℝ}
     (hg : ContDiff ℝ 2 g) (hg₀ : ∀ x, 0 < g x) (hg₁ : ∀ x, g x ≤ 1)
@@ -541,11 +557,12 @@ theorem integrable_norm_gradient_sq_div {g : E → ℝ}
     Integrable (fun x ↦ ‖∇ g x‖ ^ 2 / g x) μ :=
   (integrable_and_integral_norm_gradient_sq_div_eq hg hg₀ hg₁ hgi hwi hΔwi).1
 
-/-- **Green's identity for `log g`.** For a `C²` function `0 < g ≤ 1` such that `1 - g`, `log g`
-and `Δ log g` are integrable, `∫ ‖∇g‖² / g = ∫ (1 - g) Δ log g`. Since
-`Δ g = g Δ log g + ‖∇g‖² / g`, this follows from `∫ Δ g = 0` and `∫ Δ log g = 0`
-(`TauCeti.integral_laplacian_eq_zero_of_integrable`), with no decay of the derivatives at
-infinity. -/
+/-- *Green's identity for $`\log g`.* For a $`C^2` function $`0 < g \le 1` such that $`1 - g`,
+$`\log g` and $`\Delta \log g` are integrable,
+$`\int \|\nabla g\|^2 / g = \int (1 - g) \, \Delta \log g`. Since
+$`\Delta g = g \, \Delta \log g + \|\nabla g\|^2 / g`, this follows from $`\int \Delta g = 0` and
+$`\int \Delta \log g = 0` ({name}`TauCeti.integral_laplacian_eq_zero_of_integrable`), with no decay
+of the derivatives at infinity. -/
 theorem integral_norm_gradient_sq_div_eq {g : E → ℝ}
     (hg : ContDiff ℝ 2 g) (hg₀ : ∀ x, 0 < g x) (hg₁ : ∀ x, g x ≤ 1)
     (hgi : Integrable (fun x ↦ 1 - g x) μ) (hwi : Integrable (fun x ↦ Real.log (g x)) μ)

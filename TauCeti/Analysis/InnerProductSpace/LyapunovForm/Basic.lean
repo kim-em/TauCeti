@@ -8,63 +8,72 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.InnerProductSpace.Symmetric.Basic
 import TauCeti.Analysis.InnerProductSpace.Coercive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lyapunov forms of bounded operators
 
-A bounded operator `A` on a real inner product space *has a Lyapunov form* if there are a symmetric
-operator `S` and a constant `c > 0` with
+A bounded operator $`A` on a real inner product space _has a Lyapunov form_ if there are a symmetric
+operator $`S` and a constant $`c > 0` with
 
-`c ‖v‖² ≤ ⟪S (A v), v⟫` for every `v`.
+$`c \|v\|^2 \le \langle S(A(v)), v \rangle` for every $`v`.
 
-For matrices this is the Lyapunov inequality `S A + Aᵀ S ≥ 2c > 0`. The quadratic form
-`q(v) = ⟪S v, v⟫` then decreases at rate at least `2c ‖v‖²` along every solution of `v' = -A v`,
-and this monotonicity is what turns the condition into coercive estimates for the first-order
-operator `d/ds + A` on the line. No symmetry of `A` is required, and `S` may be indefinite. A
-symmetric operator with `α ‖v‖ ≤ ‖A v‖` has the Lyapunov form `S = A` with `c = α²`.
+For matrices this is the Lyapunov inequality $`S A + A^T S \ge 2c > 0`. The quadratic form
+$`q(v) = \langle S(v), v \rangle` then decreases at rate at least $`2c \|v\|^2` along every solution
+of $`v' = -A v`, and this monotonicity is what turns the condition into coercive estimates for the
+first-order operator $`d/ds + A` on the line. No symmetry of $`A` is required, and $`S` may be
+indefinite. A symmetric operator with $`\alpha \|v\| \le \|A v\|` has the Lyapunov form $`S = A`
+with $`c = \alpha^2`.
 
-In finite dimensions, the inertia theorem of Ostrowski and Schneider identifies the operators with
-a Lyapunov form as the hyperbolic ones, those without eigenvalues on the imaginary axis. This file
+In finite dimensions, the inertia theorem of Ostrowski and Schneider identifies the operators with a
+Lyapunov form as the hyperbolic ones, those without eigenvalues on the imaginary axis. This file
 proves the easy half: an operator with a Lyapunov form has no purely imaginary eigenvalue
-(`ContinuousLinearMap.HasLyapunovForm.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`). The converse
-is `ContinuousLinearMap.hasLyapunovForm_iff_forall_eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`
-in `TauCeti.Analysis.InnerProductSpace.LyapunovForm.Hyperbolic`.
+({forward}`ContinuousLinearMap.HasLyapunovForm.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`). The
+converse is
+{name (scope := "TauCeti.Analysis.InnerProductSpace.LyapunovForm.Hyperbolic")}`ContinuousLinearMap.hasLyapunovForm_iff_forall_eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`
+in {module -checked}`TauCeti.Analysis.InnerProductSpace.LyapunovForm.Hyperbolic`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.HasLyapunovForm`: `A` has a Lyapunov form, unfolded by
-  `ContinuousLinearMap.hasLyapunovForm_iff`.
-* `ContinuousLinearMap.isSymmetric_neg_and_forall_le_inner_neg_apply_neg_apply`: `-S` is a
-  Lyapunov form of `-A` whenever `S` is one of `A`, with the same constant;
-  `ContinuousLinearMap.HasLyapunovForm.neg` is the corresponding statement for `HasLyapunovForm`.
-* `ContinuousLinearMap.hasLyapunovForm_of_isSymmetric`: a symmetric operator bounded below has a
-  Lyapunov form; `ContinuousLinearMap.hasLyapunovForm_of_tendsto_of_isSymmetric` applies this to a
-  limit of symmetric operators, and `ContinuousLinearMap.hasLyapunovForm_sub_smul_id_of_isSymmetric`
-  to its shifts `A - c • id` with `|c|` below the bound.
-* `ContinuousLinearMap.hasLyapunovForm_comp_of_isSymmetric`: more generally `S = H` is a Lyapunov
-  form of `K ∘ H` when `K` has a coercive quadratic form and `H` is symmetric and bounded below,
-  with the inequality itself in `ContinuousLinearMap.mul_sq_mul_norm_sq_le_inner_apply_comp_apply`.
-* `ContinuousLinearMap.HasLyapunovForm.exists_eventually_nhds`: one Lyapunov form serves every
-  operator close enough to `A`; `ContinuousLinearMap.isOpen_setOf_hasLyapunovForm` is the
-  corresponding openness statement.
-* `ContinuousLinearMap.mul_norm_le_opNorm_mul_norm_apply_of_forall_le_inner`: a symmetric Lyapunov
-  form `S` of `A` satisfies `c ‖v‖ ≤ ‖A‖ ‖S v‖`, so it is bounded below
-  (`ContinuousLinearMap.exists_pos_forall_mul_norm_le_norm_apply_of_forall_le_inner`).
-* `ContinuousLinearMap.hasLyapunovForm_one_sub_smul_add_smul`: a symmetric Lyapunov form `S` of
-  `A` is a Lyapunov form of every `(1 - t) A + t S` with `0 ≤ t ≤ 1`, which joins `A` to the
-  bounded-below symmetric operator `S` through operators with Lyapunov forms.
-* `ContinuousLinearMap.HasLyapunovForm.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`: `A` has no
-  purely imaginary eigenvalue, and in particular is injective.
-* `ContinuousLinearMap.HasLyapunovForm.neg_adjoint`: in finite dimensions, `-A†` has a Lyapunov
-  form whenever `A` does. The formal adjoint of `d/ds + A` is `-d/ds + A†`; multiplying it by `-1`
-  gives `d/ds - A†`, whose coefficient is `-A†`.
-* `ContinuousLinearMap.HasLyapunovForm.adjoint`: in finite dimensions, `A†` has a Lyapunov form.
+* {forward}`ContinuousLinearMap.HasLyapunovForm`: $`A` has a Lyapunov form, unfolded by
+  {forward}`ContinuousLinearMap.hasLyapunovForm_iff`.
+* {forward}`ContinuousLinearMap.isSymmetric_neg_and_forall_le_inner_neg_apply_neg_apply`: $`-S` is a
+  Lyapunov form of $`-A` whenever $`S` is one of $`A`, with the same constant;
+  {forward}`ContinuousLinearMap.HasLyapunovForm.neg` is the corresponding statement for
+  {forward (full := ContinuousLinearMap.HasLyapunovForm)}`HasLyapunovForm`.
+* {forward}`ContinuousLinearMap.hasLyapunovForm_of_isSymmetric`: a symmetric operator bounded below
+  has a Lyapunov form; {forward}`ContinuousLinearMap.hasLyapunovForm_of_tendsto_of_isSymmetric`
+  applies this to a limit of symmetric operators, and
+  {forward}`ContinuousLinearMap.hasLyapunovForm_sub_smul_id_of_isSymmetric` to its shifts
+  $`A - c \cdot id` with $`|c|` below the bound.
+* {forward}`ContinuousLinearMap.hasLyapunovForm_comp_of_isSymmetric`: more generally $`S = H` is a
+  Lyapunov form of $`K \circ H` when $`K` has a coercive quadratic form and $`H` is symmetric and
+  bounded below, with the inequality itself in
+  {forward}`ContinuousLinearMap.mul_sq_mul_norm_sq_le_inner_apply_comp_apply`.
+* {forward}`ContinuousLinearMap.HasLyapunovForm.exists_eventually_nhds`: one Lyapunov form serves
+  every operator close enough to $`A`; {forward}`ContinuousLinearMap.isOpen_setOf_hasLyapunovForm`
+  is the corresponding openness statement.
+* {forward}`ContinuousLinearMap.mul_norm_le_opNorm_mul_norm_apply_of_forall_le_inner`: a symmetric
+  Lyapunov form $`S` of $`A` satisfies $`c \|v\| \le \|A\| \|S v\|`, so it is bounded below
+  ({forward}`ContinuousLinearMap.exists_pos_forall_mul_norm_le_norm_apply_of_forall_le_inner`).
+* {forward}`ContinuousLinearMap.hasLyapunovForm_one_sub_smul_add_smul`: a symmetric Lyapunov form
+  $`S` of $`A` is a Lyapunov form of every $`(1 - t) A + t S` with $`0 \le t \le 1`, which joins
+  $`A` to the bounded-below symmetric operator $`S` through operators with Lyapunov forms.
+* {forward}`ContinuousLinearMap.HasLyapunovForm.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`: $`A`
+  has no purely imaginary eigenvalue, and in particular is injective.
+* {forward}`ContinuousLinearMap.HasLyapunovForm.neg_adjoint`: in finite dimensions, $`-A^\dagger`
+  has a Lyapunov form whenever $`A` does. The formal adjoint of $`d/ds + A` is $`-d/ds + A^\dagger`;
+  multiplying it by $`-1` gives $`d/ds - A^\dagger`, whose coefficient is $`-A^\dagger`.
+* {forward}`ContinuousLinearMap.HasLyapunovForm.adjoint`: in finite dimensions, $`A^\dagger` has a
+  Lyapunov form.
 
 ## References
 
-* A. Ostrowski and H. Schneider, *Some theorems on the inertia of general matrices*, J. Math. Anal.
-  Appl. **4** (1962), 72–84.
-* R. A. Horn and C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press, 1991,
+* A. Ostrowski and H. Schneider, _Some theorems on the inertia of general matrices_, J. Math. Anal.
+  Appl. *4* (1962), 72–84.
+* R. A. Horn and C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press, 1991,
   §2.4 (the inertia theorem).
 -/
 
@@ -77,19 +86,20 @@ namespace ContinuousLinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {A : E →L[ℝ] E}
 
-/-- A bounded operator `A` has a *Lyapunov form* if there are a symmetric operator `S` and a
-constant `c > 0` with `c ‖v‖² ≤ ⟪S (A v), v⟫` for every `v`: the matrix inequality
-`S A + Aᵀ S ≥ 2c`. In finite dimensions this characterizes hyperbolic operators. -/
+/-- A bounded operator {lean}`A` has a _Lyapunov form_ if there are a symmetric operator $`S` and a
+constant $`c > 0` with $`c \|v\|^2 \le \langle S(A(v)), v \rangle` for every $`v`: the matrix
+inequality $`S A + A^T S \ge 2c`. In finite dimensions this characterizes hyperbolic operators. -/
 def HasLyapunovForm (A : E →L[ℝ] E) : Prop :=
   ∃ S : E →L[ℝ] E, (S : E →ₗ[ℝ] E).IsSymmetric ∧ ∃ c > 0, ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ
 
-/-- Unfolding `ContinuousLinearMap.HasLyapunovForm`. -/
+/-- Unfolding {name}`ContinuousLinearMap.HasLyapunovForm`. -/
 theorem hasLyapunovForm_iff : A.HasLyapunovForm ↔
     ∃ S : E →L[ℝ] E, (S : E →ₗ[ℝ] E).IsSymmetric ∧ ∃ c > 0, ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ :=
   Iff.rfl
 
-/-- **Negating a Lyapunov form.** If `S` is a Lyapunov form of `A` with constant `c`, then `-S`
-is one of `-A` with the same constant. Along the flow of `A` this reverses time. -/
+/-- *Negating a Lyapunov form.* If {lean}`S` is a Lyapunov form of {lean}`A` with constant
+{lean}`c`, then $`-S` is one of $`-A` with the same constant. Along the flow of {lean}`A` this
+reverses time. -/
 theorem isSymmetric_neg_and_forall_le_inner_neg_apply_neg_apply {S : E →L[ℝ] E} {c : ℝ}
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) (hcS : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) :
     ((-S : E →L[ℝ] E) : E →ₗ[ℝ] E).IsSymmetric ∧ ∀ v, c * ‖v‖ ^ 2 ≤ ⟪(-S) ((-A) v), v⟫_ℝ := by
@@ -97,16 +107,18 @@ theorem isSymmetric_neg_and_forall_le_inner_neg_apply_neg_apply {S : E →L[ℝ]
   rw [toLinearMap_neg]
   exact hS.neg
 
-/-- If `A` has a Lyapunov form, then so does `-A`. -/
+/-- If {lean}`A` has a Lyapunov form, then so does $`-A`. -/
 theorem HasLyapunovForm.neg (h : A.HasLyapunovForm) : (-A).HasLyapunovForm := by
   obtain ⟨S, hS, c, hc, hcS⟩ := h
   obtain ⟨hS', hcS'⟩ := isSymmetric_neg_and_forall_le_inner_neg_apply_neg_apply hS hcS
   exact ⟨-S, hS', c, hc, hcS'⟩
 
-/-- **The Lyapunov inequality for a composite `K ∘ H`.** If the quadratic form of `K` is bounded
-below by `κ ‖w‖²` with `κ ≥ 0`, and `H` is symmetric with `α ‖v‖ ≤ ‖H v‖` for some `α ≥ 0`, then
-`κ α² ‖v‖² ≤ ⟪H (K (H v)), v⟫`, because the right side is `⟪K (H v), H v⟫ ≥ κ ‖H v‖²`. So `H` is
-a Lyapunov form of `K ∘ H` as soon as `κ` and `α` are positive. No symmetry of `K` is needed. -/
+/-- *The Lyapunov inequality for a composite $`K \circ H`.* If the quadratic form of {lean}`K` is
+bounded below by $`\kappa \|w\|^2` with $`\kappa \ge 0`, and {lean}`H` is symmetric with
+$`\alpha \|v\| \le \|H v\|` for some $`\alpha \ge 0`, then
+$`\kappa \alpha^2 \|v\|^2 \le \langle H(K(H(v))), v \rangle`, because the right side is
+$`\langle K(H(v)), H(v) \rangle \ge \kappa \|H(v)\|^2`. So {lean}`H` is a Lyapunov form of
+$`K \circ H` as soon as {lean}`κ` and {lean}`α` are positive. No symmetry of {lean}`K` is needed. -/
 theorem mul_sq_mul_norm_sq_le_inner_apply_comp_apply {K H : E →L[ℝ] E}
     (hH : (H : E →ₗ[ℝ] E).IsSymmetric) {κ α : ℝ} (hκ : 0 ≤ κ)
     (hK : ∀ w, κ * ‖w‖ ^ 2 ≤ ⟪K w, w⟫_ℝ) (hα : 0 ≤ α) (hgap : ∀ v, α * ‖v‖ ≤ ‖H v‖) (v : E) :
@@ -117,10 +129,10 @@ theorem mul_sq_mul_norm_sq_le_inner_apply_comp_apply {K H : E →L[ℝ] E}
     _ ≤ ⟪K (H v), H v⟫_ℝ := hK (H v)
     _ = ⟪H ((K ∘L H) v), v⟫_ℝ := by rw [comp_apply, hH.apply_clm]
 
-/-- **A coercive operator composed with a symmetric operator bounded below has a Lyapunov
-form**, namely `S = H` with `c = κ α²`. For `K` the inverse of a Riemannian metric in coordinates
-and `H` the Hessian at a nondegenerate critical point, `-(K ∘ H)` is the linearization of the
-negative gradient vector field of that metric. -/
+/-- *A coercive operator composed with a symmetric operator bounded below has a Lyapunov form*,
+namely $`S = H` with $`c = \kappa \alpha^2`. For {lean}`K` the inverse of a Riemannian metric in
+coordinates and {lean}`H` the Hessian at a nondegenerate critical point, $`-(K \circ H)` is the
+linearization of the negative gradient vector field of that metric. -/
 theorem hasLyapunovForm_comp_of_isSymmetric {K H : E →L[ℝ] E}
     (hH : (H : E →ₗ[ℝ] E).IsSymmetric) {κ α : ℝ} (hκ : 0 < κ)
     (hK : ∀ w, κ * ‖w‖ ^ 2 ≤ ⟪K w, w⟫_ℝ) (hα : 0 < α) (hgap : ∀ v, α * ‖v‖ ≤ ‖H v‖) :
@@ -128,25 +140,26 @@ theorem hasLyapunovForm_comp_of_isSymmetric {K H : E →L[ℝ] E}
   ⟨H, hH, κ * α ^ 2, by positivity,
     mul_sq_mul_norm_sq_le_inner_apply_comp_apply hH hκ.le hK hα.le hgap⟩
 
-/-- **A symmetric operator bounded below has a Lyapunov form**, namely `S = A` with `c = α²`. This
-is `ContinuousLinearMap.hasLyapunovForm_comp_of_isSymmetric` with `K = id`. -/
+/-- *A symmetric operator bounded below has a Lyapunov form*, namely $`S = A` with $`c = \alpha^2`.
+This is {name}`ContinuousLinearMap.hasLyapunovForm_comp_of_isSymmetric` with
+$`K = \operatorname{id}`. -/
 theorem hasLyapunovForm_of_isSymmetric (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {α : ℝ} (hα : 0 < α)
     (hgap : ∀ v, α * ‖v‖ ≤ ‖A v‖) : A.HasLyapunovForm := by
   simpa using hasLyapunovForm_comp_of_isSymmetric (K := .id ℝ E) hA one_pos
     (fun w ↦ by rw [one_mul, id_apply, real_inner_self_eq_norm_sq]) hα hgap
 
-/-- **A limit of symmetric operators bounded below has a Lyapunov form.** If symmetric operators
-`F i` tend to `A` and `α ‖v‖ ≤ ‖A v‖` with `α > 0`, then `A` is symmetric, so it has the Lyapunov
-form `S = A`. -/
+/-- *A limit of symmetric operators bounded below has a Lyapunov form.* If symmetric operators
+$`F(i)` tend to {lean}`A` and $`\alpha \|v\| \le \|A v\|` with $`\alpha > 0`, then {lean}`A` is
+symmetric, so it has the Lyapunov form $`S = A`. -/
 theorem hasLyapunovForm_of_tendsto_of_isSymmetric {ι : Type*} {l : Filter ι} [l.NeBot]
     {F : ι → E →L[ℝ] E} (hF : ∀ i, (F i : E →ₗ[ℝ] E).IsSymmetric) (hlim : Tendsto F l (𝓝 A))
     {α : ℝ} (hα : 0 < α) (hgap : ∀ v, α * ‖v‖ ≤ ‖A v‖) : A.HasLyapunovForm :=
   hasLyapunovForm_of_isSymmetric (isClosed_setOf_isSymmetric.mem_of_tendsto hlim (.of_forall hF))
     hα hgap
 
-/-- **A symmetric operator bounded below keeps a Lyapunov form under small shifts.** If `A` is
-symmetric with `α ‖v‖ ≤ ‖A v‖` and `|c| < α`, then `A - c • id` is symmetric with
-`(α - |c|) ‖v‖ ≤ ‖(A - c • id) v‖`, so it has a Lyapunov form. -/
+/-- *A symmetric operator bounded below keeps a Lyapunov form under small shifts.* If {lean}`A` is
+symmetric with $`\alpha \|v\| \le \|A v\|` and $`|c| < \alpha`, then $`A - c \cdot id` is symmetric
+with $`(\alpha - |c|) \|v\| \le \|(A - c \cdot id) v\|`, so it has a Lyapunov form. -/
 theorem hasLyapunovForm_sub_smul_id_of_isSymmetric (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {α c : ℝ}
     (hgap : ∀ v, α * ‖v‖ ≤ ‖A v‖) (hc : |c| < α) :
     (A - c • ContinuousLinearMap.id ℝ E).HasLyapunovForm := by
@@ -157,9 +170,9 @@ theorem hasLyapunovForm_sub_smul_id_of_isSymmetric (hA : (A : E →ₗ[ℝ] E).I
       _ ≤ ‖A v‖ - ‖c • v‖ := by linarith [hgap v]
       _ ≤ ‖(A - c • ContinuousLinearMap.id ℝ E) v‖ := by simpa using norm_sub_norm_le (A v) (c • v)
 
-/-- **A Lyapunov form survives small perturbations.** If `A` has a Lyapunov form, then a single
-symmetric `S` and a single constant `c > 0` satisfy `c ‖v‖² ≤ ⟪S (B v), v⟫` for every `B`
-close enough to `A`. -/
+/-- *A Lyapunov form survives small perturbations.* If {lean}`A` has a Lyapunov form, then a single
+symmetric $`S` and a single constant $`c > 0` satisfy $`c \|v\|^2 \le \langle S(B(v)), v \rangle`
+for every $`B` close enough to {lean}`A`. -/
 theorem HasLyapunovForm.exists_eventually_nhds (h : A.HasLyapunovForm) :
     ∃ S : E →L[ℝ] E, (S : E →ₗ[ℝ] E).IsSymmetric ∧ ∃ c > 0,
       ∀ᶠ B in 𝓝 A, ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (B v), v⟫_ℝ := by
@@ -182,9 +195,9 @@ theorem isOpen_setOf_hasLyapunovForm : IsOpen {A : E →L[ℝ] E | A.HasLyapunov
   obtain ⟨S, hS, c, hc, hB⟩ := hA.exists_eventually_nhds
   filter_upwards [hB] with B hB using ⟨S, hS, c, hc, hB⟩
 
-/-- **An operator with a Lyapunov form has no purely imaginary eigenvalue.** If `A v = -ω • w`
-and `A w = ω • v`, so that `v + i w` is an eigenvector of the complexification of `A` with
-eigenvalue `i ω`, then `v = 0` and `w = 0`. -/
+/-- *An operator with a Lyapunov form has no purely imaginary eigenvalue.* If {lean}`A v = -ω • w`
+and {lean}`A w = ω • v`, so that $`v + i w` is an eigenvector of the complexification of {lean}`A`
+with eigenvalue $`i \omega`, then $`v = 0` and $`w = 0`. -/
 theorem HasLyapunovForm.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul (h : A.HasLyapunovForm)
     {ω : ℝ} {v w : E} (hv : A v = -ω • w) (hw : A w = ω • v) : v = 0 ∧ w = 0 := by
   obtain ⟨S, hS, c, hc, hcS⟩ := h
@@ -197,8 +210,9 @@ theorem HasLyapunovForm.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul (h : A.Has
   exact ⟨norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp hv0),
     norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp hw0)⟩
 
-/-- **The norm estimate for a Lyapunov form.** If `S` is symmetric and `c ‖v‖² ≤ ⟪S (A v), v⟫` for
-every `v`, then `c ‖v‖ ≤ ‖A‖ ‖S v‖`. -/
+/-- *The norm estimate for a Lyapunov form.* If {lean}`S` is symmetric and
+$`c \|v\|^2 \le \langle S(A(v)), v \rangle` for every {lean}`v`, then $`c \|v\| \le \|A\| \|S v\|`.
+-/
 theorem mul_norm_le_opNorm_mul_norm_apply_of_forall_le_inner {S : E →L[ℝ] E}
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) {c : ℝ} (h : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) (v : E) :
     c * ‖v‖ ≤ ‖A‖ * ‖S v‖ := by
@@ -213,8 +227,9 @@ theorem mul_norm_le_opNorm_mul_norm_apply_of_forall_le_inner {S : E →L[ℝ] E}
   have h₂ : c * ‖v‖ * ‖v‖ ≤ ‖A‖ * ‖S v‖ * ‖v‖ := by nlinarith [h v]
   exact le_of_mul_le_mul_right h₂ hv
 
-/-- A symmetric Lyapunov form `S` of `A`, with `c ‖v‖² ≤ ⟪S (A v), v⟫` and `c > 0`, is bounded
-below by a positive constant: `α ‖v‖ ≤ ‖S v‖`. -/
+/-- A symmetric Lyapunov form {lean}`S` of {lean}`A`, with
+$`c \|v\|^2 \le \langle S(A(v)), v \rangle` and $`c > 0`, is bounded below by a positive constant:
+$`\alpha \|v\| \le \|S v\|`. -/
 theorem exists_pos_forall_mul_norm_le_norm_apply_of_forall_le_inner {S : E →L[ℝ] E}
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) {c : ℝ} (hc : 0 < c)
     (h : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) : ∃ α > 0, ∀ v, α * ‖v‖ ≤ ‖S v‖ := by
@@ -222,11 +237,11 @@ theorem exists_pos_forall_mul_norm_le_norm_apply_of_forall_le_inner {S : E →L[
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
   nlinarith [mul_norm_le_opNorm_mul_norm_apply_of_forall_le_inner hS h v, norm_nonneg (S v)]
 
-/-- **A Lyapunov form is a Lyapunov form along the segment to itself.** If `S` is a symmetric
-Lyapunov form of `A`, with `c ‖v‖² ≤ ⟪S (A v), v⟫` and `c > 0`, then for `0 ≤ t ≤ 1` the operator
-`(1 - t) A + t S` has the Lyapunov form `S`, since `⟪S (S v), v⟫ = ‖S v‖²`. So every operator with
-a symmetric Lyapunov form is joined to a bounded-below symmetric operator through operators with
-Lyapunov forms. -/
+/-- *A Lyapunov form is a Lyapunov form along the segment to itself.* If {lean}`S` is a symmetric
+Lyapunov form of {lean}`A`, with $`c \|v\|^2 \le \langle S(A(v)), v \rangle` and $`c > 0`, then for
+$`0 \le t \le 1` the operator $`(1 - t) A + t S` has the Lyapunov form {lean}`S`, since
+$`\langle S(S(v)), v \rangle = \|S(v)\|^2`. So every operator with a symmetric Lyapunov form is
+joined to a bounded-below symmetric operator through operators with Lyapunov forms. -/
 theorem hasLyapunovForm_one_sub_smul_add_smul {S : E →L[ℝ] E}
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) {c : ℝ} (hc : 0 < c)
     (h : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ) {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
@@ -256,9 +271,10 @@ theorem HasLyapunovForm.injective (h : A.HasLyapunovForm) : Function.Injective A
   exact (h.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul (ω := 0) (w := 0) (by simp [hv])
     (by simp)).1
 
-/-- **The negated adjoint has a Lyapunov form.** In finite dimensions, if `A` has the Lyapunov
-form `S`, then `-A†` has the Lyapunov form `-S⁻¹`. The operator `-A†` is the coefficient of
-`d/ds - A†`, the negative of the formal adjoint `-d/ds + A†` of `d/ds + A`. -/
+/-- *The negated adjoint has a Lyapunov form.* In finite dimensions, if {lean}`A` has the Lyapunov
+form $`S`, then $`-A^\dagger` has the Lyapunov form $`-S^{-1}`. The operator $`-A^\dagger` is the
+coefficient of $`d/ds - A^\dagger`, the negative of the formal adjoint $`-d/ds + A^\dagger` of
+$`d/ds + A`. -/
 theorem HasLyapunovForm.neg_adjoint [FiniteDimensional ℝ E] (h : A.HasLyapunovForm) :
     (-adjoint A).HasLyapunovForm := by
   obtain ⟨S, hS, c, hc, hcS⟩ := h
@@ -302,9 +318,9 @@ theorem HasLyapunovForm.neg_adjoint [FiniteDimensional ℝ E] (h : A.HasLyapunov
     _ = c * ‖x‖ ^ 2 := by field_simp
     _ ≤ ⟪S (A x), x⟫_ℝ := hcS x
 
-/-- **The adjoint has a Lyapunov form.** In finite dimensions, if `A` has a Lyapunov form, then so
-does `A†`. So the reversed coefficient `s ↦ A(-s)†` of a trajectory operator has hyperbolic limits
-whenever `A` does. -/
+/-- *The adjoint has a Lyapunov form.* In finite dimensions, if {lean}`A` has a Lyapunov form, then
+so does $`A^\dagger`. So the reversed coefficient $`s \mapsto A(-s)^\dagger` of a trajectory
+operator has hyperbolic limits whenever {lean}`A` does. -/
 theorem HasLyapunovForm.adjoint [FiniteDimensional ℝ E] (h : A.HasLyapunovForm) :
     (adjoint A).HasLyapunovForm := by
   simpa using h.neg_adjoint.neg

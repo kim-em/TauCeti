@@ -10,10 +10,12 @@ public import Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology
 import Mathlib.Data.Fin.Rev
 import Mathlib.Topology.MetricSpace.UniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Reflections of finite Hilbert sections
 
-The finite reflection reverses the first `n + 1` coordinates of a countable Hilbert basis
+The finite reflection reverses the first $`n + 1` coordinates of a countable Hilbert basis
 and vanishes on the remaining coordinates. It is a self-adjoint contraction whose square
 is the finite-coordinate projection. Finite reflections converge weakly to zero, while the
 norms of reflected vectors converge to their original norms. These operators describe the
@@ -21,7 +23,7 @@ second boundary of finite Toeplitz sections.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   for the reflection operators in the finite-section method.
 -/
 
@@ -35,7 +37,7 @@ namespace HilbertBasis
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- Reverse the first `n + 1` Hilbert coordinates, with zero on the remaining coordinates. -/
+/-- Reverse the first $`n + 1` Hilbert coordinates, with zero on the remaining coordinates. -/
 noncomputable def finiteReflection (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) : H →L[𝕜] H :=
   (b.finiteInclusion n).toContinuousLinearMap ∘L
     (LinearIsometryEquiv.piLpCongrLeft 2 𝕜 𝕜 (Fin.revPerm (n := n + 1)) :
@@ -68,8 +70,8 @@ theorem finiteReflection_basis (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) (i : Fin 
     LinearIsometryEquiv.coe_coe'', LinearIsometryEquiv.piLpCongrLeft_single,
     Fin.revPerm_apply, finiteInclusion_single]
 
-/-- Reflection sends the basis vector with index `i ≤ n` to the basis vector with index
-`n - i`. -/
+/-- Reflection sends the basis vector with index $`i \le n` to the basis vector with index
+$`n - i`. -/
 @[simp]
 theorem finiteReflection_basis_of_le (b : HilbertBasis ℕ 𝕜 H) (n : ℕ) {i : ℕ}
     (hi : i ≤ n) : b.finiteReflection n (b i) = b (n - i) := by

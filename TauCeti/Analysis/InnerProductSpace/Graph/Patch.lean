@@ -14,68 +14,80 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import TauCeti.Topology.Order.OrderClosed
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closure and frontier of a domain inside a graph patch
 
-Let `ν ≠ 0` be a vector of a real inner product space and `γ` a function invariant under translation
-along `ν`. The region `{z | γ z < ⟪z, ν⟫}` lies above the graph `{z | ⟪z, ν⟫ = γ z}` of a function
-over the hyperplane `ν^⊥`. A domain `Ω` has a *graph patch* on an open set `U` when
+Let $`\nu \ne 0` be a vector of a real inner product space and $`\gamma` a function invariant under
+translation along $`\nu`. The region $`\{z \mid \gamma(z) < \langle z, \nu \rangle\}` lies above the
+graph $`\{z \mid \langle z, \nu \rangle = \gamma(z)\}` of a function over the hyperplane
+$`\nu^\perp`. A domain $`\Omega` has a _graph patch_ on an open set $`U` when
 
-`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}`,
+$`U \cap \Omega = U \cap \{z \mid \gamma(z) < \langle z, \nu \rangle\}`,
 
-which is how a domain with `C^k` boundary is described near a boundary point. Inside such a patch:
+which is how a domain with $`C^k` boundary is described near a boundary point. Inside such a patch:
 
-* every point on or above the graph lies in the closure of `Ω`
-  (`TauCeti.inter_setOf_le_inner_subset_closure`); no regularity of `γ` is needed, since such a
-  point `y` is the limit of the points `y + t ν`, `t > 0`, which lie strictly above it;
-* if `γ` is continuous on `U`, the closure of `Ω` is the closed region `{z | γ z ≤ ⟪z, ν⟫}`
-  (`TauCeti.inter_closure_eq_inter_setOf_le_inner`), and the frontier of `Ω` is the graph
-  `{z | ⟪z, ν⟫ = γ z}` (`TauCeti.inter_frontier_eq_inter_setOf_inner_eq`); `Ω` need not be open,
-  since the patch makes `U ∩ Ω` open. So a frontier point `x ∈ U` satisfies `γ x = ⟪x, ν⟫`
-  (`TauCeti.apply_eq_inner_of_mem_frontier`), while a point `y ∈ U` lies in `Ω` exactly when
-  `γ y < ⟪y, ν⟫` (`TauCeti.mem_iff_lt_inner_of_inter_eq`, with no hypothesis on `γ`);
-* if `‖ν‖ = 1` and `γ` is `G`-Lipschitz, every segment from a point `x` on or above the graph to a
-  point `x + ε ν + e` with `(1 + G) ‖e‖ ≤ ε` that stays in `U` lies in the closure of `Ω`
-  (`TauCeti.segment_add_smul_add_subset_closure`): the graph rises by at most `G t ‖e‖` along
-  the segment, while `⟪·, ν⟫` rises by at least `t (ε - ‖e‖)`. So a point of the closure sees a
-  ball about `x + ε ν` through `closure Ω`
-  (`TauCeti.exists_forall_segment_subset_closure_of_ball_subset`).
+* every point on or above the graph lies in the closure of $`\Omega`
+  ({forward}`TauCeti.inter_setOf_le_inner_subset_closure`); no regularity of $`\gamma` is needed,
+  since such a point $`y` is the limit of the points $`y + t \nu`, $`t > 0`, which lie strictly
+  above it;
+* if $`\gamma` is continuous on $`U`, the closure of $`\Omega` is the closed region
+  $`\{z \mid \gamma(z) \le \langle z, \nu \rangle\}`
+  ({forward}`TauCeti.inter_closure_eq_inter_setOf_le_inner`), and the frontier of $`\Omega` is the
+  graph $`\{z \mid \langle z, \nu \rangle = \gamma(z)\}`
+  ({forward}`TauCeti.inter_frontier_eq_inter_setOf_inner_eq`); $`\Omega` need not be open, since the
+  patch makes $`U \cap \Omega` open. So a frontier point $`x \in U` satisfies
+  $`\gamma(x) = \langle x, \nu \rangle` ({forward}`TauCeti.apply_eq_inner_of_mem_frontier`), while a
+  point $`y \in U` lies in $`\Omega` exactly when $`\gamma(y) < \langle y, \nu \rangle`
+  ({forward}`TauCeti.mem_iff_lt_inner_of_inter_eq`, with no hypothesis on $`\gamma`);
+* if $`\|\nu\| = 1` and $`\gamma` is $`G`-Lipschitz, every segment from a point $`x` on or above the
+  graph to a point $`x + \varepsilon \nu + e` with $`(1 + G) \|e\| \le \varepsilon` that stays in
+  $`U` lies in the closure of $`\Omega` ({forward}`TauCeti.segment_add_smul_add_subset_closure`):
+  the graph rises by at most $`G t \|e\|` along the segment, while $`\langle \cdot, \nu \rangle`
+  rises by at least $`t (\varepsilon - \|e\|)`. So a point of the closure sees a ball about
+  $`x + \varepsilon \nu` through $`\operatorname{closure}(\Omega)`
+  ({forward}`TauCeti.exists_forall_segment_subset_closure_of_ball_subset`).
 
-In the same Lipschitz setting, a point `z` on or above the graph sees a closed
-ball of radius `ε` inside `Ω` at height `2 (G + 1) ε` above it
-(`TauCeti.closedBall_add_smul_subset_of_le_inner`), and the segment from a point of the closure
-up to that centre stays in the closure
-(`TauCeti.exists_closedBall_subset_segment_subset_closure_of_inter_eq`). For a bounded set with
-such a patch at every frontier point this gives, by compactness, a uniform interior ball
-condition: there are `κ` and `ε₀ > 0` such that every `x ∈ closure Ω` and every `0 < ε ≤ ε₀`
-admit a closed ball `B(y, ε) ⊆ Ω` with `‖x - y‖ ≤ κ ε` and the segment `[x, y]` in `closure Ω`
-(`TauCeti.exists_closedBall_subset_segment_subset_closure`). Interpolation inequalities on balls
-then extend up to the boundary of such a domain.
+In the same Lipschitz setting, a point $`z` on or above the graph sees a closed ball of radius
+$`\varepsilon` inside $`\Omega` at height $`2 (G + 1) \varepsilon` above it
+({forward}`TauCeti.closedBall_add_smul_subset_of_le_inner`), and the segment from a point of the
+closure up to that centre stays in the closure
+({forward}`TauCeti.exists_closedBall_subset_segment_subset_closure_of_inter_eq`). For a bounded set
+with such a patch at every frontier point this gives, by compactness, a uniform interior ball
+condition: there are $`\kappa` and $`\varepsilon_0 > 0` such that every
+$`x \in \operatorname{closure}(\Omega)` and every $`0 < \varepsilon \le \varepsilon_0` admit a
+closed ball $`B(y, \varepsilon) \subseteq \Omega` with $`\|x - y\| \le \kappa \varepsilon` and the
+segment $`[x, y]` in $`\operatorname{closure}(\Omega)`
+({forward}`TauCeti.exists_closedBall_subset_segment_subset_closure`). Interpolation inequalities on
+balls then extend up to the boundary of such a domain.
 
-A set `Ω` has *Lipschitz graph boundary* (`Set.HasLipschitzGraphBoundary`) if it has such a patch,
-on a ball and with `‖ν‖ = 1` and `γ` Lipschitz, at every frontier point. A bounded such set of a
-proper space therefore satisfies a *uniform cone condition*
-(`TauCeti.exists_forall_segment_subset_closure`): there are an aperture `θ ∈ (0, 1]` and a scale
-`ε₀ > 0` such that for every `ε ≤ ε₀`, every point `x` of `closure Ω` has a point `p` within `ε`
-of it with all segments from `x` to the closed ball of radius `θ ε` about `p` inside
-`closure Ω`. Interpolation inequalities up to the boundary use this
-to reach a point of the boundary from inside the domain.
+A set $`\Omega` has _Lipschitz graph boundary_ ({forward}`Set.HasLipschitzGraphBoundary`) if it has
+such a patch, on a ball and with $`\|\nu\| = 1` and $`\gamma` Lipschitz, at every frontier point. A
+bounded such set of a proper space therefore satisfies a _uniform cone condition_
+({forward}`TauCeti.exists_forall_segment_subset_closure`): there are an aperture
+$`\theta \in (0, 1]` and a scale $`\varepsilon_0 > 0` such that for every
+$`\varepsilon \le \varepsilon_0`, every point $`x` of $`\operatorname{closure}(\Omega)` has a point
+$`p` within $`\varepsilon` of it with all segments from $`x` to the closed ball of radius
+$`\theta \varepsilon` about $`p` inside $`\operatorname{closure}(\Omega)`. Interpolation
+inequalities up to the boundary use this to reach a point of the boundary from inside the domain.
 
-A set `Ω` has *`C¹` graph boundary* (`Set.HasC1GraphBoundary`) if it has such a patch, on a ball
-and with `‖ν‖ = 1` and `γ` a `C¹` function with bounded derivative, at every frontier point. Such a
-set has Lipschitz graph boundary (`Set.HasC1GraphBoundary.hasLipschitzGraphBoundary`). If it is
-bounded in a proper space, finitely many charts cover its compact frontier, so the derivatives of
-the height functions admit one common bound
-(`Set.HasC1GraphBoundary.exists_forall_mem_frontier_norm_fderiv_le`). These
-are the domains of global `W^{1,p}` regularity in
-`TauCeti/Analysis/PDE/Regularity/Boundary/GraphGradientLp.lean`.
+A set $`\Omega` has _$`C^1` graph boundary_ ({forward}`Set.HasC1GraphBoundary`) if it has such a
+patch, on a ball and with $`\|\nu\| = 1` and $`\gamma` a $`C^1` function with bounded derivative, at
+every frontier point. Such a set has Lipschitz graph boundary
+({forward}`Set.HasC1GraphBoundary.hasLipschitzGraphBoundary`). If it is bounded in a proper space,
+finitely many charts cover its compact frontier, so the derivatives of the height functions admit
+one common bound ({forward}`Set.HasC1GraphBoundary.exists_forall_mem_frontier_norm_fderiv_le`).
+These are the domains of global $`W^{1,p}` regularity in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Boundary.GraphGradientLp`.
 
-A set `Ω` has *`C^{1,1}` graph boundary* (`Set.HasC11GraphBoundary`) if it has such a patch, on a
-ball and with `‖ν‖ = 1` and `γ` differentiable with bounded, Lipschitz derivative, at every
-frontier point. Such a set has Lipschitz graph boundary
-(`Set.HasC11GraphBoundary.hasLipschitzGraphBoundary`) and `C¹` graph boundary
-(`Set.HasC11GraphBoundary.hasC1GraphBoundary`).
+A set $`\Omega` has _$`C^{1,1}` graph boundary_ ({forward}`Set.HasC11GraphBoundary`) if it has such
+a patch, on a ball and with $`\|\nu\| = 1` and $`\gamma` differentiable with bounded, Lipschitz
+derivative, at every frontier point. Such a set has Lipschitz graph boundary
+({forward}`Set.HasC11GraphBoundary.hasLipschitzGraphBoundary`) and $`C^1` graph boundary
+({forward}`Set.HasC11GraphBoundary.hasC1GraphBoundary`).
 -/
 
 public section
@@ -88,9 +100,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {U Ω : Set E} {ν : E}
   {γ : E → ℝ}
 
-/-- Inside a graph patch `U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}` on an open set `U`, with `γ` invariant
-along `ν ≠ 0`, every point on or above the graph of `γ` lies in the closure of `Ω`: such a point
-`y` is the limit of the points `y + t ν`, `t > 0`, which lie strictly above it. -/
+/-- Inside a graph patch {lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}` on an open set {lean}`U`, with
+{lean}`γ` invariant along $`\nu \ne 0`, every point on or above the graph of {lean}`γ` lies in the
+closure of {lean}`Ω`: such a point $`y` is the limit of the points $`y + t \nu`, $`t > 0`, which lie
+strictly above it. -/
 theorem inter_setOf_le_inner_subset_closure (hU : IsOpen U) (hν : ν ≠ 0)
     (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z) (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}) :
     U ∩ {z | γ z ≤ ⟪z, ν⟫_ℝ} ⊆ closure Ω := by
@@ -112,9 +125,9 @@ theorem inter_setOf_le_inner_subset_closure (hU : IsOpen U) (hν : ν ≠ 0)
     linarith [mul_pos ht0 hνν]
   exact hmem.2
 
-/-- Inside a graph patch `U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}` on an open set `U`, with `γ` continuous
-on `U` and invariant along `ν ≠ 0`, the closure of `Ω` is the closed region on or above the graph
-of `γ`. -/
+/-- Inside a graph patch {lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}` on an open set {lean}`U`, with
+{lean}`γ` continuous on {lean}`U` and invariant along $`\nu \ne 0`, the closure of {lean}`Ω` is the
+closed region on or above the graph of {lean}`γ`. -/
 theorem inter_closure_eq_inter_setOf_le_inner (hU : IsOpen U) (hν : ν ≠ 0)
     (hγ : ContinuousOn γ U) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}) :
@@ -124,8 +137,9 @@ theorem inter_closure_eq_inter_setOf_le_inner (hU : IsOpen U) (hν : ν ≠ 0)
       (continuous_id.inner continuous_const).continuousOn hΩ hy⟩)
     (fun _ hy => ⟨hy.1, inter_setOf_le_inner_subset_closure hU hν hγν hΩ hy⟩)
 
-/-- Inside a graph patch `U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}` on an open set `U`, with `γ` continuous
-on `U` and invariant along `ν ≠ 0`, the frontier of `Ω` is the graph of `γ`. -/
+/-- Inside a graph patch {lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}` on an open set {lean}`U`, with
+{lean}`γ` continuous on {lean}`U` and invariant along $`\nu \ne 0`, the frontier of {lean}`Ω` is the
+graph of {lean}`γ`. -/
 theorem inter_frontier_eq_inter_setOf_inner_eq (hU : IsOpen U) (hν : ν ≠ 0)
     (hγ : ContinuousOn γ U) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}) :
@@ -151,8 +165,9 @@ theorem inter_frontier_eq_inter_setOf_inner_eq (hU : IsOpen U) (hν : ν ≠ 0)
     -- A point of `U ∩ Ω` lies strictly above the graph.
     exact (((Set.ext_iff.1 hΩ y).1 ⟨hy, interior_subset hyΩ⟩).2 : γ y < ⟪y, ν⟫_ℝ).ne heq.symm
 
-/-- Inside a graph patch `U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}` on an open set `U`, with `γ` continuous
-on `U` and invariant along `ν ≠ 0`, a frontier point `x ∈ U` of `Ω` lies on the graph of `γ`. -/
+/-- Inside a graph patch {lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}` on an open set {lean}`U`, with
+{lean}`γ` continuous on {lean}`U` and invariant along $`\nu \ne 0`, a frontier point $`x \in U` of
+{lean}`Ω` lies on the graph of {lean}`γ`. -/
 theorem apply_eq_inner_of_mem_frontier (hU : IsOpen U) (hν : ν ≠ 0)
     (hγ : ContinuousOn γ U) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}) {x : E} (hxU : x ∈ U) (hx : x ∈ frontier Ω) :
@@ -160,17 +175,19 @@ theorem apply_eq_inner_of_mem_frontier (hU : IsOpen U) (hν : ν ≠ 0)
   ((Set.ext_iff.1 (inter_frontier_eq_inter_setOf_inner_eq hU hν hγ hγν hΩ) x).1
     ⟨hxU, hx⟩).2.symm
 
-/-- Inside a graph patch `U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}`, a point `y ∈ U` lies in `Ω` exactly
-when it lies strictly above the graph of `γ`. -/
+/-- Inside a graph patch {lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}`, a point $`y \in U` lies in
+{lean}`Ω` exactly when it lies strictly above the graph of {lean}`γ`. -/
 theorem mem_iff_lt_inner_of_inter_eq (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}) {y : E}
     (hy : y ∈ U) : y ∈ Ω ↔ γ y < ⟪y, ν⟫_ℝ := by
   simpa [hy] using Set.ext_iff.1 hΩ y
 
-/-- **A ball above a point of a Lipschitz graph patch.** Let `U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}`
-with `‖ν‖ = 1` and `γ` `G`-Lipschitz and invariant along `ν`. If `z` lies on or above the graph and
-the closed ball of radius `(2 G + 3) ε` about `z` lies in `U`, then the closed ball of radius `ε`
-about the point `z + 2 (G + 1) ε ν` lies in `Ω`: over that ball the graph rises by at most `G ε`
-above `γ z`, while `⟪·, ν⟫` stays above `⟪z, ν⟫ + (2 G + 1) ε`. -/
+/-- *A ball above a point of a Lipschitz graph patch.* Let {lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}`
+with $`\|\nu\| = 1` and {lean}`γ` {lean}`G`-Lipschitz and invariant along {lean}`ν`. If {lean}`z`
+lies on or above the graph and the closed ball of radius $`(2 G + 3) \varepsilon` about {lean}`z`
+lies in {lean}`U`, then the closed ball of radius {lean}`ε` about the point
+$`z + 2 (G + 1) \varepsilon \nu` lies in {lean}`Ω`: over that ball the graph rises by at most
+$`G \varepsilon` above {lean}`γ z`, while $`\langle \cdot, \nu \rangle` stays above
+{lean}`⟪z, ν⟫_ℝ + (2 * G + 1) * ε`. -/
 theorem closedBall_add_smul_subset_of_le_inner (hν : ‖ν‖ = 1) {G : ℝ≥0}
     (hγ : LipschitzWith G γ) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}) {z : E} (hz : γ z ≤ ⟪z, ν⟫_ℝ) {ε : ℝ}
@@ -205,11 +222,12 @@ theorem closedBall_add_smul_subset_of_le_inner (hν : ‖ν‖ = 1) {G : ℝ≥0
     nlinarith
   exact hmem.2
 
-/-- **A ball above a point of the closure, in a Lipschitz graph patch.** Let
-`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}` on an open set `U`, with `‖ν‖ = 1` and `γ` `G`-Lipschitz and
-invariant along `ν`. If `x ∈ closure Ω` and the closed ball of radius `(2 G + 3) ε` about `x` lies
-in `U`, then there is a closed ball `B(y, ε) ⊆ Ω` with `‖x - y‖ = 2 (G + 1) ε` and the segment
-`[x, y]` contained in `closure Ω`: take `y = x + 2 (G + 1) ε ν`. -/
+/-- *A ball above a point of the closure, in a Lipschitz graph patch.* Let
+{lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}` on an open set {lean}`U`, with $`\|\nu\| = 1` and {lean}`γ`
+{lean}`G`-Lipschitz and invariant along {lean}`ν`. If {lean}`x ∈ closure Ω` and the closed ball of
+radius $`(2 G + 3) \varepsilon` about {lean}`x` lies in {lean}`U`, then there is a closed ball
+$`B(y, \varepsilon) \subseteq \Omega` with $`\|x - y\| = 2 (G + 1) \varepsilon` and the segment
+$`[x, y]` contained in {lean}`closure Ω`: take $`y = x + 2 (G + 1) \varepsilon \nu`. -/
 theorem exists_closedBall_subset_segment_subset_closure_of_inter_eq (hU : IsOpen U)
     (hν : ‖ν‖ = 1) {G : ℝ≥0} (hγ : LipschitzWith G γ) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}) {x : E} (hx : x ∈ closure Ω) {ε : ℝ} (hε : 0 < ε)
@@ -236,12 +254,15 @@ theorem exists_closedBall_subset_segment_subset_closure_of_inter_eq (hU : IsOpen
     real_inner_self_eq_norm_sq, hν]
   nlinarith [mul_nonneg hθ0 (by positivity : (0 : ℝ) ≤ 2 * (G + 1) * ε)]
 
-/-- **A uniform interior ball condition.** Let `Ω` be a bounded subset of a finite-dimensional
-(more generally, proper) real inner product space such that near each frontier point `x`,
-`ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫}` for a unit vector `ν`, a radius `r > 0` and a
-Lipschitz function `γ` invariant along `ν`. Then there are `κ` and `ε₀ > 0` such that for every
-`x ∈ closure Ω` and every `0 < ε ≤ ε₀` there is a closed ball `B(y, ε) ⊆ Ω` with `‖x - y‖ ≤ κ ε`
-and the segment `[x, y]` contained in `closure Ω`. -/
+/-- *A uniform interior ball condition.* Let {lean}`Ω` be a bounded subset of a finite-dimensional
+(more generally, proper) real inner product space such that near each frontier point $`x`,
+$`\operatorname{ball}(x, r) \cap \Omega = \operatorname{ball}(x, r) \cap \{z \mid \gamma(z) < \langle z, \nu \rangle\}`
+for a unit vector $`\nu`, a radius $`r > 0` and a Lipschitz function $`\gamma` invariant along
+$`\nu`. Then there are $`\kappa` and $`\varepsilon_0 > 0` such that for every
+$`x \in \operatorname{closure}(\Omega)` and every $`0 < \varepsilon \le \varepsilon_0` there is a
+closed ball $`B(y, \varepsilon) \subseteq \Omega` with $`\|x - y\| \le \kappa \varepsilon` and the
+segment $`[x, y]` contained in {lean}`closure Ω`.
+-/
 theorem exists_closedBall_subset_segment_subset_closure [ProperSpace E]
     (hbdry : ∀ x ∈ frontier Ω, ∃ (ν : E) (γ : E → ℝ) (G : ℝ≥0) (r : ℝ), ‖ν‖ = 1 ∧
       LipschitzWith G γ ∧ (∀ z (t : ℝ), γ (z + t • ν) = γ z) ∧ 0 < r ∧
@@ -294,9 +315,11 @@ theorem exists_closedBall_subset_segment_subset_closure [ProperSpace E]
     · rw [dist_self]
       exact mul_nonneg (Finset.sum_nonneg fun j _ => by positivity) hε.le
 
-/-- Inside a graph patch `U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫}` on an open set `U`, with `‖ν‖ = 1` and
-`γ` `G`-Lipschitz and invariant along `ν`, a segment from a point `x` on or above the graph to
-`x + ε ν + e`, with `(1 + G) ‖e‖ ≤ ε`, lies in the closure of `Ω` as soon as it lies in `U`. -/
+/-- Inside a graph patch {lean}`U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}` on an open set {lean}`U`, with
+$`\|\nu\| = 1` and {lean}`γ` {lean}`G`-Lipschitz and invariant along {lean}`ν`, a segment from a
+point {lean}`x` on or above the graph to $`x + \varepsilon \nu + e`, with
+$`(1 + G) \|e\| \le \varepsilon`, lies in the closure of {lean}`Ω` as soon as it lies in {lean}`U`.
+-/
 theorem segment_add_smul_add_subset_closure (hU : IsOpen U) (hν : ‖ν‖ = 1) {G : ℝ≥0}
     (hγ : LipschitzWith G γ) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
     (hΩ : U ∩ Ω = U ∩ {z | γ z < ⟪z, ν⟫_ℝ}) {x e : E} {ε : ℝ} (hx : γ x ≤ ⟪x, ν⟫_ℝ)
@@ -328,11 +351,12 @@ theorem segment_add_smul_add_subset_closure (hU : IsOpen U) (hν : ‖ν‖ = 1)
   nlinarith [mul_le_mul_of_nonneg_left he ht0, mul_le_mul_of_nonneg_left heν ht0]
 
 open Metric in
-/-- **The cone condition in a graph patch.** Inside a graph patch on `ball x₀ r`, with `‖ν‖ = 1` and
-`γ` `G`-Lipschitz and invariant along `ν`, let `x ∈ closure Ω` with `ball x η ⊆ ball x₀ r`. If
-`2 ε < η` and `(1 + G) θ ≤ 1`, then the point `p = x + ε ν` satisfies
-`dist x p ≤ ε`, and every segment from `x` to a point of `closedBall p (θ ε)` lies in
-`closure Ω`. -/
+/-- *The cone condition in a graph patch.* Inside a graph patch on {lean}`ball x₀ r`, with
+$`\|\nu\| = 1` and {lean}`γ` {lean}`G`-Lipschitz and invariant along {lean}`ν`, let
+{lean}`x ∈ closure Ω` with {lean}`ball x η ⊆ ball x₀ r`. If $`2 \varepsilon < \eta` and
+$`(1 + G) \theta \le 1`, then the point $`p = x + \varepsilon \nu` satisfies
+$`\operatorname{dist} x p \le \varepsilon`, and every segment from {lean}`x` to a point of
+$`\operatorname{closedBall}(p, \theta(\varepsilon))` lies in {lean}`closure Ω`. -/
 theorem exists_forall_segment_subset_closure_of_ball_subset (hν : ‖ν‖ = 1) {G : ℝ≥0}
     (hγ : LipschitzWith G γ) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z) {x₀ : E} {r : ℝ}
     (hΩ : ball x₀ r ∩ Ω = ball x₀ r ∩ {z | γ z < ⟪z, ν⟫_ℝ}) {x : E} (hx : x ∈ closure Ω)
@@ -373,10 +397,10 @@ namespace Set
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 open Metric in
-/-- A set `Ω` has **Lipschitz graph boundary** if near every point `x` of its frontier, in some
-ball `B(x, r)`, it is the region `{z | γ z < ⟪z, ν⟫}` above the graph of a Lipschitz function over
-the hyperplane `ν^⊥`: `ν` is a unit vector and `γ` is a `G`-Lipschitz function invariant
-along `ν`. -/
+/-- A set {lean}`Ω` has *Lipschitz graph boundary* if near every point $`x` of its frontier, in some
+ball $`B(x, r)`, it is the region $`\{z \mid \gamma(z) < \langle z, \nu \rangle\}` above the graph
+of a Lipschitz function over the hyperplane $`\nu^\perp`: $`\nu` is a unit vector and $`\gamma` is a
+$`G`-Lipschitz function invariant along $`\nu`. -/
 def HasLipschitzGraphBoundary (Ω : Set E) : Prop :=
   ∀ x ∈ frontier Ω, ∃ (ν : E) (γ : E → ℝ) (G : ℝ≥0) (r : ℝ), ‖ν‖ = 1 ∧ LipschitzWith G γ ∧
     (∀ z (t : ℝ), γ (z + t • ν) = γ z) ∧ 0 < r ∧ ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫_ℝ}
@@ -391,18 +415,18 @@ theorem hasLipschitzGraphBoundary_iff {Ω : Set E} :
   Iff.rfl
 
 open Metric in
-/-- A set `Ω` has **`C¹` graph boundary** if near every point `x` of its frontier, in some ball
-`B(x, r)`, it is the region `{z | γ z < ⟪z, ν⟫}` above the graph of a `C¹` function over the
-hyperplane `ν^⊥`: `ν` is a unit vector and `γ` is a `C¹` function invariant along `ν` whose
-derivative is bounded by `G`. -/
+/-- A set {lean}`Ω` has *$`C^1` graph boundary* if near every point $`x` of its frontier, in some
+ball $`B(x, r)`, it is the region $`\{z \mid \gamma(z) < \langle z, \nu \rangle\}` above the graph
+of a $`C^1` function over the hyperplane $`\nu^\perp`: $`\nu` is a unit vector and $`\gamma` is a
+$`C^1` function invariant along $`\nu` whose derivative is bounded by $`G`. -/
 def HasC1GraphBoundary (Ω : Set E) : Prop :=
   ∀ x ∈ frontier Ω, ∃ (ν : E) (γ : E → ℝ) (G : ℝ≥0) (r : ℝ), ‖ν‖ = 1 ∧ ContDiff ℝ 1 γ ∧
     (∀ z (t : ℝ), γ (z + t • ν) = γ z) ∧ (∀ z, ‖fderiv ℝ γ z‖ ≤ G) ∧ 0 < r ∧
     ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫_ℝ}
 
 open Metric in
-/-- A set has `C¹` graph boundary exactly when every frontier point has a ball in which the set is
-the region above the graph of a `C¹` function with bounded derivative. -/
+/-- A set has $`C^1` graph boundary exactly when every frontier point has a ball in which the set is
+the region above the graph of a $`C^1` function with bounded derivative. -/
 theorem hasC1GraphBoundary_iff {Ω : Set E} :
     Ω.HasC1GraphBoundary ↔ ∀ x ∈ frontier Ω, ∃ (ν : E) (γ : E → ℝ) (G : ℝ≥0) (r : ℝ),
       ‖ν‖ = 1 ∧ ContDiff ℝ 1 γ ∧ (∀ z (t : ℝ), γ (z + t • ν) = γ z) ∧
@@ -410,17 +434,18 @@ theorem hasC1GraphBoundary_iff {Ω : Set E} :
   Iff.rfl
 
 open Metric in
-/-- A set `Ω` has **`C^{1,1}` graph boundary** if near every point `x` of its frontier, in some
-ball `B(x, r)`, it is the region `{z | γ z < ⟪z, ν⟫}` above the graph of a `C^{1,1}` function over
-the hyperplane `ν^⊥`: `ν` is a unit vector and `γ` is a differentiable function invariant along
-`ν` whose derivative is bounded by `G` and `M`-Lipschitz. -/
+/-- A set {lean}`Ω` has *$`C^{1,1}` graph boundary* if near every point $`x` of its frontier, in
+some ball $`B(x, r)`, it is the region $`\{z \mid \gamma(z) < \langle z, \nu \rangle\}` above the
+graph of a $`C^{1,1}` function over the hyperplane $`\nu^\perp`: $`\nu` is a unit vector and
+$`\gamma` is a differentiable function invariant along $`\nu` whose derivative is bounded by $`G`
+and $`M`-Lipschitz. -/
 def HasC11GraphBoundary (Ω : Set E) : Prop :=
   ∀ x ∈ frontier Ω, ∃ (ν : E) (γ : E → ℝ) (G M : ℝ≥0) (r : ℝ), ‖ν‖ = 1 ∧ Differentiable ℝ γ ∧
     (∀ z (t : ℝ), γ (z + t • ν) = γ z) ∧ (∀ z, ‖fderiv ℝ γ z‖ ≤ G) ∧
     LipschitzWith M (fderiv ℝ γ) ∧ 0 < r ∧ ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫_ℝ}
 
 open Metric in
-/-- A set has `C^{1,1}` graph boundary exactly when every frontier point has a ball in which the
+/-- A set has $`C^{1,1}` graph boundary exactly when every frontier point has a ball in which the
 set is the region above the graph of a differentiable function with bounded, Lipschitz
 derivative. -/
 theorem hasC11GraphBoundary_iff {Ω : Set E} :
@@ -430,16 +455,16 @@ theorem hasC11GraphBoundary_iff {Ω : Set E} :
       ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫_ℝ} :=
   Iff.rfl
 
-/-- A set with `C^{1,1}` graph boundary has `C¹` graph boundary: a differentiable height function
-with Lipschitz, hence continuous, derivative is `C¹`. -/
+/-- A set with $`C^{1,1}` graph boundary has $`C^1` graph boundary: a differentiable height function
+with Lipschitz, hence continuous, derivative is $`C^1`. -/
 theorem HasC11GraphBoundary.hasC1GraphBoundary {Ω : Set E} (h : Ω.HasC11GraphBoundary) :
     Ω.HasC1GraphBoundary := by
   refine hasC1GraphBoundary_iff.2 fun x hx => ?_
   obtain ⟨ν, γ, G, M, r, hν, hγ, hγν, hG, hM, hr, hΩr⟩ := hasC11GraphBoundary_iff.1 h x hx
   exact ⟨ν, γ, G, r, hν, contDiff_one_iff_fderiv.2 ⟨hγ, hM.continuous⟩, hγν, hG, hr, hΩr⟩
 
-/-- A set with `C¹` graph boundary has Lipschitz graph boundary: near each frontier point it is
-the region above the graph of a function with `‖Dγ‖ ≤ G`, which is `G`-Lipschitz. -/
+/-- A set with $`C^1` graph boundary has Lipschitz graph boundary: near each frontier point it is
+the region above the graph of a function with $`\|D\gamma\| \le G`, which is $`G`-Lipschitz. -/
 theorem HasC1GraphBoundary.hasLipschitzGraphBoundary {Ω : Set E} (h : Ω.HasC1GraphBoundary) :
     Ω.HasLipschitzGraphBoundary := by
   refine hasLipschitzGraphBoundary_iff.2 fun x hx => ?_
@@ -447,17 +472,17 @@ theorem HasC1GraphBoundary.hasLipschitzGraphBoundary {Ω : Set E} (h : Ω.HasC1G
   exact ⟨ν, γ, G, r, hν, lipschitzWith_of_nnNorm_fderiv_le (hγ.differentiable one_ne_zero)
     fun z => hG z, hγν, hr, hpatch⟩
 
-/-- A set with `C^{1,1}` graph boundary has Lipschitz graph boundary, since it has `C¹` graph
+/-- A set with $`C^{1,1}` graph boundary has Lipschitz graph boundary, since it has $`C^1` graph
 boundary. -/
 theorem HasC11GraphBoundary.hasLipschitzGraphBoundary {Ω : Set E} (h : Ω.HasC11GraphBoundary) :
     Ω.HasLipschitzGraphBoundary :=
   h.hasC1GraphBoundary.hasLipschitzGraphBoundary
 
 open Metric in
-/-- **One derivative bound for all boundary charts.** On a bounded set with `C¹` graph boundary in
-a proper space, the height functions of the boundary charts can be chosen with one common bound `K`
-on their derivatives: finitely many charts cover the compact frontier, and a chart at `y` on
-`B(y, r)` is a chart at every frontier point of `B(y, r / 2)`, on the ball of radius `r / 2`. -/
+/-- *One derivative bound for all boundary charts.* On a bounded set with $`C^1` graph boundary in
+a proper space, the height functions of the boundary charts can be chosen with one common bound $`K`
+on their derivatives: finitely many charts cover the compact frontier, and a chart at $`y` on
+$`B(y, r)` is a chart at every frontier point of $`B(y, r / 2)`, on the ball of radius $`r / 2`. -/
 theorem HasC1GraphBoundary.exists_forall_mem_frontier_norm_fderiv_le [ProperSpace E] {Ω : Set E}
     (hbdry : Ω.HasC1GraphBoundary) (hΩ : Bornology.IsBounded Ω) :
     ∃ K : ℝ≥0, ∀ x ∈ frontier Ω, ∃ (ν : E) (γ : E → ℝ) (r : ℝ), ‖ν‖ = 1 ∧ ContDiff ℝ 1 γ ∧
@@ -485,11 +510,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Set E}
 
 open Metric in
-/-- **The uniform cone condition.** Let `Ω` be a bounded set in a proper real inner product space
-with Lipschitz graph boundary (`Set.HasLipschitzGraphBoundary`). Then there are `0 < θ ≤ 1` and
-`ε₀ > 0` such that for every `0 < ε ≤ ε₀`, every `x ∈ closure Ω` has a point `p` with
-`dist x p ≤ ε` and every segment from `x` to a point of `closedBall p (θ ε)` inside
-`closure Ω`. -/
+/-- *The uniform cone condition.* Let {lean}`Ω` be a bounded set in a proper real inner product
+space with Lipschitz graph boundary ({name}`Set.HasLipschitzGraphBoundary`). Then there are
+$`0 < \theta \le 1` and $`\varepsilon_0 > 0` such that for every
+$`0 < \varepsilon \le \varepsilon_0`, every $`x \in \operatorname{closure}(\Omega)` has a point $`p`
+with $`\operatorname{dist} x p \le \varepsilon` and every segment from $`x` to a point of
+$`\operatorname{closedBall}(p, \theta(\varepsilon))` inside {lean}`closure Ω`. -/
 theorem exists_forall_segment_subset_closure [ProperSpace E] (hΩ : Bornology.IsBounded Ω)
     (hbdry : Ω.HasLipschitzGraphBoundary) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧ ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε, 0 < ε → ε ≤ ε₀ → ∀ x ∈ closure Ω,

@@ -8,24 +8,27 @@ module
 public import TauCeti.Analysis.InnerProductSpace.BlockSum
 public import TauCeti.Analysis.InnerProductSpace.HermitianDilation.Basic
 import TauCeti.Analysis.InnerProductSpace.HermitianDilation.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular values and Ky Fan sums of a Hermitian dilation
 
-The Hermitian dilation of a rectangular linear map `A` between finite-dimensional inner product
-spaces has the singular values of the doubled block `A ⊕ A`: every singular value of `A`, taken
-twice. Hence its Ky Fan `2k`-sum is twice the Ky Fan `k`-sum of `A`. These identities transfer an
-inequality between Ky Fan norms from self-adjoint operators to rectangular ones.
+The Hermitian dilation of a rectangular linear map $`A` between finite-dimensional inner product
+spaces has the singular values of the doubled block $`A \oplus A`: every singular value of $`A`,
+taken twice. Hence its Ky Fan $`2k`-sum is twice the Ky Fan $`k`-sum of $`A`. These identities
+transfer an inequality between Ky Fan norms from self-adjoint operators to rectangular ones.
 
 ## Main results
 
-* `LinearMap.singularValues_hermitianDilation`: the dilation of `A` has the singular values of
-  `A ⊕ A`.
-* `LinearMap.kyFanSum_hermitianDilation`: `K₂ₖ` of the dilation of `A` is `2 Kₖ(A)`.
+* {forward}`LinearMap.singularValues_hermitianDilation`: the dilation of $`A` has the singular
+  values of $`A \oplus A`.
+* {forward}`LinearMap.kyFanSum_hermitianDilation`: $`K_{2k}` of the dilation of $`A` is $`2 K_k(A)`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   §7.3.
 -/
 
@@ -37,9 +40,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- The Hermitian dilation of `A` has the singular values of the doubled block `A ⊕ A`; by
-`LinearMap.singularValues_prodMap_withLpMap_self` these are the singular values of `A`, each
-repeated twice. -/
+/-- The Hermitian dilation of {lean}`A` has the singular values of the doubled block $`A \oplus A`;
+by {name}`LinearMap.singularValues_prodMap_withLpMap_self` these are the singular values of
+{lean}`A`, each repeated twice. -/
 theorem singularValues_hermitianDilation (A : E →ₗ[𝕜] F) :
     A.hermitianDilation.singularValues = ((A.prodMap A).withLpMap 2).singularValues := by
   -- The dilation is `A ⊕ A†` followed by the exchange of the two summands.
@@ -54,8 +57,8 @@ theorem singularValues_hermitianDilation (A : E →ₗ[𝕜] F) :
   rw [ncard_ofPred_singularValues_prodMap_withLpMap,
     ncard_ofPred_singularValues_prodMap_withLpMap, singularValues_adjoint]
 
-/-- **Ky Fan sums of a Hermitian dilation**: the sum of the `2k` largest singular values of the
-dilation of `A` is twice the sum of the `k` largest singular values of `A`. -/
+/-- *Ky Fan sums of a Hermitian dilation*: the sum of the $`2k` largest singular values of the
+dilation of {lean}`A` is twice the sum of the {lean}`k` largest singular values of {lean}`A`. -/
 theorem kyFanSum_hermitianDilation (A : E →ₗ[𝕜] F) (k : ℕ) :
     A.hermitianDilation.kyFanSum (2 * k) = 2 * A.kyFanSum k := by
   rw [kyFanSum_def, singularValues_hermitianDilation, ← kyFanSum_def,

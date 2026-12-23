@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation invariance of harmonic functions
 
-This file proves invariance of harmonicity under nonzero dilations `y ↦ c • y`, affine
-normalizations `z ↦ x + c • z`, and homotheties `AffineMap.homothety a c`. For `c ≠ 0`,
-right-composition preserves and reflects harmonicity at corresponding points and on neighbourhoods
-of sets related by preimage.
+This file proves invariance of harmonicity under nonzero dilations $`y \mapsto c \cdot y`, affine
+normalizations $`z \mapsto x + c \cdot z`, and homotheties {name}`AffineMap.homothety` $`a` $`c`
+(the homothety with centre $`a` and ratio $`c`). For $`c \ne 0`, right-composition preserves and
+reflects harmonicity at corresponding points and on neighbourhoods of sets related by preimage.
 
 These lemmas let mean-value, maximum-principle, and Poisson-kernel arguments normalize balls by
 translating and rescaling without reproving the Laplacian calculation each time.
 
 ## Main declarations
 
-* `TauCeti.harmonicAt_comp_homothety_right_iff`: harmonicity is invariant under nonzero
+* {forward}`TauCeti.harmonicAt_comp_homothety_right_iff`: harmonicity is invariant under nonzero
   homothety about an arbitrary center.
-* `TauCeti.harmonicOnNhd_comp_homothety_right_iff`: set-level nonzero homothety invariance.
-* `TauCeti.harmonicAt_comp_smul_right_iff`: harmonicity is invariant under nonzero dilation.
-* `TauCeti.harmonicOnNhd_comp_smul_right_iff`: set-level nonzero dilation invariance.
-* `TauCeti.harmonicAt_comp_const_add_smul_iff`: harmonicity is invariant under the affine
-  normalization `z ↦ x + c • z` with nonzero scale.
-* `TauCeti.harmonicOnNhd_comp_const_add_smul_iff`: set-level affine normalization invariance.
+* {forward}`TauCeti.harmonicOnNhd_comp_homothety_right_iff`: set-level nonzero homothety invariance.
+* {forward}`TauCeti.harmonicAt_comp_smul_right_iff`: harmonicity is invariant under nonzero
+  dilation.
+* {forward}`TauCeti.harmonicOnNhd_comp_smul_right_iff`: set-level nonzero dilation invariance.
+* {forward}`TauCeti.harmonicAt_comp_const_add_smul_iff`: harmonicity is invariant under the affine
+  normalization $`z \mapsto x + c \cdot z` with nonzero scale.
+* {forward}`TauCeti.harmonicOnNhd_comp_const_add_smul_iff`: set-level affine normalization
+  invariance.
 -/
 
 public section
@@ -40,10 +45,10 @@ variable
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Harmonicity is invariant under nonzero dilation.**
+/-- *Harmonicity is invariant under nonzero dilation.*
 
-For `c ≠ 0`, the function `y ↦ f (c • y)` is harmonic at `x` iff `f` is harmonic at
-`c • x`. -/
+For $`c \ne 0`, the function $`y \mapsto f (c \cdot y)` is harmonic at {lean}`x` iff {lean}`f` is
+harmonic at $`c \cdot x`. -/
 theorem harmonicAt_comp_smul_right_iff (c : ℝ) (hc : c ≠ 0) {f : E → F} {x : E} :
     HarmonicAt (fun y ↦ f (c • y)) x ↔ HarmonicAt f (c • x) := by
   let l : E ≃L[ℝ] E := ContinuousLinearEquiv.smulLeft (Units.mk0 c hc)
@@ -71,22 +76,22 @@ theorem harmonicOnNhd_comp_smul_right_iff (c : ℝ) (hc : c ≠ 0) {f : E → F}
   simpa only [l, ContinuousLinearEquiv.smulLeft_apply_apply, Units.smul_def, Units.val_mk0] using
     (l.surjective.forall (p := fun y ↦ y ∈ s → HarmonicAt f y)).symm
 
-/-- **Harmonicity is invariant under the affine normalization `z ↦ x + c • z`** when the scale
-is nonzero.
+/-- *Harmonicity is invariant under the affine normalization $`z \mapsto x + c \cdot z`* when the
+scale is nonzero.
 
-For `c ≠ 0`, the function `z ↦ f (x + c • z)` is harmonic at `y` iff `f` is harmonic at
-`x + c • y`. -/
+For $`c \ne 0`, the function $`z \mapsto f (x + c \cdot z)` is harmonic at {lean}`y` iff {lean}`f`
+is harmonic at $`x + c \cdot y`. -/
 theorem harmonicAt_comp_const_add_smul_iff (x : E) {c : ℝ} (hc : c ≠ 0) {f : E → F} {y : E} :
     HarmonicAt (fun z ↦ f (x + c • z)) y ↔ HarmonicAt f (x + c • y) := by
   simpa only [add_comm x] using
     (harmonicAt_comp_smul_right_iff c hc (f := fun w ↦ f (w + x)) (x := y)).trans
       harmonicAt_comp_add_right_iff
 
-/-- **Harmonicity on a neighbourhood of a set is invariant under the affine normalization
-`z ↦ x + c • z`** when the scale is nonzero.
+/-- *Harmonicity on a neighbourhood of a set is invariant under the affine normalization
+$`z \mapsto x + c \cdot z`* when the scale is nonzero.
 
-For `c ≠ 0`, the function `z ↦ f (x + c • z)` is harmonic near `(fun z ↦ x + c • z) ⁻¹' s`
-iff `f` is harmonic near `s`. -/
+For $`c \ne 0`, the function $`z \mapsto f (x + c \cdot z)` is harmonic near
+{lean}`(fun z ↦ x + c • z) ⁻¹' s` iff {lean}`f` is harmonic near {lean}`s`. -/
 theorem harmonicOnNhd_comp_const_add_smul_iff (x : E) {c : ℝ} (hc : c ≠ 0) {f : E → F} {s : Set E} :
     HarmonicOnNhd (fun z ↦ f (x + c • z)) ((fun z ↦ x + c • z) ⁻¹' s) ↔
       HarmonicOnNhd f s := by
@@ -94,10 +99,10 @@ theorem harmonicOnNhd_comp_const_add_smul_iff (x : E) {c : ℝ} (hc : c ≠ 0) {
     (harmonicOnNhd_comp_smul_right_iff c hc (f := fun w ↦ f (w + x))
       (s := (fun w ↦ w + x) ⁻¹' s)).trans (harmonicOnNhd_comp_add_right_iff x)
 
-/-- **Harmonicity is invariant under nonzero homothety.**
+/-- *Harmonicity is invariant under nonzero homothety.*
 
-For `c ≠ 0`, the function `y ↦ f (AffineMap.homothety a c y)` is harmonic at `x` iff `f`
-is harmonic at `AffineMap.homothety a c x`. -/
+For $`c \ne 0`, the function {lean}`fun y ↦ f (AffineMap.homothety a c y)` is harmonic at {lean}`x`
+iff {lean}`f` is harmonic at {lean}`AffineMap.homothety a c x`. -/
 theorem harmonicAt_comp_homothety_right_iff (a : E) (c : ℝ) (hc : c ≠ 0) {f : E → F} {x : E} :
     HarmonicAt (fun y ↦ f (AffineMap.homothety a c y)) x ↔
       HarmonicAt f (AffineMap.homothety a c x) := by

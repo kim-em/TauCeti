@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso true
+
 /-!
 # Distances and the inverse Gram matrix
 
@@ -21,7 +23,7 @@ The ambient real or complex inner product space need not be complete or finite-d
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, Section 2.7, negative second-moment identity.
+* T. Tao, _Topics in Random Matrix Theory_, Section 2.7, negative second-moment identity.
 -/
 
 public section

@@ -8,29 +8,33 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric invariance of harmonic functions
 
-`TauCeti/Analysis/InnerProductSpace/Laplacian/Basic.lean` proves that the Laplacian `Δ` is invariant
-under the rigid motions of a Euclidean space — affine isometry equivalences, with linear
+{module}`TauCeti.Analysis.InnerProductSpace.Laplacian.Basic` proves that the Laplacian $`\Delta` is
+invariant under the rigid motions of a Euclidean space — affine isometry equivalences, with linear
 isometry equivalences and translations as special cases. This file transports that invariance to
 harmonic functions.
 
-Smoothness enters here, where the `ContDiffAt` half of `InnerProductSpace.HarmonicAt` is
+Smoothness enters here, where the {name}`ContDiffAt` half of {name}`InnerProductSpace.HarmonicAt` is
 transported across the equivalence: harmonicity is invariant under the full isometry group, the
 symmetry that underlies the mean-value property and the construction of radial harmonic functions.
 
 ## Main declarations
 
-* `TauCeti.harmonicAt_comp_affineIsometryEquiv_right_iff`,
-  `TauCeti.harmonicOnNhd_comp_affineIsometryEquiv_right_iff`: harmonicity is invariant
+* {forward}`TauCeti.harmonicAt_comp_affineIsometryEquiv_right_iff`,
+  {forward}`TauCeti.harmonicOnNhd_comp_affineIsometryEquiv_right_iff`: harmonicity is invariant
   under affine isometry equivalences.
-* `TauCeti.harmonicAt_comp_linearIsometryEquiv_right_iff`,
-  `TauCeti.harmonicOnNhd_comp_linearIsometryEquiv_right_iff`: harmonicity is invariant
+* {forward}`TauCeti.harmonicAt_comp_linearIsometryEquiv_right_iff`,
+  {forward}`TauCeti.harmonicOnNhd_comp_linearIsometryEquiv_right_iff`: harmonicity is invariant
   under linear isometric changes of variable.
-* `TauCeti.harmonicAt_comp_add_right_iff`, `TauCeti.harmonicAt_comp_sub_right_iff`,
-  `TauCeti.harmonicOnNhd_comp_add_right_iff`: harmonicity is invariant under translation.
+* {forward}`TauCeti.harmonicAt_comp_add_right_iff`,
+  {forward}`TauCeti.harmonicAt_comp_sub_right_iff`,
+  {forward}`TauCeti.harmonicOnNhd_comp_add_right_iff`: harmonicity is invariant under translation.
 -/
 
 public section
@@ -44,8 +48,9 @@ variable
   {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Harmonicity is invariant under isometric changes of variable.** For a linear isometry
-equivalence `l`, the function `f ∘ l` is harmonic at `x` iff `f` is harmonic at `l x`. -/
+/-- *Harmonicity is invariant under isometric changes of variable.* For a linear isometry
+equivalence {lean}`l`, the function $`f \circ l` is harmonic at {lean}`x` iff {lean}`f` is harmonic
+at {lean}`l x`. -/
 theorem harmonicAt_comp_linearIsometryEquiv_right_iff (l : E ≃ₗᵢ[ℝ] E') {f : E' → F}
     {x : E} : HarmonicAt (f ∘ l) x ↔ HarmonicAt f (l x) := by
   have hcd : ContDiffAt ℝ 2 (f ∘ l) x ↔ ContDiffAt ℝ 2 f (l x) := by
@@ -66,8 +71,8 @@ theorem harmonicAt_comp_linearIsometryEquiv_right_iff (l : E ≃ₗᵢ[ℝ] E') 
       (f₂ := (0 : E' → F))).symm
   exact ⟨fun hf ↦ ⟨hcd.1 hf.1, hlap.1 hf.2⟩, fun hf ↦ ⟨hcd.2 hf.1, hlap.2 hf.2⟩⟩
 
-/-- **Harmonicity is invariant under translation.** The function `y ↦ f (y + a)` is harmonic
-at `x` iff `f` is harmonic at `x + a`. -/
+/-- *Harmonicity is invariant under translation.* The function $`y \mapsto f (y + a)` is harmonic
+at {lean}`x` iff {lean}`f` is harmonic at $`x + a`. -/
 theorem harmonicAt_comp_add_right_iff {f : E → F} {x a : E} :
     HarmonicAt (fun y ↦ f (y + a)) x ↔ HarmonicAt f (x + a) := by
   have hcd : ContDiffAt ℝ 2 (fun y ↦ f (y + a)) x ↔ ContDiffAt ℝ 2 f (x + a) := by
@@ -98,14 +103,15 @@ theorem harmonicAt_comp_add_right_iff {f : E → F} {x a : E} :
       (f₂ := (0 : E → F))).symm
   exact ⟨fun hf ↦ ⟨hcd.1 hf.1, hlap.1 hf.2⟩, fun hf ↦ ⟨hcd.2 hf.1, hlap.2 hf.2⟩⟩
 
-/-- **Harmonicity is invariant under translation.** The function `y ↦ f (y - a)` is harmonic
-at `x` iff `f` is harmonic at `x - a`. -/
+/-- *Harmonicity is invariant under translation.* The function $`y \mapsto f (y - a)` is harmonic
+at {lean}`x` iff {lean}`f` is harmonic at $`x - a`. -/
 theorem harmonicAt_comp_sub_right_iff {f : E → F} {x a : E} :
     HarmonicAt (fun y ↦ f (y - a)) x ↔ HarmonicAt f (x - a) := by
   simpa only [sub_eq_add_neg] using harmonicAt_comp_add_right_iff (f := f) (x := x) (a := -a)
 
-/-- **Harmonicity is invariant under affine isometries.** For an affine isometry equivalence
-`e`, the function `f ∘ e` is harmonic at `x` iff `f` is harmonic at `e x`. -/
+/-- *Harmonicity is invariant under affine isometries.* For an affine isometry equivalence
+{lean}`e`, the function $`f \circ e` is harmonic at {lean}`x` iff {lean}`f` is harmonic at
+{lean}`e x`. -/
 theorem harmonicAt_comp_affineIsometryEquiv_right_iff (e : E ≃ᵃⁱ[ℝ] E') {f : E' → F}
     {x : E} : HarmonicAt (f ∘ e) x ↔ HarmonicAt f (e x) := by
   have hcomp : f ∘ e = (fun y ↦ f (y + e 0)) ∘ e.linearIsometryEquiv := by

@@ -10,40 +10,47 @@ public import TauCeti.Analysis.Normed.Operator.LinearPMap.Relative.Compact
 import Mathlib.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.KatoRellich
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SubmoduleAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively compact perturbations on Hilbert space
 
-Let `A : E →ₗ.[𝕜] F` be a closable partial linear map between Hilbert spaces over an `RCLike`
-field, and let `V` be `A`-compact (`LinearPMap.IsRelativelyCompact`). Then `V` has `A`-bound zero:
-for every `ε > 0` there is an `a` with `‖V x‖ ≤ a ‖x‖ + ε ‖A x‖` on `dom A`
-(`LinearPMap.IsRelativelyCompact.exists_isRelativelyBounded`; Teschl, Lemma 6.22, and Kato,
-§IV.1.3). Closability cannot be dropped: for a discontinuous linear functional `φ` on a
-dense subspace and a unit vector `e`, the map `A = V = φ(·) e` is `A`-compact with `A`-bound one.
+Let $`A` (a {name}`LinearPMap` from $`E` to $`F` over $`\Bbbk`) be a closable partial linear map
+between Hilbert spaces over an {name}`RCLike` field, and let $`V` be $`A`-compact
+({name}`LinearPMap.IsRelativelyCompact`). Then $`V` has $`A`-bound zero: for every
+$`\varepsilon > 0` there is an $`a` with $`\|V x\| \le a \|x\| + \varepsilon \|A x\|` on
+$`\operatorname{dom}(A)` ({forward}`LinearPMap.IsRelativelyCompact.exists_isRelativelyBounded`;
+Teschl, Lemma 6.22, and Kato, §IV.1.3). Closability cannot be dropped: for a discontinuous linear
+functional $`\varphi` on a dense subspace and a unit vector $`e`, the map
+$`A = V = \varphi(\cdot) e` is $`A`-compact with $`A`-bound one.
 
-Consequently `V` stays compact relative to `A + V` (Teschl, Lemma 6.23). Over any `RCLike` field,
-a symmetric `A`-compact perturbation of a self-adjoint `A` is self-adjoint on `dom A`, by the
-Kato–Rellich theorem (`IsSelfAdjoint.add_of_isRelativelyCompact`), and the resolvents of `A + V`
-and `A` differ by a compact operator at every nonreal point, the input of Weyl's theorem.
+Consequently $`V` stays compact relative to $`A + V` (Teschl, Lemma 6.23). Over any {name}`RCLike`
+field, a symmetric $`A`-compact perturbation of a self-adjoint $`A` is self-adjoint on
+$`\operatorname{dom}(A)`, by the Kato–Rellich theorem
+({forward}`IsSelfAdjoint.add_of_isRelativelyCompact`), and the resolvents of $`A + V` and $`A`
+differ by a compact operator at every nonreal point, the input of Weyl's theorem.
 
 ## Main declarations
 
-* `LinearPMap.tendsto_dual_apply_of_isClosable`: for closable `A` and `A`-bounded `V`, a family
-  `uᵢ → 0` of `dom A` with `‖A uᵢ‖` eventually bounded has `V uᵢ → 0` weakly.
-* `LinearPMap.IsRelativelyCompact.exists_isRelativelyBounded`: for closable `A`, relative
+* {forward}`LinearPMap.tendsto_dual_apply_of_isClosable`: for closable $`A` and $`A`-bounded $`V`, a
+  family $`u_i \to 0` of $`\operatorname{dom}(A)` with $`\|A u_i\|` eventually bounded has
+  $`V u_i \to 0` weakly.
+* {forward}`LinearPMap.IsRelativelyCompact.exists_isRelativelyBounded`: for closable $`A`, relative
   compactness gives relative bound zero.
-* `LinearPMap.IsRelativelyCompact.add_right`, `LinearPMap.IsRelativelyCompact.add_right_self`: for
-  closable `A` and `A`-compact `V`, every `A`-compact map, in particular `V`, is
-  `(A + V)`-compact.
-* `IsSelfAdjoint.add_of_isRelativelyCompact`: symmetric relatively compact perturbations of a
-  self-adjoint operator are self-adjoint.
-* `IsSelfAdjoint.isCompactOperator_resolvent_add_sub_of_isRelativelyCompact`: the resolvent
+* {forward}`LinearPMap.IsRelativelyCompact.add_right`,
+  {forward}`LinearPMap.IsRelativelyCompact.add_right_self`: for closable $`A` and $`A`-compact $`V`,
+  every $`A`-compact map, in particular $`V`, is $`(A + V)`-compact.
+* {forward}`IsSelfAdjoint.add_of_isRelativelyCompact`: symmetric relatively compact perturbations of
+  a self-adjoint operator are self-adjoint.
+* {forward}`IsSelfAdjoint.isCompactOperator_resolvent_add_sub_of_isRelativelyCompact`: the resolvent
   difference is compact at every nonreal point.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, AMS (2009), Lemmas 6.22 and 6.23.
-* T. Kato, *Perturbation Theory for Linear Operators*, 2nd ed., Springer (1976), §IV.1.3 and
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, AMS (2009), Lemmas 6.22 and 6.23.
+* T. Kato, _Perturbation Theory for Linear Operators_, 2nd ed., Springer (1976), §IV.1.3 and
   Theorem V.4.3.
 -/
 
@@ -57,8 +64,9 @@ namespace LinearPMap
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- For a closable `A`, an `A`-bounded `V` and a family `uᵢ → 0` of `dom A` with `‖A uᵢ‖`
-eventually bounded, the vectors `V uᵢ` tend to zero weakly. -/
+/-- For a closable {lean}`A`, an {lean}`A`-bounded {lean}`V` and a family $`u_i \to 0` of
+$`\operatorname{dom}(A)` with $`\|A u_i\|` eventually bounded, the vectors $`V u_i` tend to zero
+weakly. -/
 theorem tendsto_dual_apply_of_isClosable {G : Type*} [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
     {A : E →ₗ.[𝕜] F} {V : E →ₗ.[𝕜] G} (hA : A.IsClosable) {a b : ℝ}
     (hV : V.IsRelativelyBounded A a b) {ι : Type*} {l : Filter ι} {u : ι → A.domain} {C : ℝ}
@@ -88,9 +96,10 @@ theorem tendsto_dual_apply_of_isClosable {G : Type*} [SeminormedAddCommGroup G] 
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **A relatively compact map has relative bound zero** (Teschl, Lemma 6.22; Kato, §IV.1.3).
-Let `A` be a closable partial linear map between Hilbert spaces. If `V` is `A`-compact, then for
-every `ε > 0` there is an `a` with `‖V x‖ ≤ a ‖x‖ + ε ‖A x‖` on `dom A`. -/
+/-- *A relatively compact map has relative bound zero* (Teschl, Lemma 6.22; Kato, §IV.1.3). Let
+{lean}`A` be a closable partial linear map between Hilbert spaces. If {lean}`V` is
+{lean}`A`-compact, then for every $`\varepsilon > 0` there is an $`a` with
+$`\|V x\| \le a \|x\| + \varepsilon \|A x\|` on $`\operatorname{dom}(A)`. -/
 theorem IsRelativelyCompact.exists_isRelativelyBounded {A : E →ₗ.[𝕜] F} {V : E →ₗ.[𝕜] G}
     (hV : V.IsRelativelyCompact A) (hA : A.IsClosable) {ε : ℝ} (hε : 0 < ε) :
     ∃ a, V.IsRelativelyBounded A a ε := by
@@ -126,8 +135,8 @@ theorem IsRelativelyCompact.exists_isRelativelyBounded {A : E →ₗ.[𝕜] F} {
   rw [hw0, norm_zero] at hw
   linarith
 
-/-- **Relatively compact perturbations preserve relative compactness.** If `A` is closable and
-`V` is `A`-compact, then every `A`-compact `W` is `(A + V)`-compact. -/
+/-- *Relatively compact perturbations preserve relative compactness.* If {lean}`A` is closable and
+{lean}`V` is {lean}`A`-compact, then every {lean}`A`-compact {lean}`W` is $`(A + V)`-compact. -/
 theorem IsRelativelyCompact.add_right {S H : Type*} [Ring S] {σ : 𝕜 →+* S} [AddCommGroup H]
     [TopologicalSpace H] [Module S H] {A V : E →ₗ.[𝕜] F} {W : E →ₛₗ.[σ] H}
     (hW : W.IsRelativelyCompact A) (hV : V.IsRelativelyCompact A) (hA : A.IsClosable) :
@@ -135,8 +144,8 @@ theorem IsRelativelyCompact.add_right {S H : Type*} [Ring S] {σ : 𝕜 →+* S}
   obtain ⟨a, ha⟩ := hV.exists_isRelativelyBounded hA one_half_pos
   exact hW.add_right_of_isRelativelyBounded ha (by norm_num)
 
-/-- **A relatively compact perturbation stays relatively compact** (Teschl, Lemma 6.23). If `A`
-is closable and `V` is `A`-compact, then `V` is `(A + V)`-compact. -/
+/-- *A relatively compact perturbation stays relatively compact* (Teschl, Lemma 6.23). If {lean}`A`
+is closable and {lean}`V` is {lean}`A`-compact, then {lean}`V` is $`(A + V)`-compact. -/
 theorem IsRelativelyCompact.add_right_self {A V : E →ₗ.[𝕜] F} (hV : V.IsRelativelyCompact A)
     (hA : A.IsClosable) : V.IsRelativelyCompact (A + V) :=
   hV.add_right hV hA
@@ -148,16 +157,17 @@ open LinearPMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] {A V : E →ₗ.[𝕜] E}
 
-/-- **Relatively compact perturbations preserve self-adjointness.** If `A` is self-adjoint and
-`V` is symmetric and `A`-compact, then `A + V`, with domain `dom A`, is self-adjoint. -/
+/-- *Relatively compact perturbations preserve self-adjointness.* If {lean}`A` is self-adjoint and
+{lean}`V` is symmetric and {lean}`A`-compact, then $`A + V`, with domain $`\operatorname{dom}(A)`,
+is self-adjoint. -/
 theorem IsSelfAdjoint.add_of_isRelativelyCompact (hA : IsSelfAdjoint A)
     (hV : V.IsFormalAdjoint V) (hAV : V.IsRelativelyCompact A) : IsSelfAdjoint (A + V) := by
   obtain ⟨a, ha⟩ := hAV.exists_isRelativelyBounded hA.isClosed.isClosable one_half_pos
   exact hA.add_of_isRelativelyBounded hV ha (by norm_num)
 
-/-- **Compact resolvent difference of a relatively compact perturbation.** If `A` is
-self-adjoint and `V` is symmetric and `A`-compact, then at every `z` with nonzero imaginary part
-`R_{A+V}(z) - R_A(z)` is a compact operator. -/
+/-- *Compact resolvent difference of a relatively compact perturbation.* If {lean}`A` is
+self-adjoint and {lean}`V` is symmetric and {lean}`A`-compact, then at every {lean}`z` with nonzero
+imaginary part $`R_{A+V}(z) - R_A(z)` is a compact operator. -/
 theorem IsSelfAdjoint.isCompactOperator_resolvent_add_sub_of_isRelativelyCompact
     (hA : IsSelfAdjoint A) (hV : V.IsFormalAdjoint V) (hAV : V.IsRelativelyCompact A) {z : 𝕜}
     (hz : RCLike.im z ≠ 0) : IsCompactOperator ((A + V).resolvent z - A.resolvent z) :=

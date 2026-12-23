@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending orthonormal frames
 
 In an inner product space of dimension at least four, every orthonormal pair extends to an
-orthonormal four-frame (`Orthonormal.exists_fin_four_extension`). The span of an orthonormal
-`(k + l)`-frame has an orthonormal basis whose first `k` vectors lie in the kernel of a given
-linear map into a space of dimension at most `l`
-(`Orthonormal.exists_orthonormalBasis_span_apply_castAdd_eq_zero`). In a space of dimension
-`n + 1`, every unit vector is the first vector of an orthonormal basis indexed by `Fin (n + 1)`
-(`TauCeti.exists_orthonormalBasis_fin_apply_zero_eq`), and more generally every orthonormal
-`k`-frame consists of the first `k` vectors of an orthonormal basis indexed by `Fin n`
-(`TauCeti.exists_orthonormalBasis_fin_apply_castLE_eq`). In the same way an orthonormal `k`-frame
-in the span of an orthonormal `n`-frame `v` consists of the first `k` vectors of an orthonormal
-`n`-frame with the span of `v` (`Orthonormal.exists_orthonormal_span_eq_apply_castLE_eq`).
+orthonormal four-frame ({forward}`Orthonormal.exists_fin_four_extension`). The span of an
+orthonormal $`(k + l)`-frame has an orthonormal basis whose first $`k` vectors lie in the kernel of
+a given linear map into a space of dimension at most $`l`
+({forward}`Orthonormal.exists_orthonormalBasis_span_apply_castAdd_eq_zero`). In a space of dimension
+$`n + 1`, every unit vector is the first vector of an orthonormal basis indexed by
+{forward_lean}`Fin (n + 1)` ({forward}`TauCeti.exists_orthonormalBasis_fin_apply_zero_eq`), and more
+generally every orthonormal $`k`-frame consists of the first $`k` vectors of an orthonormal basis
+indexed by {forward_lean}`Fin n` ({forward}`TauCeti.exists_orthonormalBasis_fin_apply_castLE_eq`).
+In the same way an orthonormal $`k`-frame in the span of an orthonormal $`n`-frame $`v` consists of
+the first $`k` vectors of an orthonormal $`n`-frame with the span of $`v`
+({forward}`Orthonormal.exists_orthonormal_span_eq_apply_castLE_eq`).
 -/
 
 public section
@@ -30,8 +34,9 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- In a finite-dimensional space of dimension `n`, every orthonormal family `e` of `k` vectors
-consists of the first `k` vectors of an orthonormal basis indexed by `Fin n`. -/
+/-- In a finite-dimensional space of dimension {lean}`n`, every orthonormal family {lean}`e` of
+{lean}`k` vectors consists of the first {lean}`k` vectors of an orthonormal basis indexed by
+{lean}`Fin n`. -/
 theorem exists_orthonormalBasis_fin_apply_castLE_eq [FiniteDimensional 𝕜 E] {k n : ℕ}
     (hn : Module.finrank 𝕜 E = n) (hkn : k ≤ n) {e : Fin k → E} (he : Orthonormal 𝕜 e) :
     ∃ b : OrthonormalBasis (Fin n) 𝕜 E, ∀ i, b (Fin.castLE hkn i) = e i := by
@@ -44,8 +49,8 @@ theorem exists_orthonormalBasis_fin_apply_castLE_eq [FiniteDimensional 𝕜 E] {
   obtain ⟨b, hb⟩ := hv.exists_orthonormalBasis_extension_of_card_eq (by simp [hn])
   exact ⟨b, fun i ↦ (hb _ (Set.mem_range_self i)).trans (by simp [v])⟩
 
-/-- In a space of dimension `n + 1`, every unit vector `e` is the first vector of an orthonormal
-basis indexed by `Fin (n + 1)`. -/
+/-- In a space of dimension $`n + 1`, every unit vector {lean}`e` is the first vector of an
+orthonormal basis indexed by {lean}`Fin (n + 1)`. -/
 theorem exists_orthonormalBasis_fin_apply_zero_eq {n : ℕ} (hn : Module.finrank 𝕜 E = n + 1)
     {e : E} (he : ‖e‖ = 1) : ∃ b : OrthonormalBasis (Fin (n + 1)) 𝕜 E, b 0 = e := by
   have : FiniteDimensional 𝕜 E := Module.finite_of_finrank_eq_succ hn
@@ -59,8 +64,8 @@ namespace Orthonormal
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- In dimension at least four, every orthonormal pair `![u, v]` extends to an orthonormal
-four-frame `f` with `f 0 = u` and `f 2 = v`. -/
+/-- In dimension at least four, every orthonormal pair {lean}`![u, v]` extends to an orthonormal
+four-frame $`f` with `f 0 = u` and `f 2 = v`. -/
 theorem exists_fin_four_extension {u v : E} (huv : Orthonormal 𝕜 ![u, v])
     (hn : 4 ≤ Module.finrank 𝕜 E) :
     ∃ f : Fin 4 → E, Orthonormal 𝕜 f ∧ f 0 = u ∧ f 2 = v := by
@@ -75,8 +80,9 @@ theorem exists_fin_four_extension {u v : E} (huv : Orthonormal 𝕜 ![u, v])
   simp [Fin.forall_fin_succ, hu, hv, huv0, hw₁, hw₂, hw₁o u (by simp),
     inner_eq_zero_symm.2 (hw₁o v (by simp)), hw₂o u (by simp), hw₂o v (by simp), hw₂o w₁ (by simp)]
 
-/-- The span of an orthonormal `(k + l)`-frame `u` has an orthonormal basis whose first `k`
-vectors lie in the kernel of a linear map `q` into a space of dimension at most `l`. -/
+/-- The span of an orthonormal $`(k + l)`-frame {lean}`u` has an orthonormal basis whose first
+{lean}`k` vectors lie in the kernel of a linear map {lean}`q` into a space of dimension at most
+{lean}`l`. -/
 theorem exists_orthonormalBasis_span_apply_castAdd_eq_zero {k l : ℕ} {u : Fin (k + l) → E}
     (hu : Orthonormal 𝕜 u) {G : Type*} [AddCommGroup G] [Module 𝕜 G] [FiniteDimensional 𝕜 G]
     (q : E →ₗ[𝕜] G) (hq : Module.finrank 𝕜 G ≤ l) :
@@ -104,9 +110,9 @@ theorem exists_orthonormalBasis_span_apply_castAdd_eq_zero {k l : ℕ} {u : Fin 
   rw [Fin.castAdd, hc, ← LinearMap.domRestrict_apply]
   exact LinearMap.mem_ker.1 (B (Fin.castLE hK i)).property
 
-/-- An orthonormal family `e` of `k` vectors in the span of an orthonormal family `v` of `n ≥ k`
-vectors consists of the first `k` vectors of an orthonormal family of `n` vectors with the same
-span as `v`. -/
+/-- An orthonormal family {lean}`e` of {lean}`k` vectors in the span of an orthonormal family
+{lean}`v` of $`n \ge k` vectors consists of the first {lean}`k` vectors of an orthonormal family of
+{lean}`n` vectors with the same span as {lean}`v`. -/
 theorem exists_orthonormal_span_eq_apply_castLE_eq {n : ℕ} {v : Fin n → E} (hv : Orthonormal 𝕜 v)
     {k : ℕ} (hkn : k ≤ n) {e : Fin k → E} (he : Orthonormal 𝕜 e)
     (hev : ∀ i, e i ∈ Submodule.span 𝕜 (Set.range v)) :

@@ -7,39 +7,49 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SemiboundedForm
 public import TauCeti.LinearAlgebra.LinearPMap.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and unitary transport of semibounded forms
 
-Let `q` be a semibounded form on an inner product space `H` (`TauCeti.SemiboundedForm 𝕜 H`). This
-file transports `q` along two operations.
+Let $`q` be a semibounded form on an inner product space $`H` (a
+{name}`TauCeti.SemiboundedForm` over $`𝕜`). This file transports $`q` along two operations.
 
-* **Restriction.** For a subspace `W` of the form domain, `q.restrict W hW` is `q` on `W`. It keeps
-  every lower bound of `q` (`TauCeti.SemiboundedForm.IsLowerBound.restrict`), and its form spaces
-  embed isometrically into those of `q` (`TauCeti.SemiboundedForm.restrictFormSpaceIsometry`), with
-  image the vectors whose underlying vector lies in `W`. So when `q` is closed, `q.restrict W hW` is
-  closed exactly when `W` is closed in the form norm of `q`
-  (`TauCeti.SemiboundedForm.isClosed_restrict_iff`). When `W` is dense in `H`, the operator
-  represented by the restriction has graph `{(u, h) | u ∈ W, ∀ v ∈ W, q u v = ⟪h, v⟫_𝕜}`
-  (`TauCeti.SemiboundedForm.mem_graph_operator_restrict_iff`).
-* **Unitary transport.** For a linear isometric equivalence `U : H ≃ₗᵢ[𝕜] H'`, `q.map U` is the
-  form `(u, v) ↦ q (U⁻¹ u) (U⁻¹ v)` on `U D`. It is functorial in `U`
-  (`TauCeti.SemiboundedForm.map_refl`, `TauCeti.SemiboundedForm.map_trans`). It has the same lower
-  bounds, isometric form spaces (`TauCeti.SemiboundedForm.mapFormSpaceEquiv`), is closed exactly
-  when `q` is, and represents the unitary conjugate `U A U⁻¹` of the operator `A` represented by
-  `q` (`TauCeti.SemiboundedForm.operator_map`).
+* *Restriction.* For a subspace $`W` of the form domain, {forward}`TauCeti.SemiboundedForm.restrict`
+  applied to $`q`, $`W` and $`hW` is $`q` on $`W`. It keeps every lower bound of $`q`
+  ({forward}`TauCeti.SemiboundedForm.IsLowerBound.restrict`), and its form spaces embed
+  isometrically into those of $`q` ({forward}`TauCeti.SemiboundedForm.restrictFormSpaceIsometry`),
+  with image the vectors whose underlying vector lies in $`W`. So when $`q` is closed,
+  {forward}`TauCeti.SemiboundedForm.restrict` applied to $`q`, $`W` and $`hW` is closed exactly when
+  $`W` is closed in the form norm of $`q`
+  ({forward}`TauCeti.SemiboundedForm.isClosed_restrict_iff`). When $`W` is dense in $`H`, the
+  operator represented by the restriction has graph
+  $`\{(u, h) \mid u \in W,\ \forall v \in W,\ q(u, v) = \langle h, v\rangle_{\Bbbk}\}`
+  ({forward}`TauCeti.SemiboundedForm.mem_graph_operator_restrict_iff`).
+* *Unitary transport.* For a linear isometric equivalence $`U` from $`H` to $`H'`,
+  {forward}`TauCeti.SemiboundedForm.map` of $`q` along $`U` is the form
+  $`(u, v) \mapsto q(U^{-1}(u), U^{-1}(v))` on $`U(D)`. It is functorial in $`U`
+  ({forward}`TauCeti.SemiboundedForm.map_refl`, {forward}`TauCeti.SemiboundedForm.map_trans`). It
+  has the same lower bounds, isometric form spaces
+  ({forward}`TauCeti.SemiboundedForm.mapFormSpaceEquiv`), is closed exactly when $`q` is, and
+  represents the unitary conjugate $`U A U^{-1}` of the operator $`A` represented by $`q`
+  ({forward}`TauCeti.SemiboundedForm.operator_map`).
 
 ## Main declarations
 
-* `TauCeti.SemiboundedForm.restrict`: the restriction to a subspace of the form domain.
-* `TauCeti.SemiboundedForm.isClosed_restrict_iff`: closedness of a restriction of a closed form.
-* `TauCeti.SemiboundedForm.mem_graph_operator_restrict_iff`: the operator of a restriction.
-* `TauCeti.SemiboundedForm.map`: unitary transport of a form.
-* `TauCeti.SemiboundedForm.isClosed_map_iff`, `TauCeti.SemiboundedForm.operator_map`.
+* {forward}`TauCeti.SemiboundedForm.restrict`: the restriction to a subspace of the form domain.
+* {forward}`TauCeti.SemiboundedForm.isClosed_restrict_iff`: closedness of a restriction of a closed
+  form.
+* {forward}`TauCeti.SemiboundedForm.mem_graph_operator_restrict_iff`: the operator of a restriction.
+* {forward}`TauCeti.SemiboundedForm.map`: unitary transport of a form.
+* {forward}`TauCeti.SemiboundedForm.isClosed_map_iff`,
+  {forward}`TauCeti.SemiboundedForm.operator_map`.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, 2nd ed., AMS (2014), §2.3,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, 2nd ed., AMS (2014), §2.3,
   Theorem 2.13, for the operator represented by a closed form.
 -/
 
@@ -63,7 +73,7 @@ section Restrict
 
 variable (W : Submodule 𝕜 H) (hW : W ≤ q.domain)
 
-/-- The **restriction** of a semibounded form `q` to a subspace `W` of its form domain. -/
+/-- The *restriction* of a semibounded form {lean}`q` to a subspace {lean}`W` of its form domain. -/
 def restrict : SemiboundedForm 𝕜 H where
   domain := W
   form := (q.form.comp (Submodule.inclusion hW)).compl₂ (Submodule.inclusion hW)
@@ -72,12 +82,12 @@ def restrict : SemiboundedForm 𝕜 H where
     obtain ⟨γ, hγ⟩ := q.exists_lowerBound
     exact ⟨γ, fun u ↦ hγ (Submodule.inclusion hW u)⟩
 
-/-- The form domain of the restriction to `W` is `W`. -/
+/-- The form domain of the restriction to {lean}`W` is {lean}`W`. -/
 @[simp]
 theorem restrict_domain : (q.restrict W hW).domain = W :=
   (rfl)
 
-/-- The inclusion of the form domain of a restriction into the form domain of `q`. -/
+/-- The inclusion of the form domain of a restriction into the form domain of {lean}`q`. -/
 def restrictInclusion : (q.restrict W hW).domain →ₗ[𝕜] q.domain :=
   Submodule.inclusion ((q.restrict_domain W hW).le.trans hW)
 
@@ -87,7 +97,7 @@ theorem coe_restrictInclusion (u : (q.restrict W hW).domain) :
     (q.restrictInclusion W hW u : H) = u :=
   Submodule.coe_inclusion _ u
 
-/-- The restriction to `W` is `q` on the vectors of `W`. -/
+/-- The restriction to {lean}`W` is {lean}`q` on the vectors of {lean}`W`. -/
 @[simp]
 theorem restrict_form_apply (u v : (q.restrict W hW).domain) :
     (q.restrict W hW).form u v = q.form (q.restrictInclusion W hW u) (q.restrictInclusion W hW v) :=
@@ -95,13 +105,13 @@ theorem restrict_form_apply (u v : (q.restrict W hW).domain) :
 
 variable {q W}
 
-/-- **A restriction keeps every lower bound.** -/
+/-- *A restriction keeps every lower bound.* -/
 theorem IsLowerBound.restrict {γ : ℝ} (hγ : q.IsLowerBound γ) :
     (q.restrict W hW).IsLowerBound γ :=
   (isLowerBound_iff _).mpr fun u ↦ by
     simpa using (isLowerBound_iff q).mp hγ (q.restrictInclusion W hW u)
 
-/-- An admissible shift of `q` is admissible for every restriction of `q`. -/
+/-- An admissible shift of {lean}`q` is admissible for every restriction of {lean}`q`. -/
 theorem IsAdmissibleShift.restrict {α : ℝ} (hα : q.IsAdmissibleShift α) :
     (q.restrict W hW).IsAdmissibleShift α :=
   let ⟨γ, hγ, hγα⟩ := (isAdmissibleShift_iff q).mp hα
@@ -109,8 +119,8 @@ theorem IsAdmissibleShift.restrict {α : ℝ} (hα : q.IsAdmissibleShift α) :
 
 variable {α : ℝ} (hα : q.IsAdmissibleShift α)
 
-/-- The form space of a restriction embeds isometrically into the form space of `q`: the form norm
-of the restriction is the form norm of `q`. -/
+/-- The form space of a restriction embeds isometrically into the form space of {lean}`q`: the form
+norm of the restriction is the form norm of {lean}`q`. -/
 def restrictFormSpaceIsometry :
     (q.restrict W hW).FormSpace α (hα.restrict hW) →ₗᵢ[𝕜] q.FormSpace α hα :=
   LinearMap.isometryOfInner
@@ -140,7 +150,7 @@ theorem toFormSpace_symm_restrictFormSpaceIsometry
   rw [restrictFormSpaceIsometry_toFormSpace, LinearEquiv.symm_apply_apply,
     LinearEquiv.symm_apply_apply]
 
-/-- The isometry of form spaces commutes with the inclusions into `H`. -/
+/-- The isometry of form spaces commutes with the inclusions into {lean}`H`. -/
 theorem inclusion_restrictFormSpaceIsometry (x : (q.restrict W hW).FormSpace α (hα.restrict hW)) :
     q.inclusion hα (q.restrictFormSpaceIsometry hW hα x) =
       (q.restrict W hW).inclusion (hα.restrict hW) x := by
@@ -148,8 +158,8 @@ theorem inclusion_restrictFormSpaceIsometry (x : (q.restrict W hW).FormSpace α 
   rw [restrictFormSpaceIsometry_toFormSpace, inclusion_toFormSpace, inclusion_toFormSpace,
     coe_restrictInclusion]
 
-/-- The image of the form space of a restriction to `W` consists of the vectors of the form space
-of `q` whose underlying vector lies in `W`. -/
+/-- The image of the form space of a restriction to {lean}`W` consists of the vectors of the form
+space of {lean}`q` whose underlying vector lies in {lean}`W`. -/
 theorem range_restrictFormSpaceIsometry :
     Set.range (q.restrictFormSpaceIsometry hW hα) = {x | q.inclusion hα x ∈ W} := by
   ext x
@@ -163,7 +173,8 @@ theorem range_restrictFormSpaceIsometry :
     convert (q.toFormSpace hα).apply_symm_apply x
     exact Subtype.ext ((q.coe_restrictInclusion W hW _).trans (q.inclusion_apply hα x))
 
-/-- If a restriction of `q` to `W` is closed, then `W` is closed in the form norm of `q`. -/
+/-- If a restriction of {lean}`q` to {lean}`W` is closed, then {lean}`W` is closed in the form norm
+of {lean}`q`. -/
 theorem isClosed_setOf_inclusion_mem_of_isClosed_restrict (h : (q.restrict W hW).IsClosed) :
     _root_.IsClosed {x : q.FormSpace α hα | q.inclusion hα x ∈ W} := by
   have := ((q.restrict W hW).isClosed_iff_completeSpace (hα.restrict hW)).mp h
@@ -171,8 +182,9 @@ theorem isClosed_setOf_inclusion_mem_of_isClosed_restrict (h : (q.restrict W hW)
   exact ((completeSpace_iff_isComplete_range
     (q.restrictFormSpaceIsometry hW hα).isometry.isUniformInducing).mp this).isClosed
 
-/-- **Closed restrictions of a closed form.** The restriction of a closed form `q` to a subspace
-`W` of its form domain is closed exactly when `W` is closed in the form norm of `q`. -/
+/-- *Closed restrictions of a closed form.* The restriction of a closed form {lean}`q` to a subspace
+{lean}`W` of its form domain is closed exactly when {lean}`W` is closed in the form norm of
+{lean}`q`. -/
 theorem isClosed_restrict_iff (hq : q.IsClosed) :
     (q.restrict W hW).IsClosed ↔ _root_.IsClosed {x : q.FormSpace α hα | q.inclusion hα x ∈ W} := by
   refine ⟨q.isClosed_setOf_inclusion_mem_of_isClosed_restrict hW hα, fun h ↦ ?_⟩
@@ -183,9 +195,10 @@ theorem isClosed_restrict_iff (hq : q.IsClosed) :
   exact h.isComplete
 
 variable (q) {hW} in
-/-- **The operator represented by a restriction.** For a subspace `W` of the form domain which is
-dense in `H`, the graph of the operator represented by `q.restrict W hW` consists of the pairs
-`(x, h)` with `x ∈ W` and `q x v = ⟪h, v⟫_𝕜` for every `v ∈ W`. -/
+/-- *The operator represented by a restriction.* For a subspace {lean}`W` of the form domain which
+is dense in {lean}`H`, the graph of the operator represented by {lean}`q.restrict W hW` consists of
+the pairs $`(x, h)` with $`x \in W` and $`q(x, v) = \langle h, v\rangle_{\Bbbk}` for every
+$`v \in W`. -/
 theorem mem_graph_operator_restrict_iff (hd : Dense ((q.restrict W hW).domain : Set H)) {x h : H} :
     (x, h) ∈ ((q.restrict W hW).operator hd).graph ↔
       ∃ hx : x ∈ W, ∀ v (hv : v ∈ W), q.form ⟨x, hW hx⟩ ⟨v, hW hv⟩ = ⟪h, v⟫_𝕜 := by
@@ -198,8 +211,9 @@ theorem mem_graph_operator_restrict_iff (hd : Dense ((q.restrict W hW).domain : 
     exact ⟨x, hx, rfl, hv⟩
 
 variable {hW} in
-/-- The operator represented by the restriction of `q` to a dense subspace `W` of the form domain
-which is closed in the form norm is self-adjoint, when `q` is closed and `H` is complete. -/
+/-- The operator represented by the restriction of {lean}`q` to a dense subspace {lean}`W` of the
+form domain which is closed in the form norm is self-adjoint, when {lean}`q` is closed and {lean}`H`
+is complete. -/
 theorem isSelfAdjoint_operator_restrict [CompleteSpace H] (hq : q.IsClosed)
     (hd : Dense ((q.restrict W hW).domain : Set H))
     (hWc : _root_.IsClosed {x : q.FormSpace α hα | q.inclusion hα x ∈ W}) :
@@ -214,8 +228,8 @@ section Map
 
 variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace 𝕜 H'] (U : H ≃ₗᵢ[𝕜] H')
 
-/-- The **unitary transport** of a semibounded form `q` along `U : H ≃ₗᵢ[𝕜] H'`: the form
-`(u, v) ↦ q (U⁻¹ u) (U⁻¹ v)` on the image `U D` of the form domain `D`. -/
+/-- The *unitary transport* of a semibounded form {lean}`q` along {lean}`U : H ≃ₗᵢ[𝕜] H'`: the form
+$`(u, v) \mapsto q(U^{-1}(u), U^{-1}(v))` on the image $`U(D)` of the form domain $`D`. -/
 def map : SemiboundedForm 𝕜 H' where
   domain := q.domain.map (U.toLinearEquiv : H →ₗ[𝕜] H')
   form := (q.form.comp (U.toLinearEquiv.submoduleMap q.domain).symm.toLinearMap).compl₂
@@ -226,32 +240,33 @@ def map : SemiboundedForm 𝕜 H' where
     refine ⟨γ, fun u ↦ ?_⟩
     simpa using hγ ((U.toLinearEquiv.submoduleMap q.domain).symm u)
 
-/-- The form domain of `q.map U` is the image of the form domain under `U`. -/
+/-- The form domain of {lean}`q.map U` is the image of the form domain under {lean}`U`. -/
 @[simp]
 theorem map_domain : (q.map U).domain = q.domain.map (U.toLinearEquiv : H →ₗ[𝕜] H') :=
   (rfl)
 
-/-- The identification `u ↦ U u` of the form domain of `q` with that of `q.map U`. -/
+/-- The identification $`u \mapsto U u` of the form domain of {lean}`q` with that of
+{lean}`q.map U`. -/
 def mapDomainEquiv : q.domain ≃ₗ[𝕜] (q.map U).domain :=
   U.toLinearEquiv.submoduleMap q.domain
 
-/-- The underlying vector of `q.mapDomainEquiv U u` is `U u`. -/
+/-- The underlying vector of {lean}`q.mapDomainEquiv U u` is {lean}`U u`. -/
 @[simp]
 theorem coe_mapDomainEquiv (u : q.domain) : (q.mapDomainEquiv U u : H') = U u :=
   U.toLinearEquiv.submoduleMap_apply q.domain u
 
-/-- The underlying vector of `(q.mapDomainEquiv U).symm u` is `U⁻¹ u`. -/
+/-- The underlying vector of {lean}`(q.mapDomainEquiv U).symm u` is $`U^{-1} u`. -/
 @[simp]
 theorem coe_mapDomainEquiv_symm (u : (q.map U).domain) :
     ((q.mapDomainEquiv U).symm u : H) = U.symm u :=
   U.toLinearEquiv.submoduleMap_symm_apply q.domain u
 
-/-- `q.map U` is `(u, v) ↦ q (U⁻¹ u) (U⁻¹ v)`. -/
+/-- {lean}`q.map U` is $`(u, v) \mapsto q(U^{-1}(u), U^{-1}(v))`. -/
 theorem map_form_apply (u v : (q.map U).domain) :
     (q.map U).form u v = q.form ((q.mapDomainEquiv U).symm u) ((q.mapDomainEquiv U).symm v) :=
   (rfl)
 
-/-- `q.map U` on `U u` and `U v` is `q u v`. -/
+/-- {lean}`q.map U` on {lean}`U u` and {lean}`U v` is $`q(u, v)`. -/
 @[simp]
 theorem map_form_mapDomainEquiv (u v : q.domain) :
     (q.map U).form (q.mapDomainEquiv U u) (q.mapDomainEquiv U v) = q.form u v := by
@@ -274,23 +289,23 @@ theorem map_trans (V : H' ≃ₗᵢ[𝕜] H'') : q.map (U.trans V) = (q.map U).m
     exact congrArg₂ (fun a b ↦ q.form a b) (Subtype.ext (by simp [hu]))
       (Subtype.ext (by simp [hv]))
 
-/-- Transporting along `U` and then along `U⁻¹` recovers the original form. -/
+/-- Transporting along {lean}`U` and then along $`U^{-1}` recovers the original form. -/
 @[simp]
 theorem map_symm_map : (q.map U).map U.symm = q := by
   rw [← map_trans, LinearIsometryEquiv.self_trans_symm, map_refl]
 
-/-- Transporting along `U⁻¹` and then along `U` recovers the original form. -/
+/-- Transporting along $`U^{-1}` and then along {lean}`U` recovers the original form. -/
 @[simp]
 theorem map_map_symm (q' : SemiboundedForm 𝕜 H') : (q'.map U.symm).map U = q' := by
   simpa using q'.map_symm_map U.symm
 
-/-- **Unitary transport keeps the lower bounds.** -/
+/-- *Unitary transport keeps the lower bounds.* -/
 @[simp]
 theorem isLowerBound_map_iff {γ : ℝ} : (q.map U).IsLowerBound γ ↔ q.IsLowerBound γ := by
   rw [isLowerBound_iff, isLowerBound_iff, ← (q.mapDomainEquiv U).forall_congr_right]
   simp
 
-/-- **Unitary transport keeps the admissible shifts.** -/
+/-- *Unitary transport keeps the admissible shifts.* -/
 @[simp]
 theorem isAdmissibleShift_map_iff {α : ℝ} :
     (q.map U).IsAdmissibleShift α ↔ q.IsAdmissibleShift α := by
@@ -298,7 +313,7 @@ theorem isAdmissibleShift_map_iff {α : ℝ} :
 
 variable {α : ℝ} (hα : q.IsAdmissibleShift α)
 
-/-- The form spaces of `q` and of its unitary transport are isometric. -/
+/-- The form spaces of {lean}`q` and of its unitary transport are isometric. -/
 def mapFormSpaceEquiv :
     q.FormSpace α hα ≃ₗᵢ[𝕜] (q.map U).FormSpace α ((q.isAdmissibleShift_map_iff U).mpr hα) :=
   LinearEquiv.isometryOfInner
@@ -309,14 +324,15 @@ def mapFormSpaceEquiv :
       obtain ⟨v, rfl⟩ := (q.toFormSpace hα).surjective y
       simp [shiftedInner_def, U.inner_map_map]
 
-/-- The isometry of form spaces sends the class of `u` to the class of `U u`. -/
+/-- The isometry of form spaces sends the class of {lean}`u` to the class of {lean}`U u`. -/
 @[simp]
 theorem mapFormSpaceEquiv_toFormSpace (u : q.domain) :
     q.mapFormSpaceEquiv U hα (q.toFormSpace hα u) =
       (q.map U).toFormSpace ((q.isAdmissibleShift_map_iff U).mpr hα) (q.mapDomainEquiv U u) := by
   simp [mapFormSpaceEquiv]
 
-/-- The inverse of the isometry of form spaces sends the class of `u` to the class of `U⁻¹ u`. -/
+/-- The inverse of the isometry of form spaces sends the class of {lean}`u` to the class of
+$`U^{-1} u`. -/
 @[simp]
 theorem mapFormSpaceEquiv_symm_toFormSpace (u : (q.map U).domain) :
     (q.mapFormSpaceEquiv U hα).symm
@@ -325,7 +341,7 @@ theorem mapFormSpaceEquiv_symm_toFormSpace (u : (q.map U).domain) :
   rw [LinearIsometryEquiv.symm_apply_eq, mapFormSpaceEquiv_toFormSpace,
     LinearEquiv.apply_symm_apply]
 
-/-- The isometry of form spaces sends the underlying vector `u` of the form domain to `U u`. -/
+/-- The isometry of form spaces sends the underlying vector $`u` of the form domain to $`U(u)`. -/
 @[simp]
 theorem toFormSpace_symm_mapFormSpaceEquiv (x : q.FormSpace α hα) :
     ((q.map U).toFormSpace ((q.isAdmissibleShift_map_iff U).mpr hα)).symm
@@ -334,7 +350,7 @@ theorem toFormSpace_symm_mapFormSpaceEquiv (x : q.FormSpace α hα) :
   obtain ⟨u, rfl⟩ := (q.toFormSpace hα).surjective x
   rw [mapFormSpaceEquiv_toFormSpace, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
 
-/-- The isometry of form spaces commutes with the inclusions into `H` and `H'`. -/
+/-- The isometry of form spaces commutes with the inclusions into {lean}`H` and {lean}`H'`. -/
 theorem inclusion_mapFormSpaceEquiv (x : q.FormSpace α hα) :
     (q.map U).inclusion ((q.isAdmissibleShift_map_iff U).mpr hα) (q.mapFormSpaceEquiv U hα x) =
       U (q.inclusion hα x) := by
@@ -342,7 +358,7 @@ theorem inclusion_mapFormSpaceEquiv (x : q.FormSpace α hα) :
   rw [mapFormSpaceEquiv_toFormSpace, inclusion_toFormSpace, inclusion_toFormSpace,
     coe_mapDomainEquiv]
 
-/-- **Unitary transport keeps closedness.** -/
+/-- *Unitary transport keeps closedness.* -/
 @[simp]
 theorem isClosed_map_iff : (q.map U).IsClosed ↔ q.IsClosed := by
   obtain ⟨α, hα⟩ := q.exists_isAdmissibleShift
@@ -357,8 +373,8 @@ theorem dense_map_domain_iff :
   rw [map_domain, Submodule.map_coe]
   exact U.toHomeomorph.isDenseEmbedding.dense_image
 
-/-- **The operator of a unitary transport.** The unitary transport `q.map U` represents the unitary
-conjugate `U A U⁻¹` of the operator `A` represented by `q`. -/
+/-- *The operator of a unitary transport.* The unitary transport {lean}`q.map U` represents the
+unitary conjugate $`U A U^{-1}` of the operator $`A` represented by {lean}`q`. -/
 theorem operator_map (hd : Dense (q.domain : Set H)) :
     (q.map U).operator ((q.dense_map_domain_iff U).mpr hd) =
       (q.operator hd).conj U.toLinearEquiv := by

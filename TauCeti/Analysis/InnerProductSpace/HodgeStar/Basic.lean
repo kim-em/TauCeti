@@ -22,64 +22,79 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge star of an oriented real inner product space
 
-Mathlib's `exteriorPower.hodgeStar` is built from a bilinear form and a trivialization `vol` of the
-top exterior power, and is characterized by `B (⋆x) y = vol (x ∧ y)`. On an oriented real inner
-product space `V` of dimension `n` both inputs are canonical: the bilinear form is the inner
-product, and the trivialization is the one induced by Mathlib's `Orientation.volumeForm`, which
-takes the value `1` on every positively oriented orthonormal basis. This file packages the
-resulting pointwise Hodge star `⋆ : ⋀ᵏ V ≃ ⋀ˡ V` (for `k + l = n`), so that
-`⟪⋆x, y⟫ = vol (x ∧ y)`, equivalently `x ∧ y = ⟪⋆x, y⟫ vol`.
+Mathlib's {name}`exteriorPower.hodgeStar` is built from a bilinear form and a trivialization
+$`\operatorname{vol}` of the top exterior power, and is characterized by
+$`B(\star x, y) = \operatorname{vol}(x \wedge y)`. On an oriented real inner product space $`V` of
+dimension $`n` both inputs are canonical: the bilinear form is the inner product, and the
+trivialization is the one induced by Mathlib's {name}`Orientation.volumeForm`, which takes the value
+$`1` on every positively oriented orthonormal basis. This file packages the resulting pointwise
+Hodge star $`\star : \Lambda^k V \simeq \Lambda^l V` (for $`k + l = n`), so that
+$`\langle \star x, y \rangle = \operatorname{vol}(x \wedge y)`, equivalently
+$`x \wedge y = \langle \star x, y \rangle \operatorname{vol}`.
 
-Its value on the orthonormal basis of `⋀ᵏ V` induced by a positively oriented orthonormal basis
-`e` of `V` is the familiar formula: `⋆ e_I = ε(I) e_{Iᶜ}`, where `e_I` is the increasing wedge
-of the `eᵢ` with `i ∈ I` and `ε(I)` is the sign of the shuffle permutation listing `I` before its
-complement. For instance, in an oriented four-dimensional space `⋆(e₁ ∧ e₂) = e₃ ∧ e₄`, so the
-self-dual and anti-self-dual two-forms are the `±1` eigenvectors of `⋆` on `⋀² V`. The Hodge star is
-trace free on a positive middle degree, since `Iᶜ ≠ I`, so these eigenspaces have equal dimension:
-three each for two-forms in dimension four.
+Its value on the orthonormal basis of $`\Lambda^k V` induced by a positively oriented orthonormal
+basis $`e` of $`V` is the familiar formula: $`\star e_I = \varepsilon(I) e_{I^c}`, where $`e_I` is
+the increasing wedge of the $`e_i` with $`i \in I` and $`\varepsilon(I)` is the sign of the shuffle
+permutation listing $`I` before its complement. For instance, in an oriented four-dimensional space
+$`\star(e_1 \wedge e_2) = e_3 \wedge e_4`, so the self-dual and anti-self-dual two-forms are the
+$`\pm1` eigenvectors of $`\star` on $`\Lambda^2 V`. The Hodge star is trace free on a positive
+middle degree, since $`I^c \ne I`, so these eigenspaces have equal dimension: three each for
+two-forms in dimension four.
 
-In dimension four a unit vector `s` splits a two-form as `F = s ∧ a + b`, where `a = s ⌟ F` is
-the contraction of `F` by `⟪s, ·⟫` and `b` has no `s`-component. Since `b ∧ b = 0`, the pairing
-of `s ∧ a` with `F + ⋆F` is `‖a‖² + vol (F ∧ F) / 2`. On a product `S¹ × Y` with `s = ds`, this is
-the pointwise identity `2 ⟨ds ∧ ι_T F, F⁺⟩ = |ι_T F|² + (F ∧ F) / 2` between the mixed component
-of a curvature form, its self-dual part and its Chern–Weil density.
+In dimension four a unit vector $`s` splits a two-form as $`F = s \land a + b`, where
+$`a = s \lrcorner F` is the contraction of $`F` by $`\langle s, \cdot \rangle` and $`b` has no
+$`s`-component. Since $`b \land b = 0`, the pairing of $`s \land a` with $`F + \star F` is
+$`\|a\|^2 + \operatorname{vol}(F \wedge F) / 2`. On a product $`S^1 \times Y` with $`s = ds`, this
+is the pointwise identity
+$`2 \langle ds \wedge \iota_T F, F^+ \rangle = |\iota_T F|^2 + (F \wedge F) / 2` between the mixed
+component of a curvature form, its self-dual part and its Chern–Weil density.
 
 ## Main definitions
 
-* `Orientation.volumeEquiv`: the trivialization of `⋀ⁿ V` induced by `Orientation.volumeForm`.
-* `Orientation.hodgeStar`: the Hodge star `⋀ᵏ V ≃ ⋀ˡ V` of the oriented inner product space.
+* {forward}`Orientation.volumeEquiv`: the trivialization of $`\Lambda^n V` induced by
+  {name}`Orientation.volumeForm`.
+* {forward}`Orientation.hodgeStar`: the Hodge star $`\Lambda^k V \simeq \Lambda^l V` of the oriented
+  inner product space.
 
 ## Main results
 
-* `TauCeti.exteriorPower_innerₗ`: the bilinear form that the inner product induces on
-  `⋀ᵏ V` is the inner product of `⋀ᵏ V`.
-* `Orientation.volumeEquiv_topVector`: the volume of the wedge of a positively oriented orthonormal
-  basis is `1`.
-* `Orientation.volumeEquiv_neg_orientation`: reversing the orientation negates the volume.
-* `Orientation.inner_hodgeStar_apply`: the characterization `⟪⋆x, y⟫ = vol (x ∧ y)`.
-* `Orientation.hodgeStar_basis`: the formula `⋆ e_I = ε(I) e_{Iᶜ}` on an orthonormal basis.
-* `Orientation.hodgeStar_hodgeStar`: `⋆⋆x = (-1) ^ (k * l) x`, and
-  `Orientation.hodgeStar_hodgeStar_of_even`: `⋆⋆x = x` in an even middle degree.
-* `Orientation.hodgeStar_smul_add_hodgeStar`, `Orientation.hodgeStar_smul_sub_hodgeStar`: in an
-  even middle degree, `(x + ⋆x) / 2` is self-dual and `(x - ⋆x) / 2` is anti-self-dual.
-* `Orientation.trace_hodgeStar`: in a positive middle degree the Hodge star is trace free, so
-  `Orientation.two_mul_finrank_eigenspace_hodgeStar_one` and
-  `Orientation.two_mul_finrank_eigenspace_hodgeStar_neg_one`: in an even positive middle degree
-  the self-dual and anti-self-dual forms each make up half of `⋀ᵏ V`. In dimension four, `Λ⁺` and
-  `Λ⁻` have dimension three (`Orientation.finrank_eigenspace_hodgeStar_one_of_finrank_eq_four`,
-  `Orientation.finrank_eigenspace_hodgeStar_neg_one_of_finrank_eq_four`).
-* `Orientation.hodgeStar_coe_of_mem_eigenspace_one`: forms in the `1`-eigenspace of `⋆` are
-  self-dual, `⋆x = x`.
-* `Orientation.inner_ιMulti_twoVectorContraction_add_hodgeStar`: for a unit vector `s` in dimension
-  four, `⟪s ∧ (s ⌟ F), F + ⋆F⟫ = ‖s ⌟ F‖² + vol (F ∧ F) / 2`.
+* {forward}`TauCeti.exteriorPower_innerₗ`: the bilinear form that the inner product induces on
+  $`\Lambda^k V` is the inner product of $`\Lambda^k V`.
+* {forward}`Orientation.volumeEquiv_topVector`: the volume of the wedge of a positively oriented
+  orthonormal basis is $`1`.
+* {forward}`Orientation.volumeEquiv_neg_orientation`: reversing the orientation negates the volume.
+* {forward}`Orientation.inner_hodgeStar_apply`: the characterization
+  $`\langle \star x, y \rangle = \operatorname{vol}(x \wedge y)`.
+* {forward}`Orientation.hodgeStar_basis`: the formula $`\star e_I = \varepsilon(I) e_{I^c}` on an
+  orthonormal basis.
+* {forward}`Orientation.hodgeStar_hodgeStar`: $`\star\star x = (-1)^{k l} x`, and
+  {forward}`Orientation.hodgeStar_hodgeStar_of_even`: $`\star\star x = x` in an even middle degree.
+* {forward}`Orientation.hodgeStar_smul_add_hodgeStar`,
+  {forward}`Orientation.hodgeStar_smul_sub_hodgeStar`: in an even middle degree,
+  $`(x + \star x) / 2` is self-dual and $`(x - \star x) / 2` is anti-self-dual.
+* {forward}`Orientation.trace_hodgeStar`: in a positive middle degree the Hodge star is trace free,
+  so {forward}`Orientation.two_mul_finrank_eigenspace_hodgeStar_one` and
+  {forward}`Orientation.two_mul_finrank_eigenspace_hodgeStar_neg_one`: in an even positive middle
+  degree the self-dual and anti-self-dual forms each make up half of $`\Lambda^k V`. In dimension
+  four, $`\Lambda^+` and $`\Lambda^-` have dimension three
+  ({forward}`Orientation.finrank_eigenspace_hodgeStar_one_of_finrank_eq_four`,
+  {forward}`Orientation.finrank_eigenspace_hodgeStar_neg_one_of_finrank_eq_four`).
+* {forward}`Orientation.hodgeStar_coe_of_mem_eigenspace_one`: forms in the $`1`-eigenspace of
+  $`\star` are self-dual, $`\star x = x`.
+* {forward}`Orientation.inner_ιMulti_twoVectorContraction_add_hodgeStar`: for a unit vector $`s` in
+  dimension four,
+  $`\langle s \wedge (s \lrcorner F), F + \star F \rangle = \|s \lrcorner F\|^2 + \operatorname{vol}(F \wedge F) / 2`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1.
 -/
 
@@ -94,8 +109,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace TauCeti
 
-/-- The bilinear form induced by the inner product on the `k`-th exterior power, given on pure
-wedges by the Gram determinant, is the inner product of `⋀ᵏ V`. -/
+/-- The bilinear form induced by the inner product on the {lean}`k`-th exterior power, given on pure
+wedges by the Gram determinant, is the inner product of $`\Lambda^k V`. -/
 theorem exteriorPower_innerₗ (k : ℕ) :
     LinearMap.BilinForm.exteriorPower (innerₗ V) k = innerₗ (⋀[ℝ]^k V) := by
   ext v w
@@ -136,16 +151,17 @@ private theorem bijective_volumeLinearMap : Function.Bijective o.volumeLinearMap
   rw [exteriorPower.finrank_eq, Nat.choose_self, finrank_self]
 
 /-- The volume of an oriented real inner product space, as a trivialization of its top exterior
-power: it sends the wedge `v₁ ∧ ⋯ ∧ vₙ` to `Orientation.volumeForm` of `(v₁, …, vₙ)`. -/
+power: it sends the wedge $`v_1 \land \cdots \land v_n` to {name}`Orientation.volumeForm` of
+$`(v_1, \ldots, v_n)`. -/
 def volumeEquiv : ⋀[ℝ]^(finrank ℝ V) V ≃ₗ[ℝ] ℝ :=
   LinearEquiv.ofBijective o.volumeLinearMap o.bijective_volumeLinearMap
 
-/-- The volume of a wedge of vectors is their `Orientation.volumeForm`. -/
+/-- The volume of a wedge of vectors is their {name}`Orientation.volumeForm`. -/
 theorem volumeEquiv_ιMulti (v : Fin (finrank ℝ V) → V) :
     o.volumeEquiv (ιMulti ℝ _ v) = o.volumeForm (v ∘ finCongr _i.out.symm) :=
   o.volumeLinearMap_ιMulti v
 
-/-- The volume of the wedge of a positively oriented orthonormal basis is `1`. -/
+/-- The volume of the wedge of a positively oriented orthonormal basis is $`1`. -/
 theorem volumeEquiv_topVector (b : OrthonormalBasis (Fin n) ℝ V)
     (hb : b.toBasis.orientation = o) : o.volumeEquiv b.toBasis.topVector = 1 := by
   rw [volumeEquiv, LinearEquiv.ofBijective_apply, volumeLinearMap_topVector,
@@ -167,20 +183,24 @@ theorem volumeEquiv_symm_neg_orientation (t : ℝ) :
   rw [LinearEquiv.symm_apply_eq, volumeEquiv_neg_orientation, map_neg, neg_neg,
     LinearEquiv.apply_symm_apply]
 
-/-- The Hodge star `⋀ᵏ V ≃ ⋀ˡ V`, `k + l = finrank ℝ V`, of an oriented real inner product space:
-Mathlib's `exteriorPower.hodgeStar` for the inner product and `Orientation.volumeEquiv`. It is
-characterized by `⟪⋆x, y⟫ = vol (x ∧ y)` (`Orientation.inner_hodgeStar_apply`). -/
+/-- The Hodge star $`\Lambda^k V \simeq \Lambda^l V`, {lean}`k + l = finrank ℝ V`, of an oriented
+real inner product space: Mathlib's {name}`exteriorPower.hodgeStar` for the inner product and
+{name}`Orientation.volumeEquiv`. It is characterized by
+$`\langle \star x, y \rangle = \operatorname{vol}(x \wedge y)`
+({forward}`Orientation.inner_hodgeStar_apply`). -/
 def hodgeStar {k l : ℕ} (hkl : k + l = finrank ℝ V) : ⋀[ℝ]^k V ≃ₗ[ℝ] ⋀[ℝ]^l V :=
   exteriorPower.hodgeStar (innerₗ V) TauCeti.bijective_innerₗ o.volumeEquiv hkl
 
-/-- **The characterization of the Hodge star**: `⟪⋆x, y⟫ = vol (x ∧ y)`. -/
+/-- *The characterization of the Hodge star*:
+$`\langle \star x, y \rangle = \operatorname{vol}(x \wedge y)`. -/
 theorem inner_hodgeStar_apply {k l : ℕ} (hkl : k + l = finrank ℝ V) (x : ⋀[ℝ]^k V)
     (y : ⋀[ℝ]^l V) : ⟪o.hodgeStar hkl x, y⟫ = wedgePairing o.volumeEquiv hkl x y := by
   rw [← innerₗ_apply_apply, ← TauCeti.exteriorPower_innerₗ, hodgeStar]
   simp
 
-/-- On the basis of `⋀ᵏ V` induced by any orthonormal basis `e`, `⋆ e_I = vol(e) ε(I) e_{Iᶜ}`,
-where `vol(e) = ±1` is the volume form of `e` and `ε(I)` is the shuffle sign of `I`. -/
+/-- On the basis of $`\Lambda^k V` induced by any orthonormal basis $`e`,
+$`\star e_I = \operatorname{vol}(e) \varepsilon(I) e_{I^c}`, where $`\operatorname{vol}(e) = \pm1`
+is the volume form of $`e` and $`\varepsilon(I)` is the shuffle sign of $`I`. -/
 theorem hodgeStar_orthonormalBasis (b : OrthonormalBasis (Fin n) ℝ V) {k l : ℕ}
     (hkl : k + l = finrank ℝ V) (s : powersetCard (Fin n) k) :
     o.hodgeStar hkl (b.toBasis.exteriorPower k s) =
@@ -198,9 +218,10 @@ theorem hodgeStar_orthonormalBasis (b : OrthonormalBasis (Fin n) ℝ V) {k l : �
     rfl rfl]
   ring
 
-/-- **The Hodge star on an orthonormal basis**: if `e` is a positively oriented orthonormal basis,
-then `⋆ e_I = ε(I) e_{Iᶜ}`, where `e_I` is the increasing wedge of the `eᵢ` with `i ∈ I` and
-`ε(I) = Set.powersetCard.sign I` is the sign of the shuffle listing `I` before its complement. -/
+/-- *The Hodge star on an orthonormal basis*: if $`e` is a positively oriented orthonormal basis,
+then $`\star e_I = \varepsilon(I) e_{I^c}`, where $`e_I` is the increasing wedge of the $`e_i` with
+$`i \in I` and $`\varepsilon(I) =` {name}`Set.powersetCard.sign` $`I` is the sign of the shuffle
+listing $`I` before its complement. -/
 theorem hodgeStar_basis (b : OrthonormalBasis (Fin n) ℝ V) (hb : b.toBasis.orientation = o)
     {k l : ℕ} (hkl : k + l = finrank ℝ V) (s : powersetCard (Fin n) k) :
     o.hodgeStar hkl (b.toBasis.exteriorPower k s) =
@@ -209,8 +230,8 @@ theorem hodgeStar_basis (b : OrthonormalBasis (Fin n) ℝ V) (hb : b.toBasis.ori
   rw [hodgeStar_orthonormalBasis, o.volumeForm_robust b hb, ← OrthonormalBasis.coe_toBasis,
     Basis.det_self, one_smul]
 
-/-- **The square of the Hodge star**: `⋆⋆x = (-1) ^ (k * l) x` for `x ∈ ⋀ᵏ V` and
-`k + l = finrank ℝ V`. -/
+/-- *The square of the Hodge star*: $`\star\star x = (-1)^{k l} x` for $`x \in \Lambda^k V` and
+{lean}`k + l = finrank ℝ V`. -/
 theorem hodgeStar_hodgeStar {k l : ℕ} (hkl : k + l = finrank ℝ V) (hlk : l + k = finrank ℝ V)
     (x : ⋀[ℝ]^k V) : o.hodgeStar hlk (o.hodgeStar hkl x) = (-1 : ℝ) ^ (k * l) • x := by
   -- Compare both sides on the basis of `⋀ᵏ V` induced by an orthonormal basis `e`; with
@@ -235,33 +256,33 @@ theorem hodgeStar_hodgeStar {k l : ℕ} (hkl : k + l = finrank ℝ V) (hlk : l +
   set ε' := powersetCard.sign (powersetCard.compl hcard s)
   linear_combination ((ε : ℤ) * (ε' : ℤ) : ℝ) * hvol + hsign
 
-/-- In an even middle degree, `k + k = finrank ℝ V` with `k` even, the Hodge star is an
-involution, `⋆⋆x = x`. This covers two-forms in dimension four, where the self-dual and
-anti-self-dual two-forms are the `±1` eigenspaces of `⋆`. -/
+/-- In an even middle degree, {lean}`k + k = finrank ℝ V` with {lean}`k` even, the Hodge star is an
+involution, $`\star\star x = x`. This covers two-forms in dimension four, where the self-dual and
+anti-self-dual two-forms are the $`\pm1` eigenspaces of $`\star`. -/
 @[simp]
 theorem hodgeStar_hodgeStar_of_even {k : ℕ} (hk : Even k) (hkk : k + k = finrank ℝ V)
     (x : ⋀[ℝ]^k V) : o.hodgeStar hkk (o.hodgeStar hkk x) = x := by
   rw [hodgeStar_hodgeStar, (hk.mul_right k).neg_one_pow, one_smul]
 
-/-- In an even middle degree, `k + k = finrank ℝ V` with `k` even, the part `(x + ⋆x) / 2` of `x`
-is self-dual. -/
+/-- In an even middle degree, {lean}`k + k = finrank ℝ V` with {lean}`k` even, the part
+$`(x + \star x) / 2` of {lean}`x` is self-dual. -/
 theorem hodgeStar_smul_add_hodgeStar {k : ℕ} (hk : Even k) (hkk : k + k = finrank ℝ V)
     (x : ⋀[ℝ]^k V) :
     o.hodgeStar hkk ((2⁻¹ : ℝ) • (x + o.hodgeStar hkk x)) =
       (2⁻¹ : ℝ) • (x + o.hodgeStar hkk x) := by
   rw [map_smul, map_add, o.hodgeStar_hodgeStar_of_even hk, add_comm]
 
-/-- In an even middle degree, `k + k = finrank ℝ V` with `k` even, the part `(x - ⋆x) / 2` of `x`
-is anti-self-dual. -/
+/-- In an even middle degree, {lean}`k + k = finrank ℝ V` with {lean}`k` even, the part
+$`(x - \star x) / 2` of {lean}`x` is anti-self-dual. -/
 theorem hodgeStar_smul_sub_hodgeStar {k : ℕ} (hk : Even k) (hkk : k + k = finrank ℝ V)
     (x : ⋀[ℝ]^k V) :
     o.hodgeStar hkk ((2⁻¹ : ℝ) • (x - o.hodgeStar hkk x)) =
       -((2⁻¹ : ℝ) • (x - o.hodgeStar hkk x)) := by
   rw [map_smul, map_sub, o.hodgeStar_hodgeStar_of_even hk, ← smul_neg, neg_sub]
 
-/-- In a positive middle degree, `k + k = finrank ℝ V` with `0 < k`, the Hodge star is trace free:
-it sends each vector `e_I` of the basis of `⋀ᵏ V` induced by an orthonormal basis to a multiple of
-`e_{Iᶜ}`, and `Iᶜ ≠ I`. -/
+/-- In a positive middle degree, {lean}`k + k = finrank ℝ V` with $`0 < k`, the Hodge star is trace
+free: it sends each vector $`e_I` of the basis of $`\Lambda^k V` induced by an orthonormal basis to
+a multiple of $`e_{I^c}`, and $`I^c \ne I`. -/
 theorem trace_hodgeStar {k : ℕ} (hk : 0 < k) (hkk : k + k = finrank ℝ V) :
     LinearMap.trace ℝ _ (o.hodgeStar hkk : Module.End ℝ (⋀[ℝ]^k V)) = 0 := by
   classical
@@ -280,8 +301,8 @@ theorem trace_hodgeStar {k : ℕ} (hk : 0 < k) (hkk : k + k = finrank ℝ V) :
   simp only [map_smul, map_zsmul_unit, Basis.repr_self]
   simp [hne]
 
-/-- In an even positive middle degree, twice the dimension of the `ε` eigenspace of `⋆` is
-`n.choose k` for each `ε` with `ε * ε = 1`. -/
+/-- In an even positive middle degree, twice the dimension of the {lean}`ε` eigenspace of $`\star`
+is {lean}`n.choose k` for each {lean}`ε` with $`\varepsilon \cdot \varepsilon = 1`. -/
 private theorem two_mul_finrank_eigenspace_hodgeStar {k : ℕ} (hk : Even k) (hk₀ : 0 < k)
     (hkk : k + k = finrank ℝ V) {ε : ℝ} (hε : ε * ε = 1) :
     2 * finrank ℝ (Module.End.eigenspace (o.hodgeStar hkk : Module.End ℝ (⋀[ℝ]^k V)) ε) =
@@ -303,39 +324,39 @@ private theorem two_mul_finrank_eigenspace_hodgeStar {k : ℕ} (hk : Even k) (hk
     exteriorPower.finrank_eq, _i.out] at h
   exact_mod_cast h
 
-/-- In an even positive middle degree, the self-dual forms make up half of `⋀ᵏ V`: twice the
-dimension of the `+1` eigenspace of `⋆` is `n.choose k`. For two-forms in dimension four, the
-self-dual two-forms `Λ⁺` have dimension three. -/
+/-- In an even positive middle degree, the self-dual forms make up half of $`\Lambda^k V`: twice the
+dimension of the $`+1` eigenspace of $`\star` is {lean}`n.choose k`. For two-forms in dimension
+four, the self-dual two-forms $`\Lambda^+` have dimension three. -/
 theorem two_mul_finrank_eigenspace_hodgeStar_one {k : ℕ} (hk : Even k) (hk₀ : 0 < k)
     (hkk : k + k = finrank ℝ V) :
     2 * finrank ℝ (Module.End.eigenspace (o.hodgeStar hkk : Module.End ℝ (⋀[ℝ]^k V)) 1) =
       n.choose k :=
   o.two_mul_finrank_eigenspace_hodgeStar hk hk₀ hkk (one_mul 1)
 
-/-- In dimension four, the self-dual two-forms `Λ⁺` have dimension three. -/
+/-- In dimension four, the self-dual two-forms $`\Lambda^+` have dimension three. -/
 theorem finrank_eigenspace_hodgeStar_one_of_finrank_eq_four (hkk : 2 + 2 = finrank ℝ V) :
     finrank ℝ (Module.End.eigenspace (o.hodgeStar hkk : Module.End ℝ (⋀[ℝ]^2 V)) 1) = 3 := by
   have h := o.two_mul_finrank_eigenspace_hodgeStar_one even_two two_pos hkk
   have hc : n.choose 2 = 6 := by rw [← _i.out, ← hkk]; decide
   omega
 
-/-- In an even positive middle degree, the anti-self-dual forms make up half of `⋀ᵏ V`: twice the
-dimension of the `-1` eigenspace of `⋆` is `n.choose k`. For two-forms in dimension four, the
-anti-self-dual two-forms `Λ⁻` have dimension three. -/
+/-- In an even positive middle degree, the anti-self-dual forms make up half of $`\Lambda^k V`:
+twice the dimension of the $`-1` eigenspace of $`\star` is {lean}`n.choose k`. For two-forms in
+dimension four, the anti-self-dual two-forms $`\Lambda^-` have dimension three. -/
 theorem two_mul_finrank_eigenspace_hodgeStar_neg_one {k : ℕ} (hk : Even k) (hk₀ : 0 < k)
     (hkk : k + k = finrank ℝ V) :
     2 * finrank ℝ (Module.End.eigenspace (o.hodgeStar hkk : Module.End ℝ (⋀[ℝ]^k V)) (-1)) =
       n.choose k :=
   o.two_mul_finrank_eigenspace_hodgeStar hk hk₀ hkk (by norm_num)
 
-/-- In dimension four, the anti-self-dual two-forms `Λ⁻` have dimension three. -/
+/-- In dimension four, the anti-self-dual two-forms $`\Lambda^-` have dimension three. -/
 theorem finrank_eigenspace_hodgeStar_neg_one_of_finrank_eq_four (hkk : 2 + 2 = finrank ℝ V) :
     finrank ℝ (Module.End.eigenspace (o.hodgeStar hkk : Module.End ℝ (⋀[ℝ]^2 V)) (-1)) = 3 := by
   have h := o.two_mul_finrank_eigenspace_hodgeStar_neg_one even_two two_pos hkk
   have hc : n.choose 2 = 6 := by rw [← _i.out, ← hkk]; decide
   omega
 
-/-- A form in the `1`-eigenspace of the Hodge star is self-dual: `⋆x = x`. -/
+/-- A form in the $`1`-eigenspace of the Hodge star is self-dual: $`\star x = x`. -/
 @[simp]
 theorem hodgeStar_coe_of_mem_eigenspace_one {k : ℕ} (hkk : k + k = finrank ℝ V)
     (x : Module.End.eigenspace (o.hodgeStar hkk : Module.End ℝ (⋀[ℝ]^k V)) 1) :
@@ -345,14 +366,17 @@ theorem hodgeStar_coe_of_mem_eigenspace_one {k : ℕ} (hkk : k + k = finrank ℝ
 /-! ### Two-forms split along a unit vector -/
 
 open CliffordAlgebra in
-/-- **The pointwise energy identity of a two-form split along a unit vector.** Let `s` be a unit
-vector of an oriented four-dimensional real inner product space, let `F ∈ ⋀² V`, and let
-`a = s ⌟ F` be the contraction of `F` by `⟪s, ·⟫` (`TauCeti.twoVectorContraction`). Then
-`⟪s ∧ a, F + ⋆F⟫ = ‖a‖² + vol (F ∧ F) / 2`; equivalently, with the self-dual part
-`F⁺ = (F + ⋆F) / 2`, `2 ⟪s ∧ a, F⁺⟫ = ‖a‖² + vol (F ∧ F) / 2`.
+/-- *The pointwise energy identity of a two-form split along a unit vector.* Let {lean}`s` be a unit
+vector of an oriented four-dimensional real inner product space, let $`F \in \Lambda^2 V`, and let
+$`a = s \lrcorner F` be the contraction of {lean}`F` by $`\langle s, \cdot \rangle`
+({name}`TauCeti.twoVectorContraction`). Then
+$`\langle s \wedge a, F + \star F \rangle = \|a\|^2 + \operatorname{vol}(F \wedge F) / 2`;
+equivalently, with the self-dual part $`F^+ = (F + \star F) / 2`,
+$`2 \langle s \wedge a, F^+ \rangle = \|a\|^2 + \operatorname{vol}(F \wedge F) / 2`.
 
-On a product `S¹ × Y` with `s = ds` and `T = ∂ₛ`, this is the pointwise identity
-`2 ⟨ds ∧ ι_T F, F⁺⟩ dvol = |ι_T F|² dvol + (F ∧ F) / 2` for a real two-form `F`. -/
+On a product $`S^1 \times Y` with $`s = ds` and $`T = \partial_s`, this is the pointwise identity
+$`2 \langle ds \wedge \iota_T F, F^+ \rangle \, d\operatorname{vol} = |\iota_T F|^2 \, d\operatorname{vol} + (F \wedge F) / 2`
+for a real two-form {lean}`F`. -/
 theorem inner_ιMulti_twoVectorContraction_add_hodgeStar (hkk : 2 + 2 = finrank ℝ V) {s : V}
     (hs : ‖s‖ = 1) (F : ⋀[ℝ]^2 V) :
     ⟪ιMulti ℝ 2 ![s, TauCeti.twoVectorContraction F s], F + o.hodgeStar hkk F⟫ =

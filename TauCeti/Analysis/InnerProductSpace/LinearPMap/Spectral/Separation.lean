@@ -6,21 +6,26 @@ Authors: Jon Crall, OpenAI GPT-5.6 Thinking
 module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Resolvent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of real spectral sets for partial operators
 
-For partial linear maps on real or complex inner product spaces, `realSpectrum`
-selects the real points of the partial-operator spectrum. `SpectralSetsSeparated`
-records a uniform lower bound on distances between selected real spectral
-sets, allowing different operators and underlying spaces.
+For partial linear maps on real or complex inner product spaces,
+{forward (full := LinearPMap.realSpectrum)}`realSpectrum` selects the real points of the
+partial-operator spectrum.
+{forward (full := LinearPMap.SpectralSetsSeparated)}`SpectralSetsSeparated` records a uniform lower
+bound on distances between selected real spectral sets, allowing different operators and underlying
+spaces.
 
 Separation is symmetric, remains valid with a weaker distance bound, and is
 preserved when either selected set is restricted. These properties provide
 hypotheses for perturbation bounds between spectral subspaces.
 
 Adapted from the Kitware DKPS formalization,
-`ForTauCeti/Analysis/InnerProductSpace/LinearPMap/Closed.lean`.
+file ForTauCeti/Analysis/InnerProductSpace/LinearPMap/Closed.lean.
 -/
 
 public section
@@ -33,11 +38,11 @@ variable {𝕜 : Type u} [RCLike 𝕜]
 variable {E : Type v} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable {F : Type w} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The real points of a partial linear map's spectrum, viewed as a subset of `ℝ`. -/
+/-- The real points of a partial linear map's spectrum, viewed as a subset of $`\mathbb{R}`. -/
 def realSpectrum (A : E →ₗ.[𝕜] E) : Set ℝ :=
   (fun x : ℝ => (x : 𝕜)) ⁻¹' A.spectrum
 
-/-- A real scalar is in `realSpectrum` exactly when its image in the scalar field
+/-- A real scalar is in {name}`realSpectrum` exactly when its image in the scalar field
 belongs to the partial-operator spectrum. -/
 @[simp] theorem mem_realSpectrum_iff {A : E →ₗ.[𝕜] E} {a : ℝ} :
     a ∈ realSpectrum A ↔ (a : 𝕜) ∈ A.spectrum :=

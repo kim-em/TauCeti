@@ -11,57 +11,66 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean-value inequality on half-discs with a Neumann condition
 
-Let `x₀` be a point of the closed upper half-plane and let `w ≥ 0` be `C²` on
-`{0 ≤ im z} ∩ ball x₀ r`, up to the real axis, with
+Let $`x_0` be a point of the closed upper half-plane and let $`w \ge 0` be $`C^2` on
+$`\{0 \le \operatorname{im}(z)\} \cap \operatorname{ball}(x_0, r)`, up to the real axis, with
 
-`Δ w ≥ -A w²` above the axis and `∂ₜ w = 0` on the axis.
+$`\Delta w \ge -A w^2` above the axis and $`\partial_t w = 0` on the axis.
 
-The **boundary mean-value inequality** says that if the integral of `w` over
-`{0 ≤ im z} ∩ ball x₀ r` is small, `16 A ∫ w < π`, then
+The *boundary mean-value inequality* says that if the integral of $`w` over
+$`\{0 \le \operatorname{im}(z)\} \cap \operatorname{ball}(x_0, r)` is small, $`16 A \int w < \pi`,
+then
 
-`π r² w x₀ ≤ 16 ∫_{{0 ≤ im z} ∩ ball x₀ r} w`.
+$`\pi r^2 w(x_0) \le 16 \int_{\{0 \le \operatorname{im}(z)\} \cap \operatorname{ball}(x_0, r)} w`.
 
 When the disc lies above the axis this is a weak form of the interior mean-value inequality; the
 point is that the constants do not depend on the position of the disc relative to the axis, so
 the estimate holds uniformly up to the boundary.
 
-The proof reflects `w` evenly across the real axis (`TauCeti.evenReflection`). The disc
-`ball x₀ r` and its mirror image `ball (conj x₀) r` meet the closed upper half-plane in the same
-set `{0 ≤ im z} ∩ ball x₀ r`, since points of the closed upper half-plane are closer to `x₀` than
-to `conj x₀` (`TauCeti.dist_le_dist_conj_of_im_nonneg`). The Neumann condition makes the reflection
-`C²` on their union (`TauCeti.contDiffOn_evenReflection`); its Laplacian satisfies the same
+The proof reflects $`w` evenly across the real axis ({name}`TauCeti.evenReflection`). The disc
+$`\operatorname{ball}(x_0, r)` and its mirror image
+$`\operatorname{ball}(\operatorname{conj}(x_0), r)` meet the closed upper half-plane in the same set
+$`\{0 \le \operatorname{im}(z)\} \cap \operatorname{ball}(x_0, r)`, since points of the closed upper
+half-plane are closer to $`x_0` than to $`\operatorname{conj}(x_0)`
+({name}`TauCeti.dist_le_dist_conj_of_im_nonneg`). The Neumann condition makes the reflection $`C^2`
+on their union ({name}`TauCeti.contDiffOn_evenReflection`); its Laplacian satisfies the same
 inequality, off the axis because conjugation is an isometry and on the axis by continuity; and its
-integral over `ball x₀ r` is at most twice that of `w` over `{0 ≤ im z} ∩ ball x₀ r`. The interior
-mean-value inequality `TauCeti.mul_le_eight_mul_setIntegral_ball_of_neg_mul_sq_le_laplacian` then
-applies to the reflection on `ball x₀ r`, or on any smaller disc `ball z ρ` inside it centred at
-a point `z` of the closed upper half-plane, which bounds `π ρ² w z` in the same way. This is the
-form needed near the edge, where points `z` close to the axis are not centres of half-discs but
-lie in a small disc that may cross the axis.
+integral over $`\operatorname{ball}(x_0, r)` is at most twice that of $`w` over
+$`\{0 \le \operatorname{im}(z)\} \cap \operatorname{ball}(x_0, r)`. The interior mean-value
+inequality {name}`TauCeti.mul_le_eight_mul_setIntegral_ball_of_neg_mul_sq_le_laplacian` then applies
+to the reflection on $`\operatorname{ball}(x_0, r)`, or on any smaller disc
+$`\operatorname{ball}(z, \rho)` inside it centred at a point $`z` of the closed upper half-plane,
+which bounds $`\pi \rho^2 w z` in the same way. This is the form needed near the edge, where points
+$`z` close to the axis are not centres of half-discs but lie in a small disc that may cross the
+axis.
 
-In Gromov compactness for holomorphic strips and discs with totally real boundary conditions,
-`w` is the energy density `|∂ₛu|²` of a curve on a half-disc whose straight edge is mapped to the
-totally real submanifold. For a metric adapted to the boundary condition this density satisfies
-the hypotheses above, and the inequality gives the pointwise derivative bound up to the boundary
-for curves of small energy, the boundary counterpart of the interior estimate
-`TauCeti.pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`. The geometric input,
-the Neumann condition and differential inequality for the energy density, is not proved here.
+In Gromov compactness for holomorphic strips and discs with totally real boundary conditions, $`w`
+is the energy density $`|\partial_s u|^2` of a curve on a half-disc whose straight edge is mapped to
+the totally real submanifold. For a metric adapted to the boundary condition this density satisfies
+the hypotheses above, and the inequality gives the pointwise derivative bound up to the boundary for
+curves of small energy, the boundary counterpart of the interior estimate
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue")}`TauCeti.pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`.
+The geometric input, the Neumann condition and differential inequality for the energy density, is
+not proved here.
 
 ## Main results
 
-* `TauCeti.neg_mul_sq_le_laplacian_evenReflection`: on an open set invariant under conjugation,
-  the even reflection of `w` satisfies `Δ w ≥ -A w²`.
-* `TauCeti.pi_mul_sq_mul_le_sixteen_mul_setIntegral_inter_ball_of_neg_mul_sq_le_laplacian`: **the
-  boundary mean-value inequality**, bounding `π ρ² w z` at any point `z` of the closed upper
-  half-plane with `ball z ρ` inside the disc of the half-disc.
+* {forward}`TauCeti.neg_mul_sq_le_laplacian_evenReflection`: on an open set invariant under
+  conjugation, the even reflection of $`w` satisfies $`\Delta w \ge -A w^2`.
+* {forward}`TauCeti.pi_mul_sq_mul_le_sixteen_mul_setIntegral_inter_ball_of_neg_mul_sq_le_laplacian`:
+  *the boundary mean-value inequality*, bounding $`\pi \rho^2 w z` at any point $`z` of the closed
+  upper half-plane with $`\operatorname{ball}(z, \rho)` inside the disc of the half-disc.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.3 (the mean-value inequality, and its version
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.3 (the mean-value inequality, and its version
   for half-discs proved by reflecting the energy density in the boundary).
 -/
 
@@ -74,9 +83,10 @@ open Complex ComplexConjugate Filter InnerProductSpace Laplacian MeasureTheory M
 
 variable {w : ℂ → ℝ} {x₀ : ℂ} {r A : ℝ}
 
-/-- Let `U` be an open set invariant under conjugation. If `w` is `C²` on `{0 ≤ im z} ∩ U`, up to
-the real axis, satisfies the Neumann condition at the points of `U` on the axis and
-`Δ w ≥ -A w²` above it, then its even reflection satisfies `Δ w ≥ -A w²` on `U`. -/
+/-- Let {lean}`U` be an open set invariant under conjugation. If {lean}`w` is $`C^2` on
+{lean}`{z : ℂ | 0 ≤ z.im} ∩ U`, up to the real axis, satisfies the Neumann condition at the points
+of {lean}`U` on the axis and $`\Delta w \ge -A w^2` above it, then its even reflection satisfies
+$`\Delta w \ge -A w^2` on {lean}`U`. -/
 theorem neg_mul_sq_le_laplacian_evenReflection {U : Set ℂ} (hU : IsOpen U)
     (hUc : ∀ z ∈ U, conj z ∈ U) (hw : ContDiffOn ℝ 2 w ({z | 0 ≤ z.im} ∩ U))
     (hN : ∀ x ∈ U, x.im = 0 → fderivWithin ℝ w ({z | 0 ≤ z.im} ∩ U) x I = 0)
@@ -108,8 +118,8 @@ theorem neg_mul_sq_le_laplacian_evenReflection {U : Set ℂ} (hU : IsOpen U)
     linarith
   linarith
 
-/-- For `x₀` in the closed upper half-plane, the even reflection of a function continuous on
-`{0 ≤ im z} ∩ closedBall x₀ r` is continuous on `closedBall x₀ r`. -/
+/-- For {lean}`x₀` in the closed upper half-plane, the even reflection of a function continuous on
+{lean}`{z : ℂ | 0 ≤ z.im} ∩ closedBall x₀ r` is continuous on {lean}`closedBall x₀ r`. -/
 private theorem continuousOn_evenReflection_closedBall (hx₀ : 0 ≤ x₀.im)
     (hwc : ContinuousOn w ({z | 0 ≤ z.im} ∩ closedBall x₀ r)) :
     ContinuousOn (evenReflection w) (closedBall x₀ r) :=
@@ -118,9 +128,9 @@ private theorem continuousOn_evenReflection_closedBall (hx₀ : 0 ≤ x₀.im)
     rwa [setOfPred_le_im_inter_union_preimage_conj fun _ hz ↦
       mem_closedBall_of_conj_mem_closedBall_of_im_nonneg hx₀ hz])).mono subset_union_left
 
-/-- For `x₀` in the closed upper half-plane, the integral of the even reflection over a disc about
-`x₀` is at most twice the integral of `w ≥ 0` over the part of the disc in the closed upper
-half-plane. -/
+/-- For {lean}`x₀` in the closed upper half-plane, the integral of the even reflection over a disc
+about {lean}`x₀` is at most twice the integral of $`w \ge 0` over the part of the disc in the closed
+upper half-plane. -/
 private theorem setIntegral_evenReflection_le (hx₀ : 0 ≤ x₀.im)
     (hwc : ContinuousOn w ({z | 0 ≤ z.im} ∩ closedBall x₀ r))
     (hw0 : ∀ z ∈ {z : ℂ | 0 ≤ z.im} ∩ ball x₀ r, 0 ≤ w z) :
@@ -171,16 +181,19 @@ private theorem setIntegral_evenReflection_le (hx₀ : 0 ≤ x₀.im)
   rw [hunion, hupper, hlower]
   linarith
 
-/-- **The boundary mean-value inequality.** Let `x₀` lie in the closed upper half-plane, and let
-`w ≥ 0` be `C²` on `{0 ≤ im y} ∩ ball x₀ r` up to the real axis, continuous on
-`{0 ≤ im y} ∩ closedBall x₀ r`, with `Δ w ≥ -A w²` above the axis and vanishing normal derivative
-`∂ₜ w = 0` on the axis. If `16 A ∫ w < π` over `{0 ≤ im y} ∩ ball x₀ r`, then every point `z` of
-the closed upper half-plane and every disc `ball z ρ` contained in `ball x₀ r`, which may cross
-the real axis, satisfy
+/-- *The boundary mean-value inequality.* Let {lean}`x₀` lie in the closed upper half-plane, and let
+$`w \ge 0` be $`C^2` on {lean}`{y : ℂ | 0 ≤ y.im} ∩ ball x₀ r` up to the real axis, continuous on
+{lean}`{y : ℂ | 0 ≤ y.im} ∩ closedBall x₀ r`, with $`\Delta w \ge -A w^2` above the axis and
+vanishing normal derivative $`\partial_t w = 0` on the axis. If $`16 A \int w < \pi` over
+{lean}`{y : ℂ | 0 ≤ y.im} ∩ ball x₀ r`, then every point {lean}`z` of the closed upper half-plane
+and every disc {lean}`ball z ρ` contained in {lean}`ball x₀ r`, which may cross the real axis,
+satisfy
 
-`π ρ² w z ≤ 16 ∫_{{0 ≤ im y} ∩ ball x₀ r} w`.
+$`\pi \rho^2 w(z) \le 16 \int_{\{0 \le \operatorname{im}(y)\} \cap \operatorname{ball}(x_0, r)} w`.
 
-In particular `π r² w x₀ ≤ 16 ∫_{{0 ≤ im y} ∩ ball x₀ r} w` at the centre. -/
+In particular
+$`\pi r^2 w(x_0) \le 16 \int_{\{0 \le \operatorname{im}(y)\} \cap \operatorname{ball}(x_0, r)} w` at
+the centre. -/
 theorem pi_mul_sq_mul_le_sixteen_mul_setIntegral_inter_ball_of_neg_mul_sq_le_laplacian
     (hx₀ : 0 ≤ x₀.im)
     (hw : ContDiffOn ℝ 2 w ({z | 0 ≤ z.im} ∩ ball x₀ r))

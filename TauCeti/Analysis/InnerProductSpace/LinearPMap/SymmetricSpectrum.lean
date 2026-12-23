@@ -11,69 +11,78 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Resolvent
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Characterization
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Unbounded
 public import TauCeti.Analysis.RCLike.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent set of a symmetric operator
 
-Let `S` be a symmetric (formally self-adjoint) partial linear map on a Hilbert space over an
-`RCLike` field. At a nonreal scalar `z` the shift `z • I - S` is bounded below by `|im z|`, so a
-resolvent of `S` at `z` has norm at most `|im z|⁻¹`, and a Neumann series shows that the whole
-disc of radius `|im z|` about a nonreal resolvent point consists of resolvent points. Hence the
+Let $`S` be a symmetric (formally self-adjoint) partial linear map on a Hilbert space over an
+{name}`RCLike` field. At a nonreal scalar $`z` the shift $`z \cdot I - S` is bounded below by
+$`|\operatorname{im} z|`, so a resolvent of $`S` at $`z` has norm at most
+$`|\operatorname{im} z|^{-1}`, and a Neumann series shows that the whole disc of radius
+$`|\operatorname{im} z|` about a nonreal resolvent point consists of resolvent points. Hence the
 resolvent set is relatively closed in the nonreal scalars, and, being open, it either contains or
 misses each connected set of nonreal scalars, in particular each open half-plane.
 
-Over `ℂ` this gives the classical four-way alternative for a symmetric operator `S` on a complex
-Hilbert space: the resolvent set of `S` is empty, exactly the open lower half-plane, exactly the
-open upper half-plane, or contains every nonreal point; and `S` is self-adjoint exactly when its
-spectrum is real. In the second and third cases `S` is closed but not self-adjoint; when `S` is
-not closed, its resolvent set is empty.
+Over $`\mathbb{C}` this gives the classical four-way alternative for a symmetric operator $`S` on a
+complex Hilbert space: the resolvent set of $`S` is empty, exactly the open lower half-plane,
+exactly the open upper half-plane, or contains every nonreal point; and $`S` is self-adjoint exactly
+when its spectrum is real. In the second and third cases $`S` is closed but not self-adjoint; when
+$`S` is not closed, its resolvent set is empty.
 
-For a closed densely defined symmetric `S` and nonreal `z`, the scalar `z` is a resolvent point
-exactly when `conj z` is not an eigenvalue of the adjoint `S†`: the range of `z • I - S` is
-closed, and its orthogonal complement is the eigenspace `ker (S† - conj z)`, the deficiency
-subspace `N_{conj z}(S)` (`LinearPMap.deficiencySubspace`). This is the link between the four
-alternatives and the deficiency indices of `S`.
+For a closed densely defined symmetric $`S` and nonreal $`z`, the scalar $`z` is a resolvent point
+exactly when $`\operatorname{conj}(z)` is not an eigenvalue of the adjoint $`S^\dagger`: the range
+of $`z \cdot I - S` is closed, and its orthogonal complement is the eigenspace
+$`\ker(S^\dagger - \operatorname{conj}(z))`, the deficiency subspace
+$`N_{\operatorname{conj}(z)}(S)` ({name}`LinearPMap.deficiencySubspace`). This is the link between
+the four alternatives and the deficiency indices of $`S`.
 
 ## Main results
 
-In the namespace `LinearPMap.IsFormalAdjoint`:
+In the namespace {name}`LinearPMap.IsFormalAdjoint`:
 
-* `ball_subset_continuousResolventSet`: the disc of radius `|im z|` about a resolvent point `z`
-  consists of resolvent points.
-* `closure_continuousResolventSet_inter_subset`: every nonreal point of the closure of the resolvent
-  set is a resolvent point.
-* `subset_continuousResolventSet_or_disjoint`: a preconnected set of nonreal scalars lies in the
-  resolvent set or is disjoint from it.
-* `mem_continuousResolventSet_iff_of_im_pos`, `mem_continuousResolventSet_iff_of_im_neg`: membership
-  in the resolvent set is constant on each open half-plane.
-* `mem_continuousResolventSet_iff_forall_adjoint_apply_eq_smul`: for a closed densely defined
-  symmetric operator, a nonreal `z` is a resolvent point exactly when `S†` has no eigenvector for
-  `conj z`.
-* `conj_mem_continuousResolventSet_of_deficiencySubspace_eq_bot`: for a closed symmetric operator
-  and nonreal `z`, vanishing of the deficiency subspace `N_z(S)` makes `conj z` a resolvent point.
-* `isSelfAdjoint_of_mem_continuousResolventSet`: one resolvent point in each open half-plane makes a
-  symmetric operator self-adjoint.
-* `isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot`: a closed symmetric
-  operator is self-adjoint exactly when its deficiency subspaces at one point of each open
-  half-plane vanish.
-* `continuousResolventSet_alternatives`, `spectrum_alternatives`: the four possible resolvent sets
-  and spectra of a symmetric operator on a complex Hilbert space.
-* `isSelfAdjoint_iff_spectrum_subset`: a symmetric operator on a complex Hilbert space is
-  self-adjoint exactly when its spectrum is real.
+* {forward (full := LinearPMap.IsFormalAdjoint.ball_subset_continuousResolventSet)}`ball_subset_continuousResolventSet`:
+  the disc of radius $`|\operatorname{im} z|` about a resolvent point $`z` consists of resolvent
+  points.
+* {forward (full := LinearPMap.IsFormalAdjoint.closure_continuousResolventSet_inter_subset)}`closure_continuousResolventSet_inter_subset`:
+  every nonreal point of the closure of the resolvent set is a resolvent point.
+* {forward (full := LinearPMap.IsFormalAdjoint.subset_continuousResolventSet_or_disjoint)}`subset_continuousResolventSet_or_disjoint`:
+  a preconnected set of nonreal scalars lies in the resolvent set or is disjoint from it.
+* {forward (full := LinearPMap.IsFormalAdjoint.mem_continuousResolventSet_iff_of_im_pos)}`mem_continuousResolventSet_iff_of_im_pos`,
+  {forward (full := LinearPMap.IsFormalAdjoint.mem_continuousResolventSet_iff_of_im_neg)}`mem_continuousResolventSet_iff_of_im_neg`:
+  membership in the resolvent set is constant on each open half-plane.
+* {forward (full := LinearPMap.IsFormalAdjoint.mem_continuousResolventSet_iff_forall_adjoint_apply_eq_smul)}`mem_continuousResolventSet_iff_forall_adjoint_apply_eq_smul`:
+  for a closed densely defined symmetric operator, a nonreal $`z` is a resolvent point exactly when
+  $`S^\dagger` has no eigenvector for $`\operatorname{conj}(z)`.
+* {forward (full := LinearPMap.IsFormalAdjoint.conj_mem_continuousResolventSet_of_deficiencySubspace_eq_bot)}`conj_mem_continuousResolventSet_of_deficiencySubspace_eq_bot`:
+  for a closed symmetric operator and nonreal $`z`, vanishing of the deficiency subspace $`N_z(S)`
+  makes $`\operatorname{conj}(z)` a resolvent point.
+* {forward (full := LinearPMap.IsFormalAdjoint.isSelfAdjoint_of_mem_continuousResolventSet)}`isSelfAdjoint_of_mem_continuousResolventSet`:
+  one resolvent point in each open half-plane makes a symmetric operator self-adjoint.
+* {forward (full := LinearPMap.IsFormalAdjoint.isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot)}`isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot`:
+  a closed symmetric operator is self-adjoint exactly when its deficiency subspaces at one point of
+  each open half-plane vanish.
+* {forward (full := LinearPMap.IsFormalAdjoint.continuousResolventSet_alternatives)}`continuousResolventSet_alternatives`,
+  {forward (full := LinearPMap.IsFormalAdjoint.spectrum_alternatives)}`spectrum_alternatives`: the
+  four possible resolvent sets and spectra of a symmetric operator on a complex Hilbert space.
+* {forward (full := LinearPMap.IsFormalAdjoint.isSelfAdjoint_iff_spectrum_subset)}`isSelfAdjoint_iff_spectrum_subset`:
+  a symmetric operator on a complex Hilbert space is self-adjoint exactly when its spectrum is real.
 
 ## Implementation notes
 
 The alternative is proved by connectedness of the half-planes, using only the resolvent bound
-`‖R(z)‖ ≤ |im z|⁻¹` and the Neumann series, rather than from the half-plane constancy of the
-deficiency dimensions. The partial-operator spectrum is `LinearPMap.spectrum`, the complement of
-`LinearPMap.continuousResolventSet`, so a resolvent point requires a bounded inverse of `z • I - S`
-with values in the domain.
+$`\|R(z)\| \le |\operatorname{im} z|^{-1}` and the Neumann series, rather than from the half-plane
+constancy of the deficiency dimensions. The partial-operator spectrum is
+{name}`LinearPMap.spectrum`, the complement of {name}`LinearPMap.continuousResolventSet`, so a
+resolvent point requires a bounded inverse of $`z \cdot I - S` with values in the domain.
 
 ## References
 
 * M. Reed and B. Simon, *Methods of Modern Mathematical Physics II: Fourier Analysis,
   Self-Adjointness*, Academic Press (1975), Theorem X.1.
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Graduate Studies in Mathematics 99,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Graduate Studies in Mathematics 99,
   American Mathematical Society (2009), Theorem 2.18.
 -/
 
@@ -88,9 +97,9 @@ section RCLike
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] {S : E →ₗ.[𝕜] E}
 
-/-- **Resolvent discs of a symmetric operator.** The open disc of radius `|im z|` about a
-resolvent point `z` of a symmetric operator consists of resolvent points. When `z` is real the
-disc is empty. -/
+/-- *Resolvent discs of a symmetric operator.* The open disc of radius $`|\operatorname{im} z|`
+about a resolvent point {lean}`z` of a symmetric operator consists of resolvent points. When
+{lean}`z` is real the disc is empty. -/
 theorem ball_subset_continuousResolventSet (hS : S.IsFormalAdjoint S) {z : 𝕜}
     (hz : z ∈ S.continuousResolventSet) : ball z |RCLike.im z| ⊆ S.continuousResolventSet := by
   intro w hw
@@ -104,7 +113,7 @@ theorem ball_subset_continuousResolventSet (hS : S.IsFormalAdjoint S) {z : 𝕜}
     _ < 1 := by
         rwa [← dist_eq_norm, mul_inv_lt_iff₀ (abs_pos.mpr him), one_mul, ← mem_ball]
 
-/-- **The resolvent set of a symmetric operator is relatively closed off the real axis.** Every
+/-- *The resolvent set of a symmetric operator is relatively closed off the real axis.* Every
 nonreal point of the closure of the resolvent set is a resolvent point. -/
 theorem closure_continuousResolventSet_inter_subset (hS : S.IsFormalAdjoint S) :
     _root_.closure S.continuousResolventSet ∩ {z | RCLike.im z ≠ 0} ⊆ S.continuousResolventSet := by
@@ -119,7 +128,7 @@ theorem closure_continuousResolventSet_inter_subset (hS : S.IsFormalAdjoint S) :
   have := abs_sub_abs_le_abs_sub (RCLike.im w) (RCLike.im z)
   linarith
 
-/-- **Resolvent alternative on connected sets.** A preconnected set of nonreal scalars is either
+/-- *Resolvent alternative on connected sets.* A preconnected set of nonreal scalars is either
 contained in the resolvent set of a symmetric operator or disjoint from it. -/
 theorem subset_continuousResolventSet_or_disjoint (hS : S.IsFormalAdjoint S) {s : Set 𝕜}
     (hs : IsPreconnected s) (him : ∀ z ∈ s, RCLike.im z ≠ 0) :
@@ -157,10 +166,11 @@ theorem mem_continuousResolventSet_iff_of_im_neg (hS : S.IsFormalAdjoint S) {z w
   exact ⟨fun h ↦ hS.subset_resolventSet_of_mem hs him hz h hw,
     fun h ↦ hS.subset_resolventSet_of_mem hs him hw h hz⟩
 
-/-- **Nonreal resolvent points and deficiency vectors.** For a closed densely defined symmetric
-operator `S` and a nonreal scalar `z`, `z` is a resolvent point of `S` exactly when the adjoint
-`S†` has no nonzero eigenvector for the eigenvalue `conj z`, that is, when the deficiency space
-`ker (S† - conj z)` is trivial. -/
+/-- *Nonreal resolvent points and deficiency vectors.* For a closed densely defined symmetric
+operator {lean}`S` and a nonreal scalar {lean}`z`, {lean}`z` is a resolvent point of {lean}`S`
+exactly when the adjoint {lean}`S†` has no nonzero eigenvector for the eigenvalue
+$`\operatorname{conj}(z)`, that is, when the deficiency space
+$`\ker(S^\dagger - \operatorname{conj}(z))` is trivial. -/
 theorem mem_continuousResolventSet_iff_forall_adjoint_apply_eq_smul (hS : S.IsFormalAdjoint S)
     (hdense : Dense (S.domain : Set E)) (hcl : S.IsClosed) {z : 𝕜} (hz : RCLike.im z ≠ 0) :
     z ∈ S.continuousResolventSet ↔
@@ -172,9 +182,9 @@ theorem mem_continuousResolventSet_iff_forall_adjoint_apply_eq_smul (hS : S.IsFo
       (denseRange_smul_sub_iff hdense).mpr hker, _, abs_pos.mpr hz,
       hS.abs_im_mul_norm_le_norm_smul_sub z⟩⟩
 
-/-- **Vanishing deficiency subspaces give resolvent points.** For a closed symmetric operator `S`
-and a nonreal scalar `z`, if the deficiency subspace `N_z(S)` vanishes then `conj z` is a
-resolvent point of `S`. -/
+/-- *Vanishing deficiency subspaces give resolvent points.* For a closed symmetric operator
+{lean}`S` and a nonreal scalar {lean}`z`, if the deficiency subspace $`N_z(S)` vanishes then
+$`\operatorname{conj}(z)` is a resolvent point of {lean}`S`. -/
 theorem conj_mem_continuousResolventSet_of_deficiencySubspace_eq_bot (hS : S.IsFormalAdjoint S)
     (hcl : S.IsClosed) {z : 𝕜} (hz : RCLike.im z ≠ 0) (h : S.deficiencySubspace z = ⊥) :
     starRingEnd 𝕜 z ∈ S.continuousResolventSet :=
@@ -182,7 +192,7 @@ theorem conj_mem_continuousResolventSet_of_deficiencySubspace_eq_bot (hS : S.IsF
     ⟨hS.smul_sub_injective (by rwa [RCLike.conj_im, neg_ne_zero]),
       (hS.deficiencySubspace_eq_bot_iff_smul_sub_surjective hcl hz).1 h⟩
 
-/-- **One resolvent point in each half-plane makes a symmetric operator self-adjoint.** A
+/-- *One resolvent point in each half-plane makes a symmetric operator self-adjoint.* A
 symmetric operator on a Hilbert space with a resolvent point in the open upper half-plane and one
 in the open lower half-plane is self-adjoint. -/
 theorem isSelfAdjoint_of_mem_continuousResolventSet (hS : S.IsFormalAdjoint S) {z w : 𝕜}
@@ -194,10 +204,11 @@ theorem isSelfAdjoint_of_mem_continuousResolventSet (hS : S.IsFormalAdjoint S) {
   refine isSelfAdjoint_def.2 (hS.adjoint_eq_of_smul_sub_surjective (smul_sub_bijective hw').2 ?_)
   simpa only [RCLike.conj_conj] using (smul_sub_bijective hwρ).2
 
-/-- **Von Neumann's criterion via deficiency subspaces.** A closed symmetric operator `S` is
-self-adjoint exactly when both its deficiency subspaces `N_z(S)` and `N_w(S)` vanish, for any `z`
-in the open upper half-plane and `w` in the open lower half-plane; over `ℂ`, for `z = i` and
-`w = -i` these are the classical deficiency spaces `N₊` and `N₋`. -/
+/-- *Von Neumann's criterion via deficiency subspaces.* A closed symmetric operator {lean}`S` is
+self-adjoint exactly when both its deficiency subspaces $`N_z(S)` and $`N_w(S)` vanish, for any
+{lean}`z` in the open upper half-plane and {lean}`w` in the open lower half-plane; over
+$`\mathbb{C}`, for $`z = i` and $`w = -i` these are the classical deficiency spaces $`N_+` and
+$`N_-`. -/
 theorem isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot
     (hS : S.IsFormalAdjoint S) (hcl : S.IsClosed) {z w : 𝕜} (hz : 0 < RCLike.im z)
     (hw : RCLike.im w < 0) :
@@ -222,7 +233,7 @@ open Complex
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {S : H →ₗ.[ℂ] H}
 
-/-- **The four possible resolvent sets of a symmetric operator.** The resolvent set of a
+/-- *The four possible resolvent sets of a symmetric operator.* The resolvent set of a
 symmetric operator on a complex Hilbert space is empty, exactly the open lower half-plane,
 exactly the open upper half-plane, or contains every nonreal point. -/
 theorem continuousResolventSet_alternatives (hS : S.IsFormalAdjoint S) :
@@ -254,9 +265,9 @@ theorem continuousResolventSet_alternatives (hS : S.IsFormalAdjoint S) :
     rw [mem_ofPred_eq] at hz₁ hz₂
     exact lt_asymm hz₁ hz₂
 
-/-- **The spectrum of a symmetric operator.** The spectrum of a symmetric operator on a complex
-Hilbert space is all of `ℂ`, the closed upper half-plane, the closed lower half-plane, or a subset
-of the real axis. -/
+/-- *The spectrum of a symmetric operator.* The spectrum of a symmetric operator on a complex
+Hilbert space is all of $`\mathbb{C}`, the closed upper half-plane, the closed lower half-plane, or
+a subset of the real axis. -/
 theorem spectrum_alternatives (hS : S.IsFormalAdjoint S) :
     S.spectrum = univ ∨ S.spectrum = {z : ℂ | 0 ≤ z.im} ∨ S.spectrum = {z : ℂ | z.im ≤ 0} ∨
       S.spectrum ⊆ {z : ℂ | z.im = 0} := by
@@ -268,7 +279,7 @@ theorem spectrum_alternatives (hS : S.IsFormalAdjoint S) :
   · refine Or.inr (Or.inr (Or.inr fun z hz ↦ not_not.mp fun hne ↦ ?_))
     exact (S.mem_spectrum_iff z).mp hz (h hne)
 
-/-- **Self-adjointness through the spectrum.** A symmetric operator on a complex Hilbert space is
+/-- *Self-adjointness through the spectrum.* A symmetric operator on a complex Hilbert space is
 self-adjoint exactly when its spectrum is contained in the real axis. -/
 theorem isSelfAdjoint_iff_spectrum_subset (hS : S.IsFormalAdjoint S) :
     IsSelfAdjoint S ↔ S.spectrum ⊆ {z : ℂ | z.im = 0} := by

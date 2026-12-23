@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
 
+set_option doc.verso true
+
 /-!
 # Change of coordinates for Gram–Schmidt
 
@@ -27,7 +29,7 @@ namespace InnerProductSpace
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [LinearOrder ι] [LocallyFiniteOrderBot ι]
 
-/-- The coefficient of the `j`th Gram–Schmidt residual in the expansion of the `i`th input.
+/-- The coefficient of the $`j`th Gram–Schmidt residual in the expansion of the $`i`th input.
 For a zero residual the coefficient is set to zero. -/
 noncomputable def gramSchmidtCoeffs (f : ι → E) : Matrix ι ι 𝕜 :=
   Matrix.of fun j i ↦ ⟪gramSchmidt 𝕜 f j, f i⟫_𝕜 / (‖gramSchmidt 𝕜 f j‖ : 𝕜) ^ 2

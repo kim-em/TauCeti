@@ -10,35 +10,39 @@ public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrable nonnegative subharmonic functions
 
-A nonnegative integrable `C²` function on a nontrivial finite-dimensional real inner product
+A nonnegative integrable $`C^2` function on a nontrivial finite-dimensional real inner product
 space with nonnegative Laplacian is zero. The sub-mean-value inequality bounds its value by
 its total integral divided by the volume of an arbitrarily large ball. This is useful for
-vanishing arguments in which a squared norm is subharmonic and the original field is in `L²`.
+vanishing arguments in which a squared norm is subharmonic and the original field is in $`L^2`.
 
-In particular a `C²` solution in `L²` of the Schrödinger equation `Δf = V f` with nonnegative
-potential `V` vanishes (`TauCeti.eq_zero_of_memLp_of_laplacian_eq_smul`): the Laplacian of
-`‖f‖²` is `2 ‖Df‖² + 2 V ‖f‖² ≥ 0`.
+In particular a $`C^2` solution in $`L^2` of the Schrödinger equation $`\Delta f = V f` with
+nonnegative potential $`V` vanishes ({forward}`TauCeti.eq_zero_of_memLp_of_laplacian_eq_smul`): the
+Laplacian of $`\|f\|^2` is $`2 \|Df\|^2 + 2 V \|f\|^2 \ge 0`.
 
 ## Codimension-two growth
 
-Integrability can be replaced by a growth condition of codimension two. In dimension `n`, a
-nonnegative subharmonic `C²` function `v` such that both `Δ v` and the truncation `min v 1` have
-integrals at most `C Rⁿ⁻²` over every ball of radius `R ≥ 1` is zero
-(`TauCeti.eq_zero_of_laplacian_nonneg_of_setIntegral_ball_le`). The integral of `Δ v` over a ball
-of radius `3 r` controls the increase of the sphere integrals of `v` from the radius `r` to `2 r`
-(`TauCeti.integral_toSphere_sub_integral_toSphere_le`), so they grow at most like `log R`. By
-the sub-mean-value inequality on balls about nearby centres, `v` is then at most of order
-`log R` on the ball of radius `R`, so its truncation still has integral of order `Rⁿ / log R`
-there if `v` is positive somewhere, which exceeds `C Rⁿ⁻²`.
+Integrability can be replaced by a growth condition of codimension two. In dimension $`n`, a
+nonnegative subharmonic $`C^2` function $`v` such that both $`\Delta v` and the truncation
+{forward_lean}`min v 1` have integrals at most $`C R^{n-2}` over every ball of radius $`R \ge 1` is
+zero ({forward}`TauCeti.eq_zero_of_laplacian_nonneg_of_setIntegral_ball_le`). The integral of
+$`\Delta v` over a ball of radius $`3 r` controls the increase of the sphere integrals of $`v` from
+the radius $`r` to $`2 r` ({name}`TauCeti.integral_toSphere_sub_integral_toSphere_le`), so they grow
+at most like $`\log R`. By the sub-mean-value inequality on balls about nearby centres, $`v` is then
+at most of order $`\log R` on the ball of radius $`R`, so its truncation still has integral of order
+$`R^n / \log R` there if $`v` is positive somewhere, which exceeds $`C R^{n-2}`.
 
 This is the form in which the theorem applies to vortex-type equations: for a nowhere vanishing
-section `α` with `|α| ≤ 1` and `Δ log |α|² = κ (|α|² - 1)`, the function `v = -log |α|²` has
-`Δ v = κ (1 - |α|²)` and `min v 1 ≤ 2 (1 - |α|²)`, so a quadratic bound on the integrals of the
-defect `1 - |α|²` over balls in four dimensions forces `|α| = 1`.
+section $`\alpha` with $`|\alpha| \le 1` and $`\Delta \log |\alpha|^2 = \kappa (|\alpha|^2 - 1)`,
+the function $`v = -\log |\alpha|^2` has $`\Delta v = \kappa (1 - |\alpha|^2)` and
+$`\min(v, 1) \le 2 (1 - |\alpha|^2)`, so a quadratic bound on the integrals of the defect
+$`1 - |\alpha|^2` over balls in four dimensions forces $`|\alpha| = 1`.
 -/
 
 public section
@@ -47,7 +51,7 @@ namespace TauCeti
 
 open InnerProductSpace Laplacian MeasureTheory Metric Filter Topology
 
-/-- A nonnegative integrable subharmonic `C²` function on a nontrivial Euclidean space is zero.
+/-- A nonnegative integrable subharmonic $`C^2` function on a nontrivial Euclidean space is zero.
 The measure can be any additive Haar measure. -/
 theorem eq_zero_of_integrable_of_nonneg_of_laplacian_nonneg
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -69,9 +73,9 @@ theorem eq_zero_of_integrable_of_nonneg_of_laplacian_nonneg
   rw [μ.addHaar_real_ball_of_pos x hr] at hmean
   exact (hmean.trans (setIntegral_le_integral hfi (Filter.Eventually.of_forall hf₀))).not_gt hbig
 
-/-- A `C²` solution in `L²` of the Schrödinger equation `Δf = V f` with nonnegative potential `V`,
-on a nontrivial Euclidean space and with values in a real inner product space, is zero. No
-regularity of `V` is needed. The measure can be any additive Haar measure. -/
+/-- A $`C^2` solution in $`L^2` of the Schrödinger equation $`\Delta f = V f` with nonnegative
+potential {lean}`V`, on a nontrivial Euclidean space and with values in a real inner product space,
+is zero. No regularity of {lean}`V` is needed. The measure can be any additive Haar measure. -/
 theorem eq_zero_of_memLp_of_laplacian_eq_smul
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -99,7 +103,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {v : E → ℝ} {C : ℝ}
 
-/-- An exponential `c 4ᵏ` with `c > 0` eventually exceeds every affine function `A + B k`. -/
+/-- An exponential $`c 4^k` with $`c > 0` eventually exceeds every affine function $`A + B k`. -/
 private lemma exists_add_mul_lt_mul_four_pow {c : ℝ} (hc : 0 < c) (A B : ℝ) :
     ∃ k : ℕ, A + B * k < c * 4 ^ k := by
   have h : Tendsto (fun k : ℕ ↦ (A + B * k) / 4 ^ k) atTop (𝓝 0) := by
@@ -113,7 +117,7 @@ private lemma exists_add_mul_lt_mul_four_pow {c : ℝ} (hc : 0 < c) (A B : ℝ) 
   obtain ⟨k, hk⟩ := (h.eventually (gt_mem_nhds hc)).exists
   exact ⟨k, by rwa [div_lt_iff₀ (by positivity)] at hk⟩
 
-/-- `r / r ^ (n - 1) * (3 r) ^ (n - 2) = 3 ^ (n - 2)` for `r ≠ 0` and `n ≥ 1`. -/
+/-- $`r / r^{n - 1} \cdot (3 r)^{n - 2} = 3^{n - 2}` for $`r \ne 0` and $`n \ge 1`. -/
 private lemma div_pow_mul_three_mul_zpow_eq {r : ℝ} (hr : r ≠ 0) {n : ℕ} (hn : n ≠ 0) :
     r / r ^ (n - 1) * (3 * r) ^ ((n : ℤ) - 2) = 3 ^ ((n : ℤ) - 2) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn
@@ -122,7 +126,7 @@ private lemma div_pow_mul_three_mul_zpow_eq {r : ℝ} (hr : r ≠ 0) {n : ℕ} (
   field_simp
   ring
 
-/-- `(2 ^ k) ^ n = (2 ^ k) ^ (n - 2) 4 ^ k`, with the integer exponent `n - 2`. -/
+/-- $`(2^k)^n = (2^k)^{n - 2} 4^k`, with the integer exponent $`n - 2`. -/
 private lemma two_pow_pow_eq_zpow_sub_two_mul_four_pow (k n : ℕ) :
     ((2 : ℝ) ^ k) ^ n = ((2 : ℝ) ^ k) ^ ((n : ℤ) - 2) * 4 ^ k := by
   rw [zpow_sub₀ (by positivity), zpow_natCast]
@@ -130,8 +134,9 @@ private lemma two_pow_pow_eq_zpow_sub_two_mul_four_pow (k n : ℕ) :
   rw [sq, ← mul_pow]
   norm_num
 
-/-- The sphere integrals about `x₀` of a subharmonic `v` whose Laplacian has integral at most
-`C Rⁿ⁻²` over the balls of radius `R ≥ 1` grow at most linearly in `k` along the radii `2 ^ k`. -/
+/-- The sphere integrals about {lean}`x₀` of a subharmonic {lean}`v` whose Laplacian has integral at
+most $`C R^{n-2}` over the balls of radius $`R \ge 1` grow at most linearly in {lean}`k` along the
+radii $`2^k`. -/
 private lemma integral_toSphere_two_pow_le (hv : ContDiff ℝ 2 v) (hΔ : ∀ x, 0 ≤ Δ v x)
     (hΔC : ∀ y R, 1 ≤ R → ∫ x in ball y R, Δ v x ∂μ ≤ C * R ^ ((Module.finrank ℝ E : ℤ) - 2))
     (x₀ : E) (k : ℕ) :
@@ -162,8 +167,8 @@ private lemma integral_toSphere_two_pow_le (hv : ContDiff ℝ 2 v) (hΔ : ∀ x,
     linarith
 
 omit [Nontrivial E] in
-/-- A nonnegative subharmonic `v` is bounded on `ball x₀ R` by `2ⁿ` times its average over the
-sphere of radius `2 R` about `x₀`. -/
+/-- A nonnegative subharmonic {lean}`v` is bounded on {lean}`ball x₀ R` by $`2^n` times its average
+over the sphere of radius {lean}`2 * R` about {lean}`x₀`. -/
 private lemma mul_le_two_pow_mul_integral_toSphere (hv : ContDiff ℝ 2 v) (hv₀ : ∀ x, 0 ≤ v x)
     (hΔ : ∀ x, 0 ≤ Δ v x) {x₀ y : E} {R : ℝ} (hR : 0 < R) (hy : y ∈ ball x₀ R) :
     μ.toSphere.real univ * v y ≤
@@ -190,10 +195,10 @@ private lemma mul_le_two_pow_mul_integral_toSphere (hv : ContDiff ℝ 2 v) (hv�
     _ = μ.real (ball y R) * (2 ^ Module.finrank ℝ E *
         ∫ θ : sphere (0 : E) 1, v (x₀ + (2 * R) • (θ : E)) ∂μ.toSphere) := by rw [hball]; ring
 
-/-- The estimate at the scales `R = 2 ^ k` behind the growth argument: if `v` is a nonnegative
-subharmonic function with codimension-two growth, then `4ᵏ V₁ v x₀ ≤ C (1 + T_k)`, where `V₁` is
-the measure of the unit ball and `T_k` bounds `v` on the ball of radius `2 ^ k` about `x₀`. Since
-`T_k` is affine in `k`, so is the bound. -/
+/-- The estimate at the scales $`R = 2^k` behind the growth argument: if {lean}`v` is a nonnegative
+subharmonic function with codimension-two growth, then $`4^k V_1 v x_0 \le C (1 + T_k)`, where
+$`V_1` is the measure of the unit ball and $`T_k` bounds {lean}`v` on the ball of radius $`2^k`
+about {lean}`x₀`. Since $`T_k` is affine in $`k`, so is the bound. -/
 private lemma exists_mul_four_pow_le (hv : ContDiff ℝ 2 v) (hv₀ : ∀ x, 0 ≤ v x)
     (hΔ : ∀ x, 0 ≤ Δ v x)
     (hΔC : ∀ y R, 1 ≤ R → ∫ x in ball y R, Δ v x ∂μ ≤ C * R ^ ((Module.finrank ℝ E : ℤ) - 2))
@@ -249,11 +254,11 @@ private lemma exists_mul_four_pow_le (hv : ContDiff ℝ 2 v) (hv₀ : ∀ x, 0 �
         simp only [T]
         ring
 
-/-- **A Liouville theorem under codimension-two growth.** Let `v` be a nonnegative `C²` function
-on a nontrivial finite-dimensional real inner product space of dimension `n`, with nonnegative
-Laplacian. If, for some constant `C`, both `Δ v` and the truncation `min v 1` have integrals at
-most `C Rⁿ⁻²` over every ball of radius `R ≥ 1`, then `v` is zero. The measure can be any
-additive Haar measure. -/
+/-- *A Liouville theorem under codimension-two growth.* Let {lean}`v` be a nonnegative $`C^2`
+function on a nontrivial finite-dimensional real inner product space of dimension $`n`, with
+nonnegative Laplacian. If, for some constant {lean}`C`, both {lean}`Δ v` and the truncation
+{lean}`min v 1` have integrals at most $`C R^{n-2}` over every ball of radius $`R \ge 1`, then
+{lean}`v` is zero. The measure can be any additive Haar measure. -/
 theorem eq_zero_of_laplacian_nonneg_of_setIntegral_ball_le (hv : ContDiff ℝ 2 v)
     (hv₀ : ∀ x, 0 ≤ v x) (hΔ : ∀ x, 0 ≤ Δ v x)
     (hΔC : ∀ y R, 1 ≤ R → ∫ x in ball y R, Δ v x ∂μ ≤ C * R ^ ((Module.finrank ℝ E : ℤ) - 2))

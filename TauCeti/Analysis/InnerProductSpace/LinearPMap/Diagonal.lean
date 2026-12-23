@@ -16,116 +16,136 @@ import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
 import TauCeti.Analysis.Normed.Lp.Finsupp
 import TauCeti.Topology.Algebra.Module.LinearPMap.Basic
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal operators in a Hilbert basis
 
-Let `b` be a Hilbert basis of a Hilbert space `E` and `c : ι → 𝕜` an arbitrary family of scalars.
-The *diagonal operator* `b.diagonalPMap c` multiplies the `i`-th coordinate `⟪b i, x⟫` of a vector
-by `c i`. It is a partial linear map, defined on the vectors whose rescaled coordinates are still
-square-summable,
+Let $`b` be a Hilbert basis of a Hilbert space $`E` and $`c : \iota \to \mathbb{k}` an arbitrary
+family of scalars. The _diagonal operator_ {forward}`HilbertBasis.diagonalPMap` of $`b` and $`c`
+multiplies the $`i`-th coordinate $`\langle b(i), x \rangle` of a vector by $`c(i)`. It is a partial
+linear map, defined on the vectors whose rescaled coordinates are still square-summable,
 
-`dom (b.diagonalPMap c) = {x | ∑ᵢ ‖c i * ⟪b i, x⟫‖² < ∞}`,
+$`\operatorname{dom}(\operatorname{diagonalPMap}(b, c)) = \{x \mid \sum_i \|c(i) \langle b(i), x \rangle\|^2 < \infty\}`,
 
-and it is unbounded unless `c` is. For a bounded family `m ∈ ℓ^∞` it is the bounded diagonal
-operator `b.diagonal m` (`HilbertBasis.diagonalPMap_eq_toPMap`). Its graph is described
-coordinatewise (`HilbertBasis.mem_graph_diagonalPMap_iff`), so it is closed. Its domain contains
-every basis vector and is dense, and its adjoint is the diagonal operator of the conjugate family
-(`HilbertBasis.adjoint_diagonalPMap`), so it is self-adjoint for a real family.
-Composition multiplies the families (`HilbertBasis.diagonalPMap_apply_diagonalPMap_apply`) and
-addition adds them on the common domain (`HilbertBasis.diagonalPMap_add_diagonalPMap_le`), which
-for nonnegative families is the whole domain of the sum
-(`HilbertBasis.diagonalPMap_add_diagonalPMap_of_nonneg`). Its kernel is the closed span of the
-basis vectors `b i` with `c i = 0` (`HilbertBasis.ker_diagonalPMap`), and its `finrank` is the
-number `Nat.card {i | c i = 0}` of these indices, which is `0` when infinitely many coefficients
-vanish (`HilbertBasis.finrank_ker_diagonalPMap`). A bounded operator which only connects basis
-vectors `b j` to basis vectors `b i` with `c i = d j` maps the graph of `b.diagonalPMap d` into
-that of `b.diagonalPMap c` (`HilbertBasis.map_mem_graph_diagonalPMap`). Two diagonal operators
-`A` and `B` with real coefficients satisfy `⟪A u, B v⟫ = ⟪B u, A v⟫` on their common domain
-(`HilbertBasis.inner_eq_inner_of_mem_graph_diagonalPMap`).
+and it is unbounded unless $`c` is. For a bounded family $`m \in \mathcal{l}^{\infty}` it is the
+bounded diagonal operator {name}`HilbertBasis.diagonal` of $`b` and $`m`
+({forward}`HilbertBasis.diagonalPMap_eq_toPMap`). Its graph is described coordinatewise
+({forward}`HilbertBasis.mem_graph_diagonalPMap_iff`), so it is closed. Its domain contains every
+basis vector and is dense, and its adjoint is the diagonal operator of the conjugate family
+({forward}`HilbertBasis.adjoint_diagonalPMap`), so it is self-adjoint for a real family. Composition
+multiplies the families ({forward}`HilbertBasis.diagonalPMap_apply_diagonalPMap_apply`) and addition
+adds them on the common domain ({forward}`HilbertBasis.diagonalPMap_add_diagonalPMap_le`), which for
+nonnegative families is the whole domain of the sum
+({forward}`HilbertBasis.diagonalPMap_add_diagonalPMap_of_nonneg`). Its kernel is the closed span of
+the basis vectors $`b(i)` with $`c(i) = 0` ({forward}`HilbertBasis.ker_diagonalPMap`), and its
+{name}`Module.finrank` is the number {name}`Nat.card` $`\{i \mid c(i) = 0\}` of these indices, which
+is $`0` when infinitely many coefficients vanish ({forward}`HilbertBasis.finrank_ker_diagonalPMap`).
+A bounded operator which only connects basis vectors $`b(j)` to basis vectors $`b(i)` with
+$`c(i) = d(j)` maps the graph of $`\operatorname{diagonalPMap}(b, d)` into that of
+$`\operatorname{diagonalPMap}(b, c)` ({forward}`HilbertBasis.map_mem_graph_diagonalPMap`). Two
+diagonal operators $`A` and $`B` with real coefficients satisfy
+$`\langle A(u), B(v) \rangle = \langle B(u), A(v) \rangle` on their common domain
+({forward}`HilbertBasis.inner_eq_inner_of_mem_graph_diagonalPMap`).
 
-Diagonal operators are the functional calculus of operators with a Hilbert basis of eigenvectors.
-If a closed symmetric operator `A`, for instance a self-adjoint one, has a Hilbert basis `b` of
-eigenvectors with eigenvalues `λ i`, then `A` *is* the diagonal operator `b.diagonalPMap λ`
-(`LinearPMap.IsFormalAdjoint.eq_diagonalPMap`): symmetry gives `A ≤ b.diagonalPMap λ` and
-closedness the reverse inclusion. For real eigenvalues this gives the graph-domain criterion: `x`
-lies in the domain of `A` if and only if `∑ᵢ (1 + λ i ²) ‖⟪b i, x⟫‖² < ∞`, and this sum is the
-squared graph norm `‖x‖² + ‖A x‖²`. For any function `f : ℝ → 𝕜` the operator
-`f(A) = b.diagonalPMap (f ∘ λ)` does not depend on the chosen eigenbasis
-(`LinearPMap.IsFormalAdjoint.diagonalPMap_eq_diagonalPMap`): an eigenvector of one
+Diagonal operators are the functional calculus of operators with a Hilbert basis of eigenvectors. If
+a closed symmetric operator $`A`, for instance a self-adjoint one, has a Hilbert basis $`b` of
+eigenvectors with eigenvalues $`\lambda(i)`, then $`A` _is_ the diagonal operator
+$`\operatorname{diagonalPMap}(b, \lambda)` ({forward}`LinearPMap.IsFormalAdjoint.eq_diagonalPMap`):
+symmetry gives $`A \le \operatorname{diagonalPMap}(b, \lambda)` and closedness the reverse
+inclusion. For real eigenvalues this gives the graph-domain criterion: $`x` lies in the domain of
+$`A` if and only if $`\sum_i (1 + \lambda(i)^2) \|\langle b(i), x \rangle\|^2 < \infty`, and this
+sum is the squared graph norm $`\|x\|^2 + \|A(x)\|^2`. For any function
+$`f : \mathbb{R} \to \mathbb{k}` the operator
+$`f(A) = \operatorname{diagonalPMap}(b, f \circ \lambda)` does not depend on the chosen eigenbasis
+({forward}`LinearPMap.IsFormalAdjoint.diagonalPMap_eq_diagonalPMap`): an eigenvector of one
 eigenbasis is orthogonal to the vectors of another eigenbasis with different eigenvalues. By
-`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`, a self-adjoint
-operator with compact resolvent, such as the Dirac operator of a spectral triple, has such an
-eigenbasis, so `f(A)` makes sense for `f = |·|`, `sign`, `exp (-t ·)` and powers.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.LinearPMap.Eigenbasis")}`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`,
+a self-adjoint operator with compact resolvent, such as the Dirac operator of a spectral triple, has
+such an eigenbasis, so $`f(A)` makes sense for $`f = |\cdot|`, $`\operatorname{sign}`,
+$`\exp (-t \cdot)` and powers.
 
-No measurability of `f` is needed: `b.diagonalPMap (f ∘ λ)` acts coordinatewise in the eigenbasis,
-so `f` only enters through its values `f (λ i)` at the eigenvalues.
+No measurability of $`f` is needed: $`\operatorname{diagonalPMap}(b, f \circ \lambda)` acts
+coordinatewise in the eigenbasis, so $`f` only enters through its values $`f(\lambda(i))` at the
+eigenvalues.
 
 ## Main definitions
 
-* `HilbertBasis.diagonalPMap b c`: the diagonal partial linear map with coefficients `c` in the
-  Hilbert basis `b`.
+* {forward}`HilbertBasis.diagonalPMap` applied to $`b` and $`c`: the diagonal partial linear map
+  with coefficients $`c` in the Hilbert basis $`b`.
 
 ## Main results
 
-* `HilbertBasis.mem_diagonalPMap_domain_iff`, `HilbertBasis.inner_diagonalPMap_apply`,
-  `HilbertBasis.mem_graph_diagonalPMap_iff`: the domain, the coordinates and the graph of a
+* {forward}`HilbertBasis.mem_diagonalPMap_domain_iff`,
+  {forward}`HilbertBasis.inner_diagonalPMap_apply`,
+  {forward}`HilbertBasis.mem_graph_diagonalPMap_iff`: the domain, the coordinates and the graph of a
   diagonal operator.
-* `HilbertBasis.default_diagonalPMap_apply`: in the standard Hilbert basis of `ℓ²(ι, 𝕜)` a
-  diagonal operator multiplies the entries.
-* `HilbertBasis.mem_diagonalPMap_domain_of_hasFiniteSupport`: finitely supported vectors lie in
-  the domain.
-* `HilbertBasis.hasSum_diagonalPMap_apply`: the expansion
-  `b.diagonalPMap c x = ∑ᵢ c i ⟪b i, x⟫ • b i`.
-* `HilbertBasis.diagonalPMap_domain_eq_top`: a bounded family gives an everywhere defined operator,
-  and `HilbertBasis.diagonalPMap_eq_toPMap` identifies it with the bounded diagonal operator.
-* `HilbertBasis.isClosed_diagonalPMap`: diagonal operators are closed.
-* `HilbertBasis.hasSum_diagonalPMap_graph` and `HilbertBasis.hasCore_diagonalPMap`: the diagonal
-  expansion converges in the graph, and the span of the basis vectors is a core.
-* `HilbertBasis.mem_ker_diagonalPMap_iff`, `HilbertBasis.ker_diagonalPMap` and
-  `HilbertBasis.finrank_ker_diagonalPMap`: the kernel and its dimension;
-  `HilbertBasis.ker_diagonalPMap_eq_span`,
-  `HilbertBasis.finiteDimensional_ker_diagonalPMap_of_finite` and
-  `HilbertBasis.finite_setOf_eq_zero_of_finiteDimensional_ker`: a kernel is
+* {forward}`HilbertBasis.default_diagonalPMap_apply`: in the standard Hilbert basis of
+  $`\mathcal{l}^2(\iota, \mathbb{k})` a diagonal operator multiplies the entries.
+* {forward}`HilbertBasis.mem_diagonalPMap_domain_of_hasFiniteSupport`: finitely supported vectors
+  lie in the domain.
+* {forward}`HilbertBasis.hasSum_diagonalPMap_apply`: the expansion
+  $`\operatorname{diagonalPMap}(b, c)(x) = \sum_i c(i) \langle b(i), x \rangle \cdot b(i)`.
+* {forward}`HilbertBasis.diagonalPMap_domain_eq_top`: a bounded family gives an everywhere defined
+  operator, and {forward}`HilbertBasis.diagonalPMap_eq_toPMap` identifies it with the bounded
+  diagonal operator.
+* {forward}`HilbertBasis.isClosed_diagonalPMap`: diagonal operators are closed.
+* {forward}`HilbertBasis.hasSum_diagonalPMap_graph` and
+  {forward}`HilbertBasis.hasCore_diagonalPMap`: the diagonal expansion converges in the graph, and
+  the span of the basis vectors is a core.
+* {forward}`HilbertBasis.mem_ker_diagonalPMap_iff`, {forward}`HilbertBasis.ker_diagonalPMap` and
+  {forward}`HilbertBasis.finrank_ker_diagonalPMap`: the kernel and its dimension;
+  {forward}`HilbertBasis.ker_diagonalPMap_eq_span`,
+  {forward}`HilbertBasis.finiteDimensional_ker_diagonalPMap_of_finite` and
+  {forward}`HilbertBasis.finite_setOf_eq_zero_of_finiteDimensional_ker`: a kernel is
   finite-dimensional exactly when finitely many coefficients vanish, and is then the span of the
   corresponding basis vectors.
-* `HilbertBasis.apply_mem_ker_diagonalPMap`, `HilbertBasis.apply_mem_ker_diagonalPMap_of_eq_neg`
-  and `HilbertBasis.trace_restrict_ker_diagonalPMap`: bounded operators preserving the kernel, in
-  particular those anticommuting with the operator, and their trace on a finite-dimensional
+* {forward}`HilbertBasis.apply_mem_ker_diagonalPMap`,
+  {forward}`HilbertBasis.apply_mem_ker_diagonalPMap_of_eq_neg` and
+  {forward}`HilbertBasis.trace_restrict_ker_diagonalPMap`: bounded operators preserving the kernel,
+  in particular those anticommuting with the operator, and their trace on a finite-dimensional
   kernel.
-* `HilbertBasis.adjoint_diagonalPMap`, `HilbertBasis.isSelfAdjoint_diagonalPMap`: the adjoint of
-  `b.diagonalPMap c` is `b.diagonalPMap (star c)`, so diagonal operators are self-adjoint for
-  self-adjoint coefficient families.
-* `HilbertBasis.le_diagonalPMap_iff`: the restrictions of a diagonal operator.
-* `HilbertBasis.diagonalPMap_apply_mem_diagonalPMap_domain_iff`,
-  `HilbertBasis.diagonalPMap_apply_diagonalPMap_apply`,
-  `HilbertBasis.diagonalPMap_add_diagonalPMap_le`,
-  `HilbertBasis.diagonalPMap_add_diagonalPMap_of_nonneg`: composition and sum of diagonal
+* {forward}`HilbertBasis.adjoint_diagonalPMap`, {forward}`HilbertBasis.isSelfAdjoint_diagonalPMap`:
+  the adjoint of $`\operatorname{diagonalPMap}(b, c)` is
+  $`\operatorname{diagonalPMap}(b, \operatorname{star}(c))`, so diagonal operators are self-adjoint
+  for self-adjoint coefficient families.
+* {forward}`HilbertBasis.le_diagonalPMap_iff`: the restrictions of a diagonal operator.
+* {forward}`HilbertBasis.diagonalPMap_apply_mem_diagonalPMap_domain_iff`,
+  {forward}`HilbertBasis.diagonalPMap_apply_diagonalPMap_apply`,
+  {forward}`HilbertBasis.diagonalPMap_add_diagonalPMap_le`,
+  {forward}`HilbertBasis.diagonalPMap_add_diagonalPMap_of_nonneg`: composition and sum of diagonal
   operators.
-* `HilbertBasis.map_mem_graph_diagonalPMap`, `HilbertBasis.map_neg_mem_graph_diagonalPMap`: bounded
-  operators intertwining two diagonal operators, and anticommuting with one.
-* `HilbertBasis.projection_mem_graph_diagonalPMap`: the coordinate projections `b.projection s`
-  commute with every diagonal operator in the same basis.
-* `HilbertBasis.inner_eq_inner_of_mem_graph_diagonalPMap`: `⟪A u, B v⟫ = ⟪B u, A v⟫` for two
-  diagonal operators `A` and `B` with real coefficients.
-* `LinearPMap.IsFormalAdjoint.le_diagonalPMap`, `LinearPMap.IsClosed.diagonalPMap_le` and
-  `LinearPMap.IsFormalAdjoint.eq_diagonalPMap`: a symmetric operator with a Hilbert basis of
-  eigenvectors is contained in, a closed one contains, and a closed symmetric one, in particular a
-  self-adjoint one (`IsSelfAdjoint.eq_diagonalPMap`), is equal to the diagonal operator of its
-  eigenvalues.
-* `LinearPMap.IsFormalAdjoint.hasSum_norm_sq_add_norm_apply_sq` and
-  `LinearPMap.IsFormalAdjoint.mem_domain_iff_summable` (`IsSelfAdjoint.mem_domain_iff_summable`):
-  the graph norm in an eigenbasis and the graph-domain criterion.
-* `LinearPMap.IsFormalAdjoint.diagonalPMap_eq_diagonalPMap`: the eigenbasis functional calculus is
-  independent of the eigenbasis.
+* {forward}`HilbertBasis.map_mem_graph_diagonalPMap`,
+  {forward}`HilbertBasis.map_neg_mem_graph_diagonalPMap`: bounded operators intertwining two
+  diagonal operators, and anticommuting with one.
+* {forward}`HilbertBasis.projection_mem_graph_diagonalPMap`: the coordinate projections
+  {name}`HilbertBasis.projection` of $`b` and $`s` commute with every diagonal operator in the same
+  basis.
+* {forward}`HilbertBasis.inner_eq_inner_of_mem_graph_diagonalPMap`:
+  $`\langle A(u), B(v) \rangle = \langle B(u), A(v) \rangle` for two diagonal operators $`A` and
+  $`B` with real coefficients.
+* {forward}`LinearPMap.IsFormalAdjoint.le_diagonalPMap`,
+  {forward}`LinearPMap.IsClosed.diagonalPMap_le` and
+  {forward}`LinearPMap.IsFormalAdjoint.eq_diagonalPMap`: a symmetric operator with a Hilbert basis
+  of eigenvectors is contained in, a closed one contains, and a closed symmetric one, in particular
+  a self-adjoint one ({forward}`IsSelfAdjoint.eq_diagonalPMap`), is equal to the diagonal operator
+  of its eigenvalues.
+* {forward}`LinearPMap.IsFormalAdjoint.hasSum_norm_sq_add_norm_apply_sq` and
+  {forward}`LinearPMap.IsFormalAdjoint.mem_domain_iff_summable`
+  ({forward}`IsSelfAdjoint.mem_domain_iff_summable`): the graph norm in an eigenbasis and the
+  graph-domain criterion.
+* {forward}`LinearPMap.IsFormalAdjoint.diagonalPMap_eq_diagonalPMap`: the eigenbasis functional
+  calculus is independent of the eigenbasis.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   §VIII.3 (multiplication operators and the spectral theorem).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.14.
-* A. Connes, *Noncommutative Geometry*, Chapter IV, §2.
+* A. Connes, _Noncommutative Geometry_, Chapter IV, §2.
 -/
 
 public section
@@ -140,9 +160,10 @@ namespace HilbertBasis
 variable {ι 𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   (b : HilbertBasis ι 𝕜 E) (c d : ι → 𝕜)
 
-/-- The **diagonal operator** with coefficients `c` in the Hilbert basis `b`: the partial linear map
-multiplying the `i`-th coordinate `⟪b i, x⟫` by `c i`. Its domain consists of the vectors `x` for
-which `∑ᵢ ‖c i * ⟪b i, x⟫‖²` is finite (`HilbertBasis.mem_diagonalPMap_domain_iff`). -/
+/-- The *diagonal operator* with coefficients {lean}`c` in the Hilbert basis {lean}`b`: the partial
+linear map multiplying the $`i`-th coordinate $`\langle b(i), x \rangle` by $`c(i)`. Its domain
+consists of the vectors $`x` for which $`\sum_i \|c(i) \langle b(i), x \rangle\|^2` is finite
+({forward}`HilbertBasis.mem_diagonalPMap_domain_iff`). -/
 def diagonalPMap : E →ₗ.[𝕜] E where
   domain :=
     { carrier := {x | Memℓp (fun i ↦ c i * ⟪b i, x⟫_𝕜) 2}
@@ -172,42 +193,44 @@ private theorem diagonalPMap_apply_eq_repr_symm (x : (b.diagonalPMap c).domain) 
     b.diagonalPMap c x = b.repr.symm ⟨fun i ↦ c i * ⟪b i, (x : E)⟫_𝕜, x.property⟩ :=
   rfl
 
-/-- A vector lies in the domain of `b.diagonalPMap c` if and only if its rescaled coordinate family
-`c i * ⟪b i, x⟫` lies in `ℓ²`. -/
+/-- A vector lies in the domain of {lean}`b.diagonalPMap c` if and only if its rescaled coordinate
+family $`c(i) \langle b(i), x \rangle` lies in $`\mathcal{l}^2`. -/
 theorem mem_diagonalPMap_domain_iff_memℓp {x : E} :
     x ∈ (b.diagonalPMap c).domain ↔ Memℓp (fun i ↦ c i * ⟪b i, x⟫_𝕜) 2 :=
   Iff.rfl
 
-/-- A vector lies in the domain of the diagonal operator `b.diagonalPMap c` if and only if its
-rescaled coordinates `c i * ⟪b i, x⟫` are square-summable. -/
+/-- A vector lies in the domain of the diagonal operator {lean}`b.diagonalPMap c` if and only if its
+rescaled coordinates $`c(i) \langle b(i), x \rangle` are square-summable. -/
 theorem mem_diagonalPMap_domain_iff {x : E} :
     x ∈ (b.diagonalPMap c).domain ↔ Summable fun i ↦ ‖c i * ⟪b i, x⟫_𝕜‖ ^ 2 := by
   rw [mem_diagonalPMap_domain_iff_memℓp, memℓp_gen_iff (by norm_num)]
   norm_num
 
-/-- A vector with finitely many nonzero coordinates `⟪b i, x⟫` lies in the domain of every
-diagonal operator `b.diagonalPMap c`. -/
+/-- A vector with finitely many nonzero coordinates $`\langle b(i), x \rangle` lies in the domain of
+every diagonal operator {lean}`b.diagonalPMap c`. -/
 theorem mem_diagonalPMap_domain_of_hasFiniteSupport {x : E}
     (hx : (fun i ↦ ⟪b i, x⟫_𝕜).HasFiniteSupport) : x ∈ (b.diagonalPMap c).domain := by
   rw [mem_diagonalPMap_domain_iff_memℓp]
   exact (Function.HasFiniteSupport.fun_mul_right c hx).memℓp 2
 
-/-- The coordinates of `b.diagonalPMap c x` in the Hilbert basis `b` are `c i * ⟪b i, x⟫`. -/
+/-- The coordinates of {lean}`b.diagonalPMap c x` in the Hilbert basis {lean}`b` are
+$`c(i) \langle b(i), x \rangle`. -/
 @[simp]
 theorem repr_diagonalPMap_apply (x : (b.diagonalPMap c).domain) (i : ι) :
     b.repr (b.diagonalPMap c x) i = c i * ⟪b i, (x : E)⟫_𝕜 := by
   rw [diagonalPMap_apply_eq_repr_symm, LinearIsometryEquiv.apply_symm_apply]
   rfl
 
-/-- Pairing `b.diagonalPMap c x` with the basis vector `b i` gives `c i * ⟪b i, x⟫`. -/
+/-- Pairing {lean}`b.diagonalPMap c x` with the basis vector {lean}`b i` gives
+$`c(i) \langle b(i), x \rangle`. -/
 @[simp]
 theorem inner_diagonalPMap_apply (x : (b.diagonalPMap c).domain) (i : ι) :
     ⟪b i, b.diagonalPMap c x⟫_𝕜 = c i * ⟪b i, (x : E)⟫_𝕜 := by
   rw [← b.repr_apply_apply, repr_diagonalPMap_apply]
 
 open scoped lp in
-/-- In the standard Hilbert basis of `ℓ²(ι, 𝕜)` the diagonal operator multiplies the entries:
-`(diagonalPMap c x) i = c i * x i`. -/
+/-- In the standard Hilbert basis of $`\mathcal{l}^2(\iota, \mathbb{k})` the diagonal operator
+multiplies the entries: $`(\operatorname{diagonalPMap}(c, x))(i) = c(i) \cdot x(i)`. -/
 @[simp]
 theorem default_diagonalPMap_apply (c : ι → 𝕜)
     (x : ((default : HilbertBasis ι 𝕜 ℓ²(ι, 𝕜)).diagonalPMap c).domain) (i : ι) :
@@ -216,17 +239,17 @@ theorem default_diagonalPMap_apply (c : ι → 𝕜)
   rw [← inner_default_apply, ← inner_default_apply (x : ℓ²(ι, 𝕜))]
   exact inner_diagonalPMap_apply _ _ x i
 
-/-- A vector `y` is the image of `x` under the diagonal operator if and only if its coordinates are
-those of `x` multiplied by `c`. -/
+/-- A vector {lean}`y` is the image of {lean}`x` under the diagonal operator if and only if its
+coordinates are those of {lean}`x` multiplied by {lean}`c`. -/
 theorem diagonalPMap_apply_eq_iff (x : (b.diagonalPMap c).domain) {y : E} :
     b.diagonalPMap c x = y ↔ ∀ i, ⟪b i, y⟫_𝕜 = c i * ⟪b i, (x : E)⟫_𝕜 := by
   refine ⟨fun h i ↦ h ▸ b.inner_diagonalPMap_apply c x i, fun h ↦ ?_⟩
   refine b.repr.injective (lp.ext (funext fun i ↦ ?_))
   rw [repr_diagonalPMap_apply, b.repr_apply_apply, h]
 
-/-- **The graph of a diagonal operator.** A pair `(x, y)` lies in the graph of `b.diagonalPMap c` if
-and only if `⟪b i, y⟫ = c i * ⟪b i, x⟫` for every `i`; in that case `x` automatically lies in the
-domain. -/
+/-- *The graph of a diagonal operator.* A pair $`(x, y)` lies in the graph of
+{lean}`b.diagonalPMap c` if and only if $`\langle b(i), y \rangle = c(i) \langle b(i), x \rangle`
+for every $`i`; in that case {lean}`x` automatically lies in the domain. -/
 theorem mem_graph_diagonalPMap_iff {x y : E} :
     (x, y) ∈ (b.diagonalPMap c).graph ↔ ∀ i, ⟪b i, y⟫_𝕜 = c i * ⟪b i, x⟫_𝕜 := by
   constructor
@@ -242,7 +265,8 @@ theorem mem_graph_diagonalPMap_iff {x y : E} :
       exact lp.memℓp _
     exact (mem_graph_iff _).2 ⟨⟨x, hx⟩, rfl, (b.diagonalPMap_apply_eq_iff c ⟨x, hx⟩).2 h⟩
 
-/-- **Basis expansion of a diagonal operator.** `b.diagonalPMap c x = ∑ᵢ (c i * ⟪b i, x⟫) • b i`. -/
+/-- *Basis expansion of a diagonal operator.*
+$`\operatorname{diagonalPMap}(b, c)(x) = \sum_i (c(i) \langle b(i), x \rangle) \cdot b(i)`. -/
 theorem hasSum_diagonalPMap_apply (x : (b.diagonalPMap c).domain) :
     HasSum (fun i ↦ (c i * ⟪b i, (x : E)⟫_𝕜) • b i) (b.diagonalPMap c x) := by
   simpa only [repr_diagonalPMap_apply] using b.hasSum_repr (b.diagonalPMap c x)
@@ -255,13 +279,13 @@ theorem hasSum_diagonalPMap_graph (x : (b.diagonalPMap c).domain) :
     fun i ↦ ?_
   rw [b.repr_apply_apply, Prod.smul_mk, smul_smul, mul_comm]
 
-/-- **Parseval's identity for a diagonal operator.**
-`‖b.diagonalPMap c x‖² = ∑ᵢ ‖c i * ⟪b i, x⟫‖²`. -/
+/-- *Parseval's identity for a diagonal operator.*
+$`\|\operatorname{diagonalPMap}(b, c)(x)\|^2 = \sum_i \|c(i) \langle b(i), x \rangle\|^2`. -/
 theorem hasSum_norm_diagonalPMap_apply_sq (x : (b.diagonalPMap c).domain) :
     HasSum (fun i ↦ ‖c i * ⟪b i, (x : E)⟫_𝕜‖ ^ 2) (‖b.diagonalPMap c x‖ ^ 2) := by
   simpa only [inner_diagonalPMap_apply] using b.hasSum_norm_inner_sq (b.diagonalPMap c x)
 
-/-- The coordinates of `c i • b i` are those of `b i` multiplied by `c`. -/
+/-- The coordinates of {lean}`c i • b i` are those of {lean}`b i` multiplied by {lean}`c`. -/
 private theorem inner_smul_self (i j : ι) : ⟪b j, c i • b i⟫_𝕜 = c j * ⟪b j, b i⟫_𝕜 := by
   classical
   rw [inner_smul_right, orthonormal_iff_ite.1 b.orthonormal j i]
@@ -273,14 +297,15 @@ theorem self_mem_diagonalPMap_domain (i : ι) : b i ∈ (b.diagonalPMap c).domai
   mem_domain_of_mem_graph <| (b.mem_graph_diagonalPMap_iff c).2 (b.inner_smul_self c i)
 
 /-- The basis vectors are eigenvectors of a diagonal operator:
-`b.diagonalPMap c (b i) = c i • b i`. -/
+$`\operatorname{diagonalPMap}(b, c)(b(i)) = c(i) \cdot b(i)`. -/
 @[simp]
 theorem diagonalPMap_apply_self (i : ι) :
     b.diagonalPMap c ⟨b i, b.self_mem_diagonalPMap_domain c i⟩ = c i • b i :=
   (b.diagonalPMap_apply_eq_iff c _).2 (b.inner_smul_self c i)
 
-/-- **Restrictions of a diagonal operator.** A partial linear map `T` is a restriction of
-`b.diagonalPMap c` if and only if the coordinates of `T x` are those of `x` multiplied by `c`. -/
+/-- *Restrictions of a diagonal operator.* A partial linear map {lean}`T` is a restriction of
+{lean}`b.diagonalPMap c` if and only if the coordinates of $`T(x)` are those of $`x` multiplied by
+{lean}`c`. -/
 theorem le_diagonalPMap_iff {T : E →ₗ.[𝕜] E} :
     T ≤ b.diagonalPMap c ↔ ∀ (x : T.domain) (i : ι), ⟪b i, T x⟫_𝕜 = c i * ⟪b i, (x : E)⟫_𝕜 := by
   refine ⟨fun h x i ↦ by rw [apply_comp_inclusion h x, inner_diagonalPMap_apply,
@@ -308,8 +333,8 @@ theorem diagonalPMap_domain_eq_top {C : ℝ} (hc : ∀ i, ‖c i‖ ≤ C) :
   gcongr
   exact hc i
 
-/-- For a bounded family `m ∈ ℓ^∞`, the diagonal partial linear map is the everywhere defined
-bounded diagonal operator `b.diagonal m`. -/
+/-- For a bounded family $`m \in \mathcal{l}^{\infty}`, the diagonal partial linear map is the
+everywhere defined bounded diagonal operator {lean}`b.diagonal m`. -/
 theorem diagonalPMap_eq_toPMap (m : ℓ^∞(ι, 𝕜)) :
     b.diagonalPMap m = ((b.diagonal m : E →L[𝕜] E) : E →ₗ[𝕜] E).toPMap ⊤ := by
   refine (eq_of_le_of_domain_eq ((b.le_diagonalPMap_iff _).2 fun x i ↦ ?_) ?_).symm
@@ -319,15 +344,16 @@ theorem diagonalPMap_eq_toPMap (m : ℓ^∞(ι, 𝕜)) :
   · rw [LinearMap.toPMap_domain,
       b.diagonalPMap_domain_eq_top m (lp.norm_apply_le_norm ENNReal.top_ne_zero m)]
 
-/-- The domain of a composite of diagonal operators: `b.diagonalPMap d x` lies in the domain of
-`b.diagonalPMap c` if and only if `x` lies in the domain of `b.diagonalPMap (c * d)`. -/
+/-- The domain of a composite of diagonal operators: {lean}`b.diagonalPMap d x` lies in the domain
+of {lean}`b.diagonalPMap c` if and only if {lean}`x` lies in the domain of
+{lean}`b.diagonalPMap (c * d)`. -/
 theorem diagonalPMap_apply_mem_diagonalPMap_domain_iff (x : (b.diagonalPMap d).domain) :
     (b.diagonalPMap d x : E) ∈ (b.diagonalPMap c).domain ↔
       (x : E) ∈ (b.diagonalPMap (c * d)).domain := by
   simp only [mem_diagonalPMap_domain_iff, inner_diagonalPMap_apply, Pi.mul_apply, mul_assoc]
 
-/-- **Composition of diagonal operators.**
-`b.diagonalPMap c (b.diagonalPMap d x) = b.diagonalPMap (c * d) x`
+/-- *Composition of diagonal operators.*
+$`\operatorname{diagonalPMap}(b, c)(\operatorname{diagonalPMap}(b, d)(x)) = \operatorname{diagonalPMap}(b, c \cdot d)(x)`
 whenever the left-hand side is defined. -/
 theorem diagonalPMap_apply_diagonalPMap_apply (x : (b.diagonalPMap d).domain)
     (hx : (b.diagonalPMap d x : E) ∈ (b.diagonalPMap c).domain) :
@@ -338,8 +364,8 @@ theorem diagonalPMap_apply_diagonalPMap_apply (x : (b.diagonalPMap d).domain)
   intro i
   simp [mul_assoc]
 
-/-- **Sum of diagonal operators.** `b.diagonalPMap c + b.diagonalPMap d`, defined on the
-intersection of the two domains, is a restriction of `b.diagonalPMap (c + d)`. -/
+/-- *Sum of diagonal operators.* {lean}`b.diagonalPMap c + b.diagonalPMap d`, defined on the
+intersection of the two domains, is a restriction of {lean}`b.diagonalPMap (c + d)`. -/
 theorem diagonalPMap_add_diagonalPMap_le :
     b.diagonalPMap c + b.diagonalPMap d ≤ b.diagonalPMap (c + d) :=
   (b.le_diagonalPMap_iff _).2 fun x i ↦ by
@@ -347,11 +373,12 @@ theorem diagonalPMap_add_diagonalPMap_le :
       Pi.add_apply, add_mul]
 
 open scoped ComplexOrder in
-/-- **Sum of nonnegative diagonal operators.** For nonnegative coefficients `c` and `d`,
-`b.diagonalPMap c + b.diagonalPMap d`, defined on the intersection of the two domains, is
-`b.diagonalPMap (c + d)`, domains included. Without nonnegativity this fails: for
-`c n = n` and `d n = -n` in the standard Hilbert basis of `ℓ²(ℕ)`, `b.diagonalPMap (c + d)` is the
-zero operator on all of `ℓ²(ℕ)`, while the domain of the unbounded `b.diagonalPMap c` is proper. -/
+/-- *Sum of nonnegative diagonal operators.* For nonnegative coefficients {lean}`c` and {lean}`d`,
+{lean}`b.diagonalPMap c + b.diagonalPMap d`, defined on the intersection of the two domains, is
+{lean}`b.diagonalPMap (c + d)`, domains included. Without nonnegativity this fails: for $`c(n) = n`
+and $`d(n) = -n` in the standard Hilbert basis of $`\mathcal{l}^2(\mathbb{N})`,
+{lean}`b.diagonalPMap (c + d)` is the zero operator on all of $`\mathcal{l}^2(\mathbb{N})`, while
+the domain of the unbounded {lean}`b.diagonalPMap c` is proper. -/
 theorem diagonalPMap_add_diagonalPMap_of_nonneg (hc : ∀ i, 0 ≤ c i) (hd : ∀ i, 0 ≤ d i) :
     b.diagonalPMap c + b.diagonalPMap d = b.diagonalPMap (c + d) := by
   have hle (e : ι → 𝕜) (he : ∀ i, ‖e i‖ ≤ ‖c i + d i‖) :
@@ -373,11 +400,12 @@ theorem diagonalPMap_add_diagonalPMap_of_nonneg (hc : ∀ i, 0 ≤ c i) (hd : �
       hx
 
 variable {c d} in
-/-- **Bounded operators intertwining diagonal operators.** If a bounded operator `K` only connects a
-basis vector `b j` to basis vectors `b i` with `c i = d j`, that is `⟪b i, K (b j)⟫ = 0` unless
-`c i = d j`, then `K` maps the graph of `b.diagonalPMap d` into the graph of `b.diagonalPMap c`:
-`K` maps the domain of `b.diagonalPMap d` into that of `b.diagonalPMap c`, and
-`b.diagonalPMap c (K x) = K (b.diagonalPMap d x)`. -/
+/-- *Bounded operators intertwining diagonal operators.* If a bounded operator {lean}`K` only
+connects a basis vector $`b(j)` to basis vectors $`b(i)` with $`c(i) = d(j)`, that is
+$`\langle b(i), K(b(j)) \rangle = 0` unless $`c(i) = d(j)`, then {lean}`K` maps the graph of
+{lean}`b.diagonalPMap d` into the graph of {lean}`b.diagonalPMap c`: {lean}`K` maps the domain of
+{lean}`b.diagonalPMap d` into that of {lean}`b.diagonalPMap c`, and
+$`\operatorname{diagonalPMap}(b, c)(K(x)) = K(\operatorname{diagonalPMap}(b, d)(x))`. -/
 theorem map_mem_graph_diagonalPMap (K : E →L[𝕜] E)
     (hK : ∀ i j, ⟪b i, K (b j)⟫_𝕜 ≠ 0 → c i = d j) {x y : E}
     (hxy : (x, y) ∈ (b.diagonalPMap d).graph) : (K x, K y) ∈ (b.diagonalPMap c).graph := by
@@ -393,10 +421,11 @@ theorem map_mem_graph_diagonalPMap (K : E →L[𝕜] E)
     ring
 
 variable {c} in
-/-- **Coordinate projections commute with diagonal operators.** For every set `s` of indices, the
-coordinate projection `b.projection s` maps the graph of `b.diagonalPMap c` into itself: it maps
-the domain into the domain, and `b.diagonalPMap c (b.projection s x) = b.projection s
-(b.diagonalPMap c x)`. -/
+/-- *Coordinate projections commute with diagonal operators.* For every set {lean}`s` of indices,
+the coordinate projection {lean}`b.projection s` maps the graph of {lean}`b.diagonalPMap c` into
+itself: it maps the domain into the domain, and
+$`\operatorname{diagonalPMap}(b, c)(\operatorname{projection}(b, s)(x)) = \operatorname{projection}(b, s)(\operatorname{diagonalPMap}(b, c)(x))`.
+-/
 theorem projection_mem_graph_diagonalPMap (s : Set ι) {x y : E}
     (hxy : (x, y) ∈ (b.diagonalPMap c).graph) :
     (b.projection s x, b.projection s y) ∈ (b.diagonalPMap c).graph := by
@@ -409,9 +438,9 @@ theorem projection_mem_graph_diagonalPMap (s : Set ι) {x y : E}
   · simp at h
 
 variable {c} in
-/-- **Bounded operators anticommuting with a diagonal operator.** If a bounded operator `K` only
-connects a basis vector `b j` to basis vectors `b i` with `c i = -c j`, then it anticommutes with
-`b.diagonalPMap c`: if `(x, y)` lies on its graph, so does `(K x, -K y)`. -/
+/-- *Bounded operators anticommuting with a diagonal operator.* If a bounded operator {lean}`K` only
+connects a basis vector $`b(j)` to basis vectors $`b(i)` with $`c(i) = -c(j)`, then it anticommutes
+with {lean}`b.diagonalPMap c`: if $`(x, y)` lies on its graph, so does {lean}`(K x, -K y)`. -/
 theorem map_neg_mem_graph_diagonalPMap (K : E →L[𝕜] E)
     (hK : ∀ i j, ⟪b i, K (b j)⟫_𝕜 ≠ 0 → c i = -c j) {x y : E}
     (hxy : (x, y) ∈ (b.diagonalPMap c).graph) : (K x, -K y) ∈ (b.diagonalPMap c).graph := by
@@ -423,8 +452,8 @@ theorem map_neg_mem_graph_diagonalPMap (K : E →L[𝕜] E)
   exact b.map_mem_graph_diagonalPMap K (fun i j hij ↦ by rw [hK i j hij, Pi.neg_apply]) h'
 
 /-- Pairing the images of two vectors under two diagonal operators with real coefficients in
-opposite orders gives the same result: `⟪A u, B v⟫ = ⟪B u, A v⟫` for `A = b.diagonalPMap e` and
-`B = b.diagonalPMap e'`. -/
+opposite orders gives the same result: $`\langle A(u), B(v) \rangle = \langle B(u), A(v) \rangle`
+for $`A = \operatorname{diagonalPMap}(b, e)` and $`B = \operatorname{diagonalPMap}(b, e')`. -/
 theorem inner_eq_inner_of_mem_graph_diagonalPMap (e e' : ι → ℝ) {u v a β a' β' : E}
     (ha : (u, a) ∈ (b.diagonalPMap fun i ↦ (e i : 𝕜)).graph)
     (hβ : (u, β) ∈ (b.diagonalPMap fun i ↦ (e' i : 𝕜)).graph)
@@ -439,7 +468,8 @@ theorem inner_eq_inner_of_mem_graph_diagonalPMap (e e' : ι → ℝ) {u v a β a
   ring
 
 /-- A diagonal operator is closed: its graph is cut out by the closed conditions
-`⟪b i, y⟫ = c i * ⟪b i, x⟫` (`HilbertBasis.mem_graph_diagonalPMap_iff`). -/
+$`\langle b(i), y \rangle = c(i) \langle b(i), x \rangle`
+({name}`HilbertBasis.mem_graph_diagonalPMap_iff`). -/
 theorem isClosed_diagonalPMap : (b.diagonalPMap c).IsClosed := by
   have h : ((b.diagonalPMap c).graph : Set (E × E)) =
       ⋂ i, {p | ⟪b i, p.2⟫_𝕜 = c i * ⟪b i, p.1⟫_𝕜} := by
@@ -465,8 +495,9 @@ theorem hasCore_diagonalPMap :
       rfl, ?_⟩
   exact (domRestrict_apply rfl).trans (b.diagonalPMap_apply_self c i)
 
-/-- **The kernel of a diagonal operator.** A vector lies in the kernel of `b.diagonalPMap c` if and
-only if its coordinates `⟪b i, x⟫` vanish at every index `i` with `c i ≠ 0`. -/
+/-- *The kernel of a diagonal operator.* A vector lies in the kernel of {lean}`b.diagonalPMap c` if
+and only if its coordinates $`\langle b(i), x \rangle` vanish at every index $`i` with $`c i \ne 0`.
+-/
 theorem mem_ker_diagonalPMap_iff {x : E} :
     x ∈ (b.diagonalPMap c).ker ↔ ∀ i, c i ≠ 0 → ⟪b i, x⟫_𝕜 = 0 := by
   rw [mem_ker_iff_mem_graph, mem_graph_diagonalPMap_iff]
@@ -474,8 +505,8 @@ theorem mem_ker_diagonalPMap_iff {x : E} :
   rw [inner_zero_right, eq_comm, mul_eq_zero]
   exact ⟨fun h hc ↦ h.resolve_left hc, fun h ↦ or_iff_not_imp_left.2 h⟩
 
-/-- The kernel of a diagonal operator is the closed span of the basis vectors `b i` at which the
-coefficient `c i` vanishes. -/
+/-- The kernel of a diagonal operator is the closed span of the basis vectors $`b(i)` at which the
+coefficient $`c(i)` vanishes. -/
 theorem ker_diagonalPMap :
     (b.diagonalPMap c).ker = (Submodule.span 𝕜 (b '' {i | c i = 0})).topologicalClosure := by
   refine le_antisymm (fun x hx ↦ ?_) (Submodule.topologicalClosure_minimal _ ?_ ?_)
@@ -497,7 +528,7 @@ theorem ker_diagonalPMap :
   · exact (b.isClosed_diagonalPMap c).isClosed_ker
 
 /-- The kernel of a diagonal operator with finitely many vanishing coefficients is the span of the
-basis vectors `b i` with `c i = 0`. -/
+basis vectors $`b(i)` with $`c(i) = 0`. -/
 theorem ker_diagonalPMap_eq_span (h : {i | c i = 0}.Finite) :
     (b.diagonalPMap c).ker = Submodule.span 𝕜 (b '' {i | c i = 0}) := by
   have : FiniteDimensional 𝕜 (Submodule.span 𝕜 (b '' {i | c i = 0})) :=
@@ -506,14 +537,14 @@ theorem ker_diagonalPMap_eq_span (h : {i | c i = 0}.Finite) :
     (Submodule.span 𝕜 _).isClosed_of_finiteDimensional.submodule_topologicalClosure_eq]
 
 /-- A diagonal operator with finitely many vanishing coefficients has a finite-dimensional kernel,
-spanned by the basis vectors `b i` with `c i = 0`. -/
+spanned by the basis vectors $`b(i)` with $`c(i) = 0`. -/
 theorem finiteDimensional_ker_diagonalPMap_of_finite (h : {i | c i = 0}.Finite) :
     FiniteDimensional 𝕜 (b.diagonalPMap c).ker := by
   rw [ker_diagonalPMap_eq_span b c h]
   exact FiniteDimensional.span_of_finite 𝕜 (h.image _)
 
 /-- A diagonal operator with a finite-dimensional kernel has only finitely many vanishing
-coefficients: the basis vectors `b i` with `c i = 0` are linearly independent vectors of the
+coefficients: the basis vectors $`b(i)` with $`c(i) = 0` are linearly independent vectors of the
 kernel. -/
 theorem finite_setOf_eq_zero_of_finiteDimensional_ker [FiniteDimensional 𝕜 (b.diagonalPMap c).ker] :
     {i | c i = 0}.Finite := by
@@ -526,8 +557,8 @@ theorem finite_setOf_eq_zero_of_finiteDimensional_ker [FiniteDimensional 𝕜 (b
   have := hli.finite
   exact Set.toFinite _
 
-/-- **The dimension of the kernel of a diagonal operator** is the number of indices `i` with
-`c i = 0`. Both sides are `0` when there are infinitely many such indices. -/
+/-- *The dimension of the kernel of a diagonal operator* is the number of indices $`i` with
+$`c(i) = 0`. Both sides are $`0` when there are infinitely many such indices. -/
 theorem finrank_ker_diagonalPMap :
     Module.finrank 𝕜 (b.diagonalPMap c).ker = Nat.card {i | c i = 0} := by
   rcases finite_or_infinite {i | c i = 0} with hZ | hZ
@@ -543,9 +574,9 @@ theorem finrank_ker_diagonalPMap :
     exact not_finite {i | c i = 0}
 
 variable {b c} in
-/-- **Bounded operators preserving the kernel of a diagonal operator.** If a bounded operator `K`
-only connects basis vectors `b j` with `c j = 0` to basis vectors `b i` with `c i = 0`, then it maps
-the kernel of `b.diagonalPMap c` into itself. -/
+/-- *Bounded operators preserving the kernel of a diagonal operator.* If a bounded operator
+{lean}`K` only connects basis vectors $`b(j)` with $`c(j) = 0` to basis vectors $`b(i)` with
+$`c(i) = 0`, then it maps the kernel of {lean}`b.diagonalPMap c` into itself. -/
 theorem apply_mem_ker_diagonalPMap (K : E →L[𝕜] E)
     (hK : ∀ i j, ⟪b i, K (b j)⟫_𝕜 ≠ 0 → c j = 0 → c i = 0) {x : E}
     (hx : x ∈ (b.diagonalPMap c).ker) : K x ∈ (b.diagonalPMap c).ker := by
@@ -558,17 +589,19 @@ theorem apply_mem_ker_diagonalPMap (K : E →L[𝕜] E)
   · rw [hx j hj, zero_mul]
 
 variable {b c} in
-/-- A bounded operator `K` that only connects a basis vector `b j` to basis vectors `b i` with
-`c i = -c j`, so anticommuting with `b.diagonalPMap c`, maps its kernel into itself. -/
+/-- A bounded operator {lean}`K` that only connects a basis vector $`b(j)` to basis vectors $`b(i)`
+with $`c(i) = -c(j)`, so anticommuting with {lean}`b.diagonalPMap c`, maps its kernel into itself.
+-/
 theorem apply_mem_ker_diagonalPMap_of_eq_neg (K : E →L[𝕜] E)
     (hK : ∀ i j, ⟪b i, K (b j)⟫_𝕜 ≠ 0 → c i = -c j) {x : E}
     (hx : x ∈ (b.diagonalPMap c).ker) : K x ∈ (b.diagonalPMap c).ker :=
   apply_mem_ker_diagonalPMap K (fun i j h hj ↦ by rw [hK i j h, hj, neg_zero]) hx
 
 variable {b c} in
-/-- **The trace on the kernel of a diagonal operator.** If `s` is the finite set of indices `i` with
-`c i = 0`, the trace of an operator `K` preserving the kernel of `b.diagonalPMap c`, restricted to
-it, is `∑ i ∈ s, ⟪b i, K (b i)⟫`: the `b i` with `i ∈ s` form an orthonormal basis of the kernel. -/
+/-- *The trace on the kernel of a diagonal operator.* If {lean}`s` is the finite set of indices $`i`
+with $`c(i) = 0`, the trace of an operator {lean}`K` preserving the kernel of
+{lean}`b.diagonalPMap c`, restricted to it, is {lean}`∑ i ∈ s, ⟪b i, K (b i)⟫_𝕜`: the $`b(i)` with
+$`i \in s` form an orthonormal basis of the kernel. -/
 theorem trace_restrict_ker_diagonalPMap {s : Finset ι} (hs : ∀ i, i ∈ s ↔ c i = 0)
     (K : E →ₗ[𝕜] E) (hK : ∀ x ∈ (b.diagonalPMap c).ker, K x ∈ (b.diagonalPMap c).ker) :
     LinearMap.trace 𝕜 (b.diagonalPMap c).ker (K.restrict hK) = ∑ i ∈ s, ⟪b i, K (b i)⟫_𝕜 := by
@@ -585,7 +618,7 @@ theorem trace_restrict_ker_diagonalPMap {s : Finset ι} (hs : ∀ i, i ∈ s ↔
 
 variable [CompleteSpace E]
 
-/-- **The adjoint of a diagonal operator** is the diagonal operator of the conjugate coefficients.
+/-- *The adjoint of a diagonal operator* is the diagonal operator of the conjugate coefficients.
 -/
 @[simp]
 theorem adjoint_diagonalPMap : (b.diagonalPMap c)† = b.diagonalPMap (star c) := by
@@ -623,23 +656,25 @@ namespace LinearPMap
 variable {ι ι' 𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {A : E →ₗ.[𝕜] E} {b : HilbertBasis ι 𝕜 E}
 
-/-- A symmetric operator with a Hilbert basis `b` of eigenvectors, with eigenvalues `λ i`, is
-contained in the diagonal operator `b.diagonalPMap λ`. -/
+/-- A symmetric operator with a Hilbert basis {lean}`b` of eigenvectors, with eigenvalues
+$`\lambda(i)`, is contained in the diagonal operator $`\operatorname{diagonalPMap}(b, \lambda)`. -/
 theorem IsFormalAdjoint.le_diagonalPMap (hA : A.IsFormalAdjoint A) {lam : ι → 𝕜}
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = lam i • b i) :
     A ≤ b.diagonalPMap lam :=
   (b.le_diagonalPMap_iff lam).2 fun x i ↦ hA.inner_apply_eq_mul_inner (hb i).choose_spec x
 
-/-- **Eigenbasis expansion.** If `b` is a Hilbert basis of eigenvectors of a symmetric operator `A`,
-with eigenvalues `λ i`, then `A x = ∑ᵢ (λ i * ⟪b i, x⟫) • b i`. -/
+/-- *Eigenbasis expansion.* If {lean}`b` is a Hilbert basis of eigenvectors of a symmetric operator
+{lean}`A`, with eigenvalues $`\lambda(i)`, then
+$`A(x) = \sum_i (\lambda(i) \langle b(i), x \rangle) \cdot b(i)`. -/
 theorem IsFormalAdjoint.hasSum_apply (hA : A.IsFormalAdjoint A) {lam : ι → 𝕜}
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = lam i • b i) (x : A.domain) :
     HasSum (fun i ↦ (lam i * ⟪b i, (x : E)⟫_𝕜) • b i) (A x) := by
   simpa only [b.repr_apply_apply, (b.le_diagonalPMap_iff lam).1 (hA.le_diagonalPMap hb) x] using
     b.hasSum_repr (A x)
 
-/-- **The graph norm in an eigenbasis.** If `b` is a Hilbert basis of eigenvectors of a symmetric
-operator `A`, with real eigenvalues `λ i`, then `‖x‖² + ‖A x‖² = ∑ᵢ (1 + λ i ²) ‖⟪b i, x⟫‖²`. -/
+/-- *The graph norm in an eigenbasis.* If {lean}`b` is a Hilbert basis of eigenvectors of a
+symmetric operator {lean}`A`, with real eigenvalues $`\lambda(i)`, then
+$`\|x\|^2 + \|A(x)\|^2 = \sum_i (1 + \lambda(i)^2) \|\langle b(i), x \rangle\|^2`. -/
 theorem IsFormalAdjoint.hasSum_norm_sq_add_norm_apply_sq (hA : A.IsFormalAdjoint A)
     {lam : ι → ℝ} (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     (x : A.domain) :
@@ -650,9 +685,11 @@ theorem IsFormalAdjoint.hasSum_norm_sq_add_norm_apply_sq (hA : A.IsFormalAdjoint
     mul_pow, sq_abs]
   ring
 
-/-- A closed operator with a Hilbert basis `b` of eigenvectors, with eigenvalues `c i`, contains the
-diagonal operator `b.diagonalPMap c`: the finite partial sums of the basis expansion of `x` lie in
-the domain of `A`, and their images converge to `b.diagonalPMap c x`. -/
+/-- A closed operator with a Hilbert basis {lean}`b` of eigenvectors, with eigenvalues $`c(i)`,
+contains the diagonal operator {lean}`b.diagonalPMap c`: the finite partial sums of the basis
+expansion of $`x` lie in the domain of {lean}`A`, and their images converge to
+$`\operatorname{diagonalPMap}(b, c)(x)`.
+-/
 theorem IsClosed.diagonalPMap_le (hcl : A.IsClosed) {c : ι → 𝕜}
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = c i • b i) : b.diagonalPMap c ≤ A := by
   refine le_of_le_graph ?_
@@ -665,18 +702,19 @@ theorem IsClosed.diagonalPMap_le (hcl : A.IsClosed) {c : ι → 𝕜}
   rw [← hAi]
   exact A.mem_graph ⟨b i, hi⟩
 
-/-- **A closed symmetric operator is diagonal in an eigenbasis.** If `b` is a Hilbert basis of
-eigenvectors of a closed symmetric operator `A`, with eigenvalues `λ i`, then `A` is the diagonal
-operator `b.diagonalPMap λ`. -/
+/-- *A closed symmetric operator is diagonal in an eigenbasis.* If {lean}`b` is a Hilbert basis of
+eigenvectors of a closed symmetric operator {lean}`A`, with eigenvalues $`\lambda(i)`, then
+{lean}`A` is the diagonal operator $`\operatorname{diagonalPMap}(b, \lambda)`. -/
 theorem IsFormalAdjoint.eq_diagonalPMap (hA : A.IsFormalAdjoint A) (hcl : A.IsClosed)
     {lam : ι → 𝕜} (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = lam i • b i) :
     A = b.diagonalPMap lam :=
   le_antisymm (hA.le_diagonalPMap hb) (hcl.diagonalPMap_le hb)
 
-/-- **The graph-domain criterion.** If `b` is a Hilbert basis of eigenvectors of a closed symmetric
-operator `A`, with real eigenvalues `λ i`, then `x` lies in the domain of `A` if and only if
-`∑ᵢ (1 + λ i ²) ‖⟪b i, x⟫‖²` is finite. The sum is then `‖x‖² + ‖A x‖²`
-(`LinearPMap.IsFormalAdjoint.hasSum_norm_sq_add_norm_apply_sq`). -/
+/-- *The graph-domain criterion.* If {lean}`b` is a Hilbert basis of eigenvectors of a closed
+symmetric operator {lean}`A`, with real eigenvalues $`\lambda(i)`, then {lean}`x` lies in the domain
+of {lean}`A` if and only if $`\sum_i (1 + \lambda(i)^2) \|\langle b(i), x \rangle\|^2` is finite.
+The sum is then $`\|x\|^2 + \|A(x)\|^2`
+({name}`LinearPMap.IsFormalAdjoint.hasSum_norm_sq_add_norm_apply_sq`). -/
 theorem IsFormalAdjoint.mem_domain_iff_summable (hA : A.IsFormalAdjoint A) (hcl : A.IsClosed)
     {lam : ι → ℝ} (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i) {x : E} :
     x ∈ A.domain ↔ Summable fun i ↦ (1 + lam i ^ 2) * ‖⟪b i, x⟫_𝕜‖ ^ 2 := by
@@ -688,7 +726,8 @@ theorem IsFormalAdjoint.mem_domain_iff_summable (hA : A.IsFormalAdjoint A) (hcl 
   linarith
 
 /-- In the presence of two Hilbert bases of eigenvectors of a symmetric operator, the diagonal
-operator `b.diagonalPMap (f ∘ λ)` is contained in `b'.diagonalPMap (f ∘ λ')`. -/
+operator $`\operatorname{diagonalPMap}(b, f \circ \lambda)` is contained in
+$`\operatorname{diagonalPMap}(b', f \circ \lambda')`. -/
 private theorem IsFormalAdjoint.diagonalPMap_le_diagonalPMap (hA : A.IsFormalAdjoint A)
     {lam : ι → ℝ} (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     {b' : HilbertBasis ι' 𝕜 E} {lam' : ι' → ℝ}
@@ -710,10 +749,13 @@ private theorem IsFormalAdjoint.diagonalPMap_le_diagonalPMap (hA : A.IsFormalAdj
       (RCLike.ofReal_injective.ne hij)]
     ring
 
-/-- **Independence of the eigenbasis.** If `b` and `b'` are Hilbert bases of eigenvectors of a
-symmetric operator `A`, with real eigenvalues `λ` and `λ'`, then for every function `f : ℝ → 𝕜` the
-diagonal operators `b.diagonalPMap (f ∘ λ)` and `b'.diagonalPMap (f ∘ λ')` coincide. So the
-eigenbasis functional calculus `f(A)` is well defined. -/
+/-- *Independence of the eigenbasis.* If {lean}`b` and {lean}`b'` are Hilbert bases of eigenvectors
+of a symmetric operator {lean}`A`, with real eigenvalues $`\lambda` and $`\lambda'`, then for every
+function $`f : \mathbb{R} \to \mathbb{k}` the diagonal operators
+$`\operatorname{diagonalPMap}(b, f \circ \lambda)` and
+$`\operatorname{diagonalPMap}(b', f \circ \lambda')` coincide. So the eigenbasis functional calculus
+$`f(A)` is well defined.
+-/
 theorem IsFormalAdjoint.diagonalPMap_eq_diagonalPMap (hA : A.IsFormalAdjoint A)
     {lam : ι → ℝ} (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     {b' : HilbertBasis ι' 𝕜 E} {lam' : ι' → ℝ}
@@ -723,17 +765,18 @@ theorem IsFormalAdjoint.diagonalPMap_eq_diagonalPMap (hA : A.IsFormalAdjoint A)
 
 variable [CompleteSpace E]
 
-/-- **A self-adjoint operator is diagonal in an eigenbasis.** If `b` is a Hilbert basis of
-eigenvectors of a self-adjoint operator `A`, with eigenvalues `λ i`, then `A` is the diagonal
-operator `b.diagonalPMap λ`. -/
+/-- *A self-adjoint operator is diagonal in an eigenbasis.* If {lean}`b` is a Hilbert basis of
+eigenvectors of a self-adjoint operator {lean}`A`, with eigenvalues $`\lambda(i)`, then {lean}`A` is
+the diagonal operator $`\operatorname{diagonalPMap}(b, \lambda)`. -/
 theorem _root_.IsSelfAdjoint.eq_diagonalPMap (hA : IsSelfAdjoint A) {lam : ι → 𝕜}
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = lam i • b i) :
     A = b.diagonalPMap lam :=
   hA.isFormalAdjoint.eq_diagonalPMap hA.isClosed hb
 
-/-- **The graph-domain criterion** for a self-adjoint operator `A` with a Hilbert basis `b` of
-eigenvectors, with real eigenvalues `λ i`: `x` lies in the domain of `A` if and only if
-`∑ᵢ (1 + λ i ²) ‖⟪b i, x⟫‖²` is finite (`LinearPMap.IsFormalAdjoint.mem_domain_iff_summable`). -/
+/-- *The graph-domain criterion* for a self-adjoint operator {lean}`A` with a Hilbert basis
+{lean}`b` of eigenvectors, with real eigenvalues $`\lambda(i)`: {lean}`x` lies in the domain of
+{lean}`A` if and only if $`\sum_i (1 + \lambda(i)^2) \|\langle b(i), x \rangle\|^2` is finite
+({name}`LinearPMap.IsFormalAdjoint.mem_domain_iff_summable`). -/
 theorem _root_.IsSelfAdjoint.mem_domain_iff_summable (hA : IsSelfAdjoint A) {lam : ι → ℝ}
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i) {x : E} :
     x ∈ A.domain ↔ Summable fun i ↦ (1 + lam i ^ 2) * ‖⟪b i, x⟫_𝕜‖ ^ 2 :=

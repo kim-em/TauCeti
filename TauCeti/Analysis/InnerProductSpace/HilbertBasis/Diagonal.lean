@@ -10,42 +10,55 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import TauCeti.Analysis.Normed.Lp.Diagonal.Basic
 public import TauCeti.Analysis.Normed.Operator.Compact.Orthonormal
 import Mathlib.Analysis.Normed.Group.Tannery
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal operators in a Hilbert basis
 
-A Hilbert basis `b : HilbertBasis ι 𝕜 E` identifies `E` isometrically with `ℓ²(ι, 𝕜)` through
-`b.repr`. A bounded family `m ∈ ℓ^∞(ι, 𝕜)` then defines the **diagonal operator** `b.diagonal m`
-on `E`, which multiplies the `i`-th coordinate by `m i`: it is the diagonal operator
-`lp.diagonalCLM m` transported along `b.repr`. The map `m ↦ b.diagonal m` is a unital algebra
-homomorphism from `ℓ^∞(ι, 𝕜)` to the bounded operators on `E`, so any two diagonal operators
-commute. The operator norm of `b.diagonal m` is the supremum norm of `m`, the operator determines
-`m`, and it acts on the basis vectors by `b.diagonal m (b i) = m i • b i`. The adjoint of
-`b.diagonal m` is the diagonal operator with the conjugate entries `star m`, so a diagonal operator
-with real entries is self-adjoint.
+A Hilbert basis $`b` (a {name}`HilbertBasis` of $`E` over $`\mathbb{k}` indexed by $`\iota`)
+identifies $`E` isometrically with $`\mathcal{l}^2(\iota, \mathbb{k})` through
+{name}`HilbertBasis.repr` of $`b`. A bounded family $`m \in \mathcal{l}^{\infty}(\iota, \mathbb{k})`
+then defines the *diagonal operator* {forward}`HilbertBasis.diagonal` of $`b` at $`m` on $`E`, which
+multiplies the $`i`-th coordinate by $`m(i)`: it is the diagonal operator {name}`lp.diagonalCLM`
+$`m` transported along {name}`HilbertBasis.repr` of $`b`. The map
+$`m \mapsto \operatorname{diagonal}(b, m)` is a unital algebra homomorphism from
+$`\mathcal{l}^{\infty}(\iota, \mathbb{k})` to the bounded operators on $`E`, so any two diagonal
+operators commute. The operator norm of $`\operatorname{diagonal}(b, m)` is the supremum norm of
+$`m`, the operator determines $`m`, and it acts on the basis vectors by
+$`\operatorname{diagonal}(b, m)(b(i)) = m(i) \cdot b(i)`. The adjoint of
+$`\operatorname{diagonal}(b, m)` is the diagonal operator with the conjugate entries
+$`\operatorname{star}(m)`, so a diagonal operator with real entries is self-adjoint.
 
-Diagonal operators are continuous in their entries for the strong operator topology on bounded
-sets: if `m_a → m` pointwise on `ι` and `‖m_a‖ ≤ C`, then `b.diagonal m_a x → b.diagonal m x` for
-every `x` (`HilbertBasis.tendsto_diagonal_apply`). Fourier multipliers on `L²` of the torus are
-the diagonal operators in the Fourier basis.
+Diagonal operators are continuous in their entries for the strong operator topology on bounded sets:
+if $`m_a \to m` pointwise on $`\iota` and $`\|m_a\| \le C`, then
+$`\operatorname{diagonal}(b, m_a)(x) \to \operatorname{diagonal}(b, m)(x)` for every $`x`
+({forward}`HilbertBasis.tendsto_diagonal_apply`). Fourier multipliers on $`L^2` of the torus are the
+diagonal operators in the Fourier basis.
 
 A diagonal operator is compact exactly when its entries tend to zero along the cofinite filter
-(`HilbertBasis.isCompactOperator_diagonal_iff`): it is then the operator-norm limit of its finite
-truncations, and conversely the entries are the eigenvalues of the orthonormal eigenvectors `b i`,
-which tend to zero for a compact operator.
+({forward}`HilbertBasis.isCompactOperator_diagonal_iff`): it is then the operator-norm limit of its
+finite truncations, and conversely the entries are the eigenvalues of the orthonormal eigenvectors
+$`b(i)`, which tend to zero for a compact operator.
 
 ## Main declarations
 
-* `HilbertBasis.diagonal`: the algebra homomorphism `m ↦ b.diagonal m`.
-* `HilbertBasis.repr_diagonal`: the coordinates of `b.diagonal m x` are `m i * b.repr x i`.
-* `HilbertBasis.diagonal_apply_self`: `b.diagonal m (b i) = m i • b i`.
-* `HilbertBasis.hasSum_diagonal`: the expansion of `b.diagonal m x` in the basis.
-* `HilbertBasis.norm_diagonal`: `‖b.diagonal m‖ = ‖m‖`.
-* `HilbertBasis.diagonal_injective`: the entries are determined by the operator.
-* `HilbertBasis.adjoint_diagonal`, `HilbertBasis.isSelfAdjoint_diagonal`: the adjoint of
-  `b.diagonal m` is `b.diagonal (star m)`.
-* `HilbertBasis.tendsto_diagonal_apply`: strong continuity in the entries.
-* `HilbertBasis.isCompactOperator_diagonal_iff`: compactness of a diagonal operator.
+* {forward}`HilbertBasis.diagonal`: the algebra homomorphism
+  $`m \mapsto \operatorname{diagonal}(b, m)`.
+* {forward}`HilbertBasis.repr_diagonal`: the coordinates of $`\operatorname{diagonal}(b, m)(x)` are
+  $`m(i) \cdot \operatorname{repr}(b, x)(i)`.
+* {forward}`HilbertBasis.diagonal_apply_self`:
+  $`\operatorname{diagonal}(b, m)(b(i)) = m(i) \cdot b(i)`.
+* {forward}`HilbertBasis.hasSum_diagonal`: the expansion of $`\operatorname{diagonal}(b, m)(x)` in
+  the basis.
+* {forward}`HilbertBasis.norm_diagonal`: $`\|\operatorname{diagonal}(b, m)\| = \|m\|`.
+* {forward}`HilbertBasis.diagonal_injective`: the entries are determined by the operator.
+* {forward}`HilbertBasis.adjoint_diagonal`, {forward}`HilbertBasis.isSelfAdjoint_diagonal`: the
+  adjoint of $`\operatorname{diagonal}(b, m)` is
+  $`\operatorname{diagonal}(b, \operatorname{star}(m))`.
+* {forward}`HilbertBasis.tendsto_diagonal_apply`: strong continuity in the entries.
+* {forward}`HilbertBasis.isCompactOperator_diagonal_iff`: compactness of a diagonal operator.
 -/
 
 public section
@@ -60,10 +73,12 @@ namespace HilbertBasis
 variable {ι 𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   (b : HilbertBasis ι 𝕜 E)
 
-/-- The **diagonal operator** in the Hilbert basis `b` with bounded entries `m : ι → 𝕜`: the
-operator multiplying the `i`-th coordinate by `m i`. It is the diagonal operator `lp.diagonalCLM m`
-transported along the isometry `b.repr : E ≃ ℓ²(ι, 𝕜)`, and `m ↦ b.diagonal m` is a unital algebra
-homomorphism from `ℓ^∞(ι, 𝕜)` to the bounded operators on `E`. -/
+/-- The *diagonal operator* in the Hilbert basis {lean}`b` with bounded entries
+$`m : \iota \to \mathbb{k}`: the operator multiplying the $`i`-th coordinate by $`m(i)`. It is the
+diagonal operator {name}`lp.diagonalCLM` $`m` transported along the isometry
+{lean}`b.repr : E ≃ ℓ²(ι, 𝕜)`, and $`m \mapsto \operatorname{diagonal}(b, m)` is a unital algebra
+homomorphism from $`\mathcal{l}^{\infty}(\iota, \mathbb{k})` to the bounded operators on {lean}`E`.
+-/
 def diagonal : ℓ^∞(ι, 𝕜) →ₐ[𝕜] E →L[𝕜] E where
   toFun m := (b.repr.symm.toContinuousLinearEquiv.toContinuousLinearMap : ℓ²(ι, 𝕜) →L[𝕜] E) ∘L
     lp.diagonalCLM (p := 2) m ∘L b.repr.toContinuousLinearEquiv.toContinuousLinearMap
@@ -84,13 +99,13 @@ def diagonal : ℓ^∞(ι, 𝕜) →ₐ[𝕜] E →L[𝕜] E where
     rw [Algebra.algebraMap_eq_smul_one, lp.diagonalCLM_smul, lp.diagonalCLM_one]
     simp
 
-/-- The coordinates of `b.diagonal m x` are `m i * b.repr x i`. -/
+/-- The coordinates of {lean}`b.diagonal m x` are {lean}`m i * b.repr x i`. -/
 @[simp]
 theorem repr_diagonal (m : ℓ^∞(ι, 𝕜)) (x : E) (i : ι) :
     b.repr (b.diagonal m x) i = m i * b.repr x i := by
   simp [diagonal]
 
-/-- A diagonal operator multiplies the basis vector `b i` by `m i`. -/
+/-- A diagonal operator multiplies the basis vector {lean}`b i` by {lean}`m i`. -/
 @[simp]
 theorem diagonal_apply_self (m : ℓ^∞(ι, 𝕜)) (i : ι) : b.diagonal m (b i) = m i • b i := by
   classical
@@ -103,8 +118,8 @@ theorem diagonal_apply_self (m : ℓ^∞(ι, 𝕜)) (i : ι) : b.diagonal m (b i
     simp
   · simp [hk]
 
-/-- The expansion of `b.diagonal m x` in the basis: its `i`-th term is `m i * b.repr x i` times
-`b i`. -/
+/-- The expansion of {lean}`b.diagonal m x` in the basis: its $`i`-th term is
+$`m(i) \cdot \operatorname{repr}(b, x)(i)` times $`b(i)`. -/
 theorem hasSum_diagonal (m : ℓ^∞(ι, 𝕜)) (x : E) :
     HasSum (fun i ↦ (m i * b.repr x i) • b i) (b.diagonal m x) := by
   simpa using b.hasSum_repr (b.diagonal m x)
@@ -159,9 +174,9 @@ theorem isSelfAdjoint_diagonal [CompleteSpace E] {m : ℓ^∞(ι, 𝕜)} (hm : I
     IsSelfAdjoint (b.diagonal m) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff', adjoint_diagonal, hm.star_eq]
 
-/-- **Strong continuity of diagonal operators in the entries.** If the entries `m a` are bounded
-uniformly by `C` and converge pointwise on `ι` to `m₀`, then `b.diagonal (m a) x → b.diagonal m₀ x`
-for every `x`. -/
+/-- *Strong continuity of diagonal operators in the entries.* If the entries $`m(a)` are bounded
+uniformly by {lean}`C` and converge pointwise on {lean}`ι` to {lean}`m₀`, then
+{lean}`Tendsto (fun a ↦ b.diagonal (m a) x) l (𝓝 (b.diagonal m₀ x))` for every {lean}`x`. -/
 theorem tendsto_diagonal_apply {α : Type*} {l : Filter α} {m : α → ℓ^∞(ι, 𝕜)} {m₀ : ℓ^∞(ι, 𝕜)}
     {C : ℝ} (hC : ∀ᶠ a in l, ‖m a‖ ≤ C) (hm : ∀ i, Tendsto (fun a ↦ m a i) l (𝓝 (m₀ i)))
     (x : E) : Tendsto (fun a ↦ b.diagonal (m a) x) l (𝓝 (b.diagonal m₀ x)) := by
@@ -197,8 +212,8 @@ theorem tendsto_diagonal_apply {α : Type*} {l : Filter α} {m : α → ℓ^∞(
   have := hlim.sqrt
   simpa [Real.sqrt_sq (norm_nonneg _)] using this
 
-/-- A diagonal operator is the bounded diagonal operator `lp.diagonalCLM m` on `ℓ²(ι, 𝕜)`
-conjugated by the isometry `b.repr`. -/
+/-- A diagonal operator is the bounded diagonal operator {name}`lp.diagonalCLM` $`m` on
+$`\mathcal{l}^2(\iota, \mathbb{k})` conjugated by the isometry {lean}`b.repr`. -/
 theorem coe_diagonal_eq_comp (m : ℓ^∞(ι, 𝕜)) :
     ⇑(b.diagonal m) = b.repr.symm ∘ lp.diagonalCLM (p := 2) m ∘ b.repr := by
   ext1 x
@@ -206,8 +221,8 @@ theorem coe_diagonal_eq_comp (m : ℓ^∞(ι, 𝕜)) :
   ext i
   simp [lp.diagonalCLM_apply]
 
-/-- **Compact diagonal operators.** A diagonal operator `b.diagonal m` is compact if and only if its
-entries `m i` tend to zero along the cofinite filter. -/
+/-- *Compact diagonal operators.* A diagonal operator {lean}`b.diagonal m` is compact if and only if
+its entries $`m(i)` tend to zero along the cofinite filter. -/
 theorem isCompactOperator_diagonal_iff (m : ℓ^∞(ι, 𝕜)) :
     IsCompactOperator (b.diagonal m) ↔ Tendsto (fun i ↦ m i) cofinite (𝓝 0) := by
   refine ⟨fun h ↦ h.tendsto_cofinite_of_orthonormal (T := (b.diagonal m : E →ₗ[𝕜] E))
