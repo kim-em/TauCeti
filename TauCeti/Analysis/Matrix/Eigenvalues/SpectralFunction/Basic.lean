@@ -13,84 +13,96 @@ import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Continuous
 import TauCeti.Analysis.Matrix.Eigenvalues.Smooth
 import TauCeti.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral functions of Hermitian matrices: values and Lewis's derivative theorem
 
-For a function `f : ℝⁿ → ℝ` the *spectral function* of `f` sends a Hermitian matrix `A` to
-`f(λ(A))`, where `λ(A)` is the decreasingly sorted eigenvalue vector
-`Matrix.IsHermitian.eigenvalues₀`. This file computes its values and, by Lewis's theorem, its
+For a function $`f : \mathbb{R}^n \to \mathbb{R}` the _spectral function_ of $`f` sends a Hermitian
+matrix $`A` to $`f(\lambda(A))`, where $`\lambda(A)` is the decreasingly sorted eigenvalue vector
+{name}`Matrix.IsHermitian.eigenvalues₀`. This file computes its values and, by Lewis's theorem, its
 derivative.
 
 The sorted eigenvalue vector is determined by the characteristic polynomial: if
-`A.charpoly = ∏ k, (X - μ k)`, then `λ(A)` is a rearrangement `μ ∘ σ` of `μ`, and equals `μ` when
-`μ` is antitone (`Matrix.IsHermitian.eigenvalues₀_eq_of_charpoly_eq`). So a function `f`
-invariant under the rearrangements of `μ` takes the value `f μ` at `λ(A)`: the eigenvalues may
-be listed in any order. In particular the spectral function of a real diagonal matrix `diag μ` is
-`f μ`.
+$`\operatorname{charpoly}(A) = \prod_k (X - \mu_k)`, then $`\lambda(A)` is a rearrangement
+$`\mu \circ \sigma` of $`\mu`, and equals $`\mu` when $`\mu` is antitone
+({name}`Matrix.IsHermitian.eigenvalues₀_eq_of_charpoly_eq`). So a function $`f` invariant under the
+rearrangements of $`\mu` takes the value $`f \mu` at $`\lambda(A)`: the eigenvalues may be listed in
+any order. In particular the spectral function of a real diagonal matrix
+{forward_lean (ns := Matrix.IsHermitian)}`diag μ` is $`f \mu`.
 
 The general facts about sorted eigenvalues that spectral functions build on live in
-`TauCeti.Analysis.Matrix.Eigenvalues.Basic`: the sum of the sorted eigenvalues is the real part of
-the trace (`Matrix.IsHermitian.sum_eigenvalues₀_eq_re_trace`), their product is the determinant
-(`Matrix.IsHermitian.det_eq_prod_eigenvalues₀`), and shifting `A` by `t • 1` shifts every sorted
-eigenvalue by `t` (`Matrix.IsHermitian.eigenvalues₀_add_smul_one`), so that the spectral function
-of `μ ↦ f (μ + t)` at `A` is that of `f` at `A + t • 1`.
+{module}`TauCeti.Analysis.Matrix.Eigenvalues.Basic`: the sum of the sorted eigenvalues is the real
+part of the trace ({name}`Matrix.IsHermitian.sum_eigenvalues₀_eq_re_trace`), their product is the
+determinant ({name}`Matrix.IsHermitian.det_eq_prod_eigenvalues₀`), and shifting $`A` by $`t \cdot 1`
+shifts every sorted eigenvalue by $`t` ({name}`Matrix.IsHermitian.eigenvalues₀_add_smul_one`), so
+that the spectral function of $`\mu \mapsto f (\mu + t)` at $`A` is that of $`f` at
+$`A + t \cdot 1`.
 
 ## Lewis's theorem
 
-Let `f : ℝⁿ → ℝ` be symmetric, that is, invariant under permutations of the coordinates, and
-consider its spectral function on Hermitian `n × n` matrices over `RCLike 𝕜`. Lewis's theorem
-says that the spectral function is differentiable at `A` exactly when `f` is differentiable at
-`λ(A)`, with derivative
+Let $`f : \mathbb{R}^n \to \mathbb{R}` be symmetric, that is, invariant under permutations of the
+coordinates, and consider its spectral function on Hermitian $`n \times n` matrices over
+{forward_lean}`RCLike 𝕜`. Lewis's theorem says that the spectral function is differentiable at $`A`
+exactly when $`f` is differentiable at $`\lambda(A)`, with derivative
 
-`H ↦ ∑ⱼ ∂ⱼ f(λ(A)) Re ⟪uⱼ, H uⱼ⟫`
+$`H \mapsto \sum_j \partial_j f(\lambda(A)) \operatorname{Re} \langle u_j, H u_j \rangle`
 
-for every orthonormal eigenbasis `(uⱼ)` of `A` ordered as `λ(A)`. Equivalently, the gradient is
-`U diag(∇f(λ(A))) U*` for the unitary `U` with columns `uⱼ`. The eigenvalue vector itself is not
-differentiable at a repeated eigenvalue; the symmetry of `f` is what makes the composite
-differentiable there.
+for every orthonormal eigenbasis $`(u_j)` of $`A` ordered as $`\lambda(A)`. Equivalently, the
+gradient is $`U \operatorname{diag}(\nabla f(\lambda(A))) U^*` for the unitary $`U` with columns
+$`u_j`. The eigenvalue vector itself is not differentiable at a repeated eigenvalue; the symmetry of
+$`f` is what makes the composite differentiable there.
 
-The derivative is computed along a family `x ↦ M x` of Hermitian matrices over a real normed
-space whose entries are differentiable at `x₀` (`Matrix.hasFDerivAt_spectralFunction`), as for
-the Ky Fan sums in `TauCeti.Analysis.Matrix.Eigenvalues.KyFan`. On the real vector space
-`selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)` of Hermitian matrices, normed by the Frobenius norm,
-this gives the differentiability criterion (`Matrix.differentiableAt_spectralFunction_iff`) and
-the gradient formula (`Matrix.fderiv_spectralFunction_selfAdjoint_apply`).
+The derivative is computed along a family $`x \mapsto M x` of Hermitian matrices over a real normed
+space whose entries are differentiable at $`x_0` ({forward}`Matrix.hasFDerivAt_spectralFunction`),
+as for the Ky Fan sums in {module}`TauCeti.Analysis.Matrix.Eigenvalues.KyFan`. On the real vector
+space of Hermitian $`ι \times ι` matrices over $`𝕜` (the real submodule
+{name}`selfAdjoint.submodule` of {name}`Matrix`), normed by the Frobenius norm, this gives the
+differentiability criterion ({forward}`Matrix.differentiableAt_spectralFunction_iff`) and the
+gradient formula ({forward}`Matrix.fderiv_spectralFunction_selfAdjoint_apply`).
 
-The proof follows Lewis. A symmetric `f` has `∂ᵢ f(μ) = ∂ⱼ f(μ)` whenever `μᵢ = μⱼ`
-(`TauCeti.fderiv_apply_single_eq_of_comp_swap`), so the weights `yⱼ = ∂ⱼ f(λ(M x₀))` are constant
-on the eigenvalue clusters of `M x₀`. Summation by parts writes `∑ⱼ yⱼ λⱼ` as a combination of the
-Ky Fan sums `λ₀ + ⋯ + λₖ₋₁` whose coefficient `yₖ₋₁ - yₖ` vanishes unless `λₖ < λₖ₋₁`. Ky Fan
-sums are differentiable at such a spectral gap (`Matrix.hasFDerivAt_prefixSum_eigenvalues₀`), so
-`x ↦ ∑ⱼ yⱼ λⱼ(M x)` is differentiable (`Matrix.hasFDerivAt_sum_mul_eigenvalues₀`). Weyl's
-perturbation bound makes `x ↦ λ(M x)` Lipschitz at `x₀`, so composing the first-order expansion of
-`f` at `λ(M x₀)` with it leaves a remainder `o(‖x - x₀‖)`. Conversely, `f(μ) = f(λ(U diag(μ) U*))`
-for a unitary `U` diagonalizing `A`, so `f` is the spectral function composed with a linear map.
+The proof follows Lewis. A symmetric $`f` has $`\partial_i f(\mu) = \partial_j f(\mu)` whenever
+$`\mu_i = \mu_j` ({name}`TauCeti.fderiv_apply_single_eq_of_comp_swap`), so the weights
+$`y_j = \partial_j f(\lambda(M(x_0)))` are constant on the eigenvalue clusters of $`M x_0`.
+Summation by parts writes $`\sum_j y_j \lambda_j` as a combination of the Ky Fan sums
+$`\lambda_0 + \cdots + \lambda_{k-1}` whose coefficient $`y_{k-1} - y_k` vanishes unless
+$`\lambda_k < \lambda_{k-1}`. Ky Fan sums are differentiable at such a spectral gap
+({name}`Matrix.hasFDerivAt_prefixSum_eigenvalues₀`), so $`x \mapsto \sum_j y_j \lambda_j(M(x))` is
+differentiable ({forward}`Matrix.hasFDerivAt_sum_mul_eigenvalues₀`). Weyl's perturbation bound makes
+$`x \mapsto \lambda(M(x))` Lipschitz at $`x_0`, so composing the first-order expansion of $`f` at
+$`\lambda(M(x_0))` with it leaves a remainder $`o(\|x - x_0\|)`. Conversely,
+$`f(\mu) = f(\lambda(U \operatorname{diag}(\mu) U^*))` for a unitary $`U` diagonalizing $`A`, so
+$`f` is the spectral function composed with a linear map.
 
 ## Main results
 
-* `Matrix.IsHermitian.exists_perm_eigenvalues₀_eq_comp`: if `A.charpoly = ∏ k, (X - μ k)`, the
-  sorted eigenvalue vector is a rearrangement of `μ`.
-* `Matrix.IsHermitian.apply_eigenvalues₀_of_charpoly_eq`,
-  `Matrix.IsHermitian.apply_eigenvalues₀_diagonal`: the value of a symmetric function at the
-  sorted eigenvalues may be computed from any listing of the eigenvalues, and at `diag μ` it is
-  `f μ`.
-* `Matrix.IsHermitian.eigenvalues₀_lt_of_extend_sub_ne_zero`: weights constant on eigenvalue
-  clusters, extended by zero, jump only at spectral gaps.
-* `Matrix.hasFDerivAt_sum_mul_eigenvalues₀`: a weighted sum of sorted eigenvalues whose weights
-  are constant on eigenvalue clusters is differentiable.
-* `Matrix.hasFDerivAt_spectralFunction`, `Matrix.fderiv_spectralFunction_apply`: the derivative of
-  `x ↦ f(λ(M x))` for a symmetric `f` differentiable at `λ(M x₀)`.
-* `Matrix.conjDiagonalSelfAdjoint`, `Matrix.eigenvalues₀_conjDiagonalSelfAdjoint`: the real-linear
-  map `μ ↦ U diag(μ) U*` into the Hermitian matrices, whose sorted eigenvalues for a unitary `U`
-  are a rearrangement of `μ`.
-* `Matrix.differentiableAt_spectralFunction_iff`: Lewis's differentiability criterion on Hermitian
+* {forward}`Matrix.IsHermitian.exists_perm_eigenvalues₀_eq_comp`: if
+  $`\operatorname{charpoly}(A) = \prod_k (X - \mu_k)`, the sorted eigenvalue vector is a
+  rearrangement of $`\mu`.
+* {forward}`Matrix.IsHermitian.apply_eigenvalues₀_of_charpoly_eq`,
+  {forward}`Matrix.IsHermitian.apply_eigenvalues₀_diagonal`: the value of a symmetric function at
+  the sorted eigenvalues may be computed from any listing of the eigenvalues, and at
+  {forward_lean (ns := Matrix.IsHermitian)}`diag μ` it is $`f \mu`.
+* {forward}`Matrix.IsHermitian.eigenvalues₀_lt_of_extend_sub_ne_zero`: weights constant on
+  eigenvalue clusters, extended by zero, jump only at spectral gaps.
+* {forward}`Matrix.hasFDerivAt_sum_mul_eigenvalues₀`: a weighted sum of sorted eigenvalues whose
+  weights are constant on eigenvalue clusters is differentiable.
+* {forward}`Matrix.hasFDerivAt_spectralFunction`, {forward}`Matrix.fderiv_spectralFunction_apply`:
+  the derivative of $`x \mapsto f(\lambda(M(x)))` for a symmetric $`f` differentiable at
+  $`\lambda(M(x_0))`.
+* {forward}`Matrix.conjDiagonalSelfAdjoint`, {forward}`Matrix.eigenvalues₀_conjDiagonalSelfAdjoint`:
+  the real-linear map $`\mu \mapsto U \operatorname{diag}(\mu) U^*` into the Hermitian matrices,
+  whose sorted eigenvalues for a unitary $`U` are a rearrangement of $`\mu`.
+* {forward}`Matrix.differentiableAt_spectralFunction_iff`: Lewis's differentiability criterion on
+  Hermitian matrices.
+* {forward}`Matrix.fderiv_spectralFunction_selfAdjoint_apply`: the gradient formula on Hermitian
   matrices.
-* `Matrix.fderiv_spectralFunction_selfAdjoint_apply`: the gradient formula on Hermitian matrices.
 
 ## References
 
-* A. S. Lewis, *Derivatives of spectral functions*, Math. Oper. Res. **21** (1996), 576–588,
+* A. S. Lewis, _Derivatives of spectral functions_, Math. Oper. Res. *21* (1996), 576–588,
   Theorem 1.1 and Lemmas 2.2–2.3.
 -/
 
@@ -110,9 +122,10 @@ variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] {A : Matr
 
 namespace IsHermitian
 
-/-- **The sorted eigenvalues are a rearrangement of any listing of the eigenvalues.** If the
-characteristic polynomial of a Hermitian matrix `A` is `∏ k, (X - μ k)` for a real vector `μ`,
-then the sorted eigenvalue vector of `A` is `μ ∘ σ` for a permutation `σ`. -/
+/-- *The sorted eigenvalues are a rearrangement of any listing of the eigenvalues.* If the
+characteristic polynomial of a Hermitian matrix {lean}`A` is $`\prod_k (X - \mu_k)` for a real
+vector {lean}`μ`, then the sorted eigenvalue vector of {lean}`A` is $`\mu \circ \sigma` for a
+permutation $`\sigma`. -/
 theorem exists_perm_eigenvalues₀_eq_comp (hA : A.IsHermitian) {μ : Fin (Fintype.card ι) → ℝ}
     (h : A.charpoly = ∏ k, (X - C (μ k : 𝕜))) :
     ∃ σ : Equiv.Perm (Fin (Fintype.card ι)), hA.eigenvalues₀ = μ ∘ σ :=
@@ -120,9 +133,10 @@ theorem exists_perm_eigenvalues₀_eq_comp (hA : A.IsHermitian) {μ : Fin (Finty
     rw [h]
     exact (Equiv.prod_comp (Tuple.sortDesc μ) fun k ↦ X - C (μ k : 𝕜)).symm⟩
 
-/-- **Values of a spectral function from any listing of the eigenvalues.** If the characteristic
-polynomial of a Hermitian matrix `A` is `∏ k, (X - μ k)` and `f` is invariant under the
-rearrangements of `μ`, then `f` takes the value `f μ` at the sorted eigenvalue vector of `A`. -/
+/-- *Values of a spectral function from any listing of the eigenvalues.* If the characteristic
+polynomial of a Hermitian matrix {lean}`A` is $`\prod_k (X - \mu_k)` and {lean}`f` is invariant
+under the rearrangements of {lean}`μ`, then {lean}`f` takes the value {lean}`f μ` at the sorted
+eigenvalue vector of {lean}`A`. -/
 theorem apply_eigenvalues₀_of_charpoly_eq {α : Type*} (hA : A.IsHermitian)
     {μ : Fin (Fintype.card ι) → ℝ} (h : A.charpoly = ∏ k, (X - C (μ k : 𝕜)))
     {f : (Fin (Fintype.card ι) → ℝ) → α} (hf : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)),
@@ -131,9 +145,10 @@ theorem apply_eigenvalues₀_of_charpoly_eq {α : Type*} (hA : A.IsHermitian)
   obtain ⟨σ, hσ⟩ := hA.exists_perm_eigenvalues₀_eq_comp h
   rw [hσ, hf]
 
-/-- **The spectral function of a real diagonal matrix.** For a real vector `d` indexed by `ι`,
-listed along any equivalence `e : Fin n ≃ ι`, a function `f` invariant under the rearrangements of
-`d ∘ e` takes the value `f (d ∘ e)` at the sorted eigenvalue vector of `diagonal d`. -/
+/-- *The spectral function of a real diagonal matrix.* For a real vector {lean}`d` indexed by
+{lean}`ι`, listed along any equivalence $`e : \operatorname{Fin}(n) \simeq \iota`, a function
+{lean}`f` invariant under the rearrangements of $`d \circ e` takes the value {lean}`f (d ∘ e)` at
+the sorted eigenvalue vector of {lean}`diagonal d`. -/
 theorem apply_eigenvalues₀_diagonal {α : Type*} {d : ι → ℝ}
     (hd : (diagonal fun i ↦ (d i : 𝕜)).IsHermitian) (e : Fin (Fintype.card ι) ≃ ι)
     {f : (Fin (Fintype.card ι) → ℝ) → α}
@@ -152,10 +167,10 @@ section Derivative
 variable {𝕜 n E : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
   [NormedAddCommGroup E] [NormedSpace ℝ E] {M : E → Matrix n n 𝕜} {x₀ : E}
 
-/-- **Weights constant on eigenvalue clusters jump only at spectral gaps.** Let the weights `y`
-satisfy `yᵢ = yⱼ` whenever `λᵢ(A) = λⱼ(A)`, and extend them by zero to `ℕ`. If the extended
-weights differ at `k` and `k + 1`, then `A` has a spectral gap after its `k + 1` largest
-eigenvalues. -/
+/-- *Weights constant on eigenvalue clusters jump only at spectral gaps.* Let the weights {lean}`y`
+satisfy $`y_i = y_j` whenever $`\lambda_i(A) = \lambda_j(A)`, and extend them by zero to
+$`\mathbb{N}`. If the extended weights differ at {lean}`k` and $`k + 1`, then {lean}`A` has a
+spectral gap after its $`k + 1` largest eigenvalues. -/
 theorem IsHermitian.eigenvalues₀_lt_of_extend_sub_ne_zero {A : Matrix n n 𝕜} (hA : A.IsHermitian)
     {y : Fin (Fintype.card n) → ℝ} (hy : ∀ i j, hA.eigenvalues₀ i = hA.eigenvalues₀ j → y i = y j)
     {k : Fin (Fintype.card n)}
@@ -172,12 +187,13 @@ theorem IsHermitian.eigenvalues₀_lt_of_extend_sub_ne_zero {A : Matrix n n 𝕜
     _ < hA.eigenvalues₀ k := lt_of_le_of_ne (hanti (Fin.le_def.2 (Nat.le_succ _))) hne
     _ ≤ hA.eigenvalues₀ i := hanti (Fin.le_def.2 (by omega))
 
-/-- **Weighted sums of sorted eigenvalues are differentiable when the weights are constant on
-eigenvalue clusters** (Lewis 1996, Lemma 2.2). Let `M` be a family of Hermitian matrices whose
-entries are differentiable at `x₀`, and let the weights satisfy `yᵢ = yⱼ` whenever
-`λᵢ(M x₀) = λⱼ(M x₀)`. Then `x ↦ ∑ⱼ yⱼ λⱼ(M x)` has derivative
-`v ↦ ∑ⱼ yⱼ Re ⟪uⱼ, (DM (x₀) v) uⱼ⟫` at `x₀`, for any orthonormal eigenbasis `(uⱼ)` of `M x₀`
-ordered as its eigenvalues. -/
+/-- *Weighted sums of sorted eigenvalues are differentiable when the weights are constant on
+eigenvalue clusters* (Lewis 1996, Lemma 2.2). Let {lean}`M` be a family of Hermitian matrices whose
+entries are differentiable at {lean}`x₀`, and let the weights satisfy $`y_i = y_j` whenever
+$`\lambda_i(M(x_0)) = \lambda_j(M(x_0))`. Then $`x \mapsto \sum_j y_j \lambda_j(M(x))` has
+derivative $`v \mapsto \sum_j y_j \operatorname{Re} \langle u_j, (DM(x_0)(v)) u_j \rangle` at
+{lean}`x₀`, for any orthonormal eigenbasis $`(u_j)` of {lean}`M x₀` ordered as its eigenvalues.
+-/
 theorem hasFDerivAt_sum_mul_eigenvalues₀ (hM : ∀ x, (M x).IsHermitian)
     (hMd : ∀ a b, DifferentiableAt ℝ (fun x ↦ M x a b) x₀) {y : Fin (Fintype.card n) → ℝ}
     (hy : ∀ i j, (hM x₀).eigenvalues₀ i = (hM x₀).eigenvalues₀ j → y i = y j)
@@ -207,11 +223,13 @@ theorem hasFDerivAt_sum_mul_eigenvalues₀ (hM : ∀ x, (M x).IsHermitian)
     using 2
   rw [prefixSum_def, ← ContinuousLinearMap.comp_finsetSum]
 
-/-- **Lewis's theorem**, the derivative of a spectral function (Lewis 1996, Theorem 1.1). Let `M`
-be a family of Hermitian matrices whose entries are differentiable at `x₀`, and let `f` be a
-symmetric function differentiable at the sorted eigenvalue vector `λ(M x₀)`. For an orthonormal
-eigenbasis `(uⱼ)` of `M x₀` ordered as its eigenvalues, `x ↦ f(λ(M x))` has derivative
-`v ↦ ∑ⱼ ∂ⱼ f(λ(M x₀)) Re ⟪uⱼ, (DM (x₀) v) uⱼ⟫` at `x₀`. -/
+/-- *Lewis's theorem*, the derivative of a spectral function (Lewis 1996, Theorem 1.1). Let
+{lean}`M` be a family of Hermitian matrices whose entries are differentiable at {lean}`x₀`, and let
+{lean}`f` be a symmetric function differentiable at the sorted eigenvalue vector $`\lambda(M(x_0))`.
+For an orthonormal eigenbasis $`(u_j)` of {lean}`M x₀` ordered as its eigenvalues,
+$`x \mapsto f(\lambda(M(x)))` has derivative
+$`v \mapsto \sum_j \partial_j f(\lambda(M(x_0))) \operatorname{Re} \langle u_j, (DM(x_0)(v)) u_j \rangle`
+at {lean}`x₀`. -/
 theorem hasFDerivAt_spectralFunction (hM : ∀ x, (M x).IsHermitian)
     (hMd : ∀ a b, DifferentiableAt ℝ (fun x ↦ M x a b) x₀)
     {f : (Fin (Fintype.card n) → ℝ) → ℝ}
@@ -247,9 +265,10 @@ theorem hasFDerivAt_spectralFunction (hM : ∀ x, (M x).IsHermitian)
   rw [add_zero] at hsum
   exact hsum.congr_of_eventuallyEq (Eventually.of_forall fun x ↦ (add_sub_cancel _ _).symm)
 
-/-- **Lewis's theorem**, the gradient formula. The derivative at `x₀` in the direction `v` of
-`x ↦ f(λ(M x))` is `∑ⱼ ∂ⱼ f(λ(M x₀)) Re ⟪uⱼ, (DM (x₀) v) uⱼ⟫` for any orthonormal eigenbasis
-`(uⱼ)` of `M x₀` ordered as its eigenvalues. -/
+/-- *Lewis's theorem*, the gradient formula. The derivative at {lean}`x₀` in the direction {lean}`v`
+of $`x \mapsto f(\lambda(M(x)))` is
+$`\sum_j \partial_j f(\lambda(M(x_0))) \operatorname{Re} \langle u_j, (DM(x_0)(v)) u_j \rangle` for
+any orthonormal eigenbasis $`(u_j)` of {lean}`M x₀` ordered as its eigenvalues. -/
 theorem fderiv_spectralFunction_apply (hM : ∀ x, (M x).IsHermitian)
     (hMd : ∀ a b, DifferentiableAt ℝ (fun x ↦ M x a b) x₀)
     {f : (Fin (Fintype.card n) → ℝ) → ℝ}
@@ -271,11 +290,12 @@ open scoped Matrix.Norms.Frobenius
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {f : (Fin (Fintype.card ι) → ℝ) → ℝ}
 
-/-- The real-linear map `μ ↦ U diag(μ) U*` from `ℝⁿ` to the Hermitian matrices, for a square
-matrix `U`. The entries of `μ` are transported to the index type `ι` along the equivalence used by
-`Matrix.IsHermitian.eigenvalues`. For a unitary `U` the sorted eigenvalues of `U diag(μ) U*` are a
-rearrangement of `μ` (`Matrix.eigenvalues₀_conjDiagonalSelfAdjoint`), so a symmetric function `f`
-equals its spectral function composed with this map. -/
+/-- The real-linear map $`\mu \mapsto U \operatorname{diag}(\mu) U^*` from $`\mathbb{R}^n` to the
+Hermitian matrices, for a square matrix {lean}`U`. The entries of $`\mu` are transported to the
+index type {lean}`ι` along the equivalence used by {name}`Matrix.IsHermitian.eigenvalues`. For a
+unitary {lean}`U` the sorted eigenvalues of $`U \operatorname{diag}(\mu) U^*` are a rearrangement of
+$`\mu` ({forward}`Matrix.eigenvalues₀_conjDiagonalSelfAdjoint`), so a symmetric function $`f` equals
+its spectral function composed with this map. -/
 def conjDiagonalSelfAdjoint (U : Matrix ι ι 𝕜) :
     (Fin (Fintype.card ι) → ℝ) →ₗ[ℝ] selfAdjoint.submodule ℝ (Matrix ι ι 𝕜) where
   toFun μ := ⟨U * diagonal (fun k ↦
@@ -292,15 +312,16 @@ def conjDiagonalSelfAdjoint (U : Matrix ι ι 𝕜) :
         fun k ↦ ((c • μ) ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm k) : 𝕜) from
         funext fun k ↦ by simp [RCLike.real_smul_eq_coe_mul]]
 
-/-- The matrix `U diag(μ) U*` underlying `Matrix.conjDiagonalSelfAdjoint U μ`. -/
+/-- The matrix $`U \operatorname{diag}(\mu) U^*` underlying
+{lean}`Matrix.conjDiagonalSelfAdjoint U μ`. -/
 @[simp]
 theorem coe_conjDiagonalSelfAdjoint_apply (U : Matrix ι ι 𝕜) (μ : Fin (Fintype.card ι) → ℝ) :
     (conjDiagonalSelfAdjoint U μ : Matrix ι ι 𝕜) = U * diagonal (fun k ↦
       (μ ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm k) : 𝕜)) * star U :=
   (rfl)
 
-/-- **The sorted eigenvalues of `U diag(μ) U*`** for a unitary `U` are the entries of `μ`, sorted
-decreasingly by `Tuple.sortDesc`. -/
+/-- *The sorted eigenvalues of $`U \operatorname{diag}(\mu) U^*`* for a unitary {lean}`U` are the
+entries of {lean}`μ`, sorted decreasingly by {name}`Tuple.sortDesc`. -/
 theorem eigenvalues₀_conjDiagonalSelfAdjoint {U : Matrix ι ι 𝕜} (hU : U ∈ unitaryGroup ι 𝕜)
     (μ : Fin (Fintype.card ι) → ℝ) :
     (conjDiagonalSelfAdjoint U μ).property.isHermitian.eigenvalues₀ = μ ∘ Tuple.sortDesc μ :=
@@ -308,10 +329,10 @@ theorem eigenvalues₀_conjDiagonalSelfAdjoint {U : Matrix ι ι 𝕜} (hU : U �
     (isHermitian_diagonal_of_self_adjoint _ (funext fun _ ↦ RCLike.conj_ofReal _)) hU _).trans
     (IsHermitian.eigenvalues₀_diagonal_eq_comp_sortDesc μ _)
 
-/-- **Lewis's theorem**, differentiability (Lewis 1996, Theorem 1.1). For a symmetric function `f`
-on `ℝⁿ`, the spectral function `A ↦ f(λ(A))` on the real vector space of Hermitian matrices is
-differentiable at `A` if and only if `f` is differentiable at the sorted eigenvalue vector
-`λ(A)`. -/
+/-- *Lewis's theorem*, differentiability (Lewis 1996, Theorem 1.1). For a symmetric function
+{lean}`f` on $`\mathbb{R}^n`, the spectral function $`A \mapsto f(\lambda(A))` on the real vector
+space of Hermitian matrices is differentiable at {lean}`A` if and only if {lean}`f` is
+differentiable at the sorted eigenvalue vector $`\lambda(A)`. -/
 theorem differentiableAt_spectralFunction_iff
     (hf : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)), ∀ μ, f (μ ∘ σ) = f μ)
     (A : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)) :
@@ -339,11 +360,12 @@ theorem differentiableAt_spectralFunction_iff
       (fun B ↦ B.property.isHermitian)
       (fun a b ↦ (hasFDerivAt_selfAdjoint_apply a b A).differentiableAt) hf h u hu).differentiableAt
 
-/-- **Lewis's theorem**, the gradient formula on Hermitian matrices. If `f` is symmetric and
-differentiable at `λ(A)`, the derivative of the spectral function `B ↦ f(λ(B))` at `A` in the
-direction `H` is `∑ⱼ ∂ⱼ f(λ(A)) Re ⟪uⱼ, H uⱼ⟫` for any orthonormal eigenbasis `(uⱼ)` of `A`
-ordered as its eigenvalues. Equivalently, the gradient is `U diag(∇f(λ(A))) U*` for the unitary
-`U` with columns `uⱼ`. -/
+/-- *Lewis's theorem*, the gradient formula on Hermitian matrices. If {lean}`f` is symmetric and
+differentiable at $`\lambda(A)`, the derivative of the spectral function $`B \mapsto f(\lambda(B))`
+at {lean}`A` in the direction {lean}`H` is
+$`\sum_j \partial_j f(\lambda(A)) \operatorname{Re} \langle u_j, H u_j \rangle` for any orthonormal
+eigenbasis $`(u_j)` of {lean}`A` ordered as its eigenvalues. Equivalently, the gradient is
+$`U \operatorname{diag}(\nabla f(\lambda(A))) U^*` for the unitary $`U` with columns $`u_j`. -/
 theorem fderiv_spectralFunction_selfAdjoint_apply
     (hf : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)), ∀ μ, f (μ ∘ σ) = f μ)
     (A : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜))

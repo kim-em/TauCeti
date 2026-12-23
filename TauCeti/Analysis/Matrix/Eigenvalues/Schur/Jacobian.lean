@@ -20,6 +20,8 @@ import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic
 import TauCeti.Topology.Algebra.Module.Determinant
 
+set_option doc.verso true
+
 /-!
 # The Jacobian of Schur coordinates
 
@@ -30,12 +32,12 @@ eigenvalue gaps. The upper triangular directions contribute a determinant of one
 resulting squared Vandermonde factor enters the local change of variables for Ginibre matrices.
 
 The moving-frame derivative and local chart adapt the self-adjoint construction in
-`TauCeti.Analysis.Matrix.Eigenvalues.SpectralCoordinates`.
+{module -checked}`TauCeti.Analysis.Matrix.Eigenvalues.SpectralCoordinates`.
 
 ## References
 
 * J. B. Hough, M. Krishnapur, Y. Peres and B. Virág,
-  *Zeros of Gaussian Analytic Functions and Determinantal Point Processes*, §6.3.
+  _Zeros of Gaussian Analytic Functions and Determinantal Point Processes_, §6.3.
 -/
 
 public section
@@ -298,7 +300,7 @@ private theorem hasFDerivAt_schurCoordinates (U : unitaryGroup (Fin n) ℂ)
   rw [schurCoordinates_apply, ← hu, Unitary.conjStarAlgAut_mul_apply]
 
 /-- The derivative of the Schur matrix is the triangular variation plus the angular
-commutator, conjugated by the frame at the base angle. Here `K` is the derivative of the
+commutator, conjugated by the frame at the base angle. Here $`K` is the derivative of the
 relative unitary frame in the angular direction. -/
 theorem _root_.Matrix.UnitaryGroup.fderiv_schurMatrix_apply (U : unitaryGroup (Fin n) ℂ)
     (x v : SchurCoordinates (Fin n) ℂ) :

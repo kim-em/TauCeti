@@ -8,28 +8,32 @@ module
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Analysis.Matrix.GramFactorization
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elliptope
 
-The **elliptope** is the set of real positive semidefinite matrices with unit diagonal, also
-called correlation matrices. These are exactly the Gram matrices `X i j = ⟪u i, u j⟫` of
-families of unit vectors. Their entries lie in `[-1, 1]`, so the elliptope is compact.
+The *elliptope* is the set of real positive semidefinite matrices with unit diagonal, also called
+correlation matrices. These are exactly the Gram matrices $`X_{ij} = \langle u_i, u_j \rangle` of
+families of unit vectors. Their entries lie in $`[-1, 1]`, so the elliptope is compact.
 
 ## Main definitions
 
-* `TauCeti.elliptope`: the positive semidefinite real matrices with unit diagonal.
+* {forward}`TauCeti.elliptope`: the positive semidefinite real matrices with unit diagonal.
 
 ## Main results
 
-* `TauCeti.mem_elliptope_iff_exists_eq_gram`: the elliptope consists of the Gram matrices of
-  families of unit vectors.
-* `TauCeti.isClosed_elliptope`, `TauCeti.isCompact_elliptope`: it is closed and compact.
+* {forward}`TauCeti.mem_elliptope_iff_exists_eq_gram`: the elliptope consists of the Gram matrices
+  of families of unit vectors.
+* {forward}`TauCeti.isClosed_elliptope`, {forward}`TauCeti.isCompact_elliptope`: it is closed and
+  compact.
 
 ## References
 
-* M. Laurent and S. Poljak, *On a positive semidefinite relaxation of the cut polytope*, Linear
-  Algebra Appl. **223/224** (1995), 439–461.
+* M. Laurent and S. Poljak, _On a positive semidefinite relaxation of the cut polytope_, Linear
+  Algebra Appl. *223/224* (1995), 439–461.
 -/
 
 public section
@@ -42,9 +46,9 @@ namespace TauCeti
 variable {ι : Type*}
 
 variable (ι) in
-/-- The **elliptope**: the real positive semidefinite matrices with unit diagonal. It is the
+/-- The *elliptope*: the real positive semidefinite matrices with unit diagonal. It is the
 feasible set of the semidefinite relaxation of Max-Cut, and consists of the Gram matrices of
-families of unit vectors (`TauCeti.mem_elliptope_iff_exists_eq_gram`). -/
+families of unit vectors ({forward}`TauCeti.mem_elliptope_iff_exists_eq_gram`). -/
 def elliptope : Set (Matrix ι ι ℝ) :=
   {X | X.PosSemidef ∧ ∀ i, X i i = 1}
 
@@ -64,7 +68,7 @@ theorem isClosed_elliptope : IsClosed (elliptope ι) := by
     isClosed_eq (continuous_id.matrix_elem i i) continuous_const
 
 /-- The elliptope consists of the Gram matrices of families of unit vectors in the Euclidean
-space `EuclideanSpace ℝ ι`. -/
+space {lean}`EuclideanSpace ℝ ι`. -/
 theorem mem_elliptope_iff_exists_eq_gram [Fintype ι] {X : Matrix ι ι ℝ} :
     X ∈ elliptope ι ↔ ∃ u : ι → EuclideanSpace ℝ ι, (∀ i, ‖u i‖ = 1) ∧ X = gram ℝ u := by
   refine ⟨fun ⟨hX, hdiag⟩ ↦ ?_, fun ⟨u, hu, hX⟩ ↦ hX ▸ gram_mem_elliptope hu⟩
@@ -74,7 +78,7 @@ theorem mem_elliptope_iff_exists_eq_gram [Fintype ι] {X : Matrix ι ι ℝ} :
   rw [gram_apply, real_inner_self_eq_norm_sq] at h
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h
 
-/-- The elliptope is compact: it is closed, and its entries lie in `[-1, 1]`. -/
+/-- The elliptope is compact: it is closed, and its entries lie in $`[-1, 1]`. -/
 theorem isCompact_elliptope : IsCompact (elliptope ι) := by
   have hK : IsCompact (Set.pi univ fun _ : ι ↦ Set.pi univ fun _ : ι ↦ Icc (-1 : ℝ) 1) :=
     isCompact_univ_pi fun _ ↦ isCompact_univ_pi fun _ ↦ isCompact_Icc

@@ -6,56 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InverseProblems.Landweber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrepancy stopping of the Landweber iteration
 
-For a bounded operator `K : X →L[𝕜] Y` between Hilbert spaces, a step size `a`, noisy data `yᵟ`
-with noise level `δ` and a factor `γ`, the *discrepancy principle* stops the Landweber iteration
-at the first index `m` whose residual satisfies `‖K R_m yᵟ - yᵟ‖ ≤ γ δ`, where `R_m` is the
-Landweber operator `TauCeti.landweberFilter K a m`.
+For a bounded operator $`K`, a continuous $`\Bbbk`-linear map from $`X` to $`Y`, between Hilbert
+spaces, a step size $`a`, noisy data $`y^\delta` with noise level $`\delta` and a factor $`\gamma`,
+the _discrepancy principle_ stops the Landweber iteration at the first index $`m` whose residual
+satisfies $`\|K R_m y^\delta - y^\delta\| \le \gamma \delta`, where $`R_m` is the Landweber operator
+{name}`TauCeti.landweberFilter` applied to $`K`, $`a` and $`m`.
 
-For `0 < a`, `a ‖K‖² ≤ 1` and `γ > 1` the rule is well defined and regular: whenever
-`‖yᵟ - K x†‖ ≤ δ` with `δ > 0` some index meets the bound, and if `x†` is orthogonal to the kernel
-of `K` the stopped reconstructions `R_{m(δ, yᵟ)} yᵟ` converge to `x†` as `δ → 0`, uniformly over
-the data. The operator need not be compact or injective, and its range need not be dense.
+For $`0 < a`, $`a \|K\|^2 \le 1` and $`\gamma > 1` the rule is well defined and regular: whenever
+$`\|y^\delta - K x^\dagger\| \le \delta` with $`\delta > 0` some index meets the bound, and if
+$`x^\dagger` is orthogonal to the kernel of $`K` the stopped reconstructions
+$`R_{m(\delta, y^\delta)} y^\delta` converge to $`x^\dagger` as $`\delta \to 0`, uniformly over the
+data. The operator need not be compact or injective, and its range need not be dense.
 
-The proof follows Kress. The residual for the exact data `K x†` at index `m` is
-`‖K T^(m+1) x†‖` with `T = I - a K* K`, which tends to `0`, and the residuals for two data differ
-by at most their distance; this gives the existence of a stopping index. The reconstruction
-error splits as `R_m (yᵟ - K x†) - T^(m+1) x†`. At the stopping index the exact residual is at
-most `(γ + 1) δ`, which forces `T^(m+1) x†` to be small, and the failed test at the preceding
-index gives `(γ - 1) δ < ‖K T^m x†‖`, which with the tail form of the energy estimate bounds
-`√(a (m + 1)) δ`, hence the propagated noise.
+The proof follows Kress. The residual for the exact data $`K x^\dagger` at index $`m` is
+$`\|K T^{m+1} x^\dagger\|` with $`T = I - a K^* K`, which tends to $`0`, and the residuals for two
+data differ by at most their distance; this gives the existence of a stopping index. The
+reconstruction error splits as $`R_m (y^\delta - K x^\dagger) - T^{m+1} x^\dagger`. At the stopping
+index the exact residual is at most $`(\gamma + 1) \delta`, which forces $`T^{m+1} x^\dagger` to be
+small, and the failed test at the preceding index gives
+$`(\gamma - 1) \delta < \|K T^m x^\dagger\|`, which with the tail form of the energy estimate bounds
+$`\sqrt{a (m + 1)}\, \delta`, hence the propagated noise.
 
 ## Main definitions
 
-* `TauCeti.landweberDiscrepancyIndex K a γ δ yδ`: the first index `m` with
-  `‖K R_m yᵟ - yᵟ‖ ≤ γ δ`, and `0` when there is none.
+* {forward}`TauCeti.landweberDiscrepancyIndex`, applied to $`K, a, \gamma, \delta, y^\delta`: the
+  first index $`m` with $`\|K R_m y^\delta - y^\delta\| \le \gamma \delta`, and $`0` when there is
+  none.
 
 ## Main results
 
-* `TauCeti.norm_map_landweberFilter_landweberDiscrepancyIndex_sub_le`,
-  `TauCeti.landweberDiscrepancyIndex_le`,
-  `TauCeti.lt_norm_map_landweberFilter_sub_of_lt_landweberDiscrepancyIndex`,
-  `TauCeti.landweberDiscrepancyIndex_eq_zero_iff`: the stopping index meets the bound when some
-  index does, it is the least such index, and it is `0` exactly when the index `0` meets the
+* {forward}`TauCeti.norm_map_landweberFilter_landweberDiscrepancyIndex_sub_le`,
+  {forward}`TauCeti.landweberDiscrepancyIndex_le`,
+  {forward}`TauCeti.lt_norm_map_landweberFilter_sub_of_lt_landweberDiscrepancyIndex`,
+  {forward}`TauCeti.landweberDiscrepancyIndex_eq_zero_iff`: the stopping index meets the bound when
+  some index does, it is the least such index, and it is $`0` exactly when the index $`0` meets the
   bound or no index does.
-* `TauCeti.eventually_norm_map_landweberFilter_sub_lt`: if `‖y - K x‖ < r` for some `x`, then
-  `‖K R_m y - y‖ < r` for all large `m`.
-* `TauCeti.exists_landweber_discrepancy_tendsto`: discrepancy stopping of the Landweber
+* {forward}`TauCeti.eventually_norm_map_landweberFilter_sub_lt`: if $`\|y - K x\| < r` for some
+  $`x`, then $`\|K R_m y - y\| < r` for all large $`m`.
+* {forward}`TauCeti.exists_landweber_discrepancy_tendsto`: discrepancy stopping of the Landweber
   iteration is well defined and regular.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Applied Mathematical Sciences 82, Springer,
-  2014, Theorems 15.28 and 15.29, p. 320 (for compact injective `K` with dense range).
-* H. W. Engl, M. Hanke and A. Neubauer, *Regularization of Inverse Problems*, Mathematics and
+* R. Kress, _Linear Integral Equations_, 3rd ed., Applied Mathematical Sciences 82, Springer,
+  2014, Theorems 15.28 and 15.29, p. 320 (for compact injective $`K` with dense range).
+* H. W. Engl, M. Hanke and A. Neubauer, _Regularization of Inverse Problems_, Mathematics and
   Its Applications 375, Kluwer, 1996, Proposition 6.4, p. 158, and Theorem 6.5, p. 159.
-* The proof is adapted from `exists_landweber_discrepancy_tendsto` and its auxiliary lemmas in
-  `NASC/Regularization/LinearInverseProblems.lean` of B. Braams, `lean-NASC`,
-  <https://github.com/bjbraams/lean-NASC>, stated there over `ℝ` for an injective `K` with dense
-  range and for one family of data.
+* The proof is adapted from
+  {forward (full := TauCeti.exists_landweber_discrepancy_tendsto)}`exists_landweber_discrepancy_tendsto`
+  and its auxiliary lemmas in the file NASC/Regularization/LinearInverseProblems.lean of B. Braams,
+  [lean-NASC](https://github.com/bjbraams/lean-NASC), {url}`https://github.com/bjbraams/lean-NASC`,
+  stated there over $`\mathbb{R}` for an injective $`K` with dense range and for one family of data.
 -/
 
 public section
@@ -69,9 +77,9 @@ variable {𝕜 X Y : Type*} [RCLike 𝕜]
   [NormedAddCommGroup X] [InnerProductSpace 𝕜 X] [CompleteSpace X]
   [NormedAddCommGroup Y] [InnerProductSpace 𝕜 Y] [CompleteSpace Y]
 
-/-- The **discrepancy stopping index** of the Landweber iteration: the first index `m` with
-`‖K R_m yᵟ - yᵟ‖ ≤ γ δ`, where `R_m` is the Landweber operator with step size `a`. It is `0`
-when no index meets the bound. -/
+/-- The *discrepancy stopping index* of the Landweber iteration: the first index $`m` with
+$`\|K R_m y^\delta - y^\delta\| \le \gamma \delta`, where $`R_m` is the Landweber operator with step
+size {lean}`a`. It is $`0` when no index meets the bound. -/
 noncomputable def landweberDiscrepancyIndex (K : X →L[𝕜] Y) (a γ δ : ℝ) (yδ : Y) : ℕ :=
   sInf {m | ‖K (landweberFilter K a m yδ) - yδ‖ ≤ γ * δ}
 
@@ -105,7 +113,7 @@ theorem lt_norm_map_landweberFilter_sub_of_lt_landweberDiscrepancyIndex {a γ δ
     γ * δ < ‖K (landweberFilter K a j yδ) - yδ‖ :=
   lt_of_not_ge fun h ↦ (landweberDiscrepancyIndex_le h).not_gt hj
 
-/-- The stopping index is `0` exactly when the index `0` meets the discrepancy bound or no index
+/-- The stopping index is $`0` exactly when the index $`0` meets the discrepancy bound or no index
 does. -/
 theorem landweberDiscrepancyIndex_eq_zero_iff {a γ δ : ℝ} {yδ : Y} :
     landweberDiscrepancyIndex K a γ δ yδ = 0 ↔
@@ -116,9 +124,9 @@ theorem landweberDiscrepancyIndex_eq_zero_iff {a γ δ : ℝ} {yδ : Y} :
 
 variable (K)
 
-/-- **Existence of a stopping index.** For `0 < a` and `a ‖K‖² ≤ 1`, if the data `y` satisfy
-`‖y - K x‖ < r` for some `x`, then the residuals `‖K R_m y - y‖` of the Landweber iteration are
-below `r` for all large `m`. -/
+/-- *Existence of a stopping index.* For $`0 < a` and $`a \|K\|^2 \le 1`, if the data {lean}`y`
+satisfy {lean}`‖y - K x‖ < r` for some {lean}`x`, then the residuals $`\|K R_m y - y\|` of the
+Landweber iteration are below {lean}`r` for all large $`m`. -/
 theorem eventually_norm_map_landweberFilter_sub_lt {a : ℝ} (ha : 0 < a)
     (haK : a * ‖K‖ ^ 2 ≤ 1) {x : X} {y : Y} {r : ℝ} (hr : ‖y - K x‖ < r) :
     ∀ᶠ m : ℕ in atTop, ‖K (landweberFilter K a m y) - y‖ < r := by
@@ -131,9 +139,9 @@ theorem eventually_norm_map_landweberFilter_sub_lt {a : ℝ} (ha : 0 < a)
   simp only [Function.comp_apply] at hm
   linarith
 
-/-- The noise propagated to the stopping index is small: if `a ‖K‖² ≤ 1` and `c > 0`, then
-`√(a (m + 1)) δ < ε` for all small `δ > 0` and all `m` that are `0` or satisfy
-`c δ < ‖K T^m x‖`, where `T = I - a K* K`. -/
+/-- The noise propagated to the stopping index is small: if $`a \|K\|^2 \le 1` and $`c > 0`, then
+$`\sqrt{a (m + 1)}\, \delta < \varepsilon` for all small $`\delta > 0` and all $`m` that are $`0` or
+satisfy $`c \delta < \|K T^m x\|`, where $`T = I - a K^* K`. -/
 private theorem exists_pos_forall_sqrt_mul_lt {a : ℝ} (haK : a * ‖K‖ ^ 2 ≤ 1) (x : X)
     {c ε : ℝ} (hc : 0 < c) (hε : 0 < ε) :
     ∃ δ₀ > 0, ∀ δ, 0 < δ → δ < δ₀ → ∀ m : ℕ,
@@ -174,10 +182,11 @@ private theorem exists_pos_forall_sqrt_mul_lt {a : ℝ} (haK : a * ‖K‖ ^ 2 �
       exact_mod_cast (by omega : m ≤ 2 * (N + 1))
     nlinarith only [hle, hδ₀, hδ]
 
-/-- **Discrepancy stopping of the Landweber iteration.** Let `0 < a`, `a ‖K‖² ≤ 1`, `γ > 1` and
-let `x†` be orthogonal to the kernel of `K`. For every `δ > 0` and all data `yᵟ` with
-`‖yᵟ - K x†‖ ≤ δ` some index `m` meets the discrepancy bound `‖K R_m yᵟ - yᵟ‖ ≤ γ δ`, and the
-reconstructions at the first such index converge to `x†` as `δ → 0`, uniformly over the data. -/
+/-- *Discrepancy stopping of the Landweber iteration.* Let $`0 < a`, $`a \|K\|^2 \le 1`,
+$`\gamma > 1` and let $`x^\dagger` be orthogonal to the kernel of {lean}`K`. For every $`\delta > 0`
+and all data $`y^\delta` with $`\|y^\delta - K x^\dagger\| \le \delta` some index $`m` meets the
+discrepancy bound $`\|K R_m y^\delta - y^\delta\| \le \gamma \delta`, and the reconstructions at the
+first such index converge to $`x^\dagger` as $`\delta \to 0`, uniformly over the data. -/
 theorem exists_landweber_discrepancy_tendsto {a γ : ℝ} (ha : 0 < a) (haK : a * ‖K‖ ^ 2 ≤ 1)
     (hγ : 1 < γ) {xd : X} (hxd : xd ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ) :
     (∀ δ > 0, ∀ yδ : Y, ‖yδ - K xd‖ ≤ δ →

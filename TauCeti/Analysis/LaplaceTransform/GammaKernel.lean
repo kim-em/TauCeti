@@ -10,53 +10,57 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Unimodality
 import TauCeti.Probability.Distributions.Gamma.Basic
 import TauCeti.Probability.Distributions.Gamma.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gamma kernel
 
-For `k : ℕ` and a real rate `a`, the *Gamma kernel* is `u ↦ u ^ k * exp (-(a * u)) / k !` on
-`(0, ∞)`. If the real point `a` lies in the open half-plane of convergence of the Laplace
-transform `Φ(s) = ∫₀^∞ g(u) e^(-su) du`, the coefficient `(-1) ^ k Φ⁽ᵏ⁾(a) / k !` of `t ^ k` in
-the expansion of `Φ(a - t)` is the integral of `g` against it
-(`TauCeti.hasLaplace_pow_div_factorial_smul_iteratedDeriv` in
-`TauCeti.Analysis.LaplaceTransform.Basic`), which is how it enters Landau's theorem
-(`TauCeti.Analysis.LaplaceTransform.Landau`) and its windowed form. It is written out as this
-expression throughout, not given a name.
-For a positive rate `a` and `u ≥ 0` it is `(a ^ (k + 1))⁻¹` times the probability density
-`gammaPDFReal (k + 1) a u` of the Gamma distribution with shape `k + 1` and rate `a`: this is
-`TauCeti.Probability.gammaPDFReal_nat_div_pow` at shape `k + 1`, and is not restated here.
+For $`k : \mathbb{N}` and a real rate $`a`, the _Gamma kernel_ is $`u \mapsto u^k \exp(-(a u)) / k!`
+on $`(0, \infty)`. If the real point $`a` lies in the open half-plane of convergence of the Laplace
+transform $`\Phi(s) = \int_0^\infty g(u) e^{-su} \, du`, the coefficient
+$`(-1)^k \Phi^{(k)}(a) / k!` of $`t^k` in the expansion of $`\Phi(a - t)` is the integral of $`g`
+against it
+({name (scope := "TauCeti.Analysis.LaplaceTransform.Basic")}`TauCeti.hasLaplace_pow_div_factorial_smul_iteratedDeriv`
+in {module -checked}`TauCeti.Analysis.LaplaceTransform.Basic`), which is how it enters Landau's
+theorem ({module -checked}`TauCeti.Analysis.LaplaceTransform.Landau`) and its windowed form. It is
+written out as this expression throughout, not given a name. For a positive rate $`a` and $`u \ge 0`
+it is $`(a^{k + 1})^{-1}` times the probability density $`\operatorname{gammaPDFReal}(k + 1, a, u)`
+of the Gamma distribution with shape $`k + 1` and rate $`a`: this is
+{name}`TauCeti.Probability.gammaPDFReal_nat_div_pow` at shape $`k + 1`, and is not restated here.
 
 ## Main results
 
-* `TauCeti.integral_pow_mul_exp_neg_mul_div_factorial_Ioi`: for `0 < a` its mass is
-  `(a ^ (k + 1))⁻¹`. The equation is also true at `a = 0`, where the mass is infinite and both
-  sides are `0` by convention.
-* `TauCeti.pow_mul_exp_neg_mul_div_factorial_nonneg`,
-  `TauCeti.pow_mul_exp_neg_mul_div_factorial_le_inv_pow`: on `[0, ∞)` it lies between `0` and,
-  for `0 < a`, `(a ^ k)⁻¹`.
-* `TauCeti.pow_mul_exp_neg_mul_div_factorial_eq_exp_neg_mul_mul`: changing the rate from `a` to
-  `a - b` multiplies the kernel by `exp (b * u)`.
-* `TauCeti.setIntegral_pow_mul_exp_neg_mul_div_factorial_le`: for `0 < a` its mass on any set
-  contained in `(0, ∞)` up to a null set is at most the total mass.
-* `TauCeti.setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le`: a Chernoff bound for
-  its mass off an interval `[U, V]`, with independent tilts for the two tails. Its consequence
-  for the windows `[U, (1 + δ) U]` of the windowed form of Landau's theorem is in
-  `TauCeti.Analysis.LaplaceTransform.Landau`.
-* `TauCeti.pow_mul_exp_neg_mul_div_factorial_le_off_window`: for a suitable degree `k`, the
-  kernel outside `[U, L U]` is bounded by `(a ^ k)⁻¹ * q ^ k`, with `q < 1` depending only on
-  `L`. This controls the off-window contribution against an integrable input without a pointwise
+* {forward}`TauCeti.integral_pow_mul_exp_neg_mul_div_factorial_Ioi`: for $`0 < a` its mass is
+  $`(a^{k + 1})^{-1}`. The equation is also true at $`a = 0`, where the mass is infinite and both
+  sides are $`0` by convention.
+* {forward}`TauCeti.pow_mul_exp_neg_mul_div_factorial_nonneg`,
+  {forward}`TauCeti.pow_mul_exp_neg_mul_div_factorial_le_inv_pow`: on $`[0, \infty)` it lies between
+  $`0` and, for $`0 < a`, $`(a^k)^{-1}`.
+* {forward}`TauCeti.pow_mul_exp_neg_mul_div_factorial_eq_exp_neg_mul_mul`: changing the rate from
+  $`a` to $`a - b` multiplies the kernel by $`\exp (b \cdot u)`.
+* {forward}`TauCeti.setIntegral_pow_mul_exp_neg_mul_div_factorial_le`: for $`0 < a` its mass on any
+  set contained in $`(0, \infty)` up to a null set is at most the total mass.
+* {forward}`TauCeti.setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le`: a Chernoff
+  bound for its mass off an interval $`[U, V]`, with independent tilts for the two tails. Its
+  consequence for the windows $`[U, (1 + \delta) U]` of the windowed form of Landau's theorem is in
+  {module -checked}`TauCeti.Analysis.LaplaceTransform.Landau`.
+* {forward}`TauCeti.pow_mul_exp_neg_mul_div_factorial_le_off_window`: for a suitable degree $`k`,
+  the kernel outside $`[U, L U]` is bounded by $`(a^k)^{-1} \cdot q^k`, with $`q < 1` depending only
+  on $`L`. This controls the off-window contribution against an integrable input without a pointwise
   growth bound on that input.
 
 ## References
 
 * L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet L-functions
-  (<https://github.com/leanprover-community/riemann-hypothesis>) is the source of the mass,
-  basic upper bound, rate shift, and Chernoff estimate off an interval:
-  `Deduction.kernel_integral` for the mass at a positive rate, `Deduction.landau_kernel_max` for
-  the upper bound and shift, and `Deduction.landau_tails_chernoff` for the mass off an interval
-  with one tilt `0 ≤ l < a` for both tails. Two extensions are added here: the mass equation at
-  rate `0`, an equality of Bochner integrals by convention (see its docstring), and the
-  independent tilts of the two tails.
+  ({url}`https://github.com/leanprover-community/riemann-hypothesis`) is the source of the mass,
+  basic upper bound, rate shift, and Chernoff estimate off an interval: the source's kernel-integral
+  lemma for the mass at a positive rate, the source's kernel-maximum lemma for the upper bound and
+  shift, and the source's Chernoff tail lemma for the mass off an interval with one tilt
+  $`0 \le l < a` for both tails. Two extensions are added here: the mass equation at rate $`0`, an
+  equality of Bochner integrals by convention (see its docstring), and the independent tilts of the
+  two tails.
 -/
 
 public section
@@ -66,10 +70,10 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- **Mass of the Gamma kernel.** For `0 < a`, `∫₀^∞ u ^ k e^(-a u) / k ! du = a^(-k-1)`. The
-equation also holds at `a = 0`, but not as a statement about mass: the kernel `u ^ k / k !` has
-infinite mass there, so it is not integrable, and both its Bochner integral and `0⁻¹` are `0` by
-convention. -/
+/-- *Mass of the Gamma kernel.* For $`0 < a`, $`\int_0^\infty u^k e^{-a u} / k! \, du = a^{-k-1}`.
+The equation also holds at $`a = 0`, but not as a statement about mass: the kernel
+{forward_lean}`u ^ k / k !` has infinite mass there, so it is not integrable, and both its Bochner
+integral and $`0^{-1}` are $`0` by convention. -/
 theorem integral_pow_mul_exp_neg_mul_div_factorial_Ioi (k : ℕ) {a : ℝ} (ha : 0 ≤ a) :
     ∫ u in Ioi 0, u ^ k * exp (-(a * u)) / k ! = (a ^ (k + 1))⁻¹ := by
   rcases ha.eq_or_lt with rfl | ha
@@ -78,28 +82,28 @@ theorem integral_pow_mul_exp_neg_mul_div_factorial_Ioi (k : ℕ) {a : ℝ} (ha :
   · rw [integral_div, integral_pow_mul_exp_neg_mul_Ioi k ha,
       div_div_cancel_left₀ (by positivity)]
 
-/-- The Gamma kernel is nonnegative on `[0, ∞)`, at every rate. -/
+/-- The Gamma kernel is nonnegative on $`[0, \infty)`, at every rate. -/
 theorem pow_mul_exp_neg_mul_div_factorial_nonneg (k : ℕ) (a : ℝ) {u : ℝ} (hu : 0 ≤ u) :
     0 ≤ u ^ k * exp (-(a * u)) / k ! := by
   positivity
 
-/-- **Upper bound for the Gamma kernel.** For `0 < a` and `0 ≤ u`,
-`u ^ k * exp (-(a * u)) / k ! ≤ a^(-k)`. -/
+/-- *Upper bound for the Gamma kernel.* For $`0 < a` and $`0 \le u`,
+{lean}`u ^ k * exp (-(a * u)) / k ! ≤ a ^ (-(k : ℤ))`. -/
 theorem pow_mul_exp_neg_mul_div_factorial_le_inv_pow (k : ℕ) {a u : ℝ} (ha : 0 < a)
     (hu : 0 ≤ u) : u ^ k * exp (-(a * u)) / k ! ≤ (a ^ k)⁻¹ := by
   rw [div_le_iff₀ (by positivity), inv_mul_eq_div, ← neg_mul]
   exact pow_mul_exp_neg_mul_le ha hu k
 
-/-- **Shift of the rate.** At all real rates `a` and `b`, the Gamma kernel of rate `a` is
-`exp (-(b * u))` times the kernel of rate `a - b`. -/
+/-- *Shift of the rate.* At all real rates {lean}`a` and {lean}`b`, the Gamma kernel of rate
+{lean}`a` is {lean}`exp (-(b * u))` times the kernel of rate $`a - b`. -/
 theorem pow_mul_exp_neg_mul_div_factorial_eq_exp_neg_mul_mul (k : ℕ) (a b u : ℝ) :
     u ^ k * exp (-(a * u)) / k ! = exp (-(b * u)) * (u ^ k * exp (-((a - b) * u)) / k !) := by
   have h : -(a * u) = -(b * u) + -((a - b) * u) := by ring
   rw [h, exp_add]
   ring
 
-/-- On any set `s` contained in `(0, ∞)` up to a null set, the mass of the Gamma kernel of rate
-`0 < a` is at most its total mass `a^(-k-1)`. -/
+/-- On any set {lean}`s` contained in $`(0, \infty)` up to a null set, the mass of the Gamma kernel
+of rate $`0 < a` is at most its total mass $`a^{-k-1}`. -/
 theorem setIntegral_pow_mul_exp_neg_mul_div_factorial_le (k : ℕ) {a : ℝ} (ha : 0 < a) {s : Set ℝ}
     (hs : s ≤ᵐ[volume] Ioi 0) : ∫ u in s, u ^ k * exp (-(a * u)) / k ! ≤ (a ^ (k + 1))⁻¹ := by
   rw [← integral_pow_mul_exp_neg_mul_div_factorial_Ioi k ha.le]
@@ -108,14 +112,15 @@ theorem setIntegral_pow_mul_exp_neg_mul_div_factorial_le (k : ℕ) {a : ℝ} (ha
       pow_mul_exp_neg_mul_div_factorial_nonneg k a (mem_Ioi.1 hu).le) hs
 
 open ProbabilityTheory in
-/-- **Mass of the Gamma kernel off an interval** (a Chernoff bound). For tilts `0 ≤ l₁ < a` of
-the upper tail and `0 ≤ l₂` of the lower tail, and any reals `U`, `V`, the mass of the kernel of
-rate `a` on `(0, ∞) \ [U, V]` is at most
-`exp (-(l₁ * V)) * (a - l₁)^(-k-1) + exp (l₂ * U) * (a + l₂)^(-k-1)`. The kernel is
-`(a ^ (k + 1))⁻¹` times the density of the Gamma law of shape `k + 1` and rate `a`, and the two
-terms are Mathlib's Chernoff bounds `ProbabilityTheory.measure_ge_le_exp_mul_mgf` at `l₁` and
-`ProbabilityTheory.measure_le_le_exp_mul_mgf` at `-l₂` for that law, whose moment-generating
-function is `TauCeti.Probability.mgf_id_gammaMeasure`. -/
+/-- *Mass of the Gamma kernel off an interval* (a Chernoff bound). For tilts $`0 \le l_1 < a` of the
+upper tail and $`0 \le l_2` of the lower tail, and any reals {lean}`U`, {lean}`V`, the mass of the
+kernel of rate {lean}`a` on {lean}`Ioi (0 : ℝ) \ Icc U V` is at most
+$`\exp (-(l_1 \cdot V)) \cdot (a - l_1)^{-k-1} + \exp (l_2 \cdot U) \cdot (a + l_2)^{-k-1}`. The
+kernel is $`(a^{k + 1})^{-1}` times the density of the Gamma law of shape $`k + 1` and rate
+{lean}`a`, and the two terms are Mathlib's Chernoff bounds
+{name}`ProbabilityTheory.measure_ge_le_exp_mul_mgf` at {lean}`l₁` and
+{name}`ProbabilityTheory.measure_le_le_exp_mul_mgf` at $`-l_2` for that law, whose moment-generating
+function is {name}`TauCeti.Probability.mgf_id_gammaMeasure`. -/
 theorem setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le (k : ℕ) {a l₁ l₂ : ℝ}
     (hl₁ : 0 ≤ l₁) (hla : l₁ < a) (hl₂ : 0 ≤ l₂) (U V : ℝ) :
     ∫ u in Ioi 0 \ Icc U V, u ^ k * exp (-(a * u)) / k ! ≤
@@ -162,10 +167,10 @@ theorem setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le (k : ℕ)
           div_pow, div_pow]
         field_simp
 
-/-- For degree `k = ⌈a √L U⌉`, the Gamma kernel outside `[U, L U]` is bounded by
-`(a ^ k)⁻¹ * q ^ k`, so its ratio to `(a ^ k)⁻¹` decays exponentially in `k`. The factor `q`
-is the larger of the profile values at `1 / √L` and `L^(1/4)`. The lower bound on `U` leaves
-room to round the degree up. -/
+/-- For degree $`k = \lceil a \sqrt{L} U\rceil`, the Gamma kernel outside $`[U, L U]` is bounded by
+$`(a^k)^{-1} \cdot q^k`, so its ratio to $`(a^k)^{-1}` decays exponentially in $`k`. The factor $`q`
+is the larger of the profile values at $`1 / \sqrt{L}` and $`L^{1/4}`. The lower bound on {lean}`U`
+leaves room to round the degree up. -/
 theorem pow_mul_exp_neg_mul_div_factorial_le_off_window {a L U : ℝ} (hL : 1 < L)
     (ha : 1 ≤ a * √L) (hU : (a * √L * (√(√L) - 1))⁻¹ ≤ U) :
     let profile := fun t : ℝ ↦ t * exp (1 - t)

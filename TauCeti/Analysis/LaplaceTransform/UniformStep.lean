@@ -10,21 +10,29 @@ import Mathlib.MeasureTheory.Function.Floor
 import TauCeti.Algebra.Order.Floor.UniformMesh
 import TauCeti.Analysis.SpecialFunctions.Exp.Decay
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace transforms of uniform step functions
 
-For a uniform step function `t ↦ c ⌊t / h⌋₊` of step length `h > 0`:
+For a uniform step function $`t \mapsto c \lfloor t / h\rfloor_+` of step length $`h > 0`:
 
-* the truncated Laplace transform over `[0, N * h]` (`intervalIntegral_floor_div_mul_cexp_neg_mul`,
-  with unweighted `z = 0` specialization `intervalIntegral_floor_div`) and, for bounded `c` and
-  `0 < re z`, the full Laplace transform on `[0, ∞)` (`integral_floor_div_mul_cexp_neg_mul`) factor
-  as the entire single-step integral `∫ u in 0..h, exp (-z * u)` times the power series of `c`
-  evaluated at `exp (-h * z)`;
-* when the power series of `c` has a sum `P` continuous on `closedBall 0 1` agreeing with
-  `∑' n, c n * w ^ n` on `ball 0 1`, `exists_continuousOn_integral_floor_div_mul_cexp_neg_mul`
-  transfers `P` to a continuous extension on `0 ≤ re z` that is holomorphic on `0 < re z` and
-  agrees there with the Laplace transform of `t ↦ c ⌊t / h⌋₊`.
+* the truncated Laplace transform over $`[0, N \cdot h]`
+  ({forward (full := TauCeti.intervalIntegral_floor_div_mul_cexp_neg_mul)}`intervalIntegral_floor_div_mul_cexp_neg_mul`,
+  with unweighted $`z = 0` specialization
+  {forward (full := TauCeti.intervalIntegral_floor_div)}`intervalIntegral_floor_div`) and, for
+  bounded $`c` and $`0 < \operatorname{re} z`, the full Laplace transform on $`[0, \infty)`
+  ({forward (full := TauCeti.integral_floor_div_mul_cexp_neg_mul)}`integral_floor_div_mul_cexp_neg_mul`)
+  factor as the entire single-step integral $`\int_0^h \exp(-z u)\, du` times the power series of
+  $`c` evaluated at $`\exp (-h \cdot z)`;
+* when the power series of $`c` has a sum $`P` continuous on $`\operatorname{closedBall}(0, 1)`
+  agreeing with $`\sum_{n} c(n) w^n` on $`\operatorname{ball}(0, 1)`,
+  {forward (full := TauCeti.exists_continuousOn_integral_floor_div_mul_cexp_neg_mul)}`exists_continuousOn_integral_floor_div_mul_cexp_neg_mul`
+  transfers $`P` to a continuous extension on $`0 \le re z` that is holomorphic on
+  $`0 < \operatorname{re} z` and agrees there with the Laplace transform of
+  $`t \mapsto c \lfloor t / h\rfloor_+`.
 -/
 
 public section
@@ -67,10 +75,11 @@ private theorem intervalIntegral_floor_div_mul_cexp_neg_mul_step (c : ℕ → �
   simp_rw [hexp, intervalIntegral.integral_const_mul]
   ring
 
-/-- **Truncated Laplace transform of a uniform step function.** For `h > 0`, `c : ℕ → ℂ`,
-`N : ℕ`, and `z : ℂ`, the Laplace integral of `t ↦ c ⌊t / h⌋₊` over `[0, N * h]` factors as the
-single-step integral `∫ u in 0..h, exp (-z * u)` times the `N`-th partial sum of the power series
-`∑ c n * exp (-h * z) ^ n`. -/
+/-- *Truncated Laplace transform of a uniform step function.* For $`h > 0`,
+$`c : \mathbb{N} \to \mathbb{C}`, $`N : \mathbb{N}`, and $`z : \mathbb{C}`, the Laplace integral of
+$`t \mapsto c \lfloor t / h\rfloor_+` over $`[0, N \cdot h]` factors as the single-step integral
+$`\int_0^h \exp(-z u)\, du` times the {lean}`N`-th partial sum of the power series
+{lean}`∑' n, c n * Complex.exp (-h * z) ^ n`. -/
 theorem intervalIntegral_floor_div_mul_cexp_neg_mul (c : ℕ → ℂ) {h : ℝ} (hh : 0 < h)
     (N : ℕ) (z : ℂ) :
     ∫ t in (0 : ℝ)..((N : ℝ) * h), c ⌊t / h⌋₊ * cexp (-z * t) =
@@ -83,16 +92,17 @@ theorem intervalIntegral_floor_div_mul_cexp_neg_mul (c : ℕ → ℂ) {h : ℝ} 
   rw [← hsum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun n _ ↦ intervalIntegral_floor_div_mul_cexp_neg_mul_step c hh n z
 
-/-- **Unweighted truncated integral of a uniform step function.** Specializing
-`intervalIntegral_floor_div_mul_cexp_neg_mul` to `z = 0` yields
-`∫ t in 0..(N * h), c ⌊t / h⌋₊ = h * ∑ n ∈ range N, c n`. -/
+/-- *Unweighted truncated integral of a uniform step function.* Specializing
+{name}`intervalIntegral_floor_div_mul_cexp_neg_mul` to $`z = 0` yields
+{lean}`∫ t in (0 : ℝ)..(N * h), c ⌊t / h⌋₊ = h * ∑ n ∈ Finset.range N, c n`. -/
 theorem intervalIntegral_floor_div (c : ℕ → ℂ) {h : ℝ} (hh : 0 < h) (N : ℕ) :
     ∫ t in (0 : ℝ)..((N : ℝ) * h), c ⌊t / h⌋₊ = (h : ℂ) * ∑ n ∈ Finset.range N, c n := by
   simpa [Complex.real_smul] using intervalIntegral_floor_div_mul_cexp_neg_mul c hh N 0
 
-/-- **Laplace transform of a bounded uniform step function.** For `h > 0`, a bounded sequence
-`c : ℕ → ℂ`, and `0 < re z`, the Laplace transform of `t ↦ c ⌊t / h⌋₊` on `[0, ∞)` factors as
-`(∫ u in 0..h, exp (-z * u)) * ∑' n, c n * exp (-h * z) ^ n`. -/
+/-- *Laplace transform of a bounded uniform step function.* For $`h > 0`, a bounded sequence
+$`c : \mathbb{N} \to \mathbb{C}`, and $`0 < \operatorname{re} z`, the Laplace transform of
+$`t \mapsto c \lfloor t / h\rfloor_+` on $`[0, \infty)` factors as
+{lean}`(∫ u in (0 : ℝ)..h, Complex.exp (-z * u)) * ∑' n, c n * Complex.exp (-h * z) ^ n`. -/
 theorem integral_floor_div_mul_cexp_neg_mul {c : ℕ → ℂ} {M : ℝ} (hbound : ∀ n, ‖c n‖ ≤ M)
     {h : ℝ} (hh : 0 < h) {z : ℂ} (hz : 0 < z.re) :
     ∫ t in Ici (0 : ℝ), c ⌊t / h⌋₊ * cexp (-z * t) =
@@ -114,11 +124,12 @@ theorem integral_floor_div_mul_cexp_neg_mul {c : ℕ → ℂ} {M : ℝ} (hbound 
     exact hsumm.hasSum.tendsto_sum_nat.const_mul _
   exact tendsto_nhds_unique hlim1 hlim2
 
-/-- **Half-plane transfer of a disc-algebra power series via a uniform step function.** For
-`h > 0`, a bounded sequence `c : ℕ → ℂ`, and a function `P : ℂ → ℂ` continuous on `closedBall 0 1`
-with power series `∑' n, c n * w ^ n = P w` on `ball 0 1`, the Laplace transform
-`z ↦ ∫ t in Ici 0, c ⌊t / h⌋₊ * exp (-z * t)` extends continuously to `0 ≤ re z` and
-holomorphically to `0 < re z`. -/
+/-- *Half-plane transfer of a disc-algebra power series via a uniform step function.* For $`h > 0`,
+a bounded sequence $`c : \mathbb{N} \to \mathbb{C}`, and a function $`P : \mathbb{C} \to \mathbb{C}`
+continuous on {lean}`closedBall 0 1` with power series $`\sum_n c(n) w^n = P(w)` on
+{lean}`ball 0 1`, the Laplace transform
+{lean}`fun z : ℂ ↦ ∫ t in Ici (0 : ℝ), c ⌊t / h⌋₊ * Complex.exp (-z * t)` extends continuously to
+$`0 \le re z` and holomorphically to $`0 < \operatorname{re} z`. -/
 theorem exists_continuousOn_integral_floor_div_mul_cexp_neg_mul
     {c : ℕ → ℂ} {M : ℝ} (hbound : ∀ n, ‖c n‖ ≤ M) {h : ℝ} (hh : 0 < h) {P : ℂ → ℂ}
     (hP_cont : ContinuousOn P (closedBall 0 1))

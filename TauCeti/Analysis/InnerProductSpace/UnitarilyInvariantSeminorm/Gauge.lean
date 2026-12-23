@@ -14,14 +14,16 @@ set_option doc.verso true
 /-!
 # The gauge representation of unitarily invariant seminorms
 
-With $`p = \min(\dim E, \dim F)`, the gauge $`g = \operatorname{gauge}(N)` of a unitarily invariant seminorm $`N` on
-{lean}`E →ₗ[𝕜] F` sends $`x : \operatorname{Fin}(p) \to \mathbb{R}` to $`N(\sum_i x_i\, w_i \otimes v_i)` for any orthonormal families $`(v_i)` in
-$`E` and $`(w_i)` in $`F`; the choice of the families does not matter because diagonal sums with the
-same coefficients lie in one two-sided unitary orbit. Permuting the coordinates of $`x` or changing
-their signs permutes the vectors or changes their signs, so $`g` is a symmetric gauge: a seminorm on
-$`p`-tuples invariant under permuting coordinates and changing their signs. The singular value
-decomposition of $`A` then reads $`N A = g (\sigma_0(A), \ldots, \sigma_{p-1}(A))`, the *gauge
-representation* of von Neumann and Mirsky.
+With $`p = \min(\dim E, \dim F)`, the gauge $`g = \operatorname{gauge}(N)` of a unitarily invariant
+seminorm $`N` on the $`\Bbbk`-linear maps from $`E` to $`F` sends
+$`x : \operatorname{Fin}(p) \to \mathbb{R}` to $`N(\sum_i x_i\, w_i \otimes v_i)` for any
+orthonormal families $`(v_i)` in $`E` and $`(w_i)` in $`F`; the choice of the families does not
+matter because diagonal sums with the same coefficients lie in one two-sided unitary orbit.
+Permuting the coordinates of $`x` or changing their signs permutes the vectors or changes their
+signs, so $`g` is a symmetric gauge: a seminorm on $`p`-tuples invariant under permuting coordinates
+and changing their signs. The singular value decomposition of $`A` then reads
+$`N A = g (\sigma_0(A), \ldots, \sigma_{p-1}(A))`, the *gauge representation* of von Neumann and
+Mirsky.
 
 Conversely, every symmetric gauge $`g` on $`p`-tuples defines the unitarily invariant seminorm
 $`A \mapsto g (\sigma_0(A), \ldots, \sigma_{p-1}(A))`, whose subadditivity is the weak majorization
@@ -84,9 +86,10 @@ private theorem orthonormal_stdFamilyRight : Orthonormal 𝕜 (stdFamilyRight �
   (stdOrthonormalBasis 𝕜 F).orthonormal.comp _ (Fin.castLE_injective _)
 
 /-- The *symmetric gauge* of a unitarily invariant seminorm {lean}`N` on {lean}`E →ₗ[𝕜] F`: with
-$`p = \min(\dim E, \dim F)`, its value at $`x : \operatorname{Fin}(p) \to \mathbb{R}` is $`N(\sum_i x_i\, w_i \otimes v_i)` for orthonormal
-families $`(v_i)` in {lean}`E` and $`(w_i)` in {lean}`F`, which does not depend on the choice of the
-families ({forward}`TauCeti.UnitarilyInvariantSeminorm.gauge_apply`). It is a symmetric gauge
+$`p = \min(\dim E, \dim F)`, its value at $`x : \operatorname{Fin}(p) \to \mathbb{R}` is
+$`N(\sum_i x_i\, w_i \otimes v_i)` for orthonormal families $`(v_i)` in {lean}`E` and $`(w_i)` in
+{lean}`F`, which does not depend on the choice of the families
+({forward}`TauCeti.UnitarilyInvariantSeminorm.gauge_apply`). It is a symmetric gauge
 ({forward}`TauCeti.UnitarilyInvariantSeminorm.isSymmetricGauge_gauge`), and $`N(A)` is its value at
 the singular values of $`A`
 ({forward}`TauCeti.UnitarilyInvariantSeminorm.map_eq_gauge_singularValues`). -/
@@ -111,8 +114,8 @@ private theorem gauge_eq_diagonalSum (N : UnitarilyInvariantSeminorm 𝕜 E F)
     orthonormal_stdFamilyLeft hv orthonormal_stdFamilyRight hw x).symm
 
 /-- The gauge of {lean}`N` evaluated through arbitrary orthonormal families: with
-$`p = \min(\dim E, \dim F)`, $`\operatorname{gauge}(N)(x) = N(\sum_i x_i\, w_i \otimes v_i)` for all orthonormal families
-$`(v_i)_{i < p}` in {lean}`E` and $`(w_i)_{i < p}` in {lean}`F`. -/
+$`p = \min(\dim E, \dim F)`, $`\operatorname{gauge}(N)(x) = N(\sum_i x_i\, w_i \otimes v_i)` for all
+orthonormal families $`(v_i)_{i < p}` in {lean}`E` and $`(w_i)_{i < p}` in {lean}`F`. -/
 theorem gauge_apply (N : UnitarilyInvariantSeminorm 𝕜 E F)
     {v : Fin (min (finrank 𝕜 E) (finrank 𝕜 F)) → E}
     {w : Fin (min (finrank 𝕜 E) (finrank 𝕜 F)) → F} (hv : Orthonormal 𝕜 v)
@@ -140,7 +143,8 @@ theorem isSymmetricGauge_gauge (N : UnitarilyInvariantSeminorm 𝕜 E F) :
 
 /-- *Gauge representation.* Every unitarily invariant seminorm {lean}`N` on {lean}`E →ₗ[𝕜] F` is a
 symmetric gauge of the singular values: $`N A = g (\sigma_0(A), \ldots, \sigma_{p-1}(A))` with
-$`p = \min(\dim E, \dim F)` and $`g = \operatorname{gauge}(N)`. For square operators $`p = \dim E`. -/
+$`p = \min(\dim E, \dim F)` and $`g = \operatorname{gauge}(N)`. For square operators $`p = \dim E`.
+-/
 theorem map_eq_gauge_singularValues (N : UnitarilyInvariantSeminorm 𝕜 E F) (A : E →ₗ[𝕜] F) :
     N A = N.gauge fun i ↦ A.singularValues i := by
   obtain ⟨v, w, hv, hw, hA⟩ := A.exists_orthonormal_eq_sum_singularValues_smul_rankOne
@@ -200,8 +204,9 @@ theorem ofIsSymmetricGauge_gauge (N : UnitarilyInvariantSeminorm 𝕜 E F) :
     ofIsSymmetricGauge N.gauge N.isSymmetricGauge_gauge = N :=
   ext fun A ↦ (N.map_eq_gauge_singularValues A).symm
 
-/-- With $`p = \min(\dim E, \dim F)`, the diagonal sum $`\sum_i y_i\, w_i \otimes v_i` over the standard orthonormal
-families has the singular values {lean}`y` when {lean}`y` is nonincreasing and nonnegative. -/
+/-- With $`p = \min(\dim E, \dim F)`, the diagonal sum $`\sum_i y_i\, w_i \otimes v_i` over the
+standard orthonormal families has the singular values {lean}`y` when {lean}`y` is nonincreasing and
+nonnegative. -/
 private theorem singularValues_diagonalSum_stdFamily
     {y : Fin (min (finrank 𝕜 E) (finrank 𝕜 F)) → ℝ} (hy : Antitone y) (hy0 : 0 ≤ y)
     (i : Fin (min (finrank 𝕜 E) (finrank 𝕜 F))) :
@@ -252,8 +257,8 @@ private theorem singularValues_diagonalSum_stdFamily
 /-- A symmetric gauge is recovered from its unitarily invariant seminorm: with
 $`p = \min(\dim E, \dim F)`, the gauge of $`A \mapsto g (\sigma_0(A), \ldots, \sigma_{p-1}(A))` is
 {lean}`g`. Together with {name}`TauCeti.UnitarilyInvariantSeminorm.ofIsSymmetricGauge_gauge`, this
-makes $`N \mapsto \operatorname{gauge}(N)` a bijection between unitarily invariant seminorms on {lean}`E →ₗ[𝕜] F` and
-symmetric gauges on $`p`-tuples. -/
+makes $`N \mapsto \operatorname{gauge}(N)` a bijection between unitarily invariant seminorms on
+{lean}`E →ₗ[𝕜] F` and symmetric gauges on $`p`-tuples. -/
 @[simp]
 theorem gauge_ofIsSymmetricGauge (g : Seminorm ℝ (Fin (min (finrank 𝕜 E) (finrank 𝕜 F)) → ℝ))
     (hg : g.IsSymmetricGauge) :

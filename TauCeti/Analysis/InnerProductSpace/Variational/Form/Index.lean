@@ -8,45 +8,51 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Variational.Form.Operator
 public import TauCeti.LinearAlgebra.BilinearForm.NegativeIndex
 import TauCeti.Analysis.InnerProductSpace.Variational.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a form coercive after a shift
 
-Let `J : V → H` be compact with dense range and `Q` a symmetric bounded form on `V` with
-`B = Q + c ⟪J·, J·⟫` coercive, so that `Q` is represented by the self-adjoint operator
-`A = IsCoercive.formOperator` with a Hilbert basis of eigenvectors. Only finitely many of its
-eigenvalues are negative. This file proves the **index statement**
-(`IsCoercive.exists_hilbertBasis_formOperator_negativeIndex_eq_card`): the largest dimension of a
-subspace of `V` on which `Q` is negative definite is the number of negative eigenvalues of `A`,
-counted with multiplicity, and it is attained on the span of the corresponding eigenfunctions.
+Let $`J : V \to H` be compact with dense range and $`Q` a symmetric bounded form on $`V` with
+$`B = Q + c \langle J\cdot, J\cdot\rangle` coercive, so that $`Q` is represented by the self-adjoint
+operator $`A` = {name}`IsCoercive.formOperator` with a Hilbert basis of eigenvectors. Only finitely
+many of its eigenvalues are negative. This file proves the *index statement*
+({forward}`IsCoercive.exists_hilbertBasis_formOperator_negativeIndex_eq_card`): the largest
+dimension of a subspace of $`V` on which $`Q` is negative definite is the number of negative
+eigenvalues of $`A`, counted with multiplicity, and it is attained on the span of the corresponding
+eigenfunctions.
 
-For the form of the normal Jacobi operator on `V = W¹,²₀(D)` this is the Morse index of a
-minimal submanifold on a domain `D`: the number of negative Dirichlet eigenvalues of its Jacobi
+For the form of the normal Jacobi operator on $`V = W^{1,2}_0(D)` this is the Morse index of a
+minimal submanifold on a domain $`D`: the number of negative Dirichlet eigenvalues of its Jacobi
 operator.
 
 The index bound for an arbitrary supplied Hilbert basis is
-`TauCeti.negativeIndex_eq_card_of_hilbertBasis`. Its algebraic form requires a symmetric
-nonnegative shifted form `B = Q + c ⟪J·, J·⟫`, a Hilbert basis `J uₓ` diagonalizing `Q`, and
-finitely many negative modes.
+{forward}`TauCeti.negativeIndex_eq_card_of_hilbertBasis`. Its algebraic form requires a symmetric
+nonnegative shifted form $`B = Q + c \langle J\cdot, J\cdot\rangle`, a Hilbert basis $`J u_x`
+diagonalizing $`Q`, and finitely many negative modes.
 
 ## The argument
 
-Let `(J uₓ)` be the Hilbert basis of eigenvectors, `B uₓ v = κₓ ⟪J uₓ, J v⟫`, with eigenvalues
-`μₓ = κₓ - c` of `A`.
+Let $`(J u_x)` be the Hilbert basis of eigenvectors,
+$`B(u_x, v) = \kappa_x \langle J u_x, J v\rangle`, with eigenvalues $`\mu_x = \kappa_x - c` of $`A`.
 
-* On the span of the `uₓ` with `μₓ < 0`, `Q(∑ aₓ uₓ, ∑ aₓ uₓ) = ∑ μₓ aₓ²`, which is negative for
-  nonzero coefficients.
-* **Bessel's inequality for `B`**: `∑_{x ∈ G} κₓ ⟪J uₓ, J w⟫² ≤ B(w, w)` for every finite `G`,
-  from `0 ≤ B(w - z, w - z)` with `z = ∑_{x ∈ G} ⟪J uₓ, J w⟫ uₓ`
-  (`TauCeti.sum_mul_inner_sq_le_apply_self`). With Parseval's identity it gives
-  `Q(w, w) ≥ 0` whenever `J w` is orthogonal to the eigenvectors with negative eigenvalue.
-* A subspace of larger dimension contains such a nonzero `w`, since only finitely many linear
+* On the span of the $`u_x` with $`\mu_x < 0`,
+  $`Q\left(\sum a_x u_x, \sum a_x u_x\right) = \sum \mu_x a_x^2`, which is negative for nonzero
+  coefficients.
+* *Bessel's inequality for $`B`*: $`\sum_{x \in G} \kappa_x \langle J u_x, J w\rangle^2 \le B(w, w)`
+  for every finite $`G`, from $`0 \le B(w - z, w - z)` with
+  $`z = \sum_{x \in G} \langle J u_x, J w\rangle u_x`
+  ({name}`TauCeti.sum_mul_inner_sq_le_apply_self`). With Parseval's identity it gives
+  $`Q(w, w) \ge 0` whenever $`J w` is orthogonal to the eigenvectors with negative eigenvalue.
+* A subspace of larger dimension contains such a nonzero $`w`, since only finitely many linear
   conditions are imposed.
 
 ## References
 
-* R. Courant and D. Hilbert, *Methods of Mathematical Physics*, Vol. I, Chapter VI, §1.
-* T. H. Colding and W. P. Minicozzi II, *A Course in Minimal Surfaces*, Chapter 1, §8.
+* R. Courant and D. Hilbert, _Methods of Mathematical Physics_, Vol. I, Chapter VI, §1.
+* T. H. Colding and W. P. Minicozzi II, _A Course in Minimal Surfaces_, Chapter 1, §8.
 -/
 
 public section
@@ -62,9 +68,10 @@ variable {V H : Type*} [AddCommGroup V] [Module ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {B Q : V →ₗ[ℝ] V →ₗ[ℝ] ℝ} {J : V →ₗ[ℝ] H} {c : ℝ}
 
-/-- **`Q` is nonnegative off the negative eigenvectors.** Suppose `B` is symmetric and
-nonnegative, with `B = Q + c ⟪J·, J·⟫`. If `J w` is orthogonal to the basis eigenvectors with
-`κₓ < c`, that is with negative eigenvalue `κₓ - c` for `Q`, then `Q(w, w) ≥ 0`. -/
+/-- *{lean}`Q` is nonnegative off the negative eigenvectors.* Suppose {lean}`B` is symmetric and
+nonnegative, with $`B = Q + c \langle J\cdot, J\cdot\rangle`. If {lean}`J w` is orthogonal to the
+basis eigenvectors with $`\kappa_x < c`, that is with negative eigenvalue $`\kappa_x - c` for
+{lean}`Q`, then $`Q(w, w) \ge 0`. -/
 theorem apply_self_nonneg_of_forall_inner_eq_zero (hnonneg : ∀ v, 0 ≤ B v v)
     (hBQ : ∀ u v, B u v = Q u v + c * ⟪J u, J v⟫_ℝ) (hsymmB : ∀ u v, B u v = B v u)
     {ι : Type*} (b : HilbertBasis ι ℝ H) {κ : ι → ℝ} {u : ι → V}
@@ -77,11 +84,12 @@ theorem apply_self_nonneg_of_forall_inner_eq_zero (hnonneg : ∀ v, 0 ≤ B v v)
   exact sub_nonneg.2 (mul_norm_sq_le_re_apply_self_of_forall_inner_eq_zero (B := B)
     (fun v w ↦ by rw [star_trivial]; exact hsymmB v w) hnonneg b hJu heq hw)
 
-/-- **The index bound for a given eigenbasis.** Suppose `B = Q + c ⟪J·, J·⟫` is symmetric and
-nonnegative and `J uᵢ` is a Hilbert basis diagonalizing `Q` with eigenvalues `μᵢ`. If only finitely
-many eigenvalues are negative, `LinearMap.BilinForm.negativeIndex Q` is their number. Their
-eigenvectors span a negative definite space of that dimension, and every negative definite
-subspace is finite dimensional with dimension at most that number. -/
+/-- *The index bound for a given eigenbasis.* Suppose $`B = Q + c \langle J\cdot, J\cdot\rangle` is
+symmetric and nonnegative and $`J u_i` is a Hilbert basis diagonalizing {lean}`Q` with eigenvalues
+$`\mu_i`. If only finitely many eigenvalues are negative,
+{lean}`LinearMap.BilinForm.negativeIndex Q` is their number. Their eigenvectors span a negative
+definite space of that dimension, and every negative definite subspace is finite dimensional with
+dimension at most that number. -/
 theorem negativeIndex_eq_card_of_hilbertBasis (hnonneg : ∀ v, 0 ≤ B v v)
     (hBQ : ∀ u v, B u v = Q u v + c * ⟪J u, J v⟫_ℝ) (hsymmB : ∀ u v, B u v = B v u)
     {ι : Type*} (b : HilbertBasis ι ℝ H) {μ : ι → ℝ} {u : ι → V}
@@ -144,17 +152,18 @@ variable {V H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace V] [CompleteSpace H]
   {B Q : V →L[ℝ] V →L[ℝ] ℝ} {J : V →L[ℝ] H} {c : ℝ}
 
-/-- **The index statement.** Let `J` be compact with dense range, `Q` symmetric and
-`B = Q + c ⟪J·, J·⟫` coercive. Then `H` has a Hilbert basis of eigenvectors `J uₓ` of the form
-operator, with eigenvalues `μₓ`, only finitely many of them negative, such that:
+/-- *The index statement.* Let {lean}`J` be compact with dense range, {lean}`Q` symmetric and
+$`B = Q + c \langle J\cdot, J\cdot\rangle` coercive. Then {lean}`H` has a Hilbert basis of
+eigenvectors $`J u_x` of the form operator, with eigenvalues $`\mu_x`, only finitely many of them
+negative, such that:
 
-* `Q` is negative definite on the span of the `uₓ` with `μₓ < 0`, which has dimension the number
-  of negative eigenvalues counted with multiplicity;
-* every subspace of `V` on which `Q` is negative definite is finite-dimensional, of dimension at
-  most that number.
+* {lean}`Q` is negative definite on the span of the $`u_x` with $`\mu_x < 0`, which has dimension
+  the number of negative eigenvalues counted with multiplicity;
+* every subspace of {lean}`V` on which {lean}`Q` is negative definite is finite-dimensional, of
+  dimension at most that number.
 
-So `LinearMap.BilinForm.negativeIndex Q.toLinearMap₁₂`, the largest dimension of a subspace on
-which `Q` is negative definite, is the number of negative eigenvalues of the form operator. -/
+So {lean}`LinearMap.BilinForm.negativeIndex Q.toLinearMap₁₂`, the largest dimension of a subspace on
+which {lean}`Q` is negative definite, is the number of negative eigenvalues of the form operator. -/
 theorem exists_hilbertBasis_formOperator_negativeIndex_eq_card (hB : IsCoercive B)
     (hJc : IsCompactOperator J) (hJ : DenseRange J)
     (hBQ : ∀ u v, B u v = Q u v + c * ⟪J u, J v⟫_ℝ) (hsymm : ∀ u v, Q u v = Q v u) :

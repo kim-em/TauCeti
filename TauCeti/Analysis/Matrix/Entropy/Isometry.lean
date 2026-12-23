@@ -12,39 +12,43 @@ import TauCeti.LinearAlgebra.Matrix.MulVec.Kernel
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric invariance and additivity of the relative entropy
 
-For an isometry `V` (a rectangular matrix with `Vᴴ * V = 1`) the relative entropy and the
-von Neumann entropy are invariant under the conjugation `X ↦ V * X * Vᴴ`, and on Kronecker
+For an isometry $`V` (a rectangular matrix with $`V^\dagger V = 1`) the relative entropy and the
+von Neumann entropy are invariant under the conjugation $`X \mapsto V X V^\dagger`, and on Kronecker
 products the relative entropy is additive, with the trace of the other factor as weight.
 
 The isometric invariance holds for arbitrary square matrices, with no Hermitian or positivity
-hypothesis: conjugation by `V` preserves the support condition (the kernel inclusion) in both
-directions, it commutes with the functional calculus of `log` and `negMulLog` since both vanish at
-`0` (`Matrix.cfc_mul_mul_conjTranspose`), and the trace is cyclic. The kernel criteria
-`Matrix.ker_mulVecLin_mul_mul_conjTranspose_le_iff` and `Matrix.ker_mulVecLin_diagonal_le_iff`
-are general linear algebra (`TauCeti.LinearAlgebra.Matrix.MulVec.Kernel`).
+hypothesis: conjugation by $`V` preserves the support condition (the kernel inclusion) in both
+directions, it commutes with the functional calculus of $`\log` and {name}`Real.negMulLog` since
+both vanish at $`0` ({name}`Matrix.cfc_mul_mul_conjTranspose`), and the trace is cyclic. The kernel
+criteria {name}`Matrix.ker_mulVecLin_mul_mul_conjTranspose_le_iff` and
+{name}`Matrix.ker_mulVecLin_diagonal_le_iff` are general linear algebra
+({module}`TauCeti.LinearAlgebra.Matrix.MulVec.Kernel`).
 
-The Kronecker formula is reduced, by conjugating with the eigenvector unitaries of `σ₁` and `σ₂`,
-to diagonal references, where the support condition splits column by column and
-`log (a b) = log a + log b` on the support. The value `⊤` and vanishing factors are included, with
-the `EReal` convention `0 · ⊤ = 0`.
+The Kronecker formula is reduced, by conjugating with the eigenvector unitaries of $`\sigma_1` and
+$`\sigma_2`, to diagonal references, where the support condition splits column by column and
+$`\log(a(b)) = \log a + \log b` on the support. The value $`\top` and vanishing factors are
+included, with the {name}`EReal` convention $`0 \cdot \top = 0`.
 
 ## Main results
 
-* `Matrix.relativeEntropy_mul_mul_conjTranspose`, `Matrix.vonNeumannEntropy_mul_mul_conjTranspose`
-  — invariance under an isometric conjugation; `Matrix.relativeEntropy_conj_isometry` combines
-  them;
-* `Matrix.IsHermitian.vonNeumannEntropy_kronecker` —
-  `S(ρ₁ ⊗ ρ₂) = Tr ρ₂ · S(ρ₁) + Tr ρ₁ · S(ρ₂)`;
-* `Matrix.relativeEntropy_kronecker` —
-  `D(ρ₁ ⊗ ρ₂ ‖ σ₁ ⊗ σ₂) = Tr ρ₂ · D(ρ₁ ‖ σ₁) + Tr ρ₁ · D(ρ₂ ‖ σ₂)`.
+* {forward}`Matrix.relativeEntropy_mul_mul_conjTranspose`,
+  {forward}`Matrix.vonNeumannEntropy_mul_mul_conjTranspose` — invariance under an isometric
+  conjugation; {forward}`Matrix.relativeEntropy_conj_isometry` combines them;
+* {forward}`Matrix.IsHermitian.vonNeumannEntropy_kronecker` —
+  $`S(\rho_1 \otimes \rho_2) = \operatorname{Tr} \rho_2 \cdot S(\rho_1) + \operatorname{Tr} \rho_1 \cdot S(\rho_2)`;
+* {forward}`Matrix.relativeEntropy_kronecker` —
+  $`D(\rho_1 \otimes \rho_2 \| \sigma_1 \otimes \sigma_2) = \operatorname{Tr} \rho_2 \cdot D(\rho_1 \| \sigma_1) + \operatorname{Tr} \rho_1 \cdot D(\rho_2 \| \sigma_2)`.
 
 ## References
 
-* J. Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018,
+* J. Watrous, _The Theory of Quantum Information_, Cambridge University Press, 2018,
   Propositions 5.19 and 5.21 (isometric invariance and additivity of quantum relative entropy).
 -/
 
@@ -57,8 +61,9 @@ namespace Matrix
 variable {𝕜 : Type*} [RCLike 𝕜] {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
   [DecidableEq κ]
 
-/-- **Isometric invariance of the relative entropy.** For `V` with `Vᴴ * V = 1`,
-`D(V ρ Vᴴ ‖ V σ Vᴴ) = D(ρ ‖ σ)` for all square `ρ`, `σ`, including the value `⊤`. -/
+/-- *Isometric invariance of the relative entropy.* For {lean}`V` with {lean}`Vᴴ * V = 1`,
+$`D(V \rho V^\dagger \| V \sigma V^\dagger) = D(\rho \| \sigma)` for all square {lean}`ρ`,
+{lean}`σ`, including the value $`\top`. -/
 theorem relativeEntropy_mul_mul_conjTranspose {V : Matrix κ ι 𝕜} (hV : Vᴴ * V = 1)
     (ρ σ : Matrix ι ι 𝕜) :
     relativeEntropy (V * ρ * Vᴴ) (V * σ * Vᴴ) = relativeEntropy ρ σ := by
@@ -74,24 +79,25 @@ theorem relativeEntropy_mul_mul_conjTranspose {V : Matrix κ ι 𝕜} (hV : Vᴴ
   · rw [relativeEntropy_of_not_ker_le h, relativeEntropy_of_not_ker_le
       (mt (ker_mulVecLin_mul_mul_conjTranspose_le_iff hV).1 h)]
 
-/-- **Isometric invariance of the von Neumann entropy.** For `V` with `Vᴴ * V = 1`,
-`S(V ρ Vᴴ) = S(ρ)` for every square `ρ`. -/
+/-- *Isometric invariance of the von Neumann entropy.* For {lean}`V` with {lean}`Vᴴ * V = 1`,
+$`S(V \rho V^\dagger) = S(\rho)` for every square {lean}`ρ`. -/
 theorem vonNeumannEntropy_mul_mul_conjTranspose {V : Matrix κ ι 𝕜} (hV : Vᴴ * V = 1)
     (ρ : Matrix ι ι 𝕜) : (V * ρ * Vᴴ).vonNeumannEntropy = ρ.vonNeumannEntropy := by
   rw [vonNeumannEntropy_def, vonNeumannEntropy_def,
     cfc_mul_mul_conjTranspose hV Real.negMulLog_zero, trace_mul_mul_of_mul_eq_one hV]
 
-/-- **Isometric invariance** of the relative entropy and of the von Neumann entropy: for `V` with
-`Vᴴ * V = 1`, `D(V ρ Vᴴ ‖ V σ Vᴴ) = D(ρ ‖ σ)` and `S(V ρ Vᴴ) = S(ρ)`. -/
+/-- *Isometric invariance* of the relative entropy and of the von Neumann entropy: for {lean}`V`
+with {lean}`Vᴴ * V = 1`, $`D(V \rho V^\dagger \| V \sigma V^\dagger) = D(\rho \| \sigma)` and
+$`S(V \rho V^\dagger) = S(\rho)`. -/
 theorem relativeEntropy_conj_isometry {V : Matrix κ ι 𝕜} (hV : Vᴴ * V = 1)
     (ρ σ : Matrix ι ι 𝕜) :
     relativeEntropy (V * ρ * Vᴴ) (V * σ * Vᴴ) = relativeEntropy ρ σ ∧
       vonNeumannEntropy (V * ρ * Vᴴ) = vonNeumannEntropy ρ :=
   ⟨relativeEntropy_mul_mul_conjTranspose hV ρ σ, vonNeumannEntropy_mul_mul_conjTranspose hV ρ⟩
 
-/-- **The von Neumann entropy of a Kronecker product** of Hermitian matrices:
-`S(ρ₁ ⊗ ρ₂) = Tr ρ₂ · S(ρ₁) + Tr ρ₁ · S(ρ₂)`. For density matrices this is the additivity of the
-entropy on product states. -/
+/-- *The von Neumann entropy of a Kronecker product* of Hermitian matrices:
+$`S(\rho_1 \otimes \rho_2) = \operatorname{Tr} \rho_2 \cdot S(\rho_1) + \operatorname{Tr} \rho_1 \cdot S(\rho_2)`.
+For density matrices this is the additivity of the entropy on product states. -/
 theorem IsHermitian.vonNeumannEntropy_kronecker {ρ₁ : Matrix ι ι 𝕜} {ρ₂ : Matrix κ κ 𝕜}
     (h₁ : ρ₁.IsHermitian) (h₂ : ρ₂.IsHermitian) :
     (ρ₁ ⊗ₖ ρ₂).vonNeumannEntropy =
@@ -114,14 +120,14 @@ theorem IsHermitian.vonNeumannEntropy_kronecker {ρ₁ : Matrix ι ι 𝕜} {ρ�
     Finset.sum_mul_sum]
   exact congrArg (· + _) Finset.sum_comm
 
-/-- A nonnegative multiple of a relative entropy is never `⊥`. -/
+/-- A nonnegative multiple of a relative entropy is never $`\bot`. -/
 private theorem coe_mul_relativeEntropy_ne_bot {t : ℝ} (ht : 0 ≤ t) (ρ σ : Matrix ι ι 𝕜) :
     (t : EReal) * relativeEntropy ρ σ ≠ ⊥ :=
   (EReal.mul_ne_bot _ _).2 ⟨.inl (EReal.coe_ne_bot _), .inr (relativeEntropy_ne_bot ρ σ),
     .inl (EReal.coe_ne_top _), .inl (EReal.coe_nonneg.mpr ht)⟩
 
-/-- The cross term `Tr (ρ log σ)` of a Kronecker product against real diagonal matrices splits,
-when both support conditions hold. -/
+/-- The cross term $`\operatorname{Tr}(\rho \log \sigma)` of a Kronecker product against real
+diagonal matrices splits, when both support conditions hold. -/
 private theorem re_trace_kronecker_mul_log_diagonal {ρ₁ : Matrix ι ι 𝕜} {ρ₂ : Matrix κ κ 𝕜}
     (hρ₂ : ρ₂.IsHermitian) {d₁ : ι → ℝ} {d₂ : κ → ℝ}
     (k₁ : LinearMap.ker (diagonal fun i ↦ (d₁ i : 𝕜)).mulVecLin ≤ LinearMap.ker ρ₁.mulVecLin)
@@ -182,10 +188,11 @@ private theorem relativeEntropy_kronecker_diagonal {ρ₁ : Matrix ι ι 𝕜} {
     ← EReal.coe_mul, ← EReal.coe_add, EReal.coe_eq_coe_iff]
   ring
 
-/-- **Additivity of the relative entropy on Kronecker products**: for positive semidefinite `ρ₁`,
-`ρ₂` and Hermitian `σ₁`, `σ₂`,
-`D(ρ₁ ⊗ ρ₂ ‖ σ₁ ⊗ σ₂) = Tr ρ₂ · D(ρ₁ ‖ σ₁) + Tr ρ₁ · D(ρ₂ ‖ σ₂)` in `EReal`, including the value
-`⊤` and with no nonvanishing hypothesis (with `0 · ⊤ = 0`). -/
+/-- *Additivity of the relative entropy on Kronecker products*: for positive semidefinite
+{lean}`ρ₁`, {lean}`ρ₂` and Hermitian {lean}`σ₁`, {lean}`σ₂`,
+$`D(\rho_1 \otimes \rho_2 \| \sigma_1 \otimes \sigma_2) = \operatorname{Tr} \rho_2 \cdot D(\rho_1 \| \sigma_1) + \operatorname{Tr} \rho_1 \cdot D(\rho_2 \| \sigma_2)`
+in {name}`EReal`, including the value $`\top` and with no nonvanishing hypothesis (with
+$`0 \cdot \top = 0`). -/
 theorem relativeEntropy_kronecker {ρ₁ σ₁ : Matrix ι ι 𝕜} {ρ₂ σ₂ : Matrix κ κ 𝕜}
     (hρ₁ : ρ₁.PosSemidef) (hσ₁ : σ₁.IsHermitian) (hρ₂ : ρ₂.PosSemidef) (hσ₂ : σ₂.IsHermitian) :
     relativeEntropy (ρ₁ ⊗ₖ ρ₂) (σ₁ ⊗ₖ σ₂) =

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Matrix.Exponential.SkewAdjoint
 public import TauCeti.LinearAlgebra.Matrix.Triangular.Coordinates
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Schur coordinates of a complex matrix
 

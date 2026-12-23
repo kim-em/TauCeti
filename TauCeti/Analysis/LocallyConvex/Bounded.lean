@@ -8,32 +8,36 @@ module
 public import Mathlib.Analysis.LocallyConvex.AbsConvex
 public import Mathlib.Analysis.LocallyConvex.Bounded
 public import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Von Neumann boundedness helpers
 
-A product `s ×ˢ t` of von Neumann bounded subsets of two topological spaces with a `𝕜`-action is
-von Neumann bounded in the product space (`Bornology.IsVonNBounded.prod`, used to check the
-boundedness condition in Mathlib's `Bundle.RiemannianMetric` for the product of two Riemannian
-metrics).
+A product {forward_lean}`s ×ˢ t` of von Neumann bounded subsets of two topological spaces with a
+$`\mathbb{k}`-action is von Neumann bounded in the product space
+({forward}`Bornology.IsVonNBounded.prod`, used to check the boundedness condition in Mathlib's
+{name (scope := "Mathlib.Topology.VectorBundle.Riemannian")}`Bundle.RiemannianMetric` for the
+product of two Riemannian metrics).
 
-The translate `(p + ·) ⁻¹' s` of a von Neumann bounded set is von Neumann bounded
-(`Bornology.IsVonNBounded.preimage_add`). This is used to transport Mathlib's gauge, which is
-centred at `0`, to an arbitrary centre.
+The translate $`(p + \cdot)^{-1}(s)` of a von Neumann bounded set is von Neumann bounded
+({forward}`Bornology.IsVonNBounded.preimage_add`). This is used to transport Mathlib's gauge, which
+is centred at $`0`, to an arbitrary centre.
 
 In a locally convex space, the closed absolutely convex hull of a von Neumann bounded set is von
-Neumann bounded (`Bornology.IsVonNBounded.closedAbsConvexHull`): each closed absolutely convex
-neighbourhood of `0` that absorbs the set absorbs its hull. In a Montel space such a hull is then
-compact, which is how semi-reflexivity of Montel spaces is proved.
+Neumann bounded ({forward}`Bornology.IsVonNBounded.closedAbsConvexHull`): each closed absolutely
+convex neighbourhood of $`0` that absorbs the set absorbs its hull. In a Montel space such a hull is
+then compact, which is how semi-reflexivity of Montel spaces is proved.
 
 Moreover, scaling a von Neumann bounded set by a constant keeps it von Neumann bounded
-(`Bornology.IsVonNBounded.smul_set`), the norms of a continuous semilinear map into a seminormed
-space are bounded above on any von Neumann bounded set
-(`Bornology.IsVonNBounded.bddAbove_range_norm_apply`), and so is every
-continuous seminorm (`Bornology.IsVonNBounded.bddAbove_image_seminorm`). Finally, an `R`-linear
-map from a finitely generated `R`-module into a seminormed `K`-vector space has von Neumann bounded
-range over `K` whenever `‖algebraMap R K r‖ ≤ 1` for all `r : R`
-(`LinearMap.isVonNBounded_range_of_finite`).
+({forward}`Bornology.IsVonNBounded.smul_set`), the norms of a continuous semilinear map into a
+seminormed space are bounded above on any von Neumann bounded set
+({forward}`Bornology.IsVonNBounded.bddAbove_range_norm_apply`), and so is every continuous seminorm
+({forward}`Bornology.IsVonNBounded.bddAbove_image_seminorm`). Finally, an $`R`-linear map from a
+finitely generated $`R`-module into a seminormed $`K`-vector space has von Neumann bounded range
+over $`K` whenever $`\|\operatorname{algebraMap}(R, K, r)\| \le 1` for all $`r : R`
+({forward}`LinearMap.isVonNBounded_range_of_finite`).
 -/
 
 public section
@@ -126,8 +130,9 @@ protected theorem IsVonNBounded.bddAbove_image_seminorm {𝕜 E : Type*} [Nontri
 
 end Bornology
 
-/-- An `R`-linear map from a finitely generated `R`-module into a seminormed `K`-vector space has
-von Neumann bounded range over `K` whenever `‖algebraMap R K r‖ ≤ 1` for every `r : R`. -/
+/-- An {lean}`R`-linear map from a finitely generated {lean}`R`-module into a seminormed
+{lean}`K`-vector space has von Neumann bounded range over {lean}`K` whenever
+$`\|\operatorname{algebraMap}(R, K, r)\| \le 1` for every $`r : R`. -/
 theorem LinearMap.isVonNBounded_range_of_finite {R K M E : Type*} [CommSemiring R]
     [NormedField K] [Algebra R K] [AddCommMonoid M] [Module R M] [Module.Finite R M]
     [SeminormedAddCommGroup E] [NormedSpace K E] [Module R E] [IsScalarTower R K E]

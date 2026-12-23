@@ -14,6 +14,9 @@ import TauCeti.Analysis.LaplaceTransform.Conj
 import TauCeti.Analysis.LaplaceTransform.Window.Coefficients
 import TauCeti.Analysis.LaplaceTransform.Window.Moments
 import TauCeti.Analysis.Meromorphic.WindowPoleComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Windowed Landau theorem with an exponential majorant
@@ -23,8 +26,8 @@ Laplace transform is either pole-free to the right of the bound's exponent or ha
 pole that is real with negative leading Laurent coefficient. When all poles are simple and
 all real residues are positive, only the pole-free case is possible.
 
-The argument extends the simple-pole case of Levent Alpöge's `Deduction.landau_window`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The argument extends the simple-pole case of Levent Alpöge's the source's windowed Landau lemma
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -84,10 +87,10 @@ private theorem exists_window_taylor_bound_of_hasLaplace {g : ℝ → ℝ} {F : 
       rw [← mul_div_assoc]
       exact div_le_div_of_nonneg_right (by nlinarith only [hBD]) hden.le
 
-/-- If a continued real Laplace transform has a pole to the right of `θ` despite an upper
-bound in mean on arbitrarily far-out proportional windows, there is a real pole in `(θ, A]`
+/-- If a continued real Laplace transform has a pole to the right of {lean}`θ` despite an upper
+bound in mean on arbitrarily far-out proportional windows, there is a real pole in $`(\theta, A]`
 with negative real leading coefficient. No pole lies to its right. The positive part of the
-input is assumed to have an almost-everywhere exponential majorant at rate `A`. -/
+input is assumed to have an almost-everywhere exponential majorant at rate {lean}`A`. -/
 theorem exists_rightmost_real_pole_of_hasLaplace_window_of_ae_le_exp
     {g : ℝ → ℝ} {F : ℂ → ℂ} {A θ L B : ℝ} (hL : 1 < L)
     (hg : ∀ᵐ u ∂volume.restrict (Ioi 0), max (g u) 0 ≤ B * Real.exp (A * u))
@@ -138,12 +141,13 @@ theorem exists_rightmost_real_pole_of_hasLaplace_window_of_ae_le_exp
   exact (hF β hβθ).meromorphicTrailingCoeffAt_ne_zero (ne_top_of_lt hβF)
     (he.trans (by rw [hzero, ofReal_zero]))
 
-/-- **Windowed Landau theorem for simple poles.** Suppose `F` is meromorphic on `re z > θ`
-and agrees with the Laplace transform of a real function `g` on `re z > A`. Suppose the
-positive part of `g` is bounded almost everywhere by `B exp(Au)` on the positive ray. If for each
-`η > 0` the weighted positive-part integral on `[U, L * U]` is at most `exp(η U)` at arbitrarily
-large `U`, for a fixed `L > 1`, then `F` has no poles in `re z > θ`, provided all poles there are
-simple and every real pole there has positive real part of its residue. -/
+/-- *Windowed Landau theorem for simple poles.* Suppose {lean}`F` is meromorphic on $`re z > \theta`
+and agrees with the Laplace transform of a real function {lean}`g` on {forward_lean}`re z > A`.
+Suppose the positive part of {lean}`g` is bounded almost everywhere by $`B \exp(A u)` on the
+positive ray. If for each $`\eta > 0` the weighted positive-part integral on $`[U, L \cdot U]` is at
+most $`\exp(\eta U)` at arbitrarily large $`U`, for a fixed $`L > 1`, then {lean}`F` has no poles in
+$`re z > \theta`, provided all poles there are simple and every real pole there has positive real
+part of its residue. -/
 theorem meromorphicOrderAt_nonneg_of_hasLaplace_window_of_simple_poles
     {g : ℝ → ℝ} {F : ℂ → ℂ} {A θ L B : ℝ} (hL : 1 < L)
     (hg : ∀ᵐ u ∂volume.restrict (Ioi 0), max (g u) 0 ≤ B * Real.exp (A * u))

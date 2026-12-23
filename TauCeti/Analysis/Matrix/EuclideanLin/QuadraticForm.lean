@@ -9,28 +9,33 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import TauCeti.Analysis.InnerProductSpace.Coercive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic forms of real matrices on Euclidean space
 
-`Matrix.euclideanQuadForm A x` is `⟪x, A x⟫`, the real-valued evaluation of the quadratic form
-of a real square matrix at a vector of Euclidean space (Mathlib's `Matrix.toQuadraticForm'` is the
-corresponding bundled `QuadraticForm` on coordinate vectors). This file provides its coordinate
-formula, its linearity in the matrix and homogeneity in the vector, continuity, measurability, and
-positivity properties, and the stretch bound `c ‖v‖ ≤ ‖A v‖` that a lower bound
-`c (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (A *ᵥ ξ)` on the quadratic form gives for any real square matrix, symmetric or
-not (`Matrix.mul_norm_le_norm_toEuclideanLin_of_le_dotProduct_mulVec`). These formulas support
+{forward}`Matrix.euclideanQuadForm` applied to $`A` and $`x` is $`\langle x, A x \rangle`, the
+real-valued evaluation of the quadratic form of a real square matrix at a vector of Euclidean space
+(Mathlib's {name}`Matrix.toQuadraticForm'` is the corresponding bundled {name}`QuadraticForm` on
+coordinate vectors). This file provides its coordinate formula, its linearity in the matrix and
+homogeneity in the vector, continuity, measurability, and positivity properties, and the stretch
+bound $`c \|v\| \le \|A v\|` that a lower bound $`c\,(\xi \cdot \xi) \le \xi \cdot (A \xi)` on the
+quadratic form gives for any real square matrix, symmetric or not
+({forward}`Matrix.mul_norm_le_norm_toEuclideanLin_of_le_dotProduct_mulVec`). These formulas support
 centering identities for finite samples and Gaussian likelihood calculations. It also defines
-`Matrix.variance A x = ⟪x, A² x⟫ - ⟪x, A x⟫²` (`Matrix.variance_def`), the variance of the
-observable `A` in the state `x`: a purely algebraic expression, which reads as a quantum variance
-when `x` is a unit vector and `A` is Hermitian.
+$`\operatorname{variance}(A, x) = \langle x, A^2 x \rangle - \langle x, A x \rangle^2`
+({forward}`Matrix.variance_def`), the variance of the observable $`A` in the state $`x`: a purely
+algebraic expression, which reads as a quantum variance when $`x` is a unit vector and $`A` is
+Hermitian.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003,
   Lemma 3.2.2, p. 69.
 
-Adapted from B. Braams, `lean-CKSD` (https://github.com/bjbraams/lean-CKSD).
+Adapted from B. Braams, lean-CKSD (https://github.com/bjbraams/lean-CKSD).
 -/
 
 public section
@@ -42,7 +47,7 @@ namespace Matrix
 
 variable {d : Type*} [Fintype d] [DecidableEq d]
 
-/-- The quadratic form `x ↦ xᵀ A x` of a real square matrix on Euclidean space. -/
+/-- The quadratic form $`x \mapsto x^T A x` of a real square matrix on Euclidean space. -/
 noncomputable def euclideanQuadForm (A : Matrix d d ℝ) (x : EuclideanSpace ℝ d) : ℝ :=
   ⟪x, toEuclideanCLM (𝕜 := ℝ) A x⟫
 
@@ -51,13 +56,14 @@ theorem euclideanQuadForm_def (A : Matrix d d ℝ) (x : EuclideanSpace ℝ d) :
     euclideanQuadForm A x = ⟪x, toEuclideanCLM (𝕜 := ℝ) A x⟫ :=
   (rfl)
 
-/-- Variance `euclideanQuadForm (A ^ 2) x - (euclideanQuadForm A x) ^ 2` of a real square
-matrix at a vector of Euclidean space. Evaluates the algebraic formula without normalizing `x`;
-its quantum-mechanical interpretation requires `x` to be a unit vector and `A` to be Hermitian. -/
+/-- Variance {lean}`euclideanQuadForm (A ^ 2) x - (euclideanQuadForm A x) ^ 2` of a real square
+matrix at a vector of Euclidean space. Evaluates the algebraic formula without normalizing
+{lean}`x`; its quantum-mechanical interpretation requires {lean}`x` to be a unit vector and
+{lean}`A` to be Hermitian. -/
 noncomputable def variance (A : Matrix d d ℝ) (x : EuclideanSpace ℝ d) : ℝ :=
   euclideanQuadForm (A ^ 2) x - (euclideanQuadForm A x) ^ 2
 
-/-- `A.variance x = euclideanQuadForm (A ^ 2) x - (euclideanQuadForm A x) ^ 2`. -/
+/-- {lean}`A.variance x = euclideanQuadForm (A ^ 2) x - (euclideanQuadForm A x) ^ 2`. -/
 theorem variance_def (A : Matrix d d ℝ) (x : EuclideanSpace ℝ d) :
     variance A x = euclideanQuadForm (A ^ 2) x - (euclideanQuadForm A x) ^ 2 :=
   (rfl)
@@ -148,8 +154,9 @@ theorem PosDef.euclideanQuadForm_eq_zero_iff {A : Matrix d d ℝ} (hA : A.PosDef
     {x : EuclideanSpace ℝ d} : euclideanQuadForm A x = 0 ↔ x = 0 :=
   ⟨fun h ↦ by_contra fun hx ↦ (hA.euclideanQuadForm_pos hx).ne' h, by rintro rfl; simp⟩
 
-/-- A real square matrix whose quadratic form satisfies `c (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (A *ᵥ ξ)` for every
-`ξ` stretches every vector of Euclidean space by at least `c`. No symmetry of `A` is assumed. -/
+/-- A real square matrix whose quadratic form satisfies $`c\,(\xi \cdot \xi) \le \xi \cdot (A \xi)`
+for every $`\xi` stretches every vector of Euclidean space by at least {lean}`c`. No symmetry of
+{lean}`A` is assumed. -/
 theorem mul_norm_le_norm_toEuclideanLin_of_le_dotProduct_mulVec {A : Matrix d d ℝ} {c : ℝ}
     (h : ∀ ξ : d → ℝ, c * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (A *ᵥ ξ)) (v : EuclideanSpace ℝ d) :
     c * ‖v‖ ≤ ‖A.toEuclideanLin v‖ := by

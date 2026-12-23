@@ -8,27 +8,30 @@ module
 public import Mathlib.Analysis.Normed.Module.WeakDual
 public import TauCeti.Analysis.LocallyConvex.WeakDual.Basic
 import Mathlib.Analysis.LocallyConvex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Banach–Alaoglu theorem for topological vector spaces
 
-Mathlib proves the Banach–Alaoglu theorem (`WeakDual.isCompact_polar`) when the primal space is a
-seminormed space. For general topological vector spaces — such as Fréchet spaces, projective
-limits, and strong duals — the same compactness argument works because neighbourhoods of the
-origin are absorbing and linear maps bounded on a neighbourhood of zero are continuous.
+Mathlib proves the Banach–Alaoglu theorem ({name}`WeakDual.isCompact_polar`) when the primal space
+is a seminormed space. For general topological vector spaces — such as Fréchet spaces, projective
+limits, and strong duals — the same compactness argument works because neighbourhoods of the origin
+are absorbing and linear maps bounded on a neighbourhood of zero are continuous.
 
 This file provides:
 
-* `WeakDual.isClosed_image_coe_polar_of_mem_nhds`: the image in `E → 𝕜` of the weak-star polar
-  `WeakDual.polar 𝕜 s` of a neighbourhood `s` of `0` is closed.
-* `WeakDual.isCompact_polar_of_mem_nhds`: the **Banach–Alaoglu theorem** for topological vector
-  spaces over proper nontrivially normed fields: `WeakDual.polar 𝕜 s` is weak-star compact for
-  every neighbourhood `s` of `0`.
+* {forward}`WeakDual.isClosed_image_coe_polar_of_mem_nhds`: the image in $`E \to \mathbb{k}` of the
+  weak-star polar ({name}`WeakDual.polar`) of a neighbourhood $`s` of $`0` is closed.
+* {forward}`WeakDual.isCompact_polar_of_mem_nhds`: the *Banach–Alaoglu theorem* for topological
+  vector spaces over proper nontrivially normed fields: the polar {name}`WeakDual.polar` of $`s` is
+  weak-star compact for every neighbourhood $`s` of $`0`.
 
 ## References
 
-* N. Bourbaki, *Topological Vector Spaces*, Chapter III, §3, no. 4 (Banach–Alaoglu theorem).
-* H. H. Schaefer, *Topological Vector Spaces*, Chapter III, §4.3.
+* N. Bourbaki, _Topological Vector Spaces_, Chapter III, §3, no. 4 (Banach–Alaoglu theorem).
+* H. H. Schaefer, _Topological Vector Spaces_, Chapter III, §4.3.
 -/
 
 public section
@@ -42,8 +45,8 @@ section BanachAlaoglu
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
 
-/-- The image under `↑ : WeakDual 𝕜 E → (E → 𝕜)` of the polar `WeakDual.polar 𝕜 s` of a
-neighbourhood `s` of `0` is closed in the product topology on `E → 𝕜`. -/
+/-- The image under {lean}`((↑) : WeakDual 𝕜 E → (E → 𝕜))` of the polar {lean}`WeakDual.polar 𝕜 s`
+of a neighbourhood {lean}`s` of $`0` is closed in the product topology on $`E \to \mathbb{k}`. -/
 theorem isClosed_image_coe_polar_of_mem_nhds {s : Set E} (hs : s ∈ 𝓝 (0 : E)) :
     IsClosed (((↑) : WeakDual 𝕜 E → E → 𝕜) '' WeakDual.polar 𝕜 s) := by
   let S : Set (E → 𝕜) := ((↑) : WeakDual 𝕜 E → E → 𝕜) '' WeakDual.polar 𝕜 s
@@ -67,9 +70,9 @@ theorem isClosed_image_coe_polar_of_mem_nhds {s : Set E} (hs : s ∈ 𝓝 (0 : E
     simpa only [ContinuousAt, map_zero, LinearMap.coe_toSeminorm] using hp
   exact ⟨StrongDual.toWeakDual ⟨gₗ, hcont⟩, (polar_def 𝕜 s).symm ▸ hbound, rfl⟩
 
-/-- **The Banach–Alaoglu theorem** for topological vector spaces: the polar `WeakDual.polar 𝕜 s` of
-any neighbourhood `s` of `0` in a topological vector space over a proper nontrivially normed field
-is weak-star compact. -/
+/-- *The Banach–Alaoglu theorem* for topological vector spaces: the polar {lean}`WeakDual.polar 𝕜 s`
+of any neighbourhood {lean}`s` of $`0` in a topological vector space over a proper nontrivially
+normed field is weak-star compact. -/
 theorem isCompact_polar_of_mem_nhds [ProperSpace 𝕜] {s : Set E} (hs : s ∈ 𝓝 (0 : E)) :
     IsCompact (WeakDual.polar 𝕜 s) := by
   have hemb : IsEmbedding ((↑) : WeakDual 𝕜 E → E → 𝕜) :=

@@ -10,34 +10,39 @@ public import TauCeti.Analysis.LocallyConvex.DominatedSeries
 public import TauCeti.Analysis.Normed.Lp.Basic
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import TauCeti.Analysis.Normed.Group.Seminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Null sequences as images of the unit vectors of `ℓ¹`
+# Null sequences as images of the unit vectors of $`\mathcal{l}^1`
 
 Two facts let a null sequence of a complete metrizable space defined by seminorms, such as a
 Fréchet space, be reached by a single continuous linear map from a Banach space, along a null
 sequence of parameters.
 
-* **Rescaling.** In a topological vector space whose neighbourhoods of zero are countably
-  generated, every null sequence `y` stays a null sequence after multiplication by suitable
-  scalars `r n` tending to infinity (`TauCeti.exists_tendsto_atTop_and_tendsto_smul_nhds_zero`).
-  This is the Mackey convergence property of metrizable spaces.
-* **`ℓ¹` sums.** In a complete space defined by seminorms, a von Neumann bounded family `v`
-  defines the continuous linear map `ℓ¹ → E`, `c ↦ ∑' m, c m • v m`
-  (`WithSeminorms.lpOneTsumCLM`), which sends the unit vector `lp.single 1 m a` to `a • v m`
-  (`WithSeminorms.lpOneTsumCLM_single`) and is the only continuous linear map doing so
-  (`ContinuousLinearMap.eq_lpOneTsumCLM_iff`). The series converges to it
-  (`WithSeminorms.hasSum_lpOneTsumCLM`), and each seminorm of `T c` is at most `‖c‖` times a bound
-  of that seminorm on `v` (`WithSeminorms.seminorm_lpOneTsumCLM_le`).
+* *Rescaling.* In a topological vector space whose neighbourhoods of zero are countably generated,
+  every null sequence $`y` stays a null sequence after multiplication by suitable scalars $`r(n)`
+  tending to infinity ({forward}`TauCeti.exists_tendsto_atTop_and_tendsto_smul_nhds_zero`). This is
+  the Mackey convergence property of metrizable spaces.
+* *$`\mathcal{l}^1` sums.* In a complete space defined by seminorms, a von Neumann bounded family
+  $`v` defines the continuous linear map $`\mathcal{l}^1 \to E`, $`c \mapsto \sum_m c(m) \cdot v(m)`
+  ({forward}`WithSeminorms.lpOneTsumCLM`), which sends the unit vector {name}`lp.single` of $`1`,
+  $`m`, $`a` to $`a \cdot v m` ({forward}`WithSeminorms.lpOneTsumCLM_single`) and is the only
+  continuous linear map doing so ({forward}`ContinuousLinearMap.eq_lpOneTsumCLM_iff`). The series
+  converges to it ({forward}`WithSeminorms.hasSum_lpOneTsumCLM`), and each seminorm of $`T(c)` is at
+  most $`\|c\|` times a bound of that seminorm on $`v`
+  ({forward}`WithSeminorms.seminorm_lpOneTsumCLM_le`).
 
-Together: if `y n → 0`, then `y n = lpOneTsumCLM (lp.single 1 n (r n)⁻¹)` for the bounded family
-`v n = r n • y n`, and the parameters `lp.single 1 n (r n)⁻¹` tend to zero in `ℓ¹`. Results about
-families indexed by Banach spaces, such as implicit function arguments, then apply to the
-sequence `y`.
+Together: if $`y n \to 0`, then $`y(n)` equals {forward}`WithSeminorms.lpOneTsumCLM` applied to
+{name}`lp.single` of $`1`, $`n`, $`r(n)^{-1}` for the bounded family $`v n = r n \cdot y n`, and the
+parameters $`\operatorname{single}(1, n, r(n)^{-1})` tend to zero in $`\mathcal{l}^1`. Results about
+families indexed by Banach spaces, such as implicit function arguments, then apply to the sequence
+$`y`.
 
 ## References
 
-* H. Jarchow, *Locally Convex Spaces*, Teubner, 1981, §10.1 (the Mackey convergence of null
+* H. Jarchow, _Locally Convex Spaces_, Teubner, 1981, §10.1 (the Mackey convergence of null
   sequences in metrizable spaces).
 -/
 
@@ -49,10 +54,10 @@ open Filter Topology Set
 
 namespace TauCeti
 
-/-- **Null sequences can be rescaled by scalars tending to infinity.** In a real topological
-vector space whose neighbourhood filter of zero is countably generated, for every sequence `y`
-tending to zero there are scalars `r n` tending to infinity such that `r n • y n` still tends to
-zero. -/
+/-- *Null sequences can be rescaled by scalars tending to infinity.* In a real topological vector
+space whose neighbourhood filter of zero is countably generated, for every sequence {lean}`y`
+tending to zero there are scalars $`r(n)` tending to infinity such that $`r n \cdot y n` still tends
+to zero. -/
 theorem exists_tendsto_atTop_and_tendsto_smul_nhds_zero {E : Type*} [AddCommGroup E]
     [Module ℝ E] [TopologicalSpace E] [ContinuousConstSMul ℝ E] [(𝓝 (0 : E)).IsCountablyGenerated]
     {y : ℕ → E} (hy : Tendsto y atTop (𝓝 0)) :
@@ -98,7 +103,8 @@ private theorem exists_nonneg_forall_seminorm_le (hp : WithSeminorms p)
   refine ⟨max B 0, le_max_right _ _, fun m ↦ ?_⟩
   exact (hB (mem_image_of_mem _ (mem_range_self m))).trans (le_max_left _ _)
 
-/-- The series `∑' m, c m • v m` of an element `c` of `ℓ¹` and a bounded family `v` converges. -/
+/-- The series {lean}`∑' m, c m • v m` of an element {lean}`c` of $`\mathcal{l}^1` and a bounded
+family {lean}`v` converges. -/
 private theorem summable_lpOne_smul [IsUniformAddGroup E] [CompleteSpace E] (hp : WithSeminorms p)
     (hv : Bornology.IsVonNBounded 𝕜 (range v)) (c : lp (fun _ : ι ↦ 𝕜) 1) :
     Summable fun m ↦ c m • v m := by
@@ -107,8 +113,8 @@ private theorem summable_lpOne_smul [IsUniformAddGroup E] [CompleteSpace E] (hp 
     (fun k ↦ (lp.hasSum_norm_one c).summable.mul_right _)
     fun k m ↦ mul_le_mul_of_nonneg_left (hB k m) (norm_nonneg _)
 
-/-- Each seminorm of `∑' m, c m • v m` is at most the `ℓ¹` norm of `c` times a bound of that
-seminorm on the family `v`. -/
+/-- Each seminorm of {lean}`∑' m, c m • v m` is at most the $`\mathcal{l}^1` norm of {lean}`c` times
+a bound of that seminorm on the family {lean}`v`. -/
 private theorem seminorm_tsum_lpOne_smul_le (hp : WithSeminorms p) {k : κ} {B : ℝ}
     (hB : ∀ m, p k (v m) ≤ B)
     (c : lp (fun _ : ι ↦ 𝕜) 1) :
@@ -125,9 +131,9 @@ private theorem seminorm_tsum_lpOne_smul_le (hp : WithSeminorms p) {k : κ} {B :
         (hsum.of_nonneg_of_le (fun _ ↦ apply_nonneg _ _) hterm).tsum_le_tsum hterm hsum
     _ = B * ‖c‖ := by rw [tsum_mul_right, hc.tsum_eq, mul_comm]
 
-/-- **The `ℓ¹` sums of a bounded family.** In a complete space defined by a family of seminorms,
-a von Neumann bounded family `v` defines the continuous linear map `c ↦ ∑' m, c m • v m` on
-`ℓ¹`. -/
+/-- *The $`\mathcal{l}^1` sums of a bounded family.* In a complete space defined by a family of
+seminorms, a von Neumann bounded family {lean}`v` defines the continuous linear map
+$`c \mapsto \sum_m c(m) \cdot v(m)` on $`\mathcal{l}^1`. -/
 def lpOneTsumCLM [IsUniformAddGroup E] [CompleteSpace E] [T2Space E] (hp : WithSeminorms p)
     (hv : Bornology.IsVonNBounded 𝕜 (range v)) :
     lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] E :=
@@ -152,20 +158,22 @@ theorem lpOneTsumCLM_apply (hp : WithSeminorms p) (hv : Bornology.IsVonNBounded 
     (c : lp (fun _ : ι ↦ 𝕜) 1) : lpOneTsumCLM hp hv c = ∑' m, c m • v m :=
   (rfl)
 
-/-- The series `∑ m, c m • v m` converges to the `ℓ¹` sum map of `v` at `c`. -/
+/-- The series $`\sum_m c(m) \cdot v(m)` converges to the $`\mathcal{l}^1` sum map of {lean}`v` at
+{lean}`c`.
+-/
 theorem hasSum_lpOneTsumCLM (hp : WithSeminorms p) (hv : Bornology.IsVonNBounded 𝕜 (range v))
     (c : lp (fun _ : ι ↦ 𝕜) 1) : HasSum (fun m ↦ c m • v m) (lpOneTsumCLM hp hv c) :=
   (summable_lpOne_smul hp hv c).hasSum
 
-/-- Each seminorm of the `ℓ¹` sum map of `v` at `c` is at most the `ℓ¹` norm of `c` times a bound
-of that seminorm on the family `v`. -/
+/-- Each seminorm of the $`\mathcal{l}^1` sum map of {lean}`v` at {lean}`c` is at most the
+$`\mathcal{l}^1` norm of {lean}`c` times a bound of that seminorm on the family {lean}`v`. -/
 theorem seminorm_lpOneTsumCLM_le (hp : WithSeminorms p)
     (hv : Bornology.IsVonNBounded 𝕜 (range v)) {k : κ} {B : ℝ} (hB : ∀ m, p k (v m) ≤ B)
     (c : lp (fun _ : ι ↦ 𝕜) 1) : p k (lpOneTsumCLM hp hv c) ≤ B * ‖c‖ :=
   seminorm_tsum_lpOne_smul_le hp hB c
 
-/-- The `ℓ¹` sum map of a bounded family `v` sends the unit vector `lp.single 1 m a` to
-`a • v m`. -/
+/-- The $`\mathcal{l}^1` sum map of a bounded family {lean}`v` sends the unit vector
+{name}`lp.single` of $`1`, $`m`, $`a` to {lean}`a • v m`. -/
 @[simp]
 theorem lpOneTsumCLM_single [DecidableEq ι] (hp : WithSeminorms p)
     (hv : Bornology.IsVonNBounded 𝕜 (range v)) (m : ι) (a : 𝕜) :
@@ -174,9 +182,9 @@ theorem lpOneTsumCLM_single [DecidableEq ι] (hp : WithSeminorms p)
     simp [lp.single_apply_ne (E := fun _ : ι ↦ 𝕜) 1 m a hj],
     lp.single_apply_self]
 
-/-- **Universal property of `WithSeminorms.lpOneTsumCLM`.** A continuous linear map out of scalar
-`ℓ¹` equals the `ℓ¹` sum map of `v` if and only if it maps each unit vector `lp.single 1 m 1` to
-`v m`. -/
+/-- *Universal property of {name}`WithSeminorms.lpOneTsumCLM`.* A continuous linear map out of
+scalar $`\mathcal{l}^1` equals the $`\mathcal{l}^1` sum map of {lean}`v` if and only if it maps each
+unit vector {name}`lp.single` of $`1`, $`m`, $`1` to $`v(m)`. -/
 theorem _root_.ContinuousLinearMap.eq_lpOneTsumCLM_iff [DecidableEq ι] (hp : WithSeminorms p)
     (hv : Bornology.IsVonNBounded 𝕜 (range v)) (U : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] E) :
     U = lpOneTsumCLM hp hv ↔ ∀ m, U (lp.single 1 m 1) = v m := by

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 public import TauCeti.LinearAlgebra.Matrix.DetailedBalance
 import Mathlib.Analysis.Calculus.TangentCone.Real
 
+set_option doc.verso true
+
 /-!
 # Detailed balance for matrix exponentials
 
@@ -71,9 +73,10 @@ theorem HasDetailedBalance.exp_smul {S : Type*} [CommRing R] [TopologicalSpace R
 variable {𝕜 : Type*} [NormedCommRing R] [CompleteSpace R]
   [NontriviallyNormedField 𝕜] [CharZero 𝕜] [NormedAlgebra 𝕜 R]
 
-/-- A matrix `Q` has detailed balance for `π` if and only if `exp (t • Q)` has detailed
-balance for the same `π` eventually as `t` tends to zero within `s`, provided differentiation
-within `s` is unique at zero and the exponential series has positive convergence radius. -/
+/-- A matrix {lean}`Q` has detailed balance for {lean}`π` if and only if $`\exp (t \cdot Q)` has
+detailed balance for the same {lean}`π` eventually as $`t` tends to zero within {lean}`s`, provided
+differentiation within {lean}`s` is unique at zero and the exponential series has positive
+convergence radius. -/
 theorem hasDetailedBalance_iff_eventually_hasDetailedBalance_exp_smul
     {Q : Matrix n n R} {π : n → R} {s : Set 𝕜}
     (hr : 0 < (expSeries 𝕜 (Matrix n n R)).radius) (hs : UniqueDiffWithinAt 𝕜 s 0) :

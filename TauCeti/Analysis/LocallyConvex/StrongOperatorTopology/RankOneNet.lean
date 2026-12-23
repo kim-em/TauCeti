@@ -14,20 +14,23 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Order.Filter.AtTopBot.Prod
 import TauCeti.Analysis.Normed.Module.Dual.Submodule
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one nets in the strong operator topology
 
-On an infinite-dimensional normed space, finite sets of test vectors have proper closed spans.
-The Hahn–Banach separation theorem `Submodule.exists_norm_eq_one_dual_forall_mem_eq_zero_eq_one`
-gives functionals which vanish on these spans and take value one on suitable unit vectors.
-Using reciprocal scalings gives two strongly null nets of rank-one maps whose composition is
-a prescribed rank-one map with a range vector of positive norm. The outer maps have norms
-tending to infinity and the inner maps converge to zero in operator norm.
+On an infinite-dimensional normed space, finite sets of test vectors have proper closed spans. The
+Hahn–Banach separation theorem {name}`Submodule.exists_norm_eq_one_dual_forall_mem_eq_zero_eq_one`
+gives functionals which vanish on these spans and take value one on suitable unit vectors. Using
+reciprocal scalings gives two strongly null nets of rank-one maps whose composition is a prescribed
+rank-one map with a range vector of positive norm. The outer maps have norms tending to infinity and
+the inner maps converge to zero in operator norm.
 
-As a consequence, `PointwiseConvergenceCLM.not_continuousAt_comp_apply_zero` shows that evaluating
-the composition at any nonzero vector is discontinuous at the pair of zero endomorphisms in the
-strong operator topology.
+As a consequence, {forward}`PointwiseConvergenceCLM.not_continuousAt_comp_apply_zero` shows that
+evaluating the composition at any nonzero vector is discontinuous at the pair of zero endomorphisms
+in the strong operator topology.
 -/
 
 open Filter Topology
@@ -41,7 +44,7 @@ public section
 
 namespace ContinuousLinearMap
 
-/-- A rank-one map `φ.smulRight y` with `‖y‖ > 0` factors through an infinite-dimensional
+/-- A rank-one map {lean}`φ.smulRight y` with $`\|y\| > 0` factors through an infinite-dimensional
 space via two strongly null rank-one nets. The outer net annihilates each indexed finite span
 and its operator norms tend to infinity. The inner net tends to zero even in operator norm.
 The index is ordered by inclusion of its finite set and increase of its natural number. -/

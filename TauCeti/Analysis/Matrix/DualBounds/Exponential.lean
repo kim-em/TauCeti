@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.Matrix.DualBounds
 
+set_option doc.verso true
+
 /-!
 # Exponential quadratic bounds from bilinear matrix tests
 
@@ -16,10 +18,12 @@ on the scalar and period combine to control the quadratic value after a complex 
 automorphism. The scalar and period exponents are doubled, while the exponent under the
 square root is counted only once.
 
-This adapts the archimedean estimate of `New.Data.exists_lowerChain_integral_and_weylNormSq_le`
-in [grh-lean's `New/Determinant/AuxiliaryForms/SpanningForms.lean`][short-proof].
+This adapts the archimedean estimate of
+[New.Data.exists\_lowerChain\_integral\_and\_weylNormSq\_le][SpanningForms-667]
+in [grh-lean's SpanningForms file][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
+[SpanningForms-667]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean#L667
 -/
 
 public section
@@ -28,10 +32,11 @@ open Real
 
 namespace Matrix
 
-/-- If a rational bilinear pairing is `c` times a period, then exponential bounds on `σ c`
-and on the conjugated periods give a quadratic bound on `σ ∘ z`. Here `P` is represented
-by `A` in the test metric `H`, and `G` is the induced metric on the values. The scalar and
-period costs add before squaring; the input squared-length cost is paid only once. -/
+/-- If a rational bilinear pairing is {lean}`c` times a period, then exponential bounds on
+{lean}`σ c` and on the conjugated periods give a quadratic bound on $`\sigma \circ z`. Here
+{lean}`P` is represented by {lean}`A` in the test metric {lean}`H`, and {lean}`G` is the induced
+metric on the values. The scalar and period costs add before squaring; the input squared-length cost
+is paid only once. -/
 theorem re_dotProduct_mulVec_comp_le_exp_of_period {m n : Type*} [Fintype m] [Fintype n]
     {P : Matrix m n ℚ} {G : Matrix n n ℂ} {H : Matrix m m ℂ} {A : Matrix m n ℂ}
     (hP : P.map (algebraMap ℚ ℂ) = H * A) (hG : G = Aᴴ * H * A)

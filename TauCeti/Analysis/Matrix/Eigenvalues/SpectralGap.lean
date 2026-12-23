@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.InnerProductSpace.Euclidean.Space
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 
@@ -16,19 +19,21 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 
 ## i. Overview
 
-For a real symmetric matrix `T` (a transfer matrix) with eigenvalues `μ_j` and eigen-coordinates
-`c_j = ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) j‖`, `x ⬝ Tᵏ x = ∑_j μ_jᵏ c_j²`.
-If the vacuum `i₀` is separated from the rest with `0 ≤ μ_j ≤ λ₁` for `j ≠ i₀`, then the
-connected part `x ⬝ Tᵏ x - μ_{i₀}ᵏ c_{i₀}²` lies in `[0, λ₁ᵏ (x ⬝ x - c_{i₀}²)]`. If in addition
-`0 < λ₁ < μ_{i₀}`, the normalized connected part `(x ⬝ Tᵏ x - μ_{i₀}ᵏ c_{i₀}²) / μ_{i₀}ᵏ` is
-bounded above by `exp (-Δ k) (x ⬝ x)`, with the gap `Δ = log (μ_{i₀} / λ₁)`.
+For a real symmetric matrix $`T` (a transfer matrix) with eigenvalues $`\mu_j` and eigen-coordinates
+$`c_j`, the norm of the $`j`-th coordinate of $`x` (via {name}`WithLp.toLp`) in the basis
+{name}`Matrix.IsHermitian.eigenvectorBasis` of $`hT`, $`x \cdot T^k x = \sum_j \mu_j^k c_j^2`. If
+the vacuum $`i_0` is separated from the rest with $`0 \le \mu_j \le \lambda_1` for $`j \ne i_0`,
+then the connected part $`x \cdot T^k x - \mu_{i_0}^k c_{i_0}^2` lies in
+$`[0, \lambda_1^k (x \cdot x - c_{i_0}^2)]`. If in addition $`0 < \lambda_1 < \mu_{i_0}`, the
+normalized connected part $`(x \cdot T^k x - \mu_{i_0}^k c_{i_0}^2) / \mu_{i_0}^k` is bounded above
+by $`\exp(-\Delta(k), x \cdot x)`, with the gap $`\Delta = \log(\mu_{i_0} / \lambda_1)`.
 
 ## ii. Key results
 
-- `Matrix.IsHermitian.connected_bounds` :
-  `0 ≤ x ⬝ Tᵏ x - μ_{i₀}ᵏ c_{i₀}² ≤ λ₁ᵏ (x ⬝ x - c_{i₀}²)`.
-- `Matrix.IsHermitian.connected_le_exp` :
-  `(x ⬝ Tᵏ x - μ_{i₀}ᵏ c_{i₀}²) / μ_{i₀}ᵏ ≤ exp (-Δ k) (x ⬝ x)`.
+- {forward}`Matrix.IsHermitian.connected_bounds` :
+  $`0 \le x \cdot T^k x - \mu_{i_0}^k c_{i_0}^2 \le \lambda_1^k (x \cdot x - c_{i_0}^2)`.
+- {forward}`Matrix.IsHermitian.connected_le_exp` :
+  $`(x \cdot T^k x - \mu_{i_0}^k c_{i_0}^2) / \mu_{i_0}^k \le \exp(-\Delta k)\,(x \cdot x)`.
 
 -/
 
@@ -40,9 +45,9 @@ namespace Matrix.IsHermitian
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {T : Matrix ι ι ℝ}
 
-/-- **The connected part is between `0` and `λ₁ᵏ ‖x_⊥‖²`**: if every eigenvalue other than the
-vacuum `i₀` lies in `[0, λ₁]`, then
-`0 ≤ x ⬝ Tᵏ x - μ_{i₀}ᵏ c_{i₀}² ≤ λ₁ᵏ (x ⬝ x - c_{i₀}²)`. -/
+/-- *The connected part is between $`0` and $`\lambda_1^k \|x_\perp\|^2`*: if every eigenvalue other
+than the vacuum $`i_0` lies in $`[0, \lambda_1]`, then
+$`0 \le x \cdot T^k x - \mu_{i_0}^k c_{i_0}^2 \le \lambda_1^k (x \cdot x - c_{i_0}^2)`. -/
 theorem connected_bounds (hT : T.IsHermitian) (i0 : ι) {l1 : ℝ}
     (hlow : ∀ j, j ≠ i0 → 0 ≤ hT.eigenvalues j ∧ hT.eigenvalues j ≤ l1) (k : ℕ)
     (x : ι → ℝ) :
@@ -71,9 +76,10 @@ theorem connected_bounds (hT : T.IsHermitian) (i0 : ι) {l1 : ℝ}
     have h := hlow j (Finset.ne_of_mem_erase hj)
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h.1 h.2 k) (sq_nonneg _)
 
-/-- **The connected correlation decays exponentially with the gap**: if `0 < λ₁ < μ_{i₀}` and
-every other eigenvalue satisfies `0 ≤ μ_j ≤ λ₁` (`j ≠ i₀`), then with `Δ = log (μ_{i₀} / λ₁)`
-the connected part of `x ⬝ Tᵏ x`, relative to `μ_{i₀}ᵏ`, is at most `exp (-Δ k) (x ⬝ x)`. -/
+/-- *The connected correlation decays exponentially with the gap*: if $`0 < \lambda_1 < \mu_{i_0}`
+and every other eigenvalue satisfies $`0 \le \mu_j \le \lambda_1` ($`j \ne i_0`), then with
+$`\Delta = \log(\mu_{i_0} / \lambda_1)` the connected part of $`x \cdot T^k x`, relative to
+$`\mu_{i_0}^k`, is at most $`\exp(-\Delta(k), x \cdot x)`. -/
 theorem connected_le_exp (hT : T.IsHermitian) (i0 : ι) {l1 : ℝ} (hl1 : 0 < l1)
     (hgap : l1 < hT.eigenvalues i0)
     (hlow : ∀ j, j ≠ i0 → 0 ≤ hT.eigenvalues j ∧ hT.eigenvalues j ≤ l1) (k : ℕ)

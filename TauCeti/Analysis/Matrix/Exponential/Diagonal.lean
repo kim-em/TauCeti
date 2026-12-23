@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real diagonal matrices in the image of the exponential
@@ -18,13 +21,15 @@ The distinctness assumption matters: repeated negative entries can have real mat
 
 ## Main results
 
-* `Matrix.diag_pos_of_exp_eq_diagonal`: positivity of a diagonal exponential with distinct entries.
+* {forward}`Matrix.diag_pos_of_exp_eq_diagonal`: positivity of a diagonal exponential with distinct
+  entries.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, GTM 222
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, GTM 222
   (2015), Section 2.1, Propositions 2.1 and 2.3, for the matrix exponential.
-* Mathlib, `Analysis/Normed/Algebra/MatrixExponential.lean`, for the diagonal exponential.
+* Mathlib, {module}`Mathlib.Analysis.Normed.Algebra.MatrixExponential`, for the diagonal
+  exponential.
 -/
 
 public section

@@ -7,43 +7,51 @@ module
 
 public import TauCeti.Analysis.InverseProblems.GeneralizedInverse
 import Mathlib.Topology.MetricSpace.Antilipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularization schemes and parameter choices
 
-For a bounded operator `K : X →L[𝕜] Y` between inner product spaces, with generalized inverse
-`K†` (`TauCeti.generalizedInverse`), a family of bounded operators `R a : Y →L[𝕜] X` indexed by
-parameters `a : κ` is a *regularization scheme* along a filter `l` on the parameters when
-`R a y → K† y` along `l` for every `y` in the domain of `K†`. A *parameter choice*
-`α : ℝ → Y → κ` selects a parameter from the noise level `δ` and the noisy data `yᵟ`; it is
-*regular* when `R (α δ yᵟ) yᵟ → K† y` as `δ → 0⁺`, uniformly over the data with
-`‖yᵟ - y‖ ≤ δ`.
+For a bounded operator $`K` from $`X` to $`Y` between inner product spaces, with generalized inverse
+$`K^\dagger` ({name}`TauCeti.generalizedInverse`), a family of bounded operators $`R(a)` from $`Y`
+to $`X` indexed by parameters $`a : \kappa` is a _regularization scheme_ along a filter $`l` on the
+parameters when $`R(a)(y) \to K^\dagger(y)` along $`l` for every $`y` in the domain of $`K^\dagger`.
+A _parameter choice_ $`\alpha : \mathbb{R} \to Y \to \kappa` selects a parameter from the noise
+level $`\delta` and the noisy data $`y^\delta`; it is _regular_ when
+$`R(\alpha(\delta, y^\delta))(y^\delta) \to K^\dagger(y)` as $`\delta \to 0^+`, uniformly over the
+data with $`\|y^\delta - y\| \le \delta`.
 
 ## Main definitions
 
-* `TauCeti.IsRegularizationScheme K R l`: `R a y → K† y` along `l` on the domain of `K†`.
-* `TauCeti.IsRegularParameterChoice K R α`: the parameter choice `α` is regular.
+* {forward}`TauCeti.IsRegularizationScheme` for $`K`, $`R`, $`l`: $`R(a)(y) \to K^\dagger(y)` along
+  $`l` on the domain of $`K^\dagger`.
+* {forward_lean}`TauCeti.IsRegularParameterChoice K R α`: the parameter choice $`\alpha` is regular.
 
 ## Main results
 
-* `TauCeti.isRegularizationScheme_iff_forall_mem_orthogonal`: `R` is a regularization scheme
-  if and only if `R a (K x) → x` for `x ∈ (ker K)ᗮ` and `R a z → 0` for `z ∈ (range K)ᗮ`.
-* `TauCeti.isRegularizationScheme_iff_of_injective`: for injective `K`, the first condition is
-  `R a (K x) → x` for every `x`.
-* `ContinuousLinearMap.norm_sub_le_noise_add_bias`: the error splitting
-  `‖B yᵟ - x‖ ≤ δ ‖B‖ + ‖B y - x‖` into propagated noise and approximation error.
-* `TauCeti.not_tendsto_comp_of_not_isClosed_range`: for complete `X`, if the range of `K` is not
-  closed then no family of bounded operators `R a` has `R a ∘L K → id` in operator norm along a
-  nontrivial filter, so for injective `K` a regularization scheme has `R a ∘L K → id` only
-  pointwise.
-* `TauCeti.IsRegularizationScheme.isRegularParameterChoice`: an a priori choice `α δ` with
-  `α δ → l` and `δ ‖R (α δ)‖ → 0` as `δ → 0⁺` is regular.
+* {forward}`TauCeti.isRegularizationScheme_iff_forall_mem_orthogonal`: $`R` is a regularization
+  scheme if and only if $`R(a)(K(x)) \to x` for $`x \in (\ker K)^\perp` and $`R a z \to 0` for
+  $`z \in (\operatorname{range} K)^\perp`.
+* {forward}`TauCeti.isRegularizationScheme_iff_of_injective`: for injective $`K`, the first
+  condition is $`R(a)(K(x)) \to x` for every $`x`.
+* {forward}`ContinuousLinearMap.norm_sub_le_noise_add_bias`: the error splitting
+  $`\|B(y^\delta) - x\| \le \delta \|B\| + \|B(y) - x\|` into propagated noise and approximation
+  error.
+* {forward}`TauCeti.not_tendsto_comp_of_not_isClosed_range`: for complete $`X`, if the range of $`K`
+  is not closed then no family of bounded operators $`R(a)` has
+  $`R(a) \circ K \to \operatorname{id}` in operator norm along a nontrivial filter, so for injective
+  $`K` a regularization scheme has $`R(a) \circ K \to \operatorname{id}` only pointwise.
+* {forward}`TauCeti.IsRegularizationScheme.isRegularParameterChoice`: an a priori choice
+  $`\alpha \delta` with $`\alpha \delta \to l` and $`\delta \|R (\alpha \delta)\| \to 0` as
+  $`\delta \to 0^+` is regular.
 
 ## References
 
-* H. W. Engl, M. Hanke, A. Neubauer, *Regularization of Inverse Problems*, Kluwer, 1996,
+* H. W. Engl, M. Hanke, A. Neubauer, _Regularization of Inverse Problems_, Kluwer, 1996,
   Definitions 3.1 and 3.2, pp. 50–51, and Proposition 3.4, p. 52.
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, Definitions 15.5 and 15.7,
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, Definitions 15.5 and 15.7,
   Theorem 15.6 and (15.7), pp. 301–302.
 -/
 
@@ -53,8 +61,9 @@ noncomputable section
 
 open Filter Topology
 
-/-- **Error splitting into propagated noise and approximation error.** For a bounded operator
-`B`, data `yᵟ` with `‖yᵟ - y‖ ≤ δ` and any `x`, `‖B yᵟ - x‖ ≤ δ ‖B‖ + ‖B y - x‖`. -/
+/-- *Error splitting into propagated noise and approximation error.* For a bounded operator
+{lean}`B`, data $`y^\delta` with $`\|y^\delta - y\| \le \delta` and any {lean}`x`,
+$`\|B(y^\delta) - x\| \le \delta \|B\| + \|B(y) - x\|`. -/
 theorem ContinuousLinearMap.norm_sub_le_noise_add_bias {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] (B : E →L[𝕜] F) {y yδ : E} {δ : ℝ} (x : F)
@@ -66,10 +75,10 @@ theorem ContinuousLinearMap.norm_sub_le_noise_add_bias {𝕜 E F : Type*}
 
 namespace TauCeti
 
-/-- **No convergence in operator norm.** Let `X` be complete. If the range of `K` is not closed,
-then for no family of bounded operators `R a` does `R a ∘L K` tend to the identity in operator
-norm along a nontrivial filter. In particular, for injective `K` a regularization scheme has
-`R a ∘L K → id` only pointwise, not in operator norm. -/
+/-- *No convergence in operator norm.* Let {lean}`X` be complete. If the range of {lean}`K` is not
+closed, then for no family of bounded operators $`R(a)` does $`R(a) \circ K` tend to the identity in
+operator norm along a nontrivial filter. In particular, for injective {lean}`K` a regularization
+scheme has $`R(a) \circ K \to \operatorname{id}` only pointwise, not in operator norm. -/
 theorem not_tendsto_comp_of_not_isClosed_range {𝕜 X Y κ : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X] [NormedAddCommGroup Y]
     [NormedSpace 𝕜 Y] {K : X →L[𝕜] Y} {R : κ → Y →L[𝕜] X} {l : Filter κ} [l.NeBot]
@@ -92,35 +101,38 @@ variable {𝕜 X Y : Type*} [RCLike 𝕜]
   [NormedAddCommGroup X] [InnerProductSpace 𝕜 X]
   [NormedAddCommGroup Y] [InnerProductSpace 𝕜 Y] {κ : Type*}
 
-/-- A **linear regularization scheme** for `K` along a filter `l` on the parameters: a family of
-bounded operators with `R a y → K† y` along `l` for every `y` in the domain of `K†`. -/
+/-- A *linear regularization scheme* for {lean}`K` along a filter {lean}`l` on the parameters: a
+family of bounded operators with $`R(a)(y) \to K^\dagger(y)` along {lean}`l` for every $`y` in the
+domain of $`K^\dagger`. -/
 def IsRegularizationScheme (K : X →L[𝕜] Y) (R : κ → Y →L[𝕜] X) (l : Filter κ) : Prop :=
   ∀ y : (generalizedInverse K).domain, Tendsto (fun a ↦ R a y) l (𝓝 (generalizedInverse K y))
 
-/-- A **regular parameter choice** `α(δ, yᵟ)`: for every exact `y` in the domain of `K†` and every
-`ε > 0` there is `δ₀ > 0` with `‖R (α δ yᵟ) yᵟ - K† y‖ < ε` whenever `0 < δ < δ₀` and
-`‖yᵟ - y‖ ≤ δ`. -/
+/-- A *regular parameter choice* $`\alpha(\delta, y^\delta)`: for every exact $`y` in the domain of
+$`K^\dagger` and every $`\varepsilon > 0` there is $`\delta_0 > 0` with
+$`\|R(\alpha(\delta, y^\delta))(y^\delta) - K^\dagger(y)\| < \varepsilon` whenever
+$`0 < \delta < \delta_0` and $`\|y^\delta - y\| \le \delta`. -/
 def IsRegularParameterChoice (K : X →L[𝕜] Y) (R : κ → Y →L[𝕜] X) (α : ℝ → Y → κ) : Prop :=
   ∀ y : (generalizedInverse K).domain, ∀ ε > 0, ∃ δ₀ > 0, ∀ δ, 0 < δ → δ < δ₀ →
     ∀ yδ : Y, ‖yδ - y‖ ≤ δ → ‖R (α δ yδ) yδ - generalizedInverse K y‖ < ε
 
 variable {K : X →L[𝕜] Y} {R : κ → Y →L[𝕜] X} {l : Filter κ}
 
-/-- The defining property of `TauCeti.IsRegularizationScheme`. -/
+/-- The defining property of {name}`TauCeti.IsRegularizationScheme`. -/
 theorem isRegularizationScheme_iff :
     IsRegularizationScheme K R l ↔ ∀ y : (generalizedInverse K).domain,
       Tendsto (fun a ↦ R a y) l (𝓝 (generalizedInverse K y)) :=
   Iff.rfl
 
-/-- The defining property of `TauCeti.IsRegularParameterChoice`. -/
+/-- The defining property of {name}`TauCeti.IsRegularParameterChoice`. -/
 theorem isRegularParameterChoice_iff {α : ℝ → Y → κ} :
     IsRegularParameterChoice K R α ↔ ∀ y : (generalizedInverse K).domain, ∀ ε > 0, ∃ δ₀ > 0,
       ∀ δ, 0 < δ → δ < δ₀ → ∀ yδ : Y, ‖yδ - y‖ ≤ δ →
         ‖R (α δ yδ) yδ - generalizedInverse K y‖ < ε :=
   Iff.rfl
 
-/-- A family `R` is a regularization scheme for `K` if and only if `R a (K x) → x` for every `x`
-orthogonal to the kernel of `K` and `R a z → 0` for every `z` orthogonal to the range of `K`. -/
+/-- A family {lean}`R` is a regularization scheme for {lean}`K` if and only if $`R(a)(K(x)) \to x`
+for every $`x` orthogonal to the kernel of {lean}`K` and $`R a z \to 0` for every $`z` orthogonal to
+the range of {lean}`K`. -/
 theorem isRegularizationScheme_iff_forall_mem_orthogonal :
     IsRegularizationScheme K R l ↔
       (∀ x ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ, Tendsto (fun a ↦ R a (K x)) l (𝓝 x)) ∧
@@ -134,9 +146,9 @@ theorem isRegularizationScheme_iff_forall_mem_orthogonal :
   have h := (h₁ _ hx).add (h₂ _ hz)
   simpa only [← map_add, add_sub_cancel, add_zero] using h
 
-/-- **Schemes for an injective operator.** For injective `K`, a family `R` is a regularization
-scheme if and only if `R a (K x) → x` for every `x` and `R a z → 0` for every `z` orthogonal to
-the range of `K`; for dense range the second condition is empty. -/
+/-- *Schemes for an injective operator.* For injective {lean}`K`, a family {lean}`R` is a
+regularization scheme if and only if $`R(a)(K(x)) \to x` for every $`x` and $`R a z \to 0` for every
+$`z` orthogonal to the range of {lean}`K`; for dense range the second condition is empty. -/
 theorem isRegularizationScheme_iff_of_injective (hK : Function.Injective K) :
     IsRegularizationScheme K R l ↔
       (∀ x, Tendsto (fun a ↦ R a (K x)) l (𝓝 x)) ∧
@@ -145,9 +157,9 @@ theorem isRegularizationScheme_iff_of_injective (hK : Function.Injective K) :
     rw [LinearMap.ker_eq_bot.2 hK, Submodule.bot_orthogonal_eq_top]
   simp [isRegularizationScheme_iff_forall_mem_orthogonal, hker]
 
-/-- **A priori parameter choice.** If `R` is a regularization scheme along `l`, `α δ → l` and the
-propagated noise `δ ‖R (α δ)‖` tends to `0` as `δ → 0⁺`, then the choice `(δ, yᵟ) ↦ α δ` is
-regular. -/
+/-- *A priori parameter choice.* If {lean}`R` is a regularization scheme along {lean}`l`,
+$`\alpha \delta \to l` and the propagated noise $`\delta \|R (\alpha \delta)\|` tends to $`0` as
+$`\delta \to 0^+`, then the choice $`(\delta, y^\delta) \mapsto \alpha(\delta)` is regular. -/
 theorem IsRegularizationScheme.isRegularParameterChoice (hR : IsRegularizationScheme K R l)
     (α : ℝ → κ) (hα : Tendsto α (𝓝[>] 0) l)
     (hnoise : Tendsto (fun δ ↦ δ * ‖R (α δ)‖) (𝓝[>] 0) (𝓝 0)) :

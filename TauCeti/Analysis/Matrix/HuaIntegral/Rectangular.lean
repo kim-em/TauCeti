@@ -11,18 +11,20 @@ import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.Analysis.Real.Pi.Bounds
 import TauCeti.LinearAlgebra.Matrix.Gram.Completion
 
+set_option doc.verso true
+
 /-!
 # Hua bounds for rectangular affine families
 
-If `B` has independent columns, the parameters in `B * X + C` can have fewer rows
+If $`B` has independent columns, the parameters in $`B \cdot X + C` can have fewer rows
 than the matrices in its image. The Hua bound is governed by the Gram determinant
-of `B`, not a determinant in the larger ambient row space. The component of `C`
-orthogonal to the columns of `B` improves the bound by adding its Gram matrix to
+of $`B`, not a determinant in the larger ambient row space. The component of $`C`
+orthogonal to the columns of $`B` improves the bound by adding its Gram matrix to
 the constant positive definite part of the denominator.
 
 This is the affine integration step in the Schur weight estimate of
 `New.RealPlace.exists_majorant_volumeRatio_inv_pow` in [lsernau/grh-lean][schur-weight],
-using Hua's integral bound (*Harmonic Analysis of Functions of Several Complex Variables*).
+using Hua's integral bound (_Harmonic Analysis of Functions of Several Complex Variables_).
 
 [schur-weight]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean
 -/
@@ -34,9 +36,9 @@ open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator
 
 namespace Matrix.PosDef
 
-/-- The Hua bound on the affine family `B * X + C`, integrated over the parameter matrix `X`.
-The Jacobian is `‖det (Bᴴ * B)‖ ^ card κ`. The positive definiteness condition is on
-`G` plus the Gram matrix of the component of `C` perpendicular to the columns of `B`. -/
+/-- The Hua bound on the affine family $`B \cdot X + C`, integrated over the parameter matrix $`X`.
+The Jacobian is {lean}`‖det (Bᴴ * B)‖ ^ card κ`. The positive definiteness condition is on {lean}`G`
+plus the Gram matrix of the component of {lean}`C` perpendicular to the columns of {lean}`B`. -/
 theorem lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_rectangular
     {ι κ ν : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [Fintype ν]
     {B : Matrix ν ι ℂ} (hB : (Bᴴ * B).PosDef) (C : Matrix ν κ ℂ)

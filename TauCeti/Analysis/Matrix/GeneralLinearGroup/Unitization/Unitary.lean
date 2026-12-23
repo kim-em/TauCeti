@@ -7,32 +7,38 @@ module
 
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Polar
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unitary representatives of `K₁` of a nonunital C⋆-algebra
+# Unitary representatives of $`K_1` of a nonunital C⋆-algebra
 
-For a nonunital C⋆-algebra `A`, `K₁(A)` (`TauCeti.UnitizationKOne ℂ A`) is the kernel of the map
-`π₀GL_∞(A⁺) → π₀GL_∞(ℂ)` induced by the scalar part of the unitization. This file gives its
-classical description by unitaries of `A⁺` whose scalar part is the identity (Blackadar 8.1.5):
+For a nonunital C⋆-algebra $`A`, $`K_1(A)` ({name}`TauCeti.UnitizationKOne` over $`\mathbb{C}`) is
+the kernel of the map
+$`\pi_0\operatorname{GL}_{\infty}(A^+) \to \pi_0\operatorname{GL}_{\infty}(\mathbb{C})` induced by
+the scalar part of the unitization. This file gives its classical description by unitaries of $`A^+`
+whose scalar part is the identity (Blackadar 8.1.5):
 
-* every class of `π₀GL_∞(A⁺)`, which is all of `K₁(A)` (`TauCeti.UnitizationKOne.eq_top`), is the
-  class of a unitary matrix over `A⁺` with scalar part `1`
-  (`TauCeti.UnitizationKOne.exists_mem_unitary_mk_eq`);
-* two unitary matrices over `A⁺` with scalar part `1` have the same class exactly when, after a
-  common stabilization, they are joined by a path of unitary matrices with scalar part `1`
-  (`TauCeti.UnitizationKOne.mk_eq_mk_iff_exists_path_unitary`).
+* every class of $`\pi_0\operatorname{GL}_{\infty}(A^+)`, which is all of $`K_1(A)`
+  ({name}`TauCeti.UnitizationKOne.eq_top`), is the class of a unitary matrix over $`A^+` with scalar
+  part $`1` ({forward}`TauCeti.UnitizationKOne.exists_mem_unitary_mk_eq`);
+* two unitary matrices over $`A^+` with scalar part $`1` have the same class exactly when, after a
+  common stabilization, they are joined by a path of unitary matrices with scalar part $`1`
+  ({forward}`TauCeti.UnitizationKOne.mk_eq_mk_iff_exists_path_unitary`).
 
-Both come from the unitary description of `π₀GL_∞(A⁺)` for the unital C⋆-algebra `A⁺`
-(`TauCeti.StableComponentGroup.exists_mem_unitary_mk_eq`,
-`TauCeti.StableComponentGroup.mk_eq_mk_iff_exists_path_unitary`) and the retraction
-`g ↦ g · s(g)⁻¹` onto the matrices with scalar part `1` (`TauCeti.unitizationGLRetract`), which
-preserves classes (`TauCeti.UnitizationKOne.mk_unitizationGLRetract`) and unitary matrices
-(`TauCeti.coe_unitizationGLRetract_mem_unitary`): the scalar part of a unitary matrix is a unitary
-scalar matrix.
+Both come from the unitary description of $`\pi_0\operatorname{GL}_{\infty}(A^+)` for the unital
+C⋆-algebra $`A^+` ({name}`TauCeti.StableComponentGroup.exists_mem_unitary_mk_eq`,
+{name}`TauCeti.StableComponentGroup.mk_eq_mk_iff_exists_path_unitary`) and the retraction
+$`g \mapsto g \cdot s(g)^{-1}` onto the matrices with scalar part $`1`
+({name}`TauCeti.unitizationGLRetract`), which preserves classes
+({name}`TauCeti.UnitizationKOne.mk_unitizationGLRetract`) and unitary matrices
+({name}`TauCeti.coe_unitizationGLRetract_mem_unitary`): the scalar part of a unitary matrix is a
+unitary scalar matrix.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Mathematical Sciences Research
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Mathematical Sciences Research
   Institute Publications 5, Cambridge University Press (1998), 8.1.5.
 -/
 
@@ -46,9 +52,9 @@ variable {A : Type*} [NonUnitalCStarAlgebra A]
 
 namespace UnitizationKOne
 
-/-- **Unitary representatives of `K₁(A)`.** Every class of `π₀GL_∞(A⁺)`, which is all of `K₁(A)`
-by `TauCeti.UnitizationKOne.eq_top`, is the class of a unitary matrix over `A⁺` whose scalar part is
-the identity. -/
+/-- *Unitary representatives of $`K_1(A)`.* Every class of $`\pi_0\operatorname{GL}_{\infty}(A^+)`,
+which is all of $`K_1(A)` by {name}`TauCeti.UnitizationKOne.eq_top`, is the class of a unitary
+matrix over $`A^+` whose scalar part is the identity. -/
 theorem exists_mem_unitary_mk_eq (x : StableComponentGroup (Unitization ℂ A)) :
     ∃ m, ∃ u ∈ unitizationGLFstOne ℂ A (Fin m),
       (u : Matrix (Fin m) (Fin m) (Unitization ℂ A)) ∈ unitary _ ∧
@@ -57,9 +63,9 @@ theorem exists_mem_unitary_mk_eq (x : StableComponentGroup (Unitization ℂ A)) 
   exact ⟨m, unitizationGLRetract ℂ A (Fin m) g, unitizationGLRetract_mem_unitizationGLFstOne g,
     coe_unitizationGLRetract_mem_unitary hg, mk_unitizationGLRetract (by rw [eq_top]; trivial)⟩
 
-/-- **The stable homotopy criterion for `K₁(A)` in unitary form.** Two unitary matrices over
-`A⁺` with scalar part `1` have the same class exactly when, after a common stabilization, they
-are joined by a path of unitary matrices with scalar part `1`. -/
+/-- *The stable homotopy criterion for $`K_1(A)` in unitary form.* Two unitary matrices over
+$`A^+` with scalar part $`1` have the same class exactly when, after a common stabilization, they
+are joined by a path of unitary matrices with scalar part $`1`. -/
 theorem mk_eq_mk_iff_exists_path_unitary {m : ℕ} {u v : GL (Fin m) (Unitization ℂ A)}
     (hu₁ : u ∈ unitizationGLFstOne ℂ A (Fin m)) (hv₁ : v ∈ unitizationGLFstOne ℂ A (Fin m))
     (hu : (u : Matrix (Fin m) (Fin m) (Unitization ℂ A)) ∈ unitary _)

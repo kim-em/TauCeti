@@ -9,46 +9,56 @@ public import Mathlib.Order.Filter.ENNReal
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import TauCeti.Analysis.Matrix.SkeelCondition
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The componentwise condition number of a linear system
 
-Let `A` be a real square matrix, `x` a vector and `E ≥ 0`, `f ≥ 0` tolerances. The
-componentwise sensitivity of `x` at the level `ε` (`Matrix.componentwiseSensitivity`) is the
-supremum, in `ℝ≥0∞`, of the relative change `‖Δx‖∞ / (ε ‖x‖∞)` over all perturbations of the
-system `A x = b` with `(A + ΔA)(x + Δx) = b + Δb`, `|ΔA| ≤ ε E` and `|Δb| ≤ ε f` entrywise. The
-componentwise condition number `cond_{E,f}(A, x)` (`Matrix.componentwiseCond`) is its limit
-superior as `ε → 0⁺`.
+Let $`A` be a real square matrix, $`x` a vector and $`E \ge 0`, $`f \ge 0` tolerances. The
+componentwise sensitivity of $`x` at the level $`\varepsilon`
+({forward}`Matrix.componentwiseSensitivity`) is the supremum, in $`\mathbb{R}\ge0\infty`, of the
+relative change $`\|\Delta x\|_\infty / (\varepsilon \|x\|_\infty)` over all perturbations of the
+system $`A x = b` with $`(A + \Delta A)(x + \Delta x) = b + \Delta b`,
+$`|\Delta A| \le \varepsilon E` and $`|\Delta b| \le \varepsilon f` entrywise. The componentwise
+condition number $`\operatorname{cond}_{E,f}(A, x)` ({forward}`Matrix.componentwiseCond`) is its
+limit superior as $`\varepsilon \to 0^+`.
 
-For invertible `A` the sensitivity converges, and the condition number has the closed form
-`cond_{E,f}(A, x) = ‖ |A⁻¹| E |x| + |A⁻¹| f ‖∞ / ‖x‖∞` (`Matrix.componentwiseCond_eq`). The upper
-bound is the componentwise forward error bound `Matrix.norm_sub_le_of_componentwise`; the lower
-bound is attained to first order by the perturbation `ΔA = -ε D₁ E D₂`, `Δb = ε D₁ f`, with the
-sign matrices `D₁ = diag(sign (A⁻¹)ₖⱼ)` and `D₂ = diag(sign xⱼ)` at a row `k` where the closed
-form is largest. The upper bound holds at every level `ε` with `ε ‖ |A⁻¹| E ‖∞ < 1`
-(`Matrix.componentwiseSensitivity_le_ofReal`), and for nonnegative tolerances the lower bound holds
-at every such level with `0 < ε` (`Matrix.ofReal_le_componentwiseSensitivity`). The perturbed
-matrix stays invertible by `Matrix.isUnit_add_of_abs_le`.
+For invertible $`A` the sensitivity converges, and the condition number has the closed form
+$`\operatorname{cond}_{E,f}(A, x) = \| |A^{-1}| E |x| + |A^{-1}| f \|_\infty / \|x\|_\infty`
+({forward}`Matrix.componentwiseCond_eq`). The upper bound is the componentwise forward error bound
+{name}`Matrix.norm_sub_le_of_componentwise`; the lower bound is attained to first order by the
+perturbation $`\Delta A = -\varepsilon D_1 E D_2`, $`\Delta b = \varepsilon D_1 f`, with the sign
+matrices $`D_1 = \operatorname{diag}(\operatorname{sign}((A^{-1})_{kj}))` and
+$`D_2 = \operatorname{diag}(\operatorname{sign}(x_j))` at a row $`k` where the closed form is
+largest. The upper bound holds at every level $`\varepsilon` with
+$`\varepsilon \| |A^{-1}| E \|\infty < 1` ({forward}`Matrix.componentwiseSensitivity_le_ofReal`),
+and for nonnegative tolerances the lower bound holds at every such level with $`0 < \varepsilon`
+({forward}`Matrix.ofReal_le_componentwiseSensitivity`). The perturbed matrix stays invertible by
+{name}`Matrix.isUnit_add_of_abs_le`.
 
-For the tolerances `E = |A|` and `f = |b|` of a componentwise relative backward error, the
-condition number lies between Skeel's condition number `cond(A, x)` and twice it
-(`Matrix.skeelCond_le_componentwiseCond`, `Matrix.componentwiseCond_le_two_mul_skeelCond`).
+For the tolerances $`E = |A|` and $`f = |b|` of a componentwise relative backward error, the
+condition number lies between Skeel's condition number $`\operatorname{cond}(A, x)` and twice it
+({forward}`Matrix.skeelCond_le_componentwiseCond`,
+{forward}`Matrix.componentwiseCond_le_two_mul_skeelCond`).
 
-Without invertibility the closed form fails: at `A = diag(1, 0)` and `x = (1, 0)` every
-`Δx = (0, t)` is admissible, so the condition number is `⊤`.
+Without invertibility the closed form fails: at $`A = \operatorname{diag}(1, 0)` and $`x = (1, 0)`
+every $`\Delta x = (0, t)` is admissible, so the condition number is {lean}`(⊤ : ENNReal)`.
 
 ## Main declarations
 
-* `Matrix.componentwiseSensitivity`, `Matrix.componentwiseCond`: the sensitivity at a level `ε`
-  and the componentwise condition number.
-* `Matrix.tendsto_componentwiseSensitivity`, `Matrix.componentwiseCond_eq`: the closed form of the
-  componentwise condition number of an invertible matrix.
-* `Matrix.skeelCond_le_componentwiseCond`, `Matrix.componentwiseCond_le_two_mul_skeelCond`:
-  `cond(A, x) ≤ cond_{|A|,|b|}(A, x) ≤ 2 cond(A, x)`.
+* {forward}`Matrix.componentwiseSensitivity`, {forward}`Matrix.componentwiseCond`: the sensitivity
+  at a level $`\varepsilon` and the componentwise condition number.
+* {forward}`Matrix.tendsto_componentwiseSensitivity`, {forward}`Matrix.componentwiseCond_eq`: the
+  closed form of the componentwise condition number of an invertible matrix.
+* {forward}`Matrix.skeelCond_le_componentwiseCond`,
+  {forward}`Matrix.componentwiseCond_le_two_mul_skeelCond`:
+  $`\operatorname{cond}(A, x) \le \operatorname{cond}_{|A|,|b|}(A, x) \le 2 \operatorname{cond}(A, x)`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996, Theorem 7.4 and
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, SIAM, 1996, Theorem 7.4 and
   its proof, (7.9)–(7.10), p. 135, and p. 136.
 -/
 
@@ -63,18 +73,20 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n]
 
-/-- The **componentwise sensitivity** of the solution `x` of `A x = b` at the level `ε`, for the
-tolerances `E` and `f`: the supremum, in `ℝ≥0∞`, of `‖Δx‖∞ / (ε ‖x‖∞)` over all perturbations
-with `(A + ΔA)(x + Δx) = A x + Δb`, `|ΔA| ≤ ε E` and `|Δb| ≤ ε f` entrywise. It is `0` at
-`x = 0`. -/
+/-- The *componentwise sensitivity* of the solution {lean}`x` of $`A x = b` at the level {lean}`ε`,
+for the tolerances {lean}`E` and {lean}`f`: the supremum, in $`\mathbb{R}\ge0\infty`, of
+$`\|\Delta x\|_\infty / (\varepsilon \|x\|_\infty)` over all perturbations with
+$`(A + \Delta A)(x + \Delta x) = A x + \Delta b`, $`|\Delta A| \le \varepsilon E` and
+$`|\Delta b| \le \varepsilon f` entrywise. It is $`0` at $`x = 0`. -/
 def componentwiseSensitivity (A : Matrix n n ℝ) (x : n → ℝ) (E : Matrix n n ℝ) (f : n → ℝ)
     (ε : ℝ) : ℝ≥0∞ :=
   ⨆ (ΔA : Matrix n n ℝ) (Δb : n → ℝ) (Δx : n → ℝ)
     (_ : (A + ΔA) *ᵥ (x + Δx) = A *ᵥ x + Δb) (_ : ∀ i j, |ΔA i j| ≤ ε * E i j)
     (_ : ∀ i, |Δb i| ≤ ε * f i), ENNReal.ofReal (‖Δx‖ / (ε * ‖x‖))
 
-/-- The **componentwise condition number** `cond_{E,f}(A, x)`: the limit superior of the
-componentwise sensitivity `Matrix.componentwiseSensitivity A x E f ε` as `ε → 0⁺`. -/
+/-- The *componentwise condition number* $`\operatorname{cond}_{E,f}(A, x)`: the limit superior of
+the componentwise sensitivity {lean}`Matrix.componentwiseSensitivity A x E f` at the level ε as
+$`\varepsilon \to 0^+`. -/
 def componentwiseCond (A : Matrix n n ℝ) (x : n → ℝ) (E : Matrix n n ℝ) (f : n → ℝ) : ℝ≥0∞ :=
   limsup (componentwiseSensitivity A x E f) (𝓝[>] 0)
 
@@ -96,8 +108,8 @@ theorem le_componentwiseSensitivity {A ΔA E : Matrix n n ℝ} {x Δb Δx f : n 
   le_iSup_of_le ΔA <| le_iSup_of_le Δb <| le_iSup_of_le Δx <| le_iSup_of_le h <|
     le_iSup_of_le hΔA <| le_iSup_of_le hΔb le_rfl
 
-/-- The componentwise sensitivity is at most `c` exactly when every admissible perturbation
-changes `x` by a relative amount at most `c`. -/
+/-- The componentwise sensitivity is at most {lean}`c` exactly when every admissible perturbation
+changes {lean}`x` by a relative amount at most {lean}`c`. -/
 theorem componentwiseSensitivity_le_iff {A E : Matrix n n ℝ} {x f : n → ℝ} {ε : ℝ}
     {c : ℝ≥0∞} :
     componentwiseSensitivity A x E f ε ≤ c ↔
@@ -106,13 +118,13 @@ theorem componentwiseSensitivity_le_iff {A E : Matrix n n ℝ} {x f : n → ℝ}
           ENNReal.ofReal (‖Δx‖ / (ε * ‖x‖)) ≤ c := by
   simp only [componentwiseSensitivity, iSup_le_iff]
 
-/-- The componentwise sensitivity of the solution `x = 0` vanishes. -/
+/-- The componentwise sensitivity of the solution $`x = 0` vanishes. -/
 @[simp]
 theorem componentwiseSensitivity_zero_vec (A E : Matrix n n ℝ) (f : n → ℝ) (ε : ℝ) :
     componentwiseSensitivity A 0 E f ε = 0 :=
   nonpos_iff_eq_zero.1 <| componentwiseSensitivity_le_iff.2 fun _ _ _ _ _ _ ↦ by simp
 
-/-- The componentwise condition number of the solution `x = 0` vanishes. -/
+/-- The componentwise condition number of the solution $`x = 0` vanishes. -/
 @[simp]
 theorem componentwiseCond_zero_vec (A E : Matrix n n ℝ) (f : n → ℝ) :
     componentwiseCond A 0 E f = 0 := by
@@ -121,9 +133,10 @@ theorem componentwiseCond_zero_vec (A E : Matrix n n ℝ) (f : n → ℝ) :
 
 variable [DecidableEq n]
 
-/-- **Upper bound for the componentwise sensitivity.** For invertible `A` and
-`ε ‖ |A⁻¹| E ‖∞ < 1`, the sensitivity at the level `ε` is at most
-`‖ |A⁻¹| E |x| + |A⁻¹| f ‖∞ / ((1 - ε ‖ |A⁻¹| E ‖∞) ‖x‖∞)`. -/
+/-- *Upper bound for the componentwise sensitivity.* For invertible {lean}`A` and
+$`\varepsilon \| |A^{-1}| E \|\infty < 1`, the sensitivity at the level {lean}`ε` is at most
+$`\| |A^{-1}| E |x| + |A^{-1}| f \|\infty / ((1 - \varepsilon \| |A^{-1}| E \|\infty) \|x\|\infty)`.
+-/
 theorem componentwiseSensitivity_le_ofReal {A E : Matrix n n ℝ} {x f : n → ℝ} {ε : ℝ}
     (hA : IsUnit A) (hε : ε * ‖A⁻¹.map abs * E‖ < 1) :
     componentwiseSensitivity A x E f ε ≤
@@ -147,8 +160,10 @@ theorem componentwiseSensitivity_le_ofReal {A E : Matrix n n ℝ} {x f : n → �
     _ = ‖(A⁻¹.map abs * E) *ᵥ |x| + A⁻¹.map abs *ᵥ f‖ * (ε * ‖x‖) := by
         field_simp
 
-/-- For `ΔA = -ε D₁ E D₂` and `Δb = ε D₁ f` with the sign matrices `D₁ = diag(sign (A⁻¹)ₖᵢ)` and
-`D₂ = diag(sign xⱼ)`, the `k`-th entry of `A⁻¹ (Δb - ΔA x)` is `ε (|A⁻¹| E |x| + |A⁻¹| f)ₖ`. -/
+/-- For $`\Delta A = -\varepsilon D_1 E D_2` and $`\Delta b = \varepsilon D_1 f` with the sign
+matrices $`D_1 = \operatorname{diag}(\operatorname{sign}((A^{-1})_{ki}))` and
+$`D_2 = \operatorname{diag}(\operatorname{sign}(x_j))`, the {lean}`k`-th entry of
+$`A^{-1} (\Delta b - \Delta A x)` is $`\varepsilon (|A^{-1}| E |x| + |A^{-1}| f)_k`. -/
 private theorem inv_mulVec_signPerturbation_apply (A E : Matrix n n ℝ) (x f : n → ℝ) (ε : ℝ)
     (k : n) :
     (A⁻¹ *ᵥ ((fun i ↦ ε * SignType.sign (A⁻¹ k i) * f i) -
@@ -167,8 +182,9 @@ private theorem inv_mulVec_signPerturbation_apply (A E : Matrix n n ℝ) (x f : 
   rw [hx, ← self_mul_sign (A⁻¹ k i)]
   ring
 
-/-- For an admissible perturbation, the first-order change `A⁻¹ (Δb - ΔA x)` is at most
-`(1 + ε ‖ |A⁻¹| E ‖∞) ‖Δx‖∞`, since it equals `Δx + A⁻¹ ΔA Δx`. -/
+/-- For an admissible perturbation, the first-order change $`A^{-1} (\Delta b - \Delta A x)` is at
+most $`(1 + \varepsilon \| |A^{-1}| E \|_\infty) \|\Delta x\|_\infty`, since it equals
+$`\Delta x + A^{-1} \Delta A \Delta x`. -/
 private theorem norm_inv_mulVec_sub_le {A ΔA E : Matrix n n ℝ} {x Δb Δx : n → ℝ} {ε : ℝ}
     (hA : IsUnit A) (hε₀ : 0 ≤ ε) (h : (A + ΔA) *ᵥ (x + Δx) = A *ᵥ x + Δb)
     (hΔA : ∀ i j, |ΔA i j| ≤ ε * E i j) :
@@ -182,9 +198,11 @@ private theorem norm_inv_mulVec_sub_le {A ΔA E : Matrix n n ℝ} {x Δb Δx : n
   rw [hΔx, add_mul, one_mul]
   exact (norm_add_le _ _).trans (add_le_add_right (norm_mulVec_mulVec_le_of_abs_le hε₀ hΔA) _)
 
-/-- **Lower bound for the componentwise sensitivity.** For invertible `A`, nonnegative
-tolerances and `0 < ε` with `ε ‖ |A⁻¹| E ‖∞ < 1`, the sensitivity at the level `ε` is at least
-`‖ |A⁻¹| E |x| + |A⁻¹| f ‖∞ / ((1 + ε ‖ |A⁻¹| E ‖∞) ‖x‖∞)`. -/
+/-- *Lower bound for the componentwise sensitivity.* For invertible {lean}`A`, nonnegative
+tolerances and $`0 < \varepsilon` with $`\varepsilon \| |A^{-1}| E \|\infty < 1`, the sensitivity at
+the level {lean}`ε` is at least
+$`\| |A^{-1}| E |x| + |A^{-1}| f \|\infty / ((1 + \varepsilon \| |A^{-1}| E \|\infty) \|x\|\infty)`.
+-/
 theorem ofReal_le_componentwiseSensitivity {A E : Matrix n n ℝ} {x f : n → ℝ} {ε : ℝ}
     (hA : IsUnit A) (hE : ∀ i j, 0 ≤ E i j) (hf : ∀ i, 0 ≤ f i) (hε₀ : 0 < ε)
     (hε : ε * ‖A⁻¹.map abs * E‖ < 1) :
@@ -236,9 +254,9 @@ theorem ofReal_le_componentwiseSensitivity {A E : Matrix n n ℝ} {x f : n → �
   rw [div_le_div_iff₀ (by positivity) (mul_pos hε₀ hx)]
   linarith [mul_le_mul_of_nonneg_right hlow hx.le]
 
-/-- **The componentwise condition number** (Higham, (7.10)). For invertible `A` and nonnegative
-tolerances `E`, `f`, the componentwise sensitivity converges as `ε → 0⁺` to
-`‖ |A⁻¹| E |x| + |A⁻¹| f ‖∞ / ‖x‖∞`. -/
+/-- *The componentwise condition number* (Higham, (7.10)). For invertible {lean}`A` and nonnegative
+tolerances {lean}`E`, {lean}`f`, the componentwise sensitivity converges as $`\varepsilon \to 0^+`
+to $`\| |A^{-1}| E |x| + |A^{-1}| f \|\infty / \|x\|\infty`. -/
 theorem tendsto_componentwiseSensitivity {A E : Matrix n n ℝ} {x f : n → ℝ} (hA : IsUnit A)
     (hE : ∀ i j, 0 ≤ E i j) (hf : ∀ i, 0 ≤ f i) :
     Tendsto (componentwiseSensitivity A x E f) (𝓝[>] 0)
@@ -265,16 +283,18 @@ theorem tendsto_componentwiseSensitivity {A E : Matrix n n ℝ} {x f : n → ℝ
   · filter_upwards [hev] with ε ⟨_, hε⟩
     simpa [sub_eq_add_neg] using componentwiseSensitivity_le_ofReal (f := f) (x := x) hA hε
 
-/-- **The componentwise condition number** (Higham, (7.10)). For invertible `A` and nonnegative
-tolerances `E`, `f`, `cond_{E,f}(A, x) = ‖ |A⁻¹| E |x| + |A⁻¹| f ‖∞ / ‖x‖∞`. -/
+/-- *The componentwise condition number* (Higham, (7.10)). For invertible {lean}`A` and nonnegative
+tolerances {lean}`E`, {lean}`f`,
+$`\operatorname{cond}_{E,f}(A, x) = \| |A^{-1}| E |x| + |A^{-1}| f \|_\infty / \|x\|_\infty`. -/
 theorem componentwiseCond_eq {A E : Matrix n n ℝ} {x f : n → ℝ} (hA : IsUnit A)
     (hE : ∀ i j, 0 ≤ E i j) (hf : ∀ i, 0 ≤ f i) :
     componentwiseCond A x E f =
       ENNReal.ofReal (‖(A⁻¹.map abs * E) *ᵥ |x| + A⁻¹.map abs *ᵥ f‖ / ‖x‖) :=
   (tendsto_componentwiseSensitivity hA hE hf).limsup_eq
 
-/-- **Skeel's condition number bounds the componentwise one from below**:
-`cond(A, x) ≤ cond_{|A|,|b|}(A, x)` for `b = A x`. At a singular `A` the left side is `0`. -/
+/-- *Skeel's condition number bounds the componentwise one from below*:
+$`\operatorname{cond}(A, x) \le \operatorname{cond}_{|A|,|b|}(A, x)` for $`b = A x`. At a singular
+{lean}`A` the left side is $`0`. -/
 theorem skeelCond_le_componentwiseCond (A : Matrix n n ℝ) (x : n → ℝ) :
     ENNReal.ofReal (skeelCond A x) ≤ componentwiseCond A x (A.map abs) |A *ᵥ x| := by
   by_cases hA : IsUnit A
@@ -291,9 +311,9 @@ theorem skeelCond_le_componentwiseCond (A : Matrix n n ℝ) (x : n → ℝ) :
     linarith
   · simp [skeelCond_of_not_isUnit hA]
 
-/-- **The componentwise condition number is at most twice Skeel's**:
-`cond_{|A|,|b|}(A, x) ≤ 2 cond(A, x)` for invertible `A` and `b = A x`, since
-`|A⁻¹| |b| ≤ |A⁻¹| |A| |x|`. -/
+/-- *The componentwise condition number is at most twice Skeel's*:
+$`\operatorname{cond}_{|A|,|b|}(A, x) \le 2 \operatorname{cond}(A, x)` for invertible {lean}`A` and
+$`b = A x`, since $`|A^{-1}| |b| \le |A^{-1}| |A| |x|`. -/
 theorem componentwiseCond_le_two_mul_skeelCond {A : Matrix n n ℝ} (hA : IsUnit A)
     (x : n → ℝ) :
     componentwiseCond A x (A.map abs) |A *ᵥ x| ≤ 2 * ENNReal.ofReal (skeelCond A x) := by

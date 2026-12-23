@@ -8,22 +8,26 @@ module
 public import TauCeti.Analysis.InverseProblems.GeneralizedInverse
 public import TauCeti.Analysis.InverseProblems.SingularSystem
 public import TauCeti.Analysis.Normed.Operator.Compact.ClosedRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Picard series for the generalized inverse
 
 For an operator with a singular system, square summability of the coefficients
-`⟪gᵢ, y⟫ / σᵢ` characterizes the domain of the generalized inverse. The component of
-`y` orthogonal to the range contributes nothing to these coefficients. Thus, unlike
-solvability of `K x = y`, existence of a least-squares solution requires no further
-orthogonality condition on the data.
+$`\langle g_i, y\rangle / \sigma_i` characterizes the domain of the generalized inverse. The
+component of $`y` orthogonal to the range contributes nothing to these coefficients. Thus, unlike
+solvability of $`K x = y`, existence of a least-squares solution requires no further orthogonality
+condition on the data.
 
-* `TauCeti.IsSingularSystem.mem_generalizedInverseDomain_iff_picard` gives the domain criterion.
-* `TauCeti.IsSingularSystem.hasSum_generalizedInverse` expands the minimal-norm solution.
-* `IsCompactOperator.exists_norm_lt_lt_norm_generalizedInverse` shows the instability of
+* {forward}`TauCeti.IsSingularSystem.mem_generalizedInverseDomain_iff_picard` gives the domain
+  criterion.
+* {forward}`TauCeti.IsSingularSystem.hasSum_generalizedInverse` expands the minimal-norm solution.
+* {forward}`IsCompactOperator.exists_norm_lt_lt_norm_generalizedInverse` shows the instability of
   inversion at infinite rank, even for data in the range.
 
-See H. W. Engl, M. Hanke and A. Neubauer, *Regularization of Inverse Problems* (1996),
+See H. W. Engl, M. Hanke and A. Neubauer, _Regularization of Inverse Problems_ (1996),
 Proposition 2.7 and Theorem 2.8, pp. 37–38.
 -/
 
@@ -41,9 +45,9 @@ namespace TauCeti.IsSingularSystem
 
 variable {σ : ι → ℝ} {e : ι → X} {g : ι → Y}
 
-/-- **Picard's criterion for the generalized inverse.** A datum belongs to the domain of
-`K†` exactly when its coefficients along the left singular vectors, divided by the
-corresponding singular values, are square summable. -/
+/-- *Picard's criterion for the generalized inverse.* A datum belongs to the domain of
+{lean}`generalizedInverse K` exactly when its coefficients along the left singular vectors, divided
+by the corresponding singular values, are square summable. -/
 theorem mem_generalizedInverseDomain_iff_picard (h : IsSingularSystem K σ e g) (y : Y) :
     y ∈ generalizedInverseDomain K ↔ Summable fun i ↦ ‖⟪g i, y⟫_𝕜‖ ^ 2 / σ i ^ 2 := by
   have hcoeff (i : ι) :
@@ -55,8 +59,8 @@ theorem mem_generalizedInverseDomain_iff_picard (h : IsSingularSystem K σ e g) 
   simp only [← K.orthogonal_range, orthogonal_orthogonal_eq_closure, starProjection_apply_mem,
     true_and, hcoeff]
 
-/-- The coefficient of the minimal-norm least-squares solution along `eᵢ` is
-`σᵢ⁻¹ ⟪gᵢ, y⟫`, even when the residual is nonzero. -/
+/-- The coefficient of the minimal-norm least-squares solution along $`e_i` is
+$`\sigma_i^{-1} \langle g_i, y\rangle`, even when the residual is nonzero. -/
 theorem inner_e_generalizedInverse (h : IsSingularSystem K σ e g) (i : ι)
     (y : (generalizedInverse K).domain) :
     ⟪e i, generalizedInverse K y⟫_𝕜 = (σ i : 𝕜)⁻¹ * ⟪g i, (y : Y)⟫_𝕜 := by
@@ -64,8 +68,8 @@ theorem inner_e_generalizedInverse (h : IsSingularSystem K σ e g) (i : ι)
   rw [inner_sub_right, sub_eq_zero, h.inner_g_apply] at hi
   rw [hi, inv_mul_cancel_left₀ (h.ofReal_ne_zero i)]
 
-/-- **The Picard series.** For each datum in the domain of `K†`, the series of reciprocal
-singular values times the data coefficients converges to the minimal-norm least-squares
+/-- *The Picard series.* For each datum in the domain of {lean}`generalizedInverse K`, the series of
+reciprocal singular values times the data coefficients converges to the minimal-norm least-squares
 solution. -/
 theorem hasSum_generalizedInverse (h : IsSingularSystem K σ e g)
     (y : (generalizedInverse K).domain) :

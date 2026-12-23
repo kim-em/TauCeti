@@ -23,11 +23,11 @@ set_option doc.verso true
 
 Let $`N` be a unitarily invariant seminorm on the linear maps $`E \to F` between finite-dimensional
 inner product spaces. For symmetric $`P` on $`F` and $`Q` on $`E` and every $`X : E \to F`, the
-*Bhatia–Davis inequality* `2 N (P X Q) ≤ N (P² X + X Q²)` holds. For $`E = F`, $`P = Q` and
+*Bhatia–Davis inequality* $`2 N(P X Q) \le N(P^2 X + X Q^2)` holds. For $`E = F`, $`P = Q` and
 symmetric $`X` it is Kittaneh's lemma: the product $`P \cdot (X P)` is symmetric, so its seminorm is
 at most that of the real part $`(X P^2 + P^2 X) / 2` of the reversed product $`(X P) \cdot P`. The
 general case passes to $`E \times F`: the Hermitian dilation of $`X` is symmetric, conjugating it by
-the block sum $`Q \oplus P` gives the dilation of `P X Q`, and its anticommutator with
+the block sum $`Q \oplus P` gives the dilation of $`P X Q`, and its anticommutator with
 $`(Q \oplus P)^2` is the dilation of $`P^2 X + X Q^2`. The Ky Fan $`2k`-sum of a dilation is twice
 the Ky Fan $`k`-sum of the map, and the Ky Fan dominance theorem transfers the inequality from the
 Ky Fan norms to $`N`.
@@ -39,7 +39,7 @@ inequality $`2 g ((s + t)/2) \le g s + g t`; since $`g` is bounded, it is convex
 The function need not be continuous at $`\pm c`: with $`0^0 = 1`, the power $`B^s` of a singular
 $`B` jumps at $`s = 0`.
 
-The *Heinz inequality* `N (A^t X B^(1-t) + A^(1-t) X B^t) ≤ N (A X + X B)` for $`t \in [0, 1]` is
+The *Heinz inequality* $`N(A^t X B^{1-t} + A^{1-t} X B^t) \le N(A X + X B)` for $`t \in [0, 1]` is
 the bound of $`g` by its value at the ends of the interval, for $`c = 1 / 2`.
 
 ## Main results
@@ -55,7 +55,7 @@ the bound of $`g` by its value at the ends of the interval, for $`c = 1 / 2`.
   {forward}`TauCeti.UnitarilyInvariantSeminorm.mat_heinz_le`: the same for matrices, the powers
   taken in Mathlib's {name}`cfc`.
 * {forward}`TauCeti.UnitarilyInvariantSeminorm.two_mul_mat_cfc_rpow_mul_cfc_rpow_le`: the
-  Bhatia–Davis inequality `2 N (A^(1/2) X B^(1/2)) ≤ N (A X + X B)` for positive semidefinite $`A`,
+  Bhatia–Davis inequality $`2 N(A^{1/2} X B^{1/2}) \le N(A X + X B)` for positive semidefinite $`A`,
   $`B`.
 
 ## References
@@ -79,7 +79,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
 namespace TauCeti.UnitarilyInvariantSeminorm
 
 /-- *Bhatia–Davis for a symmetric middle factor*: for symmetric {lean}`P` and {lean}`X`,
-`2 N (P X P) ≤ N (P² X + X P²)`. This is Kittaneh's lemma applied to $`P \cdot (X P)`. -/
+$`2 N(P X P) \le N(P^2 X + X P^2)`. This is Kittaneh's lemma applied to $`P \cdot (X P)`. -/
 private theorem two_mul_map_comp_comp_le_of_isSymmetric (N : UnitarilyInvariantSeminorm 𝕜 E E)
     {P X : E →ₗ[𝕜] E} (hP : P.IsSymmetric) (hX : X.IsSymmetric) :
     2 * N (P ∘ₗ X ∘ₗ P) ≤ N (P ∘ₗ P ∘ₗ X + X ∘ₗ P ∘ₗ P) := by
@@ -94,7 +94,8 @@ private theorem two_mul_map_comp_comp_le_of_isSymmetric (N : UnitarilyInvariantS
   linarith
 
 /-- *The Bhatia–Davis inequality* for symmetric factors: for symmetric {lean}`P`, {lean}`Q` and
-every {lean}`X`, `2 N (P X Q) ≤ N (P² X + X Q²)` in every unitarily invariant seminorm {lean}`N`. -/
+every {lean}`X`, $`2 N(P X Q) \le N(P^2 X + X Q^2)` in every unitarily invariant seminorm {lean}`N`.
+-/
 theorem two_mul_map_comp_comp_le (N : UnitarilyInvariantSeminorm 𝕜 E F) {P : F →ₗ[𝕜] F}
     {Q : E →ₗ[𝕜] E} (hP : P.IsSymmetric) (hQ : Q.IsSymmetric) (X : E →ₗ[𝕜] F) :
     2 * N (P ∘ₗ X ∘ₗ Q) ≤ N (P ∘ₗ P ∘ₗ X + X ∘ₗ Q ∘ₗ Q) := by
@@ -135,7 +136,7 @@ private noncomputable abbrev rpowComp (hA : A.IsPositive) (hB : B.IsPositive) (X
     (a b : ℝ) : E →ₗ[𝕜] F :=
   hA.isSymmetric.cfc (· ^ a) ∘ₗ X ∘ₗ hB.isSymmetric.cfc (· ^ b)
 
-/-- `A^d (A^a X B^b) = A^(d + a) X B^b`. -/
+/-- $`A^d (A^a X B^b) = A^{d + a} X B^b`. -/
 private theorem cfc_rpow_comp_rpowComp (hA : A.IsPositive) (hB : B.IsPositive) (X : E →ₗ[𝕜] F)
     {d a : ℝ} (b : ℝ) (hd : 0 ≤ d) (ha : 0 ≤ a) :
     hA.isSymmetric.cfc (· ^ d) ∘ₗ rpowComp hA hB X a b = rpowComp hA hB X (d + a) b := by
@@ -155,9 +156,9 @@ private noncomputable abbrev heinzSum (hA : A.IsPositive) (hB : B.IsPositive) (X
   rpowComp hA hB X (c + t) (c - t) + rpowComp hA hB X (c - t) (c + t)
 
 /-- *Midpoint convexity*: for $`-c \le s` and $`s + 2 d \le c` with $`d \ge 0`, the seminorm of the
-Heinz sum at $`s + d` is at most the mean of those at {lean}`s` and `s + 2 d`. It is the
+Heinz sum at $`s + d` is at most the mean of those at {lean}`s` and {lean}`s + 2 * d`. It is the
 Bhatia–Davis inequality for the factors $`A^d`, $`B^d` and the middle factor
-$`A^u X B^v + A^v X B^u`, where $`u = c + s` and `v = c - (s + 2 d)`. -/
+$`A^u X B^v + A^v X B^u`, where $`u = c + s` and $`v = c - (s + 2 d)`. -/
 private theorem two_mul_map_heinzSum_le (N : UnitarilyInvariantSeminorm 𝕜 E F)
     (hA : A.IsPositive) (hB : B.IsPositive) (X : E →ₗ[𝕜] F) {c s d : ℝ} (hu : 0 ≤ c + s)
     (hd : 0 ≤ d) (hv : 0 ≤ c - (s + 2 * d)) :
@@ -251,7 +252,7 @@ theorem isMinOn_map_heinz (N : UnitarilyInvariantSeminorm 𝕜 E F) (hA : A.IsPo
   exact h
 
 /-- *The Heinz inequality* for linear maps: for positive {lean}`A`, {lean}`B`, every {lean}`X` and
-$`t \in [0, 1]`, `N (A^t X B^(1-t) + A^(1-t) X B^t) ≤ N (A X + X B)` in every unitarily invariant
+$`t \in [0, 1]`, $`N(A^t X B^{1-t} + A^{1-t} X B^t) \le N(A X + X B)` in every unitarily invariant
 seminorm {lean}`N`, the powers being taken in the functional calculus of {lean}`A` and {lean}`B`. -/
 theorem map_heinz_le (N : UnitarilyInvariantSeminorm 𝕜 E F) (hA : A.IsPositive)
     (hB : B.IsPositive) (X : E →ₗ[𝕜] F) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
@@ -279,7 +280,7 @@ variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 
 open scoped ComplexOrder
 
-/-- The Euclidean linear map of `f(A) X g(B) + g(A) X f(B)`. -/
+/-- The Euclidean linear map of $`f(A) X g(B) + g(A) X f(B)`. -/
 private theorem toEuclideanLin_cfc_mul_mul_cfc_add {A : Matrix m m 𝕜} {B : Matrix n n 𝕜}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (X : Matrix m n 𝕜) (f g : ℝ → ℝ) :
     (cfc f A * X * cfc g B + cfc g A * X * cfc f B).toEuclideanLin =
@@ -320,8 +321,9 @@ theorem isMinOn_mat_heinz
     (Matrix.isPositive_toEuclideanLin_iff.mpr hB) X.toEuclideanLin c
 
 /-- *The Heinz inequality* for matrices: for positive semidefinite {lean}`A`, {lean}`B`, every
-{lean}`X` and $`t \in [0, 1]`, `N (A^t X B^(1-t) + A^(1-t) X B^t) ≤ N (A X + X B)` for every
-unitarily invariant seminorm {lean}`N` on the Euclidean linear maps, the powers being `cfc (· ^ t)`.
+{lean}`X` and $`t \in [0, 1]`, $`N(A^t X B^{1-t} + A^{1-t} X B^t) \le N(A X + X B)` for every
+unitarily invariant seminorm {lean}`N` on the Euclidean linear maps, the powers being
+{lean}`(cfc (fun x : ℝ ↦ x ^ t) : Matrix m m 𝕜 → Matrix m m 𝕜)`.
 -/
 theorem mat_heinz_le
     (N : UnitarilyInvariantSeminorm 𝕜 (EuclideanSpace 𝕜 n) (EuclideanSpace 𝕜 m))

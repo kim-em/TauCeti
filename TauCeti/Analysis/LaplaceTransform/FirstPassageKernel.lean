@@ -15,46 +15,55 @@ import TauCeti.Analysis.Complex.Sector.RealPart
 import TauCeti.Analysis.Fourier.IntegrableUniqueness
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Probability.Distributions.Levy.CharFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-passage kernel and its Laplace transform
 
-For complex `a` the first-passage kernel is
+For complex $`a` the first-passage kernel is
 
-`ψ_a(t) = a / (2√π) · t^{-3/2} · exp (-a² / (4t))`, `t > 0`.
+$`\psi_a(t) = a / (2\sqrt{\pi}) \cdot t^{-3/2} \cdot \exp (-a^2 / (4t))`, $`t > 0`.
 
-For real `a > 0` it is the density of the first passage time to the level `a` of a Brownian motion
-with variance `2t` at time `t`, which is the Lévy law with location `0` and scale `a² / 2`.
+For real $`a > 0` it is the density of the first passage time to the level $`a` of a Brownian motion
+with variance $`2t` at time $`t`, which is the Lévy law with location $`0` and scale $`a^2 / 2`.
 
-In the sector `Re a² > 0`, `Re a > 0`, that is `|arg a| < π / 4`, its Laplace transform converges
-absolutely for `Re s ≥ 0` and is `exp (-a √s)`, with the principal square root; at `s = 0` this is
-`∫₀^∞ ψ_a = 1`. These exponentials multiply, so the kernels form a semigroup under convolution on
-`(0, ∞)`: `ψ_a ∗ ψ_b = ψ_{a+b}`.
+In the sector $`\operatorname{Re} a^2 > 0`, $`\operatorname{Re} a > 0`, that is
+$`|\arg a| < \pi / 4`, its Laplace transform converges absolutely for $`\operatorname{Re} s \ge 0`
+and is $`\exp (-a \sqrt{s})`, with the principal square root; at $`s = 0` this is
+$`\int_0^\infty \psi_a = 1`. These exponentials multiply, so the kernels form a semigroup under
+convolution on $`(0, \infty)`: $`\psi_a * \psi_b = \psi_{a+b}`.
 
-For real `a > 0` the transform is the complex moment-generating function of the Lévy law
-(`TauCeti.Probability.integral_Ioi_cexp_mul_levyPDFReal`). Writing `a = √w`, the transform is
-holomorphic in `w` on the right half-plane, and the identity theorem extends it from the positive
-reals. On the line `Re s = 0` the transform is a Fourier transform, and the semigroup law follows
-from the uniqueness of the Fourier transform, since both sides are continuous.
+For real $`a > 0` the transform is the complex moment-generating function of the Lévy law
+({name}`TauCeti.Probability.integral_Ioi_cexp_mul_levyPDFReal`). Writing $`a = \sqrt{w}`, the
+transform is holomorphic in $`w` on the right half-plane, and the identity theorem extends it from
+the positive reals. On the line $`\operatorname{Re} s = 0` the transform is a Fourier transform, and
+the semigroup law follows from the uniqueness of the Fourier transform, since both sides are
+continuous.
 
 ## Main definitions and results
 
-* `TauCeti.firstPassageKernel`: the kernel `ψ_a`, for complex `a`.
-* `TauCeti.firstPassageKernel_ofReal_eq_levyPDFReal`: for real `a ≥ 0` and `t ≥ 0` it is the
-  density of the Lévy law with location `0` and scale `a² / 2`.
-* `TauCeti.continuousOn_firstPassageKernel`: for `Re a² > 0` it is continuous on `[0, ∞)`, with
-  value `0` at `0`.
-* `TauCeti.hasLaplace_firstPassageKernel`: the Laplace transform of `ψ_a` is `exp (-a √s)`,
-  for `Re s ≥ 0`.
-* `TauCeti.posConvolution_firstPassageKernel`: `ψ_a ∗ ψ_b = ψ_{a+b}` on `(0, ∞)`.
+* {forward}`TauCeti.firstPassageKernel`: the kernel $`\psi_a`, for complex $`a`.
+* {forward}`TauCeti.firstPassageKernel_ofReal_eq_levyPDFReal`: for real $`a \ge 0` and $`t \ge 0` it
+  is the density of the Lévy law with location $`0` and scale $`a^2 / 2`.
+* {forward}`TauCeti.continuousOn_firstPassageKernel`: for $`\operatorname{Re} a^2 > 0` it is
+  continuous on $`[0, \infty)`, with value $`0` at $`0`.
+* {forward}`TauCeti.hasLaplace_firstPassageKernel`: the Laplace transform of $`\psi_a` is
+  $`\exp (-a \sqrt{s})`, for $`\operatorname{Re} s \ge 0`.
+* {forward}`TauCeti.posConvolution_firstPassageKernel`: $`\psi_a * \psi_b = \psi_{a+b}` on
+  $`(0, \infty)`.
 
 ## References
 
-* G. Doetsch, *Introduction to the Theory and Application of the Laplace Transformation*, Springer
+* G. Doetsch, _Introduction to the Theory and Application of the Laplace Transformation_, Springer
   (1974), §11, (3), pp. 56–57, and the table of transforms, p. 320, no. 49.
-* The transform at real `a` and the semigroup law are also in B. Braams, `lean-SFIT`
-  (<https://github.com/bjbraams/lean-SFIT>), files `SFIT/Laplace/HeatKernel.lean` and
-  `SFIT/Laplace/HeatConvolution.lean`, from which the statements here are adapted.
+* The transform at real $`a` and the semigroup law are also in B. Braams, _lean-SFIT_
+  ({url}`https://github.com/bjbraams/lean-SFIT`), files
+  [SFIT/Laplace/HeatKernel.lean](https://github.com/bjbraams/lean-SFIT/blob/main/SFIT/Laplace/HeatKernel.lean)
+  and
+  [SFIT/Laplace/HeatConvolution.lean](https://github.com/bjbraams/lean-SFIT/blob/main/SFIT/Laplace/HeatConvolution.lean),
+  from which the statements here are adapted.
 -/
 
 public section
@@ -68,8 +77,9 @@ namespace TauCeti
 
 /-! ### The kernel -/
 
-/-- The first-passage kernel `ψ_a(t) = a / (2√π) · t^{-3/2} · exp (-a² / (4t))`, for complex `a`.
-Only its values at `t > 0` are meaningful; at `t = 0` it is `0`. -/
+/-- The first-passage kernel
+$`\psi_a(t) = a / (2\sqrt{\pi}) \cdot t^{-3/2} \cdot \exp (-a^2 / (4t))`, for complex {lean}`a`.
+Only its values at $`t > 0` are meaningful; at $`t = 0` it is $`0`. -/
 def firstPassageKernel (a : ℂ) (t : ℝ) : ℂ :=
   a / (2 * (√π : ℂ)) * (t : ℂ) ^ (-(3 / 2 : ℂ)) * cexp (-a ^ 2 / (4 * t))
 
@@ -79,17 +89,17 @@ theorem firstPassageKernel_def (a : ℂ) (t : ℝ) :
       a / (2 * (√π : ℂ)) * (t : ℂ) ^ (-(3 / 2 : ℂ)) * cexp (-a ^ 2 / (4 * t)) :=
   (rfl)
 
-/-- The first-passage kernel of level `0` vanishes. -/
+/-- The first-passage kernel of level $`0` vanishes. -/
 @[simp]
 theorem firstPassageKernel_zero_left (t : ℝ) : firstPassageKernel 0 t = 0 := by
   simp [firstPassageKernel_def]
 
-/-- The first-passage kernel vanishes at time `0`. -/
+/-- The first-passage kernel vanishes at time $`0`. -/
 @[simp]
 theorem firstPassageKernel_zero_right (a : ℂ) : firstPassageKernel a 0 = 0 := by
   simp [firstPassageKernel_def, zero_cpow]
 
-/-- For real `a` and `t ≥ 0` the first-passage kernel is real. -/
+/-- For real {lean}`a` and $`t \ge 0` the first-passage kernel is real. -/
 theorem firstPassageKernel_ofReal (a : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     firstPassageKernel a t =
       ((a / (2 * √π) * t ^ (-(3 / 2 : ℝ)) * Real.exp (-a ^ 2 / (4 * t)) : ℝ) : ℂ) := by
@@ -97,8 +107,8 @@ theorem firstPassageKernel_ofReal (a : ℝ) {t : ℝ} (ht : 0 ≤ t) :
   simp only [ofReal_mul, ofReal_div, ofReal_neg, ofReal_pow, ofReal_ofNat, ofReal_exp,
     ofReal_cpow ht]
 
-/-- For real `a ≥ 0` the first-passage kernel is, on `[0, ∞)`, the density of the Lévy law with
-location `0` and scale `a² / 2`. -/
+/-- For real $`a \ge 0` the first-passage kernel is, on $`[0, \infty)`, the density of the Lévy law
+with location $`0` and scale $`a^2 / 2`. -/
 theorem firstPassageKernel_ofReal_eq_levyPDFReal {a t : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ t) :
     firstPassageKernel a t = Probability.levyPDFReal 0 (a ^ 2 / 2) t := by
   rcases ht.eq_or_lt with rfl | ht
@@ -109,7 +119,7 @@ theorem firstPassageKernel_ofReal_eq_levyPDFReal {a t : ℝ} (ha : 0 ≤ a) (ht 
   have hexp : -(a ^ 2 / 2) / (2 * t) = -a ^ 2 / (4 * t) := by ring
   rw [firstPassageKernel_ofReal a ht.le, Probability.levyPDFReal_of_lt ht, hsqrt, sub_zero, hexp]
 
-/-- `|t^{-3/2} e^{-w / (4t)}| = t^{-3/2} e^{-(Re w) / (4t)}` for `t ≥ 0`. -/
+/-- $`|t^{-3/2} e^{-w / (4t)}| = t^{-3/2} e^{-(\operatorname{Re} w) / (4t)}` for $`t \ge 0`. -/
 private theorem norm_cpow_mul_cexp (w : ℂ) {t : ℝ} (ht : 0 ≤ t) :
     ‖(t : ℂ) ^ (-(3 / 2 : ℂ)) * cexp (-w / (4 * t))‖ =
       t ^ (-(3 / 2 : ℝ)) * Real.exp (-w.re / (4 * t)) := by
@@ -120,14 +130,14 @@ private theorem norm_cpow_mul_cexp (w : ℂ) {t : ℝ} (ht : 0 ≤ t) :
   rw [norm_mul, norm_cpow_eq_rpow_re_of_pos ht, norm_exp, hre]
   norm_num
 
-/-- The modulus of the first-passage kernel at `t ≥ 0`. -/
+/-- The modulus of the first-passage kernel at $`t \ge 0`. -/
 theorem norm_firstPassageKernel (a : ℂ) {t : ℝ} (ht : 0 ≤ t) :
     ‖firstPassageKernel a t‖ =
       ‖a‖ / (2 * √π) * t ^ (-(3 / 2 : ℝ)) * Real.exp (-(a ^ 2).re / (4 * t)) := by
   rw [firstPassageKernel_def, mul_assoc, norm_mul, norm_cpow_mul_cexp _ ht, norm_div, norm_mul,
     norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg π), norm_ofNat, mul_assoc]
 
-/-- If `Re a² > 0` then `|ψ_a(t)| ≤ C √t` on `[0, ∞)`. -/
+/-- If $`\operatorname{Re} a^2 > 0` then $`|\psi_a(t)| \le C \sqrt{t}` on $`[0, \infty)`. -/
 private theorem exists_norm_firstPassageKernel_le {a : ℂ} (ha : 0 < (a ^ 2).re) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ, 0 ≤ t → ‖firstPassageKernel a t‖ ≤ C * t ^ (1 / 2 : ℝ) := by
   set c := (a ^ 2).re
@@ -151,7 +161,7 @@ private theorem exists_norm_firstPassageKernel_le {a : ℂ} (ha : 0 < (a ^ 2).re
     _ = ‖a‖ / (2 * √π) * (32 / c ^ 2) * (t ^ (-(3 / 2 : ℝ)) * t ^ 2) := by ring
     _ = ‖a‖ / (2 * √π) * (32 / c ^ 2) * t ^ (1 / 2 : ℝ) := by rw [hpow]
 
-/-- If `Re a² > 0` then `ψ_a` is bounded on `[0, ∞)`. -/
+/-- If $`\operatorname{Re} a^2 > 0` then $`\psi_a` is bounded on $`[0, \infty)`. -/
 private theorem exists_norm_firstPassageKernel_le_const {a : ℂ} (ha : 0 < (a ^ 2).re) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ, 0 ≤ t → ‖firstPassageKernel a t‖ ≤ C := by
   obtain ⟨C, hC0, hC⟩ := exists_norm_firstPassageKernel_le ha
@@ -166,7 +176,8 @@ private theorem exists_norm_firstPassageKernel_le_const {a : ℂ} (ha : 0 < (a ^
     exact ((mul_le_of_le_one_right (by positivity) hexp).trans
       (mul_le_of_le_one_right (by positivity) hpow)).trans (le_max_right _ _)
 
-/-- For `Re a² > 0` the first-passage kernel is continuous on `[0, ∞)`; its value at `0` is `0`. -/
+/-- For $`\operatorname{Re} a^2 > 0` the first-passage kernel is continuous on $`[0, \infty)`; its
+value at $`0` is $`0`. -/
 theorem continuousOn_firstPassageKernel {a : ℂ} (ha : 0 < (a ^ 2).re) :
     ContinuousOn (firstPassageKernel a) (Ici 0) := by
   intro t ht
@@ -188,16 +199,16 @@ theorem continuousOn_firstPassageKernel {a : ℂ} (ha : 0 < (a ^ 2).re) :
 
 /-! ### The Laplace transform -/
 
-/-- The integrand `e^{-st} t^{-3/2} e^{-w / (4t)}` of the transform, as a function of `t`, is
-measurable on `(0, ∞)`. -/
+/-- The integrand $`e^{-st} t^{-3/2} e^{-w / (4t)}` of the transform, as a function of $`t`, is
+measurable on $`(0, \infty)`. -/
 private theorem aestronglyMeasurable_integrand (s w : ℂ) :
     AEStronglyMeasurable
       (fun t : ℝ ↦ cexp (-s * t) • ((t : ℂ) ^ (-(3 / 2 : ℂ)) * cexp (-w / (4 * t))))
       (volume.restrict (Ioi 0)) :=
   Measurable.aestronglyMeasurable (by fun_prop)
 
-/-- The majorant `t^{-3/2} e^{-c / (4t)}` of the integrand of the transform, for `0 ≤ Re s` and
-`c ≤ Re w`. -/
+/-- The majorant $`t^{-3/2} e^{-c / (4t)}` of the integrand of the transform, for
+$`0 \le \operatorname{Re} s` and $`c \le \operatorname{Re} w`. -/
 private theorem norm_integrand_le {s w : ℂ} {c t : ℝ} (hs : 0 ≤ s.re) (hw : c ≤ w.re)
     (ht : 0 ≤ t) :
     ‖cexp (-s * t) • ((t : ℂ) ^ (-(3 / 2 : ℂ)) * cexp (-w / (4 * t)))‖ ≤
@@ -209,8 +220,8 @@ private theorem norm_integrand_le {s w : ℂ} {c t : ℝ} (hs : 0 ≤ s.re) (hw 
   refine (mul_le_of_le_one_left (by positivity) hexp).trans ?_
   gcongr
 
-/-- The majorant `t^{-3/2} e^{-c / (4t)}` is integrable on `(0, ∞)` for `c > 0`: it is a multiple
-of a Lévy density. -/
+/-- The majorant $`t^{-3/2} e^{-c / (4t)}` is integrable on $`(0, \infty)` for $`c > 0`: it is a
+multiple of a Lévy density. -/
 private theorem integrable_majorant {c : ℝ} (hc : 0 < c) :
     Integrable (fun t : ℝ ↦ t ^ (-(3 / 2 : ℝ)) * Real.exp (-c / (4 * t)))
       (volume.restrict (Ioi 0)) := by
@@ -223,21 +234,22 @@ private theorem integrable_majorant {c : ℝ} (hc : 0 < c) :
   simp only [Probability.levyPDFReal_of_lt (mem_Ioi.mp ht), sub_zero, hexp]
   field_simp
 
-/-- For `Re s ≥ 0` and `Re w > 0` the transform of `t^{-3/2} e^{-w / (4t)}` converges absolutely
-at `s`. -/
+/-- For $`\operatorname{Re} s \ge 0` and $`\operatorname{Re} w > 0` the transform of
+$`t^{-3/2} e^{-w / (4t)}` converges absolutely at {lean}`s`. -/
 private theorem integrable_integrand {s w : ℂ} (hs : 0 ≤ s.re) (hw : 0 < w.re) :
     Integrable (fun t : ℝ ↦ cexp (-s * t) • ((t : ℂ) ^ (-(3 / 2 : ℂ)) * cexp (-w / (4 * t))))
       (volume.restrict (Ioi 0)) :=
   (integrable_majorant hw).mono' (aestronglyMeasurable_integrand s w)
     ((ae_restrict_mem measurableSet_Ioi).mono fun _ ht ↦ norm_integrand_le hs le_rfl (le_of_lt ht))
 
-/-- The transform of `t^{-3/2} e^{-w / (4t)}` at `s`, normalized by `√w / (2√π)`. -/
+/-- The transform of $`t^{-3/2} e^{-w / (4t)}` at {lean}`s`, normalized by
+$`\sqrt{w} / (2\sqrt{\pi})`. -/
 private def normalizedTransform (s w : ℂ) : ℂ :=
   w ^ (1 / 2 : ℂ) / (2 * (√π : ℂ)) *
     ∫ t in Ioi (0 : ℝ), cexp (-s * t) • ((t : ℂ) ^ (-(3 / 2 : ℂ)) * cexp (-w / (4 * t)))
 
-/-- The Laplace transform of the Lévy density gives the transform at real `w > 0`, for
-`Re s ≥ 0`. -/
+/-- The Laplace transform of the Lévy density gives the transform at real $`w > 0`, for
+$`\operatorname{Re} s \ge 0`. -/
 private theorem normalizedTransform_ofReal {s : ℂ} (hs : 0 ≤ s.re) {w : ℝ} (hw : 0 < w) :
     normalizedTransform s w = cexp (-((w : ℂ) ^ (1 / 2 : ℂ) * s ^ (1 / 2 : ℂ))) := by
   have hsqrt : (w : ℂ) ^ (1 / 2 : ℂ) = (√w : ℂ) := by
@@ -257,8 +269,8 @@ private theorem normalizedTransform_ofReal {s : ℂ} (hs : 0 ≤ s.re) {w : ℝ}
   simp only [smul_eq_mul, ← h]
   ring
 
-/-- The transform for `Re s ≥ 0` and `Re w > 0`, by analytic continuation in `w` from the positive
-reals. -/
+/-- The transform for $`\operatorname{Re} s \ge 0` and $`\operatorname{Re} w > 0`, by analytic
+continuation in {lean}`w` from the positive reals. -/
 private theorem normalizedTransform_eq {s w : ℂ} (hs : 0 ≤ s.re) (hw : 0 < w.re) :
     normalizedTransform s w = cexp (-(w ^ (1 / 2 : ℂ) * s ^ (1 / 2 : ℂ))) := by
   have hopen : IsOpen {z : ℂ | 0 < z.re} := isOpen_lt continuous_const continuous_re
@@ -279,9 +291,10 @@ private theorem normalizedTransform_eq {s w : ℂ} (hs : 0 ≤ s.re) (hw : 0 < w
   exact hhol.eqOn_of_frequently_ofReal_eq (hroot.mul_const _).neg.cexp hopen hconn hone
     (hpos.mono fun _ hu ↦ normalizedTransform_ofReal hs hu).frequently hw
 
-/-- **The Laplace transform of the first-passage kernel.** For `Re a² > 0`, `Re a > 0` and
-`Re s ≥ 0` the transform of `ψ_a` converges absolutely at `s` and equals `exp (-a √s)`, with the
-principal square root. In particular `∫₀^∞ ψ_a = 1`. -/
+/-- *The Laplace transform of the first-passage kernel.* For $`\operatorname{Re} a^2 > 0`,
+$`\operatorname{Re} a > 0` and $`\operatorname{Re} s \ge 0` the transform of $`\psi_a` converges
+absolutely at {lean}`s` and equals $`\exp (-a \sqrt{s})`, with the principal square root. In
+particular $`\int_0^\infty \psi_a = 1`. -/
 theorem hasLaplace_firstPassageKernel {a s : ℂ} (ha : 0 < (a ^ 2).re) (ha' : 0 < a.re)
     (hs : 0 ≤ s.re) :
     HasLaplace (firstPassageKernel a) s (cexp (-(a * s ^ (1 / 2 : ℂ)))) := by
@@ -297,7 +310,8 @@ theorem hasLaplace_firstPassageKernel {a s : ℂ} (ha : 0 < (a ^ 2).re) (ha' : 0
 
 /-! ### The convolution semigroup -/
 
-/-- For `Re a² > 0` the extension of `ψ_a` by `0` to the line is continuous. -/
+/-- For $`\operatorname{Re} a^2 > 0` the extension of $`\psi_a` by $`0` to the line is continuous.
+-/
 private theorem continuous_indicator_firstPassageKernel {a : ℂ} (ha : 0 < (a ^ 2).re) :
     Continuous (indicator (Ioi 0) (firstPassageKernel a)) :=
   continuous_indicator (by simp) (by simpa using continuousOn_firstPassageKernel ha)
@@ -316,7 +330,8 @@ private theorem bddAbove_norm_indicator_firstPassageKernel {a : ℂ} (ha : 0 < (
   · simpa only [indicator_of_mem ht] using hC t (le_of_lt ht)
   · simpa only [indicator_of_notMem ht, norm_zero] using hC0
 
-/-- The Fourier transform of `ψ_a`, extended by `0`, is its Laplace transform on `Re s = 0`. -/
+/-- The Fourier transform of $`\psi_a`, extended by $`0`, is its Laplace transform on
+$`\operatorname{Re} s = 0`. -/
 private theorem fourier_indicator_firstPassageKernel {a : ℂ} (ha : 0 < (a ^ 2).re)
     (ha' : 0 < a.re) (ξ : ℝ) :
     𝓕 (indicator (Ioi 0) (firstPassageKernel a)) ξ =
@@ -330,9 +345,9 @@ private theorem fourier_indicator_firstPassageKernel {a : ℂ} (ha : 0 < (a ^ 2)
   push_cast
   ring
 
-/-- **The convolution semigroup of first-passage kernels.** For `a` and `b` in the sector
-`Re z² > 0`, `Re z > 0`, which contains the positive reals, `ψ_a ∗ ψ_b = ψ_{a+b}` on `[0, ∞)`;
-at `0` both sides are `0`. -/
+/-- *The convolution semigroup of first-passage kernels.* For {lean}`a` and {lean}`b` in the sector
+$`\operatorname{Re} z^2 > 0`, $`\operatorname{Re} z > 0`, which contains the positive reals,
+$`\psi_a * \psi_b = \psi_{a+b}` on $`[0, \infty)`; at $`0` both sides are $`0`. -/
 theorem posConvolution_firstPassageKernel {a b : ℂ} (ha : 0 < (a ^ 2).re) (ha' : 0 < a.re)
     (hb : 0 < (b ^ 2).re) (hb' : 0 < b.re) {t : ℝ} (ht : 0 ≤ t) :
     posConvolution (firstPassageKernel a) (firstPassageKernel b)

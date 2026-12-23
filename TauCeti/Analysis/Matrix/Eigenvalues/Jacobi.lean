@@ -9,35 +9,39 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple eigenvalues of Jacobi matrices
 
-A Jacobi (tridiagonal) matrix `J_{n+1}` whose entries `a₀, …, a_{n-1}` above the diagonal do not
-vanish has eigenspaces of dimension at most one: an eigenvector is determined by its first
-coordinate, since the rows `0, …, n - 1` of `J_{n+1} v = μ v` express each coordinate `v_{i+1}`
-through `v_i` and `v_{i-1}`. A Hermitian such matrix therefore has `n + 1` distinct real
-eigenvalues.
+A Jacobi (tridiagonal) matrix $`J_{n+1}` whose entries $`a_0, \ldots, a_{n-1}` above the diagonal do
+not vanish has eigenspaces of dimension at most one: an eigenvector is determined by its first
+coordinate, since the rows $`0, \ldots, n - 1` of $`J_{n+1} v = \mu v` express each coordinate
+$`v_{i+1}` through $`v_i` and $`v_{i-1}`. A Hermitian such matrix therefore has $`n + 1` distinct
+real eigenvalues.
 
-Applied to the symmetric Jacobi matrix with off-diagonal entries `√β_k`, this gives the classical
-fact that the monic polynomials of a three-term recurrence
-`p_{k+2} = (X - α_{k+1}) p_{k+1} - β_{k+1} p_k` with real `α_k` and positive `β_k` have real and
-simple zeros. This is how the eigenvalue problems of tridiagonal matrices with positive off-diagonal
-products (as for orthogonal polynomials, or for the polynomial solutions of Heun's
-equation) are shown to have real simple eigenvalues.
+Applied to the symmetric Jacobi matrix with off-diagonal entries $`\sqrt{\beta}_k`, this gives the
+classical fact that the monic polynomials of a three-term recurrence
+$`p_{k+2} = (X - \alpha_{k+1}) p_{k+1} - \beta_{k+1} p_k` with real $`\alpha_k` and positive
+$`\beta_k` have real and simple zeros. This is how the eigenvalue problems of tridiagonal matrices
+with positive off-diagonal products (as for orthogonal polynomials, or for the polynomial solutions
+of Heun's equation) are shown to have real simple eigenvalues.
 
 ## Main results
 
-* `TauCeti.finrank_eigenspace_jacobiMatrix_le_one`: the eigenspaces of such a Jacobi matrix have
-  dimension at most one (by `TauCeti.eq_zero_of_jacobiMatrix_mulVec_eq_zero`).
-* `Matrix.IsHermitian.eigenvalues₀_strictAnti_of_jacobiMatrix`: a Hermitian such Jacobi matrix has
-  strictly decreasing sorted eigenvalues, so its eigenvalues are simple.
-* `Polynomial.exists_strictMono_monicThreeTerm_eq_prod`: for real `α_k` and `β_k > 0`
-  (`1 ≤ k < n`), the recurrence polynomial `p_n` is `∏ (X - e_i)` with real `e₀ < ⋯ < e_{n-1}`.
+* {forward}`TauCeti.finrank_eigenspace_jacobiMatrix_le_one`: the eigenspaces of such a Jacobi matrix
+  have dimension at most one (by {name}`TauCeti.eq_zero_of_jacobiMatrix_mulVec_eq_zero`).
+* {forward}`Matrix.IsHermitian.eigenvalues₀_strictAnti_of_jacobiMatrix`: a Hermitian such Jacobi
+  matrix has strictly decreasing sorted eigenvalues, so its eigenvalues are simple.
+* {forward}`Polynomial.exists_strictMono_monicThreeTerm_eq_prod`: for real $`\alpha_k` and
+  $`\beta_k > 0` ($`1 \le k < n`), the recurrence polynomial $`p_n` is $`\prod_i (X - e_i)` with
+  real $`e_0 < \cdots < e_{n-1}`.
 
 ## References
 
-* T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978, Ch. I,
+* T. S. Chihara, _An Introduction to Orthogonal Polynomials_, Gordon and Breach, 1978, Ch. I,
   §4 (Favard's theorem) and §5 (the zeros of orthogonal polynomials are real and simple).
 -/
 
@@ -48,9 +52,9 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- **The eigenspaces of a Jacobi matrix are at most one-dimensional** when the entries
-`a₀, …, a_{n-1}` above its diagonal do not vanish: evaluation at the first coordinate is
-injective on each eigenspace of `J_{n+1}`. -/
+/-- *The eigenspaces of a Jacobi matrix are at most one-dimensional* when the entries
+$`a_0, \ldots, a_{n-1}` above its diagonal do not vanish: evaluation at the first coordinate is
+injective on each eigenspace of $`J_{n+1}`. -/
 theorem finrank_eigenspace_jacobiMatrix_le_one {K : Type*} [Field K] (a b c : ℕ → K) {n : ℕ}
     (ha : ∀ i < n, a i ≠ 0) (μ : K) :
     finrank K (End.eigenspace (jacobiMatrix a b c (n + 1)).mulVecLin μ) ≤ 1 := by
@@ -72,10 +76,10 @@ namespace Matrix.IsHermitian
 
 open TauCeti
 
-/-- **A Hermitian Jacobi matrix has simple eigenvalues** when the entries `a₀, …, a_{n-1}` above
-its diagonal do not vanish: its sorted eigenvalues `hJ.eigenvalues₀` are strictly decreasing.
-The multiplicity of an eigenvalue of a Hermitian matrix is the dimension of its eigenspace, which
-is at most one by `TauCeti.finrank_eigenspace_jacobiMatrix_le_one`. -/
+/-- *A Hermitian Jacobi matrix has simple eigenvalues* when the entries $`a_0, \ldots, a_{n-1}`
+above its diagonal do not vanish: its sorted eigenvalues {lean}`hJ.eigenvalues₀` are strictly
+decreasing. The multiplicity of an eigenvalue of a Hermitian matrix is the dimension of its
+eigenspace, which is at most one by {name}`TauCeti.finrank_eigenspace_jacobiMatrix_le_one`. -/
 theorem eigenvalues₀_strictAnti_of_jacobiMatrix {𝕜 : Type*} [RCLike 𝕜] {a b c : ℕ → 𝕜} {n : ℕ}
     (hJ : (jacobiMatrix a b c (n + 1)).IsHermitian) (ha : ∀ i < n, a i ≠ 0) :
     StrictAnti hJ.eigenvalues₀ := by
@@ -93,11 +97,12 @@ namespace Polynomial
 
 open TauCeti
 
-/-- **The zeros of the recurrence polynomials are real and simple** (compare Chihara, Ch. I,
-§5). If `α_k` is real and `β_k > 0` for `1 ≤ k < n`, then
-`p_n = monicThreeTerm α β n` is `∏ (X - e_i)` with real `e₀ < e₁ < ⋯ < e_{n-1}`: it is the
-characteristic polynomial of the symmetric Jacobi matrix with diagonal `α_k` and off-diagonal
-entries `√β_k`, whose eigenvalues are real and simple. -/
+/-- *The zeros of the recurrence polynomials are real and simple* (compare Chihara, Ch. I, §5). If
+$`\alpha_k` is real and $`\beta_k > 0` for $`1 \le k < n`, then
+$`p_n = \operatorname{monicThreeTerm}(\alpha, \beta, n)` is $`\prod_i (X - e_i)` with real
+$`e_0 < e_1 < \cdots < e_{n-1}`: it is the characteristic polynomial of the symmetric Jacobi matrix
+with diagonal $`\alpha_k` and off-diagonal entries $`\sqrt{\beta}_k`, whose eigenvalues are real and
+simple. -/
 theorem exists_strictMono_monicThreeTerm_eq_prod (α β : ℕ → ℝ) {n : ℕ}
     (hβ : ∀ k, 0 < k → k < n → 0 < β k) :
     ∃ e : Fin n → ℝ, StrictMono e ∧ monicThreeTerm α β n = ∏ i, (X - C (e i)) := by

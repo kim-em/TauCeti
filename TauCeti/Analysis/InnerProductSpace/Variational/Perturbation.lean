@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Variational.CourantFischer
 
+set_option doc.verso true
+
 /-!
 # Comparison and perturbation of variational eigenvalues
 
-For compact form pairs with the same inclusion into the ambient Hilbert space, ordering the
-energies orders their min–max values. More generally, an energy comparison
-`q_P(u) ≤ q_Q(u) + δ ‖j u‖²` gives the same comparison of min–max values, provided the trial
-space has the required dimension. Consequently, for `ε ≥ 0`, a uniform bound
-`|q_P(u) - q_Q(u)| ≤ ε ‖j u‖²` bounds the difference of every pair of corresponding Ritz values
-by `ε`. This last result also covers trial spaces of insufficient dimension: both values
-are then zero.
+For compact form pairs with the same inclusion into the ambient Hilbert space, ordering the energies
+orders their min–max values. More generally, an energy comparison
+$`q_P(u) \le q_Q(u) + \delta \|j(u)\|^2` gives the same comparison of min–max values, provided the
+trial space has the required dimension. Consequently, for $`\varepsilon \ge 0`, a uniform bound
+$`|q_P(u) - q_Q(u)| \le \varepsilon \|j(u)\|^2` bounds the difference of every pair of corresponding
+Ritz values by $`\varepsilon`. This last result also covers trial spaces of insufficient dimension:
+both values are then zero.
 
-The eigenvalue version uses `CompactFormPair.eigenvalue_eq_rayleighMinMax` for each form.
-The eigenbases can be different, and no divergence or simplicity of the eigenvalues is assumed.
+The eigenvalue version uses
+{name (full := TauCeti.CompactFormPair.eigenvalue_eq_rayleighMinMax)}`CompactFormPair.eigenvalue_eq_rayleighMinMax`
+for each form. The eigenbases can be different, and no divergence or simplicity of the eigenvalues
+is assumed.
 -/
 
 public section
@@ -32,7 +36,7 @@ variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSp
 
 /-- A one-sided energy perturbation bounds the corresponding min–max values. The dimension
 hypothesis excludes the empty infimum, whose value is zero regardless of the energy. The
-comparison constant `δ` may be negative. -/
+comparison constant {lean}`δ` may be negative. -/
 theorem rayleighMinMax_le_add_of_energy_le {δ : ℝ} (hJ : P.inclusion = Q.inclusion)
     (hL : ∃ M ≤ L, Module.finrank 𝕜 M = n + 1)
     (hE : ∀ u ∈ L, P.energy u ≤ Q.energy u + δ * ‖Q.inclusion u‖ ^ 2) :
@@ -88,7 +92,8 @@ theorem abs_rayleighMinMax_sub_le {ε : ℝ} (hε : 0 ≤ ε) (hJ : P.inclusion 
   · have hdim : ∀ M ≤ L, Module.finrank 𝕜 M ≠ n + 1 := by simpa using hL
     simpa [P.rayleighMinMax_eq_zero hdim, Q.rayleighMinMax_eq_zero hdim] using hε
 
-/-- An exact energy shift by `δ ‖j u‖²` shifts every genuine min–max value by `δ`. -/
+/-- An exact energy shift by $`\delta \|j(u)\|^2` shifts every genuine min–max value by {lean}`δ`.
+-/
 theorem rayleighMinMax_eq_add_of_energy_eq {δ : ℝ} (hJ : P.inclusion = Q.inclusion)
     (hL : ∃ M ≤ L, Module.finrank 𝕜 M = n + 1)
     (hE : ∀ u ∈ L, P.energy u = Q.energy u + δ * ‖Q.inclusion u‖ ^ 2) :

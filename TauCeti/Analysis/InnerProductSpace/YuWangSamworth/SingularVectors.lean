@@ -8,24 +8,28 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Gram.Perturbation
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 public import TauCeti.Analysis.InnerProductSpace.YuWangSamworth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Population-gap bounds for right and left singular vectors
 
-For rectangular maps `A` and `Â`, bounds with constants `a`, `â`, and `ε`
-on `A`, `Â`, and `Â - A` control the cross-block overlap of their right singular bases:
-`Γ² ∑_{j ∈ s} ∑_{k ∉ s} |⟪vₖ, v̂ⱼ⟫|² ≤ 4 |s| ((a + â) ε)²`.
-The theorem is stated in multiplied form, which also covers `Γ = 0`.
+For rectangular maps $`A` and {forward_lean}`Â`, bounds with constants $`a`, {forward_lean}`â`, and
+$`\varepsilon` on $`A`, {forward_lean}`Â`, and $`\hat{A} - A` control the cross-block overlap of
+their right singular bases:
+$`\Gamma^2 \sum_{j \in s} \sum_{k \notin s} |\langle v_k, \hat{v}_j \rangle|^2 \le 4 |s| ((a + \hat{a}) \varepsilon)^2`.
+The theorem is stated in multiplied form, which also covers $`\Gamma = 0`.
 
 The separation is imposed only on the squared singular values of the population
 operator. No gap is required for the perturbed operator, and the index block need
 not be contiguous.
 
-The same estimate holds for the eigenbases of the target Gram operators `A A†` and
-`Â Â†`, including their zero eigenspaces.
+The same estimate holds for the eigenbases of the target Gram operators $`A A^\dagger` and
+$`\hat{A} \hat{A}^\dagger`, including their zero eigenspaces.
 
-The pointwise bound for `A† A` is available in
-`TauCeti.Analysis.InnerProductSpace.Gram.Perturbation`.
+The pointwise bound for $`A^\dagger A` is available in
+{module}`TauCeti.Analysis.InnerProductSpace.Gram.Perturbation`.
 
 ## Provenance
 
@@ -33,15 +37,15 @@ Adapted from the maintained
 [AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
 (Apache-2.0):
 
-* `ForTauCeti/Analysis/InnerProductSpace/Singular/Subspace.lean`
+* the file ForTauCeti/Analysis/InnerProductSpace/Singular/Subspace.lean
   (original Gram perturbation reduction, Jon Crall and Claude Opus 4.8).
-* `YuWangSamworth2015/YuWangSamworth2015/Core/SingularSubspace.lean`
+* the file YuWangSamworth2015/YuWangSamworth2015/Core/SingularSubspace.lean
   (singular-vector population bound, Jon Crall and GPT 5.6 High).
 
 ## References
 
 * Y. Yu, T. Wang and R. J. Samworth, *A useful variant of the Davis--Kahan
-  theorem for statisticians*, Biometrika **102** (2015), 315--323.
+  theorem for statisticians*, Biometrika *102* (2015), 315--323.
 -/
 
 public section
@@ -55,11 +59,11 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- **Yu–Wang–Samworth bound for right singular vectors.** A population gap in squared
-singular values gives
-`Γ² ∑_{j ∈ s} ∑_{k ∉ s} |⟪vₖ, v̂ⱼ⟫|² ≤ 4 |s| ((a + â) ε)²`,
-where `vₖ` and `v̂ⱼ` belong to the right singular bases of `A` and `Â`.
-Only the population squared singular values need a gap. -/
+/-- *Yu–Wang–Samworth bound for right singular vectors.* A population gap in squared singular values
+gives
+$`\Gamma^2 \sum_{j \in s} \sum_{k \notin s} |\langle v_k, \hat{v}_j \rangle|^2 \le 4 |s| ((a + \hat{a}) \varepsilon)^2`,
+where $`v_k` and $`\hat{v}_j` belong to the right singular bases of {lean}`A` and {lean}`Â`. Only
+the population squared singular values need a gap. -/
 theorem sq_mul_sum_sum_norm_inner_rightSingularBasis_sq_le_four_mul_card_mul_sq
     (A Â : E →ₗ[𝕜] F) {Γ a â ε : ℝ} (hΓ : 0 ≤ Γ)
     (hA : ∀ x, ‖A x‖ ≤ a * ‖x‖) (hÂ : ∀ x, ‖Â x‖ ≤ â * ‖x‖)
@@ -84,13 +88,13 @@ theorem sq_mul_sum_sum_norm_inner_rightSingularBasis_sq_le_four_mul_card_mul_sq
     (LinearMap.norm_adjoint_comp_self_sub_adjoint_comp_self_apply_le
       Â A hÂ hA hE x)
 
-/-- **Yu–Wang–Samworth bound for left singular vectors.** A population gap in the
-eigenvalues of the target Gram operator gives the same cross-block
-bound as for right singular vectors. The eigenbases of `A A†` and `Â Â†` include
-complete bases of the kernels, so no positive-rank assumption is needed.
+/-- *Yu–Wang–Samworth bound for left singular vectors.* A population gap in the eigenvalues of the
+target Gram operator gives the same cross-block bound as for right singular vectors. The eigenbases
+of $`A A^\dagger` and $`\hat{A} \hat{A}^\dagger` include complete bases of the kernels, so no
+positive-rank assumption is needed.
 
 Adapted by target-Gram duality from the left-singular population bound in
-`YuWangSamworth2015/YuWangSamworth2015/Rectangular/Theorem4.lean` in the Kitware
+the file YuWangSamworth2015/YuWangSamworth2015/Rectangular/Theorem4.lean in the Kitware
 DKPS formalization (Jon Crall and GPT 5.6 High; Apache-2.0). -/
 theorem sq_mul_sum_sum_norm_inner_self_comp_adjoint_eigenvectorBasis_sq_le_four_mul_card_mul_sq
     (A Â : E →ₗ[𝕜] F) {Γ a â ε : ℝ} (hΓ : 0 ≤ Γ)

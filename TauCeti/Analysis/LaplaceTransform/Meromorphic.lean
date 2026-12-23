@@ -15,29 +15,32 @@ import TauCeti.Analysis.LaplaceTransform.Landau
 import TauCeti.Analysis.Meromorphic.Identity
 import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.Analysis.Meromorphic.TrailingCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic Landau theorem for Laplace transforms
 
 If the one-sided Laplace transform of an eventually nonnegative real function continues
-meromorphically to a right half-plane, then either it converges throughout that half-plane,
-or the real point at its abscissa of convergence is a pole. In the first case there are no
-poles in the half-plane. In the second there are none strictly to the right of the real pole.
-Applying this to `C * exp (θ * u) - g u` gives the one-sided upper-bound version: if there is
-a pole to the right of `θ`, the rightmost real pole has negative real trailing coefficient.
-Under a bound on `|g u|`, the same applies to `-g`, whose transform has the same poles with
-trailing coefficients of the opposite sign, so the continuation has no pole in `re s > θ`.
+meromorphically to a right half-plane, then either it converges throughout that half-plane, or the
+real point at its abscissa of convergence is a pole. In the first case there are no poles in the
+half-plane. In the second there are none strictly to the right of the real pole. Applying this to
+$`C \cdot \exp(\theta \cdot u) - g(u)` gives the one-sided upper-bound version: if there is a pole
+to the right of $`\theta`, the rightmost real pole has negative real trailing coefficient. Under a
+bound on $`|g(u)|`, the same applies to $`-g`, whose transform has the same poles with trailing
+coefficients of the opposite sign, so the continuation has no pole in $`re s > \theta`.
 
-We use the local Landau theorem `TauCeti.integrableOn_cexp_neg_mul_smul_ofReal_of_ae_nonneg`
-(Widder, *The Laplace Transform*, Chapter II, Theorem 5b) at the real abscissa, and the
-meromorphic identity theorem to identify the transform with the normal form of its continuation.
-`TauCeti.exists_ae_le_exp_of_eventually_le_rpow` turns an eventual bound `f x ≤ C * x ^ θ`, as for
-arithmetic functions summed up to `x`, into the almost-everywhere bound on `f (exp u)` that the
-one-sided version takes.
+We use the local Landau theorem {name}`TauCeti.integrableOn_cexp_neg_mul_smul_ofReal_of_ae_nonneg`
+(Widder, _The Laplace Transform_, Chapter II, Theorem 5b) at the real abscissa, and the meromorphic
+identity theorem to identify the transform with the normal form of its continuation.
+{forward}`TauCeti.exists_ae_le_exp_of_eventually_le_rpow` turns an eventual bound
+$`f(x) \le C \cdot x^{\theta}`, as for arithmetic functions summed up to $`x`, into the
+almost-everywhere bound on $`f(\exp u)` that the one-sided version takes.
 
-The dichotomy is Landau's theorem (E. Landau, *Über einen Satz von Tschebyschef*, Math. Ann. 61
+The dichotomy is Landau's theorem (E. Landau, _Über einen Satz von Tschebyschef_, Math. Ann. 61
 (1905)), and the one-sided form follows the comparison argument in Montgomery and Vaughan,
-*Multiplicative Number Theory I*, Section 15.1.
+_Multiplicative Number Theory I_, Section 15.1.
 -/
 
 public section
@@ -72,9 +75,9 @@ private theorem hasLaplace_normalForm_of_convergence {g : ℝ → ℂ} {F : ℂ 
   exact fun s hs ↦ hEqN hs ▸ hΦ s hs
 
 /-- Meromorphic Landau dichotomy. For an eventually nonnegative real function, a meromorphic
-continuation to `re s > b` is either pole-free there or has a rightmost pole at a real point
-`β ∈ (b, a]`. The Laplace integral represents its normal form throughout the pole-free
-half-plane `re s > b` or `re s > β`, respectively. -/
+continuation to {forward_lean}`re s > b` is either pole-free there or has a rightmost pole at a real
+point $`\beta \in (b, a]`. The Laplace integral represents its normal form throughout the pole-free
+half-plane {forward_lean}`re s > b` or $`re s > \beta`, respectively. -/
 theorem hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole
     {f : ℝ → ℝ} {F : ℂ → ℂ} {a b u₀ : ℝ}
     (hf : ∀ᵐ u ∂volume.restrict (Ioi u₀), 0 ≤ f u)
@@ -120,9 +123,9 @@ theorem hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole
       (fun z _ hz ↦ hLap z hz) ((le_max_right _ _).trans_lt hs)⟩
   exact ((csInf_le hB hm).not_gt) (max_lt hlt (sub_lt_self _ hr))
 
-/-- If a meromorphic continuation of an eventually nonnegative function's Laplace transform
-has no real pole in `(b, a]`, it has no pole anywhere in `re s > b`, and the Laplace integral
-represents its normal form throughout that half-plane. -/
+/-- If a meromorphic continuation of an eventually nonnegative function's Laplace transform has no
+real pole in $`(b, a]`, it has no pole anywhere in {forward_lean}`re s > b`, and the Laplace
+integral represents its normal form throughout that half-plane. -/
 theorem hasLaplace_toMeromorphicNFOn_of_ae_nonneg
     {f : ℝ → ℝ} {F : ℂ → ℂ} {a b u₀ : ℝ}
     (hf : ∀ᵐ u ∂volume.restrict (Ioi u₀), 0 ≤ f u)
@@ -186,10 +189,11 @@ theorem meromorphicTrailingCoeffAt_pos_of_ae_nonneg_of_hasLaplace
     exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hu₀) (norm_nonneg _)
   exact (neg_le_neg hbound).trans (neg_abs_le _)
 
-/-- **One-sided Landau theorem.** Suppose `g` is eventually bounded above by `C * exp (θ * u)`.
-If its Laplace transform continues meromorphically to `re s > θ`, then it is either pole-free
-there or has a rightmost pole `β ∈ (θ, A]` on the real axis with negative real trailing
-coefficient. The integral converges throughout `re s > θ` or `re s > β`, respectively. -/
+/-- *One-sided Landau theorem.* Suppose {lean}`g` is eventually bounded above by
+$`C \cdot \exp (\theta \cdot u)`. If its Laplace transform continues meromorphically to
+$`re s > \theta`, then it is either pole-free there or has a rightmost pole $`\beta \in (\theta, A]`
+on the real axis with negative real trailing coefficient. The integral converges throughout
+$`re s > \theta` or $`re s > \beta`, respectively. -/
 theorem hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole_of_ae_le_exp
     {g : ℝ → ℝ} {F : ℂ → ℂ} {A θ C u₀ : ℝ}
     (hg : ∀ᵐ u ∂volume.restrict (Ioi u₀), g u ≤ C * Real.exp (θ * u))
@@ -246,9 +250,9 @@ theorem hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole_of_ae_le_exp
   exact Or.inr ⟨β, hb, (le_max_iff.mp ha).resolve_right hb.not_ge, hlt, neg_pos.mp hre, him,
     fun s hs ↦ (hNo s (hb.trans hs)).mp (hn s hs), hconv hb.le hl⟩
 
-/-- Nonnegative real parts of the trailing coefficients at the real poles exclude every pole
-in `re s > θ` under an eventual upper bound by `C * exp (θ * u)`. The continued transform,
-in normal form, is represented there by the absolutely convergent Laplace integral. -/
+/-- Nonnegative real parts of the trailing coefficients at the real poles exclude every pole in
+$`re s > \theta` under an eventual upper bound by $`C \cdot \exp (\theta \cdot u)`. The continued
+transform, in normal form, is represented there by the absolutely convergent Laplace integral. -/
 theorem hasLaplace_toMeromorphicNFOn_of_ae_le_exp
     {g : ℝ → ℝ} {F : ℂ → ℂ} {A θ C u₀ : ℝ}
     (hg : ∀ᵐ u ∂volume.restrict (Ioi u₀), g u ≤ C * Real.exp (θ * u))
@@ -264,9 +268,10 @@ theorem hasLaplace_toMeromorphicNFOn_of_ae_le_exp
   · exact h
   · exact (hc.not_ge (hsign β ⟨hθ, hA⟩ hp)).elim
 
-/-- **Two-sided Landau theorem.** Suppose `|g u| ≤ C * exp (θ * u)` almost everywhere on a ray.
-If the Laplace transform of `g` continues meromorphically to `re s > θ`, the continuation has no
-pole there, and in normal form it is represented there by the Laplace integral. -/
+/-- *Two-sided Landau theorem.* Suppose $`|g(u)| \le C \cdot \exp(\theta \cdot u)` almost everywhere
+on a ray. If the Laplace transform of {lean}`g` continues meromorphically to $`re s > \theta`, the
+continuation has no pole there, and in normal form it is represented there by the Laplace integral.
+-/
 theorem hasLaplace_toMeromorphicNFOn_of_ae_abs_le_exp
     {g : ℝ → ℝ} {F : ℂ → ℂ} {A θ C u₀ : ℝ}
     (hg : ∀ᵐ u ∂volume.restrict (Ioi u₀), |g u| ≤ C * Real.exp (θ * u))
@@ -292,10 +297,10 @@ theorem hasLaplace_toMeromorphicNFOn_of_ae_abs_le_exp
   rw [← hbb', meromorphicTrailingCoeffAt_neg, neg_re] at hc'
   exact ((neg_lt_zero.mp hc').not_gt hc).elim
 
-/-- Substituting `x = exp u` turns an eventual bound `f x ≤ C * x ^ θ` into an almost-everywhere
-bound `f (exp u) ≤ C * exp (θ * u)` on a ray, the hypothesis of
-`TauCeti.hasLaplace_toMeromorphicNFOn_of_ae_le_exp` and
-`TauCeti.hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole_of_ae_le_exp`. -/
+/-- Substituting $`x = \exp u` turns an eventual bound $`f(x) \le C \cdot x^{\theta}` into an
+almost-everywhere bound $`f(\exp u) \le C \cdot \exp(\theta \cdot u)` on a ray, the hypothesis of
+{name}`TauCeti.hasLaplace_toMeromorphicNFOn_of_ae_le_exp` and
+{name}`TauCeti.hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole_of_ae_le_exp`. -/
 theorem exists_ae_le_exp_of_eventually_le_rpow {f : ℝ → ℝ} {θ C : ℝ}
     (h : ∀ᶠ x in atTop, f x ≤ C * x ^ θ) :
     ∃ u₀, ∀ᵐ u ∂volume.restrict (Ioi u₀), f (Real.exp u) ≤ C * Real.exp (θ * u) := by
@@ -305,9 +310,10 @@ theorem exists_ae_le_exp_of_eventually_le_rpow {f : ℝ → ℝ} {θ C : ℝ}
   rw [mul_comm θ u, Real.exp_mul]
   exact hu₀ u (le_of_lt hu)
 
-/-- Substituting `x = exp u` and multiplying by `exp u` turns an eventual bound
-`f x ≤ C * x ^ (β - 1)` into an almost-everywhere bound `exp u * f (exp u) ≤ C * exp (β * u)` on
-a ray, the bound that the Landau theorems above ask of `u ↦ exp u * f (exp u)`. -/
+/-- Substituting $`x = \exp u` and multiplying by $`\exp u` turns an eventual bound
+$`f(x) \le C \cdot x^{\beta - 1}` into an almost-everywhere bound
+$`\exp u \cdot f(\exp u) \le C \cdot \exp(\beta \cdot u)` on a ray, the bound that the Landau
+theorems above ask of {lean}`fun u : ℝ ↦ Real.exp u * f (Real.exp u)`. -/
 theorem exists_ae_exp_mul_comp_exp_le_of_eventually_le_rpow {f : ℝ → ℝ} {β C : ℝ}
     (h : ∀ᶠ x : ℝ in atTop, f x ≤ C * x ^ (β - 1)) :
     ∃ u₀, ∀ᵐ u ∂volume.restrict (Ioi u₀), Real.exp u * f (Real.exp u) ≤ C * Real.exp (β * u) := by

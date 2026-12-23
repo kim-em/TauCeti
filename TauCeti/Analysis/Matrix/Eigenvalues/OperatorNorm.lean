@@ -10,41 +10,44 @@ public import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Analysis.Normed.Group.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean operator norms and the largest Gram eigenvalue
 
-For a rectangular matrix `A`, the square of its Euclidean operator norm is the largest
-real eigenvalue of its source Gram matrix `Aᴴ * A`. We express this both with the decreasing
-eigenvalue list and as an `IsGreatest` statement about the real spectrum. A unit eigenvector
-for this eigenvalue attains the operator norm, including when `A = 0`.
+For a rectangular matrix $`A`, the square of its Euclidean operator norm is the largest real
+eigenvalue of its source Gram matrix $`A^{\mathsf{H}} A`. We express this both with the decreasing
+eigenvalue list and as an {name}`IsGreatest` statement about the real spectrum. A unit eigenvector
+for this eigenvalue attains the operator norm, including when $`A = 0`.
 
 The source must be nonempty for a largest eigenvalue or a unit attaining vector to exist.
 For an empty source the operator norm is zero by subsingleton elimination, and
-`spectrum.of_subsingleton` gives the empty Gram spectrum. Conversely, a positive operator norm
+{name}`spectrum.of_subsingleton` gives the empty Gram spectrum. Conversely, a positive operator norm
 forces a nonempty source.
 
-For a Hermitian matrix, each ordered eigenvalue, and the largest eigenvalue, is bounded in
-absolute value by the operator norm, which on a nonempty carrier is the larger of the absolute
-values of the largest and smallest eigenvalues, and the `2 * k`-th power of the operator norm is
-bounded by the real trace of the `2 * k`-th matrix power, provided the matrix is nonempty when
-`k = 0`. This is the trace bound behind moment estimates for the operator norm of random
-matrices. For a positive-semidefinite matrix, every power of the operator norm, that is of the
-largest eigenvalue, is bounded by the real trace of the same matrix power, again provided the
-matrix is nonempty for the zeroth power.
-A Hermitian matrix whose operator norm is at least `t > 0` has an eigenvalue at least `t`, or its
-negative has one.
+For a Hermitian matrix, each ordered eigenvalue, and the largest eigenvalue, is bounded in absolute
+value by the operator norm, which on a nonempty carrier is the larger of the absolute values of the
+largest and smallest eigenvalues, and the $`2 \cdot k`-th power of the operator norm is bounded by
+the real trace of the $`2 \cdot k`-th matrix power, provided the matrix is nonempty when $`k = 0`.
+This is the trace bound behind moment estimates for the operator norm of random matrices. For a
+positive-semidefinite matrix, every power of the operator norm, that is of the largest eigenvalue,
+is bounded by the real trace of the same matrix power, again provided the matrix is nonempty for the
+zeroth power. A Hermitian matrix whose operator norm is at least $`t > 0` has an eigenvalue at least
+$`t`, or its negative has one.
 
-Off one eigendirection, the bilinear form of a Hermitian matrix is bounded by the largest
-remaining eigenvalue modulus: if `|μ_j| ≤ β` for every `j ≠ i₀` and `x` is orthogonal to
-the `i₀`-th eigenvector, then `|x ⬝ T y| ≤ β ‖x‖ ‖y‖` for every `y`
-(`Matrix.IsHermitian.abs_dotProduct_mulVec_le_of_orthogonal`), the bilinear step behind the
+Off one eigendirection, the bilinear form of a Hermitian matrix is bounded by the largest remaining
+eigenvalue modulus: if $`|\mu_j| \le \beta` for every $`j \ne i_0` and $`x` is orthogonal to the
+$`i_0`-th eigenvector, then $`|x \cdot T y| \le \beta \|x\| \|y\|` for every $`y`
+({forward}`Matrix.IsHermitian.abs_dotProduct_mulVec_le_of_orthogonal`), the bilinear step behind the
 expander mixing lemma.
 
-All matrix norms here use `Matrix.Norms.L2Operator`, hence agree with the norms of the
-native maps on `EuclideanSpace`. The proof uses Mathlib's
-`Matrix.IsHermitian.spectral_theorem`, its orthonormal eigenvector basis, and
-`Matrix.l2_opNorm_conjTranspose_mul_self`.
+All matrix norms here are the scoped instances of
+{syntax command}`open scoped Matrix.Norms.L2Operator`, hence agree with the norms of the native maps
+on {name}`EuclideanSpace`. The proof uses Mathlib's
+{name}`Matrix.IsHermitian.spectral_theorem`, its orthonormal eigenvector basis, and
+{name}`Matrix.l2_opNorm_conjTranspose_mul_self`.
 -/
 
 public section
@@ -98,7 +101,8 @@ theorem PosSemidef.l2_opNorm_eq_eigenvalues₀_zero [Nonempty n] {B : Matrix n n
 
 /-- Every power of the Euclidean operator norm of a positive-semidefinite matrix, that is of its
 largest eigenvalue, is at most the real trace of the same power of the matrix. The carrier must be
-nonempty when `k = 0`: for the empty matrix and `k = 0` the left side is `1` and the trace is `0`.
+nonempty when $`k = 0`: for the empty matrix and $`k = 0` the left side is $`1` and the trace is
+$`0`.
 -/
 theorem PosSemidef.l2_opNorm_pow_le_re_trace_pow {B : Matrix n n 𝕜}
     (hB : B.PosSemidef) (k : ℕ) (hn : k = 0 → Nonempty n) :
@@ -136,7 +140,7 @@ theorem isGreatest_spectrum_conjTranspose_mul_self [Nonempty n] (A : Matrix m n 
   · rintro _ ⟨i, rfl⟩
     exact hG.eigenvalues₀_antitone (Fin.zero_le (e.symm i))
 
-/-- The largest real Gram eigenvalue is attained by a unit vector on which `A` attains
+/-- The largest real Gram eigenvalue is attained by a unit vector on which {lean}`A` attains
 its Euclidean operator norm. The statement also applies to the zero matrix. -/
 theorem exists_unit_eigenvector_conjTranspose_mul_self [Nonempty n]
     (A : Matrix m n 𝕜) :
@@ -175,7 +179,7 @@ theorem IsHermitian.norm_eigenvalues₀_le_l2_opNorm {A : Matrix n n 𝕜}
     norm_le_pi_norm hA.eigenvalues (Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card n)) j)
 
 /-- The largest eigenvalue of a Hermitian matrix is bounded in absolute value by the Euclidean
-operator norm. On an empty index type both sides are `0`. -/
+operator norm. On an empty index type both sides are $`0`. -/
 theorem IsHermitian.abs_iSup_eigenvalues_le_l2_opNorm {A : Matrix n n 𝕜}
     (hA : A.IsHermitian) : |⨆ i, hA.eigenvalues i| ≤ ‖A‖ := by
   rcases isEmpty_or_nonempty n with hn | hn
@@ -200,9 +204,9 @@ theorem IsHermitian.l2_opNorm_eq_max_abs_eigenvalues₀ [Nonempty n] {A : Matrix
     (hA.eigenvalues₀_antitone (Fin.le_iff_val_le_val.2 (Nat.le_sub_one_of_lt (Fin.isLt _))))
     (hA.eigenvalues₀_antitone (Fin.zero_le _))
 
-/-- For a Hermitian matrix, the `2*k`-th power of the Euclidean operator norm is bounded by the
-real trace of its `2*k`-th power. The dimension must be nonempty only for `k = 0`, where the
-power of the norm is `1` and the trace is the dimension. -/
+/-- For a Hermitian matrix, the $`2\cdot k`-th power of the Euclidean operator norm is bounded by
+the real trace of its $`2\cdot k`-th power. The dimension must be nonempty only for $`k = 0`, where
+the power of the norm is $`1` and the trace is the dimension. -/
 theorem IsHermitian.l2_opNorm_pow_two_mul_le_re_trace_pow_two_mul {A : Matrix n n 𝕜}
     (hA : A.IsHermitian) (k : ℕ) (hn : k = 0 → Nonempty n) :
     ‖A‖ ^ (2 * k) ≤ RCLike.re (A ^ (2 * k)).trace := by
@@ -214,9 +218,9 @@ theorem IsHermitian.l2_opNorm_pow_two_mul_le_re_trace_pow_two_mul {A : Matrix n 
   · simpa only [Real.norm_eq_abs, pow_abs_two_mul] using
       Pi.norm_pow_le_sum_norm_pow hA.eigenvalues (mul_ne_zero two_ne_zero hk)
 
-/-- A Hermitian matrix `A` with Euclidean operator norm at least `t > 0` has an eigenvalue at
-least `t`, or `-A` has one: the operator norm of `A` is the largest absolute value of an
-eigenvalue. -/
+/-- A Hermitian matrix {lean}`A` with Euclidean operator norm at least $`t > 0` has an eigenvalue at
+least {lean}`t`, or $`-A` has one: the operator norm of {lean}`A` is the largest absolute value of
+an eigenvalue. -/
 theorem IsHermitian.exists_le_mem_spectrum_or_of_le_norm {A : Matrix n n 𝕜} (hA : A.IsHermitian)
     {t : ℝ} (ht : 0 < t) (h : t ≤ ‖A‖) :
     (∃ x ∈ spectrum ℝ A, t ≤ x) ∨ ∃ x ∈ spectrum ℝ (-A), t ≤ x := by
@@ -235,8 +239,8 @@ namespace IsHermitian
 
 variable {T : Matrix n n ℝ}
 
-/-- Termwise bound for the bilinear expansion off the `i₀`-th eigendirection:
-`|∑_j μ_j c_j(x) c_j(y)| ≤ β ∑_{j ≠ i₀} |c_j(x)| |c_j(y)|`. -/
+/-- Termwise bound for the bilinear expansion off the $`i_0`-th eigendirection:
+$`|\sum_j \mu_j c_j(x) c_j(y)| \le \beta \sum_{j \ne i_0} |c_j(x)| |c_j(y)|`. -/
 private theorem abs_sum_eigenvalues_mul_repr_le (hT : T.IsHermitian) (i0 : n)
     {β : ℝ} (hβ : ∀ j, j ≠ i0 → |hT.eigenvalues j| ≤ β)
     {x y : n → ℝ}
@@ -269,9 +273,9 @@ private theorem abs_sum_eigenvalues_mul_repr_le (hT : T.IsHermitian) (i0 : n)
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   exact Finset.sum_le_sum hterm
 
-/-- **Squared bilinear spectral bound.** If `|μ_j| ≤ β` for every `j ≠ i₀` and
-`x` is orthogonal to the `i₀`-th basis vector, then
-`(x ⬝ T y)² ≤ β² ‖x‖² ‖y‖²` for every `y`. -/
+/-- *Squared bilinear spectral bound.* If $`|\mu_j| \le \beta` for every $`j \ne i_0` and
+{lean}`x` is orthogonal to the $`i_0`-th basis vector, then
+$`(x \cdot T y)^2 \le \beta^2 \|x\|^2 \|y\|^2` for every {lean}`y`. -/
 theorem sq_dotProduct_mulVec_le_of_orthogonal (hT : T.IsHermitian) (i0 : n)
     {β : ℝ} (hβ : ∀ j, j ≠ i0 → |hT.eigenvalues j| ≤ β)
     {x y : n → ℝ}
@@ -307,9 +311,9 @@ theorem sq_dotProduct_mulVec_le_of_orthogonal (hT : T.IsHermitian) (i0 : n)
   rw [mul_pow, mul_assoc]
   exact mul_le_mul_of_nonneg_left hcs' (sq_nonneg β)
 
-/-- **Bilinear spectral bound (expander mixing step).** If `|μ_j| ≤ β` for
-every `j ≠ i₀` and `x` is orthogonal to the `i₀`-th basis vector,
-then `|x ⬝ T y| ≤ β ‖x‖ ‖y‖` for every `y`. -/
+/-- *Bilinear spectral bound (expander mixing step).* If $`|\mu_j| \le \beta` for
+every $`j \ne i_0` and {lean}`x` is orthogonal to the $`i_0`-th basis vector,
+then $`|x \cdot T y| \le \beta \|x\| \|y\|` for every {lean}`y`. -/
 theorem abs_dotProduct_mulVec_le_of_orthogonal (hT : T.IsHermitian) (i0 : n)
     {β : ℝ} (hβ : ∀ j, j ≠ i0 → |hT.eigenvalues j| ≤ β)
     {x y : n → ℝ}

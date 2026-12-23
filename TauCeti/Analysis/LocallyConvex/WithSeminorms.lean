@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of seminorm-bounded maps, seminorm continuity, and absolutely summable series
@@ -15,24 +18,27 @@ Semilinear maps bounded with respect to families of seminorms are closed under c
 This supplies composite bounds without requiring topologies on the modules or directedness of
 the seminorm families.
 
-If every `𝕜`-seminorm on a topological additive group whose composites with a family of maps are
-continuous is itself continuous, then the same holds for every `σ`-semilinear map into a
-polynormable `𝕜₂`-space, for a seminormed ring `𝕜` and an isometric `σ : 𝕜 →+* 𝕜₂`
-(`TauCeti.continuous_of_continuous_comp_seminorm`).
+If every $`\mathbb{k}`-seminorm on a topological additive group whose composites with a family of
+maps are continuous is itself continuous, then the same holds for every $`\sigma`-semilinear map
+into a polynormable $`\mathbb{k}_2`-space, for a seminormed ring $`\mathbb{k}` and an isometric ring
+homomorphism $`\sigma` from $`\mathbb{k}` to $`\mathbb{k}_2`
+({forward}`TauCeti.continuous_of_continuous_comp_seminorm`).
 
-In a complete space whose topology is given by a family of seminorms, a series converges as soon
-as it is absolutely summable for every seminorm of the family
-(`WithSeminorms.summable_of_summable_seminorm`). This is the locally convex analogue of
-`Summable.of_norm`; the bound on a seminorm of the sum is `TauCeti.map_tsum_le`, in
-`TauCeti.Analysis.Normed.Group.Seminorm`.
+In a complete space whose topology is given by a family of seminorms, a series converges as soon as
+it is absolutely summable for every seminorm of the family
+({forward}`WithSeminorms.summable_of_summable_seminorm`). This is the locally convex analogue of
+{name}`Summable.of_norm`; the bound on a seminorm of the sum is
+{name (scope := "TauCeti.Analysis.Normed.Group.Seminorm")}`TauCeti.map_tsum_le`, in
+{module -checked}`TauCeti.Analysis.Normed.Group.Seminorm`.
 
 For an arbitrary family of seminorms, a sequence is Cauchy if and only if it is Cauchy for every
-seminorm of the family (`WithSeminorms.cauchySeq_iff`). For a countable family the uniformity is
-countably generated, so the space is complete if and only if every sequence that is Cauchy for
-each seminorm converges (`WithSeminorms.completeSpace_iff`). Likewise, convergence is convergence
-to `0` of every seminorm of the difference (`WithSeminorms.tendsto_nhds_iff_tendsto_zero`), so a
-family of points is continuous as soon as its seminorm differences are dominated by those of a
-continuous family (`WithSeminorms.continuous_of_seminorm_sub_le`).
+seminorm of the family ({forward}`WithSeminorms.cauchySeq_iff`). For a countable family the
+uniformity is countably generated, so the space is complete if and only if every sequence that is
+Cauchy for each seminorm converges ({forward}`WithSeminorms.completeSpace_iff`). Likewise,
+convergence is convergence to $`0` of every seminorm of the difference
+({forward}`WithSeminorms.tendsto_nhds_iff_tendsto_zero`), so a family of points is continuous as
+soon as its seminorm differences are dominated by those of a continuous family
+({forward}`WithSeminorms.continuous_of_seminorm_sub_le`).
 -/
 
 public section
@@ -78,8 +84,8 @@ theorem restrictScalars (𝕜 : Type*) {𝕜' E ι : Type*} [NormedField 𝕜] [
   apply (SeminormFamily.withSeminorms_iff_nhds_eq_iInf _).2
   simpa only [Seminorm.coe_restrictScalars] using p.withSeminorms_iff_nhds_eq_iInf.1 hp
 
-/-- In a space whose topology is induced by a family of seminorms, `u` tends to `y₀` if and only
-if every seminorm of `u - y₀` tends to `0`. -/
+/-- In a space whose topology is induced by a family of seminorms, {lean}`u` tends to {lean}`y₀` if
+and only if every seminorm of $`u - y_0` tends to $`0`. -/
 theorem tendsto_nhds_iff_tendsto_zero {𝕜 E ι F : Type*} [NormedField 𝕜] [AddCommGroup E]
     [Module 𝕜 E] [TopologicalSpace E] {p : SeminormFamily 𝕜 E ι} (hp : WithSeminorms p)
     {u : F → E} {f : Filter F} {y₀ : E} :
@@ -87,10 +93,10 @@ theorem tendsto_nhds_iff_tendsto_zero {𝕜 E ι F : Type*} [NormedField 𝕜] [
   simp only [hp.tendsto_nhds, Metric.tendsto_nhds, Real.dist_0_eq_abs,
     abs_of_nonneg (apply_nonneg _ _)]
 
-/-- **Continuity by seminorm domination.** A family `f : X → E` into a space whose topology is
-given by the seminorms `p` is continuous if every `p i (f t - f t₀)` is at most a constant times
-finitely many seminorms `q j (g t - g t₀)` of a continuous family `g` in a space whose topology is
-given by the seminorms `q`. -/
+/-- *Continuity by seminorm domination.* A family $`f : X \to E` into a space whose topology is
+given by the seminorms {lean}`p` is continuous if every {lean}`fun i t t₀ => p i (f t - f t₀)` is at
+most a constant times finitely many seminorms {lean}`fun j t t₀ => q j (g t - g t₀)` of a continuous
+family {lean}`g` in a space whose topology is given by the seminorms {lean}`q`. -/
 theorem continuous_of_seminorm_sub_le {𝕜 𝕜' E F ι ι' X : Type*} [NormedField 𝕜] [NormedField 𝕜']
     [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [AddCommGroup F] [Module 𝕜' F]
     [TopologicalSpace F] [TopologicalSpace X] {p : SeminormFamily 𝕜 E ι}
@@ -119,7 +125,7 @@ theorem cauchySeq_iff {F : Type*} [SemilatticeSup F] [Nonempty F] (hp : WithSemi
   exact exists_congr fun N ↦ forall₂_congr fun m _ ↦ forall₂_congr fun n _ ↦ by
     rw [map_sub_rev]
 
-/-- **Completeness criterion for countably many seminorms.** A uniform additive group whose
+/-- *Completeness criterion for countably many seminorms.* A uniform additive group whose
 topology is induced by a countable family of seminorms is complete if and only if every sequence
 which is Cauchy for every seminorm of the family converges. -/
 theorem completeSpace_iff [Countable ι] (hp : WithSeminorms p) :
@@ -136,8 +142,8 @@ theorem completeSpace_iff [Countable ι] (hp : WithSeminorms p) :
 
 variable [CompleteSpace E]
 
-/-- In a complete space whose topology is given by the seminorm family `p`, a series that is
-absolutely summable for every seminorm `p i` is summable. -/
+/-- In a complete space whose topology is given by the seminorm family {lean}`p`, a series that is
+absolutely summable for every seminorm $`p_i` is summable. -/
 theorem summable_of_summable_seminorm (hp : WithSeminorms p) {f : β → E}
     (hf : ∀ i, Summable fun b ↦ p i (f b)) : Summable f := by
   classical
@@ -161,10 +167,10 @@ end WithSeminorms
 
 namespace TauCeti
 
-/-- If every `𝕜`-seminorm on a topological additive group `L` whose composites with a family of
-maps `f i : E i → L` are continuous is itself continuous, then the same holds for every
-`σ`-semilinear map `L →ₛₗ[σ] F` into a polynormable `𝕜₂`-space `F`, where `𝕜` is any seminormed
-ring and `σ : 𝕜 →+* 𝕜₂` is isometric. -/
+/-- If every {lean}`𝕜`-seminorm on a topological additive group {lean}`L` whose composites with a
+family of maps $`f i : E i \to L` are continuous is itself continuous, then the same holds for every
+{lean}`σ`-semilinear map {lean}`L →ₛₗ[σ] F` into a polynormable {lean}`𝕜₂`-space {lean}`F`, where
+{lean}`𝕜` is any seminormed ring and {lean}`σ : 𝕜 →+* 𝕜₂` is isometric. -/
 theorem continuous_of_continuous_comp_seminorm {𝕜 𝕜₂ ι L F : Type*} [SeminormedRing 𝕜]
     [NormedField 𝕜₂] {σ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ]
     {E : ι → Type*} [∀ i, TopologicalSpace (E i)]

@@ -12,56 +12,61 @@ import TauCeti.Analysis.Matrix.PosDef
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.Topology.Algebra.TopologicallyNilpotent.Star
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete Lyapunov equations and matrix stability
 
-Let `A` be a positive semidefinite matrix over `ℝ` or `ℂ`, with quadratic form
-`q x = re (star x ⬝ᵥ A *ᵥ x)`, and let `G` be a square matrix with `A - Gᴴ * A * G` positive
-definite. Then `q (G *ᵥ x) < q x` for every `x ≠ 0`, and this strict decrease forces the powers of
-`G` to tend to zero (the direction of Stein's discrete Lyapunov theorem from a Lyapunov matrix to
-stability). This is how the convergence of an iteration is proved from the decrease of an energy
-norm, as for the successive over-relaxation iteration of a positive definite matrix.
+Let $`A` be a positive semidefinite matrix over $`\mathbb{R}` or $`\mathbb{C}`, with quadratic form
+$`q(x) = \operatorname{re}(\operatorname{star}(x) \cdot A x)`, and let $`G` be a square matrix with
+$`A - G^{\mathsf{H}} A G` positive definite. Then $`q(G x) < q(x)` for every $`x \ne 0`, and this
+strict decrease forces the powers of $`G` to tend to zero (the direction of Stein's discrete
+Lyapunov theorem from a Lyapunov matrix to stability). This is how the convergence of an iteration
+is proved from the decrease of an energy norm, as for the successive over-relaxation iteration of a
+positive definite matrix.
 
-The proof needs no compactness. Along the orbit `y k = G ^ k *ᵥ v`, the decrements
-`q (y k) - q (y (k + 1)) = re (star (y k) ⬝ᵥ P *ᵥ y k)`, with `P = A - Gᴴ * A * G`, are
-nonnegative and their partial sums are bounded by `q v`, so they tend to zero; and a sequence
-along which the form of a positive definite matrix tends to zero tends to zero, as one sees in an
-orthonormal eigenbasis of `P` (`Matrix.PosDef.tendsto_re_dotProduct_mulVec_nhds_zero_iff`).
+The proof needs no compactness. Along the orbit $`y(k) = G^k v`, the decrements
+$`q(y(k)) - q(y(k + 1)) = \operatorname{re}(\operatorname{star}(y(k)) \cdot P y(k))`, with
+$`P = A - G^{\mathsf{H}} A G`, are nonnegative and their partial sums are bounded by $`q(v)`, so
+they tend to zero; and a sequence along which the form of a positive definite matrix tends to zero
+tends to zero, as one sees in an orthonormal eigenbasis of $`P`
+({name}`Matrix.PosDef.tendsto_re_dotProduct_mulVec_nhds_zero_iff`).
 
-Conversely, let `R` be a topological star ring with continuous star and with a partial order
-that is compatible with addition and closed in the topology. If the powers of `G` tend to zero
-and `A - Gᴴ * A * G` is positive definite, then `A` is positive definite. No separate Hermitian or
-positive semidefinite hypothesis on `A` is needed: the skew part `Aᴴ - A` is a fixed point of
-`S ↦ Gᴴ * S * G`, so it is zero (`IsTopologicallyNilpotent.eq_zero_of_star_mul_mul_eq`); this
-step needs no order and gives
-`IsTopologicallyNilpotent.isHermitian_of_isHermitian_sub_conjTranspose_mul_mul`. The
-form `x ↦ star x ⬝ᵥ A *ᵥ x` decreases along each orbit to its value `0` at the limit. This converse
-of Stein's theorem is the step that proves the Householder–John theorem in the direction from
-convergence to positive definiteness.
+Conversely, let $`R` be a topological star ring with continuous star and with a partial order that
+is compatible with addition and closed in the topology. If the powers of $`G` tend to zero and
+$`A - G^{\mathsf{H}} A G` is positive definite, then $`A` is positive definite. No separate
+Hermitian or positive semidefinite hypothesis on $`A` is needed: the skew part $`A^{\mathsf{H}} - A`
+is a fixed point of $`S \mapsto G^{\mathsf{H}} S G`, so it is zero
+({name}`IsTopologicallyNilpotent.eq_zero_of_star_mul_mul_eq`); this step needs no order and gives
+{forward}`IsTopologicallyNilpotent.isHermitian_of_isHermitian_sub_conjTranspose_mul_mul`. The form
+$`x \mapsto \operatorname{star}(x) \cdot A x` decreases along each orbit to its value $`0` at the
+limit. This converse of Stein's theorem is the step that proves the Householder–John theorem in the
+direction from convergence to positive definiteness.
 
-For positive semidefinite `A`, a weaker condition on the decrement still constrains
-individual eigenvectors. If `A - Gᴴ * A * G = Kᴴ * H * K + Eᴴ * E` with `H` positive
-definite, then both `K` and `E` annihilate every eigenvector of `G` whose eigenvalue
-has modulus at least one.
+For positive semidefinite $`A`, a weaker condition on the decrement still constrains individual
+eigenvectors. If $`A - G^{\mathsf{H}} A G = K^{\mathsf{H}} H K + E^{\mathsf{H}} E` with $`H`
+positive definite, then both $`K` and $`E` annihilate every eigenvector of $`G` whose eigenvalue has
+modulus at least one.
 
 ## Main results
 
-* `Matrix.mulVec_eq_zero_of_stein_of_one_le_norm`: the kernel constraint for a
+* {forward}`Matrix.mulVec_eq_zero_of_stein_of_one_le_norm`: the kernel constraint for a
   positive semidefinite decrement.
-* `Matrix.isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul`: if `A` is positive
-  semidefinite and `A - Gᴴ * A * G` is positive definite, then `G ^ k → 0`.
-* `IsTopologicallyNilpotent.isHermitian_of_isHermitian_sub_conjTranspose_mul_mul`: over a
-  Hausdorff topological star ring with continuous star, if `G ^ k → 0` and `A - Gᴴ * A * G` is
-  Hermitian, then `A` is Hermitian.
-* `IsTopologicallyNilpotent.posDef_of_posDef_sub_conjTranspose_mul_mul`: conversely, over a
-  topological star ring with continuous star and a partial order that is compatible with
-  addition and closed in the topology, if `G ^ k → 0` and `A - Gᴴ * A * G` is positive definite,
-  then `A` is positive definite.
+* {forward}`Matrix.isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul`: if $`A` is
+  positive semidefinite and $`A - G^{\mathsf{H}} A G` is positive definite, then $`G^k \to 0`.
+* {forward}`IsTopologicallyNilpotent.isHermitian_of_isHermitian_sub_conjTranspose_mul_mul`: over a
+  Hausdorff topological star ring with continuous star, if $`G^k \to 0` and
+  $`A - G^{\mathsf{H}} A G` is Hermitian, then $`A` is Hermitian.
+* {forward}`IsTopologicallyNilpotent.posDef_of_posDef_sub_conjTranspose_mul_mul`: conversely, over a
+  topological star ring with continuous star and a partial order that is compatible with addition
+  and closed in the topology, if $`G^k \to 0` and $`A - G^{\mathsf{H}} A G` is positive definite,
+  then $`A` is positive definite.
 
 ## References
 
-* P. Stein, *Some general theorems on iterants*, J. Research Nat. Bur. Standards 48 (1952),
+* P. Stein, _Some general theorems on iterants_, J. Research Nat. Bur. Standards 48 (1952),
   82–83.
 -/
 
@@ -74,9 +79,9 @@ namespace Matrix
 
 variable {ι 𝕜 : Type*} [Fintype ι] [RCLike 𝕜]
 
-/-- Suppose `X` is positive semidefinite, `H` is positive definite and
-`X = Dᴴ * X * D + Kᴴ * H * K + Eᴴ * E`. Then both `K` and `E` annihilate every
-eigenvector of `D` whose eigenvalue has modulus at least one. -/
+/-- Suppose {lean}`X` is positive semidefinite, {lean}`H` is positive definite and
+{lean}`X = Dᴴ * X * D + Kᴴ * H * K + Eᴴ * E`. Then both {lean}`K` and {lean}`E` annihilate every
+eigenvector of {lean}`D` whose eigenvalue has modulus at least one. -/
 theorem mulVec_eq_zero_of_stein_of_one_le_norm {m p : Type*} [Fintype m] [Fintype p]
     {D X : Matrix ι ι 𝕜} {H : Matrix m m 𝕜} {K : Matrix m ι 𝕜} {E : Matrix p ι 𝕜}
     {v : ι → 𝕜} {μ : 𝕜} (hX : X.PosSemidef) (hH : H.PosDef)
@@ -100,9 +105,9 @@ theorem mulVec_eq_zero_of_stein_of_one_le_norm {m p : Type*} [Fintype m] [Fintyp
     exact ((hle.trans (le_add_of_nonneg_right hk)).trans_lt
       (lt_add_of_pos_right _ (dotProduct_star_self_pos_iff.mpr hn))).ne h
 
-/-- If `A` is positive semidefinite and `A - Gᴴ * A * G` is positive definite, then the powers of
-`G` tend to zero: the form `x ↦ re (star x ⬝ᵥ A *ᵥ x)` strictly decreases under `G`, and this
-forces `G` to be topologically nilpotent. -/
+/-- If {lean}`A` is positive semidefinite and {lean}`A - Gᴴ * A * G` is positive definite, then the
+powers of {lean}`G` tend to zero: the form {lean}`fun x : ι → 𝕜 ↦ RCLike.re (star x ⬝ᵥ A *ᵥ x)`
+strictly decreases under {lean}`G`, and this forces {lean}`G` to be topologically nilpotent. -/
 theorem isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul [DecidableEq ι]
     {A G : Matrix ι ι 𝕜} (hA : A.PosSemidef) (hG : (A - Gᴴ * A * G).PosDef) :
     IsTopologicallyNilpotent G := by
@@ -124,8 +129,9 @@ theorem isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul [DecidableE
     linarith [hA.re_dotProduct_nonneg (G ^ n *ᵥ v)]
   exact hG.tendsto_re_dotProduct_mulVec_nhds_zero_iff.1 hsum.tendsto_atTop_zero
 
-/-- If the powers of `G` tend to zero and `A - Gᴴ * A * G` is Hermitian, then `A` is Hermitian:
-the skew part `Aᴴ - A` is a fixed point of `S ↦ Gᴴ * S * G`, so it is zero. -/
+/-- If the powers of {lean}`G` tend to zero and {lean}`A - Gᴴ * A * G` is Hermitian, then {lean}`A`
+is Hermitian: the skew part {lean}`Aᴴ - A` is a fixed point of {lean}`fun S ↦ Gᴴ * S * G`, so it is
+zero. -/
 theorem _root_.IsTopologicallyNilpotent.isHermitian_of_isHermitian_sub_conjTranspose_mul_mul
     {R : Type*} [Ring R] [StarRing R] [TopologicalSpace R] [IsTopologicalSemiring R]
     [ContinuousStar R] [T2Space R] [DecidableEq ι] {A G : Matrix ι ι R}
@@ -139,11 +145,12 @@ theorem _root_.IsTopologicallyNilpotent.isHermitian_of_isHermitian_sub_conjTrans
   simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
   linear_combination (norm := abel) -h
 
-/-- The converse of `Matrix.isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul`, over a
-topological star ring with continuous star and a partial order that is compatible with addition
-and closed in the topology: if the powers of `G` tend to zero and `A - Gᴴ * A * G` is positive
-definite, then `A` is positive definite. No separate Hermitian or positive semidefinite hypothesis
-on `A` is needed: that `A` is Hermitian is part of the conclusion. -/
+/-- The converse of {name}`Matrix.isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul`,
+over a topological star ring with continuous star and a partial order that is compatible with
+addition and closed in the topology: if the powers of {lean}`G` tend to zero and
+{lean}`A - Gᴴ * A * G` is positive definite, then {lean}`A` is positive definite. No separate
+Hermitian or positive semidefinite hypothesis on {lean}`A` is needed: that {lean}`A` is Hermitian is
+part of the conclusion. -/
 theorem _root_.IsTopologicallyNilpotent.posDef_of_posDef_sub_conjTranspose_mul_mul {R : Type*}
     [Ring R] [StarRing R] [PartialOrder R] [AddLeftMono R] [TopologicalSpace R]
     [IsTopologicalSemiring R] [ContinuousStar R] [OrderClosedTopology R] [DecidableEq ι]

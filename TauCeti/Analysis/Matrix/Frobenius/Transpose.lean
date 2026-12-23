@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.Matrix.Frobenius
 
+set_option doc.verso true
+
 /-!
 # The Frobenius gap for signed transposes
 
-The squared norm of `Fᵀ - ε F`, for a real sign `ε`, measures the gap between the squared
-Frobenius norm and the real trace pairing with the entrywise conjugate.
+The squared norm of $`F^T - \varepsilon F`, for a real sign $`\varepsilon`, measures the gap between
+the squared Frobenius norm and the real trace pairing with the entrywise conjugate.
 -/
 
 public section
@@ -22,8 +24,9 @@ namespace Matrix
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n]
 
-/-- For a real sign `ε`, the entries of `Fᵀ - ε F` measure the gap between the squared
-Hilbert–Schmidt norm of `F` and `ε` times the real part of `tr (F * F.map star)`. -/
+/-- For a real sign {lean}`ε`, the entries of $`F^T - \varepsilon F` measure the gap between the
+squared Hilbert–Schmidt norm of {lean}`F` and {lean}`ε` times the real part of
+$`\operatorname{tr}(F \overline{F})`. -/
 theorem sum_norm_sub_mul_sq (F : Matrix n n 𝕜) {ε : ℝ} (hε : ε ^ 2 = 1) :
     ∑ i, ∑ j, ‖F j i - (ε : 𝕜) * F i j‖ ^ 2 =
       2 * (∑ i, ∑ j, ‖F i j‖ ^ 2 - ε * RCLike.re (F * F.map star).trace) := by

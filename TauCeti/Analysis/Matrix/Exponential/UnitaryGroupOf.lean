@@ -20,49 +20,70 @@ import TauCeti.Analysis.Normed.Algebra.Logarithm.Inverse
 import TauCeti.Analysis.Normed.Ring.Units
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Unitary.GroupOf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential and local logarithm of the unitary Lie algebra of a Hermitian form
 
-Let `J` be a complex matrix, the Gram matrix of a Hermitian form, and let `𝔲(J)` be its unitary
-Lie algebra `Matrix.unitaryLieAlgebraOf J`. The matrix exponential maps `𝔲(J)` into the unitary
-group `Matrix.unitaryGroupOf J`. Conversely, on the open Frobenius ball `‖g - 1‖ < 1 / 2` about
-the identity in `Matrix.unitaryGroupOf J`, the Banach-algebra logarithm `NormedSpace.log` lands in
-`𝔲(J)` (`TauCeti.log_mem_unitaryLieAlgebraOf`), providing a local inverse `TauCeti.logU` to
-`TauCeti.expU` with norm bound `‖logU g‖ ≤ -log (1 - ‖g - 1‖) ≤ 2 ‖g - 1‖`.
+Let $`J` be a complex matrix, the Gram matrix of a Hermitian form, and let $`\mathfrak{u}(J)` be its
+unitary Lie algebra {name}`Matrix.unitaryLieAlgebraOf` of $`J`. The matrix exponential maps
+$`\mathfrak{u}(J)` into the unitary group {name}`Matrix.unitaryGroupOf` of $`J`. Conversely, on the
+open Frobenius ball $`\|g - 1\| < 1 / 2` about the identity in {name}`Matrix.unitaryGroupOf` of
+$`J`, the Banach-algebra logarithm {name}`NormedSpace.log` lands in $`\mathfrak{u}(J)`
+({forward}`TauCeti.log_mem_unitaryLieAlgebraOf`), providing a local inverse {forward}`TauCeti.logU`
+to {forward}`TauCeti.expU` with norm bound
+$`\|\operatorname{logU}(g)\| \le -\log(1 - \|g - 1\|) \le 2 \|g - 1\|`.
 
 ## Main definitions
 
-* `TauCeti.expU`: the matrix exponential of an element of `𝔲(J)`, as an element of
-  `Matrix.unitaryGroupOf J`.
-* `TauCeti.logU`: the matrix logarithm of an element `g ∈ Matrix.unitaryGroupOf J` with
-  Frobenius distance `‖g - 1‖ < 1 / 2` from the identity, as an element of `𝔲(J)`.
+* {forward}`TauCeti.expU`: the matrix exponential of an element of $`\mathfrak{u}(J)`, as an element
+  of {name}`Matrix.unitaryGroupOf` of $`J`.
+* {forward}`TauCeti.logU`: the matrix logarithm of an element $`g` in {name}`Matrix.unitaryGroupOf`
+  of $`J` with Frobenius distance $`\|g - 1\| < 1 / 2` from the identity, as an element of
+  $`\mathfrak{u}(J)`.
 
 ## Main results
 
-* `TauCeti.continuous_expU`: `expU : 𝔲(J) → U(J)` is continuous.
-* `TauCeti.exists_expU_diagonal_eq_of_mem_blockTriangularGroup`: for `J = Matrix.diagonal w`
-  (with `w i ≠ 0`), an element of `Matrix.unitaryGroupOf J` that is upper triangular for an
-  injective ranking equals `expU Y` for a purely imaginary diagonal `Y ∈ 𝔲(J)`.
-* `TauCeti.expU_add_smul`: `t ↦ expU (t • Y)` is a one-parameter subgroup.
-* `TauCeti.hasDerivAt_const_mul_expU_smul_const`: the derivative of the curve
-  `s ↦ g * expU (s • Y)`.
-* `TauCeti.log_mem_unitaryLieAlgebraOf`: `NormedSpace.log g ∈ 𝔲(J)` when `‖g - 1‖ < 1 / 2`.
-* `TauCeti.expU_logU` and `TauCeti.logU_expU`: `logU` and `expU` are mutually inverse near `1`
-  and `0`.
-* `TauCeti.norm_logU_le_neg_log_one_sub` and `TauCeti.norm_logU_le`: Frobenius norm bounds on
-  `logU g`.
-* `TauCeti.logU_inv`: `logU g⁻¹ = -logU g` when both `g` and `g⁻¹` lie in the radius-`1 / 2` ball.
+* {forward}`TauCeti.continuous_expU`: $`\operatorname{expU} : \mathfrak{u}(J) \to U(J)` is
+  continuous.
+* {forward}`TauCeti.exists_expU_diagonal_eq_of_mem_blockTriangularGroup`: for
+  $`J = \operatorname{diagonal}(w)` (with $`w i \ne 0`), an element of {name}`Matrix.unitaryGroupOf`
+  of $`J` that is upper triangular for an injective ranking equals {forward (full := TauCeti.expU)}`expU` of
+  $`Y` for a purely imaginary diagonal $`Y \in \mathfrak{u}(J)`.
+* {forward}`TauCeti.expU_add_smul`: $`t \mapsto \operatorname{expU}(t \cdot Y)` is a one-parameter
+  subgroup.
+* {forward}`TauCeti.hasDerivAt_const_mul_expU_smul_const`: the derivative of the curve
+  $`s \mapsto g \cdot \operatorname{expU}(s \cdot Y)`.
+* {forward}`TauCeti.log_mem_unitaryLieAlgebraOf`: $`\log(g) \in \mathfrak{u}(J)` when
+  $`\|g - 1\| < 1 / 2`.
+* {forward}`TauCeti.expU_logU` and {forward}`TauCeti.logU_expU`:
+  {forward (full := TauCeti.logU)}`logU` and {forward (full := TauCeti.expU)}`expU` are mutually
+  inverse near $`1` and $`0`.
+* {forward}`TauCeti.norm_logU_le_neg_log_one_sub` and {forward}`TauCeti.norm_logU_le`: Frobenius
+  norm bounds on {forward (full := TauCeti.logU)}`logU` of $`g`.
+* {forward}`TauCeti.logU_inv`: $`\operatorname{logU}(g^{-1}) = -\operatorname{logU}(g)` when both
+  $`g` and $`g^{-1}` lie in the radius-$`1 / 2` ball.
 
 ## Provenance
 
-Adapted from `New.expU` (`src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean`) and
-`New.DiscreteSeries.exp_logOneAdd`, `New.DiscreteSeries.logOneAdd_mem_unitaryLie`, and
-`New.DiscreteSeries.norm_logOneAdd_le` (`src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean`)
-of `grh-lean` (<https://github.com/lsernau/grh-lean>, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), generalized from the sign-matrix group `U (signMatrix ε)` to
-`Matrix.unitaryGroupOf J` for an arbitrary Gram matrix `J` and expressed via Mathlib's
-`NormedSpace.log`.
+Adapted from [`New.expU`][Defs-79] ([`src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean`][Defs]) and
+[`New.DiscreteSeries.exp_logOneAdd`][MNI-232], [`New.DiscreteSeries.logOneAdd_mem_unitaryLie`][MNI-298],
+and [`New.DiscreteSeries.norm_logOneAdd_le`][MNI-340]
+([`src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean`][MNI]) of grh-lean
+({url}`https://github.com/lsernau/grh-lean`, commit [`72fead1`][grh-commit], Apache 2.0, Copyright
+2026 Anthropic, PBC), generalized from the sign-matrix group $`U(\operatorname{signMatrix}(\varepsilon))`
+to {name}`Matrix.unitaryGroupOf` of $`J` for an arbitrary Gram matrix $`J` and expressed via
+Mathlib's {name}`NormedSpace.log`.
+
+[Defs-79]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean#L79
+[Defs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean
+[MNI-232]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean#L232
+[MNI-298]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean#L298
+[MNI-340]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean#L340
+[MNI]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -76,8 +97,8 @@ namespace TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ}
 
-/-- The exponential of an element of `𝔲(J)`, as an element of the unitary group
-`U(J) = Matrix.unitaryGroupOf J`: the unit `TauCeti.expUnit X` of the matrix algebra. -/
+/-- The exponential of an element of $`\mathfrak{u}(J)`, as an element of the unitary group
+$`U(J)` = {lean}`Matrix.unitaryGroupOf J`: the unit {lean}`TauCeti.expUnit (X : Matrix n n ℂ)` of the matrix algebra. -/
 noncomputable def expU (X : unitaryLieAlgebraOf J) : Matrix.unitaryGroupOf J :=
   ⟨expUnit (X : Matrix n n ℂ), by
     have h : SemiconjBy J (X : Matrix n n ℂ) (-(X : Matrix n n ℂ)ᴴ) := by
@@ -93,20 +114,21 @@ noncomputable def expU (X : unitaryLieAlgebraOf J) : Matrix.unitaryGroupOf J :=
     rw [Matrix.mem_unitaryGroupOf_iff, expUnit_coe, star_eq_conjTranspose]
     exact key2⟩
 
-/-- The matrix underlying `expU X` is the matrix exponential of `X`. -/
+/-- The matrix underlying {lean}`expU X` is the matrix exponential of {lean}`X`. -/
 @[simp]
 theorem coe_expU (X : unitaryLieAlgebraOf J) :
     (expU X).val.val = NormedSpace.exp (X : Matrix n n ℂ) :=
   expUnit_coe _
 
-/-- The exponential map `TauCeti.expU` is continuous from `𝔲(J)` to `U(J)`. -/
+/-- The exponential map {name}`TauCeti.expU` is continuous from $`\mathfrak{u}(J)` to $`U(J)`. -/
 theorem continuous_expU : Continuous (expU (J := J)) :=
   (continuous_expUnit.comp continuous_subtypeVal).subtype_mk _
 
-/-- For an injective ranking `o : n → α` and `J = Matrix.diagonal w` with nonzero entries `w i`,
-every element `t ∈ Matrix.unitaryGroupOf J` that is upper triangular for `o` equals
-`TauCeti.expU Y` for a purely imaginary diagonal matrix `Y ∈ Matrix.unitaryLieAlgebraOf J` whose
-diagonal entries exponentiate to those of `t`. -/
+/-- For an injective ranking $`o : n \to \alpha` and {lean}`J = Matrix.diagonal w` with nonzero
+entries $`w(i)`, every element {lean}`(t : GL n ℂ) ∈ Matrix.unitaryGroupOf J` that is upper
+triangular for {lean}`o` equals {name}`TauCeti.expU` of $`Y` for a purely imaginary diagonal matrix
+$`Y` in {lean}`Matrix.unitaryLieAlgebraOf J` whose diagonal entries exponentiate to those of
+{lean}`t`. -/
 theorem exists_expU_diagonal_eq_of_mem_blockTriangularGroup {α : Type*} [LinearOrder α]
     {w : n → ℂ} {o : n → α} (hJ : J = Matrix.diagonal w) (hw : ∀ i, w i ≠ 0)
     (ho : Function.Injective o) {t : Matrix.unitaryGroupOf J}
@@ -144,14 +166,14 @@ theorem exists_expU_diagonal_eq_of_mem_blockTriangularGroup {α : Type*} [Linear
   exact (Matrix.exp_diagonal (fun a ↦ (θ a : ℂ) * Complex.I)).trans
     (congrArg Matrix.diagonal (funext fun a ↦ by simp [Complex.exp_eq_exp_ℂ]))
 
-/-- The exponential of `0 ∈ 𝔲(J)` is the identity of `U(J)`. -/
+/-- The exponential of $`0 \in \mathfrak{u}(J)` is the identity of $`U(J)`. -/
 @[simp]
 theorem expU_zero : expU (0 : unitaryLieAlgebraOf J) = 1 := by
   ext
   simp
 
-/-- The exponential of a line in `𝔲(J)` is a one-parameter subgroup of `U(J)`:
-`expU ((s + t) • Y) = expU (s • Y) * expU (t • Y)`. -/
+/-- The exponential of a line in $`\mathfrak{u}(J)` is a one-parameter subgroup of $`U(J)`:
+{lean}`expU ((s + t) • Y) = expU (s • Y) * expU (t • Y)`. -/
 theorem expU_add_smul (Y : unitaryLieAlgebraOf J) (s t : ℝ) :
     expU ((s + t) • Y) = expU (s • Y) * expU (t • Y) :=
   Subtype.ext <| Units.ext <| by
@@ -164,8 +186,8 @@ theorem expU_add_smul (Y : unitaryLieAlgebraOf J) (s t : ℝ) :
       SetLike.val_smul, SetLike.val_smul]
     exact h
 
-/-- The derivative of the curve `s ↦ g * expU (s • Y)` in `U(J)`: at time `t` it is the
-value of the curve times `Y`. -/
+/-- The derivative of the curve $`s \mapsto g \cdot \operatorname{expU}(s \cdot Y)` in $`U(J)`: at
+time {lean}`t` it is the value of the curve times {lean}`Y`. -/
 theorem hasDerivAt_const_mul_expU_smul_const (Y : unitaryLieAlgebraOf J)
     (g : Matrix.unitaryGroupOf J) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ (g * expU (s • Y)).val.val)
@@ -195,8 +217,10 @@ omit [Fintype n] in
 private local instance [Finite n] : CompleteSpace (Matrix n n ℂ) :=
   FiniteDimensional.completeSpace ℂ (Matrix n n ℂ)
 
-/-- If `g ∈ Matrix.unitaryGroupOf J` lies within Frobenius distance `1 / 2` of the identity, then
-its Banach-algebra logarithm `NormedSpace.log g` lies in the unitary Lie algebra `𝔲(J)`. -/
+/-- If $`g` in {name}`Matrix.unitaryGroupOf` of $`J` lies within Frobenius distance $`1 / 2` of the
+identity, then its Banach-algebra logarithm {lean}`NormedSpace.log g.val.val` lies in the unitary
+Lie algebra $`\mathfrak{u}(J)`.
+-/
 theorem log_mem_unitaryLieAlgebraOf (g : Matrix.unitaryGroupOf J)
     (hg : ‖(g.val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) :
     NormedSpace.log (g.val.val : Matrix n n ℂ) ∈ Matrix.unitaryLieAlgebraOf J := by
@@ -222,13 +246,13 @@ theorem log_mem_unitaryLieAlgebraOf (g : Matrix.unitaryGroupOf J)
   rw [neg_mul] at hlog'
   exact neg_eq_iff_eq_neg.mp hlog'.symm
 
-/-- The local matrix logarithm `logU : U(J) → 𝔲(J)` on the open Frobenius ball `‖g - 1‖ < 1 / 2`
-about the identity. -/
+/-- The local matrix logarithm $`\operatorname{logU} : U(J) \to \mathfrak{u}(J)` on the open
+Frobenius ball $`\|g - 1\| < 1 / 2` about the identity. -/
 noncomputable def logU (g : Matrix.unitaryGroupOf J)
     (hg : ‖(g.val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) : Matrix.unitaryLieAlgebraOf J :=
   ⟨NormedSpace.log (g.val.val : Matrix n n ℂ), log_mem_unitaryLieAlgebraOf g hg⟩
 
-/-- The matrix underlying `logU g hg` is `NormedSpace.log g`. -/
+/-- The matrix underlying {lean}`logU g hg` is {lean}`NormedSpace.log g.val.val`. -/
 @[simp]
 theorem coe_logU (g : Matrix.unitaryGroupOf J)
     (hg : ‖(g.val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) :
@@ -236,14 +260,14 @@ theorem coe_logU (g : Matrix.unitaryGroupOf J)
       NormedSpace.log (g.val.val : Matrix n n ℂ) := by
   simp [logU]
 
-/-- The logarithm of the identity in `Matrix.unitaryGroupOf J` is `0`. -/
+/-- The logarithm of the identity in {lean}`Matrix.unitaryGroupOf J` is $`0`. -/
 @[simp]
 theorem logU_one (h1 : ‖((1 : Matrix.unitaryGroupOf J).val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) :
     logU (1 : Matrix.unitaryGroupOf J) h1 = 0 := by
   ext
   simp [NormedSpace.log_one]
 
-/-- On the open Frobenius ball `‖g - 1‖ < 1 / 2`, `expU` inverts `logU`. -/
+/-- On the open Frobenius ball $`\|g - 1\| < 1 / 2`, {name}`expU` inverts {name}`logU`. -/
 @[simp]
 theorem expU_logU (g : Matrix.unitaryGroupOf J)
     (hg : ‖(g.val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) :
@@ -255,8 +279,8 @@ theorem expU_logU (g : Matrix.unitaryGroupOf J)
   rw [coe_logU]
   exact NormedSpace.exp_log_of_norm_sub_one_lt_one (hg.trans (by norm_num))
 
-/-- For `X ∈ 𝔲(J)` with Frobenius norm `‖X‖ < log 2` and `‖exp X - 1‖ < 1 / 2`, `logU` inverts
-`expU`. -/
+/-- For $`X \in \mathfrak{u}(J)` with Frobenius norm $`\|X\| < \log 2` and
+$`\|\exp X - 1\| < 1 / 2`, {name}`logU` inverts {name}`expU`. -/
 theorem logU_expU (X : Matrix.unitaryLieAlgebraOf J) (hX : ‖(X : Matrix n n ℂ)‖ < Real.log 2)
     (hX' : ‖((expU X).val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) :
     logU (expU X) hX' = X := by
@@ -266,15 +290,15 @@ theorem logU_expU (X : Matrix.unitaryLieAlgebraOf J) (hX : ‖(X : Matrix n n �
   -- is stated with the operator-norm topology on `Matrix n n ℂ`.
   exact (congrArg NormedSpace.log (coe_expU X)).trans (NormedSpace.log_exp_of_norm_lt_log_two hX)
 
-/-- Sharp logarithmic bound on the Frobenius norm of `logU g`. -/
+/-- Sharp logarithmic bound on the Frobenius norm of {lean}`logU g`. -/
 theorem norm_logU_le_neg_log_one_sub (g : Matrix.unitaryGroupOf J)
     (hg : ‖(g.val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) :
     ‖((logU g hg : Matrix.unitaryLieAlgebraOf J) : Matrix n n ℂ)‖ ≤
       -Real.log (1 - ‖(g.val.val : Matrix n n ℂ) - 1‖) :=
   NormedSpace.norm_log_le_neg_log_one_sub (hg.trans (by norm_num))
 
-/-- Linear bound on the Frobenius norm of `logU g`: for `‖g - 1‖ < 1 / 2`,
-`‖logU g‖ ≤ 2 ‖g - 1‖`. -/
+/-- Linear bound on the Frobenius norm of {lean}`logU g`: for $`\|g - 1\| < 1 / 2`,
+$`\|\operatorname{logU}(g)\| \le 2 \|g - 1\|`. -/
 theorem norm_logU_le (g : Matrix.unitaryGroupOf J)
     (hg : ‖(g.val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) :
     ‖((logU g hg : Matrix.unitaryLieAlgebraOf J) : Matrix n n ℂ)‖ ≤
@@ -282,7 +306,7 @@ theorem norm_logU_le (g : Matrix.unitaryGroupOf J)
   (norm_logU_le_neg_log_one_sub g hg).trans
     (Real.neg_log_one_sub_le_two_mul (norm_nonneg _) (by simpa [one_div] using hg.le))
 
-/-- On the radius-`1 / 2` Frobenius ball, `logU` sends inverses to negatives. -/
+/-- On the radius-$`1 / 2` Frobenius ball, {name}`logU` sends inverses to negatives. -/
 theorem logU_inv (g : Matrix.unitaryGroupOf J)
     (hg : ‖(g.val.val : Matrix n n ℂ) - 1‖ < 2⁻¹)
     (hg' : ‖((g⁻¹).val.val : Matrix n n ℂ) - 1‖ < 2⁻¹) :

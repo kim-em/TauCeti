@@ -16,23 +16,26 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.SpecialFunctions.Exponential.Vanishing
 import TauCeti.LinearAlgebra.Matrix.Control.Observability
 import TauCeti.MeasureTheory.Integral.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-time controllability Gramian
 
-For the real system `x' = A x + B u`, the quadratic form of the controllability Gramian
-at `v` integrates the squared Euclidean length of the row `vᵀ exp(sA) B`. On a positive
-time interval it vanishes exactly when `vᵀ A^k B = 0` for every `k`. Thus the Gramian is
-positive definite exactly when the pair is controllable, with no stability condition on `A`.
+For the real system $`x' = A x + B u`, the quadratic form of the controllability Gramian
+at $`v` integrates the squared Euclidean length of the row $`v^T \exp(sA) B`. On a positive
+time interval it vanishes exactly when $`v^T A^k B = 0` for every $`k`. Thus the Gramian is
+positive definite exactly when the pair is controllable, with no stability condition on $`A`.
 
 ## Main results
 
-* `Matrix.ctrbGramian_mulVec_eq_zero_iff` characterizes the kernel at any positive time.
-* `Matrix.posDef_ctrbGramian_iff` relates positive definiteness to controllability.
+* {forward}`Matrix.ctrbGramian_mulVec_eq_zero_iff` characterizes the kernel at any positive time.
+* {forward}`Matrix.posDef_ctrbGramian_iff` relates positive definiteness to controllability.
 
 ## References
 
-* E. D. Sontag, *Mathematical Control Theory*, second edition, Theorems 3 (p. 89) and 5 (p. 109).
+* E. D. Sontag, _Mathematical Control Theory_, second edition, Theorems 3 (p. 89) and 5 (p. 109).
 -/
 
 public section
@@ -44,7 +47,7 @@ namespace Matrix
 variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m]
   (A : Matrix n n ℝ) (B : Matrix n m ℝ)
 
-/-- The finite-time controllability Gramian, integrated entrywise from `0` to `t`. -/
+/-- The finite-time controllability Gramian, integrated entrywise from $`0` to {lean}`t`. -/
 noncomputable def ctrbGramian (t : ℝ) : Matrix n n ℝ :=
   Matrix.of fun i j ↦ ∫ s in (0 : ℝ)..t, (exp (s • A) * B * Bᵀ * exp (s • Aᵀ)) i j
 
@@ -59,7 +62,7 @@ theorem ctrbGramian_apply (t : ℝ) (i j : n) :
 
 open scoped Matrix.Norms.Operator in
 /-- At nonnegative times the Gramian is positive semidefinite. Its quadratic form is the
-integral of the squared length of the row `xᵀ exp(sA) B` over the open time interval. -/
+integral of the squared length of the row $`x^T \exp(sA) B` over the open time interval. -/
 theorem ctrbGramian_spec {t : ℝ} (ht : 0 ≤ t) :
     (ctrbGramian A B t).PosSemidef ∧ ∀ x : n → ℝ,
       x ⬝ᵥ (ctrbGramian A B t *ᵥ x) = ∫ s in Ioo (0 : ℝ) t,
@@ -86,7 +89,7 @@ theorem ctrbGramian_spec {t : ℝ} (ht : 0 ≤ t) :
 
 open scoped Matrix.Norms.Operator in
 /-- At positive times the kernel of the Gramian consists of the vectors orthogonal to every
-column of every `A ^ k * B`. -/
+column of every $`A^k \cdot B`. -/
 theorem ctrbGramian_mulVec_eq_zero_iff {t : ℝ} (ht : 0 < t) (x : n → ℝ) :
     ctrbGramian A B t *ᵥ x = 0 ↔ ∀ k : ℕ, x ᵥ* (A ^ k * B) = 0 := by
   obtain ⟨hW, hq⟩ := ctrbGramian_spec A B ht.le
@@ -115,7 +118,7 @@ theorem ctrbGramian_mulVec_eq_zero_iff {t : ℝ} (ht : 0 < t) (x : n → ℝ) :
       (ae_of_all _ fun s hs ↦ dotProduct_self_eq_zero.mpr (h s hs))
 
 /-- The controllability Gramian is positive definite at any positive time if and only if
-`(A, B)` is controllable. -/
+$`(A, B)` is controllable. -/
 theorem posDef_ctrbGramian_iff {t : ℝ} (ht : 0 < t) :
     (ctrbGramian A B t).PosDef ↔ IsControllable A B := by
   rw [(ctrbGramian_spec A B ht.le).1.posDef_iff_mulVec_injective, ← coe_mulVecLin,

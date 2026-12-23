@@ -9,14 +9,16 @@ public import TauCeti.Analysis.InnerProductSpace.Polar.Frobenius
 public import TauCeti.Analysis.InnerProductSpace.Polar.Norm
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Nuclear.Basic
 
+set_option doc.verso true
+
 /-!
 # Maximizers in nuclear-norm trace duality
 
-For a linear map `A` between finite-dimensional inner product spaces, a contraction `D` attains
-the nuclear seminorm of `A` in the real trace pairing exactly when `D ∘ |A| = A`. Thus the
-maximizing directions extend the canonical polar factor from the orthogonal complement of
-`ker A`. The remaining block is a contraction from `ker A` to `(range A)ᗮ`. The maximizer
-is unique exactly when `A` is injective or surjective. In every case the canonical polar
+For a linear map $`A` between finite-dimensional inner product spaces, a contraction $`D` attains
+the nuclear seminorm of $`A` in the real trace pairing exactly when $`D \circ |A| = A`. Thus the
+maximizing directions extend the canonical polar factor from the orthogonal complement of $`\ker A`.
+The remaining block is a contraction from $`\ker A` to $`(\operatorname{range} A)^\perp`. The
+maximizer is unique exactly when $`A` is injective or surjective. In every case the canonical polar
 factor is the unique maximizer of least Frobenius seminorm.
 -/
 

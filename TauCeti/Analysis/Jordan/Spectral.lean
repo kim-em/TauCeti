@@ -9,21 +9,25 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Algebra.Jordan.Spectral
 import TauCeti.Analysis.InnerProductSpace.PointSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bound on spectral coefficients in a Jordan algebra
 
-Let `p` be a complete system in a finite-dimensional unital real algebra with bilinear
-multiplication. For `x = ∑ i, a i • p i`, `IsCompleteSystem.abs_le_opNorm_mulLeft_sum_smul`
-bounds `|a i|` by the operator norm of left multiplication by `x` for any vector space norm.
-Each `p i` is a nonzero eigenvector with eigenvalue `a i`, even when several coefficients
-coincide. The product need not be commutative or associative.
+Let $`p` be a complete system in a finite-dimensional unital real algebra with bilinear
+multiplication. For $`x = \sum_i a_i \cdot p_i`,
+{forward (full := TauCeti.Jordan.IsCompleteSystem.abs_le_opNorm_mulLeft_sum_smul)}`IsCompleteSystem.abs_le_opNorm_mulLeft_sum_smul`
+bounds $`|a_i|` by the operator norm of left multiplication by $`x` for any vector space norm. Each
+$`p_i` is a nonzero eigenvector with eigenvalue $`a_i`, even when several coefficients coincide. The
+product need not be commutative or associative.
 
-In a Euclidean Jordan algebra the estimate applies both to a spectral resolution and to an
-expansion in a Jordan frame. The norm axioms are supplied as a `NormedSpace.Core` on the module.
-In particular, an inner product gives such a core via `InnerProductSpace.Core.toNormedSpaceCore`.
+In a Euclidean Jordan algebra the estimate applies both to a spectral resolution and to an expansion
+in a Jordan frame. The norm axioms are supplied as a {name}`NormedSpace.Core` on the module. In
+particular, an inner product gives such a core via {name}`InnerProductSpace.Core.toNormedSpaceCore`.
 
-For Euclidean Jordan algebras see Faraut and Korányi, *Analysis on Symmetric Cones*, §III.1.
+For Euclidean Jordan algebras see Faraut and Korányi, _Analysis on Symmetric Cones_, §III.1.
 -/
 
 public section

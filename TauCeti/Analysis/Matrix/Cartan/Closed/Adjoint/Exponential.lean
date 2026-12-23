@@ -9,65 +9,83 @@ public import TauCeti.Analysis.Matrix.Cartan.Closed.Adjoint
 public import TauCeti.Analysis.Matrix.Cartan.Realify.Basic
 import TauCeti.Geometry.Lie.Adjoint.OperatorExponential
 import TauCeti.Geometry.Lie.Subgroup.Symplectic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ad (exp X) = exp (ad X)` and the symmetric coordinate of the adjoint model of `Sp(2n, ℝ)`
+# $`\operatorname{Ad}(\exp X) = \exp(\operatorname{ad}(X))` and the symmetric coordinate of the
+adjoint model of $`Sp(2n, \mathbb{R})`
 
-The real symplectic group `G = Sp(2n, ℝ)` acts on its Lie algebra `sp l ℝ` by
-`Ad(A) X = A X A⁻¹`, and `sp l ℝ` acts on itself by `ad X Y = ⁅X, Y⁆`. In the Cartan-orthonormal
-basis of `sp l ℝ` these are the matrices `TauCeti.GLSymplectic.adjointMatrix l A` and
-`TauCeti.GLSymplectic.adMatrix l X`. This file proves the exponential formula
+The real symplectic group $`G = Sp(2n, \mathbb{R})` acts on its Lie algebra $`sp l \mathbb{R}` by
+$`\operatorname{Ad}(A) X = A X A^{-1}`, and $`sp l \mathbb{R}` acts on itself by
+$`\operatorname{ad}(X)(Y) = [X, Y]`. In the Cartan-orthonormal basis of $`sp l \mathbb{R}` these are
+the matrices {name}`TauCeti.GLSymplectic.adjointMatrix` and {name}`TauCeti.GLSymplectic.adMatrix`,
+evaluated at $`A` and at $`X`. This file proves the exponential formula
 
-`Ad(exp X) = exp (ad X)`
+$`\operatorname{Ad}(\exp X) = \exp(\operatorname{ad}(X))`
 
-(`TauCeti.GLSymplectic.coe_adjointMatrix_eq_exp_adMatrix`). Each entry of the left side pairs
-`exp X * Y * exp (-X)` with a basis vector, and the adjoint series
-`exp X * Y * exp (-X) = ∑ₙ (n!)⁻¹ • (ad X)ⁿ Y` of the ambient matrix algebra
-(`TauCeti.Lie.hasSum_iterate_continuousCommutator`) sums the exponential series of `ad X` entrywise.
+({forward}`TauCeti.GLSymplectic.coe_adjointMatrix_eq_exp_adMatrix`). Each entry of the left side
+pairs $`\exp X \cdot Y \cdot \exp (-X)` with a basis vector, and the adjoint series
+$`\exp X \cdot Y \cdot \exp(-X) = \sum_n (n!)^{-1} \cdot (\operatorname{ad}(X))^n (Y)` of the
+ambient matrix algebra ({name}`TauCeti.Lie.hasSum_iterate_continuousCommutator`) sums the
+exponential series of $`\operatorname{ad}(X)` entrywise.
 
 The formula identifies the symmetric coordinate of the adjoint model
-`TauCeti.FiniteCartanMatrixModel.symplecticAdjoint`, a finite central cover of the closed matrix
-group `Ad(G)`, with the symmetric coordinate of the direct Cartan decomposition
-`TauCeti.GLSymplectic.cartanHomeomorph` of `G`:
+{name}`TauCeti.FiniteCartanMatrixModel.symplecticAdjoint`, a finite central cover of the closed
+matrix group $`\operatorname{Ad}(G)`, with the symmetric coordinate of the direct Cartan
+decomposition {name}`TauCeti.GLSymplectic.cartanHomeomorph` of $`G`:
 
-* for a symmetric `X ∈ sp(2n, ℝ)`, the matrix of `ad X` is symmetric and its exponential line
-  `exp (t ad X) = Ad(exp (t X))` lies in `Ad(G)`, so it lies in the Hermitian part `𝔭_H` of the
-  Lie algebra of `Ad(G)` (`TauCeti.GLSymplectic.adMatrix_mem_hermitianLieSubmodule`);
-* if `A = k * exp X` with `k ∈ Sp(2n, ℝ) ∩ O(2n)` and `X ∈ sp(2n, ℝ)` symmetric, then
-  `Ad(A) = Ad(k) * exp (ad X)` is the Cartan factorization of `Ad(A)` in `Ad(G)`, so the
-  `𝔭_H`-coordinate of `A` in the adjoint model is `ad X`
-  (`symplecticAdjoint_cartanHomeomorph_symm_apply_snd_of_coe_eq_mul_exp`, in the namespace
-  `TauCeti.FiniteCartanMatrixModel`); in particular, the `𝔭_H`-coordinate of every `A` is `ad` of
-  its direct symmetric coordinate `log √(Aᵀ A)`
-  (`TauCeti.FiniteCartanMatrixModel.coe_symplecticAdjoint_cartanHomeomorph_symm_apply_snd`);
-* the lifted exponential `exp~` of the model sends `ad X` to `exp X`
-  (`TauCeti.FiniteCartanMatrixModel.coe_coverExp_symplecticAdjoint_adMatrix`): of the two lifts
-  `± exp X` of `exp (ad X)` along `Ad`, whose kernel is `{±1}`, it is the positive definite one;
-* `𝔭_H` consists exactly of the matrices of `ad X` for symmetric `X ∈ sp(2n, ℝ)`
-  (`TauCeti.FiniteCartanMatrixModel.mem_hermitianLieSubmodule_range_adjointMatrix_iff`).
+* for a symmetric $`X \in sp(2n, \mathbb{R})`, the matrix of $`\operatorname{ad}(X)` is symmetric
+  and its exponential line $`\exp(t \operatorname{ad}(X)) = \operatorname{Ad}(\exp(t X))` lies in
+  $`\operatorname{Ad}(G)`, so it lies in the Hermitian part $`\mathfrak{p}_H` of the Lie algebra of
+  $`\operatorname{Ad}(G)` ({forward}`TauCeti.GLSymplectic.adMatrix_mem_hermitianLieSubmodule`);
+* if $`A = k \cdot \exp X` with $`k \in Sp(2n, \mathbb{R}) \cap O(2n)` and
+  $`X \in sp(2n, \mathbb{R})` symmetric, then
+  $`\operatorname{Ad}(A) = \operatorname{Ad}(k) \cdot \exp(\operatorname{ad}(X))` is the Cartan
+  factorization of $`\operatorname{Ad}(A)` in $`\operatorname{Ad}(G)`, so the
+  $`\mathfrak{p}_H`-coordinate of $`A` in the adjoint model is $`\operatorname{ad}(X)`
+  ({forward (full := TauCeti.FiniteCartanMatrixModel.symplecticAdjoint_cartanHomeomorph_symm_apply_snd_of_coe_eq_mul_exp)}`symplecticAdjoint_cartanHomeomorph_symm_apply_snd_of_coe_eq_mul_exp`,
+  in the namespace {name}`TauCeti.FiniteCartanMatrixModel`); in particular, the
+  $`\mathfrak{p}_H`-coordinate of every $`A` is $`\operatorname{ad}` of its direct symmetric
+  coordinate $`\log \sqrt{A^T A}`
+  ({forward}`TauCeti.FiniteCartanMatrixModel.coe_symplecticAdjoint_cartanHomeomorph_symm_apply_snd`);
+* the lifted exponential $`\widetilde{\exp}` of the model sends $`\operatorname{ad}(X)` to $`\exp X`
+  ({forward}`TauCeti.FiniteCartanMatrixModel.coe_coverExp_symplecticAdjoint_adMatrix`): of the two
+  lifts $`\pm \exp X` of $`\exp(\operatorname{ad}(X))` along {name}`TauCeti.Lie.Ad`, whose kernel is
+  $`\{\pm 1\}`, it is the positive definite one;
+* $`\mathfrak{p}_H` consists exactly of the matrices of $`\operatorname{ad}(X)` for symmetric
+  $`X \in sp(2n, \mathbb{R})`
+  ({forward}`TauCeti.FiniteCartanMatrixModel.mem_hermitianLieSubmodule_range_adjointMatrix_iff`).
 
 With the comparison of the compact coordinates
-(`TauCeti.FiniteCartanMatrixModel.coe_symplecticAdjoint_cartanHomeomorph_symm_apply_fst`), the
-Cartan decomposition `K × 𝔭_H ≃ₜ G` of the adjoint model is the direct Cartan decomposition
-`U(n) × 𝔭 ≃ₜ G`, read through `U(n) ≅ Sp(2n, ℝ) ∩ O(2n)` and `X ↦ ad X`.
+({name}`TauCeti.FiniteCartanMatrixModel.coe_symplecticAdjoint_cartanHomeomorph_symm_apply_fst`), the
+Cartan decomposition $`K \times \mathfrak{p}_H \simeq_{t} G` of the adjoint model is the direct
+Cartan decomposition $`U(n) \times \mathfrak{p} \simeq_{t} G`, read through
+$`U(n) \cong Sp(2n, \mathbb{R}) \cap O(2n)` and $`X \mapsto ad X`.
 
 ## Main results
 
-* `TauCeti.GLSymplectic.coe_adjointMatrix_eq_exp_adMatrix`: `Ad(exp X) = exp (ad X)`.
-* `TauCeti.GLSymplectic.adMatrix_mem_hermitianLieSubmodule`: `ad X ∈ 𝔭_H` for symmetric `X`.
-* `TauCeti.FiniteCartanMatrixModel.coe_symplecticAdjoint_cartanHomeomorph_symm_apply_snd`: the
-  `𝔭_H`-coordinate of `A` in the adjoint model is `ad` of its direct symmetric coordinate.
-* `TauCeti.FiniteCartanMatrixModel.coe_coverExp_symplecticAdjoint_adMatrix`: `exp~ (ad X) = exp X`.
-* `TauCeti.FiniteCartanMatrixModel.mem_hermitianLieSubmodule_range_adjointMatrix_iff`:
-  `𝔭_H = ad(𝔭)`.
+* {forward}`TauCeti.GLSymplectic.coe_adjointMatrix_eq_exp_adMatrix`:
+  $`\operatorname{Ad}(\exp X) = \exp(\operatorname{ad}(X))`.
+* {forward}`TauCeti.GLSymplectic.adMatrix_mem_hermitianLieSubmodule`: $`ad X \in \mathfrak{p}_H` for
+  symmetric $`X`.
+* {forward}`TauCeti.FiniteCartanMatrixModel.coe_symplecticAdjoint_cartanHomeomorph_symm_apply_snd`:
+  the $`\mathfrak{p}_H`-coordinate of $`A` in the adjoint model is $`\operatorname{ad}` of its
+  direct symmetric coordinate.
+* {forward}`TauCeti.FiniteCartanMatrixModel.coe_coverExp_symplecticAdjoint_adMatrix`:
+  $`\widetilde{\exp}(\operatorname{ad}(X)) = \exp X`.
+* {forward}`TauCeti.FiniteCartanMatrixModel.mem_hermitianLieSubmodule_range_adjointMatrix_iff`:
+  $`\mathfrak{p}_H = ad(\mathfrak{p})`.
 
 ## References
 
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Chapter VI, Section 2 (the Cartan decomposition through the adjoint
   representation, Proposition 6.28 and Theorem 6.31).
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts in
-  Mathematics 222, Springer, 2015, Proposition 3.35 (`Ad (e^X) = e^(ad X)`).
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts in
+  Mathematics 222, Springer, 2015, Proposition 3.35
+  ($`\operatorname{Ad}(e^X) = e^{\operatorname{ad}(X)}`).
 -/
 
 public section
@@ -86,8 +104,9 @@ namespace TauCeti.GLSymplectic
 open LieAlgebra.Symplectic (sp cartanBasis toMatrix₂_cartanBasis
   twistedKillingForm_cartanInvolution_apply)
 
-/-- The entries of the matrix of an endomorphism `T` of `sp l ℝ` in the Cartan-orthonormal basis
-are the Cartan-metric pairings `⟪T (b j), b i⟫ = (2 n + 2) trace (T (b j) (b i)ᵀ)`. -/
+/-- The entries of the matrix of an endomorphism {lean}`T` of {lean}`sp l ℝ` in the
+Cartan-orthonormal basis are the Cartan-metric pairings
+$`\langle T(b(j)), b(i) \rangle = (2 n + 2) \operatorname{trace}(T(b(j)) \, b(i)^T)`. -/
 private theorem toMatrix_cartanBasis_apply (T : sp l ℝ →ₗ[ℝ] sp l ℝ)
     (i j : Fin (finrank ℝ (sp l ℝ))) :
     LinearMap.toMatrix (cartanBasis l) (cartanBasis l) T i j =
@@ -97,9 +116,10 @@ private theorem toMatrix_cartanBasis_apply (T : sp l ℝ →ₗ[ℝ] sp l ℝ)
     LinearMap.BilinForm.repr_apply_eq_apply_basis toMatrix₂_cartanBasis,
     twistedKillingForm_cartanInvolution_apply]
 
-/-- **`Ad (exp X) = exp (ad X)`**: if a symplectic matrix `A` is the exponential `exp X` of
-`X ∈ sp(2n, ℝ)`, then the matrix of `Ad(A)` is the exponential of the matrix of `ad X`, in the
-Cartan-orthonormal basis of `sp l ℝ`. -/
+/-- *$`\operatorname{Ad}(\exp X) = \exp(\operatorname{ad}(X))`*: if a symplectic matrix {lean}`A` is
+the exponential $`\exp X` of $`X \in sp(2n, \mathbb{R})`, then the matrix of $`\operatorname{Ad}(A)`
+is the exponential of the matrix of $`\operatorname{ad}(X)`, in the Cartan-orthonormal basis of
+{lean}`sp l ℝ`. -/
 theorem coe_adjointMatrix_eq_exp_adMatrix {A : GLSymplectic l ℝ} {X : sp l ℝ}
     (hA : ((A : GL (l ⊕ l) ℝ) : Matrix (l ⊕ l) (l ⊕ l) ℝ) =
       NormedSpace.exp (X : Matrix (l ⊕ l) (l ⊕ l) ℝ)) :
@@ -139,9 +159,10 @@ theorem coe_adjointMatrix_eq_exp_adMatrix {A : GLSymplectic l ℝ} {X : sp l ℝ
   rw [NormedSpace.exp_eq_tsum ℝ]
   exact hsum.tsum_eq.symm
 
-/-- **`ad` maps the symmetric part of `sp(2n, ℝ)` into `𝔭_H`**: for a symmetric `X ∈ sp(2n, ℝ)`,
-the matrix of `ad X` is symmetric and its exponential line `exp (t ad X) = Ad(exp (t X))` lies in
-`Ad(Sp(2n, ℝ))`. -/
+/-- *$`\operatorname{ad}` maps the symmetric part of $`sp(2n, \mathbb{R})` into $`\mathfrak{p}_H`*:
+for a symmetric $`X \in sp(2n, \mathbb{R})`, the matrix of $`\operatorname{ad}(X)` is symmetric and
+its exponential line $`\exp(t \operatorname{ad}(X)) = \operatorname{Ad}(\exp(t X))` lies in
+$`\operatorname{Ad}(Sp(2n, \mathbb{R}))`. -/
 theorem adMatrix_mem_hermitianLieSubmodule {X : sp l ℝ}
     (hX : (X : Matrix (l ⊕ l) (l ⊕ l) ℝ)ᵀ = X) :
     adMatrix l X ∈ (adjointMatrix l).range.hermitianLieSubmodule := by
@@ -157,12 +178,14 @@ namespace TauCeti.FiniteCartanMatrixModel
 open GLSymplectic
 open LieAlgebra.Symplectic (sp)
 
-/-- **The symmetric coordinate of the adjoint model is `ad` of the symmetric coordinate**: if
-`A = k * exp X` with `k ∈ Sp(2n, ℝ) ∩ O(2n)` and `X ∈ sp(2n, ℝ)` symmetric, then the
-`𝔭_H`-coordinate of `A` in the Cartan decomposition of
-`TauCeti.FiniteCartanMatrixModel.symplecticAdjoint` is the matrix of `ad X`. Indeed
-`Ad(A) = Ad(k) * exp (ad X)` with `Ad(k)` orthogonal, which is the Cartan factorization of `Ad(A)`
-in `Ad(Sp(2n, ℝ))`. -/
+/-- *The symmetric coordinate of the adjoint model is $`\operatorname{ad}` of the symmetric
+coordinate*: if $`A = k \cdot \exp X` with $`k \in Sp(2n, \mathbb{R}) \cap O(2n)` and
+$`X \in sp(2n, \mathbb{R})` symmetric, then the $`\mathfrak{p}_H`-coordinate of {lean}`A` in the
+Cartan decomposition of {name}`TauCeti.FiniteCartanMatrixModel.symplecticAdjoint` is the matrix of
+$`\operatorname{ad}(X)`. Indeed
+$`\operatorname{Ad}(A) = \operatorname{Ad}(k) \cdot \exp(\operatorname{ad}(X))` with
+$`\operatorname{Ad}(k)` orthogonal, which is the Cartan factorization of $`\operatorname{Ad}(A)` in
+$`\operatorname{Ad}(Sp(2n, \mathbb{R}))`. -/
 theorem symplecticAdjoint_cartanHomeomorph_symm_apply_snd_of_coe_eq_mul_exp
     {A k : GLSymplectic l ℝ} (hk : (k : GL (l ⊕ l) ℝ) ∈ GLOrthogonal (l ⊕ l) ℝ) {X : sp l ℝ}
     (hX : (X : Matrix (l ⊕ l) (l ⊕ l) ℝ)ᵀ = X)
@@ -197,9 +220,10 @@ theorem symplecticAdjoint_cartanHomeomorph_symm_apply_snd_of_coe_eq_mul_exp
   rw [h]
 
 open scoped MatrixOrder in
-/-- **The lifted exponential of `ad X` is `exp X`**: for a symmetric `X ∈ sp(2n, ℝ)`, the lift
-`exp~` of the exponential of `𝔭_H` along `Ad` sends the matrix of `ad X` to `exp X`, the positive
-lift of `exp (ad X) = Ad(exp X)`, rather than `-exp X`. -/
+/-- *The lifted exponential of $`\operatorname{ad}(X)` is $`\exp X`*: for a symmetric
+$`X \in sp(2n, \mathbb{R})`, the lift $`\widetilde{\exp}` of the exponential of $`\mathfrak{p}_H`
+along {name}`TauCeti.Lie.Ad` sends the matrix of $`\operatorname{ad}(X)` to $`\exp X`, the positive
+lift of $`\exp(\operatorname{ad}(X)) = \operatorname{Ad}(\exp X)`, rather than $`-\exp X`. -/
 theorem coe_coverExp_symplecticAdjoint_adMatrix {X : sp l ℝ}
     (hX : (X : Matrix (l ⊕ l) (l ⊕ l) ℝ)ᵀ = X) :
     ((((symplecticAdjoint l).coverExp ⟨adMatrix l X, adMatrix_mem_hermitianLieSubmodule hX⟩ :
@@ -215,12 +239,13 @@ theorem coe_coverExp_symplecticAdjoint_adMatrix {X : sp l ℝ}
   rw [← h, coe_coverExp_symplecticAdjoint_cartanHomeomorph_symm_apply_snd, coe_expOfMemSp,
     star_eq_conjTranspose, hXh.exp.eq, CFC.sqrt_mul_self _ hXh.posDef_exp.posSemidef.nonneg]
 
-/-- **The symmetric coordinates of the two Cartan decompositions of `Sp(2n, ℝ)` correspond under
-`ad`**: the `𝔭_H`-coordinate of `A` in the Cartan decomposition of the adjoint model
-`TauCeti.FiniteCartanMatrixModel.symplecticAdjoint` is the matrix of `ad X`, for `X` the symmetric
-coordinate of `A` in the direct Cartan decomposition `TauCeti.GLSymplectic.cartanHomeomorph`, the
-logarithm of `√(Aᵀ A)`. The compact coordinates agree by
-`TauCeti.FiniteCartanMatrixModel.coe_symplecticAdjoint_cartanHomeomorph_symm_apply_fst`. -/
+/-- *The symmetric coordinates of the two Cartan decompositions of $`Sp(2n, \mathbb{R})` correspond
+under $`\operatorname{ad}`*: the $`\mathfrak{p}_H`-coordinate of {lean}`A` in the Cartan
+decomposition of the adjoint model {name}`TauCeti.FiniteCartanMatrixModel.symplecticAdjoint` is the
+matrix of $`\operatorname{ad}(X)`, for $`X` the symmetric coordinate of {lean}`A` in the direct
+Cartan decomposition {name}`TauCeti.GLSymplectic.cartanHomeomorph`, the logarithm of
+$`\sqrt{A^T A}`. The compact coordinates agree by
+{name}`TauCeti.FiniteCartanMatrixModel.coe_symplecticAdjoint_cartanHomeomorph_symm_apply_fst`. -/
 theorem coe_symplecticAdjoint_cartanHomeomorph_symm_apply_snd (A : GLSymplectic l ℝ) :
     (((symplecticAdjoint l).cartanHomeomorph.symm A).2 :
       Matrix (Fin (symplecticAdjoint l).N) (Fin (symplecticAdjoint l).N) ℝ) =
@@ -248,9 +273,10 @@ theorem coe_symplecticAdjoint_cartanHomeomorph_symm_apply_snd (A : GLSymplectic 
     (symplecticAdjoint_cartanHomeomorph_symm_apply_snd_of_coe_eq_mul_exp (X := ⟨_, p.2.property⟩)
       hk hX hA)
 
-/-- **`𝔭_H` is the image of the symmetric part of `sp(2n, ℝ)` under `ad`**: a matrix lies in the
-Hermitian part `𝔭_H` of the Lie algebra of `Ad(Sp(2n, ℝ))` exactly when it is the matrix of `ad X`
-for a symmetric `X ∈ sp(2n, ℝ)`. -/
+/-- *$`\mathfrak{p}_H` is the image of the symmetric part of $`sp(2n, \mathbb{R})` under
+$`\operatorname{ad}`*: a matrix lies in the Hermitian part $`\mathfrak{p}_H` of the Lie algebra of
+$`\operatorname{Ad}(Sp(2n, \mathbb{R}))` exactly when it is the matrix of $`\operatorname{ad}(X)`
+for a symmetric $`X \in sp(2n, \mathbb{R})`. -/
 theorem mem_hermitianLieSubmodule_range_adjointMatrix_iff
     {Y : Matrix (Fin (finrank ℝ (sp l ℝ))) (Fin (finrank ℝ (sp l ℝ))) ℝ} :
     Y ∈ (adjointMatrix l).range.hermitianLieSubmodule ↔

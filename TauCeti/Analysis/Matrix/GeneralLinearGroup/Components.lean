@@ -11,47 +11,57 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MaximalCompact
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GLPos.Basic
 import TauCeti.Topology.Algebra.OrthogonalGroup
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected components of the general linear group
 
-For `𝕜 = ℝ` or `ℂ` the general linear group `GL(n, 𝕜)` has finitely many connected components
-(`Matrix.GeneralLinearGroup.instFiniteConnectedComponents`). Indeed it is locally path connected,
-so its connected components are open and form a discrete space, and every `g = k * exp X` of the
-Cartan decomposition is joined to its unitary factor `k` by the path `t ↦ k * exp (t X)`
-(`Matrix.GeneralLinearGroup.unitaryCartanHomeomorph_mem_connectedComponent`); so the components
-are the images of the points of the compact unitary group, and there are finitely many.
+For $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` the general linear group
+$`\operatorname{GL}(n, \mathbb{k})` has finitely many connected components
+({forward}`Matrix.GeneralLinearGroup.instFiniteConnectedComponents`). Indeed it is locally path
+connected, so its connected components are open and form a discrete space, and every
+$`g = k \cdot \exp X` of the Cartan decomposition is joined to its unitary factor $`k` by the path
+$`t \mapsto k \cdot \exp(t X)`
+({forward}`Matrix.GeneralLinearGroup.unitaryCartanHomeomorph_mem_connectedComponent`); so the
+components are the images of the points of the compact unitary group, and there are finitely many.
 
-Over `ℝ` there are exactly two of them when `n` is nonempty. The unitary factor is then an
-orthogonal matrix, of determinant `1` or `-1`, and two orthogonal matrices with the same
+Over $`\mathbb{R}` there are exactly two of them when $`n` is nonempty. The unitary factor is then
+an orthogonal matrix, of determinant $`1` or $`-1`, and two orthogonal matrices with the same
 determinant are joined by a path of orthogonal matrices
-(`TauCeti.Matrix.joined_orthogonalGroup_iff_det_eq`). Conversely the determinant is continuous
-and never vanishes on `GL(n, ℝ)`, so it cannot change sign on a connected set
-(`Matrix.GeneralLinearGroup.det_mul_det_pos_of_mem_connectedComponent`). Hence two invertible
-real matrices lie in the same component exactly when their determinants have the same sign
-(`Matrix.GeneralLinearGroup.mem_connectedComponent_iff_det_mul_pos`), the identity component is
-`GL⁺(n, ℝ)`, the subgroup `Matrix.GLPos` of matrices of positive determinant, and it is path
-connected. The realified complex general linear group `GL(n, ℂ) ⊆ GL(2n, ℝ)`, the invertible real
-matrices commuting with `J`, is path connected (`TauCeti.instPathConnectedSpaceRangeRealify`) and
-lies in `GL⁺(2n, ℝ)` (`Matrix.GeneralLinearGroup.range_realify_le_GLPos`). For instance the
-realified `GL(1, ℂ) ≅ ℂ*`, the matrices `[[x, -y], [y, x]]` with `(x, y) ≠ (0, 0)`, is connected,
-whereas `GL(2, ℝ)`, which contains it, has two components.
+({name}`TauCeti.Matrix.joined_orthogonalGroup_iff_det_eq`). Conversely the determinant is continuous
+and never vanishes on $`\operatorname{GL}(n, \mathbb{R})`, so it cannot change sign on a connected
+set ({name}`Matrix.GeneralLinearGroup.det_mul_det_pos_of_mem_connectedComponent`). Hence two
+invertible real matrices lie in the same component exactly when their determinants have the same
+sign ({forward}`Matrix.GeneralLinearGroup.mem_connectedComponent_iff_det_mul_pos`), the identity
+component is $`\operatorname{GL}^+(n, \mathbb{R})`, the subgroup {name}`Matrix.GLPos` of matrices of
+positive determinant, and it is path connected. The realified complex general linear group
+$`\operatorname{GL}(n, \mathbb{C}) \subseteq \operatorname{GL}(2n, \mathbb{R})`, the invertible real
+matrices commuting with $`J`, is path connected
+({name (scope := "TauCeti.Analysis.Matrix.GeneralLinearGroup.Connected")}`TauCeti.instPathConnectedSpaceRangeRealify`)
+and lies in $`\operatorname{GL}^+(2n, \mathbb{R})`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Realify")}`Matrix.GeneralLinearGroup.range_realify_le_GLPos`).
+For instance the realified $`\operatorname{GL}(1, \mathbb{C}) \cong \mathbb{C}^*`, the matrices
+$`[[x, -y], [y, x]]` with $`(x, y) \ne (0, 0)`, is connected, whereas
+$`\operatorname{GL}(2, \mathbb{R})`, which contains it, has two components.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.instFiniteConnectedComponents`: `GL(n, 𝕜)` has finitely many
-  connected components.
-* `Matrix.GeneralLinearGroup.mem_connectedComponent_iff_det_mul_pos`: two invertible real matrices
-  lie in the same connected component exactly when their determinants have the same sign.
-* `Matrix.GeneralLinearGroup.connectedComponent_one_eq_GLPos`,
-  `Matrix.GeneralLinearGroup.isPathConnected_GLPos`: the identity component of `GL(n, ℝ)` is
-  `GL⁺(n, ℝ)`, and it is path connected.
-* `Matrix.GeneralLinearGroup.natCard_connectedComponents_real`: for nonempty `n`, `GL(n, ℝ)` has
-  exactly two connected components.
+* {forward}`Matrix.GeneralLinearGroup.instFiniteConnectedComponents`:
+  $`\operatorname{GL}(n, \mathbb{k})` has finitely many connected components.
+* {forward}`Matrix.GeneralLinearGroup.mem_connectedComponent_iff_det_mul_pos`: two invertible real
+  matrices lie in the same connected component exactly when their determinants have the same sign.
+* {forward}`Matrix.GeneralLinearGroup.connectedComponent_one_eq_GLPos`,
+  {forward}`Matrix.GeneralLinearGroup.isPathConnected_GLPos`: the identity component of
+  $`\operatorname{GL}(n, \mathbb{R})` is $`\operatorname{GL}^+(n, \mathbb{R})`, and it is path
+  connected.
+* {forward}`Matrix.GeneralLinearGroup.natCard_connectedComponents_real`: for nonempty $`n`,
+  $`\operatorname{GL}(n, \mathbb{R})` has exactly two connected components.
 
 ## References
 
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Chapter VI (the Cartan decomposition on the group level).
 -/
 
@@ -66,7 +76,7 @@ namespace Matrix.GeneralLinearGroup
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
 /-- An invertible matrix lies in the connected component of its unitary polar factor: the Cartan
-decomposition `k * exp X` is joined to `k` by the path `t ↦ k * exp (t X)`. -/
+decomposition $`k \cdot \exp X` is joined to $`k` by the path $`t \mapsto k \cdot \exp(t X)`. -/
 theorem unitaryCartanHomeomorph_mem_connectedComponent
     (p : unitarySubgroup (GL n 𝕜) × selfAdjoint (Matrix n n 𝕜)) :
     unitaryCartanHomeomorph n 𝕜 p ∈ connectedComponent (p.1 : GL n 𝕜) := by
@@ -83,8 +93,9 @@ theorem unitaryCartanHomeomorph_mem_connectedComponent
   exact (isPreconnected_range hc).subset_connectedComponent (Set.mem_range_self 0)
     (Set.mem_range_self 1)
 
-/-- **`GL(n, 𝕜)` has finitely many connected components**, for `𝕜 = ℝ` or `ℂ`: its components are
-open, and each one contains a point of the compact unitary group. -/
+/-- *$`\operatorname{GL}(n, \mathbb{k})` has finitely many connected components*, for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`: its components are open, and each one contains a point
+of the compact unitary group. -/
 instance instFiniteConnectedComponents : Finite (ConnectedComponents (GL n 𝕜)) := by
   have hK : IsCompact (unitarySubgroup (GL n 𝕜) : Set (GL n 𝕜)) :=
     maximal_isCompact_unitarySubgroup.prop
@@ -104,8 +115,8 @@ section Real
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The connected components of `GL(n, ℝ)`**: two invertible real matrices lie in the same
-connected component exactly when their determinants have the same sign. -/
+/-- *The connected components of $`\operatorname{GL}(n, \mathbb{R})`*: two invertible real matrices
+lie in the same connected component exactly when their determinants have the same sign. -/
 theorem mem_connectedComponent_iff_det_mul_pos {g h : GL n ℝ} :
     h ∈ connectedComponent g ↔ 0 < (det g : ℝ) * (det h : ℝ) := by
   refine ⟨det_mul_det_pos_of_mem_connectedComponent, fun hgh ↦ ?_⟩
@@ -138,24 +149,26 @@ theorem mem_connectedComponent_iff_det_mul_pos {g h : GL n ℝ} :
   rw [← connectedComponent_eq hp, ← connectedComponent_eq hpq]
   exact hq
 
-/-- **The identity component of `GL(n, ℝ)` is `GL⁺(n, ℝ)`**, the subgroup of invertible matrices
-of positive determinant. -/
+/-- *The identity component of $`\operatorname{GL}(n, \mathbb{R})` is
+$`\operatorname{GL}^+(n, \mathbb{R})`*, the subgroup of invertible matrices of positive determinant.
+-/
 theorem connectedComponent_one_eq_GLPos :
     connectedComponent (1 : GL n ℝ) = (GLPos n ℝ : Set (GL n ℝ)) := by
   ext g
   simp [mem_connectedComponent_iff_det_mul_pos, mem_glpos]
 
-/-- `GL⁺(n, ℝ)` is path connected. -/
+/-- $`\operatorname{GL}^+(n, \mathbb{R})` is path connected. -/
 theorem isPathConnected_GLPos : IsPathConnected (GLPos n ℝ : Set (GL n ℝ)) := by
   rw [← connectedComponent_one_eq_GLPos, ← pathComponent_eq_connectedComponent]
   exact isPathConnected_pathComponent
 
-/-- `GL⁺(n, ℝ)` is path connected, as a topological group in its own right. -/
+/-- $`\operatorname{GL}^+(n, \mathbb{R})` is path connected, as a topological group in its own
+right. -/
 instance instPathConnectedSpaceGLPos : PathConnectedSpace (GLPos n ℝ) :=
   isPathConnected_iff_pathConnectedSpace.1 isPathConnected_GLPos
 
-/-- **`GL(n, ℝ)` has exactly two connected components** for nonempty `n`: the matrices of positive
-and those of negative determinant. -/
+/-- *$`\operatorname{GL}(n, \mathbb{R})` has exactly two connected components* for nonempty
+{lean}`n`: the matrices of positive and those of negative determinant. -/
 theorem natCard_connectedComponents_real [Nonempty n] :
     Nat.card (ConnectedComponents (GL n ℝ)) = 2 := by
   obtain ⟨r, hr⟩ := det_surjective (n := n) (R := ℝ) (-1)

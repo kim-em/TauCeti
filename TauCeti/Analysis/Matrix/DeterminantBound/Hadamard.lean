@@ -10,32 +10,40 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard's bound for entrywise bounded matrices
 
-If every entry of a square matrix `A` of size `n` over `𝕜` has norm at most `c`, every row has
-Euclidean norm at most `√n * c`, and Hadamard's inequality (`Matrix.norm_det_le_prod_norm_toLp`)
-gives `‖det A‖ ≤ (√n * c) ^ n`. This is much smaller than the factorial bound
-`Matrix.norm_det_le_factorial_mul_pow`, `n! * c ^ n`: the ratio `n ^ (n / 2) / n!` tends to zero
-faster than any geometric sequence, which is what makes the Fredholm series of a bounded kernel
-converge (`TauCeti.fredholmDet`).
+If every entry of a square matrix $`A` of size $`n` over $`\mathbb{k}` has norm at most $`c`, every
+row has Euclidean norm at most $`\sqrt{n} \cdot c`, and Hadamard's inequality
+({name}`Matrix.norm_det_le_prod_norm_toLp`) gives $`\|\det A\| \le (\sqrt{n} \cdot c)^n`. This is
+much smaller than the factorial bound
+{name (scope := "TauCeti.Analysis.Matrix.DeterminantBound")}`Matrix.norm_det_le_factorial_mul_pow`,
+$`n! \cdot c^n`: the ratio $`n^{n / 2} / n!` tends to zero faster than any geometric sequence, which
+is what makes the Fredholm series of a bounded kernel converge
+({name (scope := "TauCeti.Probability.Determinantal.Kernel.Fredholm")}`TauCeti.fredholmDet`).
 
-The same row bound controls the variation of the determinant. The determinant is multilinear in
-the rows, so changing the rows one at a time gives
-`‖det A - det B‖ ≤ n * (√n * c) ^ (n - 1) * (√n * ε)` when the entries of `A` and `B` have norm at
-most `c` and those of `A - B` norm at most `ε`, again with no factorial
-(compare `Matrix.norm_det_sub_det_le`).
+The same row bound controls the variation of the determinant. The determinant is multilinear in the
+rows, so changing the rows one at a time gives
+$`\|\det A - \det B\| \le n \cdot (\sqrt{n} \cdot c)^{n - 1} \cdot (\sqrt{n} \cdot \varepsilon)`
+when the entries of $`A` and $`B` have norm at most $`c` and those of $`A - B` norm at most
+$`\varepsilon`, again with no factorial (compare
+{name (scope := "TauCeti.Analysis.Matrix.DeterminantBound.Lipschitz")}`Matrix.norm_det_sub_det_le`).
 
 ## Main results
 
-* `Matrix.norm_toLp_row_le_sqrt_card_mul`: the Euclidean norm of every row is at most `√n * c`.
-* `Matrix.norm_det_le_sqrt_card_mul_pow`: `‖det A‖ ≤ (√n * c) ^ n`.
-* `Matrix.norm_det_sub_det_le_sqrt_card`: `‖det A - det B‖ ≤ n * (√n * c) ^ (n - 1) * (√n * ε)`.
+* {forward}`Matrix.norm_toLp_row_le_sqrt_card_mul`: the Euclidean norm of every row is at most
+  $`\sqrt{n} \cdot c`.
+* {forward}`Matrix.norm_det_le_sqrt_card_mul_pow`: $`\|\det A\| \le (\sqrt{n} \cdot c)^n`.
+* {forward}`Matrix.norm_det_sub_det_le_sqrt_card`:
+  $`\|\det A - \det B\| \le n \cdot (\sqrt{n} \cdot c)^{n - 1} \cdot (\sqrt{n} \cdot \varepsilon)`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §3.4.1.
 -/
 
@@ -45,8 +53,9 @@ namespace Matrix
 
 variable {m n 𝕜 : Type*} [RCLike 𝕜] [Fintype n]
 
-/-- **The Euclidean row bound.** If every entry of a matrix `X` with `n` columns has norm at most
-`d`, then every row of `X`, as a vector of `PiLp 2`, has norm at most `√n * d`. -/
+/-- *The Euclidean row bound.* If every entry of a matrix {lean}`X` with {lean}`n` columns has norm
+at most {lean}`d`, then every row of {lean}`X`, as a vector of {lean}`PiLp 2`, has norm at most
+$`\sqrt{n} \cdot d`. -/
 theorem norm_toLp_row_le_sqrt_card_mul {E : Type*} [SeminormedAddCommGroup E] {X : Matrix m n E}
     {d : ℝ} (hX : ∀ i j, ‖X i j‖ ≤ d) (i : m) :
     ‖WithLp.toLp 2 (X i)‖ ≤ √(Fintype.card n : ℝ) * d := by
@@ -57,8 +66,8 @@ theorem norm_toLp_row_le_sqrt_card_mul {E : Type*} [SeminormedAddCommGroup E] {X
 
 variable [DecidableEq n]
 
-/-- **Hadamard's bound for entrywise bounded matrices.** If every entry of a square matrix `A` of
-size `n` has norm at most `c`, then `‖det A‖ ≤ (√n * c) ^ n`. -/
+/-- *Hadamard's bound for entrywise bounded matrices.* If every entry of a square matrix {lean}`A`
+of size {lean}`n` has norm at most {lean}`c`, then $`\|\det A\| \le (\sqrt{n} \cdot c)^n`. -/
 theorem norm_det_le_sqrt_card_mul_pow {A : Matrix n n 𝕜} {c : ℝ} (hA : ∀ i j, ‖A i j‖ ≤ c) :
     ‖A.det‖ ≤ (√(Fintype.card n : ℝ) * c) ^ Fintype.card n := by
   refine (norm_det_le_prod_norm_toLp A).trans ?_
@@ -66,9 +75,10 @@ theorem norm_det_le_sqrt_card_mul_pow {A : Matrix n n 𝕜} {c : ℝ} (hA : ∀ 
   exact Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun j _ ↦
     norm_toLp_row_le_sqrt_card_mul hA j
 
-/-- **Hadamard's bound for the variation of the determinant.** If the entries of the square
-matrices `A` and `B` of size `n` have norm at most `c` and those of `A - B` norm at most `ε`, then
-`‖det A - det B‖ ≤ n * (√n * c) ^ (n - 1) * (√n * ε)`. -/
+/-- *Hadamard's bound for the variation of the determinant.* If the entries of the square matrices
+{lean}`A` and {lean}`B` of size {lean}`n` have norm at most {lean}`c` and those of $`A - B` norm at
+most {lean}`ε`, then
+$`\|\det A - \det B\| \le n \cdot (\sqrt{n} \cdot c)^{n - 1} \cdot (\sqrt{n} \cdot \varepsilon)`. -/
 theorem norm_det_sub_det_le_sqrt_card {A B : Matrix n n 𝕜} {c ε : ℝ}
     (hA : ∀ i j, ‖A i j‖ ≤ c) (hB : ∀ i j, ‖B i j‖ ≤ c) (hAB : ∀ i j, ‖A i j - B i j‖ ≤ ε) :
     ‖A.det - B.det‖ ≤

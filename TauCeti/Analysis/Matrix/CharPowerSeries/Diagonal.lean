@@ -9,31 +9,36 @@ public import TauCeti.Analysis.Matrix.CharPowerSeries.GaussContinuity
 public import TauCeti.RingTheory.PowerSeries.Entire.Topology
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal-minor series of diagonal matrices
 
-The principal minors of a diagonal matrix `diagonal d` are the products `∏ i ∈ s, d i`, so its
-principal-minor series `det (1 - T · diagonal d)` should be the product `∏ i, (1 - d i T)`. This
-file proves this over a commutative ring, for an arbitrary index type:
+The principal minors of a diagonal matrix $`\operatorname{diagonal}(d)` are the products
+$`\prod_{i \in s} d(i)`, so its principal-minor series
+$`\det(1 - T \cdot \operatorname{diagonal}(d))` should be the product $`\prod_{i} (1 - d(i) T)`.
+This file proves this over a commutative ring, for an arbitrary index type:
 
-* if `d` vanishes off a finite set `T`, the series is the polynomial `∏ i ∈ T, (1 - d i X)`
-  (`Matrix.charPowerSeries_diagonal_of_support_subset`), with no topological hypothesis;
-* over a complete ultrametric normed ring with `‖1‖ = 1`, if `d` tends to zero along the cofinite
-  filter, the series is entire (`Matrix.isEntire_charPowerSeries_diagonal`) and is the
-  unconditional infinite product of the linear factors `1 - d i X`, converging in the Gauss norm
-  at every radius (`Matrix.hasProd_charPowerSeries_diagonal`).
+* if $`d` vanishes off a finite set $`T`, the series is the polynomial
+  $`\prod_{i \in T} (1 - d(i) X)` ({forward}`Matrix.charPowerSeries_diagonal_of_support_subset`),
+  with no topological hypothesis;
+* over a complete ultrametric normed ring with $`\|1\| = 1`, if $`d` tends to zero along the
+  cofinite filter, the series is entire ({forward}`Matrix.isEntire_charPowerSeries_diagonal`) and is
+  the unconditional infinite product of the linear factors $`1 - d(i) X`, converging in the Gauss
+  norm at every radius ({forward}`Matrix.hasProd_charPowerSeries_diagonal`).
 
 The coefficient ring need not be a field or a domain, so this applies to diagonal operators over
 Banach algebras of coefficients such as Tate algebras. The partial products are the series of the
-finite truncations of `d`, which converge to `diagonal d` uniformly with the common null row
-majorant `‖d i‖`; Gauss convergence then follows from
-`TauCeti.tendsto_gaussNorm_charPowerSeries_sub_charPowerSeries_of_tendstoUniformly`.
+finite truncations of $`d`, which converge to $`\operatorname{diagonal}(d)` uniformly with the
+common null row majorant $`\|d i\|`; Gauss convergence then follows from
+{name}`TauCeti.tendsto_gaussNorm_charPowerSeries_sub_charPowerSeries_of_tendstoUniformly`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §5.
 -/
 
 public section
@@ -46,8 +51,8 @@ namespace Matrix
 
 variable {ι R : Type*} [DecidableEq ι]
 
-/-- If `d` vanishes off a finite set `T`, the principal-minor series of `diagonal d` is the
-polynomial `∏ i ∈ T, (1 - d i X)`. -/
+/-- If {lean}`d` vanishes off a finite set {lean}`T`, the principal-minor series of
+{lean}`diagonal d` is the polynomial $`\prod_{i \in T} (1 - d(i) X)`. -/
 theorem charPowerSeries_diagonal_of_support_subset [CommRing R] [TopologicalSpace R]
     {d : ι → R} (T : Finset ι) (hd : Function.support d ⊆ T) :
     (diagonal d).charPowerSeries = ((∏ i ∈ T, (1 - C (d i) * X) : R[X]) : R⟦X⟧) := by
@@ -68,9 +73,9 @@ theorem isEntire_charPowerSeries_diagonal {d : ι → R} (hd : Tendsto d cofinit
   PowerSeries.isEntire_iff.2 <| isRestricted_charPowerSeries (r := fun i ↦ ‖d i‖)
     (norm_diagonal_apply_le d) (tendsto_norm_zero.comp hd)
 
-/-- **Diagonal Fredholm series are infinite products.** If `d` tends to zero along the cofinite
-filter, the principal-minor series of `diagonal d` is the unconditional product of the linear
-factors `1 - d i X`, converging in the Gauss norm at every radius. -/
+/-- *Diagonal Fredholm series are infinite products.* If {lean}`d` tends to zero along the cofinite
+filter, the principal-minor series of {lean}`diagonal d` is the unconditional product of the linear
+factors $`1 - d(i) X`, converging in the Gauss norm at every radius. -/
 theorem hasProd_charPowerSeries_diagonal [CompleteSpace R] {d : ι → R}
     (hd : Tendsto d cofinite (𝓝 0)) :
     HasProd (fun i ↦ IsEntire.polynomialHom (1 - C (d i) * X))

@@ -10,48 +10,58 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Gaug
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.OpNorm
 
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schatten seminorms
 
-For `1 ≤ p ≤ ∞` and a linear map `A : E →ₗ[𝕜] F` between finite-dimensional inner product spaces,
-the **Schatten `p`-seminorm** `‖A‖_p` is the `ℓᵖ` norm of the singular values of `A`:
-`‖A‖_p = (∑ᵢ σᵢ(A)ᵖ)^(1/p)` for finite `p`, and `‖A‖_∞ = maxᵢ σᵢ(A)`. The `ℓᵖ` norm on real
-tuples is a symmetric gauge (`Seminorm.isSymmetricGauge_piLp`), so the Schatten seminorm is the
-unitarily invariant seminorm attached to this gauge by
-`TauCeti.UnitarilyInvariantSeminorm.ofIsSymmetricGauge`. In particular its triangle inequality,
-`‖A + B‖_p ≤ ‖A‖_p + ‖B‖_p`, comes from the weak majorization `σ(A + B) ≺w σ(A) + σ(B)` and is
-part of the seminorm structure.
+For $`1 \le p \le \infty` and a linear map $`A` from $`E` to $`F` (linear over $`\Bbbk`) between
+finite-dimensional inner product spaces, the *Schatten $`p`-seminorm* $`\|A\|_p` is the
+$`\mathcal{l}^p` norm of the singular values of $`A`:
+$`\|A\|_p = \left(\sum_i \sigma_i(A)^p\right)^{1/p}` for finite $`p`, and
+$`\|A\|_{\infty} = \max_i \sigma_i(A)`. The $`\mathcal{l}^p` norm on real tuples is a symmetric
+gauge ({name}`Seminorm.isSymmetricGauge_piLp`), so the Schatten seminorm is the unitarily invariant
+seminorm attached to this gauge by {name}`TauCeti.UnitarilyInvariantSeminorm.ofIsSymmetricGauge`. In
+particular its triangle inequality, $`\|A + B\|_p \le \|A\|_p + \|B\|_p`, comes from the weak
+majorization $`\sigma(A + B) \prec_w \sigma(A) + \sigma(B)` and is part of the seminorm structure.
 
-The Schatten seminorm vanishes only at `0`, dominates the operator norm, is invariant under taking
-adjoints, and satisfies the ideal inequalities `‖C A‖_p ≤ ‖C‖ ‖A‖_p` and `‖A C‖_p ≤ ‖A‖_p ‖C‖` for
-rectangular factors `C`. Its endpoints are the nuclear seminorm (`p = 1`), the Frobenius seminorm
-(`p = 2`) and the operator norm (`p = ∞`).
+The Schatten seminorm vanishes only at $`0`, dominates the operator norm, is invariant under taking
+adjoints, and satisfies the ideal inequalities $`\|C A\|_p \le \|C\| \|A\|_p` and
+$`\|A C\|_p \le \|A\|_p \|C\|` for rectangular factors $`C`. Its endpoints are the nuclear seminorm
+($`p = 1`), the Frobenius seminorm ($`p = 2`) and the operator norm ($`p = \infty`).
 
 ## Main declarations
 
-* `TauCeti.UnitarilyInvariantSeminorm.schatten`: the Schatten `p`-seminorm.
-* `TauCeti.UnitarilyInvariantSeminorm.schatten_apply_of_ne_top`: `‖A‖_p = (∑ᵢ σᵢ(A)ᵖ)^(1/p)` for
-  finite `p`.
-* `TauCeti.UnitarilyInvariantSeminorm.schatten_apply_eq_zero_iff`: `‖A‖_p = 0 ↔ A = 0`.
-* `TauCeti.UnitarilyInvariantSeminorm.opNorm_apply_le_schatten_apply`: `‖A‖ ≤ ‖A‖_p`.
-* `TauCeti.UnitarilyInvariantSeminorm.schatten_apply_adjoint`: `‖A†‖_p = ‖A‖_p`.
-* `TauCeti.UnitarilyInvariantSeminorm.schatten_comp_le_left`,
-  `TauCeti.UnitarilyInvariantSeminorm.schatten_comp_le_right`,
-  `TauCeti.UnitarilyInvariantSeminorm.schatten_comp_comp_le`: the ideal inequalities.
-* `TauCeti.UnitarilyInvariantSeminorm.schatten_one`, `schatten_two`, `schatten_top`: the
-  nuclear, Frobenius and operator-norm endpoints.
-* `TauCeti.UnitarilyInvariantSeminorm.schatten_eq_opNorm_of_finrank_eq_one`: on a
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten`: the Schatten $`p`-seminorm.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_apply_of_ne_top`:
+  $`\|A\|_p = \left(\sum_i \sigma_i(A)^p\right)^{1/p}` for finite $`p`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_apply_eq_zero_iff`:
+  $`\|A\|_p = 0 \leftrightarrow A = 0`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.opNorm_apply_le_schatten_apply`:
+  $`\|A\| \le \|A\|_p`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_apply_adjoint`:
+  $`\|A^\dagger\|_p = \|A\|_p`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_comp_le_left`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_comp_le_right`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_comp_comp_le`: the ideal inequalities.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_one`,
+  {forward (full := TauCeti.UnitarilyInvariantSeminorm.schatten_two)}`schatten_two`,
+  {forward (full := TauCeti.UnitarilyInvariantSeminorm.schatten_top)}`schatten_top`: the nuclear,
+  Frobenius and operator-norm endpoints.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_eq_opNorm_of_finrank_eq_one`: on a
   one-dimensional domain every Schatten seminorm is the operator norm.
-* `LinearMap.norm_toContinuousLinearMap_le_frobenius`,
-  `LinearMap.frobenius_le_sqrt_finrank_mul_norm_toContinuousLinearMap`:
-  `‖A‖ ≤ ‖A‖_F ≤ √(dim E) ‖A‖`, with `LinearMap.norm_toContinuousLinearMap_lt_frobenius`:
-  `‖A‖ < ‖A‖_F` when `σ₁(A) > 0`.
+* {forward}`LinearMap.norm_toContinuousLinearMap_le_frobenius`,
+  {forward}`LinearMap.frobenius_le_sqrt_finrank_mul_norm_toContinuousLinearMap`:
+  $`\|A\| \le \|A\|_F \le \sqrt{\dim E} \|A\|`, with
+  {forward}`LinearMap.norm_toContinuousLinearMap_lt_frobenius`: $`\|A\| < \|A\|_F` when
+  $`\sigma_1(A) > 0`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, Mathematical Surveys and
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, Mathematical Surveys and
   Monographs 120, American Mathematical Society, 2005, Chapter 2.
 -/
 
@@ -67,23 +77,25 @@ variable (𝕜 E F : Type*) [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The **Schatten `p`-seminorm** `‖A‖_p`, the `ℓᵖ` norm of the singular values of `A`, as a
-unitarily invariant seminorm: `‖A‖_p = (∑ᵢ σᵢ(A)ᵖ)^(1/p)` for finite `p`
-(`TauCeti.UnitarilyInvariantSeminorm.schatten_apply_of_ne_top`) and `‖A‖_∞ = σ₀(A)` is the
-operator norm (`TauCeti.UnitarilyInvariantSeminorm.schatten_top`). -/
+/-- The *Schatten {lean}`p`-seminorm* $`\|A\|_p`, the $`\mathcal{l}^p` norm of the singular values
+of $`A`, as a unitarily invariant seminorm: $`\|A\|_p = \left(\sum_i \sigma_i(A)^p\right)^{1/p}` for
+finite {lean}`p` ({forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_apply_of_ne_top`) and
+$`\|A\|_{\infty} = \sigma_0(A)` is the operator norm
+({forward}`TauCeti.UnitarilyInvariantSeminorm.schatten_top`). -/
 noncomputable def schatten : UnitarilyInvariantSeminorm 𝕜 E F :=
   ofIsSymmetricGauge (n := finrank 𝕜 E) _ (Seminorm.isSymmetricGauge_piLp p)
 
 variable {𝕜 E F}
 
-/-- The Schatten `p`-seminorm of `A` is the `ℓᵖ` norm of the tuple `(σ₀(A), …, σₙ₋₁(A))` of its
-singular values, where `n = dim E`. -/
+/-- The Schatten {lean}`p`-seminorm of {lean}`A` is the $`\mathcal{l}^p` norm of the tuple
+$`(\sigma_0(A), \ldots, \sigma_{n-1}(A))` of its singular values, where $`n = \dim E`. -/
 theorem schatten_apply (A : E →ₗ[𝕜] F) :
     schatten 𝕜 E F p A = ‖WithLp.toLp p fun i : Fin (finrank 𝕜 E) ↦ A.singularValues i‖ := by
   rw [schatten, ofIsSymmetricGauge_apply, Seminorm.comp_apply, coe_normSeminorm,
     LinearEquiv.coe_toLinearMap, WithLp.coe_symm_linearEquiv]
 
-/-- For finite `p`, the Schatten `p`-seminorm is `‖A‖_p = (∑ᵢ σᵢ(A)ᵖ)^(1/p)`. -/
+/-- For finite {lean}`p`, the Schatten {lean}`p`-seminorm is
+$`\|A\|_p = \left(\sum_i \sigma_i(A)^p\right)^{1/p}`. -/
 theorem schatten_apply_of_ne_top (hp : p ≠ ∞) (A : E →ₗ[𝕜] F) :
     schatten 𝕜 E F p A = (A.singularValues.sum fun _ s ↦ s ^ p.toReal) ^ (1 / p.toReal) := by
   have hp0 : 0 < p.toReal :=
@@ -93,7 +105,7 @@ theorem schatten_apply_of_ne_top (hp : p ≠ ∞) (A : E →ₗ[𝕜] F) :
   simp only [Real.norm_of_nonneg (A.singularValues_nonneg _)]
   exact A.sum_fin_singularValues (· ^ p.toReal) (by simp [hp0.ne'])
 
-/-- The Schatten seminorms dominate the operator norm: `‖A‖ ≤ ‖A‖_p`. -/
+/-- The Schatten seminorms dominate the operator norm: $`\|A\| \le \|A\|_p`. -/
 theorem opNorm_apply_le_schatten_apply (A : E →ₗ[𝕜] F) :
     opNorm 𝕜 E F A ≤ schatten 𝕜 E F p A := by
   rw [opNorm_apply, A.norm_toContinuousLinearMap_eq_singularValues_zero, schatten_apply]
@@ -103,7 +115,7 @@ theorem opNorm_apply_le_schatten_apply (A : E →ₗ[𝕜] F) :
   · simpa [Real.norm_of_nonneg (A.singularValues_nonneg 0)] using
       PiLp.norm_apply_le (WithLp.toLp p fun i : Fin (finrank 𝕜 E) ↦ A.singularValues i) ⟨0, h⟩
 
-/-- The Schatten seminorms are norms: `‖A‖_p = 0` only for `A = 0`. -/
+/-- The Schatten seminorms are norms: $`\|A\|_p = 0` only for $`A = 0`. -/
 @[simp]
 theorem schatten_apply_eq_zero_iff {A : E →ₗ[𝕜] F} : schatten 𝕜 E F p A = 0 ↔ A = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ map_zero _⟩
@@ -113,14 +125,14 @@ theorem schatten_apply_eq_zero_iff {A : E →ₗ[𝕜] F} : schatten 𝕜 E F p 
 
 /-! ### Endpoints -/
 
-/-- At `p = 1`, the Schatten seminorm is the nuclear seminorm `∑ᵢ σᵢ(A)`. -/
+/-- At $`p = 1`, the Schatten seminorm is the nuclear seminorm $`\sum_i \sigma_i(A)`. -/
 @[simp]
 theorem schatten_one : schatten 𝕜 E F 1 = nuclear 𝕜 E F := by
   ext A
   rw [schatten_apply_of_ne_top 1 ENNReal.one_ne_top, nuclear_apply]
   simp
 
-/-- At `p = 2`, the Schatten seminorm is the Frobenius seminorm `√(∑ᵢ σᵢ(A)²)`. -/
+/-- At $`p = 2`, the Schatten seminorm is the Frobenius seminorm $`\sqrt{\sum_i \sigma_i(A)^2}`. -/
 @[simp]
 theorem schatten_two : schatten 𝕜 E F 2 = frobenius 𝕜 E F := by
   ext A
@@ -128,13 +140,14 @@ theorem schatten_two : schatten 𝕜 E F 2 = frobenius 𝕜 E F := by
     frobenius_apply_eq_sqrt_sum_sq_singularValues, Real.sqrt_eq_rpow]
   simp
 
-/-- The operator norm is at most the Frobenius norm: `‖A‖ ≤ ‖A‖_F`. -/
+/-- The operator norm is at most the Frobenius norm: $`\|A\| \le \|A\|_F`. -/
 theorem _root_.LinearMap.norm_toContinuousLinearMap_le_frobenius (A : E →ₗ[𝕜] F) :
     ‖LinearMap.toContinuousLinearMap A‖ ≤ frobenius 𝕜 E F A := by
   simpa [opNorm_apply] using opNorm_apply_le_schatten_apply 2 A
 
 /-- The operator norm is strictly below the Frobenius norm once the second singular value is
-positive: `‖A‖ = σ₀ < (σ₀² + σ₁² + ⋯)^{1/2} = ‖A‖_F` when `σ₁ > 0`. -/
+positive: $`\|A\| = \sigma_0 < (\sigma_0^2 + \sigma_1^2 + \cdots)^{1/2} = \|A\|_F` when
+$`\sigma_1 > 0`. -/
 theorem _root_.LinearMap.norm_toContinuousLinearMap_lt_frobenius {A : E →ₗ[𝕜] F}
     (h : 0 < A.singularValues 1) :
     ‖LinearMap.toContinuousLinearMap A‖ < frobenius 𝕜 E F A := by
@@ -152,7 +165,8 @@ theorem _root_.LinearMap.norm_toContinuousLinearMap_lt_frobenius {A : E →ₗ[�
   simp only [zero_add] at this ⊢
   nlinarith [pow_pos h 2]
 
-/-- The Frobenius norm is at most `√(dim E)` times the operator norm: `‖A‖_F ≤ √(dim E) ‖A‖`. -/
+/-- The Frobenius norm is at most $`\sqrt{\dim E}` times the operator norm:
+$`\|A\|_F \le \sqrt{\dim E} \|A\|`. -/
 theorem _root_.LinearMap.frobenius_le_sqrt_finrank_mul_norm_toContinuousLinearMap
     (A : E →ₗ[𝕜] F) :
     frobenius 𝕜 E F A ≤ √(finrank 𝕜 E : ℝ) * ‖LinearMap.toContinuousLinearMap A‖ := by
@@ -166,7 +180,7 @@ theorem _root_.LinearMap.frobenius_le_sqrt_finrank_mul_norm_toContinuousLinearMa
           (A.singularValues_antitone (Nat.zero_le i)) 2
     _ = _ := by simp
 
-/-- At `p = ∞`, the Schatten seminorm is the operator norm `σ₀(A)`. -/
+/-- At $`p = \infty`, the Schatten seminorm is the operator norm $`\sigma_0(A)`. -/
 @[simp]
 theorem schatten_top : schatten 𝕜 E F ∞ = opNorm 𝕜 E F := by
   ext A
@@ -178,7 +192,7 @@ theorem schatten_top : schatten 𝕜 E F ∞ = opNorm 𝕜 E F := by
   exact A.singularValues_antitone (Nat.zero_le _)
 
 /-- On a one-dimensional domain every Schatten seminorm is the operator norm: a single singular
-value is its own `ℓᵖ` norm. -/
+value is its own $`\mathcal{l}^p` norm. -/
 theorem schatten_eq_opNorm_of_finrank_eq_one (hE : finrank 𝕜 E = 1) :
     schatten 𝕜 E F p = opNorm 𝕜 E F := by
   ext A
@@ -194,8 +208,8 @@ theorem schatten_eq_opNorm_of_finrank_eq_one (hE : finrank 𝕜 E = 1) :
 
 /-! ### Adjoints and ideal inequalities -/
 
-/-- The adjoint transport of the Schatten `p`-seminorm on `E →ₗ[𝕜] F` is the Schatten
-`p`-seminorm on `F →ₗ[𝕜] E`. -/
+/-- The adjoint transport of the Schatten {lean}`p`-seminorm on {lean}`E →ₗ[𝕜] F` is the Schatten
+{lean}`p`-seminorm on {lean}`F →ₗ[𝕜] E`. -/
 @[simp]
 theorem compAdjoint_schatten : (schatten 𝕜 E F p).compAdjoint = schatten 𝕜 F E p := by
   ext B
@@ -206,22 +220,22 @@ theorem compAdjoint_schatten : (schatten 𝕜 E F p).compAdjoint = schatten 𝕜
   · rw [schatten_apply_of_ne_top p hp, schatten_apply_of_ne_top p hp,
       LinearMap.singularValues_adjoint]
 
-/-- The Schatten seminorms are invariant under taking adjoints: `‖A†‖_p = ‖A‖_p`. -/
+/-- The Schatten seminorms are invariant under taking adjoints: $`\|A^\dagger\|_p = \|A\|_p`. -/
 @[simp]
 theorem schatten_apply_adjoint (A : E →ₗ[𝕜] F) :
     schatten 𝕜 F E p (LinearMap.adjoint A) = schatten 𝕜 E F p A := by
   rw [← compAdjoint_apply, compAdjoint_schatten]
 
-/-- The Schatten seminorm of a rectangular map `A : E →ₗ[𝕜] F` is that of its modulus
-`|A| = √(A† A)`, an endomorphism of the source: `‖|A|‖_p = ‖A‖_p`. -/
+/-- The Schatten seminorm of a rectangular map {lean}`A : E →ₗ[𝕜] F` is that of its modulus
+$`|A| = \sqrt{A^\dagger A}`, an endomorphism of the source: $`\||A|\|_p = \|A\|_p`. -/
 @[simp]
 theorem schatten_apply_operatorAbs (A : E →ₗ[𝕜] F) :
     schatten 𝕜 E E p A.operatorAbs = schatten 𝕜 E F p A := by
   rw [schatten_apply, schatten_apply, LinearMap.singularValues_operatorAbs]
 
-/-- **Ideal inequality, left factor.** If `‖C y‖ ≤ c * ‖y‖` for every `y` (for `c ≥ 0`: if `C` has
-operator norm at most `c`), then `‖C A‖_p ≤ c * ‖A‖_p`. The factor `C : F →ₗ[𝕜] G` may change the
-target space. -/
+/-- *Ideal inequality, left factor.* If $`\|C(y)\| \le c \cdot \|y\|` for every $`y` (for
+$`c \ge 0`: if {lean}`C` has operator norm at most {lean}`c`), then
+$`\|C A\|_p \le c \cdot \|A\|_p`. The factor {lean}`C : F →ₗ[𝕜] G` may change the target space. -/
 theorem schatten_comp_le_left {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
     [FiniteDimensional 𝕜 G] (C : F →ₗ[𝕜] G) (A : E →ₗ[𝕜] F) {c : ℝ}
     (hC : ∀ y, ‖C y‖ ≤ c * ‖y‖) : schatten 𝕜 E G p (C ∘ₗ A) ≤ c * schatten 𝕜 E F p A := by
@@ -241,9 +255,10 @@ theorem schatten_comp_le_left {G : Type*} [NormedAddCommGroup G] [InnerProductSp
     WithLp.coe_symm_linearEquiv, WithLp.toLp_smul, norm_smul, Real.norm_of_nonneg hc] at h
   rwa [schatten_apply, schatten_apply]
 
-/-- **Ideal inequality, right factor.** If `0 ≤ c` and `‖C x‖ ≤ c * ‖x‖` for every `x`, then
-`‖A C‖_p ≤ c * ‖A‖_p`. The factor `C : G →ₗ[𝕜] E` may change the source space; the sign condition
-on `c` cannot be dropped, since for `G = 0` every `c` bounds `C`. -/
+/-- *Ideal inequality, right factor.* If $`0 \le c` and $`\|C(x)\| \le c \cdot \|x\|` for every
+$`x`, then $`\|A C\|_p \le c \cdot \|A\|_p`. The factor {lean}`C : G →ₗ[𝕜] E` may change the source
+space; the sign condition on {lean}`c` cannot be dropped, since for $`G = 0` every {lean}`c` bounds
+{lean}`C`. -/
 theorem schatten_comp_le_right {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
     [FiniteDimensional 𝕜 G] (A : E →ₗ[𝕜] F) (C : G →ₗ[𝕜] E) {c : ℝ} (hc : 0 ≤ c)
     (hC : ∀ x, ‖C x‖ ≤ c * ‖x‖) : schatten 𝕜 G F p (A ∘ₗ C) ≤ c * schatten 𝕜 E F p A := by
@@ -252,8 +267,9 @@ theorem schatten_comp_le_right {G : Type*} [NormedAddCommGroup G] [InnerProductS
     (LinearMap.norm_adjoint_apply_le hc hC)
   rwa [← LinearMap.adjoint_comp, schatten_apply_adjoint, schatten_apply_adjoint] at h
 
-/-- **Two-sided ideal inequality.** If `‖C y‖ ≤ c * ‖y‖` for every `y`, and `0 ≤ d` and
-`‖D x‖ ≤ d * ‖x‖` for every `x`, then `‖C A D‖_p ≤ c * d * ‖A‖_p`. -/
+/-- *Two-sided ideal inequality.* If $`\|C(y)\| \le c \cdot \|y\|` for every $`y`, and $`0 \le d`
+and $`\|D(x)\| \le d \cdot \|x\|` for every $`x`, then $`\|C A D\|_p \le c \cdot d \cdot \|A\|_p`.
+-/
 theorem schatten_comp_comp_le {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
     [FiniteDimensional 𝕜 G] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     [FiniteDimensional 𝕜 H] (C : F →ₗ[𝕜] G) (A : E →ₗ[𝕜] F) (D : H →ₗ[𝕜] E) {c d : ℝ}

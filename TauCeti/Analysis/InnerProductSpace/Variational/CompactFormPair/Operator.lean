@@ -8,54 +8,69 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedForm.Basic
 public import TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Constructions
 public import TauCeti.Analysis.InnerProductSpace.Variational.Form.Eigenspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator represented by a compact form pair
 
-Let `P` be a compact form pair (`TauCeti.CompactFormPair 𝕜 V H`): a compact injective map
-`j : V → H` of dense range and a bounded Hermitian form `a` on `V` with energy `q(u) = re a(u, u)`
-and a shifted coercivity bound `c ‖u‖² ≤ q(u) + ω ‖j u‖²`. The pair represents a partial operator
-`A` on `H`, the operator of the closed form `a`
-(`ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange P.form`): its graph
-is the set of pairs `(j u, f)` with `a(u, v) = ⟪f, j v⟫` for every `v`. For the Dirichlet form of
-the Laplacian on a bounded open set, `V = H¹₀`, `H = L²` and `A` is the Dirichlet Laplacian.
+Let $`P` be a compact form pair ({name}`TauCeti.CompactFormPair` 𝕜 V H): a compact injective map
+$`j : V \to H` of dense range and a bounded Hermitian form $`a` on $`V` with energy
+$`q(u) = \operatorname{re} a(u, u)` and a shifted coercivity bound
+$`c \|u\|^2 \le q(u) + \omega \|j(u)\|^2`. The pair represents a partial operator $`A` on $`H`, the
+operator of the closed form $`a`
+({name}`ContinuousLinearMap.closedFormOperator` applied to the fields
+{name (full := TauCeti.CompactFormPair.inclusion)}`inclusion`,
+{name (full := TauCeti.CompactFormPair.injective)}`injective`,
+{name (full := TauCeti.CompactFormPair.denseRange)}`denseRange` and
+{name (full := TauCeti.CompactFormPair.form)}`form` of $`P`): its graph is the set of pairs
+$`(j(u), f)` with $`a(u, v) = \langle f, j(v) \rangle` for every $`v`. For the
+Dirichlet form of the Laplacian on a bounded open set, $`V = H^1_0`, $`H = L^2` and $`A` is the
+Dirichlet Laplacian.
 
 This file specializes the general theory of that operator to compact form pairs, where the pair's
 own constants discharge its coercivity hypotheses.
 
-* The **form-domain part of the operator domain** (`TauCeti.CompactFormPair.operatorDomainV`) is
-  the submodule of the `u : V` with `a(u, ·) = ⟪f, j ·⟫` for some `f : H`; its image under `j` is
-  the domain of `A` (`TauCeti.CompactFormPair.map_operatorDomainV`). It contains every variational
-  eigenspace and does not change when the form is shifted.
-* `A` is self-adjoint when `V` and `H` are complete
-  (`TauCeti.CompactFormPair.isSelfAdjoint_closedFormOperator`), it has compact resolvent when `V`
-  is complete (`TauCeti.CompactFormPair.hasCompactResolvent_closedFormOperator`), and it is
-  bounded below (`TauCeti.CompactFormPair.exists_neg_mul_norm_sq_le_re_inner_closedFormOperator`).
-* **The compact shifted inverse**
-  (`TauCeti.CompactFormPair.exists_compact_selfAdjoint_shifted_inverse`): for every partial
-  operator with the graph above and every shift `α` with `c ‖u‖² ≤ q(u) + α ‖j u‖²`, `c > 0`,
-  the operator `A + α` has a compact, self-adjoint, positive two-sided inverse `S_α` on `H`. It is
-  the `H`-forcing solution operator `j ∘ S` of the shifted form
-  `a_α(u, v) = a(u, v) + α ⟪j u, j v⟫` (`InnerProductSpace.formSolutionOperator`); in the
-  convention `R_A(z) = (z - A)⁻¹` it is `-R_A(-α)`
-  (`ContinuousLinearMap.resolvent_closedFormOperator_neg_ofReal`), and at `𝕜 = ℝ` it is the
-  real solution operator `IsCoercive.formSolutionOperator` of `a_α`
-  (`IsCoercive.formSolutionOperator_eq`). The `V`-valued solution map of `a_α` has range exactly
-  `TauCeti.CompactFormPair.operatorDomainV`
-  (`TauCeti.CompactFormPair.range_formSolutionMap_shiftedForm`).
-* **Eigenvectors.** A vector `x` of the domain of `A` satisfies `A x = λ x` exactly when
-  `x = j u` for a variational eigenvector `u`, `a(u, v) = λ ⟪j u, j v⟫` for all `v`
-  (`TauCeti.CompactFormPair.closedFormOperator_apply_eq_smul_iff`), and then
-  `S_α (j u) = (λ + α)⁻¹ j u`
-  (`TauCeti.CompactFormPair.formSolutionOperator_shiftedForm_inclusion`). Applied to an
-  eigenbasis `(j uₙ)` of `H` made of variational eigenvectors, this identifies it with an
-  eigenbasis of `A` and of its compact shifted inverse.
+* The *form-domain part of the operator domain* ({forward}`TauCeti.CompactFormPair.operatorDomainV`)
+  is the submodule of the $`u : V` with $`a(u, \cdot) = \langle f, j(\cdot) \rangle` for some
+  $`f : H`; its image under $`j` is the domain of $`A`
+  ({forward}`TauCeti.CompactFormPair.map_operatorDomainV`). It contains every variational eigenspace
+  and does not change when the form is shifted.
+* $`A` is self-adjoint when $`V` and $`H` are complete
+  ({forward}`TauCeti.CompactFormPair.isSelfAdjoint_closedFormOperator`), it has compact resolvent
+  when $`V` is complete ({forward}`TauCeti.CompactFormPair.hasCompactResolvent_closedFormOperator`),
+  and it is bounded below
+  ({forward}`TauCeti.CompactFormPair.exists_neg_mul_norm_sq_le_re_inner_closedFormOperator`).
+* *The compact shifted inverse*
+  ({forward}`TauCeti.CompactFormPair.exists_compact_selfAdjoint_shifted_inverse`): for every partial
+  operator with the graph above and every shift $`\alpha` with
+  $`c \|u\|^2 \le q(u) + \alpha \|j(u)\|^2`, $`c > 0`, the operator $`A + \alpha` has a compact,
+  self-adjoint, positive two-sided inverse $`S_{\alpha}` on $`H`. It is the $`H`-forcing solution
+  operator $`j \circ S` of the shifted form
+  $`a_{\alpha}(u, v) = a(u, v) + \alpha \langle j(u), j(v) \rangle`
+  ({name}`InnerProductSpace.formSolutionOperator`); in the convention $`R_A(z) = (z - A)^{-1}` it is
+  $`-R_A(-\alpha)` ({name}`ContinuousLinearMap.resolvent_closedFormOperator_neg_ofReal`), and at
+  $`\mathbb{k} = \mathbb{R}` it is the real solution operator
+  {name (scope := "TauCeti.Analysis.InnerProductSpace.Variational.Spectrum")}`IsCoercive.formSolutionOperator`
+  of $`a_{\alpha}`
+  ({name (scope := "TauCeti.Analysis.InnerProductSpace.Variational.Spectrum")}`IsCoercive.formSolutionOperator_eq`).
+  The $`V`-valued solution map of $`a_{\alpha}` has range exactly
+  {forward}`TauCeti.CompactFormPair.operatorDomainV`
+  ({forward}`TauCeti.CompactFormPair.range_formSolutionMap_shiftedForm`).
+* *Eigenvectors.* A vector $`x` of the domain of $`A` satisfies $`A(x) = \lambda x` exactly when
+  $`x = j(u)` for a variational eigenvector $`u`, $`a(u, v) = \lambda \langle j(u), j(v) \rangle`
+  for all $`v` ({forward}`TauCeti.CompactFormPair.closedFormOperator_apply_eq_smul_iff`), and then
+  $`S_{\alpha}(j(u)) = (\lambda + \alpha)^{-1} j(u)`
+  ({forward}`TauCeti.CompactFormPair.formSolutionOperator_shiftedForm_inclusion`). Applied to an
+  eigenbasis $`(j u_n)` of $`H` made of variational eigenvectors, this identifies it with an
+  eigenbasis of $`A` and of its compact shifted inverse.
 
 ## References
 
-* J. K. Hunter, *Notes on Partial Differential Equations*, Chapter 4, §4.8 (compactness of the
+* J. K. Hunter, _Notes on Partial Differential Equations_, Chapter 4, §4.8 (compactness of the
   resolvent, equation (4.26)) and Theorem 4.25.
-* T. Kato, *Perturbation Theory for Linear Operators*, Chapter VI, §2.1, Theorem 2.1.
+* T. Kato, _Perturbation Theory for Linear Operators_, Chapter VI, §2.1, Theorem 2.1.
 -/
 
 public section
@@ -72,24 +87,25 @@ variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSp
 
 /-! ### The form-domain part of the operator domain -/
 
-/-- The **form-domain part of the operator domain** of a compact form pair: the `u : V` whose
-functional `v ↦ a(u, v)` is represented in `H`, `a(u, v) = ⟪f, j v⟫` for some `f : H`. Its image
-under `j` is the domain of the operator represented by the pair, which sends `j u` to `f`. -/
+/-- The *form-domain part of the operator domain* of a compact form pair: the $`u : V` whose
+functional $`v \mapsto a(u, v)` is represented in {lean}`H`, $`a(u, v) = \langle f, j(v) \rangle`
+for some $`f : H`. Its image under $`j` is the domain of the operator represented by the pair, which
+sends $`j(u)` to $`f`. -/
 def operatorDomainV : Submodule 𝕜 V :=
   (ContinuousLinearMap.closedFormDomain P.inclusion P.form).comap (P.inclusion : V →ₗ[𝕜] H)
 
 variable {P} {u : V}
 
-/-- Membership in the form-domain part of the operator domain: `a(u, ·)` has a representative
-`f : H`, `a(u, v) = ⟪f, j v⟫` for every `v`. -/
+/-- Membership in the form-domain part of the operator domain: $`a(u, \cdot)` has a representative
+$`f : H`, $`a(u, v) = \langle f, j(v) \rangle` for every $`v`. -/
 @[simp]
 theorem mem_operatorDomainV :
     u ∈ P.operatorDomainV ↔ ∃ f : H, ∀ v, P.form u v = ⟪f, P.inclusion v⟫_𝕜 := by
   rw [operatorDomainV, Submodule.mem_comap, ContinuousLinearMap.mem_closedFormDomain_iff]
   refine ⟨fun ⟨w, hw, hf⟩ ↦ P.injective hw ▸ hf, fun hf ↦ ⟨u, rfl, hf⟩⟩
 
-/-- The image `j u` lies in the domain of the represented operator exactly when `u` lies in the
-form-domain part of the operator domain. -/
+/-- The image $`j(u)` lies in the domain of the represented operator exactly when {lean}`u` lies in
+the form-domain part of the operator domain. -/
 theorem inclusion_mem_domain_closedFormOperator_iff :
     P.inclusion u ∈ (ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange
         P.form).domain ↔ u ∈ P.operatorDomainV := by
@@ -98,7 +114,7 @@ theorem inclusion_mem_domain_closedFormOperator_iff :
 
 variable (P) in
 /-- The domain of the represented operator is the image of the form-domain part of the operator
-domain under `j`. -/
+domain under $`j`. -/
 theorem map_operatorDomainV :
     P.operatorDomainV.map (P.inclusion : V →ₗ[𝕜] H) =
       (ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange
@@ -108,22 +124,23 @@ theorem map_operatorDomainV :
   exact ContinuousLinearMap.closedFormDomain_le_range P.inclusion P.form
 
 variable (P) in
-/-- Shifting the form by a real multiple of `⟪j ·, j ·⟫` does not change the form-domain part of
-the operator domain. -/
+/-- Shifting the form by a real multiple of $`\langle j(\cdot), j(\cdot) \rangle` does not change
+the form-domain part of the operator domain. -/
 @[simp]
 theorem operatorDomainV_shift (α : ℝ) : (P.shift α).operatorDomainV = P.operatorDomainV := by
   rw [operatorDomainV, operatorDomainV, shift_inclusion, shift_form,
     ContinuousLinearMap.closedFormDomain_shiftedForm]
 
 /-- Every variational eigenspace lies in the form-domain part of the operator domain: for
-`u` with `a(u, v) = λ ⟪j u, j v⟫`, the representative is `λ j u`. -/
+$`u` with $`a(u, v) = \lambda \langle j(u), j(v) \rangle`, the representative is $`\lambda j(u)`. -/
 theorem formEigenspace_le_operatorDomainV (lam : ℝ) : P.formEigenspace lam ≤ P.operatorDomainV :=
   fun u hu ↦ mem_operatorDomainV.2 ⟨(lam : 𝕜) • P.inclusion u, fun v ↦ by
     rw [mem_formEigenspace.1 hu v, inner_smul_left, conj_ofReal]⟩
 
-/-- **Eigenvectors of the represented operator.** A vector `x` of the domain of the operator `A`
-represented by the pair satisfies `A x = λ x` exactly when `x = j u` for a variational eigenvector
-`u`, that is `a(u, v) = λ ⟪j u, j v⟫` for every `v`. -/
+/-- *Eigenvectors of the represented operator.* A vector {lean}`x` of the domain of the operator
+$`A` represented by the pair satisfies $`A(x) = \lambda x` exactly when $`x = j(u)` for a
+variational eigenvector $`u`, that is $`a(u, v) = \lambda \langle j(u), j(v) \rangle` for every
+$`v`. -/
 theorem closedFormOperator_apply_eq_smul_iff {lam : ℝ}
     (x : (ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange
       P.form).domain) :
@@ -142,8 +159,9 @@ theorem closedFormOperator_apply_eq_smul_iff {lam : ℝ}
     rw [← hux, inner_smul_left, conj_ofReal, mem_formEigenspace.1 hu v]
 
 variable (P) in
-/-- **The represented operator is bounded below**: for some real `ω`,
-`-ω ‖x‖² ≤ re ⟪A x, x⟫` on its domain. Any shift `ω` of the coercivity bound of the pair works. -/
+/-- *The represented operator is bounded below*: for some real $`\omega`,
+$`-\omega \|x\|^2 \le \operatorname{re} \langle A(x), x \rangle` on its domain. Any shift $`\omega`
+of the coercivity bound of the pair works. -/
 theorem exists_neg_mul_norm_sq_le_re_inner_closedFormOperator :
     ∃ ω : ℝ, ∀ x : (ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange
         P.form).domain,
@@ -161,7 +179,7 @@ variable [CompleteSpace V]
 
 variable (P) in
 /-- Some real shift of the form of a compact form pair has invertible Fréchet–Riesz operator:
-any shift `ω` of the coercivity bound of the pair works. -/
+any shift $`\omega` of the coercivity bound of the pair works. -/
 theorem exists_isUnit_continuousLinearMapOfBilin_shiftedForm :
     ∃ α : ℝ, IsUnit (InnerProductSpace.continuousLinearMapOfBilin
       (ContinuousLinearMap.shiftedForm P.inclusion P.form α)) := by
@@ -169,7 +187,7 @@ theorem exists_isUnit_continuousLinearMapOfBilin_shiftedForm :
   exact ⟨ω, ContinuousLinearMap.isUnit_continuousLinearMapOfBilin_shiftedForm _ hc le_rfl h⟩
 
 variable (P) in
-/-- **The represented operator is self-adjoint.** -/
+/-- *The represented operator is self-adjoint.* -/
 theorem isSelfAdjoint_closedFormOperator [CompleteSpace H] :
     IsSelfAdjoint
       (ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange P.form) :=
@@ -177,7 +195,7 @@ theorem isSelfAdjoint_closedFormOperator [CompleteSpace H] :
   ContinuousLinearMap.isSelfAdjoint_closedFormOperator _ _ _ _ P.hermitian hunit
 
 variable (P) in
-/-- **The represented operator has compact resolvent**, since `j` is compact. -/
+/-- *The represented operator has compact resolvent*, since $`j` is compact. -/
 theorem hasCompactResolvent_closedFormOperator :
     (ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange
       P.form).HasCompactResolvent :=
@@ -185,8 +203,9 @@ theorem hasCompactResolvent_closedFormOperator :
   ContinuousLinearMap.hasCompactResolvent_closedFormOperator _ _ _ P.isCompactOperator _ hunit
 
 variable (P) in
-/-- The solution map `S : H → V` of the shifted form, `a_α(S h, v) = ⟪h, j v⟫`, has range exactly
-the form-domain part of the operator domain. -/
+/-- The solution map $`S : H \to V` of the shifted form,
+$`a_{\alpha}(S(h), v) = \langle h, j(v) \rangle`, has range exactly the form-domain part of the
+operator domain. -/
 theorem range_formSolutionMap_shiftedForm {α : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin
       (ContinuousLinearMap.shiftedForm P.inclusion P.form α))) :
@@ -198,10 +217,10 @@ theorem range_formSolutionMap_shiftedForm {α : ℝ}
     LinearMap.range_comp] at h
   rw [operatorDomainV, ← h, Submodule.comap_map_eq_of_injective P.injective]
 
-/-- **The shifted inverse on eigenvectors.** For a variational eigenvector `u` with eigenvalue
-`λ`, the solution operator `S_α` of the shifted form satisfies `S_α (j u) = (λ + α)⁻¹ j u`.
-When `λ + α = 0` this reads `S_α (j u) = 0`; invertibility of the shifted form then forces
-`u = 0`. -/
+/-- *The shifted inverse on eigenvectors.* For a variational eigenvector {lean}`u` with eigenvalue
+$`\lambda`, the solution operator $`S_{\alpha}` of the shifted form satisfies
+$`S_{\alpha}(j(u)) = (\lambda + \alpha)^{-1} j(u)`. When $`\lambda + \alpha = 0` this reads
+$`S_{\alpha}(j(u)) = 0`; invertibility of the shifted form then forces $`u = 0`. -/
 theorem formSolutionOperator_shiftedForm_inclusion {α lam : ℝ}
     (hunit : IsUnit (InnerProductSpace.continuousLinearMapOfBilin
       (ContinuousLinearMap.shiftedForm P.inclusion P.form α)))
@@ -224,12 +243,13 @@ theorem formSolutionOperator_shiftedForm_inclusion {α lam : ℝ}
   · generalize lam + α = c at h0 hα ⊢
     simp [hα v, h0]
 
-/-- **The compact shifted inverse of the represented operator.** Let `A` be a partial operator on
-`H` whose graph is the representing relation of the pair, the pairs `(j u, f)` with
-`a(u, v) = ⟪f, j v⟫` for every `v`, and let `α` be a shift with `c ‖u‖² ≤ q(u) + α ‖j u‖²` for some
-`c > 0` (every `α` at least the shift `ω` of a coercivity bound of the pair qualifies, with the same
-`c`). Then `A + α` has a compact, self-adjoint, positive two-sided inverse `S` on `H`:
-`(A + α) S h = h` for every `h : H`, and `S ((A + α) x) = x` on the domain of `A`. -/
+/-- *The compact shifted inverse of the represented operator.* Let {lean}`A` be a partial operator
+on {lean}`H` whose graph is the representing relation of the pair, the pairs $`(j(u), f)` with
+$`a(u, v) = \langle f, j(v) \rangle` for every $`v`, and let {lean}`α` be a shift with
+$`c \|u\|^2 \le q(u) + \alpha \|j(u)\|^2` for some $`c > 0` (every {lean}`α` at least the shift
+$`\omega` of a coercivity bound of the pair qualifies, with the same {lean}`c`). Then $`A + \alpha`
+has a compact, self-adjoint, positive two-sided inverse $`S` on {lean}`H`: $`(A + \alpha) S h = h`
+for every $`h : H`, and $`S ((A + \alpha) x) = x` on the domain of {lean}`A`. -/
 theorem exists_compact_selfAdjoint_shifted_inverse [CompleteSpace H] {A : H →ₗ.[𝕜] H}
     (hA : ∀ x f : H, (x, f) ∈ A.graph ↔
       ∃ u : V, P.inclusion u = x ∧ ∀ v, P.form u v = ⟪f, P.inclusion v⟫_𝕜)

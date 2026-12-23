@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Addition
 
+set_option doc.verso true
+
 /-!
 # Mixed terms of the cosecant matrix
 
@@ -18,7 +20,7 @@ The resulting symmetric weighted bound is an input to the spectral proof of Hilb
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Hilbert's inequality*, J. London Math. Soc. (2) 8
+* H. L. Montgomery and R. C. Vaughan, _Hilbert's inequality_, J. London Math. Soc. (2) 8
   (1974), 73–82, equations (3.10)–(3.17).
 -/
 
@@ -108,10 +110,10 @@ private theorem norm_sum_inv_sin_mul_sq_eq [Fintype ι] {x : ι → ℝ}
       simp only [hp r, a, b, p]
       ring
 
-/-- If each row of the cosecant matrix sends `u` to a purely imaginary real multiple of
-that coordinate of `u`, the squared row norm has only a diagonal term and a single mixed sum.
-The inverse of `sin 0` is zero, so the sums include the diagonal with value zero.
-For spacing weights `δ` in Hilbert's inequality, take `μ i = μ₀ / δ i`. -/
+/-- If each row of the cosecant matrix sends {lean}`u` to a purely imaginary real multiple of
+that coordinate of {lean}`u`, the squared row norm has only a diagonal term and a single mixed sum.
+The inverse of {lean}`sin 0` is zero, so the sums include the diagonal with value zero.
+For spacing weights $`\delta` in Hilbert's inequality, take $`\mu i = \mu_0 / \delta i`. -/
 theorem norm_sum_inv_sin_mul_sq_eq_of_sum_inv_sin_mul_eq_I_mul [Fintype ι] {x : ι → ℝ}
     (hx : Pairwise fun i j ↦ Real.sin (x i - x j) ≠ 0) {u : ι → ℂ} {μ : ι → ℝ}
     (hu : ∀ i, ∑ j, ((sin (x i - x j))⁻¹ : ℝ) * u j = Complex.I * μ i * u i) (r : ι) :
@@ -125,7 +127,7 @@ theorem norm_sum_inv_sin_mul_sq_eq_of_sum_inv_sin_mul_eq_I_mul [Fintype ι] {x :
   simp only [him, mul_zero, Finset.sum_const_zero, add_zero]
 
 /-- The diagonal and mixed term bound for the weighted cosecant eigenvector calculation.
-The mixed term is bounded by an ordered double sum with the symmetric weight `δ r + δ i`.
+The mixed term is bounded by an ordered double sum with the symmetric weight $`\delta r + \delta i`.
 No positivity is needed beyond nonnegativity of the weights multiplying the squared rows. -/
 theorem sum_mul_norm_sum_inv_sin_mul_sq_le [Fintype ι] {x : ι → ℝ}
     (hx : Pairwise fun i j ↦ Real.sin (x i - x j) ≠ 0) {u : ι → ℂ} {μ : ι → ℝ}

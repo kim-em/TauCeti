@@ -11,47 +11,56 @@ import Mathlib.Analysis.Complex.TaylorSeries
 import TauCeti.Analysis.LaplaceTransform.GammaKernel
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.MeasureTheory.Integral.Exp.Moment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landau's theorem for Laplace transforms
 
-Let `f : ℝ → ℝ` be nonnegative at almost every `u > u₀`, let `0 < r`, and let `F₁` be holomorphic
-on `ball a r`. Suppose that at every point `s` of the ball with `a < re s` the one-sided Laplace
-transform of `f` converges, to `F₁ s`. Landau's theorem says that then the transform of `f`
-converges on the half-plane `a - r < re s`, which strictly contains `a < re s`, and that its value
-on `ball a r` is `F₁`. In other words, if the abscissa of convergence `σ_c` of the transform of an
-eventually nonnegative function is finite, then the transform has no holomorphic extension to any
-disc about the real point `σ_c`: the real point of the line of convergence is a singularity.
+Let $`f : \mathbb{R} \to \mathbb{R}` be nonnegative at almost every $`u > u_0`, let $`0 < r`, and
+let $`F_1` be holomorphic on $`\operatorname{ball}(a, r)`. Suppose that at every point $`s` of the
+ball with $`a < \operatorname{re}(s)` the one-sided Laplace transform of $`f` converges, to
+$`F_1 s`. Landau's theorem says that then the transform of $`f` converges on the half-plane
+$`a - r < \operatorname{re}(s)`, which strictly contains $`a < \operatorname{re}(s)`, and that its
+value on $`\operatorname{ball}(a, r)` is $`F_1`. In other words, if the abscissa of convergence
+$`\sigma_c` of the transform of an eventually nonnegative function is finite, then the transform has
+no holomorphic extension to any disc about the real point $`\sigma_c`: the real point of the line of
+convergence is a singularity.
 
-The proof expands `F₁` in its Taylor series at a real point `b` slightly right of `a`. The Taylor
-coefficients of a Laplace transform are Laplace transforms
-(`TauCeti.hasLaplace_pow_div_factorial_smul_iteratedDeriv`). At a real point `σ` of the disc of
-convergence the Taylor series is therefore the series of the integrals of
-`G n u = ((b - σ) * u) ^ n / n ! * (exp (-b * u) * f u)`, whose pointwise sum is
-`exp (-σ * u) * f u`. Right of `u₀` the `G n` have constant sign, so their absolute integrals there
-are bounded by the absolute values of their integrals plus the contribution of `(0, u₀]`, which is
-at most `2 * (|b - σ| * |u₀|) ^ n / n ! * ∫ |G 0|`, a summable sequence. The integrals of the
-`|G n|` are therefore summable (`TauCeti.summable_integral_norm_pow_div_factorial_mul`) and the
-pointwise sum is integrable (`TauCeti.integrable_exp_mul_of_summable_integral`).
+The proof expands $`F_1` in its Taylor series at a real point $`b` slightly right of $`a`. The
+Taylor coefficients of a Laplace transform are Laplace transforms
+({name}`TauCeti.hasLaplace_pow_div_factorial_smul_iteratedDeriv`). At a real point $`\sigma` of the
+disc of convergence the Taylor series is therefore the series of the integrals of
+$`G_n(u) = \frac{((b - \sigma) \cdot u)^n}{n!} \cdot (\exp(-b \cdot u) \cdot f(u))`, whose pointwise
+sum is $`\exp(-\sigma \cdot u) \cdot f(u)`. Right of $`u_0` the $`G_n` have constant sign, so their
+absolute integrals there are bounded by the absolute values of their integrals plus the contribution
+of $`(0, u_0]`, which is at most
+$`2 \cdot \frac{(|b - \sigma| \cdot |u_0|)^n}{n!} \cdot \int |G_0|`, a summable sequence. The
+integrals of the $`|G_n|` are therefore summable
+({name}`TauCeti.summable_integral_norm_pow_div_factorial_mul`) and the pointwise sum is integrable
+({name}`TauCeti.integrable_exp_mul_of_summable_integral`).
 
 ## Main results
 
-* `TauCeti.integrableOn_cexp_neg_mul_smul_ofReal_of_ae_nonneg`: **Landau's theorem**, convergence
-  of the transform on `a - r < re s`.
-* `TauCeti.hasLaplace_ofReal_of_ae_nonneg_of_mem_ball`: **Landau's theorem**, the value `F₁ s` of
-  the transform on `ball a r`.
-* `TauCeti.exists_setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le`: the Gamma-kernel
-  estimate for the windowed form: for every `δ > 0` there are `σ > 2` and `C` such that for every
-  `U` some `k ≥ U` makes the mass of `u ^ k * exp (-((σ - 2) * u)) / k !` off `[U, (1 + δ) U]` at
-  most `C / σ ^ k`.
+* {forward}`TauCeti.integrableOn_cexp_neg_mul_smul_ofReal_of_ae_nonneg`: *Landau's theorem*,
+  convergence of the transform on $`a - r < \operatorname{re}(s)`.
+* {forward}`TauCeti.hasLaplace_ofReal_of_ae_nonneg_of_mem_ball`: *Landau's theorem*, the value
+  $`F_1 s` of the transform on $`\operatorname{ball}(a, r)`.
+* {forward}`TauCeti.exists_setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le`: the
+  Gamma-kernel estimate for the windowed form: for every $`\delta > 0` there are $`\sigma > 2` and
+  $`C` such that for every $`U` some $`k \ge U` makes the mass of
+  $`\frac{u^k \cdot \exp(-((\sigma - 2) \cdot u))}{k!}` off $`[U, (1 + \delta) U]` at most
+  $`C / \sigma^k`.
 
 ## References
 
-* E. Landau, *Über einen Satz von Tschebyschef*, Math. Ann. 61 (1905).
-* D. V. Widder, *The Laplace Transform*, Chapter II, Theorem 5b.
-* `TauCeti.LSeries.landau` in `TauCeti.NumberTheory.LSeries.Landau.Basic` is the corresponding
-  theorem for Dirichlet series with nonnegative coefficients, proved by the same Taylor-series
-  argument; there the Taylor coefficients are series rather than integrals.
+* E. Landau, _Über einen Satz von Tschebyschef_, Math. Ann. 61 (1905).
+* D. V. Widder, _The Laplace Transform_, Chapter II, Theorem 5b.
+* {name (scope := "TauCeti.NumberTheory.LSeries.Landau.Basic")}`TauCeti.LSeries.landau` in
+  {module -checked}`TauCeti.NumberTheory.LSeries.Landau.Basic` is the corresponding theorem for
+  Dirichlet series with nonnegative coefficients, proved by the same Taylor-series argument; there
+  the Taylor coefficients are series rather than integrals.
 -/
 
 public section
@@ -64,15 +73,16 @@ namespace TauCeti
 /-! ### The Gamma-kernel window estimate used by the windowed form of Landau's theorem -/
 
 open Real in
-/-- **Mass of the Gamma kernel off a window.** For every `δ > 0` there are `σ > 2` and `C` such
-that for every real `U` some natural number `k ≥ U` bounds the mass of the Gamma kernel
-`u ^ k * exp (-((σ - 2) * u)) / k !` on `(0, ∞) \ [U, (1 + δ) U]` by `C σ^(-k)`. The proof
-applies the Chernoff bound `TauCeti.setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le`
-with the same tilt `l` for both tails and suitable `l`, `σ` and `k`. The window estimate for
-`U ≥ 1` and this choice of parameters are `Deduction.landau_tails` in L. Alpöge's Lean
-formalization of the Riemann hypothesis for Dirichlet L-functions
-(<https://github.com/leanprover-community/riemann-hypothesis>); this theorem extends the estimate
-to every real `U` (for `U < 0` it takes `k = 0`). -/
+/-- *Mass of the Gamma kernel off a window.* For every $`\delta > 0` there are $`\sigma > 2` and
+$`C` such that for every real $`U` some natural number $`k \ge U` bounds the mass of the Gamma
+kernel $`\frac{u^k \cdot \exp(-((\sigma - 2) \cdot u))}{k!}` on
+$`(0, \infty) \setminus [U, (1 + \delta) U]` by $`C \sigma^{-k}`. The proof applies the Chernoff
+bound {name}`TauCeti.setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le` with the same
+tilt $`l` for both tails and suitable $`l`, $`\sigma` and $`k`. The window estimate for $`U \ge 1`
+and this choice of parameters are the tail lemma of the deduction in L. Alpöge's Lean formalization
+of the Riemann hypothesis for Dirichlet L-functions
+({url}`https://github.com/leanprover-community/riemann-hypothesis`); this theorem extends the
+estimate to every real $`U` (for $`U < 0` it takes $`k = 0`). -/
 theorem exists_setIntegral_Ioi_sdiff_Icc_pow_mul_exp_neg_mul_div_factorial_le {δ : ℝ}
     (hδ : 0 < δ) : ∃ σ > 2, ∃ C, ∀ U : ℝ, ∃ k : ℕ, U ≤ k ∧
       ∫ u in Ioi 0 \ Icc U ((1 + δ) * U), u ^ k * exp (-((σ - 2) * u)) / k ! ≤ C / σ ^ k := by
@@ -131,8 +141,8 @@ section Landau
 
 variable {f : ℝ → ℝ} {F₁ : ℂ → ℂ} {a r u₀ : ℝ}
 
-/-- If `F₁` is the Laplace transform of `f` at the points of `ball a r` right of `a`, then it is
-the transform near each such point. -/
+/-- If {lean}`F₁` is the Laplace transform of {lean}`f` at the points of {lean}`ball a r` right of
+{lean}`a`, then it is the transform near each such point. -/
 private theorem eventually_hasLaplace_of_mem_ball
     (hF : ∀ z ∈ ball (a : ℂ) r, a < z.re → HasLaplace (fun u ↦ (f u : ℂ)) z (F₁ z)) {z : ℂ}
     (hz : z ∈ ball (a : ℂ) r) (hza : a < z.re) :
@@ -140,9 +150,10 @@ private theorem eventually_hasLaplace_of_mem_ball
   filter_upwards [isOpen_ball.mem_nhds hz,
     (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hza] with w hw hw' using hF w hw hw'
 
-/-- **Landau's theorem about a real point.** Let `f` be nonnegative at almost every `u > u₀` and
-let `F₁` be its Laplace transform near the real point `b`. If `F₁` is holomorphic on `ball b ρ`,
-then the Laplace transform of `f` converges on the half-plane `b - ρ < re s`. -/
+/-- *Landau's theorem about a real point.* Let {lean}`f` be nonnegative at almost every $`u > u_0`
+and let {lean}`F₁` be its Laplace transform near the real point {lean}`b`. If {lean}`F₁` is
+holomorphic on {lean}`ball b ρ`, then the Laplace transform of {lean}`f` converges on the half-plane
+$`b - \rho < re s`. -/
 private theorem integrableOn_cexp_neg_mul_smul_ofReal_of_eventually_hasLaplace {b ρ : ℝ}
     (hf : ∀ᵐ u ∂volume.restrict (Ioi u₀), 0 ≤ f u)
     (hF : ∀ᶠ w in 𝓝 (b : ℂ), HasLaplace (fun u ↦ (f u : ℂ)) w (F₁ w))
@@ -180,10 +191,11 @@ private theorem integrableOn_cexp_neg_mul_smul_ofReal_of_eventually_hasLaplace {
       simp only [smul_eq_mul, Complex.ofReal_mul, Complex.ofReal_exp, Complex.ofReal_neg])
   exact hσint.hasLaplace.integrableOn_of_re_le (by rw [Complex.ofReal_re])
 
-/-- **Landau's theorem for Laplace transforms**, convergence. Let `f` be nonnegative at almost
-every `u > u₀`, let `0 < r`, and let `F₁` be holomorphic on `ball a r`. If at every `s ∈ ball a r`
-with `a < re s` the Laplace transform of `f` converges to `F₁ s`, then the Laplace transform of `f`
-converges on the half-plane `a - r < re s`. -/
+/-- *Landau's theorem for Laplace transforms*, convergence. Let {lean}`f` be nonnegative at almost
+every $`u > u_0`, let $`0 < r`, and let {lean}`F₁` be holomorphic on {lean}`ball a r`. If at every
+$`s \in \operatorname{ball}(a, r)` with $`a < \operatorname{re}(s)` the Laplace transform of
+{lean}`f` converges to {lean}`F₁ s`, then the Laplace transform of {lean}`f` converges on the
+half-plane $`a - r < \operatorname{re}(s)`. -/
 theorem integrableOn_cexp_neg_mul_smul_ofReal_of_ae_nonneg
     (hf : ∀ᵐ u ∂volume.restrict (Ioi u₀), 0 ≤ f u) (hr : 0 < r)
     (hF₁ : DifferentiableOn ℂ F₁ (ball (a : ℂ) r))
@@ -207,10 +219,11 @@ theorem integrableOn_cexp_neg_mul_smul_ofReal_of_ae_nonneg
     (eventually_hasLaplace_of_mem_ball hF hb hbre)
     (hF₁.mono (ball_subset_ball' (by rw [hdist]; linarith))) (by linarith)
 
-/-- **Landau's theorem for Laplace transforms**, the value. Let `f` be nonnegative at almost
-every `u > u₀` and let `F₁` be holomorphic on `ball a r`. If at every `s ∈ ball a r` with
-`a < re s` the Laplace transform of `f` converges to `F₁ s`, then `F₁` is the Laplace transform of
-`f` on the whole of `ball a r`. -/
+/-- *Landau's theorem for Laplace transforms*, the value. Let {lean}`f` be nonnegative at almost
+every $`u > u_0` and let {lean}`F₁` be holomorphic on {lean}`ball a r`. If at every
+$`s \in \operatorname{ball}(a, r)` with $`a < \operatorname{re}(s)` the Laplace transform of
+{lean}`f` converges to {lean}`F₁ s`, then {lean}`F₁` is the Laplace transform of {lean}`f` on the
+whole of {lean}`ball a r`. -/
 theorem hasLaplace_ofReal_of_ae_nonneg_of_mem_ball
     (hf : ∀ᵐ u ∂volume.restrict (Ioi u₀), 0 ≤ f u)
     (hF₁ : DifferentiableOn ℂ F₁ (ball (a : ℂ) r))

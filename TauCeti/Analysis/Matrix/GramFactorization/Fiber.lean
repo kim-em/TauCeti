@@ -11,32 +11,38 @@ import TauCeti.Analysis.Matrix.GramFactorization.Uniqueness
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary matrices preserving a partition of the coordinates
 
-Let `s : n → σ` label the coordinates of `𝕜ⁿ`, for `𝕜 = ℝ` or `ℂ`. For a matrix `X` with rows
-indexed by `n` and a label `c`, restrict `X` to the rows labelled `c` and take the Gram matrix of
-the columns of the restriction. If these Gram matrices agree for `X` and `Y` at every label, then
-`X` and `Y` differ by a unitary matrix that respects the labels: its entry `(i, j)` vanishes when
-`s i ≠ s j`. The unitary matrix is block diagonal; on each label it is the unitary matrix given by
-`TauCeti.conjTranspose_mul_self_eq_iff_exists_unitary_mul`.
+Let $`s : n \to \sigma` label the coordinates of $`\mathbb{k}^n`, for $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`. For a matrix $`X` with rows indexed by $`n` and a label $`c`, restrict $`X` to the
+rows labelled $`c` and take the Gram matrix of the columns of the restriction. If these Gram
+matrices agree for $`X` and $`Y` at every label, then $`X` and $`Y` differ by a unitary matrix that
+respects the labels: its entry $`(i, j)` vanishes when $`s i \ne s j`. The unitary matrix is block
+diagonal; on each label it is the unitary matrix given by
+{name}`TauCeti.conjTranspose_mul_self_eq_iff_exists_unitary_mul`.
 
 The case of a sign vector, Witt's theorem in the maximal compact subgroup of an indefinite
-unitary group, is in `TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Witt`.
+unitary group, is in {module -checked}`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Witt`.
 
 ## Main results
 
-* `TauCeti.exists_mem_unitaryGroup_apply_eq_zero_and_mul_eq_of_conjTranspose_submatrix_mul_self_eq`:
-  equal Gram matrices of the restrictions to each label give a unitary matrix respecting the
-  labels and carrying `X` to `Y`.
+* {forward}`TauCeti.exists_mem_unitaryGroup_apply_eq_zero_and_mul_eq_of_conjTranspose_submatrix_mul_self_eq`:
+  equal Gram matrices of the restrictions to each label give a unitary matrix respecting the labels
+  and carrying $`X` to $`Y`.
 
 ## Provenance
 
-This generalizes `New.Space.Splitting.exists_unitary_mul_eq_of_isotropic` in
-`src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-commit 72fead1, Apache 2.0, Copyright 2026 Anthropic, PBC), stated there for orthonormal isotropic
-frames and sign vectors, from the signs to arbitrary labels.
+This generalizes the source's lemma on unitary matrices mapping one isotropic frame to another in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of grh-lean
+(https://github.com/lsernau/grh-lean, commit 72fead1, Apache 2.0, Copyright 2026 Anthropic, PBC),
+stated there for orthonormal isotropic frames and sign vectors, from the signs to arbitrary labels.
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
 -/
 
 public section
@@ -47,9 +53,10 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n p σ : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Unitary matrices respecting a labelling.** Let `s : n → σ` label the rows. If for each label
-`c` the restrictions of `X` and of `Y` to the rows labelled `c` have the same Gram matrix, then
-there is a unitary matrix `U`, with `U i j = 0` whenever `s i ≠ s j`, such that `U * X = Y`. -/
+/-- *Unitary matrices respecting a labelling.* Let $`s : n \to \sigma` label the rows. If for each
+label $`c` the restrictions of {lean}`X` and of {lean}`Y` to the rows labelled $`c` have the same
+Gram matrix, then there is a unitary matrix $`U`, with $`U(i, j) = 0` whenever $`s i \ne s j`, such
+that $`U \cdot X = Y`. -/
 theorem exists_mem_unitaryGroup_apply_eq_zero_and_mul_eq_of_conjTranspose_submatrix_mul_self_eq
     (s : n → σ) [∀ c, DecidablePred fun i : n ↦ s i = c] {X Y : Matrix n p 𝕜}
     (h : ∀ c, (X.submatrix (Subtype.val : {i // s i = c} → n) id)ᴴ *

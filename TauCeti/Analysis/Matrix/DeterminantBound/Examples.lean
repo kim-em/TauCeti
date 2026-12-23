@@ -13,6 +13,8 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Worked determinant-size bounds
 

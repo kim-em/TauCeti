@@ -7,39 +7,48 @@ module
 
 public import TauCeti.Analysis.Matrix.Cartan.Closed.FiniteModel
 public import Mathlib.Analysis.Convex.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric space of a global matrix-cover model
 
-Let `G` be a topological group with a global matrix-cover model
-(`TauCeti.FiniteCartanMatrixModel G`): a finite central covering `π : G → H` of a closed subgroup
-`H` of `GL(N, ℝ)` that is stable under the transpose and has finitely many connected components.
-Write `K` for the maximal compact subgroup `π⁻¹(H ∩ O(N))` and `𝔭_H` for the symmetric part of the
-Lie algebra of `H`. The Cartan decomposition `K × 𝔭_H ≃ₜ G`, `(k, X) ↦ k * exp~ X`
-(`TauCeti.FiniteCartanMatrixModel.cartanHomeomorph`), has two topological consequences recorded
-here.
+Let $`G` be a topological group with a global matrix-cover model
+({name}`TauCeti.FiniteCartanMatrixModel` $`G`): a finite central covering $`\pi : G \to H` of a
+closed subgroup $`H` of $`\operatorname{GL}(N, \mathbb{R})` that is stable under the transpose and
+has finitely many connected components. Write $`K` for the maximal compact subgroup
+$`\pi^{-1}(H \cap O(N))` and $`\mathfrak{p}_H` for the symmetric part of the Lie algebra of $`H`.
+The Cartan decomposition $`K \times \mathfrak{p}_H \simeq_{t} G`,
+$`(k, X) \mapsto k \cdot \widetilde{\exp}(X)`
+({name}`TauCeti.FiniteCartanMatrixModel.cartanHomeomorph`), has two topological consequences
+recorded here.
 
-* **The symmetric space is a vector space.** The space `G ⧸ K` of left cosets is homeomorphic to
-  `𝔭_H` through `exp~ X • K ↤ X` (`TauCeti.FiniteCartanMatrixModel.quotientHomeomorph`). The coset
-  `g • K` goes to `-X`, where `X` is the `𝔭_H`-coordinate of `g⁻¹`; it is the unique `X` with
-  `g ∈ exp~ X • K`, because `exp~ (-X) = (exp~ X)⁻¹`
-  (`TauCeti.FiniteCartanMatrixModel.coverExp_neg`). In particular `G ⧸ K` is contractible
-  (`TauCeti.FiniteCartanMatrixModel.contractibleSpace_quotient`), hence path connected and simply
-  connected.
-* **`K` meets every component of `G`.** The inclusion `K → G` induces a bijection on connected
-  components (`TauCeti.FiniteCartanMatrixModel.connectedComponentsMap_subtypeVal_bijective`):
-  `g = k * exp~ X` is joined to `k` by the connected set `k * exp~ 𝔭_H`, and the Cartan
-  projection `g ↦ k` is a continuous retraction of `G` onto `K`.
+* *The symmetric space is a vector space.* The space $`G / K` of left cosets is homeomorphic to
+  $`\mathfrak{p}_H` through $`X \mapsto \widetilde{\exp}(X) \cdot K`
+  ({forward}`TauCeti.FiniteCartanMatrixModel.quotientHomeomorph`). The coset $`g \cdot K` goes to
+  $`-X`, where $`X` is the $`\mathfrak{p}_H`-coordinate of $`g^{-1}`; it is the unique $`X` with
+  $`g \in \widetilde{\exp}(X) \cdot K`, because $`\widetilde{\exp}(-X) = (\widetilde{\exp}(X))^{-1}`
+  ({name}`TauCeti.FiniteCartanMatrixModel.coverExp_neg`). In particular $`G / K` is contractible
+  ({forward}`TauCeti.FiniteCartanMatrixModel.contractibleSpace_quotient`), hence path connected and
+  simply connected.
+* *$`K` meets every component of $`G`.* The inclusion $`K \to G` induces a bijection on connected
+  components
+  ({forward}`TauCeti.FiniteCartanMatrixModel.connectedComponentsMap_subtypeVal_bijective`):
+  $`g = k \cdot \widetilde{\exp}(X)` is joined to $`k` by the connected set
+  $`k \cdot \widetilde{\exp}(\mathfrak{p}_H)`, and the Cartan projection $`g \mapsto k` is a
+  continuous retraction of $`G` onto $`K`.
 
-For `G = GL(N, ℝ)` these are the classical statements that `GL(N, ℝ) ⧸ O(N)` is homeomorphic to
-the space of symmetric matrices and that `O(N)` meets both components of `GL(N, ℝ)`.
+For $`G = \operatorname{GL}(N, \mathbb{R})` these are the classical statements that
+$`\operatorname{GL}(N, \mathbb{R}) / O(N)` is homeomorphic to the space of symmetric matrices and
+that $`O(N)` meets both components of $`\operatorname{GL}(N, \mathbb{R})`.
 
 ## References
 
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
-  140, Birkhäuser, 2002, Chapter VI, Section 2 (Theorem 6.31: `G ⧸ K` is diffeomorphic to `𝔭` and
-  `K` meets every component of `G`).
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, vol. 1,
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
+  140, Birkhäuser, 2002, Chapter VI, Section 2 (Theorem 6.31: $`G / K` is diffeomorphic to
+  $`\mathfrak{p}` and $`K` meets every component of $`G`).
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, vol. 1,
   second edition, Cambridge University Press, 2023, §3.2, Proposition 3.26.
 -/
 
@@ -53,8 +62,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] (M : FiniteCartanMatrixModel
 
 variable [IsTopologicalGroup G]
 
-/-- The map `G → 𝔭_H`, `g ↦ -X` for `X` the `𝔭_H`-coordinate of `g⁻¹`, which is constant on the
-left cosets of `K`. -/
+/-- The map $`G \to \mathfrak{p}_H`, $`g \mapsto -X` for $`X` the $`\mathfrak{p}_H`-coordinate of
+$`g^{-1}`, which is constant on the left cosets of $`K`. -/
 private def cosetCoord (g : G) : M.H.hermitianLieSubmodule :=
   -(M.cartanHomeomorph.symm g⁻¹).2
 
@@ -69,7 +78,7 @@ private theorem cosetCoord_mul (g : G) (k : M.compactSubgroup) :
     M.cosetCoord (g * k) = M.cosetCoord g := by
   rw [cosetCoord, cosetCoord, mul_inv_rev, ← Subgroup.coe_inv, cartanHomeomorph_symm_mul]
 
-/-- Every `g ∈ G` lies in the coset `exp~ X • K` of its coordinate `X`. -/
+/-- Every $`g \in G` lies in the coset $`\widetilde{\exp}(X) \cdot K` of its coordinate $`X`. -/
 private theorem coverExp_cosetCoord_mk (g : G) :
     (QuotientGroup.mk (M.coverExp (M.cosetCoord g)) : G ⧸ M.compactSubgroup) = g := by
   set p := M.cartanHomeomorph.symm g⁻¹
@@ -80,8 +89,8 @@ private theorem coverExp_cosetCoord_mk (g : G) :
     rw [hc, coverExp_neg, ← inv_inj, inv_inv, mul_inv_rev, hg, inv_mul_cancel_left]
   rw [he, QuotientGroup.mk_mul_of_mem _ p.1.property]
 
-/-- **The symmetric space `G ⧸ K` of a model is homeomorphic to `𝔭_H`**: `X ∈ 𝔭_H` corresponds to
-the coset `exp~ X • K`. -/
+/-- *The symmetric space $`G / K` of a model is homeomorphic to $`\mathfrak{p}_H`*:
+$`X \in \mathfrak{p}_H` corresponds to the coset $`\widetilde{\exp}(X) \cdot K`. -/
 def quotientHomeomorph : G ⧸ M.compactSubgroup ≃ₜ M.H.hermitianLieSubmodule where
   toFun := Quotient.lift M.cosetCoord fun a b hab ↦ by
     obtain ⟨k, rfl⟩ : ∃ k : M.compactSubgroup, b = a * k :=
@@ -95,23 +104,24 @@ def quotientHomeomorph : G ⧸ M.compactSubgroup ≃ₜ M.H.hermitianLieSubmodul
   continuous_toFun := M.continuous_cosetCoord.quotient_lift _
   continuous_invFun := continuous_quot_mk.comp M.continuous_coverExp
 
-/-- The point of `𝔭_H` of the coset `g • K` is `-X`, for `X` the `𝔭_H`-coordinate of `g⁻¹`. -/
+/-- The point of $`\mathfrak{p}_H` of the coset $`g \cdot K` is $`-X`, for $`X` the
+$`\mathfrak{p}_H`-coordinate of $`g^{-1}`. -/
 theorem quotientHomeomorph_mk (g : G) :
     M.quotientHomeomorph (QuotientGroup.mk g) = -(M.cartanHomeomorph.symm g⁻¹).2 :=
   (rfl)
 
-/-- The coset corresponding to `X ∈ 𝔭_H` is `exp~ X • K`. -/
+/-- The coset corresponding to $`X \in \mathfrak{p}_H` is $`\widetilde{\exp}(X) \cdot K`. -/
 @[simp]
 theorem quotientHomeomorph_symm_apply (X : M.H.hermitianLieSubmodule) :
     M.quotientHomeomorph.symm X = QuotientGroup.mk (M.coverExp X) :=
   (rfl)
 
-/-- **The symmetric space `G ⧸ K` of a model is contractible**, being homeomorphic to the real
-vector space `𝔭_H`; in particular it is path connected and simply connected. -/
+/-- *The symmetric space $`G / K` of a model is contractible*, being homeomorphic to the real
+vector space $`\mathfrak{p}_H`; in particular it is path connected and simply connected. -/
 theorem contractibleSpace_quotient : ContractibleSpace (G ⧸ M.compactSubgroup) :=
   M.quotientHomeomorph.contractibleSpace
 
-/-- **`K` meets every connected component of `G`**, and the inclusion `K → G` induces a
+/-- *$`K` meets every connected component of {lean}`G`*, and the inclusion $`K \to G` induces a
 bijection on connected components. -/
 theorem connectedComponentsMap_subtypeVal_bijective :
     Function.Bijective

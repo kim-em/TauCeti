@@ -13,67 +13,82 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.OpNo
 import TauCeti.Analysis.InnerProductSpace.Trace.Free
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nuclear-norm trace duality, orthogonal additivity, and low-rank decomposition
 
-For linear maps `A, B : E →ₗ[𝕜] F` between finite-dimensional inner product spaces over `𝕜 = ℝ` or
-`ℂ`, the Hilbert–Schmidt trace pairing `tr (A† B)` places the operator norm `‖·‖` and the nuclear
-seminorm `‖·‖₁` in exact duality:
+For linear maps $`A, B \colon E \to F` ($`\mathbb{k}`-linear) between finite-dimensional inner
+product spaces over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the Hilbert–Schmidt trace pairing
+$`\operatorname{tr}(A^\dagger B)` places the operator norm $`\|\cdot\|` and the nuclear seminorm
+$`\|\cdot\|_1` in exact duality:
 
-* **Trace duality**: `‖tr (A† B)‖ ≤ ‖A‖ ‖B‖₁` and `‖tr (A† B)‖ ≤ ‖A‖₁ ‖B‖`.
-* **Variational characterizations**: the dual-norm bounds are attained, giving
-  `‖B‖₁ = ⨆_{‖U‖ ≤ 1} ‖tr (U† B)‖` (attained by a contraction `U` whose range and adjoint
-  range lie inside those of `B`) and `‖A‖ = ⨆_{‖B‖₁ ≤ 1} ‖tr (A† B)‖` (attained by some `B`
-  with `‖B‖₁ ≤ 1`).
-* **Dual norm**: a continuous linear functional `Z ↦ tr (G† Z)` on `E →L[𝕜] F`, with its
-  operator norm, has norm `‖G‖₁`.
-* **Orthogonal additivity**: when `A† B = 0` and `A B† = 0` (orthogonal column and row spaces),
-  the polar partial isometries `U_A`, `U_B` inherit the same two-sided orthogonality, so
-  `‖U_A + U_B‖ = max ‖U_A‖ ‖U_B‖ ≤ 1` by
-  `TauCeti.UnitarilyInvariantSeminorm.opNorm_add_eq_max_of_twoSidedOrthogonal` and trace duality
-  yields `‖A + B‖₁ = ‖A‖₁ + ‖B‖₁`.
-* **Low-rank tangent–normal decomposition**: for any subspaces `W ≤ F` and `K ≤ E`, decomposing
-  `Δ = Δ₁ + Δ₂` with normal part `Δ₂ = P_W Δ P_K` and tangent part `Δ₁ = Δ - Δ₂` gives
-  `rank Δ₁ ≤ dim Wᗮ + dim Kᗮ`, trace orthogonality `tr (Δ₁† Δ₂) = 0`, and therefore
-  `‖Δ₁‖_F ≤ ‖Δ‖_F` and `‖Δ₁‖₁ ≤ √(dim Wᗮ + dim Kᗮ) ‖Δ‖_F`. Taking `W = (range Θ)ᗮ` and `K = ker Θ`
-  gives `Δ₂ = Θ.normalPart Δ`, which is two-sided orthogonal to `Θ`, yielding Wainwright's
-  nuclear-norm decomposability inequality `‖Θ‖₁ + ‖Δ₂‖₁ - ‖Δ₁‖₁ ≤ ‖Θ + Δ‖₁` together with
-  `rank Δ₁ ≤ 2 rank Θ` and `‖Δ₁‖₁ ≤ √(2 rank Θ) ‖Δ‖_F`.
+* *Trace duality*: $`\|\operatorname{tr}(A^\dagger B)\| \le \|A\| \|B\|_1` and
+  $`\|\operatorname{tr}(A^\dagger B)\| \le \|A\|_1 \|B\|`.
+* *Variational characterizations*: the dual-norm bounds are attained, giving
+  $`\|B\|_1 = \sup_{\|U\| \le 1} \|\operatorname{tr}(U^\dagger B)\|` (attained by a contraction $`U`
+  whose range and adjoint range lie inside those of $`B`) and
+  $`\|A\| = \sup_{\|B\|_1 \le 1} \|\operatorname{tr}(A^\dagger B)\|` (attained by some $`B` with
+  $`\|B\|_1 \le 1`).
+* *Dual norm*: a continuous linear functional $`Z \mapsto \operatorname{tr}(G^\dagger Z)` on the
+  space of continuous $`\mathbb{k}`-linear maps from $`E` to $`F`, with its operator norm, has norm
+  $`\|G\|_1`.
+* *Orthogonal additivity*: when $`A^\dagger B = 0` and $`A B^\dagger = 0` (orthogonal column and row
+  spaces), the polar partial isometries $`U_A`, $`U_B` inherit the same two-sided orthogonality, so
+  $`\|U_A + U_B\| = \max \|U_A\| \|U_B\| \le 1` by
+  {name}`TauCeti.UnitarilyInvariantSeminorm.opNorm_add_eq_max_of_twoSidedOrthogonal` and trace
+  duality yields $`\|A + B\|_1 = \|A\|_1 + \|B\|_1`.
+* *Low-rank tangent–normal decomposition*: for any subspaces $`W \le F` and $`K \le E`, decomposing
+  $`\Delta = \Delta_1 + \Delta_2` with normal part $`\Delta_2 = P_W \Delta P_K` and tangent part
+  $`\Delta_1 = \Delta - \Delta_2` gives
+  $`\operatorname{rank} \Delta_1 \le \dim W^\perp + \dim K^\perp`, trace orthogonality
+  $`\operatorname{tr}(\Delta_1^\dagger \Delta_2) = 0`, and therefore
+  $`\|\Delta_1\|_F \le \|\Delta\|_F` and
+  $`\|\Delta_1\|_1 \le \sqrt{\dim W^\perp + \dim K^\perp}\, \|\Delta\|_F`. Taking
+  $`W = (\operatorname{range} \Theta)^\perp` and $`K = \ker \Theta` gives $`\Delta_2` equal to the
+  normal part {name}`LinearMap.normalPart` of $`\Delta` with respect to $`\Theta`, which is
+  two-sided orthogonal to $`\Theta`, yielding Wainwright's nuclear-norm decomposability inequality
+  $`\|\Theta\|_1 + \|\Delta_2\|_1 - \|\Delta_1\|_1 \le \|\Theta + \Delta\|_1` together with
+  $`\operatorname{rank} \Delta_1 \le 2 \operatorname{rank} \Theta` and
+  $`\|\Delta_1\|_1 \le \sqrt{2 \operatorname{rank} \Theta}\, \|\Delta\|_F`.
 
 ## Main declarations
 
-* `TauCeti.UnitarilyInvariantSeminorm.norm_trace_adjoint_comp_le_opNorm_mul_nuclear`,
-  `TauCeti.UnitarilyInvariantSeminorm.norm_trace_adjoint_comp_le_nuclear_mul_opNorm`:
-  trace duality `‖tr (A† B)‖ ≤ ‖A‖ ‖B‖₁` and its symmetric form `‖tr (A† B)‖ ≤ ‖A‖₁ ‖B‖`.
-* `LinearMap.abs_traceInner_le_opNorm_mul_nuclear`: trace duality `|⟪D, A⟫| ≤ ‖D‖ ‖A‖₁` for the
-  real trace pairing.
-* `TauCeti.UnitarilyInvariantSeminorm.exists_opNorm_le_one_trace_adjoint_comp_eq_nuclear`,
-  `TauCeti.UnitarilyInvariantSeminorm.nuclear_eq_iSup_norm_trace_adjoint_comp`:
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.norm_trace_adjoint_comp_le_opNorm_mul_nuclear`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.norm_trace_adjoint_comp_le_nuclear_mul_opNorm`: trace
+  duality $`\|\operatorname{tr}(A^\dagger B)\| \le \|A\| \|B\|_1` and its symmetric form
+  $`\|\operatorname{tr}(A^\dagger B)\| \le \|A\|_1 \|B\|`.
+* {forward}`LinearMap.abs_traceInner_le_opNorm_mul_nuclear`: trace duality
+  $`|\langle D, A \rangle| \le \|D\| \|A\|_1` for the real trace pairing.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.exists_opNorm_le_one_trace_adjoint_comp_eq_nuclear`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear_eq_iSup_norm_trace_adjoint_comp`:
   attainment and variational formula for the nuclear seminorm.
-* `TauCeti.UnitarilyInvariantSeminorm.norm_eq_nuclear_of_forall_apply_eq_trace_adjoint_comp`:
-  the functional `Z ↦ tr (G† Z)` on `E →L[𝕜] F` has norm `‖G‖₁`, so the nuclear seminorm is the
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.norm_eq_nuclear_of_forall_apply_eq_trace_adjoint_comp`:
+  the functional $`Z \mapsto \operatorname{tr}(G^\dagger Z)` on the space of continuous
+  $`\mathbb{k}`-linear maps from $`E` to $`F` has norm $`\|G\|_1`, so the nuclear seminorm is the
   dual norm of the operator norm.
-* `TauCeti.UnitarilyInvariantSeminorm.nuclear_rankOne`: `‖u ⊗ v‖₁ = ‖u‖ ‖v‖`.
-* `TauCeti.UnitarilyInvariantSeminorm.exists_nuclear_le_one_trace_adjoint_comp_eq_opNorm`,
-  `TauCeti.UnitarilyInvariantSeminorm.opNorm_eq_iSup_norm_trace_adjoint_comp`:
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear_rankOne`: $`\|u \otimes v\|_1 = \|u\| \|v\|`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.exists_nuclear_le_one_trace_adjoint_comp_eq_opNorm`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.opNorm_eq_iSup_norm_trace_adjoint_comp`:
   attainment and variational formula for the operator norm.
-* `TauCeti.UnitarilyInvariantSeminorm.nuclear_add_of_twoSidedOrthogonal`:
-  `‖A + B‖₁ = ‖A‖₁ + ‖B‖₁` whenever `A† B = 0` and `A B† = 0`.
-* `TauCeti.UnitarilyInvariantSeminorm.nuclear_add_sub_le_nuclear_add_of_twoSidedOrthogonal`,
-  `TauCeti.UnitarilyInvariantSeminorm.nuclear_sub_starProjection_comp_le`,
-  `TauCeti.UnitarilyInvariantSeminorm.nuclear_sub_normalPart_le`,
-  `TauCeti.UnitarilyInvariantSeminorm.nuclear_add_normalPart_sub_le_nuclear_add`:
-  explicit decomposability and tangent-part nuclear bounds.
-* `TauCeti.UnitarilyInvariantSeminorm.exists_lowRank_decomposition`:
-  Wainwright's low-rank decomposition for maps of rank at most `r`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear_add_of_twoSidedOrthogonal`:
+  $`\|A + B\|_1 = \|A\|_1 + \|B\|_1` whenever $`A^\dagger B = 0` and $`A B^\dagger = 0`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear_add_sub_le_nuclear_add_of_twoSidedOrthogonal`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear_sub_starProjection_comp_le`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear_sub_normalPart_le`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear_add_normalPart_sub_le_nuclear_add`: explicit
+  decomposability and tangent-part nuclear bounds.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.exists_lowRank_decomposition`:
+  Wainwright's low-rank decomposition for maps of rank at most $`r`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Section 7.4.
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
   University Press, 2019, Section 10.2.1.
 -/
 
@@ -101,7 +116,7 @@ theorem _root_.LinearMap.re_trace_operatorAbs (A : E →ₗ[𝕜] F) :
     orthonormal_iff_ite.mp A.rightSingularBasis.orthonormal i i]
   simp
 
-/-- The trace of the modulus is the nuclear seminorm: `tr |A| = ‖A‖₁`. -/
+/-- The trace of the modulus is the nuclear seminorm: $`\operatorname{tr} |A| = \|A\|_1`. -/
 @[simp]
 theorem _root_.LinearMap.trace_operatorAbs (A : E →ₗ[𝕜] F) :
     LinearMap.trace 𝕜 E A.operatorAbs = (nuclear 𝕜 E F A : 𝕜) := by
@@ -109,7 +124,7 @@ theorem _root_.LinearMap.trace_operatorAbs (A : E →ₗ[𝕜] F) :
     rw [← LinearMap.trace_adjoint, A.isSymmetric_operatorAbs.adjoint_eq]
   rw [← RCLike.conj_eq_iff_re.mp hreal, A.re_trace_operatorAbs]
 
-/-- **Trace duality**: `‖tr (A† B)‖ ≤ ‖A‖ ‖B‖₁`. -/
+/-- *Trace duality*: $`\|\operatorname{tr}(A^\dagger B)\| \le \|A\| \|B\|_1`. -/
 theorem norm_trace_adjoint_comp_le_opNorm_mul_nuclear (A B : E →ₗ[𝕜] F) :
     ‖LinearMap.trace 𝕜 E (LinearMap.adjoint A ∘ₗ B)‖ ≤ opNorm 𝕜 E F A * nuclear 𝕜 E F B := by
   rw [LinearMap.trace_adjoint_comp_eq_sum_singularValues_mul_inner A B, nuclear_apply,
@@ -129,7 +144,7 @@ theorem norm_trace_adjoint_comp_le_opNorm_mul_nuclear (A B : E →ₗ[𝕜] F) :
           (LinearMap.toContinuousLinearMap A).le_opNorm (B.rightSingularBasis i)
     _ = opNorm 𝕜 E F A * B.singularValues i := by ring
 
-/-- **Trace duality (symmetric form)**: `‖tr (A† B)‖ ≤ ‖A‖₁ ‖B‖`. -/
+/-- *Trace duality (symmetric form)*: $`\|\operatorname{tr}(A^\dagger B)\| \le \|A\|_1 \|B\|`. -/
 theorem norm_trace_adjoint_comp_le_nuclear_mul_opNorm (A B : E →ₗ[𝕜] F) :
     ‖LinearMap.trace 𝕜 E (LinearMap.adjoint A ∘ₗ B)‖ ≤ nuclear 𝕜 E F A * opNorm 𝕜 E F B := by
   have hconj : LinearMap.trace 𝕜 E (LinearMap.adjoint A ∘ₗ B) =
@@ -139,7 +154,7 @@ theorem norm_trace_adjoint_comp_le_nuclear_mul_opNorm (A B : E →ₗ[𝕜] F) :
   exact norm_trace_adjoint_comp_le_opNorm_mul_nuclear B A
 
 /-- The trace pairing of the map with its canonical polar factor is the nuclear seminorm:
-`tr (A† U_A) = ‖A‖₁`. -/
+$`\operatorname{tr}(A^\dagger U_A) = \|A\|_1`. -/
 @[simp]
 theorem _root_.LinearMap.trace_adjoint_comp_polarFactor (A : E →ₗ[𝕜] F) :
     LinearMap.trace 𝕜 E (LinearMap.adjoint A ∘ₗ A.polarFactor) = (nuclear 𝕜 E F A : 𝕜) := by
@@ -147,27 +162,29 @@ theorem _root_.LinearMap.trace_adjoint_comp_polarFactor (A : E →ₗ[𝕜] F) :
     ← LinearMap.trace_adjoint, LinearMap.adjoint_comp, LinearMap.adjoint_adjoint]
 
 /-- The real trace pairing of the map with its canonical polar factor is the nuclear seminorm:
-`⟪A, U_A⟫ = ‖A‖₁`. -/
+$`\langle A, U_A \rangle = \|A\|_1`. -/
 @[simp]
 theorem _root_.LinearMap.traceInner_polarFactor (A : E →ₗ[𝕜] F) :
     LinearMap.traceInner A A.polarFactor = nuclear 𝕜 E F A := by
   rw [LinearMap.traceInner_def, A.trace_adjoint_comp_polarFactor, RCLike.ofReal_re]
 
 /-- The real trace pairing of the canonical polar factor with the map is the nuclear seminorm:
-`⟪U_A, A⟫ = ‖A‖₁`. -/
+$`\langle U_A, A \rangle = \|A\|_1`. -/
 @[simp]
 theorem _root_.LinearMap.traceInner_polarFactor_left (A : E →ₗ[𝕜] F) :
     LinearMap.traceInner A.polarFactor A = nuclear 𝕜 E F A := by
   rw [LinearMap.traceInner_comm, A.traceInner_polarFactor]
 
-/-- **Trace duality for the real trace pairing**: `|⟪D, A⟫| ≤ ‖D‖ ‖A‖₁`. -/
+/-- *Trace duality for the real trace pairing*: $`|\langle D, A \rangle| \le \|D\| \|A\|_1`. -/
 theorem _root_.LinearMap.abs_traceInner_le_opNorm_mul_nuclear (D A : E →ₗ[𝕜] F) :
     |LinearMap.traceInner D A| ≤ opNorm 𝕜 E F D * nuclear 𝕜 E F A := by
   rw [LinearMap.traceInner_def]
   exact (RCLike.abs_re_le_norm _).trans (norm_trace_adjoint_comp_le_opNorm_mul_nuclear D A)
 
-/-- **Attainment of trace duality for the nuclear seminorm**: every map `B` admits a contraction
-`U` (`‖U‖ ≤ 1`) with `range U ≤ range B`, `range U† ≤ range B†`, and `tr (U† B) = ‖B‖₁`. -/
+/-- *Attainment of trace duality for the nuclear seminorm*: every map {lean}`B` admits a contraction
+$`U` ($`\|U\| \le 1`) with $`\operatorname{range} U \le \operatorname{range} B`,
+$`\operatorname{range} U^\dagger \le \operatorname{range} B^\dagger`, and
+$`\operatorname{tr}(U^\dagger B) = \|B\|_1`. -/
 theorem exists_opNorm_le_one_trace_adjoint_comp_eq_nuclear (B : E →ₗ[𝕜] F) :
     ∃ U : E →ₗ[𝕜] F,
       opNorm 𝕜 E F U ≤ 1 ∧
@@ -177,8 +194,8 @@ theorem exists_opNorm_le_one_trace_adjoint_comp_eq_nuclear (B : E →ₗ[𝕜] F
   ⟨B.polarFactor, B.opNorm_polarFactor_le_one, B.range_polarFactor.le,
     B.range_adjoint_polarFactor.le, by rw [B.adjoint_polarFactor_comp, B.trace_operatorAbs]⟩
 
-/-- **Variational characterization of the nuclear seminorm**:
-`‖B‖₁ = ⨆_{‖U‖ ≤ 1} ‖tr (U† B)‖`. -/
+/-- *Variational characterization of the nuclear seminorm*:
+$`\|B\|_1 = \sup_{\|U\| \le 1} \|\operatorname{tr}(U^\dagger B)\|`. -/
 theorem nuclear_eq_iSup_norm_trace_adjoint_comp (B : E →ₗ[𝕜] F) :
     nuclear 𝕜 E F B =
       ⨆ U : {U : E →ₗ[𝕜] F // opNorm 𝕜 E F U ≤ 1},
@@ -197,10 +214,11 @@ theorem nuclear_eq_iSup_norm_trace_adjoint_comp (B : E →ₗ[𝕜] F) :
   refine ⟨⟨U, hU_norm⟩, ?_⟩
   rwa [hU_tr, RCLike.norm_ofReal, abs_of_nonneg (apply_nonneg _ _)]
 
-/-- **The nuclear seminorm is the dual norm of the operator norm**: a continuous linear functional
-`φ` on `E →L[𝕜] F` represented in the trace pairing by `G`, that is `φ Z = tr (G† Z)` for every
-`Z`, has norm `‖G‖₁`. In particular this computes the dual norm `‖fderiv 𝕜 f W‖` of the
-derivative of a function `f` on `E →L[𝕜] F` with operator norm, from its trace-pairing gradient. -/
+/-- *The nuclear seminorm is the dual norm of the operator norm*: a continuous linear functional
+{lean}`φ` on {lean}`E →L[𝕜] F` represented in the trace pairing by {lean}`G`, that is
+$`\varphi(Z) = \operatorname{tr}(G^\dagger Z)` for every $`Z`, has norm $`\|G\|_1`. In particular
+this computes the dual norm $`\|\operatorname{fderiv}(\mathbb{k}, f, W)\|` of the derivative of a
+function $`f` on {lean}`E →L[𝕜] F` with operator norm, from its trace-pairing gradient. -/
 theorem norm_eq_nuclear_of_forall_apply_eq_trace_adjoint_comp {φ : (E →L[𝕜] F) →L[𝕜] 𝕜}
     {G : E →ₗ[𝕜] F}
     (hφ : ∀ Z : E →L[𝕜] F, φ Z = LinearMap.trace 𝕜 E (LinearMap.adjoint G ∘ₗ (Z : E →ₗ[𝕜] F))) :
@@ -220,7 +238,8 @@ theorem norm_eq_nuclear_of_forall_apply_eq_trace_adjoint_comp {φ : (E →L[𝕜
         exact G.opNorm_polarFactor_le_one
       _ = ‖φ‖ := mul_one _
 
-/-- The nuclear seminorm of a rank-one map `x ↦ ⟪v, x⟫ u` is `‖u‖ * ‖v‖`. -/
+/-- The nuclear seminorm of a rank-one map $`x \mapsto \langle v, x \rangle u` is
+$`\|u\| \cdot \|v\|`. -/
 @[simp]
 theorem nuclear_rankOne (u : F) (v : E) :
     nuclear 𝕜 E F (InnerProductSpace.rankOne 𝕜 u v).toLinearMap = ‖u‖ * ‖v‖ := by
@@ -235,8 +254,8 @@ theorem nuclear_rankOne (u : F) (v : E) :
     LinearMap.toContinuousLinearMap_coe,
     InnerProductSpace.norm_rankOne]
 
-/-- **Attainment of trace duality for the operator norm**: every map `A` admits a map `B` with
-`‖B‖₁ ≤ 1` and `tr (A† B) = ‖A‖`. -/
+/-- *Attainment of trace duality for the operator norm*: every map {lean}`A` admits a map $`B` with
+$`\|B\|_1 \le 1` and $`\operatorname{tr}(A^\dagger B) = \|A\|`. -/
 theorem exists_nuclear_le_one_trace_adjoint_comp_eq_opNorm (A : E →ₗ[𝕜] F) :
     ∃ B : E →ₗ[𝕜] F, nuclear 𝕜 E F B ≤ 1 ∧
       LinearMap.trace 𝕜 E (LinearMap.adjoint A ∘ₗ B) = (opNorm 𝕜 E F A : 𝕜) := by
@@ -263,8 +282,8 @@ theorem exists_nuclear_le_one_trace_adjoint_comp_eq_opNorm (A : E →ₗ[𝕜] F
         inner_smul_right, orthonormal_iff_ite.mp A.rightSingularBasis.orthonormal i₀ i₀, ↓reduceIte,
         mul_one, opNorm_apply, A.norm_toContinuousLinearMap_eq_singularValues_zero, i₀]
 
-/-- **Variational characterization of the operator norm**:
-`‖A‖ = ⨆_{‖B‖₁ ≤ 1} ‖tr (A† B)‖`. -/
+/-- *Variational characterization of the operator norm*:
+$`\|A\| = \sup_{\|B\|_1 \le 1} \|\operatorname{tr}(A^\dagger B)\|`. -/
 theorem opNorm_eq_iSup_norm_trace_adjoint_comp (A : E →ₗ[𝕜] F) :
     opNorm 𝕜 E F A =
       ⨆ B : {B : E →ₗ[𝕜] F // nuclear 𝕜 E F B ≤ 1},
@@ -285,8 +304,8 @@ theorem opNorm_eq_iSup_norm_trace_adjoint_comp (A : E →ₗ[𝕜] F) :
 
 /-! ### Orthogonal additivity of the nuclear seminorm -/
 
-/-- **Orthogonal additivity of the nuclear seminorm**: if `A† B = 0` and `A B† = 0`,
-then `‖A + B‖₁ = ‖A‖₁ + ‖B‖₁`. -/
+/-- *Orthogonal additivity of the nuclear seminorm*: if $`A^\dagger B = 0` and $`A B^\dagger = 0`,
+then $`\|A + B\|_1 = \|A\|_1 + \|B\|_1`. -/
 theorem nuclear_add_of_twoSidedOrthogonal {A B : E →ₗ[𝕜] F}
     (h₁ : LinearMap.adjoint A ∘ₗ B = 0) (h₂ : A ∘ₗ LinearMap.adjoint B = 0) :
     nuclear 𝕜 E F (A + B) = nuclear 𝕜 E F A + nuclear 𝕜 E F B := by
@@ -323,9 +342,10 @@ theorem nuclear_add_of_twoSidedOrthogonal {A B : E →ₗ[𝕜] F}
 
 /-! ### Low-rank tangent–normal decomposition and decomposability -/
 
-/-- **Nuclear-norm decomposability inequality**: whenever `Θ` and `Δ₂` are two-sided orthogonal
-(`Θ† Δ₂ = 0` and `Θ Δ₂† = 0`), any split `Δ = Δ₁ + Δ₂` satisfies
-`‖Θ‖₁ + ‖Δ₂‖₁ - ‖Δ₁‖₁ ≤ ‖Θ + (Δ₁ + Δ₂)‖₁`. -/
+/-- *Nuclear-norm decomposability inequality*: whenever {lean}`Θ` and {lean}`Δ₂` are two-sided
+orthogonal ($`\Theta^\dagger \Delta_2 = 0` and $`\Theta \Delta_2^\dagger = 0`), any split
+$`\Delta = \Delta_1 + \Delta_2` satisfies
+$`\|\Theta\|_1 + \|\Delta_2\|_1 - \|\Delta_1\|_1 \le \|\Theta + (\Delta_1 + \Delta_2)\|_1`. -/
 theorem nuclear_add_sub_le_nuclear_add_of_twoSidedOrthogonal {Θ Δ₁ Δ₂ : E →ₗ[𝕜] F}
     (h₁ : LinearMap.adjoint Θ ∘ₗ Δ₂ = 0) (h₂ : Θ ∘ₗ LinearMap.adjoint Δ₂ = 0) :
     nuclear 𝕜 E F Θ + nuclear 𝕜 E F Δ₂ - nuclear 𝕜 E F Δ₁ ≤
@@ -336,8 +356,8 @@ theorem nuclear_add_sub_le_nuclear_add_of_twoSidedOrthogonal {Θ Δ₁ Δ₂ : E
     rwa [hdiff, map_neg_eq_map] at h
   linarith [nuclear_add_of_twoSidedOrthogonal h₁ h₂]
 
-/-- The nuclear seminorm of the tangent part `Δ - P_W Δ P_K` is bounded by
-`√(dim Wᗮ + dim Kᗮ) ‖Δ‖_F`. -/
+/-- The nuclear seminorm of the tangent part $`\Delta - P_W \Delta P_K` is bounded by
+$`\sqrt{\dim W^\perp + \dim K^\perp}\, \|\Delta\|_F`. -/
 theorem nuclear_sub_starProjection_comp_le (W : Submodule 𝕜 F) (K : Submodule 𝕜 E)
     (Δ : E →ₗ[𝕜] F) :
     nuclear 𝕜 E F (Δ - W.starProjection.toLinearMap ∘ₗ Δ ∘ₗ K.starProjection.toLinearMap) ≤
@@ -353,8 +373,9 @@ theorem nuclear_sub_starProjection_comp_le (W : Submodule 𝕜 F) (K : Submodule
         mul_le_mul (Real.sqrt_le_sqrt (by exact_mod_cast hrank))
           (frobenius_sub_starProjection_comp_le W K Δ) (apply_nonneg _ _) (Real.sqrt_nonneg _)
 
-/-- For a target map `Θ`, the canonical tangent part `Δ - Θ.normalPart Δ` satisfies
-`‖Δ - Θ.normalPart Δ‖₁ ≤ √(2 rank Θ) ‖Δ‖_F`. -/
+/-- For a target map {lean}`Θ`, the canonical tangent part {lean}`Δ - Θ.normalPart Δ` satisfies
+$`\|\Delta - P\|_1 \le \sqrt{2 \operatorname{rank} \Theta}\, \|\Delta\|_F` with $`P` =
+{lean}`Θ.normalPart Δ`. -/
 theorem nuclear_sub_normalPart_le (Θ Δ : E →ₗ[𝕜] F) :
     nuclear 𝕜 E F (Δ - Θ.normalPart Δ) ≤
       √(2 * (finrank 𝕜 (LinearMap.range Θ) : ℝ)) * frobenius 𝕜 E F Δ := by
@@ -367,8 +388,9 @@ theorem nuclear_sub_normalPart_le (Θ Δ : E →ₗ[𝕜] F) :
           (Real.sqrt_le_sqrt (by exact_mod_cast Θ.finrank_range_sub_normalPart_le Δ))
           (frobenius_sub_normalPart_le Θ Δ) (apply_nonneg _ _) (Real.sqrt_nonneg _)
 
-/-- **Explicit nuclear-norm decomposability** for the canonical tangent–normal split around `Θ`:
-`‖Θ‖₁ + ‖Θ.normalPart Δ‖₁ - ‖Δ - Θ.normalPart Δ‖₁ ≤ ‖Θ + Δ‖₁`. -/
+/-- *Explicit nuclear-norm decomposability* for the canonical tangent–normal split around {lean}`Θ`:
+$`\|\Theta\|_1 + \|P\|_1 - \|\Delta - P\|_1 \le \|\Theta + \Delta\|_1` with $`P` =
+{lean}`Θ.normalPart Δ`. -/
 theorem nuclear_add_normalPart_sub_le_nuclear_add (Θ Δ : E →ₗ[𝕜] F) :
     nuclear 𝕜 E F Θ + nuclear 𝕜 E F (Θ.normalPart Δ) - nuclear 𝕜 E F (Δ - Θ.normalPart Δ) ≤
       nuclear 𝕜 E F (Θ + Δ) := by
@@ -378,11 +400,13 @@ theorem nuclear_add_normalPart_sub_le_nuclear_add (Θ Δ : E →ₗ[𝕜] F) :
       (LinearMap.adjoint_comp_normalPart_eq_zero Θ Δ)
       (LinearMap.comp_adjoint_normalPart_eq_zero Θ Δ)
 
-/-- **Wainwright's low-rank tangent–normal decomposition**: if `rank Θ ≤ r`, then every
-perturbation `Δ` splits as `Δ = Δ₁ + Δ₂` where `Δ₁` has rank at most `2 r`, `Δ₂` is two-sided
-orthogonal to `Θ` (`Θ† Δ₂ = 0` and `Θ Δ₂† = 0`), `Δ₁` and `Δ₂` are trace-orthogonal
-(`tr (Δ₁† Δ₂) = 0`), the nuclear seminorm is decomposable
-(`‖Θ‖₁ + ‖Δ₂‖₁ - ‖Δ₁‖₁ ≤ ‖Θ + Δ‖₁`), and `‖Δ₁‖₁ ≤ √(2 r) ‖Δ‖_F`. -/
+/-- *Wainwright's low-rank tangent–normal decomposition*: if $`\operatorname{rank} \Theta \le r`,
+then every perturbation {lean}`Δ` splits as $`\Delta = \Delta_1 + \Delta_2` where $`\Delta_1` has
+rank at most $`2 r`, $`\Delta_2` is two-sided orthogonal to {lean}`Θ`
+($`\Theta^\dagger \Delta_2 = 0` and $`\Theta \Delta_2^\dagger = 0`), $`\Delta_1` and $`\Delta_2` are
+trace-orthogonal ($`\operatorname{tr}(\Delta_1^\dagger \Delta_2) = 0`), the nuclear seminorm is
+decomposable ($`\|\Theta\|_1 + \|\Delta_2\|_1 - \|\Delta_1\|_1 \le \|\Theta + \Delta\|_1`), and
+$`\|\Delta_1\|_1 \le \sqrt{2 r}\, \|\Delta\|_F`. -/
 theorem exists_lowRank_decomposition {r : ℕ} {Θ : E →ₗ[𝕜] F}
     (hΘ : finrank 𝕜 (LinearMap.range Θ) ≤ r) (Δ : E →ₗ[𝕜] F) :
     ∃ Δ₁ Δ₂ : E →ₗ[𝕜] F,

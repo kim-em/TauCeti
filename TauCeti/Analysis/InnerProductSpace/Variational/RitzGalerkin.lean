@@ -6,48 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Variational.CourantFischer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ritz–Galerkin approximation of the eigenvalues of a compact form pair
 
-Let `P` be a compact form pair over `𝕜 = ℝ` or `ℂ`: a compact injective inclusion `j : V → H` of
-dense range and a bounded Hermitian form `a` on `V` with energy `q(u) = re a(u, u)`. Let
-`j u₀, j u₁, …` be a Hilbert basis of `H` formed by variational eigenvectors,
-`a(uₖ, v) = λₖ ⟪j uₖ, j v⟫`, with `λ₀ ≤ λ₁ ≤ ⋯`. The **Rayleigh–Ritz method** approximates `λₙ` by
-the min–max value `TauCeti.CompactFormPair.rayleighMinMax L n` of a subspace `L` of `V`, typically
-finite dimensional (a finite element or spectral trial space): the `n`-th **Ritz value** of `L`.
-This file proves that the Ritz values converge to the eigenvalues as the trial spaces exhaust `V`.
+Let $`P` be a compact form pair over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`: a compact
+injective inclusion $`j : V \to H` of dense range and a bounded Hermitian form $`a` on $`V` with
+energy $`q(u) = \operatorname{re} a(u, u)`. Let $`j u_0, j u_1, \ldots` be a Hilbert basis of $`H`
+formed by variational eigenvectors, $`a(u_k, v) = \lambda_k \langle j u_k, j v \rangle`, with
+$`\lambda_0 \le \lambda_1 \le \cdots`. The *Rayleigh–Ritz method* approximates $`\lambda_n` by the
+min–max value {name}`TauCeti.CompactFormPair.rayleighMinMax` $`(L, n)` of a subspace $`L` of $`V`,
+typically finite dimensional (a finite element or spectral trial space): the $`n`-th *Ritz value* of
+$`L`. This file proves that the Ritz values converge to the eigenvalues as the trial spaces exhaust
+$`V`.
 
-* For every `L` with an `(n + 1)`-dimensional subspace, `λₙ ≤ rayleighMinMax L n`
-  (`TauCeti.CompactFormPair.eigenvalue_le_rayleighMinMax`): Ritz values are upper bounds.
-* If `L` contains `u₀, …, uₙ`, the bound is an equality
-  (`TauCeti.CompactFormPair.eigenvalue_eq_rayleighMinMax_of_forall_mem`).
-* A strict Rayleigh bound `q(v) < C ‖j v‖²` on the nonzero combinations of a finite family is
+* For every $`L` with an $`(n + 1)`-dimensional subspace,
+  $`\lambda_n \le \operatorname{rayleighMinMax}(L, n)`
+  ({forward}`TauCeti.CompactFormPair.eigenvalue_le_rayleighMinMax`): Ritz values are upper bounds.
+* If $`L` contains $`u_0, \ldots, u_n`, the bound is an equality
+  ({forward}`TauCeti.CompactFormPair.eigenvalue_eq_rayleighMinMax_of_forall_mem`).
+* A strict Rayleigh bound $`q(v) < C \|j v\|^2` on the nonzero combinations of a finite family is
   preserved under small perturbations of the family
-  (`TauCeti.CompactFormPair.eventually_forall_energy_sum_lt`), and any such family of `n + 1`
-  vectors in `L` bounds the min–max value of `L` by `C`
-  (`TauCeti.CompactFormPair.rayleighMinMax_le_of_forall_energy_sum_lt`).
-* **Convergence** (`TauCeti.CompactFormPair.tendsto_rayleighMinMax_of_tendsto_infDist`): if the
-  distance in `V` from each of `u₀, …, uₙ` to `Lₘ` tends to `0`, then
-  `rayleighMinMax Lₘ n → λₙ`. In particular this holds for a nested family of trial spaces with
-  dense union (`TauCeti.CompactFormPair.tendsto_rayleighMinMax`).
+  ({forward}`TauCeti.CompactFormPair.eventually_forall_energy_sum_lt`), and any such family of
+  $`n + 1` vectors in $`L` bounds the min–max value of $`L` by $`C`
+  ({forward}`TauCeti.CompactFormPair.rayleighMinMax_le_of_forall_energy_sum_lt`).
+* *Convergence* ({forward}`TauCeti.CompactFormPair.tendsto_rayleighMinMax_of_tendsto_infDist`): if
+  the distance in $`V` from each of $`u_0, \ldots, u_n` to $`L_m` tends to $`0`, then
+  $`\operatorname{rayleighMinMax}(L_m, n) \to \lambda_n`. In particular this holds for a nested
+  family of trial spaces with dense union
+  ({forward}`TauCeti.CompactFormPair.tendsto_rayleighMinMax`).
 
-The upper estimate approximates `u₀, …, uₙ` in the norm of `V` by vectors of `Lₘ`: on the span of
-the `uᵢ` the Rayleigh quotient is at most `λₙ`, so it is below `λₙ + ε`, and this strict bound
-survives the approximation by compactness of the unit sphere of coefficients. The lower estimate
-is Courant–Fischer (`TauCeti.CompactFormPair.eigenvalue_eq_rayleighMinMax`) together with the
-monotonicity of the min–max value in the subspace. Neither finite dimensionality of the trial
-spaces nor completeness of `V` is used, and only the first `n + 1` eigenvectors need to be
-approximated.
+The upper estimate approximates $`u_0, \ldots, u_n` in the norm of $`V` by vectors of $`L_m`: on the
+span of the $`u_i` the Rayleigh quotient is at most $`\lambda_n`, so it is below
+$`\lambda_n + \varepsilon`, and this strict bound survives the approximation by compactness of the
+unit sphere of coefficients. The lower estimate is Courant–Fischer
+({name}`TauCeti.CompactFormPair.eigenvalue_eq_rayleighMinMax`) together with the monotonicity of the
+min–max value in the subspace. Neither finite dimensionality of the trial spaces nor completeness of
+$`V` is used, and only the first $`n + 1` eigenvectors need to be approximated.
 
 ## References
 
-* I. Babuška and J. Osborn, *Eigenvalue problems*, in *Handbook of Numerical Analysis*, Vol. II,
+* I. Babuška and J. Osborn, _Eigenvalue problems_, in _Handbook of Numerical Analysis_, Vol. II,
   North-Holland, 1991, pp. 641–787, §8 (the Rayleigh–Ritz method).
-* V. Ivrii, *Partial Differential Equations*, Chapter 13, §13.1, Corollary 1, for the min–max
-  principle behind the lower estimate. As printed it imposes `n` obstacle conditions on an
-  `n`-dimensional subspace, which may leave only `0`; the count used here is `n` conditions on an
-  `(n + 1)`-dimensional subspace.
+* V. Ivrii, _Partial Differential Equations_, Chapter 13, §13.1, Corollary 1, for the min–max
+  principle behind the lower estimate. As printed it imposes $`n` obstacle conditions on an
+  $`n`-dimensional subspace, which may leave only $`0`; the count used here is $`n` conditions on an
+  $`(n + 1)`-dimensional subspace.
 -/
 
 public section
@@ -64,9 +71,9 @@ variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSp
 
 /-! ### Upper bounds from test families -/
 
-/-- A family `w₀, …, wₙ` on whose nontrivial combinations the energy is strictly below
-`C ‖j ·‖²` spans an `(n + 1)`-dimensional submodule: it is linearly independent, since a vanishing
-combination would give `0 < 0`. -/
+/-- A family $`w_0, \ldots, w_n` on whose nontrivial combinations the energy is strictly below
+$`C \|j \cdot\|^2` spans an $`(n + 1)`-dimensional submodule: it is linearly independent, since a
+vanishing combination would give $`0 < 0`. -/
 private theorem finrank_span_eq_of_forall_energy_sum_lt {n : ℕ} {w : Fin (n + 1) → V} {C : ℝ}
     (h : ∀ c : Fin (n + 1) → 𝕜, c ≠ 0 →
       P.energy (∑ i, c i • w i) < C * ‖P.inclusion (∑ i, c i • w i)‖ ^ 2) :
@@ -78,8 +85,9 @@ private theorem finrank_span_eq_of_forall_energy_sum_lt {n : ℕ} {w : Fin (n + 
     simp [hg] at this
   rw [finrank_span_eq_card hli, Fintype.card_fin]
 
-/-- **Upper bound by a test family.** If `w₀, …, wₙ` lie in `L` and `q(v) < C ‖j v‖²` for every
-nontrivial combination `v = ∑ cᵢ wᵢ`, then the min–max value of `L` is at most `C`. -/
+/-- *Upper bound by a test family.* If $`w_0, \ldots, w_n` lie in {lean}`L` and
+$`q(v) < C \|j v\|^2` for every nontrivial combination $`v = \sum c_i w_i`, then the min–max value
+of {lean}`L` is at most {lean}`C`. -/
 theorem rayleighMinMax_le_of_forall_energy_sum_lt {L : Submodule 𝕜 V} {n : ℕ}
     {w : Fin (n + 1) → V} {C : ℝ} (hwL : ∀ i, w i ∈ L)
     (h : ∀ c : Fin (n + 1) → 𝕜, c ≠ 0 →
@@ -92,9 +100,9 @@ theorem rayleighMinMax_le_of_forall_energy_sum_lt {L : Submodule 𝕜 V} {n : �
   · simp
   · exact (h c hc).le
 
-/-- **Stability of a strict Rayleigh bound.** If `q(v) < C ‖j v‖²` for every nontrivial
-combination `v = ∑ cᵢ uᵢ` of a finite family `u`, then the same holds for every family `w` close
-enough to `u` in `V`. -/
+/-- *Stability of a strict Rayleigh bound.* If $`q(v) < C \|j v\|^2` for every nontrivial
+combination $`v = \sum c_i u_i` of a finite family {lean}`u`, then the same holds for every family
+$`w` close enough to {lean}`u` in {lean}`V`. -/
 theorem eventually_forall_energy_sum_lt {ι : Type*} [Fintype ι] {u : ι → V} {C : ℝ}
     (h : ∀ c : ι → 𝕜, c ≠ 0 →
       P.energy (∑ i, c i • u i) < C * ‖P.inclusion (∑ i, c i • u i)‖ ^ 2) :
@@ -132,8 +140,10 @@ theorem eventually_forall_energy_sum_lt {ι : Type*} [Fintype ι] {u : ι → V}
 
 section Eigenvectors
 
-/-- On the span of variational eigenvectors `u₀, …, uₙ` with orthonormal images and eigenvalues
-`λᵢ ≤ λₙ`, every nontrivial combination has Rayleigh quotient strictly below `λₙ + ε`. -/
+/-- On the span of variational eigenvectors $`u_0, \ldots, u_n` with orthonormal images and
+eigenvalues $`\lambda_i \le \lambda_n`, every nontrivial combination has Rayleigh quotient strictly
+below $`\lambda_n + \varepsilon`.
+-/
 private theorem energy_sum_smul_lt {u : ℕ → V} {lam : ℕ → ℝ} {n : ℕ} {ε : ℝ} (hε : 0 < ε)
     (hlam : ∀ i ≤ n, lam i ≤ lam n) (hu : Orthonormal 𝕜 fun k ↦ P.inclusion (u k))
     (heq : ∀ k, u k ∈ P.formEigenspace (lam k)) (c : Fin (n + 1) → 𝕜) (hc : c ≠ 0) :
@@ -150,8 +160,9 @@ private theorem energy_sum_smul_lt {u : ℕ → V} {lam : ℕ → ℝ} {n : ℕ}
   have : 0 < ‖P.inclusion (∑ i, c i • u i)‖ ^ 2 := by positivity
   nlinarith
 
-/-- If `u₀, …, uₙ` are approximated by `Lₘ` along `l`, then eventually `Lₘ` contains a family
-`w₀, …, wₙ` on whose nontrivial combinations the Rayleigh quotient is below `λₙ + ε`. -/
+/-- If $`u_0, \ldots, u_n` are approximated by $`L_m` along {lean}`l`, then eventually $`L_m`
+contains a family $`w_0, \ldots, w_n` on whose nontrivial combinations the Rayleigh quotient is
+below $`\lambda_n + \varepsilon`. -/
 private theorem eventually_exists_forall_mem_energy_sum_lt {α : Type*} {l : Filter α}
     {L : α → Submodule 𝕜 V} {u : ℕ → V} {lam : ℕ → ℝ} {n : ℕ}
     (hlam : ∀ i ≤ n, lam i ≤ lam n) (hu : Orthonormal 𝕜 fun k ↦ P.inclusion (u k))
@@ -170,9 +181,10 @@ private theorem eventually_exists_forall_mem_energy_sum_lt {α : Type*} {l : Fil
 
 variable (b : HilbertBasis ℕ 𝕜 H) {u : ℕ → V} {lam : ℕ → ℝ}
 
-/-- **Ritz values are upper bounds.** Let `j u₀, j u₁, …` be a Hilbert basis of `H` formed by
-variational eigenvectors with nondecreasing eigenvalues `λₖ`. Every submodule `L` of `V` with an
-`(n + 1)`-dimensional submodule has `λₙ ≤ rayleighMinMax L n`. -/
+/-- *Ritz values are upper bounds.* Let $`j u_0, j u_1, \ldots` be a Hilbert basis of {lean}`H`
+formed by variational eigenvectors with nondecreasing eigenvalues $`\lambda_k`. Every submodule
+{lean}`L` of {lean}`V` with an $`(n + 1)`-dimensional submodule has
+$`\lambda_n \le \operatorname{rayleighMinMax}(L, n)`. -/
 theorem eigenvalue_le_rayleighMinMax (hb : ∀ k, P.inclusion (u k) = b k) (hlam : Monotone lam)
     (heq : ∀ k, u k ∈ P.formEigenspace (lam k)) {L : Submodule 𝕜 V} {n : ℕ}
     (hL : ∃ M ≤ L, Module.finrank 𝕜 M = n + 1) :
@@ -180,9 +192,9 @@ theorem eigenvalue_le_rayleighMinMax (hb : ∀ k, P.inclusion (u k) = b k) (hlam
   (eigenvalue_eq_rayleighMinMax b hb hlam heq n).trans_le
     (rayleighMinMax_le_rayleighMinMax_of_le le_top hL)
 
-/-- **Exact Ritz values.** In the setting of
-`TauCeti.CompactFormPair.eigenvalue_le_rayleighMinMax`, a submodule `L` of `V` containing
-`u₀, …, uₙ` has `rayleighMinMax L n = λₙ`. -/
+/-- *Exact Ritz values.* In the setting of
+{name}`TauCeti.CompactFormPair.eigenvalue_le_rayleighMinMax`, a submodule {lean}`L` of {lean}`V`
+containing $`u_0, \ldots, u_n` has $`\operatorname{rayleighMinMax}(L, n) = \lambda_n`. -/
 theorem eigenvalue_eq_rayleighMinMax_of_forall_mem (hb : ∀ k, P.inclusion (u k) = b k)
     (hlam : Monotone lam) (heq : ∀ k, u k ∈ P.formEigenspace (lam k)) {L : Submodule 𝕜 V}
     {n : ℕ} (hL : ∀ i ≤ n, u i ∈ L) :
@@ -195,10 +207,11 @@ theorem eigenvalue_eq_rayleighMinMax_of_forall_mem (hb : ∀ k, P.inclusion (u k
     ((rayleighMinMax_le_iSup hspanL hspan).trans
       (iSup_rayleigh_span_eq (fun _ hi ↦ hlam hi) hu heq).le)
 
-/-- **Convergence of the Ritz values.** Let `j u₀, j u₁, …` be a Hilbert basis of `H` formed by
-variational eigenvectors with nondecreasing eigenvalues `λₖ`, and let `Lₘ` be submodules of `V`
-such that the distance in `V` from each of `u₀, …, uₙ` to `Lₘ` tends to `0` along a filter `l`.
-Then the `n`-th Ritz value `rayleighMinMax Lₘ n` tends to `λₙ` along `l`. -/
+/-- *Convergence of the Ritz values.* Let $`j u_0, j u_1, \ldots` be a Hilbert basis of {lean}`H`
+formed by variational eigenvectors with nondecreasing eigenvalues $`\lambda_k`, and let $`L_m` be
+submodules of {lean}`V` such that the distance in {lean}`V` from each of $`u_0, \ldots, u_n` to
+$`L_m` tends to $`0` along a filter {lean}`l`. Then the {lean}`n`-th Ritz value
+$`\operatorname{rayleighMinMax}(L_m, n)` tends to $`\lambda_n` along {lean}`l`. -/
 theorem tendsto_rayleighMinMax_of_tendsto_infDist {α : Type*} {l : Filter α}
     {L : α → Submodule 𝕜 V} (hb : ∀ k, P.inclusion (u k) = b k) (hlam : Monotone lam)
     (heq : ∀ k, u k ∈ P.formEigenspace (lam k)) {n : ℕ}
@@ -217,10 +230,11 @@ theorem tendsto_rayleighMinMax_of_tendsto_infDist {α : Type*} {l : Filter α}
     filter_upwards [key (half_pos (sub_pos.2 ha))] with m ⟨w, hwL, hw⟩
     exact (rayleighMinMax_le_of_forall_energy_sum_lt hwL hw).trans_lt (by linarith)
 
-/-- **Ritz–Galerkin convergence.** Let `j u₀, j u₁, …` be a Hilbert basis of `H` formed by
-variational eigenvectors with nondecreasing eigenvalues `λₖ`, and let `L₀ ≤ L₁ ≤ ⋯` be submodules
-of `V` whose union is dense in `V`. Then for every `n` the `n`-th Ritz value
-`rayleighMinMax Lₘ n` tends to `λₙ`. -/
+/-- *Ritz–Galerkin convergence.* Let $`j u_0, j u_1, \ldots` be a Hilbert basis of {lean}`H` formed
+by variational eigenvectors with nondecreasing eigenvalues $`\lambda_k`, and let
+$`L_0 \le L_1 \le \cdots` be submodules of {lean}`V` whose union is dense in {lean}`V`. Then for
+every {lean}`n` the {lean}`n`-th Ritz value $`\operatorname{rayleighMinMax}(L_m, n)` tends to
+$`\lambda_n`. -/
 theorem tendsto_rayleighMinMax {α : Type*} [Preorder α] {L : α → Submodule 𝕜 V}
     (hb : ∀ k, P.inclusion (u k) = b k) (hlam : Monotone lam)
     (heq : ∀ k, u k ∈ P.formEigenspace (lam k)) (hmono : Monotone L)

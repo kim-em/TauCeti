@@ -7,35 +7,41 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.KyFan
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ky Fan and nuclear seminorms
 
-For linear maps `A : E →ₗ[𝕜] F` between finite-dimensional inner product spaces, the Ky Fan
-`k`-sum `A.kyFanSum k = σ₀(A) + ⋯ + σₖ₋₁(A)` of the `k` largest singular values is subadditive
-(`LinearMap.kyFanSum_add_le`), absolutely homogeneous (`LinearMap.kyFanSum_smul`) and invariant
-under isometric changes of coordinates. It is therefore a unitarily invariant seminorm, the
-**Ky Fan `k`-seminorm**. The sum of all singular values is the **nuclear seminorm** (the trace
-norm); it is the Ky Fan `k`-seminorm for every `k` at least the rank of `A`.
+For linear maps $`A`, a $`\mathbb{k}`-linear map from $`E` to $`F`, between finite-dimensional inner
+product spaces, the Ky Fan $`k`-sum
+$`\operatorname{kyFanSum}(A, k) = \sigma_0(A) + \cdots + \sigma_{k-1}(A)` of the $`k` largest
+singular values is subadditive ({name}`LinearMap.kyFanSum_add_le`), absolutely homogeneous
+({name}`LinearMap.kyFanSum_smul`) and invariant under isometric changes of coordinates. It is
+therefore a unitarily invariant seminorm, the *Ky Fan $`k`-seminorm*. The sum of all singular values
+is the *nuclear seminorm* (the trace norm); it is the Ky Fan $`k`-seminorm for every $`k` at least
+the rank of $`A`.
 
 These are the seminorms through which Fan dominance
-(`TauCeti.UnitarilyInvariantSeminorm.map_le_of_kyFanSum_le`) is stated: Ky Fan domination is
-domination in every Ky Fan seminorm.
+({name (scope := "TauCeti.Analysis.InnerProductSpace.FanDominance")}`TauCeti.UnitarilyInvariantSeminorm.map_le_of_kyFanSum_le`)
+is stated: Ky Fan domination is domination in every Ky Fan seminorm.
 
 ## Main declarations
 
-* `TauCeti.UnitarilyInvariantSeminorm.kyFan`: the Ky Fan `k`-seminorm `A ↦ A.kyFanSum k`.
-* `TauCeti.UnitarilyInvariantSeminorm.nuclear`: the nuclear seminorm, the sum of all singular
-  values.
-* `TauCeti.UnitarilyInvariantSeminorm.nuclear_apply`: `N₁(A) = ∑ᵢ σᵢ(A)`.
-* `LinearMap.kyFanSum_eq_nuclear`: the Ky Fan sums stabilize at the nuclear seminorm from the
-  rank on.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.kyFan`: the Ky Fan $`k`-seminorm
+  $`A \mapsto \operatorname{kyFanSum}(A, k)`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear`: the nuclear seminorm, the sum of all
+  singular values.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.nuclear_apply`: $`N_1(A) = \sum_i \sigma_i(A)`.
+* {forward}`LinearMap.kyFanSum_eq_nuclear`: the Ky Fan sums stabilize at the nuclear seminorm from
+  the rank on.
 
 ## References
 
 * K. Fan, *Maximum properties and inequalities for the eigenvalues of completely continuous
-  operators*, Proc. Nat. Acad. Sci. U.S.A. **37** (1951), 760–766.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
+  operators*, Proc. Nat. Acad. Sci. U.S.A. *37* (1951), 760–766.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
 -/
 
 public section
@@ -48,8 +54,8 @@ variable (𝕜 E F : Type*) [RCLike 𝕜]
 
 namespace TauCeti.UnitarilyInvariantSeminorm
 
-/-- The **Ky Fan `k`-seminorm** `A ↦ σ₀(A) + ⋯ + σₖ₋₁(A)`, the sum of the `k` largest singular
-values, as a unitarily invariant seminorm. -/
+/-- The *Ky Fan {lean}`k`-seminorm* $`A \mapsto \sigma_0(A) + \cdots + \sigma_{k-1}(A)`, the sum of
+the {lean}`k` largest singular values, as a unitarily invariant seminorm. -/
 noncomputable def kyFan (k : ℕ) : UnitarilyInvariantSeminorm 𝕜 E F where
   toSeminorm := .of (fun A ↦ A.kyFanSum k) (fun A B ↦ A.kyFanSum_add_le B k)
     (fun c A ↦ A.kyFanSum_smul c k)
@@ -59,16 +65,16 @@ noncomputable def kyFan (k : ℕ) : UnitarilyInvariantSeminorm 𝕜 E F where
     change (_ : E →ₗ[𝕜] F).kyFanSum k = A.kyFanSum k
     simp
 
-/-- The **nuclear seminorm** (trace norm) `A ↦ ∑ᵢ σᵢ(A)`, the sum of all singular values, as a
-unitarily invariant seminorm. It is the Ky Fan `k`-seminorm for `k = finrank 𝕜 E`, beyond which
-all singular values vanish. -/
+/-- The *nuclear seminorm* (trace norm) $`A \mapsto \sum_i \sigma_i(A)`, the sum of all singular
+values, as a unitarily invariant seminorm. It is the Ky Fan $`k`-seminorm for
+$`k = \operatorname{finrank}(\mathbb{k}, E)`, beyond which all singular values vanish. -/
 noncomputable def nuclear : UnitarilyInvariantSeminorm 𝕜 E F :=
   kyFan 𝕜 E F (finrank 𝕜 E)
 
 variable {𝕜 E F}
 
-/-- The `k`-th Ky Fan seminorm evaluates to the sum `σ₀(A) + ⋯ + σₖ₋₁(A)` of the `k` largest
-singular values. -/
+/-- The {lean}`k`-th Ky Fan seminorm evaluates to the sum $`\sigma_0(A) + \cdots + \sigma_{k-1}(A)`
+of the {lean}`k` largest singular values. -/
 @[simp]
 theorem kyFan_apply (k : ℕ) (A : E →ₗ[𝕜] F) : kyFan 𝕜 E F k A = A.kyFanSum k :=
   (rfl)
@@ -84,8 +90,8 @@ namespace LinearMap
 
 variable {𝕜 E F}
 
-/-- From the rank on, the Ky Fan sums are the nuclear seminorm: if `rank A ≤ k`, then
-`σ₀(A) + ⋯ + σₖ₋₁(A) = ∑ᵢ σᵢ(A)`. -/
+/-- From the rank on, the Ky Fan sums are the nuclear seminorm: if {lean}`rank A ≤ k`, then
+$`\sigma_0(A) + \cdots + \sigma_{k-1}(A) = \sum_i \sigma_i(A)`. -/
 theorem kyFanSum_eq_nuclear (A : E →ₗ[𝕜] F) {k : ℕ} (hk : finrank 𝕜 (range A) ≤ k) :
     A.kyFanSum k = TauCeti.UnitarilyInvariantSeminorm.nuclear 𝕜 E F A := by
   rw [TauCeti.UnitarilyInvariantSeminorm.nuclear_apply, Finsupp.sum, support_singularValues,

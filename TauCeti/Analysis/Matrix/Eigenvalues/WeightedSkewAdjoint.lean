@@ -9,12 +9,14 @@ public import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 import TauCeti.Analysis.Normed.Group.Pi
 
+set_option doc.verso true
+
 /-!
 # Weighted extremizers of skew-adjoint forms
 
 The absolute value of a skew-adjoint quadratic form, normalized by a positive diagonal
 weight, is maximized at a solution of a weighted eigenvector equation. This is the
-spectral reduction used in Montgomery and Vaughan, *Hilbert's inequality*, §3.
+spectral reduction used in Montgomery and Vaughan, _Hilbert's inequality_, §3.
 -/
 
 public section
@@ -24,9 +26,9 @@ open scoped InnerProductSpace Matrix.Norms.L2Operator
 
 namespace Matrix
 
-/-- A skew-adjoint matrix on a nonempty finite index type has a weighted unit vector that
-maximizes the norm of its quadratic form on the weighted unit sphere. Its weighted eigenvalue
-is `I * t`, and `|t|` bounds the ratio of the form to the weighted squared norm at any vector. -/
+/-- A skew-adjoint matrix on a nonempty finite index type has a weighted unit vector that maximizes
+the norm of its quadratic form on the weighted unit sphere. Its weighted eigenvalue is $`I \cdot t`,
+and $`|t|` bounds the ratio of the form to the weighted squared norm at any vector. -/
 theorem exists_weighted_mulVec_extremizer_of_conjTranspose_eq_neg
     {n : Type*} [Fintype n] [Nonempty n] (A : Matrix n n ℂ) (hA : Aᴴ = -A)
     {δ : n → ℝ} (hδ : ∀ i, 0 < δ i) :

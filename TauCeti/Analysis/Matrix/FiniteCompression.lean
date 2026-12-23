@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.CharPowerSeries.GaussContinuity
 public import Mathlib.RingTheory.PowerSeries.PiTopology
 
+set_option doc.verso true
+
 /-!
 # Finite compressions of principal-minor series
 
@@ -22,8 +24,8 @@ complement. No decay of input tails is assumed.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
 -/
 
 public section
@@ -35,8 +37,8 @@ open scoped PowerSeries.WithPiTopology
 
 variable {ι R : Type*} [DecidableEq ι]
 
-/-- The `n`-th coefficient of `det (1 - X A_S)` for a finite compression `A_S` is `(-1) ^ n`
-times the sum of the size-`n` principal minors of `A` supported in `S`. -/
+/-- The {lean}`n`-th coefficient of $`\det(1 - X(A_S))` for a finite compression $`A_S` is $`(-1)^n`
+times the sum of the size-{lean}`n` principal minors of {lean}`A` supported in {lean}`S`. -/
 theorem coeff_charpolyRev_finiteCompression [CommRing R] {A : Matrix ι ι R}
     (S : Finset ι) (n : ℕ) :
     (A.submatrix (Subtype.val : S → ι) Subtype.val).charpolyRev.coeff n =
@@ -64,7 +66,7 @@ theorem coeff_charpolyRev_finiteCompression [CommRing R] {A : Matrix ι ι R}
     -- reindexing functions reduce to the original index after the subtype values are taken.
     congr 1
 
-/-- If the size-`n` principal minors are summable, the corresponding coefficients of finite
+/-- If the size-{lean}`n` principal minors are summable, the corresponding coefficients of finite
 compressions converge to the coefficient of the principal-minor series. -/
 theorem tendsto_coeff_charpolyRev_finiteCompression [CommRing R] [TopologicalSpace R]
     [ContinuousNeg R] {A : Matrix ι ι R} (n : ℕ)

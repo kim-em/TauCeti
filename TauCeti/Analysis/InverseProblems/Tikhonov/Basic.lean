@@ -8,59 +8,73 @@ module
 public import TauCeti.Analysis.InverseProblems.SingularSystem
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tikhonov regularization
 
-For a bounded operator `K : X →L[𝕜] Y` between Hilbert spaces and a parameter `α`, the
-*Tikhonov operator* is `R_α = (α I + K* K)⁻¹ K*`, with the inverse taken as `Ring.inverse`,
-which is `0` on a noninvertible operator. For `α > 0` the operator `α I + K* K` is coercive and
-hence invertible (`ContinuousLinearMap.IsPositive.isUnit_smul_one_add`), `x_α = R_α y`
-is the unique solution of the regularized normal equation `α x + K* K x = K* y`, and it is the
-unique minimizer of the Tikhonov functional `‖K x - y‖² + α ‖x‖²`. For `α > 0`, the operator norm
-of `R_α` is at most `‖K‖ / α` and at most `1 / (2 √α)`. For `α > 0` the operator `R_α` is continuous
-in `α`, and the residual `r = ‖K R_α y - y‖` is at least `‖y‖ - ‖K‖² ‖y‖ / α`; for every `α`,
-`α (‖y‖ - r) ≤ ‖K‖² r`. In a singular system
-`(σ, e, g)` of `K` and for `α > 0`, the Tikhonov operator filters the coefficients:
-`R_α y = ∑ σᵢ / (α + σᵢ²) ⟪gᵢ, y⟫ eᵢ`.
+For a bounded operator $`K`, a continuous $`\Bbbk`-linear map from $`X` to $`Y`, between Hilbert
+spaces and a parameter $`\alpha`, the _Tikhonov operator_ is
+$`R_{\alpha} = (\alpha I + K^* K)^{-1} K^*`, with the inverse taken as {name}`Ring.inverse`, which
+is $`0` on a noninvertible operator. For $`\alpha > 0` the operator $`\alpha I + K^* K` is coercive
+and hence invertible ({name}`ContinuousLinearMap.IsPositive.isUnit_smul_one_add`),
+$`x_{\alpha} = R_{\alpha} y` is the unique solution of the regularized normal equation
+$`\alpha x + K^* K x = K^* y`, and it is the unique minimizer of the Tikhonov functional
+$`\|K x - y\|^2 + \alpha \|x\|^2`. For $`\alpha > 0`, the operator norm of $`R_{\alpha}` is at most
+$`\|K\| / \alpha` and at most $`1 / (2 \sqrt{\alpha})`. For $`\alpha > 0` the operator $`R_{\alpha}`
+is continuous in $`\alpha`, and the residual $`r = \|K R_{\alpha} y - y\|` is at least
+$`\|y\| - \|K\|^2 \|y\| / \alpha`; for every $`\alpha`, $`\alpha (\|y\| - r) \le \|K\|^2 r`. In a
+singular system $`(\sigma, e, g)` of $`K` and for $`\alpha > 0`, the Tikhonov operator filters the
+coefficients:
+$`R_{\alpha} y = \sum_i \frac{\sigma_i}{\alpha + \sigma_i^2} \langle g_i, y \rangle e_i`.
 
 ## Main definitions
 
-* `TauCeti.tikhonov`: the Tikhonov operator `R_α`.
+* {forward}`TauCeti.tikhonov`: the Tikhonov operator $`R_{\alpha}`.
 
 ## Main statements
 
-* `TauCeti.tikhonov_spec`: the normal equation and the variational characterization of `R_α y`.
-* `TauCeti.norm_tikhonov_le`: for `α > 0`, `‖R_α‖ ≤ ‖K‖ / α` and `‖R_α‖ ≤ 1 / (2 √α)`.
-* `TauCeti.continuousOn_tikhonov`: `R_α` is continuous in `α > 0`.
-* `TauCeti.norm_sub_div_le_norm_tikhonov_sub`: for `α > 0`,
-  `‖y‖ - ‖K‖² ‖y‖ / α ≤ ‖K R_α y - y‖`.
-* `TauCeti.mul_sub_norm_tikhonov_sub_le`: for every real `α`, `α (‖y‖ - r) ≤ ‖K‖² r` for the
-  residual `r`.
-* `TauCeti.IsSingularSystem.hasSum_tikhonov`: the Tikhonov filter in a singular system for `α > 0`.
-* `TauCeti.smul_add_adjoint_apply_tikhonov_sub`: the exact-data error `w = R_α K x - x` solves
-  `α w + K* K w = -α x` whenever `α I + K* K` is invertible.
-* `ContinuousLinearMap.norm_tikhonov_sub_le_norm`: `‖R_α K x - x‖ ≤ ‖x‖` for `α ≥ 0`.
-* `ContinuousLinearMap.norm_tikhonov_sub_le_of_adjoint_eq`: `‖R_α K x - x‖ ≤ √α ‖z‖ / 2` for
-  `x = K* z` and `α > 0`.
-* `ContinuousLinearMap.norm_sub_sq_add_mul_norm_sq_eq`: the Tikhonov functional around a
-  solution of the normal equation `α x + K* K x = K* y`.
-* `ContinuousLinearMap.mul_norm_le_of_smul_add_adjoint_apply_eq`: a solution of
-  `α u + K* K u = v` satisfies `α ‖u‖ ≤ ‖v‖`, for every real `α`.
-* `ContinuousLinearMap.norm_sub_sq_le_of_smul_add_adjoint_apply_eq`: the solutions `u`, `v` of
-  `β u + K* K u = x` and `α v + K* K v = x` for `0 < β < α` satisfy `‖u - v‖² ≤ ‖u‖² - ‖v‖²`.
+* {forward}`TauCeti.tikhonov_spec`: the normal equation and the variational characterization of
+  $`R_{\alpha} y`.
+* {forward}`TauCeti.norm_tikhonov_le`: for $`\alpha > 0`, $`\|R_{\alpha}\| \le \|K\| / \alpha` and
+  $`\|R_{\alpha}\| \le 1 / (2 \sqrt{\alpha})`.
+* {forward}`TauCeti.continuousOn_tikhonov`: $`R_{\alpha}` is continuous in $`\alpha > 0`.
+* {forward}`TauCeti.norm_sub_div_le_norm_tikhonov_sub`: for $`\alpha > 0`,
+  $`\|y\| - \|K\|^2 \|y\| / \alpha \le \|K R_{\alpha} y - y\|`.
+* {forward}`TauCeti.mul_sub_norm_tikhonov_sub_le`: for every real $`\alpha`,
+  $`\alpha (\|y\| - r) \le \|K\|^2 r` for the residual $`r`.
+* {forward}`TauCeti.IsSingularSystem.hasSum_tikhonov`: the Tikhonov filter in a singular system for
+  $`\alpha > 0`.
+* {forward}`TauCeti.smul_add_adjoint_apply_tikhonov_sub`: the exact-data error
+  $`w = R_{\alpha} K x - x` solves $`\alpha w + K^* K w = -\alpha x` whenever $`\alpha I + K^* K` is
+  invertible.
+* {forward}`ContinuousLinearMap.norm_tikhonov_sub_le_norm`: $`\|R_{\alpha} K x - x\| \le \|x\|` for
+  $`\alpha \ge 0`.
+* {forward}`ContinuousLinearMap.norm_tikhonov_sub_le_of_adjoint_eq`:
+  $`\|R_{\alpha} K x - x\| \le \sqrt{\alpha} \|z\| / 2` for $`x = K^* z` and $`\alpha > 0`.
+* {forward}`ContinuousLinearMap.norm_sub_sq_add_mul_norm_sq_eq`: the Tikhonov functional around a
+  solution of the normal equation $`\alpha x + K^* K x = K^* y`.
+* {forward}`ContinuousLinearMap.mul_norm_le_of_smul_add_adjoint_apply_eq`: a solution of
+  $`\alpha u + K^* K u = v` satisfies $`\alpha \|u\| \le \|v\|`, for every real $`\alpha`.
+* {forward}`ContinuousLinearMap.norm_sub_sq_le_of_smul_add_adjoint_apply_eq`: the solutions $`u`,
+  $`v` of $`\beta u + K^* K u = x` and $`\alpha v + K^* K v = x` for $`0 < \beta < \alpha` satisfy
+  $`\|u - v\|^2 \le \|u\|^2 - \|v\|^2`.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014: Theorem 15.23, p. 315,
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014: Theorem 15.23, p. 315,
   Theorems 16.4 and 16.5, p. 325.
-* H. W. Engl, M. Hanke, A. Neubauer, *Regularization of Inverse Problems*, Kluwer, 1996: (5.2)
+* H. W. Engl, M. Hanke, A. Neubauer, _Regularization of Inverse Problems_, Kluwer, 1996: (5.2)
   and Theorem 5.1, p. 117.
 
-The variational characterization and the bound `1 / (2 √α)` are adapted, from real to `RCLike`
-scalars, from `NASC/Regularization/LinearInverseProblems.lean` (`tikhonov_normal_inner`,
-`norm_le_of_tikhonov_normal`, `tikhonov_objective_eq_add_error`,
-`exists_tikhonov_normal_solve`) of the project https://github.com/bjbraams/lean-NASC.
+The variational characterization and the bound $`1 / (2 \sqrt{\alpha})` are adapted, from real to
+{name}`RCLike` scalars, from
+[NASC/Regularization/LinearInverseProblems.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/Regularization/LinearInverseProblems.lean)
+(the source's lemma testing the normal equation against an inner product, its noise bound for a
+solution of the normal equation, its expansion of the Tikhonov objective around that solution, and
+its existence theorem for the bounded regularized inverse) of the project https://github.com/bjbraams/lean-NASC.
 -/
 
 public section
@@ -76,16 +90,18 @@ namespace ContinuousLinearMap
 
 variable (K : X →L[𝕜] Y)
 
-/-- The real part of the form of `α I + K* K`: `re ⟪α x + K* K x, w⟫ = α re ⟪x, w⟫ + re ⟪K x, K w⟫`
-for real `α`. -/
+/-- The real part of the form of $`\alpha I + K^* K`:
+$`\operatorname{re} \langle \alpha x + K^* K x, w \rangle = \alpha \operatorname{re} \langle x, w \rangle + \operatorname{re} \langle K x, K w \rangle`
+for real {lean}`α`. -/
 theorem re_inner_smul_add_adjoint_apply (α : ℝ) (x w : X) :
     RCLike.re ⟪(α : 𝕜) • x + adjoint K (K x), w⟫_𝕜 =
       α * RCLike.re ⟪x, w⟫_𝕜 + RCLike.re ⟪K x, K w⟫_𝕜 := by
   simp [inner_add_left, inner_smul_left, adjoint_inner_left]
 
-/-- **The Tikhonov functional around a solution of the normal equation.** If
-`α x + K* K x = K* y`, then for every `v` the functional `‖K v - y‖² + α ‖v‖²` exceeds its value at
-`x` by `‖K (v - x)‖² + α ‖v - x‖²`. -/
+/-- *The Tikhonov functional around a solution of the normal equation.* If
+$`\alpha x + K^* K x = K^* y`, then for every {lean}`v` the functional
+$`\|K v - y\|^2 + \alpha \|v\|^2` exceeds its value at {lean}`x` by
+$`\|K (v - x)\|^2 + \alpha \|v - x\|^2`. -/
 theorem norm_sub_sq_add_mul_norm_sq_eq {α : ℝ} {x : X} {y : Y}
     (h : (α : 𝕜) • x + adjoint K (K x) = adjoint K y) (v : X) :
     ‖K v - y‖ ^ 2 + α * ‖v‖ ^ 2 =
@@ -103,15 +119,16 @@ theorem norm_sub_sq_add_mul_norm_sq_eq {α : ℝ} {x : X} {y : Y}
   rw [hn, hKn]
   linear_combination 2 * hcross
 
-/-- Testing the normal equation `α x + K* K x = K* y` against `x` gives
-`α ‖x‖² + ‖K x‖² = re ⟪y, K x⟫`. -/
+/-- Testing the normal equation $`\alpha x + K^* K x = K^* y` against {lean}`x` gives
+$`\alpha \|x\|^2 + \|K x\|^2 = \operatorname{re} \langle y, K x \rangle`. -/
 theorem mul_norm_sq_add_norm_sq_eq_re_inner {α : ℝ} {x : X} {y : Y}
     (h : (α : 𝕜) • x + adjoint K (K x) = adjoint K y) :
     α * ‖x‖ ^ 2 + ‖K x‖ ^ 2 = RCLike.re ⟪y, K x⟫_𝕜 := by
   have := K.re_inner_smul_add_adjoint_apply α x x
   rwa [h, adjoint_inner_left, inner_self_eq_norm_sq, inner_self_eq_norm_sq, eq_comm] at this
 
-/-- A solution of `α u + K* K u = v` satisfies `α ‖u‖ ≤ ‖v‖`, for every real `α`. -/
+/-- A solution of $`\alpha u + K^* K u = v` satisfies $`\alpha \|u\| \le \|v\|`, for every real
+{lean}`α`. -/
 theorem mul_norm_le_of_smul_add_adjoint_apply_eq {α : ℝ} {u v : X}
     (h : (α : 𝕜) • u + adjoint K (K u) = v) : α * ‖u‖ ≤ ‖v‖ := by
   have key := K.re_inner_smul_add_adjoint_apply α u u
@@ -124,8 +141,8 @@ theorem mul_norm_le_of_smul_add_adjoint_apply_eq {α : ℝ} {u v : X}
   · have h1 : α * ‖u‖ * ‖u‖ ≤ ‖v‖ * ‖u‖ := by nlinarith [sq_nonneg ‖K u‖]
     exact le_of_mul_le_mul_right h1 h0
 
-/-- The solutions of `β u + K* K u = x` and `α v + K* K v = x` for `0 < β < α` satisfy
-`‖u - v‖² ≤ ‖u‖² - ‖v‖²`. -/
+/-- The solutions of $`\beta u + K^* K u = x` and $`\alpha v + K^* K v = x` for
+$`0 < \beta < \alpha` satisfy $`\|u - v\|^2 \le \|u\|^2 - \|v\|^2`. -/
 theorem norm_sub_sq_le_of_smul_add_adjoint_apply_eq {α β : ℝ} (hβ : 0 < β)
     (hβα : β < α) {u v x : X} (hu : (β : 𝕜) • u + adjoint K (K u) = x)
     (hv : (α : 𝕜) • v + adjoint K (K v) = x) : ‖u - v‖ ^ 2 ≤ ‖u‖ ^ 2 - ‖v‖ ^ 2 := by
@@ -151,25 +168,26 @@ end ContinuousLinearMap
 
 namespace TauCeti
 
-/-- The **Tikhonov operator** `R_α = (α I + K* K)⁻¹ K*`. The inverse is `Ring.inverse`, which is
-`0` on a noninvertible operator; for `α > 0` the operator `α I + K* K` is invertible. -/
+/-- The *Tikhonov operator* $`R_{\alpha} = (\alpha I + K^* K)^{-1} K^*`. The inverse is
+{name}`Ring.inverse`, which is $`0` on a noninvertible operator; for $`\alpha > 0` the operator
+$`\alpha I + K^* K` is invertible. -/
 noncomputable def tikhonov (K : X →L[𝕜] Y) (α : ℝ) : Y →L[𝕜] X :=
   Ring.inverse ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K) ∘L adjoint K
 
 variable (K : X →L[𝕜] Y)
 
-/-- The defining formula of `TauCeti.tikhonov`. -/
+/-- The defining formula of {name}`TauCeti.tikhonov`. -/
 theorem tikhonov_def (α : ℝ) :
     tikhonov K α = Ring.inverse ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K) ∘L adjoint K :=
   (rfl)
 
-/-- The Tikhonov operator of the zero operator is `0`. -/
+/-- The Tikhonov operator of the zero operator is $`0`. -/
 @[simp]
 theorem tikhonov_zero_left (α : ℝ) : tikhonov (0 : X →L[𝕜] Y) α = 0 := by
   simp [tikhonov_def]
 
-/-- **The regularized normal equation**: when `α I + K* K` is invertible, `x_α = R_α y`
-satisfies `α x_α + K* K x_α = K* y`. -/
+/-- *The regularized normal equation*: when $`\alpha I + K^* K` is invertible,
+$`x_{\alpha} = R_{\alpha} y` satisfies $`\alpha x_{\alpha} + K^* K x_{\alpha} = K^* y`. -/
 theorem smul_tikhonov_add_adjoint_apply {α : ℝ}
     (hA : IsUnit ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K)) (y : Y) :
     (α : 𝕜) • tikhonov K α y + adjoint K (K (tikhonov K α y)) = adjoint K y := by
@@ -178,8 +196,8 @@ theorem smul_tikhonov_add_adjoint_apply {α : ℝ}
   simpa only [tikhonov_def, mul_apply_eq_comp, add_apply, smul_apply, one_apply_eq_self,
     comp_apply] using h
 
-/-- When `α I + K* K` is invertible, every solution of the regularized normal equation
-`α x + K* K x = K* y` is `R_α y`. -/
+/-- When $`\alpha I + K^* K` is invertible, every solution of the regularized normal equation
+$`\alpha x + K^* K x = K^* y` is $`R_{\alpha} y`. -/
 theorem eq_tikhonov_of_smul_add_adjoint_apply_eq {α : ℝ}
     (hA : IsUnit ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K)) {x : X} {y : Y}
     (h : (α : 𝕜) • x + adjoint K (K x) = adjoint K y) : x = tikhonov K α y := by
@@ -188,8 +206,8 @@ theorem eq_tikhonov_of_smul_add_adjoint_apply_eq {α : ℝ}
   simp only [mul_apply_eq_comp, add_apply, smul_apply, one_apply_eq_self, comp_apply, h] at h'
   rw [tikhonov_def, comp_apply, h']
 
-/-- The Tikhonov solution is orthogonal to the kernel of `K`, for every real `α` (when
-`α I + K* K` is not invertible, `R_α = 0`). -/
+/-- The Tikhonov solution is orthogonal to the kernel of {lean}`K`, for every real {lean}`α` (when
+$`\alpha I + K^* K` is not invertible, $`R_{\alpha} = 0`). -/
 theorem tikhonov_apply_mem_orthogonal_ker (α : ℝ) (y : Y) :
     tikhonov K α y ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ := by
   by_cases hA : IsUnit ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K)
@@ -212,10 +230,10 @@ theorem tikhonov_apply_mem_orthogonal_ker (α : ℝ) (y : Y) :
     simp [hz0]
   · exact h0
 
-/-- **The variational characterization of Tikhonov regularization.** For `α > 0`, the operator
-`α I + K* K` is invertible, `R_α y` solves the regularized normal equation `α x + K* K x = K* y`
-and is its only solution, and `R_α y` is the unique minimizer of the Tikhonov functional
-`‖K x - y‖² + α ‖x‖²`. -/
+/-- *The variational characterization of Tikhonov regularization.* For $`\alpha > 0`, the operator
+$`\alpha I + K^* K` is invertible, $`R_{\alpha} y` solves the regularized normal equation
+$`\alpha x + K^* K x = K^* y` and is its only solution, and $`R_{\alpha} y` is the unique minimizer
+of the Tikhonov functional $`\|K x - y\|^2 + \alpha \|x\|^2`. -/
 theorem tikhonov_spec {α : ℝ} (hα : 0 < α) (y : Y) :
     IsUnit ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K) ∧
     (α : 𝕜) • tikhonov K α y + adjoint K (K (tikhonov K α y)) = adjoint K y ∧
@@ -230,8 +248,8 @@ theorem tikhonov_spec {α : ℝ} (hα : 0 < α) (y : Y) :
   have : 0 < α * ‖x - tikhonov K α y‖ ^ 2 := by positivity
   linarith [sq_nonneg ‖K (x - tikhonov K α y)‖]
 
-/-- **Norm bounds for the Tikhonov operator.** For `α > 0`, `‖R_α‖ ≤ ‖K‖ / α` and
-`‖R_α‖ ≤ 1 / (2 √α)`; the second bound does not depend on `K`. -/
+/-- *Norm bounds for the Tikhonov operator.* For $`\alpha > 0`, $`\|R_{\alpha}\| \le \|K\| / \alpha`
+and $`\|R_{\alpha}\| \le 1 / (2 \sqrt{\alpha})`; the second bound does not depend on {lean}`K`. -/
 theorem norm_tikhonov_le {α : ℝ} (hα : 0 < α) :
     ‖tikhonov K α‖ ≤ ‖K‖ / α ∧ ‖tikhonov K α‖ ≤ 1 / (2 * Real.sqrt α) := by
   have hA := K.isPositive_adjoint_comp_self.isUnit_smul_one_add hα
@@ -258,7 +276,7 @@ theorem norm_tikhonov_le {α : ℝ} (hα : 0 < α) :
     rw [mul_pow, mul_pow, Real.sq_sqrt hα.le]
     linarith
 
-/-- The Tikhonov operator `R_α` depends continuously on the parameter `α > 0`. -/
+/-- The Tikhonov operator $`R_{\alpha}` depends continuously on the parameter $`\alpha > 0`. -/
 theorem continuousOn_tikhonov : ContinuousOn (tikhonov K) (Set.Ioi 0) := by
   intro α hα
   have hA := K.isPositive_adjoint_comp_self.isUnit_smul_one_add (Set.mem_Ioi.1 hα)
@@ -269,8 +287,8 @@ theorem continuousOn_tikhonov : ContinuousOn (tikhonov K) (Set.Ioi 0) := by
   rw [funext (tikhonov_def K)]
   exact (hinv.clm_comp continuousAt_const).continuousWithinAt
 
-/-- For `α > 0`, the residual of the Tikhonov solution satisfies
-`‖y‖ - ‖K‖² ‖y‖ / α ≤ ‖K R_α y - y‖`. -/
+/-- For $`\alpha > 0`, the residual of the Tikhonov solution satisfies
+$`\|y\| - \|K\|^2 \|y\| / \alpha \le \|K R_{\alpha} y - y\|`. -/
 theorem norm_sub_div_le_norm_tikhonov_sub {α : ℝ} (hα : 0 < α) (y : Y) :
     ‖y‖ - ‖K‖ ^ 2 * ‖y‖ / α ≤ ‖K (tikhonov K α y) - y‖ := by
   have hR := (norm_tikhonov_le K hα).1
@@ -282,8 +300,8 @@ theorem norm_sub_div_le_norm_tikhonov_sub {α : ℝ} (hα : 0 < α) (y : Y) :
   calc ‖y‖ - ‖K‖ ^ 2 * ‖y‖ / α = ‖y‖ - ‖K‖ * (‖K‖ / α * ‖y‖) := by ring
     _ ≤ _ := by linarith
 
-/-- The residual `r = ‖K R_α y - y‖` of the Tikhonov solution bounds the parameter:
-`α (‖y‖ - r) ≤ ‖K‖² r`, for every real `α`. -/
+/-- The residual $`r = \|K R_{\alpha} y - y\|` of the Tikhonov solution bounds the parameter:
+$`\alpha (\|y\| - r) \le \|K\|^2 r`, for every real {lean}`α`. -/
 theorem mul_sub_norm_tikhonov_sub_le (α : ℝ) (y : Y) :
     α * (‖y‖ - ‖K (tikhonov K α y) - y‖) ≤ ‖K‖ ^ 2 * ‖K (tikhonov K α y) - y‖ := by
   by_cases hA : IsUnit ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K)
@@ -310,8 +328,8 @@ theorem mul_sub_norm_tikhonov_sub_le (α : ℝ) (y : Y) :
     _ ≤ ‖K‖ * (‖K‖ * ‖K v - y‖) := mul_le_mul_of_nonneg_left hop (norm_nonneg _)
     _ = ‖K‖ ^ 2 * ‖K v - y‖ := by ring
 
-/-- The exact-data error `w = R_α K x - x` of Tikhonov regularization solves
-`α w + K* K w = -α x`, whenever `α I + K* K` is invertible. -/
+/-- The exact-data error $`w = R_{\alpha} K x - x` of Tikhonov regularization solves
+$`\alpha w + K^* K w = -\alpha x`, whenever $`\alpha I + K^* K` is invertible. -/
 theorem smul_add_adjoint_apply_tikhonov_sub {α : ℝ}
     (hA : IsUnit ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K)) (x : X) :
     (α : 𝕜) • (tikhonov K α (K x) - x) + adjoint K (K (tikhonov K α (K x) - x)) =
@@ -319,8 +337,9 @@ theorem smul_add_adjoint_apply_tikhonov_sub {α : ℝ}
   rw [smul_sub, map_sub, map_sub, ← smul_tikhonov_add_adjoint_apply K hA (K x)]
   abel
 
-/-- **The Tikhonov filter.** In a singular system `(σ, e, g)` of `K` and for `α > 0`,
-`R_α y = ∑ σᵢ / (α + σᵢ²) ⟪gᵢ, y⟫ eᵢ`. -/
+/-- *The Tikhonov filter.* In a singular system $`(\sigma, e, g)` of {lean}`K` and for
+$`\alpha > 0`,
+$`R_{\alpha} y = \sum_i \frac{\sigma_i}{\alpha + \sigma_i^2} \langle g_i, y \rangle e_i`. -/
 theorem IsSingularSystem.hasSum_tikhonov {ι : Type*} {K : X →L[𝕜] Y} {σ : ι → ℝ} {e : ι → X}
     {g : ι → Y} (h : IsSingularSystem K σ e g) {α : ℝ} (hα : 0 < α) (y : Y) :
     HasSum (fun i ↦ (((σ i / (α + σ i ^ 2) : ℝ) : 𝕜) * ⟪g i, y⟫_𝕜) • e i) (tikhonov K α y) := by
@@ -345,8 +364,8 @@ open TauCeti
 
 variable (K : X →L[𝕜] Y)
 
-/-- The exact-data error of Tikhonov regularization is at most the datum: `‖R_α K x - x‖ ≤ ‖x‖`
-for `α ≥ 0`. -/
+/-- The exact-data error of Tikhonov regularization is at most the datum:
+$`\|R_{\alpha} K x - x\| \le \|x\|` for $`\alpha \ge 0`. -/
 theorem norm_tikhonov_sub_le_norm {α : ℝ} (hα : 0 ≤ α) (x : X) :
     ‖tikhonov K α (K x) - x‖ ≤ ‖x‖ := by
   by_cases hA : IsUnit ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K)
@@ -361,8 +380,8 @@ theorem norm_tikhonov_sub_le_norm {α : ℝ} (hα : 0 ≤ α) (x : X) :
   rw [norm_neg, norm_smul, RCLike.norm_ofReal, abs_of_pos hα] at h
   exact le_of_mul_le_mul_left h hα
 
-/-- **The rate `O(√α)` in the range of `K*`.** For `x = K* z` and `α > 0`,
-`‖R_α K x - x‖ ≤ √α ‖z‖ / 2`. -/
+/-- *The rate $`O(\sqrt{\alpha})` in the range of $`K^*`.* For $`x = K^* z` and $`\alpha > 0`,
+$`\|R_{\alpha} K x - x\| \le \sqrt{\alpha} \|z\| / 2`. -/
 theorem norm_tikhonov_sub_le_of_adjoint_eq {α : ℝ} (hα : 0 < α) {x : X} {z : Y}
     (hx : adjoint K z = x) : ‖tikhonov K α (K x) - x‖ ≤ √α * ‖z‖ / 2 := by
   have hA := (tikhonov_spec K hα z).1

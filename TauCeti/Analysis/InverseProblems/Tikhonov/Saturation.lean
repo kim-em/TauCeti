@@ -8,35 +8,43 @@ module
 public import TauCeti.Analysis.InverseProblems.Tikhonov.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Topology.MetricSpace.Pseudo.Cauchy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rate `O(α)` and saturation of Tikhonov regularization
+# The rate $`O(\alpha)` and saturation of Tikhonov regularization
 
-For a bounded operator `K : X →L[𝕜] Y` between Hilbert spaces and `α > 0`, the exact-data error
-of Tikhonov regularization is `R_α K x - x = -α (α + K* K)⁻¹ x`. Its norm is `O(α)` as `α → 0⁺`
-exactly when `x` lies in the range of `K* K`; and it is `o(α)` only for `x = 0` (saturation): no
-smoothness of `x` gives a better rate than `O(α)`.
+For a bounded operator $`K`, a continuous $`\Bbbk`-linear map from $`X` to $`Y`, between Hilbert
+spaces and $`\alpha > 0`, the exact-data error of Tikhonov regularization is
+$`R_{\alpha} K x - x = -\alpha (\alpha + K^* K)^{-1} x`. Its norm is $`O(\alpha)` as
+$`\alpha \to 0^+` exactly when $`x` lies in the range of $`K^* K`; and it is $`o(\alpha)` only for
+$`x = 0` (saturation): no smoothness of $`x` gives a better rate than $`O(\alpha)`.
 
-The bound for `x = K* K z` comes from testing the equation of `R_α K x - x + α z` against
-itself. The converse does not use weak compactness: the solutions `z_α = (α + K* K)⁻¹ x` satisfy
-`‖z_β - z_α‖² ≤ ‖z_β‖² - ‖z_α‖²` for `0 < β < α`, so if they stay bounded as `α → 0⁺`, then along
-`α = 1 / (n + 1)` they form a Cauchy sequence, whose limit `z` satisfies `K* K z = x`. Saturation
-follows from `α ‖x‖ ≤ (α + ‖K‖²) ‖R_α K x - x‖`.
+The bound for $`x = K^* K z` comes from testing the equation of $`R_{\alpha} K x - x + \alpha z`
+against itself. The converse does not use weak compactness: the solutions
+$`z_{\alpha} = (\alpha + K^* K)^{-1} x` satisfy
+$`\|z_{\beta} - z_{\alpha}\|^2 \le \|z_{\beta}\|^2 - \|z_{\alpha}\|^2` for $`0 < \beta < \alpha`, so
+if they stay bounded as $`\alpha \to 0^+`, then along $`\alpha = 1 / (n + 1)` they form a Cauchy
+sequence, whose limit $`z` satisfies $`K^* K z = x`. Saturation follows from
+$`\alpha \|x\| \le (\alpha + \|K\|^2) \|R_{\alpha} K x - x\|`.
 
 ## Main statements
 
-* `TauCeti.isBigO_tikhonov_sub_iff`: `‖R_α K x - x‖ = O(α)` as `α → 0⁺` if and only if
-  `x ∈ R(K* K)`.
-* `TauCeti.eq_zero_of_isLittleO_tikhonov_sub`: `‖R_α K x - x‖ = o(α)` forces `x = 0`.
-* `TauCeti.norm_tikhonov_sub_le_of_adjoint_apply_eq`: `‖R_α K x - x‖ ≤ 2 α ‖z‖` for `x = K* K z`.
-* `TauCeti.mul_norm_le_mul_norm_tikhonov_sub`: `α ‖x‖ ≤ (α + ‖K‖²) ‖R_α K x - x‖` for every real
-  `α`.
+* {forward}`TauCeti.isBigO_tikhonov_sub_iff`: $`\|R_{\alpha} K x - x\| = O(\alpha)` as
+  $`\alpha \to 0^+` if and only if $`x \in R(K^* K)`.
+* {forward}`TauCeti.eq_zero_of_isLittleO_tikhonov_sub`: $`\|R_{\alpha} K x - x\| = o(\alpha)` forces
+  $`x = 0`.
+* {forward}`TauCeti.norm_tikhonov_sub_le_of_adjoint_apply_eq`:
+  $`\|R_{\alpha} K x - x\| \le 2 \alpha \|z\|` for $`x = K^* K z`.
+* {forward}`TauCeti.mul_norm_le_mul_norm_tikhonov_sub`:
+  $`\alpha \|x\| \le (\alpha + \|K\|^2) \|R_{\alpha} K x - x\|` for every real $`\alpha`.
 
 ## References
 
-* H. W. Engl, M. Hanke, A. Neubauer, *Regularization of Inverse Problems*, Kluwer, 1996:
+* H. W. Engl, M. Hanke, A. Neubauer, _Regularization of Inverse Problems_, Kluwer, 1996:
   Theorem 4.11, p. 81, and Proposition 5.3, p. 120.
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014: Theorem 16.6, p. 326.
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014: Theorem 16.6, p. 326.
 -/
 
 public section
@@ -52,8 +60,8 @@ namespace TauCeti
 
 variable (K : X →L[𝕜] Y)
 
-/-- For `α > 0`, `z_α = α⁻¹ (x - R_α K x)` solves `α z_α + K* K z_α = x`: it is
-`(α + K* K)⁻¹ x`. -/
+/-- For $`\alpha > 0`, $`z_{\alpha} = \alpha^{-1} (x - R_{\alpha} K x)` solves
+$`\alpha z_{\alpha} + K^* K z_{\alpha} = x`: it is $`(\alpha + K^* K)^{-1} x`. -/
 theorem smul_add_adjoint_apply_inv_smul_sub_tikhonov {α : ℝ} (hα : 0 < α) (x : X) :
     (α : 𝕜) • ((α : 𝕜)⁻¹ • (x - tikhonov K α (K x))) +
       adjoint K (K ((α : 𝕜)⁻¹ • (x - tikhonov K α (K x)))) = x := by
@@ -64,8 +72,8 @@ theorem smul_add_adjoint_apply_inv_smul_sub_tikhonov {α : ℝ} (hα : 0 < α) (
   rw [smul_inv_smul₀ hα', map_smul, map_smul, map_sub, map_sub, hT, inv_smul_smul₀ hα',
     sub_add_cancel]
 
-/-- **The rate `O(α)` in the range of `K* K`.** For `x = K* K z` and `α > 0`,
-`‖R_α K x - x‖ ≤ 2 α ‖z‖`. -/
+/-- *The rate $`O(\alpha)` in the range of $`K^* K`.* For $`x = K^* K z` and $`\alpha > 0`,
+$`\|R_{\alpha} K x - x\| \le 2 \alpha \|z\|`. -/
 theorem norm_tikhonov_sub_le_of_adjoint_apply_eq {α : ℝ} (hα : 0 < α) {x z : X}
     (hx : adjoint K (K z) = x) : ‖tikhonov K α (K x) - x‖ ≤ 2 * α * ‖z‖ := by
   have hw := smul_add_adjoint_apply_tikhonov_sub K (tikhonov_spec K hα (K x)).1 x
@@ -83,8 +91,8 @@ theorem norm_tikhonov_sub_le_of_adjoint_apply_eq {α : ℝ} (hα : 0 < α) {x z 
     _ ≤ ‖w + (α : 𝕜) • z‖ + ‖(α : 𝕜) • z‖ := norm_sub_le _ _
     _ ≤ 2 * α * ‖z‖ := by linarith
 
-/-- The exact-data error bounds the datum: `α ‖x‖ ≤ (α + ‖K‖²) ‖R_α K x - x‖` for every real
-`α`. -/
+/-- The exact-data error bounds the datum:
+$`\alpha \|x\| \le (\alpha + \|K\|^2) \|R_{\alpha} K x - x\|` for every real {lean}`α`. -/
 theorem mul_norm_le_mul_norm_tikhonov_sub (α : ℝ) (x : X) :
     α * ‖x‖ ≤ (α + ‖K‖ ^ 2) * ‖tikhonov K α (K x) - x‖ := by
   by_cases hA : IsUnit ((α : 𝕜) • (1 : X →L[𝕜] X) + adjoint K ∘L K)
@@ -118,8 +126,8 @@ theorem mul_norm_le_mul_norm_tikhonov_sub (α : ℝ) (x : X) :
   · refine le_of_mul_le_mul_right ?_ h0
     nlinarith
 
-/-- **Saturation of Tikhonov regularization**: an exact-data error `‖R_α K x - x‖ = o(α)` as
-`α → 0⁺` forces `x = 0`. -/
+/-- *Saturation of Tikhonov regularization*: an exact-data error
+$`\|R_{\alpha} K x - x\| = o(\alpha)` as $`\alpha \to 0^+` forces $`x = 0`. -/
 theorem eq_zero_of_isLittleO_tikhonov_sub (x : X)
     (h : (fun α : ℝ ↦ ‖tikhonov K α (K x) - x‖) =o[𝓝[>] 0] fun α ↦ α) : x = 0 := by
   have key (ε : ℝ) (hε : 0 < ε) : ‖x‖ ≤ ε * (1 + ‖K‖ ^ 2) := by
@@ -138,7 +146,9 @@ theorem eq_zero_of_isLittleO_tikhonov_sub (x : X)
   have h := key (ε / (1 + ‖K‖ ^ 2)) (div_pos hε hk)
   rwa [div_mul_cancel₀ _ hk.ne', ← zero_add ε] at h
 
-/-- If `‖R_α K x - x‖ = O(α)` as `α → 0⁺`, then `x = K* K z` for some `z`. -/
+/-- If $`\|R_{\alpha} K x - x\| = O(\alpha)` as $`\alpha \to 0^+`, then $`x = K^* K z` for some
+$`z`.
+-/
 private theorem exists_adjoint_apply_eq_of_isBigO {x : X}
     (h : (fun α : ℝ ↦ ‖tikhonov K α (K x) - x‖) =O[𝓝[>] 0] fun α ↦ α) :
     ∃ z, adjoint K (K z) = x := by
@@ -182,8 +192,9 @@ private theorem exists_adjoint_apply_eq_of_isBigO {x : X}
   rw [sub_zero, ← hT] at hlim
   exact hlim
 
-/-- **The rate `O(α)` characterizes the range of `K* K`**: `‖R_α K x - x‖ = O(α)` as `α → 0⁺`
-if and only if `x = K* K z` for some `z`. -/
+/-- *The rate $`O(\alpha)` characterizes the range of $`K^* K`*:
+$`\|R_{\alpha} K x - x\| = O(\alpha)` as $`\alpha \to 0^+` if and only if $`x = K^* K z` for some
+$`z`. -/
 theorem isBigO_tikhonov_sub_iff (x : X) :
     ((fun α : ℝ ↦ ‖tikhonov K α (K x) - x‖) =O[𝓝[>] 0] fun α ↦ α) ↔
       x ∈ LinearMap.range ((adjoint K ∘L K : X →L[𝕜] X) : X →ₗ[𝕜] X) := by

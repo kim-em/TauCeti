@@ -15,58 +15,71 @@ import TauCeti.Analysis.Matrix.SingularValues
 import TauCeti.Analysis.Matrix.HoffmanWielandt
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Attainment
 import TauCeti.LinearAlgebra.Matrix.StarProjection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncated singular value expansion and the Eckart–Young theorems
 
-For a matrix `A` with singular values `σ₀ ≥ σ₁ ≥ ⋯` (zero-based, those of `Matrix.toEuclideanLin A`,
-zero beyond the number of columns), right singular basis `vᵢ` and left singular vectors `uᵢ`, the
-truncated singular value expansion `Matrix.truncSVD A k = ∑_{i < k} σᵢ uᵢ vᵢᴴ` has rank at most `k`.
-Its error `A - truncSVD A k` has spectral norm `σ_k` and squared Frobenius norm the tail
-`Matrix.tailSq A k = ∑_{i ≥ k} σᵢ²`, and both errors are optimal among the matrices of rank at
-most `k` (Eckart–Young in the spectral norm, Eckart–Young–Mirsky in the Frobenius norm). The
-minimizer is not unique: for `A = diag(3, 1)` and `k = 1`, both `diag(3, 0)` and `diag(2, 0)` are
-at spectral distance `1` from `A`.
+For a matrix $`A` with singular values $`\sigma_0 \ge \sigma_1 \ge \cdots` (zero-based, those of
+{name}`Matrix.toEuclideanLin` $`A`, zero beyond the number of columns), right singular basis $`v_i`
+and left singular vectors $`u_i`, the truncated singular value expansion
+$`\operatorname{truncSVD}(A, k) = \sum_{i < k} \sigma_i u_i v_i^H` has rank at most $`k`. Its error
+$`A - \operatorname{truncSVD}(A, k)` has spectral norm $`\sigma_k` and squared Frobenius norm the
+tail $`\operatorname{tailSq}(A, k) = \sum_{i \ge k} \sigma_i^2`, and both errors are optimal among
+the matrices of rank at most $`k` (Eckart–Young in the spectral norm, Eckart–Young–Mirsky in the
+Frobenius norm). The minimizer is not unique: for $`A = \operatorname{diag}(3, 1)` and $`k = 1`,
+both $`\operatorname{diag}(3, 0)` and $`\operatorname{diag}(2, 0)` are at spectral distance $`1`
+from $`A`.
 
-The operator of `truncSVD A k` is `A` composed with the orthogonal projection onto the span of the
-first `k` right singular vectors, so the spectral statements are the operator results
-`ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection` and
-`ContinuousLinearMap.singularValue_eq_linearMap_singularValues` read through
-`Matrix.toEuclideanLin`. The Frobenius lower bound is the singular-value Hoffman–Wielandt
-inequality, since a matrix of rank at most `k` has zero singular values from index `k` on.
+The operator of $`\operatorname{truncSVD}(A, k)` is $`A` composed with the orthogonal projection
+onto the span of the first $`k` right singular vectors, so the spectral statements are the operator
+results {name}`ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection` and
+{name}`ContinuousLinearMap.singularValue_eq_linearMap_singularValues` read through
+{name}`Matrix.toEuclideanLin`. The Frobenius lower bound is the singular-value Hoffman–Wielandt
+inequality, since a matrix of rank at most $`k` has zero singular values from index $`k` on.
 
-The spectral norm is Mathlib's scoped `Matrix.Norms.L2Operator` instance and the Frobenius norm is
-Mathlib's scoped `Matrix.Norms.Frobenius` instance; each statement opens only the one it uses.
+The spectral norm is Mathlib's scoped instance {name}`Matrix.instL2OpNormedAddCommGroup` and the
+Frobenius norm is Mathlib's scoped instance {name}`Matrix.frobeniusNormedAddCommGroup`; each
+statement opens only the one it uses, with {lit}`open scoped Matrix.Norms.L2Operator` or
+{lit}`open scoped Matrix.Norms.Frobenius`.
 
 ## Main results
 
-* `Matrix.truncSVD A k`: the truncated singular value expansion `∑_{i < k} σᵢ uᵢ vᵢᴴ`.
-* `Matrix.tailSq A k`: the squared tail `∑_{i ≥ k} σᵢ²` of the singular values.
-* `Matrix.toEuclideanLin_truncSVD`: the operator of `truncSVD A k` is `A ∘ P`, for `P` the
-  orthogonal projection onto the span of the first `k` right singular vectors.
-* `Matrix.sub_truncSVD_mul_conjTranspose_truncSVD`: the rows of `A - truncSVD A k` are orthogonal
-  to those of `truncSVD A k`.
-* `Matrix.mul_eq_truncSVD`: a matrix fixing the first `k` left singular vectors and annihilating
-  the others maps `A` to `truncSVD A k`.
-* `Matrix.exists_columns_leftSingularVector`: for `N ≤ card m`, a matrix `Q` with `N` orthonormal
-  columns, the left singular vectors of nonzero singular value among them, has
-  `Q Qᴴ A = truncSVD A N`.
-* `Matrix.rank_truncSVD_le`: `truncSVD A k` has rank at most `k`.
-* `Matrix.l2_opNorm_sub_truncSVD`: `‖A - truncSVD A k‖ = σ_k` in the spectral norm.
-* `Matrix.frobenius_norm_sub_truncSVD_sq`: `‖A - truncSVD A k‖_F² = ∑_{i ≥ k} σᵢ²`.
-* `Matrix.frobenius_norm_sub_mul_conjTranspose_mul_sq`: `‖A - U Uᴴ A‖_F² = ∑_{i ≥ r} σᵢ²` when the
-  `r` columns of `U` are orthonormal eigenvectors of `A Aᴴ` for the first `r` squared singular
+* {forward}`Matrix.truncSVD` $`A` $`k`: the truncated singular value expansion
+  $`\sum_{i < k} \sigma_i u_i v_i^H`.
+* {forward}`Matrix.tailSq` $`A` $`k`: the squared tail $`\sum_{i \ge k} \sigma_i^2` of the singular
   values.
-* `Matrix.isLeast_rankApproximation_l2`: **Eckart–Young**, `σ_k` is the least spectral distance
-  from `A` to a matrix of rank at most `k`.
-* `Matrix.isLeast_rankApproximation_frobenius_sq`: **Eckart–Young–Mirsky**, `∑_{i ≥ k} σᵢ²` is
-  the least squared Frobenius distance from `A` to a matrix of rank at most `k`.
+* {forward}`Matrix.toEuclideanLin_truncSVD`: the operator of $`\operatorname{truncSVD}(A, k)` is
+  $`A \circ P`, for $`P` the orthogonal projection onto the span of the first $`k` right singular
+  vectors.
+* {forward}`Matrix.sub_truncSVD_mul_conjTranspose_truncSVD`: the rows of
+  $`A - \operatorname{truncSVD}(A, k)` are orthogonal to those of $`\operatorname{truncSVD}(A, k)`.
+* {forward}`Matrix.mul_eq_truncSVD`: a matrix fixing the first $`k` left singular vectors and
+  annihilating the others maps $`A` to $`\operatorname{truncSVD}(A, k)`.
+* {forward}`Matrix.exists_columns_leftSingularVector`: for $`N \le \operatorname{card} m`, a matrix
+  $`Q` with $`N` orthonormal columns, the left singular vectors of nonzero singular value among
+  them, has $`Q Q^H A = \operatorname{truncSVD}(A, N)`.
+* {forward}`Matrix.rank_truncSVD_le`: $`\operatorname{truncSVD}(A, k)` has rank at most $`k`.
+* {forward}`Matrix.l2_opNorm_sub_truncSVD`: $`\|A - \operatorname{truncSVD}(A, k)\| = \sigma_k` in
+  the spectral norm.
+* {forward}`Matrix.frobenius_norm_sub_truncSVD_sq`:
+  $`\|A - \operatorname{truncSVD}(A, k)\|_F^2 = \sum_{i \ge k} \sigma_i^2`.
+* {forward}`Matrix.frobenius_norm_sub_mul_conjTranspose_mul_sq`:
+  $`\|A - U U^H A\|_F^2 = \sum_{i \ge r} \sigma_i^2` when the $`r` columns of $`U` are orthonormal
+  eigenvectors of $`A A^H` for the first $`r` squared singular values.
+* {forward}`Matrix.isLeast_rankApproximation_l2`: *Eckart–Young*, $`\sigma_k` is the least spectral
+  distance from $`A` to a matrix of rank at most $`k`.
+* {forward}`Matrix.isLeast_rankApproximation_frobenius_sq`: *Eckart–Young–Mirsky*,
+  $`\sum_{i \ge k} \sigma_i^2` is the least squared Frobenius distance from $`A` to a matrix of rank
+  at most $`k`.
 
 ## References
 
-* L. N. Trefethen, D. Bau, *Numerical Linear Algebra*, SIAM, 1997: Theorems 5.8 and 5.9,
+* L. N. Trefethen, D. Bau, _Numerical Linear Algebra_, SIAM, 1997: Theorems 5.8 and 5.9,
   pp. 35–36.
-* N. Halko, P.-G. Martinsson, J. A. Tropp, *Finding structure with randomness*, SIAM Review 53
+* N. Halko, P.-G. Martinsson, J. A. Tropp, _Finding structure with randomness_, SIAM Review 53
   (2011): Theorem 2.11 and (2.3c), p. 30.
 -/
 
@@ -79,8 +92,9 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜] {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
 
-/-- The squared tail `∑_{i ≥ k} σᵢ²` of the zero-based singular values of `A`. The singular values
-vanish from the number of columns on, so the sum over `k ≤ i < card n` is the full tail. -/
+/-- The squared tail $`\sum_{i \ge k} \sigma_i^2` of the zero-based singular values of {lean}`A`.
+The singular values vanish from the number of columns on, so the sum over
+$`k \le i < \operatorname{card} n` is the full tail. -/
 noncomputable def tailSq (A : Matrix m n 𝕜) (k : ℕ) : ℝ :=
   ∑ i ∈ Finset.Ico k (Fintype.card n), (toEuclideanLin A).singularValues i ^ 2
 
@@ -92,9 +106,9 @@ theorem tailSq_def (A : Matrix m n 𝕜) (k : ℕ) :
 theorem tailSq_nonneg (A : Matrix m n 𝕜) (k : ℕ) : 0 ≤ tailSq A k := by
   exact Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
 
-/-- The **truncated singular value expansion** `∑_{i < k} σᵢ uᵢ vᵢᴴ` of `A`, built from the
-right singular basis `vᵢ` and the left singular vectors `uᵢ` of `toEuclideanLin A`. For `k` at
-least the number of columns it is `A` itself. -/
+/-- The *truncated singular value expansion* $`\sum_{i < k} \sigma_i u_i v_i^H` of {lean}`A`, built
+from the right singular basis $`v_i` and the left singular vectors $`u_i` of
+{lean}`toEuclideanLin A`. For {lean}`k` at least the number of columns it is {lean}`A` itself. -/
 noncomputable def truncSVD (A : Matrix m n 𝕜) (k : ℕ) : Matrix m n 𝕜 :=
   Matrix.of fun a b ↦
     ∑ i ∈ Finset.univ.filter fun i : Fin (finrank 𝕜 (EuclideanSpace 𝕜 n)) ↦ (i : ℕ) < k,
@@ -110,7 +124,7 @@ theorem truncSVD_apply (A : Matrix m n 𝕜) (k : ℕ) (a : m) (b : n) :
             star ((toEuclideanLin A).rightSingularBasis i b) := by
   rw [truncSVD, of_apply]
 
-/-- The truncation at `k = 0` is the zero matrix. -/
+/-- The truncation at $`k = 0` is the zero matrix. -/
 @[simp]
 theorem truncSVD_zero (A : Matrix m n 𝕜) : truncSVD A 0 = 0 := by
   ext a b
@@ -131,7 +145,7 @@ theorem tailSq_eq_zero_of_rank_le (A : Matrix m n 𝕜) {k : ℕ} (hk : A.rank �
     zero_pow (by decide : 2 ≠ 0)]
 
 /-- The operator of the truncated expansion is the sum of the rank-one maps
-`x ↦ σᵢ ⟪vᵢ, x⟫ uᵢ` over `i < k`. -/
+$`x \mapsto \sigma_i \langle v_i, x \rangle u_i` over $`i < k`. -/
 theorem toEuclideanLin_truncSVD_apply (A : Matrix m n 𝕜) (k : ℕ) (x : EuclideanSpace 𝕜 n) :
     toEuclideanLin (truncSVD A k) x =
       ∑ i ∈ Finset.univ.filter fun i : Fin (finrank 𝕜 (EuclideanSpace 𝕜 n)) ↦ (i : ℕ) < k,
@@ -150,8 +164,8 @@ theorem toEuclideanLin_truncSVD_apply (A : Matrix m n 𝕜) (k : ℕ) (x : Eucli
   rw [h, LinearEquiv.apply_symm_apply]
   simp [smul_comm _ (⟪_, x⟫_𝕜)]
 
-/-- The operator of `truncSVD A k` is `A` composed with the orthogonal projection onto the span
-of the first `k` right singular vectors of `A`. -/
+/-- The operator of {lean}`truncSVD A k` is {lean}`A` composed with the orthogonal projection onto
+the span of the first {lean}`k` right singular vectors of {lean}`A`. -/
 theorem toEuclideanLin_truncSVD (A : Matrix m n 𝕜) (k : ℕ) :
     toEuclideanLin (truncSVD A k) = toEuclideanLin A ∘ₗ
       ((toEuclideanLin A).rightSingularBasis.spanIndices {i | (i : ℕ) < k}).starProjection := by
@@ -172,9 +186,9 @@ theorem toEuclideanLin_truncSVD (A : Matrix m n 𝕜) (k : ℕ) :
     have hij : i ≠ j := by rintro rfl; exact hj (by simpa using hi)
     simp [OrthonormalBasis.inner_eq_zero _ hij]
 
-/-- The rows of the error `A - truncSVD A k` are orthogonal to the rows of `truncSVD A k`:
-`(A - truncSVD A k) * (truncSVD A k)ᴴ = 0`. Both are `A` composed with complementary orthogonal
-projections of the row space. -/
+/-- The rows of the error {lean}`A - truncSVD A k` are orthogonal to the rows of
+{lean}`truncSVD A k`: {lean}`(A - truncSVD A k) * (truncSVD A k)ᴴ = 0`. Both are {lean}`A` composed
+with complementary orthogonal projections of the row space. -/
 theorem sub_truncSVD_mul_conjTranspose_truncSVD (A : Matrix m n 𝕜) (k : ℕ) :
     (A - truncSVD A k) * (truncSVD A k)ᴴ = 0 := by
   -- `truncSVD A k = A * Q` for the matrix `Q` of the projection in `toEuclideanLin_truncSVD`
@@ -187,7 +201,7 @@ theorem sub_truncSVD_mul_conjTranspose_truncSVD (A : Matrix m n 𝕜) (k : ℕ) 
   have hQh : Qᴴ = Q := hQ.isSelfAdjoint
   simp [hAQ, hQh, Matrix.sub_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ.isIdempotentElem.eq]
 
-/-- From the number of columns on, the truncated singular value expansion is `A` itself. -/
+/-- From the number of columns on, the truncated singular value expansion is {lean}`A` itself. -/
 @[simp]
 theorem truncSVD_eq_self_of_card_le (A : Matrix m n 𝕜) {k : ℕ} (hk : Fintype.card n ≤ k) :
     truncSVD A k = A := by
@@ -200,9 +214,9 @@ theorem truncSVD_eq_self_of_card_le (A : Matrix m n 𝕜) {k : ℕ} (hk : Fintyp
     j.isLt.trans_le (by simpa only [finrank_euclideanSpace] using hk)
   simp only [Set.mem_ofPred_eq, ite_eq_left hj]
 
-/-- A matrix `P` that fixes the left singular vectors `uᵢ` of `A` with `i < k` and annihilates
-those with `i ≥ k` (at the indices with `σᵢ ≠ 0`) maps `A` to its truncated singular value
-expansion: `P A = truncSVD A k`. -/
+/-- A matrix {lean}`P` that fixes the left singular vectors $`u_i` of {lean}`A` with $`i < k` and
+annihilates those with $`i \ge k` (at the indices with $`\sigma_i \ne 0`) maps {lean}`A` to its
+truncated singular value expansion: $`P(A) = \operatorname{truncSVD}(A, k)`. -/
 theorem mul_eq_truncSVD (A : Matrix m n 𝕜) {k : ℕ} (P : Matrix m m 𝕜)
     (hP : ∀ i : Fin (finrank 𝕜 (EuclideanSpace 𝕜 n)), (toEuclideanLin A).singularValues i ≠ 0 →
       P *ᵥ (fun a ↦ (toEuclideanLin A).leftSingularVector i a) =
@@ -231,10 +245,11 @@ theorem mul_eq_truncSVD (A : Matrix m n 𝕜) {k : ℕ} (P : Matrix m m 𝕜)
   simp only [Set.mem_ofPred_eq]
   split_ifs <;> simp [LinearMap.apply_rightSingularBasis]
 
-/-- The first `N` vectors of an orthonormal basis of `𝕜^m` adapted to the left singular vectors of
-`A`, as the columns of a matrix `Q`: `Qᴴ Q = 1`, `Q Qᴴ A` is the truncated singular value
-expansion `truncSVD A N`, and the `j`-th column is the left singular vector `uⱼ` whenever
-`σⱼ ≠ 0`. This needs only `N ≤ card m`, also when `N` exceeds the rank of `A`. -/
+/-- The first {lean}`N` vectors of an orthonormal basis of $`\mathbb{k}^m` adapted to the left
+singular vectors of {lean}`A`, as the columns of a matrix $`Q`: $`Q^H Q = 1`, $`Q Q^H A` is the
+truncated singular value expansion {lean}`truncSVD A N`, and the $`j`-th column is the left singular
+vector $`u_j` whenever $`\sigma_j \ne 0`. This needs only $`N \le \operatorname{card} m`, also when
+{lean}`N` exceeds the rank of {lean}`A`. -/
 theorem exists_columns_leftSingularVector (A : Matrix m n 𝕜) {N : ℕ}
     (hN : N ≤ Fintype.card m) :
     ∃ Q : Matrix m (Fin N) 𝕜, Qᴴ * Q = 1 ∧ Q * Qᴴ * A = truncSVD A N ∧
@@ -276,7 +291,7 @@ theorem exists_columns_leftSingularVector (A : Matrix m n 𝕜) {N : ℕ}
     rw [← hw i (Fin.castLE hNm j) (hij.trans (Fin.val_castLE hNm j).symm) hσ]
     simp only [Q, of_apply]
 
-/-- The truncated singular value expansion `truncSVD A k` has rank at most `k`. -/
+/-- The truncated singular value expansion {lean}`truncSVD A k` has rank at most {lean}`k`. -/
 theorem rank_truncSVD_le (A : Matrix m n 𝕜) (k : ℕ) : (truncSVD A k).rank ≤ k := by
   set v := (toEuclideanLin A).rightSingularBasis
   rw [rank_eq_finrank_range_toEuclideanLin, toEuclideanLin_truncSVD, LinearMap.range_comp]
@@ -291,7 +306,9 @@ section L2
 open scoped Matrix.Norms.L2Operator
 
 /-- The spectral error of the truncated singular value expansion is the singular value of index
-`k`: `‖A - truncSVD A k‖ = σ_k`, which is `0` for `k` at least the number of columns. -/
+{lean}`k`: $`\|A - \operatorname{truncSVD}(A, k)\| = \sigma_k`, which is $`0` for {lean}`k` at least
+the number of columns.
+-/
 theorem l2_opNorm_sub_truncSVD (A : Matrix m n 𝕜) (k : ℕ) :
     ‖A - truncSVD A k‖ = (toEuclideanLin A).singularValues k := by
   set T := LinearMap.toContinuousLinearMap (toEuclideanLin A)
@@ -304,9 +321,9 @@ theorem l2_opNorm_sub_truncSVD (A : Matrix m n 𝕜) (k : ℕ) :
     T.nnnorm_sub_comp_rightSingularBasis_starProjection,
     T.singularValue_eq_linearMap_singularValues k, LinearMap.coe_toContinuousLinearMap]
 
-/-- **The Eckart–Young theorem in the spectral norm.** The singular value `σ_k` of `A` is the
-least spectral distance `‖A - B‖` from `A` to a matrix `B` of rank at most `k`, attained by the
-truncated singular value expansion `truncSVD A k`. -/
+/-- *The Eckart–Young theorem in the spectral norm.* The singular value $`\sigma_k` of {lean}`A` is
+the least spectral distance $`\|A - B\|` from {lean}`A` to a matrix $`B` of rank at most {lean}`k`,
+attained by the truncated singular value expansion {lean}`truncSVD A k`. -/
 theorem isLeast_rankApproximation_l2 (A : Matrix m n 𝕜) (k : ℕ) :
     IsLeast {t : ℝ | ∃ B : Matrix m n 𝕜, B.rank ≤ k ∧ t = ‖A - B‖}
       ((toEuclideanLin A).singularValues k) := by
@@ -323,7 +340,7 @@ section Frobenius
 open scoped Matrix.Norms.Frobenius
 
 /-- The squared Frobenius error of the truncated singular value expansion is the squared tail
-`∑_{i ≥ k} σᵢ²` of the singular values. -/
+$`\sum_{i \ge k} \sigma_i^2` of the singular values. -/
 theorem frobenius_norm_sub_truncSVD_sq (A : Matrix m n 𝕜) (k : ℕ) :
     ‖A - truncSVD A k‖ ^ 2 = tailSq A k := by
   rw [← frobenius_toEuclideanLin,
@@ -346,10 +363,10 @@ theorem frobenius_norm_sub_truncSVD_sq (A : Matrix m n 𝕜) (k : ℕ) :
   simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
   omega
 
-/-- **The Eckart–Young–Mirsky theorem in the Frobenius norm.** The squared tail `∑_{i ≥ k} σᵢ²`
-of the singular values of `A` is the least squared Frobenius distance `‖A - B‖_F²` from `A` to a
-matrix `B` of rank at most `k`, attained by the truncated singular value expansion
-`truncSVD A k`. -/
+/-- *The Eckart–Young–Mirsky theorem in the Frobenius norm.* The squared tail
+$`\sum_{i \ge k} \sigma_i^2` of the singular values of {lean}`A` is the least squared Frobenius
+distance $`\|A - B\|_F^2` from {lean}`A` to a matrix $`B` of rank at most {lean}`k`, attained by the
+truncated singular value expansion {lean}`truncSVD A k`. -/
 theorem isLeast_rankApproximation_frobenius_sq (A : Matrix m n 𝕜) (k : ℕ) :
     IsLeast {t : ℝ | ∃ B : Matrix m n 𝕜, B.rank ≤ k ∧ t = ‖A - B‖ ^ 2} (tailSq A k) := by
   refine ⟨⟨truncSVD A k, rank_truncSVD_le A k, (frobenius_norm_sub_truncSVD_sq A k).symm⟩, ?_⟩
@@ -365,11 +382,12 @@ theorem isLeast_rankApproximation_frobenius_sq (A : Matrix m n 𝕜) (k : ℕ) :
   refine Finset.sum_congr rfl fun i hi ↦ ?_
   rw [singularValues_toEuclideanLin_eq_zero_of_rank_le hB (Finset.mem_Ico.1 hi).1, sub_zero]
 
-/-- **The Frobenius error of the projection onto leading left singular vectors.** If the columns
-of `U` are orthonormal, `Uᴴ * U = 1`, and are eigenvectors of `A * Aᴴ` for the first `r` squared
-singular values of `A`, then the squared Frobenius distance from `A` to `U * Uᴴ * A` is the
-squared tail `∑_{i ≥ r} σᵢ²`. The hypotheses do not ask `U * Uᴴ * A` to be the truncated singular
-value expansion `truncSVD A r`, which it need not be when singular values repeat. -/
+/-- *The Frobenius error of the projection onto leading left singular vectors.* If the columns of
+{lean}`U` are orthonormal, {lean}`Uᴴ * U = 1`, and are eigenvectors of {lean}`A * Aᴴ` for the first
+{lean}`r` squared singular values of {lean}`A`, then the squared Frobenius distance from {lean}`A`
+to {lean}`U * Uᴴ * A` is the squared tail $`\sum_{i \ge r} \sigma_i^2`. The hypotheses do not ask
+{lean}`U * Uᴴ * A` to be the truncated singular value expansion {lean}`truncSVD A r`, which it need
+not be when singular values repeat. -/
 theorem frobenius_norm_sub_mul_conjTranspose_mul_sq (A : Matrix m n 𝕜) {r : ℕ}
     (U : Matrix m (Fin r) 𝕜) (hU : Uᴴ * U = 1)
     (hA : A * Aᴴ * U = U * diagonal fun i : Fin r ↦

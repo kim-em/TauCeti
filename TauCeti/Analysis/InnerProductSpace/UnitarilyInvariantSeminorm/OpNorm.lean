@@ -8,35 +8,39 @@ module
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator norm as a unitarily invariant seminorm
 
-On linear maps `A : E →ₗ[𝕜] F` out of a finite-dimensional inner product space, every linear map
-is continuous, and the operator norm `‖A‖` of the continuous linear map
-`LinearMap.toContinuousLinearMap A` is a seminorm on `E →ₗ[𝕜] F`. Composing with unitaries of the
-source or the target does not change it, so it is a unitarily invariant seminorm. Only the source
-needs to be finite-dimensional for the seminorm definition; orthogonal maximality additionally
-assumes a finite-dimensional codomain.
+On linear maps $`A` from $`E` to $`F` over $`\Bbbk` out of a finite-dimensional inner product space,
+every linear map is continuous, and the operator norm $`\|A\|` of the continuous linear map
+{name}`LinearMap.toContinuousLinearMap` applied to $`A` is a seminorm on the space of
+$`\Bbbk`-linear maps from $`E` to $`F`. Composing with unitaries of the source or the target does
+not change it, so it is a unitarily invariant seminorm. Only the source needs to be
+finite-dimensional for the seminorm definition; orthogonal maximality additionally assumes a
+finite-dimensional codomain.
 
 ## Main declarations
 
-* `TauCeti.UnitarilyInvariantSeminorm.opNorm`: the operator norm as a unitarily invariant
-  seminorm on `E →ₗ[𝕜] F`.
-* `TauCeti.UnitarilyInvariantSeminorm.opNorm_apply`: its value is the operator norm of the
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.opNorm`: the operator norm as a unitarily invariant
+  seminorm on the space of $`\Bbbk`-linear maps from $`E` to $`F`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.opNorm_apply`: its value is the operator norm of the
   associated continuous linear map.
-* `TauCeti.UnitarilyInvariantSeminorm.norm_apply_le_opNorm_mul`,
-  `TauCeti.UnitarilyInvariantSeminorm.opNorm_le_bound`: `‖A x‖ ≤ ‖A‖ ‖x‖`, and a pointwise
-  bound `‖A x‖ ≤ C ‖x‖` gives `‖A‖ ≤ C`.
-* `TauCeti.UnitarilyInvariantSeminorm.opNorm_apply_adjoint_comp_self`: the C⋆-identity
-  `‖A† A‖ = ‖A‖²`.
-* `TauCeti.UnitarilyInvariantSeminorm.opNorm_add_eq_max_of_twoSidedOrthogonal`: for
-  finite-dimensional source and target, if `A† B = 0` and `A B† = 0`, then
-  `‖A + B‖ = max ‖A‖ ‖B‖`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.norm_apply_le_opNorm_mul`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.opNorm_le_bound`: $`\|A x\| \le \|A\| \|x\|`, and a
+  pointwise bound $`\|A x\| \le C \|x\|` gives $`\|A\| \le C`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.opNorm_apply_adjoint_comp_self`: the C⋆-identity
+  $`\|A^\dagger A\| = \|A\|^2`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.opNorm_add_eq_max_of_twoSidedOrthogonal`: for
+  finite-dimensional source and target, if $`A^\dagger B = 0` and $`A B^\dagger = 0`, then
+  $`\|A + B\| = \max \|A\| \|B\|`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
 -/
 
 public section
@@ -47,7 +51,7 @@ variable (𝕜 E F : Type*) [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The **operator norm** `A ↦ ‖A‖` on linear maps out of a finite-dimensional inner product
+/-- The *operator norm* $`A \mapsto \|A\|` on linear maps out of a finite-dimensional inner product
 space, as a unitarily invariant seminorm. -/
 noncomputable def opNorm : UnitarilyInvariantSeminorm 𝕜 E F where
   toSeminorm := (normSeminorm 𝕜 (E →L[𝕜] F)).comp LinearMap.toContinuousLinearMap.toLinearMap
@@ -68,16 +72,19 @@ map. -/
 theorem opNorm_apply (A : E →ₗ[𝕜] F) : opNorm 𝕜 E F A = ‖LinearMap.toContinuousLinearMap A‖ :=
   (rfl)
 
-/-- The operator-norm seminorm bounds `A` pointwise: `‖A x‖ ≤ ‖A‖ ‖x‖`. -/
+/-- The operator-norm seminorm bounds {lean}`A` pointwise: $`\|A x\| \le \|A\| \|x\|`. -/
 theorem norm_apply_le_opNorm_mul (A : E →ₗ[𝕜] F) (x : E) : ‖A x‖ ≤ opNorm 𝕜 E F A * ‖x‖ :=
   (LinearMap.toContinuousLinearMap A).le_opNorm x
 
-/-- A pointwise bound `‖A x‖ ≤ C ‖x‖` with `C ≥ 0` bounds the operator-norm seminorm by `C`. -/
+/-- A pointwise bound $`\|A x\| \le C \|x\|` with $`C \ge 0` bounds the operator-norm seminorm by
+{lean}`C`. -/
 theorem opNorm_le_bound (A : E →ₗ[𝕜] F) {C : ℝ} (hC : 0 ≤ C) (h : ∀ x, ‖A x‖ ≤ C * ‖x‖) :
     opNorm 𝕜 E F A ≤ C :=
   (LinearMap.toContinuousLinearMap A).opNorm_le_bound hC h
 
-/-- The operator norm of the Gram operator `A† A` is the square of the operator norm of `A`. -/
+/-- The operator norm of the Gram operator $`A^\dagger A` is the square of the operator norm of
+{lean}`A`.
+-/
 theorem opNorm_apply_adjoint_comp_self [FiniteDimensional 𝕜 F] (A : E →ₗ[𝕜] F) :
     opNorm 𝕜 E E (LinearMap.adjoint A ∘ₗ A) = opNorm 𝕜 E F A ^ 2 := by
   have := FiniteDimensional.completeSpace 𝕜 E
@@ -88,8 +95,8 @@ theorem opNorm_apply_adjoint_comp_self [FiniteDimensional 𝕜 F] (A : E →ₗ[
   rw [opNorm_apply, opNorm_apply, h, ContinuousLinearMap.norm_adjoint_comp_self, sq]
 
 open scoped InnerProductSpace in
-/-- **Orthogonal maximality of the operator norm**: between finite-dimensional inner product
-spaces, if `A† B = 0` and `A B† = 0`, then `‖A + B‖ = max ‖A‖ ‖B‖`. -/
+/-- *Orthogonal maximality of the operator norm*: between finite-dimensional inner product
+spaces, if $`A^\dagger B = 0` and $`A B^\dagger = 0`, then $`\|A + B\| = \max \|A\| \|B\|`. -/
 theorem opNorm_add_eq_max_of_twoSidedOrthogonal [FiniteDimensional 𝕜 F] {A B : E →ₗ[𝕜] F}
     (h₁ : LinearMap.adjoint A ∘ₗ B = 0) (h₂ : A ∘ₗ LinearMap.adjoint B = 0) :
     opNorm 𝕜 E F (A + B) = max (opNorm 𝕜 E F A) (opNorm 𝕜 E F B) := by

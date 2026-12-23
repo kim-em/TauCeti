@@ -9,18 +9,22 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.NatCastAdd
 import TauCeti.MeasureTheory.Integral.Exp.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace integrals of exponential step functions
 
-For a sequence `a : ℕ → ℂ`, this file collects elementary Laplace-integral and boundedness
-properties of the exponential step function `t ↦ a ⌊exp t⌋₊`:
+For a sequence $`a : \mathbb{N} \to \mathbb{C}`, this file collects elementary Laplace-integral and
+boundedness properties of the exponential step function $`t \mapsto a \lfloor\exp t\rfloor_+`:
 
-* on each step `[log n, log (n + 1)]`, `t ↦ a ⌊exp t⌋₊ * exp (-z * t)` is interval integrable
-  (`TauCeti.intervalIntegrable_floor_exp_mul_cexp_neg_mul`) and integrates to
-  `a n * ∫ x in n..n+1, x ^ (-z - 1)` (`TauCeti.intervalIntegral_floor_exp_mul_cexp_neg_mul`);
-* on `[0, ∞)`, `t ↦ a ⌊exp t⌋₊` is bounded by `M` whenever `a` is bounded by `M` from `n = 1` on
-  (`TauCeti.norm_floor_exp_le`).
+* on each step $`[\log n, \log (n + 1)]`, $`t \mapsto a(\lfloor\exp t\rfloor_+) \cdot \exp(-z t)` is
+  interval integrable ({forward}`TauCeti.intervalIntegrable_floor_exp_mul_cexp_neg_mul`) and
+  integrates to $`a(n) \cdot \int_{n}^{n+1} x^{-z-1}\,dx`
+  ({forward}`TauCeti.intervalIntegral_floor_exp_mul_cexp_neg_mul`);
+* on $`[0, \infty)`, $`t \mapsto a \lfloor\exp t\rfloor_+` is bounded by $`M` whenever $`a` is
+  bounded by $`M` from $`n = 1` on ({forward}`TauCeti.norm_floor_exp_le`).
 -/
 
 public section
@@ -30,9 +34,10 @@ open scoped Complex Interval
 
 namespace TauCeti
 
-/-- **The Laplace integral over one step.** For `n ≠ 0`, the step function `t ↦ a ⌊exp t⌋₊`
-equals `a n` on `(log n, log (n + 1))`, so its Laplace integral over `[log n, log (n + 1)]` is
-`a n ∫ x in n..n+1, x ^ (-z - 1)`. -/
+/-- *The Laplace integral over one step.* For $`n \ne 0`, the step function
+$`t \mapsto a \lfloor\exp t\rfloor_+` equals {lean}`a n` on $`(\log n, \log (n + 1))`, so its
+Laplace integral over $`[\log n, \log (n + 1)]` is
+{lean}`a n * ∫ x in (n : ℝ)..n + 1, (x : ℂ) ^ (-z - 1)`. -/
 theorem intervalIntegral_floor_exp_mul_cexp_neg_mul (a : ℕ → ℂ) {n : ℕ} (hn : n ≠ 0) (z : ℂ) :
     ∫ t in Real.log n..Real.log (n + 1), a ⌊Real.exp t⌋₊ * cexp (-z * t) =
       a n * ∫ x in (n : ℝ)..n + 1, (x : ℂ) ^ (-z - 1) := by
@@ -43,9 +48,9 @@ theorem intervalIntegral_floor_exp_mul_cexp_neg_mul (a : ℕ → ℂ) {n : ℕ} 
     (Real.log_le_log hn' (by linarith)) fun t ht ↦ ?_
   rw [Real.floor_exp_eq_of_mem_Ioo ht]
 
-/-- The step function `t ↦ a ⌊exp t⌋₊` times `exp (-z t)` is interval integrable on each step
-`[log n, log (n + 1)]`, where for `n ≠ 0` it agrees with `a n exp (-z t)` away from the
-endpoints (and for `n = 0` the interval is degenerate). -/
+/-- The step function $`t \mapsto a \lfloor\exp t\rfloor_+` times $`\exp(-z(t))` is interval
+integrable on each step $`[\log n, \log (n + 1)]`, where for $`n \ne 0` it agrees with
+$`a(n) \exp(-z t)` away from the endpoints (and for $`n = 0` the interval is degenerate). -/
 theorem intervalIntegrable_floor_exp_mul_cexp_neg_mul (a : ℕ → ℂ) (n : ℕ) (z : ℂ) :
     IntervalIntegrable (fun t : ℝ ↦ a ⌊Real.exp t⌋₊ * cexp (-z * t)) volume
       (Real.log n) (Real.log (n + 1)) := by
@@ -57,8 +62,9 @@ theorem intervalIntegrable_floor_exp_mul_cexp_neg_mul (a : ℕ → ℂ) (n : ℕ
   rw [uIoo_of_le (Real.log_le_log hn' (by linarith))] at ht
   simp only [Real.floor_exp_eq_of_mem_Ioo ht]
 
-/-- For `0 ≤ t`, the step function `t ↦ a ⌊exp t⌋₊` only takes values `a n` with `1 ≤ n`, so it
-is bounded by `M` when the coefficients are bounded by `M` from `n = 1` on. -/
+/-- For $`0 \le t`, the step function $`t \mapsto a \lfloor\exp t\rfloor_+` only takes values
+$`a(n)` with $`1 \le n`, so it is bounded by {lean}`M` when the coefficients are bounded by
+{lean}`M` from $`n = 1` on. -/
 theorem norm_floor_exp_le {a : ℕ → ℂ} {M : ℝ} (hbound : ∀ n, 1 ≤ n → ‖a n‖ ≤ M)
     {t : ℝ} (ht : t ∈ Ici 0) :
     ‖a ⌊Real.exp t⌋₊‖ ≤ M :=

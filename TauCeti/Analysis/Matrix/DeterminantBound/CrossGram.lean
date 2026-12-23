@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 
+set_option doc.verso true
+
 /-!
 # Hadamard's inequality for a cross Gram matrix
 
@@ -24,8 +26,9 @@ open scoped ComplexOrder InnerProductSpace
 
 namespace Matrix
 
-/-- For rectangular matrices `A` and `B` of the same size, the squared norm of `det (Aᴴ * B)`
-is at most the product of the squared Euclidean norms of all columns of the two matrices. -/
+/-- For rectangular matrices {lean}`A` and {lean}`B` of the same size, the squared norm of
+{lean}`det (Aᴴ * B)` is at most the product of the squared Euclidean norms of all columns of the two
+matrices. -/
 theorem norm_det_conjTranspose_mul_sq_le_prod {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m]
     [Fintype n] [DecidableEq n] (A B : Matrix m n 𝕜) :
     ‖(Aᴴ * B).det‖ ^ 2 ≤ (∏ i, ‖toLp 2 (A.col i)‖ ^ 2) * (∏ i, ‖toLp 2 (B.col i)‖ ^ 2) := by

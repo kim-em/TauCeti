@@ -8,45 +8,49 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 public import TauCeti.LinearAlgebra.Matrix.Realify
 public import TauCeti.LinearAlgebra.Matrix.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature of a Hermitian matrix
 
-The *signature* of a Hermitian matrix is the number of its positive eigenvalues minus the number
-of its negative ones, the difference of the two indices of inertia of the Hermitian form
-`x ↦ xᴴ A x`. Mathlib's eigenvalues of a Hermitian matrix are real over any `RCLike` field, so
-`Matrix.IsHermitian.signature` is defined at that generality.
+The _signature_ of a Hermitian matrix is the number of its positive eigenvalues minus the number of
+its negative ones, the difference of the two indices of inertia of the Hermitian form
+$`x \mapsto x^{\mathsf{H}} A x`. Mathlib's eigenvalues of a Hermitian matrix are real over any
+{name}`RCLike` field, so {forward}`Matrix.IsHermitian.signature` is defined at that generality.
 
-The theory is developed over an `RCLike` field. A Hermitian form there is related to a real
-quadratic form through `Matrix.realify`, which turns it into a real quadratic form of twice the
-rank (`Matrix.IsHermitian.signature_realify`).
+The theory is developed over an {name}`RCLike` field. A Hermitian form there is related to a real
+quadratic form through {name}`Matrix.realify`, which turns it into a real quadratic form of twice
+the rank ({forward}`Matrix.IsHermitian.signature_realify`).
 
-That identity is what makes the real theory available here. In particular **Sylvester's law of
-inertia** over an `RCLike` field (`Matrix.IsHermitian.signature_congr`: the signature is unchanged
-by `A ↦ P * A * Pᴴ` for invertible `P`) follows from its real counterpart
-`Matrix.signature_congr`, and the signature of a real symmetric matrix read as a Hermitian
-complex matrix is its real signature (`Matrix.IsHermitian.signature_map_ofReal`).
+That identity is what makes the real theory available here. In particular *Sylvester's law of
+inertia* over an {name}`RCLike` field ({forward}`Matrix.IsHermitian.signature_congr`: the signature
+is unchanged by $`A \mapsto P A P^{\mathsf{H}}` for invertible $`P`) follows from its real
+counterpart {name}`Matrix.signature_congr`, and the signature of a real symmetric matrix read as a
+Hermitian complex matrix is its real signature ({forward}`Matrix.IsHermitian.signature_map_ofReal`).
 
 ## Main definitions
 
-* `Matrix.IsHermitian.signature`: positive eigenvalues counted against negative ones.
+* {forward}`Matrix.IsHermitian.signature`: positive eigenvalues counted against negative ones.
 
 ## Main results
 
-* `Matrix.IsHermitian.signature_diagonal`: over any `RCLike` field, a real diagonal matrix counts
-  its positive entries against its negative ones.
-* `Matrix.IsHermitian.signature_realify`: the realification has twice the signature.
-* `Matrix.IsHermitian.signature_congr`: Sylvester's law of inertia for Hermitian matrices.
-* `Matrix.IsHermitian.signature_fromBlocks_zero`: additivity along a block diagonal.
-* `Matrix.IsHermitian.signature_eq_of_congr_diagonal`: the signature read off an explicit
-  diagonalising `*`-congruence.
-* `Matrix.IsHermitian.signature_map_ofReal`: a real matrix keeps its real signature.
-* `Matrix.IsHermitian.signature_neg` and `Matrix.IsHermitian.signature_map_starRingEnd`:
-  negation negates the signature, entrywise conjugation preserves it.
+* {forward}`Matrix.IsHermitian.signature_diagonal`: over any {name}`RCLike` field, a real diagonal
+  matrix counts its positive entries against its negative ones.
+* {forward}`Matrix.IsHermitian.signature_realify`: the realification has twice the signature.
+* {forward}`Matrix.IsHermitian.signature_congr`: Sylvester's law of inertia for Hermitian matrices.
+* {forward}`Matrix.IsHermitian.signature_fromBlocks_zero`: additivity along a block diagonal.
+* {forward}`Matrix.IsHermitian.signature_eq_of_congr_diagonal`: the signature read off an explicit
+  diagonalising $`*`-congruence.
+* {forward}`Matrix.IsHermitian.signature_map_ofReal`: a real matrix keeps its real signature.
+* {forward}`Matrix.IsHermitian.signature_neg` and
+  {forward}`Matrix.IsHermitian.signature_map_starRingEnd`: negation negates the signature, entrywise
+  conjugation preserves it.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1, for the real theory this reduces to.
+* W. Ebeling, _Lattices and Codes_, Chapter 1, for the real theory this reduces to.
 -/
 
 public section
@@ -63,13 +67,13 @@ variable {𝕜 : Type*} [RCLike 𝕜] {A : Matrix ι ι 𝕜}
 ones.
 
 The eigenvalues do not depend on the decidability of equality on the index type, so the local
-decider here is invisible: `Matrix.IsHermitian.signature_def` identifies the definition with the
-one read off any `DecidableEq ι` instance. -/
+decider here is invisible: {forward}`Matrix.IsHermitian.signature_def` identifies the definition
+with the one read off any {lean}`DecidableEq ι` instance. -/
 noncomputable def signature (hA : A.IsHermitian) : ℤ :=
   letI := Classical.decEq ι
   ∑ i, if 0 < hA.eigenvalues i then (1 : ℤ) else if hA.eigenvalues i < 0 then -1 else 0
 
-/-- The signature read off the eigenvalues for any `DecidableEq ι` instance. -/
+/-- The signature read off the eigenvalues for any {lean}`DecidableEq ι` instance. -/
 theorem signature_def [DecidableEq ι] (hA : A.IsHermitian) :
     hA.signature =
       ∑ i, if 0 < hA.eigenvalues i then (1 : ℤ) else if hA.eigenvalues i < 0 then -1 else 0 := by
@@ -117,7 +121,7 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜] {A : Matrix ι ι 𝕜}
 
-/-- **The realification of a Hermitian matrix has twice its signature.** Each eigenvalue of a
+/-- *The realification of a Hermitian matrix has twice its signature.* Each eigenvalue of a
 Hermitian matrix occurs twice in the realified form. -/
 theorem signature_realify (hA : A.IsHermitian) :
     Matrix.signature A.realify = 2 * hA.signature := by
@@ -142,8 +146,8 @@ theorem signature_realify (hA : A.IsHermitian) :
   rw [key, Matrix.signature_diagonal, signature_def]
   ring
 
-/-- **Sylvester's law of inertia for Hermitian matrices.** The signature is unchanged by
-`*`-congruence `A ↦ P * A * Pᴴ` with `P` invertible. -/
+/-- *Sylvester's law of inertia for Hermitian matrices.* The signature is unchanged by
+$`*`-congruence $`A \mapsto P A P^{\mathsf{H}}` with {lean}`P` invertible. -/
 theorem signature_congr [DecidableEq ι] {P : Matrix ι ι 𝕜} (hP : IsUnit P.det)
     (hA : A.IsHermitian) :
     (Matrix.isHermitian_mul_mul_conjTranspose P hA).signature = hA.signature := by
@@ -154,7 +158,8 @@ theorem signature_congr [DecidableEq ι] {P : Matrix ι ι 𝕜} (hP : IsUnit P.
     hA.signature_realify] at h
   omega
 
-/-- A real matrix, read as a Hermitian matrix over an `RCLike` field, keeps its real signature. -/
+/-- A real matrix, read as a Hermitian matrix over an {name}`RCLike` field, keeps its real
+signature. -/
 @[simp]
 theorem signature_map_ofReal {M : Matrix ι ι ℝ} (hM : (M.map ((↑) : ℝ → 𝕜)).IsHermitian) :
     hM.signature = Matrix.signature M := by
@@ -169,7 +174,7 @@ theorem signature_zero :
   have hM : ((0 : Matrix ι ι ℝ).map ((↑) : ℝ → 𝕜)).IsHermitian := by simp
   simpa using hM.signature_map_ofReal
 
-/-- **The signature of a real diagonal matrix** counts its positive entries against its negative
+/-- *The signature of a real diagonal matrix* counts its positive entries against its negative
 ones. -/
 @[simp]
 theorem signature_diagonal [DecidableEq ι] {d : ι → ℝ} :
@@ -183,7 +188,7 @@ theorem signature_diagonal [DecidableEq ι] {d : ι → ℝ} :
     exact hB.signature_map_ofReal.trans (Matrix.signature_diagonal d)
   exact key _ (Matrix.diagonal_map (by simp)).symm
 
-/-- **The signature from an explicit diagonalising `*`-congruence.** -/
+/-- *The signature from an explicit diagonalising $`*`-congruence.* -/
 theorem signature_eq_of_congr_diagonal [DecidableEq ι] {P : Matrix ι ι 𝕜} (hP : IsUnit P.det)
     (hA : A.IsHermitian) {d : ι → ℝ} (h : P * A * Pᴴ = (Matrix.diagonal d).map ((↑) : ℝ → 𝕜)) :
     hA.signature = ∑ i, if 0 < d i then (1 : ℤ) else if d i < 0 then -1 else 0 := by
@@ -197,7 +202,7 @@ theorem signature_eq_of_congr_diagonal [DecidableEq ι] {P : Matrix ι ι 𝕜} 
   rw [← hA.signature_congr hP]
   exact key _ h
 
-/-- **Additivity of the signature along a block diagonal.** The realification of a
+/-- *Additivity of the signature along a block diagonal.* The realification of a
 block-diagonal matrix is, after reindexing, the block diagonal of the two realifications. -/
 @[simp]
 theorem signature_fromBlocks_zero {B : Matrix κ κ 𝕜} (hA : A.IsHermitian) (hB : B.IsHermitian) :

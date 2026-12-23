@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 
+set_option doc.verso true
+
 /-!
 # Product-seminorm bounds for continuous multilinear maps
 
@@ -15,10 +17,10 @@ A continuous multilinear map on spaces with defining seminorm families is bounde
 continuous target seminorm, by a constant times a product of finite suprema of source seminorms.
 This is the estimate needed to lift arbitrary continuous multilinear maps through the projective
 tensor topology, rather than only maps supplied with an explicit bound. More generally, the bound
-holds for a target seminorm `q` whenever `q ∘ f` is continuous at the origin.
+holds for a target seminorm $`q` whenever $`q \circ f` is continuous at the origin.
 
-The scaling argument reuses `MultilinearMap.bound_of_shell_of_norm_map_coord_zero` and the
-seminorm-induced normed-space argument of `Seminorm.bound_of_continuous`. No separation or
+The scaling argument reuses {name}`MultilinearMap.bound_of_shell_of_norm_map_coord_zero` and the
+seminorm-induced normed-space argument of {name}`Seminorm.bound_of_continuous`. No separation or
 completeness assumption is needed, and the main bound also covers maps of arity zero.
 -/
 
@@ -92,10 +94,10 @@ theorem multilinearMap_seminorm_le_of_box
       rw [div_mul_eq_mul_div, le_div_iff₀ (hε i), one_mul, mul_comm]
       exact (div_le_iff₀ (lt_trans zero_lt_one hc)).mp (hm i)
 
-/-- A multilinear map `f` on spaces with defining seminorm families admits a product bound for a
-target seminorm `q`, using finitely many of the defining source seminorms in each variable, as soon
-as `q ∘ f` is continuous at the origin. This holds in particular when `f` is continuous and `q` is a
-continuous seminorm. -/
+/-- A multilinear map {lean}`f` on spaces with defining seminorm families admits a product bound for
+a target seminorm {lean}`q`, using finitely many of the defining source seminorms in each variable,
+as soon as $`q \circ f` is continuous at the origin. This holds in particular when {lean}`f` is
+continuous and {lean}`q` is a continuous seminorm. -/
 theorem exists_multilinearMap_seminorm_bound
     {σ : ι → Type*} (p : ∀ i, SeminormFamily 𝕜 (E i) (σ i))
     [∀ i, TopologicalSpace (E i)] (hp : ∀ i, WithSeminorms (p i))
@@ -121,8 +123,8 @@ theorem exists_multilinearMap_seminorm_bound
 
 /-- A continuous bilinear map on spaces with defining seminorm families is bounded, for each
 continuous target seminorm, by a constant times a finite supremum of source seminorms in each
-variable. This is the two-variable case of `exists_multilinearMap_seminorm_bound`, for variables
-in two different spaces. -/
+variable. This is the two-variable case of {name}`exists_multilinearMap_seminorm_bound`, for
+variables in two different spaces. -/
 theorem exists_bilinearMap_seminorm_bound {E₁ E₂ σ₁ σ₂ : Type*} [AddCommGroup E₁] [Module 𝕜 E₁]
     [AddCommGroup E₂] [Module 𝕜 E₂] (p₁ : SeminormFamily 𝕜 E₁ σ₁) (p₂ : SeminormFamily 𝕜 E₂ σ₂)
     [TopologicalSpace E₁] [TopologicalSpace E₂] (hp₁ : WithSeminorms p₁) (hp₂ : WithSeminorms p₂)

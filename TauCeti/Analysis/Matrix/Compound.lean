@@ -13,21 +13,25 @@ import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Data.Finset.Sort
 
+set_option doc.verso true
+
 /-!
 # Euclidean operator norm of a compound matrix
 
-The operator norm of the matrix of all minors of size `r` is the product of the `r`
+The operator norm of the matrix of all minors of size $`r` is the product of the $`r`
 largest singular values of the original matrix. This provides a norm bound for each
 exterior-power factor in estimates for Schur matrices. The proof uses Cauchy–Binet on the
 source Gram matrix, then diagonalizes that square matrix; it does not require the original
 matrix to be square or to have full rank. For a diagram of columns, the product of the
 compound norms is regrouped by rows, so each singular value is raised to the length of its row.
 
-For the classical compound matrix identities see Horn and Johnson, *Matrix Analysis*,
-second edition. The application to Schur matrix growth is as in `New.weylNormSq_schur_le`
-in [lsernau/grh-lean, `Lib/GLn/SchurModule/SchurNorm.lean`][schur-norm].
+For the classical compound matrix identities see Horn and Johnson, _Matrix Analysis_,
+second edition. The application to Schur matrix growth is as in
+[New.weylNormSq\_schur\_le][schur-norm-207]
+in [lsernau/grh-lean, Lib/GLn/SchurModule/SchurNorm.lean][schur-norm].
 
 [schur-norm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/SchurNorm.lean
+[schur-norm-207]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/SchurNorm.lean#L207
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace Matrix
 variable {𝕜 : Type*} [RCLike 𝕜]
 variable {m n : Type*} [Fintype m] [Fintype n] [LinearOrder m] [LinearOrder n]
 
-/-- The diagonal compound has operator norm given by the product of the `r` largest
-entry norms, read in the decreasing enumeration `e`. -/
+/-- The diagonal compound has operator norm given by the product of the {lean}`r` largest
+entry norms, read in the decreasing enumeration {lean}`e`. -/
 theorem l2_opNorm_compound_diagonal (e : Fin (Fintype.card n) ≃ n) (d : n → 𝕜)
     (hd : Antitone fun i ↦ ‖d (e i)‖) {r : ℕ} (hr : r ≤ Fintype.card n) :
     ‖(diagonal d).compound r‖ = ∏ i : Fin r, ‖d (e (i.castLE hr))‖ := by
@@ -75,9 +79,9 @@ theorem IsHermitian.l2_opNorm_compound_eq_diagonal {A : Matrix n n 𝕜}
     compound_mul, compound_mul, compound_conjTranspose, ← star_eq_conjTranspose]
   exact CStarRing.norm_unitary_conj V _
 
-/-- The Euclidean operator norm of the `r`-th compound matrix is the product of the first `r`
-singular values in decreasing order. For `r = 0` this is `1`; for `r` greater than either
-matrix dimension it is `0`, using the zero tail of `LinearMap.singularValues`. -/
+/-- The Euclidean operator norm of the {lean}`r`-th compound matrix is the product of the first
+{lean}`r` singular values in decreasing order. For $`r = 0` this is $`1`; for {lean}`r` greater than
+either matrix dimension it is $`0`, using the zero tail of {name}`LinearMap.singularValues`. -/
 theorem l2_opNorm_compound (A : Matrix m n 𝕜) (r : ℕ) :
     ‖A.compound r‖ = ∏ i ∈ range r, (toEuclideanLin A).singularValues i := by
   by_cases hr : r ≤ Fintype.card n
@@ -106,9 +110,9 @@ theorem l2_opNorm_compound (A : Matrix m n 𝕜) (r : ℕ) :
     exact (LinearMap.singularValues_eq_zero_iff_le_finrank_range _).2
       ((LinearMap.finrank_range_le _).trans_eq finrank_euclideanSpace)
 
-/-- For a collection of column heights `h`, the product of the associated compound norms
-is a product over rows: the singular value at index `i` occurs once for each column with
-height greater than `i`. The cutoff `k` may be any common upper bound on the heights. -/
+/-- For a collection of column heights {lean}`h`, the product of the associated compound norms
+is a product over rows: the singular value at index $`i` occurs once for each column with
+height greater than $`i`. The cutoff {lean}`k` may be any common upper bound on the heights. -/
 theorem prod_l2_opNorm_compound {ι : Type*} (A : Matrix m n 𝕜) (s : Finset ι) (h : ι → ℕ)
     {k : ℕ} (hk : ∀ j ∈ s, h j ≤ k) :
     ∏ j ∈ s, ‖A.compound (h j)‖ =

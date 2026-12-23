@@ -13,53 +13,58 @@ public import TauCeti.Topology.MetricSpace.SphericallyComplete
 import Mathlib.Analysis.Normed.Group.Ultra
 import Mathlib.LinearAlgebra.LinearPMap
 import TauCeti.Analysis.Normed.Module.Seminorm.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonarchimedean Hahn–Banach theorem for seminorms and locally convex spaces
 
-Over a normed field, Ingleton's nonarchimedean Hahn–Banach theorem extends any linear map
-`f : U →ₗ[K] W` dominated by a nonarchimedean seminorm `p` on `V` to all of `V` while preserving
-the bound `‖g x‖ ≤ p x`, provided that the codomain `W` is ultrapseudometric and spherically
-complete. In contrast to the real and complex Hahn–Banach theorem, the codomain `W` need not be
-one-dimensional: spherical completeness supplies a common point in the pairwise-intersecting family
-of closed balls `closedBall (f u) (p (u - v))` needed for the one-step extension, and Zorn's lemma
-completes the proof.
+Over a normed field, Ingleton's nonarchimedean Hahn–Banach theorem extends any linear map $`f`,
+$`K`-linear from $`U` to $`W`, dominated by a nonarchimedean seminorm $`p` on $`V` to all of $`V`
+while preserving the bound $`\|g x\| \le p x`, provided that the codomain $`W` is ultrapseudometric
+and spherically complete. In contrast to the real and complex Hahn–Banach theorem, the codomain $`W`
+need not be one-dimensional: spherical completeness supplies a common point in the
+pairwise-intersecting family of closed balls $`\operatorname{closedBall}(f(u), p(u - v))` needed for
+the one-step extension, and Zorn's lemma completes the proof.
 
 In a locally convex space whose topology is induced by a family of nonarchimedean seminorms, every
 continuous linear map from a subspace into a spherically complete ultrapseudometric space extends
-continuously to the whole space. When the scalar field `K` is itself ultrametric and spherically
+continuously to the whole space. When the scalar field $`K` is itself ultrametric and spherically
 complete, continuous linear functionals separate points from closed subspaces, characterize
-subspace closures, and separate points in every `T₀` space.
+subspace closures, and separate points in every $`T_0` space.
 
 ## Main results
 
-* `LinearMap.exists_extension_norm_le_of_isNonarchimedean`: Ingleton's nonarchimedean
+* {forward}`LinearMap.exists_extension_norm_le_of_isNonarchimedean`: Ingleton's nonarchimedean
   Hahn–Banach theorem for a linear map dominated by a nonarchimedean seminorm.
-* `LinearMap.exists_continuous_extension_norm_le_of_isNonarchimedean`: continuous version when the
-  dominating nonarchimedean seminorm is continuous.
-* `Submodule.exists_strongDual_eq_zero_apply_eq_one_norm_le_of_isNonarchimedean`: quantitative
-  separation of a vector from a submodule with respect to a continuous nonarchimedean seminorm.
-* `Seminorm.IsOrthogonalOn.exists_strongDual_coordinate_of_isNonarchimedean`: coordinate
+* {forward}`LinearMap.exists_continuous_extension_norm_le_of_isNonarchimedean`: continuous version
+  when the dominating nonarchimedean seminorm is continuous.
+* {forward}`Submodule.exists_strongDual_eq_zero_apply_eq_one_norm_le_of_isNonarchimedean`:
+  quantitative separation of a vector from a submodule with respect to a continuous nonarchimedean
+  seminorm.
+* {forward}`Seminorm.IsOrthogonalOn.exists_strongDual_coordinate_of_isNonarchimedean`: coordinate
   functionals of an orthogonal family for a continuous nonarchimedean seminorm.
-* `Seminorm.IsOrthogonalOn.exists_strongDual_apply_eq_one_of_isNonarchimedean`: a continuous
-  linear functional equal to `1` on an orthogonal family bounded below by a positive constant.
-* `WithSeminorms.exists_extension_of_isNonarchimedean`: continuous extension of a linear map from
-  a subspace of a nonarchimedean locally convex space into a spherically complete ultrapseudometric
-  space.
-* `WithSeminorms.exists_strongDual_eq_zero_of_notMem_closure_of_isNonarchimedean`: separation of a
-  vector from a closed subspace by a continuous linear functional.
-* `WithSeminorms.mem_closure_iff_forall_strongDual_eq_zero_of_isNonarchimedean`: closure of a
-  subspace coincides with the intersection of kernels of continuous linear functionals vanishing
+* {forward}`Seminorm.IsOrthogonalOn.exists_strongDual_apply_eq_one_of_isNonarchimedean`: a
+  continuous linear functional equal to $`1` on an orthogonal family bounded below by a positive
+  constant.
+* {forward}`WithSeminorms.exists_extension_of_isNonarchimedean`: continuous extension of a linear
+  map from a subspace of a nonarchimedean locally convex space into a spherically complete
+  ultrapseudometric space.
+* {forward}`WithSeminorms.exists_strongDual_eq_zero_of_notMem_closure_of_isNonarchimedean`:
+  separation of a vector from a closed subspace by a continuous linear functional.
+* {forward}`WithSeminorms.mem_closure_iff_forall_strongDual_eq_zero_of_isNonarchimedean`: closure of
+  a subspace coincides with the intersection of kernels of continuous linear functionals vanishing
   on it.
-* `WithSeminorms.separatingDual_of_isNonarchimedean`: a `T₀` locally convex space defined by
-  nonarchimedean seminorms over a spherically complete ultrametric field has separating dual.
+* {forward}`WithSeminorms.separatingDual_of_isNonarchimedean`: a $`T_0` locally convex space defined
+  by nonarchimedean seminorms over a spherically complete ultrametric field has separating dual.
 
 ## References
 
-* A. W. Ingleton, *The Hahn–Banach theorem for non-Archimedean-valued fields*,
+* A. W. Ingleton, _The Hahn–Banach theorem for non-Archimedean-valued fields_,
   Proc. Cambridge Philos. Soc. 48 (1952), 41–45.
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §9.
-* C. Perez-Garcia and W. H. Schikhof, *Locally Convex Spaces over Non-Archimedean Valued Fields*,
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §9.
+* C. Perez-Garcia and W. H. Schikhof, _Locally Convex Spaces over Non-Archimedean Valued Fields_,
   Cambridge Studies in Advanced Mathematics 119, Cambridge University Press, 2010, Chapter 4.
 -/
 
@@ -77,7 +82,7 @@ variable {K V W : Type*} [NormedField K] [AddCommGroup V] [Module K V]
   [TauCeti.SphericallyCompleteSpace W]
 
 /-- One-step extension of a partially defined linear map dominated by a nonarchimedean seminorm
-onto `q.domain ⊔ K ∙ v`. -/
+onto {lean}`q.domain ⊔ K ∙ v`. -/
 private theorem exists_supSpanSingleton_norm_le {p : Seminorm K V} (hp : IsNonarchimedean p)
     (q : V →ₗ.[K] W) (hq : ∀ u : q.domain, ‖q u‖ ≤ p u) {v : V} (hv : v ∉ q.domain) :
     ∃ q' : V →ₗ.[K] W, q < q' ∧ ∀ u : q'.domain, ‖q' u‖ ≤ p u := by
@@ -118,10 +123,10 @@ private theorem exists_supSpanSingleton_norm_le {p : Seminorm K V} (hp : IsNonar
         _ = p (-(u + a • v)) := by rw [harg]
         _ = p (u + a • v) := map_neg_eq_map p _
 
-/-- **Ingleton's nonarchimedean Hahn–Banach theorem** (seminorm form): a linear map `f : U →ₗ[K] W`
-from a submodule `U` into a spherically complete ultrapseudometric space `W`, dominated by a
-nonarchimedean seminorm `p` on `V`, extends to a linear map `g : V →ₗ[K] W` satisfying
-`‖g x‖ ≤ p x` for all `x : V`. -/
+/-- *Ingleton's nonarchimedean Hahn–Banach theorem* (seminorm form): a linear map
+{lean}`f : U →ₗ[K] W` from a submodule {lean}`U` into a spherically complete ultrapseudometric space
+{lean}`W`, dominated by a nonarchimedean seminorm {lean}`p` on {lean}`V`, extends to a linear map
+$`g` of type {lean}`V →ₗ[K] W` satisfying $`\|g x\| \le p x` for all $`x : V`. -/
 theorem exists_extension_norm_le_of_isNonarchimedean {U : Submodule K V} (f : U →ₗ[K] W)
     {p : Seminorm K V} (hp : IsNonarchimedean p) (hfp : ∀ u : U, ‖f u‖ ≤ p u) :
     ∃ g : V →ₗ[K] W, (∀ u : U, g u = f u) ∧ ∀ x, ‖g x‖ ≤ p x := by
@@ -149,8 +154,8 @@ theorem exists_extension_norm_le_of_isNonarchimedean {U : Submodule K V} (f : U 
   exact (hfq.2 (x := u) (y := ⟨u, trivial⟩) rfl).symm
 
 /-- Continuous version of Ingleton's nonarchimedean Hahn–Banach theorem: if the dominating
-nonarchimedean seminorm `p` is continuous on a topological additive group `V`, then the extended
-linear map is continuous. -/
+nonarchimedean seminorm {lean}`p` is continuous on a topological additive group {lean}`V`, then the
+extended linear map is continuous. -/
 theorem exists_continuous_extension_norm_le_of_isNonarchimedean [TopologicalSpace V]
     [IsTopologicalAddGroup V] {U : Submodule K V} (f : U →ₗ[K] W) {p : Seminorm K V}
     (hp_na : IsNonarchimedean p) (hp_cont : Continuous p) (hfp : ∀ u : U, ‖f u‖ ≤ p u) :
@@ -174,9 +179,10 @@ variable {K V : Type*} [NormedField K] [IsUltrametricDist K]
   [TauCeti.SphericallyCompleteSpace K]
   [AddCommGroup V] [Module K V] [TopologicalSpace V] [IsTopologicalAddGroup V]
 
-/-- Given a continuous nonarchimedean seminorm `q`, a submodule `U`, a vector `v`, and `0 < r`
-with `r ≤ q (u - v)` for all `u ∈ U`, there exists a continuous linear functional vanishing on
-`U`, taking the value `1` at `v`, and bounded by `r⁻¹ * q x` everywhere. -/
+/-- Given a continuous nonarchimedean seminorm {lean}`q`, a submodule {lean}`U`, a vector {lean}`v`,
+and $`0 < r` with $`r \le q (u - v)` for all $`u \in U`, there exists a continuous linear functional
+vanishing on {lean}`U`, taking the value $`1` at {lean}`v`, and bounded by $`r^{-1} \cdot q(x)`
+everywhere. -/
 theorem exists_strongDual_eq_zero_apply_eq_one_norm_le_of_isNonarchimedean (U : Submodule K V)
     {q : Seminorm K V} (hq_na : IsNonarchimedean q) (hq_cont : Continuous q)
     {v : V} {r : ℝ} (hr : 0 < r) (hdist : ∀ u ∈ U, r ≤ q (u - v)) :
@@ -227,9 +233,11 @@ variable {K V ι : Type*} [NormedField K] [IsUltrametricDist K]
   [TauCeti.SphericallyCompleteSpace K]
   [AddCommGroup V] [Module K V] [TopologicalSpace V] [IsTopologicalAddGroup V] {q : Seminorm K V}
 
-/-- A term `v j` of a `q`-orthogonal family on `T` with `q (v j) ≠ 0`, for a continuous
-nonarchimedean seminorm `q`, has a coordinate functional: a continuous linear functional equal to
-`1` at `v j`, vanishing at the other terms, and bounded by `q / q (v j)`. -/
+/-- A term {lean}`v j` of a {lean}`q`-orthogonal family on {lean}`T` with {lean}`q (v j) ≠ 0`, for a
+continuous nonarchimedean seminorm {lean}`q`, has a coordinate functional: a continuous linear
+functional equal to $`1` at {lean}`v j`, vanishing at the other terms, and bounded by
+$`q / q(v(j))`.
+-/
 theorem exists_strongDual_coordinate_of_isNonarchimedean {v : ι → V} {T : Set ι}
     (hT : q.IsOrthogonalOn v T) (hq : IsNonarchimedean q) (hqc : Continuous q) {j : ι}
     (hj : j ∈ T) (hpos : 0 < q (v j)) :
@@ -249,8 +257,9 @@ theorem exists_strongDual_coordinate_of_isNonarchimedean {v : ι → V} {T : Set
   rw [mul_comm]
   exact (le_inv_mul_iff₀ hpos).1 (hℓq x)
 
-/-- A `q`-orthogonal family `v` on `A` whose terms have seminorm at least `c > 0`, for a continuous
-nonarchimedean seminorm `q`, admits a continuous linear functional equal to `1` at every term. -/
+/-- A {lean}`q`-orthogonal family {lean}`v` on {lean}`A` whose terms have seminorm at least
+$`c > 0`, for a continuous nonarchimedean seminorm {lean}`q`, admits a continuous linear functional
+equal to $`1` at every term. -/
 theorem exists_strongDual_apply_eq_one_of_isNonarchimedean {v : ι → V} {A : Set ι}
     (hA : q.IsOrthogonalOn v A) (hq : IsNonarchimedean q) (hqc : Continuous q) {c : ℝ}
     (hc : 0 < c) (hcA : ∀ j ∈ A, c ≤ q (v j)) :
@@ -309,7 +318,7 @@ variable {K V W ι : Type*} [NontriviallyNormedField K] [AddCommGroup V] [Module
   [SeminormedAddCommGroup W] [NormedSpace K W] [IsUltrametricDist W]
   [TauCeti.SphericallyCompleteSpace W]
 
-/-- **Nonarchimedean Hahn–Banach theorem** for locally convex spaces: in a space whose topology is
+/-- *Nonarchimedean Hahn–Banach theorem* for locally convex spaces: in a space whose topology is
 induced by a family of nonarchimedean seminorms, every continuous linear map from a subspace into
 a spherically complete ultrapseudometric space extends continuously to the whole space. -/
 theorem exists_extension_of_isNonarchimedean (hp : WithSeminorms p)
@@ -334,8 +343,9 @@ variable {K V ι : Type*} [NormedField K] [IsUltrametricDist K]
   [AddCommGroup V] [Module K V] [TopologicalSpace V] {p : SeminormFamily K V ι}
 
 /-- In a locally convex space defined by a family of nonarchimedean seminorms over a spherically
-complete ultrametric field, any vector outside the closure of a submodule `U` can be separated from
-`U` by a continuous linear functional vanishing on `U` and taking the value `1` at `v`. -/
+complete ultrametric field, any vector outside the closure of a submodule {lean}`U` can be separated
+from {lean}`U` by a continuous linear functional vanishing on {lean}`U` and taking the value $`1` at
+{lean}`v`. -/
 theorem exists_strongDual_eq_zero_of_notMem_closure_of_isNonarchimedean (hp : WithSeminorms p)
     (hp_na : ∀ i, IsNonarchimedean (p i)) (U : Submodule K V) {v : V}
     (hv : v ∉ closure (U : Set V)) :
@@ -353,8 +363,8 @@ theorem exists_strongDual_eq_zero_of_notMem_closure_of_isNonarchimedean (hp : Wi
   exact ⟨ℓ, hℓU, hℓv⟩
 
 /-- In a locally convex space defined by a family of nonarchimedean seminorms over a spherically
-complete ultrametric field, a vector lies in the closure of a submodule `U` iff every continuous
-linear functional vanishing on `U` also vanishes at `v`. -/
+complete ultrametric field, a vector lies in the closure of a submodule {lean}`U` iff every
+continuous linear functional vanishing on {lean}`U` also vanishes at {lean}`v`. -/
 theorem mem_closure_iff_forall_strongDual_eq_zero_of_isNonarchimedean (hp : WithSeminorms p)
     (hp_na : ∀ i, IsNonarchimedean (p i)) (U : Submodule K V) {v : V} :
     v ∈ closure (U : Set V) ↔ ∀ ℓ : StrongDual K V, (∀ u ∈ U, ℓ u = 0) → ℓ v = 0 := by
@@ -366,7 +376,7 @@ theorem mem_closure_iff_forall_strongDual_eq_zero_of_isNonarchimedean (hp : With
       hp.exists_strongDual_eq_zero_of_notMem_closure_of_isNonarchimedean hp_na U hv
     exact one_ne_zero (hℓv.symm.trans (h ℓ hℓU))
 
-/-- A `T₀` locally convex space defined by a family of nonarchimedean seminorms over a spherically
+/-- A $`T_0` locally convex space defined by a family of nonarchimedean seminorms over a spherically
 complete ultrametric field has separating continuous dual. -/
 theorem separatingDual_of_isNonarchimedean [T0Space V] (hp : WithSeminorms p)
     (hp_na : ∀ i, IsNonarchimedean (p i)) : SeparatingDual K V := by

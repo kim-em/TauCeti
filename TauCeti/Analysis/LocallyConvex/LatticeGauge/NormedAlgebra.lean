@@ -6,18 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.LocallyConvex.LatticeGauge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normed algebras and modules from scalar lattice gauges
 
-`latticeGaugeNormedRing` and `latticeGaugeNormedCommRing` give a multiplicatively closed lattice
-in a Hausdorff uniform algebra its scalar gauge as a ring norm with the original uniformity.
-They use `latticeGaugeNormedAddCommGroup` and `latticeGauge_mul_le`.
-`latticeGaugeNormedAlgebra` gives the normed algebra structure over the base field, using
-`latticeGauge_smul`. If the algebra is nonzero and its lattice contains one,
-`normOneClass_latticeGaugeNormedRing` supplies the normalization needed for Tate scalars.
-For a module lattice stable under the algebra lattice, `isBoundedSMul_latticeGauge` packages
-`latticeGauge_smul_le` as the contractive action needed by the ring-scalar operator norm.
+{forward (full := TauCeti.latticeGaugeNormedRing)}`latticeGaugeNormedRing` and
+{forward (full := TauCeti.latticeGaugeNormedCommRing)}`latticeGaugeNormedCommRing` give a
+multiplicatively closed lattice in a Hausdorff uniform algebra its scalar gauge as a ring norm with
+the original uniformity. They use {forward_lean (ns := TauCeti)}`latticeGaugeNormedAddCommGroup` and
+{name (full := TauCeti.latticeGauge_mul_le)}`latticeGauge_mul_le`.
+{forward (full := TauCeti.latticeGaugeNormedAlgebra)}`latticeGaugeNormedAlgebra` gives the normed
+algebra structure over the base field, using
+{name (full := TauCeti.latticeGauge_smul)}`latticeGauge_smul`. If the algebra is nonzero and its
+lattice contains one,
+{forward (full := TauCeti.normOneClass_latticeGaugeNormedRing)}`normOneClass_latticeGaugeNormedRing`
+supplies the normalization needed for Tate scalars. For a module lattice stable under the algebra
+lattice, {forward (full := TauCeti.isBoundedSMul_latticeGauge)}`isBoundedSMul_latticeGauge` packages
+{name (full := TauCeti.latticeGauge_smul_le)}`latticeGauge_smul_le` as the contractive action needed
+by the ring-scalar operator norm.
 -/
 
 public section
@@ -40,7 +49,7 @@ noncomputable abbrev latticeGaugeNormedRing : NormedRing A :=
     dist_eq := dist_eq_norm_neg_add
     norm_mul_le := latticeGauge_mul_le (absorbent_nhds_zero hAn) hAm }
 
-/-- The norm projection of `latticeGaugeNormedRing` is the scalar lattice gauge. This equation
+/-- The norm projection of {name}`latticeGaugeNormedRing` is the scalar lattice gauge. This equation
 lets callers compute the ring norm without unfolding its construction from the additive norm. -/
 @[simp] theorem latticeGaugeNormedRing_norm (a : A) :
     @Norm.norm A (latticeGaugeNormedRing hAb hAa hAn hAu hAm).toNorm a =
@@ -98,7 +107,7 @@ variable {B : Type*} [CommRing B] [Algebra K B] [UniformSpace B] [IsUniformAddGr
   [ContinuousSMul K B] [T2Space B] {B₀ : Set B}
 
 /-- The scalar lattice gauge as a norm on a commutative coefficient algebra. Its underlying
-`NormedRing` is `latticeGaugeNormedRing`. -/
+{name}`NormedRing` is {name}`latticeGaugeNormedRing`. -/
 noncomputable abbrev latticeGaugeNormedCommRing (hb : Balanced K B₀) (ha : B₀ + B₀ ⊆ B₀)
     (hn : B₀ ∈ 𝓝 0) (hu : IsVonNBounded K B₀) (hm : B₀ * B₀ ⊆ B₀) : NormedCommRing B :=
   { latticeGaugeNormedRing hb ha hn hu hm, ‹CommRing B› with }

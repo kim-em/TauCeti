@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso true
+
 /-!
 # Square roots of real determinants
 

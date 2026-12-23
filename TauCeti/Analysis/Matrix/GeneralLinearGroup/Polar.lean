@@ -11,42 +11,47 @@ public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Connected
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.IdentityComponent
 public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Cartan
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.StableComponent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary representatives of the stable component group
 
-Applying `Units.exists_unitary_joined` to the C⋆-algebras `CStarMatrix n n A`, every invertible
-matrix over a unital C⋆-algebra `A` is joined in `GLₙ(A)` to a unitary matrix, its polar unitary.
-Consequently every class of the stable component group `π₀ GL_∞(A)` is the class of a unitary
-matrix.
+Applying {name}`Units.exists_unitary_joined` to the C⋆-algebras {forward_lean}`CStarMatrix n n A`,
+every invertible matrix over a unital C⋆-algebra $`A` is joined in $`\operatorname{GL}_n(A)` to a
+unitary matrix, its polar unitary. Consequently every class of the stable component group
+$`\pi_0 \operatorname{GL}_{\infty}(A)` is the class of a unitary matrix.
 
 The polar unitary also retracts the invertible elements onto the unitaries continuously
-(`Unitary.joined_of_joined_toUnits`), so two unitary matrices joined by a path of invertible
-matrices are joined by a path of unitary matrices. Since `GLₙ(A)` is locally path connected, this
-describes `π₀ GL_∞(A)` through unitary matrices: two unitary matrices have the same class exactly
-when, after one common stabilization, they are joined by a path of unitary matrices. As block sum
-is the group law (`TauCeti.StableComponentGroup.mk_blockSumGL`), `diag(u, v)` and `diag(uv, 1)`
-are joined by a path of unitaries after a stabilization.
+({name}`Unitary.joined_of_joined_toUnits`), so two unitary matrices joined by a path of invertible
+matrices are joined by a path of unitary matrices. Since $`\operatorname{GL}_n(A)` is locally path
+connected, this describes $`\pi_0 \operatorname{GL}_{\infty}(A)` through unitary matrices: two
+unitary matrices have the same class exactly when, after one common stabilization, they are joined
+by a path of unitary matrices. As block sum is the group law
+({name}`TauCeti.StableComponentGroup.mk_blockSumGL`), $`\operatorname{diag}(u, v)` and
+$`\operatorname{diag}(uv, 1)` are joined by a path of unitaries after a stabilization.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.exists_mem_unitary_joined`: every invertible matrix is joined in
-  `GLₙ(A)` to a unitary matrix.
-* `TauCeti.StableComponentGroup.exists_mem_unitary_mk_eq_mk`,
-  `TauCeti.StableComponentGroup.exists_mem_unitary_mk_eq`: unitary matrices represent every
+* {forward}`Matrix.GeneralLinearGroup.exists_mem_unitary_joined`: every invertible matrix is joined
+  in $`\operatorname{GL}_n(A)` to a unitary matrix.
+* {forward}`TauCeti.StableComponentGroup.exists_mem_unitary_mk_eq_mk`,
+  {forward}`TauCeti.StableComponentGroup.exists_mem_unitary_mk_eq`: unitary matrices represent every
   class of the stable component group.
-* `Matrix.GeneralLinearGroup.joined_unitary_of_joined_toUnits`: unitary matrices joined through
-  invertible matrices are joined through unitary matrices.
-* `TauCeti.StableComponentGroup.mk_eq_mk_iff_exists_path_unitary`: the stable homotopy criterion
-  for unitary matrices.
-* `TauCeti.StableComponentGroup.exists_path_unitary_blockSumGL`: `diag(u, v)` and `diag(uv, 1)`
-  are stably joined by a path of unitary matrices.
+* {forward}`Matrix.GeneralLinearGroup.joined_unitary_of_joined_toUnits`: unitary matrices joined
+  through invertible matrices are joined through unitary matrices.
+* {forward}`TauCeti.StableComponentGroup.mk_eq_mk_iff_exists_path_unitary`: the stable homotopy
+  criterion for unitary matrices.
+* {forward}`TauCeti.StableComponentGroup.exists_path_unitary_blockSumGL`:
+  $`\operatorname{diag}(u, v)` and $`\operatorname{diag}(uv, 1)` are stably joined by a path of
+  unitary matrices.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §8.1, Definition 8.1.1 and Proposition 8.1.3.
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), §2.1.
 -/
 
@@ -56,8 +61,8 @@ section Matrix
 
 variable {A : Type*} [CStarAlgebra A]
 
-/-- Every invertible matrix over a unital C⋆-algebra is joined in `GLₙ(A)` to a unitary matrix,
-its polar unitary computed in `CStarMatrix n n A`. -/
+/-- Every invertible matrix over a unital C⋆-algebra is joined in $`\operatorname{GL}_n(A)` to a
+unitary matrix, its polar unitary computed in {lean}`CStarMatrix n n A`. -/
 theorem Matrix.GeneralLinearGroup.exists_mem_unitary_joined {n : Type*} [Fintype n]
     [DecidableEq n] (u : GL n A) :
     ∃ v : GL n A, (v : Matrix n n A) ∈ unitary (Matrix n n A) ∧ Joined u v := by
@@ -105,7 +110,7 @@ theorem exists_mem_unitary_mk_eq (x : StableComponentGroup A) :
   obtain ⟨n, u, rfl⟩ := exists_mk x
   exact ⟨n, exists_mem_unitary_mk_eq_mk u⟩
 
-/-- **The stable homotopy criterion for unitaries**: two unitary matrices over a unital
+/-- *The stable homotopy criterion for unitaries*: two unitary matrices over a unital
 C⋆-algebra have the same class in the stable component group exactly when, after one common
 stabilization, they are joined by a path of unitary matrices. -/
 theorem mk_eq_mk_iff_exists_path_unitary {n : ℕ} {u v : GL (Fin n) A}
@@ -130,8 +135,10 @@ theorem mk_eq_mk_iff_exists_path_unitary {n : ℕ} {u v : GL (Fin n) A}
   · rw [map_mul, map_inv]
     exact (Joined.inv_mul_mem_connectedComponentOfOne ⟨γ⟩)
 
-/-- Over a unital C⋆-algebra, `diag(u, v)` and `diag(uv, 1)` are joined by a path of unitary
-matrices after a stabilization, for unitary matrices `u` and `v` of equal size. -/
+/-- Over a unital C⋆-algebra, $`\operatorname{diag}(u, v)` and $`\operatorname{diag}(uv, 1)` are
+joined by a path of unitary matrices after a stabilization, for unitary matrices {lean}`u` and
+{lean}`v` of equal size.
+-/
 theorem exists_path_unitary_blockSumGL {n : ℕ} {u v : GL (Fin n) A}
     (hu : (u : Matrix (Fin n) (Fin n) A) ∈ unitary _)
     (hv : (v : Matrix (Fin n) (Fin n) A) ∈ unitary _) :

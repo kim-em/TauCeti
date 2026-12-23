@@ -8,46 +8,51 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HoffmanWielandt.Basic
 public import TauCeti.Analysis.InnerProductSpace.HoffmanWielandt.Singular
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hoffman–Wielandt inequality for Hermitian matrices
 
-For Hermitian `n × n` matrices `A` and `B` over `ℝ` or `ℂ`, with eigenvalues
-`λ₁(A) ≥ ⋯ ≥ λₙ(A)` and `λ₁(B) ≥ ⋯ ≥ λₙ(B)` listed in decreasing order with multiplicity, the
-**Hoffman–Wielandt inequality** bounds the Euclidean distance between the sorted spectra by the
+For Hermitian $`n \times n` matrices $`A` and $`B` over $`\mathbb{R}` or $`\mathbb{C}`, with
+eigenvalues $`\lambda_1(A) \ge \cdots \ge \lambda_n(A)` and
+$`\lambda_1(B) \ge \cdots \ge \lambda_n(B)` listed in decreasing order with multiplicity, the
+*Hoffman–Wielandt inequality* bounds the Euclidean distance between the sorted spectra by the
 Frobenius distance between the matrices:
 
-`∑ᵢ (λᵢ(A) - λᵢ(B))² ≤ ‖A - B‖_F²`.
+$`\sum_i (\lambda_i(A) - \lambda_i(B))^2 \le \|A - B\|_F^2`.
 
 This is the matrix form of the operator inequality
-`LinearMap.IsSymmetric.sum_sq_eigenvalues_sub_le_sum_sq_norm_apply`, applied to
-`Matrix.toEuclideanLin A` and `Matrix.toEuclideanLin B` in the standard orthonormal basis. The
-Frobenius norm is Mathlib's `Matrix.frobeniusNormedAddCommGroup`, available through
-`open scoped Matrix.Norms.Frobenius`.
+{name}`LinearMap.IsSymmetric.sum_sq_eigenvalues_sub_le_sum_sq_norm_apply`, applied to
+{name}`Matrix.toEuclideanLin` of $`A` and {name}`Matrix.toEuclideanLin` of $`B` in the standard
+orthonormal basis. The Frobenius norm is Mathlib's {name}`Matrix.frobeniusNormedAddCommGroup`,
+available through `open scoped Matrix.Norms.Frobenius`.
 
 Combined with the Cauchy–Schwarz inequality it shows that integrals of Lipschitz functions
-against empirical spectral measures are Lipschitz in the matrix: if `f` is `K`-Lipschitz, then
+against empirical spectral measures are Lipschitz in the matrix: if $`f` is $`K`-Lipschitz, then
 
-`‖∫ f dL_A - ∫ f dL_B‖ ≤ K ‖A - B‖_F / √n`.
+$`\left\|\int f \, dL_A - \int f \, dL_B\right\| \le K \|A - B\|_F / \sqrt{n}`.
 
 This is the deterministic estimate behind truncation and concentration arguments for random
 matrices: a perturbation of small Frobenius norm hardly moves linear spectral statistics, and the
-map `A ↦ ∫ f dL_A` is a Lipschitz function of the matrix entries.
+map $`A \mapsto \int f \, dL_A` is a Lipschitz function of the matrix entries.
 
 ## Main results
 
-* `Matrix.IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq`: the Hoffman–Wielandt
-  inequality `∑ᵢ (λᵢ(A) - λᵢ(B))² ≤ ‖A - B‖_F²`.
-* `Matrix.sum_sq_singularValues_toEuclideanLin_sub_le_frobenius_norm_sub_sq`: the rectangular
-  singular-value Hoffman–Wielandt inequality.
-* `Matrix.norm_integral_spectralMeasure_sub_integral_spectralMeasure_le`: for a `K`-Lipschitz
-  `f`, `‖∫ f dL_A - ∫ f dL_B‖ ≤ K ‖A - B‖_F / √n`.
+* {forward}`Matrix.IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq`: the
+  Hoffman–Wielandt inequality $`\sum_i (\lambda_i(A) - \lambda_i(B))^2 \le \|A - B\|_F^2`.
+* {forward}`Matrix.sum_sq_singularValues_toEuclideanLin_sub_le_frobenius_norm_sub_sq`: the
+  rectangular singular-value Hoffman–Wielandt inequality.
+* {forward}`Matrix.norm_integral_spectralMeasure_sub_integral_spectralMeasure_le`: for a
+  $`K`-Lipschitz $`f`,
+  $`\left\|\int f \, dL_A - \int f \, dL_B\right\| \le K \|A - B\|_F / \sqrt{n}`.
 
 ## References
 
-* A. J. Hoffman, H. W. Wielandt, *The variation of the spectrum of a normal matrix*, Duke Math. J.
-  **20** (1953), 37–39.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* A. J. Hoffman, H. W. Wielandt, _The variation of the spectrum of a normal matrix_, Duke Math. J.
+  *20* (1953), 37–39.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), Lemma 2.1.19 and §2.3.1.
 -/
 
@@ -61,7 +66,7 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜] {A B : Matrix n n 𝕜}
 
-/-- **The singular-value Hoffman–Wielandt inequality** for same-shaped rectangular matrices:
+/-- *The singular-value Hoffman–Wielandt inequality* for same-shaped rectangular matrices:
 the squared distance between any initial segment of their ordered singular values is bounded
 by the squared Frobenius norm of their difference. Singular values beyond either dimension
 are zero, so the segment length is unrestricted. -/
@@ -76,8 +81,8 @@ theorem sum_sq_singularValues_toEuclideanLin_sub_le_frobenius_norm_sub_sq
     LinearMap.sum_sq_singularValues_sub_le_sq_frobenius_apply_sub
       (Matrix.toEuclideanLin A) (Matrix.toEuclideanLin B) (k := k)
 
-/-- **The Hoffman–Wielandt inequality** for Hermitian matrices: the squared Euclidean distance
-between the decreasingly sorted spectra is at most the squared Frobenius norm `‖A - B‖_F²`. -/
+/-- *The Hoffman–Wielandt inequality* for Hermitian matrices: the squared Euclidean distance
+between the decreasingly sorted spectra is at most the squared Frobenius norm $`\|A - B\|_F^2`. -/
 theorem IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq (hA : A.IsHermitian)
     (hB : B.IsHermitian) :
     ∑ i, (hA.eigenvalues₀ i - hB.eigenvalues₀ i) ^ 2 ≤ ‖A - B‖ ^ 2 := by
@@ -92,8 +97,9 @@ theorem IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq (hA : A.I
       (isSymmetric_toEuclideanLin_iff.mpr hA) (isSymmetric_toEuclideanLin_iff.mpr hB)
       finrank_euclideanSpace e
 
-/-- Integrals of a `K`-Lipschitz function against empirical spectral measures are Lipschitz in
-the matrix: `‖∫ f dL_A - ∫ f dL_B‖ ≤ K ‖A - B‖_F / √n`, for Hermitian `A` and `B` of size `n`. -/
+/-- Integrals of a {lean}`K`-Lipschitz function against empirical spectral measures are Lipschitz in
+the matrix: $`\left\|\int f \, dL_A - \int f \, dL_B\right\| \le K \|A - B\|_F / \sqrt{n}`, for
+Hermitian {lean}`A` and {lean}`B` of size {lean}`n`. -/
 theorem norm_integral_spectralMeasure_sub_integral_spectralMeasure_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [Nonempty n] (hA : A.IsHermitian)
     (hB : B.IsHermitian) {K : ℝ≥0} {f : ℝ → E} (hf : LipschitzWith K f) :

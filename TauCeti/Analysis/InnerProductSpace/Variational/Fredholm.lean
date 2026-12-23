@@ -8,41 +8,45 @@ module
 public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 public import TauCeti.Analysis.InnerProductSpace.LaxMilgram
 public import TauCeti.Analysis.Normed.Operator.Compact.RieszTheory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredholm alternative for compact perturbations of coercive forms
 
-Let `B` be a bounded coercive bilinear form on a real Hilbert space `V`, and let
-`J : V → H` be a continuous linear map to a real seminormed inner-product space, which need not be
-complete. Lax--Milgram turns the quadratic form
+Let $`B` be a bounded coercive bilinear form on a real Hilbert space $`V`, and let $`J : V \to H` be
+a continuous linear map to a real seminormed inner-product space, which need not be complete.
+Lax--Milgram turns the quadratic form
 
-`(u, v) ↦ ⟪J u, J v⟫`
+$`(u, v) \mapsto \langle J(u), J(v) \rangle`
 
-into an operator `K : V → V`, characterized by `B (K u) v = ⟪J u, J v⟫`.  When `J` is compact,
-so is `K`.  Mathlib's Fredholm alternative for compact operators can therefore be applied to
-`1 - κK`: either the homogeneous compactly perturbed variational problem has a nonzero solution,
-or every represented forcing has a unique solution.  Its kernel is finite dimensional in either
-case.
+into an operator $`K : V \to V`, characterized by $`B(K(u), v) = \langle J(u), J(v) \rangle`. When
+$`J` is compact, so is $`K`. Mathlib's Fredholm alternative for compact operators can therefore be
+applied to $`1 - \kappa K`: either the homogeneous compactly perturbed variational problem has a
+nonzero solution, or every represented forcing has a unique solution. Its kernel is finite
+dimensional in either case.
 
-For elliptic boundary-value problems, `V = H¹₀(Ω)`, `H = L²(Ω)`, and `J` is the compact
-Rellich inclusion.
+For elliptic boundary-value problems, $`V = H^1_0(\Omega)`, $`H = L^2(\Omega)`, and $`J` is the
+compact Rellich inclusion.
 
 ## Main declarations
 
-* `IsCoercive.formPerturbationOperator`: the Lax--Milgram operator representing
-  `(u, v) ↦ ⟪J u, J v⟫`.
-* `IsCoercive.isCompactOperator_formPerturbationOperator`: compactness when `J` is compact.
-* `IsCoercive.finiteDimensional_ker_one_sub_smul_formPerturbationOperator`: finite dimensionality
-  of the homogeneous solution space.
-* `IsCoercive.fredholmAlternative_formPerturbation`: the variational Fredholm alternative.
+* {forward}`IsCoercive.formPerturbationOperator`: the Lax--Milgram operator representing
+  $`(u, v) \mapsto \langle J(u), J(v) \rangle`.
+* {forward}`IsCoercive.isCompactOperator_formPerturbationOperator`: compactness when $`J` is
+  compact.
+* {forward}`IsCoercive.finiteDimensional_ker_one_sub_smul_formPerturbationOperator`: finite
+  dimensionality of the homogeneous solution space.
+* {forward}`IsCoercive.fredholmAlternative_formPerturbation`: the variational Fredholm alternative.
 
-The construction consumes Mathlib's `IsCompactOperator.hasEigenvalue_or_mem_resolventSet` and
+The construction consumes Mathlib's {name}`IsCompactOperator.hasEigenvalue_or_mem_resolventSet` and
 the compact-error kernel theorem
-`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`.
+{name}`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.2.3; J. B. Conway, *A Course in
+L. C. Evans, _Partial Differential Equations_, Section 6.2.3; J. B. Conway, *A Course in
 Functional Analysis*, Chapter VI, Section 5.
 -/
 
@@ -59,13 +63,14 @@ variable {V H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Complet
   [SeminormedAddCommGroup H] [InnerProductSpace ℝ H]
   {B : V →L[ℝ] V →L[ℝ] ℝ}
 
-/-- The operator representing the form `(u, v) ↦ ⟪J u, J v⟫` relative to a coercive form `B`.
-It is characterized by `IsCoercive.apply_formPerturbationOperator` without unfolding. -/
+/-- The operator representing the form $`(u, v) \mapsto \langle J(u), J(v) \rangle` relative to a
+coercive form {lean}`B`. It is characterized by {forward}`IsCoercive.apply_formPerturbationOperator`
+without unfolding. -/
 def formPerturbationOperator (hB : IsCoercive B) (J : V →L[ℝ] H) : V →L[ℝ] V :=
   hB.solutionOfFunctional.comp
     ((ContinuousLinearMap.toSesqForm J).comp J)
 
-/-- The form perturbation operator solves the forcing functional `v ↦ ⟪J u, J v⟫`. -/
+/-- The form perturbation operator solves the forcing functional {lean}`fun v => ⟪J u, J v⟫_ℝ`. -/
 theorem formPerturbationOperator_apply (hB : IsCoercive B) (J : V →L[ℝ] H) (u : V) :
     hB.formPerturbationOperator J u =
       hB.solutionOfFunctional (ContinuousLinearMap.toSesqForm J (J u)) := by
@@ -78,7 +83,7 @@ theorem apply_formPerturbationOperator (hB : IsCoercive B) (J : V →L[ℝ] H) (
   simp only [formPerturbationOperator_apply, apply_solutionOfFunctional_eq,
     ContinuousLinearMap.toSesqForm_apply_coe, ContinuousLinearMap.comp_apply, innerSL_apply_apply]
 
-/-- If the continuous linear map `J` is compact, so is the operator representing its
+/-- If the continuous linear map {lean}`J` is compact, so is the operator representing its
 inner-product form. -/
 theorem isCompactOperator_formPerturbationOperator (hB : IsCoercive B) {J : V →L[ℝ] H}
     (hJ : IsCompactOperator J) : IsCompactOperator (hB.formPerturbationOperator J) := by
@@ -122,9 +127,9 @@ theorem finiteDimensional_ker_one_sub_smul_formPerturbationOperator (hB : IsCoer
   exact ((hB.isCompactOperator_formPerturbationOperator hJ).smul
     kappa).finiteDimensional_ker_one_sub
 
-/-- **The variational Fredholm alternative.**  For a compact continuous linear map `J`, either the
-homogeneous perturbation of `B` by `κ ⟪J ·, J ·⟫` has a nonzero solution, or every represented
-forcing has a unique solution. -/
+/-- *The variational Fredholm alternative.* For a compact continuous linear map {lean}`J`, either
+the homogeneous perturbation of {lean}`B` by $`\kappa \langle J(\cdot), J(\cdot) \rangle` has a
+nonzero solution, or every represented forcing has a unique solution. -/
 theorem fredholmAlternative_formPerturbation (hB : IsCoercive B) {J : V →L[ℝ] H}
     (hJ : IsCompactOperator J) (kappa : ℝ) :
     (∃ u : V, u ≠ 0 ∧ ∀ v : V, B u v - kappa * ⟪J u, J v⟫_ℝ = 0) ∨

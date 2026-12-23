@@ -15,34 +15,39 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices as continuous bilinear forms
 
-A square matrix `M` over a complete nontrivially normed field `𝕜` gives the continuous bilinear
-form `(x, y) ↦ x ⬝ᵥ M *ᵥ y` on `n → 𝕜` (`Matrix.toContinuousLinearMap₂'`), the continuous version
-of Mathlib's `Matrix.toLinearMap₂'`. This file records its kernel, symmetry and nondegeneracy in
-terms of the matrix, and that a path of matrices with entrywise derivatives gives a path of
-continuous bilinear forms with the corresponding derivative, so that the signature theory of paths
-of continuous bilinear forms applies to paths of matrices.
+A square matrix $`M` over a complete nontrivially normed field $`\mathbb{k}` gives the continuous
+bilinear form $`(x, y) \mapsto x \cdot (M y)` on $`n \to \mathbb{k}`
+({forward}`Matrix.toContinuousLinearMap₂'`), the continuous version of Mathlib's
+{name}`Matrix.toLinearMap₂'`. This file records its kernel, symmetry and nondegeneracy in terms of
+the matrix, and that a path of matrices with entrywise derivatives gives a path of continuous
+bilinear forms with the corresponding derivative, so that the signature theory of paths of
+continuous bilinear forms applies to paths of matrices.
 
 ## Main definitions
 
-* `Matrix.toContinuousLinearMap₂'`: the continuous bilinear form of a square matrix.
-* `ContinuousLinearMap.toMatrix₂'`: the matrix of a continuous bilinear form on `n → 𝕜`, as a
-  continuous linear map; its entries are the values on standard basis vectors
-  (`ContinuousLinearMap.toMatrix₂'_apply`), and it is inverse to `Matrix.toContinuousLinearMap₂'`
-  (`ContinuousLinearMap.toMatrix₂'_toContinuousLinearMap₂'`,
-  `Matrix.toContinuousLinearMap₂'_toMatrix₂'`).
+* {forward}`Matrix.toContinuousLinearMap₂'`: the continuous bilinear form of a square matrix.
+* {forward}`ContinuousLinearMap.toMatrix₂'`: the matrix of a continuous bilinear form on
+  $`n \to \mathbb{k}`, as a continuous linear map; its entries are the values on standard basis
+  vectors ({forward}`ContinuousLinearMap.toMatrix₂'_apply`), and it is inverse to
+  {forward}`Matrix.toContinuousLinearMap₂'`
+  ({forward}`ContinuousLinearMap.toMatrix₂'_toContinuousLinearMap₂'`,
+  {forward}`Matrix.toContinuousLinearMap₂'_toMatrix₂'`).
 
 ## Main results
 
-* `Matrix.ker_toContinuousLinearMap₂'`: the kernel of the bilinear form of `M` is the kernel of
-  `Mᵀ`.
-* `Matrix.nondegenerate_toBilinForm_toContinuousLinearMap₂'_iff_det_ne_zero`: the bilinear form
-  of `M` is nondegenerate exactly when `M` is invertible.
-* `Matrix.hasDerivWithinAt_toContinuousLinearMap₂'`: entrywise derivatives of a path of matrices
-  give the derivative of its bilinear forms.
+* {forward}`Matrix.ker_toContinuousLinearMap₂'`: the kernel of the bilinear form of $`M` is the
+  kernel of $`M^T`.
+* {forward}`Matrix.nondegenerate_toBilinForm_toContinuousLinearMap₂'_iff_det_ne_zero`: the bilinear
+  form of $`M` is nondegenerate exactly when $`M` is invertible.
+* {forward}`Matrix.hasDerivWithinAt_toContinuousLinearMap₂'`: entrywise derivatives of a path of
+  matrices give the derivative of its bilinear forms.
 -/
 
 public section
@@ -55,7 +60,8 @@ section ContinuousBilinearForm
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
-/-- The continuous bilinear form `(x, y) ↦ x ⬝ᵥ M *ᵥ y` on `n → 𝕜` of a square matrix `M`. -/
+/-- The continuous bilinear form $`(x, y) \mapsto x \cdot (M y)` on $`n \to \mathbb{k}` of a square
+matrix {lean}`M`. -/
 noncomputable def toContinuousLinearMap₂' (M : Matrix n n 𝕜) :
     (n → 𝕜) →L[𝕜] (n → 𝕜) →L[𝕜] 𝕜 :=
   (toLinearMap₂' 𝕜 M).toContinuousBilinearMap
@@ -65,20 +71,20 @@ theorem toContinuousLinearMap₂'_apply (M : Matrix n n 𝕜) (x y : n → 𝕜)
     M.toContinuousLinearMap₂' x y = x ⬝ᵥ M *ᵥ y := by
   simp [toContinuousLinearMap₂', toLinearMap₂'_apply']
 
-/-- Forgetting continuity of the bilinear form of `M` gives `Matrix.toLinearMap₂'`. -/
+/-- Forgetting continuity of the bilinear form of {lean}`M` gives {name}`Matrix.toLinearMap₂'`. -/
 @[simp]
 theorem toBilinForm_toContinuousLinearMap₂' (M : Matrix n n 𝕜) :
     M.toContinuousLinearMap₂'.toBilinForm = toLinearMap₂' 𝕜 M :=
   LinearMap.BilinForm.toBilinForm_toContinuousBilinearMap _
 
-/-- The quadratic form of the bilinear form of `M` is `Matrix.toQuadraticForm'`. -/
+/-- The quadratic form of the bilinear form of {lean}`M` is {name}`Matrix.toQuadraticForm'`. -/
 theorem toQuadraticMap_toBilinForm_toContinuousLinearMap₂' (M : Matrix n n 𝕜) :
     M.toContinuousLinearMap₂'.toBilinForm.toQuadraticMap = M.toQuadraticForm' := by
   rw [toBilinForm_toContinuousLinearMap₂']
   -- `Matrix.toQuadraticForm'` is by definition the quadratic map of `Matrix.toLinearMap₂'`.
   rfl
 
-/-- The bilinear form of `M` is nondegenerate exactly when `M` is invertible. -/
+/-- The bilinear form of {lean}`M` is nondegenerate exactly when {lean}`M` is invertible. -/
 theorem nondegenerate_toBilinForm_toContinuousLinearMap₂'_iff_det_ne_zero (M : Matrix n n 𝕜) :
     M.toContinuousLinearMap₂'.toBilinForm.Nondegenerate ↔ M.det ≠ 0 := by
   rw [toBilinForm_toContinuousLinearMap₂']
@@ -91,8 +97,8 @@ theorem isSymm_toBilinForm_toContinuousLinearMap₂' {M : Matrix n n 𝕜} (hM :
   simp only [ContinuousLinearMap.toBilinForm_apply, toContinuousLinearMap₂'_apply]
   rw [dotProduct_mulVec, ← mulVec_transpose, hM.eq, dotProduct_comm]
 
-/-- The kernel of the bilinear form of `M`, the vectors `x` with `x ⬝ᵥ M *ᵥ y = 0` for all `y`, is
-the kernel of `Mᵀ`. -/
+/-- The kernel of the bilinear form of {lean}`M`, the vectors $`x` with $`x \cdot (M y) = 0` for all
+$`y`, is the kernel of $`M^T`. -/
 theorem ker_toContinuousLinearMap₂' (M : Matrix n n 𝕜) :
     M.toContinuousLinearMap₂'.ker = LinearMap.ker Mᵀ.mulVecLin := by
   have hxy (x y : n → 𝕜) : M.toContinuousLinearMap₂' x y = (Mᵀ *ᵥ x) ⬝ᵥ y := by
@@ -161,9 +167,9 @@ private local instance : NormedSpace 𝕜 ((n → 𝕜) →L[𝕜] (n → 𝕜) 
 namespace ContinuousLinearMap
 
 variable (n 𝕜) in
-/-- The matrix `(B (eᵢ, eⱼ))ᵢⱼ` of a continuous bilinear form `B` on `n → 𝕜`, as a continuous
-linear map. It is `toMatrix'` of the underlying bilinear form, and it is inverse to
-`Matrix.toContinuousLinearMap₂'`. -/
+/-- The matrix $`(B (e_i, e_j))_{ij}` of a continuous bilinear form $`B` on $`n \to \mathbb{k}`, as
+a continuous linear map. It is {name (full := LinearMap.BilinForm.toMatrix')}`toMatrix'` of the
+underlying bilinear form, and it is inverse to {name}`Matrix.toContinuousLinearMap₂'`. -/
 def toMatrix₂' :
     ((n → 𝕜) →L[𝕜] (n → 𝕜) →L[𝕜] 𝕜) →L[𝕜] Matrix n n 𝕜 :=
   (show ((n → 𝕜) →L[𝕜] (n → 𝕜) →L[𝕜] 𝕜) →ₗ[𝕜] Matrix n n 𝕜 from
@@ -180,7 +186,7 @@ theorem toMatrix₂'_apply (B : (n → 𝕜) →L[𝕜] (n → 𝕜) →L[𝕜] 
     toMatrix₂' n 𝕜 B i j = B (Pi.single i 1) (Pi.single j 1) := by
   simp [toMatrix₂', LinearMap.BilinForm.toMatrix'_apply]
 
-/-- The matrix of the bilinear form of `M` is `M`. -/
+/-- The matrix of the bilinear form of {lean}`M` is {lean}`M`. -/
 @[simp]
 theorem toMatrix₂'_toContinuousLinearMap₂' (M : Matrix n n 𝕜) :
     toMatrix₂' n 𝕜 M.toContinuousLinearMap₂' = M := by
@@ -189,7 +195,7 @@ theorem toMatrix₂'_toContinuousLinearMap₂' (M : Matrix n n 𝕜) :
 
 end ContinuousLinearMap
 
-/-- The bilinear form of the matrix of `B` is `B`. -/
+/-- The bilinear form of the matrix of {lean}`B` is {lean}`B`. -/
 @[simp]
 theorem Matrix.toContinuousLinearMap₂'_toMatrix₂'
     (B : (n → 𝕜) →L[𝕜] (n → 𝕜) →L[𝕜] 𝕜) :

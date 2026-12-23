@@ -12,56 +12,67 @@ import TauCeti.Algebra.Star.Unitary.Basic
 import TauCeti.Analysis.Calculus.ContDiff.Star
 import TauCeti.Analysis.Matrix.Polar.Deformation
 import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth Cartan decomposition of a closed matrix group stable under conjugate transpose
 
-Let `H` be a closed subgroup of `GL(n, 𝕜)`, for `𝕜 = ℝ` or `ℂ`, stable under the conjugate
-transpose `g ↦ gᴴ` (the transpose when `𝕜 = ℝ`), and containing the whole exponential line
-`exp (t x)` as soon as it contains `exp x`, for Hermitian `x`. The last condition holds when `H` has
-finitely many connected components (`Subgroup.expUnit_smul_mem_of_isClosed`), and it is checked
-directly for `SL(n, 𝕜)`, `Sp(2n, ℝ)` and the realification of `GL(n, ℂ)`. Write
-`K_H = H ∩ U(n)` for the unitary (orthogonal when `𝕜 = ℝ`) elements of `H` and
-`𝔭_H = {X | X Hermitian, exp (t X) ∈ H for all real t}` for the Hermitian part of its Lie
-algebra (`Subgroup.hermitianLieSubmodule`), a real vector subspace of the matrices. The Cartan
-decomposition `Subgroup.cartanHomeomorph` says that `(k, X) ↦ k * exp X` is a homeomorphism
-`K_H × 𝔭_H ≃ₜ H`. This file proves that it is a **smooth diffeomorphism**
-(`Subgroup.cartanDiffeomorph`): `H` is diffeomorphic to the product of its unitary elements, a
-maximal compact subgroup when `H` has finitely many components
-(`Subgroup.maximal_isCompact_unitarySubgroup_subgroupOf_of_isClosed`), with a Euclidean space.
+Let $`H` be a closed subgroup of $`\operatorname{GL}(n, \mathbb{k})`, for $`\mathbb{k} = \mathbb{R}`
+or $`\mathbb{C}`, stable under the conjugate transpose $`g \mapsto g^{\mathsf{H}}` (the transpose
+when $`\mathbb{k} = \mathbb{R}`), and containing the whole exponential line $`\exp(t(x))` as soon as
+it contains $`\exp x`, for Hermitian $`x`. The last condition holds when $`H` has finitely many
+connected components ({name}`Subgroup.expUnit_smul_mem_of_isClosed`), and it is checked directly for
+$`\operatorname{SL}(n, \mathbb{k})`, $`\operatorname{Sp}(2n, \mathbb{R})` and the realification of
+$`\operatorname{GL}(n, \mathbb{C})`. Write $`K_H = H \cap U(n)` for the unitary (orthogonal when
+$`\mathbb{k} = \mathbb{R}`) elements of $`H` and
+$`\mathfrak{p}_H = \{X \mid X \text{ Hermitian}, \exp(t X) \in H \text{ for all real } t\}` for the
+Hermitian part of its Lie algebra ({name}`Subgroup.hermitianLieSubmodule`), a real vector subspace
+of the matrices. The Cartan decomposition {name}`Subgroup.cartanHomeomorph` says that
+$`(k, X) \mapsto k \cdot \exp X` is a homeomorphism $`K_H \times \mathfrak{p}_H \simeq_{t} H`. This
+file proves that it is a *smooth diffeomorphism* ({forward}`Subgroup.cartanDiffeomorph`): $`H` is
+diffeomorphic to the product of its unitary elements, a maximal compact subgroup when $`H` has
+finitely many components
+({name}`Subgroup.maximal_isCompact_unitarySubgroup_subgroupOf_of_isClosed`), with a Euclidean space.
 
-The manifold structures on `H` and on `K_H` are arbitrary, subject only to their inclusions into
-`GL(n, 𝕜)` being immersions. This holds for the closed-subgroup charts
-`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed` given by Cartan's closed-subgroup theorem
-(through `TauCeti.Lie.EmbeddedLieSubgroupData.isSmoothEmbedding_subtypeVal`), and for any other
-structure in which these closed subgroups are embedded submanifolds. The vector space `𝔭_H`
-carries its smooth structure as a finite-dimensional real normed space.
+The manifold structures on $`H` and on $`K_H` are arbitrary, subject only to their inclusions into
+$`\operatorname{GL}(n, \mathbb{k})` being immersions. This holds for the closed-subgroup charts
+{name}`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed` given by Cartan's closed-subgroup theorem
+(through {name}`TauCeti.Lie.EmbeddedLieSubgroupData.isSmoothEmbedding_subtypeVal`), and for any
+other structure in which these closed subgroups are embedded submanifolds. The vector space
+$`\mathfrak{p}_H` carries its smooth structure as a finite-dimensional real normed space.
 
-The underlying equivalence is `Subgroup.cartanHomeomorph`, transported along the identifications
-of `K_H` and `𝔭_H` with its factor domains. Its smoothness is read off the Cartan diffeomorphism
-`Matrix.GeneralLinearGroup.cartanDiffeomorph` of `GL(n, 𝕜)` itself, whose inverse sends `g` to its
-unitary polar factor and to `log √(gᴴ g)`. A smooth map into
-`GL(n, 𝕜)` with values in `H` or in `K_H` is smooth into that subgroup, because the inclusion is an
-immersion, and a smooth matrix-valued map with values in the subspace `𝔭_H` is smooth into `𝔭_H`,
-through a continuous linear projection onto it.
+The underlying equivalence is {name}`Subgroup.cartanHomeomorph`, transported along the
+identifications of $`K_H` and $`\mathfrak{p}_H` with its factor domains. Its smoothness is read off
+the Cartan diffeomorphism {name}`Matrix.GeneralLinearGroup.cartanDiffeomorph` of
+$`\operatorname{GL}(n, \mathbb{k})` itself, whose inverse sends $`g` to its unitary polar factor and
+to $`\log \sqrt{g^{\mathsf{H}} g}`. A smooth map into $`\operatorname{GL}(n, \mathbb{k})` with
+values in $`H` or in $`K_H` is smooth into that subgroup, because the inclusion is an immersion, and
+a smooth matrix-valued map with values in the subspace $`\mathfrak{p}_H` is smooth into
+$`\mathfrak{p}_H`, through a continuous linear projection onto it.
 
-As for `Matrix.GeneralLinearGroup.cartanDiffeomorph`, the matrices carry the `ℓ²` operator norm:
-to use these declarations, open the `Matrix.Norms.L2Operator` scope and enable
-`Matrix.l2OpNormedAlgebraReal` as a local instance.
+As for {name}`Matrix.GeneralLinearGroup.cartanDiffeomorph`, the matrices carry the $`\mathcal{l}^2`
+operator norm: to use these declarations, write
+{syntax command}`open scoped Matrix.Norms.L2Operator` and enable
+{name}`Matrix.l2OpNormedAlgebraReal` as a local instance.
 
 ## Main definitions
 
-* `Subgroup.cartanDiffeomorph`: the smooth diffeomorphism `K_H × 𝔭_H ≃ₘ H`, `(k, X) ↦ k * exp X`.
+* {forward}`Subgroup.cartanDiffeomorph`: the smooth diffeomorphism
+  $`K_H \times \mathfrak{p}_H \simeq_{m} H`, $`(k, X) \mapsto k \cdot \exp X`.
 
 ## Main results
 
-* `Subgroup.val_cartanDiffeomorph_apply`, `Subgroup.coe_cartanDiffeomorph_symm_apply_fst`,
-  `Subgroup.coe_cartanDiffeomorph_symm_apply_snd`: the diffeomorphism sends `(k, X)` to
-  `k * exp X`, and its inverse sends `g` to its unitary polar factor and to `log √(gᴴ g)`.
+* {forward}`Subgroup.val_cartanDiffeomorph_apply`,
+  {forward}`Subgroup.coe_cartanDiffeomorph_symm_apply_fst`,
+  {forward}`Subgroup.coe_cartanDiffeomorph_symm_apply_snd`: the diffeomorphism sends $`(k, X)` to
+  $`k \cdot \exp X`, and its inverse sends $`g` to its unitary polar factor and to
+  $`\log \sqrt{g^{\mathsf{H}} g}`.
 
 ## References
 
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Chapter VI, Section 1.
 -/
 
@@ -83,9 +94,9 @@ variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
 variable {H : Subgroup (GL n 𝕜)}
 
-/-- For a closed `H`, the Hermitian part `𝔭_H` of the Lie algebra of `H`, viewed as the Hermitian
-matrices whose exponential line lies in `H`: the Hermitian factor domain of
-`Subgroup.cartanHomeomorph`. -/
+/-- For a closed {lean}`H`, the Hermitian part $`\mathfrak{p}_H` of the Lie algebra of {lean}`H`,
+viewed as the Hermitian matrices whose exponential line lies in {lean}`H`: the Hermitian factor
+domain of {name}`Subgroup.cartanHomeomorph`. -/
 private def hermitianLieSubmoduleEquiv (hH : IsClosed (H : Set (GL n 𝕜))) :
     H.hermitianLieSubmodule ≃
       {x : selfAdjoint (Matrix n n 𝕜) //
@@ -98,13 +109,13 @@ private def hermitianLieSubmoduleEquiv (hH : IsClosed (H : Set (GL n 𝕜))) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- `hermitianLieSubmoduleEquiv` keeps the underlying matrix. -/
+/-- {name}`hermitianLieSubmoduleEquiv` keeps the underlying matrix. -/
 private theorem coe_hermitianLieSubmoduleEquiv_apply (hH : IsClosed (H : Set (GL n 𝕜)))
     (X : H.hermitianLieSubmodule) :
     (((hermitianLieSubmoduleEquiv hH X).val : selfAdjoint (Matrix n n 𝕜)) : Matrix n n 𝕜) = X :=
   rfl
 
-/-- The inverse of `hermitianLieSubmoduleEquiv` keeps the underlying matrix. -/
+/-- The inverse of {name}`hermitianLieSubmoduleEquiv` keeps the underlying matrix. -/
 private theorem coe_hermitianLieSubmoduleEquiv_symm_apply (hH : IsClosed (H : Set (GL n 𝕜)))
     (x : {x : selfAdjoint (Matrix n n 𝕜) //
       ∀ t : ℝ, TauCeti.expUnit (t • (x : Matrix n n 𝕜)) ∈ H}) :
@@ -112,8 +123,9 @@ private theorem coe_hermitianLieSubmoduleEquiv_symm_apply (hH : IsClosed (H : Se
   rfl
 
 variable (H) in
-/-- The Cartan decomposition `(k, X) ↦ k * exp X` of a closed subgroup `H` of `GL n 𝕜` satisfying
-the hypotheses of `Subgroup.cartanHomeomorph`, as an equivalence `K_H × 𝔭_H ≃ H`. -/
+/-- The Cartan decomposition $`(k, X) \mapsto k \cdot \exp X` of a closed subgroup {lean}`H` of
+{lean}`GL n 𝕜` satisfying the hypotheses of {name}`Subgroup.cartanHomeomorph`, as an equivalence
+$`K_H \times \mathfrak{p}_H \simeq H`. -/
 private def cartanEquiv (hH : IsClosed (H : Set (GL n 𝕜))) (hstar : ∀ g ∈ H, star g ∈ H)
     (hexp : ∀ x : Matrix n n 𝕜, IsSelfAdjoint x → TauCeti.expUnit x ∈ H →
       ∀ t : ℝ, TauCeti.expUnit (t • x) ∈ H) :
@@ -127,7 +139,7 @@ variable (hH : IsClosed (H : Set (GL n 𝕜))) (hstar : ∀ g ∈ H, star g ∈ 
   (hexp : ∀ x : Matrix n n 𝕜, IsSelfAdjoint x → TauCeti.expUnit x ∈ H →
     ∀ t : ℝ, TauCeti.expUnit (t • x) ∈ H)
 
-/-- The Cartan equivalence sends `(k, X)` to `k * exp X`. -/
+/-- The Cartan equivalence sends $`(k, X)` to $`k \cdot \exp X`. -/
 private theorem coe_cartanEquiv_apply
     (p : (H ⊓ unitarySubgroup (GL n 𝕜) : Subgroup (GL n 𝕜)) × H.hermitianLieSubmodule) :
     (cartanEquiv H hH hstar hexp p : GL n 𝕜) =
@@ -141,7 +153,7 @@ private theorem coe_cartanEquiv_symm_apply_fst (g : H) :
       Unitary.toUnits (g : GL n 𝕜).polarUnitary := by
   simp [cartanEquiv]
 
-/-- The Hermitian factor of the inverse Cartan equivalence is `log √(gᴴ g)`. -/
+/-- The Hermitian factor of the inverse Cartan equivalence is $`\log \sqrt{g^{\mathsf{H}} g}`. -/
 private theorem coe_cartanEquiv_symm_apply_snd (g : H) :
     (((cartanEquiv H hH hstar hexp).symm g).2 : Matrix n n 𝕜) =
       cfc Real.log (CFC.sqrt (star ((g : GL n 𝕜) : Matrix n n 𝕜) * (g : GL n 𝕜))) := by
@@ -156,15 +168,16 @@ variable {EH EK : Type*} [NormedAddCommGroup EH] [NormedSpace ℝ EH] [ChartedSp
   [ChartedSpace EK (H ⊓ unitarySubgroup (GL n 𝕜) : Subgroup (GL n 𝕜))]
 
 variable (H) in
-/-- **The smooth Cartan decomposition of a closed matrix group stable under conjugate transpose.**
-Let `H` be a closed subgroup of `GL n 𝕜`, for `𝕜 = ℝ` or `ℂ`, stable under the conjugate transpose
-and containing the exponential line `exp (t x)` as soon as it contains `exp x`, for Hermitian `x`.
-The last hypothesis holds when `H` has finitely many connected components
-(`Subgroup.expUnit_smul_mem_of_isClosed`). Give `H` and its unitary elements
-`K_H = H ⊓ unitarySubgroup (GL n 𝕜)` manifold structures for which the inclusions into `GL n 𝕜` are
-immersions, such as the closed-subgroup charts. Then `(k, X) ↦ k * exp X` is a smooth
-diffeomorphism from `K_H × 𝔭_H` onto `H`, where `𝔭_H` is the Hermitian part of the Lie algebra of
-`H` (`Subgroup.hermitianLieSubmodule`). -/
+/-- *The smooth Cartan decomposition of a closed matrix group stable under conjugate transpose.* Let
+{lean}`H` be a closed subgroup of {lean}`GL n 𝕜`, for $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`,
+stable under the conjugate transpose and containing the exponential line $`\exp(t(x))` as soon as it
+contains $`\exp x`, for Hermitian $`x`. The last hypothesis holds when {lean}`H` has finitely many
+connected components ({name}`Subgroup.expUnit_smul_mem_of_isClosed`). Give {lean}`H` and its unitary
+elements $`K_H = H \sqcap \operatorname{unitarySubgroup}(\operatorname{GL}(n, \mathbb{k}))` manifold
+structures for which the inclusions into {lean}`GL n 𝕜` are immersions, such as the closed-subgroup
+charts. Then $`(k, X) \mapsto k \cdot \exp X` is a smooth diffeomorphism from
+$`K_H \times \mathfrak{p}_H` onto {lean}`H`, where $`\mathfrak{p}_H` is the Hermitian part of the
+Lie algebra of {lean}`H` ({name}`Subgroup.hermitianLieSubmodule`). -/
 def cartanDiffeomorph (hH : IsClosed (H : Set (GL n 𝕜))) (hstar : ∀ g ∈ H, star g ∈ H)
     (hexp : ∀ x : Matrix n n 𝕜, IsSelfAdjoint x → TauCeti.expUnit x ∈ H →
       ∀ t : ℝ, TauCeti.expUnit (t • x) ∈ H)
@@ -220,7 +233,7 @@ variable (hH : IsClosed (H : Set (GL n 𝕜))) (hstar : ∀ g ∈ H, star g ∈ 
   (hιK : IsImmersion 𝓘(ℝ, EK) 𝓘(ℝ, Matrix n n 𝕜) ∞
     (fun k : (H ⊓ unitarySubgroup (GL n 𝕜) : Subgroup (GL n 𝕜)) ↦ (k : GL n 𝕜)))
 
-/-- The smooth Cartan decomposition of `H` sends `(k, X)` to `k * exp X`. -/
+/-- The smooth Cartan decomposition of {lean}`H` sends $`(k, X)` to $`k \cdot \exp X`. -/
 @[simp]
 theorem val_cartanDiffeomorph_apply
     (p : (H ⊓ unitarySubgroup (GL n 𝕜) : Subgroup (GL n 𝕜)) × H.hermitianLieSubmodule) :
@@ -229,16 +242,16 @@ theorem val_cartanDiffeomorph_apply
   rw [← TauCeti.expUnit_coe, ← Units.val_mul]
   exact congrArg Units.val (coe_cartanEquiv_apply hH hstar hexp p)
 
-/-- The unitary factor of the smooth Cartan decomposition of `g ∈ H` is the polar unitary factor
-of `g`. -/
+/-- The unitary factor of the smooth Cartan decomposition of $`g \in H` is the polar unitary factor
+of {lean}`g`. -/
 @[simp]
 theorem coe_cartanDiffeomorph_symm_apply_fst (g : H) :
     (((H.cartanDiffeomorph hH hstar hexp hιH hιK).symm g).1 : GL n 𝕜) =
       Unitary.toUnits (g : GL n 𝕜).polarUnitary :=
   coe_cartanEquiv_symm_apply_fst hH hstar hexp g
 
-/-- The Hermitian factor of the smooth Cartan decomposition of `g ∈ H` is the logarithm of
-`√(gᴴ g)`. -/
+/-- The Hermitian factor of the smooth Cartan decomposition of $`g \in H` is the logarithm of
+$`\sqrt{g^{\mathsf{H}} g}`. -/
 @[simp]
 theorem coe_cartanDiffeomorph_symm_apply_snd (g : H) :
     (((H.cartanDiffeomorph hH hstar hexp hιH hιK).symm g).2 : Matrix n n 𝕜) =

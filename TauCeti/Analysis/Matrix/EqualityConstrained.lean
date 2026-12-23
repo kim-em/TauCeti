@@ -10,26 +10,30 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic functions under linear equality constraints
 
-For a square matrix `K` over a linearly ordered field, with no definiteness or symmetry
-assumption, a vector `k` and a matrix `F`, this file characterizes the minimizers of the function
-`v ↦ v ⬝ᵥ K *ᵥ v - 2 * (v ⬝ᵥ k)` on the affine set `Fᵀ *ᵥ v = f₀` by first and second order
-conditions along the directions `d` with `Fᵀ *ᵥ d = 0`. For a positive semidefinite real `K` the
-multiplier form of the first order condition is
-`Matrix.PosSemidef.isMinOn_dotProduct_mulVec_sub_iff`.
+For a square matrix $`K` over a linearly ordered field, with no definiteness or symmetry assumption,
+a vector $`k` and a matrix $`F`, this file characterizes the minimizers of the function
+$`v \mapsto v \cdot (K v) - 2 (v \cdot k)` on the affine set $`F^\top v = f_0` by first and second
+order conditions along the directions $`d` with $`F^\top d = 0`. For a positive semidefinite real
+$`K` the multiplier form of the first order condition is
+{name (scope := "TauCeti.Analysis.Matrix.PosSemidef.EqualityConstrained")}`Matrix.PosSemidef.isMinOn_dotProduct_mulVec_sub_iff`.
 
 ## Main statements
 
-* `Matrix.isMinOn_dotProduct_mulVec_sub_iff`: a point `w` of the affine set minimizes the function
-  on it if and only if `d ⬝ᵥ (K + Kᵀ) *ᵥ w = 2 * (d ⬝ᵥ k)` and `0 ≤ d ⬝ᵥ K *ᵥ d` for each
-  direction `d` with `Fᵀ *ᵥ d = 0`.
+* {forward}`Matrix.isMinOn_dotProduct_mulVec_sub_iff`: a point $`w` of the affine set minimizes the
+  function on it if and only if $`d \cdot ((K + K^\top) w) = 2 (d \cdot k)` and
+  $`0 \le d \cdot (K d)` for each direction $`d` with $`F^\top d = 0`.
 
-The discriminant argument of the proof is adapted from `isBLUP_iff` in
-`MSSS/Geostatistics/Kriging.lean` of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>).
+The discriminant argument of the proof is adapted from the source's characterization of best linear
+unbiased predictors in MSSS/Geostatistics/Kriging.lean of B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`).
 -/
 
 public section
@@ -38,11 +42,11 @@ namespace Matrix
 
 variable {ι κ R : Type*} [Fintype ι]
 
-/-- **Minimizers of a quadratic function under linear equality constraints.** For any square
-matrix `K` over a linearly ordered field, a vector `k` and a point `w` with `Fᵀ *ᵥ w = f₀`, the
-function `v ↦ v ⬝ᵥ K *ᵥ v - 2 * (v ⬝ᵥ k)` is least at `w` on the affine set `Fᵀ *ᵥ v = f₀` if and
-only if, for each direction `d` with `Fᵀ *ᵥ d = 0`, `d ⬝ᵥ (K + Kᵀ) *ᵥ w = 2 * (d ⬝ᵥ k)` and
-`0 ≤ d ⬝ᵥ K *ᵥ d`. -/
+/-- *Minimizers of a quadratic function under linear equality constraints.* For any square matrix
+{lean}`K` over a linearly ordered field, a vector {lean}`k` and a point {lean}`w` with
+{lean}`Fᵀ *ᵥ w = f₀`, the function $`v \mapsto v \cdot (K v) - 2 (v \cdot k)` is least at {lean}`w`
+on the affine set $`F^\top v = f_0` if and only if, for each direction $`d` with $`F^\top d = 0`,
+$`d \cdot ((K + K^\top) w) = 2 (d \cdot k)` and $`0 \le d \cdot (K d)`. -/
 theorem isMinOn_dotProduct_mulVec_sub_iff [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     (K : Matrix ι ι R) (F : Matrix ι κ R) (k : ι → R) {f₀ : κ → R} {w : ι → R}
     (hw : Fᵀ *ᵥ w = f₀) :

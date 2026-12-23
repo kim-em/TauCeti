@@ -11,47 +11,54 @@ import TauCeti.Analysis.Calculus.Deriv.Matrix
 import TauCeti.Analysis.Calculus.FDeriv.Matrix
 import TauCeti.Analysis.Matrix.Eigenvalues.Continuous
 import TauCeti.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second variation of simple eigenvalues
 
-Let `M : ℝ → Matrix n n 𝕜` be a curve of Hermitian matrices over `RCLike 𝕜`, twice differentiable
-at `t₀`, and let `λᵢ (t) = (M t).eigenvalues₀ i` be simple at `t₀`, with unit eigenvector `u`.
-Write `U` for the eigenvector unitary of `M t₀`, whose columns `uₖ` are eigenvectors for the
-eigenvalues `λₖ`. **Hadamard's second variation formula** (`Matrix.hasDerivAt_deriv_eigenvalues₀`)
-computes the second derivative
+Let $`M` of type {forward_lean}`ℝ → Matrix n n 𝕜` be a curve of Hermitian matrices over
+{forward_lean}`RCLike 𝕜`, twice differentiable at $`t_0`, and let $`\lambda_i(t)`, the $`i`-th
+ordered eigenvalue {name}`Matrix.IsHermitian.eigenvalues₀` of $`M(t)`, be simple at $`t_0`, with
+unit eigenvector $`u`. Write $`U` for the eigenvector unitary of $`M t_0`, whose columns $`u_k` are
+eigenvectors for the eigenvalues $`\lambda_k`. *Hadamard's second variation formula*
+({forward}`Matrix.hasDerivAt_deriv_eigenvalues₀`) computes the second derivative
 
-`λᵢ'' (t₀) = Re ⟪u, M'' (t₀) u⟫ + 2 ∑_{λₖ ≠ λᵢ} |⟪uₖ, M' (t₀) u⟫|² / (λᵢ - λₖ)`,
+$`\lambda_i''(t_0) = \operatorname{Re} \langle u, M''(t_0) u \rangle + 2 \sum_{\lambda_k \ne \lambda_i} \frac{|\langle u_k, M'(t_0) u \rangle|^2}{\lambda_i - \lambda_k}`,
 
-where `⟪uₖ, M' (t₀) u⟫` is the `k`-th coordinate of `M' (t₀) u` in the eigenbasis. Along a straight
-line `A + t • B` of Hermitian matrices only the second term remains
-(`Matrix.IsHermitian.hasDerivAt_deriv_eigenvalues₀_add_smul`): it is the Hessian of the simple
-eigenvalue in the direction `B`. Each eigenvalue below `λᵢ` pushes it up and each eigenvalue above
-pushes it down, with strength inversely proportional to the gap. This is the repulsion that, fed
-into Itô's formula for the eigenvalues of a Hermitian matrix-valued Brownian motion, produces the
-drift `∑_{j ≠ i} (λᵢ - λⱼ)⁻¹` of Dyson's eigenvalue equation.
+where $`\langle u_k, M'(t_0) u \rangle` is the $`k`-th coordinate of $`M' (t_0) u` in the
+eigenbasis. Along a straight line $`A + t \cdot B` of Hermitian matrices only the second term
+remains ({forward}`Matrix.IsHermitian.hasDerivAt_deriv_eigenvalues₀_add_smul`): it is the Hessian of
+the simple eigenvalue in the direction $`B`. Each eigenvalue below $`\lambda_i` pushes it up and
+each eigenvalue above pushes it down, with strength inversely proportional to the gap. This is the
+repulsion that, fed into Itô's formula for the eigenvalues of a Hermitian matrix-valued Brownian
+motion, produces the drift $`\sum_{j \ne i} (\lambda_i - \lambda_j)^{-1}` of Dyson's eigenvalue
+equation.
 
 ## Implementation notes
 
 A simple eigenvalue has a differentiable curve solving the eigenvalue equation and passing through
-`u` at `t₀` (`Matrix.exists_eigenvector_curve`), namely a scalar multiple of
-`adjugate (λᵢ (t) - M t) *ᵥ u`:
-the adjugate of a singular matrix maps into its kernel, and at `t₀` it acts on `u` by the nonzero
-product `∏_{k ≠ i} (λᵢ - λₖ)` (`Matrix.IsHermitian.adjugate_scalar_sub_mulVec_eq_prod_smul`).
-Along this curve `w`, the first variation formula writes `λᵢ'` as the Rayleigh quotient
-`Re ⟪w, M' w⟫ / ⟪w, w⟫` near `t₀` (`Matrix.deriv_eigenvalues₀_eq_div`), which is differentiated
-by the product rule. Differentiating `M w = λᵢ w` at `t₀` gives `(λᵢ - M) w' = M' u - λᵢ' u`,
-which determines the coordinates of `w'` in the eigenbasis off the eigenvalue `λᵢ`; the
-coordinate along `u` drops out.
+$`u` at $`t_0` ({forward}`Matrix.exists_eigenvector_curve`), namely a scalar multiple of
+$`\operatorname{adjugate}(\lambda_i(t) - M(t)) \cdot u`: the adjugate of a singular matrix maps into
+its kernel, and at $`t_0` it acts on $`u` by the nonzero product
+$`\prod_{k \ne i} (\lambda_i - \lambda_k)`
+({name}`Matrix.IsHermitian.adjugate_scalar_sub_mulVec_eq_prod_smul`). Along this curve $`w`, the
+first variation formula writes $`\lambda_i'` as the Rayleigh quotient
+$`\operatorname{Re} \langle w, M' w \rangle / \langle w, w \rangle` near $`t_0`
+({name}`Matrix.deriv_eigenvalues₀_eq_div`), which is differentiated by the product rule.
+Differentiating $`M w = \lambda_i w` at $`t_0` gives $`(\lambda_i - M) w' = M' u - \lambda_i' u`,
+which determines the coordinates of $`w'` in the eigenbasis off the eigenvalue $`\lambda_i`; the
+coordinate along $`u` drops out.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, American Mathematical Society (2012), §1.3.5
+* T. Tao, _Topics in Random Matrix Theory_, American Mathematical Society (2012), §1.3.5
   (Hadamard's first and second variation formulas).
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), proof of Theorem 4.3.2 (derivatives of eigenvalues along matrix
   Brownian motion).
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), Chapter II, §2.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), Chapter II, §2.
 -/
 
 public section
@@ -66,9 +73,11 @@ variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
 /-! ### Linear algebra at a simple eigenvalue -/
 
-/-- Let `u` be an eigenvector of a Hermitian matrix `A` for the eigenvalue `μ`, and let `w'` solve
-`(μ - A) w' = B u - b u`. Then `Re ⟪w', B u - b u⟫` is the sum of `|(Uᴴ B u)ₖ|² / (μ - λₖ)` over
-the eigenvalues `λₖ ≠ μ`, where `U` is the eigenvector unitary of `A`. -/
+/-- Let {lean}`u` be an eigenvector of a Hermitian matrix {lean}`A` for the eigenvalue {lean}`μ`,
+and let {lean}`w'` solve $`(\mu - A) w' = B u - b u`. Then
+$`\operatorname{Re} \langle w', B u - b u \rangle` is the sum of
+$`|(U^\mathsf{H} B u)_k|^2 / (\mu - \lambda_k)` over the eigenvalues $`\lambda_k \ne \mu`, where
+$`U` is the eigenvector unitary of {lean}`A`. -/
 private theorem re_star_dotProduct_sub_smul_eq_sum {A B : Matrix n n 𝕜} (hA : A.IsHermitian)
     {μ b : ℝ} {u w' : n → 𝕜} (hu : A *ᵥ u = (μ : 𝕜) • u)
     (hw' : B *ᵥ u - (b : 𝕜) • u = (μ : 𝕜) • w' - A *ᵥ w') :
@@ -113,10 +122,10 @@ private theorem re_star_dotProduct_sub_smul_eq_sum {A B : Matrix n n 𝕜} (hA :
 
 variable {M : ℝ → Matrix n n 𝕜}
 
-/-- Let `u` solve `M t₀ *ᵥ u = λᵢ (t₀) • u` for a simple eigenvalue `λᵢ (t₀)`; it need not be
-normalized. Then some curve `w` with `w t₀ = u` solves the eigenvalue equation
-`M t *ᵥ w t = λᵢ (t) • w t` for every `t`, and is differentiable at `t₀` when the entries of `M`
-are. The statement does not assert that `w t` is nonzero for `t ≠ t₀`. -/
+/-- Let {lean}`u` solve $`M(t_0) u = \lambda_i(t_0) u` for a simple eigenvalue $`\lambda_i(t_0)`; it
+need not be normalized. Then some curve $`w` with $`w t_0 = u` solves the eigenvalue equation
+$`M(t) w(t) = \lambda_i(t) w(t)` for every $`t`, and is differentiable at {lean}`t₀` when the
+entries of {lean}`M` are. The statement does not assert that $`w(t)` is nonzero for $`t \ne t_0`. -/
 theorem exists_eigenvector_curve (hM : ∀ t, (M t).IsHermitian) {t₀ : ℝ}
     (hMd : ∀ a b, DifferentiableAt ℝ (fun s ↦ M s a b) t₀) {i : Fin (Fintype.card n)}
     (hi : ∀ j ≠ i, (hM t₀).eigenvalues₀ j ≠ (hM t₀).eigenvalues₀ i) {u : n → 𝕜}
@@ -173,8 +182,8 @@ theorem exists_eigenvector_curve (hM : ∀ t, (M t).IsHermitian) {t₀ : ℝ}
     rw [mulVec_smul, ← h0, smul_comm]
 
 omit [DecidableEq n] in
-/-- Differentiating the eigenvalue equation `M t *ᵥ w t = λ t • w t` at `t₀`, where `w t₀ = u`,
-gives `M' (t₀) u - λ' (t₀) u = λ (t₀) w' - M t₀ w'`. -/
+/-- Differentiating the eigenvalue equation $`M(t) w(t) = \lambda(t) w(t)` at {lean}`t₀`, where
+{lean}`w t₀ = u`, gives $`M'(t_0) u - \lambda'(t_0) u = \lambda(t_0) w' - M(t_0) w'`. -/
 private theorem mulVec_sub_smul_eq_of_hasDerivAt {t₀ : ℝ}
     (hMd : ∀ a b, DifferentiableAt ℝ (fun s ↦ M s a b) t₀) {lam : ℝ → ℝ} {lam' : ℝ}
     (hlam : HasDerivAt lam lam' t₀) {w : ℝ → n → 𝕜} {w' u : n → 𝕜} (hw : HasDerivAt w w' t₀)
@@ -195,16 +204,18 @@ private theorem mulVec_sub_smul_eq_of_hasDerivAt {t₀ : ℝ}
 
 /-! ### The second variation formula -/
 
-/-- **Hadamard's second variation formula.** Let `M` be a curve of Hermitian matrices whose
-entries are differentiable near `t₀` and whose entrywise derivative `M'` is differentiable at
-`t₀`, and let `u` be a unit eigenvector of `M t₀` for a simple ordered eigenvalue
-`λᵢ = (M t₀).eigenvalues₀ i`. Then the derivative of `t ↦ (M t).eigenvalues₀ i` has derivative
+/-- *Hadamard's second variation formula.* Let {lean}`M` be a curve of Hermitian matrices whose
+entries are differentiable near {lean}`t₀` and whose entrywise derivative $`M'` is differentiable at
+{lean}`t₀`, and let {lean}`u` be a unit eigenvector of {lean}`M t₀` for a simple ordered eigenvalue
+$`\lambda_i = ` {lean}`(hM t₀).eigenvalues₀ i`. Then the derivative of
+{lean}`fun t ↦ (hM t).eigenvalues₀ i` has derivative
 
-`Re ⟪u, M'' (t₀) u⟫ + 2 ∑_{λₖ ≠ λᵢ} |(Uᴴ M' (t₀) u)ₖ|² / (λᵢ - λₖ)`
+$`\operatorname{Re} \langle u, M''(t_0) u \rangle + 2 \sum_{\lambda_k \ne \lambda_i} \frac{|(U^\mathsf{H} M'(t_0) u)_k|^2}{\lambda_i - \lambda_k}`
 
-at `t₀`, where `U` is the eigenvector unitary of `M t₀` and `λₖ = (M t₀).eigenvalues k`. The
-coordinate `(Uᴴ M' (t₀) u)ₖ` is `⟪uₖ, M' (t₀) u⟫` for the eigenvector `uₖ` in the `k`-th column
-of `U`. -/
+at {lean}`t₀`, where $`U` is the eigenvector unitary of {lean}`M t₀` and
+$`\lambda_k` is the $`k`-th entry of {lean}`(hM t₀).eigenvalues`. The coordinate
+$`(U^\mathsf{H} M'(t_0) u)_k` is $`\langle u_k, M'(t_0) u \rangle` for the eigenvector
+$`u_k` in the $`k`-th column of $`U`. -/
 theorem hasDerivAt_deriv_eigenvalues₀ (hM : ∀ t, (M t).IsHermitian) {t₀ : ℝ}
     (hMd : ∀ᶠ t in 𝓝 t₀, ∀ a b, DifferentiableAt ℝ (fun s ↦ M s a b) t)
     (hM₂ : ∀ a b, DifferentiableAt ℝ (deriv fun s ↦ M s a b) t₀) {i : Fin (Fintype.card n)}
@@ -259,11 +270,13 @@ theorem hasDerivAt_deriv_eigenvalues₀ (hM : ∀ t, (M t).IsHermitian) {t₀ : 
   simp only [RCLike.star_def, RCLike.conj_re]
   ring
 
-/-- **Hadamard's second variation formula along a line.** If `u` is a unit eigenvector of a
-Hermitian matrix `A` for a simple ordered eigenvalue `λᵢ = A.eigenvalues₀ i`, and `B` is
-Hermitian, then the derivative of `t ↦ (A + t • B).eigenvalues₀ i` has derivative
-`2 ∑_{λₖ ≠ λᵢ} |(Uᴴ B u)ₖ|² / (λᵢ - λₖ)` at `t = 0`, where `U` is the eigenvector unitary of `A`
-and `λₖ = A.eigenvalues k`. -/
+/-- *Hadamard's second variation formula along a line.* If {lean}`u` is a unit eigenvector of a
+Hermitian matrix {lean}`A` for a simple ordered eigenvalue $`\lambda_i = `
+{lean}`hA.eigenvalues₀ i`, and {lean}`B` is Hermitian, then the derivative of
+{lean}`fun t : ℝ ↦ (hA.add (hB.smul (IsSelfAdjoint.all t))).eigenvalues₀ i` has derivative
+$`2 \sum_{\lambda_k \ne \lambda_i} \frac{|(U^\mathsf{H} B u)_k|^2}{\lambda_i - \lambda_k}` at
+$`t = 0`, where $`U` is the eigenvector unitary of {lean}`A` and $`\lambda_k`, the $`k`-th
+eigenvalue ({name}`Matrix.IsHermitian.eigenvalues`) of $`A`. -/
 theorem IsHermitian.hasDerivAt_deriv_eigenvalues₀_add_smul {A B : Matrix n n 𝕜}
     (hA : A.IsHermitian) (hB : B.IsHermitian) {i : Fin (Fintype.card n)}
     (hi : ∀ j ≠ i, hA.eigenvalues₀ j ≠ hA.eigenvalues₀ i) {u : n → 𝕜}

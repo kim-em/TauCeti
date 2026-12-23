@@ -11,40 +11,47 @@ public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive Schwarz preconditioners
 
-Given maps `Iⱼ : ℝ^{mⱼ} → ℝⁿ` from finitely many auxiliary spaces and positive definite local
-matrices `Bⱼ`, the additive Schwarz preconditioner is `B = ∑ⱼ Iⱼ Bⱼ⁻¹ Iⱼᵀ`. When the ranges of the
-`Iⱼ` span `ℝⁿ`, `B` is positive definite and `vᵀ B⁻¹ v` is the least energy `∑ⱼ vⱼᵀ Bⱼ vⱼ` of a
-decomposition `v = ∑ⱼ Iⱼ vⱼ`, attained at `vⱼ = Bⱼ⁻¹ Iⱼᵀ B⁻¹ v`. For a positive definite `A`, the
-eigenvalues of the preconditioned matrix `B A` are positive, and stable decompositions with
-constants `K₀`, `K₁` give `K₀⁻¹ B⁻¹ ≤ A ≤ K₁ B⁻¹` and confine the spectrum of `B A` to
-`[K₀⁻¹, K₁]`.
+Given maps $`I_j : \mathbb{R}^{m_j} \to \mathbb{R}^n` from finitely many auxiliary spaces and
+positive definite local matrices $`B_j`, the additive Schwarz preconditioner is
+$`B = \sum_j I_j B_j^{-1} I_j^T`. When the ranges of the $`I_j` span $`\mathbb{R}^n`, $`B` is
+positive definite and $`v^T B^{-1} v` is the least energy $`\sum_j v_j^T B_j v_j` of a decomposition
+$`v = \sum_j I_j v_j`, attained at $`v_j = B_j^{-1} I_j^T B^{-1} v`. For a positive definite $`A`,
+the eigenvalues of the preconditioned matrix $`B A` are positive, and stable decompositions with
+constants $`K_0`, $`K_1` give $`K_0^{-1} B^{-1} \le A \le K_1 B^{-1}` and confine the spectrum of
+$`B A` to $`[K_0^{-1}, K_1]`.
 
 ## Main definitions
 
-* `TauCeti.additiveSchwarz I B`: the preconditioner `∑ⱼ Iⱼ Bⱼ⁻¹ Iⱼᵀ`.
-* `TauCeti.SpansSpace I`: every vector is a sum `∑ⱼ Iⱼ vⱼ`; unfolded by `TauCeti.spansSpace_iff`.
+* {forward}`TauCeti.additiveSchwarz` applied to $`I` and $`B`: the preconditioner
+  $`\sum_j I_j B_j^{-1} I_j^T`.
+* {forward}`TauCeti.SpansSpace` applied to $`I`: every vector is a sum $`\sum_j I_j v_j`; unfolded
+  by {forward}`TauCeti.spansSpace_iff`.
 
 ## Main results
 
-* `TauCeti.additiveSchwarz_posDef`: the preconditioner is positive definite.
-* `TauCeti.isLeast_inv_additiveSchwarz`: the minimum-energy characterisation of `vᵀ B⁻¹ v`.
-* `TauCeti.spectrum_additiveSchwarz_mul_pos`: the spectrum of `B A` is positive.
-* `TauCeti.additiveSchwarz_spectral_bounds`: the spectral bounds of `B A` from stable
+* {forward}`TauCeti.additiveSchwarz_posDef`: the preconditioner is positive definite.
+* {forward}`TauCeti.isLeast_inv_additiveSchwarz`: the minimum-energy characterisation of
+  $`v^T B^{-1} v`.
+* {forward}`TauCeti.spectrum_additiveSchwarz_mul_pos`: the spectrum of $`B A` is positive.
+* {forward}`TauCeti.additiveSchwarz_spectral_bounds`: the spectral bounds of $`B A` from stable
   decompositions.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Section 7.1, (7.1.7)–(7.1.22), pp. 176–178.
-* J. Xu and L. Zikatanov, *Algebraic multigrid methods*, Acta Numerica 26 (2017), 591–721,
+* J. Xu and L. Zikatanov, _Algebraic multigrid methods_, Acta Numerica 26 (2017), 591–721,
   Theorem 4.4, p. 613.
-* The minimum-energy argument follows the operator form in the project `lean-NASC`
-  (https://github.com/bjbraams/lean-NASC), file `NASC/Multilevel/SchwarzAndMultigrid.lean`,
-  theorems `NASC.exists_additiveInverse_isLeast_energy` and `NASC.schwarz_rayleigh_bounds`.
+* The minimum-energy argument follows the operator form in the project lean-NASC
+  (https://github.com/bjbraams/lean-NASC), file NASC/Multilevel/SchwarzAndMultigrid.lean,
+  theorems the source's minimum-energy theorem and the source's Rayleigh-quotient bounds theorem.
 -/
 
 public section
@@ -56,43 +63,46 @@ namespace TauCeti
 
 variable {n : ℕ} {κ : Type*} [Fintype κ] {m : κ → ℕ}
 
-/-- The additive Schwarz preconditioner `B = ∑ⱼ Iⱼ Bⱼ⁻¹ Iⱼᵀ` (Brenner–Scott (7.1.7), in matrix
-form, Remark 7.1.10). -/
+/-- The additive Schwarz preconditioner $`B = \sum_j I_j B_j^{-1} I_j^T` (Brenner–Scott (7.1.7), in
+matrix form, Remark 7.1.10). -/
 noncomputable def additiveSchwarz (I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ)
     (B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   ∑ j, I j * (B j)⁻¹ * (I j)ᵀ
 
-/-- The spaces `Iⱼ Vⱼ` span `V`: every vector is a sum `∑ⱼ Iⱼ vⱼ` (Brenner–Scott (7.1.9)). -/
+/-- The spaces $`I_j V_j` span $`V`: every vector is a sum $`\sum_j I_j v_j` (Brenner–Scott
+(7.1.9)). -/
 def SpansSpace (I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ) : Prop :=
   ∀ v : Fin n → ℝ, ∃ w : ∀ j, Fin (m j) → ℝ, v = ∑ j, I j *ᵥ w j
 
-/-- Unfolding `additiveSchwarz`: the preconditioner is the matrix sum `∑ⱼ Iⱼ Bⱼ⁻¹ Iⱼᵀ`. -/
+/-- Unfolding {name}`additiveSchwarz`: the preconditioner is the matrix sum
+$`\sum_j I_j B_j^{-1} I_j^T`. -/
 theorem additiveSchwarz_def (I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ)
     (B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ) :
     additiveSchwarz I B = ∑ j, I j * (B j)⁻¹ * (I j)ᵀ :=
   (rfl)
 
-/-- Unfolding `SpansSpace`: the family `I` spans the space iff every vector is a sum
-`∑ⱼ Iⱼ wⱼ`. -/
+/-- Unfolding {name}`SpansSpace`: the family {lean}`I` spans the space iff every vector is a sum
+$`\sum_j I_j w_j`. -/
 theorem spansSpace_iff {I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ} :
     SpansSpace I ↔ ∀ v : Fin n → ℝ, ∃ w : ∀ j, Fin (m j) → ℝ, v = ∑ j, I j *ᵥ w j :=
   (Iff.rfl)
 
-/-- The additive Schwarz preconditioner applied to a vector: `B u = ∑ⱼ Iⱼ (Bⱼ⁻¹ (Iⱼᵀ u))`. -/
+/-- The additive Schwarz preconditioner applied to a vector:
+$`B u = \sum_j I_j (B_j^{-1} (I_j^T u))`. -/
 theorem additiveSchwarz_mulVec (I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ)
     (B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ) (u : Fin n → ℝ) :
     additiveSchwarz I B *ᵥ u = ∑ j, I j *ᵥ ((B j)⁻¹ *ᵥ ((I j)ᵀ *ᵥ u)) := by
   simp only [additiveSchwarz, sum_mulVec, mulVec_mulVec, Matrix.mul_assoc]
 
 /-- The quadratic form of the additive Schwarz preconditioner is the sum of the local forms
-`(Iⱼᵀ u) ⬝ᵥ Bⱼ⁻¹ (Iⱼᵀ u)`. -/
+$`(I_j^T u) \cdot B_j^{-1} (I_j^T u)`. -/
 theorem dotProduct_additiveSchwarz_mulVec (I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ)
     (B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ) (u : Fin n → ℝ) :
     u ⬝ᵥ (additiveSchwarz I B *ᵥ u) = ∑ j, ((I j)ᵀ *ᵥ u) ⬝ᵥ ((B j)⁻¹ *ᵥ ((I j)ᵀ *ᵥ u)) := by
   rw [additiveSchwarz_mulVec, dotProduct_comm, sum_mulVec_dotProduct]
   exact Finset.sum_congr rfl fun j _ ↦ dotProduct_comm _ _
 
-/-- **The preconditioner is positive definite** (Brenner–Scott, Lemma 7.1.11). -/
+/-- *The preconditioner is positive definite* (Brenner–Scott, Lemma 7.1.11). -/
 theorem additiveSchwarz_posDef {I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ}
     {B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ} (hB : ∀ j, (B j).PosDef) (hI : SpansSpace I) :
     (additiveSchwarz I B).PosDef := by
@@ -115,9 +125,9 @@ theorem additiveSchwarz_posDef {I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ}
     simp only [sum_mulVec_dotProduct, hloc, dotProduct_zero, Finset.sum_const_zero]
   exact dotProduct_self_eq_zero.mp hxx
 
-/-- **The minimum-energy characterisation** (Brenner–Scott, Lemma 7.1.14 with (7.1.18)).
-`vᵀ B⁻¹ v` is the least value of `∑ⱼ vⱼᵀ Bⱼ vⱼ` over decompositions `v = ∑ⱼ Iⱼ vⱼ`, attained at
-`vⱼ = Bⱼ⁻¹ Iⱼᵀ B⁻¹ v`. -/
+/-- *The minimum-energy characterisation* (Brenner–Scott, Lemma 7.1.14 with (7.1.18)).
+$`v^T B^{-1} v` is the least value of $`\sum_j v_j^T B_j v_j` over decompositions
+$`v = \sum_j I_j v_j`, attained at $`v_j = B_j^{-1} I_j^T B^{-1} v`. -/
 theorem isLeast_inv_additiveSchwarz {I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ}
     {B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ} (hB : ∀ j, (B j).PosDef) (hI : SpansSpace I)
     (v : Fin n → ℝ) :
@@ -155,8 +165,8 @@ theorem isLeast_inv_additiveSchwarz {I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ}
     ← Finset.mul_sum, hcross, henergy, mul_zero, add_zero]
   exact le_add_of_nonneg_right (Finset.sum_nonneg fun j _ ↦ hnonneg j)
 
-/-- An eigenvalue `μ` of the preconditioned matrix `B A` has an eigenvector `x ≠ 0` with
-`A x = μ B⁻¹ x`, and `xᵀ B⁻¹ x > 0`. -/
+/-- An eigenvalue {lean}`μ` of the preconditioned matrix $`B A` has an eigenvector $`x \ne 0` with
+$`A x = \mu B^{-1} x`, and $`x^T B^{-1} x > 0`. -/
 private theorem exists_mulVec_eq_smul_inv_additiveSchwarz {A : Matrix (Fin n) (Fin n) ℝ}
     {I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ} {B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ}
     (hB : ∀ j, (B j).PosDef) (hI : SpansSpace I) {μ : ℝ}
@@ -170,7 +180,7 @@ private theorem exists_mulVec_eq_smul_inv_additiveSchwarz {A : Matrix (Fin n) (F
         rw [← Matrix.mul_assoc, nonsing_inv_mul _ (hS.isUnit.map detMonoidHom), Matrix.one_mul]
     _ = _ := by rw [← mulVec_mulVec, hSAx, mulVec_smul]
 
-/-- **The preconditioned spectrum is positive** (Brenner–Scott, Theorem 7.1.20, first
+/-- *The preconditioned spectrum is positive* (Brenner–Scott, Theorem 7.1.20, first
 assertion). -/
 theorem spectrum_additiveSchwarz_mul_pos {A : Matrix (Fin n) (Fin n) ℝ}
     {I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ} {B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ}
@@ -182,11 +192,11 @@ theorem spectrum_additiveSchwarz_mul_pos {A : Matrix (Fin n) (Fin n) ℝ}
   rw [star_trivial, hAx, dotProduct_smul, smul_eq_mul] at hAq
   exact (mul_pos_iff_of_pos_right hq).mp hAq
 
-/-- **The spectral bounds** (Brenner–Scott, Theorem 7.1.20, (7.1.21)–(7.1.22)). If every
-`v` has a decomposition with `∑ⱼ vⱼᵀ Bⱼ vⱼ ≤ K₀ vᵀ A v` and every decomposition satisfies
-`vᵀ A v ≤ K₁ ∑ⱼ vⱼᵀ Bⱼ vⱼ`, then `K₀⁻¹ B⁻¹ ≤ A ≤ K₁ B⁻¹` and the spectrum of `B A` lies in
-`[K₀⁻¹, K₁]`. Positive semidefiniteness of `A` suffices: together with the first hypothesis it
-forces `A` to be positive definite. -/
+/-- *The spectral bounds* (Brenner–Scott, Theorem 7.1.20, (7.1.21)–(7.1.22)). If every $`v` has a
+decomposition with $`\sum_j v_j^T B_j v_j \le K_0 v^T A v` and every decomposition satisfies
+$`v^T A v \le K_1 \sum_j v_j^T B_j v_j`, then $`K_0^{-1} B^{-1} \le A \le K_1 B^{-1}` and the
+spectrum of $`B A` lies in $`[K_0^{-1}, K_1]`. Positive semidefiniteness of {lean}`A` suffices:
+together with the first hypothesis it forces {lean}`A` to be positive definite. -/
 theorem additiveSchwarz_spectral_bounds {A : Matrix (Fin n) (Fin n) ℝ}
     {I : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ} {B : ∀ j, Matrix (Fin (m j)) (Fin (m j)) ℝ}
     (hA : A.PosSemidef) (hB : ∀ j, (B j).PosDef) {K₀ K₁ : ℝ}

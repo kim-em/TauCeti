@@ -10,23 +10,28 @@ public import TauCeti.Topology.Algebra.Group.Units
 public import TauCeti.Topology.Instances.Matrix
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.IdentityComponent
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.StableComponent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable component group of a separable Banach algebra is countable
 
-Let `R` be a real Banach algebra. The identity component of `GLₙ(R)` is open, since `GLₙ(R)` is
-locally path connected, so the class map `GLₙ(R) → GL_∞(R) / GL_∞(R)₀` to the stable component
-group is locally constant (`TauCeti.StableComponentGroup.isLocallyConstant_mk`). If `R` is
-separable, then so is `GLₙ(R)`, the map has countable range, and every class comes from some
-`GLₙ(R)`. Hence the stable component group of `R` is countable
-(`TauCeti.StableComponentGroup.instCountableOfSeparableSpace`).
+Let $`R` be a real Banach algebra. The identity component of $`\operatorname{GL}_n(R)` is open,
+since $`\operatorname{GL}_n(R)` is locally path connected, so the class map
+$`\operatorname{GL}_n(R) \to \operatorname{GL}_{\infty}(R) / \operatorname{GL}_{\infty}(R)_0` to the
+stable component group is locally constant
+({forward}`TauCeti.StableComponentGroup.isLocallyConstant_mk`). If $`R` is separable, then so is
+$`\operatorname{GL}_n(R)`, the map has countable range, and every class comes from some
+$`\operatorname{GL}_n(R)`. Hence the stable component group of $`R` is countable
+({forward}`TauCeti.StableComponentGroup.instCountableOfSeparableSpace`).
 
 ## Main declarations
 
-* `TauCeti.StableComponentGroup.isLocallyConstant_mk`: the class map from `GLₙ(R)` is locally
-  constant.
-* `TauCeti.StableComponentGroup.instCountableOfSeparableSpace`: the stable component group of a
-  separable Banach algebra is countable.
+* {forward}`TauCeti.StableComponentGroup.isLocallyConstant_mk`: the class map from
+  $`\operatorname{GL}_n(R)` is locally constant.
+* {forward}`TauCeti.StableComponentGroup.instCountableOfSeparableSpace`: the stable component group
+  of a separable Banach algebra is countable.
 -/
 
 public section
@@ -37,8 +42,9 @@ namespace TauCeti.StableComponentGroup
 
 variable {R : Type*} [NormedRing R] [NormedSpace ℝ R] [CompleteSpace R]
 
-/-- The class map `GLₙ(R) → GL_∞(R) / GL_∞(R)₀` is locally constant, since the identity component
-of `GLₙ(R)` is open. -/
+/-- The class map
+$`\operatorname{GL}_n(R) \to \operatorname{GL}_{\infty}(R) / \operatorname{GL}_{\infty}(R)_0` is
+locally constant, since the identity component of $`\operatorname{GL}_n(R)` is open. -/
 theorem isLocallyConstant_mk (n : ℕ) : IsLocallyConstant (mk R n) := by
   refine (IsLocallyConstant.iff_eventually_eq _).2 fun v ↦ ?_
   have hopen : IsOpen (connectedComponent (1 : GL (Fin n) R)) := isOpen_connectedComponent
@@ -49,7 +55,7 @@ theorem isLocallyConstant_mk (n : ℕ) : IsLocallyConstant (mk R n) := by
 
 variable [SeparableSpace R]
 
-/-- **The stable component group of a separable Banach algebra is countable.** -/
+/-- *The stable component group of a separable Banach algebra is countable.* -/
 instance instCountableOfSeparableSpace : Countable (StableComponentGroup R) := by
   refine Set.countable_univ_iff.1 ((Set.countable_iUnion fun n ↦
     (isLocallyConstant_mk (R := R) n).range_countable).mono ?_)

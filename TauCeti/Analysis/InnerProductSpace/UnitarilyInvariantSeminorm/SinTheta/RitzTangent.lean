@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.TanTheta
 public import TauCeti.Analysis.InnerProductSpace.RayleighRitz
 public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
 
+set_option doc.verso true
+
 /-!
 # Ritz-residual tangent bounds
 
@@ -17,7 +19,7 @@ exact spectrum, controls the principal tangents by the Ritz residual in every
 rectangular unitarily invariant seminorm. The gap itself excludes right-angle
 poles; equal dimensions of the trial and exact subspaces are not required.
 
-Adapted from `DavisKahan/FiniteDimensional/TanTheta/RitzResidual.lean` in the
+Adapted from the file DavisKahan/FiniteDimensional/TanTheta/RitzResidual.lean in the
 [Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
 (Jon Crall and GPT 5.6 High; copyright 2026 Kitware, Inc.; Apache-2.0).
 The proof follows Davis and Kahan (1970), equation (6.6): normalized residual
@@ -39,7 +41,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
 /-- Separated one-sided spectral bounds force the trial and exact subspaces to be
-transverse.  Thus the tangent has no `π/2` pole; this is a conclusion, not an
+transverse.  Thus the tangent has no $`\pi/2` pole; this is a conclusion, not an
 extra hypothesis. -/
 private theorem isTransverse_of_tanThetaSpectralGap
     {A : E →ₗ[𝕜] E} (hA : A.IsSymmetric)
@@ -275,16 +277,16 @@ private theorem kyFan_tanTheta0_ritzResidual_le_of_le_finrank
   rw [Finset.mul_sum]
   exact hsum
 
-/-- **The source Ky Fan root for the finite `tan Θ` theorem.**
+/-- *The source Ky Fan root for the finite $`\tan \Theta` theorem.*
 
-For every prefix length, `δ` times the sum of the first principal tangents is bounded by
+For every prefix length, {lean}`δ` times the sum of the first principal tangents is bounded by
 the corresponding singular-value prefix of the Ritz residual.  The proof is
 the finite version of Davis--Kahan equation (6.6): choose singular vectors of
 the directed sine block, construct the complementary cosine vectors, derive
 the scalar gap inequalities, sum, and invoke the rectangular Ky Fan
 variational principle.
 
-The operator `tanTheta0` is intentionally arbitrary, as in the paper; only its
+The operator {lean}`tanTheta0` is intentionally arbitrary, as in the paper; only its
 singular values are prescribed.  This private theorem is the single hard
 geometric/majorization seam. -/
 private theorem kyFan_tanTheta0_ritzResidual_le
@@ -315,13 +317,13 @@ private theorem kyFan_tanTheta0_ritzResidual_le
     exact kyFan_tanTheta0_ritzResidual_le_of_le_finrank hA hU X hδ hgap
       tanTheta0 htan le_rfl
 
-/-- **Paper-exact Davis--Kahan `tan Θ`, residual form, every UI norm.**
+/-- *Paper-exact Davis--Kahan $`\tan \Theta`, residual form, every UI norm.*
 
 This is the first conclusion in the 1970 theorem:
 
-`δ * N (tan Θ₀) ≤ N R`.
+$`\delta \cdot N(\tan \Theta_0) \le N(R)`.
 
-As in the paper, `tanTheta0` may be any rectangular operator whose singular
+As in the paper, {lean}`tanTheta0` may be any rectangular operator whose singular
 values are the principal tangents.  The spectral assumptions themselves force
 transversality. -/
 private theorem mul_map_le_map_ritzResidual_of_singularValues_eq_principalTangents
@@ -349,8 +351,8 @@ private theorem mul_map_le_map_ritzResidual_of_singularValues_eq_principalTangen
   rw [map_smul_eq_mul N] at hN
   simpa [RCLike.norm_ofReal, abs_of_pos hδ] using hN
 
-/-- A one-sided spectral gap between the Ritz compression on `Z` and the exact
-operator on `Uᗮ` excludes right-angle poles, with no equality of ranks required. -/
+/-- A one-sided spectral gap between the Ritz compression on {lean}`Z` and the exact
+operator on {lean}`Uᗮ` excludes right-angle poles, with no equality of ranks required. -/
 theorem _root_.Submodule.directedProjectionGap_lt_one_of_pointSpectrumIn_compression
     (Z U : Submodule 𝕜 E) [U.HasOrthogonalProjection] [Z.HasOrthogonalProjection]
     {A : E →ₗ[𝕜] E} (hA : A.IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U)
@@ -362,12 +364,12 @@ theorem _root_.Submodule.directedProjectionGap_lt_one_of_pointSpectrumIn_compres
   have h := isTransverse_of_tanThetaSpectralGap hA hU Z.subtypeₗᵢ hδ ⟨hM, hperp⟩
   simpa only [Submodule.subtypeₗᵢ_toLinearMap, Submodule.range_subtype] using h
 
-/-- **Ritz-residual tangent bound in every unitarily invariant seminorm.**
-If the Ritz compression of a symmetric `A` to `Z` has spectrum at most `α` and
-`A` on the invariant complement `Uᗮ` has spectrum above `α + δ`, then the native
-directed tangent representative satisfies `δ N(tan Θ) ≤ N(R)`, where
-`R = A ι_Z - ι_Z (ι_Z† A ι_Z)`. The gap itself forces all tangents to be finite.
-No equality of dimensions between `Z` and `U` is assumed. -/
+/-- *Ritz-residual tangent bound in every unitarily invariant seminorm.* If the Ritz compression of
+a symmetric {lean}`A` to {lean}`Z` has spectrum at most {lean}`α` and {lean}`A` on the invariant
+complement {lean}`Uᗮ` has spectrum above $`\alpha + \delta`, then the native directed tangent
+representative satisfies $`\delta N(\tan \Theta) \le N(R)`, where
+$`R = A \iota_Z - \iota_Z (\iota_Z^\dagger A \iota_Z)`. The gap itself forces all tangents to be
+finite. No equality of dimensions between {lean}`Z` and {lean}`U` is assumed. -/
 theorem mul_map_tanThetaMap_le_map_ritzResidual
     {Z U : Submodule 𝕜 E} [U.HasOrthogonalProjection] [Z.HasOrthogonalProjection]
     (N : UnitarilyInvariantSeminorm 𝕜 Z E)

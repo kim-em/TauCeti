@@ -9,11 +9,13 @@ public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 public import TauCeti.Analysis.LaplaceTransform.Basic
 import TauCeti.Analysis.LaplaceTransform.Meromorphic
 
+set_option doc.verso true
+
 /-!
 # One-sided Landau comparison for a difference
 
-An eventual upper bound for a function with continued transform `F - G` can exclude poles of
-`F` at points where `G` has no pole. This requires control of `G` only on the real segment
+An eventual upper bound for a function with continued transform $`F - G` can exclude poles of
+$`F` at points where $`G` has no pole. This requires control of $`G` only on the real segment
 where Landau's real pole could occur and at the point being tested, not on the entire half-plane.
 -/
 
@@ -23,10 +25,10 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- Suppose `F - G` continues the Laplace transform of a function eventually bounded above by
-`C * exp (θ * u)`. If the real poles of `F` between `θ` and the initial convergence line have
-nonnegative real leading coefficients, and `G` has no poles on that segment, then `F` has no pole
-at any point in `re s > θ` where `G` has none. -/
+/-- Suppose $`F - G` continues the Laplace transform of a function eventually bounded above by
+$`C \cdot \exp (\theta \cdot u)`. If the real poles of {lean}`F` between {lean}`θ` and the initial
+convergence line have nonnegative real leading coefficients, and {lean}`G` has no poles on that
+segment, then {lean}`F` has no pole at any point in $`re s > \theta` where {lean}`G` has none. -/
 theorem meromorphicOrderAt_nonneg_of_hasLaplace_sub_of_ae_le_exp
     {g : ℝ → ℝ} {F G : ℂ → ℂ} {A θ C u₀ : ℝ} {s : ℂ}
     (hg : ∀ᵐ u ∂volume.restrict (Ioi u₀), g u ≤ C * Real.exp (θ * u))

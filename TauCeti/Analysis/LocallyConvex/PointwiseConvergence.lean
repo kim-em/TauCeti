@@ -9,21 +9,25 @@ public import Mathlib.Analysis.LocallyConvex.HahnBanach
 public import Mathlib.Analysis.LocallyConvex.PointwiseConvergence
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous functionals for the topology of pointwise convergence
 
-Every linear functional on `E →SLₚₜ[σ] F` which is continuous for the topology of pointwise
-convergence (the strong operator topology) is a finite sum `T ↦ ∑ x ∈ s, g x (T x)` of continuous
-functionals of values (`PointwiseConvergenceCLM.exists_finset_sum_eq`). On a Hilbert space,
-writing each `g x` as an inner product gives the usual finite sums of matrix coefficients.
+Every linear functional on the space of continuous $`\sigma`-semilinear maps from $`E` to $`F` with
+the topology of pointwise convergence which is continuous for the topology of pointwise convergence
+(the strong operator topology) is a finite sum $`T \mapsto \sum_{x \in s} g(x)(T(x))` of continuous
+functionals of values ({forward}`PointwiseConvergenceCLM.exists_finset_sum_eq`). On a Hilbert space,
+writing each $`g(x)` as an inner product gives the usual finite sums of matrix coefficients.
 
 The file also makes the evaluation of post-composition by a fixed continuous linear map at a
-vector (`PointwiseConvergenceCLM.postcomp_apply_apply`) a pre-simp lemma.
+vector ({name}`PointwiseConvergenceCLM.postcomp_apply_apply`) a pre-simp lemma.
 
 ## References
 
-Kadison–Ringrose, *Fundamentals of the Theory of Operator Algebras I*, Theorem 5.1.2.
+Kadison–Ringrose, _Fundamentals of the Theory of Operator Algebras I_, Theorem 5.1.2.
 -/
 
 public section
@@ -40,9 +44,10 @@ attribute [simp↓] postcomp_apply_apply
 variable {𝕜₁ 𝕜 E F : Type*} [NormedField 𝕜₁] [RCLike 𝕜] {σ : 𝕜₁ →+* 𝕜} [AddCommGroup E]
     [TopologicalSpace E] [Module 𝕜₁ E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Continuous functionals in the strong operator topology.** A linear functional on operators
-which is continuous for the topology of pointwise convergence is a finite sum of functionals
-`T ↦ g x (T x)`, each a continuous functional on `F` applied to the value at a vector `x`. -/
+/-- *Continuous functionals in the strong operator topology.* A linear functional on operators which
+is continuous for the topology of pointwise convergence is a finite sum of functionals
+$`T \mapsto g(x)(T(x))`, each a continuous functional on {lean}`F` applied to the value at a vector
+$`x`. -/
 theorem exists_finset_sum_eq (φ : StrongDual 𝕜 (E →SLₚₜ[σ] F)) :
     ∃ (s : Finset E) (g : E → StrongDual 𝕜 F), ∀ T : E →SLₚₜ[σ] F,
       φ T = ∑ x ∈ s, g x (T x) := by

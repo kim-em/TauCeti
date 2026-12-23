@@ -14,25 +14,30 @@ public import TauCeti.Geometry.Manifold.Instances.OnePoint.Projectivization
 public import TauCeti.Geometry.RealAlgebraic.HermitianProjectorEmbedding
 public import TauCeti.LinearAlgebra.Projectivization.HermitianProjector
 
+set_option doc.verso true
+
 /-!
 # The Bott projection
 
-The **Bott projection** `p(z) = (1 + |z|²)⁻¹ [[|z|², z], [conj z, 1]]` (`TauCeti.bottProjection`)
-is the continuous family of rank-one projections in `M₂(ℂ)` over the plane whose class, together
-with that of the trivial line, generates the K-theory `K⁰(S²)` of the two-sphere. It is the
-Hermitian projector `TauCeti.rankOneHermitianProjector ![z, 1]` onto the line through `(z, 1)`,
-so it is a self-adjoint idempotent of trace one with range that line
-(`TauCeti.range_toLin'_bottProjection`), with `p(0) = diag(0, 1)`. It is the Hermitian projector
-`Projectivization.hermitianProjector` of the point `[z : 1]` of the projective line
-(`TauCeti.bottProjection_eq_hermitianProjector`), so it is continuous and extends continuously to
-the Riemann sphere, where the point `∞ = [1 : 0]` gives `p(z) → diag(1, 0)` as `z → ∞`
-(`TauCeti.tendsto_bottProjection_cocompact`).
+The *Bott projection*
+$`p(z) = (1 + |z|^2)^{-1} \begin{pmatrix} |z|^2 & z \\ \bar{z} & 1 \end{pmatrix}`
+({forward}`TauCeti.bottProjection`) is the continuous family of rank-one projections in
+$`M_2(\mathbb{C})` over the plane whose class, together with that of the trivial line, generates
+the K-theory $`K^0(S^2)` of the two-sphere. It is the Hermitian projector
+{name}`TauCeti.rankOneHermitianProjector` of the vector $`(z, 1)`, onto the line through it, so it
+is a self-adjoint idempotent of trace one with range that line
+({forward}`TauCeti.range_toLin'_bottProjection`), with $`p(0) = \operatorname{diag}(0, 1)`. It is
+the Hermitian projector {name}`Projectivization.hermitianProjector` of the point $`[z : 1]` of the
+projective line ({forward}`TauCeti.bottProjection_eq_hermitianProjector`), so it is continuous and
+extends continuously to the Riemann sphere, where the point $`\infty = [1 : 0]` gives
+$`p(z) \to \operatorname{diag}(1, 0)` as $`z \to \infty`
+({forward}`TauCeti.tendsto_bottProjection_cocompact`).
 
 ## References
 
-* M. Rørdam, F. Larsen, N. Laustsen, *An Introduction to K-Theory for C*-Algebras*,
+* M. Rørdam, F. Larsen, N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press, 2000, Chapter 11 (Bott periodicity).
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Cambridge University Press,
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Cambridge University Press,
   1998, Chapter IX (Bott periodicity).
 -/
 
@@ -45,8 +50,9 @@ open scoped ComplexOrder Matrix OnePoint
 
 namespace TauCeti
 
-/-- The **Bott projection** `p(z) = (1 + |z|²)⁻¹ [[|z|², z], [conj z, 1]]`, the Hermitian
-projector onto the line through `(z, 1)`. -/
+/-- The *Bott projection*
+$`p(z) = (1 + |z|^2)^{-1} \begin{pmatrix} |z|^2 & z \\ \overline{z} & 1 \end{pmatrix}`, the
+Hermitian projector onto the line through $`(z, 1)`. -/
 def bottProjection (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   rankOneHermitianProjector ![z, 1]
 
@@ -77,11 +83,11 @@ projection. -/
 theorem trace_bottProjection (z : ℂ) : (bottProjection z).trace = 1 :=
   trace_rankOneHermitianProjector (dotProduct_star_self_eq_zero.not.mpr (by simp))
 
-/-- The Bott projection fixes `(z, 1)`, so its range contains the line through `(z, 1)`. -/
+/-- The Bott projection fixes $`(z, 1)`, so its range contains the line through $`(z, 1)`. -/
 theorem bottProjection_mulVec_vec2_one (z : ℂ) : bottProjection z *ᵥ ![z, 1] = ![z, 1] :=
   rankOneHermitianProjector_mulVec_self (dotProduct_star_self_eq_zero.not.mpr (by simp))
 
-/-- The range of the Bott projection is the line through `(z, 1)`. -/
+/-- The range of the Bott projection is the line through $`(z, 1)`. -/
 theorem range_toLin'_bottProjection (z : ℂ) :
     LinearMap.range (Matrix.toLin' (bottProjection z)) = Submodule.span ℂ {![z, 1]} := by
   refine le_antisymm ?_ (Submodule.span_le.2 ?_)
@@ -93,14 +99,14 @@ theorem range_toLin'_bottProjection (z : ℂ) :
     exact ⟨![z, 1], by
       rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, bottProjection_mulVec_vec2_one]⟩
 
-/-- At the origin the Bott projection is `diag(0, 1)`. -/
+/-- At the origin the Bott projection is $`\operatorname{diag}(0, 1)`. -/
 @[simp]
 theorem bottProjection_zero : bottProjection 0 = !![0, 0; 0, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [bottProjection_fin_two]
 
-/-- The Bott projection at `z` is the Hermitian projector of the point `[z : 1]` of the
-projective line, the image of `z` under `OnePoint.equivProjectivization`. -/
+/-- The Bott projection at {lean}`z` is the Hermitian projector of the point $`[z : 1]` of the
+projective line, the image of {lean}`z` under {name}`OnePoint.equivProjectivization`. -/
 theorem bottProjection_eq_hermitianProjector (z : ℂ) :
     bottProjection z =
       Projectivization.hermitianProjector (OnePoint.equivProjectivization ℂ z) := by
@@ -114,7 +120,7 @@ theorem continuous_bottProjection : Continuous bottProjection := by
   have hc := OnePoint.continuous_equivProjectivization (𝕜 := ℂ)
   exact (Projectivization.continuous_hermitianProjector.comp hc).comp OnePoint.continuous_coe
 
-/-- As `z → ∞`, the Bott projection tends to `diag(1, 0)`. -/
+/-- As $`z \to \infty`, the Bott projection tends to $`\operatorname{diag}(1, 0)`. -/
 theorem tendsto_bottProjection_cocompact :
     Tendsto bottProjection (cocompact ℂ) (𝓝 !![1, 0; 0, 0]) := by
   have hc := OnePoint.continuous_equivProjectivization (𝕜 := ℂ)

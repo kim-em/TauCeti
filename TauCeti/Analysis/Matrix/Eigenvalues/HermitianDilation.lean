@@ -11,19 +11,23 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.HermitianDilation.Spectrum
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eigenvalues of the block matrix `[[0, B], [Bᴴ, 0]]`
+# Eigenvalues of the block matrix $`\begin{pmatrix} 0 & B \\ B^{\mathsf{H}} & 0 \end{pmatrix}`
 
-For a rectangular matrix `B : Matrix m n 𝕜`, the Hermitian block matrix `[[0, B], [Bᴴ, 0]]`
-indexed by `m ⊕ n` is the Hermitian dilation of `B`, read in the standard basis. Its decreasingly
-ordered eigenvalues are the singular values of `B`, then zeros, then the negated singular values
-in increasing order (`Matrix.IsHermitian.eigenvalues₀_fromBlocks_zero`), so the spectrum of
-`[[0, B], [Bᴴ, 0]]` is symmetric about `0`.
+For a rectangular matrix {forward_lean}`(B : Matrix m n 𝕜)`, the Hermitian block matrix
+$`\begin{pmatrix} 0 & B \\ B^{\mathsf{H}} & 0 \end{pmatrix}` indexed by $`m \oplus n` is the
+Hermitian dilation of $`B`, read in the standard basis. Its decreasingly ordered eigenvalues are the
+singular values of $`B`, then zeros, then the negated singular values in increasing order
+({forward}`Matrix.IsHermitian.eigenvalues₀_fromBlocks_zero`), so the spectrum of
+$`\begin{pmatrix} 0 & B \\ B^{\mathsf{H}} & 0 \end{pmatrix}` is symmetric about $`0`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   Theorem 7.3.3.
 -/
 
@@ -35,9 +39,10 @@ namespace Matrix
 
 variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 
-/-- The eigenvalue at index `i` of the Hermitian block matrix `[[0, B], [Bᴴ, 0]]` is
-`σᵢ - σ_{N - 1 - i}`, where `σ` lists the singular values of `B` and `N = card m + card n`; at
-most one of the two terms is nonzero. -/
+/-- The eigenvalue at index {lean}`i` of the Hermitian block matrix
+$`\begin{pmatrix} 0 & B \\ B^{\mathsf{H}} & 0 \end{pmatrix}` is $`\sigma_i - \sigma_{N - 1 - i}`,
+where $`\sigma` lists the singular values of {lean}`B` and
+$`N = \operatorname{card} m + \operatorname{card} n`; at most one of the two terms is nonzero. -/
 theorem IsHermitian.eigenvalues₀_fromBlocks_zero {B : Matrix m n 𝕜}
     (hB : (Matrix.fromBlocks 0 B Bᴴ 0).IsHermitian) (i : Fin (Fintype.card (m ⊕ n))) :
     hB.eigenvalues₀ i = (toEuclideanLin B).singularValues i -

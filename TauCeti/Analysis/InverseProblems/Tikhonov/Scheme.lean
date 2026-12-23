@@ -7,33 +7,40 @@ module
 
 public import TauCeti.Analysis.InverseProblems.RegularizationScheme
 public import TauCeti.Analysis.InverseProblems.Tikhonov.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tikhonov regularization is a regularization scheme
 
-For a bounded operator `K : X →L[𝕜] Y` between Hilbert spaces, the Tikhonov operators
-`R_α = (α I + K* K)⁻¹ K*` form a regularization scheme as `α → 0⁺`: `R_α y → K† y` for every `y`
-in the domain of the generalized inverse `K†`. Neither injectivity nor compactness of `K` is
-assumed.
+For a bounded operator $`K \colon X \to Y`, a continuous $`\mathbb{k}`-linear map between Hilbert
+spaces, the Tikhonov operators $`R_{\alpha} = (\alpha I + K^* K)^{-1} K^*` form a regularization
+scheme as $`\alpha \to 0^+`: $`R_{\alpha} y \to K^{\dagger} y` for every $`y` in the domain of the
+generalized inverse $`K^{\dagger}`. Neither injectivity nor compactness of $`K` is assumed.
 
-The exact-data error `R_α K x - x` has norm at most `‖x‖`, and at most `√α ‖z‖ / 2` when
-`x = K* z` (`ContinuousLinearMap.norm_tikhonov_sub_le_norm` and
-`ContinuousLinearMap.norm_tikhonov_sub_le_of_adjoint_eq`, in `Tikhonov/Basic.lean`). Since the
-range of `K*` is dense in `(ker K)ᗮ`, the error tends to `0` for every `x ∈ (ker K)ᗮ`. With the
-bound `‖R_α‖ ≤ 1 / (2 √α)`, an a priori choice `α(δ) → 0⁺` with `δ² / α(δ) → 0` is regular.
+The exact-data error $`R_{\alpha} K x - x` has norm at most $`\|x\|`, and at most
+$`\sqrt{\alpha} \|z\| / 2` when $`x = K^* z` ({name}`ContinuousLinearMap.norm_tikhonov_sub_le_norm`
+and {name}`ContinuousLinearMap.norm_tikhonov_sub_le_of_adjoint_eq`, in
+{module}`TauCeti.Analysis.InverseProblems.Tikhonov.Basic`). Since the range of $`K^*` is dense in
+$`(\ker K)^{\perp}`, the error tends to $`0` for every $`x \in (\ker K)^{\perp}`. With the bound
+$`\|R_{\alpha}\| \le 1 / (2 \sqrt{\alpha})`, an a priori choice $`\alpha(\delta) \to 0^+` with
+$`\delta^2 / \alpha(\delta) \to 0` is regular.
 
 ## Main statements
 
-* `TauCeti.tendsto_tikhonov_apply`: `R_α K x → x` as `α → 0⁺`, for `x ∈ (ker K)ᗮ`.
-* `TauCeti.isRegularizationScheme_tikhonov`: `α ↦ R_α` is a regularization scheme as `α → 0⁺`.
-* `TauCeti.isRegularParameterChoice_tikhonov`: an a priori choice `α(δ) > 0` with `α(δ) → 0` and
-  `δ² / α(δ) → 0` is regular.
+* {forward}`TauCeti.tendsto_tikhonov_apply`: $`R_{\alpha} K x \to x` as $`\alpha \to 0^+`, for
+  $`x \in (\ker K)^{\perp}`.
+* {forward}`TauCeti.isRegularizationScheme_tikhonov`: $`\alpha \mapsto R_{\alpha}` is a
+  regularization scheme as $`\alpha \to 0^+`.
+* {forward}`TauCeti.isRegularParameterChoice_tikhonov`: an a priori choice $`\alpha(\delta) > 0`
+  with $`\alpha(\delta) \to 0` and $`\delta^2 / \alpha(\delta) \to 0` is regular.
 
 ## References
 
-* H. W. Engl, M. Hanke, A. Neubauer, *Regularization of Inverse Problems*, Kluwer, 1996:
+* H. W. Engl, M. Hanke, A. Neubauer, _Regularization of Inverse Problems_, Kluwer, 1996:
   Theorem 4.1, p. 72, (5.1), p. 117, and Theorem 5.2, p. 118.
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014: Theorem 16.5, p. 325.
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014: Theorem 16.5, p. 325.
 -/
 
 public section
@@ -48,8 +55,8 @@ namespace TauCeti
 
 variable {K : X →L[𝕜] Y}
 
-/-- **Convergence for exact data.** For every `x` orthogonal to the kernel of `K`, `R_α K x → x`
-as `α → 0⁺`. -/
+/-- *Convergence for exact data.* For every {lean}`x` orthogonal to the kernel of {lean}`K`,
+$`R_{\alpha} K x \to x` as $`\alpha \to 0^+`. -/
 theorem tendsto_tikhonov_apply {x : X} (hx : x ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ) :
     Tendsto (fun α ↦ tikhonov K α (K x)) (𝓝[>] 0) (𝓝 x) := by
   rw [K.orthogonal_ker, ← SetLike.mem_coe, Submodule.topologicalClosure_coe,
@@ -74,8 +81,9 @@ theorem tendsto_tikhonov_apply {x : X} (hx : x ∈ (LinearMap.ker (K : X →ₗ[
   exact (norm_add_le _ _).trans_lt (by linarith)
 
 variable (K) in
-/-- **Tikhonov regularization is a regularization scheme**: for every bounded operator `K`,
-`R_α y → K† y` as `α → 0⁺` for every `y` in the domain of the generalized inverse `K†`. -/
+/-- *Tikhonov regularization is a regularization scheme*: for every bounded operator {lean}`K`,
+$`R_{\alpha} y \to K^{\dagger} y` as $`\alpha \to 0^+` for every {lean}`y` in the domain of the
+generalized inverse $`K^{\dagger}`. -/
 theorem isRegularizationScheme_tikhonov :
     IsRegularizationScheme K (tikhonov K) (𝓝[>] 0) := by
   refine isRegularizationScheme_iff_forall_mem_orthogonal.2
@@ -87,8 +95,9 @@ theorem isRegularizationScheme_tikhonov :
   simp [tikhonov_def, hz']
 
 variable (K) in
-/-- **A priori parameter choice for Tikhonov regularization.** If `α(δ) > 0` for small `δ > 0`,
-`α(δ) → 0` and `δ² / α(δ) → 0` as `δ → 0⁺`, then the choice `(δ, yᵟ) ↦ α(δ)` is regular. -/
+/-- *A priori parameter choice for Tikhonov regularization.* If $`\alpha(\delta) > 0` for small
+$`\delta > 0`, $`\alpha(\delta) \to 0` and $`\delta^2 / \alpha(\delta) \to 0` as $`\delta \to 0^+`,
+then the choice $`(\delta, y^{\delta}) \mapsto \alpha(\delta)` is regular. -/
 theorem isRegularParameterChoice_tikhonov (α : ℝ → ℝ) (hpos : ∀ᶠ δ in 𝓝[>] 0, 0 < α δ)
     (h0 : Tendsto α (𝓝[>] 0) (𝓝 0)) (h1 : Tendsto (fun δ ↦ δ ^ 2 / α δ) (𝓝[>] 0) (𝓝 0)) :
     IsRegularParameterChoice K (tikhonov K) (fun δ _ ↦ α δ) := by

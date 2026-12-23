@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Analysis.InnerProductSpace.Spectral.KyFan.Kernel
 import TauCeti.Analysis.Matrix.EuclideanLin
 
+set_option doc.verso true
+
 /-!
 # Minimum energy orthogonal to a kernel vector
 
@@ -28,9 +30,9 @@ namespace Matrix
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {M : Matrix V V ℝ}
 
-/-- For a positive semidefinite matrix with a nonzero vector `v` in its kernel, the least
-total quadratic form of `k` orthonormal vectors orthogonal to `v` is the sum
-of its `k` smallest eigenvalues after removing one zero eigenvalue. -/
+/-- For a positive semidefinite matrix with a nonzero vector {lean}`v` in its kernel, the least
+total quadratic form of {lean}`k` orthonormal vectors orthogonal to {lean}`v` is the sum
+of its {lean}`k` smallest eigenvalues after removing one zero eigenvalue. -/
 theorem PosSemidef.isLeast_sum_dotProduct_mulVec_of_mulVec_eq_zero (hM : M.PosSemidef)
     {v : V → ℝ} (hv : v ≠ 0) (hMv : M *ᵥ v = 0) {k : ℕ} (hk : k + 1 ≤ Fintype.card V) :
     IsLeast {t | ∃ x : Fin k → V → ℝ, (∀ i j, x i ⬝ᵥ x j = if i = j then 1 else 0) ∧

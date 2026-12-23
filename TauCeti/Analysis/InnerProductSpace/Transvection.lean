@@ -16,8 +16,8 @@ set_option doc.verso true
 # Transvections along an inner product
 
 In a real inner product space $`E`, the transvection $`x \mapsto x + \langle \nu, x \rangle s` is
-Mathlib's {name}`LinearMap.transvection` of the functional {name}`innerₛₗ` $`\langle \nu, \cdot \rangle`
-and the vector $`s`, as a continuous linear map. When
+Mathlib's {name}`LinearMap.transvection` of the functional
+{name}`innerₛₗ` $`\langle \nu, \cdot \rangle` and the vector $`s`, as a continuous linear map. When
 $`\langle \nu, s \rangle = 0` it is a shear along the hyperplane $`\nu\bot`: it fixes $`\nu\bot`
 pointwise, preserves $`\langle \nu, \cdot \rangle`, has determinant one and inverse
 $`x \mapsto x - \langle \nu, x \rangle s`.

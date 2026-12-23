@@ -12,39 +12,47 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.LinearIndependent.Sequence
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces with separating dual
 
-On any topological vector space `E` over a topological field `𝕜` with separating dual
-(`SeparatingDual 𝕜 E`), Mathlib's `Algebra.IsCentral.instContinuousLinearMap` establishes that
-`E →L[𝕜] E` is a central `𝕜`-algebra. Equivalently, an operator `T : E →L[𝕜] E` commutes with every
-continuous linear operator on `E` if and only if it is a scalar multiple of the identity
-(`ContinuousLinearMap.commute_forall_iff`). In particular this applies to every normed space over
-`ℝ` or `ℂ`.
+On any topological vector space $`E` over a topological field $`\mathbb{k}` with separating dual
+($`\operatorname{SeparatingDual}(\mathbb{k}, E)`), Mathlib's
+{name}`Algebra.IsCentral.instContinuousLinearMap` establishes that the algebra of continuous
+$`\mathbb{k}`-linear maps from $`E` to $`E` is a central $`\mathbb{k}`-algebra. Equivalently, an
+operator $`T` (a continuous $`\mathbb{k}`-linear map from $`E` to $`E`) commutes with every
+continuous linear operator on $`E` if and only if it is a scalar multiple of the identity
+({forward}`ContinuousLinearMap.commute_forall_iff`). In particular this applies to every normed
+space over $`\mathbb{R}` or $`\mathbb{C}`.
 
 Moreover, any evaluation-like map recovering continuous linear functionals is injective
-(`TauCeti.injective_of_forall_apply_eq`). When `2` is invertible in `𝕜`, a vector that a
-continuous linear involution negates is normalized by a continuous functional that the involution
-also negates (`SeparatingDual.exists_eq_one_and_apply_eq_neg_of_involutive`).
+({forward}`TauCeti.injective_of_forall_apply_eq`). When $`2` is invertible in $`\mathbb{k}`, a
+vector that a continuous linear involution negates is normalized by a continuous functional that the
+involution also negates ({forward}`SeparatingDual.exists_eq_one_and_apply_eq_neg_of_involutive`).
 
-A basis `B` of the continuous dual whose covectors are dual to vectors `vᵢ` expands every covector
-`y` as `∑ⱼ y(vⱼ) Bⱼ` (`Module.Basis.sum_apply_smul_self_eq_of_dual`) and, when the dual separates
-points, every vector `ξ` as `∑ᵢ Bᵢ(ξ) vᵢ` (`Module.Basis.sum_apply_smul_eq_of_dual`).
+A basis $`B` of the continuous dual whose covectors are dual to vectors $`v_i` expands every
+covector $`y` as $`\sum_j y(v_j) B_j` ({forward}`Module.Basis.sum_apply_smul_self_eq_of_dual`) and,
+when the dual separates points, every vector $`\xi` as $`\sum_i B_i(\xi) v_i`
+({forward}`Module.Basis.sum_apply_smul_eq_of_dual`).
 
-For two distinct lines in a subspace, an ambient continuous functional vanishes on the first
-but not the second (`Projectivization.exists_strongDual_apply_eq_zero_and_apply_ne_zero`).
-Over an infinite field, a single continuous functional is nonzero at each of finitely many
-nonzero vectors (`SeparatingDual.exists_forall_apply_ne_zero`) and separates a point from each
-point of a finite set avoiding it (`SeparatingDual.exists_separating_of_notMem`), and a finite
+For two distinct lines in a subspace, an ambient continuous functional vanishes on the first but not
+the second ({forward}`Projectivization.exists_strongDual_apply_eq_zero_and_apply_ne_zero`). Over an
+infinite field, a single continuous functional is nonzero at each of finitely many nonzero vectors
+({forward}`SeparatingDual.exists_forall_apply_ne_zero`) and separates a point from each point of a
+finite set avoiding it ({forward}`SeparatingDual.exists_separating_of_notMem`), and a finite
 linearly independent family has continuous coordinate functionals
-(`LinearIndependent.exists_strongDual_apply_sum_smul_eq`). These are the continuous counterparts
-of `Module.exists_dual_forall_apply_ne_zero` and of the coordinate functionals of a basis.
+({forward}`LinearIndependent.exists_strongDual_apply_sum_smul_eq`). These are the continuous
+counterparts of {name}`Module.exists_dual_forall_apply_ne_zero` and of the coordinate functionals of
+a basis.
 
 The continuous dual is finite-dimensional exactly when the space is
-(`SeparatingDual.finiteDimensional_strongDual_iff`). Consequently an infinite-dimensional space
-carries a triangular system of continuous functionals `f n` and vectors `v m`, with
-`f n (v n) = 1` and `f n (v m) = 0` for `n < m` (`TauCeti.exists_strongDual_apply_eq_ite_of_le`).
+({forward}`SeparatingDual.finiteDimensional_strongDual_iff`). Consequently an infinite-dimensional
+space carries a triangular system of continuous functionals $`f(n)` and vectors $`v(m)`, with
+$`f(n)(v(n)) = 1` and $`f(n)(v(m)) = 0` for $`n < m`
+({forward}`TauCeti.exists_strongDual_apply_eq_ite_of_le`).
 -/
 
 public section
@@ -76,9 +84,11 @@ namespace SeparatingDual
 variable {𝕜 E : Type*} [Field 𝕜] [Invertible (2 : 𝕜)] [AddCommGroup E] [TopologicalSpace 𝕜]
   [TopologicalSpace E] [IsTopologicalRing 𝕜] [Module 𝕜 E] [SeparatingDual 𝕜 E]
 
-/-- When `2` is invertible in `𝕜`, a vector `v ≠ 0` that a continuous linear involution `σ`
-negates is normalized by a continuous functional `ℓ` that `σ` also negates: `ℓ v = 1` and
-`ℓ ∘ σ = -ℓ`. The functional is the average `½ (ℓ₀ - ℓ₀ ∘ σ)` of any `ℓ₀` with `ℓ₀ v = 1`. -/
+/-- When $`2` is invertible in {lean}`𝕜`, a vector $`v \ne 0` that a continuous linear involution
+{lean}`σ` negates is normalized by a continuous functional $`\mathcal{l}` that {lean}`σ` also
+negates: $`\mathcal{l} v = 1` and $`\mathcal{l} \circ \sigma = -\mathcal{l}`. The functional is the
+average $`\frac{1}{2} (\mathcal{l}_0 - \mathcal{l}_0 \circ \sigma)` of any $`\mathcal{l}_0` with
+$`\mathcal{l}_0 v = 1`. -/
 theorem exists_eq_one_and_apply_eq_neg_of_involutive {σ : E →L[𝕜] E}
     (hσ : Function.Involutive σ) {v : E} (hv0 : v ≠ 0) (hσv : σ v = -v) :
     ∃ ℓ : StrongDual 𝕜 E, ℓ v = 1 ∧ ∀ x, ℓ (σ x) = -ℓ x := by
@@ -96,8 +106,8 @@ namespace Module.Basis
 variable {R E ι : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
   [AddCommGroup E] [TopologicalSpace E] [Module R E] [Fintype ι] [DecidableEq ι]
 
-/-- **A basis of the continuous dual expands covectors.** If the covectors of a basis `B` of the
-continuous dual are dual to the vectors `vᵢ`, then `∑ⱼ y(vⱼ) Bⱼ = y`. -/
+/-- *A basis of the continuous dual expands covectors.* If the covectors of a basis {lean}`B` of the
+continuous dual are dual to the vectors $`v_i`, then $`\sum_j y(v_j) B_j = y`. -/
 theorem sum_apply_smul_self_eq_of_dual (B : Basis ι R (StrongDual R E)) {v : ι → E}
     (hB : ∀ i j, B j (v i) = if i = j then 1 else 0) (y : StrongDual R E) :
     ∑ j, y (v j) • B j = y := by
@@ -107,9 +117,9 @@ theorem sum_apply_smul_self_eq_of_dual (B : Basis ι R (StrongDual R E)) {v : ι
     simp [-Module.Basis.sum_repr, hB]
   simp only [hcoord, B.sum_repr]
 
-/-- **A basis of the continuous dual expands vectors.** If continuous functionals separate points
-and the covectors of a basis `B` of the continuous dual are dual to the vectors `vᵢ`, then
-`∑ᵢ Bᵢ(ξ) vᵢ = ξ`. -/
+/-- *A basis of the continuous dual expands vectors.* If continuous functionals separate points
+and the covectors of a basis {lean}`B` of the continuous dual are dual to the vectors $`v_i`, then
+$`\sum_i B_i(\xi) v_i = \xi`. -/
 theorem sum_apply_smul_eq_of_dual [SeparatingDual R E] (B : Basis ι R (StrongDual R E))
     {v : ι → E} (hB : ∀ i j, B j (v i) = if i = j then 1 else 0) (ξ : E) :
     ∑ i, B i ξ • v i = ξ := by
@@ -128,8 +138,8 @@ section Field
 variable {𝕜 E : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜] [AddCommGroup E]
   [TopologicalSpace E] [Module 𝕜 E] [SeparatingDual 𝕜 E]
 
-/-- For distinct lines in a subspace of `E`, some continuous functional on `E` vanishes on
-the first line and is nonzero on the second line's representative. -/
+/-- For distinct lines in a subspace of {lean}`E`, some continuous functional on {lean}`E` vanishes
+on the first line and is nonzero on the second line's representative. -/
 theorem Projectivization.exists_strongDual_apply_eq_zero_and_apply_ne_zero
     {V : Submodule 𝕜 E} {p q : Projectivization 𝕜 V} (hne : p ≠ q) :
     ∃ f : StrongDual 𝕜 E, f p.rep = 0 ∧ f q.rep ≠ 0 := by
@@ -141,7 +151,8 @@ theorem Projectivization.exists_strongDual_apply_eq_zero_and_apply_ne_zero
   exact ⟨f, hp, hq.trans_ne one_ne_zero⟩
 
 /-- Over an infinite field, some continuous linear functional is nonzero at each of finitely many
-nonzero vectors. This is the continuous counterpart of `Module.exists_dual_forall_apply_ne_zero`.
+nonzero vectors. This is the continuous counterpart of
+{name}`Module.exists_dual_forall_apply_ne_zero`.
 -/
 theorem SeparatingDual.exists_forall_apply_ne_zero [Infinite 𝕜] {ι : Type*} [Finite ι]
     (v : ι → E) (hv : ∀ i, v i ≠ 0) : ∃ f : StrongDual 𝕜 E, ∀ i, f (v i) ≠ 0 := by
@@ -149,9 +160,9 @@ theorem SeparatingDual.exists_forall_apply_ne_zero [Infinite 𝕜] {ι : Type*} 
     (fun i ↦ (ContinuousLinearMap.coeLM 𝕜).flip (v i))
     fun i ↦ by simpa using exists_ne_zero (R := 𝕜) (hv i)
 
-/-- Over an infinite field, a single continuous linear functional separates a point `p` from each
-point of a finite set `s` not containing it. This is the finite-set form of
-`SeparatingDual.exists_separating_of_ne`. -/
+/-- Over an infinite field, a single continuous linear functional separates a point {lean}`p` from
+each point of a finite set {lean}`s` not containing it. This is the finite-set form of
+{name}`SeparatingDual.exists_separating_of_ne`. -/
 theorem SeparatingDual.exists_separating_of_notMem [Infinite 𝕜] {s : Set E} (hs : s.Finite)
     {p : E} (hp : p ∉ s) : ∃ f : StrongDual 𝕜 E, ∀ x ∈ s, f x ≠ f p := by
   have := hs.to_subtype
@@ -159,8 +170,8 @@ theorem SeparatingDual.exists_separating_of_notMem [Infinite 𝕜] {s : Set E} (
     (fun x : s ↦ (x : E) - p) fun x ↦ sub_ne_zero.2 fun h ↦ hp (h ▸ x.property)
   exact ⟨f, fun x hx ↦ sub_ne_zero.1 (by simpa using hf ⟨x, hx⟩)⟩
 
-/-- A finite linearly independent family in a space with separating dual has continuous
-coordinate functionals: `ℓ i (∑ j, c j • b j) = c i` for all coefficients `c`. -/
+/-- A finite linearly independent family in a space with separating dual has continuous coordinate
+functionals: $`\ell(i)\left(\sum_j c(j) \cdot b(j)\right) = c(i)` for all coefficients $`c`. -/
 theorem LinearIndependent.exists_strongDual_apply_sum_smul_eq {ι : Type*} [Fintype ι]
     {b : ι → E} (hb : LinearIndependent 𝕜 b) :
     ∃ ℓ : ι → StrongDual 𝕜 E, ∀ i (c : ι → 𝕜), ℓ i (∑ j, c j • b j) = c i := by
@@ -178,9 +189,9 @@ theorem SeparatingDual.finiteDimensional_strongDual_iff :
     fun _ ↦ ContinuousLinearMap.finiteDimensional⟩
 
 variable (𝕜 E) in
-/-- An infinite-dimensional space with separating dual carries a **triangular system**:
-continuous functionals `f n` and vectors `v m` with `f n (v n) = 1` and `f n (v m) = 0` for
-`n < m`. -/
+/-- An infinite-dimensional space with separating dual carries a *triangular system*:
+continuous functionals $`f(n)` and vectors $`v(m)` with $`f(n)(v(n)) = 1` and $`f(n)(v(m)) = 0` for
+$`n < m`. -/
 theorem TauCeti.exists_strongDual_apply_eq_ite_of_le (hE : ¬FiniteDimensional 𝕜 E) :
     ∃ (f : ℕ → StrongDual 𝕜 E) (v : ℕ → E),
       ∀ ⦃n m : ℕ⦄, n ≤ m → f n (v m) = if n = m then 1 else 0 := by
@@ -199,9 +210,9 @@ end Field
 
 namespace TauCeti
 
-/-- Any map `ev : E → H` into a family of `𝕜`-valued functions on `G` that recovers every
-`φ : StrongDual 𝕜 E` along some map `p : StrongDual 𝕜 E → G` is injective when continuous
-functionals separate points of `E`. -/
+/-- Any map $`ev : E \to H` into a family of {lean}`𝕜`-valued functions on {lean}`G` that recovers
+every $`\varphi` in {lean}`StrongDual 𝕜 E` along some map {lean}`p : StrongDual 𝕜 E → G` is
+injective when continuous functionals separate points of {lean}`E`. -/
 theorem injective_of_forall_apply_eq {𝕜 E G H : Type*} [Ring 𝕜] [TopologicalSpace 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [SeparatingDual 𝕜 E] [FunLike H G 𝕜]
     {ev : E → H} {p : StrongDual 𝕜 E → G}

@@ -21,80 +21,96 @@ import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.Instances.Matrix.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamic subgroups of a real matrix
 
-For a subgroup `G` of `GL m ℝ` and a real matrix `X`, conjugating `g ∈ G` by the one-parameter
-group `exp (t • X)` gives the family `exp (-t • X) * g * exp (t • X)`. This file defines the
-three subgroups of `G` cut out by its behaviour as `t → +∞`:
+For a subgroup $`G` of $`\operatorname{GL} m \mathbb{R}` and a real matrix $`X`, conjugating
+$`g \in G` by the one-parameter group $`\exp (t \cdot X)` gives the family
+$`\exp (-t \cdot X) \cdot g \cdot \exp (t \cdot X)`. This file defines the three subgroups of $`G`
+cut out by its behaviour as $`t \to +\infty`:
 
-* `Subgroup.dynamicParabolic G X`: the family is bounded entrywise for `t ≥ 0`;
-* `Subgroup.dynamicUnipotent G X`: the family tends to `1`;
-* `Subgroup.dynamicLevi G X`: `g` commutes with `X`, so the family is constant.
+* {forward}`Subgroup.dynamicParabolic` of $`G` and $`X`: the family is bounded entrywise for
+  $`t \ge 0`;
+* {forward}`Subgroup.dynamicUnipotent` of $`G` and $`X`: the family tends to $`1`;
+* {forward}`Subgroup.dynamicLevi` of $`G` and $`X`: $`g` commutes with $`X`, so the family is
+  constant.
 
-They are subgroups for every `X`: products of bounded families are bounded, and the inverse of a
+They are subgroups for every $`X`: products of bounded families are bounded, and the inverse of a
 bounded family of constant determinant is bounded by the adjugate formula. The unipotent and Levi
 subgroups lie in the parabolic one and meet trivially, and the unipotent subgroup is normal in
-the parabolic one, since a bounded family times a family tending to `0` tends to `0`.
+the parabolic one, since a bounded family times a family tending to $`0` tends to $`0`.
 
-For every `G` and `X`, the inverse transpose `θ g = (g⁻¹)ᵀ` maps the dynamic parabolic and
-unipotent subgroups of `X` in `G` onto those of `-Xᵀ` in `θ G`, and the dynamic Levi subgroup onto
-that of `Xᵀ`. Transposing the conjugates of `g⁻¹` under `X` gives the conjugates of `θ g` under
-`-Xᵀ`, and `g` has bounded or convergent conjugates exactly when `g⁻¹` does. When `G` is
-`θ`-stable and `X` symmetric, `θ` therefore exchanges the subgroups of `X` and of `-X` in `G`,
-and preserves the Levi subgroup.
+For every $`G` and $`X`, the inverse transpose $`\theta g = (g^{-1})^T` maps the dynamic parabolic
+and unipotent subgroups of $`X` in $`G` onto those of $`-X^T` in $`\theta G`, and the dynamic Levi
+subgroup onto that of $`X^T`. Transposing the conjugates of $`g^{-1}` under $`X` gives the
+conjugates of $`\theta g` under $`-X^T`, and $`g` has bounded or convergent conjugates exactly when
+$`g^{-1}` does. When $`G` is $`\theta`-stable and $`X` symmetric, $`\theta` therefore exchanges the
+subgroups of $`X` and of $`-X` in $`G`, and preserves the Levi subgroup.
 
-For symmetric `X` the file proves the Levi decomposition of the dynamic parabolic subgroup.
-In an orthonormal eigenbasis of `X` with eigenvalues `d`, entry `(i, j)` of the conjugate family
-is `e^{t (d j - d i)}` times that of `g`. So the dynamic parabolic subgroup is block upper
-triangular, the unipotent one block unipotent and the Levi one block diagonal, and the first two
-are closed when `G` is. When `G` is `θ`-stable, the parabolic subgroup meets its image under
-`θ g = (g⁻¹)ᵀ` in the Levi subgroup. When `G` is closed and normalized by every `exp (t • X)`,
-every element of the parabolic subgroup is uniquely `l * u` with `l` in the Levi and `u` in the
-unipotent subgroup. For every `X`, the conjugates of such a product `l * u` tend to `l`.
+For symmetric $`X` the file proves the Levi decomposition of the dynamic parabolic subgroup. In an
+orthonormal eigenbasis of $`X` with eigenvalues $`d`, entry $`(i, j)` of the conjugate family is
+$`e^{t (d(j) - d(i))}` times that of $`g`. So the dynamic parabolic subgroup is block upper
+triangular, the unipotent one block unipotent and the Levi one block diagonal, and the first two are
+closed when $`G` is. When $`G` is $`\theta`-stable, the parabolic subgroup meets its image under
+$`\theta g = (g^{-1})^T` in the Levi subgroup. When $`G` is closed and normalized by every
+$`\exp (t \cdot X)`, every element of the parabolic subgroup is uniquely $`l \cdot u` with $`l` in
+the Levi and $`u` in the unipotent subgroup. For every $`X`, the conjugates of such a product
+$`l \cdot u` tend to $`l`.
 
-For `GL₂(ℝ)` and `X = diag(1, 0)` the conjugates of `((a, b), (c, d))` are
-`((a, e^{-t} b), (e^t c, d))`, so the three subgroups are the upper triangular, the upper
-unitriangular and the diagonal groups. They are the Lie-group counterparts of the dynamic
-parabolic, unipotent and Levi subgroups of a cocharacter of an algebraic group, and the matrix
-form of the Levi decomposition `P = L ⋉ N` of the parabolic subgroups of a real reductive group.
-Knapp's Langlands decomposition `P = MAN` further splits the Levi factor `L` as `MA`; that split
-is not made here.
+For $`\operatorname{GL}_2(\mathbb{R})` and $`X = \operatorname{diag}(1, 0)` the conjugates of
+$`((a, b), (c, d))` are $`((a, e^{-t} b), (e^t c, d))`, so the three subgroups are the upper
+triangular, the upper unitriangular and the diagonal groups. They are the Lie-group counterparts of
+the dynamic parabolic, unipotent and Levi subgroups of a cocharacter of an algebraic group, and the
+matrix form of the Levi decomposition $`P = L \ltimes N` of the parabolic subgroups of a real
+reductive group. Knapp's Langlands decomposition $`P = MAN` further splits the Levi factor $`L` as
+$`MA`; that split is not made here.
 
 ## Main definitions
 
-* `Subgroup.dynamicParabolic`, `Subgroup.dynamicUnipotent`, `Subgroup.dynamicLevi`.
+* {forward}`Subgroup.dynamicParabolic`, {forward}`Subgroup.dynamicUnipotent`,
+  {forward}`Subgroup.dynamicLevi`.
 
 ## Main results
 
-* `Subgroup.dynamicUnipotent_le_dynamicParabolic`, `Subgroup.dynamicLevi_le_dynamicParabolic`.
-* `Subgroup.mul_mul_inv_mem_dynamicUnipotent`, `Subgroup.normal_dynamicUnipotent_subgroupOf`:
-  the unipotent subgroup is normal in the parabolic one.
-* `Subgroup.dynamicLevi_inf_dynamicUnipotent`: the Levi and unipotent subgroups meet trivially.
-* `Subgroup.tendsto_dynamicLevi_mul_dynamicUnipotent`: the conjugates of `l * u`, with `l` Levi and
-  `u` unipotent, tend to `l`.
-* `Subgroup.map_inverseTranspose_dynamicParabolic`,
-  `Subgroup.map_inverseTranspose_dynamicUnipotent`, `Subgroup.map_inverseTranspose_dynamicLevi`:
-  transport by `θ` to the subgroups of `-Xᵀ`, respectively `Xᵀ`, in `θ G`; the variants
-  `Subgroup.map_inverseTranspose_dynamicParabolic_of_isSymm`,
-  `Subgroup.map_inverseTranspose_dynamicUnipotent_of_isSymm` and
-  `Subgroup.map_inverseTranspose_dynamicLevi_of_isSymm` for `θ`-stable `G` and symmetric `X`.
-* `Subgroup.mem_dynamicParabolic_diagonal_iff`, `Subgroup.mem_dynamicUnipotent_diagonal_iff`,
-  `Subgroup.mem_dynamicLevi_diagonal_iff`,
-  `Subgroup.mem_dynamicParabolic_units_conj_diagonal_iff`,
-  `Subgroup.mem_dynamicUnipotent_units_conj_diagonal_iff`,
-  `Subgroup.mem_dynamicLevi_units_conj_diagonal_iff`: the block triangular, block unipotent and
-  block diagonal coordinate descriptions for `X = O * diagonal d * O⁻¹`.
-* `Subgroup.isClosed_dynamicLevi`, `Subgroup.isClosed_dynamicParabolic`,
-  `Subgroup.isClosed_dynamicUnipotent`: closedness, the last two for symmetric `X`.
-* `Subgroup.dynamicParabolic_inf_map_inverseTranspose`: for symmetric `X` and `θ`-stable `G`, the
-  parabolic subgroup meets its `θ`-image in the Levi subgroup.
-* `Subgroup.existsUnique_dynamicLevi_mul_dynamicUnipotent`: the Levi decomposition `l * u`.
+* {forward}`Subgroup.dynamicUnipotent_le_dynamicParabolic`,
+  {forward}`Subgroup.dynamicLevi_le_dynamicParabolic`.
+* {forward}`Subgroup.mul_mul_inv_mem_dynamicUnipotent`,
+  {forward}`Subgroup.normal_dynamicUnipotent_subgroupOf`: the unipotent subgroup is normal in the
+  parabolic one.
+* {forward}`Subgroup.dynamicLevi_inf_dynamicUnipotent`: the Levi and unipotent subgroups meet
+  trivially.
+* {forward}`Subgroup.tendsto_dynamicLevi_mul_dynamicUnipotent`: the conjugates of $`l \cdot u`, with
+  $`l` Levi and $`u` unipotent, tend to $`l`.
+* {forward}`Subgroup.map_inverseTranspose_dynamicParabolic`,
+  {forward}`Subgroup.map_inverseTranspose_dynamicUnipotent`,
+  {forward}`Subgroup.map_inverseTranspose_dynamicLevi`: transport by $`\theta` to the subgroups of
+  $`-X^T`, respectively $`X^T`, in $`\theta G`; the variants
+  {forward}`Subgroup.map_inverseTranspose_dynamicParabolic_of_isSymm`,
+  {forward}`Subgroup.map_inverseTranspose_dynamicUnipotent_of_isSymm` and
+  {forward}`Subgroup.map_inverseTranspose_dynamicLevi_of_isSymm` for $`\theta`-stable $`G` and
+  symmetric $`X`.
+* {forward}`Subgroup.mem_dynamicParabolic_diagonal_iff`,
+  {forward}`Subgroup.mem_dynamicUnipotent_diagonal_iff`,
+  {forward}`Subgroup.mem_dynamicLevi_diagonal_iff`,
+  {forward}`Subgroup.mem_dynamicParabolic_units_conj_diagonal_iff`,
+  {forward}`Subgroup.mem_dynamicUnipotent_units_conj_diagonal_iff`,
+  {forward}`Subgroup.mem_dynamicLevi_units_conj_diagonal_iff`: the block triangular, block unipotent
+  and block diagonal coordinate descriptions for
+  $`X = O \cdot \operatorname{diagonal}(d) \cdot O^{-1}`.
+* {forward}`Subgroup.isClosed_dynamicLevi`, {forward}`Subgroup.isClosed_dynamicParabolic`,
+  {forward}`Subgroup.isClosed_dynamicUnipotent`: closedness, the last two for symmetric $`X`.
+* {forward}`Subgroup.dynamicParabolic_inf_map_inverseTranspose`: for symmetric $`X` and
+  $`\theta`-stable $`G`, the parabolic subgroup meets its $`\theta`-image in the Levi subgroup.
+* {forward}`Subgroup.existsUnique_dynamicLevi_mul_dynamicUnipotent`: the Levi decomposition
+  $`l \cdot u`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Progress in Mathematics 140,
   Birkhäuser, 2002, Ch. VII §7.
 -/
 
@@ -112,7 +128,7 @@ variable {m : Type*} [Fintype m] [DecidableEq m]
 
 section Flow
 
-/-- The conjugates `exp (-t • X) * A * exp (t • X)` of a matrix `A`. -/
+/-- The conjugates {lean}`exp (-t • X) * A * exp (t • X)` of a matrix {lean}`A`. -/
 private def flow (X A : Matrix m m ℝ) (t : ℝ) : Matrix m m ℝ :=
   exp ((-t) • X) * A * exp (t • X)
 
@@ -140,7 +156,8 @@ private lemma continuous_flow (X A : Matrix m m ℝ) : Continuous (flow X A) := 
   exact ((exp_continuous.comp (continuous_neg.smul continuous_const)).mul continuous_const).mul
     (exp_continuous.comp (continuous_id.smul continuous_const))
 
-/-- Transposing the conjugates of `A` under `X` gives the conjugates of `Aᵀ` under `-Xᵀ`. -/
+/-- Transposing the conjugates of {lean}`A` under {lean}`X` gives the conjugates of $`A^T` under
+$`-X^T`. -/
 private lemma flow_neg_transpose (X A : Matrix m m ℝ) (t : ℝ) :
     flow (-Xᵀ) Aᵀ t = (flow X A t)ᵀ := by
   simp only [flow, transpose_mul, ← exp_transpose, transpose_smul, transpose_neg, smul_neg,
@@ -152,7 +169,7 @@ end Flow
 
 section Bounds
 
-/-- `A` has entrywise bounded conjugates for `t ≥ 0`. -/
+/-- {lean}`A` has entrywise bounded conjugates for $`t \ge 0`. -/
 private def BddFlow (X A : Matrix m m ℝ) : Prop :=
   ∃ C : ℝ, ∀ t : ℝ, 0 ≤ t → ∀ i j, |flow X A t i j| ≤ C
 
@@ -182,7 +199,7 @@ section Norm
 
 open scoped Matrix.Norms.Operator
 
-/-- Conjugates with a limit at `+∞` are entrywise bounded for `t ≥ 0`. -/
+/-- Conjugates with a limit at $`+\infty` are entrywise bounded for $`t \ge 0`. -/
 private lemma bddFlow_of_tendsto {X A L : Matrix m m ℝ} (h : Tendsto (flow X A) atTop (𝓝 L)) :
     BddFlow X A := by
   obtain ⟨C, hC⟩ :=
@@ -232,8 +249,8 @@ end Bounds
 
 /-! ### The three subgroups -/
 
-/-- The **dynamic parabolic subgroup** of `X` in `G`: the `g ∈ G` whose conjugates
-`exp (-t • X) * g * exp (t • X)`, `t ≥ 0`, are bounded entrywise. -/
+/-- The *dynamic parabolic subgroup* of {lean}`X` in {lean}`G`: the $`g \in G` whose conjugates
+$`\exp (-t \cdot X) \cdot g \cdot \exp (t \cdot X)`, $`t \ge 0`, are bounded entrywise. -/
 def dynamicParabolic (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) : Subgroup (GL m ℝ) where
   carrier := {g | g ∈ G ∧ BddFlow X g}
   mul_mem' {g h} hg hh := ⟨G.mul_mem hg.1 hh.1, by
@@ -242,8 +259,8 @@ def dynamicParabolic (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) : Subgroup (
   one_mem' := ⟨G.one_mem, bddFlow_one X⟩
   inv_mem' hg := ⟨G.inv_mem hg.1, bddFlow_inv hg.2⟩
 
-/-- The **dynamic unipotent subgroup** of `X` in `G`: the `g ∈ G` whose conjugates
-`exp (-t • X) * g * exp (t • X)` tend to `1` as `t → +∞`. -/
+/-- The *dynamic unipotent subgroup* of {lean}`X` in {lean}`G`: the $`g \in G` whose conjugates
+$`\exp (-t \cdot X) \cdot g \cdot \exp (t \cdot X)` tend to $`1` as $`t \to +\infty`. -/
 def dynamicUnipotent (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) : Subgroup (GL m ℝ) where
   carrier := {g | g ∈ G ∧ Tendsto (flow X g) atTop (𝓝 1)}
   mul_mem' {g h} hg hh := ⟨G.mul_mem hg.1 hh.1, by
@@ -254,7 +271,8 @@ def dynamicUnipotent (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) : Subgroup (
     exact tendsto_const_nhds.congr fun t ↦ (flow_one X t).symm⟩
   inv_mem' hg := ⟨G.inv_mem hg.1, tendsto_flow_inv hg.2⟩
 
-/-- The **dynamic Levi subgroup** of `X` in `G`: the `g ∈ G` commuting with `X`. -/
+/-- The *dynamic Levi subgroup* of {lean}`X` in {lean}`G`: the $`g \in G` commuting with {lean}`X`.
+-/
 def dynamicLevi (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) : Subgroup (GL m ℝ) where
   carrier := {g | g ∈ G ∧ Commute (g : Matrix m m ℝ) X}
   mul_mem' {g h} hg hh := ⟨G.mul_mem hg.1 hh.1, by
@@ -309,14 +327,14 @@ theorem dynamicUnipotent_le_dynamicParabolic (G : Subgroup (GL m ℝ)) (X : Matr
   fun _ hg ↦ ⟨hg.1, bddFlow_of_tendsto hg.2⟩
 
 /-- The dynamic Levi subgroup lies in the dynamic parabolic subgroup: an element commuting with
-`X` has constant conjugates. -/
+{lean}`X` has constant conjugates. -/
 theorem dynamicLevi_le_dynamicParabolic (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) :
     G.dynamicLevi X ≤ G.dynamicParabolic X :=
   fun _ hg ↦ ⟨hg.1,
     bddFlow_of_tendsto (tendsto_const_nhds.congr fun t ↦ (flow_of_commute hg.2 t).symm)⟩
 
 /-- The dynamic unipotent subgroup is normal in the dynamic parabolic subgroup: conjugating a
-family tending to `1` by a bounded family of bounded inverse gives a family tending to `1`. -/
+family tending to $`1` by a bounded family of bounded inverse gives a family tending to $`1`. -/
 theorem mul_mul_inv_mem_dynamicUnipotent {u : GL m ℝ} (hg : g ∈ G.dynamicParabolic X)
     (hu : u ∈ G.dynamicUnipotent X) : g * u * g⁻¹ ∈ G.dynamicUnipotent X := by
   refine ⟨G.mul_mem (G.mul_mem hg.1 hu.1) (G.inv_mem hg.1), ?_⟩
@@ -345,7 +363,7 @@ instance normal_dynamicUnipotent_subgroupOf (G : Subgroup (GL m ℝ)) (X : Matri
     exact mul_mul_inv_mem_dynamicUnipotent g.property (mem_subgroupOf.1 hu)⟩
 
 /-- The dynamic Levi and unipotent subgroups meet trivially: the conjugates of an element
-commuting with `X` are constant, so they tend to `1` only for the identity. -/
+commuting with {lean}`X` are constant, so they tend to $`1` only for the identity. -/
 theorem dynamicLevi_inf_dynamicUnipotent (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) :
     G.dynamicLevi X ⊓ G.dynamicUnipotent X = ⊥ := by
   refine eq_bot_iff.2 fun g hg ↦ ?_
@@ -353,10 +371,10 @@ theorem dynamicLevi_inf_dynamicUnipotent (G : Subgroup (GL m ℝ)) (X : Matrix m
   have h : Tendsto (fun _ : ℝ ↦ (g : Matrix m m ℝ)) atTop (𝓝 1) := hflow ▸ hg.2.2
   exact Units.ext (tendsto_const_nhds_iff.1 h)
 
-/-- If `l` lies in the dynamic Levi and `u` in the dynamic unipotent subgroup, the conjugates
-`exp (-t • X) * (l * u) * exp (t • X)` tend to `l` as `t → +∞`. So the Levi factor of an element
-of the dynamic parabolic subgroup, as in `existsUnique_dynamicLevi_mul_dynamicUnipotent`, is the
-limit of its conjugates. -/
+/-- If {lean}`l` lies in the dynamic Levi and {lean}`u` in the dynamic unipotent subgroup, the
+conjugates $`\exp (-t \cdot X) \cdot (l \cdot u) \cdot \exp (t \cdot X)` tend to {lean}`l` as
+$`t \to +\infty`. So the Levi factor of an element of the dynamic parabolic subgroup, as in
+{forward}`existsUnique_dynamicLevi_mul_dynamicUnipotent`, is the limit of its conjugates. -/
 theorem tendsto_dynamicLevi_mul_dynamicUnipotent {l u : GL m ℝ} (hl : l ∈ G.dynamicLevi X)
     (hu : u ∈ G.dynamicUnipotent X) :
     Tendsto (fun t : ℝ ↦ exp ((-t) • X) * ((l * u : GL m ℝ) : Matrix m m ℝ) * exp (t • X)) atTop
@@ -378,8 +396,8 @@ section InverseTranspose
 
 open GeneralLinearGroup
 
-/-- `θ g = (g⁻¹)ᵀ` lies in the dynamic parabolic subgroup of `-Xᵀ` in `θ G` exactly when `g` lies
-in the dynamic parabolic subgroup of `X` in `G`. -/
+/-- $`\theta g = (g^{-1})^T` lies in the dynamic parabolic subgroup of $`-X^T` in $`\theta G`
+exactly when {lean}`g` lies in the dynamic parabolic subgroup of {lean}`X` in {lean}`G`. -/
 theorem inverseTranspose_mem_dynamicParabolic_iff :
     inverseTranspose g ∈ (G.map inverseTranspose.toMonoidHom).dynamicParabolic (-Xᵀ) ↔
       g ∈ G.dynamicParabolic X := by
@@ -387,8 +405,8 @@ theorem inverseTranspose_mem_dynamicParabolic_iff :
     inverseTranspose_inverseTranspose, coe_inverseTranspose, bddFlow_neg_transpose_iff,
     bddFlow_inv_iff]
 
-/-- `θ g = (g⁻¹)ᵀ` lies in the dynamic unipotent subgroup of `-Xᵀ` in `θ G` exactly when `g` lies
-in the dynamic unipotent subgroup of `X` in `G`. -/
+/-- $`\theta g = (g^{-1})^T` lies in the dynamic unipotent subgroup of $`-X^T` in $`\theta G`
+exactly when {lean}`g` lies in the dynamic unipotent subgroup of {lean}`X` in {lean}`G`. -/
 theorem inverseTranspose_mem_dynamicUnipotent_iff :
     inverseTranspose g ∈ (G.map inverseTranspose.toMonoidHom).dynamicUnipotent (-Xᵀ) ↔
       g ∈ G.dynamicUnipotent X := by
@@ -396,8 +414,8 @@ theorem inverseTranspose_mem_dynamicUnipotent_iff :
     inverseTranspose_inverseTranspose, coe_inverseTranspose, tendsto_flow_neg_transpose_iff,
     tendsto_flow_inv_iff]
 
-/-- `θ g = (g⁻¹)ᵀ` lies in the dynamic Levi subgroup of `Xᵀ` in `θ G` exactly when `g` lies in
-the dynamic Levi subgroup of `X` in `G`. -/
+/-- $`\theta g = (g^{-1})^T` lies in the dynamic Levi subgroup of $`X^T` in $`\theta G` exactly when
+{lean}`g` lies in the dynamic Levi subgroup of {lean}`X` in {lean}`G`. -/
 theorem inverseTranspose_mem_dynamicLevi_iff :
     inverseTranspose g ∈ (G.map inverseTranspose.toMonoidHom).dynamicLevi Xᵀ ↔
       g ∈ G.dynamicLevi X := by
@@ -405,8 +423,9 @@ theorem inverseTranspose_mem_dynamicLevi_iff :
     inverseTranspose_inverseTranspose, coe_inverseTranspose, commute_transpose_iff,
     Commute.units_inv_left_iff]
 
-/-- **Transport of the dynamic parabolic subgroup.** The inverse transpose `θ g = (g⁻¹)ᵀ` maps the
-dynamic parabolic subgroup of `X` in `G` onto that of `-Xᵀ` in `θ G`. -/
+/-- *Transport of the dynamic parabolic subgroup.* The inverse transpose $`\theta g = (g^{-1})^T`
+maps the dynamic parabolic subgroup of {lean}`X` in {lean}`G` onto that of $`-X^T` in $`\theta G`.
+-/
 theorem map_inverseTranspose_dynamicParabolic (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) :
     (G.dynamicParabolic X).map inverseTranspose.toMonoidHom =
       (G.map inverseTranspose.toMonoidHom).dynamicParabolic (-Xᵀ) := by
@@ -414,8 +433,9 @@ theorem map_inverseTranspose_dynamicParabolic (G : Subgroup (GL m ℝ)) (X : Mat
   rw [mem_map_equiv, inverseTranspose_symm, ← inverseTranspose_mem_dynamicParabolic_iff,
     inverseTranspose_inverseTranspose]
 
-/-- **Transport of the dynamic unipotent subgroup.** The inverse transpose `θ g = (g⁻¹)ᵀ` maps the
-dynamic unipotent subgroup of `X` in `G` onto that of `-Xᵀ` in `θ G`. -/
+/-- *Transport of the dynamic unipotent subgroup.* The inverse transpose $`\theta g = (g^{-1})^T`
+maps the dynamic unipotent subgroup of {lean}`X` in {lean}`G` onto that of $`-X^T` in $`\theta G`.
+-/
 theorem map_inverseTranspose_dynamicUnipotent (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) :
     (G.dynamicUnipotent X).map inverseTranspose.toMonoidHom =
       (G.map inverseTranspose.toMonoidHom).dynamicUnipotent (-Xᵀ) := by
@@ -423,8 +443,8 @@ theorem map_inverseTranspose_dynamicUnipotent (G : Subgroup (GL m ℝ)) (X : Mat
   rw [mem_map_equiv, inverseTranspose_symm, ← inverseTranspose_mem_dynamicUnipotent_iff,
     inverseTranspose_inverseTranspose]
 
-/-- **Transport of the dynamic Levi subgroup.** The inverse transpose `θ g = (g⁻¹)ᵀ` maps the
-dynamic Levi subgroup of `X` in `G` onto that of `Xᵀ` in `θ G`. -/
+/-- *Transport of the dynamic Levi subgroup.* The inverse transpose $`\theta g = (g^{-1})^T` maps
+the dynamic Levi subgroup of {lean}`X` in {lean}`G` onto that of $`X^T` in $`\theta G`. -/
 theorem map_inverseTranspose_dynamicLevi (G : Subgroup (GL m ℝ)) (X : Matrix m m ℝ) :
     (G.dynamicLevi X).map inverseTranspose.toMonoidHom =
       (G.map inverseTranspose.toMonoidHom).dynamicLevi Xᵀ := by
@@ -432,23 +452,24 @@ theorem map_inverseTranspose_dynamicLevi (G : Subgroup (GL m ℝ)) (X : Matrix m
   rw [mem_map_equiv, inverseTranspose_symm, ← inverseTranspose_mem_dynamicLevi_iff,
     inverseTranspose_inverseTranspose]
 
-/-- For `G` stable under `θ g = (g⁻¹)ᵀ` and symmetric `X`, the inverse transpose maps the dynamic
-parabolic subgroup of `X` onto that of `-X`. For `GL₂(ℝ)` and `X = diag(1, 0)` it carries the
-upper triangular group onto the lower triangular one. -/
+/-- For {lean}`G` stable under $`\theta g = (g^{-1})^T` and symmetric {lean}`X`, the inverse
+transpose maps the dynamic parabolic subgroup of {lean}`X` onto that of $`-X`. For
+$`\operatorname{GL}_2(\mathbb{R})` and $`X = \operatorname{diag}(1, 0)` it carries the upper
+triangular group onto the lower triangular one. -/
 theorem map_inverseTranspose_dynamicParabolic_of_isSymm
     (hG : ∀ g ∈ G, inverseTranspose g ∈ G) (hX : X.IsSymm) :
     (G.dynamicParabolic X).map inverseTranspose.toMonoidHom = G.dynamicParabolic (-X) := by
   rw [map_inverseTranspose_dynamicParabolic, map_inverseTranspose_eq_self hG, hX.eq]
 
-/-- For `G` stable under `θ g = (g⁻¹)ᵀ` and symmetric `X`, the inverse transpose maps the dynamic
-unipotent subgroup of `X` onto that of `-X`. -/
+/-- For {lean}`G` stable under $`\theta g = (g^{-1})^T` and symmetric {lean}`X`, the inverse
+transpose maps the dynamic unipotent subgroup of {lean}`X` onto that of $`-X`. -/
 theorem map_inverseTranspose_dynamicUnipotent_of_isSymm
     (hG : ∀ g ∈ G, inverseTranspose g ∈ G) (hX : X.IsSymm) :
     (G.dynamicUnipotent X).map inverseTranspose.toMonoidHom = G.dynamicUnipotent (-X) := by
   rw [map_inverseTranspose_dynamicUnipotent, map_inverseTranspose_eq_self hG, hX.eq]
 
-/-- For `G` stable under `θ g = (g⁻¹)ᵀ` and symmetric `X`, the dynamic Levi subgroup of `X` is
-stable under the inverse transpose. -/
+/-- For {lean}`G` stable under $`\theta g = (g^{-1})^T` and symmetric {lean}`X`, the dynamic Levi
+subgroup of {lean}`X` is stable under the inverse transpose. -/
 theorem map_inverseTranspose_dynamicLevi_of_isSymm
     (hG : ∀ g ∈ G, inverseTranspose g ∈ G) (hX : X.IsSymm) :
     (G.dynamicLevi X).map inverseTranspose.toMonoidHom = G.dynamicLevi X := by
@@ -456,24 +477,24 @@ theorem map_inverseTranspose_dynamicLevi_of_isSymm
 
 end InverseTranspose
 
-/-! ### Symmetric `X`: coordinates in an orthonormal eigenbasis -/
+/-! ### Symmetric $`X`: coordinates in an orthonormal eigenbasis -/
 
 section Symmetric
 
 variable {O : GL m ℝ} {d : m → ℝ}
 
-/-- Conjugating by `O⁻¹` undoes conjugating by `O`. -/
+/-- Conjugating by $`O^{-1}` undoes conjugating by {lean}`O`. -/
 private lemma inv_conj_conj (O : GL m ℝ) (A : Matrix m m ℝ) :
     ((O⁻¹ : GL m ℝ) : Matrix m m ℝ) * (O * A * ((O⁻¹ : GL m ℝ) : Matrix m m ℝ)) * O = A := by
   simp only [Matrix.mul_assoc, Units.inv_mul_cancel_left, Units.inv_mul, Matrix.mul_one]
 
-/-- Conjugating by `O` undoes conjugating by `O⁻¹`. -/
+/-- Conjugating by {lean}`O` undoes conjugating by $`O^{-1}`. -/
 private lemma conj_inv_conj (O : GL m ℝ) (A : Matrix m m ℝ) :
     O * (((O⁻¹ : GL m ℝ) : Matrix m m ℝ) * A * O) * ((O⁻¹ : GL m ℝ) : Matrix m m ℝ) = A := by
   simp only [Matrix.mul_assoc, Units.mul_inv_cancel_left, Units.mul_inv, Matrix.mul_one]
 
-/-- The conjugates of `A` under `X` are those of `O⁻¹ * A * O` under `diagonal d`, conjugated
-by `O`. -/
+/-- The conjugates of {lean}`A` under {lean}`X` are those of $`O^{-1} \cdot A \cdot O` under
+{lean}`diagonal d`, conjugated by {lean}`O`. -/
 private lemma flow_eq_conj (hX : X = O * diagonal d * ((O⁻¹ : GL m ℝ) : Matrix m m ℝ))
     (A : Matrix m m ℝ) (t : ℝ) :
     flow X A t = O * flow (diagonal d) (((O⁻¹ : GL m ℝ) : Matrix m m ℝ) * A * O) t *
@@ -483,7 +504,8 @@ private lemma flow_eq_conj (hX : X = O * diagonal d * ((O⁻¹ : GL m ℝ) : Mat
     rw [hX, ← Matrix.smul_mul, ← Matrix.mul_smul, Matrix.exp_units_conj]
   simp only [flow, hexp, Matrix.mul_assoc]
 
-/-- The conjugates of `A` under `X` are those of `O⁻¹ * A * O` under `diagonal d`, read back. -/
+/-- The conjugates of {lean}`A` under {lean}`X` are those of $`O^{-1} \cdot A \cdot O` under
+{lean}`diagonal d`, read back. -/
 private lemma flow_diagonal_eq (hX : X = O * diagonal d * ((O⁻¹ : GL m ℝ) : Matrix m m ℝ))
     (A : Matrix m m ℝ) (t : ℝ) :
     flow (diagonal d) (((O⁻¹ : GL m ℝ) : Matrix m m ℝ) * A * O) t =
@@ -552,7 +574,7 @@ private lemma bddFlow_diagonal_iff (B : Matrix m m ℝ) :
             exact Real.exp_le_one_iff.2 (mul_nonpos_of_nonneg_of_nonpos ht (sub_nonpos.2 hij))
         _ ≤ c := by rw [one_mul]; exact hc i j
 
-/-- The part of `B` in the diagonal blocks of the level sets of `d`. -/
+/-- The part of {lean}`B` in the diagonal blocks of the level sets of {lean}`d`. -/
 private def diagonalPart (d : m → ℝ) (B : Matrix m m ℝ) : Matrix m m ℝ :=
   of fun i j ↦ if d i = d j then B i j else 0
 
@@ -591,8 +613,9 @@ private lemma tendsto_flow_diagonal_one_iff (B : Matrix m m ℝ) :
     · exact (h i j hij.le).symm
     · exact Matrix.one_apply_ne fun e ↦ hij (congrArg d e)
 
-/-- For symmetric `X`, closed `G` normalized by every `exp (t • X)`, and `g` in the dynamic
-parabolic subgroup, the conjugates of `g` converge to an element of the dynamic Levi subgroup. -/
+/-- For symmetric {lean}`X`, closed {lean}`G` normalized by every $`\exp (t \cdot X)`, and {lean}`g`
+in the dynamic parabolic subgroup, the conjugates of {lean}`g` converge to an element of the dynamic
+Levi subgroup. -/
 private lemma exists_mem_dynamicLevi_tendsto_flow (hG : IsClosed (G : Set (GL m ℝ)))
     (hX : X.IsSymm)
     (hGX : ∀ t : ℝ, ∀ g ∈ G, ∃ h ∈ G, (h : Matrix m m ℝ) = exp ((-t) • X) * g * exp (t • X))
@@ -629,8 +652,8 @@ private lemma exists_mem_dynamicLevi_tendsto_flow (hG : IsClosed (G : Set (GL m 
     exact (TauCeti.commute_diagonal_of_apply_eq_zero fun i j hij ↦ by
       simp [diagonalPart, hij]).symm
 
-/-- The `g` whose conjugate `P * g * Q` has prescribed entries `c i j` at the positions with
-`p i j` form a closed set. -/
+/-- The $`g` whose conjugate $`P \cdot g \cdot Q` has prescribed entries $`c(i, j)` at the positions
+with $`p(i, j)` form a closed set. -/
 private lemma isClosed_iInter_apply_eq (P Q : Matrix m m ℝ) (p : m → m → Prop)
     (c : m → m → ℝ) :
     IsClosed (⋂ i, ⋂ j, {g : GL m ℝ | p i j → (P * g * Q) i j = c i j}) :=
@@ -638,31 +661,32 @@ private lemma isClosed_iInter_apply_eq (P Q : Matrix m m ℝ) (p : m → m → P
     (isClosed_eq (((continuous_const.mul Units.continuous_val).mul continuous_const).matrix_elem
       i j) continuous_const)
 
-/-- For diagonal `X = diagonal d`, the dynamic parabolic subgroup is block triangular: `g ∈ G` lies
-in it exactly when its entries `(i, j)` with `d i < d j` vanish. -/
+/-- For diagonal $`X = \operatorname{diagonal}(d)`, the dynamic parabolic subgroup is block
+triangular: $`g \in G` lies in it exactly when its entries $`(i, j)` with $`d(i) < d(j)` vanish. -/
 theorem mem_dynamicParabolic_diagonal_iff :
     g ∈ G.dynamicParabolic (diagonal d) ↔
       g ∈ G ∧ ∀ i j, d i < d j → (g : Matrix m m ℝ) i j = 0 :=
   and_congr_right fun _ ↦ bddFlow_diagonal_iff _
 
-/-- For diagonal `X = diagonal d`, the dynamic unipotent subgroup is block unipotent: `g ∈ G` lies
-in it exactly when `g i j = δ i j` for all `(i, j)` with `d i ≤ d j`. -/
+/-- For diagonal $`X = \operatorname{diagonal}(d)`, the dynamic unipotent subgroup is block
+unipotent: $`g \in G` lies in it exactly when $`g i j = \delta i j` for all $`(i, j)` with
+$`d i \le d j`. -/
 theorem mem_dynamicUnipotent_diagonal_iff :
     g ∈ G.dynamicUnipotent (diagonal d) ↔
       g ∈ G ∧ ∀ i j, d i ≤ d j → (g : Matrix m m ℝ) i j = (1 : Matrix m m ℝ) i j :=
   and_congr_right fun _ ↦ tendsto_flow_diagonal_one_iff _
 
-/-- For `X = O * diagonal d * O⁻¹`, for instance a symmetric `X` in an orthonormal eigenbasis,
-`g ∈ G` lies in the dynamic parabolic subgroup exactly when the entries `(i, j)` of
-`O⁻¹ * g * O` with `d i < d j` vanish. -/
+/-- For $`X = O \cdot \operatorname{diagonal}(d) \cdot O^{-1}`, for instance a symmetric $`X` in an
+orthonormal eigenbasis, $`g \in G` lies in the dynamic parabolic subgroup exactly when the entries
+$`(i, j)` of $`O^{-1} \cdot g \cdot O` with $`d(i) < d(j)` vanish. -/
 theorem mem_dynamicParabolic_units_conj_diagonal_iff :
     g ∈ G.dynamicParabolic (O * diagonal d * ((O⁻¹ : GL m ℝ) : Matrix m m ℝ)) ↔
       g ∈ G ∧ ∀ i j, d i < d j → (((O⁻¹ : GL m ℝ) : Matrix m m ℝ) * g * O) i j = 0 :=
   and_congr_right fun _ ↦ (bddFlow_iff_diagonal rfl _).trans (bddFlow_diagonal_iff _)
 
-/-- For `X = O * diagonal d * O⁻¹`, for instance a symmetric `X` in an orthonormal eigenbasis,
-`g ∈ G` lies in the dynamic unipotent subgroup exactly when `(O⁻¹ * g * O) i j = δ i j` for all
-`(i, j)` with `d i ≤ d j`. -/
+/-- For $`X = O \cdot \operatorname{diagonal}(d) \cdot O^{-1}`, for instance a symmetric $`X` in an
+orthonormal eigenbasis, $`g \in G` lies in the dynamic unipotent subgroup exactly when
+$`(O^{-1} \cdot g \cdot O)(i, j) = \delta(i, j)` for all $`(i, j)` with $`d i \le d j`. -/
 theorem mem_dynamicUnipotent_units_conj_diagonal_iff :
     g ∈ G.dynamicUnipotent (O * diagonal d * ((O⁻¹ : GL m ℝ) : Matrix m m ℝ)) ↔
       g ∈ G ∧ ∀ i j, d i ≤ d j →
@@ -672,16 +696,16 @@ theorem mem_dynamicUnipotent_units_conj_diagonal_iff :
   rw [Matrix.mul_one, Units.inv_mul] at h
   exact h.trans (tendsto_flow_diagonal_one_iff _)
 
-/-- For diagonal `X = diagonal d`, the dynamic Levi subgroup is block diagonal: `g ∈ G` lies in it
-exactly when its entries `(i, j)` with `d i ≠ d j` vanish. -/
+/-- For diagonal $`X = \operatorname{diagonal}(d)`, the dynamic Levi subgroup is block diagonal:
+$`g \in G` lies in it exactly when its entries $`(i, j)` with $`d i \ne d j` vanish. -/
 theorem mem_dynamicLevi_diagonal_iff :
     g ∈ G.dynamicLevi (diagonal d) ↔
       g ∈ G ∧ ∀ i j, d i ≠ d j → (g : Matrix m m ℝ) i j = 0 :=
   and_congr_right fun _ ↦ Commute.symm_iff.trans TauCeti.commute_diagonal_iff
 
-/-- For `X = O * diagonal d * O⁻¹`, for instance a symmetric `X` in an orthonormal eigenbasis,
-`g ∈ G` lies in the dynamic Levi subgroup exactly when the entries `(i, j)` of `O⁻¹ * g * O` with
-`d i ≠ d j` vanish. -/
+/-- For $`X = O \cdot \operatorname{diagonal}(d) \cdot O^{-1}`, for instance a symmetric $`X` in an
+orthonormal eigenbasis, $`g \in G` lies in the dynamic Levi subgroup exactly when the entries
+$`(i, j)` of $`O^{-1} \cdot g \cdot O` with $`d i \ne d j` vanish. -/
 theorem mem_dynamicLevi_units_conj_diagonal_iff :
     g ∈ G.dynamicLevi (O * diagonal d * ((O⁻¹ : GL m ℝ) : Matrix m m ℝ)) ↔
       g ∈ G ∧ ∀ i j, d i ≠ d j → (((O⁻¹ : GL m ℝ) : Matrix m m ℝ) * g * O) i j = 0 :=
@@ -692,9 +716,9 @@ end Symmetric
 
 variable {G : Subgroup (GL m ℝ)} {X : Matrix m m ℝ}
 
-/-- For symmetric `X` the dynamic parabolic subgroup of a closed subgroup is closed. In an
-orthonormal eigenbasis of `X`, with eigenvalues `d`, it is cut out by the vanishing of the
-entries `(i, j)` with `d i < d j`. -/
+/-- For symmetric {lean}`X` the dynamic parabolic subgroup of a closed subgroup is closed. In an
+orthonormal eigenbasis of {lean}`X`, with eigenvalues $`d`, it is cut out by the vanishing of the
+entries $`(i, j)` with $`d(i) < d(j)`. -/
 theorem isClosed_dynamicParabolic (hG : IsClosed (G : Set (GL m ℝ))) (hX : X.IsSymm) :
     IsClosed (G.dynamicParabolic X : Set (GL m ℝ)) := by
   obtain ⟨O, d, -, rfl⟩ := hX.exists_orthogonal_diagonal
@@ -707,9 +731,9 @@ theorem isClosed_dynamicParabolic (hG : IsClosed (G : Set (GL m ℝ))) (hX : X.I
   rw [this]
   exact hG.inter (isClosed_iInter_apply_eq _ _ _ _)
 
-/-- For symmetric `X` the dynamic unipotent subgroup of a closed subgroup is closed. In an
-orthonormal eigenbasis of `X`, with eigenvalues `d`, it is cut out by the equations
-`g i j = δ i j` for `d i ≤ d j`. -/
+/-- For symmetric {lean}`X` the dynamic unipotent subgroup of a closed subgroup is closed. In an
+orthonormal eigenbasis of {lean}`X`, with eigenvalues $`d`, it is cut out by the equations
+$`g i j = \delta i j` for $`d i \le d j`. -/
 theorem isClosed_dynamicUnipotent (hG : IsClosed (G : Set (GL m ℝ))) (hX : X.IsSymm) :
     IsClosed (G.dynamicUnipotent X : Set (GL m ℝ)) := by
   obtain ⟨O, d, -, rfl⟩ := hX.exists_orthogonal_diagonal
@@ -723,8 +747,9 @@ theorem isClosed_dynamicUnipotent (hG : IsClosed (G : Set (GL m ℝ))) (hX : X.I
   rw [this]
   exact hG.inter (isClosed_iInter_apply_eq _ _ _ _)
 
-/-- For symmetric `X` and `G` stable under the inverse transpose `θ g = (g⁻¹)ᵀ`, the dynamic
-parabolic subgroup meets its image under `θ` exactly in the dynamic Levi subgroup. -/
+/-- For symmetric {lean}`X` and {lean}`G` stable under the inverse transpose
+$`\theta g = (g^{-1})^T`, the dynamic parabolic subgroup meets its image under $`\theta` exactly in
+the dynamic Levi subgroup. -/
 theorem dynamicParabolic_inf_map_inverseTranspose
     (hG : ∀ g ∈ G, GeneralLinearGroup.inverseTranspose g ∈ G) (hX : X.IsSymm) :
     G.dynamicParabolic X ⊓
@@ -757,11 +782,12 @@ theorem dynamicParabolic_inf_map_inverseTranspose
     rw [GeneralLinearGroup.coe_inverseTranspose, commute_iff_eq, ← hX.eq, ← transpose_mul,
       ← transpose_mul, hc.eq]
 
-/-- **The Levi decomposition of the dynamic parabolic subgroup.** Let `X` be symmetric and let
-`G` be closed and normalized by every `exp (t • X)`. Then every element of the dynamic parabolic
-subgroup of `X` is uniquely `l * u` with `l` in the dynamic Levi subgroup and `u` in the dynamic
-unipotent subgroup. By `tendsto_dynamicLevi_mul_dynamicUnipotent`, the factor `l` is the limit of
-the conjugates `exp (-t • X) * g * exp (t • X)` as `t → +∞`. -/
+/-- *The Levi decomposition of the dynamic parabolic subgroup.* Let {lean}`X` be symmetric and let
+{lean}`G` be closed and normalized by every $`\exp (t \cdot X)`. Then every element of the dynamic
+parabolic subgroup of {lean}`X` is uniquely $`l \cdot u` with $`l` in the dynamic Levi subgroup and
+$`u` in the dynamic unipotent subgroup. By {name}`tendsto_dynamicLevi_mul_dynamicUnipotent`, the
+factor $`l` is the limit of the conjugates $`\exp (-t \cdot X) \cdot g \cdot \exp (t \cdot X)` as
+$`t \to +\infty`. -/
 theorem existsUnique_dynamicLevi_mul_dynamicUnipotent (hG : IsClosed (G : Set (GL m ℝ)))
     (hX : X.IsSymm)
     (hGX : ∀ t : ℝ, ∀ g ∈ G, ∃ h ∈ G, (h : Matrix m m ℝ) = exp ((-t) • X) * g * exp (t • X))

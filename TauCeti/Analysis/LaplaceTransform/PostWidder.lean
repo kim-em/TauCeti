@@ -9,18 +9,21 @@ public import TauCeti.Analysis.LaplaceTransform.Basic
 public import TauCeti.Probability.Distributions.Gamma.Basic
 import TauCeti.Probability.Distributions.Gamma.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Approximation by normalized Laplace coefficients
 
-A normalized Taylor coefficient of a Laplace transform at a positive real rate `a` is a
-Gamma average of the original function. The average at degree `k` is concentrated about
-`(k + 1) / a`: for a function that is Lipschitz on the positive ray, the approximation error
-is bounded by the Lipschitz constant times `√(k + 1) / a`.
+A normalized Taylor coefficient of a Laplace transform at a positive real rate $`a` is a
+Gamma average of the original function. The average at degree $`k` is concentrated about
+$`(k + 1) / a`: for a function that is Lipschitz on the positive ray, the approximation error
+is bounded by the Lipschitz constant times $`\sqrt{k + 1} / a`.
 
-This is the Gamma averaging step in Post–Widder inversion (D. V. Widder,
-*The Laplace Transform*, Chapter VII), used in the Tauberian estimate
-`New.norm_taylorCoeff_transform_sub_le_of_lipschitz` in
-`Lib/Analytic/PrimeNumberTheorem/Tauberian.lean` of lsernau/grh-lean (revision `72fead1`).
+This is the Gamma averaging step in Post–Widder inversion (D. V. Widder, _The Laplace Transform_,
+Chapter VII), used in the Tauberian estimate for Taylor coefficients of the transform under a
+Lipschitz hypothesis (the source's lemma New.norm_taylorCoeff_transform_sub_le_of_lipschitz) in
+[Lib/Analytic/PrimeNumberTheorem/Tauberian.lean](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -30,8 +33,8 @@ open scoped Nat NNReal Topology
 
 namespace TauCeti
 
-/-- At a positive real rate `a`, a normalized Laplace Taylor coefficient is the average
-against the Gamma law of shape `k + 1` and rate `a`. At rate zero both sides vanish by
+/-- At a positive real rate {lean}`a`, a normalized Laplace Taylor coefficient is the average
+against the Gamma law of shape $`k + 1` and rate {lean}`a`. At rate zero both sides vanish by
 normalization and by the zero density, respectively. -/
 theorem integral_gammaMeasure_eq_smul_iteratedDeriv {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℝ → E} {F : ℂ → E} {a : ℝ} (ha : 0 ≤ a)
@@ -64,9 +67,9 @@ theorem integral_gammaMeasure_eq_smul_iteratedDeriv {E : Type*} [NormedAddCommGr
   rw [neg_mul]
   ring
 
-/-- The Post–Widder coefficient of degree `k` at a positive rate `a` approximates the original
-function at `(k + 1) / a` with error at most `K * √(k + 1) / a`, where `K` is a Lipschitz
-constant on the positive ray. -/
+/-- The Post–Widder coefficient of degree {lean}`k` at a positive rate {lean}`a` approximates the
+original function at $`(k + 1) / a` with error at most $`K \cdot \sqrt{k + 1} / a`, where {lean}`K`
+is a Lipschitz constant on the positive ray. -/
 theorem norm_smul_iteratedDeriv_sub_le_of_hasLaplace {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f : ℝ → E} {F : ℂ → E} {a : ℝ} (ha : 0 < a)
     (hF : ∀ᶠ z in 𝓝 (a : ℂ), HasLaplace f z (F z)) {K : ℝ≥0}

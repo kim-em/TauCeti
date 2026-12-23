@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Analysis.Polynomial.HasseDerivBound
 public import TauCeti.LinearAlgebra.Matrix.ConfluentVandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entry bounds for confluent Vandermonde matrices
 
-The row of the jet `⟨i, k⟩` of the confluent Vandermonde matrix with nodes `a` is the family
-`j ↦ D^[k] (X ^ j) (a i)`, whose entries are bounded by `choose j k · ‖a i‖ ^ (j - k)` in
-`TauCeti/Analysis/Polynomial/HasseDerivBound.lean`. This file turns node bounds into row bounds
-on the entries of `Matrix.confluentVandermonde a m`, in the form consumed by row-dependent
-determinant bounds.
+The row of the jet $`\langle i, k\rangle` of the confluent Vandermonde matrix with nodes $`a` is the
+family $`j \mapsto D^k (X^j) (a i)`, whose entries are bounded by
+$`\operatorname{choose}(j, k) \cdot \|a(i)\|^{j - k}` in
+{module}`TauCeti.Analysis.Polynomial.HasseDerivBound`. This file turns node bounds into row bounds
+on the entries of {name}`Matrix.confluentVandermonde` $`a` $`m`, in the form consumed by
+row-dependent determinant bounds.
 
 ## Main results
 
-* `Matrix.norm_confluentVandermonde_le`: node bounds `‖a i‖ ≤ N i` and bounds `B ρ` on
-  `choose j k · N i ^ (j - k)` over the exponents `j < ∑ i, m i` bound the entries of the row
-  `ρ = finSigmaFinEquiv ⟨i, k⟩` of `Matrix.confluentVandermonde a m`.
+* {forward}`Matrix.norm_confluentVandermonde_le`: node bounds $`\|a i\| \le N i` and bounds
+  $`B \rho` on $`\operatorname{choose}(j, k) \cdot N(i)^{j - k}` over the exponents
+  $`j < \sum_i m(i)` bound the entries of the row {forward_lean}`ρ = finSigmaFinEquiv ⟨i, k⟩` of
+  {name}`Matrix.confluentVandermonde` $`a` $`m`.
 -/
 
 public section
@@ -30,9 +35,10 @@ namespace Matrix
 
 variable {R : Type*} [SeminormedRing R] [NormOneClass R] {r : ℕ}
 
-/-- The row bounds of a confluent Vandermonde matrix: if `‖a i‖ ≤ N i` for every node and `B ρ`
-bounds `choose j k · N i ^ (j - k)` for every exponent `j < ∑ i, m i`, where
-`ρ = finSigmaFinEquiv ⟨i, k⟩`, then `B ρ` bounds every entry of the row `ρ`. -/
+/-- The row bounds of a confluent Vandermonde matrix: if $`\|a i\| \le N i` for every node and
+{lean}`B ρ` bounds $`\operatorname{choose}(j, k) \cdot N(i)^{j - k}` for every exponent
+{lean}`j < ∑ i, m i`, where {forward_lean}`ρ = finSigmaFinEquiv ⟨i, k⟩`, then {lean}`B ρ` bounds
+every entry of the row {lean}`ρ`. -/
 theorem norm_confluentVandermonde_le {a : Fin r → R} {m : Fin r → ℕ} {N : Fin r → ℝ}
     (hN : ∀ i, ‖a i‖ ≤ N i) {B : Fin (∑ i, m i) → ℝ}
     (hB : ∀ i (k : Fin (m i)), ∀ j < ∑ i, m i,

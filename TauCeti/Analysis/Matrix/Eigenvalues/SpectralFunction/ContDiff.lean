@@ -10,39 +10,45 @@ import TauCeti.Analysis.Calculus.FDeriv.Matrix
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Continuous
 import TauCeti.Analysis.Matrix.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spectral functions of `C¹` functions are `C¹`
+# Spectral functions of $`C^1` functions are $`C^1`
 
-For a symmetric function `f : ℝⁿ → ℝ` and an open set `Ω ⊆ ℝⁿ` invariant under permutations of
-the coordinates, the spectral function `A ↦ f(λ(A))` on the real vector space of Hermitian
-matrices is `C¹` on `{A | λ(A) ∈ Ω}` if and only if `f` is `C¹` on `Ω`
-(`Matrix.contDiffOn_spectralFunction_iff`; Lewis 1996, the remark after Corollary 3.15). Here
-`λ(A)` is the decreasingly sorted eigenvalue vector and the matrices carry the Frobenius norm.
+For a symmetric function $`f : \mathbb{R}^n \to \mathbb{R}` and an open set
+$`\Omega \subseteq \mathbb{R}^n` invariant under permutations of the coordinates, the spectral
+function $`A \mapsto f(\lambda(A))` on the real vector space of Hermitian matrices is $`C^1` on
+$`\{A \mid \lambda(A) \in \Omega\}` if and only if $`f` is $`C^1` on $`\Omega`
+({forward}`Matrix.contDiffOn_spectralFunction_iff`; Lewis 1996, the remark after Corollary 3.15).
+Here $`\lambda(A)` is the decreasingly sorted eigenvalue vector and the matrices carry the Frobenius
+norm.
 
 ## The continuity of the gradient
 
-The gradient of the spectral function at `A` is `U diag(∇f(λ(A))) U*` for a unitary `U`
-diagonalizing `A` (`Matrix.fderiv_spectralFunction_selfAdjoint_apply`, Lewis 1996, Theorem 1.1),
-and `U` does not depend continuously on `A`. Near `A₀` the gradient is compared with that of
-`g(A) = ∑ⱼ yⱼ λⱼ(A)` for the fixed weights `yⱼ = ∂ⱼ f(λ(A₀))`. These are constant on the
-eigenvalue clusters of `A₀`, so by summation by parts `g` is a combination of the Ky Fan sums
-`λ₀ + ⋯ + λₖ₋₁` at the spectral gaps of `A₀`
-(`Matrix.IsHermitian.eigenvalues₀_lt_of_extend_sub_ne_zero`). The derivative of a Ky Fan sum is
-continuous at a spectral gap, by convexity (`Matrix.continuousAt_fderiv_prefixSum_eigenvalues₀`).
-The difference of the two gradients is `∑ⱼ (∂ⱼ f(λ(A)) - yⱼ) Re ⟪uⱼ, · uⱼ⟫`, which tends to zero
-with `A - A₀`, by the continuity of `∇f` and of `λ`.
+The gradient of the spectral function at $`A` is $`U \operatorname{diag}(\nabla f(\lambda(A))) U^*`
+for a unitary $`U` diagonalizing $`A` ({name}`Matrix.fderiv_spectralFunction_selfAdjoint_apply`,
+Lewis 1996, Theorem 1.1), and $`U` does not depend continuously on $`A`. Near $`A_0` the gradient is
+compared with that of $`g(A) = \sum_j y_j \lambda_j(A)` for the fixed weights
+$`y_j = \partial_j f(\lambda(A_0))`. These are constant on the eigenvalue clusters of $`A_0`, so by
+summation by parts $`g` is a combination of the Ky Fan sums $`\lambda_0 + \cdots + \lambda_{k-1}` at
+the spectral gaps of $`A_0` ({name}`Matrix.IsHermitian.eigenvalues₀_lt_of_extend_sub_ne_zero`). The
+derivative of a Ky Fan sum is continuous at a spectral gap, by convexity
+({name}`Matrix.continuousAt_fderiv_prefixSum_eigenvalues₀`). The difference of the two gradients is
+$`\sum_j (\partial_j f(\lambda(A)) - y_j) \operatorname{Re} \langle u_j, \cdot\, u_j \rangle`, which
+tends to zero with $`A - A_0`, by the continuity of $`\nabla f` and of $`\lambda`.
 
 ## Main results
 
-* `Matrix.contDiffAt_spectralFunction`: the spectral function is `C¹` at `A` when `f` is `C¹`
-  at `λ(A)`.
-* `Matrix.contDiffOn_spectralFunction_iff`: the `C¹` form of Lewis's theorem.
+* {forward}`Matrix.contDiffAt_spectralFunction`: the spectral function is $`C^1` at $`A` when $`f`
+  is $`C^1` at $`\lambda(A)`.
+* {forward}`Matrix.contDiffOn_spectralFunction_iff`: the $`C^1` form of Lewis's theorem.
 
 ## References
 
-* A. S. Lewis, *Derivatives of spectral functions*, Math. Oper. Res. **21** (1996), 576–588,
-  the remark after Corollary 3.15 (the `C¹` statement) and Theorem 1.1 (the gradient formula).
+* A. S. Lewis, _Derivatives of spectral functions_, Math. Oper. Res. *21* (1996), 576–588,
+  the remark after Corollary 3.15 (the $`C^1` statement) and Theorem 1.1 (the gradient formula).
 -/
 
 public section
@@ -57,10 +63,11 @@ namespace Matrix
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
   {f : (Fin (Fintype.card ι) → ℝ) → ℝ}
 
-/-- **The gradient estimate.** At a Hermitian matrix `B` where `f` is differentiable at `λ(B)`
-and which has a spectral gap at every index where the weights `y`, extended by zero, jump, the
-derivative of the spectral function in a direction `H` differs from the combination
-`∑ₖ (yₖ - yₖ₊₁) D κₖ₊₁(B) H` of Ky Fan derivatives by at most `‖H‖ ∑ⱼ |∂ⱼ f(λ(B)) - yⱼ|`. -/
+/-- *The gradient estimate.* At a Hermitian matrix {lean}`B` where {lean}`f` is differentiable at
+$`\lambda(B)` and which has a spectral gap at every index where the weights {lean}`y`, extended by
+zero, jump, the derivative of the spectral function in a direction {lean}`H` differs from the
+combination $`\sum_k (y_k - y_{k+1}) \, D\kappa_{k+1}(B) H` of Ky Fan derivatives by at most
+$`\|H\| \sum_j |\partial_j f(\lambda(B)) - y_j|`. -/
 private theorem abs_fderiv_spectralFunction_sub_le
     (hf : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)), ∀ μ, f (μ ∘ σ) = f μ)
     {B : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)}
@@ -113,9 +120,9 @@ private theorem abs_fderiv_spectralFunction_sub_le
         exact mul_le_mul_of_nonneg_left (hq j) (abs_nonneg _)
     _ = _ := by rw [← sum_mul, mul_comm]
 
-/-- **Continuity of the gradient of a spectral function.** If `f` is symmetric, differentiable
-near `λ(A)` and its derivative is continuous at `λ(A)`, the derivative of `B ↦ f(λ(B))` is
-continuous at `A`. -/
+/-- *Continuity of the gradient of a spectral function.* If {lean}`f` is symmetric, differentiable
+near $`\lambda(A)` and its derivative is continuous at $`\lambda(A)`, the derivative of
+$`B \mapsto f(\lambda(B))` is continuous at {lean}`A`. -/
 private theorem continuousAt_fderiv_spectralFunction
     (hf : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)), ∀ μ, f (μ ∘ σ) = f μ)
     {A : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)}
@@ -174,9 +181,10 @@ private theorem continuousAt_fderiv_spectralFunction
   simp only [sub_add_cancel, zero_add, ← hA] at h
   exact h
 
-/-- **Spectral functions of `C¹` functions are `C¹`** (Lewis 1996, the remark after
-Corollary 3.15). If `f` is symmetric and `C¹` at the sorted eigenvalue vector `λ(A)`, the spectral
-function `B ↦ f(λ(B))` on the real vector space of Hermitian matrices is `C¹` at `A`. -/
+/-- *Spectral functions of $`C^1` functions are $`C^1`* (Lewis 1996, the remark after Corollary
+3.15). If {lean}`f` is symmetric and $`C^1` at the sorted eigenvalue vector $`\lambda(A)`, the
+spectral function $`B \mapsto f(\lambda(B))` on the real vector space of Hermitian matrices is
+$`C^1` at {lean}`A`. -/
 theorem contDiffAt_spectralFunction
     (hf : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)), ∀ μ, f (μ ∘ σ) = f μ)
     {A : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)}
@@ -195,9 +203,10 @@ theorem contDiffAt_spectralFunction
   · exact ((differentiableAt_spectralFunction_iff hf B).2
       (hB.differentiableAt one_ne_zero)).hasFDerivAt
 
-/-- **Lewis's `C¹` theorem.** For a symmetric function `f` and an open set `Ω` invariant under
-permutations of the coordinates, the spectral function `A ↦ f(λ(A))` is `C¹` on the Hermitian
-matrices `A` with `λ(A) ∈ Ω` if and only if `f` is `C¹` on `Ω`. -/
+/-- *Lewis's $`C^1` theorem.* For a symmetric function {lean}`f` and an open set {lean}`Ω` invariant
+under permutations of the coordinates, the spectral function $`A \mapsto f(\lambda(A))` is $`C^1` on
+the Hermitian matrices $`A` with $`\lambda(A) \in \Omega` if and only if {lean}`f` is $`C^1` on
+{lean}`Ω`. -/
 theorem contDiffOn_spectralFunction_iff
     (hf : ∀ σ : Equiv.Perm (Fin (Fintype.card ι)), ∀ μ, f (μ ∘ σ) = f μ)
     {Ω : Set (Fin (Fintype.card ι) → ℝ)} (hΩ : IsOpen Ω)

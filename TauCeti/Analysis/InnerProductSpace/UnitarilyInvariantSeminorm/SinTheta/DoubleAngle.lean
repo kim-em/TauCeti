@@ -8,51 +8,56 @@ module
 public import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
 public import TauCeti.Analysis.InnerProductSpace.Projection.PrincipalAngle
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Sylvester.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Davis–Kahan `sin 2Θ` theorem in unitarily invariant seminorms
+# The Davis–Kahan $`\sin 2\Theta` theorem in unitarily invariant seminorms
 
-Let `A` and `B` be symmetric operators on a finite-dimensional inner product space `E`, let `U` be
-invariant under `A` and `V` invariant under `B`. Suppose that `A` has two ordered quadratic-form
-bounds relative to `E = U ⊕ Uᗮ`:
+Let $`A` and $`B` be symmetric operators on a finite-dimensional inner product space $`E`, let $`U`
+be invariant under $`A` and $`V` invariant under $`B`. Suppose that $`A` has two ordered
+quadratic-form bounds relative to $`E = U \oplus U^\perp`:
 
-  `re ⟪A z, z⟫ ≤ a ‖z‖²` on `Uᗮ`  and  `b ‖y‖² ≤ re ⟪A y, y⟫` on `U`.
+  $`\operatorname{re} \langle A(z), z\rangle \le a \|z\|^2` on $`U^\perp` and
+  $`b \|y\|^2 \le \operatorname{re} \langle A(y), y\rangle` on $`U`.
 
-Then the double-angle operator `2 P_{Uᗮ} P_V P_U` (`Submodule.sinTwoAngleOperator U V`), the
-off-diagonal `U → Uᗮ` block of `2 P_V`, satisfies
+Then the double-angle operator $`2 P_{U^\perp} P_V P_U` ({name}`Submodule.sinTwoAngleOperator` of
+$`U` and $`V`), the off-diagonal $`U \to U^\perp` block of $`2 P_V`, satisfies
 
-  `(b - a) N(2 P_{Uᗮ} P_V P_U) ≤ 2 N(B - A)`
+  $`(b - a) N(2 P_{U^\perp} P_V P_U) \le 2 N(B - A)`
 
-for every unitarily invariant seminorm `N`. When `U` and `V` have the same dimension, the
-singular values of `2 P_{Uᗮ} P_V P_U` are the sines `sin 2θᵢ` of the doubled principal angles
-between `U` and `V`, so this is Davis's `sin 2Θ` theorem. Only `A` is assumed to have a gap; no
-spectral hypothesis is placed on `B`, and `V` is an arbitrary `B`-invariant subspace. The bound is
-trivial when `b ≤ a`. For a one-dimensional `V` spanned by a unit eigenvector `x` of `B`, the
-double-angle operator has rank at most one and operator norm `2 ‖P_U x‖ ‖P_{Uᗮ} x‖`, and the
-operator-norm case recovers, in finite dimension, the per-eigenvector bound
-`LinearMap.IsSymmetric.sin_two_theta_le`.
+for every unitarily invariant seminorm $`N`. When $`U` and $`V` have the same dimension, the
+singular values of $`2 P_{U^\perp} P_V P_U` are the sines $`\sin 2\theta_i` of the doubled principal
+angles between $`U` and $`V`, so this is Davis's $`\sin 2\Theta` theorem. Only $`A` is assumed to
+have a gap; no spectral hypothesis is placed on $`B`, and $`V` is an arbitrary $`B`-invariant
+subspace. The bound is trivial when $`b \le a`. For a one-dimensional $`V` spanned by a unit
+eigenvector $`x` of $`B`, the double-angle operator has rank at most one and operator norm
+$`2 \|P_U x\| \|P_{U^\perp} x\|`, and the operator-norm case recovers, in finite dimension, the
+per-eigenvector bound
+{name (scope := "TauCeti.Analysis.InnerProductSpace.DoubleAngle.Vector")}`LinearMap.IsSymmetric.sin_two_theta_le`.
 
-The argument compares the two Sylvester operators of `A` and `B`. Since `P_U` commutes with `A`
-and `P_V` commutes with `B`, the operator `X = P_{Uᗮ} P_V P_U` satisfies
+The argument compares the two Sylvester operators of $`A` and $`B`. Since $`P_U` commutes with $`A`
+and $`P_V` commutes with $`B`, the operator $`X = P_{U^\perp} P_V P_U` satisfies
 
-  `A X - X A = P_{Uᗮ} (P_V H - H P_V) P_U`,  where `H = B - A`.
+  $`A X - X A = P_{U^\perp} (P_V H - H P_V) P_U`,  where $`H = B - A`.
 
-The values of `X` lie in `Uᗮ`, where the eigenvalues of `A` lie in `[-‖A‖, a]`, and `X` vanishes
-on `Uᗮ`, so it only sees the eigenvalues of `A` on `U`, which are at least `b`. The
-interval/exterior Sylvester bound on invariant subspaces gives `(b - a) N(X) ≤ N(A X - X A)`, and
-the checkerboard contraction `N(H P_V - P_V H) ≤ N(H)` bounds the right-hand side by `N(H)`.
+The values of $`X` lie in $`U^\perp`, where the eigenvalues of $`A` lie in $`[-\|A\|, a]`, and $`X`
+vanishes on $`U^\perp`, so it only sees the eigenvalues of $`A` on $`U`, which are at least $`b`.
+The interval/exterior Sylvester bound on invariant subspaces gives $`(b - a) N(X) \le N(A X - X A)`,
+and the checkerboard contraction $`N(H P_V - P_V H) \le N(H)` bounds the right-hand side by $`N(H)`.
 
 ## Main results
 
-* `TauCeti.UnitarilyInvariantSeminorm.mul_map_sinTwoAngleOperator_le_two_mul_map_sub`: the
-  `sin 2Θ` theorem `(b - a) N(2 P_{Uᗮ} P_V P_U) ≤ 2 N(B - A)`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.mul_map_sinTwoAngleOperator_le_two_mul_map_sub`: the
+  $`\sin 2\Theta` theorem $`(b - a) N(2 P_{U^\perp} P_V P_U) \le 2 N(B - A)`.
 
 ## References
 
-* C. Davis, *The rotation of eigenvectors by a perturbation*, J. Math. Anal. Appl. **6** (1963),
+* C. Davis, _The rotation of eigenvectors by a perturbation_, J. Math. Anal. Appl. *6* (1963),
   159–173.
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
 -/
 
 public section
@@ -65,11 +70,13 @@ namespace TauCeti.UnitarilyInvariantSeminorm
 variable {𝕜 E : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- **The Davis–Kahan `sin 2Θ` theorem.** Let `A` and `B` be symmetric operators on a
-finite-dimensional inner product space, let `U` be invariant under `A` and `V` invariant under
-`B`. If `re ⟪A z, z⟫ ≤ a ‖z‖²` on `Uᗮ` and `b ‖y‖² ≤ re ⟪A y, y⟫` on `U`, then the double-angle
-operator `2 P_{Uᗮ} P_V P_U` satisfies `(b - a) N(2 P_{Uᗮ} P_V P_U) ≤ 2 N(B - A)` for every
-unitarily invariant seminorm `N`. No spectral hypothesis is placed on `B`. -/
+/-- *The Davis–Kahan $`\sin 2\Theta` theorem.* Let {lean}`A` and {lean}`B` be symmetric operators on
+a finite-dimensional inner product space, let {lean}`U` be invariant under {lean}`A` and {lean}`V`
+invariant under {lean}`B`. If $`\operatorname{re} \langle A(z), z\rangle \le a \|z\|^2` on
+{lean}`Uᗮ` and $`b \|y\|^2 \le \operatorname{re} \langle A(y), y\rangle` on {lean}`U`, then the
+double-angle operator $`2 P_{U^\perp} P_V P_U` satisfies
+$`(b - a) N(2 P_{U^\perp} P_V P_U) \le 2 N(B - A)` for every unitarily invariant seminorm {lean}`N`.
+No spectral hypothesis is placed on {lean}`B`. -/
 theorem mul_map_sinTwoAngleOperator_le_two_mul_map_sub (N : UnitarilyInvariantSeminorm 𝕜 E E)
     {A B : E →L[𝕜] E} (hA : (A : E →ₗ[𝕜] E).IsSymmetric) (hB : (B : E →ₗ[𝕜] E).IsSymmetric)
     {U V : Submodule 𝕜 E} (hU : ∀ x ∈ U, A x ∈ U) (hV : ∀ x ∈ V, B x ∈ V) {a b : ℝ}

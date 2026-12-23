@@ -18,36 +18,46 @@ import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.Matrix.Trace.MonotoneConvex
 import TauCeti.Analysis.SpecialFunctions.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative and order bounds of the trace exponential
 
-For a Hermitian matrix `A` over `𝕜 = ℝ, ℂ` the trace exponential `Tr exp A = ∑ᵢ e^{λᵢ}` is a sum
-of positive terms, one for each eigenvalue `λᵢ` of `A`. This file records the order bounds on
-`Tr exp` that the matrix Laplace transform method uses to turn bounds on trace exponentials into
-tail bounds for eigenvalues, together with the continuity of `Tr exp` that makes it measurable.
+For a Hermitian matrix $`A` over $`\mathbb{k} = \mathbb{R}, \mathbb{C}` the trace exponential
+$`\operatorname{Tr} \exp A = \sum_i e^{\lambda_i}` is a sum of positive terms, one for each
+eigenvalue $`\lambda_i` of $`A`. This file records the order bounds on $`\operatorname{Tr} \exp`
+that the matrix Laplace transform method uses to turn bounds on trace exponentials into tail bounds
+for eigenvalues, together with the continuity of $`\operatorname{Tr} \exp` that makes it measurable.
 
-It also records the derivative `d/dt Tr exp (H + t K) = Tr (exp (H + t K) * K)` of the trace
-exponential along a line, for all square matrices `H` and `K`, Hermitian or not: the Fréchet
-derivative of the exponential at `X` inserts the direction `K` in every position of each power
-`X ^ m` of its series, and the trace of each insertion `X ^ (m - i) * K * X ^ i` equals
-`Tr (X ^ m * K)` by cyclicity, so the trace of the derivative is the trace of the series of
-`exp X * K`.
+It also records the derivative
+$`\frac{d}{dt} \operatorname{Tr} \exp (H + t K) = \operatorname{Tr} (\exp (H + t K) \cdot K)` of the
+trace exponential along a line, for all square matrices $`H` and $`K`, Hermitian or not: the Fréchet
+derivative of the exponential at $`X` inserts the direction $`K` in every position of each power
+$`X^m` of its series, and the trace of each insertion $`X^{m - i} \cdot K \cdot X^i` equals
+$`\operatorname{Tr} (X^m \cdot K)` by cyclicity, so the trace of the derivative is the trace of the
+series of $`\exp X \cdot K`.
 
-* `Matrix.hasDerivAt_trace_exp_add_smul`: `d/dt Tr exp (H + t K) = Tr (exp (H + t K) * K)`.
-* `Matrix.continuous_re_trace_exp_add`: `A ↦ Tr exp (H + A)` is continuous.
-* `Matrix.IsHermitian.re_trace_exp_le_of_le`: `Tr exp` is monotone in the Loewner order.
-* `Matrix.IsHermitian.re_trace_exp_nonneg`: `Tr exp A` is nonnegative.
-* `Matrix.IsHermitian.exp_le_re_trace_exp`: `e^x ≤ Tr exp A` for every eigenvalue `x` of `A`.
-* `Matrix.IsHermitian.re_trace_exp_add_le`: `Tr exp (H + X) ≤ e^r Tr exp X` when every eigenvalue
-  of `H` is at most `r`.
-* `Matrix.IsHermitian.re_trace_exp_le_card_mul_exp`: `Tr exp A ≤ d e^r` for a `d × d` Hermitian
-  matrix `A` whose eigenvalues are at most `r`.
+* {forward}`Matrix.hasDerivAt_trace_exp_add_smul`:
+  $`\frac{d}{dt} \operatorname{Tr} \exp (H + t K) = \operatorname{Tr} (\exp (H + t K) \cdot K)`.
+* {forward}`Matrix.continuous_re_trace_exp_add`: $`A \mapsto \operatorname{Tr} \exp (H + A)` is
+  continuous.
+* {forward}`Matrix.IsHermitian.re_trace_exp_le_of_le`: $`\operatorname{Tr} \exp` is monotone in the
+  Loewner order.
+* {forward}`Matrix.IsHermitian.re_trace_exp_nonneg`: $`\operatorname{Tr} \exp A` is nonnegative.
+* {forward}`Matrix.IsHermitian.exp_le_re_trace_exp`: $`e^x \le \operatorname{Tr} \exp A` for every
+  eigenvalue $`x` of $`A`.
+* {forward}`Matrix.IsHermitian.re_trace_exp_add_le`:
+  $`\operatorname{Tr} \exp (H + X) \le e^r \operatorname{Tr} \exp X` when every eigenvalue of $`H`
+  is at most $`r`.
+* {forward}`Matrix.IsHermitian.re_trace_exp_le_card_mul_exp`: $`\operatorname{Tr} \exp A \le d e^r`
+  for a $`d \times d` Hermitian matrix $`A` whose eigenvalues are at most $`r`.
 
 ## References
 
-* J. A. Tropp, *User-friendly tail bounds for sums of random matrices*, Foundations of
-  Computational Mathematics **12** (2012), 389–434, Section 2.
+* J. A. Tropp, _User-friendly tail bounds for sums of random matrices_, Foundations of
+  Computational Mathematics *12* (2012), 389–434, Section 2.
 -/
 
 public section
@@ -61,9 +71,9 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- **The derivative of the trace exponential.** For square matrices `H` and `K`, the trace of
-`exp (H + t K)` has derivative `Tr (exp (H + t K) * K)` in the real variable `t`. The matrices
-need not commute or be Hermitian. -/
+/-- *The derivative of the trace exponential.* For square matrices {lean}`H` and {lean}`K`, the
+trace of $`\exp(H + t(K))` has derivative $`\operatorname{Tr}(\exp(H + t(K)) \cdot K)` in the real
+variable $`t`. The matrices need not commute or be Hermitian. -/
 theorem hasDerivAt_trace_exp_add_smul (H K : Matrix n n 𝕜) (s : ℝ) :
     HasDerivAt (fun t : ℝ ↦ (exp (H + t • K)).trace) (exp (H + s • K) * K).trace s := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
@@ -91,8 +101,8 @@ theorem hasDerivAt_trace_exp_add_smul (H K : Matrix n n 𝕜) (s : ℝ) :
   simp [Nat.factorial_succ, trace_smul, RCLike.real_smul_eq_coe_mul]
   field_simp
 
-/-- The real part of the trace exponential `Tr exp (H + A)` is continuous as a function of
-`A`. -/
+/-- The real part of the trace exponential $`\operatorname{Tr} \exp (H + A)` is continuous as a
+function of $`A`. -/
 theorem continuous_re_trace_exp_add (H : Matrix n n 𝕜) :
     Continuous fun A : Matrix n n 𝕜 ↦ RCLike.re (NormedSpace.exp (H + A)).trace := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
@@ -100,8 +110,8 @@ theorem continuous_re_trace_exp_add (H : Matrix n n 𝕜) :
   exact RCLike.continuous_re.comp
     ((NormedSpace.exp_continuous.comp (continuous_const.add continuous_id)).matrix_trace)
 
-/-- The trace exponential is monotone in the Loewner order: if `A` is Hermitian and `A ≤ B`, then
-`Tr exp A ≤ Tr exp B`. -/
+/-- The trace exponential is monotone in the Loewner order: if {lean}`A` is Hermitian and
+$`A \le B`, then $`\operatorname{Tr} \exp A \le \operatorname{Tr} \exp B`. -/
 theorem IsHermitian.re_trace_exp_le_of_le {A B : Matrix n n 𝕜} (hA : A.IsHermitian) (hAB : A ≤ B) :
     RCLike.re (NormedSpace.exp A).trace ≤ RCLike.re (NormedSpace.exp B).trace := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
@@ -117,7 +127,8 @@ theorem IsHermitian.re_trace_exp_nonneg {A : Matrix n n 𝕜} (hA : A.IsHermitia
     0 ≤ RCLike.re (NormedSpace.exp A).trace :=
   (RCLike.nonneg_iff.1 hA.posDef_exp.posSemidef.trace_nonneg).1
 
-/-- The exponential of each eigenvalue of a Hermitian matrix `A` is at most `Tr exp A`. -/
+/-- The exponential of each eigenvalue of a Hermitian matrix {lean}`A` is at most
+$`\operatorname{Tr} \exp A`. -/
 theorem IsHermitian.exp_le_re_trace_exp {A : Matrix n n 𝕜} (hA : A.IsHermitian) {x : ℝ}
     (hx : x ∈ spectrum ℝ A) : Real.exp x ≤ RCLike.re (NormedSpace.exp A).trace := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
@@ -126,8 +137,8 @@ theorem IsHermitian.exp_le_re_trace_exp {A : Matrix n n 𝕜} (hA : A.IsHermitia
   simp only [RCLike.ofReal_re]
   exact Finset.single_le_sum (fun j _ ↦ (Real.exp_pos _).le) (Finset.mem_univ i)
 
-/-- If every eigenvalue of the Hermitian matrix `H` is at most `r`, then
-`Tr exp (H + X) ≤ e^r Tr exp X` for every Hermitian `X`. -/
+/-- If every eigenvalue of the Hermitian matrix {lean}`H` is at most {lean}`r`, then
+$`\operatorname{Tr} \exp (H + X) \le e^r \operatorname{Tr} \exp X` for every Hermitian {lean}`X`. -/
 theorem IsHermitian.re_trace_exp_add_le {H X : Matrix n n 𝕜} (hH : H.IsHermitian)
     (hX : X.IsHermitian) {r : ℝ} (hr : ∀ x ∈ spectrum ℝ H, x ≤ r) :
     RCLike.re (NormedSpace.exp (H + X)).trace ≤
@@ -139,8 +150,8 @@ theorem IsHermitian.re_trace_exp_add_le {H X : Matrix n n 𝕜} (hH : H.IsHermit
   rw [Matrix.exp_add_of_commute _ _ (Algebra.commutes r X), ← algebraMap_exp_comm]
   simp [Algebra.algebraMap_eq_smul_one, trace_smul, RCLike.smul_re, Real.exp_eq_exp_ℝ]
 
-/-- If every eigenvalue of the Hermitian `d × d` matrix `A` is at most `r`, then
-`Tr exp A ≤ d e^r`. -/
+/-- If every eigenvalue of the Hermitian $`d \times d` matrix {lean}`A` is at most {lean}`r`, then
+$`\operatorname{Tr} \exp A \le d e^r`. -/
 theorem IsHermitian.re_trace_exp_le_card_mul_exp {A : Matrix n n 𝕜} (hA : A.IsHermitian) {r : ℝ}
     (hr : ∀ x ∈ spectrum ℝ A, x ≤ r) :
     RCLike.re (NormedSpace.exp A).trace ≤ Fintype.card n * Real.exp r := by

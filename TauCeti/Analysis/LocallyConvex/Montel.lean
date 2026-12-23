@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.LocallyConvex.Montel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subspaces, products and scalar extensions of Montel spaces
 
-A Montel space (`MontelSpace`) is a topological vector space in which every closed von Neumann
+A Montel space ({name}`MontelSpace`) is a topological vector space in which every closed von Neumann
 bounded set is compact. This file shows that the Heine–Borel property passes to closed linear
 subspaces, to arbitrary products and to extensions of the scalar field.
 
-* `MontelSpace.of_isClosedEmbedding`: if a continuous linear map `f : E →L[𝕜] F` into a Montel
-  space is a closed embedding, then `E` is a Montel space. For instance a space of smooth sections
-  of a vector bundle sits in this way inside a product of spaces of smooth coefficient functions.
-* `MontelSpace.pi`: a product of Hausdorff topological vector spaces that are Montel spaces is a
-  Montel space. A bounded set lies in the product of the closures of its projections, which are
+* {forward}`MontelSpace.of_isClosedEmbedding`: if a continuous linear map $`f` from $`E` to $`F`
+  over $`\mathbb{k}` into a Montel space is a closed embedding, then $`E` is a Montel space. For
+  instance a space of smooth sections of a vector bundle sits in this way inside a product of spaces
+  of smooth coefficient functions.
+* {forward}`MontelSpace.pi`: a product of Hausdorff topological vector spaces that are Montel spaces
+  is a Montel space. A bounded set lies in the product of the closures of its projections, which are
   compact, so Tychonoff's theorem applies.
-* `MontelSpace.of_isScalarTower`: a Montel space over `𝕜` is a Montel space over every normed
-  field extension of `𝕜` acting compatibly, such as a complex space that is a real Montel space.
+* {forward}`MontelSpace.of_isScalarTower`: a Montel space over $`\mathbb{k}` is a Montel space over
+  every normed field extension of $`\mathbb{k}` acting compatibly, such as a complex space that is a
+  real Montel space.
 
 ## References
 
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Chapter 34.
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Chapter 34.
 -/
 
 public section
@@ -58,9 +63,10 @@ instance pi {ι : Type*} {E : ι → Type*} [∀ i, AddCommGroup (E i)] [∀ i, 
     exact (isCompact_univ_pi hc).of_isClosed_subset hs fun x hx i _ ↦
       subset_closure (mem_image_of_mem _ hx)
 
-/-- A Montel space over `𝕜` is a Montel space over every normed field extension `𝕜'` whose action
-is compatible with that of `𝕜`, since a set bounded for `𝕜'` is bounded for `𝕜`. For instance a
-complex vector space that is a real Montel space is a complex Montel space. -/
+/-- A Montel space over {lean}`𝕜` is a Montel space over every normed field extension {lean}`𝕜'`
+whose action is compatible with that of {lean}`𝕜`, since a set bounded for {lean}`𝕜'` is bounded for
+{lean}`𝕜`. For instance a complex vector space that is a real Montel space is a complex Montel
+space. -/
 theorem of_isScalarTower (𝕜' : Type*) [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' E]
     [IsScalarTower 𝕜 𝕜' E] [MontelSpace 𝕜 E] : MontelSpace 𝕜' E where
   heine_borel _ hs hb := isCompact_of_isClosed_of_isVonNBounded 𝕜 hs (hb.restrict_scalars 𝕜)

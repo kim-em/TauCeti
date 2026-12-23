@@ -13,29 +13,39 @@ import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.Normed.Operator.Compact.Pi
 import TauCeti.Analysis.Variational.QuadraticEnergy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functorial constructions and quadratic energy identities for compact form pairs
 
-This file complements `TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Basic` with
-additional algebraic identities for `CompactFormPair.energy` and the standard functorial
-constructions on `CompactFormPair`:
+This file complements {module}`TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Basic`
+with additional algebraic identities for
+{name (full := TauCeti.CompactFormPair.energy)}`CompactFormPair.energy` and the standard functorial
+constructions on {forward_lean (ns := TauCeti.CompactFormPair)}`CompactFormPair`:
 
-* `CompactFormPair.shift`: adding a real multiple of the ambient inner product `α ⟪j u, j v⟫_𝕜`.
-* `CompactFormPair.mapLinearIsometryEquiv`: transporting the ambient space along a linear
-  isometric equivalence.
-* `CompactFormPair.comapEquiv`: changing the form domain to an equivalent norm.
-* `CompactFormPair.restrict`: restricting to a submodule `V₁ ≤ V` with ambient space
-  `(V₁.map j).topologicalClosure`.
-* `CompactFormPair.pi`: finite `ℓ²`-direct sum of compact form pairs.
-* `CompactFormPair.restrictScalars`: real restriction of a pair over `𝕜` to the underlying real
-  spaces via `IsScalarTower ℝ 𝕜`.
-* `CompactFormPair.ofFiniteDimensional`: the finite-dimensional pair with `j = id`.
+* {forward (full := TauCeti.CompactFormPair.shift)}`CompactFormPair.shift`: adding a real multiple
+  of the ambient inner product $`\alpha \langle j(u), j(v) \rangle_{\mathbb{k}}`.
+* {forward (full := TauCeti.CompactFormPair.mapLinearIsometryEquiv)}`CompactFormPair.mapLinearIsometryEquiv`:
+  transporting the ambient space along a linear isometric equivalence.
+* {forward (full := TauCeti.CompactFormPair.comapEquiv)}`CompactFormPair.comapEquiv`: changing the
+  form domain to an equivalent norm.
+* {forward (full := TauCeti.CompactFormPair.restrict)}`CompactFormPair.restrict`: restricting to a
+  submodule $`V_1 \le V` with ambient space $`\overline{\operatorname{map}(j, V_1)}`, the
+  topological closure of the image of $`V_1` under $`j`.
+* {forward (full := TauCeti.CompactFormPair.pi)}`CompactFormPair.pi`: finite $`\mathcal{l}^2`-direct
+  sum of compact form pairs.
+* {forward (full := TauCeti.CompactFormPair.restrictScalars)}`CompactFormPair.restrictScalars`: real
+  restriction of a pair over $`\mathbb{k}` to the underlying real spaces via
+  {forward_lean}`IsScalarTower ℝ 𝕜`.
+* {forward (full := TauCeti.CompactFormPair.ofFiniteDimensional)}`CompactFormPair.ofFiniteDimensional`:
+  the finite-dimensional pair with $`j = \operatorname{id}`.
 
 ## References
 
-* J. K. Hunter, *Notes on Partial Differential Equations*, Section 4.8.
-* V. Ivrii, *Partial Differential Equations*, Section 13.1.
+* J. K. Hunter, _Notes on Partial Differential Equations_, Section 4.8.
+* V. Ivrii, _Partial Differential Equations_, Section 13.1.
 -/
 
 public section
@@ -54,7 +64,7 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- The diagonal value `P.form u u` is real and equals `P.energy u`. -/
+/-- The diagonal value {lean}`P.form u u` is real and equals {lean}`P.energy u`. -/
 theorem form_self_eq_ofReal_energy (P : CompactFormPair 𝕜 V H) (u : V) :
     P.form u u = (P.energy u : 𝕜) := by
   rw [energy_def]
@@ -65,19 +75,19 @@ theorem re_form_symm (P : CompactFormPair 𝕜 V H) (u v : V) :
     RCLike.re (P.form u v) = RCLike.re (P.form v u) :=
   LinearMap.re_apply_comm_of_eq_star (a := P.form.toLinearMap₁₂) P.hermitian u v
 
-/-- Expansion of the quadratic energy on a sum `u + v`. -/
+/-- Expansion of the quadratic energy on a sum $`u + v`. -/
 theorem energy_add (P : CompactFormPair 𝕜 V H) (u v : V) :
     P.energy (u + v) = P.energy u + 2 * RCLike.re (P.form u v) + P.energy v := by
   simp only [energy_def]
   exact LinearMap.re_apply_add_self_of_eq_star (a := P.form.toLinearMap₁₂) P.hermitian u v
 
-/-- Expansion of the quadratic energy on a difference `u - v`. -/
+/-- Expansion of the quadratic energy on a difference $`u - v`. -/
 theorem energy_sub (P : CompactFormPair 𝕜 V H) (u v : V) :
     P.energy (u - v) = P.energy u - 2 * RCLike.re (P.form u v) + P.energy v := by
   simp only [energy_def]
   exact LinearMap.re_apply_sub_self_of_eq_star (a := P.form.toLinearMap₁₂) P.hermitian u v
 
-/-- Increment formula `q(u) - q(v) = q(u - v) + 2 Re a(v, u - v)`. -/
+/-- Increment formula $`q(u) - q(v) = q(u - v) + 2 \operatorname{Re} a(v, u - v)`. -/
 theorem energy_sub_energy (P : CompactFormPair 𝕜 V H) (u v : V) :
     P.energy u - P.energy v = P.energy (u - v) + 2 * RCLike.re (P.form v (u - v)) := by
   have h := P.form.quadraticEnergy_add 0 P.hermitian v (u - v)
@@ -85,7 +95,7 @@ theorem energy_sub_energy (P : CompactFormPair 𝕜 V H) (u v : V) :
     zero_apply, sub_zero, ← energy_def] at h
   linarith
 
-/-- Quadratic expansion along a real line `u + t • v`. -/
+/-- Quadratic expansion along a real line $`u + t \cdot v`. -/
 theorem energy_add_real_smul (P : CompactFormPair 𝕜 V H) (u v : V) (t : ℝ) :
     P.energy (u + (t : 𝕜) • v) =
       P.energy u + 2 * t * RCLike.re (P.form u v) + t ^ 2 * P.energy v := by
@@ -97,7 +107,7 @@ theorem energy_add_real_smul (P : CompactFormPair 𝕜 V H) (u v : V) (t : ℝ) 
   rw [RCLike.re_ofReal_mul, RCLike.norm_ofReal, sq_abs] at h
   linarith
 
-/-- The quadratic energy is bounded by `‖P.form‖ ‖u‖²`. -/
+/-- The quadratic energy is bounded by $`\|a\| \, \|u\|^2`. -/
 theorem abs_energy_le (P : CompactFormPair 𝕜 V H) (u : V) :
     |P.energy u| ≤ ‖P.form‖ * ‖u‖ ^ 2 := by
   rw [energy_def]
@@ -111,8 +121,8 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- Shift a compact form pair by a real multiple `α` of the ambient inner product:
-`a_α(u, v) = a(u, v) + α ⟪j u, j v⟫_𝕜`. -/
+/-- Shift a compact form pair by a real multiple {lean}`α` of the ambient inner product:
+$`a_\alpha(u, v) = a(u, v) + \alpha \langle j(u), j(v) \rangle_{\mathbb{k}}`. -/
 def shift (P : CompactFormPair 𝕜 V H) (α : ℝ) : CompactFormPair 𝕜 V H where
   inclusion := P.inclusion
   injective := P.injective
@@ -163,8 +173,8 @@ theorem exists_shift_coercive (P : CompactFormPair 𝕜 V H) :
     simpa only [energy_def, shift_form] using
       ContinuousLinearMap.mul_norm_sq_le_re_shiftedForm_self P.inclusion hα hbound⟩⟩
 
-/-- Over `ℝ`, shifting a compact form pair by any `α` above its lower-bound shift yields a
-Mathlib-coercive bilinear form. -/
+/-- Over $`\mathbb{R}`, shifting a compact form pair by any $`\alpha` above its lower-bound shift
+yields a Mathlib-coercive bilinear form. -/
 theorem exists_shift_isCoercive {V H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] (P : CompactFormPair ℝ V H) :
     ∃ ω₀ : ℝ, ∀ α : ℝ, ω₀ ≤ α → IsCoercive (P.shift α).form := by
@@ -189,7 +199,7 @@ variable {𝕜 V V' V'' H H' H'' : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H''] [InnerProductSpace 𝕜 H'']
 
 /-- Transport the ambient space of a compact form pair along a linear isometric equivalence
-`U : H ≃ₗᵢ[𝕜] H'`. -/
+{lean}`U : H ≃ₗᵢ[𝕜] H'`. -/
 def mapLinearIsometryEquiv (P : CompactFormPair 𝕜 V H) (U : H ≃ₗᵢ[𝕜] H') :
     CompactFormPair 𝕜 V H' where
   inclusion := U.toContinuousLinearEquiv.toContinuousLinearMap.comp P.inclusion
@@ -228,7 +238,7 @@ theorem mapLinearIsometryEquiv_trans (P : CompactFormPair 𝕜 V H)
       P.mapLinearIsometryEquiv (U.trans W) := by
   ext u <;> simp
 
-/-- Pull back a compact form pair along a continuous linear equivalence `e : V' ≃L[𝕜] V`
+/-- Pull back a compact form pair along a continuous linear equivalence {lean}`e : V' ≃L[𝕜] V`
 (change to an equivalent norm on the form domain). -/
 def comapEquiv (P : CompactFormPair 𝕜 V H) (e : V' ≃L[𝕜] V) :
     CompactFormPair 𝕜 V' H where
@@ -292,8 +302,9 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- Restrict a compact form pair to a submodule `V₁ ≤ V`, replacing the ambient space with the
-norm closure `(V₁.map P.inclusion.toLinearMap).topologicalClosure` so that density is preserved. -/
+/-- Restrict a compact form pair to a submodule $`V_1 \le V`, replacing the ambient space with the
+norm closure {lean}`(V₁.map P.inclusion.toLinearMap).topologicalClosure` so that density is
+preserved. -/
 def restrict (P : CompactFormPair 𝕜 V H) (V₁ : Submodule 𝕜 V) :
     CompactFormPair 𝕜 V₁ (V₁.map P.inclusion.toLinearMap).topologicalClosure :=
   let hmem : ∀ x ∈ V₁, P.inclusion x ∈ (V₁.map P.inclusion.toLinearMap).topologicalClosure :=
@@ -378,7 +389,7 @@ private theorem piForm_apply (P : ∀ i, CompactFormPair 𝕜 (V i) (H i))
   simp only [piForm, FunLike.coe_sum, Finset.sum_apply, ContinuousLinearMap.bilinearComp_apply,
     PiLp.proj_apply]
 
-/-- Finite `ℓ²`-direct sum of compact form pairs. -/
+/-- Finite $`\mathcal{l}^2`-direct sum of compact form pairs. -/
 def pi (P : ∀ i, CompactFormPair 𝕜 (V i) (H i)) :
     CompactFormPair 𝕜 (PiLp 2 V) (PiLp 2 H) where
   inclusion := piInclusion P
@@ -447,8 +458,8 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [InnerProductSpace ℝ V] [IsScalarTower ℝ 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [InnerProductSpace ℝ H] [IsScalarTower ℝ 𝕜 H]
 
-/-- View a compact form pair over `𝕜` as a real compact form pair on the same underlying spaces
-with real symmetric bilinear form `(u, v) ↦ Re (P.form u v)`. -/
+/-- View a compact form pair over {lean}`𝕜` as a real compact form pair on the same underlying
+spaces with real symmetric bilinear form $`(u, v) \mapsto \operatorname{Re}(a(u, v))`. -/
 def restrictScalars (P : CompactFormPair 𝕜 V H) : CompactFormPair ℝ V H where
   inclusion := P.inclusion.restrictScalars ℝ
   injective := by rw [ContinuousLinearMap.coe_restrictScalars']; exact P.injective
@@ -487,8 +498,9 @@ section FiniteDimensional
 variable {𝕜 H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [FiniteDimensional 𝕜 H]
 
-/-- Any bounded Hermitian form on a finite-dimensional inner-product space `H` forms a compact form
-pair with `inclusion = ContinuousLinearMap.id 𝕜 H`. -/
+/-- Any bounded Hermitian form on a finite-dimensional inner-product space {lean}`H` forms a compact
+form pair with {name (full := TauCeti.CompactFormPair.inclusion)}`inclusion` equal to
+{lean}`ContinuousLinearMap.id 𝕜 H`. -/
 def ofFiniteDimensional (a : H →L⋆[𝕜] H →L[𝕜] 𝕜) (ha : ∀ u v : H, a u v = star (a v u)) :
     CompactFormPair 𝕜 H H where
   inclusion := ContinuousLinearMap.id 𝕜 H

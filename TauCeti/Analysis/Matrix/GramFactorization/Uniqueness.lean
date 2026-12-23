@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Gram.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary equivalence of matrix Gram factors
@@ -16,26 +19,28 @@ nondegeneracy assumption is required: the unitary extends the isometry between t
 spans and need not be unique on their orthogonal complements.
 
 This identifies the ambiguity in a positive-semidefinite Gram factorization, including
-zero-padded factorizations. The proof uses `TauCeti.gram_eq_iff_exists_linearIsometryEquiv`
-and Mathlib's `LinearIsometryEquiv.toMatrix_mem_unitaryGroup` to pass from Gram rigidity
+zero-padded factorizations. The proof uses {name}`TauCeti.gram_eq_iff_exists_linearIsometryEquiv`
+and Mathlib's {name}`LinearIsometryEquiv.toMatrix_mem_unitaryGroup` to pass from Gram rigidity
 of column families to the matrix statement.
 
-The case of a single column is `TauCeti.exists_mem_unitaryGroup_mulVec_eq`: two vectors of the
-same length differ by a unitary matrix. In particular every vector `y` is the image of `√r e_k`
-for `r = ∑ i, ‖y i‖ ^ 2` and any basis vector `e_k`
-(`TauCeti.exists_mem_unitaryGroup_mulVec_single_eq`). The real counterpart, proved with
-Householder reflections, is `TauCeti.exists_mem_orthogonalGroup_mulVec_eq_smul_single`.
+The case of a single column is {forward}`TauCeti.exists_mem_unitaryGroup_mulVec_eq`: two vectors of
+the same length differ by a unitary matrix. In particular every vector $`y` is the image of
+$`\sqrt{r} e_k` for $`r = \sum_i \|y(i)\|^2` and any basis vector $`e_k`
+({forward}`TauCeti.exists_mem_unitaryGroup_mulVec_single_eq`). The real counterpart, proved with
+Householder reflections, is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Reflection")}`TauCeti.exists_mem_orthogonalGroup_mulVec_eq_smul_single`.
 
-For the matrix Gram-factorization interpretation, see Horn and Johnson, *Matrix Analysis*,
+For the matrix Gram-factorization interpretation, see Horn and Johnson, _Matrix Analysis_,
 2nd ed., §7.2.
 
 ## Provenance
 
-`TauCeti.exists_mem_unitaryGroup_mulVec_eq` is adapted from `New.exists_unitary_mulVec_eq` in
-`src/Lib/DiscreteSeries/Haar/TotalMass.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC), stated there for complex vectors and proved with a
-Witt-type extension theorem; here it is the one-column case of
-`TauCeti.conjTranspose_mul_self_eq_iff_exists_unitary_mul`.
+{forward}`TauCeti.exists_mem_unitaryGroup_mulVec_eq` is adapted from the source's lemma that two
+complex vectors of the same length differ by a unitary matrix in
+[src/Lib/DiscreteSeries/Haar/TotalMass.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Haar/TotalMass.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), stated
+there for complex vectors and proved with a Witt-type extension theorem; here it is the one-column
+case of {forward}`TauCeti.conjTranspose_mul_self_eq_iff_exists_unitary_mul`.
 -/
 
 public section
@@ -87,8 +92,8 @@ theorem exists_mem_unitaryGroup_mulVec_eq {x y : m → 𝕜}
   refine ⟨U, U.property, funext fun i ↦ ?_⟩
   simpa [Matrix.mul_apply, mulVec, dotProduct] using (congrFun₂ hU i ()).symm
 
-/-- Every vector `y` is the image under a unitary matrix of `√r e_k`, where `e_k` is any basis
-vector and `r = ∑ i, ‖y i‖ ^ 2` is the squared norm of `y`. -/
+/-- Every vector {lean}`y` is the image under a unitary matrix of $`\sqrt{r} e_k`, where $`e_k` is
+any basis vector and $`r = \sum_i \|y(i)\|^2` is the squared norm of {lean}`y`. -/
 theorem exists_mem_unitaryGroup_mulVec_single_eq (k : m) (y : m → 𝕜) :
     ∃ u ∈ unitaryGroup m 𝕜, u *ᵥ Pi.single k ((√(∑ i, ‖y i‖ ^ 2) : ℝ) : 𝕜) = y := by
   refine exists_mem_unitaryGroup_mulVec_eq ?_

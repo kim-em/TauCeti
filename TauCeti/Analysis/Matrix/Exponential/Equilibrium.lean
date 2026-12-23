@@ -10,26 +10,30 @@ import TauCeti.Algebra.Order.BigOperators.Sum.CommonLowerBound
 import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 import TauCeti.Topology.Order.Monotone.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence to equilibrium for a finite continuous-time Markov chain
 
-Let `Q` be an irreducible Q-matrix on a finite state space and let `π` be a row vector with
-`π ᵥ* Q = 0` and `∑ k, π k = 1`. As real time tends to infinity, each row of
-`P(t) = exp (t • Q)` tends entrywise to `π` (`Matrix.IsQMatrix.tendsto_exp_smul_apply`).
+Let $`Q` be an irreducible Q-matrix on a finite state space and let $`\pi` be a row vector with
+$`\pi Q = 0` and $`\sum_k \pi(k) = 1`. As real time tends to infinity, each row of
+$`P(t) = \exp (t \cdot Q)` tends entrywise to $`\pi`
+({forward}`Matrix.IsQMatrix.tendsto_exp_smul_apply`).
 
-Every `P(t)` fixes `π` (`Matrix.vecMul_exp_smul_eq_self_of_vecMul_eq_zero`). For `t ≥ 0`,
-the ℓ¹ distance from a row of `P(t)` to `π` is nonincreasing by `TauCeti.sum_abs_sum_mul_le`.
-Each column of `P(1)` has a strictly positive minimum by
-`Matrix.IsIrreducibleGenerator.exp_smul_apply_pos`. Using these minima as common lower bounds
-in the same estimate gives a contraction factor strictly less than one for each unit of time.
-The limit of the distance must therefore vanish.
+Every $`P(t)` fixes $`\pi` ({name}`Matrix.vecMul_exp_smul_eq_self_of_vecMul_eq_zero`). For
+$`t \ge 0`, the ℓ¹ distance from a row of $`P(t)` to $`\pi` is nonincreasing by
+{name}`TauCeti.sum_abs_sum_mul_le`. Each column of $`P(1)` has a strictly positive minimum by
+{name}`Matrix.IsIrreducibleGenerator.exp_smul_apply_pos`. Using these minima as common lower bounds
+in the same estimate gives a contraction factor strictly less than one for each unit of time. The
+limit of the distance must therefore vanish.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, second edition, 2017,
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, second edition, 2017,
   Theorem 20.1 and Remark 20.2, p. 282.
-* F. P. Kelly, *Reversibility and Stochastic Networks*, 1979, Section 1.1, p. 3.
+* F. P. Kelly, _Reversibility and Stochastic Networks_, 1979, Section 1.1, p. 3.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {Q : Matrix n n ℝ}
 
-/-- **Convergence to equilibrium.** For an irreducible Q-matrix `Q` and a stationary row vector
-`π` of sum one, the transition probability from `i` to `j` tends to `π j` as time tends to
-infinity. Neither aperiodicity nor a sign condition on `π` is required. -/
+/-- *Convergence to equilibrium.* For an irreducible Q-matrix {lean}`Q` and a stationary row vector
+{lean}`π` of sum one, the transition probability from {lean}`i` to {lean}`j` tends to {lean}`π j` as
+time tends to infinity. Neither aperiodicity nor a sign condition on {lean}`π` is required. -/
 theorem IsQMatrix.tendsto_exp_smul_apply (hQ : Q.IsQMatrix) (hirr : Q.IsIrreducibleGenerator)
     {π : n → ℝ} (hπ : ∑ k, π k = 1) (hπQ : π ᵥ* Q = 0) (i j : n) :
     Tendsto (fun t : ℝ ↦ exp (t • Q) i j) atTop (𝓝 (π j)) := by

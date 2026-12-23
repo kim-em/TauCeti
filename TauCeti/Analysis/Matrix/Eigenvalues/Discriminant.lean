@@ -9,18 +9,20 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Disc
 public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 
+set_option doc.verso true
+
 /-!
 # The discriminant of a Hermitian matrix
 
-The discriminant `Matrix.discr` of a Hermitian matrix, that is, the discriminant of its
-characteristic polynomial, is the product of the squared gaps of its ordered real eigenvalues.
-It is therefore nonzero exactly when the eigenvalues are distinct. Along linear coordinates on
-the self-adjoint matrices, the zero locus of the real polynomial that
-`Matrix.exists_eval_eq_linearMap_discr` gives for the real part is thus the set of matrices with
-a repeated eigenvalue.
+The discriminant {name}`Matrix.discr` of a Hermitian matrix, that is, the discriminant of its
+characteristic polynomial, is the product of the squared gaps of its ordered real eigenvalues. It is
+therefore nonzero exactly when the eigenvalues are distinct. Along linear coordinates on the
+self-adjoint matrices, the zero locus of the real polynomial that
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Discriminant")}`Matrix.exists_eval_eq_linearMap_discr`
+gives for the real part is thus the set of matrices with a repeated eigenvalue.
 
 The discriminant argument is the one used in Anderson, Guionnet and Zeitouni,
-*An Introduction to Random Matrices* (2010), proof of Theorem 2.5.2.
+_An Introduction to Random Matrices_ (2010), proof of Theorem 2.5.2.
 -/
 
 public section

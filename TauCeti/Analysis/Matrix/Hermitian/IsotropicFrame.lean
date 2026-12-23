@@ -7,27 +7,33 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short duals for a Euclidean-orthogonal isotropic frame
 
-Let the matrix `J` of a Hermitian form in Euclidean coordinates satisfy `J² = 1`.
-For mutually Euclidean-orthogonal nonzero columns `Vᵢ` spanning a totally isotropic space,
-the columns `JVᵢ / ‖Vᵢ‖²` are isotropic duals of lengths exactly `‖Vᵢ‖⁻¹`
-(`Matrix.IsHermitian.exists_isotropic_dual_with_norm_eq_inv`). They are also orthogonal for the
-Hermitian form to any extra columns that are Euclidean-orthogonal to `V`. In the split unitary
-group this keeps the negative middle vector of the Gram–Schmidt frame while it replaces the
-original duals by short ones.
+Let the matrix $`J` of a Hermitian form in Euclidean coordinates satisfy $`J^2 = 1`. For mutually
+Euclidean-orthogonal nonzero columns $`V_i` spanning a totally isotropic space, the columns
+$`J V_i / \|V_i\|^2` are isotropic duals of lengths exactly $`\|V_i\|^{-1}`
+({forward}`Matrix.IsHermitian.exists_isotropic_dual_with_norm_eq_inv`). They are also orthogonal for
+the Hermitian form to any extra columns that are Euclidean-orthogonal to $`V`. In the split unitary
+group this keeps the negative middle vector of the Gram–Schmidt frame while it replaces the original
+duals by short ones.
 
-The proof goes through the Gram matrix `Vᴴ * V`. Its entries are the Euclidean inner products of
-the columns (`Matrix.inner_toLp_col_col`), its diagonal entries are the squared column lengths
-(`Matrix.conjTranspose_mul_self_apply_self`), and it is diagonal for orthogonal columns
-(`Matrix.conjTranspose_mul_self_eq_diagonal_of_pairwise_inner_eq_zero`).
+The proof goes through the Gram matrix $`V^{\mathsf{H}} V`. Its entries are the Euclidean inner
+products of the columns ({forward}`Matrix.inner_toLp_col_col`), its diagonal entries are the squared
+column lengths ({forward}`Matrix.conjTranspose_mul_self_apply_self`), and it is diagonal for
+orthogonal columns ({forward}`Matrix.conjTranspose_mul_self_eq_diagonal_of_pairwise_inner_eq_zero`).
 
-The choice of dual columns follows `New.besselLength_le_of_norm_orthoFrame` in
-`grh/src/New/Spanning/Bessel/Basic.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-(revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), as adapted in
-TauCetiProject/TauCeti#50785 by sqrt-of-2.
+The choice of dual columns follows the source's lemma on Bessel lengths of normalized orthogonal
+frames in [grh/src/New/Spanning/Bessel/Basic.lean][Basic] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), as adapted in TauCetiProject/TauCeti#50785 by sqrt-of-2.
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -39,15 +45,16 @@ namespace Matrix
 
 variable {𝕜 m n p : Type*} [RCLike 𝕜] [Fintype m]
 
-/-- The Euclidean inner product of column `i` of `A` with column `j` of `B` is the entry
-`(Aᴴ * B) i j`. This is Mathlib's `Matrix.inner_matrix_col_col`, which is stated for the
-transpose rows `Aᵀ i`, written for the columns `A.col i`; the two agree by definition of
-`Matrix.col`. -/
+/-- The Euclidean inner product of column {lean}`i` of {lean}`A` with column {lean}`j` of {lean}`B`
+is the entry {lean}`(Aᴴ * B) i j`. This is Mathlib's
+{name (scope := "Mathlib.Analysis.InnerProductSpace.PiL2")}`Matrix.inner_matrix_col_col`, which is
+stated for the transpose rows {lean}`Aᵀ i`, written for the columns {lean}`A.col i`; the two agree
+by definition of {name}`Matrix.col`. -/
 theorem inner_toLp_col_col {n' : Type*} (A : Matrix m n' 𝕜) (B : Matrix m n 𝕜) (i : n')
     (j : n) : ⟪toLp 2 (A.col i), toLp 2 (B.col j)⟫_𝕜 = (Aᴴ * B) i j :=
   inner_matrix_col_col A B i j
 
-/-- A diagonal entry of the Gram matrix `Aᴴ * A` is the squared Euclidean length of the
+/-- A diagonal entry of the Gram matrix {lean}`Aᴴ * A` is the squared Euclidean length of the
 corresponding column. -/
 theorem conjTranspose_mul_self_apply_self (A : Matrix m n 𝕜) (i : n) :
     (Aᴴ * A) i i = (‖toLp 2 (A.col i)‖ : 𝕜) ^ 2 := by
@@ -65,8 +72,9 @@ theorem conjTranspose_mul_self_eq_diagonal_of_pairwise_inner_eq_zero [DecidableE
   · rw [diagonal_apply_ne _ hij, ← inner_toLp_col_col, h hij]
 
 /-- A Euclidean-orthogonal nonzero isotropic frame for a Hermitian involution has isotropic
-Hermitian duals whose Euclidean lengths are the reciprocals of the frame lengths. The duals
-are Hermitian-orthogonal to any auxiliary columns `Z` that are Euclidean-orthogonal to `V`. -/
+Hermitian duals whose Euclidean lengths are the reciprocals of the frame lengths. The duals are
+Hermitian-orthogonal to any auxiliary columns {lean}`Z` that are Euclidean-orthogonal to {lean}`V`.
+-/
 theorem IsHermitian.exists_isotropic_dual_with_norm_eq_inv [DecidableEq m] [DecidableEq n]
     {J : Matrix m m 𝕜} (hJ : J.IsHermitian) (hJ₂ : J * J = 1)
     (V : Matrix m n 𝕜) (Z : Matrix m p 𝕜)

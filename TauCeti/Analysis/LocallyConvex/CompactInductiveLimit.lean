@@ -11,112 +11,146 @@ import Mathlib.Analysis.LocallyConvex.StrongTopology
 import TauCeti.Analysis.LocallyConvex.Bounded
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp
 import TauCeti.Topology.Algebra.Module.Spaces.StrongDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inductive limits of normed spaces with compact bonding maps
 
-Let `B₀ → B₁ → B₂ → ⋯` be a sequence of normed spaces with continuous linear bonding maps
-`T j : B j → B (j + 1)`, and let `L` be a topological vector space with compatible continuous
-linear maps `ι j : B j → L`, `ι (j + 1) ∘ T j = ι j`. We say that `L` is the inductive limit of
-the spectrum when every `ι j` is injective, every vector of `L` lies in the range of some `ι j`,
-and a linear functional on `L` is continuous as soon as its composites with all `ι j` are
-continuous. The last condition holds for the final locally convex topology of the maps `ι j`, by
-`TauCeti.FinalLocallyConvexTopology.continuous_iff_continuous_comp`.
+Let $`B_0 \to B_1 \to B_2 \to \cdots` be a sequence of normed spaces with continuous linear bonding
+maps $`T j : B j \to B (j + 1)`, and let $`L` be a topological vector space with compatible
+continuous linear maps $`\iota j : B j \to L`, $`\iota (j + 1) \circ T j = \iota j`. We say that
+$`L` is the inductive limit of the spectrum when every $`\iota j` is injective, every vector of $`L`
+lies in the range of some $`\iota j`, and a linear functional on $`L` is continuous as soon as its
+composites with all $`\iota j` are continuous. The last condition holds for the final locally convex
+topology of the maps $`\iota j`, by
+{name}`TauCeti.FinalLocallyConvexTopology.continuous_iff_continuous_comp`.
 
-Precomposition with the maps `ι j` sends a continuous functional on `L` to a point of the
-projective limit `TauCeti.dualProjectiveLimit T` (`TauCeti.dualProjectiveLimit.precomp`), and for
-an inductive limit it is bijective (`TauCeti.dualProjectiveLimit.precomp_injective`,
-`TauCeti.dualProjectiveLimit.precomp_surjective`).
+Precomposition with the maps $`\iota j` sends a continuous functional on $`L` to a point of the
+projective limit {name}`TauCeti.dualProjectiveLimit` $`T`
+({name}`TauCeti.dualProjectiveLimit.precomp`), and for an inductive limit it is bijective
+({name}`TauCeti.dualProjectiveLimit.precomp_injective`,
+{name}`TauCeti.dualProjectiveLimit.precomp_surjective`).
 
 When the bonding maps are weakly compact, in particular when they are compact, and continuous
-functionals separate the points of `L`, the inductive limit is **regular**: a subset of `L` is
-bounded exactly when it is the image of a bounded subset of a single space `B j`
-(`TauCeti.isVonNBounded_iff_exists_subset_image_closedBall`). Indeed, evaluations at the points
-of a bounded subset of `L` form a pointwise bounded family of functionals on the Fréchet space
-`lim_j B j′`, and such a family consists of evaluations at a bounded subset of one space `B j`
-(`TauCeti.dualProjectiveLimit.exists_forall_exists_norm_le_eval_eq`). Consequently the strong
-topology on the dual of `L`, the topology of uniform convergence on bounded subsets, is the
+functionals separate the points of $`L`, the inductive limit is *regular*: a subset of $`L` is
+bounded exactly when it is the image of a bounded subset of a single space $`B j`
+({forward}`TauCeti.isVonNBounded_iff_exists_subset_image_closedBall`). Indeed, evaluations at the
+points of a bounded subset of $`L` form a pointwise bounded family of functionals on the Fréchet
+space $`\lim_j B j'`, and such a family consists of evaluations at a bounded subset of one space
+$`B j` ({name}`TauCeti.dualProjectiveLimit.exists_forall_exists_norm_le_eval_eq`). Consequently the
+strong topology on the dual of $`L`, the topology of uniform convergence on bounded subsets, is the
 projective-limit topology, and precomposition is an isomorphism of topological vector spaces
-`L′_b ≃ lim_j B j′` (`TauCeti.dualProjectiveLimit.strongDualEquiv`).
+$`L'_b \simeq \lim_j B j'` ({forward}`TauCeti.dualProjectiveLimit.strongDualEquiv`).
 
-In the dual direction, gluing the continuous stage evaluations `B j →L[𝕜] (lim_k B k′)′_b` yields
-`TauCeti.dualProjectiveLimit.evalInductive`. Over a nontrivially normed `ℝ`-algebra `𝕜`, forward
-continuity of `evalInductive` holds whenever the topology of `L` is at least as fine as the final
-locally convex topology of the maps `ι j`
-(`TauCeti.dualProjectiveLimit.continuous_evalInductive_of_le_finalLocallyConvexTopology`), and over
-any nontrivially normed field whenever `L` is a topological additive group and every `𝕜`-seminorm
-on `L` whose composites with all `ι j` are continuous is itself continuous
-(`TauCeti.dualProjectiveLimit.continuous_evalInductive_of_continuous_comp_seminorm`). Over `ℝ` or
-`ℂ`, an explicit polar and bipolar comparison relates `evalInductive` to the topology of `L`: for
-any `0`-neighborhood `U` in `L`, the image under `precomp ι hι` of `StrongDual.polar 𝕜 U` is von
-Neumann bounded in `dualProjectiveLimit T`
-(`TauCeti.dualProjectiveLimit.isVonNBounded_image_precomp_polar`), coincides with the evaluation
-polar when `L` has the final functional-continuity property
-(`TauCeti.dualProjectiveLimit.image_precomp_polar_eq`), and pulls back under `evalInductive` via
-its polar to `_root_.closure U` when `U` is nonempty and absolutely convex
-(`TauCeti.dualProjectiveLimit.preimage_polar_image_precomp_polar_eq_closure`). Inverse continuity
-of `evalInductive` at `0` (`TauCeti.dualProjectiveLimit.comap_evalInductive_le_nhds_zero`) and its
-inducing property when continuous
-(`TauCeti.dualProjectiveLimit.isInducing_evalInductive_of_continuous`) follow from the general
-strong-dual evaluation criterion in `TauCeti.Analysis.LocallyConvex.DoubleDual`. Continuity of
-`evalInductive` in fact forces the topology of `L` to equal that final locally convex topology
-(`TauCeti.dualProjectiveLimit.finalLocallyConvexTopology_eq_of_continuous_evalInductive`).
-Conversely, when `L` carries a topology equal to `finalLocallyConvexTopology` via `ht`,
-`continuous_evalInductive_of_le_finalLocallyConvexTopology` (`ht.ge`) supplies
-`evalInductive`-continuity directly (and
-`continuous_of_continuous_evalInductive_of_continuous_comp` then supplies functional continuity for
-`strongDualEquiv`).
-When the bonding maps are weakly compact over `ℝ` or `ℂ` and `evalInductive` is continuous
-(equivalently, `L` carries the final locally convex topology), if `L` is a locally convex uniform
+In the dual direction, gluing the continuous stage evaluations (continuous $`\mathbb{k}`-linear maps
+from $`B j` to $`(\lim_k B k')'_b`) yields {name}`TauCeti.dualProjectiveLimit.evalInductive`. Over a
+nontrivially normed $`\mathbb{R}`-algebra $`\mathbb{k}`, forward continuity of
+{name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` holds whenever the
+topology of $`L` is at least as fine as the final locally convex topology of the maps $`\iota j`
+({forward}`TauCeti.dualProjectiveLimit.continuous_evalInductive_of_le_finalLocallyConvexTopology`),
+and over any nontrivially normed field whenever $`L` is a topological additive group and every
+$`\mathbb{k}`-seminorm on $`L` whose composites with all $`\iota j` are continuous is itself
+continuous
+({forward}`TauCeti.dualProjectiveLimit.continuous_evalInductive_of_continuous_comp_seminorm`). Over
+$`\mathbb{R}` or $`\mathbb{C}`, an explicit polar and bipolar comparison relates
+{name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` to the topology of $`L`:
+for any $`0`-neighborhood $`U` in $`L`, the image under
+{name (full := TauCeti.dualProjectiveLimit.precomp)}`precomp` (applied to ι and hι) of
+the polar {name}`StrongDual.polar` of $`U`
+is von Neumann bounded in $`\operatorname{dualProjectiveLimit}(T)`
+({forward}`TauCeti.dualProjectiveLimit.isVonNBounded_image_precomp_polar`), coincides with the
+evaluation polar when $`L` has the final functional-continuity property
+({forward}`TauCeti.dualProjectiveLimit.image_precomp_polar_eq`), and pulls back under
+{name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` via its polar to
+{name}`_root_.closure` of $`U` when $`U` is nonempty and absolutely convex
+({forward}`TauCeti.dualProjectiveLimit.preimage_polar_image_precomp_polar_eq_closure`). Inverse
+continuity of {name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` at $`0`
+({forward}`TauCeti.dualProjectiveLimit.comap_evalInductive_le_nhds_zero`) and its inducing property
+when continuous ({forward}`TauCeti.dualProjectiveLimit.isInducing_evalInductive_of_continuous`)
+follow from the general strong-dual evaluation criterion in
+{module}`TauCeti.Analysis.LocallyConvex.DoubleDual`. Continuity of
+{name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` in fact forces the
+topology of $`L` to equal that final locally convex topology
+({forward}`TauCeti.dualProjectiveLimit.finalLocallyConvexTopology_eq_of_continuous_evalInductive`).
+Conversely, when $`L` carries a topology equal to
+{name (full := TauCeti.finalLocallyConvexTopology)}`finalLocallyConvexTopology` via an equality
+hypothesis,
+{forward (full := TauCeti.dualProjectiveLimit.continuous_evalInductive_of_le_finalLocallyConvexTopology)}`continuous_evalInductive_of_le_finalLocallyConvexTopology`
+(applied to the inequality given by that equality hypothesis) supplies
+{name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive`-continuity directly (and
+{forward (full := TauCeti.dualProjectiveLimit.continuous_of_continuous_evalInductive_of_continuous_comp)}`continuous_of_continuous_evalInductive_of_continuous_comp`
+then supplies functional continuity for
+{forward (full := TauCeti.dualProjectiveLimit.strongDualEquiv)}`strongDualEquiv`). When the bonding
+maps are weakly compact over $`\mathbb{R}` or $`\mathbb{C}` and
+{name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` is continuous
+(equivalently, $`L` carries the final locally convex topology), if $`L` is a locally convex uniform
 additive group then it is complete for its additive uniformity by transporting completeness from the
-strong dual of the Fréchet space `dualProjectiveLimit T` along the surjective uniformly inducing map
-`evalInductive` (`TauCeti.dualProjectiveLimit.completeSpace_of_continuous_evalInductive`), and when
-`L` is a `T₁` locally convex space, `evalInductive` upgrades to the topological linear isomorphism
-`L ≃L[𝕜] StrongDual 𝕜 (dualProjectiveLimit T)` (`TauCeti.dualProjectiveLimit.evalEquiv`).
+strong dual of the Fréchet space $`\operatorname{dualProjectiveLimit}(T)` along the surjective
+uniformly inducing map {name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive`
+({forward}`TauCeti.dualProjectiveLimit.completeSpace_of_continuous_evalInductive`), and when $`L` is
+a $`T_1` locally convex space,
+{name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` upgrades to the
+topological linear isomorphism from $`L` onto the strong dual of
+$`\operatorname{dualProjectiveLimit}(T)` ({forward}`TauCeti.dualProjectiveLimit.evalEquiv`).
 
-Finally, still when `L` is a `T₁` locally convex space over `ℝ` or `ℂ`, the bonding maps are weakly
-compact, and `evalInductive` is continuous, composing `evalEquiv` with
-`(strongDualEquiv …).symm.arrowCongr (.refl 𝕜 𝕜)` constructs the canonical strong-bidual isomorphism
-`L ≃L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 L)` (`TauCeti.dualProjectiveLimit.inductiveBidualEquiv`),
-which agrees pointwise with canonical evaluation
-(`TauCeti.dualProjectiveLimit.inductiveBidualEquiv_apply_apply`), intertwines continuous linear
-maps between such limits with their double strong transposes
-(`TauCeti.dualProjectiveLimit.precomp_precomp_comp_inductiveBidualEquiv`), and matches
-`strongDualEquiv` followed by `bidualEquiv` with `(evalEquiv …).arrowCongr (.refl 𝕜 𝕜)`
-(`TauCeti.dualProjectiveLimit.strongDualEquiv_trans_bidualEquiv`).
+Finally, still when $`L` is a $`T_1` locally convex space over $`\mathbb{R}` or $`\mathbb{C}`, the
+bonding maps are weakly compact, and
+{name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` is continuous, composing
+{forward (full := TauCeti.dualProjectiveLimit.evalEquiv)}`evalEquiv` with
+{name}`ContinuousLinearEquiv.arrowCongr` applied to the inverse ({name}`ContinuousLinearEquiv.symm`)
+of {forward}`TauCeti.dualProjectiveLimit.strongDualEquiv` and the identity
+{name}`ContinuousLinearEquiv.refl` of 𝕜 constructs the canonical strong-bidual isomorphism from $`L`
+onto its strong bidual, the strong dual of the strong dual of $`L`
+({forward}`TauCeti.dualProjectiveLimit.inductiveBidualEquiv`), which agrees pointwise with canonical
+evaluation ({forward}`TauCeti.dualProjectiveLimit.inductiveBidualEquiv_apply_apply`), intertwines
+continuous linear maps between such limits with their double strong transposes
+({forward}`TauCeti.dualProjectiveLimit.precomp_precomp_comp_inductiveBidualEquiv`), and matches
+{forward (full := TauCeti.dualProjectiveLimit.strongDualEquiv)}`strongDualEquiv` followed by
+{name (full := TauCeti.dualProjectiveLimit.bidualEquiv)}`bidualEquiv` with
+{name}`ContinuousLinearEquiv.arrowCongr` applied to {forward}`TauCeti.dualProjectiveLimit.evalEquiv`
+and the identity {name}`ContinuousLinearEquiv.refl` of 𝕜
+({forward}`TauCeti.dualProjectiveLimit.strongDualEquiv_trans_bidualEquiv`).
 
-A typical example is the space of holomorphic germs along a compact subset of `ℂⁿ`, the inductive
-limit of the Banach spaces of bounded holomorphic functions on a shrinking sequence of
+A typical example is the space of holomorphic germs along a compact subset of $`\mathbb{C}^n`, the
+inductive limit of the Banach spaces of bounded holomorphic functions on a shrinking sequence of
 neighbourhoods, whose restriction maps are compact by Montel's theorem.
 
 ## Main declarations
 
-* `TauCeti.isVonNBounded_iff_exists_subset_image_closedBall`: regularity of the inductive limit.
-* `TauCeti.dualProjectiveLimit.strongDualEquiv`: the strong dual of the inductive limit is the
-  projective limit of the dual spaces.
-* `TauCeti.dualProjectiveLimit.preimage_polar_image_precomp_polar_eq_closure`: explicit polar and
-  bipolar comparison for `evalInductive`.
-* `TauCeti.dualProjectiveLimit.comap_evalInductive_le_nhds_zero`: inverse continuity of
-  `evalInductive` at `0`.
-* `TauCeti.dualProjectiveLimit.continuous_evalInductive_of_le_finalLocallyConvexTopology`,
-  `TauCeti.dualProjectiveLimit.continuous_evalInductive_of_continuous_comp_seminorm`,
-  `TauCeti.dualProjectiveLimit.finalLocallyConvexTopology_eq_of_continuous_evalInductive`:
+* {forward}`TauCeti.isVonNBounded_iff_exists_subset_image_closedBall`: regularity of the inductive
+  limit.
+* {forward}`TauCeti.dualProjectiveLimit.strongDualEquiv`: the strong dual of the inductive limit is
+  the projective limit of the dual spaces.
+* {forward}`TauCeti.dualProjectiveLimit.preimage_polar_image_precomp_polar_eq_closure`: explicit
+  polar and bipolar comparison for
+  {name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive`.
+* {forward}`TauCeti.dualProjectiveLimit.comap_evalInductive_le_nhds_zero`: inverse continuity of
+  {name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` at $`0`.
+* {forward}`TauCeti.dualProjectiveLimit.continuous_evalInductive_of_le_finalLocallyConvexTopology`,
+  {forward}`TauCeti.dualProjectiveLimit.continuous_evalInductive_of_continuous_comp_seminorm`,
+  {forward}`TauCeti.dualProjectiveLimit.finalLocallyConvexTopology_eq_of_continuous_evalInductive`:
   forward continuity and final-topology characterization.
-* `TauCeti.dualProjectiveLimit.evalEquiv`: topological linear isomorphism
-  `L ≃L[𝕜] StrongDual 𝕜 (dualProjectiveLimit T)` over `ℝ` or `ℂ` when `L` is `T₁` locally convex,
-  the bonding maps are weakly compact, and `evalInductive` is continuous.
-* `TauCeti.dualProjectiveLimit.completeSpace_of_continuous_evalInductive`: completeness of a
-  locally convex uniform additive group `L` over `ℝ` or `ℂ` (with `IsUniformAddGroup L`) when the
-  bonding maps are weakly compact and `evalInductive` is continuous.
-* `TauCeti.dualProjectiveLimit.inductiveBidualEquiv`: canonical strong-bidual isomorphism
-  `L ≃L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 L)` over `ℝ` or `ℂ` when `L` is `T₁` locally convex, the
-  bonding maps are weakly compact, and `evalInductive` is continuous, and its naturality.
+* {forward}`TauCeti.dualProjectiveLimit.evalEquiv`: topological linear isomorphism from $`L` onto
+  the strong dual of $`\operatorname{dualProjectiveLimit}(T)` over $`\mathbb{R}` or $`\mathbb{C}`
+  when $`L` is $`T_1` locally convex, the bonding maps are weakly compact, and
+  {name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` is continuous.
+* {forward}`TauCeti.dualProjectiveLimit.completeSpace_of_continuous_evalInductive`: completeness of
+  a locally convex uniform additive group $`L` over $`\mathbb{R}` or $`\mathbb{C}` (with an instance
+  {name}`IsUniformAddGroup` on $`L`) when the bonding maps are weakly compact and
+  {name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` is continuous.
+* {forward}`TauCeti.dualProjectiveLimit.inductiveBidualEquiv`: canonical strong-bidual isomorphism
+  from $`L` onto its strong bidual, the strong dual of the strong dual of $`L` over $`\mathbb{R}` or
+  $`\mathbb{C}` when $`L` is $`T_1` locally convex, the bonding maps are weakly compact, and
+  {name (full := TauCeti.dualProjectiveLimit.evalInductive)}`evalInductive` is continuous, and its
+  naturality.
 
 ## References
 
 * H. Komatsu, *Projective and injective limits of weakly compact sequences of locally convex
   spaces*, J. Math. Soc. Japan 19 (1967), 366–383.
-* H. H. Schaefer, *Topological Vector Spaces*, Chapter IV, §5.
+* H. H. Schaefer, _Topological Vector Spaces_, Chapter IV, §5.
 -/
 
 public section
@@ -138,10 +172,10 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : ℕ → Type*}
 
 open dualProjectiveLimit
 
-/-- **Regularity of compact inductive limits.** Let `L` be the inductive limit of a sequence of
-normed spaces `B j` with weakly compact bonding maps, in particular with compact bonding maps, and
-suppose that continuous functionals separate the points of `L`. Then a subset of `L` is bounded
-if and only if it lies in the image of a ball of a single space `B j`. -/
+/-- *Regularity of compact inductive limits.* Let {lean}`L` be the inductive limit of a sequence of
+normed spaces $`B j` with weakly compact bonding maps, in particular with compact bonding maps, and
+suppose that continuous functionals separate the points of {lean}`L`. Then a subset of {lean}`L` is
+bounded if and only if it lies in the image of a ball of a single space $`B j`. -/
 theorem isVonNBounded_iff_exists_subset_image_closedBall [SeparatingDual 𝕜 L]
     (hT : ∀ n, (T n).IsWeaklyCompact) (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x)
@@ -174,8 +208,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : ℕ → Type*}
   {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L]
   {ι : ∀ n, B n →L[𝕜] L}
 
-/-- Inverse continuity of precomposition: by regularity, a bounded subset of `L` lies in the image
-of a ball of some `B j`, on which a functional is controlled by its `j`-th coordinate norm. -/
+/-- Inverse continuity of precomposition: by regularity, a bounded subset of {lean}`L` lies in the
+image of a ball of some $`B j`, on which a functional is controlled by its $`j`-th coordinate norm.
+-/
 private theorem continuous_symm_precomp [SeparatingDual 𝕜 L] (hT : ∀ n, (T n).IsWeaklyCompact)
     (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n) (hinj : ∀ n, Function.Injective (ι n))
     (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x)
@@ -208,11 +243,11 @@ private theorem continuous_symm_precomp [SeparatingDual 𝕜 L] (hT : ∀ n, (T 
             zero_le_one))) (norm_nonneg _))
     _ < ε := hf
 
-/-- **The strong dual of a compact inductive limit.** Let `L` be the inductive limit of a sequence
-of normed spaces `B j` with weakly compact bonding maps, in particular with compact bonding maps,
-and suppose that continuous functionals separate the points of `L`. Then precomposition with the
-maps `ι j` is an isomorphism of topological vector spaces from the strong dual `L′_b` onto the
-projective limit `lim_j B j′` of the dual Banach spaces. -/
+/-- *The strong dual of a compact inductive limit.* Let {lean}`L` be the inductive limit of a
+sequence of normed spaces $`B j` with weakly compact bonding maps, in particular with compact
+bonding maps, and suppose that continuous functionals separate the points of {lean}`L`. Then
+precomposition with the maps $`\iota j` is an isomorphism of topological vector spaces from the
+strong dual $`L'_b` onto the projective limit $`\lim_j B j'` of the dual Banach spaces. -/
 def strongDualEquiv [SeparatingDual 𝕜 L] (hT : ∀ n, (T n).IsWeaklyCompact)
     (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n) (hinj : ∀ n, Function.Injective (ι n))
     (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x)
@@ -240,8 +275,8 @@ theorem strongDualEquiv_symm_precomp (φ : StrongDual 𝕜 L) :
     (strongDualEquiv hT hι hinj hcover hfinal).symm (precomp ι hι φ) = φ := by
   rw [← coe_strongDualEquiv hT hι hinj hcover hfinal, ContinuousLinearEquiv.symm_apply_apply]
 
-/-- The functional on `L` corresponding to a compatible family `f` takes the value `f j z` at
-`ι j z`. -/
+/-- The functional on {lean}`L` corresponding to a compatible family {lean}`f` takes the value
+$`f(j)(z)` at $`\iota j z`. -/
 @[simp]
 theorem strongDualEquiv_symm_apply_apply (f : dualProjectiveLimit T) {n : ℕ} (z : B n) :
     (strongDualEquiv hT hι hinj hcover hfinal).symm f (ι n z) =
@@ -249,8 +284,8 @@ theorem strongDualEquiv_symm_apply_apply (f : dualProjectiveLimit T) {n : ℕ} (
   conv_rhs => rw [← (strongDualEquiv hT hι hinj hcover hfinal).apply_symm_apply f]
   rw [coe_strongDualEquiv, precomp_apply, coe_comp, Function.comp_apply]
 
-/-- Evaluating the functional `(strongDualEquiv …).symm f` at any `x : L` agrees with pairing
-`evalInductive … x` against `f`. -/
+/-- Evaluating the functional {lean}`(strongDualEquiv hT hι hinj hcover hfinal).symm f` at any
+$`x : L` agrees with pairing {lean}`evalInductive hι hinj hcover x` against {lean}`f`. -/
 theorem strongDualEquiv_symm_apply_eq_evalInductive (f : dualProjectiveLimit T) (x : L) :
     (strongDualEquiv hT hι hinj hcover hfinal).symm f x =
       evalInductive hι hinj hcover x f := by
@@ -271,16 +306,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {B : ℕ → Type*}
   {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L]
   {ι : ∀ n, B n →L[𝕜] L}
 
-/-- For any `0`-neighborhood `U` in `L`, the image in `dualProjectiveLimit T` of its strong polar
-`StrongDual.polar 𝕜 U` under `precomp ι hι` is von Neumann bounded. -/
+/-- For any $`0`-neighborhood {lean}`U` in {lean}`L`, the image in {lean}`dualProjectiveLimit T` of
+its strong polar {lean}`StrongDual.polar 𝕜 U` under {lean}`precomp ι hι` is von Neumann bounded. -/
 theorem isVonNBounded_image_precomp_polar
     (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n) {U : Set L} (hU : U ∈ 𝓝 (0 : L)) :
     Bornology.IsVonNBounded 𝕜 (precomp ι hι '' StrongDual.polar 𝕜 U) :=
   (StrongDual.isVonNBounded_polar hU).image (precomp ι hι)
 
-/-- Under the final functional-continuity property on `L`, the image under `precomp ι hι` of the
-strong polar of `U ⊆ L` coincides with the polar of `evalInductive hι hinj hcover '' U` in
-`dualProjectiveLimit T`. -/
+/-- Under the final functional-continuity property on {lean}`L`, the image under
+{lean}`precomp ι hι` of the strong polar of $`U \subseteq L` coincides with the polar of
+{lean}`evalInductive hι hinj hcover '' U` in {lean}`dualProjectiveLimit T`. -/
 theorem image_precomp_polar_eq (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x)
     (hfinal : ∀ ψ : L →ₗ[𝕜] 𝕜, (∀ n, Continuous (ψ ∘ ι n)) → Continuous ψ) (U : Set L) :
@@ -297,8 +332,9 @@ theorem image_precomp_polar_eq (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     refine ⟨φ, fun x hx ↦ ?_, rfl⟩
     simpa using hf hx
 
-/-- Pulling back the polar in `StrongDual 𝕜 (dualProjectiveLimit T)` of
-`precomp ι hι '' StrongDual.polar 𝕜 U` along `evalInductive` recovers the bipolar of `U` in `L`. -/
+/-- Pulling back the polar in {lean}`StrongDual 𝕜 (dualProjectiveLimit T)` of
+{lean}`precomp ι hι '' StrongDual.polar 𝕜 U` along {name}`evalInductive` recovers the bipolar of
+{lean}`U` in {lean}`L`. -/
 theorem preimage_polar_image_precomp_polar (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x) (U : Set L) :
     evalInductive hι hinj hcover ⁻¹' StrongDual.polar 𝕜 (precomp ι hι '' StrongDual.polar 𝕜 U) =
@@ -316,9 +352,10 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : ℕ → Type*}
   {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L]
   {ι : ∀ n, B n →L[𝕜] L}
 
-/-- **Explicit bipolar comparison for `evalInductive`.** For a nonempty absolutely convex subset
-`U` of a locally convex space `L` over `ℝ` or `ℂ`, pulling back the strong polar of
-`precomp ι hι '' StrongDual.polar 𝕜 U` along `evalInductive` gives `_root_.closure U`. -/
+/-- *Explicit bipolar comparison for {name}`evalInductive`.* For a nonempty absolutely convex subset
+{lean}`U` of a locally convex space {lean}`L` over $`\mathbb{R}` or $`\mathbb{C}`, pulling back the
+strong polar of {lean}`precomp ι hι '' StrongDual.polar 𝕜 U` along {name}`evalInductive` gives
+{lean}`_root_.closure U`. -/
 theorem preimage_polar_image_precomp_polar_eq_closure
     [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L]
     [LocallyConvexSpace ℝ L]
@@ -343,9 +380,10 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : ℕ → Type*}
   {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L]
   {ι : ∀ n, B n →L[𝕜] L}
 
-/-- **Inverse continuity of `evalInductive` at `0`.** In any locally convex space `L` over `ℝ` or
-`ℂ` with compatible injective covering continuous linear maps `ι n : B n →L[𝕜] L`, the pullback of
-`𝓝 0` along `evalInductive` is finer than or equal to `𝓝 (0 : L)`. -/
+/-- *Inverse continuity of {name}`evalInductive` at $`0`.* In any locally convex space {lean}`L`
+over $`\mathbb{R}` or $`\mathbb{C}` with compatible injective covering continuous linear maps
+{lean}`(ι : ∀ n, B n →L[𝕜] L)`, the pullback of {lean}`𝓝 0` along {name}`evalInductive` is finer
+than or equal to {lean}`𝓝 (0 : L)`. -/
 theorem comap_evalInductive_le_nhds_zero
     [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L]
     [LocallyConvexSpace ℝ L]
@@ -354,8 +392,8 @@ theorem comap_evalInductive_le_nhds_zero
     Filter.comap (evalInductive hι hinj hcover) (𝓝 0) ≤ 𝓝 (0 : L) :=
   comap_le_nhds_zero_of_forall_apply_eq (evalInductive_apply_precomp hι hinj hcover)
 
-/-- If `evalInductive` is continuous on a locally convex space `L` over `ℝ` or `ℂ`, then it is
-inducing. -/
+/-- If {name}`evalInductive` is continuous on a locally convex space {lean}`L` over $`\mathbb{R}` or
+$`\mathbb{C}`, then it is inducing. -/
 theorem isInducing_evalInductive_of_continuous
     [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L]
     [LocallyConvexSpace ℝ L]
@@ -375,10 +413,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {B : ℕ → Type*}
   {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L]
   {ι : ∀ n, B n →L[𝕜] L}
 
-/-- **Forward continuity from the final locally convex topology.** Over a nontrivially normed
-`ℝ`-algebra `𝕜`, whenever the topology of `L` is at least as fine as the final locally convex
-topology of the maps `ι n`, the glued evaluation map `evalInductive` is continuous into
-`StrongDual 𝕜 (dualProjectiveLimit T)`. -/
+/-- *Forward continuity from the final locally convex topology.* Over a nontrivially normed
+$`\mathbb{R}`-algebra {lean}`𝕜`, whenever the topology of {lean}`L` is at least as fine as the final
+locally convex topology of the maps $`\iota n`, the glued evaluation map {name}`evalInductive` is
+continuous into {lean}`StrongDual 𝕜 (dualProjectiveLimit T)`. -/
 theorem continuous_evalInductive_of_le_finalLocallyConvexTopology
     [NormedAlgebra ℝ 𝕜] [∀ n, Module ℝ (B n)] [∀ n, IsScalarTower ℝ 𝕜 (B n)]
     [Module ℝ L] [IsScalarTower ℝ 𝕜 L]
@@ -394,8 +432,8 @@ theorem continuous_evalInductive_of_le_finalLocallyConvexTopology
       (eval T n).continuous.congr fun z ↦ (evalInductive_ι hι hinj hcover n z).symm
   exact continuous_iff_le_induced.2 (hle.trans (continuous_iff_le_induced.1 hcont₀))
 
-/-- If `evalInductive` is continuous, then every linear functional on `L` whose composites with all
-stage maps `ι n` are continuous is itself continuous on `L`. -/
+/-- If {name}`evalInductive` is continuous, then every linear functional on {lean}`L` whose
+composites with all stage maps $`\iota n` are continuous is itself continuous on {lean}`L`. -/
 theorem continuous_of_continuous_evalInductive_of_continuous_comp
     (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x)
@@ -410,11 +448,12 @@ theorem continuous_of_continuous_evalInductive_of_continuous_comp
   obtain ⟨n, z, rfl⟩ := hcover x
   simp [f]
 
-/-- **Forward continuity from stagewise-tested seminorms.** On a topological additive group `L`, if
-every `𝕜`-seminorm on `L` whose composites with all stage maps `ι n` are continuous is itself
-continuous, then the glued evaluation map `evalInductive` is continuous: on a bounded subset `Q` of
-`dualProjectiveLimit T`, each coordinate projection is norm-bounded, so the supremum seminorm over
-`Q` is bounded on every stage `B n` and therefore continuous on `L`. -/
+/-- *Forward continuity from stagewise-tested seminorms.* On a topological additive group {lean}`L`,
+if every {lean}`𝕜`-seminorm on {lean}`L` whose composites with all stage maps $`\iota n` are
+continuous is itself continuous, then the glued evaluation map {name}`evalInductive` is continuous:
+on a bounded subset $`Q` of {lean}`dualProjectiveLimit T`, each coordinate projection is
+norm-bounded, so the supremum seminorm over $`Q` is bounded on every stage $`B n` and therefore
+continuous on {lean}`L`. -/
 theorem continuous_evalInductive_of_continuous_comp_seminorm [IsTopologicalAddGroup L]
     (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x)
@@ -460,8 +499,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : ℕ → Type*}
   {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L]
   {ι : ∀ n, B n →L[𝕜] L}
 
-/-- Auxiliary helper identifying `finalLocallyConvexTopology` with the topology induced by
-`evalInductive` on a fresh module `L₀` carrying no prior `TopologicalSpace` instance. -/
+/-- Auxiliary helper identifying {name}`finalLocallyConvexTopology` with the topology induced by
+{name}`evalInductive` on a fresh module {lean}`L₀` carrying no prior {name}`TopologicalSpace`
+instance. -/
 private theorem eq_induced_finalLocallyConvexTopology
     [∀ n, Module ℝ (B n)] [∀ n, IsScalarTower ℝ 𝕜 (B n)]
     {L₀ : Type*} [AddCommGroup L₀] [Module 𝕜 L₀] [Module ℝ L₀] [IsScalarTower ℝ 𝕜 L₀]
@@ -484,9 +524,11 @@ private theorem eq_induced_finalLocallyConvexTopology
   exact ⟨evalInductive hι₀ hinj hcover, evalInductive_ι hι₀ hinj hcover,
     (isInducing_evalInductive_of_continuous hι₀ hinj hcover hcont₀).eq_induced⟩
 
-/-- On a locally convex space `L` over `ℝ` or `ℂ` with compatible injective covering continuous
-linear maps `ι n : B n →L[𝕜] L`, continuity of `evalInductive` forces the topology of `L` to equal
-the final locally convex topology of the maps `ι n`. -/
+/-- On a locally convex space {lean}`L` over $`\mathbb{R}` or $`\mathbb{C}` with compatible
+injective covering continuous linear maps {lean}`(ι : ∀ n, B n →L[𝕜] L)`, continuity of
+{name}`evalInductive` forces the topology of {lean}`L` to equal the final locally convex topology of
+the maps $`\iota n`.
+-/
 theorem finalLocallyConvexTopology_eq_of_continuous_evalInductive
     [∀ n, Module ℝ (B n)] [∀ n, IsScalarTower ℝ 𝕜 (B n)]
     [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L]
@@ -503,11 +545,12 @@ theorem finalLocallyConvexTopology_eq_of_continuous_evalInductive
     exact (hev n z).trans (evalInductive_ι hι hinj hcover n z).symm
   rw [ht₀, heq, ← (isInducing_evalInductive_of_continuous hι hinj hcover hcont).eq_induced]
 
-/-- **Canonical evaluation isomorphism onto the strong dual of `dualProjectiveLimit T`.** Let `L`
-be a `T₁` locally convex space over `ℝ` or `ℂ`, covered by compatible injective continuous linear
-maps `ι n : B n →L[𝕜] L` from normed spaces with weakly compact bonding maps `T n`. Whenever
-`evalInductive` is continuous — in particular when `L` carries the final locally convex topology of
-the `ι n` — it is a topological linear isomorphism `L ≃L[𝕜] StrongDual 𝕜 (dualProjectiveLimit T)`.
+/-- *Canonical evaluation isomorphism onto the strong dual of {lean}`dualProjectiveLimit T`.* Let
+{lean}`L` be a $`T_1` locally convex space over $`\mathbb{R}` or $`\mathbb{C}`, covered by
+compatible injective continuous linear maps {lean}`(ι : ∀ n, B n →L[𝕜] L)` from normed spaces with
+weakly compact bonding maps $`T n`. Whenever {name}`evalInductive` is continuous — in particular
+when {lean}`L` carries the final locally convex topology of the $`\iota n` — it is a topological
+linear isomorphism {lean}`L ≃L[𝕜] StrongDual 𝕜 (dualProjectiveLimit T)`.
 -/
 def evalEquiv [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L]
     [LocallyConvexSpace ℝ L] [T1Space L]
@@ -555,9 +598,10 @@ theorem evalEquiv_symm_eval [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopolog
   (evalEquiv hT hι hinj hcover hcont).symm_apply_eq.2
     (evalEquiv_ι hT hι hinj hcover hcont n z).symm
 
-/-- Precomposition `strongDualEquiv` followed by canonical bidual evaluation
-`dualProjectiveLimit.bidualEquiv` on `dualProjectiveLimit T` agrees with the inverse strong
-transpose `arrowCongr` of `evalEquiv`. -/
+/-- Precomposition {name}`strongDualEquiv` followed by canonical bidual evaluation
+{name}`dualProjectiveLimit.bidualEquiv` on {lean}`dualProjectiveLimit T` agrees with the inverse
+strong transpose {name (full := ContinuousLinearEquiv.arrowCongr)}`arrowCongr` of {name}`evalEquiv`.
+-/
 theorem strongDualEquiv_trans_bidualEquiv [Module ℝ L] [IsScalarTower ℝ 𝕜 L]
     [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L] [LocallyConvexSpace ℝ L] [T1Space L]
     (hT : ∀ n, (T n).IsWeaklyCompact) (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
@@ -579,11 +623,11 @@ theorem strongDualEquiv_trans_bidualEquiv [Module ℝ L] [IsScalarTower ℝ 𝕜
   rw [hbidual]
   exact a.trans_bidualEquivOfDualEquiv b
 
-/-- **Completeness of compact inductive limits.** Let `L` be a locally convex uniform additive
-group over `ℝ` or `ℂ`, covered by compatible injective continuous linear maps `ι n : B n →L[𝕜] L`
-with weakly compact bonding maps `T n`. If `evalInductive` is continuous — in particular if `L`
-carries the final locally convex topology — then `L` is complete with respect to its additive
-uniformity. -/
+/-- *Completeness of compact inductive limits.* Let {lean}`L` be a locally convex uniform additive
+group over $`\mathbb{R}` or $`\mathbb{C}`, covered by compatible injective continuous linear maps
+{lean}`(ι : ∀ n, B n →L[𝕜] L)` with weakly compact bonding maps $`T n`. If {name}`evalInductive` is
+continuous — in particular if {lean}`L` carries the final locally convex topology — then {lean}`L`
+is complete with respect to its additive uniformity. -/
 theorem completeSpace_of_continuous_evalInductive {L : Type*} [AddCommGroup L] [Module 𝕜 L]
     [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [UniformSpace L] [IsUniformAddGroup L]
     [ContinuousSMul 𝕜 L] [LocallyConvexSpace ℝ L] {ι : ∀ n, B n →L[𝕜] L}
@@ -595,11 +639,14 @@ theorem completeSpace_of_continuous_evalInductive {L : Type*} [AddCommGroup L] [
     (isInducing_evalInductive_of_continuous hι hinj hcover hcont)).completeSpace_congr
     (evalInductive_surjective hT hι hinj hcover)).mpr inferInstance
 
-/-- **Strong reflexivity of compact inductive limits.** When `L` is a `T₁` locally convex space over
-`ℝ` or `ℂ` covered by compatible injective continuous linear maps with weakly compact bonding maps
-and `evalInductive` is continuous, canonical bidual evaluation yields a topological linear
-isomorphism from `L` onto its strong bidual `StrongDual 𝕜 (StrongDual 𝕜 L)`, factoring as
-`evalEquiv` followed by `(strongDualEquiv …).symm.arrowCongr (.refl 𝕜 𝕜)`. -/
+/-- *Strong reflexivity of compact inductive limits.* When {lean}`L` is a $`T_1` locally convex
+space over $`\mathbb{R}` or $`\mathbb{C}` covered by compatible injective continuous linear maps
+with weakly compact bonding maps and {name}`evalInductive` is continuous, canonical bidual
+evaluation yields a topological linear isomorphism from {lean}`L` onto its strong bidual
+{lean}`StrongDual 𝕜 (StrongDual 𝕜 L)`, factoring as {name}`evalEquiv` followed by
+{name}`ContinuousLinearEquiv.arrowCongr` applied to the inverse ({name}`ContinuousLinearEquiv.symm`)
+of {forward}`TauCeti.dualProjectiveLimit.strongDualEquiv` and the identity
+{name}`ContinuousLinearEquiv.refl` of 𝕜. -/
 def inductiveBidualEquiv [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopologicalAddGroup L]
     [ContinuousSMul 𝕜 L] [LocallyConvexSpace ℝ L] [T1Space L]
     (hT : ∀ n, (T n).IsWeaklyCompact) (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
@@ -611,8 +658,8 @@ def inductiveBidualEquiv [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopologica
       (continuous_of_continuous_evalInductive_of_continuous_comp hι hinj hcover hcont))
     (evalEquiv hT hι hinj hcover hcont)
 
-/-- `inductiveBidualEquiv` factors as `evalEquiv` followed by the strong transpose of
-`strongDualEquiv`. -/
+/-- {name}`inductiveBidualEquiv` factors as {name}`evalEquiv` followed by the strong transpose of
+{name}`strongDualEquiv`. -/
 theorem inductiveBidualEquiv_eq_trans [Module ℝ L] [IsScalarTower ℝ 𝕜 L]
     [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L] [LocallyConvexSpace ℝ L] [T1Space L]
     (hT : ∀ n, (T n).IsWeaklyCompact) (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
@@ -625,8 +672,8 @@ theorem inductiveBidualEquiv_eq_trans [Module ℝ L] [IsScalarTower ℝ 𝕜 L]
             hcont)).symm.arrowCongr (ContinuousLinearEquiv.refl 𝕜 𝕜)) :=
   ContinuousLinearEquiv.bidualEquivOfDualEquiv_eq_trans _ _
 
-/-- `inductiveBidualEquiv` agrees pointwise with canonical evaluation, sending `x : L` and
-`ℓ : StrongDual 𝕜 L` to `ℓ x`. -/
+/-- {name}`inductiveBidualEquiv` agrees pointwise with canonical evaluation, sending $`x : L` and
+{lean}`ℓ : StrongDual 𝕜 L` to {lean}`ℓ x`. -/
 @[simp]
 theorem inductiveBidualEquiv_apply_apply [Module ℝ L] [IsScalarTower ℝ 𝕜 L]
     [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L] [LocallyConvexSpace ℝ L] [T1Space L]
@@ -637,8 +684,8 @@ theorem inductiveBidualEquiv_apply_apply [Module ℝ L] [IsScalarTower ℝ 𝕜 
   ContinuousLinearEquiv.bidualEquivOfDualEquiv_apply_apply _ _
     (fun x ℓ ↦ by simp [evalInductive_apply_precomp]) x ℓ
 
-/-- The underlying linear map of `inductiveBidualEquiv` is the canonical bidual evaluation
-`ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜)`. -/
+/-- The underlying linear map of {name}`inductiveBidualEquiv` is the canonical bidual evaluation
+{name}`ContinuousLinearMap.applyₗ` over 𝕜 with {name}`RingHom.id` 𝕜. -/
 @[simp]
 theorem toLinearMap_inductiveBidualEquiv [Module ℝ L] [IsScalarTower ℝ 𝕜 L]
     [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L] [LocallyConvexSpace ℝ L] [T1Space L]
@@ -650,8 +697,8 @@ theorem toLinearMap_inductiveBidualEquiv [Module ℝ L] [IsScalarTower ℝ 𝕜 
   ContinuousLinearEquiv.toLinearMap_bidualEquivOfDualEquiv _ _
     (fun x ℓ ↦ by simp [evalInductive_apply_precomp])
 
-/-- The inverse of the strong transpose of `inductiveBidualEquiv` is the canonical strong-bidual
-evaluation map of `StrongDual 𝕜 L`. -/
+/-- The inverse of the strong transpose of {name}`inductiveBidualEquiv` is the canonical
+strong-bidual evaluation map of {lean}`StrongDual 𝕜 L`. -/
 @[simp]
 theorem toLinearMap_inductiveBidualEquiv_arrowCongr_refl [Module ℝ L] [IsScalarTower ℝ 𝕜 L]
     [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L] [LocallyConvexSpace ℝ L] [T1Space L]
@@ -663,9 +710,10 @@ theorem toLinearMap_inductiveBidualEquiv_arrowCongr_refl [Module ℝ L] [IsScala
   (inductiveBidualEquiv hT hι hinj hcover hcont).toLinearMap_arrowCongr_refl_of_forall_apply_eq
     (inductiveBidualEquiv_apply_apply hT hι hinj hcover hcont)
 
-/-- **Naturality of `inductiveBidualEquiv` for continuous linear maps.** Any continuous linear map
-`u : L →L[𝕜] L'` between compact inductive limits is intertwined with its double strong transpose
-`precomp 𝕜 (precomp 𝕜 u)` by `inductiveBidualEquiv`. -/
+/-- *Naturality of {name}`inductiveBidualEquiv` for continuous linear maps.* Any continuous linear
+map {lean}`u : L →L[𝕜] L'` between compact inductive limits is intertwined with its double strong
+transpose $`\operatorname{precomp}(\mathbb{k}, \operatorname{precomp}(\mathbb{k}, u))` by
+{name}`inductiveBidualEquiv`. -/
 theorem precomp_precomp_comp_inductiveBidualEquiv
     [Module ℝ L] [IsScalarTower ℝ 𝕜 L] [IsTopologicalAddGroup L] [ContinuousSMul 𝕜 L]
     [LocallyConvexSpace ℝ L] [T1Space L]

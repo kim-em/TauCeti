@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.FiniteCompression
 import TauCeti.Data.Set.PowersetCard
 
+set_option doc.verso true
+
 /-!
 # Block-triangular principal-minor series
 
@@ -22,8 +24,8 @@ compressions; no convergence of input truncations in operator norm is required.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
 -/
 
 public section

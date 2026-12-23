@@ -8,15 +8,17 @@ module
 public import TauCeti.Analysis.InnerProductSpace.YuWangSamworth.SinTheta
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Procrustes
 
+set_option doc.verso true
+
 /-!
 # Population-gap bounds for a single eigenvector
 
-Unit population and sample eigenvectors at the same sorted eigenvalue index can be aligned
-by a unit scalar with distance at most `2 √2 ‖B-A‖ / δ`. Only the population spectrum needs
-to be separated; the chosen sample eigenvector may lie in a repeated eigenspace.
+Unit population and sample eigenvectors at the same sorted eigenvalue index can be aligned by a unit
+scalar with distance at most $`2 \sqrt{2} \|B-A\| / \delta`. Only the population spectrum needs to
+be separated; the chosen sample eigenvector may lie in a repeated eigenspace.
 
-Adapted from `yuWangSamworth_eigenvector_frame_le` in
-`YuWangSamworth2015/YuWangSamworth2015/Core/Statistics.lean`, Kitware DKPS
+Adapted from {forward}`yuWangSamworth_eigenvector_frame_le` in
+the file YuWangSamworth2015/YuWangSamworth2015/Core/Statistics.lean, Kitware DKPS
 (Jon Crall and GPT 5.6 High; Apache-2.0), following Yu, Wang and Samworth,
 Biometrika 102 (2015), Corollary 1.
 -/
@@ -31,9 +33,9 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {A B : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- Unit eigenvectors at corresponding sorted indices can be phase aligned with discrepancy
-at most `2 √2 ‖B-A‖ / δ`, using only a gap in the population spectrum. Over `ℝ` the unit
-scalar is a sign; over `ℂ` it is a phase. No sample simplicity is assumed. -/
+/-- Unit eigenvectors at corresponding sorted indices can be phase aligned with discrepancy at most
+$`2 \sqrt{2} \|B-A\| / \delta`, using only a gap in the population spectrum. Over $`\mathbb{R}` the
+unit scalar is a sign; over $`\mathbb{C}` it is a phase. No sample simplicity is assumed. -/
 theorem exists_norm_eq_one_and_norm_smul_sub_eigenvector_le
     {hA : A.IsSymmetric} {hB : B.IsSymmetric} {hn : finrank 𝕜 E = n}
     {j : Fin n} {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)

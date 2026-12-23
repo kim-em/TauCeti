@@ -10,25 +10,30 @@ public import TauCeti.Analysis.Matrix.L2OpNorm
 import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Analysis.Matrix.ConditionNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant and the `ℓ²` operator norm
+# The determinant and the $`\mathcal{l}^2` operator norm
 
-The determinant of a square matrix over `𝕜` has norm at most the `|n|`-th power of its `ℓ²`
-operator norm: by Hadamard's inequality it is at most the product of the Euclidean norms of the
-rows, and each row has Euclidean norm at most the operator norm. In positive dimension, one
-operator-norm factor can be replaced by the least singular value. Hadamard's inequality also
+The determinant of a square matrix over $`\mathbb{k}` has norm at most the $`|n|`-th power of its
+$`\mathcal{l}^2` operator norm: by Hadamard's inequality it is at most the product of the Euclidean
+norms of the rows, and each row has Euclidean norm at most the operator norm. In positive dimension,
+one operator-norm factor can be replaced by the least singular value. Hadamard's inequality also
 bounds the variation of the determinant and its squared norm. A positive lower bound on the
-determinant norm also gives an upper bound on the inverse operator norm, through its expression
-as the reciprocal of the least singular value (`Matrix.l2_opNorm_inv_eq_inv_minimalStretch`).
+determinant norm also gives an upper bound on the inverse operator norm, through its expression as
+the reciprocal of the least singular value ({name}`Matrix.l2_opNorm_inv_eq_inv_minimalStretch`).
 
 ## Main results
 
-* `Matrix.norm_det_le_l2_opNorm_pow`: `‖det A‖ ≤ ‖A‖ ^ |n|` for the scoped `ℓ²` operator norm.
-* `Matrix.l2_opNorm_inv_le_of_le_norm_det`: an inverse norm bound in terms of the determinant
-  norm.
-* `Matrix.norm_det_sub_le_l2_opNorm` and `Matrix.abs_norm_det_sq_sub_le_l2_opNorm`: perturbation
-  bounds for the determinant and its squared norm in the scoped `ℓ²` operator norm.
+* {forward}`Matrix.norm_det_le_l2_opNorm_pow`: $`\|\det A\| \le \|A\|^{|n|}` for the scoped
+  $`\mathcal{l}^2` operator norm.
+* {forward}`Matrix.l2_opNorm_inv_le_of_le_norm_det`: an inverse norm bound in terms of the
+  determinant norm.
+* {forward}`Matrix.norm_det_sub_le_l2_opNorm` and
+  {forward}`Matrix.abs_norm_det_sq_sub_le_l2_opNorm`: perturbation bounds for the determinant and
+  its squared norm in the scoped $`\mathcal{l}^2` operator norm.
 -/
 
 public section
@@ -39,8 +44,8 @@ variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
 open scoped Matrix.Norms.L2Operator
 
-/-- The determinant of a square matrix has norm at most the `|n|`-th power of its `ℓ²` operator
-norm. -/
+/-- The determinant of a square matrix has norm at most the $`|n|`-th power of its $`\mathcal{l}^2`
+operator norm. -/
 theorem norm_det_le_l2_opNorm_pow (A : Matrix n n 𝕜) : ‖A.det‖ ≤ ‖A‖ ^ Fintype.card n := by
   refine (norm_det_le_prod_norm_toLp A).trans ?_
   rw [← Finset.card_univ, ← Finset.prod_const]
@@ -49,8 +54,8 @@ theorem norm_det_le_l2_opNorm_pow (A : Matrix n n 𝕜) : ‖A.det‖ ≤ ‖A�
   exact sum_norm_sq_le_l2_opNorm_sq A i
 
 /-- In positive dimension, the norm of the determinant is at most the least singular value
-times the `(n - 1)`-st power of the Euclidean operator norm. This is the matrix form of
-`LinearMap.normDet_le_norm_pow_mul_minimalStretch`. -/
+times the $`(n - 1)`-st power of the Euclidean operator norm. This is the matrix form of
+{name}`LinearMap.normDet_le_norm_pow_mul_minimalStretch`. -/
 theorem norm_det_le_l2_opNorm_pow_mul_singularValues
     (A : Matrix n n 𝕜) (hn : 0 < Fintype.card n) :
     ‖A.det‖ ≤ ‖A‖ ^ (Fintype.card n - 1) *
@@ -65,7 +70,7 @@ theorem norm_det_le_l2_opNorm_pow_mul_singularValues
     finrank_euclideanSpace] using h
 
 /-- A lower bound on the determinant norm divided by an upper bound on the
-`(n - 1)`-st power of the Euclidean operator norm bounds the least singular value from below.
+$`(n - 1)`-st power of the Euclidean operator norm bounds the least singular value from below.
 When the upper bound is zero, the quotient is zero. -/
 theorem div_le_singularValues_card_sub_one_of_le_norm_det (A : Matrix n n 𝕜)
     (hn : 0 < Fintype.card n) {d R : ℝ} (hdet : d ≤ ‖A.det‖)
@@ -78,8 +83,8 @@ theorem div_le_singularValues_card_sub_one_of_le_norm_det (A : Matrix n n 𝕜)
     exact hdet.trans ((A.norm_det_le_l2_opNorm_pow_mul_singularValues hn).trans
       (mul_le_mul_of_nonneg_right hnorm hs))
 
-/-- Given a positive lower bound `d` on the determinant norm, the inverse Euclidean operator
-norm is at most `‖A‖ ^ (card n - 1) / d`. -/
+/-- Given a positive lower bound {lean}`d` on the determinant norm, the inverse Euclidean operator
+norm is at most $`\|A\|^{\operatorname{card} n - 1} / d`. -/
 theorem l2_opNorm_inv_le_of_le_norm_det (A : Matrix n n 𝕜) {d : ℝ} (hd : 0 < d)
     (hdet : d ≤ ‖A.det‖) : ‖A⁻¹‖ ≤ ‖A‖ ^ (Fintype.card n - 1) / d := by
   rcases isEmpty_or_nonempty n with hn | hn
@@ -98,8 +103,9 @@ theorem l2_opNorm_inv_le_of_le_norm_det (A : Matrix n n 𝕜) {d : ℝ} (hd : 0 
   exact A.l2_opNorm_inv_eq_inv_minimalStretch.le.trans
     ((inv_le_inv₀ (hpos.trans_le hstretch) hpos).2 hstretch)
 
-/-- The determinant changes by at most `card n * R^(card n - 1)` times the Euclidean operator
-norm of the perturbation, where `R` is the larger of the two matrix norms. -/
+/-- The determinant changes by at most $`\operatorname{card} n \cdot R^{\operatorname{card} n - 1}`
+times the Euclidean operator norm of the perturbation, where $`R` is the larger of the two matrix
+norms. -/
 theorem norm_det_sub_le_l2_opNorm (A B : Matrix n n 𝕜) :
     ‖A.det - B.det‖ ≤ (Fintype.card n : ℝ) * (max ‖A‖ ‖B‖) ^ (Fintype.card n - 1) * ‖A - B‖ := by
   let rows (X : Matrix n n 𝕜) : n → EuclideanSpace 𝕜 n := fun i ↦ WithLp.toLp 2 (X i)
@@ -119,8 +125,9 @@ theorem norm_det_sub_le_l2_opNorm (A B : Matrix n n 𝕜) :
   rw [hdet A, hdet B, one_mul, hd] at h
   exact h.trans (by gcongr <;> apply hrows)
 
-/-- The squared norm of the determinant is Lipschitz on the Euclidean operator-norm ball of
-radius `R`, with constant `2 * card n * R^(card n - 1) * R^card n`. -/
+/-- The squared norm of the determinant is Lipschitz on the Euclidean operator-norm ball of radius
+{lean}`R`, with constant
+{lean}`2 * (Fintype.card n : ℝ) * R ^ (Fintype.card n - 1) * R ^ Fintype.card n`. -/
 theorem abs_norm_det_sq_sub_le_l2_opNorm {A B : Matrix n n 𝕜} {R : ℝ}
     (hA : ‖A‖ ≤ R) (hB : ‖B‖ ≤ R) :
     |‖A.det‖ ^ 2 - ‖B.det‖ ^ 2| ≤

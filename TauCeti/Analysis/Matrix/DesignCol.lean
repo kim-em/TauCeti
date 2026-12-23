@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The columns of a matrix as Euclidean vectors
 
-For a matrix `X : Matrix m ι 𝕜`, read as a design with rows indexed by observations `m` and
-columns indexed by covariates `ι`, the `j`-th column `Matrix.col X j` is a vector of
-`EuclideanSpace 𝕜 m`. This file names that vector and records its entries, its squared norm and
-its inner products, and the span of the columns indexed by a finite set.
+For a matrix {forward_lean}`(X : Matrix m ι 𝕜)`, read as a design with rows indexed by observations
+$`m` and columns indexed by covariates $`\iota`, the $`j`-th column {forward_lean}`Matrix.col X j`
+is a vector of {forward_lean}`EuclideanSpace 𝕜 m`. This file names that vector and records its
+entries, its squared norm and its inner products, and the span of the columns indexed by a finite
+set.
 
 ## Main definitions
 
-* `Matrix.designCol X j`: the `j`-th column `Matrix.col X j` of `X`, as a vector of
-  `EuclideanSpace 𝕜 m`.
-* `Matrix.columnSpan X s`: the span of the columns of `X` indexed by `s`.
+* {forward_lean}`Matrix.designCol X j`: the $`j`-th column {forward_lean}`Matrix.col X j` of $`X`,
+  as a vector of {forward_lean}`EuclideanSpace 𝕜 m`.
+* {forward_lean}`Matrix.columnSpan X s`: the span of the columns of $`X` indexed by $`s`.
 
 ## Main results
 
-* `Matrix.designCol_apply`, `Matrix.norm_designCol_sq`, `Matrix.inner_designCol`: entries, squared
-  norm and inner products of a column; `⟪X_j, ε⟫` is the `j`-th coordinate of `Xᵀε`.
-* `Matrix.toEuclideanLin_apply_single`: `X eⱼ = X_j`.
-* `Matrix.toEuclideanLin_eq_zero_of_inner_designCol`: a linear combination of columns that is
-  orthogonal to those columns vanishes.
-* `Matrix.mem_columnSpan_iff`: the column span of `s` consists of the images `Xβ` of the vectors
-  `β` vanishing outside `s`.
-* `Matrix.columnSpan_le_iff`: the universal property of the column span.
-* `Matrix.finrank_columnSpan_le`: `dim (columnSpan X s) ≤ |s|`.
+* {forward}`Matrix.designCol_apply`, {forward}`Matrix.norm_designCol_sq`,
+  {forward}`Matrix.inner_designCol`: entries, squared norm and inner products of a column;
+  $`\langle X_j, \varepsilon \rangle` is the $`j`-th coordinate of $`X^T\varepsilon`.
+* {forward}`Matrix.toEuclideanLin_apply_single`: $`X e_j = X_j`.
+* {forward}`Matrix.toEuclideanLin_eq_zero_of_inner_designCol`: a linear combination of columns that
+  is orthogonal to those columns vanishes.
+* {forward}`Matrix.mem_columnSpan_iff`: the column span of $`s` consists of the images $`X\beta` of
+  the vectors $`\beta` vanishing outside $`s`.
+* {forward}`Matrix.columnSpan_le_iff`: the universal property of the column span.
+* {forward}`Matrix.finrank_columnSpan_le`: $`\dim(\operatorname{columnSpan}(X, s)) \le |s|`.
 -/
 
 public section
@@ -45,15 +50,17 @@ namespace Matrix
 
 variable {𝕜 m ι : Type*}
 
-/-- The `j`-th column `Matrix.col X j` of a design `X`, as a vector of `EuclideanSpace 𝕜 m`. -/
+/-- The {lean}`j`-th column {lean}`Matrix.col X j` of a design {lean}`X`, as a vector of
+{lean}`EuclideanSpace 𝕜 m`. -/
 def designCol (X : Matrix m ι 𝕜) (j : ι) : EuclideanSpace 𝕜 m :=
   WithLp.toLp 2 (X.col j)
 
-/-- The `j`-th column of `X` is the column function `X.col j`, as a Euclidean vector. -/
+/-- The {lean}`j`-th column of {lean}`X` is the column function {lean}`X.col j`, as a Euclidean
+vector. -/
 theorem designCol_def (X : Matrix m ι 𝕜) (j : ι) : X.designCol j = WithLp.toLp 2 (X.col j) := by
   rfl
 
-/-- The `i`-th entry of the `j`-th column of `X` is `X i j`. -/
+/-- The {lean}`i`-th entry of the {lean}`j`-th column of {lean}`X` is {lean}`X i j`. -/
 @[simp]
 theorem designCol_apply (X : Matrix m ι 𝕜) (j : ι) (i : m) : X.designCol j i = X i j := by
   rw [designCol_def, WithLp.ofLp_toLp, col_apply]
@@ -71,13 +78,14 @@ theorem smul_transpose_mul_self_apply_same (X : Matrix m ι ℝ) (a : ℝ) (j : 
   rw [norm_designCol_sq]
   simp [Matrix.mul_apply, sq]
 
-/-- The inner product of the `j`-th column of `X` with `ε` is the `j`-th coordinate of `Xᵀε`. -/
+/-- The inner product of the {lean}`j`-th column of {lean}`X` with {lean}`ε` is the {lean}`j`-th
+coordinate of $`X^T\varepsilon`. -/
 theorem inner_designCol [DecidableEq m] (X : Matrix m ι ℝ) (j : ι) (ε : EuclideanSpace ℝ m) :
     ⟪X.designCol j, ε⟫ = toEuclideanLin Xᵀ ε j := by
   simp [PiLp.inner_apply, mulVec, dotProduct, mul_comm]
 
-/-- Correlations with the columns of `X * B` are obtained by applying `Bᵀ` to the
-correlations with the columns of `X`. -/
+/-- Correlations with the columns of $`X \cdot B` are obtained by applying $`B^T` to the
+correlations with the columns of {lean}`X`. -/
 theorem inner_designCol_mul {κ : Type*} [Fintype ι] (X : Matrix m ι ℝ) (B : Matrix ι κ ℝ)
     (j : κ) (e : EuclideanSpace ℝ m) :
     ⟪(X * B).designCol j, e⟫ = (Bᵀ *ᵥ fun l ↦ ⟪X.designCol l, e⟫) j := by
@@ -87,15 +95,16 @@ theorem inner_designCol_mul {κ : Type*} [Fintype ι] (X : Matrix m ι ℝ) (B :
 variable [Fintype ι] [DecidableEq ι]
 
 omit [Fintype m] in
-/-- The image of the `j`-th standard basis vector under `X` is the `j`-th column of `X`. -/
+/-- The image of the {lean}`j`-th standard basis vector under {lean}`X` is the {lean}`j`-th column
+of {lean}`X`. -/
 @[simp]
 theorem toEuclideanLin_apply_single [RCLike 𝕜] (X : Matrix m ι 𝕜) (j : ι) :
     toEuclideanLin X (EuclideanSpace.single j 1) = X.designCol j := by
   ext i
   simp [mulVec_single]
 
-/-- If `z` is supported on `S` and `Az` is orthogonal to the columns `a_j`, `j ∈ S`, then
-`Az = 0`. -/
+/-- If {lean}`z` is supported on {lean}`S` and $`Az` is orthogonal to the columns $`a_j`,
+$`j \in S`, then $`Az = 0`. -/
 theorem toEuclideanLin_eq_zero_of_inner_designCol {A : Matrix m ι ℝ} {S : Finset ι}
     {z : EuclideanSpace ℝ ι} (hz : ∀ l ∉ S, z l = 0)
     (h : ∀ j ∈ S, ⟪A.designCol j, toEuclideanLin A z⟫ = 0) : toEuclideanLin A z = 0 := by
@@ -115,7 +124,7 @@ section Span
 
 variable {𝕜 m ι : Type*} [Ring 𝕜]
 
-/-- The span of the columns of the design `X` indexed by `s`. -/
+/-- The span of the columns of the design {lean}`X` indexed by {lean}`s`. -/
 def columnSpan (X : Matrix m ι 𝕜) (s : Finset ι) : Submodule 𝕜 (EuclideanSpace 𝕜 m) :=
   Submodule.span 𝕜 (X.designCol '' (s : Set ι))
 
@@ -132,8 +141,8 @@ theorem designCol_mem_columnSpan (X : Matrix m ι 𝕜) {s : Finset ι} {j : ι}
   rw [columnSpan_def]
   exact Submodule.subset_span (Set.mem_image_of_mem _ (Finset.mem_coe.mpr hj))
 
-/-- The column span of `s` is contained in a submodule exactly when every column indexed by `s`
-is. -/
+/-- The column span of {lean}`s` is contained in a submodule exactly when every column indexed by
+{lean}`s` is. -/
 theorem columnSpan_le_iff {X : Matrix m ι 𝕜} {s : Finset ι}
     {K : Submodule 𝕜 (EuclideanSpace 𝕜 m)} :
     X.columnSpan s ≤ K ↔ ∀ j ∈ s, X.designCol j ∈ K := by
@@ -156,8 +165,8 @@ end Span
 
 variable {𝕜 m ι : Type*} [RCLike 𝕜]
 
-/-- A vector lies in the span of the columns indexed by `s` exactly when it is the image `Xβ` of
-a vector `β` vanishing outside `s`. -/
+/-- A vector lies in the span of the columns indexed by {lean}`s` exactly when it is the image
+$`X\beta` of a vector $`\beta` vanishing outside {lean}`s`. -/
 theorem mem_columnSpan_iff [Fintype ι] [DecidableEq ι] {X : Matrix m ι 𝕜} {s : Finset ι}
     {v : EuclideanSpace 𝕜 m} :
     v ∈ X.columnSpan s ↔
@@ -168,8 +177,8 @@ theorem mem_columnSpan_iff [Fintype ι] [DecidableEq ι] {X : Matrix m ι 𝕜} 
   rw [columnSpan_def, h, Set.image_comp, ← Submodule.map_span, Submodule.mem_map]
   simp only [Module.Basis.mem_span_image_iff_repr_eq_zero, PiLp.basisFun_repr, Finset.mem_coe]
 
-/-- The image `Xβ` lies in the span of the columns indexed by any set containing the support of
-`β`. -/
+/-- The image $`X\beta` lies in the span of the columns indexed by any set containing the support of
+{lean}`β`. -/
 theorem toEuclideanLin_mem_columnSpan [Fintype ι] [DecidableEq ι] (X : Matrix m ι 𝕜)
     (β : EuclideanSpace 𝕜 ι) {s : Finset ι} (hs : ∀ j ∉ s, β j = 0) :
     toEuclideanLin X β ∈ X.columnSpan s :=

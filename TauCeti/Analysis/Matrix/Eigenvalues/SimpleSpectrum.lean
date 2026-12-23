@@ -8,36 +8,40 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian matrices with simple spectrum
 
-A Hermitian matrix `A` has *simple spectrum* when its eigenvalues are pairwise distinct, that is,
-when `hA.eigenvalues` is injective. Conjugating by the unitary matrix of an orthonormal eigenbasis
-turns `A` into the diagonal matrix of its eigenvalues, and a matrix commuting with a diagonal
-matrix of pairwise distinct entries is itself diagonal. So every matrix commuting with `A` is
-diagonal in the eigenbasis of `A`: the commutant of `A` is commutative. Over `ℝ` the diagonal
-entries are real, so every real matrix commuting with `A` is symmetric.
+A Hermitian matrix $`A` has _simple spectrum_ when its eigenvalues are pairwise distinct, that is,
+when {name}`Matrix.IsHermitian.eigenvalues` applied to $`hA` is injective. Conjugating by the
+unitary matrix of an orthonormal eigenbasis turns $`A` into the diagonal matrix of its eigenvalues,
+and a matrix commuting with a diagonal matrix of pairwise distinct entries is itself diagonal. So
+every matrix commuting with $`A` is diagonal in the eigenbasis of $`A`: the commutant of $`A` is
+commutative. Over $`\mathbb{R}` the diagonal entries are real, so every real matrix commuting with
+$`A` is symmetric.
 
 These are the linear-algebra facts behind the statement that a graph whose adjacency eigenvalues
-are all simple has an elementary abelian `2`-group as automorphism group: the permutation matrices
+are all simple has an elementary abelian $`2`-group as automorphism group: the permutation matrices
 of automorphisms commute with the adjacency matrix, so they commute with each other and are
 symmetric, hence involutions.
 
 ## Main results
 
-* `Matrix.IsHermitian.injective_eigenvalues_iff`: simplicity of the spectrum does not depend on
-  how the eigenvalues are indexed.
-* `Matrix.IsHermitian.isDiag_conjStarAlgAut_star_eigenvectorUnitary_of_commute`: a matrix
-  commuting with `A` is diagonal in the eigenbasis of `A`.
-* `Matrix.IsHermitian.commute_of_injective_eigenvalues`: two matrices commuting with `A`
+* {forward}`Matrix.IsHermitian.injective_eigenvalues_iff`: simplicity of the spectrum does not
+  depend on how the eigenvalues are indexed.
+* {forward}`Matrix.IsHermitian.isDiag_conjStarAlgAut_star_eigenvectorUnitary_of_commute`: a matrix
+  commuting with $`A` is diagonal in the eigenbasis of $`A`.
+* {forward}`Matrix.IsHermitian.commute_of_injective_eigenvalues`: two matrices commuting with $`A`
   commute with each other.
-* `Matrix.IsHermitian.isHermitian_of_commute_of_injective_eigenvalues`: over `ℝ`, a matrix
-  commuting with `A` is symmetric.
+* {forward}`Matrix.IsHermitian.isHermitian_of_commute_of_injective_eigenvalues`: over $`\mathbb{R}`,
+  a matrix commuting with $`A` is symmetric.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.6,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §1.6,
   Corollary 1.6.1.
 -/
 
@@ -55,8 +59,8 @@ theorem injective_eigenvalues_iff (hA : A.IsHermitian) :
     Injective hA.eigenvalues ↔ Injective hA.eigenvalues₀ :=
   Equiv.injective_comp _ _
 
-/-- If the Hermitian matrix `A` has simple spectrum, every matrix commuting with `A` becomes
-diagonal after conjugation by the unitary matrix of the eigenbasis of `A`. -/
+/-- If the Hermitian matrix {lean}`A` has simple spectrum, every matrix commuting with {lean}`A`
+becomes diagonal after conjugation by the unitary matrix of the eigenbasis of {lean}`A`. -/
 theorem isDiag_conjStarAlgAut_star_eigenvectorUnitary_of_commute (hA : A.IsHermitian)
     (h : Injective hA.eigenvalues) (hB : Commute A B) :
     (conjStarAlgAut 𝕜 _ (star hA.eigenvectorUnitary) B).IsDiag := by
@@ -64,8 +68,8 @@ theorem isDiag_conjStarAlgAut_star_eigenvectorUnitary_of_commute (hA : A.IsHermi
   rw [hA.conjStarAlgAut_star_eigenvectorUnitary] at hB'
   exact TauCeti.isDiag_of_commute_diagonal (RCLike.ofReal_injective.comp h) hB'
 
-/-- If the Hermitian matrix `A` has simple spectrum, any two matrices commuting with `A` commute
-with each other: the commutant of `A` is commutative. -/
+/-- If the Hermitian matrix {lean}`A` has simple spectrum, any two matrices commuting with {lean}`A`
+commute with each other: the commutant of {lean}`A` is commutative. -/
 theorem commute_of_injective_eigenvalues (hA : A.IsHermitian) (h : Injective hA.eigenvalues)
     (hB : Commute A B) (hC : Commute A C) : Commute B C := by
   set φ := conjStarAlgAut 𝕜 (Matrix n n 𝕜) (star hA.eigenvectorUnitary)
@@ -75,8 +79,8 @@ theorem commute_of_injective_eigenvalues (hA : A.IsHermitian) (h : Injective hA.
     exact commute_diagonal _ _
   simpa only [StarAlgEquiv.symm_apply_apply] using hBC.map φ.symm
 
-/-- If the real symmetric matrix `A` has simple spectrum, every real matrix commuting with `A` is
-symmetric. -/
+/-- If the real symmetric matrix {lean}`A` has simple spectrum, every real matrix commuting with
+{lean}`A` is symmetric. -/
 theorem isHermitian_of_commute_of_injective_eigenvalues {A B : Matrix n n ℝ} (hA : A.IsHermitian)
     (h : Injective hA.eigenvalues) (hB : Commute A B) : B.IsHermitian := by
   have hd := (hA.isDiag_conjStarAlgAut_star_eigenvectorUnitary_of_commute h hB).diagonal_diag

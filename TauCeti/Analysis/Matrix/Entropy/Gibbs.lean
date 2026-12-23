@@ -9,46 +9,53 @@ public import TauCeti.Analysis.Matrix.Entropy
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Matrix.LiebConcavity
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gibbs variational principle
 
-For a Hermitian matrix `H` (a Hamiltonian, up to the sign convention `H ↦ -βH`) the *partition
-function* is `Z = Tr e^H` and the *Gibbs state* is the density matrix `σ = e^H / Z`. The
-variational formula `Tr (Y H) + S(Y) + Tr Y ≤ Tr e^H` for positive semidefinite `Y`
-(`Matrix.PosSemidef.re_trace_mul_add_vonNeumannEntropy_add_re_trace_le`, a consequence of Klein's
-inequality), applied to `Y = Z ρ`, gives the **Gibbs variational principle**: for every density
-matrix `ρ`,
-`Tr (ρ H) + S(ρ) ≤ log Tr e^H`,
-and since `S(e^H) = -Tr (e^H H)` the Gibbs state attains the bound. In the language of
-statistical mechanics, the Gibbs state minimises the free energy `Tr (ρ (-H)) - S(ρ)` and the
-minimum is `-log Z`.
+For a Hermitian matrix $`H` (a Hamiltonian, up to the sign convention $`H \mapsto -\beta H`) the
+*partition function* is $`Z = \operatorname{Tr} e^H` and the _Gibbs state_ is the density matrix
+$`\sigma = e^H / Z`. The variational formula
+$`\operatorname{Tr}(Y(H)) + S(Y) + \operatorname{Tr} Y \le \operatorname{Tr} e^H` for positive
+semidefinite $`Y` ({name}`Matrix.PosSemidef.re_trace_mul_add_vonNeumannEntropy_add_re_trace_le`, a
+consequence of Klein's inequality), applied to $`Y = Z \rho`, gives the *Gibbs variational
+principle*: for every density matrix $`\rho`,
+$`\operatorname{Tr}(\rho H) + S(\rho) \le \log \operatorname{Tr} e^H`, and since
+$`S(e^H) = -\operatorname{Tr}(e^H H)` the Gibbs state attains the bound. In the language of
+statistical mechanics, the Gibbs state minimises the free energy
+$`\operatorname{Tr} (\rho (-H)) - S(\rho)` and the minimum is $`-\log Z`.
 
-Evaluating the variational principle for `H + P` at the Gibbs state of `H` gives the
-**Peierls–Bogoliubov inequality**
-`Tr (e^H P) / Tr e^H ≤ log Tr e^(H + P) - log Tr e^H`,
-a lower bound for the change of `log Tr e^H` (equivalently, an upper bound for the change of the
-free energy `-log Z`) under a perturbation `P` by the expectation of `P` in the unperturbed Gibbs
-state.
+Evaluating the variational principle for $`H + P` at the Gibbs state of $`H` gives the
+*Peierls–Bogoliubov inequality*
+$`\operatorname{Tr}(e^H P) / \operatorname{Tr} e^H \le \log \operatorname{Tr} e^{H + P} - \log \operatorname{Tr} e^H`,
+a lower bound for the change of $`\log \operatorname{Tr} e^H` (equivalently, an upper bound for the
+change of the free energy $`-\log Z`) under a perturbation $`P` by the expectation of $`P` in the
+unperturbed Gibbs state.
 
-The exponential is the power series `NormedSpace.exp`; on an empty index type every trace is `0`
-and both inequalities read `0 ≤ 0`.
+The exponential is the power series {name}`NormedSpace.exp`; on an empty index type every trace is
+$`0` and both inequalities read $`0 \le 0`.
 
 ## Main results
 
-* `Matrix.IsHermitian.posSemidef_inv_smul_exp`, `Matrix.IsHermitian.trace_inv_smul_exp`: the
-  Gibbs state `e^H / Tr e^H` is a density matrix.
-* `Matrix.PosSemidef.re_trace_mul_add_vonNeumannEntropy_le`: the Gibbs variational principle
-  `Tr (ρ H) + S(ρ) ≤ log Tr e^H` for a density matrix `ρ`.
-* `Matrix.IsHermitian.re_trace_mul_add_vonNeumannEntropy_inv_smul_exp`: the Gibbs state attains
-  the bound, `Tr (σ H) + S(σ) = log Tr e^H` for `σ = e^H / Tr e^H`.
-* `Matrix.IsHermitian.peierls_bogoliubov`: the Peierls–Bogoliubov inequality.
+* {forward}`Matrix.IsHermitian.posSemidef_inv_smul_exp`,
+  {forward}`Matrix.IsHermitian.trace_inv_smul_exp`: the Gibbs state $`e^H / \operatorname{Tr} e^H`
+  is a density matrix.
+* {forward}`Matrix.PosSemidef.re_trace_mul_add_vonNeumannEntropy_le`: the Gibbs variational
+  principle $`\operatorname{Tr}(\rho H) + S(\rho) \le \log \operatorname{Tr} e^H` for a density
+  matrix $`\rho`.
+* {forward}`Matrix.IsHermitian.re_trace_mul_add_vonNeumannEntropy_inv_smul_exp`: the Gibbs state
+  attains the bound, $`\operatorname{Tr}(\sigma H) + S(\sigma) = \log \operatorname{Tr} e^H` for
+  $`\sigma = e^H / \operatorname{Tr} e^H`.
+* {forward}`Matrix.IsHermitian.peierls_bogoliubov`: the Peierls–Bogoliubov inequality.
 
 ## References
 
-* O. Bratteli, D. W. Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second
-  edition, Springer (1997), Proposition 6.2.22 (pp. 268–269, the variational principle, with `H`
-  there replaced by `-H`) and p. 278 (the Peierls–Bogoliubov inequality).
+* O. Bratteli, D. W. Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second
+  edition, Springer (1997), Proposition 6.2.22 (pp. 268–269, the variational principle, with $`H`
+  there replaced by $`-H`) and p. 278 (the Peierls–Bogoliubov inequality).
 -/
 
 public section
@@ -61,21 +68,22 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n] {H ρ : Matrix n n 𝕜}
 
-/-- The Gibbs state `e^H / Tr e^H` of a Hermitian matrix `H` is positive semidefinite. -/
+/-- The Gibbs state $`e^H / \operatorname{Tr} e^H` of a Hermitian matrix {lean}`H` is positive
+semidefinite. -/
 theorem IsHermitian.posSemidef_inv_smul_exp (hH : H.IsHermitian) :
     ((RCLike.re (NormedSpace.exp H).trace)⁻¹ • NormedSpace.exp H).PosSemidef :=
   hH.posDef_exp.posSemidef.smul
     (inv_nonneg.2 (RCLike.nonneg_iff.1 hH.posDef_exp.posSemidef.trace_nonneg).1)
 
-/-- The Gibbs state `e^H / Tr e^H` of a Hermitian matrix `H` has trace one. -/
+/-- The Gibbs state $`e^H / \operatorname{Tr} e^H` of a Hermitian matrix {lean}`H` has trace one. -/
 theorem IsHermitian.trace_inv_smul_exp [Nonempty n] (hH : H.IsHermitian) :
     ((RCLike.re (NormedSpace.exp H).trace)⁻¹ • NormedSpace.exp H).trace = 1 := by
   obtain ⟨Z, hZ, hZtr⟩ := RCLike.pos_iff_exists_ofReal.1 hH.trace_exp_pos
   rw [trace_smul, ← hZtr, RCLike.ofReal_re, RCLike.real_smul_eq_coe_mul, ← RCLike.ofReal_mul,
     inv_mul_cancel₀ hZ.ne', RCLike.ofReal_one]
 
-/-- **The Gibbs variational principle.** For a Hermitian `H` and a density matrix `ρ`,
-`Tr (ρ H) + S(ρ) ≤ log Tr e^H`. -/
+/-- *The Gibbs variational principle.* For a Hermitian {lean}`H` and a density matrix {lean}`ρ`,
+$`\operatorname{Tr}(\rho H) + S(\rho) \le \log \operatorname{Tr} e^H`. -/
 theorem PosSemidef.re_trace_mul_add_vonNeumannEntropy_le (hρ : ρ.PosSemidef)
     (htr : ρ.trace = 1) (hH : H.IsHermitian) :
     RCLike.re (ρ * H).trace + ρ.vonNeumannEntropy ≤
@@ -94,8 +102,9 @@ theorem PosSemidef.re_trace_mul_add_vonNeumannEntropy_le (hρ : ρ.PosSemidef)
   have := nonpos_of_mul_nonpos_right h' hZ
   linarith
 
-/-- **The Gibbs state attains the variational bound.** For a Hermitian `H` and the Gibbs state
-`σ = e^H / Tr e^H`, `Tr (σ H) + S(σ) = log Tr e^H`. -/
+/-- *The Gibbs state attains the variational bound.* For a Hermitian {lean}`H` and the Gibbs state
+$`\sigma = e^H / \operatorname{Tr} e^H`,
+$`\operatorname{Tr}(\sigma H) + S(\sigma) = \log \operatorname{Tr} e^H`. -/
 theorem IsHermitian.re_trace_mul_add_vonNeumannEntropy_inv_smul_exp (hH : H.IsHermitian) :
     RCLike.re (((RCLike.re (NormedSpace.exp H).trace)⁻¹ • NormedSpace.exp H) * H).trace +
         ((RCLike.re (NormedSpace.exp H).trace)⁻¹ • NormedSpace.exp H).vonNeumannEntropy =
@@ -108,8 +117,9 @@ theorem IsHermitian.re_trace_mul_add_vonNeumannEntropy_inv_smul_exp (hH : H.IsHe
   field_simp
   ring
 
-/-- **The Peierls–Bogoliubov inequality.** For Hermitian `H` and `P`,
-`Tr (e^H P) / Tr e^H ≤ log Tr e^(H + P) - log Tr e^H`. -/
+/-- *The Peierls–Bogoliubov inequality.* For Hermitian {lean}`H` and {lean}`P`,
+$`\operatorname{Tr}(e^H P) / \operatorname{Tr} e^H \le \log \operatorname{Tr} e^{H + P} - \log \operatorname{Tr} e^H`.
+-/
 theorem IsHermitian.peierls_bogoliubov (hH : H.IsHermitian) {P : Matrix n n 𝕜}
     (hP : P.IsHermitian) :
     RCLike.re (NormedSpace.exp H * P).trace / RCLike.re (NormedSpace.exp H).trace ≤

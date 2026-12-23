@@ -12,28 +12,31 @@ import TauCeti.Analysis.InnerProductSpace.SingularValues.Projection
 import TauCeti.Analysis.Matrix.Eigenvalues.Gram
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Matrix.GramFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial diagonal sums of a positive semidefinite matrix
 
-Let `A` be a positive semidefinite matrix and `s` a set of `k` indices. Schur's inequality bounds
-the partial trace `∑_{v ∈ s} A v v` by the sum of the `k` largest eigenvalues of `A`. This file
-proves a refinement that also records how `s` interacts with the remaining indices
-(`Matrix.PosSemidef.sum_re_diag_add_sum_compl_le_prefixSum_eigenvalues₀`): if `(f c)` are vectors
-supported on `s` that are pairwise orthogonal for the form of `A`, then
+Let $`A` be a positive semidefinite matrix and $`s` a set of $`k` indices. Schur's inequality bounds
+the partial trace $`\sum_{v \in s} A v v` by the sum of the $`k` largest eigenvalues of $`A`. This
+file proves a refinement that also records how $`s` interacts with the remaining indices
+({forward}`Matrix.PosSemidef.sum_re_diag_add_sum_compl_le_prefixSum_eigenvalues₀`): if $`(f(c))` are
+vectors supported on $`s` that are pairwise orthogonal for the form of $`A`, then
 
-`∑_{v ∈ s} A v v + ∑_{v ∉ s} ∑_c |(A f_c) v|² / (f_c* A f_c) ≤ λ₀ + ⋯ + λₖ₋₁`.
+$`\sum_{v \in s} A_{vv} + \sum_{v \notin s} \sum_c |(A f_c)_v|^2 / (f_c^* A f_c) \le \lambda_0 + \cdots + \lambda_{k-1}`.
 
-Write `A = Bᴴ B` and let `W` be the span of the columns of `B` indexed by `s`, a space of dimension
-at most `k`. By `LinearMap.sum_sq_norm_starProjection_apply_le`, the squared norms of the
-projections to `W` of all the columns of `B` add up to at most the right-hand side. A column
-indexed by `s` lies in `W` and contributes its squared norm `A v v`. The vectors `B f_c` are
-orthogonal and lie in `W`, so Bessel's inequality bounds the contribution of every other column
-below by the corresponding inner sum.
+Write $`A = B^{\mathsf{H}} B` and let $`W` be the span of the columns of $`B` indexed by $`s`, a
+space of dimension at most $`k`. By {name}`LinearMap.sum_sq_norm_starProjection_apply_le`, the
+squared norms of the projections to $`W` of all the columns of $`B` add up to at most the right-hand
+side. A column indexed by $`s` lies in $`W` and contributes its squared norm $`A_{vv}`. The vectors
+$`B f_c` are orthogonal and lie in $`W`, so Bessel's inequality bounds the contribution of every
+other column below by the corresponding inner sum.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Theorem 4.3.45 (Schur's inequality).
 -/
 
@@ -46,11 +49,12 @@ namespace Matrix
 
 variable {𝕜 n ι : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
-/-- **A refinement of Schur's inequality for partial traces.** Let `A` be positive semidefinite
-and let `(f c)` be vectors supported on `s`, pairwise orthogonal for the form of `A`. Then the sum
-of the diagonal entries of `A` on `s`, plus the sum of `‖(A f_c) v‖² / (f_c* A f_c)` over all
-indices `v` outside `s` and all `c`, is at most the sum of the `#s` largest eigenvalues of `A`.
-Vectors with `f_c* A f_c = 0` contribute `0`. -/
+/-- *A refinement of Schur's inequality for partial traces.* Let {lean}`A` be positive semidefinite
+and let $`(f(c))` be vectors supported on {lean}`s`, pairwise orthogonal for the form of {lean}`A`.
+Then the sum of the diagonal entries of {lean}`A` on {lean}`s`, plus the sum of
+$`\|(A f_c)_v\|^2 / (f_c^* A f_c)` over all indices $`v` outside {lean}`s` and all $`c`, is at most
+the sum of the {lean}`#s` largest eigenvalues of {lean}`A`. Vectors with $`f_c^* A f_c = 0`
+contribute $`0`. -/
 theorem PosSemidef.sum_re_diag_add_sum_compl_le_prefixSum_eigenvalues₀ [Fintype ι]
     {A : Matrix n n 𝕜} (hA : A.PosSemidef) (s : Finset n) {f : ι → n → 𝕜}
     (hf : ∀ c, ∀ v ∉ s, f c v = 0)

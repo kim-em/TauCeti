@@ -7,19 +7,21 @@ module
 
 public import TauCeti.Analysis.Matrix.CharPowerSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuity of principal-minor coefficients
 
-For ultrametric seminormed coefficient rings, the coefficients of `det (1 - T A)` satisfy the
+For ultrametric seminormed coefficient rings, the coefficients of $`\det(1 - T(A))` satisfy the
 entrywise perturbation estimate
 
-`‖A.charCoeff n - B.charCoeff n‖ ≤ ε * M ^ (n - 1)`
+$`\|\operatorname{charCoeff}(A, n) - \operatorname{charCoeff}(B, n)\| \le \varepsilon \cdot M^{n - 1}`
 
-when both matrices have entries of norm at most `M`, corresponding entries differ by at most
-`ε`, and the size-`n` principal-minor families are summable. There is no factor depending on
-the number of minors or on the size of the index type. Over complete coefficient rings, the
-estimate applies in particular to matrices with null row majorants, by
-`Matrix.summable_principalMinor`.
+when both matrices have entries of norm at most $`M`, corresponding entries differ by at most
+$`\varepsilon`, and the size-$`n` principal-minor families are summable. There is no factor
+depending on the number of minors or on the size of the index type. Over complete coefficient rings,
+the estimate applies in particular to matrices with null row majorants, by
+{name}`Matrix.summable_principalMinor`.
 
 Consequently uniform entrywise convergence to a bounded matrix implies convergence of each
 coefficient, provided the principal-minor sums converge. This is the coefficientwise continuity
@@ -28,8 +30,8 @@ not assert convergence in Gauss norm without additional control of coefficient t
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
 -/
 
 public section
@@ -43,7 +45,7 @@ variable {ι R : Type*} [DecidableEq ι]
 
 /-- Fredholm coefficients are Lipschitz on entrywise bounded sets whenever the defining
 principal-minor sums converge. In particular, over a complete coefficient ring this applies to
-matrices with null row majorants (`Matrix.summable_principalMinor`).
+matrices with null row majorants ({name}`Matrix.summable_principalMinor`).
 Neither completeness nor Hausdorffness is needed once summability is supplied. -/
 theorem norm_charCoeff_sub_le {A B : Matrix ι ι R} {n : ℕ} {M ε : ℝ}
     (hM : 0 ≤ M) (hε : 0 ≤ ε) (hA : ∀ i j, ‖A i j‖ ≤ M) (hB : ∀ i j, ‖B i j‖ ≤ M)

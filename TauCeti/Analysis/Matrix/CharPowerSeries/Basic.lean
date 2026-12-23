@@ -11,91 +11,96 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 public import TauCeti.Analysis.Matrix.Ultra.Basic
 public import TauCeti.Analysis.SpecificLimits.ProductMajorant
 public import TauCeti.LinearAlgebra.Matrix.Minor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal-minor series of infinite matrices
 
-For a square matrix `A : Matrix ι ι R` over a commutative topological ring, indexed by an
-arbitrary (possibly infinite) type `ι`, this file uses the principal minors
-`A.principalMinor s = det (A i j)_{i, j ∈ s}` on finite sets `s` of indices
-(`Matrix.principalMinor`) to define the coefficients
+For a square matrix {forward_lean (ns := Matrix)}`(A : Matrix ι ι R)` over a commutative topological
+ring, indexed by an arbitrary (possibly infinite) type $`\iota`, this file uses the principal minors
+$`\operatorname{principalMinor}(A, s) = \det (A_{ij})_{i, j \in s}` on finite sets $`s` of indices
+({name}`Matrix.principalMinor`) to define the coefficients
 
-`A.charCoeff n = (-1) ^ n * ∑' s : {s : Finset ι // s.card = n}, A.principalMinor s`,
+$`\operatorname{charCoeff}(A, n) = (-1)^n \sum_{s \subseteq \iota,\ |s| = n} \operatorname{principalMinor}(A, s)`,
 
-and the power series `A.charPowerSeries` with these coefficients. For a finite index type these
-are exactly the coefficients of `det (1 - X A)`, Mathlib's `Matrix.charpolyRev`
-(`Matrix.charCoeff_eq_coeff_charpolyRev`). For infinite index types the series is the
-Fredholm determinant `det (1 - T A)` of Serre's theory of completely continuous endomorphisms
-of nonarchimedean Banach spaces, once the defining sums are known to converge.
+and the power series {forward}`Matrix.charPowerSeries` of $`A` with these coefficients. For a finite
+index type these are exactly the coefficients of $`\det(1 - X(A))`, Mathlib's
+{name}`Matrix.charpolyRev` ({forward}`Matrix.charCoeff_eq_coeff_charpolyRev`). For infinite index
+types the series is the Fredholm determinant $`\det(1 - T(A))` of Serre's theory of completely
+continuous endomorphisms of nonarchimedean Banach spaces, once the defining sums are known to
+converge.
 
 Over an ultrametric seminormed commutative ring, a product majorant
-`‖A.principalMinor s‖ ≤ ∏ i ∈ s, r i` controls convergence and growth:
+$`\|\operatorname{principalMinor}(A, s)\| \le \prod_{i \in s} r(i)` controls convergence and growth:
 
-* any common nonnegative bound on the size-`n` principal minors bounds the coefficient
-  (`Matrix.norm_charCoeff_le_of_principalMinor_le`);
-* if `r` tends to zero along the cofinite filter and the ring is complete, the principal
-  minors of each size form a summable family (`Matrix.summable_principalMinor_of_le_prod`);
-* if `ρ * r i ≤ q` off a finite set `T` and `ρ * r i ≤ B` everywhere, with `0 ≤ ρ`,
-  `0 ≤ q` and `1 ≤ B`, then `‖A.charCoeff n‖ * ρ ^ n ≤ B ^ #T * q ^ (n - #T)`
-  (`Matrix.norm_charCoeff_mul_pow_le_of_le_prod`);
-* if `r` tends to zero along the cofinite filter and the ring is normed, the series is
-  restricted at every radius, that is, entire (`Matrix.isRestricted_charPowerSeries_of_le_prod`).
+* any common nonnegative bound on the size-$`n` principal minors bounds the coefficient
+  ({forward}`Matrix.norm_charCoeff_le_of_principalMinor_le`);
+* if $`r` tends to zero along the cofinite filter and the ring is complete, the principal
+  minors of each size form a summable family ({forward}`Matrix.summable_principalMinor_of_le_prod`);
+* if $`\rho \cdot r(i) \le q` off a finite set $`T` and $`\rho \cdot r(i) \le B` everywhere, with
+  $`0 \le \rho`, $`0 \le q` and $`1 \le B`, then
+  $`\|\operatorname{charCoeff}(A, n)\| \cdot \rho^n \le B^{\#T} \cdot q^{n - \#T}`
+  ({forward}`Matrix.norm_charCoeff_mul_pow_le_of_le_prod`);
+* if $`r` tends to zero along the cofinite filter and the ring is normed, the series is restricted
+  at every radius, that is, entire ({forward}`Matrix.isRestricted_charPowerSeries_of_le_prod`).
 
 The last two estimates depend on the coefficients only through the bound
-`‖A.charCoeff n‖ ≤ c` for every nonnegative bound `c` of the `n`-fold products of `r`. They are
-instances of the real estimates `TauCeti.mul_pow_le_of_forall_prod_le` and
-`TauCeti.tendsto_mul_pow_of_forall_prod_le`, which assume only that bound and so apply equally
-to the coefficients of the Fredholm resolvent.
+$`\|\operatorname{charCoeff}(A, n)\| \le c` for every nonnegative bound $`c` of the $`n`-fold
+products of $`r`. They are instances of the real estimates
+{name}`TauCeti.mul_pow_le_of_forall_prod_le` and {name}`TauCeti.tendsto_mul_pow_of_forall_prod_le`,
+which assume only that bound and so apply equally to the coefficients of the Fredholm resolvent.
 
-Only summability requires completeness; none of these estimates requires `‖1‖ = 1`.
-Over an ultrametric seminormed commutative ring with `‖1‖ = 1`, row bounds `‖A i j‖ ≤ r i`
-supply the product majorant (`Matrix.norm_principalMinor_le`). They give the row-bound
-corollaries `Matrix.norm_charCoeff_le`, `Matrix.summable_principalMinor`,
-and `Matrix.norm_charCoeff_mul_pow_le`. When the ring is normed, they also give
-`Matrix.isRestricted_charPowerSeries`.
+Only summability requires completeness; none of these estimates requires $`\|1\| = 1`.
+Over an ultrametric seminormed commutative ring with $`\|1\| = 1`, row bounds $`\|A i j\| \le r i`
+supply the product majorant ({name}`Matrix.norm_principalMinor_le`). They give the row-bound
+corollaries {forward}`Matrix.norm_charCoeff_le`, {forward}`Matrix.summable_principalMinor`,
+and {forward}`Matrix.norm_charCoeff_mul_pow_le`. When the ring is normed, they also give
+{forward}`Matrix.isRestricted_charPowerSeries`.
 
-The tail estimate depends on `A` only through `r`, so it is uniform over every family of matrices
+The tail estimate depends on $`A` only through $`r`, so it is uniform over every family of matrices
 sharing one product majorant. The coefficients do not depend on an enumeration of the index type
-(`Matrix.charCoeff_submatrix_equiv`).
+({forward}`Matrix.charCoeff_submatrix_equiv`).
 
 The series is compatible with the operations on matrices that act on each principal minor:
 
-* it is unchanged by transposition (`Matrix.charPowerSeries_transpose`);
+* it is unchanged by transposition ({forward}`Matrix.charPowerSeries_transpose`);
 * it is unchanged by restriction to the range of an embedding of index types when the rows, or
   the columns, outside that range vanish, that is, under extension by zero
-  (`Matrix.charPowerSeries_submatrix_of_row_eq_zero`,
-  `Matrix.charPowerSeries_submatrix_of_col_eq_zero`);
-* when the principal minors of `A` are summable, a continuous ring morphism `f` carries it to
-  the series of `A.map f` (`Matrix.charPowerSeries_map`), and the series of `c • A` is that of
-  `A` with the variable scaled by `c`, `det (1 - T (c • A)) = det (1 - (c T) A)`
-  (`Matrix.charPowerSeries_smul`).
+  ({forward}`Matrix.charPowerSeries_submatrix_of_row_eq_zero`,
+  {forward}`Matrix.charPowerSeries_submatrix_of_col_eq_zero`);
+* when the principal minors of $`A` are summable, a continuous ring morphism $`f` carries it to the
+  series of $`\operatorname{map}(A, f)` ({forward}`Matrix.charPowerSeries_map`), and the series of
+  $`c \cdot A` is that of $`A` with the variable scaled by $`c`,
+  $`\det (1 - T (c \cdot A)) = \det (1 - (c T) A)` ({forward}`Matrix.charPowerSeries_smul`).
 
-The product-majorant results `Matrix.summable_principalMinor_of_le_prod` and
-`Matrix.isRestricted_charPowerSeries_of_le_prod` only require bounds on principal minors.
+The product-majorant results {forward}`Matrix.summable_principalMinor_of_le_prod` and
+{forward}`Matrix.isRestricted_charPowerSeries_of_le_prod` only require bounds on principal minors.
 They also apply to two-sided entry bounds whose diagonal products tend to zero, even
 when the rows themselves do not decay.
 
-The summability hypotheses in `Matrix.charPowerSeries_map` and
-`Matrix.charPowerSeries_smul` are needed because the coefficients are unconditional sums: the
-image of a non-summable family of minors may be summable with a nonzero
-sum. The scaling identities require only continuity of multiplication by each fixed scalar.
+The summability hypotheses in {forward}`Matrix.charPowerSeries_map` and
+{forward}`Matrix.charPowerSeries_smul` are needed because the coefficients are unconditional sums:
+the image of a non-summable family of minors may be summable with a nonzero sum. The scaling
+identities require only continuity of multiplication by each fixed scalar.
 
 ## Main definitions
 
-* `Matrix.charCoeff`: the signed sum of the principal minors of a given size.
-* `Matrix.charPowerSeries`: the power series with coefficients `Matrix.charCoeff`.
+* {forward}`Matrix.charCoeff`: the signed sum of the principal minors of a given size.
+* {forward}`Matrix.charPowerSeries`: the power series with coefficients {forward}`Matrix.charCoeff`.
 
 ## Implementation notes
 
-The coefficients are defined by an unconditional `tsum`, which is zero when the family is not
+The coefficients are defined by an unconditional {name}`tsum`, which is zero when the family is not
 summable. Statements about their values that need convergence carry the corresponding row-decay
 or product-majorant hypotheses; the norm bounds hold without them.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
 -/
 
@@ -120,9 +125,10 @@ section Defs
 
 variable [CommRing R] [TopologicalSpace R]
 
-/-- The `n`-th coefficient of the principal-minor series `det (1 - T A)`: `(-1) ^ n` times the
-sum of the principal minors of size `n`. The sum is an unconditional `tsum`, so it is only
-meaningful once the family of minors is summable (`Matrix.summable_principalMinor`). -/
+/-- The {lean}`n`-th coefficient of the principal-minor series $`\det(1 - T(A))`: $`(-1)^n` times
+the sum of the principal minors of size {lean}`n`. The sum is an unconditional {name}`tsum`, so it
+is only meaningful once the family of minors is summable
+({forward}`Matrix.summable_principalMinor`). -/
 noncomputable def charCoeff (A : Matrix ι ι R) (n : ℕ) : R :=
   (-1) ^ n * ∑' s : {s : Finset ι // s.card = n}, A.principalMinor s
 
@@ -136,9 +142,10 @@ theorem charCoeff_zero (A : Matrix ι ι R) : A.charCoeff 0 = 1 := by
     (hs (Subtype.ext (card_eq_zero.mp s.property))).elim]
   simp
 
-/-- **Extension by zero.** If every row of `A` outside the range of an embedding `e` vanishes,
-for instance if `A` extends a matrix on `ι` by zero, then restricting `A` along `e` does not
-change the coefficients of its principal-minor series. No convergence hypothesis is needed. -/
+/-- *Extension by zero.* If every row of {lean}`A` outside the range of an embedding {lean}`e`
+vanishes, for instance if {lean}`A` extends a matrix on {lean}`ι` by zero, then restricting
+{lean}`A` along {lean}`e` does not change the coefficients of its principal-minor series. No
+convergence hypothesis is needed. -/
 theorem charCoeff_submatrix_of_row_eq_zero (A : Matrix κ κ R) (e : ι ↪ κ)
     (hA : ∀ i ∉ Set.range e, ∀ j, A i j = 0) (n : ℕ) :
     (A.submatrix e e).charCoeff n = A.charCoeff n := by
@@ -172,18 +179,18 @@ theorem charCoeff_submatrix_equiv (A : Matrix κ κ R) (e : ι ≃ κ) (n : ℕ)
 theorem charCoeff_transpose (A : Matrix ι ι R) (n : ℕ) : Aᵀ.charCoeff n = A.charCoeff n := by
   simp only [charCoeff_def, principalMinor_transpose]
 
-/-- **Extension by zero, column form.** If every column of `A` outside the range of an embedding
-`e` vanishes, then restricting `A` along `e` does not change the coefficients of its
-principal-minor series. -/
+/-- *Extension by zero, column form.* If every column of {lean}`A` outside the range of an embedding
+{lean}`e` vanishes, then restricting {lean}`A` along {lean}`e` does not change the coefficients of
+its principal-minor series. -/
 theorem charCoeff_submatrix_of_col_eq_zero (A : Matrix κ κ R) (e : ι ↪ κ)
     (hA : ∀ j ∉ Set.range e, ∀ i, A i j = 0) (n : ℕ) :
     (A.submatrix e e).charCoeff n = A.charCoeff n := by
   rw [← charCoeff_transpose, transpose_submatrix,
     charCoeff_submatrix_of_row_eq_zero Aᵀ e (fun j hj i ↦ hA j hj i), charCoeff_transpose]
 
-/-- **Base change of coefficients.** A continuous ring morphism `f` carries the `n`-th
-coefficient of the principal-minor series of `A` to that of the matrix `A.map f`, provided the
-principal minors of `A` of size `n` are summable. -/
+/-- *Base change of coefficients.* A continuous ring morphism {lean}`f` carries the {lean}`n`-th
+coefficient of the principal-minor series of {lean}`A` to that of the matrix {lean}`A.map f`,
+provided the principal minors of {lean}`A` of size {lean}`n` are summable. -/
 theorem charCoeff_map {S : Type*} [CommRing S] [TopologicalSpace S] [T2Space S] (f : R →+* S)
     (hf : Continuous f) {A : Matrix ι ι R} {n : ℕ}
     (hA : Summable fun s : {s : Finset ι // s.card = n} ↦ A.principalMinor s) :
@@ -191,8 +198,9 @@ theorem charCoeff_map {S : Type*} [CommRing S] [TopologicalSpace S] [T2Space S] 
   rw [charCoeff_def, charCoeff_def, map_mul, map_pow, map_neg, map_one, hA.map_tsum f hf]
   simp only [principalMinor_map]
 
-/-- **Scaling.** Scaling `A` by `c` multiplies the `n`-th coefficient of its principal-minor
-series by `c ^ n`, provided the principal minors of `A` of size `n` are summable. -/
+/-- *Scaling.* Scaling {lean}`A` by {lean}`c` multiplies the {lean}`n`-th coefficient of its
+principal-minor series by $`c^n`, provided the principal minors of {lean}`A` of size {lean}`n` are
+summable. -/
 theorem charCoeff_smul [ContinuousConstSMul R R] [T2Space R] (c : R) {A : Matrix ι ι R} {n : ℕ}
     (hA : Summable fun s : {s : Finset ι // s.card = n} ↦ A.principalMinor s) :
     (c • A).charCoeff n = c ^ n * A.charCoeff n := by
@@ -202,7 +210,8 @@ theorem charCoeff_smul [ContinuousConstSMul R R] [T2Space R] (c : R) {A : Matrix
     exact tsum_congr fun s ↦ by rw [principalMinor_smul, s.property, smul_eq_mul]
   rw [charCoeff_def, charCoeff_def, hsum, mul_left_comm]
 
-/-- The principal-minor series `det (1 - T A)`, whose coefficients are `Matrix.charCoeff`. -/
+/-- The principal-minor series $`\det(1 - T(A))`, whose coefficients are {name}`Matrix.charCoeff`.
+-/
 noncomputable def charPowerSeries (A : Matrix ι ι R) : PowerSeries R :=
   PowerSeries.mk A.charCoeff
 
@@ -225,16 +234,17 @@ theorem charPowerSeries_submatrix_equiv (A : Matrix κ κ R) (e : ι ≃ κ) :
   ext n
   simp [charCoeff_submatrix_equiv]
 
-/-- **Extension by zero.** If every row of `A` outside the range of an embedding `e` vanishes,
-then restricting `A` along `e` does not change its principal-minor series. -/
+/-- *Extension by zero.* If every row of {lean}`A` outside the range of an embedding {lean}`e`
+vanishes, then restricting {lean}`A` along {lean}`e` does not change its principal-minor series. -/
 theorem charPowerSeries_submatrix_of_row_eq_zero (A : Matrix κ κ R) (e : ι ↪ κ)
     (hA : ∀ i ∉ Set.range e, ∀ j, A i j = 0) :
     (A.submatrix e e).charPowerSeries = A.charPowerSeries := by
   ext n
   simp [charCoeff_submatrix_of_row_eq_zero A e hA]
 
-/-- **Extension by zero, column form.** If every column of `A` outside the range of an embedding
-`e` vanishes, then restricting `A` along `e` does not change its principal-minor series. -/
+/-- *Extension by zero, column form.* If every column of {lean}`A` outside the range of an embedding
+{lean}`e` vanishes, then restricting {lean}`A` along {lean}`e` does not change its principal-minor
+series. -/
 theorem charPowerSeries_submatrix_of_col_eq_zero (A : Matrix κ κ R) (e : ι ↪ κ)
     (hA : ∀ j ∉ Set.range e, ∀ i, A i j = 0) :
     (A.submatrix e e).charPowerSeries = A.charPowerSeries := by
@@ -247,8 +257,9 @@ theorem charPowerSeries_transpose (A : Matrix ι ι R) : Aᵀ.charPowerSeries = 
   ext n
   simp
 
-/-- **Base change.** If the principal minors of `A` of each size are summable, a continuous ring
-morphism `f` carries the principal-minor series of `A` to that of the matrix `A.map f`. -/
+/-- *Base change.* If the principal minors of {lean}`A` of each size are summable, a continuous ring
+morphism {lean}`f` carries the principal-minor series of {lean}`A` to that of the matrix
+{lean}`A.map f`. -/
 theorem charPowerSeries_map {S : Type*} [CommRing S] [TopologicalSpace S] [T2Space S]
     (f : R →+* S) (hf : Continuous f) {A : Matrix ι ι R}
     (hA : ∀ n, Summable fun s : {s : Finset ι // s.card = n} ↦ A.principalMinor s) :
@@ -257,8 +268,9 @@ theorem charPowerSeries_map {S : Type*} [CommRing S] [TopologicalSpace S] [T2Spa
   rw [PowerSeries.coeff_map, coeff_charPowerSeries, coeff_charPowerSeries,
     charCoeff_map f hf (hA n)]
 
-/-- **Scaling.** If the principal minors of `A` of each size are summable, the principal-minor
-series of `c • A` is that of `A` with the variable rescaled by `c`: `H_{c A}(T) = H_A(c T)`. -/
+/-- *Scaling.* If the principal minors of {lean}`A` of each size are summable, the principal-minor
+series of $`c \cdot A` is that of {lean}`A` with the variable rescaled by {lean}`c`:
+$`H_{c A}(T) = H_A(c T)`. -/
 theorem charPowerSeries_smul [ContinuousConstSMul R R] [T2Space R] (c : R) {A : Matrix ι ι R}
     (hA : ∀ n, Summable fun s : {s : Finset ι // s.card = n} ↦ A.principalMinor s) :
     (c • A).charPowerSeries = PowerSeries.rescale c A.charPowerSeries := by
@@ -271,7 +283,7 @@ section Fintype
 variable [Fintype ι]
 
 /-- For a finite index type, the coefficients of the principal-minor series are those of
-`det (1 - X A)`. -/
+$`\det(1 - X(A))`. -/
 theorem charCoeff_eq_coeff_charpolyRev (A : Matrix ι ι R) (n : ℕ) :
     A.charCoeff n = A.charpolyRev.coeff n := by
   rw [charCoeff_def, coeff_charpolyRev, tsum_fintype]
@@ -279,7 +291,7 @@ theorem charCoeff_eq_coeff_charpolyRev (A : Matrix ι ι R) (n : ℕ) :
   congr 1
   exact (sum_subtype _ (fun s ↦ by simp) fun s ↦ A.principalMinor s).symm
 
-/-- For a finite index type, the principal-minor series is the polynomial `det (1 - X A)`. -/
+/-- For a finite index type, the principal-minor series is the polynomial $`\det(1 - X(A))`. -/
 theorem charPowerSeries_eq_charpolyRev (A : Matrix ι ι R) :
     A.charPowerSeries = (A.charpolyRev : PowerSeries R) := by
   ext n
@@ -292,7 +304,7 @@ theorem charPowerSeries_of_isEmpty [IsEmpty ι] (A : Matrix ι ι R) : A.charPow
   let _ : Fintype ι := Fintype.ofIsEmpty
   rw [charPowerSeries_eq_charpolyRev, charpolyRev_isEmpty, Polynomial.coe_one]
 
-/-- The principal-minor series of the zero matrix is `1`: every nonempty principal minor
+/-- The principal-minor series of the zero matrix is $`1`: every nonempty principal minor
 vanishes. -/
 @[simp]
 theorem charPowerSeries_zero : (0 : Matrix ι ι R).charPowerSeries = 1 := by
@@ -305,7 +317,7 @@ section ProductMajorants
 
 variable [SeminormedCommRing R] [IsUltrametricDist R]
 
-/-- A common nonnegative bound on the size-`n` principal minors bounds the `n`-th
+/-- A common nonnegative bound on the size-{lean}`n` principal minors bounds the {lean}`n`-th
 principal-minor coefficient. No convergence hypothesis is needed. -/
 theorem norm_charCoeff_le_of_principalMinor_le {A : Matrix ι ι R} {n : ℕ}
     {C : ℝ} (hC : 0 ≤ C) (hs : ∀ s : Finset ι, s.card = n → ‖A.principalMinor s‖ ≤ C) :
@@ -358,11 +370,11 @@ theorem summable_principalMinor_of_le_prod [CompleteSpace R] {A : Matrix ι ι R
   rw [abs_of_nonneg (prod_nonneg fun j _ ↦ hr₀ j)] at hs
   exact hs.not_gt hprod
 
-/-- **Uniform tail bound from principal minors.** Suppose the principal minors are bounded
-by products of nonnegative `r i`, and let `0 ≤ ρ`, `0 ≤ q`,
-`1 ≤ B`, and `T` a finite set of indices with `ρ * r i ≤ q` off `T` and `ρ * r i ≤ B`
-everywhere. Then `‖A.charCoeff n‖ * ρ ^ n ≤ B ^ #T * q ^ (n - #T)`, with truncated subtraction
-in the exponent. The bound depends on `A` only through `r`. -/
+/-- *Uniform tail bound from principal minors.* Suppose the principal minors are bounded by products
+of nonnegative $`r(i)`, and let $`0 \le \rho`, $`0 \le q`, $`1 \le B`, and {lean}`T` a finite set of
+indices with $`\rho \cdot r(i) \le q` off {lean}`T` and $`\rho \cdot r(i) \le B` everywhere. Then
+{lean}`‖A.charCoeff n‖ * ρ ^ n ≤ B ^ #T * q ^ (n - #T)`, with truncated subtraction in the exponent.
+The bound depends on {lean}`A` only through {lean}`r`. -/
 theorem norm_charCoeff_mul_pow_le_of_le_prod {A : Matrix ι ι R} {r : ι → ℝ}
     (hA : ∀ s : Finset ι, ‖A.principalMinor s‖ ≤ ∏ i ∈ s, r i)
     {ρ q B : ℝ} (hρ : 0 ≤ ρ) (hq₀ : 0 ≤ q) (hB : 1 ≤ B) (T : Finset ι)
@@ -396,27 +408,28 @@ section Ultra
 
 variable [SeminormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
 
-/-- **Coefficient bound.** If `r` bounds the rows of `A` and `C ≥ 0` bounds `∏ i ∈ s, r i` for
-every `n`-element set `s`, then `C` bounds the `n`-th coefficient of the principal-minor
-series. No convergence hypothesis is needed. -/
+/-- *Coefficient bound.* If {lean}`r` bounds the rows of {lean}`A` and $`C \ge 0` bounds
+$`\prod_{i \in s} r(i)` for every {lean}`n`-element set $`s`, then {name}`C` bounds the {lean}`n`-th
+coefficient of the principal-minor series. No convergence hypothesis is needed. -/
 theorem norm_charCoeff_le {A : Matrix ι ι R} {r : ι → ℝ} (hA : ∀ i j, ‖A i j‖ ≤ r i) {n : ℕ}
     {C : ℝ} (hC : 0 ≤ C) (hs : ∀ s : Finset ι, s.card = n → ∏ i ∈ s, r i ≤ C) :
     ‖A.charCoeff n‖ ≤ C :=
   norm_charCoeff_le_of_principalMinor_le hC fun s hs' ↦
     (norm_principalMinor_le hA s).trans (hs s hs')
 
-/-- **Summability of principal minors.** Over a complete ultrametric seminormed ring with
-`‖1‖ = 1`, if the rows of `A` are bounded by a family `r` tending to zero along the cofinite
-filter, then the principal minors of each fixed size form a summable family. -/
+/-- *Summability of principal minors.* Over a complete ultrametric seminormed ring with
+$`\|1\| = 1`, if the rows of {lean}`A` are bounded by a family {lean}`r` tending to zero along the
+cofinite filter, then the principal minors of each fixed size form a summable family. -/
 theorem summable_principalMinor [CompleteSpace R] {A : Matrix ι ι R} {r : ι → ℝ}
     (hA : ∀ i j, ‖A i j‖ ≤ r i) (hr : Tendsto r cofinite (𝓝 0)) (n : ℕ) :
     Summable fun s : {s : Finset ι // s.card = n} ↦ A.principalMinor s :=
   summable_principalMinor_of_le_prod (norm_principalMinor_le hA) hr n
 
-/-- **Uniform tail bound.** Suppose `r` bounds the rows of `A`, and let `0 ≤ ρ`, `0 ≤ q`,
-`1 ≤ B`, and `T` a finite set of indices with `ρ * r i ≤ q` off `T` and `ρ * r i ≤ B`
-everywhere. Then `‖A.charCoeff n‖ * ρ ^ n ≤ B ^ #T * q ^ (n - #T)`, with truncated subtraction
-in the exponent. The bound depends on `A` only through `r`. -/
+/-- *Uniform tail bound.* Suppose {lean}`r` bounds the rows of {lean}`A`, and let $`0 \le \rho`,
+$`0 \le q`, $`1 \le B`, and {lean}`T` a finite set of indices with $`\rho \cdot r(i) \le q` off
+{lean}`T` and $`\rho \cdot r(i) \le B` everywhere. Then
+{lean}`‖A.charCoeff n‖ * ρ ^ n ≤ B ^ #T * q ^ (n - #T)`, with truncated subtraction in the exponent.
+The bound depends on {lean}`A` only through {lean}`r`. -/
 theorem norm_charCoeff_mul_pow_le {A : Matrix ι ι R} {r : ι → ℝ} (hA : ∀ i j, ‖A i j‖ ≤ r i)
     {ρ q B : ℝ} (hρ : 0 ≤ ρ) (hq₀ : 0 ≤ q) (hB : 1 ≤ B) (T : Finset ι)
     (hT : ∀ i ∉ T, ρ * r i ≤ q) (hrB : ∀ i, ρ * r i ≤ B) (n : ℕ) :
@@ -430,7 +443,7 @@ section NormedUltra
 
 variable [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
 
-/-- **Entirety.** If the rows of `A` are bounded by a family tending to zero along the cofinite
+/-- *Entirety.* If the rows of {lean}`A` are bounded by a family tending to zero along the cofinite
 filter, then the principal-minor series is restricted at every radius. -/
 theorem isRestricted_charPowerSeries {A : Matrix ι ι R} {r : ι → ℝ}
     (hA : ∀ i j, ‖A i j‖ ≤ r i) (hr : Tendsto r cofinite (𝓝 0)) (c : ℝ) :

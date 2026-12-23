@@ -20,57 +20,66 @@ import TauCeti.Analysis.LaplaceTransform.Dini
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.MeasureTheory.Integral.Exp.Damped
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse Laplace transforms
 
-Let `q : ℝ → ℂ` have `t ↦ e^{-ct} q(t)` integrable on `(0, ∞)`, and let
-`Q(z) = ∫₀^∞ e^{-zt} q(t) dt` be its Laplace transform (DLMF 2.4.2; continuous on the closed
-half-plane `Re z ≥ c` and holomorphic on the open one by
-`TauCeti.continuousOn_setIntegral_cexp_neg_mul_smul` and
-`TauCeti.differentiableOn_setIntegral_cexp_neg_mul_smul`). Then at every `t > 0` where `q` is
-differentiable, for every `σ ≥ c`,
+Let $`q : \mathbb{R} \to \mathbb{C}` have $`t \mapsto e^{-ct} q(t)` integrable on $`(0, \infty)`,
+and let $`Q(z) = \int_0^\infty e^{-zt} q(t)\, dt` be its Laplace transform (DLMF 2.4.2; continuous
+on the closed half-plane $`\operatorname{Re} z \ge c` and holomorphic on the open one by
+{name}`TauCeti.continuousOn_setIntegral_cexp_neg_mul_smul` and
+{name}`TauCeti.differentiableOn_setIntegral_cexp_neg_mul_smul`). Then at every $`t > 0` where $`q`
+is differentiable, for every $`\sigma \ge c`,
 
-`q(t) = lim_{η → ∞} (2πi)⁻¹ ∫_{σ-iη}^{σ+iη} e^{tz} Q(z) dz`   (DLMF 2.4.3).
+$`q(t) = \lim_{\eta \to \infty} (2\pi i)^{-1} \int_{\sigma - i\eta}^{\sigma + i\eta} e^{tz} Q(z)\, dz`
+(DLMF 2.4.3).
 
-Conversely, let `Q` be holomorphic on a neighbourhood of a closed half-plane `Re z ≥ c`, with
-`Q(z) ∼ ∑ Γ(α_s) a_s z^{-α_s}` and `Q′(z) ∼ -∑ α_s Γ(α_s) a_s z^{-α_s-1}` as `z → ∞` in
-`Re z ≥ c`, where every `Re α_s` is positive. Then the improper Bromwich integral
-`q(t) = lim_{η → ∞} (2πi)⁻¹ ∫_{σ-iη}^{σ+iη} e^{tz} Q(z) dz` exists for every `t > 0` and does not
-depend on `σ ≥ c`, and `q(t) - ∑_{s<N} a_s t^{α_s - 1} = O(t^{Re α_N - 1})` as `t → 0+`
-(DLMF 2.4.4–2.4.5). No sign condition on `c` is needed.
+Conversely, let $`Q` be holomorphic on a neighbourhood of a closed half-plane
+$`\operatorname{Re} z \ge c`, with $`Q(z) \sim \sum \Gamma(\alpha_s) a_s z^{-\alpha_s}` and
+$`Q'(z) \sim -\sum \alpha_s \Gamma(\alpha_s) a_s z^{-\alpha_s-1}` as $`z \to \infty` in
+$`\operatorname{Re} z \ge c`, where every $`\operatorname{Re} \alpha_s` is positive. Then the
+improper Bromwich integral
+$`q(t) = \lim_{\eta \to \infty} (2\pi i)^{-1} \int_{\sigma - i\eta}^{\sigma + i\eta} e^{tz} Q(z)\, dz`
+exists for every $`t > 0` and does not depend on $`\sigma \ge c`, and
+$`q(t) - \sum_{s<N} a_s t^{\alpha_s - 1} = O(t^{\operatorname{Re} \alpha_N - 1})` as $`t \to 0+`
+(DLMF 2.4.4–2.4.5). No sign condition on $`c` is needed.
 
-The Bromwich integrals are written with the path `z = σ + iy`, `dz = i dy`, as
-`(2πi)⁻¹ ∫_{-η}^{η} e^{t(σ+iy)} Q(σ+iy) i dy`.
+The Bromwich integrals are written with the path $`z = \sigma + iy`, $`dz = i\, dy`, as
+$`(2\pi i)^{-1} \int_{-\eta}^{\eta} e^{t(\sigma+iy)} Q(\sigma+iy)\, i\, dy`.
 
 ## Main results
 
-* `TauCeti.tendsto_inverseLaplace_of_differentiableAt`: the inversion formula DLMF 2.4.3.
-* `TauCeti.tendsto_inverseLaplace_cpow_neg`: the Bromwich integral of `z^{-α}` is
-  `t^{α-1}/Γ(α)` for `Re α > 0`.
-* `TauCeti.tendsto_inverseLaplace_sub`: Bromwich integrals of a function tending to `0` at
+* {forward}`TauCeti.tendsto_inverseLaplace_of_differentiableAt`: the inversion formula DLMF 2.4.3.
+* {forward}`TauCeti.tendsto_inverseLaplace_cpow_neg`: the Bromwich integral of $`z^{-\alpha}` is
+  $`t^{\alpha-1}/\Gamma(\alpha)` for $`\operatorname{Re} \alpha > 0`.
+* {forward}`TauCeti.tendsto_inverseLaplace_sub`: Bromwich integrals of a function tending to $`0` at
   infinity in a half-plane do not depend on the line.
-* `TauCeti.exists_inverseLaplace_isBigO_of_one_lt`,
-  `TauCeti.exists_inverseLaplace_isBigO_of_deriv`: a function with power decay of order greater
-  than `1`, or of positive order together with its derivative, has a Bromwich integral
-  independent of the line, for every real `t` respectively every `t ≠ 0`, of order `t^{a-1}` as
-  `t → 0+`.
-* `Asymptotics.exists_inverseLaplace_hasExpansion_of_re_pos`,
-  `Asymptotics.exists_inverseLaplace_hasExpansion`: DLMF 2.4.4–2.4.5.
+* {forward}`TauCeti.exists_inverseLaplace_isBigO_of_one_lt`,
+  {forward}`TauCeti.exists_inverseLaplace_isBigO_of_deriv`: a function with power decay of order
+  greater than $`1`, or of positive order together with its derivative, has a Bromwich integral
+  independent of the line, for every real $`t` respectively every $`t \ne 0`, of order $`t^{a-1}` as
+  $`t \to 0+`.
+* {forward}`Asymptotics.exists_inverseLaplace_hasExpansion_of_re_pos`,
+  {forward}`Asymptotics.exists_inverseLaplace_hasExpansion`: DLMF 2.4.4–2.4.5.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, Chapter 2 (F. W. J. Olver and R. Wong),
-  §2.4(ii), <https://dlmf.nist.gov/2.4.ii>, equations 2.4.2–2.4.5.
+* NIST _Digital Library of Mathematical Functions_, Chapter 2 (F. W. J. Olver and R. Wong),
+  §2.4(ii), {url}`https://dlmf.nist.gov/2.4.ii`, equations 2.4.2–2.4.5.
 
-Adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>): the inversion
-formula from `DLMF/AsymptoticApproximations/Integrals/Watson.lean` (`laplace_inversion`,
-`tendsto_bromwichPartialIntegral_Gamma_cpow`), here derived from the two-sided inversion at a
-Dini point; the power-decay inversion from `DLMFMathlib/Analysis/Complex/LaplaceInversion.lean`
-(`exists_inverseLaplace_of_norm_le_rpow`, `tendsto_integral_exp_mul_vertical_of_deriv`,
-`exists_inverseLaplace_of_deriv_norm_le_rpow`); and the expansion from
-`DLMF/AsymptoticApproximations/Integrals/InverseLaplace.lean`
-(`exists_inverseLaplace_hasExpansion'`), here without the condition `c > 0`.
+Adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`): the inversion
+formula from the source file DLMF/AsymptoticApproximations/Integrals/Watson.lean (the source's
+Laplace inversion theorem, the source's limit of Bromwich partial integrals of complex powers), here
+derived from the two-sided inversion at a Dini point; the power-decay inversion from the source file
+DLMFMathlib/Analysis/Complex/LaplaceInversion.lean (the source's inverse Laplace existence lemma
+under a power-decay norm bound, the source's limit lemma for vertical exponential integrals under a
+derivative bound, the source's inverse Laplace existence lemma under a power-decay bound on the
+derivative); and the expansion from the source file
+DLMF/AsymptoticApproximations/Integrals/InverseLaplace.lean (the source's primed inverse Laplace
+theorem for asymptotic expansions), here without the condition $`c > 0`.
 -/
 
 public section
@@ -82,17 +91,17 @@ open scoped Topology Real Interval
 
 namespace TauCeti
 
-/-- The Bromwich normalisation: `(2πi)⁻¹ ∫ F(y) i dy = (2π)⁻¹ ∫ F(y) dy`. -/
+/-- The Bromwich normalisation: $`(2\pi i)^{-1} \int F(y)\, i\, dy = (2\pi)^{-1} \int F(y)\, dy`. -/
 private theorem inv_two_pi_I_mul_intervalIntegral_mul_I (F : ℝ → ℂ) (a b : ℝ) :
     (2 * π * I)⁻¹ * ∫ y in a..b, F y * I = (2 * π : ℂ)⁻¹ * ∫ y in a..b, F y := by
   rw [intervalIntegral.integral_mul_const, mul_inv, mul_comm (∫ y in a..b, F y) I, ← mul_assoc,
     mul_assoc _ I⁻¹ I, inv_mul_cancel₀ I_ne_zero, mul_one]
 
-/-- **The inversion formula for the Laplace transform** (DLMF 2.4.3). If `e^{-ct} q(t)` is
-integrable on `(0, ∞)` and `q` is differentiable at `t > 0`, then for every `σ ≥ c` the
+/-- *The inversion formula for the Laplace transform* (DLMF 2.4.3). If $`e^{-ct} q(t)` is integrable
+on $`(0, \infty)` and {lean}`q` is differentiable at $`t > 0`, then for every $`\sigma \ge c` the
 symmetric truncations of the Bromwich integral
-`(2πi)⁻¹ ∫_{σ-iη}^{σ+iη} e^{tz} Q(z) dz` of the Laplace transform `Q(z) = ∫₀^∞ e^{-zu} q(u) du`
-tend to `q(t)` as `η → ∞`. -/
+$`(2\pi i)^{-1} \int_{\sigma - i\eta}^{\sigma + i\eta} e^{tz} Q(z)\, dz` of the Laplace transform
+$`Q(z) = \int_0^\infty e^{-zu} q(u)\, du` tend to $`q(t)` as $`\eta \to \infty`. -/
 theorem tendsto_inverseLaplace_of_differentiableAt {q : ℝ → ℂ} {c σ t : ℝ}
     (hq : IntegrableOn (fun t => Real.exp (-c * t) • q t) (Ioi 0)) (hσ : c ≤ σ) (ht : 0 < t)
     (hqt : DifferentiableAt ℝ q t) :
@@ -131,8 +140,10 @@ theorem tendsto_inverseLaplace_of_differentiableAt {q : ℝ → ℂ} {c σ t : �
     simp only [indicator_mul_right]
   rw [hi, mul_comm, mul_comm (t : ℂ)]
 
-/-- **The Bromwich integral of a complex power.** For `Re α > 0`, `σ > 0` and `t > 0`, the
-symmetric truncations of `(2πi)⁻¹ ∫_{σ-iη}^{σ+iη} e^{tz} z^{-α} dz` tend to `t^{α-1}/Γ(α)`. -/
+/-- *The Bromwich integral of a complex power.* For $`\operatorname{Re} \alpha > 0`, $`\sigma > 0`
+and $`t > 0`, the symmetric truncations of
+$`(2\pi i)^{-1} \int_{\sigma - i\eta}^{\sigma + i\eta} e^{tz} z^{-\alpha}\, dz` tend to
+$`t^{\alpha-1}/\Gamma(\alpha)`. -/
 theorem tendsto_inverseLaplace_cpow_neg {α : ℂ} (hα : 0 < α.re) {σ t : ℝ} (hσ : 0 < σ)
     (ht : 0 < t) :
     Tendsto (fun η : ℝ => (2 * π * I)⁻¹ *
@@ -159,10 +170,11 @@ theorem tendsto_inverseLaplace_cpow_neg {α : ℂ} (hα : 0 < α.re) {σ t : ℝ
   refine setIntegral_congr_fun measurableSet_Ioi fun u _ => ?_
   ring
 
-/-- **The Bromwich integral does not depend on the line.** If `R` is continuous on the closed
-half-plane `c ≤ Re z`, holomorphic on the open one, and tends to `0` at infinity in the closed
-half-plane, then for every real `t` the truncated Bromwich integrals of `R` on two lines
-`Re z = d` and `Re z = e` with `c ≤ d, e` differ by a quantity that tends to `0`. -/
+/-- *The Bromwich integral does not depend on the line.* If {lean}`R` is continuous on the closed
+half-plane $`c \le \operatorname{Re} z`, holomorphic on the open one, and tends to $`0` at infinity
+in the closed half-plane, then for every real {lean}`t` the truncated Bromwich integrals of
+{lean}`R` on two lines $`\operatorname{Re} z = d` and $`\operatorname{Re} z = e` with $`c \le d, e`
+differ by a quantity that tends to $`0`. -/
 theorem tendsto_inverseLaplace_sub {R : ℂ → ℂ} {c d e : ℝ} (t : ℝ) (hd : c ≤ d) (he : c ≤ e)
     (hRc : ContinuousOn R {z | c ≤ z.re}) (hR : DifferentiableOn ℂ R {z | c < z.re})
     (hR0 : Tendsto R (Bornology.cobounded ℂ ⊓ 𝓟 {z | c ≤ z.re}) (𝓝 0)) :
@@ -198,8 +210,9 @@ private theorem tendsto_inverseLaplace_of_integrable {R : ℂ → ℂ} {σ t : �
   simp only [inv_two_pi_I_mul_intervalIntegral_mul_I]
   exact (intervalIntegral_tendsto_integral h tendsto_neg_atTop_atBot tendsto_id).const_mul _
 
-/-- A bound `‖R(σ + iy)‖ ≤ C ‖σ + iy‖^{-a}` with `a > 1` and `σ > 0` makes the Bromwich integrand
-integrable on the line, with the integral bounded by `e^{tσ} C σ^{1-a} ∫ ‖1 + iy‖^{-a} dy`. -/
+/-- A bound $`\|R(\sigma + iy)\| \le C \|\sigma + iy\|^{-a}` with $`a > 1` and $`\sigma > 0` makes
+the Bromwich integrand integrable on the line, with the integral bounded by
+$`e^{t\sigma} C \sigma^{1-a} \int \|1 + iy\|^{-a}\, dy`. -/
 private theorem integrable_and_norm_integral_le {R : ℂ → ℂ} {σ C t a : ℝ} (hσ : 0 < σ)
     (ha : 1 < a) (hR : Continuous fun y : ℝ => R (σ + y * I))
     (hb : ∀ y : ℝ, ‖R (σ + y * I)‖ ≤ C * ‖(σ : ℂ) + y * I‖ ^ (-a)) :
@@ -218,11 +231,11 @@ private theorem integrable_and_norm_integral_le {R : ℂ → ℂ} {σ C t a : �
   refine (norm_integral_le_of_norm_le hi (.of_forall hb')).trans_eq ?_
   rw [integral_const_mul, integral_norm_add_mul_I_rpow_neg, abs_of_pos hσ]
 
-/-- **Inverse Laplace transforms of absolutely integrable decay.** Let `R` be continuous on the
-closed half-plane `c ≤ Re z` and holomorphic on the open one, with `R(z) = O(‖z‖^{-a})` at
-infinity in the closed half-plane, for some `a > 1`. Then the Bromwich integral `q(t)` of `R`
-exists for every real `t` and does not depend on the line `Re z = σ ≥ c`, and
-`q(t) = O(t^{a-1})` as `t → 0+`. -/
+/-- *Inverse Laplace transforms of absolutely integrable decay.* Let {lean}`R` be continuous on the
+closed half-plane $`c \le \operatorname{Re} z` and holomorphic on the open one, with
+$`R(z) = O(\|z\|^{-a})` at infinity in the closed half-plane, for some $`a > 1`. Then the Bromwich
+integral $`q(t)` of {lean}`R` exists for every real $`t` and does not depend on the line
+$`\operatorname{Re} z = \sigma \ge c`, and $`q(t) = O(t^{a-1})` as $`t \to 0+`. -/
 theorem exists_inverseLaplace_isBigO_of_one_lt {R : ℂ → ℂ} {c a : ℝ} (ha : 1 < a)
     (hRc : ContinuousOn R {z | c ≤ z.re}) (hR : DifferentiableOn ℂ R {z | c < z.re})
     (hRa : R =O[Bornology.cobounded ℂ ⊓ 𝓟 {z | c ≤ z.re}] fun z => ‖z‖ ^ (-a)) :
@@ -274,9 +287,10 @@ theorem exists_inverseLaplace_isBigO_of_one_lt {R : ℂ → ℂ} {c a : ℝ} (ha
       rw [mul_inv_cancel₀ ht.ne', Real.inv_rpow ht.le, ← Real.rpow_neg ht.le, neg_sub]
       ring
 
-/-- **Integration by parts in the Bromwich integral.** Let `R` be holomorphic at every point of
-the line `Re z = σ` and tend to `0` along it, and let `t ≠ 0`. If the truncated Bromwich
-integrals of `R′` tend to `L`, then those of `R` tend to `-L / t`. -/
+/-- *Integration by parts in the Bromwich integral.* Let {lean}`R` be holomorphic at every point of
+the line $`\operatorname{Re} z = \sigma` and tend to $`0` along it, and let $`t \ne 0`. If the
+truncated Bromwich integrals of $`R'` tend to {lean}`L`, then those of {lean}`R` tend to $`-L / t`.
+-/
 theorem tendsto_inverseLaplace_of_deriv {R : ℂ → ℂ} {σ t : ℝ} {L : ℂ} (ht : t ≠ 0)
     (hR : ∀ y : ℝ, AnalyticAt ℂ R (σ + y * I))
     (hzero : Tendsto (fun y : ℝ => R (σ + y * I)) (cocompact ℝ) (𝓝 0))
@@ -334,10 +348,11 @@ theorem tendsto_inverseLaplace_of_deriv {R : ℂ → ℂ} {σ t : ℝ} {L : ℂ}
   simp only [sub_self, mul_zero, zero_div, zero_sub] at h
   exact h.congr fun T => (he T).symm
 
-/-- **Inverse Laplace transforms of power decay.** Let `R` be holomorphic on a neighbourhood of
-the closed half-plane `c ≤ Re z`, with `R(z) = O(‖z‖^{-a})` and `R′(z) = O(‖z‖^{-a-1})` at
-infinity there, for some `a > 0`. Then the Bromwich integral `q(t)` of `R` exists for every
-`t ≠ 0` and does not depend on the line `Re z = σ ≥ c`, and `q(t) = O(t^{a-1})` as `t → 0+`. -/
+/-- *Inverse Laplace transforms of power decay.* Let {lean}`R` be holomorphic on a neighbourhood of
+the closed half-plane $`c \le \operatorname{Re} z`, with $`R(z) = O(\|z\|^{-a})` and
+$`R'(z) = O(\|z\|^{-a-1})` at infinity there, for some $`a > 0`. Then the Bromwich integral $`q(t)`
+of {lean}`R` exists for every $`t \ne 0` and does not depend on the line
+$`\operatorname{Re} z = \sigma \ge c`, and $`q(t) = O(t^{a-1})` as $`t \to 0+`. -/
 theorem exists_inverseLaplace_isBigO_of_deriv {R : ℂ → ℂ} {c a : ℝ} (ha : 0 < a)
     (hR : AnalyticOnNhd ℂ R {z | c ≤ z.re})
     (hRa : R =O[Bornology.cobounded ℂ ⊓ 𝓟 {z | c ≤ z.re}] fun z => ‖z‖ ^ (-a))
@@ -382,7 +397,8 @@ private theorem inverseLaplace_sub_sum {Q : ℂ → ℂ} {P : ℕ → ℂ → �
     intervalIntegral.integral_finsetSum fun s _ => (hc _ (hP s)).intervalIntegrable _ _,
     mul_sub, Finset.mul_sum]
 
-/-- The Bromwich integral of `Γ(α) b z^{-α}` is `b t^{α-1}` for `Re α > 0`, `σ > 0`, `t > 0`. -/
+/-- The Bromwich integral of $`\Gamma(\alpha) b z^{-\alpha}` is $`b t^{\alpha-1}` for
+$`\operatorname{Re} \alpha > 0`, $`\sigma > 0`, $`t > 0`. -/
 private theorem tendsto_inverseLaplace_cpow_neg_mul {α b : ℂ} (hα : 0 < α.re) {σ t : ℝ}
     (hσ : 0 < σ) (ht : 0 < t) :
     Tendsto (fun η : ℝ => (2 * π * I)⁻¹ *
@@ -399,8 +415,9 @@ private theorem tendsto_inverseLaplace_cpow_neg_mul {α b : ℂ} (hα : 0 < α.r
   funext y
   ring
 
-/-- The remainder after `N` terms of an expansion `∑ Γ(α_s) a_s z^{-α_s}`, on a half-plane
-`c ≤ Re z` with `c > 0`, has a Bromwich integral of order `t^{Re α_N - 1}` as `t → 0+`. -/
+/-- The remainder after {lean}`N` terms of an expansion $`\sum \Gamma(\alpha_s) a_s z^{-\alpha_s}`,
+on a half-plane $`c \le \operatorname{Re} z` with $`c > 0`, has a Bromwich integral of order
+$`t^{\operatorname{Re} \alpha_N - 1}` as $`t \to 0+`. -/
 private theorem exists_inverseLaplace_sub_sum {Q : ℂ → ℂ} {c : ℝ} {α a : ℕ → ℂ} {N : ℕ}
     (hc : 0 < c) (hQ : AnalyticOnNhd ℂ Q {z | c ≤ z.re}) (hαN : 0 < (α N).re)
     (hexp : (fun z => Q z - ∑ s ∈ Finset.range N, z ^ (-α s) * (Gamma (α s) * a s))
@@ -445,13 +462,15 @@ namespace Asymptotics
 
 open TauCeti
 
-/-- **Inverse Laplace transforms of asymptotic expansions** (DLMF 2.4.4–2.4.5), for exponents
-with positive real parts. Let `Q` be holomorphic on a neighbourhood of the closed half-plane
-`c ≤ Re z`, with `Q(z) ∼ ∑ Γ(α_s) a_s z^{-α_s}` and `Q′(z) ∼ -∑ α_s Γ(α_s) a_s z^{-α_s-1}` as
-`z → ∞` in that half-plane, in the sense of `Asymptotics.HasAsymptoticExpansion`, where every
-`Re α_s` is positive. Then the Bromwich integral `q(t)` of `Q` exists for every `t > 0`, does not
-depend on the line `Re z = σ ≥ c`, and `q(t) - ∑_{s<N} a_s t^{α_s - 1} = O(t^{Re α_N - 1})` as
-`t → 0+`, for every `N`. -/
+/-- *Inverse Laplace transforms of asymptotic expansions* (DLMF 2.4.4–2.4.5), for exponents with
+positive real parts. Let {lean}`Q` be holomorphic on a neighbourhood of the closed half-plane
+$`c \le \operatorname{Re} z`, with $`Q(z) \sim \sum \Gamma(\alpha_s) a_s z^{-\alpha_s}` and
+$`Q'(z) \sim -\sum \alpha_s \Gamma(\alpha_s) a_s z^{-\alpha_s-1}` as $`z \to \infty` in that
+half-plane, in the sense of {name}`Asymptotics.HasAsymptoticExpansion`, where every
+$`\operatorname{Re} \alpha_s` is positive. Then the Bromwich integral $`q(t)` of {lean}`Q` exists
+for every $`t > 0`, does not depend on the line $`\operatorname{Re} z = \sigma \ge c`, and
+$`q(t) - \sum_{s<N} a_s t^{\alpha_s - 1} = O(t^{\operatorname{Re} \alpha_N - 1})` as $`t \to 0+`,
+for every $`N`. -/
 theorem exists_inverseLaplace_hasExpansion_of_re_pos {Q : ℂ → ℂ} {c : ℝ} {α a : ℕ → ℂ}
     (hQ : ∃ U : Set ℂ, IsOpen U ∧ {z | c ≤ z.re} ⊆ U ∧ DifferentiableOn ℂ Q U)
     (hα : ∀ s, 0 < (α s).re)
@@ -500,12 +519,15 @@ theorem exists_inverseLaplace_hasExpansion_of_re_pos {Q : ℂ → ℂ} {c : ℝ}
   exact hbN.congr' (eventually_nhdsWithin_of_forall fun t ht => (he t ht).symm)
     EventuallyEq.rfl
 
-/-- **Inverse Laplace transforms of asymptotic expansions** (DLMF 2.4.4–2.4.5). Let `Q` be
-holomorphic on a neighbourhood of the closed half-plane `c ≤ Re z`, with
-`Q(z) ∼ ∑ Γ(α_s) a_s z^{-α_s}` and `Q′(z) ∼ -∑ α_s Γ(α_s) a_s z^{-α_s-1}` as `z → ∞` in that
-half-plane, where `Re α_0 > 0` and the real parts `Re α_s` strictly increase. Then the Bromwich
-integral `q(t)` of `Q` exists for every `t > 0`, does not depend on the line `Re z = σ ≥ c`, and
-`q(t) - ∑_{s<N} a_s t^{α_s - 1} = O(t^{Re α_N - 1})` as `t → 0+`, for every `N`. -/
+/-- *Inverse Laplace transforms of asymptotic expansions* (DLMF 2.4.4–2.4.5). Let {lean}`Q` be
+holomorphic on a neighbourhood of the closed half-plane $`c \le \operatorname{Re} z`, with
+$`Q(z) \sim \sum \Gamma(\alpha_s) a_s z^{-\alpha_s}` and
+$`Q'(z) \sim -\sum \alpha_s \Gamma(\alpha_s) a_s z^{-\alpha_s-1}` as $`z \to \infty` in that
+half-plane, where $`\operatorname{Re} \alpha_0 > 0` and the real parts $`\operatorname{Re} \alpha_s`
+strictly increase. Then the Bromwich integral $`q(t)` of {lean}`Q` exists for every $`t > 0`, does
+not depend on the line $`\operatorname{Re} z = \sigma \ge c`, and
+$`q(t) - \sum_{s<N} a_s t^{\alpha_s - 1} = O(t^{\operatorname{Re} \alpha_N - 1})` as $`t \to 0+`,
+for every $`N`. -/
 theorem exists_inverseLaplace_hasExpansion {Q : ℂ → ℂ} {c : ℝ} {α a : ℕ → ℂ}
     (hQ : ∃ U : Set ℂ, IsOpen U ∧ {z | c ≤ z.re} ⊆ U ∧ DifferentiableOn ℂ Q U)
     (hα0 : 0 < (α 0).re) (hα : StrictMono fun s => (α s).re)

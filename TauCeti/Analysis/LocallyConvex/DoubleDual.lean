@@ -9,63 +9,80 @@ public import TauCeti.Analysis.LocallyConvex.Barrelled
 public import TauCeti.Analysis.LocallyConvex.Bipolar
 public import TauCeti.Analysis.LocallyConvex.SeparatingDual
 public import TauCeti.Analysis.LocallyConvex.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical evaluation into the strong bidual of a locally convex space
 
-Every topological vector space `E` over a normed field `𝕜` admits the canonical linear evaluation
-`ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) : E →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)`, sending a
-vector `x` to `f ↦ f x`. Unlike the normed setting, this map is neither automatically continuous
-nor automatically isometric, because the strong dual carries the topology of uniform convergence on
-von Neumann bounded subsets rather than a single operator norm.
+Every topological vector space $`E` over a normed field $`\mathbb{k}` admits the canonical linear
+evaluation $`\operatorname{applyₗ}(\mathbb{k}, \operatorname{id})`, a $`\mathbb{k}`-linear map from
+$`E` to $`\operatorname{StrongDual}(\mathbb{k}, \operatorname{StrongDual}(\mathbb{k}, E))`, sending
+a vector $`x` to $`f \mapsto f x`. Unlike the normed setting, this map is neither automatically
+continuous nor automatically isometric, because the strong dual carries the topology of uniform
+convergence on von Neumann bounded subsets rather than a single operator norm.
 
-Over `ℝ` or `ℂ` (`RCLike 𝕜`), without any barrelledness, completeness, or separation assumption,
-canonical evaluation on a locally convex space is inverse-continuous at the origin
-(`TauCeti.comap_applyₗ_le_nhds_zero`): the polar `U°` of a closed absolutely convex neighborhood
-`U` of `0` is von Neumann bounded in `StrongDual 𝕜 E` (`StrongDual.isVonNBounded_polar`), and
-functionals bounded by `1` on `U°` pull back under evaluation to the bipolar `U°° = U`
-(`AbsConvex.bipolar_eq_closure`). More generally, any map `ev : E → StrongDual 𝕜 G` that recovers
-canonical evaluation along a continuous linear map `p : StrongDual 𝕜 E →L[𝕜] G`,
-`ev x (p φ) = φ x`, factors `applyₗ` through the continuous transpose `precomp 𝕜 p` and hence
-satisfies `comap ev (𝓝 0) ≤ 𝓝 0` (`TauCeti.comap_le_nhds_zero_of_forall_apply_eq`). By
-`IsTopologicalAddGroup.isInducing_iff_nhds_zero`, a continuous additive homomorphism with this
-property is inducing (`TauCeti.isInducing_of_forall_apply_eq_of_continuous`), a topological
-embedding when `E` is `T₁` (`TauCeti.isEmbedding_of_forall_apply_eq_of_continuous`), and — when
-`ev` is linear and surjective — a topological linear isomorphism `E ≃L[𝕜] StrongDual 𝕜 G`
-(`TauCeti.strongDualEquivOfForallApplyEq`). Taking `p = .id 𝕜 _` gives the strong-bidual cases
-`TauCeti.isInducing_applyₗ_of_continuous`, `TauCeti.isEmbedding_applyₗ_of_continuous`, and
-`TauCeti.strongBidualEquivOfContinuousOfSurjective`.
+Over $`\mathbb{R}` or $`\mathbb{C}` ({forward_lean}`RCLike 𝕜`), without any barrelledness,
+completeness, or separation assumption, canonical evaluation on a locally convex space is
+inverse-continuous at the origin ({forward}`TauCeti.comap_applyₗ_le_nhds_zero`): the polar
+$`U^\circ` of a closed absolutely convex neighborhood $`U` of $`0` is von Neumann bounded in
+$`\operatorname{StrongDual}(\mathbb{k}, E)` ({name}`StrongDual.isVonNBounded_polar`), and
+functionals bounded by $`1` on $`U^\circ` pull back under evaluation to the bipolar
+$`U^{\circ\circ} = U` ({name}`AbsConvex.bipolar_eq_closure`). More generally, any map
+$`\operatorname{ev} : E \to \operatorname{StrongDual}(\mathbb{k}, G)` that recovers canonical
+evaluation along a continuous linear map $`p` from $`\operatorname{StrongDual}(\mathbb{k}, E)` to
+$`G`, $`\operatorname{ev}(x)(p(\varphi)) = \varphi(x)`, factors
+{forward_lean (ns := ContinuousLinearMap)}`applyₗ` through the continuous transpose
+$`\operatorname{precomp}(\mathbb{k}, p)` and hence satisfies
+$`\operatorname{comap}(\operatorname{ev}, \mathcal{N}(0)) \le \mathcal{N}(0)`
+({forward}`TauCeti.comap_le_nhds_zero_of_forall_apply_eq`). By
+{name}`IsTopologicalAddGroup.isInducing_iff_nhds_zero`, a continuous additive homomorphism with this
+property is inducing ({forward}`TauCeti.isInducing_of_forall_apply_eq_of_continuous`), a topological
+embedding when $`E` is $`T_1` ({forward}`TauCeti.isEmbedding_of_forall_apply_eq_of_continuous`), and
+— when $`\operatorname{ev}` is linear and surjective — a topological linear isomorphism
+$`E \simeq_{L[\mathbb{k}]} \operatorname{StrongDual}(\mathbb{k}, G)`
+({forward}`TauCeti.strongDualEquivOfForallApplyEq`). Taking
+$`p = \operatorname{id}` gives the strong-bidual cases
+{forward}`TauCeti.isInducing_applyₗ_of_continuous`,
+{forward}`TauCeti.isEmbedding_applyₗ_of_continuous`, and
+{forward}`TauCeti.strongBidualEquivOfContinuousOfSurjective`.
 
-On a barrelled space `E`, every von Neumann bounded set of continuous semilinear operators into a
-polynormable space is equicontinuous (`Bornology.IsVonNBounded.equicontinuous`). Hence
-`ContinuousLinearMap.applyₗ` is continuous (`TauCeti.continuous_applyₗ`), bundling canonical
-evaluation into `TauCeti.strongEval 𝕜 E : E →L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)` and upgrading
-surjectivity on a barrelled `T₁` locally convex space directly to
-`TauCeti.strongBidualEquivOfSurjective`.
+On a barrelled space $`E`, every von Neumann bounded set of continuous semilinear operators into a
+polynormable space is equicontinuous ({name}`Bornology.IsVonNBounded.equicontinuous`). Hence
+{name}`ContinuousLinearMap.applyₗ` is continuous ({forward}`TauCeti.continuous_applyₗ`), bundling
+canonical evaluation into the continuous linear map {forward}`TauCeti.strongEval` from $`E` to
+$`\operatorname{StrongDual}(\mathbb{k}, \operatorname{StrongDual}(\mathbb{k}, E))` and
+upgrading surjectivity on a barrelled $`T_1` locally convex space directly to
+{forward}`TauCeti.strongBidualEquivOfSurjective`.
 
 ## Main declarations
 
-* `TauCeti.comap_applyₗ_le_nhds_zero`, `TauCeti.comap_le_nhds_zero_of_forall_apply_eq`: inverse
-  continuity at `0` of canonical strong-bidual evaluation and of general evaluation maps over `ℝ`
-  or `ℂ`.
-* `TauCeti.isInducing_of_forall_apply_eq_of_continuous`,
-  `TauCeti.strongDualEquivOfForallApplyEq`: inducing property and `E ≃L[𝕜] StrongDual 𝕜 G`
-  constructor for continuous evaluation maps.
-* `TauCeti.continuous_applyₗ`, `TauCeti.strongEval`: continuity of evaluation on a barrelled space
-  `E` into `(E →SL[σ₁₂] F) →L[𝕜₂] F` for polynormable `F`, and the bundled strong-bidual map.
-* `TauCeti.strongBidualEquivOfContinuousOfSurjective`, `TauCeti.strongBidualEquivOfSurjective`:
-  topological linear isomorphisms `E ≃L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)` from surjectivity of
-  evaluation.
-* `ContinuousLinearMap.predualOfSurjectiveApplyₗ`: a continuous linear map between the strong
-  duals of barrelled spaces has a predual when the source predual is a locally convex
-  `T₁` space with surjective evaluation into the strong bidual.
-  `ContinuousLinearMap.precomp_predualOfSurjectiveApplyₗ` identifies its strong transpose with
-  the original map.
+* {forward}`TauCeti.comap_applyₗ_le_nhds_zero`,
+  {forward}`TauCeti.comap_le_nhds_zero_of_forall_apply_eq`: inverse continuity at $`0` of canonical
+  strong-bidual evaluation and of general evaluation maps over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`TauCeti.isInducing_of_forall_apply_eq_of_continuous`,
+  {forward}`TauCeti.strongDualEquivOfForallApplyEq`: inducing property and
+  $`E \simeq_{L[\mathbb{k}]} \operatorname{StrongDual}(\mathbb{k}, G)` constructor for continuous
+  evaluation maps.
+* {forward}`TauCeti.continuous_applyₗ`, {forward}`TauCeti.strongEval`: continuity of evaluation on a
+  barrelled space $`E` into the continuous $`\mathbb{k}_2`-linear maps from the space of continuous
+  $`\sigma_{12}`-semilinear maps $`E \to F` to $`F` for polynormable $`F`, and the bundled
+  strong-bidual map.
+* {forward}`TauCeti.strongBidualEquivOfContinuousOfSurjective`,
+  {forward}`TauCeti.strongBidualEquivOfSurjective`: topological linear isomorphisms
+  $`E \simeq_{L[\mathbb{k}]} \operatorname{StrongDual}(\mathbb{k}, \operatorname{StrongDual}(\mathbb{k}, E))`
+  from surjectivity of evaluation.
+* {forward}`ContinuousLinearMap.predualOfSurjectiveApplyₗ`: a continuous linear map between the
+  strong duals of barrelled spaces has a predual when the source predual is a locally convex $`T_1`
+  space with surjective evaluation into the strong bidual.
+  {forward}`ContinuousLinearMap.precomp_predualOfSurjectiveApplyₗ` identifies its strong transpose
+  with the original map.
 
 ## References
 
-* N. Bourbaki, *Topological Vector Spaces*, Chapter IV, §2, nos. 2–3, and §3, no. 2.
-* H. H. Schaefer, *Topological Vector Spaces*, Chapter IV, §5.
+* N. Bourbaki, _Topological Vector Spaces_, Chapter IV, §2, nos. 2–3, and §3, no. 2.
+* H. H. Schaefer, _Topological Vector Spaces_, Chapter IV, §5.
 -/
 
 public section
@@ -85,8 +102,8 @@ variable {𝕜 E G F : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Mo
   [FunLike F E (StrongDual 𝕜 G)] [AddMonoidHomClass F E (StrongDual 𝕜 G)]
 
 variable (𝕜) in
-/-- In any locally convex space over `ℝ` or `ℂ`, the pullback of `𝓝 0` along canonical evaluation
-into the strong bidual is finer than or equal to `𝓝 (0 : E)`. -/
+/-- In any locally convex space over $`\mathbb{R}` or $`\mathbb{C}`, the pullback of {lean}`𝓝 0`
+along canonical evaluation into the strong bidual is finer than or equal to {lean}`𝓝 (0 : E)`. -/
 theorem comap_applyₗ_le_nhds_zero :
     Filter.comap (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       E → StrongDual 𝕜 (StrongDual 𝕜 E)) (𝓝 0) ≤ 𝓝 (0 : E) := by
@@ -102,9 +119,10 @@ theorem comap_applyₗ_le_nhds_zero :
   intro f hf
   simpa [Metric.mem_closedBall, dist_zero_right] using hx hf
 
-/-- For any map `ev : E → StrongDual 𝕜 G` from a locally convex space over `ℝ` or `ℂ` that
-recovers canonical evaluation along a continuous linear map `p : StrongDual 𝕜 E →L[𝕜] G`, the
-pullback of `𝓝 0` along `ev` is finer than or equal to `𝓝 (0 : E)`. -/
+/-- For any map {lean}`ev : E → StrongDual 𝕜 G` from a locally convex space over $`\mathbb{R}` or
+$`\mathbb{C}` that recovers canonical evaluation along a continuous linear map
+{lean}`p : StrongDual 𝕜 E →L[𝕜] G`, the pullback of {lean}`𝓝 0` along {lean}`ev` is finer than or
+equal to {lean}`𝓝 (0 : E)`. -/
 theorem comap_le_nhds_zero_of_forall_apply_eq {ev : E → StrongDual 𝕜 G}
     {p : StrongDual 𝕜 E →L[𝕜] G} (hev : ∀ x (φ : StrongDual 𝕜 E), ev x (p φ) = φ x) :
     Filter.comap ev (𝓝 0) ≤ 𝓝 (0 : E) := by
@@ -120,9 +138,9 @@ theorem comap_le_nhds_zero_of_forall_apply_eq {ev : E → StrongDual 𝕜 G}
         rw [Filter.comap_comap, hcomp]
     _ ≤ 𝓝 (0 : E) := comap_applyₗ_le_nhds_zero 𝕜
 
-/-- Any continuous additive homomorphism `ev` from a locally convex space over `ℝ` or `ℂ` into
-`StrongDual 𝕜 G` that recovers canonical evaluation along a continuous linear map
-`p : StrongDual 𝕜 E →L[𝕜] G` is inducing. -/
+/-- Any continuous additive homomorphism {lean}`ev` from a locally convex space over $`\mathbb{R}`
+or $`\mathbb{C}` into {lean}`StrongDual 𝕜 G` that recovers canonical evaluation along a continuous
+linear map {lean}`p : StrongDual 𝕜 E →L[𝕜] G` is inducing. -/
 theorem isInducing_of_forall_apply_eq_of_continuous {ev : F}
     {p : StrongDual 𝕜 E →L[𝕜] G} (hev : ∀ x (φ : StrongDual 𝕜 E), ev x (p φ) = φ x)
     (hcont : Continuous ev) :
@@ -131,19 +149,19 @@ theorem isInducing_of_forall_apply_eq_of_continuous {ev : F}
     le_antisymm (by simpa using (hcont.tendsto 0).le_comap)
       (comap_le_nhds_zero_of_forall_apply_eq hev)
 
-/-- Any continuous additive homomorphism `ev` from a `T₁` locally convex space over `ℝ` or `ℂ` into
-`StrongDual 𝕜 G` that recovers canonical evaluation along a continuous linear map
-`p : StrongDual 𝕜 E →L[𝕜] G` is a topological embedding. -/
+/-- Any continuous additive homomorphism {lean}`ev` from a $`T_1` locally convex space over
+$`\mathbb{R}` or $`\mathbb{C}` into {lean}`StrongDual 𝕜 G` that recovers canonical evaluation along
+a continuous linear map {lean}`p : StrongDual 𝕜 E →L[𝕜] G` is a topological embedding. -/
 theorem isEmbedding_of_forall_apply_eq_of_continuous [T1Space E] {ev : F}
     {p : StrongDual 𝕜 E →L[𝕜] G} (hev : ∀ x (φ : StrongDual 𝕜 E), ev x (p φ) = φ x)
     (hcont : Continuous ev) :
     IsEmbedding ev :=
   ⟨isInducing_of_forall_apply_eq_of_continuous hev hcont, injective_of_forall_apply_eq hev⟩
 
-/-- On a `T₁` locally convex space over `ℝ` or `ℂ`, any continuous surjective linear map
-`ev : E →ₗ[𝕜] StrongDual 𝕜 G` that recovers canonical evaluation along a continuous linear map
-`p : StrongDual 𝕜 E →L[𝕜] G` upgrades to a topological linear isomorphism
-`E ≃L[𝕜] StrongDual 𝕜 G`. -/
+/-- On a $`T_1` locally convex space over $`\mathbb{R}` or $`\mathbb{C}`, any continuous surjective
+linear map {lean}`ev : E →ₗ[𝕜] StrongDual 𝕜 G` that recovers canonical evaluation along a continuous
+linear map {lean}`p : StrongDual 𝕜 E →L[𝕜] G` upgrades to a topological linear isomorphism
+{lean}`E ≃L[𝕜] StrongDual 𝕜 G`. -/
 def strongDualEquivOfForallApplyEq [T1Space E] {ev : E →ₗ[𝕜] StrongDual 𝕜 G}
     {p : StrongDual 𝕜 E →L[𝕜] G} (hev : ∀ x (φ : StrongDual 𝕜 E), ev x (p φ) = φ x)
     (hcont : Continuous ev) (hsurj : Function.Surjective ev) :
@@ -167,8 +185,8 @@ theorem toLinearMap_strongDualEquivOfForallApplyEq [T1Space E] {ev : E →ₗ[�
     (strongDualEquivOfForallApplyEq hev hcont hsurj).toLinearMap = ev :=
   (rfl)
 
-/-- If canonical evaluation from a locally convex space over `ℝ` or `ℂ` into its strong bidual is
-continuous, then it is inducing. -/
+/-- If canonical evaluation from a locally convex space over $`\mathbb{R}` or $`\mathbb{C}` into its
+strong bidual is continuous, then it is inducing. -/
 theorem isInducing_applyₗ_of_continuous
     (hcont : Continuous (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       E → StrongDual 𝕜 (StrongDual 𝕜 E))) :
@@ -178,8 +196,8 @@ theorem isInducing_applyₗ_of_continuous
     (ev := (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) : E →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)))
     (p := .id 𝕜 _) (fun _ _ ↦ rfl) hcont
 
-/-- If canonical evaluation from a `T₁` locally convex space over `ℝ` or `ℂ` into its strong
-bidual is continuous, then it is a topological embedding. -/
+/-- If canonical evaluation from a $`T_1` locally convex space over $`\mathbb{R}` or $`\mathbb{C}`
+into its strong bidual is continuous, then it is a topological embedding. -/
 theorem isEmbedding_applyₗ_of_continuous [T1Space E]
     (hcont : Continuous (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       E → StrongDual 𝕜 (StrongDual 𝕜 E))) :
@@ -189,8 +207,8 @@ theorem isEmbedding_applyₗ_of_continuous [T1Space E]
     (ev := (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) : E →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)))
     (p := .id 𝕜 _) (fun _ _ ↦ rfl) hcont
 
-/-- On a `T₁` locally convex space over `ℝ` or `ℂ`, if canonical evaluation into the strong bidual
-is continuous and surjective, it is a topological linear isomorphism. -/
+/-- On a $`T_1` locally convex space over $`\mathbb{R}` or $`\mathbb{C}`, if canonical evaluation
+into the strong bidual is continuous and surjective, it is a topological linear isomorphism. -/
 def strongBidualEquivOfContinuousOfSurjective [T1Space E]
     (hcont : Continuous (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       E → StrongDual 𝕜 (StrongDual 𝕜 E)))
@@ -230,9 +248,10 @@ variable {𝕜₁ 𝕜₂ E F : Type*} [NontriviallyNormedField 𝕜₁] [Normed
   [AddCommGroup F] [Module 𝕜₂ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [PolynormableSpace 𝕜₂ F]
 
-/-- On a barrelled space, the evaluation map `x ↦ (f ↦ f x)` into `(E →SL[σ₁₂] F) →L[𝕜₂] F` is
-continuous when `F` is polynormable. The isometric ring homomorphism `σ₁₂` makes `𝕜₂`
-nontrivially normed, so no such assumption is needed on `𝕜₂`. -/
+/-- On a barrelled space, the evaluation map $`x \mapsto (f \mapsto f x)` into
+{lean}`(E →SL[σ₁₂] F) →L[𝕜₂] F` is continuous when {lean}`F` is polynormable. The isometric ring
+homomorphism {lean}`σ₁₂` makes {lean}`𝕜₂` nontrivially normed, so no such assumption is needed on
+{lean}`𝕜₂`. -/
 theorem continuous_applyₗ : Continuous (ContinuousLinearMap.applyₗ F σ₁₂ :
     E → (E →SL[σ₁₂] F) →L[𝕜₂] F) := by
   let _ : NontriviallyNormedField 𝕜₂ :=
@@ -281,19 +300,19 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module
   [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
   [LocallyConvexSpace ℝ E] [BarrelledSpace 𝕜 E]
 
-/-- Canonical evaluation from a barrelled locally convex space over `ℝ` or `ℂ` into its strong
-bidual is inducing. -/
+/-- Canonical evaluation from a barrelled locally convex space over $`\mathbb{R}` or $`\mathbb{C}`
+into its strong bidual is inducing. -/
 theorem isInducing_strongEval : IsInducing (strongEval 𝕜 E) :=
   isInducing_applyₗ_of_continuous (strongEval 𝕜 E).continuous
 
-/-- Canonical evaluation from a barrelled `T₁` locally convex space over `ℝ` or `ℂ` into its
-strong bidual is a topological embedding. -/
+/-- Canonical evaluation from a barrelled $`T_1` locally convex space over $`\mathbb{R}` or
+$`\mathbb{C}` into its strong bidual is a topological embedding. -/
 theorem isEmbedding_strongEval [T1Space E] : IsEmbedding (strongEval 𝕜 E) :=
   isEmbedding_applyₗ_of_continuous (strongEval 𝕜 E).continuous
 
-/-- On a barrelled `T₁` locally convex space over `ℝ` or `ℂ`, surjectivity of canonical evaluation
-into the strong bidual yields a topological linear isomorphism
-`E ≃L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)`. -/
+/-- On a barrelled $`T_1` locally convex space over $`\mathbb{R}` or $`\mathbb{C}`, surjectivity of
+canonical evaluation into the strong bidual yields a topological linear isomorphism
+{lean}`E ≃L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)`. -/
 def strongBidualEquivOfSurjective [T1Space E]
     (hsurj : Function.Surjective (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       E → StrongDual 𝕜 (StrongDual 𝕜 E))) :
@@ -337,11 +356,12 @@ variable [AddCommGroup F₁] [Module 𝕜 F₁] [TopologicalSpace F₁] [IsTopol
   [AddCommGroup F₂] [Module 𝕜 F₂] [TopologicalSpace F₂] [IsTopologicalAddGroup F₂]
   [ContinuousSMul 𝕜 F₂] [BarrelledSpace 𝕜 F₂]
 
-/-- The predual map `F₂ →L[𝕜] F₁` of a continuous linear map
-`T : StrongDual 𝕜 F₁ →L[𝕜] StrongDual 𝕜 F₂` from the strong dual of a reflexive barrelled
-`T₁` locally convex space into the strong dual of a barrelled space, obtained by precomposing
-`T.precomp 𝕜` with canonical evaluation `TauCeti.strongEval 𝕜 F₂` and postcomposing with the
-inverse bidual equivalence on `F₁`. -/
+/-- The predual map {lean}`F₂ →L[𝕜] F₁` of a continuous linear map
+{lean}`T : StrongDual 𝕜 F₁ →L[𝕜] StrongDual 𝕜 F₂` from the strong dual of a reflexive barrelled
+$`T_1` locally convex space into the strong dual of a barrelled space, obtained by precomposing
+the strong transpose of the map ({name}`ContinuousLinearMap.precomp`) with canonical evaluation
+{lean}`TauCeti.strongEval 𝕜 F₂` and postcomposing with the inverse bidual equivalence on
+{lean}`F₁`. -/
 noncomputable def predualOfSurjectiveApplyₗ
     (h₁ : Function.Surjective (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       F₁ → StrongDual 𝕜 (StrongDual 𝕜 F₁)))
@@ -349,8 +369,8 @@ noncomputable def predualOfSurjectiveApplyₗ
   (TauCeti.strongBidualEquivOfSurjective h₁).symm.toContinuousLinearMap.comp
     ((T.precomp 𝕜).comp (TauCeti.strongEval 𝕜 F₂))
 
-/-- At each point, the predual map applies the inverse bidual equivalence on `F₁` to
-`T.precomp 𝕜 (TauCeti.strongEval 𝕜 F₂ y)`. -/
+/-- At each point, the predual map applies the inverse bidual equivalence on {lean}`F₁` to
+{lean}`T.precomp 𝕜 (TauCeti.strongEval 𝕜 F₂ y)`. -/
 theorem predualOfSurjectiveApplyₗ_apply
     (h₁ : Function.Surjective (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       F₁ → StrongDual 𝕜 (StrongDual 𝕜 F₁)))
@@ -360,7 +380,7 @@ theorem predualOfSurjectiveApplyₗ_apply
         (T.precomp 𝕜 (TauCeti.strongEval 𝕜 F₂ y)) :=
   (rfl)
 
-/-- The strong transpose of `T.predualOfSurjectiveApplyₗ h₁` is `T`. -/
+/-- The strong transpose of {lean}`T.predualOfSurjectiveApplyₗ h₁` is {lean}`T`. -/
 @[simp]
 theorem precomp_predualOfSurjectiveApplyₗ
     (h₁ : Function.Surjective (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :

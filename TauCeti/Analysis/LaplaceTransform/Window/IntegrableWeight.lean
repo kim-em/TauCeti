@@ -10,21 +10,24 @@ import TauCeti.Analysis.LaplaceTransform.GammaKernel
 import TauCeti.Analysis.LaplaceTransform.Window.Coefficients
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Window bounds for Laplace coefficients with an integrable weight
 
 An exponential moment of the absolute input controls the contribution outside a scale window
-`[U, L U]`. At the degree `k = ⌈(σ - A) √L U⌉` of
-`TauCeti.pow_mul_exp_neg_mul_div_factorial_le_off_window`, the norm of the signed Taylor
-coefficient `(-1)^k Φ⁽ᵏ⁾/k!` at any vertical shift `σ + iγ`, plus the real part of the same
-coefficient at the real centre `σ`, is bounded uniformly in the shift. The real-part term can be
-negative, so this does not bound the coefficient at `σ + iγ` by itself. No pointwise growth
-hypothesis on the input is needed.
+$`[U, L U]`. At the degree $`k = \lceil(\sigma - A) \sqrt{L} U\rceil` of
+{name}`TauCeti.pow_mul_exp_neg_mul_div_factorial_le_off_window`, the norm of the signed Taylor
+coefficient $`(-1)^k \Phi^{(k)}/k!` at any vertical shift $`\sigma + i\gamma`, plus the real part of
+the same coefficient at the real centre $`\sigma`, is bounded uniformly in the shift. The real-part
+term can be negative, so this does not bound the coefficient at $`\sigma + i\gamma` by itself. No
+pointwise growth hypothesis on the input is needed.
 
-The coefficient comparison uses the same normalization as `Deduction.landau_coeff` in
+The coefficient comparison uses the same normalization as the source's Landau coefficient in
 Levent Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet L-functions
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -97,16 +100,18 @@ private theorem integral_le_window_of_le_kernel {g J : ℝ → ℝ} {A θ σ U V
   simpa only [Pi.add_apply, integral_const_mul, integral_add hF hG, integral_indicator hs,
     hrestrict] using hi
 
-/-- **Laplace coefficients on a window, with an integrable weight.** Let `Φ` be the Laplace
-transform of a real input `g` on `re z > A`, and let `g u * exp (-A u)` be integrable on
-`(0, ∞)`. At the degree `k = ⌈(σ - A) √L U⌉`, the norm of the signed Taylor coefficient
-`(-1)^k Φ⁽ᵏ⁾/k!` at `σ + iγ`, plus the real part of that coefficient at `σ`, is at most
-`2 (σ - θ)⁻ᵏ` times the positive part of `g` damped at rate `θ` on `[U, L U]` plus the absolute
-exponential moment of `g` at rate `A`.
+/-- *Laplace coefficients on a window, with an integrable weight.* Let {lean}`Φ` be the Laplace
+transform of a real input {lean}`g` on {forward_lean}`re z > A`, and let $`g(u) \cdot \exp(-A(u))`
+be integrable on $`(0, \infty)`. At the degree $`k = \lceil(\sigma - A) \sqrt{L} U\rceil`, the norm
+of the signed Taylor coefficient $`(-1)^k \Phi^{(k)}/k!` at $`\sigma + i\gamma`, plus the real part
+of that coefficient at {lean}`σ`, is at most $`2 (\sigma - \theta)^{-k}` times the positive part of
+{lean}`g` damped at rate {lean}`θ` on $`[U, L U]` plus the absolute exponential moment of {lean}`g`
+at rate {lean}`A`.
 
-With `p(t) = t exp (1 - t)`, the rate condition is `q (σ - θ) ≤ σ - A` for
-`q = max (p (1/√L)) (p (L^(1/4)))`, and the hypotheses on `σ - A` and `U` are those of
-`TauCeti.pow_mul_exp_neg_mul_div_factorial_le_off_window`, which also gives `U ≤ k`. -/
+With $`p(t) = t \exp(1 - t)`, the rate condition is $`q (\sigma - \theta) \le \sigma - A` for
+$`q = \max (p (1/\sqrt{L})) (p (L^{1/4}))`, and the hypotheses on $`\sigma - A` and {lean}`U` are
+those of {name}`TauCeti.pow_mul_exp_neg_mul_div_factorial_le_off_window`, which also gives
+$`U \le k`. -/
 theorem norm_add_re_laplace_coeff_le_window_of_integrableOn {g : ℝ → ℝ} {Φ : ℂ → ℂ}
     {A θ σ L U : ℝ} (hΦ : ∀ z : ℂ, A < z.re → HasLaplace (fun u ↦ (g u : ℂ)) z (Φ z))
     (hA : IntegrableOn (fun u ↦ g u * Real.exp (-(A * u))) (Ioi 0)) (hL : 1 < L)

@@ -8,41 +8,45 @@ module
 public import TauCeti.Analysis.Matrix.PositivelyStable
 public import TauCeti.Analysis.Matrix.SchurStable
 public import TauCeti.LinearAlgebra.Matrix.Control.Stabilizability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hautus tests for stabilizability and detectability
 
-For real systems, both stability tests specialize `Matrix.exists_spectrum_add_mul_subset_iff`
-from `TauCeti.LinearAlgebra.Matrix.Control.Stabilizability`. Given a set `s ⊆ ℂ` containing a real
-point, feedback can put the closed-loop spectrum in `s` exactly when the Hautus matrix
-`[μI − A, B]` is surjective for every complex `μ` outside `s`. In the Kalman decomposition
-this forces the spectrum of the uncontrollable block into `s`. Pole placement moves every
-controllable pole to the chosen real point.
+For real systems, both stability tests specialize {name}`Matrix.exists_spectrum_add_mul_subset_iff`
+from {module}`TauCeti.LinearAlgebra.Matrix.Control.Stabilizability`. Given a set
+$`s \subseteq \mathbb{C}` containing a real point, feedback can put the closed-loop spectrum in $`s`
+exactly when the Hautus matrix $`[\mu I - A, B]` is surjective for every complex $`\mu` outside
+$`s`. In the Kalman decomposition this forces the spectrum of the uncontrollable block into $`s`.
+Pole placement moves every controllable pole to the chosen real point.
 
-In continuous time, `Matrix.exists_isHurwitz_add_mul_iff` tests for full row
+In continuous time, {forward}`Matrix.exists_isHurwitz_add_mul_iff` tests for full row
 rank throughout the closed right half-plane, including the imaginary axis. The proof places
-the controllable poles at `−1`.
+the controllable poles at $`-1`.
 
-In discrete time, `Matrix.IsSchurStabilizable` asks for state feedback that makes `A + B * F`
-Schur stable. The test `Matrix.isSchurStabilizable_iff_rank` requires full row rank on and
-outside the unit circle. Here the proof places the controllable poles at zero.
+In discrete time, {forward}`Matrix.IsSchurStabilizable` asks for state feedback that makes
+$`A + B \cdot F` Schur stable. The test {forward}`Matrix.isSchurStabilizable_iff_rank` requires full
+row rank on and outside the unit circle. Here the proof places the controllable poles at zero.
 
-The dual property `Matrix.IsSchurDetectable` means that the transposed pair is stabilizable.
-Equivalently, some output injection makes `A + L * C` Schur stable
-(`Matrix.isSchurDetectable_iff_exists_isSchurStable_add_mul`).
-The test `Matrix.isSchurDetectable_iff_rank` requires full column rank after stacking `C`
-below `μI − A` at the same scalars. For the transposed pair,
-`Matrix.isSchurDetectable_transpose` reduces detectability to stabilizability of the original pair.
+The dual property {forward}`Matrix.IsSchurDetectable` means that the transposed pair is
+stabilizable. Equivalently, some output injection makes $`A + L \cdot C` Schur stable
+({forward}`Matrix.isSchurDetectable_iff_exists_isSchurStable_add_mul`). The test
+{forward}`Matrix.isSchurDetectable_iff_rank` requires full column rank after stacking $`C` below
+$`\mu I - A` at the same scalars. For the transposed pair,
+{forward}`Matrix.isSchurDetectable_transpose` reduces detectability to stabilizability of the
+original pair.
 
 ## References
 
-* M. L. J. Hautus, *Controllability and observability conditions of linear autonomous systems*,
-  Indag. Math. **31** (1969), 443–448, for the eigenvalue test.
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* M. L. J. Hautus, _Controllability and observability conditions of linear autonomous systems_,
+  Indag. Math. *31* (1969), 443–448, for the eigenvalue test.
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998, Proposition 5.5.6 (3–4), Exercise 5.5.7 (the rank test for
   stabilizability) and Lemma/Exercise 3.3.10. The proof of the proposition treats continuous
   time.
-* B. D. O. Anderson and J. B. Moore, *Optimal Filtering*, Appendix C, §§7–8, for detectability
+* B. D. O. Anderson and J. B. Moore, _Optimal Filtering_, Appendix C, §§7–8, for detectability
   via the transposed pair.
 -/
 
@@ -52,8 +56,9 @@ namespace Matrix
 
 variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m]
 
-/-- **Hautus test for stabilizability.** Some real state feedback makes `A + B * F` Hurwitz
-if and only if `[μI − A, B]` has full row rank for every complex `μ` with nonnegative real part. -/
+/-- *Hautus test for stabilizability.* Some real state feedback makes $`A + B \cdot F` Hurwitz if
+and only if $`[\mu I - A, B]` has full row rank for every complex $`\mu` with nonnegative real part.
+-/
 theorem exists_isHurwitz_add_mul_iff (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
     (∃ F : Matrix m n ℝ, IsHurwitz (A + B * F)) ↔
       ∀ μ : ℂ, 0 ≤ μ.re →
@@ -75,8 +80,8 @@ theorem isSchurStabilizable_iff (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
     IsSchurStabilizable A B ↔ ∃ F : Matrix m n ℝ, IsSchurStable (A + B * F) :=
   Iff.rfl
 
-/-- **Discrete-time Hautus test.** A real pair is Schur stabilizable exactly when
-`[μI − A, B]` has full row rank for every complex `μ` on or outside the unit circle. -/
+/-- *Discrete-time Hautus test.* A real pair is Schur stabilizable exactly when
+$`[\mu I - A, B]` has full row rank for every complex $`\mu` on or outside the unit circle. -/
 theorem isSchurStabilizable_iff_rank (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
     IsSchurStabilizable A B ↔
       ∀ μ : ℂ, 1 ≤ ‖μ‖ →
@@ -88,8 +93,8 @@ theorem isSchurStabilizable_iff_rank (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
 
 variable {p : Type*} [Fintype p]
 
-/-- A real pair `(A, C)` is Schur detectable if `(Aᵀ, Cᵀ)` is Schur stabilizable.
-Equivalently, some output injection `L` makes `A + L * C` Schur stable. -/
+/-- A real pair $`(A, C)` is Schur detectable if $`(A^T, C^T)` is Schur stabilizable.
+Equivalently, some output injection $`L` makes $`A + L \cdot C` Schur stable. -/
 def IsSchurDetectable (A : Matrix n n ℝ) (C : Matrix p n ℝ) : Prop :=
   IsSchurStabilizable Aᵀ Cᵀ
 
@@ -112,8 +117,8 @@ theorem isSchurDetectable_iff_exists_isSchurStable_add_mul (A : Matrix n n ℝ) 
   rw [← isSchurStable_transpose]
   simp
 
-/-- **Discrete-time Hautus test for detectability.** A real pair is Schur detectable exactly
-when stacking `C` below `μI − A` gives full column rank for every complex `μ` on or outside
+/-- *Discrete-time Hautus test for detectability.* A real pair is Schur detectable exactly when
+stacking {lean}`C` below $`\mu I - A` gives full column rank for every complex $`\mu` on or outside
 the unit circle. -/
 theorem isSchurDetectable_iff_rank (A : Matrix n n ℝ) (C : Matrix p n ℝ) :
     IsSchurDetectable A C ↔

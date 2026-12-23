@@ -14,27 +14,30 @@ import TauCeti.Topology.Instances.Matrix
 import TauCeti.Analysis.Matrix.MeasurableSpace
 import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pseudoinverse of a covariance matrix
 
-`Matrix.covariancePseudoInverse` inverts the nonzero eigenvalues of a real positive-semidefinite
-matrix and vanishes on its kernel. Invalid covariance matrices give zero. This is the inverse
-needed to condition a Gaussian vector on an observed block with singular covariance.
+{forward}`Matrix.covariancePseudoInverse` inverts the nonzero eigenvalues of a real
+positive-semidefinite matrix and vanishes on its kernel. Invalid covariance matrices give zero. This
+is the inverse needed to condition a Gaussian vector on an observed block with singular covariance.
 
 The construction uses Mathlib's finite-spectrum continuous functional calculus. Its Euclidean
-operator is the existing `LinearMap.moorePenroseInverse`, so uniqueness follows from the four
+operator is the existing {name}`LinearMap.moorePenroseInverse`, so uniqueness follows from the four
 Penrose equations rather than a choice of eigenbasis, and on positive-semidefinite matrices it is
-the matrix Moore–Penrose inverse `Matrix.moorePenroseInverse`
-(`Matrix.covariancePseudoInverse_eq_moorePenroseInverse`). Through the identity
-`A⁺ = (Aᴴ A)⁺ Aᴴ`, its measurability gives that of the Moore–Penrose inverse of real rectangular
-matrices, `Matrix.measurable_moorePenroseInverse`.
+the matrix Moore–Penrose inverse {name}`Matrix.moorePenroseInverse`
+({forward}`Matrix.covariancePseudoInverse_eq_moorePenroseInverse`). Through the identity
+$`A^{+} = (A^{H} A)^{+} A^{H}`, its measurability gives that of the Moore–Penrose inverse of real
+rectangular matrices, {forward}`Matrix.measurable_moorePenroseInverse`.
 
 ## References
 
-* R. Penrose, *A generalized inverse for matrices*, Proc. Cambridge Philos. Soc. **51** (1955),
+* R. Penrose, _A generalized inverse for matrices_, Proc. Cambridge Philos. Soc. *51* (1955),
   406–413.
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley (2003).
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley (2003).
 -/
 
 public section
@@ -179,8 +182,8 @@ theorem covariancePseudoInverse_smul (C : Matrix ι ι ℝ) {c : ℝ} (hc : 0 �
     rw [covariancePseudoInverse_of_not_posSemidef hC, covariancePseudoInverse_of_not_posSemidef hcC,
       smul_zero]
 
-/-- The covariance pseudoinverse of a rank-one covariance `c cᵀ` is `c cᵀ / (c ⬝ c)²`. This
-includes `c = 0`, where both sides vanish. -/
+/-- The covariance pseudoinverse of a rank-one covariance $`c c^T` is $`c c^T / (c \cdot c)^2`. This
+includes $`c = 0`, where both sides vanish. -/
 @[simp]
 theorem covariancePseudoInverse_vecMulVec_self (c : ι → ℝ) :
     (vecMulVec c c).covariancePseudoInverse = ((c ⬝ᵥ c) ^ 2)⁻¹ • vecMulVec c c := by
@@ -246,8 +249,8 @@ theorem covariancePseudoInverse_covariancePseudoInverse {C : Matrix ι ι ℝ}
       (isMoorePenroseInverse_covariancePseudoInverse hC).symm
 
 /-- Multiplication by a covariance and its pseudoinverse is the orthogonal projection onto
-its Euclidean range. `Submodule.starProjection` is the ambient inclusion composed with
-`Submodule.orthogonalProjectionOnto`. -/
+its Euclidean range. {name}`Submodule.starProjection` is the ambient inclusion composed with
+{name}`Submodule.orthogonalProjectionOnto`. -/
 theorem toEuclideanLin_mul_covariancePseudoInverse {C : Matrix ι ι ℝ}
     (hC : C.PosSemidef) :
     (C * C.covariancePseudoInverse).toEuclideanLin = C.toEuclideanLin.range.starProjection := by
@@ -294,10 +297,10 @@ theorem covariancePseudoInverse_sqrt_mul_sqrt (C : Matrix ι ι ℝ) :
   rw [← (commute_covariancePseudoInverse (CFC.sqrt C)).eq,
     sqrt_mul_covariancePseudoInverse_sqrt, (commute_covariancePseudoInverse C).eq]
 
-/-- Sandwiching the covariance pseudoinverse between two copies of the covariance square root
-gives the covariance's pseudoinverse times the covariance. The identity holds for every `C`; when
-`C.PosSemidef`, both sides are the orthogonal projection onto the range of `C`, and otherwise
-both sides are zero. -/
+/-- Sandwiching the covariance pseudoinverse between two copies of the covariance square root gives
+the covariance's pseudoinverse times the covariance. The identity holds for every {lean}`C`; when
+{lean}`C.PosSemidef`, both sides are the orthogonal projection onto the range of {lean}`C`, and
+otherwise both sides are zero. -/
 @[simp]
 theorem sqrt_mul_covariancePseudoInverse_mul_sqrt (C : Matrix ι ι ℝ) :
     CFC.sqrt C * C.covariancePseudoInverse * CFC.sqrt C = C.covariancePseudoInverse * C := by
@@ -309,8 +312,8 @@ theorem sqrt_mul_covariancePseudoInverse_mul_sqrt (C : Matrix ι ι ℝ) :
   · have hn : ¬ 0 ≤ C := fun h ↦ hC (nonneg_iff_posSemidef.mp h)
     simp [hC, CFC.sqrt_of_not_nonneg hn]
 
-/-- The covariance pseudoinverse is the limit of `(C² + ε I)⁻¹ C` as positive `ε` tends to zero.
-The limit includes zero covariance and empty coordinate types. -/
+/-- The covariance pseudoinverse is the limit of $`(C^2 + \varepsilon I)^{-1} C` as positive
+$`\varepsilon` tends to zero. The limit includes zero covariance and empty coordinate types. -/
 theorem tendsto_inv_sq_add_smul_mul {C : Matrix ι ι ℝ} (hC : C.PosSemidef) :
     Tendsto (fun ε : ℝ ↦ (C ^ 2 + ε • 1)⁻¹ * C)
       (nhdsWithin 0 (Set.Ioi 0)) (𝓝 C.covariancePseudoInverse) := by
@@ -335,15 +338,15 @@ theorem measurable_covariancePseudoInverse :
     measurable_const
 
 /-- On positive semidefinite matrices the covariance pseudoinverse is the Moore–Penrose inverse
-`Matrix.moorePenroseInverse`. -/
+{name}`Matrix.moorePenroseInverse`. -/
 theorem covariancePseudoInverse_eq_moorePenroseInverse {C : Matrix ι ι ℝ} (hC : C.PosSemidef) :
     C.covariancePseudoInverse = C.moorePenroseInverse :=
   toEuclideanLin.injective <| by
     rw [toEuclideanLin_covariancePseudoInverse hC, toEuclideanLin_moorePenroseInverse]
 
 /-- The Moore–Penrose inverse of real rectangular matrices is Borel measurable: it is
-`(Aᴴ A)⁺ Aᴴ`, where `(Aᴴ A)⁺` is the covariance pseudoinverse of the positive semidefinite matrix
-`Aᴴ A`. -/
+$`(A^{H} A)^{+} A^{H}`, where $`(A^{H} A)^{+}` is the covariance pseudoinverse of the positive
+semidefinite matrix $`A^{H} A`. -/
 @[fun_prop]
 theorem measurable_moorePenroseInverse {m : Type*} [Fintype m] [DecidableEq m] :
     Measurable (moorePenroseInverse : Matrix m ι ℝ → Matrix ι m ℝ) := by

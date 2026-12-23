@@ -10,41 +10,48 @@ import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.Analysis.Complex.RealIdentity
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Probability.Distributions.InverseGaussian.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplace transform of `(πt)^{-1/2} exp (-a² / (4t))`
+# The Laplace transform of $`(\pi t)^{-1/2} \exp(-a^2 / (4t))`
 
-For complex `a` with `Re a² ≥ 0` and `Re a ≥ 0`, that is `a = 0` or `|arg a| ≤ π / 4`, and for
-`Re s > 0`,
+For complex $`a` with $`\operatorname{Re} a^2 \ge 0` and $`\operatorname{Re} a \ge 0`, that is
+$`a = 0` or $`|\arg a| \le \pi / 4`, and for $`\operatorname{Re} s > 0`,
 
-`∫₀^∞ e^{-st} (πt)^{-1/2} e^{-a² / (4t)} dt = e^{-a √s} / √s`,
+$`\int_0^\infty e^{-st} (\pi t)^{-1/2} e^{-a^2 / (4t)} \, dt = e^{-a \sqrt{s}} / \sqrt{s}`,
 
-with principal square roots and absolute convergence. For real `a` the function
-`(πt)^{-1/2} e^{-a² / (4t)}` is twice the Gauss–Weierstrass kernel at time `t` and position `a`.
+with principal square roots and absolute convergence. For real $`a` the function
+$`(\pi t)^{-1/2} e^{-a^2 / (4t)}` is twice the Gauss–Weierstrass kernel at time $`t` and position
+$`a`.
 
-On the two boundary rays `a² = ± 4ic` with `c > 0` the exponential is purely oscillatory, and the
-mean of the two transforms is that of `(πt)^{-1/2} cos (c / t)`. For `c = 1` this function
-oscillates without a limit as `t → 0+`, with unbounded amplitude, although its transform tends to
-`0` faster than every power of `s` along the positive real axis.
+On the two boundary rays $`a^2 = \pm 4ic` with $`c > 0` the exponential is purely oscillatory, and
+the mean of the two transforms is that of $`(\pi t)^{-1/2} \cos(c / t)`. For $`c = 1` this function
+oscillates without a limit as $`t \to 0+`, with unbounded amplitude, although its transform tends to
+$`0` faster than every power of $`s` along the positive real axis.
 
-The transform is computed first for real `a, s > 0`, from the mean of the inverse Gaussian law.
-Writing `a = √w`, it is holomorphic in `s` and in `w` on the right half-plane, and the identity
-theorem is applied in each variable. The boundary `Re w = 0` follows by dominated convergence.
+The transform is computed first for real $`a, s > 0`, from the mean of the inverse Gaussian law.
+Writing $`a = \sqrt{w}`, it is holomorphic in $`s` and in $`w` on the right half-plane, and the
+identity theorem is applied in each variable. The boundary $`\operatorname{Re} w = 0` follows by
+dominated convergence.
 
 ## Main results
 
-* `TauCeti.hasLaplace_cpow_neg_half_mul_cexp`: the transform of `(πt)^{-1/2} e^{-a² / (4t)}`.
-* `TauCeti.hasLaplace_cpow_neg_half_mul_cos_div`: the transform of `(πt)^{-1/2} cos (c / t)`
-  for real `c ≥ 0`.
+* {forward}`TauCeti.hasLaplace_cpow_neg_half_mul_cexp`: the transform of
+  $`(\pi t)^{-1/2} e^{-a^2 / (4t)}`.
+* {forward}`TauCeti.hasLaplace_cpow_neg_half_mul_cos_div`: the transform of
+  $`(\pi t)^{-1/2} \cos(c / t)` for real $`c \ge 0`.
 
 ## References
 
-* G. Doetsch, *Introduction to the Theory and Application of the Laplace Transformation*, Springer
-  (1974), table of transforms, p. 320, no. 50, and p. 321, no. 57; the case `c = 1` of the latter
+* G. Doetsch, _Introduction to the Theory and Application of the Laplace Transformation_, Springer
+  (1974), table of transforms, p. 320, no. 50, and p. 321, no. 57; the case $`c = 1` of the latter
   is the counterexample of p. 226.
-* The transform at real `a ≥ 0` is also in B. Braams, `lean-SFIT`
-  (<https://github.com/bjbraams/lean-SFIT>), files `SFIT/Laplace/HalfKernel.lean` and
-  `SFIT/Laplace/HeatKernel.lean`, from which the statement here is adapted.
+* The transform at real $`a \ge 0` is also in B. Braams,
+  [lean-SFIT](https://github.com/bjbraams/lean-SFIT) ({url}`https://github.com/bjbraams/lean-SFIT`),
+  files SFIT/Laplace/HalfKernel.lean and SFIT/Laplace/HeatKernel.lean, from which the statement here
+  is adapted.
 -/
 
 public section
@@ -56,7 +63,9 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-- The integrand `e^{-st} (πt)^{-1/2} e^{-w / (4t)}` of the transform, as a function of `t`. -/
+/-- The integrand $`e^{-st} (\pi t)^{-1/2} e^{-w / (4t)}` of the transform, as a function of
+{lean}`t`.
+-/
 private def integrand (s w : ℂ) (t : ℝ) : ℂ :=
   cexp (-s * t) • (((π * t : ℝ) : ℂ) ^ (-(1 / 2 : ℂ)) * cexp (-w / (4 * t)))
 
@@ -65,7 +74,8 @@ private theorem aestronglyMeasurable_integrand (s w : ℂ) :
   unfold integrand
   exact Measurable.aestronglyMeasurable (by fun_prop)
 
-/-- For `Re w ≥ 0` the integrand is bounded by `(πt)^{-1/2} e^{-(Re s) t}`. -/
+/-- For $`\operatorname{Re} w \ge 0` the integrand is bounded by
+$`(\pi t)^{-1/2} e^{-(\operatorname{Re} s) t}`. -/
 private theorem norm_integrand_le (s : ℂ) {w : ℂ} (hw : 0 ≤ w.re) {t : ℝ} (ht : 0 ≤ t) :
     ‖integrand s w t‖ ≤ π ^ (-(1 / 2 : ℝ)) * (t ^ (-(1 / 2 : ℝ)) *
       Real.exp (-s.re * t ^ (1 : ℝ))) := by
@@ -90,20 +100,22 @@ private theorem norm_integrand_le (s : ℂ) {w : ℂ} (hw : 0 ≤ w.re) {t : ℝ
         gcongr
     _ = _ := by ring
 
-/-- The majorant of `norm_integrand_le` is integrable on `(0, ∞)` for `Re s > 0`. -/
+/-- The majorant of {name}`norm_integrand_le` is integrable on $`(0, \infty)` for
+$`\operatorname{Re} s > 0`. -/
 private theorem integrable_majorant {s : ℂ} (hs : 0 < s.re) :
     Integrable (fun t : ℝ ↦ π ^ (-(1 / 2 : ℝ)) * (t ^ (-(1 / 2 : ℝ)) *
       Real.exp (-s.re * t ^ (1 : ℝ)))) (volume.restrict (Ioi 0)) :=
   (integrableOn_rpow_mul_exp_neg_mul_rpow (by norm_num) one_pos hs).const_mul _
 
-/-- For `Re s > 0` and `Re w ≥ 0` the transform converges absolutely. -/
+/-- For $`\operatorname{Re} s > 0` and $`\operatorname{Re} w \ge 0` the transform converges
+absolutely. -/
 private theorem integrable_integrand {s w : ℂ} (hs : 0 < s.re) (hw : 0 ≤ w.re) :
     Integrable (integrand s w) (volume.restrict (Ioi 0)) :=
   (integrable_majorant hs).mono' (aestronglyMeasurable_integrand s w)
     ((ae_restrict_mem measurableSet_Ioi).mono fun _ ht ↦ norm_integrand_le s hw (le_of_lt ht))
 
-/-- The inverse Gaussian density with mean `q / (2p)` and shape `q² / 2`, times the variable, is a
-multiple of the integrand at `s = p²` and `w = q²`. -/
+/-- The inverse Gaussian density with mean $`q / (2p)` and shape $`q^2 / 2`, times the variable, is
+a multiple of the integrand at $`s = p^2` and $`w = q^2`. -/
 private theorem eqOn_inverseGaussianPDFReal_mul {p q : ℝ} (hp : 0 < p) (hq : 0 ≤ q) :
     EqOn (fun t ↦ Probability.inverseGaussianPDFReal (q / (2 * p)) (q ^ 2 / 2) t * t)
       (fun t ↦ q / 2 * Real.exp (q * p) * (Real.exp (-p ^ 2 * t) *
@@ -127,7 +139,7 @@ private theorem eqOn_inverseGaussianPDFReal_mul {p q : ℝ} (hp : 0 < p) (hq : 0
     Real.exp_add, Real.exp_add, mul_right_comm, hcoef]
   ring
 
-/-- The mean of the inverse Gaussian law gives the transform at real `s = p²` and `w = q²`. -/
+/-- The mean of the inverse Gaussian law gives the transform at real $`s = p^2` and $`w = q^2`. -/
 private theorem eqOn_integral_integrand_ofReal_sq {p : ℝ} (hp : 0 < p) :
     EqOn (fun q : ℝ ↦ ∫ t in Ioi (0 : ℝ), integrand ((p ^ 2 : ℝ) : ℂ) ((q ^ 2 : ℝ) : ℂ) t)
       (fun q ↦ cexp (-(q * p)) / p) (Ioi 0) := by
@@ -164,8 +176,8 @@ private theorem eqOn_integral_integrand_ofReal_sq {p : ℝ} (hp : 0 < p) :
   push_cast
   ring
 
-/-- The transform at `s` and `w` in the open right half-plane, by analytic continuation in `s` and
-then in `w`. -/
+/-- The transform at {lean}`s` and $`w` in the open right half-plane, by analytic continuation in
+{lean}`s` and then in $`w`. -/
 private theorem eqOn_integral_integrand {s : ℂ} (hs : 0 < s.re) :
     EqOn (fun w ↦ ∫ t in Ioi (0 : ℝ), integrand s w t)
       (fun w ↦ cexp (-(w ^ (1 / 2 : ℂ) * s ^ (1 / 2 : ℂ))) / s ^ (1 / 2 : ℂ)) {w | 0 < w.re} := by
@@ -201,8 +213,8 @@ private theorem eqOn_integral_integrand {s : ℂ} (hs : 0 < s.re) :
   · unfold integrand
     fun_prop
 
-/-- The transform at `s` in the open right half-plane and `w` in the closed one, by continuity
-in `w`. -/
+/-- The transform at {lean}`s` in the open right half-plane and {lean}`w` in the closed one, by
+continuity in {lean}`w`. -/
 private theorem integral_integrand {s w : ℂ} (hs : 0 < s.re) (hw : 0 ≤ w.re) :
     ∫ t in Ioi (0 : ℝ), integrand s w t =
       cexp (-(w ^ (1 / 2 : ℂ) * s ^ (1 / 2 : ℂ))) / s ^ (1 / 2 : ℂ) := by
@@ -217,8 +229,9 @@ private theorem integral_integrand {s w : ℂ} (hs : 0 < s.re) (hw : 0 ≤ w.re)
   · exact (((continuousAt_cpow_const_of_re_pos (Or.inl hw) (by norm_num)).mul_const _).neg.cexp
       |>.div_const _).continuousWithinAt
 
-/-- **The Laplace transform of `(πt)^{-1/2} e^{-a² / (4t)}`.** For `Re a² ≥ 0`, `Re a ≥ 0` and
-`Re s > 0` the transform converges absolutely at `s` and equals `e^{-a √s} / √s`, with principal
+/-- *The Laplace transform of $`(\pi t)^{-1/2} e^{-a^2 / (4t)}`.* For
+$`\operatorname{Re} a^2 \ge 0`, $`\operatorname{Re} a \ge 0` and $`\operatorname{Re} s > 0` the
+transform converges absolutely at {lean}`s` and equals $`e^{-a \sqrt{s}} / \sqrt{s}`, with principal
 square roots. -/
 theorem hasLaplace_cpow_neg_half_mul_cexp {a s : ℂ} (ha : 0 ≤ (a ^ 2).re) (ha' : 0 ≤ a.re)
     (hs : 0 < s.re) :
@@ -238,9 +251,9 @@ theorem hasLaplace_cpow_neg_half_mul_cexp {a s : ℂ} (ha : 0 ≤ (a ^ 2).re) (h
   rw [hroot] at h
   exact HasLaplace.intro (integrable_integrand hs ha) h
 
-/-- **The Laplace transform of `(πt)^{-1/2} cos (c / t)`.** For real `c ≥ 0` and `Re s > 0` the
-transform converges absolutely at `s` and equals `e^{-√(2c) √s} cos (√(2c) √s) / √s`, with
-principal square roots. -/
+/-- *The Laplace transform of $`(\pi t)^{-1/2} \cos(c / t)`.* For real $`c \ge 0` and
+$`\operatorname{Re} s > 0` the transform converges absolutely at {lean}`s` and equals
+$`e^{-\sqrt{2c} \sqrt{s}} \cos (\sqrt{2c} \sqrt{s}) / \sqrt{s}`, with principal square roots. -/
 theorem hasLaplace_cpow_neg_half_mul_cos_div {c : ℝ} (hc : 0 ≤ c) {s : ℂ} (hs : 0 < s.re) :
     HasLaplace (fun t : ℝ ↦ ((π * t : ℝ) : ℂ) ^ (-(1 / 2 : ℂ)) * Complex.cos (c / t)) s
       (cexp (-(√(2 * c) * s ^ (1 / 2 : ℂ))) * Complex.cos (√(2 * c) * s ^ (1 / 2 : ℂ)) /

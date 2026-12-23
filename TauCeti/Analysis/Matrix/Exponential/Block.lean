@@ -12,31 +12,37 @@ public import TauCeti.Data.Matrix.Block
 import TauCeti.Analysis.Normed.Algebra.Basic
 import TauCeti.Topology.Algebra.Module.Matrix
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of an upper block triangular matrix
 
-The exponential of `[[A, B], [0, D]]` has diagonal blocks `exp A` and `exp D` and upper-right
-block `∫ t in 0..1, exp ((1-t) • A) * B * exp (t • D)`. The formula holds over every complete
-real normed algebra, with no commutation assumption on the blocks and with empty blocks allowed.
-For block-diagonal matrices, exponentiation commutes with forming the blocks over any complete
-rational normed coefficient algebra.
+The exponential of $`[[A, B], [0, D]]` has diagonal blocks $`\exp A` and $`\exp D` and upper-right
+block $`\int_0^1 \exp((1-t) \cdot A) \, B \, \exp(t \cdot D) \, dt`. The formula holds over every
+complete real normed algebra, with no commutation assumption on the blocks and with empty blocks
+allowed. For block-diagonal matrices, exponentiation commutes with forming the blocks over any
+complete rational normed coefficient algebra.
 
-For a final one-dimensional block `D`, this describes the last column of the exponential as a
-linear function of `B`, which is the off-diagonal step in constructing triangular logarithms.
+For a final one-dimensional block $`D`, this describes the last column of the exponential as a
+linear function of $`B`, which is the off-diagonal step in constructing triangular logarithms.
 
 ## Main results
 
-* `Matrix.toBlocks₁₁_exp_fromBlocks_zero₂₁`, `Matrix.toBlocks₂₂_exp_fromBlocks_zero₂₁`, and
-  `Matrix.toBlocks₂₁_exp_fromBlocks_zero₂₁`: the diagonal and lower-left exponential blocks.
-* `Matrix.toBlocks₁₂_exp_fromBlocks_zero₂₁`: the upper-right exponential block as an integral.
-* `Matrix.exp_fromBlocks_diagonal`: the exponential of a block-diagonal matrix.
-* `Matrix.exp_fromBlocks_zero₂₁`: the exponential of an upper two-block matrix, with the
+* {forward}`Matrix.toBlocks₁₁_exp_fromBlocks_zero₂₁`,
+  {forward}`Matrix.toBlocks₂₂_exp_fromBlocks_zero₂₁`, and
+  {forward}`Matrix.toBlocks₂₁_exp_fromBlocks_zero₂₁`: the diagonal and lower-left exponential
+  blocks.
+* {forward}`Matrix.toBlocks₁₂_exp_fromBlocks_zero₂₁`: the upper-right exponential block as an
+  integral.
+* {forward}`Matrix.exp_fromBlocks_diagonal`: the exponential of a block-diagonal matrix.
+* {forward}`Matrix.exp_fromBlocks_zero₂₁`: the exponential of an upper two-block matrix, with the
   off-diagonal block given by its exponential-weight integral.
 
 ## References
 
-* C. F. Van Loan, *Computing Integrals Involving the Matrix Exponential*, IEEE Transactions
+* C. F. Van Loan, _Computing Integrals Involving the Matrix Exponential_, IEEE Transactions
   on Automatic Control 23(3) (1978), 395–404, Theorem 1, pp. 395–396,
   DOI: 10.1109/TAC.1978.1101743.
 -/
@@ -76,7 +82,7 @@ section Rational
 
 variable [NormedAlgebra ℚ R]
 
-/-- The upper-left block of the exponential of an upper two-block matrix equals `exp A`. -/
+/-- The upper-left block of the exponential of an upper two-block matrix equals {lean}`exp A`. -/
 @[simp] theorem toBlocks₁₁_exp_fromBlocks_zero₂₁
     (A : Matrix m m R) (B : Matrix m n R) (D : Matrix n n R) :
     (exp (fromBlocks A B 0 D)).toBlocks₁₁ = exp A := by
@@ -86,7 +92,7 @@ variable [NormedAlgebra ℚ R]
   intro k
   rw [fromBlocks_zero₂₁_pow, fromBlocks_apply₁₁]
 
-/-- The lower-right block of the exponential of an upper two-block matrix equals `exp D`. -/
+/-- The lower-right block of the exponential of an upper two-block matrix equals {lean}`exp D`. -/
 @[simp] theorem toBlocks₂₂_exp_fromBlocks_zero₂₁
     (A : Matrix m m R) (B : Matrix m n R) (D : Matrix n n R) :
     (exp (fromBlocks A B 0 D)).toBlocks₂₂ = exp D := by

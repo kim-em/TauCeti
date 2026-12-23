@@ -14,59 +14,67 @@ import TauCeti.LinearAlgebra.Matrix.PosDef.CoordinateBound
 import TauCeti.LinearAlgebra.Matrix.PosDef.RankOne
 import TauCeti.LinearAlgebra.Matrix.PosDef.Trace
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barrier potentials
 
-For a real square matrix `A` and real numbers `l < u`, the *upper* and *lower barrier potentials*
-are `Φ^u(A) = tr (u I - A)⁻¹` and `Φ_l(A) = tr (A - l I)⁻¹`. When `u I - A` and `A - l I` are
-positive definite they equal `∑ᵢ 1 / (u - λᵢ)` and `∑ᵢ 1 / (λᵢ - l)` over the eigenvalues `λᵢ` of
-`A`, so they measure how close the spectrum of `A` comes to the barriers `u` and `l`. Mathlib's
-inverse of a singular matrix is `0`, so the potentials are only meaningful where the shifted
-matrix is positive definite, and every statement below assumes this.
+For a real square matrix $`A` and real numbers $`l < u`, the _upper_ and _lower barrier potentials_
+are $`\Phi^u(A) = tr (u I - A)^{-1}` and $`\Phi_l(A) = tr (A - l I)^{-1}`. When $`u I - A` and
+$`A - l I` are positive definite they equal $`\sum_i 1 / (u - \lambda_i)` and
+$`\sum_i 1 / (\lambda_i - l)` over the eigenvalues $`\lambda_i` of $`A`, so they measure how close
+the spectrum of $`A` comes to the barriers $`u` and $`l`. Mathlib's inverse of a singular matrix is
+$`0`, so the potentials are only meaningful where the shifted matrix is positive definite, and every
+statement below assumes this.
 
 Batson, Spielman and Srivastava build linear-size spectral sparsifiers by adding rank-one matrices
-`t v vᵀ` to `A` while moving both barriers outwards without raising either potential. This file
-defines the potentials and the two quantities that govern one such step: the upper cost
-`U_A(v)` (`Matrix.upperBarrierCost`) and the lower cost `L_A(v)` (`Matrix.lowerBarrierCost`). It
-proves the two barrier shifts:
+$`t v v^T` to $`A` while moving both barriers outwards without raising either potential. This file
+defines the potentials and the two quantities that govern one such step: the upper cost $`U_A(v)`
+({forward}`Matrix.upperBarrierCost`) and the lower cost $`L_A(v)`
+({forward}`Matrix.lowerBarrierCost`). It proves the two barrier shifts:
 
-* `Matrix.upperPotential_add_le`: if `u I - A` is positive definite, `δ > 0` and
-  `t U_A(v) ≤ 1`, then `(u + δ) I - (A + t v vᵀ)` is positive definite and
-  `Φ^{u+δ}(A + t v vᵀ) ≤ Φ^u(A)`;
-* `Matrix.lowerPotential_add_le`: if `A - l I` is positive definite, `Φ_l(A) ≤ 1 / δ`, `t ≥ 0`
-  and `1 ≤ t L_A(v)`, then `A + t v vᵀ - (l + δ) I` is positive definite and
-  `Φ_{l+δ}(A + t v vᵀ) ≤ Φ_l(A)`.
+* {forward}`Matrix.upperPotential_add_le`: if $`u I - A` is positive definite, $`\delta > 0` and
+  $`t U_A(v) \le 1`, then $`(u + \delta) I - (A + t v v^T)` is positive definite and
+  $`\Phi^{u+\delta}(A + t v v^T) \le \Phi^u(A)`;
+* {forward}`Matrix.lowerPotential_add_le`: if $`A - l I` is positive definite,
+  $`\Phi_l(A) \le 1 / \delta`, $`t \ge 0` and $`1 \le t L_A(v)`, then
+  $`A + t v v^T - (l + \delta) I` is positive definite and
+  $`\Phi_{l+\delta}(A + t v v^T) \le \Phi_l(A)`.
 
 Both rest on the trace form of the Sherman–Morrison formula for the rank-one update,
-`Matrix.trace_inv_sub_smul_vecMulVec`, on the criterion `Matrix.PosDef.sub_smul_vecMulVec_iff` for
-a rank-one downdate to stay positive definite, and on the strict monotonicity of the potentials in
-the barrier (`Matrix.upperPotential_lt_upperPotential`, `Matrix.lowerPotential_lt_lowerPotential`).
-A bound `Φ_l(A) ≤ 1 / δ` keeps every eigenvalue of `A` at least `l + δ`
-(`Matrix.posSemidef_sub_add_smul_one_of_lowerPotential_le`), and a strict bound keeps every
-eigenvalue above `l + δ` (`Matrix.posDef_sub_add_smul_one_of_lowerPotential_lt`).
+{name}`Matrix.trace_inv_sub_smul_vecMulVec`, on the criterion
+{name}`Matrix.PosDef.sub_smul_vecMulVec_iff` for a rank-one downdate to stay positive definite, and
+on the strict monotonicity of the potentials in the barrier
+({forward}`Matrix.upperPotential_lt_upperPotential`,
+{forward}`Matrix.lowerPotential_lt_lowerPotential`). A bound $`\Phi_l(A) \le 1 / \delta` keeps every
+eigenvalue of $`A` at least $`l + \delta`
+({forward}`Matrix.posSemidef_sub_add_smul_one_of_lowerPotential_le`), and a strict bound keeps every
+eigenvalue above $`l + \delta` ({forward}`Matrix.posDef_sub_add_smul_one_of_lowerPotential_lt`).
 
-For vectors `v₁, …, v_m` in isotropic position, `∑ᵢ vᵢ vᵢᵀ = I`, the costs average well:
-`∑ᵢ U_A(vᵢ) ≤ 1 / δ + Φ^u(A)` (`Matrix.sum_upperBarrierCost_le`) and
-`1 / δ - Φ_l(A) ≤ ∑ᵢ L_A(vᵢ)` (`Matrix.le_sum_lowerBarrierCost`, Claim 3.6 of the source). When
-`1 / δ_U + ε_U ≤ 1 / δ_L - ε_L` bounds the two potentials, some `vᵢ` therefore has
-`U_A(vᵢ) ≤ L_A(vᵢ)`, and adding `vᵢ vᵢᵀ / U_A(vᵢ)` moves both barriers at once without raising
-either potential (`Matrix.exists_barrier_step`). Iterating this step `q` times adds at most `q`
-weighted rank-one matrices and moves the barriers by `q δ_U` and `q δ_L`
-(`Matrix.exists_barrier_steps`); starting from `A = 0`, whose potentials are `n / u` and
-`-(n / l)` (`Matrix.upperPotential_zero`, `Matrix.lowerPotential_zero`), this builds the
-linear-size spectral sparsifiers.
+For vectors $`v_1, \ldots, v_m` in isotropic position, $`\sum_i v_i v_i^T = I`, the costs average
+well: $`\sum_i U_A(v_i) \le 1 / \delta + \Phi^u(A)` ({forward}`Matrix.sum_upperBarrierCost_le`) and
+$`1 / \delta - \Phi_l(A) \le \sum_i L_A(v_i)` ({forward}`Matrix.le_sum_lowerBarrierCost`, Claim 3.6
+of the source). When $`1 / \delta_U + \varepsilon_U \le 1 / \delta_L - \varepsilon_L` bounds the two
+potentials, some $`v_i` therefore has $`U_A(v_i) \le L_A(v_i)`, and adding $`v_i v_i^T / U_A(v_i)`
+moves both barriers at once without raising either potential
+({forward}`Matrix.exists_barrier_step`). Iterating this step $`q` times adds at most $`q` weighted
+rank-one matrices and moves the barriers by $`q \delta_U` and $`q \delta_L`
+({forward}`Matrix.exists_barrier_steps`); starting from $`A = 0`, whose potentials are $`n / u` and
+$`-(n / l)` ({forward}`Matrix.upperPotential_zero`, {forward}`Matrix.lowerPotential_zero`), this
+builds the linear-size spectral sparsifiers.
 
-The source states the upper shift for `t > 0` only; the statement here allows every real `t`. In
-the lower shift the source asserts that `A - (l + δ) I` is positive definite; for a `1 × 1` matrix
-this fails in the equality case `Φ_l(A) = 1 / δ`, where `A - (l + δ) I = 0`. There `L_A(v) = 0`, so
-the hypothesis `1 ≤ t L_A(v)` excludes it.
+The source states the upper shift for $`t > 0` only; the statement here allows every real $`t`. In
+the lower shift the source asserts that $`A - (l + \delta) I` is positive definite; for a
+$`1 \times 1` matrix this fails in the equality case $`\Phi_l(A) = 1 / \delta`, where
+$`A - (l + \delta) I = 0`. There $`L_A(v) = 0`, so the hypothesis $`1 \le t L_A(v)` excludes it.
 
 ## References
 
-* J. Batson, D. A. Spielman, N. Srivastava, *Twice-Ramanujan sparsifiers*, SIAM J. Comput. 41
+* J. Batson, D. A. Spielman, N. Srivastava, _Twice-Ramanujan sparsifiers_, SIAM J. Comput. 41
   (2012), 1704–1721, Definition 3.2, Lemmas 3.3, 3.4 and 3.5, and Claim 3.6.
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, 2019, §33.5 and Lemmas 33.6.1, 33.6.2,
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, 2019, §33.5 and Lemmas 33.6.1, 33.6.2,
   33.7.1 and 33.7.2.
 -/
 
@@ -78,26 +86,31 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The upper barrier potential `Φ^u(A) = tr (u I - A)⁻¹`. It is meaningful when `u I - A` is
-positive definite, where it is the sum of `1 / (u - λ)` over the eigenvalues `λ` of `A`. -/
+/-- The upper barrier potential $`\Phi^u(A) = tr (u I - A)^{-1}`. It is meaningful when $`u I - A`
+is positive definite, where it is the sum of $`1 / (u - \lambda)` over the eigenvalues $`\lambda` of
+{lean}`A`. -/
 def upperPotential (A : Matrix n n ℝ) (u : ℝ) : ℝ := ((u • 1 - A)⁻¹).trace
 
-/-- The lower barrier potential `Φ_l(A) = tr (A - l I)⁻¹`. It is meaningful when `A - l I` is
-positive definite, where it is the sum of `1 / (λ - l)` over the eigenvalues `λ` of `A`. -/
+/-- The lower barrier potential $`\Phi_l(A) = tr (A - l I)^{-1}`. It is meaningful when $`A - l I`
+is positive definite, where it is the sum of $`1 / (\lambda - l)` over the eigenvalues $`\lambda` of
+{lean}`A`. -/
 def lowerPotential (A : Matrix n n ℝ) (l : ℝ) : ℝ := ((A - l • 1)⁻¹).trace
 
-/-- The upper barrier cost `U_A(v) = vᵀ M² v / (Φ^u(A) - Φ^{u+δ}(A)) + vᵀ M v`, where
-`M = ((u + δ) I - A)⁻¹`. When the upper barrier moves from `u` to `u + δ`, the matrix
-`A + t v vᵀ` keeps the upper potential at most `Φ^u(A)` as long as `t U_A(v) ≤ 1`, provided
-`u I - A` is positive definite and `δ > 0` (`Matrix.upperPotential_add_le`). -/
+/-- The upper barrier cost $`U_A(v) = v^T M^2 v / (\Phi^u(A) - \Phi^{u+\delta}(A)) + v^T M v`, where
+$`M = ((u + \delta) I - A)^{-1}`. When the upper barrier moves from {lean}`u` to $`u + \delta`, the
+matrix $`A + t v v^T` keeps the upper potential at most $`\Phi^u(A)` as long as $`t U_A(v) \le 1`,
+provided $`u I - A` is positive definite and $`\delta > 0`
+({forward}`Matrix.upperPotential_add_le`).
+-/
 def upperBarrierCost (A : Matrix n n ℝ) (u δ : ℝ) (v : n → ℝ) : ℝ :=
   v ⬝ᵥ (((u + δ) • 1 - A)⁻¹ ^ 2 *ᵥ v) / (A.upperPotential u - A.upperPotential (u + δ)) +
     v ⬝ᵥ (((u + δ) • 1 - A)⁻¹ *ᵥ v)
 
-/-- The lower barrier cost `L_A(v) = vᵀ M² v / (Φ_{l+δ}(A) - Φ_l(A)) - vᵀ M v`, where
-`M = (A - (l + δ) I)⁻¹`. When the lower barrier moves from `l` to `l + δ`, the matrix
-`A + t v vᵀ` keeps the lower potential at most `Φ_l(A)` as soon as `1 ≤ t L_A(v)`, provided
-`A - l I` is positive definite, `Φ_l(A) ≤ 1 / δ` and `t ≥ 0` (`Matrix.lowerPotential_add_le`). -/
+/-- The lower barrier cost $`L_A(v) = v^T M^2 v / (\Phi_{l+\delta}(A) - \Phi_l(A)) - v^T M v`, where
+$`M = (A - (l + \delta) I)^{-1}`. When the lower barrier moves from {lean}`l` to $`l + \delta`, the
+matrix $`A + t v v^T` keeps the lower potential at most $`\Phi_l(A)` as soon as $`1 \le t L_A(v)`,
+provided $`A - l I` is positive definite, $`\Phi_l(A) \le 1 / \delta` and $`t \ge 0`
+({forward}`Matrix.lowerPotential_add_le`). -/
 def lowerBarrierCost (A : Matrix n n ℝ) (l δ : ℝ) (v : n → ℝ) : ℝ :=
   v ⬝ᵥ ((A - (l + δ) • 1)⁻¹ ^ 2 *ᵥ v) / (A.lowerPotential (l + δ) - A.lowerPotential l) -
     v ⬝ᵥ ((A - (l + δ) • 1)⁻¹ *ᵥ v)
@@ -118,8 +131,8 @@ theorem lowerBarrierCost_def (A : Matrix n n ℝ) (l δ : ℝ) (v : n → ℝ) :
       v ⬝ᵥ ((A - (l + δ) • 1)⁻¹ ^ 2 *ᵥ v) / (A.lowerPotential (l + δ) - A.lowerPotential l) -
         v ⬝ᵥ ((A - (l + δ) • 1)⁻¹ *ᵥ v) := (rfl)
 
-/-- The upper potential of the zero matrix is `Φ^u(0) = tr (u I)⁻¹ = n / u`, where `n` is the
-size of the matrix. For `u = 0` both sides are `0`. -/
+/-- The upper potential of the zero matrix is $`\Phi^u(0) = tr (u I)^{-1} = n / u`, where {lean}`n`
+is the size of the matrix. For $`u = 0` both sides are $`0`. -/
 @[simp]
 theorem upperPotential_zero (u : ℝ) :
     (0 : Matrix n n ℝ).upperPotential u = Fintype.card n / u := by
@@ -129,8 +142,8 @@ theorem upperPotential_zero (u : ℝ) :
     (by rw [smul_mul_smul_comm, inv_mul_cancel₀ hu, one_mul, one_smul]), trace_smul, trace_one,
     smul_eq_mul, div_eq_inv_mul]
 
-/-- The lower potential of the zero matrix is `Φ_l(0) = tr (-l I)⁻¹ = -(n / l)`, where `n` is the
-size of the matrix. For `l = 0` both sides are `0`. -/
+/-- The lower potential of the zero matrix is $`\Phi_l(0) = tr (-l I)^{-1} = -(n / l)`, where
+{lean}`n` is the size of the matrix. For $`l = 0` both sides are $`0`. -/
 @[simp]
 theorem lowerPotential_zero (l : ℝ) :
     (0 : Matrix n n ℝ).lowerPotential l = -(Fintype.card n / l) := by
@@ -139,41 +152,43 @@ theorem lowerPotential_zero (l : ℝ) :
 
 variable {A : Matrix n n ℝ}
 
-/-- The upper potential is positive when `u I - A` is positive definite and `n` is nonempty. -/
+/-- The upper potential is positive when $`u I - A` is positive definite and {lean}`n` is nonempty.
+-/
 theorem upperPotential_pos [Nonempty n] {u : ℝ} (hu : (u • 1 - A).PosDef) :
     0 < A.upperPotential u :=
   hu.inv.trace_pos
 
-/-- The lower potential is positive when `A - l I` is positive definite and `n` is nonempty. -/
+/-- The lower potential is positive when $`A - l I` is positive definite and {lean}`n` is nonempty.
+-/
 theorem lowerPotential_pos [Nonempty n] {l : ℝ} (hl : (A - l • 1).PosDef) :
     0 < A.lowerPotential l :=
   hl.inv.trace_pos
 
-/-- Raising the upper barrier strictly lowers the upper potential: if `u I - A` is positive
-definite and `u < u'`, then `Φ^{u'}(A) < Φ^u(A)`. -/
+/-- Raising the upper barrier strictly lowers the upper potential: if $`u I - A` is positive
+definite and $`u < u'`, then $`\Phi^{u'}(A) < \Phi^u(A)`. -/
 theorem upperPotential_lt_upperPotential [Nonempty n] {u u' : ℝ} (hu : (u • 1 - A).PosDef)
     (huu' : u < u') : A.upperPotential u' < A.upperPotential u := by
   have h := hu.trace_inv_add_smul_one_lt (sub_pos.mpr huu')
   rwa [show u • 1 - A + (u' - u) • 1 = u' • 1 - A by rw [sub_smul]; abel] at h
 
-/-- Lowering the lower barrier strictly lowers the lower potential: if `A - l' I` is positive
-definite and `l < l'`, then `Φ_l(A) < Φ_{l'}(A)`. -/
+/-- Lowering the lower barrier strictly lowers the lower potential: if $`A - l' I` is positive
+definite and $`l < l'`, then $`\Phi_l(A) < \Phi_{l'}(A)`. -/
 theorem lowerPotential_lt_lowerPotential [Nonempty n] {l l' : ℝ} (hl' : (A - l' • 1).PosDef)
     (hll' : l < l') : A.lowerPotential l < A.lowerPotential l' := by
   have h := hl'.trace_inv_add_smul_one_lt (sub_pos.mpr hll')
   rwa [show A - l' • 1 + (l' - l) • 1 = A - l • 1 by rw [sub_smul]; abel] at h
 
 omit [Fintype n] in
-/-- Raising the upper barrier keeps it above the spectrum: if `u I - A` is positive definite and
-`δ ≥ 0`, then `(u + δ) I - A` is positive definite. -/
+/-- Raising the upper barrier keeps it above the spectrum: if $`u I - A` is positive definite and
+$`\delta \ge 0`, then $`(u + \delta) I - A` is positive definite. -/
 theorem posDef_add_smul_one_sub {u δ : ℝ} (hu : (u • 1 - A).PosDef) (hδ : 0 ≤ δ) :
     ((u + δ) • 1 - A).PosDef := by
   have h := hu.add_posSemidef (PosSemidef.one.smul hδ)
   rwa [sub_add_eq_add_sub, ← add_smul] at h
 
-/-- **A bounded lower potential keeps the spectrum away from the barrier.** If `A - l I` is
-positive definite and `Φ_l(A) ≤ 1 / δ`, then `A - (l + δ) I` is positive semidefinite: every
-eigenvalue of `A` is at least `l + δ`. -/
+/-- *A bounded lower potential keeps the spectrum away from the barrier.* If $`A - l I` is positive
+definite and $`\Phi_l(A) \le 1 / \delta`, then $`A - (l + \delta) I` is positive semidefinite: every
+eigenvalue of {lean}`A` is at least $`l + \delta`. -/
 theorem posSemidef_sub_add_smul_one_of_lowerPotential_le {l δ : ℝ} (hl : (A - l • 1).PosDef)
     (hΦ : A.lowerPotential l ≤ 1 / δ) : (A - (l + δ) • 1).PosSemidef := by
   have hNX : A - (l + δ) • 1 = (A - l • 1) + (-δ) • 1 := by
@@ -194,9 +209,10 @@ theorem posSemidef_sub_add_smul_one_of_lowerPotential_le {l δ : ℝ} (hl : (A -
     smul_eq_mul]
   linarith
 
-/-- **Upper barrier shift.** If `u I - A` is positive definite and `δ > 0`, then for every vector
-`v` and every real `t` with `t U_A(v) ≤ 1`, the matrix `(u + δ) I - (A + t v vᵀ)` is positive
-definite and `Φ^{u+δ}(A + t v vᵀ) ≤ Φ^u(A)`. -/
+/-- *Upper barrier shift.* If $`u I - A` is positive definite and $`\delta > 0`, then for every
+vector {lean}`v` and every real {lean}`t` with $`t U_A(v) \le 1`, the matrix
+$`(u + \delta) I - (A + t v v^T)` is positive definite and
+$`\Phi^{u+\delta}(A + t v v^T) \le \Phi^u(A)`. -/
 theorem upperPotential_add_le {u δ : ℝ} (hu : (u • 1 - A).PosDef) (hδ : 0 < δ) (v : n → ℝ)
     {t : ℝ} (ht : t * A.upperBarrierCost u δ v ≤ 1) :
     ((u + δ) • 1 - (A + t • vecMulVec v v)).PosDef ∧
@@ -239,9 +255,10 @@ theorem upperPotential_add_le {u δ : ℝ} (hu : (u • 1 - A).PosDef) (hδ : 0 
   · nlinarith
   · linarith [div_pos (mul_pos ht0 hs) hDpos]
 
-/-- **Lower barrier shift.** If `A - l I` is positive definite and `Φ_l(A) ≤ 1 / δ`, then for
-every vector `v` and every `t ≥ 0` with `1 ≤ t L_A(v)`, the matrix `A + t v vᵀ - (l + δ) I` is
-positive definite and `Φ_{l+δ}(A + t v vᵀ) ≤ Φ_l(A)`. -/
+/-- *Lower barrier shift.* If $`A - l I` is positive definite and $`\Phi_l(A) \le 1 / \delta`, then
+for every vector {lean}`v` and every $`t \ge 0` with $`1 \le t L_A(v)`, the matrix
+$`A + t v v^T - (l + \delta) I` is positive definite and
+$`\Phi_{l+\delta}(A + t v v^T) \le \Phi_l(A)`. -/
 theorem lowerPotential_add_le {l δ : ℝ} (hl : (A - l • 1).PosDef)
     (hΦ : A.lowerPotential l ≤ 1 / δ) (v : n → ℝ) {t : ℝ} (ht : 0 ≤ t)
     (htL : 1 ≤ t * A.lowerBarrierCost l δ v) :
@@ -289,8 +306,8 @@ theorem lowerPotential_add_le {l δ : ℝ} (hl : (A - l • 1).PosDef)
   rw [heq, hNtr]
   linarith
 
-/-- The upper barrier cost of a nonzero vector is positive: if `u I - A` is positive definite
-and `δ > 0`, then `0 < U_A(v)` for every `v ≠ 0`. -/
+/-- The upper barrier cost of a nonzero vector is positive: if $`u I - A` is positive definite
+and $`\delta > 0`, then $`0 < U_A(v)` for every $`v \ne 0`. -/
 theorem upperBarrierCost_pos {u δ : ℝ} (hu : (u • 1 - A).PosDef) (hδ : 0 < δ) {v : n → ℝ}
     (hv : v ≠ 0) : 0 < A.upperBarrierCost u δ v := by
   obtain ⟨i, -⟩ := Function.ne_iff.mp hv
@@ -305,9 +322,9 @@ theorem upperBarrierCost_pos {u δ : ℝ} (hu : (u • 1 - A).PosDef) (hδ : 0 <
   rw [upperBarrierCost_def]
   positivity
 
-/-- **The upper costs of an isotropic family.** If `v` is in isotropic position,
-`∑ᵢ vᵢ vᵢᵀ = 1`, `u I - A` is positive definite and `δ > 0`, then
-`∑ᵢ U_A(vᵢ) ≤ 1 / δ + Φ^u(A)`. -/
+/-- *The upper costs of an isotropic family.* If {lean}`v` is in isotropic position,
+$`\sum_i v_i v_i^T = 1`, $`u I - A` is positive definite and $`\delta > 0`, then
+$`\sum_i U_A(v_i) \le 1 / \delta + \Phi^u(A)`. -/
 theorem sum_upperBarrierCost_le {m : Type*} [Fintype m] {v : m → n → ℝ}
     (hv : ∑ i, vecMulVec (v i) (v i) = 1) {u δ : ℝ} (hu : (u • 1 - A).PosDef) (hδ : 0 < δ) :
     ∑ i, A.upperBarrierCost u δ (v i) ≤ 1 / δ + A.upperPotential u := by
@@ -349,9 +366,9 @@ theorem sum_upperBarrierCost_le {m : Type*} [Fintype m] {v : m → n → ℝ}
   rw [hsum]
   linarith
 
-/-- **A strictly bounded lower potential keeps the spectrum above the moved barrier.** If
-`A - l I` is positive definite and `Φ_l(A) < 1 / δ`, then `A - (l + δ) I` is positive definite:
-every eigenvalue of `A` exceeds `l + δ`. -/
+/-- *A strictly bounded lower potential keeps the spectrum above the moved barrier.* If $`A - l I`
+is positive definite and $`\Phi_l(A) < 1 / \delta`, then $`A - (l + \delta) I` is positive definite:
+every eigenvalue of {lean}`A` exceeds $`l + \delta`. -/
 theorem posDef_sub_add_smul_one_of_lowerPotential_lt {l δ : ℝ} (hl : (A - l • 1).PosDef)
     (hΦ : A.lowerPotential l < 1 / δ) : (A - (l + δ) • 1).PosDef := by
   refine (posSemidef_sub_add_smul_one_of_lowerPotential_le hl hΦ.le).posDef_iff_isUnit.mpr ?_
@@ -372,9 +389,10 @@ theorem posDef_sub_add_smul_one_of_lowerPotential_lt {l δ : ℝ} (hl : (A - l �
   rw [lt_div_iff₀ hδ] at hΦ
   nlinarith
 
-/-- Claim 3.6 of Batson, Spielman and Srivastava in trace form: with `N = (A - (l + δ) I)⁻¹`,
-`1 / δ - Φ_l(A) ≤ tr N² / (Φ_{l+δ}(A) - Φ_l(A)) - tr N` when both shifted matrices are positive
-definite and `δ Φ_l(A) ≤ 1`. -/
+/-- Claim 3.6 of Batson, Spielman and Srivastava in trace form: with
+$`N = (A - (l + \delta) I)^{-1}`,
+$`1 / \delta - \Phi_l(A) \le tr N^2 / (\Phi_{l+\delta}(A) - \Phi_l(A)) - tr N` when both shifted
+matrices are positive definite and $`\delta \Phi_l(A) \le 1`. -/
 private theorem one_div_sub_lowerPotential_le [Nonempty n] {l δ : ℝ} (hl : (A - l • 1).PosDef)
     (hX : (A - (l + δ) • 1).PosDef) (hδ : 0 < δ) (hδP : δ * A.lowerPotential l ≤ 1) :
     1 / δ - A.lowerPotential l ≤
@@ -417,9 +435,9 @@ private theorem one_div_sub_lowerPotential_le [Nonempty n] {l δ : ℝ} (hl : (A
   rw [hD, hNsq, hfrac, show N.trace = P.trace + δ * a by linarith]
   linarith
 
-/-- **The lower costs of an isotropic family** (Batson–Spielman–Srivastava, Claim 3.6). If `v`
-is in isotropic position, `∑ᵢ vᵢ vᵢᵀ = 1`, on a nonempty index type, `A - l I` is positive
-definite and `Φ_l(A) ≤ 1 / δ`, then `1 / δ - Φ_l(A) ≤ ∑ᵢ L_A(vᵢ)`. -/
+/-- *The lower costs of an isotropic family* (Batson–Spielman–Srivastava, Claim 3.6). If {lean}`v`
+is in isotropic position, $`\sum_i v_i v_i^T = 1`, on a nonempty index type, $`A - l I` is positive
+definite and $`\Phi_l(A) \le 1 / \delta`, then $`1 / \delta - \Phi_l(A) \le \sum_i L_A(v_i)`. -/
 theorem le_sum_lowerBarrierCost [Nonempty n] {m : Type*} [Fintype m] {v : m → n → ℝ}
     (hv : ∑ i, vecMulVec (v i) (v i) = 1) {l δ : ℝ} (hl : (A - l • 1).PosDef)
     (hΦ : A.lowerPotential l ≤ 1 / δ) :
@@ -442,12 +460,14 @@ theorem le_sum_lowerBarrierCost [Nonempty n] {m : Type*} [Fintype m] {v : m → 
   simp [hN0]
   linarith
 
-/-- **Moving both barriers** (Batson–Spielman–Srivastava, Lemma 3.5). Let `v : m → n → ℝ` be in
-isotropic position, `∑ᵢ vᵢ vᵢᵀ = 1`, with `m` nonempty. If `u I - A` and `A - l I` are positive
-definite, `Φ^u(A) ≤ ε_U`, `Φ_l(A) ≤ ε_L`, `δ_U > 0` and `1 / δ_U + ε_U ≤ 1 / δ_L - ε_L`, then
-there are an index `i` and a `t > 0` such that `(u + δ_U) I - (A + t vᵢ vᵢᵀ)` and
-`A + t vᵢ vᵢᵀ - (l + δ_L) I` are positive definite, `Φ^{u+δ_U}(A + t vᵢ vᵢᵀ) ≤ Φ^u(A)` and
-`Φ_{l+δ_L}(A + t vᵢ vᵢᵀ) ≤ Φ_l(A)`. -/
+/-- *Moving both barriers* (Batson–Spielman–Srivastava, Lemma 3.5). Let
+$`v : m \to n \to \mathbb{R}` be in isotropic position, $`\sum_i v_i v_i^T = 1`, with {lean}`m`
+nonempty. If $`u I - A` and $`A - l I` are positive definite, $`\Phi^u(A) \le \varepsilon_U`,
+$`\Phi_l(A) \le \varepsilon_L`, $`\delta_U > 0` and
+$`1 / \delta_U + \varepsilon_U \le 1 / \delta_L - \varepsilon_L`, then there are an index $`i` and a
+$`t > 0` such that $`(u + \delta_U) I - (A + t v_i v_i^T)` and $`A + t v_i v_i^T - (l + \delta_L) I`
+are positive definite, $`\Phi^{u+\delta_U}(A + t v_i v_i^T) \le \Phi^u(A)` and
+$`\Phi_{l+\delta_L}(A + t v_i v_i^T) \le \Phi_l(A)`. -/
 theorem exists_barrier_step {m : Type*} [Fintype m] [Nonempty m] {v : m → n → ℝ}
     (hv : ∑ i, vecMulVec (v i) (v i) = 1) {u l δU δL εU εL : ℝ} (hu : (u • 1 - A).PosDef)
     (hl : (A - l • 1).PosDef) (hΦu : A.upperPotential u ≤ εU) (hΦl : A.lowerPotential l ≤ εL)
@@ -490,13 +510,15 @@ theorem exists_barrier_step {m : Type*} [Fintype m] [Nonempty m] {v : m → n �
   exact ⟨i, _, by positivity, h1, h3, h2, h4⟩
 
 open Finset in
-/-- **Iterated barrier steps.** Let `v : m → n → ℝ` be in isotropic position,
-`∑ᵢ vᵢ vᵢᵀ = 1`. If `u I - A` and `A - l I` are positive definite, `Φ^u(A) ≤ ε_U`,
-`Φ_l(A) ≤ ε_L`, `δ_U > 0` and `1 / δ_U + ε_U ≤ 1 / δ_L - ε_L`, then for every `q : ℕ` there are
-weights `sᵢ ≥ 0`, at most `q` of them nonzero, such that `B = A + ∑ᵢ sᵢ vᵢ vᵢᵀ` lies strictly
-between the barriers `l + q δ_L` and `u + q δ_U`, with `Φ^{u + q δ_U}(B) ≤ ε_U` and
-`Φ_{l + q δ_L}(B) ≤ ε_L`. Each step adds one multiple of some `vᵢ vᵢᵀ`
-(`Matrix.exists_barrier_step`). -/
+/-- *Iterated barrier steps.* Let $`v : m \to n \to \mathbb{R}` be in isotropic position,
+$`\sum_i v_i v_i^T = 1`. If $`u I - A` and $`A - l I` are positive definite,
+$`\Phi^u(A) \le \varepsilon_U`, $`\Phi_l(A) \le \varepsilon_L`, $`\delta_U > 0` and
+$`1 / \delta_U + \varepsilon_U \le 1 / \delta_L - \varepsilon_L`, then for every $`q : \mathbb{N}`
+there are weights $`s_i \ge 0`, at most {lean}`q` of them nonzero, such that
+$`B = A + \sum_i s_i v_i v_i^T` lies strictly between the barriers $`l + q \delta_L` and
+$`u + q \delta_U`, with $`\Phi^{u + q \delta_U}(B) \le \varepsilon_U` and
+$`\Phi_{l + q \delta_L}(B) \le \varepsilon_L`. Each step adds one multiple of some $`v_i v_i^T`
+({name}`Matrix.exists_barrier_step`). -/
 theorem exists_barrier_steps {m : Type*} [Fintype m] {v : m → n → ℝ}
     (hv : ∑ i, vecMulVec (v i) (v i) = 1) {u l δU δL εU εL : ℝ} (hu : (u • 1 - A).PosDef)
     (hl : (A - l • 1).PosDef) (hΦu : A.upperPotential u ≤ εU) (hΦl : A.lowerPotential l ≤ εL)

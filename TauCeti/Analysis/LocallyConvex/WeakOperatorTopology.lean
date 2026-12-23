@@ -10,40 +10,44 @@ public import Mathlib.Analysis.LocallyConvex.WeakSpace
 public import TauCeti.Analysis.LocallyConvex.PointwiseConvergence
 public import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the strong and weak operator topologies
 
-The identity from the pointwise-convergence copy of continuous linear maps to the weak
-operator copy is continuous (`ContinuousLinearMapWOT.continuous_ofPointwiseConvergenceCLM`),
-so strong limits are weak limits
-(`ContinuousLinearMapWOT.tendsto_ofCLM_of_tendsto_toPointwiseConvergenceCLM`).
+The identity from the pointwise-convergence copy of continuous linear maps to the weak operator copy
+is continuous ({forward}`ContinuousLinearMapWOT.continuous_ofPointwiseConvergenceCLM`), so strong
+limits are weak limits
+({forward}`ContinuousLinearMapWOT.tendsto_ofCLM_of_tendsto_toPointwiseConvergenceCLM`).
 Consequently, every weak-operator closed set of operators is closed in the topology of pointwise
 convergence
-(`ContinuousLinearMapWOT.isClosed_image_toPointwiseConvergenceCLM_of_isClosed_image_ofCLM`), and
-pointwise-convergence closure implies weak-operator closure
-(`ContinuousLinearMapWOT.ofCLM_mem_closure_image_of_toPointwiseConvergenceCLM`,
-`ContinuousLinearMapWOT.closure_image_ofCLM_eq_of_subset_closure_toPointwiseConvergenceCLM`).
+({forward}`ContinuousLinearMapWOT.isClosed_image_toPointwiseConvergenceCLM_of_isClosed_image_ofCLM`),
+and pointwise-convergence closure implies weak-operator closure
+({forward}`ContinuousLinearMapWOT.ofCLM_mem_closure_image_of_toPointwiseConvergenceCLM`,
+{forward}`ContinuousLinearMapWOT.closure_image_ofCLM_eq_of_subset_closure_toPointwiseConvergenceCLM`).
 Centralizers of sets of operators are weak-operator closed
-(`Set.isClosed_image_ofCLM_centralizer`). These facts let strong approximation results identify
-strong and weak operator closures without changing the norm topology on the original operator space.
+({forward}`Set.isClosed_image_ofCLM_centralizer`). These facts let strong approximation results
+identify strong and weak operator closures without changing the norm topology on the original
+operator space.
 
 For operators from a real or complex Banach space, weak-operator Cauchy sequences are norm
-bounded (`ContinuousLinearMap.exists_norm_le_of_forall_cauchySeq_dual_apply`), as are
-weak-operator convergent sequences (`ContinuousLinearMap.exists_norm_le_of_tendsto_wot`).
+bounded ({forward}`ContinuousLinearMap.exists_norm_le_of_forall_cauchySeq_dual_apply`), as are
+weak-operator convergent sequences ({forward}`ContinuousLinearMap.exists_norm_le_of_tendsto_wot`).
 
 The two topologies have the same continuous linear functionals: every functional continuous for
-pointwise convergence is a finite sum `T ↦ ∑ x ∈ s, g x (T x)` of continuous functionals of
-values (`PointwiseConvergenceCLM.exists_finset_sum_eq`, in
-`TauCeti.Analysis.LocallyConvex.PointwiseConvergence`), hence weak-operator continuous, and
-conversely (`ContinuousLinearMapWOT.exists_finset_sum_eq`). On a Hilbert space, writing each
-`g x` as an inner product gives the usual finite sums of matrix coefficients. By locally convex
-separation, a convex set of operators therefore has the same closure in both topologies
-(`Convex.toPointwiseConvergenceCLM_mem_closure_image_iff`).
+pointwise convergence is a finite sum $`T \mapsto \sum_{x \in s} g(x)(T(x))` of continuous
+functionals of values ({name}`PointwiseConvergenceCLM.exists_finset_sum_eq`, in
+{module}`TauCeti.Analysis.LocallyConvex.PointwiseConvergence`), hence weak-operator continuous, and
+conversely ({forward}`ContinuousLinearMapWOT.exists_finset_sum_eq`). On a Hilbert space, writing
+each $`g(x)` as an inner product gives the usual finite sums of matrix coefficients. By locally
+convex separation, a convex set of operators therefore has the same closure in both topologies
+({forward}`Convex.toPointwiseConvergenceCLM_mem_closure_image_iff`).
 
 ## References
 
-Kadison–Ringrose, *Fundamentals of the Theory of Operator Algebras I*, Theorem 5.1.2 and
+Kadison–Ringrose, _Fundamentals of the Theory of Operator Algebras I_, Theorem 5.1.2 and
 Corollary 5.1.3.
 -/
 
@@ -97,8 +101,9 @@ theorem continuous_ofPointwiseConvergenceCLM :
   intro x y
   exact y.continuous.comp (continuous_eval_const x)
 
-/-- A family converging to `T` in the strong operator topology also converges to `T` in the weak
-operator topology by `ContinuousLinearMapWOT.continuous_ofPointwiseConvergenceCLM`. -/
+/-- A family converging to {lean}`T` in the strong operator topology also converges to {lean}`T` in
+the weak operator topology by {name}`ContinuousLinearMapWOT.continuous_ofPointwiseConvergenceCLM`.
+-/
 theorem tendsto_ofCLM_of_tendsto_toPointwiseConvergenceCLM [ContinuousSMul 𝕜₁ E]
     {ι : Type*} {l : Filter ι}
     {f : ι → E →SL[σ] F} {T : E →SL[σ] F}
@@ -127,8 +132,8 @@ theorem isClosed_image_toPointwiseConvergenceCLM_of_isClosed_image_ofCLM [Contin
   · rintro ⟨a, ha, h⟩
     exact ⟨a, ha, ofCLM_injective h⟩
 
-/-- An operator lying in the pointwise-convergence (strong operator) closure of `s` also lies in
-its weak operator closure. -/
+/-- An operator lying in the pointwise-convergence (strong operator) closure of {lean}`s` also lies
+in its weak operator closure. -/
 theorem ofCLM_mem_closure_image_of_toPointwiseConvergenceCLM [ContinuousSMul 𝕜₁ E]
     {s : Set (E →SL[σ] F)} {T : E →SL[σ] F}
     (hT : ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜₂ σ E F T ∈
@@ -138,8 +143,9 @@ theorem ofCLM_mem_closure_image_of_toPointwiseConvergenceCLM [ContinuousSMul �
     ContinuousLinearMap.toPointwiseConvergenceCLM_apply] using
     mem_closure_image continuous_ofPointwiseConvergenceCLM.continuousAt hT
 
-/-- If `s ⊆ t`, `ofCLM '' t` is weak-operator closed, and `t` lies in the pointwise-convergence
-closure of `s`, then the weak operator closure of `s` equals `ofCLM '' t`. -/
+/-- If $`s \subseteq t`, {lean}`ofCLM '' t` is weak-operator closed, and {lean}`t` lies in the
+pointwise-convergence closure of {lean}`s`, then the weak operator closure of {lean}`s` equals
+{lean}`ofCLM '' t`. -/
 theorem closure_image_ofCLM_eq_of_subset_closure_toPointwiseConvergenceCLM [ContinuousSMul 𝕜₁ E]
     {s t : Set (E →SL[σ] F)} (hst : s ⊆ t) (ht : IsClosed (ofCLM '' t))
     (hsot : ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜₂ σ E F '' t ⊆
@@ -187,9 +193,9 @@ theorem continuous_strongDual_apply_toPointwiseConvergenceCLM
   simp only [hg]
   exact continuous_finsetSum _ fun x _ ↦ continuous_dual_apply x (g x)
 
-/-- **Continuous functionals in the weak operator topology.** A linear functional on operators
+/-- *Continuous functionals in the weak operator topology.* A linear functional on operators
 which is continuous for the weak operator topology is a finite sum of functionals
-`A ↦ g x (A x)`. -/
+$`A \mapsto g(x)(A(x))`. -/
 theorem exists_finset_sum_eq (φ : StrongDual 𝕜 (E →SWOT[σ] F)) :
     ∃ (s : Finset E) (g : E → StrongDual 𝕜 F), ∀ A : E →SWOT[σ] F,
       φ A = ∑ x ∈ s, g x (A x) := by

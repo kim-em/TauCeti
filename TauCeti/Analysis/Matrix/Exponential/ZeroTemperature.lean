@@ -10,33 +10,42 @@ public import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
 public import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.ZeroTemperature
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-temperature limit of the Gibbs state of a Hermitian matrix
 
-For a Hermitian matrix `K`, let `P₀ = cfc ({λ₀}.indicator 1) K` be its spectral projection at
-its least eigenvalue `λ₀ = sInf (spectrum ℝ K)`. Its Euclidean operator is the orthogonal
-projection onto the lowest eigenspace, `Matrix.IsHermitian.toEuclideanLin_cfc_indicator`.
-As the inverse temperature `β` tends to `+∞`, the Gibbs functionals of `K` converge pointwise:
-`Tr (exp (-βK) x) / Tr (exp (-βK)) → Tr (P₀ x) / Tr P₀`.
+For a Hermitian matrix $`K`, let
+$`P_0 = \operatorname{cfc}(\operatorname{indicator}_{\{\lambda_0\}}(1), K)` be its spectral
+projection at its least eigenvalue
+$`\lambda_0 = \operatorname{sInf}(\operatorname{spectrum}_{\mathbb{R}}(K))`. Its Euclidean operator
+is the orthogonal projection onto the lowest eigenspace,
+{name (scope := "TauCeti.Analysis.Matrix.FunctionalCalculus")}`Matrix.IsHermitian.toEuclideanLin_cfc_indicator`.
+As the inverse temperature $`\beta` tends to $`+\infty`, the Gibbs functionals of $`K` converge
+pointwise:
+$`\operatorname{Tr}(\exp(-\beta K) x) / \operatorname{Tr}(\exp(-\beta K)) \to \operatorname{Tr}(P_0 x) / \operatorname{Tr}(P_0)`.
 
-This spectral and Gibbs-state reading assumes `Nonempty m`, so that `K` has a least eigenvalue.
-The theorem holds without that assumption: for empty `m` every trace is zero, so both sides are
-the constant quotient `0 / 0 = 0`.
+This spectral and Gibbs-state reading assumes {forward_lean}`Nonempty m`, so that $`K` has a least
+eigenvalue. The theorem holds without that assumption: for empty $`m` every trace is zero, so both
+sides are the constant quotient $`0 / 0 = 0`.
 
-For nonempty `m`, this is the trace instance of the general limit
-`TauCeti.tendsto_apply_exp_neg_smul_mul_div` for self-adjoint elements with finite spectrum;
-the only matrix-specific input is that `Tr P₀ = Tr (P₀ᴴ P₀)` is nonzero.
+For nonempty $`m`, this is the trace instance of the general limit
+{name}`TauCeti.tendsto_apply_exp_neg_smul_mul_div` for self-adjoint elements with finite spectrum;
+the only matrix-specific input is that $`\operatorname{Tr}(P_0) = \operatorname{Tr}(P_0^H P_0)` is
+nonzero.
 
 ## Main results
 
-* `Matrix.IsHermitian.tendsto_trace_exp_neg_smul_mul_div`: the Gibbs functionals
-  `x ↦ Tr (exp (-(β • K)) x) / Tr (exp (-(β • K)))` of a Hermitian matrix converge pointwise
-  to `x ↦ Tr (P₀ x) / Tr P₀`.
+* {forward}`Matrix.IsHermitian.tendsto_trace_exp_neg_smul_mul_div`: the Gibbs functionals
+  $`x \mapsto \operatorname{Tr} (\exp (-(\beta \cdot K)) x) / \operatorname{Tr} (\exp (-(\beta \cdot K)))`
+  of a Hermitian matrix converge pointwise to
+  $`x \mapsto \operatorname{Tr}(P_0 x) / \operatorname{Tr}(P_0)`.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
 Section 5.3.1, for the Gibbs states of a finite quantum system and their zero-temperature
 limits.
 -/
@@ -52,14 +61,15 @@ open scoped ComplexOrder Matrix.Norms.L2Operator
 
 variable {m : Type*} [Fintype m] [DecidableEq m] {K : Matrix m m ℂ}
 
-/-- **Zero-temperature limit of the Gibbs state.** For a Hermitian matrix `K`, let `P₀` be the
-spectral projection of `K` at its least eigenvalue, the orthogonal projection onto the lowest
-eigenspace. As `β → +∞`, the Gibbs functionals
-`x ↦ Tr (exp (-(β • K)) x) / Tr (exp (-(β • K)))` converge pointwise to
-`x ↦ Tr (P₀ x) / Tr P₀`.
+/-- *Zero-temperature limit of the Gibbs state.* For a Hermitian matrix {lean}`K`, let $`P_0` be the
+spectral projection of {lean}`K` at its least eigenvalue, the orthogonal projection onto the lowest
+eigenspace. As $`\beta \to +\infty`, the Gibbs functionals
+$`x \mapsto \operatorname{Tr} (\exp (-(\beta \cdot K)) x) / \operatorname{Tr} (\exp (-(\beta \cdot K)))`
+converge pointwise to $`x \mapsto \operatorname{Tr}(P_0 x) / \operatorname{Tr}(P_0)`.
 
-This reading assumes `Nonempty m`; for empty `m` there is no eigenvalue or normalized state, and
-the statement holds trivially since every trace is zero and both sides are `0 / 0 = 0`. -/
+This reading assumes {lean}`Nonempty m`; for empty {lean}`m` there is no eigenvalue or normalized
+state, and the statement holds trivially since every trace is zero and both sides are $`0 / 0 = 0`.
+-/
 theorem IsHermitian.tendsto_trace_exp_neg_smul_mul_div (hK : K.IsHermitian) (x : Matrix m m ℂ) :
     Tendsto (fun β : ℝ ↦ (exp (-(β • K)) * x).trace / (exp (-(β • K))).trace) atTop
       (𝓝 ((cfc (Set.indicator {sInf (spectrum ℝ K)} 1) K * x).trace /

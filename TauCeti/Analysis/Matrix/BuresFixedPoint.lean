@@ -13,43 +13,52 @@ import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.Matrix.Order
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-definite solutions of the Bures–Wasserstein fixed-point equation
 
-Let `C j` be finitely many positive semidefinite matrices and `w j ≥ 0` weights. The fixed-point
-equation of Bures–Wasserstein barycenters asks for a positive-definite matrix `S` with
+Let $`C(j)` be finitely many positive semidefinite matrices and $`w j \ge 0` weights. The
+fixed-point equation of Bures–Wasserstein barycenters asks for a positive-definite matrix $`S` with
 
-`S = ∑ j, w j • √(√S * C j * √S)`,
+$`S = \sum_j w(j) \cdot \sqrt{\sqrt{S} \cdot C(j) \cdot \sqrt{S}}`,
 
-where `√` is the continuous-functional-calculus square root `CFC.sqrt`. For weights summing to
-`1` and covariance matrices `C j`, its positive-definite solutions are the covariances of the
-quadratic Wasserstein barycenters of the centred Gaussian laws of covariances `C j`, and the
-equation is equivalent to the standard positive matrices `geometricMean S⁻¹ʳ (C j)` averaging to
-the identity (`Matrix.PosDef.sum_smul_geometricMean_ringInverse_eq_one_iff`).
+where $`\sqrt{\cdot}` is the continuous-functional-calculus square root {name}`CFC.sqrt`. For
+weights summing to $`1` and covariance matrices $`C(j)`, its positive-definite solutions are the
+covariances of the quadratic Wasserstein barycenters of the centred Gaussian laws of covariances
+$`C(j)`, and the equation is equivalent to the standard positive matrices
+$`\operatorname{geometricMean}(S^{-1r}, C(j))` averaging to the identity
+({name (scope := "TauCeti.Analysis.Matrix.GeometricMean")}`Matrix.PosDef.sum_smul_geometricMean_ringInverse_eq_one_iff`).
 
-This file proves that a positive-definite solution exists as soon as one matrix `C j₀` with a
-positive weight is positive definite (`TauCeti.exists_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt`).
-The weights need not sum to `1`, and the other matrices may be singular.
+This file proves that a positive-definite solution exists as soon as one matrix $`C j_0` with a
+positive weight is positive definite
+({forward}`TauCeti.exists_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt`). The weights need not sum to
+$`1`, and the other matrices may be singular.
 
-The solution is a fixed point of the *Bures map* `F S = ∑ j, w j • √(√S * C j * √S)` on an
-order interval `α • 1 ≤ S ≤ β • 1`, which is compact (`Matrix.instCompactIccSpace`) and convex,
-so Brouwer's fixed-point theorem applies once `F` maps the interval into itself. If
-`C j ≤ c j • 1`, then `√S * C j * √S ≤ c j • S ≤ (c j * β) • 1`, so
-`F S ≤ (∑ j, w j * √(c j)) * √β • 1`, which is at most `β • 1` for `β` large. If
-`κ • 1 ≤ C j₀` with `κ > 0`, then `√S * C j₀ * √S ≥ κ • S ≥ (κ * α) • 1`, so
-`F S ≥ w j₀ * √(κ * α) • 1`, which is `α • 1` for `α = w j₀ ^ 2 * κ`. The square roots of these
-scalar bounds are `CFC.sqrt_le_algebraMap` and `CFC.algebraMap_le_sqrt`, and the solution is
-positive definite because `α > 0`.
+The solution is a fixed point of the _Bures map_
+$`F(S) = \sum_j w(j) \cdot \sqrt{\sqrt{S} \cdot C(j) \cdot \sqrt{S}}` on an order interval
+$`\alpha \cdot 1 \le S \le \beta \cdot 1`, which is compact ({name}`Matrix.instCompactIccSpace`) and
+convex, so Brouwer's fixed-point theorem applies once $`F` maps the interval into itself. If
+$`C j \le c j \cdot 1`, then
+$`\sqrt{S} \cdot C(j) \cdot \sqrt{S} \le c(j) \cdot S \le (c(j) \cdot \beta) \cdot 1`, so
+$`F(S) \le \left(\sum_j w(j) \cdot \sqrt{c(j)}\right) \cdot \sqrt{\beta} \cdot 1`, which is at most
+$`\beta \cdot 1` for $`\beta` large. If $`\kappa \cdot 1 \le C j_0` with $`\kappa > 0`, then
+$`\sqrt{S} \cdot C(j_0) \cdot \sqrt{S} \ge \kappa \cdot S \ge (\kappa \cdot \alpha) \cdot 1`, so
+$`F(S) \ge w(j_0) \cdot \sqrt{\kappa \cdot \alpha} \cdot 1`, which is $`\alpha \cdot 1` for
+$`\alpha = w(j_0)^2 \cdot \kappa`. The square roots of these scalar bounds are
+{name}`CFC.sqrt_le_algebraMap` and {name}`CFC.algebraMap_le_sqrt`, and the solution is positive
+definite because $`\alpha > 0`.
 
 ## Main statements
 
-* `TauCeti.exists_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt`: the fixed-point equation has a
-  positive-definite solution when some positively weighted `C j₀` is positive definite.
+* {forward}`TauCeti.exists_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt`: the fixed-point equation has
+  a positive-definite solution when some positively weighted $`C j_0` is positive definite.
 
 ## References
 
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43
   (2011), 904–924, Theorem 6.1, for the existence of a positive-definite solution by Brouwer's
   fixed-point theorem on an order interval.
 * P. C. Álvarez-Esteban, E. del Barrio, J. A. Cuesta-Albertos and C. Matrán, *A fixed-point
@@ -67,14 +76,14 @@ variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] {J : Type*} [Fintype J]
   {w : J → ℝ≥0} {C : J → Matrix n n 𝕜} {S : Matrix n n 𝕜}
 
 open scoped Classical in
-/-- Conjugating the scalar `c` by `√S` gives `c • S`. -/
+/-- Conjugating the scalar {lean}`c` by $`\sqrt{S}` gives $`c \cdot S`. -/
 private theorem sqrt_mul_algebraMap_mul_sqrt (hS : 0 ≤ S) (c : ℝ) :
     CFC.sqrt S * algebraMap ℝ _ c * CFC.sqrt S = c • S := by
   rw [← Algebra.commutes, mul_assoc, CFC.sqrt_mul_sqrt_self S hS, ← Algebra.smul_def]
 
 open scoped Classical in
-/-- **The upper bound.** If `C j ≤ c j • 1` and `0 ≤ S ≤ β • 1`, then the Bures map at `S` is at
-most `(∑ j, w j * √(c j)) * √β`. -/
+/-- *The upper bound.* If $`C j \le c j \cdot 1` and $`0 \le S \le \beta \cdot 1`, then the Bures
+map at {lean}`S` is at most {lean}`(∑ j, w j * √(c j)) * √β`. -/
 private theorem sum_smul_sqrt_le {c : J → ℝ} (hc : ∀ j, 0 ≤ c j)
     (hCc : ∀ j, C j ≤ algebraMap ℝ _ (c j)) {β : ℝ} (hS : 0 ≤ S) (hSβ : S ≤ algebraMap ℝ _ β) :
     ∑ j, (w j : ℝ) • CFC.sqrt (CFC.sqrt S * C j * CFC.sqrt S) ≤
@@ -94,8 +103,8 @@ private theorem sum_smul_sqrt_le {c : J → ℝ} (hc : ∀ j, 0 ≤ c j)
     _ = _ := by simp [Finset.sum_mul, Algebra.smul_def, mul_assoc]
 
 open scoped Classical in
-/-- **The lower bound.** If `κ • 1 ≤ C j₀` with `κ ≥ 0` and `α • 1 ≤ S`, then the Bures map at
-`S` is at least `w j₀ * √(κ * α)`. -/
+/-- *The lower bound.* If {lean}`κ • 1 ≤ C j₀` with $`\kappa \ge 0` and $`\alpha \cdot 1 \le S`,
+then the Bures map at {lean}`S` is at least {lean}`w j₀ * √(κ * α)`. -/
 private theorem algebraMap_le_sum_smul_sqrt (j₀ : J) {κ α : ℝ} (hκ : 0 ≤ κ)
     (hCκ : algebraMap ℝ _ κ ≤ C j₀) (hS : 0 ≤ S) (hSα : algebraMap ℝ _ α ≤ S) :
     algebraMap ℝ _ ((w j₀ : ℝ) * √(κ * α)) ≤
@@ -141,10 +150,10 @@ open Matrix
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] {J : Type*} [Fintype J] {C : J → Matrix n n 𝕜}
 
 open scoped Classical ContinuousFunctionalCalculus in
-/-- **Existence of a positive-definite solution of the Bures–Wasserstein fixed-point equation.**
-Let `C j` be positive semidefinite matrices and `w j ≥ 0` weights. If some `C j₀` with `w j₀ ≠ 0`
-is positive definite, then there is a positive-definite matrix `S` with
-`S = ∑ j, w j • √(√S * C j * √S)`. -/
+/-- *Existence of a positive-definite solution of the Bures–Wasserstein fixed-point equation.* Let
+$`C(j)` be positive semidefinite matrices and $`w j \ge 0` weights. If some {lean}`C j₀` with
+{lean}`w j₀ ≠ 0` is positive definite, then there is a positive-definite matrix $`S` with
+$`S = \sum_j w(j) \cdot \sqrt{\sqrt{S} \cdot C(j) \cdot \sqrt{S}}`. -/
 theorem exists_posDef_eq_sum_smul_sqrt_sqrt_mul_mul_sqrt (w : J → ℝ≥0)
     (hC : ∀ j, (C j).PosSemidef) {j₀ : J} (hj₀ : w j₀ ≠ 0) (hCj₀ : (C j₀).PosDef) :
     ∃ S : Matrix n n 𝕜, S.PosDef ∧

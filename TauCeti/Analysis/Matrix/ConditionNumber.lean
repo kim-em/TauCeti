@@ -8,32 +8,37 @@ module
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Least
 public import TauCeti.Analysis.Matrix.L2OpNorm
 public import TauCeti.Analysis.Normed.Ring.StableSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral condition number of a matrix
 
-For the scoped `ℓ²` operator norm (`Matrix.Norms.L2Operator`), the condition number
-`κ(A) = ‖A‖ ‖A⁻¹‖` (`TauCeti.conditionNumber`) of a square matrix of order `N` is the ratio
-`σ₀ / σ_(N-1)` of its largest and smallest singular values, the singular values of
-`Matrix.toEuclideanLin A` being indexed from zero in decreasing order
-(`Matrix.conditionNumber_eq_singularValues_div`). This is how the sensitivity of a linear system
-`A x = b` to perturbations is read off the singular value decomposition.
+For the scoped $`\mathcal{l}^2` operator norm ({lit}`open scoped Matrix.Norms.L2Operator`), the
+condition number $`\kappa(A) = \|A\| \|A^{-1}\|` ({name}`TauCeti.conditionNumber`) of a square
+matrix of order $`N` is the ratio $`\sigma_0 / \sigma_{N-1}` of its largest and smallest singular
+values, the singular values of {forward_lean}`Matrix.toEuclideanLin A` being indexed from zero in
+decreasing order ({forward}`Matrix.conditionNumber_eq_singularValues_div`). This is how the
+sensitivity of a linear system $`A x = b` to perturbations is read off the singular value
+decomposition.
 
-The identity needs no invertibility hypothesis. At a singular matrix both sides are `0`: the
-condition number of a non-unit is `0`, and so is the least singular value. For the empty matrix
-both sides are `0` as well.
+The identity needs no invertibility hypothesis. At a singular matrix both sides are $`0`: the
+condition number of a non-unit is $`0`, and so is the least singular value. For the empty matrix
+both sides are $`0` as well.
 
 ## Main results
 
-* `Matrix.l2_opNorm_inv_eq_inv_minimalStretch`: the `ℓ²` operator norm of the inverse is the
-  reciprocal of the least singular value, `‖A⁻¹‖ = ℓ(A)⁻¹`, for every square matrix.
-* `Matrix.conditionNumber_eq_singularValues_div`: `κ(A) = σ₀ / σ_(N-1)`.
-* `Matrix.l2_opNorm_inv_le_inv_of_forall_mul_norm_le`: a matrix with `c ‖v‖ ≤ ‖A v‖` for all
-  `v`, `c > 0`, has `‖A⁻¹‖ ≤ c⁻¹`.
+* {forward}`Matrix.l2_opNorm_inv_eq_inv_minimalStretch`: the $`\mathcal{l}^2` operator norm of the
+  inverse is the reciprocal of the least singular value, $`\|A^{-1}\| = \mathcal{l}(A)^{-1}`, for
+  every square matrix.
+* {forward}`Matrix.conditionNumber_eq_singularValues_div`: $`\kappa(A) = \sigma_0 / \sigma_{N-1}`.
+* {forward}`Matrix.l2_opNorm_inv_le_inv_of_forall_mul_norm_le`: a matrix with $`c \|v\| \le \|A v\|`
+  for all $`v`, $`c > 0`, has $`\|A^{-1}\| \le c^{-1}`.
 
 ## References
 
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lecture 12, (12.16).
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Lecture 12, (12.16).
 -/
 
 public section
@@ -73,9 +78,9 @@ theorem l2_opNorm_inv_eq_inv_minimalStretch (A : Matrix n n 𝕜) :
     rw [A.nonsing_inv_apply_not_isUnit hdet, norm_zero,
       A.toEuclideanLin.minimalStretch_eq_zero_of_not_injective hinj, _root_.inv_zero]
 
-/-- The spectral condition number `‖A‖ ‖A⁻¹‖` of a square matrix of order `N` is the ratio
-`σ₀ / σ_(N-1)` of its largest and smallest singular values. For a singular matrix both sides are
-`0`. -/
+/-- The spectral condition number $`\|A\| \|A^{-1}\|` of a square matrix of order $`N` is the ratio
+$`\sigma_0 / \sigma_{N-1}` of its largest and smallest singular values. For a singular matrix both
+sides are $`0`. -/
 theorem conditionNumber_eq_singularValues_div (A : Matrix n n 𝕜) :
     TauCeti.conditionNumber A =
       A.toEuclideanLin.singularValues 0 /
@@ -84,8 +89,8 @@ theorem conditionNumber_eq_singularValues_div (A : Matrix n n 𝕜) :
     l2_opNorm_inv_eq_inv_minimalStretch, LinearMap.minimalStretch_def, finrank_euclideanSpace,
     div_eq_mul_inv]
 
-/-- A square matrix that stretches every vector by at least `c > 0` has an inverse of Euclidean
-operator norm at most `c⁻¹`. -/
+/-- A square matrix that stretches every vector by at least $`c > 0` has an inverse of Euclidean
+operator norm at most $`c^{-1}`. -/
 theorem l2_opNorm_inv_le_inv_of_forall_mul_norm_le (A : Matrix n n 𝕜) {c : ℝ} (hc : 0 < c)
     (h : ∀ v : EuclideanSpace 𝕜 n, c * ‖v‖ ≤ ‖A.toEuclideanLin v‖) : ‖A⁻¹‖ ≤ c⁻¹ := by
   rw [l2_opNorm_inv_eq_inv_minimalStretch]

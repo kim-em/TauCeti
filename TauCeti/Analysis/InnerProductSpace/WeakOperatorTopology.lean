@@ -12,54 +12,59 @@ public import Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Analysis.CStarAlgebra.ProjectionDilation
 public import TauCeti.Analysis.InnerProductSpace.PartialIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak operator limits of projections and finite-dimensional entry convergence
 
-On a complete inner product space `E`, order intervals `Set.Icc a b` of bounded operators, for
-the Loewner order, and the self-adjoint operators are closed in the weak operator topology. On an
-infinite-dimensional complex Hilbert space `H` the weak operator closure of the orthogonal
-projections is exactly the set of positive contractions `0 ≤ a ≤ 1`.
+On a complete inner product space $`E`, order intervals {name}`Set.Icc` from $`a` to $`b` of bounded
+operators, for the Loewner order, and the self-adjoint operators are closed in the weak operator
+topology. On an infinite-dimensional complex Hilbert space $`H` the weak operator closure of the
+orthogonal projections is exactly the set of positive contractions $`0 \le a \le 1`.
 
-Projections are positive contractions, and positive contractions form a weak operator closed
-set. Conversely, fix a positive contraction `a` and a finite-dimensional subspace `K`. When the
-orthogonal complement `Kᗮ` contains a copy of `K`, there is a projection `p` with
-`P_K p P_K = P_K a P_K`, where `P_K` is the orthogonal projection onto `K`. Here `p` is the
-projection dilation of `P_K a P_K` along a partial isometry from `K` onto an orthogonal copy;
-see `IsStarProjection.exists_isStarProjection_mul_mul_eq`. Thus `p` has the same matrix
-coefficients `⟪y, p x⟫` as `a` for `x, y ∈ K`. Indexing these projections by finite sets of
-vectors gives a net converging to `a` in the weak operator topology. No separability is needed.
+Projections are positive contractions, and positive contractions form a weak operator closed set.
+Conversely, fix a positive contraction $`a` and a finite-dimensional subspace $`K`. When the
+orthogonal complement $`K^\perp` contains a copy of $`K`, there is a projection $`p` with
+$`P_K p P_K = P_K a P_K`, where $`P_K` is the orthogonal projection onto $`K`. Here $`p` is the
+projection dilation of $`P_K a P_K` along a partial isometry from $`K` onto an orthogonal copy; see
+{name}`IsStarProjection.exists_isStarProjection_mul_mul_eq`. Thus $`p` has the same matrix
+coefficients $`\langle y, p(x) \rangle` as $`a` for $`x, y \in K`. Indexing these projections by
+finite sets of vectors gives a net converging to $`a` in the weak operator topology. No separability
+is needed.
 
-The dimension hypothesis cannot be dropped: on `ℂ` the projections are `0` and `1`, while `1/2`
-is a positive contraction.
+The dimension hypothesis cannot be dropped: on $`\mathbb{C}` the projections are $`0` and $`1`,
+while $`1/2` is a positive contraction.
 
-For operators from a finite-dimensional normed space to a finite-dimensional inner-product
-space over `ℝ` or `ℂ`, convergence of every inner-product entry implies convergence in operator
-norm. The proof passes through Mathlib's weak operator topology; its linear equivalence with
-continuous linear maps is continuous because the operator space is finite-dimensional.
+For operators from a finite-dimensional normed space to a finite-dimensional inner-product space
+over $`\mathbb{R}` or $`\mathbb{C}`, convergence of every inner-product entry implies convergence in
+operator norm. The proof passes through Mathlib's weak operator topology; its linear equivalence
+with continuous linear maps is continuous because the operator space is finite-dimensional.
 
 ## Main statements
 
-* `Submodule.exists_isStarProjection_starProjection_mul_mul_eq`: if `Kᗮ` is at least as large
-  as the finite-dimensional subspace `K`, every positive contraction has the same compression to
-  `K` as some projection. The partial isometry it uses comes from
-  `Submodule.exists_star_mul_self_eq_starProjection_and_starProjection_mul_eq_zero`.
-* `ContinuousLinearMapWOT.isClosed_setOf_isPositive`: the positive operators form a weak
+* {forward}`Submodule.exists_isStarProjection_starProjection_mul_mul_eq`: if $`K^\perp` is at least
+  as large as the finite-dimensional subspace $`K`, every positive contraction has the same
+  compression to $`K` as some projection. The partial isometry it uses comes from
+  {name}`Submodule.exists_star_mul_self_eq_starProjection_and_starProjection_mul_eq_zero`.
+* {forward}`ContinuousLinearMapWOT.isClosed_setOf_isPositive`: the positive operators form a weak
   operator closed set.
-* `ContinuousLinearMapWOT.isClosed_image_ofCLM_Icc`: order intervals are weak operator closed.
-* `ContinuousLinearMapWOT.isClosed_image_ofCLM_setOf_isSelfAdjoint`: the self-adjoint operators
-  form a weak operator closed set.
-* `ContinuousLinearMapWOT.closure_isStarProjection_eq_positive_contractions`: on an
+* {forward}`ContinuousLinearMapWOT.isClosed_image_ofCLM_Icc`: order intervals are weak operator
+  closed.
+* {forward}`ContinuousLinearMapWOT.isClosed_image_ofCLM_setOf_isSelfAdjoint`: the self-adjoint
+  operators form a weak operator closed set.
+* {forward}`ContinuousLinearMapWOT.closure_isStarProjection_eq_positive_contractions`: on an
   infinite-dimensional complex Hilbert space, the weak operator closure of the projections is the
   set of positive contractions.
-* `ContinuousLinearMap.tendsto_of_forall_inner_apply_tendsto`: in finite dimension, convergence
-  of inner-product entries gives operator-norm convergence.
-* `ContinuousLinearMap.hasDerivAt_of_forall_inner_apply_hasDerivAt`: in finite dimension,
+* {forward}`ContinuousLinearMap.tendsto_of_forall_inner_apply_tendsto`: in finite dimension,
+  convergence of inner-product entries gives operator-norm convergence.
+* {forward}`ContinuousLinearMap.hasDerivAt_of_forall_inner_apply_hasDerivAt`: in finite dimension,
   derivatives of inner-product entries give the operator-norm derivative.
 
 ## References
 
-* V. F. R. Jones, *Von Neumann Algebras*, lecture notes, Chapter 3, p. 13.
+* V. F. R. Jones, _Von Neumann Algebras_, lecture notes, Chapter 3, p. 13.
 -/
 
 public section
@@ -71,9 +76,10 @@ namespace Submodule
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- If the orthogonal complement of a finite-dimensional subspace `K` has dimension at least
-`finrank ℂ K`, every positive contraction `a` has the same compression to `K` as some orthogonal
-projection `p`: `P_K p P_K = P_K a P_K`. In particular `⟪y, p x⟫ = ⟪y, a x⟫` for `x, y ∈ K`. -/
+/-- If the orthogonal complement of a finite-dimensional subspace {lean}`K` has dimension at least
+{lean}`finrank ℂ K`, every positive contraction {lean}`a` has the same compression to {lean}`K` as
+some orthogonal projection $`p`: $`P_K p P_K = P_K a P_K`. In particular
+$`\langle y, p(x) \rangle = \langle y, a(x) \rangle` for $`x, y \in K`. -/
 theorem exists_isStarProjection_starProjection_mul_mul_eq (K : Submodule ℂ H)
     [FiniteDimensional ℂ K] (hK : (finrank ℂ K : Cardinal) ≤ Module.rank ℂ Kᗮ)
     {a : H →L[ℂ] H} (ha : a ∈ Set.Icc 0 1) :
@@ -103,7 +109,7 @@ theorem isClosed_setOf_isPositive : IsClosed {T : E →WOT[𝕜] E | (toCLM T).I
   exact (isClosed_iInter fun x => isClosed_iInter fun y => isClosed_eq (hr x y) (hl x y)).inter
     (isClosed_iInter fun x => isClosed_le continuous_const (hr x x))
 
-/-- The set of operators above `a` in the Loewner order is weak operator closed. -/
+/-- The set of operators above {lean}`a` in the Loewner order is weak operator closed. -/
 theorem isClosed_image_ofCLM_Ici {a : E →L[𝕜] E} :
     IsClosed (ofCLM '' Set.Ici a) := by
   convert isClosed_setOf_isPositive.preimage (continuous_sub_right (ofCLM a)) using 1
@@ -111,7 +117,7 @@ theorem isClosed_image_ofCLM_Ici {a : E →L[𝕜] E} :
   obtain ⟨T, rfl⟩ := ofCLM_surjective T
   simp [ofCLM_injective.mem_set_image, ContinuousLinearMap.le_def]
 
-/-- The set of operators below `b` in the Loewner order is weak operator closed. -/
+/-- The set of operators below {lean}`b` in the Loewner order is weak operator closed. -/
 theorem isClosed_image_ofCLM_Iic {b : E →L[𝕜] E} :
     IsClosed (ofCLM '' Set.Iic b) := by
   convert isClosed_image_ofCLM_Ici (a := -b).preimage continuous_neg using 1
@@ -141,9 +147,9 @@ theorem isClosed_image_ofCLM_Icc {a b : E →L[𝕜] E} :
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Weak limits of projections.** On an infinite-dimensional complex Hilbert space, the weak
+/-- *Weak limits of projections.* On an infinite-dimensional complex Hilbert space, the weak
 operator closure of the orthogonal projections is the set of positive contractions
-`0 ≤ a ≤ 1`. -/
+$`0 \le a \le 1`. -/
 theorem closure_isStarProjection_eq_positive_contractions (hH : ¬ FiniteDimensional ℂ H) :
     closure (ofCLM '' {p : H →L[ℂ] H | IsStarProjection p}) = ofCLM '' Set.Icc 0 1 := by
   refine subset_antisymm

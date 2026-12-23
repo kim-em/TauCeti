@@ -14,18 +14,21 @@ import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence normalization of complex symmetric matrices
 
-A nonsingular complex symmetric matrix `H` is congruent to the identity: its quadratic form is
-`∑ (L x)ᵢ ^ 2` for a linear automorphism `L` of `ℂⁿ` whose real Jacobian is `‖det H‖`
-(`TauCeti.exists_complex_quadratic_normalization`). Near a fixed symmetric `A`, the square root
-`R = √(A⁻¹ H)` (`TauCeti.sqrtNearOne`) is a congruence `Rᵀ A R = H`
-(`TauCeti.transpose_sqrtNearOne_mul_mul_sqrtNearOne`,
-`TauCeti.exists_continuousAt_eventually_transpose_mul_mul_eq`), so on a compact set of nonsingular
-symmetric matrices the normalizing coordinates and their inverses can be chosen with a common norm
-bound (`TauCeti.exists_bounded_complex_quadratic_normalization`).
+A nonsingular complex symmetric matrix $`H` is congruent to the identity: its quadratic form is
+$`\sum_i L(x)_i^2` for a linear automorphism $`L` of $`\mathbb{C}^n` whose real Jacobian is
+$`\|\det H\|` ({forward}`TauCeti.exists_complex_quadratic_normalization`). Near a fixed symmetric
+$`A`, the square root $`R = \sqrt{A^{-1} H}` ({name}`TauCeti.sqrtNearOne`) is a congruence
+$`R^T A R = H` ({forward}`TauCeti.transpose_sqrtNearOne_mul_mul_sqrtNearOne`,
+{forward}`TauCeti.exists_continuousAt_eventually_transpose_mul_mul_eq`), so on a compact set of
+nonsingular symmetric matrices the normalizing coordinates and their inverses can be chosen with a
+common norm bound ({forward}`TauCeti.exists_bounded_complex_quadratic_normalization`).
 -/
 
 public section
@@ -36,9 +39,10 @@ namespace TauCeti
 
 open scoped Matrix.Norms.Operator
 
-/-- For complex symmetric `A` and `H` with `A⁻¹ * H` within distance `1` of `1`, the square root
-`R = sqrtNearOne (A⁻¹ * H)` is a congruence from `A` to `H`: `Rᵀ * A * R = H`. The closeness
-forces `A` to be invertible. -/
+/-- For complex symmetric {lean}`A` and {lean}`H` with $`A^{-1} \cdot H` within distance $`1` of
+$`1`, the square root $`R = \operatorname{sqrtNearOne}(A^{-1} \cdot H)` is a congruence from
+{lean}`A` to {lean}`H`: $`R^T \cdot A \cdot R = H`. The closeness forces {lean}`A` to be invertible.
+-/
 theorem transpose_sqrtNearOne_mul_mul_sqrtNearOne {n : ℕ} {A H : Matrix (Fin n) (Fin n) ℂ}
     (hA : A.IsSymm) (hH : H.IsSymm) (hclose : ‖A⁻¹ * H - 1‖ < 1) :
     (sqrtNearOne _ (A⁻¹ * H))ᵀ * A * sqrtNearOne _ (A⁻¹ * H) = H := by
@@ -128,8 +132,9 @@ theorem exists_complex_quadratic_normalization {n : ℕ} {H : Matrix (Fin n) (Fi
     simpa only [norm_pow] using (congrArg norm h).symm
 
 open scoped Matrix.Norms.Operator in
-/-- For an invertible matrix `A`, there is a map `R`, continuous at `A`, with `R A = 1`, such that
-`(R H)ᵀ * A * R H = H` for every symmetric `H` near `A` (vacuous if `A` is not symmetric). -/
+/-- For an invertible matrix {lean}`A`, there is a map $`R`, continuous at {lean}`A`, with
+$`R(A) = 1`, such that $`R(H)^T A R(H) = H` for every symmetric $`H` near {lean}`A` (vacuous if
+{lean}`A` is not symmetric). -/
 theorem exists_continuousAt_eventually_transpose_mul_mul_eq {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
     (hdet : IsUnit A.det) :
     ∃ R : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin n) (Fin n) ℂ,

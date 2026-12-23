@@ -11,18 +11,20 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Analysis.LaplaceTransform.GammaKernel
 import TauCeti.MeasureTheory.Integral.Exp.GammaTail
 
+set_option doc.verso true
+
 /-!
 # Gamma moments on scale windows
 
 For a nonnegative function of at most exponential growth, one Gamma moment per window
-`[U, L * U]` is controlled by the exponentially damped integral on the window and a constant
-independent of `U`. The degree is at least `U` and is chosen independently of the function.
+$`[U, L \cdot U]` is controlled by the exponentially damped integral on the window and a constant
+independent of $`U`. The degree is at least $`U` and is chosen independently of the function.
 In the windowed Landau argument, the function is the positive part of the original input.
 
-This is the integral estimate used in Levent Alpöge's
-[formalization of the Riemann hypothesis for Dirichlet L-functions](https://github.com/leanprover-community/riemann-hypothesis)
-(`Deduction.landau_window_ineq` and `Deduction.landau_window_key`), with arbitrary growth and
-window rates.
+This is the integral estimate used in Levent Alpöge's [formalization of the Riemann hypothesis for
+Dirichlet L-functions](https://github.com/leanprover-community/riemann-hypothesis) (the source's
+lemma on the Landau window inequality and the source's key Landau window lemma), with arbitrary
+growth and window rates.
 -/
 
 public section
@@ -64,7 +66,7 @@ private theorem integral_mul_gammaKernel_tail_le {L U σ A B : ℝ} {n : ℕ}
   exact mul_le_mul_of_nonneg_right hb'
     (pow_mul_exp_neg_mul_div_factorial_nonneg n _ (mem_Ioi.mp hu).le)
 
-/-- On the window, use the supremum of the kernel after shifting the rate by `θ`. -/
+/-- On the window, use the supremum of the kernel after shifting the rate by {lean}`θ`. -/
 private theorem integral_mul_gammaKernel_on_window_le {L U σ A θ B : ℝ} {n : ℕ}
     (hWS : Icc U (L * U) ≤ᵐ[volume] Ioi 0) (hσθ : θ < σ) {f : ℝ → ℝ}
     (hm : IntegrableOn (fun u ↦ f u * (u ^ n * exp (-(σ * u)) / n.factorial)) (Ioi 0))
@@ -153,12 +155,12 @@ private theorem integral_mul_gammaKernel_le_of_tail {L U σ A θ B C : ℝ} {n :
     rw [integral_undef (f := m) hm]
     exact div_nonneg (add_nonneg (integral_nonneg_of_ae hg0) (mul_nonneg hB hC)) (by positivity)
 
-/-- Given a growth rate `A`, a damping rate `θ` and a window ratio `L > 1`, choose a single
-expansion rate `σ > max A θ`. At each scale `U` there is a degree `n ≥ U` for which every
-nonnegative input bounded above by `B exp(Au)` on `(0, ∞)` has Gamma moment at most the sum of
-its damped window integral and `B * C`, divided by `(σ - θ)^n`. Both bounds on the input
-are almost everywhere; no separate measurability assumption is needed for the inequality.
-The same rate, constant and choice of degree work for every input. -/
+/-- Given a growth rate {lean}`A`, a damping rate {lean}`θ` and a window ratio $`L > 1`, choose a
+single expansion rate $`\sigma > \max A \theta`. At each scale $`U` there is a degree $`n \ge U` for
+which every nonnegative input bounded above by $`B \exp(A u)` on $`(0, \infty)` has Gamma moment at
+most the sum of its damped window integral and $`B \cdot C`, divided by $`(\sigma - \theta)^n`. Both
+bounds on the input are almost everywhere; no separate measurability assumption is needed for the
+inequality. The same rate, constant and choice of degree work for every input. -/
 theorem exists_integral_mul_gammaKernel_le_window (A θ : ℝ) {L : ℝ} (hL : 1 < L) :
     ∃ σ > max A θ, ∃ C > 0, ∀ U : ℝ, ∃ n : ℕ, U ≤ n ∧
       ∀ (f : ℝ → ℝ) {B : ℝ}, (∀ᵐ u ∂volume.restrict (Ioi 0), 0 ≤ f u) →

@@ -10,48 +10,56 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import TauCeti.Analysis.LocallyConvex.Bipolar
 public import TauCeti.Analysis.LocallyConvex.Bounded
 public import TauCeti.Analysis.LocallyConvex.DoubleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Montel spaces are reflexive
 
-A locally convex space `E` over `ℝ` or `ℂ` is *semi-reflexive* when canonical evaluation
-`E → StrongDual 𝕜 (StrongDual 𝕜 E)` is surjective, and *reflexive* when evaluation is moreover a
-topological linear isomorphism onto the strong bidual. This file proves that every Montel space
-is semi-reflexive, and that a barrelled `T₁` Montel space, such as a Fréchet–Montel space and in
-particular a Fréchet–Schwartz space, is reflexive.
+A locally convex space $`E` over $`\mathbb{R}` or $`\mathbb{C}` is _semi-reflexive_ when canonical
+evaluation $`E \to \operatorname{StrongDual}(\Bbbk, \operatorname{StrongDual}(\Bbbk, E))` is
+surjective, and _reflexive_ when evaluation is moreover a topological linear isomorphism onto the
+strong bidual. This file proves that every Montel space is semi-reflexive, and that a barrelled
+$`T_1` Montel space, such as a Fréchet–Montel space and in particular a Fréchet–Schwartz space, is
+reflexive.
 
-The key step is `IsCompact.exists_mem_applyₗ_eq`: a continuous functional `φ` on the strong dual
-that is bounded by one on the polar of a nonempty compact absolutely convex set `K ⊆ E` is
-evaluation at a point of `K`. Indeed the image of `K` in the strong bidual is compact, hence
-closed, for the weak-star topology `σ(E'', E')`, and it is absolutely convex, so by the bipolar
-theorem for this pairing
-(`LinearMap.IsWeak.flip_polar_polar_eq_closedAbsConvexHull_insert_zero`) it contains `φ`.
+The key step is {forward}`IsCompact.exists_mem_applyₗ_eq`: a continuous functional $`\varphi` on the
+strong dual that is bounded by one on the polar of a nonempty compact absolutely convex set
+$`K \subseteq E` is evaluation at a point of $`K`. Indeed the image of $`K` in the strong bidual is
+compact, hence closed, for the weak-star topology $`\sigma(E'', E')`, and it is absolutely convex,
+so by the bipolar theorem for this pairing
+({name}`LinearMap.IsWeak.flip_polar_polar_eq_closedAbsConvexHull_insert_zero`) it contains
+$`\varphi`.
 
-In a Montel space every continuous functional on the strong dual is bounded on the polar of some
-von Neumann bounded set `S`, whose closed absolutely convex hull is compact by the Heine–Borel
-property; so evaluation is surjective (`MontelSpace.surjective_applyₗ`), with no Hausdorff,
+In a Montel space every continuous functional on the strong dual is bounded on the polar of some von
+Neumann bounded set $`S`, whose closed absolutely convex hull is compact by the Heine–Borel
+property; so evaluation is surjective ({forward}`MontelSpace.surjective_applyₗ`), with no Hausdorff,
 completeness or barrelledness assumption. On a barrelled space evaluation is continuous and
-inverse-continuous, so a barrelled `T₁` Montel space is isomorphic to its strong bidual
-(`MontelSpace.strongBidualEquiv`). Supplying `MontelSpace.surjective_applyₗ` discharges the
-reflexivity hypotheses of the Fréchet closed-range theorem
-`ContinuousLinearMap.isClosed_range_iff_isClosed_range_precomp_of_surjective_applyₗ`, of
-`Submodule.isClosed_iff_isClosed_map_toWeakDual_of_surjective_applyₗ` and of the strong-dual
-open mapping theorem `ContinuousLinearMap.equivOfBijectiveStrongDual` for Fréchet–Montel spaces.
+inverse-continuous, so a barrelled $`T_1` Montel space is isomorphic to its strong bidual
+({forward}`MontelSpace.strongBidualEquiv`). Supplying {forward}`MontelSpace.surjective_applyₗ`
+discharges the reflexivity hypotheses of the Fréchet closed-range theorem
+{name (scope := "TauCeti.Analysis.LocallyConvex.ClosedRange")}`ContinuousLinearMap.isClosed_range_iff_isClosed_range_precomp_of_surjective_applyₗ`,
+of
+{name (scope := "TauCeti.Analysis.LocallyConvex.WeakDual.Annihilator")}`Submodule.isClosed_iff_isClosed_map_toWeakDual_of_surjective_applyₗ`
+and of the strong-dual open mapping theorem
+{name (scope := "TauCeti.Analysis.LocallyConvex.ClosedRange")}`ContinuousLinearMap.equivOfBijectiveStrongDual`
+for Fréchet–Montel spaces.
 
 ## Main declarations
 
-* `IsCompact.exists_mem_applyₗ_eq`: functionals on the strong dual bounded by one on the polar of
-  a nonempty compact absolutely convex set are evaluations at its points.
-* `MontelSpace.surjective_applyₗ`: canonical evaluation of a locally convex Montel space into its
-  strong bidual is surjective.
-* `MontelSpace.strongBidualEquiv`: a barrelled `T₁` locally convex Montel space is isomorphic to
-  its strong bidual through canonical evaluation.
+* {forward}`IsCompact.exists_mem_applyₗ_eq`: functionals on the strong dual bounded by one on the
+  polar of a nonempty compact absolutely convex set are evaluations at its points.
+* {forward}`MontelSpace.surjective_applyₗ`: canonical evaluation of a locally convex Montel space
+  into its strong bidual is surjective.
+* {forward}`MontelSpace.strongBidualEquiv`: a barrelled $`T_1` locally convex Montel space is
+  isomorphic to its strong bidual through canonical evaluation.
 
 ## References
 
-* H. H. Schaefer, *Topological Vector Spaces*, Chapter IV, §5.5 (semi-reflexivity) and §5.8
+* H. H. Schaefer, _Topological Vector Spaces_, Chapter IV, §5.5 (semi-reflexivity) and §5.8
   (Montel spaces are reflexive).
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Chapter 36.
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Chapter 36.
 -/
 
 public section
@@ -67,7 +75,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Topolo
   [ContinuousSMul 𝕜 E]
 
 /-- A continuous functional on the strong dual that is bounded by one on the polar of a nonempty
-compact absolutely convex set `K` is canonical evaluation at a point of `K`. -/
+compact absolutely convex set {lean}`K` is canonical evaluation at a point of {lean}`K`. -/
 theorem exists_mem_applyₗ_eq {K : Set E} (hK : IsCompact K) (hKa : AbsConvex 𝕜 K)
     (hKn : K.Nonempty) {φ : StrongDual 𝕜 (StrongDual 𝕜 E)}
     (hφ : ∀ f ∈ StrongDual.polar 𝕜 K, ‖φ f‖ ≤ 1) :
@@ -106,8 +114,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module
   [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
   [LocallyConvexSpace ℝ E] [MontelSpace 𝕜 E]
 
-/-- **Montel spaces are semi-reflexive.** Canonical evaluation of a locally convex Montel space
-over `ℝ` or `ℂ` into its strong bidual is surjective. -/
+/-- *Montel spaces are semi-reflexive.* Canonical evaluation of a locally convex Montel space
+over $`\mathbb{R}` or $`\mathbb{C}` into its strong bidual is surjective. -/
 theorem surjective_applyₗ :
     Function.Surjective (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       E → StrongDual 𝕜 (StrongDual 𝕜 E)) := by
@@ -145,9 +153,9 @@ theorem surjective_applyₗ :
 variable [BarrelledSpace 𝕜 E] [T1Space E]
 
 variable (𝕜 E) in
-/-- **Barrelled Montel spaces are reflexive.** A barrelled `T₁` locally convex Montel space over
-`ℝ` or `ℂ`, for instance a Fréchet–Montel space, is isomorphic to its strong bidual through
-canonical evaluation. -/
+/-- *Barrelled Montel spaces are reflexive.* A barrelled $`T_1` locally convex Montel space over
+$`\mathbb{R}` or $`\mathbb{C}`, for instance a Fréchet–Montel space, is isomorphic to its strong
+bidual through canonical evaluation. -/
 def strongBidualEquiv : E ≃L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E) :=
   TauCeti.strongBidualEquivOfSurjective surjective_applyₗ
 

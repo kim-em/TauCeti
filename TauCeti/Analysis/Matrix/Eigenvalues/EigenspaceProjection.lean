@@ -9,26 +9,31 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.Matrix.Spectrum
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Eigenbasis
 import TauCeti.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal projections onto the eigenspaces of a Hermitian matrix
 
-For a Hermitian matrix `A` over `ℝ` or `ℂ`, acting on Euclidean space through
-`Matrix.toEuclideanLin`, the orthogonal projection `P_μ` onto the eigenspace of `μ` keeps the
-components of a vector along the vectors of Mathlib's orthonormal eigenvector basis
-`hA.eigenvectorBasis` with eigenvalue `μ`. The projections onto the eigenspaces of the distinct
-eigenvalues sum to the identity, and `Aʰ = ∑_μ μʰ P_μ`.
+For a Hermitian matrix $`A` over $`\mathbb{R}` or $`\mathbb{C}`, acting on Euclidean space through
+{name}`Matrix.toEuclideanLin`, the orthogonal projection $`P_{\mu}` onto the eigenspace of $`\mu`
+keeps the components of a vector along the vectors of Mathlib's orthonormal eigenvector basis
+{name}`Matrix.IsHermitian.eigenvectorBasis` (applied to $`hA`) with eigenvalue $`\mu`. The
+projections onto the eigenspaces of the distinct eigenvalues sum to the identity, and
+$`A^h = \sum_{\mu} \mu^h P_{\mu}`.
 
 ## Main results
 
-* `Matrix.IsHermitian.starProjection_eigenspace_toEuclideanLin_apply`: the projection onto the
-  eigenspace of `μ`, in the orthonormal eigenvector basis.
-* `Matrix.IsHermitian.toEuclideanLin_sum_vecMulVec_eigenvectorBasis`: the matrix `∑ vᵢ vᵢᴴ`, over
-  the eigenvector basis vectors with eigenvalue `μ`, is the matrix of the projection.
-* `Matrix.IsHermitian.sum_starProjection_eigenspace_toEuclideanLin_apply`: resolution of the
-  identity, `∑_μ P_μ v = v`, over any finset containing every eigenvalue.
-* `Matrix.IsHermitian.toEuclideanLin_pow_apply_eq_sum`: spectral decomposition of the powers,
-  `Aʰ v = ∑_μ μʰ P_μ v`, over any finset containing every eigenvalue.
+* {forward}`Matrix.IsHermitian.starProjection_eigenspace_toEuclideanLin_apply`: the projection onto
+  the eigenspace of $`\mu`, in the orthonormal eigenvector basis.
+* {forward}`Matrix.IsHermitian.toEuclideanLin_sum_vecMulVec_eigenvectorBasis`: the matrix
+  $`\sum v_i v_i^H`, over the eigenvector basis vectors with eigenvalue $`\mu`, is the matrix of the
+  projection.
+* {forward}`Matrix.IsHermitian.sum_starProjection_eigenspace_toEuclideanLin_apply`: resolution of
+  the identity, $`\sum_{\mu} P_{\mu} v = v`, over any finset containing every eigenvalue.
+* {forward}`Matrix.IsHermitian.toEuclideanLin_pow_apply_eq_sum`: spectral decomposition of the
+  powers, $`A^h v = \sum_{\mu} \mu^h P_{\mu} v`, over any finset containing every eigenvalue.
 -/
 
 public section
@@ -40,9 +45,9 @@ namespace Matrix.IsHermitian
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] {A : Matrix ι ι 𝕜}
 
-/-- The orthogonal projection onto the eigenspace of `μ` of a Hermitian matrix keeps the
-components of a vector along the vectors of the orthonormal eigenvector basis with eigenvalue `μ`
-and drops the others. -/
+/-- The orthogonal projection onto the eigenspace of {lean}`μ` of a Hermitian matrix keeps the
+components of a vector along the vectors of the orthonormal eigenvector basis with eigenvalue
+{lean}`μ` and drops the others. -/
 theorem starProjection_eigenspace_toEuclideanLin_apply (hA : A.IsHermitian) (μ : ℝ)
     (v : EuclideanSpace 𝕜 ι) :
     (eigenspace (toEuclideanLin A) (μ : 𝕜)).starProjection v =
@@ -53,8 +58,9 @@ theorem starProjection_eigenspace_toEuclideanLin_apply (hA : A.IsHermitian) (μ 
       hA.toEuclideanLin_eigenvectorBasis, RCLike.ofReal_inj, ite_smul, zero_smul,
     OrthonormalBasis.repr_apply_apply]
 
-/-- The matrix `∑ vᵢ vᵢᴴ`, over the vectors `vᵢ` of the orthonormal eigenvector basis with
-eigenvalue `μ`, is the matrix of the orthogonal projection onto the eigenspace of `μ`. -/
+/-- The matrix $`\sum v_i v_i^H`, over the vectors $`v_i` of the orthonormal eigenvector basis with
+eigenvalue {lean}`μ`, is the matrix of the orthogonal projection onto the eigenspace of {lean}`μ`.
+-/
 theorem toEuclideanLin_sum_vecMulVec_eigenvectorBasis (hA : A.IsHermitian) (μ : ℝ) :
     toEuclideanLin (∑ i with hA.eigenvalues i = μ,
         vecMulVec ⇑(hA.eigenvectorBasis i) (star ⇑(hA.eigenvectorBasis i))) =
@@ -69,7 +75,7 @@ theorem toEuclideanLin_sum_vecMulVec_eigenvectorBasis (hA : A.IsHermitian) (μ :
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun y _ ↦ by ring
 
-/-- **Resolution of the identity.** A vector is the sum of its orthogonal projections onto the
+/-- *Resolution of the identity.* A vector is the sum of its orthogonal projections onto the
 eigenspaces of a Hermitian matrix, over any finset of reals containing every eigenvalue. -/
 theorem sum_starProjection_eigenspace_toEuclideanLin_apply (hA : A.IsHermitian) {s : Finset ℝ}
     (hs : ∀ i, hA.eigenvalues i ∈ s) (v : EuclideanSpace 𝕜 ι) :
@@ -78,9 +84,9 @@ theorem sum_starProjection_eigenspace_toEuclideanLin_apply (hA : A.IsHermitian) 
     hA.eigenvectorBasis.sum_starProjection_eigenspace_apply_of_eigenbasis
       hA.toEuclideanLin_eigenvectorBasis (fun i ↦ Finset.mem_image_of_mem _ (hs i)) v
 
-/-- **Spectral decomposition of the powers of a Hermitian matrix.** `Aʰ v = ∑ μʰ • P_μ v`, where
-`P_μ` is the orthogonal projection onto the eigenspace of `μ`, over any finset of reals containing
-every eigenvalue. -/
+/-- *Spectral decomposition of the powers of a Hermitian matrix.*
+$`A^h v = \sum \mu^h \cdot P_{\mu} v`, where $`P_{\mu}` is the orthogonal projection onto the
+eigenspace of $`\mu`, over any finset of reals containing every eigenvalue. -/
 theorem toEuclideanLin_pow_apply_eq_sum (hA : A.IsHermitian) {s : Finset ℝ}
     (hs : ∀ i, hA.eigenvalues i ∈ s) (h : ℕ) (v : EuclideanSpace 𝕜 ι) :
     toEuclideanLin (A ^ h) v =

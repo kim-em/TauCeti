@@ -11,40 +11,50 @@ public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorial determinant bounds for norms and logarithms
 
-For a square matrix `A` of size `n` whose row `i` is bounded entrywise by `b i`,
-`Matrix.abv_det_le_factorial_prod` bounds `abv A.det` by `n! · ∏ i, b i` for every absolute value
-`abv`. This file records the forms of that bound used for interpolation determinants:
+For a square matrix $`A` of size $`n` whose row $`i` is bounded entrywise by $`b(i)`,
+{name}`Matrix.abv_det_le_factorial_prod` bounds $`\operatorname{abv}(\det A)` by
+$`n! \cdot \prod_i b(i)` for every absolute value $`\operatorname{abv}`. This file records the forms
+of that bound used for interpolation determinants:
 
-* the norm form over a seminormed commutative ring with `‖1‖ = 1`, such as `ℂ`; for a matrix over a
-  number field after a complex embedding `σ`, apply it to `σ.mapMatrix A` and use `σ.map_det`;
+* the norm form over a seminormed commutative ring with $`\|1\| = 1`, such as $`\mathbb{C}`; for a
+  matrix over a number field after a complex embedding $`\sigma`, apply it to the image of $`A`
+  under {name}`RingHom.mapMatrix` $`\sigma` and use {name}`RingHom.map_det`;
 * the logarithmic form for a real-valued absolute value and a nonzero determinant.
 
-In the logarithmic form every `b i` is positive: a nonzero determinant has no zero row, so each
+In the logarithmic form every $`b(i)` is positive: a nonzero determinant has no zero row, so each
 row has an entry of positive absolute value.
 
 ## Main results
 
-* `Matrix.norm_det_le_factorial_prod`: `‖A.det‖ ≤ n! · ∏ i, b i` when `‖A i j‖ ≤ b i`.
-* `Matrix.norm_det_le_factorial_prod_of_nonempty`: the same for a nonempty index type over a
-  seminormed commutative ring with no assumption on `‖1‖`.
-* `Matrix.norm_det_le_factorial_mul_pow`: `‖A.det‖ ≤ n! · c ^ n` when `‖A i j‖ ≤ c`; for a
-  nonempty index type it needs no `‖1‖ = 1` (`Matrix.norm_det_le_factorial_mul_pow_of_nonempty`).
-* `Matrix.norm_adjugate_apply_le`: the entries of the adjugate of a matrix of size `k + 1` with
-  entries of norm at most `c` have norm at most `k! · c ^ k`.
-* `Matrix.log_abv_det_le`: `log (abv A.det) ≤ log n! + ∑ i, log (b i)` when `A.det ≠ 0`.
-* `Matrix.norm_det_le_prod_sum_norm_of_nonempty`: Hadamard's `ℓ¹` row bound
-  `‖A.det‖ ≤ ∏ i, ∑ j, ‖A i j‖` for a nonempty index type, with no assumption on `‖1‖`.
-* `ContinuousLinearMap.det_ne_zero_and_norm_inv_det_le_of_norm_le_mul_norm`: a continuous
-  linear endomorphism `L` of `Fin n → 𝕜` with `‖v‖ ≤ Λ * ‖L v‖` is invertible, and
-  `‖(det L)⁻¹‖ ≤ n! * Λ ^ n`, by the norm form applied to the matrix of `L⁻¹`.
+* {forward}`Matrix.norm_det_le_factorial_prod`: $`\|\det A\| \le n! \cdot \prod_i b(i)` when
+  $`\|A i j\| \le b i`.
+* {forward}`Matrix.norm_det_le_factorial_prod_of_nonempty`: the same for a nonempty index type over
+  a seminormed commutative ring with no assumption on $`\|1\|`.
+* {forward}`Matrix.norm_det_le_factorial_mul_pow`: $`\|\det A\| \le n! \cdot c^n` when
+  $`\|A i j\| \le c`; for a nonempty index type it needs no $`\|1\| = 1`
+  ({forward}`Matrix.norm_det_le_factorial_mul_pow_of_nonempty`).
+* {forward}`Matrix.norm_adjugate_apply_le`: the entries of the adjugate of a matrix of size $`k + 1`
+  with entries of norm at most $`c` have norm at most $`k! \cdot c^k`.
+* {forward}`Matrix.log_abv_det_le`:
+  $`\log(\operatorname{abv}(\det A)) \le \log n! + \sum_i \log(b(i))` when $`\det A \ne 0`.
+* {forward}`Matrix.norm_det_le_prod_sum_norm_of_nonempty`: Hadamard's $`\mathcal{l}^1` row bound
+  $`\|\det A\| \le \prod_i \sum_j \|A(i, j)\|` for a nonempty index type, with no assumption on
+  $`\|1\|`.
+* {forward}`ContinuousLinearMap.det_ne_zero_and_norm_inv_det_le_of_norm_le_mul_norm`: a continuous
+  linear endomorphism $`L` of {forward_lean}`Fin n → 𝕜` with $`\|v\| \le \Lambda \cdot \|L(v)\|` is
+  invertible, and $`\|(\det L)^{-1}\| \le n! \cdot \Lambda^n`, by the norm form applied to the
+  matrix of $`L^{-1}`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine approximation on linear algebraic groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine approximation on linear algebraic groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, Lemma 2.8, p. 43.
 -/
 
@@ -56,9 +66,10 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Factorial determinant bound for a nonempty index type.** Over a seminormed commutative ring,
-with no assumption on `‖1‖`, if the index type is nonempty and row `i` of `A` is bounded entrywise
-in norm by `b i`, then `‖A.det‖ ≤ n! · ∏ i, b i`, where `n` is the size of the matrix. -/
+/-- *Factorial determinant bound for a nonempty index type.* Over a seminormed commutative ring,
+with no assumption on $`\|1\|`, if the index type is nonempty and row $`i` of {lean}`A` is bounded
+entrywise in norm by $`b(i)`, then $`\|\det A\| \le n! \cdot \prod_i b(i)`, where {lean}`n` is the
+size of the matrix. -/
 theorem norm_det_le_factorial_prod_of_nonempty {R : Type*} [SeminormedCommRing R] [Nonempty n]
     (A : Matrix n n R) {b : n → ℝ} (hA : ∀ i j, ‖A i j‖ ≤ b i) :
     ‖A.det‖ ≤ (Fintype.card n).factorial * ∏ i, b i := by
@@ -73,10 +84,10 @@ theorem norm_det_le_factorial_prod_of_nonempty {R : Type*} [SeminormedCommRing R
   refine (norm_sum_le _ _).trans ((sum_le_sum fun σ _ ↦ hterm σ).trans_eq ?_)
   rw [sum_const, card_univ, Fintype.card_perm, nsmul_eq_mul]
 
-/-- **Factorial determinant bound, norm form.** Over a seminormed commutative ring with `‖1‖ = 1`,
-such as `ℂ`, if row `i` of `A` is bounded entrywise in norm by `b i`, then
-`‖A.det‖ ≤ n! · ∏ i, b i`, where `n` is the size of the matrix. The norm need only be
-submultiplicative. -/
+/-- *Factorial determinant bound, norm form.* Over a seminormed commutative ring with $`\|1\| = 1`,
+such as $`\mathbb{C}`, if row $`i` of {lean}`A` is bounded entrywise in norm by $`b(i)`, then
+$`\|\det A\| \le n! \cdot \prod_i b(i)`, where {lean}`n` is the size of the matrix. The norm need
+only be submultiplicative. -/
 theorem norm_det_le_factorial_prod {R : Type*} [SeminormedCommRing R] [NormOneClass R]
     (A : Matrix n n R) {b : n → ℝ} (hA : ∀ i j, ‖A i j‖ ≤ b i) :
     ‖A.det‖ ≤ (Fintype.card n).factorial * ∏ i, b i := by
@@ -84,26 +95,26 @@ theorem norm_det_le_factorial_prod {R : Type*} [SeminormedCommRing R] [NormOneCl
   · simp
   exact norm_det_le_factorial_prod_of_nonempty A hA
 
-/-- **Factorial determinant bound for a nonempty index type and a constant bound.** Over a
-seminormed commutative ring, with no assumption on `‖1‖`, if the index type is nonempty and every
-entry of `A` has norm at most `c`, then `‖A.det‖ ≤ n! · c ^ n`, where `n` is the size of the
-matrix. -/
+/-- *Factorial determinant bound for a nonempty index type and a constant bound.* Over a seminormed
+commutative ring, with no assumption on $`\|1\|`, if the index type is nonempty and every entry of
+{lean}`A` has norm at most {lean}`c`, then $`\|\det A\| \le n! \cdot c^n`, where {lean}`n` is the
+size of the matrix. -/
 theorem norm_det_le_factorial_mul_pow_of_nonempty {R : Type*} [SeminormedCommRing R] [Nonempty n]
     {A : Matrix n n R} {c : ℝ} (hA : ∀ i j, ‖A i j‖ ≤ c) :
     ‖A.det‖ ≤ (Fintype.card n).factorial * c ^ Fintype.card n := by
   simpa [prod_const, card_univ] using norm_det_le_factorial_prod_of_nonempty A (b := fun _ ↦ c) hA
 
-/-- **Factorial determinant bound for a constant bound.** Over a seminormed commutative ring with
-`‖1‖ = 1`, if every entry of `A` has norm at most `c`, then `‖A.det‖ ≤ n! · c ^ n`, where `n` is
-the size of the matrix. -/
+/-- *Factorial determinant bound for a constant bound.* Over a seminormed commutative ring with
+$`\|1\| = 1`, if every entry of {lean}`A` has norm at most {lean}`c`, then
+$`\|\det A\| \le n! \cdot c^n`, where {lean}`n` is the size of the matrix. -/
 theorem norm_det_le_factorial_mul_pow {R : Type*} [SeminormedCommRing R] [NormOneClass R]
     {A : Matrix n n R} {c : ℝ} (hA : ∀ i j, ‖A i j‖ ≤ c) :
     ‖A.det‖ ≤ (Fintype.card n).factorial * c ^ Fintype.card n := by
   simpa [prod_const, card_univ] using norm_det_le_factorial_prod A (b := fun _ ↦ c) hA
 
-/-- **Entrywise bound for the adjugate.** Over a seminormed commutative ring with `‖1‖ = 1`, if
-every entry of a matrix `A` of size `k + 1` has norm at most `c`, then every entry of its adjugate
-has norm at most `k! · c ^ k`. -/
+/-- *Entrywise bound for the adjugate.* Over a seminormed commutative ring with $`\|1\| = 1`, if
+every entry of a matrix {lean}`A` of size $`k + 1` has norm at most {lean}`c`, then every entry of
+its adjugate has norm at most $`k! \cdot c^k`. -/
 theorem norm_adjugate_apply_le {R : Type*} [SeminormedCommRing R] [NormOneClass R] {k : ℕ}
     {A : Matrix (Fin (k + 1)) (Fin (k + 1)) R} {c : ℝ} (hA : ∀ i j, ‖A i j‖ ≤ c)
     (i j : Fin (k + 1)) : ‖A.adjugate i j‖ ≤ k.factorial * c ^ k := by
@@ -113,10 +124,10 @@ theorem norm_adjugate_apply_le {R : Type*} [SeminormedCommRing R] [NormOneClass 
   -- The sign `(-1) ^ (j + i)` is `1` or `-1`.
   rcases neg_one_pow_eq_or R (j + i : ℕ) with hs | hs <;> simpa [hs] using h
 
-/-- **Factorial determinant bound, logarithmic form.** For a real-valued absolute value `abv`, if
-row `i` of `A` is bounded entrywise in `abv` by `b i` and `A.det ≠ 0`, then
-`log (abv A.det) ≤ log n! + ∑ i, log (b i)`, where `n` is the size of the matrix. Every `b i` is
-then positive, since a nonzero determinant has no zero row. -/
+/-- *Factorial determinant bound, logarithmic form.* For a real-valued absolute value {lean}`abv`,
+if row $`i` of {lean}`A` is bounded entrywise in {lean}`abv` by $`b(i)` and {lean}`A.det ≠ 0`, then
+$`\log(\operatorname{abv}(\det A)) \le \log n! + \sum_i \log(b(i))`, where {lean}`n` is the size of
+the matrix. Every $`b(i)` is then positive, since a nonzero determinant has no zero row. -/
 theorem log_abv_det_le {R : Type*} [CommRing R] (A : Matrix n n R) (abv : AbsoluteValue R ℝ)
     {b : n → ℝ} (hA : ∀ i j, abv (A i j) ≤ b i) (hdet : A.det ≠ 0) :
     Real.log (abv A.det) ≤ Real.log (Fintype.card n).factorial + ∑ i, Real.log (b i) := by
@@ -129,10 +140,10 @@ theorem log_abv_det_le {R : Type*} [CommRing R] (A : Matrix n n R) (abv : Absolu
     (prod_pos fun i _ ↦ hb i).ne']
   exact Real.log_le_log (abv.pos hdet) (abv_det_le_factorial_prod A abv hA)
 
-/-- **Hadamard's bound, `ℓ¹` row form, for a submultiplicative norm.** Over a seminormed
-commutative ring, with no assumption on `‖1‖`, if the index type is nonempty, then the norm of a
-determinant is at most the product of the `ℓ¹` norms of the rows. For an absolute value this is
-`Matrix.abv_det_le_prod_sum_abv`, which needs no nonemptiness. -/
+/-- *Hadamard's bound, $`\mathcal{l}^1` row form, for a submultiplicative norm.* Over a seminormed
+commutative ring, with no assumption on $`\|1\|`, if the index type is nonempty, then the norm of a
+determinant is at most the product of the $`\mathcal{l}^1` norms of the rows. For an absolute value
+this is {name}`Matrix.abv_det_le_prod_sum_abv`, which needs no nonemptiness. -/
 theorem norm_det_le_prod_sum_norm_of_nonempty {R : Type*} [SeminormedCommRing R] [Nonempty n]
     (A : Matrix n n R) : ‖A.det‖ ≤ ∏ i, ∑ j, ‖A i j‖ := by
   rw [← det_transpose, det_apply]
@@ -150,9 +161,10 @@ end Matrix
 
 namespace ContinuousLinearMap
 
-/-- **A lower bound makes the determinant invertible, with a factorial bound.** If a continuous
-linear endomorphism `L` of `Fin n → 𝕜` satisfies `‖v‖ ≤ Λ * ‖L v‖`, then `det L ≠ 0` and
-`‖(det L)⁻¹‖ ≤ n! * Λ ^ n`: the entries of the matrix of `L⁻¹` are bounded by `Λ`. -/
+/-- *A lower bound makes the determinant invertible, with a factorial bound.* If a continuous linear
+endomorphism {lean}`L` of {lean}`Fin n → 𝕜` satisfies {lean}`∀ v, ‖v‖ ≤ Λ * ‖L v‖`, then
+$`\det L \ne 0` and $`\|(\det L)^{-1}\| \le n! \cdot \Lambda^n`: the entries of the matrix of
+$`L^{-1}` are bounded by {lean}`Λ`. -/
 theorem det_ne_zero_and_norm_inv_det_le_of_norm_le_mul_norm {𝕜 : Type*} [NormedField 𝕜] {n : ℕ}
     (L : (Fin n → 𝕜) →L[𝕜] (Fin n → 𝕜)) {Λ : ℝ} (hlower : ∀ v, ‖v‖ ≤ Λ * ‖L v‖) :
     LinearMap.det L.toLinearMap ≠ 0 ∧ ‖(LinearMap.det L.toLinearMap)⁻¹‖ ≤ n.factorial * Λ ^ n := by

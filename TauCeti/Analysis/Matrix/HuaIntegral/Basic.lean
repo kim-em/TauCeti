@@ -15,40 +15,46 @@ import TauCeti.Analysis.Real.Pi.Bounds
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Complex
 import TauCeti.LinearAlgebra.Matrix.Determinant.StarRankOne
 import TauCeti.MeasureTheory.Measure.Haar.Matrix.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hua's integral bound for complex matrices
 
-This file proves Hua's integral bound for negative powers of `‖det (M + Yᴴ Y)‖` over spaces of
-complex matrices, where `M` is positive definite.
+This file proves Hua's integral bound for negative powers of $`\|\det(M + Y^{H} Y)\|` over spaces of
+complex matrices, where $`M` is positive definite.
 
 ## Main results
 
-* `Matrix.PosDef.lintegral_norm_det_add_vecMulVec_inv_pow_le`: one-row Hua bound, with equality
-  at exponent `card κ + 1` in `Matrix.PosDef.lintegral_norm_det_add_vecMulVec_inv_pow`.
-* `Matrix.lmarginal_norm_det_add_sum_vecMulVec_inv_pow_le`: iterated marginal Hua bound over a
-  finite set of rows `s`.
-* `TauCeti.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le`: two-sided affine Hua bound over
-  `ι → κ → ℂ` matrices for any exponent `r + card ι` (`r ≥ card κ`), invertible `S` and `T`, and
-  positive definite `G`.
-* `Matrix.PosDef.integrable_norm_det_add_conjTranspose_mul_inv_pow`: Bochner integrability of the
-  negative determinant power in the two-sided affine bound.
-* `Matrix.PosDef.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_card_eq_zero_or_seven_le`:
-  the two-sided affine bound without the factor `(π ^ card κ / (card κ)!) ^ card ι`
-  when `card κ = 0` or `7 ≤ card κ`.
-* `Matrix.PosDef.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_seven_le_card`:
-  the one-sided affine bound without that factor for `7 ≤ card κ`, with exponent
-  `card κ + card ι`.
-* `Matrix.PosDef.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_iff`: the factor can be
-  omitted uniformly in the row dimension exactly when there are zero or at least seven columns.
+* {forward}`Matrix.PosDef.lintegral_norm_det_add_vecMulVec_inv_pow_le`: one-row Hua bound, with
+  equality at exponent $`\operatorname{card} \kappa + 1` in
+  {forward}`Matrix.PosDef.lintegral_norm_det_add_vecMulVec_inv_pow`.
+* {forward}`Matrix.lmarginal_norm_det_add_sum_vecMulVec_inv_pow_le`: iterated marginal Hua bound
+  over a finite set of rows $`s`.
+* {forward}`TauCeti.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le`: two-sided affine Hua bound
+  over $`\iota \to \kappa \to \mathbb{C}` matrices for any exponent $`r + \operatorname{card} \iota`
+  ($`r \ge \operatorname{card} \kappa`), invertible $`S` and $`T`, and positive definite $`G`.
+* {forward}`Matrix.PosDef.integrable_norm_det_add_conjTranspose_mul_inv_pow`: Bochner integrability
+  of the negative determinant power in the two-sided affine bound.
+* {forward}`Matrix.PosDef.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_card_eq_zero_or_seven_le`:
+  the two-sided affine bound without the factor
+  $`(\pi^{\operatorname{card} \kappa} / (\operatorname{card} \kappa)!)^{\operatorname{card} \iota}`
+  when $`\operatorname{card} \kappa = 0` or $`7 \le \operatorname{card} \kappa`.
+* {forward}`Matrix.PosDef.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_seven_le_card`: the
+  one-sided affine bound without that factor for $`7 \le \operatorname{card} \kappa`, with exponent
+  $`\operatorname{card} \kappa + \operatorname{card} \iota`.
+* {forward}`Matrix.PosDef.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_iff`: the factor can
+  be omitted uniformly in the row dimension exactly when there are zero or at least seven columns.
 
 ## References
 
-* L. K. Hua, *Harmonic Analysis of Functions of Several Complex Variables in the Classical Domains*,
-  AMS Transl. Math. Monographs **6**, 1963, §2.
-* Adapted from `New.lintegral_norm_det_add_inv_pow_le` in
-  `src/New/Spanning/RemainingTerms/OneRealPlace.lean` of grh-lean
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* L. K. Hua, _Harmonic Analysis of Functions of Several Complex Variables in the Classical Domains_,
+  AMS Transl. Math. Monographs *6*, 1963, §2.
+* Adapted from the source's lemma New.lintegral\_norm\_det\_add\_inv\_pow\_le in
+  [src/New/Spanning/RemainingTerms/OneRealPlace.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Spanning/RemainingTerms/OneRealPlace.lean)
+  of grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
 -/
 
 public section
@@ -95,7 +101,7 @@ private theorem lintegral_norm_det_add_vecMulVec_inv_pow_eq_mul {κ : Type*} [Fi
   refine lintegral_congr fun y ↦ ?_
   rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity), h_jacobian]
 
-/-- The one-row affine Hua integral at exponent `k + 1` in complex dimension `k`. -/
+/-- The one-row affine Hua integral at exponent $`k + 1` in complex dimension $`k`. -/
 theorem lintegral_norm_det_add_vecMulVec_inv_pow {κ : Type*} [Fintype κ] [DecidableEq κ]
     {M S : Matrix κ κ ℂ} (hM : M.PosDef) (hS : det S ≠ 0) (a : κ → ℂ) :
     ∫⁻ v : κ → ℂ,
@@ -106,8 +112,10 @@ theorem lintegral_norm_det_add_vecMulVec_inv_pow {κ : Type*} [Fintype κ] [Deci
   congr 1
   ring
 
-/-- One row of Hua's bound: for positive definite `M`, invertible `S`, and `r ≥ card κ`,
-`∫⁻ v, ‖det (M + (v S + a)ᴴ (v S + a))‖⁻¹ ^ (r + 1) ≤ (π^k / (k! ‖det S‖²)) ‖det M‖⁻¹ ^ r`. -/
+/-- One row of Hua's bound: for positive definite {lean}`M`, invertible {lean}`S`, and
+{lean}`r ≥ card κ`,
+$`\int^{-} \|\det(M + (v S + a)^{H} (v S + a))\|^{-1})^{r + 1} \, dv \le \frac{\pi^k}{k! \, \|\det S\|^2} \|\det M\|^{-r}`.
+-/
 theorem lintegral_norm_det_add_vecMulVec_inv_pow_le {κ : Type*} [Fintype κ] [DecidableEq κ]
     {M S : Matrix κ κ ℂ} (hM : M.PosDef) (hS : det S ≠ 0) (a : κ → ℂ) {r : ℕ} (hr : card κ ≤ r) :
     ∫⁻ v : κ → ℂ,
@@ -129,10 +137,11 @@ end Matrix.PosDef
 
 namespace Matrix
 
-/-- **Hua's integral bound** (iterated marginal form): for positive definite `M`, invertible `S`,
-`r ≥ card κ`, and a finite set of rows `s`, the iterated lower Lebesgue integral of
-`‖det (M + ∑ i ∈ s, (y i S + a i)ᴴ (y i S + a i))‖⁻¹ ^ (r + s.card)` over `i ∈ s` is at most
-`(π^k / (k! ‖det S‖²)) ^ s.card ‖det M‖⁻¹ ^ r`. -/
+/-- *Hua's integral bound* (iterated marginal form): for positive definite {lean}`M`, invertible
+{lean}`S`, {lean}`r ≥ card κ`, and a finite set of rows {lean}`s`, the iterated lower Lebesgue
+integral of $`(\|\det(M + \sum_{i \in s} (y_i S + a_i)^{H} (y_i S + a_i))\|^{-1})^{r + \#s}` over
+$`i \in s` is at most $`\left(\frac{\pi^k}{k! \, \|\det S\|^2}\right)^{\#s} (\|\det M\|^{-1})^{r}`.
+-/
 theorem lmarginal_norm_det_add_sum_vecMulVec_inv_pow_le {ι κ : Type*} [DecidableEq ι] [Fintype κ]
     [DecidableEq κ] {M : Matrix κ κ ℂ} (S : Matrix κ κ ℂ) (hS : det S ≠ 0) (a : ι → κ → ℂ)
     (hM : M.PosDef) (s : Finset ι) {r : ℕ} (hr : card κ ≤ r) (x : ι → κ → ℂ) :
@@ -189,10 +198,13 @@ end Matrix
 
 namespace TauCeti
 
-/-- **Hua's integral bound over matrices** (two-sided affine form): for invertible
-`S : Matrix ι ι ℂ` and `T : Matrix κ κ ℂ`, positive definite `G : Matrix κ κ ℂ`, and `r ≥ card κ`,
-the integral of `‖det (G + (S A T + c)ᴴ (S A T + c))‖⁻¹ ^ (r + #ι)` over `A : ι → κ → ℂ` is at most
-`(π ^ #κ / #κ!) ^ #ι ‖det S‖⁻¹ ^ (2 #κ) ‖det T‖⁻¹ ^ (2 #ι) ‖det G‖⁻¹ ^ r`. -/
+/-- *Hua's integral bound over matrices* (two-sided affine form): for invertible
+{lean}`S : Matrix ι ι ℂ` and {lean}`T : Matrix κ κ ℂ`, positive definite {lean}`G : Matrix κ κ ℂ`,
+and {lean}`r ≥ card κ`, the integral of
+$`(\|\det(G + (S A T + c)^{H} (S A T + c))\|^{-1})^{r + \#\iota}` over
+$`A : \iota \to \kappa \to \mathbb{C}` is at most
+$`(\pi^{\#\kappa} / \#\kappa!)^{\#\iota} (\|\det S\|^{-1})^{2 \#\kappa} (\|\det T\|^{-1})^{2 \#\iota} (\|\det G\|^{-1})^{r}`.
+-/
 theorem lintegral_norm_det_add_conjTranspose_mul_inv_pow_le {ι κ : Type*} [Fintype ι]
     [DecidableEq ι] [Fintype κ] [DecidableEq κ] {S : Matrix ι ι ℂ} (hS : S.det ≠ 0)
     {T : Matrix κ κ ℂ} (hT : T.det ≠ 0) (c : Matrix ι κ ℂ) {G : Matrix κ κ ℂ} (hG : G.PosDef)
@@ -259,9 +271,11 @@ theorem integrable_norm_det_add_conjTranspose_mul_inv_pow {ι κ : Type*} [Finty
   exact ((TauCeti.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le hS hT c hG hr).trans_lt
     ENNReal.ofReal_lt_top).ne
 
-/-- For positive definite `G`, invertible `S` and `T`, and `r ≥ card κ`, the two-sided affine
-bound `TauCeti.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le` holds without the factor
-`(π ^ card κ / (card κ)!) ^ card ι` when there are zero or at least seven columns. -/
+/-- For positive definite {lean}`G`, invertible {lean}`S` and {lean}`T`, and {lean}`r ≥ card κ`, the
+two-sided affine bound {name}`TauCeti.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le` holds
+without the factor
+$`(\pi^{\operatorname{card} \kappa} / (\operatorname{card} \kappa)!)^{\operatorname{card} \iota}`
+when there are zero or at least seven columns. -/
 theorem lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_card_eq_zero_or_seven_le
     {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     {G : Matrix κ κ ℂ} (hG : G.PosDef) {S : Matrix ι ι ℂ} (hS : S.det ≠ 0)
@@ -277,10 +291,11 @@ theorem lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_card_eq_zero_or_s
       TauCeti.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le hS hT c hG hr
     _ ≤ _ := ENNReal.ofReal_le_ofReal (mul_le_of_le_one_left (by positivity) h_factor)
 
-/-- The one-sided affine Hua bound for positive definite `G` and invertible `S`,
-at exponent `card κ + card ι`, without the π-factor when there are at least seven columns.
-This is the `T = 1` case of
-`Matrix.PosDef.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_card_eq_zero_or_seven_le`. -/
+/-- The one-sided affine Hua bound for positive definite {lean}`G` and invertible {lean}`S`, at
+exponent {lean}`card κ + card ι`, without the π-factor when there are at least seven columns. This
+is the $`T = 1` case of
+{name}`Matrix.PosDef.lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_card_eq_zero_or_seven_le`.
+-/
 theorem lintegral_norm_det_add_conjTranspose_mul_inv_pow_le_of_seven_le_card
     {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     {G : Matrix κ κ ℂ} (hG : G.PosDef) {S : Matrix ι ι ℂ} (hS : S.det ≠ 0)

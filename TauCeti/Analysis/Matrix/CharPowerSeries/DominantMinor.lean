@@ -10,49 +10,54 @@ public import TauCeti.NumberTheory.NewtonPolygon.Multiplicity
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.RingTheory.Valuation.AddValuation
 import TauCeti.RingTheory.Valuation.NormNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact coefficients of the principal-minor series from a dominant minor
 
-The row bounds `‖A i j‖ ≤ r i` only bound the coefficients of the principal-minor series
-`det (1 - T A) = ∑ cₙ Tⁿ` from above, by `‖cₙ‖ ≤ sup_{#s = n} ∏ i ∈ s, r i`
-(`Matrix.norm_charCoeff_le`). This file gives a criterion under which that bound is attained and
-the norm of each coefficient is known exactly.
+The row bounds $`\|A i j\| \le r i` only bound the coefficients of the principal-minor series
+$`\det(1 - TA) = \sum c_n T^n` from above, by $`\|c_n\| \le \sup_{\#s = n} \prod_{i \in s} r(i)`
+({name}`Matrix.norm_charCoeff_le`). This file gives a criterion under which that bound is attained
+and the norm of each coefficient is known exactly.
 
-Let `A : Matrix ℕ ℕ K` over a complete ultrametric normed field, and let `d : ℕ → K` have
-strictly decreasing norms tending to zero, with `‖A i j‖ ≤ ‖d i‖`. Write `B` for the normalised
-matrix with entries `(d i)⁻¹ * A i j`. If the leading principal minor of `B` on
-`range n = {0, …, n - 1}` has norm one, then
+Let $`A`, a {name}`Matrix` indexed by $`\mathbb{N} \times \mathbb{N}` with entries in $`K`, over a
+complete ultrametric normed field, and let $`d : \mathbb{N} \to K` have strictly decreasing norms
+tending to zero, with $`\|A i j\| \le \|d i\|`. Write $`B` for the normalised matrix with entries
+$`(d(i))^{-1} \cdot A(i, j)`. If the leading principal minor of $`B` on
+$`\operatorname{range}(n) = \{0, \dots, n - 1\}` has norm one, then
 
-`‖cₙ‖ = ∏ i ∈ range n, ‖d i‖` (`Matrix.norm_charCoeff_eq_prod_of_norm_principalMinor_eq_one`).
+$`\|c_n\| = \prod_{i \in \operatorname{range}(n)} \|d(i)\|`
+({forward}`Matrix.norm_charCoeff_eq_prod_of_norm_principalMinor_eq_one`).
 
-The leading principal minor of `A` on `range n` has exactly this norm
-(`Matrix.norm_principalMinor_eq_prod`), while every other principal minor of size `n` is
-bounded by `(∏ i ∈ range (n - 1), ‖d i‖) * ‖d n‖`
-(`Matrix.norm_principalMinor_le_prod_range_mul`), which is strictly smaller because the norms
+The leading principal minor of $`A` on $`\operatorname{range}(n)` has exactly this norm
+({name}`Matrix.norm_principalMinor_eq_prod`), while every other principal minor of size $`n` is
+bounded by $`\left(\prod_{i \in \operatorname{range}(n - 1)} \|d(i)\|\right) \cdot \|d(n)\|`
+({name}`Matrix.norm_principalMinor_le_prod_range_mul`), which is strictly smaller because the norms
 decrease strictly. By the ultrametric inequality the leading minor dominates the convergent sum
-defining `cₙ`.
+defining $`c_n`.
 
 Over a dense value group strict decrease does not force the norms to tend to zero, and the decay
 hypothesis is needed for the minors to be summable at all. For a row-compact operator on
-`C₀(ℕ, K)` the decay follows from the normalisation of the leading minors; see
-`TauCeti.Analysis.Normed.Operator.Nonarchimedean.DominantMinor`.
+$`C_0(\mathbb{N}, K)` the decay follows from the normalisation of the leading minors; see
+{module -checked}`TauCeti.Analysis.Normed.Operator.Nonarchimedean.DominantMinor`.
 
-In valuation terms, with `‖x‖ = b ^ (-v x)` for a real additive valuation `v` and a base
-`b > 1`, the conclusion reads `v (cₙ) = ∑ i < n, v (d i)`
-(`Matrix.addValuation_charCoeff_eq_sum_of_norm_principalMinor_eq_one`). The valuations `v (d i)`
-increase strictly, so these partial sums are already convex: when every leading minor is
-normalised, the Newton polygon of `det (1 - T A)` is `n ↦ ∑ i < n, v (d i)`
-(`Matrix.newtonPolygon_charPowerSeries_eq_sum_of_norm_principalMinor_eq_one`). Its slopes are the
-valuations `v (d i)`, each with multiplicity one: the multiplicity of `σ` is the number of indices
-`i` with `v (d i) = σ`
-(`Matrix.newtonSlopeMultiplicity_charPowerSeries_eq_ncard_of_norm_principalMinor_eq_one`).
+In valuation terms, with $`\|x\| = b^{-v x}` for a real additive valuation $`v` and a base $`b > 1`,
+the conclusion reads $`v(c_n) = \sum_{i < n} v(d(i))`
+({forward}`Matrix.addValuation_charCoeff_eq_sum_of_norm_principalMinor_eq_one`). The valuations
+$`v(d(i))` increase strictly, so these partial sums are already convex: when every leading minor is
+normalised, the Newton polygon of $`\det(1 - T(A))` is $`n \mapsto \sum_{i < n} v(d(i))`
+({forward}`Matrix.newtonPolygon_charPowerSeries_eq_sum_of_norm_principalMinor_eq_one`). Its slopes
+are the valuations $`v(d(i))`, each with multiplicity one: the multiplicity of $`\sigma` is the
+number of indices $`i` with $`v(d(i)) = \sigma`
+({forward}`Matrix.newtonSlopeMultiplicity_charPowerSeries_eq_ncard_of_norm_principalMinor_eq_one`).
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §5.
-* K. S. Kedlaya, *A little p-adic numerical analysis*, MIT 18.787 notes (2007), §3.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §5.
+* K. S. Kedlaya, _A little p-adic numerical analysis_, MIT 18.787 notes (2007), §3.
 -/
 
 public section
@@ -63,10 +68,11 @@ namespace Matrix
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {A : Matrix ℕ ℕ K} {d : ℕ → K}
 
-/-- **Exact coefficients from a dominant minor.** Let `‖A i j‖ ≤ ‖d i‖`, where the norms of `d`
-decrease strictly and tend to zero. If the normalised matrix with entries `(d i)⁻¹ * A i j` has
-a principal minor of norm one on `range n`, then the `n`-th coefficient of the principal-minor
-series `det (1 - T A)` has norm exactly `∏ i ∈ range n, ‖d i‖`. -/
+/-- *Exact coefficients from a dominant minor.* Let $`\|A i j\| \le \|d i\|`, where the norms of
+{lean}`d` decrease strictly and tend to zero. If the normalised matrix with entries
+$`(d(i))^{-1} \cdot A(i, j)` has a principal minor of norm one on {lean}`range n`, then the
+{lean}`n`-th coefficient of the principal-minor series $`\det(1 - T(A))` has norm exactly
+{lean}`∏ i ∈ range n, ‖d i‖`. -/
 theorem norm_charCoeff_eq_prod_of_norm_principalMinor_eq_one [CompleteSpace K]
     (hdec : StrictAnti fun i ↦ ‖d i‖) (hd₀ : Tendsto (fun i ↦ ‖d i‖) atTop (𝓝 0))
     (hA : ∀ i j, ‖A i j‖ ≤ ‖d i‖) {n : ℕ}
@@ -107,10 +113,10 @@ variable (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
 
 include hb hv
 
-/-- **Exact coefficient valuations from a dominant minor.** Under the hypotheses of
-`Matrix.norm_charCoeff_eq_prod_of_norm_principalMinor_eq_one`, if the norm is recovered from a
-real additive valuation `v` by `‖x‖ = b ^ (-v x)`, the `n`-th coefficient of `det (1 - T A)` has
-valuation `∑ i ∈ range n, v (d i)`. -/
+/-- *Exact coefficient valuations from a dominant minor.* Under the hypotheses of
+{name}`Matrix.norm_charCoeff_eq_prod_of_norm_principalMinor_eq_one`, if the norm is recovered from a
+real additive valuation {lean}`v` by $`\|x\| = b^{-v x}`, the {lean}`n`-th coefficient of
+$`\det(1 - T(A))` has valuation {lean}`∑ i ∈ range n, v (d i)`. -/
 theorem addValuation_charCoeff_eq_sum_of_norm_principalMinor_eq_one [CompleteSpace K]
     (hdec : StrictAnti fun i ↦ ‖d i‖) (hd₀ : Tendsto (fun i ↦ ‖d i‖) atTop (𝓝 0))
     (hA : ∀ i j, ‖A i j‖ ≤ ‖d i‖) {n : ℕ}
@@ -126,8 +132,8 @@ theorem addValuation_charCoeff_eq_sum_of_norm_principalMinor_eq_one [CompleteSpa
     AddValuation.map_prod]
 
 omit [IsUltrametricDist K] in
-/-- If the norms of `d` decrease strictly, the partial sums of the valuations `v (d i)` are the
-heights of the infinite slope data starting at the origin with slopes `v (d i)`. -/
+/-- If the norms of {lean}`d` decrease strictly, the partial sums of the valuations $`v(d(i))` are
+the heights of the infinite slope data starting at the origin with slopes $`v(d(i))`. -/
 private theorem exists_infiniteSlopeData_heights_eq_sum (hdec : StrictAnti fun i ↦ ‖d i‖) :
     ∃ D : TauCeti.InfiniteSlopeData ℝ, (∀ i, D.slope i = (v (d i)).untop₀) ∧
       D.heights = fun n ↦ ∑ i ∈ range n, v (d i) := by
@@ -143,10 +149,11 @@ private theorem exists_infiniteSlopeData_heights_eq_sum (hdec : StrictAnti fun i
   simp only [zero_le, ite_true, Nat.sub_zero, zero_add, WithTop.coe_sum]
   exact sum_congr rfl fun i _ ↦ WithTop.coe_untop₀_of_ne_top (v.ne_top_iff.2 (hd i))
 
-/-- **Exact Newton polygon from dominant minors.** Let `‖A i j‖ ≤ ‖d i‖`, where the norms of `d`
-decrease strictly and tend to zero, and let every leading principal minor of the normalised
-matrix `(d i)⁻¹ * A i j` have norm one. If the norm is recovered from a real additive valuation
-`v` by `‖x‖ = b ^ (-v x)`, the Newton polygon of `det (1 - T A)` is `n ↦ ∑ i ∈ range n, v (d i)`. -/
+/-- *Exact Newton polygon from dominant minors.* Let $`\|A i j\| \le \|d i\|`, where the norms of
+{lean}`d` decrease strictly and tend to zero, and let every leading principal minor of the
+normalised matrix $`(d(i))^{-1} \cdot A(i, j)` have norm one. If the norm is recovered from a real
+additive valuation {lean}`v` by $`\|x\| = b^{-v x}`, the Newton polygon of $`\det(1 - T(A))` is
+{lean}`fun n ↦ ∑ i ∈ range n, v (d i)`. -/
 theorem newtonPolygon_charPowerSeries_eq_sum_of_norm_principalMinor_eq_one [CompleteSpace K]
     (hdec : StrictAnti fun i ↦ ‖d i‖) (hd₀ : Tendsto (fun i ↦ ‖d i‖) atTop (𝓝 0))
     (hA : ∀ i j, ‖A i j‖ ≤ ‖d i‖)
@@ -161,10 +168,10 @@ theorem newtonPolygon_charPowerSeries_eq_sum_of_norm_principalMinor_eq_one [Comp
       addValuation_charCoeff_eq_sum_of_norm_principalMinor_eq_one v hb hv hdec hd₀ hA (hminor n)]
   rw [PowerSeries.newtonPolygon_def, hcoeff, D.isConvexSeq_heights.lowerConvexEnvelope_eq, hD]
 
-/-- **Exact slopes from dominant minors.** Under the hypotheses of
-`Matrix.newtonPolygon_charPowerSeries_eq_sum_of_norm_principalMinor_eq_one`, the multiplicity of
-a slope `σ` in the Newton polygon of `det (1 - T A)` is the number of indices `i` with
-`v (d i) = σ`. As the valuations `v (d i)` increase strictly, each of them is a slope of
+/-- *Exact slopes from dominant minors.* Under the hypotheses of
+{name}`Matrix.newtonPolygon_charPowerSeries_eq_sum_of_norm_principalMinor_eq_one`, the multiplicity
+of a slope {lean}`σ` in the Newton polygon of $`\det(1 - T(A))` is the number of indices $`i` with
+$`v(d(i)) = \sigma`. As the valuations $`v(d(i))` increase strictly, each of them is a slope of
 multiplicity one, and no other real number is a slope. -/
 theorem newtonSlopeMultiplicity_charPowerSeries_eq_ncard_of_norm_principalMinor_eq_one
     [CompleteSpace K] (hdec : StrictAnti fun i ↦ ‖d i‖)

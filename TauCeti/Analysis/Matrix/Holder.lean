@@ -8,21 +8,25 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 public import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Normed.Operator.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise Hölder estimates for matrix fields
 
-If an invertible real matrix field has `(C, r)`-Hölder entries and inverse entries bounded
-by `L`, the inverse entries are `((card ι)² L² C, r)`-Hölder
-(`TauCeti.holderWith_matrix_inv_apply`). For `t ∈ [0, 1]`, a convex combination of two fields
-with the same entrywise Hölder bound retains that bound
-(`TauCeti.holderWith_one_sub_smul_add_smul_apply`). These estimates apply to inverse segments
-before their entries are averaged. If two fields `A` and `W` have entries Hölder and bounded on a
-set, so do the entries of `Wᵀ A W` (`TauCeti.holderOnWith_transpose_mul_mul_apply`), the form in
-which coefficients of a second-order operator transform under a change of variables.
+If an invertible real matrix field has $`(C, r)`-Hölder entries and inverse entries bounded by $`L`,
+the inverse entries are $`((\operatorname{card} \iota)^2 L^2 C, r)`-Hölder
+({forward}`TauCeti.holderWith_matrix_inv_apply`). For $`t \in [0, 1]`, a convex combination of two
+fields with the same entrywise Hölder bound retains that bound
+({forward}`TauCeti.holderWith_one_sub_smul_add_smul_apply`). These estimates apply to inverse
+segments before their entries are averaged. If two fields $`A` and $`W` have entries Hölder and
+bounded on a set, so do the entries of $`W^T A W`
+({forward}`TauCeti.holderOnWith_transpose_mul_mul_apply`), the form in which coefficients of a
+second-order operator transform under a change of variables.
 
-The estimates are adapted from the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
+The estimates are adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
 -/
 
 public section
@@ -35,9 +39,9 @@ variable {ι X : Type*} [Fintype ι] [DecidableEq ι] [PseudoMetricSpace X]
 namespace TauCeti
 
 /--
-If a field `P` of invertible matrices has `(C, r)`-Hölder entries and inverse entries bounded by
-`L`, every entry of `P⁻¹` is `(n² L² C, r)`-Hölder. The constant is fixed before the entries
-and the points. -/
+If a field {lean}`P` of invertible matrices has $`(C, r)`-Hölder entries and inverse entries bounded
+by {lean}`L`, every entry of $`P^{-1}` is $`(n^2 L^2 C, r)`-Hölder. The constant is fixed before the
+entries and the points. -/
 theorem holderWith_matrix_inv_apply (P : X → Matrix ι ι ℝ)
     (C r L : ℝ≥0) (hP : ∀ x, IsUnit (P x)) (hb : ∀ x i j, |(P x)⁻¹ i j| ≤ L)
     (hc : ∀ i j, HolderWith C r (fun x => P x i j)) (i j : ι) :
@@ -52,8 +56,8 @@ theorem holderWith_matrix_inv_apply (P : X → Matrix ι ι ℝ)
 
 omit [Fintype ι] [DecidableEq ι] in
 /--
-For `t ∈ [0, 1]`, the entries of `(1 − t) P + t Q` are `(C, r)`-Hölder when those of `P` and `Q`
-are. -/
+For $`t \in [0, 1]`, the entries of $`(1 - t) P + t Q` are $`(C, r)`-Hölder when those of {lean}`P`
+and {lean}`Q` are. -/
 theorem holderWith_one_sub_smul_add_smul_apply (P Q : X → Matrix ι ι ℝ) (C r : ℝ≥0)
     (hP : ∀ i j, HolderWith C r (fun x => P x i j))
     (hQ : ∀ i j, HolderWith C r (fun x => Q x i j)) {t : ℝ} (ht : t ∈ Icc 0 1) (i j : ι) :
@@ -70,8 +74,9 @@ theorem holderWith_one_sub_smul_add_smul_apply (P Q : X → Matrix ι ι ℝ) (C
   simp only [Matrix.add_apply, Matrix.smul_apply, Pi.add_apply, Pi.smul_apply]
 
 omit [DecidableEq ι] in
-/-- If the entries of the matrix fields `A` and `W` are Hölder and bounded on `s`, then so are
-the entries of `Wᵀ A W`, with constants depending only on `card ι` and those of `A` and `W`. -/
+/-- If the entries of the matrix fields {lean}`A` and {lean}`W` are Hölder and bounded on {lean}`s`,
+then so are the entries of $`W^T A W`, with constants depending only on $`\operatorname{card} \iota`
+and those of {lean}`A` and {lean}`W`. -/
 theorem holderOnWith_transpose_mul_mul_apply {s : Set X} {A W : X → Matrix ι ι ℝ}
     {α KA KW MA MW : ℝ≥0} (hA : ∀ i j, HolderOnWith KA α (fun y => A y i j) s)
     (hW : ∀ i j, HolderOnWith KW α (fun y => W y i j) s)

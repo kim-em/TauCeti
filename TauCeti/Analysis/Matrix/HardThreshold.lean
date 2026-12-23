@@ -9,18 +9,19 @@ public import TauCeti.Analysis.Matrix.EntrywiseOpNorm
 public import Mathlib.Analysis.Matrix.MeasurableSpace
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
+set_option doc.verso true
+
 /-!
 # Entrywise hard thresholding of matrices
 
-Hard thresholding keeps entries with norm strictly greater than the threshold.
-If every row and every column retains at most `s` entries, each of norm at most `M`, the
-thresholded matrix has operator norm at most `s * M` by the finite Schur test. The operator norm
-error is controlled by the entrywise tolerance and the operator norm of the support pattern of
-the reference matrix.
+Hard thresholding keeps entries with norm strictly greater than the threshold. If every row and
+every column retains at most $`s` entries, each of norm at most $`M`, the thresholded matrix has
+operator norm at most $`s \cdot M` by the finite Schur test. The operator norm error is controlled
+by the entrywise tolerance and the operator norm of the support pattern of the reference matrix.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics* (2019), Theorem 6.23.
+* M. J. Wainwright, _High-Dimensional Statistics_ (2019), Theorem 6.23.
 -/
 
 public section
@@ -32,7 +33,7 @@ namespace Matrix
 
 variable {m n 𝕜 : Type*}
 
-/-- Retain entries whose norm strictly exceeds `τ`, and replace every other entry by zero. -/
+/-- Retain entries whose norm strictly exceeds {lean}`τ`, and replace every other entry by zero. -/
 noncomputable def hardThreshold [Norm 𝕜] [Zero 𝕜] (A : Matrix m n 𝕜) (τ : ℝ) :
     Matrix m n 𝕜 :=
   A.map fun a ↦ if τ < ‖a‖ then a else 0
@@ -66,8 +67,8 @@ theorem IsHermitian.hardThreshold [SeminormedAddCommGroup 𝕜] [StarAddMonoid �
   refine IsHermitian.ext fun i j ↦ ?_
   simp only [hardThreshold_apply, apply_ite star, star_zero, ← norm_star (A j i), hA.apply]
 
-/-- If at most `s` entries of a finite family have norm above `t`, and each of them has norm at
-most `M ≥ 0`, the norms of the hard-thresholded family sum to at most `s * M`. -/
+/-- If at most {lean}`s` entries of a finite family have norm above {lean}`t`, and each of them has
+norm at most $`M \ge 0`, the norms of the hard-thresholded family sum to at most $`s \cdot M`. -/
 private theorem sum_norm_ite_lt_norm_le [SeminormedAddGroup 𝕜] {ι : Type*} [Fintype ι]
     (f : ι → 𝕜) (t : ℝ) {s : ℕ} {M : ℝ} (hM : 0 ≤ M)
     (hs : (Finset.univ.filter fun k ↦ t < ‖f k‖).card ≤ s)
@@ -82,8 +83,8 @@ private theorem sum_norm_ite_lt_norm_le [SeminormedAddGroup 𝕜] {ι : Type*} [
       exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 hs) hM
 
 open scoped Matrix.Norms.L2Operator in
-/-- If each row and each column has at most `s` retained entries and each has norm at most `M`,
-the hard-thresholded matrix has Euclidean operator norm at most `s * M`. -/
+/-- If each row and each column has at most {lean}`s` retained entries and each has norm at most
+{lean}`M`, the hard-thresholded matrix has Euclidean operator norm at most $`s \cdot M`. -/
 theorem l2_opNorm_hardThreshold_le [RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq n]
     (A : Matrix m n 𝕜) (t : ℝ) {s : ℕ} {M : ℝ} (hM : 0 ≤ M)
     (hrow : ∀ i, (Finset.univ.filter fun j ↦ t < ‖A i j‖).card ≤ s)
@@ -98,8 +99,8 @@ theorem l2_opNorm_hardThreshold_le [RCLike 𝕜] [Fintype m] [Fintype n] [Decida
   rwa [Real.sqrt_mul_self (by positivity)] at h
 
 open scoped Matrix.Norms.L2Operator in
-/-- If each row has at most `s` retained entries and each has norm at most `M`,
-the hard-thresholded Hermitian matrix has Euclidean operator norm at most `s * M`. -/
+/-- If each row has at most {lean}`s` retained entries and each has norm at most {lean}`M`,
+the hard-thresholded Hermitian matrix has Euclidean operator norm at most $`s \cdot M`. -/
 theorem IsHermitian.l2_opNorm_hardThreshold_le [RCLike 𝕜] [Fintype n] [DecidableEq n]
     {A : Matrix n n 𝕜} (hA : A.IsHermitian) (t : ℝ) {s : ℕ} {M : ℝ} (hM : 0 ≤ M)
     (hs : ∀ i, (Finset.univ.filter fun j ↦ t < ‖A i j‖).card ≤ s)
@@ -121,7 +122,7 @@ theorem measurable_hardThreshold [SeminormedAddGroup 𝕜] [MeasurableSpace 𝕜
     (measurableSet_lt measurable_const (continuous_norm.measurable.comp h)) measurable_const
 
 open Classical in
-/-- The real `0–1` matrix indicating the nonzero entries, including those on the diagonal. -/
+/-- The real $`0`–$`1` matrix indicating the nonzero entries, including those on the diagonal. -/
 noncomputable def supportPattern [Zero 𝕜] (A : Matrix m n 𝕜) : Matrix m n ℝ :=
   A.map fun a ↦ if a = 0 then 0 else 1
 
@@ -164,7 +165,7 @@ theorem IsHermitian.l2_opNorm_supportPattern_le [Fintype n] [DecidableEq n]
   exact_mod_cast hs i
 
 /-- Where the population entry is zero, thresholding removes an estimation error of at
-most `τ`. Each nonzero population entry incurs an error of at most `2 * τ`. -/
+most {lean}`τ`. Each nonzero population entry incurs an error of at most $`2 \cdot \tau`. -/
 theorem norm_hardThreshold_sub_apply_le [SeminormedAddGroup 𝕜]
     (A B : Matrix m n 𝕜) {τ : ℝ} (i : m) (j : n) (h : ‖A i j - B i j‖ ≤ τ) :
     ‖(A.hardThreshold τ - B) i j‖ ≤ 2 * τ * B.supportPattern i j := by

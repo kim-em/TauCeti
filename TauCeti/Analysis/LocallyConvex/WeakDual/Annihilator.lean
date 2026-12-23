@@ -16,51 +16,54 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.LocallyConvex.StrongTopology
 import TauCeti.Analysis.LocallyConvex.Separation
 import TauCeti.Analysis.LocallyConvex.WeakDual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak-star double annihilators
 
 The annihilator of a submodule of a topological module is weak-star closed; this needs only a
-commutative topological semiring of scalars in which points are closed. Conversely, over `ℝ` or
-`ℂ`, the annihilator of the preannihilator of a submodule of the continuous dual is its
-weak-star closure. These statements use `Submodule.orthogonalBilin` for the canonical
-`topDualPairing`; `StrongDual.toWeakDual` explicitly transports the continuous dual to the
-weak-star topology. No completeness, separation, or local convexity of the original space is
-needed.
+commutative topological semiring of scalars in which points are closed. Conversely, over
+$`\mathbb{R}` or $`\mathbb{C}`, the annihilator of the preannihilator of a submodule of the
+continuous dual is its weak-star closure. These statements use {name}`Submodule.orthogonalBilin` for
+the canonical {name}`topDualPairing`; {name}`StrongDual.toWeakDual` explicitly transports the
+continuous dual to the weak-star topology. No completeness, separation, or local convexity of the
+original space is needed.
 
 When canonical evaluation into the strong bidual is surjective, strong and weak-star closedness
 agree for subspaces of the dual. This comparison is used in closed-range transposition for
 reflexive Fréchet spaces.
 
-For a seminormed space `E`, combining this with the norm double-annihilator theorem shows that
+For a seminormed space $`E`, combining this with the norm double-annihilator theorem shows that
 annihilators and preannihilators are mutually inverse, inclusion-reversing bijections between the
-norm-closed subspaces of `E` and the weak-star closed subspaces of its dual
-(`ClosedSubmodule.annihilatorOrderIso`).
+norm-closed subspaces of $`E` and the weak-star closed subspaces of its dual
+({forward}`ClosedSubmodule.annihilatorOrderIso`).
 
-For sums, `Submodule.orthogonalBilin_sup` gives the annihilator and preannihilator laws for
-`topDualPairing` and its flip.
+For sums, {name}`Submodule.orthogonalBilin_sup` gives the annihilator and preannihilator laws for
+{name}`topDualPairing` and its flip.
 
 ## Main results
 
-* `Submodule.isClosed_map_orthogonalBilin_topDualPairing_flip`: annihilators are weak-star
+* {forward}`Submodule.isClosed_map_orthogonalBilin_topDualPairing_flip`: annihilators are weak-star
   closed.
-* `Submodule.map_orthogonalBilin_flip_orthogonalBilin_eq_topologicalClosure`: the annihilator of
-  the preannihilator of a subspace of the dual is its weak-star closure.
-* `Submodule.isClosed_iff_isClosed_map_toWeakDual_of_surjective_applyₗ`: a subspace of the dual
-  is strongly closed if and only if it is weak-star closed when canonical evaluation into the
+* {forward}`Submodule.map_orthogonalBilin_flip_orthogonalBilin_eq_topologicalClosure`: the
+  annihilator of the preannihilator of a subspace of the dual is its weak-star closure.
+* {forward}`Submodule.isClosed_iff_isClosed_map_toWeakDual_of_surjective_applyₗ`: a subspace of the
+  dual is strongly closed if and only if it is weak-star closed when canonical evaluation into the
   strong bidual is surjective.
-* `Submodule.map_orthogonalBilin_inf_topDualPairing_flip_eq_topologicalClosure`: in a
-  polynormable space over `RCLike` scalars, the annihilator of the intersection of two subspace
-  closures is the weak-star closure of the sum of their annihilators.
-* `Submodule.orthogonalBilin_comap_inf_topDualPairing_eq_topologicalClosure`: in the same setting,
-  the preannihilator of the intersection of two weak-star subspace closures is the closure in
-  the original space of the sum of their preannihilators.
-* `ClosedSubmodule.annihilatorOrderIso`: closed subspaces of `E` and weak-star closed subspaces of
-  its dual correspond, reversing inclusion.
+* {forward}`Submodule.map_orthogonalBilin_inf_topDualPairing_flip_eq_topologicalClosure`: in a
+  polynormable space over {name}`RCLike` scalars, the annihilator of the intersection of two
+  subspace closures is the weak-star closure of the sum of their annihilators.
+* {forward}`Submodule.orthogonalBilin_comap_inf_topDualPairing_eq_topologicalClosure`: in the same
+  setting, the preannihilator of the intersection of two weak-star subspace closures is the closure
+  in the original space of the sum of their preannihilators.
+* {forward}`ClosedSubmodule.annihilatorOrderIso`: closed subspaces of $`E` and weak-star closed
+  subspaces of its dual correspond, reversing inclusion.
 
 The double-annihilator theorem is the standard duality result discussed in Megginson,
-*An Introduction to Banach Space Theory*, §2.6. Its formal proof uses the weak representation
-theorem `WeakDual.exists_forall_apply_eq_apply` and geometric Hahn--Banach separation in the
+_An Introduction to Banach Space Theory_, §2.6. Its formal proof uses the weak representation
+theorem {name}`WeakDual.exists_forall_apply_eq_apply` and geometric Hahn--Banach separation in the
 weak dual.
 -/
 
@@ -98,7 +101,7 @@ end Closedness
 variable [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 
 /-- The double annihilator of a submodule of the continuous dual, transported to the weak dual,
-is its weak-star closure. The first orthogonal complement is the preannihilator in `E`; the
+is its weak-star closure. The first orthogonal complement is the preannihilator in {lean}`E`; the
 second is its annihilator in the continuous dual. -/
 theorem map_orthogonalBilin_flip_orthogonalBilin_eq_topologicalClosure
     (G : Submodule 𝕜 (StrongDual 𝕜 E)) :
@@ -175,7 +178,7 @@ section Lattice
 
 variable [ContinuousAdd E] [PolynormableSpace 𝕜 E]
 
-/-- The annihilator of the intersection of the closures of `S` and `T` is the
+/-- The annihilator of the intersection of the closures of {lean}`S` and {lean}`T` is the
 weak-star closure of the sum of their annihilators. -/
 theorem map_orthogonalBilin_inf_topDualPairing_flip_eq_topologicalClosure
     (S T : Submodule 𝕜 E) :
@@ -191,8 +194,8 @@ theorem map_orthogonalBilin_inf_topDualPairing_flip_eq_topologicalClosure
       orthogonalBilin_orthogonalBilin_topDualPairing_eq_topologicalClosure]
   rw [← hsum, map_orthogonalBilin_flip_orthogonalBilin_eq_topologicalClosure]
 
-/-- The preannihilator of the intersection of the weak-star closures of `G` and `H` is the
-closure in `E` of the sum of their preannihilators. -/
+/-- The preannihilator of the intersection of the weak-star closures of {lean}`G` and {lean}`H` is
+the closure in {lean}`E` of the sum of their preannihilators. -/
 theorem orthogonalBilin_comap_inf_topDualPairing_eq_topologicalClosure
     (G H : Submodule 𝕜 (StrongDual 𝕜 E)) :
     (((G.map StrongDual.toWeakDual.toLinearMap).topologicalClosure ⊓
@@ -244,11 +247,11 @@ theorem map_orthogonalBilin_flip_orthogonalBilin_comap (G : ClosedSubmodule 𝕜
     G.isClosed.submodule_topologicalClosure_eq]
 
 variable (𝕜 E) in
-/-- **Annihilator duality.** Taking annihilators is an inclusion-reversing bijection between the
-norm-closed subspaces of `E` and the weak-star closed subspaces of its dual; the inverse takes
+/-- *Annihilator duality.* Taking annihilators is an inclusion-reversing bijection between the
+norm-closed subspaces of {lean}`E` and the weak-star closed subspaces of its dual; the inverse takes
 preannihilators. This packages the two double-annihilator theorems
-`Submodule.orthogonalBilin_orthogonalBilin_topDualPairing_eq_topologicalClosure` and
-`Submodule.map_orthogonalBilin_flip_orthogonalBilin_eq_topologicalClosure`. -/
+{name}`Submodule.orthogonalBilin_orthogonalBilin_topDualPairing_eq_topologicalClosure` and
+{name}`Submodule.map_orthogonalBilin_flip_orthogonalBilin_eq_topologicalClosure`. -/
 noncomputable def annihilatorOrderIso :
     ClosedSubmodule 𝕜 E ≃o (ClosedSubmodule 𝕜 (WeakDual 𝕜 E))ᵒᵈ where
   toFun S := toDual ⟨((S : Submodule 𝕜 E).orthogonalBilin (topDualPairing 𝕜 E).flip).map

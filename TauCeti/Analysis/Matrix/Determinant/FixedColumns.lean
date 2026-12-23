@@ -14,32 +14,42 @@ import TauCeti.Analysis.InnerProductSpace.GramSchmidt.BlockTriangular
 import TauCeti.Analysis.Matrix.Determinant.Hadamard
 import TauCeti.LinearAlgebra.Matrix.Determinant.Block.FixedColumns
 import TauCeti.LinearAlgebra.Matrix.Gram.RCLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Determinants with fixed columns over `ℝ` or `ℂ`: factorisation with norm bounds
+# Determinants with fixed columns over $`\mathbb{R}` or $`\mathbb{C}`: factorisation with norm
+bounds
 
-Over `𝕜 = ℝ` or `ℂ`, the determinant of the square matrix `(X | Z)` with fixed columns
-`Z : Matrix L c 𝕜`, columns ordered by `e : L ≃ a ⊕ c`, is `d * det (A * X)` for a matrix `A`
-with orthonormal rows and a scalar `d` with `‖d‖ ^ 2` at most the product of the squared column
-norms of `Z` (Hadamard's inequality). When the variable columns are supported on a block `N` of the
-rows, `(0; X)`, the restricted matrix `A` has Gram determinant of real part at most `1`.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the determinant of the square matrix $`(X \mid Z)`
+with fixed columns {forward_lean (ns := Matrix)}`(Z : Matrix L c 𝕜)`, columns ordered by
+$`e : L \simeq a \oplus c`, is $`d \cdot \det (A \cdot X)` for a matrix $`A` with orthonormal rows
+and a scalar $`d` with $`\|d\|^2` at most the product of the squared column norms of $`Z`
+(Hadamard's inequality). When the variable columns are supported on a block $`N` of the rows,
+$`(0; X)`, the restricted matrix $`A` has Gram determinant of real part at most $`1`.
 
 ## Main results
 
-* `Matrix.exists_det_fromCols_submatrix_eq_mul_det_and_norm_sq_le`: the factorisation
-  `det (X | Z) = d * det (A * X)` with `A * Aᴴ = 1` and `‖d‖ ^ 2 ≤ ∏ j, ∑ i, ‖Z i j‖ ^ 2`.
-* `Matrix.exists_det_fromCols_fromRows_zero_submatrix_eq_mul_det_and_norm_sq_le`: the same for
-  variable columns `(0; X)`, with `re (det (A * Aᴴ)) ≤ 1`.
+* {forward}`Matrix.exists_det_fromCols_submatrix_eq_mul_det_and_norm_sq_le`: the factorisation
+  $`\det (X \mid Z) = d \cdot \det (A \cdot X)` with $`A \cdot A^{H} = 1` and
+  $`\|d\|^2 \le \prod_j \sum_i \|Z_{i j}\|^2`.
+* {forward}`Matrix.exists_det_fromCols_fromRows_zero_submatrix_eq_mul_det_and_norm_sq_le`: the same
+  for variable columns $`(0; X)`, with $`\operatorname{re}(\det (A \cdot A^{H})) \le 1`.
 
 ## References
 
-Adapted from `exists_det_mul_fromRows` and its private helpers in
-`src/New/OneLift/ComparisonOperator/LineCoordinates.lean` of
-<https://github.com/leanprover-community/riemann-hypothesis> at commit `bc0e48a9c6` (Apache 2.0),
-which descends from <https://github.com/lsernau/grh-lean>. Here the statement is generalised from
-`ℂ` to `[RCLike 𝕜]`, the factorisation for general variable columns `X` (with `A * Aᴴ = 1`) is
-separated from the restriction to `(0; X)`, and Hadamard's inequality is taken from
-`Matrix.re_det_conjTranspose_mul_self_le_prod`.
+Adapted from the source's determinant factorisation lemma and its private helpers in
+[src/New/OneLift/ComparisonOperator/LineCoordinates.lean][LineCoordinates] of
+{url}`https://github.com/leanprover-community/riemann-hypothesis` at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0), which descends from
+{url}`https://github.com/lsernau/grh-lean`. Here the statement is generalised from $`\mathbb{C}` to
+{forward_lean}`[RCLike 𝕜]`, the factorisation for general variable columns $`X` (with
+$`A \cdot A^{H} = 1`) is separated from the restriction to $`(0; X)`, and Hadamard's inequality is
+taken from {name}`Matrix.re_det_conjTranspose_mul_self_le_prod`.
+
+[LineCoordinates]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/OneLift/ComparisonOperator/LineCoordinates.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -52,10 +62,11 @@ variable {𝕜 L a c : Type*} [RCLike 𝕜] [Fintype L] [DecidableEq L] [Fintype
   [Fintype c]
 
 omit [Fintype a] [DecidableEq a] [Fintype c] in
-/-- The unitary step of `exists_det_fromCols_submatrix_eq_mul_det_and_norm_sq_le`: if some
-completion `(X₀ | Z)` of the fixed columns `Z`, columns ordered by `e`, is nonsingular, then
-Gram–Schmidt with the columns of `Z` first gives `U` with `U * Uᴴ = 1` whose first row block, with
-rows reordered by `e`, annihilates `Z`. -/
+/-- The unitary step of {forward}`exists_det_fromCols_submatrix_eq_mul_det_and_norm_sq_le`: if some
+completion $`(X_0 | Z)` of the fixed columns {lean}`Z`, columns ordered by {lean}`e`, is
+nonsingular, then Gram–Schmidt with the columns of {lean}`Z` first gives $`U` with
+$`U \cdot U^{H} = 1` whose first row block, with rows reordered by {lean}`e`, annihilates {lean}`Z`.
+-/
 private theorem exists_mul_conjTranspose_eq_one_and_toRows₁_mul_eq_zero (e : L ≃ a ⊕ c)
     {X₀ : Matrix L a 𝕜} {Z : Matrix L c 𝕜} (hX₀ : ((fromCols X₀ Z).submatrix id e).det ≠ 0) :
     ∃ U : Matrix L L 𝕜, U * Uᴴ = 1 ∧ (U.submatrix e.symm id).toRows₁ * Z = 0 := by
@@ -84,9 +95,9 @@ private theorem exists_mul_conjTranspose_eq_one_and_toRows₁_mul_eq_zero (e : L
   rw [submatrix_apply, hWM, hB_inv (by simp [wt]), mul_fromCols, fromCols_apply_inr] at h_entry
   exact h_entry
 
-/-- Over `ℝ` or `ℂ`, the determinant of `(X | Z)` with fixed columns `Z`, columns ordered by `e`, is
-`d * det (A * X)` for all `X`, where `A` has orthonormal rows and `‖d‖ ^ 2` is at most the product
-of the squared column norms of `Z`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the determinant of $`(X \mid Z)` with fixed columns
+{lean}`Z`, columns ordered by {lean}`e`, is $`d \cdot \det (A \cdot X)` for all $`X`, where $`A` has
+orthonormal rows and $`\|d\|^2` is at most the product of the squared column norms of {lean}`Z`. -/
 theorem exists_det_fromCols_submatrix_eq_mul_det_and_norm_sq_le (e : L ≃ a ⊕ c)
     (Z : Matrix L c 𝕜) :
     ∃ (d : 𝕜) (A : Matrix a L 𝕜), A * Aᴴ = 1 ∧
@@ -131,10 +142,11 @@ theorem exists_det_fromCols_submatrix_eq_mul_det_and_norm_sq_le (e : L ≃ a ⊕
       _ = RCLike.re (Zᴴ * Z).det := by rw [← h_gram, det_conjTranspose_mul_self, RCLike.ofReal_re]
       _ ≤ _ := re_det_conjTranspose_mul_self_le_prod Z
 
-/-- Over `ℝ` or `ℂ`, the determinant of `((0; X) | Z)`, with variable columns `X` supported on the
-rows `N`, fixed columns `Z` and columns ordered by `e`, is `d * det (A * X)` for all `X`, where the
-real part of `det (A * Aᴴ)` is at most `1` and `‖d‖ ^ 2` is at most the product of the squared
-column norms of `Z`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the determinant of $`((0; X) \mid Z)`, with variable
+columns $`X` supported on the rows {lean}`N`, fixed columns {lean}`Z` and columns ordered by
+{lean}`e`, is $`d \cdot \det (A \cdot X)` for all $`X`, where the real part of
+$`\det (A \cdot A^{H})` is at most $`1` and $`\|d\|^2` is at most the product of the squared column
+norms of {lean}`Z`. -/
 theorem exists_det_fromCols_fromRows_zero_submatrix_eq_mul_det_and_norm_sq_le
     {b N : Type*} [Fintype b] [DecidableEq b] [Fintype N] [DecidableEq N]
     (e : b ⊕ N ≃ a ⊕ c) (Z : Matrix (b ⊕ N) c 𝕜) :

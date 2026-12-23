@@ -9,16 +9,20 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import TauCeti.Analysis.Matrix.Contraction
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Contracting a field of operators with a coefficient field in `Lᵖ`
+# Contracting a field of operators with a coefficient field in $`L^p`
 
-Contracting an a.e. strongly measurable field `T` of endomorphisms of `ℝⁿ` against an a.e.
-strongly measurable field `a` of matrices gives an a.e. strongly measurable function
-(`MeasureTheory.AEStronglyMeasurable.matrix_contraction`). If moreover `T ∈ Lᵖ` and the entries of
-`a` are bounded by `Λ`, then `∑ᵢⱼ aᵢⱼ Tᵢⱼ ∈ Lᵖ` with `‖∑ᵢⱼ aᵢⱼ Tᵢⱼ‖ ≤ n² Λ ‖T‖`
-(`Matrix.memLp_contraction_and_lpNorm_le`). For `T` a Hessian, this is the principal part of a
-non-divergence-form operator with bounded measurable coefficients.
+Contracting an a.e. strongly measurable field $`T` of endomorphisms of $`\mathbb{R}^n` against an
+a.e. strongly measurable field $`a` of matrices gives an a.e. strongly measurable function
+({forward}`MeasureTheory.AEStronglyMeasurable.matrix_contraction`). If moreover $`T \in L^p` and the
+entries of $`a` are bounded by $`\Lambda`, then $`\sum_{i,j} a_{ij} T_{ij} \in L^p` with
+$`\left\|\sum_{i,j} a_{ij} T_{ij}\right\| \le n^2 \Lambda \|T\|`
+({forward}`Matrix.memLp_contraction_and_lpNorm_le`). For $`T` a Hessian, this is the principal part
+of a non-divergence-form operator with bounded measurable coefficients.
 -/
 
 public section
@@ -30,8 +34,8 @@ variable {n : ℕ} {X : Type*} [MeasurableSpace X] {μ : Measure X}
   {a : X → Matrix (Fin n) (Fin n) ℝ}
   {T : X → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)}
 
-/-- Contracting an a.e. strongly measurable field of operators on `ℝⁿ` against an a.e. strongly
-measurable coefficient field gives an a.e. strongly measurable function. -/
+/-- Contracting an a.e. strongly measurable field of operators on $`\mathbb{R}^n` against an a.e.
+strongly measurable coefficient field gives an a.e. strongly measurable function. -/
 theorem MeasureTheory.AEStronglyMeasurable.matrix_contraction (ha : AEStronglyMeasurable a μ)
     (hT : AEStronglyMeasurable T μ) :
     AEStronglyMeasurable (fun x => Matrix.contraction (a x) (T x)) μ := by
@@ -42,8 +46,9 @@ theorem MeasureTheory.AEStronglyMeasurable.matrix_contraction (ha : AEStronglyMe
     (((ContinuousLinearMap.apply ℝ _ (EuclideanSpace.single i 1)).continuous
       |>.comp_aestronglyMeasurable hT).inner aestronglyMeasurable_const)
 
-/-- Contracting an `Lᵖ` field of operators on `ℝⁿ` against a coefficient field with entries
-bounded by `Λ` gives an `Lᵖ` function, with `‖∑ᵢⱼ aᵢⱼ Tᵢⱼ‖ ≤ n² Λ ‖T‖`. -/
+/-- Contracting an $`L^p` field of operators on $`\mathbb{R}^n` against a coefficient field with
+entries bounded by {lean}`Λ` gives an $`L^p` function, with
+$`\left\|\sum_{i,j} a_{ij} T_{ij}\right\| \le n^2 \Lambda \|T\|`. -/
 theorem Matrix.memLp_contraction_and_lpNorm_le {p : ℝ≥0∞} {Λ : ℝ}
     (ha : AEStronglyMeasurable a μ) (haΛ : ∀ᵐ x ∂μ, ∀ i j, |a x i j| ≤ Λ) (hT : MemLp T p μ) :
     MemLp (fun x => Matrix.contraction (a x) (T x)) p μ ∧

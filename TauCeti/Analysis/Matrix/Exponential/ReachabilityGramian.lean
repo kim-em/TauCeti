@@ -11,43 +11,50 @@ import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Analysis.SpecialFunctions.Exponential.Vanishing
 import TauCeti.LinearAlgebra.Matrix.Control.Observability
 import TauCeti.MeasureTheory.Integral.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reachability Gramian of a stable system
 
-For a complex state matrix `A : Matrix n n ℂ` and an input matrix `B : Matrix n m ℂ`, describing
-the continuous-time system `x' = A x + B u`, the *reachability Gramian* is
-`P = ∫₀^∞ exp (t A) B Bᴴ exp (t Aᴴ) dt`, the Lyapunov integral of `B Bᴴ`. When `A` is stable,
-that is, every eigenvalue of `A` has negative real part, `P` is positive semidefinite and is the
-unique solution of the Lyapunov equation `A P + P Aᴴ + B Bᴴ = 0`.
+For a complex state matrix $`A` of type {forward_lean (ns := Matrix)}`Matrix n n ℂ` and an input
+matrix $`B` of type {forward_lean (ns := Matrix)}`Matrix n m ℂ`, describing the continuous-time
+system $`x' = A x + B u`, the _reachability Gramian_ is
+$`P = \int_0^\infty \exp(tA) B B^{\mathsf{H}} \exp(tA^{\mathsf{H}}) \, dt`, the Lyapunov integral of
+$`B B^{\mathsf{H}}`. When $`A` is stable, that is, every eigenvalue of $`A` has negative real part,
+$`P` is positive semidefinite and is the unique solution of the Lyapunov equation
+$`A P + P A^{\mathsf{H}} + B B^{\mathsf{H}} = 0`.
 
-The quadratic form of `P` at `x` is the integral over `t > 0` of the squared length of the row
-vector `xᴴ exp (t A) B`. So `P x = 0` exactly when `xᴴ exp (t A) B` vanishes for every `t > 0`,
-and by `ContinuousLinearMap.forall_map_exp_smul_eq_zero_iff` exactly when `xᴴ A ^ k B = 0` for
-every `k`, that is, when `x` is orthogonal to the reachable subspace. Hence `P` is positive
-definite if and only if `(A, B)` is controllable.
+The quadratic form of $`P` at $`x` is the integral over $`t > 0` of the squared length of the row
+vector $`x^{\mathsf{H}} \exp(tA) B`. So $`P x = 0` exactly when $`x^{\mathsf{H}} \exp(tA) B`
+vanishes for every $`t > 0`, and by {name}`ContinuousLinearMap.forall_map_exp_smul_eq_zero_iff`
+exactly when $`x^{\mathsf{H}} A^k B = 0` for every $`k`, that is, when $`x` is orthogonal to the
+reachable subspace. Hence $`P` is positive definite if and only if $`(A, B)` is controllable.
 
 ## Main definitions
 
-* `Matrix.reachabilityGramian A B`: the Lyapunov integral of `B * Bᴴ`.
+* {forward}`Matrix.reachabilityGramian` of $`A` and $`B`: the Lyapunov integral of
+  $`B B^{\mathsf{H}}`.
 
 ## Main results
 
-* `Matrix.reachabilityGramian_spec`: for stable `A`, the Gramian is positive semidefinite and is
-  the unique solution of `A P + P Aᴴ + B Bᴴ = 0`.
-* `Matrix.dotProduct_mulVec_reachabilityGramian`: for stable `A`, the quadratic form of the
-  Gramian at `x` is the integral over `(0, ∞)` of `‖xᴴ exp (t A) B‖²`.
-* `Matrix.reachabilityGramian_mulVec_eq_zero_iff`: for stable `A`, `P x = 0` if and only if
-  `xᴴ A ^ k B = 0` for every `k`.
-* `Matrix.posDef_reachabilityGramian_iff`: for stable `A`, the Gramian is positive definite if
-  and only if `(A, B)` is controllable.
+* {forward}`Matrix.reachabilityGramian_spec`: for stable $`A`, the Gramian is positive semidefinite
+  and is the unique solution of $`A P + P A^{\mathsf{H}} + B B^{\mathsf{H}} = 0`.
+* {forward}`Matrix.dotProduct_mulVec_reachabilityGramian`: for stable $`A`, the quadratic form of
+  the Gramian at $`x` is the integral over $`(0, \infty)` of
+  $`\lVert x^{\mathsf{H}} \exp(tA) B \rVert^2`.
+* {forward}`Matrix.reachabilityGramian_mulVec_eq_zero_iff`: for stable $`A`, $`P x = 0` if and only
+  if $`x^{\mathsf{H}} A^k B = 0` for every $`k`.
+* {forward}`Matrix.posDef_reachabilityGramian_iff`: for stable $`A`, the Gramian is positive
+  definite if and only if $`(A, B)` is controllable.
 
 ## References
 
 * P. Benner, S. Gugercin, K. Willcox, *A survey of projection-based model reduction methods for
   parametric dynamical systems*, SIAM Review 57 (2015), 483–531: (3.10), p. 500, and (3.15),
   p. 501.
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Theorem 5, p. 109, for the finite-time Gramian, whose argument
   is followed here on the half-line.
 -/
@@ -61,9 +68,10 @@ namespace Matrix
 
 variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m]
 
-/-- The **reachability Gramian** `∫₀^∞ exp (t A) * B * Bᴴ * exp (t Aᴴ) dt` of the pair `(A, B)`,
-the Lyapunov integral of `B * Bᴴ`. An entry whose integrand is not integrable on `(0, ∞)` is
-`0`. -/
+/-- The *reachability Gramian*
+$`\int_0^\infty \exp(tA) B B^{\mathsf{H}} \exp(tA^{\mathsf{H}}) \, dt` of the pair $`(A, B)`, the
+Lyapunov integral of {lean}`B * Bᴴ`. An entry whose integrand is not integrable on $`(0, \infty)` is
+$`0`. -/
 noncomputable def reachabilityGramian (A : Matrix n n ℂ) (B : Matrix n m ℂ) : Matrix n n ℂ :=
   lyapunovIntegral A (B * Bᴴ)
 
@@ -71,8 +79,8 @@ theorem reachabilityGramian_def (A : Matrix n n ℂ) (B : Matrix n m ℂ) :
     reachabilityGramian A B = lyapunovIntegral A (B * Bᴴ) :=
   (rfl)
 
-/-- For stable `A` the reachability Gramian is positive semidefinite and is the unique solution
-of the Lyapunov equation `A P + P Aᴴ + B Bᴴ = 0`. -/
+/-- For stable {lean}`A` the reachability Gramian is positive semidefinite and is the unique
+solution of the Lyapunov equation $`A P + P A^{\mathsf{H}} + B B^{\mathsf{H}} = 0`. -/
 theorem reachabilityGramian_spec {A : Matrix n n ℂ} (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0)
     (B : Matrix n m ℂ) :
     (reachabilityGramian A B).PosSemidef ∧
@@ -81,8 +89,9 @@ theorem reachabilityGramian_spec {A : Matrix n n ℂ} (hA : ∀ μ ∈ spectrum 
   ⟨(posSemidef_self_mul_conjTranspose B).lyapunovIntegral hA,
     (lyapunovIntegral_spec hA _).2⟩
 
-/-- The integrand of the reachability Gramian is `G * Gᴴ` with `G = exp (t A) * B`, so its
-quadratic form at `x` is `v ⬝ᵥ star v` for the row vector `v = xᴴ exp (t A) B`. -/
+/-- The integrand of the reachability Gramian is $`G G^{\mathsf{H}}` with $`G = \exp(t(A)) \cdot B`,
+so its quadratic form at {lean}`x` is $`v \cdot \operatorname{star}(v)` for the row vector
+$`v = x^{\mathsf{H}} \exp(tA) B`. -/
 private theorem dotProduct_mulVec_exp_smul_mul_mul_exp_smul (A : Matrix n n ℂ)
     (B : Matrix n m ℂ) (x : n → ℂ) (t : ℝ) :
     star x ⬝ᵥ ((exp ((t : ℂ) • A) * (B * Bᴴ) * exp ((t : ℂ) • Aᴴ)) *ᵥ x) =
@@ -93,9 +102,9 @@ private theorem dotProduct_mulVec_exp_smul_mul_mul_exp_smul (A : Matrix n n ℂ)
   rw [exp_smul_mul_mul_exp_smul_conjTranspose, hG, ← mulVec_mulVec, dotProduct_mulVec,
     star_vecMul, star_star]
 
-/-- For stable `A`, the quadratic form of the reachability Gramian at `x` is the integral over
-`(0, ∞)` of the squared Euclidean length `v ⬝ᵥ star v` of the row vector
-`v = xᴴ exp (t A) B`. -/
+/-- For stable {lean}`A`, the quadratic form of the reachability Gramian at {lean}`x` is the
+integral over $`(0, \infty)` of the squared Euclidean length $`v \cdot \operatorname{star}(v)` of
+the row vector $`v = x^{\mathsf{H}} \exp(tA) B`. -/
 theorem dotProduct_mulVec_reachabilityGramian {A : Matrix n n ℂ}
     (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0) (B : Matrix n m ℂ) (x : n → ℂ) :
     star x ⬝ᵥ (reachabilityGramian A B *ᵥ x) = ∫ t in Ioi (0 : ℝ),
@@ -105,8 +114,9 @@ theorem dotProduct_mulVec_reachabilityGramian {A : Matrix n n ℂ}
   simp only [dotProduct_mulVec_exp_smul_mul_mul_exp_smul]
 
 open scoped Matrix.Norms.Operator in
-/-- For stable `A`, the kernel of the reachability Gramian consists of the vectors `x` orthogonal
-to every column of every `A ^ k * B`, that is, with `xᴴ A ^ k B = 0` for all `k`. -/
+/-- For stable {lean}`A`, the kernel of the reachability Gramian consists of the vectors {lean}`x`
+orthogonal to every column of every $`A^k \cdot B`, that is, with $`x^{\mathsf{H}} A^k B = 0` for
+all $`k`. -/
 theorem reachabilityGramian_mulVec_eq_zero_iff {A : Matrix n n ℂ}
     (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0) (B : Matrix n m ℂ) (x : n → ℂ) :
     reachabilityGramian A B *ᵥ x = 0 ↔ ∀ k : ℕ, star x ᵥ* (A ^ k * B) = 0 := by
@@ -146,8 +156,8 @@ theorem reachabilityGramian_mulVec_eq_zero_iff {A : Matrix n n ℂ}
   · exact Measure.eqOn_open_of_ae_eq h isOpen_Ioi hfc.continuousOn continuousOn_const ht
   · exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t ht ↦ (hzero _).2 (h t ht))
 
-/-- **The Gramian criterion for controllability.** For stable `A`, the reachability Gramian is
-positive definite if and only if `(A, B)` is controllable. -/
+/-- *The Gramian criterion for controllability.* For stable {lean}`A`, the reachability Gramian is
+positive definite if and only if $`(A, B)` is controllable. -/
 theorem posDef_reachabilityGramian_iff {A : Matrix n n ℂ} (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0)
     (B : Matrix n m ℂ) : (reachabilityGramian A B).PosDef ↔ IsControllable A B := by
   rw [(reachabilityGramian_spec hA B).1.posDef_iff_mulVec_injective,

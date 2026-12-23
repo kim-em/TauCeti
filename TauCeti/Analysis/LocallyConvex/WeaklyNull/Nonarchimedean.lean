@@ -9,37 +9,41 @@ public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import TauCeti.Topology.MetricSpace.SphericallyComplete
 import Mathlib.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.LocallyConvex.HahnBanach.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly null sequences are null over a spherically complete field
 
-Let `K` be a spherically complete nonarchimedean field and `V` a locally convex `K`-space whose
-topology is given by nonarchimedean seminorms. A sequence `v` in `V` tends to `0` as soon as
-`ℓ (v n) → 0` for every continuous linear functional `ℓ`: the *nonarchimedean Schur property*.
-Over `ℝ` or `ℂ` this fails already in a Hilbert space, where an orthonormal sequence is weakly
-null; here every such space has it. It lets one test convergence of a sequence, for
-instance of the vectors of a locally analytic representation, against continuous linear forms.
+Let $`K` be a spherically complete nonarchimedean field and $`V` a locally convex $`K`-space whose
+topology is given by nonarchimedean seminorms. A sequence $`v` in $`V` tends to $`0` as soon as
+$`\ell(v(n)) \to 0` for every continuous linear functional $`\mathcal{l}`: the _nonarchimedean Schur
+property_. Over $`\mathbb{R}` or $`\mathbb{C}` this fails already in a Hilbert space, where an
+orthonormal sequence is weakly null; here every such space has it. It lets one test convergence of a
+sequence, for instance of the vectors of a locally analytic representation, against continuous
+linear forms.
 
-It suffices to show `q (v n) → 0` for one continuous nonarchimedean seminorm `q`. If not, then
-`c ≤ q (v n)` for infinitely many `n` and some `c > 0`, and a gliding hump extracts from these
-terms an infinite family which is orthogonal for `q`: the seminorm of every finite combination
-`∑ aᵢ • v i` is at least each `‖aᵢ‖ * q (v i)`. Indeed, the span of finitely many orthogonal
-terms carries coordinate functionals bounded by `q`, extended to `V` by the nonarchimedean
-Hahn–Banach theorem; these tend to `0` along `v`, so late terms of size at least `c` are
-orthogonal to the span. An affine combination of an orthogonal family of terms of size at least
-`c` has seminorm at least `c`, so the Hahn–Banach theorem gives one continuous functional equal to
-`1` on the whole family, contradicting weak convergence to `0`. Spherical completeness of `K`
-enters only through the Hahn–Banach theorem.
+It suffices to show $`q(v(n)) \to 0` for one continuous nonarchimedean seminorm $`q`. If not, then
+$`c \le q(v(n))` for infinitely many $`n` and some $`c > 0`, and a gliding hump extracts from these
+terms an infinite family which is orthogonal for $`q`: the seminorm of every finite combination
+$`\sum a_i \cdot v(i)` is at least each $`\|a_i\| \cdot q(v(i))`. Indeed, the span of finitely many
+orthogonal terms carries coordinate functionals bounded by $`q`, extended to $`V` by the
+nonarchimedean Hahn–Banach theorem; these tend to $`0` along $`v`, so late terms of size at least
+$`c` are orthogonal to the span. An affine combination of an orthogonal family of terms of size at
+least $`c` has seminorm at least $`c`, so the Hahn–Banach theorem gives one continuous functional
+equal to $`1` on the whole family, contradicting weak convergence to $`0`. Spherical completeness of
+$`K` enters only through the Hahn–Banach theorem.
 
 ## Main results
 
-* `Seminorm.tendsto_zero_of_forall_tendsto_strongDual_of_isNonarchimedean`: along a weakly null
-  sequence, every continuous nonarchimedean seminorm tends to `0`.
-* `WithSeminorms.tendsto_nhds_zero_iff_forall_strongDual_of_isNonarchimedean`: in a locally
+* {forward}`Seminorm.tendsto_zero_of_forall_tendsto_strongDual_of_isNonarchimedean`: along a weakly
+  null sequence, every continuous nonarchimedean seminorm tends to $`0`.
+* {forward}`WithSeminorms.tendsto_nhds_zero_iff_forall_strongDual_of_isNonarchimedean`: in a locally
   convex space defined by nonarchimedean seminorms over a spherically complete field, a sequence
-  tends to `0` if and only if it is weakly null.
-* `TauCeti.tendsto_nhds_zero_iff_forall_strongDual_of_sphericallyComplete`: the same statement
-  for ultrametric seminormed spaces.
+  tends to $`0` if and only if it is weakly null.
+* {forward}`TauCeti.tendsto_nhds_zero_iff_forall_strongDual_of_sphericallyComplete`: the same
+  statement for ultrametric seminormed spaces.
 
 ## References
 
@@ -59,8 +63,8 @@ variable {K V : Type*} [NormedField K] [AddCommGroup V] [Module K V] {q : Semino
   [IsUltrametricDist K] [TauCeti.SphericallyCompleteSpace K] [TopologicalSpace V]
   [IsTopologicalAddGroup V]
 
-/-- Along a weakly null sequence, the late terms `v n` with `c ≤ q (v n)` are at least as close to
-`0` as to every point of the span of a finite `q`-orthogonal family of terms of positive
+/-- Along a weakly null sequence, the late terms $`v(n)` with $`c \le q(v(n))` are at least as close
+to $`0` as to every point of the span of a finite {lean}`q`-orthogonal family of terms of positive
 seminorm. -/
 private theorem eventually_le_apply_sub (hq : IsNonarchimedean q) (hqc : Continuous q)
     {v : ℕ → V} (hv : ∀ ℓ : StrongDual K V, Tendsto (fun n ↦ ℓ (v n)) atTop (𝓝 0))
@@ -106,8 +110,8 @@ private theorem eventually_le_apply_sub (hq : IsNonarchimedean q) (hqc : Continu
   have hvn : q (v n) ≤ max (q (v n - z)) (q z) := by simpa using hq (v n - z) z
   exact lt_irrefl _ (hvn.trans_lt (max_lt hlt hzlt))
 
-/-- **Gliding hump.** If `c ≤ q (v n)` for infinitely many terms of a weakly null sequence, then
-some unbounded set `A` of such indices carries a `q`-orthogonal family. -/
+/-- *Gliding hump.* If $`c \le q(v(n))` for infinitely many terms of a weakly null sequence, then
+some unbounded set $`A` of such indices carries a {lean}`q`-orthogonal family. -/
 private theorem exists_orthogonal_unbounded (hq : IsNonarchimedean q) (hqc : Continuous q)
     {v : ℕ → V} (hv : ∀ ℓ : StrongDual K V, Tendsto (fun n ↦ ℓ (v n)) atTop (𝓝 0))
     {c : ℝ} (hc : 0 < c) (hfreq : ∃ᶠ n in atTop, c ≤ q (v n)) :
@@ -147,8 +151,8 @@ private theorem exists_orthogonal_unbounded (hq : IsNonarchimedean q) (hqc : Con
   · obtain ⟨k, hk⟩ := mem_iUnion.1 hj
     exact (hgood k).2 j hk
 
-/-- **Nonarchimedean Schur property**, seminorm form: over a spherically complete field, a
-continuous nonarchimedean seminorm tends to `0` along every weakly null sequence. -/
+/-- *Nonarchimedean Schur property*, seminorm form: over a spherically complete field, a
+continuous nonarchimedean seminorm tends to $`0` along every weakly null sequence. -/
 theorem tendsto_zero_of_forall_tendsto_strongDual_of_isNonarchimedean (q : Seminorm K V)
     (hq_na : IsNonarchimedean q) (hq_cont : Continuous q) {v : ℕ → V}
     (hv : ∀ ℓ : StrongDual K V, Tendsto (fun n ↦ ℓ (v n)) atTop (𝓝 0)) :
@@ -179,9 +183,9 @@ variable {K V ι : Type*} [NormedField K] [IsUltrametricDist K]
   [TauCeti.SphericallyCompleteSpace K] [AddCommGroup V] [Module K V] [TopologicalSpace V]
   {p : SeminormFamily K V ι}
 
-/-- **Nonarchimedean Schur property**: in a locally convex space defined by a family of
-nonarchimedean seminorms over a spherically complete field, a sequence tends to `0` if and only if
-every continuous linear functional tends to `0` along it. -/
+/-- *Nonarchimedean Schur property*: in a locally convex space defined by a family of
+nonarchimedean seminorms over a spherically complete field, a sequence tends to $`0` if and only if
+every continuous linear functional tends to $`0` along it. -/
 theorem tendsto_nhds_zero_iff_forall_strongDual_of_isNonarchimedean (hp : WithSeminorms p)
     (hp_na : ∀ i, IsNonarchimedean (p i)) {v : ℕ → V} :
     Tendsto v atTop (𝓝 0) ↔ ∀ ℓ : StrongDual K V, Tendsto (fun n ↦ ℓ (v n)) atTop (𝓝 0) := by
@@ -199,8 +203,8 @@ end WithSeminorms
 
 namespace TauCeti
 
-/-- **Nonarchimedean Schur property** for seminormed spaces: in an ultrametric seminormed space
-over a spherically complete field, a sequence tends to `0` if and only if it is weakly null. -/
+/-- *Nonarchimedean Schur property* for seminormed spaces: in an ultrametric seminormed space
+over a spherically complete field, a sequence tends to $`0` if and only if it is weakly null. -/
 theorem tendsto_nhds_zero_iff_forall_strongDual_of_sphericallyComplete {K V : Type*}
     [NormedField K] [IsUltrametricDist K] [SphericallyCompleteSpace K] [SeminormedAddCommGroup V]
     [NormedSpace K V] [IsUltrametricDist V] {v : ℕ → V} :

@@ -12,32 +12,40 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Laplace integrals: moments, parametric differentiation, and Abelian limits
 
 This file establishes basic analytic properties of one-sided real Laplace integrals
-`p ↦ ∫ t in Ioi 0, exp (-(p * t)) • f t ∂μ` and their polynomial moments
-`p ↦ ∫ t in Ioi 0, (exp (-(p * t)) * t ^ j) • f t ∂μ` for functions `f : ℝ → E` into a real normed
-space `E` (taking `E` to be a real Banach space for the rescaled Abelian limit).
+$`p \mapsto \int_{t \in (0, \infty)} \exp(-(p t)) \cdot f(t) \, d\mu(t)` and their polynomial
+moments $`p \mapsto \int_{t \in (0, \infty)} (\exp(-(p t)) t^j) \cdot f(t) \, d\mu(t)` for functions
+$`f : \mathbb{R} \to E` into a real normed space $`E` (taking $`E` to be a real Banach space for the
+rescaled Abelian limit).
 
-The parametric differentiation results hold for an arbitrary measure `μ : Measure ℝ` (using
-`TauCeti.integrableOn_exp_neg_mul_mul_pow_smul_of_lt` from
-`TauCeti.MeasureTheory.Integral.Exp.Decay` for exponential-weight moment integrability), while the
-rescaled Abelian limit
-`TauCeti.tendsto_pow_succ_smul_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero` is a
-Lebesgue-measure (`volume`) result for a Banach target space `E`.
+The parametric differentiation results hold for an arbitrary measure $`\mu :`
+{lean}`MeasureTheory.Measure ℝ` (using {name}`TauCeti.integrableOn_exp_neg_mul_mul_pow_smul_of_lt`
+from {module}`TauCeti.MeasureTheory.Integral.Exp.Decay` for exponential-weight moment
+integrability), while the rescaled Abelian limit
+{forward}`TauCeti.tendsto_pow_succ_smul_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero` is a
+Lebesgue-measure ({name (full := MeasureTheory.MeasureSpace.volume)}`volume`) result for a Banach
+target space $`E`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_integral_exp_neg_mul_mul_pow_smul` and
-  `TauCeti.iteratedDeriv_integral_exp_neg_mul_smul`: when `t ↦ exp (-(q * t)) • f t` is integrable
-  on `(0, ∞)` with respect to `μ`, differentiation under the Laplace integral and its moments on
-  `{p | q < p}` for any measure `μ`.
-* `TauCeti.tendsto_pow_succ_smul_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero`: for Lebesgue
-  measure `volume` and a real Banach space `E`, if `h : ℝ → E` is locally integrable on `[0, ∞)`
-  and `h t → L` as `t → ∞`, then
-  `p ^ (j + 1) • ∫ t in Ioi 0, (exp (-(p * t)) * t ^ j) • h t → j ! • L` as `p → 0⁺`.
+* {forward}`TauCeti.hasDerivAt_integral_exp_neg_mul_mul_pow_smul` and
+  {forward}`TauCeti.iteratedDeriv_integral_exp_neg_mul_smul`: when
+  $`t \mapsto \exp(-(q t)) \cdot f(t)` is integrable on $`(0, \infty)` with respect to $`\mu`,
+  differentiation under the Laplace integral and its moments on $`\{p \mid q < p\}` for any measure
+  $`\mu`.
+* {forward}`TauCeti.tendsto_pow_succ_smul_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero`: for
+  Lebesgue measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume` and a real Banach
+  space $`E`, if $`h : \mathbb{R} \to E` is locally integrable on $`[0, \infty)` and $`h t \to L` as
+  $`t \to \infty`, then
+  $`p^{j+1} \cdot \int_{t \in (0, \infty)} (\exp(-(p t)) t^j) \cdot h(t) \, dt \to j! \cdot L` as
+  $`p \to 0^+`.
 -/
 
 public section
@@ -50,8 +58,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Derivative of the Laplace-moment kernel `r ↦ exp (-(r * t)) * t ^ k` with respect to the
-rate `r`. -/
+/-- Derivative of the Laplace-moment kernel $`r \mapsto \exp (-(r \cdot t)) \cdot t^k` with respect
+to the rate {lean}`r`. -/
 theorem hasDerivAt_exp_neg_mul_mul_pow_left (r t : ℝ) (k : ℕ) :
     HasDerivAt (fun p : ℝ ↦ Real.exp (-(p * t)) * t ^ k)
       (-(Real.exp (-(r * t)) * t ^ (k + 1))) r := by
@@ -59,7 +67,8 @@ theorem hasDerivAt_exp_neg_mul_mul_pow_left (r t : ℝ) (k : ℕ) :
   simp only [Pi.neg_apply, id_eq, one_mul, pow_succ]
   ring
 
-/-- Derivative of the Laplace-moment kernel `t ↦ exp (-(p * t)) * t ^ k` with respect to `t`. -/
+/-- Derivative of the Laplace-moment kernel $`t \mapsto \exp (-(p \cdot t)) \cdot t^k` with respect
+to $`t`. -/
 theorem hasDerivAt_exp_neg_mul_mul_pow_right (p s : ℝ) (k : ℕ) :
     HasDerivAt (fun t : ℝ ↦ Real.exp (-(p * t)) * t ^ k)
       ((k : ℝ) * (Real.exp (-(p * s)) * s ^ (k - 1)) - p * (Real.exp (-(p * s)) * s ^ k)) s := by
@@ -67,9 +76,10 @@ theorem hasDerivAt_exp_neg_mul_mul_pow_right (p s : ℝ) (k : ℕ) :
   simp only [Pi.neg_apply, id_eq, mul_one]
   ring
 
-/-- When `t ↦ exp (-(q * t)) • f t` is integrable on `(0, ∞)` with respect to `μ`, the `j`-th
-Laplace moment `r ↦ ∫ t in Ioi 0, (exp (-(r * t)) * t ^ j) • f t ∂μ` has derivative
-`-(∫ t in Ioi 0, (exp (-(p * t)) * t ^ (j + 1)) • f t ∂μ)` at every `p > q`. -/
+/-- When $`t \mapsto \exp(-(q t)) \cdot f(t)` is integrable on $`(0, \infty)` with respect to
+{lean}`μ`, the {lean}`j`-th Laplace moment
+{lean}`fun r : ℝ ↦ ∫ t in Ioi 0, (Real.exp (-(r * t)) * t ^ j) • f t ∂μ` has derivative
+{lean}`-(∫ t in Ioi 0, (Real.exp (-(p * t)) * t ^ (j + 1)) • f t ∂μ)` at every $`p > q`. -/
 theorem hasDerivAt_integral_exp_neg_mul_mul_pow_smul {μ : Measure ℝ} {f : ℝ → E} {q p : ℝ}
     (hqp : q < p) (hf : IntegrableOn (fun t : ℝ ↦ Real.exp (-(q * t)) • f t) (Ioi 0) μ) (j : ℕ) :
     HasDerivAt (fun r : ℝ ↦ ∫ t in Ioi 0, (Real.exp (-(r * t)) * t ^ j) • f t ∂μ)
@@ -96,9 +106,9 @@ theorem hasDerivAt_integral_exp_neg_mul_mul_pow_smul {μ : Measure ℝ} {f : ℝ
     exact ((hasDerivAt_exp_neg_mul_mul_pow_left r t j).smul_const (f t)).congr_deriv
       (neg_smul _ _)
 
-/-- Formula for the `n`-th derivative of the Laplace integral
-`r ↦ ∫ t in Ioi 0, exp (-(r * t)) • f t ∂μ` at any `p > q` where `t ↦ exp (-(q * t)) • f t` is
-integrable on `(0, ∞)`. -/
+/-- Formula for the {lean}`n`-th derivative of the Laplace integral
+{lean}`fun r : ℝ ↦ ∫ t in Ioi 0, Real.exp (-(r * t)) • f t ∂μ` at any $`p > q` where
+$`t \mapsto \exp(-(q t)) \cdot f(t)` is integrable on $`(0, \infty)`. -/
 theorem iteratedDeriv_integral_exp_neg_mul_smul {μ : Measure ℝ} {f : ℝ → E} {q p : ℝ} (hqp : q < p)
     (hf : IntegrableOn (fun t : ℝ ↦ Real.exp (-(q * t)) • f t) (Ioi 0) μ) (n : ℕ) :
     iteratedDeriv n (fun r : ℝ ↦ ∫ t in Ioi 0, Real.exp (-(r * t)) • f t ∂μ) p =
@@ -114,10 +124,11 @@ theorem iteratedDeriv_integral_exp_neg_mul_smul {μ : Measure ℝ} {f : ℝ → 
       ((hasDerivAt_integral_exp_neg_mul_mul_pow_smul hqp hf n).const_smul ((-1 : ℝ) ^ n)).deriv]
     simp [pow_succ, mul_smul]
 
-/-- **Abelian limit for rescaled Lebesgue-measure Laplace moments.** If `E` is a real Banach space,
-`h : ℝ → E` is locally integrable on `[0, ∞)` with respect to Lebesgue measure `volume`, and
-`h t → L` as `t → ∞`, then
-`p ^ (j + 1) • ∫ t in Ioi 0, (exp (-(p * t)) * t ^ j) • h t → j ! • L` as `p → 0⁺`. -/
+/-- *Abelian limit for rescaled Lebesgue-measure Laplace moments.* If {lean}`E` is a real Banach
+space, $`h : \mathbb{R} \to E` is locally integrable on $`[0, \infty)` with respect to Lebesgue
+measure {name}`volume`, and $`h t \to L` as $`t \to \infty`, then
+$`p^{j+1} \cdot \int_{t \in (0, \infty)} (\exp(-(p t)) t^j) \cdot h(t) \, dt \to j! \cdot L` as
+$`p \to 0^+`. -/
 theorem tendsto_pow_succ_smul_integral_exp_neg_mul_mul_pow_smul_nhdsGT_zero [CompleteSpace E]
     {h : ℝ → E} {L : E} (hh : LocallyIntegrableOn h (Ici 0)) (hh_top : Tendsto h atTop (𝓝 L))
     (j : ℕ) :

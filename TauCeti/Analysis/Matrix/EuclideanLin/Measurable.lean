@@ -8,14 +8,18 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of the map of a matrix field on Euclidean space
 
-`Matrix.toEuclideanCLM` is a homeomorphism between square matrices and the continuous linear
-maps of Euclidean space (`Matrix.continuous_toEuclideanCLM`,
-`Matrix.continuous_toEuclideanCLM_symm`), so a field of matrices is a.e. strongly measurable
-exactly when the field of their operators is (`Matrix.aestronglyMeasurable_toEuclideanCLM_iff`).
+{name}`Matrix.toEuclideanCLM` is a homeomorphism between square matrices and the continuous linear
+maps of Euclidean space ({name}`Matrix.continuous_toEuclideanCLM`,
+{name}`Matrix.continuous_toEuclideanCLM_symm`), so a field of matrices is a.e. strongly measurable
+exactly when the field of their operators is
+({forward}`Matrix.aestronglyMeasurable_toEuclideanCLM_iff`).
 -/
 
 public section

@@ -8,37 +8,40 @@ module
 public import TauCeti.Analysis.LocallyConvex.Bounded
 public import TauCeti.Analysis.LocallyConvex.IsWeak
 public import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mackey's theorem on bounded sets
 
-In a locally convex space `E` over `𝕜 = ℝ` or `ℂ`, a set `s` is von Neumann bounded if and only
-if every continuous linear functional is bounded on it
-(`TauCeti.isVonNBounded_iff_forall_strongDual`). Equivalently, `s` is bounded in `E` exactly when
-its image is bounded in `WeakSpace 𝕜 E`, the space `E` with the weak topology `σ(E, E′)`
-(`TauCeti.isVonNBounded_toWeakSpace_iff`). Consequently two locally convex topologies on the same
-space with the same continuous linear functionals have the same bounded sets
-(`TauCeti.isVonNBounded_iff_of_forall_continuous_iff`). No Hausdorff or completeness hypothesis
-is needed.
+In a locally convex space $`E` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, a set $`s` is von
+Neumann bounded if and only if every continuous linear functional is bounded on it
+({forward}`TauCeti.isVonNBounded_iff_forall_strongDual`). Equivalently, $`s` is bounded in $`E`
+exactly when its image is bounded in {name}`WeakSpace` $`E`, the space $`E` with the weak topology
+$`\sigma(E, E')` ({forward}`TauCeti.isVonNBounded_toWeakSpace_iff`). Consequently two locally convex
+topologies on the same space with the same continuous linear functionals have the same bounded sets
+({forward}`TauCeti.isVonNBounded_iff_of_forall_continuous_iff`). No Hausdorff or completeness
+hypothesis is needed.
 
-Local convexity cannot be dropped: in `ℓ^(1/2)`, whose dual is `ℓ^∞`, the averages
-`N⁻¹ (e₁ + ⋯ + e_N)` form a weakly bounded set that is not bounded.
+Local convexity cannot be dropped: in $`\mathcal{l}^{1/2}`, whose dual is $`\mathcal{l}^{\infty}`,
+the averages $`N^{-1} (e_1 + \cdots + e_N)` form a weakly bounded set that is not bounded.
 
-The proof treats one continuous seminorm `p` at a time. Its seminorm form is
-`Seminorm.bddAbove_image_iff_forall_dual`: `p` is bounded above on `s` if and only if every linear
-functional dominated by a multiple of `p` is bounded on `s`. This is the uniform boundedness
-principle for the seminormed space `(E, p)`, Tau Ceti's
-`TauCeti.NormedSpace.isBounded_iff_forall_dual_isBounded`, and it needs no topology on `E`. A
+The proof treats one continuous seminorm $`p` at a time. Its seminorm form is
+{name}`Seminorm.bddAbove_image_iff_forall_dual`: $`p` is bounded above on $`s` if and only if every
+linear functional dominated by a multiple of $`p` is bounded on $`s`. This is the uniform
+boundedness principle for the seminormed space $`(E, p)`, Tau Ceti's
+{name}`TauCeti.NormedSpace.isBounded_iff_forall_dual_isBounded`, and it needs no topology on $`E`. A
 functional dominated by a continuous seminorm is continuous, and the topology of a locally convex
-space is given by its continuous seminorms (`PolynormableSpace.withSeminorms`).
+space is given by its continuous seminorms ({name}`PolynormableSpace.withSeminorms`).
 
 ## References
 
-* G. W. Mackey, *On convex topological linear spaces*, Trans. Amer. Math. Soc. 60 (1946),
+* G. W. Mackey, _On convex topological linear spaces_, Trans. Amer. Math. Soc. 60 (1946),
   519–537.
-* H. H. Schaefer and M. P. Wolff, *Topological Vector Spaces*, 2nd ed., Springer, 1999,
+* H. H. Schaefer and M. P. Wolff, _Topological Vector Spaces_, 2nd ed., Springer, 1999,
   Chapter IV, 3.2.
-* N. Bourbaki, *Topological Vector Spaces*, Chapter IV, §1, no. 2.
+* N. Bourbaki, _Topological Vector Spaces_, Chapter IV, §1, no. 2.
 -/
 
 public section
@@ -53,7 +56,7 @@ section Topology
 
 variable [TopologicalSpace E] [PolynormableSpace 𝕜 E]
 
-/-- **Mackey's theorem**: in a locally convex space, a set is von Neumann bounded if and only if
+/-- *Mackey's theorem*: in a locally convex space, a set is von Neumann bounded if and only if
 every continuous linear functional is bounded on it. -/
 theorem isVonNBounded_iff_forall_strongDual {s : Set E} :
     IsVonNBounded 𝕜 s ↔ ∀ f : StrongDual 𝕜 E, BddAbove ((fun x ↦ ‖f x‖) '' s) := by
@@ -70,8 +73,8 @@ theorem isVonNBounded_iff_forall_strongDual {s : Set E} :
       (hC x).trans (mul_le_mul_of_nonneg_right (le_max_left C 0) (apply_nonneg p x))
   simpa using h ⟨f, hf⟩
 
-/-- A subset of a locally convex space `E` is bounded in `WeakSpace 𝕜 E`, for the weak topology
-`σ(E, E′)`, if and only if it is bounded in `E`. -/
+/-- A subset of a locally convex space {lean}`E` is bounded in {lean}`WeakSpace 𝕜 E`, for the weak
+topology $`\sigma(E, E')`, if and only if it is bounded in {lean}`E`. -/
 @[simp]
 theorem isVonNBounded_toWeakSpace_iff {s : Set E} :
     IsVonNBounded 𝕜 (toWeakSpace 𝕜 E '' s) ↔ IsVonNBounded 𝕜 s := by
@@ -80,7 +83,7 @@ theorem isVonNBounded_toWeakSpace_iff {s : Set E} :
 
 end Topology
 
-/-- Two locally convex topologies on `E` with the same continuous linear functionals have the
+/-- Two locally convex topologies on {lean}`E` with the same continuous linear functionals have the
 same von Neumann bounded sets. -/
 theorem isVonNBounded_iff_of_forall_continuous_iff {t₁ t₂ : TopologicalSpace E}
     [@PolynormableSpace 𝕜 E _ _ _ t₁] [@PolynormableSpace 𝕜 E _ _ _ t₂]

@@ -11,23 +11,27 @@ public import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
 public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.WeakSpace
 import TauCeti.Analysis.LocallyConvex.WeakOperatorTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one projections in the strong and weak operator topologies
 
-The projections `rankOne 𝕜 (v i) (v i)` associated to an orthonormal family `v` converge
-strongly to zero by `Orthonormal.tendsto_inner_cofinite`. The continuous map
-`ContinuousLinearMapWOT.continuous_ofPointwiseConvergenceCLM` gives weak operator convergence.
-Each projection has operator norm one, so for infinite families there is no convergence to
-zero in operator norm.
+The projections $`\operatorname{rankOne}(\mathbb{k}, v(i), v(i))` associated to an orthonormal
+family $`v` converge strongly to zero by {name}`Orthonormal.tendsto_inner_cofinite`. The continuous
+map {name}`ContinuousLinearMapWOT.continuous_ofPointwiseConvergenceCLM` gives weak operator
+convergence. Each projection has operator norm one, so for infinite families there is no convergence
+to zero in operator norm.
 
-* `Orthonormal.tendsto_toPointwiseConvergenceCLM_rankOne_self_cofinite`: strong operator
+* {forward}`Orthonormal.tendsto_toPointwiseConvergenceCLM_rankOne_self_cofinite`: strong operator
   convergence.
-* `Orthonormal.tendsto_ofCLM_rankOne_self_cofinite`: weak operator convergence.
-* `InnerProductSpace.not_tendsto_rankOne_self_of_norm_eq_one`: failure of operator norm
-  convergence to zero, using `Orthonormal.norm_eq_one` for this family.
+* {forward}`Orthonormal.tendsto_ofCLM_rankOne_self_cofinite`: weak operator convergence.
+* {forward}`InnerProductSpace.not_tendsto_rankOne_self_of_norm_eq_one`: failure of operator norm
+  convergence to zero, using {name}`Orthonormal.norm_eq_one` for this family.
 
-For sequences, `Nat.cofinite_eq_atTop` turns these into convergence statements along `atTop`.
+For sequences, {name}`Nat.cofinite_eq_atTop` turns these into convergence statements along
+{name (full := Filter.atTop)}`atTop`.
 -/
 
 public section
@@ -39,8 +43,8 @@ open scoped Topology
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {v : ι → E}
 
-/-- The rank-one projections onto the vectors of an orthonormal family `v` converge to zero
-along `cofinite` in the strong operator topology. -/
+/-- The rank-one projections onto the vectors of an orthonormal family {lean}`v` converge to zero
+along {name}`cofinite` in the strong operator topology. -/
 theorem Orthonormal.tendsto_toPointwiseConvergenceCLM_rankOne_self_cofinite
     (hv : Orthonormal 𝕜 v) :
     Tendsto (fun i ↦ ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) E E
@@ -55,8 +59,8 @@ theorem Orthonormal.tendsto_toPointwiseConvergenceCLM_rankOne_self_cofinite
   simp only [ContinuousLinearMap.toPointwiseConvergenceCLM_apply, zero_apply]
   exact hEval
 
-/-- The rank-one projections onto the vectors of an orthonormal family `v` converge to zero
-along `cofinite` in the weak operator topology. -/
+/-- The rank-one projections onto the vectors of an orthonormal family {lean}`v` converge to zero
+along {name}`cofinite` in the weak operator topology. -/
 theorem Orthonormal.tendsto_ofCLM_rankOne_self_cofinite
     (hv : Orthonormal 𝕜 v) :
     Tendsto (fun i ↦ ofCLM (rankOne 𝕜 (v i) (v i))) cofinite (𝓝 0) := by
@@ -66,8 +70,8 @@ theorem Orthonormal.tendsto_ofCLM_rankOne_self_cofinite
     simpa only [map_zero] using hv.tendsto_toPointwiseConvergenceCLM_rankOne_self_cofinite
   simpa only [ofCLM_zero] using tendsto_ofCLM_of_tendsto_toPointwiseConvergenceCLM h
 
-/-- The rank-one projections associated to unit vectors `v` do not converge to zero in
-operator norm along a nontrivial filter `l`: each projection has norm one. -/
+/-- The rank-one projections associated to unit vectors {lean}`v` do not converge to zero in
+operator norm along a nontrivial filter {lean}`l`: each projection has norm one. -/
 theorem InnerProductSpace.not_tendsto_rankOne_self_of_norm_eq_one
     {l : Filter ι} [l.NeBot] (hv : ∀ i, ‖v i‖ = 1) :
     ¬ Tendsto (fun i ↦ rankOne 𝕜 (v i) (v i)) l (𝓝 0) := by

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.WeakSpace
 public import Mathlib.Analysis.Convex.Combination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mazur's lemma
@@ -16,24 +19,26 @@ range. Consequently, finite convex combinations from successive tails of a weakl
 sequence approximate the weak limit in the original topology. The coefficients are real and
 nonnegative even for complex spaces.
 
-`exists_sum_smul_mem_of_tendsto_weak` gives a finite combination from any specified tail in
-any neighbourhood of the weak limit; in a seminormed space, take a ball to get norm
-approximation with any positive error tolerance. When the weak limit has a countable
-neighbourhood basis, for instance in a seminormed or other metrizable space,
-`exists_tendsto_sum_smul_of_tendsto_weak` chooses such combinations as a sequence converging
-in the original topology. In both statements, the indices in the `n`th tail are written as
-`n + i`, so no coefficient can involve an earlier term.
+{forward (full := TauCeti.exists_sum_smul_mem_of_tendsto_weak)}`exists_sum_smul_mem_of_tendsto_weak`
+gives a finite combination from any specified tail in any neighbourhood of the weak limit; in a
+seminormed space, take a ball to get norm approximation with any positive error tolerance. When the
+weak limit has a countable neighbourhood basis, for instance in a seminormed or other metrizable
+space,
+{forward (full := TauCeti.exists_tendsto_sum_smul_of_tendsto_weak)}`exists_tendsto_sum_smul_of_tendsto_weak`
+chooses such combinations as a sequence converging in the original topology. In both statements, the
+indices in the $`n`th tail are written as $`n + i`, so no coefficient can involve an earlier term.
 
-`Convex.mem_of_tendsto_weak` deduces that a closed real-convex set contains
+{forward}`Convex.mem_of_tendsto_weak` deduces that a closed real-convex set contains
 weak limits of families in it.
 
 These results require neither completeness nor separability. They use Mathlib's
-`Convex.toWeakSpace_closure` to pass from weak convergence to approximation in the original
-topology, and `convexHull_range_eq_exists_affineCombination` to extract the finite coefficients.
+{name}`Convex.toWeakSpace_closure` to pass from weak convergence to approximation in the original
+topology, and {name}`convexHull_range_eq_exists_affineCombination` to extract the finite
+coefficients.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.5 (Mazur's theorem).
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.5 (Mazur's theorem).
 -/
 
 public section
@@ -72,7 +77,7 @@ theorem _root_.Convex.mem_of_tendsto_weak {ι : Type*} {s : Set E}
   closure_minimal (convexHull_min (range_subset_iff.mpr hu) hs) hsc
     (mem_closure_convexHull_range_of_tendsto_weak hlim)
 
-/-- **Mazur's lemma**, with explicit finite coefficients: every tail of a weakly convergent
+/-- *Mazur's lemma*, with explicit finite coefficients: every tail of a weakly convergent
 sequence admits a real convex combination in any given neighbourhood of its weak limit. -/
 theorem exists_sum_smul_mem_of_tendsto_weak {u : ℕ → E} {x : E}
     (hu : Tendsto (fun n ↦ toWeakSpace 𝕜 E (u n)) atTop (𝓝 (toWeakSpace 𝕜 E x)))
@@ -90,9 +95,9 @@ theorem exists_sum_smul_mem_of_tendsto_weak {u : ℕ → E} {x : E}
   refine ⟨s, w, hw, hsum, ?_⟩
   rwa [Finset.affineCombination_eq_linear_combination _ _ _ hsum] at hyU
 
-/-- **Mazur's lemma**, in sequential form: if the weak limit has a countable neighbourhood
+/-- *Mazur's lemma*, in sequential form: if the weak limit has a countable neighbourhood
 basis (for instance in a seminormed space), choose a finite real convex combination from the
-`n`th tail for every `n`, so that the combinations converge to the weak limit in the original
+$`n`th tail for every $`n`, so that the combinations converge to the weak limit in the original
 topology. -/
 theorem exists_tendsto_sum_smul_of_tendsto_weak {u : ℕ → E} {x : E}
     [IsCountablyGenerated (𝓝 x)]

@@ -19,56 +19,64 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Continuous
 import TauCeti.Analysis.Matrix.Eigenvalues.Smooth
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ky Fan sums of Hermitian matrices are differentiable at a spectral gap
 
-Let `M` be a family of Hermitian matrices over `RCLike 𝕜`, parametrized by a real normed space
-`E`, whose entries are differentiable at `x₀`. Write `λ₀ ≥ λ₁ ≥ ⋯` for the ordered eigenvalues
-`Matrix.IsHermitian.eigenvalues₀`. If the `k` largest eigenvalues of `M x₀` are separated from the
-others, `λⱼ < λᵢ` for `i < k ≤ j`, then the Ky Fan sum `x ↦ λ₀(M x) + ⋯ + λₖ₋₁(M x)` is
-differentiable at `x₀`, with derivative
+Let $`M` be a family of Hermitian matrices over {forward_lean}`RCLike 𝕜`, parametrized by a real
+normed space $`E`, whose entries are differentiable at $`x_0`. Write
+$`\lambda_0 \ge \lambda_1 \ge \cdots` for the ordered eigenvalues
+{name}`Matrix.IsHermitian.eigenvalues₀`. If the $`k` largest eigenvalues of $`M x_0` are separated
+from the others, $`\lambda_j < \lambda_i` for $`i < k \le j`, then the Ky Fan sum
+$`x \mapsto \lambda_0(M x) + \cdots + \lambda_{k-1}(M x)` is differentiable at $`x_0`, with
+derivative
 
-`v ↦ ∑_{j < k} Re ⟪uⱼ, (DM (x₀) v) uⱼ⟫`
+$`v \mapsto \sum_{j < k} \operatorname{Re} \langle u_j, (DM(x_0)(v)) u_j \rangle`
 
-for every orthonormal eigenbasis `(uⱼ)` of `M x₀` ordered as its eigenvalues
-(`Matrix.hasFDerivAt_prefixSum_eigenvalues₀`). The derivative is the trace of `DM (x₀) v` against
-the spectral projection of `M x₀` onto its `k` leading eigenvectors (Lewis 1996, Theorem 2.1). For
-`k = 1` it is Hadamard's first variation formula for a simple top eigenvalue
-(`Matrix.hasFDerivAt_eigenvalues₀`), but the leading eigenvalues may now be repeated among
-themselves. Without a gap the Ky Fan sum need not be differentiable: for `M t = diagonal ![t, -t]`
-the top eigenvalue is `|t|`.
+for every orthonormal eigenbasis $`(u_j)` of $`M x_0` ordered as its eigenvalues
+({forward}`Matrix.hasFDerivAt_prefixSum_eigenvalues₀`). The derivative is the trace of $`DM(x_0)(v)`
+against the spectral projection of $`M x_0` onto its $`k` leading eigenvectors (Lewis 1996, Theorem
+2.1). For $`k = 1` it is Hadamard's first variation formula for a simple top eigenvalue
+({name}`Matrix.hasFDerivAt_eigenvalues₀`), but the leading eigenvalues may now be repeated among
+themselves. Without a gap the Ky Fan sum need not be differentiable: for
+$`M(t) = \operatorname{diagonal}(t, -t)` the top eigenvalue is $`|t|`.
 
 The proof applies the quadratic expansion of Ky Fan sums at a spectral gap
-(`LinearMap.IsSymmetric.abs_prefixSum_eigenvalues_sub_le`) to the Euclidean operators of `M x` and
-`M x₀`. The operator norm of `M x - M x₀` is bounded by a multiple of the sum of the absolute
-values of its entries (`Matrix.norm_toEuclideanLin_le_of_entry_le_square`), which is
-`O(‖x - x₀‖)`, so the remainder is `O(‖x - x₀‖²)`.
+({name}`LinearMap.IsSymmetric.abs_prefixSum_eigenvalues_sub_le`) to the Euclidean operators of
+$`M x` and $`M x_0`. The operator norm of $`M x - M x_0` is bounded by a multiple of the sum of the
+absolute values of its entries ({name}`Matrix.norm_toEuclideanLin_le_of_entry_le_square`), which is
+$`O(\|x - x_0\|)`, so the remainder is $`O(\|x - x_0\|^2)`.
 
-On the real vector space `selfAdjoint.submodule ℝ (Matrix n n 𝕜)` of Hermitian matrices, normed by
-the Frobenius norm, Ky Fan sums are convex (`Matrix.convexOn_prefixSum_eigenvalues₀`), by the
-operator form `LinearMap.IsSymmetric.prefixSum_eigenvalues_smul_add_smul_le`. A spectral gap
-persists nearby (`Matrix.eventually_eigenvalues₀_lt`), so a Ky Fan sum is differentiable near a
+On the real vector space {forward_lean}`selfAdjoint.submodule ℝ (Matrix n n 𝕜)` of Hermitian
+matrices, normed by the Frobenius norm, Ky Fan sums are convex
+({forward}`Matrix.convexOn_prefixSum_eigenvalues₀`), by the operator form
+{name}`LinearMap.IsSymmetric.prefixSum_eigenvalues_smul_add_smul_le`. A spectral gap persists
+nearby ({name}`Matrix.eventually_eigenvalues₀_lt`), so a Ky Fan sum is differentiable near a
 spectral gap, and its derivative, being that of a convex function, is continuous there
-(`Matrix.continuousAt_fderiv_prefixSum_eigenvalues₀`, from `ConvexOn.continuousAt_fderiv`).
+({forward}`Matrix.continuousAt_fderiv_prefixSum_eigenvalues₀`, from
+{name}`ConvexOn.continuousAt_fderiv`).
 
 ## Main results
 
-* `Matrix.hasFDerivAt_prefixSum_eigenvalues₀`: the derivative of a Ky Fan sum at a spectral gap.
-* `Matrix.fderiv_prefixSum_eigenvalues₀_apply`: its value in a direction `v`.
-* `Matrix.convexOn_prefixSum_eigenvalues₀`: Ky Fan sums are convex on Hermitian matrices.
-* `Matrix.differentiableAt_prefixSum_eigenvalues₀`,
-  `Matrix.fderiv_prefixSum_eigenvalues₀_selfAdjoint_apply`: differentiability and derivative of a
-  Ky Fan sum at a spectral gap, on Hermitian matrices.
-* `Matrix.continuousAt_fderiv_prefixSum_eigenvalues₀`: the derivative of a Ky Fan sum is
+* {forward}`Matrix.hasFDerivAt_prefixSum_eigenvalues₀`: the derivative of a Ky Fan sum at a spectral
+  gap.
+* {forward}`Matrix.fderiv_prefixSum_eigenvalues₀_apply`: its value in a direction $`v`.
+* {forward}`Matrix.convexOn_prefixSum_eigenvalues₀`: Ky Fan sums are convex on Hermitian matrices.
+* {forward}`Matrix.differentiableAt_prefixSum_eigenvalues₀`,
+  {forward}`Matrix.fderiv_prefixSum_eigenvalues₀_selfAdjoint_apply`: differentiability and
+  derivative of a Ky Fan sum at a spectral gap, on Hermitian matrices.
+* {forward}`Matrix.continuousAt_fderiv_prefixSum_eigenvalues₀`: the derivative of a Ky Fan sum is
   continuous at a spectral gap.
 
 ## References
 
-* A. S. Lewis, *Derivatives of spectral functions*, Math. Oper. Res. **21** (1996), 576–588,
+* A. S. Lewis, _Derivatives of spectral functions_, Math. Oper. Res. *21* (1996), 576–588,
   Theorem 2.1.
-* K. Fan, *On a theorem of Weyl concerning eigenvalues of linear transformations I*, Proc. Natl.
-  Acad. Sci. USA **35** (1949), 652–655, for the convexity of Ky Fan sums.
+* K. Fan, _On a theorem of Weyl concerning eigenvalues of linear transformations I_, Proc. Natl.
+  Acad. Sci. USA *35* (1949), 652–655, for the convexity of Ky Fan sums.
 -/
 
 public section
@@ -82,9 +90,9 @@ namespace Matrix
 variable {𝕜 n E : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
   [NormedAddCommGroup E] [NormedSpace ℝ E] {M : E → Matrix n n 𝕜} {x₀ : E}
 
-/-- The quadratic expansion of a Ky Fan sum at a spectral gap, for Hermitian matrices `A` and `B`:
-the remainder is at most `k (card n)² / δ` times the square of the sum of the absolute values of the
-entries of `B - A`. -/
+/-- The quadratic expansion of a Ky Fan sum at a spectral gap, for Hermitian matrices {lean}`A` and
+{lean}`B`: the remainder is at most $`k (\operatorname{card} n)^2 / \delta` times the square of the
+sum of the absolute values of the entries of $`B - A`. -/
 private theorem abs_prefixSum_eigenvalues₀_sub_le {A B : Matrix n n 𝕜} (hA : A.IsHermitian)
     (hB : B.IsHermitian) {k : ℕ} (hkn : k ≤ Fintype.card n) {δ : ℝ} (hδ : 0 < δ)
     (hgap : ∀ i j : Fin (Fintype.card n), i.val < k → k ≤ j.val →
@@ -133,13 +141,15 @@ private theorem abs_prefixSum_eigenvalues₀_sub_le {A B : Matrix n n 𝕜} (hA 
   rw [mul_pow]
   ring
 
-/-- **Ky Fan sums of Hermitian matrices are differentiable at a spectral gap.** Let `M` be a family
-of Hermitian matrices over a real normed space whose entries are differentiable at `x₀`, and
-suppose the ordered eigenvalues of `M x₀` satisfy `λⱼ < λᵢ` whenever `i < k ≤ j`. For an
-orthonormal eigenbasis `(uⱼ)` of `M x₀` ordered as its eigenvalues, the sum
-`x ↦ λ₀(M x) + ⋯ + λₖ₋₁(M x)` of the `k` largest eigenvalues has derivative
-`v ↦ ∑_{j < k} Re ⟪uⱼ, (DM (x₀) v) uⱼ⟫` at `x₀`, written in coordinates as
-`Re ∑_{j < k} ∑ a b, conj (uⱼ a) * uⱼ b * DM_{ab} (x₀) v`. -/
+/-- *Ky Fan sums of Hermitian matrices are differentiable at a spectral gap.* Let {lean}`M` be a
+family of Hermitian matrices over a real normed space whose entries are differentiable at
+{lean}`x₀`, and suppose the ordered eigenvalues of {lean}`M x₀` satisfy $`\lambda_j < \lambda_i`
+whenever $`i < k \le j`. For an orthonormal eigenbasis $`(u_j)` of {lean}`M x₀` ordered as its
+eigenvalues, the sum $`x \mapsto \lambda_0(M x) + \cdots + \lambda_{k-1}(M x)` of the {lean}`k`
+largest eigenvalues has derivative
+$`v \mapsto \sum_{j < k} \operatorname{Re} \langle u_j, (DM(x_0)(v)) u_j \rangle` at {lean}`x₀`,
+written in coordinates as
+$`\operatorname{Re} \sum_{j < k} \sum_{a, b} \overline{u_j(a)} \, u_j(b) \, DM_{ab}(x_0)(v)`. -/
 theorem hasFDerivAt_prefixSum_eigenvalues₀ (hM : ∀ x, (M x).IsHermitian)
     (hMd : ∀ a b, DifferentiableAt ℝ (fun x ↦ M x a b) x₀) {k : ℕ}
     (hkn : k ≤ Fintype.card n)
@@ -183,9 +193,9 @@ theorem hasFDerivAt_prefixSum_eigenvalues₀ (hM : ∀ x, (M x).IsHermitian)
   rw [add_zero] at hsum
   exact hsum.congr_of_eventuallyEq (Eventually.of_forall fun x ↦ (add_sub_cancel _ _).symm)
 
-/-- The derivative of a Ky Fan sum at a spectral gap in the direction `v` is
-`∑_{j < k} Re ⟪uⱼ, (DM (x₀) v) uⱼ⟫` for any orthonormal eigenbasis `(uⱼ)` of `M x₀` ordered as its
-eigenvalues. -/
+/-- The derivative of a Ky Fan sum at a spectral gap in the direction {lean}`v` is
+$`\sum_{j < k} \operatorname{Re} \langle u_j, (DM(x_0)(v)) u_j \rangle` for any orthonormal
+eigenbasis $`(u_j)` of {lean}`M x₀` ordered as its eigenvalues. -/
 theorem fderiv_prefixSum_eigenvalues₀_apply (hM : ∀ x, (M x).IsHermitian)
     (hMd : ∀ a b, DifferentiableAt ℝ (fun x ↦ M x a b) x₀) {k : ℕ}
     (hkn : k ≤ Fintype.card n)
@@ -204,8 +214,8 @@ section SelfAdjoint
 
 open scoped Matrix.Norms.Frobenius
 
-/-- **Ky Fan sums are convex** on the real vector space of Hermitian matrices: the sum of the `k`
-largest eigenvalues is a convex function of the matrix. -/
+/-- *Ky Fan sums are convex* on the real vector space of Hermitian matrices: the sum of the
+{lean}`k` largest eigenvalues is a convex function of the matrix. -/
 theorem convexOn_prefixSum_eigenvalues₀ (k : ℕ) :
     ConvexOn ℝ Set.univ (fun A : selfAdjoint.submodule ℝ (Matrix n n 𝕜) ↦
       prefixSum k A.property.isHermitian.eigenvalues₀) := by
@@ -213,8 +223,8 @@ theorem convexOn_prefixSum_eigenvalues₀ (k : ℕ) :
   simp only [smul_eq_mul, eigenvalues₀_smul_add_smul]
   exact LinearMap.IsSymmetric.prefixSum_eigenvalues_smul_add_smul_le _ _ _ ha hb k
 
-/-- A Ky Fan sum is differentiable at a Hermitian matrix with a spectral gap after its `k` largest
-eigenvalues, on the real vector space of Hermitian matrices. -/
+/-- A Ky Fan sum is differentiable at a Hermitian matrix with a spectral gap after its {lean}`k`
+largest eigenvalues, on the real vector space of Hermitian matrices. -/
 theorem differentiableAt_prefixSum_eigenvalues₀ {A : selfAdjoint.submodule ℝ (Matrix n n 𝕜)}
     {k : ℕ} (hkn : k ≤ Fintype.card n)
     (hgap : ∀ i j : Fin (Fintype.card n), i.val < k → k ≤ j.val →
@@ -228,9 +238,10 @@ theorem differentiableAt_prefixSum_eigenvalues₀ {A : selfAdjoint.submodule ℝ
     (fun a b ↦ (hasFDerivAt_selfAdjoint_apply a b A).differentiableAt) hkn hgap u
     hu).differentiableAt
 
-/-- The derivative of a Ky Fan sum at a Hermitian matrix `A` with a spectral gap after its `k`
-largest eigenvalues, in the direction `H`, is `∑_{j < k} Re ⟪uⱼ, H uⱼ⟫` for any orthonormal
-eigenbasis `(uⱼ)` of `A` ordered as its eigenvalues. -/
+/-- The derivative of a Ky Fan sum at a Hermitian matrix {lean}`A` with a spectral gap after its
+{lean}`k` largest eigenvalues, in the direction {lean}`H`, is
+$`\sum_{j < k} \operatorname{Re} \langle u_j, H u_j \rangle` for any orthonormal eigenbasis $`(u_j)`
+of {lean}`A` ordered as its eigenvalues. -/
 theorem fderiv_prefixSum_eigenvalues₀_selfAdjoint_apply
     {A : selfAdjoint.submodule ℝ (Matrix n n 𝕜)} {k : ℕ} (hkn : k ≤ Fintype.card n)
     (hgap : ∀ i j : Fin (Fintype.card n), i.val < k → k ≤ j.val →
@@ -249,10 +260,10 @@ theorem fderiv_prefixSum_eigenvalues₀_selfAdjoint_apply
     (fun B ↦ B.property.isHermitian)
     (fun a b ↦ (hasFDerivAt_selfAdjoint_apply a b A).differentiableAt) hkn hgap u hu H
 
-/-- **The derivative of a Ky Fan sum is continuous at a spectral gap.** At a Hermitian matrix with
-a spectral gap after its `k` largest eigenvalues, the derivative of the Ky Fan sum is continuous:
-the gap persists nearby, where the convex Ky Fan sum is differentiable, so
-`ConvexOn.continuousAt_fderiv` applies. -/
+/-- *The derivative of a Ky Fan sum is continuous at a spectral gap.* At a Hermitian matrix with a
+spectral gap after its {lean}`k` largest eigenvalues, the derivative of the Ky Fan sum is
+continuous: the gap persists nearby, where the convex Ky Fan sum is differentiable, so
+{name}`ConvexOn.continuousAt_fderiv` applies. -/
 theorem continuousAt_fderiv_prefixSum_eigenvalues₀
     {A : selfAdjoint.submodule ℝ (Matrix n n 𝕜)} {k : ℕ} (hkn : k ≤ Fintype.card n)
     (hgap : ∀ i j : Fin (Fintype.card n), i.val < k → k ≤ j.val →

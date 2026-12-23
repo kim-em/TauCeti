@@ -9,27 +9,32 @@ public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The defect operators of a rectangular matrix
 
-For a rectangular matrix `T : Matrix m n 𝕜` over `ℝ` or `ℂ`, the positive square roots
-`D_T = (1 - Tᴴ * T) ^ (1/2)` and `D_{Tᴴ} = (1 - T * Tᴴ) ^ (1/2)` are its two defect operators.
-They exist together, since `Tᴴ * T ≤ 1` exactly when `T * Tᴴ ≤ 1`
-(`Matrix.conjTranspose_mul_self_le_one_iff`), and `T` intertwines them:
+For a rectangular matrix $`T \in \operatorname{Matrix}(m, n, \Bbbk)` over $`\mathbb{R}` or
+$`\mathbb{C}`, the positive square roots $`D_T = (1 - T^{\mathsf{H}} T)^{1/2}` and
+$`D_{T^{\mathsf{H}}} = (1 - T T^{\mathsf{H}})^{1/2}` are its two defect operators. They exist
+together, since $`T^{\mathsf{H}} T \le 1` exactly when $`T T^{\mathsf{H}} \le 1`
+({name}`Matrix.conjTranspose_mul_self_le_one_iff`), and $`T` intertwines them:
 
-`T * D_T = D_{Tᴴ} * T`.
+$`T D_T = D_{T^{\mathsf{H}}} T`.
 
 The two defect operators complete a contraction to the unitary block matrix
-`[[T, D_{Tᴴ}], [D_T, -Tᴴ]]` on the direct sum, Halmos's unitary dilation, and the intertwining
-identity is what makes this block matrix unitary. It follows from the identity
-`T * (1 - Tᴴ * T) = (1 - T * Tᴴ) * T`, since a matrix intertwining two Hermitian matrices also
-intertwines every function of them (`Matrix.IsHermitian.cfc_mul_eq_mul_cfc`).
+$`\begin{pmatrix} T & D_{T^{\mathsf{H}}} \\ D_T & -T^{\mathsf{H}} \end{pmatrix}` on the direct sum,
+Halmos's unitary dilation, and the intertwining identity is what makes this block matrix unitary. It
+follows from the identity $`T (1 - T^{\mathsf{H}} T) = (1 - T T^{\mathsf{H}}) T`, since a matrix
+intertwining two Hermitian matrices also intertwines every function of them
+({name}`Matrix.IsHermitian.cfc_mul_eq_mul_cfc`).
 
 ## Main results
 
-* `Matrix.mul_sqrt_one_sub_conjTranspose_mul_self`: `T * D_T = D_{Tᴴ} * T`. The identity needs no
-  norm bound on `T`: when `T` is not a contraction, both square roots are zero.
+* {forward}`Matrix.mul_sqrt_one_sub_conjTranspose_mul_self`: $`T D_T = D_{T^{\mathsf{H}}} T`. The
+  identity needs no norm bound on $`T`: when $`T` is not a contraction, both square roots are zero.
 
 ## References
 
@@ -46,9 +51,9 @@ namespace Matrix
 
 variable {m n 𝕜 : Type*} [RCLike 𝕜] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 
-/-- **A matrix intertwines its two defect operators**:
-`T * (1 - Tᴴ * T) ^ (1/2) = (1 - T * Tᴴ) ^ (1/2) * T`. No norm bound on `T` is needed, since both
-square roots vanish when `T` is not a contraction. -/
+/-- *A matrix intertwines its two defect operators*:
+{lean}`T * (1 - Tᴴ * T) ^ (1/2) = (1 - T * Tᴴ) ^ (1/2) * T`. No norm bound on {lean}`T` is needed,
+since both square roots vanish when {lean}`T` is not a contraction. -/
 theorem mul_sqrt_one_sub_conjTranspose_mul_self (T : Matrix m n 𝕜) :
     T * CFC.sqrt (1 - Tᴴ * T) = CFC.sqrt (1 - T * Tᴴ) * T := by
   by_cases hT : Tᴴ * T ≤ 1

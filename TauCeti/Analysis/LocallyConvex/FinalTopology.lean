@@ -10,42 +10,48 @@ public import Mathlib.Analysis.LocallyConvex.Barrelled
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Final locally convex topologies
 
 Given linear maps from a family of topological real vector spaces into a real vector space,
-`finalLocallyConvexTopology` is the finest locally convex real vector topology making them
-continuous. The source topologies need not themselves be vector topologies. No separation or
-injectivity assumption is imposed; in particular, this construction does not assert Hausdorffness.
+{forward (full := TauCeti.finalLocallyConvexTopology)}`finalLocallyConvexTopology` is the finest
+locally convex real vector topology making them continuous. The source topologies need not
+themselves be vector topologies. No separation or injectivity assumption is imposed; in particular,
+this construction does not assert Hausdorffness.
 
 A linear map out of this topology into a locally convex space is continuous exactly when its
 composites with the generating maps are continuous. When the source spaces are topological additive
 groups, a seminorm on the target is continuous for the final locally convex topology if and only if
 its composites with all generating maps are continuous
-(`TauCeti.FinalLocallyConvexTopology.continuous_seminorm_iff`). Hence, when the source spaces are
-barrelled, so is the final locally convex topology
-(`TauCeti.FinalLocallyConvexTopology.barrelledSpace`): a lower semicontinuous seminorm on `F`
-restricts along each generating map to a lower semicontinuous, hence continuous, seminorm.
+({forward}`TauCeti.FinalLocallyConvexTopology.continuous_seminorm_iff`). Hence, when the source
+spaces are barrelled, so is the final locally convex topology
+({forward}`TauCeti.FinalLocallyConvexTopology.barrelledSpace`): a lower semicontinuous seminorm on
+$`F` restricts along each generating map to a lower semicontinuous, hence continuous, seminorm.
 
-When a scalar action `R` on `F` is distributive and commutes with real scalars, each generator is
-`R`-equivariant, and constant `R`-scalar multiplication is continuous on each source, constant
-`R`-scalar multiplication is also continuous on the target
-(`TauCeti.FinalLocallyConvexTopology.continuousConstSMul`); for `ℝ` or `ℂ` (`RCLike R`),
-`RCLike.continuousSMul_of_continuousConstSMul` upgrades this to joint continuity of scalar
-multiplication (`TauCeti.FinalLocallyConvexTopology.continuousSMul`). More precisely, over
-`ℝ` or `ℂ` scalar multiplication is jointly continuous exactly when multiplication by `RCLike.I`
-composed with each generating map is continuous
-(`TauCeti.FinalLocallyConvexTopology.continuousSMul_rclike_iff`).
+When a scalar action $`R` on $`F` is distributive and commutes with real scalars, each generator is
+$`R`-equivariant, and constant $`R`-scalar multiplication is continuous on each source, constant
+$`R`-scalar multiplication is also continuous on the target
+({forward}`TauCeti.FinalLocallyConvexTopology.continuousConstSMul`); for $`\mathbb{R}` or
+$`\mathbb{C}` ({forward_lean}`RCLike R`), {name}`RCLike.continuousSMul_of_continuousConstSMul`
+upgrades this to joint continuity of scalar multiplication
+({forward}`TauCeti.FinalLocallyConvexTopology.continuousSMul`). More precisely, over $`\mathbb{R}`
+or $`\mathbb{C}` scalar multiplication is jointly continuous exactly when multiplication by
+{name}`RCLike.I` composed with each generating map is continuous
+({forward}`TauCeti.FinalLocallyConvexTopology.continuousSMul_rclike_iff`).
 
 The comparison criterion permits replacing the generating family by another family through finite
 sums of continuous factorizations. This allows partition-of-unity decompositions when comparing
 chart-generated test-section topologies with fixed-support inductive limits.
 
 The construction and universal-property proof generalize Mathlib's
-`TestFunction.topologicalSpace` and `TestFunction.continuous_iff_continuous_comp` from a particular
-family of fixed-support inclusions to an arbitrary family of linear maps. They use the same
-infimum of locally convex vector topologies, not the final topology of topological spaces.
+{name (scope := "Mathlib.Analysis.Distribution.TestFunction")}`TestFunction.topologicalSpace` and
+{name (scope := "Mathlib.Analysis.Distribution.TestFunction")}`TestFunction.continuous_iff_continuous_comp`
+from a particular family of fixed-support inclusions to an arbitrary family of linear maps. They use
+the same infimum of locally convex vector topologies, not the final topology of topological spaces.
 -/
 
 public section
@@ -60,7 +66,7 @@ variable {ι : Type*} {E : ι → Type*} {F : Type*}
   [∀ i, AddCommGroup (E i)] [∀ i, Module ℝ (E i)] [∀ i, TopologicalSpace (E i)]
   [AddCommGroup F] [Module ℝ F]
 
-/-- The finest locally convex real vector topology making all the linear maps `f i` continuous.
+/-- The finest locally convex real vector topology making all the linear maps $`f(i)` continuous.
 This need not be the final topology in the category of topological spaces. -/
 @[instance_reducible]
 def finalLocallyConvexTopology (f : ∀ i, E i →ₗ[ℝ] F) : TopologicalSpace F :=
@@ -103,9 +109,9 @@ theorem le_iff (t : TopologicalSpace F) [@IsTopologicalAddGroup F t _]
     exact sInf_le ⟨iSup_le fun i ↦ continuous_iff_coinduced_le.1 (h i),
       inferInstance, inferInstance, inferInstance⟩
 
-/-- When the source spaces are topological additive groups, a `𝕜`-seminorm on `F` (for a
-seminormed ring `𝕜` compatible with `ℝ`) is continuous for the final locally convex topology if
-and only if its composites with all generating maps are continuous. -/
+/-- When the source spaces are topological additive groups, a {lean}`𝕜`-seminorm on {lean}`F` (for a
+seminormed ring {lean}`𝕜` compatible with $`\mathbb{R}`) is continuous for the final locally convex
+topology if and only if its composites with all generating maps are continuous. -/
 theorem continuous_seminorm_iff {𝕜 : Type*} [SeminormedRing 𝕜] [SMul ℝ 𝕜] [NormSMulClass ℝ 𝕜]
     [NormOneClass 𝕜] [Module 𝕜 F] [IsScalarTower ℝ 𝕜 F] [∀ i, IsTopologicalAddGroup (E i)]
     (q : Seminorm 𝕜 F) :
@@ -125,9 +131,9 @@ theorem continuous_seminorm_iff {𝕜 : Type*} [SeminormedRing 𝕜] [SMul ℝ �
   exact @Continuous.comp F F ℝ (finalLocallyConvexTopology f) t inferInstance id (p ())
     (hp.continuous_seminorm ()) (@continuous_id_of_le F (finalLocallyConvexTopology f) t hle)
 
-/-- **Final locally convex topologies of barrelled spaces are barrelled.** If every source space
-is a barrelled real topological additive group, then the final locally convex topology is
-barrelled, over every seminormed ring `𝕜` compatible with `ℝ`. For instance, the final locally
+/-- *Final locally convex topologies of barrelled spaces are barrelled.* If every source space is a
+barrelled real topological additive group, then the final locally convex topology is barrelled, over
+every seminormed ring {lean}`𝕜` compatible with $`\mathbb{R}`. For instance, the final locally
 convex topology of a family of Fréchet spaces is barrelled, so the Banach–Steinhaus theorem applies
 to continuous linear maps out of it. -/
 theorem barrelledSpace {𝕜 : Type*} [SeminormedRing 𝕜] [SMul ℝ 𝕜] [NormSMulClass ℝ 𝕜]
@@ -176,10 +182,11 @@ theorem lift_apply (g : F →ₗ[𝕜] G) (hg : ∀ i, Continuous (g ∘ f i)) (
 
 end UniversalProperty
 
-/-- Over `ℝ` or `ℂ`, scalar multiplication on `F` is jointly continuous for the final locally
-convex topology if and only if multiplying each generating map by `RCLike.I` is continuous into
-that topology. For `𝕜`-linear maps from topological `𝕜`-modules, this follows from
-`(continuous f i).comp (continuous_const_smul _)`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, scalar multiplication on {lean}`F` is jointly continuous
+for the final locally convex topology if and only if multiplying each generating map by
+{name}`RCLike.I` is continuous into that topology. For {lean}`𝕜`-linear maps from topological
+{lean}`𝕜`-modules, this follows from composing {name}`TauCeti.FinalLocallyConvexTopology.continuous`
+for {lean}`f` and $`i` with {name}`continuous_const_smul` (via {name}`Continuous.comp`). -/
 theorem continuousSMul_rclike_iff {𝕜 : Type*} [RCLike 𝕜] [Module 𝕜 F] [IsScalarTower ℝ 𝕜 F] :
     @ContinuousSMul 𝕜 F _ _ (finalLocallyConvexTopology f) ↔
       ∀ i, @Continuous (E i) F inferInstance (finalLocallyConvexTopology f)
@@ -245,9 +252,10 @@ theorem eq_of_rightInverse [t : TopologicalSpace F] [IsTopologicalAddGroup F]
 
 section SMul
 
-/-- Constant scalar multiplication by `R` is continuous for the final locally convex topology when
-the `R`-action on `F` is distributive and commutes with real scalars, every generator is
-`R`-equivariant, and each source has continuous constant `R`-scalar multiplication. -/
+/-- Constant scalar multiplication by {lean}`R` is continuous for the final locally convex topology
+when the {lean}`R`-action on {lean}`F` is distributive and commutes with real scalars, every
+generator is {lean}`R`-equivariant, and each source has continuous constant {lean}`R`-scalar
+multiplication. -/
 theorem continuousConstSMul {R : Type*} [DistribSMul R F] [SMulCommClass ℝ R F]
     [∀ i, SMul R (E i)] [∀ i, ContinuousConstSMul R (E i)]
     (hf : ∀ i (c : R) x, f i (c • x) = c • f i x) :
@@ -257,9 +265,9 @@ theorem continuousConstSMul {R : Type*} [DistribSMul R F] [SMulCommClass ℝ R F
   exact ⟨fun c ↦ (continuous_iff_continuous_comp f (DistribSMul.toLinearMap ℝ F c)).2 fun i ↦
     ((continuous f i).comp (continuous_const_smul c)).congr fun x ↦ hf i c x⟩
 
-/-- Joint scalar multiplication over `ℝ` or `ℂ` is continuous for the final locally convex
-topology when every generator is `R`-equivariant and each source has continuous constant `R`-scalar
-multiplication. -/
+/-- Joint scalar multiplication over $`\mathbb{R}` or $`\mathbb{C}` is continuous for the final
+locally convex topology when every generator is {lean}`R`-equivariant and each source has continuous
+constant {lean}`R`-scalar multiplication. -/
 theorem continuousSMul {R : Type*} [RCLike R] [Module R F] [IsScalarTower ℝ R F]
     [∀ i, SMul R (E i)] [∀ i, ContinuousConstSMul R (E i)]
     (hf : ∀ i (c : R) x, f i (c • x) = c • f i x) :

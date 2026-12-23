@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Analysis.LaplaceTransform.Basic
 import TauCeti.Analysis.Fourier.LpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parseval's formula for the Laplace transform
 
-On a vertical line `Re s = x` the Laplace transform `F` of `f` is the Fourier transform of
-`t ↦ e^{-xt} f(t)`. If this function is integrable and square integrable, Plancherel's theorem gives
+On a vertical line $`\operatorname{Re} s = x` the Laplace transform $`F` of $`f` is the Fourier
+transform of $`t \mapsto e^{-xt} f(t)`. If this function is integrable and square integrable,
+Plancherel's theorem gives
 
-`∫ e^{-2xt} ‖f(t)‖² dt = ∫ ‖F(x + 2πiξ)‖² dξ`.
+$`\int e^{-2xt} \|f(t)\|^2 \, dt = \int \|F(x + 2\pi i\xi)\|^2 \, d\xi`.
 
 The formula holds for functions with values in a complex Hilbert space, and for the integral over
-any set of times: `(0, ∞)` gives the one-sided transform and `ℝ` the two-sided one.
+any set of times: $`(0, \infty)` gives the one-sided transform and $`\mathbb{R}` the two-sided one.
 
-For the one-sided transform it is enough that `e^{-2x₂t} ‖f(t)‖²` is integrable on `(0, ∞)` for some
-`x₂ < x`: by the Cauchy–Schwarz inequality the transform then converges absolutely on
-`Re s > x₂`.
+For the one-sided transform it is enough that $`e^{-2x_2 t} \|f(t)\|^2` is integrable on
+$`(0, \infty)` for some $`x_2 < x`: by the Cauchy–Schwarz inequality the transform then converges
+absolutely on $`\operatorname{Re} s > x_2`.
 
 ## Main results
 
-* `TauCeti.integrableOn_cexp_neg_mul_smul_of_integrableOn_sq`: absolute convergence of the
-  one-sided transform on `Re s > x₂`.
-* `TauCeti.integrable_norm_sq_and_integral_eq_of_hasLaplace`: Parseval's formula on a line of
-  absolute convergence, over any set of times.
-* `TauCeti.integral_norm_sq_laplace`: the one-sided Parseval formula for `x > x₂`.
+* {forward}`TauCeti.integrableOn_cexp_neg_mul_smul_of_integrableOn_sq`: absolute convergence of the
+  one-sided transform on $`\operatorname{Re} s > x_2`.
+* {forward}`TauCeti.integrable_norm_sq_and_integral_eq_of_hasLaplace`: Parseval's formula on a line
+  of absolute convergence, over any set of times.
+* {forward}`TauCeti.integral_norm_sq_laplace`: the one-sided Parseval formula for $`x > x_2`.
 
 ## References
 
-* G. Doetsch, *Introduction to the Theory and Application of the Laplace Transformation*, Springer
+* G. Doetsch, _Introduction to the Theory and Application of the Laplace Transformation_, Springer
   (1974), Theorem 31.7, pp. 210–211 (the two-sided formula), and Theorem 31.8, p. 212 (the
-  one-sided formula), in the variable `y = 2πξ`.
-* Adapted from B. Braams, `lean-SFIT` (<https://github.com/bjbraams/lean-SFIT>), file
-  `SFIT/Laplace/TwoSidedFourier.lean`.
+  one-sided formula), in the variable $`y = 2\pi\xi`.
+* Adapted from B. Braams, [lean-SFIT](https://github.com/bjbraams/lean-SFIT)
+  ({url}`https://github.com/bjbraams/lean-SFIT`), file SFIT/Laplace/TwoSidedFourier.lean.
 -/
 
 public section
@@ -47,7 +51,7 @@ open scoped FourierTransform Real
 
 namespace TauCeti
 
-/-- `‖e^{-st} v‖² = e^{-2 (Re s) t} ‖v‖²`. -/
+/-- $`\|e^{-st} v\|^2 = e^{-2 (\operatorname{Re} s) t} \|v\|^2`. -/
 private theorem norm_cexp_neg_mul_smul_sq {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
     (s : ℂ) (t : ℝ) (v : E) :
     ‖cexp (-s * t) • v‖ ^ 2 = Real.exp (-2 * s.re * t) * ‖v‖ ^ 2 := by
@@ -56,9 +60,9 @@ private theorem norm_cexp_neg_mul_smul_sq {E : Type*} [SeminormedAddCommGroup E]
   simp
   ring
 
-/-- **Absolute convergence from a square-integrable weight.** If `f` is a.e. strongly measurable
-on `(0, ∞)` and `e^{-2x₂t} ‖f(t)‖²` is integrable there, then the Laplace integral of `f` converges
-absolutely at every `s` with `Re s > x₂`. -/
+/-- *Absolute convergence from a square-integrable weight.* If {lean}`f` is a.e. strongly measurable
+on $`(0, \infty)` and $`e^{-2x_2 t} \|f(t)\|^2` is integrable there, then the Laplace integral of
+{lean}`f` converges absolutely at every {lean}`s` with $`\operatorname{Re} s > x_2`. -/
 theorem integrableOn_cexp_neg_mul_smul_of_integrableOn_sq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℝ → E} {x₂ : ℝ} {s : ℂ}
     (hm : AEStronglyMeasurable f (volume.restrict (Ioi 0)))
@@ -85,11 +89,11 @@ theorem integrableOn_cexp_neg_mul_smul_of_integrableOn_sq {E : Type*} [NormedAdd
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {f : ℝ → E}
 
-/-- **Parseval's formula on a line of absolute convergence.** Let the Laplace integral of `f` over a
-set `A` of times converge absolutely on the line `Re s = x`, with value `F ξ` at `x + 2πiξ`, and let
-`e^{-2xt} ‖f(t)‖²` be integrable on `A`. Then `‖F‖²` is integrable and
-`∫_A e^{-2xt} ‖f(t)‖² dt = ∫ ‖F(ξ)‖² dξ`. The set `A = (0, ∞)` gives the one-sided transform and
-`A = ℝ` the two-sided one. -/
+/-- *Parseval's formula on a line of absolute convergence.* Let the Laplace integral of {lean}`f`
+over a set {lean}`A` of times converge absolutely on the line $`\operatorname{Re} s = x`, with value
+$`F \xi` at $`x + 2\pi i\xi`, and let $`e^{-2xt} \|f(t)\|^2` be integrable on {lean}`A`. Then
+$`\|F\|^2` is integrable and $`\int_A e^{-2xt} \|f(t)\|^2 \, dt = \int \|F(\xi)\|^2 \, d\xi`. The
+set $`A = (0, \infty)` gives the one-sided transform and $`A = \mathbb{R}` the two-sided one. -/
 theorem integrable_norm_sq_and_integral_eq_of_hasLaplace {A : Set ℝ} {x : ℝ} {F : ℝ → E}
     (hF : ∀ ξ : ℝ, HasLaplace f (x + 2 * π * ξ * I) (F ξ) (volume.restrict A))
     (h : IntegrableOn (fun t : ℝ ↦ Real.exp (-2 * x * t) * ‖f t‖ ^ 2) A) :
@@ -127,10 +131,11 @@ theorem integrable_norm_sq_and_integral_eq_of_hasLaplace {A : Set ℝ} {x : ℝ}
   refine ⟨(memLp_two_iff_integrable_sq_norm hF₂.aestronglyMeasurable).mp hF₂, ?_⟩
   rw [hPlancherel, hsq, integral_indicator hA]
 
-/-- **The one-sided Parseval formula.** Let `f` be a.e. strongly measurable on `(0, ∞)`, with values
-in a complex Hilbert space, and let `e^{-2x₂t} ‖f(t)‖²` be integrable there. Then for `x > x₂` the
-Laplace transform of `f` converges absolutely on the line `Re s = x`, its squared norm is integrable
-along the line, and `∫₀^∞ e^{-2xt} ‖f(t)‖² dt = ∫ ‖F(x + 2πiξ)‖² dξ`. -/
+/-- *The one-sided Parseval formula.* Let {lean}`f` be a.e. strongly measurable on $`(0, \infty)`,
+with values in a complex Hilbert space, and let $`e^{-2x_2 t} \|f(t)\|^2` be integrable there. Then
+for $`x > x_2` the Laplace transform of {lean}`f` converges absolutely on the line
+$`\operatorname{Re} s = x`, its squared norm is integrable along the line, and
+$`\int_0^\infty e^{-2xt} \|f(t)\|^2 \, dt = \int \|F(x + 2\pi i\xi)\|^2 \, d\xi`. -/
 theorem integral_norm_sq_laplace {x₂ x : ℝ}
     (hm : AEStronglyMeasurable f (volume.restrict (Ioi 0)))
     (h : IntegrableOn (fun t : ℝ ↦ Real.exp (-2 * x₂ * t) * ‖f t‖ ^ 2) (Ioi 0)) (hx : x₂ < x) :

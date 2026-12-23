@@ -21,76 +21,92 @@ import TauCeti.Geometry.Lie.Exponential.Units.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.Topology.Algebra.Group.Connected
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan decomposition of a closed matrix group stable under conjugate transpose
 
-Let `H` be a closed subgroup of `GL(n, 𝕜)`, for `𝕜 = ℝ` or `ℂ`, that is stable under the
-conjugate transpose `g ↦ gᴴ` (the transpose when `𝕜 = ℝ`) and has finitely many connected
-components. Then the polar factors of each `g ∈ H` lie in `H`: writing `g = k * exp X` with `k`
-unitary and `X` Hermitian, both `k` and the whole line `t ↦ exp (t X)` lie in `H`. Consequently
-`(k, X) ↦ k * exp X` is a homeomorphism from the product of `K_H = H ∩ U(n)` and the Hermitian
-part `𝔭_H` of the Lie algebra of `H` onto `H`, and `K_H` is a maximal compact subgroup of `H`.
-This is the global Cartan decomposition `H = K_H exp 𝔭_H` of a matrix group stable under the
-Cartan involution `g ↦ (gᴴ)⁻¹`.
+Let $`H` be a closed subgroup of $`\operatorname{GL}(n, \mathbb{k})`, for $`\mathbb{k} = \mathbb{R}`
+or $`\mathbb{C}`, that is stable under the conjugate transpose $`g \mapsto g^H` (the transpose when
+$`\mathbb{k} = \mathbb{R}`) and has finitely many connected components. Then the polar factors of
+each $`g \in H` lie in $`H`: writing $`g = k \cdot \exp X` with $`k` unitary and $`X` Hermitian,
+both $`k` and the whole line $`t \mapsto \exp(tX)` lie in $`H`. Consequently
+$`(k, X) \mapsto k \cdot \exp X` is a homeomorphism from the product of $`K_H = H \cap U(n)` and the
+Hermitian part $`\mathfrak{p}_H` of the Lie algebra of $`H` onto $`H`, and $`K_H` is a maximal
+compact subgroup of $`H`. This is the global Cartan decomposition $`H = K_H \exp \mathfrak{p}_H` of
+a matrix group stable under the Cartan involution $`g \mapsto (g^H)^{-1}`.
 
-The point is the line through a positive element. If `p = exp X ∈ H` with `X` Hermitian, the
-identity component `H₀` contains some power `p ^ m`, so it suffices to treat a connected `H`. Let
-`𝔥` be the Lie algebra `{Y | ∀ t, exp (t Y) ∈ H}` of the closed subgroup `H`, a real Lie
-subalgebra stable under `Y ↦ Yᴴ`.
+The point is the line through a positive element. If $`p = \exp X \in H` with $`X` Hermitian, the
+identity component $`H_0` contains some power $`p^m`, so it suffices to treat a connected $`H`. Let
+$`\mathfrak{h}` be the Lie algebra $`\{Y \mid \forall t, \exp(tY) \in H\}` of the closed subgroup
+$`H`, a real Lie subalgebra stable under $`Y \mapsto Y^H`.
 
-* Conjugation by `p` preserves `𝔥`, hence so does the commutator with `X`, by Mostow's lemma
-  `Matrix.IsHermitian.commutator_mem_of_exp_mul_mul_exp_neg_mem`.
-* Split `X = X₁ + Z` orthogonally for the real inner product `re (trace (A * Bᴴ))`, with
-  `X₁ ∈ 𝔥` and `Z ⊥ 𝔥` both Hermitian. The commutator of `Z` with `Y ∈ 𝔥` lies in `𝔥` and is
-  orthogonal to `𝔥`, so `Z` commutes with `𝔥`; in particular `exp Z = exp (-X₁) * p ∈ H`.
-* Let `P_c = cfc ({c}.indicator 1) Z` be the spectral projections of `Z`. On the centralizer of
-  `Z` the function `Λ g = ∑ c, c * log ‖det (P_c * g + 1 - P_c)‖` is a continuous homomorphism to
-  `ℝ`, and
-  `Λ (exp (t Y)) = t * re (trace (Z * Y))` for `Y` commuting with `Z`. It vanishes on the
-  exponential lines of `𝔥`, so its kernel, a closed subgroup whose Lie algebra contains `𝔥`,
-  contains the connected group `H` (`TauCeti.Lie.le_of_lieSubalgebraOfSubgroup_le`). Hence
-  `0 = Λ (exp Z) = re (trace (Z * Z))`, so `Z = 0` and `X = X₁ ∈ 𝔥`.
+* Conjugation by $`p` preserves $`\mathfrak{h}`, hence so does the commutator with $`X`, by Mostow's
+  lemma {name}`Matrix.IsHermitian.commutator_mem_of_exp_mul_mul_exp_neg_mem`.
+* Split $`X = X_1 + Z` orthogonally for the real inner product
+  $`\operatorname{re}(\operatorname{trace}(A \cdot B^H))`, with $`X_1 \in \mathfrak{h}` and
+  $`Z \bot \mathfrak{h}` both Hermitian. The commutator of $`Z` with $`Y \in \mathfrak{h}` lies in
+  $`\mathfrak{h}` and is orthogonal to $`\mathfrak{h}`, so $`Z` commutes with $`\mathfrak{h}`; in
+  particular $`\exp Z = \exp (-X_1) \cdot p \in H`.
+* Let $`P_c = \operatorname{cfc}(\operatorname{indicator}(\{c\}, 1), Z)` be the spectral projections
+  of $`Z`. On the centralizer of $`Z` the function
+  $`\Lambda(g) = \sum_c c \cdot \log \lVert \det(P_c \cdot g + 1 - P_c) \rVert` is a continuous
+  homomorphism to $`\mathbb{R}`, and
+  $`\Lambda(\exp(t(Y))) = t \cdot re(\operatorname{trace}(Z \cdot Y))` for $`Y` commuting with $`Z`.
+  It vanishes on the exponential lines of $`\mathfrak{h}`, so its kernel, a closed subgroup whose
+  Lie algebra contains $`\mathfrak{h}`, contains the connected group $`H`
+  ({name}`TauCeti.Lie.le_of_lieSubalgebraOfSubgroup_le`). Hence
+  $`0 = \Lambda(\exp Z) = re(\operatorname{trace}(Z \cdot Z))`, so $`Z = 0` and
+  $`X = X_1 \in \mathfrak{h}`.
 
-The finiteness of the component group is needed: the powers of `diag (2, 1/2)` form a closed
-subgroup of `GL(2, ℝ)` stable under transpose, which contains no other point of the line
-`diag (2 ^ t, 2 ^ (-t))`.
+The finiteness of the component group is needed: the powers of $`\operatorname{diag}(2, 1/2)` form a
+closed subgroup of $`\operatorname{GL}(2, \mathbb{R})` stable under transpose, which contains no
+other point of the line $`\operatorname{diag}(2^t, 2^{-t})`.
 
 ## Main results
 
-* `Subgroup.exists_mem_coe_eq_exp_smul_of_isClosed`: the line through a positive element `exp X` of
-  `H` lies in `H`; `Subgroup.exists_mem_coe_eq_exp_smul_of_pow_mem_connectedComponentOfOne` needs
-  only a positive power of `exp X` in the identity component instead of finitely many components.
-* `Subgroup.toUnits_polarUnitary_mem_of_isClosed`,
-  `Subgroup.inv_toUnits_polarUnitary_mul_mem_of_isClosed` and
-  `Subgroup.mul_inv_toUnits_polarUnitary_mem_of_isClosed`: the unitary and positive polar factors
-  of an element of `H` lie in `H`.
-* `Subgroup.expUnit_smul_mem_of_isClosed`: the same line statement in the form of the hypothesis
-  of `Subgroup.cartanHomeomorph`.
-* `Subgroup.forall_exists_mem_coe_eq_exp_smul_iff_mem_linearLieSubalgebra`: the Hermitian `X`
-  whose exponential line lies in `H` are the Hermitian elements of the Lie algebra
-  `Subgroup.linearLieSubalgebra H`.
-* `Subgroup.hermitianLieSubmodule`: the Hermitian part `𝔭_H` of the Lie algebra of `H`, a real
-  subspace of the matrices, with `Subgroup.mem_hermitianLieSubmodule_iff` describing it for closed
-  `H` as the Hermitian `X` with `exp (t X) ∈ H` for every real `t`.
-* `Subgroup.cartanHomeomorphOfIsClosed`: the homeomorphism `K_H × 𝔭_H ≃ₜ H`,
-  `(k, X) ↦ k * exp X`, with `val_cartanHomeomorphOfIsClosed_apply`.
-* `Subgroup.existsUnique_unitary_mul_exp_of_isClosed`: every `g ∈ H` is uniquely `k * exp X` with
-  `k ∈ K_H` and `X ∈ 𝔭_H`.
-* `Subgroup.connectedSpace_iff_connectedSpace_unitaryPart`: `H` is connected exactly when `K_H` is.
-* `Subgroup.maximal_isCompact_unitarySubgroup_subgroupOf_of_isClosed`: `K_H`, as the subgroup
-  `(unitarySubgroup (GL n 𝕜)).subgroupOf H` of `H`, is a maximal compact subgroup of `H`; it has the
-  same image in `GL n 𝕜` as `Subgroup.unitaryPart H`
-  (`Subgroup.map_subtype_unitarySubgroup_subgroupOf`).
-* `Subgroup.subgroupOfCartanHomeomorphOfIsClosed`: the Cartan decomposition `K_H × 𝔭_H ≃ₜ H` with
-  its compact factor `K_H` the subgroup `(unitarySubgroup (GL n 𝕜)).subgroupOf H` of `H`, and
-  `Subgroup.restrictStarInv_mul_subgroupOfCartanHomeomorphOfIsClosed`: the Cartan involution
-  `h ↦ (hᴴ)⁻¹` of `H` sends `k * exp X` to `k * (exp X)⁻¹`.
+* {forward}`Subgroup.exists_mem_coe_eq_exp_smul_of_isClosed`: the line through a positive element
+  $`\exp X` of $`H` lies in $`H`;
+  {forward}`Subgroup.exists_mem_coe_eq_exp_smul_of_pow_mem_connectedComponentOfOne` needs only a
+  positive power of $`\exp X` in the identity component instead of finitely many components.
+* {forward}`Subgroup.toUnits_polarUnitary_mem_of_isClosed`,
+  {forward}`Subgroup.inv_toUnits_polarUnitary_mul_mem_of_isClosed` and
+  {forward}`Subgroup.mul_inv_toUnits_polarUnitary_mem_of_isClosed`: the unitary and positive polar
+  factors of an element of $`H` lie in $`H`.
+* {forward}`Subgroup.expUnit_smul_mem_of_isClosed`: the same line statement in the form of the
+  hypothesis of {name}`Subgroup.cartanHomeomorph`.
+* {forward}`Subgroup.forall_exists_mem_coe_eq_exp_smul_iff_mem_linearLieSubalgebra`: the Hermitian
+  $`X` whose exponential line lies in $`H` are the Hermitian elements of the Lie algebra
+  {name}`Subgroup.linearLieSubalgebra` of $`H`.
+* {forward}`Subgroup.hermitianLieSubmodule`: the Hermitian part $`\mathfrak{p}_H` of the Lie algebra
+  of $`H`, a real subspace of the matrices, with {forward}`Subgroup.mem_hermitianLieSubmodule_iff`
+  describing it for closed $`H` as the Hermitian $`X` with $`\exp(t(X)) \in H` for every real $`t`.
+* {forward}`Subgroup.cartanHomeomorphOfIsClosed`: the homeomorphism
+  $`K_H \times \mathfrak{p}_H \simeq_t H`, $`(k, X) \mapsto k \cdot \exp X`, with
+  {forward (full := Subgroup.val_cartanHomeomorphOfIsClosed_apply)}`val_cartanHomeomorphOfIsClosed_apply`.
+* {forward}`Subgroup.existsUnique_unitary_mul_exp_of_isClosed`: every $`g \in H` is uniquely
+  $`k \cdot \exp X` with $`k \in K_H` and $`X \in \mathfrak{p}_H`.
+* {forward}`Subgroup.connectedSpace_iff_connectedSpace_unitaryPart`: $`H` is connected exactly when
+  $`K_H` is.
+* {forward}`Subgroup.maximal_isCompact_unitarySubgroup_subgroupOf_of_isClosed`: $`K_H`, as the
+  subgroup
+  $`\operatorname{subgroupOf}(\operatorname{unitarySubgroup}(\operatorname{GL}(n, \mathbb{k})), H)`
+  of $`H`, is a maximal compact subgroup of $`H`; it has the same image in
+  $`\operatorname{GL} n \mathbb{k}` as {name}`Subgroup.unitaryPart` of $`H`
+  ({name}`Subgroup.map_subtype_unitarySubgroup_subgroupOf`).
+* {forward}`Subgroup.subgroupOfCartanHomeomorphOfIsClosed`: the Cartan decomposition
+  $`K_H \times \mathfrak{p}_H \simeq_t H` with its compact factor $`K_H` the subgroup
+  $`\operatorname{subgroupOf}(\operatorname{unitarySubgroup}(\operatorname{GL}(n, \mathbb{k})), H)`
+  of $`H`, and {forward}`Subgroup.restrictStarInv_mul_subgroupOfCartanHomeomorphOfIsClosed`: the
+  Cartan involution $`h \mapsto (h^H)^{-1}` of $`H` sends $`k \cdot \exp X` to
+  $`k \cdot (\exp X)^{-1}`.
 
 ## References
 
-* G. D. Mostow, *Self-adjoint groups*, Annals of Mathematics (2) 62 (1955), 44–55.
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* G. D. Mostow, _Self-adjoint groups_, Annals of Mathematics (2) 62 (1955), 44–55.
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Chapter I, Section 17, and Chapter VII, Section 2.
 -/
 
@@ -107,9 +123,9 @@ namespace Matrix.GeneralLinearGroup
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
 
-/-! In the rest of the file, `Matrix n n 𝕜` carries the `ℓ²` operator norm, a complete normed
-`ℝ`-algebra, so that its group of units has the Lie group structure and exponential of
-`TauCeti.expUnit`. -/
+/-! In the rest of the file, {forward_lean}`Matrix n n 𝕜` carries the $`\mathcal{l}^2` operator
+norm, a complete normed $`\mathbb{R}`-algebra, so that its group of units has the Lie group
+structure and exponential of {name}`TauCeti.expUnit`. -/
 
 open scoped Matrix.Norms.L2Operator
 
@@ -123,7 +139,7 @@ section Character
 
 variable {Z : Matrix n n 𝕜} (hZ : Z.IsHermitian)
 
-/-- A matrix commuting with `Z` commutes with its spectral projections. -/
+/-- A matrix commuting with {lean}`Z` commutes with its spectral projections. -/
 private theorem commute_cfc_indicator {g : Matrix n n 𝕜} (hg : Commute g Z) (c : ℝ) :
     Commute g (cfc (Set.indicator {c} (1 : ℝ → ℝ)) Z) :=
   (Commute.cfc_real hg.symm _).symm
@@ -134,8 +150,10 @@ private theorem isIdempotentElem_cfc_indicator (c : ℝ) :
   (TauCeti.isStarProjection_cfc_indicator Z {c}).isIdempotentElem
 
 omit hZ in
-/-- The character `Λ g = ∑ c, c * log ‖det (P_c * g + 1 - P_c)‖` of the centralizer of `Z`, where
-`P_c = cfc ({c}.indicator 1) Z` are the spectral projections of `Z`. -/
+/-- The character $`\Lambda(g) = \sum_c c \cdot \log \lVert \det(P_c \cdot g + 1 - P_c) \rVert` of
+the centralizer of {lean}`Z`, where
+$`P_c = \operatorname{cfc}(\operatorname{indicator}(\{c\}, 1), Z)` are the spectral projections of
+{lean}`Z`. -/
 private def charFun (g : Matrix n n 𝕜) : ℝ :=
   ∑ c ∈ Finset.univ.image hZ.eigenvalues,
     c * Real.log ‖(cfc (Set.indicator {c} (1 : ℝ → ℝ)) Z * g + 1 -
@@ -168,13 +186,13 @@ private theorem charFun_exp {M : Matrix n n 𝕜} (hM : Commute M Z) :
   conv_rhs => rw [← hZ.sum_smul_cfc_indicator]
   simp only [Finset.sum_mul, trace_sum, map_sum, smul_mul_assoc, trace_smul, RCLike.smul_re]
 
-/-- The character `charFun` vanishes at the identity. -/
+/-- The character {name}`charFun` vanishes at the identity. -/
 private theorem charFun_one : charFun hZ 1 = 0 := by
   simp only [charFun, Matrix.mul_one, add_sub_cancel_left, det_one, norm_one, Real.log_one,
     mul_zero, Finset.sum_const_zero]
 
-/-- The character `charFun` on the units of the centralizer of `Z`, as a homomorphism to
-`Multiplicative ℝ`. -/
+/-- The character {name}`charFun` on the units of the centralizer of {lean}`Z`, as a homomorphism to
+{lean}`Multiplicative ℝ`. -/
 private def charHom : (Submonoid.centralizer {Z}).units →* Multiplicative ℝ where
   toFun g := Multiplicative.ofAdd (charFun hZ (g : GL n 𝕜))
   map_one' := by rw [OneMemClass.coe_one, Units.val_one, charFun_one, ofAdd_zero]
@@ -182,8 +200,8 @@ private def charHom : (Submonoid.centralizer {Z}).units →* Multiplicative ℝ 
     rw [← ofAdd_add, ← charFun_mul hZ (Submonoid.mem_units_centralizer_singleton_iff.1 g.property)
       (Submonoid.mem_units_centralizer_singleton_iff.1 h.property), Subgroup.coe_mul, Units.val_mul]
 
-/-- The kernel of the character `charFun` on the centralizer of `Z`, as a subgroup of
-`GL n 𝕜`. -/
+/-- The kernel of the character {name}`charFun` on the centralizer of {lean}`Z`, as a subgroup of
+{lean}`GL n 𝕜`. -/
 private def charSubgroup : Subgroup (GL n 𝕜) :=
   (charHom hZ).ker.map (Submonoid.centralizer {Z}).units.subtype
 
@@ -239,8 +257,9 @@ section Line
 
 variable {H : Subgroup (GL n 𝕜)}
 
-/-- **The character argument.** Let `H` be a closed connected subgroup and `Z` a Hermitian matrix
-commuting with the Lie algebra of `H` and orthogonal to it. If `exp Z ∈ H` then `Z = 0`. -/
+/-- *The character argument.* Let {lean}`H` be a closed connected subgroup and {lean}`Z` a Hermitian
+matrix commuting with the Lie algebra of {lean}`H` and orthogonal to it. If $`\exp Z \in H` then
+$`Z = 0`. -/
 private theorem eq_zero_of_expUnit_mem (hH : IsClosed (H : Set (GL n 𝕜)))
     (hconn : IsPreconnected (H : Set (GL n 𝕜))) {Z : Matrix n n 𝕜} (hZ : Z.IsHermitian)
     (hcomm : ∀ Y ∈ H.linearLieSubalgebra, Commute Y Z)
@@ -259,9 +278,9 @@ private theorem eq_zero_of_expUnit_mem (hH : IsClosed (H : Set (GL n 𝕜)))
   refine re_trace_mul_conjTranspose_self_eq_zero_iff.1 ?_
   rwa [hZ.eq]
 
-/-- **The line through a positive element of a closed connected group.** Let `H` be a closed
-connected subgroup of `GL n 𝕜` stable under the conjugate transpose. If `exp X ∈ H` for a
-Hermitian `X`, then `X` lies in the Lie algebra of `H`. -/
+/-- *The line through a positive element of a closed connected group.* Let {lean}`H` be a closed
+connected subgroup of {lean}`GL n 𝕜` stable under the conjugate transpose. If $`\exp X \in H` for a
+Hermitian {lean}`X`, then {lean}`X` lies in the Lie algebra of {lean}`H`. -/
 private theorem mem_lieAlg_of_isPreconnected (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hconn : IsPreconnected (H : Set (GL n 𝕜)))
     {X : Matrix n n 𝕜} (hX : X.IsHermitian) (hXH : TauCeti.expUnit X ∈ H) :
@@ -307,9 +326,10 @@ private theorem mem_lieAlg_of_isPreconnected (hH : IsClosed (H : Set (GL n 𝕜)
   rw [eq_zero_of_expUnit_mem hH hconn hZ hcomm horth hZH, add_zero]
   exact hX₁
 
-/-- **The line through a positive element.** Let `H` be a closed subgroup of `GL n 𝕜` stable
-under the conjugate transpose. If `exp X ∈ H` for a Hermitian `X` and some positive power of
-`exp X` lies in the identity component of `H`, then `X` lies in the Lie algebra of `H`. -/
+/-- *The line through a positive element.* Let {lean}`H` be a closed subgroup of {lean}`GL n 𝕜`
+stable under the conjugate transpose. If $`\exp X \in H` for a Hermitian {lean}`X` and some positive
+power of {lean}`exp X` lies in the identity component of {lean}`H`, then {lean}`X` lies in the Lie
+algebra of {lean}`H`. -/
 private theorem mem_lieAlg_of_pow_mem (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) {X : Matrix n n 𝕜} (hX : X.IsHermitian)
     (hXH : TauCeti.expUnit X ∈ H)
@@ -355,15 +375,16 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] {H : Subgroup (GL n 𝕜)}
 
-/-- A unit whose matrix is `exp x` is the unit exponential of `x`. -/
+/-- A unit whose matrix is {lean}`exp x` is the unit exponential of {lean}`x`. -/
 private theorem eq_expUnit_of_coe_eq {x : Matrix n n 𝕜} {g : GL n 𝕜}
     (hgx : (g : Matrix n n 𝕜) = NormedSpace.exp x) : g = TauCeti.expUnit x :=
   Units.ext (by rw [TauCeti.expUnit_coe, hgx])
 
-/-- **The line through a positive element.** Let `H` be a closed subgroup of `GL n 𝕜`, for
-`𝕜 = ℝ` or `ℂ`, stable under the conjugate transpose. If `H` contains `g = exp X` for a Hermitian
-matrix `X`, and some positive power of `g` lies in the identity component of `H`, then `H`
-contains `exp (t X)` for every real `t`. -/
+/-- *The line through a positive element.* Let {lean}`H` be a closed subgroup of {lean}`GL n 𝕜`, for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, stable under the conjugate transpose. If {lean}`H`
+contains {lean}`g = exp X` for a Hermitian matrix {lean}`X`, and some positive power of {lean}`g`
+lies in the identity component of {lean}`H`, then {lean}`H` contains $`\exp(t(X))` for every real
+{lean}`t`. -/
 theorem exists_mem_coe_eq_exp_smul_of_pow_mem_connectedComponentOfOne
     (hH : IsClosed (H : Set (GL n 𝕜))) (hstar : ∀ g ∈ H, star g ∈ H) {X : Matrix n n 𝕜}
     (hX : X.IsHermitian) {g : GL n 𝕜} (hg : g ∈ H) (hgX : (g : Matrix n n 𝕜) = NormedSpace.exp X)
@@ -373,10 +394,10 @@ theorem exists_mem_coe_eq_exp_smul_of_pow_mem_connectedComponentOfOne
   exact H.mem_linearLieAlgebra_iff_forall_exp.1
     ((H.mem_linearLieSubalgebra_iff hH).1 (mem_lieAlg_of_pow_mem hH hstar hX hg hm)) t
 
-/-- **The line through a positive element.** Let `H` be a closed subgroup of `GL n 𝕜`, for
-`𝕜 = ℝ` or `ℂ`, stable under the conjugate transpose and with finitely many connected components.
-If `H` contains `exp X` for a Hermitian matrix `X`, then it contains `exp (t X)` for every real
-`t`. -/
+/-- *The line through a positive element.* Let {lean}`H` be a closed subgroup of {lean}`GL n 𝕜`, for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, stable under the conjugate transpose and with finitely
+many connected components. If {lean}`H` contains {lean}`exp X` for a Hermitian matrix {lean}`X`,
+then it contains $`\exp(t(X))` for every real {lean}`t`. -/
 theorem exists_mem_coe_eq_exp_smul_of_isClosed (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) {X : Matrix n n 𝕜}
     (hX : X.IsHermitian) {g : GL n 𝕜} (hg : g ∈ H) (hgX : (g : Matrix n n 𝕜) = NormedSpace.exp X)
@@ -385,10 +406,10 @@ theorem exists_mem_coe_eq_exp_smul_of_isClosed (hH : IsClosed (H : Set (GL n �
   exists_mem_coe_eq_exp_smul_of_pow_mem_connectedComponentOfOne hH hstar hX hg hgX
     (TauCeti.exists_pow_mem_connectedComponentOfOne _) t
 
-/-- The exponential-line condition of the domain of `Subgroup.cartanHomeomorphOfIsClosed`, written
-through the matrix exponential, is membership in the Lie algebra
-`Subgroup.linearLieSubalgebra H` of a closed subgroup `H` of `GL n 𝕜`, for the
-`ℓ²` operator norm on matrices. -/
+/-- The exponential-line condition of the domain of {forward}`Subgroup.cartanHomeomorphOfIsClosed`,
+written through the matrix exponential, is membership in the Lie algebra
+{lean}`Subgroup.linearLieSubalgebra H` of a closed subgroup {lean}`H` of {lean}`GL n 𝕜`, for the
+$`\mathcal{l}^2` operator norm on matrices. -/
 theorem forall_exists_mem_coe_eq_exp_smul_iff_mem_linearLieSubalgebra
     (hH : IsClosed (H : Set (GL n 𝕜))) (X : Matrix n n 𝕜) :
     (∀ t : ℝ, ∃ h ∈ H, (h : Matrix n n 𝕜) = NormedSpace.exp (t • X)) ↔
@@ -396,36 +417,39 @@ theorem forall_exists_mem_coe_eq_exp_smul_iff_mem_linearLieSubalgebra
   rw [H.mem_linearLieSubalgebra_iff hH, mem_linearLieAlgebra_iff_forall_exp]
 
 variable (H) in
-/-- The Hermitian part `𝔭_H` of the Lie algebra of a subgroup `H` of `GL n 𝕜`: the Hermitian
-matrices of `Subgroup.linearLieSubalgebra H`. For a closed `H` these are the Hermitian matrices
-whose exponential line lies in `H` (`Subgroup.mem_hermitianLieSubmodule_iff`). -/
+/-- The Hermitian part $`\mathfrak{p}_H` of the Lie algebra of a subgroup {lean}`H` of
+{lean}`GL n 𝕜`: the Hermitian matrices of {lean}`Subgroup.linearLieSubalgebra H`. For a closed
+{lean}`H` these are the Hermitian matrices whose exponential line lies in {lean}`H`
+({forward}`Subgroup.mem_hermitianLieSubmodule_iff`). -/
 def hermitianLieSubmodule : Submodule ℝ (Matrix n n 𝕜) :=
   selfAdjoint.submodule ℝ (Matrix n n 𝕜) ⊓ H.linearLieSubalgebra.toSubmodule
 
-/-- A matrix lies in `𝔭_H` exactly when it is Hermitian and lies in the Lie algebra of `H`. -/
+/-- A matrix lies in $`\mathfrak{p}_H` exactly when it is Hermitian and lies in the Lie algebra of
+{lean}`H`. -/
 @[simp]
 theorem mem_hermitianLieSubmodule {X : Matrix n n 𝕜} :
     X ∈ H.hermitianLieSubmodule ↔ IsSelfAdjoint X ∧ X ∈ H.linearLieSubalgebra :=
   Iff.rfl
 
-/-- For a closed subgroup `H` of `GL n 𝕜`, a matrix lies in the Hermitian part `𝔭_H` of the Lie
-algebra of `H` exactly when it is Hermitian and its whole exponential line lies in `H`. -/
+/-- For a closed subgroup {lean}`H` of {lean}`GL n 𝕜`, a matrix lies in the Hermitian part
+$`\mathfrak{p}_H` of the Lie algebra of {lean}`H` exactly when it is Hermitian and its whole
+exponential line lies in {lean}`H`. -/
 theorem mem_hermitianLieSubmodule_iff (hH : IsClosed (H : Set (GL n 𝕜))) {X : Matrix n n 𝕜} :
     X ∈ H.hermitianLieSubmodule ↔
       X.IsHermitian ∧ ∀ t : ℝ, ∃ h ∈ H, (h : Matrix n n 𝕜) = NormedSpace.exp (t • X) := by
   rw [mem_hermitianLieSubmodule, forall_exists_mem_coe_eq_exp_smul_iff_mem_linearLieSubalgebra hH,
     ← Matrix.isHermitian_iff_isSelfAdjoint]
 
-/-- For a closed subgroup `H` of `GL n 𝕜`, a matrix lies in the Hermitian part `𝔭_H` of the Lie
-algebra of `H` exactly when it is Hermitian and the unit exponentials of its real multiples lie in
-`H`. -/
+/-- For a closed subgroup {lean}`H` of {lean}`GL n 𝕜`, a matrix lies in the Hermitian part
+$`\mathfrak{p}_H` of the Lie algebra of {lean}`H` exactly when it is Hermitian and the unit
+exponentials of its real multiples lie in {lean}`H`. -/
 theorem mem_hermitianLieSubmodule_iff_forall_expUnit_mem (hH : IsClosed (H : Set (GL n 𝕜)))
     {X : Matrix n n 𝕜} :
     X ∈ H.hermitianLieSubmodule ↔ X.IsHermitian ∧ ∀ t : ℝ, TauCeti.expUnit (t • X) ∈ H := by
   rw [mem_hermitianLieSubmodule, H.mem_linearLieSubalgebra_iff hH, mem_linearLieAlgebra_iff,
     ← Matrix.isHermitian_iff_isSelfAdjoint]
 
-/-- The Hermitian part of the Lie algebra of the whole group `GL n 𝕜` is the space of all
+/-- The Hermitian part of the Lie algebra of the whole group {lean}`GL n 𝕜` is the space of all
 Hermitian matrices. -/
 @[simp]
 theorem hermitianLieSubmodule_top :
@@ -434,9 +458,9 @@ theorem hermitianLieSubmodule_top :
     (mem_hermitianLieSubmodule_iff isClosed_univ).2 ⟨Matrix.isHermitian_iff_isSelfAdjoint.2 hX,
       fun t ↦ ⟨TauCeti.expUnit (t • X), mem_top _, TauCeti.expUnit_coe _⟩⟩
 
-/-- For a closed subgroup `H` of `GL n 𝕜` stable under the conjugate transpose and with finitely
-many connected components, the line through a Hermitian `x` with `exp x ∈ H` lies in `H`: the line
-hypothesis of `Subgroup.cartanHomeomorph`. -/
+/-- For a closed subgroup {lean}`H` of {lean}`GL n 𝕜` stable under the conjugate transpose and with
+finitely many connected components, the line through a Hermitian {lean}`x` with $`\exp x \in H` lies
+in {lean}`H`: the line hypothesis of {name}`Subgroup.cartanHomeomorph`. -/
 theorem expUnit_smul_mem_of_isClosed (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) (x : Matrix n n 𝕜)
     (hx : IsSelfAdjoint x) (hxH : TauCeti.expUnit x ∈ H) (t : ℝ) :
@@ -445,10 +469,10 @@ theorem expUnit_smul_mem_of_isClosed (hH : IsClosed (H : Set (GL n 𝕜)))
     (exists_mem_coe_eq_exp_smul_of_isClosed hH hstar hfin hx.isHermitian hxH
       (TauCeti.expUnit_coe x))) t
 
-/-- The domain `K_H × 𝔭_H` of `Subgroup.cartanHomeomorphOfIsClosed`, with `K_H` the unitary part
-of `H` and `𝔭_H` the Hermitian part of its Lie algebra, is the domain of
-`Subgroup.cartanHomeomorph`, written through subtypes and the unit exponential. The identification
-keeps the values of both factors. -/
+/-- The domain $`K_H \times \mathfrak{p}_H` of {forward}`Subgroup.cartanHomeomorphOfIsClosed`, with
+$`K_H` the unitary part of {lean}`H` and $`\mathfrak{p}_H` the Hermitian part of its Lie algebra, is
+the domain of {name}`Subgroup.cartanHomeomorph`, written through subtypes and the unit exponential.
+The identification keeps the values of both factors. -/
 private def cartanDomainHomeomorph (hH : IsClosed (H : Set (GL n 𝕜))) :
     H.unitaryPart × H.hermitianLieSubmodule ≃ₜ
       {k : unitaryGroup n 𝕜 // Unitary.toUnits k ∈ H} ×
@@ -464,21 +488,21 @@ private def cartanDomainHomeomorph (hH : IsClosed (H : Set (GL n 𝕜))) :
       continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
       continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
 
-/-- `cartanDomainHomeomorph` keeps the value of the unitary factor. -/
+/-- {name}`cartanDomainHomeomorph` keeps the value of the unitary factor. -/
 @[simp]
 private theorem coe_cartanDomainHomeomorph_apply_fst (hH : IsClosed (H : Set (GL n 𝕜)))
     (p : H.unitaryPart × H.hermitianLieSubmodule) :
     ((cartanDomainHomeomorph hH p).1 : unitaryGroup n 𝕜) = p.1 := by
   simp [cartanDomainHomeomorph]
 
-/-- `cartanDomainHomeomorph` keeps the value of the Hermitian factor. -/
+/-- {name}`cartanDomainHomeomorph` keeps the value of the Hermitian factor. -/
 @[simp]
 private theorem coe_cartanDomainHomeomorph_apply_snd (hH : IsClosed (H : Set (GL n 𝕜)))
     (p : H.unitaryPart × H.hermitianLieSubmodule) :
     (((cartanDomainHomeomorph hH p).2 : selfAdjoint (Matrix n n 𝕜)) : Matrix n n 𝕜) = p.2 :=
   rfl
 
-/-- The inverse of `cartanDomainHomeomorph` keeps the value of the unitary factor. -/
+/-- The inverse of {name}`cartanDomainHomeomorph` keeps the value of the unitary factor. -/
 @[simp]
 private theorem coe_cartanDomainHomeomorph_symm_apply_fst (hH : IsClosed (H : Set (GL n 𝕜)))
     (q : {k : unitaryGroup n 𝕜 // Unitary.toUnits k ∈ H} ×
@@ -486,7 +510,7 @@ private theorem coe_cartanDomainHomeomorph_symm_apply_fst (hH : IsClosed (H : Se
     (((cartanDomainHomeomorph hH).symm q).1 : unitaryGroup n 𝕜) = q.1 := by
   simp [cartanDomainHomeomorph]
 
-/-- The inverse of `cartanDomainHomeomorph` keeps the value of the Hermitian factor. -/
+/-- The inverse of {name}`cartanDomainHomeomorph` keeps the value of the Hermitian factor. -/
 @[simp]
 private theorem coe_cartanDomainHomeomorph_symm_apply_snd (hH : IsClosed (H : Set (GL n 𝕜)))
     (q : {k : unitaryGroup n 𝕜 // Unitary.toUnits k ∈ H} ×
@@ -496,24 +520,25 @@ private theorem coe_cartanDomainHomeomorph_symm_apply_snd (hH : IsClosed (H : Se
   rfl
 
 variable (H) in
-/-- **The Cartan decomposition of a closed matrix group stable under the conjugate transpose.**
-Let `H` be a closed subgroup of `GL n 𝕜`, for `𝕜 = ℝ` or `ℂ`, stable under the conjugate transpose
-and with finitely many connected components. Then `(k, X) ↦ k * exp X` is a homeomorphism from the
-product of the unitary part `K_H` of `H` (its orthogonal elements when `𝕜 = ℝ`), a subgroup of the
-unitary group, and the Hermitian part `𝔭_H` of the Lie algebra of `H`, a real subspace of the
-matrices, onto `H`.
+/-- *The Cartan decomposition of a closed matrix group stable under the conjugate transpose.* Let
+{lean}`H` be a closed subgroup of {lean}`GL n 𝕜`, for $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`,
+stable under the conjugate transpose and with finitely many connected components. Then
+$`(k, X) \mapsto k \cdot \exp X` is a homeomorphism from the product of the unitary part $`K_H` of
+{lean}`H` (its orthogonal elements when $`\mathbb{k} = \mathbb{R}`), a subgroup of the unitary
+group, and the Hermitian part $`\mathfrak{p}_H` of the Lie algebra of {lean}`H`, a real subspace of
+the matrices, onto {lean}`H`.
 
-It is `Subgroup.cartanHomeomorph`, whose line hypothesis is
-`Subgroup.exists_mem_coe_eq_exp_smul_of_isClosed`. Neither factor depends on a choice of norm on
-matrices: `𝔭_H` is the space of Hermitian `X` with `exp (t X) ∈ H` for all real `t`
-(`Subgroup.mem_hermitianLieSubmodule_iff`). -/
+It is {name}`Subgroup.cartanHomeomorph`, whose line hypothesis is
+{name}`Subgroup.exists_mem_coe_eq_exp_smul_of_isClosed`. Neither factor depends on a choice of norm
+on matrices: $`\mathfrak{p}_H` is the space of Hermitian $`X` with $`\exp(t(X)) \in H` for all real
+$`t` ({name}`Subgroup.mem_hermitianLieSubmodule_iff`). -/
 def cartanHomeomorphOfIsClosed (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) :
     H.unitaryPart × H.hermitianLieSubmodule ≃ₜ H :=
   (cartanDomainHomeomorph hH).trans
     (H.cartanHomeomorph hstar (expUnit_smul_mem_of_isClosed hH hstar hfin))
 
-/-- The Cartan decomposition of `H` sends `(k, X)` to `k * exp X`. -/
+/-- The Cartan decomposition of {lean}`H` sends $`(k, X)` to $`k \cdot \exp X`. -/
 @[simp]
 theorem val_cartanHomeomorphOfIsClosed_apply (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H))
@@ -523,8 +548,8 @@ theorem val_cartanHomeomorphOfIsClosed_apply (hH : IsClosed (H : Set (GL n 𝕜)
         NormedSpace.exp (p.2 : Matrix n n 𝕜) := by
   simp [cartanHomeomorphOfIsClosed]
 
-/-- The unitary factor of the Cartan decomposition of `g ∈ H` is the polar unitary factor of
-`g`. -/
+/-- The unitary factor of the Cartan decomposition of $`g \in H` is the polar unitary factor of
+{lean}`g`. -/
 @[simp]
 theorem coe_cartanHomeomorphOfIsClosed_symm_apply_fst (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) (g : H) :
@@ -532,7 +557,8 @@ theorem coe_cartanHomeomorphOfIsClosed_symm_apply_fst (hH : IsClosed (H : Set (G
       (g : GL n 𝕜).polarUnitary := by
   simp [cartanHomeomorphOfIsClosed]
 
-/-- The Hermitian factor of the Cartan decomposition of `g ∈ H` is the logarithm of `√(gᴴ g)`. -/
+/-- The Hermitian factor of the Cartan decomposition of $`g \in H` is the logarithm of
+$`\sqrt{g^H g}`. -/
 @[simp]
 theorem coe_cartanHomeomorphOfIsClosed_symm_apply_snd (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) (g : H) :
@@ -540,10 +566,10 @@ theorem coe_cartanHomeomorphOfIsClosed_symm_apply_snd (hH : IsClosed (H : Set (G
       cfc Real.log (CFC.sqrt (star ((g : GL n 𝕜) : Matrix n n 𝕜) * (g : GL n 𝕜))) := by
   simp [cartanHomeomorphOfIsClosed, CFC.log]
 
-/-- **The global Cartan decomposition** `H = K_H exp 𝔭_H` of a closed subgroup `H` of `GL n 𝕜`
-stable under the conjugate transpose, with finitely many connected components: every `g ∈ H`
-factors uniquely as `k * exp X` with `k` in the unitary part `K_H` of `H` and `X` in the Hermitian
-part `𝔭_H` of its Lie algebra. -/
+/-- *The global Cartan decomposition* $`H = K_H \exp \mathfrak{p}_H` of a closed subgroup {lean}`H`
+of {lean}`GL n 𝕜` stable under the conjugate transpose, with finitely many connected components:
+every $`g \in H` factors uniquely as $`k \cdot \exp X` with $`k` in the unitary part $`K_H` of
+{lean}`H` and $`X` in the Hermitian part $`\mathfrak{p}_H` of its Lie algebra. -/
 theorem existsUnique_unitary_mul_exp_of_isClosed (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) {g : GL n 𝕜}
     (hg : g ∈ H) :
@@ -554,8 +580,9 @@ theorem existsUnique_unitary_mul_exp_of_isClosed (hH : IsClosed (H : Set (GL n �
     ((H.cartanHomeomorphOfIsClosed hH hstar hfin).bijective.existsUnique ⟨g, hg⟩)
   rw [Subtype.ext_iff, Units.ext_iff, val_cartanHomeomorphOfIsClosed_apply, eq_comm]
 
-/-- **`H` is connected exactly when its unitary part `K_H` is**: the Cartan decomposition
-identifies `H` with `K_H × 𝔭_H`, and the vector space `𝔭_H` is connected. -/
+/-- *{lean}`H` is connected exactly when its unitary part $`K_H` is*: the Cartan decomposition
+identifies {lean}`H` with $`K_H \times \mathfrak{p}_H`, and the vector space $`\mathfrak{p}_H` is
+connected. -/
 theorem connectedSpace_iff_connectedSpace_unitaryPart (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) :
     ConnectedSpace H ↔ ConnectedSpace H.unitaryPart := by
@@ -569,33 +596,34 @@ theorem connectedSpace_iff_connectedSpace_unitaryPart (hH : IsClosed (H : Set (G
       connectedSpace_iff_univ.2 (convex_univ.isConnected Set.univ_nonempty)
     exact e.surjective.connectedSpace e.continuous
 
-/-- The unitary polar factor of an element of a closed subgroup `H` of `GL n 𝕜` stable under the
-conjugate transpose, with finitely many connected components, lies in `H`. -/
+/-- The unitary polar factor of an element of a closed subgroup {lean}`H` of {lean}`GL n 𝕜` stable
+under the conjugate transpose, with finitely many connected components, lies in {lean}`H`. -/
 theorem toUnits_polarUnitary_mem_of_isClosed (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) {g : GL n 𝕜}
     (hg : g ∈ H) : Unitary.toUnits g.polarUnitary ∈ H := by
   have h := ((H.cartanHomeomorphOfIsClosed hH hstar hfin).symm ⟨g, hg⟩).1.property
   rwa [mem_unitaryPart, coe_cartanHomeomorphOfIsClosed_symm_apply_fst] at h
 
-/-- The positive polar factor `g u⁻¹` of an element `g = (g u⁻¹) u` of a closed subgroup `H` of
-`GL n 𝕜` stable under the conjugate transpose, with finitely many connected components, lies in
-`H`; its matrix is `√(g gᴴ)` (`Matrix.GeneralLinearGroup.coe_mul_inv_toUnits_polarUnitary`). -/
+/-- The positive polar factor $`g u^{-1}` of an element $`g = (g u^{-1}) u` of a closed subgroup
+{lean}`H` of {lean}`GL n 𝕜` stable under the conjugate transpose, with finitely many connected
+components, lies in {lean}`H`; its matrix is $`\sqrt{g g^H}`
+({name}`Matrix.GeneralLinearGroup.coe_mul_inv_toUnits_polarUnitary`). -/
 theorem mul_inv_toUnits_polarUnitary_mem_of_isClosed (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) {g : GL n 𝕜}
     (hg : g ∈ H) : g * (Unitary.toUnits g.polarUnitary)⁻¹ ∈ H :=
   H.mul_mem hg (H.inv_mem (toUnits_polarUnitary_mem_of_isClosed hH hstar hfin hg))
 
-/-- The positive polar factor `u⁻¹ g` of an element `g = u (u⁻¹ g)` of a closed subgroup `H` of
-`GL n 𝕜` stable under the conjugate transpose, with finitely many connected components, lies in
-`H`. This is the factor `exp X` of the Cartan decomposition `g = u * exp X`; its matrix is
-`√(gᴴ g)`. -/
+/-- The positive polar factor $`u^{-1} g` of an element $`g = u (u^{-1} g)` of a closed subgroup
+{lean}`H` of {lean}`GL n 𝕜` stable under the conjugate transpose, with finitely many connected
+components, lies in {lean}`H`. This is the factor $`\exp X` of the Cartan decomposition
+$`g = u \cdot \exp X`; its matrix is $`\sqrt{g^H g}`. -/
 theorem inv_toUnits_polarUnitary_mul_mem_of_isClosed (hH : IsClosed (H : Set (GL n 𝕜)))
     (hstar : ∀ g ∈ H, star g ∈ H) (hfin : Finite (ConnectedComponents H)) {g : GL n 𝕜}
     (hg : g ∈ H) : (Unitary.toUnits g.polarUnitary)⁻¹ * g ∈ H :=
   H.mul_mem (H.inv_mem (toUnits_polarUnitary_mem_of_isClosed hH hstar hfin hg)) hg
 
-/-- **The unitary elements form a maximal compact subgroup** of a closed subgroup `H` of
-`GL n 𝕜` stable under the conjugate transpose, with finitely many connected components. -/
+/-- *The unitary elements form a maximal compact subgroup* of a closed subgroup {lean}`H` of
+{lean}`GL n 𝕜` stable under the conjugate transpose, with finitely many connected components. -/
 theorem maximal_isCompact_unitarySubgroup_subgroupOf_of_isClosed
     (hH : IsClosed (H : Set (GL n 𝕜))) (hstar : ∀ g ∈ H, star g ∈ H)
     (hfin : Finite (ConnectedComponents H)) :
@@ -604,7 +632,7 @@ theorem maximal_isCompact_unitarySubgroup_subgroupOf_of_isClosed
   maximal_isCompact_unitarySubgroup_subgroupOf
     (fun _ hg ↦ toUnits_polarUnitary_mem_of_isClosed hH hstar hfin hg) hH
 
-/-! ### The Cartan decomposition with a subgroup of `H` as compact factor -/
+/-! ### The Cartan decomposition with a subgroup of $`H` as compact factor -/
 
 section SubgroupOf
 
@@ -612,17 +640,18 @@ variable (hH : IsClosed (H : Set (GL n 𝕜))) (hstar : ∀ g ∈ H, star g ∈ 
   (hfin : Finite (ConnectedComponents H))
 
 variable (H) in
-/-- **The Cartan decomposition of a closed matrix group, with compact factor a subgroup of `H`.**
-For `H` closed, stable under the conjugate transpose and with finitely many connected components,
-`(k, X) ↦ k * exp X` is a homeomorphism from the product of the unitary elements
-`K_H = (unitarySubgroup (GL n 𝕜)).subgroupOf H` of `H` and the Hermitian part `𝔭_H` of the Lie
-algebra of `H` onto `H`. It is `Subgroup.cartanHomeomorphOfIsClosed` with `K_H` viewed in `H`. -/
+/-- *The Cartan decomposition of a closed matrix group, with compact factor a subgroup of
+{lean}`H`.* For {lean}`H` closed, stable under the conjugate transpose and with finitely many
+connected components, $`(k, X) \mapsto k \cdot \exp X` is a homeomorphism from the product of the
+unitary elements $`K_H` = {lean}`(unitarySubgroup (GL n 𝕜)).subgroupOf H` of {lean}`H` and the
+Hermitian part $`\mathfrak{p}_H` of the Lie algebra of {lean}`H` onto {lean}`H`. It is
+{name}`Subgroup.cartanHomeomorphOfIsClosed` with $`K_H` viewed in {lean}`H`. -/
 def subgroupOfCartanHomeomorphOfIsClosed :
     (unitarySubgroup (GL n 𝕜)).subgroupOf H × H.hermitianLieSubmodule ≃ₜ H :=
   (H.unitarySubgroupSubgroupOfContinuousMulEquiv.toHomeomorph.prodCongr (Homeomorph.refl _)).trans
     (H.cartanHomeomorphOfIsClosed hH hstar hfin)
 
-/-- The Cartan decomposition of `H` sends `(k, X)` to `k * exp X`. -/
+/-- The Cartan decomposition of {lean}`H` sends $`(k, X)` to $`k \cdot \exp X`. -/
 @[simp]
 theorem val_subgroupOfCartanHomeomorphOfIsClosed_apply
     (p : (unitarySubgroup (GL n 𝕜)).subgroupOf H × H.hermitianLieSubmodule) :
@@ -630,23 +659,23 @@ theorem val_subgroupOfCartanHomeomorphOfIsClosed_apply
       (((p.1 : H) : GL n 𝕜) : Matrix n n 𝕜) * NormedSpace.exp (p.2 : Matrix n n 𝕜) := by
   simp [subgroupOfCartanHomeomorphOfIsClosed]
 
-/-- The unitary factor of the Cartan decomposition of `g ∈ H`, with compact factor a subgroup of
-`H`, is the polar unitary factor of `g`. -/
+/-- The unitary factor of the Cartan decomposition of $`g \in H`, with compact factor a subgroup of
+{lean}`H`, is the polar unitary factor of {lean}`g`. -/
 @[simp]
 theorem val_subgroupOfCartanHomeomorphOfIsClosed_symm_apply_fst (g : H) :
     ((((H.subgroupOfCartanHomeomorphOfIsClosed hH hstar hfin).symm g).1 : H) : GL n 𝕜) =
       Unitary.toUnits (g : GL n 𝕜).polarUnitary := by
   simp [subgroupOfCartanHomeomorphOfIsClosed, ContinuousMulEquiv.symm_toHomeomorph]
 
-/-- The Hermitian factor of the Cartan decomposition of `g ∈ H`, with compact factor a subgroup of
-`H`, is the logarithm of `√(gᴴ g)`. -/
+/-- The Hermitian factor of the Cartan decomposition of $`g \in H`, with compact factor a subgroup
+of {lean}`H`, is the logarithm of $`\sqrt{g^H g}`. -/
 @[simp]
 theorem coe_subgroupOfCartanHomeomorphOfIsClosed_symm_apply_snd (g : H) :
     (((H.subgroupOfCartanHomeomorphOfIsClosed hH hstar hfin).symm g).2 : Matrix n n 𝕜) =
       cfc Real.log (CFC.sqrt (star ((g : GL n 𝕜) : Matrix n n 𝕜) * (g : GL n 𝕜))) := by
   simp [subgroupOfCartanHomeomorphOfIsClosed]
 
-/-- The Cartan decomposition of `H` is `k` times its value at `(1, X)`. -/
+/-- The Cartan decomposition of {lean}`H` is $`k` times its value at $`(1, X)`. -/
 theorem subgroupOfCartanHomeomorphOfIsClosed_apply_eq_mul
     (p : (unitarySubgroup (GL n 𝕜)).subgroupOf H × H.hermitianLieSubmodule) :
     H.subgroupOfCartanHomeomorphOfIsClosed hH hstar hfin p =
@@ -654,7 +683,8 @@ theorem subgroupOfCartanHomeomorphOfIsClosed_apply_eq_mul
   refine Subtype.ext (Units.ext ?_)
   simp
 
-/-- The Cartan involution `h ↦ (hᴴ)⁻¹` of `H` sends `k * exp X` to `k * (exp X)⁻¹`. -/
+/-- The Cartan involution $`h \mapsto (h^H)^{-1}` of {lean}`H` sends $`k \cdot \exp X` to
+$`k \cdot (\exp X)^{-1}`. -/
 theorem restrictStarInv_mul_subgroupOfCartanHomeomorphOfIsClosed
     (k : (unitarySubgroup (GL n 𝕜)).subgroupOf H) (X : H.hermitianLieSubmodule) :
     H.restrictStarInv hstar (k * H.subgroupOfCartanHomeomorphOfIsClosed hH hstar hfin (1, X)) =

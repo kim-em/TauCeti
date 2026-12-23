@@ -7,26 +7,29 @@ module
 
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import TauCeti.Analysis.LaplaceTransform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace transforms on vertical lines as Fourier integrals
 
-On the vertical line through `s`, the one-sided Laplace transform is a Fourier integral: the value
-at `s + i y` is the angular-frequency Fourier integral at `y` of the damped function
-`t ↦ exp (-s t) • f t`,
+On the vertical line through $`s`, the one-sided Laplace transform is a Fourier integral: the value
+at $`s + i y` is the angular-frequency Fourier integral at $`y` of the damped function
+$`t \mapsto \exp(-s t) \cdot f(t)`,
 
-`∫ t, exp (-(s + i y) t) • f t ∂μ = ∫ t, exp (-i y t) • (exp (-s t) • f t) ∂μ`.
+$`\int \exp(-(s + i y) t) \cdot f(t) \, d\mu(t) = \int \exp(-i y t) \cdot (\exp(-s t) \cdot f(t)) \, d\mu(t)`.
 
-In Mathlib's vector Fourier integral this is the character `Real.probChar`, `x ↦ exp (i x)`, paired
-by multiplication `LinearMap.mul ℝ ℝ`. This identification lets Laplace transforms be handled with
-Mathlib's Fourier API, for instance its Fubini identity
-`VectorFourier.integral_fourierIntegral_smul_eq_flip` and its continuity theorem
-`VectorFourier.fourierIntegral_continuous`.
+In Mathlib's vector Fourier integral this is the character {name}`Real.probChar`,
+$`x \mapsto \exp(i x)`, paired by multiplication {lean}`LinearMap.mul ℝ ℝ`. This identification lets
+Laplace transforms be handled with Mathlib's Fourier API, for instance its Fubini identity
+{name}`VectorFourier.integral_fourierIntegral_smul_eq_flip` and its continuity theorem
+{name}`VectorFourier.fourierIntegral_continuous`.
 
 ## Main results
 
-* `TauCeti.HasLaplace.fourierIntegral_probChar_eq`: if `f` has Laplace transform `z` at `s + i y`,
-  then the Fourier integral of `t ↦ exp (-s t) • f t` at `y` is `z`.
+* {forward}`TauCeti.HasLaplace.fourierIntegral_probChar_eq`: if $`f` has Laplace transform $`z` at
+  $`s + i y`, then the Fourier integral of $`t \mapsto \exp(-s t) \cdot f(t)` at $`y` is $`z`.
 -/
 
 public section
@@ -35,10 +38,11 @@ open Complex MeasureTheory
 
 namespace TauCeti
 
-/-- **A Laplace transform on a vertical line is a Fourier integral.** If `f` has Laplace transform
-`z` at `s + i y` with respect to `μ`, then the Fourier integral of the damped function
-`t ↦ exp (-s t) • f t` at frequency `y`, for the character `Real.probChar` and the pairing
-`LinearMap.mul ℝ ℝ`, that is `∫ t, exp (-i y t) • (exp (-s t) • f t) ∂μ`, is `z`. -/
+/-- *A Laplace transform on a vertical line is a Fourier integral.* If {lean}`f` has Laplace
+transform {lean}`z` at $`s + i y` with respect to {lean}`μ`, then the Fourier integral of the damped
+function $`t \mapsto \exp(-s t) \cdot f(t)` at frequency {lean}`y`, for the character
+{name}`Real.probChar` and the pairing {lean}`LinearMap.mul ℝ ℝ`, that is
+$`\int \exp(-i y t) \cdot (\exp(-s t) \cdot f(t)) \, d\mu(t)`, is {lean}`z`. -/
 theorem HasLaplace.fourierIntegral_probChar_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℝ → E} {s : ℂ} {z : E} {y : ℝ} {μ : Measure ℝ}
     (hf : HasLaplace f (s + y * I) z μ) :

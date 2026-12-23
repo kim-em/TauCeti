@@ -9,20 +9,27 @@ public import TauCeti.Analysis.LaplaceTransform.Basic
 public import Mathlib.Analysis.Calculus.DSlope
 import TauCeti.Analysis.Complex.Taylor.RapidDecay
 import TauCeti.Analysis.LaplaceTransform.PostWidder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A quantitative Tauberian theorem for Laplace transforms
 
-`TauCeti.eventually_norm_le_inv_pow_of_hasLaplace_dslope` gives inverse-power decay of every
-order for a Lipschitz function whose Laplace transform continues as a divided difference in
-a logarithmic region. It combines the Cauchy estimate
-`eventually_norm_normalized_iteratedDeriv_dslope_le_inv_pow` with the Post–Widder approximation
-`norm_smul_iteratedDeriv_sub_le_of_hasLaplace`.
+{forward}`TauCeti.eventually_norm_le_inv_pow_of_hasLaplace_dslope` gives inverse-power decay of
+every order for a Lipschitz function whose Laplace transform continues as a divided difference in a
+logarithmic region. It combines the Cauchy estimate
+{name (full := TauCeti.eventually_norm_normalized_iteratedDeriv_dslope_le_inv_pow)}`eventually_norm_normalized_iteratedDeriv_dslope_le_inv_pow`
+with the Post–Widder approximation
+{name (full := TauCeti.norm_smul_iteratedDeriv_sub_le_of_hasLaplace)}`norm_smul_iteratedDeriv_sub_le_of_hasLaplace`.
 
-The estimate is `New.eventually_abs_le_inv_pow_of_transform` in
-`grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`
+The estimate is the source's auxiliary lemma in
+[grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean][Tauberian] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1]
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[Tauberian]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -32,11 +39,12 @@ open scoped Nat NNReal Topology
 
 namespace TauCeti
 
-/-- Suppose the Laplace transform of a complex Banach-valued function Lipschitz on `(0, ∞)`
-agrees on a right half-plane with the translated divided difference `z ↦ dslope F 1 (1 + z)`.
-If, for every sufficiently large `l`, `F` is holomorphic at each point of the region
-`Re z ≥ 1 - 1 / l ^ A`, `‖z‖ ≤ exp l` and uniformly bounded there by `l ^ A`, then
-the function decays faster than every inverse power at infinity. -/
+/-- Suppose the Laplace transform of a complex Banach-valued function Lipschitz on $`(0, \infty)`
+agrees on a right half-plane with the translated divided difference
+{lean}`fun z : ℂ => dslope F 1 (1 + z)`. If, for every sufficiently large $`l`, {lean}`F` is
+holomorphic at each point of the region $`\operatorname{Re} z \ge 1 - 1 / l^A`, $`\|z\| \le \exp l`
+and uniformly bounded there by $`l^A`, then the function decays faster than every inverse power at
+infinity. -/
 theorem eventually_norm_le_inv_pow_of_hasLaplace_dslope {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f : ℝ → E} {F : ℂ → E}
     {K : ℝ≥0} {a : ℝ} {A : ℕ} (hf : LipschitzOnWith K f (Ioi 0))

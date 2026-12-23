@@ -8,33 +8,39 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import TauCeti.Analysis.LocallyConvex.WithSeminorms
 public import TauCeti.Analysis.Normed.Group.CompatibleNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The translation-invariant metric of a countable family of seminorms
 
-Let `p : ℕ → Seminorm 𝕜 E` be a countable family of seminorms. The function
-`x ↦ ∑' n, 2⁻¹ ^ n * min 1 (p n x)` is a group seminorm on `E`, the *Fréchet group seminorm*
-`SeminormFamily.frechetSeminorm p`. It is not homogeneous, but it is subadditive and symmetric,
-so `(x, y) ↦ p.frechetSeminorm (x - y)` is a translation-invariant pseudometric bounded by `2`.
+Let $`p : \mathbb{N} \to \operatorname{Seminorm}(\Bbbk, E)` be a countable family of seminorms. The
+function $`x \mapsto \sum_{n} (2^{-1})^n \min(1, p_n(x))` is a group seminorm on $`E`, the _Fréchet
+group seminorm_ {forward}`SeminormFamily.frechetSeminorm` of $`p`. It is not homogeneous, but it is
+subadditive and symmetric, so $`(x, y) \mapsto \operatorname{frechetSeminorm}(p)(x - y)` is a
+translation-invariant pseudometric bounded by $`2`.
 
-When the topology of `E` is induced by `p` (`WithSeminorms p`) and `E` carries its additive
-uniform structure, the small sublevel sets of `p.frechetSeminorm` form a basis of the
-neighbourhoods of `0` (`WithSeminorms.hasBasis_frechetSeminorm_lt`), and the corresponding
-entourages form a basis of the uniformity. Hence `p.frechetSeminorm` is the norm of a seminormed
-additive group structure on `E` whose uniformity *is* the given one
-(`WithSeminorms.toSeminormedAddCommGroup`), and a normed one when `E` is T₀
-(`WithSeminorms.toNormedAddCommGroup`). Mathlib's `WithSeminorms.firstCountableTopology` and
-`UniformSpace.pseudoMetricSpace` already give some compatible pseudometric, but not a
-translation-invariant one or an explicit formula in terms of the seminorms.
+When the topology of $`E` is induced by $`p` ({name}`WithSeminorms` $`p`) and $`E` carries its
+additive uniform structure, the small sublevel sets of {forward}`SeminormFamily.frechetSeminorm`
+of $`p` form a basis of the neighbourhoods of $`0`
+({forward}`WithSeminorms.hasBasis_frechetSeminorm_lt`), and the corresponding
+entourages form a basis of the uniformity. Hence {forward}`SeminormFamily.frechetSeminorm` of $`p`
+is the norm of a seminormed additive group structure on $`E` whose uniformity _is_ the given one
+({forward}`WithSeminorms.toSeminormedAddCommGroup`), and a normed one when $`E` is T₀
+({forward}`WithSeminorms.toNormedAddCommGroup`). Mathlib's
+{name}`WithSeminorms.firstCountableTopology` and {name}`UniformSpace.pseudoMetricSpace` already give
+some compatible pseudometric, but not a translation-invariant one or an explicit formula in terms of
+the seminorms.
 
-Since the uniformity of `WithSeminorms.toSeminormedAddCommGroup` is the given one, the
-completeness criterion `WithSeminorms.completeSpace_iff` (a countable family: the space is
+Since the uniformity of {forward}`WithSeminorms.toSeminormedAddCommGroup` is the given one, the
+completeness criterion {name}`WithSeminorms.completeSpace_iff` (a countable family: the space is
 complete if and only if every sequence that is Cauchy for each seminorm converges) is equally
 the completeness criterion of the Fréchet metric.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw-Hill (1991), §1.38, which builds a
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw-Hill (1991), §1.38, which builds a
   compatible translation-invariant metric from a countable separating family of seminorms by
   an equivalent formula.
 -/
@@ -50,15 +56,17 @@ namespace SeminormFamily
 variable {𝕜 E : Type*} [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
 variable (p : SeminormFamily 𝕜 E ℕ)
 
-/-- The terms `2⁻¹ ^ n * min 1 (p n x)` are dominated by the geometric series `2⁻¹ ^ n`. -/
+/-- The terms $`{2^{-1}}^n \cdot \min(1, p(n, x))` are dominated by the geometric series
+$`{2^{-1}}^n`. -/
 private theorem summable_frechetTerm (x : E) :
     Summable fun n ↦ (2⁻¹ : ℝ) ^ n * min 1 (p n x) :=
   (summable_geometric_of_lt_one (by norm_num) (by norm_num)).of_nonneg_of_le
     (fun n ↦ by positivity) fun n ↦ mul_le_of_le_one_right (by positivity) (min_le_left _ _)
 
-/-- The **Fréchet group seminorm** `x ↦ ∑' n, 2⁻¹ ^ n * min 1 (p n x)` of a countable family of
-seminorms. Each term is truncated at `1` and weighted by `2⁻¹ ^ n`, so the series converges and
-is bounded by `2`. It is subadditive and invariant under negation, but not homogeneous. -/
+/-- The *Fréchet group seminorm* $`x \mapsto \sum_{n} (2^{-1})^n \min(1, p_n(x))` of a countable
+family of seminorms. Each term is truncated at $`1` and weighted by $`{2^{-1}}^n`, so the series
+converges and is bounded by $`2`. It is subadditive and invariant under negation, but not
+homogeneous. -/
 def frechetSeminorm : AddGroupSeminorm E where
   toFun x := ∑' n, (2⁻¹ : ℝ) ^ n * min 1 (p n x)
   map_zero' := by simp
@@ -79,7 +87,7 @@ theorem frechetSeminorm_apply (x : E) :
     p.frechetSeminorm x = ∑' n, (2⁻¹ : ℝ) ^ n * min 1 (p n x) :=
   (rfl)
 
-/-- The Fréchet group seminorm is bounded by `2`. -/
+/-- The Fréchet group seminorm is bounded by $`2`. -/
 theorem frechetSeminorm_le_two (x : E) : p.frechetSeminorm x ≤ 2 := by
   rw [frechetSeminorm_apply]
   refine le_trans ?_ tsum_geometric_inv_two.le
@@ -93,7 +101,7 @@ theorem pow_mul_min_le_frechetSeminorm (x : E) (n : ℕ) :
   (summable_frechetTerm p x).le_tsum n fun m _ ↦ by positivity
 
 /-- A bound on the Fréchet group seminorm controls each seminorm of the family: if
-`p.frechetSeminorm x < 2⁻¹ ^ n * min 1 ε`, then `p n x < ε`. -/
+{lean}`p.frechetSeminorm x < 2⁻¹ ^ n * min 1 ε`, then {lean}`p n x < ε`. -/
 theorem lt_of_frechetSeminorm_lt {x : E} {n : ℕ} {ε : ℝ}
     (h : p.frechetSeminorm x < 2⁻¹ ^ n * min 1 ε) : p n x < ε := by
   have hmin : min 1 (p n x) < min 1 ε :=
@@ -102,7 +110,7 @@ theorem lt_of_frechetSeminorm_lt {x : E} {n : ℕ} {ε : ℝ}
   exact hmin.not_ge (min_le_min_left 1 hle)
 
 /-- Finitely many seminorms of the family control the Fréchet group seminorm up to the tail of
-the geometric series: `p.frechetSeminorm x ≤ 2 * (range N).sup p x + 2 * 2⁻¹ ^ N`. -/
+the geometric series: {lean}`p.frechetSeminorm x ≤ 2 * (Finset.range N).sup p x + 2 * 2⁻¹ ^ N`. -/
 theorem frechetSeminorm_le (x : E) (N : ℕ) :
     p.frechetSeminorm x ≤ 2 * (Finset.range N).sup p x + 2 * 2⁻¹ ^ N := by
   set s := (Finset.range N).sup p x
@@ -141,8 +149,9 @@ section FrechetMetric
 variable {𝕜 E : Type*} [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {p : SeminormFamily 𝕜 E ℕ}
 
-/-- If the topology is induced by a countable family of seminorms `p`, the sublevel sets
-`{x | p.frechetSeminorm x < ε}`, `0 < ε`, form a basis of the neighbourhoods of `0`. -/
+/-- If the topology is induced by a countable family of seminorms {lean}`p`, the sublevel sets
+{lean}`fun ε : ℝ ↦ {x : E | p.frechetSeminorm x < ε}`, $`0 < \varepsilon`, form a basis of the
+neighbourhoods of $`0`. -/
 theorem hasBasis_frechetSeminorm_lt [TopologicalSpace E] (hp : WithSeminorms p) :
     (𝓝 (0 : E)).HasBasis (fun ε : ℝ ↦ 0 < ε) fun ε ↦ {x | p.frechetSeminorm x < ε} := by
   refine hp.hasBasis_zero_ball.to_hasBasis ?_ fun ε hε ↦ ?_
@@ -162,7 +171,8 @@ theorem hasBasis_frechetSeminorm_lt [TopologicalSpace E] (hp : WithSeminorms p) 
     exact (p.frechetSeminorm_le x N).trans_lt (by linarith)
 
 /-- If the topology of a uniform additive group is induced by a countable family of seminorms
-`p`, the entourages `{(x, y) | p.frechetSeminorm (x - y) < ε}`, `0 < ε`, form a basis of the
+{lean}`p`, the entourages {lean}`fun ε : ℝ ↦ {xy : E × E | p.frechetSeminorm (xy.1 - xy.2) < ε}`
+(pairs $`(x, y)` with $`x - y` below $`\varepsilon`), $`0 < \varepsilon`, form a basis of the
 uniformity. -/
 theorem hasBasis_uniformity_frechetSeminorm [UniformSpace E] [IsUniformAddGroup E]
     (hp : WithSeminorms p) :
@@ -173,9 +183,10 @@ theorem hasBasis_uniformity_frechetSeminorm [UniformSpace E] [IsUniformAddGroup 
   ext xy
   simp [map_sub_rev]
 
-/-- If the topology of a uniform additive group `E` is induced by a countable family of
-seminorms `p`, the uniformity of `E` is the uniformity of the pseudometric
-`(x, y) ↦ p.frechetSeminorm (-x + y)` of `AddGroupSeminorm.toSeminormedAddCommGroup`. -/
+/-- If the topology of a uniform additive group {lean}`E` is induced by a countable family of
+seminorms {lean}`p`, the uniformity of {lean}`E` is the uniformity of the pseudometric
+{lean}`fun x y : E ↦ p.frechetSeminorm (-x + y)` of
+{name}`AddGroupSeminorm.toSeminormedAddCommGroup`. -/
 theorem uniformity_eq_frechetSeminorm [UniformSpace E] [IsUniformAddGroup E]
     (hp : WithSeminorms p) :
     𝓤 E = @uniformity E p.frechetSeminorm.toSeminormedAddCommGroup.toUniformSpace := by
@@ -187,11 +198,11 @@ theorem uniformity_eq_frechetSeminorm [UniformSpace E] [IsUniformAddGroup E]
   rw [dist_eq_norm]
   rfl
 
-/-- The **Fréchet metric** of a countable family of seminorms inducing the topology of a uniform
-additive group `E`: the seminormed additive group structure on `E` with norm
-`p.frechetSeminorm`, hence distance `p.frechetSeminorm (x - y)`. Its uniformity is
-definitionally the given one, so it is compatible with the topology and the uniform structure
-of `E`. This is not an instance, since it depends on the choice of `p`. -/
+/-- The *Fréchet metric* of a countable family of seminorms inducing the topology of a uniform
+additive group {lean}`E`: the seminormed additive group structure on {lean}`E` with norm
+{lean}`p.frechetSeminorm`, hence distance {lean}`fun x y : E ↦ p.frechetSeminorm (x - y)`. Its
+uniformity is definitionally the given one, so it is compatible with the topology and the uniform
+structure of {lean}`E`. This is not an instance, since it depends on the choice of {lean}`p`. -/
 abbrev toSeminormedAddCommGroup [UniformSpace E] [IsUniformAddGroup E] (hp : WithSeminorms p) :
     SeminormedAddCommGroup E :=
   p.frechetSeminorm.toSeminormedAddCommGroupOfUniformity (uniformity_eq_frechetSeminorm hp)
@@ -203,20 +214,20 @@ theorem toSeminormedAddCommGroup_norm_eq (x : E) :
     @norm E hp.toSeminormedAddCommGroup.toNorm x = p.frechetSeminorm x :=
   (rfl)
 
-/-- The distance of the Fréchet metric is `p.frechetSeminorm (x - y)`. -/
+/-- The distance of the Fréchet metric is {lean}`p.frechetSeminorm (x - y)`. -/
 theorem toSeminormedAddCommGroup_dist_eq (x y : E) :
     @dist E hp.toSeminormedAddCommGroup.toDist x y = p.frechetSeminorm (x - y) :=
   @dist_eq_norm E hp.toSeminormedAddCommGroup x y
 
-/-- The uniform structure of the Fréchet metric is the given uniform structure of `E`. -/
+/-- The uniform structure of the Fréchet metric is the given uniform structure of {lean}`E`. -/
 theorem toSeminormedAddCommGroup_toUniformSpace :
     @PseudoMetricSpace.toUniformSpace E hp.toSeminormedAddCommGroup.toPseudoMetricSpace =
       ‹UniformSpace E› :=
   (rfl)
 
-/-- The **Fréchet metric** of a countable family of seminorms inducing the topology of a T₀
-uniform additive group `E` is a metric: the normed additive group structure on `E` with norm
-`p.frechetSeminorm`, whose uniformity is definitionally the given one. -/
+/-- The *Fréchet metric* of a countable family of seminorms inducing the topology of a T₀ uniform
+additive group {lean}`E` is a metric: the normed additive group structure on {lean}`E` with norm
+{lean}`p.frechetSeminorm`, whose uniformity is definitionally the given one. -/
 abbrev toNormedAddCommGroup [T0Space E] : NormedAddCommGroup E :=
   letI := hp.toSeminormedAddCommGroup
   NormedAddCommGroup.ofSeparation fun x hx ↦ by
@@ -228,12 +239,13 @@ theorem toNormedAddCommGroup_norm_eq [T0Space E] (x : E) :
     @norm E hp.toNormedAddCommGroup.toNorm x = p.frechetSeminorm x :=
   (rfl)
 
-/-- The distance of the normed Fréchet metric is `p.frechetSeminorm (x - y)`. -/
+/-- The distance of the normed Fréchet metric is {lean}`p.frechetSeminorm (x - y)`. -/
 theorem toNormedAddCommGroup_dist_eq [T0Space E] (x y : E) :
     @dist E hp.toNormedAddCommGroup.toDist x y = p.frechetSeminorm (x - y) :=
   @dist_eq_norm E hp.toNormedAddCommGroup.toSeminormedAddCommGroup x y
 
-/-- The uniform structure of the normed Fréchet metric is the given uniform structure of `E`. -/
+/-- The uniform structure of the normed Fréchet metric is the given uniform structure of {lean}`E`.
+-/
 theorem toNormedAddCommGroup_toUniformSpace [T0Space E] :
     @PseudoMetricSpace.toUniformSpace E
         hp.toNormedAddCommGroup.toMetricSpace.toPseudoMetricSpace =

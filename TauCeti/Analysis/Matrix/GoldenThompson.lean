@@ -9,48 +9,56 @@ public import TauCeti.Analysis.Matrix.LiebConcavity
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Matrix.Exponential.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Golden–Thompson inequality
 
-For Hermitian matrices `A` and `B`, the **Golden–Thompson inequality** states
+For Hermitian matrices $`A` and $`B`, the *Golden–Thompson inequality* states
 
-`Tr exp (A + B) ≤ Tr (exp A * exp B)`.
+$`\operatorname{Tr} \exp (A + B) \le \operatorname{Tr} (\exp A \cdot \exp B)`.
 
-When `A` and `B` commute, `exp (A + B) = exp A * exp B` and this is an equality; in general the
-exponential of a sum is not the product of the exponentials, but its trace is still dominated by
-the trace of that product. Writing `B = log M` for the positive definite `M = exp B`, the
-inequality reads `Tr exp (H + log M) ≤ Tr (exp H * M)` for Hermitian `H`.
+When $`A` and $`B` commute, $`\exp (A + B) = \exp A \cdot \exp B` and this is an equality; in
+general the exponential of a sum is not the product of the exponentials, but its trace is still
+dominated by the trace of that product. Writing $`B = \log M` for the positive definite
+$`M = \exp B`, the inequality reads
+$`\operatorname{Tr} \exp (H + \log M) \le \operatorname{Tr} (\exp H \cdot M)` for Hermitian $`H`.
 
-We deduce this second form from **Lieb's concavity theorem**: the map
-`f(M) = Tr exp (H + log M)` is concave on the positive definite matrices, so it lies below its
-tangent line at the identity. Along the segment `M_t = (1 - t) 1 + t M`, concavity gives
-`(1 - t) f(1) + t f(M) ≤ f(M_t)`. Since `log x ≤ x - 1`, the operator inequality
-`log M_t ≤ M_t - 1 = t (M - 1)` holds (`TauCeti.cfc_log_le_sub_one`), and the trace exponential
-is monotone in the Loewner order, so `f(M_t) ≤ g(t)` for `g(t) = Tr exp (H + t (M - 1))`. As
-`f(1) = g(0)`, this gives `f(M) ≤ g(0) + (g(t) - g(0)) / t` for every `0 < t < 1`, and letting
-`t → 0⁺` yields `f(M) ≤ g(0) + g'(0)`. The derivative of the trace exponential is
-`d/dt Tr exp (H + t K) = Tr (exp (H + t K) * K)` (`Matrix.hasDerivAt_trace_exp_add_smul`), so
-`g(0) + g'(0) = Tr (exp H * M)`.
+We deduce this second form from *Lieb's concavity theorem*: the map
+$`f(M) = \operatorname{Tr} \exp (H + \log M)` is concave on the positive definite matrices, so it
+lies below its tangent line at the identity. Along the segment $`M_t = (1 - t) 1 + t M`, concavity
+gives $`(1 - t) f(1) + t f(M) \le f(M_t)`. Since $`\log x \le x - 1`, the operator inequality
+$`\log M_t \le M_t - 1 = t (M - 1)` holds ({name}`TauCeti.cfc_log_le_sub_one`), and the trace
+exponential is monotone in the Loewner order, so $`f(M_t) \le g(t)` for
+$`g(t) = \operatorname{Tr} \exp (H + t (M - 1))`. As $`f(1) = g(0)`, this gives
+$`f(M) \le g(0) + (g(t) - g(0)) / t` for every $`0 < t < 1`, and letting $`t \to 0^+` yields
+$`f(M) \le g(0) + g'(0)`. The derivative of the trace exponential is
+$`\frac{d}{dt} \operatorname{Tr} \exp (H + t K) = \operatorname{Tr} (\exp (H + t K) \cdot K)`
+({name}`Matrix.hasDerivAt_trace_exp_add_smul`), so
+$`g(0) + g'(0) = \operatorname{Tr}(\exp H \cdot M)`.
 
 ## Main results
 
-* `Matrix.IsHermitian.re_trace_exp_add_cfc_log_le`: `Tr exp (H + log M) ≤ Tr (exp H * M)` for a
-  Hermitian `H` and a positive definite `M`.
-* `Matrix.IsHermitian.re_trace_exp_add_le_re_trace_exp_mul_exp`: **the Golden–Thompson
-  inequality** `Tr exp (A + B) ≤ Tr (exp A * exp B)` for Hermitian `A` and `B`.
+* {forward}`Matrix.IsHermitian.re_trace_exp_add_cfc_log_le`:
+  $`\operatorname{Tr} \exp (H + \log M) \le \operatorname{Tr} (\exp H \cdot M)` for a Hermitian $`H`
+  and a positive definite $`M`.
+* {forward}`Matrix.IsHermitian.re_trace_exp_add_le_re_trace_exp_mul_exp`: *the Golden–Thompson
+  inequality* $`\operatorname{Tr} \exp (A + B) \le \operatorname{Tr} (\exp A \cdot \exp B)` for
+  Hermitian $`A` and $`B`.
 
 Both inequalities compare real parts of traces, as in the rest of the trace-exponential
 API, and are stated for complex matrices because Lieb's theorem
-`Matrix.IsHermitian.concaveOn_re_trace_exp_add_cfc_log` is.
+{name}`Matrix.IsHermitian.concaveOn_re_trace_exp_add_cfc_log` is.
 
 ## References
 
-* S. Golden, *Lower bounds for the Helmholtz function*, Physical Review **137** (1965),
+* S. Golden, _Lower bounds for the Helmholtz function_, Physical Review *137* (1965),
   B1127–B1128.
-* C. J. Thompson, *Inequality with applications in statistical mechanics*, Journal of
-  Mathematical Physics **6** (1965), 1812–1813.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics **169**, Springer (1997),
+* C. J. Thompson, _Inequality with applications in statistical mechanics_, Journal of
+  Mathematical Physics *6* (1965), 1812–1813.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics *169*, Springer (1997),
   Section IX.3.
 -/
 
@@ -65,9 +73,11 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The Golden–Thompson inequality**, logarithmic form. For a Hermitian matrix `H` and a
-positive definite matrix `M`, `Tr exp (H + log M) ≤ Tr (exp H * M)`. This is the tangent-line
-bound at the identity for the concave function `M ↦ Tr exp (H + log M)` of Lieb's theorem. -/
+/-- *The Golden–Thompson inequality*, logarithmic form. For a Hermitian matrix {lean}`H` and a
+positive definite matrix {lean}`M`,
+$`\operatorname{Tr} \exp (H + \log M) \le \operatorname{Tr} (\exp H \cdot M)`. This is the
+tangent-line bound at the identity for the concave function
+$`M \mapsto \operatorname{Tr} \exp (H + \log M)` of Lieb's theorem. -/
 theorem IsHermitian.re_trace_exp_add_cfc_log_le {H M : Matrix n n ℂ} (hH : H.IsHermitian)
     (hM : M.PosDef) :
     RCLike.re (NormedSpace.exp (H + cfc Real.log M)).trace ≤
@@ -108,8 +118,8 @@ theorem IsHermitian.re_trace_exp_add_cfc_log_le {H M : Matrix n n ℂ} (hH : H.I
   · simp only [g, K, zero_smul, add_zero, mul_sub, mul_one, trace_sub, map_sub]
     ring
 
-/-- **The Golden–Thompson inequality.** For Hermitian matrices `A` and `B`,
-`Tr exp (A + B) ≤ Tr (exp A * exp B)`. -/
+/-- *The Golden–Thompson inequality.* For Hermitian matrices {lean}`A` and {lean}`B`,
+$`\operatorname{Tr} \exp (A + B) \le \operatorname{Tr} (\exp A \cdot \exp B)`. -/
 theorem IsHermitian.re_trace_exp_add_le_re_trace_exp_mul_exp {A B : Matrix n n ℂ}
     (hA : A.IsHermitian) (hB : B.IsHermitian) :
     RCLike.re (NormedSpace.exp (A + B)).trace ≤

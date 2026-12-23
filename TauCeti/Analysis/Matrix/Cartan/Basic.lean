@@ -17,64 +17,83 @@ public import TauCeti.Topology.Algebra.Star.Unitary
 import TauCeti.Analysis.Matrix.Polar.Deformation
 import TauCeti.Analysis.Calculus.ContDiff.Star
 import TauCeti.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cartan decomposition of `GL(n, 𝕜)` and `SL(n, 𝕜)` for `𝕜 = ℝ` or `ℂ`
+# The Cartan decomposition of $`\operatorname{GL}(n, \mathbb{k})` and
+$`\operatorname{SL}(n, \mathbb{k})` for $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`
 
-Over `𝕜 = ℝ` or `ℂ`, every invertible matrix `g` factors uniquely as `g = k * exp X` with `k`
-unitary (orthogonal when `𝕜 = ℝ`) and `X` Hermitian (symmetric when `𝕜 = ℝ`), and both factors
-depend continuously on `g`. In Lie-theoretic terms, `𝔤𝔩(n, 𝕜) = 𝔨 ⊕ 𝔭` is the eigenspace
-decomposition of the Cartan involution `X ↦ -Xᴴ`, with `𝔨` the skew-Hermitian and `𝔭` the Hermitian
-matrices, and the map `K × 𝔭 → G`, `(k, X) ↦ k * exp X`, is a homeomorphism from the product of the
-maximal compact subgroup `K = U(n, 𝕜)` and the vector space `𝔭` onto `G = GL(n, 𝕜)`.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, every invertible matrix $`g` factors uniquely as
+$`g = k \cdot \exp X` with $`k` unitary (orthogonal when $`\mathbb{k} = \mathbb{R}`) and $`X`
+Hermitian (symmetric when $`\mathbb{k} = \mathbb{R}`), and both factors depend continuously on $`g`.
+In Lie-theoretic terms, $`\mathfrak{gl}(n, \mathbb{k}) = \mathfrak{k} \oplus \mathfrak{p}` is the
+eigenspace decomposition of the Cartan involution $`X \mapsto -X^{\mathsf{H}}`, with $`\mathfrak{k}`
+the skew-Hermitian and $`\mathfrak{p}` the Hermitian matrices, and the map
+$`K \times \mathfrak{p} \to G`, $`(k, X) \mapsto k \cdot \exp X`, is a homeomorphism from the
+product of the maximal compact subgroup $`K = U(n, \mathbb{k})` and the vector space $`\mathfrak{p}`
+onto $`G = \operatorname{GL}(n, \mathbb{k})`.
 
 The general linear Cartan map is also a global real smooth diffeomorphism. Its unitary factor
 has the native embedded-subgroup atlas, and its Hermitian factor has its usual real vector-space
 smooth structure. For smooth statements, use the ℓ² operator norm scope and the local
-`Matrix.l2OpNormedAlgebraReal` instance.
+{name}`Matrix.l2OpNormedAlgebraReal` instance.
 
-This file specializes `TauCeti.cartanHomeomorph`, stated for complete normed real algebras with an
-isometric continuous functional calculus, to matrices. Those structures exist on `Matrix n n 𝕜` only
-for the scoped `ℓ²` operator norm, so the specialization is stated here for the default (entrywise)
-topology, which that norm induces.
+This file specializes {name}`TauCeti.cartanHomeomorph`, stated for complete normed real algebras
+with an isometric continuous functional calculus, to matrices. Those structures exist on
+{forward_lean}`Matrix n n 𝕜` only for the scoped $`\mathcal{l}^2` operator norm, so the
+specialization is stated here for the default (entrywise) topology, which that norm induces.
 
-The decomposition restricts to the special linear group: `SL(n, 𝕜) = SU(n, 𝕜) · exp 𝔭₀`, where
-`𝔭₀` is the space of trace-free Hermitian matrices, the Hermitian part of `𝔰𝔩(n, 𝕜)`. Indeed
-`det (k * exp X) = det k * exp (trace X)` with `|det k| = 1` and `exp (trace X) > 0`, so a product
-of determinant one has both factors of determinant one. This is the instance of
-`Subgroup.cartanHomeomorph` for the subgroup of determinant-one matrices, which is closed
-under conjugate transpose and contains the whole line `exp (t X)` once it contains `exp X`.
+The decomposition restricts to the special linear group:
+$`\operatorname{SL}(n, \mathbb{k}) = \operatorname{SU}(n, \mathbb{k}) \cdot \exp \mathfrak{p}_0`,
+where $`\mathfrak{p}_0` is the space of trace-free Hermitian matrices, the Hermitian part of
+$`\mathfrak{sl}(n, \mathbb{k})`. Indeed
+$`\det(k \cdot \exp X) = \det k \cdot \exp(\operatorname{trace}(X))` with $`|\det k| = 1` and
+$`\exp(\operatorname{trace}(X)) > 0`, so a product of determinant one has both factors of
+determinant one. This is the instance of {name}`Subgroup.cartanHomeomorph` for the subgroup of
+determinant-one matrices, which is closed under conjugate transpose and contains the whole line
+$`\exp(t(X))` once it contains $`\exp X`.
 
 ## Main declarations
 
-* `Matrix.GeneralLinearGroup.cartanHomeomorph`: the homeomorphism
-  `unitaryGroup n 𝕜 × selfAdjoint (Matrix n n 𝕜) ≃ₜ GL n 𝕜`, `(k, X) ↦ k * exp X`.
-* `Matrix.GeneralLinearGroup.val_cartanHomeomorph_apply`,
-  `Matrix.GeneralLinearGroup.cartanHomeomorph_symm_apply_fst`,
-  `Matrix.GeneralLinearGroup.coe_cartanHomeomorph_symm_apply_snd`: the map and its inverse, whose
-  factors are the unitary polar factor `g.polarUnitary` and the logarithm `log √(gᴴ g)` of the
-  positive polar factor, written `cfc Real.log`.
-* `Matrix.GeneralLinearGroup.unitaryCartanHomeomorph`: the same decomposition with its compact
-  factor the unitary subgroup of `GL n 𝕜`, on which `g ↦ (gᴴ)⁻¹` sends `k * exp X` to
-  `k * (exp X)⁻¹` (`Matrix.GeneralLinearGroup.starInv_mul_unitaryCartanHomeomorph`). Its inverse
-  has the same factors `g.polarUnitary` and `log √(gᴴ g)`
-  (`Matrix.GeneralLinearGroup.val_unitaryCartanHomeomorph_symm_apply_fst`,
-  `Matrix.GeneralLinearGroup.coe_unitaryCartanHomeomorph_symm_apply_snd`).
-* `Matrix.GeneralLinearGroup.cartanDiffeomorph`: the global real smooth diffeomorphism with
-  the native unitary-group manifold structure, with `cartanDiffeomorph_toHomeomorph`,
-  `val_cartanDiffeomorph_apply`, `cartanDiffeomorph_symm_apply_fst` and
-  `coe_cartanDiffeomorph_symm_apply_snd` identifying the underlying homeomorphism and coordinates.
-* `Matrix.SpecialLinearGroup.cartanHomeomorph`: the homeomorphism
-  `specialUnitaryGroup n 𝕜 × traceZeroSelfAdjoint n 𝕜 ≃ₜ SL n 𝕜`,
-  `(k, X) ↦ k * exp X`, with `Matrix.SpecialLinearGroup.val_cartanHomeomorph_apply`,
-  `Matrix.SpecialLinearGroup.coe_cartanHomeomorph_symm_apply_fst` and
-  `Matrix.SpecialLinearGroup.coe_cartanHomeomorph_symm_apply_snd` computing it and its inverse.
+* {forward}`Matrix.GeneralLinearGroup.cartanHomeomorph`: the homeomorphism
+  $`\operatorname{unitaryGroup}(n, \mathbb{k}) \times \operatorname{selfAdjoint}(\operatorname{Matrix}(n, n, \mathbb{k})) \simeq_{t} \operatorname{GL}(n, \mathbb{k})`,
+  $`(k, X) \mapsto k \cdot \exp X`.
+* {forward}`Matrix.GeneralLinearGroup.val_cartanHomeomorph_apply`,
+  {forward}`Matrix.GeneralLinearGroup.cartanHomeomorph_symm_apply_fst`,
+  {forward}`Matrix.GeneralLinearGroup.coe_cartanHomeomorph_symm_apply_snd`: the map and its inverse,
+  whose factors are the unitary polar factor $`\operatorname{polarUnitary}(g)` and the logarithm
+  $`\log \sqrt{g^{\mathsf{H}} g}` of the positive polar factor, written {name}`cfc` applied to
+  {name}`Real.log`.
+* {forward}`Matrix.GeneralLinearGroup.unitaryCartanHomeomorph`: the same decomposition with its
+  compact factor the unitary subgroup of $`\operatorname{GL} n \mathbb{k}`, on which
+  $`g \mapsto (g^{\mathsf{H}})^{-1}` sends $`k \cdot \exp X` to $`k \cdot (\exp X)^{-1}`
+  ({forward}`Matrix.GeneralLinearGroup.starInv_mul_unitaryCartanHomeomorph`). Its inverse has the
+  same factors $`\operatorname{polarUnitary}(g)` and $`\log \sqrt{g^{\mathsf{H}} g}`
+  ({forward}`Matrix.GeneralLinearGroup.val_unitaryCartanHomeomorph_symm_apply_fst`,
+  {forward}`Matrix.GeneralLinearGroup.coe_unitaryCartanHomeomorph_symm_apply_snd`).
+* {forward}`Matrix.GeneralLinearGroup.cartanDiffeomorph`: the global real smooth diffeomorphism with
+  the native unitary-group manifold structure, with
+  {forward (full := Matrix.GeneralLinearGroup.cartanDiffeomorph_toHomeomorph)}`cartanDiffeomorph_toHomeomorph`,
+  {forward (full := Matrix.GeneralLinearGroup.val_cartanDiffeomorph_apply)}`val_cartanDiffeomorph_apply`,
+  {forward (full := Matrix.GeneralLinearGroup.cartanDiffeomorph_symm_apply_fst)}`cartanDiffeomorph_symm_apply_fst`
+  and
+  {forward (full := Matrix.GeneralLinearGroup.coe_cartanDiffeomorph_symm_apply_snd)}`coe_cartanDiffeomorph_symm_apply_snd`
+  identifying the underlying homeomorphism and coordinates.
+* {forward}`Matrix.SpecialLinearGroup.cartanHomeomorph`: the homeomorphism
+  $`\operatorname{specialUnitaryGroup}(n, \mathbb{k}) \times \operatorname{traceZeroSelfAdjoint}(n, \mathbb{k}) \simeq_{t} \operatorname{SL}(n, \mathbb{k})`,
+  $`(k, X) \mapsto k \cdot \exp X`, with
+  {forward}`Matrix.SpecialLinearGroup.val_cartanHomeomorph_apply`,
+  {forward}`Matrix.SpecialLinearGroup.coe_cartanHomeomorph_symm_apply_fst` and
+  {forward}`Matrix.SpecialLinearGroup.coe_cartanHomeomorph_symm_apply_snd` computing it and its
+  inverse.
 
 ## References
 
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Chapter VI, Section 1.
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Section 2.5, Theorem 2.17.
 -/
 
@@ -89,9 +108,10 @@ namespace Matrix.GeneralLinearGroup
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
 variable (n 𝕜) in
-/-- **The Cartan decomposition of `GL(n, 𝕜)`**, for `𝕜 = ℝ` or `ℂ`: the map `(k, X) ↦ k * exp X` is
-a homeomorphism from the product of the unitary group (the orthogonal group when `𝕜 = ℝ`) and the
-Hermitian (symmetric) matrices onto the general linear group. -/
+/-- *The Cartan decomposition of $`\operatorname{GL}(n, \mathbb{k})`*, for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`: the map $`(k, X) \mapsto k \cdot \exp X` is a
+homeomorphism from the product of the unitary group (the orthogonal group when
+$`\mathbb{k} = \mathbb{R}`) and the Hermitian (symmetric) matrices onto the general linear group. -/
 def cartanHomeomorph : unitaryGroup n 𝕜 × selfAdjoint (Matrix n n 𝕜) ≃ₜ GL n 𝕜 := by
   -- The general statement needs a complete normed `ℝ`-algebra with an isometric functional
   -- calculus, which `Matrix n n 𝕜` is for the scoped `ℓ²` operator norm.
@@ -99,7 +119,8 @@ def cartanHomeomorph : unitaryGroup n 𝕜 × selfAdjoint (Matrix n n 𝕜) ≃�
   let := Matrix.l2OpNormedAlgebraReal (n := n) (𝕜 := 𝕜)
   exact TauCeti.cartanHomeomorph (Matrix n n 𝕜)
 
-/-- The Cartan decomposition map of `GL(n, 𝕜)` sends `(k, X)` to `k * exp X`. -/
+/-- The Cartan decomposition map of $`\operatorname{GL}(n, \mathbb{k})` sends $`(k, X)` to
+$`k \cdot \exp X`. -/
 @[simp]
 theorem val_cartanHomeomorph_apply (p : unitaryGroup n 𝕜 × selfAdjoint (Matrix n n 𝕜)) :
     (cartanHomeomorph n 𝕜 p : Matrix n n 𝕜) = p.1 * NormedSpace.exp (p.2 : Matrix n n 𝕜) := by
@@ -107,7 +128,7 @@ theorem val_cartanHomeomorph_apply (p : unitaryGroup n 𝕜 × selfAdjoint (Matr
   let := Matrix.l2OpNormedAlgebraReal (n := n) (𝕜 := 𝕜)
   exact TauCeti.val_cartanHomeomorph_apply p
 
-/-- The unitary factor of the Cartan decomposition of `g` is its polar unitary factor. -/
+/-- The unitary factor of the Cartan decomposition of {lean}`g` is its polar unitary factor. -/
 @[simp]
 theorem cartanHomeomorph_symm_apply_fst (g : GL n 𝕜) :
     ((cartanHomeomorph n 𝕜).symm g).1 = g.polarUnitary := by
@@ -115,7 +136,8 @@ theorem cartanHomeomorph_symm_apply_fst (g : GL n 𝕜) :
   let := Matrix.l2OpNormedAlgebraReal (n := n) (𝕜 := 𝕜)
   exact TauCeti.cartanHomeomorph_symm_apply_fst g
 
-/-- The Hermitian factor of the Cartan decomposition of `g` is the logarithm of `√(gᴴ g)`. -/
+/-- The Hermitian factor of the Cartan decomposition of {lean}`g` is the logarithm of
+$`\sqrt{g^{\mathsf{H}} g}`. -/
 @[simp]
 theorem coe_cartanHomeomorph_symm_apply_snd (g : GL n 𝕜) :
     (((cartanHomeomorph n 𝕜).symm g).2 : Matrix n n 𝕜) =
@@ -129,14 +151,14 @@ theorem coe_cartanHomeomorph_symm_apply_snd (g : GL n 𝕜) :
 /-! ### The Cartan decomposition with the unitary subgroup -/
 
 variable (n 𝕜) in
-/-- The Cartan decomposition `(k, X) ↦ k * exp X` of `GL n 𝕜`, with its compact factor the unitary
-subgroup of `GL n 𝕜`. -/
+/-- The Cartan decomposition $`(k, X) \mapsto k \cdot \exp X` of {lean}`GL n 𝕜`, with its compact
+factor the unitary subgroup of {lean}`GL n 𝕜`. -/
 def unitaryCartanHomeomorph :
     unitarySubgroup (GL n 𝕜) × selfAdjoint (Matrix n n 𝕜) ≃ₜ GL n 𝕜 :=
   ((TauCeti.unitarySubgroupUnitsContinuousMulEquiv (Matrix n n 𝕜)).toHomeomorph.prodCongr
     (Homeomorph.refl _)).trans (cartanHomeomorph n 𝕜)
 
-/-- The Cartan decomposition sends `(k, X)` to `k * exp X`. -/
+/-- The Cartan decomposition sends $`(k, X)` to $`k \cdot \exp X`. -/
 @[simp]
 theorem val_unitaryCartanHomeomorph_apply
     (p : unitarySubgroup (GL n 𝕜) × selfAdjoint (Matrix n n 𝕜)) :
@@ -147,21 +169,23 @@ theorem val_unitaryCartanHomeomorph_apply
   exact (congrArg Subtype.val (TauCeti.unitarySubgroupUnitsContinuousMulEquiv_apply p.1)).trans
     (unitarySubgroupUnitsEquiv_apply_coe _)
 
-/-- The unitary coordinate of `g` in the Cartan decomposition is its polar unitary factor. -/
+/-- The unitary coordinate of {lean}`g` in the Cartan decomposition is its polar unitary factor. -/
 @[simp]
 theorem val_unitaryCartanHomeomorph_symm_apply_fst (g : GL n 𝕜) :
     ((((unitaryCartanHomeomorph n 𝕜).symm g).1 : GL n 𝕜) : Matrix n n 𝕜) = g.polarUnitary := by
   simp [unitaryCartanHomeomorph, ContinuousMulEquiv.symm_toHomeomorph,
     TauCeti.unitarySubgroupUnitsContinuousMulEquiv_symm_apply]
 
-/-- The Hermitian coordinate of `g` in the Cartan decomposition is the logarithm of `√(gᴴ g)`. -/
+/-- The Hermitian coordinate of {lean}`g` in the Cartan decomposition is the logarithm of
+$`\sqrt{g^{\mathsf{H}} g}`.
+-/
 @[simp]
 theorem coe_unitaryCartanHomeomorph_symm_apply_snd (g : GL n 𝕜) :
     (((unitaryCartanHomeomorph n 𝕜).symm g).2 : Matrix n n 𝕜) =
       cfc Real.log (CFC.sqrt (star (g : Matrix n n 𝕜) * g)) := by
   simp [unitaryCartanHomeomorph]
 
-/-- The Cartan decomposition is `k` times its value at `(1, X)`. -/
+/-- The Cartan decomposition is $`k` times its value at $`(1, X)`. -/
 theorem unitaryCartanHomeomorph_apply_eq_mul
     (p : unitarySubgroup (GL n 𝕜) × selfAdjoint (Matrix n n 𝕜)) :
     unitaryCartanHomeomorph n 𝕜 p =
@@ -170,7 +194,8 @@ theorem unitaryCartanHomeomorph_apply_eq_mul
   simp only [val_unitaryCartanHomeomorph_apply, Units.val_mul, OneMemClass.coe_one,
     Units.val_one, one_mul]
 
-/-- The Cartan involution `g ↦ (gᴴ)⁻¹` sends `k * exp X` to `k * (exp X)⁻¹`. -/
+/-- The Cartan involution $`g \mapsto (g^{\mathsf{H}})^{-1}` sends $`k \cdot \exp X` to
+$`k \cdot (\exp X)^{-1}`. -/
 theorem starInv_mul_unitaryCartanHomeomorph (k : unitarySubgroup (GL n 𝕜))
     (X : selfAdjoint (Matrix n n 𝕜)) :
     TauCeti.starInv (GL n 𝕜) (k * unitaryCartanHomeomorph n 𝕜 (1, X)) =
@@ -227,12 +252,12 @@ private theorem contMDiff_cartanHomeomorph_symm :
       (congrArg Subtype.val (hsa.selfAdjointPart_apply ℝ).symm)
 
 variable (n 𝕜) in
-/-- The global real smooth Cartan diffeomorphism `(k, X) ↦ k * exp X` for invertible real or
-complex matrices. The unitary group carries its native embedded-subgroup smooth structure;
+/-- The global real smooth Cartan diffeomorphism $`(k, X) \mapsto k \cdot \exp X` for invertible
+real or complex matrices. The unitary group carries its native embedded-subgroup smooth structure;
 the Hermitian space carries the real vector-space structure from the ℓ² operator norm.
 
-To use this diffeomorphism, open the `Matrix.Norms.L2Operator` scope and enable
-`Matrix.l2OpNormedAlgebraReal` as a local instance. -/
+To use this diffeomorphism, run {lit}`open scoped Matrix.Norms.L2Operator` and enable
+{name}`Matrix.l2OpNormedAlgebraReal` as a local instance. -/
 def cartanDiffeomorph : (unitaryGroup n 𝕜 × selfAdjoint (Matrix n n 𝕜)) ≃ₘ^∞⟮
     (Unitary.model (Matrix n n 𝕜)).prod 𝓘(ℝ, selfAdjoint (Matrix n n 𝕜)),
     𝓘(ℝ, Matrix n n 𝕜)⟯ GL n 𝕜 where
@@ -248,7 +273,7 @@ theorem cartanDiffeomorph_toHomeomorph :
   intro p
   exact congrFun (Diffeomorph.coe_toHomeomorph (cartanDiffeomorph n 𝕜)) p
 
-/-- The Cartan diffeomorphism sends `(k, X)` to `k * exp X`. -/
+/-- The Cartan diffeomorphism sends $`(k, X)` to $`k \cdot \exp X`. -/
 @[simp]
 theorem val_cartanDiffeomorph_apply (p : unitaryGroup n 𝕜 × selfAdjoint (Matrix n n 𝕜)) :
     (cartanDiffeomorph n 𝕜 p : Matrix n n 𝕜) = p.1 * NormedSpace.exp (p.2 : Matrix n n 𝕜) :=
@@ -260,7 +285,8 @@ theorem cartanDiffeomorph_symm_apply_fst (g : GL n 𝕜) :
     ((cartanDiffeomorph n 𝕜).symm g).1 = g.polarUnitary :=
   cartanHomeomorph_symm_apply_fst g
 
-/-- The Hermitian coordinate of the inverse Cartan diffeomorphism is `log √(gᴴ g)`. -/
+/-- The Hermitian coordinate of the inverse Cartan diffeomorphism is
+$`\log \sqrt{g^{\mathsf{H}} g}`. -/
 @[simp]
 theorem coe_cartanDiffeomorph_symm_apply_snd (g : GL n 𝕜) :
     (((cartanDiffeomorph n 𝕜).symm g).2 : Matrix n n 𝕜) =
@@ -280,13 +306,15 @@ variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
 variable (n 𝕜) in
-/-- **The Cartan decomposition of `SL(n, 𝕜)`**, for `𝕜 = ℝ` or `ℂ`: the map `(k, X) ↦ k * exp X` is
-a homeomorphism from the product of the special unitary group (the special orthogonal group when
-`𝕜 = ℝ`) and the trace-free Hermitian (symmetric) matrices onto the special linear group.
+/-- *The Cartan decomposition of $`\operatorname{SL}(n, \mathbb{k})`*, for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`: the map $`(k, X) \mapsto k \cdot \exp X` is a
+homeomorphism from the product of the special unitary group (the special orthogonal group when
+$`\mathbb{k} = \mathbb{R}`) and the trace-free Hermitian (symmetric) matrices onto the special
+linear group.
 
-It is the restriction of the Cartan decomposition of `GL(n, 𝕜)` to the determinant-one matrices,
-which form a subgroup closed under conjugate transpose whose Hermitian Lie algebra elements are the
-trace-free Hermitian matrices (`Subgroup.cartanHomeomorph`). -/
+It is the restriction of the Cartan decomposition of $`\operatorname{GL}(n, \mathbb{k})` to the
+determinant-one matrices, which form a subgroup closed under conjugate transpose whose Hermitian Lie
+algebra elements are the trace-free Hermitian matrices ({name}`Subgroup.cartanHomeomorph`). -/
 def cartanHomeomorph :
     specialUnitaryGroup n 𝕜 × traceZeroSelfAdjoint n 𝕜 ≃ₜ SpecialLinearGroup n 𝕜 := by
   -- The general statement needs a complete normed `ℝ`-algebra with an isometric functional
@@ -324,7 +352,8 @@ def cartanHomeomorph :
   exact (eK.prodCongr eP).trans
     ((G.cartanHomeomorph hstar fun x hx h ↦ (hline x).2 ((hexpG hx).1 h)).trans eSL)
 
-/-- The Cartan decomposition map of `SL(n, 𝕜)` sends `(k, X)` to `k * exp X`. -/
+/-- The Cartan decomposition map of $`\operatorname{SL}(n, \mathbb{k})` sends $`(k, X)` to
+$`k \cdot \exp X`. -/
 @[simp]
 theorem val_cartanHomeomorph_apply
     (p : specialUnitaryGroup n 𝕜 × traceZeroSelfAdjoint n 𝕜) :
@@ -334,8 +363,8 @@ theorem val_cartanHomeomorph_apply
   let := Matrix.l2OpNormedAlgebraReal (n := n) (𝕜 := 𝕜)
   simp [cartanHomeomorph]
 
-/-- The special unitary factor of the Cartan decomposition of `g` is the polar unitary factor
-of `g`. -/
+/-- The special unitary factor of the Cartan decomposition of {lean}`g` is the polar unitary factor
+of {lean}`g`. -/
 @[simp]
 theorem coe_cartanHomeomorph_symm_apply_fst (g : SpecialLinearGroup n 𝕜) :
     (((cartanHomeomorph n 𝕜).symm g).1 : Matrix n n 𝕜) = (toGL g).polarUnitary := by
@@ -343,8 +372,8 @@ theorem coe_cartanHomeomorph_symm_apply_fst (g : SpecialLinearGroup n 𝕜) :
   let := Matrix.l2OpNormedAlgebraReal (n := n) (𝕜 := 𝕜)
   simp [cartanHomeomorph]
 
-/-- The trace-free Hermitian factor of the Cartan decomposition of `g` is the logarithm of
-`√(gᴴ g)`. -/
+/-- The trace-free Hermitian factor of the Cartan decomposition of {lean}`g` is the logarithm of
+$`\sqrt{g^{\mathsf{H}} g}`. -/
 @[simp]
 theorem coe_cartanHomeomorph_symm_apply_snd (g : SpecialLinearGroup n 𝕜) :
     ((((cartanHomeomorph n 𝕜).symm g).2 : selfAdjoint (Matrix n n 𝕜)) : Matrix n n 𝕜) =

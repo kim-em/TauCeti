@@ -8,36 +8,40 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.Analysis.Matrix.GrowthFactor
 public import TauCeti.LinearAlgebra.Matrix.PartialPivoting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Wilkinson's matrix: growth `2 ^ (n - 1)` under partial pivoting
+# Wilkinson's matrix: growth $`2^{n - 1}` under partial pivoting
 
-Wilkinson's matrix of order `n` has `1` on the diagonal and in the last column, `-1` below the
-diagonal and `0` elsewhere. On this matrix, Gaussian elimination with partial pivoting and the
-smallest-index tie rule makes no interchange: before stage `k`, the pivot is `1` and every entry
-below it in column `k` is `-1`, so all candidates tie and the current row is kept. Each stage adds
-row `k` to the rows below it, which clears column `k` below the diagonal and doubles the last
-column below row `k`. After `k` stages the last column is `2 ^ min i k` in row `i`, so the final
-upper triangular factor has last column `1, 2, 4, …, 2 ^ (n - 1)`, and the growth factor is
-`2 ^ (n - 1)`: the bound `2 ^ (n - 1)` for the growth factor of partial pivoting is attained.
+Wilkinson's matrix of order $`n` has $`1` on the diagonal and in the last column, $`-1` below the
+diagonal and $`0` elsewhere. On this matrix, Gaussian elimination with partial pivoting and the
+smallest-index tie rule makes no interchange: before stage $`k`, the pivot is $`1` and every entry
+below it in column $`k` is $`-1`, so all candidates tie and the current row is kept. Each stage adds
+row $`k` to the rows below it, which clears column $`k` below the diagonal and doubles the last
+column below row $`k`. After $`k` stages the last column is {forward_lean}`2 ^ min i k` in row $`i`,
+so the final upper triangular factor has last column $`1, 2, 4, \ldots, 2^{n - 1}`, and the growth
+factor is $`2^{n - 1}`: the bound $`2^{n - 1}` for the growth factor of partial pivoting is
+attained.
 
-With the largest-index tie rule the run interchanges rows (for `n = 3` it swaps the rows `0` and
-`2` and the growth factor is `2`), so the tie rule is needed for `n ≥ 3`.
+With the largest-index tie rule the run interchanges rows (for $`n = 3` it swaps the rows $`0` and
+$`2` and the growth factor is $`2`), so the tie rule is needed for $`n \ge 3`.
 
 ## Main definitions
 
-* `Matrix.wilkinsonMatrix n`: Wilkinson's matrix of order `n`.
+* {forward_lean}`Matrix.wilkinsonMatrix n`: Wilkinson's matrix of order $`n`.
 
 ## Main results
 
-* `Matrix.wilkinsonMatrix_growthFactor`: with the smallest-index tie rule, partial pivoting on
-  `wilkinsonMatrix n`, `n ≥ 1`, makes no interchange, the last column of the final matrix is
-  `1, 2, …, 2 ^ (n - 1)`, and the growth factor is `2 ^ (n - 1)`.
+* {forward}`Matrix.wilkinsonMatrix_growthFactor`: with the smallest-index tie rule, partial pivoting
+  on {forward_lean (ns := Matrix)}`wilkinsonMatrix n`, $`n \ge 1`, makes no interchange, the last
+  column of the final matrix is $`1, 2, \ldots, 2^{n - 1}`, and the growth factor is $`2^{n - 1}`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996, §9.3, p. 177.
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lecture 22, (22.4),
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, SIAM, 1996, §9.3, p. 177.
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Lecture 22, (22.4),
   pp. 165–166.
 -/
 
@@ -49,8 +53,8 @@ namespace Matrix
 
 open TauCeti (IsSmallestPivotIndex)
 
-/-- Wilkinson's matrix of order `n`: `1` on the diagonal and in the last column, `-1` below the
-diagonal, and `0` elsewhere. -/
+/-- Wilkinson's matrix of order {lean}`n`: $`1` on the diagonal and in the last column, $`-1` below
+the diagonal, and $`0` elsewhere. -/
 def wilkinsonMatrix {R : Type*} [Zero R] [One R] [Neg R] (n : ℕ) : Matrix (Fin n) (Fin n) R :=
   of fun i j ↦ if i = j ∨ (j : ℕ) + 1 = n then 1 else if j < i then -1 else 0
 
@@ -61,9 +65,9 @@ theorem wilkinsonMatrix_apply {R : Type*} [Zero R] [One R] [Neg R] (n : ℕ) (i 
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- The matrix of a partial pivoting run on Wilkinson's matrix before stage `k`: the columns
-`j < k` are cleared below the diagonal, the other columns are those of Wilkinson's matrix, except
-that the last column is `2 ^ min i k` in row `i`. -/
+/-- The matrix of a partial pivoting run on Wilkinson's matrix before stage {lean}`k`: the columns
+$`j < k` are cleared below the diagonal, the other columns are those of Wilkinson's matrix, except
+that the last column is {forward_lean}`2 ^ min i k` in row $`i`. -/
 private def wilkinsonStage (n k : ℕ) : Matrix (Fin n) (Fin n) 𝕜 :=
   of fun i j ↦ if (j : ℕ) + 1 = n then 2 ^ min (i : ℕ) k else if i = j then 1 else
     if j < i ∧ k ≤ (j : ℕ) then -1 else 0
@@ -82,8 +86,8 @@ private theorem wilkinsonStage_zero :
   · simp [hj]
   · by_cases hij : i = j <;> simp [hj, hij]
 
-/-- One stage of elimination at `k` on the matrix before stage `k` gives the matrix before stage
-`k + 1`: row `k` is added to the rows below it. -/
+/-- One stage of elimination at {lean}`k` on the matrix before stage {lean}`k` gives the matrix
+before stage $`k + 1`: row {lean}`k` is added to the rows below it. -/
 private theorem gaussStep_wilkinsonStage (k : Fin n) :
     gaussStep (wilkinsonStage n k : Matrix (Fin n) (Fin n) 𝕜) k = wilkinsonStage n (k + 1) := by
   ext i j
@@ -117,8 +121,8 @@ private theorem gaussStep_wilkinsonStage (k : Fin n) :
   simp only [hjn, ↓reduceIte, Fin.ext_iff, Fin.lt_def]
   split_ifs <;> first | omega | simp
 
-/-- Before stage `k`, the pivot candidates in column `k` all have modulus `1`, so with the
-smallest-index tie rule the pivot row of stage `k` is row `k`. -/
+/-- Before stage {lean}`k`, the pivot candidates in column {lean}`k` all have modulus $`1`, so with
+the smallest-index tie rule the pivot row of stage {lean}`k` is row {lean}`k`. -/
 private theorem pivot_eq_self_of_wilkinsonStage {p : Fin n → Fin n}
     {B : Fin (n + 1) → Matrix (Fin n) (Fin n) 𝕜} (hp : ∀ k, k ≤ p k)
     (hs : IsSmallestPivotIndex p B) (k : Fin n) (hk : B k.castSucc = wilkinsonStage n k) :
@@ -141,7 +145,7 @@ private theorem apply_eq_wilkinsonStage {p : Fin n → Fin n}
     rw [h.apply_succ, pivot_eq_self_of_wilkinsonStage h.le_pivot hs k ih]
     simp [ih, gaussStep_wilkinsonStage]
 
-/-- Every entry of a stage matrix has modulus at most `2 ^ (n - 1)`. -/
+/-- Every entry of a stage matrix has modulus at most $`2^{n - 1}`. -/
 private theorem entryMax_wilkinsonStage_le (k : ℕ) :
     entryMax (wilkinsonStage n k : Matrix (Fin n) (Fin n) 𝕜) ≤ 2 ^ (n - 1) := by
   refine entryMax_le_iff.2 fun i j ↦ ?_
@@ -155,10 +159,10 @@ private theorem entryMax_wilkinsonStage_le (k : ℕ) :
   · simpa using h1
   · simp
 
-/-- **Wilkinson's matrix attains the growth bound `2 ^ (n - 1)`.** With the smallest-index tie
-rule, partial pivoting on Wilkinson's matrix of order `n ≥ 1` makes no interchange, the last
-column of the final upper triangular matrix is `1, 2, 4, …, 2 ^ (n - 1)`, and the growth factor
-is `2 ^ (n - 1)`. -/
+/-- *Wilkinson's matrix attains the growth bound $`2^{n - 1}`.* With the smallest-index tie
+rule, partial pivoting on Wilkinson's matrix of order $`n \ge 1` makes no interchange, the last
+column of the final upper triangular matrix is $`1, 2, 4, \ldots, 2^{n - 1}`, and the growth factor
+is $`2^{n - 1}`. -/
 theorem wilkinsonMatrix_growthFactor (hn : 0 < n) {p : Fin n → Fin n}
     {B : Fin (n + 1) → Matrix (Fin n) (Fin n) 𝕜}
     (h : IsPartialPivotRun (wilkinsonMatrix n) p B) (hs : IsSmallestPivotIndex p B) :

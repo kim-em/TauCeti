@@ -12,26 +12,30 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.Topology.ContinuousMap.Weierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of the exponentials in `L¹(0, ∞)`
+# Density of the exponentials in $`L^1(0, \infty)`
 
-The functions `u ↦ e^{-βu}` with `β > 0` span a dense subspace of the real space
-`L¹(0, ∞)`; already the exponents `β = 1, 2, 3, …` suffice.
+The functions $`u \mapsto e^{-\beta u}` with $`\beta > 0` span a dense subspace of the real space
+$`L^1(0, \infty)`; already the exponents $`\beta = 1, 2, 3, \ldots` suffice.
 
 The proof follows W. Arendt, C. Batty, M. Hieber and F. Neubrander, *Vector-valued Laplace
 Transforms and Cauchy Problems*, 2nd ed., Birkhäuser, 2011, Lemma 1.7.1: under the substitution
-`x = e^{-u}`, a continuous compactly supported `g` becomes `u ↦ e^{-u} ψ(e^{-u})` with `ψ`
-continuous on `[0, 1]`, and a uniform polynomial approximation `p` of `ψ` (Weierstrass) gives
-`|g(u) - e^{-u} p(e^{-u})| ≤ ε e^{-u}`, where `e^{-u} p(e^{-u})` is a combination of the
-`e^{-(n+1)u}`. Compactly supported continuous functions are dense in `L¹`.
+$`x = e^{-u}`, a continuous compactly supported $`g` becomes $`u \mapsto e^{-u} \psi(e^{-u})` with
+$`\psi` continuous on $`[0, 1]`, and a uniform polynomial approximation $`p` of $`\psi`
+(Weierstrass) gives $`|g(u) - e^{-u} p(e^{-u})| \le \varepsilon e^{-u}`, where $`e^{-u} p(e^{-u})`
+is a combination of the $`e^{-(n+1)u}`. Compactly supported continuous functions are dense in
+$`L^1`.
 
 ## Main results
 
-* `TauCeti.topologicalClosure_span_exp_neg_natCast_add_one_mul_eq_top`: the span of the
-  functions `u ↦ e^{-(n+1)u}`, `n : ℕ`, is dense in `L¹(0, ∞)`.
-* `TauCeti.topologicalClosure_span_exp_neg_mul_eq_top`: the span of the functions
-  `u ↦ e^{-βu}`, `β > 0`, is dense in `L¹(0, ∞)`.
+* {forward}`TauCeti.topologicalClosure_span_exp_neg_natCast_add_one_mul_eq_top`: the span of the
+  functions $`u \mapsto e^{-(n+1)u}`, $`n : \mathbb{N}`, is dense in $`L^1(0, \infty)`.
+* {forward}`TauCeti.topologicalClosure_span_exp_neg_mul_eq_top`: the span of the functions
+  $`u \mapsto e^{-\beta u}`, $`\beta > 0`, is dense in $`L^1(0, \infty)`.
 -/
 
 public section
@@ -41,8 +45,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Every function `u ↦ e^{-u} p(e^{-u})` with `p` a real polynomial is, almost everywhere on
-`(0, ∞)`, an element of the span of the classes of the `u ↦ e^{-(n+1)u}`, `n : ℕ`. -/
+/-- Every function $`u \mapsto e^{-u} p(e^{-u})` with {lean}`p` a real polynomial is, almost
+everywhere on $`(0, \infty)`, an element of the span of the classes of the $`u \mapsto e^{-(n+1)u}`,
+$`n : \mathbb{N}`. -/
 private theorem exists_mem_span_exp_neg_ae_eq_eval (p : ℝ[X]) :
     ∃ H ∈ Submodule.span ℝ {g : Lp ℝ 1 (volume.restrict (Ioi (0 : ℝ))) | ∃ n : ℕ,
       (g : ℝ → ℝ) =ᵐ[volume.restrict (Ioi 0)] fun u ↦ Real.exp (-(n + 1) * u)},
@@ -65,8 +70,8 @@ private theorem exists_mem_span_exp_neg_ae_eq_eval (p : ℝ[X]) :
     congr 2
     ring
 
-/-- For `g` with compact support and continuous, the function `x ↦ g(-log x) / x` is
-continuous: it vanishes near `0`, where `-log x` leaves the support of `g`. -/
+/-- For {lean}`g` with compact support and continuous, the function $`x \mapsto g(-\log x) / x` is
+continuous: it vanishes near $`0`, where $`-\log x` leaves the support of {lean}`g`. -/
 private theorem continuous_comp_neg_log_mul_inv {g : ℝ → ℝ} (hg : Continuous g)
     (hgc : HasCompactSupport g) : Continuous fun x ↦ g (-Real.log x) * x⁻¹ := by
   obtain ⟨R, hR⟩ := hgc.isCompact.bddAbove
@@ -85,8 +90,8 @@ private theorem continuous_comp_neg_log_mul_inv {g : ℝ → ℝ} (hg : Continuo
     rw [image_eq_zero_of_notMem_tsupport fun h ↦ (hR h).not_gt hlog, zero_mul]
   · exact (hg.continuousAt.comp (Real.continuousAt_log hx).neg).mul (continuousAt_inv₀ hx)
 
-/-- **Density of the exponentials** (Arendt–Batty–Hieber–Neubrander, Lemma 1.7.1). The functions
-`u ↦ e^{-(n+1)u}`, `n : ℕ`, span a dense subspace of `L¹(0, ∞)`. -/
+/-- *Density of the exponentials* (Arendt–Batty–Hieber–Neubrander, Lemma 1.7.1). The functions
+$`u \mapsto e^{-(n+1)u}`, $`n : \mathbb{N}`, span a dense subspace of $`L^1(0, \infty)`. -/
 theorem topologicalClosure_span_exp_neg_natCast_add_one_mul_eq_top :
     (Submodule.span ℝ {g : Lp ℝ 1 (volume.restrict (Ioi (0 : ℝ))) | ∃ n : ℕ,
       (g : ℝ → ℝ) =ᵐ[volume.restrict (Ioi 0)] fun u ↦ Real.exp (-(n + 1) * u)}).topologicalClosure =
@@ -130,8 +135,8 @@ theorem topologicalClosure_span_exp_neg_natCast_add_one_mul_eq_top :
         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
         exact (ENNReal.ofReal_lt_ofReal_iff hε).2 (by linarith)
 
-/-- **Density of the exponentials** (Arendt–Batty–Hieber–Neubrander, Lemma 1.7.1). The functions
-`u ↦ e^{-βu}`, `β > 0`, span a dense subspace of `L¹(0, ∞)`. -/
+/-- *Density of the exponentials* (Arendt–Batty–Hieber–Neubrander, Lemma 1.7.1). The functions
+$`u \mapsto e^{-\beta u}`, $`\beta > 0`, span a dense subspace of $`L^1(0, \infty)`. -/
 theorem topologicalClosure_span_exp_neg_mul_eq_top :
     (Submodule.span ℝ {g : Lp ℝ 1 (volume.restrict (Ioi (0 : ℝ))) | ∃ β : ℝ, 0 < β ∧
       (g : ℝ → ℝ) =ᵐ[volume.restrict (Ioi 0)] fun u ↦ Real.exp (-β * u)}).topologicalClosure =

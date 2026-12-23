@@ -16,13 +16,15 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Exp.Complex
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Decay of the Fourier–Laplace integral
 
 The Laplace integral of an integrable function on the positive real half-line tends to zero
 as the spectral parameter escapes to infinity in the closed right half-plane. Integration
 by parts gives uniform decay for smooth compactly supported functions, and the Laplace
-kernel is uniformly bounded by one on the half-plane. Smooth approximation in `L¹` extends
+kernel is uniformly bounded by one on the half-plane. Smooth approximation in $`L^1` extends
 the limit to arbitrary integrable functions.
 -/
 

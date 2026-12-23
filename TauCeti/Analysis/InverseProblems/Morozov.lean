@@ -8,51 +8,61 @@ module
 public import TauCeti.Analysis.InverseProblems.Tikhonov.Basic
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morozov's discrepancy principle
 
-For a bounded operator `K : X →L[𝕜] Y` between Hilbert spaces, data `y` and a noise level `δ`,
-a *minimum norm solution with discrepancy `δ`* is an element `x` with `‖K x - y‖ ≤ δ` whose norm
-is least among all such elements. If some element has discrepancy at most `δ`, there is exactly
-one minimum norm solution, and it is `0` exactly when `‖y‖ ≤ δ`. When `K` has dense range and
-`0 < δ < ‖y‖`, it is the Tikhonov solution `R_α y` for a parameter `α > 0` chosen so that the
-residual `‖K R_α y - y‖` is exactly `δ` (*Morozov's discrepancy principle*), and that parameter
-satisfies `α (‖y‖ - δ) ≤ ‖K‖² δ`.
+For a bounded operator $`K`, a continuous $`\Bbbk`-linear map from $`X` to $`Y`, between Hilbert
+spaces, data $`y` and a noise level $`\delta`, a _minimum norm solution with discrepancy $`\delta`_
+is an element $`x` with $`\|K x - y\| \le \delta` whose norm is least among all such elements. If
+some element has discrepancy at most $`\delta`, there is exactly one minimum norm solution, and it
+is $`0` exactly when $`\|y\| \le \delta`. When $`K` has dense range and $`0 < \delta < \|y\|`, it is
+the Tikhonov solution $`R_{\alpha} y` for a parameter $`\alpha > 0` chosen so that the residual
+$`\|K R_{\alpha} y - y\|` is exactly $`\delta` (_Morozov's discrepancy principle_), and that
+parameter satisfies $`\alpha (\|y\| - \delta) \le \|K\|^2 \delta`.
 
-For an exact solution `x†` and data `yᵟ` with `‖yᵟ - K x†‖ ≤ δ`, the element `x†` itself has
-discrepancy at most `δ`, so the minimum norm solution `x` has `‖x‖ ≤ ‖x†‖`. This gives the
-error estimate `‖x - x†‖² ≤ 2 ‖x - x†‖ ‖x† - K* w‖ + 4 δ ‖w‖` for every `w`; for `x† = K* z` the
-error is at most `2 √(‖z‖ δ)`. For `x†` in the orthogonal complement of the kernel of `K`, which
-is the closure of the range of `K*` (`(ker K)ᗮ = closure (range K*)`), the error tends to `0` with
-`δ`, uniformly over the data.
+For an exact solution $`x^\dagger` and data $`y^\delta` with
+$`\|y^\delta - K x^\dagger\| \le \delta`, the element $`x^\dagger` itself has discrepancy at most
+$`\delta`, so the minimum norm solution $`x` has $`\|x\| \le \|x^\dagger\|`. This gives the error
+estimate $`\|x - x^\dagger\|^2 \le 2 \|x - x^\dagger\| \|x^\dagger - K^* w\| + 4 \delta \|w\|` for
+every $`w`; for $`x^\dagger = K^* z` the error is at most $`2 \sqrt{\|z\| \delta}`. For $`x^\dagger`
+in the orthogonal complement of the kernel of $`K`, which is the closure of the range of $`K^*`
+($`(\ker K)^\perp = \overline{\operatorname{range} K^*}`), the error tends to $`0` with $`\delta`,
+uniformly over the data.
 
 ## Main definitions
 
-* `TauCeti.IsMinNormDiscrepancySolution K y δ x`: `x` is a minimum norm solution with
-  discrepancy `δ`.
+* {forward}`TauCeti.IsMinNormDiscrepancySolution` K y δ x: $`x` is a minimum norm solution with
+  discrepancy $`\delta`.
 
 ## Main statements
 
-* `TauCeti.existsUnique_isMinNormDiscrepancySolution`: existence and uniqueness, and the
-  solution is `0` exactly when `‖y‖ ≤ δ`.
-* `TauCeti.IsMinNormDiscrepancySolution.unique`: uniqueness.
-* `TauCeti.isMinNormDiscrepancySolution_tikhonov`: for `α ≥ 0`, a Tikhonov solution with residual
-  `δ` is the minimum norm solution with discrepancy `δ`.
-* `TauCeti.exists_morozov_parameter`: Morozov's discrepancy principle.
-* `TauCeti.IsMinNormDiscrepancySolution.norm_sub_sq_le`: the error estimate.
-* `TauCeti.norm_sub_le_of_isMinNormDiscrepancySolution`: the rate `2 √(‖z‖ δ)` for `x† = K* z`.
-* `TauCeti.tendsto_isMinNormDiscrepancySolution`: convergence to `x†`, uniformly over the data.
+* {forward}`TauCeti.existsUnique_isMinNormDiscrepancySolution`: existence and uniqueness, and the
+  solution is $`0` exactly when $`\|y\| \le \delta`.
+* {forward}`TauCeti.IsMinNormDiscrepancySolution.unique`: uniqueness.
+* {forward}`TauCeti.isMinNormDiscrepancySolution_tikhonov`: for $`\alpha \ge 0`, a Tikhonov solution
+  with residual $`\delta` is the minimum norm solution with discrepancy $`\delta`.
+* {forward}`TauCeti.exists_morozov_parameter`: Morozov's discrepancy principle.
+* {forward}`TauCeti.IsMinNormDiscrepancySolution.norm_sub_sq_le`: the error estimate.
+* {forward}`TauCeti.norm_sub_le_of_isMinNormDiscrepancySolution`: the rate $`2 \sqrt{\|z\| \delta}`
+  for $`x^\dagger = K^* z`.
+* {forward}`TauCeti.tendsto_isMinNormDiscrepancySolution`: convergence to $`x^\dagger`, uniformly
+  over the data.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014: Definition 16.17, p. 334,
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014: Definition 16.17, p. 334,
   Theorem 16.18, p. 335, (16.20), p. 336, Theorems 16.19, p. 336, and 16.20, p. 337.
 
-The existence of the discrepancy parameter and the minimality of the Tikhonov solution with
-residual `δ` are adapted, from real to `RCLike` scalars, from B. Braams, `lean-NASC`
-(https://github.com/bjbraams/lean-NASC), `NASC/Regularization/LinearInverseProblems.lean`
-(`exists_tikhonov_discrepancy_eq`, `exists_morozov_parameter`).
+The existence of the discrepancy parameter and the minimality of the Tikhonov solution with residual
+$`\delta` are adapted, from real to {name}`RCLike` scalars, from B. Braams, lean-NASC
+(https://github.com/bjbraams/lean-NASC), file
+[NASC/Regularization/LinearInverseProblems.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/Regularization/LinearInverseProblems.lean)
+(the source's lemma on the existence of a Tikhonov parameter with residual equal to the discrepancy,
+{forward (full := TauCeti.exists_morozov_parameter)}`exists_morozov_parameter`).
 -/
 
 public section
@@ -67,17 +77,17 @@ section Normed
 variable {𝕜 X Y : Type*} [Semiring 𝕜] [SeminormedAddCommGroup X] [Module 𝕜 X]
   [SeminormedAddCommGroup Y] [Module 𝕜 Y] (K : X →L[𝕜] Y)
 
-/-- A **minimum norm solution with discrepancy `δ`**: `‖K x - y‖ ≤ δ`, and `x` has the least norm
-among all such elements. -/
+/-- A *minimum norm solution with discrepancy {lean}`δ`*: {lean}`‖K x - y‖ ≤ δ`, and {lean}`x` has
+the least norm among all such elements. -/
 def IsMinNormDiscrepancySolution (y : Y) (δ : ℝ) (x : X) : Prop :=
   ‖K x - y‖ ≤ δ ∧ ∀ z, ‖K z - y‖ ≤ δ → ‖x‖ ≤ ‖z‖
 
-/-- The defining formula of `TauCeti.IsMinNormDiscrepancySolution`. -/
+/-- The defining formula of {name}`TauCeti.IsMinNormDiscrepancySolution`. -/
 theorem isMinNormDiscrepancySolution_def (y : Y) (δ : ℝ) (x : X) :
     IsMinNormDiscrepancySolution K y δ x ↔ ‖K x - y‖ ≤ δ ∧ ∀ z, ‖K z - y‖ ≤ δ → ‖x‖ ≤ ‖z‖ :=
   Iff.rfl
 
-/-- Zero is a minimum norm solution with discrepancy `δ` exactly when `‖y‖ ≤ δ`. -/
+/-- Zero is a minimum norm solution with discrepancy {lean}`δ` exactly when $`\|y\| \le \delta`. -/
 @[simp]
 theorem isMinNormDiscrepancySolution_zero_iff {y : Y} {δ : ℝ} :
     IsMinNormDiscrepancySolution K y δ 0 ↔ ‖y‖ ≤ δ := by
@@ -90,7 +100,7 @@ section Uniqueness
 variable {𝕜 X Y : Type*} [RCLike 𝕜]
   [NormedAddCommGroup X] [InnerProductSpace 𝕜 X] [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- **Uniqueness of the minimum norm solution with discrepancy `δ`.** -/
+/-- *Uniqueness of the minimum norm solution with discrepancy {lean}`δ`.* -/
 theorem IsMinNormDiscrepancySolution.unique {K : X →L[𝕜] Y} {y : Y} {δ : ℝ} {x₁ x₂ : X}
     (h₁ : IsMinNormDiscrepancySolution K y δ x₁) (h₂ : IsMinNormDiscrepancySolution K y δ x₂) :
     x₁ = x₂ := by
@@ -109,9 +119,9 @@ theorem IsMinNormDiscrepancySolution.unique {K : X →L[𝕜] Y} {y : Y} {δ : �
     nlinarith [norm_nonneg x₁, norm_nonneg (x₁ + x₂)]
   exact sub_eq_zero.1 (norm_eq_zero.1 (by nlinarith [norm_nonneg (x₁ - x₂)]))
 
-/-- **Existence and uniqueness of the minimum norm solution with discrepancy `δ`**: if some
-element has discrepancy at most `δ`, there is exactly one minimum norm solution, and it is `0`
-exactly when `‖y‖ ≤ δ`. -/
+/-- *Existence and uniqueness of the minimum norm solution with discrepancy {lean}`δ`*: if some
+element has discrepancy at most {lean}`δ`, there is exactly one minimum norm solution, and it is
+$`0` exactly when $`\|y\| \le \delta`. -/
 theorem existsUnique_isMinNormDiscrepancySolution [CompleteSpace X] (K : X →L[𝕜] Y) {y : Y}
     {δ : ℝ} (hne : ∃ x, ‖K x - y‖ ≤ δ) :
     (∃! x, IsMinNormDiscrepancySolution K y δ x) ∧
@@ -139,8 +149,9 @@ variable {𝕜 X Y : Type*} [RCLike 𝕜]
   [NormedAddCommGroup X] [InnerProductSpace 𝕜 X] [CompleteSpace X]
   [NormedAddCommGroup Y] [InnerProductSpace 𝕜 Y] [CompleteSpace Y] (K : X →L[𝕜] Y)
 
-/-- For `α ≥ 0`, the Tikhonov solution `R_α y` whose residual `‖K R_α y - y‖` equals `δ` is the
-minimum norm solution with discrepancy `δ`. -/
+/-- For $`\alpha \ge 0`, the Tikhonov solution $`R_{\alpha} y` whose residual
+$`\|K R_{\alpha} y - y\|` equals {lean}`δ` is the minimum norm solution with discrepancy {lean}`δ`.
+-/
 theorem isMinNormDiscrepancySolution_tikhonov {α : ℝ} (hα : 0 ≤ α) {y : Y} {δ : ℝ}
     (hres : ‖K (tikhonov K α y) - y‖ = δ) :
     IsMinNormDiscrepancySolution K y δ (tikhonov K α y) := by
@@ -165,9 +176,9 @@ theorem isMinNormDiscrepancySolution_tikhonov {α : ℝ} (hα : 0 ≤ α) {y : Y
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1
     (le_of_mul_le_mul_left hsq hα)
 
-/-- **Morozov's discrepancy principle**: for dense range and `‖y‖ > δ > 0`, the minimum norm
-solution with discrepancy `δ` is the Tikhonov solution for a parameter `α > 0` with residual
-exactly `δ`, and `α (‖y‖ - δ) ≤ ‖K‖² δ`. -/
+/-- *Morozov's discrepancy principle*: for dense range and $`\|y\| > \delta > 0`, the minimum norm
+solution with discrepancy {lean}`δ` is the Tikhonov solution for a parameter $`\alpha > 0` with
+residual exactly {lean}`δ`, and $`\alpha (\|y\| - \delta) \le \|K\|^2 \delta`. -/
 theorem exists_morozov_parameter (hK : DenseRange K) {y : Y} {δ : ℝ} (hδ : 0 < δ)
     (hy : δ < ‖y‖) {x : X} (hx : IsMinNormDiscrepancySolution K y δ x) :
     ∃ α > 0, x = tikhonov K α y ∧ ‖K x - y‖ = δ ∧ α * (‖y‖ - δ) ≤ ‖K‖ ^ 2 * δ := by
@@ -207,9 +218,10 @@ theorem exists_morozov_parameter (hK : DenseRange K) {y : Y} {δ : ℝ} (hδ : 0
   refine ⟨α, hα, rfl, hres, ?_⟩
   simpa only [hres] using mul_sub_norm_tikhonov_sub_le K α y
 
-/-- **The error estimate of the discrepancy principle.** If `x†` has discrepancy at most `δ` for
-the data `yᵟ`, the minimum norm solution `x` with discrepancy `δ` satisfies
-`‖x - x†‖² ≤ 2 ‖x - x†‖ ‖x† - K* w‖ + 4 δ ‖w‖` for every `w`. -/
+/-- *The error estimate of the discrepancy principle.* If $`x^\dagger` has discrepancy at most
+{lean}`δ` for the data $`y^\delta`, the minimum norm solution {lean}`x` with discrepancy {lean}`δ`
+satisfies $`\|x - x^\dagger\|^2 \le 2 \|x - x^\dagger\| \|x^\dagger - K^* w\| + 4 \delta \|w\|` for
+every {lean}`w`. -/
 theorem IsMinNormDiscrepancySolution.norm_sub_sq_le {K : X →L[𝕜] Y} {xd : X} {δ : ℝ} {yδ : Y}
     (hyδ : ‖yδ - K xd‖ ≤ δ) {x : X} (hx : IsMinNormDiscrepancySolution K yδ δ x) (w : Y) :
     ‖x - xd‖ ^ 2 ≤ 2 * ‖x - xd‖ * ‖xd - adjoint K w‖ + 4 * δ * ‖w‖ := by
@@ -234,8 +246,8 @@ theorem IsMinNormDiscrepancySolution.norm_sub_sq_le {K : X →L[𝕜] Y} {xd : X
       (mul_le_mul_of_nonneg_right hK (norm_nonneg _)))
   linarith
 
-/-- **Rate of the discrepancy principle**: under the source condition `x† = K* z` the error of the
-minimum norm solution with discrepancy `δ` is at most `2 √(‖z‖ δ)`. -/
+/-- *Rate of the discrepancy principle*: under the source condition $`x^\dagger = K^* z` the error
+of the minimum norm solution with discrepancy {lean}`δ` is at most $`2 \sqrt{\|z\| \delta}`. -/
 theorem norm_sub_le_of_isMinNormDiscrepancySolution {xd : X} {z : Y} (hz : xd = adjoint K z)
     {δ : ℝ} {yδ : Y} (hyδ : ‖yδ - K xd‖ ≤ δ) {x : X}
     (hx : IsMinNormDiscrepancySolution K yδ δ x) :
@@ -246,9 +258,9 @@ theorem norm_sub_le_of_isMinNormDiscrepancySolution {xd : X} {z : Y} (hz : xd = 
   have hs := Real.sq_sqrt (mul_nonneg (norm_nonneg z) hδ)
   nlinarith [Real.sqrt_nonneg (‖z‖ * δ), norm_nonneg (x - xd)]
 
-/-- **Regularity of the discrepancy principle**: the minimum norm solutions with discrepancy `δ`
-for data `yᵟ` with `‖yᵟ - K x†‖ ≤ δ` converge to `x†`, uniformly over the data, when `x†` is
-orthogonal to the kernel. -/
+/-- *Regularity of the discrepancy principle*: the minimum norm solutions with discrepancy $`\delta`
+for data $`y^\delta` with $`\|y^\delta - K x^\dagger\| \le \delta` converge to $`x^\dagger`,
+uniformly over the data, when $`x^\dagger` is orthogonal to the kernel. -/
 theorem tendsto_isMinNormDiscrepancySolution {xd : X}
     (hxd : xd ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ) :
     ∀ ε > 0, ∃ δ₀ > 0, ∀ δ, 0 < δ → δ < δ₀ → ∀ (yδ : Y) (x : X), ‖yδ - K xd‖ ≤ δ →

@@ -8,15 +8,20 @@ module
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import TauCeti.LinearAlgebra.Matrix.Realify
 import TauCeti.Topology.Algebra.Matrix.Realify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of a realified matrix
 
-Realification `Matrix.realify`, `X + i Y ↦ [[X, -Y], [Y, X]]`, is a continuous `ℝ`-algebra
-homomorphism from `𝕜`-matrices to real matrices, for `𝕜 = ℝ` or `ℂ`. So it commutes with the
-exponential: `exp X.realify = (exp X).realify` (`Matrix.exp_realify`). This identifies the
-one-parameter subgroups of the realified general linear group with the realified one-parameter
-subgroups of `GL n 𝕜`.
+Realification {name}`Matrix.realify`, $`X + i Y \mapsto [[X, -Y], [Y, X]]`, is a continuous
+$`\mathbb{R}`-algebra homomorphism from $`\mathbb{k}`-matrices to real matrices, for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. So it commutes with the exponential:
+$`\exp(\operatorname{realify}(X)) = \operatorname{realify}(\exp(X))`
+({forward}`Matrix.exp_realify`). This identifies the one-parameter subgroups of the realified
+general linear group with the realified one-parameter subgroups of
+$`\operatorname{GL} n \mathbb{k}`.
 -/
 
 public section
@@ -29,7 +34,7 @@ open scoped Matrix.Norms.Operator
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- **Realification commutes with the exponential.** -/
+/-- *Realification commutes with the exponential.* -/
 theorem exp_realify (X : Matrix n n 𝕜) : exp X.realify = (exp X).realify := by
   -- `NormedSpace.map_exp` is stated for normed `ℚ`-algebras; the operator norms give normed
   -- `ℝ`-algebras, whose scalars this restricts.

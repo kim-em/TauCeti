@@ -11,41 +11,53 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.Exp.Damped
 import TauCeti.MeasureTheory.Integral.RpowLaplace
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The remainder bound of Watson's lemma
 
-If `G : ℝ → E`, with values in a real normed space, is `O(t^{s-1})` as `t → 0+`, then its
-Laplace integral `∫₀^∞ e^{-xt} G(t) dt` is `O(x^{-s})` as `x → +∞`, and for `G` with values in a
-complex normed space, `∫₀^∞ e^{-zt} G(t) dt` is `O((re z)^{-s})` as `re z → +∞`. One splits
-the integral at a small `δ`: near `0` the bound on `G` gives `O(x^{-s})` through the Gamma
-integral, and beyond `δ` the factor `e^{-xt}` contributes `O(e^{-δx})`, which is smaller than
-every power of `x`. This is the estimate behind Watson's lemma,
-`Asymptotics.hasAsymptoticExpansion_laplace` and `Asymptotics.hasAsymptoticExpansion_laplace_sector`
-of `TauCeti.Analysis.LaplaceTransform.Watson.Basic`; it is kept apart from that file so that the
-real estimate does not need the complex expansion, and apart from
-`TauCeti.MeasureTheory.Integral.RpowLaplace` so that its importers do not need
-`TauCeti.MeasureTheory.Integral.Exp.Damped`.
+If $`G : \mathbb{R} \to E`, with values in a real normed space, is $`O(t^{s-1})` as $`t \to 0+`,
+then its Laplace integral $`\int_0^\infty e^{-xt} G(t)\,dt` is $`O(x^{-s})` as $`x \to +\infty`, and
+for $`G` with values in a complex normed space, $`\int_0^\infty e^{-zt} G(t)\,dt` is
+$`O((re z)^{-s})` as $`re z \to +\infty`. One splits the integral at a small $`\delta`: near $`0`
+the bound on $`G` gives $`O(x^{-s})` through the Gamma integral, and beyond $`\delta` the factor
+$`e^{-xt}` contributes $`O(e^{-\delta x})`, which is smaller than every power of $`x`. This is the
+estimate behind Watson's lemma,
+{name (scope := "TauCeti.Analysis.LaplaceTransform.Watson.Basic")}`Asymptotics.hasAsymptoticExpansion_laplace`
+and
+{name (scope := "TauCeti.Analysis.LaplaceTransform.Watson.Basic")}`Asymptotics.hasAsymptoticExpansion_laplace_sector`
+of {module -checked}`TauCeti.Analysis.LaplaceTransform.Watson.Basic`; it is kept apart from that
+file so that the real estimate does not need the complex expansion, and apart from
+{module}`TauCeti.MeasureTheory.Integral.RpowLaplace` so that its importers do not need
+{module}`TauCeti.MeasureTheory.Integral.Exp.Damped`.
 
 ## Main results
 
-* `TauCeti.isBigO_integral_exp_neg_mul_smul`: Watson's remainder bound. If `G(t) = O(t^{s-1})`
-  as `t → 0+`, then `∫₀^∞ e^{-xt} G(t) dt = O(x^{-s})` as `x → +∞`. Near `0` it uses
-  `TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_le` of
-  `TauCeti.MeasureTheory.Integral.RpowLaplace`, and beyond a small `δ` the tail bound
-  `TauCeti.norm_setIntegral_Ioi_exp_neg_mul_smul_le` of
-  `TauCeti.MeasureTheory.Integral.Exp.Damped`, which is `O(e^{-δx})`.
-* `TauCeti.isBigO_integral_exp_neg_mul_rpow_smul`: the stretched-exponential version,
-  `∫₀^∞ e^{-z t^κ} G(t) dt = O(z^{-s/κ})` for `κ ≥ 0`, by the substitution `u = t^κ`.
-* `TauCeti.isBigO_integral_cexp_neg_mul_smul`: the same bound at a complex rate. If
-  `G(t) = O(t^{s-1})` as `t → 0+`, then `∫₀^∞ e^{-zt} G(t) dt = O((re z)^{-s})` along every filter
-  on `ℂ` along which `re z → +∞`, such as `z → ∞` in a closed sector `|arg z| ≤ θ < π/2`. The
-  norm of the integral is at most the real Laplace integral of `‖G‖` at `re z`.
+* {forward}`TauCeti.isBigO_integral_exp_neg_mul_smul`: Watson's remainder bound. If
+  $`G(t) = O(t^{s-1})` as $`t \to 0+`, then $`\int_0^\infty e^{-xt} G(t)\,dt = O(x^{-s})` as
+  $`x \to +\infty`. Near $`0` it uses {name}`TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_le` of
+  {module}`TauCeti.MeasureTheory.Integral.RpowLaplace`, and beyond a small $`\delta` the tail bound
+  {name}`TauCeti.norm_setIntegral_Ioi_exp_neg_mul_smul_le` of
+  {module}`TauCeti.MeasureTheory.Integral.Exp.Damped`, which is $`O(e^{-\delta x})`.
+* {forward}`TauCeti.isBigO_integral_exp_neg_mul_rpow_smul`: the stretched-exponential version,
+  $`\int_0^\infty e^{-z t^{\kappa}} G(t)\,dt = O(z^{-s/\kappa})` for $`\kappa \ge 0`, by the
+  substitution $`u = t^{\kappa}`.
+* {forward}`TauCeti.isBigO_integral_cexp_neg_mul_smul`: the same bound at a complex rate. If
+  $`G(t) = O(t^{s-1})` as $`t \to 0+`, then
+  $`\int_0^\infty e^{-zt} G(t)\,dt = O((\operatorname{re} z)^{-s})` along every filter on
+  $`\mathbb{C}` along which $`re z \to +\infty`, such as $`z \to \infty` in a closed sector
+  $`|\arg z| \le \theta < \pi/2`. The norm of the integral is at most the real Laplace integral of
+  $`\|G\|` at $`\operatorname{re} z`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-files `DLMFMathlib/Analysis/Asymptotics/Watson.lean` and
-`DLMFMathlib/Analysis/Asymptotics/WatsonKernel.lean`
-(`isBigO_integral_exp_neg_mul_rpow_mul` for the stretched-exponential estimate).
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+files
+[DLMFMathlib/Analysis/Asymptotics/Watson.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Asymptotics/Watson.lean)
+and
+[DLMFMathlib/Analysis/Asymptotics/WatsonKernel.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Asymptotics/WatsonKernel.lean)
+(the source's lemma on the integral of an exponential times a power for the stretched-exponential
+estimate).
 -/
 
 public section
@@ -59,7 +71,8 @@ open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- `isBigO_integral_exp_neg_mul_smul` when `t ↦ e^{-σt} G(t)` is integrable on `(0, ∞)`. -/
+/-- {forward}`isBigO_integral_exp_neg_mul_smul` when $`t \mapsto e^{-\sigma t} G(t)` is integrable
+on $`(0, \infty)`. -/
 private theorem isBigO_integral_exp_neg_mul_smul_of_integrableOn {G : ℝ → E} {s σ : ℝ}
     (hint : IntegrableOn (fun t => Real.exp (-σ * t) • G t) (Ioi 0))
     (hG : G =O[𝓝[>] 0] fun t => t ^ (s - 1)) :
@@ -106,9 +119,9 @@ private theorem isBigO_integral_exp_neg_mul_smul_of_integrableOn {G : ℝ → E}
   rw [hsplit, Real.exp_add, mul_right_comm]
   gcongr
 
-/-- **Watson's remainder bound.** If `G(t) = O(t^{s-1})` as `t → 0+`, then
-`∫₀^∞ e^{-xt} G(t) dt = O(x^{-s})` as `x → +∞`. If `t ↦ e^{-xt} G(t)` is integrable on `(0, ∞)`
-for no `x`, every integral is `0` and the bound holds trivially. -/
+/-- *Watson's remainder bound.* If $`G(t) = O(t^{s-1})` as $`t \to 0+`, then
+$`\int_0^\infty e^{-xt} G(t)\,dt = O(x^{-s})` as $`x \to +\infty`. If $`t \mapsto e^{-xt} G(t)` is
+integrable on $`(0, \infty)` for no $`x`, every integral is $`0` and the bound holds trivially. -/
 theorem isBigO_integral_exp_neg_mul_smul {G : ℝ → E} {s : ℝ}
     (hG : G =O[𝓝[>] 0] fun t => t ^ (s - 1)) :
     (fun x : ℝ => ∫ t in Ioi (0 : ℝ), Real.exp (-x * t) • G t) =O[atTop] fun x => x ^ (-s) := by
@@ -121,10 +134,11 @@ theorem isBigO_integral_exp_neg_mul_smul {G : ℝ → E} {s : ℝ}
     rw [h0]
     exact isBigO_zero _ _
 
-/-- **Watson's remainder bound for stretched exponentials.** If `G(t) = O(t^{s-1})` as `t → 0+`
-and `κ ≥ 0`, then `∫₀^∞ e^{-z t^κ} G(t) dt = O(z^{-s/κ})` as `z → +∞`. For `κ > 0` the
-substitution `u = t^κ` reduces it to `TauCeti.isBigO_integral_exp_neg_mul_smul`; for `κ = 0`,
-where `s / κ = 0`, the integral is `e^{-z} ∫₀^∞ G`, which is bounded. -/
+/-- *Watson's remainder bound for stretched exponentials.* If $`G(t) = O(t^{s-1})` as $`t \to 0+`
+and $`\kappa \ge 0`, then $`\int_0^\infty e^{-z t^{\kappa}} G(t)\,dt = O(z^{-s/\kappa})` as
+$`z \to +\infty`. For $`\kappa > 0` the substitution $`u = t^{\kappa}` reduces it to
+{name}`TauCeti.isBigO_integral_exp_neg_mul_smul`; for $`\kappa = 0`, where $`s / \kappa = 0`, the
+integral is $`e^{-z} \int_0^\infty G`, which is bounded. -/
 theorem isBigO_integral_exp_neg_mul_rpow_smul {G : ℝ → E} {κ s : ℝ} (hκ : 0 ≤ κ)
     (hG : G =O[𝓝[>] 0] fun t => t ^ (s - 1)) :
     (fun z : ℝ => ∫ t in Ioi (0 : ℝ), Real.exp (-z * t ^ κ) • G t) =O[atTop]
@@ -157,10 +171,10 @@ theorem isBigO_integral_exp_neg_mul_rpow_smul {G : ℝ → E} {κ s : ℝ} (hκ 
     ring_nf
   simpa only [hsub] using isBigO_integral_exp_neg_mul_smul hJ
 
-/-- **Watson's remainder bound at a complex rate.** If `G(t) = O(t^{s-1})` as `t → 0+`, then
-`∫₀^∞ e^{-zt} G(t) dt = O((re z)^{-s})` along every filter `l` on `ℂ` along which `re z → +∞`.
-The integral is at most the real Laplace integral of `‖G‖` at `re z`, which
-`isBigO_integral_exp_neg_mul_smul` bounds. -/
+/-- *Watson's remainder bound at a complex rate.* If $`G(t) = O(t^{s-1})` as $`t \to 0+`, then
+$`\int_0^\infty e^{-zt} G(t)\,dt = O((\operatorname{re} z)^{-s})` along every filter {lean}`l` on
+$`\mathbb{C}` along which $`re z \to +\infty`. The integral is at most the real Laplace integral of
+$`\|G\|` at $`\operatorname{re} z`, which {name}`isBigO_integral_exp_neg_mul_smul` bounds. -/
 theorem isBigO_integral_cexp_neg_mul_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     {G : ℝ → F} {s : ℝ} {l : Filter ℂ} (hl : Tendsto Complex.re l atTop)
     (hG : G =O[𝓝[>] 0] fun t => t ^ (s - 1)) :

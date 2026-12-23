@@ -7,34 +7,39 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The componentwise backward error of a linear system
 
-Let `A` be an `m × n` matrix over `𝕜 = ℝ` or `ℂ`, `y ∈ 𝕜ⁿ` an approximate solution of `A x = b`,
-and let `E ≥ 0` (an `m × n` real matrix) and `f ≥ 0` (a real vector) be entrywise tolerances.
-Write `r = b - A y` for the residual and `Dᵢ = ∑ⱼ E i j |y j| + f i`. If every row `i` with
-`Dᵢ = 0` has `rᵢ = 0`, then the least `ε ≥ 0` for which some `ΔA`, `Δb` with `|ΔA i j| ≤ ε E i j`
-and `|Δb i| ≤ ε f i` give `(A + ΔA) y = b + Δb` is
-`maxᵢ |rᵢ| / Dᵢ`. A row with `Dᵢ = 0` contributes `0` (Lean's division gives `0 / 0 = 0`), and
-the value is `0` when there are no rows (the supremum over the empty index set is `0`).
+Let $`A` be an $`m \times n` matrix over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`,
+$`y \in \mathbb{k}^n` an approximate solution of $`A x = b`, and let $`E \ge 0` (an $`m \times n`
+real matrix) and $`f \ge 0` (a real vector) be entrywise tolerances. Write $`r = b - A y` for the
+residual and $`D_i = \sum_j E(i, j) |y(j)| + f(i)`. If every row $`i` with $`D_i = 0` has
+$`r_i = 0`, then the least $`\varepsilon \ge 0` for which some $`\Delta A`, $`\Delta b` with
+$`|\Delta A(i, j)| \le \varepsilon E(i, j)` and $`|\Delta b(i)| \le \varepsilon f(i)` give
+$`(A + \Delta A) y = b + \Delta b` is $`\max_i |r_i| / D_i`. A row with $`D_i = 0` contributes $`0`
+(Lean's division gives $`0 / 0 = 0`), and the value is $`0` when there are no rows (the supremum
+over the empty index set is $`0`).
 
-With `E = |A|` and `f = |b|` this is the componentwise relative backward error.
+With $`E = |A|` and $`f = |b|` this is the componentwise relative backward error.
 
 ## Main statements
 
-* `Matrix.norm_sub_mulVec_apply_le`: row `i` of an admissible perturbation gives
-  `|rᵢ| ≤ ε Dᵢ`.
-* `Matrix.exists_norm_le_div_mul_and_add_mulVec_eq_add`: the perturbation `ΔA i j = dᵢ E i j c j`,
-  `Δb i = -dᵢ f i` with `dᵢ = rᵢ / Dᵢ` and a unit-modulus phase `c j` with `c j * y j = |y j|`
-  attains the bound.
-* `Matrix.isLeast_componentwise_backwardError`: the theorem of Oettli and Prager.
+* {forward}`Matrix.norm_sub_mulVec_apply_le`: row $`i` of an admissible perturbation gives
+  $`|r_i| \le \varepsilon D_i`.
+* {forward}`Matrix.exists_norm_le_div_mul_and_add_mulVec_eq_add`: the perturbation
+  $`\Delta A(i, j) = d_i E(i, j) c(j)`, $`\Delta b(i) = -d_i f(i)` with $`d_i = r_i / D_i` and a
+  unit-modulus phase $`c(j)` with $`c(j) y(j) = |y(j)|` attains the bound.
+* {forward}`Matrix.isLeast_componentwise_backwardError`: the theorem of Oettli and Prager.
 
 ## References
 
 * W. Oettli and W. Prager, *Compatibility of approximate solution of linear equations with given
   error bounds for coefficients and right-hand sides*, Numer. Math. 6 (1964), 405-409.
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, 2002,
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 2nd ed., SIAM, 2002,
   Theorem 7.3: the theorem, with the proof by an explicit perturbation that attains the bound.
 -/
 
@@ -42,8 +47,9 @@ public section
 
 namespace Matrix
 
-/-- Row `i` of a perturbed system `(A + ΔA) y = b + Δb` with `‖ΔA i j‖ ≤ ε E i j` and
-`‖Δb i‖ ≤ ε f i` bounds the residual: `‖(b - A y) i‖ ≤ ε (∑ j, E i j ‖y j‖ + f i)`. -/
+/-- Row {lean}`i` of a perturbed system $`(A + \Delta A) y = b + \Delta b` with
+$`\|\Delta A(i, j)\| \le \varepsilon E(i, j)` and $`\|\Delta b(i)\| \le \varepsilon f(i)` bounds the
+residual: {lean}`‖(b - A *ᵥ y) i‖ ≤ ε * (∑ j, E i j * ‖y j‖ + f i)`. -/
 theorem norm_sub_mulVec_apply_le {R m n : Type*} [NonUnitalSeminormedRing R] [Fintype n]
     {A ΔA : Matrix m n R} {y : n → R} {b Δb : m → R} {E : Matrix m n ℝ} {f : m → ℝ} {ε : ℝ}
     {i : m} (hΔA : ∀ j, ‖ΔA i j‖ ≤ ε * E i j) (hΔb : ‖Δb i‖ ≤ ε * f i)
@@ -62,10 +68,11 @@ theorem norm_sub_mulVec_apply_le {R m n : Type*} [NonUnitalSeminormedRing R] [Fi
 
 variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype n]
 
-/-- The perturbation of Oettli and Prager: if `E` and `f` are entrywise nonnegative and each row
-`i` with `∑ j, E i j ‖y j‖ + f i = 0` has zero residual, then some `ΔA`, `Δb` with
-`‖ΔA i j‖ ≤ δᵢ E i j` and `‖Δb i‖ ≤ δᵢ f i` give
-`(A + ΔA) y = b + Δb`, where `δᵢ = ‖(b - A y) i‖ / (∑ j, E i j ‖y j‖ + f i)`. -/
+/-- The perturbation of Oettli and Prager: if {lean}`E` and {lean}`f` are entrywise nonnegative and
+each row $`i` with $`\sum_j E(i, j) \|y(j)\| + f(i) = 0` has zero residual, then some $`\Delta A`,
+$`\Delta b` with $`\|\Delta A(i, j)\| \le \delta_i E(i, j)` and $`\|\Delta b(i)\| \le \delta_i f(i)`
+give $`(A + \Delta A) y = b + \Delta b`, where
+$`\delta_i = \|(b - A y)(i)\| / \left(\sum_j E(i, j) \|y(j)\| + f(i)\right)`. -/
 theorem exists_norm_le_div_mul_and_add_mulVec_eq_add
     (A : Matrix m n 𝕜) (y : n → 𝕜) (b : m → 𝕜) (E : Matrix m n ℝ) (f : m → ℝ)
     (hE : ∀ i j, 0 ≤ E i j) (hf : ∀ i, 0 ≤ f i)
@@ -102,10 +109,12 @@ theorem exists_norm_le_div_mul_and_add_mulVec_eq_add
     rw [add_mulVec, Pi.add_apply, Pi.add_apply, hmul]
     linear_combination this
 
-/-- **Oettli and Prager.** The least `ε ≥ 0` for which a perturbation `ΔA`, `Δb` with
-`‖ΔA i j‖ ≤ ε E i j` and `‖Δb i‖ ≤ ε f i` makes `y` an exact solution of
-`(A + ΔA) y = b + Δb` is `⨆ i, ‖(b - A y) i‖ / (∑ j, E i j ‖y j‖ + f i)`, provided that `E` and
-`f` are entrywise nonnegative and that each row with zero denominator has zero residual. -/
+/-- *Oettli and Prager.* The least $`\varepsilon \ge 0` for which a perturbation $`\Delta A`,
+$`\Delta b` with $`\|\Delta A(i, j)\| \le \varepsilon E(i, j)` and
+$`\|\Delta b(i)\| \le \varepsilon f(i)` makes {lean}`y` an exact solution of
+$`(A + \Delta A) y = b + \Delta b` is {lean}`⨆ i, ‖(b - A *ᵥ y) i‖ / (∑ j, E i j * ‖y j‖ + f i)`,
+provided that {lean}`E` and {lean}`f` are entrywise nonnegative and that each row with zero
+denominator has zero residual. -/
 theorem isLeast_componentwise_backwardError [Finite m]
     (A : Matrix m n 𝕜) (y : n → 𝕜) (b : m → 𝕜) (E : Matrix m n ℝ) (f : m → ℝ)
     (hE : ∀ i j, 0 ≤ E i j) (hf : ∀ i, 0 ≤ f i)

@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.LaplaceTransform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace transforms of real parts
 
-For a complex-valued function, the Laplace transform of its real part at `s` is the average of
-its transform at `s` and the conjugate of its transform at `conj s`. The same formula works for
-finitely supported real weights, without any sign condition. This is the averaging used for the
-real-valued family remainder in L. Alpöge's `Deduction.Gm`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+For a complex-valued function, the Laplace transform of its real part at $`s` is the average of its
+transform at $`s` and the conjugate of its transform at
+{forward_lean (ns := TauCeti.HasLaplace)}`conj s`. The same formula works for finitely supported
+real weights, without any sign condition. This is the averaging used for the real-valued family
+remainder in L. Alpöge's Deduction.Gm module
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -24,8 +28,9 @@ open scoped ComplexConjugate
 
 namespace TauCeti
 
-/-- The Laplace transform of the real part uses the transform values at both `s` and `conj s`.
-The real part is embedded back into `ℂ` so the transform parameter can be complex. -/
+/-- The Laplace transform of the real part uses the transform values at both {lean}`s` and
+{lean}`conj s`. The real part is embedded back into $`\mathbb{C}` so the transform parameter can be
+complex. -/
 theorem HasLaplace.ofReal_re {f : ℝ → ℂ} {s z w : ℂ} {μ : Measure ℝ}
     (hs : HasLaplace f s z μ) (hc : HasLaplace f (conj s) w μ) :
     HasLaplace (fun t ↦ Complex.ofReal (f t).re) s ((z + conj w) / 2) μ := by

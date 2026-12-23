@@ -10,11 +10,13 @@ public import TauCeti.Analysis.LaplaceTransform.Basic
 import Mathlib.Analysis.Complex.Convex
 import TauCeti.Analysis.Meromorphic.Identity
 
+set_option doc.verso true
+
 /-!
 # Conjugation of Laplace transforms and their meromorphic continuations
 
 Conjugating a scalar Laplace transform conjugates both the input and the spectral parameter
-(`TauCeti.HasLaplace.conj`). For a real input the symmetry persists after meromorphic
+({name}`TauCeti.HasLaplace.conj`). For a real input the symmetry persists after meromorphic
 continuation to a right half-plane: conjugate points have the same order, and at real poles the
 leading Laurent coefficient is real.
 Normal form is essential for the pointwise identity, since the transform does not prescribe the

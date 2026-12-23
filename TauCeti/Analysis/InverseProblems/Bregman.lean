@@ -12,31 +12,37 @@ public import TauCeti.Analysis.Convex.Subdifferential.Quadratic
 import TauCeti.Analysis.Convex.EffectiveDomain.Basic
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bregman distances and the Bregman error estimate of variational regularization
 
-Variational regularization of `K u = f` with noisy data `fᵟ` minimizes
-`½ ‖K u - fᵟ‖² + α J u`. Under the source condition `K* v ∈ ∂J(u†)`, the error of a minimizer
-is controlled in the symmetric Bregman distance of `TauCeti.Analysis.Convex.Bregman`.
-Subgradients are taken with `TauCeti.subdifferential` for the pairing
-`(topDualPairing ℝ U).flip` of `U` with its dual. The adjoint functional `K* v = ⟪v, K ·⟫` is
-provided by `TauCeti.Analysis.InnerProductSpace.Adjoint.Functional`.
+Variational regularization of $`K u = f` with noisy data $`f^\delta` minimizes
+$`\frac{1}{2} \|K u - f^\delta\|^2 + \alpha J(u)`. Under the source condition
+$`K^* v \in \partial J(u^\dagger)`, the error of a minimizer is controlled in the symmetric Bregman
+distance of {module}`TauCeti.Analysis.Convex.Bregman`. Subgradients are taken with
+{name}`TauCeti.subdifferential` for the pairing of $`U` with its dual given by the
+{name}`LinearMap.flip` of {name}`topDualPairing` over $`\mathbb{R}`. The adjoint
+functional $`K^* v = \langle v, K \cdot \rangle` is provided by
+{module}`TauCeti.Analysis.InnerProductSpace.Adjoint.Functional`.
 
 ## Main results
 
-* `TauCeti.le_of_mem_subdifferential_adjointFunctional`: the source condition selects a
-  `J`-minimizing solution.
-* `TauCeti.mem_subdifferential_of_isMinOn`: the optimality condition
-  `K* (fᵟ - K u_α) / α ∈ ∂J(u_α)` at a minimizer.
-* `TauCeti.symmetricBregmanDist_add_le`: the error estimate
-  `D + ‖K u_α - fᵟ‖² / (2α) ≤ δ² / (2α) + α ‖v‖² / 2`, and `D ≤ ‖v‖ δ` at `α = δ / ‖v‖`.
-* `TauCeti.adjointFunctional_mem_subdifferential_half_sq_norm_iff`: for `J = ½ ‖·‖²`,
-  the source condition reads `u = K* v` with the Hilbert adjoint.
+* {forward}`TauCeti.le_of_mem_subdifferential_adjointFunctional`: the source condition selects a
+  $`J`-minimizing solution.
+* {forward}`TauCeti.mem_subdifferential_of_isMinOn`: the optimality condition
+  $`K^* (f^\delta - K u_\alpha) / \alpha \in \partial J(u_\alpha)` at a minimizer.
+* {forward}`TauCeti.symmetricBregmanDist_add_le`: the error estimate
+  $`D + \|K u_\alpha - f^\delta\|^2 / (2\alpha) \le \delta^2 / (2\alpha) + \alpha \|v\|^2 / 2`, and
+  $`D \le \|v\| \delta` at $`\alpha = \delta / \|v\|`.
+* {forward}`TauCeti.adjointFunctional_mem_subdifferential_half_sq_norm_iff`: for
+  $`J = \frac{1}{2} \|\cdot\|^2`, the source condition reads $`u = K^* v` with the Hilbert adjoint.
 
 ## References
 
-* M. Benning and M. Burger, *Modern regularization methods for inverse problems*, Acta Numerica
+* M. Benning and M. Burger, _Modern regularization methods for inverse problems_, Acta Numerica
   27 (2018), 1–111: Definition 3.3, p. 18; (5.4), p. 28; Definition 5.9, p. 33; Lemma 5.13, p. 34;
   Example 5.16, p. 36.
 -/
@@ -57,17 +63,19 @@ variable {U V : Type*} [SeminormedAddCommGroup U] [NormedSpace ℝ U]
 
 variable (K : U →L[ℝ] V) {J : U → EReal}
 
-/-- **The source condition selects a `J`-minimizing solution**: if `K* v ∈ ∂J(u†)`, then `u†`
-minimizes `J` on the solutions of `K u = K u†`. -/
+/-- *The source condition selects a {lean}`J`-minimizing solution*: if
+$`K^* v \in \partial J(u^\dagger)`, then $`u^\dagger` minimizes {lean}`J` on the solutions of
+$`K u = K u^\dagger`. -/
 theorem le_of_mem_subdifferential_adjointFunctional {ud : U} {v : V}
     (hsrc : adjointFunctional K v ∈ subdifferential (topDualPairing ℝ U).flip J ud) {u : U}
     (hu : K u = K ud) : J ud ≤ J u := by
   have h := add_le_of_mem_subdifferential _ hsrc u
   simpa [map_sub, hu] using h
 
-/-- **Optimality condition of variational regularization**: at a minimizer `u_α` of
-`½ ‖K u - fᵟ‖² + α J u` with `J` convex and never `⊥`, `α > 0` and `J` finite somewhere,
-`K* (fᵟ - K u_α) / α ∈ ∂J(u_α)`. -/
+/-- *Optimality condition of variational regularization*: at a minimizer $`u_{\alpha}` of
+$`\frac{1}{2} \|K u - f^\delta\|^2 + \alpha J(u)` with {lean}`J` convex and never
+{lean}`(⊥ : EReal)`, $`\alpha > 0` and {lean}`J` finite somewhere,
+$`K^* (f^\delta - K u_\alpha) / \alpha \in \partial J(u_\alpha)`. -/
 theorem mem_subdifferential_of_isMinOn
     (hJ : Convex ℝ {p : U × ℝ | J p.1 ≤ p.2}) (hbot : ∀ u, J u ≠ ⊥) {α : ℝ} (hα : 0 < α)
     {fδ : V} {uα ud : U} (htop : J ud ≠ ⊤)
@@ -119,10 +127,11 @@ theorem mem_subdifferential_of_isMinOn
   rw [hpair, hc', mul_neg]
   linarith
 
-/-- The algebraic identity behind the Bregman error estimate: with `r = K u_α - fᵟ` and
-`e = fᵟ - K u†`, the symmetric Bregman distance `D` between `K* v` at `u†` and
-`K* (fᵟ - K u_α) / α` at `u_α` satisfies
-`D + ‖r‖² / (2α) = ‖e‖² / (2α) + α ‖v‖² / 2 - ‖r + e + α v‖² / (2α)`. -/
+/-- The algebraic identity behind the Bregman error estimate: with $`r = K u_\alpha - f^\delta` and
+$`e = f^\delta - K u^\dagger`, the symmetric Bregman distance $`D` between $`K^* v` at $`u^\dagger`
+and $`K^* (f^\delta - K u_\alpha) / \alpha` at $`u_{\alpha}` satisfies
+$`D + \|r\|^2 / (2\alpha) = \|e\|^2 / (2\alpha) + \alpha \|v\|^2 / 2 - \|r + e + \alpha v\|^2 / (2\alpha)`.
+-/
 theorem symmetricBregmanDist_adjointFunctional_add {α : ℝ} (hα : α ≠ 0)
     (fδ v : V) (ud uα : U) :
     symmetricBregmanDist (adjointFunctional K v) (adjointFunctional K (α⁻¹ • (fδ - K uα))) ud uα
@@ -144,9 +153,11 @@ theorem symmetricBregmanDist_adjointFunctional_add {α : ℝ} (hα : α ≠ 0)
   field_simp
   ring
 
-/-- The symmetric Bregman distance between `K* v` at `u†` and `K* (fᵟ - K u_α) / α` at `u_α`
-satisfies `D + ‖K u_α - fᵟ‖² / (2α) ≤ δ² / (2α) + α ‖v‖² / 2` whenever `‖fᵟ - K u†‖ ≤ δ` and
-`α > 0`. This is algebra: no property of `u_α`, `u†` or `v` is used. -/
+/-- The symmetric Bregman distance between $`K^* v` at $`u^\dagger` and
+$`K^* (f^\delta - K u_\alpha) / \alpha` at $`u_{\alpha}` satisfies
+$`D + \|K u_\alpha - f^\delta\|^2 / (2\alpha) \le \delta^2 / (2\alpha) + \alpha \|v\|^2 / 2`
+whenever $`\|f^\delta - K u^\dagger\| \le \delta` and $`\alpha > 0`. This is algebra: no property of
+$`u_{\alpha}`, $`u^\dagger` or {lean}`v` is used. -/
 theorem symmetricBregmanDist_adjointFunctional_add_le {α δ : ℝ} (hα : 0 < α)
     {fδ v : V} {ud uα : U} (hδ : ‖fδ - K ud‖ ≤ δ) :
     symmetricBregmanDist (adjointFunctional K v) (adjointFunctional K (α⁻¹ • (fδ - K uα))) ud uα
@@ -157,11 +168,14 @@ theorem symmetricBregmanDist_adjointFunctional_add_le {α δ : ℝ} (hα : 0 < �
   have h2 : 0 ≤ ‖K uα - K ud + α • v‖ ^ 2 / (2 * α) := by positivity
   linarith
 
-/-- **Error estimate in the symmetric Bregman distance.** Let `u_α` minimize
-`½ ‖K u - fᵟ‖² + α J u` with `J` convex and `α > 0`, let `‖fᵟ - K u†‖ ≤ δ`, and let the source
-condition `K* v ∈ ∂J(u†)` hold. Then the symmetric Bregman distance `D` between `K* v` at `u†` and
-`p_α = K* (fᵟ - K u_α) / α` at `u_α` is nonnegative,
-`D + ‖K u_α - fᵟ‖² / (2α) ≤ δ² / (2α) + α ‖v‖² / 2`, and `D ≤ ‖v‖ δ` for `α = δ / ‖v‖`. -/
+/-- *Error estimate in the symmetric Bregman distance.* Let $`u_{\alpha}` minimize
+$`\frac{1}{2} \|K u - f^\delta\|^2 + \alpha J(u)` with {lean}`J` convex and $`\alpha > 0`, let
+$`\|f^\delta - K u^\dagger\| \le \delta`, and let the source condition
+$`K^* v \in \partial J(u^\dagger)` hold. Then the symmetric Bregman distance $`D` between $`K^* v`
+at $`u^\dagger` and $`p_\alpha = K^* (f^\delta - K u_\alpha) / \alpha` at $`u_{\alpha}` is
+nonnegative,
+$`D + \|K u_\alpha - f^\delta\|^2 / (2\alpha) \le \delta^2 / (2\alpha) + \alpha \|v\|^2 / 2`, and
+$`D \le \|v\| \delta` for $`\alpha = \delta / \|v\|`. -/
 theorem symmetricBregmanDist_add_le
     (hJ : Convex ℝ {p : U × ℝ | J p.1 ≤ p.2}) {α δ : ℝ} (hα : 0 < α)
     {fδ : V} {ud uα : U} {v : V} (hfδ : ‖fδ - K ud‖ ≤ δ)
@@ -195,8 +209,8 @@ section Quadratic
 variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
-/-- For `½ ‖·‖²` on a Hilbert space the source condition `K* v ∈ ∂J(u)` reads `u = K* v`, with
-the Hilbert adjoint. -/
+/-- For $`\frac{1}{2} \|\cdot\|^2` on a Hilbert space the source condition
+$`K^* v \in \partial J(u)` reads $`u = K^* v`, with the Hilbert adjoint. -/
 theorem adjointFunctional_mem_subdifferential_half_sq_norm_iff (L : H →L[ℝ] V) {u : H} {v : V} :
     adjointFunctional L v ∈
         subdifferential (topDualPairing ℝ H).flip (fun x ↦ ((‖x‖ ^ 2 / 2 : ℝ) : EReal)) u ↔

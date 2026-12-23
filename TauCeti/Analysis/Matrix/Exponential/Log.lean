@@ -12,45 +12,58 @@ public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Exp
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm and real powers of positive definite matrices
 
-Over `𝕜 = ℝ` or `ℂ`, the matrix exponential maps the Hermitian matrices onto the positive definite
-ones, with inverse the logarithm `cfc Real.log` of the continuous functional calculus. This file
-proves both inverse identities and that the logarithm is `C^n` on the positive definite matrices
-for every `n : ℕ∞ω`, including the analytic case `n = ω`, over `𝕜` itself. Near each positive
-definite matrix it agrees with the analytic local inverse of `exp` on the full matrix space, which
-the inverse function theorem provides because the derivative of `exp` at a Hermitian matrix is
-invertible (`Matrix.IsHermitian.isUnit_expFDeriv`). The real powers `P ^ s = exp (s • log P)` and
-the square root inherit this smoothness.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the matrix exponential maps the Hermitian matrices
+onto the positive definite ones, with inverse the logarithm {name}`cfc` applied to {name}`Real.log`
+of the continuous functional calculus. This file proves both inverse identities and that the
+logarithm is $`C^n` on the positive definite matrices for every
+$`n \in \mathbb{N} \cup \{\infty, \omega\}`, including the analytic case $`n = \omega`, over
+$`\mathbb{k}` itself. Near each positive definite matrix it agrees with the analytic local inverse
+of $`\exp` on the full matrix space, which the inverse function theorem provides because the
+derivative of $`\exp` at a Hermitian matrix is invertible
+({name}`Matrix.IsHermitian.isUnit_expFDeriv`). The real powers $`P^s = \exp(s \cdot \log P)` and the
+square root inherit this smoothness.
 
-The logarithm is written `cfc Real.log`, which is `CFC.log` whenever the latter is defined;
-`CFC.log` needs a normed `ℝ`-algebra structure, which complex matrices do not carry by default.
-The smoothness statements use the scoped Euclidean operator norm `Matrix.Norms.L2Operator`, whose
-topology is the native matrix topology.
+The logarithm is written
+{lean}`fun {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜] =>
+(cfc Real.log : Matrix n n 𝕜 → Matrix n n 𝕜)`, which is {name}`CFC.log` whenever the latter is
+defined; {name}`CFC.log` needs a normed $`\mathbb{R}`-algebra structure, which complex matrices do
+not carry by default. The smoothness statements use the scoped
+Euclidean operator norm {name}`Matrix.instL2OpNormedAddCommGroup` (enabled by
+{lit}`open scoped Matrix.Norms.L2Operator`), whose topology is the native matrix topology.
 
 ## Main results
 
-* `Matrix.IsHermitian.posDef_exp`: the exponential of a Hermitian matrix is positive definite.
-* `Matrix.IsHermitian.cfc_log_exp`, `Matrix.PosDef.exp_cfc_log`: the logarithm inverts the
-  exponential on the Hermitian matrices, and the exponential inverts the logarithm on the positive
-  definite matrices.
-* `Matrix.IsHermitian.exp_eq_exp_iff`: the exponential is injective on the Hermitian matrices.
-* `Matrix.IsHermitian.commute_exp_iff`: a matrix commutes with the exponential of a Hermitian
-  matrix exactly when it commutes with the matrix.
-* `Matrix.IsHermitian.star_exp_mul_mul_exp_eq_iff`: the exponential of a Hermitian matrix `X`
-  preserves a form `J` (`star (exp X) * J * exp X = J`) exactly when `J * X + X * J = 0`.
-* `Matrix.PosDef.cfc_log_inv`: `log P⁻¹ = -log P` for positive definite `P`.
-* `Matrix.PosDef.cfc_log_smul`: `log (c • P) = log c • 1 + log P` for positive definite `P` and
-  `c > 0`.
-* `Matrix.PosDef.rpow_eq_exp_smul_cfc_log`: `P ^ s = exp (s • log P)` for positive definite `P`.
-* `Matrix.contDiffOn_cfc_log`, `Matrix.contDiffOn_rpow`, `Matrix.contDiffOn_sqrt`: the logarithm,
-  every real power and the square root are `C^n` on the positive definite matrices.
+* {forward}`Matrix.IsHermitian.posDef_exp`: the exponential of a Hermitian matrix is positive
+  definite.
+* {forward}`Matrix.IsHermitian.cfc_log_exp`, {forward}`Matrix.PosDef.exp_cfc_log`: the logarithm
+  inverts the exponential on the Hermitian matrices, and the exponential inverts the logarithm on
+  the positive definite matrices.
+* {forward}`Matrix.IsHermitian.exp_eq_exp_iff`: the exponential is injective on the Hermitian
+  matrices.
+* {forward}`Matrix.IsHermitian.commute_exp_iff`: a matrix commutes with the exponential of a
+  Hermitian matrix exactly when it commutes with the matrix.
+* {forward}`Matrix.IsHermitian.star_exp_mul_mul_exp_eq_iff`: the exponential of a Hermitian matrix
+  $`X` preserves a form $`J` ($`\operatorname{star}(\exp X) \cdot J \cdot \exp X = J`) exactly when
+  $`J \cdot X + X \cdot J = 0`.
+* {forward}`Matrix.PosDef.cfc_log_inv`: $`\log P^{-1} = -\log P` for positive definite $`P`.
+* {forward}`Matrix.PosDef.cfc_log_smul`: $`\log (c \cdot P) = \log c \cdot 1 + \log P` for positive
+  definite $`P` and $`c > 0`.
+* {forward}`Matrix.PosDef.rpow_eq_exp_smul_cfc_log`: $`P^s = \exp(s \cdot \log P)` for positive
+  definite $`P`.
+* {forward}`Matrix.contDiffOn_cfc_log`, {forward}`Matrix.contDiffOn_rpow`,
+  {forward}`Matrix.contDiffOn_sqrt`: the logarithm, every real power and the square root are $`C^n`
+  on the positive definite matrices.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Sections 2.3 and 2.5.
 -/
 
@@ -94,8 +107,10 @@ theorem IsHermitian.commute_exp_iff {X U : Matrix n n 𝕜} (hX : X.IsHermitian)
   -- `X = log (exp X)` lies in the functional calculus of `exp X`.
   simpa only [hX.cfc_log_exp] using (h.symm.cfc_real Real.log).symm
 
-/-- For any matrix `J` and a Hermitian matrix `X`, the exponential `exp X` preserves the form `J`
-if and only if `J * X + X * J = 0`. -/
+/-- For any matrix {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` and a
+Hermitian matrix {lean}`X`, the exponential {lean}`exp X` preserves the form
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` if and only if
+$`J \cdot X + X \cdot J = 0`. -/
 theorem IsHermitian.star_exp_mul_mul_exp_eq_iff (J : Matrix n n 𝕜) {X : Matrix n n 𝕜}
     (hX : X.IsHermitian) : star (exp X) * J * exp X = J ↔ J * X + X * J = 0 := by
   have hexp_star : star (NormedSpace.exp X) = NormedSpace.exp X := by
@@ -166,8 +181,8 @@ theorem PosDef.cfc_log_inv {P : Matrix n n 𝕜} (hP : P.PosDef) :
       hP.1.isSelfAdjoint, ← cfc_neg]
   exact cfc_congr fun x _ ↦ Real.log_inv x
 
-/-- The logarithm of a positive multiple of a positive definite matrix, Mathlib's `CFC.log_smul`:
-`log (c • P) = log c • 1 + log P` for `c > 0`. -/
+/-- The logarithm of a positive multiple of a positive definite matrix, Mathlib's
+{name}`CFC.log_smul`: $`\log (c \cdot P) = \log c \cdot 1 + \log P` for $`c > 0`. -/
 theorem PosDef.cfc_log_smul {P : Matrix n n 𝕜} (hP : P.PosDef) {c : ℝ} (hc : 0 < c) :
     cfc Real.log (c • P) = Real.log c • 1 + cfc Real.log P := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
@@ -175,8 +190,8 @@ theorem PosDef.cfc_log_smul {P : Matrix n n 𝕜} (hP : P.PosDef) {c : ℝ} (hc 
   exact CFC.log_smul P (fun x hx ↦ ne_of_mem_of_not_mem hx (spectrum.zero_notMem ℝ hP.isUnit))
     hc.ne' hP.1.isSelfAdjoint
 
-/-- **Smoothness of the matrix logarithm.** The logarithm is `C^n` on the positive definite
-matrices for every `n : ℕ∞ω`, including `n = ω`, over either the real or the complex scalars. -/
+/-- *Smoothness of the matrix logarithm.* The logarithm is $`C^n` on the positive definite matrices
+for every {lean}`n : ℕ∞ω`, including $`n = \omega`, over either the real or the complex scalars. -/
 theorem contDiffOn_cfc_log {k : ℕ∞ω} :
     ContDiffOn 𝕜 k (cfc Real.log : Matrix n n 𝕜 → Matrix n n 𝕜) {P | P.PosDef} := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
@@ -194,8 +209,8 @@ theorem PosDef.rpow_eq_exp_smul_cfc_log {P : Matrix n n 𝕜} (hP : P.PosDef) (s
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
   exact CFC.rpow_eq_exp_smul_log P s (isStrictlyPositive_iff_posDef.2 hP)
 
-/-- Every real power `P ↦ P ^ s` is `C^n` on the positive definite matrices, for every
-`n : ℕ∞ω`. -/
+/-- Every real power $`P \mapsto P^s` is $`C^n` on the positive definite matrices, for every
+{lean}`n : ℕ∞ω`. -/
 theorem contDiffOn_rpow (s : ℝ) {k : ℕ∞ω} :
     ContDiffOn 𝕜 k (fun P : Matrix n n 𝕜 ↦ P ^ s) {P | P.PosDef} := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
@@ -203,7 +218,7 @@ theorem contDiffOn_rpow (s : ℝ) {k : ℕ∞ω} :
     (fun X hX ↦ (isHermitian_iff_isSelfAdjoint.2 hX).isUnit_expFDeriv) s
   simpa only [isStrictlyPositive_iff_posDef] using h
 
-/-- The square root is `C^n` on the positive definite matrices, for every `n : ℕ∞ω`. -/
+/-- The square root is $`C^n` on the positive definite matrices, for every {lean}`n : ℕ∞ω`. -/
 theorem contDiffOn_sqrt {k : ℕ∞ω} :
     ContDiffOn 𝕜 k (CFC.sqrt : Matrix n n 𝕜 → Matrix n n 𝕜) {P | P.PosDef} := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal

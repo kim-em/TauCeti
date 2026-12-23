@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.SinTheta.Basic
 
+set_option doc.verso true
+
 /-!
 # Canonical spectral-subspace residual sine bounds
 
@@ -25,19 +27,21 @@ The residual bound and point-spectral-subspace construction have antecedents in 
 maintained AIQ-Kitware DKPS formalization:
 https://github.com/AIQ-Kitware/aiq-dkps-formalization
 
-* `ForTauCeti/Analysis/InnerProductSpace/SinTheta/DirectedBounds.lean`
-  (the residual `sin Θ` theorem).
-* `ForTauCeti/Analysis/InnerProductSpace/Spectral/Subspace.lean`
+* [ForTauCeti/Analysis/InnerProductSpace/SinTheta/DirectedBounds.lean][DirectedBounds]
+  (the residual $`\sin \Theta` theorem).
+* the file ForTauCeti/Analysis/InnerProductSpace/Spectral/Subspace.lean
   (point-spectral subspaces and their invariance).
+
+[DirectedBounds]: https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/03d9bbf6404a6767a1979530dc5f2031df8a2380/ForTauCeti/Analysis/InnerProductSpace/SinTheta/DirectedBounds.lean
 
 Original source copyright: Copyright (c) 2026 Kitware, Inc. All rights reserved.
 The source files are released under Apache-2.0.
 
 ## References
 
-* C. Davis, W. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169,
+* C. Davis, W. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169,
   Springer (1997), §VII.3.
 -/
 
@@ -52,12 +56,12 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   {a b δ : ℝ}
 
-/-- **Canonical spectral-subspace residual Davis--Kahan bound.**
+/-- *Canonical spectral-subspace residual Davis--Kahan bound.*
 
-The spectral selection `Ω` identifies the target subspace of the symmetric operator `A`.
-Its complementary point-spectral subspace carries spectrum outside the enlarged interval,
-while the trial-coordinate operator `M` carries spectrum inside `[a,b]`. The residual controls
-the directed sine in every rectangular unitarily invariant seminorm. -/
+The spectral selection {lean}`Ω` identifies the target subspace of the symmetric operator {lean}`A`.
+Its complementary point-spectral subspace carries spectrum outside the enlarged interval, while the
+trial-coordinate operator {lean}`M` carries spectrum inside $`[a,b]`. The residual controls the
+directed sine in every rectangular unitarily invariant seminorm. -/
 theorem mul_map_starProjection_orthogonal_pointSpectralSubspace_comp_le_map_sylvester_apply
     (N : UnitarilyInvariantSeminorm 𝕜 F E)
     {A : E →L[𝕜] E} {M : F →L[𝕜] F}

@@ -24,107 +24,134 @@ import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral projectors, traces, continuity and measurability of the Hermitian functional calculus
 
-For a Hermitian matrix `A` over `𝕜 = ℝ` or `ℂ` (any `RCLike` field) and a real function `f`,
-Mathlib's continuous functional calculus defines the matrix `cfc f A`. Every real function is
-continuous on the finite spectrum of `A`, so `cfc f A` is meaningful for arbitrary `f`. This file
-relates it to the eigenspaces of `A` and studies its dependence on `A`.
+For a Hermitian matrix $`A` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike`
+field) and a real function $`f`, Mathlib's continuous functional calculus defines the matrix
+$`\operatorname{cfc}(f, A)`. Every real function is continuous on the finite spectrum of $`A`, so
+$`\operatorname{cfc}(f, A)` is meaningful for arbitrary $`f`. This file relates it to the
+eigenspaces of $`A` and studies its dependence on $`A`.
 
-*Eigenvectors and spectral projectors.* The Euclidean operator of `cfc f A` multiplies an
-eigenvector of `A` with eigenvalue `μ` by `f μ`, so it is the functional calculus
-`LinearMap.IsSymmetric.cfc` of the symmetric operator `Matrix.toEuclideanLin A`. For a set
-`Ω ⊆ ℝ`, the Euclidean operator of the star projection `cfc (Ω.indicator 1) A` (see
-`TauCeti.isStarProjection_cfc_indicator`) is therefore the orthogonal projection onto the sum
-`Module.End.pointSpectralSubspace A.toEuclideanLin Ω` of the eigenspaces of `A` at eigenvalues in
-`Ω`. For `Ω = [c, ∞)` this is the fixed-threshold spectral projector `P_[c,∞)(A)`, the cluster
-object used for spectral subspaces in the presence of eigenvalue multiplicity.
+_Eigenvectors and spectral projectors._ The Euclidean operator of $`\operatorname{cfc}(f, A)`
+multiplies an eigenvector of $`A` with eigenvalue $`\mu` by $`f \mu`, so it is the functional
+calculus {name}`LinearMap.IsSymmetric.cfc` of the symmetric operator {name}`Matrix.toEuclideanLin`
+of $`A`. For a set $`\Omega \subseteq \mathbb{R}`, the Euclidean operator of the star projection
+$`\operatorname{cfc}(\mathbf{1}_{\Omega}, A)` (see
+{name (scope := "TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection")}`TauCeti.isStarProjection_cfc_indicator`)
+is therefore the orthogonal projection onto the subspace {name}`Module.End.pointSpectralSubspace`
+of the Euclidean operator of $`A` at $`\Omega`, the sum of the eigenspaces of $`A` at eigenvalues in
+$`\Omega`. For $`\Omega = [c, \infty)` this is the fixed-threshold spectral projector
+$`P_{[c,\infty)}(A)`, the cluster object used for spectral subspaces in the presence of eigenvalue
+multiplicity.
 
-*Intertwiners.* A rectangular matrix `V` with `A * V = V * B` for Hermitian `A` and `B` also
-satisfies `cfc f A * V = V * cfc f B`, since both functional calculi agree with one polynomial on
-the two finite spectra. Compressing `cfc f A` to an `A`-invariant subspace thus gives the
-functional calculus of the compression of `A`. For the same reason the functional calculus
-commutes with transposition, and, being a continuous unital ⋆-algebra isomorphism, reindexing
-rows and columns along one equivalence commutes with it too. The coordinate inclusions of the two
-blocks intertwine a block diagonal Hermitian matrix with its blocks, so the functional calculus
-acts blockwise on it, and likewise on a block-diagonal matrix with any number of blocks.
+_Intertwiners._ A rectangular matrix $`V` with $`A \cdot V = V \cdot B` for Hermitian $`A` and $`B`
+also satisfies $`\operatorname{cfc}(f, A) \cdot V = V \cdot \operatorname{cfc}(f, B)`, since both
+functional calculi agree with one polynomial on the two finite spectra. Compressing
+$`\operatorname{cfc}(f, A)` to an $`A`-invariant subspace thus gives the functional calculus of the
+compression of $`A`. For the same reason the functional calculus commutes with transposition, and,
+being a continuous unital ⋆-algebra isomorphism, reindexing rows and columns along one equivalence
+commutes with it too. The coordinate inclusions of the two blocks intertwine a block diagonal
+Hermitian matrix with its blocks, so the functional calculus acts blockwise on it, and likewise on a
+block-diagonal matrix with any number of blocks.
 
-*Traces.* The trace of `cfc f A` is `∑ᵢ f(aᵢ)` over the eigenvalues `aᵢ` of `A`. For a second
-Hermitian matrix `B` with eigenvalues `bⱼ`, the trace of `cfc f A * cfc g B` is
-`∑ᵢ ∑ⱼ f(aᵢ) g(bⱼ) ‖⟪uᵢ, vⱼ⟫‖²`, where `uᵢ` and `vⱼ` are the orthonormal eigenvectors. This reduces
-trace inequalities for noncommuting Hermitian matrices, such as the positivity of relative entropy,
-to scalar inequalities between eigenvalues.
+_Traces._ The trace of $`\operatorname{cfc}(f, A)` is $`\sum_i f(a_i)` over the eigenvalues $`a_i`
+of $`A`. For a second Hermitian matrix $`B` with eigenvalues $`b_j`, the trace of
+$`\operatorname{cfc}(f, A) \cdot \operatorname{cfc}(g, B)` is
+$`\sum_i \sum_j f(a_i) g(b_j) \|\langle u_i, v_j \rangle\|^2`, where $`u_i` and $`v_j` are the
+orthonormal eigenvectors. This reduces trace inequalities for noncommuting Hermitian matrices, such
+as the positivity of relative entropy, to scalar inequalities between eigenvalues.
 
-*Frobenius norms.* The squared Frobenius norm of `cfc f A` is `∑ᵢ f(aᵢ)²`. It depends only on the
-characteristic polynomial of `A`, so Hermitian matrices with the same characteristic polynomial
-have functional calculi of the same Frobenius norm.
+_Frobenius norms._ The squared Frobenius norm of $`\operatorname{cfc}(f, A)` is $`\sum_i f(a_i)^2`.
+It depends only on the characteristic polynomial of $`A`, so Hermitian matrices with the same
+characteristic polynomial have functional calculi of the same Frobenius norm.
 
-*Continuity.* For continuous `f`, the map `A ↦ cfc f A` is continuous on the Hermitian matrices
-for the entrywise topology. This is Mathlib's continuity of the isometric functional calculus in
-its operator variable, which is available for matrices under the scoped `ℓ²` operator norm.
+_Continuity._ For continuous $`f`, the map $`A \mapsto \operatorname{cfc}(f, A)` is continuous on
+the Hermitian matrices for the entrywise topology. This is Mathlib's continuity of the isometric
+functional calculus in its operator variable, which is available for matrices under the scoped
+$`\mathcal{l}^2` operator norm.
 
-*Measurability.* For continuous `f`, the map `A ↦ cfc f A` is Borel measurable on all of
-`Matrix n n 𝕜`: it is continuous on the closed set of Hermitian matrices and zero off it. Since the
-spectrum of a matrix is finite, pointwise convergence `F k → f` gives `cfc (F k) A → cfc f A`, so
-measurability passes to pointwise limits of continuous functions. The indicator of a closed set is
-such a limit, so spectral projectors `A ↦ cfc (Ω.indicator 1) A` for closed `Ω`, in particular the
-fixed-threshold projectors, are Borel measurable even though they are not continuous. Composing
-with a measurable random matrix `ω ↦ A ω` gives measurability of `ω ↦ cfc f (A ω)` and of
-`ω ↦ P_[c,∞)(A ω)`; no Hermitian hypothesis on `A ω` is needed for this.
+_Measurability._ For continuous $`f`, the map $`A \mapsto \operatorname{cfc}(f, A)` is Borel
+measurable on all of {forward_lean}`Matrix n n 𝕜`: it is continuous on the closed set of Hermitian
+matrices and zero off it. Since the spectrum of a matrix is finite, pointwise convergence
+$`F k \to f` gives $`\operatorname{cfc}(F(k), A) \to \operatorname{cfc}(f, A)`, so measurability
+passes to pointwise limits of continuous functions. The indicator of a closed set is such a limit,
+so spectral projectors $`A \mapsto \operatorname{cfc}(\mathbf{1}_{\Omega}, A)` for closed $`\Omega`,
+in particular the fixed-threshold projectors, are Borel measurable even though they are not
+continuous. Composing with a measurable random matrix $`\omega \mapsto A \omega` gives measurability
+of $`\omega \mapsto \operatorname{cfc}(f, A(\omega))` and of
+$`\omega \mapsto P_{[c,\infty)}(A(\omega))`; no Hermitian hypothesis on $`A \omega` is needed for
+this.
 
 ## Main results
 
-* `Matrix.cfc_sqrt_mul_cfc_mul_cfc_sqrt`, `Matrix.cfc_inv_sqrt_mul_cfc_mul_cfc_inv_sqrt` —
-  congruence by `A^(1/2)` or `A^(-1/2)` multiplies or divides the scalar function by the identity;
-* `Matrix.IsHermitian.cfc_mul_eq_mul_cfc` — `A * V = V * B` implies `cfc f A * V = V * cfc f B`;
-* `Matrix.cfc_transpose`, `Matrix.cfc_reindex` — the functional calculus commutes with
-  transposition and with reindexing;
-* `Matrix.cfc_mul_mul_conjTranspose` — `cfc f (V * X * Vᴴ) = V * cfc f X * Vᴴ` for an isometry `V`
-  and `f 0 = 0`;
-* `Matrix.cfc_diagonal_ofReal` — the functional calculus of a real diagonal matrix;
-* `Matrix.cfc_fromBlocks_zero₁₂_zero₂₁` — the functional calculus of a block diagonal Hermitian
-  matrix is block diagonal, with the functional calculi of the blocks on the diagonal;
-* `Matrix.cfc_blockDiagonal` — the functional calculus of a block-diagonal Hermitian matrix acts
-  blockwise;
-* `Matrix.IsHermitian.toEuclideanLin_cfc_apply_of_apply_eq_smul` — `cfc f A` acts by `f μ` on an
-  eigenvector of `A` with eigenvalue `μ`;
-* `Matrix.IsHermitian.toEuclideanLin_cfc` — the Euclidean operator of `cfc f A` is the symmetric
-  functional calculus `LinearMap.IsSymmetric.cfc f` of `A.toEuclideanLin`;
-* `Matrix.IsHermitian.cfc_eq_sum_smul_mul_single_mul_star` — the expansion
-  `cfc f A = ∑ i, f (λ i) • (U * single i i 1 * star U)` over the rank-one eigenprojections, which
-  are positive semidefinite by `Matrix.posSemidef_mul_single_one_mul_conjTranspose`;
-* `Matrix.IsHermitian.sum_smul_cfc_indicator`: the spectral decomposition
-  `A = ∑ c, c • cfc ({c}.indicator 1) A` over the eigenvalues `c` of `A`;
-* `Matrix.IsHermitian.toEuclideanLin_cfc_indicator` — the Euclidean operator of
-  `cfc (Ω.indicator 1) A` is the orthogonal projection onto the point-spectral subspace
-  `Module.End.pointSpectralSubspace A.toEuclideanLin Ω`;
-* `Matrix.IsHermitian.trace_cfc`, `Matrix.IsHermitian.trace_cfc_eq_sum_eigenvalues₀`,
-  `Matrix.IsHermitian.trace_cfc_mul_cfc` and `Matrix.IsHermitian.re_trace_cfc_mul_cfc` — the
-  traces of `cfc f A` and of `cfc f A * cfc g B` in terms of eigenvalues and eigenvector overlaps;
-* `TauCeti.re_trace_sum_cfc_mul_cfc_nonneg` — scalar inequalities on pairs of spectral points
-  lift to nonnegative traces of sums of products of functional calculi;
-* `Matrix.IsHermitian.frobenius_norm_cfc_sq`,
-  `Matrix.IsHermitian.frobenius_norm_cfc_sq_eq_sum_roots` and
-  `Matrix.IsHermitian.frobenius_norm_cfc_eq_of_charpoly_eq` — the Frobenius norm of `cfc f A` in
-  terms of the eigenvalues of `A`, and its dependence on the characteristic polynomial alone;
-* `TauCeti.continuousOn_matrix_cfc` — for continuous `f`, `A ↦ cfc f A` is continuous on the
-  Hermitian matrices;
-* `TauCeti.tendsto_matrix_cfc_fun` — pointwise convergence of functions gives convergence of
-  their functional calculi at every matrix;
-* `TauCeti.tendsto_matrix_cfc_smul_nhds_one` — for `f` continuous at the nonzero eigenvalues of
-  `A`, `cfc f (c • A) → cfc f A` as `c → 1`;
-* `TauCeti.measurable_matrix_cfc` — for continuous `f`, `A ↦ cfc f A` is measurable;
-* `TauCeti.measurable_matrix_cfc_of_tendsto` — the same for pointwise limits of continuous `f`;
-* `TauCeti.measurable_matrix_cfc_indicator` — for closed `Ω`, the spectral projector
-  `A ↦ cfc (Ω.indicator 1) A` is measurable.
+* {forward}`Matrix.cfc_sqrt_mul_cfc_mul_cfc_sqrt`,
+  {forward}`Matrix.cfc_inv_sqrt_mul_cfc_mul_cfc_inv_sqrt` — congruence by $`A^{1/2}` or $`A^{-1/2}`
+  multiplies or divides the scalar function by the identity;
+* {forward}`Matrix.IsHermitian.cfc_mul_eq_mul_cfc` — $`A \cdot V = V \cdot B` implies
+  $`\operatorname{cfc}(f, A) \cdot V = V \cdot \operatorname{cfc}(f, B)`;
+* {forward}`Matrix.cfc_transpose`, {forward}`Matrix.cfc_reindex` — the functional calculus commutes
+  with transposition and with reindexing;
+* {forward}`Matrix.cfc_mul_mul_conjTranspose` —
+  $`\operatorname{cfc}(f, V \cdot X \cdot V^H) = V \cdot \operatorname{cfc}(f, X) \cdot V^H` for an
+  isometry $`V` and $`f(0) = 0`;
+* {forward}`Matrix.cfc_diagonal_ofReal` — the functional calculus of a real diagonal matrix;
+* {forward}`Matrix.cfc_fromBlocks_zero₁₂_zero₂₁` — the functional calculus of a block diagonal
+  Hermitian matrix is block diagonal, with the functional calculi of the blocks on the diagonal;
+* {forward}`Matrix.cfc_blockDiagonal` — the functional calculus of a block-diagonal Hermitian matrix
+  acts blockwise;
+* {forward}`Matrix.IsHermitian.toEuclideanLin_cfc_apply_of_apply_eq_smul` —
+  $`\operatorname{cfc}(f, A)` acts by $`f \mu` on an eigenvector of $`A` with eigenvalue $`\mu`;
+* {forward}`Matrix.IsHermitian.toEuclideanLin_cfc` — the Euclidean operator of
+  $`\operatorname{cfc}(f, A)` is the symmetric functional calculus
+  {name}`LinearMap.IsSymmetric.cfc` at $`f` of the symmetric operator {name}`Matrix.toEuclideanLin`
+  of $`A`;
+* {forward}`Matrix.IsHermitian.cfc_eq_sum_smul_mul_single_mul_star` — the expansion
+  $`\operatorname{cfc}(f, A) = \sum_i f(\lambda(i)) \bullet (U \cdot \operatorname{single}(i, i, 1) \cdot \operatorname{star}(U))`
+  over the rank-one eigenprojections, which are positive semidefinite by
+  {forward}`Matrix.posSemidef_mul_single_one_mul_conjTranspose`;
+* {forward}`Matrix.IsHermitian.sum_smul_cfc_indicator`: the spectral decomposition
+  $`A = \sum_c c \bullet \operatorname{cfc}(\mathbf{1}_{\{c\}}, A)` over the eigenvalues $`c` of
+  $`A`;
+* {forward}`Matrix.IsHermitian.toEuclideanLin_cfc_indicator` — the Euclidean operator of
+  $`\operatorname{cfc}(\mathbf{1}_{\Omega}, A)` is the orthogonal projection onto the point-spectral
+  subspace {name}`Module.End.pointSpectralSubspace` of the Euclidean operator of $`A` at $`\Omega`;
+* {forward}`Matrix.IsHermitian.trace_cfc`,
+  {forward}`Matrix.IsHermitian.trace_cfc_eq_sum_eigenvalues₀`,
+  {forward}`Matrix.IsHermitian.trace_cfc_mul_cfc` and
+  {forward}`Matrix.IsHermitian.re_trace_cfc_mul_cfc` — the traces of $`\operatorname{cfc}(f, A)` and
+  of $`\operatorname{cfc}(f, A) \cdot \operatorname{cfc}(g, B)` in terms of eigenvalues and
+  eigenvector overlaps;
+* {forward}`TauCeti.re_trace_sum_cfc_mul_cfc_nonneg` — scalar inequalities on pairs of spectral
+  points lift to nonnegative traces of sums of products of functional calculi;
+* {forward}`Matrix.IsHermitian.frobenius_norm_cfc_sq`,
+  {forward}`Matrix.IsHermitian.frobenius_norm_cfc_sq_eq_sum_roots` and
+  {forward}`Matrix.IsHermitian.frobenius_norm_cfc_eq_of_charpoly_eq` — the Frobenius norm of
+  $`\operatorname{cfc}(f, A)` in terms of the eigenvalues of $`A`, and its dependence on the
+  characteristic polynomial alone;
+* {forward}`TauCeti.continuousOn_matrix_cfc` — for continuous $`f`,
+  $`A \mapsto \operatorname{cfc}(f, A)` is continuous on the Hermitian matrices;
+* {forward}`TauCeti.tendsto_matrix_cfc_fun` — pointwise convergence of functions gives convergence
+  of their functional calculi at every matrix;
+* {forward}`TauCeti.tendsto_matrix_cfc_smul_nhds_one` — for $`f` continuous at the nonzero
+  eigenvalues of $`A`, $`\operatorname{cfc}(f, c \cdot A) \to \operatorname{cfc}(f, A)` as
+  $`c \to 1`;
+* {forward}`TauCeti.measurable_matrix_cfc` — for continuous $`f`,
+  $`A \mapsto \operatorname{cfc}(f, A)` is measurable;
+* {forward}`TauCeti.measurable_matrix_cfc_of_tendsto` — the same for pointwise limits of continuous
+  $`f`;
+* {forward}`TauCeti.measurable_matrix_cfc_indicator` — for closed $`\Omega`, the spectral projector
+  $`A \mapsto \operatorname{cfc}(\mathbf{1}_{\Omega}, A)` is measurable.
 
 ## References
 
-* R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* R. A. Horn, C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   §§2.5 and 7.2 (the spectral theorem and functions of Hermitian matrices).
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VII.3
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VII.3
   (spectral projectors of Hermitian matrices).
 -/
 
@@ -149,8 +176,8 @@ theorem IsHermitian.cfc_mul (hA : A.IsHermitian) (f : ℝ → ℝ) :
     cfc f A * A = cfc (fun x ↦ f x * x) A :=
   (TauCeti.cfc_mul_id f A (A.finite_real_spectrum.continuousOn _) hA.isSelfAdjoint).symm
 
-/-- Congruence by `A^(1/2)` multiplies the scalar function by the identity:
-`A^(1/2) u(A) A^(1/2) = cfc (fun x ↦ x * u x) A` for `A` with spectrum in `[0, ∞)`. -/
+/-- Congruence by $`A^{1/2}` multiplies the scalar function by the identity: $`A^{1/2} u(A) A^{1/2}`
+= {lean}`cfc (fun x ↦ x * u x) A` for {lean}`A` with spectrum in $`[0, \infty)`. -/
 theorem cfc_sqrt_mul_cfc_mul_cfc_sqrt (hA : spectrum ℝ A ⊆ Set.Ici 0) (u : ℝ → ℝ) :
     cfc Real.sqrt A * cfc u A * cfc Real.sqrt A = cfc (fun x ↦ x * u x) A := by
   have hc (v : ℝ → ℝ) : ContinuousOn v (spectrum ℝ A) := A.finite_real_spectrum.continuousOn _
@@ -158,8 +185,8 @@ theorem cfc_sqrt_mul_cfc_mul_cfc_sqrt (hA : spectrum ℝ A ⊆ Set.Ici 0) (u : �
   refine cfc_congr fun x hx ↦ ?_
   rw [mul_comm, ← mul_assoc, Real.mul_self_sqrt (hA hx)]
 
-/-- Congruence by `A^(-1/2)` divides the scalar function by the identity:
-`A^(-1/2) u(A) A^(-1/2) = cfc (fun x ↦ u x / x) A` for `A` with spectrum in `[0, ∞)`. -/
+/-- Congruence by $`A^{-1/2}` divides the scalar function by the identity: $`A^{-1/2} u(A) A^{-1/2}`
+= {lean}`cfc (fun x ↦ u x / x) A` for {lean}`A` with spectrum in $`[0, \infty)`. -/
 theorem cfc_inv_sqrt_mul_cfc_mul_cfc_inv_sqrt (hA : spectrum ℝ A ⊆ Set.Ici 0) (u : ℝ → ℝ) :
     cfc (fun x ↦ (Real.sqrt x)⁻¹) A * cfc u A * cfc (fun x ↦ (Real.sqrt x)⁻¹) A =
       cfc (fun x ↦ u x / x) A := by
@@ -168,9 +195,9 @@ theorem cfc_inv_sqrt_mul_cfc_mul_cfc_inv_sqrt (hA : spectrum ℝ A ⊆ Set.Ici 0
   refine cfc_congr fun x hx ↦ ?_
   rw [mul_comm, ← mul_assoc, ← mul_inv, Real.mul_self_sqrt (hA hx), div_eq_inv_mul]
 
-/-- **The functional calculus preserves intertwiners.** If a rectangular matrix `V` intertwines
-the Hermitian matrices `A` and `B`, that is `A * V = V * B`, then `cfc f A * V = V * cfc f B` for
-every real function `f`. -/
+/-- *The functional calculus preserves intertwiners.* If a rectangular matrix {lean}`V` intertwines
+the Hermitian matrices {lean}`A` and {lean}`B`, that is $`A \cdot V = V \cdot B`, then
+{lean}`cfc f A * V = V * cfc f B` for every real function {lean}`f`. -/
 theorem IsHermitian.cfc_mul_eq_mul_cfc {m : Type*} [Fintype m] [DecidableEq m]
     {B : Matrix m m 𝕜} {V : Matrix n m 𝕜} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (h : A * V = V * B) (f : ℝ → ℝ) : cfc f A * V = V * cfc f B := by
@@ -188,7 +215,7 @@ theorem IsHermitian.cfc_mul_eq_mul_cfc {m : Type*} [Fintype m] [DecidableEq m]
     exact cfc_congr fun t ht ↦ (hq t (by simp [s, ht])).symm
   rw [hA', hB', aeval_mul_eq_mul_aeval h]
 
-/-- **The functional calculus commutes with transposition**: `cfc f Aᵀ = (cfc f A)ᵀ`. -/
+/-- *The functional calculus commutes with transposition*: {lean}`cfc f Aᵀ = (cfc f A)ᵀ`. -/
 @[simp]
 theorem cfc_transpose (f : ℝ → ℝ) (A : Matrix n n 𝕜) : cfc f Aᵀ = (cfc f A)ᵀ := by
   by_cases hA : A.IsHermitian
@@ -210,8 +237,8 @@ theorem cfc_transpose (f : ℝ → ℝ) (A : Matrix n n 𝕜) : cfc f Aᵀ = (cf
     rw [cfc_apply_of_not_predicate A (fun h ↦ hA h.isHermitian),
       cfc_apply_of_not_predicate _ hA', transpose_zero]
 
-/-- **The functional calculus commutes with reindexing** rows and columns along one equivalence:
-`cfc f (reindex e e A) = reindex e e (cfc f A)`. -/
+/-- *The functional calculus commutes with reindexing* rows and columns along one equivalence:
+{lean}`cfc f (reindex e e A) = reindex e e (cfc f A)`. -/
 theorem cfc_reindex {m : Type*} [Fintype m] [DecidableEq m] (e : n ≃ m) (f : ℝ → ℝ)
     (A : Matrix n n 𝕜) : cfc f (reindex e e A) = reindex e e (cfc f A) := by
   let φ : Matrix n n 𝕜 →⋆ₐ[𝕜] Matrix m m 𝕜 :=
@@ -227,8 +254,8 @@ theorem cfc_reindex {m : Type*} [Fintype m] [DecidableEq m] (e : n ≃ m) (f : �
     rw [cfc_apply_of_not_predicate A hA, cfc_apply_of_not_predicate _ hA']
     simp
 
-/-- **The functional calculus acts blockwise on block diagonal matrices**: for Hermitian `A` and
-`D`, `cfc f (fromBlocks A 0 0 D) = fromBlocks (cfc f A) 0 0 (cfc f D)`. -/
+/-- *The functional calculus acts blockwise on block diagonal matrices*: for Hermitian {lean}`A` and
+{lean}`D`, {lean}`cfc f (fromBlocks A 0 0 D) = fromBlocks (cfc f A) 0 0 (cfc f D)`. -/
 theorem cfc_fromBlocks_zero₁₂_zero₂₁ {m : Type*} [Fintype m] [DecidableEq m] {A : Matrix n n 𝕜}
     {D : Matrix m m 𝕜} (hA : A.IsHermitian) (hD : D.IsHermitian) (f : ℝ → ℝ) :
     cfc f (fromBlocks A 0 0 D) = fromBlocks (cfc f A) 0 0 (cfc f D) := by
@@ -247,8 +274,8 @@ theorem cfc_fromBlocks_zero₁₂_zero₂₁ {m : Type*} [Fintype m] [DecidableE
         rw [mul_fromCols, h₁, h₂]
         simp [fromRows_mul, fromCols_fromRows_eq_fromBlocks]
 
-/-- **The functional calculus acts blockwise on block-diagonal matrices**: for Hermitian blocks
-`M k`, `cfc f (blockDiagonal M) = blockDiagonal (fun k ↦ cfc f (M k))`. -/
+/-- *The functional calculus acts blockwise on block-diagonal matrices*: for Hermitian blocks
+$`M(k)`, {lean}`cfc f (blockDiagonal M) = blockDiagonal (fun k ↦ cfc f (M k))`. -/
 theorem cfc_blockDiagonal {m o : Type*} [Fintype m] [DecidableEq m] [Fintype o] [DecidableEq o]
     {M : o → Matrix m m 𝕜} (hM : ∀ k, (M k).IsHermitian) (f : ℝ → ℝ) :
     cfc f (blockDiagonal M) = blockDiagonal fun k ↦ cfc f (M k) := by
@@ -264,8 +291,9 @@ theorem cfc_blockDiagonal {m o : Type*} [Fintype m] [DecidableEq m] [Fintype o] 
   rw [Matrix.mul_apply, Matrix.mul_apply] at h
   by_cases hk : k' = k <;> simpa [V, blockDiagonal_apply, hk] using h
 
-/-- **The functional calculus of an isometric conjugate.** For `V` with `Vᴴ * V = 1` and a real
-function `f` with `f 0 = 0`, `cfc f (V * X * Vᴴ) = V * cfc f X * Vᴴ` for every square `X`. -/
+/-- *The functional calculus of an isometric conjugate.* For {lean}`V` with {lean}`Vᴴ * V = 1` and a
+real function {lean}`f` with {lean}`f 0 = 0`, {lean}`cfc f (V * X * Vᴴ) = V * cfc f X * Vᴴ` for
+every square {name}`X`. -/
 theorem cfc_mul_mul_conjTranspose {m : Type*} [Fintype m] [DecidableEq m] {X : Matrix m m 𝕜}
     {V : Matrix n m 𝕜} (hV : Vᴴ * V = 1) {f : ℝ → ℝ} (hf : f 0 = 0) :
     cfc f (V * X * Vᴴ) = V * cfc f X * Vᴴ := by
@@ -289,8 +317,8 @@ theorem cfc_mul_mul_conjTranspose {m : Type*} [Fintype m] [DecidableEq m] {X : M
         rw [← Matrix.mul_add, add_sub_cancel, Matrix.mul_one]
     _ = V * cfc f X * Vᴴ := by rw [hc2, add_zero, ← Matrix.mul_assoc, hc1]
 
-/-- **The functional calculus of a real diagonal matrix** is the diagonal matrix of the values:
-`cfc f (diagonal d) = diagonal (f ∘ d)`. -/
+/-- *The functional calculus of a real diagonal matrix* is the diagonal matrix of the values:
+{lean}`cfc f (diagonal d) = diagonal (f ∘ d)`. -/
 @[simp]
 theorem cfc_diagonal_ofReal (f : ℝ → ℝ) (d : n → ℝ) :
     cfc f (diagonal fun i ↦ (d i : 𝕜)) = diagonal fun i ↦ (f (d i) : 𝕜) := by
@@ -310,8 +338,9 @@ theorem cfc_diagonal_ofReal (f : ℝ → ℝ) (d : n → ℝ) :
   rw [hij]
   by_cases hi : i = j <;> simp [hi, Algebra.algebraMap_eq_smul_one]
 
-/-- For symmetric `C` and positive `ε`, `(C² + ε I)⁻¹ C` is the functional calculus of
-`x ↦ x / (x² + ε)` at `C`, including when `C` is singular. -/
+/-- For symmetric {name}`C` and positive {lean}`ε`, $`(C^2 + \varepsilon I)^{-1} C` is the
+functional calculus of $`x \mapsto x / (x^2 + \varepsilon)` at {name}`C`, including when {name}`C`
+is singular. -/
 theorem inv_sq_add_smul_mul_eq_cfc {C : Matrix n n ℝ} (hC : C.IsHermitian)
     {ε : ℝ} (hε : 0 < ε) :
     (C ^ 2 + ε • 1)⁻¹ * C = cfc (fun x : ℝ ↦ x / (x ^ 2 + ε)) C := by
@@ -335,8 +364,8 @@ theorem inv_sq_add_smul_mul_eq_cfc {C : Matrix n n ℝ} (hC : C.IsHermitian)
     _ = cfc (fun x : ℝ ↦ x / (x ^ 2 + ε)) C :=
       cfc_congr fun x _ ↦ by simp only [div_eq_mul_inv, mul_comm]
 
-/-- The functional calculus `cfc f A` of a Hermitian matrix multiplies an eigenvector of `A`
-with eigenvalue `μ` by `f μ`. -/
+/-- The functional calculus {lean}`cfc f A` of a Hermitian matrix multiplies an eigenvector of
+{lean}`A` with eigenvalue {lean}`μ` by {lean}`f μ`. -/
 theorem IsHermitian.toEuclideanLin_cfc_apply_of_apply_eq_smul (hA : A.IsHermitian) (f : ℝ → ℝ)
     {μ : ℝ} {x : EuclideanSpace 𝕜 n} (hx : toEuclideanLin A x = (μ : 𝕜) • x) :
     toEuclideanLin (cfc f A) x = (f μ : 𝕜) • x := by
@@ -361,39 +390,41 @@ theorem IsHermitian.toEuclideanLin_cfc_apply_of_apply_eq_smul (hA : A.IsHermitia
   -- Both sides are `aeval μ q` once `f μ` is replaced by `q.eval μ`.
   rw [← hq μ (by simp [s]), ofReal_eval, eval_map_algebraMap]
 
-/-- The Euclidean operator of the functional calculus `cfc f A` of a Hermitian matrix is the
-functional calculus `LinearMap.IsSymmetric.cfc f` of the symmetric operator `A.toEuclideanLin`. -/
+/-- The Euclidean operator of the functional calculus {lean}`cfc f A` of a Hermitian matrix is the
+functional calculus {lean}`(isSymmetric_toEuclideanLin_iff.mpr hA).cfc f` of the symmetric operator
+{lean}`A.toEuclideanLin`. -/
 theorem IsHermitian.toEuclideanLin_cfc (hA : A.IsHermitian) (f : ℝ → ℝ) :
     toEuclideanLin (cfc f A) = (isSymmetric_toEuclideanLin_iff.mpr hA).cfc f :=
   (LinearMap.IsSymmetric.eq_cfc_iff _ f).mpr fun _ _ hx ↦
     hA.toEuclideanLin_cfc_apply_of_apply_eq_smul f hx
 
-/-- **The spectral projector of a Hermitian matrix.** For `Ω ⊆ ℝ`, the Euclidean operator of
-`cfc (Ω.indicator 1) A` is the orthogonal projection onto the sum of the eigenspaces of `A` at
-eigenvalues in `Ω`. For `Ω = Set.Ici c` this is the fixed-threshold projector `P_[c,∞)(A)`. -/
+/-- *The spectral projector of a Hermitian matrix.* For $`\Omega \subseteq \mathbb{R}`, the
+Euclidean operator of {lean}`cfc (Ω.indicator 1) A` is the orthogonal projection onto the sum of the
+eigenspaces of {lean}`A` at eigenvalues in {lean}`Ω`. For $`\Omega` equal to {name}`Set.Ici` $`c`
+this is the fixed-threshold projector $`P_{[c,\infty)}(A)`. -/
 theorem IsHermitian.toEuclideanLin_cfc_indicator (hA : A.IsHermitian) (Ω : Set ℝ) :
     toEuclideanLin (cfc (Ω.indicator 1) A) =
       (Module.End.pointSpectralSubspace (toEuclideanLin A) Ω).starProjection := by
   rw [hA.toEuclideanLin_cfc, LinearMap.IsSymmetric.coe_starProjection_pointSpectralSubspace]
 
-/-- The trace of `cfc f A` is the sum of the values of `f` at the eigenvalues of `A`, counted with
-multiplicity. -/
+/-- The trace of {lean}`cfc f A` is the sum of the values of {lean}`f` at the eigenvalues of
+{lean}`A`, counted with multiplicity. -/
 theorem IsHermitian.trace_cfc (hA : A.IsHermitian) (f : ℝ → ℝ) :
     (cfc f A).trace = ∑ i, (f (hA.eigenvalues i) : 𝕜) := by
   rw [hA.cfc_eq, IsHermitian.cfc, Unitary.conjStarAlgAut_apply, trace_mul_cycle,
     Unitary.coe_star_mul_self, one_mul, trace_diagonal]
   rfl
 
-/-- The trace of `cfc f A` is the sum of the values of `f` at the sorted eigenvalues
-`hA.eigenvalues₀`, which are those of the Euclidean operator `A.toEuclideanLin`. -/
+/-- The trace of {lean}`cfc f A` is the sum of the values of {lean}`f` at the sorted eigenvalues
+{lean}`hA.eigenvalues₀`, which are those of the Euclidean operator {lean}`A.toEuclideanLin`. -/
 theorem IsHermitian.trace_cfc_eq_sum_eigenvalues₀ (hA : A.IsHermitian) (f : ℝ → ℝ) :
     (cfc f A).trace = ∑ i, (f (hA.eigenvalues₀ i) : 𝕜) := by
   rw [hA.trace_cfc]
   exact hA.sum_comp_eigenvalues fun x ↦ (f x : 𝕜)
 
 open scoped Matrix.Norms.Frobenius in
-/-- The squared Frobenius norm of `cfc f A` is the sum of the squares of the values of `f` at the
-eigenvalues of `A`, counted with multiplicity. -/
+/-- The squared Frobenius norm of {lean}`cfc f A` is the sum of the squares of the values of
+{lean}`f` at the eigenvalues of {lean}`A`, counted with multiplicity. -/
 theorem IsHermitian.frobenius_norm_cfc_sq (hA : A.IsHermitian) (f : ℝ → ℝ) :
     ‖cfc f A‖ ^ 2 = ∑ i, f (hA.eigenvalues i) ^ 2 := by
   have hfin := A.finite_real_spectrum
@@ -403,8 +434,8 @@ theorem IsHermitian.frobenius_norm_cfc_sq (hA : A.IsHermitian) (f : ℝ → ℝ)
   simp [sq]
 
 open scoped Matrix.Norms.Frobenius in
-/-- The squared Frobenius norm of `cfc f A` is the sum of `f (re z) ^ 2` over the roots `z` of the
-characteristic polynomial of `A`, counted with multiplicity. -/
+/-- The squared Frobenius norm of {lean}`cfc f A` is the sum of $`f (re z)^2` over the roots $`z` of
+the characteristic polynomial of {lean}`A`, counted with multiplicity. -/
 theorem IsHermitian.frobenius_norm_cfc_sq_eq_sum_roots (hA : A.IsHermitian) (f : ℝ → ℝ) :
     ‖cfc f A‖ ^ 2 = (A.charpoly.roots.map fun z ↦ f (RCLike.re z) ^ 2).sum := by
   rw [hA.frobenius_norm_cfc_sq, hA.roots_charpoly_eq_eigenvalues, Multiset.map_map,
@@ -420,9 +451,10 @@ theorem IsHermitian.frobenius_norm_cfc_eq_of_charpoly_eq {B : Matrix n n 𝕜} (
   rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), hA.frobenius_norm_cfc_sq_eq_sum_roots,
     hB.frobenius_norm_cfc_sq_eq_sum_roots, h]
 
-/-- The entrywise spectral expansion of the functional calculus of a Hermitian matrix: with
-`U = hA.eigenvectorUnitary` and `λ = hA.eigenvalues`,
-`cfc f A i j = ∑ k, U i k * f (λ k) * conj (U j k)`. -/
+/-- The entrywise spectral expansion of the functional calculus of a Hermitian matrix: with $`U` =
+{lean}`hA.eigenvectorUnitary` and $`\lambda` = {lean}`hA.eigenvalues`,
+$`\operatorname{cfc}(f, A)(i, j) = \sum_k U(i, k) \cdot f(\lambda(k)) \cdot \operatorname{conj}(U(j, k))`.
+-/
 theorem IsHermitian.cfc_apply (hA : A.IsHermitian) (f : ℝ → ℝ) (i j : n) :
     cfc f A i j =
       ∑ k, (hA.eigenvectorUnitary : Matrix n n 𝕜) i k * (f (hA.eigenvalues k) : 𝕜) *
@@ -430,11 +462,11 @@ theorem IsHermitian.cfc_apply (hA : A.IsHermitian) (f : ℝ → ℝ) (i j : n) :
   rw [hA.cfc_eq, IsHermitian.cfc, Unitary.conjStarAlgAut_apply, Matrix.mul_apply]
   simp [mul_diagonal]
 
-/-- **The spectral expansion of the functional calculus** of a Hermitian matrix: with
-`U = hA.eigenvectorUnitary` and `λ = hA.eigenvalues`,
-`cfc f A = ∑ i, f (λ i) • (U * single i i 1 * star U)`, a combination of the rank-one projections
-onto the eigenvectors of `A` (positive semidefinite by
-`Matrix.posSemidef_mul_single_one_mul_conjTranspose`). -/
+/-- *The spectral expansion of the functional calculus* of a Hermitian matrix: with $`U` =
+{lean}`hA.eigenvectorUnitary` and $`\lambda` = {lean}`hA.eigenvalues`,
+$`\operatorname{cfc}(f, A) = \sum_i f(\lambda(i)) \bullet (U \cdot \operatorname{single}(i, i, 1) \cdot \operatorname{star}(U))`,
+a combination of the rank-one projections onto the eigenvectors of {lean}`A` (positive semidefinite
+by {forward}`Matrix.posSemidef_mul_single_one_mul_conjTranspose`). -/
 theorem IsHermitian.cfc_eq_sum_smul_mul_single_mul_star (hA : A.IsHermitian) (f : ℝ → ℝ) :
     cfc f A = ∑ i, f (hA.eigenvalues i) • ((hA.eigenvectorUnitary : Matrix n n 𝕜) *
       single i i 1 * star (hA.eigenvectorUnitary : Matrix n n 𝕜)) := by
@@ -446,28 +478,29 @@ theorem IsHermitian.cfc_eq_sum_smul_mul_single_mul_star (hA : A.IsHermitian) (f 
 
 omit [Fintype n] [DecidableEq n] in
 open scoped ComplexOrder in
-/-- For every rectangular matrix `U`, the matrix `U * single i i 1 * Uᴴ` is positive
-semidefinite. For the eigenvector unitary of a Hermitian matrix these are its rank-one
+/-- For every rectangular matrix {lean}`U`, the matrix {lean}`U * single i i (1 : 𝕜) * Uᴴ` is
+positive semidefinite. For the eigenvector unitary of a Hermitian matrix these are its rank-one
 eigenprojections. -/
 theorem posSemidef_mul_single_one_mul_conjTranspose {m : Type*} [Fintype m] [DecidableEq m]
     (U : Matrix n m 𝕜) (i : m) : (U * single i i (1 : 𝕜) * Uᴴ).PosSemidef := by
   rw [← diagonal_single]
   exact (PosSemidef.diagonal (Pi.single_nonneg.2 zero_le_one)).mul_mul_conjTranspose_same U
 
-/-- The entries of `U⋆ V`, for the eigenvector unitaries `U` of `A` and `V` of `B`, are the inner
-products of the eigenvectors of `A` with those of `B`. -/
+/-- The entries of $`U^\star V`, for the eigenvector unitaries $`U` of {lean}`A` and $`V` of
+{lean}`B`, are the inner products of the eigenvectors of {lean}`A` with those of {lean}`B`. -/
 theorem IsHermitian.star_eigenvectorUnitary_mul_eigenvectorUnitary_apply {B : Matrix n n 𝕜}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (i j : n) :
     (star (hA.eigenvectorUnitary : Matrix n n 𝕜) * hB.eigenvectorUnitary) i j =
       ⟪hA.eigenvectorBasis i, hB.eigenvectorBasis j⟫_𝕜 := by
   simp [Matrix.mul_apply, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
 
-/-- **The trace of a product of two functional calculi.** For Hermitian `A` and `B` with
-eigenvalues `aᵢ`, `bⱼ` and orthonormal eigenvectors `uᵢ`, `vⱼ`,
-`Tr (f(A) g(B)) = ∑ᵢ ∑ⱼ f(aᵢ) g(bⱼ) ‖⟪uᵢ, vⱼ⟫‖²`. The weights `‖⟪uᵢ, vⱼ⟫‖²` form a doubly
-stochastic matrix (`OrthonormalBasis.sum_sq_norm_inner_right` and
-`OrthonormalBasis.sum_sq_norm_inner_left`); this identity reduces trace inequalities for pairs of
-noncommuting Hermitian matrices to scalar inequalities between their eigenvalues. -/
+/-- *The trace of a product of two functional calculi.* For Hermitian {lean}`A` and {lean}`B` with
+eigenvalues $`a_i`, $`b_j` and orthonormal eigenvectors $`u_i`, $`v_j`,
+$`\operatorname{Tr}(f(A) g(B)) = \sum_i \sum_j f(a_i) g(b_j) \|\langle u_i, v_j \rangle\|^2`. The
+weights $`\|\langle u_i, v_j \rangle\|^2` form a doubly stochastic matrix
+({name}`OrthonormalBasis.sum_sq_norm_inner_right` and
+{name}`OrthonormalBasis.sum_sq_norm_inner_left`); this identity reduces trace inequalities for pairs
+of noncommuting Hermitian matrices to scalar inequalities between their eigenvalues. -/
 theorem IsHermitian.trace_cfc_mul_cfc {B : Matrix n n 𝕜} (hA : A.IsHermitian)
     (hB : B.IsHermitian) (f g : ℝ → ℝ) :
     (cfc f A * cfc g B).trace = ∑ i, ∑ j, ((f (hA.eigenvalues i) * g (hB.eigenvalues j) *
@@ -494,8 +527,9 @@ theorem IsHermitian.trace_cfc_mul_cfc {B : Matrix n n 𝕜} (hA : A.IsHermitian)
   rw [← RCLike.mul_conj]
   ring
 
-/-- The real part of the trace formula `Matrix.IsHermitian.trace_cfc_mul_cfc`:
-`re Tr (f(A) g(B)) = ∑ᵢ ∑ⱼ f(aᵢ) g(bⱼ) ‖⟪uᵢ, vⱼ⟫‖²`, as an identity of real numbers. -/
+/-- The real part of the trace formula {name}`Matrix.IsHermitian.trace_cfc_mul_cfc`:
+$`\operatorname{re} \operatorname{Tr}(f(A) g(B)) = \sum_i \sum_j f(a_i) g(b_j) \|\langle u_i, v_j \rangle\|^2`,
+as an identity of real numbers. -/
 theorem IsHermitian.re_trace_cfc_mul_cfc {B : Matrix n n 𝕜} (hA : A.IsHermitian)
     (hB : B.IsHermitian) (f g : ℝ → ℝ) :
     RCLike.re (cfc f A * cfc g B).trace = ∑ i, ∑ j, f (hA.eigenvalues i) *
@@ -503,8 +537,8 @@ theorem IsHermitian.re_trace_cfc_mul_cfc {B : Matrix n n 𝕜} (hA : A.IsHermiti
   simp only [hA.trace_cfc_mul_cfc hB, map_sum, RCLike.ofReal_re]
 
 
-/-- **Spectral decomposition.** The spectral projections `cfc ({c}.indicator 1) A` of a Hermitian
-matrix `A`, weighted by the eigenvalues `c`, sum to `A`. -/
+/-- *Spectral decomposition.* The spectral projections $`\operatorname{cfc}(\mathbf{1}_{\{c\}}, A)`
+of a Hermitian matrix {lean}`A`, weighted by the eigenvalues $`c`, sum to {lean}`A`. -/
 theorem IsHermitian.sum_smul_cfc_indicator (hA : A.IsHermitian) :
     ∑ c ∈ Finset.univ.image hA.eigenvalues, c • cfc (Set.indicator {c} (1 : ℝ → ℝ)) A = A := by
   have hspec := hA.spectrum_real_eq_range_eigenvalues
@@ -529,12 +563,12 @@ variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 open Matrix
 open scoped InnerProductSpace
 
-/-- **The generalized Klein inequality.** If `∑ i ∈ s, fᵢ(a) gᵢ(h) ≥ 0` for all
-`a ∈ spectrum ℝ A` and `h ∈ spectrum ℝ B`, then `Tr (∑ i ∈ s, fᵢ(A) gᵢ(B)) ≥ 0`.
-If `A` or `B` is not Hermitian, the functional calculus of it is `0` by convention and the
-trace is `0`.
+/-- *The generalized Klein inequality.* If $`\sum_{i \in s} f_i(a) g_i(h) \ge 0` for all
+$`a \in \operatorname{spectrum}(\mathbb{R}, A)` and $`h \in \operatorname{spectrum}(\mathbb{R}, B)`,
+then $`\operatorname{Tr}\left(\sum_{i \in s} f_i(A) g_i(B)\right) \ge 0`. If {lean}`A` or {lean}`B`
+is not Hermitian, the functional calculus of it is $`0` by convention and the trace is $`0`.
 
-See J. A. Tropp, *An Introduction to Matrix Concentration Inequalities*, Proposition 8.3.4
+See J. A. Tropp, _An Introduction to Matrix Concentration Inequalities_, Proposition 8.3.4
 (p. 182). -/
 theorem re_trace_sum_cfc_mul_cfc_nonneg {κ : Type*} {s : Finset κ} {f g : κ → ℝ → ℝ}
     {A B : Matrix n n 𝕜}
@@ -554,8 +588,9 @@ theorem re_trace_sum_cfc_mul_cfc_nonneg {κ : Type*} {s : Finset κ} {f g : κ �
   exact mul_nonneg (hfg _ (hA.eigenvalues_mem_spectrum_real j) _
     (hB.eigenvalues_mem_spectrum_real k)) (by positivity)
 
-/-- **Continuity of the Hermitian functional calculus.** For a continuous `f : ℝ → ℝ`, the map
-`A ↦ cfc f A` is continuous on the Hermitian matrices. -/
+/-- *Continuity of the Hermitian functional calculus.* For a continuous
+$`f : \mathbb{R} \to \mathbb{R}`, the map $`A \mapsto \operatorname{cfc}(f, A)` is continuous on the
+Hermitian matrices. -/
 theorem continuousOn_matrix_cfc {f : ℝ → ℝ} (hf : Continuous f) :
     ContinuousOn (cfc f : Matrix n n 𝕜 → Matrix n n 𝕜) {A | A.IsHermitian} := by
   -- Mathlib's continuity of `cfc` in its operator variable needs the isometric calculus, which
@@ -567,24 +602,27 @@ theorem continuousOn_matrix_cfc {f : ℝ → ℝ} (hf : Continuous f) :
   exact ContinuousOn.cfc_of_mem_nhdsSet (s := Set.univ) (t := {A : Matrix n n 𝕜 | A.IsHermitian})
     f univ_mem continuousOn_id (fun _ hA ↦ Matrix.IsHermitian.isSelfAdjoint hA) hf.continuousOn
 
-/-- If `F k → f` pointwise along a filter `l`, then `cfc (F k) A → cfc f A` for every square
-matrix `A`. No continuity is needed, because the spectrum of a matrix is finite. -/
+/-- If $`F k \to f` pointwise along a filter {lean}`l`, then
+$`\operatorname{cfc}(F(k), A) \to \operatorname{cfc}(f, A)` for every square matrix {lean}`A`. No
+continuity is needed, because the spectrum of a matrix is finite. -/
 theorem tendsto_matrix_cfc_fun {ι : Type*} {l : Filter ι} {F : ι → ℝ → ℝ} {f : ℝ → ℝ}
     (hFf : ∀ t, Tendsto (fun k ↦ F k t) l (𝓝 (f t))) (A : Matrix n n 𝕜) :
     Tendsto (fun k ↦ cfc (F k) A) l (𝓝 (cfc f A)) :=
   tendsto_cfc_fun_of_finite_spectrum Matrix.finite_real_spectrum fun t _ ↦ hFf t
 
-/-- If `f` is continuous at every nonzero real eigenvalue of a square matrix `A`, then
-`cfc f (c • A) → cfc f A` as `c → 1`. No continuity at `0` is needed, since scaling fixes the
-eigenvalue `0`. (For a non-Hermitian `A` both sides are the junk value `0` near `c = 1`.) -/
+/-- If {lean}`f` is continuous at every nonzero real eigenvalue of a square matrix {lean}`A`, then
+$`\operatorname{cfc}(f, c \cdot A) \to \operatorname{cfc}(f, A)` as $`c \to 1`. No continuity at
+$`0` is needed, since scaling fixes the eigenvalue $`0`. (For a non-Hermitian {lean}`A` both sides
+are the junk value $`0` near $`c = 1`.) -/
 theorem tendsto_matrix_cfc_smul_nhds_one {f : ℝ → ℝ} {A : Matrix n n 𝕜}
     (hf : ∀ t ∈ spectrum ℝ A, t ≠ 0 → ContinuousAt f t) :
     Tendsto (fun c : ℝ ↦ cfc f (c • A)) (𝓝 1) (𝓝 (cfc f A)) :=
   tendsto_cfc_smul_nhds_one_of_finite_spectrum A.finite_real_spectrum hf
 
-/-- **Measurability of the Hermitian functional calculus.** For a continuous `f : ℝ → ℝ`, the
-map `A ↦ cfc f A` is Borel measurable on `Matrix n n 𝕜`. It is continuous on the closed set of
-Hermitian matrices and zero elsewhere. -/
+/-- *Measurability of the Hermitian functional calculus.* For a continuous
+$`f : \mathbb{R} \to \mathbb{R}`, the map $`A \mapsto \operatorname{cfc}(f, A)` is Borel measurable
+on {lean}`Matrix n n 𝕜`. It is continuous on the closed set of Hermitian matrices and zero
+elsewhere. -/
 theorem measurable_matrix_cfc {f : ℝ → ℝ} (hf : Continuous f) :
     Measurable (cfc f : Matrix n n 𝕜 → Matrix n n 𝕜) := by
   classical
@@ -598,17 +636,19 @@ theorem measurable_matrix_cfc {f : ℝ → ℝ} (hf : Continuous f) :
   exact (continuousOn_matrix_cfc hf).measurable_piecewise continuousOn_const
     (isClosed_eq (by fun_prop) continuous_id).measurableSet
 
-/-- If `f : ℝ → ℝ` is a pointwise limit of continuous functions, then `A ↦ cfc f A` is Borel
-measurable on `Matrix n n 𝕜`, although it need not be continuous on the Hermitian matrices. -/
+/-- If $`f : \mathbb{R} \to \mathbb{R}` is a pointwise limit of continuous functions, then
+$`A \mapsto \operatorname{cfc}(f, A)` is Borel measurable on {lean}`Matrix n n 𝕜`, although it need
+not be continuous on the Hermitian matrices. -/
 theorem measurable_matrix_cfc_of_tendsto {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ}
     (hF : ∀ k, Continuous (F k)) (hFf : ∀ t, Tendsto (fun k ↦ F k t) atTop (𝓝 (f t))) :
     Measurable (cfc f : Matrix n n 𝕜 → Matrix n n 𝕜) :=
   measurable_of_tendsto_metrizable (fun k ↦ measurable_matrix_cfc (hF k))
     (tendsto_pi_nhds.2 (tendsto_matrix_cfc_fun hFf))
 
-/-- **Measurability of spectral projectors.** For a closed set `Ω ⊆ ℝ`, the spectral projector
-`A ↦ cfc (Ω.indicator 1) A` is Borel measurable on `Matrix n n 𝕜`. For `Ω = Set.Ici c` this is
-the fixed-threshold projector `P_[c,∞)(A)`. -/
+/-- *Measurability of spectral projectors.* For a closed set $`\Omega \subseteq \mathbb{R}`, the
+spectral projector $`A \mapsto \operatorname{cfc}(\mathbf{1}_{\Omega}, A)` is Borel measurable on
+{lean}`Matrix n n 𝕜`. For $`\Omega` equal to {name}`Set.Ici` $`c` this is the fixed-threshold
+projector $`P_{[c,\infty)}(A)`. -/
 theorem measurable_matrix_cfc_indicator {Ω : Set ℝ} (hΩ : IsClosed Ω) :
     Measurable (cfc (Ω.indicator 1) : Matrix n n 𝕜 → Matrix n n 𝕜) := by
   -- The thickened indicators of `Ω` are continuous and tend pointwise to its indicator.

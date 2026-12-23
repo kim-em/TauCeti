@@ -8,11 +8,13 @@ module
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Nuclear.Maximizers
 
+set_option doc.verso true
+
 /-!
 # Examples of nuclear-norm trace maximizers
 
-The positive diagonal map with entries `3` and `4` has identity polar factor and maximum `7`.
-The row `(1, 0)` has a unique maximizer, while the square matrix with just a `2` in its upper
+The positive diagonal map with entries $`3` and $`4` has identity polar factor and maximum $`7`.
+The row $`(1, 0)` has a unique maximizer, while the square matrix with just a $`2` in its upper
 right entry has multiple maximizers. The latter two examples distinguish full row rank
 from rank deficiency on both sides.
 -/

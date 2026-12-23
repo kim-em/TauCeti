@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Matrix.Eigenvalues.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian matrices whose square is a scalar
 
-A Hermitian matrix `A` with `A * A = c • 1` has only the eigenvalues `±√c`. If moreover `A` has
-trace `0` and `c ≠ 0`, the two eigenvalues have the same multiplicity, half the size of the
-matrix.
+A Hermitian matrix $`A` with $`A \cdot A = c \cdot 1` has only the eigenvalues $`\pm\sqrt{c}`. If
+moreover $`A` has trace $`0` and $`c \ne 0`, the two eigenvalues have the same multiplicity, half
+the size of the matrix.
 
 ## Main results
 
-* `Matrix.IsHermitian.eigenvalues₀_sq_eq_of_mul_self_eq_smul_one`: every eigenvalue of `A` has
-  square `c`.
-* `Matrix.IsHermitian.map_eigenvalues₀_eq_replicate_add_replicate_of_mul_self_eq_smul_one`: for
-  trace `0` and `c ≠ 0`, the multiset of the sorted eigenvalues is `card n / 2` copies of `√c`
-  and `card n / 2` copies of `-√c`.
+* {forward}`Matrix.IsHermitian.eigenvalues₀_sq_eq_of_mul_self_eq_smul_one`: every eigenvalue of $`A`
+  has square $`c`.
+* {forward}`Matrix.IsHermitian.map_eigenvalues₀_eq_replicate_add_replicate_of_mul_self_eq_smul_one`:
+  for trace $`0` and $`c \ne 0`, the multiset of the sorted eigenvalues is
+  $`\operatorname{card} n / 2` copies of $`\sqrt{c}` and $`\operatorname{card} n / 2` copies of
+  $`-\sqrt{c}`.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace Matrix.IsHermitian
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] {A : Matrix n n 𝕜}
 
-/-- If a Hermitian matrix `A` satisfies `A * A = c • 1` for a real `c`, then every eigenvalue of
-`A` has square `c`. -/
+/-- If a Hermitian matrix {lean}`A` satisfies $`A \cdot A = c \cdot 1` for a real {lean}`c`, then
+every eigenvalue of {lean}`A` has square {lean}`c`. -/
 theorem eigenvalues₀_sq_eq_of_mul_self_eq_smul_one (hA : A.IsHermitian) {c : ℝ}
     (h : A * A = c • (1 : Matrix n n 𝕜)) (j : Fin (Fintype.card n)) :
     hA.eigenvalues₀ j ^ 2 = c := by
@@ -46,10 +50,10 @@ theorem eigenvalues₀_sq_eq_of_mul_self_eq_smul_one (hA : A.IsHermitian) {c : �
   rw [sq]
   exact_mod_cast h2.symm
 
-/-- A Hermitian matrix `A` of trace `0` with `A * A = c • 1`, `c ≠ 0`, has the eigenvalues `√c`
-and `-√c`, each with multiplicity half the size of the matrix: the multiset of its sorted
-eigenvalues consists of `card n / 2` copies of each. (For `c = 0` the matrix is `0` and the
-statement fails in odd size.) -/
+/-- A Hermitian matrix {lean}`A` of trace $`0` with $`A \cdot A = c \cdot 1`, $`c \ne 0`, has the
+eigenvalues $`\sqrt{c}` and $`-\sqrt{c}`, each with multiplicity half the size of the matrix: the
+multiset of its sorted eigenvalues consists of $`\operatorname{card} n / 2` copies of each. (For
+$`c = 0` the matrix is $`0` and the statement fails in odd size.) -/
 theorem map_eigenvalues₀_eq_replicate_add_replicate_of_mul_self_eq_smul_one (hA : A.IsHermitian)
     {c : ℝ} (hc : c ≠ 0) (h : A * A = c • (1 : Matrix n n 𝕜)) (htr : A.trace = 0) :
     Multiset.map hA.eigenvalues₀ univ.val =

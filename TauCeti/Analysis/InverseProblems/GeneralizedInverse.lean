@@ -12,74 +12,86 @@ import TauCeti.Analysis.Fredholm.Adjoint
 import TauCeti.Analysis.InnerProductSpace.Projection.LinearMap
 import TauCeti.Analysis.Normed.Module.AddMonoidHom
 import TauCeti.Topology.Algebra.Module.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore–Penrose generalized inverse of a bounded operator
 
-For a bounded operator `K : X →L[𝕜] Y` between inner product spaces whose range need not be
-closed, the generalized inverse `K†` is the linear partial map `Y →ₗ.[𝕜] X` whose graph consists
-of the pairs `(K x + z, x)` with `x ∈ (ker K)ᗮ` and `z ∈ (range K)ᗮ`. Equivalently, `(y, x)` is
-in the graph when `x ∈ (ker K)ᗮ` and the residual `y - K x` is orthogonal to the range. The
-values `K x` with `x ∈ (ker K)ᗮ` lie in the domain of `K†`, which inverts the restriction of `K`
-to the orthogonal complement of its kernel, and `K†` vanishes on `(range K)ᗮ`. When `ker K` has
-an orthogonal projection (for instance, `X` complete), the whole range lies in the domain.
+For a bounded operator $`K`, a continuous $`\Bbbk`-linear map from $`X` to $`Y`, between inner
+product spaces whose range need not be closed, the generalized inverse $`K^\dagger` is the linear
+partial map from $`Y` to $`X` over $`\Bbbk` whose graph consists of the pairs $`(Kx + z, x)` with
+$`x \in (\ker K)^\perp` and $`z \in (\operatorname{range} K)^\perp`. Equivalently, $`(y, x)` is in
+the graph when $`x \in (\ker K)^\perp` and the residual $`y - Kx` is orthogonal to the range. The
+values $`Kx` with $`x \in (\ker K)^\perp` lie in the domain of $`K^\dagger`, which inverts the
+restriction of $`K` to the orthogonal complement of its kernel, and $`K^\dagger` vanishes on
+$`(\operatorname{range} K)^\perp`. When $`\ker K` has an orthogonal projection (for instance, $`X`
+complete), the whole range lies in the domain.
 
-Least-squares solutions are Tau Ceti's `LinearMap.IsLeastSquares` for the underlying linear map
-of `K`: `x` minimizes the residual `‖y - K x‖`.
+Least-squares solutions are Tau Ceti's {name}`LinearMap.IsLeastSquares` for the underlying linear
+map of $`K`: $`x` minimizes the residual $`\|y - K x\|`.
 
 ## Main definitions
 
-* `TauCeti.generalizedInverseDomain K`: the subspace `range K + (range K)ᗮ`.
-* `TauCeti.generalizedInverseGraph K`: the subspace of pairs `(K x + z, x)` above.
-* `TauCeti.generalizedInverse K`: the linear partial map with that graph.
+* {forward}`TauCeti.generalizedInverseDomain` $`K`: the subspace
+  $`\operatorname{range} K + (\operatorname{range} K)^\perp`.
+* {forward}`TauCeti.generalizedInverseGraph` $`K`: the subspace of pairs $`(Kx + z, x)` above.
+* {forward}`TauCeti.generalizedInverse` $`K`: the linear partial map with that graph.
 
 ## Main results
 
-* `TauCeti.mem_generalizedInverseGraph_iff`: `(y, x)` is in the graph if and only if
-  `x ∈ (ker K)ᗮ` and `y - K x ∈ (range K)ᗮ`.
-* `TauCeti.graph_generalizedInverse`: the graph of `K†` is `generalizedInverseGraph K`; when
-  `ker K` has an orthogonal projection (for instance, `X` complete) its domain is
-  `range K + (range K)ᗮ`; and when `Y` is complete this domain is dense.
-* `TauCeti.exists_isLeastSquares_iff_mem_generalizedInverseDomain`: a least-squares solution
-  exists exactly for `y ∈ range K + (range K)ᗮ`.
-* `TauCeti.mem_generalizedInverseDomain_iff_starProjection_mem_range`: this holds exactly when
-  the projection of `y` onto the closure of the range belongs to the range.
-* `TauCeti.generalizedInverse_apply_apply_of_mem_orthogonal_ker`,
-  `TauCeti.generalizedInverse_apply_of_mem_orthogonal_range`: `K† (K x) = x` for `x ∈ (ker K)ᗮ`,
-  and `K† z = 0` for `z ∈ (range K)ᗮ`.
-* `TauCeti.isLeastSquares_iff_sub_generalizedInverse_mem_ker`: for `y` in the domain of `K†`, the
-  least-squares solutions are the coset `K† y + ker K`.
-* `TauCeti.isLeastSquaresSolution_iff`: for complete `X` and `Y`, the existence criterion, the
-  normal equation `K* K x = K* y` (`ContinuousLinearMap.isLeastSquares_iff_adjoint_apply`), and
-  the coset description together.
-* `TauCeti.generalizedInverse_isMinimalNorm`: `K† y` lies in `(ker K)ᗮ`, is a least-squares
-  solution, and is the unique least-squares solution of least norm.
-* `TauCeti.generalizedInverse_moorePenrose`: `K K† y` is the orthogonal projection of `y` onto
-  the closure of the range, and `K† K x` is the orthogonal projection of `x` onto `(ker K)ᗮ`
-  whenever `K x` is in the domain of `K†` (always, for complete `X`).
-* `TauCeti.isClosed_generalizedInverse`: `K†` has a closed graph.
-* `TauCeti.continuous_generalizedInverse_iff`: for complete `X` and `Y`, `K†` is continuous on its
-  domain exactly when the range of `K` is closed.
-* `TauCeti.exists_norm_lt_lt_norm_generalizedInverse`: if the range is not closed, arbitrarily
-  small data in the range have arbitrarily large minimal-norm solutions.
-* `TauCeti.generalizedInverseDomain_eq_top`,
-  `TauCeti.exists_isMoorePenroseInverse_generalizedInverse`: for complete `Y` (and, for
-  boundedness, complete `X`), when the range of `K` is closed, the domain of `K†` is `Y`, and `K†`
-  is a bounded operator satisfying the four Penrose conditions `LinearMap.IsMoorePenroseInverse`.
-* `TauCeti.generalizedInverse_apply_eq_moorePenroseInverse_apply`: in finite dimensions the
-  generalized inverse agrees pointwise with `LinearMap.moorePenroseInverse`.
+* {forward}`TauCeti.mem_generalizedInverseGraph_iff`: $`(y, x)` is in the graph if and only if
+  $`x \in (\ker K)^\perp` and $`y - Kx \in (\operatorname{range} K)^\perp`.
+* {forward}`TauCeti.graph_generalizedInverse`: the graph of $`K^\dagger` is
+  {forward (full := TauCeti.generalizedInverseGraph)}`generalizedInverseGraph` $`K`; when $`\ker K`
+  has an orthogonal projection (for instance, $`X` complete) its domain is
+  $`\operatorname{range} K + (\operatorname{range} K)^\perp`; and when $`Y` is complete this domain
+  is dense.
+* {forward}`TauCeti.exists_isLeastSquares_iff_mem_generalizedInverseDomain`: a least-squares
+  solution exists exactly for $`y \in \operatorname{range} K + (\operatorname{range} K)^\perp`.
+* {forward}`TauCeti.mem_generalizedInverseDomain_iff_starProjection_mem_range`: this holds exactly
+  when the projection of $`y` onto the closure of the range belongs to the range.
+* {forward}`TauCeti.generalizedInverse_apply_apply_of_mem_orthogonal_ker`,
+  {forward}`TauCeti.generalizedInverse_apply_of_mem_orthogonal_range`: $`K^\dagger(Kx) = x` for
+  $`x \in (\ker K)^\perp`, and $`K^\dagger z = 0` for $`z \in (\operatorname{range} K)^\perp`.
+* {forward}`TauCeti.isLeastSquares_iff_sub_generalizedInverse_mem_ker`: for $`y` in the domain of
+  $`K^\dagger`, the least-squares solutions are the coset $`K^\dagger y + \ker K`.
+* {forward}`TauCeti.isLeastSquaresSolution_iff`: for complete $`X` and $`Y`, the existence
+  criterion, the normal equation $`K^* K x = K^* y`
+  ({name}`ContinuousLinearMap.isLeastSquares_iff_adjoint_apply`), and the coset description
+  together.
+* {forward}`TauCeti.generalizedInverse_isMinimalNorm`: $`K^\dagger y` lies in $`(\ker K)^\perp`, is
+  a least-squares solution, and is the unique least-squares solution of least norm.
+* {forward}`TauCeti.generalizedInverse_moorePenrose`: $`K K^\dagger y` is the orthogonal projection
+  of $`y` onto the closure of the range, and $`K^\dagger K x` is the orthogonal projection of $`x`
+  onto $`(\ker K)^\perp` whenever $`Kx` is in the domain of $`K^\dagger` (always, for complete
+  $`X`).
+* {forward}`TauCeti.isClosed_generalizedInverse`: $`K^\dagger` has a closed graph.
+* {forward}`TauCeti.continuous_generalizedInverse_iff`: for complete $`X` and $`Y`, $`K^\dagger` is
+  continuous on its domain exactly when the range of $`K` is closed.
+* {forward}`TauCeti.exists_norm_lt_lt_norm_generalizedInverse`: if the range is not closed,
+  arbitrarily small data in the range have arbitrarily large minimal-norm solutions.
+* {forward}`TauCeti.generalizedInverseDomain_eq_top`,
+  {forward}`TauCeti.exists_isMoorePenroseInverse_generalizedInverse`: for complete $`Y` (and, for
+  boundedness, complete $`X`), when the range of $`K` is closed, the domain of $`K^\dagger` is $`Y`,
+  and $`K^\dagger` is a bounded operator satisfying the four Penrose conditions
+  {name}`LinearMap.IsMoorePenroseInverse`.
+* {forward}`TauCeti.generalizedInverse_apply_eq_moorePenroseInverse_apply`: in finite dimensions the
+  generalized inverse agrees pointwise with {name}`LinearMap.moorePenroseInverse`.
 
 ## References
 
-* H. W. Engl, M. Hanke, A. Neubauer, *Regularization of Inverse Problems*, Kluwer, 1996,
+* H. W. Engl, M. Hanke, A. Neubauer, _Regularization of Inverse Problems_, Kluwer, 1996,
   Definition 2.1, Definition 2.2, Propositions 2.3 and 2.4, Theorems 2.5 and 2.6, pp. 32–35.
-* M. Benning, M. Burger, *Modern regularization methods for inverse problems*, Acta Numerica
+* M. Benning, M. Burger, _Modern regularization methods for inverse problems_, Acta Numerica
   27 (2018), Definition 4.1, p. 21.
 
-The domain and the description of the graph by `x ∈ (ker K)ᗮ` and an orthogonal residual are
-adapted from B. Braams, `lean-NASC`, `NASC/Regularization/LinearInverseProblems.lean`
-(`generalizedInverseDomain`, `isClosed_generalizedInverse_graph`),
-<https://github.com/bjbraams/lean-NASC>.
+The domain and the description of the graph by $`x \in (\ker K)^\perp` and an orthogonal residual
+are adapted from B. Braams, [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), the file
+NASC/Regularization/LinearInverseProblems.lean
+({forward (full := TauCeti.generalizedInverseDomain)}`generalizedInverseDomain`, the source's lemma
+that the graph of the generalized inverse is closed), {url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -96,18 +108,19 @@ variable {𝕜 X Y : Type*} [RCLike 𝕜]
 
 /-! ### Definitions -/
 
-/-- The natural domain `range K + (range K)ᗮ` of the generalized inverse of `K`. -/
+/-- The natural domain $`\operatorname{range} K + (\operatorname{range} K)^\perp` of the generalized
+inverse of {lean}`K`. -/
 def generalizedInverseDomain (K : X →L[𝕜] Y) : Submodule 𝕜 Y :=
   LinearMap.range (K : X →ₗ[𝕜] Y) ⊔ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ
 
-/-- The defining formula of `TauCeti.generalizedInverseDomain`. -/
+/-- The defining formula of {name}`TauCeti.generalizedInverseDomain`. -/
 theorem generalizedInverseDomain_def (K : X →L[𝕜] Y) :
     generalizedInverseDomain K =
       LinearMap.range (K : X →ₗ[𝕜] Y) ⊔ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ :=
   (rfl)
 
-/-- The graph of the generalized inverse of `K`: the pairs `(K x + z, x)` with `x` orthogonal to
-the kernel of `K` and `z` orthogonal to its range. -/
+/-- The graph of the generalized inverse of {lean}`K`: the pairs $`(Kx + z, x)` with $`x` orthogonal
+to the kernel of {lean}`K` and $`z` orthogonal to its range. -/
 def generalizedInverseGraph (K : X →L[𝕜] Y) : Submodule 𝕜 (Y × X) :=
   LinearMap.range
     (LinearMap.prod
@@ -115,7 +128,7 @@ def generalizedInverseGraph (K : X →L[𝕜] Y) : Submodule 𝕜 (Y × X) :=
         (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ.subtype ∘ₗ LinearMap.snd 𝕜 _ _)
       ((LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ.subtype ∘ₗ LinearMap.fst 𝕜 _ _))
 
-/-- The defining formula of `TauCeti.generalizedInverseGraph`. -/
+/-- The defining formula of {name}`TauCeti.generalizedInverseGraph`. -/
 theorem generalizedInverseGraph_def (K : X →L[𝕜] Y) :
     generalizedInverseGraph K = LinearMap.range
       (LinearMap.prod
@@ -124,20 +137,20 @@ theorem generalizedInverseGraph_def (K : X →L[𝕜] Y) :
         ((LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ.subtype ∘ₗ LinearMap.fst 𝕜 _ _)) :=
   (rfl)
 
-/-- **The Moore–Penrose generalized inverse** `K†` of a bounded operator `K`: the linear partial
-map whose graph is `generalizedInverseGraph K`. -/
+/-- *The Moore–Penrose generalized inverse* $`K^\dagger` of a bounded operator {lean}`K`: the linear
+partial map whose graph is {lean}`generalizedInverseGraph K`. -/
 def generalizedInverse (K : X →L[𝕜] Y) : Y →ₗ.[𝕜] X :=
   (generalizedInverseGraph K).toLinearPMap
 
-/-- The defining formula of `TauCeti.generalizedInverse`. -/
+/-- The defining formula of {name}`TauCeti.generalizedInverse`. -/
 theorem generalizedInverse_def (K : X →L[𝕜] Y) :
     generalizedInverse K = (generalizedInverseGraph K).toLinearPMap :=
   (rfl)
 
 variable {K : X →L[𝕜] Y} {y : Y} {x : X}
 
-/-- A vector lies in `range K + (range K)ᗮ` if and only if its residual `y - K x` is orthogonal
-to the range for some `x`. -/
+/-- A vector lies in $`\operatorname{range} K + (\operatorname{range} K)^\perp` if and only if its
+residual $`y - Kx` is orthogonal to the range for some $`x`. -/
 theorem mem_generalizedInverseDomain_iff :
     y ∈ generalizedInverseDomain K ↔ ∃ x, y - K x ∈ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ := by
   rw [generalizedInverseDomain_def, Submodule.mem_sup]
@@ -147,8 +160,8 @@ theorem mem_generalizedInverseDomain_iff :
   · rintro ⟨x, hx⟩
     exact ⟨K x, ⟨x, rfl⟩, y - K x, hx, add_sub_cancel _ _⟩
 
-/-- `(y, x)` lies in the graph of the generalized inverse if and only if `x` is orthogonal to the
-kernel of `K` and the residual `y - K x` is orthogonal to its range. -/
+/-- $`(y, x)` lies in the graph of the generalized inverse if and only if $`x` is orthogonal to the
+kernel of {lean}`K` and the residual $`y - Kx` is orthogonal to its range. -/
 @[simp]
 theorem mem_generalizedInverseGraph_iff {p : Y × X} :
     p ∈ generalizedInverseGraph K ↔
@@ -161,8 +174,8 @@ theorem mem_generalizedInverseGraph_iff {p : Y × X} :
   · rintro ⟨h₁, h₂⟩
     exact ⟨(⟨p.2, h₁⟩, ⟨p.1 - K p.2, h₂⟩), by ext <;> simp⟩
 
-/-- The graph of the generalized inverse is the graph of a function: a pair `(0, x)` in it has
-`x = 0`. -/
+/-- The graph of the generalized inverse is the graph of a function: a pair $`(0, x)` in it has
+$`x = 0`. -/
 theorem generalizedInverseGraph_snd_eq_zero (p : Y × X) (hp : p ∈ generalizedInverseGraph K)
     (h0 : p.1 = 0) : p.2 = 0 := by
   obtain ⟨h₁, h₂⟩ := mem_generalizedInverseGraph_iff.mp hp
@@ -170,64 +183,65 @@ theorem generalizedInverseGraph_snd_eq_zero (p : Y × X) (hp : p ∈ generalized
   exact LinearMap.eq_of_mem_orthogonal_ker h₁ (zero_mem _)
     (by rw [map_zero, LinearMap.apply_eq_zero_of_apply_mem_orthogonal_range h₂])
 
-/-- The graph of `K†` is `generalizedInverseGraph K`. -/
+/-- The graph of $`K^\dagger` is {lean}`generalizedInverseGraph K`. -/
 @[simp]
 theorem graph_generalizedInverse_eq : (generalizedInverse K).graph = generalizedInverseGraph K :=
   toLinearPMap_graph_eq _ generalizedInverseGraph_snd_eq_zero
 
-/-- `(y, x)` is in the graph of `K†` exactly when `x ∈ (ker K)ᗮ` and `y - K x ∈ (range K)ᗮ`. -/
+/-- $`(y, x)` is in the graph of $`K^\dagger` exactly when $`x \in (\ker K)^\perp` and
+$`y - Kx \in (\operatorname{range} K)^\perp`. -/
 theorem mem_graph_generalizedInverse_iff {p : Y × X} :
     p ∈ (generalizedInverse K).graph ↔
       p.2 ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ ∧
         p.1 - K p.2 ∈ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ := by
   rw [graph_generalizedInverse_eq, mem_generalizedInverseGraph_iff]
 
-/-- A vector lies in the domain of `K†` exactly when its residual `y - K x` is orthogonal to
-the range for some `x` orthogonal to the kernel. -/
+/-- A vector lies in the domain of $`K^\dagger` exactly when its residual $`y - Kx` is orthogonal to
+the range for some $`x` orthogonal to the kernel. -/
 theorem mem_domain_generalizedInverse_iff :
     y ∈ (generalizedInverse K).domain ↔ ∃ x ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ,
       y - K x ∈ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ := by
   simp only [LinearPMap.mem_domain_iff, mem_graph_generalizedInverse_iff]
 
-/-- The value `K† y` is orthogonal to the kernel, and the residual `y - K (K† y)` is orthogonal to
-the range. -/
+/-- The value $`K^\dagger y` is orthogonal to the kernel, and the residual $`y - K(K^\dagger y)` is
+orthogonal to the range. -/
 theorem generalizedInverse_apply_mem (y : (generalizedInverse K).domain) :
     generalizedInverse K y ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ ∧
       (y : Y) - K (generalizedInverse K y) ∈ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ :=
   mem_graph_generalizedInverse_iff.mp ((generalizedInverse K).mem_graph y)
 
-/-- `K† y` is the unique vector `x` of `(ker K)ᗮ` whose residual `y - K x` is orthogonal to the
-range. -/
+/-- $`K^\dagger y` is the unique vector {lean}`x` of $`(\ker K)^\perp` whose residual
+{lean}`y - K x` is orthogonal to the range. -/
 theorem generalizedInverse_apply_eq_iff (y : (generalizedInverse K).domain) :
     generalizedInverse K y = x ↔ x ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ ∧
       (y : Y) - K x ∈ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ := by
   refine ⟨fun h => h ▸ generalizedInverse_apply_mem y, fun h => ?_⟩
   exact ((LinearPMap.image_iff y.property).mpr (mem_graph_generalizedInverse_iff.mpr h)).symm
 
-/-- For `x ∈ (ker K)ᗮ`, the value `K x` lies in the domain of `K†`. -/
+/-- For $`x \in (\ker K)^\perp`, the value {lean}`K x` lies in the domain of $`K^\dagger`. -/
 theorem apply_mem_domain_generalizedInverse (hx : x ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ) :
     K x ∈ (generalizedInverse K).domain :=
   mem_domain_generalizedInverse_iff.mpr ⟨x, hx, by simp⟩
 
-/-- Every vector orthogonal to the range of `K` lies in the domain of `K†`. -/
+/-- Every vector orthogonal to the range of {lean}`K` lies in the domain of $`K^\dagger`. -/
 theorem mem_domain_generalizedInverse_of_mem_orthogonal {z : Y}
     (hz : z ∈ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ) : z ∈ (generalizedInverse K).domain :=
   mem_domain_generalizedInverse_iff.mpr ⟨0, zero_mem _, by simpa using hz⟩
 
-/-- `K†` inverts `K` on `(ker K)ᗮ`: `K† (K x) = x`. -/
+/-- $`K^\dagger` inverts {lean}`K` on $`(\ker K)^\perp`: $`K^\dagger(Kx) = x`. -/
 theorem generalizedInverse_apply_apply_of_mem_orthogonal_ker
     (hx : x ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ) :
     generalizedInverse K ⟨K x, apply_mem_domain_generalizedInverse hx⟩ = x :=
   (generalizedInverse_apply_eq_iff _).mpr ⟨hx, by simp⟩
 
-/-- `K†` vanishes on `(range K)ᗮ`. -/
+/-- $`K^\dagger` vanishes on $`(\operatorname{range} K)^\perp`. -/
 theorem generalizedInverse_apply_of_mem_orthogonal_range {z : Y}
     (hz : z ∈ (LinearMap.range (K : X →ₗ[𝕜] Y))ᗮ) :
     generalizedInverse K ⟨z, mem_domain_generalizedInverse_of_mem_orthogonal hz⟩ = 0 :=
   (generalizedInverse_apply_eq_iff _).mpr ⟨zero_mem _, by simpa using hz⟩
 
-/-- When `ker K` has an orthogonal projection, for instance when `X` is complete, the domain of
-`K†` is `range K + (range K)ᗮ`. -/
+/-- When $`\ker K` has an orthogonal projection, for instance when {lean}`X` is complete, the domain
+of $`K^\dagger` is $`\operatorname{range} K + (\operatorname{range} K)^\perp`. -/
 theorem domain_generalizedInverse [(LinearMap.ker (K : X →ₗ[𝕜] Y)).HasOrthogonalProjection] :
     (generalizedInverse K).domain = generalizedInverseDomain K := by
   ext y
@@ -241,7 +255,8 @@ theorem domain_generalizedInverse [(LinearMap.ker (K : X →ₗ[𝕜] Y)).HasOrt
     simp only [ContinuousLinearMap.coe_coe] at hKu
     simpa [hKu] using hx
 
-/-- For complete `Y`, the subspace `range K + (range K)ᗮ` is dense. -/
+/-- For complete {lean}`Y`, the subspace $`\operatorname{range} K + (\operatorname{range} K)^\perp`
+is dense. -/
 theorem dense_generalizedInverseDomain [CompleteSpace Y] :
     Dense (generalizedInverseDomain K : Set Y) := by
   rw [Submodule.dense_iff_topologicalClosure_eq_top, topologicalClosure_eq_top_iff,
@@ -249,9 +264,11 @@ theorem dense_generalizedInverseDomain [CompleteSpace Y] :
   exact Submodule.inf_orthogonal_eq_bot _
 
 variable (K) in
-/-- **Graph and domain of `K†`.** The graph of `K†` is `generalizedInverseGraph K`, its domain is
-`range K + (range K)ᗮ` when `ker K` has an orthogonal projection (for instance, `X` complete),
-and this domain is dense when `Y` is complete. -/
+/-- *Graph and domain of $`K^\dagger`.* The graph of $`K^\dagger` is
+{lean}`generalizedInverseGraph K`, its domain is
+$`\operatorname{range} K + (\operatorname{range} K)^\perp` when $`\ker K` has an orthogonal
+projection (for instance, {lean}`X` complete), and this domain is dense when {lean}`Y` is complete.
+-/
 theorem graph_generalizedInverse [(LinearMap.ker (K : X →ₗ[𝕜] Y)).HasOrthogonalProjection]
     [CompleteSpace Y] :
     (generalizedInverse K).graph = generalizedInverseGraph K ∧
@@ -261,27 +278,34 @@ theorem graph_generalizedInverse [(LinearMap.ker (K : X →ₗ[𝕜] Y)).HasOrth
 
 /-! ### Least-squares solutions -/
 
-/-- A least-squares solution of `K x = y` exists if and only if `y ∈ range K + (range K)ᗮ`. -/
+/-- A least-squares solution of $`Kx = y` exists if and only if
+$`y \in \operatorname{range} K + (\operatorname{range} K)^\perp`. -/
 theorem exists_isLeastSquares_iff_mem_generalizedInverseDomain :
     (∃ x, (K : X →ₗ[𝕜] Y).IsLeastSquares y x) ↔ y ∈ generalizedInverseDomain K := by
   simp_rw [mem_generalizedInverseDomain_iff, LinearMap.isLeastSquares_iff_sub_mem_orthogonal_range,
     ContinuousLinearMap.coe_coe]
 
-/-- For `y` in the domain of `K†`, the vector `K† y` is a least-squares solution. -/
+/-- For {lean}`y` in the domain of $`K^\dagger`, the vector $`K^\dagger y` is a least-squares
+solution. -/
 theorem isLeastSquares_generalizedInverse (y : (generalizedInverse K).domain) :
     (K : X →ₗ[𝕜] Y).IsLeastSquares y (generalizedInverse K y) :=
   LinearMap.isLeastSquares_iff_sub_mem_orthogonal_range.mpr (generalizedInverse_apply_mem y).2
 
-/-- For `y` in the domain of `K†`, the least-squares solutions are the coset `K† y + ker K`. -/
+/-- For {lean}`y` in the domain of $`K^\dagger`, the least-squares solutions are the coset
+$`K^\dagger y + \ker K`.
+-/
 theorem isLeastSquares_iff_sub_generalizedInverse_mem_ker (y : (generalizedInverse K).domain) :
     (K : X →ₗ[𝕜] Y).IsLeastSquares y x ↔
       x - generalizedInverse K y ∈ LinearMap.ker (K : X →ₗ[𝕜] Y) :=
   (isLeastSquares_generalizedInverse y).isLeastSquares_iff_sub_mem_ker
 
 variable (K) in
-/-- **Least-squares solutions and the generalized inverse.** For complete `X` and `Y`, a
-least-squares solution of `K x = y` exists exactly for `y ∈ range K + (range K)ᗮ`; for `y` in the
-domain of `K†`, `x` is one exactly when `K* K x = K* y`, and exactly when `x - K† y ∈ ker K`. -/
+/-- *Least-squares solutions and the generalized inverse.* For complete {lean}`X` and {lean}`Y`, a
+least-squares solution of $`Kx = y` exists exactly for
+$`y \in \operatorname{range} K + (\operatorname{range} K)^\perp`; for {lean}`y` in the domain of
+$`K^\dagger`, $`x` is one exactly when $`K^* K x = K^* y`, and exactly when
+$`x - K^\dagger y \in \ker K`.
+-/
 theorem isLeastSquaresSolution_iff [CompleteSpace X] [CompleteSpace Y] (y : Y) :
     ((∃ x, (K : X →ₗ[𝕜] Y).IsLeastSquares y x) ↔ y ∈ generalizedInverseDomain K) ∧
     ∀ (hy : y ∈ (generalizedInverse K).domain) (x : X),
@@ -292,9 +316,9 @@ theorem isLeastSquaresSolution_iff [CompleteSpace X] [CompleteSpace Y] (y : Y) :
     ⟨ContinuousLinearMap.isLeastSquares_iff_adjoint_apply,
       isLeastSquares_iff_sub_generalizedInverse_mem_ker ⟨y, hy⟩⟩⟩
 
-/-- **`K† y` is the minimal-norm least-squares solution.** It is orthogonal to the kernel, it is
-a least-squares solution, and every least-squares solution has at least its norm, with equality
-only for `K† y` itself. -/
+/-- *$`K^\dagger y` is the minimal-norm least-squares solution.* It is orthogonal to the kernel, it
+is a least-squares solution, and every least-squares solution has at least its norm, with equality
+only for $`K^\dagger y` itself. -/
 theorem generalizedInverse_isMinimalNorm (y : (generalizedInverse K).domain) :
     generalizedInverse K y ∈ (LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ ∧
       (K : X →ₗ[𝕜] Y).IsLeastSquares y (generalizedInverse K y) ∧
@@ -323,7 +347,9 @@ theorem mem_generalizedInverseDomain_iff_starProjection_mem_range
     rw [hx]
     exact sub_starProjection_mem_orthogonal _
 
-/-- `K K† y` is the orthogonal projection of `y` onto the closure of the range of `K`. -/
+/-- $`K K^\dagger y` is the orthogonal projection of {lean}`y` onto the closure of the range of
+{lean}`K`.
+-/
 theorem apply_generalizedInverse
     [(LinearMap.range (K : X →ₗ[𝕜] Y)).topologicalClosure.HasOrthogonalProjection]
     (y : (generalizedInverse K).domain) :
@@ -334,7 +360,9 @@ theorem apply_generalizedInverse
   · rw [orthogonal_closure]
     exact (generalizedInverse_apply_mem y).2
 
-/-- `K† K x` is the orthogonal projection of `x` onto the orthogonal complement of the kernel. -/
+/-- $`K^\dagger K x` is the orthogonal projection of {lean}`x` onto the orthogonal complement of the
+kernel.
+-/
 theorem generalizedInverse_apply_apply
     [(LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ.HasOrthogonalProjection]
     (x : X) (hx : K x ∈ (generalizedInverse K).domain) :
@@ -348,10 +376,11 @@ theorem generalizedInverse_apply_apply
   exact (eq_starProjection_of_mem_orthogonal hu (le_orthogonal_orthogonal _ hker)).symm
 
 variable (K) in
-/-- **The Moore–Penrose equations.** `K K† = Q` on the domain of `K†`, with `Q` the orthogonal
-projection onto the closure of the range, and `K† K x` is the orthogonal projection of `x` onto
-`(ker K)ᗮ` whenever `K x` is in the domain of `K†`. For complete `X` this is `K† K = I - P`, with
-`P` the orthogonal projection onto the kernel. -/
+/-- *The Moore–Penrose equations.* $`K K^\dagger = Q` on the domain of $`K^\dagger`, with $`Q` the
+orthogonal projection onto the closure of the range, and $`K^\dagger K x` is the orthogonal
+projection of $`x` onto $`(\ker K)^\perp` whenever $`Kx` is in the domain of $`K^\dagger`. For
+complete {lean}`X` this is $`K^\dagger K = I - P`, with $`P` the orthogonal projection onto the
+kernel. -/
 theorem generalizedInverse_moorePenrose
     [(LinearMap.range (K : X →ₗ[𝕜] Y)).topologicalClosure.HasOrthogonalProjection]
     [(LinearMap.ker (K : X →ₗ[𝕜] Y))ᗮ.HasOrthogonalProjection] :
@@ -364,7 +393,7 @@ theorem generalizedInverse_moorePenrose
 
 /-! ### Closed graph and boundedness -/
 
-/-- **The closed graph of `K†`.** The generalized inverse of a bounded operator is a closed
+/-- *The closed graph of $`K^\dagger`.* The generalized inverse of a bounded operator is a closed
 operator. -/
 theorem isClosed_generalizedInverse : (generalizedInverse K).IsClosed := by
   have h : ((generalizedInverse K).graph : Set (Y × X)) =
@@ -375,7 +404,8 @@ theorem isClosed_generalizedInverse : (generalizedInverse K).IsClosed := by
   exact ((isClosed_orthogonal _).preimage continuous_snd).inter
     ((isClosed_orthogonal _).preimage (continuous_fst.sub (K.continuous.comp continuous_snd)))
 
-/-- When `Y` is complete and the range of `K` is closed, `range K + (range K)ᗮ` is all of `Y`. -/
+/-- When {lean}`Y` is complete and the range of {lean}`K` is closed,
+$`\operatorname{range} K + (\operatorname{range} K)^\perp` is all of {lean}`Y`. -/
 theorem generalizedInverseDomain_eq_top [CompleteSpace Y] (hK : IsClosed (Set.range K)) :
     generalizedInverseDomain K = ⊤ := by
   have hK' : IsClosed (LinearMap.range (K : X →ₗ[𝕜] Y) : Set Y) := by
@@ -388,8 +418,8 @@ section Bounded
 variable [CompleteSpace X] [CompleteSpace Y]
 
 variable (K) in
-/-- **Boundedness of `K†`.** For complete `X` and `Y`, the generalized inverse is continuous on its
-domain exactly when the range of `K` is closed. -/
+/-- *Boundedness of $`K^\dagger`.* For complete {lean}`X` and {lean}`Y`, the generalized inverse is
+continuous on its domain exactly when the range of {lean}`K` is closed. -/
 theorem continuous_generalizedInverse_iff :
     Continuous (generalizedInverse K) ↔ IsClosed (Set.range K) := by
   constructor
@@ -435,9 +465,10 @@ theorem exists_norm_lt_lt_norm_generalizedInverse (hK : ¬ IsClosed (Set.range K
   · rw [generalizedInverse_apply_apply_of_mem_orthogonal_ker hx]
     exact hM
 
-/-- **The bounded generalized inverse.** For complete `X` and `Y`, when the range of `K` is closed,
-`K†` is a bounded operator on all of `Y` satisfying the four Penrose conditions `K K† K = K`,
-`K† K K† = K†`, and symmetry of `K K†` and `K† K`. -/
+/-- *The bounded generalized inverse.* For complete {lean}`X` and {lean}`Y`, when the range of
+{lean}`K` is closed, $`K^\dagger` is a bounded operator on all of {lean}`Y` satisfying the four
+Penrose conditions $`K K^\dagger K = K`, $`K^\dagger K K^\dagger = K^\dagger`, and symmetry of
+$`K K^\dagger` and $`K^\dagger K`. -/
 theorem exists_isMoorePenroseInverse_generalizedInverse (hK : IsClosed (Set.range K)) :
     ∃ B : Y →L[𝕜] X, LinearMap.IsMoorePenroseInverse (K : X →ₗ[𝕜] Y) (B : Y →ₗ[𝕜] X) ∧
       ∀ y : (generalizedInverse K).domain, B y = generalizedInverse K y := by

@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Analysis.Normed.Group.Tannery
 import TauCeti.Analysis.Normed.Group.Seminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominated series with respect to a family of seminorms
@@ -15,9 +18,9 @@ import TauCeti.Analysis.Normed.Group.Seminorm
 A coefficient series in a complete space defined by seminorms converges when the terms
 admit a summable majorant for each seminorm. If each term converges and the same majorants
 work eventually, the sums converge in the space's given topology (Tannery's theorem,
-`WithSeminorms.tendsto_tsum_of_dominated_convergence`); in particular this applies to
+{forward}`WithSeminorms.tendsto_tsum_of_dominated_convergence`); in particular this applies to
 coefficient series whose coefficients converge. Series sharing one majorant for each seminorm
-have sums forming a bounded set (`WithSeminorms.isVonNBounded_range_tsum_smul_of_le`).
+have sums forming a bounded set ({forward}`WithSeminorms.isVonNBounded_range_tsum_smul_of_le`).
 -/
 
 public section
@@ -30,7 +33,7 @@ variable {𝕜 E κ : Type*} [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [UniformSpace E] [IsUniformAddGroup E] [CompleteSpace E]
   {p : SeminormFamily 𝕜 E κ}
 
-/-- A series `∑ m, c m • v m` in a complete space is summable when each seminorm
+/-- A series $`\sum_m c(m) \cdot v(m)` in a complete space is summable when each seminorm
 of its terms is bounded by a summable sequence. -/
 theorem summable_smul_of_le {ι : Type*} {v : ι → E} {c : ι → 𝕜} {b : κ → ι → ℝ}
     (hp : WithSeminorms p) (hb : ∀ k, Summable (b k)) (hc : ∀ k m, ‖c m‖ * p k (v m) ≤ b k m) :
@@ -42,9 +45,9 @@ theorem summable_smul_of_le {ι : Type*} {v : ι → E} {c : ι → 𝕜} {b : �
 
 variable [T2Space E]
 
-/-- **Tannery's theorem** in a complete space defined by seminorms. If each term `f x m`
-tends to `g m` and, eventually along `l`, each seminorm of the terms is bounded by a summable
-sequence, then `∑' m, f x m` tends to `∑' m, g m`. -/
+/-- *Tannery's theorem* in a complete space defined by seminorms. If each term $`f(x, m)` tends to
+$`g(m)` and, eventually along {lean}`l`, each seminorm of the terms is bounded by a summable
+sequence, then $`\sum_m f(x, m)` tends to {lean}`∑' m, g m`. -/
 theorem tendsto_tsum_of_dominated_convergence {X ι : Type*} {l : Filter X} {f : X → ι → E}
     {g : ι → E} {b : κ → ι → ℝ} (hp : WithSeminorms p) (hb : ∀ k, Summable (b k))
     (hlim : ∀ m, Tendsto (f · m) l (𝓝 (g m))) (hf : ∀ᶠ x in l, ∀ k m, p k (f x m) ≤ b k m) :
@@ -77,9 +80,9 @@ theorem tendsto_tsum_of_dominated_convergence {X ι : Type*} {l : Filter X} {f :
   exact (TauCeti.map_tsum_le ((hp.continuous_seminorm k).lowerSemicontinuous _)
     (((hb k).mul_left 2).of_nonneg_of_le (fun _ ↦ apply_nonneg _ _) (hdom hx))).trans_lt hxε
 
-/-- If the coefficients `c x m` converge to `c₀ m` and, eventually along `l`, the seminorms of
-the terms `c x m • v m` have a summable majorant for each seminorm, then the corresponding sums
-converge in the complete space. -/
+/-- If the coefficients $`c(x, m)` converge to $`c_0 m` and, eventually along {lean}`l`, the
+seminorms of the terms $`c x m \cdot v m` have a summable majorant for each seminorm, then the
+corresponding sums converge in the complete space. -/
 theorem tendsto_tsum_smul_of_dominated {X ι : Type*} {l : Filter X} {v : ι → E}
     {c : X → ι → 𝕜} {c₀ : ι → 𝕜} {b : κ → ι → ℝ}
     (hp : WithSeminorms p) (hb : ∀ k, Summable (b k))
@@ -97,9 +100,9 @@ namespace WithSeminorms
 variable {𝕜 E κ : Type*} [NontriviallyNormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [TopologicalSpace E] {p : SeminormFamily 𝕜 E κ}
 
-/-- The sums `∑' m, c x m • v m` of a family of series with one summable majorant for each
-seminorm, `‖c x m‖ p_k (v m) ≤ b k m` for all `x`, form a von Neumann bounded set: each seminorm
-`p_k` is bounded on it by `∑' m, b k m`. -/
+/-- The sums $`\sum_m c(x, m) \cdot v(m)` of a family of series with one summable majorant for each
+seminorm, $`\|c x m\| p_k (v m) \le b k m` for all $`x`, form a von Neumann bounded set: each
+seminorm $`p_k` is bounded on it by $`\sum_m b(k, m)`. -/
 theorem isVonNBounded_range_tsum_smul_of_le {X ι : Type*} {v : ι → E} {c : X → ι → 𝕜}
     {b : κ → ι → ℝ} (hp : WithSeminorms p) (hb : ∀ k, Summable (b k))
     (hc : ∀ x k m, ‖c x m‖ * p k (v m) ≤ b k m) :

@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Trace
 import TauCeti.LinearAlgebra.Charpoly.AlgebraAction
 import TauCeti.LinearAlgebra.Charpoly.Trace
 
+set_option doc.verso true
+
 /-!
 # Determinant comparison for weak sums of algebra actions
 
@@ -20,8 +22,8 @@ matrix coefficients, as sums of spherical Hecke operators. A single algebra elem
 all these sums. Trace comparison on the invariant subspaces of good forms then compares the
 restricted determinants, even when the principal spaces themselves have different dimensions.
 
-This is the operator comparison in `New.Data.det_rallisOnGood_eq` in
-[`New/Spanning/Multiplicities/EqualMultiplicities.lean` of lsernau/grh-lean][short-proof].
+This is the operator comparison in the source's determinant lemma for the Rallis operator in
+the [equal-multiplicities file of lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean
 -/

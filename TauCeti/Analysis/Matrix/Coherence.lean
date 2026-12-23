@@ -11,53 +11,63 @@ public import TauCeti.Analysis.Matrix.DesignCol
 import Mathlib.Data.Finset.CastCard
 import TauCeti.Analysis.InnerProductSpace.Gram.RowSum
 import TauCeti.Analysis.InnerProductSpace.Gram.SumNormInnerSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of a matrix and the Welch bound
 
-The coherence of a matrix `A : Matrix m ι 𝕜` over `𝕜 = ℝ` or `ℂ` is the largest norm
-`μ = max_{j ≠ k} |⟪a_j, a_k⟫|` of the inner product of two distinct columns, and its
-`ℓ¹`-coherence function is `μ₁(s) = max_i max_{S ∌ i, |S| ≤ s} ∑_{j ∈ S} |⟪a_i, a_j⟫|`. These
-suprema are taken in `ℝ≥0`, with value `0` for an empty family, and then coerced to `ℝ`. For unit
-columns a small coherence makes every small set of columns nearly orthonormal, which is how
-coherence enters sparse recovery; the Welch bound limits how small the coherence of `N` unit
-vectors in `𝕜ᵐ` can be.
+The coherence of a matrix $`A : \operatorname{Matrix}(m, \iota, \mathbb{k})` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` is the largest norm
+$`\mu = \max_{j \ne k} |\langle a_j, a_k \rangle|` of the inner product of two distinct columns, and
+its $`\mathcal{l}^1`-coherence function is
+$`\mu_1(s) = \max_i \max_{S \not\ni i, |S| \le s} \sum_{j \in S} |\langle a_i, a_j \rangle|`. These
+suprema are taken in $`\mathbb{R}\ge0`, with value $`0` for an empty family, and then coerced to
+$`\mathbb{R}`. For unit columns a small coherence makes every small set of columns nearly
+orthonormal, which is how coherence enters sparse recovery; the Welch bound limits how small the
+coherence of $`N` unit vectors in $`\mathbb{k}^m` can be.
 
 ## Main definitions
 
-* `Matrix.coherence A`: the coherence of the columns of `A`.
-* `Matrix.coherenceFunction A s`: the `ℓ¹`-coherence function of the columns of `A`.
+* {forward}`Matrix.coherence` $`A`: the coherence of the columns of $`A`.
+* {forward}`Matrix.coherenceFunction` $`A` $`s`: the $`\mathcal{l}^1`-coherence function of the
+  columns of $`A`.
 
 ## Main results
 
-* `Matrix.norm_inner_designCol_le_coherence`, `Matrix.coherence_le_iff`,
-  `Matrix.sum_norm_inner_designCol_le_coherenceFunction`, `Matrix.coherenceFunction_le_iff`: the
-  two numbers as least nonnegative upper bounds; `Matrix.coherenceFunction_le_iff_card_eq`: the
-  same for sets of exactly `s` other columns when `s ≤ N - 1`, where `N` is the number of columns.
-* `Matrix.coherenceFunction_eq_sup'_maxSubsetSum`: each row maximum in `μ₁(s)` is the largest sum
-  `TauCeti.maxSubsetSum` of `min s (N - 1)` entries of the absolute Gram row with zero diagonal.
-* `Matrix.exists_norm_inner_designCol_eq_coherence`, `Matrix.exists_sum_eq_coherenceFunction`:
-  maximizing witnesses for nonempty families.
-* `Matrix.coherence_eq_zero_iff`, `Matrix.coherenceFunction_eq_zero_iff`: both numbers vanish
-  exactly for pairwise orthogonal columns (and `μ₁(0) = 0`).
-* `Matrix.coherence_le_coherenceFunction`, `Matrix.coherenceFunction_le_mul_coherence`:
-  `μ ≤ μ₁(s)` for `s ≥ 1`, and `μ₁(s) ≤ s μ`.
-* `Matrix.coherenceFunction_one`, `Matrix.coherenceFunction_min`: `μ₁(1) = μ`, and saturation
-  at `N - 1`.
-* `Matrix.card_le_card_mul_one_add_coherence_sq`: the Welch bound
-  `N ≤ m (1 + (N - 1) μ²)` for `N` unit columns in `𝕜ᵐ`, including zero or one column.
-* `Matrix.welch_bound`: `μ² ≥ (N - m) / (m (N - 1))` for `N ≥ 1` unit columns in `𝕜ᵐ`.
-  For `m > 0` and `N > 1` this is a rearrangement of the undivided bound.
-* `Matrix.welch_bound_eq_iff`: for `N ≥ 2` unit columns, equality holds in the Welch bound exactly
-  when the columns form an equiangular tight frame: `|⟪a_j, a_k⟫| = μ` for `j ≠ k` and
-  `A Aᴴ = (N / m) I`.
+* {forward}`Matrix.norm_inner_designCol_le_coherence`, {forward}`Matrix.coherence_le_iff`,
+  {forward}`Matrix.sum_norm_inner_designCol_le_coherenceFunction`,
+  {forward}`Matrix.coherenceFunction_le_iff`: the two numbers as least nonnegative upper bounds;
+  {forward}`Matrix.coherenceFunction_le_iff_card_eq`: the same for sets of exactly $`s` other
+  columns when $`s \le N - 1`, where $`N` is the number of columns.
+* {forward}`Matrix.coherenceFunction_eq_sup'_maxSubsetSum`: each row maximum in $`\mu_1(s)` is the
+  largest sum {name}`TauCeti.maxSubsetSum` of {forward_lean}`min s (N - 1)` entries of the absolute
+  Gram row with zero diagonal.
+* {forward}`Matrix.exists_norm_inner_designCol_eq_coherence`,
+  {forward}`Matrix.exists_sum_eq_coherenceFunction`: maximizing witnesses for nonempty families.
+* {forward}`Matrix.coherence_eq_zero_iff`, {forward}`Matrix.coherenceFunction_eq_zero_iff`: both
+  numbers vanish exactly for pairwise orthogonal columns (and $`\mu_1(0) = 0`).
+* {forward}`Matrix.coherence_le_coherenceFunction`,
+  {forward}`Matrix.coherenceFunction_le_mul_coherence`: $`\mu \le \mu_1(s)` for $`s \ge 1`, and
+  $`\mu_1(s) \le s \mu`.
+* {forward}`Matrix.coherenceFunction_one`, {forward}`Matrix.coherenceFunction_min`:
+  $`\mu_1(1) = \mu`, and saturation at $`N - 1`.
+* {forward}`Matrix.card_le_card_mul_one_add_coherence_sq`: the Welch bound
+  $`N \le m (1 + (N - 1) \mu^2)` for $`N` unit columns in $`\mathbb{k}^m`, including zero or one
+  column.
+* {forward}`Matrix.welch_bound`: $`\mu^2 \ge (N - m) / (m (N - 1))` for $`N \ge 1` unit columns in
+  $`\mathbb{k}^m`. For $`m > 0` and $`N > 1` this is a rearrangement of the undivided bound.
+* {forward}`Matrix.welch_bound_eq_iff`: for $`N \ge 2` unit columns, equality holds in the Welch
+  bound exactly when the columns form an equiangular tight frame:
+  $`|\langle a_j, a_k \rangle| = \mu` for $`j \ne k` and $`A A^{\mathsf{H}} = (N / m) I`.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Applied and
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Applied and
   Numerical Harmonic Analysis, Birkhäuser, 2013, Definitions 5.1 and 5.2, p. 111, (5.2), p. 112,
   and Definition 5.6 and Theorem 5.7, p. 114.
-* L. R. Welch, *Lower bounds on the maximum cross correlation of signals*, IEEE Transactions on
+* L. R. Welch, _Lower bounds on the maximum cross correlation of signals_, IEEE Transactions on
   Information Theory 20 (1974), 397–399.
 -/
 
@@ -72,8 +82,8 @@ namespace Matrix
 
 variable {𝕜 m ι : Type*} [RCLike 𝕜] [Fintype m] [Fintype ι]
 
-/-- The coherence `μ = max_{j ≠ k} |⟪a_j, a_k⟫|` of the columns of `A`; `0` when there are fewer
-than two columns. The columns are not required to be normalized. -/
+/-- The coherence $`\mu = \max_{j \ne k} |\langle a_j, a_k \rangle|` of the columns of {lean}`A`;
+$`0` when there are fewer than two columns. The columns are not required to be normalized. -/
 def coherence (A : Matrix m ι 𝕜) : ℝ :=
   ((univ : Finset ι).offDiag.sup fun p ↦ ‖⟪A.designCol p.1, A.designCol p.2⟫_𝕜‖₊ : ℝ≥0)
 
@@ -97,8 +107,8 @@ theorem norm_inner_designCol_le_coherence (A : Matrix m ι 𝕜) {j k : ι} (hjk
   rw [coherence_def]
   simpa only [coe_nnNorm] using NNReal.coe_le_coe.mpr h
 
-/-- The coherence is at most `c ≥ 0` exactly when the inner products of distinct columns are at
-most `c` in norm. -/
+/-- The coherence is at most $`c \ge 0` exactly when the inner products of distinct columns are at
+most {lean}`c` in norm. -/
 theorem coherence_le_iff (A : Matrix m ι 𝕜) {c : ℝ} (hc : 0 ≤ c) :
     A.coherence ≤ c ↔ ∀ j k, j ≠ k → ‖⟪A.designCol j, A.designCol k⟫_𝕜‖ ≤ c := by
   refine ⟨fun h j k hjk ↦ (A.norm_inner_designCol_le_coherence hjk).trans h, fun h ↦ ?_⟩
@@ -115,7 +125,7 @@ theorem coherence_eq_zero_iff (A : Matrix m ι 𝕜) :
     fun h ↦ le_antisymm ((A.coherence_le_iff le_rfl).mpr fun j k hjk ↦ ?_) A.coherence_nonneg⟩
   rw [h j k hjk, norm_zero]
 
-/-- A matrix with at most one column has coherence `0`. -/
+/-- A matrix with at most one column has coherence $`0`. -/
 @[simp]
 theorem coherence_of_subsingleton [Subsingleton ι] (A : Matrix m ι 𝕜) : A.coherence = 0 :=
   A.coherence_eq_zero_iff.mpr fun j k hjk ↦ absurd (Subsingleton.elim j k) hjk
@@ -130,18 +140,19 @@ theorem exists_norm_inner_designCol_eq_coherence [Nontrivial ι] (A : Matrix m �
   refine ⟨p.1, p.2, (mem_offDiag.mp hp).2.2, ?_⟩
   rw [coherence_def, heq, coe_nnNorm]
 
-/-- The `ℓ¹`-coherence function `μ₁(s) = max_i max_{S ∌ i, |S| ≤ s} ∑_{j ∈ S} |⟪a_i, a_j⟫|` of the
-columns of `A`. The suprema are taken in `ℝ≥0` with value `0` for an empty family. With the
-same convention, requiring `|S| = s` gives the same number when `s ≤ card ι - 1`
-(`Matrix.coherenceFunction_le_iff_card_eq`). -/
+/-- The $`\mathcal{l}^1`-coherence function
+$`\mu_1(s) = \max_i \max_{S \not\ni i, |S| \le s} \sum_{j \in S} |\langle a_i, a_j \rangle|` of the
+columns of {lean}`A`. The suprema are taken in $`\mathbb{R}\ge0` with value $`0` for an empty
+family. With the same convention, requiring $`|S| = s` gives the same number when
+$`s \le \operatorname{card} \iota - 1` ({forward}`Matrix.coherenceFunction_le_iff_card_eq`). -/
 def coherenceFunction (A : Matrix m ι 𝕜) (s : ℕ) : ℝ := by
   classical
   exact (((univ : Finset ι).sup fun i ↦
     (((univ.erase i).powerset.filter fun S ↦ S.card ≤ s).sup fun S ↦
       ∑ j ∈ S, ‖⟪A.designCol i, A.designCol j⟫_𝕜‖₊) : ℝ≥0) : ℝ)
 
-/-- The `ℓ¹`-coherence function is the supremum over columns `i` and sets `S` of at most `s` other
-columns of the sums of the norms of the inner products. -/
+/-- The $`\mathcal{l}^1`-coherence function is the supremum over columns $`i` and sets $`S` of at
+most {lean}`s` other columns of the sums of the norms of the inner products. -/
 theorem coherenceFunction_def [DecidableEq ι] (A : Matrix m ι 𝕜) (s : ℕ) :
     A.coherenceFunction s =
       ((univ : Finset ι).sup fun i ↦
@@ -152,14 +163,14 @@ theorem coherenceFunction_def [DecidableEq ι] (A : Matrix m ι 𝕜) (s : ℕ) 
     simp only [mem_erase]
   simp only [coherenceFunction, herase]
 
-/-- The `ℓ¹`-coherence function is nonnegative. -/
+/-- The $`\mathcal{l}^1`-coherence function is nonnegative. -/
 theorem coherenceFunction_nonneg (A : Matrix m ι 𝕜) (s : ℕ) : 0 ≤ A.coherenceFunction s := by
   classical
   rw [coherenceFunction_def]
   exact NNReal.coe_nonneg _
 
-/-- The norms of the inner products of a column with at most `s` other columns sum to at most
-`μ₁(s)`. -/
+/-- The norms of the inner products of a column with at most {lean}`s` other columns sum to at most
+$`\mu_1(s)`. -/
 theorem sum_norm_inner_designCol_le_coherenceFunction (A : Matrix m ι 𝕜) {s : ℕ} {i : ι}
     {S : Finset ι} (hi : i ∉ S) (hS : S.card ≤ s) :
     ∑ j ∈ S, ‖⟪A.designCol i, A.designCol j⟫_𝕜‖ ≤ A.coherenceFunction s := by
@@ -174,8 +185,8 @@ theorem sum_norm_inner_designCol_le_coherenceFunction (A : Matrix m ι 𝕜) {s 
   rw [coherenceFunction_def]
   simpa only [NNReal.coe_sum, coe_nnNorm] using h
 
-/-- `μ₁(s) ≤ c` for `c ≥ 0` exactly when the norms of the inner products of every column with
-every set of at most `s` other columns sum to at most `c`. -/
+/-- $`\mu_1(s) \le c` for $`c \ge 0` exactly when the norms of the inner products of every column
+with every set of at most {lean}`s` other columns sum to at most {lean}`c`. -/
 theorem coherenceFunction_le_iff (A : Matrix m ι 𝕜) (s : ℕ) {c : ℝ} (hc : 0 ≤ c) :
     A.coherenceFunction s ≤ c ↔ ∀ (i : ι) (S : Finset ι), i ∉ S → S.card ≤ s →
       ∑ j ∈ S, ‖⟪A.designCol i, A.designCol j⟫_𝕜‖ ≤ c := by
@@ -189,8 +200,9 @@ theorem coherenceFunction_le_iff (A : Matrix m ι 𝕜) (s : ℕ) {c : ℝ} (hc 
   rw [← NNReal.coe_le_coe]
   simpa only [NNReal.coe_sum, coe_nnNorm] using h i S (subset_erase.mp hS.1).2 hS.2
 
-/-- For `s ≤ card ι - 1`, `μ₁(s) ≤ c` for `c ≥ 0` exactly when the norms of the inner products of
-every column with every set of exactly `s` other columns sum to at most `c`. -/
+/-- For $`s \le \operatorname{card} \iota - 1`, $`\mu_1(s) \le c` for $`c \ge 0` exactly when the
+norms of the inner products of every column with every set of exactly {lean}`s` other columns sum to
+at most {lean}`c`. -/
 theorem coherenceFunction_le_iff_card_eq (A : Matrix m ι 𝕜) {s : ℕ}
     (hs : s ≤ Fintype.card ι - 1) {c : ℝ} (hc : 0 ≤ c) :
     A.coherenceFunction s ≤ c ↔ ∀ (i : ι) (S : Finset ι), i ∉ S → S.card = s →
@@ -204,7 +216,7 @@ theorem coherenceFunction_le_iff_card_eq (A : Matrix m ι 𝕜) {s : ℕ}
   exact (sum_le_sum_of_subset_of_nonneg hST fun _ _ _ ↦ norm_nonneg _).trans
     (h i T (subset_erase.mp hT).2 hTs)
 
-/-- For a nonempty column type, a column and an admissible set attain `μ₁(s)`. -/
+/-- For a nonempty column type, a column and an admissible set attain $`\mu_1(s)`. -/
 theorem exists_sum_eq_coherenceFunction [Nonempty ι] (A : Matrix m ι 𝕜) (s : ℕ) :
     ∃ (i : ι) (S : Finset ι), i ∉ S ∧ S.card ≤ s ∧
       ∑ j ∈ S, ‖⟪A.designCol i, A.designCol j⟫_𝕜‖ = A.coherenceFunction s := by
@@ -220,26 +232,26 @@ theorem exists_sum_eq_coherenceFunction [Nonempty ι] (A : Matrix m ι 𝕜) (s 
   rw [coherenceFunction_def, hi, heq]
   simp only [NNReal.coe_sum, coe_nnNorm]
 
-/-- The `ℓ¹`-coherence function is monotone in `s`. -/
+/-- The $`\mathcal{l}^1`-coherence function is monotone in {lean}`s`. -/
 theorem coherenceFunction_mono (A : Matrix m ι 𝕜) {s t : ℕ} (h : s ≤ t) :
     A.coherenceFunction s ≤ A.coherenceFunction t :=
   (A.coherenceFunction_le_iff s (A.coherenceFunction_nonneg t)).mpr fun _ _ hi hS ↦
     A.sum_norm_inner_designCol_le_coherenceFunction hi (hS.trans h)
 
-/-- `μ₁(0) = 0`. -/
+/-- $`\mu_1(0) = 0`. -/
 @[simp]
 theorem coherenceFunction_zero (A : Matrix m ι 𝕜) : A.coherenceFunction 0 = 0 :=
   le_antisymm ((A.coherenceFunction_le_iff 0 le_rfl).mpr fun i S _ hS ↦ by
     rw [card_eq_zero.mp (Nat.le_zero.mp hS), sum_empty]) (A.coherenceFunction_nonneg 0)
 
-/-- `μ ≤ μ₁(s)` for `s ≥ 1`. -/
+/-- $`\mu \le \mu_1(s)` for $`s \ge 1`. -/
 theorem coherence_le_coherenceFunction (A : Matrix m ι 𝕜) {s : ℕ} (hs : 1 ≤ s) :
     A.coherence ≤ A.coherenceFunction s :=
   (A.coherence_le_iff (A.coherenceFunction_nonneg s)).mpr fun j k hjk ↦ by
     simpa only [sum_singleton] using A.sum_norm_inner_designCol_le_coherenceFunction
       (S := {k}) (mt mem_singleton.mp hjk) ((card_singleton k).trans_le hs)
 
-/-- `μ₁(s) ≤ s μ` for every budget `s`. -/
+/-- $`\mu_1(s) \le s \mu` for every budget {lean}`s`. -/
 theorem coherenceFunction_le_mul_coherence (A : Matrix m ι 𝕜) (s : ℕ) :
     A.coherenceFunction s ≤ s * A.coherence :=
   (A.coherenceFunction_le_iff s (mul_nonneg s.cast_nonneg A.coherence_nonneg)).mpr
@@ -251,7 +263,8 @@ theorem coherenceFunction_le_mul_coherence (A : Matrix m ι 𝕜) (s : ℕ) :
       _ ≤ s * A.coherence :=
         mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hS) A.coherence_nonneg
 
-/-- `μ₁(s) = 0` exactly when `s = 0` or the columns are pairwise orthogonal (coherence `0`). -/
+/-- $`\mu_1(s) = 0` exactly when $`s = 0` or the columns are pairwise orthogonal (coherence $`0`).
+-/
 theorem coherenceFunction_eq_zero_iff (A : Matrix m ι 𝕜) (s : ℕ) :
     A.coherenceFunction s = 0 ↔ s = 0 ∨ A.coherence = 0 := by
   refine ⟨fun h ↦ or_iff_not_imp_left.mpr fun hs ↦ le_antisymm
@@ -261,13 +274,14 @@ theorem coherenceFunction_eq_zero_iff (A : Matrix m ι 𝕜) (s : ℕ) :
   · exact le_antisymm (by simpa only [h, mul_zero] using A.coherenceFunction_le_mul_coherence s)
       (A.coherenceFunction_nonneg s)
 
-/-- `μ₁(1) = μ`: at budget `1` the `ℓ¹`-coherence function is the coherence. -/
+/-- $`\mu_1(1) = \mu`: at budget $`1` the $`\mathcal{l}^1`-coherence function is the coherence. -/
 @[simp]
 theorem coherenceFunction_one (A : Matrix m ι 𝕜) : A.coherenceFunction 1 = A.coherence :=
   le_antisymm (by simpa only [Nat.cast_one, one_mul] using A.coherenceFunction_le_mul_coherence 1)
     (A.coherence_le_coherenceFunction le_rfl)
 
-/-- Budgets above the number of other columns do not change the `ℓ¹`-coherence function. -/
+/-- Budgets above the number of other columns do not change the $`\mathcal{l}^1`-coherence function.
+-/
 theorem coherenceFunction_min (A : Matrix m ι 𝕜) (s : ℕ) :
     A.coherenceFunction s = A.coherenceFunction (min s (Fintype.card ι - 1)) := by
   classical
@@ -279,9 +293,9 @@ theorem coherenceFunction_min (A : Matrix m ι 𝕜) (s : ℕ) :
       _ = Fintype.card ι - 1 := by rw [card_erase_of_mem (mem_univ i), card_univ]
   exact A.sum_norm_inner_designCol_le_coherenceFunction hi (le_min hS hcard)
 
-/-- For a nonempty column type, `μ₁(s)` is the largest over the columns `i` of the largest sum
-`TauCeti.maxSubsetSum` of `min s (card ι - 1)` entries of the row
-`j ↦ |⟪a_i, a_j⟫|` with its diagonal entry replaced by `0`. -/
+/-- For a nonempty column type, $`\mu_1(s)` is the largest over the columns $`i` of the largest sum
+{name}`TauCeti.maxSubsetSum` of {forward_lean}`min s (card ι - 1)` entries of the row
+$`j \mapsto |\langle a_i, a_j \rangle|` with its diagonal entry replaced by $`0`. -/
 theorem coherenceFunction_eq_sup'_maxSubsetSum [Nonempty ι] [DecidableEq ι]
     (A : Matrix m ι 𝕜) (s : ℕ) :
     A.coherenceFunction s = univ.sup' univ_nonempty fun i ↦
@@ -311,14 +325,14 @@ theorem coherenceFunction_eq_sup'_maxSubsetSum [Nonempty ι] [DecidableEq ι]
     exact A.sum_norm_inner_designCol_le_coherenceFunction (notMem_erase i T)
       (card_erase_le.trans (hT.trans_le (min_le_left _ _)))
 
-/-- A matrix with at most one column has `ℓ¹`-coherence function identically zero. -/
+/-- A matrix with at most one column has $`\mathcal{l}^1`-coherence function identically zero. -/
 @[simp]
 theorem coherenceFunction_of_subsingleton [Subsingleton ι] (A : Matrix m ι 𝕜) (s : ℕ) :
     A.coherenceFunction s = 0 :=
   (A.coherenceFunction_eq_zero_iff s).mpr (Or.inr A.coherence_of_subsingleton)
 
-/-- **The Welch bound**, without division: `N ≤ m (1 + (N - 1) μ²)` for `N` unit columns in
-`𝕜ᵐ`. This form needs no positive denominator and allows zero or one column. -/
+/-- *The Welch bound*, without division: $`N \le m (1 + (N - 1) \mu^2)` for $`N` unit columns in
+$`\mathbb{k}^m`. This form needs no positive denominator and allows zero or one column. -/
 theorem card_le_card_mul_one_add_coherence_sq (A : Matrix m ι 𝕜)
     (hcol : ∀ j, ‖A.designCol j‖ = 1) :
     (Fintype.card ι : ℝ) ≤
@@ -329,9 +343,9 @@ theorem card_le_card_mul_one_add_coherence_sq (A : Matrix m ι 𝕜)
   simpa only [finrank_euclideanSpace] using card_le_finrank_mul_one_add_mul_sq hcol
     fun _ _ ↦ A.norm_inner_designCol_le_coherence
 
-/-- **The Welch bound** `μ² ≥ (N - m) / (m (N - 1))` for `N ≥ 1` unit columns in `𝕜ᵐ`. For
-`N = 1` the quotient is `0` by Lean’s division-by-zero convention. Nonempty unit columns
-exclude `m = 0`. -/
+/-- *The Welch bound* $`\mu^2 \ge (N - m) / (m (N - 1))` for $`N \ge 1` unit columns in
+$`\mathbb{k}^m`. For $`N = 1` the quotient is $`0` by Lean’s division-by-zero convention. Nonempty
+unit columns exclude $`m = 0`. -/
 theorem welch_bound (A : Matrix m ι 𝕜) [Nonempty ι] (hcol : ∀ j, ‖A.designCol j‖ = 1) :
     ((Fintype.card ι : ℝ) - Fintype.card m) / (Fintype.card m * ((Fintype.card ι : ℝ) - 1)) ≤
       A.coherence ^ 2 := by
@@ -344,8 +358,9 @@ theorem welch_bound (A : Matrix m ι 𝕜) [Nonempty ι] (hcol : ∀ j, ‖A.des
   · rw [div_le_iff₀' h0]
     linarith
 
-/-- For unit columns, the squared Frobenius distance from `A Aᴴ` to `(N / m) I` plus the
-off-diagonal deficits `μ² - |⟪a_j, a_k⟫|²` is `N + N (N - 1) μ² - N² / m`. -/
+/-- For unit columns, the squared Frobenius distance from {lean}`A * Aᴴ` to $`(N / m) I` plus the
+off-diagonal deficits $`\mu^2 - |\langle a_j, a_k \rangle|^2` is $`N + N (N - 1) \mu^2 - N^2 / m`.
+-/
 private theorem welch_defect_identity [DecidableEq m] [DecidableEq ι] (A : Matrix m ι 𝕜)
     (hcol : ∀ j, ‖A.designCol j‖ = 1) :
     ∑ p, ∑ q, ‖(A * Aᴴ - ((Fintype.card ι : ℝ) / Fintype.card m) •
@@ -370,9 +385,10 @@ private theorem welch_defect_identity [DecidableEq m] [DecidableEq ι] (A : Matr
   rw [hc]
   ring
 
-/-- **Equality in the Welch bound.** For at least two unit columns in `𝕜ᵐ`, the coherence
-attains the Welch bound, `μ² = (N - m) / (m (N - 1))`, exactly when the columns form an
-equiangular tight frame: `|⟪a_j, a_k⟫| = μ` for all `j ≠ k`, and `A Aᴴ = (N / m) I`. -/
+/-- *Equality in the Welch bound.* For at least two unit columns in $`\mathbb{k}^m`, the coherence
+attains the Welch bound, $`\mu^2 = (N - m) / (m (N - 1))`, exactly when the columns form an
+equiangular tight frame: $`|\langle a_j, a_k \rangle| = \mu` for all $`j \ne k`, and
+$`A A^{\mathsf{H}} = (N / m) I`. -/
 theorem welch_bound_eq_iff [DecidableEq m] [Nontrivial ι] (A : Matrix m ι 𝕜)
     (hcol : ∀ j, ‖A.designCol j‖ = 1) :
     A.coherence ^ 2 =

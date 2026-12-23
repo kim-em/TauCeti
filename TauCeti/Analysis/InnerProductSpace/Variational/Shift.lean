@@ -7,42 +7,51 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedForm.Basic
 public import TauCeti.Analysis.InnerProductSpace.Variational.EnergySpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semibounded shifts of Hermitian forms
 
-Let `a : V →L⋆[𝕜] V →L[𝕜] 𝕜` be a bounded sesquilinear form on a normed space `V` over
-`𝕜 = ℝ` or `ℂ` and `j : V →L[𝕜] H` a continuous linear map to an inner product space. Its shift
-by a real number `α` is the form `a_α(u, v) = a(u, v) + α ⟪j u, j v⟫`
-(`ContinuousLinearMap.shiftedForm j a α`). The added term is the inner product of `H`, not that of
-`V`, so the weak equations `a_α(u, ·) = ℓ` and `a(u, ·) = ℓ - α ⟪j u, j ·⟫` agree
-(`ContinuousLinearMap.shiftedForm_apply`). Since shifts compose additively
-(`ContinuousLinearMap.shiftedForm_shiftedForm`), `a` is recovered from `a_α` as its shift by `-α`
-(with `ContinuousLinearMap.shiftedForm_zero`), and two shifts differ by `(α - β) ⟪j ·, j ·⟫`
-(`ContinuousLinearMap.shiftedForm_sub_shiftedForm`).
+Let $`a`, a continuous conjugate-linear map from $`V` to the continuous $`\mathbb{k}`-linear maps
+from $`V` to $`\mathbb{k}`, be a bounded sesquilinear form on a normed space $`V` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` and $`j \colon V \to H` a continuous
+$`\mathbb{k}`-linear map to an inner product space $`H`. Its shift by a real number $`\alpha` is
+the form $`a_{\alpha}(u, v) = a(u, v) + \alpha \langle j(u), j(v) \rangle`
+($`\operatorname{shiftedForm}(j, a, \alpha)`). The added term is the inner product of $`H`, not that
+of $`V`, so the weak equations $`a_{\alpha}(u, \cdot) = \mathcal{l}` and
+$`a(u, \cdot) = \ell - \alpha \langle j(u), j(\cdot) \rangle` agree
+({name}`ContinuousLinearMap.shiftedForm_apply`). Since shifts compose additively
+({name}`ContinuousLinearMap.shiftedForm_shiftedForm`), $`a` is recovered from $`a_{\alpha}` as its
+shift by $`-\alpha` (with {name}`ContinuousLinearMap.shiftedForm_zero`), and two shifts differ by
+$`(\alpha - \beta) \langle j(\cdot), j(\cdot) \rangle`
+({name}`ContinuousLinearMap.shiftedForm_sub_shiftedForm`).
 
-Suppose that `a` is Hermitian and **semibounded** relative to `j`, with the quantitative lower
-bound `c ‖u‖² ≤ re a(u, u) + ω ‖j u‖²` for some `c > 0` and real `ω`. Then for every `α ≥ ω` the
-shifted form `a_α` is coercive with the same constant `c`
-(`ContinuousLinearMap.mul_norm_sq_le_re_shiftedForm_self`), so it is a
-`TauCeti.CoerciveHermitianForm` (`TauCeti.CoerciveHermitianForm.ofSemibounded`). Its energy norm
-satisfies `√c ‖u‖ ≤ ‖u‖_α ≤ √‖a_α‖ ‖u‖`, with a lower constant independent of `α`
-(`TauCeti.CoerciveHermitianForm.sqrt_mul_norm_le_norm_toEnergySpace` and
-`TauCeti.CoerciveHermitianForm.norm_toEnergySpace_le`). So the energy norms for all `α ≥ ω` are
-equivalent to the norm of `V`, and to each other
-(`TauCeti.CoerciveHermitianForm.sqrt_mul_norm_toEnergySpace_le`); the examples below spell these
-bounds out for `ofSemibounded`.
+Suppose that $`a` is Hermitian and *semibounded* relative to $`j`, with the quantitative lower bound
+$`c \|u\|^2 \le \operatorname{re} a(u, u) + \omega \|j(u)\|^2` for some $`c > 0` and real $`\omega`.
+Then for every $`\alpha \ge \omega` the shifted form $`a_{\alpha}` is coercive with the same
+constant $`c` ({name}`ContinuousLinearMap.mul_norm_sq_le_re_shiftedForm_self`), so it is a
+{name}`TauCeti.CoerciveHermitianForm` ({forward}`TauCeti.CoerciveHermitianForm.ofSemibounded`). Its
+energy norm satisfies $`\sqrt{c} \|u\| \le \|u\|_{\alpha} \le \sqrt{\|}a_{\alpha}\| \|u\|`, with a
+lower constant independent of $`\alpha`
+({name}`TauCeti.CoerciveHermitianForm.sqrt_mul_norm_le_norm_toEnergySpace` and
+{name}`TauCeti.CoerciveHermitianForm.norm_toEnergySpace_le`). So the energy norms for all
+$`\alpha \ge \omega` are equivalent to the norm of $`V`, and to each other
+({name}`TauCeti.CoerciveHermitianForm.sqrt_mul_norm_toEnergySpace_le`); the examples below spell
+these bounds out for {forward (full := TauCeti.CoerciveHermitianForm.ofSemibounded)}`ofSemibounded`.
 
 ## Examples
 
-On `V = H = ℝ` with `j = id` and `a(u, v) = -u v`, the bound holds with `c = 1`, `ω = 2`, and
-the shift by `2` is the coercive form `u v`. The shift by `1` vanishes on the diagonal and is not
-coercive, so the hypothesis `ω ≤ α` cannot be dropped. Negative `ω` is allowed:
-`a(u, v) = 2 u v` satisfies the bound with `c = 1`, `ω = -1`.
+On $`V = H = \mathbb{R}` with $`j = \operatorname{id}` and $`a(u, v) = -u v`, the bound holds with
+$`c = 1`, $`\omega = 2`, and the shift by $`2` is the coercive form $`u v`. The shift by $`1`
+vanishes on the diagonal and is not coercive, so the hypothesis $`\omega \le \alpha` cannot be
+dropped. Negative $`\omega` is allowed: $`a(u, v) = 2 u v` satisfies the bound with $`c = 1`,
+$`\omega = -1`.
 
 ## References
 
-* J. K. Hunter, *Notes on Partial Differential Equations*, Chapter 4, Theorems 4.21 and 4.22
+* J. K. Hunter, _Notes on Partial Differential Equations_, Chapter 4, Theorems 4.21 and 4.22
   (the Dirichlet form with a Gårding constant).
 -/
 
@@ -59,9 +68,9 @@ variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace �
 
 namespace TauCeti
 
-/-- The shift `a_α`, for `α ≥ ω`, of a Hermitian form `a` with
-`c ‖u‖² ≤ re a(u, u) + ω ‖j u‖²` and `c > 0`, as a coercive Hermitian form; its coercivity
-constant is `c`, whatever `α ≥ ω`. -/
+/-- The shift $`a_{\alpha}`, for $`\alpha \ge \omega`, of a Hermitian form {lean}`a` with
+$`c \|u\|^2 \le \operatorname{re} a(u, u) + \omega \|j(u)\|^2` and $`c > 0`, as a coercive Hermitian
+form; its coercivity constant is {lean}`c`, whatever $`\alpha \ge \omega`. -/
 def CoerciveHermitianForm.ofSemibounded (ha : ∀ u v, a u v = star (a v u)) {c ω : ℝ} (hc : 0 < c)
     (hb : ∀ u, c * ‖u‖ ^ 2 ≤ re (a u u) + ω * ‖j u‖ ^ 2) (α : ℝ) (hα : ω ≤ α) :
     CoerciveHermitianForm 𝕜 V where
@@ -95,7 +104,7 @@ example (ha : ∀ u v, a u v = star (a v u)) {c ω : ℝ} (hc : 0 < c)
     (CoerciveHermitianForm.ofSemibounded a j ha hc hb β hβ) u
     (mul_norm_sq_le_re_shiftedForm_self j hα hb u)
 
-/-! ### Examples on `ℝ` -/
+/-! ### Examples on $`\mathbb{R}` -/
 
 /-- The form `a(u, v) = -u v` on `ℝ` satisfies the semibounded bound with `c = 1` and `ω = 2`,
 for `j = id`. -/

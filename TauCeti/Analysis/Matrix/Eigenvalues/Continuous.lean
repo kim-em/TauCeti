@@ -10,36 +10,39 @@ public import Mathlib.Analysis.Matrix.MeasurableSpace
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of ordered Hermitian eigenvalues
 
-The decreasing eigenvalue list of a Hermitian matrix is `1`-Lipschitz from the Euclidean
+The decreasing eigenvalue list of a Hermitian matrix is $`1`-Lipschitz from the Euclidean
 operator norm to the sup norm on the list. In particular it is continuous, including at
 repeated eigenvalues, and measurable for the entrywise Borel structure on matrices.
 These results allow eigenvalues of a measurable random Hermitian matrix to be treated as
 random variables, without choosing measurable eigenvectors. The largest eigenvalue
-`⨆ i, λᵢ`, the maximum of this list, moves by at most the operator norm of a Hermitian
-perturbation (`Matrix.IsHermitian.abs_iSup_eigenvalues_sub_le_norm`).
+$`\sup_i \lambda_i`, the maximum of this list, moves by at most the operator norm of a Hermitian
+perturbation ({forward}`Matrix.IsHermitian.abs_iSup_eigenvalues_sub_le_norm`).
 
-We use the subtype of Hermitian matrices, with its inherited topology and measurable
-structure. For a family of Hermitian matrices, continuity of the entries at a point gives
-continuity of the ordered eigenvalues there (`Matrix.continuousAt_eigenvalues₀`), so a spectral
-gap of `M x₀` persists near `x₀` (`Matrix.eventually_eigenvalues₀_lt`), and differentiability of
-the entries at a point makes the ordered eigenvalues move by `O(‖x - x₀‖)`
-(`Matrix.isBigO_eigenvalues₀_sub`). On the real vector space of Hermitian matrices the ordered
-eigenvalues are continuous (`Matrix.continuous_eigenvalues₀_selfAdjoint`), so the Hermitian
-matrices whose ordered eigenvalues lie in an open set form an open set
-(`Matrix.isOpen_setOf_eigenvalues₀_mem`). Along any filter, if
-`‖A i - B i‖ → 0` in the Euclidean operator norm for Hermitian `A i` and `B i`, then selected
-ordered eigenvalues of `A i` converge to the limit of the corresponding eigenvalues of `B i`
-(`Filter.Tendsto.eigenvalues₀_of_tendsto_l2_opNorm_sub_zero`); the sizes may vary. Continuity
-uses the usual entrywise topology: Mathlib's Euclidean operator norm induces this same topology.
-Empty index types are allowed.
+We use the subtype of Hermitian matrices, with its inherited topology and measurable structure. For
+a family of Hermitian matrices, continuity of the entries at a point gives continuity of the ordered
+eigenvalues there ({forward}`Matrix.continuousAt_eigenvalues₀`), so a spectral gap of $`M x_0`
+persists near $`x_0` ({forward}`Matrix.eventually_eigenvalues₀_lt`), and differentiability of the
+entries at a point makes the ordered eigenvalues move by $`O(\|x - x_0\|)`
+({forward}`Matrix.isBigO_eigenvalues₀_sub`). On the real vector space of Hermitian matrices the
+ordered eigenvalues are continuous ({forward}`Matrix.continuous_eigenvalues₀_selfAdjoint`), so the
+Hermitian matrices whose ordered eigenvalues lie in an open set form an open set
+({forward}`Matrix.isOpen_setOf_eigenvalues₀_mem`). Along any filter, if $`\|A i - B i\| \to 0` in
+the Euclidean operator norm for Hermitian $`A(i)` and $`B(i)`, then selected ordered eigenvalues of
+$`A(i)` converge to the limit of the corresponding eigenvalues of $`B(i)`
+({forward}`Filter.Tendsto.eigenvalues₀_of_tendsto_l2_opNorm_sub_zero`); the sizes may vary.
+Continuity uses the usual entrywise topology: Mathlib's Euclidean operator norm induces this same
+topology. Empty index types are allowed.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Springer (1997), Chapter III, for Weyl's perturbation bound
+* R. Bhatia, _Matrix Analysis_, Springer (1997), Chapter III, for Weyl's perturbation bound
   and continuity of ordered eigenvalues.
 -/
 
@@ -53,7 +56,7 @@ variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
 open scoped Matrix.Norms.L2Operator
 
-/-- The decreasing eigenvalue list is `1`-Lipschitz for the Euclidean operator norm on
+/-- The decreasing eigenvalue list is $`1`-Lipschitz for the Euclidean operator norm on
 Hermitian matrices and the sup norm on the eigenvalue list. -/
 theorem lipschitzWith_eigenvalues₀ :
     LipschitzWith 1 (fun A : {A : Matrix n n 𝕜 // A.IsHermitian} => A.property.eigenvalues₀) := by
@@ -63,9 +66,9 @@ theorem lipschitzWith_eigenvalues₀ :
   simpa only [Pi.sub_apply, Real.norm_eq_abs] using
     A.property.abs_eigenvalues₀_sub_le_norm B.property i
 
-/-- **Weyl's perturbation bound for the largest eigenvalue**: the largest eigenvalue `⨆ i, λᵢ`
-of a Hermitian matrix moves by at most the Euclidean operator norm of a Hermitian perturbation,
-`|λ_max(A) - λ_max(B)| ≤ ‖A - B‖`. -/
+/-- *Weyl's perturbation bound for the largest eigenvalue*: the largest eigenvalue
+$`\sup_i \lambda_i` of a Hermitian matrix moves by at most the Euclidean operator norm of a
+Hermitian perturbation, $`|\lambda_{\max}(A) - \lambda_{\max}(B)| \le \|A - B\|`. -/
 theorem IsHermitian.abs_iSup_eigenvalues_sub_le_norm {A B : Matrix n n 𝕜} (hA : A.IsHermitian)
     (hB : B.IsHermitian) : |(⨆ i, hA.eigenvalues i) - ⨆ i, hB.eigenvalues i| ≤ ‖A - B‖ := by
   rcases isEmpty_or_nonempty n with hn | hn
@@ -114,17 +117,18 @@ theorem continuous_eigenvalues₀_selfAdjoint :
       A.property.isHermitian.eigenvalues₀) :=
   continuous_eigenvalues₀.comp (continuous_subtypeVal.subtype_mk fun A ↦ A.property.isHermitian)
 
-/-- The Hermitian matrices whose ordered eigenvalue vector lies in an open set `Ω` form an open
-set. -/
+/-- The Hermitian matrices whose ordered eigenvalue vector lies in an open set {lean}`Ω` form an
+open set. -/
 theorem isOpen_setOf_eigenvalues₀_mem {Ω : Set (Fin (Fintype.card n) → ℝ)} (hΩ : IsOpen Ω) :
     IsOpen {A : selfAdjoint.submodule ℝ (Matrix n n 𝕜) |
       A.property.isHermitian.eigenvalues₀ ∈ Ω} :=
   hΩ.preimage continuous_eigenvalues₀_selfAdjoint
 
 open Filter Topology in
-/-- **Spectral gaps persist.** For a family of Hermitian matrices whose entries are continuous at
-`x₀`, if the `k` largest eigenvalues of `M x₀` are separated from the others, `λⱼ < λᵢ` for
-`i < k ≤ j`, then the same holds for `M x` for every `x` near `x₀`. -/
+/-- *Spectral gaps persist.* For a family of Hermitian matrices whose entries are continuous at
+{lean}`x₀`, if the {lean}`k` largest eigenvalues of {lean}`M x₀` are separated from the others,
+$`\lambda_j < \lambda_i` for $`i < k \le j`, then the same holds for $`M(x)` for every $`x` near
+{lean}`x₀`. -/
 theorem eventually_eigenvalues₀_lt {X : Type*} [TopologicalSpace X] {M : X → Matrix n n 𝕜}
     (hM : ∀ x, (M x).IsHermitian) {x₀ : X} (h : ∀ a b, ContinuousAt (fun x ↦ M x a b) x₀)
     {k : ℕ} (hgap : ∀ i j : Fin (Fintype.card n), i.val < k → k ≤ j.val →
@@ -140,7 +144,7 @@ theorem eventually_eigenvalues₀_lt {X : Type*} [TopologicalSpace X] {M : X →
 
 open Asymptotics Filter Finset Topology in
 /-- The sorted eigenvalues of a family of Hermitian matrices whose entries are differentiable at
-`x₀` move by `O(‖x - x₀‖)`. -/
+{lean}`x₀` move by $`O(\|x - x_0\|)`. -/
 theorem isBigO_eigenvalues₀_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : E → Matrix n n 𝕜} {x₀ : E} (hM : ∀ x, (M x).IsHermitian)
     (hMd : ∀ a b, DifferentiableAt ℝ (fun x ↦ M x a b) x₀) :
@@ -163,8 +167,8 @@ theorem isBigO_eigenvalues₀_sub {E : Type*} [NormedAddCommGroup E] [NormedSpac
 
 open Filter in
 open scoped Topology in
-/-- If the selected ordered eigenvalues of `B` converge and `‖A - B‖` tends to zero in
-operator norm, the corresponding eigenvalues of `A` converge to the same limit.
+/-- If the selected ordered eigenvalues of {lean}`B` converge and $`\|A - B\|` tends to zero in
+operator norm, the corresponding eigenvalues of {lean}`A` converge to the same limit.
 The index type may vary. -/
 theorem _root_.Filter.Tendsto.eigenvalues₀_of_tendsto_l2_opNorm_sub_zero
     {ι : Type*} {m : ι → Type*} [∀ i, Fintype (m i)] [∀ i, DecidableEq (m i)]

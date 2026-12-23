@@ -10,17 +10,20 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import TauCeti.Analysis.Matrix.EntrywiseOpNorm
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Hermitian matrices with constant upper entries
 
-`TauCeti.hermitianOffDiagonal c n` has zero diagonal, upper entries `c`, and lower entries
-`star c`. These matrices describe the deterministic change caused by centering the upper
-entries of a Wigner matrix. For nonreal `c` their ranks need not be bounded.
+{forward}`TauCeti.hermitianOffDiagonal` applied to $`c` and $`n` has zero diagonal, upper entries
+$`c`, and lower entries $`\operatorname{star}(c)`. These matrices describe the deterministic change
+caused by centering the upper entries of a Wigner matrix. For nonreal $`c` their ranks need not be
+bounded.
 
-Partitioning the indices into consecutive blocks gives an approximation of rank at most
-twice the number of complete blocks. The error is supported within the blocks, so its squared
-Frobenius norm is at most `n * blockSize * ‖c‖²`. The combination of these estimates, rather
-than an operator-norm bound on the whole matrix, makes complex centering harmless for weak
+Partitioning the indices into consecutive blocks gives an approximation of rank at most twice the
+number of complete blocks. The error is supported within the blocks, so its squared Frobenius norm
+is at most $`n \cdot \operatorname{blockSize} \cdot \|c\|^2`. The combination of these estimates,
+rather than an operator-norm bound on the whole matrix, makes complex centering harmless for weak
 spectral limits.
 
 ## References
@@ -41,7 +44,7 @@ namespace TauCeti
 
 variable {𝕜 : Type*}
 
-/-- The matrix with upper entries `c`, lower entries `star c`, and zero diagonal.
+/-- The matrix with upper entries {lean}`c`, lower entries {lean}`star c`, and zero diagonal.
 It is Hermitian for an involutive additive star. -/
 def hermitianOffDiagonal [Zero 𝕜] [Star 𝕜] (c : 𝕜) (n : ℕ) : Matrix (Fin n) (Fin n) 𝕜 :=
   .of fun i j ↦ if i < j then c else if j < i then star c else 0
@@ -207,8 +210,8 @@ private theorem frobenius_norm_block_error_sq_le (c : 𝕜) (n d : ℕ) :
         (sq_nonneg _)
     _ = _ := by simp [mul_assoc]
 
-/-- A constant-upper-entry Hermitian matrix admits a low-rank block approximation whose
-squared Frobenius error is at most `n * (d + 1) * ‖c‖²`. The rank bound also covers `n ≤ d`,
+/-- A constant-upper-entry Hermitian matrix admits a low-rank block approximation whose squared
+Frobenius error is at most $`n \cdot (d + 1) \cdot \|c\|^2`. The rank bound also covers $`n \le d`,
 when the approximation is zero. Empty matrices and zero upper entries are allowed. -/
 theorem exists_isHermitian_rank_le_frobenius_norm_sub_sq_le_hermitianOffDiagonal
     (c : 𝕜) (n d : ℕ) :

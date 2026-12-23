@@ -7,30 +7,37 @@ module
 
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.StableComponent.Countable
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orthogonal sums and point-norm limits of star homomorphisms on `K₁`
+# Orthogonal sums and point-norm limits of star homomorphisms on $`K_1`
 
-For star homomorphisms of C⋆-algebras `φ, ψ : A → B` with `φ(a) ψ(b) = 0` for all `a, b`, if a
-star homomorphism `χ` satisfies `χ a = φ a + ψ a`, then `χ_* = φ_* · ψ_*` on `K₁`
-(`TauCeti.UnitizationKOne.map_eq_mul_of_orthogonal`): on an invertible matrix `1 + N` over `A⁺`
-with scalar part `1`, `(1 + φ(N)) (1 + ψ(N)) = 1 + φ(N) + ψ(N) = 1 + χ(N)`.
+For star homomorphisms of C⋆-algebras $`\varphi, \psi : A \to B` with $`\varphi(a) \psi(b) = 0` for
+all $`a, b`, if a star homomorphism $`\chi` satisfies $`\chi a = \varphi a + \psi a`, then
+$`\chi_* = \varphi_* \cdot \psi_*` on $`K_1`
+({forward}`TauCeti.UnitizationKOne.map_eq_mul_of_orthogonal`): on an invertible matrix $`1 + N` over
+$`A^+` with scalar part $`1`,
+$`(1 + \varphi(N)) (1 + \psi(N)) = 1 + \varphi(N) + \psi(N) = 1 + \chi(N)`.
 
-`K₁` is continuous for the point-norm topology on star homomorphisms: if `φₛ → ψ` pointwise along
-a filter, then for each class `x` of `K₁(A)`, eventually `(φₛ)_* x = ψ_* x`
-(`TauCeti.UnitizationKOne.eventually_map_apply_eq_of_tendsto`), since the class map from the
-general linear group over `B⁺` is locally constant.
+$`K_1` is continuous for the point-norm topology on star homomorphisms: if $`\varphi_s \to \psi`
+pointwise along a filter, then for each class $`x` of $`K_1(A)`, eventually
+$`(\varphi_s)_* x = \psi_* x`
+({forward}`TauCeti.UnitizationKOne.eventually_map_apply_eq_of_tendsto`), since the class map from
+the general linear group over $`B^+` is locally constant.
 
 ## Main statements
 
-* `TauCeti.UnitizationKOne.map_eq_mul_of_orthogonal`, `map_apply_eq_mul_of_orthogonal`:
-  additivity of `K₁` on orthogonal sums of star homomorphisms.
-* `TauCeti.UnitizationKOne.eventually_map_apply_eq_of_tendsto`: point-norm limits of star
-  homomorphisms eventually induce the same map on each class of `K₁`.
+* {forward}`TauCeti.UnitizationKOne.map_eq_mul_of_orthogonal`,
+  {forward (full := TauCeti.UnitizationKOne.map_apply_eq_mul_of_orthogonal)}`map_apply_eq_mul_of_orthogonal`:
+  additivity of $`K_1` on orthogonal sums of star homomorphisms.
+* {forward}`TauCeti.UnitizationKOne.eventually_map_apply_eq_of_tendsto`: point-norm limits of star
+  homomorphisms eventually induce the same map on each class of $`K_1`.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Mathematical Sciences Research
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Mathematical Sciences Research
   Institute Publications 5, Cambridge University Press (1998), 8.1.5.
 -/
 
@@ -46,8 +53,8 @@ namespace UnitizationKOne
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- **`K₁` is additive on orthogonal sums.** If `φ(a) ψ(b) = 0` for all `a, b` and
-`χ(a) = φ(a) + ψ(a)`, then `χ_* = φ_* · ψ_*` on `K₁`. -/
+/-- *$`K_1` is additive on orthogonal sums.* If $`\varphi(a) \psi(b) = 0` for all $`a, b` and
+$`\chi(a) = \varphi(a) + \psi(a)`, then $`\chi_* = \varphi_* \cdot \psi_*` on $`K_1`. -/
 theorem map_eq_mul_of_orthogonal {φ ψ χ : A →⋆ₙₐ[ℂ] B} (hχ : ∀ a, χ a = φ a + ψ a)
     (hφψ : ∀ a b, φ a * ψ b = 0) : map χ = map φ * map ψ := by
   refine MonoidHom.ext fun x ↦ Subtype.ext ?_
@@ -60,13 +67,14 @@ theorem map_eq_mul_of_orthogonal {φ ψ χ : A →⋆ₙₐ[ℂ] B} (hχ : ∀ a
   exact Matrix.map_starMap_eq_mul_of_orthogonal hχ hφψ <| Matrix.ext fun i j ↦ by
     simpa using congr_fun₂ (mem_unitizationGLFstOne_iff.1 hu) i j
 
-/-- Pointwise form of `TauCeti.UnitizationKOne.map_eq_mul_of_orthogonal`. -/
+/-- Pointwise form of {name}`TauCeti.UnitizationKOne.map_eq_mul_of_orthogonal`. -/
 theorem map_apply_eq_mul_of_orthogonal {φ ψ χ : A →⋆ₙₐ[ℂ] B} (hχ : ∀ a, χ a = φ a + ψ a)
     (hφψ : ∀ a b, φ a * ψ b = 0) (x : UnitizationKOne ℂ A) : map χ x = map φ x * map ψ x := by
   rw [map_eq_mul_of_orthogonal hχ hφψ, MonoidHom.mul_apply]
 
-/-- **Point-norm continuity of `K₁`.** If star homomorphisms `φ s` converge pointwise to `ψ`
-along a filter, then for every class `x` of `K₁(A)`, eventually `(φ s)_* x = ψ_* x`. -/
+/-- *Point-norm continuity of $`K_1`.* If star homomorphisms $`\varphi s` converge pointwise to
+{lean}`ψ` along a filter, then for every class {lean}`x` of $`K_1(A)`, eventually
+$`(\varphi\ s)_* x = \psi_* x`. -/
 theorem eventually_map_apply_eq_of_tendsto {ι : Type*} {l : Filter ι} {φ : ι → A →⋆ₙₐ[ℂ] B}
     {ψ : A →⋆ₙₐ[ℂ] B} (h : ∀ a, Tendsto (fun s ↦ φ s a) l (𝓝 (ψ a)))
     (x : UnitizationKOne ℂ A) : ∀ᶠ s in l, map (φ s) x = map ψ x := by

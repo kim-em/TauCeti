@@ -10,6 +10,8 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Analysis.Matrix.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Smooth matrix products
 

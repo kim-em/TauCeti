@@ -11,6 +11,8 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Local constancy of the Hermitian signature
 
@@ -20,11 +22,11 @@ original matrix by an invertible matrix. This gives local constancy for continuo
 Hermitian families, without choosing or ordering their eigenvalues continuously.
 
 The congruence uses the square root near the identity from
-`TauCeti.Analysis.Normed.Algebra.SquareRoot`. For a fixed nonsingular Hermitian matrix `A`,
-the comparison `A⁻¹ * B` is self-adjoint for the pairing defined by `A`. Uniqueness of the
-square root near the identity makes its square root self-adjoint for that pairing too,
-and hence gives `Rᴴ * A * R = B`. This is the matrix version of the square-root argument
-in `TauCeti.exists_congruence_of_symmetric_family`.
+{module}`TauCeti.Analysis.Normed.Algebra.SquareRoot`. For a fixed nonsingular Hermitian matrix $`A`,
+the comparison $`A^{-1} \cdot B` is self-adjoint for the pairing defined by $`A`. Uniqueness of the
+square root near the identity makes its square root self-adjoint for that pairing too, and hence
+gives $`R^{H} \cdot A \cdot R = B`. This is the matrix version of the square-root argument in
+{name (scope := "TauCeti.Analysis.Calculus.Morse.NormalForm")}`TauCeti.exists_congruence_of_symmetric_family`.
 
 This stability result applies in particular to signature functions of Seifert matrices
 away from their singular parameters. Through Gram matrices, it also gives local constancy of the
@@ -32,13 +34,13 @@ negative index of a continuous family of bilinear forms on a real topological ve
 symmetric nondegenerate member, and hence constancy along a preconnected set of symmetric
 nondegenerate members. Symmetry is only needed at the member itself, because the negative index
 only sees the symmetric part of a form; on an infinite-dimensional space every negative index is
-`0` by convention. At a degenerate member the negative index can jump, but only
+$`0` by convention. At a degenerate member the negative index can jump, but only
 upwards: a negative-definite subspace stays negative-definite under small perturbations, so the
 negative index of any continuous family of bilinear forms is lower semicontinuous.
 
 ## References
 
-* R. S. Palais, *Morse theory on Hilbert manifolds*, Topology **2** (1963), 299–340,
+* R. S. Palais, _Morse theory on Hilbert manifolds_, Topology *2* (1963), 299–340,
   Section 2 (congruences from operator square roots).
 -/
 
@@ -52,9 +54,9 @@ namespace Matrix.IsHermitian
 variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
   {A : Matrix ι ι 𝕜}
 
-/-- Every Hermitian matrix sufficiently close to a nonsingular matrix `A` is congruent to it by an
-invertible matrix. When `A` is not Hermitian the statement is vacuous: the Hermitian matrices form
-a closed set, so no matrix near `A` is Hermitian. -/
+/-- Every Hermitian matrix sufficiently close to a nonsingular matrix {lean}`A` is congruent to it
+by an invertible matrix. When {lean}`A` is not Hermitian the statement is vacuous: the Hermitian
+matrices form a closed set, so no matrix near {lean}`A` is Hermitian. -/
 theorem _root_.Matrix.eventually_exists_conjTranspose_mul_mul_eq (hdet : IsUnit A.det) :
     ∀ᶠ B in 𝓝 A, B.IsHermitian →
       ∃ R : Matrix ι ι 𝕜, IsUnit R.det ∧ Rᴴ * A * R = B := by
@@ -114,8 +116,8 @@ theorem eventually_signature_eq_of_continuousAt {X : Type*} [TopologicalSpace X]
   exact hy (hB y)
 
 /-- The negative index of the quadratic form of a continuous family of real matrices is locally
-constant at a nonsingular symmetric member. Only symmetry at `x` is required: the quadratic form of
-a matrix only depends on its symmetric part. -/
+constant at a nonsingular symmetric member. Only symmetry at {lean}`x` is required: the quadratic
+form of a matrix only depends on its symmetric part. -/
 theorem eventually_sigNeg_toQuadraticForm'_eq_of_continuousAt {X : Type*} [TopologicalSpace X]
     {B : X → Matrix ι ι ℝ} {x : X} (hB : (B x).IsHermitian) (hc : ContinuousAt B x)
     (hdet : IsUnit (B x).det) :
@@ -150,9 +152,9 @@ namespace ContinuousLinearMap
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
 
 /-- The negative index of a continuous family of bilinear forms on a real topological vector space
-is locally constant at a symmetric nondegenerate member. Only symmetry at `x` is required: the
-negative index only depends on the symmetric part of a form. If `E` is not finite-dimensional,
-both indices are `0` by convention. -/
+is locally constant at a symmetric nondegenerate member. Only symmetry at {lean}`x` is required: the
+negative index only depends on the symmetric part of a form. If {lean}`E` is not finite-dimensional,
+both indices are $`0` by convention. -/
 theorem eventually_sigNeg_toBilinForm_eq_of_continuousAt {X : Type*} [TopologicalSpace X]
     {V : X → E →L[ℝ] E →L[ℝ] ℝ} {x : X} (hsymm : (V x).toBilinForm.IsSymm)
     (hc : ContinuousAt V x) (hnd : (V x).toBilinForm.Nondegenerate) :
@@ -177,10 +179,10 @@ theorem eventually_sigNeg_toBilinForm_eq_of_continuousAt {X : Type*} [Topologica
     with y hy
   simpa only [A, LinearMap.BilinForm.sigNeg_toMatrix] using hy
 
-/-- **The negative index is lower semicontinuous.** Along a family of continuous bilinear forms
-on a real topological vector space, continuous at `x`, the negative index at nearby parameters is
-at least the negative index at `x`. Neither symmetry nor nondegeneracy is required. If `E` is not
-finite-dimensional, the negative index is `0` by convention. -/
+/-- *The negative index is lower semicontinuous.* Along a family of continuous bilinear forms on a
+real topological vector space, continuous at {lean}`x`, the negative index at nearby parameters is
+at least the negative index at {lean}`x`. Neither symmetry nor nondegeneracy is required. If
+{lean}`E` is not finite-dimensional, the negative index is $`0` by convention. -/
 theorem eventually_sigNeg_toBilinForm_le_of_continuousAt {X : Type*} [TopologicalSpace X]
     {V : X → E →L[ℝ] E →L[ℝ] ℝ} {x : X} (hc : ContinuousAt V x) :
     ∀ᶠ y in 𝓝 x,
@@ -202,10 +204,10 @@ theorem eventually_sigNeg_toBilinForm_le_of_continuousAt {X : Type*} [Topologica
   rw [← hW]
   exact le_sigNeg_of_negDef _ fun w hw ↦ by simpa [C] using hy w hw
 
-/-- **The negative index is constant between crossings.** Along a family of continuous bilinear
-forms, continuous, symmetric and nondegenerate on a preconnected set `s`, the negative index takes
-the same value at any two points of `s`. If `E` is not finite-dimensional, both indices are `0` by
-convention. -/
+/-- *The negative index is constant between crossings.* Along a family of continuous bilinear forms,
+continuous, symmetric and nondegenerate on a preconnected set {lean}`s`, the negative index takes
+the same value at any two points of {lean}`s`. If {lean}`E` is not finite-dimensional, both indices
+are $`0` by convention. -/
 theorem sigNeg_toBilinForm_eq_of_isPreconnected {X : Type*} [TopologicalSpace X]
     {V : X → E →L[ℝ] E →L[ℝ] ℝ} {s : Set X} (hs : IsPreconnected s) (hc : ContinuousOn V s)
     (hsymm : ∀ t ∈ s, (V t).toBilinForm.IsSymm)

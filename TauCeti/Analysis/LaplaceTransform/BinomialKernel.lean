@@ -10,41 +10,47 @@ public import Mathlib.RingTheory.Binomial
 import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace integrals of a binomial kernel
 
-For `Re a > 0` and complex `c`, the integral
+For $`\operatorname{Re} a > 0` and complex $`c`, the integral
 
-`F(w) = ∫₀^∞ e^{-t} t^{a - 1} (1 + w t)^c dt`
+$`F(w) = \int_0^\infty e^{-t} t^{a - 1} (1 + w t)^c \, dt`
 
-converges for `w` in every closed sector `|arg w| ≤ π - δ`, `δ > 0`. With `w = 1/z` it is
-`Γ(a) z^a U(a, a + c + 1, z)`, the integral form of Tricomi's function (DLMF 13.4.4), and with
-`c = a - 1` and `w = 1/(2z)` it is the integral factor of `K_{a - 1/2}(z)` and of the Hankel
-functions. Expanding the kernel by the binomial series and integrating termwise gives an asymptotic
-expansion as `w → 0`,
+converges for $`w` in every closed sector $`|\arg w| \le \pi - \delta`, $`\delta > 0`. With
+$`w = 1/z` it is $`\Gamma(a) z^a U(a, a + c + 1, z)`, the integral form of Tricomi's function (DLMF
+13.4.4), and with $`c = a - 1` and $`w = 1/(2z)` it is the integral factor of $`K_{a - 1/2}(z)` and
+of the Hankel functions. Expanding the kernel by the binomial series and integrating termwise gives
+an asymptotic expansion as $`w \to 0`,
 
-`F(w) = ∑_{k < N} (c choose k) Γ(a + k) w^k + O(|w|^N)`,
+$`F(w) = \sum_{k < N} \binom{c}{k} \Gamma(a + k) w^k + O(|w|^N)`,
 
 uniformly in the sector. The sector form of Watson's lemma proved in
-`TauCeti.Analysis.LaplaceTransform.Watson.Basic` covers only `|arg w| ≤ π / 2 - δ`; for the present
-kernel the larger sector is reached without rotating the path of integration, because `1 + w t`
-stays away from `0` there and the kernel has polynomial growth. The series itself diverges for
-`w ≠ 0` unless `c` is a natural number.
+{module -checked}`TauCeti.Analysis.LaplaceTransform.Watson.Basic` covers only
+$`|\arg w| \le \pi / 2 - \delta`; for the present kernel the larger sector is reached without
+rotating the path of integration, because $`1 + w t` stays away from $`0` there and the kernel has
+polynomial growth. The series itself diverges for $`w \ne 0` unless $`c` is a natural number.
 
-The binomial series of `(1 + u)^c` converges for `|u| < 1`, but in general not throughout the
-sector, so the termwise integration rests on a bound of its remainder for all `u` in the sector,
-`O(|u|^N (1 + |u|)^{max 0 (Re c)})` (`Complex.exists_norm_one_add_cpow_sub_sum_le_of_abs_arg_le`).
+The binomial series of $`(1 + u)^c` converges for $`|u| < 1`, but in general not throughout the
+sector, so the termwise integration rests on a bound of its remainder for all $`u` in the sector,
+$`O(|u|^N (1 + |u|)^{\max 0 (\operatorname{Re} c)})`
+({name}`Complex.exists_norm_one_add_cpow_sub_sum_le_of_abs_arg_le`).
 
 ## Main results
 
-* `Complex.integrableOn_exp_neg_mul_cpow_mul_one_add_mul_cpow`: convergence of the integral.
-* `Complex.isBigO_integral_exp_neg_mul_cpow_mul_one_add_mul_cpow_sub_sum`: its expansion as
-  `w → 0` in the sector.
+* {forward}`Complex.integrableOn_exp_neg_mul_cpow_mul_one_add_mul_cpow`: convergence of the
+  integral.
+* {forward}`Complex.isBigO_integral_exp_neg_mul_cpow_mul_one_add_mul_cpow_sub_sum`: its expansion as
+  $`w \to 0` in the sector.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, 13.4.4 and 13.7.3, <https://dlmf.nist.gov/13>.
+* _NIST Digital Library of Mathematical Functions_, 13.4.4 and 13.7.3,
+  {url}`https://dlmf.nist.gov/13`.
 -/
 
 public section
@@ -54,8 +60,8 @@ open scoped Real
 
 namespace Complex
 
-/-- On the sector `|arg w| ≤ π - δ` and for `|w| ≤ 1`, the integrand of the remainder is at most
-`C |w|^N` times the dominating function. -/
+/-- On the sector {lean}`|arg w| ≤ π - δ` and for $`|w| \le 1`, the integrand of the remainder is at
+most $`C |w|^N` times the dominating function. -/
 private theorem norm_exp_neg_mul_cpow_mul_remainder_le {a c w : ℂ} {N : ℕ} {C δ t : ℝ}
     (hC : 0 ≤ C) (hbound : ∀ u : ℂ, |arg u| ≤ π - δ →
       ‖(1 + u) ^ c - ∑ k ∈ Finset.range N, Ring.choose c k * u ^ k‖ ≤
@@ -80,8 +86,9 @@ private theorem norm_exp_neg_mul_cpow_mul_remainder_le {a c w : ℂ} {N : ℕ} {
         rw [Real.mul_rpow (by positivity) (by positivity), mul_pow]
         ring
 
-/-- **Convergence of the Laplace integral of a binomial kernel.** For `Re a > 0` and `w` off the
-negative real axis, `t ↦ e^{-t} t^{a - 1} (1 + w t)^c` is integrable on `(0, ∞)`. -/
+/-- *Convergence of the Laplace integral of a binomial kernel.* For $`\operatorname{Re} a > 0` and
+{lean}`w` off the negative real axis, $`t \mapsto e^{-t} t^{a - 1} (1 + w t)^c` is integrable on
+$`(0, \infty)`. -/
 theorem integrableOn_exp_neg_mul_cpow_mul_one_add_mul_cpow {a : ℂ} (ha : 0 < a.re) (c : ℂ)
     {w : ℂ} (hw : arg w ≠ π) :
     IntegrableOn (fun t : ℝ ↦ (Real.exp (-t) : ℂ) * (t : ℂ) ^ (a - 1) * (1 + w * t) ^ c)
@@ -98,9 +105,10 @@ theorem integrableOn_exp_neg_mul_cpow_mul_one_add_mul_cpow {a : ℂ} (ha : 0 < a
   simpa using norm_exp_neg_mul_cpow_mul_remainder_le (a := a) hC hbound (by simp)
     (by simp : 1 ≤ 1 + ‖w‖) (by simp) ht
 
-/-- **The Laplace integral of a binomial kernel near `w = 0`.** For `Re a > 0` and `δ > 0`,
-`∫₀^∞ e^{-t} t^{a - 1} (1 + w t)^c dt = ∑_{k < N} (c choose k) Γ(a + k) w^k + O(|w|^N)` as
-`w → 0` in the sector `|arg w| ≤ π - δ`. -/
+/-- *The Laplace integral of a binomial kernel near $`w = 0`.* For $`\operatorname{Re} a > 0` and
+$`\delta > 0`,
+$`\int_0^\infty e^{-t} t^{a - 1} (1 + w t)^c \, dt = \sum_{k < N} \binom{c}{k} \Gamma(a + k) w^k + O(|w|^N)`
+as $`w \to 0` in the sector $`|\arg w| \le \pi - \delta`. -/
 theorem isBigO_integral_exp_neg_mul_cpow_mul_one_add_mul_cpow_sub_sum {a : ℂ} (ha : 0 < a.re)
     (c : ℂ) (N : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     (fun w : ℂ ↦ (∫ t in Ioi (0 : ℝ),

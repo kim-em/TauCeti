@@ -10,25 +10,28 @@ public import TauCeti.LinearAlgebra.Matrix.Control.Riccati
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.LinearAlgebra.Matrix.Control.InfiniteHorizon
 import TauCeti.LinearAlgebra.Matrix.Control.Regulator.Stability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The steady-state Kalman filter
 
-Consider a filter with process-noise covariance `G Gᵀ` and positive definite observation-noise
-covariance `R`. If `(A, C)` is detectable and `(A, G)` is stabilizable,
-`Matrix.exists_steadyState_riccatiMap` gives a unique positive semidefinite fixed point of the
-filter Riccati map. The predicted covariances converge to it from every positive semidefinite
-start. The Kalman gain `K` at that limit makes the prediction error matrix `A (1 - K C)` Schur
+Consider a filter with process-noise covariance $`G G^T` and positive definite observation-noise
+covariance $`R`. If $`(A, C)` is detectable and $`(A, G)` is stabilizable,
+{forward}`Matrix.exists_steadyState_riccatiMap` gives a unique positive semidefinite fixed point of
+the filter Riccati map. The predicted covariances converge to it from every positive semidefinite
+start. The Kalman gain $`K` at that limit makes the prediction error matrix $`A(1 - K C)` Schur
 stable.
 
 Under Kalman's duality, the covariance recursion is value iteration for the regulator with
-state matrix `Aᵀ`, input matrix `Cᵀ` and state weight `G Gᵀ`. By
-`Matrix.transpose_mul_one_sub_kalmanGain_mul`, the regulator's closed loop is the transpose
+state matrix $`A^T`, input matrix $`C^T` and state weight $`G G^T`. By
+{name}`Matrix.transpose_mul_one_sub_kalmanGain_mul`, the regulator's closed loop is the transpose
 of the prediction error matrix.
 
 ## References
 
-* B. D. O. Anderson and J. B. Moore, *Optimal Filtering* (1979), §4.4, p. 77
+* B. D. O. Anderson and J. B. Moore, _Optimal Filtering_ (1979), §4.4, p. 77
   (convergence and stability) and p. 82 (uniqueness).
 -/
 
@@ -40,8 +43,8 @@ namespace Matrix
 
 variable {n p q : Type*} [Fintype n] [DecidableEq n] [Fintype p] [DecidableEq p] [Fintype q]
 
-/-- **Steady-state Kalman filter.** Suppose `R` is positive definite, `(A, C)` is detectable
-and `(A, G)` is stabilizable. With process-noise covariance `G Gᵀ`, the filter Riccati map has
+/-- *Steady-state Kalman filter.* Suppose {lean}`R` is positive definite, $`(A, C)` is detectable
+and $`(A, G)` is stabilizable. With process-noise covariance $`G G^T`, the filter Riccati map has
 a unique positive semidefinite fixed point. Its iterates from every positive semidefinite start
 converge to that point, and the corresponding prediction error dynamics are Schur stable. -/
 theorem exists_steadyState_riccatiMap (A : Matrix n n ℝ) (C : Matrix p n ℝ)

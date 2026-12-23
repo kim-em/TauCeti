@@ -15,6 +15,8 @@ import TauCeti.Analysis.LaplaceTransform.Window.IntegrableWeight
 import TauCeti.Analysis.Meromorphic.WindowPoleComparison
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 
+set_option doc.verso true
+
 /-!
 # Windowed Landau theorem with absolute convergence
 
@@ -24,9 +26,9 @@ maximal real part is real and has a strictly negative leading Laurent coefficien
 convergence on an initial half-plane suffices; no pointwise growth bound or simplicity of poles
 is needed.
 
-The coefficient comparison follows the method of Levent Alpöge's `Deduction.landau_window`
-(<https://github.com/leanprover-community/riemann-hypothesis>), using an integrable exponential
-weight off the windows.
+The coefficient comparison follows the method of Levent Alpöge's Landau window lemma (in the
+namespace Deduction) ({url}`https://github.com/leanprover-community/riemann-hypothesis`), using an
+integrable exponential weight off the windows.
 -/
 
 public section
@@ -103,11 +105,12 @@ private theorem exists_window_taylor_bound_of_integrableOn {g : ℝ → ℝ} {F 
       exact mul_le_mul_of_nonneg_left hsum (by positivity)
     _ = _ := by rw [div_eq_mul_inv]; ring
 
-/-- **Windowed Landau theorem.** Suppose `F` is meromorphic on `Re z > θ` and is the
-one-sided Laplace transform of a real function `g` on `Re z > A`. Suppose that for every `η > 0`
-the integral of `max (g u) 0 * exp (-θ * u)` on `[U, L * U]` is at most `exp (η * U)` for
-arbitrarily large `U`, with a fixed `L > 1`. Then either `F` has no pole in `Re z > θ`, or a
-real pole `β ∈ (θ, A]` has real part at least that of every pole in the half-plane and has
+/-- *Windowed Landau theorem.* Suppose {lean}`F` is meromorphic on $`\operatorname{Re} z > \theta`
+and is the one-sided Laplace transform of a real function {lean}`g` on $`\operatorname{Re} z > A`.
+Suppose that for every $`\eta > 0` the integral of $`\max(g(u), 0) \cdot \exp(-\theta \cdot u)` on
+$`[U, L \cdot U]` is at most $`\exp (\eta \cdot U)` for arbitrarily large $`U`, with a fixed
+$`L > 1`. Then either {lean}`F` has no pole in $`\operatorname{Re} z > \theta`, or a real pole
+$`\beta \in (\theta, A]` has real part at least that of every pole in the half-plane and has
 strictly negative real leading Laurent coefficient. -/
 theorem meromorphicOrderAt_nonneg_or_exists_rightmost_real_pole_of_hasLaplace_window
     {g : ℝ → ℝ} {F : ℂ → ℂ} {A θ L : ℝ} (hL : 1 < L)

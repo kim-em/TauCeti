@@ -13,52 +13,59 @@ import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Analysis.Matrix.LDL
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
 import TauCeti.Analysis.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangular decomposition and generalized powers on the cone of positive definite matrices
 
-Let `𝕜` be `ℝ` or `ℂ`. Every positive definite `m × m` matrix `X` over `𝕜` is `T * Tᴴ` for
-exactly one lower triangular matrix `T` with positive diagonal. A lower triangular matrix with
-real diagonal is coded here by the self-adjoint matrix `A` with the same entries on and below the
-diagonal: `lowerPart A` is the triangular matrix and `lowerGram A` its Gram matrix `T * Tᴴ`. The
-code lets a measure on self-adjoint matrices serve as a measure on triangular ones.
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}`. Every positive definite $`m \times m` matrix
+$`X` over $`\mathbb{k}` is $`T T^{\mathsf{H}}` for exactly one lower triangular matrix $`T` with
+positive diagonal. A lower triangular matrix with real diagonal is coded here by the self-adjoint
+matrix $`A` with the same entries on and below the diagonal: $`\operatorname{lowerPart}(A)` is the
+triangular matrix and $`\operatorname{lowerGram}(A)` its Gram matrix $`T T^{\mathsf{H}}`. The code
+lets a measure on self-adjoint matrices serve as a measure on triangular ones.
 
-With `Δ₀ = 1` and `Δₖ X` the leading principal minor of order `k`, the generalized power with the
-vector `s` of complex exponents is `∏ⱼ (Δⱼ X / Δⱼ₋₁ X) ^ sⱼ`, taken through real logarithms. It is
-multiplicative under congruence by lower triangular matrices. For constant exponents `a` it is the
-power `(det X) ^ a`.
+With $`\Delta_0 = 1` and $`\Delta_k X` the leading principal minor of order $`k`, the generalized
+power with the vector $`s` of complex exponents is $`\prod_j (\Delta_j X / \Delta_{j-1} X)^{s_j}`,
+taken through real logarithms. It is multiplicative under congruence by lower triangular matrices.
+For constant exponents $`a` it is the power $`(\det X)^a`.
 
-The definitions make sense for every self-adjoint matrix. Where a leading minor is not positive,
-the value of `vectorPower` is the one given by `Real.log x = Real.log |x|` and `Real.log 0 = 0`.
+The definitions make sense for every self-adjoint matrix. Where a leading minor is not positive, the
+value of {forward (full := TauCeti.SelfAdjointMatrix.vectorPower)}`vectorPower` is the one given by
+{forward_lean}`Real.log x = Real.log |x|` and {lean}`Real.log 0 = 0`.
 
 ## Main definitions
 
-* `TauCeti.SelfAdjointMatrix.lowerPart`, `TauCeti.SelfAdjointMatrix.lowerChart`,
-  `TauCeti.SelfAdjointMatrix.lowerGram`: the triangular matrix coded by a self-adjoint matrix, the
-  codes with positive diagonal, and the Gram matrix `T * Tᴴ`.
-* `TauCeti.SelfAdjointMatrix.leadingMinor`: the real leading principal minors.
-* `TauCeti.SelfAdjointMatrix.vectorPower`: the generalized power.
+* {forward}`TauCeti.SelfAdjointMatrix.lowerPart`, {forward}`TauCeti.SelfAdjointMatrix.lowerChart`,
+  {forward}`TauCeti.SelfAdjointMatrix.lowerGram`: the triangular matrix coded by a self-adjoint
+  matrix, the codes with positive diagonal, and the Gram matrix $`T T^{\mathsf{H}}`.
+* {forward}`TauCeti.SelfAdjointMatrix.leadingMinor`: the real leading principal minors.
+* {forward}`TauCeti.SelfAdjointMatrix.vectorPower`: the generalized power.
 
 ## Main results
 
-* `TauCeti.SelfAdjointMatrix.existsUnique_lowerGram`: the triangular decomposition.
-* `TauCeti.SelfAdjointMatrix.leadingMinor_selfAdjointConjugate`: the leading minors of
-  `T * Y * Tᴴ` for lower triangular `T`.
-* `TauCeti.SelfAdjointMatrix.vectorPower_selfAdjointConjugate`,
-  `TauCeti.SelfAdjointMatrix.vectorPower_lowerGram`,
-  `TauCeti.SelfAdjointMatrix.vectorPower_selfAdjointConjugate_lowerPart`: generalized powers of
-  `T * Y * Tᴴ` and of `T * Tᴴ`, and their multiplicativity.
-* `TauCeti.SelfAdjointMatrix.vectorPower_const`: constant exponents give a power of the determinant.
+* {forward}`TauCeti.SelfAdjointMatrix.existsUnique_lowerGram`: the triangular decomposition.
+* {forward}`TauCeti.SelfAdjointMatrix.leadingMinor_selfAdjointConjugate`: the leading minors of
+  $`T Y T^{\mathsf{H}}` for lower triangular $`T`.
+* {forward}`TauCeti.SelfAdjointMatrix.vectorPower_selfAdjointConjugate`,
+  {forward}`TauCeti.SelfAdjointMatrix.vectorPower_lowerGram`,
+  {forward}`TauCeti.SelfAdjointMatrix.vectorPower_selfAdjointConjugate_lowerPart`: generalized
+  powers of $`T Y T^{\mathsf{H}}` and of $`T T^{\mathsf{H}}`, and their multiplicativity.
+* {forward}`TauCeti.SelfAdjointMatrix.vectorPower_const`: constant exponents give a power of the
+  determinant.
 
 ## References
 
-* J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Oxford University Press, 1994,
+* J. Faraut and A. Korányi, _Analysis on Symmetric Cones_, Oxford University Press, 1994,
   Proposition VI.3.10, p. 114.
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Theorem A9.7, p. 592.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Theorem A9.7, p. 592.
 * A. Terras, *Harmonic Analysis on Symmetric Spaces—Higher Rank Spaces, Positive Definite Matrix
   Space and Generalizations*, 2nd ed., Springer, 2016, Proposition 1.2.1, p. 45.
-* The decomposition follows `existsUnique_lowerTriangular` in `SFMAT/Cone/Geometry.lean` of
-  B. Braams, `lean-SFMAT` (<https://github.com/bjbraams/lean-SFMAT>), which treats `𝕜 = ℝ`.
+* The decomposition follows the source's existence-and-uniqueness lemma for lower triangular
+  factorizations in the file SFMAT/Cone/Geometry.lean of B. Braams, lean-SFMAT
+  ({url}`https://github.com/bjbraams/lean-SFMAT`), which treats $`\mathbb{k} = \mathbb{R}`.
 -/
 
 public section
@@ -74,30 +81,30 @@ variable {𝕜 : Type*} [RCLike 𝕜] {m : ℕ}
 
 /-! ### Triangular matrices coded by self-adjoint matrices -/
 
-/-- The lower triangular matrix with the entries of the self-adjoint matrix `A` on and below the
-diagonal. -/
+/-- The lower triangular matrix with the entries of the self-adjoint matrix {lean}`A` on and below
+the diagonal. -/
 def lowerPart (A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     Matrix (Fin m) (Fin m) 𝕜 :=
   Matrix.of fun i j ↦ if j ≤ i then (A : Matrix (Fin m) (Fin m) 𝕜) i j else 0
 
-/-- The entries of `lowerPart A`. -/
+/-- The entries of {lean}`lowerPart A`. -/
 @[simp]
 theorem lowerPart_apply (A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) (i j : Fin m) :
     lowerPart A i j = if j ≤ i then (A : Matrix (Fin m) (Fin m) 𝕜) i j else 0 :=
   (rfl)
 
-/-- `lowerPart A` is lower triangular. -/
+/-- {lean}`lowerPart A` is lower triangular. -/
 theorem isLowerTriangular_lowerPart (A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     (lowerPart A).IsLowerTriangular :=
   isLowerTriangular_iff.2 fun i j hij ↦ by rw [lowerPart_apply, ite_eq_right hij.not_ge]
 
-/-- The diagonal of the triangular matrix coded by `A` is that of `A`, which is real. -/
+/-- The diagonal of the triangular matrix coded by {lean}`A` is that of {lean}`A`, which is real. -/
 theorem lowerPart_apply_self (A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜))
     (i : Fin m) :
     lowerPart A i i = (RCLike.re ((A : Matrix (Fin m) (Fin m) 𝕜) i i) : 𝕜) := by
   rw [lowerPart_apply, ite_eq_left le_rfl, (selfAdjoint.isHermitian_coe A).coe_re_apply_self]
 
-/-- A nonzero diagonal of `A` gives a nonzero diagonal of `lowerPart A`. -/
+/-- A nonzero diagonal of {lean}`A` gives a nonzero diagonal of {lean}`lowerPart A`. -/
 private theorem lowerPart_apply_self_ne_zero
     {A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)}
     (hA : ∀ i, RCLike.re ((A : Matrix (Fin m) (Fin m) 𝕜) i i) ≠ 0) (i : Fin m) :
@@ -116,7 +123,8 @@ theorem lowerPart_injective : Function.Injective (lowerPart (𝕜 := 𝕜) (m :=
   · exact hle i j hij
   · rw [← selfAdjoint.conj_coe_apply A, ← selfAdjoint.conj_coe_apply B, hle j i hij]
 
-/-- The matrices of the form `lowerPart A` are the lower triangular ones with real diagonal. -/
+/-- The matrices of the form $`\operatorname{lowerPart}(A)` are the lower triangular ones with real
+diagonal. -/
 theorem mem_range_lowerPart_iff {T : Matrix (Fin m) (Fin m) 𝕜} :
     T ∈ Set.range lowerPart ↔ T.IsLowerTriangular ∧ ∀ i, IsSelfAdjoint (T i i) := by
   constructor
@@ -150,25 +158,26 @@ theorem mem_lowerChart {A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) �
     A ∈ lowerChart 𝕜 m ↔ ∀ i, 0 < RCLike.re ((A : Matrix (Fin m) (Fin m) 𝕜) i i) :=
   Iff.rfl
 
-/-- `A` is in the chart exactly when the triangular matrix it codes has positive diagonal. -/
+/-- {lean}`A` is in the chart exactly when the triangular matrix it codes has positive diagonal. -/
 theorem mem_lowerChart_iff_lowerPart {A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)} :
     A ∈ lowerChart 𝕜 m ↔ ∀ i, 0 < lowerPart A i i := by
   rw [mem_lowerChart]
   simp only [lowerPart_apply_self, RCLike.ofReal_pos]
 
-/-- The Gram matrix `T * Tᴴ` of the lower triangular matrix `T = lowerPart A`. -/
+/-- The Gram matrix $`T T^{\mathsf{H}}` of the lower triangular matrix
+$`T = \operatorname{lowerPart}(A)`. -/
 def lowerGram (A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜) :=
   ⟨lowerPart A * (lowerPart A)ᴴ,
     isHermitian_iff_isSelfAdjoint.1 (isHermitian_mul_conjTranspose_self _)⟩
 
-/-- The underlying matrix of `lowerGram A`. -/
+/-- The underlying matrix of {lean}`lowerGram A`. -/
 @[simp]
 theorem coe_lowerGram (A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     (lowerGram A : Matrix (Fin m) (Fin m) 𝕜) = lowerPart A * (lowerPart A)ᴴ :=
   (rfl)
 
-/-- `lowerGram A` is the congruence of the identity matrix by `lowerPart A`. -/
+/-- {lean}`lowerGram A` is the congruence of the identity matrix by {lean}`lowerPart A`. -/
 theorem lowerGram_eq_selfAdjointConjugate
     (A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     lowerGram A = selfAdjointConjugate ℝ (lowerPart A) ⟨1, isHermitian_one⟩ := by
@@ -186,9 +195,9 @@ theorem posDef_lowerGram {A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 
     (isLowerTriangular_lowerPart A).det_ne_zero_iff]
   exact lowerPart_apply_self_ne_zero hA
 
-/-- **Triangular decomposition.** Every positive definite matrix over `ℝ` or `ℂ` is `T * Tᴴ` for
-exactly one lower triangular matrix `T` with positive diagonal, here coded by a self-adjoint
-matrix. -/
+/-- *Triangular decomposition.* Every positive definite matrix over $`\mathbb{R}` or $`\mathbb{C}`
+is $`T T^{\mathsf{H}}` for exactly one lower triangular matrix $`T` with positive diagonal, here
+coded by a self-adjoint matrix. -/
 theorem existsUnique_lowerGram {X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)}
     (hX : (X : Matrix (Fin m) (Fin m) 𝕜).PosDef) :
     ∃! A, A ∈ lowerChart 𝕜 m ∧ lowerGram A = X := by
@@ -214,17 +223,18 @@ theorem existsUnique_lowerGram {X : selfAdjoint.submodule ℝ (Matrix (Fin m) (F
 
 /-! ### Leading principal minors -/
 
-/-- The leading principal minor of order `k` of a self-adjoint matrix, a real number. -/
+/-- The leading principal minor of order {lean}`k` of a self-adjoint matrix, a real number. -/
 def leadingMinor (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) (k : Fin (m + 1)) : ℝ :=
   RCLike.re ((X : Matrix (Fin m) (Fin m) 𝕜).leadingBlock k k.is_le).det
 
-/-- The defining formula of `leadingMinor`. -/
+/-- The defining formula of {name}`leadingMinor`. -/
 theorem leadingMinor_def (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜))
     (k : Fin (m + 1)) :
     leadingMinor X k = RCLike.re ((X : Matrix (Fin m) (Fin m) 𝕜).leadingBlock k k.is_le).det :=
   (rfl)
 
-/-- As an element of `𝕜`, the leading principal minor is the determinant of the leading block. -/
+/-- As an element of {lean}`𝕜`, the leading principal minor is the determinant of the leading block.
+-/
 theorem ofReal_leadingMinor (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜))
     (k : Fin (m + 1)) :
     (leadingMinor X k : 𝕜) = ((X : Matrix (Fin m) (Fin m) 𝕜).leadingBlock k k.is_le).det := by
@@ -233,7 +243,7 @@ theorem ofReal_leadingMinor (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin 
     exact (selfAdjoint.isHermitian_coe X).submatrix _
   rw [leadingMinor_def, h.ofReal_re_det]
 
-/-- The leading principal minor of order `0` is `1`. -/
+/-- The leading principal minor of order $`0` is $`1`. -/
 @[simp]
 theorem leadingMinor_zero (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     leadingMinor X 0 = 1 := by
@@ -248,7 +258,7 @@ theorem leadingMinor_last (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m)
     leadingMinor X (Fin.last m) = RCLike.re (X : Matrix (Fin m) (Fin m) 𝕜).det := by
   simp only [leadingMinor_def, Fin.val_last, leadingBlock_self]
 
-/-- The leading principal minors of the identity matrix are `1`. -/
+/-- The leading principal minors of the identity matrix are $`1`. -/
 @[simp]
 theorem leadingMinor_one (k : Fin (m + 1)) :
     leadingMinor (⟨1, isHermitian_one⟩ : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) k =
@@ -261,9 +271,9 @@ theorem leadingMinor_pos {X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 
   rw [← RCLike.ofReal_pos (K := 𝕜), ofReal_leadingMinor, leadingBlock_eq_submatrix]
   exact (hX.submatrix (Fin.castLE_injective k.is_le)).det_pos
 
-/-- **Leading principal minors under lower triangular congruence.** For lower triangular `T`, the
-leading principal minor of order `k` of `T * Y * Tᴴ` is `‖det Tₖ‖ ^ 2` times that of `Y`, where
-`Tₖ` is the leading `k × k` block of `T`. -/
+/-- *Leading principal minors under lower triangular congruence.* For lower triangular {lean}`T`,
+the leading principal minor of order {lean}`k` of {lean}`T * Y * Tᴴ` is $`\|\det T_k\|^2` times that
+of {lean}`Y`, where $`T_k` is the leading $`k \times k` block of {lean}`T`. -/
 theorem leadingMinor_selfAdjointConjugate {T : Matrix (Fin m) (Fin m) 𝕜}
     (hT : T.IsLowerTriangular) (Y : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜))
     (k : Fin (m + 1)) :
@@ -278,13 +288,13 @@ theorem leadingMinor_selfAdjointConjugate {T : Matrix (Fin m) (Fin m) 𝕜}
 
 /-! ### Generalized powers -/
 
-/-- The generalized power `∏ⱼ (Δⱼ X / Δⱼ₋₁ X) ^ sⱼ` of a self-adjoint matrix, where `Δₖ` is the
-leading principal minor of order `k`, through real logarithms. -/
+/-- The generalized power $`\prod_j (\Delta_j X / \Delta_{j-1} X)^{s_j}` of a self-adjoint matrix,
+where $`\Delta_k` is the leading principal minor of order $`k`, through real logarithms. -/
 def vectorPower (s : Fin m → ℂ) (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) : ℂ :=
   Complex.exp (∑ j : Fin m, s j *
     ((Real.log (leadingMinor X j.succ) - Real.log (leadingMinor X j.castSucc) : ℝ) : ℂ))
 
-/-- The defining formula of `vectorPower`. -/
+/-- The defining formula of {name}`vectorPower`. -/
 theorem vectorPower_def (s : Fin m → ℂ)
     (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     vectorPower s X = Complex.exp (∑ j : Fin m, s j *
@@ -297,7 +307,7 @@ theorem vectorPower_ne_zero (s : Fin m → ℂ)
   rw [vectorPower_def]
   exact Complex.exp_ne_zero _
 
-/-- The generalized power with exponents `0` is `1`. -/
+/-- The generalized power with exponents $`0` is $`1`. -/
 @[simp]
 theorem vectorPower_zero (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     vectorPower 0 X = 1 := by
@@ -309,14 +319,14 @@ theorem vectorPower_add (s t : Fin m → ℂ)
     vectorPower (s + t) X = vectorPower s X * vectorPower t X := by
   simp only [vectorPower_def, ← Complex.exp_add, ← Finset.sum_add_distrib, Pi.add_apply, add_mul]
 
-/-- The generalized powers of the identity matrix are `1`. -/
+/-- The generalized powers of the identity matrix are $`1`. -/
 @[simp]
 theorem vectorPower_one (s : Fin m → ℂ) :
     vectorPower s (⟨1, isHermitian_one⟩ : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) =
       1 := by
   simp [vectorPower_def]
 
-/-- For constant exponents the generalized power is the power `exp (a * log (det X))` of the
+/-- For constant exponents the generalized power is the power $`\exp(a \cdot \log(\det X))` of the
 determinant. -/
 theorem vectorPower_const (a : ℂ) (X : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)) :
     vectorPower (fun _ ↦ a) X =
@@ -325,9 +335,9 @@ theorem vectorPower_const (a : ℂ) (X : selfAdjoint.submodule ℝ (Matrix (Fin 
     Fin.sum_univ_succ_sub_castSucc fun k ↦ Real.log (leadingMinor X k), leadingMinor_last,
     leadingMinor_zero, Real.log_one, sub_zero]
 
-/-- **Generalized powers under lower triangular congruence.** For `T` lower triangular with
-nonzero diagonal and `Y` with nonzero leading principal minors, `T * Y * Tᴴ` has the generalized
-power of `Y` times `∏ᵢ |Tᵢᵢ| ^ (2 sᵢ)`. -/
+/-- *Generalized powers under lower triangular congruence.* For {lean}`T` lower triangular with
+nonzero diagonal and {lean}`Y` with nonzero leading principal minors, {lean}`T * Y * Tᴴ` has the
+generalized power of {lean}`Y` times $`\prod_i |T_{ii}|^{2 s_i}`. -/
 theorem vectorPower_selfAdjointConjugate {T : Matrix (Fin m) (Fin m) 𝕜}
     (hT : T.IsLowerTriangular) (hd : ∀ i, T i i ≠ 0)
     {Y : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)} (hY : ∀ k, leadingMinor Y k ≠ 0)
@@ -357,8 +367,8 @@ theorem vectorPower_selfAdjointConjugate {T : Matrix (Fin m) (Fin m) 𝕜}
   push_cast
   ring
 
-/-- **Generalized powers of `T * Tᴴ`** for lower triangular `T` with nonzero real diagonal: they
-are `∏ᵢ |tᵢᵢ| ^ (2 sᵢ)`. -/
+/-- *Generalized powers of $`T T^{\mathsf{H}}`* for lower triangular $`T` with nonzero real
+diagonal: they are $`\prod_i |t_{ii}|^{2 s_i}`. -/
 theorem vectorPower_lowerGram {A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)}
     (hA : ∀ i, RCLike.re ((A : Matrix (Fin m) (Fin m) 𝕜) i i) ≠ 0) (s : Fin m → ℂ) :
     vectorPower s (lowerGram A) =
@@ -369,9 +379,11 @@ theorem vectorPower_lowerGram {A : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fi
       (lowerPart_apply_self_ne_zero hA) (by simp), vectorPower_one, mul_one]
   simp only [lowerPart_apply_self, RCLike.norm_ofReal, Real.log_abs]
 
-/-- **Triangular multiplicativity of generalized powers.** For `T` lower triangular with nonzero
-real diagonal and `Y` with nonzero leading principal minors, in particular for positive definite
-`Y`, the generalized power of `T * Y * Tᴴ` is the product of those of `T * Tᴴ` and `Y`. -/
+/-- *Triangular multiplicativity of generalized powers.* For $`T` lower triangular with nonzero real
+diagonal and {lean}`Y` with nonzero leading principal minors, in particular for positive definite
+{lean}`Y`, the generalized power of $`T Y T^{\mathsf{H}}` is the product of those of
+$`T T^{\mathsf{H}}` and {lean}`Y`.
+-/
 theorem vectorPower_selfAdjointConjugate_lowerPart
     {A Y : selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)}
     (hA : ∀ i, RCLike.re ((A : Matrix (Fin m) (Fin m) 𝕜) i i) ≠ 0)

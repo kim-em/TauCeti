@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.Basic
 
+set_option doc.verso true
+
 /-!
 # Signatures of metabolic Hermitian block forms
 
@@ -20,11 +22,11 @@ forms. Nonsingularity is essential when only one diagonal block vanishes.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 8,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 8,
   Theorem 8.19 (the metabolic-form argument for the signature obstruction).
 
-The proofs use `Matrix.IsHermitian.signature_congr` and
-`Matrix.IsHermitian.signature_eq_zero_of_congr_neg`.
+The proofs use {name}`Matrix.IsHermitian.signature_congr` and
+{name}`Matrix.IsHermitian.signature_eq_zero_of_congr_neg`.
 -/
 
 public section

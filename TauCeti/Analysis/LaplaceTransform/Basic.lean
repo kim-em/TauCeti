@@ -14,69 +14,108 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.Exp.Complex
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-sided Laplace transform
 
 This file defines the one-sided Laplace transform with a complex parameter as a convergence-carrying
-predicate `TauCeti.HasLaplace` and develops its algebraic, analytic, and differential calculus.
+predicate {forward}`TauCeti.HasLaplace` and develops its algebraic, analytic, and differential
+calculus.
 
 Because the Bochner integral of a non-integrable function is zero by convention, the bare equation
-`∫ t in Ioi 0, exp (-s * t) • f t = z` cannot distinguish genuine convergence from divergence.
-`HasLaplace f s z μ` therefore bundles Bochner integrability of `t ↦ exp (-s * t) • f t` with
-respect to `μ` (defaulting to Lebesgue measure restricted to `(0, ∞)`) together with equality of
-the integral to `z`.
+$`\int_{t \in (0, \infty)} \exp(-s t) \cdot f(t)\,dt = z` cannot distinguish genuine convergence
+from divergence. $`\operatorname{HasLaplace}(f, s, z, \mu)` therefore bundles Bochner integrability
+of $`t \mapsto \exp(-s t) \cdot f(t)` with respect to $`\mu` (defaulting to Lebesgue measure
+restricted to $`(0, \infty)`) together with equality of the integral to $`z`.
 
 ## Main definitions and results
 
-* `TauCeti.HasLaplace`: `HasLaplace f s z μ` asserts that `t ↦ exp (-s * t) • f t` is integrable
-  with respect to `μ` and has integral `z`.
-* Congruence, uniqueness, and linearity: `HasLaplace.unique`, `HasLaplace.congr_ae`,
-  `hasLaplace_congr_Ioi`, `hasLaplace_restrict_Ici_iff`, `hasLaplace_zero`, `hasLaplace_zero_iff`,
-  `hasLaplace_fun_zero_iff`, `HasLaplace.add`, `HasLaplace.neg`, `HasLaplace.sub`, `hasLaplace_sum`,
-  `HasLaplace.const_smul`, `ContinuousLinearMap.hasLaplace`, `laplace_integrand_conj`,
-  `integral_laplace_conj`, and `HasLaplace.conj` (complex conjugation), and
-  `HasLaplace.ofReal_re_of_conj` (real-part averaging).
-* Scaling, shifts, and half-plane convergence: `hasLaplace_cexp_mul_smul_iff` (frequency shift),
-  `HasLaplace.comp_mul_left` and `hasLaplace_comp_mul_left_iff` (positive time dilation),
-  `HasLaplace.indicator_Ici_comp_sub_right` (right-shift on `[a, ∞)` for `0 ≤ a`),
-  `HasLaplace.integrableOn_of_re_le` (monotonicity of convergence in `Re s`),
-  `norm_setIntegral_Ici_laplace_le` (an exponentially weighted bound on a closed half-plane), and
-  `exists_hasLaplace_neg_smul_and_hasDerivAt`, `hasDerivAt_of_hasLaplace`,
-  `differentiableOn_of_hasLaplace`, and `differentiableOn_of_hasLaplace_re_gt` (holomorphic
-  differentiation under the integral sign with respect to `s`, producing the transform of
-  `t ↦ -(t : ℂ) • f t`); `hasLaplace_neg_smul_deriv` and `hasLaplace_neg_smul_deriv_of_re_gt`
-  state that `F'(s)` is that transform. For `q : ℝ → E` with `e^{-ct} q(t)` integrable on
-  `(0, ∞)`, `continuousOn_setIntegral_cexp_neg_mul_smul` and
-  `differentiableOn_setIntegral_cexp_neg_mul_smul` give continuity of `z ↦ ∫₀^∞ e^{-zt} q(t) dt` on
-  the closed half-plane `c ≤ Re z` and holomorphy on the open one (DLMF 2.4.2).
-* Higher derivatives: `hasLaplace_neg_pow_smul_iteratedDeriv` (the `n`-th derivative is the
-  transform of `t ↦ (-t) ^ n • f t`) and `hasLaplace_pow_div_factorial_smul_iteratedDeriv` (the
-  normalised coefficient `(-1) ^ n / n ! • F⁽ⁿ⁾` is the transform of `t ↦ (t ^ n / n !) • f t`).
-  For a real input and a real centre `b`, `integrable_and_taylor_term_eq_integral` writes the
-  Taylor term of the transform at `b - t` as the real integral of
-  `u ↦ (t * u) ^ n / n ! * (exp (-b * u) * f u)`.
-* Transform of a derivative: `intervalIntegral_cexp_neg_mul_smul_of_eq_add_intervalIntegral`
-  establishes the finite-cutoff identity on `[0, T]`; `TauCeti.hasLaplace_deriv_of_primitive` proves
-  `HasLaplace g s (s • z - f 0)` for a primitive `f(t) = f(0) + ∫₀ᵗ g(u) du` on `[0, ∞)` assuming
-  only `HasLaplace f s z` and integrability of `exp (-s * t) • g t` on `(0, ∞)`, with no growth
-  bound and no sign condition on `Re s`; `TauCeti.hasLaplace_deriv` deduces the rule for functions
-  continuous at `0` from the right and differentiable on `(0, ∞)`.
+* {forward}`TauCeti.HasLaplace`: $`\operatorname{HasLaplace}(f, s, z, \mu)` asserts that
+  $`t \mapsto \exp(-s t) \cdot f(t)` is integrable with respect to $`\mu` and has integral $`z`.
+* Congruence, uniqueness, and linearity:
+  {forward (full := TauCeti.HasLaplace.unique)}`HasLaplace.unique`,
+  {forward (full := TauCeti.HasLaplace.congr_ae)}`HasLaplace.congr_ae`,
+  {forward (full := TauCeti.hasLaplace_congr_Ioi)}`hasLaplace_congr_Ioi`,
+  {forward (full := TauCeti.hasLaplace_restrict_Ici_iff)}`hasLaplace_restrict_Ici_iff`,
+  {forward (full := TauCeti.hasLaplace_zero)}`hasLaplace_zero`,
+  {forward (full := TauCeti.hasLaplace_zero_iff)}`hasLaplace_zero_iff`,
+  {forward (full := TauCeti.hasLaplace_fun_zero_iff)}`hasLaplace_fun_zero_iff`,
+  {forward (full := TauCeti.HasLaplace.add)}`HasLaplace.add`,
+  {forward (full := TauCeti.HasLaplace.neg)}`HasLaplace.neg`,
+  {forward (full := TauCeti.HasLaplace.sub)}`HasLaplace.sub`,
+  {forward (full := TauCeti.hasLaplace_sum)}`hasLaplace_sum`,
+  {forward (full := TauCeti.HasLaplace.const_smul)}`HasLaplace.const_smul`,
+  {forward}`ContinuousLinearMap.hasLaplace`,
+  {forward (full := TauCeti.laplace_integrand_conj)}`laplace_integrand_conj`,
+  {forward (full := TauCeti.integral_laplace_conj)}`integral_laplace_conj`, and
+  {forward (full := TauCeti.HasLaplace.conj)}`HasLaplace.conj` (complex conjugation), and
+  {forward (full := TauCeti.HasLaplace.ofReal_re_of_conj)}`HasLaplace.ofReal_re_of_conj` (real-part
+  averaging).
+* Scaling, shifts, and half-plane convergence:
+  {forward (full := TauCeti.hasLaplace_cexp_mul_smul_iff)}`hasLaplace_cexp_mul_smul_iff` (frequency
+  shift), {forward (full := TauCeti.HasLaplace.comp_mul_left)}`HasLaplace.comp_mul_left` and
+  {forward (full := TauCeti.hasLaplace_comp_mul_left_iff)}`hasLaplace_comp_mul_left_iff` (positive
+  time dilation),
+  {forward (full := TauCeti.HasLaplace.indicator_Ici_comp_sub_right)}`HasLaplace.indicator_Ici_comp_sub_right`
+  (right-shift on $`[a, \infty)` for $`0 \le a`),
+  {forward (full := TauCeti.HasLaplace.integrableOn_of_re_le)}`HasLaplace.integrableOn_of_re_le`
+  (monotonicity of convergence in $`\operatorname{Re} s`),
+  {forward (full := TauCeti.norm_setIntegral_Ici_laplace_le)}`norm_setIntegral_Ici_laplace_le` (an
+  exponentially weighted bound on a closed half-plane), and
+  {forward (full := TauCeti.exists_hasLaplace_neg_smul_and_hasDerivAt)}`exists_hasLaplace_neg_smul_and_hasDerivAt`,
+  {forward (full := TauCeti.hasDerivAt_of_hasLaplace)}`hasDerivAt_of_hasLaplace`,
+  {forward (full := TauCeti.differentiableOn_of_hasLaplace)}`differentiableOn_of_hasLaplace`, and
+  {forward (full := TauCeti.differentiableOn_of_hasLaplace_re_gt)}`differentiableOn_of_hasLaplace_re_gt`
+  (holomorphic differentiation under the integral sign with respect to $`s`, producing the transform
+  of $`t \mapsto -(t : \mathbb{C}) \cdot f t`);
+  {forward (full := TauCeti.hasLaplace_neg_smul_deriv)}`hasLaplace_neg_smul_deriv` and
+  {forward (full := TauCeti.hasLaplace_neg_smul_deriv_of_re_gt)}`hasLaplace_neg_smul_deriv_of_re_gt`
+  state that $`F'(s)` is that transform. For $`q : \mathbb{R} \to E` with $`e^{-ct} q(t)` integrable
+  on $`(0, \infty)`,
+  {forward (full := TauCeti.continuousOn_setIntegral_cexp_neg_mul_smul)}`continuousOn_setIntegral_cexp_neg_mul_smul`
+  and
+  {forward (full := TauCeti.differentiableOn_setIntegral_cexp_neg_mul_smul)}`differentiableOn_setIntegral_cexp_neg_mul_smul`
+  give continuity of $`z \mapsto \int_0^\infty e^{-zt} q(t)\,dt` on the closed half-plane
+  $`c \le \operatorname{Re} z` and holomorphy on the open one (DLMF 2.4.2).
+* Higher derivatives:
+  {forward (full := TauCeti.hasLaplace_neg_pow_smul_iteratedDeriv)}`hasLaplace_neg_pow_smul_iteratedDeriv`
+  (the $`n`-th derivative is the transform of $`t \mapsto (-t)^n \cdot f t`) and
+  {forward (full := TauCeti.hasLaplace_pow_div_factorial_smul_iteratedDeriv)}`hasLaplace_pow_div_factorial_smul_iteratedDeriv`
+  (the normalised coefficient $`(-1)^n / n! \cdot F^{(n)}` is the transform of
+  $`t \mapsto (t^n / n!) \cdot f(t)`). For a real input and a real centre $`b`,
+  {forward (full := TauCeti.integrable_and_taylor_term_eq_integral)}`integrable_and_taylor_term_eq_integral`
+  writes the Taylor term of the transform at $`b - t` as the real integral of
+  $`u \mapsto (t u)^n / n! \cdot (\exp(-b u) \cdot f(u))`.
+* Transform of a derivative:
+  {forward (full := TauCeti.intervalIntegral_cexp_neg_mul_smul_of_eq_add_intervalIntegral)}`intervalIntegral_cexp_neg_mul_smul_of_eq_add_intervalIntegral`
+  establishes the finite-cutoff identity on $`[0, T]`;
+  {forward}`TauCeti.hasLaplace_deriv_of_primitive` proves
+  $`\operatorname{HasLaplace}(g, s, s \cdot z - f(0))` for a primitive
+  $`f(t) = f(0) + \int_0^t g(u)\,du` on $`[0, \infty)` assuming only
+  $`\operatorname{HasLaplace}(f, s, z)` and integrability of $`\exp(-s \cdot t) \cdot g(t)` on
+  $`(0, \infty)`, with no growth bound and no sign condition on $`\operatorname{Re} s`;
+  {forward}`TauCeti.hasLaplace_deriv` deduces the rule for functions continuous at $`0` from the
+  right and differentiable on $`(0, \infty)`.
 
 ## References
 
-* Dennj Osele, *The Laplace transform* (2026), declarations `LaplaceConvergent`, `laplace`, and
-  `HasLaplace` at commit `90482cd37e85e423459de2ed103cea2f4d98cb20`, for the argument order,
-  default measure, and scalar-action hypotheses of `HasLaplace`.
-* Hubert Delange, *Généralisation du théorème de Ikehara*, Ann. Sci. École Norm. Sup. (3) **71**
+* Dennj Osele, _The Laplace transform_ (2026), declarations LaplaceConvergent, laplace, and
+  {forward (full := TauCeti.HasLaplace)}`HasLaplace` at commit
+  90482cd37e85e423459de2ed103cea2f4d98cb20, for the argument order, default measure, and
+  scalar-action hypotheses of {forward (full := TauCeti.HasLaplace)}`HasLaplace`.
+* Hubert Delange, _Généralisation du théorème de Ikehara_, Ann. Sci. École Norm. Sup. (3) *71*
   (1954), 213–242, for the ordinary Laplace-integral formulation and parameter differentiation on
   open half-planes.
-* Jiří Lebl, *Notes on Diffy Qs: Differential Equations for Engineers*, version 6.11 (2026),
+* Jiří Lebl, _Notes on Diffy Qs: Differential Equations for Engineers_, version 6.11 (2026),
   §6.2.1, for the Laplace transform of a derivative.
-* NIST *Digital Library of Mathematical Functions*, Chapter 2 (F. W. J. Olver and R. Wong),
-  §2.4(ii), <https://dlmf.nist.gov/2.4.ii>, equation 2.4.2, for continuity and holomorphy of the
-  transform on half-planes; adapted from B. Braams, `lean-DLMF`
-  (<https://github.com/bjbraams/lean-DLMF>), `DLMF/AsymptoticApproximations/Integrals/Watson.lean`.
+* NIST _Digital Library of Mathematical Functions_, Chapter 2 (F. W. J. Olver and R. Wong),
+  §2.4(ii), {url}`https://dlmf.nist.gov/2.4.ii`, equation 2.4.2, for continuity and holomorphy of
+  the transform on half-planes; adapted from B. Braams,
+  [lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`),
+  DLMF/AsymptoticApproximations/Integrals/Watson.lean.
 -/
 
 public section
@@ -94,23 +133,24 @@ section Basic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SMul ℂ E]
 
-/-- `HasLaplace f s z μ` asserts that `t ↦ Complex.exp (-s * t) • f t` is Bochner-integrable with
-respect to `μ` and has integral `z`. With the default measure `volume.restrict (Ioi 0)`, this is
-the one-sided Laplace transform `∫₀^∞ exp (-s t) • f t dt = z` at complex parameter `s`, following
-the predicate `HasLaplace` in Osele, *The Laplace transform*. -/
+/-- {lean}`HasLaplace f s z μ` asserts that {lean}`fun t : ℝ ↦ Complex.exp (-s * t) • f t` is
+Bochner-integrable with respect to {lean}`μ` and has integral {lean}`z`. With the default measure
+{lean}`(volume.restrict (Ioi (0 : ℝ)) : Measure ℝ)`, this is the one-sided Laplace transform
+$`\int_0^\infty \exp(-s t) \cdot f(t)\,dt = z` at complex parameter {lean}`s`, following the
+predicate {name}`HasLaplace` in Osele, _The Laplace transform_. -/
 def HasLaplace (f : ℝ → E) (s : ℂ) (z : E) (μ : Measure ℝ := volume.restrict (Ioi 0)) : Prop :=
   Integrable (fun t : ℝ ↦ Complex.exp (-s * t) • f t) μ ∧
     ∫ t : ℝ, Complex.exp (-s * t) • f t ∂μ = z
 
-/-- `HasLaplace f s z μ` unfolds to integrability of `t ↦ exp (-s * t) • f t` and equality of its
-integral to `z`. -/
+/-- {lean}`HasLaplace f s z μ` unfolds to integrability of $`t \mapsto \exp(-s t) \cdot f(t)` and
+equality of its integral to {lean}`z`. -/
 theorem hasLaplace_iff {f : ℝ → E} {s : ℂ} {z : E} {μ : Measure ℝ} :
     HasLaplace f s z μ ↔
       Integrable (fun t : ℝ ↦ Complex.exp (-s * t) • f t) μ ∧
         ∫ t : ℝ, Complex.exp (-s * t) • f t ∂μ = z :=
   Iff.rfl
 
-/-- Construct a `HasLaplace` witness from integrability and the value of the integral. -/
+/-- Construct a {name}`HasLaplace` witness from integrability and the value of the integral. -/
 theorem HasLaplace.intro {f : ℝ → E} {s : ℂ} {z : E} {μ : Measure ℝ}
     (hint : Integrable (fun t : ℝ ↦ Complex.exp (-s * t) • f t) μ)
     (heq : ∫ t : ℝ, Complex.exp (-s * t) • f t ∂μ = z) :
@@ -130,27 +170,28 @@ theorem HasLaplace.integrable {f : ℝ → E} {s : ℂ} {z : E} {μ : Measure �
     Integrable (fun t : ℝ ↦ Complex.exp (-s * t) • f t) μ :=
   hf.1
 
-/-- `HasLaplace` with respect to a restricted measure `μ.restrict A` gives `IntegrableOn` on `A`. -/
+/-- {name}`HasLaplace` with respect to a restricted measure {lean}`μ.restrict A` gives
+{name}`IntegrableOn` on {lean}`A`. -/
 @[grind →]
 theorem HasLaplace.integrableOn {f : ℝ → E} {s : ℂ} {z : E} {A : Set ℝ} {μ : Measure ℝ}
     (hf : HasLaplace f s z (μ.restrict A)) :
     IntegrableOn (fun t : ℝ ↦ Complex.exp (-s * t) • f t) A μ :=
   hf.1
 
-/-- The Laplace integral equals the target value `z`. -/
+/-- The Laplace integral equals the target value {lean}`z`. -/
 @[grind →]
 theorem HasLaplace.integral_eq {f : ℝ → E} {s : ℂ} {z : E} {μ : Measure ℝ}
     (hf : HasLaplace f s z μ) :
     ∫ t : ℝ, Complex.exp (-s * t) • f t ∂μ = z :=
   hf.2
 
-/-- The Laplace transform of `f` at `s` with respect to `μ` is unique. -/
+/-- The Laplace transform of {lean}`f` at {lean}`s` with respect to {lean}`μ` is unique. -/
 @[grind →]
 theorem HasLaplace.unique {f : ℝ → E} {s : ℂ} {z z' : E} {μ : Measure ℝ}
     (hf : HasLaplace f s z μ) (hf' : HasLaplace f s z' μ) : z = z' :=
   hf.2.symm.trans hf'.2
 
-/-- Functions equal `μ`-almost everywhere have the same Laplace transform. -/
+/-- Functions equal {lean}`μ`-almost everywhere have the same Laplace transform. -/
 theorem HasLaplace.congr_ae {f g : ℝ → E} {s : ℂ} {z : E} {μ : Measure ℝ}
     (hf : HasLaplace f s z μ) (hfg : f =ᵐ[μ] g) : HasLaplace g s z μ := by
   have hsmul :
@@ -158,31 +199,33 @@ theorem HasLaplace.congr_ae {f g : ℝ → E} {s : ℂ} {z : E} {μ : Measure �
     hfg.mono fun t ht ↦ by simp only [ht]
   exact ⟨hf.1.congr hsmul, (integral_congr_ae hsmul).symm.trans hf.2⟩
 
-/-- Almost-everywhere congruence of `HasLaplace`. -/
+/-- Almost-everywhere congruence of {name}`HasLaplace`. -/
 theorem hasLaplace_congr_ae {f g : ℝ → E} {s : ℂ} {z : E} {μ : Measure ℝ}
     (hfg : f =ᵐ[μ] g) : HasLaplace f s z μ ↔ HasLaplace g s z μ :=
   ⟨fun h ↦ h.congr_ae hfg, fun h ↦ h.congr_ae hfg.symm⟩
 
-/-- Pointwise agreement on a measurable set `A` preserves `HasLaplace` for `μ.restrict A`. -/
+/-- Pointwise agreement on a measurable set {lean}`A` preserves {name}`HasLaplace` for
+{lean}`μ.restrict A`. -/
 theorem hasLaplace_congr {f g : ℝ → E} {s : ℂ} {z : E} {A : Set ℝ} {μ : Measure ℝ}
     (hA : MeasurableSet A) (hfg : EqOn f g A) :
     HasLaplace f s z (μ.restrict A) ↔ HasLaplace g s z (μ.restrict A) :=
   hasLaplace_congr_ae ((ae_restrict_iff' hA).mpr (.of_forall hfg))
 
-/-- The default one-sided Laplace transform depends only on the values of `f` on `(0, ∞)`. -/
+/-- The default one-sided Laplace transform depends only on the values of {lean}`f` on
+$`(0, \infty)`. -/
 theorem hasLaplace_congr_Ioi {f g : ℝ → E} {s : ℂ} {z : E} (hfg : EqOn f g (Ioi 0)) :
     HasLaplace f s z ↔ HasLaplace g s z :=
   hasLaplace_congr measurableSet_Ioi hfg
 
-/-- Because `{0}` has Lebesgue measure zero, integrating over `[0, ∞)` gives the same `HasLaplace`
-predicate as the default domain `(0, ∞)`. -/
+/-- Because $`\{0\}` has Lebesgue measure zero, integrating over $`[0, \infty)` gives the same
+{name}`HasLaplace` predicate as the default domain $`(0, \infty)`. -/
 @[simp, grind =]
 theorem hasLaplace_restrict_Ici_iff {f : ℝ → E} {s : ℂ} {z : E} :
     HasLaplace f s z (volume.restrict (Ici 0)) ↔ HasLaplace f s z := by
   rw [hasLaplace_iff, hasLaplace_iff, ← IntegrableOn, ← IntegrableOn,
     integrableOn_Ici_iff_integrableOn_Ioi, integral_Ici_eq_integral_Ioi]
 
-/-- Every function has Laplace transform `0` with respect to the zero measure. -/
+/-- Every function has Laplace transform $`0` with respect to the zero measure. -/
 @[simp, grind .]
 theorem hasLaplace_zero_measure (f : ℝ → E) (s : ℂ) : HasLaplace f s 0 (0 : Measure ℝ) :=
   ⟨integrable_zero_measure, integral_zero_measure _⟩
@@ -193,14 +236,16 @@ end Basic
 
 section Algebra
 
-/-- The zero function has Laplace transform `0` at every complex parameter and for every measure. -/
+/-- The zero function has Laplace transform $`0` at every complex parameter and for every measure.
+-/
 @[grind .]
 theorem hasLaplace_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SMulZeroClass ℂ E]
     (s : ℂ) (μ : Measure ℝ := volume.restrict (Ioi 0)) :
     HasLaplace (0 : ℝ → E) s 0 μ := by
   simp [HasLaplace]
 
-/-- Functional form of `hasLaplace_zero`: the constant zero function has Laplace transform `0`. -/
+/-- Functional form of {name}`hasLaplace_zero`: the constant zero function has Laplace transform
+$`0`. -/
 @[grind .]
 theorem hasLaplace_fun_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SMulZeroClass ℂ E]
     (s : ℂ) (μ : Measure ℝ := volume.restrict (Ioi 0)) :
@@ -208,15 +253,15 @@ theorem hasLaplace_fun_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
   rw [← Pi.zero_def]
   exact hasLaplace_zero s μ
 
-/-- The zero function has Laplace transform `z` if and only if `z = 0`. -/
+/-- The zero function has Laplace transform {lean}`z` if and only if $`z = 0`. -/
 @[simp, grind =]
 theorem hasLaplace_zero_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SMulZeroClass ℂ E] {s : ℂ} {z : E} {μ : Measure ℝ} :
     HasLaplace (0 : ℝ → E) s z μ ↔ z = 0 :=
   ⟨fun h ↦ h.unique (hasLaplace_zero s μ), fun hz ↦ hz ▸ hasLaplace_zero s μ⟩
 
-/-- Functional form of `hasLaplace_zero_iff`: the constant zero function has Laplace transform `z`
-if and only if `z = 0`. -/
+/-- Functional form of {name}`hasLaplace_zero_iff`: the constant zero function has Laplace transform
+{lean}`z` if and only if $`z = 0`. -/
 @[simp, grind =]
 theorem hasLaplace_fun_zero_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SMulZeroClass ℂ E] {s : ℂ} {z : E} {μ : Measure ℝ} :
@@ -267,9 +312,9 @@ theorem hasLaplace_sum {ι : Type*} {u : Finset ι} {F : ι → ℝ → E} {s : 
 
 end DistribSMul
 
-/-- Scalar multiplication by a normed ring commuting with the `ℂ`-action scales the Laplace
-transform. Commutation with the `ℝ`-action is automatic: scalar multiplication by `c` is a
-continuous additive map, hence `ℝ`-linear. -/
+/-- Scalar multiplication by a normed ring commuting with the $`\mathbb{C}`-action scales the
+Laplace transform. Commutation with the $`\mathbb{R}`-action is automatic: scalar multiplication by
+{lean}`c` is a continuous additive map, hence $`\mathbb{R}`-linear. -/
 @[to_fun]
 theorem HasLaplace.const_smul {R E : Type*} [NormedRing R] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [SMul ℂ E] [Module R E] [IsBoundedSMul R E]
@@ -283,7 +328,7 @@ theorem HasLaplace.const_smul {R E : Type*} [NormedRing R] [NormedAddCommGroup E
   · simpa only [Pi.smul_def, Pi.smul_apply, smul_comm _ c] using hf.1.smul c
   · simpa only [Pi.smul_apply, smul_comm _ c, ← hf.2] using hf.1.integral_smul c
 
-/-- Continuous `ℂ`-linear maps commute with `HasLaplace`. -/
+/-- Continuous $`\mathbb{C}`-linear maps commute with {name}`HasLaplace`. -/
 theorem _root_.ContinuousLinearMap.hasLaplace {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
@@ -300,8 +345,8 @@ theorem _root_.ContinuousLinearMap.hasLaplace {E F : Type*}
       ContinuousLinearMap.coe_restrictScalars']
 
 open scoped ComplexConjugate in
-/-- Conjugating both the parameter `s` and the input value `z` conjugates the Laplace
-integrand at real time `u`. -/
+/-- Conjugating both the parameter {lean}`s` and the input value {lean}`z` conjugates the Laplace
+integrand at real time {lean}`u`. -/
 theorem laplace_integrand_conj (s : ℂ) (u : ℝ) (z : ℂ) :
     Complex.exp (-conj s * u) • conj z = conj (Complex.exp (-s * u) • z) := by
   simp only [smul_eq_mul, map_mul, ← Complex.exp_conj, map_neg, Complex.conj_ofReal]
@@ -333,7 +378,8 @@ theorem HasLaplace.ofReal_re_of_conj {f : ℝ → ℂ} {s z z' : ℂ} {μ : Meas
   simpa only [Pi.smul_apply, smul_eq_mul, heq, div_eq_inv_mul] using
     (h.fun_add h').fun_const_smul (2 : ℂ)⁻¹
 
-/-- Multiplying `f(t)` by `exp (w * t)` shifts the Laplace parameter from `s` to `s - w`. -/
+/-- Multiplying $`f(t)` by $`\exp (w \cdot t)` shifts the Laplace parameter from {lean}`s` to
+$`s - w`. -/
 theorem hasLaplace_cexp_mul_smul_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MulAction ℂ E] {f : ℝ → E} {s w : ℂ} {z : E} {μ : Measure ℝ} :
     HasLaplace (fun t : ℝ ↦ Complex.exp (w * t) • f t) s z μ ↔ HasLaplace f (s - w) z μ := by
@@ -345,27 +391,28 @@ theorem hasLaplace_cexp_mul_smul_iff {E : Type*} [NormedAddCommGroup E] [NormedS
     ring
   simp only [HasLaplace, heq]
 
-/-- Multiplying `f(t)` by `exp (w * t)` transforms `HasLaplace f (s - w) z μ` into
-`HasLaplace (fun t ↦ exp (w * t) • f t) s z μ`. -/
+/-- Multiplying $`f(t)` by $`\exp (w \cdot t)` transforms {lean}`HasLaplace f (s - w) z μ` into
+{lean}`HasLaplace (fun t : ℝ ↦ Complex.exp (w * t) • f t) s z μ`. -/
 theorem HasLaplace.cexp_mul_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MulAction ℂ E] {f : ℝ → E} {s w : ℂ} {z : E} {μ : Measure ℝ}
     (hf : HasLaplace f (s - w) z μ) :
     HasLaplace (fun t : ℝ ↦ Complex.exp (w * t) • f t) s z μ :=
   hasLaplace_cexp_mul_smul_iff.mpr hf
 
-/-- Multiplying a real function by `exp t` shifts its Laplace variable by `1`: the Laplace
-transform of `t ↦ exp t * g t` at `s` is that of `g` at `s - 1`. This is
-`TauCeti.hasLaplace_cexp_mul_smul_iff` with `w = 1`, for real-valued `g`. -/
+/-- Multiplying a real function by $`\exp t` shifts its Laplace variable by $`1`: the Laplace
+transform of {lean}`fun t : ℝ ↦ Real.exp t * g t` at {lean}`s` is that of {lean}`g` at $`s - 1`.
+This is {name}`TauCeti.hasLaplace_cexp_mul_smul_iff` with $`w = 1`, for real-valued {lean}`g`. -/
 theorem hasLaplace_ofReal_exp_mul_iff {g : ℝ → ℝ} {s v : ℂ} {μ : Measure ℝ} :
     HasLaplace (fun t : ℝ ↦ ((Real.exp t * g t : ℝ) : ℂ)) s v μ ↔
       HasLaplace (fun t : ℝ ↦ (g t : ℂ)) (s - 1) v μ := by
   simpa only [one_mul, Complex.ofReal_mul, Complex.ofReal_exp, smul_eq_mul] using
     (hasLaplace_cexp_mul_smul_iff (s := s) (w := 1) (z := v) (μ := μ) (f := fun t ↦ (g t : ℂ)))
 
-/-- Positive time dilation for the one-sided Laplace transform: for `0 < c`,
-`HasLaplace f (s / c) z` gives `HasLaplace (fun t ↦ f (c * t)) s (c⁻¹ • z)`. The value is the real
-scalar `c⁻¹ • z`, so no compatibility of the real and complex actions on `E` is needed; for `E = ℂ`
-it is `(c : ℂ)⁻¹ * z`, by `Complex.real_smul`. -/
+/-- Positive time dilation for the one-sided Laplace transform: for $`0 < c`,
+{lean}`HasLaplace f (s / c) z` gives {lean}`HasLaplace (fun t ↦ f (c * t)) s (c⁻¹ • z)`. The value
+is the real scalar $`c^{-1} \cdot z`, so no compatibility of the real and complex actions on
+{lean}`E` is needed; for $`E = \mathbb{C}` it is $`(c : \mathbb{C})^{-1} \cdot z`, by
+{name}`Complex.real_smul`. -/
 theorem HasLaplace.comp_mul_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SMul ℂ E]
     {f : ℝ → E} {s : ℂ} {z : E} {c : ℝ} (hc : 0 < c)
     (hf : HasLaplace f (s / c) z) :
@@ -395,8 +442,9 @@ theorem hasLaplace_comp_mul_left_iff {E : Type*} [NormedAddCommGroup E] [NormedS
   rw [inv_inv, smul_inv_smul₀ hc.ne'] at h1
   exact h1.congr_ae (.of_forall fun t ↦ by simp [mul_inv_cancel_left₀ hc.ne'])
 
-/-- Right-translation (Heaviside delay) of a one-sided Laplace transform: for `0 ≤ a`, shifting `f`
-by `a` and extending by `0` on `(-∞, a)` multiplies the Laplace transform by `exp (-s * a)`. -/
+/-- Right-translation (Heaviside delay) of a one-sided Laplace transform: for $`0 \le a`, shifting
+{lean}`f` by {lean}`a` and extending by $`0` on $`(-\infty, a)` multiplies the Laplace transform by
+$`\exp (-s \cdot a)`. -/
 theorem HasLaplace.indicator_Ici_comp_sub_right {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {s : ℂ} {z : E} {a : ℝ} (ha : 0 ≤ a)
     (hf : HasLaplace f s z) :
@@ -445,8 +493,8 @@ end Algebra
 
 section HalfPlane
 
-/-- If the one-sided Laplace integral of `f` converges at `s₀`, then it converges at every `s` with
-`s₀.re ≤ s.re`. -/
+/-- If the one-sided Laplace integral of {lean}`f` converges at {lean}`s₀`, then it converges at
+every {lean}`s` with {lean}`s₀.re ≤ s.re`. -/
 theorem HasLaplace.integrableOn_of_re_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {s₀ s : ℂ} {z₀ : E}
     (hf : HasLaplace f s₀ z₀) (hs : s₀.re ≤ s.re) :
@@ -454,8 +502,8 @@ theorem HasLaplace.integrableOn_of_re_le {E : Type*} [NormedAddCommGroup E] [Nor
   integrable_cexp_neg_mul_smul_of_re_le hf.1
     ((ae_restrict_mem measurableSet_Ioi).mono fun _ ht ↦ ht.le) hs
 
-/-- On the closed half-plane `σ ≤ s.re`, the norm of the Laplace integral on `Ici 0`
-is bounded by the integral of the input norm weighted by `Real.exp (-σ * u)`,
+/-- On the closed half-plane {lean}`σ ≤ s.re`, the norm of the Laplace integral on {lean}`Ici 0`
+is bounded by the integral of the input norm weighted by {forward_lean}`Real.exp (-σ * u)`,
 provided that this majorant is integrable. -/
 theorem norm_setIntegral_Ici_laplace_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {μ : Measure ℝ} {σ : ℝ} {s : ℂ} (hs : σ ≤ s.re)
@@ -469,8 +517,9 @@ theorem norm_setIntegral_Ici_laplace_le {E : Type*} [NormedAddCommGroup E] [Norm
   simpa only [norm_smul, Complex.norm_exp, Complex.re_mul_ofReal, Complex.neg_re] using
     mul_le_mul_of_nonneg_right hexp (norm_nonneg (f u))
 
-/-- Pointwise domination of `exp (-w * t) • (-(t : ℂ) • v)` by `δ⁻¹ * ‖exp (-s₀ * t) • v‖`
-whenever `0 < t`, `0 < δ`, and `s₀.re + δ ≤ w.re`. -/
+/-- Pointwise domination of $`\exp (-w \cdot t) \cdot (-(t : \mathbb{C}) \cdot v)` by
+$`\delta^{-1} \cdot \|\exp (-s_0 \cdot t) \cdot v\|` whenever $`0 < t`, $`0 < \delta`, and
+{lean}`s₀.re + δ ≤ w.re`. -/
 private theorem norm_cexp_neg_mul_smul_neg_smul_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E]
     (v : E) {s₀ w : ℂ} {δ t : ℝ} (hδ : 0 < δ) (ht : 0 < t) (hw : s₀.re + δ ≤ w.re) :
@@ -496,10 +545,10 @@ private theorem norm_cexp_neg_mul_smul_neg_smul_le {E : Type*}
       ≤ δ⁻¹ * (1 * 1 * (Real.exp (-s₀.re * t) * ‖v‖)) := by gcongr
     _ = δ⁻¹ * (Real.exp (-s₀.re * t) * ‖v‖) := by ring
 
-/-- **Differentiating a Laplace transform with respect to its parameter.** If `F w` is the
-one-sided Laplace transform of `f` for all `w` in a neighborhood of `s`, then
-`t ↦ -(t : ℂ) • f t` has a convergent Laplace transform at `s` and `F` has complex derivative equal
-to that transform at `s`. -/
+/-- *Differentiating a Laplace transform with respect to its parameter.* If $`F(w)` is the one-sided
+Laplace transform of {lean}`f` for all $`w` in a neighborhood of {lean}`s`, then
+$`t \mapsto -(t : \mathbb{C}) \cdot f t` has a convergent Laplace transform at {lean}`s` and
+{lean}`F` has complex derivative equal to that transform at {lean}`s`. -/
 theorem exists_hasLaplace_neg_smul_and_hasDerivAt {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {F : ℂ → E} {s : ℂ}
@@ -552,8 +601,9 @@ theorem exists_hasLaplace_neg_smul_and_hasDerivAt {E : Type*}
   filter_upwards [Metric.ball_mem_nhds s hδ] with w hw
   exact (hball (hball_sub w hw)).2.symm
 
-/-- If `F` represents the one-sided Laplace transform of `f` in a neighborhood of `s` and
-`t ↦ -(t : ℂ) • f t` has Laplace transform `z'` at `s`, then `HasDerivAt F z' s`. -/
+/-- If {lean}`F` represents the one-sided Laplace transform of {lean}`f` in a neighborhood of
+{lean}`s` and $`t \mapsto -(t : \mathbb{C}) \cdot f t` has Laplace transform {lean}`z'` at
+{lean}`s`, then {lean}`HasDerivAt F z' s`. -/
 theorem hasDerivAt_of_hasLaplace {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {F : ℂ → E} {s : ℂ} {z' : E}
@@ -563,8 +613,8 @@ theorem hasDerivAt_of_hasLaplace {E : Type*}
   obtain ⟨w', hw', hder⟩ := exists_hasLaplace_neg_smul_and_hasDerivAt hF
   exact hw'.unique hf' ▸ hder
 
-/-- A function representing a convergent one-sided Laplace transform on an open set `U ⊆ ℂ` is
-complex-differentiable on `U`. -/
+/-- A function representing a convergent one-sided Laplace transform on an open set
+$`U \subseteq \mathbb{C}` is complex-differentiable on {lean}`U`. -/
 theorem differentiableOn_of_hasLaplace {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {F : ℂ → E} {U : Set ℂ} (hU : IsOpen U)
@@ -576,7 +626,7 @@ theorem differentiableOn_of_hasLaplace {E : Type*}
   exact hder.differentiableAt.differentiableWithinAt
 
 /-- A function representing a convergent one-sided Laplace transform on an open right half-plane
-`{s : ℂ | a < s.re}` is complex-differentiable there. -/
+{lean}`{s : ℂ | a < s.re}` is complex-differentiable there. -/
 theorem differentiableOn_of_hasLaplace_re_gt {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {F : ℂ → E} {a : ℝ}
@@ -594,7 +644,8 @@ private theorem integrableOn_cexp_neg_mul_smul {E : Type*} [NormedAddCommGroup E
   refine hq.congr (.of_forall fun t => ?_)
   simp only [← Complex.ofReal_neg, ← Complex.ofReal_mul, ← Complex.ofReal_exp, Complex.coe_smul]
 
-/-- On `(0, ∞)` and for `c ≤ Re z`, the Laplace integrand is dominated by `e^{-ct} ‖q(t)‖`. -/
+/-- On $`(0, \infty)` and for $`c \le \operatorname{Re} z`, the Laplace integrand is dominated by
+$`e^{-ct} \|q(t)\|`. -/
 private theorem norm_cexp_neg_mul_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {q : ℝ → E} {c : ℝ} {z : ℂ} (hz : c ≤ z.re) {t : ℝ}
     (ht : 0 ≤ t) : ‖Complex.exp (-z * t) • q t‖ ≤ ‖Real.exp (-c * t) • q t‖ := by
@@ -603,8 +654,9 @@ private theorem norm_cexp_neg_mul_smul_le {E : Type*} [NormedAddCommGroup E] [No
   simp only [Complex.re_mul_ofReal, Complex.neg_re]
   nlinarith
 
-/-- **Continuity of the Laplace transform.** If `e^{-ct} q(t)` is integrable on `(0, ∞)`, then
-`z ↦ ∫₀^∞ e^{-zt} q(t) dt` is continuous on the closed half-plane `c ≤ Re z`. -/
+/-- *Continuity of the Laplace transform.* If $`e^{-ct} q(t)` is integrable on $`(0, \infty)`, then
+$`z \mapsto \int_0^\infty e^{-zt} q(t)\,dt` is continuous on the closed half-plane
+$`c \le \operatorname{Re} z`. -/
 theorem continuousOn_setIntegral_cexp_neg_mul_smul {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E]
     {q : ℝ → E} {c : ℝ}
@@ -618,8 +670,9 @@ theorem continuousOn_setIntegral_cexp_neg_mul_smul {E : Type*}
     exact norm_cexp_neg_mul_smul_le hz (le_of_lt ht)
   · exact (by fun_prop : Continuous fun z : ℂ => Complex.exp (-z * t) • q t).continuousOn
 
-/-- **Holomorphy of the Laplace transform.** If `e^{-ct} q(t)` is integrable on `(0, ∞)`, then
-`z ↦ ∫₀^∞ e^{-zt} q(t) dt` is holomorphic on the open half-plane `c < Re z`. -/
+/-- *Holomorphy of the Laplace transform.* If $`e^{-ct} q(t)` is integrable on $`(0, \infty)`, then
+$`z \mapsto \int_0^\infty e^{-zt} q(t)\,dt` is holomorphic on the open half-plane
+$`c < \operatorname{Re} z`. -/
 theorem differentiableOn_setIntegral_cexp_neg_mul_smul {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E]
     {q : ℝ → E} {c : ℝ}
@@ -629,8 +682,9 @@ theorem differentiableOn_setIntegral_cexp_neg_mul_smul {E : Type*}
   exact differentiableOn_of_hasLaplace_re_gt (f := q) fun z hz =>
     HasLaplace.intro (integrableOn_cexp_neg_mul_smul hq hz.le) rfl
 
-/-- **Derivatives of a Laplace transform.** If `F` is the one-sided Laplace transform of `f` near
-`s`, then the `n`-th derivative of `F` at `s` is the Laplace transform of `u ↦ (-u) ^ n • f u`. -/
+/-- *Derivatives of a Laplace transform.* If {lean}`F` is the one-sided Laplace transform of
+{lean}`f` near {lean}`s`, then the {lean}`n`-th derivative of {lean}`F` at {lean}`s` is the Laplace
+transform of $`u \mapsto (-u)^n \cdot f u`. -/
 theorem hasLaplace_neg_pow_smul_iteratedDeriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {F : ℂ → E} {s : ℂ} (hF : ∀ᶠ w in 𝓝 s, HasLaplace f w (F w)) (n : ℕ) :
     HasLaplace (fun u : ℝ ↦ (-(u : ℂ)) ^ n • f u) s (iteratedDeriv n F s) := by
@@ -642,16 +696,17 @@ theorem hasLaplace_neg_pow_smul_iteratedDeriv {E : Type*} [NormedAddCommGroup E]
     rw [iteratedDeriv_succ, hder.deriv]
     simpa only [pow_succ', mul_smul] using hz'
 
-/-- **The derivative of a Laplace transform.** If `F` is the one-sided Laplace transform of `f`
-near `s`, then `F'(s)` is the Laplace transform of `t ↦ -(t : ℂ) • f t` at `s`. -/
+/-- *The derivative of a Laplace transform.* If {lean}`F` is the one-sided Laplace transform of
+{lean}`f` near {lean}`s`, then $`F'(s)` is the Laplace transform of
+$`t \mapsto -(t : \mathbb{C}) \cdot f t` at {lean}`s`. -/
 theorem hasLaplace_neg_smul_deriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {F : ℂ → E} {s : ℂ} (hF : ∀ᶠ w in 𝓝 s, HasLaplace f w (F w)) :
     HasLaplace (fun t : ℝ ↦ -(t : ℂ) • f t) s (deriv F s) := by
   simpa only [pow_one, iteratedDeriv_one] using hasLaplace_neg_pow_smul_iteratedDeriv hF 1
 
-/-- **The derivative of a Laplace transform on a half-plane.** If `F` is the one-sided Laplace
-transform of `f` on the open half-plane `Re s > a`, then at every point of that half-plane `F'(s)`
-is the Laplace transform of `t ↦ -(t : ℂ) • f t`. -/
+/-- *The derivative of a Laplace transform on a half-plane.* If {lean}`F` is the one-sided Laplace
+transform of {lean}`f` on the open half-plane $`\operatorname{Re} s > a`, then at every point of
+that half-plane $`F'(s)` is the Laplace transform of $`t \mapsto -(t : \mathbb{C}) \cdot f t`. -/
 theorem hasLaplace_neg_smul_deriv_of_re_gt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {F : ℂ → E} {a : ℝ} (hF : ∀ s : ℂ, a < s.re → HasLaplace f s (F s)) {s : ℂ}
     (hs : a < s.re) :
@@ -660,10 +715,10 @@ theorem hasLaplace_neg_smul_deriv_of_re_gt {E : Type*} [NormedAddCommGroup E] [N
     (((isOpen_lt continuous_const Complex.continuous_re).eventually_mem hs).mono hF)
 
 open scoped Nat in
-/-- **Taylor coefficients of a Laplace transform.** If `F` is the one-sided Laplace transform of
-`f` near `s`, then `(-1) ^ n / n !` times the `n`-th derivative of `F` at `s`, the `n`-th Taylor
-coefficient of `F` at `s` up to the sign `(-1) ^ n`, is the Laplace transform of
-`u ↦ (u ^ n / n !) • f u`. -/
+/-- *Taylor coefficients of a Laplace transform.* If {lean}`F` is the one-sided Laplace transform of
+{lean}`f` near {lean}`s`, then {lean}`((-1) ^ n / n ! : ℂ)` times the {lean}`n`-th derivative of
+{lean}`F` at {lean}`s`, the {lean}`n`-th Taylor coefficient of {lean}`F` at {lean}`s` up to the sign
+$`(-1)^n`, is the Laplace transform of {lean}`fun u : ℝ ↦ ((u : ℂ) ^ n / n !) • f u`. -/
 theorem hasLaplace_pow_div_factorial_smul_iteratedDeriv {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℝ → E} {F : ℂ → E} {s : ℂ} (hF : ∀ᶠ w in 𝓝 s, HasLaplace f w (F w))
     (n : ℕ) :
@@ -675,10 +730,12 @@ theorem hasLaplace_pow_div_factorial_smul_iteratedDeriv {E : Type*} [NormedAddCo
     (hasLaplace_neg_pow_smul_iteratedDeriv hF n).const_smul ((-1) ^ n / n ! : ℂ)
 
 open scoped Nat in
-/-- **Real Taylor terms of a real Laplace transform.** Let `F` be the Laplace transform of a real
-function `f` near a real point `b`. For real `t`, the function
-`u ↦ (t * u) ^ n / n ! * (exp (-b * u) * f u)` is integrable on `(0, ∞)`, and its integral is the
-`n`-th term of the Taylor expansion of `F` about `b`, evaluated at `b - t`. -/
+/-- *Real Taylor terms of a real Laplace transform.* Let {lean}`F` be the Laplace transform of a
+real function {lean}`f` near a real point {lean}`b`. For real {lean}`t`, the function
+$`u \mapsto (t u)^n / n! \cdot (\exp(-b u) \cdot f(u))` is integrable on $`(0, \infty)`, and its
+integral is the {lean}`n`-th term of the Taylor expansion of {lean}`F` about {lean}`b`, evaluated at
+$`b - t`.
+-/
 theorem integrable_and_taylor_term_eq_integral {f : ℝ → ℝ} {F : ℂ → ℂ} {b : ℝ}
     (hF : ∀ᶠ w in 𝓝 (b : ℂ), HasLaplace (fun u ↦ (f u : ℂ)) w (F w)) (t : ℝ) (n : ℕ) :
     Integrable (fun u ↦ (t * u) ^ n / (n ! : ℝ) * (Real.exp (-b * u) * f u))
@@ -709,9 +766,10 @@ section LaplaceDeriv
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- **Finite-cutoff Laplace identity for a primitive.** If `g` is integrable on `[0, T]` (`0 ≤ T`)
-and `f(t) = f(0) + ∫₀ᵗ g(u) du` on `[0, T]`, then for every `s : ℂ`,
-`∫₀ᵀ exp (-s t) • g t dt = exp (-s T) • f T - f 0 + s • ∫₀ᵀ exp (-s t) • f t dt`. -/
+/-- *Finite-cutoff Laplace identity for a primitive.* If {lean}`g` is integrable on $`[0, T]`
+($`0 \le T`) and $`f(t) = f(0) + \int_0^t g(u)\,du` on $`[0, T]`, then for every $`s : \mathbb{C}`,
+$`\int_0^T \exp(-s t) \cdot g(t)\,dt = \exp(-s T) \cdot f(T) - f(0) + s \cdot \int_0^T \exp(-s t) \cdot f(t)\,dt`.
+-/
 theorem intervalIntegral_cexp_neg_mul_smul_of_eq_add_intervalIntegral {f g : ℝ → E} (s : ℂ) {T : ℝ}
     (hT : 0 ≤ T) (hg : IntervalIntegrable g volume 0 T)
     (hfg : ∀ t ∈ Icc 0 T, f t = f 0 + ∫ u in (0 : ℝ)..t, g u) :
@@ -754,11 +812,12 @@ theorem intervalIntegral_cexp_neg_mul_smul_of_eq_add_intervalIntegral {f g : ℝ
   rw [heq, smul_sub, sub_smul, one_smul, neg_smul]
   abel
 
-/-- **The Laplace transform of a derivative, primitive form.** If `f(t) = f(0) + ∫₀ᵗ g(u) du` for
-every `t ≥ 0`, `HasLaplace f s z`, and `t ↦ exp (-s * t) • g t` is integrable on `(0, ∞)`, then
-`HasLaplace g s (s • z - f 0)`. Neither a sign condition on `Re s` nor an exponential growth bound
-on `f` is assumed: `exp (-s * T) • f T → 0` follows from the two integrabilities (compare Lebl,
-*Notes on Diffy Qs*, version 6.11, §6.2.1, under exponential order). -/
+/-- *The Laplace transform of a derivative, primitive form.* If $`f(t) = f(0) + \int_0^t g(u)\,du`
+for every $`t \ge 0`, {lean}`HasLaplace f s z`, and {lean}`fun t : ℝ ↦ Complex.exp (-s * t) • g t`
+is integrable on $`(0, \infty)`, then {lean}`HasLaplace g s (s • z - f 0)`. Neither a sign condition
+on $`\operatorname{Re} s` nor an exponential growth bound on {lean}`f` is assumed:
+$`\exp(-s \cdot T) \cdot f(T) \to 0` follows from the two integrabilities (compare Lebl, _Notes on
+Diffy Qs_, version 6.11, §6.2.1, under exponential order). -/
 theorem hasLaplace_deriv_of_primitive {f g : ℝ → E} {s : ℂ} {z : E}
     (hfg : ∀ t ∈ Ici (0 : ℝ), f t = f 0 + ∫ u in (0 : ℝ)..t, g u)
     (hf : HasLaplace f s z)
@@ -792,10 +851,11 @@ theorem hasLaplace_deriv_of_primitive {f g : ℝ → E} {s : ℂ} {z : E}
   calc w - (s • z - f 0) = w - s • z + f 0 := by abel
     _ = 0 := hzero
 
-/-- **The Laplace transform of a derivative.** If `f` is continuous at `0` from the right, has
-derivative `f' t` at every `t > 0`, satisfies `HasLaplace f s z`, and `t ↦ exp (-s * t) • f' t`
-is integrable on `(0, ∞)`, then `HasLaplace f' s (s • z - f 0)` (compare Lebl, *Notes on Diffy Qs*,
-version 6.11, §6.2.1, under exponential order). -/
+/-- *The Laplace transform of a derivative.* If {lean}`f` is continuous at $`0` from the right, has
+derivative $`f'(t)` at every $`t > 0`, satisfies {lean}`HasLaplace f s z`, and
+{lean}`fun t : ℝ ↦ Complex.exp (-s * t) • f' t` is integrable on $`(0, \infty)`, then
+{lean}`HasLaplace f' s (s • z - f 0)` (compare Lebl, _Notes on Diffy Qs_, version 6.11, §6.2.1,
+under exponential order). -/
 theorem hasLaplace_deriv {f f' : ℝ → E} {s : ℂ} {z : E}
     (hf0 : ContinuousWithinAt f (Ici 0) 0)
     (hderiv : ∀ t ∈ Ioi (0 : ℝ), HasDerivAt f (f' t) t)

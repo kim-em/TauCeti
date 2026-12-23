@@ -8,16 +8,19 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 public import TauCeti.Analysis.Polynomial.HasseDerivBound
 public import TauCeti.LinearAlgebra.Matrix.ConfluentVandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard bounds for confluent Vandermonde minors
 
-For a Hasse jet of order `k` at a node `a i`, the Euclidean row norm depends only on
-`‖a i‖` and the selected monomial degrees. Keeping the separate binomial weights in
-`Matrix.norm_det_submatrix_confluentVandermonde_le` lets degrees below `k` contribute zero.
-For the full matrix this bounds the product of pairwise distances with multiplicities.
+For a Hasse jet of order $`k` at a node $`a_i`, the Euclidean row norm depends only on $`\|a i\|`
+and the selected monomial degrees. Keeping the separate binomial weights in
+{forward}`Matrix.norm_det_submatrix_confluentVandermonde_le` lets degrees below $`k` contribute
+zero. For the full matrix this bounds the product of pairwise distances with multiplicities.
 
-See M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, pp. 100–101,
+See M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, pp. 100–101,
 for confluent Vandermonde matrices and Hadamard's inequality.
 -/
 

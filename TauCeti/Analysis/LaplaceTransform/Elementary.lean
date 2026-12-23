@@ -9,36 +9,44 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import TauCeti.Analysis.LaplaceTransform.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary one-sided Laplace transforms
 
-This file evaluates the one-sided Laplace transform `TauCeti.HasLaplace` on elementary functions
-(constants, step functions, exponentials, powers, monomials, and exponentially damped monomials)
-and records non-convergence of exponential functions on `Re s ≤ Re c`.
+This file evaluates the one-sided Laplace transform {name}`TauCeti.HasLaplace` on elementary
+functions (constants, step functions, exponentials, powers, monomials, and exponentially damped
+monomials) and records non-convergence of exponential functions on
+$`\operatorname{Re} s \le \operatorname{Re} c`.
 
 ## Main results
 
-* `TauCeti.hasLaplace_const`, `TauCeti.hasLaplace_const_iff`, and `TauCeti.hasLaplace_one`:
-  constants have Laplace transform `s⁻¹ • v` (resp. `s⁻¹`) for `0 < s.re`, and
-  `hasLaplace_const_iff` characterizes `HasLaplace (fun _ ↦ a) s z` as
-  `(a = 0 ∨ 0 < s.re) ∧ z = s⁻¹ • a`.
-* `TauCeti.hasLaplace_indicator_Ici_one`: the Heaviside step function on `[a, ∞)` (`0 ≤ a`) has
-  Laplace transform `exp (-s * a) / s` for `0 < s.re`.
-* `TauCeti.hasLaplace_cexp_mul`, `TauCeti.hasLaplace_cexp_mul_iff`,
-  `TauCeti.hasLaplace_cexp_mul_smul_const_iff`, and
-  `TauCeti.not_hasLaplace_cexp_mul_smul_const_of_re_le`:
-  `t ↦ exp (w * t)` has Laplace transform `(s - w)⁻¹` if and only if `w.re < s.re`, and
-  `t ↦ exp (w * t) • a` has Laplace transform `z` if and only if
-  `(a = 0 ∨ w.re < s.re) ∧ z = (s - w)⁻¹ • a`.
-* `TauCeti.hasLaplace_cpow_sub_one`: for `0 < w.re` and `0 < s.re`, the power `t ^ (w - 1)` has
-  Laplace transform `Γ(w) * s ^ (-w)`.
-* `TauCeti.hasLaplace_pow`, `TauCeti.hasLaplace_cexp_mul_pow`, and `TauCeti.hasLaplace_exp_mul_pow`:
-  monomials and damped monomials have Laplace transform `k! / (s - w) ^ (k + 1)`.
+* {forward}`TauCeti.hasLaplace_const`, {forward}`TauCeti.hasLaplace_const_iff`, and
+  {forward}`TauCeti.hasLaplace_one`: constants have Laplace transform $`s^{-1} \cdot v` (resp.
+  $`s^{-1}`) for $`0 < \operatorname{Re}(s)`, and
+  {forward (full := TauCeti.hasLaplace_const_iff)}`hasLaplace_const_iff` characterizes
+  {forward_lean (ns := TauCeti)}`HasLaplace (fun _ : ℝ ↦ (a : ℂ)) (s : ℂ) (z : ℂ)` as
+  $`(a = 0 \lor 0 < \operatorname{Re}(s)) \land z = s^{-1} \cdot a`.
+* {forward}`TauCeti.hasLaplace_indicator_Ici_one`: the Heaviside step function on $`[a, \infty)`
+  ($`0 \le a`) has Laplace transform $`\exp (-s \cdot a) / s` for $`0 < \operatorname{Re}(s)`.
+* {forward}`TauCeti.hasLaplace_cexp_mul`, {forward}`TauCeti.hasLaplace_cexp_mul_iff`,
+  {forward}`TauCeti.hasLaplace_cexp_mul_smul_const_iff`, and
+  {forward}`TauCeti.not_hasLaplace_cexp_mul_smul_const_of_re_le`: $`t \mapsto \exp (w \cdot t)` has
+  Laplace transform $`(s - w)^{-1}` if and only if $`\operatorname{Re}(w) < \operatorname{Re}(s)`,
+  and $`t \mapsto \exp (w \cdot t) \cdot a` has Laplace transform $`z` if and only if
+  $`(a = 0 \lor \operatorname{Re}(w) < \operatorname{Re}(s)) \land z = (s - w)^{-1} \cdot a`.
+* {forward}`TauCeti.hasLaplace_cpow_sub_one`: for $`0 < \operatorname{Re}(w)` and
+  $`0 < \operatorname{Re}(s)`, the power $`t^{w - 1}` has Laplace transform
+  $`\Gamma(w) \cdot s^{-w}`.
+* {forward}`TauCeti.hasLaplace_pow`, {forward}`TauCeti.hasLaplace_cexp_mul_pow`, and
+  {forward}`TauCeti.hasLaplace_exp_mul_pow`: monomials and damped monomials have Laplace transform
+  $`k! / (s - w)^{k + 1}`.
 
 ## References
 
-* Jiří Lebl, *Notes on Diffy Qs: Differential Equations for Engineers*, version 6.11 (2026),
+* Jiří Lebl, _Notes on Diffy Qs: Differential Equations for Engineers_, version 6.11 (2026),
   Table 6.2, for elementary Laplace transforms.
 -/
 
@@ -48,8 +56,8 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- For `0 < s.re`, the constant function `v` in a complex Banach space has Laplace transform
-`s⁻¹ • v`. -/
+/-- For {lean}`0 < s.re`, the constant function {lean}`v` in a complex Banach space has Laplace
+transform $`s^{-1} \cdot v`. -/
 theorem hasLaplace_const {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     (v : E) {s : ℂ} (hs : 0 < s.re) :
     HasLaplace (fun _ : ℝ ↦ v) s (s⁻¹ • v) := by
@@ -58,18 +66,19 @@ theorem hasLaplace_const {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] 
   rw [integral_smul_const, integral_exp_mul_complex_Ioi hsneg 0, Complex.ofReal_zero, mul_zero,
     Complex.exp_zero, neg_div_neg_eq, one_div]
 
-/-- For `0 < s.re`, the constant function `1 : ℝ → ℂ` has Laplace transform `s⁻¹ = 1 / s`. -/
+/-- For {lean}`0 < s.re`, the constant function $`1 : \mathbb{R} \to \mathbb{C}` has Laplace
+transform $`s^{-1} = 1 / s`. -/
 theorem hasLaplace_one {s : ℂ} (hs : 0 < s.re) :
     HasLaplace (fun _ : ℝ ↦ (1 : ℂ)) s s⁻¹ := by
   simpa using hasLaplace_const (1 : ℂ) hs
 
-/-- For `0 ≤ a` and `0 < s.re`, the indicator of `[a, ∞)` has Laplace transform
-`exp (-s * a) / s`. -/
+/-- For $`0 \le a` and {lean}`0 < s.re`, the indicator of $`[a, \infty)` has Laplace transform
+$`\exp (-s \cdot a) / s`. -/
 theorem hasLaplace_indicator_Ici_one {a : ℝ} (ha : 0 ≤ a) {s : ℂ} (hs : 0 < s.re) :
     HasLaplace ((Ici a).indicator fun _ ↦ (1 : ℂ)) s (Complex.exp (-s * a) / s) := by
   simpa [div_eq_mul_inv] using (hasLaplace_one hs).indicator_Ici_comp_sub_right ha
 
-/-- For `w.re < s.re`, `t ↦ exp (w * t)` has Laplace transform `(s - w)⁻¹`. -/
+/-- For {lean}`w.re < s.re`, $`t \mapsto \exp (w \cdot t)` has Laplace transform $`(s - w)^{-1}`. -/
 theorem hasLaplace_cexp_mul {w s : ℂ} (hws : w.re < s.re) :
     HasLaplace (fun t : ℝ ↦ Complex.exp (w * t)) s (s - w)⁻¹ := by
   have hs : 0 < (s - w).re := by
@@ -77,8 +86,8 @@ theorem hasLaplace_cexp_mul {w s : ℂ} (hws : w.re < s.re) :
     linarith
   simpa using (hasLaplace_one hs).cexp_mul_smul
 
-/-- For `s.re ≤ c.re` and any nonzero vector `a`, `t ↦ exp (c * t) • a` has no convergent
-one-sided Laplace transform at `s`. -/
+/-- For {lean}`s.re ≤ c.re` and any nonzero vector {lean}`a`, $`t \mapsto \exp (c \cdot t) \cdot a`
+has no convergent one-sided Laplace transform at {lean}`s`. -/
 theorem not_hasLaplace_cexp_mul_smul_const_of_re_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MulAction ℂ E] [NormSMulClass ℂ E] {a : E} (ha : a ≠ 0) {c s : ℂ}
     (hs : s.re ≤ c.re) (z : E) :
@@ -93,7 +102,7 @@ theorem not_hasLaplace_cexp_mul_smul_const_of_re_le {E : Type*} [NormedAddCommGr
   have hlt : c.re - s.re < 0 := integrableOn_exp_mul_Ioi_iff.mp hnorm
   linarith
 
-/-- Exact characterization of the Laplace transform of a constant function on `(0, ∞)`. -/
+/-- Exact characterization of the Laplace transform of a constant function on $`(0, \infty)`. -/
 @[simp]
 theorem hasLaplace_const_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] {a : E} {s : ℂ} {z : E} :
@@ -109,8 +118,8 @@ theorem hasLaplace_const_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ
         (by simpa using not_lt.mp hle) z (by simpa using h)
     exact ⟨hs, h.unique (hasLaplace_const a hs)⟩
 
-/-- Exact characterization of the Laplace transform of `t ↦ exp (c * t) • a` in a complex Banach
-space. -/
+/-- Exact characterization of the Laplace transform of $`t \mapsto \exp (c \cdot t) \cdot a` in a
+complex Banach space. -/
 @[simp]
 theorem hasLaplace_cexp_mul_smul_const_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] {a : E} {c s : ℂ} {z : E} :
@@ -118,15 +127,16 @@ theorem hasLaplace_cexp_mul_smul_const_iff {E : Type*} [NormedAddCommGroup E] [N
       (a = 0 ∨ c.re < s.re) ∧ z = (s - c)⁻¹ • a := by
   rw [hasLaplace_cexp_mul_smul_iff, hasLaplace_const_iff, Complex.sub_re, sub_pos]
 
-/-- Exact characterization of the Laplace transform of `t ↦ exp (c * t)` on `(0, ∞)`. -/
+/-- Exact characterization of the Laplace transform of $`t \mapsto \exp (c \cdot t)` on
+$`(0, \infty)`. -/
 @[simp]
 theorem hasLaplace_cexp_mul_iff {c s z : ℂ} :
     HasLaplace (fun t : ℝ ↦ Complex.exp (c * t)) s z ↔ c.re < s.re ∧ z = (s - c)⁻¹ := by
   simpa only [smul_eq_mul, mul_one, one_ne_zero, false_or] using
     hasLaplace_cexp_mul_smul_const_iff (a := (1 : ℂ)) (c := c) (s := s) (z := z)
 
-/-- For `0 < w.re` and `0 < s.re`, the power `t ↦ (t : ℂ) ^ (w - 1)` has Laplace transform
-`Γ(w) * s ^ (-w)`. -/
+/-- For {lean}`0 < w.re` and {lean}`0 < s.re`, the power $`t \mapsto (t : \mathbb{C})^{w - 1}` has
+Laplace transform $`\Gamma(w) \cdot s^{-w}`. -/
 theorem hasLaplace_cpow_sub_one {w s : ℂ} (hw : 0 < w.re) (hs : 0 < s.re) :
     HasLaplace (fun t : ℝ ↦ (t : ℂ) ^ (w - 1)) s (Complex.Gamma w * s ^ (-w)) := by
   have hfun : (fun t : ℝ ↦ Complex.exp (-s * t) • (t : ℂ) ^ (w - 1)) =
@@ -137,7 +147,8 @@ theorem hasLaplace_cpow_sub_one {w s : ℂ} (hw : 0 < w.re) (hs : 0 < s.re) :
   · exact Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi hw hs
   · exact Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos hw hs
 
-/-- For `0 < s.re` and `k : ℕ`, `t ↦ (t : ℂ) ^ k` has Laplace transform `k! / s ^ (k + 1)`. -/
+/-- For {lean}`0 < s.re` and $`k : \mathbb{N}`, $`t \mapsto (t : \mathbb{C})^k` has Laplace
+transform $`k! / s^{k + 1}`. -/
 theorem hasLaplace_pow (k : ℕ) {s : ℂ} (hs : 0 < s.re) :
     HasLaplace (fun t : ℝ ↦ (t : ℂ) ^ k) s ((k.factorial : ℂ) / s ^ (k + 1)) := by
   have hk : 0 < (((k + 1 : ℕ) : ℂ)).re := by rw [Complex.natCast_re]; positivity
@@ -145,8 +156,9 @@ theorem hasLaplace_pow (k : ℕ) {s : ℂ} (hs : 0 < s.re) :
   rw [Complex.cpow_neg, Complex.cpow_natCast] at h
   simpa [Complex.Gamma_nat_eq_factorial, div_eq_mul_inv] using h
 
-/-- For `w.re < s.re` and `k : ℕ`, `t ↦ exp (w * t) * (t : ℂ) ^ k` has Laplace transform
-`k! / (s - w) ^ (k + 1)`. -/
+/-- For {lean}`w.re < s.re` and $`k : \mathbb{N}`,
+$`t \mapsto \exp (w \cdot t) \cdot (t : \mathbb{C})^k` has Laplace transform
+$`k! / (s - w)^{k + 1}`. -/
 theorem hasLaplace_cexp_mul_pow (k : ℕ) {w s : ℂ} (hws : w.re < s.re) :
     HasLaplace (fun t : ℝ ↦ Complex.exp (w * t) * (t : ℂ) ^ k) s
       ((k.factorial : ℂ) / (s - w) ^ (k + 1)) := by
@@ -155,8 +167,9 @@ theorem hasLaplace_cexp_mul_pow (k : ℕ) {w s : ℂ} (hws : w.re < s.re) :
     linarith
   simpa only [smul_eq_mul] using (hasLaplace_pow k hs).cexp_mul_smul
 
-/-- For `a < s.re` and `k : ℕ`, the real damped monomial `t ↦ exp (a * t) * t ^ k` (cast to `ℂ`)
-has Laplace transform `k! / (s - a) ^ (k + 1)`. -/
+/-- For {lean}`a < s.re` and $`k : \mathbb{N}`, the real damped monomial
+$`t \mapsto \exp (a \cdot t) \cdot t^k` (cast to $`\mathbb{C}`) has Laplace transform
+$`k! / (s - a)^{k + 1}`. -/
 theorem hasLaplace_exp_mul_pow (k : ℕ) {a : ℝ} {s : ℂ} (has : a < s.re) :
     HasLaplace (fun t : ℝ ↦ ((Real.exp (a * t) * t ^ k : ℝ) : ℂ)) s
       ((k.factorial : ℂ) / (s - a) ^ (k + 1)) := by

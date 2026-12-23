@@ -9,28 +9,31 @@ public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Polar
 public import TauCeti.Topology.Algebra.Star.Unitary
 import TauCeti.Algebra.Algebra.Spectrum
 import TauCeti.Analysis.CStarAlgebra.Unitary.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable component group of a finite-dimensional C⋆-algebra is trivial
 
 An element of a finite-dimensional algebra over a field has finite spectrum
-(`spectrum.finite_of_finiteDimensional`), and a unitary with finite spectrum is joined to `1` by
-a path of unitaries (`Unitary.joined_one_of_finite_spectrum`). In a finite-dimensional C⋆-algebra
-every unitary therefore lies in the identity component of the unitary group.
+({name}`spectrum.finite_of_finiteDimensional`), and a unitary with finite spectrum is joined to $`1`
+by a path of unitaries ({name}`Unitary.joined_one_of_finite_spectrum`). In a finite-dimensional
+C⋆-algebra every unitary therefore lies in the identity component of the unitary group.
 
 Applied to the finite-dimensional C⋆-algebras of matrices over a finite-dimensional C⋆-algebra
-`A`, and with the polar decomposition of invertible matrices, every class of the stable component
-group `π₀ GL_∞(A)` is trivial: `K₁(A) = 0` for finite-dimensional `A`
-(`TauCeti.StableComponentGroup.subsingleton_of_finiteDimensional`).
+$`A`, and with the polar decomposition of invertible matrices, every class of the stable component
+group $`\pi_0 \operatorname{GL}_{\infty}(A)` is trivial: $`K_1(A) = 0` for finite-dimensional $`A`
+({forward}`TauCeti.StableComponentGroup.subsingleton_of_finiteDimensional`).
 
 ## Main statements
 
-* `TauCeti.StableComponentGroup.subsingleton_of_finiteDimensional`: the stable component group of
-  a finite-dimensional C⋆-algebra is trivial.
+* {forward}`TauCeti.StableComponentGroup.subsingleton_of_finiteDimensional`: the stable component
+  group of a finite-dimensional C⋆-algebra is trivial.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §8.1.
 -/
 
@@ -40,7 +43,7 @@ namespace TauCeti.StableComponentGroup
 
 variable {A : Type*} [CStarAlgebra A]
 
-/-- **`K₁` of a finite-dimensional C⋆-algebra vanishes**: its stable component group is
+/-- *$`K_1` of a finite-dimensional C⋆-algebra vanishes*: its stable component group is
 trivial. -/
 instance subsingleton_of_finiteDimensional [FiniteDimensional ℂ A] :
     Subsingleton (StableComponentGroup A) := by

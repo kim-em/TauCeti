@@ -8,12 +8,15 @@ module
 public import TauCeti.Analysis.Fourier.Inversion
 import Mathlib.Analysis.SpecialFunctions.Exp
 
+set_option doc.verso true
+
 /-!
 # Finite bilateral Laplace inversion
 
-Symmetric vertical truncations reduce to symmetric Fourier truncations of the damped input.
-The normalization is the one used in Montgomery–Vaughan, *Multiplicative Number Theory I*, §5.1;
-the reduction follows Sneiderman's `PrimeNumberTheoremAnd/LaplaceInversion.lean`.
+Symmetric vertical truncations reduce to symmetric Fourier truncations of the damped input. The
+normalization is the one used in Montgomery–Vaughan, _Multiplicative Number Theory I_, §5.1; the
+reduction follows Sneiderman's
+[PrimeNumberTheoremAnd/LaplaceInversion.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/LaplaceInversion.lean).
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- Finite symmetric bilateral Laplace inversion is Fourier inversion of the exponentially
-damped input, with frequency scaled by `2π`. No integrability assumption is needed. -/
+damped input, with frequency scaled by $`2\pi`. No integrability assumption is needed. -/
 theorem intervalIntegral_bilateralLaplace_eq_fourier (g : ℝ → E) (c x T : ℝ) :
     (1 / (2 * π)) • ∫ y in -T..T, Complex.exp ((c + y * I) * x) •
       (∫ u : ℝ, Complex.exp (-(c + y * I) * u) • g u) =

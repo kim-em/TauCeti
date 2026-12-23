@@ -8,24 +8,28 @@ module
 public import TauCeti.Analysis.LocallyConvex.LatticeGauge.Basic
 public import TauCeti.Analysis.Normed.Group.Rounding
 
+set_option doc.verso true
+
 /-!
 # Discrete and scalar lattice gauges
 
-For a scalar `π` with `0 < ‖π‖ < 1`, the normalised discrete gauge of a lattice `s` is
-`inf {‖π‖ ^ n | x ∈ π ^ n • s, n ∈ ℤ}`. On every balanced absorbent set it satisfies
+For a scalar $`\pi` with $`0 < \|\pi\| < 1`, the normalised discrete gauge of a lattice $`s` is
+$`\inf \{\|\pi\|^n \mid x \in \pi^n \cdot s,\ n \in \mathbb{Z}\}`. On every balanced absorbent set
+it satisfies
 
-`latticeGauge K s x ≤ discreteLatticeGauge s π x ≤ ‖π‖⁻¹ * latticeGauge K s x`.
+$`\operatorname{latticeGauge}(K, s, x) \le \operatorname{discreteLatticeGauge}(s, \pi, x) \le \|\pi\|^{-1} \cdot \operatorname{latticeGauge}(K, s, x)`.
 
-These are multiplicative-constant bounds, not merely an identification of topologies. They
-apply to algebra lattices and module lattices alike, without discreteness of the scalar norm
-or completeness. When `s` is a subring `A₀` of a `K`-algebra and `π` is a unit, this is
-`TauCeti.Huber.tateGauge` at base `‖π‖⁻¹` with pseudo-uniformiser the image of `π` (see
-`TauCeti.Huber.tateGauge_eq_discreteLatticeGauge` in
-`TauCeti.RingTheory.Huber.TateGauge.Lattice`).
+These are multiplicative-constant bounds, not merely an identification of topologies. They apply to
+algebra lattices and module lattices alike, without discreteness of the scalar norm or completeness.
+When $`s` is a subring $`A_0` of a $`K`-algebra and $`\pi` is a unit, this is
+{name (scope := "TauCeti.RingTheory.Huber.TateGauge.Basic")}`TauCeti.Huber.tateGauge` at base
+$`\|\pi\|^{-1}` with pseudo-uniformiser the image of $`\pi` (see
+{name (scope := "TauCeti.RingTheory.Huber.TateGauge.Lattice")}`TauCeti.Huber.tateGauge_eq_discreteLatticeGauge`
+in {module -checked}`TauCeti.RingTheory.Huber.TateGauge.Lattice`).
 
 ## References
 
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -40,9 +44,9 @@ section NormedField
 variable {K M : Type*} [NormedField K] [AddCommGroup M] [Module K M]
   {s : Set M} {π : K} {x : M}
 
-/-- The normalised discrete lattice gauge, taking its infimum only over powers of `π`.
-Its value is zero if no power absorbs `x`; absorbency excludes this empty-infimum case
-when `0 < ‖π‖ < 1`. -/
+/-- The normalised discrete lattice gauge, taking its infimum only over powers of {lean}`π`.
+Its value is zero if no power absorbs {lean}`x`; absorbency excludes this empty-infimum case
+when $`0 < \|\pi\| < 1`. -/
 noncomputable def discreteLatticeGauge (s : Set M) (π : K) (x : M) : ℝ :=
   sInf ((fun n : ℤ ↦ ‖π‖ ^ n) '' {n | x ∈ (π ^ n) • s})
 
@@ -64,7 +68,8 @@ theorem discreteLatticeGauge_le_zpow {n : ℤ} (hx : x ∈ (π ^ n) • s) :
     discreteLatticeGauge s π x ≤ ‖π‖ ^ n :=
   csInf_le (bddBelow_discreteLatticeGauge_radii s π x) ⟨n, hx, rfl⟩
 
-/-- Round a scalar witness upwards to a power of `π`, losing less than the factor `‖π‖⁻¹`. -/
+/-- Round a scalar witness upwards to a power of {lean}`π`, losing less than the factor
+{lean}`‖π‖⁻¹`. -/
 theorem exists_mem_zpow_smul_of_mem_smul (hb : Balanced K s) (hπ₀ : 0 < ‖π‖)
     (hπ₁ : ‖π‖ < 1) {c : K} (hc : c ≠ 0) (hx : x ∈ c • s) :
     ∃ n : ℤ, x ∈ (π ^ n) • s ∧ ‖c‖ ≤ ‖π‖ ^ n ∧ ‖π‖ ^ n < ‖π‖⁻¹ * ‖c‖ := by
@@ -75,7 +80,7 @@ theorem exists_mem_zpow_smul_of_mem_smul (hb : Balanced K s) (hπ₀ : 0 < ‖π
   rw [hn] at hlt
   exact (lt_inv_mul_iff₀ hπ₀).2 hlt
 
-/-- Multiplication by `π ^ k` scales the discrete gauge exactly by `‖π‖ ^ k`. -/
+/-- Multiplication by $`\pi^k` scales the discrete gauge exactly by $`\|\pi\|^k`. -/
 theorem discreteLatticeGauge_zpow_smul (hπ : π ≠ 0) (k : ℤ) (x : M) :
     discreteLatticeGauge s π ((π ^ k) • x) = ‖π‖ ^ k * discreteLatticeGauge s π x := by
   have hmem (n : ℤ) : (π ^ k) • x ∈ (π ^ n) • s ↔ x ∈ (π ^ (n - k)) • s := by
@@ -135,7 +140,7 @@ theorem latticeGauge_le_discreteLatticeGauge (hs : Absorbent K s)
   rintro _ ⟨n, hn, rfl⟩
   simpa using latticeGauge_le_norm (zpow_ne_zero n (norm_pos_iff.1 hπ₀)) hn
 
-/-- Rounding a scalar witness costs at most the factor `‖π‖⁻¹`, even when the scalar value
+/-- Rounding a scalar witness costs at most the factor {lean}`‖π‖⁻¹`, even when the scalar value
 group is not discrete and neither infimum is attained. -/
 theorem discreteLatticeGauge_le_inv_mul_latticeGauge (hb : Balanced K s) (hs : Absorbent K s)
     (hπ₀ : 0 < ‖π‖) (hπ₁ : ‖π‖ < 1) (x : M) :

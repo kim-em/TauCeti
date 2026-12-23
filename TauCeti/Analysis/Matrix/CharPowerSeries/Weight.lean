@@ -7,56 +7,64 @@ module
 
 public import TauCeti.Analysis.Matrix.CharPowerSeries.Basic
 import TauCeti.Algebra.Order.BigOperators.Antitone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm coefficients from weighted entry bounds
 
-Let `A` be a matrix over an ultrametric seminormed commutative ring, indexed by a type `ι`, and
-let `det (1 - T A) = ∑ cₙ Tⁿ` be its principal-minor series. If the principal minors are bounded
-by products `∏ i ∈ s, r i`, then `‖cₙ‖` is at most the largest such product over `n` indices.
-When `ι` is enumerated by `e : ℕ ≃ ι` so that `r ∘ e` is antitone, this largest product is the
-product over the first `n` indices of the enumeration:
+Let $`A` be a matrix over an ultrametric seminormed commutative ring, indexed by a type $`\iota`,
+and let $`\det(1 - T A) = \sum c_n T^n` be its principal-minor series. If the principal minors are
+bounded by products $`\prod_{i \in s} r(i)`, then $`\|c_n\|` is at most the largest such product
+over $`n` indices. When $`\iota` is enumerated by $`e : \mathbb{N} \simeq \iota` so that
+$`r \circ e` is antitone, this largest product is the product over the first $`n` indices of the
+enumeration:
 
-`‖cₙ‖ ≤ ∏ k < n, r (e k)` (`Matrix.norm_charCoeff_le_prod_range_of_antitone`).
+$`\|c_n\| \le \prod_{k < n} r(e(k))` ({forward}`Matrix.norm_charCoeff_le_prod_range_of_antitone`).
 
-For `σ ≤ 1` this has a form in terms of weights. For `0 ≤ σ`, a row bound
-`‖A i j‖ ≤ σ ^ w i` with `w ∘ e` monotone gives `‖cₙ‖ ≤ σ ^ (∑ k < n, w (e k))`
-(`Matrix.norm_charCoeff_le_pow_sum_range`). For `0 < σ`, a two-sided bound
-`‖A i j‖ ≤ σ ^ (w i - w' j)` with `k ↦ w (e k) - w' (e k)` monotone gives the same bound with
-the integer weight differences (`Matrix.norm_charCoeff_le_zpow_sum_range`). The differences
-may be negative; monotonicity in a block enumeration is what identifies the minimal sum over
-`n` indices.
+For $`\sigma \le 1` this has a form in terms of weights. For $`0 \le \sigma`, a row bound
+$`\|A i j\| \le \sigma^w i` with $`w \circ e` monotone gives
+$`\|c_n\| \le \sigma^{\sum_{k < n} w(e(k))}` ({forward}`Matrix.norm_charCoeff_le_pow_sum_range`).
+For $`0 < \sigma`, a two-sided bound $`\|A i j\| \le \sigma^{w i - w' j}` with
+$`k \mapsto w(e(k)) - w'(e(k))` monotone gives the same bound with the integer weight differences
+({forward}`Matrix.norm_charCoeff_le_zpow_sum_range`). The differences may be negative; monotonicity
+in a block enumeration is what identifies the minimal sum over $`n` indices.
 
-Two weightings are computed explicitly. On `ℕ`, the weight `w i = i` gives
-`‖cₙ‖ ≤ σ ^ (n choose 2)`, that is, the exponent `n (n - 1) / 2`
-(`Matrix.norm_charCoeff_le_pow_choose_two`). This is sharp: for `diag (pⁱ)` over `ℚ_p`, with
-`σ = p⁻¹`, the coefficient `cₙ` has valuation exactly `n (n - 1) / 2` by the dominant-minor
-criterion `Matrix.norm_charCoeff_eq_prod_of_norm_principalMinor_eq_one`. On `J × ℕ` with `J`
-finite and nonempty, the weight `w (j, k) = k` gives the exponent `∑ i < n, ⌊i / #J⌋`, since
-the enumeration of `J × ℕ` by blocks `J × {k}` has nondecreasing weights
-(`Matrix.norm_charCoeff_le_pow_sum_range_div`).
-For empty `J` the matrix is empty, its series is `1`, and the stated bound is `‖cₙ‖ ≤ 1`.
+Two weightings are computed explicitly. On $`\mathbb{N}`, the weight $`w(i) = i` gives
+$`\|c_n\| \le \sigma^{\binom{n}{2}}`, that is, the exponent $`n(n - 1) / 2`
+({forward}`Matrix.norm_charCoeff_le_pow_choose_two`). This is sharp: for $`\operatorname{diag}(p^i)`
+over $`\mathbb{Q}_p`, with $`\sigma = p^{-1}`, the coefficient $`c_n` has valuation exactly
+$`n(n - 1) / 2` by the dominant-minor criterion
+{name (scope := "TauCeti.Analysis.Matrix.CharPowerSeries.DominantMinor")}`Matrix.norm_charCoeff_eq_prod_of_norm_principalMinor_eq_one`.
+On $`J \times \mathbb{N}` with $`J` finite and nonempty, the weight $`w(j, k) = k` gives the
+exponent $`\sum_{i < n} \lfloor i / \#J \rfloor`, since the enumeration of $`J \times \mathbb{N}` by
+blocks $`J \times \{k\}` has nondecreasing weights
+({forward}`Matrix.norm_charCoeff_le_pow_sum_range_div`). For empty $`J` the matrix is empty, its
+series is $`1`, and the stated bound is $`\|c_n\| \le 1`.
 
 For row bounds the first estimate is the case of
-`Matrix.norm_charCoeff_le_prod_decreasingRearrangement` in which an enumeration already lists
-`r` in decreasing order; the enumeration form also covers two-sided bounds, which have no row
-majorant, and needs no hypothesis `BddAbove (Set.range r)`, since an antitone `r ∘ e` is bounded
-by `r (e 0)`.
+{name (scope := "TauCeti.Analysis.Matrix.CharPowerSeries.Rearrangement")}`Matrix.norm_charCoeff_le_prod_decreasingRearrangement`
+in which an enumeration already lists $`r` in decreasing order; the enumeration form also covers
+two-sided bounds, which have no row majorant, and needs no hypothesis
+$`\operatorname{BddAbove}(\operatorname{range}(r))`, since an antitone $`r \circ e` is bounded by
+$`r(e(0))`.
 
 ## Main results
 
-* `Matrix.norm_charCoeff_le_prod_range_of_antitone`: product majorants decreasing along an
-  enumeration bound `cₙ` by the product over the first `n` indices.
-* `Matrix.norm_charCoeff_le_pow_sum_range`, `Matrix.norm_charCoeff_le_zpow_sum_range`: the
-  one-sided and two-sided weighted forms.
-* `Matrix.norm_charCoeff_le_pow_choose_two`, `Matrix.norm_charCoeff_le_pow_sum_range_div`: the
-  weights `i` on `ℕ` and `k` on `J × ℕ`.
+* {forward}`Matrix.norm_charCoeff_le_prod_range_of_antitone`: product majorants decreasing along an
+  enumeration bound $`c_n` by the product over the first $`n` indices.
+* {forward}`Matrix.norm_charCoeff_le_pow_sum_range`,
+  {forward}`Matrix.norm_charCoeff_le_zpow_sum_range`: the one-sided and two-sided weighted forms.
+* {forward}`Matrix.norm_charCoeff_le_pow_choose_two`,
+  {forward}`Matrix.norm_charCoeff_le_pow_sum_range_div`: the weights $`i` on $`\mathbb{N}` and $`k`
+  on $`J \times \mathbb{N}`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §5.
-* K. S. Kedlaya, *A little p-adic numerical analysis*, MIT 18.787 notes (2007), §3.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §5.
+* K. S. Kedlaya, _A little p-adic numerical analysis_, MIT 18.787 notes (2007), §3.
 -/
 
 public section
@@ -71,10 +79,10 @@ section ProductMajorants
 
 variable [SeminormedCommRing R] [IsUltrametricDist R]
 
-/-- **Product majorants along an enumeration.** If the principal minors of `A` are bounded by
-products `∏ i ∈ s, r i`, and `r` is antitone along an enumeration `e : ℕ ≃ ι`, then the `n`-th
-principal-minor coefficient is bounded by the product of `r` over the first `n` indices
-`e 0, …, e (n - 1)`. -/
+/-- *Product majorants along an enumeration.* If the principal minors of {lean}`A` are bounded by
+products $`\prod_{i \in s} r(i)`, and {lean}`r` is antitone along an enumeration
+$`e : \mathbb{N} \simeq \iota`, then the {lean}`n`-th principal-minor coefficient is bounded by the
+product of {lean}`r` over the first {lean}`n` indices $`e 0, \ldots, e (n - 1)`. -/
 theorem norm_charCoeff_le_prod_range_of_antitone {A : Matrix ι ι R} {r : ι → ℝ}
     (hA : ∀ s : Finset ι, ‖A.principalMinor s‖ ≤ ∏ i ∈ s, r i) (e : ℕ ≃ ι)
     (he : Antitone (r ∘ e)) (n : ℕ) :
@@ -92,9 +100,10 @@ section Ultra
 
 variable [SeminormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
 
-/-- **Weighted row bounds.** For `0 ≤ σ ≤ 1`, if `‖A i j‖ ≤ σ ^ w i` and the weights are
-nondecreasing along an enumeration `e : ℕ ≃ ι`, then `‖A.charCoeff n‖ ≤ σ ^ ∑ k < n, w (e k)`.
-No growth of the weights is needed for this bound. -/
+/-- *Weighted row bounds.* For $`0 \le \sigma \le 1`, if $`\|A i j\| \le \sigma^w i` and the weights
+are nondecreasing along an enumeration $`e : \mathbb{N} \simeq \iota`, then
+{lean}`‖A.charCoeff n‖ ≤ σ ^ ∑ k < n, w (e k)`. No growth of the weights is needed for this bound.
+-/
 theorem norm_charCoeff_le_pow_sum_range {A : Matrix ι ι R} {σ : ℝ} (hσ₀ : 0 ≤ σ)
     (hσ₁ : σ ≤ 1) {w : ι → ℕ} (hA : ∀ i j, ‖A i j‖ ≤ σ ^ w i) (e : ℕ ≃ ι)
     (he : Monotone (w ∘ e)) (n : ℕ) :
@@ -103,10 +112,11 @@ theorem norm_charCoeff_le_pow_sum_range {A : Matrix ι ι R} {σ : ℝ} (hσ₀ 
   exact norm_charCoeff_le_prod_range_of_antitone (norm_principalMinor_le hA) e
     (fun _ _ hab ↦ pow_le_pow_of_le_one hσ₀ hσ₁ (he hab)) n
 
-/-- **Two-sided weighted bounds.** For `0 < σ ≤ 1`, if `‖A i j‖ ≤ σ ^ (w i - w' j)` and the
-diagonal differences `w (e k) - w' (e k)` are nondecreasing along an enumeration `e : ℕ ≃ ι`,
-then the `n`-th coefficient is bounded by `σ` to the sum of the first `n` differences. The
-differences may be negative, and the matrix need not have a row majorant. -/
+/-- *Two-sided weighted bounds.* For $`0 < \sigma \le 1`, if $`\|A i j\| \le \sigma^{w i - w' j}`
+and the diagonal differences {lean}`fun k ↦ w (e k) - w' (e k)` are nondecreasing along an
+enumeration $`e : \mathbb{N} \simeq \iota`, then the {lean}`n`-th coefficient is bounded by
+{lean}`σ` to the sum of the first {lean}`n` differences. The differences may be negative, and the
+matrix need not have a row majorant. -/
 theorem norm_charCoeff_le_zpow_sum_range {A : Matrix ι ι R} {σ : ℝ} (hσ₀ : 0 < σ)
     (hσ₁ : σ ≤ 1) {w w' : ι → ℤ} (hA : ∀ i j, ‖A i j‖ ≤ σ ^ (w i - w' j)) (e : ℕ ≃ ι)
     (he : Monotone fun k ↦ w (e k) - w' (e k)) (n : ℕ) :
@@ -117,19 +127,19 @@ theorem norm_charCoeff_le_zpow_sum_range {A : Matrix ι ι R} {σ : ℝ} (hσ₀
   rw [prod_zpow_eq_zpow_sum_of_isUnit s hσ₀.ne'.isUnit]
   exact norm_principalMinor_le_zpow hσ₀ hA s
 
-/-- **The weight `i` on `ℕ`.** For `0 ≤ σ ≤ 1`, if `‖A i j‖ ≤ σ ^ i`, then
-`‖A.charCoeff n‖ ≤ σ ^ (n choose 2)`, where `n choose 2 = n (n - 1) / 2`. -/
+/-- *The weight $`i` on $`\mathbb{N}`.* For $`0 \le \sigma \le 1`, if $`\|A i j\| \le \sigma^i`,
+then {lean}`‖A.charCoeff n‖ ≤ σ ^ (n.choose 2)`, where $`\binom{n}{2} = n(n - 1) / 2`. -/
 theorem norm_charCoeff_le_pow_choose_two {A : Matrix ℕ ℕ R} {σ : ℝ} (hσ₀ : 0 ≤ σ)
     (hσ₁ : σ ≤ 1) (hA : ∀ i j, ‖A i j‖ ≤ σ ^ i) (n : ℕ) :
     ‖A.charCoeff n‖ ≤ σ ^ n.choose 2 := by
   simpa only [Equiv.refl_apply, id_eq, sum_range_id, ← Nat.choose_two_right] using
     norm_charCoeff_le_pow_sum_range hσ₀ hσ₁ (w := id) hA (Equiv.refl ℕ) monotone_id n
 
-/-- **The weight `k` on `J × ℕ`.** For a finite `J` and `0 ≤ σ ≤ 1`, if every entry in a row
-indexed by `(j, k)` has norm at most `σ ^ k`, then
-`‖A.charCoeff n‖ ≤ σ ^ ∑ i < n, i / Nat.card J`. The exponent counts the rows of the blocks
-`J × {k}` in order of increasing `k`. For empty `J` it is zero and the bound reads
-`‖A.charCoeff n‖ ≤ 1`. -/
+/-- *The weight $`k` on $`J \times \mathbb{N}`.* For a finite {lean}`J` and $`0 \le \sigma \le 1`,
+if every entry in a row indexed by $`(j, k)` has norm at most $`\sigma^k`, then
+{lean}`‖A.charCoeff n‖ ≤ σ ^ ∑ i < n, i / Nat.card J`. The exponent counts the rows of the blocks
+$`J \times \{k\}` in order of increasing $`k`. For empty {lean}`J` it is zero and the bound reads
+{lean}`‖A.charCoeff n‖ ≤ 1`. -/
 theorem norm_charCoeff_le_pow_sum_range_div {J : Type*} [Finite J] [DecidableEq J]
     {A : Matrix (J × ℕ) (J × ℕ) R} {σ : ℝ} (hσ₀ : 0 ≤ σ) (hσ₁ : σ ≤ 1)
     (hA : ∀ i j, ‖A i j‖ ≤ σ ^ i.2) (n : ℕ) :

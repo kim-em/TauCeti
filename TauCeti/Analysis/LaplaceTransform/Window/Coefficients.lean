@@ -10,18 +10,21 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Integral.Exp.Complex
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided bounds for Laplace coefficients on windows
 
-For the Taylor expansion of `t ↦ F(z - t)`, the sum of the norm of a coefficient at `z` and
-its real part at `z.re` is controlled by the positive part of the input to the transform. This
-lets one use a one-sided estimate on a window and a separate growth bound away from the window,
-without bounding the negative part on the window.
+For the Taylor expansion of $`t \mapsto F(z - t)`, the sum of the norm of a coefficient at $`z` and
+its real part at $`\operatorname{Re} z` is controlled by the positive part of the input to the
+transform. This lets one use a one-sided estimate on a window and a separate growth bound away from
+the window, without bounding the negative part on the window.
 
 The coefficient inequality and its use with windows are stated in Levent Alpöge's
-[formalization](https://github.com/leanprover-community/riemann-hypothesis), in
-`Deduction.landau_window_ineq` and the proof of `Deduction.landau_window_key`.
+[formalization](https://github.com/leanprover-community/riemann-hypothesis), in the source's lemma
+on the Landau window inequality and the proof of the source's key Landau window lemma.
 -/
 
 public section
@@ -39,9 +42,10 @@ private theorem norm_damped_moment_eq (g : ℝ → ℝ) (z : ℂ) {u : ℝ} (hu 
     abs_of_nonneg hu, norm_exp, re_mul_ofReal, neg_re]
   ring
 
-/-- At a real centre `σ`, the real part of the signed Taylor coefficient of degree `n` is the
-integral of the input against the damped moment weight `u ^ n * exp (-σ * u) / n !`, which is
-integrable: the case `t = 1` of `TauCeti.integrable_and_taylor_term_eq_integral`. -/
+/-- At a real centre {lean}`σ`, the real part of the signed Taylor coefficient of degree {lean}`n`
+is the integral of the input against the damped moment weight
+{forward_lean}`u ^ n * exp (-σ * u) / n !`, which is integrable: the case $`t = 1` of
+{name}`TauCeti.integrable_and_taylor_term_eq_integral`. -/
 private theorem integrableOn_and_re_laplace_coeff_eq {g : ℝ → ℝ} {F : ℂ → ℂ} {σ : ℝ}
     (hr : ∀ᶠ w in 𝓝 (σ : ℂ), HasLaplace (fun u ↦ (g u : ℂ)) w (F w)) (n : ℕ) :
     IntegrableOn (fun u ↦ g u * (u ^ n * Real.exp (-σ * u) / n !)) (Ioi 0) ∧
@@ -55,9 +59,9 @@ private theorem integrableOn_and_re_laplace_coeff_eq {g : ℝ → ℝ} {F : ℂ 
   refine ⟨hi, ?_⟩
   rw [← ofReal_re (∫ u in Ioi 0, _), ← heq, ofReal_one, smul_smul, div_eq_inv_mul]
 
-/-- For a real input, the norm of a signed Laplace Taylor coefficient at `z` plus the real part
-of the coefficient at `z.re` is at most twice the corresponding moment of the positive part.
-Only agreement with the Laplace transform near the two expansion points is needed. -/
+/-- For a real input, the norm of a signed Laplace Taylor coefficient at {lean}`z` plus the real
+part of the coefficient at {lean}`z.re` is at most twice the corresponding moment of the positive
+part. Only agreement with the Laplace transform near the two expansion points is needed. -/
 theorem norm_add_re_laplace_coeff_le {g : ℝ → ℝ} {F : ℂ → ℂ} {z : ℂ}
     (hz : ∀ᶠ w in 𝓝 z, HasLaplace (fun u ↦ (g u : ℂ)) w (F w))
     (hr : ∀ᶠ w in 𝓝 (z.re : ℂ), HasLaplace (fun u ↦ (g u : ℂ)) w (F w)) (n : ℕ) :
@@ -86,12 +90,12 @@ theorem norm_add_re_laplace_coeff_le {g : ℝ → ℝ} {F : ℂ → ℂ} {z : �
             abs_add_eq_two_nsmul_posPart (g u)
         simp only [← add_mul, heq', mul_assoc]
 
-/-- Bound the norm of the signed Laplace coefficient at `z` plus the real part of the coefficient
-at `z.re` by `2 (z.re - θ)⁻ⁿ` times the integral of the positive part damped at rate `θ` over the
-window `(U, V]`, plus `2 C` times a Gamma-weighted tail off the window. The real-part term can be
-negative, so this does not bound the coefficient at `z` by itself. The exponential growth bound is
-needed only off the window, and only for the positive part. The left endpoint of the window has
-measure zero. -/
+/-- Bound the norm of the signed Laplace coefficient at {lean}`z` plus the real part of the
+coefficient at {lean}`z.re` by $`2 (\operatorname{Re} z - \theta)^{-n}` times the integral of the
+positive part damped at rate {lean}`θ` over the window $`(U, V]`, plus {lean}`2 * C` times a
+Gamma-weighted tail off the window. The real-part term can be negative, so this does not bound the
+coefficient at {lean}`z` by itself. The exponential growth bound is needed only off the window, and
+only for the positive part. The left endpoint of the window has measure zero. -/
 theorem norm_add_re_laplace_coeff_le_window {g : ℝ → ℝ} {F : ℂ → ℂ} {z : ℂ} {θ A C U V : ℝ}
     (hz : ∀ᶠ w in 𝓝 z, HasLaplace (fun u ↦ (g u : ℂ)) w (F w))
     (hr : ∀ᶠ w in 𝓝 (z.re : ℂ), HasLaplace (fun u ↦ (g u : ℂ)) w (F w))

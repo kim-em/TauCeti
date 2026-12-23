@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Simultaneous realization of matrix-coefficient sums
 
@@ -18,9 +20,13 @@ If a series of parameters has convergent matrix coefficients in every space, all
 are the matrix coefficients of a single parameter. The parameters themselves need not converge
 or carry a topology: it is their joint image in the space of coefficients that is closed.
 
-This is the closed-image step in `New.Data.exists_heckeAlgebra_eq_mul_inner_of_hasSum_rallisTerm`
-in `grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`.
+This is the closed-image step in the source's lemma expressing a Hecke algebra element as a multiple
+of an inner product from a summable family of Rallis terms in
+[grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean][EqualMultiplicities] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[EqualMultiplicities]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,7 +35,7 @@ open scoped InnerProductSpace
 
 namespace LinearMap
 
-/-- If the joint action `ρ` has finite-dimensional range, simultaneous sums of matrix
+/-- If the joint action {lean}`ρ` has finite-dimensional range, simultaneous sums of matrix
 coefficients are realized by a single parameter. This covers finite families of actions on
 finite-dimensional spaces, but also allows infinite families and infinite-dimensional spaces. -/
 theorem exists_of_hasSum_inner_apply {𝕜 A J ι : Type*} [RCLike 𝕜]

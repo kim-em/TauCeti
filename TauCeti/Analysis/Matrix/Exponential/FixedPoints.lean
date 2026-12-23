@@ -11,19 +11,24 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Matrix.Exponential.EuclideanCLM
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of the exponential of a small matrix
 
-For a square matrix `a` over `ℝ` or `ℂ` whose operator norm `‖a‖` is less than `log 2`, the
-vectors fixed by `exp a` are the kernel of `a`. This is the matrix form of
-`ContinuousLinearMap.exp_apply_eq_self_iff`, read through `Matrix.toEuclideanCLM`.
+For a square matrix $`a` over $`\mathbb{R}` or $`\mathbb{C}` whose operator norm $`\|a\|` is less
+than $`\log 2`, the vectors fixed by $`\exp a` are the kernel of $`a`. This is the matrix form of
+{name}`ContinuousLinearMap.exp_apply_eq_self_iff`, read through {name}`Matrix.toEuclideanCLM`.
 
-The norm is the operator norm `Matrix.Norms.L2Operator` for the Euclidean norm.
+The norm is the operator norm the one from the scoped namespace Matrix.Norms.L2Operator for the
+Euclidean norm.
 
 ## Main results
 
-* `Matrix.exp_mulVec_eq_self_iff`: if `‖a‖ < log 2`, then `exp a *ᵥ v = v ↔ a *ᵥ v = 0`.
+* {forward}`Matrix.exp_mulVec_eq_self_iff`: if $`\|a\| < \log 2`, then
+  $`\exp(a) \cdot v = v \iff a \cdot v = 0`.
 -/
 
 public section
@@ -35,9 +40,9 @@ namespace Matrix
 variable {𝕜 : Type*} [RCLike 𝕜] {m : Type*} [Fintype m] [DecidableEq m]
 
 open scoped Matrix.Norms.L2Operator in
-/-- **The fixed vectors of a small matrix exponential are the kernel.** For `‖a‖ < log 2`, the
-vectors fixed by `exp a` are the kernel of `a`. This is `ContinuousLinearMap.exp_apply_eq_self_iff`
-read through `Matrix.toEuclideanCLM`. -/
+/-- *The fixed vectors of a small matrix exponential are the kernel.* For $`\|a\| < \log 2`, the
+vectors fixed by {lean}`exp a` are the kernel of {lean}`a`. This is
+{name}`ContinuousLinearMap.exp_apply_eq_self_iff` read through {name}`Matrix.toEuclideanCLM`. -/
 theorem exp_mulVec_eq_self_iff {a : Matrix m m 𝕜} (ha : ‖a‖ < Real.log 2) {v : m → 𝕜} :
     exp a *ᵥ v = v ↔ a *ᵥ v = 0 := by
   have h := ContinuousLinearMap.exp_apply_eq_self_iff (𝕜 := 𝕜)

@@ -10,25 +10,28 @@ public import TauCeti.Analysis.InnerProductSpace.BlockSum
 public import TauCeti.Analysis.InnerProductSpace.Projection.AngleOperator
 public import TauCeti.Analysis.InnerProductSpace.Projection.Block
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitarily invariant seminorms and orthogonal projections
 
-For orthogonal projections `P_U` and `P_V`, the sine-angle operator `|P_U - P_V|` and the
-projector difference `P_U - P_V` have the same singular values and hence the same unitarily
+For orthogonal projections $`P_U` and $`P_V`, the sine-angle operator $`|P_U - P_V|` and the
+projector difference $`P_U - P_V` have the same singular values and hence the same unitarily
 invariant seminorm.
 
 ## Main results
 
-* `TauCeti.UnitarilyInvariantSeminorm.map_sinAngleOperator_eq_map_sub_starProjection`:
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.map_sinAngleOperator_eq_map_sub_starProjection`:
   their unitarily invariant seminorms agree.
-* `TauCeti.UnitarilyInvariantSeminorm.mul_map_sub_starProjection_le_map_comp_sub_comp`:
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.mul_map_sub_starProjection_le_map_comp_sub_comp`:
   block-sum majorization turns two directed Ky Fan bounds into a checkerboard estimate.
 
 ## Provenance
 
 Factored from the symmetric two-orientation proof adapted from
-`ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean`
+the source file ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean
 in the AIQ-Kitware DKPS formalization (Apache-2.0; Jon Crall, GPT-6).
 -/
 
@@ -55,7 +58,7 @@ theorem map_sinAngleOperator_eq_map_sub_starProjection
     (Submodule.singularValues_sinAngleOperator_eq_sub_starProjection U V)
 
 /-- Block-sum majorization turns the two directed Ky Fan bounds into the checkerboard estimate:
-`delta * N (P_U - P_V) ≤ N ((B - A) P_U - P_V (B - A))`. -/
+$`\delta \cdot N(P_U - P_V) \le N((B - A) P_U - P_V (B - A))`. -/
 theorem mul_map_sub_starProjection_le_map_comp_sub_comp [FiniteDimensional K E]
     (N : UnitarilyInvariantSeminorm K E E)
     {A B : E →L[K] E}

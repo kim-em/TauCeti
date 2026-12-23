@@ -9,26 +9,30 @@ public import TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Oscillatory
 
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Laplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian Laplace-moment limits for oscillatory functions
 
 This file specializes the general Abelian Laplace-moment and Laplace-derivative theorems from
-`TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Laplace` to functions locally integrable on
-`[0, ∞)` satisfying `TauCeti.HasOscillatoryDecay c q α₀ f` with `c ≠ 0`, `1 ≤ q`, and
-`0 < α₀ + q - 1`.
+{module}`TauCeti.MeasureTheory.Integral.IteratedTailIntegral.Laplace` to functions locally
+integrable on $`[0, \infty)` satisfying {forward_lean}`TauCeti.HasOscillatoryDecay c q α₀ f` with
+$`c \ne 0`, $`1 \le q`, and $`0 < \alpha_0 + q - 1`.
 
 ## Main results
 
-* `TauCeti.HasOscillatoryDecay.integrableOn_exp_neg_mul_mul`: every locally integrable function on
-  `[a, ∞)` satisfying `HasOscillatoryDecay c q α₀ f` has a Bochner-integrable Laplace integral on
-  `(a, ∞)` for every `p > 0`.
-* `TauCeti.HasOscillatoryDecay.tendsto_integral_exp_neg_mul_mul_pow_mul_nhdsGT_zero`:
-  `∫ t in Ioi 0, exp (-(p * t)) * t ^ n * f t → n ! * iteratedTailIntegral f (n + 1) 0` as
-  `p → 0⁺`.
-* `TauCeti.HasOscillatoryDecay.tendsto_iteratedDeriv_integral_exp_neg_mul_mul_nhdsGT_zero`:
-  `iteratedDeriv n (fun r ↦ ∫ t in Ioi 0, exp (-(r * t)) * f t) p →
-    (-1) ^ n * n ! * iteratedTailIntegral f (n + 1) 0` as `p → 0⁺`.
+* {forward}`TauCeti.HasOscillatoryDecay.integrableOn_exp_neg_mul_mul`: every locally integrable
+  function on $`[a, \infty)` satisfying
+  {forward_lean (ns := TauCeti.HasOscillatoryDecay)}`HasOscillatoryDecay c q α₀ f` has a
+  Bochner-integrable Laplace integral on $`(a, \infty)` for every $`p > 0`.
+* {forward}`TauCeti.HasOscillatoryDecay.tendsto_integral_exp_neg_mul_mul_pow_mul_nhdsGT_zero`:
+  $`\int_{t > 0} \exp(-(p t))\, t^n f(t) \to n! \cdot \operatorname{iteratedTailIntegral}(f, n + 1, 0)`
+  as $`p \to 0^+`.
+* {forward}`TauCeti.HasOscillatoryDecay.tendsto_iteratedDeriv_integral_exp_neg_mul_mul_nhdsGT_zero`:
+  $`\operatorname{iteratedDeriv}\left(n, r \mapsto \int_{t > 0} \exp(-(r t))\, f(t), p\right) \to (-1)^n \, n! \cdot \operatorname{iteratedTailIntegral}(f, n + 1, 0)`
+  as $`p \to 0^+`.
 -/
 
 public section
@@ -40,8 +44,9 @@ open scoped Topology
 
 namespace HasOscillatoryDecay
 
-/-- Every locally integrable function on `[a, ∞)` satisfying `HasOscillatoryDecay c q α₀ f` has a
-Bochner-integrable Laplace integral on `(a, ∞)` for every `p > 0`. -/
+/-- Every locally integrable function on $`[a, \infty)` satisfying
+{lean}`HasOscillatoryDecay c q α₀ f` has a Bochner-integrable Laplace integral on $`(a, \infty)` for
+every $`p > 0`. -/
 theorem integrableOn_exp_neg_mul_mul {c q α₀ a p : ℝ} {f : ℝ → ℝ}
     (hf : HasOscillatoryDecay c q α₀ f) (hloc : LocallyIntegrableOn f (Ici a)) (hp : 0 < p) :
     IntegrableOn (fun t : ℝ ↦ Real.exp (-(p * t)) * f t) (Ioi a) := by
@@ -50,10 +55,11 @@ theorem integrableOn_exp_neg_mul_mul {c q α₀ a p : ℝ} {f : ℝ → ℝ}
   have hIci := integrableOn_exp_neg_mul_of_isBigO_exp hloc hexp (half_lt_self hp)
   simpa only [neg_mul] using hIci.mono_set Ioi_subset_Ici_self
 
-/-- **Oscillatory Abelian Laplace-moment theorem.** If `f` is locally integrable on `[0, ∞)` and
-satisfies `HasOscillatoryDecay c q α₀ f` with `c ≠ 0`, `1 ≤ q`, and `0 < α₀ + q - 1`, then for
-every `n : ℕ`,
-`∫ t in Ioi 0, exp (-(p * t)) * t ^ n * f t → n ! * iteratedTailIntegral f (n + 1) 0` as `p → 0⁺`.
+/-- *Oscillatory Abelian Laplace-moment theorem.* If {lean}`f` is locally integrable on
+$`[0, \infty)` and satisfies {lean}`HasOscillatoryDecay c q α₀ f` with $`c \ne 0`, $`1 \le q`, and
+$`0 < \alpha_0 + q - 1`, then for every $`n : \mathbb{N}`,
+$`\int_{t > 0} \exp(-(p t))\, t^n f(t) \to n! \cdot \operatorname{iteratedTailIntegral}(f, n + 1, 0)`
+as $`p \to 0^+`.
 -/
 theorem tendsto_integral_exp_neg_mul_mul_pow_mul_nhdsGT_zero {c q α₀ : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hq : 1 ≤ q) (hα : 0 < α₀ + q - 1)
@@ -64,10 +70,10 @@ theorem tendsto_integral_exp_neg_mul_mul_pow_mul_nhdsGT_zero {c q α₀ : ℝ} {
     (fun p hp ↦ hf.integrableOn_exp_neg_mul_mul hloc hp)
     (fun m _ ↦ ⟨_, hf.tendsto_intervalIntegral_iteratedTailIntegral hc hq hα m 0⟩)
 
-/-- **Oscillatory Abelian Laplace-derivative theorem.** Under the hypotheses of
-`HasOscillatoryDecay.tendsto_integral_exp_neg_mul_mul_pow_mul_nhdsGT_zero`, the `n`-th derivative of
-the Laplace integral `r ↦ ∫ t in Ioi 0, exp (-(r * t)) * f t` tends to
-`(-1) ^ n * n ! * iteratedTailIntegral f (n + 1) 0` as `p → 0⁺`. -/
+/-- *Oscillatory Abelian Laplace-derivative theorem.* Under the hypotheses of
+{name}`HasOscillatoryDecay.tendsto_integral_exp_neg_mul_mul_pow_mul_nhdsGT_zero`, the {lean}`n`-th
+derivative of the Laplace integral {lean}`fun r : ℝ ↦ ∫ t in Ioi 0, Real.exp (-(r * t)) * f t` tends
+to $`(-1)^n \, n! \cdot \operatorname{iteratedTailIntegral}(f, n + 1, 0)` as $`p \to 0^+`. -/
 theorem tendsto_iteratedDeriv_integral_exp_neg_mul_mul_nhdsGT_zero {c q α₀ : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hq : 1 ≤ q) (hα : 0 < α₀ + q - 1)
     (hf : HasOscillatoryDecay c q α₀ f) (hloc : LocallyIntegrableOn f (Ici 0)) (n : ℕ) :

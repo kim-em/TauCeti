@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of operator balls in the weak operator topology
 
-Let `E` be a normed space and `F` a complete inner product space over `ℝ` or `ℂ`. This file proves
-that every closed norm ball of `E →L[𝕜] F` is compact in the weak operator topology, taken on
-Mathlib's copy `E →WOT[𝕜] F` (`ContinuousLinearMapWOT.isCompact_image_ofCLM_closedBall`). Hence
-the intersection of a weak operator closed set of operators with a closed norm ball is weak
-operator compact (`ContinuousLinearMapWOT.isCompact_image_ofCLM_inter_closedBall_of_isClosed`),
-and every norm-bounded set of operators has weak operator compact closure
-(`ContinuousLinearMapWOT.isCompact_closure_image_ofCLM_of_isBounded`).
+Let $`E` be a normed space and $`F` a complete inner product space over $`\mathbb{R}` or
+$`\mathbb{C}`. This file proves that every closed norm ball of $`E \to_{L[\Bbbk]} F` is compact
+in the weak operator topology, taken on Mathlib's copy the type {name}`ContinuousLinearMapWOT` of
+continuous $`\Bbbk`-linear maps from $`E` to $`F`
+({forward}`ContinuousLinearMapWOT.isCompact_image_ofCLM_closedBall`). Hence the intersection of a
+weak operator closed set of operators with a closed norm ball is weak operator compact
+({forward}`ContinuousLinearMapWOT.isCompact_image_ofCLM_inter_closedBall_of_isClosed`), and every
+norm-bounded set of operators has weak operator compact closure
+({forward}`ContinuousLinearMapWOT.isCompact_closure_image_ofCLM_of_isBounded`).
 
-The analytic input is `ContinuousLinearMapWOT.exists_norm_le_tendsto_of_tendsto_inner`: a family of
-operators that is eventually bounded in norm by `r` and whose matrix coefficients `⟪y, A x⟫`
-all converge has a weak operator limit, and that limit has norm at most `r`. The limiting
-coefficients form a sesquilinear form bounded by `r`, which the Riesz representation turns
-back into an operator. Compactness of a ball then follows by applying this to an ultrafilter:
-each coefficient ranges over a compact disc of scalars, so it converges along the ultrafilter.
+The analytic input is {forward}`ContinuousLinearMapWOT.exists_norm_le_tendsto_of_tendsto_inner`: a
+family of operators that is eventually bounded in norm by $`r` and whose matrix coefficients
+$`\langle y, A(x) \rangle` all converge has a weak operator limit, and that limit has norm at most
+$`r`. The limiting coefficients form a sesquilinear form bounded by $`r`, which the Riesz
+representation turns back into an operator. Compactness of a ball then follows by applying this to
+an ultrafilter: each coefficient ranges over a compact disc of scalars, so it converges along the
+ultrafilter.
 
 Weak operator compactness of the unit ball is the operator analogue of the Banach–Alaoglu
 theorem. It gives weak operator cluster points of bounded nets of operators, and the compactness
@@ -32,8 +38,8 @@ of the unit ball of a von Neumann algebra.
 
 ## References
 
-Kadison–Ringrose, *Fundamentals of the Theory of Operator Algebras I*, §5.1, for the weak operator
-compactness of the unit ball of `B(H)`.
+Kadison–Ringrose, _Fundamentals of the Theory of Operator Algebras I_, §5.1, for the weak operator
+compactness of the unit ball of $`B(H)`.
 -/
 
 public section
@@ -46,9 +52,9 @@ namespace ContinuousLinearMapWOT
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- A family of operators that is eventually bounded in norm by `r`, and whose matrix
-coefficients `⟪y, f a x⟫` all converge, converges in the weak operator topology to an operator of
-norm at most `r`. -/
+/-- A family of operators that is eventually bounded in norm by {lean}`r`, and whose matrix
+coefficients $`\langle y, f(a)(x) \rangle` all converge, converges in the weak operator topology to
+an operator of norm at most {lean}`r`. -/
 theorem exists_norm_le_tendsto_of_tendsto_inner {α : Type*} {l : Filter α} [l.NeBot]
     {f : α → E →L[𝕜] F} {r : ℝ} (hf : ∀ᶠ a in l, ‖f a‖ ≤ r)
     (hlim : ∀ x y, ∃ c, Tendsto (fun a => ⟪y, f a x⟫_𝕜) l (𝓝 c)) :
@@ -91,7 +97,7 @@ theorem exists_norm_le_tendsto_of_tendsto_inner {α : Type*} {l : Filter α} [l.
   · refine tendsto_iff_forall_inner_apply_tendsto.mpr fun x y => ?_
     simpa [hT] using hg x y
 
-/-- **Weak operator compactness of operator balls.** Every closed norm ball of bounded operators
+/-- *Weak operator compactness of operator balls.* Every closed norm ball of bounded operators
 from a normed space to a complete inner product space is compact in the weak operator
 topology. -/
 theorem isCompact_image_ofCLM_closedBall (A : E →L[𝕜] F) (r : ℝ) :

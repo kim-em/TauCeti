@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Quadratic bounds from bilinear matrix tests
 
@@ -19,17 +21,19 @@ automatic. For rational pairing matrices the tests can also be transported by an
 automorphism.
 
 This generalizes [`New.Data.weylNormSq_le_of_dualPairing`][dual-pairing] from grh-lean's
-`New/Determinant/AuxiliaryForms/SpanningForms.lean`.
+[New/Determinant/AuxiliaryForms/SpanningForms.lean][SpanningForms].
 
 [dual-pairing]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean#L482
+
+[SpanningForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
 -/
 
 public section
 
 namespace Matrix
 
-/-- If all bilinear tests of `(H * A) *ᵥ x` are bounded by `K` times the square root
-of the test quadratic form, the pulled-back quadratic form evaluated at `x` is at most `K²`. -/
+/-- If all bilinear tests of {lean}`(H * A) *ᵥ x` are bounded by {lean}`K` times the square root of
+the test quadratic form, the pulled-back quadratic form evaluated at {lean}`x` is at most $`K^2`. -/
 theorem re_dotProduct_conjTranspose_mul_mul_mulVec_le_of_forall_norm_dotProduct_le
     {m n 𝕜 : Type*} [Fintype m] [Fintype n] [RCLike 𝕜] (H : Matrix m m 𝕜)
     (A : Matrix m n 𝕜) (x : n → 𝕜) {K : ℝ}
@@ -49,10 +53,11 @@ theorem re_dotProduct_conjTranspose_mul_mul_mulVec_le_of_forall_norm_dotProduct_
     exact (Real.sqrt_le_iff.mp hroot).2
   · exact (le_of_not_gt hs).trans (sq_nonneg _)
 
-/-- Test a conjugated quadratic form using conjugates of the original bilinear pairings.
-The rational matrix `P` of the pairing is fixed by `σ`, so the test vector `v` at `σ z`
-is reached by testing `z` against `σ⁻¹ ∘ v`. The factorization `P = H * A` represents the
-pairing in the test metric and `G = Aᴴ * H * A` is the induced metric on the values. -/
+/-- Test a conjugated quadratic form using conjugates of the original bilinear pairings. The
+rational matrix {lean}`P` of the pairing is fixed by {lean}`σ`, so the test vector $`v` at
+$`\sigma z` is reached by testing {lean}`z` against $`\sigma^{-1} \circ v`. The factorization
+$`P = H \cdot A` represents the pairing in the test metric and {lean}`G = Aᴴ * H * A` is the induced
+metric on the values. -/
 theorem re_dotProduct_comp_le_of_forall_norm_map_dotProduct_le {m n : Type*}
     [Fintype m] [Fintype n] (P : Matrix m n ℚ) {G : Matrix n n ℂ} {H : Matrix m m ℂ}
     {A : Matrix m n ℂ}

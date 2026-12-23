@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.InnerProductSpace.YuWangSamworth.SinTheta
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Procrustes
 
+set_option doc.verso true
+
 /-!
 # Population-gap alignment of ordered eigenframes
 
 For corresponding ordered eigenframes with a population-only spectral gap, the sample
-frame can be rotated inside its span to be within `√2` times the population-gap
+frame can be rotated inside its span to be within $`\sqrt{2}` times the population-gap
 Frobenius sine bound of the supplied population frame. The population frame stays fixed;
 no gap in the sample spectrum or simplicity of its eigenvalues is assumed.
 
-Adapted from `yuWangSamworth_alignedBasis_frame_le` in
-`YuWangSamworth2015/YuWangSamworth2015/Core/Statistics.lean`, Kitware DKPS
+Adapted from the donor's aligned-basis frame bound lemma in
+the file Core/Statistics.lean of the YuWangSamworth2015 project, Kitware DKPS
 (Jon Crall and GPT 5.6 High; Apache-2.0). The alignment itself uses the accepted
 orthonormal-family Procrustes theorem, rather than the donor's polar-factor construction.
 The mathematical source is Yu, Wang and Samworth, Biometrika 102 (2015), Theorem 2.
@@ -33,8 +35,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
   [FiniteDimensional 𝕜 E] {A B : E →ₗ[𝕜] E} {n : ℕ}
 
 /-- Corresponding ordered eigenframes admit an aligned sample frame with discrepancy at most
-`2 √2 min(√d ‖B-A‖, ‖B-A‖_F) / δ`. The population frame is held fixed, and the finite
-index type may be empty. Only the population eigenvalues need a gap. -/
+$`2 \sqrt{2} \min(\sqrt{d} \|B-A\|, \|B-A\|_F) / \delta`. The population frame is held fixed, and
+the finite index type may be empty. Only the population eigenvalues need a gap. -/
 theorem exists_orthonormal_span_eq_sqrt_sum_norm_sub_sq_le_of_orderedEigenframe
     {hA : A.IsSymmetric} {hB : B.IsSymmetric} {hn : finrank 𝕜 E = n}
     {ι : Type*} [Fintype ι] {e : ι ↪ Fin n} {u v : ι → E}

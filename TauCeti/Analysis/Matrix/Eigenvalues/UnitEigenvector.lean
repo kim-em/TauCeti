@@ -9,13 +9,16 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit eigenvectors of complex matrices
 
-`Matrix.exists_mulVec_eq_smul_and_star_dotProduct_self_eq_one`: as `ℂ` is algebraically closed,
-every complex square matrix on a nonempty index type has an eigenvector `v` normalized for the
-Hermitian dot product, `star v ⬝ᵥ v = 1`.
+{forward}`Matrix.exists_mulVec_eq_smul_and_star_dotProduct_self_eq_one`: as $`\mathbb{C}` is
+algebraically closed, every complex square matrix on a nonempty index type has an eigenvector $`v`
+normalized for the Hermitian dot product, $`\operatorname{star}(v) \cdot v = 1`.
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace Matrix
 variable {n : Type*} [Fintype n]
 
 open scoped ComplexOrder in
-/-- Every complex square matrix on a nonempty index type has an eigenvector `v` of unit length,
-`star v ⬝ᵥ v = 1`. -/
+/-- Every complex square matrix on a nonempty index type has an eigenvector $`v` of unit length,
+$`\operatorname{star}(v) \cdot v = 1`. -/
 theorem exists_mulVec_eq_smul_and_star_dotProduct_self_eq_one [Nonempty n] (A : Matrix n n ℂ) :
     ∃ (μ : ℂ) (v : n → ℂ), A *ᵥ v = μ • v ∧ star v ⬝ᵥ v = 1 := by
   classical

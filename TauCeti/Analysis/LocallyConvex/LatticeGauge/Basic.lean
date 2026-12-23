@@ -9,81 +9,89 @@ public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.Normed.Group.Ultra
 
 import TauCeti.Analysis.Normed.Group.NullFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar lattice gauges
 
-Let `K` be a normed field and `s` a subset of a `K`-module `M`. The *scalar lattice gauge* of `s`
-is
-`latticeGauge K s x = inf {‖c‖ | c ∈ Kˣ, x ∈ c • s}`.
-It is the nonarchimedean analogue of the Minkowski functional `gauge`: the scaling factors are
-scalars of `K` rather than positive reals, and convexity of `s` is replaced by closure of `s`
-under addition. Thus `s` plays the role of a lattice over the closed unit ball of `K`, as for
-the unit ball `A₀` of a Banach algebra over a complete valued field, or a bounded open
-`A₀`-submodule `M₀` of a Banach module over it.
+Let $`K` be a normed field and $`s` a subset of a $`K`-module $`M`. The _scalar lattice gauge_ of
+$`s` is
+$`\operatorname{latticeGauge}(K, s, x) = \inf \{\|c\| \mid c \in K^\times, x \in c \cdot s\}`. It is
+the nonarchimedean analogue of the Minkowski functional (Mathlib's gauge): the scaling factors
+are scalars of $`K` rather than positive reals, and convexity of $`s` is replaced by closure of
+$`s` under addition. Thus $`s` plays the role of a lattice over the closed unit ball of $`K`,
+as for the unit ball $`A_0` of a Banach algebra over a complete valued field, or a bounded open
+$`A_0`-submodule $`M_0` of a Banach module over it.
 
 Over any normed field the gauge scales exactly by nonzero scalars,
-`latticeGauge K s (a • x) = ‖a‖ * latticeGauge K s x` for `a ≠ 0`, and rescaling `s` by a nonzero
-scalar `c` divides the gauge by `‖c‖`. The remaining results assume that `K` is nontrivially
-normed. Then the gauge scales exactly by every scalar, and for a balanced absorbent `s` with
-`s + s ⊆ s` it is ultrametric, so it is a seminorm `TauCeti.latticeGaugeSeminorm`. Its open unit
-ball lies in `s`, and `s` lies in its closed unit ball. On the scalar line the gauge of the closed
-unit ball is the norm. More generally, if `s` is the set where linear forms `f i`, whose values
-at each point tend to zero, all have norm at most one, then the gauge of `s` is the supremum norm
-of the `f i`, as for the unit ball of the Banach space `c₀(ι, K)` of null families; for vectors
-`e i` dual to the `f i`, every point is then the unique limit of a coordinate expansion
-`∑ i, f i y • e i` for this gauge.
-If `M` is a topological module and `s` is a balanced bounded neighbourhood of zero, the open gauge
-balls are a basis of neighbourhoods of zero, so the gauge induces the topology of `M` and its
-uniform structure, so it is complete when `M` is; its zero set is the closure of zero, so it
-separates points exactly when `M` is Hausdorff. If moreover `s + s ⊆ s` and `M` is
-Hausdorff, the gauge is bundled as an ultrametric norm
-`TauCeti.latticeGaugeNormedAddCommGroup` inducing the uniform structure of `M`, complete when `M`
-is.
-Finally, the gauges of a lattice `A₀` in an algebra `A` and of a lattice `M₀` in an `A`-module
-are compatible: `A₀ • M₀ ⊆ M₀` gives
-`latticeGauge K M₀ (a • m) ≤ latticeGauge K A₀ a * latticeGauge K M₀ m`; in particular the gauge
-of a multiplicatively closed lattice is submultiplicative, and it takes the value one at one in
-a nonzero Hausdorff algebra.
+$`\operatorname{latticeGauge}(K, s, a \cdot x) = \|a\| \cdot \operatorname{latticeGauge}(K, s, x)`
+for $`a \ne 0`, and rescaling $`s` by a nonzero scalar $`c` divides the gauge by $`\|c\|`. The
+remaining results assume that $`K` is nontrivially normed. Then the gauge scales exactly by every
+scalar, and for a balanced absorbent $`s` with $`s + s \subseteq s` it is ultrametric, so it is a
+seminorm {forward}`TauCeti.latticeGaugeSeminorm`. Its open unit ball lies in $`s`, and $`s` lies in
+its closed unit ball. On the scalar line the gauge of the closed unit ball is the norm. More
+generally, if $`s` is the set where linear forms $`f(i)`, whose values at each point tend to zero,
+all have norm at most one, then the gauge of $`s` is the supremum norm of the $`f(i)`, as for the
+unit ball of the Banach space $`c_0(\iota, K)` of null families; for vectors $`e(i)` dual to the
+$`f(i)`, every point is then the unique limit of a coordinate expansion $`\sum_i f(i)(y) \cdot e(i)`
+for this gauge. If $`M` is a topological module and $`s` is a balanced bounded neighbourhood of
+zero, the open gauge balls are a basis of neighbourhoods of zero, so the gauge induces the topology
+of $`M` and its uniform structure, so it is complete when $`M` is; its zero set is the closure of
+zero, so it separates points exactly when $`M` is Hausdorff. If moreover $`s + s \subseteq s` and
+$`M` is Hausdorff, the gauge is bundled as an ultrametric norm
+{forward}`TauCeti.latticeGaugeNormedAddCommGroup` inducing the uniform structure of $`M`, complete
+when $`M` is. Finally, the gauges of a lattice $`A_0` in an algebra $`A` and of a lattice $`M_0` in
+an $`A`-module are compatible: $`A_0 \cdot M_0 \subseteq M_0` gives
+$`\operatorname{latticeGauge}(K, M_0, a \cdot m) \le \operatorname{latticeGauge}(K, A_0, a) \cdot \operatorname{latticeGauge}(K, M_0, m)`;
+in particular the gauge of a multiplicatively closed lattice is submultiplicative, and it takes the
+value one at one in a nonzero Hausdorff algebra.
 
 ## Main definitions
 
-* `TauCeti.latticeGauge`: the scalar lattice gauge of a subset of a module over a normed field.
-* `TauCeti.latticeGaugeSeminorm`: over a nontrivially normed field, the gauge of a balanced
+* {forward}`TauCeti.latticeGauge`: the scalar lattice gauge of a subset of a module over a normed
+  field.
+* {forward}`TauCeti.latticeGaugeSeminorm`: over a nontrivially normed field, the gauge of a balanced
   absorbent set closed under addition, as a seminorm.
-* `TauCeti.latticeGaugeNormedAddCommGroup`, `TauCeti.latticeGaugeNormedSpace`: in a Hausdorff
-  uniform module, the gauge of a balanced bounded neighbourhood of zero closed under addition, as
-  a norm inducing the given uniform structure.
+* {forward}`TauCeti.latticeGaugeNormedAddCommGroup`, {forward}`TauCeti.latticeGaugeNormedSpace`: in
+  a Hausdorff uniform module, the gauge of a balanced bounded neighbourhood of zero closed under
+  addition, as a norm inducing the given uniform structure.
 
 ## Main results
 
-* `TauCeti.latticeGauge_smul`: exact scaling by every scalar of a nontrivially normed field.
-* `TauCeti.latticeGauge_smul_left`, `TauCeti.latticeGauge_mono`: dependence on the lattice.
-* `TauCeti.isNonarchimedean_latticeGauge`: the gauge is ultrametric.
-* `TauCeti.hasBasis_latticeGauge`, `TauCeti.withSeminorms_latticeGaugeSeminorm`: the gauge of a
-  balanced bounded neighbourhood of zero (closed under addition, for the seminorm) induces the
-  topology.
-* `TauCeti.hasBasis_uniformity_latticeGauge`, `TauCeti.exists_tendsto_latticeGauge_sub`: it also
-  induces the uniform structure, and is complete when `M` is.
-* `TauCeti.latticeGauge_eq_iSup_norm`: if `s` is the set where linear forms `f i`, with values
-  tending to zero, all have norm at most one, the gauge of `s` is the supremum norm of the `f i`.
-* `TauCeti.tendsto_latticeGauge_sub_sum_smul` and
-  `TauCeti.apply_eq_of_tendsto_latticeGauge_sub_sum_smul`: for vectors `e i` dual to such `f i`,
-  every point is the unique limit of the partial sums of `∑ i, c i • e i` for this gauge, with
-  `c i = f i y`.
-* `TauCeti.latticeGauge_eq_zero_iff`, `TauCeti.t2Space_iff_forall_latticeGauge_eq_zero_iff`: its
-  zero set is the closure of zero, so it separates points exactly in the Hausdorff case.
-* `TauCeti.isUltrametricDist_latticeGaugeNormedAddCommGroup`,
-  `TauCeti.completeSpace_latticeGaugeNormedAddCommGroup`: the bundled norm is ultrametric, and
-  complete when `M` is.
-* `TauCeti.latticeGauge_smul_le`, `TauCeti.latticeGauge_mul_le`, `TauCeti.latticeGauge_one`:
-  compatibility with module and algebra structures.
+* {forward}`TauCeti.latticeGauge_smul`: exact scaling by every scalar of a nontrivially normed
+  field.
+* {forward}`TauCeti.latticeGauge_smul_left`, {forward}`TauCeti.latticeGauge_mono`: dependence on the
+  lattice.
+* {forward}`TauCeti.isNonarchimedean_latticeGauge`: the gauge is ultrametric.
+* {forward}`TauCeti.hasBasis_latticeGauge`, {forward}`TauCeti.withSeminorms_latticeGaugeSeminorm`:
+  the gauge of a balanced bounded neighbourhood of zero (closed under addition, for the seminorm)
+  induces the topology.
+* {forward}`TauCeti.hasBasis_uniformity_latticeGauge`,
+  {forward}`TauCeti.exists_tendsto_latticeGauge_sub`: it also induces the uniform structure, and is
+  complete when $`M` is.
+* {forward}`TauCeti.latticeGauge_eq_iSup_norm`: if $`s` is the set where linear forms $`f(i)`, with
+  values tending to zero, all have norm at most one, the gauge of $`s` is the supremum norm of the
+  $`f(i)`.
+* {forward}`TauCeti.tendsto_latticeGauge_sub_sum_smul` and
+  {forward}`TauCeti.apply_eq_of_tendsto_latticeGauge_sub_sum_smul`: for vectors $`e(i)` dual to such
+  $`f(i)`, every point is the unique limit of the partial sums of $`\sum_i c(i) \cdot e(i)` for this
+  gauge, with $`c(i) = f(i)(y)`.
+* {forward}`TauCeti.latticeGauge_eq_zero_iff`,
+  {forward}`TauCeti.t2Space_iff_forall_latticeGauge_eq_zero_iff`: its zero set is the closure of
+  zero, so it separates points exactly in the Hausdorff case.
+* {forward}`TauCeti.isUltrametricDist_latticeGaugeNormedAddCommGroup`,
+  {forward}`TauCeti.completeSpace_latticeGaugeNormedAddCommGroup`: the bundled norm is ultrametric,
+  and complete when $`M` is.
+* {forward}`TauCeti.latticeGauge_smul_le`, {forward}`TauCeti.latticeGauge_mul_le`,
+  {forward}`TauCeti.latticeGauge_one`: compatibility with module and algebra structures.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §1.
-* W. H. Schikhof, *Ultrametric Calculus*, Cambridge University Press, 1984.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §1.
+* W. H. Schikhof, _Ultrametric Calculus_, Cambridge University Press, 1984.
 -/
 
 public section
@@ -96,10 +104,10 @@ section NormedField
 
 variable (K : Type*) {M : Type*} [NormedField K] [AddCommGroup M] [Module K M]
 
-/-- The scalar lattice gauge `inf {‖c‖ | c ≠ 0, x ∈ c • s}` of a subset `s` of a `K`-module.
-It is the nonarchimedean counterpart of the Minkowski functional `gauge`, with nonzero scalars
-of `K` in place of positive reals. Its value is `0` when `x ∉ c • s` for every nonzero `c` (the
-infimum of the empty set). -/
+/-- The scalar lattice gauge $`\inf \{\|c\| \mid c \ne 0, x \in c \cdot s\}` of a subset {lean}`s`
+of a {lean}`K`-module. It is the nonarchimedean counterpart of the Minkowski functional
+(Mathlib's gauge), with nonzero scalars of {lean}`K` in place of positive reals. Its value is
+$`0` when $`x \notin c \cdot s` for every nonzero $`c` (the infimum of the empty set). -/
 noncomputable def latticeGauge (s : Set M) (x : M) : ℝ :=
   sInf (norm '' {c : K | c ≠ 0 ∧ x ∈ c • s})
 
@@ -119,11 +127,11 @@ private theorem bddBelow_norm_image (s : Set M) (x : M) :
     BddBelow (norm '' {c : K | c ≠ 0 ∧ x ∈ c • s}) :=
   ⟨0, by rintro _ ⟨d, -, rfl⟩; exact norm_nonneg d⟩
 
-/-- A nonzero scalar `c` with `x ∈ c • s` bounds the gauge of `x` by `‖c‖`. -/
+/-- A nonzero scalar {lean}`c` with $`x \in c \cdot s` bounds the gauge of {lean}`x` by $`\|c\|`. -/
 theorem latticeGauge_le_norm {c : K} (hc : c ≠ 0) (hx : x ∈ c • s) : latticeGauge K s x ≤ ‖c‖ :=
   (latticeGauge_def s x).trans_le <| csInf_le (bddBelow_norm_image s x) ⟨c, ⟨hc, hx⟩, rfl⟩
 
-/-- Points of `s` have gauge at most one. -/
+/-- Points of {lean}`s` have gauge at most one. -/
 theorem latticeGauge_le_one (hx : x ∈ s) : latticeGauge K s x ≤ 1 := by
   simpa using latticeGauge_le_norm (K := K) one_ne_zero (by simpa using hx)
 
@@ -144,7 +152,7 @@ theorem latticeGauge_smul_of_ne_zero {a : K} (ha : a ≠ 0) (s : Set M) (x : M) 
   rw [latticeGauge_def, h, Real.sInf_smul_of_nonneg (norm_nonneg a), smul_eq_mul,
     latticeGauge_def]
 
-/-- Rescaling the lattice by a nonzero scalar `c` divides the gauge by `‖c‖`. -/
+/-- Rescaling the lattice by a nonzero scalar {lean}`c` divides the gauge by $`\|c\|`. -/
 theorem latticeGauge_smul_left {c : K} (hc : c ≠ 0) (s : Set M) (x : M) :
     latticeGauge K (c • s) x = ‖c‖⁻¹ * latticeGauge K s x := by
   have h : {d : K | d ≠ 0 ∧ x ∈ d • c • s} = {d : K | d ≠ 0 ∧ c⁻¹ • x ∈ d • s} := by
@@ -178,8 +186,8 @@ private theorem nonempty_norm_image (hs : Absorbent K s) (x : M) :
   obtain ⟨c, hx, hc⟩ := ((hs x).and (eventually_ne_cobounded 0)).exists
   exact ⟨‖c‖, c, ⟨hc, hx rfl⟩, rfl⟩
 
-/-- For an absorbent set, the gauge of `x` is below `r` exactly when `x ∈ c • s` for some
-nonzero scalar `c` of norm below `r`. -/
+/-- For an absorbent set, the gauge of {lean}`x` is below {lean}`r` exactly when $`x \in c \cdot s`
+for some nonzero scalar $`c` of norm below {lean}`r`. -/
 theorem latticeGauge_lt_iff (hs : Absorbent K s) {r : ℝ} :
     latticeGauge K s x < r ↔ ∃ c : K, c ≠ 0 ∧ x ∈ c • s ∧ ‖c‖ < r := by
   refine ⟨fun h ↦ ?_, fun ⟨c, hc, hx, hcr⟩ ↦ (latticeGauge_le_norm hc hx).trans_lt hcr⟩
@@ -262,7 +270,7 @@ theorem hasBasis_latticeGauge (hb : Balanced K s) (hs₀ : s ∈ 𝓝 0) (hbd : 
       (latticeGauge_le_norm hc hx).trans_lt hcr
 
 /-- The gauge of a balanced bounded neighbourhood of zero closed under addition induces the
-topology of `M`. -/
+topology of {lean}`M`. -/
 theorem withSeminorms_latticeGaugeSeminorm [IsTopologicalAddGroup M] (hb : Balanced K s)
     (hadd : s + s ⊆ s) (hs₀ : s ∈ 𝓝 0) (hbd : IsVonNBounded K s) :
     WithSeminorms fun _ : Unit ↦ latticeGaugeSeminorm K hb hadd (absorbent_nhds_zero hs₀) := by
@@ -281,7 +289,7 @@ theorem latticeGauge_eq_zero_iff [IsTopologicalAddGroup M] (hb : Balanced K s) (
   exact ⟨fun h r hr ↦ h ▸ hr, fun h ↦ le_antisymm (le_of_forall_gt_imp_ge_of_dense
     fun r hr ↦ (h r hr).le) (latticeGauge_nonneg s x)⟩
 
-/-- The gauge of a balanced bounded neighbourhood of zero separates points exactly when `M` is
+/-- The gauge of a balanced bounded neighbourhood of zero separates points exactly when {lean}`M` is
 Hausdorff. -/
 theorem t2Space_iff_forall_latticeGauge_eq_zero_iff [IsTopologicalAddGroup M] (hb : Balanced K s)
     (hs₀ : s ∈ 𝓝 0) (hbd : IsVonNBounded K s) :
@@ -297,14 +305,16 @@ section Uniformity
 variable [UniformSpace M] [IsUniformAddGroup M] [ContinuousSMul K M]
 
 /-- The gauge of a balanced bounded neighbourhood of zero also induces the uniform structure of
-`M`: the entourages `{(x, y) | latticeGauge K s (y - x) < r}` form a basis of the uniformity. -/
+{lean}`M`: the entourages $`\{(x, y) \mid \operatorname{latticeGauge}(K, s, y - x) < r\}` form a
+basis of the uniformity.
+-/
 theorem hasBasis_uniformity_latticeGauge (hb : Balanced K s) (hs₀ : s ∈ 𝓝 0)
     (hbd : IsVonNBounded K s) :
     (𝓤 M).HasBasis (fun r : ℝ ↦ 0 < r) fun r ↦ {p | latticeGauge K s (p.2 - p.1) < r} :=
   (hasBasis_latticeGauge hb hs₀ hbd).uniformity_of_nhds_zero
 
-/-- If `M` is complete, then so is the gauge of a balanced bounded neighbourhood of zero: a
-sequence which is Cauchy for the gauge converges to some `x` in the gauge. -/
+/-- If {lean}`M` is complete, then so is the gauge of a balanced bounded neighbourhood of zero: a
+sequence which is Cauchy for the gauge converges to some $`x` in the gauge. -/
 theorem exists_tendsto_latticeGauge_sub [CompleteSpace M] (hb : Balanced K s) (hs₀ : s ∈ 𝓝 0)
     (hbd : IsVonNBounded K s) {u : ℕ → M}
     (hu : ∀ r > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, latticeGauge K s (u n - u m) < r) :
@@ -319,9 +329,9 @@ theorem exists_tendsto_latticeGauge_sub [CompleteSpace M] (hb : Balanced K s) (h
 variable [T2Space M]
 
 variable (K) in
-/-- In a Hausdorff uniform module, the gauge of a balanced bounded neighbourhood `s` of zero closed
-under addition, as a norm whose uniform structure is the given one of `M`. This is not an
-instance: see note [reducible non-instances]. -/
+/-- In a Hausdorff uniform module, the gauge of a balanced bounded neighbourhood {lean}`s` of zero
+closed under addition, as a norm whose uniform structure is the given one of {lean}`M`. This is not
+an instance: see note \[reducible non-instances\]. -/
 noncomputable abbrev latticeGaugeNormedAddCommGroup (hb : Balanced K s) (hadd : s + s ⊆ s)
     (hs₀ : s ∈ 𝓝 0) (hbd : IsVonNBounded K s) : NormedAddCommGroup M :=
   letI : Norm M := ⟨latticeGauge K s⟩
@@ -338,7 +348,7 @@ noncomputable abbrev latticeGaugeNormedAddCommGroup (hb : Balanced K s) (hadd : 
       -- instance above, whose norm is `latticeGauge K s` by definition.
       fun _ _ ↦ by simp only [dist, neg_add_eq_sub]; rfl
 
-/-- The norm of `TauCeti.latticeGaugeNormedAddCommGroup` is the lattice gauge. -/
+/-- The norm of {name}`TauCeti.latticeGaugeNormedAddCommGroup` is the lattice gauge. -/
 theorem latticeGaugeNormedAddCommGroup_norm (hb : Balanced K s) (hadd : s + s ⊆ s)
     (hs₀ : s ∈ 𝓝 0) (hbd : IsVonNBounded K s) (x : M) :
     letI := latticeGaugeNormedAddCommGroup K hb hadd hs₀ hbd
@@ -346,9 +356,9 @@ theorem latticeGaugeNormedAddCommGroup_norm (hb : Balanced K s) (hadd : s + s �
   (rfl)
 
 variable (K) in
-/-- The bundled lattice gauge norm `TauCeti.latticeGaugeNormedAddCommGroup` scales exactly by
-scalars of `K`, so it makes `M` a normed `K`-space. This is not an instance: see note
-[reducible non-instances]. -/
+/-- The bundled lattice gauge norm {name}`TauCeti.latticeGaugeNormedAddCommGroup` scales exactly by
+scalars of {lean}`K`, so it makes {lean}`M` a normed {lean}`K`-space. This is not an instance: see
+note \[reducible non-instances\]. -/
 noncomputable abbrev latticeGaugeNormedSpace (hb : Balanced K s) (hadd : s + s ⊆ s)
     (hs₀ : s ∈ 𝓝 0) (hbd : IsVonNBounded K s) :
     letI := latticeGaugeNormedAddCommGroup K hb hadd hs₀ hbd
@@ -365,8 +375,8 @@ theorem isUltrametricDist_latticeGaugeNormedAddCommGroup (hb : Balanced K s) (ha
   .isUltrametricDist_of_isNonarchimedean_norm <|
     isNonarchimedean_latticeGauge hb hadd (absorbent_nhds_zero hs₀)
 
-/-- The bundled lattice gauge norm is complete when `M` is, since it induces the uniform structure
-of `M`. -/
+/-- The bundled lattice gauge norm is complete when {lean}`M` is, since it induces the uniform
+structure of {lean}`M`. -/
 theorem completeSpace_latticeGaugeNormedAddCommGroup [CompleteSpace M] (hb : Balanced K s)
     (hadd : s + s ⊆ s) (hs₀ : s ∈ 𝓝 0) (hbd : IsVonNBounded K s) :
     @CompleteSpace M (latticeGaugeNormedAddCommGroup K hb hadd hs₀ hbd).toUniformSpace :=
@@ -387,9 +397,9 @@ theorem latticeGauge_closedBall_one (x : K) :
   simp only [smul_eq_mul, norm_mul] at hc
   nlinarith [norm_nonneg c, norm_nonneg y]
 
-/-- **Gauges of coordinate unit balls.** Let `f i` be linear forms on `M` whose values at each
-point tend to zero. If `s` consists of the points at which every `f i` has norm at most one, the
-gauge of `s` is the supremum norm of the coordinates `f i`. -/
+/-- *Gauges of coordinate unit balls.* Let $`f(i)` be linear forms on {lean}`M` whose values at each
+point tend to zero. If {lean}`s` consists of the points at which every $`f(i)` has norm at most one,
+the gauge of {lean}`s` is the supremum norm of the coordinates $`f(i)`. -/
 theorem latticeGauge_eq_iSup_norm {ι : Type*} (f : ι → M →ₗ[K] K)
     (hs : ∀ y, y ∈ s ↔ ∀ i, ‖f i y‖ ≤ 1) (hf : ∀ y, Tendsto (fun i ↦ f i y) cofinite (𝓝 0))
     (y : M) : latticeGauge K s y = ⨆ i, ‖f i y‖ := by
@@ -415,10 +425,10 @@ theorem latticeGauge_eq_iSup_norm {ι : Type*} (f : ι → M →ₗ[K] K)
   rintro _ ⟨a, ⟨ha, hya⟩, rfl⟩
   exact (hmem ha).1 hya i₀
 
-/-- **Coordinate expansions converge.** Let `f i` be linear forms on `M` whose values at each
-point tend to zero, let `s` consist of the points at which every `f i` has norm at most one, and
-let `e i` be vectors dual to the `f i`. Then the partial sums of `∑ i, f i y • e i` converge to `y`
-for the gauge of `s`. -/
+/-- *Coordinate expansions converge.* Let $`f(i)` be linear forms on {lean}`M` whose values at each
+point tend to zero, let {lean}`s` consist of the points at which every $`f(i)` has norm at most one,
+and let $`e(i)` be vectors dual to the $`f(i)`. Then the partial sums of
+$`\sum_i f(i)(y) \cdot e(i)` converge to {lean}`y` for the gauge of {lean}`s`. -/
 theorem tendsto_latticeGauge_sub_sum_smul {ι : Type*} (f : ι → M →ₗ[K] K) (e : ι → M)
     (hs : ∀ y, y ∈ s ↔ ∀ i, ‖f i y‖ ≤ 1) (hf : ∀ y, Tendsto (fun i ↦ f i y) cofinite (𝓝 0))
     (he : ∀ i, f i (e i) = 1) (he₀ : ∀ i j, i ≠ j → f j (e i) = 0) (y : M) :
@@ -444,9 +454,10 @@ theorem tendsto_latticeGauge_sub_sum_smul {ι : Type*} (f : ι → M →ₗ[K] K
   · simpa using (half_pos ha).le
   · exact (not_not.1 fun h ↦ hj (ht (hF.mem_toFinset.2 h))).le
 
-/-- **Coordinate expansions are unique.** In the situation of
-`TauCeti.tendsto_latticeGauge_sub_sum_smul`, if the partial sums of `∑ i, c i • e i` converge to
-`y` for the gauge of `s`, then the `c i` are the coordinates `f i y`. -/
+/-- *Coordinate expansions are unique.* In the situation of
+{name}`TauCeti.tendsto_latticeGauge_sub_sum_smul`, if the partial sums of $`\sum_i c(i) \cdot e(i)`
+converge to {lean}`y` for the gauge of {lean}`s`, then the {lean}`c i` are the coordinates
+{lean}`f i y`. -/
 theorem apply_eq_of_tendsto_latticeGauge_sub_sum_smul {ι : Type*} (f : ι → M →ₗ[K] K) (e : ι → M)
     (hs : ∀ y, y ∈ s ↔ ∀ i, ‖f i y‖ ≤ 1) (hf : ∀ y, Tendsto (fun i ↦ f i y) cofinite (𝓝 0))
     (he : ∀ i, f i (e i) = 1) (he₀ : ∀ i j, i ≠ j → f j (e i) = 0) {y : M} {c : ι → K}
@@ -471,8 +482,8 @@ variable {K A M : Type*} [NontriviallyNormedField K] [AddCommGroup A] [Module K 
   [AddCommGroup M] [Module K M] [SMul A M] [IsScalarTower K A M] [SMulCommClass K A M]
   {A₀ : Set A} {M₀ : Set M}
 
-/-- Gauges of lattices `A₀ ⊆ A` and `M₀ ⊆ M` with `A₀ • M₀ ⊆ M₀` are compatible with the scalar
-action of `A` on `M`. -/
+/-- Gauges of lattices $`A_0 \subseteq A` and $`M_0 \subseteq M` with $`A_0 \cdot M_0 \subseteq M_0`
+are compatible with the scalar action of {lean}`A` on {lean}`M`. -/
 theorem latticeGauge_smul_le (hA : Absorbent K A₀) (hM : Absorbent K M₀) (hsmul : A₀ • M₀ ⊆ M₀)
     (a : A) (m : M) : latticeGauge K M₀ (a • m) ≤ latticeGauge K A₀ a * latticeGauge K M₀ m := by
   -- Writing `a = c • a'` and `m = d • m'` gives `a • m = (c * d) • (a' • m')`.
@@ -507,7 +518,8 @@ theorem latticeGauge_mul_le (hA : Absorbent K A₀) (hmul : A₀ * A₀ ⊆ A₀
   latticeGauge_smul_le hA hA hmul a b
 
 /-- In a nonzero Hausdorff topological algebra, the gauge of a balanced bounded neighbourhood
-`A₀` of zero which contains one and is closed under multiplication takes the value one at one. -/
+{lean}`A₀` of zero which contains one and is closed under multiplication takes the value one at one.
+-/
 theorem latticeGauge_one [TopologicalSpace A] [IsTopologicalAddGroup A] [ContinuousSMul K A]
     [T2Space A] [Nontrivial A] (hb : Balanced K A₀) (hmul : A₀ * A₀ ⊆ A₀) (h1 : 1 ∈ A₀)
     (hs₀ : A₀ ∈ 𝓝 0) (hbd : IsVonNBounded K A₀) : latticeGauge K A₀ (1 : A) = 1 := by

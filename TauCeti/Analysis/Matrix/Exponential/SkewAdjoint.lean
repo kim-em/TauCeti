@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Matrix.L2OpNorm
 public import TauCeti.Analysis.Matrix.SkewAdjoint
 import TauCeti.Analysis.Calculus.ContDiff.Star
 import TauCeti.Analysis.Calculus.FDeriv.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary exponential of strict upper coordinates
@@ -20,13 +23,14 @@ unitary matrix. This parametrizes the unitary frames transverse to the diagonal 
 subgroup near the identity. The underlying matrix is smooth in the coordinates, and its
 derivative at zero is the skew-adjoint extension itself.
 
-The relative frame `TauCeti.relativeFrame a b` is the frame at angle `b` seen from the frame at
-the base angle `a`. It is smooth in `b`, and its derivative at `b = a` is skew-adjoint. The
-angular differential `TauCeti.spectralAngularFDeriv` differentiates the strict upper entries of
-the relative frame at the base angle. At zero angle it is the identity.
+The relative frame {forward}`TauCeti.relativeFrame` applied to $`a` and $`b` is the frame at angle
+$`b` seen from the frame at the base angle $`a`. It is smooth in $`b`, and its derivative at
+$`b = a` is skew-adjoint. The angular differential {forward}`TauCeti.spectralAngularFDeriv`
+differentiates the strict upper entries of the relative frame at the base angle. At zero angle it is
+the identity.
 
 These are the angular coordinates of the spectral change of variables in Anderson, Guionnet
-and Zeitouni, *An Introduction to Random Matrices* (2010), proof of Theorem 2.5.2 and §4.1.
+and Zeitouni, _An Introduction to Random Matrices_ (2010), proof of Theorem 2.5.2 and §4.1.
 -/
 
 public section
@@ -56,7 +60,7 @@ theorem coe_expStrictUpper (x : FinStrictUpper n → 𝕜) :
   apply Subtype.ext
   simp [coe_expStrictUpper]
 
-/-- The unitary frame at angle `b` relative to the frame at the base angle `a`. -/
+/-- The unitary frame at angle {lean}`b` relative to the frame at the base angle {lean}`a`. -/
 def relativeFrame (a b : FinStrictUpper n → 𝕜) : unitaryGroup (Fin n) 𝕜 :=
   star (expStrictUpper a) * expStrictUpper b
 

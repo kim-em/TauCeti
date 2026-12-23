@@ -7,53 +7,59 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.Barrelled
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equicontinuity and separately continuous bilinear maps on barrelled spaces
 
-On a barrelled space `E`, every von Neumann bounded set of continuous semilinear maps into a
-polynormable space `F` is uniformly equicontinuous (`Bornology.IsVonNBounded.uniformEquicontinuous`)
-and hence equicontinuous (`Bornology.IsVonNBounded.equicontinuous`): evaluation at any vector maps a
-bounded set of operators to a bounded subset of `F`, so the Banach–Steinhaus theorem
-(`PolynormableSpace.banach_steinhaus`) applies.
+On a barrelled space $`E`, every von Neumann bounded set of continuous semilinear maps into a
+polynormable space $`F` is uniformly equicontinuous
+({forward}`Bornology.IsVonNBounded.uniformEquicontinuous`) and hence equicontinuous
+({forward}`Bornology.IsVonNBounded.equicontinuous`): evaluation at any vector maps a bounded set of
+operators to a bounded subset of $`F`, so the Banach–Steinhaus theorem
+({name}`PolynormableSpace.banach_steinhaus`) applies.
 
-A bilinear map `B : E × F → G` that is continuous in each variable separately need not be jointly
-continuous. It is when `E` is barrelled and both `E` and `F` are first countable, for instance
-when `E` and `F` are Fréchet spaces: if `xₘ → 0` and `yₘ → 0`, the continuous linear maps
-`B(·, yₘ)` converge pointwise to zero, so they are pointwise bounded, and the Banach–Steinhaus
-theorem (`PolynormableSpace.banach_steinhaus`) makes them equicontinuous. Hence
-`B(xₘ, yₘ) → 0`, which is continuity at the origin for sequences, and a bilinear map continuous at
-the origin and in each variable is continuous.
+A bilinear map $`B : E \times F \to G` that is continuous in each variable separately need not be
+jointly continuous. It is when $`E` is barrelled and both $`E` and $`F` are first countable, for
+instance when $`E` and $`F` are Fréchet spaces: if $`x_m \to 0` and $`y_m \to 0`, the continuous
+linear maps $`B(\cdot, y_m)` converge pointwise to zero, so they are pointwise bounded, and the
+Banach–Steinhaus theorem ({name}`PolynormableSpace.banach_steinhaus`) makes them equicontinuous.
+Hence $`B(x_m, y_m) \to 0`, which is continuity at the origin for sequences, and a bilinear map
+continuous at the origin and in each variable is continuous.
 
 This is how the continuity of a linear map from test functions to distributions yields a
 continuous bilinear form on two spaces of test functions supported in fixed compact sets, and
 hence finite-order bounds for it.
 
-Without first countability, a separately continuous bilinear map `B : E × F → G` with `E`
-barrelled is still **hypocontinuous**: `x ↦ B(x, ·)` is continuous from `E` to `F →L[𝕜] G` with the
-topology of uniform convergence on bounded sets
-(`LinearMap.continuous_of_barrelledSpace`). For a bounded set `S ⊆ F`, the continuous
-linear maps `B(·, y)`, `y ∈ S`, are pointwise bounded, since each `B(x, ·)` maps `S` to a bounded
-set, so they are equicontinuous by the Banach–Steinhaus theorem, and `B(x, y) → 0` uniformly in
-`y ∈ S` as `x → 0`. Spaces of test functions are not first countable; when they are barrelled,
-this makes the operator `ψ ↦ K (· ⊗ ψ)` of a Schwartz kernel `K` continuous.
+Without first countability, a separately continuous bilinear map $`B : E \times F \to G` with $`E`
+barrelled is still *hypocontinuous*: $`x \mapsto B(x, \cdot)` is continuous from $`E` to the
+space of continuous linear maps $`F \to G` with the topology of uniform convergence on bounded sets
+({forward}`LinearMap.continuous_of_barrelledSpace`). For a bounded set $`S \subseteq F`, the
+continuous linear maps $`B(\cdot, y)`, $`y \in S`, are pointwise bounded, since each $`B(x, \cdot)`
+maps $`S` to a bounded set, so they are equicontinuous by the Banach–Steinhaus theorem, and
+$`B(x, y) \to 0` uniformly in $`y \in S` as $`x \to 0`. Spaces of test functions are not first
+countable; when they are barrelled, this makes the operator $`\psi \mapsto K (\cdot \otimes \psi)`
+of a Schwartz kernel $`K` continuous.
 
 ## Main results
 
-* `Bornology.IsVonNBounded.uniformEquicontinuous`, `Bornology.IsVonNBounded.equicontinuous`: von
-  Neumann bounded families of continuous semilinear maps out of a barrelled space into a
-  polynormable space are uniformly equicontinuous and equicontinuous.
-* `LinearMap.continuous_uncurry_of_barrelledSpace`: a separately continuous bilinear map on the
-  product of a first countable barrelled space and a first countable space is continuous.
-* `LinearMap.continuous_of_barrelledSpace`: a separately continuous bilinear map on the
+* {forward}`Bornology.IsVonNBounded.uniformEquicontinuous`,
+  {forward}`Bornology.IsVonNBounded.equicontinuous`: von Neumann bounded families of continuous
+  semilinear maps out of a barrelled space into a polynormable space are uniformly equicontinuous
+  and equicontinuous.
+* {forward}`LinearMap.continuous_uncurry_of_barrelledSpace`: a separately continuous bilinear map on
+  the product of a first countable barrelled space and a first countable space is continuous.
+* {forward}`LinearMap.continuous_of_barrelledSpace`: a separately continuous bilinear map on the
   product of a barrelled space and a topological vector space, with values in a locally convex
   (polynormable) space, is hypocontinuous.
 
 ## References
 
-* N. Bourbaki, *Topological Vector Spaces*, Chapter III, §4, no. 2, and §5, no. 3, Proposition 6
+* N. Bourbaki, _Topological Vector Spaces_, Chapter III, §4, no. 2, and §5, no. 3, Proposition 6
   and Corollary 1.
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Theorem 34.1 and
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Theorem 34.1 and
   Corollary 1.
 -/
 
@@ -113,10 +119,10 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
 
 namespace LinearMap
 
-/-- **Separately continuous bilinear maps on barrelled spaces are continuous.** A bilinear map
-`B : E × F → G` into a locally convex space, continuous in each variable, is jointly continuous
-when `E` is barrelled and `E` and `F` are first countable, for instance when both are Fréchet
-spaces. -/
+/-- *Separately continuous bilinear maps on barrelled spaces are continuous.* A bilinear map
+$`B : E \times F \to G` into a locally convex space, continuous in each variable, is jointly
+continuous when {lean}`E` is barrelled and {lean}`E` and {lean}`F` are first countable, for instance
+when both are Fréchet spaces. -/
 theorem continuous_uncurry_of_barrelledSpace (B : E →ₗ[𝕜] F →ₗ[𝕜] G)
     (h₁ : ∀ y, Continuous fun x ↦ B x y) (h₂ : ∀ x, Continuous (B x)) :
     Continuous fun z : E × F ↦ B z.1 z.2 := by
@@ -155,12 +161,13 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
 
 namespace LinearMap
 
-/-- **Separately continuous bilinear maps on a barrelled space are hypocontinuous.** Let
-`B : E × F → G` be bilinear into a locally convex space, continuous in each variable, with `E`
-barrelled. In curried form, `x ↦ B(x, ·)` is then continuous from `E` to `F →L[𝕜] G` with the
-topology of uniform convergence on bounded sets: `B(x, y) → 0` uniformly in `y` in each bounded set
-as `x → 0`. Compare `ContinuousLinearMap.continuous_of_continuous_uncurry`, which assumes joint
-continuity of `B` instead of barrelledness of `E`. -/
+/-- *Separately continuous bilinear maps on a barrelled space are hypocontinuous.* Let
+$`B : E \times F \to G` be bilinear into a locally convex space, continuous in each variable, with
+{lean}`E` barrelled. In curried form, $`x \mapsto B(x, \cdot)` is then continuous from {lean}`E` to
+{lean}`F →L[𝕜] G` with the topology of uniform convergence on bounded sets: $`B(x, y) \to 0`
+uniformly in $`y` in each bounded set as $`x \to 0`. Compare
+{name}`ContinuousLinearMap.continuous_of_continuous_uncurry`, which assumes joint continuity of
+{lean}`B` instead of barrelledness of {lean}`E`. -/
 theorem continuous_of_barrelledSpace (B : E →ₗ[𝕜] F →L[𝕜] G)
     (hB : ∀ y, Continuous fun x ↦ B x y) : Continuous B := by
   let _ : UniformSpace E := IsTopologicalAddGroup.rightUniformSpace E

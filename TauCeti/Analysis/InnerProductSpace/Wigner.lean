@@ -12,57 +12,70 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import TauCeti.Analysis.Convex.Uniform.Basic
 import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.OfMapSMul
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wigner's theorem
 
-Let `H` and `K` be complex inner product spaces and `ℙ ℂ H`, `ℙ ℂ K` their spaces of rays, with
-the transition probability `Projectivization.rayTransitionProbability`. **Wigner's theorem** states
-that every surjection `Φ : ℙ ℂ H → ℙ ℂ K` preserving the transition probability is induced by a
-unitary or an antiunitary operator `H → K`. For `K = H` this is an element of the
-unitary–antiunitary group `TauCeti.unitaryAntiunitary H`. No completeness or separability is
-needed.
+Let $`H` and $`K` be complex inner product spaces and $`\mathbb{P} \mathbb{C} H`,
+$`\mathbb{P} \mathbb{C} K` their spaces of rays, with the transition probability
+{name}`Projectivization.rayTransitionProbability`. *Wigner's theorem* states that every surjection
+$`\Phi : \mathbb{P} \mathbb{C} H \to \mathbb{P} \mathbb{C} K` preserving the transition probability
+is induced by a unitary or an antiunitary operator $`H \to K`. For $`K = H` this is an element of
+the unitary–antiunitary group {name}`TauCeti.unitaryAntiunitary` of $`H`. No completeness or
+separability is needed.
 
 Combined with the faithfulness of the ray action in complex dimension at least two
-(`TauCeti.ProjectiveUnitaryAntiunitary.toPermHom_injective`), this identifies the projective
-unitary–antiunitary group `PUA(H)` with the group `TauCeti.rayTransitionAut ℂ H` of
-transition-probability-preserving bijections of the rays.
+({name}`TauCeti.ProjectiveUnitaryAntiunitary.toPermHom_injective`), this identifies the projective
+unitary–antiunitary group $`\operatorname{PUA}(H)` with the group
+$`\operatorname{rayTransitionAut}(\mathbb{C}, H)` of transition-probability-preserving bijections of
+the rays.
 
 ## Main definitions
 
-* `TauCeti.ProjectiveUnitaryAntiunitary.mulEquivRayTransitionAut`: for `1 < Module.rank ℂ H`, the
-  isomorphism `PUA(H) ≃* rayTransitionAut ℂ H` given by the action on rays.
+* {forward}`TauCeti.ProjectiveUnitaryAntiunitary.mulEquivRayTransitionAut`: for
+  $`1 < \operatorname{rank}_{\mathbb{C}}(H)`, the isomorphism
+  $`\operatorname{PUA}(H) \simeq_{*} \operatorname{rayTransitionAut}(\mathbb{C}, H)` given by the
+  action on rays.
 
 ## Main statements
 
-* `TauCeti.wigner_reconstruction_map`: a transition-probability-preserving surjection
-  `ℙ ℂ H → ℙ ℂ K` is the projectivization of a complex-linear or of a conjugate-linear isometric
-  equivalence `H → K`.
-* `TauCeti.wigner_reconstruction`: a transition-probability-preserving surjection of the rays of
-  `H` is the action of an element of `UA(H)`.
-* `TauCeti.ProjectiveUnitaryAntiunitary.range_toPermHom`: the image of `PUA(H)` in the
-  permutations of the rays is exactly `rayTransitionAut ℂ H`.
+* {forward}`TauCeti.wigner_reconstruction_map`: a transition-probability-preserving surjection
+  $`\mathbb{P} \mathbb{C} H \to \mathbb{P} \mathbb{C} K` is the projectivization of a complex-linear
+  or of a conjugate-linear isometric equivalence $`H \to K`.
+* {forward}`TauCeti.wigner_reconstruction`: a transition-probability-preserving surjection of the
+  rays of $`H` is the action of an element of $`\operatorname{UA}(H)`.
+* {forward}`TauCeti.ProjectiveUnitaryAntiunitary.range_toPermHom`: the image of
+  $`\operatorname{PUA}(H)` in the permutations of the rays is exactly
+  $`\operatorname{rayTransitionAut}(\mathbb{C}, H)`.
 
 ## Implementation notes
 
-The proof is basis-free. Choose for every vector `x` a vector `φ x` on the ray `Φ [x]` with
-`‖φ x‖ = ‖x‖`, so that `‖⟪φ x, φ y⟫‖ = ‖⟪x, y⟫‖`. Surjectivity of `Φ` and orthogonality
-preservation give `φ (x + y) ∈ span {φ x, φ y}`. Fix a unit vector `u` and, for `y ⊥ u`, fix the
-phase of `φ (u + y)` so that it reads `φ u + g y` with `g y ⊥ φ u`. Then `g y` lies on the ray of
-`φ y`, and comparing `‖1 + ⟪g y, g z⟫‖ = ‖1 + ⟪y, z⟫‖` with `‖⟪g y, g z⟫‖ = ‖⟪y, z⟫‖` shows that
-`g` preserves the real parts of inner products, so it is an isometry of `(ℂ ∙ u)ᗮ` fixing `0`, hence
-real linear by strict convexity (`Isometry.affineIsometryOfStrictConvexSpace`). Thus
-`x ↦ g (x - ⟪u, x⟫ • u)` is real linear, and it sends `i • x` to `± i` times the image of `x`;
-additivity forces one common sign, so the map is complex linear or conjugate linear. The operator
-is `x ↦ σ ⟪u, x⟫ • φ u + g (x - ⟪u, x⟫ • u)` for the corresponding `σ ∈ {id, conj}`.
+The proof is basis-free. Choose for every vector $`x` a vector $`\varphi x` on the ray $`\Phi [x]`
+with $`\|\varphi x\| = \|x\|`, so that
+$`\|\langle \varphi(x), \varphi(y)\rangle\| = \|\langle x, y\rangle\|`. Surjectivity of $`\Phi` and
+orthogonality preservation give $`\varphi(x + y) \in \operatorname{span}\{\varphi(x), \varphi(y)\}`.
+Fix a unit vector $`u` and, for $`y \bot u`, fix the phase of $`\varphi (u + y)` so that it reads
+$`\varphi u + g y` with $`g y \bot \varphi u`. Then $`g(y)` lies on the ray of $`\varphi y`, and
+comparing $`\|1 + \langle g(y), g(z)\rangle\| = \|1 + \langle y, z\rangle\|` with
+$`\|\langle g(y), g(z)\rangle\| = \|\langle y, z\rangle\|` shows that $`g` preserves the real parts
+of inner products, so it is an isometry of $`(\mathbb{C} \cdot u)^{\perp}` fixing $`0`, hence real
+linear by strict convexity ({name}`Isometry.affineIsometryOfStrictConvexSpace`). Thus
+$`x \mapsto g(x - \langle u, x\rangle \cdot u)` is real linear, and it sends $`i \cdot x` to
+$`\pm i` times the image of $`x`; additivity forces one common sign, so the map is complex linear or
+conjugate linear. The operator is
+$`x \mapsto \sigma(\langle u, x\rangle) \cdot \varphi(u) + g(x - \langle u, x\rangle \cdot u)` for
+the corresponding $`\sigma \in \{\operatorname{id}, \operatorname{conj}\}`.
 
 ## References
 
-* E. P. Wigner, *Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren*,
+* E. P. Wigner, _Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren_,
   Vieweg, 1931.
-* V. Bargmann, *Note on Wigner's theorem on symmetry operations*, J. Math. Phys. 5 (1964),
+* V. Bargmann, _Note on Wigner's theorem on symmetry operations_, J. Math. Phys. 5 (1964),
   862–868.
-* D. S. Freed, *On Wigner's theorem*, Geometry & Topology Monographs 18 (2012), 83–89.
+* D. S. Freed, _On Wigner's theorem_, Geometry & Topology Monographs 18 (2012), 83–89.
 -/
 
 public section
@@ -84,8 +97,8 @@ section Lift
 variable (Φ : (ℙ ℂ H) → ℙ ℂ K)
 
 open Classical in
-/-- A vector lift of a ray map: a nonzero `x` goes to the vector of norm `‖x‖` on the ray
-`Φ [x]` in the direction of its chosen representative. -/
+/-- A vector lift of a ray map: a nonzero {lean}`x` goes to the vector of norm $`\|x\|` on the ray
+$`\Phi [x]` in the direction of its chosen representative. -/
 private def rayLift (x : H) : K :=
   if hx : x = 0 then 0 else ((‖x‖ / ‖(Φ (mk ℂ x hx)).rep‖ : ℝ) : ℂ) • (Φ (mk ℂ x hx)).rep
 
@@ -142,8 +155,9 @@ private theorem inner_rayLift_eq_zero_iff {x y : H} :
 variable (hsurj : Function.Surjective Φ)
 include hsurj
 
-/-- The lift of a sum lies in the span of the lifts: a vector orthogonal to `φ x` and `φ y` is,
-up to a scalar, the lift of a vector orthogonal to `x` and `y`, hence orthogonal to `φ (x + y)`. -/
+/-- The lift of a sum lies in the span of the lifts: a vector orthogonal to $`\varphi x` and
+$`\varphi y` is, up to a scalar, the lift of a vector orthogonal to {lean}`x` and {lean}`y`, hence
+orthogonal to $`\varphi (x + y)`. -/
 private theorem rayLift_add_mem_span (x y : H) :
     rayLift Φ (x + y) ∈ Submodule.span ℂ {rayLift Φ x, rayLift Φ y} := by
   set S := Submodule.span ℂ {rayLift Φ x, rayLift Φ y}
@@ -175,8 +189,8 @@ section Gauge
 
 variable (Φ : (ℙ ℂ H) → ℙ ℂ K) (u : H)
 
-/-- For `y ⊥ u`, the lift of `u + y`, rescaled by a phase so that its component along `φ u` is
-`φ u`, minus `φ u`. -/
+/-- For $`y \bot u`, the lift of $`u + y`, rescaled by a phase so that its component along
+$`\varphi u` is $`\varphi u`, minus $`\varphi u`. -/
 private def gauge (y : H) : K :=
   (⟪rayLift Φ u, rayLift Φ (u + y)⟫_ℂ)⁻¹ • rayLift Φ (u + y) - rayLift Φ u
 
@@ -238,7 +252,7 @@ private theorem norm_one_add_inner_gauge {y z : H} (hy : ⟪u, y⟫_ℂ = 0) (hz
 variable (hsurj : Function.Surjective Φ)
 include hsurj
 
-/-- `g y` is a unimodular multiple of `φ y`. -/
+/-- $`g(y)` is a unimodular multiple of $`\varphi y`. -/
 private theorem exists_gauge_eq_smul {y : H} (hy : ⟪u, y⟫_ℂ = 0) :
     ∃ c : ℂ, ‖c‖ = 1 ∧ gauge Φ u y = c • rayLift Φ y := by
   rcases eq_or_ne y 0 with rfl | hy0
@@ -264,7 +278,7 @@ private theorem norm_inner_gauge {y z : H} (hy : ⟪u, y⟫_ℂ = 0) (hz : ⟪u,
   rw [hc, hd, inner_smul_left, inner_smul_right]
   simp [hc1, hd1, norm_inner_rayLift hΦ]
 
-/-- `g` preserves the real parts of inner products on the orthogonal complement of `u`. -/
+/-- $`g` preserves the real parts of inner products on the orthogonal complement of {lean}`u`. -/
 private theorem re_inner_gauge {y z : H} (hy : ⟪u, y⟫_ℂ = 0) (hz : ⟪u, z⟫_ℂ = 0) :
     (⟪gauge Φ u y, gauge Φ u z⟫_ℂ).re = (⟪y, z⟫_ℂ).re := by
   -- `‖1 + w‖² = 1 + 2 re w + ‖w‖²` for `w = ⟪g y, g z⟫` and for `w = ⟪y, z⟫`.
@@ -274,7 +288,7 @@ private theorem re_inner_gauge {y z : H} (hy : ⟪u, y⟫_ℂ = 0) (hz : ⟪u, z
     Complex.add_im, Complex.one_im] at h₁ h₂
   linear_combination (h₁ - h₂) / 2
 
-/-- `g` sends `I • y` to `I` or `-I` times `g y`. -/
+/-- $`g` sends $`I \cdot y` to {name}`I` or $`-I` times $`g(y)`. -/
 private theorem gauge_I_smul {y : H} (hy : ⟪u, y⟫_ℂ = 0) :
     gauge Φ u (I • y) = I • gauge Φ u y ∨ gauge Φ u (I • y) = -(I • gauge Φ u y) := by
   have hIy : ⟪u, I • y⟫_ℂ = 0 := by rw [inner_smul_right, hy, mul_zero]
@@ -305,7 +319,7 @@ private theorem gauge_I_smul {y : H} (hy : ⟪u, y⟫_ℂ = 0) :
   · exact Or.inl (by rw [hl, h])
   · exact Or.inr (by rw [hl, h, neg_smul])
 
-/-- `g` is an isometry of the orthogonal complement of `u`. -/
+/-- $`g` is an isometry of the orthogonal complement of {lean}`u`. -/
 private theorem isometry_gauge : Isometry fun y : (ℂ ∙ u)ᗮ ↦ gauge Φ u y := by
   refine Isometry.of_dist_eq fun y z ↦ ?_
   have hy := Submodule.mem_orthogonal_singleton_iff_inner_right.1 y.property
@@ -326,8 +340,8 @@ variable {Φ : (ℙ ℂ H) → ℙ ℂ K} {u : H}
   (hu : ‖u‖ = 1) (hsurj : Function.Surjective Φ)
 include hΦ hu hsurj
 
-/-- The real-linear map `x ↦ g (x - ⟪u, x⟫ • u)`: the isometry `g` of `(ℂ ∙ u)ᗮ` fixes `0`, so it
-is real linear since `K` is strictly convex. -/
+/-- The real-linear map $`x \mapsto g(x - \langle u, x\rangle \cdot u)`: the isometry $`g` of
+{lean}`(ℂ ∙ u)ᗮ` fixes $`0`, so it is real linear since {lean}`K` is strictly convex. -/
 private def gaugeLinear : H →ₗ[ℝ] K :=
   have := InnerProductSpace.uniformConvexSpace ℂ (F := K)
   (isometry_gauge hΦ hu hsurj).affineIsometryOfStrictConvexSpace.linearIsometry.toLinearMap ∘ₗ
@@ -350,7 +364,8 @@ private theorem gaugeLinear_I_smul (x : H) :
   exact gauge_I_smul hΦ hu hsurj
     (Submodule.mem_orthogonal_singleton_iff_inner_right.1 ((ℂ ∙ u)ᗮ.starProjection_apply_mem x))
 
-/-- The inducing operator `x ↦ σ ⟪u, x⟫ • φ u + g (x - ⟪u, x⟫ • u)`. -/
+/-- The inducing operator
+$`x \mapsto \sigma(\langle u, x\rangle) \cdot \varphi(u) + g(x - \langle u, x\rangle \cdot u)`. -/
 private def wignerOp (σ : ℂ →ₐ[ℝ] ℂ) : H →ₗ[ℝ] K :=
   (σ.toLinearMap.comp ((innerₛₗ ℂ u).restrictScalars ℝ)).smulRight (rayLift Φ u) +
     gaugeLinear hΦ hu hsurj
@@ -384,7 +399,7 @@ private theorem norm_wignerOp (x : H) : ‖wignerOp hΦ hu hsurj σ x‖ = ‖x�
   rw [wignerOp_apply]
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 (by nlinarith)
 
-/-- The operator sends every vector `x` into the line of `φ x`. -/
+/-- The operator sends every vector {lean}`x` into the line of $`\varphi x`. -/
 private theorem exists_smul_rayLift_eq_wignerOp
     (hσ : ∀ (c : ℂ) (x : H), gaugeLinear hΦ hu hsurj (c • x) = σ c • gaugeLinear hΦ hu hsurj x)
     (x : H) :
@@ -434,7 +449,7 @@ private theorem surjective_wignerOp
     rcases Complex.real_algHom_eq_id_or_conj σ with rfl | rfl <;> simp
   rw [wignerOp_smul hΦ hu hsurj hσ, hσσ, ← ha, smul_smul, inv_mul_cancel₀ ha0, one_smul]
 
-/-- Wigner's theorem, with the operator built from a fixed unit vector `u`. -/
+/-- Wigner's theorem, with the operator built from a fixed unit vector {lean}`u`. -/
 private theorem exists_linearIsometryEquiv_map_eq :
     (∃ U : H ≃ₗᵢ[ℂ] K, ∀ p, Φ p = p.map U.toLinearEquiv.toLinearMap U.injective) ∨
       ∃ U : H ≃ₗᵢ⋆[ℂ] K, ∀ p, Φ p = p.map U.toLinearEquiv.toLinearMap U.injective := by
@@ -466,7 +481,7 @@ end Operator
 
 /-! ### Wigner's theorem -/
 
-/-- **Wigner's theorem**: a surjection between the rays of two complex inner product spaces
+/-- *Wigner's theorem*: a surjection between the rays of two complex inner product spaces
 preserving the transition probability is the projectivization of a complex-linear or of a
 conjugate-linear isometric equivalence. -/
 theorem wigner_reconstruction_map {Φ : (ℙ ℂ H) → ℙ ℂ K} (hsurj : Function.Surjective Φ)
@@ -485,9 +500,9 @@ theorem wigner_reconstruction_map {Φ : (ℙ ℂ H) → ℙ ℂ K} (hsurj : Func
   obtain ⟨x, hx⟩ := exists_ne (0 : H)
   exact exists_linearIsometryEquiv_map_eq hΦ (norm_smul_inv_norm (𝕜 := ℂ) hx) hsurj
 
-/-- **Wigner's theorem** for the rays of one complex inner product space: a surjection of the rays
+/-- *Wigner's theorem* for the rays of one complex inner product space: a surjection of the rays
 preserving the transition probability is the action of a unitary or an antiunitary operator, that
-is, of an element of `UA(H)`. -/
+is, of an element of $`\operatorname{UA}(H)`. -/
 theorem wigner_reconstruction {Φ : (ℙ ℂ H) → ℙ ℂ H} (hsurj : Function.Surjective Φ)
     (hΦ : ∀ p q, (Φ p).rayTransitionProbability (Φ q) = p.rayTransitionProbability q) :
     ∃ g : unitaryAntiunitary H, ∀ p, Φ p = g • p := by
@@ -517,7 +532,8 @@ theorem rayTransitionProbability_smul (g : ProjectiveUnitaryAntiunitary H) (p q 
   rw [mk_smul, mk_smul, unitaryAntiunitary.rayTransitionProbability_smul]
 
 /-- The image of the projective unitary–antiunitary group in the permutations of the rays is the
-group of transition-probability-preserving bijections; the inclusion `⊇` is Wigner's theorem. -/
+group of transition-probability-preserving bijections; the inclusion $`\supseteq` is Wigner's
+theorem. -/
 theorem range_toPermHom : (toPermHom H).range = rayTransitionAut ℂ H := by
   ext Φ
   refine ⟨?_, fun hΦ ↦ ?_⟩
@@ -528,8 +544,8 @@ theorem range_toPermHom : (toPermHom H).range = rayTransitionAut ℂ H := by
     exact ⟨g, Equiv.ext fun p ↦ by rw [toPermHom_mk_apply, hg]⟩
 
 /-- In complex dimension at least two, the action on rays identifies the projective
-unitary–antiunitary group `PUA(H)` with the group of transition-probability-preserving bijections
-of the rays. -/
+unitary–antiunitary group $`\operatorname{PUA}(H)` with the group of
+transition-probability-preserving bijections of the rays. -/
 def mulEquivRayTransitionAut (h : 1 < Module.rank ℂ H) :
     ProjectiveUnitaryAntiunitary H ≃* rayTransitionAut ℂ H :=
   (MonoidHom.ofInjective (toPermHom_injective h)).trans (MulEquiv.subgroupCongr range_toPermHom)

@@ -14,6 +14,9 @@ import TauCeti.LinearAlgebra.Matrix.Triangular.Intertwining
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.RingTheory.Polynomial.RootEnumeration
 import TauCeti.RingTheory.Polynomial.Vieta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary Schur triangularization
@@ -26,21 +29,21 @@ gives the same ordered diagonal. This is the triangular representation used in t
 change of variables for complex Ginibre matrices. Existence also holds for real matrices with
 split characteristic polynomial.
 
-The same holds for an operator `T` on a finite-dimensional inner product space: its matrix in
-some orthonormal basis is upper triangular with a prescribed diagonal `d` exactly when the
-characteristic polynomial of `T` factors as `∏ i, (X - C (d i))` over the scalar field
-(`LinearMap.exists_orthonormalBasis_isUpperTriangular_diag_iff`). The triangularizing basis is
-obtained by applying `Matrix.exists_unitary_isUpperTriangular_diag_iff` to the matrix of `T` in a
-reference orthonormal basis and transporting that basis along the unitary matrix, viewed as a
-linear isometry via `Matrix.UnitaryGroup.toLinearIsometryEquiv`. Over `ℂ` the characteristic
-polynomial always splits, so every enumeration of its roots with multiplicity occurs
-(`LinearMap.exists_orthonormalBasis_isUpperTriangular_diag`).
+The same holds for an operator $`T` on a finite-dimensional inner product space: its matrix in some
+orthonormal basis is upper triangular with a prescribed diagonal $`d` exactly when the
+characteristic polynomial of $`T` factors as $`\prod_i (X - C(d(i)))` over the scalar field
+({forward}`LinearMap.exists_orthonormalBasis_isUpperTriangular_diag_iff`). The triangularizing basis
+is obtained by applying {forward}`Matrix.exists_unitary_isUpperTriangular_diag_iff` to the matrix of
+$`T` in a reference orthonormal basis and transporting that basis along the unitary matrix, viewed
+as a linear isometry via {name}`Matrix.UnitaryGroup.toLinearIsometryEquiv`. Over $`\mathbb{C}` the
+characteristic polynomial always splits, so every enumeration of its roots with multiplicity occurs
+({forward}`LinearMap.exists_orthonormalBasis_isUpperTriangular_diag`).
 
 ## References
 
 * J. B. Hough, M. Krishnapur, Y. Peres and B. Virág,
-  *Zeros of Gaussian Analytic Functions and Determinantal Point Processes*, §6.3.
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, Cambridge University Press, 1985:
+  _Zeros of Gaussian Analytic Functions and Determinantal Point Processes_, §6.3.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, Cambridge University Press, 1985:
   Theorem 2.3.1 (p. 79).
 -/
 
@@ -171,7 +174,7 @@ private theorem exists_unitary_isUpperTriangular_diag_fin {n : ℕ}
           (congr_fun₂ hC (Sum.inr a) (Sum.inr a)).trans (congrFun hdiag a)
     exact ⟨U * W, hUpper, hDiag⟩
 
-/-- **Ordered Schur triangularization.** A tuple is the diagonal of an upper triangular unitary
+/-- *Ordered Schur triangularization.* A tuple is the diagonal of an upper triangular unitary
 conjugate of A exactly when it lists the characteristic roots of A with their multiplicities. -/
 theorem exists_unitary_isUpperTriangular_diag_iff {ι : Type*} [Fintype ι] [LinearOrder ι]
     (A : Matrix ι ι 𝕜) (d : ι → 𝕜) :
@@ -207,7 +210,7 @@ theorem exists_unitary_isUpperTriangular_diag_iff {ι : Type*} [Fintype ι] [Lin
       ext i
       simpa using congrFun hdiag (e.symm i)
 
-/-- A square matrix over an `RCLike` field with split characteristic polynomial has an upper
+/-- A square matrix over an {name}`RCLike` field with split characteristic polynomial has an upper
 triangular unitary conjugate. -/
 theorem exists_unitary_isUpperTriangular_of_splits {ι : Type*} [Fintype ι] [LinearOrder ι]
     (A : Matrix ι ι 𝕜) (hs : A.charpoly.Splits) :
@@ -222,7 +225,7 @@ theorem exists_unitary_isUpperTriangular_of_splits {ι : Type*} [Fintype ι] [Li
 
 end Ordered
 
-/-- **Schur triangularization.** Every complex square matrix has an upper triangular unitary
+/-- *Schur triangularization.* Every complex square matrix has an upper triangular unitary
 conjugate. -/
 theorem exists_unitary_isUpperTriangular {ι : Type*} [Fintype ι] [LinearOrder ι]
     (A : Matrix ι ι ℂ) : ∃ U : unitaryGroup ι ℂ, (star U.val * A * U.val).IsUpperTriangular :=
@@ -303,10 +306,10 @@ namespace LinearMap
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] [Fintype ι] [LinearOrder ι]
 
-/-- **Schur triangularization of an operator.** A tuple `d` is the diagonal of an upper
-triangular matrix of `T` in some orthonormal basis exactly when the characteristic polynomial of
-`T` is `∏ i, (X - C (d i))`, that is, when it splits over `𝕜` and `d` lists its roots with their
-multiplicities. -/
+/-- *Schur triangularization of an operator.* A tuple {lean}`d` is the diagonal of an upper
+triangular matrix of {lean}`T` in some orthonormal basis exactly when the characteristic polynomial
+of {lean}`T` is {lean}`∏ i, (X - C (d i))`, that is, when it splits over {lean}`𝕜` and {lean}`d`
+lists its roots with their multiplicities. -/
 theorem exists_orthonormalBasis_isUpperTriangular_diag_iff (T : E →ₗ[𝕜] E) (d : ι → 𝕜) :
     (∃ e : OrthonormalBasis ι 𝕜 E, (toMatrix e.toBasis e.toBasis T).IsUpperTriangular ∧
       (toMatrix e.toBasis e.toBasis T).diag = d) ↔
@@ -336,9 +339,9 @@ theorem exists_orthonormalBasis_isUpperTriangular_diag_iff (T : E →ₗ[𝕜] E
       rw [← heb, ← hbe, basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix]
     exact ⟨e, hmatrix ▸ hU, hmatrix ▸ hdU⟩
 
-/-- **Schur triangularization of a complex operator.** For every enumeration `α` of the
-characteristic roots of `T`, with their multiplicities, the matrix of `T` in some orthonormal
-basis is upper triangular with diagonal `α`. -/
+/-- *Schur triangularization of a complex operator.* For every enumeration {lean}`α` of the
+characteristic roots of {lean}`T`, with their multiplicities, the matrix of {lean}`T` in some
+orthonormal basis is upper triangular with diagonal {lean}`α`. -/
 theorem exists_orthonormalBasis_isUpperTriangular_diag {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] (T : E →ₗ[ℂ] E) {α : ι → ℂ}
     (hα : Multiset.map α Finset.univ.val = T.charpoly.roots) :

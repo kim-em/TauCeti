@@ -25,9 +25,10 @@ $`E \to F` ($`\mathbb{k}`-linear).
 
 When $`E` and $`F` are finite-dimensional, the operator norm, the Frobenius norm, the Ky Fan norms
 and the nuclear norm are the standard examples; they are constructed in the neighbouring files
-{module}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.OpNorm`,
-{module}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius` and
-{module}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.KyFan` of this directory.
+{module -checked}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.OpNorm`,
+{module -checked}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius` and
+{module -checked}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.KyFan`
+of this directory.
 
 This file sets up the structure together with the elementary vocabulary for comparing its
 values:
@@ -48,8 +49,8 @@ values:
 
 ## Main declarations
 
-* {forward}`TauCeti.UnitarilyInvariantSeminorm`: seminorms on {lean}`E →ₗ[𝕜] F` invariant under
-  unitaries of the source and of the target.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm`: seminorms on the $`\mathbb{k}`-linear maps
+  $`E \to F` invariant under unitaries of the source and of the target.
 * {forward}`LinearMap.twoSidedUnitaryOrbit`: the set of maps $`U C V` with $`U`, $`V` unitary.
 * {forward}`LinearMap.mem_twoSidedUnitaryOrbit_iff_singularValues_eq`: two maps lie in the same
   orbit exactly when they have the same singular values.
@@ -170,7 +171,7 @@ theorem mem_twoSidedUnitaryOrbit_iff_singularValues_eq [FiniteDimensional 𝕜 E
   ext x
   simp
 
-/-! ### The convex hull of the two-sided unitary orbit -/
+/-! # The convex hull of the two-sided unitary orbit -/
 
 /-- The *convex hull of the two-sided unitary orbit* of {lean}`C`: the convex combinations
 $`\sum_i t_i \cdot X_i` of maps $`X_i` in the two-sided unitary orbit of {lean}`C`, with real
@@ -357,7 +358,7 @@ theorem map_eq_of_singularValues_eq [FiniteDimensional 𝕜 E] [FiniteDimensiona
   N.map_eq_of_mem_twoSidedUnitaryOrbit
     (LinearMap.mem_twoSidedUnitaryOrbit_iff_singularValues_eq.mpr h)
 
-/-! ### Transport along isometric isomorphisms -/
+/-! # Transport along isometric isomorphisms -/
 
 /-- The value of {lean}`N` on maps {lean}`E' →ₗ[𝕜] F'` read through isometric isomorphisms
 $`E \simeq E'` and $`F \simeq F'`; {forward}`UnitarilyInvariantSeminorm.arrowCongr` packages it as
@@ -407,7 +408,7 @@ theorem arrowCongr_eq_self (U : E ≃ₗᵢ[𝕜] E) (V : F ≃ₗᵢ[𝕜] F) :
   ext A
   rw [arrowCongr_apply, map_linearIsometryEquiv_comp_comp]
 
-/-! ### Transport to the adjoint maps -/
+/-! # Transport to the adjoint maps -/
 
 section Adjoint
 
@@ -433,7 +434,7 @@ theorem compAdjoint_compAdjoint : N.compAdjoint.compAdjoint = N := by
 
 end Adjoint
 
-/-! ### The operator modulus -/
+/-! # The operator modulus -/
 
 /-- *Modulus invariance.* A unitarily invariant seminorm on the endomorphisms of a
 finite-dimensional inner product space takes the same value at an endomorphism {lean}`A` and at its
@@ -443,7 +444,7 @@ theorem map_operatorAbs [FiniteDimensional 𝕜 E] (N : UnitarilyInvariantSemino
     (A : E →ₗ[𝕜] E) : N A.operatorAbs = N A :=
   N.map_eq_of_singularValues_eq A.singularValues_operatorAbs
 
-/-! ### Orthogonal projections -/
+/-! # Orthogonal projections -/
 
 /-- *Checkerboard contraction.* For any {lean}`H`, the off-diagonal difference
 $`H P_U - P_V H` has no larger unitarily invariant seminorm than {lean}`H`.
@@ -502,7 +503,7 @@ theorem map_comp_starProjection_le (N : UnitarilyInvariantSeminorm 𝕜 E F) (U 
 
 end UnitarilyInvariantSeminorm
 
-/-! ### Finite orbit certificates -/
+/-! # Finite orbit certificates -/
 
 /-- A *finite unitary orbit certificate* for {lean}`X` over {lean}`C`, indexed by a finite type
 {lean}`ι`: a representation $`X = \sum_i a_i \cdot U_i \circ C \circ V_i` of {lean}`X` as a linear

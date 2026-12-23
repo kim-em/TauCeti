@@ -9,36 +9,40 @@ public import TauCeti.Analysis.LocallyConvex.Mazur
 public import Mathlib.Analysis.Convex.Quasiconvex
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasiconvex energies at weak limits, by Mazur's lemma
 
-Let `f` be a function, quasiconvex on a set `s` of a locally convex space `E` (for instance
-convex), and lower semicontinuous within `s` at a point `x` in the original topology. If a family
-`uᵢ` in `s` converges weakly to `x`, then
+Let $`f` be a function, quasiconvex on a set $`s` of a locally convex space $`E` (for instance
+convex), and lower semicontinuous within $`s` at a point $`x` in the original topology. If a family
+$`u_i` in $`s` converges weakly to $`x`, then
 
-`f x ≤ liminf f (uᵢ)`
+$`f x \le \liminf f (u_i)`
 
-(`QuasiconvexOn.le_liminf_of_tendsto_weak`, for `f` valued in a densely ordered complete linear
-order such as `EReal` or `ℝ≥0∞`, so that no boundedness is needed). The proof is Mazur's lemma:
-if `f (uᵢ) ≤ c` frequently, the weak limit `x` lies in the closure, in the original topology, of
-the convex hull of those `uᵢ` (`TauCeti.mem_closure_convexHull_range_of_tendsto_weak`), and that
-hull lies in the convex sublevel set `{y ∈ s | f y ≤ c}`; lower semicontinuity at `x` then gives
-`f x ≤ c` (`QuasiconvexOn.le_of_tendsto_weak_of_frequently_le`). The family is only used along
-the indices where `f (uᵢ) ≤ c`, that is along a subfamily realizing the lower limit: convex
+({forward}`QuasiconvexOn.le_liminf_of_tendsto_weak`, for $`f` valued in a densely ordered complete
+linear order such as {name}`EReal` or $`\mathbb{R}\ge0\infty`, so that no boundedness is needed).
+The proof is Mazur's lemma: if $`f (u_i) \le c` frequently, the weak limit $`x` lies in the closure,
+in the original topology, of the convex hull of those $`u_i`
+({name}`TauCeti.mem_closure_convexHull_range_of_tendsto_weak`), and that hull lies in the convex
+sublevel set $`\{y \in s \mid f(y) \le c\}`; lower semicontinuity at $`x` then gives $`f x \le c`
+({forward}`QuasiconvexOn.le_of_tendsto_weak_of_frequently_le`). The family is only used along the
+indices where $`f (u_i) \le c`, that is along a subfamily realizing the lower limit: convex
 combinations of the whole family do not control the limiting energy.
 
-Only lower semicontinuity at the limit point is used, and `s` need not be closed. Global weak
-lower semicontinuity of lower semicontinuous quasiconvex functions is
-`QuasiconvexOn.lowerSemicontinuous_comp_toWeakSpace_symm`; this file gives the sequential route.
-For a complex space, quasiconvexity is real quasiconvexity.
+Only lower semicontinuity at the limit point is used, and $`s` need not be closed. Global weak lower
+semicontinuity of lower semicontinuous quasiconvex functions is
+{name (scope := "TauCeti.Analysis.LocallyConvex.WeakSpace.Basic")}`QuasiconvexOn.lowerSemicontinuous_comp_toWeakSpace_symm`;
+this file gives the sequential route. For a complex space, quasiconvexity is real quasiconvexity.
 
 ## Main results
 
-* `QuasiconvexOn.le_of_tendsto_weak_of_frequently_le`: a bound `f (uᵢ) ≤ c` holding frequently
-  passes to the weak limit.
-* `QuasiconvexOn.le_liminf_of_tendsto_weak`: `f x ≤ liminf f (uᵢ)`, in a densely ordered
-  complete linear order.
+* {forward}`QuasiconvexOn.le_of_tendsto_weak_of_frequently_le`: a bound $`f (u_i) \le c` holding
+  frequently passes to the weak limit.
+* {forward}`QuasiconvexOn.le_liminf_of_tendsto_weak`: $`f x \le \liminf f (u_i)`, in a densely
+  ordered complete linear order.
 -/
 
 public section
@@ -53,9 +57,10 @@ variable {𝕜 E : Type*} [RCLike 𝕜]
 
 namespace QuasiconvexOn
 
-/-- **A quasiconvex energy at a weak limit, along a subfamily.** If `f` is quasiconvex on `s` and
-lower semicontinuous within `s` at `x`, the family `uᵢ` lies eventually in `s` and converges weakly
-to `x`, and `f (uᵢ) ≤ c` frequently, then `f x ≤ c`. -/
+/-- *A quasiconvex energy at a weak limit, along a subfamily.* If {lean}`f` is quasiconvex on
+{lean}`s` and lower semicontinuous within {lean}`s` at {lean}`x`, the family $`u_i` lies eventually
+in {lean}`s` and converges weakly to {lean}`x`, and $`f (u_i) \le c` frequently, then
+{lean}`f x ≤ c`. -/
 theorem le_of_tendsto_weak_of_frequently_le {β : Type*} [LinearOrder β] {f : E → β}
     (hf : QuasiconvexOn ℝ s f)
     (hfx : LowerSemicontinuousWithinAt f s x) (hus : ∀ᶠ i in l, u i ∈ s)
@@ -76,11 +81,12 @@ theorem le_of_tendsto_weak_of_frequently_le {β : Type*} [LinearOrder β] {f : E
   obtain ⟨y, hyU, hy⟩ := mem_closure_iff_nhds.mp hx U (hU.mem_nhds hUf.1)
   exact (hsub hy).2.not_gt (hUf.2 ⟨hyU, (hsub hy).1⟩)
 
-/-- **A quasiconvex energy is sequentially weakly lower semicontinuous at a point of lower
-semicontinuity**: if `f` is quasiconvex on `s` and lower semicontinuous within `s` at `x`, and the
-family `uᵢ` lies eventually in `s` and converges weakly to `x`, then `f x ≤ liminf f (uᵢ)`. The
-codomain is a densely ordered complete linear order (for instance `EReal` or `ℝ≥0∞`), so no
-boundedness of `f (uᵢ)` is assumed; for a real `f`, apply it to `fun y ↦ (f y : EReal)`. -/
+/-- *A quasiconvex energy is sequentially weakly lower semicontinuous at a point of lower
+semicontinuity*: if {lean}`f` is quasiconvex on {lean}`s` and lower semicontinuous within {lean}`s`
+at {lean}`x`, and the family $`u_i` lies eventually in {lean}`s` and converges weakly to {lean}`x`,
+then $`f x \le \liminf f (u_i)`. The codomain is a densely ordered complete linear order (for
+instance {name}`EReal` or $`\mathbb{R}\ge0\infty`), so no boundedness of $`f (u_i)` is assumed; for
+a real {lean}`f`, apply it to $`y \mapsto (f(y) : \operatorname{EReal})`. -/
 theorem le_liminf_of_tendsto_weak {β : Type*} [CompleteLinearOrder β] [DenselyOrdered β]
     {f : E → β} (hf : QuasiconvexOn ℝ s f)
     (hfx : LowerSemicontinuousWithinAt f s x) (hus : ∀ᶠ i in l, u i ∈ s)

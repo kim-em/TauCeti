@@ -6,21 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicities of the eigenvalues of a Hermitian matrix
 
-For a Hermitian matrix `A`, the number of indices `i` at which the sorted eigenvalue list
-`hA.eigenvalues₀` takes the value `μ` is the dimension of the eigenspace of `A` at `μ`: the
-algebraic and geometric multiplicities agree.
+For a Hermitian matrix $`A`, the number of indices $`i` at which the sorted eigenvalue list
+{name}`Matrix.IsHermitian.eigenvalues₀` of the hermiticity proof $`hA` takes the value $`\mu` is the
+dimension of the eigenspace of $`A` at $`\mu`: the algebraic and geometric multiplicities agree.
 
 ## Main results
 
-* `Matrix.IsHermitian.card_filter_eigenvalues₀_eq`: the multiplicity of `μ` in the sorted
-  eigenvalue list is the dimension of the eigenspace of `A.mulVecLin` at `μ`.
+* {forward}`Matrix.IsHermitian.card_filter_eigenvalues₀_eq`: the multiplicity of $`\mu` in the
+  sorted eigenvalue list is the dimension of the eigenspace of the linear map
+  {name (full := Matrix.mulVecLin)}`mulVecLin` of $`A` at $`\mu`.
 
-The proof is adapted from `count_adjSpectrum` in `ASGT/GraphSpectra/SpectralTheory.lean` of the
-project `lean-ASGT` (https://github.com/bjbraams/lean-ASGT), stated there for adjacency matrices.
+The proof is adapted from
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Spectrum")}`SimpleGraph.count_adjSpectrum` in
+ASGT/GraphSpectra/SpectralTheory.lean of the project
+[lean-ASGT](https://github.com/bjbraams/lean-ASGT), stated there for adjacency matrices.
 -/
 
 public section
@@ -31,8 +37,8 @@ namespace Matrix.IsHermitian
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] {A : Matrix n n 𝕜}
 
-/-- The multiplicity of `μ` in the sorted eigenvalue list of a Hermitian matrix `A` is the
-dimension of the eigenspace of `A` at `μ`. -/
+/-- The multiplicity of {lean}`μ` in the sorted eigenvalue list of a Hermitian matrix {lean}`A` is
+the dimension of the eigenspace of {lean}`A` at {lean}`μ`. -/
 theorem card_filter_eigenvalues₀_eq (hA : A.IsHermitian) (μ : ℝ) :
     Finset.card {i | hA.eigenvalues₀ i = μ} =
       finrank 𝕜 (End.eigenspace A.mulVecLin (μ : 𝕜)) := by

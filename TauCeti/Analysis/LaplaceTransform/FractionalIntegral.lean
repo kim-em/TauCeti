@@ -9,42 +9,51 @@ public import TauCeti.Analysis.LaplaceTransform.Basic
 public import TauCeti.Analysis.MellinTransform.FractionalIntegral
 import Mathlib.Analysis.Convolution
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace transform of a fractional integral
 
-Let `α > 0` and let `I^α f(t) = Γ(α)⁻¹ ∫₀^t (t - u)^(α - 1) f(u) du` be the Riemann–Liouville
-fractional integral `TauCeti.fractionalIntegral` of a function with values in a complex normed
-space. If `e^(-s t) f(t)` is integrable on `(0, ∞)` for some `s` with `0 < Re s`, then so is
-`e^(-s t) I^α f(t)`, and `𝓛[I^α f](s) = s^(-α) 𝓛[f](s)` with the principal branch of the power.
+Let $`\alpha > 0` and let
+$`I^{\alpha} f(t) = \Gamma(\alpha)^{-1} \int_0^t (t - u)^{\alpha - 1} f(u) \, du` be the
+Riemann–Liouville fractional integral {name}`TauCeti.fractionalIntegral` of a function with values
+in a complex normed space. If $`e^{-s t} f(t)` is integrable on $`(0, \infty)` for some $`s` with
+$`0 < \operatorname{Re} s`, then so is $`e^{-s t} I^{\alpha} f(t)`, and
+$`\mathcal{L}[I^{\alpha} f](s) = s^{-\alpha} \mathcal{L}[f](s)` with the principal branch of the
+power.
 
-The half-plane is needed: for `f` the indicator of `(0, 1)` the transform of `f` converges
-absolutely at every `s`, but `I^1 f = 1` on `(1, ∞)`, so `e^(-s t) I^1 f(t)` is not integrable
-for `Re s ≤ 0`.
+The half-plane is needed: for $`f` the indicator of $`(0, 1)` the transform of $`f` converges
+absolutely at every $`s`, but $`I^1 f = 1` on $`(1, \infty)`, so $`e^{-s t} I^1 f(t)` is not
+integrable for $`\operatorname{Re} s \le 0`.
 
 ## Main results
 
-* `TauCeti.hasLaplace_fractionalIntegral`: if `HasLaplace f s F`, `0 < α` and `0 < Re s`, then
-  `HasLaplace (I^α f) s (s^(-α) • F)`.
+* {forward}`TauCeti.hasLaplace_fractionalIntegral`: if $`\operatorname{HasLaplace}(f, s, F)`,
+  $`0 < \alpha` and $`0 < \operatorname{Re} s`, then
+  $`\operatorname{HasLaplace}(I^{\alpha} f, s, s^{-\alpha} \cdot F)`.
 
 ## Implementation notes
 
-`I^α f` is the convolution on `(0, ∞)` of `f` with `t^(α - 1) / Γ(α)`, whose Laplace transform is
-`s^(-α)`. Multiplication by `e^(-s t)` distributes over the convolution, so the statement follows
-from Mathlib's integrability and integral of a convolution on the half-line
-(`MeasureTheory.integrable_posConvolution`, `MeasureTheory.integral_posConvolution`).
+$`I^{\alpha} f` is the convolution on $`(0, \infty)` of $`f` with
+$`t^{\alpha - 1} / \Gamma(\alpha)`, whose Laplace transform is $`s^{-\alpha}`. Multiplication by
+$`e^{-s t}` distributes over the convolution, so the statement follows from Mathlib's integrability
+and integral of a convolution on the half-line ({name}`MeasureTheory.integrable_posConvolution`,
+{name}`MeasureTheory.integral_posConvolution`).
 
 ## References
 
-* K. Diethelm, *The Analysis of Fractional Differential Equations*, Lecture Notes in Mathematics
-  2004, Springer, 2010, Theorem 7.1, p. 134 (for real `s`).
-* E. K. Lenzi, L. R. Evangelista, *Fractional Diffusion Equations and Anomalous Diffusion*,
+* K. Diethelm, _The Analysis of Fractional Differential Equations_, Lecture Notes in Mathematics
+  2004, Springer, 2010, Theorem 7.1, p. 134 (for real $`s`).
+* E. K. Lenzi, L. R. Evangelista, _Fractional Diffusion Equations and Anomalous Diffusion_,
   Cambridge University Press, 2018, (2.28), p. 63.
-* The statement is the case of real order and base point `0` of
-  `integrableOn_exp_mul_riemannLiouvilleIntegral` and `integral_exp_mul_riemannLiouvilleIntegral`
-  in B. Braams, `lean-SFIT` (<https://github.com/bjbraams/lean-SFIT>),
-  `SFIT/FractionalIntegral/LaplaceMellin.lean`; the proof here goes through Mathlib's half-line
-  convolution instead.
+* The statement is the case of real order and base point $`0` of the source's integrability lemma
+  for $`e^{-s t}` times the Riemann–Liouville integral and the source's lemma computing the integral
+  of $`e^{-s t}` times the Riemann–Liouville integral in B. Braams,
+  [bjbraams/lean-SFIT](https://github.com/bjbraams/lean-SFIT)
+  ({url}`https://github.com/bjbraams/lean-SFIT`), [SFIT/FractionalIntegral/LaplaceMellin.lean](https://github.com/bjbraams/lean-SFIT/blob/main/SFIT/FractionalIntegral/LaplaceMellin.lean);
+  the proof here goes through Mathlib's half-line convolution instead.
 -/
 
 public section
@@ -55,8 +64,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- For `t ≥ 0`, `e^(-s t) I^α f(t)` is `Γ(α)⁻¹` times the half-line convolution at `t` of
-`u ↦ e^(-s u) f(u)` with `v ↦ v^(α - 1) e^(-s v)`. -/
+/-- For $`t \ge 0`, $`e^{-s t} I^{\alpha} f(t)` is $`\Gamma(\alpha)^{-1}` times the half-line
+convolution at {lean}`t` of $`u \mapsto e^{-s u} f(u)` with $`v \mapsto v^{\alpha - 1} e^{-s v}`. -/
 private theorem cexp_smul_fractionalIntegral_eq (α : ℝ) (f : ℝ → E) (s : ℂ) {t : ℝ} (ht : 0 ≤ t) :
     Complex.exp (-s * t) • fractionalIntegral α f t =
       (Real.Gamma α)⁻¹ • ∫ u in (0 : ℝ)..t, (ContinuousLinearMap.lsmul ℝ ℂ).flip
@@ -76,10 +85,10 @@ private theorem cexp_smul_fractionalIntegral_eq (α : ℝ) (f : ℝ → E) (s : 
   simp only [ContinuousLinearMap.flip_apply, ContinuousLinearMap.lsmul_apply]
   rw [smul_smul, mul_assoc, hexp, hpow, mul_smul, Complex.coe_smul, smul_comm]
 
-/-- **Laplace transform of a fractional integral**: let `0 < α` and `0 < Re s`. If `f` has the
-absolutely convergent Laplace transform `F` at `s`, then the Riemann–Liouville fractional integral
-`I^α f` has the absolutely convergent Laplace transform `s^(-α) F` at `s`, with the principal
-branch of the power. -/
+/-- *Laplace transform of a fractional integral*: let $`0 < \alpha` and $`0 < \operatorname{Re} s`.
+If {lean}`f` has the absolutely convergent Laplace transform {lean}`F` at {lean}`s`, then the
+Riemann–Liouville fractional integral $`I^{\alpha} f` has the absolutely convergent Laplace
+transform $`s^{-\alpha} F` at {lean}`s`, with the principal branch of the power. -/
 theorem hasLaplace_fractionalIntegral {α : ℝ} (hα : 0 < α) {f : ℝ → E} {s : ℂ} (hs : 0 < s.re)
     {F : E} (hF : HasLaplace f s F) :
     HasLaplace (fractionalIntegral α f) s (s ^ (-(α : ℂ)) • F) := by

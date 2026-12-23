@@ -7,44 +7,50 @@ module
 
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.IdentityComponent
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Half-exactness of `K₁`
+# Half-exactness of $`K_1`
 
-Let `0 → J → A → Q → 0` be an extension of C⋆-algebras, possibly without unit: star
-homomorphisms `ι : J → A` and `π : A → Q` with `ι` injective, `π` surjective and
-`Function.Exact ι π`, that is `ker π = range ι`. This file proves that the induced sequence of
-nonunital `K₁`-groups `K₁(J) → K₁(A) → K₁(Q)` is exact at `K₁(A)`
-(`TauCeti.UnitizationKOne.range_map_eq_ker_map`).
+Let $`0 \to J \to A \to Q \to 0` be an extension of C⋆-algebras, possibly without unit: star
+homomorphisms $`\iota : J \to A` and $`\pi : A \to Q` with $`\iota` injective, $`\pi` surjective and
+the pair exact ({name}`Function.Exact`), that is $`\ker \pi = \operatorname{range} \iota`.
+This file proves that the induced sequence of nonunital $`K_1`-groups
+$`K_1(J) \to K_1(A) \to K_1(Q)` is exact at $`K_1(A)`
+({forward}`TauCeti.UnitizationKOne.range_map_eq_ker_map`).
 
-Injectivity of `ι` and surjectivity of `π` cannot be dropped. Take `J = C(D)`, `A = C(𝕋)`,
-`Q = 0`, with `ι` the restriction from the closed disc to its boundary circle and `π = 0`: then
-`ι` is surjective, so `ker π = range ι`, but `K₁(C(D)) = 0` while `K₁(C(𝕋)) ≅ ℤ`. Dually, for
-`J = 0`, `A = C(𝕋)`, `Q = C(D)` and `π` the composition with a continuous surjection `D → 𝕋`,
-`π` is injective but kills the generator of `K₁(C(𝕋))`.
+Injectivity of $`\iota` and surjectivity of $`\pi` cannot be dropped. Take $`J = C(D)`,
+$`A = C(\mathbb{T})`, $`Q = 0`, with $`\iota` the restriction from the closed disc to its boundary
+circle and $`\pi = 0`: then $`\iota` is surjective, so $`\ker \pi = \operatorname{range} \iota`, but
+$`K_1(C(D)) = 0` while $`K_1(C(\mathbb{T})) \cong \mathbb{Z}`. Dually, for $`J = 0`,
+$`A = C(\mathbb{T})`, $`Q = C(D)` and $`\pi` the composition with a continuous surjection
+$`D \to \mathbb{T}`, $`\pi` is injective but kills the generator of $`K_1(C(\mathbb{T}))`.
 
 ## Main results
 
-* `TauCeti.UnitizationKOne.map_comp_map_eq_one`: the composite `K₁(J) → K₁(A) → K₁(Q)` is
-  trivial.
-* `TauCeti.UnitizationKOne.range_map_eq_ker_map`: `K₁(J) → K₁(A) → K₁(Q)` is exact at `K₁(A)`.
+* {forward}`TauCeti.UnitizationKOne.map_comp_map_eq_one`: the composite
+  $`K_1(J) \to K_1(A) \to K_1(Q)` is trivial.
+* {forward}`TauCeti.UnitizationKOne.range_map_eq_ker_map`: $`K_1(J) \to K_1(A) \to K_1(Q)` is exact
+  at $`K_1(A)`.
 
 ## Implementation notes
 
-The composite is trivial because `π ∘ ι = 0` and the zero star homomorphism induces the trivial
-map. Conversely let `u` be an invertible matrix over `A⁺` whose class dies in `K₁(Q)`. After
-stabilization its image `π⁺(u)` lies in the identity component of the general linear group over
-`Q⁺`, and the identity component lifts along the surjection `π⁺`
-(`RingHom.map_connectedComponentOfOne_GL_eq_of_surjective`): there is `w` in the identity
-component over `A⁺` with `π⁺(w) = π⁺(u)`. Then `u w⁻¹` has the class of `u` and is congruent to
-the identity modulo `J`, so it is the image of an invertible matrix over `J⁺`
-(`TauCeti.exists_units_map_starMap_eq_of_units_map_starMap_eq_one`).
+The composite is trivial because $`\pi \circ \iota = 0` and the zero star homomorphism induces the
+trivial map. Conversely let $`u` be an invertible matrix over $`A^+` whose class dies in $`K_1(Q)`.
+After stabilization its image $`\pi^+(u)` lies in the identity component of the general linear group
+over $`Q^+`, and the identity component lifts along the surjection $`\pi^+`
+({name}`RingHom.map_connectedComponentOfOne_GL_eq_of_surjective`): there is $`w` in the identity
+component over $`A^+` with $`\pi^+(w) = \pi^+(u)`. Then $`u w^{-1}` has the class of $`u` and is
+congruent to the identity modulo $`J`, so it is the image of an invertible matrix over $`J^+`
+({name}`TauCeti.exists_units_map_starMap_eq_of_units_map_starMap_eq_one`).
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Mathematical Sciences Research
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Mathematical Sciences Research
   Institute Publications 5, Cambridge University Press (1998), §8.2.
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), §8.2.
 -/
 
@@ -57,15 +63,16 @@ namespace UnitizationKOne
 variable {J A Q : Type*} [NonUnitalCStarAlgebra J] [NonUnitalCStarAlgebra A]
   [NonUnitalCStarAlgebra Q]
 
-/-- The composite `K₁(J) → K₁(A) → K₁(Q)` of the maps induced by star homomorphisms with
-`π ∘ ι = 0` is trivial. -/
+/-- The composite $`K_1(J) \to K_1(A) \to K_1(Q)` of the maps induced by star homomorphisms with
+$`\pi \circ \iota = 0` is trivial. -/
 theorem map_comp_map_eq_one {ι : J →⋆ₙₐ[ℂ] A} {π : A →⋆ₙₐ[ℂ] Q} (h : π.comp ι = 0) :
     (map π).comp (map ι) = 1 := by
   rw [← map_comp, h, map_zero_eq_one]
 
-/-- **Half-exactness of `K₁`.** For an extension `0 → J → A → Q → 0` of C⋆-algebras, given by an
-injective star homomorphism `ι` and a surjective star homomorphism `π` with `ker π = range ι`, the
-sequence `K₁(J) → K₁(A) → K₁(Q)` is exact at `K₁(A)`. -/
+/-- *Half-exactness of $`K_1`.* For an extension $`0 \to J \to A \to Q \to 0` of C⋆-algebras, given
+by an injective star homomorphism {lean}`ι` and a surjective star homomorphism {lean}`π` with
+$`\ker \pi = \operatorname{range} \iota`, the sequence $`K_1(J) \to K_1(A) \to K_1(Q)` is exact at
+$`K_1(A)`. -/
 theorem range_map_eq_ker_map {ι : J →⋆ₙₐ[ℂ] A} {π : A →⋆ₙₐ[ℂ] Q} (hι : Function.Injective ι)
     (hπ : Function.Surjective π) (h : Function.Exact ι π) :
     (map ι).range = (map π).ker := by

@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real restriction of the weak topology
 
 The weak topology of a real or complex topological vector space agrees with the weak topology
 of its restriction to real scalars. The identity on the underlying space is bundled as
-`WeakSpace.restrictScalars`, a real continuous linear equivalence. Consequently weak
+{forward}`WeakSpace.restrictScalars`, a real continuous linear equivalence. Consequently weak
 convergence, weak compactness, weak closedness and weak lower semicontinuity are independent
 of this scalar restriction. This lets real-valued variational arguments apply to complex spaces.
 
-The construction uses Mathlib's `StrongDual.extendRCLikeₗ`: every continuous real-linear
+The construction uses Mathlib's {name}`StrongDual.extendRCLikeₗ`: every continuous real-linear
 functional is the real part of a unique continuous scalar-linear functional. No norm,
 completeness, local convexity or separation hypothesis is needed.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Chapter 3 (weak topologies).
 -/
 

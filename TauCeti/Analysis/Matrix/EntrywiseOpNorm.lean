@@ -8,35 +8,41 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise bounds for the Euclidean action of a matrix
 
-For a finite rectangular matrix over `RCLike 𝕜`, the norm of its action on a
+For a finite rectangular matrix over {forward_lean}`RCLike 𝕜`, the norm of its action on a
 Euclidean vector is bounded by the largest entry norm times the geometric mean
-of the row and column counts. For an `n × n` matrix, this specializes to the
-constant `n * ε`. The bounds include matrices with empty row or column types.
+of the row and column counts. For an $`n \times n` matrix, this specializes to the
+constant $`n \cdot \varepsilon`. The bounds include matrices with empty row or column types.
 
 ## Main results
 
-* `Matrix.norm_toEuclideanLin_le_of_entry_le`: rectangular entrywise-to-action bound.
-* `Matrix.norm_toEuclideanLin_le_of_entry_le_square`: square finite-index specialization.
-* `Matrix.l2_opNorm_le_of_norm_apply_le`: operator norm comparison under entrywise domination.
-* `Matrix.l2_opNorm_le_sqrt_mul_mul_sqrt_of_norm_apply_le`: entries of norm at most `c` give
-  operator norm at most `√(card m) * c * √(card n)`; for a square matrix this is `n * c`
-  (`Matrix.l2_opNorm_le_card_mul_of_norm_apply_le`).
-* `Matrix.l2_opNorm_le_sqrt_mul_of_row_col_sum_le`: the finite Schur test, and its form
-  `Matrix.norm_toEuclideanLin_apply_le_sqrt_mul_of_row_col_sum_le` on a single vector.
-* `Matrix.norm_star_dotProduct_mulVec_le_l2_opNorm`: the sesquilinear form of a matrix is bounded
-  by its Euclidean operator norm.
-* `Matrix.norm_sum_sq_le_l2_opNorm_mul_of_inner_le`: vectors whose pairwise inner products are
-  bounded through a real matrix `B` satisfy `‖∑ i, a i‖² ≤ ‖B‖ * ∑ i, ‖a i‖²`.
-* `Matrix.IsHermitian.l2_opNorm_le_of_card_row_support_le`: a Hermitian matrix with entries of
-  norm at most `1` and at most `N` nonzero entries in each row has operator norm at most `N`.
+* {forward}`Matrix.norm_toEuclideanLin_le_of_entry_le`: rectangular entrywise-to-action bound.
+* {forward}`Matrix.norm_toEuclideanLin_le_of_entry_le_square`: square finite-index specialization.
+* {forward}`Matrix.l2_opNorm_le_of_norm_apply_le`: operator norm comparison under entrywise
+  domination.
+* {forward}`Matrix.l2_opNorm_le_sqrt_mul_mul_sqrt_of_norm_apply_le`: entries of norm at most $`c`
+  give operator norm at most
+  $`\sqrt{\operatorname{card} m} \cdot c \cdot \sqrt{\operatorname{card} n}`; for a square matrix
+  this is $`n \cdot c` ({forward}`Matrix.l2_opNorm_le_card_mul_of_norm_apply_le`).
+* {forward}`Matrix.l2_opNorm_le_sqrt_mul_of_row_col_sum_le`: the finite Schur test, and its form
+  {forward}`Matrix.norm_toEuclideanLin_apply_le_sqrt_mul_of_row_col_sum_le` on a single vector.
+* {forward}`Matrix.norm_star_dotProduct_mulVec_le_l2_opNorm`: the sesquilinear form of a matrix is
+  bounded by its Euclidean operator norm.
+* {forward}`Matrix.norm_sum_sq_le_l2_opNorm_mul_of_inner_le`: vectors whose pairwise inner products
+  are bounded through a real matrix $`B` satisfy
+  $`\|\sum_i a(i)\|^2 \le \|B\| \cdot \sum_i \|a(i)\|^2`.
+* {forward}`Matrix.IsHermitian.l2_opNorm_le_of_card_row_support_le`: a Hermitian matrix with entries
+  of norm at most $`1` and at most $`N` nonzero entries in each row has operator norm at most $`N`.
 
 ## Source
 
-Adapted from `ForTauCeti/Analysis/Matrix/EntrywiseOpNorm.lean` in the
+Adapted from the file ForTauCeti/Analysis/Matrix/EntrywiseOpNorm.lean in the
 [AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
 (Kitware, Inc.; Apache-2.0).
 -/
@@ -47,8 +53,9 @@ namespace Matrix
 
 open scoped BigOperators
 
-/-- If every entry in row `i` of a finite matrix is bounded by `ε ≥ 0`, the `i`-th coordinate of
-its Euclidean action has norm at most `ε * (√(card κ) * ‖x‖)`. -/
+/-- If every entry in row {lean}`i` of a finite matrix is bounded by $`\varepsilon \ge 0`, the
+{lean}`i`-th coordinate of its Euclidean action has norm at most
+$`\varepsilon \cdot (\sqrt{\operatorname{card} \kappa} \cdot \|x\|)`. -/
 theorem norm_toEuclideanLin_apply_le_of_entry_le {𝕜 ι κ : Type*} [RCLike 𝕜]
     [Fintype κ] [DecidableEq κ]
     {A : Matrix ι κ 𝕜} {ε : ℝ} (heps : 0 ≤ ε) (i : ι) (hentry : ∀ j, ‖A i j‖ ≤ ε)
@@ -71,7 +78,7 @@ theorem norm_toEuclideanLin_apply_le_of_entry_le {𝕜 ι κ : Type*} [RCLike �
       mul_le_mul_of_nonneg_left (PiLp.sum_norm_le_sqrt_card_mul_norm x) heps
 
 /-- Squared form of the entrywise bound on the Euclidean action of a finite matrix with entries
-bounded by `ε ≥ 0`. -/
+bounded by $`\varepsilon \ge 0`. -/
 private theorem norm_toEuclideanLin_sq_le_of_entry_le {𝕜 ι κ : Type*} [RCLike 𝕜]
     [Fintype ι] [Fintype κ] [DecidableEq κ]
     {A : Matrix ι κ 𝕜} {ε : ℝ} (heps : 0 ≤ ε) (hentry : ∀ i j, ‖A i j‖ ≤ ε)
@@ -88,10 +95,12 @@ private theorem norm_toEuclideanLin_sq_le_of_entry_le {𝕜 ι κ : Type*} [RCLi
     _ = (Fintype.card ι : ℝ) * (ε * (Real.sqrt (Fintype.card κ) * ‖x‖)) ^ 2 := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
-/-- If every entry of a finite rectangular matrix is bounded by `ε`, its Euclidean
-action has norm at most `√(card ι) * ε * √(card κ)` times the input norm.
+/-- If every entry of a finite rectangular matrix is bounded by {lean}`ε`, its Euclidean action has
+norm at most
+$`\sqrt{\operatorname{card} \iota} \cdot \varepsilon \cdot \sqrt{\operatorname{card} \kappa}` times
+the input norm.
 
-Both index types may be empty; in that case the action is zero, even if `ε` is negative. -/
+Both index types may be empty; in that case the action is zero, even if {lean}`ε` is negative. -/
 theorem norm_toEuclideanLin_le_of_entry_le {𝕜 ι κ : Type*} [RCLike 𝕜]
     [Fintype ι] [Fintype κ] [DecidableEq κ]
     {A : Matrix ι κ 𝕜} {ε : ℝ} (hentry : ∀ i j, ‖A i j‖ ≤ ε)
@@ -130,7 +139,8 @@ theorem norm_toEuclideanLin_le_of_entry_le {𝕜 ι κ : Type*} [RCLike 𝕜]
     simp [hzero, hcard]
 
 /-- The square finite-index form of the entrywise-to-Euclidean operator bound:
-`‖A x‖ ≤ card ι * ε * ‖x‖` when `‖A i j‖ ≤ ε`. -/
+{lean}`‖Matrix.toEuclideanLin A x‖ ≤ (Fintype.card ι : ℝ) * ε * ‖x‖` when
+$`\|A i j\| \le \varepsilon`. -/
 theorem norm_toEuclideanLin_le_of_entry_le_square {𝕜 ι : Type*} [RCLike 𝕜]
     [Fintype ι] [DecidableEq ι] {A : Matrix ι ι 𝕜} {ε : ℝ}
     (hentry : ∀ i j, ‖A i j‖ ≤ ε)
@@ -177,8 +187,8 @@ theorem l2_opNorm_le_of_norm_apply_le (A : Matrix m n 𝕜) (B : Matrix m n ℝ)
     rw [← hy]
     exact B.l2_opNorm_mulVec y)
 
-/-- A matrix with entries of norm at most `c` has Euclidean operator norm at most
-`√(card m) * c * √(card n)`. -/
+/-- A matrix with entries of norm at most {lean}`c` has Euclidean operator norm at most
+$`\sqrt{\operatorname{card} m} \cdot c \cdot \sqrt{\operatorname{card} n}`. -/
 theorem l2_opNorm_le_sqrt_mul_mul_sqrt_of_norm_apply_le {A : Matrix m n 𝕜} {c : ℝ}
     (hA : ∀ i j, ‖A i j‖ ≤ c) :
     ‖A‖ ≤ Real.sqrt (Fintype.card m) * c * Real.sqrt (Fintype.card n) := by
@@ -191,8 +201,8 @@ theorem l2_opNorm_le_sqrt_mul_mul_sqrt_of_norm_apply_le {A : Matrix m n 𝕜} {c
   exact ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x ↦
     norm_toEuclideanLin_le_of_entry_le hA x
 
-/-- A square matrix with entries of norm at most `c` has Euclidean operator norm at most
-`card n * c`. -/
+/-- A square matrix with entries of norm at most {lean}`c` has Euclidean operator norm at most
+$`\operatorname{card} n \cdot c`. -/
 theorem l2_opNorm_le_card_mul_of_norm_apply_le {A : Matrix n n 𝕜} {c : ℝ}
     (hA : ∀ i j, ‖A i j‖ ≤ c) : ‖A‖ ≤ Fintype.card n * c := by
   have h := l2_opNorm_le_sqrt_mul_mul_sqrt_of_norm_apply_le hA
@@ -262,8 +272,8 @@ theorem IsHermitian.l2_opNorm_le_of_row_sum_le {A : Matrix n n 𝕜} (hA : A.IsH
   refine A.l2_opNorm_le_sqrt_mul_of_row_col_sum_le hrow fun j ↦ ?_
   simpa only [← hA.apply j, norm_star] using hrow j
 
-/-- **The sesquilinear form of a matrix is bounded by its Euclidean operator norm**:
-`‖v* A w‖ ≤ ‖v‖ ‖A‖ ‖w‖`, for the Euclidean norms of `v` and `w`. -/
+/-- *The sesquilinear form of a matrix is bounded by its Euclidean operator norm*:
+$`\|v^* A w\| \le \|v\| \|A\| \|w\|`, for the Euclidean norms of {lean}`v` and {lean}`w`. -/
 theorem norm_star_dotProduct_mulVec_le_l2_opNorm (A : Matrix m n 𝕜) (v : m → 𝕜) (w : n → 𝕜) :
     ‖star v ⬝ᵥ (A *ᵥ w)‖ ≤ ‖WithLp.toLp 2 v‖ * ‖A‖ * ‖WithLp.toLp 2 w‖ := by
   have h : star v ⬝ᵥ (A *ᵥ w) = inner 𝕜 (WithLp.toLp 2 v) (WithLp.toLp 2 (A *ᵥ w)) := by
@@ -273,8 +283,9 @@ theorem norm_star_dotProduct_mulVec_le_l2_opNorm (A : Matrix m n 𝕜) (v : m �
     (mul_le_mul_of_nonneg_left (A.l2_opNorm_mulVec (WithLp.toLp 2 w)) (norm_nonneg _))
 
 /-- If the pairwise inner products of a finite family of vectors satisfy
-`⟪a i, a j⟫ ≤ B i j * ‖a i‖ * ‖a j‖` for a real matrix `B`, then
-`‖∑ i, a i‖² ≤ ‖B‖ * ∑ i, ‖a i‖²` for the Euclidean operator norm of `B`. -/
+{lean}`∀ i j, inner ℝ (a i) (a j) ≤ B i j * ‖a i‖ * ‖a j‖` for a real matrix {lean}`B`, then
+$`\|\sum_i a(i)\|^2 \le \|B\| \cdot \sum_i \|a(i)\|^2` for the Euclidean operator norm of {lean}`B`.
+-/
 theorem norm_sum_sq_le_l2_opNorm_mul_of_inner_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (B : Matrix n n ℝ) (a : n → E)
     (h : ∀ i j, inner ℝ (a i) (a j) ≤ B i j * ‖a i‖ * ‖a j‖) :
@@ -296,8 +307,8 @@ theorem norm_sum_sq_le_l2_opNorm_mul_of_inner_le {E : Type*} [NormedAddCommGroup
         norm_star_dotProduct_mulVec_le_l2_opNorm B _ _
     _ = ‖B‖ * ∑ i, ‖a i‖ ^ 2 := by rw [← hy]; ring
 
-/-- A Hermitian matrix whose entries have norm at most `1`, with at most `N` nonzero entries in
-each row, has Euclidean operator norm at most `N`. -/
+/-- A Hermitian matrix whose entries have norm at most $`1`, with at most {lean}`N` nonzero entries
+in each row, has Euclidean operator norm at most {lean}`N`. -/
 theorem IsHermitian.l2_opNorm_le_of_card_row_support_le [DecidableEq 𝕜] {A : Matrix n n 𝕜}
     (hA : A.IsHermitian) (h1 : ∀ i j, ‖A i j‖ ≤ 1) {N : ℕ}
     (hrow : ∀ i, (Finset.univ.filter fun j ↦ A i j ≠ 0).card ≤ N) : ‖A‖ ≤ N := by

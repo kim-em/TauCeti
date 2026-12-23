@@ -7,21 +7,30 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sylvester's law of inertia for diagonal sign matrices
 
-For sign vectors `s : m → ℤˣ` and `t : n → ℤˣ` with `|m| = |n|` and a matrix `h` over `RCLike 𝕜`
-with `hᴴ diag(s) h = diag(t)`, the two sign vectors agree up to a bijection of the index sets
-(`Matrix.exists_equiv_of_conjTranspose_mul_diagonal_mul_eq`): the number of signs `+1` (and of
-signs `-1`) is an invariant of the hermitian form.
+For sign vectors $`s : m \to \mathbb{Z}^x` and $`t : n \to \mathbb{Z}^x` with $`|m| = |n|` and a
+matrix $`h` over {forward_lean}`RCLike 𝕜` with
+$`h^{\mathsf{H}} \operatorname{diag}(s)\, h = \operatorname{diag}(t)`, the two sign vectors agree up
+to a bijection of the index sets
+({forward}`Matrix.exists_equiv_of_conjTranspose_mul_diagonal_mul_eq`): the number of signs $`+1`
+(and of signs $`-1`) is an invariant of the hermitian form.
 
 ## Attribution
 
-Ported from `New.sylvester_law_of_inertia` in `src/Lib/General/LinearAlgebra/Eigenvalues.lean` of
-leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0; descended from
-https://github.com/lsernau/grh-lean), stated here for rectangular matrices with index sets of the
-same size and over any `RCLike` field.
+Ported from [`New.sylvester_law_of_inertia`][Eigenvalues-836] in
+[src/Lib/General/LinearAlgebra/Eigenvalues.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/General/LinearAlgebra/Eigenvalues.lean)
+of leanprover-community/riemann-hypothesis at
+[bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6) (Apache
+2.0; descended from https://github.com/lsernau/grh-lean), stated here for rectangular matrices with
+index sets of the same size and over any {name}`RCLike` field.
+
+[Eigenvalues-836]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/General/LinearAlgebra/Eigenvalues.lean#L836
 -/
 
 public section
@@ -34,9 +43,10 @@ namespace Matrix
 variable {𝕜 : Type*} [RCLike 𝕜] {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
   [DecidableEq n]
 
-/-- **Sylvester's law of inertia for sign matrices.** If `hᴴ diag(s) h = diag(t)` for sign
-vectors `s` on `m` and `t` on `n`, with `|m| = |n|`, then some bijection `e : n ≃ m` has
-`s (e j) = t j` for every `j`. -/
+/-- *Sylvester's law of inertia for sign matrices.* If
+$`h^{\mathsf{H}} \operatorname{diag}(s)\, h = \operatorname{diag}(t)` for sign vectors {lean}`s` on
+{lean}`m` and {lean}`t` on {lean}`n`, with $`|m| = |n|`, then some bijection $`e : n \simeq m` has
+$`s(e(j)) = t(j)` for every $`j`. -/
 theorem exists_equiv_of_conjTranspose_mul_diagonal_mul_eq {s : m → ℤˣ} {t : n → ℤˣ}
     {h : Matrix m n 𝕜} (hcard : Fintype.card m = Fintype.card n)
     (hst : hᴴ * diagonal (fun i ↦ ((s i : ℤ) : 𝕜)) * h = diagonal (fun j ↦ ((t j : ℤ) : 𝕜))) :

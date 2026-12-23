@@ -8,33 +8,40 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import TauCeti.Analysis.LocallyConvex.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak lower semicontinuity of norm energies
 
-Let `E` and `F` be normed spaces over `𝕜 = ℝ` or `ℂ`, let `D : E →L[𝕜] F` be bounded and let
-`g : ℝ → β` be lower semicontinuous and monotone on `[0, ∞)`. The energy `u ↦ g ‖D u‖` is lower
-semicontinuous for the weak topology of `E`
-(`ContinuousLinearMap.lowerSemicontinuous_comp_norm_comp_toWeakSpace_symm`). Its sublevel sets are
-convex, since `‖D (a u + b v)‖ ≤ max ‖D u‖ ‖D v‖` for a convex combination and `g` is monotone,
-so it is quasiconvex and `QuasiconvexOn.lowerSemicontinuous_comp_toWeakSpace_symm` applies.
+Let $`E` and $`F` be normed spaces over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, let $`D`, a
+continuous $`\mathbb{k}`-linear map from $`E` to $`F`, be bounded and let
+$`g : \mathbb{R} \to \beta` be lower semicontinuous and monotone on $`[0, \infty)`. The energy
+$`u \mapsto g \|D u\|` is lower semicontinuous for the weak topology of $`E`
+({forward}`ContinuousLinearMap.lowerSemicontinuous_comp_norm_comp_toWeakSpace_symm`). Its sublevel
+sets are convex, since $`\|D (a u + b v)\| \le \max \|D u\| \|D v\|` for a convex combination and
+$`g` is monotone, so it is quasiconvex and
+{name}`QuasiconvexOn.lowerSemicontinuous_comp_toWeakSpace_symm` applies.
 
-The instances are the norm `‖u‖`, the norm powers `‖u‖ ^ p` for `0 ≤ p`, and the quadratic energy
-`‖D u‖ ^ 2` of a bounded linear map `D`. For a complex space, convexity is real convexity: the
-real scalar structure enters only through the convex combinations.
+The instances are the norm $`\|u\|`, the norm powers $`\|u\|^p` for $`0 \le p`, and the quadratic
+energy $`\|D u\|^2` of a bounded linear map $`D`. For a complex space, convexity is real convexity:
+the real scalar structure enters only through the convex combinations.
 
 ## Main results
 
-* `ContinuousLinearMap.lowerSemicontinuous_comp_norm_comp_toWeakSpace_symm`: `u ↦ g ‖D u‖` is
-  weakly lower semicontinuous.
-* `TauCeti.lowerSemicontinuous_norm_comp_toWeakSpace_symm`: the norm is weakly lower
+* {forward}`ContinuousLinearMap.lowerSemicontinuous_comp_norm_comp_toWeakSpace_symm`:
+  $`u \mapsto g \|D u\|` is weakly lower semicontinuous.
+* {forward}`TauCeti.lowerSemicontinuous_norm_comp_toWeakSpace_symm`: the norm is weakly lower
   semicontinuous.
-* `TauCeti.lowerSemicontinuous_norm_rpow_comp_toWeakSpace_symm`: so is `‖u‖ ^ p` for `0 ≤ p`.
-* `ContinuousLinearMap.lowerSemicontinuous_norm_sq_comp_toWeakSpace_symm`: so is `‖D u‖ ^ 2`.
+* {forward}`TauCeti.lowerSemicontinuous_norm_rpow_comp_toWeakSpace_symm`: so is $`\|u\|^p` for
+  $`0 \le p`.
+* {forward}`ContinuousLinearMap.lowerSemicontinuous_norm_sq_comp_toWeakSpace_symm`: so is
+  $`\|D u\|^2`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Springer,
   2011, Corollary 3.9.
 -/
 
@@ -47,9 +54,9 @@ namespace ContinuousLinearMap
 variable {𝕜 E F β : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Weak lower semicontinuity of norm energies.** For a bounded linear map `D` and a lower
-semicontinuous `g` that is monotone on `[0, ∞)`, the energy `u ↦ g ‖D u‖` is lower
-semicontinuous for the weak topology. -/
+/-- *Weak lower semicontinuity of norm energies.* For a bounded linear map {lean}`D` and a lower
+semicontinuous {lean}`g` that is monotone on $`[0, \infty)`, the energy $`u \mapsto g \|D u\|` is
+lower semicontinuous for the weak topology. -/
 theorem lowerSemicontinuous_comp_norm_comp_toWeakSpace_symm [LinearOrder β]
     (D : E →L[𝕜] F) {g : ℝ → β} (hg : MonotoneOn g (Ici 0)) (hlsc : LowerSemicontinuous g) :
     LowerSemicontinuous fun u : WeakSpace 𝕜 E ↦ g ‖D ((toWeakSpace 𝕜 E).symm u)‖ := by
@@ -69,8 +76,8 @@ theorem lowerSemicontinuous_comp_norm_comp_toWeakSpace_symm [LinearOrder β]
         hg (norm_nonneg _) (le_max_of_le_left (norm_nonneg _)) hle
     _ = max (g ‖D x‖) (g ‖D y‖) := hg.map_max (norm_nonneg _) (norm_nonneg _)
 
-/-- **Weak lower semicontinuity of quadratic energies.** For a bounded linear map `D`,
-`u ↦ ‖D u‖ ^ 2` is lower semicontinuous for the weak topology. -/
+/-- *Weak lower semicontinuity of quadratic energies.* For a bounded linear map {lean}`D`,
+$`u \mapsto \|D u\|^2` is lower semicontinuous for the weak topology. -/
 theorem lowerSemicontinuous_norm_sq_comp_toWeakSpace_symm (D : E →L[𝕜] F) :
     LowerSemicontinuous fun u : WeakSpace 𝕜 E ↦ ‖D ((toWeakSpace 𝕜 E).symm u)‖ ^ 2 :=
   D.lowerSemicontinuous_comp_norm_comp_toWeakSpace_symm (g := fun r : ℝ ↦ r ^ 2)
@@ -82,13 +89,13 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **Weak lower semicontinuity of the norm.** -/
+/-- *Weak lower semicontinuity of the norm.* -/
 theorem lowerSemicontinuous_norm_comp_toWeakSpace_symm :
     LowerSemicontinuous fun u : WeakSpace 𝕜 E ↦ ‖(toWeakSpace 𝕜 E).symm u‖ :=
   (ContinuousLinearMap.id 𝕜 E).lowerSemicontinuous_comp_norm_comp_toWeakSpace_symm
     monotoneOn_id continuous_id.lowerSemicontinuous
 
-/-- **Weak lower semicontinuity of norm powers.** For `0 ≤ p`, `u ↦ ‖u‖ ^ p` is lower
+/-- *Weak lower semicontinuity of norm powers.* For $`0 \le p`, $`u \mapsto \|u\|^p` is lower
 semicontinuous for the weak topology. -/
 theorem lowerSemicontinuous_norm_rpow_comp_toWeakSpace_symm {p : ℝ} (hp : 0 ≤ p) :
     LowerSemicontinuous fun u : WeakSpace 𝕜 E ↦ ‖(toWeakSpace 𝕜 E).symm u‖ ^ p :=

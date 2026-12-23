@@ -12,63 +12,67 @@ public import TauCeti.LinearAlgebra.Matrix.GaussianElimination
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
 import TauCeti.Analysis.Normed.Field.DivMul
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth factors of Gaussian elimination without pivoting
 
-The *growth factor* of Gaussian elimination measures how much the entries of the reduced
+The _growth factor_ of Gaussian elimination measures how much the entries of the reduced
 matrices grow: it is the largest modulus of an entry of any of the reduced matrices, divided by
-the largest modulus of an entry of `A`. This file defines it and proves the two classical cases in
+the largest modulus of an entry of $`A`. This file defines it and proves the two classical cases in
 which elimination without pivoting keeps it small.
 
 * For a matrix that is (weakly) diagonally dominant by rows or by columns, every stage keeps the
   trailing part of the reduced matrix dominant in the same sense, and the growth factor is at
-  most `2`. No nonsingularity is needed: a zero pivot of a dominant trailing part comes with a
-  zero row or column, and the stage then changes nothing. If `A` is moreover nonsingular, its
+  most $`2`. No nonsingularity is needed: a zero pivot of a dominant trailing part comes with a
+  zero row or column, and the stage then changes nothing. If $`A` is moreover nonsingular, its
   proper leading principal minors are nonzero.
-* For a positive definite matrix of order `n ≥ 1` over `ℝ` or `ℂ`, the trailing block of order
-  `n - k` of the matrix reduced by `k` stages is positive definite, being a Schur complement, and
-  the growth factor is `1`.
+* For a positive definite matrix of order $`n \ge 1` over $`\mathbb{R}` or $`\mathbb{C}`, the
+  trailing block of order $`n - k` of the matrix reduced by $`k` stages is positive definite, being
+  a Schur complement, and the growth factor is $`1`.
 
-Diagonal dominance by rows means `∑_{j ≠ i} ‖a_ij‖ ≤ ‖a_ii‖` for every `i`, and by columns the
-same for the transpose; equality is allowed. The statements spell these conditions out as sums
-over `Finset.univ.erase i`, and their trailing versions after `k` stages as sums over the indices
-`j ≥ k`, `j ≠ i`.
+Diagonal dominance by rows means $`\sum_{j \ne i} \|a_{ij}\| \le \|a_{ii}\|` for every $`i`, and by
+columns the same for the transpose; equality is allowed. The statements spell these conditions out
+as sums over {lean}`fun (n : ℕ) (i : Fin n) => Finset.univ.erase i`, and their trailing versions
+after $`k` stages as sums over the indices $`j \ge k`, $`j \ne i`.
 
 ## Main definitions
 
-* `Matrix.entryMax A`: the largest norm of an entry, in `ℝ≥0`, and `0` for a matrix without
-  entries. It is the elementwise supremum norm `Matrix.seminormedAddCommGroup`
-  (`Matrix.entryMax_eq_nnNorm`).
-* `Matrix.growthFactor A B`: the largest `entryMax (B k)` over the stages `k ≤ n`, divided by
-  `entryMax A`; the junk value `0` for `A = 0`.
+* {forward}`Matrix.entryMax` of $`A`: the largest norm of an entry, in $`\mathbb{R}\ge0`, and $`0`
+  for a matrix without entries. It is the elementwise supremum norm
+  {name}`Matrix.seminormedAddCommGroup` ({forward}`Matrix.entryMax_eq_nnNorm`).
+* {forward}`Matrix.growthFactor` of $`A` and $`B`: the largest $`\operatorname{entryMax}(B(k))` over
+  the stages $`k \le n`, divided by $`\operatorname{entryMax}(A)`; the junk value $`0` for $`A = 0`.
 
 ## Main results
 
-* `Matrix.le_growthFactor`: every stage bounds the growth factor from below.
-* `Matrix.norm_gaussStep_apply_le`: one stage changes an entry by at most the multiplier of its
-  row times the pivot row entry.
-* `Matrix.norm_gaussReduced_apply_le`: an entry of a reduced matrix is bounded by the same entry
-  at the stage `min m (min i j)`, where it still lies in the trailing part.
-* `Matrix.nnnorm_gaussReduced_apply_le_one_add_pow_mul`: if all multipliers have modulus at most
-  `τ`, the entry `(i, j)` after `m` stages is at most `(1 + τ) ^ min m i` times the largest modulus
-  of the entries `(l, j)` of `A` with `l ≤ i`.
-* `Matrix.growthFactor_le_two_of_diagDominant`: elimination without pivoting keeps the trailing
-  parts of a matrix diagonally dominant by rows (by columns) dominant by rows (by columns), and
-  for a dominant matrix the growth factor is at most `2`.
-* `Matrix.det_leadingBlock_ne_zero_of_diagDominant`: a nonsingular matrix diagonally dominant by
-  rows or by columns has nonzero proper leading principal minors.
-* `Matrix.growthFactor_eq_one_of_posDef`: for a positive definite matrix of order `n ≥ 1` the
-  trailing block `trailingBlock (gaussReduced A k) k` of order `n - k` is positive definite for
-  every `k ≤ n`, and the growth factor is `1`.
+* {forward}`Matrix.le_growthFactor`: every stage bounds the growth factor from below.
+* {forward}`Matrix.norm_gaussStep_apply_le`: one stage changes an entry by at most the multiplier of
+  its row times the pivot row entry.
+* {forward}`Matrix.norm_gaussReduced_apply_le`: an entry of a reduced matrix is bounded by the same
+  entry at the stage $`\min(m, \min(i, j))`, where it still lies in the trailing part.
+* {forward}`Matrix.nnnorm_gaussReduced_apply_le_one_add_pow_mul`: if all multipliers have modulus at
+  most $`\tau`, the entry $`(i, j)` after $`m` stages is at most {forward_lean}`(1 + τ) ^ min m i`
+  times the largest modulus of the entries $`(l, j)` of $`A` with $`l \le i`.
+* {forward}`Matrix.growthFactor_le_two_of_diagDominant`: elimination without pivoting keeps the
+  trailing parts of a matrix diagonally dominant by rows (by columns) dominant by rows (by columns),
+  and for a dominant matrix the growth factor is at most $`2`.
+* {forward}`Matrix.det_leadingBlock_ne_zero_of_diagDominant`: a nonsingular matrix diagonally
+  dominant by rows or by columns has nonzero proper leading principal minors.
+* {forward}`Matrix.growthFactor_eq_one_of_posDef`: for a positive definite matrix of order
+  $`n \ge 1` the trailing block
+  $`\operatorname{trailingBlock}(\operatorname{gaussReduced}(A, k), k)` of order $`n - k` is
+  positive definite for every $`k \le n`, and the growth factor is $`1`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996, §9.3, p. 177, and
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, SIAM, 1996, §9.3, p. 177, and
   Theorem 9.8, p. 181.
-* G. H. Golub and C. F. Van Loan, *Matrix Computations*, 3rd ed., Johns Hopkins University Press,
+* G. H. Golub and C. F. Van Loan, _Matrix Computations_, 3rd ed., Johns Hopkins University Press,
   1996, proof of Theorem 3.4.3, p. 120.
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press, 2007, Theorem 1.2.4,
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press, 2007, Theorem 1.2.4,
   p. 10 (the largest entry of a positive definite matrix lies on the diagonal).
 -/
 
@@ -84,39 +88,40 @@ section EntryMax
 
 variable {α : Type*} [SeminormedAddCommGroup α] {m n : Type*} [Fintype m] [Fintype n]
 
-/-- The largest norm of an entry of a matrix, in `ℝ≥0`; it is `0` for a matrix without entries. -/
+/-- The largest norm of an entry of a matrix, in $`\mathbb{R}\ge0`; it is $`0` for a matrix without
+entries. -/
 def entryMax (A : Matrix m n α) : ℝ≥0 :=
   Finset.univ.sup fun ij : m × n ↦ ‖A ij.1 ij.2‖₊
 
-/-- The defining formula of `entryMax`. -/
+/-- The defining formula of {name}`entryMax`. -/
 theorem entryMax_def (A : Matrix m n α) :
     entryMax A = Finset.univ.sup fun ij : m × n ↦ ‖A ij.1 ij.2‖₊ :=
   (rfl)
 
-/-- `entryMax A` is at most `c` exactly when every entry has norm at most `c`. -/
+/-- {lean}`entryMax A` is at most {lean}`c` exactly when every entry has norm at most {lean}`c`. -/
 theorem entryMax_le_iff {A : Matrix m n α} {c : ℝ≥0} : entryMax A ≤ c ↔ ∀ i j, ‖A i j‖₊ ≤ c := by
   simp [entryMax_def, Finset.sup_le_iff, Prod.forall]
 
-/-- Every entry has norm at most `entryMax A`. -/
+/-- Every entry has norm at most {lean}`entryMax A`. -/
 theorem nnNorm_le_entryMax (A : Matrix m n α) (i : m) (j : n) : ‖A i j‖₊ ≤ entryMax A :=
   entryMax_le_iff.1 le_rfl i j
 
-/-- Every entry has norm at most `entryMax A`. -/
+/-- Every entry has norm at most {lean}`entryMax A`. -/
 theorem norm_le_entryMax (A : Matrix m n α) (i : m) (j : n) : ‖A i j‖ ≤ entryMax A :=
   NNReal.coe_le_coe.2 (nnNorm_le_entryMax A i j)
 
 attribute [local instance] Matrix.seminormedAddCommGroup in
-/-- `entryMax A` is the elementwise supremum norm of `A`. -/
+/-- {lean}`entryMax A` is the elementwise supremum norm of {lean}`A`. -/
 theorem entryMax_eq_nnNorm (A : Matrix m n α) : entryMax A = ‖A‖₊ :=
   le_antisymm (entryMax_le_iff.2 fun _ _ ↦ nnNorm_apply_le_nnNorm A)
     (nnNorm_le_iff.2 (nnNorm_le_entryMax A))
 
-/-- The zero matrix has largest entry `0`. -/
+/-- The zero matrix has largest entry $`0`. -/
 @[simp]
 theorem entryMax_zero : entryMax (0 : Matrix m n α) = 0 :=
   le_antisymm (entryMax_le_iff.2 fun _ _ ↦ by simp) bot_le
 
-/-- Over a normed group, `entryMax A = 0` exactly when `A = 0`. -/
+/-- Over a normed group, {lean}`entryMax A = 0` exactly when $`A = 0`. -/
 @[simp]
 theorem entryMax_eq_zero_iff {β : Type*} [NormedAddCommGroup β] {A : Matrix m n β} :
     entryMax A = 0 ↔ A = 0 := by
@@ -144,27 +149,29 @@ section GrowthFactor
 
 variable {α : Type*} [SeminormedAddCommGroup α] {n : ℕ}
 
-/-- The growth factor of a sequence `B 0, …, B n` of reduced matrices of `A`: the largest norm of
-an entry of any of them, divided by that of `A`. It is the junk value `0` for `A = 0`. The growth
-factor of elimination without pivoting is `growthFactor A (fun k ↦ gaussReduced A k)`. -/
+/-- The growth factor of a sequence $`B 0, \ldots, B n` of reduced matrices of {lean}`A`: the
+largest norm of an entry of any of them, divided by that of {lean}`A`. It is the junk value $`0` for
+$`A = 0`. The growth factor of elimination without pivoting is
+$`\operatorname{growthFactor}(A, k \mapsto \operatorname{gaussReduced}(A, k))`, for the reduced
+matrices {name}`gaussReduced`. -/
 noncomputable def growthFactor (A : Matrix (Fin n) (Fin n) α)
     (B : Fin (n + 1) → Matrix (Fin n) (Fin n) α) : ℝ≥0 :=
   (Finset.univ.sup fun k ↦ entryMax (B k)) / entryMax A
 
-/-- The defining formula of `growthFactor`. -/
+/-- The defining formula of {name}`growthFactor`. -/
 theorem growthFactor_def (A : Matrix (Fin n) (Fin n) α)
     (B : Fin (n + 1) → Matrix (Fin n) (Fin n) α) :
     growthFactor A B = (Finset.univ.sup fun k ↦ entryMax (B k)) / entryMax A :=
   (rfl)
 
-/-- The growth factor of the zero matrix is the junk value `0`. -/
+/-- The growth factor of the zero matrix is the junk value $`0`. -/
 @[simp]
 theorem growthFactor_zero_left (B : Fin (n + 1) → Matrix (Fin n) (Fin n) α) :
     growthFactor 0 B = 0 := by
   simp [growthFactor_def]
 
-/-- If every stage has largest entry at most `c` times that of `A`, the growth factor is at most
-`c`. -/
+/-- If every stage has largest entry at most {lean}`c` times that of {lean}`A`, the growth factor is
+at most {lean}`c`. -/
 theorem growthFactor_le {A : Matrix (Fin n) (Fin n) α}
     {B : Fin (n + 1) → Matrix (Fin n) (Fin n) α} {c : ℝ≥0}
     (h : ∀ k, entryMax (B k) ≤ c * entryMax A) : growthFactor A B ≤ c := by
@@ -172,8 +179,8 @@ theorem growthFactor_le {A : Matrix (Fin n) (Fin n) α}
   · simp [growthFactor_def, h0]
   · exact (div_le_iff₀ (pos_iff_ne_zero.2 h0)).2 (Finset.sup_le fun k _ ↦ h k)
 
-/-- If `B 0 = A`, every stage has largest entry at most that of `A`, and `A ≠ 0`, then the growth
-factor is `1`. -/
+/-- If {lean}`B 0 = A`, every stage has largest entry at most that of {lean}`A`, and $`A \ne 0`,
+then the growth factor is $`1`. -/
 theorem growthFactor_eq_one {A : Matrix (Fin n) (Fin n) α}
     {B : Fin (n + 1) → Matrix (Fin n) (Fin n) α} (h0 : B 0 = A) (hA : entryMax A ≠ 0)
     (h : ∀ k, entryMax (B k) ≤ entryMax A) : growthFactor A B = 1 := by
@@ -182,7 +189,8 @@ theorem growthFactor_eq_one {A : Matrix (Fin n) (Fin n) α}
     (h0 ▸ Finset.le_sup (f := fun k ↦ entryMax (B k)) (Finset.mem_univ 0))
 
 /-- Every stage bounds the growth factor from below:
-`entryMax (B k) / entryMax A ≤ growthFactor A B` (both sides are `0` when `entryMax A = 0`). -/
+{lean}`entryMax (B k) / entryMax A ≤ growthFactor A B` (both sides are $`0` when
+{lean}`entryMax A = 0`). -/
 theorem le_growthFactor (A : Matrix (Fin n) (Fin n) α)
     (B : Fin (n + 1) → Matrix (Fin n) (Fin n) α) (k : Fin (n + 1)) :
     entryMax (B k) / entryMax A ≤ growthFactor A B := by
@@ -199,7 +207,7 @@ section Reduced
 variable {K : Type*} [NormedDivisionRing K] {n : ℕ}
 
 /-- A stage changes an entry by at most the multiplier of its row times the pivot row entry:
-`‖c_ij‖ ≤ ‖b_ij‖ + ‖b_ik / b_kk‖ ‖b_kj‖`. -/
+$`\|c_{ij}\| \le \|b_{ij}\| + \|b_{ik} / b_{kk}\| \, \|b_{kj}\|`. -/
 theorem norm_gaussStep_apply_le (B : Matrix (Fin n) (Fin n) K) (k i j : Fin n) :
     ‖gaussStep B k i j‖ ≤ ‖B i j‖ + ‖B i k / B k k‖ * ‖B k j‖ := by
   rw [gaussStep_apply, ← norm_mul]
@@ -207,8 +215,8 @@ theorem norm_gaussStep_apply_le (B : Matrix (Fin n) (Fin n) K) (k i j : Fin n) :
   · exact norm_sub_le _ _
   · exact le_add_of_nonneg_right (norm_nonneg _)
 
-/-- An entry of a reduced matrix is bounded by the same entry at the stage `min m (min i j)`: the
-rows above the current stage and the columns to its left are final, except that a stage clears
+/-- An entry of a reduced matrix is bounded by the same entry at the stage {lean}`min m (min i j)`:
+the rows above the current stage and the columns to its left are final, except that a stage clears
 or keeps its pivot column below the diagonal. -/
 theorem norm_gaussReduced_apply_le (A : Matrix (Fin n) (Fin n) K) (m : ℕ) (i j : Fin n) :
     ‖gaussReduced A m i j‖ ≤ ‖gaussReduced A (min m (min i j)) i j‖ := by
@@ -224,10 +232,10 @@ theorem norm_gaussReduced_apply_le (A : Matrix (Fin n) (Fin n) K) (m : ℕ) (i j
       gaussStep_apply_of_lt_of_le _ (Fin.lt_def.2 hij) le_rfl]
     exact TauCeti.norm_sub_div_mul_self_le _ _
 
-/-- **Growth with bounded multipliers.** If the multipliers of elimination without pivoting on `A`
-have modulus at most `τ`, then after `m` stages the entry `(i, j)` has modulus at most
-`(1 + τ) ^ min m i` times the largest modulus of the entries of column `j` of `A` in the rows up
-to `i`. -/
+/-- *Growth with bounded multipliers.* If the multipliers of elimination without pivoting on
+{lean}`A` have modulus at most {lean}`τ`, then after {lean}`m` stages the entry $`(i, j)` has
+modulus at most {lean}`(1 + τ) ^ min m i` times the largest modulus of the entries of column
+{lean}`j` of {lean}`A` in the rows up to {lean}`i`. -/
 theorem nnnorm_gaussReduced_apply_le_one_add_pow_mul {A : Matrix (Fin n) (Fin n) K} {τ : ℝ≥0}
     (h : ∀ i j, j < i → ‖gaussLower A i j‖₊ ≤ τ) (m : ℕ) (i j : Fin n) :
     ‖gaussReduced A m i j‖₊ ≤
@@ -277,7 +285,7 @@ section Dominance
 
 variable {K : Type*} [NormedDivisionRing K] {n : ℕ}
 
-/-- The indices `j` with `k ≤ j`: the trailing part after `k` stages. -/
+/-- The indices $`j` with $`k \le j`: the trailing part after {lean}`k` stages. -/
 private abbrev trail (n k : ℕ) : Finset (Fin n) := Finset.univ.filter fun j : Fin n ↦ k ≤ j
 
 private theorem trail_zero (n : ℕ) : trail n 0 = Finset.univ :=
@@ -429,8 +437,8 @@ private theorem cols_dominant (A : Matrix (Fin n) (Fin n) K)
       _ ≤ ‖gaussReduced A k j j‖ := ih j
       _ = ‖gaussReduced A (k + 1) j j‖ := by rw [gaussReduced_succ_apply_of_le A (by omega)]
 
-/-- For a matrix dominant by rows, the trailing entries of row `i` after `m` stages have norm sum
-at most `2 ‖a_ii‖`. -/
+/-- For a matrix dominant by rows, the trailing entries of row {lean}`i` after {lean}`m` stages have
+norm sum at most $`2 \|a_{ii}\|`. -/
 private theorem rows_sum_le (A : Matrix (Fin n) (Fin n) K)
     (hrow : ∀ i, ∑ j ∈ Finset.univ.erase i, ‖A i j‖ ≤ ‖A i i‖) (m : ℕ) (i : Fin n) :
     ∑ j ∈ trail n m, ‖gaussReduced A m i j‖ ≤ 2 * ‖A i i‖ := by
@@ -448,8 +456,8 @@ private theorem rows_sum_le (A : Matrix (Fin n) (Fin n) K)
     · rw [gaussReduced_succ_of_le A hm]
       exact Finset.sum_le_sum_of_subset_of_nonneg trail_succ_subset fun _ _ _ ↦ norm_nonneg _
 
-/-- For a matrix dominant by columns, the trailing entries of column `j` after `m` stages have
-norm sum at most `2 ‖a_jj‖`. -/
+/-- For a matrix dominant by columns, the trailing entries of column {lean}`j` after {lean}`m`
+stages have norm sum at most $`2 \|a_{jj}\|`. -/
 private theorem cols_sum_le (A : Matrix (Fin n) (Fin n) K)
     (hcol : ∀ j, ∑ i ∈ Finset.univ.erase j, ‖A i j‖ ≤ ‖A j j‖) (m : ℕ) (j : Fin n) :
     ∑ i ∈ trail n m, ‖gaussReduced A m i j‖ ≤ 2 * ‖A j j‖ := by
@@ -468,7 +476,7 @@ private theorem cols_sum_le (A : Matrix (Fin n) (Fin n) K)
       exact Finset.sum_le_sum_of_subset_of_nonneg trail_succ_subset fun _ _ _ ↦ norm_nonneg _
 
 /-- For a matrix dominant by rows or by columns, every entry of every reduced matrix has norm at
-most `2 entryMax A`. -/
+most {lean}`2 * entryMax A`. -/
 private theorem norm_gaussReduced_le_two_mul (A : Matrix (Fin n) (Fin n) K)
     (hdd : (∀ i, ∑ j ∈ Finset.univ.erase i, ‖A i j‖ ≤ ‖A i i‖) ∨
       (∀ j, ∑ i ∈ Finset.univ.erase j, ‖A i j‖ ≤ ‖A j j‖)) (m : ℕ) (i j : Fin n) :
@@ -489,9 +497,9 @@ private theorem norm_gaussReduced_le_two_mul (A : Matrix (Fin n) (Fin n) K)
       _ ≤ 2 * ‖A j j‖ := cols_sum_le A hcol m' j
       _ ≤ 2 * entryMax A := by linarith [norm_le_entryMax A j j]
 
-/-- **Diagonal dominance and growth.** Elimination without pivoting keeps the trailing part of
+/-- *Diagonal dominance and growth.* Elimination without pivoting keeps the trailing part of
 every reduced matrix of a matrix diagonally dominant by rows dominant by rows, and likewise for
-columns; for a matrix dominant by rows or by columns the growth factor is at most `2`. No
+columns; for a matrix dominant by rows or by columns the growth factor is at most $`2`. No
 nonsingularity is needed. -/
 theorem growthFactor_le_two_of_diagDominant (A : Matrix (Fin n) (Fin n) K) :
     ((∀ i, ∑ j ∈ Finset.univ.erase i, ‖A i j‖ ≤ ‖A i i‖) →
@@ -515,7 +523,7 @@ section Minors
 
 variable {K : Type*} [NormedField K] {n : ℕ}
 
-/-- The rows case of `det_leadingBlock_ne_zero_of_diagDominant`. -/
+/-- The rows case of {forward}`det_leadingBlock_ne_zero_of_diagDominant`. -/
 private theorem det_leadingBlock_ne_zero_of_rows {A : Matrix (Fin n) (Fin n) K} (hA : A.det ≠ 0)
     (hrow : ∀ i, ∑ j ∈ Finset.univ.erase i, ‖A i j‖ ≤ ‖A i i‖) :
     ∀ k (hk : k < n), (leadingBlock A k hk.le).det ≠ 0 := by
@@ -540,7 +548,7 @@ private theorem det_leadingBlock_ne_zero_of_rows {A : Matrix (Fin n) (Fin n) K} 
     rw [← det_gaussReduced A (m := k) fun j hj ↦ ih j (Fin.lt_def.2 (by omega))]
     exact det_eq_zero_of_row_eq_zero k hzero
 
-/-- **Nonzero leading minors.** A nonsingular matrix that is diagonally dominant by rows or by
+/-- *Nonzero leading minors.* A nonsingular matrix that is diagonally dominant by rows or by
 columns, in the weak sense, has nonzero proper leading principal minors. -/
 theorem det_leadingBlock_ne_zero_of_diagDominant {A : Matrix (Fin n) (Fin n) K}
     (hA : A.det ≠ 0)
@@ -563,8 +571,9 @@ section PosDef
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- After `k` stages of elimination on a positive definite matrix, the trailing block is the Schur
-complement `D - C A₁₁⁻¹ Cᴴ` of the leading block `A₁₁` of order `k`, which is positive definite. -/
+/-- After {lean}`k` stages of elimination on a positive definite matrix, the trailing block is the
+Schur complement $`D - C A_{11}^{-1} C^{H}` of the leading block $`A_{11}` of order {lean}`k`, which
+is positive definite. -/
 private theorem posDef_trailingBlock_gaussReduced {A : Matrix (Fin n) (Fin n) 𝕜} (hA : A.PosDef)
     (k : ℕ) :
     (trailingBlock (gaussReduced A k) k).PosDef ∧
@@ -605,7 +614,7 @@ private theorem posDef_trailingBlock_gaussReduced {A : Matrix (Fin n) (Fin n) �
   exact (h₁₁.posSemidef.inv.mul_mul_conjTranspose_same C).diag_nonneg
 
 /-- On a positive definite matrix, every entry of every reduced matrix has norm at most
-`entryMax A`. -/
+{lean}`entryMax A`. -/
 private theorem norm_gaussReduced_le_of_posDef {A : Matrix (Fin n) (Fin n) 𝕜} (hA : A.PosDef)
     (m : ℕ) (i j : Fin n) : ‖gaussReduced A m i j‖ ≤ entryMax A := by
   refine (norm_gaussReduced_apply_le A m i j).trans ?_
@@ -624,9 +633,10 @@ private theorem norm_gaussReduced_le_of_posDef {A : Matrix (Fin n) (Fin n) 𝕜}
     rw [trailingBlock_apply A] at hle
     exact hle.trans (norm_le_entryMax A _ _)
 
-/-- **Positive definite matrices.** For a positive definite matrix of order `n ≥ 1`, after `k ≤ n`
-stages of elimination without pivoting the trailing block of order `n - k`,
-`trailingBlock (gaussReduced A k) k`, is positive definite, and the growth factor is `1`. -/
+/-- *Positive definite matrices.* For a positive definite matrix of order $`n \ge 1`, after
+$`k \le n` stages of elimination without pivoting the trailing block of order $`n - k`,
+$`\operatorname{trailingBlock}(\operatorname{gaussReduced}(A, k), k)`, is positive definite, and the
+growth factor is $`1`. -/
 theorem growthFactor_eq_one_of_posDef {A : Matrix (Fin n) (Fin n) 𝕜} (hA : A.PosDef)
     (hn : 0 < n) :
     (∀ k ≤ n, (trailingBlock (gaussReduced A k) k).PosDef) ∧

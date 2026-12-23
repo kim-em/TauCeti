@@ -10,51 +10,55 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frob
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.OpNorm
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.SinTheta.Basic
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Davis–Kahan `sin Θ` bounds for concrete norms
+# Davis–Kahan $`\sin \Theta` bounds for concrete norms
 
 The Davis–Kahan bounds for an arbitrary unitarily invariant seminorm specialize to the
-operator norm, the Frobenius norm and every Ky Fan norm, with constant `1` under
+operator norm, the Frobenius norm and every Ky Fan norm, with constant $`1` under
 interval/exterior spectral separation.
 
-For a single trial vector `x` and a real number `m`, the residual bound in the operator norm
-reads `δ ‖P_{Uᗮ} x‖ ≤ ‖A x - m x‖`: it is the residual bound with the one-dimensional trial
-space `𝕜`, the map `X = (t ↦ t x)` and `M = m`. For `U` the line through a unit eigenvector `u`
-it reads `δ ‖x - ⟪u, x⟫ u‖ ≤ ‖A x - m x‖`.
+For a single trial vector $`x` and a real number $`m`, the residual bound in the operator norm reads
+$`\delta \|P_{U^\perp} x\| \le \|A x - m x\|`: it is the residual bound with the one-dimensional
+trial space $`\mathbb{k}`, the map $`X = (t \mapsto t x)` and $`M = m`. For $`U` the line through a
+unit eigenvector $`u` it reads $`\delta \|x - \langle u, x \rangle u\| \le \|A x - m x\|`.
 
-The Frobenius and Ky Fan bounds include both the residual form, for a trial map `X`, and the
+The Frobenius and Ky Fan bounds include both the residual form, for a trial map $`X`, and the
 perturbation form, for invariant subspaces of two self-adjoint operators. The reverse
 interval/exterior orientation is also available for these two norms. The operator-norm
-perturbation bound controls the directed sine map `Submodule.sinThetaMap`.
+perturbation bound controls the directed sine map {name}`Submodule.sinThetaMap`.
 
-These specialize the general bounds in `UnitarilyInvariantSeminorm.SinTheta.Basic`.
+These specialize the general bounds in
+{module}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.SinTheta.Basic`.
 
 ## Main results
 
-* `Submodule.mul_norm_sinThetaMap_le_norm_sub_of_pointIntervalExteriorGap`:
+* {forward}`Submodule.mul_norm_sinThetaMap_le_norm_sub_of_pointIntervalExteriorGap`:
   the operator-norm perturbation bound for the directed sine map.
-* `LinearMap.IsSymmetric.mul_norm_starProjection_orthogonal_le_norm_apply_sub_smul`:
-  the residual bound for a single trial vector, `δ ‖P_{Uᗮ} x‖ ≤ ‖A x - m x‖`.
-* `LinearMap.IsSymmetric.mul_norm_sub_inner_smul_le_norm_apply_sub_smul`: the same bound at a
-  unit eigenvector `u`, `δ ‖x - ⟪u, x⟫ u‖ ≤ ‖A x - m x‖`.
+* {forward}`LinearMap.IsSymmetric.mul_norm_starProjection_orthogonal_le_norm_apply_sub_smul`:
+  the residual bound for a single trial vector, $`\delta \|P_{U^\perp} x\| \le \|A x - m x\|`.
+* {forward}`LinearMap.IsSymmetric.mul_norm_sub_inner_smul_le_norm_apply_sub_smul`: the same bound at
+  a unit eigenvector $`u`, $`\delta \|x - \langle u, x \rangle u\| \le \|A x - m x\|`.
 
-The following declarations are in the `TauCeti.UnitarilyInvariantSeminorm` namespace.
+The following declarations are in the {name}`TauCeti.UnitarilyInvariantSeminorm` namespace.
 
-* `mul_frobenius_starProjection_comp_le_frobenius_sylvester_apply`:
+* {forward (full := TauCeti.UnitarilyInvariantSeminorm.mul_frobenius_starProjection_comp_le_frobenius_sylvester_apply)}`mul_frobenius_starProjection_comp_le_frobenius_sylvester_apply`:
   the Frobenius residual bound.
-* `mul_frobenius_starProjection_comp_starProjection_le_frobenius_sub`:
+* {forward (full := TauCeti.UnitarilyInvariantSeminorm.mul_frobenius_starProjection_comp_starProjection_le_frobenius_sub)}`mul_frobenius_starProjection_comp_starProjection_le_frobenius_sub`:
   the Frobenius perturbation bound, also available with the interval and exterior swapped.
-* `mul_kyFan_starProjection_comp_le_kyFan_sylvester_apply`:
+* {forward (full := TauCeti.UnitarilyInvariantSeminorm.mul_kyFan_starProjection_comp_le_kyFan_sylvester_apply)}`mul_kyFan_starProjection_comp_le_kyFan_sylvester_apply`:
   the residual bound for any Ky Fan index.
-* `mul_kyFan_starProjection_comp_starProjection_le_kyFan_sub`:
+* {forward (full := TauCeti.UnitarilyInvariantSeminorm.mul_kyFan_starProjection_comp_starProjection_le_kyFan_sub)}`mul_kyFan_starProjection_comp_starProjection_le_kyFan_sub`:
   the perturbation bound for any Ky Fan index, also available with the spectral roles swapped.
 
 ## References
 
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VII.3.
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VII.3.
 -/
 
 public section
@@ -69,8 +73,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   {a b δ : ℝ}
 
-/-- **Frobenius residual `sin Θ` bound.** Under interval/exterior spectral
-separation, `δ ‖P_{Uᗮ} X‖_F ≤ ‖A X - X M‖_F` for any trial map `X`. -/
+/-- *Frobenius residual $`\sin \Theta` bound.* Under interval/exterior spectral
+separation, $`\delta \|P_{U^\perp} X\|_F \le \|A X - X M\|_F` for any trial map {lean}`X`. -/
 theorem mul_frobenius_starProjection_comp_le_frobenius_sylvester_apply
     {A : E →L[𝕜] E} {M : F →L[𝕜] F} (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hM : (M : F →ₗ[𝕜] F).IsSymmetric) {U : Submodule 𝕜 E} (hU : ∀ x ∈ U, A x ∈ U)
@@ -80,9 +84,9 @@ theorem mul_frobenius_starProjection_comp_le_frobenius_sylvester_apply
       frobenius 𝕜 F E (A.sylvester M X) :=
   (frobenius 𝕜 F E).mul_map_starProjection_comp_le_map_sylvester_apply hA hM hU h X
 
-/-- **Frobenius perturbation `sin Θ` bound.** For invariant subspaces
-`U` and `V`, interval/exterior separation implies
-`δ ‖P_{Vᗮ} P_U‖_F ≤ ‖B - A‖_F`. -/
+/-- *Frobenius perturbation $`\sin \Theta` bound.* For invariant subspaces
+{lean}`U` and {lean}`V`, interval/exterior separation implies
+$`\delta \|P_{V^\perp} P_U\|_F \le \|B - A\|_F`. -/
 theorem mul_frobenius_starProjection_comp_starProjection_le_frobenius_sub
     {A B : E →L[𝕜] E} (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hB : (B : E →ₗ[𝕜] E).IsSymmetric) {U V : Submodule 𝕜 E}
@@ -93,7 +97,7 @@ theorem mul_frobenius_starProjection_comp_starProjection_le_frobenius_sub
       frobenius 𝕜 E E (B - A) :=
   (frobenius 𝕜 E E).mul_map_starProjection_comp_starProjection_le_map_sub hA hB hU hV h
 
-/-- The Frobenius perturbation `sin Θ` bound with the interval and exterior
+/-- The Frobenius perturbation $`\sin \Theta` bound with the interval and exterior
 spectral locations exchanged. -/
 theorem mul_frobenius_starProjection_comp_starProjection_le_frobenius_sub_swap
     {A B : E →L[𝕜] E} (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
@@ -105,8 +109,9 @@ theorem mul_frobenius_starProjection_comp_starProjection_le_frobenius_sub_swap
       frobenius 𝕜 E E (B - A) :=
   (frobenius 𝕜 E E).mul_map_starProjection_comp_starProjection_le_map_sub_swap hA hB hU hV h
 
-/-- **Ky Fan residual `sin Θ` bound.** Under interval/exterior spectral separation,
-`δ Kₖ(P_{Uᗮ} X) ≤ Kₖ(A X - X M)` for every trial map `X` and every `k`. -/
+/-- *Ky Fan residual $`\sin \Theta` bound.* Under interval/exterior spectral separation,
+$`\delta K_k(P_{U^\perp} X) \le K_k(A X - X M)` for every trial map {lean}`X` and every {lean}`k`.
+-/
 theorem mul_kyFan_starProjection_comp_le_kyFan_sylvester_apply (k : ℕ)
     {A : E →L[𝕜] E} {M : F →L[𝕜] F} (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hM : (M : F →ₗ[𝕜] F).IsSymmetric) {U : Submodule 𝕜 E} (hU : ∀ x ∈ U, A x ∈ U)
@@ -116,8 +121,8 @@ theorem mul_kyFan_starProjection_comp_le_kyFan_sylvester_apply (k : ℕ)
       kyFan 𝕜 F E k (A.sylvester M X) :=
   (kyFan 𝕜 F E k).mul_map_starProjection_comp_le_map_sylvester_apply hA hM hU h X
 
-/-- **Ky Fan perturbation `sin Θ` bound.** For every `k`, interval/exterior
-spectral separation implies `δ Kₖ(P_{Vᗮ} P_U) ≤ Kₖ(B - A)`. -/
+/-- *Ky Fan perturbation $`\sin \Theta` bound.* For every {lean}`k`, interval/exterior
+spectral separation implies $`\delta K_k(P_{V^\perp} P_U) \le K_k(B - A)`. -/
 theorem mul_kyFan_starProjection_comp_starProjection_le_kyFan_sub (k : ℕ)
     {A B : E →L[𝕜] E} (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hB : (B : E →ₗ[𝕜] E).IsSymmetric) {U V : Submodule 𝕜 E}
@@ -128,8 +133,8 @@ theorem mul_kyFan_starProjection_comp_starProjection_le_kyFan_sub (k : ℕ)
       kyFan 𝕜 E E k (B - A) :=
   (kyFan 𝕜 E E k).mul_map_starProjection_comp_starProjection_le_map_sub hA hB hU hV h
 
-/-- The Ky Fan perturbation `sin Θ` bound in the reversed interval/exterior
-orientation, for every Ky Fan index `k`. -/
+/-- The Ky Fan perturbation $`\sin \Theta` bound in the reversed interval/exterior
+orientation, for every Ky Fan index {lean}`k`. -/
 theorem mul_kyFan_starProjection_comp_starProjection_le_kyFan_sub_swap (k : ℕ)
     {A B : E →L[𝕜] E} (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hB : (B : E →ₗ[𝕜] E).IsSymmetric) {U V : Submodule 𝕜 E}
@@ -168,9 +173,9 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- **Residual `sin Θ` bound for a trial vector.** If `U` is invariant under a symmetric `A` and
-the eigenvalues of `A` on `Uᗮ` lie outside `(m - δ, m + δ)`, then
-`δ ‖P_{Uᗮ} x‖ ≤ ‖A x - m x‖` for every `x`. -/
+/-- *Residual $`\sin \Theta` bound for a trial vector.* If {lean}`U` is invariant under a symmetric
+{lean}`A` and the eigenvalues of {lean}`A` on {lean}`Uᗮ` lie outside $`(m - \delta, m + \delta)`,
+then $`\delta \|P_{U^\perp} x\| \le \|A x - m x\|` for every {lean}`x`. -/
 theorem mul_norm_starProjection_orthogonal_le_norm_apply_sub_smul {A : E →L[𝕜] E}
     (hA : (A : E →ₗ[𝕜] E).IsSymmetric) {U : Submodule 𝕜 E} (hU : ∀ x ∈ U, A x ∈ U) {m δ : ℝ}
     (h : Module.End.PointSpectrumIn (A : E →ₗ[𝕜] E) Uᗮ (Set.Ioo (m - δ) (m + δ))ᶜ) (x : E) :
@@ -196,10 +201,11 @@ theorem mul_norm_starProjection_orthogonal_le_norm_apply_sub_smul {A : E →L[�
     LinearMap.toContinuousLinearMap_coe, ContinuousLinearMap.norm_toSpanSingleton] at h
   exact h
 
-/-- **Residual `sin Θ` bound at a unit eigenvector.** Let `u` be a unit eigenvector of a
-symmetric `A`. If every real eigenvalue of `A` carried by a nonzero eigenvector orthogonal to `u`
-is at most `m - δ`, then `δ ‖x - ⟪u, x⟫ u‖ ≤ ‖A x - m x‖` for every `x`. This is the residual
-Davis–Kahan theorem for the invariant line `𝕜 ∙ u`. -/
+/-- *Residual $`\sin \Theta` bound at a unit eigenvector.* Let {lean}`u` be a unit eigenvector of a
+symmetric {lean}`A`. If every real eigenvalue of {lean}`A` carried by a nonzero eigenvector
+orthogonal to {lean}`u` is at most $`m - \delta`, then
+$`\delta \|x - \langle u, x \rangle u\| \le \|A x - m x\|` for every {lean}`x`. This is the residual
+Davis–Kahan theorem for the invariant line $`\mathbb{k} \cdot u`. -/
 theorem mul_norm_sub_inner_smul_le_norm_apply_sub_smul {A : E →L[𝕜] E}
     (hA : (A : E →ₗ[𝕜] E).IsSymmetric) {u : E} (hu : ‖u‖ = 1) {c : 𝕜} (hAu : A u = c • u)
     {m δ : ℝ}

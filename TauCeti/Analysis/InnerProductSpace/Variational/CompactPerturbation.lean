@@ -16,44 +16,48 @@ import TauCeti.Analysis.Convex.Uniform.Basic
 import TauCeti.Analysis.LocallyConvex.WeakSpace.Norm
 import TauCeti.Analysis.Variational.MinimizingSequence
 import TauCeti.Analysis.Normed.Operator.DunfordPettis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizers of half the squared norm plus a weakly lower semicontinuous term
 
-On a real or complex Hilbert space `E`, consider the functional `I h = ‖h‖ ^ 2 / 2 + Ψ h`, where
-`Ψ : E → ℝ` is sequentially lower semicontinuous for the weak topology and satisfies
-`M - ε * ‖h‖ ^ 2 ≤ Ψ h` for some `ε < 1 / 2`. Then `I` attains its infimum, and every minimizing
-sequence has a subsequence that converges in norm to a minimizer.
+On a real or complex Hilbert space $`E`, consider the functional $`I h = \|h\|^2 / 2 + \Psi h`,
+where $`\Psi : E \to \mathbb{R}` is sequentially lower semicontinuous for the weak topology and
+satisfies $`M - \varepsilon \cdot \|h\|^2 \le \Psi(h)` for some $`\varepsilon < 1 / 2`. Then $`I`
+attains its infimum, and every minimizing sequence has a subsequence that converges in norm to a
+minimizer.
 
-For `Ψ = Φ ∘ J` with `J` a compact operator into a seminormed space and `Φ` lower semicontinuous,
-`Ψ` is weakly sequentially lower semicontinuous, since `J` maps weakly convergent sequences to
-convergent ones. The lower bound on `Ψ` follows from `M - ε * ‖x‖ ^ 2 ≤ Φ x` with
-`ε * ‖J‖ ^ 2 < 1 / 2`. This case contains the functional whose minimizers are the maximum a
-posteriori (MAP) estimators of a Bayesian inverse problem with a Gaussian prior and potential `Φ`:
-there `E` is the Cameron–Martin space of the prior and `J` its compact embedding or, for a centred
-Gaussian prior with covariance `C` on a Hilbert space `H`, `E = H` and `J` is the square root of
-`C`.
+For $`\Psi = \Phi \circ J` with $`J` a compact operator into a seminormed space and $`\Phi` lower
+semicontinuous, $`\Psi` is weakly sequentially lower semicontinuous, since $`J` maps weakly
+convergent sequences to convergent ones. The lower bound on $`\Psi` follows from
+$`M - \varepsilon \cdot \|x\|^2 \le \Phi(x)` with $`\varepsilon \cdot \|J\|^2 < 1 / 2`. This case
+contains the functional whose minimizers are the maximum a posteriori (MAP) estimators of a Bayesian
+inverse problem with a Gaussian prior and potential $`\Phi`: there $`E` is the Cameron–Martin space
+of the prior and $`J` its compact embedding or, for a centred Gaussian prior with covariance $`C` on
+a Hilbert space $`H`, $`E = H` and $`J` is the square root of $`C`.
 
 The minimizer need not be unique, and the limit of a minimizing subsequence need not be a
 minimizer given in advance.
 
 ## Main results
 
-* `TauCeti.tendsto_of_tendsto_toWeakSpace_of_tendsto_norm_sq_div_two_add`: weak convergence
-  together with convergence of the values of `I` implies convergence in norm.
-* `TauCeti.seqLowerSemicontinuous_norm_sq_div_two_add`,
-  `TauCeti.hasBoundedSublevelsOn_norm_sq_div_two_add`: `I` is weakly sequentially lower
+* {forward}`TauCeti.tendsto_of_tendsto_toWeakSpace_of_tendsto_norm_sq_div_two_add`: weak convergence
+  together with convergence of the values of $`I` implies convergence in norm.
+* {forward}`TauCeti.seqLowerSemicontinuous_norm_sq_div_two_add`,
+  {forward}`TauCeti.hasBoundedSublevelsOn_norm_sq_div_two_add`: $`I` is weakly sequentially lower
   semicontinuous and has bounded sublevels, so main's direct method
-  (`TauCeti.exists_isMinOn_of_isSeqClosed`) applies to it.
-* `TauCeti.exists_subseq_tendsto_norm_sq_div_two_add_eq`: a minimizing sequence of `I` has a
-  subsequence converging in norm to a minimizer.
-* `TauCeti.exists_forall_norm_sq_div_two_add_le`: `I` attains its infimum.
-* `TauCeti.exists_minimizer_mapFunctional`: both statements for `Ψ = Φ ∘ J`, with `J` compact and
-  `Φ` lower semicontinuous.
+  ({name}`TauCeti.exists_isMinOn_of_isSeqClosed`) applies to it.
+* {forward}`TauCeti.exists_subseq_tendsto_norm_sq_div_two_add_eq`: a minimizing sequence of $`I` has
+  a subsequence converging in norm to a minimizer.
+* {forward}`TauCeti.exists_forall_norm_sq_div_two_add_le`: $`I` attains its infimum.
+* {forward}`TauCeti.exists_minimizer_mapFunctional`: both statements for $`\Psi = \Phi \circ J`,
+  with $`J` compact and $`\Phi` lower semicontinuous.
 
 ## References
 
-* A. M. Stuart, Inverse problems: a Bayesian perspective, *Acta Numerica* 19 (2010), 451–559,
+* A. M. Stuart, Inverse problems: a Bayesian perspective, _Acta Numerica_ 19 (2010), 451–559,
   (5.3), p. 510, and Theorem 5.4, p. 514.
 -/
 
@@ -66,9 +70,9 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜]
 
-/-- Suppose that `u` converges weakly to `x` in a seminormed inner product space, that `Ψ (u i)`
-eventually exceeds every `c < Ψ x`, and that `‖u i‖ ^ 2 / 2 + Ψ (u i)` tends to
-`‖x‖ ^ 2 / 2 + Ψ x`. Then `u` converges to `x` in norm. -/
+/-- Suppose that {lean}`u` converges weakly to {lean}`x` in a seminormed inner product space, that
+$`\Psi(u(i))` eventually exceeds every $`c < \Psi x`, and that $`\|u i\|^2 / 2 + \Psi (u i)` tends
+to {lean}`‖x‖ ^ 2 / 2 + Ψ x`. Then {lean}`u` converges to {lean}`x` in norm. -/
 theorem tendsto_of_tendsto_toWeakSpace_of_tendsto_norm_sq_div_two_add
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] {ι : Type*} {l : Filter ι} {u : ι → E}
     {x : E} {Ψ : E → ℝ}
@@ -90,8 +94,9 @@ theorem tendsto_of_tendsto_toWeakSpace_of_tendsto_norm_sq_div_two_add
   rw [dist_eq_norm, norm_sub_sq (𝕜 := 𝕜), inner_re_symm]
   linarith
 
-/-- If `M - ε * ‖h‖ ^ 2 ≤ Ψ h` with `ε < 1 / 2`, then `‖h‖ ^ 2 / 2 + Ψ h` has bounded sublevels:
-it is at least `M + (1 / 2 - ε) * ‖h‖ ^ 2`. -/
+/-- If $`M - \varepsilon \cdot \|h\|^2 \le \Psi(h)` with $`\varepsilon < 1 / 2`, then
+$`\|h\|^2 / 2 + \Psi h` has bounded sublevels: it is at least
+$`M + (1 / 2 - \varepsilon) \cdot \|h\|^2`. -/
 theorem hasBoundedSublevelsOn_norm_sq_div_two_add [SeminormedAddCommGroup E] {Ψ : E → ℝ}
     {ε M : ℝ} (hε : ε < 1 / 2) (hlow : ∀ h, M - ε * ‖h‖ ^ 2 ≤ Ψ h) (S : Set E) :
     HasBoundedSublevelsOn (fun h ↦ ‖h‖ ^ 2 / 2 + Ψ h) S := by
@@ -105,7 +110,7 @@ section Hilbert
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
 
 omit [CompleteSpace E] in
-/-- If `Ψ` is weakly sequentially lower semicontinuous, then so is `‖h‖ ^ 2 / 2 + Ψ h`. -/
+/-- If {lean}`Ψ` is weakly sequentially lower semicontinuous, then so is $`\|h\|^2 / 2 + \Psi h`. -/
 theorem seqLowerSemicontinuous_norm_sq_div_two_add {Ψ : E → ℝ}
     (hΨ : SeqLowerSemicontinuous fun w : WeakSpace 𝕜 E ↦ Ψ ((toWeakSpace 𝕜 E).symm w)) :
     SeqLowerSemicontinuous fun w : WeakSpace 𝕜 E ↦
@@ -117,10 +122,11 @@ theorem seqLowerSemicontinuous_norm_sq_div_two_add {Ψ : E → ℝ}
     (by fun_prop : Continuous fun r : ℝ ↦ r ^ 2 / 2).lowerSemicontinuous
   exact hnorm.seqLowerSemicontinuous.add hΨ
 
-/-- **Minimizing sequences subconverge in norm.** Let `Ψ` be a function on a Hilbert space that is
-weakly sequentially lower semicontinuous, with `M - ε * ‖h‖ ^ 2 ≤ Ψ h` for some `ε < 1 / 2`. If
-`m` is a lower bound of `‖h‖ ^ 2 / 2 + Ψ h` and the values along `v` tend to `m`, then a
-subsequence of `v` converges in norm to a point where the value `m` is attained. -/
+/-- *Minimizing sequences subconverge in norm.* Let {lean}`Ψ` be a function on a Hilbert space that
+is weakly sequentially lower semicontinuous, with $`M - \varepsilon \cdot \|h\|^2 \le \Psi(h)` for
+some $`\varepsilon < 1 / 2`. If {lean}`m` is a lower bound of $`\|h\|^2 / 2 + \Psi h` and the values
+along {lean}`v` tend to {lean}`m`, then a subsequence of {lean}`v` converges in norm to a point
+where the value {lean}`m` is attained. -/
 theorem exists_subseq_tendsto_norm_sq_div_two_add_eq {Ψ : E → ℝ}
     (hΨ : SeqLowerSemicontinuous fun w : WeakSpace 𝕜 E ↦ Ψ ((toWeakSpace 𝕜 E).symm w))
     {ε M : ℝ} (hε : ε < 1 / 2) (hlow : ∀ h, M - ε * ‖h‖ ^ 2 ≤ Ψ h) {m : ℝ}
@@ -149,9 +155,9 @@ theorem exists_subseq_tendsto_norm_sq_div_two_add_eq {Ψ : E → ℝ}
     (fun c hc ↦ ?_) (heq ▸ hval)
   simpa using hΨ.eventually_lt hlim (y := c) (by simpa using hc)
 
-/-- **Existence of a minimizer.** Let `Ψ` be a function on a Hilbert space that is weakly
-sequentially lower semicontinuous, with `M - ε * ‖h‖ ^ 2 ≤ Ψ h` for some `ε < 1 / 2`. Then
-`‖h‖ ^ 2 / 2 + Ψ h` attains its infimum. -/
+/-- *Existence of a minimizer.* Let {lean}`Ψ` be a function on a Hilbert space that is weakly
+sequentially lower semicontinuous, with $`M - \varepsilon \cdot \|h\|^2 \le \Psi(h)` for some
+$`\varepsilon < 1 / 2`. Then $`\|h\|^2 / 2 + \Psi h` attains its infimum. -/
 theorem exists_forall_norm_sq_div_two_add_le {Ψ : E → ℝ}
     (hΨ : SeqLowerSemicontinuous fun w : WeakSpace 𝕜 E ↦ Ψ ((toWeakSpace 𝕜 E).symm w))
     {ε M : ℝ} (hε : ε < 1 / 2) (hlow : ∀ h, M - ε * ‖h‖ ^ 2 ≤ Ψ h) :
@@ -164,11 +170,12 @@ theorem exists_forall_norm_sq_div_two_add_le {Ψ : E → ℝ}
     (hasBoundedSublevelsOn_norm_sq_div_two_add hε hlow _)
   exact ⟨h, isMinOn_univ_iff.1 hmin⟩
 
-/-- **The MAP functional has a minimizer, and minimizing sequences subconverge.** Let `J` be a
-compact operator from a Hilbert space to a seminormed space and `Φ` a lower semicontinuous function
-with `M - ε * ‖x‖ ^ 2 ≤ Φ x` for some `ε` such that `ε * ‖J‖ ^ 2 < 1 / 2`. Then
-`‖h‖ ^ 2 / 2 + Φ (J h)` attains its infimum, and every sequence along which it tends to its minimum
-has a subsequence that converges in norm to a minimizer, not necessarily the given one. -/
+/-- *The MAP functional has a minimizer, and minimizing sequences subconverge.* Let {lean}`J` be a
+compact operator from a Hilbert space to a seminormed space and {lean}`Φ` a lower semicontinuous
+function with $`M - \varepsilon \cdot \|x\|^2 \le \Phi(x)` for some $`\varepsilon` such that
+$`\varepsilon \cdot \|J\|^2 < 1 / 2`. Then $`\|h\|^2 / 2 + \Phi (J h)` attains its infimum, and
+every sequence along which it tends to its minimum has a subsequence that converges in norm to a
+minimizer, not necessarily the given one. -/
 theorem exists_minimizer_mapFunctional {X : Type*} [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
     (J : E →L[𝕜] X) (hJ : IsCompactOperator J) (Φ : X → ℝ) (hΦ : LowerSemicontinuous Φ)
     (hlow : ∃ ε M : ℝ, ε * ‖J‖ ^ 2 < 1 / 2 ∧ ∀ x, M - ε * ‖x‖ ^ 2 ≤ Φ x) :

@@ -9,63 +9,72 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Projective
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action of `U(1, n)` on the unit ball
+# The action of $`U(1, n)` on the unit ball
 
-Let `𝕜` be `ℝ` or `ℂ`. A matrix `g = [[a, bᵀ], [c, D]]` on `𝕜^(Fin 1 ⊕ q)`, with blocks of sizes
-`1` and `q`, acts on `EuclideanSpace 𝕜 q` by the fractional linear map
-`ballMap g w = (c + D w) / (a + bᵀ w)`: the line spanned by `g (1, w)`, read in the affine chart
-`z₀ ≠ 0`. The denominator `a + bᵀ w` is `ballMapDenom g w`; where it vanishes Lean's division
-gives the value `0`.
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}`. A matrix $`g = [[a, b^T], [c, D]]` on
+`𝕜^(Fin 1 ⊕ q)`, with blocks of sizes $`1` and $`q`, acts on {forward_lean}`EuclideanSpace 𝕜 q` by
+the fractional linear map `ballMap g w = (c + D w) / (a + bᵀ w)`: the line spanned by $`g(1, w)`,
+read in the affine chart $`z_0 \ne 0`. The denominator $`a + b^T w` is `ballMapDenom g w`; where it
+vanishes Lean's division gives the value $`0`.
 
-For `g` in the indefinite unitary group `U(1, q)`, the group of matrices preserving the form
-`⟨z, z⟩ = ‖z₀‖² - Σ ‖zᵢ‖²`, the vector `(1, w)` has `⟨(1, w), (1, w)⟩ = 1 - ‖w‖²`, and the identity
+For $`g` in the indefinite unitary group $`U(1, q)`, the group of matrices preserving the form
+`⟨z, z⟩ = ‖z₀‖² - Σ ‖zᵢ‖²`, the vector $`(1, w)` has `⟨(1, w), (1, w)⟩ = 1 - ‖w‖²`, and the identity
 `‖a + bᵀ w‖² - ‖c + D w‖² = 1 - ‖w‖²` gives the transformation rule
 `1 - ‖g · w‖² = (1 - ‖w‖²) / ‖a + bᵀ w‖²`. Hence the denominator does not vanish on the closed unit
-ball, and `g` maps the open ball, the closed ball and the unit sphere into themselves. Over `ℂ`
-this is the action of `U(1, n)` on the bounded model of complex hyperbolic `n`-space; over `ℝ` it
-is the action of `O(1, n)` on the Klein model of real hyperbolic `n`-space.
+ball, and $`g` maps the open ball, the closed ball and the unit sphere into themselves. Over
+$`\mathbb{C}` this is the action of $`U(1, n)` on the bounded model of complex hyperbolic
+$`n`-space; over $`\mathbb{R}` it is the action of $`O(1, n)` on the Klein model of real hyperbolic
+$`n`-space.
 
 The main results:
 
-* `Matrix.GeneralLinearGroup.ballMap_mul`: `ballMap (g * h) = ballMap g ∘ ballMap h` wherever the
-  denominator of `h` does not vanish, for arbitrary invertible `g` and `h`; scalar matrices act
-  trivially (`Matrix.GeneralLinearGroup.ballMap_scalar`).
-* `Matrix.GeneralLinearGroup.ballMapDenom_ne_zero` and
-  `Matrix.GeneralLinearGroup.one_sub_norm_ballMap_sq`: for `g ∈ U(1, q)`, the denominator does
-  not vanish on the closed ball, and the transformation rule above.
-* `Matrix.GeneralLinearGroup.one_sub_inner_ballMap`: its polarized form
+* {forward}`Matrix.GeneralLinearGroup.ballMap_mul`: `ballMap (g * h) = ballMap g ∘ ballMap h`
+  wherever the denominator of $`h` does not vanish, for arbitrary invertible $`g` and $`h`; scalar
+  matrices act trivially ({forward}`Matrix.GeneralLinearGroup.ballMap_scalar`).
+* {forward}`Matrix.GeneralLinearGroup.ballMapDenom_ne_zero` and
+  {forward}`Matrix.GeneralLinearGroup.one_sub_norm_ballMap_sq`: for $`g \in U(1, q)`, the
+  denominator does not vanish on the closed ball, and the transformation rule above.
+* {forward}`Matrix.GeneralLinearGroup.one_sub_inner_ballMap`: its polarized form
   `1 - ⟪g · w, g · w'⟫ = (1 - ⟪w, w'⟫) / (conj (a + bᵀ w) * (a + bᵀ w'))`, from the value
-  `1 - ⟪w, w'⟫` of the form on `(1, w)` and `(1, w')`
-  (`LieAlgebra.Orthogonal.star_sumElim_one_dotProduct_indefiniteDiagonal_mulVec_sumElim_one`).
-* `Matrix.GeneralLinearGroup.mapsTo_ballMap_ball`, `mapsTo_ballMap_closedBall`,
-  `mapsTo_ballMap_sphere`, `continuousOn_ballMap_closedBall`: `U(1, q)` acts on the closed ball by
-  continuous maps preserving the open ball and the sphere.
-* `Matrix.GeneralLinearGroup.invOn_ballMap_ball`: `ballMap g⁻¹` inverts `ballMap g` on the open
-  ball.
-* `Matrix.GeneralLinearGroup.exists_val_eq_scalar_of_forall_ballMap_eq_self`: an invertible
+  `1 - ⟪w, w'⟫` of the form on $`(1, w)` and $`(1, w')`
+  ({forward}`LieAlgebra.Orthogonal.star_sumElim_one_dotProduct_indefiniteDiagonal_mulVec_sumElim_one`).
+* {forward}`Matrix.GeneralLinearGroup.mapsTo_ballMap_ball`,
+  {forward (full := Matrix.GeneralLinearGroup.mapsTo_ballMap_closedBall)}`mapsTo_ballMap_closedBall`,
+  {forward (full := Matrix.GeneralLinearGroup.mapsTo_ballMap_sphere)}`mapsTo_ballMap_sphere`,
+  {forward (full := Matrix.GeneralLinearGroup.continuousOn_ballMap_closedBall)}`continuousOn_ballMap_closedBall`:
+  $`U(1, q)` acts on the closed ball by continuous maps preserving the open ball and the sphere.
+* {forward}`Matrix.GeneralLinearGroup.invOn_ballMap_ball`: `ballMap g⁻¹` inverts `ballMap g` on the
+  open ball.
+* {forward}`Matrix.GeneralLinearGroup.exists_val_eq_scalar_of_forall_ballMap_eq_self`: an invertible
   matrix whose map is the identity on the open ball is scalar.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.ballHomeomorph`: the action of `U(1, q)` on the open
-  ball, as a homomorphism to its group of homeomorphisms (likewise `closedBallHomeomorph` and
-  `sphereHomeomorph` on the closed ball and on the boundary sphere), and
-  `TauCeti.Matrix.indefiniteUnitaryGroup.ker_ballHomeomorph`: its kernel is the centre of
-  `U(1, q)`, the unit scalars, so the action of `PU(1, q)` is faithful.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.eqOn_ballMap_ball_iff`: two elements of `U(1, q)` act in
-  the same way on the open ball exactly when they have the same image in `PU(1, q)`.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.ballMap_zero_eq_zero_iff`: the stabilizer of the origin
-  is the block-diagonal subgroup `U(1) × U(q)`, which acts by the unitary linear maps
-  `w ↦ a⁻¹ D w` (`TauCeti.Matrix.indefiniteUnitaryGroup.ballMap_fromBlocksHom`).
-* `TauCeti.Matrix.indefiniteUnitaryGroup.exists_ballMap_eq_linearIsometryEquiv`: conversely, every
-  unitary linear map of `EuclideanSpace 𝕜 q` is the map of such a block-diagonal element.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.exists_ballMap_zero_eq`: `U(1, q)` acts transitively on
-  the open ball.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.ballHomeomorph`: the action of $`U(1, q)` on the
+  open ball, as a homomorphism to its group of homeomorphisms (likewise
+  {forward (full := TauCeti.Matrix.indefiniteUnitaryGroup.closedBallHomeomorph)}`closedBallHomeomorph`
+  and {forward (full := TauCeti.Matrix.indefiniteUnitaryGroup.sphereHomeomorph)}`sphereHomeomorph`
+  on the closed ball and on the boundary sphere), and
+  {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.ker_ballHomeomorph`: its kernel is the centre of
+  $`U(1, q)`, the unit scalars, so the action of `PU(1, q)` is faithful.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.eqOn_ballMap_ball_iff`: two elements of $`U(1, q)`
+  act in the same way on the open ball exactly when they have the same image in `PU(1, q)`.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.ballMap_zero_eq_zero_iff`: the stabilizer of the
+  origin is the block-diagonal subgroup $`U(1) \times U(q)`, which acts by the unitary linear maps
+  $`w \mapsto a^{-1} D w` ({forward}`TauCeti.Matrix.indefiniteUnitaryGroup.ballMap_fromBlocksHom`).
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.exists_ballMap_eq_linearIsometryEquiv`:
+  conversely, every unitary linear map of {forward_lean}`EuclideanSpace 𝕜 q` is the map of such a
+  block-diagonal element.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.exists_ballMap_zero_eq`: $`U(1, q)` acts
+  transitively on the open ball.
 
 ## References
 
-* W. M. Goldman, *Complex Hyperbolic Geometry*, Oxford Mathematical Monographs, Oxford University
+* W. M. Goldman, _Complex Hyperbolic Geometry_, Oxford Mathematical Monographs, Oxford University
   Press (1999), Chapter 3.
-* G. Baldi and E. Ullmo, *Special subvarieties of non-arithmetic ball quotients and Hodge theory*,
+* G. Baldi and E. Ullmo, _Special subvarieties of non-arithmetic ball quotients and Hodge theory_,
   Ann. of Math. 197 (2023), Section 2.
 -/
 
@@ -77,16 +86,17 @@ namespace Matrix.GeneralLinearGroup
 
 variable {𝕜 : Type*} [RCLike 𝕜] {q : Type*} [Fintype q] [DecidableEq q]
 
-/-- The denominator `a + bᵀ w` of the fractional linear map of `g = [[a, bᵀ], [c, D]]` at `w`: the
-coordinate `z₀` of `z = g (1, w)`. -/
+/-- The denominator $`a + b^T w` of the fractional linear map of $`g = [[a, b^T], [c, D]]` at
+{lean}`w`: the coordinate $`z_0` of $`z = g(1, w)`. -/
 noncomputable def ballMapDenom (g : GL (Fin 1 ⊕ q) 𝕜) (w : EuclideanSpace 𝕜 q) : 𝕜 :=
   ((g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) *ᵥ Sum.elim 1 w.ofLp) (Sum.inl 0)
 
-/-- The **fractional linear map** `w ↦ (c + D w) / (a + bᵀ w)` of a matrix `g = [[a, bᵀ], [c, D]]`
-with blocks of sizes `1` and `q`: the line spanned by `g (1, w)`, read in the affine chart
-`z₀ ≠ 0`. Where the denominator `ballMapDenom g w` vanishes its value is `0`. For `g` in `U(1, q)`
-the denominator does not vanish on the closed unit ball (`ballMapDenom_ne_zero`), and `ballMap g`
-is the action of `g` on the unit ball and on its boundary sphere. -/
+/-- The *fractional linear map* $`w \mapsto (c + D w) / (a + b^T w)` of a matrix
+$`g = [[a, b^T], [c, D]]` with blocks of sizes $`1` and {lean}`q`: the line spanned by $`g(1, w)`,
+read in the affine chart $`z_0 \ne 0`. Where the denominator {lean}`ballMapDenom g w` vanishes its
+value is $`0`. For {lean}`g` in $`U(1, q)` the denominator does not vanish on the closed unit ball
+({forward}`ballMapDenom_ne_zero`), and {lean}`ballMap g` is the action of {lean}`g` on the unit ball
+and on its boundary sphere. -/
 noncomputable def ballMap (g : GL (Fin 1 ⊕ q) 𝕜) (w : EuclideanSpace 𝕜 q) :
     EuclideanSpace 𝕜 q :=
   WithLp.toLp 2 fun i =>
@@ -94,13 +104,13 @@ noncomputable def ballMap (g : GL (Fin 1 ⊕ q) 𝕜) (w : EuclideanSpace 𝕜 q
 
 variable {g h : GL (Fin 1 ⊕ q) 𝕜} {w : EuclideanSpace 𝕜 q}
 
-/-- The denominator is the coordinate `z₀` of `z = g (1, w)`. -/
+/-- The denominator is the coordinate $`z_0` of $`z = g(1, w)`. -/
 theorem ballMapDenom_def (g : GL (Fin 1 ⊕ q) 𝕜) (w : EuclideanSpace 𝕜 q) :
     ballMapDenom g w = ((g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) *ᵥ Sum.elim 1 w.ofLp) (Sum.inl 0) :=
   (rfl)
 
-/-- The coordinates of `ballMap g w` are the ratios `zᵢ / z₀` of the coordinates of
-`z = g (1, w)`. -/
+/-- The coordinates of {lean}`ballMap g w` are the ratios $`z_i / z_0` of the coordinates of
+$`z = g(1, w)`. -/
 @[simp]
 theorem ballMap_apply (g : GL (Fin 1 ⊕ q) 𝕜) (w : EuclideanSpace 𝕜 q) (i : q) :
     ballMap g w i =
@@ -108,8 +118,8 @@ theorem ballMap_apply (g : GL (Fin 1 ⊕ q) 𝕜) (w : EuclideanSpace 𝕜 q) (i
         ballMapDenom g w :=
   (rfl)
 
-/-- Where the denominator does not vanish, `(1, ballMap g w)` is the multiple
-`(ballMapDenom g w)⁻¹ • g (1, w)` of `g (1, w)`. -/
+/-- Where the denominator does not vanish, {lean}`(1, ballMap g w)` is the multiple
+`(ballMapDenom g w)⁻¹ • g (1, w)` of $`g(1, w)`. -/
 theorem sumElim_one_ballMap (hw : ballMapDenom g w ≠ 0) :
     (Sum.elim 1 (ballMap g w).ofLp : Fin 1 ⊕ q → 𝕜) =
       (ballMapDenom g w)⁻¹ • ((g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) *ᵥ Sum.elim 1 w.ofLp) := by
@@ -119,8 +129,8 @@ theorem sumElim_one_ballMap (hw : ballMapDenom g w ≠ 0) :
     simp [← ballMapDenom_def, inv_mul_cancel₀ hw]
   · simp [div_eq_inv_mul]
 
-/-- Where the denominator of `h` does not vanish, `g (1, ballMap h w)` is the multiple
-`(ballMapDenom h w)⁻¹ • (g * h) (1, w)` of `(g * h) (1, w)`. -/
+/-- Where the denominator of {lean}`h` does not vanish, $`g(1, \operatorname{ballMap}(h, w))` is the
+multiple `(ballMapDenom h w)⁻¹ • (g * h) (1, w)` of $`(g \cdot h)(1, w)`. -/
 theorem mulVec_sumElim_one_ballMap (hw : ballMapDenom h w ≠ 0) :
     (g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) *ᵥ Sum.elim 1 (ballMap h w).ofLp =
       (ballMapDenom h w)⁻¹ •
@@ -135,8 +145,8 @@ theorem ballMapDenom_mul (hw : ballMapDenom h w ≠ 0) :
     ← ballMapDenom_def]
   field_simp
 
-/-- **The fractional linear maps compose**: `ballMap (g * h) w = ballMap g (ballMap h w)` wherever
-the denominator of `h` at `w` does not vanish. -/
+/-- *The fractional linear maps compose*: {lean}`ballMap (g * h) w = ballMap g (ballMap h w)`
+wherever the denominator of {lean}`h` at {lean}`w` does not vanish. -/
 theorem ballMap_mul (hw : ballMapDenom h w ≠ 0) :
     ballMap (g * h) w = ballMap g (ballMap h w) := by
   ext i
@@ -144,7 +154,7 @@ theorem ballMap_mul (hw : ballMapDenom h w ≠ 0) :
     Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- The identity matrix has denominator `1`. -/
+/-- The identity matrix has denominator $`1`. -/
 @[simp]
 theorem ballMapDenom_one (w : EuclideanSpace 𝕜 q) : ballMapDenom 1 w = 1 := by
   simp [ballMapDenom_def]
@@ -155,17 +165,17 @@ theorem ballMap_one (w : EuclideanSpace 𝕜 q) : ballMap 1 w = w := by
   ext i
   simp
 
-/-- `ballMap g⁻¹` is a left inverse of `ballMap g` wherever the denominator of `g` does not
-vanish. -/
+/-- {lean}`ballMap g⁻¹` is a left inverse of {lean}`ballMap g` wherever the denominator of {lean}`g`
+does not vanish. -/
 theorem ballMap_inv_ballMap (hw : ballMapDenom g w ≠ 0) : ballMap g⁻¹ (ballMap g w) = w := by
   rw [← ballMap_mul hw, inv_mul_cancel, ballMap_one]
 
-/-- `ballMap g⁻¹` is a right inverse of `ballMap g` wherever the denominator of `g⁻¹` does not
-vanish. -/
+/-- {lean}`ballMap g⁻¹` is a right inverse of {lean}`ballMap g` wherever the denominator of
+$`g^{-1}` does not vanish. -/
 theorem ballMap_ballMap_inv (hw : ballMapDenom g⁻¹ w ≠ 0) : ballMap g (ballMap g⁻¹ w) = w := by
   rw [← ballMap_mul hw, mul_inv_cancel, ballMap_one]
 
-/-- The scalar matrix `c • 1` has constant denominator `c`. -/
+/-- The scalar matrix $`c \cdot 1` has constant denominator {lean}`c`. -/
 @[simp]
 theorem ballMapDenom_scalar (c : 𝕜ˣ) (w : EuclideanSpace 𝕜 q) :
     ballMapDenom (scalar (Fin 1 ⊕ q) c) w = c := by
@@ -178,13 +188,14 @@ theorem ballMap_scalar (c : 𝕜ˣ) (w : EuclideanSpace 𝕜 q) :
   ext i
   simp
 
-/-- The denominator at the origin is the corner entry `a` of `g = [[a, bᵀ], [c, D]]`. -/
+/-- The denominator at the origin is the corner entry $`a` of $`g = [[a, b^T], [c, D]]`. -/
 @[simp]
 theorem ballMapDenom_zero (g : GL (Fin 1 ⊕ q) 𝕜) :
     ballMapDenom g 0 = (g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) (Sum.inl 0) (Sum.inl 0) := by
   simp [ballMapDenom_def, mulVec, dotProduct, Fintype.sum_sum_type]
 
-/-- The image of the origin under `ballMap g` is the column `c / a` of `g = [[a, bᵀ], [c, D]]`. -/
+/-- The image of the origin under {lean}`ballMap g` is the column $`c / a` of
+$`g = [[a, b^T], [c, D]]`. -/
 theorem ballMap_zero_apply (g : GL (Fin 1 ⊕ q) 𝕜) (i : q) :
     ballMap g 0 i = (g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) (Sum.inr i) (Sum.inl 0) /
       (g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) (Sum.inl 0) (Sum.inl 0) := by
@@ -192,20 +203,20 @@ theorem ballMap_zero_apply (g : GL (Fin 1 ⊕ q) 𝕜) (i : q) :
   simp [mulVec, dotProduct, Fintype.sum_sum_type]
 
 omit [Fintype q] [DecidableEq q] in
-/-- The homogeneous lift `w ↦ (1, w)` is continuous. -/
+/-- The homogeneous lift $`w \mapsto (1, w)` is continuous. -/
 private theorem continuous_sumElim_one_ofLp :
     Continuous fun w : EuclideanSpace 𝕜 q => (Sum.elim 1 w.ofLp : Fin 1 ⊕ q → 𝕜) :=
   continuous_pi fun j => by
     rcases j with j | j
     exacts [continuous_const, PiLp.continuous_apply 2 _ j]
 
-/-- The lifted map `w ↦ g (1, w)` is continuous. -/
+/-- The lifted map $`w \mapsto g (1, w)` is continuous. -/
 private theorem continuous_mulVec_sumElim_one (g : GL (Fin 1 ⊕ q) 𝕜) :
     Continuous fun w : EuclideanSpace 𝕜 q =>
       (g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) *ᵥ Sum.elim 1 w.ofLp :=
   continuous_const.matrix_mulVec continuous_sumElim_one_ofLp
 
-/-- The denominator `w ↦ a + bᵀ w` is continuous. -/
+/-- The denominator $`w \mapsto a + b^T w` is continuous. -/
 theorem continuous_ballMapDenom (g : GL (Fin 1 ⊕ q) 𝕜) : Continuous (ballMapDenom g) :=
   (continuous_apply _).comp (continuous_mulVec_sumElim_one g)
 
@@ -219,7 +230,7 @@ section indefiniteUnitaryGroup
 
 open Metric TauCeti.Matrix
 
-/-- For `g ∈ U(1, q)`, the coordinates of `z = g (1, w)` satisfy
+/-- For $`g \in U(1, q)`, the coordinates of $`z = g(1, w)` satisfy
 `‖z₀‖² - Σ ‖zᵢ‖² = ⟨z, z⟩ = ⟨(1, w), (1, w)⟩ = 1 - ‖w‖²`. -/
 theorem norm_ballMapDenom_sq_sub_sum (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (w : EuclideanSpace 𝕜 q) :
@@ -232,8 +243,8 @@ theorem norm_ballMapDenom_sq_sub_sum (hg : g ∈ indefiniteUnitaryGroup (Fin 1) 
     star_dotProduct_indefiniteDiagonal_mulVec_self, RCLike.ofReal_inj] at h
   simpa [EuclideanSpace.norm_sq_eq, ← ballMapDenom_def] using h
 
-/-- **The denominator does not vanish on the closed ball**: for `g ∈ U(1, q)` and `‖w‖ ≤ 1`,
-`a + bᵀ w ≠ 0`. -/
+/-- *The denominator does not vanish on the closed ball*: for $`g \in U(1, q)` and $`\|w\| \le 1`,
+$`a + b^T w \ne 0`. -/
 theorem ballMapDenom_ne_zero (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) (hw : ‖w‖ ≤ 1) :
     ballMapDenom g w ≠ 0 := by
   intro h0
@@ -253,7 +264,7 @@ theorem ballMapDenom_ne_zero (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) 
   have h1 := mulVec_injective_of_isUnit g.isUnit (hz0.trans (mulVec_zero _).symm)
   simpa using congrFun h1 (Sum.inl 0)
 
-/-- **The transformation rule of `1 - ‖w‖²`**: for `g ∈ U(1, q)`,
+/-- *The transformation rule of `1 - ‖w‖²`*: for $`g \in U(1, q)`,
 `1 - ‖ballMap g w‖² = (1 - ‖w‖²) / ‖ballMapDenom g w‖²` wherever the denominator does not
 vanish. -/
 theorem one_sub_norm_ballMap_sq (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜)
@@ -264,8 +275,8 @@ theorem one_sub_norm_ballMap_sq (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q �
     Finset.sum_mul]
   simp [div_pow, div_mul_cancel₀ _ hd]
 
-/-- The indefinite form of signature `(1, q)` on the lifts `(1, w)` and `(1, w')` of two points of
-`EuclideanSpace 𝕜 q` is `1 - ⟪w, w'⟫`. -/
+/-- The indefinite form of signature $`(1, q)` on the lifts $`(1, w)` and $`(1, w')` of two points
+of {lean}`EuclideanSpace 𝕜 q` is `1 - ⟪w, w'⟫`. -/
 theorem
     _root_.LieAlgebra.Orthogonal.star_sumElim_one_dotProduct_indefiniteDiagonal_mulVec_sumElim_one
     (w w' : EuclideanSpace 𝕜 q) :
@@ -276,9 +287,9 @@ theorem
     indefiniteDiagonal, mulVec_diagonal, sub_eq_add_neg, mul_comm]
 
 open ComplexConjugate in
-/-- **The polarized transformation rule**: for `g ∈ U(1, q)`,
+/-- *The polarized transformation rule*: for $`g \in U(1, q)`,
 `1 - ⟪g · w, g · w'⟫ = (1 - ⟪w, w'⟫) / (conj (ballMapDenom g w) * ballMapDenom g w')` wherever
-both denominators do not vanish. The case `w = w'` is `one_sub_norm_ballMap_sq`. -/
+both denominators do not vanish. The case $`w = w'` is {name}`one_sub_norm_ballMap_sq`. -/
 theorem one_sub_inner_ballMap {w' : EuclideanSpace 𝕜 q}
     (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) (hw : ballMapDenom g w ≠ 0)
     (hw' : ballMapDenom g w' ≠ 0) :
@@ -293,7 +304,7 @@ theorem one_sub_inner_ballMap {w' : EuclideanSpace 𝕜 q}
   rw [eq_div_iff (mul_ne_zero ((map_ne_zero _).mpr hw) hw')]
   linear_combination h
 
-/-- `g ∈ U(1, q)` maps points of the open ball, and only those, into the open ball. -/
+/-- $`g \in U(1, q)` maps points of the open ball, and only those, into the open ball. -/
 theorem norm_ballMap_lt_one_iff (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (hw : ballMapDenom g w ≠ 0) : ‖ballMap g w‖ < 1 ↔ ‖w‖ < 1 := by
   have hd : 0 < ‖ballMapDenom g w‖ ^ 2 := by positivity
@@ -301,7 +312,7 @@ theorem norm_ballMap_lt_one_iff (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q �
     rw [one_sub_norm_ballMap_sq hg hw, div_pos_iff_of_pos_right hd]
   simpa only [sub_pos, sq_lt_one_iff₀ (norm_nonneg _)] using key
 
-/-- `g ∈ U(1, q)` maps points of the unit sphere, and only those, onto the unit sphere. -/
+/-- $`g \in U(1, q)` maps points of the unit sphere, and only those, onto the unit sphere. -/
 theorem norm_ballMap_eq_one_iff (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (hw : ballMapDenom g w ≠ 0) : ‖ballMap g w‖ = 1 ↔ ‖w‖ = 1 := by
   have hd : ‖ballMapDenom g w‖ ^ 2 ≠ 0 := by positivity
@@ -310,52 +321,54 @@ theorem norm_ballMap_eq_one_iff (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q �
   simpa only [sub_eq_zero, eq_comm (a := (1 : ℝ)),
     pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero] using key
 
-/-- `g ∈ U(1, q)` maps points of the closed ball, and only those, into the closed ball. -/
+/-- $`g \in U(1, q)` maps points of the closed ball, and only those, into the closed ball. -/
 theorem norm_ballMap_le_one_iff (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (hw : ballMapDenom g w ≠ 0) : ‖ballMap g w‖ ≤ 1 ↔ ‖w‖ ≤ 1 := by
   simp only [le_iff_lt_or_eq, norm_ballMap_lt_one_iff hg hw, norm_ballMap_eq_one_iff hg hw]
 
-/-- An element of `U(1, q)` maps the open unit ball into itself. -/
+/-- An element of $`U(1, q)` maps the open unit ball into itself. -/
 theorem mapsTo_ballMap_ball (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) :
     Set.MapsTo (ballMap g) (ball 0 1) (ball 0 1) := fun w hw => by
   rw [mem_ball_zero_iff] at hw ⊢
   exact (norm_ballMap_lt_one_iff hg (ballMapDenom_ne_zero hg hw.le)).mpr hw
 
-/-- An element of `U(1, q)` maps the unit sphere into itself. -/
+/-- An element of $`U(1, q)` maps the unit sphere into itself. -/
 theorem mapsTo_ballMap_sphere (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) :
     Set.MapsTo (ballMap g) (sphere 0 1) (sphere 0 1) := fun w hw => by
   rw [mem_sphere_zero_iff_norm] at hw ⊢
   exact (norm_ballMap_eq_one_iff hg (ballMapDenom_ne_zero hg hw.le)).mpr hw
 
-/-- An element of `U(1, q)` maps the closed unit ball into itself. -/
+/-- An element of $`U(1, q)` maps the closed unit ball into itself. -/
 theorem mapsTo_ballMap_closedBall (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) :
     Set.MapsTo (ballMap g) (closedBall 0 1) (closedBall 0 1) := fun w hw => by
   rw [mem_closedBall_zero_iff] at hw ⊢
   exact (norm_ballMap_le_one_iff hg (ballMapDenom_ne_zero hg hw)).mpr hw
 
-/-- On the closed ball, the maps of elements of `U(1, q)` compose. -/
+/-- On the closed ball, the maps of elements of $`U(1, q)` compose. -/
 theorem ballMap_mul_of_mem (hh : h ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) (hw : ‖w‖ ≤ 1) :
     ballMap (g * h) w = ballMap g (ballMap h w) :=
   ballMap_mul (ballMapDenom_ne_zero hh hw)
 
-/-- On the closed ball, `ballMap g⁻¹` is a left inverse of `ballMap g` for `g ∈ U(1, q)`. -/
+/-- On the closed ball, {lean}`ballMap g⁻¹` is a left inverse of {lean}`ballMap g` for
+$`g \in U(1, q)`. -/
 theorem ballMap_inv_ballMap_of_mem (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) (hw : ‖w‖ ≤ 1) :
     ballMap g⁻¹ (ballMap g w) = w :=
   ballMap_inv_ballMap (ballMapDenom_ne_zero hg hw)
 
-/-- On the closed ball, `ballMap g⁻¹` is a right inverse of `ballMap g` for `g ∈ U(1, q)`. -/
+/-- On the closed ball, {lean}`ballMap g⁻¹` is a right inverse of {lean}`ballMap g` for
+$`g \in U(1, q)`. -/
 theorem ballMap_ballMap_inv_of_mem (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) (hw : ‖w‖ ≤ 1) :
     ballMap g (ballMap g⁻¹ w) = w :=
   ballMap_ballMap_inv (ballMapDenom_ne_zero (inv_mem hg) hw)
 
-/-- On the open unit ball, `ballMap g⁻¹` and `ballMap g` are inverse to each other for
-`g ∈ U(1, q)`. -/
+/-- On the open unit ball, {lean}`ballMap g⁻¹` and {lean}`ballMap g` are inverse to each other for
+$`g \in U(1, q)`. -/
 theorem invOn_ballMap_ball (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) :
     Set.InvOn (ballMap g⁻¹) (ballMap g) (ball 0 1) (ball 0 1) :=
   ⟨fun _ hw => ballMap_inv_ballMap_of_mem hg (mem_ball_zero_iff.mp hw).le,
     fun _ hw => ballMap_ballMap_inv_of_mem hg (mem_ball_zero_iff.mp hw).le⟩
 
-/-- An element of `U(1, q)` acts continuously on the closed unit ball. -/
+/-- An element of $`U(1, q)` acts continuously on the closed unit ball. -/
 theorem continuousOn_ballMap_closedBall (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) :
     ContinuousOn (ballMap g) (closedBall 0 1) := fun _ hw =>
   (continuousAt_ballMap
@@ -363,7 +376,7 @@ theorem continuousOn_ballMap_closedBall (hg : g ∈ indefiniteUnitaryGroup (Fin 
 
 end indefiniteUnitaryGroup
 
-/-- The coordinates of `g *ᵥ (1, w)` at `w = t eₖ`. -/
+/-- The coordinates of `g *ᵥ (1, w)` at $`w = t e_k`. -/
 private theorem mulVec_sumElim_one_single (g : GL (Fin 1 ⊕ q) 𝕜) (k : q) (t : 𝕜)
     (r : Fin 1 ⊕ q) :
     ((g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) *ᵥ
@@ -372,7 +385,8 @@ private theorem mulVec_sumElim_one_single (g : GL (Fin 1 ⊕ q) 𝕜) (k : q) (t
         t * (g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) r (Sum.inr k) := by
   simp [mulVec, dotProduct, Fintype.sum_sum_type, Pi.single_apply, mul_comm]
 
-/-- If `g` fixes the point `t eₖ ≠ 0`, then `g *ᵥ (1, t eₖ)` is a multiple of `(1, t eₖ)`. -/
+/-- If {lean}`g` fixes the point $`t e_k \ne 0`, then `g *ᵥ (1, t eₖ)` is a multiple of
+$`(1, t e_k)`. -/
 private theorem apply_inl_add_mul_eq_of_ballMap_single_eq {k : q} {t : 𝕜} (ht : t ≠ 0)
     (h : ballMap g (EuclideanSpace.single k t) = EuclideanSpace.single k t) (i : q) :
     (g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) (Sum.inr i) (Sum.inl 0) +
@@ -389,8 +403,8 @@ private theorem apply_inl_add_mul_eq_of_ballMap_single_eq {k : q} {t : 𝕜} (ht
   rw [div_eq_iff hd] at this
   simpa [Pi.single_apply] using this
 
-/-- **Only scalar matrices fix the ball pointwise.** If the fractional linear map of `g` is the
-identity on the open unit ball, then `g` is a scalar matrix. -/
+/-- *Only scalar matrices fix the ball pointwise.* If the fractional linear map of {lean}`g` is the
+identity on the open unit ball, then {lean}`g` is a scalar matrix. -/
 theorem exists_val_eq_scalar_of_forall_ballMap_eq_self
     (h : ∀ w ∈ Metric.ball (0 : EuclideanSpace 𝕜 q) 1, ballMap g w = w) :
     ∃ c : 𝕜, (g : Matrix (Fin 1 ⊕ q) (Fin 1 ⊕ q) 𝕜) = Matrix.scalar (Fin 1 ⊕ q) c := by
@@ -437,8 +451,8 @@ open Metric Matrix.GeneralLinearGroup
 
 variable {𝕜 : Type*} [RCLike 𝕜] {q : Type*} [Fintype q] [DecidableEq q]
 
-/-- The action of `U(1, q)` on a subset `S` of the closed unit ball that every element of
-`U(1, q)` maps into itself, as a homomorphism to the group of homeomorphisms of `S`. -/
+/-- The action of $`U(1, q)` on a subset {name}`S` of the closed unit ball that every element of
+$`U(1, q)` maps into itself, as a homomorphism to the group of homeomorphisms of {name}`S`. -/
 private noncomputable def homeomorphOfMapsTo (S : Set (EuclideanSpace 𝕜 q))
     (hS : S ⊆ closedBall 0 1)
     (hmaps : ∀ g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜, Set.MapsTo (ballMap g) S S) :
@@ -459,52 +473,52 @@ private noncomputable def homeomorphOfMapsTo (S : Set (EuclideanSpace 𝕜 q))
     ballMap_mul_of_mem h.property (mem_closedBall_zero_iff.mp (hS w.property))
 
 variable (𝕜 q) in
-/-- **The action of `U(1, q)` on the unit ball**: the homomorphism sending `g` to the
-homeomorphism `w ↦ ballMap g w` of the open unit ball of `EuclideanSpace 𝕜 q`. Its kernel is the
-centre (`ker_ballHomeomorph`), so it descends to a faithful action of `PU(1, q)`. -/
+/-- *The action of $`U(1, q)` on the unit ball*: the homomorphism sending $`g` to the homeomorphism
+`w ↦ ballMap g w` of the open unit ball of {lean}`EuclideanSpace 𝕜 q`. Its kernel is the centre
+({forward}`ker_ballHomeomorph`), so it descends to a faithful action of `PU(1, q)`. -/
 noncomputable def ballHomeomorph :
     indefiniteUnitaryGroup (Fin 1) q 𝕜 →*
       (ball (0 : EuclideanSpace 𝕜 q) 1 ≃ₜ ball (0 : EuclideanSpace 𝕜 q) 1) :=
   homeomorphOfMapsTo _ ball_subset_closedBall fun _ => mapsTo_ballMap_ball
 
 variable (𝕜 q) in
-/-- The action of `U(1, q)` on the closed unit ball: the homomorphism sending `g` to the
-homeomorphism `w ↦ ballMap g w` of the closed unit ball of `EuclideanSpace 𝕜 q`. -/
+/-- The action of $`U(1, q)` on the closed unit ball: the homomorphism sending $`g` to the
+homeomorphism `w ↦ ballMap g w` of the closed unit ball of {lean}`EuclideanSpace 𝕜 q`. -/
 noncomputable def closedBallHomeomorph :
     indefiniteUnitaryGroup (Fin 1) q 𝕜 →*
       (closedBall (0 : EuclideanSpace 𝕜 q) 1 ≃ₜ closedBall (0 : EuclideanSpace 𝕜 q) 1) :=
   homeomorphOfMapsTo _ subset_rfl fun _ => mapsTo_ballMap_closedBall
 
 variable (𝕜 q) in
-/-- The action of `U(1, q)` on the boundary of the unit ball: the homomorphism sending `g` to the
-homeomorphism `w ↦ ballMap g w` of the unit sphere of `EuclideanSpace 𝕜 q`. -/
+/-- The action of $`U(1, q)` on the boundary of the unit ball: the homomorphism sending $`g` to the
+homeomorphism `w ↦ ballMap g w` of the unit sphere of {lean}`EuclideanSpace 𝕜 q`. -/
 noncomputable def sphereHomeomorph :
     indefiniteUnitaryGroup (Fin 1) q 𝕜 →*
       (sphere (0 : EuclideanSpace 𝕜 q) 1 ≃ₜ sphere (0 : EuclideanSpace 𝕜 q) 1) :=
   homeomorphOfMapsTo _ sphere_subset_closedBall fun _ => mapsTo_ballMap_sphere
 
-/-- The homeomorphism `ballHomeomorph 𝕜 q g` of the ball is `ballMap g`. -/
+/-- The homeomorphism {lean}`ballHomeomorph 𝕜 q g` of the ball is `ballMap g`. -/
 @[simp]
 theorem coe_ballHomeomorph_apply (g : indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (w : ball (0 : EuclideanSpace 𝕜 q) 1) :
     (ballHomeomorph 𝕜 q g w : EuclideanSpace 𝕜 q) = ballMap g w :=
   (rfl)
 
-/-- The inverse of the homeomorphism `ballHomeomorph 𝕜 q g` of the ball is `ballMap g⁻¹`. -/
+/-- The inverse of the homeomorphism {lean}`ballHomeomorph 𝕜 q g` of the ball is `ballMap g⁻¹`. -/
 @[simp]
 theorem coe_ballHomeomorph_symm_apply (g : indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (w : ball (0 : EuclideanSpace 𝕜 q) 1) :
     ((ballHomeomorph 𝕜 q g).symm w : EuclideanSpace 𝕜 q) = ballMap (g : GL (Fin 1 ⊕ q) 𝕜)⁻¹ w :=
   (rfl)
 
-/-- The homeomorphism `closedBallHomeomorph 𝕜 q g` of the closed ball is `ballMap g`. -/
+/-- The homeomorphism {lean}`closedBallHomeomorph 𝕜 q g` of the closed ball is `ballMap g`. -/
 @[simp]
 theorem coe_closedBallHomeomorph_apply (g : indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (w : closedBall (0 : EuclideanSpace 𝕜 q) 1) :
     (closedBallHomeomorph 𝕜 q g w : EuclideanSpace 𝕜 q) = ballMap g w :=
   (rfl)
 
-/-- The inverse of the homeomorphism `closedBallHomeomorph 𝕜 q g` of the closed ball is
+/-- The inverse of the homeomorphism {lean}`closedBallHomeomorph 𝕜 q g` of the closed ball is
 `ballMap g⁻¹`. -/
 @[simp]
 theorem coe_closedBallHomeomorph_symm_apply (g : indefiniteUnitaryGroup (Fin 1) q 𝕜)
@@ -513,14 +527,14 @@ theorem coe_closedBallHomeomorph_symm_apply (g : indefiniteUnitaryGroup (Fin 1) 
       ballMap (g : GL (Fin 1 ⊕ q) 𝕜)⁻¹ w :=
   (rfl)
 
-/-- The homeomorphism `sphereHomeomorph 𝕜 q g` of the unit sphere is `ballMap g`. -/
+/-- The homeomorphism {lean}`sphereHomeomorph 𝕜 q g` of the unit sphere is `ballMap g`. -/
 @[simp]
 theorem coe_sphereHomeomorph_apply (g : indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (w : sphere (0 : EuclideanSpace 𝕜 q) 1) :
     (sphereHomeomorph 𝕜 q g w : EuclideanSpace 𝕜 q) = ballMap g w :=
   (rfl)
 
-/-- The inverse of the homeomorphism `sphereHomeomorph 𝕜 q g` of the unit sphere is
+/-- The inverse of the homeomorphism {lean}`sphereHomeomorph 𝕜 q g` of the unit sphere is
 `ballMap g⁻¹`. -/
 @[simp]
 theorem coe_sphereHomeomorph_symm_apply (g : indefiniteUnitaryGroup (Fin 1) q 𝕜)
@@ -529,7 +543,7 @@ theorem coe_sphereHomeomorph_symm_apply (g : indefiniteUnitaryGroup (Fin 1) q �
       ballMap (g : GL (Fin 1 ⊕ q) 𝕜)⁻¹ w :=
   (rfl)
 
-/-- **The kernel of the action on the ball is the centre**: an element of `U(1, q)` acts
+/-- *The kernel of the action on the ball is the centre*: an element of $`U(1, q)` acts
 trivially on the open unit ball exactly when it is a unit scalar. -/
 theorem ker_ballHomeomorph :
     (ballHomeomorph 𝕜 q).ker = Subgroup.center (indefiniteUnitaryGroup (Fin 1) q 𝕜) := by
@@ -552,8 +566,8 @@ theorem ker_ballHomeomorph :
     rw [coe_ballHomeomorph_apply, hu, ballMap_scalar]
     exact congrArg Subtype.val (Homeomorph.one_apply w).symm
 
-/-- **Two elements of `U(1, q)` act in the same way on the ball exactly when they differ by a unit
-scalar.** -/
+/-- *Two elements of $`U(1, q)` act in the same way on the ball exactly when they differ by a unit
+scalar.* -/
 theorem ballHomeomorph_eq_ballHomeomorph_iff {g h : indefiniteUnitaryGroup (Fin 1) q 𝕜} :
     ballHomeomorph 𝕜 q g = ballHomeomorph 𝕜 q h ↔
       ∃ u : unitary 𝕜, h = g * unitaryGroupOf.scalarHom (indefiniteDiagonal (Fin 1) q 𝕜) u := by
@@ -562,8 +576,8 @@ theorem ballHomeomorph_eq_ballHomeomorph_iff {g h : indefiniteUnitaryGroup (Fin 
   exact ⟨fun ⟨u, hu⟩ => ⟨u, by rw [hu, mul_inv_cancel_left]⟩,
     fun ⟨u, hu⟩ => ⟨u, by rw [hu, inv_mul_cancel_left]⟩⟩
 
-/-- **Two elements of `U(1, q)` act in the same way on the ball exactly when they have the same
-image in `PU(1, q)`**, that is, when they differ by a unit scalar. -/
+/-- *Two elements of $`U(1, q)` act in the same way on the ball exactly when they have the same
+image in `PU(1, q)`*, that is, when they differ by a unit scalar. -/
 theorem eqOn_ballMap_ball_iff {g h : indefiniteUnitaryGroup (Fin 1) q 𝕜} :
     Set.EqOn (ballMap (g : GL (Fin 1 ⊕ q) 𝕜)) (ballMap (h : GL (Fin 1 ⊕ q) 𝕜)) (ball 0 1) ↔
       (g : ProjectiveIndefiniteUnitaryGroup (Fin 1) q 𝕜) = h := by
@@ -573,8 +587,9 @@ theorem eqOn_ballMap_ball_iff {g h : indefiniteUnitaryGroup (Fin 1) q 𝕜} :
   · simpa using H w.property
   · simpa using congrArg Subtype.val (DFunLike.congr_fun H ⟨w, hw⟩)
 
-/-- **The stabilizer of the origin.** An element of `U(1, q)` fixes the centre `0` of the ball
-exactly when it is block diagonal, that is lies in the image `U(1) × U(q)` of `fromBlocksHom`. -/
+/-- *The stabilizer of the origin.* An element of $`U(1, q)` fixes the centre $`0` of the ball
+exactly when it is block diagonal, that is lies in the image $`U(1) \times U(q)` of
+{name}`fromBlocksHom`. -/
 theorem ballMap_zero_eq_zero_iff {g : indefiniteUnitaryGroup (Fin 1) q 𝕜} :
     ballMap (g : GL (Fin 1 ⊕ q) 𝕜) 0 = 0 ↔ g ∈ (fromBlocksHom (Fin 1) q 𝕜).range := by
   have hd := ballMapDenom_ne_zero g.property (w := 0) (by simp)
@@ -593,8 +608,8 @@ theorem ballMap_zero_eq_zero_iff {g : indefiniteUnitaryGroup (Fin 1) q 𝕜} :
     rw [ballMap_zero_apply, PiLp.zero_apply, div_eq_zero_iff]
     exact Or.inl (by simpa [toBlocks₂₁] using congrFun (congrFun h i) 0)
 
-/-- The block-diagonal element `diag(a, D)` of `U(1, q)` acts on the ball by the unitary linear
-map `w ↦ a⁻¹ D w`. -/
+/-- The block-diagonal element $`\operatorname{diag}(a, D)` of $`U(1, q)` acts on the ball by the
+unitary linear map $`w \mapsto a^{-1} D w`. -/
 theorem ballMap_fromBlocksHom (x : unitaryGroup (Fin 1) 𝕜 × unitaryGroup q 𝕜)
     (w : EuclideanSpace 𝕜 q) :
     ballMap (fromBlocksHom (Fin 1) q 𝕜 x : GL (Fin 1 ⊕ q) 𝕜) w =
@@ -603,9 +618,9 @@ theorem ballMap_fromBlocksHom (x : unitaryGroup (Fin 1) 𝕜 × unitaryGroup q �
   ext i
   simp [ballMapDenom_def, mulVec, dotProduct, Fintype.sum_sum_type, div_eq_inv_mul]
 
-/-- **Unitary maps are fractional linear maps.** A unitary linear map `L` of `EuclideanSpace 𝕜 q`
-is the fractional linear map of the block-diagonal element `diag(1, A)` of `U(1, q)`, where `A` is
-the unitary matrix of `L`. -/
+/-- *Unitary maps are fractional linear maps.* A unitary linear map {lean}`L` of
+{lean}`EuclideanSpace 𝕜 q` is the fractional linear map of the block-diagonal element
+$`\operatorname{diag}(1, A)` of $`U(1, q)`, where $`A` is the unitary matrix of {lean}`L`. -/
 theorem exists_ballMap_eq_linearIsometryEquiv
     (L : EuclideanSpace 𝕜 q ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 q) :
     ∃ g : indefiniteUnitaryGroup (Fin 1) q 𝕜, ballMap (g : GL (Fin 1 ⊕ q) 𝕜) = L := by
@@ -614,8 +629,8 @@ theorem exists_ballMap_eq_linearIsometryEquiv
   rw [ballMap_fromBlocksHom]
   simp
 
-/-- For `w ≠ 0` in the open ball, the reflection in `s e₀ - (1, w)`, where `s = √(1 - ‖w‖²)`, is
-an element of `U(1, q)` sending `e₀ = (1, 0)` to a nonzero multiple of `(1, w)`. -/
+/-- For $`w \ne 0` in the open ball, the reflection in $`s e_0 - (1, w)`, where `s = √(1 - ‖w‖²)`,
+is an element of $`U(1, q)` sending $`e_0 = (1, 0)` to a nonzero multiple of $`(1, w)`. -/
 private theorem exists_mulVec_sumElim_one_zero_eq_smul {w : EuclideanSpace 𝕜 q} (hw : ‖w‖ < 1)
     (hw0 : w ≠ 0) :
     ∃ (g : indefiniteUnitaryGroup (Fin 1) q 𝕜) (c : 𝕜), c ≠ 0 ∧
@@ -665,8 +680,8 @@ private theorem exists_mulVec_sumElim_one_zero_eq_smul {w : EuclideanSpace 𝕜 
       ring
   exact ⟨R, (s : 𝕜)⁻¹, inv_ne_zero (RCLike.ofReal_ne_zero.mpr hs0.ne'), hR⟩
 
-/-- **`U(1, q)` acts transitively on the ball**: every point `w` of the open unit ball is the
-image of the origin under an element of `U(1, q)`. -/
+/-- *$`U(1, q)` acts transitively on the ball*: every point {lean}`w` of the open unit ball is the
+image of the origin under an element of $`U(1, q)`. -/
 theorem exists_ballMap_zero_eq {w : EuclideanSpace 𝕜 q} (hw : ‖w‖ < 1) :
     ∃ g : indefiniteUnitaryGroup (Fin 1) q 𝕜, ballMap (g : GL (Fin 1 ⊕ q) 𝕜) 0 = w := by
   rcases eq_or_ne w 0 with rfl | hw0

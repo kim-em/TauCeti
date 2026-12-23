@@ -9,19 +9,22 @@ public import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 public import Mathlib.Analysis.Matrix.Order
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of the sorted eigenvalues of Hermitian matrices
 
 Domination of quadratic forms gives domination of the decreasingly sorted eigenvalues
-(`Matrix.IsHermitian.eigenvalues₀_le_eigenvalues₀_of_forall_re_le`). In particular, the
+({forward}`Matrix.IsHermitian.eigenvalues₀_le_eigenvalues₀_of_forall_re_le`). In particular, the
 sorted eigenvalues are monotone in the Loewner order
-(`Matrix.IsHermitian.eigenvalues₀_le_eigenvalues₀_of_le`). These are transfers of
-`LinearMap.IsSymmetric.eigenvalue_mono` along `Matrix.toEuclideanLin`.
+({forward}`Matrix.IsHermitian.eigenvalues₀_le_eigenvalues₀_of_le`). These are transfers of
+{name}`LinearMap.IsSymmetric.eigenvalue_mono` along {name}`Matrix.toEuclideanLin`.
 
 ## References
 
-* R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* R. A. Horn, C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   Corollary 7.7.4.
 -/
 
@@ -33,8 +36,9 @@ namespace Matrix
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι 𝕜}
 
-/-- **Monotonicity of the sorted eigenvalues in the quadratic form.** If
-`re (x* A x) ≤ re (x* B x)` for every vector `x`, then `λₖ(A) ≤ λₖ(B)` for every `k`. -/
+/-- *Monotonicity of the sorted eigenvalues in the quadratic form.* If
+$`\operatorname{re}(x^* A x) \le \operatorname{re}(x^* B x)` for every vector $`x`, then
+$`\lambda_k(A) \le \lambda_k(B)` for every {lean}`k`. -/
 theorem IsHermitian.eigenvalues₀_le_eigenvalues₀_of_forall_re_le (hA : A.IsHermitian)
     (hB : B.IsHermitian)
     (h : ∀ x : ι → 𝕜, RCLike.re (star x ⬝ᵥ A *ᵥ x) ≤ RCLike.re (star x ⬝ᵥ B *ᵥ x))
@@ -56,9 +60,9 @@ theorem IsHermitian.le_eigenvalues₀_of_forall_le_re (hA : A.IsHermitian) {c : 
     ← norm_sq_eq_re_inner, hA.eigenvectorBasis.orthonormal.1 j, one_pow, mul_one] at hu
   exact hu
 
-/-- **Loewner monotonicity of the sorted eigenvalues.** If `A ≤ B` in the Loewner order, that is
-`B - A` is positive semidefinite, then `λₖ(A) ≤ λₖ(B)` for every `k` (Horn–Johnson,
-Corollary 7.7.4). -/
+/-- *Loewner monotonicity of the sorted eigenvalues.* If $`A \le B` in the Loewner order, that is
+$`B - A` is positive semidefinite, then $`\lambda_k(A) \le \lambda_k(B)` for every {lean}`k`
+(Horn–Johnson, Corollary 7.7.4). -/
 theorem IsHermitian.eigenvalues₀_le_eigenvalues₀_of_le (hA : A.IsHermitian) (h : A ≤ B)
     (k : Fin (Fintype.card ι)) :
     hA.eigenvalues₀ k ≤

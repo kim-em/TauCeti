@@ -10,37 +10,42 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive ball of a Hermitian matrix
 
-Let `H` be a square matrix over `𝕜 = ℝ` or `ℂ`, with its form `x ↦ x ⬝ᵥ H *ᵥ star x`, the
-product of the row `x`, the matrix `H` and the conjugate of `x`. In linear coordinates
-`e : 𝕜ⁿ ≃ 𝕜 × 𝕜ᵐ`, the vectors with first coordinate `1` are parametrised by `b : 𝕜ᵐ`, and the
-**positive ball** `Matrix.positiveBall H e` is the set of `b` at which the real part of the form
-is positive. These `b` parametrise the lines on which the form is positive and which do not lie in
-the hyperplane `e⁻¹ (0 × 𝕜ᵐ)`; when the form is negative or zero on that hyperplane, these are all
-the positive lines.
+Let $`H` be a square matrix over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, with its form
+$`x \mapsto x \cdot H \, \overline{x}`, the product of the row $`x`, the matrix $`H` and the
+conjugate of $`x`. In linear coordinates $`e : \mathbb{k}^n \simeq \mathbb{k} \times \mathbb{k}^m`,
+the vectors with first coordinate $`1` are parametrised by $`b : \mathbb{k}^m`, and the *positive
+ball* {forward}`Matrix.positiveBall` of $`H` and $`e` is the set of $`b` at which the real part of
+the form is positive. These $`b` parametrise the lines on which the form is positive and which do
+not lie in the hyperplane $`e^{-1} (0 \times \mathbb{k}^m)`; when the form is negative or zero on
+that hyperplane, these are all the positive lines.
 
 ## Main results
 
-* `Matrix.zero_mem_positiveBall_iff_of_apply_eq`: if `e x = (1, 0)`, then `0` is in the positive
-  ball exactly when the real part of the form is positive at `x`.
-* `Matrix.isOpen_positiveBall`: the positive ball is open.
-* `Matrix.IsHermitian.starConvex_positiveBall`: for a Hermitian matrix, if the form is positive at
-  the base point `e.symm (1, 0)` and every vector `e.symm (0, b)` is orthogonal to the base point
-  for the form of `H`, the positive ball is star-convex at `0`.
-* `Matrix.IsHermitian.exists_linearEquiv_starConvex_positiveBall`: for a Hermitian matrix `H` and
-  a vector `u` with `0 < ūᵀ H u`, and every `m` with `#n = #m + 1`, there are linear coordinates
-  `e` with `e ū = (1, 0)`, whose hyperplane `e⁻¹ (0 × 𝕜ᵐ)` is orthogonal to `ū` for the form of
-  `H`, in which the positive ball is star-convex at `0`.
+* {forward}`Matrix.zero_mem_positiveBall_iff_of_apply_eq`: if $`e(x) = (1, 0)`, then $`0` is in the
+  positive ball exactly when the real part of the form is positive at $`x`.
+* {forward}`Matrix.isOpen_positiveBall`: the positive ball is open.
+* {forward}`Matrix.IsHermitian.starConvex_positiveBall`: for a Hermitian matrix, if the form is
+  positive at the base point $`e^{-1}(1, 0)` and every vector $`e^{-1}(0, b)` is orthogonal to the
+  base point for the form of $`H`, the positive ball is star-convex at $`0`.
+* {forward}`Matrix.IsHermitian.exists_linearEquiv_starConvex_positiveBall`: for a Hermitian matrix
+  $`H` and a vector $`u` with $`0 < \bar{u}^{T} H u`, and every $`m` with $`\#n = \#m + 1`, there
+  are linear coordinates $`e` with $`e(\bar{u}) = (1, 0)`, whose hyperplane
+  $`e^{-1} (0 \times \mathbb{k}^m)` is orthogonal to {forward_lean}`ū` for the form of $`H`, in
+  which the positive ball is star-convex at $`0`.
 
 ## References
 
-* Compare `New.Variety.positiveBall` and `New.Variety.exists_ball_chart`
-  (`Lib/Shimura/Uniformisation/BallModel`, in the folder `grh` of
-  https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  Apache 2.0, Copyright 2026 Anthropic, PBC).
+* Compare the source's definition of the positive ball and its ball chart theorem
+  ([Lib/Shimura/Uniformisation/BallModel](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/Uniformisation/BallModel.lean),
+  in the folder grh of https://github.com/lsernau/grh-lean, commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -51,21 +56,22 @@ namespace Matrix
 
 variable {n m 𝕜 : Type*} [Fintype n] [RCLike 𝕜]
 
-/-- The **positive ball** of a square matrix `H` in linear coordinates `e : 𝕜ⁿ ≃ 𝕜 × 𝕜ᵐ`: the set of
-`b` such that the form `x ↦ x ⬝ᵥ H *ᵥ star x` has positive real part at the vector
-`x = e.symm (1, b)` with first coordinate `1`. -/
+/-- The *positive ball* of a square matrix {lean}`H` in linear coordinates
+$`e : \mathbb{k}^n \simeq \mathbb{k} \times \mathbb{k}^m`: the set of $`b` such that the form
+$`x \mapsto x \cdot H \, \overline{x}` has positive real part at the vector $`x = e^{-1}(1, b)` with
+first coordinate $`1`. -/
 def positiveBall (H : Matrix n n 𝕜) (e : (n → 𝕜) ≃ₗ[𝕜] 𝕜 × (m → 𝕜)) : Set (m → 𝕜) :=
   {b | 0 < re (e.symm (1, b) ⬝ᵥ H *ᵥ star (e.symm (1, b)))}
 
 /-- Membership in the positive ball is positivity of the real part of the form at
-`e.symm (1, b)`. -/
+{lean}`e.symm (1, b)`. -/
 @[simp]
 theorem mem_positiveBall {H : Matrix n n 𝕜} {e : (n → 𝕜) ≃ₗ[𝕜] 𝕜 × (m → 𝕜)} {b : m → 𝕜} :
     b ∈ H.positiveBall e ↔ 0 < re (e.symm (1, b) ⬝ᵥ H *ᵥ star (e.symm (1, b))) :=
   Iff.rfl
 
-/-- If the coordinates `e` send `x` to `(1, 0)`, then `0` is in the positive ball exactly when the
-real part of the form is positive at `x`. -/
+/-- If the coordinates {lean}`e` send {lean}`x` to $`(1, 0)`, then $`0` is in the positive ball
+exactly when the real part of the form is positive at {lean}`x`. -/
 theorem zero_mem_positiveBall_iff_of_apply_eq {H : Matrix n n 𝕜}
     {e : (n → 𝕜) ≃ₗ[𝕜] 𝕜 × (m → 𝕜)} {x : n → 𝕜} (he : e x = (1, 0)) :
     0 ∈ H.positiveBall e ↔ 0 < re (x ⬝ᵥ H *ᵥ star x) := by
@@ -84,9 +90,9 @@ theorem isOpen_positiveBall (H : Matrix n n 𝕜) (e : (n → 𝕜) ≃ₗ[𝕜]
   exact isOpen_lt continuous_const
     (continuous_re.comp (he.dotProduct ((continuous_const.matrix_mulVec (he.star)))))
 
-/-- For a Hermitian matrix `H` and linear coordinates `e`, if the form is positive at the base
-point `e.symm (1, 0)` and every vector `e.symm (0, b)` is orthogonal to the base point for the
-form of `H`, the positive ball is star-convex at `0`. -/
+/-- For a Hermitian matrix {lean}`H` and linear coordinates {lean}`e`, if the form is positive at
+the base point {lean}`e.symm (1, 0)` and every vector $`e^{-1}(0, b)` is orthogonal to the base
+point for the form of {lean}`H`, the positive ball is star-convex at $`0`. -/
 theorem IsHermitian.starConvex_positiveBall {H : Matrix n n 𝕜} (hH : H.IsHermitian)
     (e : (n → 𝕜) ≃ₗ[𝕜] 𝕜 × (m → 𝕜))
     (h₀ : 0 < re (e.symm (1, 0) ⬝ᵥ H *ᵥ star (e.symm (1, 0))))
@@ -124,11 +130,13 @@ theorem IsHermitian.starConvex_positiveBall {H : Matrix n n 𝕜} (hH : H.IsHerm
   · positivity
   · nlinarith [sq_nonneg t, pow_le_one₀ (n := 2) ht ht1]
 
-/-- **The ball chart.** For a Hermitian matrix `H` and a vector `u` with `0 < ūᵀ H u`, there are
-linear coordinates `e : 𝕜ⁿ ≃ 𝕜 × 𝕜ᵐ`, for every `m` with `#n = #m + 1`, such that `e ū = (1, 0)`,
-the hyperplane `e⁻¹ (0 × 𝕜ᵐ)` is orthogonal to `ū` for the form of `H`, and the positive ball of
-`H` in these coordinates is star-convex at `0`. The ball contains `0`, by
-`Matrix.zero_mem_positiveBall_iff_of_apply_eq`. -/
+/-- *The ball chart.* For a Hermitian matrix {lean}`H` and a vector {lean}`u` with
+{forward_lean}`0 < ūᵀ H u`, there are linear coordinates
+$`e : \mathbb{k}^n \simeq \mathbb{k} \times \mathbb{k}^m`, for every {lean}`m` with
+$`\#n = \#m + 1`, such that $`e(\bar{u}) = (1, 0)`, the hyperplane $`e^{-1} (0 \times \mathbb{k}^m)`
+is orthogonal to {forward_lean}`ū` for the form of {lean}`H`, and the positive ball of {lean}`H` in
+these coordinates is star-convex at $`0`. The ball contains $`0`, by
+{name}`Matrix.zero_mem_positiveBall_iff_of_apply_eq`. -/
 theorem IsHermitian.exists_linearEquiv_starConvex_positiveBall [Fintype m] {H : Matrix n n 𝕜}
     (hH : H.IsHermitian) {u : n → 𝕜} (hu : 0 < re (star u ⬝ᵥ H *ᵥ u))
     (hcard : Fintype.card n = Fintype.card m + 1) :

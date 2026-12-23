@@ -13,29 +13,32 @@ import Mathlib.Tactic.Set
 import TauCeti.Analysis.Calculus.FDeriv.Smul
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order interpolation of projected transfer functions
 
-Let `K = s • E - A`. At a parameter value `p`, suppose both the full pencil `K` and the
-reduced pencil `Wᵀ K V` are invertible. Assume the trial space contains the solution of
-`K x = B b` and the test space contains the transpose of the row `lᵀ C K⁻¹` at `p`.
+Let $`K = s \cdot E - A`. At a parameter value $`p`, suppose both the full pencil $`K` and the
+reduced pencil $`W^T K V` are invertible. Assume the trial space contains the solution of
+$`K x = B b` and the test space contains the transpose of the row $`l^T C K^{-1}` at $`p`.
 
-The frequency and the system matrices may vary together. If `K` and `B` are entrywise
-differentiable at `p` and `C` is continuous there, the full and reduced scalar responses
-in directions `b` and `l` agree at `p` and their difference has zero differential there.
+The frequency and the system matrices may vary together. If $`K` and $`B` are entrywise
+differentiable at $`p` and $`C` is continuous there, the full and reduced scalar responses
+in directions $`b` and $`l` agree at $`p` and their difference has zero differential there.
 
-Choose a trial state that solves the full system at `p` and keep it fixed nearby. The
+Choose a trial state that solves the full system at $`p` and keep it fixed nearby. The
 transfer error pairs its residual with the error in the dual row. Both factors vanish at
-`p`. The residual is differentiable and the dual error is continuous, so their product
+$`p`. The residual is differentiable and the dual error is continuous, so their product
 has zero derivative. This avoids differentiating the inverse and only requires continuity
 of the output matrix.
 
 ## Main results
 
-* `Matrix.hasFDerivAt_sub_bitangential_zero`: the transfer error has zero differential.
-* `Matrix.fderiv_bitangential_eq`: equality of the `fderiv` values at `p`.
-* `Matrix.deriv_bitangential_eq`: Hermite interpolation in the frequency variable.
+* {forward}`Matrix.hasFDerivAt_sub_bitangential_zero`: the transfer error has zero differential.
+* {forward}`Matrix.fderiv_bitangential_eq`: equality of the {name}`fderiv` values at $`p`.
+* {forward}`Matrix.deriv_bitangential_eq`: Hermite interpolation in the frequency variable.
 
 ## References
 
@@ -130,10 +133,11 @@ theorem hasFDerivAt_sub_bitangential_zero
   filter_upwards [he] with t ht
   exact transferFunction_sub_reducedTransfer_eq_dotProduct V W _ _ _ _ ht.1 ht.2 b l v
 
-/-- **Bitangential gradient matching.** The full and projected scalar responses have
-equal `fderiv` values at `p`. By `Matrix.hasFDerivAt_sub_bitangential_zero`, their difference
-has zero differential at `p`. It follows that either both responses are differentiable there
-or neither is. In the latter case, both `fderiv` values are zero by definition. -/
+/-- *Bitangential gradient matching.* The full and projected scalar responses have equal
+{name}`fderiv` values at {lean}`p`. By {name}`Matrix.hasFDerivAt_sub_bitangential_zero`, their
+difference has zero differential at {lean}`p`. It follows that either both responses are
+differentiable there or neither is. In the latter case, both {name}`fderiv` values are zero by
+definition. -/
 theorem fderiv_bitangential_eq
     (V W : Matrix n r 𝕃) (E A : P → Matrix n n 𝕃) (B : P → Matrix n m 𝕃)
     (C : P → Matrix q n 𝕃) (s : P → 𝕃) {p : P}
@@ -155,9 +159,9 @@ theorem fderiv_bitangential_eq
       hg (by simpa using hf.sub h.differentiableAt)
     rw [fderiv_zero_of_not_differentiableAt hf, fderiv_zero_of_not_differentiableAt hg]
 
-/-- **Bitangential Hermite interpolation in frequency.** Suppose the full and reduced
-pencils are invertible at `s`. If the trial and test spaces contain the right and left
-solutions, respectively, the frequency derivatives of the scalar responses agree at `s`. -/
+/-- *Bitangential Hermite interpolation in frequency.* Suppose the full and reduced
+pencils are invertible at {lean}`s`. If the trial and test spaces contain the right and left
+solutions, respectively, the frequency derivatives of the scalar responses agree at {lean}`s`. -/
 theorem deriv_bitangential_eq (V W : Matrix n r 𝕜) (E A : Matrix n n 𝕜)
     (B : Matrix n m 𝕜) (C : Matrix q n 𝕜) {s : 𝕜} (hK : IsUnit (s • E - A).det)
     (hKr : IsUnit (s • (Wᵀ * E * V) - Wᵀ * A * V).det) (b : m → 𝕜) (l : q → 𝕜)

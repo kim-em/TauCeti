@@ -15,17 +15,19 @@ public import TauCeti.Analysis.SpecialFunctions.Exp.DividedDifference
 
 import TauCeti.Analysis.Normed.Algebra.Exponential
 
+set_option doc.verso true
+
 /-!
 # The derivative of the exponential at Hermitian matrices
 
-In a unitary eigenbasis of a Hermitian matrix with eigenvalues `d i`, the derivative of the
-matrix exponential multiplies entry `(i,j)` by the positive divided difference
-`dslope Real.exp (d i) (d j)`. Consequently the derivative is invertible, even on the full
-matrix space. This is the analytic local-inverse step for smooth logarithms on positive
+In a unitary eigenbasis of a Hermitian matrix with eigenvalues $`d(i)`, the derivative of the matrix
+exponential multiplies entry $`(i,j)` by the positive divided difference {name}`dslope` of
+{name}`Real.exp` between $`d(i)` and $`d(j)`. Consequently the derivative is invertible, even on the
+full matrix space. This is the analytic local-inverse step for smooth logarithms on positive
 Hermitian matrices.
 
-The proof uses the Duhamel integral `TauCeti.expFDeriv_apply_eq_integral` and Mathlib's unitary
-spectral theorem. The continuous linear maps use the Euclidean operator norm, whose topology
+The proof uses the Duhamel integral {name}`TauCeti.expFDeriv_apply_eq_integral` and Mathlib's
+unitary spectral theorem. The continuous linear maps use the Euclidean operator norm, whose topology
 is the native matrix topology.
 -/
 
@@ -42,7 +44,7 @@ variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
 /-- At a real diagonal matrix the derivative of the exponential is entrywise multiplication
 by the divided differences of the real exponential. This is an explicit rewrite rule:
-the general `TauCeti.expFDeriv_apply` simp rule expands the derivative into its series. -/
+the general {name}`TauCeti.expFDeriv_apply` simp rule expands the derivative into its series. -/
 theorem expFDeriv_diagonal (d : n → ℝ) (Y : Matrix n n 𝕜) :
     TauCeti.expFDeriv 𝕜 (diagonal (fun k ↦ (d k : 𝕜))) Y =
       Matrix.of (fun i j ↦ ((dslope Real.exp (d i) (d j) : ℝ) : 𝕜) * Y i j) := by

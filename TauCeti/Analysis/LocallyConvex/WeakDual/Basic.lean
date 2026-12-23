@@ -10,33 +10,39 @@ public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak-star continuity and the real structure on a weak dual
 
-The canonical map from the strong dual to the weak dual and precomposition on weak duals
-are continuous, and polars of any zero-neighbourhood basis cover `WeakDual 𝕜 M`
-(`WeakDual.exists_mem_polar_of_hasBasis`). Every weak-star continuous linear functional on
-`WeakDual 𝕜 F` is evaluation at a point of `F`.
-This is Mathlib's weak representation theorem `LinearMap.IsCompatibleDual.toStrongDual_surjective`
-for the canonical pairing `topDualPairing 𝕜 F`, stated directly for the `WeakDual` type synonym, so
-that it applies to `WeakDual 𝕜 F` whatever instance path elaborated it. Hahn–Banach separation in a
-weak dual produces such functionals, and this lemma turns them into points of the predual.
+The canonical map from the strong dual to the weak dual and precomposition on weak duals are
+continuous, and polars of any zero-neighbourhood basis cover
+$`\operatorname{WeakDual}(\mathbb{k}, M)` ({forward}`WeakDual.exists_mem_polar_of_hasBasis`). Every
+weak-star continuous linear functional on $`\operatorname{WeakDual}(\mathbb{k}, F)` is evaluation at
+a point of $`F`. This is Mathlib's weak representation theorem
+{name}`LinearMap.IsCompatibleDual.toStrongDual_surjective` for the canonical pairing
+$`\operatorname{topDualPairing}(\mathbb{k}, F)`, stated directly for the {name}`WeakDual` type
+synonym, so that it applies to $`\operatorname{WeakDual}(\mathbb{k}, F)` whatever instance path
+elaborated it. Hahn–Banach separation in a weak dual produces such functionals, and this lemma turns
+them into points of the predual.
 
-Over `𝕜 = ℝ` or `ℂ`, the dual `WeakDual 𝕜 F` is also a real vector space. A real multiple `c • f`
-is the multiple of `f` by the scalar `(c : 𝕜)`, and acts pointwise as multiplication by `(c : 𝕜)`.
-This real structure is compatible with the `𝕜`-structure by the general scalar tower instance
-`WeakDual.instIsScalarTower` from `TauCeti.Topology.Algebra.Module.Spaces.WeakDual`, and the
-instance `WeakDual.instLocallyConvexSpaceReal` records that the weak-star topology is real locally
-convex, as needed for real Hahn–Banach separation and the Krein–Milman theorem.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the dual $`\operatorname{WeakDual}(\mathbb{k}, F)`
+is also a real vector space. A real multiple $`c \cdot f` is the multiple of $`f` by the scalar
+$`(c : \mathbb{k})`, and acts pointwise as multiplication by $`(c : \mathbb{k})`. This real
+structure is compatible with the $`\mathbb{k}`-structure by the general scalar tower instance
+{name}`WeakDual.instIsScalarTower` from {module}`TauCeti.Topology.Algebra.Module.Spaces.WeakDual`,
+and the instance {forward}`WeakDual.instLocallyConvexSpaceReal` records that the weak-star topology
+is real locally convex, as needed for real Hahn–Banach separation and the Krein–Milman theorem.
 -/
 
 public section
 
 namespace WeakDual
 
-/-- Every weak-star continuous linear functional on `WeakDual 𝕜 F` is evaluation at a point
-of `F`. -/
+/-- Every weak-star continuous linear functional on {lean}`WeakDual 𝕜 F` is evaluation at a point
+of {lean}`F`. -/
 theorem exists_forall_apply_eq_apply {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] (l : StrongDual 𝕜 (WeakDual 𝕜 F)) :
     ∃ x : F, ∀ φ : WeakDual 𝕜 F, l φ = φ x := by
@@ -50,9 +56,9 @@ section Polar
 open Filter
 open scoped Topology
 
-/-- For any basis `B` of neighbourhoods of `0` in `M`, every continuous linear functional
-`ψ : WeakDual 𝕜 M` lies in `WeakDual.polar 𝕜 (B i)` for some `i` satisfying the basis
-predicate. -/
+/-- For any basis {lean}`B` of neighbourhoods of $`0` in {lean}`M`, every continuous linear
+functional {lean}`ψ : WeakDual 𝕜 M` lies in {lean}`fun i => WeakDual.polar 𝕜 (B i)` for some $`i`
+satisfying the basis predicate. -/
 theorem exists_mem_polar_of_hasBasis {𝕜 M ι : Type*} [NontriviallyNormedField 𝕜]
     [AddCommGroup M] [Module 𝕜 M] [TopologicalSpace M]
     {p : ι → Prop} {B : ι → Set M} (hB : (𝓝 (0 : M)).HasBasis p B) (ψ : WeakDual 𝕜 M) :
@@ -71,14 +77,14 @@ variable {𝕜 E F : Type*} [NormedField 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
   [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 
-/-- The canonical identity map `StrongDual 𝕜 E → WeakDual 𝕜 E` is continuous for any topological
-module `E`. -/
+/-- The canonical identity map {lean}`StrongDual 𝕜 E → WeakDual 𝕜 E` is continuous for any
+topological module {lean}`E`. -/
 @[fun_prop]
 theorem continuous_toWeakDual [ContinuousSMul 𝕜 E] :
     Continuous (StrongDual.toWeakDual : StrongDual 𝕜 E → WeakDual 𝕜 E) :=
   continuous_of_continuous_eval fun z ↦ continuous_eval_const z
 
-/-- Precomposition with a continuous linear map `T : E →L[𝕜] F` is weak-star continuous. -/
+/-- Precomposition with a continuous linear map {lean}`T : E →L[𝕜] F` is weak-star continuous. -/
 @[fun_prop]
 theorem continuous_precomp (T : E →L[𝕜] F) :
     Continuous (fun φ : WeakDual 𝕜 F ↦ StrongDual.toWeakDual (T.precomp 𝕜 (toStrongDual φ))) := by
@@ -93,19 +99,19 @@ section RCLike
 
 variable {𝕜 F : Type*} [RCLike 𝕜] [AddCommMonoid F] [Module 𝕜 F] [TopologicalSpace F]
 
-/-- A real multiple of a functional in `WeakDual 𝕜 F` acts as multiplication by the corresponding
-scalar of `𝕜`. -/
+/-- A real multiple of a functional in {lean}`WeakDual 𝕜 F` acts as multiplication by the
+corresponding scalar of {lean}`𝕜`. -/
 theorem real_smul_apply (c : ℝ) (f : WeakDual 𝕜 F) (x : F) : (c • f) x = (c : 𝕜) * f x :=
   -- The real action on `WeakDual 𝕜 F` is pointwise, so `(c • f) x` is `c • f x` by definition,
   -- which `RCLike.real_smul_eq_coe_mul` rewrites.
   RCLike.real_smul_eq_coe_mul c (f x)
 
-/-- A real multiple of a functional in `WeakDual 𝕜 F` is its multiple by the corresponding scalar
-of `𝕜`. -/
+/-- A real multiple of a functional in {lean}`WeakDual 𝕜 F` is its multiple by the corresponding
+scalar of {lean}`𝕜`. -/
 theorem real_smul_eq_coe_smul (c : ℝ) (f : WeakDual 𝕜 F) : c • f = (c : 𝕜) • f :=
   DFunLike.ext _ _ fun x ↦ real_smul_apply c f x
 
-/-- The weak-star topology on `WeakDual 𝕜 F` is real locally convex: it is defined by the
+/-- The weak-star topology on {lean}`WeakDual 𝕜 F` is real locally convex: it is defined by the
 seminorms of the canonical dual pairing. -/
 instance instLocallyConvexSpaceReal {F : Type*} [AddCommGroup F] [Module 𝕜 F]
     [TopologicalSpace F] : LocallyConvexSpace ℝ (WeakDual 𝕜 F) :=

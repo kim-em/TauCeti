@@ -8,31 +8,36 @@ module
 public import Mathlib.Analysis.Convex.Quasiconvex
 public import Mathlib.Analysis.LocallyConvex.WeakSpace
 public import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak lower semicontinuity of quasiconvex functions and Hermitian forms
 
 In a locally convex space, a convex set has the same closure in the original and in the weak
-topology (`Convex.toWeakSpace_closure`), so any closed convex set is weakly closed
-(`Convex.isClosed_toWeakSpace_image`). Applied to the relative sublevel sets of a function on a
-set `s`, this shows that a relatively lower semicontinuous function whose sublevel sets in `s` are
-convex, that is, a quasiconvex function on `s`, is also lower semicontinuous on the weak image
-`toWeakSpace 𝕜 E '' s` (`QuasiconvexOn.lowerSemicontinuousOn_comp_toWeakSpace_symm`), without
-requiring `s` itself to be closed; taking `s = Set.univ` gives global weak lower semicontinuity
-(`QuasiconvexOn.lowerSemicontinuous_comp_toWeakSpace_symm`). Convex functions are quasiconvex
-(`ConvexOn.quasiconvexOn`), so this covers lower semicontinuous convex functions. This is the
-semicontinuity step of the direct method of the calculus of variations, where minimizing
+topology ({name}`Convex.toWeakSpace_closure`), so any closed convex set is weakly closed
+({forward}`Convex.isClosed_toWeakSpace_image`). Applied to the relative sublevel sets of a function
+on a set $`s`, this shows that a relatively lower semicontinuous function whose sublevel sets in
+$`s` are convex, that is, a quasiconvex function on $`s`, is also lower semicontinuous on the weak
+image $`\operatorname{toWeakSpace}(\mathbb{k}, E) '' s`
+({forward}`QuasiconvexOn.lowerSemicontinuousOn_comp_toWeakSpace_symm`), without requiring $`s`
+itself to be closed; taking {forward_lean}`s = Set.univ` gives global weak lower semicontinuity
+({forward}`QuasiconvexOn.lowerSemicontinuous_comp_toWeakSpace_symm`). Convex functions are
+quasiconvex ({name}`ConvexOn.quasiconvexOn`), so this covers lower semicontinuous convex functions.
+This is the semicontinuity step of the direct method of the calculus of variations, where minimizing
 sequences are only known to converge weakly.
 
-The quadratic form `u ↦ re (a u u)` of a bounded Hermitian sesquilinear form `a` with nonnegative
-real part on the diagonal is weakly lower semicontinuous as well
-(`ContinuousLinearMap.lowerSemicontinuous_re_apply_self_comp_toWeakSpace_symm`). It is the
-supremum of the weakly continuous functions `u ↦ 2 re (a v u) - re (a v v)`, attained at `v = u`;
-this argument needs no real scalar structure on the space.
+The quadratic form $`u \mapsto \operatorname{re}(a(u, u))` of a bounded Hermitian sesquilinear form
+$`a` with nonnegative real part on the diagonal is weakly lower semicontinuous as well
+({forward}`ContinuousLinearMap.lowerSemicontinuous_re_apply_self_comp_toWeakSpace_symm`). It is the
+supremum of the weakly continuous functions
+$`u \mapsto 2 \operatorname{re}(a(v, u)) - \operatorname{re}(a(v, v))`, attained at $`v = u`; this
+argument needs no real scalar structure on the space.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Springer,
   2011, Corollary 3.9.
 -/
 
@@ -45,7 +50,7 @@ namespace Convex
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [LocallyConvexSpace ℝ E]
 
-/-- A closed convex set in a locally convex space has closed image in `WeakSpace 𝕜 E`. -/
+/-- A closed convex set in a locally convex space has closed image in {lean}`WeakSpace 𝕜 E`. -/
 theorem isClosed_toWeakSpace_image (𝕜 : Type*) [RCLike 𝕜] [Module 𝕜 E] [IsScalarTower ℝ 𝕜 E]
     [ContinuousSMul 𝕜 E] {s : Set E} (hs : Convex ℝ s) (hc : IsClosed s) :
     IsClosed (toWeakSpace 𝕜 E '' s) := by
@@ -60,9 +65,9 @@ variable {𝕜 E β : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Mod
   [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
   [LocallyConvexSpace ℝ E] [LinearOrder β] {s : Set E} {f : E → β}
 
-/-- **Relative weak lower semicontinuity.** A function that is quasiconvex and lower semicontinuous
-on a subset `s` of a locally convex space is lower semicontinuous on `toWeakSpace 𝕜 E '' s` in the
-weak topology; `s` itself need not be closed. -/
+/-- *Relative weak lower semicontinuity.* A function that is quasiconvex and lower semicontinuous on
+a subset {lean}`s` of a locally convex space is lower semicontinuous on {lean}`toWeakSpace 𝕜 E '' s`
+in the weak topology; {lean}`s` itself need not be closed. -/
 theorem lowerSemicontinuousOn_comp_toWeakSpace_symm (hf : QuasiconvexOn ℝ s f)
     (hlsc : LowerSemicontinuousOn f s) :
     LowerSemicontinuousOn
@@ -81,7 +86,7 @@ theorem lowerSemicontinuousOn_comp_toWeakSpace_symm (hf : QuasiconvexOn ℝ s f)
   ext u
   simp [(toWeakSpace 𝕜 E).image_eq_preimage_symm]
 
-/-- **Weak lower semicontinuity.** A lower semicontinuous quasiconvex function on a locally convex
+/-- *Weak lower semicontinuity.* A lower semicontinuous quasiconvex function on a locally convex
 space is lower semicontinuous for the weak topology. -/
 theorem lowerSemicontinuous_comp_toWeakSpace_symm (hf : QuasiconvexOn ℝ univ f)
     (hlsc : LowerSemicontinuous f) :
@@ -96,9 +101,9 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 
-/-- **Weak lower semicontinuity of a nonnegative Hermitian form.** If `a` is a bounded Hermitian
-sesquilinear form with `0 ≤ re (a u u)` for every `u`, then `u ↦ re (a u u)` is lower
-semicontinuous for the weak topology. -/
+/-- *Weak lower semicontinuity of a nonnegative Hermitian form.* If {lean}`a` is a bounded Hermitian
+sesquilinear form with $`0 \le \operatorname{re}(a(u, u))` for every $`u`, then
+$`u \mapsto \operatorname{re}(a(u, u))` is lower semicontinuous for the weak topology. -/
 theorem lowerSemicontinuous_re_apply_self_comp_toWeakSpace_symm (a : E →L⋆[𝕜] E →L[𝕜] 𝕜)
     (ha : ∀ u v, a u v = star (a v u)) (hpos : ∀ u, 0 ≤ RCLike.re (a u u)) :
     LowerSemicontinuous fun w : WeakSpace 𝕜 E ↦

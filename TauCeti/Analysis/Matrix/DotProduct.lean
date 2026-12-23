@@ -12,32 +12,39 @@ import Mathlib.Algebra.Ring.Int.Units
 import Mathlib.Analysis.Matrix.Hermitian
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal and off-diagonal decomposition of matrix forms
 
-For a square matrix `A : Matrix n n 𝕜` over an `RCLike` field `𝕜`, the sesquilinear quadratic form
-`star v ⬝ᵥ A *ᵥ v` splits into the weighted squared-norm sum `∑ i, A i i * ‖v i‖ ^ 2` and the
-off-diagonal form `star v ⬝ᵥ (A - diagonal A.diag) *ᵥ v`
-(`Matrix.star_dotProduct_mulVec_eq_sum_diag_add`), with real-part counterpart
-`Matrix.re_star_dotProduct_mulVec_eq_sum_diag_add`. For a symmetric real matrix and a
-vector with unit coordinate norms, `Matrix.IsSymm.dotProduct_mulVec_sub_trace_eq_sum_lt`
+For a square matrix $`A`, a {name}`Matrix` indexed by $`n` and $`n` with entries in $`\mathbb{k}`
+over an {name}`RCLike` field $`\mathbb{k}`, the sesquilinear quadratic form
+$`\operatorname{star}(v) \cdot (A v)` splits into the weighted squared-norm sum
+$`\sum_i A_{ii} \, \|v_i\|^2` and the off-diagonal form
+$`\operatorname{star}(v) \cdot ((A - \operatorname{diagonal}(\operatorname{diag}(A))) v)`
+({forward}`Matrix.star_dotProduct_mulVec_eq_sum_diag_add`), with real-part counterpart
+{forward}`Matrix.re_star_dotProduct_mulVec_eq_sum_diag_add`. For a symmetric real matrix and a
+vector with unit coordinate norms, {forward}`Matrix.IsSymm.dotProduct_mulVec_sub_trace_eq_sum_lt`
 expresses the form minus the trace as an upper-triangle sum.
 
-The form of a diagonal matrix is the weighted sum `∑ i, d i * ‖v i‖ ^ 2`
-(`Matrix.star_dotProduct_diagonal_mulVec`), so isotropy of `v` for a real diagonal Hermitian form
-gives `∑ k, d k * ‖v k‖ ^ 2 = 0` (`Matrix.sum_mul_norm_sq_eq_zero_of_isotropic`), and the form of
-`B * diagonal d * Bᴴ` is the same sum for the coordinates of `Bᴴ *ᵥ v`
-(`Matrix.star_dotProduct_mul_diagonal_mul_conjTranspose_mulVec`). With `B` the eigenvector
+The form of a diagonal matrix is the weighted sum $`\sum_i d_i \, \|v_i\|^2`
+({forward}`Matrix.star_dotProduct_diagonal_mulVec`), so isotropy of $`v` for a real diagonal
+Hermitian form gives $`\sum_k d_k \, \|v_k\|^2 = 0`
+({forward}`Matrix.sum_mul_norm_sq_eq_zero_of_isotropic`), and the form of
+$`B \operatorname{diagonal}(d) B^H` is the same sum for the coordinates of $`B^H v`
+({forward}`Matrix.star_dotProduct_mul_diagonal_mul_conjTranspose_mulVec`). With $`B` the eigenvector
 unitary of a Hermitian matrix, the latter expands a quadratic form over the eigenbasis.
 
-A Hermitian matrix is determined by its quadratic form: if `star v ⬝ᵥ A *ᵥ v = 0` for every `v`,
-then `A = 0` (`Matrix.IsHermitian.forall_star_dotProduct_mulVec_self_eq_zero_iff`). This is
-polarization for Hermitian forms, read from Mathlib's
-`LinearMap.IsSymmetric.inner_map_self_eq_zero` through `Matrix.toEuclideanLin`.
+A Hermitian matrix is determined by its quadratic form: if $`\operatorname{star}(v) \cdot (A v) = 0`
+for every $`v`, then $`A = 0`
+({forward}`Matrix.IsHermitian.forall_star_dotProduct_mulVec_self_eq_zero_iff`). This is polarization
+for Hermitian forms, read from Mathlib's {name}`LinearMap.IsSymmetric.inner_map_self_eq_zero`
+through {name}`Matrix.toEuclideanLin`.
 
-The self pairing `star x ⬝ᵥ x` is real: it is the cast of its real part
-(`Matrix.star_dotProduct_self_eq_ofReal_re`).
+The self pairing $`\operatorname{star}(x) \cdot x` is real: it is the cast of its real part
+({forward}`Matrix.star_dotProduct_self_eq_ofReal_re`).
 -/
 
 public section
@@ -48,16 +55,17 @@ variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n]
 
 variable [RCLike 𝕜]
 
-/-- The form `star v ⬝ᵥ diagonal d *ᵥ v` is the weighted sum of the squared moduli of the
-coordinates of `v`. -/
+/-- The form {lean}`star v ⬝ᵥ diagonal d *ᵥ v` is the weighted sum of the squared moduli of the
+coordinates of {lean}`v`. -/
 theorem star_dotProduct_diagonal_mulVec (d v : n → 𝕜) :
     star v ⬝ᵥ diagonal d *ᵥ v = ∑ i, d i * ((‖v i‖ ^ 2 : ℝ) : 𝕜) := by
   simp only [dotProduct, mulVec_diagonal, Pi.star_apply]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [mul_left_comm, RCLike.star_def, RCLike.conj_mul]; norm_cast
 
-/-- Isotropy of `v : n → 𝕜` for a real diagonal Hermitian form `diagonal (fun i ↦ (d i : 𝕜))`
-translates to the real sum identity `∑ k, d k * ‖v k‖ ^ 2 = 0`. -/
+/-- Isotropy of $`v : n \to \mathbb{k}` for a real diagonal Hermitian form
+{lean}`diagonal (fun i ↦ (d i : 𝕜))` translates to the real sum identity
+{lean}`∑ k, d k * ‖v k‖ ^ 2 = 0`. -/
 theorem sum_mul_norm_sq_eq_zero_of_isotropic {d : n → ℝ} {v : n → 𝕜}
     (hv : star v ⬝ᵥ diagonal (fun i ↦ (d i : 𝕜)) *ᵥ v = 0) :
     ∑ k : n, d k * ‖v k‖ ^ 2 = 0 :=
@@ -65,8 +73,8 @@ theorem sum_mul_norm_sq_eq_zero_of_isotropic {d : n → ℝ} {v : n → 𝕜}
     rw [star_dotProduct_diagonal_mulVec] at hv
     simpa only [RCLike.ofReal_sum, RCLike.ofReal_mul] using hv
 
-/-- An isotropic vector `v : n → 𝕜` for a `±1` diagonal Hermitian form with `0 < ∑ i, ‖v i‖ ^ 2`
-forces both signs `+1` and `-1` to occur among `s`. -/
+/-- An isotropic vector $`v : n \to \mathbb{k}` for a $`\pm1` diagonal Hermitian form with
+{lean}`0 < ∑ i, ‖v i‖ ^ 2` forces both signs $`+1` and $`-1` to occur among {lean}`s`. -/
 theorem exists_sign_eq_one_and_neg_one_of_isotropic {s : n → ℤˣ} {v : n → 𝕜}
     (hv : star v ⬝ᵥ diagonal (fun i ↦ (s i : 𝕜)) *ᵥ v = 0)
     (hsum_pos : 0 < ∑ i : n, ‖v i‖ ^ 2) :
@@ -85,16 +93,16 @@ theorem exists_sign_eq_one_and_neg_one_of_isotropic {s : n → ℤˣ} {v : n →
     have hpos : ∑ k : n, (s k : ℝ) * ‖v k‖ ^ 2 = ∑ k : n, ‖v k‖ ^ 2 := by simp [hall]
     linarith
 
-/-- The form of `B * diagonal d * Bᴴ` at `v` is the weighted sum of the squared moduli of the
-coordinates of `Bᴴ *ᵥ v`. -/
+/-- The form of {lean}`B * diagonal d * Bᴴ` at {lean}`v` is the weighted sum of the squared moduli
+of the coordinates of {lean}`Bᴴ *ᵥ v`. -/
 theorem star_dotProduct_mul_diagonal_mul_conjTranspose_mulVec {m : Type*} [Fintype m]
     (B : Matrix m n 𝕜) (d : n → 𝕜) (v : m → 𝕜) :
     star v ⬝ᵥ (B * diagonal d * Bᴴ) *ᵥ v = ∑ j, d j * ((‖(Bᴴ *ᵥ v) j‖ ^ 2 : ℝ) : 𝕜) := by
   rw [← star_dotProduct_diagonal_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec,
     star_mulVec, conjTranspose_conjTranspose]
 
-/-- Decomposes `star v ⬝ᵥ A *ᵥ v` into its diagonal squared-norm sum and its off-diagonal part
-`star v ⬝ᵥ (A - diagonal A.diag) *ᵥ v`. -/
+/-- Decomposes {lean}`star v ⬝ᵥ A *ᵥ v` into its diagonal squared-norm sum and its off-diagonal part
+{lean}`star v ⬝ᵥ (A - diagonal A.diag) *ᵥ v`. -/
 theorem star_dotProduct_mulVec_eq_sum_diag_add (A : Matrix n n 𝕜) (v : n → 𝕜) :
     star v ⬝ᵥ A *ᵥ v =
       (∑ i, A i i * ((‖v i‖ ^ 2 : ℝ) : 𝕜)) + star v ⬝ᵥ (A - diagonal A.diag) *ᵥ v := by
@@ -115,7 +123,7 @@ theorem star_dotProduct_mulVec_sub_sum_diag_eq (A : Matrix n n 𝕜) (v : n → 
   simp only [RCLike.ofReal_sub, mul_sub, Pi.star_apply, mul_assoc, mul_left_comm (star _) (A _ _)]
 
 omit [DecidableEq n] in
-/-- For a symmetric real matrix `A` and a vector with unit coordinate norms, subtracting
+/-- For a symmetric real matrix {lean}`A` and a vector with unit coordinate norms, subtracting
 the trace from the quadratic form leaves twice the contribution of the strictly upper triangle. -/
 theorem IsSymm.dotProduct_mulVec_sub_trace_eq_sum_lt [LinearOrder n] {A : Matrix n n ℝ}
     (hA : A.IsSymm) {v : n → ℝ} (hv : ∀ i, ‖v i‖ = 1) :
@@ -132,7 +140,7 @@ theorem IsSymm.dotProduct_mulVec_sub_trace_eq_sum_lt [LinearOrder n] {A : Matrix
           simp only [Prod.fst_swap, Prod.snd_swap, hA.apply p.1 p.2, mul_comm (v p.2)]
         _ = _ := by simp only [Matrix.smul_apply, two_nsmul, add_mul]
 
-/-- Real part of the diagonal/off-diagonal decomposition of `star v ⬝ᵥ A *ᵥ v`. -/
+/-- Real part of the diagonal/off-diagonal decomposition of {lean}`star v ⬝ᵥ A *ᵥ v`. -/
 theorem re_star_dotProduct_mulVec_eq_sum_diag_add (A : Matrix n n 𝕜) (v : n → 𝕜) :
     RCLike.re (star v ⬝ᵥ A *ᵥ v) =
       (∑ i, RCLike.re (A i i) * ‖v i‖ ^ 2) + RCLike.re (star v ⬝ᵥ (A - diagonal A.diag) *ᵥ v) := by
@@ -140,8 +148,8 @@ theorem re_star_dotProduct_mulVec_eq_sum_diag_add (A : Matrix n n 𝕜) (v : n �
   simp [RCLike.mul_re]
 
 omit [DecidableEq n] in
-/-- **Polarization for Hermitian matrices.** A Hermitian matrix over `ℝ` or `ℂ` whose quadratic
-form `star v ⬝ᵥ A *ᵥ v` vanishes identically is zero. -/
+/-- *Polarization for Hermitian matrices.* A Hermitian matrix over $`\mathbb{R}` or $`\mathbb{C}`
+whose quadratic form $`\operatorname{star}(v) \cdot (A v)` vanishes identically is zero. -/
 theorem IsHermitian.forall_star_dotProduct_mulVec_self_eq_zero_iff {A : Matrix n n 𝕜}
     (hA : A.IsHermitian) : (∀ v, star v ⬝ᵥ A *ᵥ v = 0) ↔ A = 0 := by
   classical
@@ -153,7 +161,7 @@ theorem IsHermitian.forall_star_dotProduct_mulVec_self_eq_zero_iff {A : Matrix n
   simpa using h x
 
 omit [DecidableEq n] in
-/-- The self pairing `star x ⬝ᵥ x` is real: it is the cast of its real part. -/
+/-- The self pairing {lean}`star x ⬝ᵥ x` is real: it is the cast of its real part. -/
 theorem star_dotProduct_self_eq_ofReal_re (x : n → 𝕜) :
     star x ⬝ᵥ x = (RCLike.re (star x ⬝ᵥ x) : 𝕜) :=
   (RCLike.conj_eq_iff_re.mp (by rw [← RCLike.star_def, ← star_dotProduct_star, star_star])).symm

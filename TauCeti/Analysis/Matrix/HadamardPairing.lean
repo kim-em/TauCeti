@@ -11,20 +11,23 @@ public import Mathlib.Analysis.Matrix.Order
 public import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
 import TauCeti.Analysis.Matrix.GramFactorization
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hadamard pairing of matrices over `RCLike` fields
+# The Hadamard pairing of matrices over {name}`RCLike` fields
 
-For square matrices `G` and `K` over an `RCLike` field `𝕜` and a weight `w`,
-`Matrix.hadamardPairing G K w` is the real part of `∑ p q, K p q * G p q` divided by `w`: the trace
-pairing of `K` with the transpose of `G`, or equivalently the sum of the entries of their Hadamard
-product. For positive semidefinite matrices and a nonnegative weight `0 ≤ w` it is nonnegative and
-monotone in the Loewner order of `K`. For positive semidefinite matrices and any weight its square
-root is subadditive over a block decomposition of the index type
-(`Matrix.sqrt_hadamardPairing_le_sum`), because the Hadamard product factors as a Gram matrix. It
-bounds weighted sums of squared norms of coefficient combinations of a family of vectors
-(`Matrix.sum_norm_sq_le_hadamardPairing`); these are the Gram estimates behind the large-sieve
-tower inequality.
+For square matrices $`G` and $`K` over an {name}`RCLike` field $`\mathbb{k}` and a weight $`w`,
+{forward}`Matrix.hadamardPairing` applied to $`G`, $`K` and $`w` is the real part of
+$`\sum_{p, q} K(p, q) \, G(p, q)` divided by $`w`: the trace pairing of $`K` with the transpose of
+$`G`, or equivalently the sum of the entries of their Hadamard product. For positive semidefinite
+matrices and a nonnegative weight $`0 \le w` it is nonnegative and monotone in the Loewner order of
+$`K`. For positive semidefinite matrices and any weight its square root is subadditive over a block
+decomposition of the index type ({forward}`Matrix.sqrt_hadamardPairing_le_sum`), because the
+Hadamard product factors as a Gram matrix. It bounds weighted sums of squared norms of coefficient
+combinations of a family of vectors ({forward}`Matrix.sum_norm_sq_le_hadamardPairing`); these are
+the Gram estimates behind the large-sieve tower inequality.
 -/
 
 public section
@@ -35,7 +38,9 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The real part of the entrywise pairing `∑ p q, K p q * G p q`, divided by the weight `w`. -/
+/-- The real part of the entrywise pairing $`\sum_{p, q} K(p, q) \, G(p, q)`, divided by the weight
+{lean}`w`.
+-/
 noncomputable def hadamardPairing {ι : Type*} [Fintype ι] (G K : Matrix ι ι 𝕜) (w : ℝ) :
     ℝ :=
   RCLike.re (∑ p, ∑ q, K p q * G p q) / w
@@ -57,7 +62,7 @@ theorem hadamardPairing_mono {ι : Type*} [Fintype ι] {G K J : Matrix ι ι �
   simpa only [hadamardPairing, Matrix.sub_apply, sub_mul, Finset.sum_sub_distrib, map_sub,
     sub_div, sub_nonneg] using h
 
-/-- The pairing with fixed `G` and `w`, as a real-linear map in the second matrix. -/
+/-- The pairing with fixed {lean}`G` and {lean}`w`, as a real-linear map in the second matrix. -/
 noncomputable def hadamardPairingLinear {ι : Type*} [Fintype ι] (G : Matrix ι ι 𝕜)
     (w : ℝ) : Matrix ι ι 𝕜 →ₗ[ℝ] ℝ where
   toFun K := hadamardPairing G K w
@@ -71,8 +76,8 @@ noncomputable def hadamardPairingLinear {ι : Type*} [Fintype ι] (G : Matrix ι
 @[simp] theorem hadamardPairingLinear_apply {ι : Type*} [Fintype ι] (G K : Matrix ι ι 𝕜) (w : ℝ) :
     hadamardPairingLinear G w K = hadamardPairing G K w := (rfl)
 
-/-- If `⟪v p, v q⟫ = K p q * G p q`, the square root of the pairing restricted along `g` is the
-norm of `∑ x, v (g x)` divided by `√w`. -/
+/-- If {lean}`∀ p q, ⟪v p, v q⟫_𝕜 = K p q * G p q`, the square root of the pairing restricted along
+{lean}`g` is the norm of {lean}`∑ x, v (g x)` divided by $`\sqrt{w}`. -/
 theorem sqrt_hadamardPairing_submatrix_eq_norm_div_sqrt {ι X : Type*} [Fintype X]
     {G K : Matrix ι ι 𝕜} {w : ℝ} {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     (v : ι → F) (hv : ∀ p q, ⟪v p, v q⟫_𝕜 = K p q * G p q) (g : X → ι) :
@@ -82,8 +87,8 @@ theorem sqrt_hadamardPairing_submatrix_eq_norm_div_sqrt {ι X : Type*} [Fintype 
     simp only [hv, hadamardPairing, submatrix_apply]
   rw [heq, Real.sqrt_div (sq_nonneg _) _, Real.sqrt_sq (norm_nonneg _)]
 
-/-- For positive semidefinite `G` and `K`, the square root of the pairing is at most the sum of
-the square roots of its diagonal blocks along a decomposition `ι ≃ Σ a, B a`. -/
+/-- For positive semidefinite {lean}`G` and {lean}`K`, the square root of the pairing is at most the
+sum of the square roots of its diagonal blocks along a decomposition {lean}`ι ≃ Σ a, B a`. -/
 theorem sqrt_hadamardPairing_le_sum {ι A : Type*} {B : A → Type*} [Fintype ι] [Fintype A]
     [∀ a, Fintype (B a)] (e : ι ≃ Σ a, B a) {G K : Matrix ι ι 𝕜}
     (hG : G.PosSemidef) (hK : K.PosSemidef) (w : ℝ) :
@@ -106,9 +111,10 @@ theorem sqrt_hadamardPairing_le_sum {ι A : Type*} {B : A → Type*} [Fintype ι
   exact norm_sum_le _ _
 
 /-- Coefficient sums against a family of vectors are bounded by the Gram pairing: if
-`K - ∑ ρ ∈ R, c ρ (c ρ)ᴴ` is positive semidefinite and `G` agrees on the support of `K`
-with the transpose of the Gram matrix of `V`, that is `G p q = ⟪V q, V p⟫`, then
-`∑ ρ ∈ R, ‖∑ p, c ρ p • V p‖ ^ 2` is at most the pairing of `G` and `K`. -/
+$`K - \sum_{\rho \in R} c(\rho) \, c(\rho)^{\mathsf{H}}` is positive semidefinite and {lean}`G`
+agrees on the support of {lean}`K` with the transpose of the Gram matrix of {lean}`V`, that is
+{lean}`∀ p q, G p q = ⟪V q, V p⟫_𝕜`, then {lean}`∑ ρ ∈ R, ‖∑ p, c ρ p • V p‖ ^ 2` is at most the
+pairing of {lean}`G` and {lean}`K`. -/
 theorem sum_norm_sq_le_hadamardPairing {ι α F : Type*} [Fintype ι] [SeminormedAddCommGroup F]
     [InnerProductSpace 𝕜 F] (V : ι → F) (c : α → ι → 𝕜) (R : Finset α)
     (G K : Matrix ι ι 𝕜) (hK : (K - ∑ ρ ∈ R,

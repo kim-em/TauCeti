@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K₁` of orthogonal sums of star homomorphisms
+# $`K_1` of orthogonal sums of star homomorphisms
 
-Let `α β : A →⋆ₙₐ[ℂ] B` be star homomorphisms of C⋆-algebras with orthogonal ranges in the sense
-that `α a * β b = 0` for all `a b : A`, and let `σ` be a star homomorphism with `σ a = α a + β a`.
-Then `σ` induces on `K₁` the product of the maps induced by `α` and `β`
-(`TauCeti.UnitizationKOne.map_apply_eq_mul_of_mul_eq_zero`).
+Let $`\alpha, \beta` (non-unital $`\mathbb{C}`-algebra star homomorphisms from $`A` to $`B`) be star
+homomorphisms of C⋆-algebras with orthogonal ranges in the sense that
+$`\alpha(a) \cdot \beta(b) = 0` for all $`a, b \in A`, and let $`\sigma` be a star homomorphism with
+$`\sigma a = \alpha a + \beta a`. Then $`\sigma` induces on $`K_1` the product of the maps induced
+by $`\alpha` and $`\beta` ({forward}`TauCeti.UnitizationKOne.map_apply_eq_mul_of_mul_eq_zero`).
 
-On a representative `u = 1 + x` of a class of `K₁(A)` with scalar part `1`, the entrywise images
-satisfy `(1 + α(x)) (1 + β(x)) = 1 + α(x) + β(x) + α(x) β(x) = 1 + σ(x)`, since the matrix
-product `α(x) β(x)` vanishes entrywise.
+On a representative $`u = 1 + x` of a class of $`K_1(A)` with scalar part $`1`, the entrywise images
+satisfy
+$`(1 + \alpha(x)) (1 + \beta(x)) = 1 + \alpha(x) + \beta(x) + \alpha(x) \beta(x) = 1 + \sigma(x)`,
+since the matrix product $`\alpha(x) \beta(x)` vanishes entrywise.
 -/
 
 public section
@@ -32,8 +37,9 @@ namespace UnitizationKOne
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- **`K₁` of an orthogonal sum.** If `σ a = α a + β a` and `α a * β b = 0` for all `a b`, then
-`σ` induces on `K₁` the product of the maps induced by `α` and `β`. -/
+/-- *$`K_1` of an orthogonal sum.* If $`\sigma a = \alpha a + \beta a` and
+$`\alpha(a) \cdot \beta(b) = 0` for all $`a, b`, then {lean}`σ` induces on $`K_1` the product of the
+maps induced by {lean}`α` and {lean}`β`. -/
 theorem map_apply_eq_mul_of_mul_eq_zero {σ α β : A →⋆ₙₐ[ℂ] B} (hσ : ∀ a, σ a = α a + β a)
     (hαβ : ∀ a b, α a * β b = 0) (x : UnitizationKOne ℂ A) :
     map σ x = map α x * map β x := by

@@ -20,54 +20,60 @@ import TauCeti.Analysis.Normed.Module.WeakSpace.Sphere
 import TauCeti.Analysis.Normed.Operator.Compact.WeakSpace
 import TauCeti.Analysis.Variational.MinimizingSequence
 import TauCeti.Analysis.Variational.QuadraticEnergy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact form pairs and their constrained minima
 
-A **compact form pair** (`TauCeti.CompactFormPair 𝕜 V H`) is the abstract setting of a
-variational eigenvalue problem over `𝕜 = ℝ` or `ℂ`. It consists of
+A *compact form pair* ({forward}`TauCeti.CompactFormPair`, with parameters $`\mathbb{k}`, $`V`
+and $`H`) is the abstract setting of a variational eigenvalue problem over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. It consists of
 
-* a continuous linear map `j : V → H` between inner-product spaces, the inclusion of a form
-  domain `V` into a space `H`, which is injective, compact and of dense range (it need not be a
+* a continuous linear map $`j : V \to H` between inner-product spaces, the inclusion of a form
+  domain $`V` into a space $`H`, which is injective, compact and of dense range (it need not be a
   topological embedding);
-* a bounded Hermitian sesquilinear form `a` on `V`, conjugate linear in its first argument,
-  whose **energy** `q(u) = re a(u, u)` satisfies a shifted coercivity bound
-  `c ‖u‖² ≤ q(u) + ω ‖j u‖²` for some `c > 0` and some real `ω`, possibly negative.
+* a bounded Hermitian sesquilinear form $`a` on $`V`, conjugate linear in its first argument, whose
+  *energy* $`q(u) = \operatorname{re} a(u, u)` satisfies a shifted coercivity bound
+  $`c \|u\|^2 \le q(u) + \omega \|j u\|^2` for some $`c > 0` and some real $`\omega`, possibly
+  negative.
 
-The constants `c` and `ω` are not part of the data: the bound is an existential field, so a pair
-is determined by `j` and `a` (`TauCeti.CompactFormPair.ext`). For the Dirichlet form of the
-Laplacian on a bounded open set, `V = H¹₀`, `H = L²`, `j` is the inclusion, `a(u, v) = ⟪∇u, ∇v⟫`,
-`c = 1` and `ω = 1`.
+The constants $`c` and $`\omega` are not part of the data: the bound is an existential field, so a
+pair is determined by $`j` and $`a` ({forward}`TauCeti.CompactFormPair.ext`). For the Dirichlet form
+of the Laplacian on a bounded open set, $`V = H^1_0`, $`H = L^2`, $`j` is the inclusion,
+$`a(u, v) = \langle \nabla u, \nabla v \rangle`, $`c = 1` and $`\omega = 1`.
 
-For a submodule `W` of `H`, the **constrained sphere** `S_W = {u | j u ∈ W, ‖j u‖ = 1}`
-(`TauCeti.CompactFormPair.unitConstraint`) is the admissible set of the Rayleigh minimization
-behind the eigenvalues of the pair: its first eigenvalue is the minimum of `q` on `S_H`, and the
-later ones are minima on the spheres of orthogonal complements of the eigenvectors already found.
-This file proves that these minima exist when `V` is complete, `W` is closed and `S_W` is
-nonempty (`TauCeti.CompactFormPair.exists_isMinOn_energy_unitConstraint`). Nonemptiness means
-that some `u` has `j u ∈ W` and `j u ≠ 0`; for `W = ⊤` it holds exactly when `H` is nontrivial.
-The sphere is not weakly closed in general
-(`TauCeti.CompactFormPair.not_isClosed_toWeakSpace_unitConstraint_top`), so the proof runs the
-sequential direct method in the reflexive space `V`:
+For a submodule $`W` of $`H`, the *constrained sphere* $`S_W = \{u \mid j u \in W, \|j u\| = 1\}`
+({forward}`TauCeti.CompactFormPair.unitConstraint`) is the admissible set of the Rayleigh
+minimization behind the eigenvalues of the pair: its first eigenvalue is the minimum of $`q` on
+$`S_H`, and the later ones are minima on the spheres of orthogonal complements of the eigenvectors
+already found. This file proves that these minima exist when $`V` is complete, $`W` is closed and
+$`S_W` is nonempty ({forward}`TauCeti.CompactFormPair.exists_isMinOn_energy_unitConstraint`).
+Nonemptiness means that some $`u` has $`j u \in W` and $`j u \ne 0`; for $`W = \top` it holds
+exactly when $`H` is nontrivial. The sphere is not weakly closed in general
+({forward}`TauCeti.CompactFormPair.not_isClosed_toWeakSpace_unitConstraint_top`), so the proof runs
+the sequential direct method in the reflexive space $`V`:
 
-* compactness of `j` makes `S_W` sequentially weakly closed when `W` is closed;
-* the shifted coercivity bound gives `c ‖u‖² ≤ q(u) + ω` on `S_W`, so the energy has bounded
-  sublevels there and is bounded below by `-ω`;
-* on `S_W` the energy differs by the constant `ω` from the nonnegative Hermitian form
-  `q + ω ‖j ·‖²`, which is weakly lower semicontinuous.
+* compactness of $`j` makes $`S_W` sequentially weakly closed when $`W` is closed;
+* the shifted coercivity bound gives $`c \|u\|^2 \le q(u) + \omega` on $`S_W`, so the energy has
+  bounded sublevels there and is bounded below by $`-\omega`;
+* on $`S_W` the energy differs by the constant $`\omega` from the nonnegative Hermitian form
+  $`q + \omega \|j \cdot\|^2`, which is weakly lower semicontinuous.
 
-Minimizers also minimize the Rayleigh quotient `q(u) / ‖j u‖²` over the `u ≠ 0` with `j u ∈ W`
-(`TauCeti.CompactFormPair.mul_norm_sq_le_energy_of_isMinOn`,
-`TauCeti.CompactFormPair.isLeast_rayleigh_of_isMinOn`), and they satisfy the Euler–Lagrange
-equation `a(u₀, v) = q(u₀) ⟪j u₀, j v⟫` for every `v` with `j v ∈ W`
-(`TauCeti.CompactFormPair.form_apply_eq_mul_inner_of_isMinOn`): `u₀` minimizes the nonnegative
-energy of the shifted form `a - q(u₀) ⟪j ·, j ·⟫` on `u₀ + j⁻¹ W`, so it solves the weak equation
-of that form (`ContinuousLinearMap.apply_eq_of_forall_le_quadraticEnergy_add`).
+Minimizers also minimize the Rayleigh quotient $`q(u) / \|j u\|^2` over the $`u \ne 0` with
+$`j u \in W` ({forward}`TauCeti.CompactFormPair.mul_norm_sq_le_energy_of_isMinOn`,
+{forward}`TauCeti.CompactFormPair.isLeast_rayleigh_of_isMinOn`), and they satisfy the Euler–Lagrange
+equation $`a(u_0, v) = q(u_0) \langle j u_0, j v \rangle` for every $`v` with $`j v \in W`
+({forward}`TauCeti.CompactFormPair.form_apply_eq_mul_inner_of_isMinOn`): $`u_0` minimizes the
+nonnegative energy of the shifted form $`a - q(u_0) \langle j \cdot, j \cdot \rangle` on
+$`u_0 + j^{-1} W`, so it solves the weak equation of that form
+({name}`ContinuousLinearMap.apply_eq_of_forall_le_quadraticEnergy_add`).
 
 ## References
 
-* V. Ivrii, *Partial Differential Equations*, Chapter 13, §13.1, Theorem 4 and its proof.
-* J. K. Hunter, *Notes on Partial Differential Equations*, Chapter 4, §4.8 and §4.10.
+* V. Ivrii, _Partial Differential Equations_, Chapter 13, §13.1, Theorem 4 and its proof.
+* J. K. Hunter, _Notes on Partial Differential Equations_, Chapter 4, §4.8 and §4.10.
 -/
 
 public section
@@ -79,13 +85,14 @@ namespace TauCeti
 variable (𝕜 V H : Type*) [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- A **compact form pair**: an injective compact continuous linear map `j : V → H` of dense
-range, the inclusion of a form domain, together with a bounded Hermitian sesquilinear form `a`
-on `V`, conjugate linear in its first argument, satisfying the shifted coercivity bound
-`c ‖u‖² ≤ re a(u, u) + ω ‖j u‖²` for some `c > 0` and some real `ω`. -/
+/-- A *compact form pair*: an injective compact continuous linear map $`j : V \to H` of dense range,
+the inclusion of a form domain, together with a bounded Hermitian sesquilinear form $`a` on
+{lean}`V`, conjugate linear in its first argument, satisfying the shifted coercivity bound
+$`c \|u\|^2 \le \operatorname{re} a(u, u) + \omega \|j u\|^2` for some $`c > 0` and some real
+$`\omega`. -/
 @[ext]
 structure CompactFormPair where
-  /-- The form-domain inclusion `j : V → H`. -/
+  /-- The form-domain inclusion $`j : V \to H`. -/
   inclusion : V →L[𝕜] H
   /-- The inclusion is injective. -/
   injective : Function.Injective inclusion
@@ -93,11 +100,11 @@ structure CompactFormPair where
   denseRange : DenseRange inclusion
   /-- The inclusion is a compact operator. -/
   isCompactOperator : IsCompactOperator inclusion
-  /-- The bounded sesquilinear form `a`, conjugate linear in its first argument. -/
+  /-- The bounded sesquilinear form $`a`, conjugate linear in its first argument. -/
   form : V →L⋆[𝕜] V →L[𝕜] 𝕜
   /-- The form is Hermitian. -/
   hermitian : ∀ u v, form u v = star (form v u)
-  /-- The shifted coercivity bound, for some constant `c > 0` and some shift `ω`. -/
+  /-- The shifted coercivity bound, for some constant $`c > 0` and some shift $`\omega`. -/
   exists_shifted_coercive :
     ∃ c > 0, ∃ ω : ℝ, ∀ u, c * ‖u‖ ^ 2 ≤ re (form u u) + ω * ‖inclusion u‖ ^ 2
 
@@ -107,7 +114,7 @@ variable {𝕜 V H} (P : CompactFormPair 𝕜 V H)
 
 /-! ### The energy -/
 
-/-- The energy `q(u) = re a(u, u)` of a compact form pair. -/
+/-- The energy $`q(u) = \operatorname{re} a(u, u)` of a compact form pair. -/
 def energy (u : V) : ℝ :=
   re (P.form u u)
 
@@ -123,7 +130,7 @@ theorem exists_mul_norm_sq_le_energy_add :
 theorem energy_zero : P.energy 0 = 0 := by
   simp [energy_def]
 
-/-- The energy is homogeneous of degree two: `q(t • u) = ‖t‖² q(u)`. -/
+/-- The energy is homogeneous of degree two: $`q(t \cdot u) = \|t\|^2 q(u)`. -/
 @[simp]
 theorem energy_smul (t : 𝕜) (u : V) : P.energy (t • u) = ‖t‖ ^ 2 * P.energy u := by
   simp only [energy_def, map_smulₛₗ, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, ← mul_assoc,
@@ -136,14 +143,14 @@ theorem energy_neg (u : V) : P.energy (-u) = P.energy u := by
 theorem continuous_energy : Continuous P.energy :=
   continuous_re.comp (P.form.continuous.clm_apply continuous_id)
 
-/-- The inclusion `j` maps a nonzero vector to a vector of positive norm. -/
+/-- The inclusion $`j` maps a nonzero vector to a vector of positive norm. -/
 theorem norm_inclusion_pos {u : V} (hu : u ≠ 0) : 0 < ‖P.inclusion u‖ :=
   norm_pos_iff.2 ((map_ne_zero_iff _ P.injective).2 hu)
 
 /-! ### Constrained spheres -/
 
-/-- The constrained sphere `S_W = {u | j u ∈ W, ‖j u‖ = 1}` of a submodule `W` of `H`: the
-admissible set of the Rayleigh minimization in `W`. -/
+/-- The constrained sphere $`S_W = \{u \mid j u \in W, \|j u\| = 1\}` of a submodule {lean}`W` of
+{lean}`H`: the admissible set of the Rayleigh minimization in {lean}`W`. -/
 def unitConstraint (W : Submodule 𝕜 H) : Set V :=
   {u | P.inclusion u ∈ W ∧ ‖P.inclusion u‖ = 1}
 
@@ -159,7 +166,7 @@ theorem unitConstraint_eq_preimage :
   ext u
   simp
 
-/-- The unconstrained sphere `S_H` is the set of `u` with `‖j u‖ = 1`. -/
+/-- The unconstrained sphere $`S_H` is the set of $`u` with $`\|j u\| = 1`. -/
 @[simp]
 theorem unitConstraint_top : P.unitConstraint ⊤ = {u | ‖P.inclusion u‖ = 1} := by
   ext u
@@ -169,20 +176,22 @@ theorem unitConstraint_mono (h : W ≤ W') : P.unitConstraint W ⊆ P.unitConstr
   fun _ hu ↦ ⟨h hu.1, hu.2⟩
 
 /-- A constrained sphere is invariant under multiplication by scalars of norm one, and so is the
-energy (`TauCeti.CompactFormPair.energy_smul`). -/
+energy ({name}`TauCeti.CompactFormPair.energy_smul`). -/
 theorem smul_mem_unitConstraint (hu : u ∈ P.unitConstraint W) {t : 𝕜} (ht : ‖t‖ = 1) :
     t • u ∈ P.unitConstraint W := by
   rw [mem_unitConstraint, map_smul, norm_smul, ht, one_mul]
   exact ⟨W.smul_mem t hu.1, hu.2⟩
 
-/-- Normalizing a vector with nonzero image in `W` puts it on the constrained sphere `S_W`. -/
+/-- Normalizing a vector with nonzero image in {lean}`W` puts it on the constrained sphere $`S_W`.
+-/
 theorem inv_norm_smul_mem_unitConstraint (hu : P.inclusion u ∈ W) (hu0 : P.inclusion u ≠ 0) :
     ((‖P.inclusion u‖⁻¹ : ℝ) : 𝕜) • u ∈ P.unitConstraint W := by
   refine ⟨by simpa using W.smul_mem _ hu, ?_⟩
   simp [norm_smul, hu0]
 
-/-- The constrained sphere `S_W` is nonempty exactly when some form-domain vector has a nonzero
-image in `W`. A nonzero `W` does not suffice, since `W` may meet the range of `j` only in `0`. -/
+/-- The constrained sphere $`S_W` is nonempty exactly when some form-domain vector has a nonzero
+image in {lean}`W`. A nonzero {lean}`W` does not suffice, since {lean}`W` may meet the range of $`j`
+only in $`0`. -/
 theorem unitConstraint_nonempty_iff :
     (P.unitConstraint W).Nonempty ↔ ∃ u, P.inclusion u ∈ W ∧ P.inclusion u ≠ 0 := by
   constructor
@@ -191,8 +200,8 @@ theorem unitConstraint_nonempty_iff :
   · rintro ⟨u, hu, hu0⟩
     exact ⟨_, inv_norm_smul_mem_unitConstraint hu hu0⟩
 
-/-- The unconstrained sphere `S_H` is nonempty exactly when `H` is nontrivial, by density of the
-range of the inclusion. -/
+/-- The unconstrained sphere $`S_H` is nonempty exactly when {lean}`H` is nontrivial, by density of
+the range of the inclusion. -/
 theorem unitConstraint_top_nonempty_iff : (P.unitConstraint ⊤).Nonempty ↔ Nontrivial H := by
   rw [unitConstraint_nonempty_iff]
   constructor
@@ -211,15 +220,15 @@ theorem unitConstraint_top_nonempty_iff : (P.unitConstraint ⊤).Nonempty ↔ No
 
 /-! ### Bounds on constrained spheres -/
 
-/-- On a constrained sphere a shifted coercivity bound `c ‖v‖² ≤ q(v) + ω ‖j v‖²` reads
-`c ‖u‖² ≤ q(u) + ω`. -/
+/-- On a constrained sphere a shifted coercivity bound $`c \|v\|^2 \le q(v) + \omega \|j v\|^2`
+reads $`c \|u\|^2 \le q(u) + \omega`. -/
 theorem mul_norm_sq_le_energy_add_of_mem_unitConstraint {c ω : ℝ}
     (h : ∀ v, c * ‖v‖ ^ 2 ≤ P.energy v + ω * ‖P.inclusion v‖ ^ 2) (hu : u ∈ P.unitConstraint W) :
     c * ‖u‖ ^ 2 ≤ P.energy u + ω := by
   simpa [hu.2] using h u
 
-/-- On a constrained sphere the energy is bounded below by `-ω`, for any shift `ω` in a
-shifted coercivity bound with constant `c ≥ 0`. -/
+/-- On a constrained sphere the energy is bounded below by $`-\omega`, for any shift {lean}`ω` in a
+shifted coercivity bound with constant $`c \ge 0`. -/
 theorem neg_le_energy_of_mem_unitConstraint {c ω : ℝ} (hc : 0 ≤ c)
     (h : ∀ v, c * ‖v‖ ^ 2 ≤ P.energy v + ω * ‖P.inclusion v‖ ^ 2) (hu : u ∈ P.unitConstraint W) :
     -ω ≤ P.energy u := by
@@ -232,8 +241,8 @@ theorem bddBelow_energy_image_unitConstraint : BddBelow (P.energy '' P.unitConst
   obtain ⟨c, hc, ω, h⟩ := P.exists_mul_norm_sq_le_energy_add
   exact ⟨-ω, by rintro _ ⟨u, hu, rfl⟩; exact neg_le_energy_of_mem_unitConstraint hc.le h hu⟩
 
-/-- The energy has norm-bounded sublevels on every constrained sphere: on `S_W` the shifted
-coercivity bound reads `c ‖u‖² ≤ q(u) + ω`. -/
+/-- The energy has norm-bounded sublevels on every constrained sphere: on $`S_W` the shifted
+coercivity bound reads $`c \|u\|^2 \le q(u) + \omega`. -/
 theorem hasBoundedSublevelsOn_energy_unitConstraint :
     HasBoundedSublevelsOn P.energy (P.unitConstraint W) := by
   obtain ⟨c, hc, ω, h⟩ := P.exists_mul_norm_sq_le_energy_add
@@ -247,8 +256,8 @@ theorem hasBoundedSublevelsOn_energy_unitConstraint :
 
 /-! ### Weak topology -/
 
-/-- On a constrained sphere the energy is lower semicontinuous for the weak topology of `V`.
-There it differs by a constant from the nonnegative Hermitian form `q + ω ‖j ·‖²`. -/
+/-- On a constrained sphere the energy is lower semicontinuous for the weak topology of {lean}`V`.
+There it differs by a constant from the nonnegative Hermitian form $`q + \omega \|j \cdot\|^2`. -/
 theorem lowerSemicontinuousOn_energy_comp_toWeakSpace_symm_unitConstraint :
     LowerSemicontinuousOn (fun w : WeakSpace 𝕜 V ↦ P.energy ((toWeakSpace 𝕜 V).symm w))
       (toWeakSpace 𝕜 V '' P.unitConstraint W) := by
@@ -270,22 +279,23 @@ theorem lowerSemicontinuousOn_energy_comp_toWeakSpace_symm_unitConstraint :
   exact fun w hw ↦
     LowerSemicontinuousWithinAt.congr_of_eventuallyEq (hlsc' w hw) hw heq.eventuallyEq_nhdsWithin
 
-/-- When `W` is closed, the constrained sphere `S_W` is sequentially closed in the weak topology
-of `V`: a weakly convergent sequence has norm-convergent images under the compact map `j`. -/
+/-- When {lean}`W` is closed, the constrained sphere $`S_W` is sequentially closed in the weak
+topology of {lean}`V`: a weakly convergent sequence has norm-convergent images under the compact map
+$`j`. -/
 theorem isSeqClosed_toWeakSpace_unitConstraint (hW : IsClosed (W : Set H)) :
     IsSeqClosed (toWeakSpace 𝕜 V '' P.unitConstraint W) := by
   rw [unitConstraint_eq_preimage]
   exact P.isCompactOperator.isSeqClosed_toWeakSpace_preimage (hW.inter isClosed_sphere)
 
-/-- If `V` is infinite dimensional, the unconstrained sphere `S_H` is not weakly closed: `0` lies in
-its weak closure. So constrained minima are found along sequences or inside bounded sets. -/
+/-- If {lean}`V` is infinite dimensional, the unconstrained sphere $`S_H` is not weakly closed: $`0`
+lies in its weak closure. So constrained minima are found along sequences or inside bounded sets. -/
 theorem not_isClosed_toWeakSpace_unitConstraint_top (hV : ¬ FiniteDimensional 𝕜 V) :
     ¬ IsClosed (toWeakSpace 𝕜 V '' P.unitConstraint ⊤) := by
   rw [unitConstraint_top]
   exact not_isClosed_toWeakSpace_setOf_norm_eq hV P.injective one_pos
 
-/-- When `V` is complete and `W` is closed, the part of the constrained sphere `S_W` in any closed
-ball of `V` is weakly compact, although `S_W` itself need not be weakly closed. -/
+/-- When {lean}`V` is complete and {lean}`W` is closed, the part of the constrained sphere $`S_W` in
+any closed ball of {lean}`V` is weakly compact, although $`S_W` itself need not be weakly closed. -/
 theorem isCompact_toWeakSpace_unitConstraint_inter_closedBall [CompleteSpace V]
     (hW : IsClosed (W : Set H)) (x : V) (r : ℝ) :
     IsCompact (toWeakSpace 𝕜 V '' (P.unitConstraint W ∩ closedBall x r)) := by
@@ -296,8 +306,8 @@ theorem isCompact_toWeakSpace_unitConstraint_inter_closedBall [CompleteSpace V]
   rw [unitConstraint_eq_preimage, inter_comm]
   exact hball.of_isClosed_subset hclosed (image_mono inter_subset_left)
 
-/-- When `V` is reflexive and `W` is closed, every sublevel of the energy on the constrained sphere
-`S_W` is weakly compact. -/
+/-- When {lean}`V` is reflexive and {lean}`W` is closed, every sublevel of the energy on the
+constrained sphere $`S_W` is weakly compact. -/
 theorem isCompact_toWeakSpace_sublevel_unitConstraint_of_surjective
     (hV : Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 V))
     (hW : IsClosed (W : Set H)) (b : ℝ) :
@@ -308,8 +318,8 @@ theorem isCompact_toWeakSpace_sublevel_unitConstraint_of_surjective
       W).seqLowerSemicontinuousOn b
     ((P.hasBoundedSublevelsOn_energy_unitConstraint W).isBounded_sublevel b)
 
-/-- When `V` is complete and `W` is closed, every sublevel of the energy on the constrained sphere
-`S_W` is weakly compact. -/
+/-- When {lean}`V` is complete and {lean}`W` is closed, every sublevel of the energy on the
+constrained sphere $`S_W` is weakly compact. -/
 theorem isCompact_toWeakSpace_sublevel_unitConstraint [CompleteSpace V]
     (hW : IsClosed (W : Set H)) (b : ℝ) :
     IsCompact (toWeakSpace 𝕜 V '' {u ∈ P.unitConstraint W | P.energy u ≤ b}) :=
@@ -318,8 +328,9 @@ theorem isCompact_toWeakSpace_sublevel_unitConstraint [CompleteSpace V]
 
 /-! ### Existence of constrained minima -/
 
-/-- **Constrained Rayleigh minima** (reflexive form). If `V` is reflexive and the constrained
-sphere `S_W` of a closed submodule `W` is nonempty, the energy attains its minimum on `S_W`. -/
+/-- *Constrained Rayleigh minima* (reflexive form). If {lean}`V` is reflexive and the constrained
+sphere $`S_W` of a closed submodule {lean}`W` is nonempty, the energy attains its minimum on $`S_W`.
+-/
 theorem exists_isMinOn_energy_unitConstraint_of_surjective
     (hV : Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 V))
     (hW : IsClosed (W : Set H)) (hne : (P.unitConstraint W).Nonempty) :
@@ -330,16 +341,16 @@ theorem exists_isMinOn_energy_unitConstraint_of_surjective
       W).seqLowerSemicontinuousOn
     (P.hasBoundedSublevelsOn_energy_unitConstraint W)
 
-/-- **Constrained Rayleigh minima.** If `V` is complete and the constrained sphere `S_W` of a
-closed submodule `W` is nonempty, the energy attains its minimum on `S_W`. -/
+/-- *Constrained Rayleigh minima.* If {lean}`V` is complete and the constrained sphere $`S_W` of a
+closed submodule {lean}`W` is nonempty, the energy attains its minimum on $`S_W`. -/
 theorem exists_isMinOn_energy_unitConstraint [CompleteSpace V] (hW : IsClosed (W : Set H))
     (hne : (P.unitConstraint W).Nonempty) :
     ∃ u ∈ P.unitConstraint W, IsMinOn P.energy (P.unitConstraint W) u :=
   P.exists_isMinOn_energy_unitConstraint_of_surjective W
     surjective_inclusionInDoubleDual_of_innerProductSpace hW hne
 
-/-- If `V` is complete and `W` is closed, the set of minimizers of the energy on the constrained
-sphere `S_W` is weakly compact. -/
+/-- If {lean}`V` is complete and {lean}`W` is closed, the set of minimizers of the energy on the
+constrained sphere $`S_W` is weakly compact. -/
 theorem isCompact_toWeakSpace_minimizers_unitConstraint [CompleteSpace V]
     (hW : IsClosed (W : Set H)) :
     IsCompact (toWeakSpace 𝕜 V ''
@@ -353,9 +364,10 @@ theorem isCompact_toWeakSpace_minimizers_unitConstraint [CompleteSpace V]
 
 variable {P W}
 
-/-- **Rayleigh-quotient form of a constrained minimum.** A minimizer `u₀` of the energy on the
-constrained sphere `S_W` satisfies `q(u₀) ‖j u‖² ≤ q(u)` for every `u` with `j u ∈ W`: the
-minimum bounds the Rayleigh quotient `q(u) / ‖j u‖²` below on the `u ≠ 0` with `j u ∈ W`. -/
+/-- *Rayleigh-quotient form of a constrained minimum.* A minimizer {lean}`u₀` of the energy on the
+constrained sphere $`S_W` satisfies $`q(u_0) \|j u\|^2 \le q(u)` for every {lean}`u` with
+$`j u \in W`: the minimum bounds the Rayleigh quotient $`q(u) / \|j u\|^2` below on the $`u \ne 0`
+with $`j u \in W`. -/
 theorem mul_norm_sq_le_energy_of_isMinOn {u₀ : V}
     (hmin : IsMinOn P.energy (P.unitConstraint W) u₀) (hu : P.inclusion u ∈ W) :
     P.energy u₀ * ‖P.inclusion u‖ ^ 2 ≤ P.energy u := by
@@ -368,18 +380,19 @@ theorem mul_norm_sq_le_energy_of_isMinOn {u₀ : V}
       ≤ ((‖P.inclusion u‖ ^ 2)⁻¹ * P.energy u) * ‖P.inclusion u‖ ^ 2 := by gcongr
     _ = P.energy u := by field_simp
 
-/-- The energy at `u₀` is a lower bound for the energy on the constrained sphere `S_W` exactly
-when `q(u₀) ‖j u‖² ≤ q(u)` for every `u` with `j u ∈ W`. For `u₀ ∈ S_W` this says that `q(u₀)` is
-the least value of the Rayleigh quotient `q(u) / ‖j u‖²` over the `u ≠ 0` with `j u ∈ W`. -/
+/-- The energy at {lean}`u₀` is a lower bound for the energy on the constrained sphere $`S_W`
+exactly when $`q(u_0) \|j u\|^2 \le q(u)` for every $`u` with $`j u \in W`. For $`u_0 \in S_W` this
+says that $`q(u_0)` is the least value of the Rayleigh quotient $`q(u) / \|j u\|^2` over the
+$`u \ne 0` with $`j u \in W`. -/
 theorem isMinOn_energy_unitConstraint_iff {u₀ : V} :
     IsMinOn P.energy (P.unitConstraint W) u₀ ↔
       ∀ u, P.inclusion u ∈ W → P.energy u₀ * ‖P.inclusion u‖ ^ 2 ≤ P.energy u := by
   refine ⟨fun hmin _ hu ↦ mul_norm_sq_le_energy_of_isMinOn hmin hu, fun h u hu ↦ ?_⟩
   simpa [hu.2] using h u hu.1
 
-/-- **The Rayleigh principle on a constrained sphere.** For a minimizer `u₀` of the energy on the
-constrained sphere `S_W`, `q(u₀)` is the least value of the Rayleigh quotient `q(u) / ‖j u‖²` over
-the `u` with `j u ∈ W` and `j u ≠ 0`. -/
+/-- *The Rayleigh principle on a constrained sphere.* For a minimizer {lean}`u₀` of the energy on
+the constrained sphere $`S_W`, $`q(u_0)` is the least value of the Rayleigh quotient
+$`q(u) / \|j u\|^2` over the $`u` with $`j u \in W` and $`j u \ne 0`. -/
 theorem isLeast_rayleigh_of_isMinOn {u₀ : V} (hu₀ : u₀ ∈ P.unitConstraint W)
     (hmin : IsMinOn P.energy (P.unitConstraint W) u₀) :
     IsLeast {r | ∃ u, P.inclusion u ∈ W ∧ P.inclusion u ≠ 0 ∧
@@ -389,8 +402,9 @@ theorem isLeast_rayleigh_of_isMinOn {u₀ : V} (hu₀ : u₀ ∈ P.unitConstrain
   rintro _ ⟨u, hu, hu0, rfl⟩
   exact (le_div_iff₀ (by positivity)).2 (mul_norm_sq_le_energy_of_isMinOn hmin hu)
 
-/-- **The Euler–Lagrange equation of a constrained minimum.** A minimizer `u₀` of the energy on the
-constrained sphere `S_W` satisfies `a(u₀, v) = q(u₀) ⟪j u₀, j v⟫` for every `v` with `j v ∈ W`. -/
+/-- *The Euler–Lagrange equation of a constrained minimum.* A minimizer {lean}`u₀` of the energy on
+the constrained sphere $`S_W` satisfies $`a(u_0, v) = q(u_0) \langle j u_0, j v \rangle` for every
+{lean}`v` with $`j v \in W`. -/
 theorem form_apply_eq_mul_inner_of_isMinOn {u₀ v : V} (hu₀ : u₀ ∈ P.unitConstraint W)
     (hmin : IsMinOn P.energy (P.unitConstraint W) u₀) (hv : P.inclusion v ∈ W) :
     P.form u₀ v = (P.energy u₀ : 𝕜) * inner 𝕜 (P.inclusion u₀) (P.inclusion v) := by

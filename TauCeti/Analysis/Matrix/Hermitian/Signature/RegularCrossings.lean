@@ -9,54 +9,56 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.Crossing
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative index along a path with regular crossings
 
-Let `t ↦ V t` be a continuous path of symmetric bilinear forms on a finite-dimensional real
-normed space, over a compact interval `[a, b]` with nondegenerate endpoints. Suppose every
-*crossing* `t` (a parameter at which `V t` is degenerate) is *regular*: `V` is differentiable at
-`t` and its crossing form `ContinuousLinearMap.crossingForm (V t) (V' t)` is nondegenerate. Then
-the crossings are finite in number, and the negative index drops from `a` to `b` by the sum of
-the signatures of the crossing forms:
-`sigNeg (V a) - sigNeg (V b) = ∑ᶠ t ∈ (a, b), (sigPos Γₜ - sigNeg Γₜ)`.
+Let $`t \mapsto V t` be a continuous path of symmetric bilinear forms on a finite-dimensional real
+normed space, over a compact interval $`[a, b]` with nondegenerate endpoints. Suppose every
+_crossing_ $`t` (a parameter at which $`V(t)` is degenerate) is _regular_: $`V` is differentiable at
+$`t` and its crossing form {name}`ContinuousLinearMap.crossingForm` of $`V(t)` and $`V'(t)` is
+nondegenerate. Then the crossings are finite in number, and the negative index drops from $`a` to
+$`b` by the sum of the signatures of the crossing forms:
+$`\operatorname{sigNeg}(V(a)) - \operatorname{sigNeg}(V(b)) = \sum_{t \in (a, b)} (\operatorname{sigPos}(\Gamma_t) - \operatorname{sigNeg}(\Gamma_t))`.
 
 For a path of symmetric matrices with invertible endpoints, the left side is the spectral flow,
 the net number of eigenvalues that cross zero from negative to positive. This is therefore the
 finite-dimensional case of Robbin and Salamon's formula expressing the spectral flow as the sum of
 the signatures of the crossing forms, in which a positive definite crossing form counts
 positively. The local jump at one regular crossing is
-`ContinuousLinearMap.eventually_sigNeg_sub_sigNeg_eq_sigPos_sub_sigNeg_crossingForm`; between
+{name}`ContinuousLinearMap.eventually_sigNeg_sub_sigNeg_eq_sigPos_sub_sigNeg_crossingForm`; between
 crossings the negative index is constant, because it is locally constant at nondegenerate forms
-(`ContinuousLinearMap.sigNeg_toBilinForm_eq_of_isPreconnected`), and nondegenerate forms are
-open (`ContinuousLinearMap.isOpen_setOf_nondegenerate_toBilinForm`).
+({name}`ContinuousLinearMap.sigNeg_toBilinForm_eq_of_isPreconnected`), and nondegenerate forms are
+open ({name}`ContinuousLinearMap.isOpen_setOf_nondegenerate_toBilinForm`).
 
-The endpoints may also be regular crossings. Then the signature of `V t`, the difference of its
-positive and negative indices, changes from `a` to `b` by the signatures of the crossing forms,
-those at the endpoints counting once and those inside `(a, b)` twice: just after `a` the signature
-is that of `V a` plus the signature of the crossing form at `a`
-(`ContinuousLinearMap.eventually_sigPos_sub_sigNeg_eq_add_crossingForm`), just before `b` it is
-that of `V b` minus the signature of the crossing form at `b`, and in between the formula with
-nondegenerate endpoints applies. Half of this change is Robbin and Salamon's spectral flow of a
-path with possibly degenerate endpoints, in which an endpoint crossing contributes half its
-signature.
+The endpoints may also be regular crossings. Then the signature of $`V(t)`, the difference of its
+positive and negative indices, changes from $`a` to $`b` by the signatures of the crossing forms,
+those at the endpoints counting once and those inside $`(a, b)` twice: just after $`a` the signature
+is that of $`V(a)` plus the signature of the crossing form at $`a`
+({name}`ContinuousLinearMap.eventually_sigPos_sub_sigNeg_eq_add_crossingForm`), just before $`b` it
+is that of $`V(b)` minus the signature of the crossing form at $`b`, and in between the formula with
+nondegenerate endpoints applies. Half of this change is Robbin and Salamon's spectral flow of a path
+with possibly degenerate endpoints, in which an endpoint crossing contributes half its signature.
 
 ## Main results
 
-* `ContinuousLinearMap.finite_setOf_not_nondegenerate_toBilinForm`: a path with nondegenerate
-  endpoints and only regular crossings has finitely many crossings.
-* `ContinuousLinearMap.sigNeg_sub_sigNeg_eq_finsum_sigPos_sub_sigNeg_crossingForm`: the negative
-  index drops by the sum of the signatures of the crossing forms.
-* `ContinuousLinearMap.sigPos_sub_sigNeg_sub_sigPos_sub_sigNeg_eq_crossingForm_add_two_mul_finsum`:
+* {forward}`ContinuousLinearMap.finite_setOf_not_nondegenerate_toBilinForm`: a path with
+  nondegenerate endpoints and only regular crossings has finitely many crossings.
+* {forward}`ContinuousLinearMap.sigNeg_sub_sigNeg_eq_finsum_sigPos_sub_sigNeg_crossingForm`: the
+  negative index drops by the sum of the signatures of the crossing forms.
+* {forward}`ContinuousLinearMap.sigPos_sub_sigNeg_sub_sigPos_sub_sigNeg_eq_crossingForm_add_two_mul_finsum`:
   with crossings allowed at the endpoints, the signature changes by the signatures of the endpoint
   crossing forms plus twice those of the interior ones.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Section 2 (crossing forms and regular crossings).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Section 4 (the spectral flow as a sum of crossing signatures).
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Section 4 (the spectral flow as a sum of crossing signatures).
 -/
 
 public section
@@ -70,9 +72,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {V V' : ℝ → E →L[ℝ] E →L[ℝ] ℝ} {a b : ℝ}
 
-/-- **Regular crossings are finite in number.** Let `V` be continuous on `[a, b]`, symmetric
-there, and nondegenerate at both endpoints. If at every crossing `t ∈ (a, b)` the path `V` is
-differentiable with nondegenerate crossing form, then the crossings in `[a, b]` form a finite
+/-- *Regular crossings are finite in number.* Let {lean}`V` be continuous on $`[a, b]`, symmetric
+there, and nondegenerate at both endpoints. If at every crossing $`t \in (a, b)` the path {lean}`V`
+is differentiable with nondegenerate crossing form, then the crossings in $`[a, b]` form a finite
 set. -/
 theorem finite_setOf_not_nondegenerate_toBilinForm (hc : ContinuousOn V (Icc a b))
     (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm) (ha : (V a).toBilinForm.Nondegenerate)
@@ -100,8 +102,8 @@ theorem finite_setOf_not_nondegenerate_toBilinForm (hc : ContinuousOn V (Icc a b
     exact htD.2 ht
 
 omit [FiniteDimensional ℝ E] in
-/-- The negative index of `V` is constant from a nondegenerate `s ∈ [a, b]` to `u ≤ b` when no
-crossing lies in `(s, u]`. -/
+/-- The negative index of {lean}`V` is constant from a nondegenerate $`s \in [a, b]` to $`u \le b`
+when no crossing lies in $`(s, u]`. -/
 private theorem sigNeg_toBilinForm_eq_of_forall_lt (hc : ContinuousOn V (Icc a b))
     (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm) {S : Finset ℝ}
     (hS : ∀ t, t ∈ S ↔ t ∈ Icc a b ∧ ¬(V t).toBilinForm.Nondegenerate)
@@ -116,9 +118,9 @@ private theorem sigNeg_toBilinForm_eq_of_forall_lt (hc : ContinuousOn V (Icc a b
   have hst : s < t := lt_of_le_of_ne ht.1 fun h ↦ hnt (h ▸ hns)
   exact (hno t htS hst).not_ge ht.2
 
-/-- Let `S` be the finite set of crossings in `[a, b]`. For every nondegenerate `s ∈ [a, b]`, the
-negative index drops from `s` to `b` by the sum of the signatures of the crossing forms at the
-crossings after `s`. -/
+/-- Let {lean}`S` be the finite set of crossings in $`[a, b]`. For every nondegenerate
+$`s \in [a, b]`, the negative index drops from {lean}`s` to {lean}`b` by the sum of the signatures
+of the crossing forms at the crossings after {lean}`s`. -/
 private theorem sigNeg_sub_sigNeg_eq_sum (hc : ContinuousOn V (Icc a b))
     (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm) (hb : (V b).toBilinForm.Nondegenerate)
     (hV : ∀ t ∈ Ioo a b, ¬(V t).toBilinForm.Nondegenerate → HasDerivAt V (V' t) t)
@@ -178,13 +180,13 @@ private theorem sigNeg_sub_sigNeg_eq_sum (hc : ContinuousOn V (Icc a b))
     rw [hsplit, Finset.sum_insert hcnot, ← hjump, ← ih _ hcard ht₂I hnt₂ rfl, h₁]
     ring
 
-/-- **The regular-crossing formula for the negative index.** Let `V` be a path of symmetric
-continuous bilinear forms on a finite-dimensional real space, continuous on `[a, b]` and
-nondegenerate at both endpoints. Suppose that at every crossing `t ∈ (a, b)`, where `V t` is
-degenerate, `V` has derivative `V' t` and the crossing form of `V t` and `V' t` is nondegenerate.
-Then the negative index of `V a` exceeds that of `V b` by the sum, over the (finitely many)
-crossings, of the signatures of the crossing forms. Parameters where `V t` is nondegenerate
-contribute zero to the sum. -/
+/-- *The regular-crossing formula for the negative index.* Let {lean}`V` be a path of symmetric
+continuous bilinear forms on a finite-dimensional real space, continuous on $`[a, b]` and
+nondegenerate at both endpoints. Suppose that at every crossing $`t \in (a, b)`, where $`V(t)` is
+degenerate, {lean}`V` has derivative $`V'(t)` and the crossing form of $`V(t)` and $`V'(t)` is
+nondegenerate. Then the negative index of {lean}`V a` exceeds that of {lean}`V b` by the sum, over
+the (finitely many) crossings, of the signatures of the crossing forms. Parameters where $`V(t)` is
+nondegenerate contribute zero to the sum. -/
 theorem sigNeg_sub_sigNeg_eq_finsum_sigPos_sub_sigNeg_crossingForm (hab : a ≤ b)
     (hc : ContinuousOn V (Icc a b)) (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm)
     (ha : (V a).toBilinForm.Nondegenerate) (hb : (V b).toBilinForm.Nondegenerate)
@@ -229,8 +231,8 @@ private theorem sigPos_sub_sigNeg_eq_of_sigNeg_eq {B C : E →L[ℝ] E →L[ℝ]
     ((LinearMap.BilinForm.nondegenerate_toQuadraticMap_iff hCs).2 hC)
   omega
 
-/-- Near a nondegenerate point `t₀` of a path continuous and symmetric on `s`, the path is
-nondegenerate, within `s`, and keeps the signature of `V t₀`. -/
+/-- Near a nondegenerate point {lean}`t₀` of a path continuous and symmetric on {lean}`s`, the path
+is nondegenerate, within {lean}`s`, and keeps the signature of {lean}`V t₀`. -/
 private theorem eventually_nhdsWithin_sigPos_sub_sigNeg_eq {s : Set ℝ} (hc : ContinuousOn V s)
     (hsymm : ∀ t ∈ s, (V t).toBilinForm.IsSymm) (ht₀ : t₀ ∈ s)
     (hnd : (V t₀).toBilinForm.Nondegenerate) :
@@ -249,8 +251,9 @@ private theorem eventually_nhdsWithin_sigPos_sub_sigNeg_eq {s : Set ℝ} (hc : C
   filter_upwards [hnd', hneg, self_mem_nhdsWithin] with t ht hnt hts
   exact ⟨sigPos_sub_sigNeg_eq_of_sigNeg_eq (hsymm t hts) ht (hsymm t₀ ht₀) hnd hnt, ht⟩
 
-/-- Just after the left endpoint of `[a, b]`, a path with a regular crossing or no crossing at `a`
-is nondegenerate, and its signature is that of `V a` plus the signature of the crossing form. -/
+/-- Just after the left endpoint of $`[a, b]`, a path with a regular crossing or no crossing at
+{lean}`a` is nondegenerate, and its signature is that of {lean}`V a` plus the signature of the
+crossing form. -/
 private theorem eventually_nhdsGT_sigPos_sub_sigNeg_eq_left (hab : a < b)
     (hc : ContinuousOn V (Icc a b)) (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm)
     (hV : ¬(V a).toBilinForm.Nondegenerate → HasDerivWithinAt V (V' a) (Icc a b) a)
@@ -271,9 +274,9 @@ private theorem eventually_nhdsGT_sigPos_sub_sigNeg_eq_left (hab : a < b)
       (eventually_nhdsGT_nondegenerate_of_crossingForm_nondegenerate
         (eventually_of_mem (Icc_mem_nhdsGT hab) hsymm) (hsymm a ha) hd (hreg hnd))
 
-/-- Just before the right endpoint of `[a, b]`, a path with a regular crossing or no crossing at
-`b` is nondegenerate, and its signature is that of `V b` minus the signature of the crossing
-form. -/
+/-- Just before the right endpoint of $`[a, b]`, a path with a regular crossing or no crossing at
+{lean}`b` is nondegenerate, and its signature is that of {lean}`V b` minus the signature of the
+crossing form. -/
 private theorem eventually_nhdsLT_sigPos_sub_sigNeg_eq_right (hab : a < b)
     (hc : ContinuousOn V (Icc a b)) (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm)
     (hV : ¬(V b).toBilinForm.Nondegenerate → HasDerivWithinAt V (V' b) (Icc a b) b)
@@ -294,14 +297,15 @@ private theorem eventually_nhdsLT_sigPos_sub_sigNeg_eq_right (hab : a < b)
       (eventually_nhdsLT_nondegenerate_of_crossingForm_nondegenerate
         (eventually_of_mem (Icc_mem_nhdsLT hab) hsymm) (hsymm b hb) hd (hreg hnd))
 
-/-- **The regular-crossing formula for the signature, with endpoint crossings.** Let `V` be a path
-of symmetric continuous bilinear forms on a finite-dimensional real space, continuous on `[a, b]`
-with `a < b`. Suppose that at every crossing `t ∈ [a, b]`, where `V t` is degenerate, `V` has
-derivative `V' t` within `[a, b]` and the crossing form of `V t` and `V' t` is nondegenerate. Then
-the signature of `V` changes from `a` to `b` by the signatures of the crossing forms, the
-crossings inside `(a, b)` counting twice and those at the endpoints once. In the normalization of
-Robbin and Salamon, where the spectral flow is half the change of the signature, an endpoint
-crossing contributes half its signature. Parameters where `V t` is nondegenerate contribute zero. -/
+/-- *The regular-crossing formula for the signature, with endpoint crossings.* Let {lean}`V` be a
+path of symmetric continuous bilinear forms on a finite-dimensional real space, continuous on
+$`[a, b]` with $`a < b`. Suppose that at every crossing $`t \in [a, b]`, where $`V(t)` is
+degenerate, {lean}`V` has derivative $`V'(t)` within $`[a, b]` and the crossing form of $`V(t)` and
+$`V'(t)` is nondegenerate. Then the signature of {lean}`V` changes from {lean}`a` to {lean}`b` by
+the signatures of the crossing forms, the crossings inside $`(a, b)` counting twice and those at the
+endpoints once. In the normalization of Robbin and Salamon, where the spectral flow is half the
+change of the signature, an endpoint crossing contributes half its signature. Parameters where
+$`V(t)` is nondegenerate contribute zero. -/
 theorem sigPos_sub_sigNeg_sub_sigPos_sub_sigNeg_eq_crossingForm_add_two_mul_finsum (hab : a < b)
     (hc : ContinuousOn V (Icc a b)) (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm)
     (hV : ∀ t ∈ Icc a b, ¬(V t).toBilinForm.Nondegenerate →

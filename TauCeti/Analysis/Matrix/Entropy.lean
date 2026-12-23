@@ -17,93 +17,116 @@ import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.InformationTheory.KullbackLeibler.KLFun
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy and relative entropy of finite matrices
 
 This file develops the entropy calculus of finite quantum systems. A state of such a system is a
-*density matrix*: a positive semidefinite matrix of trace one. The matrices have entries in any
-`RCLike` field, the physical case being `ℂ`.
+_density matrix_: a positive semidefinite matrix of trace one. The matrices have entries in any
+{name}`RCLike` field, the physical case being $`\mathbb{C}`.
 
-* The *von Neumann entropy* of `ρ` is `S(ρ) = -Tr (ρ log ρ) = ∑ᵢ -λᵢ log λᵢ`, the trace of the
-  functional calculus of `Real.negMulLog`; the convention `0 log 0 = 0` is built in.
-  `Matrix.vonNeumannEntropy`.
-* The *relative entropy* (Umegaki) of `ρ` with respect to `σ` is
-  `D(ρ ‖ σ) = Tr (ρ (log ρ - log σ))` when the kernel of `σ` is contained in the kernel of `ρ`,
-  and `⊤` otherwise. It takes values in `EReal`, since for references `σ` which are not
-  normalized it may be negative. `Matrix.relativeEntropy`.
+* The _von Neumann entropy_ of $`\rho` is
+  $`S(\rho) = -\operatorname{Tr} (\rho \log \rho) = \sum_i -\lambda_i \log \lambda_i`, the trace of
+  the functional calculus of {name}`Real.negMulLog`; the convention $`0 \log 0 = 0` is built in.
+  {forward}`Matrix.vonNeumannEntropy`.
+* The _relative entropy_ (Umegaki) of $`\rho` with respect to $`\sigma` is
+  $`D(\rho \| \sigma) = \operatorname{Tr} (\rho (\log \rho - \log \sigma))` when the kernel of
+  $`\sigma` is contained in the kernel of $`\rho`, and {lean}`(⊤ : EReal)` otherwise. It takes
+  values in {name}`EReal`, since for references $`\sigma` which are not normalized it may be
+  negative. {forward}`Matrix.relativeEntropy`.
 
-The basic inequality is **Klein's inequality** `Tr ρ - Tr σ ≤ D(ρ ‖ σ)` for positive
-semidefinite `ρ` and `σ`, which gives the positivity of relative entropy between density matrices.
-The trace formula `Matrix.IsHermitian.trace_cfc_mul_cfc` reduces it to the scalar inequality
-`a - b ≤ a log a - a log b` between the eigenvalues `a` of `ρ` and `b` of `σ`, weighted by the
-doubly stochastic overlaps `‖⟪uᵢ, vⱼ⟫‖²` of their chosen eigenbasis vectors. The support condition
-forces zero overlap for pairs with `b = 0 < a`, where the scalar inequality is not guaranteed.
-Equality holds only for `ρ = σ`: every nonnegative weighted gap summand must vanish, so nonzero
-overlaps between the chosen eigenbasis vectors force equal eigenvalues, and two Hermitian matrices
-with this property are equal.
+The basic inequality is *Klein's inequality*
+$`\operatorname{Tr} \rho - \operatorname{Tr} \sigma \le D(\rho \| \sigma)` for positive semidefinite
+$`\rho` and $`\sigma`, which gives the positivity of relative entropy between density matrices. The
+trace formula {name}`Matrix.IsHermitian.trace_cfc_mul_cfc` reduces it to the scalar inequality
+$`a - b \le a \log a - a \log b` between the eigenvalues $`a` of $`\rho` and $`b` of $`\sigma`,
+weighted by the doubly stochastic overlaps $`\|\langle u_i, v_j \rangle\|^2` of their chosen
+eigenbasis vectors. The support condition forces zero overlap for pairs with $`b = 0 < a`, where the
+scalar inequality is not guaranteed. Equality holds only for $`\rho = \sigma`: every nonnegative
+weighted gap summand must vanish, so nonzero overlaps between the chosen eigenbasis vectors force
+equal eigenvalues, and two Hermitian matrices with this property are equal.
 
-Klein's inequality against a product state gives the **subadditivity** of the von Neumann entropy:
-for a density matrix `ρ` of a bipartite system, indexed by `m × n`, with reduced density matrices
-`ρ_A = Tr₂ ρ` and `ρ_B = Tr₁ ρ`, `S(ρ) ≤ S(ρ_A) + S(ρ_B)`. Since
-`log (σ_A ⊗ₖ σ_B) = log σ_A ⊗ₖ 1 + 1 ⊗ₖ log σ_B` for positive definite `σ_A` and `σ_B`, the partial
-traces turn `Tr (ρ log (σ_A ⊗ₖ σ_B))` into `Tr (ρ_A log σ_A) + Tr (ρ_B log σ_B)`. The reduced
-density matrices may be singular, so we compare `ρ` with `σ_A ⊗ₖ σ_B`, where `σ_A` and `σ_B`
-replace the zero eigenvalues of `ρ_A` and `ρ_B` by `t > 0`. This leaves `Tr (ρ_A log σ_A) = -S(ρ_A)`
-unchanged, and the error in the traces vanishes as `t → 0`.
+Klein's inequality against a product state gives the *subadditivity* of the von Neumann entropy: for
+a density matrix $`\rho` of a bipartite system, indexed by $`m \times n`, with reduced density
+matrices $`\rho_A = \operatorname{Tr}_2 \rho` and $`\rho_B = \operatorname{Tr}_1 \rho`,
+$`S(\rho) \le S(\rho_A) + S(\rho_B)`. Since
+$`\log (\sigma_A \otimes_k \sigma_B) = \log \sigma_A \otimes_k 1 + 1 \otimes_k \log \sigma_B` for
+positive definite $`\sigma_A` and $`\sigma_B`, the partial traces turn
+$`\operatorname{Tr} (\rho \log (\sigma_A \otimes_k \sigma_B))` into
+$`\operatorname{Tr} (\rho_A \log \sigma_A) + \operatorname{Tr} (\rho_B \log \sigma_B)`. The reduced
+density matrices may be singular, so we compare $`\rho` with $`\sigma_A \otimes_k \sigma_B`, where
+$`\sigma_A` and $`\sigma_B` replace the zero eigenvalues of $`\rho_A` and $`\rho_B` by $`t > 0`.
+This leaves $`\operatorname{Tr} (\rho_A \log \sigma_A) = -S(\rho_A)` unchanged, and the error in the
+traces vanishes as $`t \to 0`.
 
-If `0 ≤ A ≤ B`, that is `A` and `B - A` are positive semidefinite, then
-`Tr (A log A) ≤ Tr (A log B)`, or equivalently `D(A ‖ B) ≤ 0`; this trace inequality is a
-consequence of the operator monotonicity of the logarithm. It bounds the entropy of a sum:
-`S(A + B) ≤ S(A) + S(B)` for positive semidefinite `A` and `B`, and hence the upper mixture bound
-`S(∑ᵢ pᵢ ρᵢ) ≤ ∑ᵢ pᵢ S(ρᵢ) - ∑ᵢ pᵢ log pᵢ` for density matrices `ρᵢ` and a probability vector `p`.
-The matching lower bound is the **concavity** of the entropy: `∑ᵢ pᵢ S(ρᵢ) ≤ S(∑ᵢ pᵢ ρᵢ)`.
-Together these mixture bounds control the entropy of a mixture by the entropies of its components
-up to the Shannon entropy of the weights, as needed for the affinity of the mean entropy of quantum
-spin systems.
+If $`0 \le A \le B`, that is $`A` and $`B - A` are positive semidefinite, then
+$`\operatorname{Tr} (A \log A) \le \operatorname{Tr} (A \log B)`, or equivalently
+$`D(A \| B) \le 0`; this trace inequality is a consequence of the operator monotonicity of the
+logarithm. It bounds the entropy of a sum: $`S(A + B) \le S(A) + S(B)` for positive semidefinite
+$`A` and $`B`, and hence the upper mixture bound
+$`S(\sum_i p_i \rho_i) \le \sum_i p_i S(\rho_i) - \sum_i p_i \log p_i` for density matrices
+$`\rho_i` and a probability vector $`p`. The matching lower bound is the *concavity* of the entropy:
+$`\sum_i p_i S(\rho_i) \le S(\sum_i p_i \rho_i)`. Together these mixture bounds control the entropy
+of a mixture by the entropies of its components up to the Shannon entropy of the weights, as needed
+for the affinity of the mean entropy of quantum spin systems.
 
 ## Main results
 
-* `Matrix.continuousOn_vonNeumannEntropy` — the entropy is continuous on the Hermitian matrices;
-* `Matrix.PosSemidef.tendsto_vonNeumannEntropy_add_smul_one` — the entropy is continuous along
-  the regularization `ρ + t • 1`, `t → 0⁺`, after any continuous positivity-preserving map;
-* `Matrix.relativeEntropy_blockDiagonal` and `Matrix.IsHermitian.relativeEntropy_smul_smul` —
-  the relative entropy is additive over the blocks of block-diagonal matrices, and
-  `D(c • ρ ‖ c • σ) = c D(ρ ‖ σ)` for `c > 0`, when the references are positive definite;
-* `Matrix.PosSemidef.re_trace_sub_trace_le_relativeEntropy` — Klein's inequality: for positive
-  semidefinite `ρ` and `σ`, `Tr ρ - Tr σ ≤ D(ρ ‖ σ)`;
-* `Matrix.IsHermitian.re_trace_mul_cfc_log_sub_sub_re_trace_sub_eq_sum` — for Hermitian `ρ` and `σ`,
-  the real trace identity for `Re Tr (ρ (log ρ - log σ)) - (Re Tr ρ - Re Tr σ)` as a double sum
-  over pairs of eigenvalues, with weights `‖⟪uᵢ, vⱼ⟫‖²`. Under the support condition this is
-  the relative-entropy gap `D(ρ ‖ σ) - (Re Tr ρ - Re Tr σ)`;
-* `Matrix.PosSemidef.relativeEntropy_eq_re_trace_sub_trace_iff` — for positive semidefinite
-  `ρ` and `σ`, the equality case of Klein's inequality: `D(ρ ‖ σ) = Tr ρ - Tr σ` only for `ρ = σ`;
-* `Matrix.PosSemidef.relativeEntropy_eq_zero_iff` — for positive semidefinite `ρ` and `σ` of
-  equal trace, `D(ρ ‖ σ) = 0` only for `ρ = σ`;
-* `Matrix.PosSemidef.relativeEntropy_nonneg` — positivity of the relative entropy of two positive
-  semidefinite matrices of equal trace, in particular of two density matrices;
-* `Matrix.PosSemidef.vonNeumannEntropy_nonneg` and
-  `Matrix.PosSemidef.vonNeumannEntropy_le_log_card` — `0 ≤ S(ρ) ≤ log (card n)` for a density
-  matrix `ρ`;
-* `Matrix.PosSemidef.vonNeumannEntropy_le_partialTraceRight_add_partialTraceLeft` —
-  subadditivity, `S(ρ) ≤ S(Tr₂ ρ) + S(Tr₁ ρ)` for a density matrix `ρ` of a bipartite system;
-* `Matrix.IsHermitian.relativeEntropy_one_kronecker_partialTraceLeft` —
-  `D(ρ ‖ 1 ⊗ₖ Tr₁ ρ) = -S(ρ) + S(Tr₁ ρ)` when `Tr₁ ρ` is positive definite;
-* `Matrix.PosSemidef.re_trace_mul_cfc_log_le` and `Matrix.PosSemidef.relativeEntropy_nonpos` —
-  if `0 ≤ A ≤ B`, then `Tr (A log A) ≤ Tr (A log B)` and `D(A ‖ B) ≤ 0`;
-* `Matrix.concaveOn_vonNeumannEntropy` and `Matrix.sum_mul_vonNeumannEntropy_le` — concavity,
-  `∑ᵢ pᵢ S(ρᵢ) ≤ S(∑ᵢ pᵢ ρᵢ)`;
-* `Matrix.vonNeumannEntropy_sum_smul_le` — the upper mixture bound
-  `S(∑ᵢ pᵢ ρᵢ) ≤ ∑ᵢ (pᵢ S(ρᵢ) - pᵢ log pᵢ · Tr ρᵢ)`.
+* {forward}`Matrix.continuousOn_vonNeumannEntropy` — the entropy is continuous on the Hermitian
+  matrices;
+* {forward}`Matrix.PosSemidef.tendsto_vonNeumannEntropy_add_smul_one` — the entropy is continuous
+  along the regularization $`\rho + t \cdot 1`, $`t \to 0^+`, after any continuous
+  positivity-preserving map;
+* {forward}`Matrix.relativeEntropy_blockDiagonal` and
+  {forward}`Matrix.IsHermitian.relativeEntropy_smul_smul` — the relative entropy is additive over
+  the blocks of block-diagonal matrices, and
+  $`D(c \cdot \rho \| c \cdot \sigma) = c D(\rho \| \sigma)` for $`c > 0`, when the references are
+  positive definite;
+* {forward}`Matrix.PosSemidef.re_trace_sub_trace_le_relativeEntropy` — Klein's inequality: for
+  positive semidefinite $`\rho` and $`\sigma`,
+  $`\operatorname{Tr} \rho - \operatorname{Tr} \sigma \le D(\rho \| \sigma)`;
+* {forward}`Matrix.IsHermitian.re_trace_mul_cfc_log_sub_sub_re_trace_sub_eq_sum` — for Hermitian
+  $`\rho` and $`\sigma`, the real trace identity for
+  $`\operatorname{Re} \operatorname{Tr} (\rho (\log \rho - \log \sigma)) - (\operatorname{Re} \operatorname{Tr} \rho - \operatorname{Re} \operatorname{Tr} \sigma)`
+  as a double sum over pairs of eigenvalues, with weights $`\|\langle u_i, v_j \rangle\|^2`. Under
+  the support condition this is the relative-entropy gap
+  $`D(\rho \| \sigma) - (\operatorname{Re} \operatorname{Tr} \rho - \operatorname{Re} \operatorname{Tr} \sigma)`;
+* {forward}`Matrix.PosSemidef.relativeEntropy_eq_re_trace_sub_trace_iff` — for positive semidefinite
+  $`\rho` and $`\sigma`, the equality case of Klein's inequality:
+  $`D(\rho \| \sigma) = \operatorname{Tr} \rho - \operatorname{Tr} \sigma` only for
+  $`\rho = \sigma`;
+* {forward}`Matrix.PosSemidef.relativeEntropy_eq_zero_iff` — for positive semidefinite $`\rho` and
+  $`\sigma` of equal trace, $`D(\rho \| \sigma) = 0` only for $`\rho = \sigma`;
+* {forward}`Matrix.PosSemidef.relativeEntropy_nonneg` — positivity of the relative entropy of two
+  positive semidefinite matrices of equal trace, in particular of two density matrices;
+* {forward}`Matrix.PosSemidef.vonNeumannEntropy_nonneg` and
+  {forward}`Matrix.PosSemidef.vonNeumannEntropy_le_log_card` —
+  $`0 \le S(\rho) \le \log(\operatorname{card} n)` for a density matrix $`\rho`;
+* {forward}`Matrix.PosSemidef.vonNeumannEntropy_le_partialTraceRight_add_partialTraceLeft` —
+  subadditivity, $`S(\rho) \le S(\operatorname{Tr}_2 \rho) + S(\operatorname{Tr}_1 \rho)` for a
+  density matrix $`\rho` of a bipartite system;
+* {forward}`Matrix.IsHermitian.relativeEntropy_one_kronecker_partialTraceLeft` —
+  $`D(\rho \| 1 \otimes_k \operatorname{Tr}_1 \rho) = -S(\rho) + S(\operatorname{Tr}_1 \rho)` when
+  $`\operatorname{Tr}_1 \rho` is positive definite;
+* {forward}`Matrix.PosSemidef.re_trace_mul_cfc_log_le` and
+  {forward}`Matrix.PosSemidef.relativeEntropy_nonpos` — if $`0 \le A \le B`, then
+  $`\operatorname{Tr} (A \log A) \le \operatorname{Tr} (A \log B)` and $`D(A \| B) \le 0`;
+* {forward}`Matrix.concaveOn_vonNeumannEntropy` and {forward}`Matrix.sum_mul_vonNeumannEntropy_le` —
+  concavity, $`\sum_i p_i S(\rho_i) \le S(\sum_i p_i \rho_i)`;
+* {forward}`Matrix.vonNeumannEntropy_sum_smul_le` — the upper mixture bound
+  $`S(\sum_i p_i \rho_i) \le \sum_i (p_i S(\rho_i) - p_i \log p_i \cdot \operatorname{Tr} \rho_i)`.
 
 ## References
 
-* M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, Cambridge
+* M. A. Nielsen, I. L. Chuang, _Quantum Computation and Quantum Information_, Cambridge
   University Press (2000), Section 11.3 (von Neumann entropy, quantum relative entropy, Klein's
   inequality, subadditivity, concavity and the upper mixture bound).
-* E. A. Carlen, *Trace inequalities and quantum entropy: an introductory course*, Contemporary
+* E. A. Carlen, _Trace inequalities and quantum entropy: an introductory course_, Contemporary
   Mathematics 529 (2010), Section 2 (Klein's inequality).
-* O. Bratteli, D. W. Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second
+* O. Bratteli, D. W. Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second
   edition, Springer (1997), Section 6.2 (the entropy of quantum spin systems).
 -/
 
@@ -120,14 +143,14 @@ variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ### Von Neumann entropy -/
 
-/-- The *von Neumann entropy* `S(ρ) = -Tr (ρ log ρ)` of a matrix `ρ`: the real part of the trace
-of the functional calculus of `x ↦ -x log x`, so that `0 log 0 = 0`. It is the entropy of a
-quantum state when `ρ` is a density matrix. The functional calculus of a non-Hermitian matrix is
-zero, so then `S(ρ) = 0`. -/
+/-- The _von Neumann entropy_ $`S(\rho) = -\operatorname{Tr} (\rho \log \rho)` of a matrix
+{lean}`ρ`: the real part of the trace of the functional calculus of $`x \mapsto -x \log x`, so that
+$`0 \log 0 = 0`. It is the entropy of a quantum state when {lean}`ρ` is a density matrix. The
+functional calculus of a non-Hermitian matrix is zero, so then $`S(\rho) = 0`. -/
 def vonNeumannEntropy (ρ : Matrix n n 𝕜) : ℝ :=
   RCLike.re (cfc Real.negMulLog ρ).trace
 
-/-- The defining equation of the von Neumann entropy, valid for every matrix `ρ`. -/
+/-- The defining equation of the von Neumann entropy, valid for every matrix {lean}`ρ`. -/
 theorem vonNeumannEntropy_def (ρ : Matrix n n 𝕜) :
     ρ.vonNeumannEntropy = RCLike.re (cfc Real.negMulLog ρ).trace := by
   rw [vonNeumannEntropy]
@@ -147,8 +170,9 @@ theorem continuousOn_vonNeumannEntropy :
   exact (RCLike.continuous_re.comp (continuous_id.matrix_trace)).comp_continuousOn
     (TauCeti.continuousOn_matrix_cfc Real.continuous_negMulLog)
 
-/-- Along the regularization `ρ + t • 1`, `t → 0⁺`, of a positive semidefinite `ρ`, the entropy of
-the image under a continuous positivity-preserving map `L` converges to that of `L ρ`. -/
+/-- Along the regularization $`\rho + t \cdot 1`, $`t \to 0^+`, of a positive semidefinite
+{lean}`ρ`, the entropy of the image under a continuous positivity-preserving map {lean}`L` converges
+to that of {lean}`L ρ`. -/
 theorem PosSemidef.tendsto_vonNeumannEntropy_add_smul_one {ι : Type*} [DecidableEq ι]
     {ρ : Matrix ι ι 𝕜} (hρ : ρ.PosSemidef) {L : Matrix ι ι 𝕜 → Matrix n n 𝕜} (hL : Continuous L)
     (hLpsd : ∀ τ : Matrix ι ι 𝕜, τ.PosSemidef → (L τ).PosSemidef) :
@@ -163,12 +187,13 @@ theorem PosSemidef.tendsto_vonNeumannEntropy_add_smul_one {ι : Type*} [Decidabl
 
 variable {ρ σ : Matrix n n 𝕜}
 
-/-- The von Neumann entropy of a Hermitian matrix is `∑ᵢ -λᵢ log λᵢ` over its eigenvalues. -/
+/-- The von Neumann entropy of a Hermitian matrix is $`\sum_i -\lambda_i \log \lambda_i` over its
+eigenvalues. -/
 theorem IsHermitian.vonNeumannEntropy_eq_sum_negMulLog (hρ : ρ.IsHermitian) :
     ρ.vonNeumannEntropy = ∑ i, Real.negMulLog (hρ.eigenvalues i) := by
   simp only [vonNeumannEntropy, hρ.trace_cfc, map_sum, RCLike.ofReal_re]
 
-/-- The von Neumann entropy of a Hermitian matrix is `-Tr (ρ log ρ)`. -/
+/-- The von Neumann entropy of a Hermitian matrix is $`-\operatorname{Tr} (\rho \log \rho)`. -/
 theorem IsHermitian.vonNeumannEntropy_eq_neg_re_trace_mul_cfc_log (hρ : ρ.IsHermitian) :
     ρ.vonNeumannEntropy = -RCLike.re (ρ * cfc Real.log ρ).trace := by
   rw [vonNeumannEntropy, Real.negMulLog_eq_neg, cfc_neg, trace_neg, map_neg, ← hρ.mul_cfc]
@@ -186,24 +211,25 @@ theorem PosSemidef.vonNeumannEntropy_nonneg (hρ : ρ.PosSemidef) (htr : RCLike.
 /-! ### Relative entropy -/
 
 open Classical in
-/-- The *relative entropy* (Umegaki) `D(ρ ‖ σ) = Tr (ρ (log ρ - log σ))` of a matrix `ρ` with
-respect to `σ`. It is finite exactly when the support condition holds, that is, when the kernel
-of `σ` is contained in the kernel of `ρ`; otherwise it is `⊤`. For density matrices it is the
-quantum analogue of the Kullback–Leibler divergence, and it is nonnegative,
-`Matrix.PosSemidef.relativeEntropy_nonneg`. -/
+/-- The _relative entropy_ (Umegaki)
+$`D(\rho \| \sigma) = \operatorname{Tr} (\rho (\log \rho - \log \sigma))` of a matrix {lean}`ρ` with
+respect to {lean}`σ`. It is finite exactly when the support condition holds, that is, when the
+kernel of {lean}`σ` is contained in the kernel of {lean}`ρ`; otherwise it is {lean}`(⊤ : EReal)`.
+For density matrices it is the quantum analogue of the Kullback–Leibler divergence, and it is
+nonnegative, {forward}`Matrix.PosSemidef.relativeEntropy_nonneg`. -/
 def relativeEntropy (ρ σ : Matrix n n 𝕜) : EReal :=
   if LinearMap.ker σ.mulVecLin ≤ LinearMap.ker ρ.mulVecLin then
     (RCLike.re (ρ * (cfc Real.log ρ - cfc Real.log σ)).trace : EReal)
   else ⊤
 
 /-- Under the support condition the relative entropy is the real number
-`Tr (ρ (log ρ - log σ))`. -/
+$`\operatorname{Tr}(\rho(\log \rho - \log \sigma))`. -/
 theorem relativeEntropy_of_ker_le (h : LinearMap.ker σ.mulVecLin ≤ LinearMap.ker ρ.mulVecLin) :
     relativeEntropy ρ σ = (RCLike.re (ρ * (cfc Real.log ρ - cfc Real.log σ)).trace : EReal) := by
   classical
   simp only [relativeEntropy, h, ite_true]
 
-/-- Without the support condition the relative entropy is `⊤`. -/
+/-- Without the support condition the relative entropy is {lean}`(⊤ : EReal)`. -/
 theorem relativeEntropy_of_not_ker_le
     (h : ¬LinearMap.ker σ.mulVecLin ≤ LinearMap.ker ρ.mulVecLin) : relativeEntropy ρ σ = ⊤ := by
   classical
@@ -235,7 +261,7 @@ theorem relativeEntropy_zero_left (σ : Matrix n n 𝕜) : relativeEntropy 0 σ 
   simp
 
 omit [DecidableEq n] in
-/-- A positive definite reference satisfies the support condition for every `ρ`: its kernel is
+/-- A positive definite reference satisfies the support condition for every {lean}`ρ`: its kernel is
 trivial. -/
 theorem PosDef.ker_mulVecLin_le (hσ : σ.PosDef) (ρ : Matrix n n 𝕜) :
     LinearMap.ker σ.mulVecLin ≤ LinearMap.ker ρ.mulVecLin := by
@@ -243,12 +269,13 @@ theorem PosDef.ker_mulVecLin_le (hσ : σ.PosDef) (ρ : Matrix n n 𝕜) :
   exact bot_le
 
 /-- The relative entropy with respect to a positive definite reference is always finite: the
-support condition holds for every `ρ`. -/
+support condition holds for every {lean}`ρ`. -/
 theorem relativeEntropy_of_posDef (hσ : σ.PosDef) :
     relativeEntropy ρ σ = (RCLike.re (ρ * (cfc Real.log ρ - cfc Real.log σ)).trace : EReal) :=
   relativeEntropy_of_ker_le (hσ.ker_mulVecLin_le ρ)
 
-/-- Under the support condition, `D(ρ ‖ σ) = -S(ρ) - Tr (ρ log σ)`. -/
+/-- Under the support condition,
+$`D(\rho \| \sigma) = -S(\rho) - \operatorname{Tr} (\rho \log \sigma)`. -/
 theorem IsHermitian.relativeEntropy_eq_neg_vonNeumannEntropy_sub (hρ : ρ.IsHermitian)
     (h : LinearMap.ker σ.mulVecLin ≤ LinearMap.ker ρ.mulVecLin) :
     relativeEntropy ρ σ =
@@ -256,8 +283,8 @@ theorem IsHermitian.relativeEntropy_eq_neg_vonNeumannEntropy_sub (hρ : ρ.IsHer
   rw [relativeEntropy_of_ker_le h, hρ.vonNeumannEntropy_eq_neg_re_trace_mul_cfc_log, mul_sub,
     trace_sub, map_sub, neg_neg]
 
-/-- The relative entropy with respect to a nonzero real multiple `c • 1` of the identity is
-`D(ρ ‖ c • 1) = -S(ρ) - log c · Tr ρ`. -/
+/-- The relative entropy with respect to a nonzero real multiple $`c \cdot 1` of the identity is
+$`D(\rho \| c \cdot 1) = -S(\rho) - \log c \cdot \operatorname{Tr} \rho`. -/
 theorem IsHermitian.relativeEntropy_smul_one (hρ : ρ.IsHermitian) {c : ℝ} (hc : c ≠ 0) :
     relativeEntropy ρ (c • 1 : Matrix n n 𝕜) =
       ((-ρ.vonNeumannEntropy - Real.log c * RCLike.re ρ.trace : ℝ) : EReal) := by
@@ -267,8 +294,10 @@ theorem IsHermitian.relativeEntropy_smul_one (hρ : ρ.IsHermitian) {c : ℝ} (h
     cfc_algebraMap, Algebra.algebraMap_eq_smul_one]
   simp [RCLike.smul_re]
 
-/-- The relative entropy is **additive over blocks**: for Hermitian `ρ k` and positive definite
-`σ k`, `D(blockDiagonal ρ ‖ blockDiagonal σ) = ∑ k, D(ρ k ‖ σ k)`. -/
+/-- The relative entropy is *additive over blocks*: for Hermitian $`\rho k` and positive definite
+$`\sigma k`,
+$`D(\operatorname{blockDiagonal}(\rho) \| \operatorname{blockDiagonal}(\sigma)) = \sum_k D(\rho(k) \| \sigma(k))`.
+-/
 theorem relativeEntropy_blockDiagonal {o : Type*} [Fintype o] [DecidableEq o]
     {ρ σ : o → Matrix n n 𝕜} (hρ : ∀ k, (ρ k).IsHermitian) (hσ : ∀ k, (σ k).PosDef) :
     relativeEntropy (blockDiagonal ρ) (blockDiagonal σ) = ∑ k, relativeEntropy (ρ k) (σ k) := by
@@ -277,8 +306,9 @@ theorem relativeEntropy_blockDiagonal {o : Type*} [Fintype o] [DecidableEq o]
     ← blockDiagonal_sub, ← blockDiagonal_mul, trace_blockDiagonal, map_sum, EReal.coe_finsetSum,
     Pi.sub_apply]
 
-/-- The relative entropy is **positively homogeneous**: `D(c • ρ ‖ c • σ) = c D(ρ ‖ σ)` for
-Hermitian `ρ`, positive definite `σ` and `c > 0`. -/
+/-- The relative entropy is *positively homogeneous*:
+$`D(c \cdot \rho \| c \cdot \sigma) = c D(\rho \| \sigma)` for Hermitian {lean}`ρ`, positive
+definite {lean}`σ` and $`c > 0`. -/
 theorem IsHermitian.relativeEntropy_smul_smul (hρ : ρ.IsHermitian) (hσ : σ.PosDef) {c : ℝ}
     (hc : 0 < c) : relativeEntropy (c • ρ) (c • σ) = c * relativeEntropy ρ σ := by
   rw [relativeEntropy_of_posDef (hσ.smul hc), relativeEntropy_of_posDef hσ, hσ.cfc_log_smul hc,
@@ -303,10 +333,10 @@ theorem IsHermitian.relativeEntropy_smul_smul (hρ : ρ.IsHermitian) (hσ : σ.P
     abel
   rw [h, trace_smul, RCLike.smul_re]
 
-/-- The logarithmic trace difference, with matrix logarithms defined by `cfc Real.log`, as a
-double sum over the chosen eigenpairs of two Hermitian matrices, weighted by the squared
-overlaps of their eigenvectors. Here `Real.log 0 = 0`, and `Real.log x = Real.log |x|` for
-negative `x`. -/
+/-- The logarithmic trace difference, with matrix logarithms defined by
+{lean}`(cfc Real.log : Matrix n n 𝕜 → Matrix n n 𝕜)`, as a double sum over the chosen eigenpairs of
+two Hermitian matrices, weighted by the squared overlaps of their eigenvectors. Here
+{lean}`Real.log 0 = 0`, and {forward_lean}`Real.log x = Real.log |x|` for negative $`x`. -/
 theorem IsHermitian.re_trace_mul_cfc_log_sub_eq_sum (hρ : ρ.IsHermitian)
     (hσ : σ.IsHermitian) :
     RCLike.re (ρ * (cfc Real.log ρ - cfc Real.log σ)).trace =
@@ -323,13 +353,14 @@ theorem IsHermitian.re_trace_mul_cfc_log_sub_eq_sum (hρ : ρ.IsHermitian)
     ← Finset.sum_sub_distrib, sub_mul]
 
 /-- A logarithmic trace difference as a double sum over the chosen eigenpairs: with eigenpairs
-`(aᵢ, uᵢ)` of `ρ` and `(bⱼ, vⱼ)` of `σ`,
-`re Tr (ρ (log ρ - log σ)) - (re Tr ρ - re Tr σ)` is
-`∑ᵢ,ⱼ (aᵢ log aᵢ - aᵢ log bⱼ - (aᵢ - bⱼ)) ‖⟪uᵢ, vⱼ⟫‖²`. Matrix logarithms are
-`cfc Real.log`, with `Real.log 0 = 0` and `Real.log x = Real.log |x|` for negative `x`.
-For positive semidefinite `ρ` and `σ` satisfying the support condition
-`LinearMap.ker σ.mulVecLin ≤ LinearMap.ker ρ.mulVecLin`, this is the relative-entropy gap
-in Klein's inequality, viewed in `EReal`. -/
+$`(a_i, u_i)` of {lean}`ρ` and $`(b_j, v_j)` of {lean}`σ`,
+$`\operatorname{re} \operatorname{Tr} (\rho (\log \rho - \log \sigma)) - (\operatorname{re} \operatorname{Tr} \rho - \operatorname{re} \operatorname{Tr} \sigma)`
+is $`\sum_{i,j} (a_i \log a_i - a_i \log b_j - (a_i - b_j)) \|\langle u_i, v_j \rangle\|^2`. Matrix
+logarithms are {lean}`(cfc Real.log : Matrix n n 𝕜 → Matrix n n 𝕜)`, with {lean}`Real.log 0 = 0` and
+{forward_lean}`Real.log x = Real.log |x|` for negative $`x`. For positive semidefinite {lean}`ρ` and
+{lean}`σ` satisfying the support condition
+{lean}`LinearMap.ker σ.mulVecLin ≤ LinearMap.ker ρ.mulVecLin`, this is the relative-entropy gap in
+Klein's inequality, viewed in {name}`EReal`. -/
 theorem IsHermitian.re_trace_mul_cfc_log_sub_sub_re_trace_sub_eq_sum (hρ : ρ.IsHermitian)
     (hσ : σ.IsHermitian) :
     RCLike.re (ρ * (cfc Real.log ρ - cfc Real.log σ)).trace -
@@ -348,7 +379,7 @@ theorem IsHermitian.re_trace_mul_cfc_log_sub_sub_re_trace_sub_eq_sum (hρ : ρ.I
   ring
 
 /-- Under the support condition, each term of the double sum
-`Matrix.IsHermitian.re_trace_mul_cfc_log_sub_sub_re_trace_sub_eq_sum` is nonnegative, by the
+{name}`Matrix.IsHermitian.re_trace_mul_cfc_log_sub_sub_re_trace_sub_eq_sum` is nonnegative, by the
 scalar Klein inequality. -/
 private theorem PosSemidef.mul_log_sub_mul_log_sub_mul_nonneg (hρ : ρ.PosSemidef)
     (hσ : σ.PosSemidef) (h : LinearMap.ker σ.mulVecLin ≤ LinearMap.ker ρ.mulVecLin) (i j : n) :
@@ -362,8 +393,8 @@ private theorem PosSemidef.mul_log_sub_mul_log_sub_mul_nonneg (hρ : ρ.PosSemid
   linarith [Real.sub_le_mul_log_sub_mul_log (hρ.eigenvalues_nonneg i) (hσ.eigenvalues_nonneg j)
     (hρ.1.eigenvalues_eq_zero_of_inner_ne_zero hσ.1 h hij)]
 
-/-- **Klein's inequality for the relative entropy.** For positive semidefinite `ρ` and `σ`,
-`Tr ρ - Tr σ ≤ D(ρ ‖ σ)`. -/
+/-- *Klein's inequality for the relative entropy.* For positive semidefinite {lean}`ρ` and
+{lean}`σ`, $`\operatorname{Tr} \rho - \operatorname{Tr} \sigma \le D(\rho \| \sigma)`. -/
 theorem PosSemidef.re_trace_sub_trace_le_relativeEntropy (hρ : ρ.PosSemidef)
     (hσ : σ.PosSemidef) :
     ((RCLike.re (ρ.trace - σ.trace) : ℝ) : EReal) ≤ relativeEntropy ρ σ := by
@@ -376,14 +407,15 @@ theorem PosSemidef.re_trace_sub_trace_le_relativeEntropy (hρ : ρ.PosSemidef)
   exact Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦
     hρ.mul_log_sub_mul_log_sub_mul_nonneg hσ h i j
 
-/-- **Positivity of relative entropy.** For positive semidefinite `ρ` and `σ` of equal trace, in
-particular for two density matrices, `0 ≤ D(ρ ‖ σ)`. -/
+/-- *Positivity of relative entropy.* For positive semidefinite {lean}`ρ` and {lean}`σ` of equal
+trace, in particular for two density matrices, $`0 \le D(\rho \| \sigma)`. -/
 theorem PosSemidef.relativeEntropy_nonneg (hρ : ρ.PosSemidef) (hσ : σ.PosSemidef)
     (htr : ρ.trace = σ.trace) : 0 ≤ relativeEntropy ρ σ := by
   simpa [htr] using hρ.re_trace_sub_trace_le_relativeEntropy hσ
 
-/-- **The equality case of Klein's inequality.** For positive semidefinite `ρ` and `σ`,
-`D(ρ ‖ σ) = Tr ρ - Tr σ` only for `ρ = σ`. -/
+/-- *The equality case of Klein's inequality.* For positive semidefinite {lean}`ρ` and {lean}`σ`,
+$`D(\rho \| \sigma) = \operatorname{Tr} \rho - \operatorname{Tr} \sigma` only for $`\rho = \sigma`.
+-/
 @[simp]
 theorem PosSemidef.relativeEntropy_eq_re_trace_sub_trace_iff (hρ : ρ.PosSemidef)
     (hσ : σ.PosSemidef) :
@@ -414,17 +446,17 @@ theorem PosSemidef.relativeEntropy_eq_re_trace_sub_trace_iff (hρ : ρ.PosSemide
     InformationTheory.klFun_eq_zero_iff (div_nonneg (hρ.eigenvalues_nonneg i) hb.le),
     div_eq_one_iff_eq hb.ne'] at hkl
 
-/-- **The equality case of the positivity of relative entropy.** For positive semidefinite `ρ`
-and `σ` of equal trace, in particular for two density matrices, `D(ρ ‖ σ) = 0` only for
-`ρ = σ`. -/
+/-- *The equality case of the positivity of relative entropy.* For positive semidefinite {lean}`ρ`
+and {lean}`σ` of equal trace, in particular for two density matrices, $`D(\rho \| \sigma) = 0` only
+for $`\rho = \sigma`. -/
 @[simp]
 theorem PosSemidef.relativeEntropy_eq_zero_iff (hρ : ρ.PosSemidef) (hσ : σ.PosSemidef)
     (htr : ρ.trace = σ.trace) : relativeEntropy ρ σ = 0 ↔ ρ = σ := by
   rw [← hρ.relativeEntropy_eq_re_trace_sub_trace_iff hσ, htr, ← EReal.coe_sub, sub_self,
     EReal.coe_zero]
 
-/-- The von Neumann entropy of a density matrix is at most `log (card n)`, the entropy of the
-maximally mixed state `(card n)⁻¹ • 1`. -/
+/-- The von Neumann entropy of a density matrix is at most $`\log(\operatorname{card} n)`, the
+entropy of the maximally mixed state $`(\operatorname{card} n)^{-1} \cdot 1`. -/
 theorem PosSemidef.vonNeumannEntropy_le_log_card (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) :
     ρ.vonNeumannEntropy ≤ Real.log (Fintype.card n) := by
   have : Nonempty n := by
@@ -444,8 +476,9 @@ theorem PosSemidef.vonNeumannEntropy_le_log_card (hρ : ρ.PosSemidef) (htr : ρ
 
 /-! ### Subadditivity -/
 
-/-- Replacing the zero eigenvalues of a positive semidefinite `P` by `t > 0` gives a positive
-definite `σ` with `Tr (P log σ) = -S(P)` and `Tr σ ≤ Tr P + t · card n`. -/
+/-- Replacing the zero eigenvalues of a positive semidefinite {lean}`P` by $`t > 0` gives a positive
+definite $`\sigma` with $`\operatorname{Tr} (P \log \sigma) = -S(P)` and
+$`\operatorname{Tr} \sigma \le \operatorname{Tr} P + t \cdot \operatorname{card} n`. -/
 private theorem PosSemidef.exists_posDef_regularization {P : Matrix n n 𝕜} (hP : P.PosSemidef)
     {t : ℝ} (ht : 0 < t) :
     ∃ σ : Matrix n n 𝕜, σ.PosDef ∧ RCLike.re (P * cfc Real.log σ).trace = -P.vonNeumannEntropy ∧
@@ -480,9 +513,9 @@ private theorem PosSemidef.exists_posDef_regularization {P : Matrix n n 𝕜} (h
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-/-- **Subadditivity of the von Neumann entropy.** For a density matrix `ρ` of a bipartite system,
-indexed by `m × n`, the entropy is at most the sum of the entropies of its reduced density
-matrices: `S(ρ) ≤ S(Tr₂ ρ) + S(Tr₁ ρ)`. -/
+/-- *Subadditivity of the von Neumann entropy.* For a density matrix {lean}`ρ` of a bipartite
+system, indexed by $`m \times n`, the entropy is at most the sum of the entropies of its reduced
+density matrices: $`S(\rho) \le S(\operatorname{Tr}_2 \rho) + S(\operatorname{Tr}_1 \rho)`. -/
 theorem PosSemidef.vonNeumannEntropy_le_partialTraceRight_add_partialTraceLeft
     {ρ : Matrix (m × n) (m × n) 𝕜} (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) :
     ρ.vonNeumannEntropy ≤
@@ -521,8 +554,9 @@ theorem PosSemidef.vonNeumannEntropy_le_partialTraceRight_add_partialTraceLeft
     simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
   exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall key)
 
-/-- The relative entropy of a Hermitian `ρ` on a bipartite system with respect to `1 ⊗ₖ ρ_B`, where
-`ρ_B = Tr₁ ρ` is positive definite, is `D(ρ ‖ 1 ⊗ₖ ρ_B) = -S(ρ) + S(ρ_B)`. -/
+/-- The relative entropy of a Hermitian {lean}`ρ` on a bipartite system with respect to
+$`1 \otimes_k \rho_B`, where $`\rho_B = \operatorname{Tr}_1 \rho` is positive definite, is
+$`D(\rho \| 1 \otimes_k \rho_B) = -S(\rho) + S(\rho_B)`. -/
 theorem IsHermitian.relativeEntropy_one_kronecker_partialTraceLeft
     {ρ : Matrix (m × n) (m × n) 𝕜} (hρ : ρ.IsHermitian) (hτ : ρ.partialTraceLeft.PosDef) :
     relativeEntropy ρ ((1 : Matrix m m 𝕜) ⊗ₖ ρ.partialTraceLeft) =
@@ -535,9 +569,9 @@ theorem IsHermitian.relativeEntropy_one_kronecker_partialTraceLeft
 
 /-! ### The relative entropy below the reference in the Loewner order -/
 
-/-- **A trace inequality for the logarithm.** If `A` and `B - A` are positive semidefinite, that is
-`0 ≤ A ≤ B`, then `Tr (A log A) ≤ Tr (A log B)`. The matrix `A` may be
-singular; the convention `0 log 0 = 0` applies. -/
+/-- *A trace inequality for the logarithm.* If {lean}`A` and $`B - A` are positive semidefinite,
+that is $`0 \le A \le B`, then $`\operatorname{Tr} (A \log A) \le \operatorname{Tr} (A \log B)`. The
+matrix {lean}`A` may be singular; the convention $`0 \log 0 = 0` applies. -/
 theorem PosSemidef.re_trace_mul_cfc_log_le {A B : Matrix n n 𝕜} (hA : A.PosSemidef)
     (hBA : (B - A).PosSemidef) :
     RCLike.re (A * cfc Real.log A).trace ≤ RCLike.re (A * cfc Real.log B).trace := by
@@ -575,9 +609,9 @@ theorem PosSemidef.re_trace_mul_cfc_log_le {A B : Matrix n n 𝕜} (hA : A.PosSe
         exact mul_nonpos_of_nonneg_of_nonpos ha.le
           (by linarith [hA.eigenvalues_mul_sum_inv_mul_le_one hBA hB.1 i])
 
-/-- **Nonpositivity of the relative entropy under Loewner domination.** If `A` and `B - A` are
-positive semidefinite, that is `0 ≤ A ≤ B`, then `D(A ‖ B) ≤ 0`. The support condition holds
-automatically, so the relative entropy is finite. -/
+/-- *Nonpositivity of the relative entropy under Loewner domination.* If {lean}`A` and $`B - A` are
+positive semidefinite, that is $`0 \le A \le B`, then $`D(A \| B) \le 0`. The support condition
+holds automatically, so the relative entropy is finite. -/
 theorem PosSemidef.relativeEntropy_nonpos {A B : Matrix n n 𝕜} (hA : A.PosSemidef)
     (hBA : (B - A).PosSemidef) : relativeEntropy A B ≤ 0 := by
   rw [relativeEntropy_of_ker_le fun x hx ↦ hA.mulVec_eq_zero_of_posSemidef_sub hBA hx, mul_sub,
@@ -586,8 +620,8 @@ theorem PosSemidef.relativeEntropy_nonpos {A B : Matrix n n 𝕜} (hA : A.PosSem
 
 /-! ### Concavity and mixture bounds -/
 
-/-- Scaling a Hermitian matrix by a real number `c` scales its entropy and adds `-c log c` times its
-trace: `S(c ρ) = c S(ρ) - c log c · Tr ρ`. -/
+/-- Scaling a Hermitian matrix by a real number {lean}`c` scales its entropy and adds $`-c \log c`
+times its trace: $`S(c \rho) = c S(\rho) - c \log c \cdot \operatorname{Tr} \rho`. -/
 theorem IsHermitian.vonNeumannEntropy_smul (hρ : ρ.IsHermitian) (c : ℝ) :
     (c • ρ).vonNeumannEntropy =
       c * ρ.vonNeumannEntropy + Real.negMulLog c * RCLike.re ρ.trace := by
@@ -601,7 +635,7 @@ theorem IsHermitian.vonNeumannEntropy_smul (hρ : ρ.IsHermitian) (c : ℝ) :
   exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
 
 /-- The von Neumann entropy is subadditive on positive semidefinite summands:
-`S(A + B) ≤ S(A) + S(B)`. -/
+$`S(A + B) \le S(A) + S(B)`. -/
 theorem PosSemidef.vonNeumannEntropy_add_le {A B : Matrix n n 𝕜} (hA : A.PosSemidef)
     (hB : B.PosSemidef) :
     (A + B).vonNeumannEntropy ≤ A.vonNeumannEntropy + B.vonNeumannEntropy := by
@@ -628,9 +662,11 @@ theorem vonNeumannEntropy_sum_le {ι : Type*} (s : Finset ι) {ρ : ι → Matri
     gcongr
     exact ih fun j hj ↦ hρ j (Finset.mem_insert_of_mem hj)
 
-/-- **Upper mixture bound for the entropy.** For positive semidefinite `ρᵢ` and weights `pᵢ ≥ 0`,
-`S(∑ᵢ pᵢ ρᵢ) ≤ ∑ᵢ (pᵢ S(ρᵢ) - pᵢ log pᵢ · Tr ρᵢ)`. For density matrices and a probability vector
-`p` the error term is the Shannon entropy `-∑ᵢ pᵢ log pᵢ` of `p`. -/
+/-- *Upper mixture bound for the entropy.* For positive semidefinite $`\rho_i` and weights
+$`p_i \ge 0`,
+$`S(\sum_i p_i \rho_i) \le \sum_i (p_i S(\rho_i) - p_i \log p_i \cdot \operatorname{Tr} \rho_i)`.
+For density matrices and a probability vector {lean}`p` the error term is the Shannon entropy
+$`-\sum_i p_i \log p_i` of {lean}`p`. -/
 theorem vonNeumannEntropy_sum_smul_le {ι : Type*} (s : Finset ι) {p : ι → ℝ}
     {ρ : ι → Matrix n n 𝕜} (hp : ∀ i ∈ s, 0 ≤ p i) (hρ : ∀ i ∈ s, (ρ i).PosSemidef) :
     (∑ i ∈ s, p i • ρ i).vonNeumannEntropy ≤
@@ -638,9 +674,9 @@ theorem vonNeumannEntropy_sum_smul_le {ι : Type*} (s : Finset ι) {p : ι → �
   (vonNeumannEntropy_sum_le s fun i hi ↦ (hρ i hi).smul (hp i hi)).trans_eq <|
     Finset.sum_congr rfl fun i hi ↦ (hρ i hi).1.vonNeumannEntropy_smul (p i)
 
-/-- **Concavity of the von Neumann entropy** on the positive semidefinite matrices: for positive
-semidefinite `x` and `y` and weights `a, b ≥ 0` with `a + b = 1`,
-`a S(x) + b S(y) ≤ S(a x + b y)`. -/
+/-- *Concavity of the von Neumann entropy* on the positive semidefinite matrices: for positive
+semidefinite $`x` and $`y` and weights $`a, b \ge 0` with $`a + b = 1`,
+$`a S(x) + b S(y) \le S(a x + b y)`. -/
 theorem concaveOn_vonNeumannEntropy :
     ConcaveOn ℝ {ρ : Matrix n n 𝕜 | ρ.PosSemidef} vonNeumannEntropy := by
   refine ⟨fun x hx y hy a b ha hb _ ↦ (hx.smul ha).add (hy.smul hb), ?_⟩
@@ -679,8 +715,9 @@ theorem concaveOn_vonNeumannEntropy :
   simp only [smul_eq_mul, add_mul, one_mul] at hab' ⊢
   nlinarith [mul_le_mul_of_nonneg_left hkx ha.le, mul_le_mul_of_nonneg_left hky hb.le]
 
-/-- **Lower mixture bound for the entropy**, the finite form of its concavity: for positive
-semidefinite `ρᵢ` and a probability vector `p`, `∑ᵢ pᵢ S(ρᵢ) ≤ S(∑ᵢ pᵢ ρᵢ)`. -/
+/-- *Lower mixture bound for the entropy*, the finite form of its concavity: for positive
+semidefinite $`\rho_i` and a probability vector {lean}`p`,
+$`\sum_i p_i S(\rho_i) \le S(\sum_i p_i \rho_i)`. -/
 theorem sum_mul_vonNeumannEntropy_le {ι : Type*} (s : Finset ι) {p : ι → ℝ}
     {ρ : ι → Matrix n n 𝕜} (hp : ∀ i ∈ s, 0 ≤ p i) (hp₁ : ∑ i ∈ s, p i = 1)
     (hρ : ∀ i ∈ s, (ρ i).PosSemidef) :

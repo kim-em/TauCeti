@@ -12,67 +12,81 @@ public import TauCeti.Analysis.LocallyConvex.WithSeminorms
 public import TauCeti.Analysis.Normed.Lp.Basic
 public import TauCeti.Topology.Semicontinuity.Basic
 import TauCeti.Analysis.Normed.Group.Seminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable Banach spaces of smooth directions from weighted series
 
 Transversality arguments in Floer theory perturb the data (Hamiltonian terms, almost complex
-structures) along a separable Banach space of *smooth* directions, so that the Sard–Smale theorem
-applies to the universal moduli space while every perturbation stays smooth. Floer's `C_ε` space is
-the classical example. This file constructs such a space from a countable family of smooth
-directions by weighted series, in the following abstract form.
+structures) along a separable Banach space of _smooth_ directions, so that the Sard–Smale theorem
+applies to the universal moduli space while every perturbation stays smooth. Floer's
+$`C_{\varepsilon}` space is the classical example. This file constructs such a space from a
+countable family of smooth directions by weighted series, in the following abstract form.
 
-Let `E` be a complete Hausdorff space whose topology is given by a sequence of seminorms `p m` (for
-instance smooth fields with the topology of `C^∞`-convergence on compact sets), and let `e ν` be a
-sequence of elements of `E`, the *testing elements*. Fix numbers `a m ν ≥ p m (e ν)`; in
-applications `a m ν = A m (e ν)` for a sequence of possibly infinite, lower semicontinuous
-*controls* `A m ≥ p m` on `E`, such as weighted global `C^k` or `L^q` norms, all of which are finite
-on the testing elements. The weight of `e ν` is
+Let $`E` be a complete Hausdorff space whose topology is given by a sequence of seminorms $`p(m)`
+(for instance smooth fields with the topology of $`C^{\infty}`-convergence on compact sets), and let
+$`e \nu` be a sequence of elements of $`E`, the _testing elements_. Fix numbers
+$`a(m, \nu) \ge p(m)(e(\nu))`; in applications $`a(m, \nu) = A(m)(e(\nu))` for a sequence of
+possibly infinite, lower semicontinuous _controls_ $`A m \ge p m` on $`E`, such as weighted global
+$`C^k` or $`L^q` norms, all of which are finite on the testing elements. The weight of $`e \nu` is
 
-`w ν = 2 ^ ν * max 1 (a 0 ν, …, a ν ν)` (`TauCeti.synthesisWeight`),
+$`w(\nu) = 2^{\nu} \cdot \max(1, (a(0, \nu), \ldots, a(\nu, \nu)))`
+({forward}`TauCeti.synthesisWeight`),
 
-so that `a m ν / w ν ≤ 2⁻ᵛ` as soon as `m ≤ ν`, and `a m ν / w ν` is bounded in `ν` by
-`TauCeti.synthesisBound a m` for each fixed `m`.
+so that $`a m \nu / w \nu \le 2^{-v}` as soon as $`m \le \nu`, and $`a m \nu / w \nu` is bounded in
+$`\nu` by {forward_lean}`TauCeti.synthesisBound a m` for each fixed $`m`.
 
-The *weighted synthesis* (`TauCeti.weightedSynthesis`) sends a summable sequence `c ∈ ℓ¹` to
+The _weighted synthesis_ ({forward}`TauCeti.weightedSynthesis`) sends a summable sequence
+$`c \in \mathcal{l}^1` to
 
-`∑' ν, (c ν / w ν) • e ν`.
+$`\sum_{\nu} (c(\nu) / w(\nu)) \cdot e(\nu)`.
 
-Equivalently it sends `(c ν / w ν) ∈ ℓ¹(w)` to `∑ (c ν / w ν) • e ν`: the coefficient space is
-`ℓ¹(w)`, identified isometrically with `ℓ¹`. The series converges in `E`
-(`TauCeti.hasSum_weightedSynthesis`), so the synthesis is a continuous linear map with
-`p m (S c) ≤ synthesisBound a m * ‖c‖` (`TauCeti.seminorm_weightedSynthesis_le`). Moreover, for
-every lower semicontinuous subadditive and absolutely homogeneous `A : E → ℝ≥0∞` with
-`A (e ν) ≤ a m ν`, the sum satisfies `A (S c) ≤ synthesisBound a m * ‖c‖ₑ`
-(`TauCeti.apply_weightedSynthesis_le`) and the partial sums converge to it in `A`
-(`TauCeti.tendsto_apply_weightedSynthesis_sub_sum`). Lower semicontinuity is what passes the bounds
-on the partial sums to the limit, which converges only in the topology of `E`.
+Equivalently it sends $`(c \nu / w \nu) \in \mathcal{l}^1(w)` to
+$`\sum (c(\nu) / w(\nu)) \cdot e(\nu)`: the coefficient space is $`\mathcal{l}^1(w)`, identified
+isometrically with $`\mathcal{l}^1`. The series converges in $`E`
+({forward}`TauCeti.hasSum_weightedSynthesis`), so the synthesis is a continuous linear map with
+$`p(m)(S(c)) \le \operatorname{synthesisBound}(a, m) \cdot \|c\|`
+({forward}`TauCeti.seminorm_weightedSynthesis_le`). Moreover, for every lower semicontinuous
+subadditive and absolutely homogeneous $`A : E \to \mathbb{R}\ge0\infty` with
+$`A(e(\nu)) \le a(m, \nu)`, the sum satisfies
+$`A(S(c)) \le \operatorname{synthesisBound}(a, m) \cdot \|c\|_e`
+({forward}`TauCeti.apply_weightedSynthesis_le`) and the partial sums converge to it in $`A`
+({forward}`TauCeti.tendsto_apply_weightedSynthesis_sub_sum`). Lower semicontinuity is what passes
+the bounds on the partial sums to the limit, which converges only in the topology of $`E`.
 
-The synthesis is in general not injective. Its kernel is closed, and the quotient of `ℓ¹` by it is
-the *synthesis carrier* `TauCeti.SynthesisCarrier`: a separable Banach space with a continuous
-injective linear map `TauCeti.synthesisCarrierMap` into `E`, whose range contains every testing
-element (`TauCeti.exists_synthesisCarrierMap_eq`) and is therefore dense when the testing elements
-span a dense subspace (`TauCeti.denseRange_synthesisCarrierMap`). Every control `A` as above is
-bounded on it by `synthesisBound a m` times the norm (`TauCeti.apply_synthesisCarrierMap_le`).
+The synthesis is in general not injective. Its kernel is closed, and the quotient of
+$`\mathcal{l}^1` by it is the _synthesis carrier_ {forward}`TauCeti.SynthesisCarrier`: a separable
+Banach space with a continuous injective linear map {forward}`TauCeti.synthesisCarrierMap` into
+$`E`, whose range contains every testing element ({forward}`TauCeti.exists_synthesisCarrierMap_eq`)
+and is therefore dense when the testing elements span a dense subspace
+({forward}`TauCeti.denseRange_synthesisCarrierMap`). Every control $`A` as above is bounded on it by
+{forward_lean (ns := TauCeti)}`synthesisBound a m` times the norm
+({forward}`TauCeti.apply_synthesisCarrierMap_le`).
 
 ## Main definitions
 
-* `TauCeti.synthesisWeight a ν`: the weight `2 ^ ν * max 1 (a 0 ν, …, a ν ν)`.
-* `TauCeti.synthesisBound a m`: the bound `max 1 (a m 0, …, a m (m - 1))` for `a m ν / w ν`.
-* `TauCeti.weightedSynthesis hp hpa`: the continuous linear map `c ↦ ∑' ν, (c ν / w ν) • e ν`
-  from `ℓ¹` to `E`.
-* `TauCeti.SynthesisCarrier hp hpa`: the quotient of `ℓ¹` by the kernel of the synthesis, a
-  separable Banach space.
-* `TauCeti.synthesisCarrierMap hp hpa`: the induced injective continuous linear map into `E`.
-* `TauCeti.liftSynthesisCarrier hp hpa f hf`: the descent to the carrier of a continuous linear
-  map `f` on `ℓ¹` vanishing on the kernel of the synthesis.
+* {forward_lean}`TauCeti.synthesisWeight a ν`: the weight
+  $`2^{\nu} \cdot \max(1, (a(0, \nu), \ldots, a(\nu, \nu)))`.
+* {forward_lean}`TauCeti.synthesisBound a m`: the bound $`\max 1 (a m 0, \ldots, a m (m - 1))` for
+  $`a m \nu / w \nu`.
+* {forward}`TauCeti.weightedSynthesis` applied to hp and hpa: the continuous linear map
+  $`c \mapsto \sum_{\nu} (c(\nu) / w(\nu)) \cdot e(\nu)` from $`\mathcal{l}^1` to $`E`.
+* {forward}`TauCeti.SynthesisCarrier` applied to hp and hpa: the quotient of $`\mathcal{l}^1` by
+  the kernel of the synthesis, a separable Banach space.
+* {forward}`TauCeti.synthesisCarrierMap` applied to hp and hpa: the induced injective continuous
+  linear map into $`E`.
+* {forward}`TauCeti.liftSynthesisCarrier` applied to hp, hpa, $`f` and hf: the descent to the
+  carrier of a continuous linear map $`f` on $`\mathcal{l}^1` vanishing on the kernel of the
+  synthesis.
 
 ## References
 
-* A. Floer, *The unregularized gradient flow of the symplectic action*, Comm. Pure Appl. Math. 41
-  (1988), 775–813, Section 5 (the space `C_ε` of smooth perturbations).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS Colloquium
-  Publications 52, 2012, Section 3.2 (Floer's `C_ε` space in transversality arguments).
+* A. Floer, _The unregularized gradient flow of the symplectic action_, Comm. Pure Appl. Math. 41
+  (1988), 775–813, Section 5 (the space $`C_{\varepsilon}` of smooth perturbations).
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS Colloquium
+  Publications 52, 2012, Section 3.2 (Floer's $`C_{\varepsilon}` space in transversality arguments).
 -/
 
 public section
@@ -82,13 +96,13 @@ open scoped NNReal ENNReal
 
 namespace TauCeti
 
-/-- The weight `2 ^ ν * max 1 (a 0 ν, …, a ν ν)` of the `ν`-th testing element, where `a m ν`
-bounds the `m`-th control of the `ν`-th testing element. -/
+/-- The weight $`2^{\nu} \cdot \max(1, (a(0, \nu), \ldots, a(\nu, \nu)))` of the {lean}`ν`-th
+testing element, where $`a m \nu` bounds the $`m`-th control of the {lean}`ν`-th testing element. -/
 noncomputable def synthesisWeight (a : ℕ → ℕ → ℝ≥0) (ν : ℕ) : ℝ≥0 :=
   2 ^ ν * max 1 ((Finset.range (ν + 1)).sup fun m ↦ a m ν)
 
-/-- The bound `max 1 (a m 0, …, a m (m - 1))` for the weighted control values `a m ν / w ν`
-(`TauCeti.div_synthesisWeight_le_synthesisBound`). -/
+/-- The bound $`\max 1 (a m 0, \ldots, a m (m - 1))` for the weighted control values
+$`a m \nu / w \nu` ({forward}`TauCeti.div_synthesisWeight_le_synthesisBound`). -/
 noncomputable def synthesisBound (a : ℕ → ℕ → ℝ≥0) (m : ℕ) : ℝ≥0 :=
   max 1 ((Finset.range m).sup fun ν ↦ a m ν)
 
@@ -108,14 +122,14 @@ theorem one_le_synthesisWeight (ν : ℕ) : 1 ≤ synthesisWeight a ν :=
 theorem synthesisWeight_pos (ν : ℕ) : 0 < synthesisWeight a ν :=
   zero_lt_one.trans_le (one_le_synthesisWeight a ν)
 
-/-- The weight of the `ν`-th testing element dominates `2 ^ ν` times its first `ν + 1` control
-values. -/
+/-- The weight of the {lean}`ν`-th testing element dominates $`2^{\nu}` times its first $`\nu + 1`
+control values. -/
 theorem two_pow_mul_le_synthesisWeight {m ν : ℕ} (h : m ≤ ν) :
     2 ^ ν * a m ν ≤ synthesisWeight a ν :=
   mul_le_mul_right (le_max_of_le_right (Finset.le_sup (f := fun m ↦ a m ν)
     (Finset.mem_range.2 (Nat.lt_succ_of_le h)))) _
 
-/-- The weighted `m`-th control values decay geometrically from `ν = m` on. -/
+/-- The weighted {lean}`m`-th control values decay geometrically from $`\nu = m` on. -/
 theorem div_synthesisWeight_le_inv_two_pow {m ν : ℕ} (h : m ≤ ν) :
     a m ν / synthesisWeight a ν ≤ (2 ^ ν)⁻¹ := by
   rw [div_le_iff₀ (synthesisWeight_pos a ν), ← div_eq_inv_mul,
@@ -127,7 +141,7 @@ theorem one_le_synthesisBound (m : ℕ) : 1 ≤ synthesisBound a m := le_max_lef
 theorem synthesisBound_pos (m : ℕ) : 0 < synthesisBound a m :=
   zero_lt_one.trans_le (one_le_synthesisBound a m)
 
-/-- The weighted `m`-th control values are bounded by `synthesisBound a m`. -/
+/-- The weighted {lean}`m`-th control values are bounded by {lean}`synthesisBound a m`. -/
 theorem div_synthesisWeight_le_synthesisBound (m ν : ℕ) :
     a m ν / synthesisWeight a ν ≤ synthesisBound a m := by
   rcases lt_or_ge ν m with h | h
@@ -181,7 +195,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [UniformSpace E] [IsUniform
 
 omit [IsUniformAddGroup E] [CompleteSpace E] in
 include hp hpa in
-/-- The rescaled testing elements `(w ν)⁻¹ • e ν` form a bounded family. -/
+/-- The rescaled testing elements $`(w \nu)^{-1} \cdot e \nu` form a bounded family. -/
 private theorem isVonNBounded_range_inv_smul :
     Bornology.IsVonNBounded ℝ (Set.range fun ν ↦ (synthesisWeight a ν : ℝ)⁻¹ • e ν) := by
   refine hp.isVonNBounded_iff_seminorm_bddAbove.2 fun m ↦ ⟨synthesisBound a m, ?_⟩
@@ -190,10 +204,11 @@ private theorem isVonNBounded_range_inv_smul :
 
 variable [T2Space E]
 
-/-- The weighted synthesis `c ↦ ∑' ν, (c ν / w ν) • e ν` of the testing elements `e ν`, as a
-continuous linear map from `ℓ¹` into `E`, for the weights `w = TauCeti.synthesisWeight a` built from
-bounds `a m ν` on the seminorms `p m (e ν)`. It is the `ℓ¹` sum map
-(`WithSeminorms.lpOneTsumCLM`) of the bounded family `(w ν)⁻¹ • e ν`. -/
+/-- The weighted synthesis $`c \mapsto \sum_{\nu} (c(\nu) / w(\nu)) \cdot e(\nu)` of the testing
+elements $`e \nu`, as a continuous linear map from $`\mathcal{l}^1` into {lean}`E`, for the weights
+{forward_lean}`w = TauCeti.synthesisWeight a` built from bounds $`a m \nu` on the seminorms
+$`p(m)(e(\nu))`. It is the $`\mathcal{l}^1` sum map ({name}`WithSeminorms.lpOneTsumCLM`) of the
+bounded family $`(w \nu)^{-1} \cdot e \nu`. -/
 noncomputable def weightedSynthesis : lp (fun _ : ℕ ↦ ℝ) 1 →L[ℝ] E :=
   hp.lpOneTsumCLM (isVonNBounded_range_inv_smul hp hpa)
 
@@ -201,7 +216,7 @@ theorem weightedSynthesis_apply (c : lp (fun _ : ℕ ↦ ℝ) 1) :
     weightedSynthesis hp hpa c = ∑' ν, (c ν / synthesisWeight a ν) • e ν := by
   simp only [weightedSynthesis, WithSeminorms.lpOneTsumCLM_apply, div_eq_mul_inv, mul_smul]
 
-/-- The weighted series of the testing elements converges in `E` to the weighted synthesis. -/
+/-- The weighted series of the testing elements converges in {lean}`E` to the weighted synthesis. -/
 theorem hasSum_weightedSynthesis (c : lp (fun _ : ℕ ↦ ℝ) 1) :
     HasSum (fun ν ↦ (c ν / synthesisWeight a ν) • e ν) (weightedSynthesis hp hpa c) := by
   simpa only [weightedSynthesis, div_eq_mul_inv, mul_smul] using
@@ -214,8 +229,8 @@ theorem weightedSynthesis_single (ν : ℕ) (r : ℝ) :
   rw [weightedSynthesis_apply, tsum_eq_single ν fun μ hμ ↦ by simp [Pi.single_eq_of_ne hμ]]
   simp
 
-/-- The `m`-th seminorm of the weighted synthesis is bounded by `synthesisBound a m` times the
-`ℓ¹` norm. -/
+/-- The {lean}`m`-th seminorm of the weighted synthesis is bounded by {lean}`synthesisBound a m`
+times the $`\mathcal{l}^1` norm. -/
 theorem seminorm_weightedSynthesis_le (m : ℕ) (c : lp (fun _ : ℕ ↦ ℝ) 1) :
     p m (weightedSynthesis hp hpa c) ≤ synthesisBound a m * ‖c‖ :=
   hp.seminorm_lpOneTsumCLM_le _ (seminorm_inv_smul_le hpa m) c
@@ -224,7 +239,7 @@ section Control
 
 variable {A : E → ℝ≥0∞}
 
-/-- A lower semicontinuous subadditive and absolutely homogeneous control `A` of the weighted
+/-- A lower semicontinuous subadditive and absolutely homogeneous control {lean}`A` of the weighted
 synthesis is at most the weighted sum of its values on the testing elements. -/
 theorem apply_weightedSynthesis_le_tsum (hA : LowerSemicontinuous A)
     (hadd : ∀ x y, A (x + y) ≤ A x + A y) (hsmul : ∀ (r : ℝ) x, A (r • x) ≤ ‖r‖ₑ * A x)
@@ -234,9 +249,9 @@ theorem apply_weightedSynthesis_le_tsum (hA : LowerSemicontinuous A)
   exact (hA.le_tsum_of_hasSum h0 hadd (hasSum_weightedSynthesis hp hpa c)).trans
     (tsum_le_tsum (apply_smul_le hsmul c))
 
-/-- A lower semicontinuous subadditive and absolutely homogeneous control `A` bounded on the
-testing elements by the `m`-th bounds `a m ν` is bounded on the weighted synthesis by
-`synthesisBound a m` times the `ℓ¹` norm. -/
+/-- A lower semicontinuous subadditive and absolutely homogeneous control {lean}`A` bounded on the
+testing elements by the {lean}`m`-th bounds $`a m \nu` is bounded on the weighted synthesis by
+{lean}`synthesisBound a m` times the $`\mathcal{l}^1` norm. -/
 theorem apply_weightedSynthesis_le (hA : LowerSemicontinuous A)
     (hadd : ∀ x y, A (x + y) ≤ A x + A y) (hsmul : ∀ (r : ℝ) x, A (r • x) ≤ ‖r‖ₑ * A x)
     {m : ℕ} (hAa : ∀ ν, A (e ν) ≤ a m ν) (c : lp (fun _ : ℕ ↦ ℝ) 1) :
@@ -244,8 +259,8 @@ theorem apply_weightedSynthesis_le (hA : LowerSemicontinuous A)
   (apply_weightedSynthesis_le_tsum hp hpa hA hadd hsmul c).trans (tsum_enorm_div_mul_le a hAa c)
 
 /-- The partial sums of the weighted series converge to the weighted synthesis in every lower
-semicontinuous subadditive and absolutely homogeneous control `A` bounded on the testing elements
-by the `m`-th bounds `a m ν`. -/
+semicontinuous subadditive and absolutely homogeneous control {lean}`A` bounded on the testing
+elements by the {lean}`m`-th bounds $`a m \nu`. -/
 theorem tendsto_apply_weightedSynthesis_sub_sum (hA : LowerSemicontinuous A)
     (hadd : ∀ x y, A (x + y) ≤ A x + A y) (hsmul : ∀ (r : ℝ) x, A (r • x) ≤ ‖r‖ₑ * A x)
     {m : ℕ} (hAa : ∀ ν, A (e ν) ≤ a m ν) (c : lp (fun _ : ℕ ↦ ℝ) 1) :
@@ -270,8 +285,9 @@ end Control
 
 section Carrier
 
-/-- The synthesis carrier: the quotient of `ℓ¹` by the closed kernel of the weighted synthesis. It
-is a separable Banach space, mapped injectively into `E` by `TauCeti.synthesisCarrierMap`. -/
+/-- The synthesis carrier: the quotient of $`\mathcal{l}^1` by the closed kernel of the weighted
+synthesis. It is a separable Banach space, mapped injectively into {lean}`E` by
+{forward}`TauCeti.synthesisCarrierMap`. -/
 def SynthesisCarrier : Type :=
   lp (fun _ : ℕ ↦ ℝ) 1 ⧸ (weightedSynthesis hp hpa).ker
 
@@ -286,12 +302,12 @@ noncomputable instance : NormedSpace ℝ (SynthesisCarrier hp hpa) :=
 instance : CompleteSpace (SynthesisCarrier hp hpa) :=
   inferInstanceAs (CompleteSpace (_ ⧸ (weightedSynthesis hp hpa).ker))
 
-/-- The quotient map from `ℓ¹` onto the synthesis carrier. -/
+/-- The quotient map from $`\mathcal{l}^1` onto the synthesis carrier. -/
 noncomputable def toSynthesisCarrier : lp (fun _ : ℕ ↦ ℝ) 1 →L[ℝ] SynthesisCarrier hp hpa :=
   (weightedSynthesis hp hpa).ker.mkQL
 
-/-- The injective continuous linear map from the synthesis carrier into `E` induced by the weighted
-synthesis. -/
+/-- The injective continuous linear map from the synthesis carrier into {lean}`E` induced by the
+weighted synthesis. -/
 noncomputable def synthesisCarrierMap : SynthesisCarrier hp hpa →L[ℝ] E :=
   (weightedSynthesis hp hpa).ker.liftQL (weightedSynthesis hp hpa) le_rfl
 
@@ -321,14 +337,14 @@ theorem norm_toSynthesisCarrier_le (c : lp (fun _ : ℕ ↦ ℝ) 1) :
     ‖toSynthesisCarrier hp hpa c‖ ≤ ‖c‖ :=
   Submodule.Quotient.norm_mk_le _ c
 
-/-- Every element of the synthesis carrier is represented by a sequence whose `ℓ¹` norm exceeds
-the carrier norm by less than any given `ε > 0`. -/
+/-- Every element of the synthesis carrier is represented by a sequence whose $`\mathcal{l}^1` norm
+exceeds the carrier norm by less than any given $`\varepsilon > 0`. -/
 theorem exists_toSynthesisCarrier_eq_norm_lt (x : SynthesisCarrier hp hpa) {ε : ℝ} (hε : 0 < ε) :
     ∃ c, toSynthesisCarrier hp hpa c = x ∧ ‖c‖ < ‖x‖ + ε :=
   Submodule.Quotient.norm_mk_lt (S := (weightedSynthesis hp hpa).ker) x hε
 
-/-- The `m`-th seminorm of the synthesis carrier map is bounded by `synthesisBound a m` times the
-carrier norm. -/
+/-- The {lean}`m`-th seminorm of the synthesis carrier map is bounded by {lean}`synthesisBound a m`
+times the carrier norm. -/
 theorem seminorm_synthesisCarrierMap_le (m : ℕ) (x : SynthesisCarrier hp hpa) :
     p m (synthesisCarrierMap hp hpa x) ≤ synthesisBound a m * ‖x‖ := by
   refine le_of_forall_pos_lt_add fun ε hε ↦ ?_
@@ -346,8 +362,8 @@ section Lift
 
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
 
-/-- A continuous linear map on `ℓ¹` vanishing on the kernel of the weighted synthesis descends to
-the synthesis carrier. -/
+/-- A continuous linear map on $`\mathcal{l}^1` vanishing on the kernel of the weighted synthesis
+descends to the synthesis carrier. -/
 noncomputable def liftSynthesisCarrier (f : lp (fun _ : ℕ ↦ ℝ) 1 →L[ℝ] F)
     (hf : (weightedSynthesis hp hpa).ker ≤ f.ker) : SynthesisCarrier hp hpa →L[ℝ] F :=
   (weightedSynthesis hp hpa).ker.liftQL f hf
@@ -358,7 +374,7 @@ theorem liftSynthesisCarrier_toSynthesisCarrier (f : lp (fun _ : ℕ ↦ ℝ) 1 
     liftSynthesisCarrier hp hpa f hf (toSynthesisCarrier hp hpa c) = f c := (rfl)
 
 /-- Two continuous linear maps on the synthesis carrier agreeing after composition with
-`TauCeti.toSynthesisCarrier` are equal. -/
+{name}`TauCeti.toSynthesisCarrier` are equal. -/
 @[ext high]
 theorem synthesisCarrier_continuousLinearMap_ext {g₁ g₂ : SynthesisCarrier hp hpa →L[ℝ] F}
     (h : g₁ ∘L toSynthesisCarrier hp hpa = g₂ ∘L toSynthesisCarrier hp hpa) : g₁ = g₂ :=
@@ -366,8 +382,9 @@ theorem synthesisCarrier_continuousLinearMap_ext {g₁ g₂ : SynthesisCarrier h
     obtain ⟨c, rfl⟩ := toSynthesisCarrier_surjective hp hpa x
     exact congr($h c)
 
-/-- `TauCeti.liftSynthesisCarrier f hf` is the unique continuous linear map on the synthesis
-carrier whose composition with `TauCeti.toSynthesisCarrier` is `f`. -/
+/-- {name}`TauCeti.liftSynthesisCarrier` applied to {lean}`f` and {lean}`hf` is the unique
+continuous linear map on the synthesis carrier whose composition with
+{name}`TauCeti.toSynthesisCarrier` is {lean}`f`. -/
 theorem liftSynthesisCarrier_unique (f : lp (fun _ : ℕ ↦ ℝ) 1 →L[ℝ] F)
     (hf : (weightedSynthesis hp hpa).ker ≤ f.ker) {g : SynthesisCarrier hp hpa →L[ℝ] F}
     (hg : g ∘L toSynthesisCarrier hp hpa = f) : g = liftSynthesisCarrier hp hpa f hf :=
@@ -381,8 +398,8 @@ theorem exists_synthesisCarrierMap_eq (ν : ℕ) : ∃ x, synthesisCarrierMap hp
   rw [synthesisCarrierMap_toSynthesisCarrier, weightedSynthesis_single,
     div_self (NNReal.coe_ne_zero.2 (synthesisWeight_pos a ν).ne'), one_smul]
 
-/-- If the testing elements span a dense subspace of `E`, then the synthesis carrier has dense
-range in `E`. -/
+/-- If the testing elements span a dense subspace of {lean}`E`, then the synthesis carrier has dense
+range in {lean}`E`. -/
 theorem denseRange_synthesisCarrierMap (h : Dense (Submodule.span ℝ (Set.range e) : Set E)) :
     DenseRange (synthesisCarrierMap hp hpa) := by
   have hle : Submodule.span ℝ (Set.range e) ≤
@@ -392,9 +409,9 @@ theorem denseRange_synthesisCarrierMap (h : Dense (Submodule.span ℝ (Set.range
     exact exists_synthesisCarrierMap_eq hp hpa ν
   exact h.mono fun y hy ↦ LinearMap.mem_range.1 (hle hy)
 
-/-- A lower semicontinuous subadditive and absolutely homogeneous control `A` bounded on the
-testing elements by the `m`-th bounds `a m ν` is bounded on the synthesis carrier by
-`synthesisBound a m` times its norm. -/
+/-- A lower semicontinuous subadditive and absolutely homogeneous control {lean}`A` bounded on the
+testing elements by the {lean}`m`-th bounds $`a m \nu` is bounded on the synthesis carrier by
+{lean}`synthesisBound a m` times its norm. -/
 theorem apply_synthesisCarrierMap_le {A : E → ℝ≥0∞} (hA : LowerSemicontinuous A)
     (hadd : ∀ x y, A (x + y) ≤ A x + A y) (hsmul : ∀ (r : ℝ) x, A (r • x) ≤ ‖r‖ₑ * A x)
     {m : ℕ} (hAa : ∀ ν, A (e ν) ≤ a m ν) (x : SynthesisCarrier hp hpa) :

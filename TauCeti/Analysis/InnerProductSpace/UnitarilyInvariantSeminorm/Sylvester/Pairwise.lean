@@ -10,74 +10,83 @@ import TauCeti.Analysis.Fourier.HaagerupZsido.Fourier
 import TauCeti.Analysis.Fourier.HaagerupZsido.Mass
 import TauCeti.Analysis.InnerProductSpace.Projection.ReducedExtension
 import TauCeti.Analysis.InnerProductSpace.Symmetric.FunctionalCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pairwise Sylvester bound in unitarily invariant seminorms
 
-Let `A` and `B` be symmetric operators on finite-dimensional inner product spaces `E` and `F`, over
-`ℝ` or `ℂ`, and suppose that every eigenvalue of `A` is at distance at least `δ > 0` from every
-eigenvalue of `B`. No ordering or interval structure of the two spectra is assumed. This file
-proves that every solution of the Sylvester equation `A X - X B = C` satisfies
+Let $`A` and $`B` be symmetric operators on finite-dimensional inner product spaces $`E` and $`F`,
+over $`\mathbb{R}` or $`\mathbb{C}`, and suppose that every eigenvalue of $`A` is at distance at
+least $`\delta > 0` from every eigenvalue of $`B`. No ordering or interval structure of the two
+spectra is assumed. This file proves that every solution of the Sylvester equation $`A X - X B = C`
+satisfies
 
-`δ N(X) ≤ (π / 2) N(C)`
+$`\delta N(X) \le (\pi / 2) N(C)`
 
-for every unitarily invariant seminorm `N`. The estimate is first proved simultaneously for all
-Ky Fan sums, `δ Kₖ(X) ≤ (π / 2) Kₖ(C)`; equivalently, `(2 δ / π) X` lies in the convex hull of
-the two-sided unitary orbit of `C`, and Fan dominance turns this into the bound for every `N`.
+for every unitarily invariant seminorm $`N`. The estimate is first proved simultaneously for all Ky
+Fan sums, $`\delta K_k(X) \le (\pi / 2) K_k(C)`; equivalently, $`(2 \delta / \pi) X` lies in the
+convex hull of the two-sided unitary orbit of $`C`, and Fan dominance turns this into the bound for
+every $`N`.
 
 ## The integral representation
 
-The constant `π / 2` is the mass `∫ |r| = π / 2` of the real Haagerup–Zsidó kernel `r`, which
-inverts the variable outside the unit interval: `∫ r(t) sin (x t) dt = 1 / x` for `|x| ≥ 1`
-(`TauCeti.HaagerupZsido.integral_realKernel_mul_sin`). In orthonormal eigenbases with
-`A eᵢ = αᵢ eᵢ` and `B fⱼ = βⱼ fⱼ`, the coefficients of the solution are
-`⟪eᵢ, X fⱼ⟫ = ⟪eᵢ, C fⱼ⟫ / (αᵢ - βⱼ)`, and `|αᵢ - βⱼ| ≥ δ`, so
+The constant $`\pi / 2` is the mass $`\int |r| = \pi / 2` of the real Haagerup–Zsidó kernel $`r`,
+which inverts the variable outside the unit interval: $`\int r(t) \sin(x t)\, dt = 1 / x` for
+$`|x| \ge 1` ({name}`TauCeti.HaagerupZsido.integral_realKernel_mul_sin`). In orthonormal eigenbases
+with $`A e_i = \alpha_i e_i` and $`B f_j = \beta_j f_j`, the coefficients of the solution are
+$`\langle e_i, X f_j \rangle = \langle e_i, C f_j \rangle / (\alpha_i - \beta_j)`, and
+$`|\alpha_i - \beta_j| \ge \delta`, so
 
-`⟪eᵢ, X fⱼ⟫ = δ⁻¹ ∫ r(t) sin ((αᵢ - βⱼ) t / δ) ⟪eᵢ, C fⱼ⟫ dt`.
+$`\langle e_i, X f_j \rangle = \delta^{-1} \int r(t) \sin((\alpha_i - \beta_j) t / \delta) \langle e_i, C f_j \rangle\, dt`.
 
-Expanding `sin (a - b) = sin a cos b - cos a sin b`, for orthonormal families `(uₗ)` and `(vₗ)` the
-sum `∑ₗ ⟪uₗ, X vₗ⟫` becomes `δ⁻¹ ∫ r(t) g(t) dt`, where
+Expanding $`\sin(a - b) = \sin a \cos b - \cos a \sin b`, for orthonormal families $`(u_l)` and
+$`(v_l)` the sum $`\sum_l \langle u_l, X v_l \rangle` becomes $`\delta^{-1} \int r(t) g(t)\, dt`,
+where
 
-`g(t) = ∑ₗ (⟪sin (t A / δ) uₗ, C cos (t B / δ) vₗ⟫ - ⟪cos (t A / δ) uₗ, C sin (t B / δ) vₗ⟫)`
+$`g(t) = \sum_l \left(\langle \sin(t A / \delta) u_l, C \cos(t B / \delta) v_l \rangle - \langle \cos(t A / \delta) u_l, C \sin(t B / \delta) v_l \rangle\right)`
 
-is built from the functional calculi of `A` and `B`. Since `sin² + cos² = 1`, Ky Fan's maximum
-principle for pairs of contractions (`LinearMap.norm_sum_inner_add_inner_le_kyFanSum`) gives
-`‖g(t)‖ ≤ Kₖ(C)` whenever there are at most `k` vectors in each family, and the variational
-characterization of the Ky Fan sums yields `δ Kₖ(X) ≤ (π / 2) Kₖ(C)`. Working with the real kernel
-and the sine and cosine of `A` and `B` keeps the argument inside the scalar field, so no
-complexification is needed over `ℝ`.
+is built from the functional calculi of $`A` and $`B`. Since $`\sin^2 + \cos^2 = 1`, Ky Fan's
+maximum principle for pairs of contractions ({name}`LinearMap.norm_sum_inner_add_inner_le_kyFanSum`)
+gives $`\|g(t)\| \le K_k(C)` whenever there are at most $`k` vectors in each family, and the
+variational characterization of the Ky Fan sums yields $`\delta K_k(X) \le (\pi / 2) K_k(C)`.
+Working with the real kernel and the sine and cosine of $`A` and $`B` keeps the argument inside the
+scalar field, so no complexification is needed over $`\mathbb{R}`.
 
 ## Separation on invariant subspaces
 
-The separation hypothesis may also be restricted to subspaces: if `S` is invariant under `A`, `T`
-invariant under `B`, `X` takes values in `S` and vanishes on `Tᗮ`, and the eigenvalues of `A` on
-`S` are at distance at least `δ` from those of `B` on `T`, the same bound holds. Replacing `A` by
-`r` on `Sᗮ` and `B` by `-r` on `Tᗮ`, with `r = ‖A‖ + ‖B‖ + δ`, changes neither `A X` nor `X B`,
-and the new scalar eigenvalues are at distance at least `δ` from every other eigenvalue, so the
-bound on the whole spaces applies to the two reduced extensions. This is the form consumed by the
-pairwise `sin Θ` theorem, where `X` is a product of orthogonal projections.
+The separation hypothesis may also be restricted to subspaces: if $`S` is invariant under $`A`, $`T`
+invariant under $`B`, $`X` takes values in $`S` and vanishes on $`T^\perp`, and the eigenvalues of
+$`A` on $`S` are at distance at least $`\delta` from those of $`B` on $`T`, the same bound holds.
+Replacing $`A` by $`r` on $`S^\perp` and $`B` by $`-r` on $`T^\perp`, with
+$`r = \|A\| + \|B\| + \delta`, changes neither $`A X` nor $`X B`, and the new scalar eigenvalues are
+at distance at least $`\delta` from every other eigenvalue, so the bound on the whole spaces applies
+to the two reduced extensions. This is the form consumed by the pairwise $`\sin \Theta` theorem,
+where $`X` is a product of orthogonal projections.
 
 ## Main statements
 
-* `ContinuousLinearMap.mul_kyFanSum_le_pi_div_two_mul_kyFanSum_sylvester_apply`: under pairwise
-  separation by `δ`, `δ Kₖ(X) ≤ (π / 2) Kₖ(A X - X B)` for every `k`.
-* `ContinuousLinearMap.smul_mem_twoSidedUnitaryOrbitHull_sylvester_apply`: the scaled solution
-  `(2 δ / π) X` lies in the convex hull of the two-sided unitary orbit of `A X - X B`.
-* `TauCeti.UnitarilyInvariantSeminorm.mul_map_le_pi_div_two_mul_map_sylvester_apply`: under
-  pairwise separation by `δ`, `δ N(X) ≤ (π / 2) N(A X - X B)` for every unitarily invariant
-  seminorm `N`.
-* `TauCeti.UnitarilyInvariantSeminorm.mul_map_le_pi_div_two_mul_map_sylvester_apply_of_mem`: the
-  same bound with the separation restricted to invariant subspaces `S` and `T`, for `X` taking
-  values in `S` and vanishing on `Tᗮ`.
+* {forward}`ContinuousLinearMap.mul_kyFanSum_le_pi_div_two_mul_kyFanSum_sylvester_apply`: under
+  pairwise separation by $`\delta`, $`\delta K_k(X) \le (\pi / 2) K_k(A X - X B)` for every $`k`.
+* {forward}`ContinuousLinearMap.smul_mem_twoSidedUnitaryOrbitHull_sylvester_apply`: the scaled
+  solution $`(2 \delta / \pi) X` lies in the convex hull of the two-sided unitary orbit of
+  $`A X - X B`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.mul_map_le_pi_div_two_mul_map_sylvester_apply`: under
+  pairwise separation by $`\delta`, $`\delta N(X) \le (\pi / 2) N(A X - X B)` for every unitarily
+  invariant seminorm $`N`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.mul_map_le_pi_div_two_mul_map_sylvester_apply_of_mem`:
+  the same bound with the separation restricted to invariant subspaces $`S` and $`T`, for $`X`
+  taking values in $`S` and vanishing on $`T^\perp`.
 
 ## References
 
 * R. Bhatia, C. Davis, A. McIntosh, *Perturbation of spectral subspaces and solution of linear
-  operator equations*, Linear Algebra Appl. **52/53** (1983), 45–67.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VII.2.
-* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant `π / 2`; see the account in
-  S. Albeverio, K. A. Makarov, A. K. Motovilov, *Graph subspaces and the spectral shift function*,
-  Canad. J. Math. **55** (2003), 449–503.
+  operator equations*, Linear Algebra Appl. *52/53* (1983), 45–67.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VII.2.
+* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant $`\pi / 2`; see the account in
+  S. Albeverio, K. A. Makarov, A. K. Motovilov, _Graph subspaces and the spectral shift function_,
+  Canad. J. Math. *55* (2003), 449–503.
 -/
 
 public section
@@ -92,10 +101,13 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   {A : E →L[𝕜] E} {B : F →L[𝕜] F} {δ : ℝ}
 
-/-- The phase-twisted coefficient sum of `C : F →ₗ[𝕜] E` against families `(uₗ)` and `(vₗ)`,
-written through the functional calculi of symmetric `S` and `T`: with `S eᵢ = αᵢ eᵢ` and
-`T fⱼ = βⱼ fⱼ`, the sum `∑ₗ (⟪sin (τS) uₗ, C cos (τT) vₗ⟫ + ⟪cos (τS) uₗ, C (-sin (τT)) vₗ⟫)` is
-`∑ₗ ∑ᵢ ∑ⱼ ⟪uₗ, eᵢ⟫ ⟪eᵢ, C fⱼ⟫ ⟪fⱼ, vₗ⟫ sin ((αᵢ - βⱼ) τ)`. -/
+/-- The phase-twisted coefficient sum of {lean}`C : F →ₗ[𝕜] E` against families $`(u_l)` and
+$`(v_l)`, written through the functional calculi of symmetric {lean}`S` and {lean}`T`: with
+$`S e_i = \alpha_i e_i` and $`T f_j = \beta_j f_j`, the sum
+$`\sum_l \left(\langle \sin(\tau S) u_l, C \cos(\tau T) v_l \rangle + \langle \cos(\tau S) u_l, C (-\sin(\tau T)) v_l \rangle\right)`
+is
+$`\sum_l \sum_i \sum_j \langle u_l, e_i \rangle \langle e_i, C f_j \rangle \langle f_j, v_l \rangle \sin((\alpha_i - \beta_j) \tau)`.
+-/
 private theorem sum_inner_cfc_add_inner_cfc {n m p : ℕ} {S : E →ₗ[𝕜] E} {T : F →ₗ[𝕜] F}
     (hS : S.IsSymmetric) (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) (hm : finrank 𝕜 F = m)
     (C : F →ₗ[𝕜] E) (u : Fin p → E) (v : Fin p → F) (τ : ℝ) :
@@ -122,8 +134,9 @@ private theorem sum_inner_cfc_add_inner_cfc {n m p : ℕ} {S : E →ₗ[𝕜] E}
   push_cast
   ring
 
-/-- The phase-twisted coefficient sums of `C : F →ₗ[𝕜] E` against orthonormal families of `p`
-vectors are bounded by the Ky Fan `p`-sum of `C`, since `sin² + cos² = 1`. -/
+/-- The phase-twisted coefficient sums of {lean}`C : F →ₗ[𝕜] E` against orthonormal families of
+{lean}`p` vectors are bounded by the Ky Fan {lean}`p`-sum of {lean}`C`, since
+$`\sin^2 + \cos^2 = 1`. -/
 private theorem norm_sum_inner_cfc_add_inner_cfc_le_kyFanSum {p : ℕ} {S : E →ₗ[𝕜] E}
     {T : F →ₗ[𝕜] F} (hS : S.IsSymmetric) (hT : T.IsSymmetric) (C : F →ₗ[𝕜] E) {u : Fin p → E}
     {v : Fin p → F} (hu : Orthonormal 𝕜 u) (hv : Orthonormal 𝕜 v) (τ : ℝ) :
@@ -139,10 +152,12 @@ private theorem norm_sum_inner_cfc_add_inner_cfc_le_kyFanSum {p : ℕ} {S : E �
       (g := fun ν ↦ -Real.sin (ν * τ))
       (fun ν _ ↦ by rw [neg_sq, add_comm, Real.sin_sq_add_cos_sq]) x).le) hu hv
 
-/-- **The integral representation of the Sylvester solution.** If every eigenvalue of `A` is at
-distance at least `δ > 0` from every eigenvalue of `B`, then for families `(uₗ)` and `(vₗ)` the
-coefficient sum `∑ₗ ⟪uₗ, X vₗ⟫` is `δ⁻¹` times the integral, against the real Haagerup–Zsidó
-kernel, of the phase-twisted coefficient sums of `A X - X B` at `τ = t / δ`. -/
+/-- *The integral representation of the Sylvester solution.* If every eigenvalue of {lean}`A` is at
+distance at least $`\delta > 0` from every eigenvalue of {lean}`B`, then for families $`(u_l)` and
+$`(v_l)` the coefficient sum $`\sum_l \langle u_l, X v_l \rangle` is $`\delta^{-1}` times the
+integral, against the real Haagerup–Zsidó kernel, of the phase-twisted coefficient sums of
+$`A X - X B` at $`\tau = t / \delta`.
+-/
 private theorem sum_inner_eq_inv_mul_integral_realKernel_mul {p : ℕ}
     (hA : (A : E →ₗ[𝕜] E).IsSymmetric) (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     (h : End.PointSpectraSeparated (A : E →ₗ[𝕜] E) ⊤ (B : F →ₗ[𝕜] F) ⊤ δ) (hδ : 0 < δ)
@@ -190,11 +205,12 @@ private theorem sum_inner_eq_inv_mul_integral_realKernel_mul {p : ℕ}
         rw [Finset.sum_comm (s := univ (α := Fin p))]
         exact sum_congr rfl fun j _ ↦ sum_congr rfl fun l _ ↦ mul_comm _ _
 
-/-- **The simultaneous Ky Fan estimate for the Sylvester equation.** Let `A` and `B` be symmetric
-operators on finite-dimensional inner product spaces. If every eigenvalue of `A` is at distance at
-least `δ` from every eigenvalue of `B`, then for every `k` the Ky Fan `k`-sums satisfy
-`δ Kₖ(X) ≤ (π / 2) Kₖ(A X - X B)`. In particular every solution of the Sylvester equation
-`A X - X B = C` satisfies `δ Kₖ(X) ≤ (π / 2) Kₖ(C)` for all `k` at once. -/
+/-- *The simultaneous Ky Fan estimate for the Sylvester equation.* Let {lean}`A` and {lean}`B` be
+symmetric operators on finite-dimensional inner product spaces. If every eigenvalue of {lean}`A` is
+at distance at least {lean}`δ` from every eigenvalue of {lean}`B`, then for every {lean}`k` the Ky
+Fan {lean}`k`-sums satisfy $`\delta K_k(X) \le (\pi / 2) K_k(A X - X B)`. In particular every
+solution of the Sylvester equation $`A X - X B = C` satisfies $`\delta K_k(X) \le (\pi / 2) K_k(C)`
+for all {lean}`k` at once. -/
 theorem mul_kyFanSum_le_pi_div_two_mul_kyFanSum_sylvester_apply
     (hA : (A : E →ₗ[𝕜] E).IsSymmetric) (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     (h : End.PointSpectraSeparated (A : E →ₗ[𝕜] E) ⊤ (B : F →ₗ[𝕜] F) ⊤ δ) (X : F →L[𝕜] E)
@@ -219,10 +235,10 @@ theorem mul_kyFanSum_le_pi_div_two_mul_kyFanSum_sylvester_apply
                 (C.kyFanSum_mono hp)) (abs_nonneg _))
     _ = π / 2 * C.kyFanSum k := by rw [integral_mul_const, integral_abs_realKernel]
 
-/-- **The unitary-orbit form of the pairwise Sylvester bound.** Let `A` and `B` be symmetric
-operators on finite-dimensional inner product spaces. If every eigenvalue of `A` is at distance at
-least `δ ≥ 0` from every eigenvalue of `B`, then `(2 δ / π) X` lies in the convex hull of the
-two-sided unitary orbit `{U (A X - X B) V}` of `A X - X B`. -/
+/-- *The unitary-orbit form of the pairwise Sylvester bound.* Let {lean}`A` and {lean}`B` be
+symmetric operators on finite-dimensional inner product spaces. If every eigenvalue of {lean}`A` is
+at distance at least $`\delta \ge 0` from every eigenvalue of {lean}`B`, then $`(2 \delta / \pi) X`
+lies in the convex hull of the two-sided unitary orbit $`\{U (A X - X B) V\}` of $`A X - X B`. -/
 theorem smul_mem_twoSidedUnitaryOrbitHull_sylvester_apply (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     (h : End.PointSpectraSeparated (A : E →ₗ[𝕜] E) ⊤ (B : F →ₗ[𝕜] F) ⊤ δ) (hδ : 0 ≤ δ)
@@ -246,11 +262,11 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   {A : E →L[𝕜] E} {B : F →L[𝕜] F} {δ : ℝ}
 
-/-- **The pairwise Sylvester bound.** Let `A` and `B` be symmetric operators on finite-dimensional
-inner product spaces. If every eigenvalue of `A` is at distance at least `δ` from every eigenvalue
-of `B`, then `δ N(X) ≤ (π / 2) N(A X - X B)` for every unitarily invariant seminorm `N`. In
-particular every solution of the Sylvester equation `A X - X B = C` satisfies
-`δ N(X) ≤ (π / 2) N(C)`. -/
+/-- *The pairwise Sylvester bound.* Let {lean}`A` and {lean}`B` be symmetric operators on
+finite-dimensional inner product spaces. If every eigenvalue of {lean}`A` is at distance at least
+{lean}`δ` from every eigenvalue of {lean}`B`, then $`\delta N(X) \le (\pi / 2) N(A X - X B)` for
+every unitarily invariant seminorm {lean}`N`. In particular every solution of the Sylvester equation
+$`A X - X B = C` satisfies $`\delta N(X) \le (\pi / 2) N(C)`. -/
 theorem mul_map_le_pi_div_two_mul_map_sylvester_apply (N : UnitarilyInvariantSeminorm 𝕜 F E)
     (hA : (A : E →ₗ[𝕜] E).IsSymmetric) (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     (h : End.PointSpectraSeparated (A : E →ₗ[𝕜] E) ⊤ (B : F →ₗ[𝕜] F) ⊤ δ) (X : F →L[𝕜] E) :
@@ -264,11 +280,12 @@ theorem mul_map_le_pi_div_two_mul_map_sylvester_apply (N : UnitarilyInvariantSem
   calc δ * N X = π / 2 * (2 * δ / π * N X) := by field_simp
     _ ≤ π / 2 * N (A.sylvester B X) := by gcongr
 
-/-- **The pairwise Sylvester bound on invariant subspaces.** Let `A` and `B` be symmetric operators
-on finite-dimensional inner product spaces, let `S` be invariant under `A` and `T` invariant under
-`B`, and let `X` take values in `S` and vanish on `Tᗮ`. If every eigenvalue of `A` on `S` is at
-distance at least `δ` from every eigenvalue of `B` on `T`, then `δ N(X) ≤ (π / 2) N(A X - X B)`
-for every unitarily invariant seminorm `N`. -/
+/-- *The pairwise Sylvester bound on invariant subspaces.* Let {lean}`A` and {lean}`B` be symmetric
+operators on finite-dimensional inner product spaces, let {lean}`S` be invariant under {lean}`A` and
+{lean}`T` invariant under {lean}`B`, and let {lean}`X` take values in {lean}`S` and vanish on
+{lean}`Tᗮ`. If every eigenvalue of {lean}`A` on {lean}`S` is at distance at least {lean}`δ` from
+every eigenvalue of {lean}`B` on {lean}`T`, then $`\delta N(X) \le (\pi / 2) N(A X - X B)` for every
+unitarily invariant seminorm {lean}`N`. -/
 theorem mul_map_le_pi_div_two_mul_map_sylvester_apply_of_mem
     (N : UnitarilyInvariantSeminorm 𝕜 F E) (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hB : (B : F →ₗ[𝕜] F).IsSymmetric) {S : Submodule 𝕜 E} {T : Submodule 𝕜 F}

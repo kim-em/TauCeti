@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.Matrix.CharPowerSeries.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Principal-minor series from two-sided matrix bounds
 
-A bound `‖A i j‖ ≤ c i * d j` controls each principal minor by the product of
-`c i * d i` over its indices. If these diagonal products tend to zero cofinitely,
+A bound $`\|A(i, j)\| \le c(i) \cdot d(j)` controls each principal minor by the product of
+$`c(i) \cdot d(i)` over its indices. If these diagonal products tend to zero cofinitely,
 the principal-minor sums converge and their power series is entire. Neither the
 rows nor the columns of the matrix need admit a null uniform majorant.
 
-In particular, for `0 < σ < 1`, an entry bound `σ ^ (w i - w' j)` and cofinite
-growth of the integer differences `w i - w' i` suffice. The stronger bound
-`σ ^ max (w i - w' j) 0` also suffices, since increasing the exponent decreases
+In particular, for $`0 < \sigma < 1`, an entry bound $`\sigma^{w i - w' j}` and cofinite
+growth of the integer differences $`w(i) - w'(i)` suffice. The stronger bound
+$`\sigma^{\max(w(i) - w'(j), 0)}` also suffices, since increasing the exponent decreases
 its power. Negative diagonal differences are retained: their factors can exceed
 one, but the null family of diagonal products is still bounded.
 
@@ -30,8 +32,8 @@ intertwining.
 ## References
 
 * J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach
-  p-adiques*, Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
-* K. S. Kedlaya, *A little p-adic numerical analysis*, MIT 18.787 notes (2007), §3.
+  p-adiques*, Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
+* K. S. Kedlaya, _A little p-adic numerical analysis_, MIT 18.787 notes (2007), §3.
 -/
 
 public section
@@ -77,7 +79,7 @@ theorem isRestricted_charPowerSeries_of_two_sided {A : Matrix ι ι R} {c d : ι
     A.charPowerSeries.IsRestricted ρ :=
   isRestricted_charPowerSeries_of_le_prod (norm_principalMinor_le_prod_mul hA) hcd ρ
 
-/-- Any lower bound for the sum of diagonal weight differences over size-`n` sets
+/-- Any lower bound for the sum of diagonal weight differences over size-{lean}`n` sets
 gives a coefficient bound for the principal-minor series. -/
 theorem norm_charCoeff_le_zpow {A : Matrix ι ι R} {σ : ℝ} (hσ₀ : 0 < σ) (hσ₁ : σ ≤ 1)
     {w w' : ι → ℤ} (hA : ∀ i j, ‖A i j‖ ≤ σ ^ (w i - w' j)) {n : ℕ} {m : ℤ}

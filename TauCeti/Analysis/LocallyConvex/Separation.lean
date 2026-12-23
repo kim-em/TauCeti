@@ -9,36 +9,41 @@ public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.LinearAlgebra.Ray
 import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functional separation in locally convex spaces
 
-Over `ℝ` or `ℂ` (`RCLike 𝕜`), local convexity with respect to the canonical partial order on `𝕜`
-agrees with real local convexity (`TauCeti.locallyConvexSpace_RCLike_iff`), and the geometric
-Hahn–Banach theorem supplies `SeparatingDual 𝕜 E` for every `T₁` locally convex space
-(`TauCeti.instSeparatingDualOfLocallyConvexSpace`).
+Over $`\mathbb{R}` or $`\mathbb{C}` ({forward_lean}`RCLike 𝕜`), local convexity with respect to the
+canonical partial order on $`\mathbb{k}` agrees with real local convexity
+({forward}`TauCeti.locallyConvexSpace_RCLike_iff`), and the geometric Hahn–Banach theorem supplies
+{forward_lean}`SeparatingDual 𝕜 E` for every $`T_1` locally convex space
+({forward}`TauCeti.instSeparatingDualOfLocallyConvexSpace`).
 
-Two vectors `d₁` and `d₂` of a real locally convex Hausdorff space with `0 ∉ [-d₁, d₂]`, that is,
-both nonzero and not on a common ray from `0`, are separated by a continuous functional `ℓ` with
-`ℓ d₁ < 0 < ℓ d₂`. This is the geometric Hahn--Banach theorem
-`geometric_hahn_banach_point_closed` applied to the point `0` and the segment `[-d₁, d₂]`. Both
-strict inequalities are open conditions, so `ℓ` can moreover be perturbed to be nonzero at any
-prescribed nonzero vector, along a functional not vanishing there. Equivalently, two nonzero
-vectors `u` and `v` that do not point in opposite directions are both positive for some
-continuous functional.
+Two vectors $`d_1` and $`d_2` of a real locally convex Hausdorff space with $`0 \notin [-d_1, d_2]`,
+that is, both nonzero and not on a common ray from $`0`, are separated by a continuous functional
+$`\mathcal{l}` with $`\mathcal{l} d_1 < 0 < \mathcal{l} d_2`. This is the geometric Hahn--Banach
+theorem {name}`geometric_hahn_banach_point_closed` applied to the point $`0` and the segment
+$`[-d_1, d_2]`. Both strict inequalities are open conditions, so $`\mathcal{l}` can moreover be
+perturbed to be nonzero at any prescribed nonzero vector, along a functional not vanishing there.
+Equivalently, two nonzero vectors $`u` and $`v` that do not point in opposite directions are both
+positive for some continuous functional.
 
 ## Main results
 
-* `TauCeti.locallyConvexSpace_RCLike_iff`: local convexity over `𝕜` (`RCLike 𝕜`) agrees with local
-  convexity over `ℝ`.
-* `TauCeti.instSeparatingDualOfLocallyConvexSpace`: continuous `𝕜`-linear functionals separate
-  points of any `T₁` locally convex space over `ℝ` or `ℂ`.
-* `TauCeti.exists_strongDual_neg_pos_ne_zero`: a functional negative on `d₁`, positive on `d₂`,
-  and nonzero at a prescribed vector `u`.
-* `TauCeti.exists_strongDual_pos_of_not_sameRay_neg`: two nonzero vectors that do not point in
-  opposite directions are both positive for some continuous functional.
-* `TauCeti.add_smul_notMem_of_linearMap_lt`: a ray along which a separating linear functional is
-  nonincreasing avoids the separated set.
+* {forward}`TauCeti.locallyConvexSpace_RCLike_iff`: local convexity over $`\mathbb{k}`
+  ({forward_lean}`RCLike 𝕜`) agrees with local convexity over $`\mathbb{R}`.
+* {forward}`TauCeti.instSeparatingDualOfLocallyConvexSpace`: continuous $`\mathbb{k}`-linear
+  functionals separate points of any $`T_1` locally convex space over $`\mathbb{R}` or
+  $`\mathbb{C}`.
+* {forward}`TauCeti.exists_strongDual_neg_pos_ne_zero`: a functional negative on $`d_1`, positive on
+  $`d_2`, and nonzero at a prescribed vector $`u`.
+* {forward}`TauCeti.exists_strongDual_pos_of_not_sameRay_neg`: two nonzero vectors that do not point
+  in opposite directions are both positive for some continuous functional.
+* {forward}`TauCeti.add_smul_notMem_of_linearMap_lt`: a ray along which a separating linear
+  functional is nonincreasing avoids the separated set.
 -/
 
 public section
@@ -51,15 +56,15 @@ section RCLike
 
 open scoped ComplexOrder
 
-/-- Over `ℝ` or `ℂ`, local convexity with respect to the canonical order on `𝕜` is equivalent to
-local convexity over `ℝ`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, local convexity with respect to the canonical order on
+{lean}`𝕜` is equivalent to local convexity over $`\mathbb{R}`. -/
 theorem locallyConvexSpace_RCLike_iff {𝕜 E : Type*} [RCLike 𝕜] [AddCommMonoid E] [Module 𝕜 E]
     [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] :
     LocallyConvexSpace 𝕜 E ↔ LocallyConvexSpace ℝ E := by
   simp_rw [locallyConvexSpace_iff, convex_RCLike_iff_convex_real]
 
-/-- In a `T₁` locally convex topological vector space over `ℝ` or `ℂ`, continuous `𝕜`-linear
-functionals separate points. -/
+/-- In a $`T_1` locally convex topological vector space over $`\mathbb{R}` or $`\mathbb{C}`,
+continuous {lean}`𝕜`-linear functionals separate points. -/
 instance instSeparatingDualOfLocallyConvexSpace {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E]
     [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
     [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E] [T1Space E] : SeparatingDual 𝕜 E :=
@@ -71,9 +76,9 @@ end RCLike
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T2Space E]
 
-/-- Two vectors with `0 ∉ [-d₁, d₂]`, that is nonzero and not on a common ray from `0`, are
-separated by a continuous functional which is negative on `d₁` and positive on `d₂`; it can be
-chosen nonzero at any prescribed nonzero vector `u`. -/
+/-- Two vectors with $`0 \notin [-d_1, d_2]`, that is nonzero and not on a common ray from $`0`, are
+separated by a continuous functional which is negative on {lean}`d₁` and positive on {lean}`d₂`; it
+can be chosen nonzero at any prescribed nonzero vector {lean}`u`. -/
 theorem exists_strongDual_neg_pos_ne_zero {d₁ d₂ : E} (h : (0 : E) ∉ segment ℝ (-d₁) d₂)
     {u : E} (hu : u ≠ 0) :
     ∃ ℓ : StrongDual ℝ E, ℓ d₁ < 0 ∧ 0 < ℓ d₂ ∧ ℓ u ≠ 0 := by
@@ -93,9 +98,9 @@ theorem exists_strongDual_neg_pos_ne_zero {d₁ d₂ : E} (h : (0 : E) ∉ segme
     exact ⟨f + ε • ℓ₀, hε₁, hε₂, by simpa [hfu, hℓ₀] using hε⟩
   · exact ⟨f, h₁, h₂, hfu⟩
 
-/-- Two nonzero vectors `u` and `v` that do not point in opposite directions,
-`¬SameRay ℝ u (-v)`, are both positive for some continuous linear functional. The hypothesis
-says exactly that `0` is not on the segment `[u, v]`. -/
+/-- Two nonzero vectors {lean}`u` and {lean}`v` that do not point in opposite directions,
+{lean}`¬SameRay ℝ u (-v)`, are both positive for some continuous linear functional. The hypothesis
+says exactly that $`0` is not on the segment $`[u, v]`. -/
 theorem exists_strongDual_pos_of_not_sameRay_neg {u v : E} (h : ¬SameRay ℝ u (-v)) :
     ∃ L : StrongDual ℝ E, 0 < L u ∧ 0 < L v := by
   obtain ⟨L, hu, hv, -⟩ := exists_strongDual_neg_pos_ne_zero (d₁ := -u) (d₂ := v)

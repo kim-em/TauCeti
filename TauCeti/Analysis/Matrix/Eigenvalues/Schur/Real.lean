@@ -13,6 +13,9 @@ public import TauCeti.RingTheory.Polynomial.RootEnumeration
 import TauCeti.Analysis.Matrix.Eigenvalues.Schur.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Block
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Schur forms
@@ -23,45 +26,47 @@ real substitute is a block upper triangular matrix with diagonal blocks of order
 real eigenvalues, and of order two, each carrying a pair of conjugate nonreal eigenvalues. This
 file sets up that normal form, which rests on two facts about real spectra.
 
-* A real `2 × 2` matrix has no real eigenvalue exactly when the discriminant of its characteristic
-  polynomial is negative; for `[[a, b], [c, d]]` this discriminant is `(a - d) ^ 2 + 4 b c`. This
-  criterion, `Matrix.forall_eval_charpoly_ne_zero_iff_discr_neg`, is proved with the other facts
-  about matrix discriminants in `TauCeti.LinearAlgebra.Matrix.Charpoly.Discriminant`.
+* A real $`2 \times 2` matrix has no real eigenvalue exactly when the discriminant of its
+  characteristic polynomial is negative; for $`[[a, b], [c, d]]` this discriminant is
+  $`(a - d)^2 + 4 b c`. This criterion, {name}`Matrix.forall_eval_charpoly_ne_zero_iff_discr_neg`,
+  is proved with the other facts about matrix discriminants in
+  {module}`TauCeti.LinearAlgebra.Matrix.Charpoly.Discriminant`.
 * When all eigenvalues of a real matrix are real, the matrix is orthogonally similar to an upper
-  triangular matrix with these eigenvalues on the diagonal, in any prescribed order. The spectrum
-  is read in `ℂ`: the hypothesis is that `d` enumerates the complex roots of the characteristic
-  polynomial with multiplicity (`Polynomial.IsRootEnumeration`).
+  triangular matrix with these eigenvalues on the diagonal, in any prescribed order. The spectrum is
+  read in $`\mathbb{C}`: the hypothesis is that $`d` enumerates the complex roots of the
+  characteristic polynomial with multiplicity ({name}`Polynomial.IsRootEnumeration`).
 
-The predicate `Matrix.IsRealSchurForm T b` says that `T` is in real Schur form for the block map
-`b`, which assigns every index to a block: `b` is monotone, `T` is block upper triangular for `b`,
-and every block has order one, or order two and no real eigenvalue. A real Schur form is upper
-Hessenberg, and its nonzero entries below the diagonal lie in blocks of order two. Its
-characteristic polynomial is the product of those of its diagonal blocks.
+The predicate {forward}`Matrix.IsRealSchurForm` applied to $`T` and $`b` says that $`T` is in real
+Schur form for the block map $`b`, which assigns every index to a block: $`b` is monotone, $`T` is
+block upper triangular for $`b`, and every block has order one, or order two and no real eigenvalue.
+A real Schur form is upper Hessenberg, and its nonzero entries below the diagonal lie in blocks of
+order two. Its characteristic polynomial is the product of those of its diagonal blocks.
 
 ## Main definitions
 
-* `Matrix.IsRealSchurForm T b`: `T` is in real Schur form for the block map `b`.
+* {forward}`Matrix.IsRealSchurForm` applied to $`T` and $`b`: $`T` is in real Schur form for the
+  block map $`b`.
 
 ## Main results
 
-* `Matrix.exists_orthogonal_isUpperTriangular_diag_iff`: **real triangularization.** A real
-  matrix `A` has an orthogonal `Q` with `Qᵀ A Q` upper triangular with diagonal `d` exactly when
-  `d` enumerates the complex eigenvalues of `A` with multiplicity.
-* `Matrix.IsRealSchurForm.charpoly_eq_prod`: the characteristic polynomial of a real Schur form is
-  the product of those of its diagonal blocks.
-* `Matrix.IsRealSchurForm.isUpperHessenberg`: a real Schur form is upper Hessenberg.
-* `Matrix.IsRealSchurForm.card_eq_two_of_apply_ne_zero`: a nonzero entry below the diagonal lies
-  in a block of order two.
-* `Matrix.isRealSchurForm_id_iff`: the real Schur forms with blocks of order one only are the upper
-  triangular matrices.
-* `Matrix.isRealSchurForm_const_iff_discr_neg`: a real `2 × 2` matrix is a real Schur form with a
-  single block exactly when its discriminant is negative.
+* {forward}`Matrix.exists_orthogonal_isUpperTriangular_diag_iff`: *real triangularization.* A real
+  matrix $`A` has an orthogonal $`Q` with $`Q^T A Q` upper triangular with diagonal $`d` exactly
+  when $`d` enumerates the complex eigenvalues of $`A` with multiplicity.
+* {forward}`Matrix.IsRealSchurForm.charpoly_eq_prod`: the characteristic polynomial of a real Schur
+  form is the product of those of its diagonal blocks.
+* {forward}`Matrix.IsRealSchurForm.isUpperHessenberg`: a real Schur form is upper Hessenberg.
+* {forward}`Matrix.IsRealSchurForm.card_eq_two_of_apply_ne_zero`: a nonzero entry below the diagonal
+  lies in a block of order two.
+* {forward}`Matrix.isRealSchurForm_id_iff`: the real Schur forms with blocks of order one only are
+  the upper triangular matrices.
+* {forward}`Matrix.isRealSchurForm_const_iff_discr_neg`: a real $`2 \times 2` matrix is a real Schur
+  form with a single block exactly when its discriminant is negative.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, Cambridge University Press, 1985:
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, Cambridge University Press, 1985:
   Theorem 2.3.1 (p. 79) and Theorem 2.3.4 (p. 82).
-* J. W. Demmel, *Applied Numerical Linear Algebra*, SIAM, 1997: Theorem 4.3 (p. 147).
+* J. W. Demmel, _Applied Numerical Linear Algebra_, SIAM, 1997: Theorem 4.3 (p. 147).
 -/
 
 public section
@@ -70,11 +75,11 @@ open Polynomial
 
 namespace Matrix
 
-/-- **Real triangularization.** A real matrix `A` is orthogonally similar to an upper triangular
-matrix with diagonal `d` exactly when `d` enumerates the eigenvalues of `A` in `ℂ` with their
-algebraic multiplicities. In particular, a real matrix whose eigenvalues are all real is
-orthogonally similar to an upper triangular matrix with these eigenvalues on the diagonal, in any
-prescribed order. -/
+/-- *Real triangularization.* A real matrix {lean}`A` is orthogonally similar to an upper triangular
+matrix with diagonal {lean}`d` exactly when {lean}`d` enumerates the eigenvalues of {lean}`A` in
+$`\mathbb{C}` with their algebraic multiplicities. In particular, a real matrix whose eigenvalues
+are all real is orthogonally similar to an upper triangular matrix with these eigenvalues on the
+diagonal, in any prescribed order. -/
 theorem exists_orthogonal_isUpperTriangular_diag_iff {ι : Type*} [Fintype ι] [LinearOrder ι]
     (A : Matrix ι ι ℝ) (d : ι → ℝ) :
     (∃ Q ∈ orthogonalGroup ι ℝ, (Qᵀ * A * Q).IsUpperTriangular ∧ (Qᵀ * A * Q).diag = d) ↔
@@ -89,10 +94,10 @@ section RealSchurForm
 
 variable {ι α : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder α]
 
-/-- `T` is in **real Schur form** for the block map `b : ι → α`, which assigns every index to a
-block: `b` is monotone, `T` is block upper triangular for `b`, and every block has one index, or
-two indices and a diagonal block `T.toSquareBlock b a` without real eigenvalues. Every `a : α`
-is a block, so `b` is onto. -/
+/-- {lean}`T` is in *real Schur form* for the block map $`b : \iota \to \alpha`, which assigns every
+index to a block: {lean}`b` is monotone, {lean}`T` is block upper triangular for {lean}`b`, and
+every block has one index, or two indices and a diagonal block {lean}`T.toSquareBlock b` at $`a`
+without real eigenvalues. Every $`a : \alpha` is a block, so {lean}`b` is onto. -/
 structure IsRealSchurForm [Preorder ι] (T : Matrix ι ι ℝ) (b : ι → α) : Prop where
   /-- The blocks are intervals of indices, in increasing order. -/
   monotone : Monotone b
@@ -162,8 +167,8 @@ theorem isRealSchurForm_id_iff [LinearOrder ι] {T : Matrix ι ι ℝ} :
     IsRealSchurForm T id ↔ T.IsUpperTriangular :=
   ⟨IsRealSchurForm.blockTriangular, fun h ↦ ⟨monotone_id, h, fun _ ↦ .inl (by simp)⟩⟩
 
-/-- A real `2 × 2` matrix is a real Schur form with a single block exactly when its discriminant is
-negative, that is, when it has no real eigenvalue. -/
+/-- A real $`2 \times 2` matrix is a real Schur form with a single block exactly when its
+discriminant is negative, that is, when it has no real eigenvalue. -/
 theorem isRealSchurForm_const_iff_discr_neg [Preorder ι] (M : Matrix ι ι ℝ)
     (hι : Fintype.card ι = 2) : IsRealSchurForm M (fun _ ↦ ()) ↔ M.discr < 0 := by
   have hcard : Fintype.card {i // (fun _ : ι ↦ ()) i = ()} = 2 := by simp [hι]

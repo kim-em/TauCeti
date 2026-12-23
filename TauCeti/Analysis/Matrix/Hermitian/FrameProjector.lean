@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.ContDiff
 public import TauCeti.LinearAlgebra.Matrix.Hermitian.FrameProjector
 
+set_option doc.verso true
+
 /-!
 # Smooth dependence of the Hermitian frame projector
 
@@ -20,7 +22,7 @@ open scoped ContDiff Matrix Matrix.Norms.Frobenius
 
 namespace Matrix
 
-/-- The frame projector is real-analytic (smooth of order `ω`) at frames with invertible Gram
+/-- The frame projector is real-analytic (smooth of order $`\omega`) at frames with invertible Gram
 matrix, in the Frobenius norms. -/
 theorem contDiffAt_frameProjector {𝕜 : Type*} [RCLike 𝕜] {n m : Type*} [Fintype n] [Fintype m]
     [DecidableEq m] {J : Matrix n n 𝕜} {X : Matrix n m 𝕜}

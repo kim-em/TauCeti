@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.LocallyConvex.WeakDual.Annihilator
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
+set_option doc.verso true
+
 /-!
 # Weak-star density and separation of points
 
@@ -16,11 +18,11 @@ weak-star dense exactly when its members separate points of the original space. 
 weak-star approximation of functionals with scalar tests of vector-valued functions. The space
 need not be complete or separable. The closure calculation uses the weak-star double-annihilator
 theorem
-`Submodule.map_orthogonalBilin_flip_orthogonalBilin_eq_topologicalClosure`.
+{name}`Submodule.map_orthogonalBilin_flip_orthogonalBilin_eq_topologicalClosure`.
 
 ## References
 
-* Megginson, *An Introduction to Banach Space Theory*, §2.6.
+* Megginson, _An Introduction to Banach Space Theory_, §2.6.
 -/
 
 public section

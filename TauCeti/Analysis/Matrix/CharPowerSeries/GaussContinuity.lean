@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.CharPowerSeries.Continuity
 public import TauCeti.RingTheory.PowerSeries.GaussNorm
 
+set_option doc.verso true
+
 /-!
 # Gauss convergence of principal-minor series
 
@@ -19,8 +21,8 @@ Coefficientwise convergence alone, without uniform control of the tails, does no
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
 -/
 
 public section

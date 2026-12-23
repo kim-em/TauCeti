@@ -10,6 +10,9 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Order.ProjIcc
 public import TauCeti.Topology.UnitInterval.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing paths by finite convex combinations
@@ -25,8 +28,9 @@ smoothness here is expressed by the finite scalar weights, rather than by a norm
 Convex constraints shared by the sampled values are preserved. In particular, when smoothing
 paths of metrics, values fixed on a spatial subset remain fixed there.
 
-The construction uses Mathlib's `SmoothPartitionOfUnity.exists_isSubordinate`, by Yury
-Kudryashov, and `Real.smoothTransition`. It is the usual partition-of-unity smoothing argument.
+The construction uses Mathlib's {name}`SmoothPartitionOfUnity.exists_isSubordinate`, by Yury
+Kudryashov, and {name}`Real.smoothTransition`. It is the usual partition-of-unity smoothing
+argument.
 -/
 
 public section
@@ -42,9 +46,9 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [IsTopologicalAddGroup E]
 
 omit [Module ℝ E] in
-/-- A smooth partition of unity of `[0, 1]` indexed by finitely many sample points of a continuous
-path, whose weight at `i` is supported where `f i - f t` lies in the interior of a neighbourhood
-of zero, and away from an endpoint `t` unless `i` is that endpoint. -/
+/-- A smooth partition of unity of $`[0, 1]` indexed by finitely many sample points of a continuous
+path, whose weight at $`i` is supported where $`f(i) - f(t)` lies in the interior of a neighbourhood
+of zero, and away from an endpoint $`t` unless $`i` is that endpoint. -/
 private theorem exists_smoothPartitionOfUnity_isActive (f : C(unitInterval, E))
     {W : Set E} (hW : W ∈ 𝓝 (0 : E)) :
     ∃ (s : Finset unitInterval) (ρ : SmoothPartitionOfUnity s 𝓘(ℝ) ℝ (Icc (0 : ℝ) 1)),
@@ -85,7 +89,7 @@ private theorem exists_smoothPartitionOfUnity_isActive (f : C(unitInterval, E))
   exact ⟨h.1.1, fun hi0 ↦ by simpa [U, hi0] using h.1.2, fun hi1 ↦ by simpa [U, hi1] using h.2⟩
 
 omit [IsTopologicalAddGroup E] in
-/-- At an endpoint of `[0, 1]`, a partition of unity whose active samples at the endpoint all
+/-- At an endpoint of $`[0, 1]`, a partition of unity whose active samples at the endpoint all
 equal it reproduces the value of the path there. -/
 private theorem sum_smul_eq_of_isActive (f : C(unitInterval, E)) {s : Finset unitInterval}
     (ρ : SmoothPartitionOfUnity s 𝓘(ℝ) ℝ (Icc (0 : ℝ) 1))
@@ -110,9 +114,9 @@ private theorem sum_smul_eq_of_isActive (f : C(unitInterval, E)) {s : Finset uni
   rw [hsum', one_smul]
 
 /-- A continuous path admits finite convex combinations with smooth scalar weights and exact
-endpoint tails. Their error, relative to the path at `unitInterval.smoothTransition (3 * t - 1)`,
-lies in any specified convex neighbourhood of zero. No norm, completeness or local convexity is
-required. -/
+endpoint tails. Their error, relative to the path at
+{forward_lean}`unitInterval.smoothTransition (3 * t - 1)`, lies in any specified convex
+neighbourhood of zero. No norm, completeness or local convexity is required. -/
 theorem exists_smooth_convexCombination_sub_mem (f : C(unitInterval, E))
     {W : Set E} (hW : W ∈ 𝓝 (0 : E)) (hconv : Convex ℝ W) :
     ∃ (s : Finset unitInterval) (w : s → ℝ → ℝ),

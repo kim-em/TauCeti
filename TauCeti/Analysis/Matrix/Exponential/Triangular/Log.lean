@@ -14,6 +14,9 @@ import Mathlib.LinearAlgebra.Matrix.Bilinear
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.DividedDifference
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm of an upper-triangular matrix with positive diagonal
@@ -21,30 +24,33 @@ import TauCeti.Analysis.SpecialFunctions.Exp.DividedDifference
 The matrix exponential takes upper-triangular matrices with real diagonal bijectively onto
 upper-triangular matrices with positive real diagonal. Its inverse is a recursive logarithm:
 recover the leading block and the last diagonal entry, then solve for the last column using
-`Matrix.expColumnCoefficient`. This coefficient is invertible even for repeated diagonal
+{name}`Matrix.expColumnCoefficient`. This coefficient is invertible even for repeated diagonal
 entries, so the logarithm requires no separation assumptions. The resulting formula is
 real analytic wherever the real parts of the input diagonal entries are nonzero.
 
 ## Main results
 
-* `Matrix.triangularLog`: the recursive last-column logarithm.
-* `Matrix.isUpperTriangular_triangularLog` and `im_triangularLog_apply_diag`: the output is
+* {forward}`Matrix.triangularLog`: the recursive last-column logarithm.
+* {forward}`Matrix.isUpperTriangular_triangularLog` and
+  {forward (full := Matrix.im_triangularLog_apply_diag)}`im_triangularLog_apply_diag`: the output is
   upper triangular with real diagonal.
-* `Matrix.triangularLog_apply_diag`: the diagonal is given by the real logarithm.
-* `Matrix.triangularLog_apply_castSucc_castSucc`: the logarithm commutes with taking the leading
-  principal block.
-* `Matrix.triangularLog_apply_castSucc_last`: the last column is recovered by solving the
+* {forward}`Matrix.triangularLog_apply_diag`: the diagonal is given by the real logarithm.
+* {forward}`Matrix.triangularLog_apply_castSucc_castSucc`: the logarithm commutes with taking the
+  leading principal block.
+* {forward}`Matrix.triangularLog_apply_castSucc_last`: the last column is recovered by solving the
   exponential column equation.
-* `Matrix.triangularLog_exp` and `Matrix.exp_triangularLog`: the two inverse equations.
-* `Matrix.bijOn_exp_upperTriangular_realDiagonal`: the exponential bijection on these matrices.
-* `Matrix.contDiffAt_triangularLog` and `Matrix.contDiffOn_triangularLog`: real regularity,
-  including analyticity, on the open nonzero-real-diagonal domain.
+* {forward}`Matrix.triangularLog_exp` and {forward}`Matrix.exp_triangularLog`: the two inverse
+  equations.
+* {forward}`Matrix.bijOn_exp_upperTriangular_realDiagonal`: the exponential bijection on these
+  matrices.
+* {forward}`Matrix.contDiffAt_triangularLog` and {forward}`Matrix.contDiffOn_triangularLog`: real
+  regularity, including analyticity, on the open nonzero-real-diagonal domain.
 
-* `Matrix.triangularLog_apply_lt`: the entry recurrence for the logarithm.
+* {forward}`Matrix.triangularLog_apply_lt`: the entry recurrence for the logarithm.
 
 ## References
 
-* C. F. Van Loan, *Computing Integrals Involving the Matrix Exponential*, IEEE Transactions
+* C. F. Van Loan, _Computing Integrals Involving the Matrix Exponential_, IEEE Transactions
   on Automatic Control 23(3) (1978), 395–404, Theorem 1, pp. 395–396, for the block exponential
   formula used to recover the last column.
 -/
@@ -70,10 +76,10 @@ private def lastColumn {n : ℕ} (X : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜) :
 
 /-- The real-diagonal logarithm of a matrix with positive real diagonal.
 
-On upper-triangular matrices with positive real diagonal this is the inverse of `NormedSpace.exp`.
-The recursion takes the logarithm of the leading block and of the last diagonal entry, then
-solves the last-column equation with `Matrix.expColumnCoefficient`. The same total formula
-produces an upper-triangular real-diagonal matrix for arbitrary input. -/
+On upper-triangular matrices with positive real diagonal this is the inverse of
+{name}`NormedSpace.exp`. The recursion takes the logarithm of the leading block and of the last
+diagonal entry, then solves the last-column equation with {name}`Matrix.expColumnCoefficient`. The
+same total formula produces an upper-triangular real-diagonal matrix for arbitrary input. -/
 def triangularLog : (n : ℕ) → Matrix (Fin n) (Fin n) 𝕜 → Matrix (Fin n) (Fin n) 𝕜
   | 0, _ => 0
   | n + 1, g =>

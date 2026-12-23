@@ -14,6 +14,9 @@ import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 import TauCeti.Topology.Algebra.Group.Baire
 import TauCeti.Topology.Algebra.OpenMapping.Henkel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranges of strong transposes
@@ -22,16 +25,16 @@ The strong transpose of a continuous linear map is given by precomposition. Its 
 annihilates the kernel of the original map. Under completeness and first-countability hypotheses
 and with a Hausdorff polynormable codomain, a closed range gives equality with the annihilator
 by open mapping and Hahn–Banach. This gives the forward direction of closed-range transposition.
-A dense range gives injectivity of the transpose, and a right inverse `j` of `T` separates the
-range of the transpose from every span of functionals vanishing on the image of `j`.
+A dense range gives injectivity of the transpose, and a right inverse $`j` of $`T` separates the
+range of the transpose from every span of functionals vanishing on the image of $`j`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.coe_range_precomp`
-* `ContinuousLinearMap.range_precomp_le_orthogonalBilin_ker`
-* `ContinuousLinearMap.injective_precomp_of_denseRange`
-* `ContinuousLinearMap.disjoint_range_precomp_span`
-* `ContinuousLinearMap.range_precomp_eq_orthogonalBilin_ker`
+* {forward}`ContinuousLinearMap.coe_range_precomp`
+* {forward}`ContinuousLinearMap.range_precomp_le_orthogonalBilin_ker`
+* {forward}`ContinuousLinearMap.injective_precomp_of_denseRange`
+* {forward}`ContinuousLinearMap.disjoint_range_precomp_span`
+* {forward}`ContinuousLinearMap.range_precomp_eq_orthogonalBilin_ker`
 -/
 
 public section
@@ -47,8 +50,8 @@ section Algebraic
 variable [NormedField 𝕜] [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
   [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
 
-/-- The range of the transpose `precomp 𝕜 T` on strong duals, as a set, consists of the
-compositions `b ∘ T`. -/
+/-- The range of the transpose $`\operatorname{precomp}(\mathbb{k}, T)` on strong duals, as a set,
+consists of the compositions $`b \circ T`. -/
 theorem coe_range_precomp (T : E →L[𝕜] F) :
     ((precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).range : Set (StrongDual 𝕜 E)) =
       range fun b : StrongDual 𝕜 F ↦ b.comp T :=
@@ -61,15 +64,17 @@ theorem range_precomp_le_orthogonalBilin_ker (T : E →L[𝕜] F) :
   rintro _ ⟨g, rfl⟩ x hx
   simp_all
 
-/-- If `T` has dense range, then its transpose `precomp 𝕜 T` on strong duals is injective. -/
+/-- If {lean}`T` has dense range, then its transpose $`\operatorname{precomp}(\mathbb{k}, T)` on
+strong duals is injective. -/
 theorem injective_precomp_of_denseRange {T : E →L[𝕜] F} (hT : DenseRange T) :
     Injective (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E) :=
   fun f g hfg ↦ DFunLike.coe_injective <|
     hT.equalizer f.continuous g.continuous (funext fun x ↦ DFunLike.congr_fun hfg x)
 
-/-- If `j : F → E` is a right inverse of `T`, the range of the transpose `precomp 𝕜 T` meets the
-span of any set `s` of functionals vanishing on the image of `j` trivially: every element of the
-span vanishes on the image of `j`, and `b ∘ T` vanishes there only for `b = 0`. -/
+/-- If $`j : F \to E` is a right inverse of {lean}`T`, the range of the transpose
+$`\operatorname{precomp}(\mathbb{k}, T)` meets the span of any set {lean}`s` of functionals
+vanishing on the image of {lean}`j` trivially: every element of the span vanishes on the image of
+{lean}`j`, and $`b \circ T` vanishes there only for $`b = 0`. -/
 theorem disjoint_range_precomp_span {T : E →L[𝕜] F} {j : F → E} (hj : ∀ y, T (j y) = y)
     {s : Set (StrongDual 𝕜 E)} (hs : ∀ ψ ∈ s, ∀ y, ψ (j y) = 0) :
     Disjoint (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).range (Submodule.span 𝕜 s) := by
@@ -96,9 +101,10 @@ variable [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
   [AddCommGroup F] [Module 𝕜 F] [UniformSpace F] [IsUniformAddGroup F] [CompleteSpace F]
   [(𝓝 (0 : F)).IsCountablyGenerated] [PolynormableSpace 𝕜 F] [T2Space F]
 
-/-- If a continuous linear map `T : E →L[𝕜] F` from a complete first-countable uniform
+/-- If a continuous linear map {lean}`T : E →L[𝕜] F` from a complete first-countable uniform
 topological vector space into a complete, first-countable Hausdorff polynormable space has
-closed range, then the range of its transpose `T.precomp 𝕜` is the annihilator of `ker T`. -/
+closed range, then the range of its transpose
+{lean}`(T.precomp 𝕜 : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E)` is the annihilator of $`\ker T`. -/
 theorem range_precomp_eq_orthogonalBilin_ker (T : E →L[𝕜] F)
     (hT : IsClosed (LinearMap.range T.toLinearMap : Set F)) :
     (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).range =

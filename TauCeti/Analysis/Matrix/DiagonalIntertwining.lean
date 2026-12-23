@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.Matrix.CharPowerSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # Principal-minor series under diagonal intertwining
 
-If `A i j * d j = d i * B i j` and every `d i` is regular, corresponding principal
-minors of `A` and `B` agree. Consequently their fixed-cardinality minor families have the
+If $`A(i, j) \cdot d(j) = d(i) \cdot B(i, j)` and every $`d(i)` is regular, corresponding principal
+minors of $`A` and $`B` agree. Consequently their fixed-cardinality minor families have the
 same summability, and their principal-minor coefficients and power series are equal.
 
 This applies to matrices on arbitrary index types over commutative topological rings,
@@ -25,8 +27,8 @@ other, so that both series represent the convergent principal-minor sums.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5, for the principal-minor determinant.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5, for the principal-minor determinant.
 -/
 
 public section

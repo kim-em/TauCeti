@@ -16,23 +16,26 @@ import TauCeti.LinearAlgebra.Vandermonde
 import TauCeti.Topology.Order.FiniteFamily
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local spectral coordinates for self-adjoint matrices
 
 The spectral parametrization takes a real diagonal and conjugates it by a unitary frame.
-Near a fixed frame, the exponential `TauCeti.expStrictUpper` of a skew-adjoint matrix with
+Near a fixed frame, the exponential {name}`TauCeti.expStrictUpper` of a skew-adjoint matrix with
 vanishing diagonal parametrizes the transverse directions. In strict upper-triangular
 coordinates the differential in each such direction multiplies by the corresponding eigenvalue
 gap. This gives the local Vandermonde Jacobian in both the real and complex cases.
 
-The fixed-frame chart `TauCeti.spectralMatrix` takes values in the self-adjoint subspace. Every
-self-adjoint matrix with simple spectrum is the center of an open chart of this form, and in
+The fixed-frame chart {forward}`TauCeti.spectralMatrix` takes values in the self-adjoint subspace.
+Every self-adjoint matrix with simple spectrum is the center of an open chart of this form, and in
 the decreasing chamber its diagonal coordinate is the ordered eigenvalue vector.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), proof of Theorem 2.5.2 and §4.1.
 -/
 

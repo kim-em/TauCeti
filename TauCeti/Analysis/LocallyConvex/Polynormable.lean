@@ -7,26 +7,32 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import TauCeti.Analysis.LocallyConvex.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynormable spaces are the locally convex spaces
 
-Mathlib has two notions of local convexity for a topological vector space `E` over `𝕜 = ℝ` or
-`ℂ`: `PolynormableSpace 𝕜 E`, saying that the topology of `E` is given by the family of all its
-continuous seminorms, and `LocallyConvexSpace 𝕜 E`, saying that every point has a basis of
-neighbourhoods that are convex over `𝕜` for the order `ComplexOrder` (whose nonnegative elements
-are the nonnegative reals). This file shows that they agree
-(`TauCeti.polynormableSpace_iff_locallyConvexSpace`), so that results stated for either class
-apply to the other.
+Mathlib has two notions of local convexity for a topological vector space $`E` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`: {name}`PolynormableSpace` 𝕜 E, saying that the topology
+of $`E` is given by the family of all its continuous seminorms, and {name}`LocallyConvexSpace` 𝕜 E,
+saying that every point has a basis of neighbourhoods that are convex over $`\mathbb{k}` for the
+order {name}`RCLike.toPartialOrder` made available by {lit}`open scoped ComplexOrder` (whose
+nonnegative elements are the nonnegative reals). This file shows that
+they agree ({forward}`TauCeti.polynormableSpace_iff_locallyConvexSpace`), so that results stated for
+either class apply to the other.
 
 A polynormable space is locally convex without any further hypothesis
-(`PolynormableSpace.toLocallyConvexSpace`), since its topology has a basis of seminorm balls at
-zero. This extends to `ℂ` the low-priority instance Mathlib provides over `ℝ`. Conversely
-Mathlib's `LocallyConvexSpace.toPolynormableSpace` presents a locally convex topological vector
-space by the gauges of its absolutely convex open neighbourhoods of zero; it is stated for a space
-with a compatible real structure, which a `𝕜`-module always carries by restriction of scalars.
+({forward}`PolynormableSpace.toLocallyConvexSpace`), since its topology has a basis of seminorm
+balls at zero. This extends to $`\mathbb{C}` the low-priority instance Mathlib provides over
+$`\mathbb{R}`. Conversely Mathlib's {name}`LocallyConvexSpace.toPolynormableSpace` presents a
+locally convex topological vector space by the gauges of its absolutely convex open neighbourhoods
+of zero; it is stated for a space with a compatible real structure, which a $`\mathbb{k}`-module
+always carries by restriction of scalars.
 
-The comparison of local convexity over `𝕜` and over `ℝ` is `TauCeti.locallyConvexSpace_RCLike_iff`.
+The comparison of local convexity over $`\mathbb{k}` and over $`\mathbb{R}` is
+{name}`TauCeti.locallyConvexSpace_RCLike_iff`.
 -/
 
 public section
@@ -35,9 +41,10 @@ open scoped ComplexOrder
 
 variable (𝕜 E : Type*) [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 
-/-- A polynormable space over `ℝ` or `ℂ` is locally convex over the same scalars, for the order
-`ComplexOrder` on `𝕜`. This is not an instance: Mathlib's `LocallyConvexSpace.toPolynormableSpace`
-is an instance in the opposite direction. -/
+/-- A polynormable space over $`\mathbb{R}` or $`\mathbb{C}` is locally convex over the same
+scalars, for the order {name}`RCLike.toPartialOrder` on {lean}`𝕜` (from
+{lit}`open scoped ComplexOrder`). This is not an instance: Mathlib's
+{name}`LocallyConvexSpace.toPolynormableSpace` is an instance in the opposite direction. -/
 theorem PolynormableSpace.toLocallyConvexSpace [PolynormableSpace 𝕜 E] :
     LocallyConvexSpace 𝕜 E := by
   let : Module ℝ E := Module.restrictScalars ℝ 𝕜 E

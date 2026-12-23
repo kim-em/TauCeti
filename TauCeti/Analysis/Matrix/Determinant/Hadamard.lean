@@ -9,27 +9,34 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hadamard's inequality for `Zᴴ * Z`
+# Hadamard's inequality for $`Z^{\mathsf{H}} Z`
 
-Over `𝕜 = ℝ` or `ℂ`, for a rectangular matrix `Z` the real part of `det (Zᴴ * Z)` is at most the
-product of the squared column norms of `Z`. The bound is `Matrix.PosSemidef.re_det_le_prod_re_diag`
-applied to the positive-semidefinite matrix `Zᴴ * Z`, whose diagonal entries are those squared
-column norms.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, for a rectangular matrix $`Z` the real part of
+$`\det(Z^{\mathsf{H}} Z)` is at most the product of the squared column norms of $`Z`. The bound is
+{name}`Matrix.PosSemidef.re_det_le_prod_re_diag` applied to the positive-semidefinite matrix
+$`Z^{\mathsf{H}} Z`, whose diagonal entries are those squared column norms.
 
 ## Main results
 
-* `Matrix.re_det_conjTranspose_mul_self_le_prod`: Hadamard's inequality
-  `re (det (Zᴴ * Z)) ≤ ∏ j, ∑ i, ‖Z i j‖ ^ 2`.
+* {forward}`Matrix.re_det_conjTranspose_mul_self_le_prod`: Hadamard's inequality
+  $`\operatorname{re}(\det(Z^{\mathsf{H}} Z)) \le \prod_j \sum_i \|Z_{i j}\|^2`.
 
 ## References
 
-Adapted from the private lemma `re_det_gram_le_prod_col_norm_sq` in
-`src/New/OneLift/ComparisonOperator/LineCoordinates.lean` of
-<https://github.com/leanprover-community/riemann-hypothesis> at commit `bc0e48a9c6` (Apache 2.0),
-which descends from <https://github.com/lsernau/grh-lean>. Here it is generalised from `ℂ` to
-`[RCLike 𝕜]` and derived from `Matrix.PosSemidef.re_det_le_prod_re_diag`.
+Adapted from the private lemma bounding the real part of a Gram determinant by the product of
+squared column norms in [src/New/OneLift/ComparisonOperator/LineCoordinates.lean][LineCoordinates]
+of {url}`https://github.com/leanprover-community/riemann-hypothesis` at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0), which descends from
+{url}`https://github.com/lsernau/grh-lean`. Here it is generalised from $`\mathbb{C}` to
+{forward_lean}`[RCLike 𝕜]` and derived from {name}`Matrix.PosSemidef.re_det_le_prod_re_diag`.
+
+[LineCoordinates]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/OneLift/ComparisonOperator/LineCoordinates.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -40,8 +47,8 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Hadamard's inequality** for `Zᴴ * Z`: the real part of its determinant is at most the
-product over the columns of `Z` of their squared norms. -/
+/-- *Hadamard's inequality* for {lean}`Zᴴ * Z`: the real part of its determinant is at most the
+product over the columns of {lean}`Z` of their squared norms. -/
 theorem re_det_conjTranspose_mul_self_le_prod {m n : Type*} [Fintype m] [Fintype n]
     [DecidableEq n] (Z : Matrix m n 𝕜) :
     RCLike.re (Zᴴ * Z).det ≤ ∏ j, ∑ i, ‖Z i j‖ ^ 2 := by

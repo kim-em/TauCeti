@@ -7,22 +7,28 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.StrongTopology
 public import Mathlib.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of compact convergence is locally convex
 
-For topological vector spaces `E` and `F` with `F` locally convex, the space `E →SL_c[σ] F` of
-continuous linear maps with the topology of uniform convergence on compact sets
-(`CompactConvergenceCLM`) is locally convex
-(`CompactConvergenceCLM.instLocallyConvexSpace`), as `E →SL[σ] F` with the topology of uniform
-convergence on bounded sets is (`ContinuousLinearMap.instLocallyConvexSpace`): finite unions of
-compact sets are compact, so `UniformConvergenceCLM.locallyConvexSpace` applies.
+For topological vector spaces $`E` and $`F` with $`F` locally convex, the space
+$`E \to_{\mathrm{SL}_c[\sigma]} F` of continuous linear maps with the topology of uniform
+convergence on compact sets ({name}`CompactConvergenceCLM`) is locally convex
+({forward}`CompactConvergenceCLM.instLocallyConvexSpace`), as the space of continuous
+$`\sigma`-semilinear maps from $`E` to $`F` with the topology of uniform convergence on bounded sets
+is ({name}`ContinuousLinearMap.instLocallyConvexSpace`): finite unions of compact sets are compact,
+so {name}`UniformConvergenceCLM.locallyConvexSpace` applies.
 
-The space of distributions `𝓓'(Ω, F)` is `𝓓(Ω, ℝ) →L_c[ℝ] F`, so for a locally convex `F` it is
-locally convex. This is what the universal property of the topology of test functions
-(`TestFunction.continuous_iff_continuous_comp`) asks of the target to test the continuity of a
-linear map from test functions to distributions on each space of test functions supported in a
-fixed compact set.
+The space of distributions $`\mathcal{D}'(\Omega, F)` is the space of continuous
+$`\mathbb{R}`-linear maps from $`\mathcal{D}(\Omega, \mathbb{R})` to $`F` with the topology of
+uniform convergence on compact sets, so for a locally convex $`F` it is locally convex. This is what
+the universal property of the topology of test functions
+({name (scope := "Mathlib.Analysis.Distribution.TestFunction")}`TestFunction.continuous_iff_continuous_comp`)
+asks of the target to test the continuity of a linear map from test functions to distributions on
+each space of test functions supported in a fixed compact set.
 -/
 
 public section

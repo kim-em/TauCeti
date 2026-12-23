@@ -12,37 +12,45 @@ import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.MeasureTheory.Group.Arithmetic
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Bessel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bessel averages of kernels are Bessel functions
 
-Let `G` be the unitary group of the split form of `diag(1_κ, -N)` over `ℂ`, let `S` be its Bessel
-subgroup and `p : S → U(κ)` the projection (`TauCeti.besselSProj`). A unitary representation `π` of
-`U(κ)` on `E` extends to the representation `s ↦ ψ(σ(s)) • π(p(s))` of `S`
-(`TauCeti.besselSRepresentation`), which is `ψ ∘ σ` on the unipotent Bessel group `U` and `π` on
-the image of `U(κ)`. If `N ≠ 0`, then `S = U ι(U(κ))`, and these two
-properties determine the representation.
+Let $`G` be the unitary group of the split form of $`\operatorname{diag}(1_{\kappa}, -N)` over
+$`\mathbb{C}`, let $`S` be its Bessel subgroup and $`p : S \to U(\kappa)` the projection
+({name}`TauCeti.besselSProj`). A unitary representation $`\pi` of $`U(\kappa)` on $`E` extends to
+the representation $`s \mapsto \psi(\sigma(s)) \cdot \pi(p(s))` of $`S`
+({forward}`TauCeti.besselSRepresentation`), which is $`\psi \circ \sigma` on the unipotent Bessel
+group $`U` and $`\pi` on the image of $`U(\kappa)`. If $`N \ne 0`, then $`S = U \iota(U(\kappa))`,
+and these two properties determine the representation.
 
-For a kernel `c : G → ℂ`, a vector `v ∈ E`, a base point `x ∈ G` and a right-invariant measure `ν`
-on `S`, the Bessel average (`TauCeti.besselAverage`)
+For a kernel $`c : G \to \mathbb{C}`, a vector $`v \in E`, a base point $`x \in G` and a
+right-invariant measure $`\nu` on $`S`, the Bessel average ({name}`TauCeti.besselAverage`)
 
 `W(y) = ∫ c(x⁻¹ s y) • π(s)⁻¹ v dν(s)`
 
-is a Bessel function of type `π` as soon as the integrals `∫ ‖c(x⁻¹ s y)‖ dν(s)` are bounded
-uniformly in `y` (`TauCeti.isBesselFunction_besselAverage`). Convergence of these integrals is not
-proved here.
+is a Bessel function of type $`\pi` as soon as the integrals `∫ ‖c(x⁻¹ s y)‖ dν(s)` are bounded
+uniformly in $`y` ({forward}`TauCeti.isBesselFunction_besselAverage`). Convergence of these
+integrals is not proved here.
 
 ## References
 
 * Adapted from `New.DiscreteSeries.besselIntegrand` and `New.DiscreteSeries.besselAverage` in
-  `grh/src/New/Spanning/Bessel/Average.lean` and
+  [grh/src/New/Spanning/Bessel/Average.lean][Average] and
   `New.DiscreteSeries.isBesselFunction_besselAverage` in
-  `grh/src/New/Spanning/Bessel/LargeFunction.lean` of [lsernau/grh-lean][short-proof] (revision
-  `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC). There the kernel is a discrete series
-  coefficient with a large gap, whose decay gives the uniform bound, `N = 1`, and the integral is
-  over the group of pairs `(s, p(s))`.
+  [grh/src/New/Spanning/Bessel/LargeFunction.lean][LargeFunction] of [lsernau/grh-lean][short-proof]
+  (revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC). There the kernel
+  is a discrete series coefficient with a large gap, whose decay gives the uniform bound, $`N = 1`,
+  and the integral is over the group of pairs $`(s, p(s))`.
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[Average]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Average.lean
+[LargeFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -54,8 +62,9 @@ namespace TauCeti
 variable {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ] {N : ℂ}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The unitary representation `s ↦ ψ(σ(s)) • π(p(s))` of the Bessel subgroup `S`, for a unitary
-representation `π` of `U(κ)`, where `p : S → U(κ)` is the projection. -/
+/-- The unitary representation $`s \mapsto \psi(\sigma(s)) \cdot \pi(p(s))` of the Bessel subgroup
+$`S`, for a unitary representation {lean}`π` of $`U(\kappa)`, where $`p : S \to U(\kappa)` is the
+projection. -/
 noncomputable def besselSRepresentation
     (π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)) :
     besselS ϱ (middleGram (κ := κ) N) →* (E ≃ₗᵢ[ℂ] E) where
@@ -70,7 +79,8 @@ noncomputable def besselSRepresentation
       Function.comp_apply, map_smul, mul_smul]
     exact smul_comm _ _ _
 
-/-- The representation of the Bessel subgroup sends `s` to `ψ(σ(s)) • π(p(s))`. -/
+/-- The representation of the Bessel subgroup sends {lean}`s` to $`\psi(\sigma(s)) \cdot \pi(p(s))`.
+-/
 theorem besselSRepresentation_apply
     (π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)) (s : besselS ϱ (middleGram (κ := κ) N)) (v : E) :
     besselSRepresentation π s v = besselAddChar (besselSimpleRootSum s.val) •
@@ -78,7 +88,7 @@ theorem besselSRepresentation_apply
   (rfl)
 
 /-- On the unipotent Bessel group, the representation of the Bessel subgroup is the character
-`ψ ∘ σ`. -/
+$`\psi \circ \sigma`. -/
 theorem besselSRepresentation_of_mem_besselU
     (π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)) {s : besselS ϱ (middleGram (κ := κ) N)}
     (hs : s.val ∈ besselU ϱ (middleGram N)) (v : E) :
@@ -86,7 +96,7 @@ theorem besselSRepresentation_of_mem_besselU
   rw [besselSRepresentation_apply, besselSProj_eq_one_of_mem_besselU hs, map_one,
     LinearIsometryEquiv.coe_one, id]
 
-/-- On `ι(U(κ))`, the representation of the Bessel subgroup is `π`. -/
+/-- On $`\iota(U(\kappa))`, the representation of the Bessel subgroup is {lean}`π`. -/
 @[simp]
 theorem besselSRepresentation_splitInclusion
     (π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)) (h : unitaryGroup κ ℂ) (v : E) :
@@ -96,7 +106,7 @@ theorem besselSRepresentation_splitInclusion
     besselSimpleRootSum_eq_zero_of_mem_besselH (splitInclusion_mem_floorFixingSubgroup N h),
     AddChar.map_zero_eq_one, one_smul]
 
-/-- The representation of the Bessel subgroup is strongly continuous when `π` is. -/
+/-- The representation of the Bessel subgroup is strongly continuous when {lean}`π` is. -/
 theorem continuous_besselSRepresentation
     {π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)} {v : E} (hπ : Continuous fun h ↦ π h v) :
     Continuous fun s : besselS ϱ (middleGram (κ := κ) N) ↦ besselSRepresentation π s v := by
@@ -107,12 +117,12 @@ theorem continuous_besselSRepresentation
 
 variable [MeasurableSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)))]
 
-/-- **The Bessel average of a kernel is a Bessel function.** If `∫ ‖c(x⁻¹ s y)‖ dν(s)` is bounded
-uniformly in `y`, for a right-invariant measure `ν` on the Bessel subgroup, then the average
-`y ↦ ∫ c(x⁻¹ s y) • π(s)⁻¹ v dν(s)` is a Bessel function of type `π`. Integrability is not
-assumed: an integral that does not converge is `0` by convention. The hypothesis `hv` follows from
-`continuous_besselSRepresentation` when `π` is strongly continuous at `v`, the σ-algebra on the
-group is Borel and `E` is separable. -/
+/-- *The Bessel average of a kernel is a Bessel function.* If `∫ ‖c(x⁻¹ s y)‖ dν(s)` is bounded
+uniformly in $`y`, for a right-invariant measure {lean}`ν` on the Bessel subgroup, then the average
+`y ↦ ∫ c(x⁻¹ s y) • π(s)⁻¹ v dν(s)` is a Bessel function of type {lean}`π`. Integrability is not
+assumed: an integral that does not converge is $`0` by convention. The hypothesis {lean}`hv` follows
+from {name}`continuous_besselSRepresentation` when {lean}`π` is strongly continuous at {lean}`v`,
+the σ-algebra on the group is Borel and {lean}`E` is separable. -/
 theorem isBesselFunction_besselAverage
     [MeasurableMul₂ (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)))]
     {π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)}

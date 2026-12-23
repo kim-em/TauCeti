@@ -13,53 +13,61 @@ import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Exp.DividedDifference
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine-invariant distance on positive definite matrices
 
-For positive definite matrices `A` and `B`, the **affine-invariant distance** is
+For positive definite matrices $`A` and $`B`, the *affine-invariant distance* is
 
-`δ(A, B) = ‖log (A^(-1/2) B A^(-1/2))‖_F`,
+$`\delta(A, B) = \|\log (A^{-1/2} B A^{-1/2})\|_F`,
 
-the Frobenius norm of the logarithm of the congruence of `B` by the inverse square root of `A`
-(`Matrix.riemDist`). It is the distance of the invariant Riemannian metric
-`⟨X, Y⟩_P = tr (P⁻¹ X P⁻¹ Y)` on the cone of positive definite matrices, and the geometric means
-`A #ₜ B` are the geodesics of that metric.
+the Frobenius norm of the logarithm of the congruence of $`B` by the inverse square root of $`A`
+({forward}`Matrix.riemDist`). It is the distance of the invariant Riemannian metric
+$`\langle X, Y\rangle_P = tr (P^{-1} X P^{-1} Y)` on the cone of positive definite matrices, and the
+geometric means $`A \#_t B` are the geodesics of that metric.
 
-The eigenvalues of `A^(-1/2) B A^(-1/2)` are those of `A⁻¹ * B`, so
-`δ(A, B)² = ∑ᵢ (log λᵢ)²` over the eigenvalues `λᵢ` of `A⁻¹ * B`
-(`Matrix.riemDist_sq_eq_sum_roots`). More generally `δ(A, B) = ‖log Y‖_F` for every Hermitian `Y`
-with the characteristic polynomial of `A⁻¹ * B`
-(`Matrix.riemDist_eq_norm_cfc_log_of_charpoly_eq`). This gives the invariance of `δ`:
+The eigenvalues of $`A^{-1/2} B A^{-1/2}` are those of $`A^{-1} \cdot B`, so
+$`\delta(A, B)^2 = \sum_i (\log \lambda_i)^2` over the eigenvalues $`\lambda_i` of $`A^{-1} \cdot B`
+({forward}`Matrix.riemDist_sq_eq_sum_roots`). More generally $`\delta(A, B) = \|\log Y\|_F` for
+every Hermitian $`Y` with the characteristic polynomial of $`A^{-1} \cdot B`
+({forward}`Matrix.riemDist_eq_norm_cfc_log_of_charpoly_eq`). This gives the invariance of $`\delta`:
 
-* under congruence, `δ(Xᴴ A X, Xᴴ B X) = δ(A, B)` for invertible `X`, since
-  `(Xᴴ A X)⁻¹ (Xᴴ B X) = X⁻¹ (A⁻¹ B) X` (`Matrix.riemDist_conjTranspose_mul_mul`);
-* under inversion, `δ(A⁻¹, B⁻¹) = δ(A, B)` (`Matrix.riemDist_inv`), and under exchange,
-  `δ(B, A) = δ(A, B)` (`Matrix.riemDist_comm`): both `A * B⁻¹` and `B⁻¹ * A` have the eigenvalues
-  of the inverse of `A^(-1/2) B A^(-1/2)`, and `log C⁻¹ = -log C`.
+* under congruence, $`\delta(X^H A X, X^H B X) = \delta(A, B)` for invertible $`X`, since
+  $`(X^H A X)^{-1} (X^H B X) = X^{-1} (A^{-1} B) X`
+  ({forward}`Matrix.riemDist_conjTranspose_mul_mul`);
+* under inversion, $`\delta(A^{-1}, B^{-1}) = \delta(A, B)` ({forward}`Matrix.riemDist_inv`), and
+  under exchange, $`\delta(B, A) = \delta(A, B)` ({forward}`Matrix.riemDist_comm`): both
+  $`A \cdot B^{-1}` and $`B^{-1} \cdot A` have the eigenvalues of the inverse of
+  $`A^{-1/2} B A^{-1/2}`, and $`\log C^{-1} = -\log C`.
 
-The infinitesimal form of the comparison between `δ` and the Frobenius distance of logarithms is
-`Matrix.IsHermitian.frobenius_norm_le_frobenius_norm_cfc_mul_deriv_cfc_exp_mul`: for Hermitian
-`H` and `K`,
+The infinitesimal form of the comparison between $`\delta` and the Frobenius distance of logarithms
+is {forward}`Matrix.IsHermitian.frobenius_norm_le_frobenius_norm_cfc_mul_deriv_cfc_exp_mul`: for
+Hermitian $`H` and $`K`,
 
-`‖K‖_F ≤ ‖e^(-H/2) (D exp(H)(K)) e^(-H/2)‖_F`,
+$`\|K\|_F \le \|e^{-H/2} (D \exp(H)(K)) e^{-H/2}\|_F`,
 
-where `D exp(H)(K)` is the derivative of `t ↦ exp (H + t • K)` at `0`. By the Daleckii–Krein
-formula, in the eigenbasis of `H` with eigenvalues `hᵢ` the left side has entries `Kᵢⱼ` and the
-right side `Kᵢⱼ sinh(uᵢⱼ) / uᵢⱼ` with `uᵢⱼ = (hⱼ - hᵢ) / 2` (the factor `1` where `hᵢ = hⱼ`), and
-`sinh u / u ≥ 1` (`TauCeti.one_le_exp_mul_dslope_exp_mul_exp`). Along a path `γ = exp η` of
-positive definite matrices it bounds the invariant speed `‖γ^(-1/2) γ' γ^(-1/2)‖_F` below by
-`‖η'‖_F`, which, integrated along a geodesic, is the input to the exponential metric increasing
-property `‖log A - log B‖_F ≤ δ(A, B)`.
+where $`D \exp(H)(K)` is the derivative of $`t \mapsto \exp (H + t \cdot K)` at $`0`. By the
+Daleckii–Krein formula, in the eigenbasis of $`H` with eigenvalues $`h_i` the left side has entries
+$`K_{ij}` and the right side $`K_{ij} \operatorname{sinh}(u_{ij}) / u_{ij}` with
+$`u_{ij} = (h_j - h_i) / 2` (the factor $`1` where $`h_i = h_j`), and
+$`\operatorname{sinh}(u) / u \ge 1` ({name}`TauCeti.one_le_exp_mul_dslope_exp_mul_exp`). Along a
+path $`\gamma = \exp \eta` of positive definite matrices it bounds the invariant speed
+$`\|\gamma^{-1/2} \gamma' \gamma^{-1/2}\|_F` below by $`\|\eta'\|_F`, which, integrated along a
+geodesic, is the input to the exponential metric increasing property
+$`\|\log A - \log B\|_F \le \delta(A, B)`.
 
-The square root is `CFC.sqrt` and the logarithm `cfc Real.log`; the Frobenius norm is Mathlib's
-`Matrix.frobeniusNormedAddCommGroup`, available through `open scoped Matrix.Norms.Frobenius`.
+The square root is {name}`CFC.sqrt` and the logarithm {name}`cfc` applied to {name}`Real.log`; the
+Frobenius norm is Mathlib's {name}`Matrix.frobeniusNormedAddCommGroup`, available through
+{syntax command}`open scoped Matrix.Norms.Frobenius`.
 
 ## References
 
 * A. Terras, *Harmonic Analysis on Symmetric Spaces — Higher Rank Spaces, Positive Definite
   Matrices and Generalizations*, 2nd ed., Springer (2016), Section 1.1, (1.11).
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press (2007), Chapter 6
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press (2007), Chapter 6
   (Sections 6.1 and 6.2: the Riemannian metric, the infinitesimal exponential metric increasing
   property and the invariance of the distance).
 -/
@@ -74,10 +82,10 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- The **affine-invariant distance** `δ(A, B) = ‖log (A^(-1/2) B A^(-1/2))‖_F` between positive
-definite matrices `A` and `B`: the Frobenius norm of the logarithm of the congruence of `B` by the
-inverse square root of `A`. It is the distance of the invariant Riemannian metric on the cone of
-positive definite matrices. -/
+/-- The *affine-invariant distance* $`\delta(A, B) = \|\log (A^{-1/2} B A^{-1/2})\|_F` between
+positive definite matrices {lean}`A` and {lean}`B`: the Frobenius norm of the logarithm of the
+congruence of {lean}`B` by the inverse square root of {lean}`A`. It is the distance of the invariant
+Riemannian metric on the cone of positive definite matrices. -/
 def riemDist (A B : Matrix n n 𝕜) : ℝ :=
   ‖cfc Real.log ((CFC.sqrt A)⁻¹ * B * (CFC.sqrt A)⁻¹)‖
 
@@ -93,8 +101,8 @@ theorem riemDist_nonneg (A B : Matrix n n 𝕜) : 0 ≤ riemDist A B :=
 theorem riemDist_one_left (B : Matrix n n 𝕜) : riemDist 1 B = ‖cfc Real.log B‖ := by
   rw [riemDist_def, CFC.sqrt_one, inv_one, Matrix.one_mul, Matrix.mul_one]
 
-/-- The distance `δ(A, B)` is `‖log Y‖_F` for every Hermitian matrix `Y` with the characteristic
-polynomial of `A⁻¹ * B`. -/
+/-- The distance $`\delta(A, B)` is $`\|\log Y\|_F` for every Hermitian matrix {lean}`Y` with the
+characteristic polynomial of $`A^{-1} \cdot B`. -/
 theorem riemDist_eq_norm_cfc_log_of_charpoly_eq {A B Y : Matrix n n 𝕜} (hA : A.PosSemidef)
     (hB : B.IsHermitian) (hY : Y.IsHermitian) (h : Y.charpoly = (A⁻¹ * B).charpoly) :
     riemDist A B = ‖cfc Real.log Y‖ := by
@@ -102,8 +110,9 @@ theorem riemDist_eq_norm_cfc_log_of_charpoly_eq {A B Y : Matrix n n 𝕜} (hA : 
   exact (isHermitian_inv_sqrt_mul_mul_inv_sqrt A hB).frobenius_norm_cfc_eq_of_charpoly_eq hY
     ((hA.charpoly_inv_sqrt_mul_mul_inv_sqrt B).trans h.symm) Real.log
 
-/-- **The eigenvalue formula**: `δ(A, B)² = ∑ᵢ (log λᵢ)²` over the eigenvalues `λᵢ` of `A⁻¹ * B`,
-the roots of its characteristic polynomial counted with multiplicity. -/
+/-- *The eigenvalue formula*: $`\delta(A, B)^2 = \sum_i (\log \lambda_i)^2` over the eigenvalues
+$`\lambda_i` of $`A^{-1} \cdot B`, the roots of its characteristic polynomial counted with
+multiplicity. -/
 theorem riemDist_sq_eq_sum_roots {A B : Matrix n n 𝕜} (hA : A.PosSemidef) (hB : B.IsHermitian) :
     riemDist A B ^ 2 =
       ((A⁻¹ * B).charpoly.roots.map fun z ↦ Real.log (RCLike.re z) ^ 2).sum := by
@@ -111,13 +120,13 @@ theorem riemDist_sq_eq_sum_roots {A B : Matrix n n 𝕜} (hA : A.PosSemidef) (hB
     (isHermitian_inv_sqrt_mul_mul_inv_sqrt A hB).frobenius_norm_cfc_sq_eq_sum_roots,
     hA.charpoly_inv_sqrt_mul_mul_inv_sqrt B]
 
-/-- The distance from a positive definite matrix to itself is `0`. -/
+/-- The distance from a positive definite matrix to itself is $`0`. -/
 theorem riemDist_self {A : Matrix n n 𝕜} (hA : A.PosDef) : riemDist A A = 0 := by
   have h : (CFC.sqrt A)⁻¹ * A * (CFC.sqrt A)⁻¹ = 1 := by
     simpa only [(isHermitian_inv_sqrt A).eq] using hA.inv_sqrt_mul_mul_conjTranspose_inv_sqrt
   rw [riemDist_def, h, cfc_apply_one, Real.log_one, map_zero, norm_zero]
 
-/-- **Congruence invariance**: `δ(Xᴴ A X, Xᴴ B X) = δ(A, B)` for invertible `X`. -/
+/-- *Congruence invariance*: $`\delta(X^H A X, X^H B X) = \delta(A, B)` for invertible {lean}`X`. -/
 theorem riemDist_conjTranspose_mul_mul {A B X : Matrix n n 𝕜} (hA : A.PosSemidef)
     (hB : B.IsHermitian) (hX : IsUnit X) :
     riemDist (Xᴴ * A * X) (Xᴴ * B * X) = riemDist A B := by
@@ -133,14 +142,14 @@ theorem riemDist_conjTranspose_mul_mul {A B X : Matrix n n 𝕜} (hA : A.PosSemi
   rw [hA.charpoly_inv_sqrt_mul_mul_inv_sqrt B, hsim]
   simpa using (charpoly_units_conj' hX.unit (A⁻¹ * B)).symm
 
-/-- `δ(A, B)` is also the Frobenius norm of the logarithm of the inverse of
-`A^(-1/2) B A^(-1/2)`, since `log C⁻¹ = -log C`. -/
+/-- $`\delta(A, B)` is also the Frobenius norm of the logarithm of the inverse of
+$`A^{-1/2} B A^{-1/2}`, since $`\log C^{-1} = -\log C`. -/
 private theorem riemDist_eq_norm_cfc_log_inv {A B : Matrix n n 𝕜} (hA : A.PosDef)
     (hB : B.PosDef) :
     riemDist A B = ‖cfc Real.log ((CFC.sqrt A)⁻¹ * B * (CFC.sqrt A)⁻¹)⁻¹‖ := by
   rw [riemDist_def, (hA.posDef_inv_sqrt_mul_mul_inv_sqrt hB).cfc_log_inv, norm_neg]
 
-/-- **Inversion invariance**: `δ(A⁻¹, B⁻¹) = δ(A, B)`. -/
+/-- *Inversion invariance*: $`\delta(A^{-1}, B^{-1}) = \delta(A, B)`. -/
 theorem riemDist_inv {A B : Matrix n n 𝕜} (hA : A.PosDef) (hB : B.PosDef) :
     riemDist A⁻¹ B⁻¹ = riemDist A B := by
   rw [riemDist_eq_norm_cfc_log_inv hA hB]
@@ -149,7 +158,7 @@ theorem riemDist_inv {A B : Matrix n n 𝕜} (hA : A.PosDef) (hB : B.PosDef) :
   rw [hA.charpoly_inv_inv_sqrt_mul_mul_inv_sqrt B,
     nonsing_inv_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hA.isUnit), charpoly_mul_comm]
 
-/-- **Symmetry**: `δ(A, B) = δ(B, A)`. -/
+/-- *Symmetry*: $`\delta(A, B) = \delta(B, A)`. -/
 theorem riemDist_comm {A B : Matrix n n 𝕜} (hA : A.PosDef) (hB : B.PosDef) :
     riemDist A B = riemDist B A := by
   rw [riemDist_eq_norm_cfc_log_inv hA hB]
@@ -157,9 +166,9 @@ theorem riemDist_comm {A B : Matrix n n 𝕜} (hA : A.PosDef) (hB : B.PosDef) :
     (hA.posDef_inv_sqrt_mul_mul_inv_sqrt hB).inv.isHermitian
     (hA.charpoly_inv_inv_sqrt_mul_mul_inv_sqrt B)).symm
 
-/-- **The infinitesimal bound** behind the exponential metric increasing property: for Hermitian
-`H` and `K`, `‖K‖_F ≤ ‖e^(-H/2) (D exp(H)(K)) e^(-H/2)‖_F`, where `D exp(H)(K)` is the derivative of
-`t ↦ exp (H + t • K)` at `0`. -/
+/-- *The infinitesimal bound* behind the exponential metric increasing property: for Hermitian
+{lean}`H` and {lean}`K`, $`\|K\|_F \le \|e^{-H/2} (D \exp(H)(K)) e^{-H/2}\|_F`, where
+$`D \exp(H)(K)` is the derivative of $`t \mapsto \exp (H + t \cdot K)` at $`0`. -/
 theorem IsHermitian.frobenius_norm_le_frobenius_norm_cfc_mul_deriv_cfc_exp_mul
     {H K : Matrix n n 𝕜} (hH : H.IsHermitian) (hK : K.IsHermitian) :
     ‖K‖ ≤ ‖cfc (fun x ↦ Real.exp (-x / 2)) H * deriv (fun t : ℝ ↦ cfc Real.exp (H + t • K)) 0 *

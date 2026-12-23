@@ -17,19 +17,23 @@ import TauCeti.Analysis.Matrix.Holder
 import TauCeti.Analysis.Matrix.InverseSegment
 import TauCeti.Analysis.Matrix.PosDef
 
+set_option doc.verso true
+
 /-!
 # Segment-averaged inverse matrices
 
-`Matrix.segmentAveragedInverse A B` integrates `((1-t) A + t B)⁻¹` entrywise over `[0, 1]`.
-Its API gives the self and endpoint-swap identities, symmetry for symmetric endpoints,
-positive definiteness for positive-definite endpoints, and the quadratic-form integral formula.
+{forward}`Matrix.segmentAveragedInverse` applied to $`A` and $`B` integrates $`((1-t) A + t B)^{-1}`
+entrywise over $`[0, 1]`. Its API gives the self and endpoint-swap identities, symmetry for
+symmetric endpoints, positive definiteness for positive-definite endpoints, and the quadratic-form
+integral formula.
 
 The coefficients of a log-determinant difference equation are the integral of the inverse of
 the segment joining two Hessians. Continuous positive definite fields on compact sets give uniform
 ellipticity bounds. If the field also has Hölder entries, the averaged coefficients of every
 admissible translation have a common entrywise Hölder bound.
 
-The arguments follow the [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
+The arguments follow the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
 -/
 
 public section
@@ -41,7 +45,7 @@ open scoped NNReal
 
 namespace Matrix
 
-/-- The entrywise integral `∫₀¹ ((1 - t) • A + t • B)⁻¹ dt`.
+/-- The entrywise integral $`\int_0^1 ((1 - t) \cdot A + t \cdot B)^{-1} \, dt`.
 The matrix inverse is zero at singular matrices, and an entry integral is zero if it is not
 integrable. Positive-definite endpoints ensure an invertible segment and integrable entries,
 so in that case this is the usual averaged inverse. -/
@@ -122,8 +126,9 @@ section HolderTranslations
 
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι] [SeminormedAddCommGroup E]
 
-/-- One entry bound works for all endpoint pairs in `s`. For every displacement preserving both
-endpoints in `s`, the translated averaged field has entrywise Hölder constant `(card ι)^2 L^2 C`. -/
+/-- One entry bound works for all endpoint pairs in {lean}`s`. For every displacement preserving
+both endpoints in {lean}`s`, the translated averaged field has entrywise Hölder constant
+$`(\operatorname{card} \iota)^2 L^2 C`. -/
 theorem exists_uniform_segmentAveragedInverse_holderOnWith (H : E → Matrix ι ι ℝ) {s : Set E}
     (hs : IsCompact s) (C r : ℝ≥0) (hr : 0 < r)
     (hH : ∀ i j, HolderOnWith C r (fun x => H x i j) s) (hpos : ∀ x ∈ s, (H x).PosDef) :

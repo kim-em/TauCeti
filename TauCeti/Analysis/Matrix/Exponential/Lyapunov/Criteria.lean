@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.Matrix.Exponential.Lyapunov.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lyapunov stability criteria for real matrices
 
-A real matrix `A` is Hurwitz if and only if the Lyapunov equation `Aᵀ P + P A = -Q` has a
-positive definite solution `P` for a fixed positive definite `Q`
-(`Matrix.isHurwitz_iff_exists_posDef_lyapunov`). Equivalently:
+A real matrix $`A` is Hurwitz if and only if the Lyapunov equation $`A^T P + P A = -Q` has a
+positive definite solution $`P` for a fixed positive definite $`Q`
+({forward}`Matrix.isHurwitz_iff_exists_posDef_lyapunov`). Equivalently:
 
-* Every positive definite `Q` admits a positive definite solution
-  (`Matrix.isHurwitz_iff_forall_posDef_exists_posDef`).
-* Some positive definite `P` makes `-(Aᵀ P + P A)` positive definite
-  (`Matrix.isHurwitz_iff_exists_posDef_and_neg_lyapunov_posDef`).
+* Every positive definite $`Q` admits a positive definite solution
+  ({forward}`Matrix.isHurwitz_iff_forall_posDef_exists_posDef`).
+* Some positive definite $`P` makes $`-(A^T P + P A)` positive definite
+  ({forward}`Matrix.isHurwitz_iff_exists_posDef_and_neg_lyapunov_posDef`).
 
 ## References
 
-* E. D. Sontag, *Mathematical Control Theory*, 2nd ed., Theorem 18, p. 231.
+* E. D. Sontag, _Mathematical Control Theory_, 2nd ed., Theorem 18, p. 231.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {Q : Matrix n n ℝ}
 
-/-- For a fixed positive definite forcing matrix `Q`, stability is equivalent to
+/-- For a fixed positive definite forcing matrix {lean}`Q`, stability is equivalent to
 solvability of the Lyapunov equation with a positive definite solution. -/
 theorem isHurwitz_iff_exists_posDef_lyapunov (A : Matrix n n ℝ) (hQ : Q.PosDef) :
     A.IsHurwitz ↔
@@ -53,7 +56,7 @@ theorem isHurwitz_iff_exists_posDef_lyapunov (A : Matrix n n ℝ) (hQ : Q.PosDef
     rw [he, neg_mulVec, dotProduct_neg, map_neg]
     exact neg_neg_of_pos (Complex.pos_iff.mp (hQ.map_ofReal.dotProduct_mulVec_pos hv)).1
 
-/-- **Lyapunov's theorem.** Every positive definite forcing has a positive definite
+/-- *Lyapunov's theorem.* Every positive definite forcing has a positive definite
 solution exactly when the real matrix is stable. -/
 theorem isHurwitz_iff_forall_posDef_exists_posDef (A : Matrix n n ℝ) :
     A.IsHurwitz ↔

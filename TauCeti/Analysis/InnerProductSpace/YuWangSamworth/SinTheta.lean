@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Overlap
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.YuWangSamworth.FrameResidual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Population-gap Frobenius sin-theta bound
@@ -24,9 +27,9 @@ ordered eigenbases give a specialization.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.sinThetaFrobenius_orderedEigenframe_le`: the bound for
+* {forward}`LinearMap.IsSymmetric.sinThetaFrobenius_orderedEigenframe_le`: the bound for
   arbitrary ordered eigenframes, including repeated sample eigenvalues.
-* `LinearMap.IsSymmetric.sinThetaFrobenius_eigenvectorSpan_le`: a population-gap
+* {forward}`LinearMap.IsSymmetric.sinThetaFrobenius_eigenvectorSpan_le`: a population-gap
   estimate with the minimum of the rank-scaled operator norm and Frobenius norm
   of the perturbation.
 
@@ -34,7 +37,7 @@ ordered eigenbases give a specialization.
 
 * Y. Yu, T. Wang, and R. J. Samworth, *A useful variant of the Davis--Kahan
   theorem for statisticians*, Biometrika 102 (2015), 315--323.
-* AIQ-Kitware DKPS formalization, `YuWangSamworth2015/Core/Statistics.lean`
+* AIQ-Kitware DKPS formalization, YuWangSamworth2015/Core/Statistics.lean
   (Kitware, Inc.; Apache-2.0).
 -/
 
@@ -48,13 +51,13 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {A B : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **Population-gap sine theorem for arbitrary ordered eigenframes.**
+/-- *Population-gap sine theorem for arbitrary ordered eigenframes.*
 The frames select the same sorted indices. Only the population eigenvalues
 need a gap from the unselected indices; the perturbed frame may be any
 orthonormal choice inside repeated sample eigenspaces.
 
-Adapted from `yuWangSamworth_sinTheta_frame_le` in
-`YuWangSamworth2015/YuWangSamworth2015/Core/Statistics.lean`, Kitware DKPS
+Adapted from the source's sin-theta frame lemma (yuWangSamworth\_sinTheta\_frame\_le) in
+YuWangSamworth2015/YuWangSamworth2015/Core/Statistics.lean, Kitware DKPS
 (Jon Crall and GPT 5.6 High; Apache-2.0). -/
 theorem sinThetaFrobenius_orderedEigenframe_le
     {hA : A.IsSymmetric} {hB : B.IsSymmetric} {hn : finrank 𝕜 E = n}
@@ -113,15 +116,15 @@ theorem sinThetaFrobenius_orderedEigenframe_le
 
 /-! ### The population-gap estimate -/
 
-/-- **Population-gap Frobenius sin-theta theorem.**
+/-- *Population-gap Frobenius sin-theta theorem.*
 For the subspaces selected by the same indices in the canonical eigenbases of
-symmetric operators `A` (population) and `B` (perturbed), a gap in the population
+symmetric operators {lean}`A` (population) and {lean}`B` (perturbed), a gap in the population
 eigenvalues alone gives
 
-`norm(sin Theta)_F <= 2 * min(sqrt(card s) * norm(B - A), norm(B - A)_F) / delta`.
+$`\|\sin\Theta\|_F \le 2 \min\left(\sqrt{\operatorname{card}(s)} \cdot \|B - A\|, \|B - A\|_F\right) / \delta`.
 
-No gap is required in the spectrum of `B`. The bases used are `eigenvectorBasis`;
-other orthonormal eigenframes of `B` within repeated eigenspaces are not included. -/
+No gap is required in the spectrum of {lean}`B`. The bases used are {name}`eigenvectorBasis`;
+other orthonormal eigenframes of {lean}`B` within repeated eigenspaces are not included. -/
 theorem sinThetaFrobenius_eigenvectorSpan_le (hA : A.IsSymmetric) (hB : B.IsSymmetric)
     (hn : finrank 𝕜 E = n) (s : Finset (Fin n)) {delta : ℝ} (hd : 0 < delta)
     (hgap : ∀ j ∈ s, ∀ k ∉ s,

@@ -14,94 +14,99 @@ public import Mathlib.Algebra.BigOperators.Finprod
 import TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative index of a path of symmetric forms at its regular crossings
 
-Let `t ↦ V t` be a path of continuous bilinear forms on a finite-dimensional real normed space,
-symmetric at `t₀` and differentiable there with derivative `V'`. A *crossing* is a parameter `t₀`
-at which `V t₀` is degenerate. The *crossing form* (`ContinuousLinearMap.crossingForm`) is the
-quadratic form `v ↦ V' v v` restricted to the kernel of `V t₀`, and the crossing is *regular*
-when the crossing form is nondegenerate.
+Let $`t \mapsto V t` be a path of continuous bilinear forms on a finite-dimensional real normed
+space, symmetric at $`t_0` and differentiable there with derivative $`V'`. A _crossing_ is a
+parameter $`t_0` at which $`V t_0` is degenerate. The _crossing form_
+({forward}`ContinuousLinearMap.crossingForm`) is the quadratic form $`v \mapsto V' v v` restricted
+to the kernel of $`V t_0`, and the crossing is _regular_ when the crossing form is nondegenerate.
 
-At a regular crossing the negative index of `V t` jumps by an amount read off from the crossing
-form alone: just after the crossing it is the negative index of `V t₀` plus the negative index of
-the crossing form, and just before it is the negative index of `V t₀` plus the positive index of
+At a regular crossing the negative index of $`V t` jumps by an amount read off from the crossing
+form alone: just after the crossing it is the negative index of $`V t_0` plus the negative index of
+the crossing form, and just before it is the negative index of $`V t_0` plus the positive index of
 the crossing form. The negative index therefore drops across the crossing by the signature of the
-crossing form. If moreover `V t` is symmetric for all `t` near `t₀`, then `V t` is nondegenerate
-on both sides, so regular crossings are isolated. This is the local computation behind the
-formula of Robbin and Salamon expressing the spectral flow of a path of symmetric operators as the
-sum of the signatures of its crossing forms, which in turn computes the Fredholm index of
-`d/ds + A(s)` and of linear Cauchy--Riemann operators with Lagrangian boundary conditions as a
-Maslov index. These local jumps are summed over the finitely many regular crossings of a path on
-a compact interval in `TauCeti.Analysis.Matrix.Hermitian.Signature.RegularCrossings`, as
-`ContinuousLinearMap.sigNeg_sub_sigNeg_eq_sum_crossingForm_of_finset`.
+crossing form. If moreover $`V t` is symmetric for all $`t` near $`t_0`, then $`V t` is
+nondegenerate on both sides, so regular crossings are isolated. This is the local computation behind
+the formula of Robbin and Salamon expressing the spectral flow of a path of symmetric operators as
+the sum of the signatures of its crossing forms, which in turn computes the Fredholm index of
+$`\frac{d}{ds} + A(s)` and of linear Cauchy--Riemann operators with Lagrangian boundary conditions
+as a Maslov index. These local jumps are summed over the finitely many regular crossings of a path
+on a compact interval in
+{module -checked}`TauCeti.Analysis.Matrix.Hermitian.Signature.RegularCrossings`, as
+{forward}`ContinuousLinearMap.sigNeg_sub_sigNeg_eq_sum_crossingForm_of_finset`.
 
-The proof compares indices by dimension counting. A subspace on which `V t₀` is negative definite,
+The proof compares indices by dimension counting. A subspace on which $`V t_0` is negative definite,
 plus a subspace of the kernel on which the crossing form is negative definite, is a subspace on
-which `V t` is negative definite for `t > t₀` close to `t₀`; the same holds for positive definite
-subspaces. These two lower bounds already add up to the dimension of the space, so both are
-equalities and the quadratic form of `V t` has trivial radical. One-sided derivatives suffice for
+which $`V t` is negative definite for $`t > t_0` close to $`t_0`; the same holds for positive
+definite subspaces. These two lower bounds already add up to the dimension of the space, so both are
+equalities and the quadratic form of $`V t` has trivial radical. One-sided derivatives suffice for
 the one-sided statements.
 
-Summing the local jumps gives the formula itself. On a compact interval `[a, b]` with nondegenerate
+Summing the local jumps gives the formula itself. On a compact interval $`[a, b]` with nondegenerate
 endpoints, a continuous path of symmetric forms whose crossings are all regular has finitely many
-crossings, and the negative index of `V a` exceeds that of `V b` by the sum of the signatures of the
-crossing forms. In finite dimensions this difference of negative indices is the spectral flow of the
-path. The sum is assembled by induction on the crossings from the last one: between consecutive
+crossings, and the negative index of $`V a` exceeds that of $`V b` by the sum of the signatures of
+the crossing forms. In finite dimensions this difference of negative indices is the spectral flow of
+the path. The sum is assembled by induction on the crossings from the last one: between consecutive
 crossings the path is nondegenerate, so its negative index is constant there by
-`ContinuousLinearMap.sigNeg_toBilinForm_eq_of_isPreconnected`.
+{name}`ContinuousLinearMap.sigNeg_toBilinForm_eq_of_isPreconnected`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.crossingForm`: the crossing form of a bilinear form `B` and a derivative
-  `V'`, the quadratic form of `V'` on the kernel of `B`.
+* {forward}`ContinuousLinearMap.crossingForm`: the crossing form of a bilinear form $`B` and a
+  derivative $`V'`, the quadratic form of $`V'` on the kernel of $`B`.
 
 ## Main results
 
-* `ContinuousLinearMap.sigPos_sub_sigNeg_crossingForm_eq_zero_of_ker_eq_bot` and
-  `ContinuousLinearMap.sigPos_sub_sigNeg_crossingForm_eq_zero`: the crossing form at a form with
-  trivial kernel, in particular at a nondegenerate form, has signature zero.
-* `ContinuousLinearMap.sigPos_add_sigNeg_add_finrank_ker`: the two indices of a symmetric form and
-  the dimension of its kernel add up to the dimension of the space.
-* `ContinuousLinearMap.eventually_sigNeg_eq_add_sigNeg_crossingForm`: just after a regular
-  crossing, the negative index of `V t` is that of `V t₀` plus that of the crossing form.
-* `ContinuousLinearMap.eventually_sigNeg_eq_add_sigPos_crossingForm`: just before a regular
-  crossing, the negative index of `V t` is that of `V t₀` plus the positive index of the crossing
+* {forward}`ContinuousLinearMap.sigPos_sub_sigNeg_crossingForm_eq_zero_of_ker_eq_bot` and
+  {forward}`ContinuousLinearMap.sigPos_sub_sigNeg_crossingForm_eq_zero`: the crossing form at a form
+  with trivial kernel, in particular at a nondegenerate form, has signature zero.
+* {forward}`ContinuousLinearMap.sigPos_add_sigNeg_add_finrank_ker`: the two indices of a symmetric
+  form and the dimension of its kernel add up to the dimension of the space.
+* {forward}`ContinuousLinearMap.eventually_sigNeg_eq_add_sigNeg_crossingForm`: just after a regular
+  crossing, the negative index of $`V t` is that of $`V t_0` plus that of the crossing form.
+* {forward}`ContinuousLinearMap.eventually_sigNeg_eq_add_sigPos_crossingForm`: just before a regular
+  crossing, the negative index of $`V t` is that of $`V t_0` plus the positive index of the crossing
   form.
-* `ContinuousLinearMap.eventually_sigPos_sub_sigNeg_eq_add_crossingForm` and
-  `ContinuousLinearMap.eventually_sigPos_sub_sigNeg_eq_sub_crossingForm`: just after a regular
-  crossing the signature of `V t` is that of `V t₀` plus that of the crossing form, and just before
-  it is that of `V t₀` minus that of the crossing form.
-* `ContinuousLinearMap.eventually_nondegenerate_of_crossingForm_nondegenerate`: a path of forms
-  symmetric near a regular crossing is nondegenerate near it, except at the crossing itself;
-  `ContinuousLinearMap.eventually_nhdsGT_nondegenerate_of_crossingForm_nondegenerate` and
-  `ContinuousLinearMap.eventually_nhdsLT_nondegenerate_of_crossingForm_nondegenerate` are the
-  one-sided versions, from one-sided derivatives, and
-  `ContinuousLinearMap.eventually_nhdsWithin_Icc_diff_nondegenerate_of_crossingForm_nondegenerate`
-  is the version within an interval `[a, b]`, from the derivative within `[a, b]`.
-* `ContinuousLinearMap.eventually_sigNeg_sub_sigNeg_eq_sigPos_sub_sigNeg_crossingForm`: across a
-  regular crossing the negative index drops by the signature of the crossing form.
-* `ContinuousLinearMap.nondegenerate_crossingForm_iff_of_ker_eq_span`: a crossing whose kernel is
-  the line spanned by `v` is regular exactly when `V' v v ≠ 0`; its crossing form then has negative
-  index `1` and positive index `0` if `V' v v < 0`, and the reverse if `V' v v > 0`
-  (`ContinuousLinearMap.sigNeg_crossingForm_of_ker_eq_span_of_neg` and its three companions).
-* `ContinuousLinearMap.eventually_sigNeg_eq_of_ker_eq_span`: across such a crossing the negative
-  index of `V t` exceeds that of `V t₀` by one on one side, the side after `t₀` when `V' v v < 0`,
-  and equals it on the other. This is the Hessian computation at a birth or death of two critical
-  points in a one-parameter family of functions.
-* `ContinuousLinearMap.finite_setOfPred_not_nondegenerate`: a path on a compact interval with
-  nondegenerate endpoints and regular crossings has finitely many crossings.
-* `ContinuousLinearMap.sigNeg_sub_sigNeg_eq_sum_crossingForm_of_finset`: the
+* {forward}`ContinuousLinearMap.eventually_sigPos_sub_sigNeg_eq_add_crossingForm` and
+  {forward}`ContinuousLinearMap.eventually_sigPos_sub_sigNeg_eq_sub_crossingForm`: just after a
+  regular crossing the signature of $`V t` is that of $`V t_0` plus that of the crossing form, and
+  just before it is that of $`V t_0` minus that of the crossing form.
+* {forward}`ContinuousLinearMap.eventually_nondegenerate_of_crossingForm_nondegenerate`: a path of
+  forms symmetric near a regular crossing is nondegenerate near it, except at the crossing itself;
+  {forward}`ContinuousLinearMap.eventually_nhdsGT_nondegenerate_of_crossingForm_nondegenerate` and
+  {forward}`ContinuousLinearMap.eventually_nhdsLT_nondegenerate_of_crossingForm_nondegenerate` are
+  the one-sided versions, from one-sided derivatives, and
+  {forward}`ContinuousLinearMap.eventually_nhdsWithin_Icc_diff_nondegenerate_of_crossingForm_nondegenerate`
+  is the version within an interval $`[a, b]`, from the derivative within $`[a, b]`.
+* {forward}`ContinuousLinearMap.eventually_sigNeg_sub_sigNeg_eq_sigPos_sub_sigNeg_crossingForm`:
+  across a regular crossing the negative index drops by the signature of the crossing form.
+* {forward}`ContinuousLinearMap.nondegenerate_crossingForm_iff_of_ker_eq_span`: a crossing whose
+  kernel is the line spanned by $`v` is regular exactly when $`V' v v \ne 0`; its crossing form then
+  has negative index $`1` and positive index $`0` if $`V' v v < 0`, and the reverse if $`V' v v > 0`
+  ({forward}`ContinuousLinearMap.sigNeg_crossingForm_of_ker_eq_span_of_neg` and its three
+  companions).
+* {forward}`ContinuousLinearMap.eventually_sigNeg_eq_of_ker_eq_span`: across such a crossing the
+  negative index of $`V t` exceeds that of $`V t_0` by one on one side, the side after $`t_0` when
+  $`V' v v < 0`, and equals it on the other. This is the Hessian computation at a birth or death of
+  two critical points in a one-parameter family of functions.
+* {forward}`ContinuousLinearMap.finite_setOfPred_not_nondegenerate`: a path on a compact interval
+  with nondegenerate endpoints and regular crossings has finitely many crossings.
+* {forward}`ContinuousLinearMap.sigNeg_sub_sigNeg_eq_sum_crossingForm_of_finset`: the
   regular-crossing formula, the negative index drops along such a path by the sum of the signatures
   of its crossing forms.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Section 2 (crossing forms and regular crossings).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Section 4 (the crossing operator and the spectral flow of a path of
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Section 4 (the crossing operator and the spectral flow of a path of
   symmetric operators).
 -/
 
@@ -113,15 +118,15 @@ namespace ContinuousLinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The *crossing form* of a bilinear form `B` and a bilinear form `V'`: the quadratic form
-`v ↦ V' v v` restricted to the kernel of `B`. For a path `V` of symmetric forms with derivative
-`V'` at `t₀`, the crossing form of `V t₀` and `V'` governs how the negative index of `V t` changes
-as `t` passes `t₀`. -/
+/-- The _crossing form_ of a bilinear form {lean}`B` and a bilinear form {lean}`V'`: the quadratic
+form $`v \mapsto V' v v` restricted to the kernel of {lean}`B`. For a path $`V` of symmetric forms
+with derivative {lean}`V'` at $`t_0`, the crossing form of $`V t_0` and {lean}`V'` governs how the
+negative index of $`V t` changes as $`t` passes $`t_0`. -/
 noncomputable def crossingForm (B V' : E →L[ℝ] E →L[ℝ] ℝ) :
     QuadraticForm ℝ B.ker :=
   V'.toBilinForm.toQuadraticMap.restrict B.ker
 
-/-- The crossing form evaluates `V'` on the diagonal of the kernel. -/
+/-- The crossing form evaluates {lean}`V'` on the diagonal of the kernel. -/
 @[simp]
 theorem crossingForm_apply (B V' : E →L[ℝ] E →L[ℝ] ℝ) (v : B.ker) :
     crossingForm B V' v = V' v v := by
@@ -134,17 +139,17 @@ theorem crossingForm_neg (B V' : E →L[ℝ] E →L[ℝ] ℝ) :
   ext v
   simp
 
-/-- At `B = 0` the crossing form of `B` and `V'` is the quadratic form of `V'` on the whole
-space. -/
+/-- At $`B = 0` the crossing form of {lean}`B` and {lean}`V'` is the quadratic form of {lean}`V'` on
+the whole space. -/
 theorem crossingForm_equivalent_of_eq_zero {B V' : E →L[ℝ] E →L[ℝ] ℝ} (hB : B = 0) :
     (crossingForm B V').Equivalent V'.toBilinForm.toQuadraticMap := by
   subst hB
   refine ⟨{ toLinearEquiv := LinearEquiv.ofTop _ (by simp), map_app' := fun v ↦ ?_ }⟩
   simpa using (crossingForm_apply (0 : E →L[ℝ] E →L[ℝ] ℝ) V' v).symm
 
-/-- A subspace of the kernel of `B` on which the crossing form of `B` and `D` is negative definite
-gives a subspace of `E` of the same dimension, inside the kernel, on which `D` is negative
-definite. -/
+/-- A subspace of the kernel of {lean}`B` on which the crossing form of {lean}`B` and {lean}`D` is
+negative definite gives a subspace of {lean}`E` of the same dimension, inside the kernel, on which
+{lean}`D` is negative definite. -/
 private theorem exists_le_ker_of_posDef_neg_crossingForm (B D : E →L[ℝ] E →L[ℝ] ℝ)
     {M' : Submodule ℝ B.ker} (hM' : ((-crossingForm B D).restrict M').PosDef) :
     ∃ M : Submodule ℝ E, Module.finrank ℝ M = Module.finrank ℝ M' ∧ M ≤ B.ker ∧
@@ -182,8 +187,8 @@ section SimpleCrossing
 
 variable {B V' : E →L[ℝ] E →L[ℝ] ℝ} {v : E}
 
-/-- On a kernel spanned by `v`, each vector is `c • v`, at which the crossing form takes the value
-`c * c * V' v v`. -/
+/-- On a kernel spanned by {lean}`v`, each vector is $`c \cdot v`, at which the crossing form takes
+the value $`c \cdot c \cdot V'(v, v)`. -/
 private theorem exists_crossingForm_apply_eq_mul_self (hker : B.ker = ℝ ∙ v) (w : B.ker) :
     ∃ c : ℝ, (w : E) = c • v ∧ crossingForm B V' w = c * c * V' v v := by
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 (hker ▸ w.property : (w : E) ∈ ℝ ∙ v)
@@ -192,9 +197,9 @@ private theorem exists_crossingForm_apply_eq_mul_self (hker : B.ker = ℝ ∙ v)
   simp only [map_smul, smul_apply, smul_eq_mul]
   ring
 
-/-- **A crossing with a one-dimensional kernel is regular exactly when `V' v v ≠ 0`.** If the
-kernel of `B` is the line spanned by `v ≠ 0`, the crossing form of `B` and `V'` is nondegenerate
-exactly when `V' v v ≠ 0`. -/
+/-- *A crossing with a one-dimensional kernel is regular exactly when {lean}`V' v v ≠ 0`.* If the
+kernel of {lean}`B` is the line spanned by $`v \ne 0`, the crossing form of {lean}`B` and {lean}`V'`
+is nondegenerate exactly when {lean}`V' v v ≠ 0`. -/
 theorem nondegenerate_crossingForm_iff_of_ker_eq_span (hker : B.ker = ℝ ∙ v) (hv : v ≠ 0) :
     (crossingForm B V').Nondegenerate ↔ V' v v ≠ 0 := by
   rw [QuadraticMap.nondegenerate_iff_radical_eq_bot]
@@ -215,8 +220,8 @@ theorem nondegenerate_crossingForm_iff_of_ker_eq_span (hker : B.ker = ℝ ∙ v)
     ext
     simp [hc, hc0]
 
-/-- At a crossing whose kernel is the line spanned by `v`, with `V' v v < 0`, the crossing form
-has negative index one. -/
+/-- At a crossing whose kernel is the line spanned by {lean}`v`, with {lean}`V' v v < 0`, the
+crossing form has negative index one. -/
 theorem sigNeg_crossingForm_of_ker_eq_span_of_neg (hker : B.ker = ℝ ∙ v) (hvv : V' v v < 0) :
     sigNeg (crossingForm B V') = 1 := by
   have hv : v ≠ 0 := by rintro rfl; simp at hvv
@@ -231,8 +236,8 @@ theorem sigNeg_crossingForm_of_ker_eq_span_of_neg (hker : B.ker = ℝ ∙ v) (hv
   have hk : Module.finrank ℝ B.ker = 1 := by rw [hker, finrank_span_singleton hv]
   omega
 
-/-- At a crossing whose kernel is the line spanned by `v`, with `0 < V' v v`, the crossing form
-has negative index zero. -/
+/-- At a crossing whose kernel is the line spanned by {lean}`v`, with {lean}`0 < V' v v`, the
+crossing form has negative index zero. -/
 theorem sigNeg_crossingForm_of_ker_eq_span_of_pos (hker : B.ker = ℝ ∙ v) (hvv : 0 < V' v v) :
     sigNeg (crossingForm B V') = 0 := by
   have : FiniteDimensional ℝ B.ker := by rw [hker]; infer_instance
@@ -241,15 +246,15 @@ theorem sigNeg_crossingForm_of_ker_eq_span_of_pos (hker : B.ker = ℝ ∙ v) (hv
   rw [hQ]
   exact mul_nonneg (mul_self_nonneg c) hvv.le
 
-/-- At a crossing whose kernel is the line spanned by `v`, with `0 < V' v v`, the crossing form
-has positive index one. -/
+/-- At a crossing whose kernel is the line spanned by {lean}`v`, with {lean}`0 < V' v v`, the
+crossing form has positive index one. -/
 theorem sigPos_crossingForm_of_ker_eq_span_of_pos (hker : B.ker = ℝ ∙ v) (hvv : 0 < V' v v) :
     sigPos (crossingForm B V') = 1 := by
   rw [← sigNeg_neg, ← crossingForm_neg]
   exact sigNeg_crossingForm_of_ker_eq_span_of_neg hker (by simpa using hvv)
 
-/-- At a crossing whose kernel is the line spanned by `v`, with `V' v v < 0`, the crossing form
-has positive index zero. -/
+/-- At a crossing whose kernel is the line spanned by {lean}`v`, with {lean}`V' v v < 0`, the
+crossing form has positive index zero. -/
 theorem sigPos_crossingForm_of_ker_eq_span_of_neg (hker : B.ker = ℝ ∙ v) (hvv : V' v v < 0) :
     sigPos (crossingForm B V') = 0 := by
   rw [← sigNeg_neg, ← crossingForm_neg]
@@ -259,10 +264,10 @@ end SimpleCrossing
 
 variable [FiniteDimensional ℝ E] {V : ℝ → E →L[ℝ] E →L[ℝ] ℝ} {t₀ : ℝ}
 
-/-- The scalar inequality behind the key estimate: a term bounded by `-c₁ a²`, plus `h` times a
-term bounded by `C a² + 2 C a b - c₂ b²`, plus an error bounded by `c₂ h (2 a² + 2 b²) / 8`, is
-negative once `0 < h < c₁ / (2 (K₀ + 1))` for `K₀ = C + 2 C² / c₂ + c₂ / 4`, provided `a` or `b`
-is positive. -/
+/-- The scalar inequality behind the key estimate: a term bounded by $`-c_1 a^2`, plus {lean}`h`
+times a term bounded by $`C a^2 + 2 C a b - c_2 b^2`, plus an error bounded by
+$`c_2 h (2 a^2 + 2 b^2) / 8`, is negative once $`0 < h < c_1 / (2 (K_0 + 1))` for
+$`K_0 = C + 2 C^2 / c_2 + c_2 / 4`, provided {lean}`a` or {lean}`b` is positive. -/
 private theorem add_mul_add_lt_zero {a b c₁ c₂ C h q d r : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂)
     (hC : 0 ≤ C) (hh : 0 < h)
     (hsmall : h < c₁ / (2 * (C + 2 * C ^ 2 / c₂ + c₂ / 4 + 1))) (hab : 0 < a ∨ 0 < b)
@@ -294,9 +299,10 @@ private theorem add_mul_add_lt_zero {a b c₁ c₂ C h q d r : ℝ} (hc₁ : 0 <
   · have : 0 < c₂ / 4 * h * b ^ 2 := by positivity
     linarith
 
-/-- The key estimate. Let `V t = V t₀ + h t • D + o(h t)` with `h t → 0⁺` along `l`. If `V t₀`
-is negative definite on `N` and `D` is negative definite on a subspace `M` of the kernel of `V t₀`,
-then eventually along `l` the form `V t` is negative definite on `N ⊔ M`. -/
+/-- The key estimate. Let $`V t = V t_0 + h t \cdot D + o(h t)` with $`h t \to 0^+` along {lean}`l`.
+If {lean}`V t₀` is negative definite on {lean}`N` and {lean}`D` is negative definite on a subspace
+{lean}`M` of the kernel of {lean}`V t₀`, then eventually along {lean}`l` the form $`V t` is negative
+definite on $`N \sqcup M`. -/
 private theorem eventually_forall_lt_zero {l : Filter ℝ} {h : ℝ → ℝ} {D : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hh : Tendsto h l (𝓝 0)) (hpos : ∀ᶠ t in l, 0 < h t)
     (hrem : (fun t ↦ V t - V t₀ - h t • D) =o[l] h) {N M : Submodule ℝ E}
@@ -352,8 +358,8 @@ private theorem eventually_forall_lt_zero {l : Filter ℝ} {h : ℝ → ℝ} {D 
   rw [hVt]
   exact add_mul_add_lt_zero hc₁ hc₂ (norm_nonneg D) ht0 htδ hab h₀ hD hRx
 
-/-- Lower bound for the negative index: eventually along `l`, the negative index of `V t` is at
-least that of `V t₀` plus that of the crossing form of `V t₀` and `D`. -/
+/-- Lower bound for the negative index: eventually along {lean}`l`, the negative index of $`V t` is
+at least that of {lean}`V t₀` plus that of the crossing form of {lean}`V t₀` and {lean}`D`. -/
 private theorem eventually_add_sigNeg_le {l : Filter ℝ} {h : ℝ → ℝ} {D : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hh : Tendsto h l (𝓝 0)) (hpos : ∀ᶠ t in l, 0 < h t)
     (hrem : (fun t ↦ V t - V t₀ - h t • D) =o[l] h) :
@@ -375,9 +381,9 @@ private theorem eventually_add_sigNeg_le {l : Filter ℝ} {h : ℝ → ℝ} {D :
   rw [← hNr, ← hM'r, ← hMr, ← hdim]
   exact le_sigNeg_of_negDef _ fun x hx0 ↦ by simpa using ht x x.property (by simpa using hx0)
 
-/-- Lower bound for the positive index: eventually along `l`, the positive index of `V t` is at
-least that of `V t₀` plus that of the crossing form of `V t₀` and `D`. This is the negative-index
-bound applied to the path `-V`. -/
+/-- Lower bound for the positive index: eventually along {lean}`l`, the positive index of $`V t` is
+at least that of {lean}`V t₀` plus that of the crossing form of {lean}`V t₀` and {lean}`D`. This is
+the negative-index bound applied to the path $`-V`. -/
 private theorem eventually_add_sigPos_le {l : Filter ℝ} {h : ℝ → ℝ} {D : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hh : Tendsto h l (𝓝 0)) (hpos : ∀ᶠ t in l, 0 < h t)
     (hrem : (fun t ↦ V t - V t₀ - h t • D) =o[l] h) :
@@ -410,9 +416,9 @@ theorem sigPos_add_sigNeg_add_finrank_ker {B : E →L[ℝ] E →L[ℝ] ℝ}
   have h := QuadraticForm.sigPos_add_sigNeg_add_radical (Q := B.toBilinForm.toQuadraticMap)
   rwa [LinearMap.BilinForm.radical_toQuadraticMap _ hB, ker_toBilinForm] at h
 
-/-- At a regular crossing, eventually along `l` the negative index of `V t` is that of `V t₀`
-plus that of the crossing form, and `V t` has trivial radical: the two lower bounds add up to the
-dimension of the space. -/
+/-- At a regular crossing, eventually along {lean}`l` the negative index of $`V t` is that of
+{lean}`V t₀` plus that of the crossing form, and $`V t` has trivial radical: the two lower bounds
+add up to the dimension of the space. -/
 private theorem eventually_sigNeg_eq_and_radical_eq_bot {l : Filter ℝ} {h : ℝ → ℝ}
     {D : E →L[ℝ] E →L[ℝ] ℝ} (hsymm : (V t₀).toBilinForm.IsSymm) (hh : Tendsto h l (𝓝 0))
     (hpos : ∀ᶠ t in l, 0 < h t) (hrem : (fun t ↦ V t - V t₀ - h t • D) =o[l] h)
@@ -428,8 +434,8 @@ private theorem eventually_sigNeg_eq_and_radical_eq_bot {l : Filter ℝ} {h : �
   have hrad : Module.finrank ℝ (V t).toBilinForm.toQuadraticMap.radical = 0 := by omega
   exact ⟨by omega, Submodule.finrank_eq_zero.1 hrad⟩
 
-/-- The conclusion of `eventually_sigNeg_eq_and_radical_eq_bot` just after a regular crossing,
-from a right derivative, with `h t = t - t₀`. -/
+/-- The conclusion of {name}`eventually_sigNeg_eq_and_radical_eq_bot` just after a regular crossing,
+from a right derivative, with $`h t = t - t_0`. -/
 private theorem eventually_nhdsGT_sigNeg_eq_and_radical_eq_bot {V' : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Ici t₀) t₀)
     (hreg : (crossingForm (V t₀) V').Nondegenerate) :
@@ -442,8 +448,8 @@ private theorem eventually_nhdsGT_sigNeg_eq_and_radical_eq_bot {V' : E →L[ℝ]
   exact ((hasDerivWithinAt_iff_isLittleO (f := V) (f' := V') (s := Ici t₀) (x := t₀)).1
     hV).mono (nhdsWithin_mono _ Ioi_subset_Ici_self)
 
-/-- The conclusion of `eventually_sigNeg_eq_and_radical_eq_bot` just before a regular crossing,
-from a left derivative `V'`, with `h t = t₀ - t` and `D = -V'`. -/
+/-- The conclusion of {name}`eventually_sigNeg_eq_and_radical_eq_bot` just before a regular
+crossing, from a left derivative {lean}`V'`, with $`h t = t_0 - t` and $`D = -V'`. -/
 private theorem eventually_nhdsLT_sigNeg_eq_and_radical_eq_bot {V' : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Iic t₀) t₀)
     (hreg : (crossingForm (V t₀) V').Nondegenerate) :
@@ -463,10 +469,10 @@ private theorem eventually_nhdsLT_sigNeg_eq_and_radical_eq_bot {V' : E →L[ℝ]
     (eventually_nhdsWithin_of_forall fun _ ht ↦ sub_pos.2 ht) hrem hreg'] with t ht
   rwa [crossingForm_neg, sigNeg_neg] at ht
 
-/-- **The negative index just after a regular crossing.** Let `V` be a path of continuous bilinear
-forms, symmetric at `t₀` and with right derivative `V'` there, whose crossing form at `t₀` is
-nondegenerate. For `t > t₀` close to `t₀`, the negative index of `V t` is the negative index of
-`V t₀` plus the negative index of the crossing form. -/
+/-- *The negative index just after a regular crossing.* Let {lean}`V` be a path of continuous
+bilinear forms, symmetric at {lean}`t₀` and with right derivative {lean}`V'` there, whose crossing
+form at {lean}`t₀` is nondegenerate. For $`t > t_0` close to {lean}`t₀`, the negative index of
+$`V t` is the negative index of {lean}`V t₀` plus the negative index of the crossing form. -/
 theorem eventually_sigNeg_eq_add_sigNeg_crossingForm {V' : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Ici t₀) t₀)
     (hreg : (crossingForm (V t₀) V').Nondegenerate) :
@@ -474,10 +480,10 @@ theorem eventually_sigNeg_eq_add_sigNeg_crossingForm {V' : E →L[ℝ] E →L[�
       sigNeg (V t₀).toBilinForm.toQuadraticMap + sigNeg (crossingForm (V t₀) V') :=
   (eventually_nhdsGT_sigNeg_eq_and_radical_eq_bot hsymm hV hreg).mono fun _ ht ↦ ht.1
 
-/-- **The negative index just before a regular crossing.** Let `V` be a path of continuous
-bilinear forms, symmetric at `t₀` and with left derivative `V'` there, whose crossing form at `t₀`
-is nondegenerate. For `t < t₀` close to `t₀`, the negative index of `V t` is the negative index of
-`V t₀` plus the positive index of the crossing form. -/
+/-- *The negative index just before a regular crossing.* Let {lean}`V` be a path of continuous
+bilinear forms, symmetric at {lean}`t₀` and with left derivative {lean}`V'` there, whose crossing
+form at {lean}`t₀` is nondegenerate. For $`t < t_0` close to {lean}`t₀`, the negative index of
+$`V t` is the negative index of {lean}`V t₀` plus the positive index of the crossing form. -/
 theorem eventually_sigNeg_eq_add_sigPos_crossingForm {V' : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Iic t₀) t₀)
     (hreg : (crossingForm (V t₀) V').Nondegenerate) :
@@ -485,10 +491,10 @@ theorem eventually_sigNeg_eq_add_sigPos_crossingForm {V' : E →L[ℝ] E →L[�
       sigNeg (V t₀).toBilinForm.toQuadraticMap + sigPos (crossingForm (V t₀) V') :=
   (eventually_nhdsLT_sigNeg_eq_and_radical_eq_bot hsymm hV hreg).mono fun _ ht ↦ ht.1
 
-/-- **The signature just after a regular crossing.** Let `V` be a path of continuous bilinear
-forms, symmetric at `t₀` and with right derivative `V'` there, whose crossing form at `t₀` is
-nondegenerate. For `t > t₀` close to `t₀`, the signature of `V t` is the signature of `V t₀` plus
-the signature of the crossing form. -/
+/-- *The signature just after a regular crossing.* Let {lean}`V` be a path of continuous bilinear
+forms, symmetric at {lean}`t₀` and with right derivative {lean}`V'` there, whose crossing form at
+{lean}`t₀` is nondegenerate. For $`t > t_0` close to {lean}`t₀`, the signature of $`V t` is the
+signature of {lean}`V t₀` plus the signature of the crossing form. -/
 theorem eventually_sigPos_sub_sigNeg_eq_add_crossingForm {V' : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Ici t₀) t₀)
     (hreg : (crossingForm (V t₀) V').Nondegenerate) :
@@ -503,10 +509,10 @@ theorem eventually_sigPos_sub_sigNeg_eq_add_crossingForm {V' : E →L[ℝ] E →
   have hΓ := QuadraticForm.sigPos_add_sigNeg_of_nondegenerate _ hreg
   omega
 
-/-- **The signature just before a regular crossing.** Let `V` be a path of continuous bilinear
-forms, symmetric at `t₀` and with left derivative `V'` there, whose crossing form at `t₀` is
-nondegenerate. For `t < t₀` close to `t₀`, the signature of `V t` is the signature of `V t₀` minus
-the signature of the crossing form. -/
+/-- *The signature just before a regular crossing.* Let {lean}`V` be a path of continuous bilinear
+forms, symmetric at {lean}`t₀` and with left derivative {lean}`V'` there, whose crossing form at
+{lean}`t₀` is nondegenerate. For $`t < t_0` close to {lean}`t₀`, the signature of $`V t` is the
+signature of {lean}`V t₀` minus the signature of the crossing form. -/
 theorem eventually_sigPos_sub_sigNeg_eq_sub_crossingForm {V' : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Iic t₀) t₀)
     (hreg : (crossingForm (V t₀) V').Nondegenerate) :
@@ -521,9 +527,9 @@ theorem eventually_sigPos_sub_sigNeg_eq_sub_crossingForm {V' : E →L[ℝ] E →
   have hΓ := QuadraticForm.sigPos_add_sigNeg_of_nondegenerate _ hreg
   omega
 
-/-- **Regular crossings are isolated on the right.** A path of continuous bilinear forms, symmetric
-just after `t₀` and at `t₀`, with right derivative at `t₀` and nondegenerate crossing form there, is
-nondegenerate at every `t > t₀` close to `t₀`. -/
+/-- *Regular crossings are isolated on the right.* A path of continuous bilinear forms, symmetric
+just after {lean}`t₀` and at {lean}`t₀`, with right derivative at {lean}`t₀` and nondegenerate
+crossing form there, is nondegenerate at every $`t > t_0` close to {lean}`t₀`. -/
 theorem eventually_nhdsGT_nondegenerate_of_crossingForm_nondegenerate
     {V' : E →L[ℝ] E →L[ℝ] ℝ} (hsymm : ∀ᶠ t in 𝓝[>] t₀, (V t).toBilinForm.IsSymm)
     (hsymm₀ : (V t₀).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Ici t₀) t₀)
@@ -534,9 +540,9 @@ theorem eventually_nhdsGT_nondegenerate_of_crossingForm_nondegenerate
   exact (LinearMap.BilinForm.nondegenerate_toQuadraticMap_iff hts).1
     (QuadraticMap.nondegenerate_iff_radical_eq_bot.2 ht.2)
 
-/-- **Regular crossings are isolated on the left.** A path of continuous bilinear forms, symmetric
-just before `t₀` and at `t₀`, with left derivative at `t₀` and nondegenerate crossing form there, is
-nondegenerate at every `t < t₀` close to `t₀`. -/
+/-- *Regular crossings are isolated on the left.* A path of continuous bilinear forms, symmetric
+just before {lean}`t₀` and at {lean}`t₀`, with left derivative at {lean}`t₀` and nondegenerate
+crossing form there, is nondegenerate at every $`t < t_0` close to {lean}`t₀`. -/
 theorem eventually_nhdsLT_nondegenerate_of_crossingForm_nondegenerate
     {V' : E →L[ℝ] E →L[ℝ] ℝ} (hsymm : ∀ᶠ t in 𝓝[<] t₀, (V t).toBilinForm.IsSymm)
     (hsymm₀ : (V t₀).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Iic t₀) t₀)
@@ -547,9 +553,9 @@ theorem eventually_nhdsLT_nondegenerate_of_crossingForm_nondegenerate
   exact (LinearMap.BilinForm.nondegenerate_toQuadraticMap_iff hts).1
     (QuadraticMap.nondegenerate_iff_radical_eq_bot.2 ht.2)
 
-/-- **Regular crossings are isolated.** A path of symmetric continuous bilinear forms,
-differentiable at `t₀` with nondegenerate crossing form there, is nondegenerate at every `t ≠ t₀`
-close to `t₀`. -/
+/-- *Regular crossings are isolated.* A path of symmetric continuous bilinear forms, differentiable
+at {lean}`t₀` with nondegenerate crossing form there, is nondegenerate at every $`t \ne t_0` close
+to {lean}`t₀`. -/
 theorem eventually_nondegenerate_of_crossingForm_nondegenerate {V' : E →L[ℝ] E →L[ℝ] ℝ}
     (hsymm : ∀ᶠ t in 𝓝 t₀, (V t).toBilinForm.IsSymm) (hV : HasDerivAt V V' t₀)
     (hreg : (crossingForm (V t₀) V').Nondegenerate) :
@@ -563,10 +569,10 @@ theorem eventually_nondegenerate_of_crossingForm_nondegenerate {V' : E →L[ℝ]
     eventually_nhdsGT_nondegenerate_of_crossingForm_nondegenerate
       (nhdsWithin_le_nhds hsymm) hsymm₀ hr hreg⟩
 
-/-- **Regular crossings are isolated in an interval.** A path of continuous bilinear forms,
-symmetric on `[a, b]`, with derivative within `[a, b]` at `t₀ ∈ [a, b]` and nondegenerate crossing
-form there, is nondegenerate at every `t ≠ t₀` of `[a, b]` close to `t₀`. At an endpoint of
-`[a, b]` only the one-sided derivative into `[a, b]` is used. -/
+/-- *Regular crossings are isolated in an interval.* A path of continuous bilinear forms, symmetric
+on $`[a, b]`, with derivative within $`[a, b]` at $`t_0 \in [a, b]` and nondegenerate crossing form
+there, is nondegenerate at every $`t \ne t_0` of $`[a, b]` close to {lean}`t₀`. At an endpoint of
+$`[a, b]` only the one-sided derivative into $`[a, b]` is used. -/
 theorem eventually_nhdsWithin_Icc_diff_nondegenerate_of_crossingForm_nondegenerate {a b : ℝ}
     {V' : E →L[ℝ] E →L[ℝ] ℝ} (ht₀ : t₀ ∈ Icc a b)
     (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm) (hV : HasDerivWithinAt V V' (Icc a b) t₀)
@@ -589,10 +595,10 @@ theorem eventually_nhdsWithin_Icc_diff_nondegenerate_of_crossingForm_nondegenera
           (f' := V') hV (Icc_mem_nhdsGE_of_mem ⟨ht₀.1, htb⟩)) hreg).filter_mono
         (nhdsWithin_mono _ Ioc_subset_Ioi_self)
 
-/-- **The jump of the negative index across a regular crossing.** For a path of continuous
-bilinear forms, symmetric at `t₀` and differentiable there with nondegenerate crossing form, the
-negative index of `V t₁` for `t₁ < t₀` exceeds that of `V t₂` for `t₂ > t₀`, both close to `t₀`, by
-the signature of the crossing form. -/
+/-- *The jump of the negative index across a regular crossing.* For a path of continuous bilinear
+forms, symmetric at {lean}`t₀` and differentiable there with nondegenerate crossing form, the
+negative index of $`V t_1` for $`t_1 < t_0` exceeds that of $`V t_2` for $`t_2 > t_0`, both close to
+{lean}`t₀`, by the signature of the crossing form. -/
 theorem eventually_sigNeg_sub_sigNeg_eq_sigPos_sub_sigNeg_crossingForm
     {V' : E →L[ℝ] E →L[ℝ] ℝ} (hsymm : (V t₀).toBilinForm.IsSymm) (hV : HasDerivAt V V' t₀)
     (hreg : (crossingForm (V t₀) V').Nondegenerate) :
@@ -607,11 +613,12 @@ theorem eventually_sigNeg_sub_sigNeg_eq_sigPos_sub_sigNeg_crossingForm
   push_cast
   ring
 
-/-- **The negative index across a crossing with a one-dimensional kernel.** Let `V` be a path of
-continuous bilinear forms, symmetric at `t₀` and differentiable there with derivative `V'`, such
-that the kernel of `V t₀` is the line spanned by `v` and `V' v v ≠ 0`. Then the negative index of
-`V t` exceeds that of `V t₀` by one just after `t₀` if `V' v v < 0`, and just before `t₀` if
-`V' v v > 0`; on the other side it is that of `V t₀`. -/
+/-- *The negative index across a crossing with a one-dimensional kernel.* Let {lean}`V` be a path of
+continuous bilinear forms, symmetric at {lean}`t₀` and differentiable there with derivative
+{lean}`V'`, such that the kernel of {lean}`V t₀` is the line spanned by {lean}`v` and
+{lean}`V' v v ≠ 0`. Then the negative index of $`V t` exceeds that of {lean}`V t₀` by one just after
+{lean}`t₀` if {lean}`V' v v < 0`, and just before {lean}`t₀` if {lean}`V' v v > 0`; on the other
+side it is that of {lean}`V t₀`. -/
 theorem eventually_sigNeg_eq_of_ker_eq_span {V' : E →L[ℝ] E →L[ℝ] ℝ} {v : E}
     (hsymm : (V t₀).toBilinForm.IsSymm) (hV : HasDerivAt V V' t₀) (hker : (V t₀).ker = ℝ ∙ v)
     (hvv : V' v v ≠ 0) :
@@ -636,17 +643,17 @@ theorem eventually_sigNeg_eq_of_ker_eq_span {V' : E →L[ℝ] E →L[ℝ] ℝ} {
 variable {V' : ℝ → E →L[ℝ] E →L[ℝ] ℝ} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] in
-/-- A degenerate member of a path on `[a, b]` with nondegenerate endpoints lies in the open
+/-- A degenerate member of a path on $`[a, b]` with nondegenerate endpoints lies in the open
 interval. -/
 private theorem mem_Ioo_of_not_nondegenerate (ha : (V a).toBilinForm.Nondegenerate)
     (hb : (V b).toBilinForm.Nondegenerate) {t : ℝ} (ht : t ∈ Icc a b)
     (hnd : ¬ (V t).toBilinForm.Nondegenerate) : t ∈ Ioo a b :=
   ⟨ht.1.lt_of_ne (by rintro rfl; exact hnd ha), ht.2.lt_of_ne (by rintro rfl; exact hnd hb)⟩
 
-/-- **A path with regular crossings has finitely many crossings.** Let `V` be a path of symmetric
-continuous bilinear forms, continuous on `[a, b]`, with nondegenerate endpoints, and with a
-derivative `V' t` and nondegenerate crossing form at each of its crossings `t`. Then the crossings,
-the parameters `t ∈ [a, b]` at which `V t` is degenerate, form a finite set. -/
+/-- *A path with regular crossings has finitely many crossings.* Let {lean}`V` be a path of
+symmetric continuous bilinear forms, continuous on $`[a, b]`, with nondegenerate endpoints, and with
+a derivative $`V' t` and nondegenerate crossing form at each of its crossings $`t`. Then the
+crossings, the parameters $`t \in [a, b]` at which $`V t` is degenerate, form a finite set. -/
 theorem finite_setOfPred_not_nondegenerate (hc : ContinuousOn V (Icc a b))
     (hsymm : ∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm)
     (ha : (V a).toBilinForm.Nondegenerate) (hb : (V b).toBilinForm.Nondegenerate)
@@ -667,8 +674,8 @@ theorem finite_setOfPred_not_nondegenerate (hc : ContinuousOn V (Icc a b))
     (eventually_of_mem (Icc_mem_nhds ht'.1 ht'.2) hsymm) hd hΓ] with s hs hsS
   exact hsS.2 hs
 
-/-- The crossing formula for a finite set `S` of regular crossings in `(a, b)` outside which the
-path is nondegenerate, by induction on `S` from its largest element. -/
+/-- The crossing formula for a finite set {lean}`S` of regular crossings in $`(a, b)` outside which
+the path is nondegenerate, by induction on {lean}`S` from its largest element. -/
 private theorem sigNeg_sub_sigNeg_eq_sum_crossingForm_of_finset (S : Finset ℝ) :
     ∀ b, a ≤ b → ContinuousOn V (Icc a b) → (∀ t ∈ Icc a b, (V t).toBilinForm.IsSymm) →
       (∀ t ∈ Icc a b, t ∉ S → (V t).toBilinForm.Nondegenerate) →

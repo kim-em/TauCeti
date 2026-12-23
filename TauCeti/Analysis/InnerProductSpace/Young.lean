@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young's inequality for inner products
 
-In an inner product space over `𝕜 = ℝ` or `ℂ`, for every weight `ε > 0`,
+In an inner product space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, for every weight
+$`\varepsilon > 0`,
 
-`2 re ⟪x, y⟫ ≤ ε ‖x‖² + ε⁻¹ ‖y‖²`.
+$`2 \operatorname{re} \langle x, y \rangle \le \varepsilon \|x\|^2 + \varepsilon^{-1} \|y\|^2`.
 
-This is the inner-product form of Mathlib's weighted Young inequality `two_mul_le_add_mul_sq`,
-obtained from it through the Cauchy-Schwarz inequality `re ⟪x, y⟫ ≤ ‖x‖ ‖y‖`. It is the form used
-to absorb a cross term into a positive quadratic term, as in energy estimates for elliptic
-equations with first-order terms.
+This is the inner-product form of Mathlib's weighted Young inequality {name}`two_mul_le_add_mul_sq`,
+obtained from it through the Cauchy-Schwarz inequality
+$`\operatorname{re} \langle x, y \rangle \le \|x\| \|y\|`. It is the form used to absorb a cross
+term into a positive quadratic term, as in energy estimates for elliptic equations with first-order
+terms.
 
 ## Main declarations
 
-* `TauCeti.two_mul_re_inner_le_add_mul_norm_sq`: the weighted Young inequality above.
-* `TauCeti.two_mul_re_inner_le_of_norm_le_mul_add_norm`: if `‖b‖ ≤ β (1 + ‖x‖)`, then
-  `2 re ⟪x, b⟫ ≤ 3 β (1 + ‖x‖²)`, the cross-term bound for a vector field with linear growth.
+* {forward}`TauCeti.two_mul_re_inner_le_add_mul_norm_sq`: the weighted Young inequality above.
+* {forward}`TauCeti.two_mul_re_inner_le_of_norm_le_mul_add_norm`: if $`\|b\| \le \beta (1 + \|x\|)`,
+  then $`2 \operatorname{re} \langle x, b \rangle \le 3 \beta (1 + \|x\|^2)`, the cross-term bound
+  for a vector field with linear growth.
 -/
 
 public section
@@ -35,17 +41,17 @@ open scoped InnerProductSpace
 
 variable {𝕜 F : Type*} [RCLike 𝕜] [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- **Young's inequality for inner products**: for every weight `ε > 0`,
-`2 re ⟪x, y⟫ ≤ ε ‖x‖² + ε⁻¹ ‖y‖²`. -/
+/-- *Young's inequality for inner products*: for every weight $`\varepsilon > 0`,
+$`2 \operatorname{re} \langle x, y \rangle \le \varepsilon \|x\|^2 + \varepsilon^{-1} \|y\|^2`. -/
 theorem two_mul_re_inner_le_add_mul_norm_sq (x y : F) {ε : ℝ} (hε : 0 < ε) :
     2 * re ⟪x, y⟫_𝕜 ≤ ε * ‖x‖ ^ 2 + ε⁻¹ * ‖y‖ ^ 2 :=
   (mul_le_mul_of_nonneg_left (re_inner_le_norm x y) zero_le_two).trans <| by
     simpa only [mul_assoc] using two_mul_le_add_mul_sq hε
 
-/-- **The cross term of a vector field with linear growth**: if `‖b‖ ≤ β (1 + ‖x‖)`, then
-`2 re ⟪x, b⟫ ≤ 3 β (1 + ‖x‖²)`. This follows from the Cauchy-Schwarz inequality and the unweighted
-Young inequality `2 ‖x‖ ≤ 1 + ‖x‖²`; it bounds the drift term of `1 + ‖x‖²` in Lyapunov and
-barrier arguments. -/
+/-- *The cross term of a vector field with linear growth*: if $`\|b\| \le \beta (1 + \|x\|)`, then
+$`2 \operatorname{re} \langle x, b \rangle \le 3 \beta (1 + \|x\|^2)`. This follows from the
+Cauchy-Schwarz inequality and the unweighted Young inequality $`2 \|x\| \le 1 + \|x\|^2`; it bounds
+the drift term of $`1 + \|x\|^2` in Lyapunov and barrier arguments. -/
 theorem two_mul_re_inner_le_of_norm_le_mul_add_norm {x b : F} {β : ℝ}
     (hb : ‖b‖ ≤ β * (1 + ‖x‖)) : 2 * re ⟪x, b⟫_𝕜 ≤ 3 * β * (1 + ‖x‖ ^ 2) := by
   have hβ : 0 ≤ β := nonneg_of_mul_nonneg_left ((norm_nonneg b).trans hb) (by positivity)

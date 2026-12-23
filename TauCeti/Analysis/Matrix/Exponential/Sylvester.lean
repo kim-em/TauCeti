@@ -12,35 +12,40 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import TauCeti.Analysis.InnerProductSpace.Sylvester.Integral
 import TauCeti.Analysis.Matrix.Exponential.EuclideanCLM
 import TauCeti.Analysis.Matrix.SylvesterMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-line solution of the matrix Sylvester equation
 
-If every eigenvalue of the complex square matrix `A` has positive real part and every eigenvalue
-of `B` has negative real part, each entry of the matrix function `t ↦ exp (-t A) * C * exp (t B)`
-is integrable on `(0, ∞)`, and the matrix of the integrals of the entries solves the Sylvester
-equation `A X - X B = C`.
+If every eigenvalue of the complex square matrix $`A` has positive real part and every eigenvalue of
+$`B` has negative real part, each entry of the matrix function
+$`t \mapsto \exp(-t A) \cdot C \cdot \exp(t B)` is integrable on $`(0, \infty)`, and the matrix of
+the integrals of the entries solves the Sylvester equation $`A X - X B = C`.
 
-This is the operator statement `ContinuousLinearMap.sylvester_integral` for the operators of `A`,
-`B` and `C` on Euclidean space: the operator of a product of matrices is the composition of their
-operators, the operator of `exp M` is the exponential of the operator of `M`
-(`Matrix.toEuclideanCLM_exp`), the entries of a matrix are continuous linear functionals of its
-operator, so they commute with the integral, and the operator of `sylvesterMap A B X` is the
-Sylvester operator applied to the operator of `X`
-(`Matrix.toContinuousLinearMap_toLpLin_sylvesterMap`).
+This is the operator statement {name}`ContinuousLinearMap.sylvester_integral` for the operators of
+$`A`, $`B` and $`C` on Euclidean space: the operator of a product of matrices is the composition of
+their operators, the operator of $`\exp M` is the exponential of the operator of $`M`
+({name}`Matrix.toEuclideanCLM_exp`), the entries of a matrix are continuous linear functionals of
+its operator, so they commute with the integral, and the operator of
+$`\operatorname{sylvesterMap}(A, B, X)` is the Sylvester operator applied to the operator of $`X`
+({name}`Matrix.toContinuousLinearMap_toLpLin_sylvesterMap`).
 
 ## Main results
 
-* `Matrix.sylvesterMap_integral`: the entries of `exp (-t A) * C * exp (t B)` are integrable on
-  `(0, ∞)`, and the matrix of their integrals solves `A X - X B = C`.
+* {forward}`Matrix.sylvesterMap_integral`: the entries of $`\exp(-t(A)) \cdot C \cdot \exp(t(B))`
+  are integrable on $`(0, \infty)`, and the matrix of their integrals solves $`A X - X B = C`.
 
 ## References
 
-* W. Hackbusch, *Hierarchical Matrices: Algorithms and Analysis*, Springer, 2015: Lemma 15.1,
-  (15.3), and Remark 15.2, p. 370, for `A X + X B = C` (here with `B` replaced by `-B`).
+* W. Hackbusch, _Hierarchical Matrices: Algorithms and Analysis_, Springer, 2015: Lemma 15.1,
+  (15.3), and Remark 15.2, p. 370, for $`A X + X B = C` (here with $`B` replaced by $`-B`).
 
-The statement is adapted from B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>),
-file `NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean` (`sylvester_integral_spec`).
+The statement is adapted from B. Braams, [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), file
+NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean (the source's theorem on the integral
+solution of the Sylvester equation).
 -/
 
 public section
@@ -51,10 +56,10 @@ namespace Matrix
 
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-/-- **The half-line solution of the Sylvester equation.** If every eigenvalue of `A` has positive
-real part and every eigenvalue of `B` has negative real part, then each entry of
-`exp (-t A) * C * exp (t B)` is integrable on `(0, ∞)`, and the matrix `X` of the integrals of the
-entries solves the Sylvester equation `A X - X B = C`. -/
+/-- *The half-line solution of the Sylvester equation.* If every eigenvalue of {lean}`A` has
+positive real part and every eigenvalue of {lean}`B` has negative real part, then each entry of
+$`\exp(-t(A)) \cdot C \cdot \exp(t(B))` is integrable on $`(0, \infty)`, and the matrix $`X` of the
+integrals of the entries solves the Sylvester equation $`A X - X B = C`. -/
 theorem sylvesterMap_integral (A : Matrix m m ℂ) (B : Matrix n n ℂ) (C : Matrix m n ℂ)
     (hA : ∀ μ ∈ spectrum ℂ A, 0 < μ.re) (hB : ∀ μ ∈ spectrum ℂ B, μ.re < 0) :
     (∀ i j, IntegrableOn (fun t : ℝ ↦

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Dual
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polars of absolutely convex hulls and zero-neighborhoods
@@ -18,19 +21,21 @@ carrying a topology, with no continuity assumed for addition or scalar
 multiplication. These identities let separation arguments pass between a
 generating set and its closed disked hull.
 
-The annihilator `S.orthogonalBilin (topDualPairing 𝕜 E).flip` of the kernel `S` of a continuous
-functional `α` is the line `𝕜 ∙ α` (`StrongDual.polarSubmodule_ker_eq_span_singleton`). In a
-finite-dimensional topological vector space the annihilator of a subspace `S` is the continuous
-dual of the quotient `E ⧸ S` (`StrongDual.polarSubmoduleEquivDualQuotient`): a functional vanishing
-on `S` descends to the quotient. This is the norm-free analogue of
-`Submodule.quotientDualEquivAnnihilator`, so it applies to spaces such as tangent spaces that carry
-a topology but no norm.
+The annihilator
+$`\operatorname{orthogonalBilin}(S, \operatorname{flip}(\operatorname{topDualPairing}(\mathbb{k}, E)))`
+of the kernel $`S` of a continuous functional $`\alpha` is the line $`\mathbb{k} \cdot \alpha`
+({forward}`StrongDual.polarSubmodule_ker_eq_span_singleton`). In a finite-dimensional topological
+vector space the annihilator of a subspace $`S` is the continuous dual of the quotient $`E / S`
+({forward}`StrongDual.polarSubmoduleEquivDualQuotient`): a functional vanishing on $`S` descends to
+the quotient. This is the norm-free analogue of
+{name (scope := "TauCeti.Analysis.Normed.Module.Dual.Quotient")}`Submodule.quotientDualEquivAnnihilator`,
+so it applies to spaces such as tangent spaces that carry a topology but no norm.
 
-In addition, the polar of any neighborhood of zero in a topological module over a
-normed field is von Neumann bounded in the strong dual
-(`StrongDual.isVonNBounded_polar`), extending `NormedSpace.isBounded_polar_of_mem_nhds_zero`
-beyond normed spaces: every bounded subset of the primal space is absorbed by the
-neighborhood, so functionals in the polar are uniformly bounded on it.
+In addition, the polar of any neighborhood of zero in a topological module over a normed field is
+von Neumann bounded in the strong dual ({forward}`StrongDual.isVonNBounded_polar`), extending
+{name}`NormedSpace.isBounded_polar_of_mem_nhds_zero` beyond normed spaces: every bounded subset of
+the primal space is absorbed by the neighborhood, so functionals in the polar are uniformly bounded
+on it.
 -/
 
 public section
@@ -103,8 +108,8 @@ namespace StrongDual
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [AddCommGroup E] [TopologicalSpace E]
   [Module 𝕜 E]
 
-/-- The annihilator in the continuous dual of the kernel of a functional `α` is the line spanned
-by `α`. -/
+/-- The annihilator in the continuous dual of the kernel of a functional {lean}`α` is the line
+spanned by {lean}`α`. -/
 theorem polarSubmodule_ker_eq_span_singleton (α : StrongDual 𝕜 E) :
     (LinearMap.ker α.toLinearMap).orthogonalBilin (topDualPairing 𝕜 E).flip = 𝕜 ∙ α := by
   refine le_antisymm (fun p hp ↦ ?_) ((Submodule.span_singleton_le_iff_mem _ _).mpr
@@ -119,11 +124,13 @@ section FiniteDimensional
 
 variable [CompleteSpace 𝕜] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- The **annihilator of a subspace is the dual of the quotient**: in a finite-dimensional
-topological vector space, a functional `α` vanishing on `S` descends to the functional
-`[v] ↦ α v` on `E ⧸ S`, and every functional on the quotient is obtained from its composite with
-the quotient map. Both spaces are finite-dimensional, so this linear equivalence is continuous.
-It is the norm-free analogue of `Submodule.quotientDualEquivAnnihilator`. -/
+/-- The *annihilator of a subspace is the dual of the quotient*: in a finite-dimensional topological
+vector space, a functional $`\alpha` vanishing on {lean}`S` descends to the functional
+$`[v] \mapsto \alpha v` on $`E / S`, and every functional on the quotient is obtained from its
+composite with the quotient map. Both spaces are finite-dimensional, so this linear equivalence is
+continuous. It is the norm-free analogue of
+{name (scope := "TauCeti.Analysis.Normed.Module.Dual.Quotient")}`Submodule.quotientDualEquivAnnihilator`.
+-/
 def polarSubmoduleEquivDualQuotient (S : Submodule 𝕜 E) :
     S.orthogonalBilin (topDualPairing 𝕜 E).flip ≃L[𝕜] StrongDual 𝕜 (E ⧸ S) :=
   let e : S.orthogonalBilin (topDualPairing 𝕜 E).flip ≃ₗ[𝕜] StrongDual 𝕜 (E ⧸ S) :=
@@ -143,16 +150,16 @@ def polarSubmoduleEquivDualQuotient (S : Submodule 𝕜 E) :
   LinearEquiv.toContinuousLinearEquiv (E := S.orthogonalBilin (topDualPairing 𝕜 E).flip)
     (F := StrongDual 𝕜 (E ⧸ S)) e
 
-/-- The functional on `E ⧸ S` induced by `α` in the annihilator of `S` takes the value `α v` on
-the class of `v`. -/
+/-- The functional on $`E / S` induced by {lean}`α` in the annihilator of {lean}`S` takes the value
+$`\alpha v` on the class of {lean}`v`. -/
 @[simp]
 theorem polarSubmoduleEquivDualQuotient_apply_mk (S : Submodule 𝕜 E)
     (α : S.orthogonalBilin (topDualPairing 𝕜 E).flip) (v : E) :
     polarSubmoduleEquivDualQuotient S α (Submodule.Quotient.mk v) = (α : StrongDual 𝕜 E) v :=
   (rfl)
 
-/-- The functional in the annihilator of `S` corresponding to a functional `ℓ` on `E ⧸ S` takes
-the value `ℓ [v]` on `v`. -/
+/-- The functional in the annihilator of {lean}`S` corresponding to a functional {lean}`ℓ` on
+$`E / S` takes the value $`\mathcal{l} [v]` on {lean}`v`. -/
 @[simp]
 theorem polarSubmoduleEquivDualQuotient_symm_apply (S : Submodule 𝕜 E)
     (ℓ : StrongDual 𝕜 (E ⧸ S)) (v : E) :

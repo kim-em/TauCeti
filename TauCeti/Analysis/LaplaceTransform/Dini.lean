@@ -10,28 +10,35 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.DSlope
 import TauCeti.Analysis.Fourier.Inversion
 import TauCeti.Analysis.LaplaceTransform.TruncatedInversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided Laplace inversion at a Dini point
 
-If `u ↦ e^{-cu} g(u)` is integrable and `g` satisfies Dini's condition at `u₀`, the symmetric
-vertical truncations of the inverse two-sided Laplace integral of `g` on the line `Re s = c`
-converge to `g(u₀)`. By `TauCeti.intervalIntegral_bilateralLaplace_eq_fourier` the truncations are
-`e^{cu₀}` times truncated Fourier inversion of `h(u) = e^{-cu} g(u)` at `u₀`, so the Dini criterion
-for Fourier inversion, `MeasureTheory.Integrable.tendsto_intervalIntegral_fourierInv_fourier`,
-applies once Dini's condition is transferred from `g` to `h`: the two quotients differ by the
-continuous function `g(u₀)(e^{-c(u₀-v)} - e^{-cu₀})/v`. Neither continuity at `u₀` nor
-integrability of the transform on the line is assumed.
+If $`u \mapsto e^{-cu} g(u)` is integrable and $`g` satisfies Dini's condition at $`u_0`, the
+symmetric vertical truncations of the inverse two-sided Laplace integral of $`g` on the line
+$`\operatorname{Re} s = c` converge to $`g(u_0)`. By
+{name}`TauCeti.intervalIntegral_bilateralLaplace_eq_fourier` the truncations are $`e^{cu_0}` times
+truncated Fourier inversion of $`h(u) = e^{-cu} g(u)` at $`u_0`, so the Dini criterion for Fourier
+inversion, {name}`MeasureTheory.Integrable.tendsto_intervalIntegral_fourierInv_fourier`, applies
+once Dini's condition is transferred from $`g` to $`h`: the two quotients differ by the continuous
+function $`g(u_0)(e^{-c(u_0-v)} - e^{-cu_0})/v`. Neither continuity at $`u_0` nor integrability of
+the transform on the line is assumed.
 
 ## Main results
 
-* `TauCeti.tendsto_truncated_laplaceInv_of_dini`: two-sided Laplace inversion at a Dini point.
+* {forward}`TauCeti.tendsto_truncated_laplaceInv_of_dini`: two-sided Laplace inversion at a Dini
+  point.
 
 ## References
 
 Adapted from Robby Sneiderman's bilateral Laplace inversion in the Prime Number Theorem and more
-project, `PrimeNumberTheoremAnd/LaplaceInversion.lean`
-(<https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>, revision `19a7a38`).
+project,
+[PrimeNumberTheoremAnd/LaplaceInversion.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/19a7a38/PrimeNumberTheoremAnd/LaplaceInversion.lean)
+({url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`, revision
+[19a7a38](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/commit/19a7a38)).
 -/
 
 public section
@@ -41,8 +48,8 @@ open scoped FourierTransform Topology
 
 namespace TauCeti
 
-/-- Dini's condition at `u₀` for `g` gives Dini's condition at `u₀`, in the form of the Fourier
-Dini criterion, for the exponentially weighted function `u ↦ e^{-cu} g(u)`. -/
+/-- Dini's condition at {lean}`u₀` for {lean}`g` gives Dini's condition at {lean}`u₀`, in the form
+of the Fourier Dini criterion, for the exponentially weighted function $`u \mapsto e^{-cu} g(u)`. -/
 private theorem intervalIntegrable_inv_smul_exp_mul_sub {g : ℝ → ℂ} (c : ℝ) {u₀ δ : ℝ}
     (hdini : IntervalIntegrable (fun v : ℝ ↦ (g (u₀ - v) - g u₀) / (v : ℂ)) volume (-δ) δ) :
     IntervalIntegrable (fun v : ℝ ↦ (v : ℂ)⁻¹ •
@@ -65,12 +72,13 @@ private theorem intervalIntegrable_inv_smul_exp_mul_sub {g : ℝ → ℂ} (c : �
   field_simp
   ring
 
-/-- **Two-sided Laplace inversion at a Dini point.** Let `g : ℝ → ℂ` and `c ∈ ℝ` with
-`u ↦ e^{-cu} g(u)` integrable, and suppose that `v ↦ (g(u₀ - v) - g(u₀))/v` is integrable on
-`[-δ, δ]` for some `δ ≠ 0`. Then the inverse two-sided Laplace integral truncated at height `T`
-tends to `g(u₀)`: `(2π)⁻¹ ∫_{-T}^{T} G(c + iy) e^{(c+iy)u₀} dy → g(u₀)` as `T → ∞`, where
-`G(s) = ∫ g(u) e^{-su} du`. Neither continuity at `u₀` nor integrability of `G` on the line is
-assumed. -/
+/-- *Two-sided Laplace inversion at a Dini point.* Let $`g : \mathbb{R} \to \mathbb{C}` and
+$`c \in \mathbb{R}` with $`u \mapsto e^{-cu} g(u)` integrable, and suppose that
+$`v \mapsto (g(u_0 - v) - g(u_0))/v` is integrable on $`[-\delta, \delta]` for some $`\delta \ne 0`.
+Then the inverse two-sided Laplace integral truncated at height $`T` tends to $`g(u_0)`:
+$`(2\pi)^{-1} \int_{-T}^T G(c + iy) e^{(c+iy)u_0} dy \to g(u_0)` as $`T \to \infty`, where
+$`G(s) = \int g(u) e^{-su} \, du`. Neither continuity at {lean}`u₀` nor integrability of $`G` on the
+line is assumed. -/
 theorem tendsto_truncated_laplaceInv_of_dini {g : ℝ → ℂ} {c : ℝ}
     (hg : Integrable fun u : ℝ ↦ (Real.exp (-c * u) : ℂ) * g u) {u₀ δ : ℝ} (hδ : δ ≠ 0)
     (hdini : IntervalIntegrable (fun v : ℝ ↦ (g (u₀ - v) - g u₀) / (v : ℂ)) volume (-δ) δ) :

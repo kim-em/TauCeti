@@ -17,48 +17,58 @@ import TauCeti.Analysis.LaplaceTransform.Remainder
 import TauCeti.MeasureTheory.Integral.Exp.Complex
 import TauCeti.MeasureTheory.Integral.Exp.Damped
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace integrals by integration by parts
 
-Let `q : ℝ → E`, with values in a real Banach space, be `C^∞` within `[0, ∞)` at `0` (for
-instance `C^∞` on `[0, ε)` for some `ε > 0`), and let `t ↦ e^{-σt} q(t)` be integrable on
-`(0, ∞)` for some real `σ`. Then
+Let $`q : \mathbb{R} \to E`, with values in a real Banach space, be $`C^{\infty}` within
+$`[0, \infty)` at $`0` (for instance $`C^{\infty}` on $`[0, \varepsilon)` for some
+$`\varepsilon > 0`), and let $`t \mapsto e^{-\sigma t} q(t)` be integrable on $`(0, \infty)` for
+some real $`\sigma`. Then
 
-`∫₀^∞ e^{-xt} q(t) dt ∼ ∑ x^{-k-1} q^{(k)}(0)`   as `x → +∞`
+$`\int_0^\infty e^{-xt} q(t)\, dt \sim \sum x^{-k-1} q^{(k)}(0)`   as $`x \to +\infty`
 
-(DLMF 2.3.1–2.3.2), with one-sided derivatives at `0`. The remainder after `N` terms is the
-Laplace integral of the Taylor remainder of `q`, which is `O(t^N)` at `0+`, so it is `O(x^{-N-1})`
-by Watson's remainder bound `TauCeti.isBigO_integral_exp_neg_mul_smul`; the Taylor terms
-integrate to `∫₀^∞ e^{-xt} t^k / k! dt = x^{-k-1}`.
+(DLMF 2.3.1–2.3.2), with one-sided derivatives at $`0`. The remainder after $`N` terms is the
+Laplace integral of the Taylor remainder of $`q`, which is $`O(t^N)` at $`0+`, so it is
+$`O(x^{-N-1})` by Watson's remainder bound {name}`TauCeti.isBigO_integral_exp_neg_mul_smul`; the
+Taylor terms integrate to $`\int_0^\infty e^{-xt} t^k / k!\, dt = x^{-k-1}`.
 
-If `q` is `C^n` on `[0, ∞)` and `‖q^{(n)}(t)‖ ≤ M e^{σt}` for `t > 0`, then `n` integrations by
-parts give, for complex `s` with `Re s > max(0, σ)`, the error bound
+If $`q` is $`C^n` on $`[0, \infty)` and $`\|q^{(n)}(t)\| \le M e^{\sigma t}` for $`t > 0`, then $`n`
+integrations by parts give, for complex $`s` with $`\operatorname{Re} s > \max(0, \sigma)`, the
+error bound
 
-`‖∫₀^∞ e^{-st} q(t) dt - ∑_{k<n} q^{(k)}(0) s^{-k-1}‖ ≤ M / (|s|ⁿ (Re s - σ))`
+$`\left\|\int_0^\infty e^{-st} q(t)\, dt - \sum_{k<n} q^{(k)}(0) s^{-k-1}\right\| \le M / (|s|^n (\operatorname{Re} s - \sigma))`
 
-(DLMF 2.3.3, where `s = x` is real). DLMF takes `M = |q^{(n)}(0)|`, `q^{(n)}(0) ≠ 0`, and for
-`σ` the number `σ_n = sup_{t>0} t⁻¹ log |q^{(n)}(t) / q^{(n)}(0)|`, the least `σ` for which the
-hypothesis holds with that `M`; it also assumes `q` to be `C^∞`.
+(DLMF 2.3.3, where $`s = x` is real). DLMF takes $`M = |q^{(n)}(0)|`, $`q^{(n)}(0) \ne 0`, and for
+$`\sigma` the number $`\sigma_n = \sup_{t>0} t^{-1} \log |q^{(n)}(t) / q^{(n)}(0)|`, the least
+$`\sigma` for which the hypothesis holds with that $`M`; it also assumes $`q` to be $`C^{\infty}`.
 
 ## Main results
 
-* `TauCeti.integral_cexp_neg_mul_smul_eq_sum_add`: `n` integrations by parts in a Laplace
-  integral, `L[q](s) = ∑_{k<n} s^{-k-1} q^{(k)}(0) + s^{-n} L[q^{(n)}](s)`, when the Laplace
-  integrands `t ↦ e^{-st} q^{(k)}(t)`, `k ≤ n`, are integrable on `(0, ∞)` at `s ≠ 0` and
-  `q^{(k)}` for `k < n` is right continuous at `0` and differentiable on `(0, ∞)`.
-* `Asymptotics.hasAsymptoticExpansion_laplace_of_contDiffWithinAt`: the expansion (DLMF 2.3.2).
-* `Asymptotics.norm_integral_cexp_neg_mul_smul_sub_sum_le`: the error bound (DLMF 2.3.3).
+* {forward}`TauCeti.integral_cexp_neg_mul_smul_eq_sum_add`: $`n` integrations by parts in a Laplace
+  integral, $`L[q](s) = \sum_{k<n} s^{-k-1} q^{(k)}(0) + s^{-n} L[q^{(n)}](s)`, when the Laplace
+  integrands $`t \mapsto e^{-st} q^{(k)}(t)`, $`k \le n`, are integrable on $`(0, \infty)` at
+  $`s \ne 0` and $`q^{(k)}` for $`k < n` is right continuous at $`0` and differentiable on
+  $`(0, \infty)`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_laplace_of_contDiffWithinAt`: the expansion (DLMF
+  2.3.2).
+* {forward}`Asymptotics.norm_integral_cexp_neg_mul_smul_sub_sum_le`: the error bound (DLMF 2.3.3).
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/AsymptoticApproximations/Integrals/Parts.lean`
-(`laplace_hasAsymptoticExpansion_of_contDiffOn`, `laplace_error_bound`), with the Laplace
-integral identities of `DLMF/AlgebraicAnalytic/Transforms/Laplace.lean`
-(`laplaceTransform_iteratedDeriv`). Here the integrations by parts use `TauCeti.hasLaplace_deriv`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/AsymptoticApproximations/Integrals/Parts.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AsymptoticApproximations/Integrals/Parts.lean)
+(the source's asymptotic expansion theorem for $`C^{\infty}` functions, the source's error bound),
+with the Laplace integral identities of
+[DLMF/AlgebraicAnalytic/Transforms/Laplace.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AlgebraicAnalytic/Transforms/Laplace.lean)
+(the source's Laplace transform of an iterated derivative). Here the integrations by parts use
+{name}`TauCeti.hasLaplace_deriv`.
 
 ## References
 
-* DLMF §2.3(i), <https://dlmf.nist.gov/2.3.i>.
+* DLMF §2.3(i), {url}`https://dlmf.nist.gov/2.3.i`.
 -/
 
 public section
@@ -72,16 +82,16 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- **Repeated integration by parts in a Laplace integral.** Let `s ≠ 0`, write `q^{(k)}` for the
-`k`th derivative of `q` within `[0, ∞)`, and for every `k < n` let `q^{(k)}` be right continuous
-at `0` and have derivative `q^{(k+1)}(t)` at every `t > 0`. Let the Laplace integrands
-`t ↦ e^{-st} q^{(k)}(t)` be integrable on `(0, ∞)` for every `k ≤ n`. Then
-`∫₀^∞ e^{-st} q(t) dt = ∑_{k<n} s^{-k-1} q^{(k)}(0) + s^{-n} ∫₀^∞ e^{-st} q^{(n)}(t) dt`.
-The `n`th derivative may have an integrable singularity at `0`. The continuity and
-differentiability hypotheses `hcont` and `hderiv` hold when `q` is `C^n` on `[0, ∞)`; the
-integrability hypothesis `hint` does not follow from that, and
-`Asymptotics.norm_integral_cexp_neg_mul_smul_sub_sum_le` derives it from an exponential bound on
-the `n`th derivative. -/
+/-- *Repeated integration by parts in a Laplace integral.* Let $`s \ne 0`, write $`q^{(k)}` for the
+$`k`th derivative of {lean}`q` within $`[0, \infty)`, and for every $`k < n` let $`q^{(k)}` be right
+continuous at $`0` and have derivative $`q^{(k+1)}(t)` at every $`t > 0`. Let the Laplace integrands
+$`t \mapsto e^{-st} q^{(k)}(t)` be integrable on $`(0, \infty)` for every $`k \le n`. Then
+$`\int_0^\infty e^{-st} q(t)\, dt = \sum_{k<n} s^{-k-1} q^{(k)}(0) + s^{-n} \int_0^\infty e^{-st} q^{(n)}(t)\, dt`.
+The {lean}`n`th derivative may have an integrable singularity at $`0`. The continuity and
+differentiability hypotheses {lean}`hcont` and {lean}`hderiv` hold when {lean}`q` is $`C^n` on
+$`[0, \infty)`; the integrability hypothesis {lean}`hint` does not follow from that, and
+{forward}`Asymptotics.norm_integral_cexp_neg_mul_smul_sub_sum_le` derives it from an exponential
+bound on the {lean}`n`th derivative. -/
 theorem integral_cexp_neg_mul_smul_eq_sum_add {q : ℝ → E} {s : ℂ} {n : ℕ} (hs : s ≠ 0)
     (hcont : ∀ k < n, ContinuousWithinAt (iteratedDerivWithin k q (Ici 0)) (Ici 0) 0)
     (hderiv : ∀ k < n, ∀ t ∈ Ioi (0 : ℝ),
@@ -110,12 +120,14 @@ namespace Asymptotics
 
 open TauCeti
 
-/-- **Laplace integrals by integration by parts** (DLMF 2.3.1–2.3.2). Let `q : ℝ → E`, with
-values in a real Banach space, be `C^∞` within `[0, ∞)` at `0`, and let `t ↦ e^{-σt} q(t)` be
-integrable on `(0, ∞)` for some real `σ`. Then `∫₀^∞ e^{-xt} q(t) dt ∼ ∑ x^{-k-1} q^{(k)}(0)` as
-`x → +∞`, where `q^{(k)}(0)` is the `k`th derivative of `q` at `0` within `[0, ∞)`, in the sense
-of `HasAsymptoticExpansion`: for every `N` the remainder after `N` terms is `O(x^{-N-1})`. The
-hypothesis holds when `q` is `C^∞` on `[0, ε)` for some `ε > 0`. -/
+/-- *Laplace integrals by integration by parts* (DLMF 2.3.1–2.3.2). Let $`q : \mathbb{R} \to E`,
+with values in a real Banach space, be $`C^{\infty}` within $`[0, \infty)` at $`0`, and let
+$`t \mapsto e^{-\sigma t} q(t)` be integrable on $`(0, \infty)` for some real {lean}`σ`. Then
+$`\int_0^\infty e^{-xt} q(t)\, dt \sim \sum x^{-k-1} q^{(k)}(0)` as $`x \to +\infty`, where
+$`q^{(k)}(0)` is the $`k`th derivative of {lean}`q` at $`0` within $`[0, \infty)`, in the sense of
+{name}`HasAsymptoticExpansion`: for every {lean}`N` the remainder after {lean}`N` terms is
+$`O(x^{-N-1})`. The hypothesis holds when {lean}`q` is $`C^{\infty}` on $`[0, \varepsilon)` for some
+$`\varepsilon > 0`. -/
 theorem hasAsymptoticExpansion_laplace_of_contDiffWithinAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {q : ℝ → E} {σ : ℝ}
     (hq : ContDiffWithinAt ℝ ∞ q (Ici 0) 0)
@@ -168,12 +180,14 @@ theorem hasAsymptoticExpansion_laplace_of_contDiffWithinAt {E : Type*} [NormedAd
   · filter_upwards [eventually_gt_atTop 0] with x hx
     rw [Real.rpow_neg hx.le, Real.rpow_natCast]
 
-/-- **The error bound of integration by parts** (DLMF 2.3.3). Let `q` be `C^n` on `[0, ∞)` with
-`‖q^{(n)}(t)‖ ≤ M e^{σt}` for `t > 0` (derivatives within `[0, ∞)`). Then for `Re s > 0` and
-`Re s > σ` the remainder after `n` terms of the expansion of
-`Asymptotics.hasAsymptoticExpansion_laplace_of_contDiffWithinAt` is bounded by
-`‖∫₀^∞ e^{-st} q(t) dt - ∑_{k<n} s^{-k-1} q^{(k)}(0)‖ ≤ M / (|s|ⁿ (Re s - σ))`. DLMF's form is the
-case of real `s = x`, with `M = ‖q^{(n)}(0)‖` and `σ` the least admissible rate `σ_n`. -/
+/-- *The error bound of integration by parts* (DLMF 2.3.3). Let {lean}`q` be $`C^n` on
+$`[0, \infty)` with $`\|q^{(n)}(t)\| \le M e^{\sigma t}` for $`t > 0` (derivatives within
+$`[0, \infty)`). Then for $`\operatorname{Re} s > 0` and $`\operatorname{Re} s > \sigma` the
+remainder after {lean}`n` terms of the expansion of
+{name}`Asymptotics.hasAsymptoticExpansion_laplace_of_contDiffWithinAt` is bounded by
+$`\left\|\int_0^\infty e^{-st} q(t)\, dt - \sum_{k<n} s^{-k-1} q^{(k)}(0)\right\| \le M / (|s|^n (\operatorname{Re} s - \sigma))`.
+DLMF's form is the case of real $`s = x`, with $`M = \|q^{(n)}(0)\|` and {lean}`σ` the least
+admissible rate $`\sigma_n`. -/
 theorem norm_integral_cexp_neg_mul_smul_sub_sum_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {q : ℝ → E} {n : ℕ} {σ M : ℝ} {s : ℂ}
     (hq : ContDiffOn ℝ n q (Ici 0))

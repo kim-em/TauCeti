@@ -13,30 +13,34 @@ import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Count
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal
 import TauCeti.LinearAlgebra.Matrix.Gershgorin
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gershgorin's count of eigenvalues
 
-Let `A` be a complex square matrix and `I` a set of row indices such that every Gershgorin disc
-of a row in `I` is disjoint from every Gershgorin disc of a row outside `I`. Then the union of the
-discs of the rows in `I` contains exactly `#I` roots of the characteristic polynomial of `A`,
+Let $`A` be a complex square matrix and $`I` a set of row indices such that every Gershgorin disc
+of a row in $`I` is disjoint from every Gershgorin disc of a row outside $`I`. Then the union of the
+discs of the rows in $`I` contains exactly $`\#I` roots of the characteristic polynomial of $`A`,
 counted with multiplicity.
 
-The proof deforms `A` to its diagonal along `A(t) = diagonal A.diag + t • (A - diagonal A.diag)`,
-`t ∈ [0, 1]`. The discs of `A(t)` lie in those of `A`
-(`Matrix.exists_mem_closedBall_of_isRoot_charpoly_diagonal_add_smul`), so each root of the
-characteristic polynomial of `A(t)` lies in the union `U` of the discs of the rows in `I` or in
-the union `V` of the other discs. These are disjoint closed sets, so the number of roots in `U`
-does not depend on `t` (`Polynomial.countP_roots_eq_of_isPreconnected`). At `t = 0` the roots
-are the diagonal entries, and `A i i ∈ U` exactly when `i ∈ I`.
+The proof deforms $`A` to its diagonal along
+$`A(t) = \operatorname{diagonal}(\operatorname{diag}(A)) + t \cdot (A - \operatorname{diagonal}(\operatorname{diag}(A)))`,
+$`t \in [0, 1]`. The discs of $`A(t)` lie in those of $`A`
+({name}`Matrix.exists_mem_closedBall_of_isRoot_charpoly_diagonal_add_smul`), so each root of the
+characteristic polynomial of $`A(t)` lies in the union $`U` of the discs of the rows in $`I` or in
+the union $`V` of the other discs. These are disjoint closed sets, so the number of roots in $`U`
+does not depend on $`t` ({name}`Polynomial.countP_roots_eq_of_isPreconnected`). At $`t = 0` the
+roots are the diagonal entries, and $`A i i \in U` exactly when $`i \in I`.
 
 ## Main statements
 
-* `Matrix.card_filter_roots_charpoly_eq_card_of_disjoint_closedBall`: **Gershgorin's count.**
+* {forward}`Matrix.card_filter_roots_charpoly_eq_card_of_disjoint_closedBall`: *Gershgorin's count.*
 
 ## References
 
-* Yousef Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
+* Yousef Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
   Theorem 3.12 (p. 78).
 -/
 
@@ -49,9 +53,9 @@ namespace Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 open scoped Classical in
-/-- **Gershgorin's count.** If the Gershgorin discs of the rows in `I` are disjoint from those
-of the rows outside `I`, the union of the discs of the rows in `I` contains exactly `#I` roots of
-the characteristic polynomial of `A`, counted with multiplicity. -/
+/-- *Gershgorin's count.* If the Gershgorin discs of the rows in {lean}`I` are disjoint from those
+of the rows outside {lean}`I`, the union of the discs of the rows in {lean}`I` contains exactly
+$`\#I` roots of the characteristic polynomial of {lean}`A`, counted with multiplicity. -/
 theorem card_filter_roots_charpoly_eq_card_of_disjoint_closedBall (A : Matrix n n ℂ) (I : Finset n)
     (hI : ∀ i ∈ I, ∀ j ∉ I, Disjoint
       (closedBall (A i i) (∑ k ∈ Finset.univ.erase i, ‖A i k‖))

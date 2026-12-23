@@ -10,14 +10,16 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.LaplaceTransform.Elementary
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # From upper Mellin tails to Laplace transforms
 
-The change of variable `y = exp u` identifies an upper Mellin tail with the Laplace transform
-of `u ↦ f (exp u)`, including absolute convergence. In particular the tail above `1` becomes
+The change of variable $`y = \exp u` identifies an upper Mellin tail with the Laplace transform
+of $`u \mapsto f(\exp u)`, including absolute convergence. In particular the tail above $`1` becomes
 an ordinary one-sided Laplace transform. This allows half-plane continuation results for
 Laplace transforms to be used for Mellin transforms of arithmetic remainders. As an example,
-the tail above `1` of the main terms `c y + m y log y` of first Riesz sums is computed.
+the tail above $`1` of the main terms $`c y + m y \log y` of first Riesz sums is computed.
 -/
 
 public section
@@ -26,8 +28,8 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- The Laplace transform of `f ∘ exp` on `(a, ∞)` equals the upper Mellin tail of `f` on
-`(exp a, ∞)` at exponent `-(s + 1)`, with equivalent absolute convergence. -/
+/-- The Laplace transform of $`f \circ \exp` on $`(a, \infty)` equals the upper Mellin tail of
+{lean}`f` on $`(\exp a, \infty)` at exponent $`-(s + 1)`, with equivalent absolute convergence. -/
 theorem hasLaplace_comp_exp_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (f : ℝ → E) (s : ℂ) (z : E) (a : ℝ) :
     HasLaplace (f ∘ Real.exp) s z (volume.restrict (Ioi a)) ↔
@@ -44,9 +46,9 @@ theorem hasLaplace_comp_exp_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace 
   rw [hasLaplace_iff, Function.comp_def]
   exact and_congr hint (by rw [hval])
 
-/-- The upper Mellin tail above `1` of `y ↦ c y + m y log y` converges absolutely on
-`1 < re s`, with value `c / (s - 1) + m / (s - 1) ^ 2`. These are the main terms subtracted
-from first Riesz sums of coefficients of `-L′/L`. -/
+/-- The upper Mellin tail above $`1` of $`y \mapsto c y + m y \log y` converges absolutely on
+{lean}`1 < s.re`, with value $`c / (s - 1) + m / (s - 1)^2`. These are the main terms subtracted
+from first Riesz sums of coefficients of $`-L'/L`. -/
 theorem integrableOn_and_integral_mul_add_mul_log_mul_cpow (c m : ℂ) {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ (c * y + m * y * Real.log y) * (y : ℂ) ^ (-s - 1)) (Ioi 1) ∧
     ∫ y in Ioi (1 : ℝ), (c * y + m * y * Real.log y) * (y : ℂ) ^ (-s - 1) =

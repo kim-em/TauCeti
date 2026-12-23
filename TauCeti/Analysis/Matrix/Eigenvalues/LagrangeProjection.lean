@@ -11,30 +11,33 @@ import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.LinearAlgebra.Matrix.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection onto a one-dimensional eigenspace as a polynomial
 
-A real symmetric matrix `M` is annihilated by `∏ (X - θ)` over its distinct eigenvalues `θ`, so
-for an eigenvalue `μ` the Lagrange basis polynomial `p = ∏_{θ ≠ μ} (X - θ)/(μ - θ)`
-(`Lagrange.basis`) maps `M` to a matrix
-whose columns lie in the eigenspace of `μ`. The matrix `p(M)` is symmetric and fixes that
-eigenspace pointwise, since `p(μ) = 1`; it is therefore the orthogonal projection onto it. When
-the eigenspace is the line spanned by `u`, this projection is the rank-one matrix
-`u uᵀ / (u ⬝ u)`.
+A real symmetric matrix $`M` is annihilated by $`\prod (X - \theta)` over its distinct eigenvalues
+$`\theta`, so for an eigenvalue $`\mu` the Lagrange basis polynomial
+$`p = \prod_{\theta \ne \mu} (X - \theta)/(\mu - \theta)` ({name}`Lagrange.basis`) maps $`M` to a
+matrix whose columns lie in the eigenspace of $`\mu`. The matrix $`p(M)` is symmetric and fixes that
+eigenspace pointwise, since $`p(\mu) = 1`; it is therefore the orthogonal projection onto it. When
+the eigenspace is the line spanned by $`u`, this projection is the rank-one matrix
+$`u u^T / (u \cdot u)`.
 
 This is how Hoffman's polynomial of a connected regular graph is obtained: there the eigenspace
-of the degree is spanned by the all-ones vector `𝟙`, and `𝟙 𝟙ᵀ` is the all-ones matrix.
+of the degree is spanned by the all-ones vector $`𝟙`, and $`𝟙 𝟙^T` is the all-ones matrix.
 
 ## Main results
 
-* `Matrix.IsHermitian.dotProduct_self_smul_aeval_lagrangeBasis_eq_vecMulVec`: if the eigenspace
-  of a real symmetric `M` at `μ` is the line through `u`, then
-  `(u ⬝ u) ∏_{θ ≠ μ} (M - θ)/(μ - θ) = u uᵀ`.
+* {forward}`Matrix.IsHermitian.dotProduct_self_smul_aeval_lagrangeBasis_eq_vecMulVec`: if the
+  eigenspace of a real symmetric $`M` at $`\mu` is the line through $`u`, then
+  $`(u \cdot u) \prod_{\theta \ne \mu} (M - \theta)/(\mu - \theta) = u u^T`.
 
 ## References
 
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press (1993),
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press (1993),
   Proposition 3.2 and Corollary 3.3, p. 15.
 -/
 
@@ -46,10 +49,11 @@ namespace Matrix.IsHermitian
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The projection onto a simple eigenline as a polynomial.** Let `M` be a real symmetric
-matrix whose eigenspace at `μ` is the line spanned by `u`. Then the Lagrange basis polynomial
-`∏_{θ ≠ μ} (X - θ)/(μ - θ)` at `μ`, over the distinct eigenvalues `θ` of `M`, maps `M` to the
-orthogonal projection onto that line: `(u ⬝ u) p(M) = u uᵀ`. If `u = 0`, both sides vanish. -/
+/-- *The projection onto a simple eigenline as a polynomial.* Let {lean}`M` be a real symmetric
+matrix whose eigenspace at {lean}`μ` is the line spanned by {lean}`u`. Then the Lagrange basis
+polynomial $`\prod_{\theta \ne \mu} (X - \theta)/(\mu - \theta)` at {lean}`μ`, over the distinct
+eigenvalues $`\theta` of {lean}`M`, maps {lean}`M` to the orthogonal projection onto that line:
+$`(u \cdot u) p(M) = u u^T`. If $`u = 0`, both sides vanish. -/
 theorem dotProduct_self_smul_aeval_lagrangeBasis_eq_vecMulVec {M : Matrix ι ι ℝ}
     (hM : M.IsHermitian) {μ : ℝ} {u : ι → ℝ}
     (hu : Module.End.eigenspace M.mulVecLin μ = ℝ ∙ u) :

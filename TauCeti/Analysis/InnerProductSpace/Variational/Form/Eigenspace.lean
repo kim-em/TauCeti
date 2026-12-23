@@ -10,40 +10,48 @@ public import TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Bas
 import Mathlib.Order.Northcott
 import TauCeti.Analysis.Normed.Operator.Compact.Estimate
 import TauCeti.Analysis.Normed.Operator.Compact.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variational eigenspaces of a compact form pair
 
-Let `P` be a compact form pair: a compact injective inclusion `j : V → H` of dense range and a
-bounded Hermitian form `a` on `V` with `c ‖u‖² ≤ re a(u, u) + ω ‖j u‖²`. For `λ ∈ ℝ` the
-**variational eigenspace** (`TauCeti.CompactFormPair.formEigenspace`) is
+Let $`P` be a compact form pair: a compact injective inclusion $`j : V \to H` of dense range and a
+bounded Hermitian form $`a` on $`V` with
+$`c \|u\|^2 \le \operatorname{re} a(u, u) + \omega \|j(u)\|^2`. For $`\lambda \in \mathbb{R}` the
+*variational eigenspace* ({forward}`TauCeti.CompactFormPair.formEigenspace`) is
 
-`{u ∈ V | ∀ v, a(u, v) = λ ⟪j u, j v⟫}`,
+$`\{u \in V \mid \forall v,\ a(u, v) = \lambda \langle j(u), j(v) \rangle\}`,
 
-the weak solutions of the eigenvalue problem `A u = λ u` of the operator of `a`. This file proves
-the properties of these spaces that need no successive minimization:
+the weak solutions of the eigenvalue problem $`A u = \lambda u` of the operator of $`a`. This file
+proves the properties of these spaces that need no successive minimization:
 
 * every variational eigenspace is finite dimensional
-  (`TauCeti.CompactFormPair.finiteDimensional_formEigenspace`): on it the shifted bound reads
-  `c ‖u‖² ≤ (λ + ω) ‖j u‖²`, so `j` is bounded below there, and a compact operator bounded below
-  has finite-dimensional domain (`IsCompactOperator.finiteDimensional_of_norm_le_mul_norm`);
-* eigenspaces of distinct eigenvalues are orthogonal in `H`
-  (`TauCeti.CompactFormPair.inner_inclusion_eq_zero_of_mem_formEigenspace`), by the Hermitian law;
-* a nonzero eigenspace has `λ > -ω` (`TauCeti.CompactFormPair.neg_lt_of_formEigenspace_ne_bot`);
+  ({forward}`TauCeti.CompactFormPair.finiteDimensional_formEigenspace`): on it the shifted bound
+  reads $`c \|u\|^2 \le (\lambda + \omega) \|j(u)\|^2`, so $`j` is bounded below there, and a
+  compact operator bounded below has finite-dimensional domain
+  ({name}`IsCompactOperator.finiteDimensional_of_norm_le_mul_norm`);
+* eigenspaces of distinct eigenvalues are orthogonal in $`H`
+  ({forward}`TauCeti.CompactFormPair.inner_inclusion_eq_zero_of_mem_formEigenspace`), by the
+  Hermitian law;
+* a nonzero eigenspace has $`\lambda > -\omega`
+  ({forward}`TauCeti.CompactFormPair.neg_lt_of_formEigenspace_ne_bot`);
 * only finitely many eigenvalues lie below any bound
-  (`TauCeti.CompactFormPair.finite_setOf_formEigenspace_ne_bot_le`): normalized eigenvectors of
-  distinct eigenvalues below `M` form a bounded family in `V` whose images are orthonormal in `H`,
-  and a compact operator maps no infinite such family to an orthonormal family. Since
-  eigenspaces are also finite dimensional, a family of variational eigenvectors with orthonormal
-  images has only finitely many members of eigenvalue at most `t`
-  (`TauCeti.CompactFormPair.finite_setOf_eigenvalue_le`), and their eigenvalues tend to `+∞`
-  along the cofinite filter (`TauCeti.CompactFormPair.tendsto_eigenvalue_cofinite_atTop`).
+  ({forward}`TauCeti.CompactFormPair.finite_setOf_formEigenspace_ne_bot_le`): normalized
+  eigenvectors of distinct eigenvalues below $`M` form a bounded family in $`V` whose images are
+  orthonormal in $`H`, and a compact operator maps no infinite such family to an orthonormal family.
+  Since eigenspaces are also finite dimensional, a family of variational eigenvectors with
+  orthonormal images has only finitely many members of eigenvalue at most $`t`
+  ({forward}`TauCeti.CompactFormPair.finite_setOf_eigenvalue_le`), and their eigenvalues tend to
+  $`+\infty` along the cofinite filter
+  ({forward}`TauCeti.CompactFormPair.tendsto_eigenvalue_cofinite_atTop`).
 
 ## References
 
-* V. Ivrii, *Partial Differential Equations*, Chapter 13, §13.1, Theorem 4, items 1 and 3, and its
+* V. Ivrii, _Partial Differential Equations_, Chapter 13, §13.1, Theorem 4, items 1 and 3, and its
   proof.
-* J. K. Hunter, *Notes on Partial Differential Equations*, Theorem 4.25.
+* J. K. Hunter, _Notes on Partial Differential Equations_, Theorem 4.25.
 -/
 
 public section
@@ -57,8 +65,9 @@ namespace CompactFormPair
 variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] (P : CompactFormPair 𝕜 V H)
 
-/-- The **variational eigenspace** `{u | ∀ v, a(u, v) = λ ⟪j u, j v⟫}` of a compact form pair at
-`λ ∈ ℝ`. -/
+/-- The *variational eigenspace*
+$`\{u \mid \forall v,\ a(u, v) = \lambda \langle j(u), j(v) \rangle\}` of a compact form pair at
+$`\lambda \in \mathbb{R}`. -/
 def formEigenspace (lam : ℝ) : Submodule 𝕜 V where
   carrier := {u | ∀ v, P.form u v = (lam : 𝕜) * inner 𝕜 (P.inclusion u) (P.inclusion v)}
   zero_mem' v := by simp
@@ -79,13 +88,13 @@ theorem mem_formEigenspace :
       ∀ v, P.form u v = (lam : 𝕜) * inner 𝕜 (P.inclusion u) (P.inclusion v) :=
   Iff.rfl
 
-/-- On a variational eigenspace the energy is `q(u) = λ ‖j u‖²`. -/
+/-- On a variational eigenspace the energy is $`q(u) = \lambda \|j(u)\|^2`. -/
 theorem energy_eq_of_mem_formEigenspace (hu : u ∈ P.formEigenspace lam) :
     P.energy u = lam * ‖P.inclusion u‖ ^ 2 := by
   rw [energy_def, hu u, inner_self_eq_norm_sq_to_K, ← ofReal_pow, ← ofReal_mul, ofReal_re]
 
-/-- On a variational eigenspace the shifted coercivity bound `c ‖u‖² ≤ q(u) + ω ‖j u‖²` reads
-`c ‖u‖² ≤ (λ + ω) ‖j u‖²`. -/
+/-- On a variational eigenspace the shifted coercivity bound
+$`c \|u\|^2 \le q(u) + \omega \|j(u)\|^2` reads $`c \|u\|^2 \le (\lambda + \omega) \|j(u)\|^2`. -/
 theorem mul_norm_sq_le_of_mem_formEigenspace {c ω : ℝ}
     (h : ∀ v, c * ‖v‖ ^ 2 ≤ P.energy v + ω * ‖P.inclusion v‖ ^ 2)
     (hu : u ∈ P.formEigenspace lam) : c * ‖u‖ ^ 2 ≤ (lam + ω) * ‖P.inclusion u‖ ^ 2 := by
@@ -93,7 +102,7 @@ theorem mul_norm_sq_le_of_mem_formEigenspace {c ω : ℝ}
   rw [energy_eq_of_mem_formEigenspace hu] at h1
   linarith
 
-/-- **Variational eigenvectors are `H`-orthogonal across distinct eigenvalues.** -/
+/-- *Variational eigenvectors are {lean}`H`-orthogonal across distinct eigenvalues.* -/
 theorem inner_inclusion_eq_zero_of_mem_formEigenspace (hlm : lam ≠ mu)
     (hu : u ∈ P.formEigenspace lam) (hw : w ∈ P.formEigenspace mu) :
     inner 𝕜 (P.inclusion u) (P.inclusion w) = 0 := by
@@ -104,8 +113,8 @@ theorem inner_inclusion_eq_zero_of_mem_formEigenspace (hlm : lam ≠ mu)
     rw [sub_mul, ← hu w, h1, sub_self]
   exact (mul_eq_zero.1 h2).resolve_left (sub_ne_zero.2 (by exact_mod_cast hlm))
 
-/-- **A nonzero variational eigenspace has `λ > -ω`** for any shift `ω` in a shifted coercivity
-bound with constant `c > 0`. -/
+/-- *A nonzero variational eigenspace has $`\lambda > -\omega`* for any shift {lean}`ω` in a shifted
+coercivity bound with constant $`c > 0`. -/
 theorem neg_lt_of_formEigenspace_ne_bot {c ω : ℝ} (hc : 0 < c)
     (h : ∀ v, c * ‖v‖ ^ 2 ≤ P.energy v + ω * ‖P.inclusion v‖ ^ 2)
     (hne : P.formEigenspace lam ≠ ⊥) : -ω < lam := by
@@ -115,8 +124,8 @@ theorem neg_lt_of_formEigenspace_ne_bot {c ω : ℝ} (hc : 0 < c)
   by_contra hle
   nlinarith [sq_nonneg ‖P.inclusion u‖]
 
-/-- On the variational eigenspaces with eigenvalue at most `M`, `j` is bounded below uniformly:
-`‖u‖ ≤ C ‖j u‖`. -/
+/-- On the variational eigenspaces with eigenvalue at most {lean}`M`, $`j` is bounded below
+uniformly: $`\|u\| \le C \|j u\|`. -/
 theorem exists_norm_le_mul_norm_inclusion_of_mem_formEigenspace (M : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ lam ≤ M, ∀ u ∈ P.formEigenspace lam, ‖u‖ ≤ C * ‖P.inclusion u‖ := by
   obtain ⟨c, hc, ω, h⟩ := P.exists_mul_norm_sq_le_energy_add
@@ -130,7 +139,7 @@ theorem exists_norm_le_mul_norm_inclusion_of_mem_formEigenspace (M : ℝ) :
     _ = _ := by rw [Real.sqrt_mul (div_nonneg (le_max_right _ _) hc.le),
       Real.sqrt_sq (norm_nonneg _)]
 
-/-- **Variational eigenspaces are finite dimensional.** -/
+/-- *Variational eigenspaces are finite dimensional.* -/
 instance finiteDimensional_formEigenspace (lam : ℝ) :
     FiniteDimensional 𝕜 (P.formEigenspace lam) := by
   obtain ⟨C, -, hC⟩ := P.exists_norm_le_mul_norm_inclusion_of_mem_formEigenspace lam
@@ -138,7 +147,7 @@ instance finiteDimensional_formEigenspace (lam : ℝ) :
   exact (P.isCompactOperator.comp_clm S.subtypeL).finiteDimensional_of_norm_le_mul_norm
     (K := P.inclusion.comp S.subtypeL) fun x ↦ hC lam le_rfl x x.property
 
-/-- A nonzero variational eigenspace contains a vector `u` with `‖j u‖ = 1`. -/
+/-- A nonzero variational eigenspace contains a vector $`u` with $`\|j u\| = 1`. -/
 theorem exists_mem_formEigenspace_norm_inclusion_eq_one (hne : P.formEigenspace lam ≠ ⊥) :
     ∃ u ∈ P.formEigenspace lam, ‖P.inclusion u‖ = 1 := by
   obtain ⟨u, hu, hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
@@ -146,7 +155,7 @@ theorem exists_mem_formEigenspace_norm_inclusion_eq_one (hne : P.formEigenspace 
   exact ⟨_, Submodule.smul_mem _ _ hu,
     (mem_unitConstraint.1 (inv_norm_smul_mem_unitConstraint (W := ⊤) Submodule.mem_top hj)).2⟩
 
-/-- **Finitely many variational eigenvalues lie below any bound.** -/
+/-- *Finitely many variational eigenvalues lie below any bound.* -/
 theorem finite_setOf_formEigenspace_ne_bot_le (M : ℝ) :
     {lam | P.formEigenspace lam ≠ ⊥ ∧ lam ≤ M}.Finite := by
   obtain ⟨C, -, hC⟩ := P.exists_norm_le_mul_norm_inclusion_of_mem_formEigenspace M
@@ -165,8 +174,8 @@ theorem finite_setOf_formEigenspace_ne_bot_le (M : ℝ) :
   simp only [norm_one, le_refl, Set.ofPred_true] at hfin
   exact Set.finite_coe_iff.1 (Set.finite_univ_iff.1 hfin)
 
-/-- **Finite multiplicities.** For variational eigenvectors `uₖ` with orthonormal images `j uₖ`
-and eigenvalues `λₖ`, only finitely many indices `k` have `λₖ ≤ t`. -/
+/-- *Finite multiplicities.* For variational eigenvectors $`u_k` with orthonormal images $`j u_k`
+and eigenvalues $`\lambda_k`, only finitely many indices $`k` have $`\lambda_k \le t`. -/
 theorem finite_setOf_eigenvalue_le {ι : Type*} {u : ι → V} {lam : ι → ℝ}
     (hu : Orthonormal 𝕜 fun k ↦ P.inclusion (u k)) (heq : ∀ k, u k ∈ P.formEigenspace (lam k))
     (t : ℝ) : {k | lam k ≤ t}.Finite := by
@@ -184,8 +193,9 @@ theorem finite_setOf_eigenvalue_le {ι : Type*} {u : ι → V} {lam : ι → ℝ
     fun k hk ↦ Set.mem_biUnion (x := lam k) ⟨fun h ↦ ?_, hk⟩ rfl
   exact hu.ne_zero k (by simp [(Submodule.eq_bot_iff _).1 h (u k) (heq k)])
 
-/-- **Eigenvalues tend to `+∞`.** For variational eigenvectors `uₖ` with orthonormal images `j uₖ`
-and eigenvalues `λₖ`, the eigenvalues tend to `+∞` along the cofinite filter. -/
+/-- *Eigenvalues tend to $`+\infty`.* For variational eigenvectors $`u_k` with orthonormal images
+$`j u_k` and eigenvalues $`\lambda_k`, the eigenvalues tend to $`+\infty` along the cofinite filter.
+-/
 theorem tendsto_eigenvalue_cofinite_atTop {ι : Type*} {u : ι → V} {lam : ι → ℝ}
     (hu : Orthonormal 𝕜 fun k ↦ P.inclusion (u k)) (heq : ∀ k, u k ∈ P.formEigenspace (lam k)) :
     Tendsto lam cofinite atTop :=

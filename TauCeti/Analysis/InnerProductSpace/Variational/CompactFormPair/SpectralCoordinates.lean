@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Diagonal
 public import TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral coordinates of the operator of a compact form pair
 
-When a Hilbert basis of the ambient space consists of images of variational eigenvectors,
-the represented operator is a diagonal partial map in that basis. The equality
-`TauCeti.CompactFormPair.closedFormOperator_eq_diagonalPMap` gives the operator's expansion,
-graph-norm Parseval identity and finite-span core through the diagonal API. The domain
-criterion `TauCeti.CompactFormPair.mem_operatorDomainV_iff_summable` uses the squares of the
-eigenvalues, whereas the form-domain criterion uses their first powers.
+When a Hilbert basis of the ambient space consists of images of variational eigenvectors, the
+represented operator is a diagonal partial map in that basis. The equality
+{forward}`TauCeti.CompactFormPair.closedFormOperator_eq_diagonalPMap` gives the operator's
+expansion, graph-norm Parseval identity and finite-span core through the diagonal API. The domain
+criterion {forward}`TauCeti.CompactFormPair.mem_operatorDomainV_iff_summable` uses the squares of
+the eigenvalues, whereas the form-domain criterion uses their first powers.
 
 Compactness ensures that each bounded interval meets only finitely many eigenvalues, so the
 spectrum is the set of eigenvalues. The results allow arbitrary index types and include
 finite-dimensional and zero-dimensional ambient spaces.
 
-The diagonalization uses `LinearPMap.IsFormalAdjoint.eq_diagonalPMap`, the closed symmetric
+The diagonalization uses {name}`LinearPMap.IsFormalAdjoint.eq_diagonalPMap`, the closed symmetric
 operator version of the eigenbasis criterion for a diagonal operator.
 -/
 
@@ -41,7 +44,7 @@ variable {𝕜 V H ι : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProduc
 include hb heq
 
 /-- The operator of a compact form pair acts as the diagonal partial map with coefficients
-`λ i` in any Hilbert basis of images of variational eigenvectors. The equality includes the
+$`\lambda(i)` in any Hilbert basis of images of variational eigenvectors. The equality includes the
 operator domains. -/
 theorem closedFormOperator_eq_diagonalPMap [CompleteSpace V] :
     ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange P.form =
@@ -97,8 +100,8 @@ theorem spectrum_closedFormOperator [CompleteSpace V] :
   · exact Set.image_subset_range _ _ hzlow
   · exact ((lt_add_one (RCLike.re z)).not_ge hzhigh).elim
 
-/-- The represented operator has a bounded resolvent at `z` exactly when no basis eigenvalue
-equals `z`. -/
+/-- The represented operator has a bounded resolvent at {lean}`z` exactly when no basis eigenvalue
+equals {lean}`z`. -/
 theorem mem_continuousResolventSet_iff [CompleteSpace V] {z : 𝕜} :
     z ∈ (ContinuousLinearMap.closedFormOperator P.inclusion P.injective P.denseRange
       P.form).continuousResolventSet ↔ ∀ i, z ≠ (lam i : 𝕜) := by

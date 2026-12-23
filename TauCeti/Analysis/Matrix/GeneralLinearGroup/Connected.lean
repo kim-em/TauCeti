@@ -19,6 +19,9 @@ import TauCeti.Analysis.Matrix.PosDef
 import TauCeti.Analysis.Matrix.UnitaryGroup.Connected
 import TauCeti.Topology.Algebra.Group.Connected
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path connectedness of the complex general linear group
@@ -29,20 +32,21 @@ positive-definite matrix and a unitary matrix. The positive-definite cone is con
 so both factors lie in path connected spaces, and multiplication is a continuous
 surjection onto the general linear group.
 
-Its realification, the subgroup of `GL (n ⊕ n) ℝ` of invertible real matrices commuting with
-`J` (`Matrix.GeneralLinearGroup.mem_range_realify_iff`), is then path connected as well, being
-the image of `GL n ℂ` under the continuous realification map, and so is its reindexing
-`TauCeti.realifyRangeFin` to `Fin (n + n)`. So is the group of invertible
-continuous linear endomorphisms `(F →L[ℂ] F)ˣ` of a finite-dimensional complex normed space `F`,
-which a basis of `F` identifies with `GL n ℂ`. Hence every automorphism of `F` is joined to the
-identity by a path of automorphisms continuous in the operator norm
-(`ContinuousLinearEquiv.exists_continuous_path_refl`), and such paths can be chosen continuously
-along a continuous family of automorphisms
-(`ContinuousLinearEquiv.exists_continuous_path_refl_family`).
+Its realification, the subgroup of $`\operatorname{GL} (n \oplus n) \mathbb{R}` of invertible real
+matrices commuting with $`J` ({name}`Matrix.GeneralLinearGroup.mem_range_realify_iff`), is then path
+connected as well, being the image of $`\operatorname{GL} n \mathbb{C}` under the continuous
+realification map, and so is its reindexing {name}`TauCeti.realifyRangeFin` to
+{forward_lean}`Fin (n + n)`. So is the group of invertible continuous linear endomorphisms
+$`(F \to_{L[\mathbb{C}]} F)^\times` of a finite-dimensional complex normed space $`F`, which a
+basis of $`F` identifies with $`\operatorname{GL} n \mathbb{C}`. Hence every automorphism of $`F` is
+joined to the identity by a path of automorphisms continuous in the operator norm
+({forward}`ContinuousLinearEquiv.exists_continuous_path_refl`), and such paths can be chosen
+continuously along a continuous family of automorphisms
+({forward}`ContinuousLinearEquiv.exists_continuous_path_refl_family`).
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition,
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition,
   Springer GTM 222, 2015, Section 2.5 (polar decomposition).
 -/
 
@@ -76,16 +80,16 @@ instance instPathConnectedSpaceMatrixGeneralLinearGroup : PathConnectedSpace (GL
     Unitary.val_toUnits_apply] using
     continuous_subtypeVal.fst'.matrix_mul continuous_subtypeVal.snd'
 
-/-- The realified complex general linear group, the subgroup of `GL (n ⊕ n) ℝ` of invertible real
-matrices commuting with `J`, is path connected. -/
+/-- The realified complex general linear group, the subgroup of {lean}`GL (n ⊕ n) ℝ` of invertible
+real matrices commuting with {name}`J`, is path connected. -/
 instance instPathConnectedSpaceRangeRealify :
     PathConnectedSpace (GeneralLinearGroup.realify n ℂ).range :=
   isPathConnected_iff_pathConnectedSpace.mp <| by
     rw [MonoidHom.coe_range]
     exact isPathConnected_range (GeneralLinearGroup.isClosedEmbedding_realify n ℂ).continuous
 
-/-- The realified complex general linear group on `Fin (m + m)`, `TauCeti.realifyRangeFin`, is path
-connected. -/
+/-- The realified complex general linear group on {lean}`Fin (m + m)`,
+{name}`TauCeti.realifyRangeFin`, is path connected. -/
 instance instPathConnectedSpaceRealifyRangeFin (m : ℕ) :
     PathConnectedSpace (realifyRangeFin m) := by
   rw [realifyRangeFin_def]
@@ -109,8 +113,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimension
 
 open scoped unitInterval
 
-/-- **Paths of automorphisms.** Every automorphism `g` of a finite-dimensional complex normed space
-`F` is joined to the identity by a path of automorphisms, continuous in the operator norm. -/
+/-- *Paths of automorphisms.* Every automorphism {lean}`g` of a finite-dimensional complex normed
+space {lean}`F` is joined to the identity by a path of automorphisms, continuous in the operator
+norm. -/
 theorem exists_continuous_path_refl (g : F ≃L[ℂ] F) :
     ∃ P : I → F ≃L[ℂ] F, Continuous (fun t ↦ (P t : F →L[ℂ] F)) ∧
       P 0 = ContinuousLinearEquiv.refl ℂ F ∧ P 1 = g := by
@@ -122,11 +127,11 @@ theorem exists_continuous_path_refl (g : F ≃L[ℂ] F) :
     rfl
   · simp only [γ.target, MulEquiv.apply_symm_apply]
 
-/-- **Families of paths of automorphisms.** For a family `K r` of automorphisms of a
-finite-dimensional complex normed space `F`, continuous in `r ∈ I` in the operator norm, there are
-paths `Q r` of automorphisms from the identity to `K r`, continuous jointly in `r` and in the time
-of the path: a fixed path from the identity to `K 0`, followed by the change of `K` between `0`
-and `r`. -/
+/-- *Families of paths of automorphisms.* For a family $`K(r)` of automorphisms of a
+finite-dimensional complex normed space {lean}`F`, continuous in $`r \in I` in the operator norm,
+there are paths $`Q(r)` of automorphisms from the identity to $`K(r)`, continuous jointly in $`r`
+and in the time of the path: a fixed path from the identity to {lean}`K 0`, followed by the change
+of {lean}`K` between $`0` and $`r`. -/
 theorem exists_continuous_path_refl_family {K : I → F ≃L[ℂ] F}
     (hK : Continuous fun r ↦ (K r : F →L[ℂ] F)) :
     ∃ Q : I → I → F ≃L[ℂ] F, Continuous (fun q : I × I ↦ (Q q.1 q.2 : F →L[ℂ] F)) ∧

@@ -12,6 +12,8 @@ import TauCeti.Analysis.Matrix.SelfAdjoint
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Matrix.PosDef
 
+set_option doc.verso true
+
 /-!
 # Trace representation of Hermitian matrix functionals
 

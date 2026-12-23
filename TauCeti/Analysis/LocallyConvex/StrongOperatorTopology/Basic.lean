@@ -10,6 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 public import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded composition in the strong operator topology
@@ -17,22 +20,22 @@ public import TauCeti.Analysis.Normed.Operator.Basic
 Composition preserves pointwise convergence when the outer operators are uniformly bounded
 in operator norm. Only that family needs a bound, and neither space needs completeness.
 For sequences on a Banach space the bound follows automatically from Banach–Steinhaus.
-The operator norm is lower semicontinuous under strong convergence, `‖T₀‖ ≤ liminf ‖T_i‖`
-(`ContinuousLinearMap.enorm_le_liminf_enorm_of_tendsto`).
+The operator norm is lower semicontinuous under strong convergence, $`\|T_0\| \le \liminf \|T_i\|`
+({forward}`ContinuousLinearMap.enorm_le_liminf_enorm_of_tendsto`).
 
-On a complete real or complex Hilbert space, orthogonal projections form a strongly closed
-set. Their uniform norm bound lets idempotence pass to the strong limit; self-adjointness
-passes through inner products. Positivity also passes to strong limits, on any real or complex
-inner product space (`ContinuousLinearMap.IsPositive.of_tendsto_pointwise`). The closedness
-statement uses Mathlib's `PointwiseConvergenceCLM` copy, leaving the norm topology on continuous
-linear maps unchanged.
+On a complete real or complex Hilbert space, orthogonal projections form a strongly closed set.
+Their uniform norm bound lets idempotence pass to the strong limit; self-adjointness passes through
+inner products. Positivity also passes to strong limits, on any real or complex inner product space
+({forward}`ContinuousLinearMap.IsPositive.of_tendsto_pointwise`). The closedness statement uses
+Mathlib's {name}`PointwiseConvergenceCLM` copy, leaving the norm topology on continuous linear maps
+unchanged.
 
 For normal operators with a normal strong limit, the adjoints also converge strongly
-(`ContinuousLinearMap.tendsto_adjoint_apply_of_isStarNormal`).
+({forward}`ContinuousLinearMap.tendsto_adjoint_apply_of_isStarNormal`).
 
 ## References
 
-* Kadison–Ringrose, *Fundamentals of the Theory of Operator Algebras I*, §2.4.
+* Kadison–Ringrose, _Fundamentals of the Theory of Operator Algebras I_, §2.4.
 -/
 
 public section
@@ -99,8 +102,8 @@ theorem tendsto_comp_apply_of_tendsto_pointwise [CompleteSpace F]
   obtain ⟨C, hC⟩ := exists_norm_le_of_tendsto_pointwise hS
   exact tendsto_comp_apply_of_eventually_norm_le hS hT (Eventually.of_forall hC) x
 
-/-- **The operator norm under strong convergence.** If `T_i` converges strongly to `T₀`, then
-`‖T₀‖ ≤ liminf_i ‖T_i‖`. -/
+/-- *The operator norm under strong convergence.* If $`T_i` converges strongly to {lean}`T₀`, then
+$`\|T_0\| \le \liminf_i \|T_i\|`. -/
 theorem enorm_le_liminf_enorm_of_tendsto {l : Filter ι} {T : ι → E →L[𝕜] F} {T₀ : E →L[𝕜] F}
     (hT : ∀ x, Tendsto (fun i => T i x) l (𝓝 (T₀ x))) :
     ‖T₀‖ₑ ≤ liminf (fun i => ‖T i‖ₑ) l := by
@@ -128,8 +131,8 @@ namespace ContinuousLinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E]
 
-/-- If normal operators `T a` converge strongly to a normal operator `T₀`, then their adjoints
-converge strongly to `T₀†`. -/
+/-- If a family {lean}`T` of normal operators converges strongly to a normal operator {lean}`T₀`,
+then their adjoints converge strongly to {lean}`T₀†`. -/
 theorem tendsto_adjoint_apply_of_isStarNormal {α : Type*} {l : Filter α}
     {T : α → E →L[𝕜] E} {T₀ : E →L[𝕜] E} (hT : ∀ᶠ a in l, IsStarNormal (T a))
     (hT₀ : IsStarNormal T₀) (h : ∀ x, Tendsto (fun a ↦ T a x) l (𝓝 (T₀ x))) (y : E) :

@@ -21,13 +21,16 @@ import Mathlib.Order.Interval.Set.OrdConnected
 import TauCeti.Analysis.RCLike.Basic
 public import TauCeti.Order.Interval.Set.Fin
 import TauCeti.Topology.Algebra.Module.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The last-column coefficient of a triangular exponential
 
-For an upper block matrix with final diagonal entry `d`, the exponential is linear in its
+For an upper block matrix with final diagonal entry $`d`, the exponential is linear in its
 last off-diagonal column. Its coefficient is the integral of the exponential of the leading
-block, weighted by the scalar exponential of `d`. The integral, block identity, triangularity,
+block, weighted by the scalar exponential of $`d`. The integral, block identity, triangularity,
 and joint regularity hold over every complete real normed coefficient algebra. For real or
 complex coefficients, an upper-triangular leading block with real diagonal has an invertible
 coefficient, including when diagonal entries repeat. Restricting to a principal
@@ -35,34 +38,38 @@ interval gives the corresponding entry formula and its smaller-gap remainder.
 
 ## Main definitions
 
-* `Matrix.expColumnCoefficient`: the exponential-weight integral acting on the last column.
+* {forward}`Matrix.expColumnCoefficient`: the exponential-weight integral acting on the last column.
 
 ## Main results
 
-* `Matrix.expColumnCoefficient_def`: the matrix-valued integral formula.
-* `Matrix.expColumnCoefficient_apply`: the entrywise integral formula.
-* `Matrix.expColumnCoefficient_eq_toBlocks₁₂_exp`: the coefficient as an exponential block.
-* `Matrix.toBlocks₁₂_exp_fromBlocks_real_smul_one`: the upper-right block is the coefficient
-  times the original rectangular block.
-* `Matrix.exp_fromBlocks_zero₂₁_real_smul_one`: the full block exponential.
-* `Matrix.fromBlocksZero₂₁SmulOneCLM`: the linear block insertion used in the coefficient.
-* `Matrix.contDiff_expColumnCoefficient`: joint regularity, including analyticity.
-* `Matrix.BlockTriangular.expColumnCoefficient`: the coefficient preserves block triangularity.
-* `Matrix.IsUpperTriangular.expColumnCoefficient_apply_diag`: real diagonal entries give
+* {forward}`Matrix.expColumnCoefficient_def`: the matrix-valued integral formula.
+* {forward}`Matrix.expColumnCoefficient_apply`: the entrywise integral formula.
+* {forward}`Matrix.expColumnCoefficient_eq_toBlocks₁₂_exp`: the coefficient as an exponential block.
+* {forward}`Matrix.toBlocks₁₂_exp_fromBlocks_real_smul_one`: the upper-right block is the
+  coefficient times the original rectangular block.
+* {forward}`Matrix.exp_fromBlocks_zero₂₁_real_smul_one`: the full block exponential.
+* {forward}`Matrix.fromBlocksZero₂₁SmulOneCLM`: the linear block insertion used in the coefficient.
+* {forward}`Matrix.contDiff_expColumnCoefficient`: joint regularity, including analyticity.
+* {forward}`Matrix.BlockTriangular.expColumnCoefficient`: the coefficient preserves block
+  triangularity.
+* {forward}`Matrix.IsUpperTriangular.expColumnCoefficient_apply_diag`: real diagonal entries give
   divided differences, including the equal-entry value.
-* `Matrix.IsUpperTriangular.isUnit_expColumnCoefficient`: real diagonal entries imply
+* {forward}`Matrix.IsUpperTriangular.isUnit_expColumnCoefficient`: real diagonal entries imply
   invertibility without a distinctness assumption.
-* `Matrix.IsUpperTriangular.exp_submatrix_castSucc_last`: the last-column formula on `Fin`.
-* `Matrix.assembleLastBlock` and `Matrix.exp_assembleLastBlock`: assembling and exponentiating
-  an upper block matrix indexed by `Fin (n + 1)`.
-* `Matrix.triangularExpRemainder`, `triangularExpRemainder_eq_sum`, and
-  `triangularExpRemainder_congr`: the smaller-gap remainder and its sum formula.
-* `Matrix.IsUpperTriangular.exp_apply_eq_dslope_mul_add`: the entry coefficient, including
-  its repeated-diagonal value by `dslope_same` and `Real.deriv_exp`.
+* {forward}`Matrix.IsUpperTriangular.exp_submatrix_castSucc_last`: the last-column formula on
+  {name}`Fin`.
+* {forward}`Matrix.assembleLastBlock` and {forward}`Matrix.exp_assembleLastBlock`: assembling and
+  exponentiating an upper block matrix indexed by {forward_lean}`Fin (n + 1)`.
+* {forward}`Matrix.triangularExpRemainder`,
+  {forward (full := Matrix.triangularExpRemainder_eq_sum)}`triangularExpRemainder_eq_sum`, and
+  {forward (full := Matrix.triangularExpRemainder_congr)}`triangularExpRemainder_congr`: the
+  smaller-gap remainder and its sum formula.
+* {forward}`Matrix.IsUpperTriangular.exp_apply_eq_dslope_mul_add`: the entry coefficient, including
+  its repeated-diagonal value by {name}`dslope_same` and {name}`Real.deriv_exp`.
 
 ## References
 
-* C. F. Van Loan, *Computing Integrals Involving the Matrix Exponential*, IEEE Transactions
+* C. F. Van Loan, _Computing Integrals Involving the Matrix Exponential_, IEEE Transactions
   on Automatic Control 23(3) (1978), 395–404, Theorem 1, pp. 395–396,
   DOI: 10.1109/TAC.1978.1101743, for the underlying block-exponential integral.
 -/
@@ -82,9 +89,9 @@ section Coefficient
 
 variable [DecidableEq n]
 
-/-- The matrix `∫₀¹ exp(t d) • exp((1 - t) • A) dt`. For the upper block matrix
-`M = fromBlocks A B 0 (d • 1)`, its product with `B` is the upper-right block of `exp M`;
-see `Matrix.toBlocks₁₂_exp_fromBlocks_real_smul_one`. -/
+/-- The matrix $`\int_0^1 \exp(t d) \cdot \exp((1 - t) \cdot A) \, dt`. For the upper block matrix
+$`M = \operatorname{fromBlocks}(A, B, 0, d \cdot 1)`, its product with $`B` is the upper-right block
+of $`\exp M`; see {forward}`Matrix.toBlocks₁₂_exp_fromBlocks_real_smul_one`. -/
 def expColumnCoefficient (A : Matrix n n R) (d : ℝ) : Matrix n n R :=
   ∫ t in (0 : ℝ)..1, Real.exp (t * d) • exp ((1 - t) • A)
 
@@ -182,7 +189,7 @@ def fromBlocksZero₂₁SmulOneCLM {m : Type*} [DecidableEq m] :
       | inr j => exact (continuous_snd.smul continuous_const).matrix_elem i j
 
 omit [Fintype n] [CompleteSpace R] [DecidableEq n] in
-/-- Application of `fromBlocksZero₂₁SmulOneCLM` assembles the four specified matrix blocks. -/
+/-- Application of {name}`fromBlocksZero₂₁SmulOneCLM` assembles the four specified matrix blocks. -/
 @[simp]
 theorem fromBlocksZero₂₁SmulOneCLM_apply {m : Type*} [DecidableEq m]
     (p : (Matrix n n R × Matrix n m R) × ℝ) :
@@ -458,9 +465,10 @@ private theorem triangular_corner_exp {n : ℕ} {X : Matrix (Fin (n + 2)) (Fin (
   rw [hd] at hc
   simpa only [A, submatrix_apply, Fin.castSucc_zero, expCornerRemainder] using hc
 
-/-- On the principal interval from `i` to `j`, sum the first row of the column coefficient
-times the last-column entries, omitting the term containing `X i j`. For upper-triangular `X`
-with real diagonal this is the remainder in `IsUpperTriangular.exp_apply_eq_dslope_mul_add`. -/
+/-- On the principal interval from {lean}`i` to {lean}`j`, sum the first row of the column
+coefficient times the last-column entries, omitting the term containing {lean}`X i j`. For
+upper-triangular {lean}`X` with real diagonal this is the remainder in
+{forward}`IsUpperTriangular.exp_apply_eq_dslope_mul_add`. -/
 def triangularExpRemainder {m : ℕ} (X : Matrix (Fin m) (Fin m) 𝕜)
     (i j : Fin m) (hij : i < j) : 𝕜 :=
   expCornerRemainder (X.submatrix (Fin.intervalOrderEmbOfLt i j hij)
@@ -489,11 +497,11 @@ theorem triangularExpRemainder_congr {m : ℕ} {X Y : Matrix (Fin m) (Fin m) �
   simp only [Fin.intervalOrderEmbOfLt_apply_val]
   omega
 
-/-- In the `(i,j)` entry of the exponential, the coefficient of `X i j` is the divided
-difference of the real exponential at the two diagonal entries. The remaining terms use
-only entries at smaller gaps. The diagonal need only be real on the interval from `i` to `j`.
-At equal diagonal entries, `dslope_same` and `Real.deriv_exp` give the coefficient
-`Real.exp (RCLike.re (X i i))`. -/
+/-- In the $`(i,j)` entry of the exponential, the coefficient of {lean}`X i j` is the divided
+difference of the real exponential at the two diagonal entries. The remaining terms use only entries
+at smaller gaps. The diagonal need only be real on the interval from {lean}`i` to {lean}`j`. At
+equal diagonal entries, {name}`dslope_same` and {name}`Real.deriv_exp` give the coefficient
+{lean}`Real.exp (RCLike.re (X i i))`. -/
 theorem IsUpperTriangular.exp_apply_eq_dslope_mul_add {m : ℕ} {X : Matrix (Fin m) (Fin m) 𝕜}
     (hX : X.IsUpperTriangular) (i j : Fin m) (hij : i < j)
     (hreal : ∀ k ∈ Set.Icc i j, RCLike.im (X k k) = 0) :

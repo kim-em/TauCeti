@@ -17,68 +17,75 @@ import TauCeti.LinearAlgebra.Matrix.OfReal
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.Topology.Algebra.Ring.CayleyChart
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley transform of a Hermitian matrix
 
-The **Cayley transform** of a square complex matrix `A` is `(1 + i A) (1 - i A)⁻¹`
-(`Matrix.cayley`). For a Hermitian matrix `A` both factors are invertible, since the eigenvalues
-of `A` are real (`Matrix.IsHermitian.isUnit_det_one_add_I_smul`), and the Cayley transform is
-unitary (`Matrix.IsHermitian.cayley_mem_unitaryGroup`). It commutes with conjugation by an
-invertible matrix (`Matrix.cayley_conj`), and on a real diagonal matrix it is the diagonal matrix
-of the Cayley transforms of the entries; for a real number `x`,
-`(1 + i x) / (1 - i x) = e^{2 i arctan x}` (`Complex.one_add_mul_I_div_one_sub_mul_I_eq_exp`).
+The *Cayley transform* of a square complex matrix $`A` is $`(1 + i A) (1 - i A)^{-1}`
+({forward}`Matrix.cayley`). For a Hermitian matrix $`A` both factors are invertible, since the
+eigenvalues of $`A` are real ({forward}`Matrix.IsHermitian.isUnit_det_one_add_I_smul`), and the
+Cayley transform is unitary ({forward}`Matrix.IsHermitian.cayley_mem_unitaryGroup`). It commutes
+with conjugation by an invertible matrix ({forward}`Matrix.cayley_conj`), and on a real diagonal
+matrix it is the diagonal matrix of the Cayley transforms of the entries; for a real number $`x`,
+$`(1 + i x) / (1 - i x) = e^{2 i \arctan x}`
+({name}`Complex.one_add_mul_I_div_one_sub_mul_I_eq_exp`).
 
-For a real symmetric matrix `A`, the Cayley transform is the Souriau map `U Uᵀ` of any unitary
-frame `U` of the Lagrangian graph `{x + i A x}` of `A` in `ℂⁿ`, which is how the Maslov index of
-paths of graphs is computed (`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Localization`). Its
-determinant is `z / conj z` for `z = det (1 + i A)` (`Matrix.IsHermitian.det_cayley`).
+For a real symmetric matrix $`A`, the Cayley transform is the Souriau map $`U U^T` of any unitary
+frame $`U` of the Lagrangian graph $`\{x + i A x\}` of $`A` in $`\mathbb{C}^n`, which is how the
+Maslov index of paths of graphs is computed
+({module -checked}`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Localization`). Its determinant is
+$`z / \operatorname{conj}(z)` for $`z = \det(1 + i(A))` ({forward}`Matrix.IsHermitian.det_cayley`).
 
-The **inverse Cayley transform** `i (1 - W) (1 + W)⁻¹` (`Matrix.inverseCayley`) inverts the Cayley
-transform on the matrices `W` with `1 + W` invertible, which include every Cayley transform. It
-sends unitary matrices to Hermitian matrices and symmetric matrices to symmetric matrices, so a
-unitary symmetric matrix without the eigenvalue `-1` is the Cayley transform of exactly one real
-symmetric matrix. This is the graph chart of the Lagrangian Grassmannian
-(`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.GraphChart`).
+The *inverse Cayley transform* $`i (1 - W) (1 + W)^{-1}` ({forward}`Matrix.inverseCayley`) inverts
+the Cayley transform on the matrices $`W` with $`1 + W` invertible, which include every Cayley
+transform. It sends unitary matrices to Hermitian matrices and symmetric matrices to symmetric
+matrices, so a unitary symmetric matrix without the eigenvalue $`-1` is the Cayley transform of
+exactly one real symmetric matrix. This is the graph chart of the Lagrangian Grassmannian
+({module -checked}`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.GraphChart`).
 
 ## Main definitions
 
-* `Matrix.cayley`: the Cayley transform `(1 + i A) (1 - i A)⁻¹`.
-* `Matrix.inverseCayley`: the inverse Cayley transform `i (1 - W) (1 + W)⁻¹`.
+* {forward}`Matrix.cayley`: the Cayley transform $`(1 + i A) (1 - i A)^{-1}`.
+* {forward}`Matrix.inverseCayley`: the inverse Cayley transform $`i (1 - W) (1 + W)^{-1}`.
 
 ## Main results
 
-* `Matrix.IsHermitian.isUnit_det_one_add_I_smul`, `Matrix.IsHermitian.isUnit_det_one_sub_I_smul`:
-  `1 ± i A` is invertible for Hermitian `A`.
-* `Matrix.IsHermitian.cayley_mul_one_sub_I_smul`: the characterization
-  `cayley A * (1 - i A) = 1 + i A`.
-* `Matrix.cayley_eq_inv_mul`: the factors may be taken in either order.
-* `Matrix.IsHermitian.cayley_mem_unitaryGroup`: the Cayley transform of a Hermitian matrix is
-  unitary.
-* `Matrix.cayley_conj`: naturality under conjugation.
-* `Matrix.cayley_diagonal_ofReal`: the Cayley transform of a real diagonal matrix.
-* `Matrix.IsHermitian.det_cayley`: the determinant of the Cayley transform.
-* `Matrix.cayley_inverseCayley`, `Matrix.inverseCayley_cayley`: the two transforms are mutually
-  inverse where `1 + W` and `1 - i A` are invertible; `Matrix.isUnit_det_one_add_cayley`: every
-  Cayley transform lies in the first of these sets.
-* `Matrix.isHermitian_inverseCayley`, `Matrix.transpose_inverseCayley`: the inverse Cayley
-  transform of a unitary matrix is Hermitian, that of a symmetric matrix symmetric.
-* `Matrix.continuousOn_inverseCayley`: continuity where `1 + W` is invertible.
-* `Matrix.IsHermitian.det_one_add_I_smul_map_ofReal`: for real symmetric `A` with eigenvalues
-  `λⱼ`, `det (1 + i A) = ∏ⱼ (1 + i λⱼ)`, and its polar form
-  `Matrix.IsHermitian.det_one_add_I_smul_map_ofReal_eq_mul_exp`:
-  `det (1 + i A) = (∏ⱼ √(1 + λⱼ²)) e^(i ∑ⱼ arctan λⱼ)`.
-* `Matrix.IsSymm.inv_one_add_I_smul_map_ofReal`: `(1 + i A)⁻¹ = (1 - i A) (1 + A²)⁻¹` for real
-  symmetric `A`.
-* `Matrix.IsSymm.trace_inv_one_add_mul_self_mul_vecMulVec_pos`: `tr ((1 + A²)⁻¹ ξ ξᵀ) > 0` for
-  real symmetric `A` and nonzero `ξ`.
+* {forward}`Matrix.IsHermitian.isUnit_det_one_add_I_smul`,
+  {forward}`Matrix.IsHermitian.isUnit_det_one_sub_I_smul`: $`1 \pm i A` is invertible for Hermitian
+  $`A`.
+* {forward}`Matrix.IsHermitian.cayley_mul_one_sub_I_smul`: the characterization
+  $`\operatorname{cayley}(A) (1 - i A) = 1 + i A`.
+* {forward}`Matrix.cayley_eq_inv_mul`: the factors may be taken in either order.
+* {forward}`Matrix.IsHermitian.cayley_mem_unitaryGroup`: the Cayley transform of a Hermitian matrix
+  is unitary.
+* {forward}`Matrix.cayley_conj`: naturality under conjugation.
+* {forward}`Matrix.cayley_diagonal_ofReal`: the Cayley transform of a real diagonal matrix.
+* {forward}`Matrix.IsHermitian.det_cayley`: the determinant of the Cayley transform.
+* {forward}`Matrix.cayley_inverseCayley`, {forward}`Matrix.inverseCayley_cayley`: the two transforms
+  are mutually inverse where $`1 + W` and $`1 - i A` are invertible;
+  {forward}`Matrix.isUnit_det_one_add_cayley`: every Cayley transform lies in the first of these
+  sets.
+* {forward}`Matrix.isHermitian_inverseCayley`, {forward}`Matrix.transpose_inverseCayley`: the
+  inverse Cayley transform of a unitary matrix is Hermitian, that of a symmetric matrix symmetric.
+* {forward}`Matrix.continuousOn_inverseCayley`: continuity where $`1 + W` is invertible.
+* {forward}`Matrix.IsHermitian.det_one_add_I_smul_map_ofReal`: for real symmetric $`A` with
+  eigenvalues $`\lambda_j`, $`\det(1 + i A) = \prod_j (1 + i \lambda_j)`, and its polar form
+  {forward}`Matrix.IsHermitian.det_one_add_I_smul_map_ofReal_eq_mul_exp`:
+  $`\det(1 + i A) = \left(\prod_j \sqrt{1 + \lambda_j^2}\right) e^{i \sum_j \arctan \lambda_j}`.
+* {forward}`Matrix.IsSymm.inv_one_add_I_smul_map_ofReal`:
+  $`(1 + i A)^{-1} = (1 - i A) (1 + A^2)^{-1}` for real symmetric $`A`.
+* {forward}`Matrix.IsSymm.trace_inv_one_add_mul_self_mul_vecMulVec_pos`:
+  $`tr ((1 + A^2)^{-1} \xi \xi^T) > 0` for real symmetric $`A` and nonzero $`\xi`.
 
 ## References
 
-* A. Cayley, *Sur quelques propriétés des déterminants gauches*, J. Reine Angew. Math. **32**
+* A. Cayley, _Sur quelques propriétés des déterminants gauches_, J. Reine Angew. Math. *32*
   (1846), 119–123.
-* J.-M. Souriau, *Construction explicite de l'indice de Maslov. Applications*, Group theoretical
-  methods in physics, Lecture Notes in Physics **50** (1976), 117–148.
+* J.-M. Souriau, _Construction explicite de l'indice de Maslov. Applications_, Group theoretical
+  methods in physics, Lecture Notes in Physics *50* (1976), 117–148.
 -/
 
 public section
@@ -89,8 +96,8 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The **Cayley transform** `(1 + i A) (1 - i A)⁻¹` of a square complex matrix. For a Hermitian
-matrix it is unitary (`Matrix.IsHermitian.cayley_mem_unitaryGroup`). -/
+/-- The *Cayley transform* $`(1 + i A) (1 - i A)^{-1}` of a square complex matrix. For a Hermitian
+matrix it is unitary ({forward}`Matrix.IsHermitian.cayley_mem_unitaryGroup`). -/
 noncomputable def cayley (A : Matrix n n ℂ) : Matrix n n ℂ :=
   (1 + I • A) * (1 - I • A)⁻¹
 
@@ -101,13 +108,13 @@ theorem cayley_def (A : Matrix n n ℂ) : cayley A = (1 + I • A) * (1 - I • 
 theorem cayley_zero : cayley (0 : Matrix n n ℂ) = 1 := by
   simp [cayley]
 
-/-- The Hermitian Cayley transform is the ring Cayley coordinate of `-i H` relative to `1`. -/
+/-- The Hermitian Cayley transform is the ring Cayley coordinate of $`-i H` relative to $`1`. -/
 theorem cayley_eq_cayleyCoord_one (H : Matrix n n ℂ) :
     cayley H = TauCeti.cayleyCoord 1 (-(I • H)) := by
   rw [cayley_def, TauCeti.cayleyCoord_neg, ← nonsing_inv_eq_ringInverse]
 
-/-- **Naturality of the Cayley transform.** Conjugating by an invertible matrix `P`, with inverse
-`Q`, commutes with the Cayley transform. -/
+/-- *Naturality of the Cayley transform.* Conjugating by an invertible matrix {lean}`P`, with
+inverse {lean}`Q`, commutes with the Cayley transform. -/
 theorem cayley_conj {P Q : Matrix n n ℂ} (hPQ : P * Q = 1) (hQP : Q * P = 1)
     (A : Matrix n n ℂ) : cayley (P * A * Q) = P * cayley A * Q := by
   have hconj (s : ℂ) : 1 + s • (P * A * Q) = P * (1 + s • A) * Q := by
@@ -121,7 +128,7 @@ theorem cayley_conj {P Q : Matrix n n ℂ} (hPQ : P * Q = 1) (hQP : Q * P = 1)
   rw [← Matrix.mul_assoc Q P, hQP, Matrix.one_mul]
 
 /-- The Cayley transform of a real diagonal matrix is the diagonal matrix of the points
-`e^{2 i arctan dⱼ}` of the circle. -/
+$`e^{2 i \arctan d_j}` of the circle. -/
 theorem cayley_diagonal_ofReal (d : n → ℝ) :
     cayley (diagonal fun j => (d j : ℂ)) =
       diagonal fun j => exp (↑(2 * Real.arctan (d j)) * I) := by
@@ -141,14 +148,14 @@ theorem cayley_diagonal_ofReal (d : n → ℝ) :
   rw [← div_eq_mul_inv, neg_mul, ← sub_eq_add_neg, mul_comm I,
     Complex.one_add_mul_I_div_one_sub_mul_I_eq_exp]
 
-/-- The factors `1 + i A` and `1 - i A` of the Cayley transform commute. -/
+/-- The factors $`1 + i A` and $`1 - i A` of the Cayley transform commute. -/
 theorem commute_one_add_I_smul_one_sub_I_smul (A : Matrix n n ℂ) :
     Commute (1 + I • A) (1 - I • A) :=
   ((Commute.one_left _).add_left ((Commute.one_right _).smul_left I)).sub_right
     (((Commute.one_left _).smul_right I).add_left ((Commute.refl A).smul_left I |>.smul_right I))
 
 /-- The two factors of the Cayley transform may be taken in either order:
-`(1 + i A) (1 - i A)⁻¹ = (1 - i A)⁻¹ (1 + i A)`. -/
+$`(1 + i A) (1 - i A)^{-1} = (1 - i A)^{-1} (1 + i A)`. -/
 theorem cayley_eq_inv_mul (A : Matrix n n ℂ) : cayley A = (1 - I • A)⁻¹ * (1 + I • A) := by
   by_cases hY : IsUnit (1 - I • A).det
   · calc cayley A = (1 - I • A)⁻¹ * ((1 - I • A) * (1 + I • A)) * (1 - I • A)⁻¹ := by
@@ -162,31 +169,32 @@ namespace IsHermitian
 
 variable {A : Matrix n n ℂ}
 
-/-- For a Hermitian matrix `A`, the matrix `1 - i A` is invertible: its eigenvalues `1 - i λ`
-have real part `1`. -/
+/-- For a Hermitian matrix {lean}`A`, the matrix $`1 - i A` is invertible: its eigenvalues
+$`1 - i \lambda` have real part $`1`. -/
 theorem isUnit_det_one_sub_I_smul (hA : A.IsHermitian) : IsUnit (det (1 - I • A)) := by
   rw [hA.det_one_sub_smul, isUnit_iff_ne_zero, Finset.prod_ne_zero_iff]
   intro j _ h
   simpa using congrArg re h
 
-/-- For a Hermitian matrix `A`, the matrix `1 + i A` is invertible. -/
+/-- For a Hermitian matrix {lean}`A`, the matrix $`1 + i A` is invertible. -/
 theorem isUnit_det_one_add_I_smul (hA : A.IsHermitian) : IsUnit (det (1 + I • A)) := by
   rw [← sub_neg_eq_add, ← smul_neg]
   exact hA.neg.isUnit_det_one_sub_I_smul
 
-/-- For a Hermitian matrix `A`, `det (1 - i A)` is the complex conjugate of `det (1 + i A)`. -/
+/-- For a Hermitian matrix {lean}`A`, $`\det(1 - i(A))` is the complex conjugate of
+$`\det(1 + i(A))`. -/
 theorem det_one_sub_I_smul (hA : A.IsHermitian) :
     det (1 - I • A) = (starRingEnd ℂ) (det (1 + I • A)) := by
   rw [← sub_neg_eq_add, ← neg_smul, hA.det_one_sub_smul, hA.det_one_sub_smul, map_prod]
   refine Finset.prod_congr rfl fun j _ => ?_
   simp [sub_eq_add_neg]
 
-/-- **The Cayley transform of a Hermitian matrix** `A` is characterized by
-`cayley A * (1 - i A) = 1 + i A`. -/
+/-- *The Cayley transform of a Hermitian matrix* {lean}`A` is characterized by
+$`\operatorname{cayley}(A) (1 - i A) = 1 + i A`. -/
 theorem cayley_mul_one_sub_I_smul (hA : A.IsHermitian) : cayley A * (1 - I • A) = 1 + I • A := by
   rw [cayley, Matrix.mul_assoc, nonsing_inv_mul _ hA.isUnit_det_one_sub_I_smul, Matrix.mul_one]
 
-/-- **The Cayley transform of a Hermitian matrix is unitary.** -/
+/-- *The Cayley transform of a Hermitian matrix is unitary.* -/
 theorem cayley_mem_unitaryGroup (hA : A.IsHermitian) : cayley A ∈ unitaryGroup n ℂ := by
   have hstar : star (1 + I • A) = 1 - I • A := by
     rw [star_add, star_one, star_smul, hA.star_eq, star_def, conj_I, neg_smul, sub_eq_add_neg]
@@ -203,8 +211,8 @@ theorem cayley_mem_unitaryGroup (hA : A.IsHermitian) : cayley A ∈ unitaryGroup
         rw [mul_nonsing_inv_cancel_left _ _ hA.isUnit_det_one_sub_I_smul,
           nonsing_inv_mul _ hA.isUnit_det_one_add_I_smul]
 
-/-- **The determinant of the Cayley transform** of a Hermitian matrix is `z / conj z` for
-`z = det (1 + i A)`. -/
+/-- *The determinant of the Cayley transform* of a Hermitian matrix is $`z / \operatorname{conj}(z)`
+for $`z = \det(1 + i(A))`. -/
 theorem det_cayley (hA : A.IsHermitian) :
     det (cayley A) = det (1 + I • A) / (starRingEnd ℂ) (det (1 + I • A)) := by
   rw [cayley, det_mul, det_nonsing_inv, Ring.inverse_eq_inv', hA.det_one_sub_I_smul,
@@ -214,27 +222,28 @@ end IsHermitian
 
 /-! ### The inverse Cayley transform
 
-On the matrices `W` with `1 + W` invertible, the Cayley transform is inverted by
-`W ↦ i (1 - W) (1 + W)⁻¹`. Both maps are read through the ring-level Cayley coordinate
-`TauCeti.cayleyCoord 1`, which is an involution. -/
+On the matrices $`W` with $`1 + W` invertible, the Cayley transform is inverted by
+$`W \mapsto i (1 - W) (1 + W)^{-1}`. Both maps are read through the ring-level Cayley coordinate
+{lean}`TauCeti.cayleyCoord (1 : Matrix n n ℂ)`, which is an involution. -/
 
-/-- The **inverse Cayley transform** `i (1 - W) (1 + W)⁻¹` of a square complex matrix. Where
-`1 + W` is invertible it inverts `Matrix.cayley` (`Matrix.cayley_inverseCayley`), and it sends
-unitary matrices to Hermitian matrices (`Matrix.isHermitian_inverseCayley`). Where `1 + W` is not
-invertible its value is `0`. -/
+/-- The *inverse Cayley transform* $`i (1 - W) (1 + W)^{-1}` of a square complex matrix. Where
+$`1 + W` is invertible it inverts {name}`Matrix.cayley` ({forward}`Matrix.cayley_inverseCayley`),
+and it sends unitary matrices to Hermitian matrices ({forward}`Matrix.isHermitian_inverseCayley`).
+Where $`1 + W` is not invertible its value is $`0`. -/
 noncomputable def inverseCayley (W : Matrix n n ℂ) : Matrix n n ℂ :=
   I • ((1 - W) * (1 + W)⁻¹)
 
 theorem inverseCayley_def (W : Matrix n n ℂ) : inverseCayley W = I • ((1 - W) * (1 + W)⁻¹) :=
   (rfl)
 
-/-- The inverse Cayley transform is `i` times the ring Cayley coordinate of `W` relative to `1`. -/
+/-- The inverse Cayley transform is $`i` times the ring Cayley coordinate of {lean}`W` relative to
+$`1`. -/
 theorem inverseCayley_eq_smul_cayleyCoord_one (W : Matrix n n ℂ) :
     inverseCayley W = I • TauCeti.cayleyCoord 1 W := by
   rw [inverseCayley_def, TauCeti.cayleyCoord_def, ← nonsing_inv_eq_ringInverse]
 
 /-- The two factors of the inverse Cayley transform may be taken in either order:
-`i (1 - W) (1 + W)⁻¹ = i (1 + W)⁻¹ (1 - W)`. -/
+$`i (1 - W) (1 + W)^{-1} = i (1 + W)^{-1} (1 - W)`. -/
 theorem inverseCayley_eq_smul_inv_mul (W : Matrix n n ℂ) :
     inverseCayley W = I • ((1 + W)⁻¹ * (1 - W)) := by
   rw [inverseCayley_eq_smul_cayleyCoord_one, TauCeti.cayleyCoord_one_eq_ringInverse_mul,
@@ -244,35 +253,35 @@ theorem inverseCayley_eq_smul_inv_mul (W : Matrix n n ℂ) :
 theorem inverseCayley_one : inverseCayley (1 : Matrix n n ℂ) = 0 := by
   simp [inverseCayley_def]
 
-/-- The inverse Cayley transform vanishes where `1 + W` is not invertible. -/
+/-- The inverse Cayley transform vanishes where $`1 + W` is not invertible. -/
 theorem inverseCayley_of_not_isUnit {W : Matrix n n ℂ} (hW : ¬IsUnit (1 + W).det) :
     inverseCayley W = 0 := by
   rw [inverseCayley_def, nonsing_inv_apply_not_isUnit _ hW, Matrix.mul_zero, smul_zero]
 
-/-- **The inverse Cayley transform** of `W`, with `1 + W` invertible, is characterized by
-`(1 + W) * inverseCayley W = i (1 - W)`. -/
+/-- *The inverse Cayley transform* of {lean}`W`, with $`1 + W` invertible, is characterized by
+$`(1 + W) \cdot \operatorname{inverseCayley}(W) = i(1 - W)`. -/
 theorem one_add_mul_inverseCayley {W : Matrix n n ℂ} (hW : IsUnit (1 + W).det) :
     (1 + W) * inverseCayley W = I • (1 - W) := by
   rw [inverseCayley_eq_smul_inv_mul, Matrix.mul_smul, mul_nonsing_inv_cancel_left _ _ hW]
 
-/-- The right multiplication form `inverseCayley W * (1 + W) = i (1 - W)` of the defining
-equation of the inverse Cayley transform. -/
+/-- The right multiplication form $`\operatorname{inverseCayley}(W) (1 + W) = i (1 - W)` of the
+defining equation of the inverse Cayley transform. -/
 theorem inverseCayley_mul_one_add {W : Matrix n n ℂ} (hW : IsUnit (1 + W).det) :
     inverseCayley W * (1 + W) = I • (1 - W) := by
   rw [inverseCayley_def, Matrix.smul_mul, nonsing_inv_mul_cancel_right _ _ hW]
 
-/-- `2` is invertible in the ring of complex matrices. -/
+/-- $`2` is invertible in the ring of complex matrices. -/
 private theorem isUnit_two_matrix : IsUnit (2 : Matrix n n ℂ) :=
   (isUnit_iff_ne_zero.2 (two_ne_zero : (2 : ℂ) ≠ 0)).ofNat_of_algebra
 
-/-- `1 + cayley A` is invertible for every matrix `A`: where `1 - i A` is invertible it is
-`2 (1 - i A)⁻¹`, and otherwise the Cayley transform is `0`. -/
+/-- {lean}`1 + cayley A` is invertible for every matrix {lean}`A`: where $`1 - i A` is invertible it
+is $`2 (1 - i A)^{-1}`, and otherwise the Cayley transform is $`0`. -/
 theorem isUnit_det_one_add_cayley (A : Matrix n n ℂ) : IsUnit (1 + cayley A).det := by
   rw [← isUnit_iff_isUnit_det, cayley_eq_cayleyCoord_one]
   exact TauCeti.isUnit_one_add_cayleyCoord_one (isUnit_two_matrix) _
 
-/-- **The inverse Cayley transform inverts the Cayley transform** on the matrices `W` with `1 + W`
-invertible. -/
+/-- *The inverse Cayley transform inverts the Cayley transform* on the matrices {lean}`W` with
+$`1 + W` invertible. -/
 theorem cayley_inverseCayley {W : Matrix n n ℂ} (hW : IsUnit (1 + W).det) :
     cayley (inverseCayley W) = W := by
   rw [cayley_eq_cayleyCoord_one, inverseCayley_eq_smul_cayleyCoord_one, smul_smul, I_mul_I,
@@ -280,9 +289,9 @@ theorem cayley_inverseCayley {W : Matrix n n ℂ} (hW : IsUnit (1 + W).det) :
   exact TauCeti.cayleyCoord_one_cayleyCoord_one (isUnit_two_matrix)
     ((isUnit_iff_isUnit_det _).2 hW)
 
-/-- **The Cayley transform is inverted by the inverse Cayley transform** on the matrices `A` with
-`1 - i A` invertible, in particular on Hermitian matrices
-(`Matrix.IsHermitian.inverseCayley_cayley`). -/
+/-- *The Cayley transform is inverted by the inverse Cayley transform* on the matrices {lean}`A`
+with $`1 - i A` invertible, in particular on Hermitian matrices
+({forward}`Matrix.IsHermitian.inverseCayley_cayley`). -/
 theorem inverseCayley_cayley {A : Matrix n n ℂ} (hA : IsUnit (1 - I • A).det) :
     inverseCayley (cayley A) = A := by
   rw [inverseCayley_eq_smul_cayleyCoord_one, cayley_eq_cayleyCoord_one,
@@ -296,7 +305,7 @@ theorem IsHermitian.inverseCayley_cayley {A : Matrix n n ℂ} (hA : A.IsHermitia
     inverseCayley (cayley A) = A :=
   Matrix.inverseCayley_cayley hA.isUnit_det_one_sub_I_smul
 
-/-- **The inverse Cayley transform of a unitary matrix is Hermitian.** -/
+/-- *The inverse Cayley transform of a unitary matrix is Hermitian.* -/
 theorem isHermitian_inverseCayley {W : Matrix n n ℂ} (hW : W ∈ unitaryGroup n ℂ) :
     (inverseCayley W).IsHermitian := by
   -- The Cayley coordinate of a unitary matrix is skew-Hermitian.
@@ -312,7 +321,7 @@ theorem transpose_inverseCayley {W : Matrix n n ℂ} (hW : Wᵀ = W) :
   conv_rhs => rw [inverseCayley_eq_smul_inv_mul]
   simp [inverseCayley_def, transpose_nonsing_inv, hW]
 
-/-- The inverse Cayley transform is continuous on the matrices `W` with `1 + W` invertible. -/
+/-- The inverse Cayley transform is continuous on the matrices $`W` with $`1 + W` invertible. -/
 theorem continuousOn_inverseCayley :
     ContinuousOn inverseCayley {W : Matrix n n ℂ | IsUnit (1 + W).det} :=
   ((TauCeti.continuousOn_cayleyCoord.const_smul I).mono
@@ -321,13 +330,14 @@ theorem continuousOn_inverseCayley :
 
 /-! ### Real symmetric matrices
 
-For a real symmetric matrix `A`, viewed as a complex matrix, the factor `1 + i A` of the Cayley
-transform has determinant `∏ⱼ (1 + i λⱼ)` over the eigenvalues `λⱼ` of `A`, and inverse
-`(1 - i A) (1 + A²)⁻¹`. -/
+For a real symmetric matrix $`A`, viewed as a complex matrix, the factor $`1 + i A` of the Cayley
+transform has determinant $`\prod_j (1 + i \lambda_j)` over the eigenvalues $`\lambda_j` of $`A`,
+and inverse $`(1 - i A) (1 + A^2)^{-1}`. -/
 
 section Real
 
-/-- For a real symmetric matrix `A` with eigenvalues `λⱼ`, `det (1 + i A) = ∏ⱼ (1 + i λⱼ)`. -/
+/-- For a real symmetric matrix {lean}`A` with eigenvalues $`\lambda_j`,
+$`\det(1 + i A) = \prod_j (1 + i \lambda_j)`. -/
 theorem IsHermitian.det_one_add_I_smul_map_ofReal {A : Matrix n n ℝ} (hA : A.IsHermitian) :
     (1 + I • A.map ((↑) : ℝ → ℂ)).det = ∏ j, (1 + (hA.eigenvalues j : ℂ) * I) := by
   have hchar : (A.map ((↑) : ℝ → ℂ)).charpoly =
@@ -348,9 +358,10 @@ theorem IsHermitian.det_one_add_I_smul_map_ofReal {A : Matrix n n ℝ} (hA : A.I
   refine Finset.prod_congr rfl fun j _ ↦ ?_
   linear_combination (-1 : ℂ) * I_sq
 
-/-- **Polar form of `det (1 + i A)`.** For a real symmetric matrix `A` with eigenvalues `λⱼ`,
-`det (1 + i A) = (∏ⱼ √(1 + λⱼ²)) e^(i ∑ⱼ arctan λⱼ)`, so the phase of `det (1 + i A)` is
-`∑ⱼ arctan λⱼ`. -/
+/-- *Polar form of $`\det(1 + i(A))`.* For a real symmetric matrix {lean}`A` with eigenvalues
+$`\lambda_j`,
+$`\det(1 + i A) = \left(\prod_j \sqrt{1 + \lambda_j^2}\right) e^{i \sum_j \arctan \lambda_j}`, so
+the phase of $`\det(1 + i(A))` is $`\sum_j \arctan \lambda_j`. -/
 theorem IsHermitian.det_one_add_I_smul_map_ofReal_eq_mul_exp {A : Matrix n n ℝ}
     (hA : A.IsHermitian) :
     (1 + I • A.map ((↑) : ℝ → ℂ)).det =
@@ -360,7 +371,7 @@ theorem IsHermitian.det_one_add_I_smul_map_ofReal_eq_mul_exp {A : Matrix n n ℝ
     Finset.prod_mul_distrib, Complex.ofReal_prod, Complex.ofReal_sum, Finset.sum_mul,
     Complex.exp_sum]
 
-/-- For a real symmetric matrix `A`, `(1 + i A)⁻¹ = (1 - i A) (1 + A²)⁻¹`. -/
+/-- For a real symmetric matrix {lean}`A`, $`(1 + i A)^{-1} = (1 - i A) (1 + A^2)^{-1}`. -/
 theorem IsSymm.inv_one_add_I_smul_map_ofReal {A : Matrix n n ℝ} (hA : A.IsSymm) :
     (1 + I • A.map ((↑) : ℝ → ℂ))⁻¹ =
       (1 - I • A.map ((↑) : ℝ → ℂ)) * ((1 + A * A)⁻¹).map ((↑) : ℝ → ℂ) := by
@@ -375,8 +386,9 @@ theorem IsSymm.inv_one_add_I_smul_map_ofReal {A : Matrix n n ℝ} (hA : A.IsSymm
     mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hpos.isUnit),
     map_ofReal_one]
 
-/-- For a real symmetric matrix `A`, the linear functional `B ↦ tr ((1 + A²)⁻¹ B)` is positive on
-the rank-one matrices `ξ ξᵀ`: `tr ((1 + A²)⁻¹ ξ ξᵀ) > 0` for every nonzero `ξ`. -/
+/-- For a real symmetric matrix {lean}`A`, the linear functional $`B \mapsto tr ((1 + A^2)^{-1} B)`
+is positive on the rank-one matrices $`\xi \xi^T`: $`tr ((1 + A^2)^{-1} \xi \xi^T) > 0` for every
+nonzero {lean}`ξ`. -/
 theorem IsSymm.trace_inv_one_add_mul_self_mul_vecMulVec_pos {A : Matrix n n ℝ}
     (hA : A.IsSymm) {ξ : n → ℝ} (hξ : ξ ≠ 0) :
     0 < trace ((1 + A * A)⁻¹ * vecMulVec ξ ξ) := by

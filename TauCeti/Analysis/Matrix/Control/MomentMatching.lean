@@ -14,25 +14,28 @@ import Mathlib.Tactic.Module
 import TauCeti.Analysis.Calculus.Deriv.Matrix
 import TauCeti.Topology.Algebra.Module.Matrix
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching transfer-function moments by Krylov projection
 
-Suppose the pencil is invertible at `s`. Write `G = (s • E - A)⁻¹` and `v = G *ᵥ (B *ᵥ b)`.
-The frequency derivatives of the response to `b` are the images under `C` of the Krylov
-vectors `(G * E) ^ j *ᵥ v`, scaled by `(-1)^j j!`.
-Each differentiation of the inverse inserts another factor of `G * E`.
+Suppose the pencil is invertible at $`s`. Write $`G = (s \cdot E - A)^{-1}` and
+$`v = G \cdot (B \cdot b)`. The frequency derivatives of the response to $`b` are the images under
+$`C` of the Krylov vectors $`(G \cdot E)^j \cdot v`, scaled by $`(-1)^j j!`. Each differentiation of
+the inverse inserts another factor of $`G \cdot E`.
 
-If the reduced pencil is also invertible at `s` and the trial space contains the first `k`
-Krylov vectors, `Matrix.krylovMoment_eq_of_le_range` identifies each with the lift by `V`
-of its reduced counterpart. Thus the first `k` moments match without any interpolation
+If the reduced pencil is also invertible at $`s` and the trial space contains the first $`k`
+Krylov vectors, {name}`Matrix.krylovMoment_eq_of_le_range` identifies each with the lift by $`V`
+of its reduced counterpart. Thus the first $`k` moments match without any interpolation
 condition on the test space.
 
 ## Main results
 
-* `Matrix.hasDerivAt_pencilMoment`: the derivative of a resolvent moment.
-* `Matrix.iteratedDeriv_transferFunction_mulVec`: the derivative formula.
-* `Matrix.iteratedDeriv_transfer_eq_of_krylov_le`: moment matching by projection.
+* {forward}`Matrix.hasDerivAt_pencilMoment`: the derivative of a resolvent moment.
+* {forward}`Matrix.iteratedDeriv_transferFunction_mulVec`: the derivative formula.
+* {forward}`Matrix.iteratedDeriv_transfer_eq_of_krylov_le`: moment matching by projection.
 
 ## References
 
@@ -50,8 +53,8 @@ variable {n r m q : Type*} [Fintype n] [DecidableEq n] [Fintype r] [DecidableEq 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [Fintype m] [Fintype q]
 
 open scoped Matrix.Norms.Operator in
-/-- Differentiating the resolvent moment inserts one more factor of the resolvent times
-`E`. All `j + 1` terms of the product rule are equal, even when the factors do not commute. -/
+/-- Differentiating the resolvent moment inserts one more factor of the resolvent times {lean}`E`.
+All $`j + 1` terms of the product rule are equal, even when the factors do not commute. -/
 theorem hasDerivAt_pencilMoment (E A : Matrix n n 𝕜) {s : 𝕜}
     (hK : IsUnit (s • E - A).det) (j : ℕ) :
     HasDerivAt (fun z : 𝕜 => ((z • E - A)⁻¹ * E) ^ j * (z • E - A)⁻¹)
@@ -69,8 +72,8 @@ theorem hasDerivAt_pencilMoment (E A : Matrix n n 𝕜) {s : 𝕜}
     simpa only [pow_succ', Matrix.mul_assoc, count] using! hh
 
 open scoped Matrix.Norms.Operator in
-/-- The order-`j` frequency derivative of a transfer function applied to an input
-direction is the corresponding Krylov moment scaled by `(-1)^j j!`. -/
+/-- The order-{lean}`j` frequency derivative of a transfer function applied to an input
+direction is the corresponding Krylov moment scaled by $`(-1)^j j!`. -/
 theorem iteratedDeriv_transferFunction_mulVec (E A : Matrix n n 𝕜) (B : Matrix n m 𝕜)
     (C : Matrix q n 𝕜) {s : 𝕜} (hK : IsUnit (s • E - A).det) (b : m → 𝕜) (j : ℕ) :
     iteratedDeriv j (fun z => transferFunction E A B C z *ᵥ b) s =
@@ -105,9 +108,9 @@ theorem iteratedDeriv_transferFunction_mulVec (E A : Matrix n n 𝕜) (B : Matri
     simp only [ht, ← mulVec_mulVec, G, Nat.factorial_succ, Nat.cast_mul, pow_succ]
     module
 
-/-- **Moment matching.** If the trial space contains the first `k` Krylov vectors of the
-full pencil at `s`, the transfer functions in direction `b` have equal derivatives at `s`
-through order `k - 1`. The test space need only make the projected pencil invertible. -/
+/-- *Moment matching.* If the trial space contains the first {lean}`k` Krylov vectors of the full
+pencil at {lean}`s`, the transfer functions in direction {lean}`b` have equal derivatives at
+{lean}`s` through order $`k - 1`. The test space need only make the projected pencil invertible. -/
 theorem iteratedDeriv_transfer_eq_of_krylov_le (V W : Matrix n r 𝕜)
     (E A : Matrix n n 𝕜) (B : Matrix n m 𝕜) (C : Matrix q n 𝕜) {s : 𝕜}
     (hK : IsUnit (s • E - A).det) (hKr : IsUnit (s • (Wᵀ * E * V) - Wᵀ * A * V).det)

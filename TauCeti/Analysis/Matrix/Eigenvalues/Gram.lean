@@ -11,6 +11,8 @@ public import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Order
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Ordered eigenvalues of Gram matrices
 
@@ -18,7 +20,7 @@ The decreasing eigenvalues of the row and column Gram matrices of a rectangular 
 the squares of its singular values, up to the dimension of the corresponding Gram matrix.
 This includes zero eigenvalues when the two Gram matrices have different sizes or the
 rectangular matrix is rank deficient. Equivalently, the characteristic polynomials of the Gram
-matrices are the products of the factors `X - σᵢ²`.
+matrices are the products of the factors $`X - \sigma_i^2`.
 -/
 
 public section
@@ -53,8 +55,9 @@ theorem eigenvalues₀_conjTranspose_mul_self_eq_sq_singularValues
     eigenvalues₀_mul_conjTranspose_self_eq_sq_singularValues Aᴴ i
 
 open Polynomial in
-/-- The characteristic polynomial of the row Gram matrix `A Aᴴ` is `∏ (X - σᵢ²)` over the
-singular values `σᵢ` of `A` with `i < card m`. -/
+/-- The characteristic polynomial of the row Gram matrix {lean}`A * Aᴴ` is
+$`\prod_i (X - \sigma_i^2)` over the singular values $`\sigma_i` of {lean}`A` with
+$`i < \operatorname{card} m`. -/
 theorem charpoly_mul_conjTranspose_self (A : Matrix m n 𝕜) :
     (A * Aᴴ).charpoly =
       ∏ i : Fin (Fintype.card m), (X - C (((toEuclideanLin A).singularValues i : 𝕜) ^ 2)) := by
@@ -63,17 +66,19 @@ theorem charpoly_mul_conjTranspose_self (A : Matrix m n 𝕜) :
 
 open Polynomial in
 omit [DecidableEq m] in
-/-- The characteristic polynomial of the column Gram matrix `Aᴴ A` is `∏ (X - σᵢ²)` over the
-singular values `σᵢ` of `A` with `i < card n`. -/
+/-- The characteristic polynomial of the column Gram matrix {lean}`Aᴴ * A` is
+$`\prod_i (X - \sigma_i^2)` over the singular values $`\sigma_i` of {lean}`A` with
+$`i < \operatorname{card} n`. -/
 theorem charpoly_conjTranspose_mul_self (A : Matrix m n 𝕜) :
     (Aᴴ * A).charpoly =
       ∏ i : Fin (Fintype.card n), (X - C (((toEuclideanLin A).singularValues i : 𝕜) ^ 2)) := by
   rw [(isHermitian_conjTranspose_mul_self A).charpoly_eq_prod_eigenvalues₀]
   simp [eigenvalues₀_conjTranspose_mul_self_eq_sq_singularValues]
 
-/-- **Gram eigenvalues.** The squared singular values of `A` are the decreasing eigenvalues of
-`Aᴴ A` (all `card n` of them) and of `A Aᴴ` (all `card m` of them); the eigenvalues past the
-number of nonzero singular values are `0`. -/
+/-- *Gram eigenvalues.* The squared singular values of {lean}`A` are the decreasing eigenvalues of
+{lean}`Aᴴ * A` (all $`\operatorname{card} n` of them) and of {lean}`A * Aᴴ` (all
+$`\operatorname{card} m` of them); the eigenvalues past the number of nonzero singular values are
+$`0`. -/
 theorem sq_singularValues_eq_eigenvalues₀ (A : Matrix m n 𝕜) :
     (∀ i : Fin (Fintype.card n), (toEuclideanLin A).singularValues i ^ 2 =
       (isHermitian_conjTranspose_mul_self A).eigenvalues₀ i) ∧
@@ -83,7 +88,7 @@ theorem sq_singularValues_eq_eigenvalues₀ (A : Matrix m n 𝕜) :
     fun i ↦ (eigenvalues₀_mul_conjTranspose_self_eq_sq_singularValues A i).symm⟩
 
 omit [DecidableEq m] in
-/-- A lower bound for the scaled squared length of `Xv`, relative to that of `v`,
+/-- A lower bound for the scaled squared length of $`Xv`, relative to that of $`v`,
 is a lower bound for every eigenvalue of the scaled Gram matrix. -/
 theorem le_eigenvalues₀_smul_transpose_mul_self (X : Matrix m n ℝ) {a c : ℝ}
     (hmin : ∀ v : n → ℝ, c * ∑ j, v j ^ 2 ≤ a * ∑ i, (X *ᵥ v) i ^ 2)

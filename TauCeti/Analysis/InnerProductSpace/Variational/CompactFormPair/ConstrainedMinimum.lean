@@ -13,27 +13,36 @@ import TauCeti.Analysis.Normed.Module.WeakSpace.SeqCompact
 import TauCeti.Analysis.Normed.Operator.DunfordPettis.Basic
 import TauCeti.Order.Filter.Extr
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constrained Rayleigh minima and compactness of minimizers
 
-This file complements `TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Basic` with
-additional theory for `P.energy` on the constrained unit sphere `P.unitConstraint W`:
+This file complements {module}`TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Basic`
+with additional theory for {name}`TauCeti.CompactFormPair.energy` of $`P` on the constrained unit
+sphere {name}`TauCeti.CompactFormPair.unitConstraint` of $`P` and $`W`:
 
-* Transport, shift, and scalar-restriction identities for `P.unitConstraint W`, and phase
-  invariance of minimizers (`CompactFormPair.isMinOn_unitConstraint_smul_iff`).
+* Transport, shift, and scalar-restriction identities for this constraint set, and phase invariance
+  of minimizers
+  ({forward (full := TauCeti.CompactFormPair.isMinOn_unitConstraint_smul_iff)}`CompactFormPair.isMinOn_unitConstraint_smul_iff`).
 * Sequential weak-to-strong convergence
-  (`CompactFormPair.tendsto_of_tendsto_toWeakSpace_of_tendsto_energy`) and norm compactness of
-  the set of constrained minimizers (`CompactFormPair.isCompact_minimizers_unitConstraint`,
-  `CompactFormPair.isCompact_minimizers_unitConstraint_of_surjective`).
-* Over `ℝ`, identification of the constrained minimum on `P.unitConstraint ⊤` with
-  `‖IsCoercive.formSolutionOperator‖⁻¹` (`CompactFormPair.energy_eq_inv_norm_formSolutionOperator`
-  and `CompactFormPair.energy_add_eq_inv_norm_formSolutionOperator_shift`).
+  ({forward (full := TauCeti.CompactFormPair.tendsto_of_tendsto_toWeakSpace_of_tendsto_energy)}`CompactFormPair.tendsto_of_tendsto_toWeakSpace_of_tendsto_energy`)
+  and norm compactness of the set of constrained minimizers
+  ({forward (full := TauCeti.CompactFormPair.isCompact_minimizers_unitConstraint)}`CompactFormPair.isCompact_minimizers_unitConstraint`,
+  {forward (full := TauCeti.CompactFormPair.isCompact_minimizers_unitConstraint_of_surjective)}`CompactFormPair.isCompact_minimizers_unitConstraint_of_surjective`).
+* Over $`\mathbb{R}`, identification of the constrained minimum on
+  {name}`TauCeti.CompactFormPair.unitConstraint` of $`P` and $`\top` with the inverse of the norm of
+  {name}`IsCoercive.formSolutionOperator`
+  ({forward (full := TauCeti.CompactFormPair.energy_eq_inv_norm_formSolutionOperator)}`CompactFormPair.energy_eq_inv_norm_formSolutionOperator`
+  and
+  {forward (full := TauCeti.CompactFormPair.energy_add_eq_inv_norm_formSolutionOperator_shift)}`CompactFormPair.energy_add_eq_inv_norm_formSolutionOperator_shift`).
 
 ## References
 
-* J. K. Hunter, *Notes on Partial Differential Equations*, Sections 4.8 and 4.10.
-* V. Ivrii, *Partial Differential Equations*, Section 13.1, Theorem 4.
+* J. K. Hunter, _Notes on Partial Differential Equations_, Sections 4.8 and 4.10.
+* V. Ivrii, _Partial Differential Equations_, Section 13.1, Theorem 4.
 -/
 
 public section
@@ -53,7 +62,7 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- Every vector in `P.unitConstraint W` has nonzero image under `P.inclusion`. -/
+/-- Every vector in {lean}`P.unitConstraint W` has nonzero image under {lean}`P.inclusion`. -/
 theorem inclusion_ne_zero_of_mem_unitConstraint (P : CompactFormPair 𝕜 V H) {W : Submodule 𝕜 H}
     {u : V} (hu : u ∈ P.unitConstraint W) : P.inclusion u ≠ 0 := by
   intro h
@@ -61,13 +70,13 @@ theorem inclusion_ne_zero_of_mem_unitConstraint (P : CompactFormPair 𝕜 V H) {
   rw [h, norm_zero] at h1
   exact zero_ne_one h1
 
-/-- Every vector in `P.unitConstraint W` is nonzero. -/
+/-- Every vector in {lean}`P.unitConstraint W` is nonzero. -/
 theorem ne_zero_of_mem_unitConstraint (P : CompactFormPair 𝕜 V H) {W : Submodule 𝕜 H}
     {u : V} (hu : u ∈ P.unitConstraint W) : u ≠ 0 :=
   fun h => P.inclusion_ne_zero_of_mem_unitConstraint hu (by simp [h])
 
-/-- Phase invariance of the constrained sphere: scaling by a unit scalar `‖c‖ = 1` preserves
-membership in `P.unitConstraint W`. -/
+/-- Phase invariance of the constrained sphere: scaling by a unit scalar $`\|c\| = 1` preserves
+membership in {lean}`P.unitConstraint W`. -/
 theorem smul_mem_unitConstraint_iff (P : CompactFormPair 𝕜 V H) {W : Submodule 𝕜 H}
     {c : 𝕜} (hc : ‖c‖ = 1) {u : V} :
     c • u ∈ P.unitConstraint W ↔ u ∈ P.unitConstraint W := by
@@ -77,8 +86,8 @@ theorem smul_mem_unitConstraint_iff (P : CompactFormPair 𝕜 V H) {W : Submodul
     exact zero_ne_one hc
   simp only [mem_unitConstraint, map_smul, W.smul_mem_iff hcne, norm_smul, hc, one_mul]
 
-/-- Phase invariance of constrained minimizers: multiplying by a unit scalar `‖c‖ = 1` preserves
-minimality on `P.unitConstraint W`. -/
+/-- Phase invariance of constrained minimizers: multiplying by a unit scalar $`\|c\| = 1` preserves
+minimality on {lean}`P.unitConstraint W`. -/
 @[simp]
 theorem isMinOn_unitConstraint_smul_iff (P : CompactFormPair 𝕜 V H) {W : Submodule 𝕜 H}
     {c : 𝕜} (hc : ‖c‖ = 1) {u : V} :
@@ -121,7 +130,7 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- The compact inclusion `P.inclusion` maps weakly convergent sequences to norm-convergent
+/-- The compact inclusion {lean}`P.inclusion` maps weakly convergent sequences to norm-convergent
 sequences. -/
 theorem tendsto_inclusion_of_tendsto_toWeakSpace (P : CompactFormPair 𝕜 V H)
     {u : ℕ → V} {x : V}
@@ -159,8 +168,9 @@ private theorem energy_add_coercive_le (P : CompactFormPair 𝕜 V H) {c ω : �
   rw [← P.energy_def] at h1
   linarith
 
-/-- Weak convergence `u n ⇀ x` together with energy convergence `P.energy (u n) → P.energy x`
-implies strong (norm) convergence `u n → x`. -/
+/-- Weak convergence $`u(n) \rightharpoonup x` together with energy convergence
+$`\operatorname{energy}_P(u(n)) \to \operatorname{energy}_P(x)` implies strong (norm) convergence
+$`u n \to x`. -/
 theorem tendsto_of_tendsto_toWeakSpace_of_tendsto_energy (P : CompactFormPair 𝕜 V H)
     {u : ℕ → V} {x : V}
     (hlim : Tendsto (fun n => toWeakSpace 𝕜 V (u n)) atTop (𝓝 (toWeakSpace 𝕜 V x)))
@@ -192,8 +202,8 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- Norm compactness of the set of constrained minimizers on `P.unitConstraint W` in a reflexive
-space whenever `W` is norm-closed. -/
+/-- Norm compactness of the set of constrained minimizers on {lean}`P.unitConstraint W` in a
+reflexive space whenever {lean}`W` is norm-closed. -/
 theorem isCompact_minimizers_unitConstraint_of_surjective (P : CompactFormPair 𝕜 V H)
     (hV : Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 V))
     (W : Submodule 𝕜 H) (hW : IsClosed (W : Set H)) :
@@ -225,8 +235,8 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [CompleteSpace V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- On a Hilbert form domain, the set of constrained minimizers on `P.unitConstraint W` is
-norm-compact whenever `W` is norm-closed. -/
+/-- On a Hilbert form domain, the set of constrained minimizers on {lean}`P.unitConstraint W` is
+norm-compact whenever {lean}`W` is norm-closed. -/
 theorem isCompact_minimizers_unitConstraint (P : CompactFormPair 𝕜 V H)
     (W : Submodule 𝕜 H) (hW : IsClosed (W : Set H)) :
     IsCompact {u ∈ P.unitConstraint W | IsMinOn P.energy (P.unitConstraint W) u} :=
@@ -240,8 +250,9 @@ section RealComparison
 variable {V H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- Over `ℝ`, when `P.form` is coercive, the minimum of `P.energy` on the full unit sphere
-`P.unitConstraint ⊤` agrees with `‖hB.formSolutionOperator P.inclusion‖⁻¹`. -/
+/-- Over $`\mathbb{R}`, when {lean}`P.form` is coercive, the minimum of {lean}`P.energy` on the full
+unit sphere {lean}`P.unitConstraint ⊤` agrees with {lean}`‖hB.formSolutionOperator P.inclusion‖⁻¹`.
+-/
 theorem energy_eq_inv_norm_formSolutionOperator (P : CompactFormPair ℝ V H)
     (hB : IsCoercive P.form) {u : V} (hu : u ∈ P.unitConstraint ⊤)
     (hmin : IsMinOn P.energy (P.unitConstraint ⊤) u) :
@@ -262,8 +273,9 @@ theorem energy_eq_inv_norm_formSolutionOperator (P : CompactFormPair ℝ V H)
       isLeast_rayleigh_of_isMinOn hu hmin
   exact hleast₂.unique hleast₁
 
-/-- Over `ℝ`, after a shift `α` making `(P.shift α).form` coercive, the shifted minimum
-`P.energy u + α` on `P.unitConstraint ⊤` equals `‖hB.formSolutionOperator P.inclusion‖⁻¹`. -/
+/-- Over $`\mathbb{R}`, after a shift {lean}`α` making {lean}`(P.shift α).form` coercive, the
+shifted minimum {lean}`P.energy u + α` on {lean}`P.unitConstraint ⊤` equals
+{lean}`‖hB.formSolutionOperator P.inclusion‖⁻¹`. -/
 theorem energy_add_eq_inv_norm_formSolutionOperator_shift (P : CompactFormPair ℝ V H)
     {α : ℝ} (hB : IsCoercive (P.shift α).form) {u : V} (hu : u ∈ P.unitConstraint ⊤)
     (hmin : IsMinOn P.energy (P.unitConstraint ⊤) u) :

@@ -9,104 +9,112 @@ public import TauCeti.Analysis.Calculus.FDeriv.Comp
 public import TauCeti.Topology.Compactification.OnePoint.Nhds
 public import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 public import Mathlib.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colliding marked points, ghost components and marks on bubbles
 
 In Gromov compactness for maps with marked points, two or more marked points of the domain may
-converge to the same point `z₀`. If the maps themselves converge near `z₀`, nothing bubbles off
+converge to the same point $`z_0`. If the maps themselves converge near $`z_0`, nothing bubbles off
 there, but the marked points must still be kept apart in the limit: they move onto a new
-component of the domain, attached at `z₀`, on which the limit map is constant. This *ghost
+component of the domain, attached at $`z_0`, on which the limit map is constant. This *ghost
 component* is found by rescaling at the colliding marks, and this file proves the two facts that
 describe it.
 
-* **The rescaled maps converge to a constant.** Let `u i` converge locally uniformly near `z₀` to
-  a map `v` continuous at `z₀`, and rescale at centres `c i → z₀` by scales `ε i → 0` to the maps
-  `w ↦ u i (c i + ε i • w)`. These converge to the constant map at `v z₀`, uniformly on bounded
-  sets (`TendstoLocallyUniformlyOn.tendstoUniformlyOn_comp_add_smul`), hence locally uniformly on
-  the whole domain (`TendstoLocallyUniformlyOn.tendstoLocallyUniformly_comp_add_smul`); these
-  general facts live in `TauCeti.Topology.UniformSpace.LocallyUniformConvergence`. The
-  target is any uniform space, such as a manifold read through an embedding into a normed space.
-  If the derivatives of `u i` are bounded near `z₀`, the derivatives of the rescaled maps are `ε i`
-  times them and converge uniformly on bounded sets to `0`
-  (`TauCeti.tendstoUniformlyOn_fderiv_comp_add_smul_zero`).
-* **Rescaling by the spread of the marks separates them.** Let finitely many marks `z k n`
-  converge to `z₀`, two of them, `z k₀ n` and `z k₁ n`, distinct for every `n`. Rescale at the
-  centre `z k₀ n` by the spread `ε n = max_k ‖z k n - z k₀ n‖ > 0`, which tends to `0`. The
-  rescaled marks `(ε n)⁻¹ • (z k n - z k₀ n)` lie in the closed unit ball, and, in a proper (for
-  instance finite dimensional) domain, along a subsequence they converge to points `ζ k` with
-  `ζ k₀ = 0` and `‖ζ k‖ = 1` for some `k` (`TauCeti.exists_strictMono_tendsto_smul_sub`). So the
-  limit marks occupy at least two distinct points of the ghost component, which with its node at
-  infinity has at least three special points and is stable. Marks with equal limits `ζ k` collide
-  again on the ghost component, and the construction repeats there, giving a tree of ghost
-  components.
+* *The rescaled maps converge to a constant.* Let $`u(i)` converge locally uniformly near $`z_0` to
+  a map $`v` continuous at $`z_0`, and rescale at centres $`c i \to z_0` by scales
+  $`\varepsilon i \to 0` to the maps $`w \mapsto u(i)(c(i) + \varepsilon(i) \cdot w)`. These
+  converge to the constant map at $`v z_0`, uniformly on bounded sets
+  ({name}`TendstoLocallyUniformlyOn.tendstoUniformlyOn_comp_add_smul`), hence locally uniformly on
+  the whole domain ({name}`TendstoLocallyUniformlyOn.tendstoLocallyUniformly_comp_add_smul`); these
+  general facts live in {module}`TauCeti.Topology.UniformSpace.LocallyUniformConvergence`. The
+  target is any uniform space, such as a manifold read through an embedding into a normed space. If
+  the derivatives of $`u(i)` are bounded near $`z_0`, the derivatives of the rescaled maps are
+  $`\varepsilon i` times them and converge uniformly on bounded sets to $`0`
+  ({forward}`TauCeti.tendstoUniformlyOn_fderiv_comp_add_smul_zero`).
+* *Rescaling by the spread of the marks separates them.* Let finitely many marks $`z(k, n)` converge
+  to $`z_0`, two of them, $`z k_0 n` and $`z k_1 n`, distinct for every $`n`. Rescale at the centre
+  $`z k_0 n` by the spread $`\varepsilon n = \max_k \|z k n - z k_0 n\| > 0`, which tends to $`0`.
+  The rescaled marks $`(\varepsilon n)^{-1} \cdot (z k n - z k_0 n)` lie in the closed unit ball,
+  and, in a proper (for instance finite dimensional) domain, along a subsequence they converge to
+  points $`\zeta k` with $`\zeta k_0 = 0` and $`\|\zeta k\| = 1` for some $`k`
+  ({forward}`TauCeti.exists_strictMono_tendsto_smul_sub`). So the limit marks occupy at least two
+  distinct points of the ghost component, which with its node at infinity has at least three special
+  points and is stable. Marks with equal limits $`\zeta k` collide again on the ghost component, and
+  the construction repeats there, giving a tree of ghost components.
 
 Both together give one level of the ghost tree at a collision point
-(`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_smul`). This is
-the counterpart, for marked points, of rescaling at a point where the derivatives blow up
-(`TauCeti.exists_tendsto_norm_fderiv_rescale_le`), which produces a nonconstant bubble instead.
+({forward}`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_smul`). This
+is the counterpart, for marked points, of rescaling at a point where the derivatives blow up
+({name (scope := "TauCeti.Analysis.Hofer")}`TauCeti.exists_tendsto_norm_fderiv_rescale_le`), which
+produces a nonconstant bubble instead.
 
-**Marks at a bubbling point.** Where the derivatives blow up, the marks converging there are
+*Marks at a bubbling point.* Where the derivatives blow up, the marks converging there are
 distributed over the bubble tree. A level of the tree is given by rescaling the maps at centres
-`c n` by scales `ε n`, the maps `w ↦ u n (c n + ε n • w)` converging locally uniformly off the
-finitely many bubbling points of the level; each mark `z k n` is read in the coordinate of the
-level, `(ε n)⁻¹ • (z k n - c n)`.
+$`c(n)` by scales $`\varepsilon n`, the maps $`w \mapsto u(n)(c(n) + \varepsilon(n) \cdot w)`
+converging locally uniformly off the finitely many bubbling points of the level; each mark
+$`z(k, n)` is read in the coordinate of the level, $`(\varepsilon n)^{-1} \cdot (z k n - c n)`.
 
-* Along a subsequence every rescaled mark converges in the one-point compactification of the
-  domain, the Riemann sphere of the level when the domain is the plane
-  (`TendstoLocallyUniformlyOn.exists_strictMono_tendsto_coe_inv_smul_sub`). A mark whose limit
-  `w` is not a bubbling point lies on the level there: its images converge to the value of the
-  limit map at `w` (`TendstoLocallyUniformlyOn.tendsto_comp_of_tendsto_inv_smul_sub`). A mark
-  whose limit is the point at infinity escapes every bounded set of the level
-  (`TauCeti.tendsto_coe_infty_iff_tendsto_cobounded`) and leaves it towards the level below.
+* Along a subsequence every rescaled mark converges in the one-point compactification of the domain,
+  the Riemann sphere of the level when the domain is the plane
+  ({forward}`TendstoLocallyUniformlyOn.exists_strictMono_tendsto_coe_inv_smul_sub`). A mark whose
+  limit $`w` is not a bubbling point lies on the level there: its images converge to the value of
+  the limit map at $`w` ({forward}`TendstoLocallyUniformlyOn.tendsto_comp_of_tendsto_inv_smul_sub`).
+  A mark whose limit is the point at infinity escapes every bounded set of the level
+  ({name}`TauCeti.tendsto_coe_infty_iff_tendsto_cobounded`) and leaves it towards the level below.
   Marks whose limit is a bubbling point are not treated here.
 * Marks with the same limit on the level, away from its bubbling points, collide there, and are
   separated by a constant ghost component attached to the level at that point, found by rescaling
   the level once more at the marks
-  (`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul`). The
-  ghost is a rescaling of the original maps at a mark by the product of the two scales.
+  ({forward}`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul`).
+  The ghost is a rescaling of the original maps at a mark by the product of the two scales.
 
-**Marks in a neck.** The marks that leave a level through infinity but still converge to the
-bubbling point below lie in the neck between the two levels, the annuli `K εₙ ≤ ‖w - sₙ‖ ≤ r`
-around the centres `sₙ` of the level, of scales `εₙ`. Where the neck estimates hold, that is, for
-every `η > 0` some such neck is eventually mapped into the `η`-neighbourhood of the node `p`, the
-neck is placed as follows.
+*Marks in a neck.* The marks that leave a level through infinity but still converge to the bubbling
+point below lie in the neck between the two levels, the annuli
+$`K \varepsilon_n \le \|w - s_n\| \le r` around the centres $`s_n` of the level, of scales
+$`\varepsilon_n`. Where the neck estimates hold, that is, for every $`\eta > 0` some such neck is
+eventually mapped into the $`\eta`-neighbourhood of the node $`p`, the neck is placed as follows.
 
-* The maps converge to `p` uniformly on annuli `aₙ ≤ ‖w - sₙ‖ ≤ bₙ` with `aₙ / εₙ → ∞` and
-  `bₙ → 0` (`TauCeti.eventually_forall_dist_lt_of_neck`). So a mark in the neck has images
-  converging to `p` (`TauCeti.tendsto_comp_of_neck`).
-* Read at any intermediate scale `τₙ`, with `τₙ / εₙ → ∞` and `τₙ → 0`, the maps converge to the
-  constant map at `p`, locally uniformly off `0`
-  (`TauCeti.tendstoLocallyUniformlyOn_comp_add_smul_of_neck`): a constant ghost component with
-  nodes at `0`, towards the level, and at infinity, towards the level below.
+* The maps converge to $`p` uniformly on annuli $`a_n \le \|w - s_n\| \le b_n` with
+  $`a_n / \varepsilon_n \to \infty` and $`b_n \to 0`
+  ({forward}`TauCeti.eventually_forall_dist_lt_of_neck`). So a mark in the neck has images
+  converging to $`p` ({forward}`TauCeti.tendsto_comp_of_neck`).
+* Read at any intermediate scale $`\tau_n`, with $`\tau_n / \varepsilon_n \to \infty` and
+  $`\tau_n \to 0`, the maps converge to the constant map at $`p`, locally uniformly off $`0`
+  ({forward}`TauCeti.tendstoLocallyUniformlyOn_comp_add_smul_of_neck`): a constant ghost component
+  with nodes at $`0`, towards the level, and at infinity, towards the level below.
 * Finitely many marks in the neck, rescaled at the centres by their spread, converge along a
   subsequence to points of the closed unit ball, at least one on the unit sphere, and the spread is
   then such an intermediate scale
-  (`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_comp_add_smul_of_neck`). So the marks sit
-  on a stable ghost component in the neck. Marks whose limit is `0` lie deeper in the neck, where
-  the construction repeats.
+  ({forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_comp_add_smul_of_neck`). So the
+  marks sit on a stable ghost component in the neck. Marks whose limit is $`0` lie deeper in the
+  neck, where the construction repeats.
 
 ## Main results
 
-* `TauCeti.tendstoUniformlyOn_fderiv_comp_add_smul_zero`: under a derivative bound, the
-  derivatives of the rescaled maps converge uniformly on bounded sets to `0`.
-* `TauCeti.exists_strictMono_tendsto_smul_sub`: marks rescaled by their spread converge, along a
-  subsequence, to at least two distinct points.
-* `TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_smul`: the ghost
-  component at a collision of marks.
-* `TendstoLocallyUniformlyOn.tendsto_comp_of_tendsto_inv_smul_sub`: a mark converging to a point
-  of a level that is not a bubbling point has images converging to the value of the level there.
-* `TendstoLocallyUniformlyOn.exists_strictMono_tendsto_coe_inv_smul_sub`: the marks at a level of
-  the bubble tree converge, along a subsequence, in the one-point compactification of its domain.
-* `TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul`: the
-  ghost component at marks colliding on a level of the bubble tree.
-* `TauCeti.tendsto_comp_of_neck`: a mark in a neck has images converging to the node.
-* `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_comp_add_smul_of_neck`: the ghost component
-  carrying the marks in a neck.
+* {forward}`TauCeti.tendstoUniformlyOn_fderiv_comp_add_smul_zero`: under a derivative bound, the
+  derivatives of the rescaled maps converge uniformly on bounded sets to $`0`.
+* {forward}`TauCeti.exists_strictMono_tendsto_smul_sub`: marks rescaled by their spread converge,
+  along a subsequence, to at least two distinct points.
+* {forward}`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_smul`: the
+  ghost component at a collision of marks.
+* {forward}`TendstoLocallyUniformlyOn.tendsto_comp_of_tendsto_inv_smul_sub`: a mark converging to a
+  point of a level that is not a bubbling point has images converging to the value of the level
+  there.
+* {forward}`TendstoLocallyUniformlyOn.exists_strictMono_tendsto_coe_inv_smul_sub`: the marks at a
+  level of the bubble tree converge, along a subsequence, in the one-point compactification of its
+  domain.
+* {forward}`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul`:
+  the ghost component at marks colliding on a level of the bubble tree.
+* {forward}`TauCeti.tendsto_comp_of_neck`: a mark in a neck has images converging to the node.
+* {forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_comp_add_smul_of_neck`: the ghost
+  component carrying the marks in a neck.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Section 5.3 (Gromov convergence of stable maps with marked
   points) and the proof of Theorem 5.3.1, where colliding marked points create ghost bubbles.
 -/
@@ -124,10 +132,11 @@ section Field
 variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
   [NormedSpace 𝕜 F] {ε : ι → 𝕜}
 
-/-- **The derivatives of maps rescaled at a point tend to zero.** Let the derivatives of `u i`
-be bounded by `M` on a ball about `z₀`, eventually. For centres `c i → z₀` and scales `ε i → 0`,
-the derivatives of the rescaled maps `w ↦ u i (c i + ε i • w)`, which are `ε i` times those of
-`u i`, converge to `0`, uniformly on every bounded set. -/
+/-- *The derivatives of maps rescaled at a point tend to zero.* Let the derivatives of $`u(i)` be
+bounded by {lean}`M` on a ball about {lean}`z₀`, eventually. For centres $`c i \to z_0` and scales
+$`\varepsilon i \to 0`, the derivatives of the rescaled maps
+$`w \mapsto u(i)(c(i) + \varepsilon(i) \cdot w)`, which are $`\varepsilon i` times those of $`u(i)`,
+converge to $`0`, uniformly on every bounded set. -/
 theorem tendstoUniformlyOn_fderiv_comp_add_smul_zero {u : ι → E → F} {r M : ℝ} (hr : 0 < r)
     (hM : ∀ᶠ i in l, ∀ z ∈ ball z₀ r, ‖fderiv 𝕜 (u i) z‖ ≤ M) (hc : Tendsto c l (𝓝 z₀))
     (hε : Tendsto ε l (𝓝 0)) (hB : IsBounded B) :
@@ -151,12 +160,13 @@ end Field
 
 variable [NormedSpace ℝ E]
 
-/-- **Colliding marks rescaled by their spread.** Let finitely many sequences of points `z k n` of
-a proper (for instance finite dimensional) space converge to the same point `z₀`, with
-`z k₁ n ≠ z k₀ n` for every `n`. Let `ε n > 0` be their spread `max_k ‖z k n - z k₀ n‖`, which
-tends to `0`. Then along a subsequence the rescaled points `(ε n)⁻¹ • (z k n - z k₀ n)` converge
-to points `ζ k` of the closed unit ball with `ζ k₀ = 0` and `‖ζ k‖ = 1` for some `k`. So the
-rescaled points do not all come together in the limit. -/
+/-- *Colliding marks rescaled by their spread.* Let finitely many sequences of points $`z(k, n)` of
+a proper (for instance finite dimensional) space converge to the same point {lean}`z₀`, with
+$`z k_1 n \ne z k_0 n` for every $`n`. Let $`\varepsilon n > 0` be their spread
+$`\max_k \|z k n - z k_0 n\|`, which tends to $`0`. Then along a subsequence the rescaled points
+$`(\varepsilon n)^{-1} \cdot (z k n - z k_0 n)` converge to points $`\zeta k` of the closed unit
+ball with $`\zeta k_0 = 0` and $`\|\zeta k\| = 1` for some $`k`. So the rescaled points do not all
+come together in the limit. -/
 theorem exists_strictMono_tendsto_smul_sub [ProperSpace E] {κ : Type*} [Finite κ]
     {z : κ → ℕ → E} {k₀ k₁ : κ} (hz : ∀ k, Tendsto (z k) atTop (𝓝 z₀))
     (hne : ∀ n, z k₁ n ≠ z k₀ n) :
@@ -205,15 +215,17 @@ namespace TendstoLocallyUniformlyOn
 
 variable {X : Type*} [UniformSpace X] [NormedSpace ℝ E] {v : E → X} {U : Set E}
 
-/-- **The ghost component at colliding marks.** Let `u n` converge locally uniformly on a
-neighbourhood `U` of `z₀` to a map `v` continuous at `z₀`, and let finitely many marks `z k n` of a
-proper (for instance finite dimensional) domain converge to `z₀`, with `z k₁ n ≠ z k₀ n` for
-every `n`. Then there are scales `ε n > 0` tending to `0` and a subsequence along which
+/-- *The ghost component at colliding marks.* Let $`u(n)` converge locally uniformly on a
+neighbourhood {lean}`U` of {lean}`z₀` to a map {lean}`v` continuous at {lean}`z₀`, and let finitely
+many marks $`z(k, n)` of a proper (for instance finite dimensional) domain converge to {lean}`z₀`,
+with $`z k_1 n \ne z k_0 n` for every $`n`. Then there are scales $`\varepsilon n > 0` tending to
+$`0` and a subsequence along which
 
-* the marks rescaled at `z k₀ n` by `ε n` converge to points `ζ k` of the closed unit ball, with
-  `ζ k₀ = 0` and `‖ζ k‖ = 1` for some `k`, so at least two distinct points;
-* the maps rescaled in the same way, `w ↦ u n (z k₀ n + ε n • w)`, converge locally uniformly to
-  the constant map at `v z₀`.
+* the marks rescaled at $`z k_0 n` by $`\varepsilon n` converge to points $`\zeta k` of the closed
+  unit ball, with $`\zeta k_0 = 0` and $`\|\zeta k\| = 1` for some $`k`, so at least two distinct
+  points;
+* the maps rescaled in the same way, $`w \mapsto u(n)(z(k_0, n) + \varepsilon(n) \cdot w)`, converge
+  locally uniformly to the constant map at {lean}`v z₀`.
 
 So the limit is a constant ghost component carrying the marks at at least two distinct points. -/
 theorem exists_strictMono_tendstoLocallyUniformly_comp_add_smul [ProperSpace E]
@@ -233,11 +245,12 @@ theorem exists_strictMono_tendstoLocallyUniformly_comp_add_smul [ProperSpace E]
   exact (hu.comp_tendsto hφ.tendsto_atTop).tendstoLocallyUniformly_comp_add_smul hU hv
     ((hz k₀).comp hφ.tendsto_atTop) (hε.comp hφ.tendsto_atTop)
 
-/-- **A mark on a bubble.** Let the maps `u n` rescaled at centres `c n` by nonzero scales `ε n`,
-`w ↦ u n (c n + ε n • w)`, converge locally uniformly on a neighbourhood `U` of `w₀` to a map `v`
-continuous at `w₀`, as near a point of a level of the bubble tree that is not a bubbling point of
-that level. If marks `z n`, read in the rescaled coordinate `(ε n)⁻¹ • (z n - c n)`, converge to
-`w₀`, then their images `u n (z n)` converge to `v w₀`: the mark lies on the level at `w₀`. -/
+/-- *A mark on a bubble.* Let the maps $`u(n)` rescaled at centres $`c(n)` by nonzero scales
+$`\varepsilon n`, $`w \mapsto u(n)(c(n) + \varepsilon(n) \cdot w)`, converge locally uniformly on a
+neighbourhood {lean}`U` of {lean}`w₀` to a map {lean}`v` continuous at {lean}`w₀`, as near a point
+of a level of the bubble tree that is not a bubbling point of that level. If marks $`z(n)`, read in
+the rescaled coordinate $`(\varepsilon n)^{-1} \cdot (z n - c n)`, converge to {lean}`w₀`, then
+their images $`u(n)(z(n))` converge to {lean}`v w₀`: the mark lies on the level at {lean}`w₀`. -/
 theorem tendsto_comp_of_tendsto_inv_smul_sub {u : ι → E → X} {ε : ι → ℝ} {z : ι → E}
     {w₀ : E} (hu : TendstoLocallyUniformlyOn (fun n w ↦ u n (c n + ε n • w)) v l U)
     (hU : U ∈ 𝓝 w₀) (hv : ContinuousAt v w₀) (hε : ∀ᶠ n in l, ε n ≠ 0)
@@ -248,24 +261,27 @@ theorem tendsto_comp_of_tendsto_inv_smul_sub {u : ι → E → X} {ε : ι → �
   filter_upwards [hε] with n hn
   rw [smul_inv_smul₀ hn, add_sub_cancel]
 
-/-- **The marks at a level of the bubble tree.** Let the maps `u n` rescaled at centres `c n` by
-nonzero scales `ε n`, `w ↦ u n (c n + ε n • w)`, converge locally uniformly on an open set `U` of
-a proper (for instance finite dimensional) domain to a map `v` continuous on `U`, as off the finite
-set of bubbling points of a level of the bubble tree, and let finitely many marks `z k n` be
-given. Then along a subsequence every mark, read in the rescaled coordinate
-`(ε n)⁻¹ • (z k n - c n)`, converges to a point `ζ k` of the one-point compactification of the
-domain, the Riemann sphere of the level when the domain is the plane, and
+/-- *The marks at a level of the bubble tree.* Let the maps $`u(n)` rescaled at centres $`c(n)` by
+nonzero scales $`\varepsilon n`, $`w \mapsto u(n)(c(n) + \varepsilon(n) \cdot w)`, converge locally
+uniformly on an open set {lean}`U` of a proper (for instance finite dimensional) domain to a map
+{lean}`v` continuous on {lean}`U`, as off the finite set of bubbling points of a level of the bubble
+tree, and let finitely many marks $`z(k, n)` be given. Then along a subsequence every mark, read in
+the rescaled coordinate $`(\varepsilon n)^{-1} \cdot (z k n - c n)`, converges to a point $`\zeta k`
+of the one-point compactification of the domain, the Riemann sphere of the level when the domain is
+the plane, and
 
-* if `ζ k` is a point `w` of `U`, the images `u n (z k n)` converge to `v w`, so the mark lies on
-  the level at `w`;
-* if `ζ k = ∞`, the rescaled marks escape every bounded set
-  (`TauCeti.tendsto_coe_infty_iff_tendsto_cobounded`), so the mark leaves the level through its
-  point at infinity, towards the level below.
+* if $`\zeta k` is a point $`w` of {lean}`U`, the images $`u(n)(z(k, n))` converge to $`v(w)`, so
+  the mark lies on the level at $`w`;
+* if $`\zeta k = \infty`, the rescaled marks escape every bounded set
+  ({name}`TauCeti.tendsto_coe_infty_iff_tendsto_cobounded`), so the mark leaves the level through
+  its point at infinity, towards the level below.
 
-The theorem gives no information about a limit `ζ k` that is a point outside `U`.
+The theorem gives no information about a limit $`\zeta k` that is a point outside {lean}`U`.
 
-Marks with the same limit in `U` collide on the level, and are separated by a ghost component
-there (`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul`). -/
+Marks with the same limit in {lean}`U` collide on the level, and are separated by a ghost component
+there
+({forward}`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul`).
+-/
 theorem exists_strictMono_tendsto_coe_inv_smul_sub [ProperSpace E] {u : ℕ → E → X}
     {c : ℕ → E} {ε : ℕ → ℝ} {κ : Type*} [Finite κ] (z : κ → ℕ → E)
     (hu : TendstoLocallyUniformlyOn (fun n w ↦ u n (c n + ε n • w)) v atTop U) (hU : IsOpen U)
@@ -285,20 +301,22 @@ theorem exists_strictMono_tendsto_coe_inv_smul_sub [ProperSpace E] {u : ℕ → 
     (hU.mem_nhds hw) (hv.continuousAt (hU.mem_nhds hw)) (Eventually.of_forall fun n ↦ hε _)
     (OnePoint.isOpenEmbedding_coe.isInducing.tendsto_nhds_iff.2 hk)
 
-/-- **The ghost component at marks colliding on a bubble.** Let the maps `u n` rescaled at centres
-`c n` by nonzero scales `ε n`, `w ↦ u n (c n + ε n • w)`, converge locally uniformly on a
-neighbourhood `U` of `w₀` to a map `v` continuous at `w₀`, and let finitely many marks `z k n` of a
-proper (for instance finite dimensional) domain, read in the rescaled coordinate
-`(ε n)⁻¹ • (z k n - c n)`, all converge to `w₀`, with `z k₁ n ≠ z k₀ n` for every `n`. Then there
-are scales `δ n > 0` tending to `0` and a subsequence along which
+/-- *The ghost component at marks colliding on a bubble.* Let the maps $`u(n)` rescaled at centres
+$`c(n)` by nonzero scales $`\varepsilon n`, $`w \mapsto u(n)(c(n) + \varepsilon(n) \cdot w)`,
+converge locally uniformly on a neighbourhood {lean}`U` of {lean}`w₀` to a map {lean}`v` continuous
+at {lean}`w₀`, and let finitely many marks $`z(k, n)` of a proper (for instance finite dimensional)
+domain, read in the rescaled coordinate $`(\varepsilon n)^{-1} \cdot (z k n - c n)`, all converge to
+{lean}`w₀`, with $`z k_1 n \ne z k_0 n` for every $`n`. Then there are scales $`\delta n > 0`
+tending to $`0` and a subsequence along which
 
-* the marks rescaled at `z k₀ n` by the composite scales `ε n * δ n` converge to points `ζ k` of
-  the closed unit ball, with `ζ k₀ = 0` and `‖ζ k‖ = 1` for some `k`, so at least two distinct
-  points;
-* the maps rescaled in the same way, `w ↦ u n (z k₀ n + (ε n * δ n) • w)`, converge locally
-  uniformly to the constant map at `v w₀`.
+* the marks rescaled at $`z k_0 n` by the composite scales $`\varepsilon(n) \cdot \delta(n)`
+  converge to points $`\zeta k` of the closed unit ball, with $`\zeta k_0 = 0` and
+  $`\|\zeta k\| = 1` for some $`k`, so at least two distinct points;
+* the maps rescaled in the same way,
+  $`w \mapsto u(n)(z(k_0, n) + (\varepsilon(n) \cdot \delta(n)) \cdot w)`, converge locally
+  uniformly to the constant map at {lean}`v w₀`.
 
-So the marks are separated on a constant ghost component attached to the level at `w₀`, whose
+So the marks are separated on a constant ghost component attached to the level at {lean}`w₀`, whose
 coordinate is that of the level rescaled again at the marks. -/
 theorem exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul [ProperSpace E]
     {u : ℕ → E → X} {c : ℕ → E} {ε : ℕ → ℝ} {w₀ : E} {κ : Type*} [Finite κ] {z : κ → ℕ → E}
@@ -336,11 +354,13 @@ section Neck
 
 variable {X : Type*} [PseudoMetricSpace X] {v : ι → E → X} {s : ι → E} {ε : ι → ℝ} {p : X}
 
-/-- **A neck maps close to its node, on every annulus well inside it.** Suppose that the maps `v n`
-send the necks `K εₙ ≤ ‖w - sₙ‖ ≤ r` around centres `sₙ` close to a point `p`: for every `η > 0`
-there are `K` and `r > 0` with `dist (v n w) p < η` on that neck, eventually. Let annuli
-`aₙ ≤ ‖w - sₙ‖ ≤ bₙ` have inner radii much larger than the scales, `aₙ / εₙ → ∞`, and outer radii
-`bₙ → 0`. Then `v n` converges to `p` uniformly on these annuli. -/
+/-- *A neck maps close to its node, on every annulus well inside it.* Suppose that the maps $`v(n)`
+send the necks $`K \varepsilon_n \le \|w - s_n\| \le r` around centres $`s_n` close to a point
+{lean}`p`: for every $`\eta > 0` there are $`K` and $`r > 0` with
+$`\operatorname{dist}(v(n, w), p) < \eta` on that neck, eventually. Let annuli
+$`a_n \le \|w - s_n\| \le b_n` have inner radii much larger than the scales,
+$`a_n / \varepsilon_n \to \infty`, and outer radii $`b_n \to 0`. Then $`v(n)` converges to {lean}`p`
+uniformly on these annuli. -/
 theorem eventually_forall_dist_lt_of_neck
     (hneck : ∀ η > 0, ∃ K r, 0 < r ∧ ∀ᶠ n in l, ∀ w, K * ε n ≤ ‖w - s n‖ → ‖w - s n‖ ≤ r →
       dist (v n w) p < η)
@@ -354,10 +374,11 @@ theorem eventually_forall_dist_lt_of_neck
 
 variable [NormedSpace ℝ E]
 
-/-- **A mark in a neck converges to its node.** Under the neck hypothesis of
-`TauCeti.eventually_forall_dist_lt_of_neck`, let marks `zₙ` leave the level of scale `εₙ` around
-`sₙ` through its point at infinity, `εₙ⁻¹ • (zₙ - sₙ) → ∞`, while `zₙ - sₙ → 0`, so that they
-stay in the neck. Then their images `v n zₙ` converge to `p`. -/
+/-- *A mark in a neck converges to its node.* Under the neck hypothesis of
+{name}`TauCeti.eventually_forall_dist_lt_of_neck`, let marks $`z_n` leave the level of scale
+$`\varepsilon_n` around $`s_n` through its point at infinity,
+$`\varepsilon_n^{-1} \cdot (z_n - s_n) \to \infty`, while $`z_n - s_n \to 0`, so that they stay in
+the neck. Then their images $`v n z_n` converge to {lean}`p`. -/
 theorem tendsto_comp_of_neck
     (hneck : ∀ η > 0, ∃ K r, 0 < r ∧ ∀ᶠ n in l, ∀ w, K * ε n ≤ ‖w - s n‖ → ‖w - s n‖ ≤ r →
       dist (v n w) p < η)
@@ -373,12 +394,13 @@ theorem tendsto_comp_of_neck
   filter_upwards [eventually_forall_dist_lt_of_neck hneck hε ha (by simpa using hz₀.norm) hη]
     with n hn using hn (z n) le_rfl le_rfl
 
-/-- **The ghost component in a neck.** Under the neck hypothesis of
-`TauCeti.eventually_forall_dist_lt_of_neck`, let `τₙ` be intermediate scales, much larger than
-`εₙ`, `τₙ / εₙ → ∞`, and tending to `0`. Then the maps rescaled at the centres by these scales,
-`w ↦ v n (sₙ + τₙ • w)`, converge to the constant map at `p`, locally uniformly off `0`. So the
-neck, read at any intermediate scale, is a constant component with its nodes at `0`, towards the
-level of scale `εₙ`, and at infinity, towards the level below. -/
+/-- *The ghost component in a neck.* Under the neck hypothesis of
+{name}`TauCeti.eventually_forall_dist_lt_of_neck`, let $`\tau_n` be intermediate scales, much larger
+than $`\varepsilon_n`, $`\tau_n / \varepsilon_n \to \infty`, and tending to $`0`. Then the maps
+rescaled at the centres by these scales, $`w \mapsto v n (s_n + \tau_n \cdot w)`, converge to the
+constant map at {lean}`p`, locally uniformly off $`0`. So the neck, read at any intermediate scale,
+is a constant component with its nodes at $`0`, towards the level of scale $`\varepsilon_n`, and at
+infinity, towards the level below. -/
 theorem tendstoLocallyUniformlyOn_comp_add_smul_of_neck
     (hneck : ∀ η > 0, ∃ K r, 0 < r ∧ ∀ᶠ n in l, ∀ w, K * ε n ≤ ‖w - s n‖ → ‖w - s n‖ ≤ r →
       dist (v n w) p < η)
@@ -404,22 +426,24 @@ theorem tendstoLocallyUniformlyOn_comp_add_smul_of_neck
   rw [dist_comm]
   refine hn _ ?_ ?_ <;> rw [hnorm] <;> nlinarith [hw.1, hw.2]
 
-/-- **The marks in a neck lie on a ghost component.** Under the neck hypothesis of
-`TauCeti.eventually_forall_dist_lt_of_neck`, along a sequence, let finitely many marks `z k n` of a
-proper (for instance finite dimensional) domain lie in the neck: `εₙ⁻¹ • (z k n - sₙ) → ∞` and
-`z k n - sₙ → 0` for every `k`. Then there are a subsequence and scales `τₙ > 0` along it, tending
-to `0` with `τₙ / εₙ → ∞`, such that
+/-- *The marks in a neck lie on a ghost component.* Under the neck hypothesis of
+{name}`TauCeti.eventually_forall_dist_lt_of_neck`, along a sequence, let finitely many marks
+$`z(k, n)` of a proper (for instance finite dimensional) domain lie in the neck:
+$`\varepsilon_n^{-1} \cdot (z k n - s_n) \to \infty` and $`z k n - s_n \to 0` for every $`k`. Then
+there are a subsequence and scales $`\tau_n > 0` along it, tending to $`0` with
+$`\tau_n / \varepsilon_n \to \infty`, such that
 
-* the marks rescaled at the centres by these scales, `τₙ⁻¹ • (z k n - sₙ)`, converge to points
-  `ζ k` of the closed unit ball, with `‖ζ k‖ = 1` for some `k`;
-* the maps rescaled in the same way, `w ↦ v n (sₙ + τₙ • w)`, converge to the constant map at `p`,
-  locally uniformly off `0` (`TauCeti.tendstoLocallyUniformlyOn_comp_add_smul_of_neck`).
+* the marks rescaled at the centres by these scales, $`\tau_n^{-1} \cdot (z k n - s_n)`, converge to
+  points $`\zeta k` of the closed unit ball, with $`\|\zeta k\| = 1` for some $`k`;
+* the maps rescaled in the same way, $`w \mapsto v n (s_n + \tau_n \cdot w)`, converge to the
+  constant map at {lean}`p`, locally uniformly off $`0`
+  ({name}`TauCeti.tendstoLocallyUniformlyOn_comp_add_smul_of_neck`).
 
-So the marks sit on a constant ghost component in the neck, with nodes at `0` and at infinity and
-at least one mark away from both. A mark with `ζ k ≠ 0` lies on it at `ζ k`, with images
-converging to `p`; marks with `ζ k = 0` lie deeper in the neck, where the construction repeats;
-marks colliding at a point `ζ k ≠ 0` are separated by a ghost component there
-(`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul`). -/
+So the marks sit on a constant ghost component in the neck, with nodes at $`0` and at infinity and
+at least one mark away from both. A mark with $`\zeta k \ne 0` lies on it at $`\zeta k`, with images
+converging to {lean}`p`; marks with $`\zeta k = 0` lie deeper in the neck, where the construction
+repeats; marks colliding at a point $`\zeta k \ne 0` are separated by a ghost component there
+({name}`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_mul_smul`). -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_comp_add_smul_of_neck [ProperSpace E]
     {v : ℕ → E → X} {s : ℕ → E} {ε : ℕ → ℝ}
     (hneck : ∀ η > 0, ∃ K r, 0 < r ∧ ∀ᶠ n in atTop, ∀ w, K * ε n ≤ ‖w - s n‖ → ‖w - s n‖ ≤ r →

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 public import TauCeti.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive matrices in compact matrix groups
@@ -23,14 +26,14 @@ Both real and complex matrices, and the empty index type, are included.
 
 ## Main results
 
-* `Matrix.PosSemidef.le_one_of_bddAbove_range_re_trace_pow`: bounded traces of natural powers
-  force a positive semidefinite matrix to be at most the identity.
-* `Matrix.PosSemidef.eq_one_of_mem_isCompact_subgroup`: the identity is the only positive
+* {forward}`Matrix.PosSemidef.le_one_of_bddAbove_range_re_trace_pow`: bounded traces of natural
+  powers force a positive semidefinite matrix to be at most the identity.
+* {forward}`Matrix.PosSemidef.eq_one_of_mem_isCompact_subgroup`: the identity is the only positive
   semidefinite element of a compact subgroup of the general linear group.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Section 2.5
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Section 2.5
   (polar decomposition and compact matrix groups).
 -/
 
@@ -64,7 +67,7 @@ theorem PosSemidef.le_one_of_bddAbove_range_re_trace_pow {A : Matrix n n 𝕜}
   obtain ⟨i, rfl⟩ := hx
   exact heigen i
 
-/-- The identity is the only positive semidefinite element of a compact subgroup of `GL n 𝕜`.
+/-- The identity is the only positive semidefinite element of a compact subgroup of {lean}`GL n 𝕜`.
 In particular, this applies to a positive polar factor once it belongs to the subgroup. -/
 theorem PosSemidef.eq_one_of_mem_isCompact_subgroup {A : GL n 𝕜}
     (hA : (A : Matrix n n 𝕜).PosSemidef) {K : Subgroup (GL n 𝕜)}

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.YuWangSamworth.Basic
 public import TauCeti.Analysis.InnerProductSpace.Spectral.Eigenframe
 
+set_option doc.verso true
+
 /-!
 # Population-gap residuals for arbitrary ordered eigenframes
 
@@ -18,14 +20,14 @@ operator perturbation. Frames may use any finite index type; the pointwise
 residual identity needs no finiteness assumption on the indices.
 No gap in the perturbed spectrum is required.
 
-Adapted from `YuWangSamworth2015/YuWangSamworth2015/Core/Residual.lean` in
+Adapted from the file YuWangSamworth2015/YuWangSamworth2015/Core/Residual.lean in
 [AIQ-Kitware DKPS](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
 (Kitware 2026; Apache-2.0; Jon Crall and GPT 5.6 High).
 
 ## References
 
 * Y. Yu, T. Wang and R. J. Samworth, *A useful variant of the Davis–Kahan
-  theorem for statisticians*, Biometrika **102** (2015), 315–323.
+  theorem for statisticians*, Biometrika *102* (2015), 315–323.
 -/
 
 public section
@@ -38,9 +40,9 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {n : ℕ} {ι : Type*} {T S : E →ₗ[𝕜] E}
 
-/-- **The frame residual as a perturbation column.**
-`λ_{e i}(T) wᵢ − T wᵢ = (S − T) wᵢ − (λ_{e i}(S) − λ_{e i}(T)) wᵢ`, using only the
-eigenvalue equation of the frame. -/
+/-- *The frame residual as a perturbation column.*
+$`\lambda_{e(i)}(T)\, w_i - T w_i = (S - T) w_i - (\lambda_{e(i)}(S) - \lambda_{e(i)}(T))\, w_i`,
+using only the eigenvalue equation of the frame. -/
 theorem frameResidual_eq (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) {e : ι ↪ Fin n} {w : ι → E}
     (hw : IsOrderedEigenframe hS hn e w) (i : ι) :
@@ -51,10 +53,10 @@ theorem frameResidual_eq (hT : T.IsSymmetric) (hS : S.IsSymmetric)
   push_cast
   module
 
-/-- **Frame residual, Frobenius branch.**  `∑ᵢ ‖Rᵢ‖² ≤ 4 ‖S − T‖²_F` for an
-arbitrary ordered eigenframe `w` of `S`: the perturbation columns are bounded by
+/-- *Frame residual, Frobenius branch.*  $`\sum_i \|R_i\|^2 \le 4 \|S - T\|_F^2` for an
+arbitrary ordered eigenframe {lean}`w` of {lean}`S`: the perturbation columns are bounded by
 orthonormal compression and the eigenvalue displacement by Hoffman--Wielandt,
-each by `‖S − T‖²_F`. -/
+each by $`\|S - T\|_F^2`. -/
 theorem sum_sq_norm_frameResidual_le [Fintype ι] (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) {e : ι ↪ Fin n} {w : ι → E}
     (hw : IsOrderedEigenframe hS hn e w) :
@@ -108,9 +110,9 @@ theorem sum_sq_norm_frameResidual_le [Fintype ι] (hT : T.IsSymmetric) (hS : S.I
         rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
     _ ≤ 4 * frob := by linarith
 
-/-- **Frame residual, operator-norm branch.**  `∑ᵢ ‖Rᵢ‖² ≤ 4 |ι| ε²` when `S − T`
-is `ε`-operator-close: each column splits as `‖(S − T) wᵢ‖ ≤ ε` and, by Weyl at
-the *index* `e i`, `|λ_{e i}(S) − λ_{e i}(T)| ≤ ε`. -/
+/-- *Frame residual, operator-norm branch.* $`\sum_i \|R_i\|^2 \le 4 |\iota| \varepsilon^2` when
+$`S - T` is {lean}`ε`-operator-close: each column splits as $`\|(S - T) w_i\| \le \varepsilon` and,
+by Weyl at the _index_ $`e(i)`, $`|\lambda_{e(i)}(S) - \lambda_{e(i)}(T)| \le \varepsilon`. -/
 theorem sum_sq_norm_frameResidual_le_of_opNorm [Fintype ι] (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) {e : ι ↪ Fin n} {w : ι → E}
     (hw : IsOrderedEigenframe hS hn e w) {ε : ℝ}

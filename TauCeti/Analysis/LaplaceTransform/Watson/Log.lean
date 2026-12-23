@@ -12,47 +12,53 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
 import TauCeti.MeasureTheory.Integral.Asymptotics
 import TauCeti.MeasureTheory.Integral.Exp.Damped
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic variant of Watson's lemma
 
-Under the hypotheses of Watson's lemma `Asymptotics.hasAsymptoticExpansion_laplace`, except that
-`Re α_s > 0` is needed only for `s < N`, the Laplace integral with a logarithmic factor satisfies,
-for every `N`,
+Under the hypotheses of Watson's lemma
+{name (scope := "TauCeti.Analysis.LaplaceTransform.Watson.Basic")}`Asymptotics.hasAsymptoticExpansion_laplace`,
+except that $`\operatorname{Re} \alpha_s > 0` is needed only for $`s < N`, the Laplace integral with
+a logarithmic factor satisfies, for every $`N`,
 
-`∫₀^∞ e^{-xt} q(t) log t dt - ∑_{s<N} (Γ′(α_s) - Γ(α_s) log x) c_s x^{-α_s} = O(x^{-Re α_N} log x)`
+$`\int_0^\infty e^{-xt} q(t) \log t \, dt - \sum_{s<N} (\Gamma'(\alpha_s) - \Gamma(\alpha_s) \log x) c_s x^{-\alpha_s} = O(x^{-\operatorname{Re} \alpha_N} \log x)`
 
-as `x → +∞` (`Asymptotics.isBigO_integral_cexp_neg_mul_mul_log_sub_sum`). When `Re α_s` is
-strictly increasing, this family of remainder bounds is a generalized asymptotic expansion in the
-sense of DLMF 2.3.9 with respect to the scale `x^{-Re α_s} log x`. The terms are the logarithmic
-Gamma moments `∫₀^∞ t^{s-1} log t e^{-xt} dt = (Γ′(s) - Γ(s) log x) x^{-s}`
-(`Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi`, in
-`TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate`).
-The remainder is bounded by `TauCeti.isBigO_integral_exp_neg_mul_smul_log_smul`: if
-`G(t) = O(t^{a-1})` as `t → 0+`, then `∫₀^∞ e^{-xt} log t G(t) dt = O(x^{-a} log x)`.
+as $`x \to +\infty` ({forward}`Asymptotics.isBigO_integral_cexp_neg_mul_mul_log_sub_sum`). When
+$`\operatorname{Re} \alpha_s` is strictly increasing, this family of remainder bounds is a
+generalized asymptotic expansion in the sense of DLMF 2.3.9 with respect to the scale
+$`x^{-\operatorname{Re} \alpha_s} \log x`. The terms are the logarithmic Gamma moments
+$`\int_0^\infty t^{s-1} \log t \, e^{-xt} \, dt = (\Gamma'(s) - \Gamma(s) \log x) x^{-s}`
+({name}`Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi`, in
+{module}`TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate`). The remainder is bounded by
+{forward}`TauCeti.isBigO_integral_exp_neg_mul_smul_log_smul`: if $`G(t) = O(t^{a-1})` as
+$`t \to 0+`, then $`\int_0^\infty e^{-xt} \log t \, G(t) \, dt = O(x^{-a} \log x)`.
 
-The statements and the term computation follow
-`DLMFMathlib/Analysis/Asymptotics/WatsonLog.lean` of the project
-[lean-DLMF](https://github.com/bjbraams/lean-DLMF) (`integral_exp_neg_mul_rpow_sub_one_mul_log`,
-`isBigO_integral_exp_mul_log_sub_sum`). That file has real exponents, assumes the logarithmically
-weighted integrability and strictly increasing exponents, and absorbs the logarithm into one more
-term of the expansion. Here the exponents are complex, the hypotheses are those of Watson's lemma
-with `Re α_s > 0` required only for `s < N`, and the remainder is bounded directly.
+The statements and the term computation follow the file WatsonLog.lean in
+DLMFMathlib/Analysis/Asymptotics of the project [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+(the source's lemma computing the logarithmic Gamma moment, the source's logarithmic remainder
+theorem). That file has real exponents, assumes the logarithmically weighted integrability and
+strictly increasing exponents, and absorbs the logarithm into one more term of the expansion. Here
+the exponents are complex, the hypotheses are those of Watson's lemma with
+$`\operatorname{Re} \alpha_s > 0` required only for $`s < N`, and the remainder is bounded directly.
 
 ## Main results
 
-* `TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_log_smul_le`: the part near `0` of a
+* {forward}`TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_log_smul_le`: the part near $`0` of a
   logarithmically weighted Laplace integral.
-* `TauCeti.norm_integral_exp_neg_mul_smul_log_smul_le`: an explicit bound, split at `δ`.
-* `TauCeti.isBigO_integral_exp_neg_mul_smul_log_smul`: the logarithmic remainder bound.
-* `TauCeti.integrableOn_exp_neg_mul_smul_log_smul`: integrability of the logarithmically weighted
-  integrand.
-* `Asymptotics.isBigO_integral_cexp_neg_mul_mul_log_sub_sum`: Watson's lemma with a logarithmic
-  factor (DLMF 2.3.9).
+* {forward}`TauCeti.norm_integral_exp_neg_mul_smul_log_smul_le`: an explicit bound, split at
+  $`\delta`.
+* {forward}`TauCeti.isBigO_integral_exp_neg_mul_smul_log_smul`: the logarithmic remainder bound.
+* {forward}`TauCeti.integrableOn_exp_neg_mul_smul_log_smul`: integrability of the logarithmically
+  weighted integrand.
+* {forward}`Asymptotics.isBigO_integral_cexp_neg_mul_mul_log_sub_sum`: Watson's lemma with a
+  logarithmic factor (DLMF 2.3.9).
 
 ## References
 
-* DLMF §2.3(ii), <https://dlmf.nist.gov/2.3.ii>, equation 2.3.9.
+* DLMF §2.3(ii), {url}`https://dlmf.nist.gov/2.3.ii`, equation 2.3.9.
 -/
 
 public section
@@ -66,10 +72,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The part near `0` of a logarithmically weighted Laplace integral: if `‖G t‖ ≤ K t^{a-1}` on
-`(0, δ]` with `a > 0` and `K ≥ 0`, then for `x > 0`,
-`‖∫₀^δ e^{-xt} log t G(t) dt‖ ≤ K x^{-a} (M + Γ(a) |log x|)` with
-`M = ∫₀^∞ e^{-u} u^{a-1} |log u| du`. -/
+/-- The part near $`0` of a logarithmically weighted Laplace integral: if $`\|G t\| \le K t^{a-1}`
+on $`(0, \delta]` with $`a > 0` and $`K \ge 0`, then for $`x > 0`,
+$`\left\|\int_0^\delta e^{-xt} \log t \, G(t) \, dt\right\| \le K x^{-a} (M + \Gamma(a) |\log x|)`
+with $`M = \int_0^\infty e^{-u} u^{a-1} |\log u| \, du`. -/
 theorem norm_setIntegral_Ioc_exp_neg_mul_smul_log_smul_le {G : ℝ → E} {a x δ K : ℝ} (ha : 0 < a)
     (hx : 0 < x) (hK : 0 ≤ K) (hG : ∀ t ∈ Ioc 0 δ, ‖G t‖ ≤ K * t ^ (a - 1)) :
     ‖∫ t in Ioc 0 δ, Real.exp (-x * t) • (Real.log t • G t)‖ ≤
@@ -95,11 +101,12 @@ theorem norm_setIntegral_Ioc_exp_neg_mul_smul_log_smul_le {G : ℝ → E} {a x �
         rw [integral_const_mul]
         exact mul_le_mul_of_nonneg_left (integral_exp_neg_mul_rpow_mul_abs_log_le ha hx) hK
 
-/-- A bound for a logarithmically weighted Laplace integral, split at `δ ≥ 0`: if `a > 0`,
-`‖G t‖ ≤ K t^{a-1}` on `(0, δ]` with `K ≥ 0`, `t ↦ e^{-σt} log t G(t)` is integrable on `(0, ∞)`
-and `0 < x`, `σ ≤ x`, then `‖∫₀^∞ e^{-xt} log t G(t) dt‖` is at most
-`K x^{-a} (M + Γ(a) |log x|) + e^{-(x-σ)δ} ∫_δ^∞ ‖e^{-σt} log t G(t)‖ dt` with
-`M = ∫₀^∞ e^{-u} u^{a-1} |log u| du`. -/
+/-- A bound for a logarithmically weighted Laplace integral, split at $`\delta \ge 0`: if $`a > 0`,
+$`\|G t\| \le K t^{a-1}` on $`(0, \delta]` with $`K \ge 0`,
+$`t \mapsto e^{-\sigma t} \log t \, G(t)` is integrable on $`(0, \infty)` and $`0 < x`,
+$`\sigma \le x`, then $`\left\|\int_0^\infty e^{-xt} \log t \, G(t) \, dt\right\|` is at most
+$`K x^{-a} (M + \Gamma(a) |\log x|) + e^{-(x-\sigma)\delta} \int_\delta^\infty \|e^{-\sigma t} \log t \, G(t)\| \, dt`
+with $`M = \int_0^\infty e^{-u} u^{a-1} |\log u| \, du`. -/
 theorem norm_integral_exp_neg_mul_smul_log_smul_le {G : ℝ → E} {a σ x δ K : ℝ} (ha : 0 < a)
     (hδ : 0 ≤ δ) (hK : 0 ≤ K) (hG : ∀ t ∈ Ioc 0 δ, ‖G t‖ ≤ K * t ^ (a - 1))
     (hint : IntegrableOn (fun t => Real.exp (-σ * t) • (Real.log t • G t)) (Ioi 0))
@@ -117,9 +124,10 @@ theorem norm_integral_exp_neg_mul_smul_log_smul_le {G : ℝ → E} {a σ x δ K 
     (norm_setIntegral_Ioc_exp_neg_mul_smul_log_smul_le ha hx hK hG)
     (norm_setIntegral_Ioi_exp_neg_mul_smul_le (hint.mono_set (Ioi_subset_Ioi hδ)) hxσ))
 
-/-- **The logarithmic remainder bound.** If `G(t) = O(t^{a-1})` as `t → 0+`, then
-`∫₀^∞ e^{-xt} log t G(t) dt = O(x^{-a} log x)` as `x → +∞`. If `t ↦ e^{-xt} log t G(t)` is
-integrable on `(0, ∞)` for no `x`, every integral is `0` and the bound holds trivially. -/
+/-- *The logarithmic remainder bound.* If $`G(t) = O(t^{a-1})` as $`t \to 0+`, then
+$`\int_0^\infty e^{-xt} \log t \, G(t) \, dt = O(x^{-a} \log x)` as $`x \to +\infty`. If
+$`t \mapsto e^{-xt} \log t G(t)` is integrable on $`(0, \infty)` for no $`x`, every integral is $`0`
+and the bound holds trivially. -/
 theorem isBigO_integral_exp_neg_mul_smul_log_smul {G : ℝ → E} {a : ℝ}
     (hG : G =O[𝓝[>] 0] fun t => t ^ (a - 1)) :
     (fun x : ℝ => ∫ t in Ioi (0 : ℝ), Real.exp (-x * t) • (Real.log t • G t)) =O[atTop]
@@ -173,8 +181,9 @@ theorem isBigO_integral_exp_neg_mul_smul_log_smul {G : ℝ → E} {a : ℝ}
         exact hxe.trans (le_mul_of_one_le_right hxa hl)
     _ = _ := by ring
 
-/-- If `q(t) = O(t^{a-1})` as `t → 0+` with `a > 0` and `t ↦ e^{-σt} q(t)` is integrable on
-`(0, ∞)`, then so is `t ↦ e^{-xt} log t q(t)` for every `x > σ`. -/
+/-- If $`q(t) = O(t^{a-1})` as $`t \to 0+` with $`a > 0` and $`t \mapsto e^{-\sigma t} q(t)` is
+integrable on $`(0, \infty)`, then so is $`t \mapsto e^{-xt} \log t q(t)` for every $`x > \sigma`.
+-/
 theorem integrableOn_exp_neg_mul_smul_log_smul {q : ℝ → E} {a σ x : ℝ} (ha : 0 < a)
     (hq : q =O[𝓝[>] 0] fun t => t ^ (a - 1))
     (hint : IntegrableOn (fun t => Real.exp (-σ * t) • q t) (Ioi 0)) (hx : σ < x) :
@@ -216,16 +225,18 @@ namespace Asymptotics
 
 open Complex
 
-/-- **Watson's lemma with a logarithmic factor** (DLMF 2.3.9, for a general sequence of
-exponents). Let `α : ℕ → ℂ`, let `t ↦ e^{-σt} q(t)` be integrable on `(0, ∞)`, and let
-`q(t) - ∑_{s<M} c_s t^{α_s - 1} = O(t^{Re α_M - 1})` as `t → 0+` for every `M`, as in Watson's
-lemma `Asymptotics.hasAsymptoticExpansion_laplace`. If `Re α_s > 0` for `s < N`, then, as
-`x → +∞`,
+/-- *Watson's lemma with a logarithmic factor* (DLMF 2.3.9, for a general sequence of exponents).
+Let $`\alpha : \mathbb{N} \to \mathbb{C}`, let $`t \mapsto e^{-\sigma t} q(t)` be integrable on
+$`(0, \infty)`, and let
+$`q(t) - \sum_{s<M} c_s t^{\alpha_s - 1} = O(t^{\operatorname{Re} \alpha_M - 1})` as $`t \to 0+` for
+every $`M`, as in Watson's lemma
+{name (scope := "TauCeti.Analysis.LaplaceTransform.Watson.Basic")}`Asymptotics.hasAsymptoticExpansion_laplace`.
+If $`\operatorname{Re} \alpha_s > 0` for $`s < N`, then, as $`x \to +\infty`,
 
-`∫₀^∞ e^{-xt} q(t) log t dt - ∑_{s<N} (Γ′(α_s) - Γ(α_s) log x) c_s x^{-α_s} = O(x^{-Re α_N} log x)`.
+$`\int_0^\infty e^{-xt} q(t) \log t \, dt - \sum_{s<N} (\Gamma'(\alpha_s) - \Gamma(\alpha_s) \log x) c_s x^{-\alpha_s} = O(x^{-\operatorname{Re} \alpha_N} \log x)`.
 
-When `Re α_s` is strictly increasing this is DLMF's generalized asymptotic expansion with respect
-to the scale `x^{-Re α_s} log x`. -/
+When $`\operatorname{Re} \alpha_s` is strictly increasing this is DLMF's generalized asymptotic
+expansion with respect to the scale $`x^{-\operatorname{Re} \alpha_s} \log x`. -/
 theorem isBigO_integral_cexp_neg_mul_mul_log_sub_sum {q : ℝ → ℂ} {α c : ℕ → ℂ} {σ : ℝ}
     {N : ℕ} (hα : ∀ s < N, 0 < (α s).re)
     (hint : IntegrableOn (fun t => Real.exp (-σ * t) • q t) (Ioi 0))

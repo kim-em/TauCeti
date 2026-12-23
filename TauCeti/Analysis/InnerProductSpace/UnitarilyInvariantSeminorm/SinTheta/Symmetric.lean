@@ -10,12 +10,15 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.AngleOperator
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.KyFan
 import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Projection
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.SinTheta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric two-orientation Davis--Kahan bound
 
 Two interval/exterior spectral gaps, one for each of the two opposite directed sine
-blocks, control the *whole* projector difference with constant one in every
+blocks, control the _whole_ projector difference with constant one in every
 unitarily invariant seminorm. A single interval/exterior gap only controls the
 one-sided sine block in general.
 
@@ -26,9 +29,9 @@ contraction for two orthogonal projections gives the final bound.
 
 ## Main results
 
-* `UnitarilyInvariantSeminorm.mul_map_sub_starProjection_le_map_sub`:
+* {forward (full := TauCeti.UnitarilyInvariantSeminorm.mul_map_sub_starProjection_le_map_sub)}`UnitarilyInvariantSeminorm.mul_map_sub_starProjection_le_map_sub`:
   the constant-one bound for the full difference of the selected orthogonal projections.
-* `UnitarilyInvariantSeminorm.mul_map_sinAngleOperator_le_map_sub`:
+* {forward (full := TauCeti.UnitarilyInvariantSeminorm.mul_map_sinAngleOperator_le_map_sub)}`UnitarilyInvariantSeminorm.mul_map_sinAngleOperator_le_map_sub`:
   the equivalent bound for their symmetric sine-angle operator.
 
 Both results assume invariance of the selected subspaces and interval/exterior
@@ -38,15 +41,15 @@ nonpositive gap parameters.
 
 ## Source
 
-Adapted from the AIQ-Kitware DKPS formalization, Apache-2.0:
-`ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean`,
-`sinAngleOperator_perturbation_le`.
+Adapted from the AIQ-Kitware DKPS formalization, Apache-2.0: the file Perturbation.lean in the
+directory ForTauCeti/Analysis/InnerProductSpace/SinTheta of that project, the source's sine-angle
+operator perturbation lemma.
 
 ## References
 
-* C. Davis and W. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1--46, Proposition 6.1.
-* R. Bhatia, *Matrix Analysis*, Springer (1997), Section VII.2.
+* C. Davis and W. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1--46, Proposition 6.1.
+* R. Bhatia, _Matrix Analysis_, Springer (1997), Section VII.2.
 -/
 
 public section
@@ -137,12 +140,12 @@ private theorem kyFanSum_cross_block_le
 
 namespace UnitarilyInvariantSeminorm
 
-/-- **Symmetric, constant-one Davis--Kahan theorem.** If the selected
-subspaces of symmetric operators `A` and `B` are invariant, and both opposite
-interval/exterior gap conditions hold with width `delta`, the entire
+/-- *Symmetric, constant-one Davis--Kahan theorem.* If the selected
+subspaces of symmetric operators {lean}`A` and {lean}`B` are invariant, and both opposite
+interval/exterior gap conditions hold with width {lean}`delta`, the entire
 projection difference is bounded in every unitarily invariant seminorm:
 
-`delta * N(P_U - P_V) ≤ N(B - A)`.
+$`\delta \cdot N(P_U - P_V) \le N(B - A)`.
 
 Unlike the directed sine theorem, both spectral orientations are required. -/
 theorem mul_map_sub_starProjection_le_map_sub
@@ -203,7 +206,7 @@ theorem mul_map_sub_starProjection_le_map_sub
       ((B - A : E →L[K] E) : E →ₗ[K] E))
 
 /-- The same constant-one theorem expressed in the canonical symmetric sine
-angle operator `|P_U-P_V|`. -/
+angle operator $`|P_U-P_V|`. -/
 theorem mul_map_sinAngleOperator_le_map_sub
     [CompleteSpace E] (N : UnitarilyInvariantSeminorm K E E)
     {A B : E →L[K] E}

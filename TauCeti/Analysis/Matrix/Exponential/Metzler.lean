@@ -14,62 +14,66 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of the exponential of a Metzler matrix
 
-For a real square matrix `B`, the exponential `exp (t • B)` has nonnegative entries for every
-time `t ≥ 0` if and only if `B` is Metzler, that is, its off-diagonal entries are nonnegative
-(`Matrix.exp_smul_nonneg_iff_isMetzler`). Consequently `exp (t • Q)` is a row-stochastic matrix
-for every `t ≥ 0` if and only if `Q` is a Q-matrix (`Matrix.exp_smul_mem_rowStochastic_iff`):
-the Q-matrices are exactly the matrices whose exponentials are the transition matrices
-`P(t) = exp (t • Q)` of a continuous-time Markov chain on finitely many states.
+For a real square matrix $`B`, the exponential $`\exp (t \cdot B)` has nonnegative entries for every
+time $`t \ge 0` if and only if $`B` is Metzler, that is, its off-diagonal entries are nonnegative
+({forward}`Matrix.exp_smul_nonneg_iff_isMetzler`). Consequently $`\exp (t \cdot Q)` is a
+row-stochastic matrix for every $`t \ge 0` if and only if $`Q` is a Q-matrix
+({forward}`Matrix.exp_smul_mem_rowStochastic_iff`): the Q-matrices are exactly the matrices whose
+exponentials are the transition matrices $`P(t) = \exp (t \cdot Q)` of a continuous-time Markov
+chain on finitely many states.
 
-If `B` is Metzler, then `B + c • 1` is entrywise nonnegative for a large enough `c`, every term of
-its exponential series is nonnegative, and `exp B = exp (B + c • 1) * exp (-c • 1)` with
-`exp (-c • 1) = e^(-c) • 1`. Conversely, an off-diagonal entry of `exp (t • B)` vanishes at `t = 0`
-and has derivative `B i j` there, so it cannot stay nonnegative for small `t > 0` unless
-`0 ≤ B i j`. The row sums are handled the same way: a matrix `M` with `M *ᵥ v = 0` has
-`exp M *ᵥ v = v`, and conversely the derivative at `0` of the constant row sums of `exp (t • Q)` is
-the row sum of `Q`.
+If $`B` is Metzler, then $`B + c \cdot 1` is entrywise nonnegative for a large enough $`c`, every
+term of its exponential series is nonnegative, and
+$`\exp B = \exp (B + c \cdot 1) \cdot \exp (-c \cdot 1)` with $`\exp (-c \cdot 1) = e^{-c} \cdot 1`.
+Conversely, an off-diagonal entry of $`\exp (t \cdot B)` vanishes at $`t = 0` and has derivative
+$`B_{ij}` there, so it cannot stay nonnegative for small $`t > 0` unless $`0 \le B i j`. The row
+sums are handled the same way: a matrix $`M` with $`M v = 0` has $`\exp(M) v = v`, and conversely
+the derivative at $`0` of the constant row sums of $`\exp (t \cdot Q)` is the row sum of $`Q`.
 
 The same shift decides which entries are strictly positive. The exponential series of the
-nonnegative matrix `A = B + c • 1` is a sum of nonnegative terms, so its entry `(i, j)` is
-positive exactly when the entry `(i, j)` of some power `A ^ k` is, that is when `j` is reached from
-`i` through positive entries of `A`. Its off-diagonal entries are those of `B`, so for `t > 0` the
-entry `(i, j)` of `exp (t • B)` is positive exactly when `i` leads to `j` for `B`
-(`Matrix.IsMetzler.exp_smul_apply_pos_iff`). In particular the transition matrix `exp (t • Q)` of an
-irreducible Q-matrix has strictly positive entries at every time `t > 0`: unlike a discrete-time
-chain, a continuous-time chain has no periodicity.
+nonnegative matrix $`A = B + c \cdot 1` is a sum of nonnegative terms, so its entry $`(i, j)` is
+positive exactly when the entry $`(i, j)` of some power $`A^k` is, that is when $`j` is reached from
+$`i` through positive entries of $`A`. Its off-diagonal entries are those of $`B`, so for $`t > 0`
+the entry $`(i, j)` of $`\exp (t \cdot B)` is positive exactly when $`i` leads to $`j` for $`B`
+({forward}`Matrix.IsMetzler.exp_smul_apply_pos_iff`). In particular the transition matrix
+$`\exp (t \cdot Q)` of an irreducible Q-matrix has strictly positive entries at every time $`t > 0`:
+unlike a discrete-time chain, a continuous-time chain has no periodicity.
 
 ## Main results
 
-* `Matrix.exp_apply_nonneg_of_nonneg`: the exponential of an entrywise nonnegative real matrix is
-  entrywise nonnegative.
-* `Matrix.IsMetzler.exp_apply_nonneg`: the exponential of a Metzler matrix is entrywise
+* {forward}`Matrix.exp_apply_nonneg_of_nonneg`: the exponential of an entrywise nonnegative real
+  matrix is entrywise nonnegative.
+* {forward}`Matrix.IsMetzler.exp_apply_nonneg`: the exponential of a Metzler matrix is entrywise
   nonnegative.
-* `Matrix.exp_smul_nonneg_iff_isMetzler`: `exp (t • B)` is entrywise nonnegative for every
-  `t ≥ 0` if and only if `B` is Metzler.
-* `Matrix.exp_apply_pos_iff_exists_pow_apply_pos`: an entry of the exponential of an entrywise
-  nonnegative real matrix is positive exactly when that entry of some power is positive.
-* `Matrix.IsMetzler.exp_apply_pos_iff`, `Matrix.IsMetzler.exp_smul_apply_pos_iff`: for a Metzler
-  matrix `B` and a time `t > 0`, the entry `(i, j)` of `exp (t • B)` is positive exactly when `i`
-  leads to `j` (`Matrix.LeadsTo`).
-* `Matrix.IsMetzler.exp_apply_self_pos`: the diagonal entries of the exponential of a Metzler
-  matrix are positive.
-* `Matrix.IsIrreducibleGenerator.exp_smul_apply_pos`: for a Metzler irreducible generator, every
-  entry of `exp (t • B)` is positive at every time `t > 0`.
-* `Matrix.IsQMatrix.exp_smul_mem_rowStochastic`: the exponential of a Q-matrix at a time `t ≥ 0`
-  is row-stochastic.
-* `Matrix.exp_smul_mem_rowStochastic_iff`: `exp (t • Q)` is row-stochastic for every `t ≥ 0` if
-  and only if `Q` is a Q-matrix.
+* {forward}`Matrix.exp_smul_nonneg_iff_isMetzler`: $`\exp (t \cdot B)` is entrywise nonnegative for
+  every $`t \ge 0` if and only if $`B` is Metzler.
+* {forward}`Matrix.exp_apply_pos_iff_exists_pow_apply_pos`: an entry of the exponential of an
+  entrywise nonnegative real matrix is positive exactly when that entry of some power is positive.
+* {forward}`Matrix.IsMetzler.exp_apply_pos_iff`, {forward}`Matrix.IsMetzler.exp_smul_apply_pos_iff`:
+  for a Metzler matrix $`B` and a time $`t > 0`, the entry $`(i, j)` of $`\exp (t \cdot B)` is
+  positive exactly when $`i` leads to $`j` ({name}`Matrix.LeadsTo`).
+* {forward}`Matrix.IsMetzler.exp_apply_self_pos`: the diagonal entries of the exponential of a
+  Metzler matrix are positive.
+* {forward}`Matrix.IsIrreducibleGenerator.exp_smul_apply_pos`: for a Metzler irreducible generator,
+  every entry of $`\exp (t \cdot B)` is positive at every time $`t > 0`.
+* {forward}`Matrix.IsQMatrix.exp_smul_mem_rowStochastic`: the exponential of a Q-matrix at a time
+  $`t \ge 0` is row-stochastic.
+* {forward}`Matrix.exp_smul_mem_rowStochastic_iff`: $`\exp (t \cdot Q)` is row-stochastic for every
+  $`t \ge 0` if and only if $`Q` is a Q-matrix.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, second edition, American
   Mathematical Society, 2017, Section 20.1, equations (20.5) and (20.6), for the exponential of a
   Q-matrix as a stochastic matrix.
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Section 2.1, and Chapter 3 for
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Section 2.1, and Chapter 3 for
   the positivity of the transition probabilities between communicating states.
 -/
 
@@ -99,8 +103,8 @@ theorem IsMetzler.exp_apply_nonneg {B : Matrix n n ℝ} (hB : B.IsMetzler) (i j 
   rw [hexp, Matrix.smul_apply, smul_eq_mul]
   exact mul_nonneg (Real.exp_pos _).le (exp_apply_nonneg_of_nonneg hc i j)
 
-/-- An entry of the exponential of an entrywise nonnegative real matrix `A` is positive exactly
-when the same entry of some power `A ^ k`, `k = 0` included, is positive. -/
+/-- An entry of the exponential of an entrywise nonnegative real matrix {lean}`A` is positive
+exactly when the same entry of some power $`A^k`, $`k = 0` included, is positive. -/
 theorem exp_apply_pos_iff_exists_pow_apply_pos {A : Matrix n n ℝ} (hA : ∀ i j, 0 ≤ A i j)
     (i j : n) : 0 < exp A i j ↔ ∃ k, 0 < (A ^ k) i j := by
   have hsum := exp_series_hasSum_exp_apply A i j
@@ -118,9 +122,9 @@ theorem exp_apply_pos_iff_exists_pow_apply_pos {A : Matrix n n ℝ} (hA : ∀ i 
     (funext fun k ↦ le_antisymm (hle k) (hnonneg k))))
 
 open scoped Matrix.Norms.Operator in
-/-- **Positive entries of the exponential of a Metzler matrix.** For a Metzler matrix `B`, the
-entry `(i, j)` of `exp B` is positive exactly when state `i` leads to state `j` through positive
-off-diagonal entries of `B`. -/
+/-- *Positive entries of the exponential of a Metzler matrix.* For a Metzler matrix {lean}`B`, the
+entry $`(i, j)` of {lean}`exp B` is positive exactly when state {lean}`i` leads to state {lean}`j`
+through positive off-diagonal entries of {lean}`B`. -/
 theorem IsMetzler.exp_apply_pos_iff {B : Matrix n n ℝ} (hB : B.IsMetzler) (i j : n) :
     0 < exp B i j ↔ B.LeadsTo i j := by
   obtain ⟨c, hc⟩ := isMetzler_iff_exists_add_smul_one_nonneg.mp hB
@@ -132,30 +136,30 @@ theorem IsMetzler.exp_apply_pos_iff {B : Matrix n n ℝ} (hB : B.IsMetzler) (i j
     exp_apply_pos_iff_exists_pow_apply_pos hc, ← leadsTo_iff_exists_pow_apply_pos hc,
     smul_one_eq_diagonal, leadsTo_add_diagonal_iff]
 
-/-- **Positivity of transition probabilities.** For a Metzler matrix `B` and a time `t > 0`, the
-entry `(i, j)` of `exp (t • B)` is positive exactly when state `i` leads to state `j` through
-positive off-diagonal entries of `B`. In particular, whether it is positive does not depend on
-`t > 0`. -/
+/-- *Positivity of transition probabilities.* For a Metzler matrix {lean}`B` and a time $`t > 0`,
+the entry $`(i, j)` of {lean}`exp (t • B)` is positive exactly when state {lean}`i` leads to state
+{lean}`j` through positive off-diagonal entries of {lean}`B`. In particular, whether it is positive
+does not depend on $`t > 0`. -/
 theorem IsMetzler.exp_smul_apply_pos_iff {B : Matrix n n ℝ} (hB : B.IsMetzler) {t : ℝ}
     (ht : 0 < t) (i j : n) : 0 < exp (t • B) i j ↔ B.LeadsTo i j := by
   rw [(hB.smul ht.le).exp_apply_pos_iff, leadsTo_smul_iff ht]
 
-/-- The diagonal entries of the exponential of a Metzler matrix are positive. For a Q-matrix `Q`
-and a time `t ≥ 0` this applies to the Metzler matrix `t • Q`: every diagonal entry of the
-transition matrix `exp (t • Q)` is positive. -/
+/-- The diagonal entries of the exponential of a Metzler matrix are positive. For a Q-matrix $`Q`
+and a time $`t \ge 0` this applies to the Metzler matrix $`t \cdot Q`: every diagonal entry of the
+transition matrix $`\exp (t \cdot Q)` is positive. -/
 theorem IsMetzler.exp_apply_self_pos {B : Matrix n n ℝ} (hB : B.IsMetzler) (i : n) :
     0 < exp B i i :=
   (hB.exp_apply_pos_iff i i).mpr (LeadsTo.refl B i)
 
-/-- For a Metzler matrix `B` that is an irreducible generator, in particular an irreducible
-Q-matrix, every entry of `exp (t • B)` is positive at every time `t > 0`. -/
+/-- For a Metzler matrix {lean}`B` that is an irreducible generator, in particular an irreducible
+Q-matrix, every entry of {lean}`exp (t • B)` is positive at every time $`t > 0`. -/
 theorem IsIrreducibleGenerator.exp_smul_apply_pos {B : Matrix n n ℝ}
     (h : B.IsIrreducibleGenerator) (hB : B.IsMetzler) {t : ℝ} (ht : 0 < t) (i j : n) :
     0 < exp (t • B) i j :=
   (hB.exp_smul_apply_pos_iff ht i j).mpr (isIrreducibleGenerator_iff.mp h i j)
 
-/-- **Positivity of the exponential of a Metzler matrix.** The exponential `exp (t • B)` of a
-real square matrix is entrywise nonnegative at every time `t ≥ 0` if and only if `B` is
+/-- *Positivity of the exponential of a Metzler matrix.* The exponential $`\exp (t \cdot B)` of a
+real square matrix is entrywise nonnegative at every time $`t \ge 0` if and only if {lean}`B` is
 Metzler. -/
 theorem exp_smul_nonneg_iff_isMetzler (B : Matrix n n ℝ) :
     (∀ t : ℝ, 0 ≤ t → ∀ i j, 0 ≤ exp (t • B) i j) ↔ B.IsMetzler := by
@@ -169,14 +173,16 @@ theorem exp_smul_nonneg_iff_isMetzler (B : Matrix n n ℝ) :
   rw [zero_smul, exp_zero, one_apply_ne hij]
   exact h t ht i j
 
-/-- The exponential `exp (t • Q)` of a Q-matrix at a time `t ≥ 0` is a row-stochastic matrix. -/
+/-- The exponential {lean}`exp (t • Q)` of a Q-matrix at a time $`t \ge 0` is a row-stochastic
+matrix. -/
 theorem IsQMatrix.exp_smul_mem_rowStochastic {Q : Matrix n n ℝ} (hQ : Q.IsQMatrix) {t : ℝ}
     (ht : 0 ≤ t) : exp (t • Q) ∈ rowStochastic ℝ n :=
   mem_rowStochastic.mpr ⟨(hQ.isMetzler.smul ht).exp_apply_nonneg,
     exp_mulVec_eq_self_of_mulVec_eq_zero (by rw [smul_mulVec, hQ.mulVec_one_eq_zero, smul_zero])⟩
 
-/-- **The exponential of a Q-matrix is stochastic.** The exponential `exp (t • Q)` of a real square
-matrix is a row-stochastic matrix at every time `t ≥ 0` if and only if `Q` is a Q-matrix. -/
+/-- *The exponential of a Q-matrix is stochastic.* The exponential $`\exp (t \cdot Q)` of a real
+square matrix is a row-stochastic matrix at every time $`t \ge 0` if and only if {lean}`Q` is a
+Q-matrix. -/
 theorem exp_smul_mem_rowStochastic_iff (Q : Matrix n n ℝ) :
     (∀ t : ℝ, 0 ≤ t → exp (t • Q) ∈ rowStochastic ℝ n) ↔ Q.IsQMatrix := by
   refine ⟨fun h ↦ ⟨(exp_smul_nonneg_iff_isMetzler Q).mp fun t ht i j ↦
@@ -198,11 +204,12 @@ section Examples
 
 /-! ### Examples
 
-For the Q-matrix `[[-1, 1], [0, 0]]`, whose second state is absorbing, the first state leads to the
-second and not conversely, so at every time `t > 0` the transition probability from the first state
+For the Q-matrix $`[[-1, 1], [0, 0]]`, whose second state is absorbing, the first state leads to the
+second and not conversely, so at every time $`t > 0` the transition probability from the first state
 to the second is positive and the one from the second to the first vanishes. In the three-state
-cycle with rates `1` from `0` to `1`, from `1` to `2` and from `2` to `0`, the rate from `0` to `2`
-is zero, yet the transition probability from `0` to `2` is positive at every time `t > 0`. -/
+cycle with rates $`1` from $`0` to $`1`, from $`1` to $`2` and from $`2` to $`0`, the rate from $`0`
+to $`2` is zero, yet the transition probability from $`0` to $`2` is positive at every time
+$`t > 0`. -/
 
 example {t : ℝ} (ht : 0 < t) : 0 < exp (t • !![-1, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℝ) 0 1 :=
   (IsMetzler.exp_smul_apply_pos_iff (isMetzler_iff.mpr (by simp [Fin.forall_fin_two])) ht 0 1).mpr

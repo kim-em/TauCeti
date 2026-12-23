@@ -10,42 +10,50 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import TauCeti.LinearAlgebra.Matrix.Centering
 import TauCeti.Analysis.Matrix.GramFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical scaling
 
-For a dissimilarity matrix `Δ : Matrix ι ι ℝ` the doubly centred matrix is
-`B = -½ H (Δ ∘ Δ) H`, where `H` is the centering matrix and `Δ ∘ Δ` squares entrywise. For the
-distance matrix `Δᵢⱼ = ‖xᵢ - xⱼ‖` of points of a real inner product space, `B` is the Gram matrix
-`Bᵢⱼ = ⟪xᵢ - m, xⱼ - m⟫` of the points centred at their centroid `m`. Conversely, for a symmetric
-`Δ` with zero diagonal, `Bᵢᵢ + Bⱼⱼ - 2 Bᵢⱼ = Δᵢⱼ²`, so if `Δ` is also nonnegative, any Gram
-factorization of `B` realizes `Δ` as a distance matrix. This is classical (Torgerson–Gower) scaling,
-and gives Schoenberg's criterion with the dimension: a symmetric nonnegative `Δ` with zero diagonal
-is the distance matrix of points of `ℝᵖ` exactly when `B` is positive semidefinite of rank at most
-`p`.
+For a dissimilarity matrix $`\Delta \in \operatorname{Matrix}(\iota, \iota, \mathbb{R})` the doubly
+centred matrix is $`B = -\frac{1}{2} H (\Delta \circ \Delta) H`, where $`H` is the centering matrix
+and $`\Delta \circ \Delta` squares entrywise. For the distance matrix $`\Delta_{ij} = \|x_i - x_j\|`
+of points of a real inner product space, $`B` is the Gram matrix
+$`B_{ij} = \langle x_i - m, x_j - m \rangle` of the points centred at their centroid $`m`.
+Conversely, for a symmetric $`\Delta` with zero diagonal,
+$`B_{ii} + B_{jj} - 2 B_{ij} = \Delta_{ij}^2`, so if $`\Delta` is also nonnegative, any Gram
+factorization of $`B` realizes $`\Delta` as a distance matrix. This is classical (Torgerson–Gower)
+scaling, and gives Schoenberg's criterion with the dimension: a symmetric nonnegative $`\Delta` with
+zero diagonal is the distance matrix of points of $`\mathbb{R}^p` exactly when $`B` is positive
+semidefinite of rank at most $`p`.
 
 ## Main definitions
 
-* `Matrix.doubleCenteredGram Δ`: the doubly centred matrix `-½ H (Δ ∘ Δ) H`.
+* {forward}`Matrix.doubleCenteredGram` $`\Delta`: the doubly centred matrix
+  $`-\frac{1}{2} H (\Delta \circ \Delta) H`.
 
 ## Main results
 
-* `Matrix.doubleCenteredGram_apply`: its entries.
-* `Matrix.doubleCenteredGram_dist`: for points of a real inner product space, it is the Gram
-  matrix of the centred points.
-* `Matrix.doubleCenteredGram_apply_add_apply_sub`: for symmetric `Δ` with zero diagonal,
-  `Bᵢᵢ + Bⱼⱼ - 2 Bᵢⱼ = Δᵢⱼ²`.
-* `Matrix.exists_euclidean_realization_iff`: Schoenberg's criterion with the dimension.
+* {forward}`Matrix.doubleCenteredGram_apply`: its entries.
+* {forward}`Matrix.doubleCenteredGram_dist`: for points of a real inner product space, it is the
+  Gram matrix of the centred points.
+* {forward}`Matrix.doubleCenteredGram_apply_add_apply_sub`: for symmetric $`\Delta` with zero
+  diagonal, $`B_{ii} + B_{jj} - 2 B_{ij} = \Delta_{ij}^2`.
+* {forward}`Matrix.exists_euclidean_realization_iff`: Schoenberg's criterion with the dimension.
 
 ## References
 
-* K. V. Mardia, J. T. Kent and J. M. Bibby, *Multivariate Analysis*, Academic Press, 1979,
+* K. V. Mardia, J. T. Kent and J. M. Bibby, _Multivariate Analysis_, Academic Press, 1979,
   Theorem 14.2.1, p. 397.
-* I. J. Schoenberg, *Remarks to Maurice Frechet's article*, Ann. of Math. 36 (1935), 724–732.
+* I. J. Schoenberg, _Remarks to Maurice Frechet's article_, Ann. of Math. 36 (1935), 724–732.
 
-The double-centering computation is adapted from B. Braams, `lean-CKSD`
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Geometry/GeometricStatistics.lean`
-(`neg_half_mul_doubleCentered_sq_sub_eq`, `posSemidef_double_centering_iff_sq_euclidean_distances`).
+The double-centering computation is adapted from B. Braams,
+[bjbraams/lean-CKSD](https://github.com/bjbraams/lean-CKSD)
+({url}`https://github.com/bjbraams/lean-CKSD`), file CKSD/Geometry/GeometricStatistics.lean (the
+source's lemma on the negative half of the doubly centred squared differences, the source's
+characterization of positive semidefinite double centering by squared Euclidean distances).
 -/
 
 public section
@@ -58,8 +66,9 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The doubly centred matrix `B = -½ H (Δ ∘ Δ) H` of a dissimilarity matrix `Δ`, where `H` is
-the centering matrix and `Δ ∘ Δ` squares entrywise. -/
+/-- The doubly centred matrix $`B = -\frac{1}{2} H (\Delta \circ \Delta) H` of a dissimilarity
+matrix {lean}`Δ`, where $`H` is the centering matrix and $`\Delta \circ \Delta` squares entrywise.
+-/
 def doubleCenteredGram (Δ : Matrix ι ι ℝ) : Matrix ι ι ℝ :=
   (-(1 / 2 : ℝ)) • (centeringMatrix ι * Δ.map (· ^ 2) * centeringMatrix ι)
 
@@ -80,8 +89,9 @@ theorem IsHermitian.doubleCenteredGram {Δ : Matrix ι ι ℝ} (h : Δ.IsHermiti
     (doubleCenteredGram Δ).IsHermitian := by
   simpa only [isHermitian_iff_isSymm] using h.isSymm.doubleCenteredGram
 
-/-- The entries of the doubly centred matrix, with `n = card ι`:
-`Bᵢⱼ = -½ (Δᵢⱼ² - n⁻¹ ∑ₖ Δₖⱼ² - n⁻¹ ∑ₖ Δᵢₖ² + n⁻² ∑ₖ ∑ₗ Δₖₗ²)`. -/
+/-- The entries of the doubly centred matrix, with $`n = \operatorname{card} \iota`:
+$`B_{ij} = -\frac{1}{2} \left(\Delta_{ij}^2 - n^{-1} \sum_k \Delta_{kj}^2 - n^{-1} \sum_k \Delta_{ik}^2 + n^{-2} \sum_k \sum_l \Delta_{kl}^2\right)`.
+-/
 theorem doubleCenteredGram_apply (Δ : Matrix ι ι ℝ) (i j : ι) :
     doubleCenteredGram Δ i j =
       -(1 / 2) * (Δ i j ^ 2 - (Fintype.card ι : ℝ)⁻¹ * ∑ k, Δ k j ^ 2 -
@@ -90,8 +100,8 @@ theorem doubleCenteredGram_apply (Δ : Matrix ι ι ℝ) (i j : ι) :
   rw [doubleCenteredGram_def, Matrix.smul_apply, centeringMatrix_mul_mul_apply, smul_eq_mul]
   simp only [Matrix.map_apply]
 
-/-- For a symmetric `Δ` with zero diagonal, the doubly centred matrix `B` satisfies
-`Bᵢᵢ + Bⱼⱼ - 2 Bᵢⱼ = Δᵢⱼ²`. -/
+/-- For a symmetric {lean}`Δ` with zero diagonal, the doubly centred matrix $`B` satisfies
+$`B_{ii} + B_{jj} - 2 B_{ij} = \Delta_{ij}^2`. -/
 theorem doubleCenteredGram_apply_add_apply_sub {Δ : Matrix ι ι ℝ} (hsymm : Δ.IsSymm)
     (hdiag : ∀ i, Δ i i = 0) (i j : ι) :
     doubleCenteredGram Δ i i + doubleCenteredGram Δ j j - 2 * doubleCenteredGram Δ i j =
@@ -102,8 +112,8 @@ theorem doubleCenteredGram_apply_add_apply_sub {Δ : Matrix ι ι ℝ} (hsymm : 
     hdiag j, hcol i, hcol j]
   ring
 
-/-- For points `xᵢ` of a real inner product space, the doubly centred matrix of their distance
-matrix is the Gram matrix of the centred points `xᵢ - m`, where `m = n⁻¹ ∑ⱼ xⱼ`. -/
+/-- For points $`x_i` of a real inner product space, the doubly centred matrix of their distance
+matrix is the Gram matrix of the centred points $`x_i - m`, where $`m = n^{-1} \sum_j x_j`. -/
 theorem doubleCenteredGram_dist {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
     (x : ι → E) :
     doubleCenteredGram (of fun i j ↦ dist (x i) (x j)) =
@@ -126,9 +136,10 @@ theorem doubleCenteredGram_dist {E : Type*} [SeminormedAddCommGroup E] [InnerPro
   field_simp
   ring
 
-/-- **Classical scaling** (Schoenberg's criterion with the dimension): a symmetric nonnegative
-matrix `Δ` with zero diagonal is the distance matrix of points of `ℝᵖ` exactly when its doubly
-centred matrix `-½ H (Δ ∘ Δ) H` is positive semidefinite of rank at most `p`. -/
+/-- *Classical scaling* (Schoenberg's criterion with the dimension): a symmetric nonnegative matrix
+{lean}`Δ` with zero diagonal is the distance matrix of points of $`\mathbb{R}^p` exactly when its
+doubly centred matrix $`-\frac{1}{2} H (\Delta \circ \Delta) H` is positive semidefinite of rank at
+most {lean}`p`. -/
 theorem exists_euclidean_realization_iff (Δ : Matrix ι ι ℝ) (hsymm : Δ.IsSymm)
     (hdiag : ∀ i, Δ i i = 0) (hnn : ∀ i j, 0 ≤ Δ i j) (p : ℕ) :
     (∃ x : ι → EuclideanSpace ℝ (Fin p), ∀ i j, Δ i j = dist (x i) (x j)) ↔

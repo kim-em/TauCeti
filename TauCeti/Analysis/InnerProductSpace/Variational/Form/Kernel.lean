@@ -10,67 +10,83 @@ public import TauCeti.Analysis.InnerProductSpace.Variational.Form.Eigenspace
 public import TauCeti.Analysis.InnerProductSpace.Variational.EnergySpace
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.RCLike.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel-orthogonal Poincaré connector of a compact form pair
 
-Let `P` be a compact form pair (`TauCeti.CompactFormPair 𝕜 V H`): a compact injective map
-`j : V → H` of dense range and a bounded Hermitian form `a` on `V` with energy `q(u) = re a(u, u)`
-and a shifted coercivity bound `c ‖u‖² ≤ q(u) + ω ‖j u‖²`. Its **form kernel**
-`N = {u | ∀ v, a(u, v) = 0}` (`TauCeti.CompactFormPair.formKernel`) is the variational eigenspace
-at `λ = 0` (`TauCeti.CompactFormPair.formEigenspace_zero`), so it is finite dimensional.
-Hence `j N` is closed in `H`, and `N` is a complement of `{u | j u ⊥ j N}` in `V`.
+Let $`P` be a compact form pair ({name}`TauCeti.CompactFormPair` over 𝕜 with spaces $`V` and $`H`):
+a compact injective map $`j : V \to H` of dense range and a bounded Hermitian form $`a` on $`V` with
+energy $`q(u) = \operatorname{re} a(u, u)` and a shifted coercivity bound
+$`c \|u\|^2 \le q(u) + \omega \|j u\|^2`. Its *form kernel*
+$`N = \{u \mid \forall v,\ a(u, v) = 0\}` ({forward}`TauCeti.CompactFormPair.formKernel`) is the
+variational eigenspace at $`\lambda = 0` ({forward}`TauCeti.CompactFormPair.formEigenspace_zero`),
+so it is finite dimensional. Hence $`j N` is closed in $`H`, and $`N` is a complement of
+$`\{u \mid j u \perp j N\}` in $`V`.
 
-When the energy is nonnegative, `N = {u | q(u) = 0}`. When moreover `V` is complete, the energy
-is coercive on the kernel-orthogonal part: there is `δ > 0` with `δ ‖j u‖² ≤ q(u)` whenever
-`j u ⊥ j N` (`TauCeti.CompactFormPair.exists_pos_mul_norm_inclusion_sq_le_energy`), and then
-`c' ‖u‖² ≤ q(u)` there for some `c' > 0`. The best constant `δ` is the minimum of the energy on
-the constrained sphere of `(j N)ᗮ`. This gives the solvability of the weak equation
-`a(u, v) = ℓ(v)` for all `v`: it has a solution if and only if `ℓ` vanishes on `N`, and solutions
-are unique modulo `N` (`TauCeti.CompactFormPair.exists_forall_form_apply_eq_iff`).
+When the energy is nonnegative, $`N = \{u \mid q(u) = 0\}`. When moreover $`V` is complete, the
+energy is coercive on the kernel-orthogonal part: there is $`\delta > 0` with
+$`\delta \|j u\|^2 \le q(u)` whenever $`j u \bot j N`
+({forward}`TauCeti.CompactFormPair.exists_pos_mul_norm_inclusion_sq_le_energy`), and then
+$`c' \|u\|^2 \le q(u)` there for some $`c' > 0`. The best constant $`\delta` is the minimum of the
+energy on the constrained sphere of $`(j N)^\perp`. This gives the solvability of the weak equation
+$`a(u, v) = \mathcal{l}(v)` for all $`v`: it has a solution if and only if $`\mathcal{l}` vanishes
+on $`N`, and solutions are unique modulo $`N`
+({forward}`TauCeti.CompactFormPair.exists_forall_form_apply_eq_iff`).
 
-The minimum `q(u₀)` of a nonnegative energy on the constrained sphere of `(j N)ᗮ` is the
-**spectral gap** above the kernel: it is the least positive variational eigenvalue
-(`TauCeti.CompactFormPair.isLeast_setOf_formEigenspace_ne_bot_of_isMinOn`), the minimizers are
-eigenvectors (`TauCeti.CompactFormPair.mem_formEigenspace_of_isMinOn`), and the eigenvectors of
-`q(u₀)` are exactly the `u` with `j u ⊥ j N` and `q(u) = q(u₀) ‖j u‖²`
-(`TauCeti.CompactFormPair.mem_formEigenspace_iff_of_isMinOn`). A minimizer satisfies the
-Euler–Lagrange equation `a(u₀, v) = q(u₀) ⟪j u₀, j v⟫` for the kernel-orthogonal `v`
-(`TauCeti.CompactFormPair.form_apply_eq_mul_inner_of_isMinOn`), and for `v ∈ N` both sides vanish.
-For the Neumann Laplacian on a connected domain, `N` consists of the constants and the gap is the
-second Neumann eigenvalue.
+The minimum $`q(u_0)` of a nonnegative energy on the constrained sphere of $`(j N)^\perp` is the
+*spectral gap* above the kernel: it is the least positive variational eigenvalue
+({forward}`TauCeti.CompactFormPair.isLeast_setOf_formEigenspace_ne_bot_of_isMinOn`), the minimizers
+are eigenvectors ({forward}`TauCeti.CompactFormPair.mem_formEigenspace_of_isMinOn`), and the
+eigenvectors of $`q(u_0)` are exactly the $`u` with $`j u \bot j N` and $`q(u) = q(u_0) \|j u\|^2`
+({forward}`TauCeti.CompactFormPair.mem_formEigenspace_iff_of_isMinOn`). A minimizer satisfies the
+Euler–Lagrange equation $`a(u_0, v) = q(u_0) \langle j u_0, j v \rangle` for the kernel-orthogonal
+$`v` ({name}`TauCeti.CompactFormPair.form_apply_eq_mul_inner_of_isMinOn`), and for $`v \in N` both
+sides vanish. For the Neumann Laplacian on a connected domain, $`N` consists of the constants and
+the gap is the second Neumann eigenvalue.
 
 ## Main results
 
-* `TauCeti.CompactFormPair.formKernel`: the form kernel `N`, with `formEigenspace_zero` and
-  `mem_formKernel_iff_energy_eq_zero` for nonnegative energies.
-* `TauCeti.CompactFormPair.finiteDimensional_formKernel`, `isClosed_formKernelImage`: `N` is
-  finite dimensional and its image `j N` (`TauCeti.CompactFormPair.formKernelImage`) is closed.
-* `TauCeti.CompactFormPair.kernelOrthogonal`: the kernel-orthogonal part `{u | j u ⊥ j N}`,
-  closed in `V` (`isClosed_kernelOrthogonal`).
-* `TauCeti.CompactFormPair.isCompl_formKernel`: `N` and `{u | j u ⊥ j N}` are complements.
-* `TauCeti.CompactFormPair.isGreatest_setOf_mul_norm_sq_le_energy`: the best constant of the
-  inequality `δ ‖j u‖² ≤ q(u)` on `{j u ∈ W}` is the minimum of the energy on the constrained
-  sphere of `W`.
-* `TauCeti.CompactFormPair.exists_pos_mul_norm_inclusion_sq_le_energy`,
-  `exists_pos_mul_norm_sq_le_energy`: coercivity of a nonnegative energy in the
-  `H` norm and in the `V` norm on the kernel-orthogonal part.
-* `TauCeti.CompactFormPair.finiteDimensional_of_orthogonal_eq_bot`: if `(j N)ᗮ = 0` then `H` is
-  finite dimensional.
-* `TauCeti.CompactFormPair.exists_forall_form_apply_eq_iff` and
-  `sub_mem_formKernel_of_forall_form_apply_eq`: the annihilator criterion for the weak equation and
-  uniqueness modulo `N`.
-* `TauCeti.CompactFormPair.isLeast_setOf_formEigenspace_ne_bot_of_isMinOn`,
-  `mem_formEigenspace_of_isMinOn` and `mem_formEigenspace_iff_of_isMinOn`: the least positive
-  variational eigenvalue is the minimum of the energy on the constrained sphere of `(j N)ᗮ`, and its
-  eigenvectors are the Rayleigh minimizers there.
-* `TauCeti.CompactFormPair.unitConstraint_orthogonal_nonempty`: that sphere is nonempty when `V` is
-  infinite dimensional.
+* {forward}`TauCeti.CompactFormPair.formKernel`: the form kernel $`N`, with
+  {forward (full := TauCeti.CompactFormPair.formEigenspace_zero)}`formEigenspace_zero` and
+  {forward (full := TauCeti.CompactFormPair.mem_formKernel_iff_energy_eq_zero)}`mem_formKernel_iff_energy_eq_zero`
+  for nonnegative energies.
+* {forward}`TauCeti.CompactFormPair.finiteDimensional_formKernel`,
+  {forward (full := TauCeti.CompactFormPair.isClosed_formKernelImage)}`isClosed_formKernelImage`:
+  $`N` is finite dimensional and its image $`j N`
+  ({forward}`TauCeti.CompactFormPair.formKernelImage`) is closed.
+* {forward}`TauCeti.CompactFormPair.kernelOrthogonal`: the kernel-orthogonal part
+  $`\{u \mid j u \perp j N\}`, closed in $`V`
+  ({forward (full := TauCeti.CompactFormPair.isClosed_kernelOrthogonal)}`isClosed_kernelOrthogonal`).
+* {forward}`TauCeti.CompactFormPair.isCompl_formKernel`: $`N` and $`\{u \mid j u \perp j N\}` are
+  complements.
+* {forward}`TauCeti.CompactFormPair.isGreatest_setOf_mul_norm_sq_le_energy`: the best constant of
+  the inequality $`\delta \|j u\|^2 \le q(u)` on $`\{j u \in W\}` is the minimum of the energy on
+  the constrained sphere of $`W`.
+* {forward}`TauCeti.CompactFormPair.exists_pos_mul_norm_inclusion_sq_le_energy`,
+  {forward (full := TauCeti.CompactFormPair.exists_pos_mul_norm_sq_le_energy)}`exists_pos_mul_norm_sq_le_energy`:
+  coercivity of a nonnegative energy in the $`H` norm and in the $`V` norm on the kernel-orthogonal
+  part.
+* {forward}`TauCeti.CompactFormPair.finiteDimensional_of_orthogonal_eq_bot`: if $`(j N)^\perp = 0`
+  then $`H` is finite dimensional.
+* {forward}`TauCeti.CompactFormPair.exists_forall_form_apply_eq_iff` and
+  {forward (full := TauCeti.CompactFormPair.sub_mem_formKernel_of_forall_form_apply_eq)}`sub_mem_formKernel_of_forall_form_apply_eq`:
+  the annihilator criterion for the weak equation and uniqueness modulo $`N`.
+* {forward}`TauCeti.CompactFormPair.isLeast_setOf_formEigenspace_ne_bot_of_isMinOn`,
+  {forward (full := TauCeti.CompactFormPair.mem_formEigenspace_of_isMinOn)}`mem_formEigenspace_of_isMinOn`
+  and
+  {forward (full := TauCeti.CompactFormPair.mem_formEigenspace_iff_of_isMinOn)}`mem_formEigenspace_iff_of_isMinOn`:
+  the least positive variational eigenvalue is the minimum of the energy on the constrained sphere
+  of $`(j N)^\perp`, and its eigenvectors are the Rayleigh minimizers there.
+* {forward}`TauCeti.CompactFormPair.unitConstraint_orthogonal_nonempty`: that sphere is nonempty
+  when $`V` is infinite dimensional.
 
 ## References
 
-* V. Ivrii, *Partial Differential Equations*, Chapter 13, §13.1, Theorems 1–4.
-* J. K. Hunter, *Notes on Partial Differential Equations*, Chapter 4, §4.8, §4.10 and
+* V. Ivrii, _Partial Differential Equations_, Chapter 13, §13.1, Theorems 1–4.
+* J. K. Hunter, _Notes on Partial Differential Equations_, Chapter 4, §4.8, §4.10 and
   Theorem 4.20 (the Lax–Milgram theorem).
 -/
 
@@ -88,8 +104,8 @@ variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSp
 
 /-! ### The form kernel -/
 
-/-- The **form kernel** `N = {u | ∀ v, a(u, v) = 0}` of a compact form pair, the kernel of the
-form `a : V →L⋆[𝕜] V →L[𝕜] 𝕜`. -/
+/-- The *form kernel* $`N = \{u \mid \forall v,\ a(u, v) = 0\}` of a compact form pair, the kernel
+of the form $`a`, of type {lean}`V →L⋆[𝕜] V →L[𝕜] 𝕜`. -/
 def formKernel : Submodule 𝕜 V :=
   LinearMap.ker (P.form : V →ₗ⋆[𝕜] V →L[𝕜] 𝕜)
 
@@ -115,7 +131,7 @@ theorem mem_formKernel_iff_energy_eq_zero (hq : ∀ w, 0 ≤ P.energy w) :
     (fun x y ↦ by simpa using P.hermitian x y)
     (fun w ↦ by simpa [energy_def] using hq w)
 
-/-- The form kernel is the variational eigenspace at `λ = 0`. -/
+/-- The form kernel is the variational eigenspace at $`\lambda = 0`. -/
 @[simp]
 theorem formEigenspace_zero : P.formEigenspace 0 = P.formKernel := by
   ext u
@@ -123,18 +139,18 @@ theorem formEigenspace_zero : P.formEigenspace 0 = P.formKernel := by
 
 variable (P)
 
-/-- The form kernel is finite dimensional, as the variational eigenspace at `λ = 0`
-(`TauCeti.CompactFormPair.finiteDimensional_formEigenspace`). -/
+/-- The form kernel is finite dimensional, as the variational eigenspace at $`\lambda = 0`
+({name}`TauCeti.CompactFormPair.finiteDimensional_formEigenspace`). -/
 instance finiteDimensional_formKernel : FiniteDimensional 𝕜 P.formKernel :=
   formEigenspace_zero (P := P) ▸ P.finiteDimensional_formEigenspace 0
 
 /-! ### The image of the form kernel and the kernel-orthogonal part -/
 
-/-- The image `j N` of the form kernel in `H`. -/
+/-- The image $`j N` of the form kernel in {lean}`H`. -/
 def formKernelImage : Submodule 𝕜 H :=
   P.formKernel.map (P.inclusion : V →ₗ[𝕜] H)
 
-/-- The **kernel-orthogonal part** `{u | j u ⊥ j N}` of a compact form pair. -/
+/-- The *kernel-orthogonal part* $`\{u \mid j u \perp j N\}` of a compact form pair. -/
 def kernelOrthogonal : Submodule 𝕜 V :=
   P.formKernelImageᗮ.comap (P.inclusion : V →ₗ[𝕜] H)
 
@@ -158,18 +174,19 @@ variable (P)
 instance finiteDimensional_formKernelImage : FiniteDimensional 𝕜 P.formKernelImage :=
   Module.Finite.map _ _
 
-/-- The image `j N` of the form kernel is closed in `H`. -/
+/-- The image $`j N` of the form kernel is closed in {lean}`H`. -/
 theorem isClosed_formKernelImage : IsClosed (P.formKernelImage : Set H) :=
   Submodule.isClosed_of_finiteDimensional _
 
-/-- The kernel-orthogonal part is closed in `V`. -/
+/-- The kernel-orthogonal part is closed in {lean}`V`. -/
 theorem isClosed_kernelOrthogonal : IsClosed (P.kernelOrthogonal : Set V) :=
   (Submodule.isClosed_orthogonal _).preimage P.inclusion.continuous
 
 instance completeSpace_kernelOrthogonal [CompleteSpace V] : CompleteSpace P.kernelOrthogonal :=
   P.isClosed_kernelOrthogonal.completeSpace_coe
 
-/-- The form kernel `N` and the kernel-orthogonal part `{u | j u ⊥ j N}` are complements. -/
+/-- The form kernel $`N` and the kernel-orthogonal part $`\{u \mid j u \perp j N\}` are complements.
+-/
 theorem isCompl_formKernel : IsCompl P.formKernel P.kernelOrthogonal := by
   refine ⟨Submodule.disjoint_def.2 fun n hn hn' ↦ P.injective ?_, ?_⟩
   · have h : P.inclusion n ∈ P.formKernelImage ⊓ P.formKernelImageᗮ :=
@@ -187,9 +204,9 @@ theorem isCompl_formKernel : IsCompl P.formKernel P.kernelOrthogonal := by
 
 variable {P}
 
-/-- **The best Poincaré constant.** For a minimizer `u₀` of the energy on the constrained sphere
-`S_W`, the value `q(u₀)` is the greatest `δ` with `δ ‖j u‖² ≤ q(u)` for every `u` with
-`j u ∈ W`. -/
+/-- *The best Poincaré constant.* For a minimizer {lean}`u₀` of the energy on the constrained sphere
+$`S_W`, the value $`q(u_0)` is the greatest $`\delta` with $`\delta \|j u\|^2 \le q(u)` for every
+$`u` with $`j u \in W`. -/
 theorem isGreatest_setOf_mul_norm_sq_le_energy {W : Submodule 𝕜 H} {u₀ : V}
     (hu₀ : u₀ ∈ P.unitConstraint W) (hmin : IsMinOn P.energy (P.unitConstraint W) u₀) :
     IsGreatest {δ | ∀ u, P.inclusion u ∈ W → δ * ‖P.inclusion u‖ ^ 2 ≤ P.energy u}
@@ -197,7 +214,7 @@ theorem isGreatest_setOf_mul_norm_sq_le_energy {W : Submodule 𝕜 H} {u₀ : V}
   ⟨fun _ hu ↦ mul_norm_sq_le_energy_of_isMinOn hmin hu,
     fun δ hδ ↦ by simpa [(mem_unitConstraint.1 hu₀).2] using hδ u₀ (mem_unitConstraint.1 hu₀).1⟩
 
-/-- For a nonnegative energy, every vector of the constrained sphere of `(j N)ᗮ` has positive
+/-- For a nonnegative energy, every vector of the constrained sphere of $`(j N)^\perp` has positive
 energy. -/
 theorem energy_pos_of_mem_unitConstraint_orthogonal (hq : ∀ w, 0 ≤ P.energy w)
     (hu : u ∈ P.unitConstraint P.formKernelImageᗮ) : 0 < P.energy u := by
@@ -209,8 +226,8 @@ theorem energy_pos_of_mem_unitConstraint_orthogonal (hq : ∀ w, 0 ≤ P.energy 
 
 variable (P)
 
-/-- **The kernel-orthogonal Poincaré inequality.** For a nonnegative energy on a complete form
-domain there is `δ > 0` with `δ ‖j u‖² ≤ q(u)` whenever `j u ⊥ j N`. -/
+/-- *The kernel-orthogonal Poincaré inequality.* For a nonnegative energy on a complete form
+domain there is $`\delta > 0` with $`\delta \|j u\|^2 \le q(u)` whenever $`j u \bot j N`. -/
 theorem exists_pos_mul_norm_inclusion_sq_le_energy [CompleteSpace V]
     (hq : ∀ w, 0 ≤ P.energy w) :
     ∃ δ > 0, ∀ u ∈ P.kernelOrthogonal, δ * ‖P.inclusion u‖ ^ 2 ≤ P.energy u := by
@@ -224,8 +241,8 @@ theorem exists_pos_mul_norm_inclusion_sq_le_energy [CompleteSpace V]
     · simpa [hu0] using hq u
     · exact absurd (unitConstraint_nonempty_iff.2 ⟨u, mem_kernelOrthogonal.1 hu, hu0⟩) hne
 
-/-- **Coercivity on the kernel-orthogonal part.** For a nonnegative energy on a complete form
-domain there is `c' > 0` with `c' ‖u‖² ≤ q(u)` whenever `j u ⊥ j N`. -/
+/-- *Coercivity on the kernel-orthogonal part.* For a nonnegative energy on a complete form
+domain there is $`c' > 0` with $`c' \|u\|^2 \le q(u)` whenever $`j u \bot j N`. -/
 theorem exists_pos_mul_norm_sq_le_energy [CompleteSpace V] (hq : ∀ w, 0 ≤ P.energy w) :
     ∃ c > 0, ∀ u ∈ P.kernelOrthogonal, c * ‖u‖ ^ 2 ≤ P.energy u := by
   obtain ⟨δ, hδ, hP⟩ := P.exists_pos_mul_norm_inclusion_sq_le_energy hq
@@ -240,7 +257,7 @@ theorem exists_pos_mul_norm_sq_le_energy [CompleteSpace V] (hq : ∀ w, 0 ≤ P.
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
   nlinarith [h u]
 
-/-- If the orthogonal complement `(j N)ᗮ` is zero, then `j N = H`, so `H` is finite
+/-- If the orthogonal complement $`(j N)^\perp` is zero, then $`j N = H`, so {lean}`H` is finite
 dimensional. -/
 theorem finiteDimensional_of_orthogonal_eq_bot (h : P.formKernelImageᗮ = ⊥) :
     FiniteDimensional 𝕜 H := by
@@ -252,8 +269,8 @@ theorem finiteDimensional_of_orthogonal_eq_bot (h : P.formKernelImageᗮ = ⊥) 
 
 variable {P}
 
-/-- A forcing `ℓ` for which the weak equation `a(u, v) = ℓ(v)` has a solution vanishes on the form
-kernel. -/
+/-- A forcing {lean}`ℓ` for which the weak equation $`a(u, v) = \mathcal{l}(v)` has a solution
+vanishes on the form kernel. -/
 theorem apply_eq_zero_of_forall_form_apply_eq {ℓ : StrongDual 𝕜 V}
     (h : ∀ v, P.form u v = ℓ v) (hn : n ∈ P.formKernel) : ℓ n = 0 := by
   rw [← h, form_apply_eq_zero_of_mem_formKernel hn]
@@ -266,8 +283,9 @@ theorem sub_mem_formKernel_of_forall_form_apply_eq {u₁ u₂ : V} {ℓ : Strong
 
 variable (P)
 
-/-- The restriction of the form `a` to the kernel-orthogonal part `{u | j u ⊥ j N}`, which is a
-coercive Hermitian form there when the energy is nonnegative and `V` is complete. -/
+/-- The restriction of the form $`a` to the kernel-orthogonal part $`\{u \mid j u \perp j N\}`,
+which is a coercive Hermitian form there when the energy is nonnegative and {lean}`V` is complete.
+-/
 noncomputable def kernelOrthogonalForm [CompleteSpace V] (hq : ∀ w, 0 ≤ P.energy w) :
     CoerciveHermitianForm 𝕜 P.kernelOrthogonal where
   form := P.form.bilinearComp (Submodule.subtypeL _) (Submodule.subtypeL _)
@@ -276,16 +294,16 @@ noncomputable def kernelOrthogonalForm [CompleteSpace V] (hq : ∀ w, 0 ≤ P.en
     obtain ⟨c, hc, h⟩ := P.exists_pos_mul_norm_sq_le_energy hq
     exact ⟨c, hc, fun u ↦ by simpa [energy_def] using h u u.property⟩
 
-/-- The form of `kernelOrthogonalForm` is `a` on the kernel-orthogonal part. -/
+/-- The form of {name}`kernelOrthogonalForm` is $`a` on the kernel-orthogonal part. -/
 @[simp]
 theorem kernelOrthogonalForm_form_apply [CompleteSpace V] (hq : ∀ w, 0 ≤ P.energy w)
     (u v : P.kernelOrthogonal) : (P.kernelOrthogonalForm hq).form u v = P.form u v := by
   simp [kernelOrthogonalForm]
 
-/-- **The annihilator criterion.** For a nonnegative energy on a complete form domain, the weak
-equation `a(u, v) = ℓ(v)` for all `v` has a solution exactly when `ℓ` vanishes on the form kernel;
-solutions are then unique modulo the kernel
-(`TauCeti.CompactFormPair.sub_mem_formKernel_of_forall_form_apply_eq`). -/
+/-- *The annihilator criterion.* For a nonnegative energy on a complete form domain, the weak
+equation $`a(u, v) = \mathcal{l}(v)` for all $`v` has a solution exactly when {lean}`ℓ` vanishes on
+the form kernel; solutions are then unique modulo the kernel
+({name}`TauCeti.CompactFormPair.sub_mem_formKernel_of_forall_form_apply_eq`). -/
 theorem exists_forall_form_apply_eq_iff [CompleteSpace V] (hq : ∀ w, 0 ≤ P.energy w)
     (ℓ : StrongDual 𝕜 V) :
     (∃ u, ∀ v, P.form u v = ℓ v) ↔ ∀ n ∈ P.formKernel, ℓ n = 0 := by
@@ -305,7 +323,7 @@ theorem exists_forall_form_apply_eq_iff [CompleteSpace V] (hq : ∀ w, 0 ≤ P.e
 
 variable {P} {u₀ : V} {lam : ℝ}
 
-/-- An eigenvector of a nonzero variational eigenvalue is kernel-orthogonal: `j u ⊥ j N`. -/
+/-- An eigenvector of a nonzero variational eigenvalue is kernel-orthogonal: $`j u \bot j N`. -/
 theorem inclusion_mem_orthogonal_of_mem_formEigenspace (hlam : lam ≠ 0)
     (hu : u ∈ P.formEigenspace lam) : P.inclusion u ∈ P.formKernelImageᗮ := by
   rw [Submodule.mem_orthogonal]
@@ -313,9 +331,10 @@ theorem inclusion_mem_orthogonal_of_mem_formEigenspace (hlam : lam ≠ 0)
   obtain ⟨n, hn, rfl⟩ := mem_formKernelImage.1 hx
   exact inner_inclusion_eq_zero_of_mem_formEigenspace hlam.symm (P.formEigenspace_zero ▸ hn) hu
 
-/-- **A minimizer on the constrained sphere of `(j N)ᗮ` is an eigenvector.** A minimizer `u₀` of
-the energy on the constrained sphere of `(j N)ᗮ` satisfies `a(u₀, v) = q(u₀) ⟪j u₀, j v⟫` for every
-`v`, not only for the kernel-orthogonal ones: both sides vanish on the form kernel. -/
+/-- *A minimizer on the constrained sphere of $`(j N)^\perp` is an eigenvector.* A minimizer
+{lean}`u₀` of the energy on the constrained sphere of $`(j N)^\perp` satisfies
+$`a(u_0, v) = q(u_0) \langle j u_0, j v \rangle` for every {lean}`v`, not only for the
+kernel-orthogonal ones: both sides vanish on the form kernel. -/
 theorem mem_formEigenspace_of_isMinOn (hu₀ : u₀ ∈ P.unitConstraint P.formKernelImageᗮ)
     (hmin : IsMinOn P.energy (P.unitConstraint P.formKernelImageᗮ) u₀) :
     u₀ ∈ P.formEigenspace (P.energy u₀) := by
@@ -328,8 +347,8 @@ theorem mem_formEigenspace_of_isMinOn (hu₀ : u₀ ∈ P.unitConstraint P.formK
   simp [inner_add_right, form_apply_eq_zero_of_mem_formKernel hn, h2,
     form_apply_eq_mul_inner_of_isMinOn hu₀ hmin (mem_kernelOrthogonal.1 hk)]
 
-/-- A minimizer `u₀` of the energy on the constrained sphere of `(j N)ᗮ` lies below every nonzero
-variational eigenvalue. -/
+/-- A minimizer {lean}`u₀` of the energy on the constrained sphere of $`(j N)^\perp` lies below
+every nonzero variational eigenvalue. -/
 theorem le_of_formEigenspace_ne_bot_of_isMinOn
     (hmin : IsMinOn P.energy (P.unitConstraint P.formKernelImageᗮ) u₀) (hlam : lam ≠ 0)
     (hne : P.formEigenspace lam ≠ ⊥) : P.energy u₀ ≤ lam := by
@@ -337,10 +356,10 @@ theorem le_of_formEigenspace_ne_bot_of_isMinOn
   have h := hmin (mem_unitConstraint.2 ⟨inclusion_mem_orthogonal_of_mem_formEigenspace hlam hu, h1⟩)
   simpa [energy_eq_of_mem_formEigenspace hu, h1] using h
 
-/-- **The least positive eigenvalue.** For a nonnegative energy, the minimum `q(u₀)` of the energy
-on the constrained sphere of `(j N)ᗮ` is the least positive variational eigenvalue. Together with
-`TauCeti.CompactFormPair.isLeast_rayleigh_of_isMinOn`, it is the least Rayleigh quotient
-`q(u) / ‖j u‖²` over the `u` with `j u ⊥ j N` and `j u ≠ 0`. -/
+/-- *The least positive eigenvalue.* For a nonnegative energy, the minimum $`q(u_0)` of the energy
+on the constrained sphere of $`(j N)^\perp` is the least positive variational eigenvalue. Together
+with {name}`TauCeti.CompactFormPair.isLeast_rayleigh_of_isMinOn`, it is the least Rayleigh quotient
+$`q(u) / \|j u\|^2` over the $`u` with $`j u \bot j N` and $`j u \ne 0`. -/
 theorem isLeast_setOf_formEigenspace_ne_bot_of_isMinOn (hq : ∀ w, 0 ≤ P.energy w)
     (hu₀ : u₀ ∈ P.unitConstraint P.formKernelImageᗮ)
     (hmin : IsMinOn P.energy (P.unitConstraint P.formKernelImageᗮ) u₀) :
@@ -350,10 +369,11 @@ theorem isLeast_setOf_formEigenspace_ne_bot_of_isMinOn (hq : ∀ w, 0 ≤ P.ener
   have h0 : u₀ = 0 := (Submodule.eq_bot_iff _).1 h u₀ (mem_formEigenspace_of_isMinOn hu₀ hmin)
   simpa [h0] using (mem_unitConstraint.1 hu₀).2
 
-/-- **The eigenvectors of the least positive eigenvalue are the Rayleigh minimizers.** For a
-nonnegative energy and a minimizer `u₀` of the energy on the constrained sphere of `(j N)ᗮ`, a
-vector `u` is an eigenvector of `q(u₀)` exactly when `j u ⊥ j N` and `q(u) = q(u₀) ‖j u‖²`, that
-is, when `u = 0` or `u` attains the least Rayleigh quotient over the kernel-orthogonal part. -/
+/-- *The eigenvectors of the least positive eigenvalue are the Rayleigh minimizers.* For a
+nonnegative energy and a minimizer {lean}`u₀` of the energy on the constrained sphere of
+$`(j N)^\perp`, a vector {lean}`u` is an eigenvector of $`q(u_0)` exactly when $`j u \bot j N` and
+$`q(u) = q(u_0) \|j u\|^2`, that is, when $`u = 0` or {lean}`u` attains the least Rayleigh quotient
+over the kernel-orthogonal part. -/
 theorem mem_formEigenspace_iff_of_isMinOn (hq : ∀ w, 0 ≤ P.energy w)
     (hu₀ : u₀ ∈ P.unitConstraint P.formKernelImageᗮ)
     (hmin : IsMinOn P.energy (P.unitConstraint P.formKernelImageᗮ) u₀) :
@@ -380,8 +400,8 @@ theorem mem_formEigenspace_iff_of_isMinOn (hq : ∀ w, 0 ≤ P.energy w)
   rwa [smul_smul, ← RCLike.ofReal_mul, mul_inv_cancel₀ (norm_ne_zero_iff.2 hu0),
     RCLike.ofReal_one, one_smul] at hmem
 
-/-- If the form domain `V` is infinite dimensional, the constrained sphere of `(j N)ᗮ` is nonempty:
-otherwise the kernel-orthogonal part would be zero and `V = N` finite dimensional. -/
+/-- If the form domain {lean}`V` is infinite dimensional, the constrained sphere of $`(j N)^\perp`
+is nonempty: otherwise the kernel-orthogonal part would be zero and $`V = N` finite dimensional. -/
 theorem unitConstraint_orthogonal_nonempty (hV : ¬FiniteDimensional 𝕜 V) :
     (P.unitConstraint P.formKernelImageᗮ).Nonempty := by
   rw [unitConstraint_nonempty_iff]

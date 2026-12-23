@@ -20,13 +20,14 @@ set_option doc.verso true
 /-!
 # The Frobenius seminorm
 
-For a linear map $`A : E \to F` ($`\Bbbk`-linear) out of a finite-dimensional inner product space, the sum
-$`\sum_i \|A b_i\|^2` over an orthonormal basis $`(b_i)` of $`E` does not depend on the basis; when $`F` is
-finite-dimensional it is the trace of $`A^\dagger A`. Its square root is the *Frobenius seminorm* (the
-Hilbert–Schmidt norm) $`\|A\|_F = \sqrt{\sum_i \|A b_i\|^2}`, the Euclidean norm of the tuple $`(A b_i)_i`. It is a
-unitarily invariant seminorm, and only the source needs to be finite-dimensional. When $`F` is
-finite-dimensional as well, $`\|A\|_F = \sqrt{\sum_i \sigma_i(A)^2}` in terms of the singular values, and the
-Frobenius seminorm controls the nuclear seminorm with the rank-sharp constant:
+For a linear map $`A : E \to F` ($`\Bbbk`-linear) out of a finite-dimensional inner product space,
+the sum $`\sum_i \|A b_i\|^2` over an orthonormal basis $`(b_i)` of $`E` does not depend on the
+basis; when $`F` is finite-dimensional it is the trace of $`A^\dagger A`. Its square root is the
+*Frobenius seminorm* (the Hilbert–Schmidt norm) $`\|A\|_F = \sqrt{\sum_i \|A b_i\|^2}`, the
+Euclidean norm of the tuple $`(A b_i)_i`. It is a unitarily invariant seminorm, and only the source
+needs to be finite-dimensional. When $`F` is finite-dimensional as well,
+$`\|A\|_F = \sqrt{\sum_i \sigma_i(A)^2}` in terms of the singular values, and the Frobenius seminorm
+controls the nuclear seminorm with the rank-sharp constant:
 $`\|A\|_1 \le \sqrt{\operatorname{rank} A}\, \|A\|_F`.
 
 In finite orthonormal source and target bases, the Frobenius seminorm equals the Frobenius
@@ -38,15 +39,16 @@ $`\delta \|X\|_F \le \|C\|_F` under a spectral gap $`\delta \le |\alpha_i - \bet
 
 ## Main declarations
 
-* {forward}`LinearMap.trace_adjoint_comp_self_eq_sum_sq_singularValues`: $`\operatorname{tr}(A^\dagger A) = \sum_i \sigma_i(A)^2`.
+* {forward}`LinearMap.trace_adjoint_comp_self_eq_sum_sq_singularValues`:
+  $`\operatorname{tr}(A^\dagger A) = \sum_i \sigma_i(A)^2`.
 * {forward}`LinearMap.frobenius_norm_toMatrix`: the Frobenius norm of the coordinate matrix in
   orthonormal bases equals the operator Frobenius seminorm.
 * {forward}`LinearMap.sq_frobenius_adjoint_comp_sub_eq_mul_sum_norm_sq`: the squared Frobenius error
   of $`P^\dagger U P - Q` is the scaled sum of the squared norms of its residual blocks.
-* {forward}`Matrix.frobenius_toEuclideanLin`: the Frobenius seminorm of {name}`Matrix.toEuclideanLin` $`A` equals
-  the scoped Frobenius norm of $`A`.
-* {forward}`LinearMap.sum_norm_apply_sq_eq_sum_norm_apply_sq`: $`\sum_i \|A b_i\|^2` is independent of the
-  orthonormal basis.
+* {forward}`Matrix.frobenius_toEuclideanLin`: the Frobenius seminorm of
+  {name}`Matrix.toEuclideanLin` $`A` equals the scoped Frobenius norm of $`A`.
+* {forward}`LinearMap.sum_norm_apply_sq_eq_sum_norm_apply_sq`: $`\sum_i \|A b_i\|^2` is independent
+  of the orthonormal basis.
 * {forward}`LinearMap.sum_sum_norm_apply_apply_sq_eq_sum_sum_norm_apply_apply_sq`: so is
   $`\sum_i \sum_j \|B(b_i, b_j)\|^2` for a bilinear map $`B`.
 * {forward}`LinearMap.frobenius_linearIsometry_comp`,
@@ -55,13 +57,13 @@ $`\delta \|X\|_F \le \|C\|_F` under a spectral gap $`\delta \le |\alpha_i - \bet
 * {forward}`LinearMap.sum_sq_norm_apply_orthonormal_le`: compression to an orthonormal family
   cannot increase the squared Frobenius sum.
 * {forward}`TauCeti.UnitarilyInvariantSeminorm.frobenius`: the Frobenius seminorm.
-* {forward}`TauCeti.UnitarilyInvariantSeminorm.frobenius_apply`: $`\|A\|_F = \sqrt{\sum_i \|A b_i\|^2}` for every
-  orthonormal basis $`(b_i)`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.frobenius_apply`:
+  $`\|A\|_F = \sqrt{\sum_i \|A b_i\|^2}` for every orthonormal basis $`(b_i)`.
 * {forward}`TauCeti.UnitarilyInvariantSeminorm.frobenius_le_frobenius_of_norm_le`: pointwise
   domination $`\|A x\| \le \|B x\|` gives $`\|A\|_F \le \|B\|_F`.
 * {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_apply_eq_sum_norm_inner_sq`:
-  $`\|A\|_F^2 = \sum_i \sum_j \|\langle c_j, A b_i\rangle\|^2` in orthonormal bases $`(b_i)` of the source and $`(c_j)` of the
-  target.
+  $`\|A\|_F^2 = \sum_i \sum_j \|\langle c_j, A b_i\rangle\|^2` in orthonormal bases $`(b_i)` of the
+  source and $`(c_j)` of the target.
 * {forward}`LinearMap.sq_frobenius_adjoint_comp_comp_inv_sqrt_smul`: the squared Frobenius seminorm
   of a normalized compression is the sum of the squared unscaled pairings divided by $`c^2`.
 * {forward}`TauCeti.UnitarilyInvariantSeminorm.frobenius_apply_eq_sqrt_sum_sq_singularValues`:
@@ -76,8 +78,8 @@ $`\delta \|X\|_F \le \|C\|_F` under a spectral gap $`\delta \le |\alpha_i - \bet
   $`\|u \otimes v\|_F = \|u\| \|v\|`.
 * {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_add` and
   {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_add_of_re_trace_adjoint_comp_eq_zero`:
-  expansion of $`\|A + B\|_F^2` via the trace pairing $`\operatorname{re} \operatorname{tr}(A^\dagger B)` and the Frobenius Pythagorean
-  identity.
+  expansion of $`\|A + B\|_F^2` via the trace pairing
+  $`\operatorname{re} \operatorname{tr}(A^\dagger B)` and the Frobenius Pythagorean identity.
 * {forward}`TauCeti.UnitarilyInvariantSeminorm.frobenius_sub_starProjection_comp_le`,
   {forward}`TauCeti.UnitarilyInvariantSeminorm.frobenius_sub_normalPart_le`:
   Frobenius contraction of the tangent–normal projection split.
@@ -114,8 +116,8 @@ theorem sum_norm_apply_sq_eq_sum_norm_apply_sq (A : E →ₗ[𝕜] F) (b : Ortho
   exact_mod_cast h
 
 omit [FiniteDimensional 𝕜 E] in
-/-- *Basis independence of the Frobenius sum of a bilinear map*: $`\sum_i \sum_j \|B(b_i, b_j)\|^2` takes the
-same value on any two orthonormal bases $`(b_i)` and $`(b'_j)` of the source. -/
+/-- *Basis independence of the Frobenius sum of a bilinear map*: $`\sum_i \sum_j \|B(b_i, b_j)\|^2`
+takes the same value on any two orthonormal bases $`(b_i)` and $`(b'_j)` of the source. -/
 theorem sum_sum_norm_apply_apply_sq_eq_sum_sum_norm_apply_apply_sq (B : E →ₗ[𝕜] E →ₗ[𝕜] F)
     (b : OrthonormalBasis ι 𝕜 E) (b' : OrthonormalBasis ι' 𝕜 E) :
     ∑ i, ∑ j, ‖B (b i) (b j)‖ ^ 2 = ∑ i, ∑ j, ‖B (b' i) (b' j)‖ ^ 2 := by
@@ -145,8 +147,8 @@ private theorem norm_frobeniusCoords (A : E →ₗ[𝕜] F) :
     ‖frobeniusCoords 𝕜 E F A‖ = √(∑ i, ‖A (stdOrthonormalBasis 𝕜 E i)‖ ^ 2) := by
   simp [frobeniusCoords, PiLp.norm_eq_of_L2]
 
-/-- The *Frobenius seminorm* (Hilbert–Schmidt norm) $`\|A\|_F = \sqrt{\sum_i \|A b_i\|^2}`, for any orthonormal
-basis $`(b_i)` of the source, as a unitarily invariant seminorm. -/
+/-- The *Frobenius seminorm* (Hilbert–Schmidt norm) $`\|A\|_F = \sqrt{\sum_i \|A b_i\|^2}`, for any
+orthonormal basis $`(b_i)` of the source, as a unitarily invariant seminorm. -/
 noncomputable def frobenius : UnitarilyInvariantSeminorm 𝕜 E F where
   toSeminorm := (normSeminorm 𝕜 _).comp (frobeniusCoords 𝕜 E F)
   map_linearIsometryEquiv_comp_comp' U V A := by
@@ -162,15 +164,15 @@ private theorem frobenius_apply_eq_norm_frobeniusCoords (A : E →ₗ[𝕜] F) :
     frobenius 𝕜 E F A = ‖frobeniusCoords 𝕜 E F A‖ :=
   (rfl)
 
-/-- The *Frobenius seminorm in an orthonormal basis*: $`\|A\|_F = \sqrt{\sum_i \|A b_i\|^2}` for every
-orthonormal basis $`(b_i)` of the source. -/
+/-- The *Frobenius seminorm in an orthonormal basis*: $`\|A\|_F = \sqrt{\sum_i \|A b_i\|^2}` for
+every orthonormal basis $`(b_i)` of the source. -/
 theorem frobenius_apply (b : OrthonormalBasis ι 𝕜 E) (A : E →ₗ[𝕜] F) :
     frobenius 𝕜 E F A = √(∑ i, ‖A (b i)‖ ^ 2) := by
   rw [← A.sum_norm_apply_sq_eq_sum_norm_apply_sq (stdOrthonormalBasis 𝕜 E) b,
     frobenius_apply_eq_norm_frobeniusCoords, norm_frobeniusCoords]
 
-/-- The square of the Frobenius seminorm is $`\sum_i \|A b_i\|^2` for every orthonormal basis $`(b_i)` of the
-source. -/
+/-- The square of the Frobenius seminorm is $`\sum_i \|A b_i\|^2` for every orthonormal basis
+$`(b_i)` of the source. -/
 theorem sq_frobenius_apply (b : OrthonormalBasis ι 𝕜 E) (A : E →ₗ[𝕜] F) :
     frobenius 𝕜 E F A ^ 2 = ∑ i, ‖A (b i)‖ ^ 2 := by
   rw [frobenius_apply b, Real.sq_sqrt (by positivity)]
@@ -185,8 +187,8 @@ theorem frobenius_le_frobenius_of_norm_le {G : Type*} [NormedAddCommGroup G]
   exact h _
 
 open scoped InnerProductSpace in
-/-- The square of the Frobenius seminorm is the sum of the squared moduli of the matrix
-coefficients $`\langle c_j, A b_i\rangle` in any orthonormal bases $`(b_i)` of the source and $`(c_j)` of the
+/-- The square of the Frobenius seminorm is the sum of the squared moduli of the matrix coefficients
+$`\langle c_j, A b_i\rangle` in any orthonormal bases $`(b_i)` of the source and $`(c_j)` of the
 target. -/
 theorem sq_frobenius_apply_eq_sum_norm_inner_sq (b : OrthonormalBasis ι 𝕜 E)
     (c : OrthonormalBasis ι' 𝕜 F) (A : E →ₗ[𝕜] F) :
@@ -194,7 +196,8 @@ theorem sq_frobenius_apply_eq_sum_norm_inner_sq (b : OrthonormalBasis ι 𝕜 E)
   simp_rw [sq_frobenius_apply b, c.sum_sq_norm_inner_right]
 
 open scoped InnerProductSpace in
-/-- The Frobenius seminorm of a rank-one map $`x \mapsto \langle v, x\rangle u` is $`\|u\| \cdot \|v\|`. -/
+/-- The Frobenius seminorm of a rank-one map $`x \mapsto \langle v, x\rangle u` is
+$`\|u\| \cdot \|v\|`. -/
 @[simp]
 theorem frobenius_rankOne (u : F) (v : E) :
     frobenius 𝕜 E F (InnerProductSpace.rankOne 𝕜 u v).toLinearMap = ‖u‖ * ‖v‖ := by
@@ -215,19 +218,23 @@ namespace LinearMap
 
 open scoped InnerProductSpace Matrix.Norms.Frobenius
 
-/-- For `0 ≤ c`, the squared Frobenius seminorm of the compression of `U` by `(√c)⁻¹ • P`
-is the sum of the squared unscaled pairings in the orthonormal basis `e`, divided by `c²`.
-The pairing is written with the translated column before the row, and `U` need not be unitary.
+/-- For {lean}`0 ≤ c`, the squared Frobenius seminorm of the compression of {lean}`U` by
+$`(\sqrt{c})^{-1} P` is the sum of the squared unscaled pairings in the orthonormal basis
+{lean}`e`, divided by $`c^2`. The pairing is written with the translated column before the row,
+and {lean}`U` need not be unitary.
 
 This generalizes the coefficient-to-moment calculation in
-`New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment` in
-\[lsernau/grh-lean, `New/Spanning/Unfolding/Moments.lean` at `72fead1`][moments]. See also
-`New.Data.hasAmplitudeBlocks_scaledPoincare` and
-`New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le` for the application to Poincaré maps in
-[`New/Spanning/SecondMoment/SpanningTheorem.lean`][short-proof].
+[New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_sq\_eq\_secondMoment][Moments-137] in
+[lsernau/grh-lean, New/Spanning/Unfolding/Moments.lean at 72fead1][moments]. See also
+[New.Data.hasAmplitudeBlocks\_scaledPoincare][SpanningTheorem-168] and
+[New.Data.sum\_hilbertSchmidtNorm\_scaledPoincare\_sq\_le][SpanningTheorem-270] for the
+application to Poincaré maps in [New/Spanning/SecondMoment/SpanningTheorem.lean][short-proof].
 
 [moments]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean
+[Moments-137]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L137
+[SpanningTheorem-168]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L168
+[SpanningTheorem-270]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L270
 -/
 theorem sq_frobenius_adjoint_comp_comp_inv_sqrt_smul [FiniteDimensional 𝕜 F] (P : E →ₗ[𝕜] F)
     (U : F →ₗ[𝕜] F) (e : OrthonormalBasis ι 𝕜 E) {c : ℝ} (hc : 0 ≤ c) :
@@ -262,9 +269,10 @@ scaled residual blocks, its squared Frobenius seminorm is the scaled sum of the 
 norms. The coefficient hypothesis pairs the translated column vector with the row vector, in
 that order; {lean}`U` need not preserve norms.
 
-This generalizes the Bessel-translate calculation
-(the source's lemma on the squared Hilbert–Schmidt norm of the difference with the Bessel translate, for amplitude blocks) in
-[grh/src/New/Spanning/Unfolding/Moments.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Moments.lean) of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). -/
+This generalizes the Bessel-translate calculation (the source's lemma on the squared Hilbert–Schmidt
+norm of the difference with the Bessel translate, for amplitude blocks) in
+[grh/src/New/Spanning/Unfolding/Moments.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Moments.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). -/
 theorem sq_frobenius_adjoint_comp_sub_eq_mul_sum_norm_sq {C I : Type*} [Fintype C] [Fintype I]
     [FiniteDimensional 𝕜 F] (P : E →ₗ[𝕜] F) (b : OrthonormalBasis (C × I) 𝕜 E) (U : F →ₗ[𝕜] F)
     (Q : E →ₗ[𝕜] E) (z : 𝕜) (A : C → C → Matrix I I 𝕜)
@@ -334,7 +342,8 @@ variable [FiniteDimensional 𝕜 F]
 
 namespace LinearMap
 
-/-- The trace of $`A^\dagger A` is the sum $`\sum_i \sigma_i(A)^2` of the squared singular values of {lean}`A`. -/
+/-- The trace of $`A^\dagger A` is the sum $`\sum_i \sigma_i(A)^2` of the squared singular values of
+{lean}`A`. -/
 theorem trace_adjoint_comp_self_eq_sum_sq_singularValues (A : E →ₗ[𝕜] F) :
     trace 𝕜 E (adjoint A ∘ₗ A) = ((A.singularValues.sum fun _ s ↦ s ^ 2 : ℝ) : 𝕜) := by
   rw [A.trace_adjoint_comp_self_eq_sum_norm_apply_sq A.rightSingularBasis]
@@ -345,7 +354,8 @@ end LinearMap
 
 namespace TauCeti.UnitarilyInvariantSeminorm
 
-/-- The *Frobenius seminorm in terms of singular values*: $`\|A\|_F = \sqrt{\sum_i \sigma_i(A)^2}`. -/
+/-- The *Frobenius seminorm in terms of singular values*: $`\|A\|_F = \sqrt{\sum_i \sigma_i(A)^2}`.
+-/
 @[simp]
 theorem frobenius_apply_eq_sqrt_sum_sq_singularValues (A : E →ₗ[𝕜] F) :
     frobenius 𝕜 E F A = √(A.singularValues.sum fun _ s ↦ s ^ 2) := by
@@ -354,10 +364,11 @@ theorem frobenius_apply_eq_sqrt_sum_sq_singularValues (A : E →ₗ[𝕜] F) :
   exact_mod_cast (A.trace_adjoint_comp_self_eq_sum_norm_apply_sq _).symm.trans
     A.trace_adjoint_comp_self_eq_sum_sq_singularValues
 
-/-- *Adjoint invariance of the Frobenius seminorm*: $`\|A^\dagger\|_F = \|A\|_F`, since {lean}`A` and {lean}`LinearMap.adjoint A` have
-the same singular values. Not {attr}`@[simp]`: {tactic}`simp` already proves it from
-{name}`frobenius_apply_eq_sqrt_sum_sq_singularValues` and {name}`LinearMap.singularValues_adjoint`,
-so the `simpNF` linter rejects the attribute. -/
+/-- *Adjoint invariance of the Frobenius seminorm*: $`\|A^\dagger\|_F = \|A\|_F`, since {lean}`A`
+and {lean}`LinearMap.adjoint A` have the same singular values. Not {attr}`@[simp]`: {tactic}`simp`
+already proves it from {name}`frobenius_apply_eq_sqrt_sum_sq_singularValues` and
+{name}`LinearMap.singularValues_adjoint`, so the {name (full := Batteries.Linter.simpNF)}`simpNF`
+linter rejects the attribute. -/
 theorem frobenius_adjoint (A : E →ₗ[𝕜] F) : frobenius 𝕜 F E A.adjoint = frobenius 𝕜 E F A := by
   simp only [frobenius_apply_eq_sqrt_sum_sq_singularValues, LinearMap.singularValues_adjoint]
 
@@ -393,7 +404,8 @@ theorem singularValues_le_frobenius (A : E →ₗ[𝕜] F) (i : ℕ) :
   · rw [A.singularValues_of_finrank_le hi]
     exact apply_nonneg _ A
 
-/-- The singular values of the Frobenius normalization $`\|A\|_F^{-1} A` are $`\sigma_i(A) / \|A\|_F`. -/
+/-- The singular values of the Frobenius normalization $`\|A\|_F^{-1} A` are
+$`\sigma_i(A) / \|A\|_F`. -/
 theorem singularValues_frobenius_inv_smul (A : E →ₗ[𝕜] F) (i : ℕ) :
     ((((TauCeti.UnitarilyInvariantSeminorm.frobenius 𝕜 E F A)⁻¹ : ℝ) : 𝕜) • A).singularValues i =
       A.singularValues i / TauCeti.UnitarilyInvariantSeminorm.frobenius 𝕜 E F A := by
@@ -429,8 +441,8 @@ theorem sq_frobenius_add (A B : E →ₗ[𝕜] F) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [LinearMap.add_apply, norm_add_sq (𝕜 := 𝕜)]
 
-/-- *Frobenius Pythagorean identity*: if $`\operatorname{re} \operatorname{tr}(A^\dagger B) = 0`, then
-$`\|A + B\|_F^2 = \|A\|_F^2 + \|B\|_F^2`. -/
+/-- *Frobenius Pythagorean identity*: if $`\operatorname{re} \operatorname{tr}(A^\dagger B) = 0`,
+then $`\|A + B\|_F^2 = \|A\|_F^2 + \|B\|_F^2`. -/
 theorem sq_frobenius_add_of_re_trace_adjoint_comp_eq_zero {A B : E →ₗ[𝕜] F}
     (h : RCLike.re (LinearMap.trace 𝕜 E (LinearMap.adjoint A ∘ₗ B)) = 0) :
     frobenius 𝕜 E F (A + B) ^ 2 = frobenius 𝕜 E F A ^ 2 + frobenius 𝕜 E F B ^ 2 := by

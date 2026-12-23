@@ -12,107 +12,133 @@ public import TauCeti.Analysis.Normed.Operator.Compact.Adjoint
 public import TauCeti.Analysis.Normed.Operator.WeaklyCompact.Bidual
 import TauCeti.Analysis.LocallyConvex.Bounded
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective limit of the duals of a normed spectrum
 
-Let `B₀ → B₁ → B₂ → ⋯` be a sequence of normed spaces with continuous linear bonding maps
-`T j : B j → B (j + 1)`. Dualizing reverses the arrows, and the projective limit of the dual
-spaces `B j′` is the space `TauCeti.dualProjectiveLimit T` of compatible families `(f j)` of
-continuous functionals, `f (j + 1) ∘ T j = f j`. It is a closed submodule of the product
-`∀ j, B j′`, and carries the subspace topology, which is the projective-limit topology given by
-the seminorms `f ↦ ‖f j‖` (`TauCeti.dualProjectiveLimit.withSeminorms`). When the scalar field
-`𝕜` is complete, the projective limit is complete (`CompleteSpace`) and completely metrizable
-(`IsCompletelyPseudoMetrizableSpace`). Over `ℝ` or `ℂ`, it is locally convex, complete, and
-metrizable, so it is a Fréchet space, and in particular a Baire and barrelled space.
-Earlier seminorms are dominated by later ones
-(`TauCeti.dualProjectiveLimit.norm_apply_le_prod_mul`), so every continuous seminorm, in
-particular the modulus of every continuous functional, is bounded by a multiple of a single
-seminorm `f ↦ ‖f j‖` (`TauCeti.dualProjectiveLimit.exists_bound_of_continuous`).
+Let $`B_0 \to B_1 \to B_2 \to \cdots` be a sequence of normed spaces with continuous linear bonding
+maps $`T j : B j \to B (j + 1)`. Dualizing reverses the arrows, and the projective limit of the dual
+spaces $`B j'` is the space {forward}`TauCeti.dualProjectiveLimit` $`T` of compatible families
+$`(f(j))` of continuous functionals, $`f (j + 1) \circ T j = f j`. It is a closed submodule of the
+product $`\prod_j B j'`, and carries the subspace topology, which is the projective-limit topology
+given by the seminorms $`f \mapsto \|f j\|` ({forward}`TauCeti.dualProjectiveLimit.withSeminorms`).
+When the scalar field $`\mathbb{k}` is complete, the projective limit is complete
+({name}`CompleteSpace`) and completely metrizable
+({name (full := TopologicalSpace.IsCompletelyPseudoMetrizableSpace)}`IsCompletelyPseudoMetrizableSpace`).
+Over $`\mathbb{R}` or $`\mathbb{C}`, it is locally convex, complete, and metrizable, so it is a
+Fréchet space, and in particular a Baire and barrelled space. Earlier seminorms are dominated by
+later ones ({forward}`TauCeti.dualProjectiveLimit.norm_apply_le_prod_mul`), so every continuous
+seminorm, in particular the modulus of every continuous functional, is bounded by a multiple of a
+single seminorm $`f \mapsto \|f j\|`
+({forward}`TauCeti.dualProjectiveLimit.exists_bound_of_continuous`).
 
-Each vector `x ∈ B j` defines the continuous functional `f ↦ f j x` on the projective limit, and
-the evaluation map `B j →L[𝕜] StrongDual 𝕜 (dualProjectiveLimit T)` is continuous for the strong
-dual topology (`TauCeti.dualProjectiveLimit.eval`) and compatible with the bonding maps. Over `ℝ`
-or `ℂ`, when the bonding maps are weakly compact, in particular when they are compact, every
-continuous functional on the projective limit is such an evaluation
-(`TauCeti.dualProjectiveLimit.exists_eval_eq`). More precisely, a linear functional bounded by
-`C * ‖f j‖` is evaluation at a vector of the next stage `B (j + 1)` of norm at most `‖T j‖ * C`
-(`TauCeti.dualProjectiveLimit.exists_norm_le_forall_apply_eq`): the functional descends to the
-image of the projection to `B j′`, where Hahn–Banach and Gantmacher's criterion for `T j`
-represent it (`ContinuousLinearMap.IsWeaklyCompact.exists_norm_le_forall_apply_eq`). Over `ℝ` or
-`ℂ`, the projective limit is barrelled, so when the bonding maps are weakly compact, a pointwise
-bounded family of continuous functionals is bounded by a single coordinate norm, so it consists of
-evaluations at a norm-bounded set of vectors of one space `B j`
-(`TauCeti.dualProjectiveLimit.exists_forall_exists_norm_le_eval_eq`,
-`TauCeti.dualProjectiveLimit.exists_subset_image_closedBall_eval`), and bounded sets of the
-strong dual `StrongDual 𝕜 (dualProjectiveLimit T)` are contained in images of stage balls under
-`eval` (`TauCeti.dualProjectiveLimit.isVonNBounded_strongDual_iff`). Unconditionally, restricting a
-strong-bidual element along the stage evaluations yields a continuous left inverse to canonical
-bidual evaluation (`TauCeti.dualProjectiveLimit.fromStrongBidual`,
-`TauCeti.dualProjectiveLimit.fromStrongBidual_applyₗ`); over `ℝ` or `ℂ`, when the bonding maps are
-weakly compact, it is also a right inverse (`TauCeti.dualProjectiveLimit.applyₗ_fromStrongBidual`),
-so `dualProjectiveLimit T` is strongly reflexive (`TauCeti.dualProjectiveLimit.bidualEquiv`), and
-the inverse of the strong transpose of this isomorphism is the canonical bidual evaluation of its
-strong dual (`TauCeti.dualProjectiveLimit.toLinearMap_bidualEquiv_arrowCongr_refl`). Over a proper
+Each vector $`x \in B j` defines the continuous functional $`f \mapsto f j x` on the projective
+limit, and the evaluation map from $`B j`, continuous and $`\mathbb{k}`-linear, into the strong dual
+{name}`StrongDual` of {forward}`TauCeti.dualProjectiveLimit` $`T` is continuous for the strong dual
+topology ({forward}`TauCeti.dualProjectiveLimit.eval`) and compatible with the bonding maps. Over
+$`\mathbb{R}` or $`\mathbb{C}`, when the bonding maps are weakly compact, in particular when they
+are compact, every continuous functional on the projective limit is such an evaluation
+({forward}`TauCeti.dualProjectiveLimit.exists_eval_eq`). More precisely, a linear functional bounded
+by $`C \cdot \|f j\|` is evaluation at a vector of the next stage $`B(j + 1)` of norm at most
+$`\|T j\| \cdot C` ({forward}`TauCeti.dualProjectiveLimit.exists_norm_le_forall_apply_eq`): the
+functional descends to the image of the projection to $`B j'`, where Hahn–Banach and Gantmacher's
+criterion for $`T j` represent it
+({name}`ContinuousLinearMap.IsWeaklyCompact.exists_norm_le_forall_apply_eq`). Over $`\mathbb{R}` or
+$`\mathbb{C}`, the projective limit is barrelled, so when the bonding maps are weakly compact, a
+pointwise bounded family of continuous functionals is bounded by a single coordinate norm, so it
+consists of evaluations at a norm-bounded set of vectors of one space $`B j`
+({forward}`TauCeti.dualProjectiveLimit.exists_forall_exists_norm_le_eval_eq`,
+{forward}`TauCeti.dualProjectiveLimit.exists_subset_image_closedBall_eval`), and bounded sets of the
+strong dual
+{forward_lean (ns := TauCeti)}`StrongDual 𝕜 (dualProjectiveLimit T)` are contained in images
+of stage balls under {forward (full := TauCeti.dualProjectiveLimit.eval)}`eval`
+({forward}`TauCeti.dualProjectiveLimit.isVonNBounded_strongDual_iff`). Unconditionally, restricting
+a strong-bidual element along the stage evaluations yields a continuous left inverse to canonical
+bidual evaluation ({forward}`TauCeti.dualProjectiveLimit.fromStrongBidual`,
+{forward}`TauCeti.dualProjectiveLimit.fromStrongBidual_applyₗ`); over $`\mathbb{R}` or
+$`\mathbb{C}`, when the bonding maps are weakly compact, it is also a right inverse
+({forward}`TauCeti.dualProjectiveLimit.applyₗ_fromStrongBidual`), so
+{forward}`TauCeti.dualProjectiveLimit` $`T` is strongly reflexive
+({forward}`TauCeti.dualProjectiveLimit.bidualEquiv`), and the inverse of the strong transpose of
+this isomorphism is the canonical bidual evaluation of its strong dual
+({forward}`TauCeti.dualProjectiveLimit.toLinearMap_bidualEquiv_arrowCongr_refl`). Over a proper
 nontrivially normed field, when the bonding maps are compact, Schauder's theorem makes each adjoint
-linking map compact (making `dualProjectiveLimit T` a Fréchet–Schwartz space over `ℝ` or `ℂ`), and
-hence every bounded subset of `dualProjectiveLimit T` has compact closure
-(`TauCeti.dualProjectiveLimit.isCompact_closure_of_isVonNBounded`), making `dualProjectiveLimit T`
-a Montel space (`TauCeti.dualProjectiveLimit.montelSpace`). No completeness or reflexivity of the
-spaces `B j` is needed.
+linking map compact (making {forward}`TauCeti.dualProjectiveLimit` $`T` a Fréchet–Schwartz space
+over $`\mathbb{R}` or $`\mathbb{C}`), and hence every bounded subset of
+{forward}`TauCeti.dualProjectiveLimit` $`T` has compact closure
+({forward}`TauCeti.dualProjectiveLimit.isCompact_closure_of_isVonNBounded`), making
+{forward}`TauCeti.dualProjectiveLimit` $`T` a Montel space
+({forward}`TauCeti.dualProjectiveLimit.montelSpace`). No completeness or reflexivity of the spaces
+$`B j` is needed.
 
-Given a topological vector space `L` with compatible continuous linear maps `ι j : B j → L`,
-`ι (j + 1) ∘ T j = ι j`, precomposition with the maps `ι j` sends a continuous functional on `L`
-to a point of the projective limit (`TauCeti.dualProjectiveLimit.precomp`). It is injective when
-the ranges of the `ι j` cover `L` (`TauCeti.dualProjectiveLimit.precomp_injective`), and
-surjective when moreover the `ι j` are injective and a linear functional on `L` is continuous as
-soon as its composites with all `ι j` are (`TauCeti.dualProjectiveLimit.precomp_surjective`). In
-the dual direction, when the `ι j` are injective and their ranges cover `L`, the stage evaluations
-glue to a canonical linear evaluation `L →ₗ[𝕜] StrongDual 𝕜 (dualProjectiveLimit T)`
-(`TauCeti.dualProjectiveLimit.evalInductive`, uniquely characterized on stages by
-`TauCeti.dualProjectiveLimit.evalInductive_unique`), which is injective when continuous functionals
-separate points of `L` and surjective when the bonding maps are weakly compact over `ℝ` or `ℂ`.
+Given a topological vector space $`L` with compatible continuous linear maps $`\iota j : B j \to L`,
+$`\iota (j + 1) \circ T j = \iota j`, precomposition with the maps $`\iota j` sends a continuous
+functional on $`L` to a point of the projective limit
+({forward}`TauCeti.dualProjectiveLimit.precomp`). It is injective when the ranges of the $`\iota j`
+cover $`L` ({forward}`TauCeti.dualProjectiveLimit.precomp_injective`), and surjective when moreover
+the $`\iota j` are injective and a linear functional on $`L` is continuous as soon as its composites
+with all $`\iota j` are ({forward}`TauCeti.dualProjectiveLimit.precomp_surjective`). In the dual
+direction, when the $`\iota j` are injective and their ranges cover $`L`, the stage evaluations glue
+to a canonical linear evaluation from $`L`, $`\mathbb{k}`-linear, into the strong dual
+{name}`StrongDual` of {forward}`TauCeti.dualProjectiveLimit` $`T`
+({forward}`TauCeti.dualProjectiveLimit.evalInductive`, uniquely characterized on stages by
+{forward}`TauCeti.dualProjectiveLimit.evalInductive_unique`), which is injective when continuous
+functionals separate points of $`L` and surjective when the bonding maps are weakly compact over
+$`\mathbb{R}` or $`\mathbb{C}`.
 
 ## Main declarations
 
-* `TauCeti.dualProjectiveLimit`: the projective limit `lim_j B j′` as a submodule of the product.
-* `TauCeti.dualProjectiveLimit.coord`, `TauCeti.dualProjectiveLimit.continuousLinearMap_ext`,
-  `TauCeti.dualProjectiveLimit.precomp_comp_coord`, `TauCeti.dualProjectiveLimit.lift`,
-  `TauCeti.dualProjectiveLimit.coord_comp_lift`, `TauCeti.dualProjectiveLimit.lift_coord`: its
-  coordinate projections to the spaces `B j′`, coordinate extensionality and compatibility for
-  continuous linear maps into `lim_j B j′`, and the universal lift assembling a compatible family
-  of coordinate maps into `lim_j B j′`.
-* `TauCeti.dualProjectiveLimit.withSeminorms`: its topology is given by the coordinate norms.
-* `TauCeti.dualProjectiveLimit.isVonNBounded_iff`: bounded sets of `lim_j B j′` are those uniformly
-  bounded in each coordinate.
-* `TauCeti.dualProjectiveLimit.eval`: the continuous evaluation map `B j →L[𝕜] (lim_k B k′)′_b`.
-* `TauCeti.dualProjectiveLimit.exists_norm_le_forall_apply_eq`: over `ℝ` or `ℂ`, when `T j` is
-  weakly compact, a functional bounded by the `j`-th coordinate norm is evaluation at a vector of
-  `B (j + 1)`, with a norm bound.
-* `TauCeti.dualProjectiveLimit.exists_forall_exists_norm_le_eval_eq`,
-  `TauCeti.dualProjectiveLimit.exists_subset_image_closedBall_eval`: over `ℝ` or `ℂ`, for weakly
-  compact bonding maps, a pointwise bounded family or set of continuous functionals lies in the
-  image of a closed ball of a single space `B j` under `eval`.
-* `TauCeti.dualProjectiveLimit.exists_eval_eq`: over `ℝ` or `ℂ`, for weakly compact bonding maps,
-  every continuous functional on the projective limit is an evaluation.
-* `TauCeti.dualProjectiveLimit.isVonNBounded_strongDual_iff`: over `ℝ` or `ℂ`, for weakly compact
-  bonding maps, bounded sets of the strong dual of `dualProjectiveLimit T` lie in images of balls
-  under `eval`.
-* `TauCeti.dualProjectiveLimit.fromStrongBidual`,
-  `TauCeti.dualProjectiveLimit.coord_comp_fromStrongBidual`: continuous left inverse to canonical
-  bidual evaluation on `dualProjectiveLimit T` (also a right inverse under weak compactness over `ℝ`
-  or `ℂ`), and its coordinate projections.
-* `TauCeti.dualProjectiveLimit.bidualEquiv`: strong reflexivity of `dualProjectiveLimit T` for
-  weakly compact bonding maps over `ℝ` or `ℂ`.
-* `TauCeti.dualProjectiveLimit.isCompact_closure_of_isVonNBounded`: over a proper nontrivially
-  normed field, for compact bonding maps, every bounded subset of `lim_j B j′` has compact closure.
-* `TauCeti.dualProjectiveLimit.montelSpace`: over a proper nontrivially normed field, for compact
-  bonding maps, `lim_j B j′` is a Montel space.
-* `TauCeti.dualProjectiveLimit.precomp`: precomposition `L′ → lim_j B j′` with compatible maps
-  `ι j : B j → L`.
-* `TauCeti.dualProjectiveLimit.evalInductive`,
-  `TauCeti.dualProjectiveLimit.evalInductive_unique`: glued evaluation `L →ₗ[𝕜] (lim_j B j′)′_b`
-  and its uniqueness from its stage composites.
+* {forward}`TauCeti.dualProjectiveLimit`: the projective limit $`\lim_j B j'` as a submodule of the
+  product.
+* {forward}`TauCeti.dualProjectiveLimit.coord`,
+  {forward}`TauCeti.dualProjectiveLimit.continuousLinearMap_ext`,
+  {forward}`TauCeti.dualProjectiveLimit.precomp_comp_coord`,
+  {forward}`TauCeti.dualProjectiveLimit.lift`,
+  {forward}`TauCeti.dualProjectiveLimit.coord_comp_lift`,
+  {forward}`TauCeti.dualProjectiveLimit.lift_coord`: its coordinate projections to the spaces
+  $`B j'`, coordinate extensionality and compatibility for continuous linear maps into
+  $`\lim_j B j'`, and the universal lift assembling a compatible family of coordinate maps into
+  $`\lim_j B j'`.
+* {forward}`TauCeti.dualProjectiveLimit.withSeminorms`: its topology is given by the coordinate
+  norms.
+* {forward}`TauCeti.dualProjectiveLimit.isVonNBounded_iff`: bounded sets of $`\lim_j B j'` are those
+  uniformly bounded in each coordinate.
+* {forward}`TauCeti.dualProjectiveLimit.eval`: the continuous evaluation map
+  $`B j \to (\lim_k B k')'_b`, continuous and $`\mathbb{k}`-linear,.
+* {forward}`TauCeti.dualProjectiveLimit.exists_norm_le_forall_apply_eq`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, when $`T j` is weakly compact, a functional bounded by the $`j`-th coordinate norm
+  is evaluation at a vector of $`B(j + 1)`, with a norm bound.
+* {forward}`TauCeti.dualProjectiveLimit.exists_forall_exists_norm_le_eval_eq`,
+  {forward}`TauCeti.dualProjectiveLimit.exists_subset_image_closedBall_eval`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, for weakly compact bonding maps, a pointwise bounded family or set of continuous
+  functionals lies in the image of a closed ball of a single space $`B j` under
+  {forward (full := TauCeti.dualProjectiveLimit.eval)}`eval`.
+* {forward}`TauCeti.dualProjectiveLimit.exists_eval_eq`: over $`\mathbb{R}` or $`\mathbb{C}`, for
+  weakly compact bonding maps, every continuous functional on the projective limit is an evaluation.
+* {forward}`TauCeti.dualProjectiveLimit.isVonNBounded_strongDual_iff`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, for weakly compact bonding maps, bounded sets of the strong dual of
+  {forward}`TauCeti.dualProjectiveLimit` $`T` lie in images of balls under
+  {forward (full := TauCeti.dualProjectiveLimit.eval)}`eval`.
+* {forward}`TauCeti.dualProjectiveLimit.fromStrongBidual`,
+  {forward}`TauCeti.dualProjectiveLimit.coord_comp_fromStrongBidual`: continuous left inverse to
+  canonical bidual evaluation on {forward}`TauCeti.dualProjectiveLimit` $`T` (also a right inverse
+  under weak compactness over $`\mathbb{R}` or $`\mathbb{C}`), and its coordinate projections.
+* {forward}`TauCeti.dualProjectiveLimit.bidualEquiv`: strong reflexivity of
+  {forward}`TauCeti.dualProjectiveLimit` $`T` for weakly compact bonding maps over $`\mathbb{R}` or
+  $`\mathbb{C}`.
+* {forward}`TauCeti.dualProjectiveLimit.isCompact_closure_of_isVonNBounded`: over a proper
+  nontrivially normed field, for compact bonding maps, every bounded subset of $`\lim_j B j'` has
+  compact closure.
+* {forward}`TauCeti.dualProjectiveLimit.montelSpace`: over a proper nontrivially normed field, for
+  compact bonding maps, $`\lim_j B j'` is a Montel space.
+* {forward}`TauCeti.dualProjectiveLimit.precomp`: precomposition $`L' \to \lim_j B j'` with
+  compatible maps $`\iota j : B j \to L`.
+* {forward}`TauCeti.dualProjectiveLimit.evalInductive`,
+  {forward}`TauCeti.dualProjectiveLimit.evalInductive_unique`: glued evaluation
+  $`L \to (\lim_j B j')'_b`, $`\mathbb{k}`-linear, and its uniqueness from its stage composites.
 
 ## References
 
@@ -135,17 +161,17 @@ variable {𝕜 : Type*} [NormedField 𝕜] {B : ℕ → Type*}
   [∀ n, NormedAddCommGroup (B n)] [∀ n, NormedSpace 𝕜 (B n)]
   (T : ∀ n, B n →L[𝕜] B (n + 1))
 
-/-- The projective limit `lim_j B j′` of the dual spaces of a sequence of normed spaces `B j`
-with bonding maps `T j : B j → B (j + 1)`: the families `(f j)` of continuous functionals on the
-spaces `B j` that are compatible with the bonding maps, `f (j + 1) ∘ T j = f j`. -/
+/-- The projective limit $`\lim_j B j'` of the dual spaces of a sequence of normed spaces $`B j`
+with bonding maps $`T j : B j \to B (j + 1)`: the families $`(f(j))` of continuous functionals on
+the spaces $`B j` that are compatible with the bonding maps, $`f (j + 1) \circ T j = f j`. -/
 def dualProjectiveLimit : Submodule 𝕜 (∀ n, StrongDual 𝕜 (B n)) where
   carrier := {f | ∀ n, (f (n + 1)).comp (T n) = f n}
   add_mem' {f g} hf hg n := by simp [add_comp, hf n, hg n]
   zero_mem' n := by simp
   smul_mem' c f hf n := by simp [smul_comp, hf n]
 
-/-- Direct `AddCommGroup` shortcut on `dualProjectiveLimit T`, avoiding nested pending synthesis
-through `Submodule.addCommGroup` when resolving strong-dual topologies. -/
+/-- Direct {name}`AddCommGroup` shortcut on {lean}`dualProjectiveLimit T`, avoiding nested pending
+synthesis through {name}`Submodule.addCommGroup` when resolving strong-dual topologies. -/
 instance : AddCommGroup (dualProjectiveLimit T) :=
   Submodule.addCommGroup (dualProjectiveLimit T)
 
@@ -193,7 +219,7 @@ variable {𝕜 : Type*} [NormedField 𝕜] {B : ℕ → Type*}
   [∀ n, NormedAddCommGroup (B n)] [∀ n, NormedSpace 𝕜 (B n)]
   (T : ∀ n, B n →L[𝕜] B (n + 1))
 
-/-- The `j`-th coordinate projection `lim_k B k′ → B j′` of the projective limit. -/
+/-- The {lean}`j`-th coordinate projection $`\lim_k B k' \to B j'` of the projective limit. -/
 def coord (j : ℕ) : dualProjectiveLimit T →L[𝕜] StrongDual 𝕜 (B j) :=
   (ContinuousLinearMap.proj j).comp (dualProjectiveLimit T).subtypeL
 
@@ -204,25 +230,26 @@ theorem coord_apply (j : ℕ) (f : dualProjectiveLimit T) :
     coord T j f = (f : ∀ n, StrongDual 𝕜 (B n)) j :=
   (rfl)
 
-/-- Two continuous linear maps into `dualProjectiveLimit T` are equal if their compositions with
-every coordinate projection `coord T n` are equal. -/
+/-- Two continuous linear maps into {lean}`dualProjectiveLimit T` are equal if their compositions
+with every coordinate projection {lean}`coord T` $`n` are equal. -/
 @[ext]
 theorem continuousLinearMap_ext {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
     {u v : E →L[𝕜] dualProjectiveLimit T}
     (h : ∀ n, (coord T n).comp u = (coord T n).comp v) : u = v :=
   ContinuousLinearMap.ext fun x ↦ Subtype.ext <| funext fun n ↦ congrArg (· x) (h n)
 
-/-- Precomposing the `(n + 1)`-st coordinate projection with `T n` gives the `n`-th coordinate
-projection. -/
+/-- Precomposing the $`(n + 1)`-st coordinate projection with {lean}`T n` gives the {lean}`n`-th
+coordinate projection. -/
 @[simp]
 theorem precomp_comp_coord (n : ℕ) :
     (ContinuousLinearMap.precomp 𝕜 (T n)).comp (coord T (n + 1)) = coord T n := by
   ext f x
   exact congr($(f.property n) x)
 
-/-- Assemble a compatible family of continuous linear maps `u n : E →L[𝕜] StrongDual 𝕜 (B n)`,
-`(ContinuousLinearMap.precomp 𝕜 (T n)).comp (u (n + 1)) = u n`, into a continuous linear map
-`E →L[𝕜] dualProjectiveLimit T`. -/
+/-- Assemble a compatible family of continuous linear maps $`u n` with
+{lean}`u : ∀ n, E →L[𝕜] StrongDual 𝕜 (B n)`,
+{lean}`∀ n, (ContinuousLinearMap.precomp 𝕜 (T n)).comp (u (n + 1)) = u n`, into a continuous linear
+map {lean}`E →L[𝕜] dualProjectiveLimit T`. -/
 def lift {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
     (u : ∀ n, E →L[𝕜] StrongDual 𝕜 (B n))
     (hu : ∀ n, (ContinuousLinearMap.precomp 𝕜 (T n)).comp (u (n + 1)) = u n) :
@@ -246,8 +273,8 @@ theorem coord_comp_lift {E : Type*} [AddCommGroup E] [Module 𝕜 E] [Topologica
   ext x z
   simp
 
-/-- Lifting the coordinate projections of an existing map `u : E →L[𝕜] dualProjectiveLimit T`
-recovers `u`. -/
+/-- Lifting the coordinate projections of an existing map {lean}`u : E →L[𝕜] dualProjectiveLimit T`
+recovers {lean}`u`. -/
 @[simp]
 theorem lift_coord {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
     (u : E →L[𝕜] dualProjectiveLimit T)
@@ -272,8 +299,9 @@ section Precomp
 variable {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L] {ι : ∀ n, B n →L[𝕜] L}
 
 variable (ι) in
-/-- Precomposition with compatible maps `ι j : B j → L` sends a continuous functional `φ` on `L`
-to the point `(φ ∘ ι j)_j` of the projective limit `lim_j B j′`. -/
+/-- Precomposition with compatible maps $`\iota j : B j \to L` sends a continuous functional
+$`\varphi` on {lean}`L` to the point $`(\varphi \circ \iota j)_j` of the projective limit
+$`\lim_j B j'`. -/
 def precomp (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n) :
     StrongDual 𝕜 L →L[𝕜] dualProjectiveLimit T :=
   lift (fun n ↦ ContinuousLinearMap.precomp 𝕜 (ι n)) fun n ↦ by
@@ -289,8 +317,8 @@ theorem coord_comp_precomp (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n) (n : �
     (coord T n).comp (precomp ι hι) = ContinuousLinearMap.precomp 𝕜 (ι n) :=
   coord_comp_lift _ _ n
 
-/-- A continuous functional on `L` is determined by its composites with the maps `ι j` when the
-ranges of these maps cover `L`. -/
+/-- A continuous functional on {lean}`L` is determined by its composites with the maps $`\iota j`
+when the ranges of these maps cover {lean}`L`. -/
 theorem precomp_injective (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x) :
     Function.Injective (precomp ι hι) := by
@@ -312,7 +340,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {B : ℕ → Type*}
 variable {T}
 
 /-- The coordinate norms increase along the projective system, up to the norms of the bonding
-maps: `‖f j‖ ≤ ‖T j‖ ⋯ ‖T (k - 1)‖ * ‖f k‖` for `j ≤ k`. -/
+maps: $`\|f j\| \le \|T j\| \cdots \|T (k - 1)\| \cdot \|f k\|` for $`j \le k`. -/
 theorem norm_apply_le_prod_mul (f : dualProjectiveLimit T) {j k : ℕ} (hjk : j ≤ k) :
     ‖(f : ∀ n, StrongDual 𝕜 (B n)) j‖ ≤
       (∏ i ∈ Finset.Ico j k, ‖T i‖) * ‖(f : ∀ n, StrongDual 𝕜 (B n)) k‖ := by
@@ -332,7 +360,7 @@ theorem norm_apply_le_prod_mul (f : dualProjectiveLimit T) {j k : ℕ} (hjk : j 
 
 variable (T) in
 /-- The topology of the projective limit is the projective-limit topology, given by the
-seminorms `f ↦ ‖f j‖`. -/
+seminorms $`f \mapsto \|f j\|`. -/
 theorem withSeminorms :
     WithSeminorms (𝕜 := 𝕜) (E := dualProjectiveLimit T) fun j : ℕ ↦
       (normSeminorm 𝕜 (StrongDual 𝕜 (B j))).comp (coord T j).toLinearMap := by
@@ -348,10 +376,11 @@ section LocallyConvex
 
 variable (T)
 
-/-- When `𝕜` is a real normed space and `dualProjectiveLimit T` carries a compatible real scalar
-action (`[NormedSpace ℝ 𝕜]`, `[Module ℝ (dualProjectiveLimit T)]`,
-`[IsScalarTower ℝ 𝕜 (dualProjectiveLimit T)]`, in particular over `ℝ` or `ℂ`), the projective
-limit of the duals of normed spaces is locally convex over `ℝ`. -/
+/-- When {lean}`𝕜` is a real normed space and {lean}`dualProjectiveLimit T` carries a compatible
+real scalar action ({lean}`[NormedSpace ℝ 𝕜]`, {lean}`[Module ℝ (dualProjectiveLimit T)]`,
+{lean}`[IsScalarTower ℝ 𝕜 (dualProjectiveLimit T)]`, in particular over $`\mathbb{R}` or
+$`\mathbb{C}`), the projective limit of the duals of normed spaces is locally convex over
+$`\mathbb{R}`. -/
 instance [NormedSpace ℝ 𝕜] [Module ℝ (dualProjectiveLimit T)]
     [IsScalarTower ℝ 𝕜 (dualProjectiveLimit T)] : LocallyConvexSpace ℝ (dualProjectiveLimit T) :=
   (withSeminorms T).toLocallyConvexSpace
@@ -359,7 +388,7 @@ instance [NormedSpace ℝ 𝕜] [Module ℝ (dualProjectiveLimit T)]
 end LocallyConvex
 
 /-- Every continuous seminorm on the projective limit is bounded by a multiple of a single
-coordinate norm `f ↦ ‖f j‖`. -/
+coordinate norm $`f \mapsto \|f j\|`. -/
 theorem exists_bound_of_continuous (q : Seminorm 𝕜 (dualProjectiveLimit T)) (hq : Continuous q) :
     ∃ j, ∃ C : ℝ≥0, ∀ f, q f ≤ C * ‖(f : ∀ n, StrongDual 𝕜 (B n)) j‖ := by
   obtain ⟨s, C, -, hC⟩ := Seminorm.bound_of_continuous (withSeminorms T) q hq
@@ -378,8 +407,8 @@ theorem exists_bound_of_continuous (q : Seminorm 𝕜 (dualProjectiveLimit T)) (
         (fun i _ ↦ by positivity) hi
   simpa [NNReal.smul_def, mul_assoc] using mul_le_mul_of_nonneg_left hsup C.coe_nonneg
 
-/-- A subset of `dualProjectiveLimit T` is von Neumann bounded if and only if each coordinate norm
-is uniformly bounded on it. -/
+/-- A subset of {lean}`dualProjectiveLimit T` is von Neumann bounded if and only if each coordinate
+norm is uniformly bounded on it. -/
 theorem isVonNBounded_iff {Q : Set (dualProjectiveLimit T)} :
     Bornology.IsVonNBounded 𝕜 Q ↔
       ∀ j, ∃ C : ℝ, ∀ f ∈ Q, ‖(f : ∀ n, StrongDual 𝕜 (B n)) j‖ ≤ C := by
@@ -388,8 +417,10 @@ theorem isVonNBounded_iff {Q : Set (dualProjectiveLimit T)} :
     coord_apply]
 
 variable (T) in
-/-- Evaluation at a vector of `B j` as a continuous linear map into the strong dual of the
-projective limit, `eval T j x f = f j x`. -/
+/-- Evaluation at a vector of {lean}`B j` as a continuous linear map into the strong dual of the
+projective limit,
+{lean}`∀ (x : B j) (f : dualProjectiveLimit T), eval T j x f = (f : ∀ n, StrongDual 𝕜 (B n)) j x`.
+-/
 def eval (j : ℕ) : B j →L[𝕜] StrongDual 𝕜 (dualProjectiveLimit T) :=
   (ContinuousLinearMap.precomp 𝕜 (coord T j)).comp (ContinuousLinearMap.apply' 𝕜 (RingHom.id 𝕜))
 
@@ -414,8 +445,8 @@ section EvalInductive
 
 variable {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L] {ι : ∀ n, B n →L[𝕜] L}
 
-/-- A vector of `B j` can be moved along the bonding maps to any later stage `B k`, without
-changing its image in `L` or its value under a compatible family of functionals. -/
+/-- A vector of {lean}`B j` can be moved along the bonding maps to any later stage {lean}`B k`,
+without changing its image in {lean}`L` or its value under a compatible family of functionals. -/
 private theorem exists_stage_eq (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (f : dualProjectiveLimit T) {j k : ℕ} (hjk : j ≤ k) (y : B j) :
     ∃ y' : B k, ι k y' = ι j y ∧
@@ -427,8 +458,8 @@ private theorem exists_stage_eq (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     exact ⟨T k y', by rw [← hι', ← hι k, coe_comp, Function.comp_apply],
       by rw [apply_succ_apply, hf']⟩
 
-/-- For injective maps `ι j`, a compatible family of functionals takes the same value on two
-vectors with the same image in `L`. -/
+/-- For injective maps {lean}`ι j`, a compatible family of functionals takes the same value on two
+vectors with the same image in {lean}`L`. -/
 private theorem apply_eq_of_eq (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (f : dualProjectiveLimit T) {j k : ℕ} {y : B j}
     {y' : B k} (h : ι j y = ι k y') :
@@ -439,9 +470,9 @@ private theorem apply_eq_of_eq (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
   · obtain ⟨z, hz, hfz⟩ := exists_stage_eq hι f hkj y'
     rw [← hfz, hinj j (h.trans hz.symm)]
 
-/-- Canonical linear evaluation from an inductive limit `L` of the spaces `B j` into the strong
-dual of `dualProjectiveLimit T`, obtained by gluing the stage evaluation maps `eval T n` along the
-injective compatible maps `ι n`. -/
+/-- Canonical linear evaluation from an inductive limit {lean}`L` of the spaces $`B j` into the
+strong dual of {lean}`dualProjectiveLimit T`, obtained by gluing the stage evaluation maps
+{lean}`eval T` $`n` along the injective compatible maps $`\iota n`. -/
 def evalInductive (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x) :
     L →ₗ[𝕜] StrongDual 𝕜 (dualProjectiveLimit T) :=
@@ -475,9 +506,9 @@ theorem evalInductive_comp_ι (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (evalInductive hι hinj hcover).comp (ι n).toLinearMap = (eval T n).toLinearMap :=
   LinearMap.ext fun z ↦ evalInductive_ι hι hinj hcover n z
 
-/-- Uniqueness of `evalInductive`: any `𝕜`-linear map from `L` into
-`StrongDual 𝕜 (dualProjectiveLimit T)` whose composite with every stage map `ι n` equals
-`eval T n` is `evalInductive hι hinj hcover`. -/
+/-- Uniqueness of {name}`evalInductive`: any {lean}`𝕜`-linear map from {lean}`L` into
+{lean}`StrongDual 𝕜 (dualProjectiveLimit T)` whose composite with every stage map $`\iota n` equals
+{lean}`eval T` $`n` is {lean}`evalInductive hι hinj hcover`. -/
 theorem evalInductive_unique (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x)
     {g : L →ₗ[𝕜] StrongDual 𝕜 (dualProjectiveLimit T)}
@@ -487,8 +518,8 @@ theorem evalInductive_unique (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
   obtain ⟨n, z, rfl⟩ := hcover x
   simpa using congrArg (· z) (hg n)
 
-/-- Every compatible family of continuous functionals on the spaces `B j` comes from a continuous
-functional on their inductive limit `L`. -/
+/-- Every compatible family of continuous functionals on the spaces $`B j` comes from a continuous
+functional on their inductive limit {lean}`L`. -/
 theorem precomp_surjective (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x)
     (hfinal : ∀ ψ : L →ₗ[𝕜] 𝕜, (∀ n, Continuous (ψ ∘ ι n)) → Continuous ψ) :
@@ -510,8 +541,8 @@ theorem evalInductive_apply_precomp (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n
   obtain ⟨n, z, rfl⟩ := hcover x
   simp
 
-/-- When continuous functionals separate the points of `L`, the glued evaluation map
-`evalInductive` is injective. -/
+/-- When continuous functionals separate the points of {lean}`L`, the glued evaluation map
+{name}`evalInductive` is injective. -/
 theorem evalInductive_injective [SeparatingDual 𝕜 L] (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n)
     (hinj : ∀ n, Function.Injective (ι n)) (hcover : ∀ x : L, ∃ n, ∃ y, ι n y = x) :
     Function.Injective (evalInductive hι hinj hcover) :=
@@ -520,9 +551,11 @@ theorem evalInductive_injective [SeparatingDual 𝕜 L] (hι : ∀ n, (ι (n + 1
 end EvalInductive
 
 variable (T) in
-/-- Restricting a continuous functional on `StrongDual 𝕜 (dualProjectiveLimit T)` along the stage
-evaluations `eval T n` produces a compatible family in `dualProjectiveLimit T`, left-inverse to
-canonical evaluation `ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜)`. -/
+/-- Restricting a continuous functional on {lean}`StrongDual 𝕜 (dualProjectiveLimit T)` along the
+stage evaluations {lean}`eval T` $`n` produces a compatible family in {lean}`dualProjectiveLimit T`,
+left-inverse to canonical evaluation
+{lean}`(ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) : dualProjectiveLimit T → StrongDual 𝕜 (StrongDual 𝕜 (dualProjectiveLimit T)))`.
+-/
 def fromStrongBidual :
     StrongDual 𝕜 (StrongDual 𝕜 (dualProjectiveLimit T)) →L[𝕜] dualProjectiveLimit T :=
   precomp (eval T) (eval_comp (T := T))
@@ -558,9 +591,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] {B : ℕ → Type*}
   [∀ n, NormedAddCommGroup (B n)] [∀ n, NormedSpace 𝕜 (B n)]
   {T : ∀ n, B n →L[𝕜] B (n + 1)}
 
-/-- A linear functional on the projective limit that is bounded by `C` times the `j`-th
-coordinate norm is evaluation at a vector of the next stage `B (j + 1)` of norm at most
-`‖T j‖ * C`, provided the bonding map `T j` is weakly compact. -/
+/-- A linear functional on the projective limit that is bounded by {lean}`C` times the {lean}`j`-th
+coordinate norm is evaluation at a vector of the next stage {lean}`B (j + 1)` of norm at most
+{lean}`‖T j‖ * C`, provided the bonding map {lean}`T j` is weakly compact. -/
 theorem exists_norm_le_forall_apply_eq {j : ℕ} (hT : (T j).IsWeaklyCompact)
     (φ : dualProjectiveLimit T →ₗ[𝕜] 𝕜) (C : ℝ≥0)
     (hφ : ∀ f, ‖φ f‖ ≤ C * ‖(f : ∀ n, StrongDual 𝕜 (B n)) j‖) :
@@ -596,10 +629,10 @@ theorem exists_norm_le_forall_apply_eq {j : ℕ} (hT : (T j).IsWeaklyCompact)
     _ = ψ ⟨_, hmem⟩ := congrArg ψ (Subtype.ext ((hπ f).trans (apply_succ_comp f j).symm))
     _ = _ := (hrep _ hmem).symm
 
-/-- **Uniform representation of bounded families.** If the bonding maps are weakly compact, in
+/-- *Uniform representation of bounded families.* If the bonding maps are weakly compact, in
 particular if they are compact, then a pointwise bounded family of continuous linear functionals
-on the projective limit `lim_j B j′` consists of evaluations at the vectors of a norm-bounded
-subset of a single space `B j`. -/
+on the projective limit $`\lim_j B j'` consists of evaluations at the vectors of a norm-bounded
+subset of a single space $`B j`. -/
 theorem exists_forall_exists_norm_le_eval_eq (hT : ∀ n, (T n).IsWeaklyCompact) {ι : Type*}
     (φ : ι → StrongDual 𝕜 (dualProjectiveLimit T))
     (hφ : ∀ f, BddAbove (Set.range fun i ↦ ‖φ i f‖)) :
@@ -624,8 +657,8 @@ theorem exists_forall_exists_norm_le_eval_eq (hT : ∀ n, (T n).IsWeaklyCompact)
   exact ⟨x, hx, ContinuousLinearMap.ext fun f ↦ (hrep f).symm⟩
 
 /-- If the bonding maps are weakly compact, in particular if they are compact, then every
-continuous linear functional on the projective limit `lim_j B j′` is evaluation at a vector of
-some space `B j`. -/
+continuous linear functional on the projective limit $`\lim_j B j'` is evaluation at a vector of
+some space $`B j`. -/
 theorem exists_eval_eq (hT : ∀ n, (T n).IsWeaklyCompact)
     (φ : StrongDual 𝕜 (dualProjectiveLimit T)) : ∃ j, ∃ x : B j, eval T j x = φ := by
   obtain ⟨j, _, h⟩ := exists_forall_exists_norm_le_eval_eq hT (fun _ : Unit ↦ φ) fun _ ↦
@@ -633,9 +666,9 @@ theorem exists_eval_eq (hT : ∀ n, (T n).IsWeaklyCompact)
   obtain ⟨x, -, hx⟩ := h ()
   exact ⟨j, x, hx⟩
 
-/-- A pointwise bounded subset of `StrongDual 𝕜 (dualProjectiveLimit T)` lies in the image of a
-closed ball of a single stage `B j` under `eval T j`, provided the bonding maps are weakly
-compact. -/
+/-- A pointwise bounded subset of {lean}`StrongDual 𝕜 (dualProjectiveLimit T)` lies in the image of
+a closed ball of a single stage $`B j` under {lean}`eval T` $`j`, provided the bonding maps are
+weakly compact. -/
 theorem exists_subset_image_closedBall_eval (hT : ∀ n, (T n).IsWeaklyCompact)
     {S : Set (StrongDual 𝕜 (dualProjectiveLimit T))}
     (hS : ∀ f, BddAbove (Set.range fun φ : S ↦ ‖(φ : StrongDual 𝕜 (dualProjectiveLimit T)) f‖)) :
@@ -646,8 +679,8 @@ theorem exists_subset_image_closedBall_eval (hT : ∀ n, (T n).IsWeaklyCompact)
   exact ⟨x, mem_closedBall_zero_iff.2 hx, heq⟩
 
 /-- For weakly compact bonding maps, a subset of the strong dual
-`StrongDual 𝕜 (dualProjectiveLimit T)` is von Neumann bounded if and only if it lies in the image
-of a closed ball of a single space `B j` under `eval T j`. -/
+{lean}`StrongDual 𝕜 (dualProjectiveLimit T)` is von Neumann bounded if and only if it lies in the
+image of a closed ball of a single space $`B j` under {lean}`eval T` $`j`. -/
 theorem isVonNBounded_strongDual_iff (hT : ∀ n, (T n).IsWeaklyCompact)
     {S : Set (StrongDual 𝕜 (dualProjectiveLimit T))} :
     Bornology.IsVonNBounded 𝕜 S ↔
@@ -657,9 +690,10 @@ theorem isVonNBounded_strongDual_iff (hT : ∀ n, (T n).IsWeaklyCompact)
     fun ⟨j, R, hS⟩ ↦
       ((NormedSpace.isVonNBounded_closedBall 𝕜 (B j) R).image (eval T j)).subset hS⟩
 
-/-- When the bonding maps are weakly compact, `fromStrongBidual T` is also a right inverse to
-canonical evaluation `ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜)`, because every continuous
-functional on `dualProjectiveLimit T` is a stage evaluation. -/
+/-- When the bonding maps are weakly compact, {lean}`fromStrongBidual T` is also a right inverse to
+canonical evaluation
+{lean}`(ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) : dualProjectiveLimit T → StrongDual 𝕜 (StrongDual 𝕜 (dualProjectiveLimit T)))`,
+because every continuous functional on {lean}`dualProjectiveLimit T` is a stage evaluation. -/
 @[simp]
 theorem applyₗ_fromStrongBidual (hT : ∀ n, (T n).IsWeaklyCompact)
     (Ψ : StrongDual 𝕜 (StrongDual 𝕜 (dualProjectiveLimit T))) :
@@ -675,16 +709,16 @@ theorem strongEval_comp_fromStrongBidual (hT : ∀ n, (T n).IsWeaklyCompact) :
   ext1 Ψ
   simp [applyₗ_fromStrongBidual hT]
 
-/-- When the bonding maps are weakly compact, canonical evaluation from `dualProjectiveLimit T`
-into its strong bidual is surjective. -/
+/-- When the bonding maps are weakly compact, canonical evaluation from
+{lean}`dualProjectiveLimit T` into its strong bidual is surjective. -/
 theorem applyₗ_id_surjective (hT : ∀ n, (T n).IsWeaklyCompact) :
     Function.Surjective (ContinuousLinearMap.applyₗ 𝕜 (RingHom.id 𝕜) :
       dualProjectiveLimit T → StrongDual 𝕜 (StrongDual 𝕜 (dualProjectiveLimit T))) :=
   fun Ψ ↦ ⟨fromStrongBidual T Ψ, applyₗ_fromStrongBidual hT Ψ⟩
 
-/-- **Strong reflexivity of the dual projective limit.** When the bonding maps are weakly compact,
+/-- *Strong reflexivity of the dual projective limit.* When the bonding maps are weakly compact,
 in particular when they are compact, canonical evaluation is a topological linear isomorphism from
-`dualProjectiveLimit T` onto its strong bidual. -/
+{lean}`dualProjectiveLimit T` onto its strong bidual. -/
 def bidualEquiv (hT : ∀ n, (T n).IsWeaklyCompact) :
     dualProjectiveLimit T ≃L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 (dualProjectiveLimit T)) :=
   ContinuousLinearEquiv.ofContinuousLinearMap
@@ -717,15 +751,15 @@ theorem bidualEquiv_symm_apply_apply (hT : ∀ n, (T n).IsWeaklyCompact)
     ((bidualEquiv hT).symm Ψ : ∀ n, StrongDual 𝕜 (B n)) j x = Ψ (eval T j x) := by
   rw [← eval_apply, ← bidualEquiv_apply_apply hT, (bidualEquiv hT).apply_symm_apply]
 
-/-- Under weak compactness, the inverse of `bidualEquiv hT` as a continuous linear map is
-`fromStrongBidual T`, obtained by restricting along the stage evaluations. -/
+/-- Under weak compactness, the inverse of {lean}`bidualEquiv hT` as a continuous linear map is
+{lean}`fromStrongBidual T`, obtained by restricting along the stage evaluations. -/
 @[simp]
 theorem toContinuousLinearMap_bidualEquiv_symm (hT : ∀ n, (T n).IsWeaklyCompact) :
     (bidualEquiv hT).symm.toContinuousLinearMap = fromStrongBidual T := by
   simp [bidualEquiv]
 
-/-- The inverse of the strong transpose of `bidualEquiv hT` is the canonical strong-bidual
-evaluation map of `StrongDual 𝕜 (dualProjectiveLimit T)`. -/
+/-- The inverse of the strong transpose of {lean}`bidualEquiv hT` is the canonical strong-bidual
+evaluation map of {lean}`StrongDual 𝕜 (dualProjectiveLimit T)`. -/
 @[simp]
 theorem toLinearMap_bidualEquiv_arrowCongr_refl (hT : ∀ n, (T n).IsWeaklyCompact) :
     ((bidualEquiv hT).arrowCongr (.refl 𝕜 𝕜)).toLinearMap =
@@ -733,7 +767,8 @@ theorem toLinearMap_bidualEquiv_arrowCongr_refl (hT : ∀ n, (T n).IsWeaklyCompa
   (bidualEquiv hT).toLinearMap_arrowCongr_refl_of_forall_apply_eq (bidualEquiv_apply_apply hT)
 
 /-- When the bonding maps are weakly compact, in particular when they are compact, the glued
-evaluation map `evalInductive` is surjective onto `StrongDual 𝕜 (dualProjectiveLimit T)`. -/
+evaluation map {name}`evalInductive` is surjective onto
+{lean}`StrongDual 𝕜 (dualProjectiveLimit T)`. -/
 theorem evalInductive_surjective {L : Type*} [AddCommGroup L] [Module 𝕜 L] [TopologicalSpace L]
     {ι : ∀ n, B n →L[𝕜] L} (hT : ∀ n, (T n).IsWeaklyCompact)
     (hι : ∀ n, (ι (n + 1)).comp (T n) = ι n) (hinj : ∀ n, Function.Injective (ι n))
@@ -751,8 +786,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [ProperSpace 𝕜] {B : �
   [∀ n, NormedAddCommGroup (B n)] [∀ n, NormedSpace 𝕜 (B n)]
   {T : ∀ n, B n →L[𝕜] B (n + 1)}
 
-/-- **Montel compactness of the dual projective limit.** When every bonding map `T n` is compact,
-every von Neumann bounded subset of `dualProjectiveLimit T` has compact closure. -/
+/-- *Montel compactness of the dual projective limit.* When every bonding map $`T n` is compact,
+every von Neumann bounded subset of {lean}`dualProjectiveLimit T` has compact closure. -/
 theorem isCompact_closure_of_isVonNBounded (hT : ∀ n, IsCompactOperator (T n))
     {A : Set (dualProjectiveLimit T)} (hA : Bornology.IsVonNBounded 𝕜 A) :
     IsCompact (closure A) := by
@@ -769,13 +804,13 @@ theorem isCompact_closure_of_isVonNBounded (hT : ∀ n, IsCompactOperator (T n))
       closure_minimal (fun f hf n _ ↦ subset_closure (Set.mem_image_of_mem (coord T n) hf))
         ((isClosed_set_pi fun _ _ ↦ isClosed_closure).preimage continuous_subtypeVal)
 
-/-- When every bonding map `T n` is compact, `dualProjectiveLimit T` is a Montel space. -/
+/-- When every bonding map $`T n` is compact, {lean}`dualProjectiveLimit T` is a Montel space. -/
 theorem montelSpace (hT : ∀ n, IsCompactOperator (T n)) :
     MontelSpace 𝕜 (dualProjectiveLimit T) :=
   ⟨fun _ hclosed hA ↦
     (isCompact_closure_of_isVonNBounded hT hA).of_isClosed_subset hclosed subset_closure⟩
 
-/-- When every bonding map `T n` is compact, bounded subsets of `dualProjectiveLimit T` are
+/-- When every bonding map $`T n` is compact, bounded subsets of {lean}`dualProjectiveLimit T` are
 totally bounded. -/
 theorem totallyBounded_of_isVonNBounded (hT : ∀ n, IsCompactOperator (T n))
     {A : Set (dualProjectiveLimit T)} (hA : Bornology.IsVonNBounded 𝕜 A) :

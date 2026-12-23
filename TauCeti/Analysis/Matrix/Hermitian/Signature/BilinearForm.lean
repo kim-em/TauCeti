@@ -12,16 +12,19 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signature of a family of real bilinear forms
 
-For a family of symmetric nondegenerate real bilinear forms on a fixed vector space,
-assume each evaluation at a pair of vectors is continuous on a preconnected parameter set.
-Then both inertia indices (`IsPreconnected.sigNeg_eq` and `IsPreconnected.sigPos_eq`) and
-their difference (`IsPreconnected.sigPos_sub_sigNeg_eq`) are constant there.
+For a family of symmetric nondegenerate real bilinear forms on a fixed vector space, assume each
+evaluation at a pair of vectors is continuous on a preconnected parameter set. Then both inertia
+indices ({forward}`IsPreconnected.sigNeg_eq` and {forward}`IsPreconnected.sigPos_eq`) and their
+difference ({forward}`IsPreconnected.sigPos_sub_sigNeg_eq`) are constant there.
 
-This extends `ContinuousLinearMap.sigNeg_toBilinForm_eq_of_isPreconnected` to algebraic
+This extends {name}`ContinuousLinearMap.sigNeg_toBilinForm_eq_of_isPreconnected` to algebraic
 bilinear forms without choosing a topology on the vector space in the statement.
 Negating the family exchanges the two indices. In infinite dimension both indices
 are zero by convention.

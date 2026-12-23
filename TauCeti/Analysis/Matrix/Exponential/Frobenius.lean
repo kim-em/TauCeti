@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.Analysis.Matrix.Exponential.Spectrum
 
+set_option doc.verso true
+
 /-!
 # Frobenius bounds for Hermitian matrix exponentials
 
-The distance from `exp X` to the identity is controlled by its distance to `exp (-X)`.
+The distance from $`\exp X` to the identity is controlled by its distance to $`\exp (-X)`.
 For a Hermitian Cartan parameter the latter difference is twice the part of the exponential
 that exchanges the two sign spaces of the defining involution.
 -/

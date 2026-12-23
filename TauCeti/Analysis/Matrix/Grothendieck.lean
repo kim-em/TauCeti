@@ -8,55 +8,65 @@ module
 public import TauCeti.Analysis.Matrix.InnerProductSup
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.Probability.Distributions.Gaussian.L2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grothendieck's inequality for matrices
 
-Let `a` be a finite scalar matrix with `|∑ i, ∑ j, a i j * s i * t j| ≤ C` whenever all scalars
-`s i`, `t j` have absolute value at most one. Grothendieck's inequality bounds
-`|∑ i, ∑ j, a i j * ⟪u i, v j⟫|` by a universal constant times `C`, for all families of vectors of
-norm at most one in any inner product space. We prove it with the constants `κ_ℝ = 8` over the
-reals and `κ_𝕜 = 16` over any `RCLike` field; these constants are not optimal.
+Let $`a` be a finite scalar matrix with
+$`\left|\sum_i \sum_j a(i, j) \cdot s(i) \cdot t(j)\right| \le C` whenever all scalars $`s(i)`,
+$`t(j)` have absolute value at most one. Grothendieck's inequality bounds
+$`\left|\sum_i \sum_j a(i, j) \cdot \langle u(i), v(j) \rangle\right|` by a universal constant times
+$`C`, for all families of vectors of norm at most one in any inner product space. We prove it with
+the constants $`\kappa_{\mathbb{R}} = 8` over the reals and $`\kappa_{\mathbb{k}} = 16` over any
+{name}`RCLike` field; these constants are not optimal.
 
 ## The real case
 
-The proof is the Gaussian truncation argument. By `Matrix.innerProductSup_le_iff` it suffices to
-treat a finite-dimensional real inner product space `E`. Its vectors embed isometrically into
-`L²` of the standard Gaussian measure on `E` by `TauCeti.Probability.gaussianL2`; write `uᴹ` for
-the observable of `u` clipped at height `M > 0`. Splitting
-`⟪u, v⟫ = ⟪uᴹ, vᴹ⟫ + ⟪uᴹ, v - vᴹ⟫ + ⟪u - uᴹ, v⟫` in `L²`:
+The proof is the Gaussian truncation argument. By {name}`Matrix.innerProductSup_le_iff` it suffices
+to treat a finite-dimensional real inner product space $`E`. Its vectors embed isometrically into
+$`L^2` of the standard Gaussian measure on $`E` by {name}`TauCeti.Probability.gaussianL2`; write
+$`u^M` for the observable of $`u` clipped at height $`M > 0`. Splitting
+$`\langle u, v\rangle = \langle u^M, v^M\rangle + \langle u^M, v - v^M\rangle + \langle u - u^M, v\rangle`
+in $`L^2`:
 
-* the first part is the integral of `∑ i, ∑ j, a i j * uᵢᴹ(y) * vⱼᴹ(y)`, which is at most
-  `C * M ^ 2` pointwise because the clipped observables are bounded by `M`;
-* the clipping errors have `L²` norm at most `√3 / (4 * M)`, so the other two parts are bounded
-  through `Γ(a) = Matrix.innerProductSup a`, which applies in every real inner product space.
+* the first part is the integral of $`\sum_i \sum_j a(i, j) \cdot u_i^M(y) \cdot v_j^M(y)`, which is
+  at most $`C \cdot M^2` pointwise because the clipped observables are bounded by $`M`;
+* the clipping errors have $`L^2` norm at most $`\sqrt{3} / (4 \cdot M)`, so the other two parts are
+  bounded through $`\Gamma(a)`, defined as {name}`Matrix.innerProductSup` applied to $`a`, which
+  applies in every real inner product space.
 
-This gives the absorption inequality `Γ(a) ≤ C * M ^ 2 + Γ(a) * √3 / (2 * M)`
-(`Matrix.innerProductSup_le_mul_sq_add`); at `M = 2` it yields `Γ(a) ≤ 8 * C`.
+This gives the absorption inequality
+$`\Gamma(a) \le C \cdot M^2 + \Gamma(a) \cdot \sqrt{3} / (2 \cdot M)`
+({forward}`Matrix.innerProductSup_le_mul_sq_add`); at $`M = 2` it yields $`\Gamma(a) \le 8 \cdot C`.
 
-## The `RCLike` case
+## The {name}`RCLike` case
 
-Over an `RCLike` field, rotate the sum by a scalar `ω` of norm at most one to make it real and
-nonnegative, and regard the space as a real inner product space via
-`InnerProductSpace.rclikeToReal`. The real part of the rotated sum is the sum of two real
-bilinear expressions, with coefficient matrices `re (ω * a i j)` and `im (ω * a i j)`, both of
-which inherit the scalar bound `C`. Applying the real inequality twice gives `16 * C`.
+Over an {name}`RCLike` field, rotate the sum by a scalar $`\omega` of norm at most one to make it
+real and nonnegative, and regard the space as a real inner product space via
+{name}`InnerProductSpace.rclikeToReal`. The real part of the rotated sum is the sum of two real
+bilinear expressions, with coefficient matrices $`re(\omega \cdot a(i, j))` and
+$`im(\omega \cdot a(i, j))`, both of which inherit the scalar bound $`C`. Applying the real
+inequality twice gives $`16 \cdot C`.
 
 ## Main declarations
 
-* `Matrix.abs_sum_sum_mul_mul_le_mul_sq`: the scalar bound rescaled to scalars bounded by `M`.
-* `Matrix.innerProductSup_le_mul_sq_add`: the absorption inequality.
-* `Matrix.innerProductSup_le_eight_mul`: `Γ(a) ≤ 8 * C`.
-* `Matrix.abs_sum_sum_mul_inner_le_eight_mul`: the real Grothendieck inequality in any real inner
-  product space.
-* `Matrix.abs_sum_sum_map_mul_mul_mul_le`: real-linear images of a rotated `RCLike` matrix inherit
-  its scalar bound.
-* `Matrix.norm_sum_sum_mul_inner_le_sixteen_mul`: the Grothendieck inequality over `RCLike`
-  scalars, in any inner product space.
+* {forward}`Matrix.abs_sum_sum_mul_mul_le_mul_sq`: the scalar bound rescaled to scalars bounded by
+  $`M`.
+* {forward}`Matrix.innerProductSup_le_mul_sq_add`: the absorption inequality.
+* {forward}`Matrix.innerProductSup_le_eight_mul`: $`\Gamma(a) \le 8 \cdot C`.
+* {forward}`Matrix.abs_sum_sum_mul_inner_le_eight_mul`: the real Grothendieck inequality in any real
+  inner product space.
+* {forward}`Matrix.abs_sum_sum_map_mul_mul_mul_le`: real-linear images of a rotated {name}`RCLike`
+  matrix inherit its scalar bound.
+* {forward}`Matrix.norm_sum_sum_mul_inner_le_sixteen_mul`: the Grothendieck inequality over
+  {name}`RCLike` scalars, in any inner product space.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §8.1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §8.1.
 -/
 
 public section
@@ -68,8 +78,8 @@ namespace Matrix
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- A bound `C` on `|∑ i, ∑ j, a i j * s i * t j|` for scalars of absolute value at most one
-rescales to the bound `C * M ^ 2` for scalars of absolute value at most `M`. -/
+/-- A bound {lean}`C` on {lean}`|∑ i, ∑ j, a i j * s i * t j|` for scalars of absolute value at most
+one rescales to the bound $`C \cdot M^2` for scalars of absolute value at most {lean}`M`. -/
 theorem abs_sum_sum_mul_mul_le_mul_sq (a : Matrix ι κ ℝ) {C : ℝ}
     (h : ∀ (s : ι → ℝ) (t : κ → ℝ), (∀ i, |s i| ≤ 1) → (∀ j, |t j| ≤ 1) →
       |∑ i, ∑ j, a i j * s i * t j| ≤ C)
@@ -147,8 +157,9 @@ private theorem abs_sum_sum_mul_inner_le_mul_sq_add {E : Type*} [NormedAddCommGr
   linarith
 
 /-- The absorption inequality of the Gaussian truncation proof of Grothendieck's inequality: if
-`|∑ i, ∑ j, a i j * s i * t j| ≤ C` for all scalars of absolute value at most one, then
-`Γ(a) ≤ C * M ^ 2 + Γ(a) * √3 / (2 * M)` for every clipping height `M > 0`. -/
+$`\left|\sum_i \sum_j a(i, j) \cdot s(i) \cdot t(j)\right| \le C` for all scalars of absolute value
+at most one, then $`\Gamma(a) \le C \cdot M^2 + \Gamma(a) \cdot \sqrt{3} / (2 \cdot M)` for every
+clipping height $`M > 0`. -/
 theorem innerProductSup_le_mul_sq_add (a : Matrix ι κ ℝ) {C : ℝ}
     (h : ∀ (s : ι → ℝ) (t : κ → ℝ), (∀ i, |s i| ≤ 1) → (∀ j, |t j| ≤ 1) →
       |∑ i, ∑ j, a i j * s i * t j| ≤ C)
@@ -156,9 +167,9 @@ theorem innerProductSup_le_mul_sq_add (a : Matrix ι κ ℝ) {C : ℝ}
     a.innerProductSup ≤ C * M ^ 2 + a.innerProductSup * √3 / (2 * M) :=
   innerProductSup_le_iff.2 fun _ _ hu hv ↦ a.abs_sum_sum_mul_inner_le_mul_sq_add h hM hu hv
 
-/-- **Grothendieck's inequality** in terms of `Γ(a) = Matrix.innerProductSup a`: if
-`|∑ i, ∑ j, a i j * s i * t j| ≤ C` for all real scalars of absolute value at most one, then
-`Γ(a) ≤ 8 * C`. -/
+/-- *Grothendieck's inequality* in terms of $`\Gamma(a)`, defined as {name}`Matrix.innerProductSup`
+applied to $`a`: if $`\left|\sum_i \sum_j a(i, j) \cdot s(i) \cdot t(j)\right| \le C` for all real
+scalars of absolute value at most one, then $`\Gamma(a) \le 8 \cdot C`. -/
 theorem innerProductSup_le_eight_mul (a : Matrix ι κ ℝ) {C : ℝ}
     (h : ∀ (s : ι → ℝ) (t : κ → ℝ), (∀ i, |s i| ≤ 1) → (∀ j, |t j| ≤ 1) →
       |∑ i, ∑ j, a i j * s i * t j| ≤ C) :
@@ -167,10 +178,10 @@ theorem innerProductSup_le_eight_mul (a : Matrix ι κ ℝ) {C : ℝ}
   have hsqrt : √3 ≤ 2 := Real.sqrt_le_iff.2 ⟨zero_le_two, by norm_num⟩
   nlinarith [mul_le_mul_of_nonneg_left hsqrt a.innerProductSup_nonneg]
 
-/-- **Grothendieck's inequality** over the reals, with constant `κ_ℝ = 8`: if
-`|∑ i, ∑ j, a i j * s i * t j| ≤ C` for all real scalars of absolute value at most one, then
-`|∑ i, ∑ j, a i j * ⟪u i, v j⟫| ≤ 8 * C` for all families of vectors of norm at most one in any
-real inner product space. -/
+/-- *Grothendieck's inequality* over the reals, with constant $`\kappa_{\mathbb{R}} = 8`: if
+$`\left|\sum_i \sum_j a(i, j) \cdot s(i) \cdot t(j)\right| \le C` for all real scalars of absolute
+value at most one, then {lean}`|∑ i, ∑ j, a i j * ⟪u i, v j⟫_ℝ| ≤ 8 * C` for all families of vectors
+of norm at most one in any real inner product space. -/
 theorem abs_sum_sum_mul_inner_le_eight_mul {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (a : Matrix ι κ ℝ) {C : ℝ}
     (h : ∀ (s : ι → ℝ) (t : κ → ℝ), (∀ i, |s i| ≤ 1) → (∀ j, |t j| ≤ 1) →
@@ -181,9 +192,10 @@ theorem abs_sum_sum_mul_inner_le_eight_mul {E : Type*} [NormedAddCommGroup E]
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- If `‖∑ i, ∑ j, a i j * s i * t j‖ ≤ C` for all scalars of norm at most one, then for every
-`ω` of norm at most one and every real-linear functional `φ` with `|φ z| ≤ ‖z‖` (such as `re` or
-`im`), the real matrix `φ (ω * a i j)` satisfies the same bound `C` on real scalars of absolute
+/-- If {lean}`‖∑ i, ∑ j, a i j * s i * t j‖ ≤ C` for all scalars of norm at most one, then for every
+{lean}`ω` of norm at most one and every real-linear functional {lean}`φ` with
+$`|\varphi z| \le \|z\|` (such as {name}`RCLike.re` or $`\operatorname{im}`), the real matrix
+$`\varphi(\omega \cdot a(i, j))` satisfies the same bound {lean}`C` on real scalars of absolute
 value at most one. -/
 theorem abs_sum_sum_map_mul_mul_mul_le (a : Matrix ι κ 𝕜) {C : ℝ}
     (h : ∀ (s : ι → 𝕜) (t : κ → 𝕜), (∀ i, ‖s i‖ ≤ 1) → (∀ j, ‖t j‖ ≤ 1) →
@@ -204,11 +216,11 @@ theorem abs_sum_sum_map_mul_mul_mul_le (a : Matrix ι κ 𝕜) {C : ℝ}
     (h _ _ (fun i ↦ by simpa using hs i) (fun j ↦ by simpa using ht j)) (norm_nonneg _)
     zero_le_one).trans_eq (one_mul C)
 
-/-- **Grothendieck's inequality** over an `RCLike` field, with constant `κ_𝕜 = 16`: if
-`‖∑ i, ∑ j, a i j * s i * t j‖ ≤ C` for all scalars of norm at most one, then
-`‖∑ i, ∑ j, a i j * ⟪u i, v j⟫‖ ≤ 16 * C` for all families of vectors of norm at most one in any
-inner product space over `𝕜`. Over `ℝ`, `Matrix.abs_sum_sum_mul_inner_le_eight_mul` gives the
-constant `8`. -/
+/-- *Grothendieck's inequality* over an {name}`RCLike` field, with constant
+$`\kappa_{\mathbb{k}} = 16`: if {lean}`∀ (s : ι → 𝕜) (t : κ → 𝕜), ‖∑ i, ∑ j, a i j * s i * t j‖ ≤ C`
+for all scalars of norm at most one, then {lean}`‖∑ i, ∑ j, a i j * ⟪u i, v j⟫_𝕜‖ ≤ 16 * C` for all
+families of vectors of norm at most one in any inner product space over {lean}`𝕜`. Over
+$`\mathbb{R}`, {name}`Matrix.abs_sum_sum_mul_inner_le_eight_mul` gives the constant $`8`. -/
 theorem norm_sum_sum_mul_inner_le_sixteen_mul {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] (a : Matrix ι κ 𝕜) {C : ℝ}
     (h : ∀ (s : ι → 𝕜) (t : κ → 𝕜), (∀ i, ‖s i‖ ≤ 1) → (∀ j, ‖t j‖ ≤ 1) →

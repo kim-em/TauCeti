@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LaxMilgram
 import TauCeti.Analysis.Variational.QuadraticEnergy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variational solutions with a lifting
 
-Let `B` be a bounded bilinear form on a real seminormed space `H`, and let `S : V →L[ℝ] H`
-map a complete real Hilbert space into `H`. If `B` is coercive on `V` through `S`, the
-Lax–Milgram correction gives a bounded linear map from `(g, ℓ)` to `u = g + S w`, where
-`B(u, S v) = ℓ v` for every `v : V`.
+Let $`B` be a bounded bilinear form on a real seminormed space $`H`, and let
+$`S \colon V \to H` be a continuous linear map from a complete real Hilbert space $`V` into $`H`.
+If $`B` is coercive on $`V` through $`S`, the Lax–Milgram correction gives a bounded linear map
+from $`(g, \mathcal{l})` to $`u = g + S w`, where $`B(u, S v) = \mathcal{l} v` for every $`v : V`.
 
-This is the lifting construction for nonhomogeneous boundary values: one takes `H = H¹(Ω)`,
-`V = H¹₀(Ω)` and `S` the inclusion. It requires neither symmetry of `B` nor completeness of `H`.
+This is the lifting construction for nonhomogeneous boundary values: one takes $`H = H^1(\Omega)`,
+$`V = H^1_0(\Omega)` and $`S` the inclusion. It requires neither symmetry of $`B` nor completeness
+of $`H`.
 
 ## Dirichlet's principle
 
 For a symmetric form the solution is also characterized variationally. Put
-`J(w) = B(g + S w, g + S w) / 2 - ℓ w` on `V`, the energy of the candidate `g + S w`. If `B` is
-nonnegative on the image of `S`, then `w₀` minimizes `J` exactly when `u = g + S w₀` solves
-`B(u, S v) = ℓ v` for every `v : V` (`ContinuousLinearMap.isMinOn_iff_forall_apply_eq`, in
-`TauCeti.Analysis.Variational.QuadraticEnergy`). When `B` is moreover coercive on `V` through `S`,
-the minimizers are exactly the `w₀` with `g + S w₀` the lifted solution
-(`IsCoercive.isMinOn_iff_solutionWithLifting_eq`). When `S` is injective, as for the inclusion of
-a subspace, `w` is determined by `u = g + S w`, and minimizing `J` is minimizing
-`B(u, u) / 2 - ℓ (u - g)` over the affine space `g + S V`.
+$`J(w) = B(g + S w, g + S w) / 2 - \mathcal{l} w` on $`V`, the energy of the candidate $`g + S w`.
+If $`B` is nonnegative on the image of $`S`, then $`w_0` minimizes $`J` exactly when
+$`u = g + S w_0` solves $`B(u, S v) = \mathcal{l} v` for every $`v : V`
+({name}`ContinuousLinearMap.isMinOn_iff_forall_apply_eq`, in
+{module}`TauCeti.Analysis.Variational.QuadraticEnergy`). When $`B` is moreover coercive on $`V`
+through $`S`, the minimizers are exactly the $`w_0` with $`g + S w_0` the lifted solution
+({forward}`IsCoercive.isMinOn_iff_solutionWithLifting_eq`). When $`S` is injective, as for the
+inclusion of a subspace, $`w` is determined by $`u = g + S w`, and minimizing $`J` is minimizing
+$`B(u, u) / 2 - \mathcal{l} (u - g)` over the affine space $`g + S V`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.2.1–§6.2.2, and §2.2.5, Theorem 17
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.2.1–§6.2.2, and §2.2.5, Theorem 17
   (Dirichlet's principle for Poisson's equation).
 -/
 
@@ -47,8 +52,9 @@ variable {H V : Type*} [SeminormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   {B : H →L[ℝ] H →L[ℝ] ℝ} {S : V →L[ℝ] H}
 
-/-- The variational solution with lifting `g` and forcing `ℓ`, jointly bounded and linear in
-these data. The correction solves the equation with forcing `ℓ - B(g, S ·)`. -/
+/-- The variational solution with lifting $`g` and forcing $`\mathcal{l}`, jointly bounded and
+linear in these data. The correction solves the equation with forcing
+$`\mathcal{l} - B(g, S \cdot)`. -/
 def solutionWithLifting (h : IsCoercive (B.bilinearComp S S)) :
     (H × StrongDual ℝ V) →L[ℝ] H :=
   let T := S.comp h.solutionOfFunctional
@@ -63,7 +69,7 @@ theorem solutionWithLifting_apply (h : IsCoercive (B.bilinearComp S S))
     simp [ContinuousLinearMap.bilinearComp_apply]
   simp [solutionWithLifting, hB, sub_eq_add_neg, add_comm, add_left_comm]
 
-/-- The lifted solution satisfies the variational equation on the image of `S`. -/
+/-- The lifted solution satisfies the variational equation on the image of {lean}`S`. -/
 @[simp]
 theorem apply_solutionWithLifting (h : IsCoercive (B.bilinearComp S S))
     (g : H) (ℓ : StrongDual ℝ V) (v : V) :
@@ -74,7 +80,7 @@ theorem apply_solutionWithLifting (h : IsCoercive (B.bilinearComp S S))
     ContinuousLinearMap.comp_apply] at heq
   linarith
 
-/-- The lifted solution differs from its lifting by a vector in the image of `S`. -/
+/-- The lifted solution differs from its lifting by a vector in the image of {lean}`S`. -/
 theorem solutionWithLifting_sub_mem_range (h : IsCoercive (B.bilinearComp S S))
     (g : H) (ℓ : StrongDual ℝ V) :
     h.solutionWithLifting (g, ℓ) - g ∈ Set.range S := by
@@ -101,7 +107,8 @@ theorem solutionWithLifting_eq_iff (h : IsCoercive (B.bilinearComp S S))
       linarith
     rw [solutionWithLifting_apply, ← hwsol, hwu]
 
-/-- Liftings yield the same solution exactly when their difference lies in the image of `S`. -/
+/-- Liftings yield the same solution exactly when their difference lies in the image of {lean}`S`.
+-/
 theorem solutionWithLifting_eq_iff_sub_mem_range (h : IsCoercive (B.bilinearComp S S))
     (g g' : H) (ℓ : StrongDual ℝ V) :
     h.solutionWithLifting (g, ℓ) = h.solutionWithLifting (g', ℓ) ↔
@@ -120,8 +127,8 @@ theorem solutionWithLifting_eq_iff_sub_mem_range (h : IsCoercive (B.bilinearComp
     rw [map_sub, hw, hw']
     abel
 
-/-- Replacing the lifting `g` by the lifted solution for `(g, ℓ')` leaves the solution for
-`(g, ℓ)` unchanged. -/
+/-- Replacing the lifting {lean}`g` by the lifted solution for $`(g, \mathcal{l}')` leaves the
+solution for $`(g, \mathcal{l})` unchanged. -/
 @[simp]
 theorem solutionWithLifting_solutionWithLifting (h : IsCoercive (B.bilinearComp S S))
     (g : H) (ℓ' ℓ : StrongDual ℝ V) :
@@ -137,7 +144,7 @@ theorem solutionWithLifting_zero (h : IsCoercive (B.bilinearComp S S))
     h.solutionWithLifting (0, ℓ) = S (h.solutionOfFunctional ℓ) := by
   simp [solutionWithLifting_apply]
 
-/-- A lifting in the image of `S` gives the homogeneous-boundary solution. -/
+/-- A lifting in the image of {lean}`S` gives the homogeneous-boundary solution. -/
 @[simp]
 theorem solutionWithLifting_map (h : IsCoercive (B.bilinearComp S S))
     (w : V) (ℓ : StrongDual ℝ V) :
@@ -145,9 +152,10 @@ theorem solutionWithLifting_map (h : IsCoercive (B.bilinearComp S S))
   rw [← h.solutionWithLifting_zero ℓ]
   exact (h.solutionWithLifting_eq_iff_sub_mem_range _ _ ℓ).2 ⟨w, by simp⟩
 
-/-- **Dirichlet's principle for the lifted solution.** Let `B` be symmetric and coercive on `V`
-through `S`. Then `w₀` minimizes the energy `J(w) = B(g + S w, g + S w) / 2 - ℓ w` on `V` exactly
-when `g + S w₀` is the lifted solution for `(g, ℓ)`. -/
+/-- *Dirichlet's principle for the lifted solution.* Let {lean}`B` be symmetric and coercive on
+{lean}`V` through {lean}`S`. Then {lean}`w₀` minimizes the energy
+$`J(w) = B(g + S w, g + S w) / 2 - \mathcal{l} w` on {lean}`V` exactly when {lean}`g + S w₀` is the
+lifted solution for $`(g, \mathcal{l})`. -/
 theorem isMinOn_iff_solutionWithLifting_eq (h : IsCoercive (B.bilinearComp S S))
     (hsymm : ∀ x y, B x y = B y x) (g : H) (ℓ : StrongDual ℝ V) (w₀ : V) :
     IsMinOn (fun w => B (g + S w) (g + S w) / 2 - ℓ w) Set.univ w₀ ↔

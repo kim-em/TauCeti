@@ -11,35 +11,38 @@ import Mathlib.LinearAlgebra.Lagrange
 import TauCeti.Analysis.Matrix.Exponential.Spectrum
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.LinearAlgebra.Matrix.EntrywiseSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mostow's lemma on positive conjugations
 
-Let `X` be a Hermitian matrix over `𝕜 = ℝ` or `ℂ` and let `W` be a real subspace of the square
-matrices. If conjugation by the positive definite matrix `exp X` maps `W` into itself, then so does
-the commutator with `X`:
+Let $`X` be a Hermitian matrix over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` and let $`W` be a
+real subspace of the square matrices. If conjugation by the positive definite matrix $`\exp X` maps
+$`W` into itself, then so does the commutator with $`X`:
 
-`Y ∈ W → X * Y - Y * X ∈ W`.
+$`Y \in W \to X \cdot Y - Y \cdot X \in W`.
 
-In a unitary eigenbasis of `X`, with eigenvalues `d i`, conjugation by `exp X` multiplies the
-entry `(i, j)` by `exp (d i - d j)` and the commutator with `X` multiplies it by `d i - d j`. As
-the exponential is injective on the finitely many differences, Lagrange interpolation gives a real
-polynomial `q` with `q (exp (d i - d j)) = d i - d j`, so the commutator is `q` evaluated at the
-conjugation and preserves every subspace that the conjugation preserves. Since the commutator
-with `X` is the derivative at `t = 0` of conjugation by `exp (t X)`, this is the step of
-G. D. Mostow's argument that passes from the single positive element `exp X` of a group to the
-whole line through it.
+In a unitary eigenbasis of $`X`, with eigenvalues $`d(i)`, conjugation by $`\exp X` multiplies the
+entry $`(i, j)` by $`\exp(d(i) - d(j))` and the commutator with $`X` multiplies it by
+$`d(i) - d(j)`. As the exponential is injective on the finitely many differences, Lagrange
+interpolation gives a real polynomial $`q` with $`q(\exp(d(i) - d(j))) = d(i) - d(j)`, so the
+commutator is $`q` evaluated at the conjugation and preserves every subspace that the conjugation
+preserves. Since the commutator with $`X` is the derivative at $`t = 0` of conjugation by
+$`\exp(t(X))`, this is the step of G. D. Mostow's argument that passes from the single positive
+element $`\exp X` of a group to the whole line through it.
 
 ## Main results
 
-* `TauCeti.weight_smul_mem_of_exp_weight_smul_mem`: the form for entrywise weights taking finitely
-  many values, for matrices with entries in any real module.
-* `Matrix.IsHermitian.commutator_mem_of_exp_mul_mul_exp_neg_mem`: Mostow's lemma.
+* {forward}`TauCeti.weight_smul_mem_of_exp_weight_smul_mem`: the form for entrywise weights taking
+  finitely many values, for matrices with entries in any real module.
+* {forward}`Matrix.IsHermitian.commutator_mem_of_exp_mul_mul_exp_neg_mem`: Mostow's lemma.
 
 ## References
 
-* G. D. Mostow, *Self-adjoint groups*, Annals of Mathematics (2) 62 (1955), 44–55, Lemma 1.
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* G. D. Mostow, _Self-adjoint groups_, Annals of Mathematics (2) 62 (1955), 44–55, Lemma 1.
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Lemma 1.142.
 -/
 
@@ -55,8 +58,8 @@ open Matrix
 
 variable {m n : Type*}
 
-/-- **Mostow's lemma for entrywise weights.** If scaling the entry `(i, j)` by `exp (w i j)` maps a
-real subspace of matrices into itself, so does scaling it by `w i j`, provided the weights take
+/-- *Mostow's lemma for entrywise weights.* If scaling the entry $`(i, j)` by $`\exp(w(i, j))` maps
+a real subspace of matrices into itself, so does scaling it by $`w(i, j)`, provided the weights take
 finitely many values. -/
 theorem weight_smul_mem_of_exp_weight_smul_mem {E : Type*} [AddCommMonoid E] [Module ℝ E]
     (w : m → n → ℝ) (hw : (Set.range (Function.uncurry w)).Finite)
@@ -90,9 +93,9 @@ namespace IsHermitian
 
 variable [Fintype n] [DecidableEq n] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Mostow's lemma.** Let `X` be a Hermitian matrix. If conjugation by the positive definite
-matrix `exp X` maps a real subspace `W` of matrices into itself, then so does the commutator
-with `X`. -/
+/-- *Mostow's lemma.* Let {lean}`X` be a Hermitian matrix. If conjugation by the positive definite
+matrix $`\exp X` maps a real subspace {lean}`W` of matrices into itself, then so does the commutator
+with {lean}`X`. -/
 theorem commutator_mem_of_exp_mul_mul_exp_neg_mem {X : Matrix n n 𝕜} (hX : X.IsHermitian)
     {W : Submodule ℝ (Matrix n n 𝕜)}
     (hW : ∀ Y ∈ W, NormedSpace.exp X * Y * NormedSpace.exp (-X) ∈ W)

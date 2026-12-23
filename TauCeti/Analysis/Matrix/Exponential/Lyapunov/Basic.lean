@@ -14,52 +14,56 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Matrix.Exponential.Spectrum
 import TauCeti.Analysis.Matrix.Exponential.Sylvester
 import TauCeti.MeasureTheory.Integral.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable Lyapunov equation
 
-A complex square matrix `A` is *stable* when every eigenvalue of `A` has negative real part. For
-such `A` the Lyapunov operator `X ↦ A * X + X * Aᴴ` is bijective, each entry of
-`t ↦ exp (t A) * C * exp (t Aᴴ)` is integrable on `(0, ∞)`, and the matrix
-`Matrix.lyapunovIntegral A C` of the integrals of the entries is the unique solution of the
-Lyapunov equation `A * X + X * Aᴴ + C = 0`. Since `exp (t Aᴴ)` is the conjugate transpose of
-`exp (t A)`, the integrand is positive semidefinite (definite) when `C` is, and so is the
+A complex square matrix $`A` is _stable_ when every eigenvalue of $`A` has negative real part. For
+such $`A` the Lyapunov operator $`X \mapsto A X + X A^H` is bijective, each entry of
+$`t \mapsto \exp(t A) C \exp(t A^H)` is integrable on $`(0, \infty)`, and the matrix
+{forward_lean}`Matrix.lyapunovIntegral A C` of the integrals of the entries is the unique solution
+of the Lyapunov equation $`A X + X A^H + C = 0`. Since $`\exp(t A^H)` is the conjugate transpose of
+$`\exp(t(A))`, the integrand is positive semidefinite (definite) when $`C` is, and so is the
 solution.
 
-Without stability the statements fail: for `A = 0` the integrand is the constant `C`, which is
-not integrable for `C ≠ 0`, and the equation `0 + C = 0` has no solution. The definition
-`Matrix.lyapunovIntegral` makes no assumption on `A`; an entry whose integrand is not integrable
-has the value `0`.
+Without stability the statements fail: for $`A = 0` the integrand is the constant $`C`, which is not
+integrable for $`C \ne 0`, and the equation $`0 + C = 0` has no solution. The definition
+{forward}`Matrix.lyapunovIntegral` makes no assumption on $`A`; an entry whose integrand is not
+integrable has the value $`0`.
 
 ## Main definitions
 
-* `Matrix.lyapunovIntegral A C`: the matrix of the integrals over `(0, ∞)` of the entries of
-  `exp (t A) * C * exp (t Aᴴ)`.
+* {forward}`Matrix.lyapunovIntegral` of $`A` and $`C`: the matrix of the integrals over
+  $`(0, \infty)` of the entries of $`\exp(t A) C \exp(t A^H)`.
 
 ## Main results
 
-* `Matrix.bijective_sylvesterMap_neg_conjTranspose_of_re_neg`: the Lyapunov operator of a stable
-  matrix is bijective.
-* `Matrix.lyapunovIntegral_spec`: for stable `A` the entries of the integrand are integrable, and
-  `lyapunovIntegral A C` is the unique solution of `A * X + X * Aᴴ + C = 0`.
-* `Matrix.PosSemidef.lyapunovIntegral`, `Matrix.PosDef.lyapunovIntegral`:
-  for stable `A`, a positive semidefinite (definite) `C`
-  gives a positive semidefinite (definite) `lyapunovIntegral A C`.
-* `TauCeti.Matrix.lyapunov_eq_neg_iff_eq_integral`: for a real Hurwitz matrix `A` and any real `Q`,
-  the unique solution of `Aᵀ P + P A = -Q` is the entrywise integral of
-  `exp (t Aᵀ) * Q * exp (t A)` over `t > 0`.
+* {forward}`Matrix.bijective_sylvesterMap_neg_conjTranspose_of_re_neg`: the Lyapunov operator of a
+  stable matrix is bijective.
+* {forward}`Matrix.lyapunovIntegral_spec`: for stable $`A` the entries of the integrand are
+  integrable, and {forward_lean (ns := Matrix)}`lyapunovIntegral A C` is the unique solution of
+  $`A X + X A^H + C = 0`.
+* {forward}`Matrix.PosSemidef.lyapunovIntegral`, {forward}`Matrix.PosDef.lyapunovIntegral`:
+  for stable $`A`, a positive semidefinite (definite) $`C`
+  gives a positive semidefinite (definite) {forward}`Matrix.lyapunovIntegral` of $`A` and $`C`.
+* {forward}`TauCeti.Matrix.lyapunov_eq_neg_iff_eq_integral`: for a real Hurwitz matrix $`A` and any
+  real $`Q`, the unique solution of $`A^T P + P A = -Q` is the entrywise integral of
+  $`\exp(t(A^T)) \cdot Q \cdot \exp(t(A))` over $`t > 0`.
 
 ## References
 
-* E. D. Sontag, *Mathematical Control Theory*, 2nd ed., Lemma 5.7.18, p. 230.
+* E. D. Sontag, _Mathematical Control Theory_, 2nd ed., Lemma 5.7.18, p. 230.
 * P. Benner, S. Gugercin, K. Willcox, *A survey of projection-based model reduction methods for
   parametric dynamical systems*, SIAM Review 57 (2015), 483–531: (3.15), p. 501.
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996: §15.2.1, p. 316.
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, SIAM, 1996: §15.2.1, p. 316.
 
-The statements and the positivity argument are adapted from B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), file
-`NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean` (`lyapunov_integral_spec`,
-`posDef_integral_Ioi`).
+The statements and the positivity argument are adapted from B. Braams, lean-NASC
+({url}`https://github.com/bjbraams/lean-NASC`), file
+NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean (the source's Lyapunov integral
+specification lemma, the source's positive definiteness lemma for the integral over $`(0, \infty)`).
 -/
 
 public section
@@ -71,8 +75,8 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The Lyapunov operator `X ↦ A * X + X * Aᴴ` of a stable matrix `A`, one whose eigenvalues have
-negative real part, is bijective. -/
+/-- The Lyapunov operator $`X \mapsto A X + X A^H` of a stable matrix {lean}`A`, one whose
+eigenvalues have negative real part, is bijective. -/
 theorem bijective_sylvesterMap_neg_conjTranspose_of_re_neg {A : Matrix n n ℂ}
     (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0) : Function.Bijective (sylvesterMap A (-Aᴴ)) := by
   refine (bijective_sylvesterMap_neg_conjTranspose_iff A).mpr fun μ hμ ν hν h ↦ ?_
@@ -82,13 +86,13 @@ theorem bijective_sylvesterMap_neg_conjTranspose_of_re_neg {A : Matrix n n ℂ}
   rw [h, Complex.zero_re] at hre
   exact lt_irrefl 0 hre
 
-/-- The **Lyapunov integral** `∫₀^∞ exp (t A) * C * exp (t Aᴴ) dt`, the matrix of the integrals of
-the entries. An entry whose integrand is not integrable on `(0, ∞)` is `0`. -/
+/-- The *Lyapunov integral* $`\int_0^\infty \exp(t A) C \exp(t A^H) \, dt`, the matrix of the
+integrals of the entries. An entry whose integrand is not integrable on $`(0, \infty)` is $`0`. -/
 noncomputable def lyapunovIntegral (A C : Matrix n n ℂ) : Matrix n n ℂ :=
   Matrix.of fun i j ↦ ∫ t in Ioi (0 : ℝ), (exp ((t : ℂ) • A) * C * exp ((t : ℂ) • Aᴴ)) i j
 
-/-- The Lyapunov integral is the matrix of the integrals over `(0, ∞)` of the entries of
-`exp (t A) * C * exp (t Aᴴ)`. -/
+/-- The Lyapunov integral is the matrix of the integrals over $`(0, \infty)` of the entries of
+$`\exp(t A) C \exp(t A^H)`. -/
 theorem lyapunovIntegral_def (A C : Matrix n n ℂ) :
     lyapunovIntegral A C = Matrix.of fun i j ↦
       ∫ t in Ioi (0 : ℝ), (exp ((t : ℂ) • A) * C * exp ((t : ℂ) • Aᴴ)) i j :=
@@ -100,23 +104,23 @@ theorem lyapunovIntegral_apply (A C : Matrix n n ℂ) (i j : n) :
       ∫ t in Ioi (0 : ℝ), (exp ((t : ℂ) • A) * C * exp ((t : ℂ) • Aᴴ)) i j := by
   rw [lyapunovIntegral_def, of_apply]
 
-/-- The entries of the Lyapunov integral with right side `0` vanish. -/
+/-- The entries of the Lyapunov integral with right side $`0` vanish. -/
 @[simp]
 theorem lyapunovIntegral_zero_right (A : Matrix n n ℂ) : lyapunovIntegral A 0 = 0 := by
   ext i j
   simp only [lyapunovIntegral_apply, Matrix.mul_zero, Matrix.zero_mul, Matrix.zero_apply,
     integral_zero]
 
-/-- For real `t`, the integrand `exp (t A) * C * exp (t Aᴴ)` of the Lyapunov integral is the
-congruence `exp (t A) * C * (exp (t A))ᴴ` of `C`. -/
+/-- For real {lean}`t`, the integrand $`\exp(t A) C \exp(t A^H)` of the Lyapunov integral is the
+congruence $`\exp(t A) C (\exp(t A))^H` of {lean}`C`. -/
 theorem exp_smul_mul_mul_exp_smul_conjTranspose (A C : Matrix n n ℂ) (t : ℝ) :
     exp ((t : ℂ) • A) * C * exp ((t : ℂ) • Aᴴ) =
       exp ((t : ℂ) • A) * C * (exp ((t : ℂ) • A))ᴴ := by
   rw [← exp_conjTranspose, conjTranspose_smul, Complex.star_def, Complex.conj_ofReal]
 
-/-- **The stable Lyapunov equation.** If every eigenvalue of `A` has negative real part, then
-each entry of `exp (t A) * C * exp (t Aᴴ)` is integrable on `(0, ∞)`, and the Lyapunov integral is
-the unique solution `X` of `A * X + X * Aᴴ + C = 0`. -/
+/-- *The stable Lyapunov equation.* If every eigenvalue of {lean}`A` has negative real part, then
+each entry of $`\exp(t A) C \exp(t A^H)` is integrable on $`(0, \infty)`, and the Lyapunov
+integral is the unique solution $`X` of $`A X + X A^H + C = 0`. -/
 theorem lyapunovIntegral_spec {A : Matrix n n ℂ} (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0)
     (C : Matrix n n ℂ) :
     (∀ i j, IntegrableOn (fun t : ℝ ↦
@@ -143,7 +147,7 @@ theorem lyapunovIntegral_spec {A : Matrix n n ℂ} (hA : ∀ μ ∈ spectrum ℂ
   rw [sylvesterMap_neg_conjTranspose_apply, sylvesterMap_neg_conjTranspose_apply]
   exact add_right_cancel (hY.trans hX.symm)
 
-/-- For stable `A`, the Lyapunov integral is additive in its right-hand matrix. -/
+/-- For stable {lean}`A`, the Lyapunov integral is additive in its right-hand matrix. -/
 theorem lyapunovIntegral_add_right {A : Matrix n n ℂ}
     (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0) (C D : Matrix n n ℂ) :
     lyapunovIntegral A (C + D) = lyapunovIntegral A C + lyapunovIntegral A D := by
@@ -161,7 +165,7 @@ theorem lyapunovIntegral_smul_right (A C : Matrix n n ℂ) (c : ℂ) :
   simp only [Matrix.smul_apply, lyapunovIntegral_apply, Matrix.mul_smul, Matrix.smul_mul,
     integral_smul]
 
-/-- For stable `A` and positive semidefinite `C`, the Lyapunov integral is positive
+/-- For stable {lean}`A` and positive semidefinite {lean}`C`, the Lyapunov integral is positive
 semidefinite. -/
 theorem PosSemidef.lyapunovIntegral {A C : Matrix n n ℂ} (hC : C.PosSemidef)
     (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0) : (lyapunovIntegral A C).PosSemidef := by
@@ -170,7 +174,8 @@ theorem PosSemidef.lyapunovIntegral {A C : Matrix n n ℂ} (hC : C.PosSemidef)
   rw [exp_smul_mul_mul_exp_smul_conjTranspose]
   exact hC.mul_mul_conjTranspose_same _
 
-/-- For stable `A` and positive definite `C`, the Lyapunov integral is positive definite. -/
+/-- For stable {lean}`A` and positive definite {lean}`C`, the Lyapunov integral is positive
+definite. -/
 theorem PosDef.lyapunovIntegral {A C : Matrix n n ℂ} (hC : C.PosDef)
     (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0) : (lyapunovIntegral A C).PosDef := by
   have hpos (t : ℝ) : (exp ((t : ℂ) • A) * C * exp ((t : ℂ) • Aᴴ)).PosDef := by
@@ -203,7 +208,7 @@ theorem lyapunovIntegral_map_ofReal_transpose (A Q : Matrix n n ℝ) :
   simp only [conjTranspose_map_ofReal_transpose, he, ← map_ofReal_mul, map_apply]
 
 /-- For a stable real matrix the Lyapunov equation has a unique solution, given by
-integration. The forcing matrix `Q` need not be symmetric. -/
+integration. The forcing matrix {lean}`Q` need not be symmetric. -/
 theorem _root_.TauCeti.Matrix.lyapunov_eq_neg_iff_eq_integral {A : Matrix n n ℝ} (hA : A.IsHurwitz)
     (P Q : Matrix n n ℝ) :
     Aᵀ * P + P * A = -Q ↔

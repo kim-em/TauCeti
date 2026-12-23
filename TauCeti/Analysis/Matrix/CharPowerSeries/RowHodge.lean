@@ -10,68 +10,75 @@ public import TauCeti.Analysis.Matrix.CharPowerSeries.Rearrangement
 public import TauCeti.NumberTheory.NewtonPolygon.GaussNorm
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Analysis.Matrix.CharPowerSeries.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row Hodge lower polygons of principal-minor series
 
-Let `r : ι → ℝ` be a bounded row majorant of a square matrix `A`, with
-`‖A i j‖ ≤ r i`, and let `r*` be its decreasing rearrangement
-(`TauCeti.decreasingRearrangement`). For a base `b > 1`, the *row Hodge polygon*
-`TauCeti.rowHodgePolygon b r` is the height sequence
+Let $`r : \iota \to \mathbb{R}` be a bounded row majorant of a square matrix $`A`, with
+$`\|A i j\| \le r i`, and let $`r^*` be its decreasing rearrangement
+({name}`TauCeti.decreasingRearrangement`). For a base $`b > 1`, the _row Hodge polygon_
+{forward_lean}`TauCeti.rowHodgePolygon b r` is the height sequence
 
-`H n = ∑ k < n, -logb b (r* k)`
+$`H(n) = \sum_{k < n} -\operatorname{logb}(b, r^*(k))`
 
-on the integers `n` for which `r* 0, …, r* (n - 1)` are positive, and `⊤` elsewhere. Its
-finite domain is `[0, m]`, where `m` is the number of positive entries of `r`, possibly
-infinite (`TauCeti.rowHodgePolygon_ne_top_iff`), and its slopes `-logb b (r* k)` are
-nondecreasing, so it is convex (`TauCeti.isConvexSeq_rowHodgePolygon`).
+on the integers $`n` for which $`r^* 0, \ldots, r^* (n - 1)` are positive, and
+{lean}`(⊤ : WithTop ℝ)` elsewhere. Its finite domain is $`[0, m]`, where $`m` is the number of
+positive entries of $`r`, possibly infinite ({forward}`TauCeti.rowHodgePolygon_ne_top_iff`), and its
+slopes $`-\operatorname{logb}(b, r^*(k))` are nondecreasing, so it is convex
+({forward}`TauCeti.isConvexSeq_rowHodgePolygon`).
 
-Fix a real additive valuation `v` on a normed field with `‖x‖ = b ^ (-v x)` for `x ≠ 0`; a
-normalisation `‖x‖ = b ^ (-e w x)` with `e > 0` is the case `v = e w`. The coefficient estimate
-`‖cₙ‖ ≤ ∏ k < n, r* k` of `Matrix.norm_charCoeff_le_prod_decreasingRearrangement` then says
-that the row Hodge polygon lies below every coefficient height of the principal-minor series
-`A.charPowerSeries = ∑ cₙ Tⁿ`, and hence below its Newton polygon
-(`Matrix.rowHodgePolygon_le_newtonPolygon_charPowerSeries`). Here `cₙ` is `(-1) ^ n` times the
-unconditional sum of the size-`n` principal minors (`Matrix.charCoeff`), and the estimates need
-no summability. When these families are summable, for instance when `r` tends to zero and the
-field is complete (`Matrix.summable_principalMinor`), the series is the Fredholm determinant
-`det (1 - T A)`. Beyond `m` the coefficients vanish: for finite `m` the principal-minor series
-is a polynomial of degree at most `m`, possibly less. The row
-Hodge polygon depends on the chosen coordinates and majorant: it need not have the same right
-endpoint as the Newton polygon, and it is not the intrinsic Hodge polygon of a lattice.
+Fix a real additive valuation $`v` on a normed field with $`\|x\| = b^{-v x}` for $`x \ne 0`; a
+normalisation $`\|x\| = b^{-e w x}` with $`e > 0` is the case $`v = e w`. The coefficient estimate
+$`\|c_n\| \le \prod_{k < n} r^*(k)` of {name}`Matrix.norm_charCoeff_le_prod_decreasingRearrangement`
+then says that the row Hodge polygon lies below every coefficient height of the principal-minor
+series {name}`Matrix.charPowerSeries` $`\sum_n c_n T^n` of $`A`, and hence below its Newton
+polygon ({forward}`Matrix.rowHodgePolygon_le_newtonPolygon_charPowerSeries`). Here $`c_n` is
+$`(-1)^n` times the unconditional sum of the size-$`n` principal minors ({name}`Matrix.charCoeff`),
+and the estimates need no summability. When these families are summable, for instance when $`r`
+tends to zero and the field is complete ({name}`Matrix.summable_principalMinor`), the series is the
+Fredholm determinant $`\det(1 - T(A))`. Beyond $`m` the coefficients vanish: for finite $`m` the
+principal-minor series is a polynomial of degree at most $`m`, possibly less. The row Hodge polygon
+depends on the chosen coordinates and majorant: it need not have the same right endpoint as the
+Newton polygon, and it is not the intrinsic Hodge polygon of a lattice.
 
-A uniform bound `‖A i j‖ ≤ C` gives the line of slope `-logb b C` through the origin below the
-Newton polygon (`Matrix.isSupportingLine_newtonPolygon_charPowerSeries`): every finite slope of
-the principal-minor series is at least `-logb b C`.
+A uniform bound $`\|A i j\| \le C` gives the line of slope $`-\operatorname{logb}(b, C)` through the
+origin below the Newton polygon ({forward}`Matrix.isSupportingLine_newtonPolygon_charPowerSeries`):
+every finite slope of the principal-minor series is at least $`-\operatorname{logb}(b, C)`.
 
-On `J × ℕ` with `J` finite, block row decay `‖A (j, k) i‖ ≤ s ^ k` with `0 < s ≤ 1` gives the
-lower polygon `n ↦ -logb b s * ∑ i < n, ⌊i / #J⌋`, from the weighted coefficient estimate
-`Matrix.norm_charCoeff_le_pow_sum_range_div`; its slopes `-logb b s * ⌊n / #J⌋` are
-nondecreasing (`Matrix.mul_sum_range_div_le_newtonPolygon_charPowerSeries`).
+On $`J \times \mathbb{N}` with $`J` finite, block row decay $`\|A (j, k) i\| \le s^k` with
+$`0 < s \le 1` gives the lower polygon
+$`n \mapsto -\operatorname{logb}(b, s) \cdot \sum_{i < n} \lfloor i / \#J \rfloor`, from the
+weighted coefficient estimate {name}`Matrix.norm_charCoeff_le_pow_sum_range_div`; its slopes
+$`-\operatorname{logb}(b, s) \cdot \lfloor n / \#J \rfloor` are nondecreasing
+({forward}`Matrix.mul_sum_range_div_le_newtonPolygon_charPowerSeries`).
 
 ## Main definitions
 
-* `TauCeti.rowHodgePolygon b r`: the row Hodge polygon of the majorant `r` in base `b`.
+* {forward_lean}`TauCeti.rowHodgePolygon b r`: the row Hodge polygon of the majorant $`r` in base
+  $`b`.
 
 ## Main results
 
-* `TauCeti.isConvexSeq_rowHodgePolygon`, `TauCeti.unitSlope_rowHodgePolygon`: the polygon is
-  convex with unit slopes `-logb b (r* k)`.
-* `TauCeti.rowHodgePolygon_ne_top_iff`: its finite domain is bounded by the number of positive
-  entries of `r`.
-* `Matrix.rowHodgePolygon_le_addValuation_charCoeff`,
-  `Matrix.rowHodgePolygon_le_newtonPolygon_charPowerSeries`: it lies below the coefficient
+* {forward}`TauCeti.isConvexSeq_rowHodgePolygon`, {forward}`TauCeti.unitSlope_rowHodgePolygon`: the
+  polygon is convex with unit slopes $`-\operatorname{logb}(b, r^*(k))`.
+* {forward}`TauCeti.rowHodgePolygon_ne_top_iff`: its finite domain is bounded by the number of
+  positive entries of $`r`.
+* {forward}`Matrix.rowHodgePolygon_le_addValuation_charCoeff`,
+  {forward}`Matrix.rowHodgePolygon_le_newtonPolygon_charPowerSeries`: it lies below the coefficient
   heights and the Newton polygon of the principal-minor series.
-* `Matrix.isSupportingLine_newtonPolygon_charPowerSeries`: the slope bound from a uniform bound
-  on the entries.
-* `Matrix.mul_sum_range_div_le_newtonPolygon_charPowerSeries`: block row decay bounds the Newton
-  polygon of the principal-minor series below.
+* {forward}`Matrix.isSupportingLine_newtonPolygon_charPowerSeries`: the slope bound from a uniform
+  bound on the entries.
+* {forward}`Matrix.mul_sum_range_div_le_newtonPolygon_charPowerSeries`: block row decay bounds the
+  Newton polygon of the principal-minor series below.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §5.
-* K. S. Kedlaya, [*A little p-adic numerical analysis*](https://kskedlaya.org/18.787/numerical.pdf),
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §5.
+* K. S. Kedlaya, [_A little p-adic numerical analysis_](https://kskedlaya.org/18.787/numerical.pdf),
   MIT 18.787 notes (2007), §3.
 -/
 
@@ -83,24 +90,24 @@ namespace TauCeti
 
 variable {ι : Type*} {b : ℝ} {r : ι → ℝ} {n : ℕ}
 
-/-- The **row Hodge polygon** of a row majorant `r` in base `b`: the height
-`∑ k < n, -logb b (r* k)` at `n` when the first `n` terms of the decreasing rearrangement `r*`
-of `r` are positive, and `⊤` otherwise. -/
+/-- The *row Hodge polygon* of a row majorant {lean}`r` in base {lean}`b`: the height
+$`\sum_{k < n} -\operatorname{logb}(b, r^*(k))` at {lean}`n` when the first {lean}`n` terms of the
+decreasing rearrangement $`r^*` of {lean}`r` are positive, and {lean}`(⊤ : WithTop ℝ)` otherwise. -/
 noncomputable def rowHodgePolygon (b : ℝ) (r : ι → ℝ) (n : ℕ) : WithTop ℝ :=
   open Classical in
   if ∀ k < n, 0 < decreasingRearrangement r k then
     ((∑ k ∈ range n, -Real.logb b (decreasingRearrangement r k) : ℝ) : WithTop ℝ)
   else ⊤
 
-/-- Where the first `n` rearranged terms are positive, the row Hodge polygon is the sum of the
-first `n` slopes `-logb b (r* k)`. -/
+/-- Where the first {lean}`n` rearranged terms are positive, the row Hodge polygon is the sum of the
+first {lean}`n` slopes $`-\operatorname{logb}(b, r^*(k))`. -/
 theorem rowHodgePolygon_of_forall_lt (h : ∀ k < n, 0 < decreasingRearrangement r k) :
     rowHodgePolygon b r n =
       ((∑ k ∈ range n, -Real.logb b (decreasingRearrangement r k) : ℝ) : WithTop ℝ) := by
   rw [rowHodgePolygon, ite_eq_left h]
 
-/-- The row Hodge polygon is infinite at `n` exactly when one of the first `n` rearranged terms
-is not positive. -/
+/-- The row Hodge polygon is infinite at {lean}`n` exactly when one of the first {lean}`n`
+rearranged terms is not positive. -/
 theorem rowHodgePolygon_eq_top_iff :
     rowHodgePolygon b r n = ⊤ ↔ ∃ k < n, decreasingRearrangement r k ≤ 0 := by
   rw [rowHodgePolygon]
@@ -113,9 +120,9 @@ theorem rowHodgePolygon_eq_top_iff :
 theorem rowHodgePolygon_apply_zero : rowHodgePolygon b r 0 = 0 := by
   simp [rowHodgePolygon]
 
-/-- The row Hodge polygon is finite at `n` exactly when `r` has `n` positive entries. Its finite
-domain is therefore `[0, m]`, where `m` is the number of positive entries, or all of `ℕ` when
-there are infinitely many. -/
+/-- The row Hodge polygon is finite at {lean}`n` exactly when {lean}`r` has {lean}`n` positive
+entries. Its finite domain is therefore $`[0, m]`, where $`m` is the number of positive entries, or
+all of $`\mathbb{N}` when there are infinitely many. -/
 theorem rowHodgePolygon_ne_top_iff (hr : BddAbove (Set.range r)) :
     rowHodgePolygon b r n ≠ ⊤ ↔ ∃ s : Finset ι, s.card = n ∧ ∀ i ∈ s, 0 < r i := by
   rw [ne_eq, rowHodgePolygon_eq_top_iff]
@@ -126,8 +133,8 @@ theorem rowHodgePolygon_ne_top_iff (hr : BddAbove (Set.range r)) :
   exact ⟨fun h ↦ h m (Nat.lt_succ_self m), fun h k hk ↦
     h.trans_le (antitone_decreasingRearrangement (Nat.le_of_lt_succ hk))⟩
 
-/-- The row Hodge polygon is convex: its slopes `-logb b (r* k)` are nondecreasing because the
-rearrangement `r*` is antitone. -/
+/-- The row Hodge polygon is convex: its slopes $`-\operatorname{logb}(b, r^*(k))` are nondecreasing
+because the rearrangement $`r^*` is antitone. -/
 theorem isConvexSeq_rowHodgePolygon (hb : 1 < b) :
     IsConvexSeq (rowHodgePolygon b r) := by
   classical
@@ -147,8 +154,8 @@ theorem isConvexSeq_rowHodgePolygon (hb : 1 < b) :
   have hpos : 0 < decreasingRearrangement r j := hj.2 j (Nat.lt_succ_self j)
   exact neg_le_neg (Real.logb_le_logb_of_le hb hpos (antitone_decreasingRearrangement hij))
 
-/-- The unit slope of the row Hodge polygon at a positive rearranged term `r* n` is
-`-logb b (r* n)`. -/
+/-- The unit slope of the row Hodge polygon at a positive rearranged term {lean}`r* n` is
+$`-\operatorname{logb}(b, r^*(n))`. -/
 theorem unitSlope_rowHodgePolygon (hn : 0 < decreasingRearrangement r n) :
     unitSlope (rowHodgePolygon b r) n = -Real.logb b (decreasingRearrangement r n) := by
   have h (m : ℕ) (hm : m ≤ n + 1) : ∀ k < m, 0 < decreasingRearrangement r k := fun k hk ↦
@@ -157,8 +164,8 @@ theorem unitSlope_rowHodgePolygon (hn : 0 < decreasingRearrangement r n) :
     rowHodgePolygon_of_forall_lt (h _ (Nat.le_succ n)), WithTop.untop₀_coe, WithTop.untop₀_coe,
     sum_range_succ, add_sub_cancel_left]
 
-/-- If every entry of `r` is at most `C`, the line of slope `-logb b C` through the origin lies
-below the row Hodge polygon. -/
+/-- If every entry of {lean}`r` is at most {lean}`C`, the line of slope
+$`-\operatorname{logb}(b, C)` through the origin lies below the row Hodge polygon. -/
 theorem isSupportingLine_rowHodgePolygon (hb : 1 < b) {C : ℝ} (hC : ∀ i, r i ≤ C) :
     IsSupportingLine (rowHodgePolygon b r) (-Real.logb b C) 0 := by
   rw [isSupportingLine_iff_forall]
@@ -189,12 +196,11 @@ open TauCeti
 variable {ι K : Type*} [DecidableEq ι] [NormedField K] [IsUltrametricDist K]
   {v : AddValuation K (WithTop ℝ)} {b : ℝ} {A : Matrix ι ι K} {r : ι → ℝ}
 
-/-- **The row Hodge polygon lies below the principal-minor coefficients.** Let `v` be a real
-additive valuation with `‖x‖ = b ^ (-v x)` for `x ≠ 0`, where `b > 1`. For a bounded row majorant
-`‖A i j‖ ≤ r i`, the height of the `n`-th coefficient `A.charCoeff n` of the principal-minor
-series, no summability assumed, is at least the row
-Hodge polygon at `n`. In particular the coefficient vanishes when `r` has fewer than `n`
-positive entries. -/
+/-- *The row Hodge polygon lies below the principal-minor coefficients.* Let {lean}`v` be a real
+additive valuation with $`\|x\| = b^{-v x}` for $`x \ne 0`, where $`b > 1`. For a bounded row
+majorant $`\|A i j\| \le r i`, the height of the {lean}`n`-th coefficient {lean}`A.charCoeff n` of
+the principal-minor series, no summability assumed, is at least the row Hodge polygon at {lean}`n`.
+In particular the coefficient vanishes when {lean}`r` has fewer than {lean}`n` positive entries. -/
 theorem rowHodgePolygon_le_addValuation_charCoeff (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) (hr : BddAbove (Set.range r))
     (hA : ∀ i j, ‖A i j‖ ≤ r i) (n : ℕ) :
@@ -216,11 +222,11 @@ theorem rowHodgePolygon_le_addValuation_charCoeff (hb : 1 < b)
       prod_eq_zero (mem_range.mpr hk) hk0
     simp [hzero]
 
-/-- **Row Hodge lower bound for the principal-minor series.** Let `v` be a real additive
-valuation with `‖x‖ = b ^ (-v x)` for `x ≠ 0`, where `b > 1`. For a bounded row majorant
-`‖A i j‖ ≤ r i`, the row Hodge polygon of `r` lies below the Newton polygon of the principal-minor
-series `A.charPowerSeries`, which is the Fredholm determinant `det (1 - T A)` when its
-principal-minor families are summable. -/
+/-- *Row Hodge lower bound for the principal-minor series.* Let {lean}`v` be a real additive
+valuation with $`\|x\| = b^{-v x}` for $`x \ne 0`, where $`b > 1`. For a bounded row majorant
+$`\|A i j\| \le r i`, the row Hodge polygon of {lean}`r` lies below the Newton polygon of the
+principal-minor series {lean}`A.charPowerSeries`, which is the Fredholm determinant
+$`\det(1 - T(A))` when its principal-minor families are summable. -/
 theorem rowHodgePolygon_le_newtonPolygon_charPowerSeries (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) (hr : BddAbove (Set.range r))
     (hA : ∀ i j, ‖A i j‖ ≤ r i) :
@@ -229,12 +235,12 @@ theorem rowHodgePolygon_le_newtonPolygon_charPowerSeries (hb : 1 < b)
     simpa only [coeff_charPowerSeries] using
       rowHodgePolygon_le_addValuation_charCoeff hb hv hr hA n
 
-/-- **Slope bound for the principal-minor series.** Let `v` be a real additive valuation with
-`‖x‖ = b ^ (-v x)` for `x ≠ 0`, where `b > 1`. If every entry of `A` has norm at most `C`, the
-line of slope `-logb b C` through the origin lies below the Newton polygon of the principal-minor
-series `A.charPowerSeries`, which is the Fredholm determinant `det (1 - T A)` when its
-principal-minor families are summable. Since that polygon starts at the origin, every finite
-slope is at least `-logb b C`. -/
+/-- *Slope bound for the principal-minor series.* Let {lean}`v` be a real additive valuation with
+$`\|x\| = b^{-v x}` for $`x \ne 0`, where $`b > 1`. If every entry of {lean}`A` has norm at most
+{lean}`C`, the line of slope $`-\operatorname{logb}(b, C)` through the origin lies below the Newton
+polygon of the principal-minor series {lean}`A.charPowerSeries`, which is the Fredholm determinant
+$`\det(1 - T(A))` when its principal-minor families are summable. Since that polygon starts at the
+origin, every finite slope is at least $`-\operatorname{logb}(b, C)`. -/
 theorem isSupportingLine_newtonPolygon_charPowerSeries (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {C : ℝ} (hA : ∀ i j, ‖A i j‖ ≤ C) :
     IsSupportingLine (A.charPowerSeries.newtonPolygon v) (-Real.logb b C) 0 :=
@@ -244,12 +250,12 @@ theorem isSupportingLine_newtonPolygon_charPowerSeries (hb : 1 < b)
     (rowHodgePolygon_le_newtonPolygon_charPowerSeries hb hv
       ⟨C, by rintro _ ⟨i, rfl⟩; exact le_rfl⟩ hA n)
 
-/-- **Block row decay bounds the Newton polygon.** Let `v` be a real additive valuation with
-`‖x‖ = b ^ (-v x)` for `x ≠ 0`, where `b > 1`. If `0 < s ≤ 1` and every entry in a row indexed
-by `(j, k)` of a matrix `A` on `J × ℕ` has norm at most `s ^ k`, then the heights
-`-logb b s * ∑ i < n, ⌊i / #J⌋` lie below the Newton polygon of the principal-minor series
-`A.charPowerSeries`, which is the Fredholm determinant `det (1 - T A)` when its principal-minor
-families are summable. -/
+/-- *Block row decay bounds the Newton polygon.* Let {lean}`v` be a real additive valuation with
+$`\|x\| = b^{-v x}` for $`x \ne 0`, where $`b > 1`. If $`0 < s \le 1` and every entry in a row
+indexed by $`(j, k)` of a matrix {lean}`A` on $`J \times \mathbb{N}` has norm at most $`s^k`, then
+the heights $`-\operatorname{logb}(b, s) \cdot \sum_{i < n} \lfloor i / \#J \rfloor` lie below the
+Newton polygon of the principal-minor series {lean}`A.charPowerSeries`, which is the Fredholm
+determinant $`\det(1 - T(A))` when its principal-minor families are summable. -/
 theorem mul_sum_range_div_le_newtonPolygon_charPowerSeries {J : Type*} [Finite J] [DecidableEq J]
     (hb : 1 < b) (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {s : ℝ} (hs₀ : 0 < s) (hs₁ : s ≤ 1)
     {A : Matrix (J × ℕ) (J × ℕ) K} (hA : ∀ i j, ‖A i j‖ ≤ s ^ i.2) :
