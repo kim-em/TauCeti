@@ -12,12 +12,14 @@ public import TauCeti.Analysis.InnerProductSpace.QuaternionicStructure
 public import TauCeti.Analysis.Normed.Operator.Completion
 public import TauCeti.Analysis.RCLike.SesquilinearForm
 
+set_option doc.verso true
+
 /-!
 # The GNS space of a trace on a C⋆-algebra
 
 For a trace `τ` on a C⋆-algebra `B` (`TauCeti.IsTrace`), possibly unbounded, the products `y⋆x` of
 square-integrable elements `x, y ∈ 𝔫_τ` lie in the domain `𝔪_τ` of the linear extension of `τ`,
-and the *bitrace* `(x, y) ↦ τ(x⋆y)` (`TauCeti.IsTrace.bitrace`) is a positive Hermitian
+and the _bitrace_ `(x, y) ↦ τ(x⋆y)` (`TauCeti.IsTrace.bitrace`) is a positive Hermitian
 sesquilinear form on `𝔫_τ` (Dixmier 1963, p. 229). The GNS space `H_τ` (`TauCeti.IsTrace.GNS`) is
 the Hilbert space completion of `𝔫_τ` for it, and `Λ_τ : 𝔫_τ → H_τ` (`TauCeti.IsTrace.toGNS`) is
 the class map, `⟪Λ_τ(x), Λ_τ(y)⟫ = τ(x⋆y)`. Its kernel is
@@ -74,7 +76,7 @@ and its von Neumann algebra `π_τ(B)''` are built.
 
 ## References
 
-* Jacques Dixmier, *Traces sur les C*-algèbres*, Ann. Inst. Fourier (Grenoble) 13 (1963),
+* Jacques Dixmier, _Traces sur les C\*-algèbres_, Ann. Inst. Fourier (Grenoble) 13 (1963),
   219–262. Chapitre I, pp. 229–231: the bitrace of a trace and the Hilbert space it defines.
 * The constructions follow Mathlib's `Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal` for a
   positive linear functional: `TauCeti.IsTrace.PreGNS` follows `PositiveLinearMap.PreGNS`, and
@@ -96,11 +98,12 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
 
 namespace IsTrace
 
-/-! ### The bitrace -/
+/-! # The bitrace -/
 
-/-- The **bitrace** of a trace: the sesquilinear form `(x, y) ↦ τ(x⋆y)` on the square-integrable
-elements `𝔫_τ`, for the linear extension of `τ` to `𝔪_τ ∋ x⋆y`. It is conjugate-linear in the
-first argument; Dixmier's bitrace `(x, y) ↦ τ(y⋆x)` (Dixmier 1963, p. 229) is its transpose. -/
+/-- The *bitrace* of a trace: the sesquilinear form $`(x, y) \mapsto \tau(x^{\star} y)` on the
+square-integrable elements $`\mathfrak{n}_{\tau}`, for the linear extension of {lean}`τ` to
+$`\mathfrak{m}_{\tau} \ni x^{\star} y`. It is conjugate-linear in the first argument; Dixmier's
+bitrace $`(x, y) \mapsto \tau(y^{\star} x)` (Dixmier 1963, p. 229) is its transpose. -/
 noncomputable def bitrace (hτ : IsTrace τ) :
     hτ.sqIntegrableSubmodule →ₗ⋆[ℂ] hτ.sqIntegrableSubmodule →ₗ[ℂ] ℂ :=
   LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ)
@@ -117,25 +120,25 @@ theorem bitrace_apply (hτ : IsTrace τ) (x y : hτ.sqIntegrableSubmodule) :
       hτ.star_mul_mem_domain (hτ.coe_mem_sqIntegrable y) (hτ.coe_mem_sqIntegrable x)⟩ :=
   (rfl)
 
-/-- On the diagonal, the bitrace is the finite value `τ(x⋆x)`. -/
+/-- On the diagonal, the bitrace is the finite value $`\tau(x^{\star} x)`. -/
 @[simp]
 theorem bitrace_self (hτ : IsTrace τ) (x : hτ.sqIntegrableSubmodule) :
     hτ.bitrace x x = (τ (star (x : B) * x)).toReal :=
   hτ.linearMap_apply_of_mem_finitePart
     (star_mul_self_mem_finitePart_iff.2 (hτ.coe_mem_sqIntegrable x))
 
-/-- The bitrace is Hermitian: `conj τ(x⋆y) = τ(y⋆x)`. -/
+/-- The bitrace is Hermitian: $`\operatorname{conj}(\tau(x^{\star} y)) = \tau(y^{\star} x)`. -/
 @[simp]
 theorem conj_bitrace (hτ : IsTrace τ) (x y : hτ.sqIntegrableSubmodule) :
     starRingEnd ℂ (hτ.bitrace x y) = hτ.bitrace y x := by
   rw [bitrace_apply, ← hτ.linearMap_star, bitrace_apply]
   simp
 
-/-! ### The GNS space -/
+/-! # The GNS space -/
 
-/-- The pre-Hilbert space of a trace: the square-integrable elements `𝔫_τ` with the
-semi-inner product `⟪x, y⟫ = τ(x⋆y)`. This is a type synonym of `𝔫_τ`, whose norm as a subspace
-of `B` is the C⋆-norm. -/
+/-- The pre-Hilbert space of a trace: the square-integrable elements $`\mathfrak{n}_{\tau}` with the
+semi-inner product $`\langle x, y \rangle = \tau(x^{\star} y)`. This is a type synonym of
+$`\mathfrak{n}_{\tau}`, whose norm as a subspace of {lean}`B` is the C⋆-norm. -/
 -- Exposed so that the instances below, transferred from `𝔫_τ`, compile in other modules.
 @[expose] def PreGNS (hτ : IsTrace τ) : Type _ := hτ.sqIntegrableSubmodule
 
@@ -145,7 +148,7 @@ instance (hτ : IsTrace τ) : AddCommGroup hτ.PreGNS :=
 instance (hτ : IsTrace τ) : Module ℂ hτ.PreGNS :=
   inferInstanceAs (Module ℂ hτ.sqIntegrableSubmodule)
 
-/-- The identification of `𝔫_τ` with the pre-Hilbert space of `τ`. -/
+/-- The identification of $`\mathfrak{n}_{\tau}` with the pre-Hilbert space of {lean}`τ`. -/
 def toPreGNS (hτ : IsTrace τ) : hτ.sqIntegrableSubmodule ≃ₗ[ℂ] hτ.PreGNS :=
   LinearEquiv.refl ℂ _
 
@@ -165,56 +168,59 @@ theorem inner_toPreGNS (hτ : IsTrace τ) (x y : hτ.sqIntegrableSubmodule) :
     ⟪hτ.toPreGNS x, hτ.toPreGNS y⟫_ℂ = hτ.bitrace x y :=
   (LinearMap.sesqFormCore_inner _ _ _ (hτ.toPreGNS x) (hτ.toPreGNS y)).trans (by simp)
 
-/-- The squared norm of `x` in the pre-Hilbert space of a trace is `τ(x⋆x)`. -/
+/-- The squared norm of {lean}`x` in the pre-Hilbert space of a trace is $`\tau(x^{\star} x)`. -/
 theorem norm_toPreGNS_sq (hτ : IsTrace τ) (x : hτ.sqIntegrableSubmodule) :
     ‖hτ.toPreGNS x‖ ^ 2 = (τ (star (x : B) * x)).toReal := by
   rw [@norm_sq_eq_re_inner ℂ, inner_toPreGNS, bitrace_self, RCLike.re_to_complex,
     Complex.ofReal_re]
 
-/-- The **GNS space** `H_τ` of a trace: the Hilbert space completion of `𝔫_τ` for the
-semi-inner product `⟪x, y⟫ = τ(x⋆y)`. -/
+/-- The *GNS space* $`H_{\tau}` of a trace: the Hilbert space completion of $`\mathfrak{n}_{\tau}`
+for the semi-inner product $`\langle x, y \rangle = \tau(x^{\star} y)`. -/
 abbrev GNS (hτ : IsTrace τ) := Completion hτ.PreGNS
 
-/-- The **class map** `Λ_τ : 𝔫_τ → H_τ` of a trace. -/
+/-- The *class map* $`\Lambda_{\tau} : \mathfrak{n}_{\tau} \to H_{\tau}` of a trace. -/
 noncomputable def toGNS (hτ : IsTrace τ) : hτ.sqIntegrableSubmodule →ₗ[ℂ] hτ.GNS :=
   (Completion.toComplL : hτ.PreGNS →L[ℂ] hτ.GNS).toLinearMap ∘ₗ hτ.toPreGNS.toLinearMap
 
-/-- The class map `Λ_τ` is the embedding of the pre-Hilbert space into its completion. -/
+/-- The class map $`\Lambda_{\tau}` is the embedding of the pre-Hilbert space into its completion.
+-/
 theorem toGNS_apply (hτ : IsTrace τ) (x : hτ.sqIntegrableSubmodule) :
     hτ.toGNS x = (hτ.toPreGNS x : hτ.GNS) :=
   (rfl)
 
-/-- `⟪Λ_τ(x), Λ_τ(y)⟫ = τ(x⋆y)`. -/
+/-- $`\langle \Lambda_{\tau}(x), \Lambda_{\tau}(y) \rangle = \tau(x^{\star} y)`. -/
 @[simp]
 theorem inner_toGNS (hτ : IsTrace τ) (x y : hτ.sqIntegrableSubmodule) :
     ⟪hτ.toGNS x, hτ.toGNS y⟫_ℂ = hτ.bitrace x y := by
   rw [toGNS_apply, toGNS_apply, Completion.inner_coe, inner_toPreGNS]
 
-/-- `‖Λ_τ(x)‖² = τ(x⋆x)`. -/
+/-- $`\|\Lambda_{\tau}(x)\|^2 = \tau(x^{\star} x)`. -/
 theorem norm_toGNS_sq (hτ : IsTrace τ) (x : hτ.sqIntegrableSubmodule) :
     ‖hτ.toGNS x‖ ^ 2 = (τ (star (x : B) * x)).toReal := by
   rw [toGNS_apply, Completion.norm_coe, norm_toPreGNS_sq]
 
-/-- The kernel of `Λ_τ` is `N_τ = {x ∈ 𝔫_τ : τ(x⋆x) = 0}`. -/
+/-- The kernel of $`\Lambda_{\tau}` is
+$`N_{\tau} = \{x \in \mathfrak{n}_{\tau} : \tau(x^{\star} x) = 0\}`. -/
 theorem toGNS_eq_zero_iff (hτ : IsTrace τ) (x : hτ.sqIntegrableSubmodule) :
     hτ.toGNS x = 0 ↔ τ (star (x : B) * x) = 0 := by
   rw [← norm_eq_zero, ← pow_eq_zero_iff two_ne_zero, norm_toGNS_sq,
     ENNReal.toReal_eq_zero_iff, or_iff_left (mem_sqIntegrable.1 (hτ.coe_mem_sqIntegrable x)).ne]
 
-/-- The classes `Λ_τ(x)`, `x ∈ 𝔫_τ`, are dense in `H_τ`. -/
+/-- The classes $`\Lambda_{\tau}(x)`, $`x \in \mathfrak{n}_{\tau}`, are dense in $`H_{\tau}`. -/
 theorem denseRange_toGNS (hτ : IsTrace τ) : DenseRange hτ.toGNS :=
   Completion.denseRange_coe.comp hτ.toPreGNS.surjective.denseRange (Completion.continuous_coe _)
 
-/-- Two continuous semilinear maps out of `H_τ` into a Hausdorff space agree when they agree on
-the classes `Λ_τ(x)`. -/
+/-- Two continuous semilinear maps out of $`H_{\tau}` into a Hausdorff space agree when they agree
+on the classes $`\Lambda_{\tau}(x)`. -/
 theorem gns_continuousLinearMap_ext (hτ : IsTrace τ) {R : Type*} [Semiring R] {σ : ℂ →+* R}
     {E : Type*} [TopologicalSpace E] [T2Space E] [AddCommMonoid E] [Module R E]
     {T S : hτ.GNS →SL[σ] E} (h : ∀ x, T (hτ.toGNS x) = S (hτ.toGNS x)) : T = S :=
   DFunLike.coe_injective (hτ.denseRange_toGNS.equalizer T.continuous S.continuous (funext h))
 
-/-! ### The left representation -/
+/-! # The left representation -/
 
-/-- `τ((a x)⋆(a x)) ≤ ‖a‖² τ(x⋆x)` for `x ∈ 𝔫_τ`, in real numbers. -/
+/-- $`\tau((a x)^{\star} (a x)) \le \|a\|^2 \tau(x^{\star} x)` for $`x \in \mathfrak{n}_{\tau}`, in
+real numbers. -/
 private theorem toReal_map_star_mul_mul_le (hτ : IsTrace τ) (a : B)
     (x : hτ.sqIntegrableSubmodule) :
     (τ (star (a * x) * (a * x))).toReal ≤ ‖a‖ ^ 2 * (τ (star (x : B) * x)).toReal := by
@@ -222,13 +228,13 @@ private theorem toReal_map_star_mul_mul_le (hτ : IsTrace τ) (a : B)
     (ENNReal.mul_lt_top ENNReal.coe_lt_top (mem_sqIntegrable.1 (hτ.coe_mem_sqIntegrable x))).ne
     (hτ.map_star_mul_mul_le a x)
 
-/-- Left multiplication by `a` on `𝔫_τ`. -/
+/-- Left multiplication by {lean}`a` on $`\mathfrak{n}_{\tau}`. -/
 private noncomputable def mulLeftSqIntegrable (hτ : IsTrace τ) (a : B) :
     hτ.sqIntegrableSubmodule →ₗ[ℂ] hτ.sqIntegrableSubmodule :=
   (LinearMap.mulLeft ℂ a).restrict fun _ hx ↦ hτ.mem_sqIntegrableSubmodule.2
     (hτ.mul_mem_sqIntegrable_left a (hτ.mem_sqIntegrableSubmodule.1 hx))
 
-/-- Left multiplication by `a` on the pre-Hilbert space of a trace, bounded by `‖a‖`. -/
+/-- Left multiplication by {lean}`a` on the pre-Hilbert space of a trace, bounded by $`\|a\|`. -/
 private noncomputable def leftMulPreGNS (hτ : IsTrace τ) (a : B) : hτ.PreGNS →L[ℂ] hτ.PreGNS :=
   (hτ.toPreGNS.toLinearMap ∘ₗ hτ.mulLeftSqIntegrable a ∘ₗ hτ.toPreGNS.symm.toLinearMap)
     |>.mkContinuous ‖a‖ fun v ↦ by
@@ -250,8 +256,8 @@ private theorem completion_leftMulPreGNS_toGNS (hτ : IsTrace τ) (a : B)
         (hτ.mul_mem_sqIntegrable_left a (hτ.coe_mem_sqIntegrable x))⟩ := by
   rw [toGNS_apply, ContinuousLinearMap.completion_apply_coe, leftMulPreGNS_toPreGNS, toGNS_apply]
 
-/-- The **left representation** `π_τ` of `B` on the GNS space of a trace,
-`π_τ(a) Λ_τ(x) = Λ_τ(a x)`. -/
+/-- The *left representation* $`\pi_{\tau}` of {lean}`B` on the GNS space of a trace,
+$`\pi_{\tau}(a) \Lambda_{\tau}(x) = \Lambda_{\tau}(a x)`. -/
 noncomputable def gnsNonUnitalStarAlgHom (hτ : IsTrace τ) :
     B →⋆ₙₐ[ℂ] (hτ.GNS →L[ℂ] hτ.GNS) where
   toFun a := (hτ.leftMulPreGNS a).completion
@@ -273,7 +279,7 @@ noncomputable def gnsNonUnitalStarAlgHom (hτ : IsTrace τ) :
       obtain ⟨y, rfl⟩ := hτ.toPreGNS.surjective w
       simp [← toGNS_apply, completion_leftMulPreGNS_toGNS, bitrace_apply, mul_assoc]
 
-/-- `π_τ(a) Λ_τ(x) = Λ_τ(a x)`. -/
+/-- $`\pi_{\tau}(a) \Lambda_{\tau}(x) = \Lambda_{\tau}(a x)`. -/
 @[simp]
 theorem gnsNonUnitalStarAlgHom_apply_toGNS (hτ : IsTrace τ) (a : B)
     (x : hτ.sqIntegrableSubmodule) :
@@ -282,9 +288,10 @@ theorem gnsNonUnitalStarAlgHom_apply_toGNS (hτ : IsTrace τ) (a : B)
         (hτ.mul_mem_sqIntegrable_left a (hτ.coe_mem_sqIntegrable x))⟩ :=
   hτ.completion_leftMulPreGNS_toGNS a x
 
-/-! ### The right representation -/
+/-! # The right representation -/
 
-/-- `τ((x b)⋆(x b)) ≤ ‖b‖² τ(x⋆x)` for `x ∈ 𝔫_τ`, in real numbers. -/
+/-- $`\tau((x b)^{\star} (x b)) \le \|b\|^2 \tau(x^{\star} x)` for $`x \in \mathfrak{n}_{\tau}`, in
+real numbers. -/
 private theorem toReal_map_star_mul_mul_le_right (hτ : IsTrace τ) (b : B)
     (x : hτ.sqIntegrableSubmodule) :
     (τ (star (x * b) * (x * b))).toReal ≤ ‖b‖ ^ 2 * (τ (star (x : B) * x)).toReal := by
@@ -292,13 +299,13 @@ private theorem toReal_map_star_mul_mul_le_right (hτ : IsTrace τ) (b : B)
     (ENNReal.mul_lt_top ENNReal.coe_lt_top (mem_sqIntegrable.1 (hτ.coe_mem_sqIntegrable x))).ne
     (hτ.map_star_mul_mul_le_right x b)
 
-/-- Right multiplication by `b` on `𝔫_τ`. -/
+/-- Right multiplication by {lean}`b` on $`\mathfrak{n}_{\tau}`. -/
 private noncomputable def mulRightSqIntegrable (hτ : IsTrace τ) (b : B) :
     hτ.sqIntegrableSubmodule →ₗ[ℂ] hτ.sqIntegrableSubmodule :=
   (LinearMap.mulRight ℂ b).restrict fun _ hx ↦ hτ.mem_sqIntegrableSubmodule.2
     (hτ.mul_mem_sqIntegrable_right b (hτ.mem_sqIntegrableSubmodule.1 hx))
 
-/-- Right multiplication by `b` on the pre-Hilbert space of a trace, bounded by `‖b‖`. -/
+/-- Right multiplication by {lean}`b` on the pre-Hilbert space of a trace, bounded by $`\|b\|`. -/
 private noncomputable def rightMulPreGNS (hτ : IsTrace τ) (b : B) :
     hτ.PreGNS →L[ℂ] hτ.PreGNS :=
   (hτ.toPreGNS.toLinearMap ∘ₗ hτ.mulRightSqIntegrable b ∘ₗ hτ.toPreGNS.symm.toLinearMap)
@@ -323,8 +330,8 @@ private theorem completion_rightMulPreGNS_toGNS (hτ : IsTrace τ) (b : B)
   rw [toGNS_apply, ContinuousLinearMap.completion_apply_coe, rightMulPreGNS_toPreGNS,
     toGNS_apply]
 
-/-- The **right representation** `π_τᵒᵖ` of `Bᵐᵒᵖ` on the GNS space of a trace,
-`π_τᵒᵖ(bᵒᵖ) Λ_τ(x) = Λ_τ(x b)`. -/
+/-- The *right representation* $`\pi_{\tau}^{\mathrm{op}}` of $`B^{mop}` on the GNS space of a
+trace, $`\pi_{\tau}^{\mathrm{op}}(b^{\mathrm{op}}) \Lambda_{\tau}(x) = \Lambda_{\tau}(x b)`. -/
 noncomputable def gnsRightNonUnitalStarAlgHom (hτ : IsTrace τ) :
     Bᵐᵒᵖ →⋆ₙₐ[ℂ] (hτ.GNS →L[ℂ] hτ.GNS) where
   toFun b := (hτ.rightMulPreGNS b.unop).completion
@@ -351,7 +358,7 @@ noncomputable def gnsRightNonUnitalStarAlgHom (hτ : IsTrace τ) :
       simp only [unop_star, star_mul, star_star, mul_assoc] at h ⊢
       exact h.symm
 
-/-- `π_τᵒᵖ(bᵒᵖ) Λ_τ(x) = Λ_τ(x b)`. -/
+/-- $`\pi_{\tau}^{\mathrm{op}}(b^{\mathrm{op}}) \Lambda_{\tau}(x) = \Lambda_{\tau}(x b)`. -/
 @[simp]
 theorem gnsRightNonUnitalStarAlgHom_apply_toGNS (hτ : IsTrace τ) (b : Bᵐᵒᵖ)
     (x : hτ.sqIntegrableSubmodule) :
@@ -369,10 +376,10 @@ theorem commute_gnsNonUnitalStarAlgHom_gnsRightNonUnitalStarAlgHom (hτ : IsTrac
     congr 2
     exact (mul_assoc _ _ _).symm
 
-/-! ### The conjugation -/
+/-! # The conjugation -/
 
-/-- The conjugation `x ↦ x⋆` of the pre-Hilbert space of a trace, a conjugate-linear isometric
-involution by the trace identity. -/
+/-- The conjugation $`x \mapsto x^{\star}` of the pre-Hilbert space of a trace, a conjugate-linear
+isometric involution by the trace identity. -/
 private noncomputable def preGNSConj (hτ : IsTrace τ) : hτ.PreGNS ≃ₗᵢ⋆[ℂ] hτ.PreGNS where
   toLinearEquiv := (hτ.toPreGNS.symm.trans <|
     (starLinearEquiv ℂ (A := B)).ofSubmodules _ _ <| SetLike.ext fun _ ↦ by
@@ -392,12 +399,12 @@ private theorem preGNSConj_toPreGNS (hτ : IsTrace τ) (x : hτ.sqIntegrableSubm
 private theorem preGNSConj_symm (hτ : IsTrace τ) : hτ.preGNSConj.symm = hτ.preGNSConj :=
   LinearIsometryEquiv.ext fun _ ↦ rfl
 
-/-- The **conjugation** `J_τ` of the GNS space of a trace: the conjugate-linear isometric
-involution extending `Λ_τ(x) ↦ Λ_τ(x⋆)`. -/
+/-- The *conjugation* $`J_{\tau}` of the GNS space of a trace: the conjugate-linear isometric
+involution extending $`\Lambda_{\tau}(x) \mapsto \Lambda_{\tau}(x^{\star})`. -/
 noncomputable def gnsConj (hτ : IsTrace τ) : hτ.GNS ≃ₗᵢ⋆[ℂ] hτ.GNS :=
   hτ.preGNSConj.completion
 
-/-- `J_τ Λ_τ(x) = Λ_τ(x⋆)`. -/
+/-- $`J_{\tau} \Lambda_{\tau}(x) = \Lambda_{\tau}(x^{\star})`. -/
 @[simp]
 theorem gnsConj_apply_toGNS (hτ : IsTrace τ) (x : hτ.sqIntegrableSubmodule) :
     hτ.gnsConj (hτ.toGNS x) = hτ.toGNS ⟨star (x : B), hτ.mem_sqIntegrableSubmodule.2
@@ -410,18 +417,20 @@ theorem gnsConj_apply_toGNS (hτ : IsTrace τ) (x : hτ.sqIntegrableSubmodule) :
 theorem gnsConj_symm (hτ : IsTrace τ) : hτ.gnsConj.symm = hτ.gnsConj := by
   rw [gnsConj, LinearIsometryEquiv.completion_symm, preGNSConj_symm]
 
-/-- The conjugation is an involution, `J_τ² = 1`. -/
+/-- The conjugation is an involution, $`J_{\tau}^2 = 1`. -/
 @[simp]
 theorem gnsConj_gnsConj (hτ : IsTrace τ) (ξ : hτ.GNS) : hτ.gnsConj (hτ.gnsConj ξ) = ξ := by
   simpa only [gnsConj_symm] using hτ.gnsConj.apply_symm_apply ξ
 
-/-- The conjugation is antiunitary: `⟪J_τ ξ, J_τ η⟫ = ⟪η, ξ⟫`. -/
+/-- The conjugation is antiunitary:
+$`\langle J_{\tau} \xi, J_{\tau} \eta \rangle = \langle \eta, \xi \rangle`. -/
 @[simp]
 theorem inner_gnsConj_gnsConj (hτ : IsTrace τ) (ξ η : hτ.GNS) :
     ⟪hτ.gnsConj ξ, hτ.gnsConj η⟫_ℂ = ⟪η, ξ⟫_ℂ :=
   (hτ.gnsConj.toLinearIsometry.inner_map_map_eq_conj ξ η).trans (inner_conj_symm η ξ)
 
-/-- The conjugation exchanges the two representations: `J_τ π_τ(a) J_τ = π_τᵒᵖ((a⋆)ᵒᵖ)`. -/
+/-- The conjugation exchanges the two representations:
+$`J_{\tau} \pi_{\tau}(a) J_{\tau} = \pi_{\tau}^{\mathrm{op}}((a^{\star})^{\mathrm{op}})`. -/
 theorem gnsConj_gnsNonUnitalStarAlgHom_gnsConj (hτ : IsTrace τ) (a : B) (ξ : hτ.GNS) :
     hτ.gnsConj (hτ.gnsNonUnitalStarAlgHom a (hτ.gnsConj ξ)) =
       hτ.gnsRightNonUnitalStarAlgHom (op (star a)) ξ := by

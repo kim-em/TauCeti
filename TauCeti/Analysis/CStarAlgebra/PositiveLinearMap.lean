@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive linear maps on unital C⋆-algebras
 
-A positive linear map `ψ` on a unital C⋆-algebra is controlled by its value at `1`: every positive
-`a` satisfies `0 ≤ ψ a ≤ ‖a‖ • ψ 1`, and the positive elements span the algebra. If `ψ` is unital,
-it maps strictly positive elements to strictly positive elements.
+A positive linear map $`\psi` on a unital C⋆-algebra is controlled by its value at $`1`: every
+positive $`a` satisfies $`0 \le \psi a \le \|a\| \cdot \psi 1`, and the positive elements span the
+algebra. If $`\psi` is unital, it maps strictly positive elements to strictly positive elements.
 
 ## Main declarations
 
-* `PositiveLinearMap.map_le_norm_smul_map_one`: `ψ a ≤ ‖a‖ • ψ 1` for positive `a`.
-* `PositiveLinearMap.eq_zero_of_map_one_eq_zero`: a positive linear map on a unital C⋆-algebra
-  that vanishes at `1` is zero.
-* `PositiveLinearMap.isStrictlyPositive_map`: a positive unital map preserves strict positivity.
+* {forward}`PositiveLinearMap.map_le_norm_smul_map_one`: $`\psi a \le \|a\| \cdot \psi 1` for
+  positive $`a`.
+* {forward}`PositiveLinearMap.eq_zero_of_map_one_eq_zero`: a positive linear map on a unital
+  C⋆-algebra that vanishes at $`1` is zero.
+* {forward}`PositiveLinearMap.isStrictlyPositive_map`: a positive unital map preserves strict
+  positivity.
 -/
 
 public section
@@ -28,8 +33,8 @@ public section
 variable {A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [AddCommMonoid B]
   [PartialOrder B] [Module ℂ B]
 
-/-- A positive map `ψ` on a unital C⋆-algebra satisfies `ψ a ≤ ‖a‖ • ψ 1` for every positive
-`a`. -/
+/-- A positive map {lean}`ψ` on a unital C⋆-algebra satisfies $`\psi a \le \|a\| \cdot \psi 1` for
+every positive {lean}`a`. -/
 theorem PositiveLinearMap.map_le_norm_smul_map_one (ψ : A →ₚ[ℂ] B) {a : A} (ha : 0 ≤ a) :
     ψ a ≤ (‖a‖ : ℂ) • ψ 1 :=
   calc ψ a ≤ ψ (algebraMap ℝ A ‖a‖) := ψ.monotone ha.isSelfAdjoint.le_algebraMap_norm_self
@@ -37,7 +42,7 @@ theorem PositiveLinearMap.map_le_norm_smul_map_one (ψ : A →ₚ[ℂ] B) {a : A
       rw [IsScalarTower.algebraMap_apply ℝ ℂ A, Algebra.algebraMap_eq_smul_one, map_smul,
         Complex.coe_algebraMap]
 
-/-- A positive map on a unital C⋆-algebra that vanishes at `1` is zero. -/
+/-- A positive map on a unital C⋆-algebra that vanishes at $`1` is zero. -/
 theorem PositiveLinearMap.eq_zero_of_map_one_eq_zero (ψ : A →ₚ[ℂ] B) (h1 : ψ 1 = 0) :
     ψ = 0 := by
   refine PositiveLinearMap.toLinearMap_injective <|

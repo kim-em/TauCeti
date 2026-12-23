@@ -8,52 +8,62 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TauCeti.Analysis.CStarAlgebra.Module.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert direct sums of Hilbert C⋆-modules
 
-For a family `E : ι → Type*` of Hilbert C⋆-modules over a C⋆-algebra `A`, indexed by an
-arbitrary type `ι`, the Hilbert direct sum `TauCeti.hilbertSum A E` consists of the families
-`x` with `x i ∈ E i` for which the net of finite sums `∑ i ∈ s, ⟪x i, x i⟫_A` converges in the
-norm of `A`. Its inner product is `⟪x, y⟫_A = ∑' i, ⟪x i, y i⟫_A`.
+For a family $`E : \iota \to \mathrm{Type}` of Hilbert C⋆-modules over a C⋆-algebra $`A`, indexed by
+an arbitrary type $`\iota`, the Hilbert direct sum {forward}`TauCeti.hilbertSum` of $`A` and $`E`
+consists of the families $`x` with $`x i \in E i` for which the net of finite sums
+$`\sum_{i \in s} \langle x(i), x(i) \rangle_A` converges in the norm of $`A`. Its inner product is
+$`\langle x, y \rangle_A = \sum_{i} \langle x(i), y(i) \rangle_A`.
 
-This is *not* the space of families with `∑ i, ‖x i‖ ^ 2 < ∞`: summability is asked of the
-`A`-valued inner products themselves, and over an infinite-dimensional `A`, such as the compact
-operators, it is in general a strictly weaker condition. The standard module `ℓ²(ℕ, A)` of a
-C⋆-algebra, the setting of Kasparov's stabilization theorem, is the Hilbert direct sum of
-countably many copies of `A`.
+This is _not_ the space of families with $`\sum_{i} \|x(i)\|^2 < \infty`: summability is asked of
+the $`A`-valued inner products themselves, and over an infinite-dimensional $`A`, such as the
+compact operators, it is in general a strictly weaker condition. The standard module
+$`\mathcal{l}^2(\mathbb{N}, A)` of a C⋆-algebra, the setting of Kasparov's stabilization theorem, is
+the Hilbert direct sum of countably many copies of $`A`.
 
-Summability of `⟪x i, y i⟫_A` for two such families, and so the vector-space structure, comes from
-the Cauchy–Schwarz inequality in the finite sums `C⋆ᵐᵒᵈ(A, Π i : s, E i)`; completeness from the
-same finite sums, through which a coordinatewise limit is controlled uniformly.
+Summability of $`\langle x(i), y(i) \rangle_A` for two such families, and so the vector-space
+structure, comes from the Cauchy–Schwarz inequality in the finite sums
+$`\mathrm{C}^{\star\mathrm{mod}}(A, \Pi_{i \in s} E(i))`; completeness from the same finite sums,
+through which a coordinatewise limit is controlled uniformly.
 
-The Hilbert direct sum is a submodule of the type synonym `TauCeti.HilbertSumCarrier E` of
-`Π i, E i`, which carries no topology; the norm, the uniformity and the bornology are those of the
-C⋆-module norm `‖x‖ = √‖∑' i, ⟪x i, x i⟫_A‖`.
+The Hilbert direct sum is a submodule of the type synonym
+{forward_lean}`TauCeti.HilbertSumCarrier E` of $`\Pi i, E i`, which carries no topology; the norm,
+the uniformity and the bornology are those of the C⋆-module norm
+$`\|x\| = \sqrt{\left\|\sum_{i} \langle x(i), x(i) \rangle_A\right\|}`.
 
 ## Main declarations
 
-* `TauCeti.hilbertSum A E`: the Hilbert direct sum, with `TauCeti.mem_hilbertSum_iff`.
-* `CStarModule.norm_sum_inner_sq_le`: the Cauchy–Schwarz inequality for finite sums of inner
-  products, and `CStarModule.summable_inner_of_summable_inner_self`: if the inner squares of two
-  families are summable, so are their inner products.
-* `TauCeti.hilbertSum.instCStarModule`, with `TauCeti.hilbertSum.inner_def` and
-  `TauCeti.hilbertSum.hasSum_inner`: the Hilbert direct sum is a C⋆-module over `A`.
-* `TauCeti.hilbertSum.instCompleteSpace`: the Hilbert direct sum of complete modules is
+* {forward}`TauCeti.hilbertSum` of $`A` and $`E`: the Hilbert direct sum, with
+  {forward}`TauCeti.mem_hilbertSum_iff`.
+* {forward}`CStarModule.norm_sum_inner_sq_le`: the Cauchy–Schwarz inequality for finite sums of
+  inner products, and {forward}`CStarModule.summable_inner_of_summable_inner_self`: if the inner
+  squares of two families are summable, so are their inner products.
+* {forward}`TauCeti.hilbertSum.instCStarModule`, with {forward}`TauCeti.hilbertSum.inner_def` and
+  {forward}`TauCeti.hilbertSum.hasSum_inner`: the Hilbert direct sum is a C⋆-module over $`A`.
+* {forward}`TauCeti.hilbertSum.instCompleteSpace`: the Hilbert direct sum of complete modules is
   complete.
-* `TauCeti.hilbertSum.single A E i`: the inclusion of the `i`-th summand, as an adjointable map
-  whose adjoint is the coordinate projection `x ↦ x i` (`TauCeti.hilbertSum.adjoint_single_apply`).
-  The inclusions are isometries with mutually orthogonal ranges.
-* `TauCeti.hilbertSum.hasSum_single`: every `x` is the sum `∑ i, single i (x i)`, and therefore
-  the finitely supported families are dense (`TauCeti.hilbertSum.dense_setOf_finite_support`).
-* `TauCeti.hilbertSum.piUnitary`: over a finite index set, the Hilbert direct sum is unitarily
-  isomorphic to Mathlib's finite direct sum `C⋆ᵐᵒᵈ(A, Π i, E i)`.
+* {forward}`TauCeti.hilbertSum.single` of $`A`, $`E` and $`i`: the inclusion of the $`i`-th summand,
+  as an adjointable map whose adjoint is the coordinate projection $`x \mapsto x i`
+  ({forward}`TauCeti.hilbertSum.adjoint_single_apply`). The inclusions are isometries with mutually
+  orthogonal ranges.
+* {forward}`TauCeti.hilbertSum.hasSum_single`: every $`x` is the sum
+  $`\sum_{i} \operatorname{single}(i, x(i))`, and therefore the finitely supported families are
+  dense ({forward}`TauCeti.hilbertSum.dense_setOf_finite_support`).
+* {forward}`TauCeti.hilbertSum.piUnitary`: over a finite index set, the Hilbert direct sum is
+  unitarily isomorphic to Mathlib's finite direct sum
+  $`\mathrm{C}^{\star\mathrm{mod}}(A, \Pi_{i} E(i))`.
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
 -/
 
 public section
@@ -66,7 +76,7 @@ section Restrict
 variable {ι : Type*} {E : ι → Type*} [∀ i, AddCommGroup (E i)]
 
 /-- The restriction of a family to a finite set of indices, as an element of the finite direct
-sum `C⋆ᵐᵒᵈ(A, Π i : s, E i)`. -/
+sum {lean}`C⋆ᵐᵒᵈ(A, Π i : s, E i)`. -/
 private def restrict (A : Type*) (s : Finset ι) (x : ∀ i, E i) : C⋆ᵐᵒᵈ(A, Π i : s, E i) :=
   (WithCStarModule.equiv A (Π i : s, E i)).symm fun i ↦ x i
 
@@ -97,9 +107,9 @@ private theorem norm_restrict_sq (s : Finset ι) (x : ∀ i, E i) :
   rw [pi_norm_sq]
   exact congrArg norm (Finset.sum_coe_sort s fun i ↦ ⟪x i, x i⟫_A)
 
-/-- **Cauchy–Schwarz for finite sums of inner products.** For families `x` and `y` of vectors in
-C⋆-modules `E i` and a finite set `s` of indices,
-`‖∑ i ∈ s, ⟪x i, y i⟫‖ ^ 2 ≤ ‖∑ i ∈ s, ⟪x i, x i⟫‖ * ‖∑ i ∈ s, ⟪y i, y i⟫‖`. -/
+/-- *Cauchy–Schwarz for finite sums of inner products.* For families {lean}`x` and {lean}`y` of
+vectors in C⋆-modules $`E(i)` and a finite set {lean}`s` of indices,
+{lean}`‖∑ i ∈ s, ⟪x i, y i⟫_A‖ ^ 2 ≤ ‖∑ i ∈ s, ⟪x i, x i⟫_A‖ * ‖∑ i ∈ s, ⟪y i, y i⟫_A‖`. -/
 theorem CStarModule.norm_sum_inner_sq_le (s : Finset ι) (x y : ∀ i, E i) :
     ‖∑ i ∈ s, ⟪x i, y i⟫_A‖ ^ 2 ≤ ‖∑ i ∈ s, ⟪x i, x i⟫_A‖ * ‖∑ i ∈ s, ⟪y i, y i⟫_A‖ := by
   let _ : NormedAddCommGroup C⋆ᵐᵒᵈ(A, Π i : s, E i) := CStarModule.normedAddCommGroup A
@@ -132,8 +142,8 @@ section Carrier
 
 variable {ι : Type*} (E : ι → Type*) [∀ i, AddCommGroup (E i)]
 
-/-- The type synonym of `Π i, E i` that the Hilbert direct sum is a submodule of. It carries the
-algebraic structure of the product but no topology, so that the Hilbert direct sum does not
+/-- The type synonym of {lean}`Π i, E i` that the Hilbert direct sum is a submodule of. It carries
+the algebraic structure of the product but no topology, so that the Hilbert direct sum does not
 inherit the product topology. -/
 @[expose] def HilbertSumCarrier : Type _ := ∀ i, E i
 
@@ -150,10 +160,10 @@ variable (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing
   {ι : Type*} (E : ι → Type*) [∀ i, NormedAddCommGroup (E i)] [∀ i, Module ℂ (E i)]
   [∀ i, SMul A (E i)] [∀ i, CStarModule A (E i)]
 
-/-- The **Hilbert direct sum** of a family `E` of Hilbert C⋆-modules over `A`: the families `x`
-with `x i ∈ E i` for which `∑ i, ⟪x i, x i⟫_A` is summable in `A`. It is a submodule of the
-type synonym `HilbertSumCarrier E` of `Π i, E i`, so that it does not inherit the product
-topology. -/
+/-- The *Hilbert direct sum* of a family {lean}`E` of Hilbert C⋆-modules over {lean}`A`: the
+families $`x` with $`x i \in E i` for which $`\sum_{i} \langle x(i), x(i) \rangle_A` is summable in
+{lean}`A`. It is a submodule of the type synonym {lean}`HilbertSumCarrier E` of {lean}`Π i, E i`, so
+that it does not inherit the product topology. -/
 noncomputable def hilbertSum : Submodule ℂ (HilbertSumCarrier E) where
   carrier := {x | Summable fun i ↦ ⟪(x : ∀ i, E i) i, (x : ∀ i, E i) i⟫_A}
   add_mem' {x y} hx hy := by
@@ -178,7 +188,7 @@ theorem mem_hilbertSum_iff {x : HilbertSumCarrier E} :
 
 namespace hilbertSum
 
-/-- An element of the Hilbert direct sum is a family `x` with `x i ∈ E i`. -/
+/-- An element of the Hilbert direct sum is a family $`x` with $`x i \in E i`. -/
 instance instDFunLike : DFunLike (hilbertSum A E) ι E where
   coe x := (x : HilbertSumCarrier E)
   coe_injective _ _ h := Subtype.ext h
@@ -226,7 +236,7 @@ theorem coe_sub (x y : hilbertSum A E) : ⇑(x - y) = ⇑x - ⇑y := rfl
 
 theorem coe_smul (c : ℂ) (x : hilbertSum A E) : ⇑(c • x) = c • ⇑x := rfl
 
-/-- The Hilbert direct sum is closed under the coordinatewise action of `A`. -/
+/-- The Hilbert direct sum is closed under the coordinatewise action of {lean}`A`. -/
 theorem coeff_smul_mem (a : A) {x : HilbertSumCarrier E} (hx : x ∈ hilbertSum A E) :
     ((fun i ↦ a • (x : ∀ i, E i) i : ∀ i, E i) : HilbertSumCarrier E) ∈ hilbertSum A E := by
   refine mem_hilbertSum_iff.mpr ?_
@@ -241,13 +251,15 @@ noncomputable instance : SMul A (hilbertSum A E) where
 
 theorem coe_coeff_smul (a : A) (x : hilbertSum A E) : ⇑(a • x) = a • ⇑x := rfl
 
-/-- The norm of the Hilbert direct sum, `‖x‖ = √‖∑' i, ⟪x i, x i⟫_A‖`. -/
+/-- The norm of the Hilbert direct sum,
+$`\|x\| = \sqrt{\left\|\sum_{i} \langle x(i), x(i) \rangle_A\right\|}`. -/
 noncomputable instance : Norm (hilbertSum A E) where
   norm x := √‖∑' i, ⟪x i, x i⟫_A‖
 
 theorem norm_def (x : hilbertSum A E) : ‖x‖ = √‖∑' i, ⟪x i, x i⟫_A‖ := rfl
 
-/-- The Hilbert direct sum is a C⋆-module, with `⟪x, y⟫_A = ∑' i, ⟪x i, y i⟫_A`. -/
+/-- The Hilbert direct sum is a C⋆-module, with
+$`\langle x, y \rangle_A = \sum_{i} \langle x(i), y(i) \rangle_A`. -/
 noncomputable instance instCStarModule : CStarModule A (hilbertSum A E) where
   inner x y := ∑' i, ⟪x i, y i⟫_A
   inner_add_right {x y z} := by
@@ -267,7 +279,8 @@ noncomputable instance instCStarModule : CStarModule A (hilbertSum A E) where
 /-- The inner product of the Hilbert direct sum is the sum of the coordinatewise inner products. -/
 theorem inner_def (x y : hilbertSum A E) : ⟪x, y⟫_A = ∑' i, ⟪x i, y i⟫_A := rfl
 
-/-- The coordinatewise inner products sum, unconditionally in the norm of `A`, to `⟪x, y⟫_A`. -/
+/-- The coordinatewise inner products sum, unconditionally in the norm of {lean}`A`, to
+{lean}`⟪x, y⟫_A`. -/
 theorem hasSum_inner (x y : hilbertSum A E) : HasSum (fun i ↦ ⟪x i, y i⟫_A) ⟪x, y⟫_A :=
   (summable_inner x y).hasSum
 
@@ -290,8 +303,8 @@ theorem norm_apply_le (x : hilbertSum A E) (i : ι) : ‖x i‖ ≤ ‖x‖ := b
   refine le_of_sq_le_sq ?_ (norm_nonneg x)
   simpa [norm_sq_eq A] using norm_sum_inner_self_le x {i}
 
-/-- If every finite partial sum of the inner squares of `x` has norm at most `C`, then
-`‖x‖ ^ 2 ≤ C`. -/
+/-- If every finite partial sum of the inner squares of {lean}`x` has norm at most {lean}`C`, then
+$`\|x\|^2 \le C`. -/
 theorem norm_sq_le_of_forall_sum_le (x : hilbertSum A E) {C : ℝ}
     (h : ∀ s : Finset ι, ‖∑ i ∈ s, ⟪x i, x i⟫_A‖ ≤ C) : ‖x‖ ^ 2 ≤ C := by
   rw [norm_sq_eq A]
@@ -398,9 +411,9 @@ private theorem tsum_inner_single_left (i : ι) (x : E i) (y : ∀ j, E j) :
   simp
 
 variable (A E) in
-/-- The inclusion `x ↦ Pi.single i x` of the `i`-th summand into the Hilbert direct sum, as an
-adjointable map. Its adjoint is the `i`-th coordinate projection
-(`TauCeti.hilbertSum.adjoint_single_apply`). -/
+/-- The inclusion {lean}`fun x : E i ↦ Pi.single i x` of the {lean}`i`-th summand into the Hilbert
+direct sum, as an adjointable map. Its adjoint is the {lean}`i`-th coordinate projection
+({forward}`TauCeti.hilbertSum.adjoint_single_apply`). -/
 noncomputable def single (i : ι) : AdjointableMap A (E i) (hilbertSum A E) where
   toContinuousLinearMap := LinearMap.mkContinuous
     { toFun x := ⟨Pi.single i x, single_mem i x⟩
@@ -423,19 +436,20 @@ theorem single_apply_self (i : ι) (x : E i) : single A E i x i = x := by simp
 theorem single_apply_ne {i j : ι} (h : j ≠ i) (x : E i) : single A E i x j = 0 := by
   simp [Pi.single_eq_of_ne h]
 
-/-- The adjoint of the inclusion of the `i`-th summand is the `i`-th coordinate projection. -/
+/-- The adjoint of the inclusion of the {lean}`i`-th summand is the {lean}`i`-th coordinate
+projection. -/
 @[simp] theorem adjoint_single_apply (i : ι) (y : hilbertSum A E) :
     (single A E i).adjoint y = y i :=
   AdjointableMap.adjoint_mk_apply ..
 
-/-- The inclusion of the `i`-th summand is adjoint to the `i`-th coordinate:
-`⟪single i x, y⟫_A = ⟪x, y i⟫_A`. -/
+/-- The inclusion of the {lean}`i`-th summand is adjoint to the {lean}`i`-th coordinate:
+{lean}`⟪single A E i x, y⟫_A = ⟪x, y i⟫_A`. -/
 @[simp] theorem inner_single_left (i : ι) (x : E i) (y : hilbertSum A E) :
     ⟪single A E i x, y⟫_A = ⟪x, y i⟫_A :=
   tsum_inner_single_left i x y
 
-/-- The inclusion of the `i`-th summand is adjoint to the `i`-th coordinate:
-`⟪x, single i y⟫_A = ⟪x i, y⟫_A`. -/
+/-- The inclusion of the {lean}`i`-th summand is adjoint to the {lean}`i`-th coordinate:
+{lean}`⟪x, single A E i y⟫_A = ⟪x i, y⟫_A`. -/
 @[simp] theorem inner_single_right (i : ι) (x : hilbertSum A E) (y : E i) :
     ⟪x, single A E i y⟫_A = ⟪x i, y⟫_A := by
   rw [← star_inner (A := A) (single A E i y) x, inner_single_left, star_inner]
@@ -462,7 +476,7 @@ theorem isometry_single (i : ι) : Isometry (single A E i) :=
 
 /-- Every element of the Hilbert direct sum is the sum of its coordinates, included through the
 summands. Density of the finitely supported families follows: see
-`TauCeti.hilbertSum.dense_setOf_finite_support`. -/
+{forward}`TauCeti.hilbertSum.dense_setOf_finite_support`. -/
 theorem hasSum_single (x : hilbertSum A E) : HasSum (fun i ↦ single A E i (x i)) x := by
   rw [HasSum, tendsto_iff_norm_sub_tendsto_zero]
   have key (s : Finset ι) : ‖∑ i ∈ s, single A E i (x i) - x‖ =
@@ -504,8 +518,9 @@ private theorem inner_equiv_symm_coe (x y : hilbertSum A E) :
   simp [pi_inner, inner_def, tsum_fintype]
 
 variable (A E) in
-/-- Over a finite index set, the Hilbert direct sum is unitarily isomorphic to the finite direct
-sum `C⋆ᵐᵒᵈ(A, Π i, E i)`, compatibly with the coordinates (`TauCeti.hilbertSum.piUnitary_apply`).
+/-- Over a finite index set, the Hilbert direct sum is unitarily isomorphic to the finite direct sum
+{lean}`C⋆ᵐᵒᵈ(A, Π i, E i)`, compatibly with the coordinates
+({forward}`TauCeti.hilbertSum.piUnitary_apply`).
 -/
 noncomputable def piUnitary : CStarModuleUnitary A (hilbertSum A E) C⋆ᵐᵒᵈ(A, Π i, E i) :=
   .ofSurjective _ surjective_equiv_symm_coe inner_equiv_symm_coe

@@ -14,17 +14,19 @@ import Mathlib.Analysis.CStarAlgebra.Hom
 import Mathlib.Analysis.CStarAlgebra.Spectrum
 import TauCeti.Analysis.CStarAlgebra.Matrix.Slice
 
-/-!
-# Representation independence of the spatial C*-norm
+set_option doc.verso true
 
-Let `A` and `B` be C*-algebras, and let `π₁ : A → B(H₁)`, `π₂ : B → B(H₂)` be star homomorphisms
+/-!
+# Representation independence of the spatial C\*-norm
+
+Let `A` and `B` be C\*-algebras, and let `π₁ : A → B(H₁)`, `π₂ : B → B(H₂)` be star homomorphisms
 into the bounded operators on complex Hilbert spaces. They give the operator
 `(π₁ ⊗ π₂)(x) = spatialTensorLinearMap (TensorProduct.map π₁ π₂ x)` on the completed Hilbert
 tensor product `H₁ ⊗₂ H₂` for each `x ∈ A ⊗[ℂ] B`. This file proves that the norm of this operator
-does not depend on the choice of **faithful** (injective) representations
+does not depend on the choice of _faithful_ (injective) representations
 (`TauCeti.norm_spatialTensorLinearMap_map_eq`), and that faithful representations give the
 largest such norm (`TauCeti.norm_spatialTensorLinearMap_map_le`). For closed concrete
-C*-algebras `A ⊆ B(E)` and `B ⊆ B(F)`, the spatial norm `‖x‖_min` of
+C\*-algebras `A ⊆ B(E)` and `B ⊆ B(F)`, the spatial norm `‖x‖_min` of
 `TauCeti.Analysis.CStarAlgebra.SpatialNorm` is therefore the norm of `(π₁ ⊗ π₂)(x)` for every pair
 of faithful representations
 (`NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_eq_spatialNorm`, Takesaki I,
@@ -40,7 +42,7 @@ right slices `TensorProduct.sliceRight (eₗ) (eₖ)` of the operator `(π ⊗ 1
 supremum of the norms of these slice matrices over all finite orthonormal families
 (`TensorProduct.norm_ofMatrix_sliceRight_le`,
 `TensorProduct.opNorm_le_of_forall_norm_ofMatrix_sliceRight_le`). The matrix amplification of a
-star homomorphism of C*-algebras is contractive, and isometric when the homomorphism is injective,
+star homomorphism of C\*-algebras is contractive, and isometric when the homomorphism is injective,
 so `‖π(S)‖ ≤ ‖S‖ = ‖σ(S)‖ ≤ ‖(σ ⊗ 1)(y)‖` for faithful `σ`. The second factor reduces to the first
 through the flip `H ⊗₂ K ≃ K ⊗₂ H` (`TauCeti.norm_spatialTensorLinearMap_comm`).
 
@@ -48,7 +50,7 @@ through the flip `H ⊗₂ K ≃ K ⊗₂ H` (`TauCeti.norm_spatialTensorLinearM
 
 * `TauCeti.norm_spatialTensorLinearMap_map_le`: `‖(π₁ ⊗ π₂)(x)‖ ≤ ‖(σ₁ ⊗ σ₂)(x)‖` when `σ₁` and
   `σ₂` are injective.
-* `TauCeti.norm_spatialTensorLinearMap_map_eq`: **representation independence**, the norms agree
+* `TauCeti.norm_spatialTensorLinearMap_map_eq`: _representation independence_, the norms agree
   for any two pairs of faithful representations.
 * `NonUnitalStarSubalgebra.norm_spatialTensorLinearMap_map_eq_spatialNorm`: for closed concrete
   operator algebras, `‖(π₁ ⊗ π₂)(x)‖ = ‖x‖_min` for faithful `π₁`, `π₂`.
@@ -57,7 +59,7 @@ through the flip `H ⊗₂ K ≃ K ⊗₂ H` (`TauCeti.norm_spatialTensorLinearM
 
 ## References
 
-* M. Takesaki, *Theory of Operator Algebras I*, Chapter IV, §4 (Theorem IV.4.9 is the
+* M. Takesaki, _Theory of Operator Algebras I_, Chapter IV, §4 (Theorem IV.4.9 is the
   representation independence of the spatial norm).
 -/
 
@@ -70,15 +72,15 @@ open scoped InnerProductSpace ComplexOrder
 
 namespace TauCeti
 
-/-! ### Representation independence -/
+/-! # Representation independence -/
 
 variable {A B H K F : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- **One-sided comparison**: for a star homomorphism `π` and an injective star homomorphism `σ`
-of a C*-algebra `A`, `‖(π ⊗ 1)(y)‖ ≤ ‖(σ ⊗ 1)(y)‖` for all `y ∈ A ⊗ B(F)`. -/
+/-- _One-sided comparison_: for a star homomorphism `π` and an injective star homomorphism `σ`
+of a C\*-algebra `A`, `‖(π ⊗ 1)(y)‖ ≤ ‖(σ ⊗ 1)(y)‖` for all `y ∈ A ⊗ B(F)`. -/
 theorem norm_spatialTensorLinearMap_rTensor_le (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H))
     (σ : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (hσ : Function.Injective σ) (y : A ⊗[ℂ] (F →L[ℂ] F)) :
     ‖spatialTensorLinearMap ℂ H F H F ((π : A →ₗ[ℂ] H →L[ℂ] H).rTensor _ y)‖ ≤
@@ -100,8 +102,8 @@ theorem norm_spatialTensorLinearMap_rTensor_le (π : A →⋆ₙₐ[ℂ] (H →L
         simp [S, CStarMatrix.map, CStarMatrix.ofMatrix_apply]
     _ ≤ _ := norm_ofMatrix_sliceRight_le he _
 
-/-- **One-sided comparison in the second factor**: for a star homomorphism `π` and an injective
-star homomorphism `σ` of a C*-algebra `B`, `‖(1 ⊗ π)(y)‖ ≤ ‖(1 ⊗ σ)(y)‖` for all
+/-- _One-sided comparison in the second factor_: for a star homomorphism `π` and an injective
+star homomorphism `σ` of a C\*-algebra `B`, `‖(1 ⊗ π)(y)‖ ≤ ‖(1 ⊗ σ)(y)‖` for all
 `y ∈ B(E) ⊗ B`. -/
 theorem norm_spatialTensorLinearMap_lTensor_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] (π : B →⋆ₙₐ[ℂ] (H →L[ℂ] H))
@@ -121,8 +123,8 @@ variable {H₁ H₂ K₁ K₂ : Type*} [NormedAddCommGroup H₁] [InnerProductSp
   [NormedAddCommGroup K₁] [InnerProductSpace ℂ K₁] [CompleteSpace K₁]
   [NormedAddCommGroup K₂] [InnerProductSpace ℂ K₂] [CompleteSpace K₂]
 
-/-- Faithful representations give the **largest** spatial operator norm: for star homomorphisms
-`π₁`, `π₂` and injective star homomorphisms `σ₁`, `σ₂` of C*-algebras `A`, `B`,
+/-- Faithful representations give the _largest_ spatial operator norm: for star homomorphisms
+`π₁`, `π₂` and injective star homomorphisms `σ₁`, `σ₂` of C\*-algebras `A`, `B`,
 `‖(π₁ ⊗ π₂)(x)‖ ≤ ‖(σ₁ ⊗ σ₂)(x)‖` for all `x ∈ A ⊗ B`. -/
 theorem norm_spatialTensorLinearMap_map_le (π₁ : A →⋆ₙₐ[ℂ] (H₁ →L[ℂ] H₁))
     (π₂ : B →⋆ₙₐ[ℂ] (H₂ →L[ℂ] H₂)) (σ₁ : A →⋆ₙₐ[ℂ] (K₁ →L[ℂ] K₁))
@@ -144,9 +146,10 @@ theorem norm_spatialTensorLinearMap_map_le (π₁ : A →⋆ₙₐ[ℂ] (H₁ �
           LinearMap.lTensor_comp_rTensor]
     _ ≤ _ := norm_spatialTensorLinearMap_lTensor_le π₂ σ₂ hσ₂ _
 
-/-- **Representation independence of the spatial norm** (Takesaki I, Theorem IV.4.9): for
-faithful representations `π₁`, `σ₁` of `A` and `π₂`, `σ₂` of `B`,
-`‖(π₁ ⊗ π₂)(x)‖ = ‖(σ₁ ⊗ σ₂)(x)‖` for all `x ∈ A ⊗ B`. -/
+/-- *Representation independence of the spatial norm* (Takesaki I, Theorem IV.4.9): for faithful
+representations {lean}`π₁`, {lean}`σ₁` of {lean}`A` and {lean}`π₂`, {lean}`σ₂` of {lean}`B`,
+$`\|(\pi_1 \otimes \pi_2)(x)\| = \|(\sigma_1 \otimes \sigma_2)(x)\|` for all $`x \in A \otimes B`.
+-/
 theorem norm_spatialTensorLinearMap_map_eq (π₁ : A →⋆ₙₐ[ℂ] (H₁ →L[ℂ] H₁))
     (π₂ : B →⋆ₙₐ[ℂ] (H₂ →L[ℂ] H₂)) (σ₁ : A →⋆ₙₐ[ℂ] (K₁ →L[ℂ] K₁))
     (σ₂ : B →⋆ₙₐ[ℂ] (K₂ →L[ℂ] K₂)) (hπ₁ : Function.Injective π₁)
@@ -172,8 +175,8 @@ variable {E F H₁ H₂ : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E
   (A : NonUnitalStarSubalgebra ℂ (E →L[ℂ] E)) (B : NonUnitalStarSubalgebra ℂ (F →L[ℂ] F))
   [IsClosed (A : Set (E →L[ℂ] E))] [IsClosed (B : Set (F →L[ℂ] F))]
 
-/-- The spatial norm of closed concrete operator algebras bounds `‖(π₁ ⊗ π₂)(x)‖` for all star
-homomorphisms `π₁`, `π₂`. -/
+/-- The spatial norm of closed concrete operator algebras bounds $`\|(\pi_1 \otimes \pi_2)(x)\|` for
+all star homomorphisms {lean}`π₁`, {lean}`π₂`. -/
 theorem norm_spatialTensorLinearMap_map_le_spatialNorm (π₁ : A →⋆ₙₐ[ℂ] (H₁ →L[ℂ] H₁))
     (π₂ : B →⋆ₙₐ[ℂ] (H₂ →L[ℂ] H₂)) (x : A ⊗[ℂ] B) :
     ‖spatialTensorLinearMap ℂ H₁ H₂ H₁ H₂ (TensorProduct.map (π₁ : A →ₗ[ℂ] H₁ →L[ℂ] H₁)
@@ -182,9 +185,10 @@ theorem norm_spatialTensorLinearMap_map_le_spatialNorm (π₁ : A →⋆ₙₐ[�
   exact norm_spatialTensorLinearMap_map_le π₁ π₂ (NonUnitalStarSubalgebraClass.subtype A)
     (NonUnitalStarSubalgebraClass.subtype B) Subtype.val_injective Subtype.val_injective x
 
-/-- **Representation independence of the spatial norm** (Takesaki I, Theorem IV.4.9): for closed
-concrete operator algebras `A ⊆ B(E)`, `B ⊆ B(F)` and faithful representations `π₁` of `A` and
-`π₂` of `B`, `‖(π₁ ⊗ π₂)(x)‖ = ‖x‖_min`. -/
+/-- *Representation independence of the spatial norm* (Takesaki I, Theorem IV.4.9): for closed
+concrete operator algebras $`A \subseteq B(E)`, $`B \subseteq B(F)` and faithful representations
+{lean}`π₁` of {lean}`A` and {lean}`π₂` of {lean}`B`, $`\|(\pi_1 \otimes \pi_2)(x)\| = \|x\|_{\min}`.
+-/
 theorem norm_spatialTensorLinearMap_map_eq_spatialNorm (π₁ : A →⋆ₙₐ[ℂ] (H₁ →L[ℂ] H₁))
     (π₂ : B →⋆ₙₐ[ℂ] (H₂ →L[ℂ] H₂)) (hπ₁ : Function.Injective π₁)
     (hπ₂ : Function.Injective π₂) (x : A ⊗[ℂ] B) :

@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Module.Synonym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinates of finite sums in `C⋆ᵐᵒᵈ(A, Π i, E i)`
+# Coordinates of finite sums in $`C^{\star\mathrm{mod}}(A, \Pi_i E_i)`
 
-Mathlib computes the coordinates of `0`, `x + y`, `x - y`, `-x` and `c • x` in the type synonym
-`C⋆ᵐᵒᵈ(A, Π i, E i)` (`WithCStarModule.add_apply` and its siblings). This file adds the same
-statement for finite sums, `WithCStarModule.sum_apply`.
+Mathlib computes the coordinates of $`0`, $`x + y`, $`x - y`, $`-x` and $`c \cdot x` in the type
+synonym $`C^{\star\mathrm{mod}}(A, \Pi_i E_i)` ({name}`WithCStarModule.add_apply` and its siblings).
+This file adds the same statement for finite sums, {forward}`WithCStarModule.sum_apply`.
 -/
 
 public section
@@ -23,7 +26,7 @@ namespace WithCStarModule
 
 variable {A ι κ : Type*} {E : ι → Type*} [∀ i, AddCommGroup (E i)]
 
-/-- A coordinate of a finite sum in `C⋆ᵐᵒᵈ(A, Π i, E i)` is the sum of the coordinates. -/
+/-- A coordinate of a finite sum in {lean}`C⋆ᵐᵒᵈ(A, Π i, E i)` is the sum of the coordinates. -/
 @[simp]
 theorem sum_apply (s : Finset κ) (x : κ → C⋆ᵐᵒᵈ(A, Π i, E i)) (i : ι) :
     (∑ k ∈ s, x k) i = ∑ k ∈ s, x k i :=

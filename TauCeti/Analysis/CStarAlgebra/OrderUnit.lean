@@ -8,28 +8,32 @@ module
 public import TauCeti.Analysis.CStarAlgebra.SelfAdjointSpectrumInterval
 public import TauCeti.Analysis.Normed.Order.OrderUnit
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The self-adjoint part of a unital C⋆-algebra as an order-unit space
 
-For a nontrivial unital C⋆-algebra `A`, the self-adjoint part `selfAdjoint A`, with the order
-inherited from `A` and the C⋆-norm, is an order-unit space with unit `1`: for `r ≥ 0` a
-self-adjoint `a` satisfies `‖a‖ ≤ r` exactly when `-r • 1 ≤ a ≤ r • 1`, since both conditions
-say that the real spectrum of `a` lies in `[-r, r]`. This identifies the C⋆-norm on self-adjoint
-elements with the order-unit norm of `1`, so that the theory of order-unit spaces, their states
-and their Lipschitz seminorms applies to `selfAdjoint A`.
+For a nontrivial unital C⋆-algebra $`A`, the self-adjoint part $`\operatorname{selfAdjoint}(A)`,
+with the order inherited from $`A` and the C⋆-norm, is an order-unit space with unit $`1`: for
+$`r \ge 0` a self-adjoint $`a` satisfies $`\|a\| \le r` exactly when
+$`-r \cdot 1 \le a \le r \cdot 1`, since both conditions say that the real spectrum of $`a` lies in
+$`[-r, r]`. This identifies the C⋆-norm on self-adjoint elements with the order-unit norm of $`1`,
+so that the theory of order-unit spaces, their states and their Lipschitz seminorms applies to
+$`\operatorname{selfAdjoint}(A)`.
 
 ## Main results
 
-* `TauCeti.isOrderUnitNorm_selfAdjoint_one`: the C⋆-norm on `selfAdjoint A` is the order-unit
-  norm of `1`.
-* `IsSelfAdjoint.algebraMap_sub_le_algebraMap_add_smul` and
-  `IsSelfAdjoint.algebraMap_add_smul_le_algebraMap_add`: C⋆-order perturbation bounds for adding
-  a real multiple of a self-adjoint element to a real scalar.
+* {forward}`TauCeti.isOrderUnitNorm_selfAdjoint_one`: the C⋆-norm on
+  $`\operatorname{selfAdjoint}(A)` is the order-unit norm of $`1`.
+* {forward}`IsSelfAdjoint.algebraMap_sub_le_algebraMap_add_smul` and
+  {forward}`IsSelfAdjoint.algebraMap_add_smul_le_algebraMap_add`: C⋆-order perturbation bounds for
+  adding a real multiple of a self-adjoint element to a real scalar.
 
 ## References
 
-* M. A. Rieffel, *Metrics on state spaces*, Doc. Math. 4 (1999), 559–600, §1.
+* M. A. Rieffel, _Metrics on state spaces_, Doc. Math. 4 (1999), 559–600, §1.
 -/
 
 public section
@@ -38,8 +42,9 @@ namespace TauCeti
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [Nontrivial A]
 
-/-- For a nontrivial unital C⋆-algebra `A`, the C⋆-norm on `selfAdjoint A` is the order-unit
-norm of `1`: `‖a‖ ≤ r ↔ -r • 1 ≤ a ≤ r • 1` for `r ≥ 0`. -/
+/-- For a nontrivial unital C⋆-algebra {lean}`A`, the C⋆-norm on {lean}`selfAdjoint A` is the
+order-unit norm of $`1`: $`\|a\| \le r \leftrightarrow -r \cdot 1 \le a \le r \cdot 1` for
+$`r \ge 0`. -/
 theorem isOrderUnitNorm_selfAdjoint_one : IsOrderUnitNorm (1 : selfAdjoint A) where
   norm_eq_one := by simp
   norm_le_iff {a} {r} hr := by
@@ -58,7 +63,8 @@ section Perturbation
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
 /-- Adding a real multiple of a self-adjoint element to a real scalar shifts it below by at most
-`b`: if `z` is self-adjoint and `|r| * ‖z‖ ≤ b`, then `a - b ≤ a + r • z` in the C⋆-order. -/
+{lean}`b`: if {lean}`z` is self-adjoint and $`|r| \cdot \|z\| \le b`, then
+$`a - b \le a + r \cdot z` in the C⋆-order. -/
 theorem _root_.IsSelfAdjoint.algebraMap_sub_le_algebraMap_add_smul {z : A} (hz : IsSelfAdjoint z)
     (a : ℝ) {r b : ℝ} (hrb : |r| * ‖z‖ ≤ b) :
     algebraMap ℝ A (a - b) ≤ algebraMap ℝ A a + r • z := by
@@ -77,7 +83,8 @@ theorem _root_.IsSelfAdjoint.algebraMap_sub_le_algebraMap_add_smul {z : A} (hz :
     _ ≤ algebraMap ℝ A a + r • z := add_le_add_right hneg _
 
 /-- Adding a real multiple of a self-adjoint element to a real scalar shifts it above by at most
-`b`: if `z` is self-adjoint and `|r| * ‖z‖ ≤ b`, then `a + r • z ≤ a + b` in the C⋆-order. -/
+{lean}`b`: if {lean}`z` is self-adjoint and $`|r| \cdot \|z\| \le b`, then
+$`a + r \cdot z \le a + b` in the C⋆-order. -/
 theorem _root_.IsSelfAdjoint.algebraMap_add_smul_le_algebraMap_add {z : A} (hz : IsSelfAdjoint z)
     (a : ℝ) {r b : ℝ} (hrb : |r| * ‖z‖ ≤ b) :
     algebraMap ℝ A a + r • z ≤ algebraMap ℝ A (a + b) := by

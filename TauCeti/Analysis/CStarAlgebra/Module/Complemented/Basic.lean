@@ -11,54 +11,70 @@ public import TauCeti.Analysis.CStarAlgebra.Module.AdjointPair
 public import TauCeti.Analysis.CStarAlgebra.Module.Orthogonal
 
 import TauCeti.Analysis.CStarAlgebra.Module.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonally complemented submodules of Hilbert C⋆-modules
 
-Unlike in Hilbert spaces, a closed C⋆-submodule `F` of a Hilbert C⋆-module `E` need not satisfy
-`F ⊔ F.orthogonal = ⊤`, nor even `F.orthogonal.orthogonal = F`. We define
-`TauCeti.CStarSubmodule.IsOrthogonallyComplemented F` as `F ⊔ F.orthogonal = ⊤` and establish the
-fundamental characterizations without assuming completeness of `E` or closedness of `F`:
+Unlike in Hilbert spaces, a closed C⋆-submodule $`F` of a Hilbert C⋆-module $`E` need not satisfy
+$`F \sqcup F^{\perp} = \top`, nor even $`(F^{\perp})^{\perp} = F`. We define
+{forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented` $`F` as $`F \sqcup F^{\perp} = \top`
+and establish the fundamental characterizations without assuming completeness of $`E` or closedness
+of $`F`:
 
-* `F.IsOrthogonallyComplemented` is equivalent to the subtype inclusion `F.subtype : F → E`
-  admitting an adjoint `P : E → F` (equivalently, `F.subtypeL` admitting a bounded adjoint
-  `P : E →L[ℂ] F`), in which case `P` is uniquely given by `hF.orthogonalProjectionOnto`.
-* `F.IsOrthogonallyComplemented` is equivalent to `F` being the range of a bounded self-adjoint
-  idempotent `Q : E →L[ℂ] E` (or even a plain self-adjoint idempotent `Q : E → E`), in which case
-  `Q` is uniquely given by `hF.starProjection`.
+* {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented` of $`F` is equivalent to the subtype
+  inclusion {name}`TauCeti.CStarSubmodule.subtype` of $`F`, a map $`F \to E` admitting an adjoint
+  $`P : E \to F` (equivalently, {name}`TauCeti.CStarSubmodule.subtypeL` of $`F` admitting a bounded
+  adjoint $`P`, a continuous $`\mathbb{C}`-linear map from $`E` to $`F`), in which case $`P` is
+  uniquely given by
+  {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented.orthogonalProjectionOnto` of $`hF`.
+* {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented` of $`F` is equivalent to $`F` being
+  the range of a bounded self-adjoint idempotent $`Q`, a continuous $`\mathbb{C}`-linear map from
+  $`E` to $`E` (or even a plain self-adjoint idempotent $`Q : E \to E`), in which case $`Q` is
+  uniquely given by {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented.starProjection` of
+  $`hF`.
 * Every orthogonally complemented submodule is automatically norm-closed, satisfies
-  `F.orthogonal.orthogonal = F`, and yields an inner-product- and coefficient-preserving linear
-  isometry equivalence `hF.orthogonalAddEquiv : C⋆ᵐᵒᵈ(A, F × F.orthogonal) ≃ₗᵢ[ℂ] E`.
-* For any star projection `p` in a (possibly nonunital) C⋆-algebra `A`, the right ideal
-  `CStarSubmodule.rightFixedSubmodule p = {x | p * x = x}` is orthogonally complemented in the
-  right self-module `CStarModule Aᵐᵒᵖ A`, with orthogonal projection `x ↦ p * x`.
+  $`(F^{\perp})^{\perp} = F`, and yields an inner-product- and coefficient-preserving
+  $`\mathbb{C}`-linear isometry equivalence
+  {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented.orthogonalAddEquiv` of $`hF`, from
+  $`\operatorname{CStarModule}(A, F \times F^{\perp})` to $`E`.
+* For any star projection $`p` in a (possibly nonunital) C⋆-algebra $`A`, the right ideal
+  {name}`TauCeti.CStarSubmodule.rightFixedSubmodule` of $`p`, namely $`\{x \mid p x = x\}` is
+  orthogonally complemented in the right self-module
+  $`\operatorname{CStarModule}(A^{\mathrm{mop}}, A)`, with orthogonal projection
+  $`x \mapsto p \cdot x`.
 
-For comparison with `Submodule.HasOrthogonalProjection` when `A = ℂ`, see
-`TauCeti.Analysis.CStarAlgebra.Module.Complemented.Complex`. For the standard counterexample of a
-non-complemented closed right ideal in `C(X, ℂ)` and `C([0, 1], ℂ)`, see
-`TauCeti.Analysis.CStarAlgebra.Module.Complemented.Counterexample`.
+For comparison with
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Projection.Basic")}`Submodule.HasOrthogonalProjection`
+when $`A = \mathbb{C}`, see
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Complemented.Complex`. For the standard
+counterexample of a non-complemented closed right ideal in $`C(X, \mathbb{C})` and
+$`C([0, 1], \mathbb{C})`, see
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Complemented.Counterexample`.
 
 ## Main declarations
 
-* `TauCeti.CStarSubmodule.IsOrthogonallyComplemented`: `F ⊔ F.orthogonal = ⊤`.
-* `TauCeti.CStarSubmodule.IsOrthogonallyComplemented.orthogonalProjectionOnto`,
-  `TauCeti.CStarSubmodule.IsOrthogonallyComplemented.starProjection`,
-  `TauCeti.CStarSubmodule.IsOrthogonallyComplemented.orthogonalAddEquiv`: canonical orthogonal
-  projections and unitary direct-sum decomposition.
-* `TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_adjoint_subtype`,
-  `TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_adjoint_subtypeL`,
-  `TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_selfAdjoint_idempotent`,
-  `TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_bounded_selfAdjoint_idempotent`:
+* {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented`: $`F \sqcup F^{\perp} = \top`.
+* {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented.orthogonalProjectionOnto`,
+  {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented.starProjection`,
+  {forward}`TauCeti.CStarSubmodule.IsOrthogonallyComplemented.orthogonalAddEquiv`: canonical
+  orthogonal projections and unitary direct-sum decomposition.
+* {forward}`TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_adjoint_subtype`,
+  {forward}`TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_adjoint_subtypeL`,
+  {forward}`TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_selfAdjoint_idempotent`,
+  {forward}`TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_bounded_selfAdjoint_idempotent`:
   characterizations of orthogonal complementability.
-* `TauCeti.CStarSubmodule.isOrthogonallyComplemented_rightFixedSubmodule`,
-  `TauCeti.CStarSubmodule.starProjection_rightFixedSubmodule`,
-  `TauCeti.CStarSubmodule.mem_orthogonal_rightFixedSubmodule`: projection right ideals.
+* {forward}`TauCeti.CStarSubmodule.isOrthogonallyComplemented_rightFixedSubmodule`,
+  {forward}`TauCeti.CStarSubmodule.starProjection_rightFixedSubmodule`,
+  {forward}`TauCeti.CStarSubmodule.mem_orthogonal_rightFixedSubmodule`: projection right ideals.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1 and
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1 and
   Chapter 3.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -76,12 +92,13 @@ section ComplementedAlgebraic
 variable {A E : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A]
   [PartialOrder A] [Norm A] [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
-/-- A C⋆-submodule `F` is *orthogonally complemented* if `F ⊔ F.orthogonal = ⊤`, i.e. every vector
-decomposes as a sum of an element of `F` and an element of `F.orthogonal`. -/
+/-- A C⋆-submodule {lean}`F` is _orthogonally complemented_ if {lean}`F ⊔ F.orthogonal = ⊤`, i.e.
+every vector decomposes as a sum of an element of {lean}`F` and an element of {lean}`F.orthogonal`.
+-/
 def IsOrthogonallyComplemented (F : CStarSubmodule A E) : Prop :=
   F ⊔ F.orthogonal = ⊤
 
-/-- Restatement of `IsOrthogonallyComplemented` as `F ⊔ F.orthogonal = ⊤`. -/
+/-- Restatement of {name}`IsOrthogonallyComplemented` as {lean}`F ⊔ F.orthogonal = ⊤`. -/
 theorem isOrthogonallyComplemented_iff {F : CStarSubmodule A E} :
     F.IsOrthogonallyComplemented ↔ F ⊔ F.orthogonal = ⊤ :=
   Iff.rfl
@@ -112,7 +129,7 @@ theorem isOrthogonallyComplemented_bot : (⊥ : CStarSubmodule A E).IsOrthogonal
 theorem isOrthogonallyComplemented_top : (⊤ : CStarSubmodule A E).IsOrthogonallyComplemented := by
   simp [isOrthogonallyComplemented_iff]
 
-/-- An orthogonally complemented submodule equals its double orthogonal complement `F⊥⊥`. -/
+/-- An orthogonally complemented submodule equals its double orthogonal complement $`F\bot\bot`. -/
 theorem IsOrthogonallyComplemented.orthogonal_orthogonal {F : CStarSubmodule A E}
     (hF : F.IsOrthogonallyComplemented) : F.orthogonal.orthogonal = F := by
   let _ := CStarModule.distribSMul A E
@@ -185,8 +202,8 @@ private lemma sub_mem_orthogonal_of_isAdjointPair_idempotent
   calc inner A (Q v) x = inner A (Q (Q v)) x := by rw [hidem v]
     _ = inner A (Q v) (Q x) := hQ.inner_eq_cstarModule (Q v) x
 
-/-- Purely algebraic characterization: `F` is orthogonally complemented if and only if `F` is the
-range of a self-adjoint idempotent function `Q : E → E`. -/
+/-- Purely algebraic characterization: {lean}`F` is orthogonally complemented if and only if
+{lean}`F` is the range of a self-adjoint idempotent function $`Q : E \to E`. -/
 theorem isOrthogonallyComplemented_iff_exists_selfAdjoint_idempotent {F : CStarSubmodule A E} :
     F.IsOrthogonallyComplemented ↔
       ∃ Q : E → E, LinearMap.IsAdjointPair (CStarModule.innerₛₗ (A := A) (E := E)).flip
@@ -226,9 +243,9 @@ private lemma IsOrthogonallyComplemented.isAdjointPair_subtype_projectionOnto
   rw [subtype_apply, inner_coe]
   exact hF.inner_eq_inner_projection_of_mem u.property x
 
-/-- Characterization without analytic C⋆-algebra assumptions: `F` is orthogonally complemented if
-and only if its subtype inclusion `F.subtype : F → E` admits a (plain-function) C⋆-module adjoint
-`P : E → F`. -/
+/-- Characterization without analytic C⋆-algebra assumptions: {lean}`F` is orthogonally complemented
+if and only if its subtype inclusion {lean}`F.subtype : F → E` admits a (plain-function) C⋆-module
+adjoint $`P : E \to F`. -/
 theorem isOrthogonallyComplemented_iff_exists_adjoint_subtype {F : CStarSubmodule A E} :
     F.IsOrthogonallyComplemented ↔
       ∃ P : E → F, LinearMap.IsAdjointPair (CStarModule.innerₛₗ (A := A) (E := F)).flip
@@ -260,7 +277,7 @@ private lemma IsOrthogonallyComplemented.norm_projection_apply_le
     (hF.inner_sub_projection_of_mem (Submodule.projection_apply_mem hF.isCompl_toSubmodule x) x)
 
 /-- An orthogonally complemented C⋆-submodule and its orthogonal complement form topological
-complements (without assuming completeness of `E`). -/
+complements (without assuming completeness of {lean}`E`). -/
 theorem IsOrthogonallyComplemented.isTopCompl {F : CStarSubmodule A E}
     (hF : F.IsOrthogonallyComplemented) : F.toSubmodule.IsTopCompl F.orthogonal.toSubmodule where
   isCompl := hF.isCompl_toSubmodule
@@ -274,14 +291,14 @@ theorem IsOrthogonallyComplemented.isClosed {F : CStarSubmodule A E}
   rw [← hF.orthogonal_orthogonal]
   exact isClosed_orthogonal F.orthogonal
 
-/-- The canonical bounded orthogonal projection `E →L[ℂ] F` onto an orthogonally complemented
-C⋆-submodule `F`. -/
+/-- The canonical bounded orthogonal projection {lean}`E →L[ℂ] F` onto an orthogonally complemented
+C⋆-submodule {lean}`F`. -/
 noncomputable def IsOrthogonallyComplemented.orthogonalProjectionOnto {F : CStarSubmodule A E}
     (hF : F.IsOrthogonallyComplemented) : E →L[ℂ] F :=
   F.toSubmodule.projectionOntoL F.orthogonal.toSubmodule hF.isTopCompl
 
-/-- The canonical bounded orthogonal projection `E →L[ℂ] E` with range `F` and kernel
-`F.orthogonal`. -/
+/-- The canonical bounded orthogonal projection {lean}`E →L[ℂ] E` with range {lean}`F` and kernel
+{lean}`F.orthogonal`. -/
 noncomputable def IsOrthogonallyComplemented.starProjection {F : CStarSubmodule A E}
     (hF : F.IsOrthogonallyComplemented) : E →L[ℂ] E :=
   F.toSubmodule.projectionL F.orthogonal.toSubmodule hF.isTopCompl
@@ -388,8 +405,8 @@ theorem IsOrthogonallyComplemented.starProjection_orthogonal {F : CStarSubmodule
   rw [sub_sub_cancel, hF.orthogonal_orthogonal]
   exact hF.starProjection_apply_mem x
 
-/-- The orthogonal projection `hF.orthogonalProjectionOnto` is the C⋆-module adjoint of the subtype
-inclusion `F.subtypeL`. -/
+/-- The orthogonal projection {lean}`hF.orthogonalProjectionOnto` is the C⋆-module adjoint of the
+subtype inclusion {lean}`F.subtypeL`. -/
 theorem IsOrthogonallyComplemented.isAdjointPair_subtypeL_orthogonalProjectionOnto
     {F : CStarSubmodule A E} (hF : F.IsOrthogonallyComplemented) :
     LinearMap.IsAdjointPair (CStarModule.innerₛₗ (A := A) (E := F)).flip
@@ -397,7 +414,7 @@ theorem IsOrthogonallyComplemented.isAdjointPair_subtypeL_orthogonalProjectionOn
   rw [coe_subtypeL, orthogonalProjectionOnto, Submodule.coe_projectionOntoL]
   exact hF.isAdjointPair_subtype_projectionOnto
 
-/-- `hF.starProjection` is self-adjoint for the `A`-valued inner product. -/
+/-- {lean}`hF.starProjection` is self-adjoint for the {lean}`A`-valued inner product. -/
 theorem IsOrthogonallyComplemented.isAdjointPair_starProjection {F : CStarSubmodule A E}
     (hF : F.IsOrthogonallyComplemented) :
     LinearMap.IsAdjointPair (CStarModule.innerₛₗ (A := A) (E := E)).flip
@@ -435,8 +452,8 @@ theorem IsOrthogonallyComplemented.norm_orthogonalProjectionOnto_le {F : CStarSu
   hF.orthogonalProjectionOnto.opNorm_le_bound zero_le_one fun x ↦ by
     simpa only [one_mul] using hF.norm_orthogonalProjectionOnto_apply_le x
 
-/-- Uniqueness of the adjoint of `F.subtype`: any function adjoint to `F.subtype` equals
-`hF.orthogonalProjectionOnto`. -/
+/-- Uniqueness of the adjoint of {lean}`F.subtype`: any function adjoint to {lean}`F.subtype` equals
+{lean}`hF.orthogonalProjectionOnto`. -/
 theorem IsOrthogonallyComplemented.eq_orthogonalProjectionOnto_of_isAdjointPair
     {F : CStarSubmodule A E} (hF : F.IsOrthogonallyComplemented) {P : E → F}
     (hP : LinearMap.IsAdjointPair (CStarModule.innerₛₗ (A := A) (E := F)).flip
@@ -446,8 +463,8 @@ theorem IsOrthogonallyComplemented.eq_orthogonalProjectionOnto_of_isAdjointPair
   rw [coe_subtypeL] at hL
   exact (hL.unique_right_cstarModule hP).symm
 
-/-- Uniqueness of the orthogonal projection onto `F`: any self-adjoint idempotent with range `F`
-equals `hF.starProjection`. -/
+/-- Uniqueness of the orthogonal projection onto {lean}`F`: any self-adjoint idempotent with range
+{lean}`F` equals {lean}`hF.starProjection`. -/
 theorem IsOrthogonallyComplemented.eq_starProjection_of_isAdjointPair_idempotent
     {F : CStarSubmodule A E} (hF : F.IsOrthogonallyComplemented) {Q : E → E}
     (hQ : LinearMap.IsAdjointPair (CStarModule.innerₛₗ (A := A) (E := E)).flip
@@ -459,9 +476,10 @@ theorem IsOrthogonallyComplemented.eq_starProjection_of_isAdjointPair_idempotent
     (SetLike.mem_coe.mp (hrange ▸ Set.mem_range_self x))
     (sub_mem_orthogonal_of_isAdjointPair_idempotent hQ hidem hrange x)).symm
 
-/-- Bounded characterization: `F` is orthogonally complemented if and only if its continuous subtype
-inclusion `F.subtypeL : F →L[ℂ] E` admits a bounded C⋆-module adjoint `P : E →L[ℂ] F`. Completeness
-of `E` and closedness of `F` are not assumed. -/
+/-- Bounded characterization: {lean}`F` is orthogonally complemented if and only if its continuous
+subtype inclusion {lean}`F.subtypeL : F →L[ℂ] E` admits a bounded C⋆-module adjoint $`P`, a
+continuous $`\mathbb{C}`-linear map from $`E` to $`F`. Completeness of {lean}`E` and closedness of
+{lean}`F` are not assumed. -/
 theorem isOrthogonallyComplemented_iff_exists_adjoint_subtypeL {F : CStarSubmodule A E} :
     F.IsOrthogonallyComplemented ↔
       ∃ P : E →L[ℂ] F, LinearMap.IsAdjointPair (CStarModule.innerₛₗ (A := A) (E := F)).flip
@@ -471,9 +489,9 @@ theorem isOrthogonallyComplemented_iff_exists_adjoint_subtypeL {F : CStarSubmodu
       rw [← coe_subtypeL]
       exact hP⟩⟩
 
-/-- Bounded characterization: `F` is orthogonally complemented if and only if `F` is the range of a
-bounded self-adjoint idempotent `Q : E →L[ℂ] E`. Completeness of `E` and closedness of `F` are not
-assumed. -/
+/-- Bounded characterization: {lean}`F` is orthogonally complemented if and only if {lean}`F` is the
+range of a bounded self-adjoint idempotent $`Q`, a continuous $`\mathbb{C}`-linear map from $`E` to
+$`E`. Completeness of {lean}`E` and closedness of {lean}`F` are not assumed. -/
 theorem isOrthogonallyComplemented_iff_exists_bounded_selfAdjoint_idempotent
     {F : CStarSubmodule A E} :
     F.IsOrthogonallyComplemented ↔
@@ -497,8 +515,8 @@ section ComplementedDirectSum
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
 
-/-- An orthogonally complemented C⋆-submodule `F` yields a unitary direct-sum decomposition
-`C⋆ᵐᵒᵈ(A, F × F.orthogonal) ≃ₗᵢ[ℂ] E` preserving inner products and the `A`-action. -/
+/-- An orthogonally complemented C⋆-submodule {lean}`F` yields a unitary direct-sum decomposition
+{lean}`C⋆ᵐᵒᵈ(A, F × F.orthogonal) ≃ₗᵢ[ℂ] E` preserving inner products and the {lean}`A`-action. -/
 noncomputable def IsOrthogonallyComplemented.orthogonalAddEquiv {F : CStarSubmodule A E}
     (hF : F.IsOrthogonallyComplemented) : C⋆ᵐᵒᵈ(A, F × F.orthogonal) ≃ₗᵢ[ℂ] E where
   toFun := F.orthogonalAddₗᵢ
@@ -574,16 +592,17 @@ private lemma range_mul_left {p : A} (hp : IsIdempotentElem p) :
   ext x
   exact (mem_rightFixedSubmodule_iff_exists_mul hp).symm
 
-/-- Every star projection `p` in a (possibly nonunital) C⋆-algebra `A` defines an orthogonally
-complemented right ideal `rightFixedSubmodule p = {x | p * x = x}` in `CStarModule Aᵐᵒᵖ A`. -/
+/-- Every star projection {lean}`p` in a (possibly nonunital) C⋆-algebra {lean}`A` defines an
+orthogonally complemented right ideal {lean}`rightFixedSubmodule p = {x | p * x = x}` in
+{lean}`CStarModule Aᵐᵒᵖ A`. -/
 theorem isOrthogonallyComplemented_rightFixedSubmodule {p : A} (hp : IsStarProjection p) :
     (rightFixedSubmodule p).IsOrthogonallyComplemented :=
   isOrthogonallyComplemented_iff_exists_selfAdjoint_idempotent.mpr
     ⟨fun x ↦ p * x, CStarModule.isAdjointPair_mulLeft_of_isSelfAdjoint hp.isSelfAdjoint,
       hp.isIdempotentElem.mul_self_mul, range_mul_left hp.isIdempotentElem⟩
 
-/-- The orthogonal projection onto the right ideal `rightFixedSubmodule p` is left multiplication
-by `p`. -/
+/-- The orthogonal projection onto the right ideal {lean}`rightFixedSubmodule p` is left
+multiplication by {lean}`p`. -/
 theorem starProjection_rightFixedSubmodule {p : A} (hp : IsStarProjection p) (x : A) :
     (isOrthogonallyComplemented_rightFixedSubmodule hp).starProjection x = p * x := by
   have h := isOrthogonallyComplemented_rightFixedSubmodule hp
@@ -591,8 +610,8 @@ theorem starProjection_rightFixedSubmodule {p : A} (hp : IsStarProjection p) (x 
     (CStarModule.isAdjointPair_mulLeft_of_isSelfAdjoint hp.isSelfAdjoint)
     hp.isIdempotentElem.mul_self_mul (range_mul_left hp.isIdempotentElem)) x).symm
 
-/-- The orthogonal complement of the projection right ideal `{x | p * x = x}` in the right
-self-module `CStarModule Aᵐᵒᵖ A` is `{x | p * x = 0}`. -/
+/-- The orthogonal complement of the projection right ideal {lean}`{x | p * x = x}` in the right
+self-module {lean}`CStarModule Aᵐᵒᵖ A` is {lean}`{x | p * x = 0}`. -/
 theorem mem_orthogonal_rightFixedSubmodule {p : A} (hp : IsStarProjection p) {x : A} :
     x ∈ (rightFixedSubmodule p).orthogonal ↔ p * x = 0 := by
   rw [← (isOrthogonallyComplemented_rightFixedSubmodule hp).starProjection_apply_eq_zero_iff,

@@ -8,25 +8,28 @@ module
 public import TauCeti.Analysis.CStarAlgebra.ReducedGroupAlgebra.Powers
 public import TauCeti.GroupTheory.FreeGroup.PowersPartition
 
+set_option doc.verso true
+
 /-!
 # The trace on the reduced C⋆-algebra of a free group
 
 A free group on a type of generators with two distinct elements is a Powers group
-(`FreeGroup.isPowersGroup`), so Powers averaging applies to its reduced group C⋆-algebra: every
-continuous tracial linear functional taking the value `1` at the unit is the canonical trace
-`τ(x) = ⟪δ_1, x δ_1⟫`. The statement here pins the left-regular unitaries only by their coordinate
-law `(λ_g ξ)(h) = ξ(g⁻¹ h)`, and writes the trace as this inner product.
+({name}`FreeGroup.isPowersGroup`), so Powers averaging applies to its reduced group C⋆-algebra:
+every continuous tracial linear functional taking the value $`1` at the unit is the canonical trace
+$`\tau(x) = \langle \delta_1, x \delta_1 \rangle`. The statement here pins the left-regular
+unitaries only by their coordinate law $`(\lambda_g \xi)(h) = \xi(g^{-1} h)`, and writes the trace
+as this inner product.
 
 ## Main statements
 
-* `FreeGroup.apply_eq_inner_of_trace`: uniqueness of the trace on the reduced C⋆-algebra of a
-  free group on at least two generators.
+* {forward}`FreeGroup.apply_eq_inner_of_trace`: uniqueness of the trace on the reduced C⋆-algebra
+  of a free group on at least two generators.
 
 ## References
 
-* R. T. Powers, *Simplicity of the C*-algebra associated with the free group on two generators*,
+* R. T. Powers, _Simplicity of the C⋆-algebra associated with the free group on two generators_,
   Duke Math. J. 42 (1975), 151–156.
-* P. de la Harpe, *On simplicity of reduced C*-algebras of groups*, Bull. Lond. Math. Soc. 39
+* P. de la Harpe, _On simplicity of reduced C⋆-algebras of groups_, Bull. Lond. Math. Soc. 39
   (2007), 1–26, Theorem 14 and the remark on the Dixmier property.
 -/
 
@@ -36,11 +39,13 @@ open scoped lp ENNReal InnerProductSpace
 
 namespace FreeGroup
 
-/-- **Uniqueness of the trace on the reduced C⋆-algebra of a free group** on a type of generators
-with two distinct elements, of arbitrary cardinality. Let `λ_g` be the left-regular unitaries on
-`ℓ²(FreeGroup ι)`, pinned by their coordinate law `(λ_g ξ)(h) = ξ(g⁻¹ h)`. On the C⋆-algebra
-`TauCeti.generatedCStarAlgebra lam` they generate, every continuous linear functional `φ` with
-`φ 1 = 1` and `φ (a b) = φ (b a)` is the canonical trace `x ↦ ⟪δ_1, x δ_1⟫`. -/
+/-- *Uniqueness of the trace on the reduced C⋆-algebra of a free group* on a type of generators with
+two distinct elements, of arbitrary cardinality. Let $`\lambda_g` be the left-regular unitaries on
+$`\ell^2(\operatorname{FreeGroup}(\iota))`, pinned by their coordinate law
+$`(\lambda_g \xi)(h) = \xi(g^{-1} h)`. On the C⋆-algebra {lean}`TauCeti.generatedCStarAlgebra lam`
+they generate, every continuous linear functional {lean}`φ` with {lean}`φ 1 = 1` and
+$`\varphi(a b) = \varphi(b a)` is the canonical trace
+$`x \mapsto \langle \delta_1, x \delta_1 \rangle`. -/
 theorem apply_eq_inner_of_trace {𝕜 ι : Type*} [RCLike 𝕜] [DecidableEq ι] (a b : ι) (hab : a ≠ b)
     (lam : FreeGroup ι → (ℓ²(FreeGroup ι, 𝕜) →L[𝕜] ℓ²(FreeGroup ι, 𝕜)))
     (hlam : ∀ g ξ h, (lam g ξ) h = ξ (g⁻¹ * h))

@@ -10,14 +10,16 @@ public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.Matrix
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.Subalgebra
 public import TauCeti.Analysis.CStarAlgebra.NuclearlyEmbeddable
 
-/-!
-# Nuclearly embeddable C*-algebras are exact
+set_option doc.verso true
 
-A nuclearly embeddable C*-algebra (`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable`) is exact
+/-!
+# Nuclearly embeddable C\*-algebras are exact
+
+A nuclearly embeddable C\*-algebra (`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable`) is exact
 (`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`); this is one direction of the equivalence
 of exactness and nuclear embeddability (Blackadar IV.3.4.16).
 
-**Proof.** Let `π : A → B(H)` be a faithful representation that is a point-norm limit of
+*Proof.* Let `π : A → B(H)` be a faithful representation that is a point-norm limit of
 composites `β_i ∘ α_i : A → M_{n_i} → B(H)` of completely positive contractions, let `J` be a
 closed ideal of `B` and let `x ∈ A ⊗min B` lie in the kernel of `A ⊗min B → A ⊗min (B/J)`.
 Tensoring with `B` preserves the point-norm convergence
@@ -30,12 +32,12 @@ closed subspace `B(H) ⊗min J` of `B(H) ⊗min B`. Thus `(π ⊗ id) x ∈ B(H)
 
 ## Main statements
 
-* `TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`: nuclearly embeddable C*-algebras are
+* `TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`: nuclearly embeddable C\*-algebras are
   exact.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   IV.3.4.16.
 -/
 
@@ -50,7 +52,7 @@ namespace TauCeti.CStarAlgebra
 
 open CompletelyPositiveMap MinTensorProduct TwoSidedIdeal.Quotient
 
-/-- **Nuclearly embeddable C*-algebras are exact** (one direction of Blackadar IV.3.4.16). -/
+/-- *Nuclearly embeddable C\*-algebras are exact* (one direction of Blackadar IV.3.4.16). -/
 theorem IsNuclearlyEmbeddable.isExact {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] [IsNuclearlyEmbeddable A] : IsExact.{w} A := by
   classical

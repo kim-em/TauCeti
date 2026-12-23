@@ -12,43 +12,55 @@ public import TauCeti.Analysis.InnerProductSpace.LinearMap
 public import TauCeti.Analysis.Normed.Module.NonUnitalSubalgebra
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Slice maps of the spatial tensor product
 
-Let `A ⊆ B(E)` and `B ⊆ B(F)` be concrete operator algebras with spatial tensor product
-`A ⊗_min B`. For a bounded linear functional `ψ` on `B`, the **right slice map** `R_ψ` sends
-`a ⊗ b` to `ψ(b) a`; on the algebraic tensor product it is the right tensor component
-`LinearMap.tensorComponent ψ`. It satisfies `‖R_ψ x‖ ≤ ‖ψ‖ ‖x‖_min`
-(`NonUnitalStarSubalgebra.norm_tensorComponent_le`). For vectors `ξ`, `η` of `E` the matrix
-coefficient `⟪η, R_ψ(x) ξ⟫` is `ψ` applied to the left slice of `x` by the vector functional
-`a ↦ ⟪η, a ξ⟫` of `A`, and that slice is the operator `TensorProduct.sliceLeft ξ η` applied to
-the image of `x` in `B(E ⊗₂ F)`, whose norm is at most `‖ξ‖ ‖η‖ ‖x‖_min`. So the bound holds for
-every bounded functional, with no positivity or decomposition into positive functionals.
+Let $`A \subseteq B(E)` and $`B \subseteq B(F)` be concrete operator algebras with spatial tensor
+product $`A \otimes_{\min} B`. For a bounded linear functional $`\psi` on $`B`, the *right slice
+map* $`R_\psi` sends $`a \otimes b` to $`\psi(b) a`; on the algebraic tensor product it is the
+right tensor component $`\operatorname{tensorComponent}(\psi)` ({name}`LinearMap.tensorComponent`).
+It satisfies $`\|R_\psi(x)\| \le \|\psi\| \, \|x\|_{\min}`
+({forward}`NonUnitalStarSubalgebra.norm_tensorComponent_le`). For vectors $`\xi`, $`\eta` of $`E`
+the matrix coefficient $`\langle \eta, R_\psi(x) \xi \rangle` is $`\psi` applied to the left slice
+of $`x` by the vector functional $`a \mapsto \langle \eta, a \xi \rangle` of $`A`, and that slice
+is the operator $`\operatorname{sliceLeft}(\xi, \eta)` ({name}`TensorProduct.sliceLeft`) applied
+to the image of $`x` in $`B(E \otimes_2 F)`, whose norm is at most
+$`\|\xi\| \, \|\eta\| \, \|x\|_{\min}`. So the bound holds for every bounded functional, with no
+positivity or decomposition into positive functionals.
 
-When `A` is complete (a C*-subalgebra), `R_ψ` therefore extends to a bounded operator
-`A ⊗_min B → A` (`NonUnitalStarSubalgebra.minSliceRight`) of norm at most `‖ψ‖`, with equality
-when `A ≠ 0` (`NonUnitalStarSubalgebra.norm_minSliceRight`), tested on `a ⊗ b` for a nonzero
-`a`; when `A = 0` its norm is `0`. Symmetrically, a bounded functional `φ` on `A` gives the left
-slice map `L_φ : A ⊗_min B → B`, `a ⊗ b ↦ φ(a) b` (`NonUnitalStarSubalgebra.minSliceLeft`),
-which on the algebraic tensor product is `LinearMap.tensorComponent φ` after
-`TensorProduct.comm`.
+When $`A` is complete (a C\*-subalgebra), $`R_\psi` therefore extends to a bounded operator
+$`A \otimes_{\min} B \to A` ({forward}`NonUnitalStarSubalgebra.minSliceRight`) of norm at most
+$`\|\psi\|`, with equality when $`A \neq 0` ({forward}`NonUnitalStarSubalgebra.norm_minSliceRight`),
+tested on $`a \otimes b` for a nonzero $`a`; when $`A = 0` its norm is $`0`. Symmetrically, a
+bounded functional $`\varphi` on $`A` gives the left slice map
+$`L_\varphi : A \otimes_{\min} B \to B`, $`a \otimes b \mapsto \varphi(a) b`
+({forward}`NonUnitalStarSubalgebra.minSliceLeft`), which on the algebraic tensor product is
+$`\operatorname{tensorComponent}(\varphi)` after {name}`TensorProduct.comm`.
 
 ## Main declarations
 
-* `NonUnitalStarSubalgebra.norm_tensorComponent_le`,
-  `NonUnitalStarSubalgebra.norm_tensorComponent_comm_le`: `‖R_ψ x‖ ≤ ‖ψ‖ ‖x‖_min` and
-  `‖L_φ x‖ ≤ ‖φ‖ ‖x‖_min` on the algebraic tensor product.
-* `NonUnitalStarSubalgebra.minSliceRight`, `NonUnitalStarSubalgebra.minSliceLeft`: their bounded
-  extensions to `A ⊗_min B`, with `NonUnitalStarSubalgebra.norm_minSliceRight` and
-  `NonUnitalStarSubalgebra.norm_minSliceLeft`, and characterized as the unique such extensions
-  by `NonUnitalStarSubalgebra.eq_minSliceRight_iff` and
-  `NonUnitalStarSubalgebra.eq_minSliceLeft_iff`. They are linear in the functional
-  (`NonUnitalStarSubalgebra.minSliceRight_zero`, `_add`, `_smul`, and the `minSliceLeft`
-  versions).
+* {forward}`NonUnitalStarSubalgebra.norm_tensorComponent_le`,
+  {forward}`NonUnitalStarSubalgebra.norm_tensorComponent_comm_le`:
+  $`\|R_\psi(x)\| \le \|\psi\| \, \|x\|_{\min}` and
+  $`\|L_\varphi(x)\| \le \|\varphi\| \, \|x\|_{\min}` on the algebraic tensor product.
+* {forward}`NonUnitalStarSubalgebra.minSliceRight`, {forward}`NonUnitalStarSubalgebra.minSliceLeft`:
+  their bounded extensions to $`A \otimes_{\min} B`, with
+  {forward}`NonUnitalStarSubalgebra.norm_minSliceRight` and
+  {forward}`NonUnitalStarSubalgebra.norm_minSliceLeft`, and characterized as the unique such
+  extensions by {forward}`NonUnitalStarSubalgebra.eq_minSliceRight_iff` and
+  {forward}`NonUnitalStarSubalgebra.eq_minSliceLeft_iff`. They are linear in the functional
+  ({forward}`NonUnitalStarSubalgebra.minSliceRight_zero`,
+  {forward}`NonUnitalStarSubalgebra.minSliceRight_add`,
+  {forward}`NonUnitalStarSubalgebra.minSliceRight_smul`, and the versions
+  {forward}`NonUnitalStarSubalgebra.minSliceLeft_zero`,
+  {forward}`NonUnitalStarSubalgebra.minSliceLeft_add` and
+  {forward}`NonUnitalStarSubalgebra.minSliceLeft_smul` for the left slice map).
 
 ## References
 
-* M. Takesaki, *Theory of Operator Algebras I*, Chapter IV, §4.
+* M. Takesaki, _Theory of Operator Algebras I_, Chapter IV, §4.
 -/
 
 public section
@@ -69,14 +81,16 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
 
 /-! ### Slice maps on the algebraic tensor product
 
-The right slice map `a ⊗ b ↦ ψ(b) a` of a linear functional `ψ` on `B` is the right tensor
-component `LinearMap.tensorComponent ψ : A ⊗[𝕜] B →ₗ[𝕜] A`, and the left slice map
-`a ⊗ b ↦ φ(a) b` of a linear functional `φ` on `A` is `LinearMap.tensorComponent φ` after
-`TensorProduct.comm 𝕜 A B`. -/
+The right slice map $`a \otimes b \mapsto \psi(b) a` of a linear functional $`\psi` on $`B` is the
+right tensor component $`\operatorname{tensorComponent}(\psi)`, a 𝕜-linear map from $`A \otimes B`
+to $`A`, and the left slice map $`a \otimes b \mapsto \varphi(a) b` of a linear functional
+$`\varphi` on $`A` is $`\operatorname{tensorComponent}(\varphi)` after {name}`TensorProduct.comm`
+for 𝕜, $`A` and $`B`. -/
 
 variable {A B}
 
-/-- The vector functional `a ↦ ⟪η, a ξ⟫` on a concrete operator algebra. -/
+/-- The vector functional {lean}`fun a : C => ⟪η, (a : E →L[𝕜] E) ξ⟫_𝕜` on a concrete operator
+algebra. -/
 private def vectorFunctionalₗ (C : NonUnitalStarSubalgebra 𝕜 (E →L[𝕜] E)) (ξ η : E) :
     C →ₗ[𝕜] 𝕜 :=
   (vectorFunctional ξ η : (E →L[𝕜] E) →L[𝕜] 𝕜).toLinearMap ∘ₗ
@@ -86,8 +100,9 @@ private theorem vectorFunctionalₗ_apply (C : NonUnitalStarSubalgebra 𝕜 (E �
     (c : C) : vectorFunctionalₗ C ξ η c = ⟪η, (c : E →L[𝕜] E) ξ⟫_𝕜 := by
   simp [vectorFunctionalₗ, vectorFunctional_apply]
 
-/-- The left slice by a vector functional of `A` is the operator slice
-`TensorProduct.sliceLeft ξ η` of the spatial tensor operator. -/
+/-- The left slice by a vector functional of {lean}`A` is the operator slice
+{lean}`TensorProduct.sliceLeft (𝕜 := 𝕜) (F₁ := F) (F₂ := F) (ξ : E) (η : E)` of the spatial tensor
+operator. -/
 private theorem coe_tensorComponent_comm_vectorFunctionalₗ (ξ η : E) (x : A ⊗[𝕜] B) :
     ((tensorComponent (vectorFunctionalₗ A ξ η) (TensorProduct.comm 𝕜 A B x) : B) :
         F →L[𝕜] F) =
@@ -96,8 +111,9 @@ private theorem coe_tensorComponent_comm_vectorFunctionalₗ (ξ η : E) (x : A 
   | tmul a b => simp [vectorFunctionalₗ_apply]
   | add x y hx hy => simp only [map_add, AddMemClass.coe_add, hx, hy]
 
-/-- The right slice by a vector functional of `B` is the operator slice
-`TensorProduct.sliceRight ξ η` of the spatial tensor operator. -/
+/-- The right slice by a vector functional of {lean}`B` is the operator slice
+{lean}`TensorProduct.sliceRight (𝕜 := 𝕜) (E₁ := E) (E₂ := E) (ξ : F) (η : F)` of the spatial
+tensor operator. -/
 private theorem coe_tensorComponent_vectorFunctionalₗ (ξ η : F) (x : A ⊗[𝕜] B) :
     ((tensorComponent (vectorFunctionalₗ B ξ η) x : A) : E →L[𝕜] E) =
       TensorProduct.sliceRight ξ η (spatialTensorHom A B x) := by
@@ -105,7 +121,7 @@ private theorem coe_tensorComponent_vectorFunctionalₗ (ξ η : F) (x : A ⊗[�
   | tmul a b => simp [vectorFunctionalₗ_apply]
   | add x y hx hy => simp only [map_add, AddMemClass.coe_add, hx, hy]
 
-/-- Matrix coefficients of a right slice are values of `ψ` on left vector slices. -/
+/-- Matrix coefficients of a right slice are values of {lean}`ψ` on left vector slices. -/
 private theorem inner_tensorComponent (ψ : B →ₗ[𝕜] 𝕜) (ξ η : E) (x : A ⊗[𝕜] B) :
     ⟪η, ((tensorComponent ψ x : A) : E →L[𝕜] E) ξ⟫_𝕜 =
       ψ (tensorComponent (vectorFunctionalₗ A ξ η) (TensorProduct.comm 𝕜 A B x)) := by
@@ -114,7 +130,7 @@ private theorem inner_tensorComponent (ψ : B →ₗ[𝕜] 𝕜) (ξ η : E) (x 
   | add x y hx hy =>
     simp only [map_add, AddMemClass.coe_add, _root_.add_apply, inner_add_right, hx, hy]
 
-/-- Matrix coefficients of a left slice are values of `φ` on right vector slices. -/
+/-- Matrix coefficients of a left slice are values of {lean}`φ` on right vector slices. -/
 private theorem inner_tensorComponent_comm (φ : A →ₗ[𝕜] 𝕜) (ξ η : F) (x : A ⊗[𝕜] B) :
     ⟪η, ((tensorComponent φ (TensorProduct.comm 𝕜 A B x) : B) : F →L[𝕜] F) ξ⟫_𝕜 =
       φ (tensorComponent (vectorFunctionalₗ B ξ η) x) := by
@@ -123,8 +139,9 @@ private theorem inner_tensorComponent_comm (φ : A →ₗ[𝕜] 𝕜) (ξ η : F
   | add x y hx hy =>
     simp only [map_add, AddMemClass.coe_add, _root_.add_apply, inner_add_right, hx, hy]
 
-/-- **The right slice map is bounded by the spatial norm**: `‖R_ψ x‖ ≤ ‖ψ‖ ‖x‖_min` for every
-bounded linear functional `ψ` on `B`. -/
+/-- *The right slice map is bounded by the spatial norm*:
+$`\|R_\psi(x)\| \le \|\psi\| \, \|x\|_{\min}` for every bounded linear functional {lean}`ψ` on
+{lean}`B`. -/
 theorem norm_tensorComponent_le (ψ : StrongDual 𝕜 B) (x : A ⊗[𝕜] B) :
     ‖tensorComponent (ψ : B →ₗ[𝕜] 𝕜) x‖ ≤ ‖ψ‖ * spatialNorm A B x := by
   rw [AddSubgroupClass.coe_norm]
@@ -140,8 +157,9 @@ theorem norm_tensorComponent_le (ψ : StrongDual 𝕜 B) (x : A ⊗[𝕜] B) :
     _ ≤ ‖ψ‖ * (spatialNorm A B x * ‖ξ‖ * ‖η‖) := by gcongr
     _ = _ := by ring
 
-/-- **The left slice map is bounded by the spatial norm**: `‖L_φ x‖ ≤ ‖φ‖ ‖x‖_min` for every
-bounded linear functional `φ` on `A`. -/
+/-- *The left slice map is bounded by the spatial norm*:
+$`\|L_\varphi(x)\| \le \|\varphi\| \, \|x\|_{\min}` for every bounded linear functional {lean}`φ` on
+{lean}`A`. -/
 theorem norm_tensorComponent_comm_le (φ : StrongDual 𝕜 A) (x : A ⊗[𝕜] B) :
     ‖tensorComponent (φ : A →ₗ[𝕜] 𝕜) (TensorProduct.comm 𝕜 A B x)‖ ≤
       ‖φ‖ * spatialNorm A B x := by
@@ -161,14 +179,16 @@ theorem norm_tensorComponent_comm_le (φ : StrongDual 𝕜 A) (x : A ⊗[𝕜] B
 
 variable (A B)
 
-/-- The **right slice map** `R_ψ : A ⊗_min B → A` of a bounded linear functional `ψ` on `B`, for
-complete `A`: the bounded extension of `a ⊗ b ↦ ψ(b) a`. -/
+/-- The *right slice map* $`R_\psi : A \otimes_{\min} B \to A` of a bounded linear functional
+{lean}`ψ` on {lean}`B`, for complete {lean}`A`: the bounded extension of
+$`a \otimes b \mapsto \psi(b) a`. -/
 def minSliceRight [CompleteSpace A] (ψ : StrongDual 𝕜 B) : minTensor A B →L[𝕜] A :=
   (tensorComponent (M := A) (ψ : B →ₗ[𝕜] 𝕜)).extendOfNorm (E := A ⊗[𝕜] B)
     (LinearMap.ofClass (toMinTensor A B))
 
-/-- The **left slice map** `L_φ : A ⊗_min B → B` of a bounded linear functional `φ` on `A`, for
-complete `B`: the bounded extension of `a ⊗ b ↦ φ(a) b`. -/
+/-- The *left slice map* $`L_\varphi : A \otimes_{\min} B \to B` of a bounded linear functional
+{lean}`φ` on {lean}`A`, for complete {lean}`B`: the bounded extension of
+$`a \otimes b \mapsto \varphi(a) b`. -/
 def minSliceLeft [CompleteSpace B] (φ : StrongDual 𝕜 A) : minTensor A B →L[𝕜] B :=
   (tensorComponent (M := B) (φ : A →ₗ[𝕜] 𝕜) ∘ₗ
     (TensorProduct.comm 𝕜 A B).toLinearMap).extendOfNorm (E := A ⊗[𝕜] B)
@@ -176,14 +196,14 @@ def minSliceLeft [CompleteSpace B] (φ : StrongDual 𝕜 A) : minTensor A B →L
 
 variable {A B}
 
-/-- Unfolding `NonUnitalStarSubalgebra.minSliceRight`. -/
+/-- Unfolding {name}`NonUnitalStarSubalgebra.minSliceRight`. -/
 theorem minSliceRight_def [CompleteSpace A] (ψ : StrongDual 𝕜 B) :
     minSliceRight A B ψ =
       (tensorComponent (M := A) (ψ : B →ₗ[𝕜] 𝕜)).extendOfNorm (E := A ⊗[𝕜] B)
         (LinearMap.ofClass (toMinTensor A B) : A ⊗[𝕜] B →ₗ[𝕜] minTensor A B) :=
   (rfl)
 
-/-- Unfolding `NonUnitalStarSubalgebra.minSliceLeft`. -/
+/-- Unfolding {name}`NonUnitalStarSubalgebra.minSliceLeft`. -/
 theorem minSliceLeft_def [CompleteSpace B] (φ : StrongDual 𝕜 A) :
     minSliceLeft A B φ =
       (tensorComponent (M := B) (φ : A →ₗ[𝕜] 𝕜) ∘ₗ
@@ -201,7 +221,7 @@ private theorem norm_tensorComponent_comm_le' (φ : StrongDual 𝕜 A) (x : A �
       ‖φ‖ * ‖(LinearMap.ofClass (toMinTensor A B) : A ⊗[𝕜] B →ₗ[𝕜] minTensor A B) x‖ :=
   (norm_tensorComponent_comm_le φ x).trans_eq (by rw [LinearMap.coe_ofClass, norm_toMinTensor])
 
-/-- On the algebraic tensor product, `minSliceRight` is the right slice map. -/
+/-- On the algebraic tensor product, {name}`minSliceRight` is the right slice map. -/
 @[simp]
 theorem minSliceRight_toMinTensor [CompleteSpace A] (ψ : StrongDual 𝕜 B) (x : A ⊗[𝕜] B) :
     minSliceRight A B ψ (toMinTensor A B x) = tensorComponent (ψ : B →ₗ[𝕜] 𝕜) x := by
@@ -210,7 +230,7 @@ theorem minSliceRight_toMinTensor [CompleteSpace A] (ψ : StrongDual 𝕜 B) (x 
   · exact denseRange_toMinTensor A B
   · exact ⟨_, norm_tensorComponent_le' ψ⟩
 
-/-- On the algebraic tensor product, `minSliceLeft` is the left slice map. -/
+/-- On the algebraic tensor product, {name}`minSliceLeft` is the left slice map. -/
 @[simp]
 theorem minSliceLeft_toMinTensor [CompleteSpace B] (φ : StrongDual 𝕜 A) (x : A ⊗[𝕜] B) :
     minSliceLeft A B φ (toMinTensor A B x) =
@@ -220,16 +240,16 @@ theorem minSliceLeft_toMinTensor [CompleteSpace B] (φ : StrongDual 𝕜 A) (x :
   · exact denseRange_toMinTensor A B
   · exact ⟨_, norm_tensorComponent_comm_le' φ⟩
 
-/-- `minSliceRight A B ψ` is the unique bounded linear map `A ⊗_min B → A` that restricts to the
-right slice map on the algebraic tensor product. -/
+/-- {lean}`minSliceRight A B ψ` is the unique bounded linear map $`A \otimes_{\min} B \to A` that
+restricts to the right slice map on the algebraic tensor product. -/
 theorem eq_minSliceRight_iff [CompleteSpace A] {ψ : StrongDual 𝕜 B}
     {T : minTensor A B →L[𝕜] A} :
     T = minSliceRight A B ψ ↔ ∀ x, T (toMinTensor A B x) = tensorComponent (ψ : B →ₗ[𝕜] 𝕜) x :=
   ⟨by rintro rfl x; exact minSliceRight_toMinTensor ψ x,
     fun h ↦ minTensor_continuousLinearMap_ext fun a b ↦ by rw [h, minSliceRight_toMinTensor]⟩
 
-/-- `minSliceLeft A B φ` is the unique bounded linear map `A ⊗_min B → B` that restricts to the
-left slice map on the algebraic tensor product. -/
+/-- {lean}`minSliceLeft A B φ` is the unique bounded linear map $`A \otimes_{\min} B \to B` that
+restricts to the left slice map on the algebraic tensor product. -/
 theorem eq_minSliceLeft_iff [CompleteSpace B] {φ : StrongDual 𝕜 A}
     {T : minTensor A B →L[𝕜] B} :
     T = minSliceLeft A B φ ↔
@@ -271,7 +291,7 @@ theorem minSliceLeft_smul [CompleteSpace B] (c : 𝕜) (φ : StrongDual 𝕜 A) 
     minSliceLeft A B (c • φ) = c • minSliceLeft A B φ :=
   minTensor_continuousLinearMap_ext fun a b ↦ by simp
 
-/-- The right slice map has norm at most `‖ψ‖`. -/
+/-- The right slice map has norm at most $`\|\psi\|`. -/
 theorem norm_minSliceRight_le [CompleteSpace A] (ψ : StrongDual 𝕜 B) :
     ‖minSliceRight A B ψ‖ ≤ ‖ψ‖ := by
   rw [minSliceRight_def]
@@ -280,7 +300,7 @@ theorem norm_minSliceRight_le [CompleteSpace A] (ψ : StrongDual 𝕜 B) :
   · exact norm_nonneg ψ
   · exact norm_tensorComponent_le' ψ
 
-/-- The left slice map has norm at most `‖φ‖`. -/
+/-- The left slice map has norm at most $`\|\varphi\|`. -/
 theorem norm_minSliceLeft_le [CompleteSpace B] (φ : StrongDual 𝕜 A) :
     ‖minSliceLeft A B φ‖ ≤ ‖φ‖ := by
   rw [minSliceLeft_def]
@@ -289,8 +309,8 @@ theorem norm_minSliceLeft_le [CompleteSpace B] (φ : StrongDual 𝕜 A) :
   · exact norm_nonneg φ
   · exact norm_tensorComponent_comm_le' φ
 
-/-- **The right slice map has norm `‖ψ‖`** when `A ≠ 0`: test it on `a ⊗ b` for a nonzero
-`a ∈ A`. -/
+/-- *The right slice map has norm $`\|\psi\|`* when $`A \ne 0`: test it on $`a \otimes b` for a
+nonzero $`a \in A`. -/
 theorem norm_minSliceRight [CompleteSpace A] [Nontrivial A] (ψ : StrongDual 𝕜 B) :
     ‖minSliceRight A B ψ‖ = ‖ψ‖ := by
   refine (norm_minSliceRight_le ψ).antisymm
@@ -301,8 +321,8 @@ theorem norm_minSliceRight [CompleteSpace A] [Nontrivial A] (ψ : StrongDual �
     spatialNorm_tmul, mul_left_comm] at h
   exact le_of_mul_le_mul_right (by simpa [mul_comm] using h) (norm_pos_iff.2 ha)
 
-/-- **The left slice map has norm `‖φ‖`** when `B ≠ 0`: test it on `a ⊗ b` for a nonzero
-`b ∈ B`. -/
+/-- *The left slice map has norm $`\|\varphi\|`* when $`B \ne 0`: test it on $`a \otimes b` for a
+nonzero $`b \in B`. -/
 theorem norm_minSliceLeft [CompleteSpace B] [Nontrivial B] (φ : StrongDual 𝕜 A) :
     ‖minSliceLeft A B φ‖ = ‖φ‖ := by
   refine (norm_minSliceLeft_le φ).antisymm
@@ -313,13 +333,13 @@ theorem norm_minSliceLeft [CompleteSpace B] [Nontrivial B] (φ : StrongDual 𝕜
     norm_toMinTensor, spatialNorm_tmul, ← mul_assoc] at h
   exact le_of_mul_le_mul_right h (norm_pos_iff.2 hb)
 
-/-- When `A = 0` every right slice map is zero. -/
+/-- When $`A = 0` every right slice map is zero. -/
 theorem minSliceRight_of_subsingleton [CompleteSpace A] [Subsingleton A]
     (ψ : StrongDual 𝕜 B) :
     minSliceRight A B ψ = 0 :=
   Subsingleton.elim _ _
 
-/-- When `B = 0` every left slice map is zero. -/
+/-- When $`B = 0` every left slice map is zero. -/
 theorem minSliceLeft_of_subsingleton [CompleteSpace B] [Subsingleton B]
     (φ : StrongDual 𝕜 A) :
     minSliceLeft A B φ = 0 :=

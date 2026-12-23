@@ -10,6 +10,8 @@ import Mathlib.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.CStarAlgebra.ApproximateUnit.LeftIdeal
 import TauCeti.Analysis.Normed.Operator.Dense
 
+set_option doc.verso true
+
 /-!
 # Density of the domain of a trace and semifiniteness
 
@@ -42,7 +44,7 @@ supported sequences and equal to `∞` elsewhere is densely defined but not semi
 
 ## References
 
-* Jacques Dixmier, *Traces sur les C*-algèbres*, Ann. Inst. Fourier (Grenoble) 13 (1963),
+* Jacques Dixmier, _Traces sur les C⋆-algèbres_, Ann. Inst. Fourier (Grenoble) 13 (1963),
   219–262. Chapitre I: Définition 2, p. 224; Remarque 3, pp. 227–228.
 -/
 
@@ -58,8 +60,9 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
 
 namespace IsTrace
 
-/-- **Minorants in the finite part.** If the square-integrable elements `𝔫_τ` of a trace are
-dense in `B`, every positive `x` is a norm limit of elements of `𝔪_τ⁺` lying below `x`. -/
+/-- *Minorants in the finite part.* If the square-integrable elements $`\mathfrak{n}_{\tau}` of a
+trace are dense in {lean}`B`, every positive {lean}`x` is a norm limit of elements of
+$`\mathfrak{m}_{\tau}^+` lying below {lean}`x`. -/
 theorem mem_closure_finitePart_inter_Iic (hτ : IsTrace τ) (hd : Dense (sqIntegrable τ)) {x : B}
     (hx : 0 ≤ x) : x ∈ closure (finitePart τ ∩ Set.Iic x) := by
   -- The left ideal `𝔫_τ` has a right approximate identity of positive contractions.
@@ -98,26 +101,28 @@ theorem mem_closure_finitePart_inter_Iic (hτ : IsTrace τ) (hd : Dense (sqInteg
     _ ≤ ‖star e * e‖ • x := hle
     _ ≤ x := smul_le_of_le_one_left hx hee
 
-/-- A trace whose square-integrable elements `𝔫_τ` are dense is densely defined. -/
+/-- A trace whose square-integrable elements $`\mathfrak{n}_{\tau}` are dense is densely defined. -/
 theorem isDenselyDefined_of_dense_sqIntegrable (hτ : IsTrace τ) (hd : Dense (sqIntegrable τ)) :
     IsDenselyDefined τ :=
   isDenselyDefined_iff.2 fun _ hx ↦
     closure_mono Set.inter_subset_left (hτ.mem_closure_finitePart_inter_Iic hd hx)
 
-/-- **Density of the domain.** A trace is densely defined iff its square-integrable elements `𝔫_τ`
-are dense in `B`. -/
+/-- *Density of the domain.* A trace is densely defined iff its square-integrable elements
+$`\mathfrak{n}_{\tau}` are dense in {lean}`B`. -/
 theorem isDenselyDefined_iff_dense_sqIntegrable (hτ : IsTrace τ) :
     IsDenselyDefined τ ↔ Dense (sqIntegrable τ) :=
   ⟨hτ.dense_sqIntegrable_of_isDenselyDefined, hτ.isDenselyDefined_of_dense_sqIntegrable⟩
 
-/-- **Density of the domain.** A trace is densely defined iff its domain `𝔪_τ` is dense in `B`. -/
+/-- *Density of the domain.* A trace is densely defined iff its domain $`\mathfrak{m}_{\tau}` is
+dense in {lean}`B`. -/
 theorem isDenselyDefined_iff_dense_domain (hτ : IsTrace τ) :
     IsDenselyDefined τ ↔ Dense (domain τ : Set B) :=
   ⟨IsDenselyDefined.dense_domain, fun hd ↦
     hτ.isDenselyDefined_of_dense_sqIntegrable (hd.mono hτ.domain_subset_sqIntegrable)⟩
 
-/-- **Density gives semifiniteness** for lower semicontinuous traces (Dixmier 1963, Remarque 3,
-pp. 227–228): `τ(x) = sup{τ(y) : y ∈ B₊, y ≤ x, τ(y) < ∞}` for every `x ∈ B₊`. -/
+/-- *Density gives semifiniteness* for lower semicontinuous traces (Dixmier 1963, Remarque 3, pp.
+227–228): $`\tau(x) = \sup\{\tau(y) : y \in B_+,\ y \le x,\ \tau(y) < \infty\}` for every
+$`x \in B_+`. -/
 theorem isSemifinite_of_isDenselyDefined (hτ : IsTrace τ)
     (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x}) (hd : IsDenselyDefined τ) : IsSemifinite τ := by
   refine isSemifinite_iff.2 fun x hx ↦ ?_

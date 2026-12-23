@@ -15,64 +15,77 @@ public import TauCeti.Algebra.Star.TensorProductLift
 import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.CStarAlgebra.Quotient
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The C*-tensor product with respect to a C*-norm
+# The C\*-tensor product with respect to a C\*-norm
 
-Let `A` and `B` be (possibly non-unital) C*-algebras. A **C*-norm** on the algebraic tensor
-product `A ⊗[ℂ] B` (`TauCeti.CStarTensorNorm A B`) is a norm that is submultiplicative and
-satisfies the C*-inequality `N x ^ 2 ≤ N (x⋆ x)`. With such a norm, `A ⊗[ℂ] B` is a normed
-star algebra satisfying the C*-identity (`TauCeti.CStarTensorAlgebra N`, a type synonym of
-`A ⊗[ℂ] B`); in particular `N` is star-invariant (`TauCeti.CStarTensorNorm.map_star_eq_map`) and
-satisfies the C*-identity `N (x⋆ x) = N x ^ 2` (`TauCeti.CStarTensorNorm.map_star_mul_self`).
-Its completion is the **C*-tensor product** `TauCeti.CStarTensorProduct N` (written A ⊗_N B in
-the literature; this file declares no notation for it), a C*-algebra, with the star
-homomorphism `TauCeti.CStarTensorProduct.of N : A ⊗[ℂ] B → TauCeti.CStarTensorProduct N`, which
-is injective, isometric for `N` and has dense range. A star homomorphism `A ⊗[ℂ] B → C` into a
-C*-algebra bounded by `N` extends to `TauCeti.CStarTensorProduct N`
-(`TauCeti.CStarTensorProduct.extend`), isometrically and injectively if it preserves `N`, and
-surjectively if it has dense range. For C*-norms `N` on `A ⊗[ℂ] B` and `N'` on `B ⊗[ℂ] A`
-that agree under the flip, the flip `a ⊗ b ↦ b ⊗ a` extends to a star isomorphism
-`TauCeti.CStarTensorProduct.comm : CStarTensorProduct N ≃ CStarTensorProduct N'`.
-A linear map `A ⊗[ℂ] B → E` into a Banach space bounded by a
-multiple of `N` extends to a continuous linear map on `TauCeti.CStarTensorProduct N`
-(`TauCeti.CStarTensorProduct.extendLinear`).
+Let $`A` and $`B` be (possibly non-unital) C\*-algebras. A _C\*-norm_ on the algebraic tensor
+product $`A \otimes_{\mathbb{C}} B` ({forward}`TauCeti.CStarTensorNorm`) is a norm that is
+submultiplicative and satisfies the C\*-inequality $`N(x)^2 \le N(x^* x)`. With such a norm,
+$`A \otimes_{\mathbb{C}} B` is a normed star algebra satisfying the C\*-identity
+({forward}`TauCeti.CStarTensorAlgebra` of $`N`, a type synonym of $`A \otimes_{\mathbb{C}} B`); in
+particular $`N` is star-invariant ({forward}`TauCeti.CStarTensorNorm.map_star_eq_map`) and
+satisfies the C\*-identity $`N(x^* x) = N(x)^2`
+({forward}`TauCeti.CStarTensorNorm.map_star_mul_self`). Its completion is the
+_C\*-tensor product_ {forward}`TauCeti.CStarTensorProduct` of $`N` (written $`A \otimes_N B` in
+the literature; this file declares no notation for it), a C\*-algebra, with the star
+homomorphism {forward}`TauCeti.CStarTensorProduct.of` of $`N` from $`A \otimes_{\mathbb{C}} B`
+into it, which is injective, isometric for $`N` and has dense range. A star homomorphism
+$`A \otimes_{\mathbb{C}} B \to C` into a C\*-algebra bounded by $`N` extends to the completion
+({forward}`TauCeti.CStarTensorProduct.extend`), isometrically and injectively if it preserves
+$`N`, and surjectively if it has dense range. For C\*-norms $`N` on $`A \otimes_{\mathbb{C}} B`
+and $`N'` on $`B \otimes_{\mathbb{C}} A` that agree under the flip, the flip
+$`a \otimes b \mapsto b \otimes a` extends to a star isomorphism
+{forward}`TauCeti.CStarTensorProduct.comm` from the completion in $`N` to the completion in
+$`N'`. A linear map $`A \otimes_{\mathbb{C}} B \to E` into a Banach space bounded by a multiple
+of $`N` extends to a continuous linear map on the completion
+({forward}`TauCeti.CStarTensorProduct.extendLinear`).
 
-If `N` satisfies the cross-norm bound `N (a ⊗ b) ≤ ‖a‖ ‖b‖`, then `a ↦ a ⊗ b` and `b ↦ a ⊗ b` are
-continuous, so a continuous linear map out of `TauCeti.CStarTensorProduct N` takes values in a
-closed submodule once it does on `a ⊗ b` for `a` and `b` in densely spanning sets
-(`TauCeti.CStarTensorProduct.apply_mem_of_forall_tmul_mem`), and maps out of an iterated tensor
-product are determined by their values on `(a ⊗ b) ⊗ c`, respectively `a ⊗ (b ⊗ c)`.
+If $`N` satisfies the cross-norm bound $`N(a \otimes b) \le \|a\| \|b\|`, then
+$`a \mapsto a \otimes b` and $`b \mapsto a \otimes b` are continuous, so a continuous linear map
+out of the completion takes values in a closed submodule once it does on $`a \otimes b` for $`a`
+and $`b` in densely spanning sets
+({forward}`TauCeti.CStarTensorProduct.apply_mem_of_forall_tmul_mem`), and maps out of an iterated
+tensor product are determined by their values on $`(a \otimes b) \otimes c`, respectively
+$`a \otimes (b \otimes c)`.
 
-The maximal and minimal tensor products `TauCeti.MaxTensorProduct A B` and
-`TauCeti.MinTensorProduct A B` are the cases of the maximal and minimal norms.
+The maximal and minimal tensor products
+{name (scope := "TauCeti.Analysis.CStarAlgebra.MaxTensor.Product")}`TauCeti.MaxTensorProduct` and
+{name (scope := "TauCeti.Analysis.CStarAlgebra.MinTensor.Product")}`TauCeti.MinTensorProduct` are
+the cases of the maximal and minimal norms.
 
 ## Main declarations
 
-* `TauCeti.CStarTensorNorm A B`: C*-norms on `A ⊗[ℂ] B`.
-* `TauCeti.CStarTensorAlgebra N`: `A ⊗[ℂ] B` with the norm `N`, with the star algebra isomorphism
-  `TauCeti.CStarTensorAlgebra.equiv N` from `A ⊗[ℂ] B`.
-* `TauCeti.CStarTensorProduct N`: its completion, a C*-algebra.
-* `TauCeti.CStarTensorProduct.of`, `TauCeti.CStarTensorProduct.norm_of`,
-  `TauCeti.CStarTensorProduct.of_injective`, `TauCeti.CStarTensorProduct.denseRange_of`,
-  `TauCeti.CStarTensorProduct.starAlgHom_ext`,
-  `TauCeti.CStarTensorProduct.continuousLinearMap_ext`.
-* `TauCeti.CStarTensorProduct.extend`: extension of star homomorphisms bounded by `N`, with
-  `TauCeti.CStarTensorProduct.extend_injective` and `TauCeti.CStarTensorProduct.extend_surjective`.
-* `TauCeti.CStarTensorProduct.commHom`, `TauCeti.CStarTensorProduct.comm`: the flip, for a pair
-  of C*-norms that agree under the flip.
-* `TauCeti.CStarTensorProduct.extendLinear`: extension of linear maps `A ⊗[ℂ] B → E` into a
-  Banach space bounded by a multiple of `N`.
-* `TauCeti.CStarTensorProduct.apply_mem_of_forall_tmul_mem`: the closed-submodule criterion
-  on elementary tensors from densely spanning sets.
-* `TauCeti.CStarTensorProduct.starAlgHom_ext_threefold`,
-  `TauCeti.CStarTensorProduct.continuousLinearMap_ext_threefold` and their primed versions: maps
-  out of iterated C*-tensor products agreeing on `(a ⊗ b) ⊗ c`, respectively `a ⊗ (b ⊗ c)`, are
-  equal.
+* {forward}`TauCeti.CStarTensorNorm`: C\*-norms on $`A \otimes_{\mathbb{C}} B`.
+* {forward}`TauCeti.CStarTensorAlgebra`: $`A \otimes_{\mathbb{C}} B` with the norm $`N`, with the
+  star algebra isomorphism {forward}`TauCeti.CStarTensorAlgebra.equiv` from
+  $`A \otimes_{\mathbb{C}} B`.
+* {forward}`TauCeti.CStarTensorProduct`: its completion, a C\*-algebra.
+* {forward}`TauCeti.CStarTensorProduct.of`, {forward}`TauCeti.CStarTensorProduct.norm_of`,
+  {forward}`TauCeti.CStarTensorProduct.of_injective`,
+  {forward}`TauCeti.CStarTensorProduct.denseRange_of`,
+  {forward}`TauCeti.CStarTensorProduct.starAlgHom_ext`,
+  {forward}`TauCeti.CStarTensorProduct.continuousLinearMap_ext`.
+* {forward}`TauCeti.CStarTensorProduct.extend`: extension of star homomorphisms bounded by $`N`,
+  with {forward}`TauCeti.CStarTensorProduct.extend_injective` and
+  {forward}`TauCeti.CStarTensorProduct.extend_surjective`.
+* {forward}`TauCeti.CStarTensorProduct.commHom`, {forward}`TauCeti.CStarTensorProduct.comm`: the
+  flip, for a pair of C\*-norms that agree under the flip.
+* {forward}`TauCeti.CStarTensorProduct.extendLinear`: extension of linear maps
+  $`A \otimes_{\mathbb{C}} B \to E` into a Banach space bounded by a multiple of $`N`.
+* {forward}`TauCeti.CStarTensorProduct.apply_mem_of_forall_tmul_mem`: the closed-submodule
+  criterion on elementary tensors from densely spanning sets.
+* {forward}`TauCeti.CStarTensorProduct.starAlgHom_ext_threefold`,
+  {forward}`TauCeti.CStarTensorProduct.continuousLinearMap_ext_threefold` and their primed
+  versions: maps out of iterated C\*-tensor products agreeing on $`(a \otimes b) \otimes c`,
+  respectively $`a \otimes (b \otimes c)`, are equal.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.1–II.9.2.
 -/
 
@@ -88,15 +101,15 @@ namespace TauCeti
 
 variable (A : Type u) (B : Type v) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- A **C*-norm** on the algebraic tensor product `A ⊗[ℂ] B`: a norm that is submultiplicative
-and satisfies the C*-inequality `N x ^ 2 ≤ N (x⋆ x)`. Star-invariance and the C*-identity
-`N (x⋆ x) = N x ^ 2` follow (`TauCeti.CStarTensorNorm.map_star_eq_map`,
-`TauCeti.CStarTensorNorm.map_star_mul_self`). Its completion is the C*-tensor product
-`TauCeti.CStarTensorProduct N`. -/
+/-- A _C\*-norm_ on the algebraic tensor product {lean}`A ⊗[ℂ] B`: a norm that is
+submultiplicative and satisfies the C\*-inequality $`N(x)^2 \le N(x^* x)`. Star-invariance and
+the C\*-identity $`N(x^* x) = N(x)^2` follow ({forward}`TauCeti.CStarTensorNorm.map_star_eq_map`,
+{forward}`TauCeti.CStarTensorNorm.map_star_mul_self`). Its completion is the C\*-tensor product
+{forward}`TauCeti.CStarTensorProduct` of $`N`. -/
 structure CStarTensorNorm extends RingNorm (A ⊗[ℂ] B) where
-  /-- A C*-norm is absolutely homogeneous. -/
+  /-- A C\*-norm is absolutely homogeneous. -/
   smul' (c : ℂ) (x : A ⊗[ℂ] B) : toFun (c • x) = ‖c‖ * toFun x
-  /-- A C*-norm satisfies the C*-inequality. -/
+  /-- A C\*-norm satisfies the C\*-inequality. -/
   star_mul_self_le' (x : A ⊗[ℂ] B) : toFun x ^ 2 ≤ toFun (star x * x)
 
 namespace CStarTensorNorm
@@ -111,7 +124,7 @@ instance : FunLike (CStarTensorNorm A B) (A ⊗[ℂ] B) ℝ where
     congr
     exact DFunLike.coe_injective h
 
-/-- A C*-norm is a ring norm, so the generic `RingNormClass` API applies to it. -/
+/-- A C\*-norm is a ring norm, so the generic {name}`RingNormClass` API applies to it. -/
 instance : RingNormClass (CStarTensorNorm A B) (A ⊗[ℂ] B) ℝ where
   map_zero N := map_zero N.toRingNorm
   map_add_le_add N := map_add_le_add N.toRingNorm
@@ -119,22 +132,22 @@ instance : RingNormClass (CStarTensorNorm A B) (A ⊗[ℂ] B) ℝ where
   map_neg_eq_map N := map_neg_eq_map N.toRingNorm
   eq_zero_of_map_eq_zero N := eq_zero_of_map_eq_zero N.toRingNorm
 
-/-- The underlying ring norm of a C*-norm has the same values. -/
+/-- The underlying ring norm of a C\*-norm has the same values. -/
 @[simp]
 theorem coe_toRingNorm (N : CStarTensorNorm A B) : ⇑N.toRingNorm = N :=
   (rfl)
 
-/-- Two C*-norms with the same values are equal. -/
+/-- Two C\*-norms with the same values are equal. -/
 @[ext]
 theorem ext {N N' : CStarTensorNorm A B} (h : ∀ x, N x = N' x) : N = N' :=
   DFunLike.ext N N' h
 
-/-- A C*-norm is absolutely homogeneous. -/
+/-- A C\*-norm is absolutely homogeneous. -/
 theorem map_smul_eq_mul (N : CStarTensorNorm A B) (c : ℂ) (x : A ⊗[ℂ] B) :
     N (c • x) = ‖c‖ * N x :=
   N.smul' c x
 
-/-- A C*-norm satisfies the C*-inequality. -/
+/-- A C\*-norm satisfies the C\*-inequality. -/
 theorem sq_le_map_star_mul_self (N : CStarTensorNorm A B) (x : A ⊗[ℂ] B) :
     N x ^ 2 ≤ N (star x * x) :=
   N.star_mul_self_le' x
@@ -143,9 +156,10 @@ end CStarTensorNorm
 
 variable {A B}
 
-/-- The algebraic tensor product `A ⊗[ℂ] B` with a C*-norm `N`. Its completion is the C*-tensor
-product `TauCeti.CStarTensorProduct N`. Use `TauCeti.CStarTensorAlgebra.equiv N` to pass to and
-from `A ⊗[ℂ] B`. -/
+/-- The algebraic tensor product $`A \otimes_{\mathbb{C}} B` with a C\*-norm $`N`. Its completion is
+the C\*-tensor product {forward}`TauCeti.CStarTensorProduct` of $`N`. Use
+{forward}`TauCeti.CStarTensorAlgebra.equiv` of $`N` to pass to and from $`A \otimes_{\mathbb{C}} B`.
+-/
 @[expose] def CStarTensorAlgebra (_N : CStarTensorNorm A B) : Type (max u v) :=
   A ⊗[ℂ] B
 
@@ -171,8 +185,8 @@ instance : StarRing (CStarTensorAlgebra N) :=
 instance : StarModule ℂ (CStarTensorAlgebra N) :=
   inferInstanceAs (StarModule ℂ (A ⊗[ℂ] B))
 
-/-- Regard an element of `A ⊗[ℂ] B` as an element with the norm `N`: the identity of the
-underlying star algebra. -/
+/-- Regard an element of $`A \otimes_{\mathbb{C}} B` as an element with the norm {lean}`N`: the
+identity of the underlying star algebra. -/
 def equiv : A ⊗[ℂ] B ≃⋆ₐ[ℂ] CStarTensorAlgebra N where
   __ := Equiv.refl _
   map_mul' _ _ := (rfl)
@@ -180,14 +194,14 @@ def equiv : A ⊗[ℂ] B ≃⋆ₐ[ℂ] CStarTensorAlgebra N where
   map_smul' _ _ := (rfl)
   map_star' _ := (rfl)
 
-/-- The norm `N` makes `A ⊗[ℂ] B` a normed group. -/
+/-- The norm {lean}`N` makes $`A \otimes_{\mathbb{C}} B` a normed group. -/
 instance : NormedAddCommGroup (CStarTensorAlgebra N) :=
   @AddGroupNorm.toNormedAddCommGroup (CStarTensorAlgebra N) _ N.toAddGroupNorm
 
 variable {N}
 
-/-- The norm of an element of `TauCeti.CStarTensorAlgebra N` is the norm `N` of the underlying
-element of `A ⊗[ℂ] B`. -/
+/-- The norm of an element of {lean}`TauCeti.CStarTensorAlgebra N` is the norm {lean}`N` of the
+underlying element of $`A \otimes_{\mathbb{C}} B`. -/
 theorem norm_def (x : CStarTensorAlgebra N) : ‖x‖ = N ((equiv N).symm x) :=
   (rfl)
 
@@ -201,7 +215,7 @@ instance : NormedSpace ℂ (CStarTensorAlgebra N) where
     rw [norm_def, norm_def, map_smul]
     exact (N.map_smul_eq_mul c _).le
 
-/-- A C*-norm is submultiplicative, so `TauCeti.CStarTensorAlgebra N` is a normed ring. -/
+/-- A C\*-norm is submultiplicative, so {lean}`TauCeti.CStarTensorAlgebra N` is a normed ring. -/
 instance : NonUnitalNormedRing (CStarTensorAlgebra N) where
   __ : NormedAddCommGroup (CStarTensorAlgebra N) := inferInstance
   __ : NonUnitalRing (CStarTensorAlgebra N) := inferInstance
@@ -209,7 +223,8 @@ instance : NonUnitalNormedRing (CStarTensorAlgebra N) where
     rw [norm_def, norm_def, norm_def, map_mul]
     exact map_mul_le_mul N _ _
 
-/-- A C*-norm satisfies the C*-inequality, so `TauCeti.CStarTensorAlgebra N` is a C*-ring. -/
+/-- A C\*-norm satisfies the C\*-inequality, so {lean}`TauCeti.CStarTensorAlgebra N` is a
+C\*-ring. -/
 instance : CStarRing (CStarTensorAlgebra N) where
   norm_mul_self_le x := by
     rw [norm_def, norm_def, map_mul, map_star, ← sq]
@@ -221,18 +236,19 @@ namespace CStarTensorNorm
 
 open CStarTensorAlgebra
 
-/-- A C*-norm is star-invariant. -/
+/-- A C\*-norm is star-invariant. -/
 @[simp]
 theorem map_star_eq_map (N : CStarTensorNorm A B) (x : A ⊗[ℂ] B) : N (star x) = N x := by
   rw [← norm_equiv, StarHomClass.map_star, norm_star, norm_equiv]
 
-/-- A C*-norm satisfies the C*-identity. -/
+/-- A C\*-norm satisfies the C\*-identity. -/
 theorem map_star_mul_self (N : CStarTensorNorm A B) (x : A ⊗[ℂ] B) :
     N (star x * x) = N x ^ 2 := by
   rw [← norm_equiv, map_mul, StarHomClass.map_star, CStarRing.norm_star_mul_self, norm_equiv, sq]
 
-/-- If the flip `A ⊗[ℂ] B → B ⊗[ℂ] A` carries `N'` back to `N`, then so does the flip
-`B ⊗[ℂ] A → A ⊗[ℂ] B` with the roles of `N` and `N'` exchanged. -/
+/-- If the flip $`A \otimes_{\mathbb{C}} B \to B \otimes_{\mathbb{C}} A` carries {lean}`N'` back to
+{lean}`N`, then so does the flip $`B \otimes_{\mathbb{C}} A \to A \otimes_{\mathbb{C}} B` with the
+roles of {lean}`N` and {lean}`N'` exchanged. -/
 theorem apply_comm_of_apply_comm {N : CStarTensorNorm A B} {N' : CStarTensorNorm B A}
     (h : ∀ x, N' (TensorProduct.comm ℂ A B x) = N x) (y : B ⊗[ℂ] A) :
     N (TensorProduct.comm ℂ B A y) = N' y := by
@@ -242,10 +258,10 @@ end CStarTensorNorm
 
 open CStarTensorAlgebra
 
-/-- The **C*-tensor product** of C*-algebras `A` and `B` with respect to a C*-norm `N`: the
-completion of the algebraic tensor product `A ⊗[ℂ] B` in `N`. It is a C*-algebra, and the
-canonical map `TauCeti.CStarTensorProduct.of N` from `A ⊗[ℂ] B` is injective and isometric with
-dense range. -/
+/-- The _C\*-tensor product_ of C\*-algebras {lean}`A` and {lean}`B` with respect to a C\*-norm
+{lean}`N`: the completion of the algebraic tensor product {lean}`A ⊗[ℂ] B` in {lean}`N`. It is a
+C\*-algebra, and the canonical map {forward}`TauCeti.CStarTensorProduct.of` from
+{lean}`A ⊗[ℂ] B` is injective and isometric with dense range. -/
 @[expose] def CStarTensorProduct (N : CStarTensorNorm A B) : Type (max u v) :=
   Completion (CStarTensorAlgebra N)
 
@@ -255,46 +271,47 @@ open scoped _root_.CStarAlgebra
 
 variable (N : CStarTensorNorm A B)
 
-/-- The completion of `A ⊗[ℂ] B` in a C*-norm is a C*-algebra. -/
+/-- The completion of $`A \otimes_{\mathbb{C}} B` in a C\*-norm is a C\*-algebra. -/
 instance : NonUnitalCStarAlgebra (Completion (CStarTensorAlgebra N)) where
   toCStarRing := Completion.cstarRing fun x ↦ (CStarRing.norm_star_mul_self (x := x)).ge
 
-/-- The C*-tensor product is a C*-algebra. -/
+/-- The C\*-tensor product is a C\*-algebra. -/
 instance : NonUnitalCStarAlgebra (CStarTensorProduct N) :=
   inferInstanceAs (NonUnitalCStarAlgebra (Completion (CStarTensorAlgebra N)))
 
-/-- The canonical star homomorphism `A ⊗[ℂ] B → CStarTensorProduct N`. -/
+/-- The canonical star homomorphism {lean}`A ⊗[ℂ] B → CStarTensorProduct N`. -/
 def of : A ⊗[ℂ] B →⋆ₙₐ[ℂ] CStarTensorProduct N :=
   (Completion.coeNonUnitalStarAlgHom ℂ).comp (equiv N).toNonUnitalStarAlgHom
 
 variable {N}
 
-/-- The image of `x` under the completion map of `TauCeti.CStarTensorAlgebra N` is `of N x`. -/
+/-- The image of {lean}`x` under the completion map of {lean}`TauCeti.CStarTensorAlgebra N` is
+{lean}`of N x`. -/
 @[simp]
 theorem coe_equiv_eq_of (x : A ⊗[ℂ] B) :
     ((equiv N x : Completion (CStarTensorAlgebra N)) : CStarTensorProduct N) = of N x :=
   (congrFun (Completion.coe_coeNonUnitalStarAlgHom ℂ) (equiv N x)).symm
 
-/-- The norm of the image of `x` in `CStarTensorProduct N` is `N x`. -/
+/-- The norm of the image of {lean}`x` in {lean}`CStarTensorProduct N` is {lean}`N x`. -/
 @[simp]
 theorem norm_of (x : A ⊗[ℂ] B) : ‖of N x‖ = N x := by
   rw [← coe_equiv_eq_of]
   exact Completion.norm_coe (equiv N x)
 
-/-- The canonical map `A ⊗[ℂ] B → CStarTensorProduct N` is injective. -/
+/-- The canonical map {lean}`A ⊗[ℂ] B → CStarTensorProduct N` is injective. -/
 theorem of_injective : Function.Injective (of N) :=
   (injective_iff_map_eq_zero (of N)).2 fun x hx ↦
     eq_zero_of_map_eq_zero N ((norm_of x).symm.trans (by rw [hx, norm_zero]))
 
-/-- `A ⊗[ℂ] B` is dense in `CStarTensorProduct N`. -/
+/-- $`A \otimes_{\mathbb{C}} B` is dense in {lean}`CStarTensorProduct N`. -/
 theorem denseRange_of : DenseRange (of N) := by
   rw [show ⇑(of N) =
       fun x ↦ ((equiv N x : Completion (CStarTensorAlgebra N)) : CStarTensorProduct N) from
     funext fun x ↦ (coe_equiv_eq_of x).symm]
   exact Completion.denseRange_coe.comp (equiv N).surjective.denseRange (Completion.continuous_coe _)
 
-/-- To prove a closed property of every element of `CStarTensorProduct N`, it suffices to prove
-it on `A ⊗[ℂ] B`. -/
+/-- To prove a closed property of every element of {lean}`CStarTensorProduct N`, it suffices to
+prove it on $`A \otimes_{\mathbb{C}} B`. -/
 @[elab_as_elim]
 theorem induction_on {p : CStarTensorProduct N → Prop} (x : CStarTensorProduct N)
     (hp : IsClosed {x | p x}) (ih : ∀ x, p (of N x)) : p x :=
@@ -302,8 +319,8 @@ theorem induction_on {p : CStarTensorProduct N → Prop} (x : CStarTensorProduct
     have h := ih ((equiv N).symm y)
     rwa [← coe_equiv_eq_of, StarAlgEquiv.apply_symm_apply] at h
 
-/-- Star homomorphisms from `CStarTensorProduct N` into a C*-algebra are determined by their
-values on the elementary tensors `a ⊗ b`. -/
+/-- Star homomorphisms from {lean}`CStarTensorProduct N` into a C\*-algebra are determined by
+their values on the elementary tensors $`a \otimes b`. -/
 @[ext]
 theorem starAlgHom_ext {C : Type*} [NonUnitalCStarAlgebra C]
     {φ ψ : CStarTensorProduct N →⋆ₙₐ[ℂ] C} (h : ∀ a b, φ (of N (a ⊗ₜ b)) = ψ (of N (a ⊗ₜ b))) :
@@ -314,8 +331,9 @@ theorem starAlgHom_ext {C : Type*} [NonUnitalCStarAlgebra C]
   | tmul a b => exact h a b
   | add x y hx hy => rw [map_add, map_add, map_add, hx, hy]
 
-/-- If a star homomorphism `φ` out of `CStarTensorProduct N` sends every elementary tensor to an
-element commuting with `y`, then every value of `φ` commutes with `y`. -/
+/-- If a star homomorphism {lean}`φ` out of {lean}`CStarTensorProduct N` sends every elementary
+tensor to an element commuting with {lean}`y`, then every value of {lean}`φ` commutes with
+{lean}`y`. -/
 theorem commute_of_forall_tmul {D F : Type*} [NonUnitalCStarAlgebra D]
     [FunLike F (CStarTensorProduct N) D] [NonUnitalAlgHomClass F ℂ (CStarTensorProduct N) D]
     [StarHomClass F (CStarTensorProduct N) D] (φ : F) {y : D}
@@ -329,8 +347,8 @@ theorem commute_of_forall_tmul {D F : Type*} [NonUnitalCStarAlgebra D]
     | tmul a b => exact h a b
     | add t t' ht ht' => simpa using ht.add_left ht'
 
-/-- Continuous linear maps out of `CStarTensorProduct N` into a Hausdorff space are determined by
-their values on the elementary tensors `a ⊗ b`. -/
+/-- Continuous linear maps out of {lean}`CStarTensorProduct N` into a Hausdorff space are determined
+by their values on the elementary tensors $`a \otimes b`. -/
 @[ext]
 theorem continuousLinearMap_ext {E : Type*} [TopologicalSpace E] [T2Space E] [AddCommMonoid E]
     [Module ℂ E] {f g : CStarTensorProduct N →L[ℂ] E}
@@ -343,10 +361,10 @@ theorem continuousLinearMap_ext {E : Type*} [TopologicalSpace E] [T2Space E] [Ad
 
 section CrossNorm
 
-/-! ### Cross-norm bounds and elementary tensors -/
+/-! # Cross-norm bounds and elementary tensors -/
 
-/-- If `N (a ⊗ b) ≤ ‖a‖ ‖b‖`, then `a ↦ a ⊗ b` is continuous from `A` into
-`CStarTensorProduct N`. -/
+/-- If $`N (a \otimes b) \le \|a\| \|b\|`, then $`a \mapsto a \otimes b` is continuous from
+{lean}`A` into {lean}`CStarTensorProduct N`. -/
 theorem continuous_of_tmul_left (hN : ∀ a b, N (a ⊗ₜ b) ≤ ‖a‖ * ‖b‖) (b : B) :
     Continuous fun a : A ↦ of N (a ⊗ₜ b) := by
   let g : A →+ CStarTensorProduct N :=
@@ -354,17 +372,18 @@ theorem continuous_of_tmul_left (hN : ∀ a b, N (a ⊗ₜ b) ≤ ‖a‖ * ‖b
   exact AddMonoidHomClass.continuous_of_bound g ‖b‖ fun a ↦ by
     simpa [g, mul_comm] using hN a b
 
-/-- If `N (a ⊗ b) ≤ ‖a‖ ‖b‖`, then `b ↦ a ⊗ b` is continuous from `B` into
-`CStarTensorProduct N`. -/
+/-- If $`N (a \otimes b) \le \|a\| \|b\|`, then $`b \mapsto a \otimes b` is continuous from
+{lean}`B` into {lean}`CStarTensorProduct N`. -/
 theorem continuous_of_tmul_right (hN : ∀ a b, N (a ⊗ₜ b) ≤ ‖a‖ * ‖b‖) (a : A) :
     Continuous fun b : B ↦ of N (a ⊗ₜ b) := by
   let g : B →+ CStarTensorProduct N :=
     (of N : A ⊗[ℂ] B →+ CStarTensorProduct N).comp (TensorProduct.mk ℂ A B a).toAddMonoidHom
   exact AddMonoidHomClass.continuous_of_bound g ‖a‖ fun b ↦ by simpa [g] using hN a b
 
-/-- Let `N (a ⊗ b) ≤ ‖a‖ ‖b‖`. A continuous linear map `κ` out of `CStarTensorProduct N` takes
-values in a closed submodule `R` as soon as `κ (a ⊗ b) ∈ R` for all `a ∈ s` and `b ∈ t`, where
-the spans of `s` and `t` are dense in `A` and `B`. -/
+/-- Let $`N (a \otimes b) \le \|a\| \|b\|`. A continuous linear map {lean}`κ` out of
+{lean}`CStarTensorProduct N` takes values in a closed submodule {lean}`R` as soon as
+$`\kappa (a \otimes b) \in R` for all $`a \in s` and $`b \in t`, where the spans of {lean}`s` and
+{lean}`t` are dense in {lean}`A` and {lean}`B`. -/
 theorem apply_mem_of_forall_tmul_mem (hN : ∀ a b, N (a ⊗ₜ b) ≤ ‖a‖ * ‖b‖) {Z : Type*}
     [AddCommMonoid Z] [Module ℂ Z] [TopologicalSpace Z] (κ : CStarTensorProduct N →L[ℂ] Z)
     {R : Submodule ℂ Z} (hR : IsClosed (R : Set Z)) {s : Set A} {t : Set B}
@@ -388,9 +407,9 @@ section Threefold
 
 variable {C : Type*} [NonUnitalCStarAlgebra C]
 
-/-- Let `N₂` be a C*-norm on `CStarTensorProduct N ⊗[ℂ] C` with `N₂ (u ⊗ c) ≤ ‖u‖ ‖c‖`.
-Continuous linear maps out of `CStarTensorProduct N₂` into a Hausdorff space are determined by
-their values on `(a ⊗ b) ⊗ c`. -/
+/-- Let {lean}`N₂` be a C\*-norm on {lean}`CStarTensorProduct N ⊗[ℂ] C` with
+$`N_2 (u \otimes c) \le \|u\| \|c\|`. Continuous linear maps out of {lean}`CStarTensorProduct N₂`
+into a Hausdorff space are determined by their values on $`(a \otimes b) \otimes c`. -/
 theorem continuousLinearMap_ext_threefold {N₂ : CStarTensorNorm (CStarTensorProduct N) C}
     (hN₂ : ∀ u c, N₂ (u ⊗ₜ c) ≤ ‖u‖ * ‖c‖) {E : Type*} [TopologicalSpace E] [T2Space E]
     [AddCommMonoid E] [Module ℂ E] {f g : CStarTensorProduct N₂ →L[ℂ] E}
@@ -403,9 +422,10 @@ theorem continuousLinearMap_ext_threefold {N₂ : CStarTensorNorm (CStarTensorPr
   | tmul a b => exact h a b c
   | add x y hx hy => simp only [map_add, TensorProduct.add_tmul, hx, hy]
 
-/-- Let `N₂` be a C*-norm on `A ⊗[ℂ] CStarTensorProduct N` with `N₂ (a ⊗ v) ≤ ‖a‖ ‖v‖`, for a
-C*-norm `N` on `B ⊗[ℂ] C`. Continuous linear maps out of `CStarTensorProduct N₂` into a Hausdorff
-space are determined by their values on `a ⊗ (b ⊗ c)`. -/
+/-- Let {lean}`N₂` be a C\*-norm on {lean}`A ⊗[ℂ] CStarTensorProduct N` with
+$`N_2 (a \otimes v) \le \|a\| \|v\|`, for a C\*-norm {lean}`N` on $`B \otimes_{\mathbb{C}} C`.
+Continuous linear maps out of {lean}`CStarTensorProduct N₂` into a Hausdorff space are determined by
+their values on $`a \otimes (b \otimes c)`. -/
 theorem continuousLinearMap_ext_threefold' {N : CStarTensorNorm B C}
     {N₂ : CStarTensorNorm A (CStarTensorProduct N)} (hN₂ : ∀ a v, N₂ (a ⊗ₜ v) ≤ ‖a‖ * ‖v‖)
     {E : Type*} [TopologicalSpace E] [T2Space E] [AddCommMonoid E] [Module ℂ E]
@@ -419,9 +439,9 @@ theorem continuousLinearMap_ext_threefold' {N : CStarTensorNorm B C}
   | tmul b c => exact h a b c
   | add x y hx hy => simp only [map_add, TensorProduct.tmul_add, hx, hy]
 
-/-- Let `N₂` be a C*-norm on `CStarTensorProduct N ⊗[ℂ] C` with `N₂ (u ⊗ c) ≤ ‖u‖ ‖c‖`.
-Star homomorphisms out of `CStarTensorProduct N₂` into a C*-algebra are determined by their
-values on `(a ⊗ b) ⊗ c`. -/
+/-- Let {lean}`N₂` be a C\*-norm on {lean}`CStarTensorProduct N ⊗[ℂ] C` with
+$`N_2 (u \otimes c) \le \|u\| \|c\|`. Star homomorphisms out of {lean}`CStarTensorProduct N₂` into a
+C\*-algebra are determined by their values on $`(a \otimes b) \otimes c`. -/
 theorem starAlgHom_ext_threefold {N₂ : CStarTensorNorm (CStarTensorProduct N) C}
     (hN₂ : ∀ u c, N₂ (u ⊗ₜ c) ≤ ‖u‖ * ‖c‖) {Z : Type*} [NonUnitalCStarAlgebra Z]
     {φ ψ : CStarTensorProduct N₂ →⋆ₙₐ[ℂ] Z}
@@ -431,9 +451,10 @@ theorem starAlgHom_ext_threefold {N₂ : CStarTensorNorm (CStarTensorProduct N) 
     (f := (⟨φ, map_continuous φ⟩ : CStarTensorProduct N₂ →L[ℂ] Z))
     (g := (⟨ψ, map_continuous ψ⟩ : CStarTensorProduct N₂ →L[ℂ] Z)) h) u
 
-/-- Let `N₂` be a C*-norm on `A ⊗[ℂ] CStarTensorProduct N` with `N₂ (a ⊗ v) ≤ ‖a‖ ‖v‖`, for a
-C*-norm `N` on `B ⊗[ℂ] C`. Star homomorphisms out of `CStarTensorProduct N₂` into a C*-algebra
-are determined by their values on `a ⊗ (b ⊗ c)`. -/
+/-- Let {lean}`N₂` be a C\*-norm on {lean}`A ⊗[ℂ] CStarTensorProduct N` with
+$`N_2 (a \otimes v) \le \|a\| \|v\|`, for a C\*-norm {lean}`N` on $`B \otimes_{\mathbb{C}} C`.
+Star homomorphisms out of {lean}`CStarTensorProduct N₂` into a C\*-algebra are determined by
+their values on $`a \otimes (b \otimes c)`. -/
 theorem starAlgHom_ext_threefold' {N : CStarTensorNorm B C}
     {N₂ : CStarTensorNorm A (CStarTensorProduct N)} (hN₂ : ∀ a v, N₂ (a ⊗ₜ v) ≤ ‖a‖ * ‖v‖)
     {Z : Type*} [NonUnitalCStarAlgebra Z] {φ ψ : CStarTensorProduct N₂ →⋆ₙₐ[ℂ] Z}
@@ -447,15 +468,15 @@ end Threefold
 
 end CrossNorm
 
-/-- A star homomorphism `A ⊗[ℂ] B → C` into a C*-algebra that is bounded by `N` extends to
-`CStarTensorProduct N`. -/
+/-- A star homomorphism {lean}`A ⊗[ℂ] B → C` into a C\*-algebra that is bounded by {lean}`N`
+extends to {lean}`CStarTensorProduct N`. -/
 def extend {C : Type*} [NonUnitalCStarAlgebra C] (f : A ⊗[ℂ] B →⋆ₙₐ[ℂ] C)
     (hf : ∀ x, ‖f x‖ ≤ N x) : CStarTensorProduct N →⋆ₙₐ[ℂ] C :=
   (f.comp (equiv N).symm.toNonUnitalStarAlgHom).fromCompletion <|
     AddMonoidHomClass.continuous_of_bound _ 1 fun x ↦ by
       simpa [norm_def] using hf ((equiv N).symm x)
 
-/-- On `A ⊗[ℂ] B`, the extension of `f` is `f`. -/
+/-- On $`A \otimes_{\mathbb{C}} B`, the extension of {lean}`f` is {lean}`f`. -/
 @[simp]
 theorem extend_of {C : Type*} [NonUnitalCStarAlgebra C] (f : A ⊗[ℂ] B →⋆ₙₐ[ℂ] C)
     (hf : ∀ x, ‖f x‖ ≤ N x) (x : A ⊗[ℂ] B) : extend f hf (of N x) = f x := by
@@ -463,19 +484,19 @@ theorem extend_of {C : Type*} [NonUnitalCStarAlgebra C] (f : A ⊗[ℂ] B →⋆
   -- `extend f hf` is by definition the extension from the completion of `CStarTensorAlgebra N`.
   exact (NonUnitalStarAlgHom.fromCompletion_apply_coe _ _ (equiv N x)).trans (by simp)
 
-/-- If `f` preserves `N`, its extension to `CStarTensorProduct N` is isometric. -/
+/-- If {lean}`f` preserves {lean}`N`, its extension to {lean}`CStarTensorProduct N` is isometric. -/
 theorem norm_extend {C : Type*} [NonUnitalCStarAlgebra C] (f : A ⊗[ℂ] B →⋆ₙₐ[ℂ] C)
     (hf : ∀ x, ‖f x‖ = N x) (u : CStarTensorProduct N) :
     ‖extend f (fun x ↦ (hf x).le) u‖ = ‖u‖ :=
   induction_on u (isClosed_eq (continuous_norm.comp (map_continuous _)) continuous_norm)
     fun x ↦ by rw [extend_of, norm_of, hf]
 
-/-- If `f` preserves `N`, its extension to `CStarTensorProduct N` is injective. -/
+/-- If {lean}`f` preserves {lean}`N`, its extension to {lean}`CStarTensorProduct N` is injective. -/
 theorem extend_injective {C : Type*} [NonUnitalCStarAlgebra C] (f : A ⊗[ℂ] B →⋆ₙₐ[ℂ] C)
     (hf : ∀ x, ‖f x‖ = N x) : Function.Injective (extend f fun x ↦ (hf x).le) :=
   (AddMonoidHomClass.isometry_of_norm _ (norm_extend f hf)).injective
 
-/-- If `f` has dense range, its extension to `CStarTensorProduct N` is surjective. -/
+/-- If {lean}`f` has dense range, its extension to {lean}`CStarTensorProduct N` is surjective. -/
 theorem extend_surjective {C : Type*} [NonUnitalCStarAlgebra C] (f : A ⊗[ℂ] B →⋆ₙₐ[ℂ] C)
     (hf : ∀ x, ‖f x‖ ≤ N x) (hd : DenseRange f) : Function.Surjective (extend f hf) :=
   NonUnitalStarAlgHom.surjective_of_denseRange <| hd.mono <| by
@@ -486,15 +507,16 @@ section Comm
 
 variable {N' : CStarTensorNorm B A}
 
-/-- The flip `a ⊗ b ↦ b ⊗ a` as a star homomorphism `CStarTensorProduct N → CStarTensorProduct N'`,
-for C*-norms `N` on `A ⊗[ℂ] B` and `N'` on `B ⊗[ℂ] A` that agree under the flip: the extension of
-the flip of `A ⊗[ℂ] B`, which is isometric for these norms. -/
+/-- The flip $`a \otimes b \mapsto b \otimes a` as a star homomorphism
+{lean}`CStarTensorProduct N → CStarTensorProduct N'`, for C\*-norms {lean}`N` on
+{lean}`A ⊗[ℂ] B` and {lean}`N'` on {lean}`B ⊗[ℂ] A` that agree under the flip: the extension of
+the flip of {lean}`A ⊗[ℂ] B`, which is isometric for these norms. -/
 def commHom (h : ∀ x, N' (TensorProduct.comm ℂ A B x) = N x) :
     CStarTensorProduct N →⋆ₙₐ[ℂ] CStarTensorProduct N' :=
   extend ((of N').comp (Algebra.TensorProduct.commNonUnitalStarAlgHom ℂ A B)) fun x ↦ by
     simp [Algebra.TensorProduct.coe_commNonUnitalStarAlgHom, h]
 
-/-- On `A ⊗[ℂ] B`, the flip is the algebraic flip. -/
+/-- On $`A \otimes_{\mathbb{C}} B`, the flip is the algebraic flip. -/
 @[simp]
 theorem commHom_of (h : ∀ x, N' (TensorProduct.comm ℂ A B x) = N x) (x : A ⊗[ℂ] B) :
     commHom h (of N x) = of N' (TensorProduct.comm ℂ A B x) :=
@@ -520,15 +542,16 @@ theorem norm_commHom (h : ∀ x, N' (TensorProduct.comm ℂ A B x) = N x) (x : C
     ‖commHom h x‖ = ‖x‖ :=
   norm_extend _ (fun x ↦ by simp [Algebra.TensorProduct.coe_commNonUnitalStarAlgHom, h]) x
 
-/-- **The flip of a C*-tensor product**: for C*-norms `N` on `A ⊗[ℂ] B` and `N'` on `B ⊗[ℂ] A`
-that agree under the flip, the star isomorphism `CStarTensorProduct N ≃ CStarTensorProduct N'`
-sending `a ⊗ b` to `b ⊗ a` (`TauCeti.CStarTensorProduct.comm_of_tmul`). -/
+/-- *The flip of a C*-tensor product*: for C*-norms {lean}`N` on $`A \otimes_{\mathbb{C}} B` and
+{lean}`N'` on $`B \otimes_{\mathbb{C}} A` that agree under the flip, the star isomorphism
+{lean}`CStarTensorProduct N ≃ CStarTensorProduct N'` sending $`a \otimes b` to $`b \otimes a`
+({forward}`TauCeti.CStarTensorProduct.comm_of_tmul`). -/
 def comm (h : ∀ x, N' (TensorProduct.comm ℂ A B x) = N x) :
     CStarTensorProduct N ≃⋆ₐ[ℂ] CStarTensorProduct N' :=
   .ofNonUnitalStarAlgHom (commHom h) (commHom (CStarTensorNorm.apply_comm_of_apply_comm h))
     (commHom_comp_commHom _ _) (commHom_comp_commHom _ _)
 
-/-- The flip is the star homomorphism `TauCeti.CStarTensorProduct.commHom`. -/
+/-- The flip is the star homomorphism {name}`TauCeti.CStarTensorProduct.commHom`. -/
 @[simp]
 theorem comm_apply (h : ∀ x, N' (TensorProduct.comm ℂ A B x) = N x) (x : CStarTensorProduct N) :
     comm h x = commHom h x :=
@@ -540,7 +563,7 @@ theorem comm_symm (h : ∀ x, N' (TensorProduct.comm ℂ A B x) = N x) :
     (comm h).symm = comm (CStarTensorNorm.apply_comm_of_apply_comm h) :=
   StarAlgEquiv.symm_ofNonUnitalStarAlgHom _ _ _ _
 
-/-- The flip sends `a ⊗ b` to `b ⊗ a`. -/
+/-- The flip sends $`a \otimes b` to $`b \otimes a`. -/
 theorem comm_of_tmul (h : ∀ x, N' (TensorProduct.comm ℂ A B x) = N x) (a : A) (b : B) :
     comm h (of N (a ⊗ₜ b)) = of N' (b ⊗ₜ a) := by
   simp
@@ -552,19 +575,20 @@ section ExtendLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
 variable (N) in
-/-- The extension of a linear map `f : A ⊗[ℂ] B → E` into a Banach space to a continuous linear
-map `CStarTensorProduct N → E`. If `‖f x‖ ≤ c * N x` for all `x`, it extends `f`
-(`TauCeti.CStarTensorProduct.extendLinear_of`) and has norm at most `c`
-(`TauCeti.CStarTensorProduct.norm_extendLinear_le`). -/
+/-- The extension of a linear map $`f : A \otimes_{\mathbb{C}} B \to E` into a Banach space to a
+continuous linear map {lean}`CStarTensorProduct N → E`. If $`\|f(x)\| \le c \cdot N(x)` for all
+$`x`, it extends {lean}`f` ({forward}`TauCeti.CStarTensorProduct.extendLinear_of`) and has norm at
+most $`c` ({forward}`TauCeti.CStarTensorProduct.norm_extendLinear_le`). -/
 def extendLinear (f : A ⊗[ℂ] B →ₗ[ℂ] E) : CStarTensorProduct N →L[ℂ] E :=
   f.extendOfNorm (of N : A ⊗[ℂ] B →ₗ[ℂ] CStarTensorProduct N)
 
-/-- On `A ⊗[ℂ] B`, the extension of a bounded linear map `f` is `f`. -/
+/-- On $`A \otimes_{\mathbb{C}} B`, the extension of a bounded linear map {lean}`f` is {lean}`f`. -/
 theorem extendLinear_of {f : A ⊗[ℂ] B →ₗ[ℂ] E} {c : ℝ} (hf : ∀ x, ‖f x‖ ≤ c * N x)
     (x : A ⊗[ℂ] B) : extendLinear N f (of N x) = f x :=
   LinearMap.extendOfNorm_eq denseRange_of ⟨c, fun x ↦ by simpa using hf x⟩ x
 
-/-- If `‖f x‖ ≤ c * N x` for all `x`, the extension of `f` has norm at most `c`. -/
+/-- If $`\|f(x)\| \le c \cdot N(x)` for all $`x`, the extension of {lean}`f` has norm at most
+{lean}`c`. -/
 theorem norm_extendLinear_le {f : A ⊗[ℂ] B →ₗ[ℂ] E} {c : ℝ} (hc : 0 ≤ c)
     (hf : ∀ x, ‖f x‖ ≤ c * N x) : ‖extendLinear N f‖ ≤ c :=
   LinearMap.opNorm_extendOfNorm_le denseRange_of hc fun x ↦ by simpa using hf x

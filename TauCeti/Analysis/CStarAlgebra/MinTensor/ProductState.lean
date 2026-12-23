@@ -11,24 +11,26 @@ public import TauCeti.Analysis.CStarAlgebra.State.Space
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Product states on the minimal tensor product
 
-The Gram matrix `[φ (aᵢ⋆ aⱼ)]` of a positive functional is positive semidefinite
-(`TauCeti.posSemidef_map_star_mul`). For `z = Σ aᵢ ⊗ bᵢ` in the algebraic tensor
-product, `(φ ⊗ ψ)(z⋆ z) = Σᵢⱼ φ (aᵢ⋆ aⱼ) ψ (bᵢ⋆ bⱼ)` is the sum of the entries of the Hadamard
-product of two such Gram matrices, which is positive semidefinite by the Schur product theorem,
-so it is nonnegative. By density and continuity the tensor product `φ ⊗ ψ` of completely positive
-functionals is positive on `A ⊗min B` (`TauCeti.MinTensorProduct.tensorFunctionalCP_nonneg`,
-bundled as `TauCeti.MinTensorProduct.tensorPositiveFunctional`). With
-`TauCeti.MinTensorProduct.norm_tensorFunctionalCP` this shows that the tensor product of two
-states is a state
-(`TauCeti.MinTensorProduct.tensorFunctionalCP_mem_stateSpace`).
+The Gram matrix $`[\varphi(a_i^\star a_j)]` of a positive functional is positive semidefinite
+({name}`TauCeti.posSemidef_map_star_mul`). For $`z = \sum a_i \otimes b_i` in the algebraic
+tensor product, $`(\varphi \otimes \psi)(z^\star z) = \sum_{i,j} \varphi(a_i^\star a_j)\,
+\psi(b_i^\star b_j)` is the sum of the entries of the Hadamard product of two such Gram matrices,
+which is positive semidefinite by the Schur product theorem, so it is nonnegative. By density and
+continuity the tensor product $`\varphi \otimes \psi` of completely positive functionals is
+positive on $`A \otimes_{\min} B` ({forward}`TauCeti.MinTensorProduct.tensorFunctionalCP_nonneg`,
+bundled as {forward}`TauCeti.MinTensorProduct.tensorPositiveFunctional`). With
+{name}`TauCeti.MinTensorProduct.norm_tensorFunctionalCP` this shows that the tensor product of two
+states is a state ({forward}`TauCeti.MinTensorProduct.tensorFunctionalCP_mem_stateSpace`).
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, II.9.7.
-* M. Takesaki, *Theory of Operator Algebras I*, Chapter IV, §4.
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_, II.9.7.
+* M. Takesaki, _Theory of Operator Algebras I_, Chapter IV, §4.
 -/
 
 public section
@@ -44,8 +46,8 @@ open CStarTensorProduct
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B] [PartialOrder A]
   [StarOrderedRing A] [PartialOrder B] [StarOrderedRing B]
 
-/-- `(φ ⊗ ψ)(z⋆ z) ≥ 0` for `z` in the algebraic tensor product `A ⊗[ℂ] B`, viewed in
-`A ⊗min B`. -/
+/-- $`(\varphi \otimes \psi)(z^\star z) \ge 0` for {lean}`z` in the algebraic tensor product
+$`A \otimes_{\mathbb{C}} B`, viewed in $`A \otimes\min B`. -/
 private theorem tensorFunctionalCP_of_star_mul_self_nonneg (φ : A →CP ℂ) (ψ : B →CP ℂ)
     (z : A ⊗[ℂ] B) :
     0 ≤ tensorFunctionalCP φ ψ (of (minCStarTensorNorm A B) (star z * z)) := by
@@ -62,7 +64,7 @@ private theorem tensorFunctionalCP_of_star_mul_self_nonneg (φ : A →CP ℂ) (�
     mul_one]
   exact Finset.sum_comm
 
-/-- **The tensor product of completely positive functionals is positive** on `A ⊗min B`. -/
+/-- *The tensor product of completely positive functionals is positive* on $`A \otimes\min B`. -/
 theorem tensorFunctionalCP_nonneg [PartialOrder (MinTensorProduct A B)]
     [StarOrderedRing (MinTensorProduct A B)] (φ : A →CP ℂ) (ψ : B →CP ℂ)
     {x : MinTensorProduct A B} (hx : 0 ≤ x) : 0 ≤ tensorFunctionalCP φ ψ x := by
@@ -77,8 +79,8 @@ theorem tensorFunctionalCP_nonneg [PartialOrder (MinTensorProduct A B)]
 
 variable [PartialOrder (MinTensorProduct A B)] [StarOrderedRing (MinTensorProduct A B)]
 
-/-- The tensor product `φ ⊗ ψ` of completely positive functionals, as a positive continuous
-functional on `A ⊗min B`. -/
+/-- The tensor product $`\varphi \otimes \psi` of completely positive functionals, as a positive
+continuous functional on $`A \otimes\min B`. -/
 def tensorPositiveFunctional (φ : A →CP ℂ) (ψ : B →CP ℂ) : MinTensorProduct A B →P[ℂ] ℂ :=
   .mk₀ (tensorFunctionalCP φ ψ) fun _ ↦ tensorFunctionalCP_nonneg φ ψ
 
@@ -92,7 +94,7 @@ theorem toContinuousLinearMap_tensorPositiveFunctional (φ : A →CP ℂ) (ψ : 
     (tensorPositiveFunctional φ ψ).toContinuousLinearMap = tensorFunctionalCP φ ψ :=
   PositiveContinuousLinearMap.toContinuousLinearMap_mk₀ _ _
 
-/-- **Product states**: the tensor product of two states is a state of `A ⊗min B`. -/
+/-- *Product states*: the tensor product of two states is a state of $`A \otimes\min B`. -/
 theorem tensorFunctionalCP_mem_stateSpace (φ : A →CP ℂ) (ψ : B →CP ℂ)
     (hφ : ‖φ.toContinuousLinearMap‖ = 1) (hψ : ‖ψ.toContinuousLinearMap‖ = 1) :
     StrongDual.toWeakDual (tensorFunctionalCP φ ψ) ∈ stateSpace (MinTensorProduct A B) :=

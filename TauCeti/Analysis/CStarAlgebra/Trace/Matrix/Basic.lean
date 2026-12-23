@@ -11,51 +11,63 @@ public import TauCeti.Analysis.CStarAlgebra.Matrix.Compression
 public import TauCeti.Analysis.CStarAlgebra.Trace.Domain
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix amplification of traces
 
-For a trace `τ : B → ℝ≥0∞` on a C⋆-algebra `B` (`TauCeti.IsTrace`) and a finite type `n`, the
-**matrix amplification** `τ_n(x) = Σᵢ τ(xᵢᵢ)` on `M_n(B) = CStarMatrix n n B`
-(`TauCeti.matrixTrace`) is again a trace (`TauCeti.IsTrace.isTrace_matrixTrace`, Thomsen [WTK],
-Lemma 3.1). The diagonal entries of a positive matrix are positive, which gives
-additivity and homogeneity on `M_n(B)₊`; for the trace identity, the diagonal entries of `x⋆x` and
-`xx⋆` are `Σₖ xₖᵢ⋆xₖᵢ` and `Σₖ xᵢₖxᵢₖ⋆`, and summing over `i` both give
-`Σᵢ,ₖ τ(xₖᵢ⋆xₖᵢ)` by the trace identity of `τ`.
+For a trace $`\tau : B \to \mathbb{R}\ge0\infty` on a C⋆-algebra $`B` ({name}`TauCeti.IsTrace`) and
+a finite type $`n`, the *matrix amplification* $`\tau_n(x) = \Sigma_i \tau(x_{ii})` on $`M_n(B)` =
+{name}`CStarMatrix` with both index types $`n` and entries in $`B` ({forward}`TauCeti.matrixTrace`)
+is again a trace ({forward}`TauCeti.IsTrace.isTrace_matrixTrace`, Thomsen \[WTK\], Lemma 3.1). The
+diagonal entries of a positive matrix are positive, which gives additivity and homogeneity on
+$`M_n(B)_+`; for the trace identity, the diagonal entries of $`x^{\star}x` and $`xx^{\star}` are
+$`\Sigma_k x_{ki}^{\star}x_{ki}` and $`\Sigma_k x_{ik}x_{ik}^{\star}`, and summing over $`i` both
+give $`\Sigma_{i,k} \tau(x_{ki}^{\star}x_{ki})` by the trace identity of $`\tau`.
 
-The same computation identifies the square-integrable elements: `𝔫_{τ_n} = M_n(𝔫_τ)`
-(`TauCeti.IsTrace.mem_sqIntegrable_matrixTrace_iff`, Thomsen [WTK], Lemma 3.1 (e)). The
-amplification is faithful when `τ` is (`TauCeti.IsFaithful.matrixTrace`): a positive matrix `R⋆R`
-whose diagonal entries `Σₖ Rₖᵢ⋆Rₖᵢ` vanish has `R = 0`. It is lower semicontinuous when `τ` is
-(`LowerSemicontinuousOn.matrixTrace`), and densely defined when `τ` is
-(`TauCeti.IsTrace.isDenselyDefined_matrixTrace`): write a positive matrix as `R⋆R` and approximate
-`R` entrywise by matrices over `𝔫_τ`, which lie in `𝔫_{τ_n}`; their products `S⋆S` lie in
-`𝔪_{τ_n}⁺` and converge to `R⋆R`. It is additive over the diagonal blocks of a block
-matrix (`TauCeti.matrixTrace_fromBlocks`).
+The same computation identifies the square-integrable elements:
+$`\mathfrak{n}_{\tau_n} = M_n(\mathfrak{n}_{\tau})`
+({forward}`TauCeti.IsTrace.mem_sqIntegrable_matrixTrace_iff`, Thomsen \[WTK\], Lemma 3.1 (e)). The
+amplification is faithful when $`\tau` is ({forward}`TauCeti.IsFaithful.matrixTrace`): a positive
+matrix $`R^{\star}R` whose diagonal entries $`\Sigma_k R_{ki}^{\star}R_{ki}` vanish has $`R = 0`. It
+is lower semicontinuous when $`\tau` is ({forward}`LowerSemicontinuousOn.matrixTrace`), and densely
+defined when $`\tau` is ({forward}`TauCeti.IsTrace.isDenselyDefined_matrixTrace`): write a positive
+matrix as $`R^{\star}R` and approximate $`R` entrywise by matrices over $`\mathfrak{n}_{\tau}`,
+which lie in $`\mathfrak{n}_{\tau_n}`; their products $`S^{\star}S` lie in
+$`\mathfrak{m}_{\tau_n}^+` and converge to $`R^{\star}R`. It is additive over the diagonal blocks of
+a block matrix ({forward}`TauCeti.matrixTrace_fromBlocks`).
 
-For a unitary `u ∈ M_n(ℂ)`, conjugation `x ↦ u x u⋆` of `M_n(B)` is the compression
-`CStarMatrix.compress u u` (for nonunital `B` the scalar matrices are not elements of `M_n(B)`),
-and `τ_n(u x u⋆) = τ_n(x)` for `x ∈ M_n(B)₊` (`TauCeti.IsTrace.matrixTrace_compress_self`):
-writing `x = R⋆R` and `z = R u⋆`, we have `z⋆z = u x u⋆` and `zz⋆ = RR⋆`, so the trace identity
-of `τ_n` gives `τ_n(u x u⋆) = τ_n(RR⋆) = τ_n(R⋆R)`.
+For a unitary $`u \in M_n(\mathbb{C})`, conjugation $`x \mapsto u x u^{\star}` of $`M_n(B)` is the
+compression {name}`CStarMatrix.compress` applied to $`u` and $`u` (for nonunital $`B` the scalar
+matrices are not elements of $`M_n(B)`), and $`\tau_n(u x u^{\star}) = \tau_n(x)` for
+$`x \in M_n(B)_+` ({forward}`TauCeti.IsTrace.matrixTrace_compress_self`): writing $`x = R^{\star}R`
+and $`z = R u^{\star}`, we have $`z^{\star}z = u x u^{\star}` and $`zz^{\star} = RR^{\star}`, so the
+trace identity of $`\tau_n` gives
+$`\tau_n(u x u^{\star}) = \tau_n(RR^{\star}) = \tau_n(R^{\star}R)`.
 
 ## Main definitions
 
-* `TauCeti.matrixTrace`: the amplification `τ_n(x) = Σᵢ τ(xᵢᵢ)`.
+* {forward}`TauCeti.matrixTrace`: the amplification $`\tau_n(x) = \Sigma_i \tau(x_{ii})`.
 
 ## Main results
 
-* `TauCeti.IsTrace.isTrace_matrixTrace`: `τ_n` is a trace.
-* `TauCeti.IsTrace.mem_sqIntegrable_matrixTrace_iff`: `𝔫_{τ_n} = M_n(𝔫_τ)`.
-* `TauCeti.IsTrace.matrixTrace_compress_self`: `τ_n(u x u⋆) = τ_n(x)` for unitary scalar `u`.
-* `TauCeti.IsFaithful.matrixTrace`: `τ_n` is faithful when `τ` is.
-* `LowerSemicontinuousOn.matrixTrace`: `τ_n` is lower semicontinuous when `τ` is.
-* `TauCeti.IsTrace.isDenselyDefined_matrixTrace`: `τ_n` is densely defined when `τ` is.
-* `TauCeti.matrixTrace_fromBlocks`: `τ_{n ⊕ m}([[x, b], [c, y]]) = τ_n(x) + τ_m(y)`.
+* {forward}`TauCeti.IsTrace.isTrace_matrixTrace`: $`\tau_n` is a trace.
+* {forward}`TauCeti.IsTrace.mem_sqIntegrable_matrixTrace_iff`:
+  $`\mathfrak{n}_{\tau_n} = M_n(\mathfrak{n}_{\tau})`.
+* {forward}`TauCeti.IsTrace.matrixTrace_compress_self`: $`\tau_n(u x u^{\star}) = \tau_n(x)` for
+  unitary scalar $`u`.
+* {forward}`TauCeti.IsFaithful.matrixTrace`: $`\tau_n` is faithful when $`\tau` is.
+* {forward}`LowerSemicontinuousOn.matrixTrace`: $`\tau_n` is lower semicontinuous when $`\tau` is.
+* {forward}`TauCeti.IsTrace.isDenselyDefined_matrixTrace`: $`\tau_n` is densely defined when $`\tau`
+  is.
+* {forward}`TauCeti.matrixTrace_fromBlocks`:
+  $`\tau_{n \oplus m}([[x, b], [c, y]]) = \tau_n(x) + \tau_m(y)`.
 
 ## References
 
-* Klaus Thomsen, *On weights, traces and K-theory*, arXiv:2211.03172, version of 15 March 2024:
+* Klaus Thomsen, _On weights, traces and K-theory_, arXiv:2211.03172, version of 15 March 2024:
   Lemma 3.1.
 -/
 
@@ -69,8 +81,9 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
   {τ : B → ℝ≥0∞} {n m : Type*} [Fintype n] [Fintype m]
 
 variable (τ n) in
-/-- The **matrix amplification** `τ_n(x) = Σᵢ τ(xᵢᵢ)` of a map `τ : B → ℝ≥0∞` to
-`M_n(B) = CStarMatrix n n B`. -/
+/-- The *matrix amplification* $`\tau_n(x) = \Sigma_i \tau(x_{ii})` of a map
+$`\tau : B \to \mathbb{R}\ge0\infty` to $`M_n(B)` = {name}`CStarMatrix` with both index types $`n`
+and entries in $`B`. -/
 noncomputable def matrixTrace (x : CStarMatrix n n B) : ℝ≥0∞ :=
   ∑ i, τ (x i i)
 
@@ -81,21 +94,21 @@ theorem matrixTrace_apply (x : CStarMatrix n n B) : matrixTrace τ n x = ∑ i, 
 
 namespace IsTrace
 
-/-- `τ_n(x⋆x) = Σᵢ,ₖ τ(xₖᵢ⋆xₖᵢ)`. -/
+/-- $`\tau_n(x^{\star}x) = \Sigma_{i,k} \tau(x_{ki}^{\star}x_{ki})`. -/
 theorem matrixTrace_star_mul_self (hτ : IsTrace τ) (x : CStarMatrix n n B) :
     matrixTrace τ n (star x * x) = ∑ i, ∑ k, τ (star (x k i) * x k i) := by
   simp only [matrixTrace_apply, CStarMatrix.mul_apply, CStarMatrix.star_apply]
   exact Finset.sum_congr rfl fun i _ ↦
     hτ.map_sum_of_nonneg _ fun k _ ↦ star_mul_self_nonneg _
 
-/-- `τ_n(xx⋆) = Σᵢ,ₖ τ(xᵢₖxᵢₖ⋆)`. -/
+/-- $`\tau_n(xx^{\star}) = \Sigma_{i,k} \tau(x_{ik}x_{ik}^{\star})`. -/
 theorem matrixTrace_mul_star_self (hτ : IsTrace τ) (x : CStarMatrix n n B) :
     matrixTrace τ n (x * star x) = ∑ i, ∑ k, τ (x i k * star (x i k)) := by
   simp only [matrixTrace_apply, CStarMatrix.mul_apply, CStarMatrix.star_apply]
   exact Finset.sum_congr rfl fun i _ ↦
     hτ.map_sum_of_nonneg _ fun k _ ↦ mul_star_self_nonneg _
 
-/-- **The matrix amplification of a trace is a trace** (Thomsen [WTK], Lemma 3.1). -/
+/-- *The matrix amplification of a trace is a trace* (Thomsen \[WTK\], Lemma 3.1). -/
 theorem isTrace_matrixTrace (hτ : IsTrace τ) : IsTrace (matrixTrace τ n) where
   map_add_of_nonneg x y hx hy := by
     simp only [matrixTrace_apply, CStarMatrix.add_apply, ← Finset.sum_add_distrib]
@@ -110,16 +123,17 @@ theorem isTrace_matrixTrace (hτ : IsTrace τ) : IsTrace (matrixTrace τ n) wher
     exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun k _ ↦
       hτ.map_star_mul_self _
 
-/-- **`𝔫_{τ_n} = M_n(𝔫_τ)`**: a matrix is square-integrable for the amplification exactly when
-all its entries are square-integrable for `τ` (Thomsen [WTK], Lemma 3.1 (e)). -/
+/-- *$`\mathfrak{n}_{\tau_n} = M_n(\mathfrak{n}_{\tau})`*: a matrix is square-integrable for the
+amplification exactly when all its entries are square-integrable for {lean}`τ` (Thomsen \[WTK\],
+Lemma 3.1 (e)). -/
 theorem mem_sqIntegrable_matrixTrace_iff (hτ : IsTrace τ) {x : CStarMatrix n n B} :
     x ∈ sqIntegrable (matrixTrace τ n) ↔ ∀ i j, x i j ∈ sqIntegrable τ := by
   simp only [mem_sqIntegrable, hτ.matrixTrace_star_mul_self, ENNReal.sum_lt_top,
     Finset.mem_univ, forall_const]
   exact forall_comm
 
-/-- **Invariance under scalar unitaries**: for a trace `τ`, a unitary `u ∈ M_n(ℂ)` and
-`x ∈ M_n(B)₊`, `τ_n(u x u⋆) = τ_n(x)`. -/
+/-- *Invariance under scalar unitaries*: for a trace {lean}`τ`, a unitary $`u \in M_n(\mathbb{C})`
+and $`x \in M_n(B)_+`, $`\tau_n(u x u^{\star}) = \tau_n(x)`. -/
 theorem matrixTrace_compress_self [DecidableEq n] (hτ : IsTrace τ) {u : CStarMatrix n n ℂ}
     (hu : u ∈ unitary (CStarMatrix n n ℂ)) {x : CStarMatrix n n B} (hx : 0 ≤ x) :
     matrixTrace τ n (CStarMatrix.compress u u x) = matrixTrace τ n x := by
@@ -128,7 +142,7 @@ theorem matrixTrace_compress_self [DecidableEq n] (hτ : IsTrace τ) {u : CStarM
     CStarMatrix.compress_one_mul_star_self (Unitary.star_mul_self_of_mem hu),
     hτ.isTrace_matrixTrace.map_star_mul_self]
 
-/-- **The matrix amplification of a densely defined trace is densely defined.** -/
+/-- *The matrix amplification of a densely defined trace is densely defined.* -/
 theorem isDenselyDefined_matrixTrace (hτ : IsTrace τ) (hd : IsDenselyDefined τ) :
     IsDenselyDefined (matrixTrace τ n) := by
   refine isDenselyDefined_iff.2 fun x hx ↦ ?_
@@ -150,8 +164,8 @@ theorem isDenselyDefined_matrixTrace (hτ : IsTrace τ) (hd : IsDenselyDefined �
 
 end IsTrace
 
-/-- The amplification of a map that is lower semicontinuous on `B₊` is lower semicontinuous on
-`M_n(B)₊`. -/
+/-- The amplification of a map that is lower semicontinuous on $`B_+` is lower semicontinuous on
+$`M_n(B)_+`. -/
 theorem _root_.LowerSemicontinuousOn.matrixTrace (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x}) :
     LowerSemicontinuousOn (matrixTrace τ n) {x | 0 ≤ x} := by
   -- Mathlib's `CStarMatrix.ofMatrixL` is built from `continuous_id` in both directions, so
@@ -161,7 +175,7 @@ theorem _root_.LowerSemicontinuousOn.matrixTrace (hlsc : LowerSemicontinuousOn �
   exact lowerSemicontinuousOn_sum fun i _ ↦ hlsc.comp (hentry i).continuousOn
     fun _ hx ↦ CStarMatrix.diag_nonneg_of_nonneg hx i
 
-/-- **The amplification of a faithful trace is faithful.** -/
+/-- *The amplification of a faithful trace is faithful.* -/
 theorem IsFaithful.matrixTrace (hτ : IsFaithful τ) : IsFaithful (matrixTrace τ n) := by
   refine isFaithful_iff.2 fun x hx h0 ↦ ?_
   obtain ⟨R, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hx
@@ -180,8 +194,8 @@ theorem IsFaithful.matrixTrace (hτ : IsFaithful τ) : IsFaithful (matrixTrace �
   rw [hR, mul_zero]
 
 omit [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B] in
-/-- **Block additivity**: `τ_{n ⊕ m}([[x, b], [c, y]]) = τ_n(x) + τ_m(y)`; in particular
-`τ_{n ⊕ m}(diag(x, y)) = τ_n(x) + τ_m(y)`. -/
+/-- *Block additivity*: $`\tau_{n \oplus m}([[x, b], [c, y]]) = \tau_n(x) + \tau_m(y)`; in
+particular $`\tau_{n \oplus m}(\operatorname{diag}(x, y)) = \tau_n(x) + \tau_m(y)`. -/
 theorem matrixTrace_fromBlocks (x : CStarMatrix n n B) (b : CStarMatrix n m B)
     (c : CStarMatrix m n B) (y : CStarMatrix m m B) :
     matrixTrace τ (n ⊕ m)

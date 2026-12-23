@@ -7,46 +7,78 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Module.InteriorTensor.Basic
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps induced on interior tensor products by adjointable maps of either factor
 
-Let `E` and `E'` be right Hilbert `B`-modules and `(F, φ)` a Hilbert `A`-module with a left action
-`φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F`. An adjointable map `T : E → E'` induces an adjointable map
-`T ⊗ 1 : E ⊗_B F → E' ⊗_B F`, `x ⊗ y ↦ T x ⊗ y`, with adjoint `T* ⊗ 1` and `‖T ⊗ 1‖ ≤ ‖T‖`
+Let $`E` and $`E'` be right Hilbert $`B`-modules and $`(F, \varphi)` a Hilbert $`A`-module with a
+left action $`\varphi`, a non-unital $`\star`-homomorphism of $`\mathbb{C}`-algebras from $`B` to
+the adjointable maps of the Hilbert $`A`-module $`F`. An adjointable map $`T : E \to E'` induces an
+adjointable map $`T \otimes 1 : E \otimes_B F \to E' \otimes_B F`,
+$`x \otimes y \mapsto T x \otimes y`, with adjoint $`T^* \otimes 1` and $`\|T \otimes 1\| \le \|T\|`
 (Raeburn–Williams, Chapter 2). The bound comes from the inequality
-`⟨(T ⊗ 1) t, (T ⊗ 1) t⟩ ≤ ‖T‖² ⟨t, t⟩` on the algebraic tensor product, proved by writing
-`‖T‖² - T* T = R* R` in the C⋆-algebra of adjointable maps of `E`. For `E = E'` this gives a
-unital `⋆`-homomorphism `L_B(E) → L_A(E ⊗_B F)`, which makes `E ⊗_B F` an `A'`–`A`
-correspondence whenever `E` is an `A'`–`B` correspondence.
+$`\langle (T \otimes 1) t, (T \otimes 1) t\rangle \le \|T\|^2 \langle t, t\rangle` on the algebraic
+tensor product, proved by writing $`\|T\|^2 - T^* T = R^* R` in the C⋆-algebra of adjointable maps
+of $`E`. For $`E = E'` this gives a unital $`\star`-homomorphism $`L_B(E) \to L_A(E \otimes_B F)`,
+which makes $`E \otimes_B F` an $`A'`–$`A` correspondence whenever $`E` is an $`A'`–$`B`
+correspondence.
 
-In the second factor, an adjointable map `S : F → F'` of Hilbert `A`-modules that intertwines the
-left actions, `S φ(b) = φ'(b) S`, induces `1 ⊗ S : E ⊗_B F → E ⊗_B F'` with adjoint `1 ⊗ S*` and
-`‖1 ⊗ S‖ ≤ ‖S‖`. Here `‖S‖² - S* S` commutes with `φ(B)`, and so does its square root `R`, which
-makes `⟨t, (1 ⊗ R²) t⟩ = ⟨(1 ⊗ R) t, (1 ⊗ R) t⟩` positive.
+In the second factor, an adjointable map $`S : F \to F'` of Hilbert $`A`-modules that intertwines
+the left actions, $`S \varphi(b) = \varphi'(b) S`, induces
+$`1 \otimes S : E \otimes_B F \to E \otimes_B F'` with adjoint $`1 \otimes S^*` and
+$`\|1 \otimes S\| \le \|S\|`. Here $`\|S\|^2 - S^* S` commutes with $`\varphi(B)`, and so does its
+square root $`R`, which makes
+$`\langle t, (1 \otimes R^2) t\rangle = \langle(1 \otimes R) t, (1 \otimes R) t\rangle` positive.
 
 ## Main declarations
 
-* `TauCeti.InteriorTensor.rTensor`, `innerForm_rTensor_left`, `innerForm_rTensor_rTensor_le`:
-  `T ⊗ 1` on the algebraic tensor product, its adjoint identity and the `‖T‖²` bound.
-* `TauCeti.InteriorTensorProduct.mapOfAdjointPair`, `adjoint_mapOfAdjointPair`,
-  `norm_mapOfAdjointPair_le`: a bounded adjoint pair of linear maps of algebraic tensor products
-  extended to an adjointable map of interior tensor products.
-* `TauCeti.InteriorTensorProduct.rTensor φ T : AdjointableMap A (E ⊗_B F) (E' ⊗_B F)`, with
-  `rTensor_ofTensor`, `rTensor_tmul`, `adjoint_rTensor`, `norm_rTensor_le`, `rTensor_comp`,
-  `rTensor_one`, `rTensor_zero`, `rTensor_add`, `rTensor_sub`, `rTensor_smul`.
-* `TauCeti.InteriorTensor.lTensor`, `innerForm_lTensor_left`, `innerForm_lTensor_lTensor_le`:
-  `1 ⊗ S` on the algebraic tensor product for an intertwiner `S`, its adjoint identity and the
-  `‖S‖²` bound.
-* `TauCeti.InteriorTensorProduct.lTensor E hS : AdjointableMap A (E ⊗_B F) (E ⊗_B F')`, with
-  `lTensor_ofTensor`, `lTensor_tmul`, `adjoint_lTensor`, `norm_lTensor_le`, `lTensor_comp`,
-  `lTensor_one`, `lTensor_zero`, `lTensor_add`, `lTensor_sub`, `lTensor_smul`.
-* `TauCeti.InteriorTensorProduct.rTensorStarAlgHom`: the unital `⋆`-homomorphism
-  `L_B(E) →⋆ₐ[ℂ] L_A(E ⊗_B F)`, `T ↦ T ⊗ 1`.
+* {forward}`TauCeti.InteriorTensor.rTensor`,
+  {forward (full := TauCeti.InteriorTensor.innerForm_rTensor_left)}`innerForm_rTensor_left`,
+  {forward (full := TauCeti.InteriorTensor.innerForm_rTensor_rTensor_le)}`innerForm_rTensor_rTensor_le`:
+  $`T \otimes 1` on the algebraic tensor product, its adjoint identity and the $`\|T\|^2` bound.
+* {forward}`TauCeti.InteriorTensorProduct.mapOfAdjointPair`,
+  {forward (full := TauCeti.InteriorTensorProduct.adjoint_mapOfAdjointPair)}`adjoint_mapOfAdjointPair`,
+  {forward (full := TauCeti.InteriorTensorProduct.norm_mapOfAdjointPair_le)}`norm_mapOfAdjointPair_le`:
+  a bounded adjoint pair of linear maps of algebraic tensor products extended to an adjointable map
+  of interior tensor products.
+* the map {forward}`TauCeti.InteriorTensorProduct.rTensor` applied to $`\varphi` and $`T`, an
+  adjointable map of Hilbert $`A`-modules $`E \otimes_B F \to E' \otimes_B F`, with
+  {forward (full := TauCeti.InteriorTensorProduct.rTensor_ofTensor)}`rTensor_ofTensor`,
+  {forward (full := TauCeti.InteriorTensorProduct.rTensor_tmul)}`rTensor_tmul`,
+  {forward (full := TauCeti.InteriorTensorProduct.adjoint_rTensor)}`adjoint_rTensor`,
+  {forward (full := TauCeti.InteriorTensorProduct.norm_rTensor_le)}`norm_rTensor_le`,
+  {forward (full := TauCeti.InteriorTensorProduct.rTensor_comp)}`rTensor_comp`,
+  {forward (full := TauCeti.InteriorTensorProduct.rTensor_one)}`rTensor_one`,
+  {forward (full := TauCeti.InteriorTensorProduct.rTensor_zero)}`rTensor_zero`,
+  {forward (full := TauCeti.InteriorTensorProduct.rTensor_add)}`rTensor_add`,
+  {forward (full := TauCeti.InteriorTensorProduct.rTensor_sub)}`rTensor_sub`,
+  {forward (full := TauCeti.InteriorTensorProduct.rTensor_smul)}`rTensor_smul`.
+* {forward}`TauCeti.InteriorTensor.lTensor`,
+  {forward (full := TauCeti.InteriorTensor.innerForm_lTensor_left)}`innerForm_lTensor_left`,
+  {forward (full := TauCeti.InteriorTensor.innerForm_lTensor_lTensor_le)}`innerForm_lTensor_lTensor_le`:
+  $`1 \otimes S` on the algebraic tensor product for an intertwiner $`S`, its adjoint identity and
+  the $`\|S\|^2` bound.
+* the map {forward}`TauCeti.InteriorTensorProduct.lTensor` applied to $`E` and the intertwining
+  hypothesis hS, an adjointable map of Hilbert $`A`-modules $`E \otimes_B F \to E \otimes_B F'`,
+  with {forward (full := TauCeti.InteriorTensorProduct.lTensor_ofTensor)}`lTensor_ofTensor`,
+  {forward (full := TauCeti.InteriorTensorProduct.lTensor_tmul)}`lTensor_tmul`,
+  {forward (full := TauCeti.InteriorTensorProduct.adjoint_lTensor)}`adjoint_lTensor`,
+  {forward (full := TauCeti.InteriorTensorProduct.norm_lTensor_le)}`norm_lTensor_le`,
+  {forward (full := TauCeti.InteriorTensorProduct.lTensor_comp)}`lTensor_comp`,
+  {forward (full := TauCeti.InteriorTensorProduct.lTensor_one)}`lTensor_one`,
+  {forward (full := TauCeti.InteriorTensorProduct.lTensor_zero)}`lTensor_zero`,
+  {forward (full := TauCeti.InteriorTensorProduct.lTensor_add)}`lTensor_add`,
+  {forward (full := TauCeti.InteriorTensorProduct.lTensor_sub)}`lTensor_sub`,
+  {forward (full := TauCeti.InteriorTensorProduct.lTensor_smul)}`lTensor_smul`.
+* {forward}`TauCeti.InteriorTensorProduct.rTensorStarAlgHom`: the unital $`\star`-homomorphism
+  of $`\mathbb{C}`-algebras from $`L_B(E)` to $`L_A(E \otimes_B F)`, $`T \mapsto T \otimes 1`.
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -66,7 +98,8 @@ variable {A B E E' E'' F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
 
 variable (F) in
-/-- The map `T ⊗ 1 : E ⊗[ℂ] F → E' ⊗[ℂ] F` induced by an adjointable map `T : E → E'`. -/
+/-- The map $`T \otimes 1 : E \otimes_{\mathbb{C}} F \to E' \otimes_{\mathbb{C}} F` induced by an
+adjointable map $`T : E \to E'`. -/
 noncomputable def rTensor (T : AdjointableMap Bᵐᵒᵖ E E') : E ⊗[ℂ] F →ₗ[ℂ] E' ⊗[ℂ] F :=
   T.toContinuousLinearMap.toLinearMap.rTensor F
 
@@ -92,7 +125,8 @@ theorem rTensor_smul (c : ℂ) (T : AdjointableMap Bᵐᵒᵖ E E') :
 
 variable (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F)
 
-/-- The adjoint identity `⟨(T ⊗ 1) t, t'⟩ = ⟨t, (T* ⊗ 1) t'⟩` on the algebraic tensor product. -/
+/-- The adjoint identity $`\langle(T \otimes 1) t, t'\rangle = \langle t, (T^* \otimes 1) t'\rangle`
+on the algebraic tensor product. -/
 theorem innerForm_rTensor_left (T : AdjointableMap Bᵐᵒᵖ E E') (t : E ⊗[ℂ] F)
     (t' : E' ⊗[ℂ] F) :
     innerForm φ (rTensor F T t) t' = innerForm φ t (rTensor F T.adjoint t') := by
@@ -105,8 +139,9 @@ theorem innerForm_rTensor_left (T : AdjointableMap Bᵐᵒᵖ E E') (t : E ⊗[�
 
 variable [StarOrderedRing A] [StarOrderedRing B] [CompleteSpace E]
 
-/-- **The `‖T‖²` bound.** For an adjointable `T : E → E'`,
-`⟨(T ⊗ 1) t, (T ⊗ 1) t⟩ ≤ ‖T‖² ⟨t, t⟩` on the algebraic tensor product. -/
+/-- *The $`\|T\|^2` bound.* For an adjointable $`T : E \to E'`,
+$`\langle (T \otimes 1) t, (T \otimes 1) t\rangle \le \|T\|^2 \langle t, t\rangle` on the algebraic
+tensor product. -/
 theorem innerForm_rTensor_rTensor_le (T : AdjointableMap Bᵐᵒᵖ E E') (t : E ⊗[ℂ] F) :
     innerForm φ (rTensor F T t) (rTensor F T t) ≤ (‖T‖ ^ 2 : ℝ) • innerForm φ t t := by
   set Q : AdjointableMap Bᵐᵒᵖ E E := ((‖T‖ ^ 2 : ℝ) : ℂ) • 1 - T.adjoint.comp T with hQ
@@ -135,7 +170,8 @@ variable {A B E F F' : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A]
   [NormedAddCommGroup F'] [NormedSpace ℂ F'] [SMul A F'] [CStarModule A F']
 
 variable (E) in
-/-- The map `1 ⊗ S : E ⊗[ℂ] F → E ⊗[ℂ] F'` induced by an adjointable map `S : F → F'`. -/
+/-- The map $`1 \otimes S : E \otimes_{\mathbb{C}} F \to E \otimes_{\mathbb{C}} F'` induced by an
+adjointable map $`S : F \to F'`. -/
 noncomputable def lTensor (S : AdjointableMap A F F') : E ⊗[ℂ] F →ₗ[ℂ] E ⊗[ℂ] F' :=
   S.toContinuousLinearMap.toLinearMap.lTensor E
 
@@ -161,7 +197,8 @@ theorem lTensor_smul (c : ℂ) (S : AdjointableMap A F F') :
 
 variable {φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F} {φ' : B →⋆ₙₐ[ℂ] AdjointableMap A F' F'}
 
-/-- The adjoint identity `⟨(1 ⊗ S) t, t'⟩ = ⟨t, (1 ⊗ S*) t'⟩` for an intertwiner `S`. -/
+/-- The adjoint identity $`\langle(1 \otimes S) t, t'\rangle = \langle t, (1 \otimes S^*) t'\rangle`
+for an intertwiner {lean}`S`. -/
 theorem innerForm_lTensor_left {S : AdjointableMap A F F'}
     (hS : ∀ b, S.comp (φ b) = (φ' b).comp S) (t : E ⊗[ℂ] F) (t' : E ⊗[ℂ] F') :
     innerForm φ' (lTensor E S t) t' = innerForm φ t (lTensor E S.adjoint t') := by
@@ -176,8 +213,9 @@ theorem innerForm_lTensor_left {S : AdjointableMap A F F'}
 
 variable [StarOrderedRing A] [StarOrderedRing B] [CompleteSpace F]
 
-/-- **The `‖S‖²` bound.** For an adjointable `S : F → F'` intertwining the left actions,
-`⟨(1 ⊗ S) t, (1 ⊗ S) t⟩ ≤ ‖S‖² ⟨t, t⟩` on the algebraic tensor product. -/
+/-- *The $`\|S\|^2` bound.* For an adjointable $`S : F \to F'` intertwining the left actions,
+$`\langle (1 \otimes S) t, (1 \otimes S) t\rangle \le \|S\|^2 \langle t, t\rangle` on the algebraic
+tensor product. -/
 theorem innerForm_lTensor_lTensor_le {S : AdjointableMap A F F'}
     (hS : ∀ b, S.comp (φ b) = (φ' b).comp S) (t : E ⊗[ℂ] F) :
     innerForm φ' (lTensor E S t) (lTensor E S t) ≤ (‖S‖ ^ 2 : ℝ) • innerForm φ t t := by
@@ -228,8 +266,8 @@ variable {A B B' E E' F F' : Type*}
   [NormedAddCommGroup F'] [NormedSpace ℂ F'] [SMul A F'] [CStarModule A F']
   {φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F} {ψ : B' →⋆ₙₐ[ℂ] AdjointableMap A F' F'}
 
-/-- The bound `‖f t‖ ≤ |c| ‖t‖` on the algebraic interior tensor product, for a linear map `f`
-with `⟨f t, f t⟩ ≤ c² ⟨t, t⟩`. -/
+/-- The bound $`\|f t\| \le |c| \|t\|` on the algebraic interior tensor product, for a linear map
+{lean}`f` with $`\langle f t, f t\rangle \le c^2 \langle t, t\rangle`. -/
 private theorem norm_pre_le {f : E ⊗[ℂ] F →ₗ[ℂ] E' ⊗[ℂ] F'} {c : ℝ}
     (hf : ∀ t, innerForm ψ (f t) (f t) ≤ c ^ 2 • innerForm φ t t) (t : Pre E φ) :
     ‖(Pre.ofTensor (f t.toTensor) : Pre E' ψ)‖ ≤ |c| * ‖t‖ := by
@@ -243,8 +281,8 @@ private theorem norm_pre_le {f : E ⊗[ℂ] F →ₗ[ℂ] E' ⊗[ℂ] F'} {c : �
     _ = c ^ 2 * ‖innerForm φ t.toTensor t.toTensor‖ := by
         rw [norm_smul, Real.norm_of_nonneg (sq_nonneg _)]
 
-/-- A linear map `f` with `⟨f t, f t⟩ ≤ c² ⟨t, t⟩` as a continuous linear map of algebraic
-interior tensor products. -/
+/-- A linear map {lean}`f` with $`\langle f t, f t\rangle \le c^2 \langle t, t\rangle` as a
+continuous linear map of algebraic interior tensor products. -/
 private noncomputable def preMap (f : E ⊗[ℂ] F →ₗ[ℂ] E' ⊗[ℂ] F')
     (hf : ∃ c : ℝ, ∀ t, innerForm ψ (f t) (f t) ≤ c ^ 2 • innerForm φ t t) :
     Pre E φ →L[ℂ] Pre E' ψ :=
@@ -272,11 +310,13 @@ private theorem inner_mapCLM_preMap_left (f : E ⊗[ℂ] F →ₗ[ℂ] E' ⊗[�
     (hc₂.comp (continuous_const.prodMk (mapCLM _).continuous))) fun t' => ?_
   simp [hfg]
 
-/-- **A bounded adjoint pair on the algebraic tensor products extends.** A linear map
-`f : E ⊗[ℂ] F → E' ⊗[ℂ] F'` with an adjoint `g` for `TauCeti.InteriorTensor.innerForm`, where
-both are bounded in the sense `⟨f t, f t⟩ ≤ c² ⟨t, t⟩`, induces an adjointable map
-`E ⊗_B F → E' ⊗_B' F'`, `ofTensor t ↦ ofTensor (f t)`, with adjoint induced by `g`
-(`adjoint_mapOfAdjointPair`). -/
+/-- *A bounded adjoint pair on the algebraic tensor products extends.* A linear map
+$`f : E \otimes_{\mathbb{C}} F \to E' \otimes_{\mathbb{C}} F'` with an adjoint {lean}`g` for
+{name}`TauCeti.InteriorTensor.innerForm`, where both are bounded in the sense
+$`\langle f t, f t\rangle \le c^2 \langle t, t\rangle`, induces an adjointable map
+$`E \otimes_B F \to E' \otimes_{B'} F'`,
+$`\operatorname{ofTensor}(t) \mapsto \operatorname{ofTensor}(f(t))`, with adjoint induced by
+{lean}`g` ({forward}`adjoint_mapOfAdjointPair`). -/
 noncomputable def mapOfAdjointPair (f : E ⊗[ℂ] F →ₗ[ℂ] E' ⊗[ℂ] F')
     (g : E' ⊗[ℂ] F' →ₗ[ℂ] E ⊗[ℂ] F) (hfg : ∀ t t', innerForm ψ (f t) t' = innerForm φ t (g t'))
     (hf : ∃ c : ℝ, ∀ t, innerForm ψ (f t) (f t) ≤ c ^ 2 • innerForm φ t t)
@@ -295,13 +335,14 @@ variable {f : E ⊗[ℂ] F →ₗ[ℂ] E' ⊗[ℂ] F'} {g : E' ⊗[ℂ] F' →�
     mapOfAdjointPair f g hfg hf hg (ofTensor E φ t) = ofTensor E' ψ (f t) :=
   (mapCLM_ofTensor _ t).trans (congrArg _ (congrArg Pre.toTensor (preMap_ofTensor f hf t)))
 
-/-- The adjoint of the map induced by `f` is the map induced by its adjoint `g`. -/
+/-- The adjoint of the map induced by {lean}`f` is the map induced by its adjoint {lean}`g`. -/
 @[simp] theorem adjoint_mapOfAdjointPair :
     (mapOfAdjointPair f g hfg hf hg).adjoint = mapOfAdjointPair g f
       (fun t' t => by rw [← star_innerForm, ← hfg, star_innerForm]) hg hf :=
   AdjointableMap.ext fun w => AdjointableMap.adjoint_mk_apply _ _ _ w
 
-/-- The map induced by `f` has norm at most `c` when `⟨f t, f t⟩ ≤ c² ⟨t, t⟩`. -/
+/-- The map induced by {lean}`f` has norm at most {lean}`c` when
+$`\langle f t, f t\rangle \le c^2 \langle t, t\rangle`. -/
 theorem norm_mapOfAdjointPair_le {c : ℝ} (hc : 0 ≤ c)
     (hfc : ∀ t, innerForm ψ (f t) (f t) ≤ c ^ 2 • innerForm φ t t) :
     ‖mapOfAdjointPair f g hfg hf hg‖ ≤ c := by
@@ -326,8 +367,9 @@ variable {A B E E' E'' F : Type*}
   {φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F}
 
 variable (φ) in
-/-- **The induced map** `T ⊗ 1 : E ⊗_B F → E' ⊗_B F`, `x ⊗ y ↦ T x ⊗ y`, of an adjointable map
-`T : E → E'`; its adjoint is `T* ⊗ 1` (`adjoint_rTensor`). -/
+/-- *The induced map* $`T \otimes 1 : E \otimes_B F \to E' \otimes_B F`,
+$`x \otimes y \mapsto T x \otimes y`, of an adjointable map $`T : E \to E'`; its adjoint is
+$`T^* \otimes 1` ({forward}`adjoint_rTensor`). -/
 noncomputable def rTensor (T : AdjointableMap Bᵐᵒᵖ E E') :
     AdjointableMap A (InteriorTensorProduct E φ) (InteriorTensorProduct E' φ) :=
   mapOfAdjointPair (InteriorTensor.rTensor F T) (InteriorTensor.rTensor F T.adjoint)
@@ -342,50 +384,50 @@ noncomputable def rTensor (T : AdjointableMap Bᵐᵒᵖ E E') :
     rTensor φ T (tmul E φ x y) = tmul E' φ (T x) y := by
   rw [← ofTensor_tmul, rTensor_ofTensor, InteriorTensor.rTensor_tmul, ofTensor_tmul]
 
-/-- `(T ⊗ 1)* = T* ⊗ 1`. -/
+/-- $`(T \otimes 1)^* = T^* \otimes 1`. -/
 @[simp] theorem adjoint_rTensor (T : AdjointableMap Bᵐᵒᵖ E E') :
     (rTensor φ T).adjoint = rTensor φ T.adjoint := by
   simp only [rTensor, adjoint_mapOfAdjointPair, AdjointableMap.adjoint_adjoint]
 
-/-- `‖T ⊗ 1‖ ≤ ‖T‖`. -/
+/-- $`\|T \otimes 1\| \le \|T\|`. -/
 theorem norm_rTensor_le (T : AdjointableMap Bᵐᵒᵖ E E') : ‖rTensor φ T‖ ≤ ‖T‖ :=
   norm_mapOfAdjointPair_le (norm_nonneg T) (innerForm_rTensor_rTensor_le φ T)
 
-/-- `(S T) ⊗ 1 = (S ⊗ 1) (T ⊗ 1)`. -/
+/-- $`(S T) \otimes 1 = (S \otimes 1) (T \otimes 1)`. -/
 theorem rTensor_comp [CompleteSpace E''] (S : AdjointableMap Bᵐᵒᵖ E' E'')
     (T : AdjointableMap Bᵐᵒᵖ E E') :
     rTensor φ (S.comp T) = (rTensor φ S).comp (rTensor φ T) :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp
 
-/-- `1 ⊗ 1 = 1`. -/
+/-- $`1 \otimes 1 = 1`. -/
 @[simp] theorem rTensor_one :
     rTensor φ (1 : AdjointableMap Bᵐᵒᵖ E E) = 1 :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp
 
-/-- `0 ⊗ 1 = 0`. -/
+/-- $`0 \otimes 1 = 0`. -/
 @[simp] theorem rTensor_zero :
     rTensor φ (0 : AdjointableMap Bᵐᵒᵖ E E') = 0 :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp
 
-/-- `(S + T) ⊗ 1 = S ⊗ 1 + T ⊗ 1`. -/
+/-- $`(S + T) \otimes 1 = S \otimes 1 + T \otimes 1`. -/
 theorem rTensor_add (S T : AdjointableMap Bᵐᵒᵖ E E') :
     rTensor φ (S + T) = rTensor φ S + rTensor φ T :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp [add_tmul]
 
-/-- `(S - T) ⊗ 1 = S ⊗ 1 - T ⊗ 1`. -/
+/-- $`(S - T) \otimes 1 = S \otimes 1 - T \otimes 1`. -/
 theorem rTensor_sub (S T : AdjointableMap Bᵐᵒᵖ E E') :
     rTensor φ (S - T) = rTensor φ S - rTensor φ T :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp [sub_tmul]
 
-/-- `(c T) ⊗ 1 = c (T ⊗ 1)`. -/
+/-- $`(c T) \otimes 1 = c (T \otimes 1)`. -/
 theorem rTensor_smul (c : ℂ) (T : AdjointableMap Bᵐᵒᵖ E E') :
     rTensor φ (c • T) = c • rTensor φ T :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp [smul_tmul']
 
 variable (E φ) in
-/-- **The induced left action** `L_B(E) → L_A(E ⊗_B F)`, `T ↦ T ⊗ 1`, a unital
-`⋆`-homomorphism. Composed with the left action of an `A'`–`B` correspondence `E`, it makes
-`E ⊗_B F` an `A'`–`A` correspondence. -/
+/-- *The induced left action* $`L_B(E) \to L_A(E \otimes_B F)`, $`T \mapsto T \otimes 1`, a unital
+$`\star`-homomorphism. Composed with the left action of an $`A'`–{lean}`B` correspondence {lean}`E`,
+it makes $`E \otimes_B F` an $`A'`–{lean}`A` correspondence. -/
 noncomputable def rTensorStarAlgHom :
     AdjointableMap Bᵐᵒᵖ E E →⋆ₐ[ℂ] AdjointableMap A (InteriorTensorProduct E φ)
       (InteriorTensorProduct E φ) where
@@ -416,9 +458,10 @@ variable {A B E F F' F'' : Type*}
   {φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F} {φ' : B →⋆ₙₐ[ℂ] AdjointableMap A F' F'}
 
 variable (E) in
-/-- **The induced map** `1 ⊗ S : E ⊗_B F → E ⊗_B F'`, `x ⊗ y ↦ x ⊗ S y`, of an adjointable map
-`S : F → F'` intertwining the left actions, `S φ(b) = φ'(b) S`; its adjoint is `1 ⊗ S*`
-(`adjoint_lTensor`). -/
+/-- *The induced map* $`1 \otimes S : E \otimes_B F \to E \otimes_B F'`,
+$`x \otimes y \mapsto x \otimes S y`, of an adjointable map $`S : F \to F'` intertwining the left
+actions, $`S \varphi(b) = \varphi'(b) S`; its adjoint is $`1 \otimes S^*`
+({forward}`adjoint_lTensor`). -/
 noncomputable def lTensor {S : AdjointableMap A F F'}
     (hS : ∀ b, S.comp (φ b) = (φ' b).comp S) :
     AdjointableMap A (InteriorTensorProduct E φ) (InteriorTensorProduct E φ') :=
@@ -437,18 +480,18 @@ noncomputable def lTensor {S : AdjointableMap A F F'}
     lTensor E hS (tmul E φ x y) = tmul E φ' x (S y) := by
   rw [← ofTensor_tmul, lTensor_ofTensor, InteriorTensor.lTensor_tmul, ofTensor_tmul]
 
-/-- `(1 ⊗ S)* = 1 ⊗ S*`. -/
+/-- $`(1 \otimes S)^* = 1 \otimes S^*`. -/
 @[simp] theorem adjoint_lTensor {S : AdjointableMap A F F'}
     (hS : ∀ b, S.comp (φ b) = (φ' b).comp S) :
     (lTensor E hS).adjoint = lTensor E (AdjointableMap.adjoint_comp_eq_comp_adjoint hS) := by
   simp only [lTensor, adjoint_mapOfAdjointPair, AdjointableMap.adjoint_adjoint]
 
-/-- `‖1 ⊗ S‖ ≤ ‖S‖`. -/
+/-- $`\|1 \otimes S\| \le \|S\|`. -/
 theorem norm_lTensor_le {S : AdjointableMap A F F'}
     (hS : ∀ b, S.comp (φ b) = (φ' b).comp S) : ‖lTensor E hS‖ ≤ ‖S‖ :=
   norm_mapOfAdjointPair_le (norm_nonneg S) (innerForm_lTensor_lTensor_le hS)
 
-/-- `1 ⊗ (S' S) = (1 ⊗ S') (1 ⊗ S)`. -/
+/-- $`1 \otimes (S' S) = (1 \otimes S') (1 \otimes S)`. -/
 theorem lTensor_comp [CompleteSpace F''] {φ'' : B →⋆ₙₐ[ℂ] AdjointableMap A F'' F''}
     {S' : AdjointableMap A F' F''} {S : AdjointableMap A F F'}
     (hS' : ∀ b, S'.comp (φ' b) = (φ'' b).comp S') (hS : ∀ b, S.comp (φ b) = (φ' b).comp S)
@@ -456,32 +499,32 @@ theorem lTensor_comp [CompleteSpace F''] {φ'' : B →⋆ₙₐ[ℂ] Adjointable
     lTensor E hS'S = (lTensor E hS').comp (lTensor E hS) :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp
 
-/-- `1 ⊗ 1 = 1`. -/
+/-- $`1 \otimes 1 = 1`. -/
 @[simp] theorem lTensor_one (h : ∀ b, (1 : AdjointableMap A F F).comp (φ b) = (φ b).comp 1) :
     lTensor E h = 1 :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp
 
-/-- `1 ⊗ 0 = 0`. -/
+/-- $`1 \otimes 0 = 0`. -/
 @[simp] theorem lTensor_zero
     (h : ∀ b, (0 : AdjointableMap A F F').comp (φ b) = (φ' b).comp 0) :
     lTensor E h = 0 :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp
 
-/-- `1 ⊗ (S + S') = 1 ⊗ S + 1 ⊗ S'`. -/
+/-- $`1 \otimes (S + S') = 1 \otimes S + 1 \otimes S'`. -/
 theorem lTensor_add {S S' : AdjointableMap A F F'}
     (hS : ∀ b, S.comp (φ b) = (φ' b).comp S) (hS' : ∀ b, S'.comp (φ b) = (φ' b).comp S')
     (h : ∀ b, (S + S').comp (φ b) = (φ' b).comp (S + S')) :
     lTensor E h = lTensor E hS + lTensor E hS' :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp [tmul_add]
 
-/-- `1 ⊗ (S - S') = 1 ⊗ S - 1 ⊗ S'`. -/
+/-- $`1 \otimes (S - S') = 1 \otimes S - 1 \otimes S'`. -/
 theorem lTensor_sub {S S' : AdjointableMap A F F'}
     (hS : ∀ b, S.comp (φ b) = (φ' b).comp S) (hS' : ∀ b, S'.comp (φ b) = (φ' b).comp S')
     (h : ∀ b, (S - S').comp (φ b) = (φ' b).comp (S - S')) :
     lTensor E h = lTensor E hS - lTensor E hS' :=
   AdjointableMap.toContinuousLinearMap_injective <| ext fun x y => by simp [tmul_sub]
 
-/-- `1 ⊗ (c S) = c (1 ⊗ S)`. -/
+/-- $`1 \otimes (c S) = c (1 \otimes S)`. -/
 theorem lTensor_smul (c : ℂ) {S : AdjointableMap A F F'}
     (hS : ∀ b, S.comp (φ b) = (φ' b).comp S) (h : ∀ b, (c • S).comp (φ b) = (φ' b).comp (c • S)) :
     lTensor E h = c • lTensor E hS :=

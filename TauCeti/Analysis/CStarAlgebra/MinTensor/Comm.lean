@@ -11,26 +11,30 @@ public import TauCeti.Analysis.CStarAlgebra.MaxTensor.Product.Map
 set_option doc.verso true
 
 /-!
-# The flip of the minimal C*-tensor product
+# The flip of the minimal C\*-tensor product
 
-Let `A` and `B` be C*-algebras. The minimal C*-norm is invariant under the flip
-`A ⊗[ℂ] B ≃ B ⊗[ℂ] A` (`TauCeti.minCStarTensorNorm_comm`, from `TauCeti.minTensorNorm_comm`), so
-the flip `a ⊗ b ↦ b ⊗ a` extends to a star isomorphism
-`TauCeti.CStarTensorProduct.comm minCStarTensorNorm_comm : A ⊗min B ≃ B ⊗min A`. It is natural with
-respect to `TauCeti.MinTensorProduct.map` (`TauCeti.MinTensorProduct.commHom_comp_map`) and
+Let $`A` and $`B` be C\*-algebras. The minimal C\*-norm is invariant under the flip
+$`A \otimes_{\mathbb{C}} B \simeq B \otimes_{\mathbb{C}} A`
+({forward}`TauCeti.minCStarTensorNorm_comm`, from {name}`TauCeti.minTensorNorm_comm`), so the flip
+$`a \otimes b \mapsto b \otimes a` extends to a star isomorphism
+{forward_lean (ns := TauCeti)}`CStarTensorProduct.comm minCStarTensorNorm_comm` of type
+$`A \otimes_{\min} B \simeq_{\star} B \otimes_{\min} A`. It is natural with respect to
+{name}`TauCeti.MinTensorProduct.map` ({forward}`TauCeti.MinTensorProduct.commHom_comp_map`) and
 compatible with the flip of the maximal tensor product under the canonical surjection
-`TauCeti.MaxTensorProduct.toMin` (`TauCeti.MaxTensorProduct.toMin_comp_commHom`).
+{name}`TauCeti.MaxTensorProduct.toMin` ({forward}`TauCeti.MaxTensorProduct.toMin_comp_commHom`).
 
 ## Main declarations
 
-* `TauCeti.minCStarTensorNorm_comm`: the minimal C*-norm is invariant under the flip, so that
-  `TauCeti.CStarTensorProduct.comm` gives the flip `A ⊗min B ≃ B ⊗min A`.
-* `TauCeti.MinTensorProduct.commHom_comp_map`: naturality of the flip.
-* `TauCeti.MaxTensorProduct.toMin_comp_commHom`: compatibility with the flip of `A ⊗max B`.
+* {forward}`TauCeti.minCStarTensorNorm_comm`: the minimal C\*-norm is invariant under the flip, so
+  that {name}`TauCeti.CStarTensorProduct.comm` gives the flip
+  $`A \otimes_{\min} B \simeq_{\star} B \otimes_{\min} A`.
+* {forward}`TauCeti.MinTensorProduct.commHom_comp_map`: naturality of the flip.
+* {forward}`TauCeti.MaxTensorProduct.toMin_comp_commHom`: compatibility with the flip of
+  $`A \otimes_{\max} B`.
 
 ## References
 
-* B. Blackadar, _Operator Algebras: Theory of C_-Algebras and von Neumann Algebras*, II.9.2.5.
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_, II.9.2.5.
 -/
 
 public section
@@ -41,7 +45,10 @@ open TensorProduct
 
 namespace TauCeti
 
-/-- The minimal C*-norm is invariant under the flip `A ⊗[ℂ] B ≃ B ⊗[ℂ] A`. -/
+/--
+The minimal C\*-norm is invariant under the flip
+$`A \otimes_{\mathbb{C}} B \simeq B \otimes_{\mathbb{C}} A`.
+-/
 theorem minCStarTensorNorm_comm {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
     (x : A ⊗[ℂ] B) :
     minCStarTensorNorm B A (TensorProduct.comm ℂ A B x) = minCStarTensorNorm A B x := by

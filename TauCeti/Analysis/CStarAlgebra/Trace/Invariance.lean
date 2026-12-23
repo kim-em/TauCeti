@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Algebra.Unitization
 public import TauCeti.Analysis.CStarAlgebra.Trace.Basic
 public import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.SemiconjBy
 
+set_option doc.verso true
+
 /-!
 # Unitary and adjoint invariance of traces
 
@@ -44,7 +46,7 @@ and its finite locus.
 
 ## References
 
-* Jacques Dixmier, *Traces sur les C*-algèbres*, Ann. Inst. Fourier (Grenoble) 13 (1963),
+* Jacques Dixmier, _Traces sur les C\*-algèbres_, Ann. Inst. Fourier (Grenoble) 13 (1963),
   219–262. Chapitre I: Lemme 3, p. 226.
 -/
 
@@ -62,8 +64,8 @@ namespace IsTrace
 
 variable {τ : B → ℝ≥0∞}
 
-/-- **Isometric invariance of traces**: `τ(uxu⋆) = τ(x)` for `x ∈ B₊` and every isometry
-`u⋆u = 1` of the forced unitization `B^†`. -/
+/-- *Isometric invariance of traces*: $`\tau(u x u^\star) = \tau(x)` for $`x \in B_+` and every
+isometry $`u^\star u = 1` of the forced unitization $`B^\dagger`. -/
 theorem map_conjStar (hτ : IsTrace τ) {u : Unitization ℂ B} (hu : star u * u = 1) {x : B}
     (hx : 0 ≤ x) : τ (u.conjStar x) = τ x := by
   -- `z = x^{1/2} u⋆ ∈ B` has `z⋆z = uxu⋆` and `zz⋆ = x`.
@@ -80,8 +82,8 @@ theorem map_conjStar (hτ : IsTrace τ) {u : Unitization ℂ B} (hu : star u * u
     simp [hz, ← hss, hsu, mul_assoc, ← mul_assoc (star u), hu]
   rw [← h₁, hτ.map_star_mul_self, h₂]
 
-/-- **Unitary invariance of traces**: `τ(uxu⋆) = τ(x)` for `x ∈ B₊` and every unitary `u` of the
-forced unitization `B^†`. -/
+/-- *Unitary invariance of traces*: $`\tau(u x u^\star) = \tau(x)` for $`x \in B_+` and every
+unitary {lean}`u` of the forced unitization $`B^\dagger`. -/
 theorem map_conjStar_of_mem_unitary (hτ : IsTrace τ) {u : Unitization ℂ B}
     (hu : u ∈ unitary (Unitization ℂ B)) {x : B} (hx : 0 ≤ x) : τ (u.conjStar x) = τ x :=
   hτ.map_conjStar (Unitary.star_mul_self_of_mem hu) hx
@@ -91,9 +93,10 @@ end IsTrace
 variable {α : Type*} {τ : B → α}
 
 omit [PartialOrder B] [StarOrderedRing B] in
-/-- **Adjoint invariance**. If a map `τ : B → α` satisfies `τ(x⋆x) = τ(xx⋆)` for every `x`,
-then `τ(f(x⋆x)) = τ(f(xx⋆))` for every real function `f` nonnegative on the quasispectrum
-of `x⋆x`. Taking `f(t) = t^{p/2}` gives `τ(|x|^p) = τ(|x⋆|^p)`. -/
+/-- *Adjoint invariance*. If a map $`\tau : B \to \alpha` satisfies
+$`\tau(x^\star x) = \tau(x x^\star)` for every {lean}`x`, then
+$`\tau(f(x^\star x)) = \tau(f(x x^\star))` for every real function {lean}`f` nonnegative on the
+quasispectrum of $`x^\star x`. Taking $`f(t) = t^{p/2}` gives $`\tau(|x|^p) = \tau(|x^\star|^p)`. -/
 theorem map_cfcₙ_star_mul_self_of_map_star_mul_self (hτ : ∀ x : B, τ (star x * x) = τ (x * star x))
     (x : B) {f : ℝ → ℝ}
     (hf : ∀ t ∈ quasispectrum ℝ (star x * x), 0 ≤ f t) :
@@ -115,7 +118,8 @@ theorem map_cfcₙ_star_mul_self_of_map_star_mul_self (hτ : ∀ x : B, τ (star
     cfcₙ_congr fun t ht ↦ Real.mul_self_sqrt (hf t (hσ ▸ ht))
   rw [← h₁, ← hy₁, hτ, hy₂, h₂]
 
-/-- If `τ(x⋆x) = τ(xx⋆)` for all `x`, then `τ(|b⋆|^p) = τ(|b|^p)` for every `p ≥ 0`. -/
+/-- If $`\tau(x^\star x) = \tau(x x^\star)` for all $`x`, then $`\tau(|b^\star|^p) = \tau(|b|^p)`
+for every $`p \ge 0`. -/
 theorem map_abs_star_nnrpow_of_map_star_mul_self (hτ : ∀ x : B, τ (star x * x) = τ (x * star x))
     (p : ℝ≥0) (b : B) :
     τ (CFC.abs (star b) ^ p) = τ (CFC.abs b ^ p) := by

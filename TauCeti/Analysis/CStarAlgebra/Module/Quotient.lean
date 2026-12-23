@@ -11,71 +11,91 @@ public import TauCeti.Analysis.CStarAlgebra.Module.AdjointPair
 public import TauCeti.Analysis.CStarAlgebra.Quotient
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
 import TauCeti.Analysis.Normed.Module.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient Hilbert C⋆-modules by closed two-sided ideals
 
-For a Hilbert C⋆-module `E` over a (possibly nonunital) C⋆-algebra `A` and a two-sided ideal
-`J : TwoSidedIdeal A`, we define the closed submodule
-`E J = CStarModule.idealSubmodule J E = closure (span_ℂ {a • x | a ∈ J, x ∈ E})`.
-When `J` is closed, `E J` coincides with `{x : E | ⟪x, x⟫_A ∈ J}`
-(`CStarModule.mem_idealSubmodule_iff`):
-* for `z ∈ E J`, continuity and `ℂ`-linearity of `innerSL y` together with right ideal absorption
-  `⟪y, a • x⟫_A = a * ⟪y, x⟫_A ∈ J` give `⟪y, z⟫_A ∈ J` for all `y : E`;
-* conversely, if `⟪x, x⟫_A ∈ J`, its positive square root `s = CFC.sqrt ⟪x, x⟫_A` lies in `J` by
-  functional-calculus stability of the C⋆-subalgebra `J.toNonUnitalStarSubalgebra`, so along an
-  increasing approximate unit `e` of `J` we have `(e : A) • x ∈ E J` and
-  `‖(e : A) • x - x‖ = ‖(e : A) * s - s‖ → 0` (`CStarModule.norm_smul_sub_self`).
+For a Hilbert C⋆-module $`E` over a (possibly nonunital) C⋆-algebra $`A` and a two-sided ideal $`J`
+(a {name}`TwoSidedIdeal` of $`A`), we define the closed submodule
+$`E J = \operatorname{idealSubmodule}(J, E) = \operatorname{closure}(\operatorname{span}_{\mathbb{C}}\{a \cdot x \mid a \in J,\ x \in E\})`
+({forward}`CStarModule.idealSubmodule`). When $`J` is closed, $`E J` coincides with
+$`\{x : E \mid \langle x, x\rangle_A \in J\}` ({forward}`CStarModule.mem_idealSubmodule_iff`):
+* for $`z \in E J`, continuity and $`\mathbb{C}`-linearity of $`\operatorname{innerSL}(y)` together
+  with right ideal absorption $`\langle y, a \cdot x\rangle_A = a \langle y, x\rangle_A \in J` give
+  $`\langle y, z\rangle_A \in J` for all $`y : E`;
+* conversely, if $`\langle x, x\rangle_A \in J`, its positive square root
+  $`s = \sqrt{\langle x, x\rangle_A}` ({name}`CFC.sqrt`) lies in $`J` by functional-calculus
+  stability of the C⋆-subalgebra {name}`TwoSidedIdeal.toNonUnitalStarSubalgebra` of $`J`, so along
+  an increasing approximate unit $`e` of $`J` we have $`(e : A) \cdot x \in E J` and
+  $`\|(e : A) \cdot x - x\| = \|(e : A) \cdot s - s\| \to 0`
+  ({name}`CStarModule.norm_smul_sub_self`).
 
-Thus `x ∈ E J` already holds as a norm limit of single products `a • x` (`a ∈ J`), without taking
-linear combinations (`CStarModule.mem_idealSubmodule_iff_mem_closure`). Because `E J` is closed
-(`CStarModule.isClosed_idealSubmodule`), the Banach quotient `E ⧸ idealSubmodule J E` inherits
-`NormedAddCommGroup`, `NormedSpace ℂ`, and (when `E` is complete) `CompleteSpace` directly from
-Mathlib's `Submodule.Quotient` instances.
+Thus $`x \in E J` already holds as a norm limit of single products $`a \cdot x` ($`a \in J`),
+without taking linear combinations ({forward}`CStarModule.mem_idealSubmodule_iff_mem_closure`).
+Because $`E J` is closed ({forward}`CStarModule.isClosed_idealSubmodule`), the Banach quotient
+$`E / \operatorname{idealSubmodule}(J, E)` inherits {name}`NormedAddCommGroup`,
+{lean}`NormedSpace ℂ`, and (when $`E` is complete) {name}`CompleteSpace` directly from Mathlib's
+quotient-module instances.
 
-Equipping `E ⧸ idealSubmodule J E` with `(A ⧸ J)`-action `mk J a • mk x = mk (a • x)` and
-`(A ⧸ J)`-valued inner product `⟪mk x, mk y⟫_{A ⧸ J} = mk J ⟪x, y⟫_A`, we prove the quotient norm
-formula `‖mk x‖ = √‖mk J ⟪x, x⟫_A‖` (`CStarModule.norm_mk_idealSubmodule`) by combining
-representative lifting in one direction with the unitization C⋆-estimate
-`TauCeti.CStarAlgebra.norm_sub_mul_sq_le` applied to `s = CFC.sqrt ⟪x, x⟫_A` along an increasing
-approximate unit of `J` in the other. Together with positivity of the quotient `⋆`-homomorphism
-`mkStarAlgHom J`, this makes `E ⧸ idealSubmodule J E` a `CStarModule (A ⧸ J)`
-(`CStarModule.instCStarModuleQuotient`), and in right-module form makes
-`E ⧸ idealSubmodule J.op E` a right Hilbert `(A ⧸ J)`-module `CStarModule (A ⧸ J)ᵐᵒᵖ`
-(`CStarModule.instCStarModuleQuotientMulOpposite`).
+Equipping $`E / \operatorname{idealSubmodule}(J, E)` with $`(A / J)`-action
+$`mk J a \cdot mk x = mk (a \cdot x)` and $`(A / J)`-valued inner product
+$`\langle \operatorname{mk}(x), \operatorname{mk}(y)\rangle_{A / J} = \operatorname{mk}(J, \langle x, y\rangle_A)`,
+we prove the quotient norm formula
+$`\|\operatorname{mk}(x)\| = \sqrt{\|\operatorname{mk}(J, \langle x, x\rangle_A)\|}`
+({forward}`CStarModule.norm_mk_idealSubmodule`) by combining representative lifting in one direction
+with the unitization C⋆-estimate {name}`TauCeti.CStarAlgebra.norm_sub_mul_sq_le` applied to
+$`s = \sqrt{\langle x, x\rangle_A}` ({name}`CFC.sqrt`) along an increasing approximate unit of $`J`
+in the other. Together with positivity of the quotient $`\star`-homomorphism
+$`\operatorname{mkStarAlgHom}(J)`, this makes $`E / \operatorname{idealSubmodule}(J, E)` a
+{name}`CStarModule` over $`A / J` ({forward}`CStarModule.instCStarModuleQuotient`), and in
+right-module form makes $`E / \operatorname{idealSubmodule}(J^{\mathrm{op}}, E)` a right Hilbert
+$`(A / J)`-module (a {name}`CStarModule` over $`(A / J)^{\mathrm{op}}`)
+({forward}`CStarModule.instCStarModuleQuotientMulOpposite`).
 
-Note that we do not register a global `PartialOrder (A ⧸ J)` instance (which would conflict with
-`Quotient.instPreorderQuotient` in `Mathlib/Order/Quotient.lean`); scalar multiplication, inner
-products, the quotient norm formula, and functoriality require no order on `A ⧸ J`, while
-`CStarModule` instances accept any `[PartialOrder (A ⧸ J)] [StarOrderedRing (A ⧸ J)]` (such as
-`CStarAlgebra.spectralOrder (A ⧸ J)`).
+Note that we do not register a global {name}`PartialOrder` on $`A / J` instance (which would
+conflict with {name (scope := "Mathlib.Order.Quotient")}`Quotient.instPreorderQuotient` in
+{module -checked}`Mathlib.Order.Quotient`); scalar multiplication, inner products, the quotient norm
+formula, and functoriality require no order on $`A / J`, while {name}`CStarModule` instances accept
+any {name}`PartialOrder` and {name}`StarOrderedRing` structures on $`A / J` (such as
+{name}`CStarAlgebra.spectralOrder` on $`A / J`).
 
-Finally, we establish functoriality in `E` (`CStarModule.quotientMapCLM`, including contractive
-operator-norm bounds, isometricity under inner-product preservation, and descent of adjoint pairs),
-unique coefficient-equivariant descent into arbitrary `(A ⧸ J)`-modules
-(`CStarModule.quotientLiftCLM` and `CStarModule.quotientLiftOpCLM`), and functoriality in `J`
-(`CStarModule.quotientFactorCLM`, intertwining `factorStarAlgHom`). Compatibility with
-`innerIdeal`, `IsFull`, and self-modules is established in
-`TauCeti.Analysis.CStarAlgebra.Module.Full`.
+Finally, we establish functoriality in $`E` ({forward}`CStarModule.quotientMapCLM`, including
+contractive operator-norm bounds, isometricity under inner-product preservation, and descent of
+adjoint pairs), unique coefficient-equivariant descent into arbitrary $`(A / J)`-modules
+({forward}`CStarModule.quotientLiftCLM` and {forward}`CStarModule.quotientLiftOpCLM`), and
+functoriality in $`J` ({forward}`CStarModule.quotientFactorCLM`, intertwining
+{name (full := TwoSidedIdeal.Quotient.factorStarAlgHom)}`factorStarAlgHom`). Compatibility with
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Module.Full")}`CStarModule.innerIdeal`,
+{name (full := TauCeti.IsFull)}`IsFull`, and self-modules is established in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Full`.
 
 ## Main declarations
 
-* `CStarModule.idealSubmodule`: the closed submodule `E J` of `E` associated to
-  `J : TwoSidedIdeal A` (use `idealSubmodule J.op E` for right modules `CStarModule Aᵐᵒᵖ E`).
-* `CStarModule.mem_idealSubmodule_iff` and `CStarModule.mem_idealSubmodule_op_iff`:
-  `x ∈ idealSubmodule J E ↔ ⟪x, x⟫_A ∈ J` (and `⟨x, x⟩_A ∈ J` for right modules).
-* `CStarModule.norm_mk_idealSubmodule` and `CStarModule.norm_mk_idealSubmodule_op`: the quotient
-  norm formula `‖mk x‖ = √‖mk J ⟪x, x⟫_A‖`.
-* `CStarModule.instCStarModuleQuotient` and `CStarModule.instCStarModuleQuotientMulOpposite`: the
-  Hilbert `(A ⧸ J)`-module structures on `E ⧸ idealSubmodule J E` and `E ⧸ idealSubmodule J.op E`.
-* `CStarModule.quotientMapCLM`, `CStarModule.quotientLiftCLM`, `CStarModule.quotientLiftOpCLM`,
-  and `CStarModule.quotientFactorCLM`: functoriality and universal descent of `E ⧸ E J` in `E`
-  and in `J`.
+* {forward}`CStarModule.idealSubmodule`: the closed submodule $`E J` of $`E` associated to $`J` (a
+  {name}`TwoSidedIdeal` of $`A`) (use $`\operatorname{idealSubmodule}(J^{\mathrm{op}}, E)` for right
+  modules $`E` over $`A^{\mathrm{op}}` ({name}`CStarModule`)).
+* {forward}`CStarModule.mem_idealSubmodule_iff` and
+  {forward}`CStarModule.mem_idealSubmodule_op_iff`:
+  $`x \in \operatorname{idealSubmodule}(J, E) \iff \langle x, x\rangle_A \in J` (and
+  $`\langle x, x\rangle_A \in J` for right modules).
+* {forward}`CStarModule.norm_mk_idealSubmodule` and
+  {forward}`CStarModule.norm_mk_idealSubmodule_op`: the quotient norm formula
+  $`\|\operatorname{mk}(x)\| = \sqrt{\|\operatorname{mk}(J, \langle x, x\rangle_A)\|}`.
+* {forward}`CStarModule.instCStarModuleQuotient` and
+  {forward}`CStarModule.instCStarModuleQuotientMulOpposite`: the Hilbert $`(A / J)`-module
+  structures on $`E / \operatorname{idealSubmodule}(J, E)` and
+  $`E / \operatorname{idealSubmodule}(J^{\mathrm{op}}, E)`.
+* {forward}`CStarModule.quotientMapCLM`, {forward}`CStarModule.quotientLiftCLM`,
+  {forward}`CStarModule.quotientLiftOpCLM`, and {forward}`CStarModule.quotientFactorCLM`:
+  functoriality and universal descent of $`E / E J` in $`E` and in $`J`.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Proposition 3.25 and Section 3.3.
 -/
 
@@ -86,15 +106,18 @@ open scoped CStarAlgebra
 
 namespace CStarModule
 
-/-! ### The closed submodule `E J` -/
+/-! ### The closed submodule $`E J` -/
 
 section IdealSubmoduleDefs
 
 variable {A : Type*} [NonUnitalNonAssocRing A]
 
-/-- For a two-sided ideal `J` of `A`, `idealSubmodule J E` is the closed complex submodule
-`E J = closure (span_ℂ {a • x | a ∈ J, x ∈ E})` of `E`. For a right Hilbert `A`-module
-`CStarModule Aᵐᵒᵖ E`, use `idealSubmodule J.op E`, whose generators are `op a • x` (`a ∈ J`). -/
+/-- For a two-sided ideal {lean}`J` of {lean}`A`, {lean}`idealSubmodule J E` is the closed complex
+submodule
+$`E J = \operatorname{closure}(\operatorname{span}_{\mathbb{C}}\{a \cdot x \mid a \in J,\ x \in E\})`
+of {lean}`E`. For a right Hilbert {lean}`A`-module $`E` over $`A^{\mathrm{op}}`
+({name}`CStarModule`), use $`\operatorname{idealSubmodule}(J^{\mathrm{op}}, E)`, whose generators
+are $`op a \cdot x` ($`a \in J`). -/
 def idealSubmodule (J : TwoSidedIdeal A) (E : Type*) [TopologicalSpace E] [AddCommMonoid E]
     [Module ℂ E] [ContinuousAdd E] [ContinuousConstSMul ℂ E] [SMul A E] : Submodule ℂ E :=
   (Submodule.span ℂ {y : E | ∃ a ∈ J, ∃ x : E, a • x = y}).topologicalClosure
@@ -137,7 +160,7 @@ theorem idealSubmodule_mono {J₁ J₂ : TwoSidedIdeal A} (h : J₁ ≤ J₂) :
   (idealSubmodule_le_iff (isClosed_idealSubmodule J₂ E)).mpr fun _ ha x =>
     smul_mem_idealSubmodule (h ha) x
 
-/-- Inherited `A`-valued inner product on `idealSubmodule J E`. -/
+/-- Inherited {lean}`A`-valued inner product on {lean}`idealSubmodule J E`. -/
 instance instInnerIdealSubmodule [Inner A E] (J : TwoSidedIdeal A) :
     Inner A (idealSubmodule J E) where
   inner x y := inner A (x : E) (y : E)
@@ -150,7 +173,7 @@ end TopologicalModule
 
 end IdealSubmoduleDefs
 
-/-! ### Inner-product characterization `E J = {x : ⟪x, x⟫_A ∈ J}` -/
+/-! ### Inner-product characterization $`E J = \{x : \langle x, x\rangle_A \in J\}` -/
 
 section Characterization
 
@@ -168,7 +191,7 @@ theorem idealSubmodule_bot : idealSubmodule (⊥ : TwoSidedIdeal A) E = ⊥ :=
     rw [TwoSidedIdeal.mem_bot] at ha; rw [ha, (smulWithZero A E).zero_smul]
     exact Submodule.zero_mem ⊥) bot_le
 
-/-- `idealSubmodule` carries binary suprema of ideals to the closed sum of submodules. -/
+/-- {name}`idealSubmodule` carries binary suprema of ideals to the closed sum of submodules. -/
 theorem idealSubmodule_sup (J₁ J₂ : TwoSidedIdeal A) :
     idealSubmodule (J₁ ⊔ J₂) E =
       (idealSubmodule J₁ E ⊔ idealSubmodule J₂ E).topologicalClosure := by
@@ -184,8 +207,8 @@ theorem idealSubmodule_sup (J₁ J₂ : TwoSidedIdeal A) :
 
 variable [StarOrderedRing A]
 
-/-- `idealSubmodule J E` is stable under the full coefficient action of `A` (even when `J` is not
-closed). -/
+/-- {lean}`idealSubmodule J E` is stable under the full coefficient action of {lean}`A` (even when
+{lean}`J` is not closed). -/
 theorem coeff_smul_mem_idealSubmodule {J : TwoSidedIdeal A} (b : A) {z : E}
     (hz : z ∈ idealSubmodule J E) : b • z ∈ idealSubmodule J E := by
   let S : Submodule ℂ E := (idealSubmodule J E).comap (smulCLM (E := E) b).toLinearMap
@@ -197,7 +220,7 @@ theorem coeff_smul_mem_idealSubmodule {J : TwoSidedIdeal A} (b : A) {z : E}
     exact smul_mem_idealSubmodule (J.mul_mem_left b a ha) x
   simpa only [S, Submodule.mem_comap, ContinuousLinearMap.coe_coe, smulCLM_apply] using hle hz
 
-/-- Inherited coefficient action on `idealSubmodule J E`. -/
+/-- Inherited coefficient action on {lean}`idealSubmodule J E`. -/
 instance (priority := 50) instSMulIdealSubmodule (J : TwoSidedIdeal A) :
     SMul A (idealSubmodule J E) where
   smul a x := ⟨a • (x : E), coeff_smul_mem_idealSubmodule a x.property⟩
@@ -206,7 +229,8 @@ instance (priority := 50) instSMulIdealSubmodule (J : TwoSidedIdeal A) :
 theorem coe_smul_idealSubmodule {J : TwoSidedIdeal A} (a : A) (x : idealSubmodule J E) :
     ((a • x : idealSubmodule J E) : E) = a • (x : E) := (rfl)
 
-/-- `idealSubmodule J E` is a Hilbert `A`-module with the inherited `A`-action and inner product. -/
+/-- {lean}`idealSubmodule J E` is a Hilbert {lean}`A`-module with the inherited {lean}`A`-action and
+inner product. -/
 noncomputable instance instCStarModuleIdealSubmodule (J : TwoSidedIdeal A) :
     CStarModule A (idealSubmodule J E) where
   toInner := inferInstance
@@ -233,7 +257,8 @@ section ClosedIdeal
 
 variable {J : TwoSidedIdeal A} [hJ : IsClosed (J : Set A)]
 
-/-- Pairing any vector `y : E` on the left with `z ∈ idealSubmodule J E` lands in `J`. -/
+/-- Pairing any vector $`y : E` on the left with {lean}`z ∈ idealSubmodule J E` lands in {lean}`J`.
+-/
 theorem inner_mem_of_mem_idealSubmodule_right (y : E) {z : E} (hz : z ∈ idealSubmodule J E) :
     inner A y z ∈ J := by
   let S : Submodule ℂ E := J.toSubmodule.comap (innerSL (A := A) y).toLinearMap
@@ -246,7 +271,8 @@ theorem inner_mem_of_mem_idealSubmodule_right (y : E) {z : E} (hz : z ∈ idealS
     exact J.mul_mem_right a (inner A y x) ha
   exact hle hz
 
-/-- Pairing `z ∈ idealSubmodule J E` on the left with any vector `y : E` lands in `J`. -/
+/-- Pairing {lean}`z ∈ idealSubmodule J E` on the left with any vector $`y : E` lands in {lean}`J`.
+-/
 theorem inner_mem_of_mem_idealSubmodule_left {z : E} (hz : z ∈ idealSubmodule J E) (y : E) :
     inner A z y ∈ J :=
   star_inner (A := A) y z ▸ J.star_mem_of_isClosed (inner_mem_of_mem_idealSubmodule_right y hz)
@@ -269,8 +295,8 @@ private theorem mem_closure_smul_of_isClosed {x : E} (hx : inner A x x ∈ J) :
   exact mem_closure_of_tendsto hlim
     (Eventually.of_forall fun e => ⟨(e : A), J.mem_toNonUnitalStarSubalgebra.mp e.property, rfl⟩)
 
-/-- For a closed two-sided ideal `J` of `A`, `x ∈ idealSubmodule J E` if and only if
-`⟪x, x⟫_A ∈ J`. -/
+/-- For a closed two-sided ideal {lean}`J` of {lean}`A`, {lean}`x ∈ idealSubmodule J E` if and only
+if $`\langle x, x\rangle_A \in J`. -/
 theorem mem_idealSubmodule_iff {x : E} :
     x ∈ idealSubmodule J E ↔ inner A x x ∈ J :=
   ⟨inner_mem_of_mem_idealSubmodule_right x, fun hx => by
@@ -306,15 +332,16 @@ private theorem closure_smul_topologicalClosure_subset (J : TwoSidedIdeal A) (x 
     hax ▸ image_closure_subset_closure_image hcont ⟨a, J.mem_topologicalClosure.mp ha, rfl⟩)
     isClosed_closure
 
-/-- If `⟪x, x⟫_A ∈ J`, then `x` is a norm limit of elements `a • x` with `a ∈ J`. -/
+/-- If $`\langle x, x\rangle_A \in J`, then {lean}`x` is a norm limit of elements $`a \cdot x` with
+$`a \in J`. -/
 theorem mem_closure_smul_of_inner_self_mem {J : TwoSidedIdeal A} {x : E} (hx : inner A x x ∈ J) :
     x ∈ closure {y : E | ∃ a ∈ J, a • x = y} :=
   have := J.isClosed_topologicalClosure
   closure_smul_topologicalClosure_subset J x
     (mem_closure_smul_of_isClosed (J.le_topologicalClosure hx))
 
-/-- `x ∈ idealSubmodule J E` if and only if `x` lies in the closure of `{a • x | a ∈ J}` (no linear
-combinations needed). -/
+/-- {lean}`x ∈ idealSubmodule J E` if and only if {lean}`x` lies in the closure of
+{lean}`{a • x | a ∈ J}` (no linear combinations needed). -/
 theorem mem_idealSubmodule_iff_mem_closure {J : TwoSidedIdeal A} {x : E} :
     x ∈ idealSubmodule J E ↔ x ∈ closure {y : E | ∃ a ∈ J, a • x = y} :=
   ⟨fun hx => have := J.isClosed_topologicalClosure
@@ -325,7 +352,7 @@ theorem mem_idealSubmodule_iff_mem_closure {J : TwoSidedIdeal A} {x : E} :
     rw [← SetLike.mem_coe, coe_idealSubmodule]
     exact closure_mono (by rintro _ ⟨a, ha, rfl⟩; exact Submodule.subset_span ⟨a, ha, x, rfl⟩) hx⟩
 
-/-- Taking the topological closure of `J` does not change `idealSubmodule J E`. -/
+/-- Taking the topological closure of {lean}`J` does not change {lean}`idealSubmodule J E`. -/
 @[simp]
 theorem idealSubmodule_topologicalClosure (J : TwoSidedIdeal A) :
     idealSubmodule J.topologicalClosure E = idealSubmodule J E := by
@@ -335,8 +362,8 @@ theorem idealSubmodule_topologicalClosure (J : TwoSidedIdeal A) :
   exact closure_mono (by rintro _ ⟨b, hb, rfl⟩; exact Submodule.subset_span ⟨b, hb, x, rfl⟩)
     (closure_smul_topologicalClosure_subset J x (subset_closure ⟨a, ha, rfl⟩))
 
-/-- For closed ideals `J₁` and `J₂`,
-`idealSubmodule (J₁ ⊓ J₂) E = idealSubmodule J₁ E ⊓ idealSubmodule J₂ E`. -/
+/-- For closed ideals {lean}`J₁` and {lean}`J₂`,
+{lean}`idealSubmodule (J₁ ⊓ J₂) E = idealSubmodule J₁ E ⊓ idealSubmodule J₂ E`. -/
 theorem idealSubmodule_inf (J₁ J₂ : TwoSidedIdeal A) [IsClosed (J₁ : Set A)]
     [IsClosed (J₂ : Set A)] :
     idealSubmodule (J₁ ⊓ J₂) E = idealSubmodule J₁ E ⊓ idealSubmodule J₂ E := by
@@ -352,8 +379,9 @@ variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRi
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul Aᵐᵒᵖ E] [CStarModule Aᵐᵒᵖ E]
   {J : TwoSidedIdeal A} [IsClosed (J : Set A)]
 
-/-- Right-module form: for a closed two-sided ideal `J` of `A` and `CStarModule Aᵐᵒᵖ E`,
-`x ∈ idealSubmodule J.op E` if and only if `⟨x, x⟩_A = unop (inner Aᵐᵒᵖ x x) ∈ J`. -/
+/-- Right-module form: for a closed two-sided ideal {lean}`J` of {lean}`A` and
+{lean}`CStarModule Aᵐᵒᵖ E`, {lean}`x ∈ idealSubmodule J.op E` if and only if
+$`\langle x, x\rangle_A` = {lean}`unop (inner Aᵐᵒᵖ x x) ∈ J`. -/
 theorem mem_idealSubmodule_op_iff {x : E} :
     x ∈ idealSubmodule J.op E ↔ unop (inner Aᵐᵒᵖ x x) ∈ J :=
   (mem_idealSubmodule_iff (J := J.op)).trans TwoSidedIdeal.mem_op_iff
@@ -364,15 +392,15 @@ theorem coe_idealSubmodule_op_eq_setOf (J : TwoSidedIdeal A) [IsClosed (J : Set 
 
 end RightCharacterization
 
-/-! ### Quotient action, inner product, norm formula, and `CStarModule` structure -/
+/-! ### Quotient action, inner product, norm formula, and {name}`CStarModule` structure -/
 
 section QuotientModule
 
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
 
-/-- Induced `(A ⧸ J)`-action on `E ⧸ idealSubmodule J E`, given on representatives by
-`mk J a • mk x = mk (a • x)`. -/
+/-- Induced $`(A / J)`-action on {lean}`E ⧸ idealSubmodule J E`, given on representatives by
+$`mk J a \cdot mk x = mk (a \cdot x)`. -/
 instance instSMulQuotient (J : TwoSidedIdeal A) : SMul (A ⧸ J) (E ⧸ idealSubmodule J E) where
   smul q v := Quotient.liftOn₂' q v (fun a z => Submodule.Quotient.mk (a • z))
     fun a₁ z₁ a₂ z₂ ha hz => by
@@ -395,9 +423,11 @@ theorem mk_smul_mk (J : TwoSidedIdeal A) (a : A) (x : E) :
   -- computation rule, so no rewrite lemma can unfold `•` here.
   exact Quotient.liftOn₂'_mk _ _ _ _
 
-/-- For any positive contractive element `e ∈ J`, adjusting the representative `x` to `x - e • x`
-yields the squared quotient-norm estimate `‖mk x‖ ^ 2 ≤ ‖⟪x, x⟫_A + z‖ + ‖z - z * e‖` via
-`TauCeti.CStarAlgebra.norm_sub_mul_sq_le` applied to `|x| = CFC.sqrt ⟪x, x⟫_A`. -/
+/-- For any positive contractive element $`e \in J`, adjusting the representative {lean}`x` to
+$`x - e \cdot x` yields the squared quotient-norm estimate
+$`\|\operatorname{mk}(x)\|^2 \le \|\langle x, x\rangle_A + z\| + \|z - z e\|` via
+{name}`TauCeti.CStarAlgebra.norm_sub_mul_sq_le` applied to $`|x| = \sqrt{\langle x, x\rangle_A}`
+({name}`CFC.sqrt`). -/
 private theorem norm_mk_idealSubmodule_sq_le_of_mem {J : TwoSidedIdeal A} {e : A}
     (heJ : e ∈ J) (he₀ : 0 ≤ e) (he₁ : ‖e‖ ≤ 1) (x : E) (z : A) :
     ‖(Submodule.Quotient.mk x : E ⧸ idealSubmodule J E)‖ ^ 2 ≤
@@ -430,8 +460,10 @@ section ClosedQuotient
 
 variable (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
 
-/-- Induced `(A ⧸ J)`-valued inner product on `E ⧸ idealSubmodule J E` for a closed two-sided ideal
-`J`, given on representatives by `⟪mk x, mk y⟫_{A ⧸ J} = mk J ⟪x, y⟫_A`. -/
+/-- Induced $`(A / J)`-valued inner product on {lean}`E ⧸ idealSubmodule J E` for a closed two-sided
+ideal {lean}`J`, given on representatives by
+$`\langle \operatorname{mk}(x), \operatorname{mk}(y)\rangle_{A / J} = \operatorname{mk}(J, \langle x, y\rangle_A)`.
+-/
 instance instInnerQuotient : Inner (A ⧸ J) (E ⧸ idealSubmodule J E) where
   inner u v := Quotient.liftOn₂' u v (fun x y => TwoSidedIdeal.Quotient.mk J (inner A x y))
     fun x₁ y₁ x₂ y₂ hx hy => by
@@ -449,9 +481,10 @@ theorem inner_mk_mk (x y : E) :
     inner (A ⧸ J) (Submodule.Quotient.mk x : E ⧸ idealSubmodule J E) (Submodule.Quotient.mk y) =
       TwoSidedIdeal.Quotient.mk J (inner A x y) := (rfl)
 
-/-- Upper bound in the quotient norm formula: `‖mk x‖ ^ 2 ≤ ‖mk J ⟪x, x⟫_A‖`, obtained by taking
-the limit of `norm_mk_idealSubmodule_sq_le_of_mem` along an increasing approximate unit of `J` and
-then the infimum over `z ∈ J`. -/
+/-- Upper bound in the quotient norm formula:
+$`\|\operatorname{mk}(x)\|^2 \le \|\operatorname{mk}(J, \langle x, x\rangle_A)\|`, obtained by
+taking the limit of {name}`norm_mk_idealSubmodule_sq_le_of_mem` along an increasing approximate unit
+of {lean}`J` and then the infimum over $`z \in J`. -/
 private theorem norm_mk_idealSubmodule_sq_le (x : E) :
     ‖(Submodule.Quotient.mk x : E ⧸ idealSubmodule J E)‖ ^ 2 ≤
       ‖TwoSidedIdeal.Quotient.mk J (inner A x x)‖ := by
@@ -473,8 +506,9 @@ private theorem norm_mk_idealSubmodule_sq_le (x : E) :
     norm_mk_idealSubmodule_sq_le_of_mem (J.mem_toNonUnitalStarSubalgebra.mp e.property)
       (Subtype.coe_le_coe.mpr he₀) (by simpa only [AddSubgroupClass.coe_norm] using he₁) x z
 
-/-- Lower bound in the quotient norm formula: `‖mk J ⟪x, x⟫_A‖ ≤ ‖mk x‖ ^ 2`, obtained by lifting
-`mk x` to representatives with norm arbitrarily close to `‖mk x‖`. -/
+/-- Lower bound in the quotient norm formula:
+$`\|\operatorname{mk}(J, \langle x, x\rangle_A)\| \le \|\operatorname{mk}(x)\|^2`, obtained by
+lifting $`\operatorname{mk}(x)` to representatives with norm arbitrarily close to $`\|mk x\|`. -/
 private theorem norm_mk_inner_le_norm_mk_idealSubmodule_sq (x : E) :
     ‖TwoSidedIdeal.Quotient.mk J (inner A x x)‖ ≤
       ‖(Submodule.Quotient.mk x : E ⧸ idealSubmodule J E)‖ ^ 2 := by
@@ -497,23 +531,23 @@ private theorem norm_mk_inner_le_norm_mk_idealSubmodule_sq (x : E) :
           (Real.sq_sqrt (norm_nonneg _)).symm
     _ ≤ ‖q‖ ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hle 2
 
-/-- Squared quotient norm formula on `E ⧸ idealSubmodule J E`:
-`‖mk x‖ ^ 2 = ‖mk J ⟪x, x⟫_A‖`. -/
+/-- Squared quotient norm formula on {lean}`E ⧸ idealSubmodule J E`:
+$`\|\operatorname{mk}(x)\|^2 = \|\operatorname{mk}(J, \langle x, x\rangle_A)\|`. -/
 theorem norm_mk_idealSubmodule_sq (x : E) :
     ‖(Submodule.Quotient.mk x : E ⧸ idealSubmodule J E)‖ ^ 2 =
       ‖TwoSidedIdeal.Quotient.mk J (inner A x x)‖ :=
   le_antisymm (norm_mk_idealSubmodule_sq_le J x) (norm_mk_inner_le_norm_mk_idealSubmodule_sq J x)
 
-/-- Quotient norm formula on `E ⧸ idealSubmodule J E`:
-`‖mk x‖ = √‖mk J ⟪x, x⟫_A‖`. -/
+/-- Quotient norm formula on {lean}`E ⧸ idealSubmodule J E`:
+$`\|\operatorname{mk}(x)\| = \sqrt{\|\operatorname{mk}(J, \langle x, x\rangle_A)\|}`. -/
 theorem norm_mk_idealSubmodule (x : E) :
     ‖(Submodule.Quotient.mk x : E ⧸ idealSubmodule J E)‖ =
       √‖TwoSidedIdeal.Quotient.mk J (inner A x x)‖ :=
   by rw [← norm_mk_idealSubmodule_sq J x, Real.sqrt_sq (norm_nonneg _)]
 
-/-- For any closed two-sided ideal `J` of `A`, `E ⧸ idealSubmodule J E` is a Hilbert
-`(A ⧸ J)`-module with respect to any `StarOrderedRing` partial order on `A ⧸ J` (such as
-`CStarAlgebra.spectralOrder (A ⧸ J)`). -/
+/-- For any closed two-sided ideal {lean}`J` of {lean}`A`, {lean}`E ⧸ idealSubmodule J E` is a
+Hilbert $`(A / J)`-module with respect to any {name}`StarOrderedRing` partial order on $`A / J`
+(such as {lean}`CStarAlgebra.spectralOrder (A ⧸ J)`). -/
 noncomputable instance instCStarModuleQuotient [PartialOrder (A ⧸ J)] [StarOrderedRing (A ⧸ J)] :
     CStarModule (A ⧸ J) (E ⧸ idealSubmodule J E) where
   toInner := inferInstance
@@ -560,8 +594,9 @@ section RightQuotientModule
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul Aᵐᵒᵖ E] [CStarModule Aᵐᵒᵖ E]
 
-/-- Induced right `(A ⧸ J)`-action on `E ⧸ idealSubmodule J.op E` for a right Hilbert `A`-module
-`CStarModule Aᵐᵒᵖ E`, transported from `Aᵐᵒᵖ ⧸ J.op` via `TwoSidedIdeal.Quotient.opEquiv`. -/
+/-- Induced right $`(A / J)`-action on {lean}`E ⧸ idealSubmodule J.op E` for a right Hilbert
+{lean}`A`-module {lean}`CStarModule Aᵐᵒᵖ E`, transported from {lean}`Aᵐᵒᵖ ⧸ J.op` via
+{name}`TwoSidedIdeal.Quotient.opEquiv`. -/
 noncomputable instance instSMulQuotientMulOpposite (J : TwoSidedIdeal A) :
     SMul (A ⧸ J)ᵐᵒᵖ (E ⧸ idealSubmodule J.op E) where
   smul u v := TwoSidedIdeal.Quotient.opEquiv J u • v
@@ -578,8 +613,8 @@ theorem op_mk_smul_mk (J : TwoSidedIdeal A) (a : A) (x : E) :
 
 variable (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
 
-/-- Induced `(A ⧸ J)ᵐᵒᵖ`-valued inner product on `E ⧸ idealSubmodule J.op E` for a closed two-sided
-ideal `J`, whose `unop` is `mk J ⟨x, y⟩_A`. -/
+/-- Induced $`(A / J)^{mop}`-valued inner product on {lean}`E ⧸ idealSubmodule J.op E` for a closed
+two-sided ideal {lean}`J`, whose {name}`unop` is $`mk J \langle x, y\rangle_A`. -/
 noncomputable instance instInnerQuotientMulOpposite :
     Inner (A ⧸ J)ᵐᵒᵖ (E ⧸ idealSubmodule J.op E) where
   inner u v := (TwoSidedIdeal.Quotient.opEquiv J).symm (inner (Aᵐᵒᵖ ⧸ J.op) u v)
@@ -612,8 +647,8 @@ theorem norm_mk_idealSubmodule_op (x : E) :
       √‖TwoSidedIdeal.Quotient.mk J (unop (inner Aᵐᵒᵖ x x))‖ :=
   by rw [← norm_mk_idealSubmodule_op_sq J x, Real.sqrt_sq (norm_nonneg _)]
 
-/-- Right Hilbert `(A ⧸ J)`-module structure on `E ⧸ idealSubmodule J.op E` for a closed two-sided
-ideal `J` of `A`. -/
+/-- Right Hilbert $`(A / J)`-module structure on {lean}`E ⧸ idealSubmodule J.op E` for a closed
+two-sided ideal {lean}`J` of {lean}`A`. -/
 noncomputable instance instCStarModuleQuotientMulOpposite [PartialOrder (A ⧸ J)]
     [StarOrderedRing (A ⧸ J)] :
     CStarModule (A ⧸ J)ᵐᵒᵖ (E ⧸ idealSubmodule J.op E) where
@@ -661,7 +696,7 @@ noncomputable instance instCStarModuleQuotientMulOpposite [PartialOrder (A ⧸ J
 
 end RightQuotientModule
 
-/-! ### Functoriality in `E` and in `J` -/
+/-! ### Functoriality in $`E` and in $`J` -/
 
 section FunctorialityTopological
 
@@ -677,8 +712,8 @@ variable {E F G : Type*}
   [TopologicalSpace G] [AddCommGroup G] [Module ℂ G] [ContinuousAdd G]
   [ContinuousConstSMul ℂ G] [SMul A G]
 
-/-- Any continuous `ℂ`-linear map commuting with the `A`-action maps `idealSubmodule J E` into
-`idealSubmodule J F`. -/
+/-- Any continuous $`\mathbb{C}`-linear map commuting with the {lean}`A`-action maps
+{lean}`idealSubmodule J E` into {lean}`idealSubmodule J F`. -/
 theorem map_mem_idealSubmodule (J : TwoSidedIdeal A) (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (a • x) = a • T x) {z : E} (hz : z ∈ idealSubmodule J E) :
     T z ∈ idealSubmodule J F := by
@@ -689,9 +724,9 @@ theorem map_mem_idealSubmodule (J : TwoSidedIdeal A) (T : E →L[ℂ] F)
     exact smul_mem_idealSubmodule ha (T x)
   exact hle hz
 
-/-- Descend a continuous `ℂ`-linear map `T : E →L[ℂ] F` commuting with the `A`-action to the
-quotients `E ⧸ idealSubmodule J E →L[ℂ] F ⧸ idealSubmodule J F`. For right modules, apply this at
-`J.op`. -/
+/-- Descend a continuous $`\mathbb{C}`-linear map {lean}`T : E →L[ℂ] F` commuting with the
+{lean}`A`-action to the quotients {lean}`E ⧸ idealSubmodule J E →L[ℂ] F ⧸ idealSubmodule J F`. For
+right modules, apply this at {lean}`J.op`. -/
 def quotientMapCLM (J : TwoSidedIdeal A) (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (a • x) = a • T x) :
     E ⧸ idealSubmodule J E →L[ℂ] F ⧸ idealSubmodule J F :=
@@ -723,9 +758,9 @@ theorem quotientMapCLM_comp (J : TwoSidedIdeal A) (S : F →L[ℂ] G)
       (quotientMapCLM J S hS).comp (quotientMapCLM J T hT) := by
   ext v; obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ v; rfl
 
-/-- Canonical continuous `ℂ`-linear quotient map
-`E ⧸ idealSubmodule J₁ E →L[ℂ] E ⧸ idealSubmodule J₂ E` induced by an inclusion `J₁ ≤ J₂` of
-two-sided ideals. -/
+/-- Canonical continuous $`\mathbb{C}`-linear quotient map
+{lean}`E ⧸ idealSubmodule J₁ E →L[ℂ] E ⧸ idealSubmodule J₂ E` induced by an inclusion $`J_1 \le J_2`
+of two-sided ideals. -/
 def quotientFactorCLM {J₁ J₂ : TwoSidedIdeal A} (h : J₁ ≤ J₂) :
     E ⧸ idealSubmodule J₁ E →L[ℂ] E ⧸ idealSubmodule J₂ E :=
   (idealSubmodule J₁ E).liftQL (idealSubmodule J₂ E).mkQL fun z hz => by
@@ -746,8 +781,8 @@ theorem quotientFactorCLM_surjective {J₁ J₂ : TwoSidedIdeal A} (h : J₁ ≤
     Function.Surjective (quotientFactorCLM (E := E) h) := fun u =>
   let ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ u; ⟨Submodule.Quotient.mk x, hx⟩
 
-/-- The kernel of `quotientFactorCLM h` is the image of `idealSubmodule J₂ E` under
-`(idealSubmodule J₁ E).mkQ`. -/
+/-- The kernel of {lean}`quotientFactorCLM (E := E) h` is the image of {lean}`idealSubmodule J₂ E`
+under {lean}`(idealSubmodule J₁ E).mkQ`. -/
 theorem ker_quotientFactorCLM {J₁ J₂ : TwoSidedIdeal A} (h : J₁ ≤ J₂) :
     (quotientFactorCLM (E := E) h).ker =
       (idealSubmodule J₂ E).map (idealSubmodule J₁ E).mkQ := by
@@ -767,8 +802,8 @@ theorem quotientFactorCLM_comp {J₁ J₂ J₃ : TwoSidedIdeal A} (h₁ : J₁ �
       quotientFactorCLM (h₁.trans h₂) := by
   ext u; obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ u; rfl
 
-/-- Naturality of `quotientMapCLM` and `quotientFactorCLM`: functoriality in `E` and in `J`
-commute. -/
+/-- Naturality of {name}`quotientMapCLM` and {name}`quotientFactorCLM`: functoriality in {lean}`E`
+and in $`J` commute. -/
 theorem quotientFactorCLM_comp_quotientMapCLM {J₁ J₂ : TwoSidedIdeal A} (h : J₁ ≤ J₂)
     (T : E →L[ℂ] F) (hT : ∀ (a : A) (x : E), T (a • x) = a • T x) :
     (quotientFactorCLM h).comp (quotientMapCLM J₁ T hT) =
@@ -788,8 +823,9 @@ variable {E F : Type*}
   [ContinuousConstSMul ℂ E] [SMul A E]
   [TopologicalSpace F] [T1Space F] [AddCommGroup F] [Module ℂ F]
 
-/-- A continuous `ℂ`-linear map `T : E →L[ℂ] F` equivariant along `TwoSidedIdeal.Quotient.mk J`
-into an `(A ⧸ J)`-module `F` vanishes on `idealSubmodule J E`. -/
+/-- A continuous $`\mathbb{C}`-linear map {lean}`T : E →L[ℂ] F` equivariant along
+{lean}`TwoSidedIdeal.Quotient.mk J` into an $`(A / J)`-module {lean}`F` vanishes on
+{lean}`idealSubmodule J E`. -/
 theorem idealSubmodule_le_ker_of_smul_mk (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J) F]
     (T : E →L[ℂ] F) (hT : ∀ (a : A) (x : E), T (a • x) = TwoSidedIdeal.Quotient.mk J a • T x) :
     idealSubmodule J E ≤ LinearMap.ker T.toLinearMap := by
@@ -797,9 +833,11 @@ theorem idealSubmodule_le_ker_of_smul_mk (J : TwoSidedIdeal A) [SMulWithZero (A 
   rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe, hT,
     TwoSidedIdeal.Quotient.eq_zero_iff_mem.mpr ha, zero_smul]
 
-/-- Descend a continuous `ℂ`-linear map `T : E →L[ℂ] F` equivariant along `mk J` into an
-arbitrary `(A ⧸ J)`-module `F` through `E ⧸ idealSubmodule J E`. When `F` is a
-`CStarModule (A ⧸ J) F`, install `CStarModule.smulWithZero (A ⧸ J) F` to supply `SMulWithZero`. -/
+/-- Descend a continuous $`\mathbb{C}`-linear map {lean}`T : E →L[ℂ] F` equivariant along
+{lean}`TwoSidedIdeal.Quotient.mk J` into an arbitrary $`(A / J)`-module {lean}`F` through
+{lean}`E ⧸ idealSubmodule J E`. When {lean}`F` is a Hilbert C⋆-module over $`A / J`
+({name}`CStarModule`), install {name}`CStarModule.smulWithZero` for $`A / J` and {lean}`F` to supply
+{name}`SMulWithZero`. -/
 def quotientLiftCLM (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J) F] (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (a • x) = TwoSidedIdeal.Quotient.mk J a • T x) :
     E ⧸ idealSubmodule J E →L[ℂ] F :=
@@ -835,8 +873,8 @@ variable {E F : Type*}
   [ContinuousConstSMul ℂ E] [SMul Aᵐᵒᵖ E]
   [TopologicalSpace F] [T1Space F] [AddCommGroup F] [Module ℂ F]
 
-/-- Right-module form: a continuous `ℂ`-linear map `T : E →L[ℂ] F` equivariant along
-`op ∘ TwoSidedIdeal.Quotient.mk J` vanishes on `idealSubmodule J.op E`. -/
+/-- Right-module form: a continuous $`\mathbb{C}`-linear map {lean}`T : E →L[ℂ] F` equivariant along
+{lean}`op ∘ TwoSidedIdeal.Quotient.mk J` vanishes on {lean}`idealSubmodule J.op E`. -/
 theorem idealSubmodule_op_le_ker_of_op_smul_mk (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J)ᵐᵒᵖ F]
     (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (op a • x) = op (TwoSidedIdeal.Quotient.mk J a) • T x) :
@@ -847,8 +885,9 @@ theorem idealSubmodule_op_le_ker_of_op_smul_mk (J : TwoSidedIdeal A) [SMulWithZe
     TwoSidedIdeal.Quotient.eq_zero_iff_mem.mpr (by simpa [TwoSidedIdeal.mem_op_iff] using hu),
     op_zero, zero_smul]
 
-/-- Right-module form: descend a continuous `ℂ`-linear map `T : E →L[ℂ] F` equivariant along
-`op ∘ mk J` into an arbitrary right `(A ⧸ J)`-module `F` through `E ⧸ idealSubmodule J.op E`. -/
+/-- Right-module form: descend a continuous $`\mathbb{C}`-linear map {lean}`T : E →L[ℂ] F`
+equivariant along $`op \circ mk J` into an arbitrary right $`(A / J)`-module {lean}`F` through
+{lean}`E ⧸ idealSubmodule J.op E`. -/
 def quotientLiftOpCLM (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J)ᵐᵒᵖ F] (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (op a • x) = op (TwoSidedIdeal.Quotient.mk J a) • T x) :
     E ⧸ idealSubmodule J.op E →L[ℂ] F :=
@@ -887,8 +926,8 @@ variable {E F : Type*}
   [SeminormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E]
   [SeminormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F]
 
-/-- Passing to the quotient modulo `E J` does not increase operator norm:
-`‖quotientMapCLM J T hT‖ ≤ ‖T‖`. -/
+/-- Passing to the quotient modulo $`E J` does not increase operator norm:
+{lean}`‖quotientMapCLM J T hT‖ ≤ ‖T‖`. -/
 theorem norm_quotientMapCLM_le (J : TwoSidedIdeal A) (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (a • x) = a • T x) :
     ‖quotientMapCLM J T hT‖ ≤ ‖T‖ :=
@@ -951,7 +990,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
 
-/-- `quotientMapCLM J T hT` is `(A ⧸ J)`-linear. -/
+/-- {lean}`quotientMapCLM J T hT` is $`(A / J)`-linear. -/
 @[simp]
 theorem quotientMapCLM_smul (J : TwoSidedIdeal A) (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (a • x) = a • T x) (q : A ⧸ J) (v : E ⧸ idealSubmodule J E) :
@@ -960,8 +999,8 @@ theorem quotientMapCLM_smul (J : TwoSidedIdeal A) (T : E →L[ℂ] F)
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ v
   rw [mk_smul_mk, quotientMapCLM_mk, hT, quotientMapCLM_mk, mk_smul_mk]
 
-/-- An `A`-linear map preserving `A`-valued inner products induces an inner-product-preserving map
-on `E ⧸ idealSubmodule J E`. -/
+/-- An {lean}`A`-linear map preserving {lean}`A`-valued inner products induces an
+inner-product-preserving map on {lean}`E ⧸ idealSubmodule J E`. -/
 theorem inner_quotientMapCLM_of_inner_eq (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
     (T : E →L[ℂ] F) (hT : ∀ (a : A) (x : E), T (a • x) = a • T x)
     (hinner : ∀ x y : E, inner A (T x) (T y) = inner A x y)
@@ -971,7 +1010,8 @@ theorem inner_quotientMapCLM_of_inner_eq (J : TwoSidedIdeal A) [IsClosed (J : Se
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ v
   rw [quotientMapCLM_mk, quotientMapCLM_mk, inner_mk_mk, inner_mk_mk, hinner]
 
-/-- An `A`-linear map preserving `A`-valued inner products descends to an isometry on quotients. -/
+/-- An {lean}`A`-linear map preserving {lean}`A`-valued inner products descends to an isometry on
+quotients. -/
 theorem isometry_quotientMapCLM (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
     (T : E →L[ℂ] F) (hT : ∀ (a : A) (x : E), T (a • x) = a • T x)
     (hinner : ∀ x y : E, inner A (T x) (T y) = inner A x y) :
@@ -980,9 +1020,11 @@ theorem isometry_quotientMapCLM (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ u
   rw [quotientMapCLM_mk, norm_mk_idealSubmodule, norm_mk_idealSubmodule, hinner]
 
-/-- Pointwise adjoint identity on quotients, without requiring an order on `A ⧸ J`: if `T` and `S`
-commute with the `A`-action and satisfy `⟪T x, y⟫_A = ⟪x, S y⟫_A`, then
-`⟪quotientMapCLM J T hT u, v⟫_{A ⧸ J} = ⟪u, quotientMapCLM J S hS v⟫_{A ⧸ J}`. -/
+/-- Pointwise adjoint identity on quotients, without requiring an order on $`A / J`: if {lean}`T`
+and {lean}`S` commute with the {lean}`A`-action and satisfy
+$`\langle T(x), y\rangle_A = \langle x, S(y)\rangle_A`, then
+$`\langle \operatorname{quotientMapCLM}(J, T, hT, u), v\rangle_{A / J} = \langle u, \operatorname{quotientMapCLM}(J, S, hS, v)\rangle_{A / J}`.
+-/
 theorem inner_quotientMapCLM_adjoint (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
     {T : E →L[ℂ] F} (hT : ∀ (a : A) (x : E), T (a • x) = a • T x)
     {S : F →L[ℂ] E} (hS : ∀ (a : A) (y : F), S (a • y) = a • S y)
@@ -994,8 +1036,8 @@ theorem inner_quotientMapCLM_adjoint (J : TwoSidedIdeal A) [IsClosed (J : Set A)
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ v
   rw [quotientMapCLM_mk, quotientMapCLM_mk, inner_mk_mk, inner_mk_mk, hinner]
 
-/-- Adjoint pairs of bounded operators between Hilbert `A`-modules descend to adjoint pairs between
-the quotient Hilbert `(A ⧸ J)`-modules. -/
+/-- Adjoint pairs of bounded operators between Hilbert {lean}`A`-modules descend to adjoint pairs
+between the quotient Hilbert $`(A / J)`-modules. -/
 theorem isAdjointPair_quotientMapCLM (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
     [PartialOrder (A ⧸ J)] [StarOrderedRing (A ⧸ J)]
     {T : E →L[ℂ] F} {S : F →L[ℂ] E}
@@ -1010,7 +1052,8 @@ theorem isAdjointPair_quotientMapCLM (J : TwoSidedIdeal A) [IsClosed (J : Set A)
     inner_quotientMapCLM_adjoint J h.map_smul_coeff_cstarModule
       h.symm_cstarModule.map_smul_coeff_cstarModule h.inner_eq_cstarModule
 
-/-- `quotientFactorCLM h` intertwines the quotient actions along `TwoSidedIdeal.Quotient.factor h`.
+/-- {lean}`quotientFactorCLM (E := E) h` intertwines the quotient actions along
+{lean}`TwoSidedIdeal.Quotient.factor h`.
 -/
 @[simp]
 theorem quotientFactorCLM_smul {J₁ J₂ : TwoSidedIdeal A} (h : J₁ ≤ J₂) (q : A ⧸ J₁)
@@ -1022,8 +1065,8 @@ theorem quotientFactorCLM_smul {J₁ J₂ : TwoSidedIdeal A} (h : J₁ ≤ J₂)
   rw [mk_smul_mk, quotientFactorCLM_mk, TwoSidedIdeal.Quotient.factor_mk, quotientFactorCLM_mk,
     mk_smul_mk]
 
-/-- `quotientFactorCLM h` intertwines the quotient inner products along
-`TwoSidedIdeal.Quotient.factorStarAlgHom h`. -/
+/-- {lean}`quotientFactorCLM (E := E) h` intertwines the quotient inner products along
+{lean}`TwoSidedIdeal.Quotient.factorStarAlgHom h`. -/
 theorem inner_quotientFactorCLM {J₁ J₂ : TwoSidedIdeal A} [IsClosed (J₁ : Set A)]
     [IsClosed (J₂ : Set A)] (h : J₁ ≤ J₂) (u v : E ⧸ idealSubmodule J₁ E) :
     inner (A ⧸ J₂) (quotientFactorCLM h u) (quotientFactorCLM h v) =
@@ -1041,7 +1084,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul Aᵐᵒᵖ E] [CStarModule Aᵐᵒᵖ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul Aᵐᵒᵖ F] [CStarModule Aᵐᵒᵖ F]
 
-/-- Right-module `(A ⧸ J)ᵐᵒᵖ`-linearity of `quotientMapCLM J.op T hT`. -/
+/-- Right-module $`(A / J)^{mop}`-linearity of {lean}`quotientMapCLM J.op T hT`. -/
 @[simp]
 theorem quotientMapCLM_op_smul (J : TwoSidedIdeal A) (T : E →L[ℂ] F)
     (hT : ∀ (u : Aᵐᵒᵖ) (x : E), T (u • x) = u • T x) (q : (A ⧸ J)ᵐᵒᵖ)
@@ -1052,8 +1095,8 @@ theorem quotientMapCLM_op_smul (J : TwoSidedIdeal A) (T : E →L[ℂ] F)
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ v
   rw [op_mk_smul_mk, quotientMapCLM_mk, hT, quotientMapCLM_mk, op_mk_smul_mk]
 
-/-- A right `A`-linear map preserving `Aᵐᵒᵖ`-valued inner products preserves the transported
-`(A ⧸ J)ᵐᵒᵖ`-valued inner product on right quotients. -/
+/-- A right {lean}`A`-linear map preserving $`A^{mop}`-valued inner products preserves the
+transported $`(A / J)^{mop}`-valued inner product on right quotients. -/
 theorem inner_quotientMapCLM_op_of_inner_eq (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
     (T : E →L[ℂ] F) (hT : ∀ (u : Aᵐᵒᵖ) (x : E), T (u • x) = u • T x)
     (hinner : ∀ x y : E, inner Aᵐᵒᵖ (T x) (T y) = inner Aᵐᵒᵖ x y)
@@ -1065,7 +1108,7 @@ theorem inner_quotientMapCLM_op_of_inner_eq (J : TwoSidedIdeal A) [IsClosed (J :
   exact unop_injective (by
     rw [quotientMapCLM_mk, quotientMapCLM_mk, unop_inner_mk_mk, unop_inner_mk_mk, hinner])
 
-/-- Pointwise adjoint identity on right quotients, without requiring an order on `A ⧸ J`. -/
+/-- Pointwise adjoint identity on right quotients, without requiring an order on $`A / J`. -/
 theorem inner_quotientMapCLM_op_adjoint (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
     {T : E →L[ℂ] F} (hT : ∀ (u : Aᵐᵒᵖ) (x : E), T (u • x) = u • T x)
     {S : F →L[ℂ] E} (hS : ∀ (u : Aᵐᵒᵖ) (y : F), S (u • y) = u • S y)
@@ -1078,8 +1121,8 @@ theorem inner_quotientMapCLM_op_adjoint (J : TwoSidedIdeal A) [IsClosed (J : Set
   exact unop_injective (by
     rw [quotientMapCLM_mk, quotientMapCLM_mk, unop_inner_mk_mk, unop_inner_mk_mk, hinner])
 
-/-- Adjoint pairs of bounded operators between right Hilbert `A`-modules descend to adjoint pairs
-between the right quotient Hilbert `(A ⧸ J)`-modules. -/
+/-- Adjoint pairs of bounded operators between right Hilbert {lean}`A`-modules descend to adjoint
+pairs between the right quotient Hilbert $`(A / J)`-modules. -/
 theorem isAdjointPair_quotientMapCLM_op (J : TwoSidedIdeal A) [IsClosed (J : Set A)]
     [PartialOrder (A ⧸ J)] [StarOrderedRing (A ⧸ J)]
     {T : E →L[ℂ] F} {S : F →L[ℂ] E}
@@ -1094,8 +1137,8 @@ theorem isAdjointPair_quotientMapCLM_op (J : TwoSidedIdeal A) [IsClosed (J : Set
     inner_quotientMapCLM_op_adjoint J h.map_smul_coeff_cstarModule
       h.symm_cstarModule.map_smul_coeff_cstarModule h.inner_eq_cstarModule
 
-/-- `quotientFactorCLM` at `J₁.op ≤ J₂.op` intertwines the right quotient actions along
-`TwoSidedIdeal.Quotient.factor`. -/
+/-- {name}`quotientFactorCLM` at {lean}`J₁.op ≤ J₂.op` intertwines the right quotient actions along
+{name}`TwoSidedIdeal.Quotient.factor`. -/
 @[simp]
 theorem quotientFactorCLM_op_smul {J₁ J₂ : TwoSidedIdeal A} (h : J₁.op ≤ J₂.op)
     (q : (A ⧸ J₁)ᵐᵒᵖ) (u : E ⧸ idealSubmodule J₁.op E) :
@@ -1108,8 +1151,8 @@ theorem quotientFactorCLM_op_smul {J₁ J₂ : TwoSidedIdeal A} (h : J₁.op ≤
   rw [op_mk_smul_mk, quotientFactorCLM_mk, unop_op, TwoSidedIdeal.Quotient.factor_mk,
     quotientFactorCLM_mk, op_mk_smul_mk]
 
-/-- `quotientFactorCLM` at `J₁.op ≤ J₂.op` intertwines the right quotient inner products along
-`TwoSidedIdeal.Quotient.factorStarAlgHom`. -/
+/-- {name}`quotientFactorCLM` at {lean}`J₁.op ≤ J₂.op` intertwines the right quotient inner products
+along {name}`TwoSidedIdeal.Quotient.factorStarAlgHom`. -/
 theorem inner_quotientFactorCLM_op {J₁ J₂ : TwoSidedIdeal A} [IsClosed (J₁ : Set A)]
     [IsClosed (J₂ : Set A)] (h : J₁.op ≤ J₂.op) (u v : E ⧸ idealSubmodule J₁.op E) :
     inner (A ⧸ J₂)ᵐᵒᵖ (quotientFactorCLM h u) (quotientFactorCLM h v) =
@@ -1129,7 +1172,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
   [TopologicalSpace F] [T1Space F] [AddCommGroup F] [Module ℂ F]
 
-/-- `quotientLiftCLM J T hT` is `(A ⧸ J)`-linear. -/
+/-- {lean}`quotientLiftCLM J T hT` is $`(A / J)`-linear. -/
 @[simp]
 theorem quotientLiftCLM_smul (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J) F] (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (a • x) = TwoSidedIdeal.Quotient.mk J a • T x)
@@ -1139,8 +1182,9 @@ theorem quotientLiftCLM_smul (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J) F] (T
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ v
   rw [mk_smul_mk, quotientLiftCLM_mk, hT, quotientLiftCLM_mk]
 
-/-- Unique `(A ⧸ J)`-equivariant factorization through `E →L[ℂ] E ⧸ idealSubmodule J E` for a
-continuous `ℂ`-linear map `T : E →L[ℂ] F` equivariant along `TwoSidedIdeal.Quotient.mk J`. -/
+/-- Unique $`(A / J)`-equivariant factorization through {lean}`E →L[ℂ] E ⧸ idealSubmodule J E` for a
+continuous $`\mathbb{C}`-linear map {lean}`T : E →L[ℂ] F` equivariant along
+{lean}`TwoSidedIdeal.Quotient.mk J`. -/
 theorem existsUnique_quotientLiftCLM (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J) F] (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (a • x) = TwoSidedIdeal.Quotient.mk J a • T x) :
     ∃! L : E ⧸ idealSubmodule J E →L[ℂ] F,
@@ -1158,7 +1202,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul Aᵐᵒᵖ E] [CStarModule Aᵐᵒᵖ E]
   [TopologicalSpace F] [T1Space F] [AddCommGroup F] [Module ℂ F]
 
-/-- Right-module form: `quotientLiftOpCLM J T hT` is `(A ⧸ J)ᵐᵒᵖ`-linear. -/
+/-- Right-module form: {lean}`quotientLiftOpCLM J T hT` is $`(A / J)^{mop}`-linear. -/
 @[simp]
 theorem quotientLiftOpCLM_smul (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J)ᵐᵒᵖ F]
     (T : E →L[ℂ] F)
@@ -1170,9 +1214,9 @@ theorem quotientLiftOpCLM_smul (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J)ᵐ�
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ v
   rw [op_mk_smul_mk, quotientLiftOpCLM_mk, hT, quotientLiftOpCLM_mk]
 
-/-- Right-module form: unique `(A ⧸ J)ᵐᵒᵖ`-equivariant factorization through
-`E →L[ℂ] E ⧸ idealSubmodule J.op E` for a continuous `ℂ`-linear map `T : E →L[ℂ] F` equivariant
-along `op ∘ TwoSidedIdeal.Quotient.mk J`. -/
+/-- Right-module form: unique $`(A / J)^{mop}`-equivariant factorization through
+{lean}`E →L[ℂ] E ⧸ idealSubmodule J.op E` for a continuous $`\mathbb{C}`-linear map
+{lean}`T : E →L[ℂ] F` equivariant along {lean}`op ∘ TwoSidedIdeal.Quotient.mk J`. -/
 theorem existsUnique_quotientLiftOpCLM (J : TwoSidedIdeal A) [SMulWithZero (A ⧸ J)ᵐᵒᵖ F]
     (T : E →L[ℂ] F)
     (hT : ∀ (a : A) (x : E), T (op a • x) = op (TwoSidedIdeal.Quotient.mk J a) • T x) :

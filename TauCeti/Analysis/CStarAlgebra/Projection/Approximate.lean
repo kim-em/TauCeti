@@ -11,6 +11,9 @@ import Mathlib.Analysis.CStarAlgebra.Unitization
 import TauCeti.Algebra.Algebra.Unitization
 import TauCeti.Algebra.Star.PartialIsometry
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.InvSqrtOneSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections from approximate data
@@ -18,40 +21,42 @@ import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.InvSqrtOneSub
 The perturbation steps that replace approximate projections and approximate partial isometries in
 a C⋆-algebra, possibly without unit, by exact ones.
 
-* **Rounding.** A self-adjoint element `x` with `‖x - x * x‖ ≤ δ < 1/4` is within `2δ` of a star
-  projection (`TauCeti.exists_isStarProjection_norm_sub_le`): the spectral projection
-  `χ_{[1/2, ∞)}(x)`, computed in the unitization and lying in the algebra since the indicator
-  vanishes at `0`.
-* **Approximate partial isometries.** Let `p` be a star projection and `w * p = w` with
-  `‖w⋆w - p‖ < 1`. In the unitization, `h = p - w⋆w` has norm `< 1`, so `c = (1 - h) ^ (-1 / 2)`
-  exists and commutes with `p`; the polar part `v = w c` has `v⋆v = p`, `vv⋆ w = w`, and
-  `q * v = v` whenever `q * w = w`
-  (`IsStarProjection.exists_star_mul_self_eq_and_mul_eq_of_norm_star_mul_self_sub_lt_one`).
-  If moreover `q` is a star projection, `w = q w p` and `‖ww⋆ - q‖ < 1`, then `p` and `q` are
-  Murray–von Neumann equivalent
-  (`IsStarProjection.exists_star_mul_self_eq_of_norm_star_mul_self_sub_lt_one`): `e = q - vv⋆`
-  satisfies `e = e (q - ww⋆)`, so `‖e‖ ≤ ‖e‖ ‖ww⋆ - q‖` forces `e = 0`.
-* **Estimates.** An element within `η ≤ 1` of a projection has defect `‖x - x * x‖ ≤ 4η`
-  (`IsStarProjection.norm_sub_mul_self_le`), and compressing an element within `η ≤ 1` of a
-  partial isometry `v` between its final and initial projections gives an approximate partial
-  isometry with defects at most `3η` (`IsStarProjection.norm_compress_sub_le`).
+* *Rounding.* A self-adjoint element $`x` with $`\|x - x \cdot x\| \le \delta < 1/4` is within
+  $`2\delta` of a star projection ({forward}`TauCeti.exists_isStarProjection_norm_sub_le`): the
+  spectral projection $`\chi_{[1/2, \infty)}(x)`, computed in the unitization and lying in the
+  algebra since the indicator vanishes at $`0`.
+* *Approximate partial isometries.* Let $`p` be a star projection and $`w \cdot p = w` with
+  $`\|w^\star w - p\| < 1`. In the unitization, $`h = p - w^\star w` has norm $`< 1`, so
+  $`c = (1 - h)^{-1 / 2}` exists and commutes with $`p`; the polar part $`v = w c` has
+  $`v^\star v = p`, $`v v^\star w = w`, and $`q \cdot v = v` whenever $`q \cdot w = w`
+  ({forward}`IsStarProjection.exists_star_mul_self_eq_and_mul_eq_of_norm_star_mul_self_sub_lt_one`).
+  If moreover $`q` is a star projection, $`w = q w p` and $`\|w w^\star - q\| < 1`, then $`p` and
+  $`q` are Murray–von Neumann equivalent
+  ({forward}`IsStarProjection.exists_star_mul_self_eq_of_norm_star_mul_self_sub_lt_one`):
+  $`e = q - v v^\star` satisfies $`e = e (q - w w^\star)`, so
+  $`\|e\| \le \|e\| \, \|w w^\star - q\|` forces $`e = 0`.
+* *Estimates.* An element within $`\eta \le 1` of a projection has defect
+  $`\|x - x \cdot x\| \le 4\eta` ({forward}`IsStarProjection.norm_sub_mul_self_le`), and compressing
+  an element within $`\eta \le 1` of a partial isometry $`v` between its final and initial
+  projections gives an approximate partial isometry with defects at most $`3\eta`
+  ({forward}`IsStarProjection.norm_compress_sub_le`).
 
-These are the perturbation steps of the continuity of `K₀` along C⋆-inductive limits and of the
+These are the perturbation steps of the continuity of $`K_0` along C⋆-inductive limits and of the
 comparison of Cuntz and Murray–von Neumann subequivalence of projections.
 
 ## Main statements
 
-* `TauCeti.exists_isStarProjection_norm_sub_le`: rounding an almost-projection.
-* `IsStarProjection.exists_star_mul_self_eq_and_mul_eq_of_norm_star_mul_self_sub_lt_one`: the
-  polar part of an approximate partial isometry.
-* `IsStarProjection.exists_star_mul_self_eq_of_norm_star_mul_self_sub_lt_one`: projections joined
-  by an approximate partial isometry are Murray–von Neumann equivalent.
-* `IsStarProjection.norm_sub_mul_self_le`, `IsStarProjection.norm_compress_sub_le`: the defect
-  estimates.
+* {forward}`TauCeti.exists_isStarProjection_norm_sub_le`: rounding an almost-projection.
+* {forward}`IsStarProjection.exists_star_mul_self_eq_and_mul_eq_of_norm_star_mul_self_sub_lt_one`:
+  the polar part of an approximate partial isometry.
+* {forward}`IsStarProjection.exists_star_mul_self_eq_of_norm_star_mul_self_sub_lt_one`: projections
+  joined by an approximate partial isometry are Murray–von Neumann equivalent.
+* {forward}`IsStarProjection.norm_sub_mul_self_le`,
+  {forward}`IsStarProjection.norm_compress_sub_le`: the defect estimates.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   5.2.4.
 -/
 
@@ -65,8 +70,9 @@ section Rounding
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- **Rounding an almost-projection, without unit.** A self-adjoint element `x` of a C⋆-algebra,
-possibly without unit, with `‖x - x * x‖ ≤ δ < 1/4` is within `2δ` of a star projection. -/
+/-- *Rounding an almost-projection, without unit.* A self-adjoint element {lean}`x` of a C⋆-algebra,
+possibly without unit, with $`\|x - x \cdot x\| \le \delta < 1/4` is within $`2\delta` of a star
+projection. -/
 theorem exists_isStarProjection_norm_sub_le {x : A} (hx : IsSelfAdjoint x) {δ : ℝ}
     (hδ : ‖x - x * x‖ ≤ δ) (hδ4 : δ < 1 / 4) :
     ∃ p : A, IsStarProjection p ∧ ‖x - p‖ ≤ 2 * δ := by
@@ -92,9 +98,9 @@ section Unital
 
 variable {A : Type*} [CStarAlgebra A] {p q w : A}
 
-/-- **Polar part of an approximate partial isometry, unital case.** If `w * p = w`, `q * w = w`
-and `‖w⋆w - p‖ < 1`, then `v = w (1 - p + w⋆w) ^ (-1 / 2)` has `v⋆v = p`, `v * p = v`,
-`q * v = v` and `vv⋆ w = w`. -/
+/-- *Polar part of an approximate partial isometry, unital case.* If $`w \cdot p = w`,
+$`q \cdot w = w` and $`\|w^\star w - p\| < 1`, then $`v = w (1 - p + w^\star w)^{-1 / 2}` has
+$`v^\star v = p`, $`v \cdot p = v`, $`q \cdot v = v` and $`v v^\star w = w`. -/
 private theorem exists_star_mul_self_eq_and_mul_eq_of_norm_star_mul_self_sub_lt_one_of_unital
     (hp : IsStarProjection p) (hwp : w * p = w) (hqw : q * w = w)
     (h₁ : ‖star w * w - p‖ < 1) :
@@ -131,9 +137,9 @@ end Unital
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] {p q w : A}
 
-/-- **Polar part of an approximate partial isometry.** Let `p` be a star projection of a
-C⋆-algebra, possibly without unit, and `w * p = w` with `‖w⋆w - p‖ < 1`, and let `q * w = w`.
-Then some `v` has `v⋆v = p`, `q * v = v` and `vv⋆ w = w`. -/
+/-- *Polar part of an approximate partial isometry.* Let {lean}`p` be a star projection of a
+C⋆-algebra, possibly without unit, and $`w \cdot p = w` with $`\|w^\star w - p\| < 1`, and let
+$`q \cdot w = w`. Then some $`v` has $`v^\star v = p`, $`q \cdot v = v` and $`v v^\star w = w`. -/
 theorem exists_star_mul_self_eq_and_mul_eq_of_norm_star_mul_self_sub_lt_one
     (hp : IsStarProjection p) (hwp : w * p = w) (hqw : q * w = w)
     (h₁ : ‖star w * w - p‖ < 1) :
@@ -153,9 +159,10 @@ theorem exists_star_mul_self_eq_and_mul_eq_of_norm_star_mul_self_sub_lt_one
   · rw [Unitization.inr_mul, hv, hqu]
   · rw [Unitization.inr_mul, Unitization.inr_mul, Unitization.inr_star, hv, huw]
 
-/-- **Approximate partial isometries give equivalences.** Let `p` and `q` be star projections of
-a C⋆-algebra, possibly without unit, and `w = q w p` with `‖w⋆w - p‖ < 1` and `‖ww⋆ - q‖ < 1`.
-Then `star v * v = p` and `v * star v = q` for some `v`. -/
+/-- *Approximate partial isometries give equivalences.* Let {lean}`p` and {lean}`q` be star
+projections of a C⋆-algebra, possibly without unit, and $`w = q w p` with $`\|w^\star w - p\| < 1`
+and $`\|w w^\star - q\| < 1`. Then $`\operatorname{star}(v) \cdot v = p` and
+$`v \cdot \operatorname{star}(v) = q` for some $`v`. -/
 theorem exists_star_mul_self_eq_of_norm_star_mul_self_sub_lt_one (hp : IsStarProjection p)
     (hq : IsStarProjection q) (hw : q * w * p = w) (h₁ : ‖star w * w - p‖ < 1)
     (h₂ : ‖w * star w - q‖ < 1) : ∃ v : A, star v * v = p ∧ v * star v = q := by
@@ -180,8 +187,8 @@ theorem exists_star_mul_self_eq_of_norm_star_mul_self_sub_lt_one (hp : IsStarPro
   have he0 : e = 0 := norm_le_zero_iff.1 (by nlinarith [norm_nonneg e])
   exact ⟨v, hv₁, (sub_eq_zero.1 he0).symm⟩
 
-/-- **Defect near a projection.** If `‖x - p‖ ≤ η ≤ 1` for a star projection `p`, then
-`‖x - x * x‖ ≤ 4 η`. -/
+/-- *Defect near a projection.* If $`\|x - p\| \le \eta \le 1` for a star projection {lean}`p`, then
+{lean}`‖x - x * x‖ ≤ 4 * η`. -/
 theorem norm_sub_mul_self_le {x : A} (hp : IsStarProjection p) {η : ℝ} (hx : ‖x - p‖ ≤ η)
     (hη : η ≤ 1) : ‖x - x * x‖ ≤ 4 * η := by
   set d := x - p with hd
@@ -202,9 +209,11 @@ theorem norm_sub_mul_self_le {x : A} (hp : IsStarProjection p) {η : ℝ} (hx : 
     _ ≤ η + (1 * η + η * 1 + η * η) := by gcongr
     _ ≤ 4 * η := by nlinarith [norm_nonneg d]
 
-/-- **Compressing an approximate partial isometry.** Let `p` be a star projection, `v⋆v = p` (so
-`v` is a partial isometry), `vv⋆ = q` and `‖y - v‖ ≤ η ≤ 1`. Then the compression `q y p`
-has `‖(q y p)⋆ (q y p) - p‖ ≤ 3 η` and `‖(q y p) (q y p)⋆ - q‖ ≤ 3 η`. -/
+/-- *Compressing an approximate partial isometry.* Let {lean}`p` be a star projection,
+$`v^\star v = p` (so {lean}`v` is a partial isometry), $`v v^\star = q` and
+$`\|y - v\| \le \eta \le 1`. Then the compression {lean}`q * y * p` has
+{lean}`‖star (q * y * p) * (q * y * p) - p‖ ≤ 3 * η` and
+{lean}`‖q * y * p * star (q * y * p) - q‖ ≤ 3 * η`. -/
 theorem norm_compress_sub_le {v y : A} (hp : IsStarProjection p) (hv₁ : star v * v = p)
     (hv₂ : v * star v = q) {η : ℝ} (hy : ‖y - v‖ ≤ η) (hη : η ≤ 1) :
     ‖star (q * y * p) * (q * y * p) - p‖ ≤ 3 * η ∧

@@ -6,25 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modulus of adjointable operators
 
-For a rectangular adjointable operator `T : TauCeti.AdjointableMap A E F` on a complete Hilbert
-C⋆-module `E`, the operator `T* ∘ T` is positive in the C⋆-algebra `L_A(E)`
-(`TauCeti.AdjointableMap.adjoint_comp_self_nonneg`), so it has a positive square root. This file
-develops the basic API of the resulting operator modulus `|T| = √(T* ∘ T)`.
+For a rectangular adjointable operator $`T` of type {name}`TauCeti.AdjointableMap` $`A\ E\ F` on a
+complete Hilbert C⋆-module $`E`, the operator $`T^* \circ T` is positive in the C⋆-algebra $`L_A(E)`
+({name}`TauCeti.AdjointableMap.adjoint_comp_self_nonneg`), so it has a positive square root. This
+file develops the basic API of the resulting operator modulus $`|T| = \sqrt{T^* \circ T}`.
 
 ## Main declarations
 
-* `TauCeti.AdjointableMap.abs`: the modulus `|T| = CFC.sqrt (T.adjoint.comp T)` in `L_A(E)` for
-  `T : L_A(E, F)`, satisfying `⟪|T| x, |T| y⟫_A = ⟪T x, T y⟫_A` (`inner_abs_abs`),
-  `‖|T| x‖ = ‖T x‖` (`norm_abs_apply`), and `‖|T|‖ = ‖T‖` (`norm_abs`).
+* {forward}`TauCeti.AdjointableMap.abs`: the modulus $`|T|` = {name}`CFC.sqrt` $`(T^* \circ T)` in
+  $`L_A(E)` for $`T : L_A(E, F)`, satisfying
+  $`\langle |T| x, |T| y \rangle_A = \langle T x, T y \rangle_A`
+  ({forward (full := TauCeti.AdjointableMap.inner_abs_abs)}`inner_abs_abs`), $`\||T| x\| = \|T x\|`
+  ({forward (full := TauCeti.AdjointableMap.norm_abs_apply)}`norm_abs_apply`), and
+  $`\||T|\| = \|T\|` ({forward (full := TauCeti.AdjointableMap.norm_abs)}`norm_abs`).
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 4.
-* Bruce Blackadar, *Operator Algebras*, Section II.7.2.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 4.
+* Bruce Blackadar, _Operator Algebras_, Section II.7.2.
 -/
 
 public section
@@ -39,8 +45,8 @@ variable {A E F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
 
-/-- The modulus `|T| = √(T* ∘ T) ∈ L_A(E)` of an adjointable operator `T : E → F`, defined via
-the continuous functional calculus on `L_A(E)`. -/
+/-- The modulus $`|T| = \sqrt{T^* \circ T} \in L_A(E)` of an adjointable operator $`T : E \to F`,
+defined via the continuous functional calculus on $`L_A(E)`. -/
 noncomputable def abs [CompleteSpace E] (T : AdjointableMap A E F) : AdjointableMap A E E :=
   CFC.sqrt (T.adjoint.comp T)
 
@@ -68,7 +74,7 @@ theorem abs_id [CompleteSpace E] : (AdjointableMap.id A E).abs = AdjointableMap.
 theorem abs_one [CompleteSpace E] : (1 : AdjointableMap A E E).abs = 1 :=
   abs_id
 
-/-- The modulus of a positive operator in `L_A(E)` is the operator itself. -/
+/-- The modulus of a positive operator in $`L_A(E)` is the operator itself. -/
 theorem abs_of_nonneg [CompleteSpace E] {T : AdjointableMap A E E} (hT : 0 ≤ T) :
     T.abs = T := by
   rw [abs, ← mul_def, ← star_eq_adjoint, hT.isSelfAdjoint.star_eq, CFC.sqrt_mul_self T hT]
@@ -83,8 +89,8 @@ theorem abs_eq_self_iff [CompleteSpace E] {T : AdjointableMap A E E} :
 theorem abs_abs [CompleteSpace E] (T : AdjointableMap A E F) : T.abs.abs = T.abs :=
   abs_of_nonneg (abs_nonneg T)
 
-/-- `|T|` preserves all `A`-valued inner products relative to `T`:
-`⟪|T| x, |T| y⟫_A = ⟪T x, T y⟫_A`. -/
+/-- $`|T|` preserves all {lean}`A`-valued inner products relative to {lean}`T`:
+$`\langle |T| x, |T| y \rangle_A = \langle T x, T y \rangle_A`. -/
 theorem inner_abs_abs [CompleteSpace E] (T : AdjointableMap A E F) (x y : E) :
     inner A (T.abs x) (T.abs y) = inner A (T x) (T y) := by
   rw [← T.abs.adjoint_inner_right, isSelfAdjoint_iff_adjoint_eq.mp (isSelfAdjoint_abs T),
@@ -105,7 +111,7 @@ theorem norm_abs [CompleteSpace E] (T : AdjointableMap A E F) : ‖T.abs‖ = �
 theorem abs_eq_zero [CompleteSpace E] {T : AdjointableMap A E F} : T.abs = 0 ↔ T = 0 := by
   rw [← norm_eq_zero, norm_abs, norm_eq_zero]
 
-/-- The modulus `|T|` has the same kernel as `T`. -/
+/-- The modulus $`|T|` has the same kernel as {lean}`T`. -/
 theorem ker_abs [CompleteSpace E] (T : AdjointableMap A E F) :
     T.abs.toContinuousLinearMap.ker = T.toContinuousLinearMap.ker := by
   ext x

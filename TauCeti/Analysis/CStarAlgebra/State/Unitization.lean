@@ -12,66 +12,80 @@ import TauCeti.Algebra.Star.Basic
 import TauCeti.Analysis.StarAlgebra.GNS.Basic
 import TauCeti.Analysis.Real.Sqrt
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending positive functionals to the unitization
 
-A positive functional `τ` on a possibly nonunital C⋆-algebra `A` extends to the unitization
-`A⁺¹ = Unitization ℂ A` by `τ⁺¹ (λ + a) = λ ‖τ‖ + τ a`. This is the unique positive extension with
-the same norm, so statements about states of unital C⋆-algebras pass to nonunital ones along
-it. The extension of a faithful positive functional is faithful when `A` has no unit. That the
-extension of a tracial state is again a tracial state is
-`PositiveContinuousLinearMap.isTracialState_unitization_iff`, in
-`TauCeti.Analysis.CStarAlgebra.State.Tracial`.
+A positive functional $`\tau` on a possibly nonunital C⋆-algebra $`A` extends to the unitization
+$`A^{+1} = \operatorname{Unitization}(\mathbb{C}, A)` by
+$`\tau^{+1}(\lambda + a) = \lambda \|\tau\| + \tau(a)`. This is the unique positive extension with
+the same norm, so statements about states of unital C⋆-algebras pass to nonunital ones along it. The
+extension of a faithful positive functional is faithful when $`A` has no unit. That the extension of
+a tracial state is again a tracial state is
+{name (scope := "TauCeti.Analysis.CStarAlgebra.State.Tracial")}`PositiveContinuousLinearMap.isTracialState_unitization_iff`,
+in {module -checked}`TauCeti.Analysis.CStarAlgebra.State.Tracial`.
 
 ## Main declarations
 
-* `PositiveContinuousLinearMap.unitization`: the extension `τ⁺¹ (λ + a) = λ ‖τ‖ + τ a`, a positive
-  functional on `A⁺¹` (`PositiveContinuousLinearMap.unitization_apply`) restricting to `τ` on `A`
-  (`PositiveContinuousLinearMap.unitization_apply_inr`).
-* `PositiveContinuousLinearMap.norm_unitization`: `‖τ⁺¹‖ = ‖τ‖`, so `τ⁺¹` is a state exactly when
-  `τ` is.
-* `PositiveContinuousLinearMap.eq_unitization_iff`: a positive functional on `A⁺¹` equals `τ⁺¹`
-  exactly when it restricts to `τ` on `A` and has the norm of `τ`. In particular every state of
-  `A⁺¹` restricting to a state `τ` is `τ⁺¹`
-  (`PositiveContinuousLinearMap.eq_unitization_of_mem_stateSpace`).
-* `PositiveContinuousLinearMap.unitization_injective` and
-  `PositiveContinuousLinearMap.unitization_add`: the extension is injective and additive;
-  additivity rests on `PositiveContinuousLinearMap.opNorm_add`, `‖τ + σ‖ = ‖τ‖ + ‖σ‖`.
-* `PositiveContinuousLinearMap.unitization_map_mul_comm`: if `τ (a * b) = τ (b * a)` on `A`, then
-  the same holds for `τ⁺¹` on `A⁺¹`.
-* `PositiveContinuousLinearMap.eq_zero_of_unitization_map_star_mul_self_eq_zero`: if `τ` is
-  faithful, `τ (star a * a) = 0 → a = 0`, and `A` has no two-sided unit, then `τ⁺¹` is faithful
-  too.
-* `PositiveContinuousLinearMap.norm_apply_sub_apply_mul_sq_le`: **the approximate unit
-  estimate**: for a positive functional `γ` and a positive contraction `e`,
-  `‖γ y - γ (y e)‖² ≤ ‖γ‖ (‖γ‖ - Re γ e) ‖y‖²`, from the Cauchy–Schwarz inequality for `γ⁺¹`,
-  with the left variant `norm_apply_sub_apply_mul_left_sq_le`, the unsquared forms
-  `norm_apply_sub_apply_mul_le` and `norm_apply_sub_apply_mul_left_le`, and the two-sided
-  variant `norm_apply_sub_apply_mul_mul_le`.
-* `TauCeti.surjOn_pullbackFunctional_inr_stateSpace`: every state of `A` is the restriction of a
-  state of `A⁺¹`.
+* {forward}`PositiveContinuousLinearMap.unitization`: the extension
+  $`\tau^{+1}(\lambda + a) = \lambda \|\tau\| + \tau(a)`, a positive functional on $`A^{+1}`
+  ({forward}`PositiveContinuousLinearMap.unitization_apply`) restricting to $`\tau` on $`A`
+  ({forward}`PositiveContinuousLinearMap.unitization_apply_inr`).
+* {forward}`PositiveContinuousLinearMap.norm_unitization`: $`\|\tau^{+1}\| = \|\tau\|`, so
+  $`\tau^{+1}` is a state exactly when $`\tau` is.
+* {forward}`PositiveContinuousLinearMap.eq_unitization_iff`: a positive functional on $`A^{+1}`
+  equals $`\tau^{+1}` exactly when it restricts to $`\tau` on $`A` and has the norm of $`\tau`. In
+  particular every state of $`A^{+1}` restricting to a state $`\tau` is $`\tau^{+1}`
+  ({forward}`PositiveContinuousLinearMap.eq_unitization_of_mem_stateSpace`).
+* {forward}`PositiveContinuousLinearMap.unitization_injective` and
+  {forward}`PositiveContinuousLinearMap.unitization_add`: the extension is injective and additive;
+  additivity rests on {name}`PositiveContinuousLinearMap.opNorm_add`,
+  $`\|\tau + \sigma\| = \|\tau\| + \|\sigma\|`.
+* {forward}`PositiveContinuousLinearMap.unitization_map_mul_comm`: if
+  $`\tau(a \cdot b) = \tau(b \cdot a)` on $`A`, then the same holds for $`\tau^{+1}` on $`A^{+1}`.
+* {forward}`PositiveContinuousLinearMap.eq_zero_of_unitization_map_star_mul_self_eq_zero`: if
+  $`\tau` is faithful, $`\tau(\operatorname{star}(a) \cdot a) = 0 \to a = 0`, and $`A` has no
+  two-sided unit, then $`\tau^{+1}` is faithful too.
+* {forward}`PositiveContinuousLinearMap.norm_apply_sub_apply_mul_sq_le`: *the approximate unit
+  estimate*: for a positive functional $`\gamma` and a positive contraction $`e`,
+  $`\|\gamma(y) - \gamma(y e)\|^2 \le \|\gamma\| (\|\gamma\| - \operatorname{Re} \gamma(e)) \|y\|^2`,
+  from the Cauchy–Schwarz inequality for $`\gamma^{+1}`, with the left variant
+  {forward (full := PositiveContinuousLinearMap.norm_apply_sub_apply_mul_left_sq_le)}`norm_apply_sub_apply_mul_left_sq_le`,
+  the unsquared forms
+  {forward (full := PositiveContinuousLinearMap.norm_apply_sub_apply_mul_le)}`norm_apply_sub_apply_mul_le`
+  and
+  {forward (full := PositiveContinuousLinearMap.norm_apply_sub_apply_mul_left_le)}`norm_apply_sub_apply_mul_left_le`,
+  and the two-sided variant
+  {forward (full := PositiveContinuousLinearMap.norm_apply_sub_apply_mul_mul_le)}`norm_apply_sub_apply_mul_mul_le`.
+* {forward}`TauCeti.surjOn_pullbackFunctional_inr_stateSpace`: every state of $`A` is the
+  restriction of a state of $`A^{+1}`.
 
 ## Implementation notes
 
-The positivity of `τ⁺¹` is the inequality `0 ≤ |λ|² ‖τ‖ + 2 Re (star λ * τ a) + τ (a⋆a)` for the
-value of `τ⁺¹` at `(λ + a)⋆ (λ + a)`, which follows from `|τ a|² ≤ ‖τ‖ τ (a⋆a)`
-(`PositiveContinuousLinearMap.norm_map_sq_le_opNorm_mul`); every positive element of the
-C⋆-algebra `A⁺¹` has the form `x⋆x`. Faithfulness passes to `τ⁺¹` because, for `x = λ + b` with
-`τ⁺¹ (x⋆x) = 0`, the null space of `τ⁺¹` is a left ideal
-(`TauCeti.map_star_mul_mul_self_eq_zero`), so `cx = λc + cb ∈ A` lies in the null space of `τ`
-for every `c ∈ A` and vanishes. If `λ ≠ 0`, then `e = -λ⁻¹ b` is a right unit of `A`,
-and a right unit of a star algebra is a two-sided unit (`TauCeti.exists_right_identity_iff`).
-Without the hypothesis on units this fails: for `A = ℂ` and `τ = id`, `τ⁺¹` vanishes at `1 - 1_A`.
+The positivity of $`\tau^{+1}` is the inequality
+$`0 \le |\lambda|^2 \|\tau\| + 2 \operatorname{Re}(\operatorname{star}(\lambda) \cdot \tau(a)) + \tau(a^{\star} a)`
+for the value of $`\tau^{+1}` at $`(\lambda + a)^{\star} (\lambda + a)`, which follows from
+$`|\tau(a)|^2 \le \|\tau\| \tau(a^{\star} a)`
+({name}`PositiveContinuousLinearMap.norm_map_sq_le_opNorm_mul`); every positive element of the
+C⋆-algebra $`A^{+1}` has the form $`x^{\star} x`. Faithfulness passes to $`\tau^{+1}` because, for
+$`x = \lambda + b` with $`\tau^{+1}(x^{\star} x) = 0`, the null space of $`\tau^{+1}` is a left
+ideal ({name}`TauCeti.map_star_mul_mul_self_eq_zero`), so $`cx = \lambda c + cb \in A` lies in the
+null space of $`\tau` for every $`c \in A` and vanishes. If $`\lambda \ne 0`, then
+$`e = -\lambda^{-1} b` is a right unit of $`A`, and a right unit of a star algebra is a two-sided
+unit ({name}`TauCeti.exists_right_identity_iff`). Without the hypothesis on units this fails: for
+$`A = \mathbb{C}` and $`\tau = id`, $`\tau^{+1}` vanishes at $`1 - 1_A`.
 
-The approximate unit estimate is the Cauchy–Schwarz inequality for `γ⁺¹` applied to `y` and
-`1 - e`, with `(1 - e)² ≤ 1 - e` for a positive contraction `e`.
+The approximate unit estimate is the Cauchy–Schwarz inequality for $`\gamma^{+1}` applied to $`y`
+and $`1 - e`, with $`(1 - e)^2 \le 1 - e` for a positive contraction $`e`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), no. 865; arXiv:math/0304009v2, Proposition 3.5.10.
-* A. Tikuisis, S. White, W. Winter, *Quasidiagonality of nuclear C⋆-algebras*, Ann. of Math.
+* A. Tikuisis, S. White, W. Winter, _Quasidiagonality of nuclear C⋆-algebras_, Ann. of Math.
   185 (2017), Remark 1.5.
 -/
 
@@ -84,7 +98,8 @@ namespace PositiveContinuousLinearMap
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {τ σ : A →P[ℂ] ℂ}
 
-/-- The value of `λ + a ↦ λ ‖τ‖ + τ a` at `x⋆x` is nonnegative. -/
+/-- The value of $`\lambda + a \mapsto \lambda \|\tau\| + \tau(a)` at $`x^{\star} x` is nonnegative.
+-/
 private theorem unitization_aux_nonneg (τ : A →P[ℂ] ℂ) (x : Unitization ℂ A) :
     0 ≤ ‖(τ : A →L[ℂ] ℂ)‖ * (star x * x).fst + τ (star x * x).snd := by
   simp only [Unitization.fst_mul, Unitization.snd_mul, Unitization.fst_star, Unitization.snd_star,
@@ -109,9 +124,10 @@ private theorem unitization_aux_nonneg (τ : A →P[ℂ] ℂ) (x : Unitization �
   nlinarith [sq_nonneg (N * (r.re * r.re + r.im * r.im) - (τ (star a * a)).re),
     mul_nonneg hN (add_nonneg (mul_self_nonneg r.re) (mul_self_nonneg r.im))]
 
-/-- The extension `τ⁺¹ (λ + a) = λ ‖τ‖ + τ a` of a positive functional `τ` on `A` to a positive
-functional on the unitization `Unitization ℂ A`. It agrees with `τ` on `A` and has the same norm,
-and it is the only positive functional on `Unitization ℂ A` with these two properties. -/
+/-- The extension $`\tau^{+1}(\lambda + a) = \lambda \|\tau\| + \tau(a)` of a positive functional
+{lean}`τ` on {lean}`A` to a positive functional on the unitization {lean}`Unitization ℂ A`. It
+agrees with {lean}`τ` on {lean}`A` and has the same norm, and it is the only positive functional on
+{lean}`Unitization ℂ A` with these two properties. -/
 noncomputable def unitization (τ : A →P[ℂ] ℂ) : Unitization ℂ A →P[ℂ] ℂ :=
   .mk₀
     { toFun x := ‖(τ : A →L[ℂ] ℂ)‖ * x.fst + τ x.snd
@@ -125,43 +141,44 @@ noncomputable def unitization (τ : A →P[ℂ] ℂ) : Unitization ℂ A →P[�
       obtain ⟨y, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hx
       exact unitization_aux_nonneg τ y
 
-/-- `τ⁺¹ (λ + a) = λ ‖τ‖ + τ a`. -/
+/-- $`\tau^{+1}(\lambda + a) = \lambda \|\tau\| + \tau(a)`. -/
 theorem unitization_apply (τ : A →P[ℂ] ℂ) (x : Unitization ℂ A) :
     τ.unitization x = ‖(τ : A →L[ℂ] ℂ)‖ * x.fst + τ x.snd :=
   (rfl)
 
-/-- The extension `τ⁺¹` agrees with `τ` on `A`. -/
+/-- The extension $`\tau^{+1}` agrees with {lean}`τ` on {lean}`A`. -/
 @[simp]
 theorem unitization_apply_inr (τ : A →P[ℂ] ℂ) (a : A) :
     τ.unitization (a : Unitization ℂ A) = τ a := by
   simp [unitization_apply]
 
-/-- The extension `τ⁺¹` takes the value `λ ‖τ‖` at the scalar `λ`. -/
+/-- The extension $`\tau^{+1}` takes the value $`\lambda \|\tau\|` at the scalar $`\lambda`. -/
 @[simp]
 theorem unitization_apply_inl (τ : A →P[ℂ] ℂ) (c : ℂ) :
     τ.unitization (Unitization.inl c : Unitization ℂ A) = ‖(τ : A →L[ℂ] ℂ)‖ * c := by
   simp [unitization_apply]
 
-/-- The extension `τ⁺¹` takes the value `‖τ‖` at the unit. -/
+/-- The extension $`\tau^{+1}` takes the value $`\|\tau\|` at the unit. -/
 @[simp]
 theorem unitization_apply_one (τ : A →P[ℂ] ℂ) :
     τ.unitization (1 : Unitization ℂ A) = ‖(τ : A →L[ℂ] ℂ)‖ := by
   simp [unitization_apply]
 
-/-- Restricting `τ⁺¹` along `A → Unitization ℂ A` recovers `τ`. -/
+/-- Restricting $`\tau^{+1}` along {lean}`A → Unitization ℂ A` recovers {lean}`τ`. -/
 @[simp]
 theorem unitization_comp_inrNonUnitalStarAlgHom (τ : A →P[ℂ] ℂ) :
     τ.unitization.comp (.ofClass (Unitization.inrNonUnitalStarAlgHom ℂ A)) = τ :=
   ext fun a => by simp
 
-/-- The extension `τ⁺¹` has the same norm as `τ`. -/
+/-- The extension $`\tau^{+1}` has the same norm as {lean}`τ`. -/
 @[simp]
 theorem norm_unitization (τ : A →P[ℂ] ℂ) :
     ‖(τ.unitization : Unitization ℂ A →L[ℂ] ℂ)‖ = ‖(τ : A →L[ℂ] ℂ)‖ :=
   Complex.ofReal_injective <| by rw [ofReal_opNorm_eq_map_one, unitization_apply_one]
 
-/-- **Uniqueness of the unitization extension.** A positive functional on `Unitization ℂ A` is
-the extension `τ⁺¹` exactly when it agrees with `τ` on `A` and has the same norm as `τ`. -/
+/-- *Uniqueness of the unitization extension.* A positive functional on {lean}`Unitization ℂ A` is
+the extension $`\tau^{+1}` exactly when it agrees with {lean}`τ` on {lean}`A` and has the same norm
+as {lean}`τ`. -/
 theorem eq_unitization_iff {ω : Unitization ℂ A →P[ℂ] ℂ} :
     ω = τ.unitization ↔
       (∀ a : A, ω a = τ a) ∧ ‖(ω : Unitization ℂ A →L[ℂ] ℂ)‖ = ‖(τ : A →L[ℂ] ℂ)‖ := by
@@ -171,8 +188,8 @@ theorem eq_unitization_iff {ω : Unitization ℂ A →P[ℂ] ℂ} :
   rw [← Unitization.inl_fst_add_inr_snd_eq x, map_add, hinl, map_smul, h1, h]
   simp
 
-/-- Every state of `Unitization ℂ A` that restricts to a state `τ` of `A` is the extension
-`τ⁺¹`. -/
+/-- Every state of {lean}`Unitization ℂ A` that restricts to a state {lean}`τ` of {lean}`A` is the
+extension $`\tau^{+1}`. -/
 theorem eq_unitization_of_mem_stateSpace {ω : Unitization ℂ A →P[ℂ] ℂ}
     (hω : StrongDual.toWeakDual (ω : Unitization ℂ A →L[ℂ] ℂ) ∈
       TauCeti.stateSpace (Unitization ℂ A))
@@ -207,17 +224,18 @@ theorem unitization_add (τ σ : A →P[ℂ] ℂ) :
     push_cast
     ring
 
-/-- If `τ (a * b) = τ (b * a)` for all `a, b ∈ A`, the extension `τ⁺¹` has the same property on
-`Unitization ℂ A`. -/
+/-- If $`\tau(a \cdot b) = \tau(b \cdot a)` for all $`a, b \in A`, the extension $`\tau^{+1}` has
+the same property on {lean}`Unitization ℂ A`. -/
 theorem unitization_map_mul_comm (h : ∀ a b : A, τ (a * b) = τ (b * a))
     (x y : Unitization ℂ A) : τ.unitization (x * y) = τ.unitization (y * x) := by
   simp only [unitization_apply, Unitization.fst_mul, Unitization.snd_mul, map_add, map_smul,
     smul_eq_mul, h x.snd y.snd]
   ring
 
-/-- **Faithfulness of the unitization extension.** Let `τ` be a positive functional on a
-C⋆-algebra `A` without a two-sided unit, faithful in the sense that `τ (star a * a) = 0` only for
-`a = 0`. Then the extension `τ⁺¹` to `Unitization ℂ A` is faithful too. -/
+/-- *Faithfulness of the unitization extension.* Let {lean}`τ` be a positive functional on a
+C⋆-algebra {lean}`A` without a two-sided unit, faithful in the sense that
+$`\tau(\operatorname{star}(a) \cdot a) = 0` only for $`a = 0`. Then the extension $`\tau^{+1}` to
+{lean}`Unitization ℂ A` is faithful too. -/
 theorem eq_zero_of_unitization_map_star_mul_self_eq_zero
     (hf : ∀ a : A, τ (star a * a) = 0 → a = 0) (hA : ¬∃ e : A, ∀ a : A, e * a = a ∧ a * e = a)
     {x : Unitization ℂ A} (hx : τ.unitization (star x * x) = 0) : x = 0 := by
@@ -236,8 +254,10 @@ theorem eq_zero_of_unitization_map_star_mul_self_eq_zero
     have hc : c * x.snd = -(x.fst • c) := eq_neg_of_add_eq_zero_right (hl c)
     simp [mul_smul_comm, hc, h0]
 
-/-- **The approximate unit estimate.** For a positive functional `γ` and a positive contraction
-`e`, `‖γ y - γ (y e)‖² ≤ ‖γ‖ (‖γ‖ - Re γ e) ‖y‖²`. -/
+/-- *The approximate unit estimate.* For a positive functional {lean}`γ` and a positive contraction
+{lean}`e`,
+$`\|\gamma(y) - \gamma(y e)\|^2 \le \|\gamma\| (\|\gamma\| - \operatorname{Re} \gamma(e)) \|y\|^2`.
+-/
 theorem norm_apply_sub_apply_mul_sq_le (γ : A →P[ℂ] ℂ) {e : A} (he : 0 ≤ e) (he1 : ‖e‖ ≤ 1)
     (y : A) :
     ‖γ y - γ (y * e)‖ ^ 2 ≤
@@ -264,8 +284,9 @@ theorem norm_apply_sub_apply_mul_sq_le (γ : A →P[ℂ] ℂ) {e : A} (he : 0 �
       mul_le_mul h1 h2 (norm_nonneg _) (by positivity)
     _ = N * (N - (γ e).re) * ‖y‖ ^ 2 := by ring
 
-/-- The left-hand version of `norm_apply_sub_apply_mul_sq_le`:
-`‖γ y - γ (e y)‖² ≤ ‖γ‖ (‖γ‖ - Re γ e) ‖y‖²` for a positive contraction `e`. -/
+/-- The left-hand version of {name}`norm_apply_sub_apply_mul_sq_le`:
+$`\|\gamma(y) - \gamma(e y)\|^2 \le \|\gamma\| (\|\gamma\| - \operatorname{Re} \gamma(e)) \|y\|^2`
+for a positive contraction {lean}`e`. -/
 theorem norm_apply_sub_apply_mul_left_sq_le (γ : A →P[ℂ] ℂ) {e : A} (he : 0 ≤ e) (he1 : ‖e‖ ≤ 1)
     (y : A) :
     ‖γ y - γ (e * y)‖ ^ 2 ≤
@@ -274,8 +295,9 @@ theorem norm_apply_sub_apply_mul_left_sq_le (γ : A →P[ℂ] ℂ) {e : A} (he :
   have hs : star y * e = star (e * y) := by rw [star_mul, he.star_eq]
   rwa [hs, map_star, map_star, ← star_sub, norm_star, norm_star] at h
 
-/-- The unsquared form of `norm_apply_sub_apply_mul_sq_le`:
-`‖γ y - γ (y e)‖ ≤ √(‖γ‖ (‖γ‖ - Re γ e)) ‖y‖` for a positive contraction `e`. -/
+/-- The unsquared form of {name}`norm_apply_sub_apply_mul_sq_le`:
+$`\|\gamma(y) - \gamma(y e)\| \le \sqrt{\|\gamma\| (\|\gamma\| - \operatorname{Re} \gamma(e))} \|y\|`
+for a positive contraction {lean}`e`. -/
 theorem norm_apply_sub_apply_mul_le (γ : A →P[ℂ] ℂ) {e : A} (he : 0 ≤ e) (he1 : ‖e‖ ≤ 1)
     (y : A) :
     ‖γ y - γ (y * e)‖ ≤
@@ -283,8 +305,9 @@ theorem norm_apply_sub_apply_mul_le (γ : A →P[ℂ] ℂ) {e : A} (he : 0 ≤ e
   (Real.le_sqrt_of_sq_le (norm_apply_sub_apply_mul_sq_le γ he he1 y)).trans_eq
     (by rw [Real.sqrt_mul_sq, abs_norm])
 
-/-- The unsquared form of `norm_apply_sub_apply_mul_left_sq_le`:
-`‖γ y - γ (e y)‖ ≤ √(‖γ‖ (‖γ‖ - Re γ e)) ‖y‖` for a positive contraction `e`. -/
+/-- The unsquared form of {name}`norm_apply_sub_apply_mul_left_sq_le`:
+$`\|\gamma(y) - \gamma(e y)\| \le \sqrt{\|\gamma\| (\|\gamma\| - \operatorname{Re} \gamma(e))} \|y\|`
+for a positive contraction {lean}`e`. -/
 theorem norm_apply_sub_apply_mul_left_le (γ : A →P[ℂ] ℂ) {e : A} (he : 0 ≤ e) (he1 : ‖e‖ ≤ 1)
     (y : A) :
     ‖γ y - γ (e * y)‖ ≤
@@ -292,8 +315,9 @@ theorem norm_apply_sub_apply_mul_left_le (γ : A →P[ℂ] ℂ) {e : A} (he : 0 
   (Real.le_sqrt_of_sq_le (norm_apply_sub_apply_mul_left_sq_le γ he he1 y)).trans_eq
     (by rw [Real.sqrt_mul_sq, abs_norm])
 
-/-- The two-sided version of `norm_apply_sub_apply_mul_sq_le`:
-`‖γ y - γ (e y e)‖ ≤ 2 √(‖γ‖ (‖γ‖ - Re γ e)) ‖y‖` for a positive contraction `e`. -/
+/-- The two-sided version of {name}`norm_apply_sub_apply_mul_sq_le`:
+$`\|\gamma(y) - \gamma(e y e)\| \le 2 \sqrt{\|\gamma\| (\|\gamma\| - \operatorname{Re} \gamma(e))} \|y\|`
+for a positive contraction {lean}`e`. -/
 theorem norm_apply_sub_apply_mul_mul_le (γ : A →P[ℂ] ℂ) {e : A} (he : 0 ≤ e) (he1 : ‖e‖ ≤ 1)
     (y : A) :
     ‖γ y - γ (e * y * e)‖ ≤
@@ -318,8 +342,8 @@ section Unitization
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- Every state `φ` of `A` is the restriction of a state of `Unitization ℂ A`, namely
-`λ + a ↦ λ + φ a`. -/
+/-- Every state $`\varphi` of {lean}`A` is the restriction of a state of {lean}`Unitization ℂ A`,
+namely $`\lambda + a \mapsto \lambda + \varphi(a)`. -/
 theorem surjOn_pullbackFunctional_inr_stateSpace :
     SurjOn (pullbackFunctional A (Unitization.inrNonUnitalStarAlgHom ℂ A))
       (stateSpace (Unitization ℂ A)) (stateSpace A) := by

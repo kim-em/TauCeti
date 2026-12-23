@@ -7,33 +7,41 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Module.Action
 import TauCeti.Analysis.CStarAlgebra.Module.Semidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special factorization of vectors in Hilbert C⋆-modules
 
-Every vector `x` of a complete Hilbert C⋆-module `E` over a possibly nonunital C⋆-algebra `A`
-factors uniquely as `x = ⟪y, y⟫_A • y`, and then `⟪y, y⟫_A = ⟪x, x⟫_A ^ (1 / 3)`. For a right
-Hilbert `A`-module, written `CStarModule Aᵐᵒᵖ E`, this is the factorization `x = y ⟨y, y⟩_A`; in
-particular every vector is a product `x = y a` of a vector and a coefficient. This lets arguments
-about module-compact operators and about the separation of vectors place a coefficient of a
-prescribed form on the right of an arbitrary vector.
+Every vector $`x` of a complete Hilbert C⋆-module $`E` over a possibly nonunital C⋆-algebra $`A`
+factors uniquely as $`x = \langle\!\langle y, y\rangle\!\rangle_A \cdot y`, and then
+$`\langle\!\langle y, y\rangle\!\rangle_A = \langle\!\langle x, x\rangle\!\rangle_A^{1/3}`. For a
+right Hilbert $`A`-module, written $`\operatorname{CStarModule}(A^{mop}, E)`, this is the
+factorization $`x = y \langle y, y\rangle_A`; in particular every vector is a product $`x = y a` of
+a vector and a coefficient. This lets arguments about module-compact operators and about the
+separation of vectors place a coefficient of a prescribed form on the right of an arbitrary vector.
 
-The vector `y` is the limit of the vectors `f_ε(s) • x` as `ε → 0`, where `s = ⟪x, x⟫_A ^ (1 / 3)`
-and `f_ε(u) = u / (u ^ 2 + ε ^ 2)` approximates `u ↦ u⁻¹` on the spectrum of `s`. The functions
-`f_ε` vanish at `0`, so only the nonunital continuous functional calculus is used. Completeness of
-`E` is needed for the limit to exist; uniqueness holds because any solution `y` is that limit.
+The vector $`y` is the limit of the vectors $`f_{\varepsilon}(s) \cdot x` as $`\varepsilon \to 0`,
+where $`s = \langle\!\langle x, x\rangle\!\rangle_A^{1/3}` and
+$`f_{\varepsilon}(u) = u / (u^2 + \varepsilon^2)` approximates $`u \mapsto u^{-1}` on the spectrum
+of $`s`. The functions $`f_{\varepsilon}` vanish at $`0`, so only the nonunital continuous
+functional calculus is used. Completeness of $`E` is needed for the limit to exist; uniqueness holds
+because any solution $`y` is that limit.
 
 ## Main declarations
 
-* `CStarModule.existsUnique_inner_self_smul_eq`: every `x` is `⟪y, y⟫_A • y` for a unique `y`.
-* `CStarModule.inner_self_eq_nnrpow_of_inner_self_smul_eq`: if `x = ⟪y, y⟫_A • y`, then
-  `⟪y, y⟫_A = ⟪x, x⟫_A ^ (1 / 3)`.
+* {forward}`CStarModule.existsUnique_inner_self_smul_eq`: every $`x` is
+  $`\langle\!\langle y, y\rangle\!\rangle_A \cdot y` for a unique $`y`.
+* {forward}`CStarModule.inner_self_eq_nnrpow_of_inner_self_smul_eq`: if
+  $`x = \langle\!\langle y, y\rangle\!\rangle_A \cdot y`, then
+  $`\langle\!\langle y, y\rangle\!\rangle_A = \langle\!\langle x, x\rangle\!\rangle_A^{1/3}`.
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Proposition 2.31, whose proof is followed here.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
 -/
 
 public section
@@ -52,32 +60,33 @@ variable [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
 section Calculus
 
-/-! Throughout, `⟪x, x⟫_A = w(s)` for a real function `w` vanishing at `0`. Then the inner
-products of the vectors `f(s) • x` are computed by the functional calculus at `s`. -/
+/-! Throughout, $`\langle\!\langle x, x\rangle\!\rangle_A = w(s)` for a real function $`w` vanishing
+at $`0`. Then the inner products of the vectors $`f(s) \cdot x` are computed by the functional
+calculus at $`s`. -/
 
 variable {x : E} {s : A} {w : ℝ → ℝ} (hw : Continuous w) (hw0 : w 0 = 0)
   (hxs : cfcₙ w s = inner A x x)
   {f g : ℝ → ℝ} (hf : Continuous f) (hf0 : f 0 = 0) (hg : Continuous g) (hg0 : g 0 = 0)
 include hw hw0 hxs hf hf0
 
-/-- The inner product of `f(s) • x` with `x` is `(w f)(s)`. -/
+/-- The inner product of $`f(s) \cdot x` with {lean}`x` is $`(w f)(s)`. -/
 private lemma inner_cfcₙ_smul_left :
     inner A (cfcₙ f s • x) x = cfcₙ (fun u ↦ w u * f u) s := by
   rw [CStarModule.inner_smul_left, (IsSelfAdjoint.cfcₙ (f := f)).star_eq, cfcₙ_mul w f s, hxs]
 
-/-- The inner product of `x` with `f(s) • x` is `(f w)(s)`. -/
+/-- The inner product of {lean}`x` with $`f(s) \cdot x` is $`(f w)(s)`. -/
 private lemma inner_smul_cfcₙ_smul :
     inner A x (cfcₙ f s • x) = cfcₙ (fun u ↦ f u * w u) s := by
   rw [CStarModule.inner_smul_right, cfcₙ_mul f w s, hxs]
 
 include hg hg0 in
-/-- The inner product of `f(s) • x` with `g(s) • x` is `(g w f)(s)`. -/
+/-- The inner product of $`f(s) \cdot x` with $`g(s) \cdot x` is $`(g w f)(s)`. -/
 private lemma inner_cfcₙ_smul_cfcₙ_smul :
     inner A (cfcₙ f s • x) (cfcₙ g s • x) = cfcₙ (fun u ↦ g u * w u * f u) s := by
   rw [CStarModule.inner_smul_left, inner_smul_cfcₙ_smul hw hw0 hxs hg hg0,
     (IsSelfAdjoint.cfcₙ (f := f)).star_eq, cfcₙ_mul (fun u ↦ g u * w u) f s]
 
-/-- The defect `f(s) • x - x` has inner square the functional calculus of `w(u) (f u - 1)²`,
+/-- The defect $`f(s) \cdot x - x` has inner square the functional calculus of $`w(u) (f u - 1)^2`,
 in expanded form. -/
 private lemma inner_cfcₙ_smul_sub_self :
     inner A (cfcₙ f s • x - x) (cfcₙ f s • x - x) =
@@ -93,8 +102,11 @@ end Calculus
 
 variable [StarOrderedRing A]
 
-/-- If `x = ⟪y, y⟫_A • y`, then `⟪y, y⟫_A` is the cube root `⟪x, x⟫_A ^ (1 / 3)`, since
-`⟪x, x⟫_A = ⟪y, y⟫_A ^ 3`. Completeness is not needed. -/
+/-- If $`x = \langle\!\langle y, y\rangle\!\rangle_A \cdot y`, then
+$`\langle\!\langle y, y\rangle\!\rangle_A` is the cube root
+$`\langle\!\langle x, x\rangle\!\rangle_A^{1/3}`, since
+$`\langle\!\langle x, x\rangle\!\rangle_A = \langle\!\langle y, y\rangle\!\rangle_A^3`. Completeness
+is not needed. -/
 theorem inner_self_eq_nnrpow_of_inner_self_smul_eq {x y : E} (h : inner A y y • y = x) :
     inner A y y = inner A x x ^ (3⁻¹ : ℝ≥0) := by
   have hx : inner A x x = inner A y y * inner A y y * inner A y y := by
@@ -103,21 +115,24 @@ theorem inner_self_eq_nnrpow_of_inner_self_smul_eq {x y : E} (h : inner A y y �
   rw [hx, ← CFC.nnrpow_three _ inner_self_nonneg,
     CFC.nnrpow_nnrpow_inv _ three_ne_zero inner_self_nonneg]
 
-/-! ### Estimates for the approximants `f_ε(s) • x`, with `f_ε(u) = u / (u ^ 2 + ε ^ 2)` -/
+/-! ### Estimates for the approximants $`f_{\varepsilon}(s) \cdot x`, with
+$`f_{\varepsilon}(u) = u / (u^2 + \varepsilon^2)` -/
 
-/-- The approximant `f_ε(u) = u / (u ^ 2 + ε ^ 2)` of `u ↦ u⁻¹`, which vanishes at `0`. -/
+/-- The approximant $`f_{\varepsilon}(u) = u / (u^2 + \varepsilon^2)` of $`u \mapsto u^{-1}`, which
+vanishes at $`0`. -/
 private noncomputable def invApprox (ε u : ℝ) : ℝ := u / (u ^ 2 + ε ^ 2)
 
-/-- For `ε > 0`, the denominator `u ^ 2 + ε ^ 2` never vanishes, so `f_ε` is continuous. -/
+/-- For $`\varepsilon > 0`, the denominator $`u^2 + \varepsilon^2` never vanishes, so
+$`f_{\varepsilon}` is continuous. -/
 private lemma continuous_invApprox {ε : ℝ} (hε : 0 < ε) : Continuous (invApprox ε) :=
   continuous_id.div (by fun_prop) fun u ↦ (by positivity : 0 < u ^ 2 + ε ^ 2).ne'
 
-/-- `f_ε(0) = 0`, so only the nonunital functional calculus is needed. -/
+/-- $`f_{\varepsilon}(0) = 0`, so only the nonunital functional calculus is needed. -/
 @[simp]
 private lemma invApprox_zero (ε : ℝ) : invApprox ε 0 = 0 := by
   simp [invApprox]
 
-/-- The scalar bound `u (c ^ 2 / (u ^ 2 + c ^ 2)) ^ 2 ≤ c / 2` behind the approximation
+/-- The scalar bound $`u (c^2 / (u^2 + c^2))^2 \le c / 2` behind the approximation
 estimates. -/
 private lemma mul_sq_div_sq_add_sq_le (u : ℝ) {c : ℝ} (hc : 0 < c) :
     u * (c ^ 2 / (u ^ 2 + c ^ 2)) ^ 2 ≤ c / 2 := by
@@ -131,7 +146,8 @@ section Approximants
 variable {x : E} {s : A} (hs : 0 ≤ s)
 include hs
 
-/-- If `⟪y, y⟫_A = s` and `s • y = x`, then `‖f_ε(s) • x - y‖ ^ 2 ≤ ε / 2`. -/
+/-- If $`\langle\!\langle y, y\rangle\!\rangle_A = s` and $`s \cdot y = x`, then
+$`\|f_{\varepsilon}(s) \cdot x - y\|^2 \le \varepsilon / 2`. -/
 private lemma norm_cfcₙ_smul_sub_sq_le_of_inner_self_eq {y : E} (hyy : inner A y y = s)
     (hsy : s • y = x) {ε : ℝ} (hε : 0 < ε) :
     ‖cfcₙ (invApprox ε) s • x - y‖ ^ 2 ≤ ε / 2 := by
@@ -158,12 +174,14 @@ private lemma norm_cfcₙ_smul_sub_sq_le_of_inner_self_eq {y : E} (hyy : inner A
 variable (hss : s * s * s = inner A x x)
 include hss
 
-/-- `⟪x, x⟫_A` is the functional calculus of `u ↦ u ^ 3` at its cube root `s`. -/
+/-- $`\langle\!\langle x, x\rangle\!\rangle_A` is the functional calculus of $`u \mapsto u^3` at its
+cube root {lean}`s`. -/
 private lemma cfcₙ_cube_eq_inner_self : cfcₙ (fun u : ℝ ↦ u * u * u) s = inner A x x := by
   rw [cfcₙ_mul (fun u : ℝ ↦ u * u) (fun u ↦ u) s, cfcₙ_mul (fun u : ℝ ↦ u) (fun u ↦ u) s,
     cfcₙ_id' ℝ s, hss]
 
-/-- The Cauchy estimate `‖f_ε(s) • x - f_δ(s) • x‖ ^ 2 ≤ ε + δ`. -/
+/-- The Cauchy estimate
+$`\|f_{\varepsilon}(s) \cdot x - f_{\delta}(s) \cdot x\|^2 \le \varepsilon + \delta`. -/
 private lemma norm_cfcₙ_smul_sub_cfcₙ_smul_sq_le {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) :
     ‖cfcₙ (invApprox ε) s • x - cfcₙ (invApprox δ) s • x‖ ^ 2 ≤ ε + δ := by
   have hd : Continuous fun u : ℝ ↦ invApprox ε u - invApprox δ u :=
@@ -186,7 +204,8 @@ private lemma norm_cfcₙ_smul_sub_cfcₙ_smul_sq_le {ε δ : ℝ} (hε : 0 < ε
     positivity
   nlinarith [mul_sq_div_sq_add_sq_le u hε, mul_sq_div_sq_add_sq_le u hδ]
 
-/-- `‖⟪f_ε(s) • x, f_ε(s) • x⟫_A - s‖ ≤ ε`. -/
+/-- $`\|\langle\!\langle f_{ε}(s) \cdot x, f_{ε}(s) \cdot x\rangle\!\rangle_A - s\| \le ε`.
+-/
 private lemma norm_inner_cfcₙ_smul_sub_le {ε : ℝ} (hε : 0 < ε) :
     ‖inner A (cfcₙ (invApprox ε) s • x) (cfcₙ (invApprox ε) s • x) - s‖ ≤ ε := by
   have hf := continuous_invApprox hε
@@ -208,7 +227,7 @@ private lemma norm_inner_cfcₙ_smul_sub_le {ε : ℝ} (hε : 0 < ε) :
   nlinarith [mul_le_mul_of_nonneg_left (two_mul_le_add_sq u ε)
       (by positivity : 0 ≤ ε * (u ^ 2 + ε ^ 2)), mul_nonneg hu (sq_nonneg ε)]
 
-/-- `‖s • f_ε(s) • x - x‖ ^ 2 ≤ ε ^ 3`. -/
+/-- $`\|s \cdot f_{\varepsilon}(s) \cdot x - x\|^2 \le \varepsilon^3`. -/
 private lemma norm_smul_cfcₙ_smul_sub_sq_le {ε : ℝ} (hε : 0 < ε) :
     ‖s • cfcₙ (invApprox ε) s • x - x‖ ^ 2 ≤ ε ^ 3 := by
   have hf := continuous_invApprox hε
@@ -244,8 +263,9 @@ end Algebraic
 variable [StarOrderedRing A] [NormedAddCommGroup E] [Module ℂ E] [SMul A E] [CStarModule A E]
   [CompleteSpace E]
 
-/-- For a cube root `s ≥ 0` of `⟪x, x⟫_A`, the vectors `f_ε(s) • x` converge, along
-`ε = 1 / (n + 1)`, to a vector `y` with `⟪y, y⟫_A = s` and `s • y = x`. -/
+/-- For a cube root $`s \ge 0` of $`\langle\!\langle x, x\rangle\!\rangle_A`, the vectors
+$`f_{\varepsilon}(s) \cdot x` converge, along $`\varepsilon = 1 / (n + 1)`, to a vector $`y` with
+$`\langle\!\langle y, y\rangle\!\rangle_A = s` and $`s \cdot y = x`. -/
 private lemma exists_inner_self_eq_and_smul_eq {x : E} {s : A} (hs : 0 ≤ s)
     (hss : s * s * s = inner A x x) : ∃ y : E, inner A y y = s ∧ s • y = x := by
   have hε0 : Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) atTop (𝓝 0) :=
@@ -286,12 +306,15 @@ private lemma exists_inner_self_eq_and_smul_eq {x : E} {s : A} (hs : 0 ≤ s)
           (norm_smul_cfcₙ_smul_sub_sq_le hs hss Nat.one_div_pos_of_nat)) hb
     exact tendsto_nhds_unique hsy hsx
 
-/-- **Special factorization in a Hilbert C⋆-module.** Every vector `x` of a complete Hilbert
-C⋆-module over a possibly nonunital C⋆-algebra factors uniquely as `x = ⟪y, y⟫_A • y`. The
-coefficient `⟪y, y⟫_A` is then `⟪x, x⟫_A ^ (1 / 3)`, by
-`CStarModule.inner_self_eq_nnrpow_of_inner_self_smul_eq`. For a right Hilbert `A`-module
-`CStarModule Aᵐᵒᵖ E` this is the factorization `x = y ⟨y, y⟩_A`, because `inner Aᵐᵒᵖ y y • y` is
-the right action of `⟨y, y⟩_A = unop (inner Aᵐᵒᵖ y y)` on `y`. -/
+/-- *Special factorization in a Hilbert C⋆-module.* Every vector {lean}`x` of a complete Hilbert
+C⋆-module over a possibly nonunital C⋆-algebra factors uniquely as
+$`x = \langle\!\langle y, y\rangle\!\rangle_A \cdot y`. The coefficient
+$`\langle\!\langle y, y\rangle\!\rangle_A` is then $`\langle\!\langle x, x\rangle\!\rangle_A^{1/3}`,
+by {name}`CStarModule.inner_self_eq_nnrpow_of_inner_self_smul_eq`. For a right Hilbert
+{lean}`A`-module $`\operatorname{CStarModule}(A^{mop}, E)` this is the factorization
+$`x = y \langle y, y\rangle_A`, because $`\operatorname{inner}(A^{mop}, y, y) \cdot y` is the right
+action of $`\langle y, y\rangle_A = \operatorname{unop}(\operatorname{inner}(A^{mop}, y, y))` on
+$`y`. -/
 theorem existsUnique_inner_self_smul_eq (x : E) : ∃! y : E, inner A y y • y = x := by
   set s : A := inner A x x ^ (3⁻¹ : ℝ≥0) with hs_def
   have hs : 0 ≤ s := CFC.nnrpow_nonneg

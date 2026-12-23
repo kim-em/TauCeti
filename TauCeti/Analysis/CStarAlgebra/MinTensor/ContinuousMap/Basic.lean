@@ -15,42 +15,51 @@ import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Analysis.CStarAlgebra.MaxTensor.Comparison
 import TauCeti.Topology.UrysohnsLemma
 
+set_option doc.verso true
+
 /-!
-# `C(X) ⊙ B` has a unique C*-norm
+# $`C(X) \odot B` has a unique C\*-norm
 
-Let `X` be a compact Hausdorff space and `B` a unital C*-algebra. The star homomorphism
-`TauCeti.continuousMapSMulTensorHom X B : C(X, ℂ) ⊗[ℂ] B → C(X, B)`, `f ⊗ b ↦ (x ↦ f x • b)`, gives
-a C*-norm `‖·‖_∞` on the algebraic tensor product. The construction itself only needs `B` to be a
-topological star algebra over `ℂ`. This file proves that `‖·‖_∞` is the only C*-norm:
+Let $`X` be a compact Hausdorff space and $`B` a unital C\*-algebra. The star homomorphism
+{forward}`TauCeti.continuousMapSMulTensorHom`
+$`C(X, \mathbb{C}) \otimes_{\mathbb{C}} B \to C(X, B)`,
+$`f \otimes b \mapsto (x \mapsto f x \cdot b)`, gives a C\*-norm $`\|\cdot\|_{\infty}` on the
+algebraic tensor product. The construction itself only needs $`B` to be a topological star algebra
+over $`\mathbb{C}`. This file proves that $`\|\cdot\|_{\infty}` is the only C\*-norm:
 
-* every star homomorphism `Ψ` from `C(X, ℂ) ⊗[ℂ] B` into a C*-algebra satisfies
-  `‖Ψ y‖ ≤ ‖y‖_∞` (`NonUnitalStarAlgHom.norm_apply_le_norm_continuousMapSMulTensorHom`);
-* every injective one satisfies `‖y‖_∞ ≤ ‖Ψ y‖`
-  (`TauCeti.norm_continuousMapSMulTensorHom_le_norm_apply`).
+* every star homomorphism $`\Psi` from $`C(X, \mathbb{C}) \otimes_{\mathbb{C}} B` into a C\*-algebra
+  satisfies $`\|\Psi y\| \le \|y\|_{\infty}`
+  ({forward}`NonUnitalStarAlgHom.norm_apply_le_norm_continuousMapSMulTensorHom`);
+* every injective one satisfies $`\|y\|_{\infty} \le \|\Psi y\|`
+  ({forward}`TauCeti.norm_continuousMapSMulTensorHom_le_norm_apply`).
 
-So the minimal and maximal C*-norms are both `‖·‖_∞`
-(`TauCeti.minTensorNorm_eq_norm_continuousMapSMulTensorHom`,
-`TauCeti.maxTensorNorm_eq_norm_continuousMapSMulTensorHom`), every C*-norm on `C(X) ⊙ B` dominates
-the minimal norm (`TauCeti.minTensorNorm_le_norm_apply_of_injective`) and agrees with it
-(`TauCeti.norm_apply_eq_minTensorNorm_of_injective`), and `continuousMapSMulTensorHom X B` is
-injective.
+So the minimal and maximal C\*-norms are both $`\|\cdot\|_{\infty}`
+({forward}`TauCeti.minTensorNorm_eq_norm_continuousMapSMulTensorHom`,
+{forward}`TauCeti.maxTensorNorm_eq_norm_continuousMapSMulTensorHom`), every C\*-norm on
+$`C(X) \odot B` dominates the minimal norm
+({forward}`TauCeti.minTensorNorm_le_norm_apply_of_injective`) and agrees with it
+({forward}`TauCeti.norm_apply_eq_minTensorNorm_of_injective`), and
+{forward}`TauCeti.continuousMapSMulTensorHom` is injective.
 
-**Upper bound.** Write `y⋆ y = Σ fᵢ ⊗ bᵢ` and fix `ε > 0`. Near each point `x` the `fᵢ` vary
-by less than `δ`, so for every `φ` with `|φ| ≤ 1` supported near `x`,
-`‖Ψ(φ ⊗ 1) Ψ(y⋆ y)‖ ≤ ‖φ ⊗ (y⋆ y)(x)‖ + δ Σ ‖bᵢ‖ ≤ ‖y⋆ y‖_∞ + ε`. Take a finite partition of
-unity `hₖ` subordinate to such neighbourhoods. The elements `Ψ(φ ⊗ 1)` commute with
-`d = Ψ(y⋆ y)`, so for `N = 2 ^ j`, `d ^ N = Σₖ (Ψ(hₖ ^ (1 / N) ⊗ 1) d) ^ N` and
-`‖d‖ ^ N ≤ m (‖y⋆ y‖_∞ + ε) ^ N` with `m` the number of pieces; letting `j → ∞` gives
-`‖d‖ ≤ ‖y⋆ y‖_∞ + ε`.
+*Upper bound.* Write $`y^* y = \sum f_i \otimes b_i` and fix $`\varepsilon > 0`. Near each point
+$`x` the $`f_i` vary by less than $`\delta`, so for every $`\varphi` with $`|\varphi| \le 1`
+supported near $`x`,
+$`\|\Psi(\varphi \otimes 1) \Psi(y^* y)\| \le \|\varphi \otimes (y^* y)(x)\| + \delta \sum \|b_i\| \le \|y^* y\|_{\infty} + \varepsilon`.
+Take a finite partition of unity $`h_k` subordinate to such neighbourhoods. The elements
+$`\Psi(\varphi \otimes 1)` commute with $`d = \Psi(y^* y)`, so for $`N = 2^j`,
+$`d^N = \sum_k (\Psi(h_k^{1 / N} \otimes 1) d)^N` and
+$`\|d\|^N \le m (\|y^* y\|_{\infty} + \varepsilon)^N` with $`m` the number of pieces; letting
+$`j \to \infty` gives $`\|d\| \le \|y^* y\|_{\infty} + \varepsilon`.
 
-**Lower bound.** At a point `x`, an Urysohn function `g` with `g(x) = 1`, `0 ≤ g ≤ 1`, supported
-where the `fᵢ` are `δ`-close to `fᵢ(x)`, has `‖Ψ(g ⊗ y(x)) − Ψ(g ⊗ 1) Ψ(y)‖ ≤ δ Σ ‖bᵢ‖`, and
-`‖Ψ(g ⊗ y(x))‖ = ‖y(x)‖` because every C*-norm is a cross norm
-(`TauCeti.norm_apply_tmul_of_injective`).
+*Lower bound.* At a point $`x`, an Urysohn function $`g` with $`g(x) = 1`, $`0 \le g \le 1`,
+supported where the $`f_i` are $`\delta`-close to $`f_i(x)`, has
+$`\|\Psi(g \otimes y(x)) - \Psi(g \otimes 1) \Psi(y)\| \le \delta \sum \|b_i\|`, and
+$`\|\Psi(g \otimes y(x))\| = \|y(x)\|` because every C\*-norm is a cross norm
+({forward}`TauCeti.norm_apply_tmul_of_injective`).
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.4.4, II.9.5.1–II.9.5.2.
 -/
 
@@ -70,7 +79,7 @@ variable (X : Type u) [TopologicalSpace X] (B : Type v) [Semiring B] [Algebra �
   [StarModule ℂ B] [TopologicalSpace B] [IsTopologicalSemiring B] [ContinuousStar B]
   [ContinuousSMul ℂ B]
 
-/-- The scalar functions `C(X, ℂ) → C(X, B)`, `f ↦ (x ↦ f x • 1)`. -/
+/-- The scalar functions $`C(X, \mathbb{C}) \to C(X, B)`, $`f \mapsto (x \mapsto f x \cdot 1)`. -/
 def continuousMapScalarHom : C(X, ℂ) →⋆ₙₐ[ℂ] C(X, B) :=
   (ContinuousMap.compStarAlgHom X (StarAlgHom.ofId ℂ B)
     (continuous_algebraMap ℂ B)).toNonUnitalStarAlgHom
@@ -86,8 +95,9 @@ theorem commute_continuousMapScalarHom_constNonUnitalStarAlgHom (f : C(X, ℂ)) 
   ext x
   simpa using Algebra.commutes (f x) b
 
-/-- The star homomorphism `C(X, ℂ) ⊗[ℂ] B → C(X, B)`, `f ⊗ b ↦ (x ↦ f x • b)`. Its norm is the
-unique C*-norm on `C(X, ℂ) ⊗[ℂ] B` (`TauCeti.norm_apply_eq_minTensorNorm_of_injective`). -/
+/-- The star homomorphism {lean}`C(X, ℂ) ⊗[ℂ] B → C(X, B)`,
+$`f \otimes b \mapsto (x \mapsto f x \cdot b)`. Its norm is the unique C\*-norm on
+{lean}`C(X, ℂ) ⊗[ℂ] B` ({forward}`TauCeti.norm_apply_eq_minTensorNorm_of_injective`). -/
 def continuousMapSMulTensorHom : C(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] C(X, B) :=
   Algebra.TensorProduct.liftNonUnitalStarAlgHom (continuousMapScalarHom X B)
     (ContinuousMap.constNonUnitalStarAlgHom ℂ X B)
@@ -107,7 +117,8 @@ variable {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X] {B : Typ
 
 variable {D : Type w}
 
-/-- The points where every `p.1`, `p ∈ S`, is `δ`-close to its value at `x`. -/
+/-- The points where every {name}`Prod.fst` of $`p`, $`p \in S`, is {lean}`δ`-close to its value at
+{lean}`x`. -/
 private def nearSet (S : Finset (C(X, ℂ) × B)) (x : X) (δ : ℝ) : Set X :=
   {x' | ∀ p ∈ S, ‖p.1 x' - p.1 x‖ < δ}
 
@@ -123,7 +134,8 @@ private theorem mem_nearSet_self (S : Finset (C(X, ℂ) × B)) (x : X) {δ : ℝ
   fun p _ ↦ by simpa using hδ
 
 omit [CompactSpace X] [T2Space X] in
-/-- For `ε > 0` there is `δ > 0` with `δ Σ ‖p.2‖ ≤ ε`. -/
+/-- For $`\varepsilon > 0` there is $`\delta > 0` with
+$`\delta \sum_{p \in S} \|p_2\| \le \varepsilon`. -/
 private theorem exists_pos_mul_sum_le (S : Finset (C(X, ℂ) × B)) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ * ∑ p ∈ S, ‖p.2‖ ≤ ε := by
   have hM : 0 ≤ ∑ p ∈ S, ‖p.2‖ := Finset.sum_nonneg fun _ _ ↦ norm_nonneg _
@@ -132,8 +144,9 @@ private theorem exists_pos_mul_sum_le (S : Finset (C(X, ℂ) × B)) {ε : ℝ} (
   nlinarith
 
 omit [T2Space X] in
-/-- The local estimate: if `|φ| ≤ 1` and `φ` vanishes off `nearSet S x δ`, then `Ψ((φ ⊗ 1) y)`
-is within `δ Σ ‖bᵢ‖` of `Ψ(φ ⊗ y(x))` for `y = Σ fᵢ ⊗ bᵢ`. -/
+/-- The local estimate: if $`|\varphi| \le 1` and {lean}`φ` vanishes off {lean}`nearSet S x δ`, then
+$`\Psi((\varphi \otimes 1) y)` is within $`\delta \Sigma \|b_i\|` of $`\Psi(\varphi \otimes y(x))`
+for $`y = \Sigma f_i \otimes b_i`. -/
 private theorem norm_apply_tmul_one_mul_sub_le [NonUnitalCStarAlgebra D]
     (Ψ : C(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] D) (S : Finset (C(X, ℂ) × B)) (x : X) {φ : C(X, ℂ)} {δ : ℝ}
     (hδ : 0 ≤ δ) (hφ : ∀ x', ‖φ x'‖ ≤ 1) (hloc : ∀ x', φ x' ≠ 0 → x' ∈ nearSet S x δ) :
@@ -163,8 +176,9 @@ private theorem norm_apply_tmul_one_mul_sub_le [NonUnitalCStarAlgebra D]
       (mul_le_of_le_one_left hδ (hφ x'))
 
 omit [T2Space X] in
-/-- The local bound of the upper estimate: `‖Ψ(φ ⊗ 1) Ψ(y)‖ ≤ ‖y‖_∞ + δ Σ ‖bᵢ‖` when `|φ| ≤ 1`
-and `φ` vanishes off `nearSet S x δ`. -/
+/-- The local bound of the upper estimate:
+$`\|\Psi(\varphi \otimes 1) \Psi(y)\| \le \|y\|_{\infty} + \delta \Sigma \|b_i\|` when
+$`|\varphi| \le 1` and {lean}`φ` vanishes off {lean}`nearSet S x δ`. -/
 private theorem norm_apply_tmul_one_mul_le [NonUnitalCStarAlgebra D]
     (Ψ : C(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] D) (S : Finset (C(X, ℂ) × B)) (x : X) {φ : C(X, ℂ)} {δ : ℝ}
     (hδ : 0 ≤ δ) (hφ : ∀ x', ‖φ x'‖ ≤ 1) (hloc : ∀ x', φ x' ≠ 0 → x' ∈ nearSet S x δ) :
@@ -180,7 +194,8 @@ private theorem norm_apply_tmul_one_mul_le [NonUnitalCStarAlgebra D]
   refine (Ψ.norm_apply_tmul_le _ _).trans ?_
   exact (mul_le_of_le_one_left (norm_nonneg _) hφn).trans (ContinuousMap.norm_coe_le_norm _ _)
 
-/-- The `N`-th root `x ↦ ρ(x) ^ (1 / N)` of a function `0 ≤ ρ ≤ 1`, as a complex function. -/
+/-- The {lean}`N`-th root $`x \mapsto \rho(x)^{1 / N}` of a function $`0 \le \rho \le 1`, as a
+complex function. -/
 private def rootFun (ρ : C(X, ℝ)) (N : ℕ) : C(X, ℂ) :=
   ContinuousMap.realToRCLike ℂ ⟨fun x ↦ ρ x ^ ((N : ℝ)⁻¹),
     ρ.continuous.rpow_const fun _ ↦ Or.inr (by positivity)⟩
@@ -203,8 +218,8 @@ private theorem rootFun_apply_eq_zero {ρ : C(X, ℝ)} {N : ℕ} (hN : N ≠ 0) 
     Complex.ofReal_zero]
 
 omit [T2Space X] in
-/-- The power decomposition: for a partition of unity `ρ` and `N ≠ 0`,
-`Ψ(z) ^ N = Σᵢ (Ψ(ρᵢ ^ (1 / N) ⊗ 1) Ψ(z)) ^ N`. -/
+/-- The power decomposition: for a partition of unity {lean}`ρ` and $`N \ne 0`,
+$`\Psi(z)^N = \Sigma_i (\Psi(\rho_i^{1 / N} \otimes 1) \Psi(z))^N`. -/
 private theorem apply_pow_eq_sum {E : Type*} [CStarAlgebra E] (Ψ : C(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] E)
     {ι : Type*} [Fintype ι] (ρ : PartitionOfUnity ι X) (z : C(X, ℂ) ⊗[ℂ] B) {N : ℕ}
     (hN : N ≠ 0) :
@@ -266,8 +281,8 @@ private theorem norm_apply_le_of_isSelfAdjoint [CStarAlgebra D] (Ψ : C(X, ℂ) 
     _ = (t.card : ℝ) * R ^ 2 ^ j := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul]
 
-/-- **Upper bound.** Every star homomorphism from `C(X, ℂ) ⊗[ℂ] B` into a C*-algebra is bounded
-by the supremum norm of `TauCeti.continuousMapSMulTensorHom`. -/
+/-- *Upper bound.* Every star homomorphism from {lean}`C(X, ℂ) ⊗[ℂ] B` into a C\*-algebra is bounded
+by the supremum norm of {name}`TauCeti.continuousMapSMulTensorHom`. -/
 theorem _root_.NonUnitalStarAlgHom.norm_apply_le_norm_continuousMapSMulTensorHom
     [NonUnitalCStarAlgebra D]
     (Ψ : C(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] D) (y : C(X, ℂ) ⊗[ℂ] B) :
@@ -280,8 +295,8 @@ theorem _root_.NonUnitalStarAlgHom.norm_apply_le_norm_continuousMapSMulTensorHom
     CStarRing.norm_star_mul_self, hΨ'] at h
   exact (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _)).2 h
 
-/-- **Lower bound.** Every injective star homomorphism from `C(X, ℂ) ⊗[ℂ] B` into a C*-algebra
-dominates the supremum norm of `TauCeti.continuousMapSMulTensorHom`. -/
+/-- *Lower bound.* Every injective star homomorphism from {lean}`C(X, ℂ) ⊗[ℂ] B` into a C\*-algebra
+dominates the supremum norm of {name}`TauCeti.continuousMapSMulTensorHom`. -/
 theorem norm_continuousMapSMulTensorHom_le_norm_apply [NonUnitalCStarAlgebra D]
     {Ψ : C(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (hΨ : Function.Injective Ψ) (y : C(X, ℂ) ⊗[ℂ] B) :
     ‖continuousMapSMulTensorHom X B y‖ ≤ ‖Ψ y‖ := by
@@ -308,12 +323,12 @@ theorem norm_continuousMapSMulTensorHom_le_norm_apply [NonUnitalCStarAlgebra D]
 
 variable (X B)
 
-/-- The maximal norm on `C(X, ℂ) ⊗[ℂ] B` is at most the supremum norm. -/
+/-- The maximal norm on $`C(X, \mathbb{C}) \otimes_{\mathbb{C}} B` is at most the supremum norm. -/
 theorem maxTensorNorm_le_norm_continuousMapSMulTensorHom (y : C(X, ℂ) ⊗[ℂ] B) :
     maxTensorNorm C(X, ℂ) B y ≤ ‖continuousMapSMulTensorHom X B y‖ :=
   maxTensorNorm_le_of_forall fun p ↦ p.tensorHom.norm_apply_le_norm_continuousMapSMulTensorHom y
 
-/-- The supremum norm on `C(X, ℂ) ⊗[ℂ] B` is at most the minimal norm. -/
+/-- The supremum norm on $`C(X, \mathbb{C}) \otimes_{\mathbb{C}} B` is at most the minimal norm. -/
 theorem norm_continuousMapSMulTensorHom_le_minTensorNorm (y : C(X, ℂ) ⊗[ℂ] B) :
     ‖continuousMapSMulTensorHom X B y‖ ≤ minTensorNorm C(X, ℂ) B y := by
   obtain ⟨p, hp, -⟩ :=
@@ -323,27 +338,28 @@ theorem norm_continuousMapSMulTensorHom_le_minTensorNorm (y : C(X, ℂ) ⊗[ℂ]
   rw [CommutingRepresentationPair.tensorHom_spatial]
   exact norm_spatialTensorHom_le_minTensorNorm _ _ y
 
-/-- **The minimal norm on `C(X) ⊙ B` is the supremum norm** `‖y‖_∞` of `C(X, B)`. -/
+/-- *The minimal norm on $`C(X) \odot B` is the supremum norm* $`\|y\|_{\infty}` of $`C(X, B)`. -/
 theorem minTensorNorm_eq_norm_continuousMapSMulTensorHom (y : C(X, ℂ) ⊗[ℂ] B) :
     minTensorNorm C(X, ℂ) B y = ‖continuousMapSMulTensorHom X B y‖ :=
   le_antisymm ((minTensorNorm_le_maxTensorNorm y).trans
     (maxTensorNorm_le_norm_continuousMapSMulTensorHom X B y))
     (norm_continuousMapSMulTensorHom_le_minTensorNorm X B y)
 
-/-- **The maximal norm on `C(X) ⊙ B` is the supremum norm** `‖y‖_∞` of `C(X, B)`. -/
+/-- *The maximal norm on $`C(X) \odot B` is the supremum norm* $`\|y\|_{\infty}` of $`C(X, B)`. -/
 theorem maxTensorNorm_eq_norm_continuousMapSMulTensorHom (y : C(X, ℂ) ⊗[ℂ] B) :
     maxTensorNorm C(X, ℂ) B y = ‖continuousMapSMulTensorHom X B y‖ :=
   le_antisymm (maxTensorNorm_le_norm_continuousMapSMulTensorHom X B y)
     ((norm_continuousMapSMulTensorHom_le_minTensorNorm X B y).trans
       (minTensorNorm_le_maxTensorNorm y))
 
-/-- The minimal and maximal norms on `C(X) ⊙ B` agree. -/
+/-- The minimal and maximal norms on $`C(X) \odot B` agree. -/
 theorem minTensorNorm_eq_maxTensorNorm_of_continuousMap (y : C(X, ℂ) ⊗[ℂ] B) :
     minTensorNorm C(X, ℂ) B y = maxTensorNorm C(X, ℂ) B y := by
   rw [minTensorNorm_eq_norm_continuousMapSMulTensorHom,
     maxTensorNorm_eq_norm_continuousMapSMulTensorHom]
 
-/-- `f ⊗ b ↦ (x ↦ f x • b)` is injective on `C(X, ℂ) ⊗[ℂ] B`. -/
+/-- $`f \otimes b \mapsto (x \mapsto f x \cdot b)` is injective on
+$`C(X, \mathbb{C}) \otimes_{\mathbb{C}} B`. -/
 theorem continuousMapSMulTensorHom_injective :
     Function.Injective (continuousMapSMulTensorHom X B) := by
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦ ?_
@@ -351,15 +367,15 @@ theorem continuousMapSMulTensorHom_injective :
 
 variable {X B}
 
-/-- **Every C*-norm on `C(X) ⊙ B` dominates the minimal norm.** -/
+/-- *Every C\*-norm on $`C(X) \odot B` dominates the minimal norm.* -/
 theorem minTensorNorm_le_norm_apply_of_injective [NonUnitalCStarAlgebra D]
     {Ψ : C(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (hΨ : Function.Injective Ψ) (y : C(X, ℂ) ⊗[ℂ] B) :
     minTensorNorm C(X, ℂ) B y ≤ ‖Ψ y‖ := by
   rw [minTensorNorm_eq_norm_continuousMapSMulTensorHom]
   exact norm_continuousMapSMulTensorHom_le_norm_apply hΨ y
 
-/-- **`C(X) ⊙ B` has a unique C*-norm**: every injective star homomorphism from `C(X, ℂ) ⊗[ℂ] B`
-into a C*-algebra is isometric for the minimal norm. -/
+/-- *$`C(X) \odot B` has a unique C\*-norm*: every injective star homomorphism from
+$`C(X, \mathbb{C}) \otimes_{\mathbb{C}} B` into a C\*-algebra is isometric for the minimal norm. -/
 theorem norm_apply_eq_minTensorNorm_of_injective [NonUnitalCStarAlgebra D]
     {Ψ : C(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (hΨ : Function.Injective Ψ) (y : C(X, ℂ) ⊗[ℂ] B) :
     ‖Ψ y‖ = minTensorNorm C(X, ℂ) B y := by

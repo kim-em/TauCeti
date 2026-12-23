@@ -9,34 +9,40 @@ public import TauCeti.Analysis.CStarAlgebra.GNS.Nondegenerate
 import TauCeti.Analysis.CStarAlgebra.GNS.Universal
 import TauCeti.Analysis.CStarAlgebra.State.Spectrum
 
+set_option doc.verso true
+
 /-!
 # Norm recovery, point separation and the Gelfand–Naimark theorem
 
-Applying the GNS construction to a norm-attaining positive functional on `a * star a`
-(`TauCeti.CStarAlgebra.exists_positiveContinuousLinearMap_apply_mul_self_eq_norm_sq`) gives, for
-every `a` in a possibly nonunital C⋆-algebra `A`, a positive functional whose GNS representation
-preserves the norm of `a` (`exists_norm_gnsNonUnitalStarAlgHom_apply_eq`). Since GNS
-representations are nondegenerate (`PositiveLinearMap.isNondegenerate_gnsNonUnitalStarAlgHom`),
-nondegenerate representations on Hilbert spaces in `A`'s universe recover norms and separate points
-in `A` (`norm_le_iff_forall_isNondegenerate`, `eq_iff_forall_isNondegenerate`) and `𝓜(ℂ, A)`
-(`DoubleCentralizer.norm_le_iff_forall_isNondegenerate`,
-`DoubleCentralizer.eq_iff_forall_multiplierExtension_eq`).
+Applying the GNS construction to a norm-attaining positive functional on $`a a^*`
+({name}`TauCeti.CStarAlgebra.exists_positiveContinuousLinearMap_apply_mul_self_eq_norm_sq`)
+gives, for every $`a` in a possibly nonunital C⋆-algebra $`A`, a positive functional whose GNS
+representation preserves the norm of $`a`
+({forward}`TauCeti.CStarAlgebra.exists_norm_gnsNonUnitalStarAlgHom_apply_eq`). Since GNS
+representations are nondegenerate
+({name}`PositiveLinearMap.isNondegenerate_gnsNonUnitalStarAlgHom`), nondegenerate representations
+on Hilbert spaces in $`A`'s universe recover norms and separate points in $`A`
+({forward}`TauCeti.CStarAlgebra.norm_le_iff_forall_isNondegenerate`,
+{forward}`TauCeti.CStarAlgebra.eq_iff_forall_isNondegenerate`) and in its multiplier algebra
+$`\mathcal{M}(\mathbb{C}, A)` ({forward}`DoubleCentralizer.norm_le_iff_forall_isNondegenerate`,
+{forward}`DoubleCentralizer.eq_iff_forall_multiplierExtension_eq`).
 
-The universal GNS representation `TauCeti.gnsUniversalRepresentation` (the Hilbert direct sum of the
-GNS representations of all states) is therefore a single faithful nondegenerate representation: this
-is the **Gelfand–Naimark theorem** `exists_faithful_nondegenerate_representation`, for every
+The universal GNS representation {name}`TauCeti.gnsUniversalRepresentation` (the Hilbert direct
+sum of the GNS representations of all states) is therefore a single faithful nondegenerate
+representation: this is the *Gelfand–Naimark theorem*
+{forward}`TauCeti.CStarAlgebra.exists_faithful_nondegenerate_representation`, for every
 C⋆-algebra, with no unit or separability assumption. For a unital algebra nondegeneracy forces the
 unit to act as the identity, giving a faithful unital representation
-(`exists_faithful_representation`). Faithful star homomorphisms between C⋆-algebras are isometric
-(`NonUnitalStarAlgHom.norm_map`), so these representations embed `A` isometrically as a
-C⋆-subalgebra of bounded operators.
+({forward}`TauCeti.CStarAlgebra.exists_faithful_representation`). Faithful star homomorphisms
+between C⋆-algebras are isometric ({name}`NonUnitalStarAlgHom.norm_map`), so these
+representations embed $`A` isometrically as a C⋆-subalgebra of bounded operators.
 
 ## References
 
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, Section 3.4 (Theorem 3.4.1).
-* J. Peterson, *Notes on von Neumann algebras*, Propositions 4.1.4–4.1.5, Theorem 4.1.6 and
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, Section 3.4 (Theorem 3.4.1).
+* J. Peterson, _Notes on von Neumann algebras_, Propositions 4.1.4–4.1.5, Theorem 4.1.6 and
   Corollary 4.1.7.
-* Dana Williams, *Crossed Products of C*-Algebras*, Section 1.1 and Appendix A.
+* Dana Williams, _Crossed Products of C⋆-Algebras_, Section 1.1 and Appendix A.
 -/
 
 public section
@@ -51,8 +57,8 @@ namespace TauCeti.CStarAlgebra
 
 variable {A : Type w} [NonUnitalCStarAlgebra A]
 
-/-- **Norm-attaining GNS representations.** Every element `a` of a C⋆-algebra has a positive
-functional `f` whose GNS representation preserves its norm: `‖π_f a‖ = ‖a‖`. -/
+/-- *Norm-attaining GNS representations.* Every element {lean}`a` of a C⋆-algebra has a positive
+functional $`f` whose GNS representation preserves its norm: $`\|\pi_f a\| = \|a\|`. -/
 theorem exists_norm_gnsNonUnitalStarAlgHom_apply_eq [PartialOrder A] [StarOrderedRing A] (a : A) :
     ∃ f : A →ₚ[ℂ] ℂ, ‖f.gnsNonUnitalStarAlgHom a‖ = ‖a‖ := by
   rcases eq_or_ne a 0 with rfl | ha0
@@ -71,8 +77,8 @@ theorem exists_norm_gnsNonUnitalStarAlgHom_apply_eq [PartialOrder A] [StarOrdere
   rw [← hρζ, ← hζ]
   exact (f.gnsNonUnitalStarAlgHom a).le_opNorm _
 
-/-- The norm of `a : A` is bounded by `c` if and only if `‖ρ a‖ ≤ c` for every nondegenerate
-representation `ρ` on a Hilbert space in the same universe. -/
+/-- The norm of $`a : A` is bounded by {lean}`c` if and only if $`\|\rho a\| \le c` for every
+nondegenerate representation $`\rho` on a Hilbert space in the same universe. -/
 theorem norm_le_iff_forall_isNondegenerate {a : A} {c : ℝ} :
     ‖a‖ ≤ c ↔ ∀ (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
       (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)), ρ.IsNondegenerate → ‖ρ a‖ ≤ c := by
@@ -82,8 +88,8 @@ theorem norm_le_iff_forall_isNondegenerate {a : A} {c : ℝ} :
   obtain ⟨f, hf⟩ := exists_norm_gnsNonUnitalStarAlgHom_apply_eq a
   exact hf ▸ h f.GNS f.gnsNonUnitalStarAlgHom f.isNondegenerate_gnsNonUnitalStarAlgHom
 
-/-- Two elements in a possibly nonunital C⋆-algebra `A` are equal if and only if they agree under
-every nondegenerate Hilbert-space representation of `A` in the same universe. -/
+/-- Two elements in a possibly nonunital C⋆-algebra {lean}`A` are equal if and only if they agree
+under every nondegenerate Hilbert-space representation of {lean}`A` in the same universe. -/
 theorem eq_iff_forall_isNondegenerate {a b : A} :
     a = b ↔ ∀ (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
       (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)), ρ.IsNondegenerate → ρ a = ρ b :=
@@ -91,10 +97,10 @@ theorem eq_iff_forall_isNondegenerate {a b : A} :
     norm_le_iff_forall_isNondegenerate.2 fun H _ _ _ ρ hρ => by simp [map_sub, h H ρ hρ]⟩
 
 variable (A) in
-/-- **Gelfand–Naimark theorem.** Every C⋆-algebra `A`, possibly nonunital and nonseparable, has a
-faithful nondegenerate representation on a Hilbert space in the universe of `A`: the universal GNS
-representation `TauCeti.gnsUniversalRepresentation A`. For the zero algebra the Hilbert space is
-zero. -/
+/-- *Gelfand–Naimark theorem.* Every C⋆-algebra {lean}`A`, possibly nonunital and nonseparable, has
+a faithful nondegenerate representation on a Hilbert space in the universe of {lean}`A`: the
+universal GNS representation {name}`TauCeti.gnsUniversalRepresentation` of {lean}`A`. For the zero
+algebra the Hilbert space is zero. -/
 theorem exists_faithful_nondegenerate_representation :
     ∃ (H : Type w) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
       (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)), Function.Injective π ∧ π.IsNondegenerate := by
@@ -104,8 +110,8 @@ theorem exists_faithful_nondegenerate_representation :
     gnsUniversalRepresentation_injective A, isNondegenerate_gnsUniversalRepresentation A⟩
 
 variable (B : Type w) [CStarAlgebra B] in
-/-- **Gelfand–Naimark theorem, unital form.** Every unital C⋆-algebra `B` has a faithful unital
-representation on a Hilbert space in the universe of `B`. -/
+/-- *Gelfand–Naimark theorem, unital form.* Every unital C⋆-algebra {lean}`B` has a faithful unital
+representation on a Hilbert space in the universe of {lean}`B`. -/
 theorem exists_faithful_representation :
     ∃ (H : Type w) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
       (π : B →⋆ₐ[ℂ] (H →L[ℂ] H)), Function.Injective π := by
@@ -118,8 +124,10 @@ namespace DoubleCentralizer
 
 variable {A : Type w} [NonUnitalCStarAlgebra A]
 
-/-- The norm of `m : 𝓜(ℂ, A)` is bounded by `c` if and only if `‖ρ.multiplierExtension hρ m‖ ≤ c`
-for every nondegenerate representation `ρ` of `A` on a Hilbert space in the same universe. -/
+/-- The norm of $`m : \mathcal{M}(\mathbb{C}, A)` is bounded by {lean}`c` if and only if
+{lean}`fun (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (hρ : ρ.IsNondegenerate) => ‖ρ.multiplierExtension hρ m‖ ≤ c`
+for every nondegenerate representation $`\rho` of {lean}`A` on a Hilbert space in the same universe.
+-/
 theorem norm_le_iff_forall_isNondegenerate {m : 𝓜(ℂ, A)} {c : ℝ} :
     ‖m‖ ≤ c ↔ ∀ (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
       (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (hρ : ρ.IsNondegenerate),
@@ -137,8 +145,9 @@ theorem norm_le_iff_forall_isNondegenerate {m : 𝓜(ℂ, A)} {c : ℝ} :
   exact (norm_mul_le _ _).trans <|
     mul_le_mul (h H ρ hρ) (NonUnitalStarAlgHom.norm_apply_le ρ a) (norm_nonneg _) hc
 
-/-- Two multipliers in `𝓜(ℂ, A)` are equal if and only if they agree under the multiplier
-extension of every nondegenerate Hilbert-space representation of `A` in the same universe. -/
+/-- Two multipliers in $`\mathcal{M}(\mathbb{C}, A)` are equal if and only if they agree under the
+multiplier extension of every nondegenerate Hilbert-space representation of {lean}`A` in the same
+universe. -/
 theorem eq_iff_forall_multiplierExtension_eq {m n : 𝓜(ℂ, A)} :
     m = n ↔ ∀ (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
       (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (hρ : ρ.IsNondegenerate),

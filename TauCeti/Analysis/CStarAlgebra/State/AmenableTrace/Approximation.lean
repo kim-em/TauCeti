@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Order
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace recovery clauses for matrix approximation
 
-`PositiveContinuousLinearMap.RecoverOn` and `PositiveContinuousLinearMap.RecoverUniform` express
-recovery of a positive functional by normalized matrix traces, on finite test sets and uniformly
-in the dual norm, respectively.
+{forward}`PositiveContinuousLinearMap.RecoverOn` and
+{forward}`PositiveContinuousLinearMap.RecoverUniform` express recovery of a positive functional by
+normalized matrix traces, on finite test sets and uniformly in the dual norm, respectively.
 -/
 
 public section
@@ -24,8 +27,8 @@ namespace PositiveContinuousLinearMap
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- The recovery clause of amenable and quasidiagonal traces: `tr_k ∘ φ` is `ε`-close to `τ` on
-`F`. -/
+/-- The recovery clause of amenable and quasidiagonal traces: $`tr_k \circ \varphi` is
+{lean}`ε`-close to {lean}`τ` on {lean}`F`. -/
 def RecoverOn (τ : A →P[ℂ] ℂ) (F : Finset A) (ε : ℝ) (k : ℕ)
     (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ) : Prop :=
   ∀ a ∈ F, ‖CStarMatrix.normalizedTrace (φ a) - τ a‖ < ε
@@ -53,8 +56,8 @@ theorem RecoverOn.comp {B H : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B]
   intro a ha
   simpa using h (f a) (Finset.mem_image_of_mem f ha)
 
-/-- The recovery clause of uniform amenable traces: `tr_k ∘ φ` is `ε`-close to `τ` in the norm of
-the dual. -/
+/-- The recovery clause of uniform amenable traces: $`tr_k \circ \varphi` is {lean}`ε`-close to
+{lean}`τ` in the norm of the dual. -/
 def RecoverUniform (τ : A →P[ℂ] ℂ) (_F : Finset A) (ε : ℝ) (k : ℕ)
     (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ) : Prop :=
   ∀ a, ‖CStarMatrix.normalizedTrace (φ a) - τ a‖ ≤ ε * ‖a‖

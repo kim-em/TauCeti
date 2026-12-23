@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Module.HilbertSum
 
+set_option doc.verso true
+
 /-!
 # The Banach ℓ² sum inside the Hilbert C⋆-module sum
 
-The Banach sum `lp E 2` requires summability of the squared coordinate norms, whereas
-`TauCeti.hilbertSum A E` requires only norm convergence of the sum of the coefficient-valued
-inner squares. The identity on coordinates therefore gives a contractive complex-linear
-injection `lp.toHilbertSum A E`. Its range is dense, since it contains all finite sums of
-coordinate vectors, and consists exactly of the families with square-summable coordinate norms.
+The Banach sum $`\operatorname{lp}(E, 2)` requires summability of the squared coordinate norms,
+whereas {name}`TauCeti.hilbertSum` of $`A` and $`E` requires only norm convergence of the sum of the
+coefficient-valued inner squares. The identity on coordinates therefore gives a contractive
+complex-linear injection {forward}`TauCeti.lp.toHilbertSum` for $`A` and $`E`. Its range is dense,
+since it contains all finite sums of coordinate vectors, and consists exactly of the families with
+square-summable coordinate norms.
 
 Taking the coefficient algebra to be an opposite algebra gives the same comparison for right
 Hilbert modules. In particular, taking copies of the right self-module compares the Banach
@@ -23,7 +26,7 @@ countability of the index set, or unit in the coefficient algebra is required.
 
 ## References
 
-* E. C. Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
+* E. C. Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
 -/
 
 public section
@@ -95,7 +98,7 @@ theorem toHilbertSum_injective : Function.Injective (toHilbertSum A E) := by
   intro x y h
   exact lp.ext (funext fun i ↦ by simpa using congrArg (fun z : TauCeti.hilbertSum A E ↦ z i) h)
 
-/-- A Hilbert-sum family lies in the image of the Banach sum exactly when it is in `Memℓp`. -/
+/-- A Hilbert-sum family lies in the image of the Banach sum exactly when it is in {name}`Memℓp`. -/
 theorem mem_range_toHilbertSum_iff (x : TauCeti.hilbertSum A E) :
     x ∈ Set.range (toHilbertSum A E) ↔ Memℓp (⇑x) 2 := by
   constructor

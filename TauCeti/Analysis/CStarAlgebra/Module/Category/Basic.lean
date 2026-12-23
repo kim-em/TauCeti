@@ -9,43 +9,52 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import TauCeti.Analysis.CStarAlgebra.Category.Basic
 public import TauCeti.Analysis.CStarAlgebra.Module.Unitary
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The C*-category of Hilbert C*-modules
 
-`TauCeti.HilbertModuleCat A` bundles complete Hilbert C⋆-modules over a fixed coefficient
-algebra `A`, with the adjointable operators `TauCeti.AdjointableMap` as morphisms. Following
-`TauCeti.AdjointableMap`, the coefficient action is written on the left; right Hilbert
-`B`-modules are the objects of `HilbertModuleCat Bᵐᵒᵖ`.
+{forward}`TauCeti.HilbertModuleCat` over $`A` bundles complete Hilbert C⋆-modules over a fixed
+coefficient algebra $`A`, with the adjointable operators {name}`TauCeti.AdjointableMap` as
+morphisms. Following {name}`TauCeti.AdjointableMap`, the coefficient action is written on the
+left; right Hilbert $`B`-modules are the objects of {forward}`TauCeti.HilbertModuleCat` over the
+opposite algebra $`B^{\mathrm{mop}}`.
 
 Addition and complex scalar multiplication of operators make this a native complex linear
 category, and the operator adjoint is its conjugate-linear dagger. Unitary arrows are exactly the
-Hilbert C⋆-module unitaries `TauCeti.CStarModuleUnitary`. When `A` is a C⋆-algebra, the operator
-norm makes `HilbertModuleCat A` a `TauCeti.CStarCategory`, whose endomorphism C⋆-algebras are the
-C⋆-algebras `AdjointableMap A E E`. Its zero objects are the zero modules.
+Hilbert C⋆-module unitaries {name}`TauCeti.CStarModuleUnitary`. When $`A` is a C⋆-algebra, the
+operator norm makes {forward}`TauCeti.HilbertModuleCat` over $`A` a {name}`TauCeti.CStarCategory`,
+whose endomorphism C⋆-algebras are the C⋆-algebras of adjointable operators $`E \to E`
+({name}`TauCeti.AdjointableMap`). Its zero objects are the zero modules.
 
 ## Main definitions
 
-* `TauCeti.HilbertModuleCat A`: the category, with object constructor `of`.
-* `TauCeti.HilbertModuleCat.Hom.hom` and `TauCeti.HilbertModuleCat.ofHom`: conversions between
-  categorical morphisms and adjointable operators.
-* `TauCeti.HilbertModuleCat.homLinearIsometryEquiv`: the isometric identification of a Hom space
-  with the space of adjointable operators.
-* `TauCeti.HilbertModuleCat.unitaryEquivCStarModuleUnitary`: unitary arrows are module unitaries.
-* `TauCeti.CStarModuleUnitary.toHilbertModuleCatIso`: a module unitary as a categorical
+* {forward}`TauCeti.HilbertModuleCat`: the category, with object constructor
+  {forward}`TauCeti.HilbertModuleCat.of`.
+* {forward}`TauCeti.HilbertModuleCat.Hom.hom` and {forward}`TauCeti.HilbertModuleCat.ofHom`:
+  conversions between categorical morphisms and adjointable operators.
+* {forward}`TauCeti.HilbertModuleCat.homLinearIsometryEquiv`: the isometric identification of a
+  Hom space with the space of adjointable operators.
+* {forward}`TauCeti.HilbertModuleCat.unitaryEquivCStarModuleUnitary`: unitary arrows are module
+  unitaries.
+* {forward}`TauCeti.CStarModuleUnitary.toHilbertModuleCatIso`: a module unitary as a categorical
   isomorphism.
-* `TauCeti.HilbertModuleCat.endStarAlgEquiv`: `End X` is `⋆`-isomorphic to `AdjointableMap A X X`.
+* {forward}`TauCeti.HilbertModuleCat.endStarAlgEquiv`: $`\operatorname{End}(X)` is isomorphic,
+  as a complex ⋆-algebra, to the algebra of adjointable operators $`X \to X`.
 
 ## Main results
 
-* `TauCeti.HilbertModuleCat.instCStarCategory`: Hilbert C⋆-modules over a C⋆-algebra, with
-  operator norms and adjoints, form a C*-category.
-* `TauCeti.HilbertModuleCat.isZero_iff_subsingleton`: the zero objects are the zero modules.
+* {forward}`TauCeti.HilbertModuleCat.instCStarCategory`: Hilbert C⋆-modules over a C⋆-algebra, with
+  operator norms and adjoints, form a C\*-category.
+* {forward}`TauCeti.HilbertModuleCat.isZero_iff_subsingleton`: the zero objects are the zero
+  modules.
 
 ## References
 
-* P. D. Mitchener, *C*-categories*, Proc. London Math. Soc. 84 (2002), 375–404, Example 2.4.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapters 1
+* P. D. Mitchener, _C\*-categories_, Proc. London Math. Soc. 84 (2002), 375–404, Example 2.4.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapters 1
   and 3.
 -/
 
@@ -59,7 +68,8 @@ universe v u
 
 namespace TauCeti
 
-/-- Complete Hilbert C⋆-modules over `A`. Right Hilbert `B`-modules are the case `A = Bᵐᵒᵖ`. -/
+/-- Complete Hilbert C⋆-modules over {lean}`A`. Right Hilbert $`B`-modules are the case
+$`A = B^{mop}`. -/
 structure HilbertModuleCat (A : Type u) [NonUnitalRing A] [StarRing A] [Module ℂ A]
     [StarModule ℂ A] [PartialOrder A] [Norm A] where
   /-- The underlying type. -/
@@ -84,7 +94,7 @@ variable {X Y Z : HilbertModuleCat.{v} A}
 
 instance : CoeSort (HilbertModuleCat.{v} A) (Type v) := ⟨carrier⟩
 
-/-- Bundle a complete Hilbert C⋆-module over `A`. -/
+/-- Bundle a complete Hilbert C⋆-module over {lean}`A`. -/
 abbrev of (A : Type u) [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A]
     [PartialOrder A] [Norm A] (E : Type v) [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E]
     [CStarModule A E] [CompleteSpace E] : HilbertModuleCat.{v} A :=
@@ -93,7 +103,7 @@ abbrev of (A : Type u) [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule
 /-- An adjointable operator between bundled Hilbert C⋆-modules. -/
 @[ext]
 structure Hom (X Y : HilbertModuleCat.{v} A) where
-  /-- The underlying adjointable operator. Use `Hom.hom` to access it. -/
+  /-- The underlying adjointable operator. Use {forward}`Hom.hom` to access it. -/
   hom' : AdjointableMap A X Y
 
 instance : Category (HilbertModuleCat.{v} A) where
@@ -142,7 +152,7 @@ theorem ofHom_hom (f : X ⟶ Y) : ofHom f.hom = f := (rfl)
 theorem hom_injective : Function.Injective (Hom.hom : (X ⟶ Y) → AdjointableMap A X Y) :=
   fun _ _ ↦ hom_ext
 
-/-! ### Linear structure -/
+/-! # Linear structure -/
 
 instance : Zero (X ⟶ Y) := ⟨ofHom 0⟩
 instance : Add (X ⟶ Y) := ⟨fun f g ↦ ofHom (f.hom + g.hom)⟩
@@ -201,10 +211,10 @@ def homAddEquiv : (X ⟶ Y) ≃+ AdjointableMap A X Y where
   right_inv _ := rfl
   map_add' _ _ := rfl
 
-/-- Forward evaluation of `HilbertModuleCat.homAddEquiv`. -/
+/-- Forward evaluation of {name}`HilbertModuleCat.homAddEquiv`. -/
 @[simp] theorem homAddEquiv_apply (f : X ⟶ Y) : homAddEquiv f = f.hom := (rfl)
 
-/-- Inverse evaluation of `HilbertModuleCat.homAddEquiv`. -/
+/-- Inverse evaluation of {name}`HilbertModuleCat.homAddEquiv`. -/
 @[simp] theorem homAddEquiv_symm_apply (f : AdjointableMap A X Y) :
     homAddEquiv.symm f = ofHom f := (rfl)
 
@@ -214,11 +224,11 @@ def homLinearIsometryEquiv : (X ⟶ Y) ≃ₗᵢ[ℂ] AdjointableMap A X Y where
   map_smul' _ _ := rfl
   norm_map' _ := rfl
 
-/-- Forward evaluation of `HilbertModuleCat.homLinearIsometryEquiv`. -/
+/-- Forward evaluation of {name}`HilbertModuleCat.homLinearIsometryEquiv`. -/
 @[simp] theorem homLinearIsometryEquiv_apply (f : X ⟶ Y) : homLinearIsometryEquiv f = f.hom :=
   (rfl)
 
-/-- Inverse evaluation of `HilbertModuleCat.homLinearIsometryEquiv`. -/
+/-- Inverse evaluation of {name}`HilbertModuleCat.homLinearIsometryEquiv`. -/
 @[simp] theorem homLinearIsometryEquiv_symm_apply (f : AdjointableMap A X Y) :
     homLinearIsometryEquiv.symm f = ofHom f := (rfl)
 
@@ -247,7 +257,7 @@ instance : Linear ℂ (HilbertModuleCat.{v} A) where
   smul_comp _ _ _ _ _ _ := hom_ext (AdjointableMap.comp_smul _ _ _)
   comp_smul _ _ _ _ _ _ := hom_ext (AdjointableMap.smul_comp _ _ _)
 
-/-! ### The adjoint as a dagger -/
+/-! # The adjoint as a dagger -/
 
 instance : DaggerCategory (HilbertModuleCat.{v} A) where
   dagger f := ofHom f.hom.adjoint
@@ -296,8 +306,8 @@ def unitaryEquivCStarModuleUnitary : { f : X ⟶ Y // IsUnitary f } ≃ CStarMod
 @[simp] theorem unitaryEquivCStarModuleUnitary_symm_apply_coe (U : CStarModuleUnitary A X Y) :
     (unitaryEquivCStarModuleUnitary.symm U).val = ofHom U.toAdjointableMap := (rfl)
 
-/-- Because `CategoryTheory.End X` multiplies in operator order, `End X` is canonically
-`⋆`-isomorphic to the operator algebra `AdjointableMap A X X`. -/
+/-- Because {lean}`CategoryTheory.End X` multiplies in operator order, {lean}`End X` is canonically
+$`\star`-isomorphic to the operator algebra {lean}`AdjointableMap A X X`. -/
 def endStarAlgEquiv (X : HilbertModuleCat.{v} A) : End X ≃⋆ₐ[ℂ] AdjointableMap A X X where
   toFun a := a.asHom.hom
   invFun T := End.of (ofHom T)
@@ -308,14 +318,14 @@ def endStarAlgEquiv (X : HilbertModuleCat.{v} A) : End X ≃⋆ₐ[ℂ] Adjointa
   map_smul' _ _ := rfl
   map_star' _ := (AdjointableMap.star_eq_adjoint _).symm
 
-/-- Forward evaluation of `HilbertModuleCat.endStarAlgEquiv`. -/
+/-- Forward evaluation of {name}`HilbertModuleCat.endStarAlgEquiv`. -/
 @[simp] theorem endStarAlgEquiv_apply (a : End X) : X.endStarAlgEquiv a = a.asHom.hom := (rfl)
 
-/-- Inverse evaluation of `HilbertModuleCat.endStarAlgEquiv`. -/
+/-- Inverse evaluation of {name}`HilbertModuleCat.endStarAlgEquiv`. -/
 @[simp] theorem endStarAlgEquiv_symm_apply (T : AdjointableMap A X X) :
     X.endStarAlgEquiv.symm T = End.of (ofHom T) := (rfl)
 
-/-! ### Zero objects -/
+/-! # Zero objects -/
 
 /-- A bundled Hilbert C⋆-module is a zero object exactly when it is the zero module. -/
 theorem isZero_iff_subsingleton (X : HilbertModuleCat.{v} A) :
@@ -334,13 +344,13 @@ theorem isZero_of_subsingleton (X : HilbertModuleCat.{v} A) [Subsingleton X] :
 end HilbertModuleCat
 
 /-- A Hilbert C⋆-module unitary as an isomorphism of bundled Hilbert C⋆-modules. It is unitary
-(`TauCeti.HilbertModuleCat.isUnitary_ofHom_toAdjointableMap`). -/
+({name}`TauCeti.HilbertModuleCat.isUnitary_ofHom_toAdjointableMap`). -/
 abbrev CStarModuleUnitary.toHilbertModuleCatIso {A : Type u} [NonUnitalRing A] [StarRing A]
     [Module ℂ A] [StarModule ℂ A] [PartialOrder A] [Norm A] {X Y : HilbertModuleCat.{v} A}
     (U : CStarModuleUnitary A X Y) : X ≅ Y :=
   (HilbertModuleCat.isUnitary_ofHom_toAdjointableMap U).toIso
 
-/-! ### The C*-category structure -/
+/-! # The C\*-category structure -/
 
 namespace HilbertModuleCat
 
@@ -349,7 +359,8 @@ variable {A : Type u} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRin
 instance (X Y : HilbertModuleCat.{v} A) : CompleteSpace (X ⟶ Y) :=
   homLinearIsometryEquiv.toIsometryEquiv.completeSpace
 
-/-- For an arrow `f`, the positive operator `f†f` is `g†g` for an endomorphism `g`. -/
+/-- For an arrow {lean}`f`, the positive operator $`f^\dagger f` is $`g^\dagger g` for an
+endomorphism $`g`. -/
 theorem exists_self_comp_dagger_eq {X Y : HilbertModuleCat.{v} A} (f : X ⟶ Y) :
     ∃ g : X ⟶ X, f ≫ dagger f = g ≫ dagger g := by
   obtain ⟨g, hg⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.1 f.hom.adjoint_comp_self_nonneg
@@ -357,7 +368,7 @@ theorem exists_self_comp_dagger_eq {X Y : HilbertModuleCat.{v} A} (f : X ⟶ Y) 
   exact ⟨ofHom g, hom_ext hg⟩
 
 /-- Hilbert C⋆-modules over a C⋆-algebra, with operator norms and adjoints, form a
-C*-category. -/
+C\*-category. -/
 instance instCStarCategory : CStarCategory (HilbertModuleCat.{v} A) where
   normedSpaceCore := normedSpaceCore
   completeSpace X Y := NormedAddCommGroup.completeSpace_ofCore (normedSpaceCore X Y)

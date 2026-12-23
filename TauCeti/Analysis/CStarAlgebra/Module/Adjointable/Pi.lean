@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
 public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable
 import TauCeti.Analysis.CStarAlgebra.Module.Synonym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate inclusions of finite direct sums of Hilbert C⋆-modules
@@ -20,7 +23,7 @@ and its adjoint is the `i`-th coordinate projection `y ↦ y i`, because
 
 The inclusions are isometries with mutually orthogonal ranges, and the range projections
 `single i ∘ (single i)*` sum to the identity. These are the relations exhibiting
-`C⋆ᵐᵒᵈ(A, Π i, E i)` as an orthogonal sum in the C*-category of Hilbert C⋆-modules; see
+`C⋆ᵐᵒᵈ(A, Π i, E i)` as an orthogonal sum in the C\*-category of Hilbert C⋆-modules; see
 `TauCeti.Analysis.CStarAlgebra.Module.Category.Biproduct`.
 
 ## Main declarations
@@ -35,7 +38,7 @@ The inclusions are isometries with mutually orthogonal ranges, and the range pro
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
 -/
 
 public section
@@ -49,9 +52,9 @@ variable (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing
   {ι : Type*} [Fintype ι] [DecidableEq ι] (E : ι → Type*) [∀ i, NormedAddCommGroup (E i)]
   [∀ i, NormedSpace ℂ (E i)] [∀ i, SMul A (E i)] [∀ i, CStarModule A (E i)]
 
-/-- The inclusion `x ↦ Pi.single i x` of the `i`-th summand into the finite direct sum
-`C⋆ᵐᵒᵈ(A, Π i, E i)`, as an adjointable map. Its adjoint is the `i`-th coordinate projection
-(`TauCeti.AdjointableMap.adjoint_single_apply`). -/
+/-- The inclusion {lean}`fun (x : E i) => (Pi.single i x : Π j, E j)` of the {lean}`i`-th summand
+into the finite direct sum {lean}`C⋆ᵐᵒᵈ(A, Π i, E i)`, as an adjointable map. Its adjoint is the
+{lean}`i`-th coordinate projection ({forward}`TauCeti.AdjointableMap.adjoint_single_apply`). -/
 noncomputable def single (i : ι) : AdjointableMap A (E i) C⋆ᵐᵒᵈ(A, Π i, E i) where
   toContinuousLinearMap :=
     (equivL ℂ (A := A)).symm.toContinuousLinearMap ∘L ContinuousLinearMap.single ℂ E i
@@ -60,14 +63,15 @@ noncomputable def single (i : ι) : AdjointableMap A (E i) C⋆ᵐᵒᵈ(A, Π i
 
 variable {A E}
 
-/-- The inclusion of a summand sends `x` to `Pi.single i x`. -/
+/-- The inclusion of a summand sends {lean}`x` to {lean}`Pi.single i x`. -/
 @[simp] theorem single_apply (i : ι) (x : E i) :
     single A E i x = (equiv A (Π i, E i)).symm (Pi.single i x) := (rfl)
 
-/-- The coordinates of the inclusion of `x` in the `i`-th summand. -/
+/-- The coordinates of the inclusion of {lean}`x` in the {lean}`i`-th summand. -/
 theorem single_apply_apply (i j : ι) (x : E i) : single A E i x j = Pi.single i x j := (rfl)
 
-/-- The adjoint of the inclusion of the `i`-th summand is the `i`-th coordinate projection. -/
+/-- The adjoint of the inclusion of the {lean}`i`-th summand is the {lean}`i`-th coordinate
+projection. -/
 @[simp] theorem adjoint_single_apply (i : ι) (y : C⋆ᵐᵒᵈ(A, Π i, E i)) :
     (single A E i).adjoint y = y i :=
   adjoint_mk_apply ..

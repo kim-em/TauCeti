@@ -13,9 +13,9 @@ import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion.Equiv
 set_option doc.verso true
 
 /-!
-# Associativity of the minimal C*-tensor product
+# Associativity of the minimal C\*-tensor product
 
-For C*-algebras `A`, `B`, `C` the minimal tensor product is associative: there is a star
+For C\*-algebras `A`, `B`, `C` the minimal tensor product is associative: there is a star
 isomorphism `TauCeti.MinTensorProduct.assoc : (A ⊗min B) ⊗min C ≃ A ⊗min (B ⊗min C)` sending
 `(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`.
 
@@ -48,7 +48,7 @@ action on elementary tensors (`TauCeti.MinTensorProduct.eq_assoc`), since maps o
 
 ## References
 
-* B. Blackadar, _Operator Algebras: Theory of C_-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.2.5–II.9.2.6.
 -/
 
@@ -159,7 +159,7 @@ private theorem exists_assoc : ∃ e : MinTensorProduct (MinTensorProduct A B) C
   exact conj_spatialTensorHom_spatialTensorHom_of_of_tmul π ρ σ a b c
 
 variable (A B C) in
-/-- *Associativity of the minimal C*-tensor product*: the star isomorphism
+/-- *Associativity of the minimal C\*-tensor product*: the star isomorphism
 `(A ⊗min B) ⊗min C ≃ A ⊗min (B ⊗min C)` sending `(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`
 (`TauCeti.MinTensorProduct.assoc_of_of_tmul`). -/
 def assoc : MinTensorProduct (MinTensorProduct A B) C ≃⋆ₐ[ℂ]

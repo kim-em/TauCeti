@@ -15,40 +15,51 @@ import TauCeti.Topology.ContinuousMap.CompactlySupported
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.CompactlySupported
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.OnePoint
 import TauCeti.Topology.PartitionOfUnity.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C₀(X) ⊗min B ≅ C₀(X, B)`
+# $`C_0(X) \otimes_{\min} B \cong C_0(X, B)`
 
-Let `X` be a locally compact Hausdorff space and `B` a C*-algebra, not necessarily unital. The
-star homomorphism `TauCeti.zeroAtInftySMulTensorHom X B : C₀(X, ℂ) ⊗[ℂ] B → C₀(X, B)`,
-`f ⊗ b ↦ (x ↦ f x • b)`, is isometric for the minimal norm and has dense range, so it extends to a
-star isomorphism `C₀(X, ℂ) ⊗min B ≃⋆ₐ[ℂ] C₀(X, B)`:
+Let $`X` be a locally compact Hausdorff space and $`B` a C\*-algebra, not necessarily unital. The
+star homomorphism {forward}`TauCeti.zeroAtInftySMulTensorHom`,
+$`C_0(X, \mathbb{C}) \otimes_{\mathbb{C}} B \to C_0(X, B)`,
+$`f \otimes b \mapsto (x \mapsto f(x) \cdot b)`, is isometric for the minimal norm and has dense
+range, so it extends to a $`\mathbb{C}`-linear star isomorphism
+$`C_0(X, \mathbb{C}) \otimes_{\min} B \cong C_0(X, B)`:
 
-* `TauCeti.minTensorNorm_eq_norm_zeroAtInftySMulTensorHom`: the minimal norm on `C₀(X) ⊙ B` is the
-  supremum norm of `C₀(X, B)`. Both sides are computed after the injective star homomorphisms
-  `C₀(X, ℂ) → C(OnePoint X, ℂ)` and `B → Unitization ℂ B`, where the compact unital case
-  `TauCeti.minTensorNorm_eq_norm_continuousMapSMulTensorHom` applies;
-* `TauCeti.denseRange_zeroAtInftySMulTensorHom`: every `g : C₀(X, B)` is a uniform limit of finite
-  sums `Σᵢ ρᵢ • bᵢ` with compactly supported `ρᵢ`, after cutting `g` off outside a compact set
-  (`ZeroAtInftyContinuousMap.exists_compactlySupported_norm_sub_le`);
-* `TauCeti.MinTensorProduct.zeroAtInftyEquiv`: the star isomorphism, natural in `B`
-  (`TauCeti.MinTensorProduct.zeroAtInftyEquiv_comp_map_right`) and in `X`, for precomposition with
-  cocompact maps (`zeroAtInftyEquiv_comp_map_compNonUnitalStarAlgHom`) and for extension by zero
-  along open embeddings (`zeroAtInftyEquiv_comp_map_extendZeroNonUnitalStarAlgHom`);
-* `TauCeti.MinTensorProduct.zeroAtInftyProdCoeffEquiv`: for a topological space `Y`, composing
-  with uncurrying `ZeroAtInftyContinuousMap.uncurryStarAlgEquiv` gives
-  `C₀(X) ⊗min C₀(Y, B) ≅ C₀(X × Y, B)`, `f ⊗ g ↦ ((x, y) ↦ f x • g y)`, with coefficients in `B`.
-  For `B = ℂ`, `zeroAtInftyProdCoeffEquiv X Y ℂ` is `C₀(X) ⊗min C₀(Y) ≅ C₀(X × Y)`,
-  `f ⊗ g ↦ ((x, y) ↦ f x * g y)` (`simpa using zeroAtInftyProdCoeffEquiv_of_tmul_apply f g p`), the
-  locally compact form of `TauCeti.MinTensorProduct.continuousMapProdEquiv`.
+* {forward}`TauCeti.minTensorNorm_eq_norm_zeroAtInftySMulTensorHom`: the minimal norm on
+  $`C_0(X) \odot B` is the supremum norm of $`C_0(X, B)`. Both sides are computed after the
+  injective star homomorphisms $`C_0(X, \mathbb{C}) \to C(\operatorname{OnePoint}(X), \mathbb{C})`
+  and $`B \to \operatorname{Unitization}(\mathbb{C}, B)`, where the compact unital case
+  {name}`TauCeti.minTensorNorm_eq_norm_continuousMapSMulTensorHom` applies;
+* {forward}`TauCeti.denseRange_zeroAtInftySMulTensorHom`: every $`g \in C_0(X, B)` is a uniform
+  limit of finite sums $`\sum_i \rho_i \cdot b_i` with compactly supported $`\rho_i`, after cutting
+  $`g` off outside a compact set
+  ({name}`ZeroAtInftyContinuousMap.exists_compactlySupported_norm_sub_le`);
+* {forward}`TauCeti.MinTensorProduct.zeroAtInftyEquiv`: the star isomorphism, natural in $`B`
+  ({forward}`TauCeti.MinTensorProduct.zeroAtInftyEquiv_comp_map_right`) and in $`X`, for
+  precomposition with cocompact maps
+  ({forward}`TauCeti.MinTensorProduct.zeroAtInftyEquiv_comp_map_compNonUnitalStarAlgHom`) and for
+  extension by zero along open embeddings
+  ({forward}`TauCeti.MinTensorProduct.zeroAtInftyEquiv_comp_map_extendZeroNonUnitalStarAlgHom`);
+* {forward}`TauCeti.MinTensorProduct.zeroAtInftyProdCoeffEquiv`: for a topological space $`Y`,
+  composing with uncurrying {name}`ZeroAtInftyContinuousMap.uncurryStarAlgEquiv` gives
+  $`C_0(X) \otimes_{\min} C_0(Y, B) \cong C_0(X \times Y, B)`,
+  $`f \otimes g \mapsto ((x, y) \mapsto f(x) \cdot g(y))`, with coefficients in $`B`. For
+  $`B = \mathbb{C}`, it is $`C_0(X) \otimes_{\min} C_0(Y) \cong C_0(X \times Y)`,
+  $`f \otimes g \mapsto ((x, y) \mapsto f(x) g(y))` (by {tactic}`simpa` from
+  {forward}`TauCeti.MinTensorProduct.zeroAtInftyProdCoeffEquiv_of_tmul_apply`), the locally
+  compact form of {name}`TauCeti.MinTensorProduct.continuousMapProdEquiv`.
 
-This is the locally compact, nonunital form of `TauCeti.MinTensorProduct.continuousMapEquiv`.
-The construction of `TauCeti.zeroAtInftySMulTensorHom` only needs `B` to be a topological star
-algebra over `ℂ`, and its density only needs a normed one.
+This is the locally compact, nonunital form of {name}`TauCeti.MinTensorProduct.continuousMapEquiv`.
+The construction of {forward}`TauCeti.zeroAtInftySMulTensorHom` only needs $`B` to be a
+topological star algebra over $`\mathbb{C}`, and its density only needs a normed one.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, II.9.4.4.
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_, II.9.4.4.
 -/
 
 public section
@@ -69,7 +80,7 @@ variable {X : Type u} [TopologicalSpace X] {B : Type v} [NonUnitalSemiring B] [M
   [IsTopologicalSemiring B] [ContinuousStar B] [ContinuousSMul ℂ B]
 
 variable (X B) in
-/-- The bilinear map `(f, b) ↦ (x ↦ f x • b)`. -/
+/-- The bilinear map $`(f, b) \mapsto (x \mapsto f x \cdot b)`. -/
 def zeroAtInftySMulBilin : C₀(X, ℂ) →ₗ[ℂ] B →ₗ[ℂ] C₀(X, B) :=
   LinearMap.mk₂ ℂ ZeroAtInftyContinuousMap.smulConst
     (fun _ _ _ ↦ by ext; simp [add_smul]) (fun _ _ _ ↦ by ext; simp [mul_smul])
@@ -84,7 +95,8 @@ theorem zeroAtInftySMulBilin_apply (f : C₀(X, ℂ)) (b : B) :
   (rfl)
 
 variable (X B) in
-/-- The star homomorphism `C₀(X, ℂ) ⊗[ℂ] B → C₀(X, B)`, `f ⊗ b ↦ (x ↦ f x • b)`. -/
+/-- The star homomorphism $`C_0(X, \mathbb{C}) \otimes_{\mathbb{C}} B \to C_0(X, B)`,
+$`f \otimes b \mapsto (x \mapsto f x \cdot b)`. -/
 def zeroAtInftySMulTensorHom : C₀(X, ℂ) ⊗[ℂ] B →⋆ₙₐ[ℂ] C₀(X, B) where
   toFun := TensorProduct.lift (zeroAtInftySMulBilin X B)
   map_smul' := map_smul _
@@ -118,7 +130,7 @@ section Norm
 variable {X : Type u} [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]
   {B : Type v} [NonUnitalCStarAlgebra B]
 
-/-- Extension by zero at `∞` followed by `B → Unitization ℂ B`. -/
+/-- Extension by zero at $`\infty` followed by {lean}`B → Unitization ℂ B`. -/
 private def toOnePointUnitization (g : C₀(X, B)) : C(OnePoint X, Unitization ℂ B) :=
   (⟨((↑) : B → Unitization ℂ B), Unitization.continuous_inr⟩ :
     C(B, Unitization ℂ B)).comp g.toOnePoint
@@ -152,7 +164,7 @@ private theorem continuousMapSMulTensorHom_map (y : C₀(X, ℂ) ⊗[ℂ] B) :
         continuousMapSMulTensorHom_tmul_apply]
 
 variable (X B) in
-/-- **The minimal norm on `C₀(X) ⊙ B` is the supremum norm** of `C₀(X, B)`. -/
+/-- *The minimal norm on $`C_0(X) \odot B` is the supremum norm* of $`C_0(X, B)`. -/
 theorem minTensorNorm_eq_norm_zeroAtInftySMulTensorHom (y : C₀(X, ℂ) ⊗[ℂ] B) :
     minTensorNorm C₀(X, ℂ) B y = ‖zeroAtInftySMulTensorHom X B y‖ := by
   rw [← minTensorNorm_mapNonUnitalStarAlgHom
@@ -163,7 +175,8 @@ theorem minTensorNorm_eq_norm_zeroAtInftySMulTensorHom (y : C₀(X, ℂ) ⊗[ℂ
     norm_toOnePointUnitization]
 
 variable (X B) in
-/-- `f ⊗ b ↦ (x ↦ f x • b)` is injective on `C₀(X, ℂ) ⊗[ℂ] B`. -/
+/-- $`f \otimes b \mapsto (x \mapsto f x \cdot b)` is injective on
+$`C_0(X, \mathbb{C}) \otimes_{\mathbb{C}} B`. -/
 theorem zeroAtInftySMulTensorHom_injective :
     Function.Injective (zeroAtInftySMulTensorHom X B) := by
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦ ?_
@@ -178,7 +191,7 @@ variable {X : Type u} [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]
   [SMulCommClass ℂ B B] [StarRing B] [StarModule ℂ B] [ContinuousStar B]
 
 variable (X B) in
-/-- **`C₀(X) ⊙ B` is dense in `C₀(X, B)`** for locally compact Hausdorff `X`. -/
+/-- *$`C_0(X) \odot B` is dense in $`C_0(X, B)`* for locally compact Hausdorff {lean}`X`. -/
 theorem denseRange_zeroAtInftySMulTensorHom :
     DenseRange (zeroAtInftySMulTensorHom X B) := by
   refine Metric.denseRange_iff.2 fun g ε hε ↦ ?_
@@ -219,8 +232,8 @@ section Equiv
 variable (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X] (B : Type v)
   [NonUnitalCStarAlgebra B]
 
-/-- **`C₀(X) ⊗min B ≅ C₀(X, B)`** for locally compact Hausdorff `X` and a C*-algebra `B`: the
-extension of `f ⊗ b ↦ (x ↦ f x • b)`. -/
+/-- *$`C_0(X) \otimes_{\min} B \cong C_0(X, B)`* for locally compact Hausdorff {lean}`X` and a
+C\*-algebra {lean}`B`: the extension of $`f \otimes b \mapsto (x \mapsto f x \cdot b)`. -/
 def zeroAtInftyEquiv : MinTensorProduct C₀(X, ℂ) B ≃⋆ₐ[ℂ] C₀(X, B) :=
   let f := zeroAtInftySMulTensorHom X B
   have hn : ∀ y, ‖f y‖ = minCStarTensorNorm C₀(X, ℂ) B y := fun y ↦ by
@@ -231,8 +244,8 @@ def zeroAtInftyEquiv : MinTensorProduct C₀(X, ℂ) B ≃⋆ₐ[ℂ] C₀(X, B)
 
 variable {X B}
 
-/-- On the algebraic tensor product, `TauCeti.MinTensorProduct.zeroAtInftyEquiv` is
-`TauCeti.zeroAtInftySMulTensorHom`. -/
+/-- On the algebraic tensor product, {name}`TauCeti.MinTensorProduct.zeroAtInftyEquiv` is
+{name}`TauCeti.zeroAtInftySMulTensorHom`. -/
 @[simp]
 theorem zeroAtInftyEquiv_of (y : C₀(X, ℂ) ⊗[ℂ] B) :
     zeroAtInftyEquiv X B (of (minCStarTensorNorm C₀(X, ℂ) B) y) =
@@ -243,7 +256,7 @@ theorem zeroAtInftyEquiv_of_tmul_apply (f : C₀(X, ℂ)) (b : B) (x : X) :
     zeroAtInftyEquiv X B (of (minCStarTensorNorm C₀(X, ℂ) B) (f ⊗ₜ b)) x = f x • b := by
   rw [zeroAtInftyEquiv_of, zeroAtInftySMulTensorHom_tmul_apply]
 
-/-- **Naturality in `B`**: a star homomorphism on the right factor acts on `C₀(X, B)` by
+/-- *Naturality in {lean}`B`*: a star homomorphism on the right factor acts on $`C_0(X, B)` by
 composition. -/
 theorem zeroAtInftyEquiv_comp_map_right {B' : Type w} [NonUnitalCStarAlgebra B']
     (ψ : B →⋆ₙₐ[ℂ] B') :
@@ -252,14 +265,14 @@ theorem zeroAtInftyEquiv_comp_map_right {B' : Type w} [NonUnitalCStarAlgebra B']
         (zeroAtInftyEquiv X B).toNonUnitalStarAlgHom :=
   starAlgHom_ext fun f b ↦ by ext; simp [map_smul]
 
-/-- Pointwise form of `TauCeti.MinTensorProduct.zeroAtInftyEquiv_comp_map_right`. -/
+/-- Pointwise form of {name}`TauCeti.MinTensorProduct.zeroAtInftyEquiv_comp_map_right`. -/
 theorem zeroAtInftyEquiv_map_right {B' : Type w} [NonUnitalCStarAlgebra B'] (ψ : B →⋆ₙₐ[ℂ] B')
     (u : MinTensorProduct C₀(X, ℂ) B) (x : X) :
     zeroAtInftyEquiv X B' (map (.id ℂ C₀(X, ℂ)) ψ u) x = ψ (zeroAtInftyEquiv X B u x) :=
   by simpa using DFunLike.congr_fun (DFunLike.congr_fun (zeroAtInftyEquiv_comp_map_right ψ) u) x
 
-/-- **Naturality in `X` for cocompact maps**: precomposition with a cocompact map `g : X → Y` on
-the left factor acts on `C₀(-, B)` by precomposition with `g`. -/
+/-- *Naturality in {lean}`X` for cocompact maps*: precomposition with a cocompact map $`g : X \to Y`
+on the left factor acts on $`C_0(-, B)` by precomposition with {lean}`g`. -/
 theorem zeroAtInftyEquiv_comp_map_compNonUnitalStarAlgHom {Y : Type w} [TopologicalSpace Y]
     [LocallyCompactSpace Y] [T2Space Y] (g : CocompactMap X Y) :
     (zeroAtInftyEquiv X B).toNonUnitalStarAlgHom.comp
@@ -268,8 +281,8 @@ theorem zeroAtInftyEquiv_comp_map_compNonUnitalStarAlgHom {Y : Type w} [Topologi
         (zeroAtInftyEquiv Y B).toNonUnitalStarAlgHom :=
   starAlgHom_ext fun f b ↦ by ext; simp
 
-/-- **Naturality in `X` for open embeddings**: extension by zero along an open embedding
-`e : U → X` on the left factor acts on `C₀(-, B)` by extension by zero along `e`. -/
+/-- *Naturality in {lean}`X` for open embeddings*: extension by zero along an open embedding
+$`e : U \to X` on the left factor acts on $`C_0(-, B)` by extension by zero along {lean}`e`. -/
 theorem zeroAtInftyEquiv_comp_map_extendZeroNonUnitalStarAlgHom {U : Type w} [TopologicalSpace U]
     [LocallyCompactSpace U] [T2Space U] {e : U → X} (he : Topology.IsOpenEmbedding e) :
     (zeroAtInftyEquiv X B).toNonUnitalStarAlgHom.comp
@@ -290,15 +303,16 @@ section Prod
 variable (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X] (Y : Type v)
   [TopologicalSpace Y] (B : Type w) [NonUnitalCStarAlgebra B]
 
-/-- **`C₀(X) ⊗min C₀(Y, B) ≅ C₀(X × Y, B)`** with coefficients in `B`,
-`f ⊗ g ↦ ((x, y) ↦ f x • g y)`. For `B = ℂ` it is `C₀(X) ⊗min C₀(Y) ≅ C₀(X × Y)`. -/
+/-- *$`C_0(X) \otimes\min C_0(Y, B) \cong C_0(X \times Y, B)`* with coefficients in {lean}`B`,
+$`f \otimes g \mapsto ((x, y) \mapsto f x \cdot g y)`. For $`B = \mathbb{C}` it is
+$`C_0(X) \otimes\min C_0(Y) \cong C_0(X \times Y)`. -/
 def zeroAtInftyProdCoeffEquiv : MinTensorProduct C₀(X, ℂ) C₀(Y, B) ≃⋆ₐ[ℂ] C₀(X × Y, B) :=
   (zeroAtInftyEquiv X C₀(Y, B)).trans (ZeroAtInftyContinuousMap.uncurryStarAlgEquiv ℂ X Y B)
 
 variable {X Y B}
 
-/-- On the algebraic tensor product, `TauCeti.MinTensorProduct.zeroAtInftyProdCoeffEquiv` is
-`TauCeti.zeroAtInftySMulTensorHom` followed by uncurrying. -/
+/-- On the algebraic tensor product, {name}`TauCeti.MinTensorProduct.zeroAtInftyProdCoeffEquiv` is
+{name}`TauCeti.zeroAtInftySMulTensorHom` followed by uncurrying. -/
 @[simp]
 theorem zeroAtInftyProdCoeffEquiv_of (y : C₀(X, ℂ) ⊗[ℂ] C₀(Y, B)) :
     zeroAtInftyProdCoeffEquiv X Y B (of (minCStarTensorNorm C₀(X, ℂ) C₀(Y, B)) y) =

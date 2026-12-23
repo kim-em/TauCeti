@@ -13,6 +13,8 @@ public import TauCeti.Algebra.Star.Basic
 public import TauCeti.Analysis.CStarAlgebra.Hom
 public import TauCeti.Analysis.Normed.Algebra.Multiplier.DoubleCentralizer
 
+set_option doc.verso true
+
 /-!
 # Functoriality of multiplier algebras of C⋆-algebras
 
@@ -54,9 +56,9 @@ Consequently, conjugating a path in `A` by a path of multipliers `U` with `U 0 =
 
 ## References
 
-* Iain Raeburn and Dana Williams, *Morita Equivalence and Continuous-Trace C*-Algebras*,
+* Iain Raeburn and Dana Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Section 2.3, for multiplier algebras.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the extension of
+* Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2, for the extension of
   automorphisms to multiplier algebras.
 -/
 
@@ -74,9 +76,10 @@ variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [StarRing 𝕜] [NonUni
   [StarRing A] [NormedStarGroup A] [NormedSpace 𝕜 A] [SMulCommClass 𝕜 A A]
   [IsScalarTower 𝕜 A A] [StarModule 𝕜 A]
 
-/-- A bounded operator `L` on `A` with an adjoint `L'` for the pairing `(x, y) ↦ star x * y`,
-that is `star (L' x) * y = star x * L y`, is the left centralizer of the multiplier
-`(L, star ∘ L' ∘ star)`. -/
+/-- A bounded operator {lean}`L` on {lean}`A` with an adjoint {lean}`L'` for the pairing
+{lean}`fun x y : A => star x * y`, that is
+$`\operatorname{star}(L'(x)) \cdot y = \operatorname{star}(x) \cdot L(y)`, is the left centralizer
+of the multiplier {lean}`(L, star ∘ L' ∘ star)`. -/
 def ofAdjoint (L L' : A →L[𝕜] A) (h : ∀ x y, star (L' x) * y = star x * L y) : 𝓜(𝕜, A) where
   fst := L
   snd := (((starₗᵢ 𝕜 : A ≃ₗᵢ⋆[𝕜] A) : A →L⋆[𝕜] A).comp L').comp
@@ -93,7 +96,8 @@ theorem ofAdjoint_fst : (ofAdjoint L L' h).fst = L :=
 theorem ofAdjoint_snd_apply (x : A) : (ofAdjoint L L' h).snd x = star (L' (star x)) :=
   (rfl)
 
-/-- The adjoint of the multiplier with left centralizer `L` has left centralizer `L'`. -/
+/-- The adjoint of the multiplier with left centralizer {lean}`L` has left centralizer {lean}`L'`.
+-/
 @[simp]
 theorem star_ofAdjoint :
     star (ofAdjoint L L' h) =
@@ -120,7 +124,7 @@ theorem isometry_coe : Isometry (DoubleCentralizer.coe 𝕜 : A → 𝓜(𝕜, A
   intro a b
   simp only [edist_dist, dist_eq_norm, ← coe_sub, norm_coe]
 
-/-- Convergence in `A` is convergence of the images in the multiplier algebra, since the
+/-- Convergence in {lean}`A` is convergence of the images in the multiplier algebra, since the
 inclusion is isometric. -/
 theorem tendsto_coe_iff {ι : Type*} {l : Filter ι} {f : ι → A} {a : A} :
     Filter.Tendsto (fun i ↦ (f i : 𝓜(𝕜, A))) l (𝓝 (a : 𝓜(𝕜, A))) ↔ Filter.Tendsto f l (𝓝 a) :=
@@ -134,8 +138,9 @@ variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedA
   [RegularNormedAlgebra 𝕜 A]
 
 variable (𝕜 A) in
-/-- For a unital regular normed algebra `A` (including every unital C⋆-algebra), the canonical
-inclusion `A → 𝓜(𝕜, A)` is a linear isometric equivalence with inverse `m ↦ m.fst 1`. -/
+/-- For a unital regular normed algebra {lean}`A` (including every unital C⋆-algebra), the canonical
+inclusion $`A \to \mathcal{M}(\mathbb{k}, A)` is a linear isometric equivalence with inverse
+{lean}`fun m : 𝓜(𝕜, A) => m.fst 1`. -/
 def ofUnitalLinearIsometryEquiv : A ≃ₗᵢ[𝕜] 𝓜(𝕜, A) where
   toFun a := a
   invFun m := m.fst 1
@@ -158,32 +163,33 @@ section CStarAlgebra
 variable {A B C : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NonUnitalCStarAlgebra C]
 
-/-- The left centralizer of a unitary multiplier preserves the norm on `A`. -/
+/-- The left centralizer of a unitary multiplier preserves the norm on {lean}`A`. -/
 @[simp]
 theorem norm_unitary_fst (u : unitary 𝓜(ℂ, A)) (a : A) : ‖(u : 𝓜(ℂ, A)).fst a‖ = ‖a‖ := by
   rw [← norm_coe (𝕜 := ℂ), ← mul_coe_eq_coe_fst, CStarRing.norm_coe_unitary_mul, norm_coe]
 
-/-- The right centralizer of a unitary multiplier preserves the norm on `A`. -/
+/-- The right centralizer of a unitary multiplier preserves the norm on {lean}`A`. -/
 @[simp]
 theorem norm_unitary_snd (u : unitary 𝓜(ℂ, A)) (a : A) : ‖(u : 𝓜(ℂ, A)).snd a‖ = ‖a‖ := by
   rw [← norm_coe (𝕜 := ℂ), ← coe_mul_eq_coe_snd, CStarRing.norm_mul_coe_unitary, norm_coe]
 
-/-- The left centralizer of a unitary multiplier has operator norm at most `1`, including when `A`
-is the zero algebra. -/
+/-- The left centralizer of a unitary multiplier has operator norm at most $`1`, including when
+{lean}`A` is the zero algebra. -/
 theorem norm_unitary_fst_le_one (u : unitary 𝓜(ℂ, A)) : ‖(u : 𝓜(ℂ, A)).fst‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun a => by simp
 
-/-- The right centralizer of a unitary multiplier has operator norm at most `1`, including when `A`
-is the zero algebra. -/
+/-- The right centralizer of a unitary multiplier has operator norm at most $`1`, including when
+{lean}`A` is the zero algebra. -/
 theorem norm_unitary_snd_le_one (u : unitary 𝓜(ℂ, A)) : ‖(u : 𝓜(ℂ, A)).snd‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun a => by simp
 
-/-- Every unitary multiplier has norm at most `1`, including when `A` is the zero algebra. -/
+/-- Every unitary multiplier has norm at most $`1`, including when {lean}`A` is the zero algebra. -/
 theorem norm_coe_unitary_le_one (u : unitary 𝓜(ℂ, A)) : ‖(u : 𝓜(ℂ, A))‖ ≤ 1 := by
   rw [← norm_fst]
   exact norm_unitary_fst_le_one u
 
-/-- The multiplier `(e ∘ L ∘ e⁻¹, e ∘ R ∘ e⁻¹)` obtained by transporting `(L, R)` along `e`. -/
+/-- The multiplier $`(e \circ L \circ e^{-1}, e \circ R \circ e^{-1})` obtained by transporting
+$`(L, R)` along {lean}`e`. -/
 private def conj (e : A ≃⋆ₐ[ℂ] B) (m : 𝓜(ℂ, A)) : 𝓜(ℂ, B) where
   fst := e.toContinuousLinearEquiv.conjContinuousAlgEquiv m.fst
   snd := e.toContinuousLinearEquiv.conjContinuousAlgEquiv m.snd
@@ -206,7 +212,7 @@ private theorem conj_symm_conj (e : A ≃⋆ₐ[ℂ] B) (m : 𝓜(ℂ, A)) : con
   ext_fst_snd (fun _ => by simp [conj]) (fun _ => by simp [conj])
 
 /-- A star-algebra equivalence of C⋆-algebras extends to their multiplier algebras: the pair
-`(L, R)` is sent to `(e ∘ L ∘ e⁻¹, e ∘ R ∘ e⁻¹)`. -/
+$`(L, R)` is sent to $`(e \circ L \circ e^{-1}, e \circ R \circ e^{-1})`. -/
 def congr (e : A ≃⋆ₐ[ℂ] B) : 𝓜(ℂ, A) ≃⋆ₐ[ℂ] 𝓜(ℂ, B) where
   toFun := conj e
   invFun := conj e.symm
@@ -253,12 +259,12 @@ def congrAut : (A ≃⋆ₐ[ℂ] A) →* (𝓜(ℂ, A) ≃⋆ₐ[ℂ] 𝓜(ℂ, 
 theorem congrAut_apply (e : A ≃⋆ₐ[ℂ] A) : congrAut e = congr e :=
   (rfl)
 
-/-- The extension of `e` to multiplier algebras restricts to `e` on `A`. -/
+/-- The extension of {lean}`e` to multiplier algebras restricts to {lean}`e` on {lean}`A`. -/
 @[simp]
 theorem congr_coe (e : A ≃⋆ₐ[ℂ] B) (a : A) : congr e (a : 𝓜(ℂ, A)) = (e a : 𝓜(ℂ, B)) :=
   ext_fst_snd (fun _ => by simp) (fun _ => by simp)
 
-/-- `congr e` is the unique multiplicative map of multiplier algebras extending `e`. -/
+/-- {lean}`congr e` is the unique multiplicative map of multiplier algebras extending {lean}`e`. -/
 theorem eq_congr_of_apply_coe {F : Type*} [FunLike F 𝓜(ℂ, A) 𝓜(ℂ, B)]
     [MulHomClass F 𝓜(ℂ, A) 𝓜(ℂ, B)] (e : A ≃⋆ₐ[ℂ] B) (φ : F)
     (hφ : ∀ a : A, φ a = (e a : 𝓜(ℂ, B))) : ⇑φ = congr e := by
@@ -279,7 +285,7 @@ section Conj
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- The element `u * a * u⋆` of `A`, for a multiplier `u`. -/
+/-- The element $`u \cdot a \cdot u^\star` of {lean}`A`, for a multiplier {lean}`u`. -/
 private def conj' (u : 𝓜(ℂ, A)) (a : A) : A :=
   (star u).snd (u.fst a)
 
@@ -289,7 +295,7 @@ private theorem coeHom_conj' (u : unitary 𝓜(ℂ, A)) (a : A) :
   rw [coeHom_apply, coeHom_apply, conj', Unitary.conjStarAlgAut_apply, mul_coe_eq_coe_fst,
     coe_mul_eq_coe_snd]
 
-/-- Conjugation by a unitary multiplier, as a star-algebra automorphism of `A`. -/
+/-- Conjugation by a unitary multiplier, as a star-algebra automorphism of {lean}`A`. -/
 private def conjAux (u : unitary 𝓜(ℂ, A)) : A ≃⋆ₐ[ℂ] A where
   toFun := conj' (u : 𝓜(ℂ, A))
   invFun := conj' ((star u : unitary 𝓜(ℂ, A)) : 𝓜(ℂ, A))
@@ -312,9 +318,10 @@ private theorem coeHom_conjAux_apply (u : unitary 𝓜(ℂ, A)) (a : A) :
     coeHom (𝕜 := ℂ) (conjAux u a) = Unitary.conjStarAlgAut ℂ 𝓜(ℂ, A) u (coeHom (𝕜 := ℂ) a) :=
   coeHom_conj' u a
 
-/-- Conjugation `a ↦ u * a * u⋆` of `A` by a unitary multiplier `u`, as a star-algebra
-automorphism of `A`. Since `A` is an ideal of `𝓜(ℂ, A)`, this is the restriction to `A` of the
-inner automorphism `Unitary.conjStarAlgAut ℂ 𝓜(ℂ, A) u` of the multiplier algebra. -/
+/-- Conjugation $`a \mapsto u \cdot a \cdot u^\star` of {lean}`A` by a unitary multiplier $`u`, as a
+star-algebra automorphism of {lean}`A`. Since {lean}`A` is an ideal of
+$`\mathcal{M}(\mathbb{C}, A)`, this is the restriction to {lean}`A` of the inner automorphism
+{lean}`Unitary.conjStarAlgAut ℂ 𝓜(ℂ, A)` applied to $`u` of the multiplier algebra. -/
 def conjStarAlgAut : unitary 𝓜(ℂ, A) →* (A ≃⋆ₐ[ℂ] A) where
   toFun := conjAux
   map_one' := by
@@ -326,15 +333,15 @@ def conjStarAlgAut : unitary 𝓜(ℂ, A) →* (A ≃⋆ₐ[ℂ] A) where
     exact coe_injective (𝕜 := ℂ) <| by
       simp only [← coeHom_apply (𝕜 := ℂ), StarAlgEquiv.mul_apply, coeHom_conjAux_apply, map_mul]
 
-/-- Conjugation by a unitary multiplier `u` sends `a` to `u * a * u⋆`, computed in the multiplier
-algebra. -/
+/-- Conjugation by a unitary multiplier {lean}`u` sends {lean}`a` to $`u \cdot a \cdot u^\star`,
+computed in the multiplier algebra. -/
 @[simp]
 theorem coe_conjStarAlgAut_apply (u : unitary 𝓜(ℂ, A)) (a : A) :
     ((conjStarAlgAut u a : A) : 𝓜(ℂ, A)) = u * a * star (u : 𝓜(ℂ, A)) :=
   (coeHom_conjAux_apply u a).trans (Unitary.conjStarAlgAut_apply u _)
 
-/-- The distance from a conjugate `u * a * u⋆` to `b`, measured in the multiplier algebra, is
-the distance from `conjStarAlgAut u a` to `b` in `A`. -/
+/-- The distance from a conjugate $`u \cdot a \cdot u^\star` to {lean}`b`, measured in the
+multiplier algebra, is the distance from {lean}`conjStarAlgAut u a` to {lean}`b` in {lean}`A`. -/
 theorem norm_mul_coe_mul_star_sub_coe (u : unitary 𝓜(ℂ, A)) (a b : A) :
     ‖(u : 𝓜(ℂ, A)) * (a : 𝓜(ℂ, A)) * star (u : 𝓜(ℂ, A)) - (b : 𝓜(ℂ, A))‖ =
       ‖conjStarAlgAut u a - b‖ := by
@@ -342,8 +349,9 @@ theorem norm_mul_coe_mul_star_sub_coe (u : unitary 𝓜(ℂ, A)) (a b : A) :
 
 end Conj
 
-/-- A real path in `A` has derivative `v` exactly when its image in the multiplier algebra has
-derivative `v`: the inclusion `A → 𝓜(ℂ, A)` is a linear isometry. -/
+/-- A real path in {lean}`A` has derivative {lean}`v` exactly when its image in the multiplier
+algebra has derivative {lean}`v`: the inclusion $`A \to \mathcal{M}(\mathbb{C}, A)` is a linear
+isometry. -/
 theorem hasDerivAt_coe_iff {A : Type*} [NonUnitalCStarAlgebra A] {f : ℝ → A} {v : A} {x : ℝ} :
     HasDerivAt (fun t => (f t : 𝓜(ℂ, A))) (v : 𝓜(ℂ, A)) x ↔ HasDerivAt f v x := by
   have key (h : ℝ) : (f (x + h) : 𝓜(ℂ, A)) - f x - h • (v : 𝓜(ℂ, A)) =
@@ -353,9 +361,9 @@ theorem hasDerivAt_coe_iff {A : Type*} [NonUnitalCStarAlgebra A] {f : ℝ → A}
     ← Asymptotics.isLittleO_norm_left, ← Asymptotics.isLittleO_norm_left (f' := fun h => _ - _)]
   simp only [key, norm_coe]
 
-/-- Conjugating a differentiable path in `A` by a path of multipliers `U` with `U 0 = 1` and
-`U' 0 = i Q`, for self-adjoint `Q ∈ A`, adds the commutator `i[Q, ·]` to its derivative at
-`0`. -/
+/-- Conjugating a differentiable path in {lean}`A` by a path of multipliers {lean}`U` with
+{lean}`U 0 = 1` and $`U'(0) = i Q`, for self-adjoint $`Q \in A`, adds the commutator $`i[Q, \cdot]`
+to its derivative at $`0`. -/
 theorem hasDerivAt_conj_zero {A : Type*} [NonUnitalCStarAlgebra A] {Q : A}
     (hQ : IsSelfAdjoint Q) {U : ℝ → 𝓜(ℂ, A)} (hU₀ : U 0 = 1)
     (hU : HasDerivAt U (Complex.I • (Q : 𝓜(ℂ, A))) 0) {f g : ℝ → A}

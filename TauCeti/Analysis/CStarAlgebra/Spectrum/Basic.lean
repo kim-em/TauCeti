@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Spectrum
 public import Mathlib.Analysis.CStarAlgebra.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral radius in nonunital C⋆-algebras
 
-Mathlib's `IsStarNormal.spectralRadius_eq_nnNorm` and `IsSelfAdjoint.spectralRadius_eq_nnNorm`
-identify the spectral radius of a normal or self-adjoint element of a unital C⋆-algebra with its
-norm. Since `spectralRadius` is defined through the quasispectrum, the same holds in a possibly
-nonunital C⋆-algebra: pass to `Unitization ℂ A`, which has the same spectral radius and norm on
-`A` (`Unitization.spectralRadius_inr`, `Unitization.nnNorm_inr`).
+Mathlib's {name}`IsStarNormal.spectralRadius_eq_nnNorm` and
+{name}`IsSelfAdjoint.spectralRadius_eq_nnNorm` identify the spectral radius of a normal or
+self-adjoint element of a unital C⋆-algebra with its norm. Since {name}`spectralRadius` is defined
+through the quasispectrum, the same holds in a possibly nonunital C⋆-algebra: pass to
+{forward_lean}`Unitization ℂ A`, which has the same spectral radius and norm on $`A`
+({name}`Unitization.spectralRadius_inr`, {name}`Unitization.nnNorm_inr`).
 -/
 
 public section

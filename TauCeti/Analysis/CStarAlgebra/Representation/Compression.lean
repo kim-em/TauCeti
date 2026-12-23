@@ -10,22 +10,27 @@ public import TauCeti.Analysis.InnerProductSpace.Compression
 public import TauCeti.Analysis.InnerProductSpace.PartialIsometry
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Small
 import TauCeti.Topology.Sequences.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compressions of ⋆-representations to invariant subspaces
 
-Let `ρ` be a ⋆-representation of a ⋆-algebra `D` on a Hilbert space `H`, and let `V : K → H` be a
-linear isometry from another Hilbert space whose range is invariant under every `ρ x`. Then the
-compressions `V† ρ(x) V` form a ⋆-representation of `D` on `K`, `NonUnitalStarAlgHom.compression`
-(unital when `ρ` is, `StarAlgHom.compression`), and `V` intertwines it with `ρ`. The compression
-of a nondegenerate representation of a C⋆-algebra is nondegenerate, and its extension to the
-multiplier algebra is the compression of the multiplier extension,
-`NonUnitalStarAlgHom.multiplierExtension_compression`.
+Let $`\rho` be a ⋆-representation of a ⋆-algebra $`D` on a Hilbert space $`H`, and let
+$`V : K \to H` be a linear isometry from another Hilbert space whose range is invariant under every
+$`\rho x`. Then the compressions $`V^\dagger \rho(x) V` form a ⋆-representation of $`D` on $`K`,
+{forward}`NonUnitalStarAlgHom.compression` (unital when $`\rho` is,
+{forward}`StarAlgHom.compression`), and $`V` intertwines it with $`\rho`. The compression of a
+nondegenerate representation of a C⋆-algebra is nondegenerate, and its extension to the multiplier
+algebra is the compression of the multiplier extension,
+{forward}`NonUnitalStarAlgHom.multiplierExtension_compression`.
 
-Every vector `ξ ∈ H` lies in such an invariant range with `K` in the universe of `D`, whatever the
-universe of `H`, `AlgHom.exists_isometry_mapsTo_mem_range`: the closure of the orbit `D ξ` is
-invariant, and it is small in the universe of `D`, so it has a Hilbert basis indexed there. This is
-the universe control for universal C⋆-norms defined as suprema over representations.
+Every vector $`\xi \in H` lies in such an invariant range with $`K` in the universe of $`D`,
+whatever the universe of $`H`, {forward}`AlgHom.exists_isometry_mapsTo_mem_range`: the closure of
+the orbit $`D \xi` is invariant, and it is small in the universe of $`D`, so it has a Hilbert basis
+indexed there. This is the universe control for universal C⋆-norms defined as suprema over
+representations.
 -/
 
 public section
@@ -44,8 +49,8 @@ variable [NonUnitalNonAssocSemiring D] [Module ℂ D] [Star D]
   (ρ : D →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (V : K →ₗᵢ[ℂ] H)
   (hV : ∀ x, Set.MapsTo (ρ x) (Set.range V) (Set.range V))
 
-/-- The compression `x ↦ V† ρ(x) V` of a ⋆-representation `ρ` along a linear isometry `V` whose
-range is invariant under `ρ`. -/
+/-- The compression $`x \mapsto V^\dagger \rho(x) V` of a ⋆-representation {lean}`ρ` along a linear
+isometry {lean}`V` whose range is invariant under {lean}`ρ`. -/
 def compression : D →⋆ₙₐ[ℂ] (K →L[ℂ] K) where
   toFun x := (ρ x).compression V.toContinuousLinearMap
   map_smul' c x := by simp
@@ -75,8 +80,9 @@ variable [Semiring D] [Algebra ℂ D] [Star D]
   (ρ : D →⋆ₐ[ℂ] (H →L[ℂ] H)) (V : K →ₗᵢ[ℂ] H)
   (hV : ∀ x, Set.MapsTo (ρ x) (Set.range V) (Set.range V))
 
-/-- The compression `x ↦ V† ρ(x) V` of a unital ⋆-representation `ρ` along a linear isometry `V`
-whose range is invariant under `ρ`; it is unital since `V† V = 1`. -/
+/-- The compression $`x \mapsto V^\dagger \rho(x) V` of a unital ⋆-representation {lean}`ρ` along a
+linear isometry {lean}`V` whose range is invariant under {lean}`ρ`; it is unital since
+$`V^\dagger V = 1`. -/
 def compression : D →⋆ₐ[ℂ] (K →L[ℂ] K) where
   toFun x := (ρ x).compression V.toContinuousLinearMap
   map_one' := by
@@ -133,9 +139,9 @@ namespace AlgHom
 
 universe u w
 
-/-- Every vector of a representation `ρ` of an algebra `D : Type u` on a Hilbert space in any
-universe lies in the range of a linear isometry from a Hilbert space in the universe `u` whose
-range is invariant under `ρ`: the closure of the orbit `D ξ` of the vector. -/
+/-- Every vector of a representation {lean}`ρ` of an algebra {lean}`D : Type u` on a Hilbert space
+in any universe lies in the range of a linear isometry from a Hilbert space in the universe $`u`
+whose range is invariant under {lean}`ρ`: the closure of the orbit $`D \xi` of the vector. -/
 theorem exists_isometry_mapsTo_mem_range {D : Type u} {H : Type w} [Semiring D] [Algebra ℂ D]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (ρ : D →ₐ[ℂ] (H →L[ℂ] H)) (ξ : H) :

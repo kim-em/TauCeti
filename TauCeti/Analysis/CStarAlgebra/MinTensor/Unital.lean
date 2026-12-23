@@ -8,30 +8,34 @@ module
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Product
 public import TauCeti.Analysis.CStarAlgebra.TensorProduct.Unital
 
+set_option doc.verso true
+
 /-!
-# The minimal tensor product of unital C*-algebras
+# The minimal tensor product of unital C\*-algebras
 
-Let `A` and `B` be unital C*-algebras. Like every C*-tensor product of unital C*-algebras, the
-minimal tensor product `A ⊗min B` (`TauCeti.MinTensorProduct A B`) is a unital C*-algebra with unit
-`1 ⊗ 1` (`TauCeti.CStarTensorProduct.instCStarAlgebra`), with the unital star homomorphisms
-`a ↦ a ⊗ 1` and `b ↦ 1 ⊗ b` (`TauCeti.CStarTensorProduct.includeLeft`,
-`TauCeti.CStarTensorProduct.includeRight`), which are isometric for nonzero factors
-(`TauCeti.CStarTensorProduct.norm_includeLeft`, `TauCeti.CStarTensorProduct.norm_includeRight`).
+Let $`A` and $`B` be unital C\*-algebras. Like every C\*-tensor product of unital C\*-algebras,
+the minimal tensor product $`A \otimes_{\min} B` ({forward_lean}`TauCeti.MinTensorProduct A B`) is
+a unital C\*-algebra with unit $`1 \otimes 1` ({name}`TauCeti.CStarTensorProduct.instCStarAlgebra`),
+with the unital star homomorphisms $`a \mapsto a \otimes 1` and $`b \mapsto 1 \otimes b`
+({name}`TauCeti.CStarTensorProduct.includeLeft`, {name}`TauCeti.CStarTensorProduct.includeRight`),
+which are isometric for nonzero factors ({name}`TauCeti.CStarTensorProduct.norm_includeLeft`,
+{name}`TauCeti.CStarTensorProduct.norm_includeRight`).
 
-Functoriality is unital: unital star homomorphisms `φ : A → A'` and `ψ : B → B'` give the unital
-star homomorphism `TauCeti.MinTensorProduct.mapStarAlgHom φ ψ` extending `φ ⊗ ψ`, and the
-canonical surjection `A ⊗max B → A ⊗min B` is unital
-(`TauCeti.MaxTensorProduct.toMinStarAlgHom`).
+Functoriality is unital: unital star homomorphisms $`\varphi : A \to A'` and $`\psi : B \to B'`
+give the unital star homomorphism {forward_lean}`TauCeti.MinTensorProduct.mapStarAlgHom φ ψ`
+extending $`\varphi \otimes \psi`, and the canonical surjection
+$`A \otimes_{\max} B \to A \otimes_{\min} B` is unital
+({forward}`TauCeti.MaxTensorProduct.toMinStarAlgHom`).
 
 ## Main declarations
 
-* `TauCeti.MinTensorProduct.mapStarAlgHom`: unital functoriality.
-* `TauCeti.MaxTensorProduct.toMinStarAlgHom`: the canonical surjection `A ⊗max B → A ⊗min B` as
-  a unital star homomorphism.
+* {forward}`TauCeti.MinTensorProduct.mapStarAlgHom`: unital functoriality.
+* {forward}`TauCeti.MaxTensorProduct.toMinStarAlgHom`: the canonical surjection
+  $`A \otimes_{\max} B \to A \otimes_{\min} B` as a unital star homomorphism.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.2.1–II.9.2.6.
 -/
 
@@ -56,15 +60,15 @@ section Map
 variable {A' B' A'' B'' : Type*} [CStarAlgebra A'] [CStarAlgebra B'] [CStarAlgebra A'']
   [CStarAlgebra B'']
 
-/-- `φ ⊗ ψ` is unital for unital `φ` and `ψ`. -/
+/-- $`\varphi \otimes \psi` is unital for unital {lean}`φ` and {lean}`ψ`. -/
 @[simp]
 theorem map_toNonUnitalStarAlgHom_one (φ : A →⋆ₐ[ℂ] A') (ψ : B →⋆ₐ[ℂ] B') :
     map φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom 1 = 1 := by
   simpa using map_of_tmul φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom 1 1
 
-/-- **Unital functoriality**: unital star homomorphisms `φ : A → A'` and `ψ : B → B'` give the
-unital star homomorphism `A ⊗min B → A' ⊗min B'` extending `φ ⊗ ψ`, the unital form of
-`TauCeti.MinTensorProduct.map`. -/
+/-- *Unital functoriality*: unital star homomorphisms $`\varphi : A \to A'` and $`\psi : B \to B'`
+give the unital star homomorphism $`A \otimes\min B \to A' \otimes\min B'` extending
+$`\varphi \otimes \psi`, the unital form of {name}`TauCeti.MinTensorProduct.map`. -/
 def mapStarAlgHom (φ : A →⋆ₐ[ℂ] A') (ψ : B →⋆ₐ[ℂ] B') :
     MinTensorProduct A B →⋆ₐ[ℂ] MinTensorProduct A' B' where
   __ := map φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom
@@ -73,20 +77,20 @@ def mapStarAlgHom (φ : A →⋆ₐ[ℂ] A') (ψ : B →⋆ₐ[ℂ] B') :
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]
     exact (map_smul _ r 1).trans (congrArg (r • ·) (map_toNonUnitalStarAlgHom_one φ ψ))
 
-/-- The unital functoriality map is `TauCeti.MinTensorProduct.map`. -/
+/-- The unital functoriality map is {name}`TauCeti.MinTensorProduct.map`. -/
 @[simp]
 theorem mapStarAlgHom_apply (φ : A →⋆ₐ[ℂ] A') (ψ : B →⋆ₐ[ℂ] B') (x : MinTensorProduct A B) :
     mapStarAlgHom φ ψ x = map φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom x :=
   (rfl)
 
-/-- `(φ ⊗ ψ)(a ⊗ 1) = φ a ⊗ 1`. -/
+/-- $`(\varphi \otimes \psi)(a \otimes 1) = \varphi a \otimes 1`. -/
 @[simp]
 theorem mapStarAlgHom_comp_includeLeft (φ : A →⋆ₐ[ℂ] A') (ψ : B →⋆ₐ[ℂ] B') :
     (mapStarAlgHom φ ψ).comp (includeLeft (minCStarTensorNorm A B)) =
       (includeLeft (minCStarTensorNorm A' B')).comp φ :=
   StarAlgHom.ext fun a ↦ by simp
 
-/-- `(φ ⊗ ψ)(1 ⊗ b) = 1 ⊗ ψ b`. -/
+/-- $`(\varphi \otimes \psi)(1 \otimes b) = 1 \otimes \psi b`. -/
 @[simp]
 theorem mapStarAlgHom_comp_includeRight (φ : A →⋆ₐ[ℂ] A') (ψ : B →⋆ₐ[ℂ] B') :
     (mapStarAlgHom φ ψ).comp (includeRight (minCStarTensorNorm A B)) =
@@ -114,13 +118,14 @@ namespace MaxTensorProduct
 
 open CStarTensorProduct
 
-/-- The canonical surjection `A ⊗max B → A ⊗min B` sends `1` to `1`. -/
+/-- The canonical surjection $`A \otimes\max B \to A \otimes\min B` sends $`1` to $`1`. -/
 @[simp]
 theorem toMin_one : toMin (1 : MaxTensorProduct A B) = 1 := by
   rw [one_def, toMin_of, of_one_tmul_one]
 
 variable (A B) in
-/-- The canonical surjection `A ⊗max B → A ⊗min B` of unital C*-algebras is unital. -/
+/-- The canonical surjection $`A \otimes_{\max} B \to A \otimes_{\min} B` of unital C\*-algebras
+is unital. -/
 def toMinStarAlgHom : MaxTensorProduct A B →⋆ₐ[ℂ] MinTensorProduct A B where
   __ := toMin
   map_one' := toMin_one
@@ -128,19 +133,19 @@ def toMinStarAlgHom : MaxTensorProduct A B →⋆ₐ[ℂ] MinTensorProduct A B w
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]
     exact (map_smul _ r 1).trans (congrArg (r • ·) toMin_one)
 
-/-- The unital canonical surjection is `TauCeti.MaxTensorProduct.toMin`. -/
+/-- The unital canonical surjection is {name}`TauCeti.MaxTensorProduct.toMin`. -/
 @[simp]
 theorem toMinStarAlgHom_apply (x : MaxTensorProduct A B) : toMinStarAlgHom A B x = toMin x :=
   (rfl)
 
-/-- The canonical surjection sends `a ⊗ 1` to `a ⊗ 1`. -/
+/-- The canonical surjection sends $`a \otimes 1` to $`a \otimes 1`. -/
 @[simp]
 theorem toMinStarAlgHom_comp_includeLeft :
     (toMinStarAlgHom A B).comp (includeLeft (maxCStarTensorNorm A B)) =
       includeLeft (minCStarTensorNorm A B) :=
   StarAlgHom.ext fun a ↦ by simp
 
-/-- The canonical surjection sends `1 ⊗ b` to `1 ⊗ b`. -/
+/-- The canonical surjection sends $`1 \otimes b` to $`1 \otimes b`. -/
 @[simp]
 theorem toMinStarAlgHom_comp_includeRight :
     (toMinStarAlgHom A B).comp (includeRight (maxCStarTensorNorm A B)) =

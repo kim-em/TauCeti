@@ -14,29 +14,43 @@ public import TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate
 import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Analysis.Normed.Operator.Completeness
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stinespring's dilation theorem
 
-Every completely positive map `φ : A →CP (H →L[ℂ] H)` from a (possibly nonunital) C⋆-algebra `A`
-into `H →L[ℂ] H` dilates to a nondegenerate `⋆`-representation `π` on a Hilbert space `K`
-compressed by `V : H →L[ℂ] K`: `φ a = V† ∘L π a ∘L V`, with `‖V‖ ^ 2 = ‖φ‖` and minimal spanning
-subspace `closure (span {π a (V ξ)}) = ⊤`. For a unital domain, `V` is an isometry exactly when
-`φ` is unital.
+Every completely positive map $`\varphi` from a (possibly nonunital) C⋆-algebra $`A` into the
+continuous $`\mathbb{C}`-linear maps from $`H` to $`H` dilates to a nondegenerate
+$`\star`-representation $`\pi` on a Hilbert space $`K` compressed by a continuous
+$`\mathbb{C}`-linear map $`V` from $`H` to $`K`: $`\varphi(a) = V^\dagger \circ \pi(a) \circ V`,
+with $`\|V\|^2 = \|\varphi\|` and minimal spanning subspace
+$`\operatorname{closure}(\operatorname{span}\{\pi(a)(V(\xi))\}) = \top`. For a unital domain, $`V`
+is an isometry exactly when $`\varphi` is unital.
 
-Here `φ.PreStinespring` is `A ⊗[ℂ] H` with semi-inner product
-`⟪a ⊗ ξ, b ⊗ η⟫ = ⟪ξ, φ (star a * b) η⟫_ℂ`, completed to `φ.Stinespring`; `φ.stinespringOp` is the
-strong limit of `e ↦ [e ⊗ ·]` along `CStarAlgebra.approximateUnit A`. The separated-completion
-construction (`PreStinespring`, `Stinespring`, `toStinespring`) follows the formal pattern of
-Mathlib's `PositiveLinearMap.PreGNS` and `PositiveLinearMap.GNS`
-(`Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal`). As a corollary, `φ` satisfies the
-Kadison–Schwarz inequality `star (φ a) * φ a ≤ ‖φ‖ • φ (star a * a)`.
+Here the space {forward}`CompletelyPositiveMap.PreStinespring` of $`\varphi` is
+$`A \otimes_{\mathbb{C}} H` with semi-inner product
+$`\langle a \otimes \xi, b \otimes \eta\rangle = \langle \xi, \varphi(\operatorname{star}(a) * b)(\eta)\rangle_{\mathbb{C}}`,
+completed to the space {forward}`CompletelyPositiveMap.Stinespring` of $`\varphi`; the operator
+{forward}`CompletelyPositiveMap.stinespringOp` of $`\varphi` is the strong limit of
+$`e \mapsto [e \otimes \cdot]` along {name}`CStarAlgebra.approximateUnit` of $`A`. The
+separated-completion construction
+({forward (full := CompletelyPositiveMap.PreStinespring)}`PreStinespring`,
+{forward (full := CompletelyPositiveMap.Stinespring)}`Stinespring`,
+{forward (full := CompletelyPositiveMap.toStinespring)}`toStinespring`) follows the formal pattern
+of Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal")}`PositiveLinearMap.PreGNS` and
+{name (scope := "Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal")}`PositiveLinearMap.GNS`
+({module}`Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal`). As a corollary, $`\varphi` satisfies
+the Kadison–Schwarz inequality
+$`\operatorname{star}(\varphi(a)) * \varphi(a) \le \|\varphi\| \cdot \varphi(\operatorname{star}(a) * a)`.
 
 ## References
 
-* W. F. Stinespring, *Positive functions on C⋆-algebras*, Proc. Amer. Math. Soc. 6 (1955), Thm. 1.
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*, II.6.9.7.
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Theorem 4.1.
+* W. F. Stinespring, _Positive functions on C⋆-algebras_, Proc. Amer. Math. Soc. 6 (1955), Thm. 1.
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_, II.6.9.7.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Theorem 4.1.
 -/
 
 public section
@@ -101,17 +115,18 @@ private theorem leftLift_symm (x y : A ⊗[ℂ] H) : leftLift φ x y = star (lef
     | add y₁ y₂ hy₁ hy₂ => simp [leftLift_add, hy₁, hy₂]
   | add x₁ x₂ hx₁ hx₂ => simp [leftLift_add, hx₁, hx₂]
 
-/-- The algebraic tensor product `A ⊗[ℂ] H` equipped with the Stinespring semi-inner product. -/
+/-- The algebraic tensor product $`A \otimes_{\mathbb{C}} H` equipped with the Stinespring
+semi-inner product. -/
 def PreStinespring (_φ : A →CP (H →L[ℂ] H)) : Type (max u v) := A ⊗[ℂ] H
 
 instance : AddCommGroup φ.PreStinespring := inferInstanceAs (AddCommGroup (A ⊗[ℂ] H))
 
 instance : Module ℂ φ.PreStinespring := inferInstanceAs (Module ℂ (A ⊗[ℂ] H))
 
-/-- The linear equivalence from `A ⊗[ℂ] H` to `φ.PreStinespring`. -/
+/-- The linear equivalence from $`A \otimes_{\mathbb{C}} H` to {lean}`φ.PreStinespring`. -/
 def toPreStinespring : (A ⊗[ℂ] H) ≃ₗ[ℂ] φ.PreStinespring := LinearEquiv.refl ℂ _
 
-/-- The linear equivalence from `φ.PreStinespring` back to `A ⊗[ℂ] H`. -/
+/-- The linear equivalence from {lean}`φ.PreStinespring` back to $`A \otimes_{\mathbb{C}} H`. -/
 def ofPreStinespring : φ.PreStinespring ≃ₗ[ℂ] (A ⊗[ℂ] H) := φ.toPreStinespring.symm
 
 @[simp] theorem toPreStinespring_ofPreStinespring (x : φ.PreStinespring) :
@@ -120,8 +135,9 @@ def ofPreStinespring : φ.PreStinespring ≃ₗ[ℂ] (A ⊗[ℂ] H) := φ.toPreS
 @[simp] theorem ofPreStinespring_toPreStinespring (t : A ⊗[ℂ] H) :
     φ.ofPreStinespring (φ.toPreStinespring t) = t := (rfl)
 
-/-- The semi-inner product structure on `φ.PreStinespring` sending `(a ⊗ ξ, b ⊗ η)` to
-`⟪ξ, φ (star a * b) η⟫_ℂ`. -/
+/-- The semi-inner product structure on {lean}`φ.PreStinespring` sending
+$`(a \otimes \xi, b \otimes \eta)` to
+$`\langle \xi, \varphi(\operatorname{star}(a) * b)(\eta)\rangle_{\mathbb{C}}`. -/
 @[instance_reducible]
 noncomputable def preStinespringCore : PreInnerProductSpace.Core ℂ φ.PreStinespring where
   inner x y := star (leftLift φ (φ.ofPreStinespring y) (φ.ofPreStinespring x))
@@ -199,11 +215,11 @@ variable {A : Type u} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRin
   {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   (φ : A →CP (H →L[ℂ] H))
 
-/-- The canonical minimal Stinespring Hilbert space of `φ`: the separated completion of
-`φ.PreStinespring`. -/
+/-- The canonical minimal Stinespring Hilbert space of {lean}`φ`: the separated completion of
+{lean}`φ.PreStinespring`. -/
 abbrev Stinespring : Type (max u v) := UniformSpace.Completion φ.PreStinespring
 
-/-- The linear map from `A ⊗[ℂ] H` into `φ.Stinespring`. -/
+/-- The linear map from $`A \otimes_{\mathbb{C}} H` into {lean}`φ.Stinespring`. -/
 noncomputable def toStinespringLinearMap : (A ⊗[ℂ] H) →ₗ[ℂ] φ.Stinespring :=
   UniformSpace.Completion.toComplₗᵢ.toLinearMap.comp φ.toPreStinespring.toLinearMap
 
@@ -214,7 +230,8 @@ theorem denseRange_toStinespringLinearMap : DenseRange φ.toStinespringLinearMap
   UniformSpace.Completion.denseRange_coe.comp φ.toPreStinespring.surjective.denseRange
     (UniformSpace.Completion.continuous_coe _)
 
-/-- The bounded bilinear class map `(a, ξ) ↦ [a ⊗ ξ]` into `φ.Stinespring`. -/
+/-- The bounded bilinear class map $`(a, \xi) \mapsto [a \otimes \xi]` into {lean}`φ.Stinespring`.
+-/
 noncomputable def toStinespring : A →L[ℂ] H →L[ℂ] φ.Stinespring :=
   ((TensorProduct.mk ℂ A H).compr₂ φ.toStinespringLinearMap).mkContinuous₂
     (Real.sqrt ‖φ.toContinuousLinearMap‖) fun a ξ => by
@@ -262,7 +279,8 @@ private theorem norm_leftMulPreStinespring_sum_le {n : ℕ} (c : A) (a : Fin n �
     simp [Finset.sum_sub_distrib]
   linarith
 
-/-- Left multiplication by `c : A` on `φ.PreStinespring`, bounded in operator norm by `‖c‖`. -/
+/-- Left multiplication by $`c : A` on {lean}`φ.PreStinespring`, bounded in operator norm by
+$`\|c\|`. -/
 noncomputable def leftMulPreStinespring (c : A) : φ.PreStinespring →L[ℂ] φ.PreStinespring :=
   (φ.toPreStinespring.toLinearMap.comp
     (TensorProduct.map (LinearMap.mulLeft ℂ c) LinearMap.id |>.comp
@@ -296,7 +314,7 @@ private theorem completion_ext {S T : φ.Stinespring →L[ℂ] φ.Stinespring}
     | tmul a ξ => exact h a ξ
     | add s₁ s₂ hs₁ hs₂ => simp [map_add, UniformSpace.Completion.coe_add, hs₁, hs₂]
 
-/-- The canonical Stinespring `⋆`-representation of `A` on `φ.Stinespring`. -/
+/-- The canonical Stinespring $`\star`-representation of {lean}`A` on {lean}`φ.Stinespring`. -/
 noncomputable def stinespringHom : A →⋆ₙₐ[ℂ] (φ.Stinespring →L[ℂ] φ.Stinespring) where
   toFun a := (φ.leftMulPreStinespring a).completion
   map_smul' m a := completion_ext φ fun b ξ => by
@@ -415,8 +433,9 @@ private theorem exists_stinespringOp :
   exact hbdd.mono fun e he =>
     ((φ.toStinespring e).le_opNorm ξ).trans (mul_le_mul_of_nonneg_right he (norm_nonneg ξ))
 
-/-- The canonical Stinespring operator `V : H →L[ℂ] φ.Stinespring`: the strong limit of
-`e ↦ [e ⊗ ·]` along `CStarAlgebra.approximateUnit A`. -/
+/-- The canonical Stinespring operator a continuous $`\mathbb{C}`-linear map $`V` from $`H` to
+{lean}`φ.Stinespring`: the strong limit of $`e \mapsto [e \otimes \cdot]` along
+{lean}`CStarAlgebra.approximateUnit A`. -/
 noncomputable def stinespringOp : H →L[ℂ] φ.Stinespring := (exists_stinespringOp φ).choose
 
 theorem norm_stinespringOp_le : ‖φ.stinespringOp‖ ≤ Real.sqrt ‖φ.toContinuousLinearMap‖ :=
@@ -439,7 +458,7 @@ theorem tendsto_toStinespring_approximateUnit (ξ : H) :
     ((φ.toStinespring.flip ξ).continuous.tendsto a).comp (hl.tendsto_mul_left a)
   exact tendsto_nhds_unique h₁ (by simpa only [stinespringHom_toStinespring] using h₂)
 
-/-- The Stinespring dilation identity: `φ a = V† ∘L π a ∘L V`. -/
+/-- The Stinespring dilation identity: $`\varphi(a) = V^\dagger \circ \pi(a) \circ V`. -/
 @[simp] theorem stinespring_eq (a : A) :
     φ.stinespringOp.adjoint.comp ((φ.stinespringHom a).comp φ.stinespringOp) = φ a := by
   have hl := CStarAlgebra.increasingApproximateUnit A
@@ -459,7 +478,7 @@ theorem tendsto_toStinespring_approximateUnit (ξ : H) :
   filter_upwards [hl.eventually_star_eq] with e he
   rw [φ.inner_toStinespring, he]
 
-/-- The canonical Stinespring dilation is minimal: `{π a (V ξ)}` spans a dense subspace. -/
+/-- The canonical Stinespring dilation is minimal: $`\{\pi(a)(V(\xi))\}` spans a dense subspace. -/
 theorem topologicalClosure_span_stinespring :
     (Submodule.span ℂ
       {x : φ.Stinespring | ∃ (a : A) (ξ : H),
@@ -484,7 +503,7 @@ theorem isNondegenerate_stinespringHom : φ.stinespringHom.IsNondegenerate := by
   rintro _ ⟨a, ξ, rfl⟩
   exact Set.mem_iUnion.mpr ⟨a, φ.stinespringOp ξ, rfl⟩
 
-/-- The squared operator norm of the Stinespring operator equals the operator norm of `φ`. -/
+/-- The squared operator norm of the Stinespring operator equals the operator norm of {lean}`φ`. -/
 @[simp] theorem norm_stinespringOp_sq : ‖φ.stinespringOp‖ ^ 2 = ‖φ.toContinuousLinearMap‖ := by
   refine le_antisymm ?_ (φ.toContinuousLinearMap.opNorm_le_bound (sq_nonneg _) fun a => ?_)
   · calc ‖φ.stinespringOp‖ ^ 2 ≤ (Real.sqrt ‖φ.toContinuousLinearMap‖) ^ 2 := by
@@ -500,8 +519,9 @@ theorem isNondegenerate_stinespringHom : φ.stinespringHom.IsNondegenerate := by
           gcongr; exact NonUnitalStarAlgHom.norm_apply_le φ.stinespringHom a
       _ = ‖φ.stinespringOp‖ ^ 2 * ‖a‖ := by ring
 
-/-- The **Kadison–Schwarz inequality** for a completely positive map into `H →L[ℂ] H`:
-`star (φ a) * φ a ≤ ‖φ‖ • φ (star a * a)`. -/
+/-- The *Kadison–Schwarz inequality* for a completely positive map into {lean}`H →L[ℂ] H`:
+$`\operatorname{star}(\varphi(a)) * \varphi(a) \le \|\varphi\| \cdot \varphi(\operatorname{star}(a) * a)`.
+-/
 theorem star_map_mul_map_le_opNorm_smul (a : A) :
     star (φ a) * φ a ≤ ‖φ.toContinuousLinearMap‖ • φ (star a * a) := by
   let V := φ.stinespringOp
@@ -537,14 +557,14 @@ theorem star_map_mul_map_le_opNorm_smul (a : A) :
   exact ⟨by simp [-Complex.ofReal_pow],
     by simpa [RCLike.ofReal_re, -Complex.ofReal_pow] using sub_nonneg.mpr hle⟩
 
-/-- The **Kadison–Schwarz inequality** for a completely positive contraction into `H →L[ℂ] H`
-from a possibly nonunital C⋆-algebra: `star (φ a) * φ a ≤ φ (star a * a)`. -/
+/-- The *Kadison–Schwarz inequality* for a completely positive contraction into {lean}`H →L[ℂ] H`
+from a possibly nonunital C⋆-algebra: {lean}`star (φ a) * φ a ≤ φ (star a * a)`. -/
 theorem star_map_mul_map_le_of_opNorm_le_one (h : ‖φ.toContinuousLinearMap‖ ≤ 1) (a : A) :
     star (φ a) * φ a ≤ φ (star a * a) :=
   (φ.star_map_mul_map_le_opNorm_smul a).trans
     (smul_le_of_le_one_left (map_nonneg φ (star_mul_self_nonneg a)) h)
 
-/-- **Stinespring's dilation theorem (nonunital domain)**. -/
+/-- *Stinespring's dilation theorem (nonunital domain)*. -/
 theorem stinespring_nonUnital :
     ∃ (K : Type (max u v)) (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℂ K)
       (_ : CompleteSpace K) (π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K),
@@ -562,8 +582,8 @@ section Monotone
 variable {A : Type u} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Domination `ψ ≤ φ` in the completely positive order dominates the Stinespring seminorm on
-`A ⊗[ℂ] H`. -/
+/-- Domination $`\psi \le \varphi` in the completely positive order dominates the Stinespring
+seminorm on $`A \otimes_{\mathbb{C}} H`. -/
 theorem norm_toStinespringLinearMap_le_of_le {ψ φ : A →CP (H →L[ℂ] H)} (h : ψ ≤ φ)
     (t : A ⊗[ℂ] H) : ‖ψ.toStinespringLinearMap t‖ ≤ ‖φ.toStinespringLinearMap t‖ := by
   obtain ⟨θ, rfl⟩ := h
@@ -591,7 +611,8 @@ variable {D : Type u} [CStarAlgebra D] [PartialOrder D] [StarOrderedRing D]
   completion_ext φ fun a ξ => by
     simp [stinespringHom_apply, ContinuousLinearMap.completion_apply_coe]
 
-/-- The unital Stinespring `⋆`-representation of a unital C⋆-algebra `D` on `φ.Stinespring`. -/
+/-- The unital Stinespring $`\star`-representation of a unital C⋆-algebra {lean}`D` on
+{lean}`φ.Stinespring`. -/
 noncomputable def stinespringStarAlgHom : D →⋆ₐ[ℂ] (φ.Stinespring →L[ℂ] φ.Stinespring) where
   __ := φ.stinespringHom
   map_one' := φ.stinespringHom_one
@@ -602,7 +623,7 @@ noncomputable def stinespringStarAlgHom : D →⋆ₐ[ℂ] (φ.Stinespring →L[
 @[simp] theorem toNonUnitalStarAlgHom_stinespringStarAlgHom :
     φ.stinespringStarAlgHom.toNonUnitalStarAlgHom = φ.stinespringHom := (rfl)
 
-/-- When the domain is unital, `φ.stinespringOp` is simply `ξ ↦ [1 ⊗ ξ]`. -/
+/-- When the domain is unital, {lean}`φ.stinespringOp` is simply $`\xi \mapsto [1 \otimes \xi]`. -/
 theorem stinespringOp_eq_toStinespring_one : φ.stinespringOp = φ.toStinespring 1 := by
   ext ξ
   simpa [stinespringHom_one] using φ.stinespringHom_apply_stinespringOp 1 ξ
@@ -614,12 +635,12 @@ theorem stinespringOp_eq_toStinespring_one : φ.stinespringOp = φ.toStinespring
 theorem norm_stinespringOp_sq_eq_norm_map_one : ‖φ.stinespringOp‖ ^ 2 = ‖φ 1‖ := by
   simp
 
-/-- The Stinespring operator is an isometry if and only if `φ` is unital (`φ 1 = 1`). -/
+/-- The Stinespring operator is an isometry if and only if {lean}`φ` is unital ({lean}`φ 1 = 1`). -/
 theorem isometry_stinespringOp_iff : Isometry φ.stinespringOp ↔ φ 1 = 1 := by
   rw [ContinuousLinearMap.isometry_iff_adjoint_comp_self, φ.stinespringOp_adjoint_comp_self]
 
-/-- **Stinespring's dilation theorem (unital domain)**. The implementing operator `V` of the
-minimal dilation is an isometry exactly when `φ 1 = 1`
+/-- *Stinespring's dilation theorem (unital domain)*. The implementing operator $`V` of the
+minimal dilation is an isometry exactly when {lean}`φ 1 = 1`
 (Stinespring 1955, Theorem 1 and §3, p. 213; Blackadar II.6.9.7). -/
 theorem stinespring :
     ∃ (K : Type (max u v)) (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℂ K)

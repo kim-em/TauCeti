@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate
 public import TauCeti.Analysis.InnerProductSpace.EssentialSubspace
 
+set_option doc.verso true
+
 /-!
 # Essential subspaces of Hilbert-space representations
 
 Let `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` be a (not necessarily nondegenerate) Hilbert-space representation
-of a possibly nonunital C⋆-algebra `A`. Its *essential subspace* `π.essentialSubspace` is the
+of a possibly nonunital C⋆-algebra `A`. Its _essential subspace_ `π.essentialSubspace` is the
 essential subspace of its range (`NonUnitalStarSubalgebra.essentialSubspace`), equivalently the
 closed linear span of the ranges `Set.range (π a)`. Every operator `π a` maps `H` into
 `π.essentialSubspace` and annihilates its orthogonal complement `π.essentialSubspaceᗮ`, so
@@ -37,8 +39,8 @@ extension by zero via `Submodule.extendByZero` recovers `π`.
 
 ## References
 
-* Jacques Dixmier, *C*-Algebras*, Section 2.2 and Proposition 2.10.4.
-* Dana Williams, *Crossed Products of C*-Algebras*, Section 1.1.
+* Jacques Dixmier, _C\*-Algebras_, Section 2.2 and Proposition 2.10.4.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Section 1.1.
 -/
 
 public section
@@ -52,18 +54,19 @@ namespace NonUnitalStarAlgHom
 variable {A H : Type*} [NonUnitalCStarAlgebra A]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The *essential subspace* of a Hilbert-space representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`: the
-essential subspace of its range, i.e., the closed linear span of all vectors `π a ξ`. -/
+/-- The _essential subspace_ of a Hilbert-space representation {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`:
+the essential subspace of its range, i.e., the closed linear span of all vectors $`\pi a \xi`. -/
 def essentialSubspace (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) : Submodule ℂ H :=
   (NonUnitalStarAlgHom.range π).essentialSubspace
 
-/-- Unfolding formula identifying `π.essentialSubspace` with the essential subspace of the range of
-`π`. -/
+/-- Unfolding formula identifying {lean}`π.essentialSubspace` with the essential subspace of the
+range of {lean}`π`. -/
 theorem essentialSubspace_def (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) :
     π.essentialSubspace = (NonUnitalStarAlgHom.range π).essentialSubspace :=
   (rfl)
 
-/-- `π.essentialSubspace` is the closed linear span of all ranges `Set.range (π a)`. -/
+/-- {lean}`π.essentialSubspace` is the closed linear span of all ranges
+$`\operatorname{range}(\pi(a))`. -/
 theorem essentialSubspace_eq_topologicalClosure_span (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) :
     π.essentialSubspace = (Submodule.span ℂ (⋃ a, Set.range (π a))).topologicalClosure := by
   rw [essentialSubspace_def, NonUnitalStarSubalgebra.essentialSubspace_def]
@@ -81,29 +84,29 @@ instance (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) : CompleteSpace π.essential
 
 variable {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
 
-/-- Every vector in the range of `π a` belongs to `π.essentialSubspace`. -/
+/-- Every vector in the range of {lean}`π a` belongs to {lean}`π.essentialSubspace`. -/
 theorem apply_mem_essentialSubspace (a : A) (ξ : H) : π a ξ ∈ π.essentialSubspace :=
   (NonUnitalStarAlgHom.range π).apply_mem_essentialSubspace (π.mem_range_self a) ξ
 
-/-- A closed submodule contains `π.essentialSubspace` if and only if it contains every vector
-`π a ξ`. -/
+/-- A closed submodule contains {lean}`π.essentialSubspace` if and only if it contains every vector
+$`\pi a \xi`. -/
 theorem essentialSubspace_le_iff {K : Submodule ℂ H} (hK : IsClosed (K : Set H)) :
     π.essentialSubspace ≤ K ↔ ∀ a ξ, π a ξ ∈ K :=
   ((NonUnitalStarAlgHom.range π).essentialSubspace_le_iff hK).trans (by simp)
 
-/-- A vector lies in the orthogonal complement of `π.essentialSubspace` if and only if it is
-annihilated by every operator `π a`. -/
+/-- A vector lies in the orthogonal complement of {lean}`π.essentialSubspace` if and only if it is
+annihilated by every operator $`\pi a`. -/
 theorem mem_orthogonal_essentialSubspace_iff {ξ : H} :
     ξ ∈ π.essentialSubspaceᗮ ↔ ∀ a, π a ξ = 0 :=
   (NonUnitalStarAlgHom.range π).mem_orthogonal_essentialSubspace_iff.trans (by simp)
 
-/-- Every operator `π a` vanishes on `π.essentialSubspaceᗮ`. -/
+/-- Every operator {lean}`π a` vanishes on {lean}`π.essentialSubspaceᗮ`. -/
 theorem apply_eq_zero_of_mem_orthogonal_essentialSubspace {ξ : H}
     (hξ : ξ ∈ π.essentialSubspaceᗮ) (a : A) : π a ξ = 0 :=
   π.mem_orthogonal_essentialSubspace_iff.1 hξ a
 
-/-- Every operator `π a` agrees on `ξ` and on its orthogonal projection onto
-`π.essentialSubspace`. -/
+/-- Every operator {lean}`π a` agrees on {lean}`ξ` and on its orthogonal projection onto
+{lean}`π.essentialSubspace`. -/
 @[simp]
 theorem apply_starProjection_essentialSubspace (a : A) (ξ : H) :
     π a (π.essentialSubspace.starProjection ξ) = π a ξ := by
@@ -113,19 +116,21 @@ theorem apply_starProjection_essentialSubspace (a : A) (ξ : H) :
   rw [map_sub, sub_eq_zero] at hzero
   exact hzero.symm
 
-/-- A representation is nondegenerate if and only if its essential subspace is `⊤`. -/
+/-- A representation is nondegenerate if and only if its essential subspace is
+{lean}`(⊤ : Submodule ℂ H)`. -/
 theorem isNondegenerate_iff_essentialSubspace_eq_top :
     π.IsNondegenerate ↔ π.essentialSubspace = ⊤ := by
   rw [π.isNondegenerate_iff_dense, Submodule.dense_iff_topologicalClosure_eq_top,
     π.essentialSubspace_eq_topologicalClosure_span]
 
-/-- The orthogonal complement of the essential subspace of a nondegenerate representation is `⊥`. -/
+/-- The orthogonal complement of the essential subspace of a nondegenerate representation is
+{lean}`(⊥ : Submodule ℂ H)`. -/
 theorem orthogonal_essentialSubspace_eq_bot_of_isNondegenerate (hπ : π.IsNondegenerate) :
     π.essentialSubspaceᗮ = ⊥ := by
   rw [π.isNondegenerate_iff_essentialSubspace_eq_top.1 hπ, Submodule.top_orthogonal_eq_bot]
 
-/-- Continuous linear operators on `H` that agree after right multiplication by every `π a` and
-agree on `π.essentialSubspaceᗮ` are equal everywhere on `H`. -/
+/-- Continuous linear operators on {lean}`H` that agree after right multiplication by every $`\pi a`
+and agree on {lean}`π.essentialSubspaceᗮ` are equal everywhere on {lean}`H`. -/
 theorem ext_of_orthogonal_essentialSubspace {S T : H →L[ℂ] H}
     (hmul : ∀ a, S * π a = T * π a) (horth : ∀ ξ ∈ π.essentialSubspaceᗮ, S ξ = T ξ) :
     S = T :=
@@ -133,9 +138,10 @@ theorem ext_of_orthogonal_essentialSubspace {S T : H →L[ℂ] H}
     (by rintro _ ⟨a, rfl⟩; exact hmul a) horth
 
 variable (π) in
-/-- Compression of a representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` to its closed essential subspace.
-Because `π.essentialSubspace` contains all ranges of `π` and its orthogonal complement is killed by
-`π`, this compression is a nondegenerate nonunital star-algebra homomorphism. -/
+/-- Compression of a representation {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` to its closed essential
+subspace. Because {lean}`π.essentialSubspace` contains all ranges of {lean}`π` and its orthogonal
+complement is killed by {lean}`π`, this compression is a nondegenerate nonunital star-algebra
+homomorphism. -/
 def restrictEssentialSubspace :
     A →⋆ₙₐ[ℂ] (π.essentialSubspace →L[ℂ] π.essentialSubspace) :=
   let toRestrict (B : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
@@ -144,20 +150,21 @@ def restrictEssentialSubspace :
       B.restrictEssentialSubspaceEquiv.symm.toNonUnitalStarAlgHom
   (toRestrict (NonUnitalStarAlgHom.range π)).comp π.rangeRestrict
 
-/-- Operator-composition unfolding of `restrictEssentialSubspace`. -/
+/-- Operator-composition unfolding of {name}`restrictEssentialSubspace`. -/
 theorem restrictEssentialSubspace_def (a : A) :
     π.restrictEssentialSubspace a =
       π.essentialSubspace.orthogonalProjectionOnto ∘L π a ∘L π.essentialSubspace.subtypeL :=
   (NonUnitalStarAlgHom.range π).coe_restrictEssentialSubspaceEquiv_symm_apply (π.rangeRestrict a)
 
-/-- Coercing `π.restrictEssentialSubspace a ξ` back to `H` gives `π a ξ`. -/
+/-- Coercing {lean}`π.restrictEssentialSubspace a ξ` back to {lean}`H` gives {lean}`π a ξ`. -/
 @[simp]
 theorem coe_restrictEssentialSubspace_apply (a : A) (ξ : π.essentialSubspace) :
     (π.restrictEssentialSubspace a ξ : H) = π a ξ := by
   rw [restrictEssentialSubspace_def]
   exact π.essentialSubspace.starProjection_eq_self_iff.2 (π.apply_mem_essentialSubspace a ξ)
 
-/-- Extending `π.restrictEssentialSubspace a` by zero on `π.essentialSubspaceᗮ` recovers `π a`. -/
+/-- Extending {lean}`π.restrictEssentialSubspace a` by zero on {lean}`π.essentialSubspaceᗮ` recovers
+{lean}`π a`. -/
 @[simp]
 theorem extendByZero_restrictEssentialSubspace (a : A) :
     π.essentialSubspace.extendByZero (π.restrictEssentialSubspace a) = π a := by
@@ -170,19 +177,20 @@ theorem extendByZero_restrictEssentialSubspace (a : A) :
     NonUnitalStarAlgHom.coe_codRestrict] at h
   exact h
 
-/-- Composing `π.restrictEssentialSubspace` with `extendByZero` recovers `π`. -/
+/-- Composing {lean}`π.restrictEssentialSubspace` with
+{name (full := Submodule.extendByZero)}`extendByZero` recovers {lean}`π`. -/
 @[simp]
 theorem extendByZero_comp_restrictEssentialSubspace :
     π.essentialSubspace.extendByZero.comp π.restrictEssentialSubspace = π :=
   NonUnitalStarAlgHom.ext π.extendByZero_restrictEssentialSubspace
 
-/-- Compressing `π` to its essential subspace preserves operator norms. -/
+/-- Compressing {lean}`π` to its essential subspace preserves operator norms. -/
 @[simp]
 theorem norm_restrictEssentialSubspace (a : A) : ‖π.restrictEssentialSubspace a‖ = ‖π a‖ := by
   rw [← π.essentialSubspace.norm_extendByZero, π.extendByZero_restrictEssentialSubspace]
 
-/-- The range of `π.restrictEssentialSubspace` consists of the operators on `π.essentialSubspace`
-whose zero extension belongs to `NonUnitalStarAlgHom.range π`. -/
+/-- The range of {lean}`π.restrictEssentialSubspace` consists of the operators on
+{lean}`π.essentialSubspace` whose zero extension belongs to {lean}`NonUnitalStarAlgHom.range π`. -/
 theorem range_restrictEssentialSubspace :
     NonUnitalStarAlgHom.range π.restrictEssentialSubspace =
       (NonUnitalStarAlgHom.range π).comap π.essentialSubspace.extendByZero := by

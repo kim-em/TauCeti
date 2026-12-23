@@ -10,29 +10,34 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import TauCeti.Analysis.CStarAlgebra.State.Spectrum
 import TauCeti.Analysis.LocallyConvex.WeakDual.Basic
 import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norming sets of states
 
-A set `S` of states of a unital C⋆-algebra `A` *norms the self-adjoint part* of `A` when
-`‖a‖ = ⨆ σ : S, ‖σ a‖` for every self-adjoint `a`. This file proves that this happens exactly when
-the weak-* closed convex hull `closedConvexHull ℝ S` is the whole state space,
-`TauCeti.closedConvexHull_eq_stateSpace_iff`.
+A set $`S` of states of a unital C⋆-algebra $`A` _norms the self-adjoint part_ of $`A` when
+$`\|a\| = \sup_{\sigma \in S} \|\sigma(a)\|` for every self-adjoint $`a`. This file proves that
+this happens exactly when the weak-\* closed convex hull of $`S` ({name}`closedConvexHull` over
+$`\mathbb{R}`) is the whole state space, {forward}`TauCeti.closedConvexHull_eq_stateSpace_iff`.
 
-The substantial direction is Lemma 2.8 of Brown: if `S` norms the self-adjoint part and a state
-`φ` lies outside the closed convex hull of `S`, Hahn–Banach separation in the weak-* dual gives an
-element of `A` whose real part `b` separates `φ` from `S`. After the shift `c = b + ‖b‖ • 1`, which
-is positive, every state `σ ∈ S` has `σ c = ‖σ c‖`, so the norming property bounds `‖c‖` below the
-value `φ c`, contradicting the contractivity of `φ`. The converse direction evaluates the closed
-convex condition `‖ψ a‖ ≤ ⨆ σ : S, ‖σ a‖` at a state attaining `‖a‖`.
+The substantial direction is Lemma 2.8 of Brown: if $`S` norms the self-adjoint part and a state
+$`\varphi` lies outside the closed convex hull of $`S`, Hahn–Banach separation in the weak-\* dual
+gives an element of $`A` whose real part $`b` separates $`\varphi` from $`S`. After the shift
+$`c = b + \|b\| \cdot 1`, which is positive, every state $`\sigma \in S` has
+$`\sigma(c) = \|\sigma(c)\|`, so the norming property bounds $`\|c\|` below the value
+$`\varphi(c)`, contradicting the contractivity of $`\varphi`. The converse direction evaluates the
+closed convex condition $`\|\psi(a)\| \le \sup_{\sigma \in S} \|\sigma(a)\|` at a state attaining
+$`\|a\|`.
 
 Typical norming sets are the vector states of a faithful representation and the states obtained
 from an approximating family of completely positive maps; the density statement is how such
-states are shown to reach every state of `A`.
+states are shown to reach every state of $`A`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*,
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_,
   Mem. Amer. Math. Soc. 184 (2006), no. 865, Lemma 2.8.
 -/
 
@@ -45,8 +50,8 @@ namespace TauCeti
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- If `S` norms the self-adjoint part of `A`, then no state lies outside the weak-* closed convex
-hull of `S`. -/
+/-- If {lean}`S` norms the self-adjoint part of {lean}`A`, then no state lies outside the weak-\*
+closed convex hull of {lean}`S`. -/
 private theorem mem_closedConvexHull_of_forall_norm_eq_iSup {S : Set (WeakDual ℂ A)}
     (hS : S ⊆ stateSpace A)
     (hnorm : ∀ a : A, IsSelfAdjoint a → ‖a‖ = ⨆ σ : S, ‖(σ : WeakDual ℂ A) a‖)
@@ -87,9 +92,9 @@ private theorem mem_closedConvexHull_of_forall_norm_eq_iSup {S : Set (WeakDual �
   rw [hx, RCLike.re_to_complex] at hlφ
   linarith
 
-/-- **Norming sets of states.** A set `S` of states of a unital C⋆-algebra has weak-* closed convex
-hull equal to the whole state space exactly when it norms the self-adjoint part:
-`‖a‖ = ⨆ σ : S, ‖σ a‖` for every self-adjoint `a`. -/
+/-- *Norming sets of states.* A set {lean}`S` of states of a unital C⋆-algebra has weak-\*
+closed convex hull equal to the whole state space exactly when it norms the self-adjoint part:
+$`\|a\| = \sup_{\sigma \in S} \|\sigma(a)\|` for every self-adjoint $`a`. -/
 theorem closedConvexHull_eq_stateSpace_iff {S : Set (WeakDual ℂ A)} (hS : S ⊆ stateSpace A) :
     closedConvexHull ℝ S = stateSpace A ↔
       ∀ a : A, IsSelfAdjoint a → ‖a‖ = ⨆ σ : S, ‖(σ : WeakDual ℂ A) a‖ := by

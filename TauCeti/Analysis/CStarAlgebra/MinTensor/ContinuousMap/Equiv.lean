@@ -11,30 +11,39 @@ public import TauCeti.Analysis.CStarAlgebra.MinTensor.Product
 import Mathlib.Analysis.RCLike.ContinuousMap
 import TauCeti.Topology.PartitionOfUnity.Approximation
 
+set_option doc.verso true
+
 /-!
-# `C(X) ⊗min B ≅ C(X, B)`
+# $`C(X) \otimes_{\min} B \cong C(X, B)`
 
-Let `X` be a compact Hausdorff space and `B` a unital C*-algebra. The minimal norm on
-`C(X, ℂ) ⊗[ℂ] B` is the supremum norm of `f ⊗ b ↦ (x ↦ f x • b)`
-(`TauCeti.minTensorNorm_eq_norm_continuousMapSMulTensorHom`). This file proves that the image of
-the algebraic tensor product is dense in `C(X, B)`, so the minimal tensor product is `C(X, B)`:
+Let $`X` be a compact Hausdorff space and $`B` a unital C\*-algebra. The minimal norm on
+$`C(X, \mathbb{C}) \otimes_{\mathbb{C}} B` is the supremum norm of
+$`f \otimes b \mapsto (x \mapsto f(x) \cdot b)`
+({name}`TauCeti.minTensorNorm_eq_norm_continuousMapSMulTensorHom`). This file proves that the
+image of the algebraic tensor product is dense in $`C(X, B)`, so the minimal tensor product is
+$`C(X, B)`:
 
-* `TauCeti.denseRange_continuousMapSMulTensorHom`: every `g : C(X, B)` is a uniform limit of
-  finite sums `Σᵢ ρᵢ • bᵢ` for partitions of unity `ρ` with each `ρᵢ` supported where `g` is
-  close to `bᵢ` (`CompactlySupportedContinuousMap.exists_partitionOfUnity_dist_lt`);
-* `TauCeti.MinTensorProduct.continuousMapEquiv`: the star isomorphism
-  `C(X, ℂ) ⊗min B ≃⋆ₐ[ℂ] C(X, B)`, `f ⊗ b ↦ (x ↦ f x • b)`, natural in `B` for unital star
-  homomorphisms (`TauCeti.MinTensorProduct.continuousMapEquiv_comp_map_right`) and in `X` for
-  pullbacks along continuous maps (`TauCeti.MinTensorProduct.continuousMapEquiv_comp_map_left`);
-* `TauCeti.MinTensorProduct.continuousMapProdEquiv`: for compact Hausdorff `X`, `Y`, the star
-  isomorphism `C(X, ℂ) ⊗min C(Y, ℂ) ≃⋆ₐ[ℂ] C(X × Y, ℂ)`, the extension of
-  `TauCeti.continuousMapTensorHom`, `f ⊗ g ↦ ((x, y) ↦ f x * g y)`.
+* {forward}`TauCeti.denseRange_continuousMapSMulTensorHom`: every $`g \in C(X, B)` is a uniform
+  limit of finite sums $`\sum_i \rho_i \cdot b_i` for partitions of unity $`\rho` with each
+  $`\rho_i` supported where $`g` is close to $`b_i`
+  ({name}`CompactlySupportedContinuousMap.exists_partitionOfUnity_dist_lt`);
+* {forward}`TauCeti.MinTensorProduct.continuousMapEquiv`: the star isomorphism
+  $`C(X, \mathbb{C}) \otimes_{\min} B \simeq_{\star\mathrm{a}[\mathbb{C}]} C(X, B)`,
+  $`f \otimes b \mapsto (x \mapsto f(x) \cdot b)`, natural in $`B` for unital star homomorphisms
+  ({forward}`TauCeti.MinTensorProduct.continuousMapEquiv_comp_map_right`) and in $`X` for
+  pullbacks along continuous maps
+  ({forward}`TauCeti.MinTensorProduct.continuousMapEquiv_comp_map_left`);
+* {forward}`TauCeti.MinTensorProduct.continuousMapProdEquiv`: for compact Hausdorff $`X`, $`Y`,
+  the star isomorphism
+  $`C(X, \mathbb{C}) \otimes_{\min} C(Y, \mathbb{C}) \simeq_{\star\mathrm{a}[\mathbb{C}]} C(X \times Y, \mathbb{C})`,
+  the extension of {name}`TauCeti.continuousMapTensorHom`,
+  $`f \otimes g \mapsto ((x, y) \mapsto f(x) \cdot g(y))`.
 
-This is the compact, unital case of `C₀(X) ⊗min A ≅ C₀(X, A)`.
+This is the compact, unital case of $`C_0(X) \otimes_{\min} A \cong C_0(X, A)`.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, II.9.4.4.
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_, II.9.4.4.
 -/
 
 public section
@@ -54,8 +63,8 @@ variable {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X] {B : Typ
   [NormedRing B] [NormedAlgebra ℂ B] [StarRing B] [StarModule ℂ B] [ContinuousStar B]
 
 variable (X B) in
-/-- **`C(X) ⊙ B` is dense in `C(X, B)`**: the image of `f ⊗ b ↦ (x ↦ f x • b)` is dense for
-compact Hausdorff `X`. -/
+/-- *$`C(X) \odot B` is dense in $`C(X, B)`*: the image of
+$`f \otimes b \mapsto (x \mapsto f x \cdot b)` is dense for compact Hausdorff {lean}`X`. -/
 theorem denseRange_continuousMapSMulTensorHom :
     DenseRange (continuousMapSMulTensorHom X B) := by
   refine Metric.denseRange_iff.2 fun g ε hε ↦ ?_
@@ -87,8 +96,8 @@ section Equiv
 variable (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (B : Type v)
   [CStarAlgebra B]
 
-/-- **`C(X) ⊗min B ≅ C(X, B)`** for compact Hausdorff `X` and a unital C*-algebra `B`: the
-extension of `f ⊗ b ↦ (x ↦ f x • b)`. -/
+/-- *$`C(X) \otimes_{\min} B \cong C(X, B)`* for compact Hausdorff {lean}`X` and a unital
+C\*-algebra {lean}`B`: the extension of $`f \otimes b \mapsto (x \mapsto f(x) \cdot b)`. -/
 def continuousMapEquiv : MinTensorProduct C(X, ℂ) B ≃⋆ₐ[ℂ] C(X, B) :=
   let f := continuousMapSMulTensorHom X B
   have hn : ∀ y, ‖f y‖ = minCStarTensorNorm C(X, ℂ) B y := fun y ↦ by
@@ -99,8 +108,8 @@ def continuousMapEquiv : MinTensorProduct C(X, ℂ) B ≃⋆ₐ[ℂ] C(X, B) :=
 
 variable {X B}
 
-/-- On the algebraic tensor product, `TauCeti.MinTensorProduct.continuousMapEquiv` is
-`TauCeti.continuousMapSMulTensorHom`. -/
+/-- On the algebraic tensor product, {name}`TauCeti.MinTensorProduct.continuousMapEquiv` is
+{name}`TauCeti.continuousMapSMulTensorHom`. -/
 @[simp]
 theorem continuousMapEquiv_of (y : C(X, ℂ) ⊗[ℂ] B) :
     continuousMapEquiv X B (of (minCStarTensorNorm C(X, ℂ) B) y) =
@@ -111,7 +120,7 @@ theorem continuousMapEquiv_of_tmul_apply (f : C(X, ℂ)) (b : B) (x : X) :
     continuousMapEquiv X B (of (minCStarTensorNorm C(X, ℂ) B) (f ⊗ₜ b)) x = f x • b := by
   rw [continuousMapEquiv_of, continuousMapSMulTensorHom_tmul_apply]
 
-/-- **Naturality in `B`**: a unital star homomorphism on the right factor acts on `C(X, B)` by
+/-- *Naturality in {lean}`B`*: a unital star homomorphism on the right factor acts on $`C(X, B)` by
 composition. -/
 theorem continuousMapEquiv_comp_map_right {B' : Type w} [CStarAlgebra B'] (ψ : B →⋆ₐ[ℂ] B') :
     (continuousMapEquiv X B').toNonUnitalStarAlgHom.comp
@@ -120,15 +129,15 @@ theorem continuousMapEquiv_comp_map_right {B' : Type w} [CStarAlgebra B'] (ψ : 
         (continuousMapEquiv X B).toNonUnitalStarAlgHom :=
   starAlgHom_ext fun f b ↦ by ext; simp [continuousMapSMulTensorHom_tmul_apply, map_smul]
 
-/-- Pointwise form of `TauCeti.MinTensorProduct.continuousMapEquiv_comp_map_right`. -/
+/-- Pointwise form of {name}`TauCeti.MinTensorProduct.continuousMapEquiv_comp_map_right`. -/
 theorem continuousMapEquiv_map_right {B' : Type w} [CStarAlgebra B'] (ψ : B →⋆ₐ[ℂ] B')
     (u : MinTensorProduct C(X, ℂ) B) (x : X) :
     continuousMapEquiv X B' (map (.id ℂ C(X, ℂ)) ψ.toNonUnitalStarAlgHom u) x =
       ψ (continuousMapEquiv X B u x) :=
   DFunLike.congr_fun (DFunLike.congr_fun (continuousMapEquiv_comp_map_right ψ) u) x
 
-/-- **Naturality in `X`**: pulling back along a continuous map `φ : Y → X` on the left factor
-acts on `C(X, B)` by precomposition with `φ`. -/
+/-- *Naturality in {lean}`X`*: pulling back along a continuous map $`\varphi : Y \to X` on the left
+factor acts on $`C(X, B)` by precomposition with {lean}`φ`. -/
 theorem continuousMapEquiv_comp_map_left {Y : Type w} [TopologicalSpace Y] [CompactSpace Y]
     [T2Space Y] (φ : C(Y, X)) :
     (continuousMapEquiv Y B).toNonUnitalStarAlgHom.comp
@@ -137,7 +146,7 @@ theorem continuousMapEquiv_comp_map_left {Y : Type w} [TopologicalSpace Y] [Comp
         (continuousMapEquiv X B).toNonUnitalStarAlgHom :=
   starAlgHom_ext fun f b ↦ by ext; simp [continuousMapSMulTensorHom_tmul_apply]
 
-/-- Pointwise form of `TauCeti.MinTensorProduct.continuousMapEquiv_comp_map_left`. -/
+/-- Pointwise form of {name}`TauCeti.MinTensorProduct.continuousMapEquiv_comp_map_left`. -/
 theorem continuousMapEquiv_map_left {Y : Type w} [TopologicalSpace Y] [CompactSpace Y]
     [T2Space Y] (φ : C(Y, X)) (u : MinTensorProduct C(X, ℂ) B) (y : Y) :
     continuousMapEquiv Y B
@@ -152,8 +161,9 @@ section Prod
 variable (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (Y : Type v)
   [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
 
-/-- **`C(X) ⊗min C(Y) ≅ C(X × Y)`** for compact Hausdorff `X` and `Y`: the extension of
-`TauCeti.continuousMapTensorHom`, `f ⊗ g ↦ ((x, y) ↦ f x * g y)`. -/
+/-- *$`C(X) \otimes\min C(Y) \cong C(X \times Y)`* for compact Hausdorff {lean}`X` and {lean}`Y`:
+the extension of {name}`TauCeti.continuousMapTensorHom`,
+$`f \otimes g \mapsto ((x, y) \mapsto f(x) \cdot g(y))`. -/
 def continuousMapProdEquiv : MinTensorProduct C(X, ℂ) C(Y, ℂ) ≃⋆ₐ[ℂ] C(X × Y, ℂ) :=
   let f := continuousMapTensorHom ℂ X Y
   have hn : ∀ z, ‖f z‖ = minCStarTensorNorm C(X, ℂ) C(Y, ℂ) z := fun z ↦ by
@@ -163,8 +173,8 @@ def continuousMapProdEquiv : MinTensorProduct C(X, ℂ) C(Y, ℂ) ≃⋆ₐ[ℂ]
 
 variable {X Y}
 
-/-- On the algebraic tensor product, `TauCeti.MinTensorProduct.continuousMapProdEquiv` is
-`TauCeti.continuousMapTensorHom`. -/
+/-- On the algebraic tensor product, {name}`TauCeti.MinTensorProduct.continuousMapProdEquiv` is
+{name}`TauCeti.continuousMapTensorHom`. -/
 @[simp]
 theorem continuousMapProdEquiv_of (z : C(X, ℂ) ⊗[ℂ] C(Y, ℂ)) :
     continuousMapProdEquiv X Y (of (minCStarTensorNorm C(X, ℂ) C(Y, ℂ)) z) =

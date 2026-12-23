@@ -6,62 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjointable isometries and unitaries on Hilbert C⋆-modules
 
-This file develops adjointable isometries (`V* ∘ V = id_E`) and unitary equivalences between
-Hilbert C⋆-modules. As for the algebraic API of `TauCeti.AdjointableMap`, the coefficient ring `A`
-only needs to be a non-unital star ring with a compatible complex module structure, partial order,
-and norm; in particular every (possibly non-unital) C⋆-algebra is allowed.
+This file develops adjointable isometries ($`V^* \circ V = \mathrm{id}_E`) and unitary equivalences
+between Hilbert C⋆-modules. As for the algebraic API of {name}`TauCeti.AdjointableMap`, the
+coefficient ring $`A` only needs to be a non-unital star ring with a compatible complex module
+structure, partial order, and norm; in particular every (possibly non-unital) C⋆-algebra is allowed.
 
-An adjointable operator `V : TauCeti.AdjointableMap A E F` satisfies `V* ∘ V = id_E` if and only if
-it preserves all `A`-valued inner products (`adjoint_comp_self_eq_id_iff_inner_map_map`),
-equivalently all diagonal inner products (`adjoint_comp_self_eq_id_iff_inner_map_map_self`); its
-range is norm-closed because `V ∘ V*` is an adjointable star projection with range `Set.range V`.
+An adjointable operator $`V \colon \operatorname{AdjointableMap}(A, E, F)` satisfies
+$`V^* \circ V = \mathrm{id}_E` if and only if it preserves all $`A`-valued inner products
+({forward}`TauCeti.AdjointableMap.adjoint_comp_self_eq_id_iff_inner_map_map`), equivalently all
+diagonal inner products
+({forward}`TauCeti.AdjointableMap.adjoint_comp_self_eq_id_iff_inner_map_map_self`); its range is
+norm-closed because $`V \circ V^*` is an adjointable star projection with range
+$`\operatorname{range}(V)`.
 
-For invertible equivalences, `TauCeti.CStarModuleUnitary.ofSurjective` shows that any plain
-surjective function `f : E → F` preserving the `A`-valued inner product is automatically
-complex-linear, `A`-linear, norm-preserving, and adjointable with inverse equal to its adjoint,
-with no continuity or completeness hypotheses. Together with
-`TauCeti.AdjointableMap.adjoint_comp_self_and_self_comp_adjoint_iff`, this gives Lance's unitary
-characterization (Theorem 3.5): a plain function is an invertible adjointable operator whose inverse
-is its adjoint if and only if it is surjective and preserves the `A`-valued inner product
-(`TauCeti.AdjointableMap.exists_adjoint_comp_eq_id_iff`).
+For invertible equivalences, {forward}`TauCeti.CStarModuleUnitary.ofSurjective` shows that any
+plain surjective function $`f \colon E \to F` preserving the $`A`-valued inner product is
+automatically complex-linear, $`A`-linear, norm-preserving, and adjointable with inverse equal to
+its adjoint, with no continuity or completeness hypotheses. Together with
+{forward}`TauCeti.AdjointableMap.adjoint_comp_self_and_self_comp_adjoint_iff`, this gives Lance's
+unitary characterization (Theorem 3.5): a plain function is an invertible adjointable operator
+whose inverse is its adjoint if and only if it is surjective and preserves the $`A`-valued inner
+product ({forward}`TauCeti.AdjointableMap.exists_adjoint_comp_eq_id_iff`).
 
 ## Main definitions
 
-* `TauCeti.CStarModuleUnitary A E F`: bundled Hilbert C⋆-module unitaries between `E` and `F`, i.e.
-  complex-linear isometric equivalences `E ≃ₗᵢ[ℂ] F` preserving the `A`-valued inner product.
-* `TauCeti.CStarModuleUnitary.toAdjointableMap`: views a module unitary `U` as an adjointable
-  operator with `U.toAdjointableMap.adjoint = U.symm.toAdjointableMap`.
-* `TauCeti.CStarModuleUnitary.conjStarAlgEquiv`: conjugation `T ↦ U ∘ T ∘ U*` as a unital
-  `⋆`-algebra isomorphism `AdjointableMap A E E ≃⋆ₐ[ℂ] AdjointableMap A F F`.
-* `TauCeti.CStarModuleUnitary.ofSurjective`: upgrades any plain surjective inner-product-preserving
-  function `E → F` to a `CStarModuleUnitary A E F`.
-* `TauCeti.CStarModuleUnitary.ofAdjointableMap`: the module unitary of an adjointable operator
-  `T` with `T* ∘ T = id_E` and `T ∘ T* = id_F`. Together with `toAdjointableMap` this identifies
-  module unitaries with the unitary arrows of the C*-category of Hilbert C⋆-modules
-  (`TauCeti.HilbertModuleCat.unitaryEquivCStarModuleUnitary`).
-* `TauCeti.CStarModuleUnitary.mulEquivUnitary`: group isomorphism between endomorphism module
-  unitaries `CStarModuleUnitary A E E` and `unitary (AdjointableMap A E E)`.
+* {forward}`TauCeti.CStarModuleUnitary`: bundled Hilbert C⋆-module unitaries between $`E` and $`F`
+  over $`A`, i.e. complex-linear isometric equivalences $`E \simeq_{\ell i}[\mathbb{C}] F`
+  preserving the $`A`-valued inner product.
+* {forward}`TauCeti.CStarModuleUnitary.toAdjointableMap`: views a module unitary $`U` as an
+  adjointable operator with
+  $`\operatorname{toAdjointableMap}(U)^* = \operatorname{toAdjointableMap}(U^{-1})`.
+* {forward}`TauCeti.CStarModuleUnitary.conjStarAlgEquiv`: conjugation
+  $`T \mapsto U \circ T \circ U^*` as a unital $`\star`-algebra isomorphism
+  $`\operatorname{AdjointableMap}(A, E, E) \simeq_{\star a}[\mathbb{C}] \operatorname{AdjointableMap}(A, F, F)`.
+* {forward}`TauCeti.CStarModuleUnitary.ofSurjective`: upgrades any plain surjective
+  inner-product-preserving function $`E \to F` to a module unitary
+  {forward}`TauCeti.CStarModuleUnitary`.
+* {forward}`TauCeti.CStarModuleUnitary.ofAdjointableMap`: the module unitary of an adjointable
+  operator $`T` with $`T^* \circ T = \mathrm{id}_E` and $`T \circ T^* = \mathrm{id}_F`. Together
+  with {forward}`TauCeti.CStarModuleUnitary.toAdjointableMap` this identifies module unitaries with
+  the unitary arrows of the C\*-category of Hilbert C⋆-modules
+  ({name (scope := "TauCeti.Analysis.CStarAlgebra.Module.Category.Basic")}`TauCeti.HilbertModuleCat.unitaryEquivCStarModuleUnitary`).
+* {forward}`TauCeti.CStarModuleUnitary.mulEquivUnitary`: group isomorphism between endomorphism
+  module unitaries $`\operatorname{CStarModuleUnitary}(A, E, E)` and
+  $`\operatorname{unitary}(\operatorname{AdjointableMap}(A, E, E))`.
 
 ## Main results
 
-* `TauCeti.AdjointableMap.adjoint_comp_self_eq_id_iff_inner_map_map` and
-  `TauCeti.AdjointableMap.isClosed_range_of_adjoint_comp_self_eq_id`: inner-product
+* {forward}`TauCeti.AdjointableMap.adjoint_comp_self_eq_id_iff_inner_map_map` and
+  {forward}`TauCeti.AdjointableMap.isClosed_range_of_adjoint_comp_self_eq_id`: inner-product
   characterizations and closed-range property of adjointable isometries.
-* `TauCeti.AdjointableMap.adjoint_comp_self_and_self_comp_adjoint_iff` and
-  `TauCeti.AdjointableMap.exists_adjoint_comp_eq_id_iff`: Lance's unitary characterization
+* {forward}`TauCeti.AdjointableMap.adjoint_comp_self_and_self_comp_adjoint_iff` and
+  {forward}`TauCeti.AdjointableMap.exists_adjoint_comp_eq_id_iff`: Lance's unitary characterization
   (Theorem 3.5) for adjointable operators and for plain functions.
-* `TauCeti.AdjointableMap.mem_unitary_iff`: `U ∈ unitary (AdjointableMap A E E)` iff `U` is
-  surjective and preserves the `A`-valued inner product.
+* {forward}`TauCeti.AdjointableMap.mem_unitary_iff`:
+  $`U \in \operatorname{unitary}(\operatorname{AdjointableMap}(A, E, E))` iff $`U` is surjective and
+  preserves the $`A`-valued inner product.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 3
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 3
   (Theorem 3.5).
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -82,16 +95,16 @@ variable {A E F : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModu
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
 
-/-- An adjointable map `V : AdjointableMap A E F` satisfies `V* ∘ V = id_E` if and only if it
-preserves all `A`-valued inner products. -/
+/-- An adjointable map {lean}`V : AdjointableMap A E F` satisfies $`V^* \circ V = id_E` if and only
+if it preserves all {lean}`A`-valued inner products. -/
 theorem adjoint_comp_self_eq_id_iff_inner_map_map (V : AdjointableMap A E F) :
     V.adjoint.comp V = .id A E ↔ ∀ x y : E, inner A (V x) (V y) = inner A x y := by
   refine ⟨fun h x y ↦ ?_, fun h ↦ ext fun y ↦ CStarModule.ext_inner_left (A := A) fun x ↦ ?_⟩
   · rw [← V.adjoint_inner_right, ← comp_apply, h, id_apply]
   · rw [comp_apply, V.adjoint_inner_right, id_apply, h]
 
-/-- An adjointable map `V : AdjointableMap A E F` satisfies `V* ∘ V = id_E` if and only if it
-preserves all diagonal inner products `⟪x, x⟫_A`. -/
+/-- An adjointable map {lean}`V : AdjointableMap A E F` satisfies $`V^* \circ V = id_E` if and only
+if it preserves all diagonal inner products $`\langle x, x \rangle_A`. -/
 theorem adjoint_comp_self_eq_id_iff_inner_map_map_self (V : AdjointableMap A E F) :
     V.adjoint.comp V = .id A E ↔ ∀ x : E, inner A (V x) (V x) = inner A x x := by
   rw [adjoint_comp_self_eq_id_iff_inner_map_map,
@@ -103,14 +116,14 @@ theorem norm_map_of_adjoint_comp_self_eq_id {V : AdjointableMap A E F}
   CStarModule.norm_eq_of_inner_self_eq
     ((adjoint_comp_self_eq_id_iff_inner_map_map V).mp hV x x)
 
-/-- Every adjointable isometry (`V* ∘ V = id_E`) is a metric isometry. -/
+/-- Every adjointable isometry ($`V^* \circ V = id_E`) is a metric isometry. -/
 theorem isometry_of_adjoint_comp_self_eq_id {V : AdjointableMap A E F}
     (hV : V.adjoint.comp V = .id A E) :
     Isometry V :=
   AddMonoidHomClass.isometry_of_norm V (norm_map_of_adjoint_comp_self_eq_id hV)
 
-/-- An adjointable isometry `V` (`V* ∘ V = id_E`) bundled as a complex-linear isometry
-`E →ₗᵢ[ℂ] F`. -/
+/-- An adjointable isometry {lean}`V` ($`V^* \circ V = id_E`) bundled as a complex-linear isometry
+{lean}`E →ₗᵢ[ℂ] F`. -/
 def toLinearIsometryOfAdjointCompSelfEqId {V : AdjointableMap A E F}
     (hV : V.adjoint.comp V = .id A E) : E →ₗᵢ[ℂ] F where
   toLinearMap := V.toContinuousLinearMap.toLinearMap
@@ -120,24 +133,25 @@ def toLinearIsometryOfAdjointCompSelfEqId {V : AdjointableMap A E F}
     (hV : V.adjoint.comp V = .id A E) (x : E) :
     toLinearIsometryOfAdjointCompSelfEqId hV x = V x := (rfl)
 
-/-- If `V* ∘ V = id_E`, then `V ∘ V*` is an adjointable star projection on `F` (whose range is
-`Set.range V`; see `range_self_comp_adjoint_of_adjoint_comp_self_eq_id`). -/
+/-- If $`V^* \circ V = id_E`, then $`V \circ V^*` is an adjointable star projection on {lean}`F`
+(whose range is {lean}`Set.range V`; see
+{forward}`range_self_comp_adjoint_of_adjoint_comp_self_eq_id`). -/
 theorem isStarProjection_self_comp_adjoint_of_adjoint_comp_self_eq_id {V : AdjointableMap A E F}
     (hV : V.adjoint.comp V = .id A E) :
     IsStarProjection (V.comp V.adjoint) :=
   ⟨by rw [IsIdempotentElem, mul_def, comp_assoc, ← comp_assoc V.adjoint V, hV, id_comp],
     by rw [IsSelfAdjoint, star_eq_adjoint, adjoint_comp, adjoint_adjoint]⟩
 
-/-- For an adjointable isometry `V`, the range of the range projection `V ∘ V*` equals
-`Set.range V`. -/
+/-- For an adjointable isometry {lean}`V`, the range of the range projection $`V \circ V^*` equals
+{lean}`Set.range V`. -/
 theorem range_self_comp_adjoint_of_adjoint_comp_self_eq_id {V : AdjointableMap A E F}
     (hV : V.adjoint.comp V = .id A E) :
     Set.range (V.comp V.adjoint) = Set.range V :=
   Set.Subset.antisymm (by rintro _ ⟨y, rfl⟩; exact ⟨V.adjoint y, by simp⟩)
     (by rintro _ ⟨x, rfl⟩; exact ⟨V x, by rw [comp_apply, ← comp_apply V.adjoint, hV, id_apply]⟩)
 
-/-- Every adjointable isometry `V : AdjointableMap A E F` has norm-closed range in `F` (even
-without completeness of `E` or `F`). -/
+/-- Every adjointable isometry {lean}`V : AdjointableMap A E F` has norm-closed range in {lean}`F`
+(even without completeness of {lean}`E` or {lean}`F`). -/
 theorem isClosed_range_of_adjoint_comp_self_eq_id {V : AdjointableMap A E F}
     (hV : V.adjoint.comp V = .id A E) :
     IsClosed (Set.range V) := by
@@ -145,8 +159,8 @@ theorem isClosed_range_of_adjoint_comp_self_eq_id {V : AdjointableMap A E F}
   exact isClosed_range_of_isIdempotentElem
     (isStarProjection_self_comp_adjoint_of_adjoint_comp_self_eq_id hV).isIdempotentElem
 
-/-- For a rectangular adjointable isometry `V : AdjointableMap A E F` (`V* ∘ V = id_E`),
-`V ∘ V* = id_F` holds if and only if `V` is surjective. -/
+/-- For a rectangular adjointable isometry {lean}`V : AdjointableMap A E F` ($`V^* \circ V = id_E`),
+$`V \circ V^* = id_F` holds if and only if {lean}`V` is surjective. -/
 theorem self_comp_adjoint_eq_id_iff_surjective_of_adjoint_comp_self_eq_id
     {V : AdjointableMap A E F} (hV : V.adjoint.comp V = .id A E) :
     V.comp V.adjoint = .id A F ↔ Function.Surjective V := by
@@ -156,23 +170,24 @@ theorem self_comp_adjoint_eq_id_iff_surjective_of_adjoint_comp_self_eq_id
   calc (V.comp V.adjoint) (V x) = V ((V.adjoint.comp V) x) := by simp
     _ = AdjointableMap.id A F (V x) := by rw [hV, id_apply, id_apply]
 
-/-- Lance's unitary characterization (Theorem 3.5) for adjointable operators: `T` is invertible
-with inverse `T*` if and only if `T` is surjective and preserves the `A`-valued inner product. -/
+/-- Lance's unitary characterization (Theorem 3.5) for adjointable operators: {lean}`T` is
+invertible with inverse $`T^*` if and only if {lean}`T` is surjective and preserves the
+{lean}`A`-valued inner product. -/
 theorem adjoint_comp_self_and_self_comp_adjoint_iff {T : AdjointableMap A E F} :
     T.adjoint.comp T = .id A E ∧ T.comp T.adjoint = .id A F ↔
       Function.Surjective T ∧ ∀ x y : E, inner A (T x) (T y) = inner A x y := by
   rw [and_comm (a := Function.Surjective T), ← adjoint_comp_self_eq_id_iff_inner_map_map]
   exact and_congr_right self_comp_adjoint_eq_id_iff_surjective_of_adjoint_comp_self_eq_id
 
-/-- An operator `U : AdjointableMap A E E` belongs to `unitary (AdjointableMap A E E)` if and only
-if `U* ∘ U = id_E` and `U ∘ U* = id_E`. -/
+/-- An operator {lean}`U : AdjointableMap A E E` belongs to {lean}`unitary (AdjointableMap A E E)`
+if and only if $`U^* \circ U = id_E` and $`U \circ U^* = id_E`. -/
 theorem mem_unitary_iff_adjoint_comp {U : AdjointableMap A E E} :
     U ∈ unitary (AdjointableMap A E E) ↔
       U.adjoint.comp U = .id A E ∧ U.comp U.adjoint = .id A E := by
   rw [Unitary.mem_iff, star_eq_adjoint, mul_def, mul_def, one_def]
 
-/-- An operator `U : AdjointableMap A E E` belongs to `unitary (AdjointableMap A E E)` if and only
-if `U` is surjective and preserves the `A`-valued inner product. -/
+/-- An operator {lean}`U : AdjointableMap A E E` belongs to {lean}`unitary (AdjointableMap A E E)`
+if and only if {lean}`U` is surjective and preserves the {lean}`A`-valued inner product. -/
 theorem mem_unitary_iff {U : AdjointableMap A E E} :
     U ∈ unitary (AdjointableMap A E E) ↔
       Function.Surjective U ∧ ∀ x y : E, inner A (U x) (U y) = inner A x y := by
@@ -185,21 +200,21 @@ end AdjointableMap
 
 /-! ### Module unitaries -/
 
-/-- A unitary equivalence between Hilbert C⋆-modules `E` and `F` over `A`: a complex-linear
-isometric equivalence `E ≃ₗᵢ[ℂ] F` preserving the `A`-valued inner product
-`⟪U x, U y⟫_A = ⟪x, y⟫_A`.
+/-- A unitary equivalence between Hilbert C⋆-modules {lean}`E` and {lean}`F` over {lean}`A`: a
+complex-linear isometric equivalence {lean}`E ≃ₗᵢ[ℂ] F` preserving the {lean}`A`-valued inner
+product $`\langle U(x), U(y) \rangle_A = \langle x, y \rangle_A`.
 
-Compatibility with the coefficient `A`-action (`U (a • x) = a • U x`) and adjointability with
-inverse equal to the adjoint (`CStarModuleUnitary.toAdjointableMap`) follow automatically;
-moreover `CStarModuleUnitary.ofSurjective` upgrades any plain surjective inner-product-preserving
-function `E → F` to a `CStarModuleUnitary A E F` with no linearity, continuity, or completeness
-assumptions. -/
+Compatibility with the coefficient {lean}`A`-action ($`U (a \cdot x) = a \cdot U x`) and
+adjointability with inverse equal to the adjoint ({forward}`CStarModuleUnitary.toAdjointableMap`)
+follow automatically; moreover {forward}`CStarModuleUnitary.ofSurjective` upgrades any plain
+surjective inner-product-preserving function $`E \to F` to a {lean}`CStarModuleUnitary A E F` with
+no linearity, continuity, or completeness assumptions. -/
 structure CStarModuleUnitary (A E F : Type*) [NonUnitalRing A] [StarRing A] [Module ℂ A]
     [StarModule ℂ A] [PartialOrder A] [Norm A]
     [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
     extends E ≃ₗᵢ[ℂ] F where
-  /-- A module unitary preserves the `A`-valued inner product. -/
+  /-- A module unitary preserves the {lean}`A`-valued inner product. -/
   inner_map_map' (x y : E) :
     inner A (toLinearIsometryEquiv x) (toLinearIsometryEquiv y) = inner A x y
 
@@ -329,14 +344,14 @@ theorem eq_symm_apply (U : CStarModuleUnitary A E F) {x : E} {y : F} :
   simpa only [coe_symm_toLinearIsometryEquiv, toLinearIsometryEquiv_apply] using
     U.toLinearIsometryEquiv.eq_symm_apply (x := y) (y := x)
 
-/-- Moving a module unitary across the `A`-valued inner product from left to right:
-`⟪x, U.symm y⟫_A = ⟪U x, y⟫_A`. -/
+/-- Moving a module unitary across the {lean}`A`-valued inner product from left to right:
+$`\langle x, U^{-1}(y) \rangle_A = \langle U(x), y \rangle_A`. -/
 theorem inner_symm_right (U : CStarModuleUnitary A E F) (x : E) (y : F) :
     inner A x (U.symm y) = inner A (U x) y := by
   simpa using (U.inner_map_map x (U.symm y)).symm
 
-/-- Moving a module unitary across the `A`-valued inner product from right to left:
-`⟪U.symm y, x⟫_A = ⟪y, U x⟫_A`. -/
+/-- Moving a module unitary across the {lean}`A`-valued inner product from right to left:
+$`\langle U^{-1}(y), x \rangle_A = \langle y, U(x) \rangle_A`. -/
 theorem inner_symm_left (U : CStarModuleUnitary A E F) (x : E) (y : F) :
     inner A (U.symm y) x = inner A y (U x) := by
   simpa using (U.inner_map_map (U.symm y) x).symm
@@ -344,7 +359,7 @@ theorem inner_symm_left (U : CStarModuleUnitary A E F) (x : E) (y : F) :
 @[simp]
 theorem symm_refl : (CStarModuleUnitary.refl A E).symm = .refl A E := (rfl)
 
-/-- Composition of Hilbert C⋆-module unitaries (`(U.trans V) x = V (U x)`). -/
+/-- Composition of Hilbert C⋆-module unitaries ({lean}`∀ x, (U.trans V) x = V (U x)`). -/
 def trans (U : CStarModuleUnitary A E F) (V : CStarModuleUnitary A F G) :
     CStarModuleUnitary A E G where
   toLinearIsometryEquiv := U.toLinearIsometryEquiv.trans V.toLinearIsometryEquiv
@@ -389,8 +404,8 @@ theorem trans_assoc {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H] [SMul
     (W : CStarModuleUnitary A G H) :
     (U.trans V).trans W = U.trans (V.trans W) := (rfl)
 
-/-- View a Hilbert C⋆-module unitary `U : CStarModuleUnitary A E F` as an adjointable operator
-whose adjoint is `U.symm`. -/
+/-- View a Hilbert C⋆-module unitary {lean}`U : CStarModuleUnitary A E F` as an adjointable operator
+whose adjoint is {lean}`U.symm`. -/
 def toAdjointableMap (U : CStarModuleUnitary A E F) : AdjointableMap A E F where
   toContinuousLinearMap := U.toLinearIsometryEquiv.toLinearIsometry.toContinuousLinearMap
   adjoint' := U.symm.toLinearIsometryEquiv.toLinearIsometry.toContinuousLinearMap
@@ -454,15 +469,15 @@ theorem toAdjointableMap_comp_adjoint (U : CStarModuleUnitary A E F) :
     U.toAdjointableMap.comp U.toAdjointableMap.adjoint = .id A F := by
   simp
 
-/-- Every Hilbert C⋆-module unitary automatically commutes with the coefficient `A`-action. -/
+/-- Every Hilbert C⋆-module unitary automatically commutes with the coefficient {lean}`A`-action. -/
 @[simp]
 theorem map_smul_coeff (U : CStarModuleUnitary A E F) (a : A) (x : E) :
     U (a • x) = a • U x :=
   U.toAdjointableMap.map_smul_coeff a x
 
-/-- Conjugation by a Hilbert C⋆-module unitary `U : CStarModuleUnitary A E F` as a unital
-`⋆`-algebra isomorphism `AdjointableMap A E E ≃⋆ₐ[ℂ] AdjointableMap A F F` sending `T` to
-`U ∘ T ∘ U*`. -/
+/-- Conjugation by a Hilbert C⋆-module unitary {lean}`U : CStarModuleUnitary A E F` as a unital
+$`\star`-algebra isomorphism {lean}`AdjointableMap A E E ≃⋆ₐ[ℂ] AdjointableMap A F F` sending $`T`
+to $`U \circ T \circ U^*`. -/
 def conjStarAlgEquiv (U : CStarModuleUnitary A E F) :
     AdjointableMap A E E ≃⋆ₐ[ℂ] AdjointableMap A F F where
   toFun T := (U.toAdjointableMap.comp T).comp U.symm.toAdjointableMap
@@ -497,7 +512,8 @@ theorem conjStarAlgEquiv_trans (U : CStarModuleUnitary A E F) (V : CStarModuleUn
   StarAlgEquiv.ext fun _ ↦ AdjointableMap.ext fun _ ↦ by simp
 
 /-- Construct a Hilbert C⋆-module unitary from a plain surjective inner-product-preserving function
-`f : E → F`, with no complex-linearity, `A`-linearity, continuity, or completeness hypotheses. -/
+$`f : E \to F`, with no complex-linearity, {lean}`A`-linearity, continuity, or completeness
+hypotheses. -/
 noncomputable def ofSurjective (f : E → F) (hf_surj : Function.Surjective f)
     (hf_inner : ∀ x y : E, inner A (f x) (f y) = inner A x y) :
     CStarModuleUnitary A E F :=
@@ -541,8 +557,8 @@ theorem ofSurjective_apply_symm_apply (f : E → F) (hf_surj : Function.Surjecti
   rw [← ofSurjective_apply f hf_surj hf_inner]
   exact (ofSurjective f hf_surj hf_inner).apply_symm_apply y
 
-/-- Construct a Hilbert C⋆-module unitary from an invertible adjointable map `T` whose inverse is
-its adjoint (`T* ∘ T = id_E` and `T ∘ T* = id_F`). -/
+/-- Construct a Hilbert C⋆-module unitary from an invertible adjointable map {lean}`T` whose inverse
+is its adjoint ($`T^* \circ T = id_E` and $`T \circ T^* = id_F`). -/
 def ofAdjointableMap (T : AdjointableMap A E F)
     (h₁ : T.adjoint.comp T = .id A E) (h₂ : T.comp T.adjoint = .id A F) :
     CStarModuleUnitary A E F where
@@ -585,7 +601,7 @@ theorem ofAdjointableMap_toAdjointableMap (U : CStarModuleUnitary A E F) :
       U.toAdjointableMap_comp_adjoint = U :=
   ext fun _ ↦ rfl
 
-/-! #### Group structure on endomorphism unitaries and comparison with `unitary` -/
+/-! #### Group structure on endomorphism unitaries and comparison with {name}`unitary` -/
 section End
 
 instance instOne : One (CStarModuleUnitary A E E) := ⟨.refl A E⟩
@@ -660,8 +676,8 @@ theorem toAdjointableMap_mem_unitary (U : CStarModuleUnitary A E E) :
     U.toAdjointableMap ∈ unitary (AdjointableMap A E E) :=
   Unitary.mem_iff.mpr ⟨by simp, by simp⟩
 
-/-- Endomorphism module unitaries `CStarModuleUnitary A E E` are canonically isomorphic as a group
-to `unitary (AdjointableMap A E E)`. -/
+/-- Endomorphism module unitaries {lean}`CStarModuleUnitary A E E` are canonically isomorphic as a
+group to {lean}`unitary (AdjointableMap A E E)`. -/
 def mulEquivUnitary : CStarModuleUnitary A E E ≃* unitary (AdjointableMap A E E) :=
   { toFun U := ⟨U.toAdjointableMap, U.toAdjointableMap_mem_unitary⟩
     invFun U := ofAdjointableMap U (AdjointableMap.mem_unitary_iff_adjoint_comp.1 U.property).1
@@ -694,10 +710,10 @@ variable {A E F : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModu
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
 
-/-- Lance's unitary characterization (Theorem 3.5) starting from a plain function `f : E → F`:
-`f` is the underlying map of an invertible adjointable operator whose inverse is its adjoint if
-and only if `f` is surjective and preserves the `A`-valued inner product. No linearity, continuity,
-or completeness hypotheses are needed. -/
+/-- Lance's unitary characterization (Theorem 3.5) starting from a plain function $`f : E \to F`:
+{lean}`f` is the underlying map of an invertible adjointable operator whose inverse is its adjoint
+if and only if {lean}`f` is surjective and preserves the {lean}`A`-valued inner product. No
+linearity, continuity, or completeness hypotheses are needed. -/
 theorem exists_adjoint_comp_eq_id_iff {f : E → F} :
     (∃ T : AdjointableMap A E F,
       ⇑T = f ∧ T.adjoint.comp T = .id A E ∧ T.comp T.adjoint = .id A F) ↔

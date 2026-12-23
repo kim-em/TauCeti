@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Representation.Multiplier
 import TauCeti.Analysis.Normed.Algebra.Multiplier.Ideal
 
+set_option doc.verso true
+
 /-!
 # Extensions of Hilbert-space representations from closed ideals
 
@@ -15,7 +17,7 @@ Composing `π.nonUnitalMultiplierExtension : 𝓜(ℂ, I) →⋆ₙₐ[ℂ] (H �
 multiplier homomorphism `I.multiplierHom hmul : A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` extends any (possibly
 degenerate) Hilbert-space representation `π : I →⋆ₙₐ[ℂ] (H →L[ℂ] H)` of a closed two-sided star
 ideal `I` of a C⋆-algebra `A` to a representation `π.idealExtension hmul : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`
-on the *same* Hilbert space `H`, with the same essential subspace. Keeping the ambient Hilbert
+on the _same_ Hilbert space `H`, with the same essential subspace. Keeping the ambient Hilbert
 space unchanged allows covariant representations of C⋆-dynamical systems on closed invariant ideals
 to extend with the same unitary group representation.
 
@@ -35,10 +37,10 @@ to extend with the same unitary group representation.
 
 ## References
 
-* Jacques Dixmier, *C*-Algebras*, Proposition 2.10.4.
-* Iain Raeburn and Dana Williams, *Morita Equivalence and Continuous-Trace C*-Algebras*,
+* Jacques Dixmier, _C\*-Algebras_, Proposition 2.10.4.
+* Iain Raeburn and Dana Williams, _Morita Equivalence and Continuous-Trace C\*-Algebras_,
   Propositions 2.50 and 2.54.
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 3.19.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 3.19.
 -/
 
 public section
@@ -57,55 +59,57 @@ variable {A H : Type*} [NonUnitalCStarAlgebra A]
   (π : I →⋆ₙₐ[ℂ] (H →L[ℂ] H))
 
 /-- Canonical extension of a (possibly degenerate) Hilbert-space representation
-`π : I →⋆ₙₐ[ℂ] (H →L[ℂ] H)` of a closed two-sided star ideal `I` of `A` to a representation of `A`
-on the same Hilbert space `H`. -/
+{lean}`π : I →⋆ₙₐ[ℂ] (H →L[ℂ] H)` of a closed two-sided star ideal {lean}`I` of {lean}`A` to a
+representation of {lean}`A` on the same Hilbert space {lean}`H`. -/
 def idealExtension (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) : A →⋆ₙₐ[ℂ] (H →L[ℂ] H) :=
   π.nonUnitalMultiplierExtension.comp (I.multiplierHom hmul)
 
 variable {π}
 
-/-- `π.idealExtension hmul` extends `π` on elements of `I`. -/
+/-- {lean}`π.idealExtension hmul` extends {lean}`π` on elements of {lean}`I`. -/
 @[simp]
 theorem idealExtension_coe (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) (x : I) :
     π.idealExtension hmul (x : A) = π x := by
   simp [idealExtension]
 
-/-- Composing `π.idealExtension hmul` with the subtype inclusion of `I` recovers `π`. -/
+/-- Composing {lean}`π.idealExtension hmul` with the subtype inclusion of {lean}`I` recovers
+{lean}`π`. -/
 @[simp]
 theorem idealExtension_comp_subtype (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     (π.idealExtension hmul).comp (NonUnitalStarSubalgebraClass.subtype I) = π :=
   NonUnitalStarAlgHom.ext (π.idealExtension_coe hmul)
 
-/-- Left-multiplication formula `(π.idealExtension hmul a) * π x = π ⟨a * x, _⟩`. -/
+/-- Left-multiplication formula {lean}`(π.idealExtension hmul a) * π x = π ⟨a * x, _⟩`. -/
 @[simp]
 theorem idealExtension_mul_eq (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) (a : A) (x : I) :
     π.idealExtension hmul a * π x = π ⟨a * x, hmul a x x.property⟩ := by
   simp [idealExtension]
 
-/-- Right-multiplication formula `π x * (π.idealExtension hmul a) = π ⟨x * a, _⟩`. -/
+/-- Right-multiplication formula {lean}`π x * (π.idealExtension hmul a) = π ⟨x * a, _⟩`. -/
 @[simp]
 theorem mul_idealExtension_eq (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) (a : A) (x : I) :
     π x * π.idealExtension hmul a =
       π ⟨x * a, StarMemClass.mul_mem_right_of_mul_mem_left hmul a x.property⟩ := by
   simp [idealExtension]
 
-/-- Action of `π.idealExtension hmul a` on vectors of the form `π x ξ`. -/
+/-- Action of {lean}`π.idealExtension hmul a` on vectors of the form {lean}`π x ξ`. -/
 @[simp]
 theorem idealExtension_apply_apply (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) (a : A) (x : I) (ξ : H) :
     π.idealExtension hmul a (π x ξ) = π ⟨a * x, hmul a x x.property⟩ ξ := by
   simp [idealExtension]
 
-/-- `π.idealExtension hmul a` vanishes on `π.essentialSubspaceᗮ`. -/
+/-- {lean}`π.idealExtension hmul a` vanishes on {lean}`π.essentialSubspaceᗮ`. -/
 theorem idealExtension_apply_eq_zero (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) (a : A) {ξ : H}
     (hξ : ξ ∈ π.essentialSubspaceᗮ) : π.idealExtension hmul a ξ = 0 :=
   π.nonUnitalMultiplierExtension_apply_eq_zero _ hξ
 
-/-- Every operator `π.idealExtension hmul a` maps `H` into `π.essentialSubspace`. -/
+/-- Every operator {lean}`π.idealExtension hmul a` maps {lean}`H` into {lean}`π.essentialSubspace`.
+-/
 theorem idealExtension_apply_mem_essentialSubspace (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     (a : A) (ξ : H) : π.idealExtension hmul a ξ ∈ π.essentialSubspace :=
   π.nonUnitalMultiplierExtension_apply_mem_essentialSubspace _ ξ
 
-/-- Uniqueness characterization of `π.idealExtension hmul a` on `H`. -/
+/-- Uniqueness characterization of {lean}`π.idealExtension hmul a` on {lean}`H`. -/
 theorem eq_idealExtension_iff (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) {a : A} {T : H →L[ℂ] H} :
     T = π.idealExtension hmul a ↔
       (∀ x : I, T * π x = π ⟨a * x, hmul a x x.property⟩) ∧ (∀ ξ ∈ π.essentialSubspaceᗮ, T ξ = 0)
@@ -125,16 +129,16 @@ theorem essentialSubspace_idealExtension (hmul : ∀ a : A, ∀ x ∈ I, a * x �
         rw [← π.idealExtension_coe hmul x]
         exact (π.idealExtension hmul).apply_mem_essentialSubspace (x : A) ξ
 
-/-- The extended representation on `A` is nondegenerate if and only if `π` is nondegenerate on
-`I`. -/
+/-- The extended representation on {lean}`A` is nondegenerate if and only if {lean}`π` is
+nondegenerate on {lean}`I`. -/
 @[simp]
 theorem isNondegenerate_idealExtension_iff (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     (π.idealExtension hmul).IsNondegenerate ↔ π.IsNondegenerate := by
   rw [isNondegenerate_iff_essentialSubspace_eq_top, isNondegenerate_iff_essentialSubspace_eq_top,
     π.essentialSubspace_idealExtension hmul]
 
-/-- When `π` is nondegenerate on `I`, `π.idealExtension hmul` is the unique multiplicative map
-`A → (H →L[ℂ] H)` extending `π`. -/
+/-- When {lean}`π` is nondegenerate on {lean}`I`, {lean}`π.idealExtension hmul` is the unique
+multiplicative map {lean}`A → (H →L[ℂ] H)` extending {lean}`π`. -/
 theorem eq_idealExtension_of_apply_coe (hπ : π.IsNondegenerate)
     (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) {F : Type*} [FunLike F A (H →L[ℂ] H)]
     [MulHomClass F A (H →L[ℂ] H)] (ψ : F) (hψ : ∀ x : I, ψ x = π x) :
@@ -145,9 +149,12 @@ theorem eq_idealExtension_of_apply_coe (hπ : π.IsNondegenerate)
   · rw [π.orthogonal_essentialSubspace_eq_bot_of_isNondegenerate hπ, Submodule.mem_bot] at hξ
     simp [hξ]
 
-/-- For a Hilbert-space representation `π` of `A` restricted to a closed two-sided star ideal `I`,
-the orthogonal projection `πS.nonUnitalMultiplierExtension 1` onto the essential subspace of
-`πS := π.comp (NonUnitalStarSubalgebraClass.subtype I)` commutes with every `π a`. -/
+/-- For a Hilbert-space representation {lean}`π` of {lean}`A` restricted to a closed two-sided star
+ideal {lean}`I`, the orthogonal projection $`\pi_S`'s
+{name (full := NonUnitalStarAlgHom.nonUnitalMultiplierExtension)}`nonUnitalMultiplierExtension` at
+$`1` onto the essential subspace of $`\pi_S :=`
+{lean}`π.comp (NonUnitalStarSubalgebraClass.subtype I)` commutes with every {lean}`π a`.
+-/
 theorem commute_nonUnitalMultiplierExtension_one
     (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (a : A) :
     Commute

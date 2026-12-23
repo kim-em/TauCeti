@@ -11,56 +11,87 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Self
 public import TauCeti.Analysis.CStarAlgebra.Module.Unitary
 public import TauCeti.LinearAlgebra.Eigenspace.Separation
 public import TauCeti.RingTheory.Idempotents.SquareRootOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ℤ/2`-graded Hilbert C⋆-modules
+# $`\mathbb{Z}/2`-graded Hilbert C⋆-modules
 
-Let `γ` be a `ℤ/2`-grading of the coefficient algebra `A` (`TauCeti.StarGrading`). A grading of a
-Hilbert C⋆-module `E` over `(A, γ)` is a complex-linear involution `S` of `E` which is
-`γ`-semilinear for the coefficient action, `S (a • x) = γ a • S x`, and `γ`-compatible with the
-inner product, `⟪S x, S y⟫_A = γ ⟪x, y⟫_A`. Equivalently, `E` splits as the direct sum of the
-even vectors `{x | S x = x}` and the odd vectors `{x | S x = -x}`, with the parity rules for the
-action and the inner product. Following the conventions of
-`TauCeti.Analysis.CStarAlgebra.Module.Adjointable`, the action is written on the left; for a right
-Hilbert `B`-module take `A = Bᵐᵒᵖ` with the grading `StarGrading.op` of `Bᵐᵒᵖ`.
+Let $`\gamma` be a $`\mathbb{Z}/2`-grading of the coefficient algebra $`A`
+({name}`TauCeti.StarGrading`). A grading of a Hilbert C⋆-module $`E` over $`(A, \gamma)` is a
+complex-linear involution $`S` of $`E` which is $`\gamma`-semilinear for the coefficient action,
+$`S (a \cdot x) = \gamma a \cdot S x`, and $`\gamma`-compatible with the inner product,
+$`\langle S x, S y\rangle_A = \gamma \langle x, y\rangle_A`. Equivalently, $`E` splits as the direct
+sum of the even vectors $`\{x \mid S x = x\}` and the odd vectors $`\{x \mid S x = -x\}`, with the
+parity rules for the action and the inner product. Following the conventions of
+{module}`TauCeti.Analysis.CStarAlgebra.Module.Adjointable`, the action is written on the left; for a
+right Hilbert $`B`-module take $`A = B^{mop}` with the grading
+{name (full := TauCeti.StarGrading.op)}`StarGrading.op` of $`B^{mop}`.
 
-A grading `S` of `E` grades the adjointable operators by conjugation, `T ↦ S T S`; the even
-operators commute with `S` and the odd ones anticommute with it. This is the grading of `L(E)` in
+A grading $`S` of $`E` grades the adjointable operators by conjugation, $`T \mapsto S T S`; the even
+operators commute with $`S` and the odd ones anticommute with it. This is the grading of $`L(E)` in
 which the representation of a Kasparov cycle is graded and its operator is odd.
 
 ## Main declarations
 
-* `TauCeti.CStarModuleGrading γ E`: gradings of `E` over `(A, γ)`, coerced to functions; with
-  `apply_apply`, `map_smul_coeff`, `inner_map_map`, and, over a C⋆-algebra, `norm_map` and the
-  linear isometric involution `toLinearIsometryEquiv`.
-* `TauCeti.CStarModuleGrading.even`, `odd`, `evenPart`, `oddPart`: even and odd vectors, the
-  projections `x ↦ (x ± S x) / 2`, and the decomposition `isCompl_even_odd` (specialised from
-  the idempotents `TauCeti.halfOneAdd` of `±S` and `TauCeti.isCompl_eigenspace_one_neg_one`), with
-  the parity
-  rules `smul_mem_even_of_mem_even`,
-  `smul_mem_odd_of_mem_even_of_mem_odd`, `smul_mem_odd_of_mem_odd_of_mem_even`,
-  `smul_mem_even_of_mem_odd`, `inner_mem_even_of_mem_even`, `inner_mem_odd_of_mem_even_of_mem_odd`,
-  `inner_mem_odd_of_mem_odd_of_mem_even`, `inner_mem_even_of_mem_odd`.
-* `TauCeti.CStarModuleGrading.trivial` (every vector even, for the trivial grading of `A`),
-  the `Neg` and `InvolutiveNeg` instances (the opposite grading `-S`, which swaps even and odd
-  vectors), and `TauCeti.CStarModuleGrading.self` (the right module `A` over itself graded by `γ`).
-* `TauCeti.CStarModuleGrading.operatorGrading`: the grading `T ↦ S T S` of the adjointable
-  operators, with `mem_even_operatorGrading_iff` (commuting with `S`),
-  `mem_odd_operatorGrading_iff` (anticommuting with `S`), the action of homogeneous operators on
-  homogeneous vectors, `operatorGrading_neg` (`E` and its opposite grade `L(E)` alike),
-  `operatorGrading_rankOne` (`S θ_{x,y} S = θ_{S x, S y}`) with the parity of rank-one operators
-  of homogeneous vectors, and `operatorGrading_mem_compactOperator` and
-  `operatorGrading_mem_compactOperator_iff` (the grading preserves the module-compact operators).
-* `TauCeti.CStarModuleGrading.map`: the grading `U S U⁻¹` transported along a module unitary
-  `U : E → F`, with `map_neg`, `map_trivial`, `even_map` and `odd_map`, and `operatorGrading_map`
-  (conjugation by `U` intertwines the gradings of the adjointable operators).
-* `TauCeti.CStarModuleGrading.ofSelfAdjointUnitary`: the grading `x ↦ u x` of a module over the
-  trivially graded `A` by a self-adjoint unitary adjointable operator `u`, whose grading of the
-  adjointable operators is the inner grading by `u` (`operatorGrading_ofSelfAdjointUnitary`).
+* {forward}`TauCeti.CStarModuleGrading`: gradings of $`E` over $`(A, \gamma)`, coerced to
+  functions; with
+  {forward (full := TauCeti.CStarModuleGrading.apply_apply)}`apply_apply`,
+  {forward (full := TauCeti.CStarModuleGrading.map_smul_coeff)}`map_smul_coeff`,
+  {forward (full := TauCeti.CStarModuleGrading.inner_map_map)}`inner_map_map`, and, over a
+  C⋆-algebra, {name}`norm_map` and the linear isometric involution
+  {forward (full := TauCeti.CStarModuleGrading.toLinearIsometryEquiv)}`toLinearIsometryEquiv`.
+* {forward}`TauCeti.CStarModuleGrading.even`,
+  {forward (full := TauCeti.CStarModuleGrading.odd)}`odd`,
+  {forward (full := TauCeti.CStarModuleGrading.evenPart)}`evenPart`,
+  {forward (full := TauCeti.CStarModuleGrading.oddPart)}`oddPart`: even and odd vectors, the
+  projections $`x \mapsto (x \pm S x) / 2`, and the decomposition
+  {forward (full := TauCeti.CStarModuleGrading.isCompl_even_odd)}`isCompl_even_odd` (specialised
+  from the idempotents {name}`TauCeti.halfOneAdd` of $`\pm S` and
+  {name}`TauCeti.isCompl_eigenspace_one_neg_one`), with the parity rules
+  {forward (full := TauCeti.CStarModuleGrading.smul_mem_even_of_mem_even)}`smul_mem_even_of_mem_even`,
+  {forward (full := TauCeti.CStarModuleGrading.smul_mem_odd_of_mem_even_of_mem_odd)}`smul_mem_odd_of_mem_even_of_mem_odd`,
+  {forward (full := TauCeti.CStarModuleGrading.smul_mem_odd_of_mem_odd_of_mem_even)}`smul_mem_odd_of_mem_odd_of_mem_even`,
+  {forward (full := TauCeti.CStarModuleGrading.smul_mem_even_of_mem_odd)}`smul_mem_even_of_mem_odd`,
+  {forward (full := TauCeti.CStarModuleGrading.inner_mem_even_of_mem_even)}`inner_mem_even_of_mem_even`,
+  {forward (full := TauCeti.CStarModuleGrading.inner_mem_odd_of_mem_even_of_mem_odd)}`inner_mem_odd_of_mem_even_of_mem_odd`,
+  {forward (full := TauCeti.CStarModuleGrading.inner_mem_odd_of_mem_odd_of_mem_even)}`inner_mem_odd_of_mem_odd_of_mem_even`,
+  {forward (full := TauCeti.CStarModuleGrading.inner_mem_even_of_mem_odd)}`inner_mem_even_of_mem_odd`.
+* {forward}`TauCeti.CStarModuleGrading.trivial` (every vector even, for the trivial grading of
+  $`A`), the {name}`Neg` and {name}`InvolutiveNeg` instances (the opposite grading $`-S`, which
+  swaps even and odd vectors), and {forward}`TauCeti.CStarModuleGrading.self` (the right module $`A`
+  over itself graded by $`\gamma`).
+* {forward}`TauCeti.CStarModuleGrading.operatorGrading`: the grading $`T \mapsto S T S` of the
+  adjointable operators, with
+  {forward (full := TauCeti.CStarModuleGrading.mem_even_operatorGrading_iff)}`mem_even_operatorGrading_iff`
+  (commuting with $`S`),
+  {forward (full := TauCeti.CStarModuleGrading.mem_odd_operatorGrading_iff)}`mem_odd_operatorGrading_iff`
+  (anticommuting with $`S`), the action of homogeneous operators on homogeneous vectors,
+  {forward (full := TauCeti.CStarModuleGrading.operatorGrading_neg)}`operatorGrading_neg` ($`E` and
+  its opposite grade $`L(E)` alike),
+  {forward (full := TauCeti.CStarModuleGrading.operatorGrading_rankOne)}`operatorGrading_rankOne`
+  ($`S \theta_{x,y} S = \theta_{S x, S y}`) with the parity of rank-one operators of homogeneous
+  vectors, and
+  {forward (full := TauCeti.CStarModuleGrading.operatorGrading_mem_compactOperator)}`operatorGrading_mem_compactOperator`
+  and
+  {forward (full := TauCeti.CStarModuleGrading.operatorGrading_mem_compactOperator_iff)}`operatorGrading_mem_compactOperator_iff`
+  (the grading preserves the module-compact operators).
+* {forward}`TauCeti.CStarModuleGrading.map`: the grading $`U S U^{-1}` transported along a module
+  unitary $`U : E \to F`, with {name}`map_neg`,
+  {forward (full := TauCeti.CStarModuleGrading.map_trivial)}`map_trivial`,
+  {forward (full := TauCeti.CStarModuleGrading.even_map)}`even_map` and
+  {forward (full := TauCeti.CStarModuleGrading.odd_map)}`odd_map`, and
+  {forward (full := TauCeti.CStarModuleGrading.operatorGrading_map)}`operatorGrading_map`
+  (conjugation by $`U` intertwines the gradings of the adjointable operators).
+* {forward}`TauCeti.CStarModuleGrading.ofSelfAdjointUnitary`: the grading $`x \mapsto u x` of a
+  module over the trivially graded $`A` by a self-adjoint unitary adjointable operator $`u`, whose
+  grading of the adjointable operators is the inner grading by $`u`
+  ({forward (full := TauCeti.CStarModuleGrading.operatorGrading_ofSelfAdjointUnitary)}`operatorGrading_ofSelfAdjointUnitary`).
 
 ## References
 
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Definition 14.1.1 (graded C⋆-algebras).
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Definition 14.1.1 (graded C⋆-algebras).
 -/
 
 public section
@@ -71,9 +102,10 @@ namespace TauCeti
 
 /-! ### Graded modules -/
 
-/-- A grading of a Hilbert C⋆-module `E` over a `ℤ/2`-graded coefficient algebra `(A, γ)`: a
-complex-linear involution `S` of `E` with `S (a • x) = γ a • S x` and
-`⟪S x, S y⟫_A = γ ⟪x, y⟫_A`. -/
+/-- A grading of a Hilbert C⋆-module {lean}`E` over a $`\mathbb{Z}/2`-graded coefficient algebra
+$`(A, \gamma)`: a complex-linear involution $`S` of {lean}`E` with
+$`S (a \cdot x) = \gamma a \cdot S x` and
+$`\langle S x, S y\rangle_A = \gamma \langle x, y\rangle_A`. -/
 structure CStarModuleGrading {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A]
     [PartialOrder A] [Norm A] (γ : StarGrading A) (E : Type*) [AddCommGroup E] [Module ℂ E]
     [SMul A E] [Norm E] [CStarModule A E] where
@@ -81,9 +113,9 @@ structure CStarModuleGrading {A : Type*} [NonUnitalRing A] [StarRing A] [Module 
   toLinearMap : E →ₗ[ℂ] E
   /-- The grading operator is an involution. -/
   apply_apply' : ∀ x, toLinearMap (toLinearMap x) = x
-  /-- The grading operator intertwines the coefficient action through `γ`. -/
+  /-- The grading operator intertwines the coefficient action through {lean}`γ`. -/
   map_smul_coeff' : ∀ (a : A) (x : E), toLinearMap (a • x) = γ a • toLinearMap x
-  /-- The grading operator intertwines the inner product through `γ`. -/
+  /-- The grading operator intertwines the inner product through {lean}`γ`. -/
   inner_map_map' : ∀ x y, inner A (toLinearMap x) (toLinearMap y) = γ (inner A x y)
 
 namespace CStarModuleGrading
@@ -121,11 +153,13 @@ variable (S : CStarModuleGrading γ E)
 @[simp] theorem inner_map_map (x y : E) : inner A (S x) (S y) = γ (inner A x y) :=
   S.inner_map_map' x y
 
-/-- Moving the grading operator across the inner product: `⟪S x, y⟫_A = γ ⟪x, S y⟫_A`. -/
+/-- Moving the grading operator across the inner product:
+$`\langle S x, y\rangle_A = \gamma \langle x, S y\rangle_A`. -/
 theorem inner_map_left (x y : E) : inner A (S x) y = γ (inner A x (S y)) := by
   rw [← S.inner_map_map, apply_apply]
 
-/-- Moving the grading operator across the inner product: `⟪x, S y⟫_A = γ ⟪S x, y⟫_A`. -/
+/-- Moving the grading operator across the inner product:
+$`\langle x, S y\rangle_A = \gamma \langle S x, y\rangle_A`. -/
 theorem inner_map_right (x y : E) : inner A x (S y) = γ (inner A (S x) y) := by
   rw [← S.inner_map_map, apply_apply]
 
@@ -135,10 +169,10 @@ theorem surjective : Function.Surjective S := fun x ↦ ⟨S x, S.apply_apply x�
 
 /-! #### Even and odd vectors -/
 
-/-- The even vectors `{x | S x = x}`, the `1`-eigenspace of `S`. -/
+/-- The even vectors {lean}`{x | S x = x}`, the $`1`-eigenspace of {lean}`S`. -/
 def even : Submodule ℂ E := Module.End.eigenspace S.toLinearMap 1
 
-/-- The odd vectors `{x | S x = -x}`, the `-1`-eigenspace of `S`. -/
+/-- The odd vectors {lean}`{x | S x = -x}`, the $`-1`-eigenspace of {lean}`S`. -/
 def odd : Submodule ℂ E := Module.End.eigenspace S.toLinearMap (-1)
 
 variable {S}
@@ -204,13 +238,13 @@ variable {S} in
 theorem eq_zero_of_mem_even_of_mem_odd {x : E} (he : x ∈ S.even) (ho : x ∈ S.odd) : x = 0 :=
   Submodule.disjoint_def.mp S.isCompl_even_odd.disjoint x he ho
 
-/-- The even part `(x + S x) / 2` of a vector: the idempotent `TauCeti.halfOneAdd` of
-`S`, which projects onto the `1`-eigenspace of `S`. -/
+/-- The even part $`(x + S x) / 2` of a vector: the idempotent {name}`TauCeti.halfOneAdd` of
+{lean}`S`, which projects onto the $`1`-eigenspace of {lean}`S`. -/
 noncomputable def evenPart : E →ₗ[ℂ] E :=
   halfOneAdd ℂ S.toLinearMap
 
-/-- The odd part `(x - S x) / 2` of a vector: the idempotent `TauCeti.halfOneAdd` of
-`-S`, which projects onto the `-1`-eigenspace of `S`. -/
+/-- The odd part $`(x - S x) / 2` of a vector: the idempotent {name}`TauCeti.halfOneAdd` of
+$`-S`, which projects onto the $`-1`-eigenspace of {lean}`S`. -/
 noncomputable def oddPart : E →ₗ[ℂ] E :=
   halfOneAdd ℂ (-S.toLinearMap)
 
@@ -220,11 +254,13 @@ theorem evenPart_apply (x : E) : S.evenPart x = (2 : ℂ)⁻¹ • (x + S x) := 
 theorem oddPart_apply (x : E) : S.oddPart x = (2 : ℂ)⁻¹ • (x - S x) := by
   simp [oddPart, halfOneAdd_def, invOf_eq_inv, sub_eq_add_neg]
 
-/-- The even part is the action of the idempotent `TauCeti.halfOneAdd` of `S` on `Module.End`. -/
+/-- The even part is the action of the idempotent {name}`TauCeti.halfOneAdd` of {lean}`S` on
+{name}`Module.End`. -/
 theorem evenPart_apply_eq_smul (x : E) : S.evenPart x = halfOneAdd ℂ S.toLinearMap • x := by
   rw [evenPart, Module.End.smul_def]
 
-/-- The odd part is the action of the idempotent `TauCeti.halfOneAdd` of `-S` on `Module.End`. -/
+/-- The odd part is the action of the idempotent {name}`TauCeti.halfOneAdd` of $`-S` on
+{name}`Module.End`. -/
 theorem oddPart_apply_eq_smul (x : E) : S.oddPart x = halfOneAdd ℂ (-S.toLinearMap) • x := by
   rw [oddPart, Module.End.smul_def]
 
@@ -283,7 +319,8 @@ variable (S)
 /-! #### Basic gradings -/
 
 variable (A E) in
-/-- The trivial grading `S = id` over the trivial grading of `A`: every vector is even. -/
+/-- The trivial grading $`S = \operatorname{id}` over the trivial grading of {lean}`A`: every vector
+is even. -/
 def trivial : CStarModuleGrading (StarGrading.trivial A) E where
   toLinearMap := LinearMap.id
   apply_apply' _ := rfl
@@ -294,7 +331,7 @@ def trivial : CStarModuleGrading (StarGrading.trivial A) E where
 
 theorem mem_even_trivial (x : E) : x ∈ (trivial A E).even := mem_even.mpr rfl
 
-/-- The opposite grading `-S`, which exchanges the even and the odd vectors. -/
+/-- The opposite grading $`-S`, which exchanges the even and the odd vectors. -/
 instance instNeg : Neg (CStarModuleGrading γ E) where
   neg S :=
     { toLinearMap := -S.toLinearMap
@@ -315,14 +352,14 @@ instance instInvolutiveNeg : InvolutiveNeg (CStarModuleGrading γ E) where
 
 end Algebraic
 
-/-! #### The right module `A` over itself -/
+/-! #### The right module $`A` over itself -/
 
 section Self
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- The right Hilbert module `A` over itself (`CStarModule.instMulOpposite`) graded by `γ` itself,
-over the grading `γ.op` of `Aᵐᵒᵖ`. -/
+/-- The right Hilbert module {lean}`A` over itself ({name}`CStarModule.instMulOpposite`) graded by
+{lean}`γ` itself, over the grading {lean}`γ.op` of $`A^{mop}`. -/
 def self (γ : StarGrading A) : CStarModuleGrading γ.op A where
   toLinearMap := (γ.toStarAlgEquiv : A →ₗ[ℂ] A)
   apply_apply' a := γ.apply_apply a
@@ -360,7 +397,7 @@ noncomputable def toLinearIsometryEquiv : E ≃ₗᵢ[ℂ] E where
 
 @[simp] theorem coe_toLinearIsometryEquiv : ⇑S.toLinearIsometryEquiv = S := (rfl)
 
-/-- The conjugate `S T S` of an adjointable operator, with adjoint `S T* S`. -/
+/-- The conjugate $`S T S` of an adjointable operator, with adjoint $`S T^* S`. -/
 private noncomputable def conj (T : AdjointableMap A E E) : AdjointableMap A E E where
   toContinuousLinearMap := (S.toLinearIsometryEquiv : E →L[ℂ] E).comp
     (T.toContinuousLinearMap.comp (S.toLinearIsometryEquiv : E →L[ℂ] E))
@@ -381,7 +418,8 @@ private theorem adjoint_conj_apply (T : AdjointableMap A E E) (x : E) :
 private theorem conj_conj (T : AdjointableMap A E E) : S.conj (S.conj T) = T :=
   AdjointableMap.ext fun x ↦ by simp [conj_apply]
 
-/-- The grading `T ↦ S T S` of the adjointable operators induced by a grading `S` of `E`. -/
+/-- The grading $`T \mapsto S T S` of the adjointable operators induced by a grading {lean}`S` of
+{lean}`E`. -/
 noncomputable def operatorGrading : StarGrading (AdjointableMap A E E) where
   toStarAlgEquiv :=
     { toFun := S.conj
@@ -450,36 +488,36 @@ variable (S)
 @[simp] theorem operatorGrading_neg : (-S).operatorGrading = S.operatorGrading :=
   StarGrading.ext fun T ↦ AdjointableMap.ext fun x ↦ by simp
 
-/-- The trivial grading of `E` induces the trivial grading of the adjointable operators. -/
+/-- The trivial grading of {lean}`E` induces the trivial grading of the adjointable operators. -/
 @[simp] theorem operatorGrading_trivial :
     (trivial A E).operatorGrading = StarGrading.trivial (AdjointableMap A E E) :=
   StarGrading.ext fun _ ↦ AdjointableMap.ext fun _ ↦ by simp
 
-/-- Conjugating a rank-one operator by the grading: `S θ_{x,y} S = θ_{S x, S y}`. -/
+/-- Conjugating a rank-one operator by the grading: $`S \theta_{x,y} S = \theta_{S x, S y}`. -/
 @[simp] theorem operatorGrading_rankOne (x y : E) :
     S.operatorGrading (AdjointableMap.rankOne A x y) = AdjointableMap.rankOne A (S x) (S y) :=
   AdjointableMap.ext fun z ↦ by
     rw [operatorGrading_apply, AdjointableMap.rankOne_apply, AdjointableMap.rankOne_apply,
       S.map_smul_coeff, ← S.inner_map_map, apply_apply]
 
-/-- The rank-one operator `θ_{x,y}` of two even vectors is even. -/
+/-- The rank-one operator $`\theta_{x,y}` of two even vectors is even. -/
 theorem rankOne_mem_even_of_mem_even {x y : E} (hx : x ∈ S.even) (hy : y ∈ S.even) :
     AdjointableMap.rankOne A x y ∈ S.operatorGrading.even := by
   rw [StarGrading.mem_even, operatorGrading_rankOne, mem_even.mp hx, mem_even.mp hy]
 
-/-- The rank-one operator `θ_{x,y}` of an even and an odd vector is odd. -/
+/-- The rank-one operator $`\theta_{x,y}` of an even and an odd vector is odd. -/
 theorem rankOne_mem_odd_of_mem_even_of_mem_odd {x y : E} (hx : x ∈ S.even) (hy : y ∈ S.odd) :
     AdjointableMap.rankOne A x y ∈ S.operatorGrading.odd := by
   rw [StarGrading.mem_odd, operatorGrading_rankOne, mem_even.mp hx, mem_odd.mp hy,
     AdjointableMap.rankOne_neg_right]
 
-/-- The rank-one operator `θ_{x,y}` of an odd and an even vector is odd. -/
+/-- The rank-one operator $`\theta_{x,y}` of an odd and an even vector is odd. -/
 theorem rankOne_mem_odd_of_mem_odd_of_mem_even {x y : E} (hx : x ∈ S.odd) (hy : y ∈ S.even) :
     AdjointableMap.rankOne A x y ∈ S.operatorGrading.odd := by
   rw [StarGrading.mem_odd, operatorGrading_rankOne, mem_odd.mp hx, mem_even.mp hy,
     AdjointableMap.rankOne_neg_left]
 
-/-- The rank-one operator `θ_{x,y}` of two odd vectors is even. -/
+/-- The rank-one operator $`\theta_{x,y}` of two odd vectors is even. -/
 theorem rankOne_mem_even_of_mem_odd {x y : E} (hx : x ∈ S.odd) (hy : y ∈ S.odd) :
     AdjointableMap.rankOne A x y ∈ S.operatorGrading.even := by
   rw [StarGrading.mem_even, operatorGrading_rankOne, mem_odd.mp hx, mem_odd.mp hy,
@@ -521,8 +559,8 @@ variable {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule �
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
   [NormedAddCommGroup G] [NormedSpace ℂ G] [SMul A G] [CStarModule A G]
 
-/-- The grading `x ↦ U (S (U⁻¹ x))` of `F` transported from a grading `S` of `E` along a module
-unitary `U : E → F`. -/
+/-- The grading $`x \mapsto U(S(U^{-1}(x)))` of {lean}`F` transported from a grading {lean}`S` of
+{lean}`E` along a module unitary $`U : E \to F`. -/
 noncomputable def map (U : CStarModuleUnitary A E F) (S : CStarModuleGrading γ E) :
     CStarModuleGrading γ F where
   toLinearMap := U.toLinearIsometryEquiv.toLinearEquiv.toLinearMap ∘ₗ S.toLinearMap ∘ₗ
@@ -554,13 +592,14 @@ theorem map_neg (U : CStarModuleUnitary A E F) (S : CStarModuleGrading γ E) :
 theorem map_trivial (U : CStarModuleUnitary A E F) : (trivial A E).map U = trivial A F :=
   ext fun _ ↦ by simp
 
-/-- The even vectors of the transported grading are the images under `U` of the even vectors. -/
+/-- The even vectors of the transported grading are the images under {lean}`U` of the even vectors.
+-/
 theorem even_map (U : CStarModuleUnitary A E F) (S : CStarModuleGrading γ E) :
     (S.map U).even = S.even.map U.toLinearIsometryEquiv.toLinearEquiv.toLinearMap := by
   ext x
   simp [Submodule.mem_map_equiv, ← U.eq_symm_apply]
 
-/-- The odd vectors of the transported grading are the images under `U` of the odd vectors. -/
+/-- The odd vectors of the transported grading are the images under {lean}`U` of the odd vectors. -/
 theorem odd_map (U : CStarModuleUnitary A E F) (S : CStarModuleGrading γ E) :
     (S.map U).odd = S.odd.map U.toLinearIsometryEquiv.toLinearEquiv.toLinearMap := by
   ext x
@@ -608,8 +647,8 @@ section SelfAdjointUnitary
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
 
-/-- The grading `x ↦ u x` of a Hilbert C⋆-module `E` over the trivially graded `A` given by a
-self-adjoint unitary adjointable operator `u`. -/
+/-- The grading $`x \mapsto u x` of a Hilbert C⋆-module {lean}`E` over the trivially graded
+{lean}`A` given by a self-adjoint unitary adjointable operator {lean}`u`. -/
 noncomputable def ofSelfAdjointUnitary (u : unitary (AdjointableMap A E E))
     (hu : IsSelfAdjoint (u : AdjointableMap A E E)) :
     CStarModuleGrading (StarGrading.trivial A) E where
@@ -626,8 +665,8 @@ theorem ofSelfAdjointUnitary_apply (u : unitary (AdjointableMap A E E))
     ofSelfAdjointUnitary u hu x = (u : AdjointableMap A E E) x :=
   (rfl)
 
-/-- The grading of the adjointable operators induced by the grading of a self-adjoint unitary `u`
-is the inner grading of `L(E)` by `u`. -/
+/-- The grading of the adjointable operators induced by the grading of a self-adjoint unitary
+{lean}`u` is the inner grading of $`L(E)` by {lean}`u`. -/
 @[simp]
 theorem operatorGrading_ofSelfAdjointUnitary [StarOrderedRing A]
     (u : unitary (AdjointableMap A E E)) (hu : IsSelfAdjoint (u : AdjointableMap A E E)) :

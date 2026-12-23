@@ -11,37 +11,47 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Algebra.Order.Module.PositiveLinearMap
 import TauCeti.Analysis.CStarAlgebra.State.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-convergent series of positive functionals and faithful states on C⋆-algebras
 
-On a possibly nonunital complex C⋆-algebra, positivity turns unconditional operator-norm
-convergence of a family `f : ι → (A →P[ℂ] ℂ)` into absolute convergence: `f` is summable in
-operator norm if and only if its norms `‖f i‖` are summable
-(`PositiveContinuousLinearMap.summable_toContinuousLinearMap_iff`), and the operator norm is
-unconditionally additive over arbitrary index sets (`PositiveContinuousLinearMap.opNorm_tsum`).
-The lower bound comes from evaluating finite partial sums along the increasing approximate unit
-`CStarAlgebra.increasingApproximateUnit A`.
+On a possibly nonunital complex C⋆-algebra, positivity turns unconditional operator-norm convergence
+of a family $`f : \iota \to (A \to_{P}[\mathbb{C}] \mathbb{C})` of positive continuous linear
+functionals into absolute convergence: $`f` is summable in operator norm if and only if its norms
+$`\|f i\|` are summable
+({forward}`PositiveContinuousLinearMap.summable_toContinuousLinearMap_iff`), and the operator norm
+is unconditionally additive over arbitrary index sets
+({forward}`PositiveContinuousLinearMap.opNorm_tsum`). The lower bound comes from evaluating finite
+partial sums along the increasing approximate unit {name}`CStarAlgebra.increasingApproximateUnit` of
+$`A`.
 
-Combining `PositiveContinuousLinearMap.tsum` with norm-attaining states along a countable dense
-sequence in the positive cone yields a faithful norm-one positive functional on every separable
-nontrivial complex C⋆-algebra (`TauCeti.CStarAlgebra.exists_faithful_positiveContinuousLinearMap`).
+Combining {name}`PositiveContinuousLinearMap.tsum` with norm-attaining states along a countable
+dense sequence in the positive cone yields a faithful norm-one positive functional on every
+separable nontrivial complex C⋆-algebra
+({forward}`TauCeti.CStarAlgebra.exists_faithful_positiveContinuousLinearMap`).
 
 ## Main declarations
 
-* `PositiveContinuousLinearMap.summable_toContinuousLinearMap_iff`: summability of positive
+* {forward}`PositiveContinuousLinearMap.summable_toContinuousLinearMap_iff`: summability of positive
   functionals in the dual norm is equivalent to summability of their norms.
-* `PositiveContinuousLinearMap.hasSum_opNorm_tsum`, `PositiveContinuousLinearMap.opNorm_tsum`:
-  `‖∑' i, (f i : A →L[ℂ] ℂ)‖ = ∑' i, ‖(f i : A →L[ℂ] ℂ)‖`, unconditionally.
-* `TauCeti.CStarAlgebra.exists_faithful_positiveContinuousLinearMap`: every separable nontrivial
-  C⋆-algebra admits a norm-one positive functional strictly positive on nonzero positive elements.
-* `TauCeti.CStarAlgebra.exists_faithful_positiveLinearMap`: every separable C⋆-algebra, including
-  the zero algebra, admits a positive functional vanishing on `a⋆ a` only for `a = 0`.
+* {forward}`PositiveContinuousLinearMap.hasSum_opNorm_tsum`,
+  {forward}`PositiveContinuousLinearMap.opNorm_tsum`:
+  $`\left\| \sum'_i f(i) \right\| = \sum'_i \| f(i) \|`, with each $`f(i)` viewed as a continuous
+  $`\mathbb{C}`-linear map from $`A` to $`\mathbb{C}`, unconditionally.
+* {forward}`TauCeti.CStarAlgebra.exists_faithful_positiveContinuousLinearMap`: every separable
+  nontrivial C⋆-algebra admits a norm-one positive functional strictly positive on nonzero positive
+  elements.
+* {forward}`TauCeti.CStarAlgebra.exists_faithful_positiveLinearMap`: every separable C⋆-algebra,
+  including the zero algebra, admits a positive functional vanishing on $`a^\star a` only for
+  $`a = 0`.
 
 ## References
 
-* J. Peterson, *Notes on Operator Algebras*, Propositions 4.1.4–4.1.5 and Corollary 4.1.7.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, Section 3.4.
+* J. Peterson, _Notes on Operator Algebras_, Propositions 4.1.4–4.1.5 and Corollary 4.1.7.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, Section 3.4.
 -/
 
 public section
@@ -96,7 +106,7 @@ theorem hasSum_opNorm_tsum {f : ι → A →P[ℂ] ℂ} (hf : Summable fun i => 
     exact norm_tsum_le_tsum_norm hnorm
   simpa only [le_antisymm hle hge] using hnorm.hasSum
 
-/-- **Additivity of the norm on series of positive functionals.** The operator norm of the sum of a
+/-- *Additivity of the norm on series of positive functionals.* The operator norm of the sum of a
 family of positive functionals is unconditionally the sum of the operator norms of the summands. -/
 @[simp]
 theorem opNorm_tsum (f : ι → A →P[ℂ] ℂ) :
@@ -155,7 +165,7 @@ theorem exists_faithful_positiveContinuousLinearMap {A : Type*} [NonUnitalCStarA
     linarith
 
 /-- Every separable complex C⋆-algebra, possibly zero, admits a faithful positive linear
-functional: one that vanishes on `a⋆ a` only for `a = 0`. -/
+functional: one that vanishes on $`a^\star a` only for $`a = 0`. -/
 theorem exists_faithful_positiveLinearMap {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] [TopologicalSpace.SeparableSpace A] :
     ∃ f : A →ₚ[ℂ] ℂ, ∀ a, f (star a * a) = 0 → a = 0 := by

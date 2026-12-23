@@ -11,19 +11,22 @@ import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Nuclear.FiniteDimensi
 import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.InductiveLimit
 import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.Nuclear
 import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional and AF C⋆-algebras are exact
 
-A finite-dimensional C⋆-algebra, given without a chosen unit, has a finite-dimensional
-unitization, which is nuclear (`TauCeti.CStarAlgebra.IsNuclear.of_finiteDimensional`) and hence
-exact; exactness passes from the unitization back to the algebra
-(`TauCeti.CStarAlgebra.IsExact.of_finiteDimensional`).
+A finite-dimensional C⋆-algebra, given without a chosen unit, has a finite-dimensional unitization,
+which is nuclear ({name}`TauCeti.CStarAlgebra.IsNuclear.of_finiteDimensional`) and hence exact;
+exactness passes from the unitization back to the algebra
+({forward}`TauCeti.CStarAlgebra.IsExact.of_finiteDimensional`).
 
 An AF algebra is the closure of an increasing sequence of finite-dimensional C⋆-subalgebras. They
 are exact, and exactness passes to the closure of a directed union of exact subalgebras
-(`TauCeti.CStarAlgebra.isExact_of_dense_iUnion_range`), so AF algebras are exact
-(`TauCeti.IsAF.isExact`).
+({name}`TauCeti.CStarAlgebra.isExact_of_dense_iUnion_range`), so AF algebras are exact
+({forward}`TauCeti.IsAF.isExact`).
 -/
 
 public section
@@ -34,7 +37,7 @@ namespace TauCeti
 
 namespace CStarAlgebra
 
-/-- **Finite-dimensional C⋆-algebras are exact**, with or without a unit. -/
+/-- *Finite-dimensional C⋆-algebras are exact*, with or without a unit. -/
 instance IsExact.of_finiteDimensional {A : Type*} [NonUnitalCStarAlgebra A]
     [FiniteDimensional ℂ A] : IsExact.{w} A := by
   let := _root_.CStarAlgebra.spectralOrder (Unitization ℂ A)
@@ -44,7 +47,7 @@ instance IsExact.of_finiteDimensional {A : Type*} [NonUnitalCStarAlgebra A]
 
 end CStarAlgebra
 
-/-- **AF algebras are exact.** -/
+/-- *AF algebras are exact.* -/
 theorem IsAF.isExact {A : Type*} [NonUnitalCStarAlgebra A] (h : IsAF A) :
     CStarAlgebra.IsExact.{w} A := by
   obtain ⟨S, hmono, hfin, hdense⟩ := isAF_iff.1 h

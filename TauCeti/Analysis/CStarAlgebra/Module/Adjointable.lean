@@ -9,87 +9,103 @@ public import TauCeti.Analysis.CStarAlgebra.Module.AdjointPair
 import Mathlib.Algebra.Order.Star.Projection
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 import TauCeti.Analysis.CStarAlgebra.Compression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjointable operators on Hilbert C⋆-modules
 
-Unlike bounded linear maps between Hilbert spaces, a bounded `A`-linear operator between Hilbert
-C⋆-modules need not admit an adjoint for the `A`-valued inner product
-(`TauCeti.AdjointableMap.exists_continuousLinearMap_smul_not_adjointable`). When an adjoint exists
-it is unique, bounded, complex-linear, and compatible with the coefficient action
-(`LinearMap.IsAdjointPair.exists_continuousLinearMaps_cstarModule`). This file bundles such
-operators into the normed space `TauCeti.AdjointableMap A E F` and equips the endomorphism algebra
-`TauCeti.AdjointableMap A E E` of a complete module with its unital C⋆-algebra structure, spectral
-order, continuous functional calculus, and orthogonal projections. Adjointable isometries and module
-unitaries are developed in `TauCeti.Analysis.CStarAlgebra.Module.Unitary`, the operator modulus in
-`TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Order`, and the case `A = ℂ` in
-`TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Complex`.
+Unlike bounded linear maps between Hilbert spaces, a bounded $`A`-linear operator between Hilbert
+C⋆-modules need not admit an adjoint for the $`A`-valued inner product
+({name (scope := "TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Counterexample")}`TauCeti.AdjointableMap.exists_continuousLinearMap_smul_not_adjointable`).
+When an adjoint exists it is unique, bounded, complex-linear, and compatible with the coefficient
+action ({name}`LinearMap.IsAdjointPair.exists_continuousLinearMaps_cstarModule`). This file bundles
+such operators into the normed space $`\operatorname{AdjointableMap}(A, E, F)` and equips the
+endomorphism algebra $`\operatorname{AdjointableMap}(A, E, E)` of a complete module with its unital
+C⋆-algebra structure, spectral order, continuous functional calculus, and orthogonal projections.
+Adjointable isometries and module unitaries are developed in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Unitary`, the operator modulus in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Order`, and the case
+$`A = \mathbb{C}` in {module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Complex`.
 
-The algebraic and normed-space API (adjoints, composition, the star algebra `AdjointableMap A E E`,
-its natural action on `E`, self-adjointness, and idempotents) only assumes that `A` is a
-non-unital star ring with a compatible complex module structure, partial order, and norm. The
-analytic results (`‖T*‖ = ‖T‖`, completeness, the C⋆-algebra structure, positivity) assume that `A`
-is a non-unital C⋆-algebra with a `StarOrderedRing` partial order.
+The algebraic and normed-space API (adjoints, composition, the star algebra
+$`\operatorname{AdjointableMap}(A, E, E)`, its natural action on $`E`, self-adjointness, and
+idempotents) only assumes that $`A` is a non-unital star ring with a compatible complex module
+structure, partial order, and norm. The analytic results ($`\|T\cdot\| = \|T\|`, completeness, the
+C⋆-algebra structure, positivity) assume that $`A` is a non-unital C⋆-algebra with a
+{name}`StarOrderedRing` partial order.
 
-Following `Mathlib.Analysis.CStarAlgebra.Module.Defs`, the coefficient action on `CStarModule A E`
-is written on the left (`a • x`); right Hilbert `B`-modules are obtained by taking `A = Bᵐᵒᵖ`, with
-right action `x b = MulOpposite.op b • x` and `B`-valued inner product
-`⟨x, y⟩_B = MulOpposite.unop (inner Bᵐᵒᵖ x y)`. Neither a unit in `A`, fullness, countable
-generation, nor nontriviality of the modules is assumed; in particular the zero module is allowed.
+Following {module}`Mathlib.Analysis.CStarAlgebra.Module.Defs`, the coefficient action on
+{name}`CStarModule` $`E` over $`A` is written on the left ($`a \cdot x`); right Hilbert $`B`-modules
+are obtained by taking $`A = B^{mop}`, with right action $`x b = \operatorname{op}(b) \cdot x` (with
+{name}`MulOpposite.op`) and $`B`-valued inner product
+$`\langle x, y\rangle_B = \operatorname{unop}(\operatorname{inner}_{B^{mop}}(x, y))` (with
+{name}`MulOpposite.unop`). Neither a unit in $`A`, fullness, countable generation, nor nontriviality
+of the modules is assumed; in particular the zero module is allowed.
 
 ## Main definitions
 
-* `TauCeti.AdjointableMap A E F`: bundled bounded complex-linear maps `T : E →L[ℂ] F` equipped with
-  a bounded adjoint `T.adjoint : AdjointableMap A F E` satisfying `⟪T x, y⟫_A = ⟪x, T.adjoint y⟫_A`.
-  Because the inner product is nondegenerate, `T` determines `T.adjoint`, so equality of adjointable
-  maps is extensional on vectors in `E`.
-* `TauCeti.AdjointableMap.ofAdjointPair` and `TauCeti.AdjointableMap.ofExistsAdjoint`: construct an
-  `AdjointableMap A E F` between complete modules from plain functions `T : E → F` and `S : F → E`
-  satisfying `⟪T x, y⟫_A = ⟪x, S y⟫_A` (respectively from a plain `T` admitting such an `S`).
-* `TauCeti.AdjointableMap.toContinuousLinearMapₗᵢ` and
-  `TauCeti.AdjointableMap.toContinuousLinearMapAlgHom`: the isometric forgetful linear map into
-  `E →L[ℂ] F` and unital `ℂ`-algebra homomorphism into `E →L[ℂ] E`.
-* `TauCeti.AdjointableMap.adjointEquiv` and `TauCeti.AdjointableMap.adjointₗᵢ`: the adjoint as a
-  conjugate-linear equivalence and as a conjugate-linear isometric equivalence
-  `AdjointableMap A E F ≃ₗᵢ⋆[ℂ] AdjointableMap A F E`.
-* `TauCeti.AdjointableMap.compL`: composition as a continuous bilinear map.
+* $`\operatorname{AdjointableMap}(A, E, F)`: bundled bounded complex-linear maps $`T` from $`E` to
+  $`F` equipped with a bounded adjoint $`T^*`, itself in $`\operatorname{AdjointableMap}(A, F, E)`,
+  satisfying $`\langle T(x), y\rangle_A = \langle x, T^*(y)\rangle_A`. Because the inner product is
+  nondegenerate, $`T` determines {forward}`TauCeti.AdjointableMap.adjoint` of $`T`, so equality of
+  adjointable maps is extensional on vectors in $`E`.
+* {forward}`TauCeti.AdjointableMap.ofAdjointPair` and
+  {forward}`TauCeti.AdjointableMap.ofExistsAdjoint`: construct an
+  $`\operatorname{AdjointableMap}(A, E, F)` between complete modules from plain functions
+  $`T : E \to F` and $`S : F \to E` satisfying
+  $`\langle T(x), y\rangle_A = \langle x, S(y)\rangle_A` (respectively from a plain $`T` admitting
+  such an $`S`).
+* {forward}`TauCeti.AdjointableMap.toContinuousLinearMapₗᵢ` and
+  {forward}`TauCeti.AdjointableMap.toContinuousLinearMapAlgHom`: the isometric forgetful linear map
+  into continuous $`\mathbb{C}`-linear maps from $`E` to $`F` and unital $`\mathbb{C}`-algebra
+  homomorphism into continuous $`\mathbb{C}`-linear maps from $`E` to $`E`.
+* {forward}`TauCeti.AdjointableMap.adjointEquiv` and {forward}`TauCeti.AdjointableMap.adjointₗᵢ`:
+  the adjoint as a conjugate-linear equivalence and as a conjugate-linear isometric equivalence
+  between $`\operatorname{AdjointableMap}(A, E, F)` and $`\operatorname{AdjointableMap}(A, F, E)`.
+* {forward}`TauCeti.AdjointableMap.compL`: composition as a continuous bilinear map.
 
 ## Main results
 
-* `TauCeti.AdjointableMap.instCompleteSpace` and `TauCeti.AdjointableMap.instCStarAlgebra`:
-  `AdjointableMap A E F` is complete when `E` and `F` are complete, and `AdjointableMap A E E` is a
-  unital C⋆-algebra with its spectral `PartialOrder`, `StarOrderedRing`, and continuous functional
-  calculus.
-* `TauCeti.AdjointableMap.exists_coe_eq_iff` and
-  `TauCeti.AdjointableMap.mem_range_toContinuousLinearMap_iff`: a plain function (respectively a
-  bounded complex-linear map) is adjointable if and only if it admits a plain adjoint function.
-* `TauCeti.AdjointableMap.isSelfAdjoint_iff_forall_isSelfAdjoint_inner` and
-  `TauCeti.AdjointableMap.inner_map_self_eq_zero`: self-adjointness and vanishing of an
-  endomorphism are detected by its diagonal inner products `⟪x, T x⟫_A`.
-* `TauCeti.AdjointableMap.nonneg_iff_forall_inner_nonneg` and
-  `TauCeti.AdjointableMap.le_iff_forall_inner_le`: an operator `T : AdjointableMap A E E` is
-  positive in the C⋆-algebra `AdjointableMap A E E` if and only if `0 ≤ ⟪x, T x⟫_A` for every
-  `x : E`, with no prior self-adjointness hypothesis.
-* `TauCeti.AdjointableMap.inner_map_map_le_norm_sq_smul`: Paschke's inequality
-  `⟪T x, T x⟫_A ≤ ‖T‖ ^ 2 • ⟪x, x⟫_A` for any `T : AdjointableMap A E F`.
-* `TauCeti.AdjointableMap.isStrictlyPositive_self_comp_adjoint_iff`: `S : AdjointableMap A E F`
-  into a complete module `F` has an adjointable right inverse if and only if `S ∘ S*` is
-  invertible and positive.
-* `TauCeti.AdjointableMap.isClosed_range_of_isIdempotentElem` and
-  `TauCeti.AdjointableMap.inner_eq_add_inner_one_sub_of_isStarProjection`: closed range for
+* {forward}`TauCeti.AdjointableMap.instCompleteSpace` and
+  {forward}`TauCeti.AdjointableMap.instCStarAlgebra`: $`\operatorname{AdjointableMap}(A, E, F)` is
+  complete when $`E` and $`F` are complete, and $`\operatorname{AdjointableMap}(A, E, E)` is a
+  unital C⋆-algebra with its spectral {name}`PartialOrder`, {name}`StarOrderedRing`, and continuous
+  functional calculus.
+* {forward}`TauCeti.AdjointableMap.exists_coe_eq_iff` and
+  {forward}`TauCeti.AdjointableMap.mem_range_toContinuousLinearMap_iff`: a plain function
+  (respectively a bounded complex-linear map) is adjointable if and only if it admits a plain
+  adjoint function.
+* {forward}`TauCeti.AdjointableMap.isSelfAdjoint_iff_forall_isSelfAdjoint_inner` and
+  {forward}`TauCeti.AdjointableMap.inner_map_self_eq_zero`: self-adjointness and vanishing of an
+  endomorphism are detected by its diagonal inner products $`\langle x, T(x)\rangle_A`.
+* {forward}`TauCeti.AdjointableMap.nonneg_iff_forall_inner_nonneg` and
+  {forward}`TauCeti.AdjointableMap.le_iff_forall_inner_le`: an operator $`T` in
+  $`\operatorname{AdjointableMap}(A, E, E)` is positive in the C⋆-algebra
+  $`\operatorname{AdjointableMap}(A, E, E)` if and only if $`0 \le \langle x, T(x)\rangle_A` for
+  every $`x : E`, with no prior self-adjointness hypothesis.
+* {forward}`TauCeti.AdjointableMap.inner_map_map_le_norm_sq_smul`: Paschke's inequality
+  $`\langle T(x), T(x)\rangle_A \le \|T\|^2 \cdot \langle x, x\rangle_A` for any $`T` in
+  $`\operatorname{AdjointableMap}(A, E, F)`.
+* {forward}`TauCeti.AdjointableMap.isStrictlyPositive_self_comp_adjoint_iff`: $`S` in
+  $`\operatorname{AdjointableMap}(A, E, F)` into a complete module $`F` has an adjointable right
+  inverse if and only if $`S \circ S^*` is invertible and positive.
+* {forward}`TauCeti.AdjointableMap.isClosed_range_of_isIdempotentElem` and
+  {forward}`TauCeti.AdjointableMap.inner_eq_add_inner_one_sub_of_isStarProjection`: closed range for
   adjointable idempotents and orthogonal inner-product decomposition for adjointable star
   projections.
-* `TauCeti.AdjointableMap.eq_iff_range_eq_of_isStarProjection` and
-  `TauCeti.AdjointableMap.le_iff_range_subset_of_isStarProjection`: adjointable star projections
-  are determined by their ranges, and their spectral order is inclusion of ranges.
+* {forward}`TauCeti.AdjointableMap.eq_iff_range_eq_of_isStarProjection` and
+  {forward}`TauCeti.AdjointableMap.le_iff_range_subset_of_isStarProjection`: adjointable star
+  projections are determined by their ranges, and their spectral order is inclusion of ranges.
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2 (Definitions 2.17–2.18, Proposition 2.19, Corollary 2.22, Proposition 2.28).
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapters 1, 3,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapters 1, 3,
   and 4 (Proposition 1.2, Lemma 4.1).
-* Bruce Blackadar, *Operator Algebras*, II.7.1–II.7.2.
+* Bruce Blackadar, _Operator Algebras_, II.7.1–II.7.2.
 -/
 
 public section
@@ -100,19 +116,20 @@ namespace TauCeti
 
 /-! ### Bundled adjointable operators -/
 
-/-- A bounded adjointable operator between Hilbert C⋆-modules `E` and `F` over `A`: a continuous
-`ℂ`-linear map `E →L[ℂ] F` equipped with a continuous `ℂ`-linear adjoint `F →L[ℂ] E` satisfying
-`⟪T x, y⟫_A = ⟪x, T* y⟫_A`. Because the `A`-valued inner product separates points, the adjoint is
-uniquely determined by the underlying map (`TauCeti.AdjointableMap.ext`). For right Hilbert
-`B`-modules, take `A = Bᵐᵒᵖ`. -/
+/-- A bounded adjointable operator between Hilbert C⋆-modules {lean}`E` and {lean}`F` over
+{lean}`A`: a continuous $`\mathbb{C}`-linear map {lean}`E →L[ℂ] F` equipped with a continuous
+$`\mathbb{C}`-linear adjoint {lean}`F →L[ℂ] E` satisfying
+$`\langle T(x), y\rangle_A = \langle x, T^*(y)\rangle_A`. Because the {lean}`A`-valued inner product
+separates points, the adjoint is uniquely determined by the underlying map
+({forward}`TauCeti.AdjointableMap.ext`). For right Hilbert $`B`-modules, take $`A = B^{mop}`. -/
 structure AdjointableMap (A E F : Type*) [NonUnitalRing A] [StarRing A] [Module ℂ A]
     [StarModule ℂ A] [PartialOrder A] [Norm A]
     [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
     extends E →L[ℂ] F where
-  /-- The bounded adjoint map `F →L[ℂ] E`. -/
+  /-- The bounded adjoint map {lean}`F →L[ℂ] E`. -/
   adjoint' : F →L[ℂ] E
-  /-- The defining adjoint identity `⟪T x, y⟫_A = ⟪x, T* y⟫_A`. -/
+  /-- The defining adjoint identity $`\langle T(x), y\rangle_A = \langle x, T^*(y)\rangle_A`. -/
   inner_map_eq' (x : E) (y : F) : inner A (toContinuousLinearMap x) y = inner A x (adjoint' y)
 
 namespace AdjointableMap
@@ -158,7 +175,7 @@ theorem mk_apply (T : E →L[ℂ] F) (S : F →L[ℂ] E)
 @[ext] theorem ext {T S : AdjointableMap A E F} (h : ∀ x, T x = S x) : T = S :=
   DFunLike.ext T S h
 
-/-- The forgetful map to `E →L[ℂ] F` is injective. -/
+/-- The forgetful map to {lean}`E →L[ℂ] F` is injective. -/
 theorem toContinuousLinearMap_injective :
     Function.Injective (toContinuousLinearMap : AdjointableMap A E F → E →L[ℂ] F) :=
   fun _ _ h ↦ ext fun x ↦ DFunLike.congr_fun h x
@@ -167,7 +184,8 @@ theorem toContinuousLinearMap_injective :
     T.toContinuousLinearMap = S.toContinuousLinearMap ↔ T = S :=
   toContinuousLinearMap_injective.eq_iff
 
-/-- Copy of an `AdjointableMap` with a new `toFun` equal to the old one. -/
+/-- Copy of an {name}`AdjointableMap` with a new {name (full := AddHom.toFun)}`toFun` equal to the
+old one. -/
 protected def copy (T : AdjointableMap A E F) (f : E → F) (hf : f = ⇑T) :
     AdjointableMap A E F where
   toContinuousLinearMap := T.toContinuousLinearMap.copy f hf
@@ -180,7 +198,7 @@ theorem copy_eq (T : AdjointableMap A E F) (f : E → F) (hf : f = ⇑T) :
     T.copy f hf = T :=
   DFunLike.ext' hf
 
-/-- The adjoint of an adjointable operator `T : E → F`, as an adjointable operator `F → E`. -/
+/-- The adjoint of an adjointable operator $`T : E \to F`, as an adjointable operator $`F \to E`. -/
 def adjoint (T : AdjointableMap A E F) : AdjointableMap A F E where
   toContinuousLinearMap := T.adjoint'
   adjoint' := T.toContinuousLinearMap
@@ -219,44 +237,45 @@ theorem adjoint_involutive :
 @[simp] theorem adjoint_inj {T S : AdjointableMap A E F} : T.adjoint = S.adjoint ↔ T = S :=
   adjoint_injective.eq_iff
 
-/-- Defining identity `⟪x, T.adjoint y⟫_A = ⟪T x, y⟫_A` of the adjoint. -/
+/-- Defining identity $`\langle x, T^*(y)\rangle_A = \langle T(x), y\rangle_A` of the adjoint. -/
 theorem adjoint_inner_right (T : AdjointableMap A E F) (x : E) (y : F) :
     inner A x (T.adjoint y) = inner A (T x) y :=
   (T.inner_map_eq' x y).symm
 
-/-- Symmetric form `⟪T.adjoint y, x⟫_A = ⟪y, T x⟫_A` of the adjoint identity. -/
+/-- Symmetric form $`\langle T^*(y), x\rangle_A = \langle y, T(x)\rangle_A` of the adjoint identity.
+-/
 theorem adjoint_inner_left (T : AdjointableMap A E F) (x : E) (y : F) :
     inner A (T.adjoint y) x = inner A y (T x) :=
   T.adjoint.inner_map_eq' y x
 
 /-- The underlying function of an adjointable operator is adjointable in the sense of
-`CStarModule.IsAdjointable`. -/
+{name}`CStarModule.IsAdjointable`. -/
 theorem isAdjointable (T : AdjointableMap A E F) : IsAdjointable A ⇑T :=
   isAdjointable_def.mpr ⟨T.adjoint, fun x y ↦ (T.adjoint_inner_right x y).symm⟩
 
-/-- Every `AdjointableMap` forms a `LinearMap.IsAdjointPair` with its adjoint. -/
+/-- Every {name}`AdjointableMap` forms a {name}`LinearMap.IsAdjointPair` with its adjoint. -/
 theorem isAdjointPair (T : AdjointableMap A E F) :
     LinearMap.IsAdjointPair (innerₛₗ (A := A) (E := E)).flip
       (innerₛₗ (A := A) (E := F)).flip T T.adjoint :=
   CStarModule.isAdjointPair_inner_iff.mpr fun x y ↦ (T.adjoint_inner_right x y).symm
 
-/-- Uniqueness characterization of the adjoint: `S = T.adjoint` iff `⟪T x, y⟫_A = ⟪x, S y⟫_A`
-for all `x` and `y`. -/
+/-- Uniqueness characterization of the adjoint: {lean}`S = T.adjoint` iff
+$`\langle T(x), y\rangle_A = \langle x, S(y)\rangle_A` for all $`x` and $`y`. -/
 theorem eq_adjoint_iff {S : AdjointableMap A F E} {T : AdjointableMap A E F} :
     S = T.adjoint ↔ ∀ x y, inner A (T x) y = inner A x (S y) :=
   ⟨fun h x y ↦ h ▸ (T.adjoint_inner_right x y).symm, fun h ↦
     ext fun y ↦ congrFun
       ((CStarModule.isAdjointPair_inner_iff.mpr h).unique_right_cstarModule T.isAdjointPair) y⟩
 
-/-- Every adjointable operator automatically commutes with the `A`-action; for right Hilbert
-`B`-modules (`A = Bᵐᵒᵖ`) this states right `B`-linearity `T (x b) = (T x) b`. -/
+/-- Every adjointable operator automatically commutes with the {lean}`A`-action; for right Hilbert
+$`B`-modules ($`A = B^{mop}`) this states right $`B`-linearity $`T(x b) = T(x) b`. -/
 @[simp]
 theorem map_smul_coeff (T : AdjointableMap A E F) (a : A) (x : E) :
     T (a • x) = a • T x :=
   T.isAdjointPair.map_smul_coeff_cstarModule a x
 
-/-- Vectors in the range of an adjointable operator `T` and the kernel of its adjoint `T.adjoint`
-are orthogonal for the `A`-valued inner product. -/
+/-- Vectors in the range of an adjointable operator {lean}`T` and the kernel of its adjoint
+{lean}`T.adjoint` are orthogonal for the {lean}`A`-valued inner product. -/
 theorem inner_eq_zero_of_mem_range_of_adjoint_apply_eq_zero {T : AdjointableMap A E F}
     {x y : F} (hx : x ∈ Set.range T) (hy : T.adjoint y = 0) :
     inner A x y = 0 := by
@@ -350,7 +369,7 @@ instance instIsSMulApplyReal : IsSMulApply ℝ (AdjointableMap A E F) where
   Finset.cons_induction (by simp) (fun _ _ _ ih ↦ by simp [ih]) s
 
 /-- The adjoint bundled as a conjugate-linear equivalence
-`AdjointableMap A E F ≃ₗ⋆[ℂ] AdjointableMap A F E`. -/
+{lean}`AdjointableMap A E F ≃ₗ⋆[ℂ] AdjointableMap A F E`. -/
 def adjointEquiv : AdjointableMap A E F ≃ₗ⋆[ℂ] AdjointableMap A F E where
   toFun := adjoint
   invFun := adjoint
@@ -396,7 +415,8 @@ instance instNontrivial [Nontrivial E] : Nontrivial (AdjointableMap A E E) :=
     let ⟨x, hx⟩ := exists_ne (0 : E)
     hx (by simpa using DFunLike.congr_fun h x)⟩⟩
 
-/-- Composition of adjointable operators, with `(S.comp T).adjoint = T.adjoint.comp S.adjoint`. -/
+/-- Composition of adjointable operators, with
+{lean}`(S.comp T).adjoint = T.adjoint.comp S.adjoint`. -/
 def comp (S : AdjointableMap A F G) (T : AdjointableMap A E F) :
     AdjointableMap A E G where
   toContinuousLinearMap := S.toContinuousLinearMap.comp T.toContinuousLinearMap
@@ -408,7 +428,7 @@ def comp (S : AdjointableMap A F G) (T : AdjointableMap A E F) :
 @[simp] theorem comp_apply (S : AdjointableMap A F G) (T : AdjointableMap A E F) (x : E) :
     S.comp T x = S (T x) := (rfl)
 
-/-- The adjoint reverses composition: `(S ∘ T)* = T* ∘ S*`. -/
+/-- The adjoint reverses composition: $`(S \circ T)^* = T^* \circ S^*`. -/
 @[simp] theorem adjoint_comp (S : AdjointableMap A F G) (T : AdjointableMap A E F) :
     (S.comp T).adjoint = T.adjoint.comp S.adjoint := (rfl)
 
@@ -507,7 +527,8 @@ instance instRing : Ring (AdjointableMap A E E) :=
 instance instAlgebraComplex : Algebra ℂ (AdjointableMap A E E) :=
   Algebra.ofModule (by intro c S T; exact smul_comp c S T) (by intro c S T; exact comp_smul c S T)
 
-/-- The forgetful `ℂ`-algebra homomorphism from `AdjointableMap A E E` to `E →L[ℂ] E`. -/
+/-- The forgetful $`\mathbb{C}`-algebra homomorphism from {lean}`AdjointableMap A E E` to
+{lean}`E →L[ℂ] E`. -/
 def toContinuousLinearMapAlgHom : AdjointableMap A E E →ₐ[ℂ] E →L[ℂ] E where
   toFun := toContinuousLinearMap
   map_one' := toContinuousLinearMap_one
@@ -530,7 +551,8 @@ instance instStarRing : StarRing (AdjointableMap A E E) where
 instance instStarModuleComplex : StarModule ℂ (AdjointableMap A E E) where
   star_smul c T := by exact adjoint_smul c T
 
-/-- The natural left action of `AdjointableMap A E E` on the module `E` by evaluation. -/
+/-- The natural left action of {lean}`AdjointableMap A E E` on the module {lean}`E` by evaluation.
+-/
 instance instSMulApply : SMul (AdjointableMap A E E) E := ⟨fun T x ↦ T x⟩
 @[simp] protected theorem smul_def (T : AdjointableMap A E E) (x : E) : T • x = T x := (rfl)
 
@@ -548,8 +570,8 @@ instance applySMulCommClassComplexLeft : SMulCommClass ℂ (AdjointableMap A E E
 instance applySMulCommClassComplexRight : SMulCommClass (AdjointableMap A E E) ℂ E :=
   ⟨fun T c x ↦ map_smul T c x⟩
 
-/-- The natural left action of `AdjointableMap A E E` on `E` commutes with the coefficient action
-of `A` (in particular, with the right `B`-action when `A = Bᵐᵒᵖ`). -/
+/-- The natural left action of {lean}`AdjointableMap A E E` on {lean}`E` commutes with the
+coefficient action of {lean}`A` (in particular, with the right $`B`-action when $`A = B^{mop}`). -/
 instance applySMulCommClassCoeffLeft : SMulCommClass A (AdjointableMap A E E) E :=
   ⟨fun a T x ↦ (T.map_smul_coeff a x).symm⟩
 instance applySMulCommClassCoeffRight : SMulCommClass (AdjointableMap A E E) A E :=
@@ -575,12 +597,14 @@ variable {B E F : Type*} [NonUnitalSeminormedRing B] [StarRing B] [Module ℂ B]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul Bᵐᵒᵖ E] [CStarModule Bᵐᵒᵖ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul Bᵐᵒᵖ F] [CStarModule Bᵐᵒᵖ F]
 
-/-- Right-module form `⟨x, T.adjoint y⟩_B = ⟨T x, y⟩_B` of the adjoint identity. -/
+/-- Right-module form $`\langle x, T^*(y)\rangle_B = \langle T(x), y\rangle_B` of the adjoint
+identity. -/
 theorem unop_adjoint_inner_right (T : AdjointableMap Bᵐᵒᵖ E F) (x : E) (y : F) :
     unop (inner Bᵐᵒᵖ x (T.adjoint y)) = unop (inner Bᵐᵒᵖ (T x) y) :=
   congrArg unop (T.adjoint_inner_right x y)
 
-/-- Symmetric right-module form `⟨T.adjoint y, x⟩_B = ⟨y, T x⟩_B` of the adjoint identity. -/
+/-- Symmetric right-module form $`\langle T^*(y), x\rangle_B = \langle y, T(x)\rangle_B` of the
+adjoint identity. -/
 theorem unop_adjoint_inner_left (T : AdjointableMap Bᵐᵒᵖ E F) (x : E) (y : F) :
     unop (inner Bᵐᵒᵖ (T.adjoint y) x) = unop (inner Bᵐᵒᵖ y (T x)) :=
   congrArg unop (T.adjoint_inner_left x y)
@@ -611,7 +635,8 @@ theorem norm_def (T : AdjointableMap A E F) : ‖T‖ = ‖T.toContinuousLinearM
 noncomputable instance instNormedSpaceComplex : NormedSpace ℂ (AdjointableMap A E F) where
   norm_smul_le c T := T.toContinuousLinearMap.opNorm_smul_le c
 
-/-- The forgetful map from `AdjointableMap A E F` to `E →L[ℂ] F` as a `ℂ`-linear isometry. -/
+/-- The forgetful map from {lean}`AdjointableMap A E F` to {lean}`E →L[ℂ] F` as a
+$`\mathbb{C}`-linear isometry. -/
 noncomputable def toContinuousLinearMapₗᵢ : AdjointableMap A E F →ₗᵢ[ℂ] E →L[ℂ] F where
   toFun := toContinuousLinearMap
   map_add' := toContinuousLinearMap_add
@@ -640,7 +665,7 @@ theorem continuous_comp :
     (isometry_toContinuousLinearMap.continuous.comp continuous_fst).clm_comp
       (isometry_toContinuousLinearMap.continuous.comp continuous_snd)
 
-/-- Evaluation at a vector is continuous for the operator norm on `AdjointableMap A E F`. -/
+/-- Evaluation at a vector is continuous for the operator norm on {lean}`AdjointableMap A E F`. -/
 instance instContinuousEvalConst : ContinuousEvalConst (AdjointableMap A E F) E F :=
   .of_continuous_forget isometry_toContinuousLinearMap.continuous
 
@@ -658,7 +683,8 @@ noncomputable instance instNormedAlgebraComplex : NormedAlgebra ℂ (Adjointable
 instance instIsBoundedSMulApply : IsBoundedSMul (AdjointableMap A E E) E :=
   IsBoundedSMul.of_norm_smul_le le_opNorm
 
-/-- Composition of adjointable operators as a continuous bilinear map `(S, T) ↦ S ∘ T`. -/
+/-- Composition of adjointable operators as a continuous bilinear map $`(S, T) \mapsto S \circ T`.
+-/
 noncomputable def compL :
     AdjointableMap A F G →L[ℂ] AdjointableMap A E F →L[ℂ] AdjointableMap A E G :=
   LinearMap.mkContinuous₂
@@ -692,7 +718,7 @@ variable {A E F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   NNReal.eq (norm_adjoint T)
 
 /-- The adjoint bundled as a conjugate-linear isometric equivalence
-`AdjointableMap A E F ≃ₗᵢ⋆[ℂ] AdjointableMap A F E`. -/
+{lean}`AdjointableMap A E F ≃ₗᵢ⋆[ℂ] AdjointableMap A F E`. -/
 noncomputable def adjointₗᵢ : AdjointableMap A E F ≃ₗᵢ⋆[ℂ] AdjointableMap A F E where
   toLinearEquiv := adjointEquiv
   norm_map' T := norm_adjoint T
@@ -705,7 +731,7 @@ theorem continuous_adjoint :
     Continuous (adjoint : AdjointableMap A E F → AdjointableMap A F E) :=
   adjointₗᵢ.continuous
 
-/-- The C⋆-identity `‖T* ∘ T‖ = ‖T‖ ^ 2` for rectangular adjointable operators. -/
+/-- The C⋆-identity $`\|T^* \circ T\| = \|T\|^2` for rectangular adjointable operators. -/
 @[simp] theorem norm_adjoint_comp_self (T : AdjointableMap A E F) :
     ‖T.adjoint.comp T‖ = ‖T‖ ^ 2 := by
   rw [← norm_toContinuousLinearMap, toContinuousLinearMap_comp, ← norm_toContinuousLinearMap]
@@ -713,7 +739,7 @@ theorem continuous_adjoint :
     (T := T.toContinuousLinearMap) (S := T.adjoint.toContinuousLinearMap)
     (by simpa only [coe_toContinuousLinearMap] using T.isAdjointPair)
 
-/-- Dual C⋆-identity `‖T ∘ T*‖ = ‖T‖ ^ 2` for rectangular adjointable operators. -/
+/-- Dual C⋆-identity $`\|T \circ T\cdot\| = \|T\|^2` for rectangular adjointable operators. -/
 @[simp] theorem norm_self_comp_adjoint (T : AdjointableMap A E F) :
     ‖T.comp T.adjoint‖ = ‖T‖ ^ 2 := by
   simpa only [adjoint_adjoint, norm_adjoint] using norm_adjoint_comp_self T.adjoint
@@ -721,7 +747,7 @@ theorem continuous_adjoint :
 instance instCStarRing : CStarRing (AdjointableMap A E E) where
   norm_mul_self_le T := by rw [star_eq_adjoint, mul_def, norm_adjoint_comp_self, sq]
 
-/-- Product map `T ↦ (T, T.adjoint)` into `(E →L[ℂ] F) × (F →L[ℂ] E)`. -/
+/-- Product map $`T \mapsto (T, T^*)` into {lean}`(E →L[ℂ] F) × (F →L[ℂ] E)`. -/
 private def toProd (T : AdjointableMap A E F) : (E →L[ℂ] F) × (F →L[ℂ] E) :=
   (T.toContinuousLinearMap, T.adjoint.toContinuousLinearMap)
 
@@ -753,8 +779,8 @@ instance instCompleteSpace [CompleteSpace E] [CompleteSpace F] :
     CompleteSpace (AdjointableMap A E F) :=
   isometry_toProd.isUniformInducing.completeSpace isClosed_range_toProd.isComplete
 
-/-- When the domain `E` is complete, the adjointable operators form a norm-closed subset of
-`E →L[ℂ] F` (completeness of `F` is not needed). -/
+/-- When the domain {lean}`E` is complete, the adjointable operators form a norm-closed subset of
+{lean}`E →L[ℂ] F` (completeness of {lean}`F` is not needed). -/
 theorem isClosed_range_toContinuousLinearMap [CompleteSpace E] :
     IsClosed (Set.range (toContinuousLinearMap : AdjointableMap A E F → E →L[ℂ] F)) := by
   refine IsSeqClosed.isClosed fun u S hu hS ↦ ?_
@@ -775,9 +801,9 @@ theorem isClosed_range_toContinuousLinearMap [CompleteSpace E] :
     (Filter.Eventually.of_forall fun n ↦ Set.mem_range_self (T n))
   exact ⟨T', congrArg Prod.fst hT'⟩
 
-/-- A bounded complex-linear map `T : E →L[ℂ] F` is adjointable if and only if it admits a plain
-function `S : F → E` satisfying `⟪T x, y⟫_A = ⟪x, S y⟫_A` (no completeness of `E` or `F` is
-needed). -/
+/-- A bounded complex-linear map {lean}`T : E →L[ℂ] F` is adjointable if and only if it admits a
+plain function $`S : F \to E` satisfying $`\langle T(x), y\rangle_A = \langle x, S(y)\rangle_A` (no
+completeness of {lean}`E` or {lean}`F` is needed). -/
 theorem mem_range_toContinuousLinearMap_iff {T : E →L[ℂ] F} :
     T ∈ Set.range (toContinuousLinearMap : AdjointableMap A E F → E →L[ℂ] F) ↔
       ∃ S : F → E, ∀ x y, inner A (T x) y = inner A x (S y) := by
@@ -805,9 +831,10 @@ section Complete
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- Construct an `AdjointableMap A E F` between complete Hilbert C⋆-modules from plain functions
-`T : E → F` and `S : F → E` satisfying `⟪T x, y⟫_A = ⟪x, S y⟫_A`, with no linearity or continuity
-hypotheses on `T` or `S`. -/
+/-- Construct an {lean}`AdjointableMap A E F` between complete Hilbert C⋆-modules from plain
+functions $`T : E \to F` and $`S : F \to E` satisfying
+$`\langle T(x), y\rangle_A = \langle x, S(y)\rangle_A`, with no linearity or continuity hypotheses
+on {lean}`T` or {lean}`S`. -/
 noncomputable def ofAdjointPair (T : E → F) (S : F → E)
     (h : ∀ x y, inner A (T x) y = inner A x (S y)) : AdjointableMap A E F where
   toContinuousLinearMap :=
@@ -838,8 +865,8 @@ theorem adjoint_ofAdjointPair (T : E → F) (S : F → E)
       ((CStarModule.isAdjointPair_inner_iff.mpr h).symm_cstarModule.inner_eq_cstarModule) :=
   ext fun y ↦ by simp
 
-/-- Construct an `AdjointableMap A E F` between complete Hilbert C⋆-modules from a plain function
-`T : E → F` admitting some plain adjoint function. -/
+/-- Construct an {lean}`AdjointableMap A E F` between complete Hilbert C⋆-modules from a plain
+function $`T : E \to F` admitting some plain adjoint function. -/
 noncomputable def ofExistsAdjoint (T : E → F)
     (h : ∃ S : F → E, ∀ x y, inner A (T x) y = inner A x (S y)) : AdjointableMap A E F :=
   ofAdjointPair T h.choose h.choose_spec
@@ -849,8 +876,8 @@ noncomputable def ofExistsAdjoint (T : E → F)
     ofExistsAdjoint T h x = T x :=
   ofAdjointPair_apply T h.choose h.choose_spec x
 
-/-- Between complete Hilbert C⋆-modules, a plain function `T : E → F` is the underlying map of an
-`AdjointableMap A E F` if and only if there exists a plain function satisfying the adjoint
+/-- Between complete Hilbert C⋆-modules, a plain function $`T : E \to F` is the underlying map of an
+{lean}`AdjointableMap A E F` if and only if there exists a plain function satisfying the adjoint
 identity. -/
 theorem exists_coe_eq_iff {T : E → F} :
     (∃ T' : AdjointableMap A E F, ⇑T' = T) ↔
@@ -861,16 +888,18 @@ theorem exists_coe_eq_iff {T : E → F} :
 
 end Complete
 
-/-- The unital C⋆-algebra structure on bounded adjointable endomorphisms `AdjointableMap A E E` of
-a complete Hilbert C⋆-module `E` (including the zero module). -/
+/-- The unital C⋆-algebra structure on bounded adjointable endomorphisms
+{lean}`AdjointableMap A E E` of a complete Hilbert C⋆-module {lean}`E` (including the zero module).
+-/
 noncomputable instance instCStarAlgebra [CompleteSpace E] :
     CStarAlgebra (AdjointableMap A E E) where
 
-/-- The spectral partial order on `AdjointableMap A E E` for a complete Hilbert C⋆-module `E`. -/
+/-- The spectral partial order on {lean}`AdjointableMap A E E` for a complete Hilbert C⋆-module
+{lean}`E`. -/
 noncomputable instance instPartialOrder [CompleteSpace E] : PartialOrder (AdjointableMap A E E) :=
   CStarAlgebra.spectralOrder _
 
-/-- `AdjointableMap A E E` is a `StarOrderedRing` for its spectral order. -/
+/-- {lean}`AdjointableMap A E E` is a {name}`StarOrderedRing` for its spectral order. -/
 instance instStarOrderedRing [CompleteSpace E] : StarOrderedRing (AdjointableMap A E E) :=
   CStarAlgebra.spectralOrderedRing _
 
@@ -885,39 +914,40 @@ variable {A E F : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModu
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
 
-/-- An endomorphism `T : AdjointableMap A E E` is self-adjoint if and only if `T.adjoint = T`. -/
+/-- An endomorphism {lean}`T : AdjointableMap A E E` is self-adjoint if and only if
+{lean}`T.adjoint = T`. -/
 theorem isSelfAdjoint_iff_adjoint_eq {T : AdjointableMap A E E} :
     IsSelfAdjoint T ↔ T.adjoint = T := by
   rw [IsSelfAdjoint, star_eq_adjoint]
 
-/-- The adjoint identity `⟪star T x, y⟫_A = ⟪x, T y⟫_A` in the star algebra
-`AdjointableMap A E E`. -/
+/-- The adjoint identity $`\langle \operatorname{star}(T)(x), y\rangle_A = \langle x, T(y)\rangle_A`
+in the star algebra {lean}`AdjointableMap A E E`. -/
 theorem inner_star_left (T : AdjointableMap A E E) (x y : E) :
     inner A (star T x) y = inner A x (T y) :=
   T.adjoint_inner_left y x
 
-/-- The adjoint identity `⟪x, star T y⟫_A = ⟪T x, y⟫_A` in the star algebra
-`AdjointableMap A E E`. -/
+/-- The adjoint identity $`\langle x, \operatorname{star}(T)(y)\rangle_A = \langle T(x), y\rangle_A`
+in the star algebra {lean}`AdjointableMap A E E`. -/
 theorem inner_star_right (T : AdjointableMap A E E) (x y : E) :
     inner A x (star T y) = inner A (T x) y :=
   T.adjoint_inner_right x y
 
-/-- For a star-preserving map `φ` from a type with `Star` into adjointable operators,
-`⟪φ b x, y⟫_A = ⟪x, φ (star b) y⟫_A`. -/
+/-- For a star-preserving map {lean}`φ` from a type with {name}`Star` into adjointable operators,
+$`\langle \varphi(b)(x), y\rangle_A = \langle x, \varphi(\operatorname{star}(b))(y)\rangle_A`. -/
 theorem inner_map_apply_left {B G : Type*} [Star B] [FunLike G B (AdjointableMap A E E)]
     [StarHomClass G B (AdjointableMap A E E)] (φ : G) (b : B) (x y : E) :
     inner A (φ b x) y = inner A x (φ (star b) y) := by
   rw [map_star, inner_star_right]
 
-/-- For a star-preserving map `φ` from a type with `Star` into adjointable operators,
-`⟪x, φ b y⟫_A = ⟪φ (star b) x, y⟫_A`. -/
+/-- For a star-preserving map {lean}`φ` from a type with {name}`Star` into adjointable operators,
+$`\langle x, \varphi(b)(y)\rangle_A = \langle \varphi(\operatorname{star}(b))(x), y\rangle_A`. -/
 theorem inner_map_apply_right {B G : Type*} [Star B] [FunLike G B (AdjointableMap A E E)]
     [StarHomClass G B (AdjointableMap A E E)] (φ : G) (b : B) (x y : E) :
     inner A x (φ b y) = inner A (φ (star b) x) y := by
   rw [map_star, inner_star_left]
 
-/-- If `S` intertwines two star-preserving maps into adjointable operators, `S φ(b) = φ'(b) S`,
-then so does its adjoint: `S* φ'(b) = φ(b) S*`. -/
+/-- If {lean}`S` intertwines two star-preserving maps into adjointable operators,
+$`S \varphi(b) = \varphi'(b) S`, then so does its adjoint: $`S^* \varphi'(b) = \varphi(b) S^*`. -/
 theorem adjoint_comp_eq_comp_adjoint {B G G' : Type*} [InvolutiveStar B]
     [FunLike G B (AdjointableMap A E E)] [StarHomClass G B (AdjointableMap A E E)]
     [FunLike G' B (AdjointableMap A F F)] [StarHomClass G' B (AdjointableMap A F F)]
@@ -925,14 +955,14 @@ theorem adjoint_comp_eq_comp_adjoint {B G G' : Type*} [InvolutiveStar B]
     (b : B) : S.adjoint.comp (φ' b) = (φ b).comp S.adjoint := by
   simpa [map_star, ← star_eq_adjoint, eq_comm] using congrArg adjoint (hS (star b))
 
-/-- An endomorphism `T : AdjointableMap A E E` is self-adjoint if and only if
-`⟪T x, y⟫_A = ⟪x, T y⟫_A` for all `x, y : E`. -/
+/-- An endomorphism {lean}`T : AdjointableMap A E E` is self-adjoint if and only if
+$`\langle T(x), y\rangle_A = \langle x, T(y)\rangle_A` for all $`x, y : E`. -/
 theorem isSelfAdjoint_iff_forall_inner_eq (T : AdjointableMap A E E) :
     IsSelfAdjoint T ↔ ∀ x y : E, inner A (T x) y = inner A x (T y) := by
   rw [IsSelfAdjoint, star_eq_adjoint, eq_comm, eq_adjoint_iff]
 
-/-- An endomorphism `T : AdjointableMap A E E` is self-adjoint if and only if every diagonal inner
-product `⟪x, T x⟫_A` is self-adjoint in `A`. -/
+/-- An endomorphism {lean}`T : AdjointableMap A E E` is self-adjoint if and only if every diagonal
+inner product $`\langle x, T(x)\rangle_A` is self-adjoint in {lean}`A`. -/
 theorem isSelfAdjoint_iff_forall_isSelfAdjoint_inner (T : AdjointableMap A E E) :
     IsSelfAdjoint T ↔ ∀ x : E, IsSelfAdjoint (inner A x (T x)) := by
   refine ⟨fun hT x ↦ ?_, fun h ↦ ?_⟩
@@ -942,7 +972,7 @@ theorem isSelfAdjoint_iff_forall_isSelfAdjoint_inner (T : AdjointableMap A E E) 
     rw [T.adjoint_inner_right, ← star_inner, (h x).star_eq]
 
 /-- Vectors in the range and kernel of a self-adjoint adjointable operator are orthogonal for the
-`A`-valued inner product. -/
+{lean}`A`-valued inner product. -/
 theorem inner_eq_zero_of_isSelfAdjoint_of_mem_range_of_apply_eq_zero {T : AdjointableMap A E E}
     (hT : IsSelfAdjoint T) {x y : E} (hx : x ∈ Set.range T) (hy : T y = 0) :
     inner A x y = 0 :=
@@ -950,7 +980,7 @@ theorem inner_eq_zero_of_isSelfAdjoint_of_mem_range_of_apply_eq_zero {T : Adjoin
     rw [← star_eq_adjoint, hT.star_eq, hy]
 
 /-- An adjointable endomorphism vanishes if and only if all of its diagonal inner products
-`⟪x, T x⟫_A` vanish. -/
+$`\langle x, T(x)\rangle_A` vanish. -/
 theorem inner_map_self_eq_zero {T : AdjointableMap A E E} :
     (∀ x : E, inner A x (T x) = 0) ↔ T = 0 :=
   ⟨fun h ↦ CStarModule.eq_of_forall_inner_map_self (A := A) fun x ↦ by
@@ -969,10 +999,10 @@ section Complete
 
 variable [CompleteSpace E]
 
-/-- An operator `T : AdjointableMap A E E` on a complete Hilbert C⋆-module is positive in the
-C⋆-algebra `AdjointableMap A E E` if and only if `0 ≤ ⟪x, T x⟫_A` in `A` for every `x : E`, with no
-prior self-adjointness hypothesis on `T` (Lance, Lemma 4.1; Raeburn–Williams,
-Proposition 2.28). -/
+/-- An operator {lean}`T : AdjointableMap A E E` on a complete Hilbert C⋆-module is positive in the
+C⋆-algebra {lean}`AdjointableMap A E E` if and only if $`0 \le \langle x, T(x)\rangle_A` in
+{lean}`A` for every $`x : E`, with no prior self-adjointness hypothesis on {lean}`T` (Lance, Lemma
+4.1; Raeburn–Williams, Proposition 2.28). -/
 theorem nonneg_iff_forall_inner_nonneg {T : AdjointableMap A E E} :
     0 ≤ T ↔ ∀ x : E, 0 ≤ inner A x (T x) := by
   refine ⟨fun hT x ↦ ?_, fun h ↦ ?_⟩
@@ -993,22 +1023,24 @@ theorem nonneg_iff_forall_inner_nonneg {T : AdjointableMap A E E} :
             simp [mul_apply_eq_comp, star_eq_adjoint, R.adjoint_inner_right]
     exact Left.nonneg_neg_iff.mp (hpair ▸ h (N x))
 
-/-- Spectral order characterization on `AdjointableMap A E E`: `S ≤ T` if and only if
-`⟪x, S x⟫_A ≤ ⟪x, T x⟫_A` for every `x : E`. -/
+/-- Spectral order characterization on {lean}`AdjointableMap A E E`: $`S \le T` if and only if
+$`\langle x, S(x)\rangle_A \le \langle x, T(x)\rangle_A` for every $`x : E`. -/
 theorem le_iff_forall_inner_le {S T : AdjointableMap A E E} :
     S ≤ T ↔ ∀ x : E, inner A x (S x) ≤ inner A x (T x) := by
   rw [← sub_nonneg, nonneg_iff_forall_inner_nonneg]
   simp_rw [sub_apply, CStarModule.inner_sub_right, sub_nonneg]
 
-/-- The positive square root `CFC.sqrt T` of a positive operator `T : AdjointableMap A E E`
-satisfies `⟪CFC.sqrt T x, CFC.sqrt T y⟫_A = ⟪x, T y⟫_A`. -/
+/-- The positive square root {lean}`CFC.sqrt T` of a positive operator
+{lean}`T : AdjointableMap A E E` satisfies
+$`\langle \operatorname{sqrt}(T)(x), \operatorname{sqrt}(T)(y)\rangle_A = \langle x, T(y)\rangle_A`.
+-/
 theorem inner_sqrt_apply_sqrt_apply {T : AdjointableMap A E E} (hT : 0 ≤ T) (x y : E) :
     inner A (CFC.sqrt T x) (CFC.sqrt T y) = inner A x (T y) := by
   rw [← (CFC.sqrt T).adjoint_inner_right, ← star_eq_adjoint,
     (CFC.sqrt_nonneg T).isSelfAdjoint.star_eq, ← mul_apply_eq_comp, CFC.sqrt_mul_sqrt_self T hT]
 
-/-- For any rectangular adjointable map `S : AdjointableMap A E F`, `S* ∘ S` is positive in
-`AdjointableMap A E E` (completeness of `F` is not needed). -/
+/-- For any rectangular adjointable map {lean}`S : AdjointableMap A E F`, $`S^* \circ S` is positive
+in {lean}`AdjointableMap A E E` (completeness of {lean}`F` is not needed). -/
 @[simp]
 theorem adjoint_comp_self_nonneg (S : AdjointableMap A E F) :
     0 ≤ S.adjoint.comp S :=
@@ -1016,15 +1048,15 @@ theorem adjoint_comp_self_nonneg (S : AdjointableMap A E F) :
     rw [comp_apply, S.adjoint_inner_right]
     exact inner_self_nonneg
 
-/-- `T* T ≤ ‖T‖ ^ 2` in the C⋆-algebra `AdjointableMap A E E`, for a rectangular adjointable map
-`T : AdjointableMap A E F`. -/
+/-- $`T^* T \le \|T\|^2` in the C⋆-algebra {lean}`AdjointableMap A E E`, for a rectangular
+adjointable map {lean}`T : AdjointableMap A E F`. -/
 theorem adjoint_comp_self_le_algebraMap_norm_sq (T : AdjointableMap A E F) :
     T.adjoint.comp T ≤ algebraMap ℝ (AdjointableMap A E E) (‖T‖ ^ 2) := by
   simpa using IsSelfAdjoint.le_algebraMap_norm_self (T.adjoint.comp T)
     (adjoint_comp_self_nonneg T).isSelfAdjoint
 
-/-- Congruence of positivity along a rectangular adjointable map `S : AdjointableMap A E F`: if
-`0 ≤ T` on `F`, then `0 ≤ S* ∘ T ∘ S` on `E`. -/
+/-- Congruence of positivity along a rectangular adjointable map {lean}`S : AdjointableMap A E F`:
+if $`0 \le T` on {lean}`F`, then $`0 \le S^* \circ T \circ S` on {lean}`E`. -/
 theorem adjoint_conj_nonneg [CompleteSpace F] (S : AdjointableMap A E F)
     {T : AdjointableMap A F F} (hT : 0 ≤ T) :
     0 ≤ S.adjoint.comp (T.comp S) :=
@@ -1032,7 +1064,8 @@ theorem adjoint_conj_nonneg [CompleteSpace F] (S : AdjointableMap A E F)
     rw [comp_apply, comp_apply, S.adjoint_inner_right]
     exact nonneg_iff_forall_inner_nonneg.mp hT (S x)
 
-/-- For a self-adjoint adjointable operator `T`, `⟪x, T x⟫_A ≤ ‖T‖ • ⟪x, x⟫_A`. -/
+/-- For a self-adjoint adjointable operator {lean}`T`,
+$`\langle x, T(x)\rangle_A \le \|T\| \cdot \langle x, x\rangle_A`. -/
 theorem inner_map_self_le_norm_smul {T : AdjointableMap A E E} (hT : IsSelfAdjoint T) (x : E) :
     inner A x (T x) ≤ ‖T‖ • inner A x x := by
   have hsub : 0 ≤ inner A x ((algebraMap ℝ (AdjointableMap A E E) ‖T‖ - T) x) :=
@@ -1043,24 +1076,25 @@ theorem inner_map_self_le_norm_smul {T : AdjointableMap A E E} (hT : IsSelfAdjoi
 
 end Complete
 
-/-- For any rectangular adjointable map `S : AdjointableMap A E F`, `S ∘ S*` is positive in
-`AdjointableMap A F F` (completeness of `E` is not needed). -/
+/-- For any rectangular adjointable map {lean}`S : AdjointableMap A E F`, $`S \circ S^*` is positive
+in {lean}`AdjointableMap A F F` (completeness of {lean}`E` is not needed). -/
 @[simp]
 theorem self_comp_adjoint_nonneg [CompleteSpace F] (S : AdjointableMap A E F) :
     0 ≤ S.comp S.adjoint := by
   simpa only [adjoint_adjoint] using adjoint_comp_self_nonneg S.adjoint
 
-/-- Paschke's inequality for adjointable operators: `⟪T x, T x⟫_A ≤ ‖T‖ ^ 2 • ⟪x, x⟫_A` in `A`
-for every `T : AdjointableMap A E F` (no completeness of `E` or `F` is needed). -/
+/-- Paschke's inequality for adjointable operators:
+$`\langle T(x), T(x)\rangle_A \le \|T\|^2 \cdot \langle x, x\rangle_A` in {lean}`A` for every
+{lean}`T : AdjointableMap A E F` (no completeness of {lean}`E` or {lean}`F` is needed). -/
 theorem inner_map_map_le_norm_sq_smul (T : AdjointableMap A E F) (x : E) :
     inner A (T x) (T x) ≤ ‖T‖ ^ 2 • inner A x x := by
   simpa only [toContinuousLinearMap_apply, norm_toContinuousLinearMap] using
     CStarModule.inner_map_map_le_norm_sq_smul T.toContinuousLinearMap
       (fun a y ↦ by simpa only [toContinuousLinearMap_apply] using T.map_smul_coeff a y) x
 
-/-- An adjointable map `S : E → F` into a complete Hilbert C⋆-module has an adjointable right
-inverse if and only if `S ∘ S*` is strictly positive, that is positive and invertible, in the
-C⋆-algebra `L_A(F)`. -/
+/-- An adjointable map $`S : E \to F` into a complete Hilbert C⋆-module has an adjointable right
+inverse if and only if $`S \circ S^*` is strictly positive, that is positive and invertible, in the
+C⋆-algebra $`L_A(F)`. -/
 theorem isStrictlyPositive_self_comp_adjoint_iff [CompleteSpace F] {S : AdjointableMap A E F} :
     IsStrictlyPositive (S.comp S.adjoint) ↔ ∃ R : AdjointableMap A F E, S.comp R = .id A F := by
   refine ⟨fun h ↦ ⟨S.adjoint.comp ↑h.isUnit.unit⁻¹, ?_⟩, fun ⟨R, hR⟩ ↦ ?_⟩
@@ -1091,20 +1125,23 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
   [CStarModule Bᵐᵒᵖ E₁]
   [NormedAddCommGroup F₁] [NormedSpace ℂ F₁] [SMul Bᵐᵒᵖ F₁] [CStarModule Bᵐᵒᵖ F₁]
 
-/-- Right-module form of `nonneg_iff_forall_inner_nonneg`: `0 ≤ T` in `AdjointableMap Bᵐᵒᵖ E₁ E₁`
-if and only if `0 ≤ ⟨x, T x⟩_B` in `B` for every `x : E₁`. -/
+/-- Right-module form of {name}`nonneg_iff_forall_inner_nonneg`: $`0 \le T` in
+{lean}`AdjointableMap Bᵐᵒᵖ E₁ E₁` if and only if $`0 \le \langle x, T x\rangle_B` in {lean}`B` for
+every $`x : E_1`. -/
 theorem nonneg_iff_forall_unop_inner_nonneg [CompleteSpace E₁] {T : AdjointableMap Bᵐᵒᵖ E₁ E₁} :
     0 ≤ T ↔ ∀ x : E₁, 0 ≤ unop (inner Bᵐᵒᵖ x (T x)) := by
   simp_rw [nonneg_iff_forall_inner_nonneg, ← unop_nonneg]
 
-/-- Right-module form of `le_iff_forall_inner_le`: `S ≤ T` in `AdjointableMap Bᵐᵒᵖ E₁ E₁`
-if and only if `⟨x, S x⟩_B ≤ ⟨x, T x⟩_B` in `B` for every `x : E₁`. -/
+/-- Right-module form of {name}`le_iff_forall_inner_le`: $`S \le T` in
+{lean}`AdjointableMap Bᵐᵒᵖ E₁ E₁` if and only if
+$`\langle x, S x\rangle_B \le \langle x, T x\rangle_B` in {lean}`B` for every $`x : E_1`. -/
 theorem le_iff_forall_unop_inner_le [CompleteSpace E₁] {S T : AdjointableMap Bᵐᵒᵖ E₁ E₁} :
     S ≤ T ↔ ∀ x : E₁, unop (inner Bᵐᵒᵖ x (S x)) ≤ unop (inner Bᵐᵒᵖ x (T x)) := by
   simp_rw [le_iff_forall_inner_le, ← unop_le_unop]
 
-/-- Right-module form of Paschke's inequality: `⟨T x, T x⟩_B ≤ ‖T‖ ^ 2 • ⟨x, x⟩_B` (no completeness
-of `E₁` or `F₁` is needed). -/
+/-- Right-module form of Paschke's inequality:
+$`\langle T x, T x\rangle_B \le \|T\|^2 \cdot \langle x, x\rangle_B` (no completeness of {lean}`E₁`
+or {lean}`F₁` is needed). -/
 theorem unop_inner_map_map_le_norm_sq_smul (T : AdjointableMap Bᵐᵒᵖ E₁ F₁) (x : E₁) :
     unop (inner Bᵐᵒᵖ (T x) (T x)) ≤ ‖T‖ ^ 2 • unop (inner Bᵐᵒᵖ x x) := by
   simpa only [unop_smul] using unop_le_unop.mpr (inner_map_map_le_norm_sq_smul T x)
@@ -1121,15 +1158,16 @@ variable {A E : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule
   [PartialOrder A] [Norm A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
 
-/-- For an adjointable star projection `P`, `⟪P x, P y⟫_A = ⟪x, P y⟫_A`. -/
+/-- For an adjointable star projection {lean}`P`,
+$`\langle P(x), P(y)\rangle_A = \langle x, P(y)\rangle_A`. -/
 theorem inner_map_map_eq_inner_map_right_of_isStarProjection {P : AdjointableMap A E E}
     (hP : IsStarProjection P) (x y : E) :
     inner A (P x) (P y) = inner A x (P y) := by
   rw [← P.adjoint_inner_right, ← star_eq_adjoint, hP.isSelfAdjoint.star_eq, ← mul_apply_eq_comp,
     hP.isIdempotentElem.eq]
 
-/-- Orthogonal inner-product decomposition along an adjointable star projection `P`:
-`⟪x, y⟫_A = ⟪P x, P y⟫_A + ⟪(1 - P) x, (1 - P) y⟫_A`. -/
+/-- Orthogonal inner-product decomposition along an adjointable star projection {lean}`P`:
+$`\langle x, y\rangle_A = \langle P(x), P(y)\rangle_A + \langle (1 - P)(x), (1 - P)(y)\rangle_A`. -/
 theorem inner_eq_add_inner_one_sub_of_isStarProjection {P : AdjointableMap A E E}
     (hP : IsStarProjection P) (x y : E) :
     inner A x y = inner A (P x) (P y) + inner A ((1 - P) x) ((1 - P) y) := by
@@ -1137,15 +1175,16 @@ theorem inner_eq_add_inner_one_sub_of_isStarProjection {P : AdjointableMap A E E
     inner_map_map_eq_inner_map_right_of_isStarProjection hP.one_sub,
     ← CStarModule.inner_add_right, ← add_apply, add_sub_cancel, one_apply_eq_self]
 
-/-- The range of an adjointable star projection `P` is orthogonal to the range of `1 - P`:
-`⟪P x, y - P y⟫_A = 0`. -/
+/-- The range of an adjointable star projection {lean}`P` is orthogonal to the range of $`1 - P`:
+$`\langle P(x), y - P(y)\rangle_A = 0`. -/
 theorem inner_map_sub_map_eq_zero_of_isStarProjection {P : AdjointableMap A E E}
     (hP : IsStarProjection P) (x y : E) :
     inner A (P x) (y - P y) = 0 := by
   rw [← P.adjoint_inner_right, ← star_eq_adjoint, hP.isSelfAdjoint.star_eq, map_sub,
     ← mul_apply_eq_comp, hP.isIdempotentElem.eq, sub_self, CStarModule.inner_zero_right]
 
-/-- The range of an adjointable idempotent `P` is its fixed-point locus `{x | P x = x}`. -/
+/-- The range of an adjointable idempotent {lean}`P` is its fixed-point locus {lean}`{x | P x = x}`.
+-/
 theorem range_eq_of_isIdempotentElem {P : AdjointableMap A E E} (hP : IsIdempotentElem P) :
     Set.range P = {x : E | P x = x} :=
   Set.ext fun x ↦ by
@@ -1155,7 +1194,7 @@ theorem range_eq_of_isIdempotentElem {P : AdjointableMap A E E} (hP : IsIdempote
         (ContinuousLinearMap.IsIdempotentElem.toLinearMap (hP.map toContinuousLinearMapAlgHom))
         (x := x)
 
-/-- The range of an adjointable idempotent is norm-closed (without completeness of `E`). -/
+/-- The range of an adjointable idempotent is norm-closed (without completeness of {lean}`E`). -/
 theorem isClosed_range_of_isIdempotentElem {P : AdjointableMap A E E} (hP : IsIdempotentElem P) :
     IsClosed (Set.range P) := by
   simpa only [toContinuousLinearMapAlgHom_apply, ContinuousLinearMap.range_toLinearMap,
@@ -1163,8 +1202,8 @@ theorem isClosed_range_of_isIdempotentElem {P : AdjointableMap A E E} (hP : IsId
     ContinuousLinearMap.IsIdempotentElem.isClosed_range (hP.map toContinuousLinearMapAlgHom)
 
 
-/-- An adjointable endomorphism `P` is a star projection (`P * P = P` and `P* = P`) if and only if
-`⟪P x, y⟫_A = ⟪P x, P y⟫_A` for all `x, y : E`. -/
+/-- An adjointable endomorphism {lean}`P` is a star projection ($`P \cdot P = P` and $`P^* = P`) if
+and only if $`\langle P(x), y\rangle_A = \langle P(x), P(y)\rangle_A` for all $`x, y : E`. -/
 theorem isStarProjection_iff_forall_inner {P : AdjointableMap A E E} :
     IsStarProjection P ↔ ∀ x y : E, inner A (P x) y = inner A (P x) (P y) := by
   refine ⟨fun hP x y ↦ ?_, fun h ↦ ?_⟩
@@ -1178,8 +1217,9 @@ theorem isStarProjection_iff_forall_inner {P : AdjointableMap A E E} :
     refine ⟨ext fun x ↦ CStarModule.ext_inner_right (A := A) fun y ↦ ?_, hsa⟩
     rw [mul_apply_eq_comp, ← P.adjoint_inner_right, ← star_eq_adjoint, hsa.star_eq, ← h x y]
 
-/-- For an idempotent adjointable endomorphism `Q` and any adjointable `P` into its domain,
-`Q ∘ P = P` if and only if the range of `P` is contained in the range of `Q`. -/
+/-- For an idempotent adjointable endomorphism {lean}`Q` and any adjointable {lean}`P` into its
+domain, $`Q \circ P = P` if and only if the range of {lean}`P` is contained in the range of
+{lean}`Q`. -/
 theorem comp_eq_right_iff_range_subset_of_isIdempotentElem
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
     {P : AdjointableMap A F E} {Q : AdjointableMap A E E} (hQ : IsIdempotentElem Q) :
@@ -1190,8 +1230,8 @@ theorem comp_eq_right_iff_range_subset_of_isIdempotentElem
   · obtain ⟨z, hz⟩ := h ⟨x, rfl⟩
     rw [comp_apply, ← hz, ← mul_apply_eq_comp, hQ.eq]
 
-/-- For an idempotent adjointable endomorphism `Q`, `Q * P = P` if and only if the range of `P` is
-contained in the range of `Q`. -/
+/-- For an idempotent adjointable endomorphism {lean}`Q`, $`Q \cdot P = P` if and only if the range
+of {lean}`P` is contained in the range of {lean}`Q`. -/
 theorem mul_eq_right_iff_range_subset_of_isIdempotentElem {P Q : AdjointableMap A E E}
     (hQ : IsIdempotentElem Q) :
     Q * P = P ↔ Set.range P ⊆ Set.range Q :=
@@ -1224,14 +1264,15 @@ section CStarProjections
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
 
-/-- An adjointable star projection decreases diagonal inner products: `⟪P x, P x⟫_A ≤ ⟪x, x⟫_A`. -/
+/-- An adjointable star projection decreases diagonal inner products:
+$`\langle P(x), P(x)\rangle_A \le \langle x, x\rangle_A`. -/
 theorem inner_map_map_le_of_isStarProjection {P : AdjointableMap A E E}
     (hP : IsStarProjection P) (x : E) :
     inner A (P x) (P x) ≤ inner A x x := by
   rw [inner_eq_add_inner_one_sub_of_isStarProjection hP x x]
   exact le_add_of_nonneg_right inner_self_nonneg
 
-/-- Every adjointable star projection is contractive on vectors: `‖P x‖ ≤ ‖x‖`. -/
+/-- Every adjointable star projection is contractive on vectors: {lean}`‖P x‖ ≤ ‖x‖`. -/
 theorem norm_apply_le_of_isStarProjection {P : AdjointableMap A E E}
     (hP : IsStarProjection P) (x : E) :
     ‖P x‖ ≤ ‖x‖ :=

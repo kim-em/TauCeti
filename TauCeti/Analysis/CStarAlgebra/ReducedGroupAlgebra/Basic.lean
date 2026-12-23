@@ -11,6 +11,9 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
 public import TauCeti.Analysis.InnerProductSpace.Operator.VectorFunctional
 public import TauCeti.Analysis.Normed.Lp.LeftTranslation
 public import TauCeti.Analysis.Normed.Lp.OperatorScalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left-regular unitaries of a discrete group
@@ -51,7 +54,7 @@ averaging argument for the reduced C⋆-algebras of free groups.
 
 ## References
 
-* P. de la Harpe, *On simplicity of reduced C*-algebras of groups*, Bull. Lond. Math. Soc. 39
+* P. de la Harpe, _On simplicity of reduced C\*-algebras of groups_, Bull. Lond. Math. Soc. 39
   (2007), 1–26, §2 and the proof of Theorem 14.
 -/
 public section
@@ -64,50 +67,54 @@ namespace lp
 
 variable (𝕜 Γ : Type*) [RCLike 𝕜] [Group Γ]
 
-/-- The **left-regular unitary representation** of a group `Γ` on `ℓ²(Γ, 𝕜)`: the element `g` acts
-by the unitary `(λ_g ξ)(h) = ξ(g⁻¹ h)`. It is left translation `lp.leftTranslation`, read as a
+/-- The *left-regular unitary representation* of a group {lean}`Γ` on
+$`\mathcal{l}^2(\Gamma, \mathbb{k})`: the element $`g` acts by the unitary
+$`(\lambda_g \xi)(h) = \xi(g^{-1} h)`. It is left translation {name}`lp.leftTranslation`, read as a
 unitary element of the C⋆-algebra of bounded operators. -/
 def leftRegular : Γ →* unitary (ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) :=
   Unitary.linearIsometryEquiv.symm.toMonoidHom.comp (leftTranslation 2 𝕜)
 
 variable {𝕜 Γ}
 
-/-- The left-regular unitary `λ_g` is left translation by `g`. -/
+/-- The left-regular unitary $`\lambda_g` is left translation by {lean}`g`. -/
 theorem coe_leftRegular (g : Γ) :
     (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) =
       ((leftTranslation 2 𝕜 g : ℓ²(Γ, 𝕜) ≃ₗᵢ[𝕜] ℓ²(Γ, 𝕜)) : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) :=
   (rfl)
 
-/-- The coordinates of `λ_g ξ` are `(λ_g ξ)(h) = ξ(g⁻¹ h)`. -/
+/-- The coordinates of $`\lambda_g \xi` are $`(\lambda_g \xi)(h) = \xi(g^{-1} h)`. -/
 @[simp]
 theorem leftRegular_apply_apply (g : Γ) (ξ : ℓ²(Γ, 𝕜)) (h : Γ) :
     (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) ξ h = ξ (g⁻¹ * h) := by
   rw [coe_leftRegular]
   simp [leftTranslation_apply]
 
-/-- The left-regular unitary `λ_g` sends the point mass at `h` to the point mass at `g h`. -/
+/-- The left-regular unitary $`\lambda_g` sends the point mass at {lean}`h` to the point mass at
+$`g h`. -/
 @[simp]
 theorem leftRegular_single [DecidableEq Γ] (g h : Γ) (c : 𝕜) :
     (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) (lp.single 2 h c) = lp.single 2 (g * h) c := by
   rw [coe_leftRegular]
   simp [leftTranslation_single]
 
-/-- The inverse of the left-regular unitary `λ_g` acts by `(λ_g⁻¹ ξ)(h) = ξ(g h)`. -/
+/-- The inverse of the left-regular unitary $`\lambda_g` acts by
+$`(\lambda_g^{-1} \xi)(h) = \xi(g h)`. -/
 @[simp]
 theorem inv_leftRegular_apply_apply (g : Γ) (ξ : ℓ²(Γ, 𝕜)) (h : Γ) :
     (((leftRegular 𝕜 Γ g)⁻¹ : unitary (ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜))) : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) ξ h =
       ξ (g * h) := by
   rw [← map_inv, leftRegular_apply_apply, inv_inv]
 
-/-- The inverse of the left-regular unitary `λ_g` sends the point mass at `h` to the point mass at
-`g⁻¹ h`. -/
+/-- The inverse of the left-regular unitary $`\lambda_g` sends the point mass at {lean}`h` to the
+point mass at $`g^{-1} h`. -/
 @[simp]
 theorem inv_leftRegular_single [DecidableEq Γ] (g h : Γ) (c : 𝕜) :
     (((leftRegular 𝕜 Γ g)⁻¹ : unitary (ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜))) : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜))
       (lp.single 2 h c) = lp.single 2 (g⁻¹ * h) c := by
   rw [← map_inv, leftRegular_single]
 
-/-- The adjoint of the left-regular unitary `λ_g` is its inverse `λ_g⁻¹ = λ_{g⁻¹}`. -/
+/-- The adjoint of the left-regular unitary $`\lambda_g` is its inverse
+$`\lambda_g^{-1} = \lambda_{g^{-1}}`. -/
 @[simp]
 theorem star_leftRegular (g : Γ) :
     star (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) =
@@ -119,41 +126,45 @@ section CanonicalTrace
 
 variable (𝕜 Γ) [DecidableEq Γ]
 
-/-- The **canonical trace** `τ(x) = ⟪δ_1, x δ_1⟫` on the bounded operators of `ℓ²(Γ, 𝕜)`: the vector
-functional `TauCeti.vectorFunctional` of the point mass `δ_1` at the identity. It takes the value
-`1` at the unit, and on the reduced group C⋆-algebra it is tracial (`lp.canonicalTrace_mul_comm`).
+/-- The *canonical trace* $`\tau(x) = \langle \delta_1, x \delta_1 \rangle` on the bounded operators
+of $`\mathcal{l}^2(\Gamma, \mathbb{k})`: the vector functional {name}`TauCeti.vectorFunctional` of
+the point mass $`\delta_1` at the identity. It takes the value $`1` at the unit, and on the reduced
+group C⋆-algebra it is tracial ({forward}`lp.canonicalTrace_mul_comm`).
 -/
 def canonicalTrace : (ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) →L[𝕜] 𝕜 :=
   TauCeti.vectorFunctional (lp.single 2 (1 : Γ) (1 : 𝕜)) (lp.single 2 (1 : Γ) (1 : 𝕜))
 
 variable {𝕜 Γ}
 
-/-- The canonical trace is the vector functional `τ(x) = ⟪δ_1, x δ_1⟫`. -/
+/-- The canonical trace is the vector functional $`\tau(x) = \langle \delta_1, x \delta_1 \rangle`.
+-/
 theorem canonicalTrace_apply (x : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) :
     canonicalTrace 𝕜 Γ x = ⟪lp.single 2 (1 : Γ) (1 : 𝕜), x (lp.single 2 (1 : Γ) (1 : 𝕜))⟫_𝕜 := by
   rw [canonicalTrace, TauCeti.vectorFunctional_apply]
 
-/-- The canonical trace of the left-regular unitary `λ_g` is `1` for `g = 1` and `0` otherwise. -/
+/-- The canonical trace of the left-regular unitary $`\lambda_g` is $`1` for $`g = 1` and $`0`
+otherwise.
+-/
 @[simp]
 theorem canonicalTrace_leftRegular (g : Γ) :
     canonicalTrace 𝕜 Γ (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) = if g = 1 then 1 else 0 := by
   rw [canonicalTrace_apply, leftRegular_single, mul_one, lp.inner_single_left]
   simp [lp.single_apply, Pi.single_apply, eq_comm]
 
-/-- The canonical trace takes the value `1` at the unit. -/
+/-- The canonical trace takes the value $`1` at the unit. -/
 @[simp]
 theorem canonicalTrace_one : canonicalTrace 𝕜 Γ 1 = 1 := by
   simpa using canonicalTrace_leftRegular (𝕜 := 𝕜) (1 : Γ)
 
-/-- The canonical trace of a finite combination `∑ c_g λ_g` of left-regular unitaries is the
-coefficient `c_1` of the identity. -/
+/-- The canonical trace of a finite combination $`\sum c_g \lambda_g` of left-regular unitaries is
+the coefficient $`c_1` of the identity. -/
 theorem canonicalTrace_finsuppSum_smul_leftRegular (c : Γ →₀ 𝕜) :
     canonicalTrace 𝕜 Γ (c.sum fun g a ↦ a • (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜))) =
       c 1 := by
   simp [map_finsuppSum, eq_comm]
 
-/-- **The canonical trace is tracial** on the reduced group C⋆-algebra, the C⋆-algebra generated by
-the left-regular unitaries: `τ(x y) = τ(y x)`. -/
+/-- *The canonical trace is tracial* on the reduced group C⋆-algebra, the C⋆-algebra generated by
+the left-regular unitaries: $`\tau(x y) = \tau(y x)`. -/
 theorem canonicalTrace_mul_comm {x y : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)}
     (hx : x ∈ TauCeti.generatedCStarAlgebra fun g ↦
       (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)))
@@ -201,9 +212,9 @@ theorem norm_canonicalTrace_apply_le (x : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, �
     _ ≤ ‖δ‖ * (‖x‖ * ‖δ‖) := mul_le_mul_of_nonneg_left (x.le_opNorm _) (norm_nonneg _)
     _ = ‖x‖ := by rw [hδ, one_mul, mul_one]
 
-/-- **Centering a finite combination of left-regular unitaries.** Every element `y` of the linear
-span of the `λ_g` differs from `τ(y) 1` by a combination of the `λ_f` with `f` in a finite set of
-nontrivial elements. -/
+/-- *Centering a finite combination of left-regular unitaries.* Every element {lean}`y` of the
+linear span of the $`\lambda_g` differs from $`\tau(y) 1` by a combination of the $`\lambda_f` with
+$`f` in a finite set of nontrivial elements. -/
 theorem exists_sub_canonicalTrace_smul_one_mem_span {y : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)}
     (hy : y ∈ Submodule.span 𝕜
       (Set.range fun g ↦ (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)))) :
@@ -233,8 +244,9 @@ theorem exists_sub_canonicalTrace_smul_one_mem_span {y : ℓ²(Γ, 𝕜) →L[�
 
 end CanonicalTrace
 
-/-- Conjugation by the left-regular unitary `λ_g` carries the coordinate projection onto `S` to the
-coordinate projection onto the translate `g S`: `λ_g P_S = P_{g S} λ_g`. -/
+/-- Conjugation by the left-regular unitary $`\lambda_g` carries the coordinate projection onto
+{lean}`S` to the coordinate projection onto the translate $`g S`:
+$`\lambda_g P_S = P_{g S} \lambda_g`. -/
 theorem leftRegular_mul_projection (g : Γ) (S : Set Γ) :
     (leftRegular 𝕜 Γ g : ℓ²(Γ, 𝕜) →L[𝕜] ℓ²(Γ, 𝕜)) *
         (default : HilbertBasis Γ 𝕜 ℓ²(Γ, 𝕜)).projection S =
@@ -248,8 +260,9 @@ theorem leftRegular_mul_projection (g : Γ) (S : Set Γ) :
       leftRegular_apply_apply]
   · rw [Set.indicator_of_notMem hh, Set.indicator_of_notMem (fun h' ↦ hh (Set.mem_preimage.1 h'))]
 
-/-- The compression `P_T λ_g P_S` vanishes when the translate `g S` is disjoint from `T`: the
-operator `λ_g` maps the sequences supported in `S` to sequences supported in `g S`. -/
+/-- The compression $`P_T \lambda_g P_S` vanishes when the translate $`g S` is disjoint from
+{lean}`T`: the operator $`\lambda_g` maps the sequences supported in {lean}`S` to sequences
+supported in $`g S`. -/
 theorem projection_mul_leftRegular_mul_projection_eq_zero_of_disjoint {g : Γ} {S T : Set Γ}
     (h : Disjoint ((g * ·) '' S) T) :
     (default : HilbertBasis Γ 𝕜 ℓ²(Γ, 𝕜)).projection T *

@@ -8,15 +8,17 @@ module
 public import TauCeti.Algebra.Algebra.Unitization
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.Nuclear
 
+set_option doc.verso true
+
 /-!
 # Exactness and the unitization
 
-A C*-algebra `A` is exact (`TauCeti.CStarAlgebra.IsExact`) if and only if its unitization
+A C⋆-algebra `A` is exact (`TauCeti.CStarAlgebra.IsExact`) if and only if its unitization
 `Unitization ℂ A` is (`TauCeti.CStarAlgebra.isExact_unitization_iff`).
 
 Both directions rest on the split extension `0 → A → A⁺ → ℂ → 0`. Write `ι : A → A⁺` for the
 inclusion and `e = Unitization.starMap 0 : A⁺ → A⁺`, `(r, a) ↦ (r, 0)`, for the idempotent star
-homomorphism through `ℂ`. For every C*-algebra `B` and every `x ∈ A⁺ ⊗min B`, the element
+homomorphism through `ℂ`. For every C⋆-algebra `B` and every `x ∈ A⁺ ⊗min B`, the element
 `x - (e ⊗ 1) x` lies in the image of `A ⊗min B`
 (`TauCeti.MinTensorProduct.sub_map_starMap_zero_mem_range`): on elementary tensors
 `a ⊗ b - e(a) ⊗ b = ι(a.snd) ⊗ b`, and the image of `A ⊗min B` is closed. So the kernel of
@@ -58,8 +60,9 @@ open CStarTensorProduct
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- For every `x ∈ A⁺ ⊗min B`, the element `x - (e ⊗ 1) x` comes from `A ⊗min B`, where
-`e = Unitization.starMap 0` is the star homomorphism `(r, a) ↦ (r, 0)` of `A⁺`. -/
+/-- For every $`x \in A^+ \otimes\min B`, the element $`x - (e \otimes 1) x` comes from
+$`A \otimes\min B`, where $`e`, defined as {lean}`Unitization.starMap (0 : A →⋆ₙₐ[ℂ] A)`, is the
+star homomorphism $`(r, a) \mapsto (r, 0)` of $`A^+`. -/
 theorem sub_map_starMap_zero_mem_range (x : MinTensorProduct (Unitization ℂ A) B) :
     x - map (Unitization.starMap (0 : A →⋆ₙₐ[ℂ] A)).toNonUnitalStarAlgHom
         (NonUnitalStarAlgHom.id ℂ B) x ∈
@@ -83,8 +86,9 @@ theorem sub_map_starMap_zero_mem_range (x : MinTensorProduct (Unitization ℂ A)
       simp only [map_add, hu, hu']
       abel
 
-/-- The kernel of `e ⊗ 1` on `A⁺ ⊗min B` is the image of `A ⊗min B`, where
-`e = Unitization.starMap 0` is the star homomorphism `(r, a) ↦ (r, 0)` of `A⁺`. -/
+/-- The kernel of $`e \otimes 1` on $`A^+ \otimes\min B` is the image of $`A \otimes\min B`, where
+$`e`, defined as {lean}`Unitization.starMap (0 : A →⋆ₙₐ[ℂ] A)`, is the star homomorphism
+$`(r, a) \mapsto (r, 0)` of $`A^+`. -/
 theorem map_starMap_zero_eq_zero_iff_mem_range (x : MinTensorProduct (Unitization ℂ A) B) :
     map (Unitization.starMap (0 : A →⋆ₙₐ[ℂ] A)).toNonUnitalStarAlgHom
         (NonUnitalStarAlgHom.id ℂ B) x = 0 ↔
@@ -105,9 +109,9 @@ open MinTensorProduct TwoSidedIdeal.Quotient
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- If the unitization `A⁺` is exact, then so is `A`: a kernel element of
-`A ⊗min B → A ⊗min (B/J)` comes from some `v ∈ A⁺ ⊗min J` with `(e ⊗ 1) v = 0`, hence from
-`A ⊗min J`. -/
+/-- If the unitization $`A^+` is exact, then so is {lean}`A`: a kernel element of
+$`A \otimes\min B \to A \otimes\min (B/J)` comes from some $`v \in A^+ \otimes\min J` with
+$`(e \otimes 1) v = 0`, hence from $`A \otimes\min J`. -/
 theorem IsExact.of_unitization [IsExact.{w} (Unitization ℂ A)] : IsExact.{w} A := by
   set ι := Unitization.inrNonUnitalStarAlgHom ℂ A
   set e := (Unitization.starMap (0 : A →⋆ₙₐ[ℂ] A)).toNonUnitalStarAlgHom
@@ -125,9 +129,10 @@ theorem IsExact.of_unitization [IsExact.{w} (Unitization ℂ A)] : IsExact.{w} A
   refine ⟨w, map_injective_left (φ := ι) Unitization.inr_injective ?_⟩
   rw [map_id_map_comm, hw, hv]
 
-/-- If `A` is exact, then so is its unitization `A⁺`: a kernel element `x` of
-`A⁺ ⊗min B → A⁺ ⊗min (B/J)` splits as `x - (e ⊗ 1) x`, handled by exactness of `A`, plus
-`(e ⊗ 1) x`, which factors through `ℂ ⊗min B` and is handled by exactness of `ℂ`. -/
+/-- If {lean}`A` is exact, then so is its unitization $`A^+`: a kernel element $`x` of
+$`A^+ \otimes\min B \to A^+ \otimes\min (B/J)` splits as $`x - (e \otimes 1) x`, handled by
+exactness of {lean}`A`, plus $`(e \otimes 1) x`, which factors through $`\mathbb{C} \otimes\min B`
+and is handled by exactness of $`\mathbb{C}`. -/
 instance IsExact.unitization [IsExact.{w} A] : IsExact.{w} (Unitization ℂ A) := by
   set ι := Unitization.inrNonUnitalStarAlgHom ℂ A
   set e := (Unitization.starMap (0 : A →⋆ₙₐ[ℂ] A)).toNonUnitalStarAlgHom
@@ -162,7 +167,7 @@ instance IsExact.unitization [IsExact.{w} A] : IsExact.{w} (Unitization ℂ A) :
     rw [← map_id_map_comm, hw', he]
   rw [map_add, h₁, h₂, hz, sub_add_cancel]
 
-/-- **Exactness and the unitization**: `A⁺` is exact if and only if `A` is. -/
+/-- *Exactness and the unitization*: $`A^+` is exact if and only if {lean}`A` is. -/
 theorem isExact_unitization_iff : IsExact.{w} (Unitization ℂ A) ↔ IsExact.{w} A :=
   ⟨fun _ ↦ .of_unitization, fun _ ↦ inferInstance⟩
 

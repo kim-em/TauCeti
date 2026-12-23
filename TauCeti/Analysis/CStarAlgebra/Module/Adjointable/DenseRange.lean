@@ -8,38 +8,48 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Range
 public import TauCeti.Analysis.CStarAlgebra.Module.Unitary
 public import Mathlib.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary of an adjointable map with dense range
 
-Let `T : E → F` be an adjointable operator between complete Hilbert C⋆-modules over `A`. The
-modulus `|T| = √(T* T)` satisfies `⟪|T| x, |T| y⟫_A = ⟪T x, T y⟫_A`, so the assignment
-`|T| x ↦ T x` is a well-defined map from the range of `|T|` to `F` that preserves `A`-valued inner
-products. When `T*` has dense range, so does `|T|`, and this map extends by continuity to all of
-`E` (`TauCeti.AdjointableMap.denseRange_abs_iff`, which rests on approximating `T*` by `T* T`).
-The extension `TauCeti.AdjointableMap.polarIsometry` is a linear isometry `V : E → F` with
-`V |T| = T` that preserves the `A`-valued inner product; its range is the closure of the range of
-`T`.
+Let $`T : E \to F` be an adjointable operator between complete Hilbert C⋆-modules over $`A`. The
+modulus $`|T| = \sqrt{T^* T}` satisfies
+$`\langle |T| x, |T| y \rangle_A = \langle T x, T y \rangle_A`, so the assignment
+$`|T| x \mapsto T x` is a well-defined map from the range of $`|T|` to $`F` that preserves
+$`A`-valued inner products. When $`T^*` has dense range, so does $`|T|`, and this map extends by
+continuity to all of $`E` ({name}`TauCeti.AdjointableMap.denseRange_abs_iff`, which rests on
+approximating $`T^*` by $`T^* T`). The extension {forward}`TauCeti.AdjointableMap.polarIsometry` is
+a linear isometry $`V : E \to F` with $`V |T| = T` that preserves the $`A`-valued inner product; its
+range is the closure of the range of $`T`.
 
-If `T` has dense range too, `V` is therefore surjective, and so a module unitary
-`TauCeti.AdjointableMap.polarUnitary : E ≅ F` with `T = U |T|`: an adjointable map with dense range
-whose adjoint also has dense range identifies its domain and codomain as Hilbert C⋆-modules. Unlike
-in Hilbert space, an injective adjointable map need not have a dense-range adjoint, which is why
-that hypothesis is stated separately. This identification is the last step of Kasparov's
-stabilization theorem.
+If $`T` has dense range too, $`V` is therefore surjective, and so a module unitary
+{forward}`TauCeti.AdjointableMap.polarUnitary` $`U` from $`E` onto $`F` with $`T = U |T|`: an
+adjointable map with dense range whose adjoint also has dense range identifies its domain and
+codomain as Hilbert C⋆-modules. Unlike in Hilbert space, an injective adjointable map need not have
+a dense-range adjoint, which is why that hypothesis is stated separately. This identification is the
+last step of Kasparov's stabilization theorem.
 
 ## Main declarations
 
-* `TauCeti.AdjointableMap.polarIsometry`: for `T*` with dense range, the linear isometry
-  `V : E → F` with `V (|T| x) = T x` (`polarIsometry_apply_abs`), preserving `A`-valued inner
-  products (`inner_polarIsometry_polarIsometry`), with range the closure of the range of `T`
-  (`range_polarIsometry`), and unique among continuous maps (`polarIsometry_unique`).
-* `TauCeti.AdjointableMap.polarUnitary`: for `T` and `T*` with dense range, the module unitary
-  `U : E ≅ F` with `U |T| = T` (`toAdjointableMap_polarUnitary_comp_abs`).
+* {forward}`TauCeti.AdjointableMap.polarIsometry`: for $`T^*` with dense range, the linear isometry
+  $`V : E \to F` with $`V(|T| x) = T x`
+  ({forward (full := TauCeti.AdjointableMap.polarIsometry_apply_abs)}`polarIsometry_apply_abs`),
+  preserving $`A`-valued inner products
+  ({forward (full := TauCeti.AdjointableMap.inner_polarIsometry_polarIsometry)}`inner_polarIsometry_polarIsometry`),
+  with range the closure of the range of $`T`
+  ({forward (full := TauCeti.AdjointableMap.range_polarIsometry)}`range_polarIsometry`), and unique
+  among continuous maps
+  ({forward (full := TauCeti.AdjointableMap.polarIsometry_unique)}`polarIsometry_unique`).
+* {forward}`TauCeti.AdjointableMap.polarUnitary`: for $`T` and $`T^*` with dense range, the module
+  unitary $`U : E \cong F` with $`U |T| = T`
+  ({forward (full := TauCeti.AdjointableMap.toAdjointableMap_polarUnitary_comp_abs)}`toAdjointableMap_polarUnitary_comp_abs`).
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_,
   Proposition 3.8.
 -/
 
@@ -53,14 +63,15 @@ variable {A E F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F] [CompleteSpace F]
 
-/-! ### The isometric part of `T` -/
+/-! ### The isometric part of $`T` -/
 
 section Isometry
 
-/-- For an adjointable map `T : E → F` whose adjoint has dense range, the linear isometry
-`V : E → F` with `V (|T| x) = T x` for all `x`: the continuous extension of `|T| x ↦ T x` from the
-dense range of `|T|`. It preserves `A`-valued inner products (`inner_polarIsometry_polarIsometry`),
-and its range is the closure of the range of `T` (`range_polarIsometry`). -/
+/-- For an adjointable map $`T : E \to F` whose adjoint has dense range, the linear isometry
+$`V : E \to F` with $`V(|T| x) = T x` for all $`x`: the continuous extension of $`|T| x \mapsto T x`
+from the dense range of $`|T|`. It preserves {lean}`A`-valued inner products
+({forward}`inner_polarIsometry_polarIsometry`), and its range is the closure of the range of
+{lean}`T` ({forward}`range_polarIsometry`). -/
 noncomputable def polarIsometry (T : AdjointableMap A E F) (hT : DenseRange T.adjoint) :
     E →ₗᵢ[ℂ] F :=
   T.toContinuousLinearMap.toLinearMap.extendOfIsometry
@@ -69,18 +80,19 @@ noncomputable def polarIsometry (T : AdjointableMap A E F) (hT : DenseRange T.ad
 
 variable (T : AdjointableMap A E F) (hT : DenseRange T.adjoint)
 
-/-- The isometric part of `T` sends `|T| x` to `T x`. -/
+/-- The isometric part of {lean}`T` sends $`|T| x` to {lean}`T x`. -/
 @[simp]
 theorem polarIsometry_apply_abs (x : E) : T.polarIsometry hT (T.abs x) = T x :=
   LinearMap.extendOfIsometry_eq _ _ _ x
 
-/-- The isometric part of `T` is the only continuous map sending `|T| x` to `T x` for every `x`. -/
+/-- The isometric part of {lean}`T` is the only continuous map sending $`|T| x` to $`T x` for every
+$`x`. -/
 theorem polarIsometry_unique {g : E → F} (hg : Continuous g) (h : ∀ x, g (T.abs x) = T x) :
     ⇑(T.polarIsometry hT) = g :=
   (denseRange_abs_iff.2 hT).equalizer (T.polarIsometry hT).continuous hg <|
     funext fun x ↦ by simp [h]
 
-/-- The isometric part of `T` preserves `A`-valued inner products. -/
+/-- The isometric part of {lean}`T` preserves {lean}`A`-valued inner products. -/
 @[simp]
 theorem inner_polarIsometry_polarIsometry (x y : E) :
     inner A (T.polarIsometry hT x) (T.polarIsometry hT y) = inner A x y := by
@@ -93,7 +105,7 @@ theorem inner_polarIsometry_polarIsometry (x y : E) :
   · exact CStarModule.continuous_inner
   · simp [inner_abs_abs]
 
-/-- The range of the isometric part of `T` is the closure of the range of `T`. -/
+/-- The range of the isometric part of {lean}`T` is the closure of the range of {lean}`T`. -/
 theorem range_polarIsometry : Set.range (T.polarIsometry hT) = closure (Set.range T) := by
   have hrange : Set.range T ⊆ Set.range (T.polarIsometry hT) := by
     rintro _ ⟨x, rfl⟩
@@ -119,9 +131,9 @@ theorem polarIsometry_surjective (hT : DenseRange T) (hT' : DenseRange T.adjoint
     Function.Surjective (T.polarIsometry hT') := by
   rw [← Set.range_eq_univ, range_polarIsometry, hT.closure_range]
 
-/-- **The unitary of an adjointable map with dense range.** If an adjointable map `T : E → F`
-between complete Hilbert C⋆-modules has dense range and its adjoint has dense range too, then `E`
-and `F` are unitarily isomorphic through the unitary `U` with `U |T| = T`. -/
+/-- *The unitary of an adjointable map with dense range.* If an adjointable map $`T : E \to F`
+between complete Hilbert C⋆-modules has dense range and its adjoint has dense range too, then
+{lean}`E` and {lean}`F` are unitarily isomorphic through the unitary $`U` with $`U |T| = T`. -/
 noncomputable def polarUnitary (hT : DenseRange T) (hT' : DenseRange T.adjoint) :
     CStarModuleUnitary A E F where
   toLinearIsometryEquiv :=
@@ -132,20 +144,21 @@ theorem coe_polarUnitary (hT : DenseRange T) (hT' : DenseRange T.adjoint) :
     ⇑(T.polarUnitary hT hT') = T.polarIsometry hT' :=
   LinearIsometryEquiv.coe_ofSurjective _ (polarIsometry_surjective T hT hT')
 
-/-- The unitary of `T` sends `|T| x` to `T x`. -/
+/-- The unitary of {lean}`T` sends $`|T| x` to {lean}`T x`. -/
 @[simp]
 theorem polarUnitary_apply_abs (hT : DenseRange T) (hT' : DenseRange T.adjoint) (x : E) :
     T.polarUnitary hT hT' (T.abs x) = T x := by
   rw [coe_polarUnitary, polarIsometry_apply_abs]
 
-/-- The inverse of the unitary of `T` sends `T x` to `|T| x`. -/
+/-- The inverse of the unitary of {lean}`T` sends {lean}`T x` to $`|T| x`. -/
 @[simp]
 theorem polarUnitary_symm_apply_apply (hT : DenseRange T) (hT' : DenseRange T.adjoint) (x : E) :
     (T.polarUnitary hT hT').symm (T x) = T.abs x := by
   rw [CStarModuleUnitary.symm_apply_eq, polarUnitary_apply_abs]
 
-/-- **Polar decomposition with a unitary.** An adjointable map `T` with dense range whose adjoint
-has dense range is `T = U |T|` for the module unitary `U = T.polarUnitary hT hT'`. -/
+/-- *Polar decomposition with a unitary.* An adjointable map {lean}`T` with dense range whose
+adjoint has dense range is $`T = U |T|` for the module unitary $`U =` {lean}`T.polarUnitary hT hT'`.
+-/
 theorem toAdjointableMap_polarUnitary_comp_abs (hT : DenseRange T)
     (hT' : DenseRange T.adjoint) :
     (T.polarUnitary hT hT').toAdjointableMap.comp T.abs = T :=

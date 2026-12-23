@@ -9,40 +9,44 @@ public import TauCeti.Analysis.CStarAlgebra.State.AmenableTrace.Basic
 import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.NormUnitalization
 import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.TwoNormUnitalization
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unital approximants of amenable traces
 
-On a unital C⋆-algebra `A`, the completely positive contractions `φ : A → M_k` in the definitions
-of amenable, quasidiagonal and uniform amenable traces may be taken unital, `φ(1) = 1`, as soon as
-`τ(1) = 1`. A unital completely positive map into `M_k` is contractive, so one direction is
-immediate.
+On a unital C⋆-algebra $`A`, the completely positive contractions $`\varphi : A \to M_k` in the
+definitions of amenable, quasidiagonal and uniform amenable traces may be taken unital,
+$`\varphi(1) = 1`, as soon as $`\tau(1) = 1`. A unital completely positive map into $`M_k` is
+contractive, so one direction is immediate.
 
-For the other, apply the definition to `F ∪ {1}`; then `tr_k φ(1)` is close to `τ(1) = 1`.
+For the other, apply the definition to $`F \cup \{1\}`; then $`tr_k \varphi(1)` is close to
+$`\tau(1) = 1`.
 
 * For amenable and uniform amenable traces, the 2-norm unitalization
-  (`CompletelyPositiveMap.exists_unital_normalizedTwoNorm_sub_le`) replaces `φ` by a unital `ψ`
-  into the same `M_k`, with 2-norm defects and trace recovery errors changed by `O(δ^{1/2})`, where
-  `1 - δ ≤ re tr_k φ(1)`.
-* For quasidiagonal traces, the 2-norm unitalization does not control operator-norm defects.
-  Instead `φ(1)` is almost a projection, as `‖φ(1) - φ(1)²‖` is the norm defect of `φ` at `(1, 1)`,
-  and the norm unitalization
-  (`CompletelyPositiveMap.exists_unital_normalizedTrace_sub_le`) compresses `φ` to the corner of
-  the spectral projection `χ_{[1/2, ∞)}(φ(1))`, of size `r ≤ k`, and renormalizes it. This keeps
-  the norm defects and the trace recovery errors up to `O(η^{1/2})`, `η` being the error of `φ`
-  on `F ∪ {1}`.
+  ({name}`CompletelyPositiveMap.exists_unital_normalizedTwoNorm_sub_le`) replaces $`\varphi` by a
+  unital $`\psi` into the same $`M_k`, with 2-norm defects and trace recovery errors changed by
+  $`O(\delta^{1/2})`, where $`1 - \delta \le re tr_k \varphi(1)`.
+* For quasidiagonal traces, the 2-norm unitalization does not control operator-norm defects. Instead
+  $`\varphi(1)` is almost a projection, as $`\|\varphi(1) - \varphi(1)^2\|` is the norm defect of
+  $`\varphi` at $`(1, 1)`, and the norm unitalization
+  ({name}`CompletelyPositiveMap.exists_unital_normalizedTrace_sub_le`) compresses $`\varphi` to the
+  corner of the spectral projection $`\chi_{[1/2, \infty)}(\varphi(1))`, of size $`r \le k`, and
+  renormalizes it. This keeps the norm defects and the trace recovery errors up to $`O(\eta^{1/2})`,
+  $`\eta` being the error of $`\varphi` on $`F \cup \{1\}`.
 
 ## Main results
 
-* `PositiveContinuousLinearMap.isAmenableTrace_iff_exists_unital`,
-  `PositiveContinuousLinearMap.isQuasidiagonalTrace_iff_exists_unital` and
-  `PositiveContinuousLinearMap.isUniformAmenableTrace_iff_exists_unital`: for `τ(1) = 1`, each of
-  the three properties holds exactly when its approximants can be taken unital completely
-  positive.
+* {forward}`PositiveContinuousLinearMap.isAmenableTrace_iff_exists_unital`,
+  {forward}`PositiveContinuousLinearMap.isQuasidiagonalTrace_iff_exists_unital` and
+  {forward}`PositiveContinuousLinearMap.isUniformAmenableTrace_iff_exists_unital`: for
+  $`\tau(1) = 1`, each of the three properties holds exactly when its approximants can be taken
+  unital completely positive.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*,
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_,
   Mem. Amer. Math. Soc. 184 (2006), no. 865; arXiv:math/0304009v2, Lemma 2.7.
 -/
 
@@ -57,8 +61,8 @@ open CStarMatrix
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {τ : A →P[ℂ] ℂ}
 
-/-- An error `η ∈ (0, 1/8]` with `η + Cη^{1/2} < ε`, used to choose the error of the given
-approximants. -/
+/-- An error $`\eta \in (0, 1/8]` with $`\eta + C\eta^{1/2} < \varepsilon`, used to choose the error
+of the given approximants. -/
 private theorem exists_add_mul_sqrt_lt (C : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 8 ∧ η + C * √η < ε := by
   have hc : Continuous fun η : ℝ ↦ η + C * √η := by fun_prop
@@ -69,9 +73,10 @@ private theorem exists_add_mul_sqrt_lt (C : ℝ) {ε : ℝ} (hε : 0 < ε) :
     (((h1.and h2).filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Set.Ioi 0))).exists
   exact ⟨η, h3, h2.le, h1⟩
 
-/-- **Unital approximants of amenable traces.** If `τ(1) = 1`, then `τ` is amenable exactly when
-for every finite `F ⊆ A` and `ε > 0` some unital completely positive `φ : A → M_k` satisfies
-`‖φ(ab) - φ(a)φ(b)‖₂ < ε` and `|tr_k(φ(a)) - τ(a)| < ε` for all `a, b ∈ F`. -/
+/-- *Unital approximants of amenable traces.* If $`\tau(1) = 1`, then {lean}`τ` is amenable exactly
+when for every finite $`F \subseteq A` and $`\varepsilon > 0` some unital completely positive
+$`\varphi : A \to M_k` satisfies $`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 < \varepsilon` and
+$`|tr_k(\varphi(a)) - \tau(a)| < \varepsilon` for all $`a, b \in F`. -/
 theorem isAmenableTrace_iff_exists_unital (hτ : τ 1 = 1) : τ.IsAmenableTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ),
       φ 1 = 1 ∧ (∀ a ∈ F, ∀ b ∈ F, normalizedTwoNorm (φ (a * b) - φ a * φ b) < ε) ∧
@@ -108,10 +113,11 @@ theorem isAmenableTrace_iff_exists_unital (hτ : τ 1 = 1) : τ.IsAmenableTrace 
   · obtain ⟨k, φ, hφ1, hmul, htr⟩ := h F ε hε
     exact ⟨k, φ, CompletelyPositiveMapClass.norm_map_le_of_map_one φ hφ1, hmul, htr⟩
 
-/-- **Unital approximants of uniform amenable traces.** If `τ(1) = 1`, then `τ` is uniform
-amenable exactly when for every finite `F ⊆ A` and `ε > 0` some unital completely positive
-`φ : A → M_k` satisfies `‖φ(ab) - φ(a)φ(b)‖₂ < ε` for all `a, b ∈ F` and
-`|tr_k(φ(a)) - τ(a)| ≤ ε‖a‖` for all `a ∈ A`. -/
+/-- *Unital approximants of uniform amenable traces.* If $`\tau(1) = 1`, then {lean}`τ` is uniform
+amenable exactly when for every finite $`F \subseteq A` and $`\varepsilon > 0` some unital
+completely positive $`\varphi : A \to M_k` satisfies
+$`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 < \varepsilon` for all $`a, b \in F` and
+$`|tr_k(\varphi(a)) - \tau(a)| \le \varepsilon\|a\|` for all $`a \in A`. -/
 theorem isUniformAmenableTrace_iff_exists_unital (hτ : τ 1 = 1) : τ.IsUniformAmenableTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ),
       φ 1 = 1 ∧ (∀ a ∈ F, ∀ b ∈ F, normalizedTwoNorm (φ (a * b) - φ a * φ b) < ε) ∧
@@ -143,9 +149,11 @@ theorem isUniformAmenableTrace_iff_exists_unital (hτ : τ 1 = 1) : τ.IsUniform
   · obtain ⟨k, φ, hφ1, hmul, htr⟩ := h F ε hε
     exact ⟨k, φ, CompletelyPositiveMapClass.norm_map_le_of_map_one φ hφ1, hmul, htr⟩
 
-/-- **Unital approximants of quasidiagonal traces.** If `τ(1) = 1`, then `τ` is quasidiagonal
-exactly when for every finite `F ⊆ A` and `ε > 0` some unital completely positive `φ : A → M_k`
-satisfies `‖φ(ab) - φ(a)φ(b)‖ < ε` and `|tr_k(φ(a)) - τ(a)| < ε` for all `a, b ∈ F`. -/
+/-- *Unital approximants of quasidiagonal traces.* If $`\tau(1) = 1`, then {lean}`τ` is
+quasidiagonal exactly when for every finite $`F \subseteq A` and $`\varepsilon > 0` some unital
+completely positive $`\varphi : A \to M_k` satisfies
+$`\|\varphi(ab) - \varphi(a)\varphi(b)\| < \varepsilon` and
+$`|tr_k(\varphi(a)) - \tau(a)| < \varepsilon` for all $`a, b \in F`. -/
 theorem isQuasidiagonalTrace_iff_exists_unital (hτ : τ 1 = 1) : τ.IsQuasidiagonalTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ),
       φ 1 = 1 ∧ (∀ a ∈ F, ∀ b ∈ F, ‖φ (a * b) - φ a * φ b‖ < ε) ∧

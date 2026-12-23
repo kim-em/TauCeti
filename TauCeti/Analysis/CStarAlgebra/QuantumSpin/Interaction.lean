@@ -7,49 +7,66 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.QuantumSpin.GibbsState
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interactions of quantum spin systems and their finite-volume theory
 
-An *interaction* `Φ` of a quantum spin system assigns to every finite region `X` of the site set
-`L` a self-adjoint observable `Φ X` of the local algebra `A_X`, the energy of the sites of `X`
-interacting with each other, `QuantumSpin.Interaction`. The empty region carries no energy.
+An _interaction_ $`\Phi` of a quantum spin system assigns to every finite region $`X` of the site
+set $`L` a self-adjoint observable $`\Phi X` of the local algebra $`A_X`, the energy of the sites of
+$`X` interacting with each other,
+{forward (full := TauCeti.QuantumSpin.Interaction)}`QuantumSpin.Interaction`. The empty region
+carries no energy.
 
-The *local Hamiltonian* of a finite region `Λ` is the total energy of the interactions inside it,
-`H_Φ(Λ) = ∑_{X ⊆ Λ} Φ X`, each term included into `A_Λ`,
-`QuantumSpin.Interaction.localHamiltonian`. It is self-adjoint. For `Λ ⊆ Λ'` it splits as the
-inclusion of `H_Φ(Λ)` plus the interactions of `Λ'` that leave `Λ`,
-`QuantumSpin.Interaction.localHamiltonian_eq_inclusion_add`. Only interactions meeting the
-support of an observable fail to commute with it, so the commutator `[H_Φ(Λ'), a]` with an
-observable `a` of `A_Λ` is the sum of the commutators `[Φ X, a]` over the regions `X ⊆ Λ'` that
-meet `Λ`, `QuantumSpin.Interaction.localHamiltonian_mul_inclusion_sub_inclusion_mul`.
+The _local Hamiltonian_ of a finite region $`\Lambda` is the total energy of the interactions inside
+it, $`H_{\Phi}(\Lambda) = \sum_{X \subseteq \Lambda} \Phi X`, each term included into
+$`A_{\Lambda}`,
+{forward (full := TauCeti.QuantumSpin.Interaction.localHamiltonian)}`QuantumSpin.Interaction.localHamiltonian`.
+It is self-adjoint. For $`\Lambda \subseteq \Lambda'` it splits as the inclusion of
+$`H_{\Phi}(\Lambda)` plus the interactions of $`\Lambda'` that leave $`\Lambda`,
+{forward (full := TauCeti.QuantumSpin.Interaction.localHamiltonian_eq_inclusion_add)}`QuantumSpin.Interaction.localHamiltonian_eq_inclusion_add`.
+Only interactions meeting the support of an observable fail to commute with it, so the commutator
+$`[H_{\Phi}(\Lambda'), a]` with an observable $`a` of $`A_{\Lambda}` is the sum of the commutators
+$`[\Phi X, a]` over the regions $`X \subseteq \Lambda'` that meet $`\Lambda`,
+{forward (full := TauCeti.QuantumSpin.Interaction.localHamiltonian_mul_inclusion_sub_inclusion_mul)}`QuantumSpin.Interaction.localHamiltonian_mul_inclusion_sub_inclusion_mul`.
 
-Over `ℂ` the local Hamiltonian generates the *local dynamics*
-`τ^Λ_t a = exp (it H_Φ(Λ)) a exp (-it H_Φ(Λ))` on `A_Λ`,
-`QuantumSpin.Interaction.localDynamics`. Its generator is the finite-volume local derivation:
-on an observable `a` localized in `Λ ⊆ Λ'`, the generator of `τ^Λ'` is
-`i ∑_{X ⊆ Λ', X ∩ Λ ≠ ∅} [Φ X, a]`,
-`QuantumSpin.Interaction.generator_localDynamics_inclusion`. At inverse temperature `β` the
-*finite-volume Gibbs state* `Tr (exp (-β H_Φ(Λ)) ·) / Tr (exp (-β H_Φ(Λ)))` is the unique β-KMS
-state of `τ^Λ`, `QuantumSpin.Interaction.isKMSState_localDynamics_iff`.
+Over $`\mathbb{C}` the local Hamiltonian generates the _local dynamics_
+$`\tau^{\Lambda}_t a = \exp (it H_{\Phi}(\Lambda)) a \exp (-it H_{\Phi}(\Lambda))` on
+$`A_{\Lambda}`,
+{forward (full := TauCeti.QuantumSpin.Interaction.localDynamics)}`QuantumSpin.Interaction.localDynamics`.
+Its generator is the finite-volume local derivation: on an observable $`a` localized in
+$`\Lambda \subseteq \Lambda'`, the generator of $`\tau^{\Lambda'}` is
+$`i \sum_{X \subseteq \Lambda', X \cap \Lambda \ne \emptyset} [\Phi X, a]`,
+{forward (full := TauCeti.QuantumSpin.Interaction.generator_localDynamics_inclusion)}`QuantumSpin.Interaction.generator_localDynamics_inclusion`.
+At inverse temperature $`\beta` the _finite-volume Gibbs state_
+$`\operatorname{Tr} (\exp (-\beta H_{\Phi}(\Lambda)) \cdot) / \operatorname{Tr} (\exp (-\beta H_{\Phi}(\Lambda)))`
+is the unique β-KMS state of $`\tau^{\Lambda}`,
+{forward (full := TauCeti.QuantumSpin.Interaction.isKMSState_localDynamics_iff)}`QuantumSpin.Interaction.isKMSState_localDynamics_iff`.
 
-The finite-volume Gibbs state of `Λ` extends to every larger region `Λ'` by the normalized trace
-on the sites of `Λ'` outside `Λ`: it is the Gibbs state composed with the normalized partial trace
-`A_Λ' → A_Λ`, `QuantumSpin.Interaction.gibbsExtension`. These extensions restrict to the Gibbs
-state of `Λ` and are compatible with the inclusions between larger regions,
-`QuantumSpin.Interaction.gibbsExtension_inclusion_of_subset`: this is the consistency a family
-of states of the local algebras needs to define a state of their inductive limit. The extension to
-`Λ'` is the Gibbs state of the included Hamiltonian `H_Φ(Λ) ⊗ 1`,
-`QuantumSpin.Interaction.gibbsExtension_eq_gibbsState`, and hence the unique β-KMS state of the
-dynamics this Hamiltonian generates on `A_Λ'`,
-`QuantumSpin.Interaction.isKMSState_iff_eq_gibbsExtension`. This rests on a fact about any
-Hermitian matrix `K` of `A_Λ`: the inclusion commutes with the exponential,
-`QuantumSpin.exp_inclusion`, so the Gibbs state of `K` evaluated on the normalized partial trace
-is the Gibbs state of `K ⊗ 1`, `QuantumSpin.gibbsState_expectation`.
+The finite-volume Gibbs state of $`\Lambda` extends to every larger region $`\Lambda'` by the
+normalized trace on the sites of $`\Lambda'` outside $`\Lambda`: it is the Gibbs state composed with
+the normalized partial trace $`A_{\Lambda}' \to A_{\Lambda}`,
+{forward (full := TauCeti.QuantumSpin.Interaction.gibbsExtension)}`QuantumSpin.Interaction.gibbsExtension`.
+These extensions restrict to the Gibbs state of $`\Lambda` and are compatible with the inclusions
+between larger regions,
+{forward (full := TauCeti.QuantumSpin.Interaction.gibbsExtension_inclusion_of_subset)}`QuantumSpin.Interaction.gibbsExtension_inclusion_of_subset`:
+this is the consistency a family of states of the local algebras needs to define a state of their
+inductive limit. The extension to $`\Lambda'` is the Gibbs state of the included Hamiltonian
+$`H_{\Phi}(\Lambda) \otimes 1`,
+{forward (full := TauCeti.QuantumSpin.Interaction.gibbsExtension_eq_gibbsState)}`QuantumSpin.Interaction.gibbsExtension_eq_gibbsState`,
+and hence the unique β-KMS state of the dynamics this Hamiltonian generates on $`A_{\Lambda}'`,
+{forward (full := TauCeti.QuantumSpin.Interaction.isKMSState_iff_eq_gibbsExtension)}`QuantumSpin.Interaction.isKMSState_iff_eq_gibbsExtension`.
+This rests on a fact about any Hermitian matrix $`K` of $`A_{\Lambda}`: the inclusion commutes with
+the exponential, {name (full := TauCeti.QuantumSpin.exp_inclusion)}`QuantumSpin.exp_inclusion`, so
+the Gibbs state of $`K` evaluated on the normalized partial trace is the Gibbs state of
+$`K \otimes 1`,
+{name (full := TauCeti.QuantumSpin.gibbsState_expectation)}`QuantumSpin.gibbsState_expectation`.
 
 ## References
 
-Bratteli–Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+Bratteli–Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
 Section 6.2.1, for interactions, local Hamiltonians and local dynamics, and Section 6.2.2 for
 finite-volume Gibbs states and their extension by the trace state.
 -/
@@ -64,13 +81,13 @@ open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 namespace TauCeti.QuantumSpin
 
-/-- An **interaction** of a quantum spin system with sites `L` and single-site basis states `S`:
-a Hermitian observable `Φ X` of the local algebra of every finite region `X`, the energy of the
-sites of `X` interacting with each other, with no energy on the empty region. -/
+/-- An *interaction* of a quantum spin system with sites {lean}`L` and single-site basis states
+{lean}`S`: a Hermitian observable $`\Phi X` of the local algebra of every finite region $`X`, the
+energy of the sites of $`X` interacting with each other, with no energy on the empty region. -/
 structure Interaction (R L S : Type*) [Zero R] [Star R] where
-  /-- The observable `Φ X` of the local algebra of the region `X`. -/
+  /-- The observable $`\Phi X` of the local algebra of the region {lean}`X`. -/
   toFun : (X : Finset L) → Matrix (X → S) (X → S) R
-  /-- Each observable `Φ X` is Hermitian. -/
+  /-- Each observable $`\Phi X` is Hermitian. -/
   isHermitian' (X : Finset L) : (toFun X).IsHermitian
   /-- The empty region carries no energy. -/
   apply_empty' : toFun ∅ = 0
@@ -122,9 +139,9 @@ section LocalHamiltonian
 
 variable [CommSemiring R] [StarRing R]
 
-/-- The **local Hamiltonian** `H_Φ(Λ) = ∑_{X ⊆ Λ} Φ X` of an interaction in a finite region `Λ`,
-the sum over all subregions `X` of `Λ` of the observables `Φ X` included into the local algebra
-of `Λ`. -/
+/-- The *local Hamiltonian* $`H_{\Phi}(\Lambda) = \sum_{X \subseteq \Lambda} \Phi X` of an
+interaction in a finite region {lean}`Λ`, the sum over all subregions $`X` of {lean}`Λ` of the
+observables $`\Phi X` included into the local algebra of {lean}`Λ`. -/
 def localHamiltonian (Φ : Interaction R L S) (Λ : Finset L) : Matrix (Λ → S) (Λ → S) R :=
   ∑ X ∈ Λ.powerset.attach, inclusion (Finset.mem_powerset.1 X.property) (Φ X)
 
@@ -139,7 +156,7 @@ theorem isHermitian_localHamiltonian (Φ : Interaction R L S) (Λ : Finset L) :
   rw [localHamiltonian_def, isHermitian_iff_isSelfAdjoint]
   exact isSelfAdjoint_sum _ fun X _ => (Φ.isHermitian X).isSelfAdjoint.map _
 
-/-- The local Hamiltonian of a region `Λ`, included into the local algebra of a larger region,
+/-- The local Hamiltonian of a region {lean}`Λ`, included into the local algebra of a larger region,
 is Hermitian. -/
 theorem isHermitian_inclusion_localHamiltonian (Φ : Interaction R L S) (h : Λ ⊆ Λ') :
     (inclusion h (Φ.localHamiltonian Λ)).IsHermitian :=
@@ -152,9 +169,9 @@ theorem localHamiltonian_empty (Φ : Interaction R L S) : Φ.localHamiltonian �
   obtain rfl : X = ∅ := by simpa using hX
   simp
 
-/-- For regions `Λ ⊆ Λ'`, the local Hamiltonian of `Λ'` is the local Hamiltonian of `Λ`, included
-into the local algebra of `Λ'`, plus the interactions of the subregions of `Λ'` not contained in
-`Λ`. -/
+/-- For regions $`\Lambda \subseteq \Lambda'`, the local Hamiltonian of {lean}`Λ'` is the local
+Hamiltonian of {lean}`Λ`, included into the local algebra of {lean}`Λ'`, plus the interactions of
+the subregions of {lean}`Λ'` not contained in {lean}`Λ`. -/
 theorem localHamiltonian_eq_inclusion_add (Φ : Interaction R L S) (h : Λ ⊆ Λ') :
     Φ.localHamiltonian Λ' = inclusion h (Φ.localHamiltonian Λ) +
       ∑ X ∈ Λ'.powerset.attach.filter fun X : Λ'.powerset => ¬(X : Finset L) ⊆ Λ,
@@ -176,9 +193,11 @@ section Commutator
 
 variable [CommRing R] [StarRing R]
 
-/-- **The finite-volume local derivation.** For regions `Λ ⊆ Λ'` and an observable `a` localized
-in `Λ`, only the interactions of the subregions of `Λ'` that meet `Λ` fail to commute with `a`:
-`[H_Φ(Λ'), a] = ∑_{X ⊆ Λ', X ∩ Λ ≠ ∅} [Φ X, a]`. -/
+/-- *The finite-volume local derivation.* For regions $`\Lambda \subseteq \Lambda'` and an
+observable {lean}`a` localized in {lean}`Λ`, only the interactions of the subregions of {lean}`Λ'`
+that meet {lean}`Λ` fail to commute with {lean}`a`:
+$`[H_{\Phi}(\Lambda'), a] = \sum_{X \subseteq \Lambda', X \cap \Lambda \ne \emptyset} [\Phi X, a]`.
+-/
 theorem localHamiltonian_mul_inclusion_sub_inclusion_mul (Φ : Interaction R L S) (h : Λ ⊆ Λ')
     (a : Matrix (Λ → S) (Λ → S) R) :
     Φ.localHamiltonian Λ' * inclusion h a - inclusion h a * Φ.localHamiltonian Λ' =
@@ -199,8 +218,9 @@ variable {L S : Type*} [DecidableEq L] [Fintype S] [DecidableEq S] {Λ Λ' : Fin
 
 section Dynamics
 
-/-- The **local dynamics** `τ^Λ_t a = exp (it H_Φ(Λ)) a exp (-it H_Φ(Λ))` of an interaction on
-the local algebra of a finite region `Λ`: the inner dynamics of its local Hamiltonian. -/
+/-- The *local dynamics*
+$`\tau^{\Lambda}_t a = \exp (it H_{\Phi}(\Lambda)) a \exp (-it H_{\Phi}(\Lambda))` of an interaction
+on the local algebra of a finite region {lean}`Λ`: the inner dynamics of its local Hamiltonian. -/
 def localDynamics (Φ : Interaction ℂ L S) (Λ : Finset L) :
     CStarAction (Multiplicative ℝ) (Matrix (Λ → S) (Λ → S) ℂ) :=
   selfAdjoint.cstarAction ⟨Φ.localHamiltonian Λ, (Φ.isHermitian_localHamiltonian Λ).isSelfAdjoint⟩
@@ -210,7 +230,8 @@ theorem localDynamics_def (Φ : Interaction ℂ L S) (Λ : Finset L) :
       ⟨Φ.localHamiltonian Λ, (Φ.isHermitian_localHamiltonian Λ).isSelfAdjoint⟩ :=
   (rfl)
 
-/-- The local dynamics is `τ^Λ_t a = exp (it H_Φ(Λ)) a exp (-it H_Φ(Λ))`. -/
+/-- The local dynamics is
+$`\tau^{\Lambda}_t a = \exp (it H_{\Phi}(\Lambda)) a \exp (-it H_{\Phi}(\Lambda))`. -/
 @[simp]
 theorem localDynamics_apply (Φ : Interaction ℂ L S) (Λ : Finset L) (t : Multiplicative ℝ)
     (a : Matrix (Λ → S) (Λ → S) ℂ) :
@@ -224,16 +245,18 @@ theorem generator_localDynamics_domain (Φ : Interaction ℂ L S) (Λ : Finset L
     (Φ.localDynamics Λ).generator.domain = ⊤ :=
   selfAdjoint.generator_cstarAction_domain _
 
-/-- The generator of the local dynamics is the inner derivation `a ↦ i [H_Φ(Λ), a]`. -/
+/-- The generator of the local dynamics is the inner derivation
+$`a \mapsto i [H_{\Phi}(\Lambda), a]`. -/
 theorem generator_localDynamics (Φ : Interaction ℂ L S) (Λ : Finset L)
     (a : (Φ.localDynamics Λ).generator.domain) :
     (Φ.localDynamics Λ).generator a =
       I • (Φ.localHamiltonian Λ * a - a * Φ.localHamiltonian Λ) :=
   selfAdjoint.generator_cstarAction _ a
 
-/-- **The generator of the local dynamics on local observables.** For regions `Λ ⊆ Λ'` and an
-observable `a` localized in `Λ`, the generator of the local dynamics of `Λ'` is
-`i ∑_{X ⊆ Λ', X ∩ Λ ≠ ∅} [Φ X, a]`. -/
+/-- *The generator of the local dynamics on local observables.* For regions
+$`\Lambda \subseteq \Lambda'` and an observable {lean}`a` localized in {lean}`Λ`, the generator of
+the local dynamics of {lean}`Λ'` is
+$`i \sum_{X \subseteq \Lambda', X \cap \Lambda \ne \emptyset} [\Phi X, a]`. -/
 theorem generator_localDynamics_inclusion (Φ : Interaction ℂ L S) (h : Λ ⊆ Λ')
     (a : Matrix (Λ → S) (Λ → S) ℂ) :
     (Φ.localDynamics Λ').generator ⟨inclusion h a, by simp⟩ =
@@ -244,9 +267,10 @@ theorem generator_localDynamics_inclusion (Φ : Interaction ℂ L S) (h : Λ ⊆
 
 variable [Nonempty S]
 
-/-- **The finite-volume Gibbs state is the unique KMS state.** A state of the local algebra of a
-finite region `Λ` is a β-KMS state of the local dynamics exactly when it is the Gibbs state
-`Tr (exp (-β H_Φ(Λ)) ·) / Tr (exp (-β H_Φ(Λ)))`, for every real `β`. -/
+/-- *The finite-volume Gibbs state is the unique KMS state.* A state of the local algebra of a
+finite region {lean}`Λ` is a β-KMS state of the local dynamics exactly when it is the Gibbs state
+$`\operatorname{Tr} (\exp (-\beta H_{\Phi}(\Lambda)) \cdot) / \operatorname{Tr} (\exp (-\beta H_{\Phi}(\Lambda)))`,
+for every real {lean}`β`. -/
 theorem isKMSState_localDynamics_iff (Φ : Interaction ℂ L S) (Λ : Finset L) (β : ℝ)
     {ω : Matrix (Λ → S) (Λ → S) ℂ →P[ℂ] ℂ} :
     (Φ.localDynamics Λ).IsKMSState β ω ↔
@@ -260,10 +284,10 @@ section GibbsExtension
 
 variable [Nonempty S]
 
-/-- The **extension of the finite-volume Gibbs state** of a region `Λ` to a larger region `Λ'` by
-the normalized trace on the sites of `Λ'` outside `Λ`: the Gibbs state
-`Tr (exp (-β H_Φ(Λ)) ·) / Tr (exp (-β H_Φ(Λ)))` of `Λ` composed with the normalized partial trace
-`A_Λ' → A_Λ`. -/
+/-- The *extension of the finite-volume Gibbs state* of a region {lean}`Λ` to a larger region
+{lean}`Λ'` by the normalized trace on the sites of {lean}`Λ'` outside {lean}`Λ`: the Gibbs state
+$`\operatorname{Tr} (\exp (-\beta H_{\Phi}(\Lambda)) \cdot) / \operatorname{Tr} (\exp (-\beta H_{\Phi}(\Lambda)))`
+of {lean}`Λ` composed with the normalized partial trace $`A_{\Lambda}' \to A_{\Lambda}`. -/
 def gibbsExtension (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ ⊆ Λ') :
     Matrix (Λ' → S) (Λ' → S) ℂ →P[ℂ] ℂ :=
   .mk₀ ((gibbsState (Φ.localHamiltonian Λ) (Φ.isHermitian_localHamiltonian Λ) β :
@@ -271,7 +295,7 @@ def gibbsExtension (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ ⊆ Λ') :
     fun _ hX => (gibbsState _ _ β).map_nonneg <|
       nonneg_iff_posSemidef.2 ((nonneg_iff_posSemidef.1 hX).quantumSpinExpectation h)
 
-/-- The extended Gibbs state is the Gibbs state of `Λ` evaluated on the normalized partial
+/-- The extended Gibbs state is the Gibbs state of {lean}`Λ` evaluated on the normalized partial
 trace. -/
 theorem gibbsExtension_apply (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ ⊆ Λ')
     (X : Matrix (Λ' → S) (Λ' → S) ℂ) :
@@ -279,8 +303,8 @@ theorem gibbsExtension_apply (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ ⊆ �
       gibbsState (Φ.localHamiltonian Λ) (Φ.isHermitian_localHamiltonian Λ) β (expectation h X) :=
   (rfl)
 
-/-- The extended Gibbs state restricts to the Gibbs state of `Λ` on the observables localized in
-`Λ`. -/
+/-- The extended Gibbs state restricts to the Gibbs state of {lean}`Λ` on the observables localized
+in {lean}`Λ`. -/
 @[simp]
 theorem gibbsExtension_inclusion (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ ⊆ Λ')
     (x : Matrix (Λ → S) (Λ → S) ℂ) :
@@ -288,7 +312,7 @@ theorem gibbsExtension_inclusion (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ �
       gibbsState (Φ.localHamiltonian Λ) (Φ.isHermitian_localHamiltonian Λ) β x := by
   rw [gibbsExtension_apply, expectation_inclusion]
 
-/-- The extension of the Gibbs state of `Λ` to `Λ` itself is the Gibbs state. -/
+/-- The extension of the Gibbs state of {lean}`Λ` to {lean}`Λ` itself is the Gibbs state. -/
 @[simp]
 theorem gibbsExtension_self (Φ : Interaction ℂ L S) (β : ℝ) :
     Φ.gibbsExtension β (subset_refl Λ) =
@@ -305,25 +329,27 @@ theorem gibbsExtension_one (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ ⊆ Λ'
   rw [gibbsExtension_apply, expectation_one, IsHermitian.gibbsState_apply, Matrix.mul_one,
     div_self hβ.trace_exp_pos.ne']
 
-/-- Extending the Gibbs state of `Λ` to `Λ''` and then evaluating on the normalized partial trace
-from `Λ''` to an intermediate region `Λ'` gives its extension to `Λ'`. -/
+/-- Extending the Gibbs state of {lean}`Λ` to {lean}`Λ''` and then evaluating on the normalized
+partial trace from {lean}`Λ''` to an intermediate region {lean}`Λ'` gives its extension to
+{lean}`Λ'`. -/
 @[simp]
 theorem gibbsExtension_expectation {Λ'' : Finset L} (Φ : Interaction ℂ L S) (β : ℝ) (h₁ : Λ ⊆ Λ')
     (h₂ : Λ' ⊆ Λ'') (X : Matrix (Λ'' → S) (Λ'' → S) ℂ) :
     Φ.gibbsExtension β h₁ (expectation h₂ X) = Φ.gibbsExtension β (h₁.trans h₂) X := by
   rw [gibbsExtension_apply, gibbsExtension_apply, expectation_expectation]
 
-/-- **Consistency of the extended Gibbs states.** For regions `Λ ⊆ Λ' ⊆ Λ''`, the extension of
-the Gibbs state of `Λ` to `Λ''` restricts on `A_Λ'` to its extension to `Λ'`. -/
+/-- *Consistency of the extended Gibbs states.* For regions
+$`\Lambda \subseteq \Lambda' \subseteq \Lambda''`, the extension of the Gibbs state of {lean}`Λ` to
+{lean}`Λ''` restricts on $`A_{\Lambda}'` to its extension to {lean}`Λ'`. -/
 @[simp]
 theorem gibbsExtension_inclusion_of_subset {Λ'' : Finset L} (Φ : Interaction ℂ L S) (β : ℝ)
     (h₁ : Λ ⊆ Λ') (h₂ : Λ' ⊆ Λ'') (X : Matrix (Λ' → S) (Λ' → S) ℂ) :
     Φ.gibbsExtension β (h₁.trans h₂) (inclusion h₂ X) = Φ.gibbsExtension β h₁ X := by
   rw [← gibbsExtension_expectation Φ β h₁ h₂, expectation_inclusion]
 
-/-- **The extended Gibbs state is a Gibbs state.** The extension of the Gibbs state of `Λ` to a
-larger region `Λ'` by the normalized trace is the Gibbs state of the included Hamiltonian
-`H_Φ(Λ) ⊗ 1`. -/
+/-- *The extended Gibbs state is a Gibbs state.* The extension of the Gibbs state of {lean}`Λ` to a
+larger region {lean}`Λ'` by the normalized trace is the Gibbs state of the included Hamiltonian
+$`H_{\Phi}(\Lambda) \otimes 1`. -/
 theorem gibbsExtension_eq_gibbsState (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ ⊆ Λ') :
     Φ.gibbsExtension β h =
       gibbsState (inclusion h (Φ.localHamiltonian Λ)) (Φ.isHermitian_inclusion_localHamiltonian h)
@@ -331,9 +357,10 @@ theorem gibbsExtension_eq_gibbsState (Φ : Interaction ℂ L S) (β : ℝ) (h : 
   ext X
   rw [gibbsExtension_apply, gibbsState_expectation]
 
-/-- **The extended Gibbs state is the unique KMS state of the included dynamics.** A state of the
-local algebra of a larger region `Λ'` is a β-KMS state of the dynamics generated by the included
-Hamiltonian `H_Φ(Λ) ⊗ 1` exactly when it is the extension of the Gibbs state of `Λ`. -/
+/-- *The extended Gibbs state is the unique KMS state of the included dynamics.* A state of the
+local algebra of a larger region {lean}`Λ'` is a β-KMS state of the dynamics generated by the
+included Hamiltonian $`H_{\Phi}(\Lambda) \otimes 1` exactly when it is the extension of the Gibbs
+state of {lean}`Λ`. -/
 theorem isKMSState_iff_eq_gibbsExtension (Φ : Interaction ℂ L S) (β : ℝ) (h : Λ ⊆ Λ')
     {ω : Matrix (Λ' → S) (Λ' → S) ℂ →P[ℂ] ℂ} :
     (selfAdjoint.cstarAction ⟨inclusion h (Φ.localHamiltonian Λ),

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Trace.Domain
 
+set_option doc.verso true
+
 /-!
 # Bounded traces are positive tracial functionals
 
@@ -41,7 +43,7 @@ functionals (`TauCeti.IsTrace.forall_lt_top_iff_exists_positiveFunctional`).
 
 ## References
 
-* Jacques Dixmier, *Traces sur les C*-algèbres*, Ann. Inst. Fourier (Grenoble) 13 (1963),
+* Jacques Dixmier, _Traces sur les C\*-algèbres_, Ann. Inst. Fourier (Grenoble) 13 (1963),
   219–262. Chapitre I: Définition 2, p. 224; Lemme 3, p. 226.
 -/
 
@@ -56,7 +58,7 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
 
 namespace PositiveTracialFunctional
 
-/-- A positive tracial functional is determined by its trace on `B₊`. -/
+/-- A positive tracial functional is determined by its trace on $`B_+`. -/
 theorem ext_of_toTrace {ω ω' : PositiveTracialFunctional B}
     (h : ∀ x : B, 0 ≤ x → ω.toTrace x = ω'.toTrace x) : ω = ω' := by
   have hlin : (ω : B →ₗ[ℂ] ℂ) = (ω' : B →ₗ[ℂ] ℂ) :=
@@ -69,8 +71,8 @@ end PositiveTracialFunctional
 
 namespace IsTrace
 
-/-- The **positive tracial functional of a bounded trace**: for a trace `τ` finite on `B₊`, the
-linear extension `x ↦ τ(x)` of `τ` to `𝔪_τ = B`. -/
+/-- The *positive tracial functional of a bounded trace*: for a trace {lean}`τ` finite on $`B_+`,
+the linear extension $`x \mapsto \tau(x)` of {lean}`τ` to $`\mathfrak{m}_{\tau} = B`. -/
 noncomputable def toPositiveTracialFunctional (hτ : IsTrace τ)
     (hfin : ∀ x : B, 0 ≤ x → τ x < ∞) : PositiveTracialFunctional B where
   toPositiveLinearMap := PositiveLinearMap.mk₀
@@ -83,20 +85,22 @@ noncomputable def toPositiveTracialFunctional (hτ : IsTrace τ)
       exact Complex.zero_le_real.2 ENNReal.toReal_nonneg
   map_mul_comm' a b := hτ.linearMap_mul_comm (mem_domain_of_lt_top hfin a) b
 
-/-- The value of `hτ.toPositiveTracialFunctional hfin` is that of the linear extension of `τ`. -/
+/-- The value of {lean}`hτ.toPositiveTracialFunctional hfin` is that of the linear extension of
+{lean}`τ`. -/
 theorem toPositiveTracialFunctional_apply (hτ : IsTrace τ) (hfin : ∀ x : B, 0 ≤ x → τ x < ∞)
     (x : B) :
     hτ.toPositiveTracialFunctional hfin x = hτ.linearMap ⟨x, mem_domain_of_lt_top hfin x⟩ :=
   (rfl)
 
-/-- On `B₊`, the positive tracial functional of a bounded trace `τ` is `τ`. -/
+/-- On $`B_+`, the positive tracial functional of a bounded trace {lean}`τ` is {lean}`τ`. -/
 theorem toPositiveTracialFunctional_apply_of_nonneg (hτ : IsTrace τ)
     (hfin : ∀ x : B, 0 ≤ x → τ x < ∞) {x : B} (hx : 0 ≤ x) :
     hτ.toPositiveTracialFunctional hfin x = ((τ x).toReal : ℂ) := by
   rw [toPositiveTracialFunctional_apply]
   exact hτ.linearMap_apply_of_mem_finitePart (mem_finitePart.2 ⟨hx, hfin x hx⟩)
 
-/-- The trace of the positive tracial functional of a bounded trace `τ` is `τ` on `B₊`. -/
+/-- The trace of the positive tracial functional of a bounded trace {lean}`τ` is {lean}`τ` on
+$`B_+`. -/
 theorem toTrace_toPositiveTracialFunctional_of_nonneg (hτ : IsTrace τ)
     (hfin : ∀ x : B, 0 ≤ x → τ x < ∞) {x : B} (hx : 0 ≤ x) :
     (hτ.toPositiveTracialFunctional hfin).toTrace x = τ x := by
@@ -104,14 +108,14 @@ theorem toTrace_toPositiveTracialFunctional_of_nonneg (hτ : IsTrace τ)
     hτ.toPositiveTracialFunctional_apply_of_nonneg hfin hx, Complex.ofReal_re,
     ENNReal.ofReal_toReal (hfin x hx).ne]
 
-/-- **Bounded traces**: a trace that is finite on `B₊` is the restriction to `B₊` of a positive
+/-- *Bounded traces*: a trace that is finite on $`B_+` is the restriction to $`B_+` of a positive
 tracial functional. -/
 theorem exists_positiveFunctional (hτ : IsTrace τ) (hfin : ∀ x : B, 0 ≤ x → τ x < ∞) :
     ∃ ω : PositiveTracialFunctional B, ∀ x : B, 0 ≤ x → ω.toTrace x = τ x :=
   ⟨hτ.toPositiveTracialFunctional hfin, fun _ ↦ hτ.toTrace_toPositiveTracialFunctional_of_nonneg
     hfin⟩
 
-/-- A trace is finite on `B₊` if and only if it is the restriction to `B₊` of a positive tracial
+/-- A trace is finite on $`B_+` if and only if it is the restriction to $`B_+` of a positive tracial
 functional. -/
 theorem forall_lt_top_iff_exists_positiveFunctional (hτ : IsTrace τ) :
     (∀ x : B, 0 ≤ x → τ x < ∞) ↔
@@ -120,8 +124,8 @@ theorem forall_lt_top_iff_exists_positiveFunctional (hτ : IsTrace τ) :
   rw [← hω x hx]
   exact ω.toTrace_lt_top x
 
-/-- Uniqueness: a positive tracial functional whose trace agrees with a bounded trace `τ` on `B₊`
-is the positive tracial functional of `τ`. -/
+/-- Uniqueness: a positive tracial functional whose trace agrees with a bounded trace {lean}`τ` on
+$`B_+` is the positive tracial functional of {lean}`τ`. -/
 theorem eq_toPositiveTracialFunctional_of_toTrace (hτ : IsTrace τ)
     (hfin : ∀ x : B, 0 ≤ x → τ x < ∞) {ω : PositiveTracialFunctional B}
     (hω : ∀ x : B, 0 ≤ x → ω.toTrace x = τ x) : ω = hτ.toPositiveTracialFunctional hfin :=
@@ -132,7 +136,7 @@ end IsTrace
 
 namespace PositiveTracialFunctional
 
-/-- The positive tracial functional of the trace of `ω` is `ω`. -/
+/-- The positive tracial functional of the trace of {lean}`ω` is {lean}`ω`. -/
 @[simp]
 theorem toPositiveTracialFunctional_toTrace (ω : PositiveTracialFunctional B) :
     ω.isTrace_toTrace.toPositiveTracialFunctional (fun x _ ↦ ω.toTrace_lt_top x) = ω :=

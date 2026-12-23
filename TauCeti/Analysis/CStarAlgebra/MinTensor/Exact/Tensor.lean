@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Assoc
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.Matrix
 
+set_option doc.verso true
+
 /-!
 # Exactness passes to minimal tensor products
 
-If `A` and `B` are exact C*-algebras, so is `A ⊗min B`. Let `J` be a closed ideal of `D`.
+If `A` and `B` are exact C\*-algebras, so is `A ⊗min B`. Let `J` be a closed ideal of `D`.
 Through the associator
 `(A ⊗min B) ⊗min D ≃ A ⊗min (B ⊗min D)` (`TauCeti.MinTensorProduct.assoc`, natural by
 `TauCeti.MinTensorProduct.assoc_map`), the sequence for `A ⊗min B` becomes
@@ -28,7 +30,7 @@ of `A`. By exactness of `B`, the map `B ⊗min J → B ⊗min D` is a star isomo
 
 With `M_n(A) ≅ M_n(ℂ) ⊗min A` (`TauCeti.MinTensorProduct.cstarMatrixEquiv`) and exactness of
 `M_n(ℂ)` (`TauCeti.CStarAlgebra.isExact_cstarMatrix_complex`), matrix algebras over exact
-C*-algebras are exact.
+C\*-algebras are exact.
 
 ## Main declarations
 
@@ -42,7 +44,7 @@ C*-algebras are exact.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.6.6 (exactness).
 -/
 
@@ -63,7 +65,8 @@ open TwoSidedIdeal.Quotient (mkStarAlgHom)
 variable {B D : Type*} [NonUnitalCStarAlgebra B] [NonUnitalCStarAlgebra D]
   (J : TwoSidedIdeal D) [IsClosed (J : Set D)]
 
-/-- The corestriction of `B ⊗min J → B ⊗min D` to the kernel of `B ⊗min D → B ⊗min (D/J)`. -/
+/-- The corestriction of $`B \otimes\min J \to B \otimes\min D` to the kernel of
+$`B \otimes\min D \to B \otimes\min (D/J)`. -/
 def minTensorIdealToKer : MinTensorProduct B J →⋆ₙₐ[ℂ]
     TwoSidedIdeal.ker (map (NonUnitalStarAlgHom.id ℂ B) (mkStarAlgHom J)) :=
   (TwoSidedIdeal.toNonUnitalStarSubalgebraEquiv _).symm.toNonUnitalStarAlgHom.comp
@@ -86,8 +89,8 @@ theorem minTensorIdealToKer_bijective [CStarAlgebra.IsExact.{w} B] {D : Type w}
       ((TwoSidedIdeal.mem_ker _).1 x.property)
     exact ⟨y, Subtype.ext ((coe_minTensorIdealToKer_apply J y).trans hy)⟩
 
-/-- For exact `B`, the map `B ⊗min J → B ⊗min D` is a star isomorphism onto the kernel of
-`B ⊗min D → B ⊗min (D/J)`. -/
+/-- For exact {lean}`B`, the map $`B \otimes\min J \to B \otimes\min D` is a star isomorphism onto
+the kernel of $`B \otimes\min D \to B \otimes\min (D/J)`. -/
 def minTensorIdealEquivKer [CStarAlgebra.IsExact.{w} B] {D : Type w} [NonUnitalCStarAlgebra D]
     (J : TwoSidedIdeal D) [IsClosed (J : Set D)] : MinTensorProduct B J ≃⋆ₐ[ℂ]
       TwoSidedIdeal.ker (map (NonUnitalStarAlgHom.id ℂ B) (mkStarAlgHom J)) :=
@@ -109,9 +112,9 @@ open MinTensorProduct TwoSidedIdeal.Quotient
 
 variable {A : Type u} {B : Type v} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- **Exactness passes to minimal tensor products**: if `A` and `B` are exact, so is
-`A ⊗min B`. Exactness of `A` is used for the algebras `B ⊗min D`, which live in the universe
-`max v w`. -/
+/-- *Exactness passes to minimal tensor products*: if {lean}`A` and {lean}`B` are exact, so is
+$`A \otimes\min B`. Exactness of {lean}`A` is used for the algebras $`B \otimes\min D`, which live
+in the universe $`\max(v, w)`. -/
 instance IsExact.minTensorProduct [IsExact.{max v w} A] [IsExact.{w} B] :
     IsExact.{w} (MinTensorProduct A B) := by
   refine isExact_iff.2 fun D _ J _ u hu ↦ ?_
@@ -150,7 +153,7 @@ instance IsExact.minTensorProduct [IsExact.{max v w} A] [IsExact.{w} B] :
       map (NonUnitalStarAlgHom.id ℂ A) (NonUnitalStarAlgHom.id ℂ B) from map_id.symm,
     ← assoc_symm_map, hw, StarAlgEquiv.symm_apply_apply]
 
-/-- **Matrix algebras over exact C*-algebras are exact**: `M_n(A) ≅ M_n(ℂ) ⊗min A`. -/
+/-- *Matrix algebras over exact C\*-algebras are exact*: `M_n(A) ≅ M_n(ℂ) ⊗min A`. -/
 instance IsExact.cstarMatrix (n : Type*) [Fintype n] [PartialOrder A] [StarOrderedRing A]
     [IsExact.{w} A] : IsExact.{w} (CStarMatrix n n A) := by
   classical

@@ -7,32 +7,35 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral intervals of a self-adjoint element
 
-Let `a` be a self-adjoint element of a real normed star algebra with an isometric continuous
+Let $`a` be a self-adjoint element of a real normed star algebra with an isometric continuous
 functional calculus for self-adjoint elements, for instance a C⋆-algebra. Every point of the real
-spectrum of `a` has absolute value at most `‖a‖`
-(`IsometricContinuousFunctionalCalculus.norm_spectrum_le`). When the algebra is nontrivial, `‖a‖`
-is attained as the largest such absolute value
-(`IsometricContinuousFunctionalCalculus.isGreatest_norm_spectrum`); in a trivial algebra the
-spectrum is empty and `‖a‖ = 0`. In either case, for `0 ≤ r`, `‖a‖ ≤ r` exactly when the real
-spectrum of `a` lies in the interval `[-r, r]`; this turns spectral localisation into norm bounds
-and back.
+spectrum of $`a` has absolute value at most $`\|a\|`
+({name}`IsometricContinuousFunctionalCalculus.norm_spectrum_le`). When the algebra is nontrivial,
+$`\|a\|` is attained as the largest such absolute value
+({name}`IsometricContinuousFunctionalCalculus.isGreatest_norm_spectrum`); in a trivial algebra the
+spectrum is empty and $`\|a\| = 0`. In either case, for $`0 \le r`, $`\|a\| \le r` exactly when the
+real spectrum of $`a` lies in the interval $`[-r, r]`; this turns spectral localisation into norm
+bounds and back.
 
-If instead the spectrum has a gap around zero of radius `r > 0`, then `a` is invertible and its
-canonical ring inverse has norm at most `r⁻¹`; this is
-`IsometricContinuousFunctionalCalculus.isUnit_and_norm_ringInverse_le` in
-`TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.GapInverse`, which applies to `a`
-and its real spectrum directly.
+If instead the spectrum has a gap around zero of radius $`r > 0`, then $`a` is invertible and its
+canonical ring inverse has norm at most $`r^{-1}`; this is
+{name (scope := "TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.GapInverse")}`IsometricContinuousFunctionalCalculus.isUnit_and_norm_ringInverse_le`
+in {module -checked}`TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.GapInverse`, which
+applies to $`a` and its real spectrum directly.
 
 ## Main results
 
-* `IsSelfAdjoint.norm_le_iff_spectrum_subset_Icc`: for `0 ≤ r`, `‖a‖ ≤ r` if and only if
-  `spectrum ℝ a ⊆ Set.Icc (-r) r`.
-* `IsSelfAdjoint.nonneg_iff_norm_algebraMap_sub_le`: in a unital C⋆-algebra, for `‖a‖ ≤ t`,
-  `a` is nonnegative if and only if `‖t - a‖ ≤ t`.
+* {forward}`IsSelfAdjoint.norm_le_iff_spectrum_subset_Icc`: for $`0 \le r`, $`\|a\| \le r` if and
+  only if $`\operatorname{spectrum}_{\mathbb{R}}(a) \subseteq [-r, r]`.
+* {forward}`IsSelfAdjoint.nonneg_iff_norm_algebraMap_sub_le`: in a unital C⋆-algebra, for
+  $`\|a\| \le t`, $`a` is nonnegative if and only if $`\|t - a\| \le t`.
 -/
 
 public section
@@ -42,8 +45,8 @@ namespace IsSelfAdjoint
 variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
   [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A} {r : ℝ}
 
-/-- The norm of a self-adjoint element is at most `r ≥ 0` exactly when its real spectrum lies
-in the interval `[-r, r]`. -/
+/-- The norm of a self-adjoint element is at most $`r \ge 0` exactly when its real spectrum lies
+in the interval $`[-r, r]`. -/
 theorem norm_le_iff_spectrum_subset_Icc (ha : IsSelfAdjoint a) (hr : 0 ≤ r) :
     ‖a‖ ≤ r ↔ spectrum ℝ a ⊆ Set.Icc (-r) r := by
   simpa [Set.subset_def, abs_le, cfc_id' ℝ a] using norm_cfc_le_iff (id : ℝ → ℝ) a hr
@@ -52,8 +55,9 @@ section Nonneg
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a : A} {t : ℝ}
 
-/-- A self-adjoint element `a` of a unital C⋆-algebra with `‖a‖ ≤ t` is nonnegative exactly when
-`‖t - a‖ ≤ t`: both conditions say that the real spectrum of `a` lies in `[0, t]`. -/
+/-- A self-adjoint element {lean}`a` of a unital C⋆-algebra with $`\|a\| \le t` is nonnegative
+exactly when $`\|t - a\| \le t`: both conditions say that the real spectrum of {lean}`a` lies in
+$`[0, t]`. -/
 theorem nonneg_iff_norm_algebraMap_sub_le (ha : IsSelfAdjoint a) (ht : ‖a‖ ≤ t) :
     0 ≤ a ↔ ‖algebraMap ℝ A t - a‖ ≤ t := by
   lift t to NNReal using (norm_nonneg a).trans ht

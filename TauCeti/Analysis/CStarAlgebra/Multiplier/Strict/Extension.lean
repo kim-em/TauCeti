@@ -11,6 +11,9 @@ public import TauCeti.Analysis.CStarAlgebra.Multiplier.Strict.Topology
 public import TauCeti.Analysis.CStarAlgebra.Representation.Multiplier
 import TauCeti.Analysis.CStarAlgebra.Multiplier.Factorization
 import TauCeti.Analysis.CStarAlgebra.Representation.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict continuity and Lance–Woronowicz theorem for multiplier extensions
@@ -19,20 +22,28 @@ This file establishes the strict-topological functoriality of multiplier algebra
 and the global strict-to-strong-star continuity of multiplier extensions of Hilbert-space
 representations, following Lance (*Hilbert C\*-Modules*, Proposition 2.5) and Woronowicz.
 
-Using Cohen–Hewitt factorization from `TauCeti.Analysis.CStarAlgebra.Multiplier.Factorization`
-(`IsMultiplierNondegenerate.exists_fst_apply_eq`, `exists_snd_apply_eq`) and
-`TauCeti.Analysis.CStarAlgebra.Representation.Factorization`
-(`coe_essentialSubspace_eq_iUnion_range`), writing `b = (φ a₁).fst y₁` and `b = (φ a₂).snd y₂`
-turns the multiplier extension formulas into global identities on all of `B`, yielding:
-* global strict continuity and bounded-ball uniqueness of `φ.extendToMultiplierStrict hφ`
-  (`continuous_extendToMultiplierStrict`, `eq_extendToMultiplier_of_continuousOn_norm_le`);
+Using Cohen–Hewitt factorization from
+{module}`TauCeti.Analysis.CStarAlgebra.Multiplier.Factorization`
+({name (full := NonUnitalStarAlgHom.IsMultiplierNondegenerate.exists_fst_apply_eq)}`IsMultiplierNondegenerate.exists_fst_apply_eq`,
+{name (full := NonUnitalStarAlgHom.IsMultiplierNondegenerate.exists_snd_apply_eq)}`exists_snd_apply_eq`)
+and {module}`TauCeti.Analysis.CStarAlgebra.Representation.Factorization`
+({name (full := NonUnitalStarAlgHom.coe_essentialSubspace_eq_iUnion_range)}`coe_essentialSubspace_eq_iUnion_range`),
+writing $`b` as the first component of $`\varphi(a_1)` applied to $`y_1` and $`b` as the second
+component of $`\varphi(a_2)` applied to $`y_2` turns the multiplier extension formulas into global
+identities on all of $`B`, yielding:
+* global strict continuity and bounded-ball uniqueness of
+  {forward}`NonUnitalStarAlgHom.extendToMultiplierStrict` applied to φ and hφ
+  ({forward (full := NonUnitalStarAlgHom.continuous_extendToMultiplierStrict)}`continuous_extendToMultiplierStrict`,
+  {forward (full := NonUnitalStarAlgHom.eq_extendToMultiplier_of_continuousOn_norm_le)}`eq_extendToMultiplier_of_continuousOn_norm_le`);
 * the Lance–Woronowicz equivalence between global strict continuity, unit-ball strict continuity,
-  and nondegeneracy on `A` (`StarAlgHom.continuous_conjStarAlgHom_iff_isMultiplierNondegenerate`,
-  `StarAlgHom.continuous_conjStarAlgHom_iff_continuousOn_unitBall`);
+  and nondegeneracy on $`A`
+  ({forward}`StarAlgHom.continuous_conjStarAlgHom_iff_isMultiplierNondegenerate`,
+  {forward}`StarAlgHom.continuous_conjStarAlgHom_iff_continuousOn_unitBall`);
 * global strict-to-strong-star continuity and nondegeneracy characterization for Hilbert-space
-  representations (`continuous_strict_nonUnitalMultiplierExtension_apply`,
-  `continuous_strict_multiplierExtension_apply`,
-  `StarAlgHom.continuous_strict_apply_iff_isNondegenerate`).
+  representations
+  ({forward (full := NonUnitalStarAlgHom.continuous_strict_nonUnitalMultiplierExtension_apply)}`continuous_strict_nonUnitalMultiplierExtension_apply`,
+  {forward (full := NonUnitalStarAlgHom.continuous_strict_multiplierExtension_apply)}`continuous_strict_multiplierExtension_apply`,
+  {forward}`StarAlgHom.continuous_strict_apply_iff_isNondegenerate`).
 
 ## References
 
@@ -65,8 +76,8 @@ variable {𝕜 A B C : Type*} [NontriviallyNormedField 𝕜] [StarRing 𝕜]
   [NonUnitalNormedRing C] [StarRing C] [NormedStarGroup C] [NormedSpace 𝕜 C]
   [SMulCommClass 𝕜 C C] [IsScalarTower 𝕜 C C] [StarModule 𝕜 C]
 
-/-- View a unital `⋆`-algebra homomorphism `ψ : 𝓜(𝕜, A) →⋆ₐ[𝕜] 𝓜(𝕜, B)` on the strict-topology
-copies `𝓜ₛ(𝕜, A) →⋆ₐ[𝕜] 𝓜ₛ(𝕜, B)`. -/
+/-- View a unital $`\star`-algebra homomorphism {lean}`ψ : 𝓜(𝕜, A) →⋆ₐ[𝕜] 𝓜(𝕜, B)` on the
+strict-topology copies {lean}`𝓜ₛ(𝕜, A) →⋆ₐ[𝕜] 𝓜ₛ(𝕜, B)`. -/
 def conjStarAlgHom (ψ : 𝓜(𝕜, A) →⋆ₐ[𝕜] 𝓜(𝕜, B)) : 𝓜ₛ(𝕜, A) →⋆ₐ[𝕜] 𝓜ₛ(𝕜, B) :=
   (starAlgEquiv (𝕜 := 𝕜) (A := B)).symm.toStarAlgHom.comp
     (ψ.comp (starAlgEquiv (𝕜 := 𝕜) (A := A)).toStarAlgHom)
@@ -91,9 +102,9 @@ section CStarIso
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- **Bounded-ball strict identity principle.** Two maps from `𝓜ₛ(ℂ, A)` into a Hausdorff space `Y`
-that agree on `A` and are continuous on every closed operator-norm ball (`0 ≤ R`) are equal
-everywhere on `𝓜ₛ(ℂ, A)`. -/
+/-- *Bounded-ball strict identity principle.* Two maps from $`\mathcal{M}_s(\mathbb{C}, A)` into a
+Hausdorff space {lean}`Y` that agree on {lean}`A` and are continuous on every closed operator-norm
+ball ($`0 \le R`) are equal everywhere on $`\mathcal{M}_s(\mathbb{C}, A)`. -/
 theorem eq_of_continuousOn_norm_le {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     {f g : 𝓜ₛ(ℂ, A) → Y} (hcoe : ∀ a : A, f a = g a)
     (hf : ∀ R : ℝ, 0 ≤ R → ContinuousOn f {m | ‖m.toDoubleCentralizer‖ ≤ R})
@@ -105,7 +116,8 @@ theorem eq_of_continuousOn_norm_le {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     ((closure_image_closedBall (A := A) R).symm ▸ subset_closure)
     (closure_image_closedBall (A := A) R).symm.subset (Set.mem_ofPred.mpr le_rfl)
 
-/-- A `⋆`-algebra isomorphism `e : A ≃⋆ₐ[ℂ] B` of C⋆-algebras induces `𝓜ₛ(ℂ, A) ≃⋆ₐ[ℂ] 𝓜ₛ(ℂ, B)`. -/
+/-- A $`\star`-algebra isomorphism {lean}`e : A ≃⋆ₐ[ℂ] B` of C⋆-algebras induces
+{lean}`𝓜ₛ(ℂ, A) ≃⋆ₐ[ℂ] 𝓜ₛ(ℂ, B)`. -/
 def congr (e : A ≃⋆ₐ[ℂ] B) : 𝓜ₛ(ℂ, A) ≃⋆ₐ[ℂ] 𝓜ₛ(ℂ, B) :=
   (starAlgEquiv (𝕜 := ℂ) (A := A)).trans
     ((DoubleCentralizer.congr e).trans (starAlgEquiv (𝕜 := ℂ) (A := B)).symm)
@@ -124,8 +136,8 @@ def congr (e : A ≃⋆ₐ[ℂ] B) : 𝓜ₛ(ℂ, A) ≃⋆ₐ[ℂ] 𝓜ₛ(ℂ,
     (fun b => ((map_continuous e).comp (continuous_fst_apply (e.symm b))).congr fun _ => by simp)
     (fun b => ((map_continuous e).comp (continuous_snd_apply (e.symm b))).congr fun _ => by simp)
 
-/-- A `⋆`-algebra isomorphism `e : A ≃⋆ₐ[ℂ] B` induces a strict uniform equivalence
-`𝓜ₛ(ℂ, A) ≃ᵤ 𝓜ₛ(ℂ, B)`. -/
+/-- A $`\star`-algebra isomorphism {lean}`e : A ≃⋆ₐ[ℂ] B` induces a strict uniform equivalence
+{lean}`𝓜ₛ(ℂ, A) ≃ᵤ 𝓜ₛ(ℂ, B)`. -/
 def congrUniformEquiv (e : A ≃⋆ₐ[ℂ] B) : 𝓜ₛ(ℂ, A) ≃ᵤ 𝓜ₛ(ℂ, B) where
   toFun := congr e
   invFun := congr e.symm
@@ -141,8 +153,8 @@ def congrUniformEquiv (e : A ≃⋆ₐ[ℂ] B) : 𝓜ₛ(ℂ, A) ≃ᵤ 𝓜ₛ(
 @[simp] theorem congrUniformEquiv_symm (e : A ≃⋆ₐ[ℂ] B) :
     (congrUniformEquiv e).symm = congrUniformEquiv e.symm := (rfl)
 
-/-- A `⋆`-algebra isomorphism `e : A ≃⋆ₐ[ℂ] B` induces a strict homeomorphism
-`𝓜ₛ(ℂ, A) ≃ₜ 𝓜ₛ(ℂ, B)`. -/
+/-- A $`\star`-algebra isomorphism {lean}`e : A ≃⋆ₐ[ℂ] B` induces a strict homeomorphism
+{lean}`𝓜ₛ(ℂ, A) ≃ₜ 𝓜ₛ(ℂ, B)`. -/
 def congrHomeomorph (e : A ≃⋆ₐ[ℂ] B) : 𝓜ₛ(ℂ, A) ≃ₜ 𝓜ₛ(ℂ, B) := (congrUniformEquiv e).toHomeomorph
 
 @[simp] theorem coe_congrHomeomorph (e : A ≃⋆ₐ[ℂ] B) : ⇑(congrHomeomorph e) = congr e := (rfl)
@@ -154,7 +166,8 @@ end CStarIso
 
 end TauCeti.DoubleCentralizerStrict
 
-/-! ### Global strict continuity and Lance–Woronowicz theorem for `extendToMultiplier` -/
+/-! ### Global strict continuity and Lance–Woronowicz theorem for
+{name}`NonUnitalStarAlgHom.extendToMultiplier` -/
 
 namespace NonUnitalStarAlgHom
 
@@ -163,8 +176,8 @@ open TauCeti
 variable {A B C : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NonUnitalCStarAlgebra C] {φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)}
 
-/-- The unital `⋆`-algebra homomorphism `𝓜ₛ(ℂ, A) →⋆ₐ[ℂ] 𝓜ₛ(ℂ, B)` on strict-topology multiplier
-algebras induced by a nondegenerate `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)`. -/
+/-- The unital $`\star`-algebra homomorphism {lean}`𝓜ₛ(ℂ, A) →⋆ₐ[ℂ] 𝓜ₛ(ℂ, B)` on strict-topology
+multiplier algebras induced by a nondegenerate {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)`. -/
 def extendToMultiplierStrict (hφ : φ.IsMultiplierNondegenerate) : 𝓜ₛ(ℂ, A) →⋆ₐ[ℂ] 𝓜ₛ(ℂ, B) :=
   DoubleCentralizerStrict.conjStarAlgHom (φ.extendToMultiplier hφ)
 
@@ -195,9 +208,9 @@ variable (hφ : φ.IsMultiplierNondegenerate)
   rw [extendToMultiplierStrict, extendToMultiplier_comp hψ hφ,
     DoubleCentralizerStrict.conjStarAlgHom_comp]; rfl
 
-/-- **Lance's global strict continuity theorem (Lance, Prop. 2.5).** If `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is
-nondegenerate, then `φ.extendToMultiplierStrict hφ : 𝓜ₛ(ℂ, A) →⋆ₐ[ℂ] 𝓜ₛ(ℂ, B)` is globally strictly
-continuous (without any norm-boundedness restriction). -/
+/-- *Lance's global strict continuity theorem (Lance, Prop. 2.5).* If {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)`
+is nondegenerate, then {lean}`φ.extendToMultiplierStrict hφ : 𝓜ₛ(ℂ, A) →⋆ₐ[ℂ] 𝓜ₛ(ℂ, B)` is globally
+strictly continuous (without any norm-boundedness restriction). -/
 @[fun_prop] theorem continuous_extendToMultiplierStrict :
     Continuous (φ.extendToMultiplierStrict hφ) := by
   refine DoubleCentralizerStrict.continuous_of_continuous_fst_snd (fun b => ?_) (fun b => ?_)
@@ -212,15 +225,16 @@ continuous (without any norm-boundedness restriction). -/
         ((map_continuous φ).comp (DoubleCentralizerStrict.continuous_snd_apply a)))).congr fun m =>
       (φ.extendToMultiplier_snd_apply hφ m.toDoubleCentralizer a y).symm
 
-/-- The unital multiplier extension of a nondegenerate `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is globally
+/-- The unital multiplier extension of a nondegenerate {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is globally
 uniformly continuous for the strict uniformities. -/
 theorem uniformContinuous_extendToMultiplierStrict :
     UniformContinuous (φ.extendToMultiplierStrict hφ) :=
   uniformContinuous_of_continuousAt_zero (φ.extendToMultiplierStrict hφ).toAddMonoidHom
     (φ.continuous_extendToMultiplierStrict hφ).continuousAt
 
-/-- Every strict seminorm on `𝓜ₛ(ℂ, B)` pulled back along `φ.extendToMultiplierStrict hφ` is bounded
-by finitely many strict seminorms on `𝓜ₛ(ℂ, A)`. -/
+/-- Every strict seminorm on $`\mathcal{M}_s(\mathbb{C}, B)` pulled back along
+{lean}`φ.extendToMultiplierStrict hφ` is bounded by finitely many strict seminorms on
+$`\mathcal{M}_s(\mathbb{C}, A)`. -/
 theorem isBounded_seminormFamily_extendToMultiplierStrict :
     Seminorm.IsBounded (DoubleCentralizerStrict.seminormFamily ℂ A)
       (DoubleCentralizerStrict.seminormFamily ℂ B)
@@ -232,9 +246,10 @@ theorem isBounded_seminormFamily_extendToMultiplierStrict :
       (φ.continuous_extendToMultiplierStrict hφ))
   ⟨s, C, hC⟩
 
-/-- **Bounded-ball strict uniqueness of `extendToMultiplier`.** Any map `f : 𝓜(ℂ, A) → 𝓜(ℂ, B)`
-extending `φ` on `A` that is strictly continuous on every closed operator-norm ball (`0 ≤ R`) equals
-`φ.extendToMultiplier hφ`. -/
+/-- *Bounded-ball strict uniqueness of {name}`extendToMultiplier`.* Any map
+$`f : \mathcal{M}(\mathbb{C}, A) \to \mathcal{M}(\mathbb{C}, B)` extending {lean}`φ` on {lean}`A`
+that is strictly continuous on every closed operator-norm ball ($`0 \le R`) equals
+{lean}`φ.extendToMultiplier hφ`. -/
 theorem eq_extendToMultiplier_of_continuousOn_norm_le {f : 𝓜(ℂ, A) → 𝓜(ℂ, B)}
     (hf_coe : ∀ a : A, f a = φ a)
     (hf_cont : ∀ R : ℝ, 0 ≤ R → ContinuousOn
@@ -294,9 +309,10 @@ private theorem isMultiplierNondegenerate_of_continuousOn_unitBall (ψ : 𝓜(�
     NonUnitalStarAlgHom.comp_apply, StarAlgHom.coe_toNonUnitalStarAlgHom,
     DoubleCentralizer.coeHom_apply] using hlim
 
-/-- **Lance–Woronowicz theorem.** A unital `⋆`-homomorphism `ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)` is
-globally strictly continuous if and only if its restriction `ψ ∘ coeHom : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is
-nondegenerate (in which case `ψ` is its canonical multiplier extension). -/
+/-- *Lance–Woronowicz theorem.* A unital $`\star`-homomorphism {lean}`ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)` is
+globally strictly continuous if and only if its restriction
+{lean}`(ψ.toNonUnitalStarAlgHom.comp DoubleCentralizer.coeHom : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B))` is nondegenerate
+(in which case {lean}`ψ` is its canonical multiplier extension). -/
 theorem continuous_conjStarAlgHom_iff_isMultiplierNondegenerate (ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)) :
     Continuous (DoubleCentralizerStrict.conjStarAlgHom ψ) ↔
       (ψ.toNonUnitalStarAlgHom.comp DoubleCentralizer.coeHom).IsMultiplierNondegenerate := by
@@ -307,8 +323,9 @@ theorem continuous_conjStarAlgHom_iff_isMultiplierNondegenerate (ψ : 𝓜(ℂ, 
     StarAlgHom.ext <| congrFun (φ.eq_extendToMultiplier_of_apply_coe hφ ψ fun _ => rfl)
   exact hψ_eq ▸ φ.continuous_extendToMultiplierStrict hφ
 
-/-- A unital `⋆`-homomorphism `ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)` is globally strictly continuous if and
-only if it is strictly continuous on the closed unit ball of `𝓜ₛ(ℂ, A)`. -/
+/-- A unital $`\star`-homomorphism {lean}`ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)` is globally strictly
+continuous if and only if it is strictly continuous on the closed unit ball of
+$`\mathcal{M}_s(\mathbb{C}, A)`. -/
 theorem continuous_conjStarAlgHom_iff_continuousOn_unitBall (ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)) :
     Continuous (DoubleCentralizerStrict.conjStarAlgHom ψ) ↔
       ContinuousOn (DoubleCentralizerStrict.conjStarAlgHom ψ)
@@ -316,8 +333,9 @@ theorem continuous_conjStarAlgHom_iff_continuousOn_unitBall (ψ : 𝓜(ℂ, A) �
   ⟨Continuous.continuousOn, fun h => (ψ.continuous_conjStarAlgHom_iff_isMultiplierNondegenerate).2
     (isMultiplierNondegenerate_of_continuousOn_unitBall ψ h)⟩
 
-/-- A unital `⋆`-homomorphism `ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)` is globally strictly continuous if and
-only if it is strictly continuous on every closed operator-norm ball (`0 ≤ R`). -/
+/-- A unital $`\star`-homomorphism {lean}`ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)` is globally strictly
+continuous if and only if it is strictly continuous on every closed operator-norm ball ($`0 \le R`).
+-/
 theorem continuous_conjStarAlgHom_iff_continuousOn_norm_le (ψ : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B)) :
     Continuous (DoubleCentralizerStrict.conjStarAlgHom ψ) ↔
       ∀ R : ℝ, 0 ≤ R → ContinuousOn (DoubleCentralizerStrict.conjStarAlgHom ψ)
@@ -338,10 +356,10 @@ open TauCeti
 variable {A H : Type*} [NonUnitalCStarAlgebra A]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Global strict-to-strong continuity of `nonUnitalMultiplierExtension`.** For any (possibly
-degenerate) Hilbert-space representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` and any `ξ : H`, the map
-`m ↦ π.nonUnitalMultiplierExtension m.toDoubleCentralizer ξ` is globally continuous on `𝓜ₛ(ℂ, A)`
-(without any norm-boundedness restriction). -/
+/-- *Global strict-to-strong continuity of {name}`nonUnitalMultiplierExtension`.* For any (possibly
+degenerate) Hilbert-space representation {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` and any $`\xi : H`, the
+map {lean}`fun m : 𝓜ₛ(ℂ, A) => π.nonUnitalMultiplierExtension m.toDoubleCentralizer ξ` is globally
+continuous on $`\mathcal{M}_s(\mathbb{C}, A)` (without any norm-boundedness restriction). -/
 @[fun_prop] theorem continuous_strict_nonUnitalMultiplierExtension_apply (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H))
     (ξ : H) :
     Continuous fun m : 𝓜ₛ(ℂ, A) => π.nonUnitalMultiplierExtension m.toDoubleCentralizer ξ := by
@@ -361,10 +379,10 @@ degenerate) Hilbert-space representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] 
     _ = π.nonUnitalMultiplierExtension m.toDoubleCentralizer ξ := by
         rw [hη, ← map_add, add_sub_cancel]
 
-/-- **Global strict-to-strong-star continuity of `nonUnitalMultiplierExtension`.** For any
-Hilbert-space representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` and any `ξ : H`, the adjoint evaluation
-`m ↦ star (π.nonUnitalMultiplierExtension m.toDoubleCentralizer) ξ` is globally continuous on
-`𝓜ₛ(ℂ, A)`. -/
+/-- *Global strict-to-strong-star continuity of {name}`nonUnitalMultiplierExtension`.* For any
+Hilbert-space representation {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` and any $`\xi : H`, the adjoint
+evaluation {lean}`fun m : 𝓜ₛ(ℂ, A) => star (π.nonUnitalMultiplierExtension m.toDoubleCentralizer) ξ`
+is globally continuous on $`\mathcal{M}_s(\mathbb{C}, A)`. -/
 @[fun_prop] theorem continuous_strict_star_nonUnitalMultiplierExtension_apply
     (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (ξ : H) :
     Continuous fun m : 𝓜ₛ(ℂ, A) =>
@@ -372,8 +390,8 @@ Hilbert-space representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` and any 
   ((π.continuous_strict_nonUnitalMultiplierExtension_apply ξ).comp continuous_star).congr
     fun _ => by simp [map_star]
 
-/-- `π.nonUnitalMultiplierExtension` is globally continuous from `𝓜ₛ(ℂ, A)` into `H →Lₚₜ[ℂ] H`
-(the strong operator topology). -/
+/-- {lean}`π.nonUnitalMultiplierExtension` is globally continuous from
+$`\mathcal{M}_s(\mathbb{C}, A)` into {lean}`H →Lₚₜ[ℂ] H` (the strong operator topology). -/
 theorem continuous_strict_toPointwiseConvergenceCLM_nonUnitalMultiplierExtension
     (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) :
     Continuous fun m : 𝓜ₛ(ℂ, A) => ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ)
@@ -385,33 +403,35 @@ section Nondegenerate
 
 variable {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hπ : π.IsNondegenerate)
 
-/-- **Global strict-to-strong continuity of `multiplierExtension`.** If `π` is nondegenerate, then
-`m ↦ π.multiplierExtension hπ m.toDoubleCentralizer ξ` is globally continuous on `𝓜ₛ(ℂ, A)` for
-every `ξ : H`. -/
+/-- *Global strict-to-strong continuity of {name}`multiplierExtension`.* If {lean}`π` is
+nondegenerate, then {lean}`fun m : 𝓜ₛ(ℂ, A) => π.multiplierExtension hπ m.toDoubleCentralizer ξ` is
+globally continuous on $`\mathcal{M}_s(\mathbb{C}, A)` for every $`\xi : H`. -/
 @[fun_prop] theorem continuous_strict_multiplierExtension_apply (ξ : H) :
     Continuous fun m : 𝓜ₛ(ℂ, A) => π.multiplierExtension hπ m.toDoubleCentralizer ξ :=
   (π.continuous_strict_nonUnitalMultiplierExtension_apply ξ).congr fun m =>
     congr($(π.nonUnitalMultiplierExtension_eq_multiplierExtension hπ m.toDoubleCentralizer) ξ)
 
-/-- **Global strict-to-strong-star continuity of `multiplierExtension`.** If `π` is nondegenerate,
-then `m ↦ star (π.multiplierExtension hπ m.toDoubleCentralizer) ξ` is globally continuous on
-`𝓜ₛ(ℂ, A)` for every `ξ : H`. -/
+/-- *Global strict-to-strong-star continuity of {name}`multiplierExtension`.* If {lean}`π` is
+nondegenerate, then
+{lean}`fun m : 𝓜ₛ(ℂ, A) => star (π.multiplierExtension hπ m.toDoubleCentralizer) ξ` is globally
+continuous on $`\mathcal{M}_s(\mathbb{C}, A)` for every $`\xi : H`. -/
 @[fun_prop] theorem continuous_strict_star_multiplierExtension_apply (ξ : H) :
     Continuous fun m : 𝓜ₛ(ℂ, A) => star (π.multiplierExtension hπ m.toDoubleCentralizer) ξ :=
   ((continuous_strict_multiplierExtension_apply hπ ξ).comp continuous_star).congr fun _ => by
     simp [map_star]
 
-/-- If `π` is nondegenerate, `π.multiplierExtension hπ` is globally continuous from `𝓜ₛ(ℂ, A)` into
-`H →Lₚₜ[ℂ] H` (the strong operator topology). -/
+/-- If {lean}`π` is nondegenerate, {lean}`π.multiplierExtension hπ` is globally continuous from
+$`\mathcal{M}_s(\mathbb{C}, A)` into {lean}`H →Lₚₜ[ℂ] H` (the strong operator topology). -/
 theorem continuous_strict_toPointwiseConvergenceCLM_multiplierExtension :
     Continuous fun m : 𝓜ₛ(ℂ, A) => ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ)
       H H (π.multiplierExtension hπ m.toDoubleCentralizer) :=
   PointwiseConvergenceCLM.continuous_of_continuous_eval
     (continuous_strict_multiplierExtension_apply hπ)
 
-/-- **Bounded-ball strong uniqueness of `multiplierExtension`.** Any map `f : 𝓜(ℂ, A) → (H →L[ℂ] H)`
-extending `π` on `A` that is strictly-to-strongly continuous on every closed operator-norm ball
-(`0 ≤ R`) equals `π.multiplierExtension hπ`. -/
+/-- *Bounded-ball strong uniqueness of {name}`multiplierExtension`.* Any map
+{lean}`f : 𝓜(ℂ, A) → (H →L[ℂ] H)` extending {lean}`π` on {lean}`A` that is strictly-to-strongly
+continuous on every closed operator-norm ball ($`0 \le R`) equals {lean}`π.multiplierExtension hπ`.
+-/
 theorem eq_multiplierExtension_of_continuousOn_norm_le {f : 𝓜(ℂ, A) → (H →L[ℂ] H)}
     (hf_coe : ∀ a : A, f a = π a)
     (hf_cont : ∀ R : ℝ, 0 ≤ R → ∀ ξ : H, ContinuousOn
@@ -450,9 +470,9 @@ private theorem isNondegenerate_of_continuousOn_strict_unitBall (ρ : 𝓜(ℂ, 
     NonUnitalStarAlgHom.comp_apply, StarAlgHom.coe_toNonUnitalStarAlgHom,
     DoubleCentralizer.coeHom_apply] using (hρ ξ 1 one_mem_strict_unitBall).tendsto.comp hl_tendsto
 
-/-- A unital representation `ρ : 𝓜(ℂ, A) →⋆ₐ[ℂ] (H →L[ℂ] H)` is globally strictly-to-strongly
-continuous if and only if its restriction to `A` is nondegenerate (in which case `ρ` is the
-canonical multiplier extension of `ρ|_A`). -/
+/-- A unital representation {lean}`ρ : 𝓜(ℂ, A) →⋆ₐ[ℂ] (H →L[ℂ] H)` is globally strictly-to-strongly
+continuous if and only if its restriction to {lean}`A` is nondegenerate (in which case {lean}`ρ` is
+the canonical multiplier extension of $`\rho|_A`). -/
 theorem continuous_strict_apply_iff_isNondegenerate (ρ : 𝓜(ℂ, A) →⋆ₐ[ℂ] (H →L[ℂ] H)) :
     (∀ ξ : H, Continuous fun m : 𝓜ₛ(ℂ, A) => ρ m.toDoubleCentralizer ξ) ↔
       (ρ.toNonUnitalStarAlgHom.comp DoubleCentralizer.coeHom).IsNondegenerate := by
@@ -463,9 +483,9 @@ theorem continuous_strict_apply_iff_isNondegenerate (ρ : 𝓜(ℂ, A) →⋆ₐ
     StarAlgHom.ext <| congrFun (π.eq_multiplierExtension_of_apply_coe hπ ρ fun _ => rfl)
   exact hρ_eq ▸ π.continuous_strict_multiplierExtension_apply hπ ξ
 
-/-- A unital representation `ρ : 𝓜(ℂ, A) →⋆ₐ[ℂ] (H →L[ℂ] H)` is globally strictly-to-strongly
+/-- A unital representation {lean}`ρ : 𝓜(ℂ, A) →⋆ₐ[ℂ] (H →L[ℂ] H)` is globally strictly-to-strongly
 continuous if and only if it is strictly-to-strongly continuous on the closed unit ball of
-`𝓜ₛ(ℂ, A)`. -/
+$`\mathcal{M}_s(\mathbb{C}, A)`. -/
 theorem continuous_strict_apply_iff_continuousOn_unitBall (ρ : 𝓜(ℂ, A) →⋆ₐ[ℂ] (H →L[ℂ] H)) :
     (∀ ξ : H, Continuous fun m : 𝓜ₛ(ℂ, A) => ρ m.toDoubleCentralizer ξ) ↔
       ∀ ξ : H, ContinuousOn (fun m : 𝓜ₛ(ℂ, A) => ρ m.toDoubleCentralizer ξ)

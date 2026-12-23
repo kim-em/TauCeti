@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suprema of C⋆-seminorms
 
-Universal C⋆-norms, such as the full crossed-product norm and the norm of the universal
-C⋆-algebra on unitary generators, are suprema `‖x‖ᵤ = sup ‖ρ x‖` over families of
-⋆-homomorphisms `ρ` into C⋆-algebras. Each seminorm `x ↦ ‖ρ x‖` is submultiplicative,
-star-invariant and satisfies the C⋆-identity, and these properties pass to the supremum of a
-bounded-above family: `Seminorm.sSup_mul_le`, `Seminorm.sSup_star` and
-`Seminorm.sSup_star_mul_self`.
+Universal C⋆-norms, such as the full crossed-product norm and the norm of the universal C⋆-algebra
+on unitary generators, are suprema $`\|x\|_u = \sup \|\rho(x)\|` over families of ⋆-homomorphisms
+$`\rho` into C⋆-algebras. Each seminorm $`x \mapsto \|\rho x\|` is submultiplicative, star-invariant
+and satisfies the C⋆-identity, and these properties pass to the supremum of a bounded-above family:
+{forward}`Seminorm.sSup_mul_le`, {forward}`Seminorm.sSup_star` and
+{forward}`Seminorm.sSup_star_mul_self`.
 -/
 
 public section
@@ -48,7 +51,7 @@ theorem sSup_star [Star D] (hS : BddAbove S) (h : ∀ p ∈ S, ∀ x, p (star x)
   exact iSup_congr fun p => h p p.property x
 
 /-- The supremum of a bounded-above set of seminorms satisfying the C⋆-identity
-`p (x⋆ * x) = p x * p x` satisfies it too. -/
+$`p(x^\star * x) = p(x) * p(x)` satisfies it too. -/
 theorem sSup_star_mul_self [Mul D] [Star D] (hS : BddAbove S)
     (h : ∀ p ∈ S, ∀ x, p (star x * x) = p x * p x) (x : D) :
     sSup S (star x * x) = sSup S x * sSup S x := by

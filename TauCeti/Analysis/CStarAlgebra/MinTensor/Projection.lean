@@ -7,20 +7,26 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Product
 
+set_option doc.verso true
+
 /-!
 # Tensoring with a projection in the minimal tensor product
 
-For a projection `p` of a C*-algebra, `a ↦ a ⊗ p` and `b ↦ p ⊗ b` are star homomorphisms into the
-minimal tensor product `A ⊗min B`, with `‖a ⊗ p‖ = ‖a‖ ‖p‖` and `‖p ⊗ b‖ = ‖p‖ ‖b‖`, so they are
-injective for `p ≠ 0`. Neither factor needs to be unital; for unital factors and `p = 1` these are
-the maps `TauCeti.CStarTensorProduct.includeLeft` and `TauCeti.CStarTensorProduct.includeRight`.
+For a projection $`p` of a C\*-algebra, $`a \mapsto a \otimes p` and $`b \mapsto p \otimes b` are
+star homomorphisms into the minimal tensor product $`A \otimes_{\min} B`, with
+$`\|a \otimes p\| = \|a\| \|p\|` and $`\|p \otimes b\| = \|p\| \|b\|`, so they are injective for
+$`p \neq 0`. Neither factor needs to be unital; for unital factors and $`p = 1` these are the maps
+{name (scope := "TauCeti.Analysis.CStarAlgebra.TensorProduct.Unital")}`TauCeti.CStarTensorProduct.includeLeft`
+and
+{name (scope := "TauCeti.Analysis.CStarAlgebra.TensorProduct.Unital")}`TauCeti.CStarTensorProduct.includeRight`.
 
 ## Main declarations
 
-* `TauCeti.MinTensorProduct.tmulProjection`, `TauCeti.MinTensorProduct.projectionTmul`: for a
-  projection `p`, the star homomorphisms `a ↦ a ⊗ p` and `b ↦ p ⊗ b`, injective for `p ≠ 0`
-  (`TauCeti.MinTensorProduct.tmulProjection_injective`,
-  `TauCeti.MinTensorProduct.projectionTmul_injective`).
+* {forward}`TauCeti.MinTensorProduct.tmulProjection`,
+  {forward}`TauCeti.MinTensorProduct.projectionTmul`: for a projection $`p`, the star
+  homomorphisms $`a \mapsto a \otimes p` and $`b \mapsto p \otimes b`, injective for $`p \neq 0`
+  ({forward}`TauCeti.MinTensorProduct.tmulProjection_injective`,
+  {forward}`TauCeti.MinTensorProduct.projectionTmul_injective`).
 -/
 
 public section
@@ -37,7 +43,8 @@ open CStarTensorProduct
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- For a projection `p ∈ B`, the star homomorphism `A → A ⊗min B`, `a ↦ a ⊗ p`. -/
+/-- For a projection $`p \in B`, the star homomorphism $`A \to A \otimes\min B`,
+$`a \mapsto a \otimes p`. -/
 def tmulProjection {p : B} (hp : IsStarProjection p) : A →⋆ₙₐ[ℂ] MinTensorProduct A B where
   toFun a := of (minCStarTensorNorm A B) (a ⊗ₜ p)
   map_smul' c a := by simp only [← smul_tmul', map_smul, MonoidHom.id_apply]
@@ -53,12 +60,12 @@ theorem tmulProjection_apply {p : B} (hp : IsStarProjection p) (a : A) :
     tmulProjection hp a = of (minCStarTensorNorm A B) (a ⊗ₜ p) :=
   (rfl)
 
-/-- `‖a ⊗ p‖ = ‖a‖ ‖p‖`. -/
+/-- $`\|a \otimes p\| = \|a\| \|p\|`. -/
 theorem norm_tmulProjection {p : B} (hp : IsStarProjection p) (a : A) :
     ‖tmulProjection hp a‖ = ‖a‖ * ‖p‖ := by
   rw [tmulProjection_apply, norm_of_tmul]
 
-/-- For a nonzero projection `p`, `a ↦ a ⊗ p` is injective. -/
+/-- For a nonzero projection {lean}`p`, $`a \mapsto a \otimes p` is injective. -/
 theorem tmulProjection_injective {p : B} (hp : IsStarProjection p) (hp0 : p ≠ 0) :
     Function.Injective (tmulProjection (A := A) hp) := by
   refine (injective_iff_map_eq_zero _).2 fun a ha ↦ ?_
@@ -66,7 +73,8 @@ theorem tmulProjection_injective {p : B} (hp : IsStarProjection p) (hp0 : p ≠ 
   rw [ha, norm_zero, eq_comm, mul_eq_zero, norm_eq_zero, norm_eq_zero] at h
   exact h.resolve_right hp0
 
-/-- For a projection `p ∈ A`, the star homomorphism `B → A ⊗min B`, `b ↦ p ⊗ b`. -/
+/-- For a projection $`p \in A`, the star homomorphism $`B \to A \otimes\min B`,
+$`b \mapsto p \otimes b`. -/
 def projectionTmul {p : A} (hp : IsStarProjection p) : B →⋆ₙₐ[ℂ] MinTensorProduct A B where
   toFun b := of (minCStarTensorNorm A B) (p ⊗ₜ b)
   map_smul' c b := by simp
@@ -82,12 +90,12 @@ theorem projectionTmul_apply {p : A} (hp : IsStarProjection p) (b : B) :
     projectionTmul hp b = of (minCStarTensorNorm A B) (p ⊗ₜ b) :=
   (rfl)
 
-/-- `‖p ⊗ b‖ = ‖p‖ ‖b‖`. -/
+/-- $`\|p \otimes b\| = \|p\| \|b\|`. -/
 theorem norm_projectionTmul {p : A} (hp : IsStarProjection p) (b : B) :
     ‖projectionTmul hp b‖ = ‖p‖ * ‖b‖ := by
   rw [projectionTmul_apply, norm_of_tmul]
 
-/-- For a nonzero projection `p`, `b ↦ p ⊗ b` is injective. -/
+/-- For a nonzero projection {lean}`p`, $`b \mapsto p \otimes b` is injective. -/
 theorem projectionTmul_injective {p : A} (hp : IsStarProjection p) (hp0 : p ≠ 0) :
     Function.Injective (projectionTmul (B := B) hp) := by
   refine (injective_iff_map_eq_zero _).2 fun b hb ↦ ?_

@@ -11,6 +11,8 @@ import TauCeti.Data.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 
+set_option doc.verso true
+
 /-!
 # Rectangular Murray–von Neumann equivalence
 
@@ -22,12 +24,12 @@ We prove reflexivity on projections, symmetry, transitivity, compatibility with 
 and preservation by nonunital star homomorphisms. These are the relations needed to form the
 projection monoid. No unit, separability, or cancellation is assumed.
 
-The algebraic matrix calculations use Mathlib's underlying `Matrix` operations, which are the
-operations used to define `CStarMatrix` multiplication and conjugate transpose.
+The algebraic matrix calculations use Mathlib's underlying {name}`Matrix` operations, which are the
+operations used to define {name}`CStarMatrix` multiplication and conjugate transpose.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, §4.6 (Definition 4.6.1) and §5.1.
+* B. Blackadar, _K-Theory for Operator Algebras_, §4.6 (Definition 4.6.1) and §5.1.
 -/
 
 public section

@@ -9,32 +9,45 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Graded
 public import TauCeti.Analysis.CStarAlgebra.Module.InteriorTensor.Basic
 
 import TauCeti.Analysis.CStarAlgebra.Module.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of an interior tensor product of graded Hilbert C⋆-modules
 
-Let `γ_B`, `γ_A` be `ℤ/2`-gradings of C⋆-algebras `B` and `A`, let `E` be a right Hilbert
-`B`-module graded by `S_E` (a `TauCeti.CStarModuleGrading` over `(Bᵐᵒᵖ, γ_B.op)`), let `F` be a
-Hilbert `A`-module graded by `S_F`, and let the left action `φ : B →⋆ₙₐ[ℂ] L_A(F)` be graded:
-`S_F (φ b y) = φ (γ_B b) (S_F y)`. Then `S_E ⊗ S_F` grades the interior tensor product `E ⊗_B F`
-over `(A, γ_A)`: it is an involution with `(S_E ⊗ S_F) (a • z) = γ_A a • (S_E ⊗ S_F) z` and
-`⟪(S_E ⊗ S_F) z, (S_E ⊗ S_F) w⟫_A = γ_A ⟪z, w⟫_A`. This is the grading of the graded interior
-tensor product used for the change of coefficients of Kasparov cycles.
-Elementary tensors of homogeneous vectors are homogeneous, of the sum of the degrees.
+Let $`\gamma_B`, $`\gamma_A` be $`\mathbb{Z}/2`-gradings of C⋆-algebras $`B` and $`A`, let $`E` be a
+right Hilbert $`B`-module graded by $`S_E` (a {name}`TauCeti.CStarModuleGrading` over
+$`(B^{\mathrm{mop}}, \gamma_B^{\mathrm{op}})`), let $`F` be a Hilbert $`A`-module graded by $`S_F`,
+and let the left action $`\varphi`, a non-unital $`\star`-algebra homomorphism over $`\mathbb{C}`
+from $`B` to $`L_A(F)`, be graded: $`S_F(\varphi(b)(y)) = \varphi(\gamma_B(b))(S_F(y))`. Then
+$`S_E \otimes S_F` grades the interior tensor product $`E \otimes_B F` over $`(A, \gamma_A)`: it is
+an involution with $`(S_E \otimes S_F) (a \cdot z) = \gamma_A a \cdot (S_E \otimes S_F) z` and
+$`\langle (S_E \otimes S_F) z, (S_E \otimes S_F) w \rangle_A = \gamma_A \langle z, w \rangle_A`.
+This is the grading of the graded interior tensor product used for the change of coefficients of
+Kasparov cycles. Elementary tensors of homogeneous vectors are homogeneous, of the sum of the
+degrees.
 
 ## Main declarations
 
-* `TauCeti.InteriorTensor.gradingMap S_E S_F`: the map `S_E ⊗ S_F` on the algebraic tensor
-  product, with `innerForm_gradingMap_gradingMap` and `gradingMap_coeffAction`.
-* `TauCeti.InteriorTensorProduct.grading S_E S_F hφ : CStarModuleGrading γ_A (E ⊗_B F)`, with
-  `grading_tmul : (S_E ⊗ S_F) (x ⊗ y) = S_E x ⊗ S_F y`.
-* `TauCeti.InteriorTensorProduct.tmul_mem_even_of_mem_even`, `tmul_mem_even_of_mem_odd`,
-  `tmul_mem_odd_of_mem_even_of_mem_odd`, `tmul_mem_odd_of_mem_odd_of_mem_even`: the parity of
-  elementary tensors of homogeneous vectors.
+* {forward}`TauCeti.InteriorTensor.gradingMap` applied to $`S_E` and $`S_F`: the map
+  $`S_E \otimes S_F` on the algebraic tensor product, with
+  {forward (full := TauCeti.InteriorTensor.innerForm_gradingMap_gradingMap)}`innerForm_gradingMap_gradingMap`
+  and {forward (full := TauCeti.InteriorTensor.gradingMap_coeffAction)}`gradingMap_coeffAction`.
+* {forward}`TauCeti.InteriorTensorProduct.grading` applied to $`S_E`, $`S_F` and the hypothesis
+  $`h\varphi` that $`\varphi` is graded: a {name}`TauCeti.CStarModuleGrading` of $`E \otimes_B F`
+  over $`(A, \gamma_A)`, with
+  {forward (full := TauCeti.InteriorTensorProduct.grading_tmul)}`grading_tmul`:
+  $`(S_E \otimes S_F)(x \otimes y) = S_E(x) \otimes S_F(y)`.
+* {forward}`TauCeti.InteriorTensorProduct.tmul_mem_even_of_mem_even`,
+  {forward (full := TauCeti.InteriorTensorProduct.tmul_mem_even_of_mem_odd)}`tmul_mem_even_of_mem_odd`,
+  {forward (full := TauCeti.InteriorTensorProduct.tmul_mem_odd_of_mem_even_of_mem_odd)}`tmul_mem_odd_of_mem_even_of_mem_odd`,
+  {forward (full := TauCeti.InteriorTensorProduct.tmul_mem_odd_of_mem_odd_of_mem_even)}`tmul_mem_odd_of_mem_odd_of_mem_even`:
+  the parity of elementary tensors of homogeneous vectors.
 
 ## References
 
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Definition 14.1.1 (graded C⋆-algebras).
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Definition 14.1.1 (graded C⋆-algebras).
 -/
 
 public section
@@ -51,7 +64,7 @@ variable {A B F : Type*}
 
 namespace InteriorTensor
 
-/-- The map `S_E ⊗ S_F` on the algebraic tensor product `E ⊗[ℂ] F`. -/
+/-- The map $`S_E \otimes S_F` on the algebraic tensor product $`E \otimes_{\mathbb{C}} F`. -/
 noncomputable def gradingMap (SE : CStarModuleGrading γB.op E) (SF : CStarModuleGrading γA F) :
     E ⊗[ℂ] F →ₗ[ℂ] E ⊗[ℂ] F :=
   TensorProduct.map SE.toLinearMap SF.toLinearMap
@@ -69,15 +82,15 @@ variable (SE : CStarModuleGrading γB.op E) (SF : CStarModuleGrading γA F)
   | add t t' ht ht' => rw [map_add, map_add, ht, ht']
 
 variable [StarOrderedRing A] in
-/-- `S_E ⊗ S_F` is `γ_A`-semilinear for the coefficient action. -/
+/-- $`S_E \otimes S_F` is $`\gamma_A`-semilinear for the coefficient action. -/
 theorem gradingMap_coeffAction (a : A) (t : E ⊗[ℂ] F) :
     gradingMap SE SF (coeffAction E a t) = coeffAction E (γA a) (gradingMap SE SF t) := by
   induction t using TensorProduct.inductionOn with
   | tmul x y => simp
   | add t t' ht ht' => rw [map_add, map_add, ht, ht', map_add, map_add]
 
-/-- For a graded left action, `S_E ⊗ S_F` intertwines the form of the interior tensor product
-through `γ_A`. -/
+/-- For a graded left action, $`S_E \otimes S_F` intertwines the form of the interior tensor product
+through $`\gamma_A`. -/
 theorem innerForm_gradingMap_gradingMap (hφ : ∀ b y, SF (φ b y) = φ (γB b) (SF y))
     (t t' : E ⊗[ℂ] F) :
     innerForm φ (gradingMap SE SF t) (gradingMap SE SF t') = γA (innerForm φ t t') := by
@@ -106,8 +119,8 @@ private theorem norm_ofTensor_gradingMap (hφ : ∀ b y, SF (φ b y) = φ (γB b
     inner_ofTensor_ofTensor, inner_ofTensor_ofTensor, innerForm_gradingMap_gradingMap SE SF hφ,
     StarAlgEquiv.norm_map]
 
-/-- `S_E ⊗ S_F` from the algebraic interior tensor product `Pre E φ` to `E ⊗_B F`, an isometry
-for the seminorm of `Pre E φ`. -/
+/-- $`S_E \otimes S_F` from the algebraic interior tensor product {lean}`Pre E φ` to
+$`E \otimes_B F`, an isometry for the seminorm of {lean}`Pre E φ`. -/
 private noncomputable def preGrading (hφ : ∀ b y, SF (φ b y) = φ (γB b) (SF y)) :
     Pre E φ →L[ℂ] InteriorTensorProduct E φ :=
   (ofTensor E φ ∘ₗ gradingMap SE SF ∘ₗ (Pre.linearEquivTensor E φ).toLinearMap).mkContinuous 1
@@ -120,8 +133,8 @@ private noncomputable def preGrading (hφ : ∀ b y, SF (φ b y) = φ (γB b) (S
     preGrading SE SF hφ (Pre.ofTensor t) = ofTensor E φ (gradingMap SE SF t) := by
   simp [preGrading]
 
-/-- The grading `S_E ⊗ S_F` of the interior tensor product of graded modules, for a graded left
-action `φ`. -/
+/-- The grading $`S_E \otimes S_F` of the interior tensor product of graded modules, for a graded
+left action {lean}`φ`. -/
 noncomputable def grading (hφ : ∀ b y, SF (φ b y) = φ (γB b) (SF y)) :
     CStarModuleGrading γA (InteriorTensorProduct E φ) where
   toLinearMap := (liftCLM (preGrading SE SF hφ)).toLinearMap
@@ -152,7 +165,7 @@ variable (hφ : ∀ b y, SF (φ b y) = φ (γB b) (SF y))
     grading SE SF hφ (ofTensor E φ t) = ofTensor E φ (gradingMap SE SF t) := by
   simp [grading]
 
-/-- On elementary tensors the grading is `x ⊗ y ↦ S_E x ⊗ S_F y`. -/
+/-- On elementary tensors the grading is $`x \otimes y \mapsto S_E x \otimes S_F y`. -/
 @[simp] theorem grading_tmul (x : E) (y : F) :
     grading SE SF hφ (tmul E φ x y) = tmul E φ (SE x) (SF y) := by
   rw [← ofTensor_tmul, grading_ofTensor, gradingMap_tmul, ofTensor_tmul]

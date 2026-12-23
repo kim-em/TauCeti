@@ -14,50 +14,62 @@ import TauCeti.Analysis.Normed.Algebra.Multiplier.Ideal
 import TauCeti.Topology.ApproximateUnit
 import TauCeti.Topology.Constructions.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjointable operators as multipliers of the module-compact operators
 
-For a complete Hilbert C⋆-module `E` over a possibly nonunital C⋆-algebra `A`, this file
-identifies the adjointable endomorphisms `L_A(E) = TauCeti.AdjointableMap A E E` with the
-multiplier algebra `𝓜(ℂ, K_A(E))` of the module-compact ideal
-`K_A(E) = (compactOperatorIdeal A E).toNonUnitalStarSubalgebra`, and identifies the induced strict
-topology on norm-bounded sets with strong-* convergence on `E`.
+For a complete Hilbert C⋆-module $`E` over a possibly nonunital C⋆-algebra $`A`, this file
+identifies the adjointable endomorphisms $`L_A(E)` = {name}`TauCeti.AdjointableMap` $`A\ E\ E`
+with the multiplier algebra $`\mathcal{M}(\mathbb{C}, K_A(E))` of the module-compact ideal
+$`K_A(E)`, the ideal {name}`TauCeti.AdjointableMap.compactOperatorIdeal` $`A\ E` viewed as a
+non-unital star subalgebra, and identifies the induced strict topology on norm-bounded sets
+with strong-\* convergence on $`E`.
 
 ## Overview
 
-1. **Nondegeneracy and approximate units of `K_A(E)`.** By the separation lemmas in
-   `TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Compact`
-   (`eq_of_forall_compactOperator_apply_eq`, `eq_of_forall_comp_compactOperator_eq`,
-   `eq_of_forall_compactOperator_comp_eq`), `K_A(E)` acts nondegenerately without completeness.
-   When `E` is complete, the special factorization `x = ⟪y, y⟫_A • y`
-   (`CStarModule.existsUnique_inner_self_smul_eq`) exhibits every vector `x : E` as `θ_{y, y} y`
-   (`exists_rankOne_self_apply_eq`), hence as `k y` for some `k : K_A(E)`
-   (`exists_compactOperatorIdeal_apply_eq`). Consequently, along any approximate unit `e` of
-   `K_A(E)` (with no norm bound assumed), `e x → x` for every `x : E`
-   (`tendsto_compactOperatorIdeal_apply_of_isApproximateUnit`).
-2. **The multiplier isomorphism `L_A(E) ≃⋆ₐ[ℂ] 𝓜(ℂ, K_A(E))`.** Left and right
-   multiplication inside `L_A(E)` embed `L_A(E)` into `𝓜(ℂ, K_A(E))` via
-   `NonUnitalStarSubalgebra.multiplierHom`. Conversely, for `m : 𝓜(ℂ, K_A(E))`, the map
-   `x ↦ m.fst k_x y_x` (where `k_x y_x = x`) is well-defined independently of the factorization
-   and has adjoint `x ↦ (star m).fst k_x y_x`, yielding an isometric unital `⋆`-isomorphism
-   `TauCeti.AdjointableMap.multiplierStarAlgEquiv A E : L_A(E) ≃⋆ₐ[ℂ] 𝓜(ℂ, K_A(E))`.
-   On the right self-module `A = Bᵐᵒᵖ` (`E = B`), this agrees with
-   `multiplierMulOppositeStarAlgEquiv` transported along `compactOperatorMulOppositeStarAlgEquiv`
-   (`multiplierMulOppositeStarAlgEquiv_trans_congr`).
-3. **Strict and strong-* topologies.** Transporting the strict topology from `𝓜ₛ(ℂ, K_A(E))`
-   via `multiplierStrictStarAlgEquiv A E`, strict convergence globally implies pointwise norm
-   convergence of both `T` and `T.adjoint` on `E`
-   (`continuous_toPointwiseConvergenceCLM_multiplierStrictStarAlgEquiv_symm`,
-   `continuous_toPointwiseConvergenceCLM_adjoint_multiplierStrictStarAlgEquiv_symm`). On
-   norm-bounded filters and bounded sets, the two notions coincide
-   (`tendsto_multiplierStrictStarAlgEquiv_iff_of_eventually_norm_le`,
-   `induced_multiplierStrictStarAlgEquiv_eq_induced_pointwiseConvergenceCLM_of_isBounded`).
+1. *Nondegeneracy and approximate units of $`K_A(E)`.* By the separation lemmas in
+   {module}`TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Compact`
+   ({name}`TauCeti.AdjointableMap.eq_of_forall_compactOperator_apply_eq`,
+   {name}`TauCeti.AdjointableMap.eq_of_forall_comp_compactOperator_eq`,
+   {name}`TauCeti.AdjointableMap.eq_of_forall_compactOperator_comp_eq`), $`K_A(E)` acts
+   nondegenerately without completeness. When $`E` is complete, the special factorization
+   $`x = \langle y, y\rangle_A \cdot y` ({name}`CStarModule.existsUnique_inner_self_smul_eq`)
+   exhibits every vector $`x : E` as $`\theta_{y, y}(y)`
+   ({forward}`TauCeti.AdjointableMap.exists_rankOne_self_apply_eq`), hence as $`k(y)` for some
+   $`k : K_A(E)` ({forward}`TauCeti.AdjointableMap.exists_compactOperatorIdeal_apply_eq`).
+   Consequently, along any approximate unit $`e` of $`K_A(E)` (with no norm bound assumed),
+   $`e(x) \to x` for every $`x : E`
+   ({forward}`TauCeti.AdjointableMap.tendsto_compactOperatorIdeal_apply_of_isApproximateUnit`).
+2. *The multiplier isomorphism
+   $`L_A(E) \simeq_{\star\mathrm{a}[\mathbb{C}]} \mathcal{M}(\mathbb{C}, K_A(E))`.* Left and
+   right multiplication inside $`L_A(E)` embed $`L_A(E)` into $`\mathcal{M}(\mathbb{C}, K_A(E))`
+   via {name}`NonUnitalStarSubalgebra.multiplierHom`. Conversely, for
+   $`m : \mathcal{M}(\mathbb{C}, K_A(E))`, the map $`x \mapsto \operatorname{fst}(m)(k_x)(y_x)`
+   (where $`k_x(y_x) = x`) is well-defined independently of the factorization and has adjoint
+   $`x \mapsto \operatorname{fst}(m^\star)(k_x)(y_x)`, yielding an isometric unital
+   $`\star`-isomorphism {forward}`TauCeti.AdjointableMap.multiplierStarAlgEquiv`
+   $`A\ E : L_A(E) \simeq_{\star\mathrm{a}[\mathbb{C}]} \mathcal{M}(\mathbb{C}, K_A(E))`.
+   On the right self-module $`A = B^{mop}` ($`E = B`), this agrees with
+   {name}`TauCeti.AdjointableMap.multiplierMulOppositeStarAlgEquiv` transported along
+   {name}`TauCeti.AdjointableMap.compactOperatorMulOppositeStarAlgEquiv`
+   ({forward}`TauCeti.AdjointableMap.multiplierMulOppositeStarAlgEquiv_trans_congr`).
+3. *Strict and strong-\* topologies.* Transporting the strict topology from
+   $`\mathcal{M}_s(\mathbb{C}, K_A(E))` via
+   {forward}`TauCeti.AdjointableMap.multiplierStrictStarAlgEquiv` $`A\ E`, strict convergence
+   globally implies pointwise norm convergence of both $`T` and $`\operatorname{adjoint}(T)` on
+   $`E`
+   ({forward}`TauCeti.AdjointableMap.continuous_toPointwiseConvergenceCLM_multiplierStrictStarAlgEquiv_symm`,
+   {forward}`TauCeti.AdjointableMap.continuous_toPointwiseConvergenceCLM_adjoint_multiplierStrictStarAlgEquiv_symm`).
+   On norm-bounded filters and bounded sets, the two notions coincide
+   ({forward}`TauCeti.AdjointableMap.tendsto_multiplierStrictStarAlgEquiv_iff_of_eventually_norm_le`,
+   {forward}`TauCeti.AdjointableMap.induced_multiplierStrictStarAlgEquiv_eq_induced_pointwiseConvergenceCLM_of_isBounded`).
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Proposition 2.31 and Corollary 2.54.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 2,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 2,
   Proposition 2.2.
 -/
 
@@ -70,28 +82,29 @@ namespace TauCeti
 
 namespace AdjointableMap
 
-/-! ### Every vector lies in the range of `K_A(E)` -/
+/-! # Every vector lies in the range of $`K_A(E)` -/
 
 section RangeCompact
 
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E] [CompleteSpace E]
 
-/-- In a complete Hilbert C⋆-module `E`, every vector `x` has the form `θ_{y, y} y` for some
-`y : E`, by the special factorization `x = ⟪y, y⟫_A • y`. -/
+/-- In a complete Hilbert C⋆-module {lean}`E`, every vector {lean}`x` has the form
+$`\theta_{y, y} y` for some $`y : E`, by the special factorization
+$`x = \langle y, y\rangle_A \cdot y`. -/
 theorem exists_rankOne_self_apply_eq (x : E) : ∃ y : E, rankOne A y y y = x := by
   obtain ⟨y, hy, -⟩ := CStarModule.existsUnique_inner_self_smul_eq (A := A) x
   exact ⟨y, by simpa [rankOne_apply] using hy⟩
 
-/-- Every vector `x : E` in a complete Hilbert C⋆-module lies in the range of some element of
-`K_A(E)`: `x = k y` with `k : compactOperatorIdeal A E` and `y : E`. -/
+/-- Every vector $`x : E` in a complete Hilbert C⋆-module lies in the range of some element of
+$`K_A(E)`: $`x = k(y)` with $`k : \operatorname{compactOperatorIdeal}(A, E)` and $`y : E`. -/
 theorem exists_compactOperatorIdeal_apply_eq (x : E) :
     ∃ (k : compactOperatorIdeal A E) (y : E), (k : AdjointableMap A E E) y = x := by
   obtain ⟨y, hy⟩ := exists_rankOne_self_apply_eq (A := A) x
   exact ⟨rankOneIdeal A y y, y, by rwa [coe_rankOneIdeal]⟩
 
-/-- The union of the ranges of all module-compact operators on a complete Hilbert C⋆-module `E` is
-all of `E`. -/
+/-- The union of the ranges of all module-compact operators on a complete Hilbert C⋆-module
+{lean}`E` is all of {lean}`E`. -/
 @[simp]
 theorem iUnion_range_compactOperatorIdeal_eq_univ :
     (⋃ k : compactOperatorIdeal A E, Set.range ((k : AdjointableMap A E E) : E → E)) =
@@ -102,7 +115,8 @@ theorem iUnion_range_compactOperatorIdeal_eq_univ :
 
 end RangeCompact
 
-/-! ### The multiplier algebra isomorphism `L_A(E) ≃⋆ₐ[ℂ] 𝓜(ℂ, K_A(E))` -/
+/-! # The multiplier algebra isomorphism
+$`L_A(E) \simeq_{\star\mathrm{a}[\mathbb{C}]} \mathcal{M}(\mathbb{C}, K_A(E))` -/
 
 section MultiplierIso
 
@@ -120,7 +134,9 @@ private theorem exists_compactOperatorIdeal_toNonUnitalStarSubalgebra_apply_eq (
   exact ⟨(compactOperatorIdeal A E).toNonUnitalStarSubalgebraEquiv k', y, by
     rw [TwoSidedIdeal.coe_toNonUnitalStarSubalgebraEquiv_apply, hk']⟩
 
-/-- Centralizer evaluation identity: `u ((m.fst k) y) = (m.snd u) (k y)`. -/
+/-- Centralizer evaluation identity:
+{lean}`(u : AdjointableMap A E E) ((m.fst k : AdjointableMap A E E) y) = (m.snd u : AdjointableMap A E E) ((k : AdjointableMap A E E) y)`.
+-/
 private theorem coe_apply_fst_apply
     (m : 𝓜(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra))
     (u k : (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) (y : E) :
@@ -134,8 +150,8 @@ private theorem coe_apply_fst_apply
     _ = (m.snd u : AdjointableMap A E E) ((k : AdjointableMap A E E) y) := by
         simp [mul_apply_eq_comp]
 
-/-- Action of a multiplier `m : 𝓜(ℂ, K_A(E))` on `x : E`, defined by choosing a factorization
-`x = k y` with `k : K_A(E)` and setting `m x := (m.fst k) y`. -/
+/-- Action of a multiplier $`m : \mathcal{M}(\mathbb{C}, K_A(E))` on $`x : E`, defined by choosing a
+factorization $`x = k(y)` with $`k : K_A(E)` and setting $`m(x) := \operatorname{fst}(m)(k)(y)`. -/
 private noncomputable def multiplierApply
     (m : 𝓜(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra)) (x : E) : E :=
   let h := exists_compactOperatorIdeal_toNonUnitalStarSubalgebra_apply_eq (A := A) x
@@ -200,13 +216,14 @@ private theorem ofMultiplier_apply_compactOperator
   rw [ofMultiplier, ofAdjointPair_apply, multiplierApply_apply_compactOperator]
 
 variable (A E) in
-/-- **Multiplier representation of adjointable operators** (Raeburn–Williams, Corollary 2.54):
-for any complete Hilbert C⋆-module `E` over `A`, `L_A(E) = AdjointableMap A E E` is unital
-`⋆`-isomorphic to the multiplier algebra `𝓜(ℂ, K_A(E))` of the module-compact ideal
-`K_A(E) = (compactOperatorIdeal A E).toNonUnitalStarSubalgebra`. Under this isomorphism,
-`T : L_A(E)` corresponds to the double centralizer `(k ↦ T * k, k ↦ k * T)`, and the canonical
-inclusion `K_A(E) → 𝓜(ℂ, K_A(E))` corresponds to `K_A(E) ↪ L_A(E)`.
-It is isometric (`StarAlgEquiv.norm_map`). -/
+/-- *Multiplier representation of adjointable operators* (Raeburn–Williams, Corollary 2.54): for any
+complete Hilbert C⋆-module {lean}`E` over {lean}`A`, $`L_A(E)` = {lean}`AdjointableMap A E E` is
+unital $`\star`-isomorphic to the multiplier algebra $`\mathcal{M}(\mathbb{C}, K_A(E))` of the
+module-compact ideal $`K_A(E)` = {lean}`(compactOperatorIdeal A E).toNonUnitalStarSubalgebra`. Under
+this isomorphism, $`T : L_A(E)` corresponds to the double centralizer
+$`(k \mapsto T \cdot k, k \mapsto k \cdot T)`, and the canonical inclusion
+$`K_A(E) \to \mathcal{M}(\mathbb{C}, K_A(E))` corresponds to $`K_A(E) \hookrightarrow L_A(E)`. It is
+isometric ({name}`StarAlgEquiv.norm_map`). -/
 noncomputable def multiplierStarAlgEquiv :
     AdjointableMap A E E ≃⋆ₐ[ℂ]
       𝓜(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) :=
@@ -227,8 +244,8 @@ noncomputable def multiplierStarAlgEquiv :
     map_smul' := map_smul ψ
     map_star' := map_star ψ }
 
-/-- The left centralizer of `multiplierStarAlgEquiv A E T` acts on `K_A(E)` by left
-multiplication by `T`. -/
+/-- The left centralizer of {lean}`multiplierStarAlgEquiv A E T` acts on $`K_A(E)` by left
+multiplication by {lean}`T`. -/
 @[simp]
 theorem coe_multiplierStarAlgEquiv_fst_apply (T : AdjointableMap A E E)
     (k : (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) :
@@ -236,8 +253,8 @@ theorem coe_multiplierStarAlgEquiv_fst_apply (T : AdjointableMap A E E)
       T * (k : AdjointableMap A E E) :=
   (compactOperatorIdeal A E).toNonUnitalStarSubalgebra.coe_multiplierHom_fst_apply _ T k
 
-/-- The right centralizer of `multiplierStarAlgEquiv A E T` acts on `K_A(E)` by right
-multiplication by `T`. -/
+/-- The right centralizer of {lean}`multiplierStarAlgEquiv A E T` acts on $`K_A(E)` by right
+multiplication by {lean}`T`. -/
 @[simp]
 theorem coe_multiplierStarAlgEquiv_snd_apply (T : AdjointableMap A E E)
     (k : (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) :
@@ -245,8 +262,8 @@ theorem coe_multiplierStarAlgEquiv_snd_apply (T : AdjointableMap A E E)
       (k : AdjointableMap A E E) * T :=
   (compactOperatorIdeal A E).toNonUnitalStarSubalgebra.coe_multiplierHom_snd_apply _ T k
 
-/-- On `K_A(E)`, `multiplierStarAlgEquiv A E` agrees with the canonical inclusion
-`K_A(E) → 𝓜(ℂ, K_A(E))`. -/
+/-- On $`K_A(E)`, {lean}`multiplierStarAlgEquiv A E` agrees with the canonical inclusion
+$`K_A(E) \to \mathcal{M}(\mathbb{C}, K_A(E))`. -/
 @[simp]
 theorem multiplierStarAlgEquiv_coe (k : (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) :
     multiplierStarAlgEquiv A E (k : AdjointableMap A E E) =
@@ -254,8 +271,8 @@ theorem multiplierStarAlgEquiv_coe (k : (compactOperatorIdeal A E).toNonUnitalSt
   (compactOperatorIdeal A E).toNonUnitalStarSubalgebra.multiplierHom_coe
     (compactOperatorIdeal A E).mul_mem_toNonUnitalStarSubalgebra k
 
-/-- The inverse of `multiplierStarAlgEquiv A E` sends the canonical image of `k : K_A(E)` in
-`𝓜(ℂ, K_A(E))` back to `(k : L_A(E))`. -/
+/-- The inverse of {lean}`multiplierStarAlgEquiv A E` sends the canonical image of $`k : K_A(E)` in
+$`\mathcal{M}(\mathbb{C}, K_A(E))` back to $`(k : L_A(E))`. -/
 @[simp]
 theorem multiplierStarAlgEquiv_symm_coe
     (k : (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) :
@@ -264,8 +281,8 @@ theorem multiplierStarAlgEquiv_symm_coe
       (k : AdjointableMap A E E) := by
   rw [← multiplierStarAlgEquiv_coe, StarAlgEquiv.symm_apply_apply]
 
-/-- Multiplying `(multiplierStarAlgEquiv A E).symm m` on the right by `k : K_A(E)` yields
-`(m.fst k : L_A(E))`. -/
+/-- Multiplying {lean}`(multiplierStarAlgEquiv A E).symm m` on the right by $`k : K_A(E)` yields
+{lean}`(m.fst k : AdjointableMap A E E)` in $`L_A(E)`. -/
 @[simp]
 theorem multiplierStarAlgEquiv_symm_mul_coe
     (m : 𝓜(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra))
@@ -274,8 +291,8 @@ theorem multiplierStarAlgEquiv_symm_mul_coe
       (m.fst k : AdjointableMap A E E) := by
   rw [← coe_multiplierStarAlgEquiv_fst_apply, StarAlgEquiv.apply_symm_apply]
 
-/-- Multiplying `(multiplierStarAlgEquiv A E).symm m` on the left by `k : K_A(E)` yields
-`(m.snd k : L_A(E))`. -/
+/-- Multiplying {lean}`(multiplierStarAlgEquiv A E).symm m` on the left by $`k : K_A(E)` yields
+{lean}`(m.snd k : AdjointableMap A E E)` in $`L_A(E)`. -/
 @[simp]
 theorem coe_mul_multiplierStarAlgEquiv_symm
     (k : (compactOperatorIdeal A E).toNonUnitalStarSubalgebra)
@@ -284,8 +301,9 @@ theorem coe_mul_multiplierStarAlgEquiv_symm
       (m.snd k : AdjointableMap A E E) := by
   rw [← coe_multiplierStarAlgEquiv_snd_apply, StarAlgEquiv.apply_symm_apply]
 
-/-- Evaluating `(multiplierStarAlgEquiv A E).symm m` on a factored vector `k y` gives
-`(m.fst k : L_A(E)) y`. -/
+/-- Evaluating {lean}`(multiplierStarAlgEquiv A E).symm m` on a factored vector
+{lean}`(k : AdjointableMap A E E) y` gives {lean}`(m.fst k : AdjointableMap A E E) y`, with the
+operator taken in $`L_A(E)`. -/
 @[simp]
 theorem multiplierStarAlgEquiv_symm_apply_coe_apply
     (m : 𝓜(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra))
@@ -294,16 +312,17 @@ theorem multiplierStarAlgEquiv_symm_apply_coe_apply
       (m.fst k : AdjointableMap A E E) y := by
   rw [← mul_apply_eq_comp, multiplierStarAlgEquiv_symm_mul_coe]
 
-/-- The adjoint of `(multiplierStarAlgEquiv A E).symm m` is
-`(multiplierStarAlgEquiv A E).symm (star m)`. -/
+/-- The adjoint of {lean}`(multiplierStarAlgEquiv A E).symm m` is
+{lean}`(multiplierStarAlgEquiv A E).symm (star m)`. -/
 @[simp]
 theorem adjoint_multiplierStarAlgEquiv_symm
     (m : 𝓜(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra)) :
     ((multiplierStarAlgEquiv A E).symm m).adjoint = (multiplierStarAlgEquiv A E).symm (star m) := by
   rw [← star_eq_adjoint, ← map_star]
 
-/-- Under `L_A(E) ≃⋆ₐ[ℂ] 𝓜(ℂ, K_A(E))`, the module-compact operators `K_A(E)`
-correspond to the canonical image of `K_A(E)` in its multiplier algebra. -/
+/-- Under $`L_A(E) \simeq_{\star\mathrm{a}[\mathbb{C}]} \mathcal{M}(\mathbb{C}, K_A(E))`, the
+module-compact operators $`K_A(E)` correspond to the canonical image of $`K_A(E)` in its multiplier
+algebra. -/
 theorem mem_compactOperator_iff_exists_coe_eq_multiplierStarAlgEquiv
     {T : AdjointableMap A E E} :
     T ∈ compactOperator A E E ↔
@@ -318,9 +337,12 @@ theorem mem_compactOperator_iff_exists_coe_eq_multiplierStarAlgEquiv
     rw [hT]
     exact mem_compactOperatorIdeal_toNonUnitalStarSubalgebra.mp k.property
 
-/-- Compatibility with the right self-module (`Adjointable.Self`): on `E = A` as a right module
-`Aᵐᵒᵖ`, `L_A(A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A)` followed by `DoubleCentralizer.congr` along
-`A ≃⋆ₐ[ℂ] K_A(A)` equals `multiplierStarAlgEquiv Aᵐᵒᵖ A`. -/
+/-- Compatibility with the right self-module
+({Lean.Doc.module}`TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Self`): on $`E = A` as a
+right module $`A^{mop}`, $`L_A(A) \simeq_{\star\mathrm{a}[\mathbb{C}]} \mathcal{M}(\mathbb{C}, A)`
+followed by {name}`DoubleCentralizer.congr` along
+$`A \simeq_{\star\mathrm{a}[\mathbb{C}]} K_A(A)` equals
+{lean}`multiplierStarAlgEquiv Aᵐᵒᵖ A`. -/
 theorem multiplierMulOppositeStarAlgEquiv_trans_congr (A : Type*) [NonUnitalCStarAlgebra A]
     [PartialOrder A] [StarOrderedRing A] :
     (multiplierMulOppositeStarAlgEquiv A).trans
@@ -352,14 +374,15 @@ theorem multiplierMulOppositeStarAlgEquiv_trans_congr (A : Type*) [NonUnitalCSta
 
 end MultiplierIso
 
-/-! ### Strict topology on `L_A(E)` and strong-* convergence -/
+/-! # Strict topology on $`L_A(E)` and strong-\* convergence -/
 
 section StrictTopology
 
 section Complete
 
-/-- The `⋆`-isomorphism `L_A(E) ≃⋆ₐ[ℂ] 𝓜ₛ(ℂ, K_A(E))` equipping `L_A(E)` with the
-strict topology of `𝓜ₛ(ℂ, K_A(E))`. -/
+/-- The $`\star`-isomorphism
+$`L_A(E) \simeq_{\star\mathrm{a}[\mathbb{C}]} \mathcal{M}_s(\mathbb{C}, K_A(E))` equipping $`L_A(E)`
+with the strict topology of $`\mathcal{M}_s(\mathbb{C}, K_A(E))`. -/
 noncomputable def multiplierStrictStarAlgEquiv (A E : Type*) [NonUnitalCStarAlgebra A]
     [PartialOrder A] [StarOrderedRing A] [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E]
     [CStarModule A E] [CompleteSpace E] :
@@ -396,8 +419,9 @@ theorem multiplierStrictStarAlgEquiv_symm_coe
       (k : AdjointableMap A E E) := by
   rw [← multiplierStrictStarAlgEquiv_coe, StarAlgEquiv.symm_apply_apply]
 
-/-- **Global strict-to-strong continuity on `L_A(E)`:** for every `x : E`, evaluation at `x` is
-globally strictly continuous on `𝓜ₛ(ℂ, K_A(E))` (without norm-boundedness). -/
+/-- *Global strict-to-strong continuity on $`L_A(E)`:* for every $`x : E`, evaluation at {lean}`x`
+is globally strictly continuous on $`\mathcal{M}_s(\mathbb{C}, K_A(E))` (without norm-boundedness).
+-/
 @[fun_prop]
 theorem continuous_apply_multiplierStrictStarAlgEquiv_symm (x : E) :
     Continuous fun m : 𝓜ₛ(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) ↦
@@ -412,8 +436,8 @@ theorem continuous_apply_multiplierStrictStarAlgEquiv_symm (x : E) :
   exact heval.congr fun m ↦ (multiplierStarAlgEquiv_symm_apply_coe_apply
     m.toDoubleCentralizer k y).symm
 
-/-- **Global strict-to-strong-* continuity on `L_A(E)`:** for every `x : E`, evaluation of the
-adjoint at `x` is globally strictly continuous on `𝓜ₛ(ℂ, K_A(E))`. -/
+/-- *Global strict-to-strong-\* continuity on $`L_A(E)`:* for every $`x : E`, evaluation of the
+adjoint at {lean}`x` is globally strictly continuous on $`\mathcal{M}_s(\mathbb{C}, K_A(E))`. -/
 @[fun_prop]
 theorem continuous_adjoint_apply_multiplierStrictStarAlgEquiv_symm (x : E) :
     Continuous fun m : 𝓜ₛ(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) ↦
@@ -422,8 +446,8 @@ theorem continuous_adjoint_apply_multiplierStrictStarAlgEquiv_symm (x : E) :
     continuous_star).congr fun m ↦ by
       rw [Function.comp_apply, ← star_eq_adjoint, map_star]
 
-/-- Global strict-to-strong continuity of `(multiplierStrictStarAlgEquiv A E).symm` into the
-pointwise-convergence operator space `E →Lₚₜ[ℂ] E`. -/
+/-- Global strict-to-strong continuity of {lean}`(multiplierStrictStarAlgEquiv A E).symm` into the
+pointwise-convergence operator space {lean}`E →Lₚₜ[ℂ] E`. -/
 theorem continuous_toPointwiseConvergenceCLM_multiplierStrictStarAlgEquiv_symm :
     Continuous fun m : 𝓜ₛ(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) ↦
       ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) E E
@@ -431,8 +455,8 @@ theorem continuous_toPointwiseConvergenceCLM_multiplierStrictStarAlgEquiv_symm :
   PointwiseConvergenceCLM.continuous_of_continuous_eval
     continuous_apply_multiplierStrictStarAlgEquiv_symm
 
-/-- Global strict-to-strong continuity of the adjoint of `(multiplierStrictStarAlgEquiv A E).symm`
-into `E →Lₚₜ[ℂ] E`. -/
+/-- Global strict-to-strong continuity of the adjoint of
+{lean}`(multiplierStrictStarAlgEquiv A E).symm` into {lean}`E →Lₚₜ[ℂ] E`. -/
 theorem continuous_toPointwiseConvergenceCLM_adjoint_multiplierStrictStarAlgEquiv_symm :
     Continuous fun m : 𝓜ₛ(ℂ, (compactOperatorIdeal A E).toNonUnitalStarSubalgebra) ↦
       ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) E E
@@ -440,7 +464,8 @@ theorem continuous_toPointwiseConvergenceCLM_adjoint_multiplierStrictStarAlgEqui
   PointwiseConvergenceCLM.continuous_of_continuous_eval
     continuous_adjoint_apply_multiplierStrictStarAlgEquiv_symm
 
-/-- Strict convergence in `𝓜ₛ(ℂ, K_A(E))` implies pointwise norm convergence on `E`. -/
+/-- Strict convergence in $`\mathcal{M}_s(\mathbb{C}, K_A(E))` implies pointwise norm convergence on
+{lean}`E`. -/
 theorem tendsto_apply_of_tendsto_multiplierStrictStarAlgEquiv {ι : Type*} {l : Filter ι}
     {f : ι → AdjointableMap A E E} {T : AdjointableMap A E E}
     (hf : Tendsto (fun i ↦ multiplierStrictStarAlgEquiv A E (f i)) l
@@ -451,8 +476,8 @@ theorem tendsto_apply_of_tendsto_multiplierStrictStarAlgEquiv {ι : Type*} {l : 
   rw [StarAlgEquiv.symm_apply_apply] at h
   exact h.congr fun i ↦ by rw [Function.comp_apply, StarAlgEquiv.symm_apply_apply]
 
-/-- Strict convergence in `𝓜ₛ(ℂ, K_A(E))` implies pointwise norm convergence of adjoints on
-`E`. -/
+/-- Strict convergence in $`\mathcal{M}_s(\mathbb{C}, K_A(E))` implies pointwise norm convergence of
+adjoints on {lean}`E`. -/
 theorem tendsto_adjoint_apply_of_tendsto_multiplierStrictStarAlgEquiv {ι : Type*} {l : Filter ι}
     {f : ι → AdjointableMap A E E} {T : AdjointableMap A E E}
     (hf : Tendsto (fun i ↦ multiplierStrictStarAlgEquiv A E (f i)) l
@@ -463,8 +488,9 @@ theorem tendsto_adjoint_apply_of_tendsto_multiplierStrictStarAlgEquiv {ι : Type
   rw [StarAlgEquiv.symm_apply_apply] at h
   exact h.congr fun i ↦ by rw [Function.comp_apply, StarAlgEquiv.symm_apply_apply]
 
-/-- On norm-bounded filters, pointwise norm convergence of `f i` and `(f i).adjoint` on `E`
-implies strict convergence in `𝓜ₛ(ℂ, K_A(E))`. -/
+/-- On norm-bounded filters, pointwise norm convergence of $`f(i)` and
+$`\operatorname{adjoint}(f(i))` on {lean}`E` implies strict convergence in
+$`\mathcal{M}_s(\mathbb{C}, K_A(E))`. -/
 theorem tendsto_multiplierStrictStarAlgEquiv_of_eventually_norm_le {ι : Type*} {l : Filter ι}
     {f : ι → AdjointableMap A E E} {T : AdjointableMap A E E} {C : ℝ}
     (hC : ∀ᶠ i in l, ‖f i‖ ≤ C)
@@ -485,10 +511,10 @@ theorem tendsto_multiplierStrictStarAlgEquiv_of_eventually_norm_le {ι : Type*} 
       tendsto_compactOperator_comp_of_eventually_norm_le hC hf_adj
         (mem_compactOperatorIdeal_toNonUnitalStarSubalgebra.mp k.property)
 
-/-- **Strict convergence on norm-bounded filters (Raeburn–Williams, Corollary 2.54).** Along any
-norm-bounded filter `l` of adjointable operators `f i : L_A(E)`, `f i → T` strictly in
-`𝓜ₛ(ℂ, K_A(E))` if and only if `f i x → T x` and `(f i).adjoint x → T.adjoint x` for all
-`x : E`. -/
+/-- *Strict convergence on norm-bounded filters (Raeburn–Williams, Corollary 2.54).* Along any
+norm-bounded filter {lean}`l` of adjointable operators $`f i : L_A(E)`, $`f i \to T` strictly in
+$`\mathcal{M}_s(\mathbb{C}, K_A(E))` if and only if $`f i x \to T x` and
+$`\operatorname{adjoint}(f(i))(x) \to \operatorname{adjoint}(T)(x)` for all $`x : E`. -/
 theorem tendsto_multiplierStrictStarAlgEquiv_iff_of_eventually_norm_le {ι : Type*} {l : Filter ι}
     {f : ι → AdjointableMap A E E} {T : AdjointableMap A E E} {C : ℝ}
     (hC : ∀ᶠ i in l, ‖f i‖ ≤ C) :
@@ -501,9 +527,10 @@ theorem tendsto_multiplierStrictStarAlgEquiv_iff_of_eventually_norm_le {ι : Typ
     fun ⟨h₁, h₂⟩ ↦
       tendsto_multiplierStrictStarAlgEquiv_of_eventually_norm_le hC h₁ h₂⟩
 
-/-- **Strict topology on norm-bounded sets.** On every bounded subset `s` of `L_A(E)`, the
-topology induced from `𝓜ₛ(ℂ, K_A(E))` coincides with the strong-* topology induced by
-`T ↦ (T, T.adjoint)` into `(E →Lₚₜ[ℂ] E) × (E →Lₚₜ[ℂ] E)`. -/
+/-- *Strict topology on norm-bounded sets.* On every bounded subset {lean}`s` of $`L_A(E)`,
+the topology induced from $`\mathcal{M}_s(\mathbb{C}, K_A(E))` coincides with the strong-\*
+topology induced by $`T \mapsto (T, \operatorname{adjoint}(T))` into
+{lean}`(E →Lₚₜ[ℂ] E) × (E →Lₚₜ[ℂ] E)`. -/
 theorem induced_multiplierStrictStarAlgEquiv_eq_induced_pointwiseConvergenceCLM_of_isBounded
     {s : Set (AdjointableMap A E E)} (hs : Bornology.IsBounded s) :
     TopologicalSpace.induced (fun T : s ↦ multiplierStrictStarAlgEquiv A E T) inferInstance =
@@ -526,14 +553,14 @@ end Complete
 
 end StrictTopology
 
-/-! ### Approximate-unit action of `K_A(E)` -/
+/-! # Approximate-unit action of $`K_A(E)` -/
 
 section ApproximateUnit
 
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E] [CompleteSpace E]
 
-/-- Along any approximate unit `l` of `K_A(E)`, `e x → x` in `E` for every `x : E`
+/-- Along any approximate unit {lean}`l` of $`K_A(E)`, $`e x \to x` in {lean}`E` for every $`x : E`
 (Lance, Proposition 2.2). -/
 theorem tendsto_compactOperatorIdeal_apply_of_isApproximateUnit
     {l : Filter (compactOperatorIdeal A E)} (hl : l.IsApproximateUnit) (x : E) :
@@ -551,7 +578,8 @@ theorem tendsto_compactOperatorIdeal_apply_of_isApproximateUnit
       multiplierStrictStarAlgEquiv_symm_coe,
       TwoSidedIdeal.coe_toNonUnitalStarSubalgebraEquiv_apply, e]
 
-/-- Along the canonical increasing approximate unit of `K_A(E)`, `e x → x` for every `x : E`. -/
+/-- Along the canonical increasing approximate unit of $`K_A(E)`, $`e x \to x` for every $`x : E`.
+-/
 theorem tendsto_approximateUnit_compactOperatorIdeal_apply (x : E) :
     Tendsto (fun e : compactOperatorIdeal A E ↦ (e : AdjointableMap A E E) x)
       (CStarAlgebra.approximateUnit (compactOperatorIdeal A E)) (𝓝 x) :=

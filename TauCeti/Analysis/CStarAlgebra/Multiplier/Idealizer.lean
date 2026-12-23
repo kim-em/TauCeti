@@ -9,27 +9,42 @@ public import TauCeti.Analysis.CStarAlgebra.Multiplier.Nondegenerate
 public import TauCeti.Topology.Algebra.Star.Idealizer
 import TauCeti.Analysis.CStarAlgebra.Quotient
 import TauCeti.Analysis.Normed.Algebra.Multiplier.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential-ideal universal property and concrete idealizer models of multiplier algebras
 
-This file establishes two structural characterizations of the multiplier algebra `𝓜(ℂ, A)` of a
-C⋆-algebra (complementing `DoubleCentralizer.ofUnitalAlgEquiv`,
-`DoubleCentralizer.coeStarAlgEquiv`, `DoubleCentralizer.ofUnitalLinearIsometryEquiv`, and the
-canonical essential ideal `DoubleCentralizer.coeTwoSidedIdeal` in
-`TauCeti.Analysis.Normed.Algebra.Multiplier.Basic`):
+This file establishes two structural characterizations of the multiplier algebra
+$`\mathcal{M}(\mathbb{C}, A)` of a C⋆-algebra (complementing
+{name}`DoubleCentralizer.ofUnitalAlgEquiv`, {name}`DoubleCentralizer.coeStarAlgEquiv`,
+{name}`DoubleCentralizer.ofUnitalLinearIsometryEquiv`, and the canonical essential ideal
+{name (scope := "TauCeti.Analysis.Normed.Algebra.Multiplier.Basic")}`DoubleCentralizer.coeTwoSidedIdeal`
+in {module}`TauCeti.Analysis.Normed.Algebra.Multiplier.Basic`):
 
-1. **Universal property among essential ideal extensions**
-   (`NonUnitalStarAlgHom.idealToMultiplier`).
-   Any injective `ι : A →⋆ₙₐ[ℂ] D` whose range absorbs left multiplication induces a
-   unique `ι.idealToMultiplier hι hmul : D →⋆ₙₐ[ℂ] 𝓜(ℂ, A)` extending `coe`, injective iff `ι(A)`
-   has zero left annihilator in `D` (`idealToMultiplier_injective_iff`,
-   `idealToMultiplier_injective_iff_forall_twoSidedIdeal`).
-2. **Concrete idealizer models (`extendToMultiplierIdealizerEquiv`, `multiplierIdealizerEquiv`).**
-   Any injective `ι : A →⋆ₙₐ[ℂ] D` into a unital C⋆-algebra induces
-   `ι.idealizerToMultiplier hι : ι.range.idealizer →⋆ₐ[ℂ] 𝓜(ℂ, A)`. For injective nondegenerate
-   `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` or `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`, this gives `⋆`-isomorphisms
-   `𝓜(ℂ, A) ≃⋆ₐ[ℂ] φ.range.idealizer` and `𝓜(ℂ, A) ≃⋆ₐ[ℂ] π.range.idealizer`.
+1. *Universal property among essential ideal extensions*
+   ({forward}`NonUnitalStarAlgHom.idealToMultiplier`). Any injective non-unital
+   $`\star`-homomorphism $`\iota` from $`A` to $`D` whose range absorbs left multiplication induces
+   a unique non-unital $`\star`-homomorphism
+   {forward}`NonUnitalStarAlgHom.idealToMultiplier` from $`D` to $`\mathcal{M}(\mathbb{C}, A)`
+   extending {attr}`coe`, injective iff
+   $`\iota(A)` has zero left annihilator in $`D`
+   ({forward (full := NonUnitalStarAlgHom.idealToMultiplier_injective_iff)}`idealToMultiplier_injective_iff`,
+   {forward (full := NonUnitalStarAlgHom.idealToMultiplier_injective_iff_forall_twoSidedIdeal)}`idealToMultiplier_injective_iff_forall_twoSidedIdeal`).
+2. *Concrete idealizer models
+   ({forward (full := NonUnitalStarAlgHom.extendToMultiplierIdealizerEquiv)}`extendToMultiplierIdealizerEquiv`,
+   {forward (full := NonUnitalStarAlgHom.multiplierIdealizerEquiv)}`multiplierIdealizerEquiv`).* Any
+   injective non-unital $`\star`-homomorphism $`\iota` from $`A` to $`D` into a unital C⋆-algebra
+   induces a unital $`\star`-homomorphism {forward}`NonUnitalStarAlgHom.idealizerToMultiplier`
+   from $`\operatorname{idealizer}(\operatorname{range}(\iota))` to
+   $`\mathcal{M}(\mathbb{C}, A)`. For injective
+   nondegenerate non-unital $`\star`-homomorphisms $`\varphi` from $`A` to
+   $`\mathcal{M}(\mathbb{C}, B)` or $`\pi` from $`A` to the continuous $`\mathbb{C}`-linear
+   operators on $`H`, this gives $`\star`-isomorphisms
+   $`\mathcal{M}(\mathbb{C}, A) \simeq_{\star\text{-alg}} \operatorname{idealizer}(\operatorname{range}(\varphi))`
+   and
+   $`\mathcal{M}(\mathbb{C}, A) \simeq_{\star\text{-alg}} \operatorname{idealizer}(\operatorname{range}(\pi))`.
 
 ## References
 
@@ -54,10 +69,12 @@ section IdealToMultiplier
 
 variable {A D : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra D] (ι : A →⋆ₙₐ[ℂ] D)
 
-/-- **Universal property of `𝓜(ℂ, A)` for ideal extensions.** Given an injective `⋆`-homomorphism
-`ι : A →⋆ₙₐ[ℂ] D` between C⋆-algebras whose range absorbs left multiplication by `D`, there is a
-canonical `⋆`-homomorphism `D →⋆ₙₐ[ℂ] 𝓜(ℂ, A)` sending `d : D` to the multiplier determined by
-`ι (m.fst a) = d * ι a` and `ι (m.snd a) = ι a * d`. -/
+/-- *Universal property of $`\mathcal{M}(\mathbb{C}, A)` for ideal extensions.* Given an injective
+$`\star`-homomorphism {lean}`ι : A →⋆ₙₐ[ℂ] D` between C⋆-algebras whose range absorbs left
+multiplication by {lean}`D`, there is a canonical $`\star`-homomorphism {lean}`D →⋆ₙₐ[ℂ] 𝓜(ℂ, A)`
+sending $`d : D` to the multiplier determined by
+{lean}`∀ (m : 𝓜(ℂ, A)) (d : D) (a : A), ι (m.fst a) = d * ι a` and
+{lean}`∀ (m : 𝓜(ℂ, A)) (d : D) (a : A), ι (m.snd a) = ι a * d`. -/
 def idealToMultiplier (hι : Function.Injective ι)
     (hmul : ∀ (d : D) (a : A), d * ι a ∈ Set.range ι) : D →⋆ₙₐ[ℂ] 𝓜(ℂ, A) :=
   (DoubleCentralizer.congr (StarAlgEquiv.ofInjective' ι hι).symm).toNonUnitalStarAlgHom.comp
@@ -81,7 +98,8 @@ variable {ι}
     DoubleCentralizer.congr_apply_snd, StarAlgEquiv.symm_symm, StarAlgEquiv.apply_symm_apply,
     ι.range.coe_multiplierHom_snd_apply, StarAlgEquiv.ofInjective'_apply]
 
-/-- `ι.idealToMultiplier hι hmul` restricts along `ι` to the canonical inclusion `A → 𝓜(ℂ, A)`. -/
+/-- {lean}`ι.idealToMultiplier hι hmul` restricts along {lean}`ι` to the canonical inclusion
+$`A \to \mathcal{M}(\mathbb{C}, A)`. -/
 @[simp] theorem idealToMultiplier_apply_map (hι : Function.Injective ι)
     (hmul : ∀ (d : D) (a : A), d * ι a ∈ Set.range ι) (a : A) :
     ι.idealToMultiplier hι hmul (ι a) = (a : 𝓜(ℂ, A)) :=
@@ -101,8 +119,9 @@ theorem eq_idealToMultiplier_iff (hι : Function.Injective ι)
     fun h => DoubleCentralizer.ext_fst fun a =>
       hι ((h a).trans (ι.map_idealToMultiplier_fst hι hmul d a).symm)⟩
 
-/-- **Uniqueness in the universal property of `𝓜(ℂ, A)`.** `ι.idealToMultiplier hι hmul` is the
-unique multiplicative map `D → 𝓜(ℂ, A)` extending the canonical inclusion along `ι`. -/
+/-- *Uniqueness in the universal property of $`\mathcal{M}(\mathbb{C}, A)`.*
+{lean}`ι.idealToMultiplier hι hmul` is the unique multiplicative map
+$`D \to \mathcal{M}(\mathbb{C}, A)` extending the canonical inclusion along {lean}`ι`. -/
 theorem eq_idealToMultiplier_of_apply (hι : Function.Injective ι)
     (hmul : ∀ (d : D) (a : A), d * ι a ∈ Set.range ι) {F : Type*} [FunLike F D 𝓜(ℂ, A)]
     [MulHomClass F D 𝓜(ℂ, A)] (ψ : F) (hψ : ∀ a : A, ψ (ι a) = (a : 𝓜(ℂ, A))) :
@@ -120,8 +139,8 @@ theorem idealToMultiplier_eq_zero_iff (hι : Function.Injective ι)
   rw [eq_comm, ι.eq_idealToMultiplier_iff hι hmul]
   simp_rw [DoubleCentralizer.zero_fst, _root_.zero_apply, map_zero, eq_comm]
 
-/-- **Essentiality criterion (Blackadar II.7.3.1).** `ι.idealToMultiplier hι hmul` is injective iff
-the image of `ι` has zero left annihilator in `D`. -/
+/-- *Essentiality criterion (Blackadar II.7.3.1).* {lean}`ι.idealToMultiplier hι hmul` is injective
+iff the image of {lean}`ι` has zero left annihilator in {lean}`D`. -/
 theorem idealToMultiplier_injective_iff (hι : Function.Injective ι)
     (hmul : ∀ (d : D) (a : A), d * ι a ∈ Set.range ι) :
     Function.Injective (ι.idealToMultiplier hι hmul) ↔
@@ -129,8 +148,9 @@ theorem idealToMultiplier_injective_iff (hι : Function.Injective ι)
   (injective_iff_map_eq_zero _).trans <|
     forall_congr' fun _ => imp_congr_left (ι.idealToMultiplier_eq_zero_iff hι hmul)
 
-/-- **Ideal-intersection form of Blackadar II.7.3.1.** `ι.idealToMultiplier hι hmul` is injective if
-and only if every two-sided ideal of `D` having trivial preimage under `ι` is zero. -/
+/-- *Ideal-intersection form of Blackadar II.7.3.1.* {lean}`ι.idealToMultiplier hι hmul` is
+injective if and only if every two-sided ideal of {lean}`D` having trivial preimage under {lean}`ι`
+is zero. -/
 theorem idealToMultiplier_injective_iff_forall_twoSidedIdeal (hι : Function.Injective ι)
     (hmul : ∀ (d : D) (a : A), d * ι a ∈ Set.range ι) :
     Function.Injective (ι.idealToMultiplier hι hmul) ↔
@@ -172,8 +192,9 @@ private theorem mul_codRestrictIdealizer_mem_range (ι : A →⋆ₙₐ[ℂ] D) 
   let ⟨c, hc⟩ := ι.range.mul_mem_of_mem_idealizer_left d.property (ι.mem_range_self a)
   ⟨c, Subtype.ext hc⟩
 
-/-- Any injective `⋆`-homomorphism `ι : A →⋆ₙₐ[ℂ] D` into a unital C⋆-algebra `D` induces a
-canonical unital `⋆`-homomorphism from the idealizer `ι.range.idealizer` into `𝓜(ℂ, A)`. -/
+/-- Any injective $`\star`-homomorphism {lean}`ι : A →⋆ₙₐ[ℂ] D` into a unital C⋆-algebra {lean}`D`
+induces a canonical unital $`\star`-homomorphism from the idealizer {lean}`ι.range.idealizer` into
+$`\mathcal{M}(\mathbb{C}, A)`. -/
 def idealizerToMultiplier (ι : A →⋆ₙₐ[ℂ] D) (hι : Function.Injective ι) :
     ι.range.idealizer →⋆ₐ[ℂ] 𝓜(ℂ, A) :=
   let ψ := (codRestrictIdealizer ι).idealToMultiplier (codRestrictIdealizer_injective hι)
@@ -203,7 +224,8 @@ def idealizerToMultiplier (ι : A →⋆ₙₐ[ℂ] D) (hι : Function.Injective
     rw [map_idealizerToMultiplier_fst, DoubleCentralizer.coe_fst,
       ContinuousLinearMap.mul_apply', map_mul]
 
-/-- Every multiplier extension `φ.extendToMultiplier hφ m` lies in the idealizer of `φ.range`. -/
+/-- Every multiplier extension {lean}`φ.extendToMultiplier hφ m` lies in the idealizer of
+{lean}`φ.range`. -/
 theorem extendToMultiplier_mem_idealizer {φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)}
     (hφ : φ.IsMultiplierNondegenerate) (m : 𝓜(ℂ, A)) :
     φ.extendToMultiplier hφ m ∈ φ.range.idealizer := by
@@ -211,8 +233,9 @@ theorem extendToMultiplier_mem_idealizer {φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)}
   exact ⟨⟨m.fst a, (φ.extendToMultiplier_mul_eq_fst hφ m a).symm⟩,
     ⟨m.snd a, (φ.mul_extendToMultiplier_eq_snd hφ m a).symm⟩⟩
 
-/-- **Concrete idealizer isomorphism in `𝓜(ℂ, B)`.** An injective multiplier-nondegenerate
-`⋆`-homomorphism `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` identifies `𝓜(ℂ, A)` with `φ.range.idealizer`. -/
+/-- *Concrete idealizer isomorphism in $`\mathcal{M}(\mathbb{C}, B)`.* An injective
+multiplier-nondegenerate $`\star`-homomorphism {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` identifies
+$`\mathcal{M}(\mathbb{C}, A)` with {lean}`φ.range.idealizer`. -/
 def extendToMultiplierIdealizerEquiv {φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)} (hφ : φ.IsMultiplierNondegenerate)
     (hφ_inj : Function.Injective φ) : 𝓜(ℂ, A) ≃⋆ₐ[ℂ] φ.range.idealizer :=
   let f := (φ.extendToMultiplier hφ).codRestrict φ.range.idealizer
@@ -232,14 +255,14 @@ def extendToMultiplierIdealizerEquiv {φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)} (h�
     (φ.extendToMultiplierIdealizerEquiv hφ hφ_inj).symm d = φ.idealizerToMultiplier hφ_inj d :=
   (rfl)
 
-/-- If `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is injective and multiplier-nondegenerate, `φ.extendToMultiplier hφ`
-is injective. -/
+/-- If {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is injective and multiplier-nondegenerate,
+{lean}`φ.extendToMultiplier hφ` is injective. -/
 theorem extendToMultiplier_injective {φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)} (hφ : φ.IsMultiplierNondegenerate)
     (hφ_inj : Function.Injective φ) : Function.Injective (φ.extendToMultiplier hφ) :=
   fun _ _ h => (φ.extendToMultiplierIdealizerEquiv hφ hφ_inj).injective (Subtype.ext h)
 
-/-- If `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is injective and multiplier-nondegenerate, the range of
-`φ.extendToMultiplier hφ` is `φ.range.idealizer`. -/
+/-- If {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is injective and multiplier-nondegenerate, the range of
+{lean}`φ.extendToMultiplier hφ` is {lean}`φ.range.idealizer`. -/
 @[simp] theorem range_extendToMultiplier_eq_idealizer {φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)}
     (hφ : φ.IsMultiplierNondegenerate) (hφ_inj : Function.Injective φ) :
     (φ.extendToMultiplier hφ).range = φ.range.idealizer :=
@@ -251,17 +274,17 @@ section HilbertSpace
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Every Hilbert-space multiplier extension `π.multiplierExtension hπ m` lies in the idealizer of
-`π.range`. -/
+/-- Every Hilbert-space multiplier extension {lean}`π.multiplierExtension hπ m` lies in the
+idealizer of {lean}`π.range`. -/
 theorem multiplierExtension_mem_idealizer {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hπ : π.IsNondegenerate)
     (m : 𝓜(ℂ, A)) : π.multiplierExtension hπ m ∈ π.range.idealizer := by
   rw [π.range.mem_idealizer]; rintro _ ⟨a, rfl⟩
   exact ⟨⟨m.fst a, (π.multiplierExtension_mul_eq_fst hπ m a).symm⟩,
     ⟨m.snd a, (π.mul_multiplierExtension_eq_snd hπ m a).symm⟩⟩
 
-/-- **Concrete idealizer isomorphism in `B(H)` (Blackadar II.7.3.4).** A faithful nondegenerate
-Hilbert-space representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` identifies `𝓜(ℂ, A)` with
-`π.range.idealizer`. -/
+/-- *Concrete idealizer isomorphism in $`B(H)` (Blackadar II.7.3.4).* A faithful nondegenerate
+Hilbert-space representation {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` identifies
+$`\mathcal{M}(\mathbb{C}, A)` with {lean}`π.range.idealizer`. -/
 def multiplierIdealizerEquiv {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hπ : π.IsNondegenerate)
     (hπ_inj : Function.Injective π) : 𝓜(ℂ, A) ≃⋆ₐ[ℂ] π.range.idealizer :=
   let f := (π.multiplierExtension hπ).codRestrict π.range.idealizer
@@ -280,14 +303,14 @@ def multiplierIdealizerEquiv {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hπ : �
     (hπ : π.IsNondegenerate) (hπ_inj : Function.Injective π) (d : π.range.idealizer) :
     (π.multiplierIdealizerEquiv hπ hπ_inj).symm d = π.idealizerToMultiplier hπ_inj d := (rfl)
 
-/-- If `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is faithful and nondegenerate, `π.multiplierExtension hπ` is
-injective. -/
+/-- If {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is faithful and nondegenerate,
+{lean}`π.multiplierExtension hπ` is injective. -/
 theorem multiplierExtension_injective {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hπ : π.IsNondegenerate)
     (hπ_inj : Function.Injective π) : Function.Injective (π.multiplierExtension hπ) :=
   fun _ _ h => (π.multiplierIdealizerEquiv hπ hπ_inj).injective (Subtype.ext h)
 
-/-- If `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is faithful and nondegenerate, the range of
-`π.multiplierExtension hπ` is `π.range.idealizer`. -/
+/-- If {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is faithful and nondegenerate, the range of
+{lean}`π.multiplierExtension hπ` is {lean}`π.range.idealizer`. -/
 @[simp] theorem range_multiplierExtension_eq_idealizer {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
     (hπ : π.IsNondegenerate) (hπ_inj : Function.Injective π) :
     (π.multiplierExtension hπ).range = π.range.idealizer :=

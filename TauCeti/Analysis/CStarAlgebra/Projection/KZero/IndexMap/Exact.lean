@@ -9,54 +9,63 @@ public import TauCeti.Analysis.CStarAlgebra.Projection.KZero.IndexMap.Basic
 import TauCeti.Analysis.CStarAlgebra.Unitary.Lift
 import TauCeti.Analysis.Matrix.GeneralLinearGroup.Polar
 import TauCeti.LinearAlgebra.Matrix.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of the index map
 
-Let `0 → J → A → Q → 0` be an extension of C⋆-algebras: an injective star homomorphism
-`ι : J → A` and a surjective star homomorphism `π : A → Q` with `Function.Exact ι π`. This file
-proves that the index map `δ₁ : K₁(Q) → K₀(J)` (`TauCeti.UnitizationKOne.indexMap`) makes the
-sequence `K₁(A) → K₁(Q) → K₀(J) → K₀(A)` exact at `K₁(Q)` and at `K₀(J)`. With the half-exactness
-of `K₀` and `K₁` (`TauCeti.UnitizationKZero.range_map_eq_ker_map`,
-`TauCeti.UnitizationKOne.range_map_eq_ker_map`), this is the exact sequence
-`K₁(J) → K₁(A) → K₁(Q) → K₀(J) → K₀(A) → K₀(Q)`, the half of the six-term exact sequence of the
-extension that does not involve the exponential map. As for the index map itself, `J` may be any
-complex star algebra, since only its image `ι(J) = ker π` enters; for the exactness statements it is
-a ring, so that classes of `K₀(J⁺)` are differences `[p] - [1ₗ]`.
+Let $`0 \to J \to A \to Q \to 0` be an extension of C⋆-algebras: an injective star homomorphism
+$`\iota : J \to A` and a surjective star homomorphism $`\pi : A \to Q` with {name}`Function.Exact` ι
+π. This file proves that the index map $`\delta_1 : K_1(Q) \to K_0(J)`
+({name}`TauCeti.UnitizationKOne.indexMap`) makes the sequence
+$`K_1(A) \to K_1(Q) \to K_0(J) \to K_0(A)` exact at $`K_1(Q)` and at $`K_0(J)`. With the
+half-exactness of $`K_0` and $`K_1`
+({name (scope := "TauCeti.Analysis.CStarAlgebra.Projection.KZero.Exact")}`TauCeti.UnitizationKZero.range_map_eq_ker_map`,
+{name (scope := "TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Exact")}`TauCeti.UnitizationKOne.range_map_eq_ker_map`),
+this is the exact sequence $`K_1(J) \to K_1(A) \to K_1(Q) \to K_0(J) \to K_0(A) \to K_0(Q)`, the
+half of the six-term exact sequence of the extension that does not involve the exponential map. As
+for the index map itself, $`J` may be any complex star algebra, since only its image
+$`\iota(J) = \ker \pi` enters; for the exactness statements it is a ring, so that classes of
+$`K_0(J^+)` are differences $`[p] - [1_l]`.
 
-Both inclusions `range ⊆ ker` are proved with the index map
-(`TauCeti.UnitizationKOne.indexMap_comp_map_eq_zero`,
-`TauCeti.UnitizationKOne.map_comp_indexMap_eq_zero`). The converses rest on a more flexible
-formula for the index (`TauCeti.UnitizationKOne.coe_unitaryIndex_eq_of_map_eq_fromBlocks`): if a
-unitary `W` over `A⁺` lifts a block-diagonal unitary `diag(u, v)` with `v` arbitrary, and
-`ι⁺(e) = W diag(1, 0) W⋆`, then the index of `u` is `[e] - [1]`. For the standard lift `W₁` of
-`diag(u, u⋆)`, the rectangular matrix `W diag(1, 0) W₁⋆` is scalar modulo `J` and implements
-`e₁ ∼ e` over `J⁺`.
+Both inclusions $`\operatorname{range} \subseteq \ker` are proved with the index map
+({name}`TauCeti.UnitizationKOne.indexMap_comp_map_eq_zero`,
+{name}`TauCeti.UnitizationKOne.map_comp_indexMap_eq_zero`). The converses rest on a more flexible
+formula for the index ({forward}`TauCeti.UnitizationKOne.coe_unitaryIndex_eq_of_map_eq_fromBlocks`):
+if a unitary $`W` over $`A^+` lifts a block-diagonal unitary $`\operatorname{diag}(u, v)` with $`v`
+arbitrary, and $`\iota^+(e) = W \operatorname{diag}(1, 0) W^\star`, then the index of $`u` is
+$`[e] - [1]`. For the standard lift $`W_1` of $`\operatorname{diag}(u, u^\star)`, the rectangular
+matrix $`W \operatorname{diag}(1, 0) W_1^\star` is scalar modulo $`J` and implements $`e_1 \sim e`
+over $`J^+`.
 
-* **Exactness at `K₀(J)`.** Let `x = [p] - [1ₗ]` die in `K₀(A)`. After stabilization, `ι⁺(E)` is
-  equivalent to an identity matrix `1_N` over `A⁺`, where `E = p ⊕ 1ₖ`. A unitary `w` over `A⁺`
-  conjugates `1_N ⊕ 0` to `0 ⊕ ι⁺(E)`; dividing out its scalar part gives a unitary `W` with scalar
-  part `1` that still conjugates `diag(1, 0)` to the image of a projection equivalent to `E`.
-  Modulo `J`, `W` then fixes `diag(1, 0)`, so it lifts a block-diagonal unitary `diag(u, v)`, and
-  `x` is the index of `u`.
-* **Exactness at `K₁(Q)`.** Let the index `[e] - [1ₙ]` of `u` vanish, with `W` lifting
-  `diag(u, u⋆)`. After stabilization `e ⊕ 1ⱼ ∼ 1ₙ ⊕ 1ⱼ` over `J⁺`, through some `V₀`. Composing
-  `ι⁺(V₀)` with the isometry `(W ⊕ 1) E`, where `E` embeds `n ⊕ j` into `(n ⊕ n) ⊕ j`, gives a
-  unitary over `A⁺` lifting `T (u ⊕ 1)` for a scalar unitary `T`; correcting by `T⋆` gives a unitary
-  lift of `u ⊕ 1`, the stabilization of `u`.
+* *Exactness at $`K_0(J)`.* Let $`x = [p] - [1_l]` die in $`K_0(A)`. After stabilization,
+  $`\iota^+(E)` is equivalent to an identity matrix $`1_N` over $`A^+`, where $`E = p \oplus 1_k`. A
+  unitary $`w` over $`A^+` conjugates $`1_N \oplus 0` to $`0 \oplus \iota^+(E)`; dividing out its
+  scalar part gives a unitary $`W` with scalar part $`1` that still conjugates
+  $`\operatorname{diag}(1, 0)` to the image of a projection equivalent to $`E`. Modulo $`J`, $`W`
+  then fixes $`\operatorname{diag}(1, 0)`, so it lifts a block-diagonal unitary
+  $`\operatorname{diag}(u, v)`, and $`x` is the index of $`u`.
+* *Exactness at $`K_1(Q)`.* Let the index $`[e] - [1_n]` of $`u` vanish, with $`W` lifting
+  $`\operatorname{diag}(u, u^\star)`. After stabilization $`e \oplus 1_j \sim 1_n \oplus 1_j` over
+  $`J^+`, through some $`V_0`. Composing $`\iota^+(V_0)` with the isometry $`(W \oplus 1) E`, where
+  $`E` embeds $`n \oplus j` into $`(n \oplus n) \oplus j`, gives a unitary over $`A^+` lifting
+  $`T (u \oplus 1)` for a scalar unitary $`T`; correcting by $`T^\star` gives a unitary lift of
+  $`u \oplus 1`, the stabilization of $`u`.
 
 ## Main results
 
-* `TauCeti.UnitizationKOne.coe_unitaryIndex_eq_of_map_eq_fromBlocks`: the index of `u` computed from
-  any unitary lift of a block-diagonal unitary `diag(u, v)`.
-* `TauCeti.UnitizationKOne.range_indexMap_eq_ker_map`: exactness at `K₀(J)`.
-* `TauCeti.UnitizationKOne.range_map_eq_ker_indexMap`: exactness at `K₁(Q)`.
+* {forward}`TauCeti.UnitizationKOne.coe_unitaryIndex_eq_of_map_eq_fromBlocks`: the index of $`u`
+  computed from any unitary lift of a block-diagonal unitary $`\operatorname{diag}(u, v)`.
+* {forward}`TauCeti.UnitizationKOne.range_indexMap_eq_ker_map`: exactness at $`K_0(J)`.
+* {forward}`TauCeti.UnitizationKOne.range_map_eq_ker_indexMap`: exactness at $`K_1(Q)`.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Section 9.1.
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Cambridge University Press
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Cambridge University Press
   (1998), Section 8.3.
 -/
 
@@ -72,9 +81,11 @@ variable {J A Q : Type*} [NonUnitalSemiring J] [StarRing J] [Module ℂ J] [IsSc
   [SMulCommClass ℂ J J] [StarModule ℂ J] [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra Q]
   {ι : J →⋆ₙₐ[ℂ] A} {π : A →⋆ₙₐ[ℂ] Q} {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The index from a block-diagonal lift.** If a unitary `W` over `A⁺` lifts a block-diagonal
-unitary `diag(u, v)`, where `v` is any unitary, possibly of another size, and `e` is a projection
-over `J⁺` with `ι⁺(e) = W diag(1, 0) W⋆`, then the index of `u` is `[e] - [1ₙ]`. -/
+/-- *The index from a block-diagonal lift.* If a unitary {lean}`W` over $`A^+` lifts a
+block-diagonal unitary $`\operatorname{diag}(u, v)`, where {lean}`v` is any unitary, possibly of
+another size, and {lean}`e` is a projection over $`J^+` with
+$`\iota^+(e) = W \operatorname{diag}(1, 0) W^\star`, then the index of {lean}`u` is $`[e] - [1_n]`.
+-/
 theorem coe_unitaryIndex_eq_of_map_eq_fromBlocks (hι : Function.Injective ι)
     (hπ : Function.Surjective π) (h : Function.Exact ι π) {m : Type*} [Fintype m] [DecidableEq m]
     {u : Matrix n n (Unitization ℂ Q)} (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q)))
@@ -126,10 +137,11 @@ theorem coe_unitaryIndex_eq_of_map_eq_fromBlocks (hι : Function.Injective ι)
 
 section KZero
 
-/-- **Normalizing the scalar part.** If `ι⁺(E)` is Murray–von Neumann equivalent to `1ₙ` over
-`A⁺`, there is a unitary `W` over `A⁺` with scalar part `1` and a projection `e` over `J⁺`
-equivalent to `0 ⊕ E` with `ι⁺(e) = W diag(1, 0) W⋆`. A unitary `w` conjugates `1ₙ ⊕ 0` to
-`0 ⊕ ι⁺(E)`; with `F` the scalar part of `w`, take `W = F⋆ w` and `e = F⋆ (0 ⊕ E) F`. -/
+/-- *Normalizing the scalar part.* If $`\iota^+(E)` is Murray–von Neumann equivalent to $`1_n` over
+$`A^+`, there is a unitary $`W` over $`A^+` with scalar part $`1` and a projection $`e` over $`J^+`
+equivalent to $`0 \oplus E` with $`\iota^+(e) = W \operatorname{diag}(1, 0) W^\star`. A unitary $`w`
+conjugates $`1_n \oplus 0` to $`0 \oplus \iota^+(E)`; with $`F` the scalar part of $`w`, take
+$`W = F^\star w` and $`e = F^\star (0 \oplus E) F`. -/
 private theorem exists_mem_unitary_map_fst_eq_one {m : Type*} [Fintype m] [DecidableEq m]
     {E : Matrix m m (Unitization ℂ J)} (hE : IsStarProjection E)
     (hEι : IsMurrayVonNeumannEquivalent (1 : Matrix n n (Unitization ℂ A))
@@ -164,9 +176,10 @@ private theorem exists_mem_unitary_map_fst_eq_one {m : Type*} [Fintype m] [Decid
       ← hwE, star_mul, Matrix.mul_assoc]
 
 omit [StarModule ℂ J] in
-/-- If a unitary `W` over `A⁺` with scalar part `1` conjugates `diag(1, 0)` into the image of
-`J⁺`, then its image over `Q⁺` fixes `diag(1, 0)`: modulo `J`, the projection `ι⁺(e)` is its scalar
-part, `W diag(1, 0) W⋆` with `W` replaced by its scalar part `1`. -/
+/-- If a unitary {lean}`W` over $`A^+` with scalar part $`1` conjugates $`\operatorname{diag}(1, 0)`
+into the image of $`J^+`, then its image over $`Q^+` fixes $`\operatorname{diag}(1, 0)`: modulo
+{name}`J`, the projection $`\iota^+(e)` is its scalar part, $`W \operatorname{diag}(1, 0) W^\star`
+with {lean}`W` replaced by its scalar part $`1`. -/
 private theorem map_mul_fromBlocks_one_zero_mul_star_eq (h : Function.Exact ι π) {m : Type*}
     [Fintype m] [DecidableEq m] {W : Matrix (n ⊕ m) (n ⊕ m) (Unitization ℂ A)}
     (hW : W.map (Unitization.fstStarAlgHom ℂ A) = 1)
@@ -188,10 +201,11 @@ private theorem map_mul_fromBlocks_one_zero_mul_star_eq (h : Function.Exact ι �
       rw [← heW, map_map_starMap_eq_map_map_fst h.apply_apply_eq_zero, hfst]
       simp [fromBlocks_map, Matrix.map_one]
 
-/-- **Projections whose image is trivial are indices.** If `ι⁺(E)` is Murray–von Neumann
-equivalent to the identity matrix `1ₙ` over `A⁺`, then `[E] - [1ₙ]` is the index of a unitary over
-`Q⁺`: the normalized unitary `W` of `exists_mem_unitary_map_fst_eq_one` fixes `diag(1, 0)` modulo
-`J`, so it lifts a block-diagonal unitary `diag(u, v)`, and the index of `u` is `[E] - [1ₙ]`. -/
+/-- *Projections whose image is trivial are indices.* If $`\iota^+(E)` is Murray–von Neumann
+equivalent to the identity matrix $`1_n` over $`A^+`, then $`[E] - [1_n]` is the index of a unitary
+over $`Q^+`: the normalized unitary $`W` of {name}`exists_mem_unitary_map_fst_eq_one` fixes
+$`\operatorname{diag}(1, 0)` modulo {name}`J`, so it lifts a block-diagonal unitary
+$`\operatorname{diag}(u, v)`, and the index of $`u` is $`[E] - [1_n]`. -/
 private theorem exists_coe_unitaryIndex_eq (hι : Function.Injective ι)
     (hπ : Function.Surjective π) (h : Function.Exact ι π) {m : Type*} [Fintype m]
     {E : Matrix m m (Unitization ℂ J)} (hE : IsStarProjection E)
@@ -226,11 +240,13 @@ end KZero
 
 section KOne
 
-/-- **A unitary lift up to a scalar.** Let `W` be a unitary over `A⁺` lifting `diag(u, u⋆)` and
-`e` a projection over `J⁺` with `ι⁺(e) = W diag(1, 0) W⋆`. If `V₀` implements `e ⊕ 1ⱼ ∼ 1` over
-`J⁺`, then `b = ι⁺(V₀) (W ⊕ 1) E`, where `E` embeds `n ⊕ j` into `(n ⊕ n) ⊕ j`, is a unitary over
-`A⁺` lifting `T (u ⊕ 1)` for the scalar matrix `T = s(V₀) E`: `ι⁺(V₀)` is a coisometry with initial
-projection `ι⁺(e) ⊕ 1`, and `(W ⊕ 1) E` an isometry with that final projection. -/
+/-- *A unitary lift up to a scalar.* Let {lean}`W` be a unitary over $`A^+` lifting
+$`\operatorname{diag}(u, u^\star)` and {lean}`e` a projection over $`J^+` with
+$`\iota^+(e) = W \operatorname{diag}(1, 0) W^\star`. If $`V_0` implements $`e \oplus 1_j \sim 1`
+over $`J^+`, then $`b = \iota^+(V_0) (W \oplus 1) E`, where $`E` embeds $`n \oplus j` into
+$`(n \oplus n) \oplus j`, is a unitary over $`A^+` lifting $`T (u \oplus 1)` for the scalar matrix
+$`T = s(V_0) E`: $`\iota^+(V_0)` is a coisometry with initial projection $`\iota^+(e) \oplus 1`, and
+$`(W \oplus 1) E` an isometry with that final projection. -/
 private theorem exists_mem_unitary_map_eq_mul (h : Function.Exact ι π) {j : Type*} [Fintype j]
     [DecidableEq j] {u : Matrix n n (Unitization ℂ Q)}
     {W : Matrix (n ⊕ n) (n ⊕ n) (Unitization ℂ A)}
@@ -289,8 +305,8 @@ variable {J A Q : Type*} [NonUnitalRing J] [StarRing J] [Module ℂ J] [IsScalar
   [SMulCommClass ℂ J J] [StarModule ℂ J] [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra Q]
   {ι : J →⋆ₙₐ[ℂ] A} {π : A →⋆ₙₐ[ℂ] Q}
 
-/-- **Exactness at `K₀(J)`.** For an extension `0 → J → A → Q → 0`, the kernel of
-`K₀(ι) : K₀(J) → K₀(A)` is the image of the index map `δ₁ : K₁(Q) → K₀(J)`. -/
+/-- *Exactness at $`K_0(J)`.* For an extension $`0 \to J \to A \to Q \to 0`, the kernel of
+$`K_0(\iota) : K_0(J) \to K_0(A)` is the image of the index map $`\delta_1 : K_1(Q) \to K_0(J)`. -/
 theorem range_indexMap_eq_ker_map (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) :
     (indexMap ι π hι hπ h).range = (UnitizationKZero.map ι).ker := by
@@ -322,8 +338,8 @@ theorem range_indexMap_eq_ker_map (hι : Function.Injective ι) (hπ : Function.
   rw [hux, hxp, ProjectionMonoid.mk_fromBlocks hp (.one _), h1, map_add, map_add,
     add_sub_add_right_eq_sub]
 
-/-- **Exactness at `K₁(Q)`.** For an extension `0 → J → A → Q → 0`, the kernel of the index map
-`δ₁ : K₁(Q) → K₀(J)` is the image of `K₁(π) : K₁(A) → K₁(Q)`. -/
+/-- *Exactness at $`K_1(Q)`.* For an extension $`0 \to J \to A \to Q \to 0`, the kernel of the index
+map $`\delta_1 : K_1(Q) \to K_0(J)` is the image of $`K_1(\pi) : K_1(A) \to K_1(Q)`. -/
 theorem range_map_eq_ker_indexMap (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) :
     (MonoidHom.toAdditive (UnitizationKOne.map π)).range = (indexMap ι π hι hπ h).ker := by

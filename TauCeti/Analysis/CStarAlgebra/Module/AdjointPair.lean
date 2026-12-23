@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Basic
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.Analysis.Normed.Operator.Banach
 
+set_option doc.verso true
+
 /-!
 # Adjoint pairs of functions on C⋆-modules
 
@@ -17,30 +19,35 @@ complex-linear and commutes with the coefficient action. Between complete module
 it is also continuous. Neither linearity nor boundedness is assumed in these results.
 This is the starting point for constructing adjointable module operators.
 
-We reuse `LinearMap.IsAdjointPair` on the flipped forms `CStarModule.innerₛₗ.flip`:
-Mathlib's predicate expects forms linear in the first slot, whereas the module inner
-product is conjugate-linear there. Thus its defining equality is the star of the
-usual adjoint identity. `LinearMap.IsAdjointPair.inner_eq_cstarModule` recovers that identity.
-For right Hilbert A-modules, instantiate the coefficient type below with `Aᵐᵒᵖ`.
-No unit, fullness, countable generation, or nonzero-module hypothesis is needed.
+We reuse {name}`LinearMap.IsAdjointPair` on the flipped forms
+({name}`LinearMap.flip` of {name}`CStarModule.innerₛₗ`): Mathlib's predicate expects forms
+linear in the first slot, whereas the module inner product is conjugate-linear there.
+Thus its defining equality is the star of the usual adjoint identity.
+{forward}`LinearMap.IsAdjointPair.inner_eq_cstarModule` recovers that identity. For right
+Hilbert A-modules, instantiate the coefficient type below with $`A^{\mathrm{op}}`. No unit,
+fullness, countable generation, or nonzero-module hypothesis is needed.
 
-The predicate `CStarModule.IsAdjointable A T` records that a plain function `T : E → F` admits a
-plain adjoint `S : F → E`. Its closure under the algebraic operations and the automatic additivity,
-complex linearity, and coefficient compatibility of adjointable functions
-(`CStarModule.IsAdjointable.map_add`, `CStarModule.IsAdjointable.map_smul`,
-`CStarModule.IsAdjointable.map_smul_coeff`) need no `[StarModule ℂ A]` hypothesis.
+The predicate {forward_lean}`CStarModule.IsAdjointable A T` records that a plain function
+$`T : E \to F` admits a plain adjoint $`S : F \to E`. Its closure under the algebraic operations
+and the automatic additivity, complex linearity, and coefficient compatibility of adjointable
+functions ({forward}`CStarModule.IsAdjointable.map_add`,
+{forward}`CStarModule.IsAdjointable.map_smul`,
+{forward}`CStarModule.IsAdjointable.map_smul_coeff`) need no {name}`StarModule` assumption
+($`\mathbb{C}`-scalars commuting with the star of the coefficient type $`A`).
 
-For bounded adjoint pairs, `LinearMap.IsAdjointPair.norm_adjoint_comp_self_cstarModule` proves
-the C⋆-identity `‖S ∘ T‖ = ‖T‖ ^ 2`, and `LinearMap.IsAdjointPair.norm_eq_cstarModule` proves
-`‖S‖ = ‖T‖`.
+For bounded adjoint pairs,
+{forward}`LinearMap.IsAdjointPair.norm_adjoint_comp_self_cstarModule` proves the C⋆-identity
+$`\|S \circ T\| = \|T\|^2`, and {forward}`LinearMap.IsAdjointPair.norm_eq_cstarModule` proves
+$`\|S\| = \|T\|`.
 
 ## References
 
-* Raeburn–Williams, *Morita Equivalence and Continuous-Trace C*-Algebras*,
+* Raeburn–Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Definition 2.17 and the discussion of adjointable operators.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* The proof of the C⋆-identity follows Mathlib's `ContinuousLinearMap.norm_adjoint_comp_self` for
-  inner product spaces.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* The proof of the C⋆-identity follows Mathlib's
+  {name (scope := "Mathlib.Analysis.InnerProductSpace.Adjoint")}`ContinuousLinearMap.norm_adjoint_comp_self`
+  for inner product spaces.
 -/
 
 public section
@@ -191,7 +198,7 @@ theorem isClosed_graph_cstarModule
 variable [CompleteSpace E] [CompleteSpace F]
 
 /-- The first function of an adjoint pair between complete C⋆-modules is continuous;
-apply to `h.symm_cstarModule` for the second. -/
+apply to {lean}`h.symm_cstarModule` for the second. -/
 theorem continuous_cstarModule
     (h : IsAdjointPair (innerₛₗ (A := A) (E := E)).flip
       (innerₛₗ (A := A) (E := F)).flip T S) : Continuous T :=
@@ -234,7 +241,7 @@ variable {A E F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
   {T : E →L[ℂ] F} {S : F →L[ℂ] E}
 
-/-- For a bounded C⋆-module adjoint pair, `‖T‖ ^ 2 ≤ ‖S ∘ T‖`. -/
+/-- For a bounded C⋆-module adjoint pair, $`\|T\|^2 \le \|S \circ T\|`. -/
 private theorem sq_norm_le_norm_comp_cstarModule
     (h : IsAdjointPair (innerₛₗ (A := A) (E := E)).flip
       (innerₛₗ (A := A) (E := F)).flip T S) :
@@ -263,7 +270,7 @@ theorem norm_eq_cstarModule
     (sq_norm_le_norm_comp_cstarModule h.symm_cstarModule).trans (T.opNorm_comp_le S)
   apply le_antisymm <;> nlinarith [norm_nonneg T, norm_nonneg S]
 
-/-- The C⋆-identity for a bounded C⋆-module adjoint pair: `‖S ∘ T‖ = ‖T‖ ^ 2`. This is the
+/-- The C⋆-identity for a bounded C⋆-module adjoint pair: $`\|S \circ T\| = \|T\|^2`. This is the
 analytic input for the C⋆-algebra of adjointable operators on a Hilbert C⋆-module. -/
 theorem norm_adjoint_comp_self_cstarModule
     (h : IsAdjointPair (innerₛₗ (A := A) (E := E)).flip
@@ -276,13 +283,15 @@ end Norm
 
 end LinearMap.IsAdjointPair
 
-/-! ### The adjointability predicate on functions -/
+/-! # The adjointability predicate on functions -/
 
 namespace CStarModule
 
-/-- A plain function `T : E → F` between `A`-inner-product spaces is *adjointable* if there exists a
-plain function `S : F → E` satisfying `⟪T x, y⟫_A = ⟪x, S y⟫_A` for all `x` and `y`. On complete
-Hilbert C⋆-modules, this forces both `T` and `S` to be bounded `ℂ`-linear `A`-module maps. -/
+/-- A plain function $`T : E \to F` between {lean}`A`-inner-product spaces is _adjointable_ if there
+exists a plain function $`S : F \to E` satisfying
+$`\langle T(x), y\rangle_A = \langle x, S(y)\rangle_A` for all $`x` and $`y`. On complete Hilbert
+C⋆-modules, this forces both {lean}`T` and $`S` to be bounded $`\mathbb{C}`-linear {lean}`A`-module
+maps. -/
 def IsAdjointable (A : Type*) {E F : Type*} [Inner A E] [Inner A F] (T : E → F) : Prop :=
   ∃ S : F → E, ∀ x y, inner A (T x) y = inner A x (S y)
 

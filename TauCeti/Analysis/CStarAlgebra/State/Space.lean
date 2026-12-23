@@ -15,54 +15,61 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.LocallyConvex.WeakDual.Basic
 import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso true
+
 /-!
 # The state space of a C⋆-algebra
 
-A *state* of a possibly nonunital C⋆-algebra `A` is a positive linear functional of norm one.
-This file defines the state space `TauCeti.stateSpace A` as a subset of the weak-* dual
-`WeakDual ℂ A`, so that convexity, closedness and compactness refer to the weak-* topology.
+A _state_ of a possibly nonunital C⋆-algebra $`A` is a positive linear functional of norm one. This
+file defines the state space {forward}`TauCeti.stateSpace` of $`A` as a subset of the weak-\* dual
+{name}`WeakDual` of $`A`, so that convexity, closedness and compactness refer to the weak-\*
+topology.
 
-* `TauCeti.StateSpace.toPositiveLinearMap` and
-  `TauCeti.mem_stateSpace_iff_exists_positiveLinearMap`: the states are exactly the positive linear
-  maps `A →ₚ[ℂ] ℂ` of norm one, through the automatic continuity of positive maps.
-* `TauCeti.convex_stateSpace`: the state space is convex. No unit is needed, because the norm of
-  a positive functional is its limit along an approximate unit.
-* `TauCeti.map_eq_zero_of_mem_openSegment_of_mem_stateSpace`: if a functional in an open
+* {forward}`TauCeti.StateSpace.toPositiveLinearMap` and
+  {forward}`TauCeti.mem_stateSpace_iff_exists_positiveLinearMap`: the states are exactly the
+  positive linear maps $`A \to \mathbb{C}` of norm one, through the automatic continuity of positive
+  maps.
+* {forward}`TauCeti.convex_stateSpace`: the state space is convex. No unit is needed, because the
+  norm of a positive functional is its limit along an approximate unit.
+* {forward}`TauCeti.map_eq_zero_of_mem_openSegment_of_mem_stateSpace`: if a functional in an open
   segment between two states vanishes at a nonnegative element, so do both states.
-* `TauCeti.pullbackFunctional`: precomposition with a star homomorphism, as a continuous
-  complex-linear map of weak-* duals, injective along surjective star homomorphisms
-  (`TauCeti.pullbackFunctional_injective_of_surjective`). By
-  `TauCeti.mapsTo_pullbackFunctional_stateSpace_of_surjective` and
-  `TauCeti.mapsTo_pullbackFunctional_stateSpace` it restricts affinely to states along surjective
-  and unital star homomorphisms, and by
-  `TauCeti.pullbackFunctional_mem_stateSpace_of_norm_apply_eq_norm_of_ne_zero` a particular state
-  `ψ` pulls back to a state whenever `‖ψ (f a)‖ = ‖a‖` for some nonzero `a`. Along a surjective
-  `f`, its image on states consists of the states vanishing on the kernel of `f`,
-  `TauCeti.mem_image_pullbackFunctional_stateSpace_iff`.
-* `TauCeti.pullbackFunctional_comp_of_apply` and `TauCeti.pullbackFunctional_eq_id_of_apply`:
-  restriction of functionals along star homomorphisms is a contravariant functor.
-* `TauCeti.mem_stateSpace_of_pullbackFunctional_mem_stateSpace`: a positive functional of norm at
-  most `1` whose restriction along a star homomorphism is a state is itself a state.
+* {forward}`TauCeti.pullbackFunctional`: precomposition with a star homomorphism, as a continuous
+  complex-linear map of weak-\* duals, injective along surjective star homomorphisms
+  ({forward}`TauCeti.pullbackFunctional_injective_of_surjective`). By
+  {forward}`TauCeti.mapsTo_pullbackFunctional_stateSpace_of_surjective` and
+  {forward}`TauCeti.mapsTo_pullbackFunctional_stateSpace` it restricts affinely to states along
+  surjective and unital star homomorphisms, and by
+  {forward}`TauCeti.pullbackFunctional_mem_stateSpace_of_norm_apply_eq_norm_of_ne_zero` a particular
+  state $`\psi` pulls back to a state whenever $`\|\psi(f(a))\| = \|a\|` for some nonzero $`a`.
+  Along a surjective $`f`, its image on states consists of the states vanishing on the kernel of
+  $`f`, {forward}`TauCeti.mem_image_pullbackFunctional_stateSpace_iff`.
+* {forward}`TauCeti.pullbackFunctional_comp_of_apply` and
+  {forward}`TauCeti.pullbackFunctional_eq_id_of_apply`: restriction of functionals along star
+  homomorphisms is a contravariant functor.
+* {forward}`TauCeti.mem_stateSpace_of_pullbackFunctional_mem_stateSpace`: a positive functional of
+  norm at most $`1` whose restriction along a star homomorphism is a state is itself a state.
 
-For unital `A`:
+For unital $`A`:
 
-* `TauCeti.mem_stateSpace_iff_map_one`: a positive functional is a state exactly when `φ 1 = 1`,
-  and `TauCeti.mem_stateSpace_iff_norm_eq_one_and_map_one`: a functional is a state exactly when
-  `‖φ‖ = φ 1 = 1`, with positivity then automatic.
-* `TauCeti.isCompact_stateSpace`: the state space is weak-* compact, by Banach–Alaoglu.
-* `TauCeti.stateSpace_nonempty`: if `A` is nonzero it has a state, by Hahn–Banach. The state
-  space of `ℂ` is the single functional `z ↦ z`, `TauCeti.stateSpace_complex`.
-* `TauCeti.closure_convexHull_extremePoints_stateSpace`: the state space is the weak-* closed
-  convex hull of its extreme points, the pure states, by the Krein–Milman theorem; in particular
-  a nonzero unital C⋆-algebra has a pure state, `TauCeti.extremePoints_stateSpace_nonempty`.
+* {forward}`TauCeti.mem_stateSpace_iff_map_one`: a positive functional is a state exactly when
+  $`\varphi(1) = 1`, and {forward}`TauCeti.mem_stateSpace_iff_norm_eq_one_and_map_one`: a functional
+  is a state exactly when $`\|\varphi\| = \varphi(1) = 1`, with positivity then automatic.
+* {forward}`TauCeti.isCompact_stateSpace`: the state space is weak-\* compact, by Banach–Alaoglu.
+* {forward}`TauCeti.stateSpace_nonempty`: if $`A` is nonzero it has a state, by Hahn–Banach. The
+  state space of $`\mathbb{C}` is the single functional $`z \mapsto z`,
+  {forward}`TauCeti.stateSpace_complex`.
+* {forward}`TauCeti.closure_convexHull_extremePoints_stateSpace`: the state space is the weak-\*
+  closed convex hull of its extreme points, the pure states, by the Krein–Milman theorem; in
+  particular a nonzero unital C⋆-algebra has a pure state,
+  {forward}`TauCeti.extremePoints_stateSpace_nonempty`.
 
 Without a unit the state space is still closed in the norm topology of the dual,
-`TauCeti.isClosed_preimage_toWeakDual_stateSpace`, but in general it is not weak-* closed: on
-`c₀` the point evaluations are states that converge weak-* to `0`.
+{forward}`TauCeti.isClosed_preimage_toWeakDual_stateSpace`, but in general it is not weak-\* closed:
+on $`c_0` the point evaluations are states that converge weak-\* to $`0`.
 
 ## References
 
-Jesse Peterson, *Notes on von Neumann algebras* (2013), Section 4.1.
+Jesse Peterson, _Notes on von Neumann algebras_ (2013), Section 4.1.
 -/
 
 public section
@@ -77,9 +84,9 @@ section NonUnital
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] {φ : WeakDual ℂ A}
 
 variable (A) in
-/-- The **state space** of a C⋆-algebra `A`: the functionals in the weak-* dual of `A` that are
-nonnegative on nonnegative elements and have norm one. The results about it take the order on `A`
-to be the C⋆-algebra order, through `StarOrderedRing A`. -/
+/-- The _state space_ of a C⋆-algebra {lean}`A`: the functionals in the weak-\* dual of {lean}`A`
+that are nonnegative on nonnegative elements and have norm one. The results about it take the order
+on {lean}`A` to be the C⋆-algebra order, through {lean}`StarOrderedRing A`. -/
 def stateSpace : Set (WeakDual ℂ A) :=
   {φ | (∀ a, 0 ≤ a → 0 ≤ φ a) ∧ ‖toStrongDual φ‖ = 1}
 
@@ -132,8 +139,9 @@ theorem _root_.PositiveContinuousLinearMap.toWeakDual_mem_stateSpace_iff (ω : A
     StrongDual.toStrongDual_toWeakDual, and_iff_right_iff_imp]
   exact fun _ a ha => ω.map_nonneg ha
 
-/-- **States vanishing at a nonnegative element form a face.** If a functional in an open segment
-between two states vanishes at a nonnegative element `x`, both endpoints vanish at `x`. -/
+/-- *States vanishing at a nonnegative element form a face.* If a functional in an open segment
+between two states vanishes at a nonnegative element {lean}`x`, both endpoints vanish at {lean}`x`.
+-/
 theorem map_eq_zero_of_mem_openSegment_of_mem_stateSpace {ψ₁ ψ₂ : WeakDual ℂ A}
     (hψ₁ : ψ₁ ∈ stateSpace A) (hψ₂ : ψ₂ ∈ stateSpace A) {x : A} (hx : 0 ≤ x)
     (hφ : φ ∈ openSegment ℝ ψ₁ ψ₂) (hφx : φ x = 0) : ψ₁ x = 0 ∧ ψ₂ x = 0 := by
@@ -148,7 +156,7 @@ theorem map_eq_zero_of_mem_openSegment_of_mem_stateSpace {ψ₁ ψ₂ : WeakDual
 
 variable [StarOrderedRing A]
 
-/-- Cauchy–Schwarz inequality for a state: `‖φ a‖ ^ 2 ≤ ‖φ (star a * a)‖`. -/
+/-- Cauchy–Schwarz inequality for a state: {lean}`‖φ a‖ ^ 2 ≤ ‖φ (star a * a)‖`. -/
 theorem norm_apply_sq_le_of_mem_stateSpace (hφ : φ ∈ stateSpace A) (a : A) :
     ‖φ a‖ ^ 2 ≤ ‖φ (star a * a)‖ := by
   simpa [norm_toStrongDual_of_mem_stateSpace hφ] using
@@ -156,36 +164,37 @@ theorem norm_apply_sq_le_of_mem_stateSpace (hφ : φ ∈ stateSpace A) (a : A) :
 
 namespace StateSpace
 
-/-- View a state `φ : stateSpace A` as a bundled positive linear map `A →ₚ[ℂ] ℂ`. -/
+/-- View a state {lean}`φ : stateSpace A` as a bundled positive linear map {lean}`A →ₚ[ℂ] ℂ`. -/
 noncomputable def toPositiveLinearMap (φ : stateSpace A) : A →ₚ[ℂ] ℂ :=
   φ.val.toPositiveLinearMap fun _ => map_nonneg_of_mem_stateSpace φ.property
 
-/-- `StateSpace.toPositiveLinearMap φ` evaluates as `φ`. -/
+/-- {lean}`StateSpace.toPositiveLinearMap φ` evaluates as {lean}`φ`. -/
 @[simp]
 theorem toPositiveLinearMap_apply (φ : stateSpace A) (a : A) :
     toPositiveLinearMap φ a = φ.val a := by
   simp [toPositiveLinearMap]
 
-/-- The underlying linear map of `StateSpace.toPositiveLinearMap φ` is `toStrongDual φ.val`. -/
+/-- The underlying linear map of {lean}`StateSpace.toPositiveLinearMap φ` is
+{lean}`toStrongDual φ.val`. -/
 @[simp]
 theorem toLinearMap_toPositiveLinearMap (φ : stateSpace A) :
     (toPositiveLinearMap φ).toLinearMap = (toStrongDual φ.val : A →ₗ[ℂ] ℂ) := by
   simp [toPositiveLinearMap]
 
-/-- Bundling `StateSpace.toPositiveLinearMap φ` as a continuous positive functional recovers
-`toStrongDual φ.val`. -/
+/-- Bundling {lean}`StateSpace.toPositiveLinearMap φ` as a continuous positive functional recovers
+{lean}`toStrongDual φ.val`. -/
 @[simp]
 theorem toContinuousLinearMap_ofClass_toPositiveLinearMap (φ : stateSpace A) :
     (PositiveContinuousLinearMap.ofClass (toPositiveLinearMap φ) : A →L[ℂ] ℂ) =
       toStrongDual φ.val := by
   simp [toPositiveLinearMap]
 
-/-- `StateSpace.toPositiveLinearMap` is injective. -/
+/-- {name}`StateSpace.toPositiveLinearMap` is injective. -/
 theorem toPositiveLinearMap_injective :
     Function.Injective (toPositiveLinearMap (A := A)) := fun _ _ h =>
   Subtype.ext (WeakDual.toPositiveLinearMap_inj.mp h)
 
-/-- Two states define the same `PositiveLinearMap` if and only if they are equal. -/
+/-- Two states define the same {name}`PositiveLinearMap` if and only if they are equal. -/
 @[simp]
 theorem toPositiveLinearMap_inj {φ ψ : stateSpace A} :
     toPositiveLinearMap φ = toPositiveLinearMap ψ ↔ φ = ψ :=
@@ -193,8 +202,8 @@ theorem toPositiveLinearMap_inj {φ ψ : stateSpace A} :
 
 end StateSpace
 
-/-- The states of `A` are exactly the positive linear maps `A →ₚ[ℂ] ℂ` of norm one, viewed in the
-weak-* dual. -/
+/-- The states of {lean}`A` are exactly the positive linear maps {lean}`A →ₚ[ℂ] ℂ` of norm one,
+viewed in the weak-\* dual. -/
 theorem mem_stateSpace_iff_exists_positiveLinearMap :
     φ ∈ stateSpace A ↔ ∃ ω : A →ₚ[ℂ] ℂ, ‖(PositiveContinuousLinearMap.ofClass ω : A →L[ℂ] ℂ)‖ = 1 ∧
       StrongDual.toWeakDual (PositiveContinuousLinearMap.ofClass ω : A →L[ℂ] ℂ) = φ := by
@@ -211,7 +220,8 @@ theorem isSelfAdjoint_apply_of_mem_stateSpace (hφ : φ ∈ stateSpace A) {a : A
   simpa only [PositiveContinuousLinearMap.mk₀_apply, toStrongDual_apply] using
     ha.map' (PositiveContinuousLinearMap.mk₀ _ hpos)
 
-/-- A state sees only the real part of an element: `re (φ (ℜ x)) = re (φ x)`. -/
+/-- A state sees only the real part of an element:
+{lean}`Complex.re (φ (ℜ x : A)) = Complex.re (φ x)`. -/
 theorem re_apply_realPart_of_mem_stateSpace (hφ : φ ∈ stateSpace A) (x : A) :
     (φ (ℜ x : A)).re = (φ x).re := by
   have him : (φ (ℑ x : A)).im = 0 :=
@@ -219,7 +229,7 @@ theorem re_apply_realPart_of_mem_stateSpace (hφ : φ ∈ stateSpace A) (x : A) 
   conv_rhs => rw [← realPart_add_I_smul_imaginaryPart x]
   simp [him]
 
-/-- **Convexity of the state space.** Real convex combinations of states are states. -/
+/-- *Convexity of the state space.* Real convex combinations of states are states. -/
 theorem convex_stateSpace : Convex ℝ (stateSpace A) := by
   intro φ hφ ψ hψ s t hs ht hst
   rw [mem_stateSpace_iff] at hφ hψ ⊢
@@ -237,10 +247,10 @@ variable {B F : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRi
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
 
 variable (A) in
-/-- Precomposition of functionals with a star homomorphism `f : A → B`, as a weak-* continuous
-complex-linear map `WeakDual ℂ B →L[ℂ] WeakDual ℂ A`; it is continuous because each evaluation
-`φ ↦ φ (f a)` is. On states it is the pullback of states along `f`, which is affine when `f` is
-surjective or unital. -/
+/-- Precomposition of functionals with a star homomorphism {lean}`(f : A → B)`, as a weak-\*
+continuous complex-linear map {lean}`WeakDual ℂ B →L[ℂ] WeakDual ℂ A`; it is continuous because
+each evaluation $`\varphi \mapsto \varphi(f(a))` is. On states it is the pullback of states along
+{lean}`f`, which is affine when {lean}`f` is surjective or unital. -/
 noncomputable def pullbackFunctional (f : F) : WeakDual ℂ B →L[ℂ] WeakDual ℂ A where
   toFun φ := StrongDual.toWeakDual
     ((toStrongDual φ).comp (PositiveContinuousLinearMap.ofClass f : A →L[ℂ] B))
@@ -248,31 +258,31 @@ noncomputable def pullbackFunctional (f : F) : WeakDual ℂ B →L[ℂ] WeakDual
   map_smul' _ _ := rfl
   cont := continuous_of_continuous_eval fun a => WeakDual.continuous_eval continuous_id (f a)
 
-/-- The pullback of a functional along `f` evaluates as `φ ∘ f`. -/
+/-- The pullback of a functional along {lean}`f` evaluates as $`\varphi \circ f`. -/
 @[simp]
 theorem pullbackFunctional_apply (f : F) (φ : WeakDual ℂ B) (a : A) :
     pullbackFunctional A f φ a = φ (f a) :=
   (rfl)
 
-/-- Restricting the functional induced by a positive functional `σ` of `B` along `f` gives the
-functional induced by `σ ∘ f`. -/
+/-- Restricting the functional induced by a positive functional {lean}`σ` of {lean}`B` along
+{lean}`f` gives the functional induced by $`\sigma \circ f`. -/
 @[simp]
 theorem pullbackFunctional_toWeakDual (f : F) (σ : B →P[ℂ] ℂ) :
     pullbackFunctional A f (StrongDual.toWeakDual (σ : B →L[ℂ] ℂ)) =
       StrongDual.toWeakDual ((σ.comp (.ofClass f) : A →P[ℂ] ℂ) : A →L[ℂ] ℂ) :=
   DFunLike.ext _ _ fun _ => by simp
 
-/-- Pullback of functionals along a surjective star homomorphism is injective: `φ ∘ f`
-determines `φ` on the range of `f`, which is all of `B`. -/
+/-- Pullback of functionals along a surjective star homomorphism is injective: $`\varphi \circ f`
+determines $`\varphi` on the range of {lean}`f`, which is all of {lean}`B`. -/
 theorem pullbackFunctional_injective_of_surjective (f : F) (hf : Function.Surjective f) :
     Function.Injective (pullbackFunctional A f) := fun φ ψ h =>
   DFunLike.ext _ _ fun b => by
     obtain ⟨a, rfl⟩ := hf b
     simpa using congrArg (fun χ : WeakDual ℂ A => χ a) h
 
-/-- **Pullback of states along a surjective star homomorphism.** Composing a state of `B` with a
-surjective star homomorphism `A → B` gives a state of `A`. Without surjectivity the norm of the
-composite can drop, for instance to `0`. -/
+/-- *Pullback of states along a surjective star homomorphism.* Composing a state of {lean}`B` with a
+surjective star homomorphism $`A \to B` gives a state of {lean}`A`. Without surjectivity the norm of
+the composite can drop, for instance to $`0`. -/
 theorem mapsTo_pullbackFunctional_stateSpace_of_surjective (f : F) (hf : Function.Surjective f) :
     MapsTo (pullbackFunctional A f) (stateSpace B) (stateSpace A) := by
   intro φ hφ
@@ -287,8 +297,9 @@ theorem mapsTo_pullbackFunctional_stateSpace_of_surjective (f : F) (hf : Functio
   rw [← hcomp, PositiveContinuousLinearMap.opNorm_comp_ofClass_of_surjective ω f hf]
   exact norm_toStrongDual_of_mem_stateSpace hφ
 
-/-- **States factoring through a surjection.** For a surjective star homomorphism `f : A → B`, the
-pullbacks of states of `B` along `f` are exactly the states of `A` vanishing on the kernel of `f`.
+/-- *States factoring through a surjection.* For a surjective star homomorphism $`f : A \to B`, the
+pullbacks of states of {lean}`B` along {lean}`f` are exactly the states of {lean}`A` vanishing on
+the kernel of {lean}`f`.
 -/
 theorem mem_image_pullbackFunctional_stateSpace_iff (f : F) (hf : Function.Surjective f)
     {ψ : WeakDual ℂ A} :
@@ -309,8 +320,8 @@ theorem mem_image_pullbackFunctional_stateSpace_iff (f : F) (hf : Function.Surje
   · rw [pullbackFunctional_toWeakDual, PositiveContinuousLinearMap.liftOfSurjective_comp_ofClass,
       PositiveContinuousLinearMap.toContinuousLinearMap_mk₀, toWeakDual_toStrongDual]
 
-/-- **Functoriality of restriction.** If `k = g ∘ f` pointwise, restricting along `k` is
-restricting along `g` and then along `f`. -/
+/-- *Functoriality of restriction.* If $`k = g \circ f` pointwise, restricting along {lean}`k` is
+restricting along {lean}`g` and then along {lean}`f`. -/
 theorem pullbackFunctional_comp_of_apply {C G K : Type*} [NonUnitalCStarAlgebra C]
     [PartialOrder C] [StarOrderedRing C] [FunLike G B C] [NonUnitalAlgHomClass G ℂ B C]
     [StarHomClass G B C] [FunLike K A C] [NonUnitalAlgHomClass K ℂ A C] [StarHomClass K A C]
@@ -318,7 +329,7 @@ theorem pullbackFunctional_comp_of_apply {C G K : Type*} [NonUnitalCStarAlgebra 
     pullbackFunctional A k = (pullbackFunctional A f).comp (pullbackFunctional B g) :=
   ContinuousLinearMap.ext fun _ => DFunLike.ext _ _ fun _ => by simp [h]
 
-/-- Restriction along a star homomorphism `A → A` acting as the identity is the identity. -/
+/-- Restriction along a star homomorphism $`A \to A` acting as the identity is the identity. -/
 theorem pullbackFunctional_eq_id_of_apply {E : Type*} [FunLike E A A]
     [NonUnitalAlgHomClass E ℂ A A] [StarHomClass E A A] (e : E) (h : ∀ a, e a = a) :
     pullbackFunctional A e = ContinuousLinearMap.id ℂ (WeakDual ℂ A) :=
@@ -330,8 +341,8 @@ theorem pullbackFunctional_id :
     pullbackFunctional A (NonUnitalStarAlgHom.id ℂ A) = ContinuousLinearMap.id ℂ (WeakDual ℂ A) :=
   pullbackFunctional_eq_id_of_apply _ fun _ => rfl
 
-/-- **Functoriality of restriction.** Restricting along `g.comp f` is restricting along `g` and
-then along `f`. -/
+/-- *Functoriality of restriction.* Restricting along {lean}`g.comp f` is restricting along
+{lean}`g` and then along {lean}`f`. -/
 theorem pullbackFunctional_comp {C : Type*} [NonUnitalCStarAlgebra C] [PartialOrder C]
     [StarOrderedRing C] (g : B →⋆ₙₐ[ℂ] C) (f : A →⋆ₙₐ[ℂ] B) :
     pullbackFunctional A (g.comp f) = (pullbackFunctional A f).comp (pullbackFunctional B g) :=
@@ -354,23 +365,23 @@ theorem norm_toStrongDual_pullbackFunctional_le (f : F) (φ : WeakDual ℂ B) :
     _ ≤ ‖toStrongDual φ‖ * ‖x‖ :=
       mul_le_mul_of_nonneg_left (NonUnitalStarAlgHom.norm_apply_le f x) (norm_nonneg _)
 
-/-- The restriction of a state along a star homomorphism has norm at most `1`. -/
+/-- The restriction of a state along a star homomorphism has norm at most $`1`. -/
 theorem norm_toStrongDual_pullbackFunctional_le_one (f : F) {φ : WeakDual ℂ B}
     (hφ : φ ∈ stateSpace B) : ‖toStrongDual (pullbackFunctional A f φ)‖ ≤ 1 :=
   (norm_toStrongDual_pullbackFunctional_le f φ).trans (norm_toStrongDual_of_mem_stateSpace hφ).le
 
 /-- The restriction of a state along a star homomorphism is a state exactly when it has norm
-`1`. -/
+$`1`. -/
 theorem pullbackFunctional_mem_stateSpace_iff (f : F) {φ : WeakDual ℂ B}
     (hφ : φ ∈ stateSpace B) :
     pullbackFunctional A f φ ∈ stateSpace A ↔ ‖toStrongDual (pullbackFunctional A f φ)‖ = 1 :=
   mem_stateSpace_iff.trans
     (and_iff_right fun _ ha => map_nonneg_pullbackFunctional_of_mem_stateSpace f hφ ha)
 
-/-- **Pullback of a norm-attaining state.** Pulling a particular state `ψ` of `B` back along a
-star homomorphism `f : A → B` produces a contractive positive functional on `A`; if
-`‖ψ (f a)‖ = ‖a‖` for some nonzero `a : A`, then `pullbackFunctional A f ψ` has norm one and is
-a state of `A`. -/
+/-- *Pullback of a norm-attaining state.* Pulling a particular state {lean}`ψ` of {lean}`B` back
+along a star homomorphism $`f : A \to B` produces a contractive positive functional on {lean}`A`; if
+{lean}`‖ψ (f a)‖ = ‖a‖` for some nonzero $`a : A`, then {lean}`pullbackFunctional A f ψ` has norm
+one and is a state of {lean}`A`. -/
 theorem pullbackFunctional_mem_stateSpace_of_norm_apply_eq_norm_of_ne_zero (f : F)
     {ψ : WeakDual ℂ B} (hψ : ψ ∈ stateSpace B) {a : A} (ha : a ≠ 0)
     (hnorm : ‖ψ (f a)‖ = ‖a‖) : pullbackFunctional A f ψ ∈ stateSpace A := by
@@ -381,8 +392,8 @@ theorem pullbackFunctional_mem_stateSpace_of_norm_apply_eq_norm_of_ne_zero (f : 
     simpa [hnorm] using (toStrongDual (pullbackFunctional A f ψ)).le_opNorm a
   exact (le_mul_iff_one_le_left ha_pos).1 hnorm_le
 
-/-- A functional `χ` of `B` that is nonnegative on nonnegative elements and has norm at most `1`
-is a state if its restriction along a star homomorphism `f : A → B` is a state. -/
+/-- A functional {lean}`χ` of {lean}`B` that is nonnegative on nonnegative elements and has norm at
+most $`1` is a state if its restriction along a star homomorphism $`f : A \to B` is a state. -/
 theorem mem_stateSpace_of_pullbackFunctional_mem_stateSpace (f : F) {χ : WeakDual ℂ B}
     (hpos : ∀ b, 0 ≤ b → 0 ≤ χ b) (hnorm : ‖toStrongDual χ‖ ≤ 1)
     (h : pullbackFunctional A f χ ∈ stateSpace A) : χ ∈ stateSpace B := by
@@ -390,8 +401,8 @@ theorem mem_stateSpace_of_pullbackFunctional_mem_stateSpace (f : F) {χ : WeakDu
   rw [← norm_toStrongDual_of_mem_stateSpace h]
   exact norm_toStrongDual_pullbackFunctional_le f χ
 
-/-- If the restriction of a state of `C` along a composite `A → B → C` of star homomorphisms is a
-state of `A`, then its restriction to `B` is a state of `B`. -/
+/-- If the restriction of a state of {lean}`C` along a composite $`A \to B \to C` of star
+homomorphisms is a state of {lean}`A`, then its restriction to {lean}`B` is a state of {lean}`B`. -/
 theorem pullbackFunctional_mem_stateSpace_of_pullbackFunctional_pullbackFunctional_mem_stateSpace
     {C G : Type*} [NonUnitalCStarAlgebra C] [PartialOrder C] [StarOrderedRing C]
     [FunLike G B C] [NonUnitalAlgHomClass G ℂ B C] [StarHomClass G B C] (f : F) (g : G)
@@ -409,25 +420,25 @@ section Unital
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {φ : WeakDual ℂ A}
 
 /-- On a unital C⋆-algebra, a functional that is nonnegative on nonnegative elements is a state
-exactly when it takes the value `1` at `1`. -/
+exactly when it takes the value $`1` at $`1`. -/
 theorem mem_stateSpace_iff_map_one :
     φ ∈ stateSpace A ↔ (∀ a, 0 ≤ a → 0 ≤ φ a) ∧ φ 1 = 1 := by
   refine and_congr_right fun hpos => ?_
   rw [← norm_toStrongDual_eq_map_one_of_map_nonneg hpos]
   exact_mod_cast Iff.rfl
 
-/-- A state of a unital C⋆-algebra takes the value `1` at `1`. -/
+/-- A state of a unital C⋆-algebra takes the value $`1` at $`1`. -/
 theorem map_one_of_mem_stateSpace (hφ : φ ∈ stateSpace A) : φ 1 = 1 :=
   (mem_stateSpace_iff_map_one.1 hφ).2
 
-/-- A state of a unital C⋆-algebra takes the value `c` at `c • 1`, so it extends the unique state
-`c • 1 ↦ c` of the subalgebra `ℂ·1`. -/
+/-- A state of a unital C⋆-algebra takes the value {lean}`c` at $`c \cdot 1`, so it extends the
+unique state $`c \cdot 1 \mapsto c` of the subalgebra $`\mathbb{C}\cdot1`. -/
 theorem map_algebraMap_of_mem_stateSpace (hφ : φ ∈ stateSpace A) (c : ℂ) :
     φ (algebraMap ℂ A c) = c := by
   simp [Algebra.algebraMap_eq_smul_one, map_one_of_mem_stateSpace hφ]
 
-/-- On a unital C⋆-algebra, a functional is a state exactly when `‖φ‖ = φ 1 = 1`. Positivity is
-then automatic: it follows from `φ 1 = ‖φ‖ = 1`. -/
+/-- On a unital C⋆-algebra, a functional is a state exactly when $`\|\varphi\| = \varphi 1 = 1`.
+Positivity is then automatic: it follows from $`\varphi 1 = \|\varphi\| = 1`. -/
 theorem mem_stateSpace_iff_norm_eq_one_and_map_one :
     φ ∈ stateSpace A ↔ ‖toStrongDual φ‖ = 1 ∧ φ 1 = 1 := by
   refine ⟨fun hφ => ⟨norm_toStrongDual_of_mem_stateSpace hφ, map_one_of_mem_stateSpace hφ⟩,
@@ -438,7 +449,7 @@ theorem mem_stateSpace_iff_norm_eq_one_and_map_one :
   exact mem_stateSpace_iff.2
     ⟨fun a ha => by simpa using (monotone_iff_map_nonneg _).mp hmono a ha, hnorm⟩
 
-/-- For unital `A`, the state space is weak-* closed. -/
+/-- For unital {lean}`A`, the state space is weak-\* closed. -/
 theorem isClosed_stateSpace : IsClosed (stateSpace A) := by
   have h : stateSpace A = {φ : WeakDual ℂ A | ∀ a, 0 ≤ a → 0 ≤ φ a} ∩ {φ | φ 1 = 1} :=
     Set.ext fun _ => mem_stateSpace_iff_map_one
@@ -446,32 +457,33 @@ theorem isClosed_stateSpace : IsClosed (stateSpace A) := by
   exact isClosed_setOf_map_nonneg.inter
     (isClosed_eq (WeakDual.continuous_eval continuous_id 1) continuous_const)
 
-/-- **Weak-* compactness of the state space.** For unital `A`, the state space is weak-* compact,
+/-- _Weak-\* compactness of the state space._ For unital {lean}`A`, the state space is weak-\*
+compact,
 by the Banach–Alaoglu theorem. -/
 theorem isCompact_stateSpace : IsCompact (stateSpace A) := by
   refine (WeakDual.isCompact_closedBall 0 1).of_isClosed_subset isClosed_stateSpace
     fun φ hφ => ?_
   simp [norm_toStrongDual_of_mem_stateSpace hφ]
 
-/-- **Existence of states.** A nonzero unital C⋆-algebra has a state. -/
+/-- *Existence of states.* A nonzero unital C⋆-algebra has a state. -/
 theorem stateSpace_nonempty [Nontrivial A] : (stateSpace A).Nonempty := by
   -- by Hahn–Banach there is a functional of norm one attaining the norm `‖1‖ = 1` at `1`
   obtain ⟨g, hg, hg1⟩ := exists_dual_vector ℂ (1 : A) (by simp)
   refine ⟨StrongDual.toWeakDual g, mem_stateSpace_iff_norm_eq_one_and_map_one.2 ⟨hg, ?_⟩⟩
   simpa using hg1
 
-/-- **Krein–Milman for states.** For unital `A`, the state space is the weak-* closed convex hull
-of its extreme points, the pure states. -/
+/-- _Krein–Milman for states._ For unital {lean}`A`, the state space is the weak-\* closed convex
+hull of its extreme points, the pure states. -/
 theorem closure_convexHull_extremePoints_stateSpace :
     closure (convexHull ℝ (extremePoints ℝ (stateSpace A))) = stateSpace A :=
   closure_convexHull_extremePoints isCompact_stateSpace convex_stateSpace
 
-/-- **Existence of pure states.** A nonzero unital C⋆-algebra has an extreme state. -/
+/-- *Existence of pure states.* A nonzero unital C⋆-algebra has an extreme state. -/
 theorem extremePoints_stateSpace_nonempty [Nontrivial A] :
     (extremePoints ℝ (stateSpace A)).Nonempty :=
   isCompact_stateSpace.extremePoints_nonempty stateSpace_nonempty
 
-/-- The only state of `ℂ` is the identity functional. -/
+/-- The only state of $`\mathbb{C}` is the identity functional. -/
 theorem stateSpace_complex :
     stateSpace ℂ = {StrongDual.toWeakDual (ContinuousLinearMap.id ℂ ℂ)} := by
   ext φ
@@ -484,8 +496,8 @@ theorem stateSpace_complex :
 variable {B F : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [FunLike F A B] [AlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- **Pullback of states along a unital star homomorphism.** Composing a state of `B` with a
-unital star homomorphism `A → B` gives a state of `A`. -/
+/-- *Pullback of states along a unital star homomorphism.* Composing a state of {lean}`B` with a
+unital star homomorphism $`A \to B` gives a state of {lean}`A`. -/
 theorem mapsTo_pullbackFunctional_stateSpace (f : F) :
     MapsTo (pullbackFunctional A f) (stateSpace B) (stateSpace A) := by
   intro φ hφ
@@ -499,8 +511,8 @@ theorem pullbackFunctional_starAlgHom_id :
     pullbackFunctional A (StarAlgHom.id ℂ A) = ContinuousLinearMap.id ℂ (WeakDual ℂ A) :=
   pullbackFunctional_eq_id_of_apply _ fun _ => rfl
 
-/-- **Functoriality of restriction.** Restricting along the unital star homomorphism `g.comp f` is
-restricting along `g` and then along `f`. -/
+/-- *Functoriality of restriction.* Restricting along the unital star homomorphism {lean}`g.comp f`
+is restricting along {lean}`g` and then along {lean}`f`. -/
 theorem pullbackFunctional_starAlgHom_comp {C : Type*} [CStarAlgebra C] [PartialOrder C]
     [StarOrderedRing C] (g : B →⋆ₐ[ℂ] C) (f : A →⋆ₐ[ℂ] B) :
     pullbackFunctional A (g.comp f) = (pullbackFunctional A f).comp (pullbackFunctional B g) :=

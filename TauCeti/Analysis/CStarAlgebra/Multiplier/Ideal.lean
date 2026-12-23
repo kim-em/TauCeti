@@ -10,21 +10,25 @@ public import TauCeti.Analysis.CStarAlgebra.Multiplier.Basic
 public import TauCeti.Analysis.Normed.Algebra.Multiplier.Ideal
 public import TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Essential
 
+set_option doc.verso true
+
 /-!
 # Canonical multiplier homomorphisms for closed two-sided ideals
 
-Canonical homomorphism `TwoSidedIdeal.multiplierHom : A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` from a C⋆-algebra `A`
-into the multiplier algebra of a closed two-sided ideal `I` (defined by specializing
-`NonUnitalStarSubalgebra.multiplierHom` to `I.toNonUnitalStarSubalgebra` and transporting along
-`I.toNonUnitalStarSubalgebraEquiv.symm`), with kernel `I.annihilator` and injectivity / isometry
-characterizations via essentiality of `I`.
+Canonical homomorphism {forward}`TwoSidedIdeal.multiplierHom`, a non-unital $`\mathbb{C}`-linear
+⋆-homomorphism from a C⋆-algebra $`A` into the multiplier algebra $`\mathcal{M}(I)` of a closed
+two-sided ideal $`I` (defined by specializing {name}`NonUnitalStarSubalgebra.multiplierHom` to
+the star subalgebra $`I` ({name}`TwoSidedIdeal.toNonUnitalStarSubalgebra`) and transporting
+along the inverse of {name}`TwoSidedIdeal.toNonUnitalStarSubalgebraEquiv`), with kernel the
+annihilator of $`I` ({name}`TwoSidedIdeal.annihilator`) and injectivity / isometry
+characterizations via essentiality of $`I`.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, §II.7.3.
-* Iain Raeburn and Dana Williams, *Morita Equivalence and Continuous-Trace C*-Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_, §II.7.3.
+* Iain Raeburn and Dana Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Proposition 2.54.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+* Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace TwoSidedIdeal
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- The canonical contractive `⋆`-homomorphism `A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` induced by left and right
-multiplication of `A` on a closed two-sided ideal `I`. -/
+/-- The canonical contractive $`\star`-homomorphism {lean}`A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` induced by left and
+right multiplication of {lean}`A` on a closed two-sided ideal {lean}`I`. -/
 noncomputable def multiplierHom (I : TwoSidedIdeal A) [IsClosed (I : Set A)] :
     A →⋆ₙₐ[ℂ] 𝓜(ℂ, I) :=
   (DoubleCentralizer.congr I.toNonUnitalStarSubalgebraEquiv.symm).toNonUnitalStarAlgHom.comp
@@ -69,7 +73,7 @@ theorem norm_multiplierHom_le (a : A) : ‖I.multiplierHom a‖ ≤ ‖a‖ :=
 
 end
 
-/-- The kernel of `I.multiplierHom : A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` is the annihilator of `I`. -/
+/-- The kernel of {lean}`I.multiplierHom : A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` is the annihilator of {lean}`I`. -/
 @[simp]
 theorem ker_multiplierHom (I : TwoSidedIdeal A) [IsClosed (I : Set A)] :
     TwoSidedIdeal.ker I.multiplierHom = I.annihilator := by
@@ -83,14 +87,15 @@ section
 
 variable {I : TwoSidedIdeal A} [IsClosed (I : Set A)]
 
-/-- For a closed two-sided ideal `I` of a C⋆-algebra `A`, the canonical map `A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` is
-injective if and only if `I` is an essential closed ideal of `A`. -/
+/-- For a closed two-sided ideal {lean}`I` of a C⋆-algebra {lean}`A`, the canonical map
+{lean}`A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` is injective if and only if {lean}`I` is an essential closed ideal of
+{lean}`A`. -/
 theorem multiplierHom_injective_iff_isClosedEssential :
     Function.Injective I.multiplierHom ↔ I.IsClosedEssential := by
   rw [← TwoSidedIdeal.ker_eq_bot, ker_multiplierHom, isClosedEssential_iff_annihilator_eq_bot]
 
-/-- When `I` is an essential closed ideal of a C⋆-algebra `A`, `I.multiplierHom : A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)`
-is an isometric embedding. -/
+/-- When {lean}`I` is an essential closed ideal of a C⋆-algebra {lean}`A`,
+{lean}`I.multiplierHom : A →⋆ₙₐ[ℂ] 𝓜(ℂ, I)` is an isometric embedding. -/
 theorem IsClosedEssential.isometry_multiplierHom (hI : I.IsClosedEssential) :
     Isometry I.multiplierHom :=
   NonUnitalStarAlgHom.isometry I.multiplierHom
@@ -98,7 +103,7 @@ theorem IsClosedEssential.isometry_multiplierHom (hI : I.IsClosedEssential) :
 
 end
 
-/-- In a unital C⋆-algebra, `I.multiplierHom` sends `1` to `1`. -/
+/-- In a unital C⋆-algebra, {lean}`I.multiplierHom` sends $`1` to $`1`. -/
 @[simp]
 theorem multiplierHom_one {A : Type*} [CStarAlgebra A] (I : TwoSidedIdeal A)
     [IsClosed (I : Set A)] : I.multiplierHom 1 = 1 :=

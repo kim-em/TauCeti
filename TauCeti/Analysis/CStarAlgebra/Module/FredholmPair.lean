@@ -7,40 +7,54 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Module.CountablyGenerated
 public import TauCeti.Analysis.CStarAlgebra.Module.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Fredholm pairs over a C⋆-algebra
 
-Let `A` be a C⋆-algebra with a `ℤ/2`-grading `γ`. A *graded Fredholm pair* over `(A, γ)` is a
-countably generated Hilbert C⋆-module `E` over `A`, graded by `S`, together with an odd
-adjointable operator `F` on `E` such that `F - F*` and `F² - 1` are module-compact. It is
-*degenerate* when `F = F*` and `F² = 1`. Graded Fredholm pairs over `A` (with the trivial grading
-of `A`) are the cycles whose homotopy classes give `K₀(A)`, and they are the Kasparov cycles for
-`KK(ℂ, A)`. Following `TauCeti.Analysis.CStarAlgebra.Module.Adjointable`, the coefficient action is
-written on the left; for right Hilbert `B`-modules take `A = Bᵐᵒᵖ`.
+Let $`A` be a C⋆-algebra with a $`\mathbb{Z}/2`-grading $`\gamma`. A _graded Fredholm pair_ over
+$`(A, \gamma)` is a countably generated Hilbert C⋆-module $`E` over $`A`, graded by $`S`, together
+with an odd adjointable operator $`F` on $`E` such that $`F - F^*` and $`F^2 - 1` are
+module-compact. It is _degenerate_ when $`F = F^*` and $`F^2 = 1`. Graded Fredholm pairs over $`A`
+(with the trivial grading of $`A`) are the cycles whose homotopy classes give $`K_0(A)`, and they
+are the Kasparov cycles for $`KK(\mathbb{C}, A)`. Following
+{module}`TauCeti.Analysis.CStarAlgebra.Module.Adjointable`, the coefficient action is written on the
+left; for right Hilbert $`B`-modules take $`A = B^{mop}`.
 
-This file develops the pairs on a fixed module and their transport along module unitaries, using
-the transport of gradings (`TauCeti.CStarModuleGrading.map`), of countable generation
-(`CStarModule.IsCountablyGenerated.of_unitary`) and of module-compactness
-(`TauCeti.CStarModuleUnitary.conjStarAlgEquiv_mem_compactOperator_iff`) along a module unitary.
+This file develops the pairs on a fixed module and their transport along module unitaries, using the
+transport of gradings ({name}`TauCeti.CStarModuleGrading.map`), of countable generation
+({name}`CStarModule.IsCountablyGenerated.of_unitary`) and of module-compactness
+({name}`TauCeti.CStarModuleUnitary.conjStarAlgEquiv_mem_compactOperator_iff`) along a module
+unitary.
 
 ## Main declarations
 
-* `TauCeti.GradedFredholmPair γ E`: graded Fredholm pairs on `E` over `(A, γ)`.
-* `TauCeti.GradedFredholmPair.IsDegenerate`: degenerate pairs; `GradedFredholmPair.ofDegenerate`
+* {forward}`TauCeti.GradedFredholmPair`: graded Fredholm pairs on $`E` over $`(A, \gamma)`.
+* {forward}`TauCeti.GradedFredholmPair.IsDegenerate`: degenerate pairs;
+  {forward (full := TauCeti.GradedFredholmPair.ofDegenerate)}`GradedFredholmPair.ofDegenerate`
   builds the pair of an odd self-adjoint unitary.
-* `TauCeti.GradedFredholmPair.opposite`: the pair `(-S, -F)` with the opposite grading.
-* `TauCeti.GradedFredholmPair.perturb`: perturbation of the operator by an odd module-compact
-  operator.
-* `TauCeti.GradedFredholmPair.map`: transport along a module unitary, with `map_refl`,
-  `map_map`, `map_opposite` and `map_perturb`, and unitary equivalence `IsUnitarilyEquivalent` of
-  pairs on possibly different modules, with `isUnitarilyEquivalent_iff`,
-  `isUnitarilyEquivalent_map`, `refl`, `symm`, `trans` and `isUnitarilyEquivalent_equivalence`.
+* {forward}`TauCeti.GradedFredholmPair.opposite`: the pair $`(-S, -F)` with the opposite grading.
+* {forward}`TauCeti.GradedFredholmPair.perturb`: perturbation of the operator by an odd
+  module-compact operator.
+* {forward}`TauCeti.GradedFredholmPair.map`: transport along a module unitary, with
+  {forward (full := TauCeti.GradedFredholmPair.map_refl)}`map_refl`,
+  {forward (full := TauCeti.GradedFredholmPair.map_map)}`map_map`,
+  {forward (full := TauCeti.GradedFredholmPair.map_opposite)}`map_opposite` and
+  {forward (full := TauCeti.GradedFredholmPair.map_perturb)}`map_perturb`, and unitary equivalence
+  {forward (full := TauCeti.GradedFredholmPair.IsUnitarilyEquivalent)}`IsUnitarilyEquivalent` of
+  pairs on possibly different modules, with
+  {forward (full := TauCeti.GradedFredholmPair.isUnitarilyEquivalent_iff)}`isUnitarilyEquivalent_iff`,
+  {forward (full := TauCeti.GradedFredholmPair.isUnitarilyEquivalent_map)}`isUnitarilyEquivalent_map`,
+  {name}`refl`, {name}`symm`,
+  {forward (full := TauCeti.GradedFredholmPair.IsUnitarilyEquivalent.trans)}`trans` and
+  {forward (full := TauCeti.GradedFredholmPair.isUnitarilyEquivalent_equivalence)}`isUnitarilyEquivalent_equivalence`.
 
 ## References
 
-* Bruce Blackadar, *K-Theory for Operator Algebras*, second edition, Definition 17.1.1.
-* John Roe, *Lectures on K-Theory and Operator Algebras*, Lemmas 12.6–12.8 and Theorem 12.16.
+* Bruce Blackadar, _K-Theory for Operator Algebras_, second edition, Definition 17.1.1.
+* John Roe, _Lectures on K-Theory and Operator Algebras_, Lemmas 12.6–12.8 and Theorem 12.16.
 -/
 
 public section
@@ -58,9 +72,9 @@ variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing
 /-! ### Graded Fredholm pairs -/
 
 variable (γ E) in
-/-- A graded Fredholm pair over `(A, γ)` on the Hilbert C⋆-module `E`: `E` is countably generated,
-`S` is a grading of `E`, and `F` is an odd adjointable operator on `E` with `F - F*` and `F² - 1`
-module-compact. -/
+/-- A graded Fredholm pair over $`(A, \gamma)` on the Hilbert C⋆-module {lean}`E`: {lean}`E` is
+countably generated, $`S` is a grading of {lean}`E`, and $`F` is an odd adjointable operator on
+{lean}`E` with $`F - F^*` and $`F^2 - 1` module-compact. -/
 @[ext]
 structure GradedFredholmPair where
   /-- The grading of the module. -/
@@ -73,7 +87,7 @@ structure GradedFredholmPair where
   op_mem_odd : op ∈ grading.operatorGrading.odd
   /-- The operator is self-adjoint modulo module-compact operators. -/
   op_sub_star_mem : op - star op ∈ AdjointableMap.compactOperator A E E
-  /-- The square of the operator is `1` modulo module-compact operators. -/
+  /-- The square of the operator is $`1` modulo module-compact operators. -/
   op_mul_self_sub_one_mem : op * op - 1 ∈ AdjointableMap.compactOperator A E E
 
 namespace GradedFredholmPair
@@ -81,18 +95,18 @@ namespace GradedFredholmPair
 variable (P : GradedFredholmPair γ E)
 
 /-- A graded Fredholm pair is degenerate when its operator is a self-adjoint unitary:
-`F = F*` and `F² = 1`. -/
+$`F = F^*` and $`F^2 = 1`. -/
 @[mk_iff]
 structure IsDegenerate : Prop where
   /-- The operator of a degenerate pair is self-adjoint. -/
   isSelfAdjoint : IsSelfAdjoint P.op
-  /-- The operator of a degenerate pair squares to `1`. -/
+  /-- The operator of a degenerate pair squares to $`1`. -/
   op_mul_self : P.op * P.op = 1
 
 variable (S : CStarModuleGrading γ E) (T : AdjointableMap A E E)
 
-/-- The degenerate graded Fredholm pair of an odd self-adjoint unitary `T` on a countably generated
-graded module. -/
+/-- The degenerate graded Fredholm pair of an odd self-adjoint unitary {lean}`T` on a countably
+generated graded module. -/
 def ofDegenerate (hE : IsCountablyGenerated A E) (hT : T ∈ S.operatorGrading.odd)
     (hsa : IsSelfAdjoint T) (hsq : T * T = 1) : GradedFredholmPair γ E where
   grading := S
@@ -119,7 +133,7 @@ theorem isDegenerate_ofDegenerate (hE : IsCountablyGenerated A E)
     (ofDegenerate S T hE hT hsa hsq).IsDegenerate :=
   ⟨hsa, hsq⟩
 
-/-- A degenerate pair is the pair `ofDegenerate` of its grading and operator. -/
+/-- A degenerate pair is the pair {name}`ofDegenerate` of its grading and operator. -/
 theorem IsDegenerate.eq_ofDegenerate {P : GradedFredholmPair γ E} (hP : P.IsDegenerate) :
     P = ofDegenerate P.grading P.op P.isCountablyGenerated P.op_mem_odd hP.isSelfAdjoint
       hP.op_mul_self :=
@@ -127,7 +141,7 @@ theorem IsDegenerate.eq_ofDegenerate {P : GradedFredholmPair γ E} (hP : P.IsDeg
 
 /-! #### The opposite pair -/
 
-/-- The opposite graded Fredholm pair `(-S, -F)`: the grading of the module is reversed and the
+/-- The opposite graded Fredholm pair $`(-S, -F)`: the grading of the module is reversed and the
 operator is negated. -/
 def opposite : GradedFredholmPair γ E where
   grading := -P.grading
@@ -195,8 +209,8 @@ theorem op_perturb (K : AdjointableMap A E E) (hK : K ∈ AdjointableMap.compact
 
 /-! #### Unitary equivalence -/
 
-/-- Transport a graded Fredholm pair along a module unitary `U : E → F`: the grading becomes
-`U S U⁻¹` and the operator `U F U⁻¹`. -/
+/-- Transport a graded Fredholm pair along a module unitary $`U : E \to F`: the grading becomes
+$`U S U^{-1}` and the operator $`U F U^{-1}`. -/
 noncomputable def map (U : CStarModuleUnitary A E F) : GradedFredholmPair γ F where
   grading := P.grading.map U
   op := U.conjStarAlgEquiv P.op
@@ -252,8 +266,8 @@ theorem map_perturb (U : CStarModuleUnitary A E F) (K : AdjointableMap A E E)
           CStarModuleGrading.conjStarAlgEquiv_mem_odd_operatorGrading_map_iff] using hKodd) :=
   GradedFredholmPair.ext rfl (map_add _ _ _)
 
-/-- A graded Fredholm pair on `E` and one on `F` are unitarily equivalent when a module unitary
-`E → F` carries the grading and the operator of the first to those of the second. -/
+/-- A graded Fredholm pair on {lean}`E` and one on {lean}`F` are unitarily equivalent when a module
+unitary $`E \to F` carries the grading and the operator of the first to those of the second. -/
 def IsUnitarilyEquivalent (P : GradedFredholmPair γ E) (Q : GradedFredholmPair γ F) : Prop :=
   ∃ U : CStarModuleUnitary A E F, P.map U = Q
 

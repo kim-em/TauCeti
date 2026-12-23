@@ -8,41 +8,56 @@ module
 public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.Data.Finset.Pi
 public import TauCeti.LinearAlgebra.Matrix.Trace.Partial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local algebras of a quantum spin system
 
-A quantum spin system has a set `L` of sites, each carrying a copy of the matrix algebra
-`M_d`. We label the basis states of a single site by a finite type `S` (for instance `Fin d`), so
-a *configuration* of a finite region `Λ ⊆ L` is a function `Λ → S`. The *local algebra* of `Λ` is
-`A_Λ = ⊗_{x ∈ Λ} M_d`; in the basis of configurations it is the matrix algebra
-`Matrix (Λ → S) (Λ → S) R`. The inclusions need coefficients `R` forming a commutative semiring
-with a star operation, while the partial trace needs only addition; the physical case is `R = ℂ`.
+A quantum spin system has a set $`L` of sites, each carrying a copy of the matrix algebra $`M_d`. We
+label the basis states of a single site by a finite type $`S` (for instance {forward_lean}`Fin d`),
+so a _configuration_ of a finite region $`\Lambda \subseteq L` is a function $`\Lambda \to S`. The
+_local algebra_ of $`\Lambda` is $`A_{\Lambda} = \bigotimes_{x \in \Lambda} M_d`; in the basis of
+configurations it is the matrix algebra $`\operatorname{Matrix}(\Lambda \to S, \Lambda \to S, R)`.
+The inclusions need coefficients $`R` forming a commutative semiring with a star operation, while
+the partial trace needs only addition; the physical case is $`R = \mathbb{C}`.
 
-For `Λ ⊆ Λ'` a configuration of `Λ'` splits into its restriction to `Λ` and its values on the
-sites of `Λ'` outside `Λ`, `QuantumSpin.configurationEquiv`. Under this splitting
-`A_Λ' ≅ A_Λ ⊗ A_{Λ' \ Λ}`, and the *inclusion* `QuantumSpin.inclusion : A_Λ →⋆ₐ A_Λ'` is
-`x ↦ x ⊗ 1`. Its matrix entries are `x (σ|_Λ) (τ|_Λ)` when `σ` and `τ` agree off `Λ`, and `0`
-otherwise, `QuantumSpin.inclusion_apply`. The inclusions are unital ⋆-algebra homomorphisms,
-injective when there is at least one basis state, and compatible:
-`ι_{Λ' Λ''} ∘ ι_{Λ Λ'} = ι_{Λ Λ''}`. Observables localized in disjoint regions commute,
-`QuantumSpin.commute_inclusion_inclusion`.
+For $`\Lambda \subseteq \Lambda'` a configuration of $`\Lambda'` splits into its restriction to
+$`\Lambda` and its values on the sites of $`\Lambda'` outside $`\Lambda`,
+{forward (full := TauCeti.QuantumSpin.configurationEquiv)}`QuantumSpin.configurationEquiv`. Under
+this splitting $`A_{\Lambda'} \cong A_{\Lambda} \otimes A_{\Lambda' \setminus \Lambda}`, and the
+_inclusion_ {forward (full := TauCeti.QuantumSpin.inclusion)}`QuantumSpin.inclusion`, a ⋆-algebra
+homomorphism $`A_{\Lambda} \to_{\star a} A_{\Lambda'}`, is $`x \mapsto x \otimes 1`. Its matrix
+entries are $`x (\sigma|_{\Lambda}) (\tau|_{\Lambda})` when $`\sigma` and $`\tau` agree off
+$`\Lambda`, and $`0` otherwise,
+{forward (full := TauCeti.QuantumSpin.inclusion_apply)}`QuantumSpin.inclusion_apply`. The inclusions
+are unital ⋆-algebra homomorphisms, injective when there is at least one basis state, and
+compatible:
+$`\iota_{\Lambda' \Lambda''} \circ \iota_{\Lambda \Lambda'} = \iota_{\Lambda \Lambda''}`.
+Observables localized in disjoint regions commute,
+{forward (full := TauCeti.QuantumSpin.commute_inclusion_inclusion)}`QuantumSpin.commute_inclusion_inclusion`.
 
-The *partial trace* `QuantumSpin.partialTrace : A_Λ' → A_Λ` traces out the sites of `Λ' \ Λ`.
-It preserves the trace, commutes with adjoints and preserves positive semidefiniteness, sends
-`ι x` to a multiple of `x`, and is a bimodule map over `A_Λ`. Partial traces compose: tracing out
-`Λ'' \ Λ'` and then `Λ' \ Λ` traces out `Λ'' \ Λ`. Over a semifield, the normalized
-partial trace `QuantumSpin.expectation` divides by the number of configurations of `Λ' \ Λ`. It
-composes in the same way, commutes with adjoints, preserves positive semidefiniteness, and is a
-bimodule map, `E (ι a * X * ι b) = a * E X * b`. It rescales the trace so as to preserve the
-normalized traces, and in characteristic zero it is unital and a left inverse of the inclusion,
-`E 1 = 1` and `E (ι x) = x`. Composition with `E` is the operation that extends a state of `A_Λ`
-to `A_Λ'` by the normalized trace on the sites of `Λ' \ Λ`, as needed for finite-volume states of
-spin systems.
+The _partial trace_
+{forward (full := TauCeti.QuantumSpin.partialTrace)}`QuantumSpin.partialTrace`,
+$`A_{\Lambda'} \to A_{\Lambda}`, traces out the sites of
+$`\Lambda' \setminus \Lambda`. It preserves the trace, commutes with adjoints and preserves positive
+semidefiniteness, sends $`\iota x` to a multiple of $`x`, and is a bimodule map over $`A_{\Lambda}`.
+Partial traces compose: tracing out $`\Lambda'' \setminus \Lambda'` and then
+$`\Lambda' \setminus \Lambda` traces out $`\Lambda'' \setminus \Lambda`. Over a semifield, the
+normalized partial trace
+{forward (full := TauCeti.QuantumSpin.expectation)}`QuantumSpin.expectation` divides by the number
+of configurations of $`\Lambda' \setminus \Lambda`. It composes in the same way, commutes with
+adjoints, preserves positive semidefiniteness, and is a bimodule map,
+$`E(\iota(a) \cdot X \cdot \iota(b)) = a \cdot E(X) \cdot b`. It rescales the trace so as to
+preserve the normalized traces, and in characteristic zero it is unital and a left inverse of the
+inclusion, $`E(1) = 1` and $`E(\iota(x)) = x`. Composition with $`E` is the operation that extends a
+state of $`A_{\Lambda}` to $`A_{\Lambda}'` by the normalized trace on the sites of
+$`\Lambda' \setminus \Lambda`, as needed for finite-volume states of spin systems.
 
 ## References
 
-Bratteli–Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+Bratteli–Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
 Section 6.2.1, for the local algebras of quantum spin systems and their inclusions.
 -/
 
@@ -57,8 +72,9 @@ variable {L S R : Type*} [DecidableEq L] {Λ Λ' Λ'' : Finset L}
 
 section Configuration
 
-/-- For regions `Λ ⊆ Λ'`, a configuration of `Λ'` is equivalently a configuration of `Λ` together
-with a configuration of the sites of `Λ'` outside `Λ`. -/
+/-- For regions $`\Lambda \subseteq \Lambda'`, a configuration of {lean}`Λ'` is equivalently a
+configuration of {lean}`Λ` together with a configuration of the sites of {lean}`Λ'` outside
+{lean}`Λ`. -/
 def configurationEquiv (h : Λ ⊆ Λ') :
     (Λ' → S) ≃ (Λ → S) × ({i : Λ' // (i : L) ∉ Λ} → S) :=
   (Equiv.piEquivPiSubtypeProd (fun i : Λ' => (i : L) ∈ Λ) fun _ => S).trans <|
@@ -85,12 +101,12 @@ theorem configurationEquiv_symm_apply_of_notMem (h : Λ ⊆ Λ') (p : (Λ → S)
     (hi : (i : L) ∉ Λ) : (configurationEquiv h).symm p i = p.2 ⟨i, hi⟩ := by
   simp [configurationEquiv, hi]
 
-/-- No site of `Λ` lies outside `Λ`. -/
+/-- No site of {lean}`Λ` lies outside {lean}`Λ`. -/
 private instance : IsEmpty {i : Λ // (i : L) ∉ Λ} := ⟨fun i => i.property i.val.property⟩
 
-/-- For regions `Λ ⊆ Λ' ⊆ Λ''`, a configuration of the sites of `Λ''` outside `Λ` is a
-configuration of the sites of `Λ'` outside `Λ` together with one of the sites of `Λ''` outside
-`Λ'`. -/
+/-- For regions $`\Lambda \subseteq \Lambda' \subseteq \Lambda''`, a configuration of the sites of
+{lean}`Λ''` outside {lean}`Λ` is a configuration of the sites of {lean}`Λ'` outside {lean}`Λ`
+together with one of the sites of {lean}`Λ''` outside {lean}`Λ'`. -/
 private def complementEquiv (h₁ : Λ ⊆ Λ') (h₂ : Λ' ⊆ Λ'') :
     ({i : Λ' // (i : L) ∉ Λ} → S) × ({i : Λ'' // (i : L) ∉ Λ'} → S) ≃
       ({i : Λ'' // (i : L) ∉ Λ} → S) where
@@ -125,9 +141,10 @@ section Inclusion
 
 variable [DecidableEq S] [CommSemiring R] [StarRing R]
 
-/-- The **inclusion of local algebras** `A_Λ → A_Λ'` for regions `Λ ⊆ Λ'`: under the splitting
-`configurationEquiv` of configurations of `Λ'`, it is `x ↦ x ⊗ 1`, acting as `x` on the sites of
-`Λ` and as the identity on the sites of `Λ'` outside `Λ`. -/
+/-- The *inclusion of local algebras* $`A_{\Lambda} \to A_{\Lambda}'` for regions
+$`\Lambda \subseteq \Lambda'`: under the splitting {name}`configurationEquiv` of configurations of
+{lean}`Λ'`, it is $`x \mapsto x \otimes 1`, acting as $`x` on the sites of {lean}`Λ` and as the
+identity on the sites of {lean}`Λ'` outside {lean}`Λ`. -/
 def inclusion (h : Λ ⊆ Λ') : Matrix (Λ → S) (Λ → S) R →⋆ₐ[R] Matrix (Λ' → S) (Λ' → S) R where
   toFun x := (x ⊗ₖ (1 : Matrix ({i : Λ' // (i : L) ∉ Λ} → S) _ R)).submatrix
     (configurationEquiv h) (configurationEquiv h)
@@ -142,15 +159,16 @@ def inclusion (h : Λ ⊆ Λ') : Matrix (Λ → S) (Λ → S) R →⋆ₐ[R] Mat
       Pi.smul_apply, submatrix_one_equiv]
   map_star' x := by simp [star_eq_conjTranspose, conjTranspose_kronecker]
 
-/-- The inclusion is `x ↦ x ⊗ 1` in the splitting of configurations of `Λ'`. -/
+/-- The inclusion is $`x \mapsto x \otimes 1` in the splitting of configurations of {lean}`Λ'`. -/
 theorem submatrix_inclusion (h : Λ ⊆ Λ') (x : Matrix (Λ → S) (Λ → S) R) :
     (inclusion h x).submatrix (configurationEquiv h).symm (configurationEquiv h).symm =
       x ⊗ₖ (1 : Matrix ({i : Λ' // (i : L) ∉ Λ} → S) _ R) := by
   ext
   simp [inclusion]
 
-/-- The matrix entries of the inclusion: `ι x σ τ` is `x (σ|_Λ) (τ|_Λ)` when the configurations
-`σ` and `τ` of `Λ'` agree off `Λ`, and `0` otherwise. -/
+/-- The matrix entries of the inclusion: $`\iota x \sigma \tau` is
+$`x (\sigma|_{\Lambda}) (\tau|_{\Lambda})` when the configurations {lean}`σ` and {lean}`τ` of
+{lean}`Λ'` agree off {lean}`Λ`, and $`0` otherwise. -/
 theorem inclusion_apply (h : Λ ⊆ Λ') (x : Matrix (Λ → S) (Λ → S) R) (σ τ : Λ' → S) :
     inclusion h x σ τ =
       if ∀ i : Λ', (i : L) ∉ Λ → σ i = τ i then
@@ -197,8 +215,10 @@ theorem inclusion_injective [Nonempty S] (h : Λ ⊆ Λ') :
   let ζ : {i : Λ' // (i : L) ∉ Λ} → S := fun _ => Classical.arbitrary S
   simpa using congrFun (congrFun this (σ₀, ζ)) (τ₀, ζ)
 
-/-- The product of observables localized in disjoint regions `Λ₁, Λ₂ ⊆ Λ`: its `(σ, τ)` entry is
-`x (σ|_Λ₁) (τ|_Λ₁) * y (σ|_Λ₂) (τ|_Λ₂)` when `σ` and `τ` agree off `Λ₁ ∪ Λ₂`, and `0` otherwise. -/
+/-- The product of observables localized in disjoint regions
+$`\Lambda_1, \Lambda_2 \subseteq \Lambda`: its $`(\sigma, \tau)` entry is
+$`x(\sigma|_{\Lambda_1}, \tau|_{\Lambda_1}) \cdot y(\sigma|_{\Lambda_2}, \tau|_{\Lambda_2})` when
+{lean}`σ` and {lean}`τ` agree off $`\Lambda_1 \cup \Lambda_2`, and $`0` otherwise. -/
 private theorem inclusion_mul_inclusion_apply {Λ₁ Λ₂ : Finset L} (h₁ : Λ₁ ⊆ Λ) (h₂ : Λ₂ ⊆ Λ)
     (hd : Disjoint Λ₁ Λ₂) (x : Matrix (Λ₁ → S) (Λ₁ → S) R) (y : Matrix (Λ₂ → S) (Λ₂ → S) R)
     (σ τ : Λ → S) :
@@ -255,13 +275,14 @@ section PartialTrace
 
 variable [AddCommMonoid R]
 
-/-- The **partial trace** `A_Λ' → A_Λ` over the sites of `Λ'` outside `Λ`, for regions `Λ ⊆ Λ'`:
-`Matrix.partialTraceRight` in the splitting `configurationEquiv` of configurations of `Λ'`. -/
+/-- The *partial trace* $`A_{\Lambda}' \to A_{\Lambda}` over the sites of {lean}`Λ'` outside
+{lean}`Λ`, for regions $`\Lambda \subseteq \Lambda'`: {name}`Matrix.partialTraceRight` in the
+splitting {name}`configurationEquiv` of configurations of {lean}`Λ'`. -/
 def partialTrace (h : Λ ⊆ Λ') (X : Matrix (Λ' → S) (Λ' → S) R) : Matrix (Λ → S) (Λ → S) R :=
   partialTraceRight (X.submatrix (configurationEquiv h).symm (configurationEquiv h).symm)
 
-/-- The entries of the partial trace sum over the configurations of the sites of `Λ'` outside
-`Λ`. -/
+/-- The entries of the partial trace sum over the configurations of the sites of {lean}`Λ'` outside
+{lean}`Λ`. -/
 theorem partialTrace_apply (h : Λ ⊆ Λ') (X : Matrix (Λ' → S) (Λ' → S) R) (σ₀ τ₀ : Λ → S) :
     partialTrace h X σ₀ τ₀ =
       ∑ ζ, X ((configurationEquiv h).symm (σ₀, ζ)) ((configurationEquiv h).symm (τ₀, ζ)) := by
@@ -311,8 +332,8 @@ theorem partialTrace_self (X : Matrix (Λ → S) (Λ → S) R) : partialTrace (s
   ext σ τ
   simp [partialTrace_apply, hσ]
 
-/-- Partial traces compose: tracing out the sites of `Λ''` outside `Λ'` and then those of `Λ'`
-outside `Λ` traces out the sites of `Λ''` outside `Λ`. -/
+/-- Partial traces compose: tracing out the sites of {lean}`Λ''` outside {lean}`Λ'` and then those
+of {lean}`Λ'` outside {lean}`Λ` traces out the sites of {lean}`Λ''` outside {lean}`Λ`. -/
 @[simp]
 theorem partialTrace_partialTrace (h₁ : Λ ⊆ Λ') (h₂ : Λ' ⊆ Λ'') (X : Matrix (Λ'' → S) (Λ'' → S) R) :
     partialTrace h₁ (partialTrace h₂ X) = partialTrace (h₁.trans h₂) X := by
@@ -323,7 +344,7 @@ theorem partialTrace_partialTrace (h₁ : Λ ⊆ Λ') (h₂ : Λ' ⊆ Λ'') (X :
 
 end PartialTrace
 
-/-- Tracing out the sites of `Λ'` outside `Λ` from the identity gives the number of
+/-- Tracing out the sites of {lean}`Λ'` outside {lean}`Λ` from the identity gives the number of
 configurations of those sites. -/
 @[simp]
 theorem partialTrace_one [NonAssocSemiring R] [DecidableEq S] (h : Λ ⊆ Λ') :
@@ -335,16 +356,17 @@ section PartialTraceInclusion
 
 variable [CommSemiring R] [DecidableEq S] [StarRing R]
 
-/-- Tracing out the sites of `Λ'` outside `Λ` from `ι x = x ⊗ 1` multiplies `x` by the number of
-configurations of those sites. -/
+/-- Tracing out the sites of {lean}`Λ'` outside {lean}`Λ` from $`\iota x = x \otimes 1` multiplies
+{lean}`x` by the number of configurations of those sites. -/
 @[simp]
 theorem partialTrace_inclusion (h : Λ ⊆ Λ') (x : Matrix (Λ → S) (Λ → S) R) :
     partialTrace h (inclusion h x) =
       (Fintype.card ({i : Λ' // (i : L) ∉ Λ} → S) : R) • x := by
   simp [partialTrace, submatrix_inclusion]
 
-/-- Tracing out the sites of `Λ''` outside `Λ'` from an observable localized in a smaller region
-`Λ ⊆ Λ'` multiplies it by the number of configurations of those sites. -/
+/-- Tracing out the sites of {lean}`Λ''` outside {lean}`Λ'` from an observable localized in a
+smaller region $`\Lambda \subseteq \Lambda'` multiplies it by the number of configurations of those
+sites. -/
 @[simp]
 theorem partialTrace_inclusion_of_subset (h₁ : Λ ⊆ Λ') (h₂ : Λ' ⊆ Λ'') (h : Λ ⊆ Λ'')
     (x : Matrix (Λ → S) (Λ → S) R) :
@@ -353,7 +375,7 @@ theorem partialTrace_inclusion_of_subset (h₁ : Λ ⊆ Λ') (h₂ : Λ' ⊆ Λ'
   rw [← inclusion_inclusion h₁ h₂, partialTrace_inclusion]
 
 /-- The partial trace is left linear over the local algebra of the smaller region:
-`Tr (ι a * X) = a * Tr X`. -/
+$`\operatorname{Tr}(\iota(a) \cdot X) = a \cdot \operatorname{Tr} X`. -/
 theorem partialTrace_inclusion_mul (h : Λ ⊆ Λ') (a : Matrix (Λ → S) (Λ → S) R)
     (X : Matrix (Λ' → S) (Λ' → S) R) :
     partialTrace h (inclusion h a * X) = a * partialTrace h X := by
@@ -361,7 +383,7 @@ theorem partialTrace_inclusion_mul (h : Λ ⊆ Λ') (a : Matrix (Λ → S) (Λ �
     submatrix_inclusion, partialTraceRight_kronecker_one_mul]
 
 /-- The partial trace is right linear over the local algebra of the smaller region:
-`Tr (X * ι b) = Tr X * b`. -/
+$`\operatorname{Tr}(X \cdot \iota(b)) = \operatorname{Tr} X \cdot b`. -/
 theorem partialTrace_mul_inclusion (h : Λ ⊆ Λ') (b : Matrix (Λ → S) (Λ → S) R)
     (X : Matrix (Λ' → S) (Λ' → S) R) :
     partialTrace h (X * inclusion h b) = partialTrace h X * b := by
@@ -369,7 +391,7 @@ theorem partialTrace_mul_inclusion (h : Λ ⊆ Λ') (b : Matrix (Λ → S) (Λ �
     submatrix_inclusion, partialTraceRight_mul_kronecker_one]
 
 /-- The partial trace is a bimodule map over the local algebra of the smaller region:
-`Tr (ι a * X * ι b) = a * Tr X * b`. -/
+$`\operatorname{Tr}(\iota(a) \cdot X \cdot \iota(b)) = a \cdot \operatorname{Tr} X \cdot b`. -/
 theorem partialTrace_inclusion_mul_mul_inclusion (h : Λ ⊆ Λ') (a b : Matrix (Λ → S) (Λ → S) R)
     (X : Matrix (Λ' → S) (Λ' → S) R) :
     partialTrace h (inclusion h a * X * inclusion h b) = a * partialTrace h X * b := by
@@ -381,8 +403,9 @@ section Expectation
 
 variable [Semifield R]
 
-/-- The **normalized partial trace** `A_Λ' → A_Λ` for regions `Λ ⊆ Λ'`: the partial trace over the
-sites of `Λ'` outside `Λ`, divided by the number of configurations of those sites. -/
+/-- The *normalized partial trace* $`A_{\Lambda}' \to A_{\Lambda}` for regions
+$`\Lambda \subseteq \Lambda'`: the partial trace over the sites of {lean}`Λ'` outside {lean}`Λ`,
+divided by the number of configurations of those sites. -/
 def expectation (h : Λ ⊆ Λ') : Matrix (Λ' → S) (Λ' → S) R →ₗ[R] Matrix (Λ → S) (Λ → S) R where
   toFun X := (Fintype.card ({i : Λ' // (i : L) ∉ Λ} → S) : R)⁻¹ • partialTrace h X
   map_add' X Y := by simp
@@ -392,9 +415,10 @@ theorem expectation_apply (h : Λ ⊆ Λ') (X : Matrix (Λ' → S) (Λ' → S) R
     expectation h X = (Fintype.card ({i : Λ' // (i : L) ∉ Λ} → S) : R)⁻¹ • partialTrace h X :=
   (rfl)
 
-/-- The normalized partial trace rescales the trace by the number of configurations of the sites
-of `Λ'` outside `Λ`, so it preserves the normalized traces `Tr / card (Λ → S)` and
-`Tr / card (Λ' → S)`. -/
+/-- The normalized partial trace rescales the trace by the number of configurations of the sites of
+{lean}`Λ'` outside {lean}`Λ`, so it preserves the normalized traces
+$`\operatorname{Tr} / \operatorname{card} (\Lambda \to S)` and
+$`\operatorname{Tr} / \operatorname{card} (\Lambda' \to S)`. -/
 theorem trace_expectation (h : Λ ⊆ Λ') (X : Matrix (Λ' → S) (Λ' → S) R) :
     trace (expectation h X) = (Fintype.card ({i : Λ' // (i : L) ∉ Λ} → S) : R)⁻¹ * trace X := by
   rw [expectation_apply, trace_smul, trace_partialTrace, smul_eq_mul]
@@ -442,7 +466,7 @@ theorem _root_.Matrix.PosSemidef.quantumSpinExpectation {R : Type*} [Field R] [P
       exact hcc ▸ star_left_conjugate_nonneg (Nat.cast_nonneg _) _
   exact (hX.quantumSpinPartialTrace h).smul hc
 
-/-- The normalized partial trace is unital: `E 1 = 1`. -/
+/-- The normalized partial trace is unital: $`E(1) = 1`. -/
 @[simp]
 theorem expectation_one [CharZero R] [Nonempty S] [DecidableEq S] (h : Λ ⊆ Λ') :
     expectation h (1 : Matrix (Λ' → S) (Λ' → S) R) = 1 := by
@@ -451,7 +475,7 @@ theorem expectation_one [CharZero R] [Nonempty S] [DecidableEq S] (h : Λ ⊆ Λ
 
 variable [DecidableEq S] [StarRing R]
 
-/-- The normalized partial trace is a left inverse of the inclusion: `E (ι x) = x`. -/
+/-- The normalized partial trace is a left inverse of the inclusion: $`E(\iota(x)) = x`. -/
 @[simp]
 theorem expectation_inclusion [CharZero R] [Nonempty S] (h : Λ ⊆ Λ')
     (x : Matrix (Λ → S) (Λ → S) R) :
@@ -459,8 +483,9 @@ theorem expectation_inclusion [CharZero R] [Nonempty S] (h : Λ ⊆ Λ')
   rw [expectation_apply, partialTrace_inclusion, smul_smul,
     inv_mul_cancel₀ (Nat.cast_ne_zero.2 Fintype.card_ne_zero), one_smul]
 
-/-- The normalized partial trace onto an intermediate region `Λ ⊆ Λ' ⊆ Λ''` fixes observables
-localized in `Λ`: `E_{Λ''→Λ'} (ι_{Λ→Λ''} x) = ι_{Λ→Λ'} x`. -/
+/-- The normalized partial trace onto an intermediate region
+$`\Lambda \subseteq \Lambda' \subseteq \Lambda''` fixes observables localized in {lean}`Λ`:
+$`E_{\Lambda''\to\Lambda'} (\iota_{\Lambda\to\Lambda''} x) = \iota_{\Lambda\to\Lambda'} x`. -/
 @[simp]
 theorem expectation_inclusion_of_subset [CharZero R] [Nonempty S] (h₁ : Λ ⊆ Λ') (h₂ : Λ' ⊆ Λ'')
     (h : Λ ⊆ Λ'') (x : Matrix (Λ → S) (Λ → S) R) :
@@ -468,21 +493,21 @@ theorem expectation_inclusion_of_subset [CharZero R] [Nonempty S] (h₁ : Λ ⊆
   rw [← inclusion_inclusion h₁ h₂, expectation_inclusion]
 
 /-- The normalized partial trace is left linear over the local algebra of the smaller region:
-`E (ι a * X) = a * E X`. -/
+$`E(\iota(a) \cdot X) = a \cdot E(X)`. -/
 theorem expectation_inclusion_mul (h : Λ ⊆ Λ') (a : Matrix (Λ → S) (Λ → S) R)
     (X : Matrix (Λ' → S) (Λ' → S) R) :
     expectation h (inclusion h a * X) = a * expectation h X := by
   rw [expectation_apply, expectation_apply, partialTrace_inclusion_mul, mul_smul_comm]
 
 /-- The normalized partial trace is right linear over the local algebra of the smaller region:
-`E (X * ι b) = E X * b`. -/
+$`E(X \cdot \iota(b)) = E(X) \cdot b`. -/
 theorem expectation_mul_inclusion (h : Λ ⊆ Λ') (b : Matrix (Λ → S) (Λ → S) R)
     (X : Matrix (Λ' → S) (Λ' → S) R) :
     expectation h (X * inclusion h b) = expectation h X * b := by
   rw [expectation_apply, expectation_apply, partialTrace_mul_inclusion, smul_mul_assoc]
 
 /-- The normalized partial trace is a bimodule map over the local algebra of the smaller region:
-`E (ι a * X * ι b) = a * E X * b`. -/
+$`E(\iota(a) \cdot X \cdot \iota(b)) = a \cdot E(X) \cdot b`. -/
 theorem expectation_inclusion_mul_mul_inclusion (h : Λ ⊆ Λ') (a b : Matrix (Λ → S) (Λ → S) R)
     (X : Matrix (Λ' → S) (Λ' → S) R) :
     expectation h (inclusion h a * X * inclusion h b) = a * expectation h X * b := by

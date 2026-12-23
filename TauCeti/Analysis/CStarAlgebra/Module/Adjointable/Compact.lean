@@ -10,63 +10,86 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Action
 public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable
 public import TauCeti.Analysis.CStarAlgebra.Module.Unitary
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one and module-compact operators on Hilbert C⋆-modules
 
-For vectors `x : F` and `y : E` in Hilbert C⋆-modules over `A`, the rank-one operator
-`θ_{x,y} : E → F` is `z ↦ ⟪y, z⟫_A • x`. It is adjointable with adjoint `θ_{y,x}`, and these
-operators are closed under composition with arbitrary adjointable maps on either side. The
-module-compact operators `K_A(E, F)` are the norm closure of the linear span of the rank-one
-operators inside the adjointable operators `L_A(E, F)`. They are generally *not* the compact
-operators of Banach-space theory: for a unital C⋆-algebra `A`, the identity of the right
-self-module `A` is the rank-one operator `θ_{1,1}`.
+For vectors $`x : F` and $`y : E` in Hilbert C⋆-modules over $`A`, the rank-one operator
+$`\theta_{x,y} : E \to F` is $`z \mapsto \langle\!\langle y, z\rangle\!\rangle_A \cdot x`. It is
+adjointable with adjoint $`\theta_{y,x}`, and these operators are closed under composition with
+arbitrary adjointable maps on either side. The module-compact operators $`K_A(E, F)` are the norm
+closure of the linear span of the rank-one operators inside the adjointable operators $`L_A(E, F)`.
+They are generally _not_ the compact operators of Banach-space theory: for a unital C⋆-algebra $`A`,
+the identity of the right self-module $`A` is the rank-one operator $`\theta_{1,1}`.
 
-For right Hilbert `B`-modules (`A = Bᵐᵒᵖ`), `θ_{x,y}` is the usual `z ↦ x ⟨y, z⟩_B`, and the
-composition law `θ_{x,y} θ_{u,v} = θ_{⟪y, u⟫_A • x, v}` reads `θ_{x,y} θ_{u,v} = θ_{x ⟨y, u⟩_B, v}`.
+For right Hilbert $`B`-modules ($`A = B^{mop}`), $`\theta_{x,y}` is the usual
+$`z \mapsto x \langle y, z\rangle_B`, and the composition law
+$`\theta_{x,y} \theta_{u,v} = \theta_{\langle\!\langle y, u\rangle\!\rangle_A \cdot x, v}` reads
+$`\theta_{x,y} \theta_{u,v} = \theta_{x \langle y, u\rangle_B, v}`.
 
 The module-compact operators are the analytic input for the multiplier description
-`L_A(E) ≅ M(K_A(E))`, for frames and finitely generated projective modules, and for imprimitivity
-bimodules.
+$`L_A(E) \cong M(K_A(E))`, for frames and finitely generated projective modules, and for
+imprimitivity bimodules.
 
 ## Main declarations
 
-* `TauCeti.AdjointableMap.rankOne A x y`: the rank-one operator `θ_{x,y}`, with
-  `adjoint_rankOne`, `norm_rankOne_le`, `comp_rankOne`, `rankOne_comp`, `rankOne_comp_rankOne`
-  (and `star_rankOne`, `mul_rankOne`, `rankOne_mul`, `rankOne_mul_rankOne` in
-  `AdjointableMap A E E`), sesquilinearity, the coefficient laws `rankOne_smul_coeff_left` and
-  `rankOne_smul_coeff_right`, and positivity of `θ_{x,x}` (`rankOne_self_nonneg`).
-* `TauCeti.AdjointableMap.compactOperator A E F`: the closed subspace `K_A(E, F)` of
-  `AdjointableMap A E F`, characterized as the smallest closed subspace containing every rank-one
-  operator (`compactOperator_le_iff`) and by finite-sum approximation
-  (`mem_compactOperator_iff_forall_exists_sum`).
-* `TauCeti.AdjointableMap.map_mem_compactOperator`: a continuous (semi)linear map sending
-  rank-one operators into `K_A` preserves `K_A`.
-* `TauCeti.AdjointableMap.comp_mem_compactOperator_left`,
-  `TauCeti.AdjointableMap.comp_mem_compactOperator_right`, and
-  `TauCeti.AdjointableMap.adjoint_mem_compactOperator_iff`: `K_A` absorbs composition with
-  adjointable operators on both sides and is closed under adjoints; conjugation by a module
-  unitary preserves it (`TauCeti.CStarModuleUnitary.conjStarAlgEquiv_mem_compactOperator_iff`).
-* `TauCeti.AdjointableMap.compactOperatorIdeal A E`: `K_A(E)` as a closed two-sided ideal of
-  `AdjointableMap A E E`. For complete `E` it is therefore a nonunital C⋆-algebra, by
-  `TwoSidedIdeal.nonUnitalCStarAlgebra` in `TauCeti.Analysis.CStarAlgebra.Ideal`.
-* `TauCeti.AdjointableMap.rankOneIdeal A x y`: `θ_{x,y}` as an element of `K_A(E)`, with
-  `star_rankOneIdeal`, `rankOneIdeal_mul_rankOneIdeal`, the continuous linear map
-  `rankOneIdealLeft` (`x ↦ θ_{x,y}`), and `continuousLinearMap_ext_compactOperatorIdeal`:
-  continuous linear maps on `K_A(E)` agreeing on every `θ_{x,y}` are equal.
-* `TauCeti.AdjointableMap.eq_of_forall_compactOperator_apply_eq`,
-  `TauCeti.AdjointableMap.eq_of_forall_comp_compactOperator_eq`, and
-  `TauCeti.AdjointableMap.eq_of_forall_compactOperator_comp_eq`: module-compact operators separate
-  vectors and adjointable operators on both sides.
-* `TauCeti.AdjointableMap.tendsto_comp_compactOperator_of_eventually_norm_le` and
-  `TauCeti.AdjointableMap.tendsto_compactOperator_comp_of_eventually_norm_le`: bounded strongly
-  convergent (respectively adjoint-strongly convergent) nets converge in operator norm after
-  composing with a module-compact operator.
+* {forward}`TauCeti.AdjointableMap.rankOne` applied to $`A`, $`x` and $`y`: the rank-one operator
+  $`\theta_{x,y}`, with {forward (full := TauCeti.AdjointableMap.adjoint_rankOne)}`adjoint_rankOne`,
+  {forward (full := TauCeti.AdjointableMap.norm_rankOne_le)}`norm_rankOne_le`,
+  {forward (full := TauCeti.AdjointableMap.comp_rankOne)}`comp_rankOne`,
+  {forward (full := TauCeti.AdjointableMap.rankOne_comp)}`rankOne_comp`,
+  {forward (full := TauCeti.AdjointableMap.rankOne_comp_rankOne)}`rankOne_comp_rankOne` (and
+  {forward (full := TauCeti.AdjointableMap.star_rankOne)}`star_rankOne`,
+  {forward (full := TauCeti.AdjointableMap.mul_rankOne)}`mul_rankOne`,
+  {forward (full := TauCeti.AdjointableMap.rankOne_mul)}`rankOne_mul`,
+  {forward (full := TauCeti.AdjointableMap.rankOne_mul_rankOne)}`rankOne_mul_rankOne` in
+  {name}`TauCeti.AdjointableMap` with arguments $`A`, $`E`, $`E`), sesquilinearity, the coefficient
+  laws {forward (full := TauCeti.AdjointableMap.rankOne_smul_coeff_left)}`rankOne_smul_coeff_left`
+  and {forward (full := TauCeti.AdjointableMap.rankOne_smul_coeff_right)}`rankOne_smul_coeff_right`,
+  and positivity of $`\theta_{x,x}`
+  ({forward (full := TauCeti.AdjointableMap.rankOne_self_nonneg)}`rankOne_self_nonneg`).
+* {forward}`TauCeti.AdjointableMap.compactOperator` applied to $`A`, $`E` and $`F`: the closed
+  subspace $`K_A(E, F)` of {name}`TauCeti.AdjointableMap` with arguments $`A`, $`E`, $`F`,
+  characterized as the smallest closed subspace containing every rank-one operator
+  ({forward (full := TauCeti.AdjointableMap.compactOperator_le_iff)}`compactOperator_le_iff`) and by
+  finite-sum approximation
+  ({forward (full := TauCeti.AdjointableMap.mem_compactOperator_iff_forall_exists_sum)}`mem_compactOperator_iff_forall_exists_sum`).
+* {forward}`TauCeti.AdjointableMap.map_mem_compactOperator`: a continuous (semi)linear map sending
+  rank-one operators into $`K_A` preserves $`K_A`.
+* {forward}`TauCeti.AdjointableMap.comp_mem_compactOperator_left`,
+  {forward}`TauCeti.AdjointableMap.comp_mem_compactOperator_right`, and
+  {forward}`TauCeti.AdjointableMap.adjoint_mem_compactOperator_iff`: $`K_A` absorbs composition with
+  adjointable operators on both sides and is closed under adjoints; conjugation by a module unitary
+  preserves it ({forward}`TauCeti.CStarModuleUnitary.conjStarAlgEquiv_mem_compactOperator_iff`).
+* {forward}`TauCeti.AdjointableMap.compactOperatorIdeal` applied to $`A` and $`E`: $`K_A(E)` as a
+  closed two-sided ideal of {name}`TauCeti.AdjointableMap` with arguments $`A`, $`E`, $`E`. For
+  complete $`E` it is therefore a nonunital C⋆-algebra, by
+  {name}`TwoSidedIdeal.nonUnitalCStarAlgebra` in {module}`TauCeti.Analysis.CStarAlgebra.Ideal`.
+* {forward}`TauCeti.AdjointableMap.rankOneIdeal` applied to $`A`, $`x` and $`y`: $`\theta_{x,y}` as
+  an element of $`K_A(E)`, with
+  {forward (full := TauCeti.AdjointableMap.star_rankOneIdeal)}`star_rankOneIdeal`,
+  {forward (full := TauCeti.AdjointableMap.rankOneIdeal_mul_rankOneIdeal)}`rankOneIdeal_mul_rankOneIdeal`,
+  the continuous linear map
+  {forward (full := TauCeti.AdjointableMap.rankOneIdealLeft)}`rankOneIdealLeft`
+  ($`x \mapsto \theta_{x,y}`), and
+  {forward (full := TauCeti.AdjointableMap.continuousLinearMap_ext_compactOperatorIdeal)}`continuousLinearMap_ext_compactOperatorIdeal`:
+  continuous linear maps on $`K_A(E)` agreeing on every $`\theta_{x,y}` are equal.
+* {forward}`TauCeti.AdjointableMap.eq_of_forall_compactOperator_apply_eq`,
+  {forward}`TauCeti.AdjointableMap.eq_of_forall_comp_compactOperator_eq`, and
+  {forward}`TauCeti.AdjointableMap.eq_of_forall_compactOperator_comp_eq`: module-compact operators
+  separate vectors and adjointable operators on both sides.
+* {forward}`TauCeti.AdjointableMap.tendsto_comp_compactOperator_of_eventually_norm_le` and
+  {forward}`TauCeti.AdjointableMap.tendsto_compactOperator_comp_of_eventually_norm_le`: bounded
+  strongly convergent (respectively adjoint-strongly convergent) nets converge in operator norm
+  after composing with a module-compact operator.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Section 2.2.
 -/
 
@@ -88,7 +111,8 @@ variable {A E F G : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrder
 section RankOne
 
 variable (A) in
-/-- The bounded complex-linear map `z ↦ ⟪y, z⟫_A • x` underlying `rankOne A x y`. -/
+/-- The bounded complex-linear map $`z \mapsto \langle\!\langle y, z\rangle\!\rangle_A \cdot x`
+underlying {lean}`rankOne A x y`. -/
 private noncomputable def rankOneCLM (x : F) (y : E) : E →L[ℂ] F :=
   LinearMap.mkContinuous
     { toFun z := inner A y z • x
@@ -103,8 +127,10 @@ private theorem rankOneCLM_apply (x : F) (y z : E) :
   (rfl)
 
 variable (A) in
-/-- The rank-one operator `θ_{x,y} : E → F`, `z ↦ ⟪y, z⟫_A • x`, an adjointable operator with
-adjoint `θ_{y,x}`. For right Hilbert `B`-modules (`A = Bᵐᵒᵖ`) it is `z ↦ x ⟨y, z⟩_B`. -/
+/-- The rank-one operator $`\theta_{x,y} : E \to F`,
+$`z \mapsto \langle\!\langle y, z\rangle\!\rangle_A \cdot x`, an adjointable operator with adjoint
+$`\theta_{y,x}`. For right Hilbert $`B`-modules ($`A = B^{mop}`) it is
+$`z \mapsto x \langle y, z\rangle_B`. -/
 noncomputable def rankOne (x : F) (y : E) : AdjointableMap A E F where
   toContinuousLinearMap := rankOneCLM A x y
   adjoint' := rankOneCLM A y x
@@ -116,64 +142,72 @@ noncomputable def rankOne (x : F) (y : E) : AdjointableMap A E F where
 theorem rankOne_apply (x : F) (y z : E) : rankOne A x y z = inner A y z • x :=
   (rfl)
 
-/-- The adjoint of `θ_{x,y}` is `θ_{y,x}`. -/
+/-- The adjoint of $`\theta_{x,y}` is $`\theta_{y,x}`. -/
 @[simp]
 theorem adjoint_rankOne (x : F) (y : E) : (rankOne A x y).adjoint = rankOne A y x :=
   -- The adjoint field of `rankOne A x y` is by construction the map underlying `rankOne A y x`.
   ext fun z ↦ adjoint_mk_apply _ _ _ z
 
-/-- The norm bound `‖θ_{x,y}‖ ≤ ‖x‖ ‖y‖`. -/
+/-- The norm bound $`\|\theta_{x,y}\| \le \|x\| \|y\|`. -/
 theorem norm_rankOne_le (x : F) (y : E) : ‖rankOne A x y‖ ≤ ‖x‖ * ‖y‖ :=
   opNorm_le_bound _ (by positivity) (CStarModule.norm_inner_smul_le A x y)
 
-/-- Composing on the left with an adjointable operator: `T θ_{x,y} = θ_{T x, y}`. -/
+/-- Composing on the left with an adjointable operator: $`T \theta_{x,y} = \theta_{T x, y}`. -/
 @[simp]
 theorem comp_rankOne (T : AdjointableMap A F G) (x : F) (y : E) :
     T.comp (rankOne A x y) = rankOne A (T x) y :=
   ext fun z ↦ by simp
 
-/-- Composing on the right with an adjointable operator: `θ_{x,y} T = θ_{x, T* y}`. -/
+/-- Composing on the right with an adjointable operator: $`\theta_{x,y} T = \theta_{x, T^* y}`. -/
 theorem rankOne_comp (x : F) (y : E) (T : AdjointableMap A G E) :
     (rankOne A x y).comp T = rankOne A x (T.adjoint y) :=
   ext fun z ↦ by simp [adjoint_inner_left]
 
-/-- The composition law `θ_{x,y} θ_{u,v} = θ_{⟪y, u⟫_A • x, v}`; for right Hilbert `B`-modules
-this is `θ_{x,y} θ_{u,v} = θ_{x ⟨y, u⟩_B, v}`. -/
+/-- The composition law
+$`\theta_{x,y} \theta_{u,v} = \theta_{\langle\!\langle y, u\rangle\!\rangle_A \cdot x, v}`; for
+right Hilbert $`B`-modules this is
+$`\theta_{x,y} \theta_{u,v} = \theta_{x \langle y, u\rangle_B, v}`. -/
 theorem rankOne_comp_rankOne (x : G) (y u : F) (v : E) :
     (rankOne A x y).comp (rankOne A u v) = rankOne A (inner A y u • x) v := by
   rw [comp_rankOne, rankOne_apply]
 
-/-- The adjoint of `θ_{x,y}` in the C⋆-algebra `AdjointableMap A E E` is `θ_{y,x}`. -/
+/-- The adjoint of $`\theta_{x,y}` in the C⋆-algebra {lean}`AdjointableMap A E E` is
+$`\theta_{y,x}`. -/
 @[simp]
 theorem star_rankOne (x y : E) : star (rankOne A x y) = rankOne A y x :=
   adjoint_rankOne x y
 
-/-- Multiplying on the left in `AdjointableMap A E E`: `T θ_{x,y} = θ_{T x, y}`. -/
+/-- Multiplying on the left in {lean}`AdjointableMap A E E`: $`T \theta_{x,y} = \theta_{T x, y}`. -/
 @[simp]
 theorem mul_rankOne (T : AdjointableMap A E E) (x y : E) :
     T * rankOne A x y = rankOne A (T x) y :=
   comp_rankOne T x y
 
-/-- Multiplying on the right in `AdjointableMap A E E`: `θ_{x,y} T = θ_{x, T⋆ y}`. -/
+/-- Multiplying on the right in {lean}`AdjointableMap A E E`:
+$`\theta_{x,y} T = \theta_{x, T^\star y}`. -/
 theorem rankOne_mul (x y : E) (T : AdjointableMap A E E) :
     rankOne A x y * T = rankOne A x (star T y) :=
   rankOne_comp x y T
 
-/-- The product law `θ_{x,y} θ_{u,v} = θ_{⟪y, u⟫_A • x, v}` in `AdjointableMap A E E`. -/
+/-- The product law
+$`\theta_{x,y} \theta_{u,v} = \theta_{\langle\!\langle y, u\rangle\!\rangle_A \cdot x, v}` in
+{lean}`AdjointableMap A E E`. -/
 theorem rankOne_mul_rankOne (x y u v : E) :
     rankOne A x y * rankOne A u v = rankOne A (inner A y u • x) v :=
   rankOne_comp_rankOne x y u v
 
-/-- Moving a coefficient across a rank-one operator: `θ_{a • x, y} = θ_{x, a⋆ • y}`; for right
-Hilbert `B`-modules this is `θ_{x b, y} = θ_{x, y b⋆}`. -/
+/-- Moving a coefficient across a rank-one operator:
+$`\theta_{a \cdot x, y} = \theta_{x, a^\star \cdot y}`; for right Hilbert $`B`-modules this is
+$`\theta_{x b, y} = \theta_{x, y b^\star}`. -/
 theorem rankOne_smul_coeff_left (a : A) (x : F) (y : E) :
     rankOne A (a • x) y = rankOne A x (star a • y) :=
   ext fun z ↦ by
     rw [rankOne_apply, rankOne_apply, CStarModule.inner_smul_left, star_star,
       (semigroupAction A F).mul_smul]
 
-/-- Moving a coefficient across a rank-one operator: `θ_{x, a • y} = θ_{a⋆ • x, y}`; for right
-Hilbert `B`-modules this is `θ_{x, y b} = θ_{x b⋆, y}`. -/
+/-- Moving a coefficient across a rank-one operator:
+$`\theta_{x, a \cdot y} = \theta_{a^\star \cdot x, y}`; for right Hilbert $`B`-modules this is
+$`\theta_{x, y b} = \theta_{x b^\star, y}`. -/
 theorem rankOne_smul_coeff_right (a : A) (x : F) (y : E) :
     rankOne A x (a • y) = rankOne A (star a • x) y := by
   rw [rankOne_smul_coeff_left, star_star]
@@ -231,12 +265,14 @@ theorem rankOne_sub_right (x : F) (y₁ y₂ : E) :
     rankOne A x (y₁ - y₂) = rankOne A x y₁ - rankOne A x y₂ := by
   rw [sub_eq_add_neg, rankOne_add_right, rankOne_neg_right, ← sub_eq_add_neg]
 
-/-- The rank-one operator `θ_{x,x}` is self-adjoint. -/
+/-- The rank-one operator $`\theta_{x,x}` is self-adjoint. -/
 theorem isSelfAdjoint_rankOne_self (x : E) : IsSelfAdjoint (rankOne A x x) :=
   isSelfAdjoint_iff_adjoint_eq.mpr (adjoint_rankOne x x)
 
-/-- The rank-one operator `θ_{x,x}` is positive in the C⋆-algebra `AdjointableMap A E E`:
-`⟪z, θ_{x,x} z⟫_A = ⟪x, z⟫_A ⟪x, z⟫_A⋆`. -/
+/-- The rank-one operator $`\theta_{x,x}` is positive in the C⋆-algebra
+{lean}`AdjointableMap A E E`:
+$`\langle\!\langle z, \theta_{x,x} z\rangle\!\rangle_A = \langle\!\langle x, z\rangle\!\rangle_A \langle\!\langle x, z\rangle\!\rangle_A^\star`.
+-/
 theorem rankOne_self_nonneg [CompleteSpace E] (x : E) : 0 ≤ rankOne A x x :=
   nonneg_iff_forall_inner_nonneg.mpr fun z ↦ by
     rw [rankOne_apply, CStarModule.inner_smul_right, ← star_inner x z]
@@ -249,9 +285,9 @@ end RankOne
 section Compact
 
 variable (A E F) in
-/-- The module-compact operators `K_A(E, F)`: the norm closure of the linear span of the rank-one
-operators `θ_{x,y}` in `AdjointableMap A E F`. These need not be compact operators in the sense of
-Banach spaces. -/
+/-- The module-compact operators $`K_A(E, F)`: the norm closure of the linear span of the rank-one
+operators $`\theta_{x,y}` in {lean}`AdjointableMap A E F`. These need not be compact operators in
+the sense of Banach spaces. -/
 noncomputable def compactOperator : Submodule ℂ (AdjointableMap A E F) :=
   (Submodule.span ℂ {T | ∃ (x : F) (y : E), rankOne A x y = T}).topologicalClosure
 
@@ -264,7 +300,7 @@ theorem compactOperator_def :
 theorem rankOne_mem_compactOperator (x : F) (y : E) : rankOne A x y ∈ compactOperator A E F :=
   Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨x, y, rfl⟩)
 
-/-- The linear span of the rank-one operators lies in `K_A(E, F)`. -/
+/-- The linear span of the rank-one operators lies in $`K_A(E, F)`. -/
 theorem span_rankOne_le_compactOperator :
     Submodule.span ℂ {T | ∃ (x : F) (y : E), rankOne A x y = T} ≤ compactOperator A E F :=
   Submodule.le_topologicalClosure _
@@ -272,7 +308,7 @@ theorem span_rankOne_le_compactOperator :
 theorem isClosed_compactOperator : IsClosed (compactOperator A E F : Set (AdjointableMap A E F)) :=
   Submodule.isClosed_topologicalClosure _
 
-/-- `K_A(E, F)` is the smallest closed subspace of `AdjointableMap A E F` containing every
+/-- $`K_A(E, F)` is the smallest closed subspace of {lean}`AdjointableMap A E F` containing every
 rank-one operator. -/
 theorem compactOperator_le_iff {p : Submodule ℂ (AdjointableMap A E F)}
     (hp : IsClosed (p : Set (AdjointableMap A E F))) :
@@ -311,7 +347,7 @@ theorem mem_compactOperator_iff_forall_exists_sum {T : AdjointableMap A E F} :
     exact ⟨_, mem_span_rankOne_iff.mpr ⟨n, x, y, rfl⟩, by rwa [dist_eq_norm]⟩
 
 /-- A continuous (semi)linear map between spaces of adjointable operators that sends every
-rank-one operator into `K_A` sends all of `K_A` into `K_A`. -/
+rank-one operator into $`K_A` sends all of $`K_A` into $`K_A`. -/
 theorem map_mem_compactOperator {E' F' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']
     [SMul A E'] [CStarModule A E'] [NormedAddCommGroup F'] [NormedSpace ℂ F'] [SMul A F']
     [CStarModule A F'] {σ : ℂ →+* ℂ}
@@ -322,13 +358,13 @@ theorem map_mem_compactOperator {E' F' : Type*} [NormedAddCommGroup E'] [NormedS
   (compactOperator_le_iff (p := (compactOperator A E' F').comap L)
     (isClosed_compactOperator.preimage hL)).mpr h hT
 
-/-- `K_A` absorbs composition on the left: `S T ∈ K_A(E, G)` for `T ∈ K_A(E, F)`. -/
+/-- $`K_A` absorbs composition on the left: $`S T \in K_A(E, G)` for $`T \in K_A(E, F)`. -/
 theorem comp_mem_compactOperator_left (S : AdjointableMap A F G) {T : AdjointableMap A E F}
     (hT : T ∈ compactOperator A E F) : S.comp T ∈ compactOperator A E G := by
   simpa using map_mem_compactOperator (compL S).toLinearMap (compL S).continuous
     (fun x y ↦ by simp) hT
 
-/-- `K_A` absorbs composition on the right: `S T ∈ K_A(E, G)` for `S ∈ K_A(F, G)`. -/
+/-- $`K_A` absorbs composition on the right: $`S T \in K_A(E, G)` for $`S \in K_A(F, G)`. -/
 theorem comp_mem_compactOperator_right {S : AdjointableMap A F G}
     (hS : S ∈ compactOperator A F G) (T : AdjointableMap A E F) :
     S.comp T ∈ compactOperator A E G := by
@@ -346,7 +382,7 @@ theorem adjoint_mem_compactOperator_iff {T : AdjointableMap A E F} :
     T.adjoint ∈ compactOperator A F E ↔ T ∈ compactOperator A E F :=
   ⟨fun h ↦ adjoint_adjoint T ▸ adjoint_mem_compactOperator h, adjoint_mem_compactOperator⟩
 
-/-- If `θ_{x, x} x = 0`, then `x = 0`. -/
+/-- If $`\theta_{x, x} x = 0`, then $`x = 0`. -/
 theorem eq_zero_of_rankOne_self_apply_eq_zero {x : E} (h : rankOne A x x x = 0) : x = 0 := by
   refine (CStarModule.inner_self (A := A)).mp (mul_star_self_eq_zero.mp ?_)
   have hinner : inner A x (rankOne A x x x) = 0 := by rw [h, CStarModule.inner_zero_right]
@@ -365,7 +401,7 @@ theorem eq_of_forall_compactOperator_apply_eq {x y : E}
   sub_eq_zero.mp <| eq_zero_of_forall_compactOperator_apply_eq_zero fun k hk ↦ by
     rw [map_sub, h k hk, sub_self]
 
-/-- An adjointable operator `T : L_A(E, F)` whose composition with every module-compact
+/-- An adjointable operator $`T : L_A(E, F)` whose composition with every module-compact
 operator vanishes on the right is zero. -/
 theorem eq_zero_of_forall_comp_compactOperator_eq_zero {T : AdjointableMap A E F}
     (h : ∀ k ∈ compactOperator A E E, T.comp k = 0) : T = 0 := by
@@ -374,14 +410,14 @@ theorem eq_zero_of_forall_comp_compactOperator_eq_zero {T : AdjointableMap A E F
     rw [h _ (rankOne_mem_compactOperator _ _), zero_apply]
   simpa [comp_rankOne, rankOne_apply, T.adjoint_inner_left] using happ
 
-/-- Two adjointable operators `S, T : L_A(E, F)` satisfying `S ∘ k = T ∘ k` for all
-`k ∈ K_A(E)` are equal. -/
+/-- Two adjointable operators $`S, T : L_A(E, F)` satisfying $`S \circ k = T \circ k` for all
+$`k \in K_A(E)` are equal. -/
 theorem eq_of_forall_comp_compactOperator_eq {S T : AdjointableMap A E F}
     (h : ∀ k ∈ compactOperator A E E, S.comp k = T.comp k) : S = T :=
   sub_eq_zero.mp <| eq_zero_of_forall_comp_compactOperator_eq_zero fun k hk ↦ by
     rw [sub_comp, h k hk, sub_self]
 
-/-- An adjointable operator `T : L_A(E, F)` whose composition with every module-compact
+/-- An adjointable operator $`T : L_A(E, F)` whose composition with every module-compact
 operator vanishes on the left is zero. -/
 theorem eq_zero_of_forall_compactOperator_comp_eq_zero {T : AdjointableMap A E F}
     (h : ∀ k ∈ compactOperator A F F, k.comp T = 0) : T = 0 := by
@@ -390,16 +426,17 @@ theorem eq_zero_of_forall_compactOperator_comp_eq_zero {T : AdjointableMap A E F
   have hkT := congrArg adjoint (h k.adjoint (adjoint_mem_compactOperator hk))
   simpa [adjoint_comp] using hkT
 
-/-- Two adjointable operators `S, T : L_A(E, F)` satisfying `k ∘ S = k ∘ T` for all
-`k ∈ K_A(F)` are equal. -/
+/-- Two adjointable operators $`S, T : L_A(E, F)` satisfying $`k \circ S = k \circ T` for all
+$`k \in K_A(F)` are equal. -/
 theorem eq_of_forall_compactOperator_comp_eq {S T : AdjointableMap A E F}
     (h : ∀ k ∈ compactOperator A F F, k.comp S = k.comp T) : S = T :=
   sub_eq_zero.mp <| eq_zero_of_forall_compactOperator_comp_eq_zero fun k hk ↦ by
     rw [comp_sub, h k hk, sub_self]
 
 variable (A E) in
-/-- The module-compact operators `K_A(E)` as a two-sided ideal of `AdjointableMap A E E`. It is
-closed (`isClosed_compactOperatorIdeal`) and, for complete `E`, a nonunital C⋆-algebra. -/
+/-- The module-compact operators $`K_A(E)` as a two-sided ideal of {lean}`AdjointableMap A E E`. It
+is closed ({forward}`isClosed_compactOperatorIdeal`) and, for complete {lean}`E`, a nonunital
+C⋆-algebra. -/
 noncomputable def compactOperatorIdeal : TwoSidedIdeal (AdjointableMap A E E) :=
   .mk' (compactOperator A E E) (zero_mem _) add_mem neg_mem
     (fun {S _} hT ↦ comp_mem_compactOperator_left S hT)
@@ -423,12 +460,12 @@ instance isClosed_compactOperatorIdeal :
 
 end Compact
 
-/-! ### Rank-one operators as elements of `K_A(E)` -/
+/-! ### Rank-one operators as elements of $`K_A(E)` -/
 
 section RankOneIdeal
 
 variable (A) in
-/-- The rank-one operator `θ_{x,y}` as an element of the ideal `K_A(E)`. -/
+/-- The rank-one operator $`\theta_{x,y}` as an element of the ideal $`K_A(E)`. -/
 noncomputable def rankOneIdeal (x y : E) : compactOperatorIdeal A E :=
   ⟨rankOne A x y, mem_compactOperatorIdeal.mpr (rankOne_mem_compactOperator x y)⟩
 
@@ -437,7 +474,9 @@ theorem coe_rankOneIdeal (x y : E) :
     (rankOneIdeal A x y : AdjointableMap A E E) = rankOne A x y :=
   (rfl)
 
-/-- The product law `θ_{x,y} θ_{u,v} = θ_{⟪y, u⟫_A • x, v}` in `K_A(E)`. -/
+/-- The product law
+$`\theta_{x,y} \theta_{u,v} = \theta_{\langle\!\langle y, u\rangle\!\rangle_A \cdot x, v}` in
+$`K_A(E)`. -/
 theorem rankOneIdeal_mul_rankOneIdeal (x y u v : E) :
     rankOneIdeal A x y * rankOneIdeal A u v = rankOneIdeal A (inner A y u • x) v :=
   Subtype.ext (rankOne_mul_rankOne x y u v)
@@ -449,7 +488,7 @@ theorem star_rankOneIdeal (x y : E) : star (rankOneIdeal A x y) = rankOneIdeal A
   Subtype.ext <| (TwoSidedIdeal.coe_star _ _).trans (star_rankOne x y)
 
 variable (A) in
-/-- For fixed `y`, the continuous linear map `x ↦ θ_{x,y}` into `K_A(E)`. -/
+/-- For fixed {lean}`y`, the continuous linear map $`x \mapsto \theta_{x,y}` into $`K_A(E)`. -/
 noncomputable def rankOneIdealLeft (y : E) : E →L[ℂ] compactOperatorIdeal A E :=
   LinearMap.mkContinuous
     { toFun x := rankOneIdeal A x y
@@ -461,8 +500,8 @@ noncomputable def rankOneIdealLeft (y : E) : E →L[ℂ] compactOperatorIdeal A 
 theorem rankOneIdealLeft_apply (x y : E) : rankOneIdealLeft A y x = rankOneIdeal A x y :=
   (rfl)
 
-/-- Continuous linear maps on `K_A(E)` that agree on every rank-one operator `θ_{x,y}` are equal,
-since the rank-one operators span a dense subspace of `K_A(E)`. -/
+/-- Continuous linear maps on $`K_A(E)` that agree on every rank-one operator $`\theta_{x,y}` are
+equal, since the rank-one operators span a dense subspace of $`K_A(E)`. -/
 theorem continuousLinearMap_ext_compactOperatorIdeal {M : Type*} [AddCommGroup M] [Module ℂ M]
     [TopologicalSpace M] [T2Space M] {φ ψ : compactOperatorIdeal A E →L[ℂ] M}
     (h : ∀ x y : E, φ (rankOneIdeal A x y) = ψ (rankOneIdeal A x y)) : φ = ψ := by
@@ -500,8 +539,8 @@ end RankOneIdeal
 
 section StrongToNorm
 
-/-- Along any filter of adjointable operators converging strongly on `E`, composition on the right
-with a finite sum of rank-one operators converges in operator norm. -/
+/-- Along any filter of adjointable operators converging strongly on {lean}`E`, composition on the
+right with a finite sum of rank-one operators converges in operator norm. -/
 private theorem tendsto_comp_sum_rankOne_of_tendsto
     {ι : Type*} {l : Filter ι} {f : ι → AdjointableMap A E F} {T : AdjointableMap A E F}
     (hf : ∀ x : E, Tendsto (fun i ↦ f i x) l (𝓝 (T x)))
@@ -518,8 +557,8 @@ private theorem tendsto_comp_sum_rankOne_of_tendsto
   simp_rw [← compL_apply, map_sum, compL_apply]
   exact tendsto_finsetSum Finset.univ fun j _ ↦ hrank (x j) (y j)
 
-/-- Along any norm-bounded filter of adjointable operators converging strongly on `E`,
-composition on the right with any module-compact operator `k ∈ K_A(G, E)` converges in operator
+/-- Along any norm-bounded filter of adjointable operators converging strongly on {lean}`E`,
+composition on the right with any module-compact operator $`k \in K_A(G, E)` converges in operator
 norm. -/
 theorem tendsto_comp_compactOperator_of_eventually_norm_le
     {ι : Type*} {l : Filter ι} {f : ι → AdjointableMap A E F} {T : AdjointableMap A E F}
@@ -549,7 +588,7 @@ theorem tendsto_comp_compactOperator_of_eventually_norm_le
     ⟨k, hk⟩
 
 /-- Along any norm-bounded filter of adjointable operators whose adjoints converge strongly on
-`F`, composition on the left with any module-compact operator `k ∈ K_A(F, G)` converges in
+{lean}`F`, composition on the left with any module-compact operator $`k \in K_A(F, G)` converges in
 operator norm. -/
 theorem tendsto_compactOperator_comp_of_eventually_norm_le
     {ι : Type*} {l : Filter ι} {f : ι → AdjointableMap A E F} {T : AdjointableMap A E F}

@@ -9,26 +9,29 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable
 import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 import Mathlib.Topology.UnitInterval
 import TauCeti.Analysis.CStarAlgebra.Module.Self
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bounded module map that is not adjointable
 
-Unlike on Hilbert spaces, a bounded `A`-linear operator between complete Hilbert C⋆-modules over a
-C⋆-algebra `A` need not admit an adjoint. This file verifies the standard counterexample: in
-`A = C([0, 1], ℂ)` viewed as a right Hilbert `A`-module over itself, the inclusion of the closed
-maximal ideal `J = {f ∈ C([0, 1], ℂ) | f 0 = 0}` into `A` is bounded and `A`-linear, yet admits no
-adjoint.
+Unlike on Hilbert spaces, a bounded $`A`-linear operator between complete Hilbert C⋆-modules over a
+C⋆-algebra $`A` need not admit an adjoint. This file verifies the standard counterexample: in
+$`A = C([0, 1], \mathbb{C})` viewed as a right Hilbert $`A`-module over itself, the inclusion of the
+closed maximal ideal $`J = \{ f \in C([0, 1], \mathbb{C}) \mid f(0) = 0 \}` into $`A` is bounded and
+$`A`-linear, yet admits no adjoint.
 
 ## Main declarations
 
-* `TauCeti.AdjointableMap.exists_continuousLinearMap_smul_not_adjointable`: there exist complete
-  right Hilbert modules over a unital C⋆-algebra and a bounded module map between them with no
-  adjoint.
+* {forward}`TauCeti.AdjointableMap.exists_continuousLinearMap_smul_not_adjointable`: there exist
+  complete right Hilbert modules over a unital C⋆-algebra and a bounded module map between them with
+  no adjoint.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -41,8 +44,8 @@ namespace TauCeti
 
 namespace AdjointableMap
 
-/-- A bounded `A`-linear map between complete right Hilbert `A`-modules over a unital C⋆-algebra
-`A` need not be adjointable. -/
+/-- A bounded $`A`-linear map between complete right Hilbert $`A`-modules over a unital C⋆-algebra
+$`A` need not be adjointable. -/
 theorem exists_continuousLinearMap_smul_not_adjointable :
     ∃ (A E F : Type) (_ : CStarAlgebra A) (_ : PartialOrder A) (_ : StarOrderedRing A)
       (_ : NormedAddCommGroup E) (_ : NormedSpace ℂ E) (_ : CompleteSpace E)

@@ -9,43 +9,57 @@ public import Mathlib.Analysis.CStarAlgebra.Module.Defs
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 public import TauCeti.Analysis.CStarAlgebra.Ideal
 public import TauCeti.Analysis.CStarAlgebra.Module.Self
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules of Hilbert C⋆-modules and closed right ideals
 
-A Hilbert C⋆-submodule of a (pre-)Hilbert C⋆-module `E` over a possibly nonunital C⋆-algebra `A`
-is a complex linear subspace `F ⊆ E` that is stable under the coefficient action `a • x` of `A`.
-Because `A` need not have a unit, Mathlib's `Submodule A E` is not available in general;
-`TauCeti.CStarSubmodule A E` bundles a `Submodule ℂ E` together with stability under `SMul A E`.
-For a right Hilbert `B`-module (`CStarModule Bᵐᵒᵖ E`), take `A = Bᵐᵒᵖ`.
+A Hilbert C⋆-submodule of a (pre-)Hilbert C⋆-module $`E` over a possibly nonunital C⋆-algebra $`A`
+is a complex linear subspace $`F \subseteq E` that is stable under the coefficient action
+$`a \cdot x` of $`A`. Because $`A` need not have a unit, Mathlib's {name}`Submodule` over $`A` of
+$`E` is not available in general; {forward}`TauCeti.CStarSubmodule` over $`A` of $`E` bundles a
+{name}`Submodule` over $`\mathbb{C}` of $`E` together with stability under
+{forward_lean}`SMul A E`. For a right Hilbert $`B`-module
+($`\operatorname{CStarModule}(B^{mop}, E)`), take $`A = B^{mop}`.
 
-Every `F : CStarSubmodule A E` inherits `NormedAddCommGroup F`, `NormedSpace ℂ F`, `SMul A F`,
-and `CStarModule A F`, and is complete whenever `E` is complete and `F` is closed. The subtype
-inclusions `F.subtype`, `F.subtypeₗᵢ`, and `F.subtypeL` preserve both the `A`-valued inner product
-and the `A`-action.
+Every {forward (full := TauCeti.CStarSubmodule)}`CStarSubmodule` $`F` of $`E` over $`A` inherits
+{forward_lean}`NormedAddCommGroup F`, a {name}`NormedSpace` structure over $`\mathbb{C}` on $`F`,
+{forward_lean}`SMul A F`, and a {name}`CStarModule` structure over $`A` on $`F`, and is complete
+whenever $`E` is complete and $`F` is closed. The subtype inclusions
+{forward}`TauCeti.CStarSubmodule.subtype` of $`F`, {forward}`TauCeti.CStarSubmodule.subtypeₗᵢ` of
+$`F`, and {forward}`TauCeti.CStarSubmodule.subtypeL` of $`F` preserve both the $`A`-valued inner
+product and the $`A`-action.
 
-In the right self-module `CStarModule Aᵐᵒᵖ A`, `CStarSubmodule Aᵐᵒᵖ A` consists of complex-linear
-right ideals of `A`. Every closed right additive subgroup of a (possibly nonunital) C⋆-algebra `A`
-is automatically `ℂ`-linear via an approximate unit (`CStarSubmodule.ofClosedRightAddSubgroup`),
-yielding a closed right Hilbert `A`-submodule of `A`; closed two-sided ideals
-(`TwoSidedIdeal.toCStarSubmodule`), right ideals of unital algebras (`Ideal.toCStarSubmodule`),
-and submodules over unital coefficient algebras (`Submodule.toCStarSubmodule`) embed canonically
-as well.
+In the right self-module $`\operatorname{CStarModule}(A^{mop}, A)`,
+{forward (full := TauCeti.CStarSubmodule)}`CStarSubmodule` over $`A^{mop}` of $`A` consists of
+complex-linear right ideals of $`A`. Every closed right additive subgroup of a (possibly nonunital)
+C⋆-algebra $`A` is automatically $`\mathbb{C}`-linear via an approximate unit
+({forward (full := TauCeti.CStarSubmodule.ofClosedRightAddSubgroup)}`CStarSubmodule.ofClosedRightAddSubgroup`),
+yielding a closed right Hilbert $`A`-submodule of $`A`; closed two-sided ideals
+({forward}`TwoSidedIdeal.toCStarSubmodule`), right ideals of unital algebras
+({forward}`Ideal.toCStarSubmodule`), and submodules over unital coefficient algebras
+({forward}`Submodule.toCStarSubmodule`) embed canonically as well.
 
 ## Main declarations
 
-* `TauCeti.CStarSubmodule`: complex submodules stable under the coefficient action `SMul A E`,
-  with `CompleteLattice`, `SMul A F`, `CStarModule A F`, and `topologicalClosure`.
-* `TauCeti.CStarSubmodule.ofRightIdeal`, `TauCeti.CStarSubmodule.ofClosedRightAddSubgroup`,
-  `TauCeti.CStarSubmodule.rightFixedSubmodule`, `TwoSidedIdeal.toCStarSubmodule`,
-  `Ideal.toCStarSubmodule`, `Submodule.toCStarSubmodule`: right ideals of `A` as submodules
-  of the right self-module `CStarModule Aᵐᵒᵖ A`, and unital submodules as `CStarSubmodule`s.
+* {forward}`TauCeti.CStarSubmodule`: complex submodules stable under the coefficient action
+  {forward_lean}`SMul A E`, with {name}`CompleteLattice`, {forward_lean}`SMul A F`,
+  a {name}`CStarModule` structure over $`A` on $`F`, and
+  {forward (full := TauCeti.CStarSubmodule.topologicalClosure)}`topologicalClosure`.
+* {forward}`TauCeti.CStarSubmodule.ofRightIdeal`,
+  {forward}`TauCeti.CStarSubmodule.ofClosedRightAddSubgroup`,
+  {forward}`TauCeti.CStarSubmodule.rightFixedSubmodule`, {forward}`TwoSidedIdeal.toCStarSubmodule`,
+  {forward}`Ideal.toCStarSubmodule`, {forward}`Submodule.toCStarSubmodule`: right ideals of $`A` as
+  submodules of the right self-module $`\operatorname{CStarModule}(A^{mop}, A)`, and unital
+  submodules as {forward (full := TauCeti.CStarSubmodule)}`CStarSubmodule`s.
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
 -/
 
 public section
@@ -54,12 +68,12 @@ open MulOpposite Filter Topology
 
 namespace TauCeti
 
-/-- A C⋆-submodule of a module `E` over a possibly nonunital algebra `A`: a complex submodule
-of `E` closed under the coefficient action `SMul A E`. For right Hilbert `B`-modules, take
-`A = Bᵐᵒᵖ`. -/
+/-- A C⋆-submodule of a module {lean}`E` over a possibly nonunital algebra {lean}`A`: a complex
+submodule of {lean}`E` closed under the coefficient action {lean}`SMul A E`. For right Hilbert
+$`B`-modules, take $`A = B^{mop}`. -/
 structure CStarSubmodule (A E : Type*) [AddCommGroup E] [Module ℂ E] [SMul A E]
     extends Submodule ℂ E where
-  /-- Stability under the coefficient action `SMul A E`. -/
+  /-- Stability under the coefficient action {lean}`SMul A E`. -/
   smul_mem_coeff' : ∀ (a : A) {x : E}, x ∈ carrier → a • x ∈ carrier
 
 attribute [coe] CStarSubmodule.toSubmodule
@@ -137,18 +151,19 @@ theorem toSubmodule_mk (F : Submodule ℂ E) (hF : ∀ (a : A) {x : E}, x ∈ F 
     (⟨F, hF⟩ : CStarSubmodule A E).toSubmodule = F :=
   (rfl)
 
-/-- A C⋆-submodule is closed under the coefficient action `a • x`. -/
+/-- A C⋆-submodule is closed under the coefficient action $`a \cdot x`. -/
 theorem smul_mem_coeff (F : CStarSubmodule A E) (a : A) {x : E} (hx : x ∈ F) : a • x ∈ F :=
   F.smul_mem_coeff' a hx
 
-/-- In a right C⋆-submodule (`A = Bᵐᵒᵖ`), right multiplication by `b : B` preserves membership. -/
+/-- In a right C⋆-submodule ($`A = B^{mop}`), right multiplication by $`b : B` preserves membership.
+-/
 theorem op_smul_mem {B : Type*} [SMul Bᵐᵒᵖ E] (F : CStarSubmodule Bᵐᵒᵖ E) (b : B) {x : E}
     (hx : x ∈ F) : op b • x ∈ F :=
   F.smul_mem_coeff (op b) hx
 
-/-- A C⋆-submodule inherits the coefficient action `SMul A F`. Lower priority than `SetLike.smul`
-so that when `A = ℂ`, the standard complex scalar action is preferred (and both are definitionally
-equal). -/
+/-- A C⋆-submodule inherits the coefficient action {lean}`SMul A F`. Lower priority than
+{name}`SetLike.smul` so that when $`A = \mathbb{C}`, the standard complex scalar action is preferred
+(and both are definitionally equal). -/
 instance (priority := 40) instSMulCoeff (F : CStarSubmodule A E) : SMul A F where
   smul a x := ⟨a • x.val, F.smul_mem_coeff' a x.property⟩
 
@@ -162,7 +177,7 @@ theorem mk_eq_zero {F : CStarSubmodule A E} {x : E} (hx : x ∈ F) :
     (⟨x, hx⟩ : F) = 0 ↔ x = 0 :=
   Subtype.ext_iff
 
-/-- The subtype inclusion `F →ₗ[ℂ] E` of a C⋆-submodule. -/
+/-- The subtype inclusion {lean}`F →ₗ[ℂ] E` of a C⋆-submodule. -/
 def subtype (F : CStarSubmodule A E) : F →ₗ[ℂ] E :=
   F.toSubmodule.subtype
 
@@ -272,7 +287,8 @@ section LatticeBot
 
 variable {A E : Type*} [AddCommGroup E] [Module ℂ E] [SMulZeroClass A E]
 
-/-- When the coefficient action fixes `0`, `⊥` is the zero submodule `{0}`. -/
+/-- When the coefficient action fixes $`0`, {lean}`(⊥ : CStarSubmodule A E)` is the zero submodule
+{lean}`({0} : Set E)`. -/
 @[simp]
 theorem toSubmodule_bot :
     (⊥ : CStarSubmodule A E).toSubmodule = ⊥ := by
@@ -309,8 +325,8 @@ section LatticeSup
 
 variable {A E : Type*} [AddCommGroup E] [Module ℂ E] [DistribSMul A E]
 
-/-- When the coefficient action distributes over addition, the join `F ⊔ G` has underlying
-subspace `F.toSubmodule ⊔ G.toSubmodule` (the algebraic sum `F + G`). -/
+/-- When the coefficient action distributes over addition, the join $`F \sqcup G` has underlying
+subspace {lean}`F.toSubmodule ⊔ G.toSubmodule` (the algebraic sum $`F + G`). -/
 @[simp]
 theorem toSubmodule_sup (F G : CStarSubmodule A E) :
     (F ⊔ G).toSubmodule = F.toSubmodule ⊔ G.toSubmodule := by
@@ -331,7 +347,7 @@ theorem mem_sup {F G : CStarSubmodule A E} {z : E} :
   simp only [← mem_toSubmodule, toSubmodule_sup, Submodule.mem_sup]
 
 /-- When the coefficient action distributes over addition and commutes with complex scalar
-multiplication, `sSup S` has underlying subspace `sSup (toSubmodule '' S)`. -/
+multiplication, {lean}`sSup S` has underlying subspace {lean}`sSup (toSubmodule '' S)`. -/
 @[simp]
 theorem toSubmodule_sSup [SMulCommClass ℂ A E] (S : Set (CStarSubmodule A E)) :
     (sSup S).toSubmodule = sSup (toSubmodule '' S) := by
@@ -366,7 +382,7 @@ section Normed
 
 variable {A E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E]
 
-/-- The subtype inclusion `F →ₗᵢ[ℂ] E` as a complex-linear isometry. -/
+/-- The subtype inclusion {lean}`F →ₗᵢ[ℂ] E` as a complex-linear isometry. -/
 def subtypeₗᵢ (F : CStarSubmodule A E) : F →ₗᵢ[ℂ] E :=
   F.toSubmodule.subtypeₗᵢ
 
@@ -382,7 +398,7 @@ theorem subtypeₗᵢ_smul_coeff (F : CStarSubmodule A E) (a : A) (x : F) :
     F.subtypeₗᵢ (a • x) = a • F.subtypeₗᵢ x :=
   (rfl)
 
-/-- The subtype inclusion `F →L[ℂ] E` as a continuous complex-linear map. -/
+/-- The subtype inclusion {lean}`F →L[ℂ] E` as a continuous complex-linear map. -/
 def subtypeL (F : CStarSubmodule A E) : F →L[ℂ] E :=
   F.toSubmodule.subtypeL
 
@@ -454,7 +470,7 @@ section CStarModule
 variable {A E : Type*} [NonUnitalSemiring A] [StarRing A] [Module ℂ A] [PartialOrder A] [Norm A]
   [SeminormedAddCommGroup E] [Module ℂ E] [SMul A E] [CStarModule A E]
 
-/-- Every C⋆-submodule inherits the `CStarModule A` structure by restricting the ambient inner
+/-- Every C⋆-submodule inherits the {lean}`CStarModule A` structure by restricting the ambient inner
 product, norm, and coefficient action. -/
 instance instCStarModule (F : CStarSubmodule A E) : CStarModule A F where
   inner_add_right := CStarModule.inner_add_right
@@ -602,12 +618,13 @@ end KerRange
 
 section RightIdeals
 
-/-- Every C⋆-submodule of the right self-module `A` is closed under right multiplication in `A`. -/
+/-- Every C⋆-submodule of the right self-module {lean}`A` is closed under right multiplication in
+{lean}`A`. -/
 theorem mul_mem_right {A : Type*} [NonUnitalRing A] [Module ℂ A]
     (I : CStarSubmodule Aᵐᵒᵖ A) {a : A} (ha : a ∈ I) (b : A) : a * b ∈ I :=
   I.op_smul_mem b ha
 
-/-- View a complex-linear right ideal of `A` as a `CStarSubmodule Aᵐᵒᵖ A` of the right
+/-- View a complex-linear right ideal of {lean}`A` as a {lean}`CStarSubmodule Aᵐᵒᵖ A` of the right
 self-module. -/
 def ofRightIdeal {A : Type*} [NonUnitalRing A] [Module ℂ A] (I : Submodule ℂ A)
     (hmul : ∀ {a : A}, a ∈ I → ∀ b : A, a * b ∈ I) : CStarSubmodule Aᵐᵒᵖ A where
@@ -626,9 +643,9 @@ theorem toSubmodule_ofRightIdeal {A : Type*} [NonUnitalRing A] [Module ℂ A] (I
     (ofRightIdeal I hmul).toSubmodule = I :=
   (rfl)
 
-/-- Bundle a closed right ring ideal (an `AddSubgroup A` closed under right multiplication and
-topologically closed) of a possibly nonunital C⋆-algebra `A` as a submodule of the right
-self-module `CStarModule Aᵐᵒᵖ A`. -/
+/-- Bundle a closed right ring ideal (an {lean}`AddSubgroup A` closed under right multiplication and
+topologically closed) of a possibly nonunital C⋆-algebra {lean}`A` as a submodule of the right
+self-module $`\operatorname{CStarModule}(A^{mop}, A)`. -/
 def ofClosedRightAddSubgroup {A : Type*} [NonUnitalCStarAlgebra A]
     (I : AddSubgroup A) (hI : IsClosed (I : Set A))
     (hmul : ∀ {a : A}, a ∈ I → ∀ b : A, a * b ∈ I) : CStarSubmodule Aᵐᵒᵖ A where
@@ -651,8 +668,10 @@ theorem isClosed_ofClosedRightAddSubgroup {A : Type*} [NonUnitalCStarAlgebra A]
     IsClosed (ofClosedRightAddSubgroup I hI hmul : Set A) :=
   hI
 
-/-- The right ideal `{x : A | p * x = x}` fixed by left multiplication by `p` (for a projection
-`p`, this is `p A`), as a submodule of the right self-module `CStarModule Aᵐᵒᵖ A`. -/
+/-- The right ideal {lean}`{x : A | p * x = x}` fixed by left multiplication by {lean}`p` (for a
+projection {lean}`p`, this is $`pA`), as a submodule of the right self-module
+$`\operatorname{CStarModule}(A^{mop}, A)`.
+-/
 def rightFixedSubmodule {A : Type*} [NonUnitalRing A] [Module ℂ A] [SMulCommClass ℂ A A]
     (p : A) : CStarSubmodule Aᵐᵒᵖ A :=
   ker (LinearMap.mulLeft ℂ p - LinearMap.id)
@@ -689,8 +708,8 @@ end TauCeti
 
 namespace TwoSidedIdeal
 
-/-- View a closed two-sided ideal of a (possibly nonunital) C⋆-algebra `A` as a submodule of the
-right self-module `CStarModule Aᵐᵒᵖ A`. -/
+/-- View a closed two-sided ideal of a (possibly nonunital) C⋆-algebra {lean}`A` as a submodule of
+the right self-module $`\operatorname{CStarModule}(A^{mop}, A)`. -/
 def toCStarSubmodule {A : Type*} [NonUnitalCStarAlgebra A] (I : TwoSidedIdeal A)
     [IsClosed (I : Set A)] : TauCeti.CStarSubmodule Aᵐᵒᵖ A :=
   TauCeti.CStarSubmodule.ofRightIdeal I.toSubmodule fun hx b ↦ I.mul_mem_right _ b hx
@@ -713,8 +732,8 @@ end TwoSidedIdeal
 
 namespace Ideal
 
-/-- View a right ideal `I : Ideal Aᵐᵒᵖ` of a unital complex algebra `A` as a `CStarSubmodule Aᵐᵒᵖ A`
-of the right self-module `A`. -/
+/-- View a right ideal {lean}`I : Ideal Aᵐᵒᵖ` of a unital complex algebra {lean}`A` as a
+{lean}`TauCeti.CStarSubmodule Aᵐᵒᵖ A` of the right self-module {lean}`A`. -/
 def toCStarSubmodule {A : Type*} [Ring A] [Algebra ℂ A] (I : Ideal Aᵐᵒᵖ) :
     TauCeti.CStarSubmodule Aᵐᵒᵖ A where
   carrier := {x : A | op x ∈ I}
@@ -747,8 +766,8 @@ end Ideal
 
 namespace Submodule
 
-/-- View an `A`-submodule of a complex vector space with a compatible unital `A`-module structure
-(in particular, any `Submodule ℂ E`) as a `TauCeti.CStarSubmodule A E`. -/
+/-- View an {lean}`A`-submodule of a complex vector space with a compatible unital {lean}`A`-module
+structure (in particular, any {lean}`Submodule ℂ E`) as a {lean}`TauCeti.CStarSubmodule A E`. -/
 def toCStarSubmodule {A E : Type*} [Semiring A] [AddCommGroup E] [Module ℂ E] [Module A E]
     [SMul ℂ A] [IsScalarTower ℂ A E] (K : Submodule A E) : TauCeti.CStarSubmodule A E where
   toSubmodule := K.restrictScalars ℂ

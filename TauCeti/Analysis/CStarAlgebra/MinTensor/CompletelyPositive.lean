@@ -15,38 +15,50 @@ set_option doc.verso true
 /-!
 # Tensoring completely positive maps on the minimal tensor product
 
-Let `φ : A → A'` be a completely positive map of C*-algebras and `B` a C*-algebra. Then
-`φ ⊗ id : A ⊗[ℂ] B → A' ⊗[ℂ] B` is bounded for the minimal C*-norms, with
-`‖(φ ⊗ id) x‖_min ≤ ‖φ‖ ‖x‖_min` (`TauCeti.minTensorNorm_rTensor_le`), and so extends to a bounded
-linear map `TauCeti.MinTensorProduct.rTensorCP φ : A ⊗min B → A' ⊗min B` of norm at most `‖φ‖`.
-The same holds for `id ⊗ ψ` (`TauCeti.MinTensorProduct.lTensorCP`) and for `φ ⊗ ψ`, with the
-product bound `‖φ ⊗ ψ‖ ≤ ‖φ‖ ‖ψ‖` (`TauCeti.MinTensorProduct.mapCP`).
+Let $`\varphi : A \to A'` be a completely positive map of C\*-algebras and $`B` a C\*-algebra.
+Then $`\varphi \otimes \operatorname{id} : A \otimes_{\mathbb{C}} B \to A' \otimes_{\mathbb{C}} B`
+is bounded for the minimal C\*-norms, with
+$`\|(\varphi \otimes \operatorname{id}) x\|_{\min} \le \|\varphi\| \|x\|_{\min}`
+({forward}`TauCeti.minTensorNorm_rTensor_le`), and so extends to a bounded linear map
+$`\operatorname{rTensorCP}(\varphi) : A \otimes_{\min} B \to A' \otimes_{\min} B`
+({forward}`TauCeti.MinTensorProduct.rTensorCP`) of norm at most $`\|\varphi\|`. The same holds
+for $`\operatorname{id} \otimes \psi` ({forward}`TauCeti.MinTensorProduct.lTensorCP`) and for
+$`\varphi \otimes \psi`, with the product bound $`\|\varphi \otimes \psi\| \le \|\varphi\| \|\psi\|`
+({forward}`TauCeti.MinTensorProduct.mapCP`).
 
-*Proof.* Represent `A'` and `B` faithfully, by `ι : A' → B(H)` and `ρ : B → B(F)`, so that the
-minimal norm on `A' ⊗[ℂ] B` is the spatial norm of `ι ⊗ ρ`. Stinespring's theorem writes the
-completely positive map `ι ∘ φ : A → B(H)` as `V† π(·) V` with `π : A → B(K)` a representation and
-`‖V‖² = ‖ι ∘ φ‖`. Then `(ι ∘ φ) ⊗ ρ = (V ⊗ 1)† (π ⊗ ρ)(·) (V ⊗ 1)` on `A ⊗[ℂ] B`
-(`TauCeti.spatialTensorLinearMap_map_eq_adjoint_comp`), and `‖(π ⊗ ρ) x‖ ≤ ‖x‖_min` since the
-minimal norm dominates every spatial norm.
+_Proof._ Represent $`A'` and $`B` faithfully, by $`\iota : A' \to B(H)` and
+$`\rho : B \to B(F)`, so that the minimal norm on $`A' \otimes_{\mathbb{C}} B` is the spatial norm
+of $`\iota \otimes \rho`. Stinespring's theorem writes the completely positive map
+$`\iota \circ \varphi : A \to B(H)` as $`V^\dagger \pi(\cdot) V` with $`\pi : A \to B(K)` a
+representation and $`\|V\|^2 = \|\iota \circ \varphi\|`. Then
+$`(\iota \circ \varphi) \otimes \rho = (V \otimes 1)^\dagger (\pi \otimes \rho)(\cdot) (V \otimes 1)`
+on $`A \otimes_{\mathbb{C}} B` ({forward}`TauCeti.spatialTensorLinearMap_map_eq_adjoint_comp`),
+and $`\|(\pi \otimes \rho) x\| \le \|x\|_{\min}` since the minimal norm dominates every spatial
+norm.
 
 ## Main declarations
 
-* `TauCeti.minTensorNorm_rTensor_le`, `TauCeti.minTensorNorm_lTensor_le`,
-  `TauCeti.minTensorNorm_map_le`: the norm bounds on `A ⊗[ℂ] B`.
-* `TauCeti.MinTensorProduct.rTensorCP`, `TauCeti.MinTensorProduct.lTensorCP`,
-  `TauCeti.MinTensorProduct.mapCP`: the extensions to the minimal tensor products, with their
-  values on `A ⊗[ℂ] B`, their norm bounds and their functoriality (`rTensorCP_id`,
-  `rTensorCP_comp`, `lTensorCP_id`, `lTensorCP_comp`, `mapCP_id`, `mapCP_comp`).
-* `TauCeti.MinTensorProduct.map_rTensorCP_apply`: a map on the right commutes with the tensor
-  extension of a completely positive map on the left.
-* `TauCeti.MinTensorProduct.tendsto_rTensorCP_apply`: pointwise norm convergence of completely
-  positive contractions is preserved by tensoring with a fixed C*-algebra.
-* `TauCeti.MinTensorProduct.rTensorCP_toCompletelyPositiveLinearMap_apply`: on star homomorphisms,
-  `rTensorCP` is the tensor product map `TauCeti.MinTensorProduct.map`.
+* {forward}`TauCeti.minTensorNorm_rTensor_le`, {forward}`TauCeti.minTensorNorm_lTensor_le`,
+  {forward}`TauCeti.minTensorNorm_map_le`: the norm bounds on $`A \otimes_{\mathbb{C}} B`.
+* {forward}`TauCeti.MinTensorProduct.rTensorCP`, {forward}`TauCeti.MinTensorProduct.lTensorCP`,
+  {forward}`TauCeti.MinTensorProduct.mapCP`: the extensions to the minimal tensor products, with
+  their values on $`A \otimes_{\mathbb{C}} B`, their norm bounds and their functoriality
+  ({forward}`TauCeti.MinTensorProduct.rTensorCP_id`,
+  {forward}`TauCeti.MinTensorProduct.rTensorCP_comp`,
+  {forward}`TauCeti.MinTensorProduct.lTensorCP_id`,
+  {forward}`TauCeti.MinTensorProduct.lTensorCP_comp`, {forward}`TauCeti.MinTensorProduct.mapCP_id`,
+  {forward}`TauCeti.MinTensorProduct.mapCP_comp`).
+* {forward}`TauCeti.MinTensorProduct.map_rTensorCP_apply`: a map on the right commutes with the
+  tensor extension of a completely positive map on the left.
+* {forward}`TauCeti.MinTensorProduct.tendsto_rTensorCP_apply`: pointwise norm convergence of
+  completely positive contractions is preserved by tensoring with a fixed C\*-algebra.
+* {forward}`TauCeti.MinTensorProduct.rTensorCP_toCompletelyPositiveLinearMap_apply`: on star
+  homomorphisms, {forward}`TauCeti.MinTensorProduct.rTensorCP` is the tensor product map
+  {name}`TauCeti.MinTensorProduct.map`.
 
 ## References
 
-* B. Blackadar, _Operator Algebras: Theory of C_-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.7.2–II.9.7.3.
 -/
 
@@ -68,9 +80,9 @@ variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- If `φ a = V† π(a) V` for a representation $`\pi : A \to B(K)` and $`V : H \to K`, then for every
-representation $`\rho : B \to B(F)` the spatial operator of $`(\varphi \otimes \rho) x` is
-`(V ⊗ 1)† (π ⊗ ρ)(x) (V ⊗ 1)`. -/
+/-- If $`\varphi(a) = V^\dagger \pi(a) V` for a representation $`\pi : A \to B(K)` and
+$`V : H \to K`, then for every representation $`\rho : B \to B(F)` the spatial operator of
+$`(\varphi \otimes \rho) x` is $`(V \otimes 1)^\dagger (\pi \otimes \rho)(x) (V \otimes 1)`. -/
 theorem spatialTensorLinearMap_map_eq_adjoint_comp {φ : A →ₗ[ℂ] (H →L[ℂ] H)}
     {π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)} {V : H →L[ℂ] K} (hφ : ∀ a, φ a = V.adjoint ∘L π a ∘L V)
     (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F)) (x : A ⊗[ℂ] B) :
@@ -86,7 +98,7 @@ theorem spatialTensorLinearMap_map_eq_adjoint_comp {φ : A →ₗ[ℂ] (H →L[�
       ContinuousLinearMap.adjoint_id]
 
 /-- For a completely positive map $`\varphi : A \to B(H)` and a representation $`\rho : B \to B(F)`,
-the spatial operator of $`(\varphi \otimes \rho) x` has norm at most `‖φ‖ ‖x‖_min`. -/
+the spatial operator of $`(\varphi \otimes \rho) x` has norm at most $`\|\varphi\| \|x\|_{\min}`. -/
 theorem norm_spatialTensorLinearMap_map_le_mul_minTensorNorm [PartialOrder A]
     [StarOrderedRing A] (φ : A →CP (H →L[ℂ] H)) (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F)) (x : A ⊗[ℂ] B) :
     ‖spatialTensorLinearMap ℂ H F H F
@@ -123,7 +135,8 @@ variable {A A' B B' : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra A'
 
 omit [PartialOrder B] [StarOrderedRing B] in
 /-- *Completely positive maps tensor boundedly on the minimal norm*: for a completely positive
-$`\varphi : A \to A'`, `‖(φ ⊗ id) x‖_min ≤ ‖φ‖ ‖x‖_min`. -/
+$`\varphi : A \to A'`,
+$`\|(\varphi \otimes \operatorname{id}) x\|_{\min} \le \|\varphi\| \|x\|_{\min}`. -/
 theorem minTensorNorm_rTensor_le (φ : A →CP A') (x : A ⊗[ℂ] B) :
     minTensorNorm A' B (φ.toLinearMap.rTensor B x) ≤
       ‖φ.toContinuousLinearMap‖ * minTensorNorm A B x := by
@@ -144,7 +157,8 @@ theorem minTensorNorm_rTensor_le (φ : A →CP A') (x : A ⊗[ℂ] B) :
     (mul_le_mul_of_nonneg_right hψ (minTensorNorm_nonneg x))
 
 omit [PartialOrder A] [StarOrderedRing A] [PartialOrder A'] [StarOrderedRing A'] in
-/-- For a completely positive $`\psi : B \to B'`, `‖(id ⊗ ψ) x‖_min ≤ ‖ψ‖ ‖x‖_min`. -/
+/-- For a completely positive $`\psi : B \to B'`,
+$`\|(\operatorname{id} \otimes \psi) x\|_{\min} \le \|\psi\| \|x\|_{\min}`. -/
 theorem minTensorNorm_lTensor_le (ψ : B →CP B') (x : A ⊗[ℂ] B) :
     minTensorNorm A B' (ψ.toLinearMap.lTensor A x) ≤
       ‖ψ.toContinuousLinearMap‖ * minTensorNorm A B x := by
@@ -152,7 +166,7 @@ theorem minTensorNorm_lTensor_le (ψ : B →CP B') (x : A ⊗[ℂ] B) :
   exact minTensorNorm_rTensor_le ψ _
 
 /-- *Product bound*: for completely positive $`\varphi : A \to A'` and $`\psi : B \to B'`,
-`‖(φ ⊗ ψ) x‖_min ≤ ‖φ‖ ‖ψ‖ ‖x‖_min`. -/
+$`\|(\varphi \otimes \psi) x\|_{\min} \le \|\varphi\| \|\psi\| \|x\|_{\min}`. -/
 theorem minTensorNorm_map_le (φ : A →CP A') (ψ : B →CP B') (x : A ⊗[ℂ] B) :
     minTensorNorm A' B' (TensorProduct.map φ.toLinearMap ψ.toLinearMap x) ≤
       ‖φ.toContinuousLinearMap‖ * ‖ψ.toContinuousLinearMap‖ * minTensorNorm A B x := by
@@ -230,7 +244,8 @@ theorem map_rTensorCP_apply (φ : A →CP A') (f : B →⋆ₙₐ[ℂ] B')
   simpa [left, right] using congrArg (fun F : MinTensorProduct A B →L[ℂ] _ ↦ F x) h
 
 /-- A net of completely positive contractions converging pointwise in norm to a completely positive
-map `ψ` still converges pointwise in norm to `ψ ⊗ id` after tensoring with a fixed C*-algebra. -/
+map $`\psi` still converges pointwise in norm to $`\psi \otimes \operatorname{id}`
+after tensoring with a fixed C\*-algebra. -/
 theorem tendsto_rTensorCP_apply {ι : Type*} {l : Filter ι} {φ : ι → A →CP A'} {ψ : A →CP A'}
     (hbound : ∀ i a, ‖φ i a‖ ≤ ‖a‖) (hφ : ∀ a, Tendsto (fun i ↦ φ i a) l (𝓝 (ψ a)))
     (x : MinTensorProduct A B) :

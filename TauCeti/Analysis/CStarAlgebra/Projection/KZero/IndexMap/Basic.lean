@@ -18,66 +18,76 @@ import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable
 import TauCeti.LinearAlgebra.Matrix.StarProjection.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index map of an extension
 
-Let `0 → J → A → Q → 0` be an extension of C⋆-algebras, possibly without unit: an injective star
-homomorphism `ι : J → A` and a surjective star homomorphism `π : A → Q` with
-`Function.Exact ι π`, that is with image `ker π`. This file constructs the index map
-`δ₁ : K₁(Q) → K₀(J)` (`TauCeti.UnitizationKOne.indexMap`). As for half-exactness of `K₀`, only `A`
-and `Q` need to be C⋆-algebras: `J` may be any complex star algebra, since only its image
-`ι(J) = ker π` enters.
+Let $`0 \to J \to A \to Q \to 0` be an extension of C⋆-algebras, possibly without unit: an injective
+star homomorphism $`\iota : J \to A` and a surjective star homomorphism $`\pi : A \to Q` with
+{name}`Function.Exact` for $`\iota` and $`\pi`, that is with image $`\ker \pi`. This file
+constructs the index map $`\delta_1 : K_1(Q) \to K_0(J)`
+({forward}`TauCeti.UnitizationKOne.indexMap`). As for half-exactness of $`K_0`, only $`A` and
+$`Q` need to be C⋆-algebras: $`J` may be any complex star algebra, since only its image
+$`\iota(J) = \ker \pi` enters.
 
-Every class of `K₁(Q)` is the class of a unitary matrix `u` over the unitization `Q⁺`. Although `u`
-need not lift to a unitary over `A⁺`, the unitary `diag(u, u⋆)` lifts to a unitary `W` over `A⁺`
-(`Unitary.exists_mem_unitary_matrix_map_eq_fromBlocks`). The projection `W diag(1, 0) W⋆` lifts the
-scalar projection `diag(1, 0)`, so it is the image of a projection `e` over `J⁺`
-(`TauCeti.UnitizationKOne.exists_isStarProjection_map_eq`), and the index of `u` is
-`[e] - [1ₙ] ∈ K₀(J)` (`TauCeti.UnitizationKOne.unitaryIndex`). Two lifts `W` and `W'` differ by the
-unitary `W' W⋆`, which lifts `1` and so is the image of a unitary `Z` over `J⁺`; then the projection
-of `W'` is `Z e Z⋆`. So the index does not depend on the lift. It is additive on block sums,
-invariant under relabelling and under homotopy, and it vanishes on unitaries that lift; hence it
-only depends on the class of `u` in `K₁(Q)`, and it defines a homomorphism.
+Every class of $`K_1(Q)` is the class of a unitary matrix $`u` over the unitization $`Q^+`. Although
+$`u` need not lift to a unitary over $`A^+`, the unitary $`\operatorname{diag}(u, u^{\star})` lifts
+to a unitary $`W` over $`A^+` ({name}`Unitary.exists_mem_unitary_matrix_map_eq_fromBlocks`). The
+projection $`W \operatorname{diag}(1, 0) W^{\star}` lifts the scalar projection
+$`\operatorname{diag}(1, 0)`, so it is the image of a projection $`e` over $`J^+`
+({forward}`TauCeti.UnitizationKOne.exists_isStarProjection_map_eq`), and the index of $`u` is
+$`[e] - [1_n] \in K_0(J)` ({forward}`TauCeti.UnitizationKOne.unitaryIndex`). Two lifts $`W` and
+$`W'` differ by the unitary $`W' W^{\star}`, which lifts $`1` and so is the image of a unitary $`Z`
+over $`J^+`; then the projection of $`W'` is $`Z e Z^{\star}`. So the index does not depend on the
+lift. It is additive on block sums, invariant under relabelling and under homotopy, and it vanishes
+on unitaries that lift; hence it only depends on the class of $`u` in $`K_1(Q)`, and it defines a
+homomorphism.
 
 ## Main definitions
 
-* `TauCeti.UnitizationKOne.unitaryIndex`: the index `[e] - [1ₙ] ∈ K₀(J)` of a unitary matrix `u`
-  over `Q⁺`.
-* `TauCeti.UnitizationKOne.indexMap`: the index map `δ₁ : K₁(Q) → K₀(J)`.
+* {forward}`TauCeti.UnitizationKOne.unitaryIndex`: the index $`[e] - [1_n] \in K_0(J)` of a unitary
+  matrix $`u` over $`Q^+`.
+* {forward}`TauCeti.UnitizationKOne.indexMap`: the index map $`\delta_1 : K_1(Q) \to K_0(J)`.
 
 ## Main results
 
-* `TauCeti.UnitizationKOne.exists_isStarProjection_map_eq_of_map_eq_map_algebraMap`: a projection
-  over `A⁺` congruent to a scalar matrix modulo `J` is the image of a projection over `J⁺`.
-* `TauCeti.UnitizationKOne.coe_unitaryIndex_eq`: the index may be computed from any unitary lift of
-  `diag(u, u⋆)`.
-* `TauCeti.UnitizationKOne.unitaryIndex_fromBlocks`, `TauCeti.UnitizationKOne.unitaryIndex_reindex`,
-  `TauCeti.UnitizationKOne.unitaryIndex_eq_of_joined`: additivity, invariance under relabelling and
-  homotopy invariance.
-* `TauCeti.UnitizationKOne.unitaryIndex_eq_of_mk_eq_mk`: the index only depends on the class in
-  `K₁(Q)`, and `TauCeti.UnitizationKOne.indexMap_eq` computes `δ₁` on a unitary representative,
-  `TauCeti.UnitizationKOne.indexMap_mk_toUnits_reindex` on a unitary indexed by any finite type.
-* `TauCeti.UnitizationKOne.map_comp_indexMap_eq_zero`,
-  `TauCeti.UnitizationKOne.indexMap_comp_map_eq_zero`: the composites `K₁(Q) → K₀(J) → K₀(A)` and
-  `K₁(A) → K₁(Q) → K₀(J)` vanish.
-* `TauCeti.UnitizationKOne.indexMap_comp_map`: the index map is natural for morphisms of
+* {forward}`TauCeti.UnitizationKOne.exists_isStarProjection_map_eq_of_map_eq_map_algebraMap`: a
+  projection over $`A^+` congruent to a scalar matrix modulo $`J` is the image of a projection over
+  $`J^+`.
+* {forward}`TauCeti.UnitizationKOne.coe_unitaryIndex_eq`: the index may be computed from any unitary
+  lift of $`\operatorname{diag}(u, u^{\star})`.
+* {forward}`TauCeti.UnitizationKOne.unitaryIndex_fromBlocks`,
+  {forward}`TauCeti.UnitizationKOne.unitaryIndex_reindex`,
+  {forward}`TauCeti.UnitizationKOne.unitaryIndex_eq_of_joined`: additivity, invariance under
+  relabelling and homotopy invariance.
+* {forward}`TauCeti.UnitizationKOne.unitaryIndex_eq_of_mk_eq_mk`: the index only depends on the
+  class in $`K_1(Q)`, and {forward}`TauCeti.UnitizationKOne.indexMap_eq` computes $`\delta_1` on a
+  unitary representative, {forward}`TauCeti.UnitizationKOne.indexMap_mk_toUnits_reindex` on a
+  unitary indexed by any finite type.
+* {forward}`TauCeti.UnitizationKOne.map_comp_indexMap_eq_zero`,
+  {forward}`TauCeti.UnitizationKOne.indexMap_comp_map_eq_zero`: the composites
+  $`K_1(Q) \to K_0(J) \to K_0(A)` and $`K_1(A) \to K_1(Q) \to K_0(J)` vanish.
+* {forward}`TauCeti.UnitizationKOne.indexMap_comp_map`: the index map is natural for morphisms of
   extensions.
-* `TauCeti.UnitizationKOne.coe_unitaryIndex_eq_of_map_eq_one_sub`: if `u` lifts to a partial
-  isometry `v`, its index is `[1 - v⋆v] - [1 - vv⋆]`.
+* {forward}`TauCeti.UnitizationKOne.coe_unitaryIndex_eq_of_map_eq_one_sub`: if $`u` lifts to a
+  partial isometry $`v`, its index is $`[1 - v^{\star}v] - [1 - vv^{\star}]`.
 
 ## Implementation notes
 
 Unitary lifts and projections replace the invertible lifts and idempotents of Blackadar's
-definition: since `W` is unitary, `W diag(1, 0) W⋆` is already a projection. A unitary matrix enters
-as a matrix together with a proof that it is unitary, so that the index of explicit matrices such
-as `fromBlocks u 0 0 v` and `reindex σ σ u` is stated without coercions.
+definition: since $`W` is unitary, $`W \operatorname{diag}(1, 0) W^{\star}` is already a projection.
+A unitary matrix enters as a matrix together with a proof that it is unitary, so that the index of
+explicit matrices such as $`\operatorname{fromBlocks}(u, 0, 0, v)` and
+$`\operatorname{reindex}(\sigma, \sigma, u)` is stated without coercions.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Section 9.1.
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Cambridge University Press
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Cambridge University Press
   (1998), Definition 8.3.1 and 8.3.2.
 -/
 
@@ -98,7 +108,8 @@ variable {J A Q : Type*} [NonUnitalSemiring J] [StarRing J] [Module ℂ J] [IsSc
   {π : A →⋆ₙₐ[ℂ] Q} {n : Type*} [Fintype n] [DecidableEq n]
 
 omit [StarModule ℂ A] in
-/-- If `W` lifts `diag(u, u⋆)` for a unitary `u`, then `W diag(1, 0) W⋆` lifts `diag(1, 0)`. -/
+/-- If {lean}`W` lifts $`\operatorname{diag}(u, u^{\star})` for a unitary {lean}`u`, then
+$`W \operatorname{diag}(1, 0) W^{\star}` lifts $`\operatorname{diag}(1, 0)`. -/
 private theorem map_mul_fromBlocks_mul_star {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q)))
     {W : Matrix (n ⊕ n) (n ⊕ n) (Unitization ℂ A)}
@@ -108,8 +119,8 @@ private theorem map_mul_fromBlocks_mul_star {u : Matrix n n (Unitization ℂ Q)}
   simp [star_fromBlocks, fromBlocks_map, fromBlocks_multiply, Unitary.mul_star_self_of_mem hu]
 
 omit [DecidableEq n] in
-/-- **Projections congruent to scalars modulo `J`.** A projection over `A⁺` whose image over `Q⁺`
-is a scalar matrix is the image of a projection over `J⁺`. -/
+/-- *Projections congruent to scalars modulo {name}`J`.* A projection over $`A^+` whose image over
+$`Q^+` is a scalar matrix is the image of a projection over $`J^+`. -/
 theorem exists_isStarProjection_map_eq_of_map_eq_map_algebraMap (hι : Function.Injective ι)
     (h : Function.Exact ι π) {p : Matrix n n (Unitization ℂ A)} (hp : IsStarProjection p)
     {N : Matrix n n ℂ}
@@ -120,9 +131,9 @@ theorem exists_isStarProjection_map_eq_of_map_eq_map_algebraMap (hι : Function.
     (mem_range_starMap_of_map_starMap_eq_map_algebraMap (fun _ ↦ (h _).1) hpN)
 
 omit [DecidableEq n] in
-/-- A projection over `A⁺` that vanishes modulo `J` is the image of a projection over `J⁺`; for
-instance the defect projections `1 - v⋆v` and `1 - vv⋆` of a partial isometry `v` over `A⁺`
-lifting a unitary over `Q⁺`. -/
+/-- A projection over $`A^+` that vanishes modulo {name}`J` is the image of a projection over
+$`J^+`; for instance the defect projections $`1 - v^{\star}v` and $`1 - vv^{\star}` of a partial
+isometry $`v` over $`A^+` lifting a unitary over $`Q^+`. -/
 theorem exists_isStarProjection_map_eq_of_map_eq_zero (hι : Function.Injective ι)
     (h : Function.Exact ι π) {p : Matrix n n (Unitization ℂ A)} (hp : IsStarProjection p)
     (hpπ : p.map (Unitization.starMap π) = 0) :
@@ -131,9 +142,9 @@ theorem exists_isStarProjection_map_eq_of_map_eq_zero (hι : Function.Injective 
   exists_isStarProjection_map_eq_of_map_eq_map_algebraMap hι h hp (N := 0)
     (by rw [hpπ, Matrix.map_zero _ (map_zero _)])
 
-/-- **The projection of the index.** If `W` is a unitary over `A⁺` lifting `diag(u, u⋆)`, then
-`W diag(1, 0) W⋆` is the image of a projection over `J⁺`, since it lifts the scalar projection
-`diag(1, 0)`. -/
+/-- *The projection of the index.* If {lean}`W` is a unitary over $`A^+` lifting
+$`\operatorname{diag}(u, u^{\star})`, then $`W \operatorname{diag}(1, 0) W^{\star}` is the image of
+a projection over $`J^+`, since it lifts the scalar projection $`\operatorname{diag}(1, 0)`. -/
 theorem exists_isStarProjection_map_eq (hι : Function.Injective ι) (h : Function.Exact ι π)
     {u : Matrix n n (Unitization ℂ Q)} {W : Matrix (n ⊕ n) (n ⊕ n) (Unitization ℂ A)}
     (hW : W ∈ unitary (Matrix (n ⊕ n) (n ⊕ n) (Unitization ℂ A)))
@@ -154,8 +165,9 @@ theorem exists_isStarProjection_map_eq (hι : Function.Injective ι) (h : Functi
   simp [fromBlocks_map]
 
 variable [StarModule ℂ J] in
-/-- Two unitary lifts of `diag(u, u⋆)` give Murray–von Neumann equivalent projections over `J⁺`:
-`W' W⋆` lifts the identity, so it is the image of a unitary `Z` over `J⁺`, and `e' = Z e Z⋆`. -/
+/-- Two unitary lifts of $`\operatorname{diag}(u, u^{\star})` give Murray–von Neumann equivalent
+projections over $`J^+`: $`W' W^{\star}` lifts the identity, so it is the image of a unitary $`Z`
+over $`J^+`, and $`e' = Z e Z^{\star}`. -/
 private theorem isMurrayVonNeumannEquivalent_of_lift (hι : Function.Injective ι)
     (h : Function.Exact ι π) {u : Matrix n n (Unitization ℂ Q)}
     {W W' : Matrix (n ⊕ n) (n ⊕ n) (Unitization ℂ A)} (hW : W ∈ unitary _)
@@ -195,7 +207,8 @@ private theorem isMurrayVonNeumannEquivalent_of_lift (hι : Function.Injective �
   exact he.isMurrayVonNeumannEquivalent_mul_mul_star hZu
 
 variable [StarModule ℂ J] in
-/-- The scalar part of the projection `e` is `diag(1, 0)`, so `[e] - [1ₙ]` lies in `K₀(J)`. -/
+/-- The scalar part of the projection {lean}`e` is $`\operatorname{diag}(1, 0)`, so $`[e] - [1_n]`
+lies in $`K_0(J)`. -/
 private theorem sub_mem_unitizationKZero {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q)))
     {W : Matrix (n ⊕ n) (n ⊕ n) (Unitization ℂ A)}
@@ -221,7 +234,8 @@ private theorem sub_mem_unitizationKZero {u : Matrix n n (Unitization ℂ Q)}
   exact (IsStarProjection.one _).isMurrayVonNeumannEquivalent_fromBlocks_zero.symm
 
 omit [StarModule ℂ A] in
-/-- The defect `1 - v⋆v` of a lift `v` of a unitary over `Q⁺` vanishes modulo `J`. -/
+/-- The defect $`1 - v^{\star}v` of a lift {lean}`v` of a unitary over $`Q^+` vanishes modulo
+{name}`J`. -/
 private theorem map_one_sub_star_mul_self {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) {v : Matrix n n (Unitization ℂ A)}
     (hvu : v.map (Unitization.starMap π) = u) :
@@ -230,8 +244,9 @@ private theorem map_one_sub_star_mul_self {u : Matrix n n (Unitization ℂ Q)}
     Matrix.map_one _ (map_zero _) (map_one _), Unitary.star_mul_self_of_mem hu, sub_self]
 
 omit [StarModule ℂ A] in
-/-- For a lift `v` over `A⁺` of a unitary `u` over `Q⁺`, the dilation
-`[[v, 1 - vv⋆], [1 - v⋆v, v⋆]]` lifts `diag(u, u⋆)`: both defects vanish modulo `J`. -/
+/-- For a lift {lean}`v` over $`A^+` of a unitary {lean}`u` over $`Q^+`, the dilation
+$`\begin{pmatrix} v & 1 - vv^{\star} \\ 1 - v^{\star}v & v^{\star} \end{pmatrix}` lifts
+$`\operatorname{diag}(u, u^{\star})`: both defects vanish modulo {name}`J`. -/
 private theorem map_fromBlocks_one_sub_eq {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) {v : Matrix n n (Unitization ℂ A)}
     (hvu : v.map (Unitization.starMap π) = u) :
@@ -251,8 +266,9 @@ variable {J A Q : Type*} [NonUnitalSemiring J] [StarRing J] [Module ℂ J] [IsSc
   {ι : J →⋆ₙₐ[ℂ] A} {π : A →⋆ₙₐ[ℂ] Q} {n : Type*} [Fintype n] [DecidableEq n]
 
 omit [StarModule ℂ J] in
-/-- A unitary `u` has the data defining its index: a unitary lift `W` of `diag(u, u⋆)` and a
-projection `e` over `J⁺` with image `W diag(1, 0) W⋆`. -/
+/-- A unitary {lean}`u` has the data defining its index: a unitary lift $`W` of
+$`\operatorname{diag}(u, u^{\star})` and a projection $`e` over $`J^+` with image
+$`W \operatorname{diag}(1, 0) W^{\star}`. -/
 private theorem exists_lift (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) :
@@ -265,9 +281,10 @@ private theorem exists_lift (hι : Function.Injective ι) (hπ : Function.Surjec
   obtain ⟨e, he, heW⟩ := exists_isStarProjection_map_eq hι h hW hWu
   exact ⟨e, he, W, hW, hWu, heW⟩
 
-/-- **The index is well defined.** Some class of `K₀(J)` is `[e] - [1ₙ]` for every unitary lift `W`
-over `A⁺` of `diag(u, u⋆)` and every projection `e` over `J⁺` with `ι⁺(e) = W diag(1, 0) W⋆`: such
-lifts exist, and two of them give Murray–von Neumann equivalent projections. -/
+/-- *The index is well defined.* Some class of $`K_0(J)` is $`[e] - [1_n]` for every unitary lift
+$`W` over $`A^+` of $`\operatorname{diag}(u, u^{\star})` and every projection $`e` over $`J^+` with
+$`\iota^+(e) = W \operatorname{diag}(1, 0) W^{\star}`: such lifts exist, and two of them give
+Murray–von Neumann equivalent projections. -/
 private theorem exists_unitaryIndex (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) :
@@ -285,18 +302,21 @@ private theorem exists_unitaryIndex (hι : Function.Injective ι) (hπ : Functio
     (isMurrayVonNeumannEquivalent_of_lift hι h hW₀ hW hW₀u hWu he₀W₀ heW)]
 
 variable (ι π) in
-/-- **The index of a unitary.** For a unitary matrix `u` over `Q⁺`, the class `[e] - [1ₙ]` in
-`K₀(J)`, where `e` is a projection over `J⁺` with `ι⁺(e) = W diag(1, 0) W⋆` for a unitary lift `W`
-over `A⁺` of `diag(u, u⋆)`. It does not depend on these choices
-(`TauCeti.UnitizationKOne.coe_unitaryIndex_eq`). -/
+/-- *The index of a unitary.* For a unitary matrix {lean}`u` over $`Q^+`, the class $`[e] - [1_n]`
+in $`K_0(J)`, where $`e` is a projection over $`J^+` with
+$`\iota^+(e) = W \operatorname{diag}(1, 0) W^{\star}` for a unitary lift $`W` over $`A^+` of
+$`\operatorname{diag}(u, u^{\star})`. It does not depend on these choices
+({forward}`TauCeti.UnitizationKOne.coe_unitaryIndex_eq`). -/
 noncomputable def unitaryIndex (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) (u : Matrix n n (Unitization ℂ Q))
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) : UnitizationKZero ℂ J :=
   (exists_unitaryIndex hι hπ h hu).choose
 
-/-- **The index does not depend on the lift.** For any unitary lift `W` over `A⁺` of `diag(u, u⋆)`
-and the projection `e` over `J⁺` with image `W diag(1, 0) W⋆`
-(`TauCeti.UnitizationKOne.exists_isStarProjection_map_eq`), the index of `u` is `[e] - [1ₙ]`. -/
+/-- *The index does not depend on the lift.* For any unitary lift {lean}`W` over $`A^+` of
+$`\operatorname{diag}(u, u^{\star})` and the projection {lean}`e` over $`J^+` with image
+$`W \operatorname{diag}(1, 0) W^{\star}`
+({name}`TauCeti.UnitizationKOne.exists_isStarProjection_map_eq`), the index of {lean}`u` is
+$`[e] - [1_n]`. -/
 theorem coe_unitaryIndex_eq (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q)))
@@ -312,7 +332,7 @@ theorem coe_unitaryIndex_eq (hι : Function.Injective ι) (hπ : Function.Surjec
   rw [unitaryIndex]
   exact (exists_unitaryIndex hι hπ h hu).choose_spec W hW hWu e he heW
 
-/-- **Relabelling.** The index of a unitary does not depend on how its rows and columns are
+/-- *Relabelling.* The index of a unitary does not depend on how its rows and columns are
 labelled. -/
 theorem unitaryIndex_reindex (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {m : Type*} [Fintype m] [DecidableEq m] (σ : n ≃ m)
@@ -344,8 +364,8 @@ theorem unitaryIndex_reindex (hι : Function.Injective ι) (hπ : Function.Surje
     coe_unitaryIndex_eq hι hπ h hu hW hWu he heW, ProjectionMonoid.mk_reindex he τ,
     ProjectionMonoid.mk_one (m := m), ProjectionMonoid.mk_one (m := n), Fintype.card_congr σ]
 
-/-- **Additivity.** The index of the block-diagonal unitary `diag(u, v)` is the sum of the
-indices of `u` and `v`. -/
+/-- *Additivity.* The index of the block-diagonal unitary $`\operatorname{diag}(u, v)` is the sum of
+the indices of {lean}`u` and {lean}`v`. -/
 theorem unitaryIndex_fromBlocks (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {m : Type*} [Fintype m] [DecidableEq m]
     {u : Matrix n n (Unitization ℂ Q)} (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q)))
@@ -390,8 +410,9 @@ theorem unitaryIndex_fromBlocks (hι : Function.Injective ι) (hπ : Function.Su
     ProjectionMonoid.mk_one (m := m), Fintype.card_sum, add_nsmul, map_add, map_add]
   abel
 
-/-- **Unitaries that lift.** The index of a unitary over `Q⁺` that lifts to a unitary over `A⁺`
-vanishes: `diag(v, v⋆)` is then a lift of `diag(u, u⋆)` fixing `diag(1, 0)`. -/
+/-- *Unitaries that lift.* The index of a unitary over $`Q^+` that lifts to a unitary over $`A^+`
+vanishes: $`\operatorname{diag}(v, v^{\star})` is then a lift of
+$`\operatorname{diag}(u, u^{\star})` fixing $`\operatorname{diag}(1, 0)`. -/
 theorem unitaryIndex_eq_zero_of_map_eq (hι : Function.Injective ι)
     (hπ : Function.Surjective π) (h : Function.Exact ι π) {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) {v : Matrix n n (Unitization ℂ A)}
@@ -417,10 +438,11 @@ theorem unitaryIndex_one (hι : Function.Injective ι) (hπ : Function.Surjectiv
     unitaryIndex ι π hι hπ h (1 : Matrix n n (Unitization ℂ Q)) (one_mem _) = 0 :=
   unitaryIndex_eq_zero_of_map_eq hι hπ h _ (one_mem _) (Matrix.map_one _ (map_zero _) (map_one _))
 
-/-- **Homotopy invariance.** Unitaries over `Q⁺` joined by a path of unitaries have the same
-index. If `W` lifts `diag(u, u⋆)`, then `W diag(V₁, V₂)` lifts `diag(v, v⋆)` for unitary lifts
-`V₁` of `u⋆v` and `V₂` of `uv⋆`, which exist since these are joined to `1`, and conjugation by
-`diag(V₁, V₂)` fixes `diag(1, 0)`. -/
+/-- *Homotopy invariance.* Unitaries over $`Q^+` joined by a path of unitaries have the same index.
+If $`W` lifts $`\operatorname{diag}(u, u^{\star})`, then $`W \operatorname{diag}(V_1, V_2)` lifts
+$`\operatorname{diag}(v, v^{\star})` for unitary lifts $`V_1` of $`u^{\star}v` and $`V_2` of
+$`uv^{\star}`, which exist since these are joined to $`1`, and conjugation by
+$`\operatorname{diag}(V_1, V_2)` fixes $`\operatorname{diag}(1, 0)`. -/
 theorem unitaryIndex_eq_of_joined (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {u v : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q)))
@@ -462,7 +484,7 @@ theorem unitaryIndex_eq_of_joined (hι : Function.Injective ι) (hπ : Function.
   rw [coe_unitaryIndex_eq hι hπ h hu hW hWu he heW,
     coe_unitaryIndex_eq hι hπ h hv (mul_mem hW hV) hWv he heW']
 
-/-- **Stabilization.** The index is unchanged by stabilization `u ↦ u ⊕ 1`. -/
+/-- *Stabilization.* The index is unchanged by stabilization $`u \mapsto u \oplus 1`. -/
 private theorem unitaryIndex_stabilizeGL (hι : Function.Injective ι)
     (hπ : Function.Surjective π) (h : Function.Exact ι π) {k l : ℕ} (hkl : k ≤ l)
     {u : GL (Fin k) (Unitization ℂ Q)}
@@ -482,8 +504,8 @@ private theorem unitaryIndex_stabilizeGL (hι : Function.Injective ι)
   rw [unitaryIndex_reindex hι hπ h _ (fromBlocks_zero_zero_mem_unitary_iff.2 ⟨hu, h1⟩),
     unitaryIndex_fromBlocks hι hπ h hu h1, unitaryIndex_one, add_zero]
 
-/-- **The index only depends on the `K₁`-class.** Unitaries over `Q⁺` with the same class in
-`π₀ GL_∞(Q⁺)`, and so in `K₁(Q)`, have the same index. -/
+/-- *The index only depends on the $`K_1`-class.* Unitaries over $`Q^+` with the same class in
+$`\pi_0 \operatorname{GL}_{\infty}(Q^+)`, and so in $`K_1(Q)`, have the same index. -/
 theorem unitaryIndex_eq_of_mk_eq_mk (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {k l : ℕ} {u : GL (Fin k) (Unitization ℂ Q)}
     {v : GL (Fin l) (Unitization ℂ Q)}
@@ -522,14 +544,15 @@ private theorem unitaryIndex_blockSumGL (hι : Function.Injective ι)
     unitaryIndex_fromBlocks hι hπ h hu hv]
 
 variable (ι π) in
-/-- The index of the chosen unitary representative of a class of `π₀ GL_∞(Q⁺)`. -/
+/-- The index of the chosen unitary representative of a class of
+$`\pi_0 \operatorname{GL}_{\infty}(Q^+)`. -/
 private noncomputable def indexFun (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) (x : StableComponentGroup (Unitization ℂ Q)) :
     UnitizationKZero ℂ J :=
   unitaryIndex ι π hι hπ h _
     (StableComponentGroup.exists_mem_unitary_mk_eq x).choose_spec.choose_spec.1
 
-/-- `indexFun` computes the index of any unitary representative. -/
+/-- {name}`indexFun` computes the index of any unitary representative. -/
 private theorem indexFun_eq (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {x : StableComponentGroup (Unitization ℂ Q)} {k : ℕ}
     {u : GL (Fin k) (Unitization ℂ Q)}
@@ -541,9 +564,10 @@ private theorem indexFun_eq (hι : Function.Injective ι) (hπ : Function.Surjec
     ((StableComponentGroup.exists_mem_unitary_mk_eq x).choose_spec.choose_spec.2.trans hx.symm)
 
 variable (ι π) in
-/-- **The index map** `δ₁ : K₁(Q) → K₀(J)` of an extension `0 → J → A → Q → 0`: the class of a
-unitary `u` over `Q⁺` goes to its index `[e] - [1ₙ]`, where `ι⁺(e) = W diag(1, 0) W⋆` for a
-unitary lift `W` over `A⁺` of `diag(u, u⋆)` (`TauCeti.UnitizationKOne.unitaryIndex`). -/
+/-- *The index map* $`\delta_1 : K_1(Q) \to K_0(J)` of an extension $`0 \to J \to A \to Q \to 0`:
+the class of a unitary $`u` over $`Q^+` goes to its index $`[e] - [1_n]`, where
+$`\iota^+(e) = W \operatorname{diag}(1, 0) W^{\star}` for a unitary lift $`W` over $`A^+` of
+$`\operatorname{diag}(u, u^{\star})` ({name}`TauCeti.UnitizationKOne.unitaryIndex`). -/
 noncomputable def indexMap (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) : Additive (UnitizationKOne ℂ Q) →+ UnitizationKZero ℂ J where
   toFun x := indexFun ι π hι hπ h x.toMul
@@ -564,8 +588,8 @@ noncomputable def indexMap (hι : Function.Injective ι) (hπ : Function.Surject
       indexFun_eq hι hπ h hu hux, indexFun_eq hι hπ h hv hvy,
       unitaryIndex_blockSumGL hι hπ h hu hv]
 
-/-- **The index map on a unitary representative.** If the class `x` of `K₁(Q)` is the class of a
-unitary matrix `u` over `Q⁺`, then `δ₁ x` is the index of `u`. -/
+/-- *The index map on a unitary representative.* If the class {lean}`x` of $`K_1(Q)` is the class of
+a unitary matrix {lean}`u` over $`Q^+`, then $`\delta_1 x` is the index of {lean}`u`. -/
 theorem indexMap_eq (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {x : Additive (UnitizationKOne ℂ Q)} {k : ℕ}
     {u : GL (Fin k) (Unitization ℂ Q)}
@@ -575,9 +599,9 @@ theorem indexMap_eq (hι : Function.Injective ι) (hπ : Function.Surjective π)
       unitaryIndex ι π hι hπ h (u : Matrix (Fin k) (Fin k) (Unitization ℂ Q)) hu :=
   indexFun_eq hι hπ h hu hx.symm
 
-/-- **The index map on a unitary of any size.** For a unitary matrix `u` over `Q⁺` indexed by any
-finite type `n` and a relabelling `σ : n ≃ Fin k`, the index map sends the class of `u`, relabelled
-by `σ`, to the index of `u`. -/
+/-- *The index map on a unitary of any size.* For a unitary matrix {lean}`u` over $`Q^+` indexed by
+any finite type {lean}`n` and a relabelling {lean}`σ : n ≃ Fin k`, the index map sends the class of
+{lean}`u`, relabelled by {lean}`σ`, to the index of {lean}`u`. -/
 theorem indexMap_mk_toUnits_reindex (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {k : ℕ} (σ : n ≃ Fin k) {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) :
@@ -590,8 +614,8 @@ theorem indexMap_mk_toUnits_reindex (hι : Function.Injective ι) (hπ : Functio
     (by rw [toMul_ofMul, UnitizationKOne.coe_equivStableComponentGroup_symm_apply])]
   exact unitaryIndex_reindex hι hπ h σ hu
 
-/-- For a star homomorphism `ψ : B → Q`, the index map sends the image under `K₁(ψ)` of the class of
-a unitary `u` over `B⁺` to the index of the unitary `ψ⁺(u)`. -/
+/-- For a star homomorphism $`\psi : B \to Q`, the index map sends the image under $`K_1(\psi)` of
+the class of a unitary {lean}`u` over $`B^+` to the index of the unitary $`\psi^+(u)`. -/
 private theorem indexMap_toAdditive_map (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {B : Type*} [NonUnitalCStarAlgebra B] (ψ : B →⋆ₙₐ[ℂ] Q)
     {x : Additive (UnitizationKOne ℂ B)} {k : ℕ} {u : GL (Fin k) (Unitization ℂ B)}
@@ -616,8 +640,8 @@ private theorem indexMap_toAdditive_map (hι : Function.Injective ι) (hπ : Fun
     UnitizationKOne.coe_map, ← hux, StableComponentGroup.map_mk])]
   simp only [hv]
 
-/-- The index of a unitary dies in `K₀(A)`: `ι⁺(e) = W diag(1, 0) W⋆` is unitarily equivalent to
-`diag(1, 0)` over `A⁺`. -/
+/-- The index of a unitary dies in $`K_0(A)`: $`\iota^+(e) = W \operatorname{diag}(1, 0) W^{\star}`
+is unitarily equivalent to $`\operatorname{diag}(1, 0)` over $`A^+`. -/
 theorem map_unitaryIndex_eq_zero (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) :
@@ -632,7 +656,8 @@ theorem map_unitaryIndex_eq_zero (hι : Function.Injective ι) (hπ : Function.S
   exact (IsStarProjection.fromBlocks_one_zero.isMurrayVonNeumannEquivalent_mul_mul_star
     hW).symm.trans (IsStarProjection.one _).isMurrayVonNeumannEquivalent_fromBlocks_zero.symm
 
-/-- **`K₀(ι) ∘ δ₁ = 0`.** The index map followed by the map `K₀(J) → K₀(A)` is zero. -/
+/-- *$`K_0(\iota) \circ \delta_1 = 0`.* The index map followed by the map $`K_0(J) \to K_0(A)` is
+zero. -/
 theorem map_comp_indexMap_eq_zero (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) :
     (UnitizationKZero.map ι).comp (indexMap ι π hι hπ h) = 0 := by
@@ -642,8 +667,8 @@ theorem map_comp_indexMap_eq_zero (hι : Function.Injective ι) (hπ : Function.
   rw [AddMonoidHom.comp_apply, indexMap_eq hι hπ h hu hux.symm, map_unitaryIndex_eq_zero,
     AddMonoidHom.zero_apply]
 
-/-- **`δ₁ ∘ K₁(π) = 0`.** The map `K₁(A) → K₁(Q)` followed by the index map is zero: the image of
-a unitary over `A⁺` lifts to it. -/
+/-- *$`\delta_1 \circ K_1(\pi) = 0`.* The map $`K_1(A) \to K_1(Q)` followed by the index map is
+zero: the image of a unitary over $`A^+` lifts to it. -/
 theorem indexMap_comp_map_eq_zero (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) :
     (indexMap ι π hι hπ h).comp (MonoidHom.toAdditive (UnitizationKOne.map π)) = 0 := by
@@ -654,13 +679,16 @@ theorem indexMap_comp_map_eq_zero (hι : Function.Injective ι) (hπ : Function.
   rw [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply, indexMap_toAdditive_map hι hπ h π hu hux]
   exact unitaryIndex_eq_zero_of_map_eq hι hπ h _ hu rfl
 
-/-- **The partial isometry formula.** If a unitary `u` over `Q⁺` lifts to `v` over `A⁺` whose
-defects `1 - v⋆v` and `1 - vv⋆` are the images of projections `f` and `f'` over `J⁺`, then the index
-of `u` is `[f] - [f']`, that is `[1 - v⋆v] - [1 - vv⋆]`. Such a `v` is a partial isometry, and for a
-partial isometry lift the defects vanish modulo `J`, so that `f` and `f'` exist
-(`TauCeti.UnitizationKOne.exists_isStarProjection_map_eq_of_map_eq_zero`). The unitary dilation
-`[[v, 1 - vv⋆], [1 - v⋆v, v⋆]]` of `v` (`IsStarPartialIsometry.fromBlocks_mem_unitary`) lifts
-`diag(u, u⋆)` and conjugates `diag(1, 0)` to `diag(vv⋆, 1 - v⋆v)`. -/
+/-- *The partial isometry formula.* If a unitary {lean}`u` over $`Q^+` lifts to {lean}`v` over
+$`A^+` whose defects $`1 - v^{\star}v` and $`1 - vv^{\star}` are the images of projections {lean}`f`
+and {lean}`f'` over $`J^+`, then the index of {lean}`u` is $`[f] - [f']`, that is
+$`[1 - v^{\star}v] - [1 - vv^{\star}]`. Such a {lean}`v` is a partial isometry, and for a partial
+isometry lift the defects vanish modulo {name}`J`, so that {lean}`f` and {lean}`f'` exist
+({name}`TauCeti.UnitizationKOne.exists_isStarProjection_map_eq_of_map_eq_zero`). The unitary
+dilation $`\begin{pmatrix} v & 1 - vv^{\star} \\ 1 - v^{\star}v & v^{\star} \end{pmatrix}` of
+{lean}`v` ({name}`IsStarPartialIsometry.fromBlocks_mem_unitary`) lifts
+$`\operatorname{diag}(u, u^{\star})` and conjugates $`\operatorname{diag}(1, 0)` to
+$`\operatorname{diag}(vv^{\star}, 1 - v^{\star}v)`. -/
 theorem coe_unitaryIndex_eq_of_map_eq_one_sub (hι : Function.Injective ι)
     (hπ : Function.Surjective π) (h : Function.Exact ι π) {u : Matrix n n (Unitization ℂ Q)}
     (hu : u ∈ unitary (Matrix n n (Unitization ℂ Q))) {v : Matrix n n (Unitization ℂ A)}
@@ -720,11 +748,13 @@ variable {J' A' Q' : Type*} [NonUnitalSemiring J'] [StarRing J'] [Module ℂ J']
   [NonUnitalCStarAlgebra Q'] {ι' : J' →⋆ₙₐ[ℂ] A'} {π' : A' →⋆ₙₐ[ℂ] Q'}
   {α : J →⋆ₙₐ[ℂ] J'} {β : A →⋆ₙₐ[ℂ] A'} {γ : Q →⋆ₙₐ[ℂ] Q'}
 
-/-- **Naturality of the index.** For a morphism of extensions, given by star homomorphisms
-`α : J → J'`, `β : A → A'` and `γ : Q → Q'` with `β ∘ ι = ι' ∘ α` and `π' ∘ β = γ ∘ π`, the map
-`K₀(α)` sends the index of `u` to the index of `γ⁺(u)`: `β⁺` maps a unitary lift of `diag(u, u⋆)`
-to one of `diag(γ⁺(u), γ⁺(u)⋆)`, and `α⁺` maps the projection of the index to the projection for
-the image. -/
+/-- *Naturality of the index.* For a morphism of extensions, given by star homomorphisms
+$`\alpha : J \to J'`, $`\beta : A \to A'` and $`\gamma : Q \to Q'` with
+$`\beta \circ \iota = \iota' \circ \alpha` and $`\pi' \circ \beta = \gamma \circ \pi`, the map
+$`K_0(\alpha)` sends the index of {lean}`u` to the index of $`\gamma^+(u)`: $`\beta^+` maps a
+unitary lift of $`\operatorname{diag}(u, u^{\star})` to one of
+$`\operatorname{diag}(\gamma^+(u), \gamma^+(u)^{\star})`, and $`\alpha^+` maps the projection of the
+index to the projection for the image. -/
 theorem map_unitaryIndex (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) (hι' : Function.Injective ι') (hπ' : Function.Surjective π')
     (h' : Function.Exact ι' π') (hαβ : β.comp ι = ι'.comp α) (hβγ : π'.comp β = γ.comp π)
@@ -752,9 +782,10 @@ theorem map_unitaryIndex (hι : Function.Injective ι) (hπ : Function.Surjectiv
     ProjectionKZero.map_of_mk, ProjectionKZero.map_of_mk]
   simp only [NonUnitalStarRingHom.coe_ofClass, Matrix.map_one _ (map_zero _) (map_one _)]
 
-/-- **Naturality of the index map.** A morphism of extensions, given by star homomorphisms
-`α : J → J'`, `β : A → A'` and `γ : Q → Q'` with `β ∘ ι = ι' ∘ α` and `π' ∘ β = γ ∘ π`, intertwines
-the index maps: `δ₁' ∘ K₁(γ) = K₀(α) ∘ δ₁`. -/
+/-- *Naturality of the index map.* A morphism of extensions, given by star homomorphisms
+$`\alpha : J \to J'`, $`\beta : A \to A'` and $`\gamma : Q \to Q'` with
+$`\beta \circ \iota = \iota' \circ \alpha` and $`\pi' \circ \beta = \gamma \circ \pi`, intertwines
+the index maps: $`\delta_1' \circ K_1(\gamma) = K_0(\alpha) \circ \delta_1`. -/
 theorem indexMap_comp_map (hι : Function.Injective ι) (hπ : Function.Surjective π)
     (h : Function.Exact ι π) (hι' : Function.Injective ι') (hπ' : Function.Surjective π')
     (h' : Function.Exact ι' π') (hαβ : β.comp ι = ι'.comp α) (hβγ : π'.comp β = γ.comp π) :

@@ -9,34 +9,41 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Analysis.CStarAlgebra.Unitization
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Basic
 import TauCeti.Analysis.CStarAlgebra.Unitary.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Half-exactness of `K₀`
+# Half-exactness of $`K_0`
 
-Let `0 → J → A → Q → 0` be an extension of C⋆-algebras, possibly without unit: a surjective star
-homomorphism `π : A → Q` and an injective star homomorphism `ι : J → A` with
-`Function.Exact ι π`, that is with image `ker π`. This file proves that the sequence
-`K₀(J) → K₀(A) → K₀(Q)` of `K₀`-groups (`TauCeti.UnitizationKZero`) is exact at `K₀(A)`
-(`TauCeti.UnitizationKZero.range_map_eq_ker_map`). Only `A` and `Q` need to be C⋆-algebras: `J`
-may be any complex star algebra, since only its image `ι(J) = ker π` enters.
+Let $`0 \to J \to A \to Q \to 0` be an extension of C⋆-algebras, possibly without unit: a surjective
+star homomorphism $`\pi : A \to Q` and an injective star homomorphism $`\iota : J \to A` with
+$`\iota` and $`\pi` exact ({name}`Function.Exact`), that is with image $`\ker \pi`. This file
+proves that the sequence $`K_0(J) \to K_0(A) \to K_0(Q)` of $`K_0`-groups
+({name}`TauCeti.UnitizationKZero`) is exact at $`K_0(A)`
+({forward}`TauCeti.UnitizationKZero.range_map_eq_ker_map`). Only $`A` and $`Q` need to be
+C⋆-algebras: $`J` may be any complex star algebra, since only its image $`\iota(J) = \ker \pi`
+enters.
 
-The composite vanishes because `π ∘ ι = 0` (`TauCeti.UnitizationKZero.map_comp_map_eq_zero`).
-Conversely, let `x ∈ K₀(A)` be killed by `π`. Write `x = [e] - [1ₗ]` for a projection `e` over the
-unitization `A⁺`. Its image `[π⁺(e)] - [1ₗ]` vanishes in `K₀(Q⁺)`, so `π⁺(e) ⊕ 1ₖ` and `1ₗ ⊕ 1ₖ`
-are Murray–von Neumann equivalent for some `k`. With `E = e ⊕ 1ₖ`, a self-adjoint unitary `w` over
-`Q⁺` conjugates `π⁺(E) ⊕ 0` to the scalar projection `0 ⊕ 1`. It lifts to a unitary `W` over `A⁺`
-(`IsSelfAdjoint.exists_mem_unitary_matrix_map_eq`), and the projection `W (E ⊕ 0) W⋆` has the
-class of `E` and is a scalar matrix modulo `ker π = ι(J)`. So it is the image of a projection `G`
-over `J⁺`, and `x` is the image of `[G] - [0 ⊕ 1]` in `K₀(J)`.
+The composite vanishes because $`\pi \circ \iota = 0`
+({name}`TauCeti.UnitizationKZero.map_comp_map_eq_zero`). Conversely, let $`x \in K_0(A)` be killed
+by $`\pi`. Write $`x = [e] - [1_l]` for a projection $`e` over the unitization $`A^+`. Its image
+$`[\pi^+(e)] - [1_l]` vanishes in $`K_0(Q^+)`, so $`\pi^+(e) \oplus 1_k` and $`1_l \oplus 1_k` are
+Murray–von Neumann equivalent for some $`k`. With $`E = e \oplus 1_k`, a self-adjoint unitary $`w`
+over $`Q^+` conjugates $`\pi^+(E) \oplus 0` to the scalar projection $`0 \oplus 1`. It lifts to a
+unitary $`W` over $`A^+` ({name}`IsSelfAdjoint.exists_mem_unitary_matrix_map_eq`), and the
+projection $`W (E \oplus 0) W^\star` has the class of $`E` and is a scalar matrix modulo
+$`\ker \pi = \iota(J)`. So it is the image of a projection $`G` over $`J^+`, and $`x` is the image
+of $`[G] - [0 \oplus 1]` in $`K_0(J)`.
 
 ## Main statements
 
-* `TauCeti.UnitizationKZero.range_map_eq_ker_map`: for an extension, `K₀(J) → K₀(A) → K₀(Q)` is
-  exact at `K₀(A)`.
+* {forward}`TauCeti.UnitizationKZero.range_map_eq_ker_map`: for an extension,
+  $`K_0(J) \to K_0(A) \to K_0(Q)` is exact at $`K_0(A)`.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Proposition 4.3.2.
 -/
 
@@ -51,10 +58,11 @@ namespace UnitizationKZero
 variable {J A Q : Type*} [NonUnitalSemiring J] [StarRing J] [Module ℂ J] [IsScalarTower ℂ J J]
   [SMulCommClass ℂ J J] [StarModule ℂ J] [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra Q]
 
-/-- **Lifting step.** If `E` is a matrix projection over `A⁺` and `π⁺(E)` is Murray–von Neumann
-equivalent to an identity matrix, then `E` is equivalent to a projection `q` over `A⁺` whose entries
-are scalars modulo `ker π`: a self-adjoint unitary over `Q⁺` conjugating `π⁺(E) ⊕ 0` to the scalar
-projection `0 ⊕ 1` lifts to a unitary `W` over `A⁺`, and `q = W (E ⊕ 0) W⋆`. -/
+/-- *Lifting step.* If {lean}`E` is a matrix projection over $`A^+` and $`\pi^+(E)` is Murray–von
+Neumann equivalent to an identity matrix, then {lean}`E` is equivalent to a projection $`q` over
+$`A^+` whose entries are scalars modulo $`\ker \pi`: a self-adjoint unitary over $`Q^+` conjugating
+$`\pi^+(E) \oplus 0` to the scalar projection $`0 \oplus 1` lifts to a unitary $`W` over $`A^+`, and
+$`q = W (E \oplus 0) W^\star`. -/
 private theorem exists_isMurrayVonNeumannEquivalent_map_starMap_eq {π : A →⋆ₙₐ[ℂ] Q}
     (hπ : Function.Surjective π) {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
     {E : Matrix m m (Unitization ℂ A)} (hE : IsStarProjection E)
@@ -81,9 +89,9 @@ private theorem exists_isMurrayVonNeumannEquivalent_map_starMap_eq {π : A →�
   rw [hij]
   rcases i with i | i <;> rcases j with j | j <;> simp [Matrix.one_apply, apply_ite]
 
-/-- **Half-exactness of `K₀`.** For an extension `0 → J → A → Q → 0`, given by a surjective star
-homomorphism `π` of C⋆-algebras and an injective star homomorphism `ι` with
-`Function.Exact ι π`, the sequence `K₀(J) → K₀(A) → K₀(Q)` is exact at `K₀(A)`. -/
+/-- *Half-exactness of $`K_0`.* For an extension $`0 \to J \to A \to Q \to 0`, given by a surjective
+star homomorphism {lean}`π` of C⋆-algebras and an injective star homomorphism {lean}`ι` with
+{lean}`Function.Exact ι π`, the sequence $`K_0(J) \to K_0(A) \to K_0(Q)` is exact at $`K_0(A)`. -/
 theorem range_map_eq_ker_map {ι : J →⋆ₙₐ[ℂ] A} {π : A →⋆ₙₐ[ℂ] Q} (hι : Function.Injective ι)
     (hπ : Function.Surjective π) (h : Function.Exact ι π) :
     (map ι).range = (map π).ker := by

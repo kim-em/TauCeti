@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Matrix
 
+set_option doc.verso true
+
 /-!
 # Exactness of full matrix algebras
 
-Under the isomorphism `M_n(ℂ) ⊗min B ≃ M_n(B)`, the quotient map for a closed ideal
-`J` applies the quotient to each entry. A matrix in its kernel has entries in `J`, so
-it comes from `M_n(ℂ) ⊗min J`.
+Under the isomorphism $`M_n(\mathbb{C}) \otimes\min B \simeq M_n(B)`, the quotient map for a closed
+ideal $`J` applies the quotient to each entry. A matrix in its kernel has entries in $`J`, so it
+comes from $`M_n(\mathbb{C}) \otimes\min J`.
 -/
 
 public section

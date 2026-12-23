@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Nuclear
 public import TauCeti.Analysis.CStarAlgebra.Representation.GNS
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nuclearly embeddable C⋆-algebras
 
-A C⋆-algebra `A` is *nuclearly embeddable* (`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable`) when it
-has a faithful representation `π : A → B(H)` on a Hilbert space which is a nuclear contraction as
-a completely positive map: `π` is a point-norm limit of composites `A → M_n → B(H)` of completely
-positive contractions. The approximating maps return to `B(H)`, not to `A`; this is the
-difference from nuclearity, where the identity of `A` itself is approximated.
+A C⋆-algebra $`A` is _nuclearly embeddable_ ({forward}`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable`)
+when it has a faithful representation $`\pi : A \to B(H)` on a Hilbert space which is a nuclear
+contraction as a completely positive map: $`\pi` is a point-norm limit of composites
+$`A \to M_n \to B(H)` of completely positive contractions. The approximating maps return to $`B(H)`,
+not to $`A`; this is the difference from nuclearity, where the identity of $`A` itself is
+approximated.
 
-Nuclear embeddability is equivalent to exactness, the tensor exactness of `A ⊗min −`, and does
-not depend on the faithful representation (Blackadar IV.3.4.16 and IV.3.4.18). Exactness of
-nuclearly embeddable C⋆-algebras is `TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`, in
-`TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.NuclearlyEmbeddable`; the converse and the
-independence of the representation are not proved here.
+Nuclear embeddability is equivalent to exactness, the tensor exactness of $`A \otimes\min -`, and
+does not depend on the faithful representation (Blackadar IV.3.4.16 and IV.3.4.18). Exactness of
+nuclearly embeddable C⋆-algebras is
+{name (scope := "TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.NuclearlyEmbeddable")}`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.isExact`,
+in {module -checked}`TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.NuclearlyEmbeddable`; the
+converse and the independence of the representation are not proved here.
 
 ## Main declarations
 
-* `TauCeti.CStarAlgebra.IsNuclearlyEmbeddable`: some faithful representation of `A` on a Hilbert
-  space in the universe of `A` is a nuclear contraction.
+* {forward}`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable`: some faithful representation of $`A` on a
+  Hilbert space in the universe of $`A` is a nuclear contraction.
 
 ## Main statements
 
-* `TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.of_injective`: a C⋆-algebra that embeds by an
+* {forward}`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.of_injective`: a C⋆-algebra that embeds by an
   injective star homomorphism into a nuclearly embeddable one is nuclearly embeddable; in
   particular nuclear embeddability passes to C⋆-subalgebras and is invariant under star
-  isomorphism (`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.of_starAlgEquiv`).
-* `TauCeti.CStarAlgebra.IsNuclear.isNuclearlyEmbeddable`: nuclear C⋆-algebras are nuclearly
-  embeddable, by composing the approximations of the identity with a faithful representation
-  from the Gelfand–Naimark theorem. Hence `ℂ` and the matrix algebras `M_n(ℂ)` are nuclearly
-  embeddable.
+  isomorphism ({forward}`TauCeti.CStarAlgebra.IsNuclearlyEmbeddable.of_starAlgEquiv`).
+* {forward}`TauCeti.CStarAlgebra.IsNuclear.isNuclearlyEmbeddable`: nuclear C⋆-algebras are nuclearly
+  embeddable, by composing the approximations of the identity with a faithful representation from
+  the Gelfand–Naimark theorem. Hence $`\mathbb{C}` and the matrix algebras $`M_n(\mathbb{C})` are
+  nuclearly embeddable.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   Encyclopaedia of Mathematical Sciences 122, Springer (2006), IV.3.4.16 and IV.3.4.18.
 -/
 
@@ -57,12 +62,12 @@ namespace TauCeti.CStarAlgebra
 
 variable (A : Type u) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- A C⋆-algebra `A` is **nuclearly embeddable** when it has a faithful representation
-`π : A → B(H)` on a Hilbert space `H` in the universe of `A` that is a nuclear contraction as a
-completely positive map: `π` is a point-norm limit of composites `A → M_n → B(H)` of completely
-positive contractions. -/
+/-- A C⋆-algebra {lean}`A` is *nuclearly embeddable* when it has a faithful representation
+$`\pi : A \to B(H)` on a Hilbert space $`H` in the universe of {lean}`A` that is a nuclear
+contraction as a completely positive map: $`\pi` is a point-norm limit of composites
+$`A \to M_n \to B(H)` of completely positive contractions. -/
 class IsNuclearlyEmbeddable : Prop where
-  /-- Some faithful representation of `A` is a nuclear contraction. -/
+  /-- Some faithful representation of {lean}`A` is a nuclear contraction. -/
   exists_injective_isNuclearContraction :
     ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
       (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)), Function.Injective π ∧
@@ -70,7 +75,7 @@ class IsNuclearlyEmbeddable : Prop where
 
 variable {A}
 
-/-- A faithful representation that is a nuclear contraction makes `A` nuclearly embeddable. -/
+/-- A faithful representation that is a nuclear contraction makes {lean}`A` nuclearly embeddable. -/
 theorem IsNuclearlyEmbeddable.of_isNuclearContraction {H : Type u} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H))
     (hπ : Function.Injective π) (h : (CompletelyPositiveMap.ofClass π).IsNuclearContraction) :
@@ -79,8 +84,8 @@ theorem IsNuclearlyEmbeddable.of_isNuclearContraction {H : Type u} [NormedAddCom
 
 variable {B : Type u} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- **Subalgebras.** If `A` embeds into a nuclearly embeddable `B` by an injective star
-homomorphism `ι`, then `A` is nuclearly embeddable. -/
+/-- *Subalgebras.* If {lean}`A` embeds into a nuclearly embeddable {lean}`B` by an injective star
+homomorphism {lean}`ι`, then {lean}`A` is nuclearly embeddable. -/
 theorem IsNuclearlyEmbeddable.of_injective [IsNuclearlyEmbeddable B] (ι : A →⋆ₙₐ[ℂ] B)
     (hι : Function.Injective ι) : IsNuclearlyEmbeddable A := by
   obtain ⟨H, _, _, _, π, hπ, h⟩ :=
@@ -94,7 +99,7 @@ theorem IsNuclearlyEmbeddable.of_starAlgEquiv [IsNuclearlyEmbeddable B] (e : A �
     IsNuclearlyEmbeddable A :=
   .of_injective (NonUnitalStarAlgHom.ofClass e) e.injective
 
-/-- **Nuclear C⋆-algebras are nuclearly embeddable.** -/
+/-- *Nuclear C⋆-algebras are nuclearly embeddable.* -/
 instance (priority := 100) IsNuclear.isNuclearlyEmbeddable [IsNuclear A] :
     IsNuclearlyEmbeddable A := by
   obtain ⟨H, _, _, _, π, hπ, -⟩ := exists_faithful_nondegenerate_representation A

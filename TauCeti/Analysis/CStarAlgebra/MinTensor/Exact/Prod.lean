@@ -8,17 +8,22 @@ module
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Prod
 
+set_option doc.verso true
+
 /-!
 # Exactness of direct sums
 
-If `A` and `A'` are exact C*-algebras, so is `A × A'` (`TauCeti.CStarAlgebra.IsExact.prod`).
-Under the distributivity isomorphism `TauCeti.MinTensorProduct.prodLeft :
-(A × A') ⊗min B ≃ (A ⊗min B) × (A' ⊗min B)`, the tensored quotient map acts on each component,
-so an element of its kernel has components in the kernels for `A` and `A'`; their preimages in
-`A ⊗min J` and `A' ⊗min J` assemble to a preimage in `(A × A') ⊗min J`.
+If $`A` and $`A'` are exact C\*-algebras, so is $`A \times A'`
+({forward}`TauCeti.CStarAlgebra.IsExact.prod`). Under the distributivity isomorphism
+{name}`TauCeti.MinTensorProduct.prodLeft`,
+$`(A \times A') \otimes\min B \simeq (A \otimes\min B) \times (A' \otimes\min B)`, the tensored
+quotient map acts on each component, so an element of its kernel has components in the kernels for
+$`A` and $`A'`; their preimages in $`A \otimes\min J` and $`A' \otimes\min J` assemble to a
+preimage in $`(A \times A') \otimes\min J`.
 
 This is permanence of exactness under finite direct sums, the step from full matrix algebras
-(`TauCeti.CStarAlgebra.isExact_cstarMatrix_complex`) to finite direct sums of them.
+({name (scope := "TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.Matrix")}`TauCeti.CStarAlgebra.isExact_cstarMatrix_complex`)
+to finite direct sums of them.
 -/
 
 public section
@@ -33,7 +38,8 @@ open MinTensorProduct TwoSidedIdeal.Quotient
 
 variable {A A' : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra A']
 
-/-- **Exactness passes to direct sums**: if `A` and `A'` are exact, so is `A × A'`. -/
+/-- *Exactness passes to direct sums*: if {lean}`A` and {lean}`A'` are exact, so is $`A \times A'`.
+-/
 instance IsExact.prod [IsExact.{w} A] [IsExact.{w} A'] : IsExact.{w} (A × A') := by
   refine isExact_iff.2 fun B _ J _ u hu ↦ ?_
   have h₁ : map (.id ℂ A) (mkStarAlgHom J) (map (.fst ℂ A A') (.id ℂ B) u) = 0 := by

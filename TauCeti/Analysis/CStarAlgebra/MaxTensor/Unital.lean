@@ -13,19 +13,19 @@ set_option doc.verso true
 /-!
 # The maximal tensor product of unital C⋆-algebras
 
-Let `A` and `B` be unital C⋆-algebras. Like every C⋆-tensor product of unital C⋆-algebras, the
-maximal tensor product `A ⊗max B` (`TauCeti.MaxTensorProduct A B`) is a unital C⋆-algebra with unit
-`1 ⊗ 1` (`TauCeti.CStarTensorProduct.instCStarAlgebra`), with the unital star homomorphisms
-`a ↦ a ⊗ 1` and `b ↦ 1 ⊗ b` (`TauCeti.CStarTensorProduct.includeLeft`,
-`TauCeti.CStarTensorProduct.includeRight`). For unital commuting star homomorphisms
-`φ : A → C` and `ψ : B → C` into a unital C⋆-algebra, the extension
-`TauCeti.MaxTensorProduct.lift φ ψ` of the universal property is unital
-(`TauCeti.MaxTensorProduct.liftStarAlgHom`), and it restricts to `φ` and `ψ` along the two
-inclusions.
+Let $`A` and $`B` be unital C⋆-algebras. Like every C⋆-tensor product of unital C⋆-algebras, the
+maximal tensor product $`A \otimes_{\max} B` ({forward_lean}`TauCeti.MaxTensorProduct A B`) is a
+unital C⋆-algebra with unit $`1 \otimes 1` ({name}`TauCeti.CStarTensorProduct.instCStarAlgebra`),
+with the unital star homomorphisms $`a \mapsto a \otimes 1` and $`b \mapsto 1 \otimes b`
+({name}`TauCeti.CStarTensorProduct.includeLeft`, {name}`TauCeti.CStarTensorProduct.includeRight`).
+For unital commuting star homomorphisms $`\varphi : A \to C` and $`\psi : B \to C` into a unital
+C⋆-algebra, the extension {forward_lean}`TauCeti.MaxTensorProduct.lift φ ψ` of the universal
+property is unital ({forward}`TauCeti.MaxTensorProduct.liftStarAlgHom`), and it restricts to
+$`\varphi` and $`\psi` along the two inclusions.
 
 ## Main declarations
 
-* `TauCeti.MaxTensorProduct.liftStarAlgHom`: the unital form of the universal property.
+* {forward}`TauCeti.MaxTensorProduct.liftStarAlgHom`: the unital form of the universal property.
 
 ## References
 
@@ -53,8 +53,9 @@ variable {C : Type (max u v)} [CStarAlgebra C] (φ : A →⋆ₐ[ℂ] C) (ψ : B
   (h : ∀ a b, Commute (φ a) (ψ b))
 
 /-- *The universal property for unital algebras.* Commuting unital star homomorphisms
-`φ : A → C` and `ψ : B → C` into a unital C⋆-algebra `C` in the universe `max u v` extend to the
-unital star homomorphism `A ⊗max B → C` sending `a ⊗ b` to `φ a * ψ b`. -/
+{lean}`φ : A → C` and {lean}`ψ : B → C` into a unital C⋆-algebra {lean}`C` in the universe
+$`\max(u, v)` extend to the unital star homomorphism {lean}`MaxTensorProduct A B → C` sending
+$`a \otimes b` to $`\varphi(a) \psi(b)`. -/
 def liftStarAlgHom : MaxTensorProduct A B →⋆ₐ[ℂ] C where
   __ := lift φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom h
   map_one' := by simpa using lift_of_tmul φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom h 1 1

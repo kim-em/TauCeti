@@ -10,25 +10,28 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Category.Biproduct
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Linear
 import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Biproduct
 
+set_option doc.verso true
+
 /-!
 # The closed ideal of module-compact morphisms
 
 The spaces of module-compact operators form a dagger-stable two-sided ideal
-`TauCeti.HilbertModuleCat.compactIdeal` of the C*-category of Hilbert modules.
-Under `endStarAlgEquiv` its endomorphism component corresponds to
-`AdjointableMap.compactOperatorIdeal`.
+{forward}`TauCeti.HilbertModuleCat.compactIdeal` of the C\*-category of Hilbert modules.
+Under {name (full := TauCeti.HilbertModuleCat.endStarAlgEquiv)}`endStarAlgEquiv` its endomorphism
+component corresponds to
+{name (full := TauCeti.AdjointableMap.compactOperatorIdeal)}`AdjointableMap.compactOperatorIdeal`.
 Membership can be tested on the individual matrix entries of the concrete direct sum.
 
-For right Hilbert modules over a possibly nonunital C*-algebra `B`, the ideal is generated
-as a closed ideal by the left multiplications on the self-module `B`. In particular one
+For right Hilbert modules over a possibly nonunital C\*-algebra $`B`, the ideal is generated
+as a closed ideal by the left multiplications on the self-module $`B`. In particular one
 need not put the identity of the self-module in the ideal. The key input is the special
-factorization of Hilbert module vectors (`CStarModule.existsUnique_inner_self_smul_eq`),
+factorization of Hilbert module vectors ({name}`CStarModule.existsUnique_inner_self_smul_eq`),
 which allows the self-module to mediate rank-one operators even without a unit.
 
 ## References
 
-* E. C. Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* I. Raeburn and D. P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. C. Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* I. Raeburn and D. P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Proposition 2.31.
 -/
 

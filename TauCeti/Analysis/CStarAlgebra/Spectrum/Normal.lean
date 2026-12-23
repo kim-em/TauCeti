@@ -8,31 +8,38 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import TauCeti.Analysis.CStarAlgebra.Spectrum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers and exponentials of normal elements
 
-In a C⋆-algebra the norm of a normal element is its spectral radius, so the norms of its powers
-and of its exponentials are controlled by its spectrum alone. For normal matrices with the
-spectral norm (`open scoped Matrix.Norms.L2Operator`, which makes square complex matrices a
+In a C⋆-algebra the norm of a normal element is its spectral radius, so the norms of its powers and
+of its exponentials are controlled by its spectrum alone. For normal matrices with the spectral
+norm ({syntax command}`open scoped Matrix.Norms.L2Operator`, which makes square complex matrices a
 C⋆-algebra) these are the stability criteria for normal step matrices: von Neumann's condition
-`ρ(B) ≤ 1 + Kτ` bounds every power `Bᵏ` with `kτ ≤ T` by `e^{KT}`, and a bound `Re λ ≤ η` on the
-eigenvalues of a normal `P` bounds `e^{tP}` by `e^{ηt}` for `t ≥ 0`.
+$`\rho(B) \le 1 + K\tau` bounds every power $`B^k` with $`k\tau \le T` by $`e^{KT}`, and a bound
+$`\operatorname{Re} \lambda \le \eta` on the eigenvalues of a normal $`P` bounds $`e^{tP}` by
+$`e^{\eta t}` for $`t \ge 0`.
 
 ## Main results
 
-* `eNorm_pow_eq_spectralRadius_pow`: in a nontrivial C⋆-algebra, `‖aᵏ‖ₑ = ρ(a)ᵏ` for normal `a`
-  and every `k`; in the zero algebra this fails at `k = 0`, where `‖a⁰‖ₑ = 0` and `ρ(a)⁰ = 1`.
-* `norm_pow_le_exp_of_spectralRadius_le`: if `a` is normal, `K ≥ 0`, `ρ(a) ≤ 1 + Kτ` and
-  `kτ ≤ T`, then `‖aᵏ‖ ≤ e^{KT}`.
-* `norm_exp_le_of_isStarNormal`: if `a` is normal and every point of its spectrum has real part at
-  most `η`, then `‖exp (t • a)‖ ≤ e^{ηt}` for `t ≥ 0`.
+* {forward (full := TauCeti.eNorm_pow_eq_spectralRadius_pow)}`eNorm_pow_eq_spectralRadius_pow`: in a
+  nontrivial C⋆-algebra, $`\|a^k\|_e = \rho(a)^k` for normal $`a` and every $`k`; in the zero
+  algebra this fails at $`k = 0`, where $`\|a^0\|_e = 0` and $`\rho(a)^0 = 1`.
+* {forward (full := TauCeti.norm_pow_le_exp_of_spectralRadius_le)}`norm_pow_le_exp_of_spectralRadius_le`:
+  if $`a` is normal, $`K \ge 0`, $`\rho(a) \le 1 + K\tau` and $`k\tau \le T`, then
+  $`\|a^k\| \le e^{KT}`.
+* {forward (full := TauCeti.norm_exp_le_of_isStarNormal)}`norm_exp_le_of_isStarNormal`: if $`a` is
+  normal and every point of its spectrum has real part at most $`\eta`, then
+  $`\|\exp(t \cdot a)\| \le e^{\eta t}` for $`t \ge 0`.
 
 ## References
 
-* A. Iserles, *A First Course in the Numerical Analysis of Differential Equations*, 2nd ed.,
+* A. Iserles, _A First Course in the Numerical Analysis of Differential Equations_, 2nd ed.,
   Cambridge University Press, 2008, Theorem 16.7, p. 368, and Theorem 16.8, p. 370.
-* B. Gustafsson, H.-O. Kreiss and J. Oliger, *Time-Dependent Problems and Difference Methods*,
+* B. Gustafsson, H.-O. Kreiss and J. Oliger, _Time-Dependent Problems and Difference Methods_,
   2nd ed., Wiley, 2013, Theorem 4.2.7 and Corollary 4.2.1, p. 135.
 * W. Hundsdorfer and J. Verwer, *Numerical Solution of Time-Dependent
   Advection-Diffusion-Reaction Equations*, Springer, 2003, (2.24), p. 32.
@@ -48,7 +55,7 @@ namespace TauCeti
 variable {A : Type*} [CStarAlgebra A]
 
 /-- In a nontrivial C⋆-algebra the norm of every power of a normal element is the power of its
-spectral radius. Nontriviality is needed only for `k = 0`. -/
+spectral radius. Nontriviality is needed only for $`k = 0`. -/
 theorem eNorm_pow_eq_spectralRadius_pow [Nontrivial A] {a : A} [IsStarNormal a] (k : ℕ) :
     ‖a ^ k‖ₑ = spectralRadius ℂ a ^ k := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -57,8 +64,8 @@ theorem eNorm_pow_eq_spectralRadius_pow [Nontrivial A] {a : A} [IsStarNormal a] 
   simpa only [ofReal_norm, ENNReal.ofReal_pow (norm_nonneg _)] using
     congrArg ENNReal.ofReal (CFC.norm_pow ℂ a k hk)
 
-/-- **Von Neumann's condition is sufficient for normal elements**: if `a` is normal and
-`ρ(a) ≤ 1 + Kτ` with `K ≥ 0`, then `‖aᵏ‖ ≤ e^{KT}` whenever `kτ ≤ T`. -/
+/-- *Von Neumann's condition is sufficient for normal elements*: if {lean}`a` is normal and
+$`\rho(a) \le 1 + K\tau` with $`K \ge 0`, then $`\|a^k\| \le e^{KT}` whenever $`k\tau \le T`. -/
 theorem norm_pow_le_exp_of_spectralRadius_le {a : A} [IsStarNormal a] {K τ T : ℝ} (hK : 0 ≤ K)
     (hρ : spectralRadius ℂ a ≤ ENNReal.ofReal (1 + K * τ)) {k : ℕ} (hk : k * τ ≤ T) :
     ‖a ^ k‖ ≤ Real.exp (K * T) := by
@@ -77,8 +84,9 @@ theorem norm_pow_le_exp_of_spectralRadius_le {a : A} [IsStarNormal a] {K τ T : 
     _ = Real.exp (K * (k * τ)) := by rw [← Real.exp_natCast_mul, mul_left_comm]
     _ ≤ Real.exp (K * T) := by gcongr
 
-/-- **Semi-discrete stability of normal elements**: if `a` is normal and every point of its
-spectrum has real part at most `η`, then `‖exp (t • a)‖ ≤ e^{ηt}` for `t ≥ 0`. -/
+/-- *Semi-discrete stability of normal elements*: if {lean}`a` is normal and every point of its
+spectrum has real part at most {lean}`η`, then $`\|\exp(t \cdot a)\| \le e^{\eta t}` for $`t \ge 0`.
+-/
 theorem norm_exp_le_of_isStarNormal {a : A} [IsStarNormal a] {η : ℝ}
     (hη : ∀ z ∈ spectrum ℂ a, z.re ≤ η) {t : ℝ} (ht : 0 ≤ t) :
     ‖exp ((t : ℂ) • a)‖ ≤ Real.exp (η * t) := by

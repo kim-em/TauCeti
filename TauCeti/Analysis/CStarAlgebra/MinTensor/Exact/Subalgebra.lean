@@ -9,36 +9,42 @@ public import TauCeti.Analysis.CStarAlgebra.MinTensor.ApproximateUnit
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact
 import TauCeti.Analysis.Normed.Ring.ApproximateUnit
 
-/-!
-# Exactness passes to C*-subalgebras and closed ideals
+set_option doc.verso true
 
-If `A` is an exact C*-algebra (`TauCeti.CStarAlgebra.IsExact`) and `ι : D → A` is an injective
-star homomorphism, then `D` is exact (`TauCeti.CStarAlgebra.IsExact.of_injective`). In particular
-C*-subalgebras (Blackadar IV.3.4.3) and closed ideals of exact C*-algebras are exact.
+/-!
+# Exactness passes to C\*-subalgebras and closed ideals
+
+If $`A` is an exact C\*-algebra ({name}`TauCeti.CStarAlgebra.IsExact`) and $`\iota : D \to A` is an
+injective star homomorphism, then $`D` is exact
+({forward}`TauCeti.CStarAlgebra.IsExact.of_injective`). In particular C\*-subalgebras (Blackadar
+IV.3.4.3) and closed ideals of exact C\*-algebras are exact.
 
 The proof rests on a statement that holds without exactness
-(`TauCeti.MinTensorProduct.mem_range_map_starAlgHom_of_map_mem`): for a closed ideal `J` of `B`, an
-element `y ∈ D ⊗min B` whose image in `A ⊗min B` lies in `A ⊗min J` already lies in `D ⊗min J`.
-Let `d`, `f` and `e` run through approximate units of `D`, `B` and `J`. Then
-`y (d ⊗ f) → y` (`TauCeti.MinTensorProduct.tendsto_mul_of_tmul_approximateUnit`), while
-`x (a ⊗ (f - e)) → 0` uniformly in contractions `a ∈ A` for every `x ∈ A ⊗min J`. Since
-`ι ⊗ id` is isometric, `y (d ⊗ e) → y`, and every `y (d ⊗ e)` lies in `D ⊗min J`
-(`TauCeti.MinTensorProduct.mul_of_tmul_mem_range_map_starAlgHom`), which is closed.
+({forward}`TauCeti.MinTensorProduct.mem_range_map_starAlgHom_of_map_mem`): for a closed ideal $`J`
+of $`B`, an element $`y \in D \otimes\min B` whose image in $`A \otimes\min B` lies in
+$`A \otimes\min J` already lies in $`D \otimes\min J`. Let $`d`, $`f` and $`e` run through
+approximate units of $`D`, $`B` and $`J`. Then $`y (d \otimes f) \to y`
+({name}`TauCeti.MinTensorProduct.tendsto_mul_of_tmul_approximateUnit`), while
+$`x (a \otimes (f - e)) \to 0` uniformly in contractions $`a \in A` for every
+$`x \in A \otimes\min J`. Since $`\iota \otimes \mathrm{id}` is isometric, $`y (d \otimes e) \to y`,
+and every $`y (d \otimes e)` lies in $`D \otimes\min J`
+({forward}`TauCeti.MinTensorProduct.mul_of_tmul_mem_range_map_starAlgHom`), which is closed.
 
 ## Main statements
 
-* `TauCeti.MinTensorProduct.mem_range_map_starAlgHom_of_map_mem`: for injective `ι : D → A`,
-  an element of `D ⊗min B` whose image in `A ⊗min B` lies in `A ⊗min J` comes from
-  `D ⊗min J`, the nontrivial inclusion `(D ⊗min B) ∩ (A ⊗min J) ⊆ D ⊗min J` inside `A ⊗min B`.
-* `TauCeti.CStarAlgebra.IsExact.of_injective`: exactness passes along injective star
+* {forward}`TauCeti.MinTensorProduct.mem_range_map_starAlgHom_of_map_mem`: for injective
+  $`\iota : D \to A`, an element of $`D \otimes\min B` whose image in $`A \otimes\min B` lies in
+  $`A \otimes\min J` comes from $`D \otimes\min J`, the nontrivial inclusion
+  $`(D \otimes\min B) \cap (A \otimes\min J) \subseteq D \otimes\min J` inside $`A \otimes\min B`.
+* {forward}`TauCeti.CStarAlgebra.IsExact.of_injective`: exactness passes along injective star
   homomorphisms.
-* `TauCeti.CStarAlgebra.IsExact.nonUnitalStarSubalgebra`,
-  `TauCeti.CStarAlgebra.IsExact.twoSidedIdeal`: closed C*-subalgebras and closed ideals of exact
-  C*-algebras are exact.
+* {forward}`TauCeti.CStarAlgebra.IsExact.nonUnitalStarSubalgebra`,
+  {forward}`TauCeti.CStarAlgebra.IsExact.twoSidedIdeal`: closed C\*-subalgebras and closed ideals
+  of exact C\*-algebras are exact.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, IV.3.4.3.
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_, IV.3.4.3.
 -/
 
 public section
@@ -60,8 +66,8 @@ variable {D A B : Type*} [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra A]
 
 variable (J : TwoSidedIdeal B) [IsClosed (J : Set B)]
 
-/-- `D ⊗min J` is a right ideal for the elements `d ⊗ e`, `e ∈ J`: `y (d ⊗ e) ∈ D ⊗min J` for every
-`y ∈ D ⊗min B`. -/
+/-- $`D \otimes\min J` is a right ideal for the elements $`d \otimes e`, $`e \in J`:
+$`y (d \otimes e) \in D \otimes\min J` for every $`y \in D \otimes\min B`. -/
 theorem mul_of_tmul_mem_range_map_starAlgHom (y : MinTensorProduct D B) (d : D) (e : J) :
     y * of (minCStarTensorNorm D B) (d ⊗ₜ (e : B)) ∈
       Set.range (map (NonUnitalStarAlgHom.id ℂ D) J.starAlgHom) := by
@@ -76,8 +82,8 @@ theorem mul_of_tmul_mem_range_map_starAlgHom (y : MinTensorProduct D B) (d : D) 
     obtain ⟨u', hu'⟩ := ht'
     exact ⟨u + u', by simp [hu, hu', add_mul]⟩
 
-/-- For `x ∈ A ⊗min J`, `x (ι d ⊗ (f - e)) → 0` along approximate units `d` of `D`, `f` of `B` and
-`e` of `J`. -/
+/-- For $`x \in A \otimes\min J`, $`x (\iota d \otimes (f - e)) \to 0` along approximate units $`d`
+of {lean}`D`, $`f` of {lean}`B` and $`e` of {lean}`J`. -/
 private theorem tendsto_mul_of_tmul_sub_approximateUnit [PartialOrder D] [StarOrderedRing D]
     [PartialOrder B] [StarOrderedRing B] [PartialOrder J] [StarOrderedRing J] (ι : D →⋆ₙₐ[ℂ] A)
     {x : MinTensorProduct A B}
@@ -125,9 +131,10 @@ private theorem tendsto_mul_of_tmul_sub_approximateUnit [PartialOrder D] [StarOr
     gcongr
   | add t t' ht ht' => simpa [add_mul] using ht.add ht'
 
-/-- **`(D ⊗min B) ∩ (A ⊗min J) ⊆ D ⊗min J`**: for an injective star homomorphism `ι : D → A` and a
-closed ideal `J` of `B`, an element of `D ⊗min B` whose image in `A ⊗min B` lies in `A ⊗min J`
-lies in `D ⊗min J`. -/
+/-- *$`(D \otimes\min B) \cap (A \otimes\min J) \subseteq D \otimes\min J`*: for an injective star
+homomorphism $`\iota : D \to A` and a closed ideal {lean}`J` of {lean}`B`, an element of
+$`D \otimes\min B` whose image in $`A \otimes\min B` lies in $`A \otimes\min J` lies in
+$`D \otimes\min J`. -/
 theorem mem_range_map_starAlgHom_of_map_mem {ι : D →⋆ₙₐ[ℂ] A} (hι : Function.Injective ι)
     {y : MinTensorProduct D B}
     (hy : map ι (NonUnitalStarAlgHom.id ℂ B) y ∈
@@ -174,8 +181,8 @@ open MinTensorProduct TwoSidedIdeal.Quotient
 
 variable {D A : Type*} [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra A]
 
-/-- **Exactness passes along injective star homomorphisms**: if `A` is exact and `ι : D → A` is
-an injective star homomorphism, then `D` is exact. -/
+/-- *Exactness passes along injective star homomorphisms*: if {lean}`A` is exact and
+$`\iota : D \to A` is an injective star homomorphism, then {lean}`D` is exact. -/
 theorem IsExact.of_injective [IsExact.{w} A] (ι : D →⋆ₙₐ[ℂ] A) (hι : Function.Injective ι) :
     IsExact.{w} D := by
   refine isExact_iff.2 fun B _ J _ y hy ↦ mem_range_map_starAlgHom_of_map_mem J hι ?_
@@ -188,12 +195,12 @@ theorem IsExact.of_injective [IsExact.{w} A] (ι : D →⋆ₙₐ[ℂ] A) (hι :
     simp only [NonUnitalStarAlgHom.id_comp, NonUnitalStarAlgHom.comp_id]
   rw [h, hy, map_zero]
 
-/-- **C*-subalgebras of exact C*-algebras are exact** (Blackadar IV.3.4.3). -/
+/-- *C*-subalgebras of exact C*-algebras are exact* (Blackadar IV.3.4.3). -/
 theorem IsExact.nonUnitalStarSubalgebra [IsExact.{w} A] (S : NonUnitalStarSubalgebra ℂ A)
     [IsClosed (S : Set A)] : IsExact.{w} S :=
   .of_injective (NonUnitalStarSubalgebraClass.subtype S) Subtype.coe_injective
 
-/-- **Closed ideals of exact C*-algebras are exact.** -/
+/-- *Closed ideals of exact C\*-algebras are exact.* -/
 theorem IsExact.twoSidedIdeal [IsExact.{w} A] (I : TwoSidedIdeal A) [IsClosed (I : Set A)] :
     IsExact.{w} I :=
   .of_injective I.starAlgHom (TwoSidedIdeal.starAlgHom_injective I)

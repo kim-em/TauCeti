@@ -9,14 +9,16 @@ public import TauCeti.Analysis.CStarAlgebra.InductiveLimit.Basic
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.QuotientNorm
 import TauCeti.Algebra.Star.Subalgebra
 
+set_option doc.verso true
+
 /-!
 # Exactness passes to inductive limits with injective connecting maps
 
-Let `L` be the C*-inductive limit (`TauCeti.CStarInductiveLimit`) of a directed system of
-C*-algebras `A i` whose connecting maps are injective. If every `A i` is exact, so is `L`
+Let `L` be the C\*-inductive limit (`TauCeti.CStarInductiveLimit`) of a directed system of
+C\*-algebras `A i` whose connecting maps are injective. If every `A i` is exact, so is `L`
 (Blackadar IV.3.4.5, the case of injective connecting maps). This is a special case of a more
-general statement: a C*-algebra `L` is exact when it carries injective maps `φ i : A i → L` from
-exact C*-algebras whose ranges are directed and have dense union.
+general statement: a C\*-algebra `L` is exact when it carries injective maps `φ i : A i → L` from
+exact C\*-algebras whose ranges are directed and have dense union.
 
 The proof uses the quotient-norm formulation of exactness
 (`TauCeti.CStarAlgebra.isExact_iff_norm_map_mkStarAlgHom_eq_infDist`). For a closed ideal `J` of
@@ -34,16 +36,16 @@ directed system.
 
 ## Main statements
 
-* `TauCeti.CStarAlgebra.isExact_of_dense_iUnion_range`: a C*-algebra with a directed family of
-  injective maps from exact C*-algebras whose ranges have dense union is exact.
+* `TauCeti.CStarAlgebra.isExact_of_dense_iUnion_range`: a C\*-algebra with a directed family of
+  injective maps from exact C\*-algebras whose ranges have dense union is exact.
 * `TauCeti.CStarInductiveLimit.dense_iUnion_range_minTensorProductMap`: the images of the
   `A i ⊗min B` are dense in `L ⊗min B`.
-* `TauCeti.CStarInductiveLimit.isExact`: the inductive limit of exact C*-algebras along injective
+* `TauCeti.CStarInductiveLimit.isExact`: the inductive limit of exact C\*-algebras along injective
   connecting maps is exact.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   IV.3.4.5.
 -/
 
@@ -64,7 +66,7 @@ variable {ι : Type*} {A : ι → Type*} [∀ i, NonUnitalCStarAlgebra (A i)] {L
   [NonUnitalCStarAlgebra L] {B : Type*} [NonUnitalCStarAlgebra B]
 
 open TwoSidedIdeal.Quotient in
-/-- **Exactness of a dense directed union of exact C*-algebras**: if `φ i : A i → L` are injective,
+/-- *Exactness of a dense directed union of exact C\*-algebras*: if `φ i : A i → L` are injective,
 their ranges are directed with dense union, and every `A i` is exact, then `L` is exact. -/
 theorem CStarAlgebra.isExact_of_dense_iUnion_range (φ : ∀ i, A i →⋆ₙₐ[ℂ] L)
     (hφ : ∀ i, Function.Injective (φ i)) (hdir : Directed (· ≤ ·) fun i ↦ (φ i).range)
@@ -118,8 +120,8 @@ variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι] {A : ι �
   {B : Type*} [NonUnitalCStarAlgebra B]
 
 variable (A f B) in
-/-- The images of the minimal tensor products `A i ⊗min B` in `(lim A) ⊗min B` increase along
-`ι`. -/
+/-- The images of the minimal tensor products $`A i \otimes\min B` in $`(\lim A) \otimes\min B`
+increase along {lean}`ι`. -/
 theorem range_minTensorProductMap_mono :
     Monotone fun i ↦ (MinTensorProduct.map (of A f i) (NonUnitalStarAlgHom.id ℂ B)).range :=
   fun i j h ↦ range_map_le_of_comp_eq
@@ -127,14 +129,15 @@ theorem range_minTensorProductMap_mono :
     (NonUnitalStarAlgHom.ext fun a ↦ of_f h a) (NonUnitalStarAlgHom.comp_id _)
 
 variable (A f B) in
-/-- The images of the minimal tensor products `A i ⊗min B` are dense in `(lim A) ⊗min B`. -/
+/-- The images of the minimal tensor products $`A i \otimes\min B` are dense in
+$`(\lim A) \otimes\min B`. -/
 theorem dense_iUnion_range_minTensorProductMap :
     Dense (⋃ i, Set.range (MinTensorProduct.map (of A f i) (NonUnitalStarAlgHom.id ℂ B))) :=
   dense_iUnion_range_map_of_directed (of A f) (range_minTensorProductMap_mono A f B).directed_le
     (dense_iUnion_range_of A f)
 
-/-- **Exactness passes to inductive limits with injective connecting maps** (Blackadar
-IV.3.4.5): if the connecting maps are injective and every `A i` is exact, the C*-inductive limit
+/-- *Exactness passes to inductive limits with injective connecting maps* (Blackadar
+IV.3.4.5): if the connecting maps are injective and every `A i` is exact, the C\*-inductive limit
 is exact. -/
 theorem isExact (hf : ∀ i j (h : i ≤ j), Function.Injective (f i j h))
     [∀ i, CStarAlgebra.IsExact.{w} (A i)] :

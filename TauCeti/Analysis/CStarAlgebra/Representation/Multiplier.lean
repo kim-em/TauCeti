@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Representation.EssentialSubspace
 
+set_option doc.verso true
+
 /-!
 # Multiplier extensions of possibly degenerate representations
 
@@ -14,7 +16,7 @@ Extending the nondegenerate compression `π.restrictEssentialSubspace` of a Hilb
 representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` to `𝓜(ℂ, A)` via
 `NonUnitalStarAlgHom.multiplierExtension` and composing with `π.essentialSubspace.extendByZero`
 produces a canonical nonunital star-algebra homomorphism
-`π.nonUnitalMultiplierExtension : 𝓜(ℂ, A) →⋆ₙₐ[ℂ] (H →L[ℂ] H)` on the *same* Hilbert space `H`.
+`π.nonUnitalMultiplierExtension : 𝓜(ℂ, A) →⋆ₙₐ[ℂ] (H →L[ℂ] H)` on the _same_ Hilbert space `H`.
 It sends `1 : 𝓜(ℂ, A)` to `π.essentialSubspace.starProjection`, converges strongly along any
 eventually norm-bounded left approximate unit of `A`, and agrees with `π.multiplierExtension hπ`
 whenever `π` is nondegenerate.
@@ -30,9 +32,9 @@ whenever `π` is nondegenerate.
 
 ## References
 
-* Iain Raeburn and Dana Williams, *Morita Equivalence and Continuous-Trace C*-Algebras*,
+* Iain Raeburn and Dana Williams, _Morita Equivalence and Continuous-Trace C\*-Algebras_,
   Proposition 2.50.
-* Dana Williams, *Crossed Products of C*-Algebras*, Section 1.1.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Section 1.1.
 -/
 
 public section
@@ -49,17 +51,17 @@ variable {A H : Type*} [NonUnitalCStarAlgebra A]
   {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
 
 variable (π) in
-/-- Canonical extension of a (possibly degenerate) representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` to
-the multiplier algebra `𝓜(ℂ, A)` on the *same* Hilbert space `H`, obtained by extending the
-nondegenerate compression `π.restrictEssentialSubspace` to `𝓜(ℂ, A)` and extending by zero on
-`π.essentialSubspaceᗮ`. -/
+/-- Canonical extension of a (possibly degenerate) representation {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`
+to the multiplier algebra $`\mathcal{M}(\mathbb{C}, A)` on the _same_ Hilbert space {lean}`H`,
+obtained by extending the nondegenerate compression {lean}`π.restrictEssentialSubspace` to
+$`\mathcal{M}(\mathbb{C}, A)` and extending by zero on {lean}`π.essentialSubspaceᗮ`. -/
 def nonUnitalMultiplierExtension : 𝓜(ℂ, A) →⋆ₙₐ[ℂ] (H →L[ℂ] H) :=
   π.essentialSubspace.extendByZero.comp
     (π.restrictEssentialSubspace.multiplierExtension
       π.isNondegenerate_restrictEssentialSubspace).toNonUnitalStarAlgHom
 
-/-- Explicit formula for `π.nonUnitalMultiplierExtension` as extension by zero of the multiplier
-extension on `π.essentialSubspace`. -/
+/-- Explicit formula for {lean}`π.nonUnitalMultiplierExtension` as extension by zero of the
+multiplier extension on {lean}`π.essentialSubspace`. -/
 theorem nonUnitalMultiplierExtension_eq_extendByZero (m : 𝓜(ℂ, A)) :
     π.nonUnitalMultiplierExtension m =
       π.essentialSubspace.extendByZero
@@ -67,37 +69,38 @@ theorem nonUnitalMultiplierExtension_eq_extendByZero (m : 𝓜(ℂ, A)) :
           π.isNondegenerate_restrictEssentialSubspace m) :=
   (rfl)
 
-/-- Defining left-multiplication identity for `π.nonUnitalMultiplierExtension`. -/
+/-- Defining left-multiplication identity for {lean}`π.nonUnitalMultiplierExtension`. -/
 @[simp]
 theorem nonUnitalMultiplierExtension_mul_eq_fst (m : 𝓜(ℂ, A)) (a : A) :
     π.nonUnitalMultiplierExtension m * π a = π (m.fst a) := by
   rw [nonUnitalMultiplierExtension_eq_extendByZero, ← π.extendByZero_restrictEssentialSubspace a,
     ← map_mul, multiplierExtension_mul_eq_fst, π.extendByZero_restrictEssentialSubspace]
 
-/-- Right-multiplication identity for `π.nonUnitalMultiplierExtension`. -/
+/-- Right-multiplication identity for {lean}`π.nonUnitalMultiplierExtension`. -/
 @[simp]
 theorem mul_nonUnitalMultiplierExtension_eq_snd (m : 𝓜(ℂ, A)) (a : A) :
     π a * π.nonUnitalMultiplierExtension m = π (m.snd a) := by
   rw [nonUnitalMultiplierExtension_eq_extendByZero, ← π.extendByZero_restrictEssentialSubspace a,
     ← map_mul, mul_multiplierExtension_eq_snd, π.extendByZero_restrictEssentialSubspace]
 
-/-- `π.nonUnitalMultiplierExtension m` sends `π a ξ` to `π (m.fst a) ξ`. -/
+/-- {lean}`π.nonUnitalMultiplierExtension m` sends {lean}`π a ξ` to {lean}`π (m.fst a) ξ`. -/
 @[simp]
 theorem nonUnitalMultiplierExtension_apply_apply (m : 𝓜(ℂ, A)) (a : A) (ξ : H) :
     π.nonUnitalMultiplierExtension m (π a ξ) = π (m.fst a) ξ :=
   congr($(π.nonUnitalMultiplierExtension_mul_eq_fst m a) ξ)
 
-/-- `π.nonUnitalMultiplierExtension m` vanishes on `π.essentialSubspaceᗮ`. -/
+/-- {lean}`π.nonUnitalMultiplierExtension m` vanishes on {lean}`π.essentialSubspaceᗮ`. -/
 theorem nonUnitalMultiplierExtension_apply_eq_zero (m : 𝓜(ℂ, A)) {ξ : H}
     (hξ : ξ ∈ π.essentialSubspaceᗮ) : π.nonUnitalMultiplierExtension m ξ = 0 :=
   π.essentialSubspace.extendByZero_apply_of_mem_orthogonal _ hξ
 
-/-- Every operator `π.nonUnitalMultiplierExtension m` maps `H` into `π.essentialSubspace`. -/
+/-- Every operator {lean}`π.nonUnitalMultiplierExtension m` maps {lean}`H` into
+{lean}`π.essentialSubspace`. -/
 theorem nonUnitalMultiplierExtension_apply_mem_essentialSubspace (m : 𝓜(ℂ, A)) (ξ : H) :
     π.nonUnitalMultiplierExtension m ξ ∈ π.essentialSubspace :=
   π.essentialSubspace.extendByZero_apply_mem _ ξ
 
-/-- Uniqueness characterization of `π.nonUnitalMultiplierExtension m`. -/
+/-- Uniqueness characterization of {lean}`π.nonUnitalMultiplierExtension m`. -/
 theorem eq_nonUnitalMultiplierExtension_iff {m : 𝓜(ℂ, A)} {T : H →L[ℂ] H} :
     T = π.nonUnitalMultiplierExtension m ↔
       (∀ a, T * π a = π (m.fst a)) ∧ (∀ ξ ∈ π.essentialSubspaceᗮ, T ξ = 0) :=
@@ -107,21 +110,22 @@ theorem eq_nonUnitalMultiplierExtension_iff {m : 𝓜(ℂ, A)} {T : H →L[ℂ] 
       (fun a => by rw [hmul, π.nonUnitalMultiplierExtension_mul_eq_fst])
       (fun ξ hξ => by rw [horth ξ hξ, π.nonUnitalMultiplierExtension_apply_eq_zero m hξ])⟩
 
-/-- `π.nonUnitalMultiplierExtension` restricts to `π` on `A`. -/
+/-- {lean}`π.nonUnitalMultiplierExtension` restricts to {lean}`π` on {lean}`A`. -/
 @[simp]
 theorem nonUnitalMultiplierExtension_coe (a : A) :
     π.nonUnitalMultiplierExtension (a : 𝓜(ℂ, A)) = π a := by
   simp [nonUnitalMultiplierExtension]
 
-/-- `π.nonUnitalMultiplierExtension` sends `1 : 𝓜(ℂ, A)` to the orthogonal projection onto
-`π.essentialSubspace`. -/
+/-- {lean}`π.nonUnitalMultiplierExtension` sends $`1 : \mathcal{M}(\mathbb{C}, A)` to the orthogonal
+projection onto {lean}`π.essentialSubspace`. -/
 @[simp]
 theorem nonUnitalMultiplierExtension_one :
     π.nonUnitalMultiplierExtension 1 = π.essentialSubspace.starProjection := by
   simp [nonUnitalMultiplierExtension]
 
-/-- Along any eventually norm-bounded net `e` with `e * a → a` for all `a : A`, `π (m.fst e)`
-converges strongly on all of `H` to `π.nonUnitalMultiplierExtension m`. -/
+/-- Along any eventually norm-bounded net $`e` with $`e \cdot a \to a` for all $`a : A`,
+{lean}`fun e : A => π (m.fst e)` converges strongly on all of {lean}`H` to
+{lean}`π.nonUnitalMultiplierExtension m`. -/
 theorem tendsto_nonUnitalMultiplierExtension_apply {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) (m : 𝓜(ℂ, A)) (ξ : H) :
     Tendsto (fun e => π (m.fst e) ξ) l (𝓝 (π.nonUnitalMultiplierExtension m ξ)) := by
@@ -134,7 +138,7 @@ theorem tendsto_nonUnitalMultiplierExtension_apply {l : Filter A} [l.NeBot] {C :
     Submodule.coe_orthogonalProjectionOnto_apply, π.apply_starProjection_essentialSubspace]
 
 /-- Strict left continuity of a norm-bounded family of multipliers implies strong continuity under
-`π.nonUnitalMultiplierExtension`. -/
+{lean}`π.nonUnitalMultiplierExtension`. -/
 theorem continuous_nonUnitalMultiplierExtension_apply {X : Type*} [TopologicalSpace X]
     {u : X → 𝓜(ℂ, A)} (hu : ∀ a, Continuous fun x => (u x).fst a) {C : ℝ}
     (hC : ∀ x, ‖u x‖ ≤ C) (ξ : H) :
@@ -144,8 +148,8 @@ theorem continuous_nonUnitalMultiplierExtension_apply {X : Type*} [TopologicalSp
     continuous_multiplierExtension_apply π.isNondegenerate_restrictEssentialSubspace
       hu hC (π.essentialSubspace.orthogonalProjectionOnto ξ)
 
-/-- When `π` is nondegenerate, `π.nonUnitalMultiplierExtension` agrees with the unital extension
-`π.multiplierExtension hπ`. -/
+/-- When {lean}`π` is nondegenerate, {lean}`π.nonUnitalMultiplierExtension` agrees with the unital
+extension {lean}`π.multiplierExtension hπ`. -/
 theorem nonUnitalMultiplierExtension_eq_multiplierExtension (hπ : π.IsNondegenerate)
     (m : 𝓜(ℂ, A)) : π.nonUnitalMultiplierExtension m = π.multiplierExtension hπ m :=
   (eq_multiplierExtension_iff hπ).2 (π.nonUnitalMultiplierExtension_mul_eq_fst m)

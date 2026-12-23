@@ -6,32 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.CStarAlgebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic and continuity laws of the coefficient action on C⋆-modules
 
 The inner-product axioms force the given coefficient action to be additive, associative,
-and compatible with complex scalars. For a right Hilbert `B`-module, take `A = Bᵐᵒᵖ`:
-then associativity of the left `A`-action gives the usual right-action law.
+and compatible with complex scalars. For a right Hilbert $`B`-module, take $`A = B^{mop}`:
+then associativity of the left $`A`-action gives the usual right-action law.
 
-The structures here are reducible non-instances, preserving the caller's existing `SMul A E`.
-Install them locally, for example with `letI := CStarModule.module A E` when `A` is unital,
-to use the ordinary module laws. For nonunital coefficients, use `distribSMul`,
-`smulWithZero`, and `semigroupAction`, together with `add_smul`, `neg_smul`, `sub_smul`,
-and `sum_smul`. Keeping these structures explicit avoids a typeclass-search cycle through
-the action required by `CStarModule` itself.
-Neither completeness nor the analytic C⋆-algebra axioms are needed for these algebraic laws.
+The structures here are reducible non-instances, preserving the caller's existing
+{forward_lean}`SMul A E`. Install them locally, for example with
+{tactic}`letI := CStarModule.module A E` when $`A` is unital, to use the ordinary module laws. For
+nonunital coefficients, use {forward (full := CStarModule.distribSMul)}`distribSMul`,
+{forward (full := CStarModule.smulWithZero)}`smulWithZero`, and
+{forward (full := CStarModule.semigroupAction)}`semigroupAction`, together with {name}`add_smul`,
+{name}`neg_smul`, {name}`sub_smul`, and {forward (full := CStarModule.sum_smul)}`sum_smul`. Keeping
+these structures explicit avoids a typeclass-search cycle through the action required by
+{name}`CStarModule` itself. Neither completeness nor the analytic C⋆-algebra axioms are needed for
+these algebraic laws.
 
-Over a (possibly nonunital) C⋆-algebra `A`, combining the algebraic laws with the norm bound
-`CStarModule.norm_smul_le` packages scalar multiplication by `a : A` as a bounded `ℂ`-linear
-operator `CStarModule.smulCLM` of operator norm at most `‖a‖` (`CStarModule.norm_smulCLM_le`),
-giving continuity of the coefficient action (`CStarModule.continuousConstSMul`).
+Over a (possibly nonunital) C⋆-algebra $`A`, combining the algebraic laws with the norm bound
+{name}`CStarModule.norm_smul_le` packages scalar multiplication by $`a : A` as a bounded
+$`\mathbb{C}`-linear operator {forward}`CStarModule.smulCLM` of operator norm at most $`\|a\|`
+({forward}`CStarModule.norm_smulCLM_le`), giving continuity of the coefficient action
+({forward}`CStarModule.continuousConstSMul`).
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
 -/
 
 public section
@@ -113,7 +120,7 @@ theorem isScalarTower [IsScalarTower ℂ A A] : IsScalarTower ℂ A E where
     simp [smul_mul_assoc]
 
 /-- The coefficient action commutes with complex scaling of vectors.
-After installing this class locally, `letI := SMulCommClass.symm ℂ A E` supplies the
+After installing this class locally, {tactic}`letI := SMulCommClass.symm ℂ A E` supplies the
 reverse class for consumers such as linear action maps and pointwise submodule actions. -/
 theorem smulCommClass [SMulCommClass ℂ A A] : SMulCommClass ℂ A E where
   smul_comm c a x := by
@@ -144,8 +151,8 @@ section SmulCLM
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
 
-/-- Scalar multiplication by `a : A` on a Hilbert `A`-module `E` as a continuous `ℂ`-linear map,
-with operator norm at most `‖a‖`. -/
+/-- Scalar multiplication by $`a : A` on a Hilbert {lean}`A`-module {lean}`E` as a continuous
+$`\mathbb{C}`-linear map, with operator norm at most $`\|a\|`. -/
 noncomputable def smulCLM (a : A) : E →L[ℂ] E :=
   LinearMap.mkContinuous
     { toFun := (a • ·)
@@ -161,7 +168,8 @@ theorem norm_smulCLM_le (a : A) : ‖smulCLM (E := E) a‖ ≤ ‖a‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg a) _
 
 variable (A E) in
-/-- Coefficient multiplication on a Hilbert `A`-module is continuous in the module variable. -/
+/-- Coefficient multiplication on a Hilbert {lean}`A`-module is continuous in the module variable.
+-/
 theorem continuousConstSMul : ContinuousConstSMul A E where
   continuous_const_smul a := (smulCLM (E := E) a).continuous
 

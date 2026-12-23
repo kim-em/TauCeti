@@ -8,28 +8,34 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Unitization
 public import TauCeti.Analysis.CStarAlgebra.Projection.Perturbation
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy invariance of `K₀` of C⋆-algebras
+# Homotopy invariance of $`K_0` of C⋆-algebras
 
-Let `B` be a C⋆-algebra, possibly without unit, and let `φ_t : A → B` be a family of star
-homomorphisms out of a star algebra `A`, indexed by a preconnected space `X` (for instance the unit
-interval), that is **pointwise continuous**: `t ↦ φ_t(a)` is continuous for every `a`. For a matrix
-projection `p` over `A`, the entrywise images `φ_t(p)` form a continuous family of projections over
-`B`, so any two of them are Murray–von Neumann equivalent
-(`Continuous.isMurrayVonNeumannEquivalent`). Hence all the `φ_t` induce the same homomorphism on
-the projection monoid `V(A)` (`TauCeti.ProjectionMonoid.map_eq_of_continuous`) and on its
-Grothendieck group (`TauCeti.ProjectionKZero.map_eq_of_continuous`).
+Let $`B` be a C⋆-algebra, possibly without unit, and let $`\varphi_t : A \to B` be a family of star
+homomorphisms out of a star algebra $`A`, indexed by a preconnected space $`X` (for instance the
+unit interval), that is *pointwise continuous*: $`t \mapsto \varphi_t(a)` is continuous for every
+$`a`. For a matrix projection $`p` over $`A`, the entrywise images $`\varphi_t(p)` form a continuous
+family of projections over $`B`, so any two of them are Murray–von Neumann equivalent
+({name}`Continuous.isMurrayVonNeumannEquivalent`). Hence all the $`\varphi_t` induce the same
+homomorphism on the projection monoid $`V(A)`
+({forward}`TauCeti.ProjectionMonoid.map_eq_of_continuous`) and on its Grothendieck group
+({forward}`TauCeti.ProjectionKZero.map_eq_of_continuous`).
 
-The unitizations `φ_t⁺ : A⁺ → B⁺` are again pointwise continuous in `t`, so the same holds for the
-`K₀`-group `K₀(A) = ker (K₀(A⁺) → K₀(ℂ))`: **homotopic star homomorphisms induce the same
-homomorphism** `K₀(A) → K₀(B)` (`TauCeti.UnitizationKZero.map_eq_of_continuous`).
+The unitizations $`\varphi_t^+ : A^+ \to B^+` are again pointwise continuous in $`t`, so the same
+holds for the $`K_0`-group $`K_0(A) = \ker (K_0(A^+) \to K_0(\mathbb{C}))`: *homotopic star
+homomorphisms induce the same homomorphism* $`K_0(A) \to K_0(B)`
+({forward}`TauCeti.UnitizationKZero.map_eq_of_continuous`).
 
 ## Main statements
 
-* `TauCeti.ProjectionMonoid.map_eq_of_continuous`, `TauCeti.ProjectionKZero.map_eq_of_continuous`:
-  homotopy invariance on `V(A)` and its Grothendieck group.
-* `TauCeti.UnitizationKZero.map_eq_of_continuous`: homotopy invariance of `K₀`.
+* {forward}`TauCeti.ProjectionMonoid.map_eq_of_continuous`,
+  {forward}`TauCeti.ProjectionKZero.map_eq_of_continuous`: homotopy invariance on $`V(A)` and its
+  Grothendieck group.
+* {forward}`TauCeti.UnitizationKZero.map_eq_of_continuous`: homotopy invariance of $`K_0`.
 -/
 
 public section
@@ -45,7 +51,7 @@ variable {A : Type*} [NonUnitalSemiring A] [StarRing A]
 
 namespace ProjectionMonoid
 
-/-- **Homotopy invariance on `V(A)`.** A pointwise continuous family `φ` of star homomorphisms
+/-- *Homotopy invariance on $`V(A)`.* A pointwise continuous family {lean}`φ` of star homomorphisms
 into a C⋆-algebra, indexed by a preconnected space, induces the same homomorphism of projection
 monoids at any two parameters. -/
 theorem map_eq_of_continuous {φ : X → A →⋆ₙ+* B} (hφ : ∀ a, Continuous fun t ↦ φ t a)
@@ -62,9 +68,9 @@ end ProjectionMonoid
 
 namespace ProjectionKZero
 
-/-- **Homotopy invariance on the Grothendieck group of `V(A)`.** A pointwise continuous family `φ`
-of star homomorphisms into a C⋆-algebra, indexed by a preconnected space, induces the same
-homomorphism `ProjectionKZero A →+ ProjectionKZero B` at any two parameters. -/
+/-- *Homotopy invariance on the Grothendieck group of $`V(A)`.* A pointwise continuous family
+{lean}`φ` of star homomorphisms into a C⋆-algebra, indexed by a preconnected space, induces the same
+homomorphism {lean}`ProjectionKZero A →+ ProjectionKZero B` at any two parameters. -/
 theorem map_eq_of_continuous {φ : X → A →⋆ₙ+* B} (hφ : ∀ a, Continuous fun t ↦ φ t a)
     (x y : X) : map (φ x) = map (φ y) :=
   Algebra.GrothendieckAddGroup.addHom_ext fun v ↦ by
@@ -79,9 +85,9 @@ namespace UnitizationKZero
 variable {A : Type*} [NonUnitalSemiring A] [StarRing A] [Module ℂ A] [IsScalarTower ℂ A A]
   [SMulCommClass ℂ A A] [StarModule ℂ A]
 
-/-- **Homotopy invariance of `K₀`.** A pointwise continuous family `φ` of star homomorphisms
+/-- *Homotopy invariance of $`K_0`.* A pointwise continuous family {lean}`φ` of star homomorphisms
 into a C⋆-algebra, possibly without unit, indexed by a preconnected space, induces the same
-homomorphism `K₀(A) →+ K₀(B)` at any two parameters. -/
+homomorphism of additive groups from $`K_0(A)` to $`K_0(B)` at any two parameters. -/
 theorem map_eq_of_continuous {φ : X → A →⋆ₙₐ[ℂ] B} (hφ : ∀ a, Continuous fun t ↦ φ t a)
     (x y : X) : map (φ x) = map (φ y) := by
   -- The unitizations `(r, a) ↦ (r, φ t a)` are pointwise continuous in `t`.

@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate
 public import TauCeti.Analysis.InnerProductSpace.HilbertSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert direct sums of representations
 
-A family of representations `π i : A →⋆ₙₐ[ℂ] (H i →L[ℂ] H i)` of a possibly nonunital
-C⋆-algebra `A`, indexed by an arbitrary type, has a direct sum `⊕ π i` acting coordinatewise on
-the Hilbert direct sum `lp H 2`, following the model of `ContRepresentation.hilbertSum`. Each
-`π i a` has norm at most `‖a‖`, so the summands are uniformly bounded and `⊕ π i a` is Mathlib's
-`lp.mapCLM`; its compatibility with adjoints (Tau Ceti's `lp.adjoint_mapCLM`) makes `⊕ π i` a
-star homomorphism.
+A family of representations $`\pi i`, a non-unital $`\star`-homomorphism from $`A` to the continuous
+$`\mathbb{C}`-linear operators on $`H i` of a possibly nonunital C⋆-algebra $`A`, indexed by an
+arbitrary type, has a direct sum $`\oplus \pi i` acting coordinatewise on the Hilbert direct sum
+$`\operatorname{lp}(H, 2)`, following the model of
+{name (scope := "TauCeti.RepresentationTheory.Continuous.Unitary.HilbertSum")}`ContRepresentation.hilbertSum`.
+Each $`\pi i a` has norm at most $`\|a\|`, so the summands are uniformly bounded and
+$`\oplus \pi i a` is Mathlib's {name}`lp.mapCLM`; its compatibility with adjoints (Tau Ceti's
+{name}`lp.adjoint_mapCLM`) makes $`\oplus \pi i` a star homomorphism.
 
-The direct sum has norm `‖(⊕ π i) a‖ = ⨆ i, ‖π i a‖`, it is injective (faithful) exactly when the
-family jointly separates the points of `A`, and it is nondegenerate exactly when every summand is.
-In particular, summing a point-separating family of nondegenerate representations (such as the GNS
-representations of all states or positive functionals) yields a single faithful nondegenerate
-representation.
+The direct sum has norm $`\|(\oplus \pi i) a\| = \sup_i \|\pi i a\|`, it is injective (faithful)
+exactly when the family jointly separates the points of $`A`, and it is nondegenerate exactly when
+every summand is. In particular, summing a point-separating family of nondegenerate representations
+(such as the GNS representations of all states or positive functionals) yields a single faithful
+nondegenerate representation.
 
 ## Main declarations
 
-* `NonUnitalStarAlgHom.hilbertSum`: the direct sum `⊕ π i` of a family of representations, with
-  coordinate, `lp.evalCLM`, `lp.single`, injectivity-on-families, and composition lemmas.
-* `NonUnitalStarAlgHom.norm_hilbertSum_apply`: `‖(⊕ π i) a‖ = ⨆ i, ‖π i a‖`.
-* `NonUnitalStarAlgHom.injective_hilbertSum_iff`: `⊕ π i` is faithful exactly when no nonzero
-  `a` is killed by every `π i`.
-* `NonUnitalStarAlgHom.isNondegenerate_hilbertSum_iff`: `⊕ π i` is nondegenerate exactly when
-  every `π i` is.
+* {forward}`NonUnitalStarAlgHom.hilbertSum`: the direct sum $`\oplus \pi i` of a family of
+  representations, with coordinate, {name}`lp.evalCLM`, {name}`lp.single`, injectivity-on-families,
+  and composition lemmas.
+* {forward}`NonUnitalStarAlgHom.norm_hilbertSum_apply`:
+  $`\|(\oplus \pi i) a\| = \sup_i \|\pi i a\|`.
+* {forward}`NonUnitalStarAlgHom.injective_hilbertSum_iff`: $`\oplus \pi i` is faithful exactly when
+  no nonzero $`a` is killed by every $`\pi i`.
+* {forward}`NonUnitalStarAlgHom.isNondegenerate_hilbertSum_iff`: $`\oplus \pi i` is nondegenerate
+  exactly when every $`\pi i` is.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer GTM 96, 1990, §II.1, §VIII.5.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, Academic Press, 1990, Section 3.4.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer GTM 96, 1990, §II.1, §VIII.5.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, Academic Press, 1990, Section 3.4.
 -/
 
 public section
@@ -53,8 +60,8 @@ section
 
 variable (π : ∀ i, A →⋆ₙₐ[ℂ] (H i →L[ℂ] H i))
 
-/-- The **Hilbert direct sum** `⊕ π i` of a family of representations of a C⋆-algebra, acting
-coordinatewise on `lp H 2`: `(⊕ π i) a x = (π i a (x i))ᵢ`. -/
+/-- The *Hilbert direct sum* $`\oplus \pi i` of a family of representations of a C⋆-algebra, acting
+coordinatewise on {lean}`lp H 2`: $`(\oplus \pi i) a x = (\pi i a (x i))_i`. -/
 def hilbertSum : A →⋆ₙₐ[ℂ] (lp H 2 →L[ℂ] lp H 2) where
   toFun a := lp.mapCLM 2 (fun i => π i a) (norm_nonneg a) fun i => norm_apply_le (π i) a
   map_zero' := by ext x i; simp
@@ -67,7 +74,8 @@ def hilbertSum : A →⋆ₙₐ[ℂ] (lp H 2 →L[ℂ] lp H 2) where
     ext x i
     simp [← ContinuousLinearMap.star_eq_adjoint, map_star]
 
-/-- The direct sum `⊕ π i a` is the coordinatewise operator `lp.mapCLM` of the family `π i a`. -/
+/-- The direct sum $`\oplus \pi i a` is the coordinatewise operator {name}`lp.mapCLM` of the family
+$`\pi i a`. -/
 theorem hilbertSum_apply (a : A) :
     hilbertSum π a =
       lp.mapCLM 2 (fun i => π i a) (norm_nonneg a) fun i => norm_apply_le (π i) a :=
@@ -79,7 +87,7 @@ theorem hilbertSum_apply_apply (a : A) (x : lp H 2) (i : ι) :
     hilbertSum π a x i = π i a (x i) := by
   simp [hilbertSum_apply]
 
-/-- Precomposing a Hilbert direct sum with a `⋆`-homomorphism is the Hilbert direct sum of the
+/-- Precomposing a Hilbert direct sum with a $`\star`-homomorphism is the Hilbert direct sum of the
 precomposed summands. -/
 @[simp]
 theorem hilbertSum_comp {A' : Type*} [NonUnitalCStarAlgebra A'] (f : A' →⋆ₙₐ[ℂ] A) :
@@ -87,22 +95,22 @@ theorem hilbertSum_comp {A' : Type*} [NonUnitalCStarAlgebra A'] (f : A' →⋆�
   ext a x i
   simp
 
-/-- Coordinate evaluation intertwines `hilbertSum π a` with `π i a`. -/
+/-- Coordinate evaluation intertwines {lean}`hilbertSum π a` with {lean}`π i a`. -/
 @[simp]
 theorem evalCLM_comp_hilbertSum_apply (a : A) (i : ι) :
     lp.evalCLM ℂ H 2 i ∘L hilbertSum π a = π i a ∘L lp.evalCLM ℂ H 2 i := by
   rw [hilbertSum_apply]
   exact lp.evalCLM_comp_mapCLM _ _ _ i
 
-/-- The direct sum of representations maps the coordinate vector `single i ξ` to
-`single i (π i a ξ)`. -/
+/-- The direct sum of representations maps the coordinate vector {lean}`lp.single 2 i ξ` to
+{lean}`lp.single 2 i (π i a ξ)`. -/
 @[simp]
 theorem hilbertSum_apply_single [DecidableEq ι] (a : A) (i : ι) (ξ : H i) :
     hilbertSum π a (lp.single 2 i ξ) = lp.single 2 i (π i a ξ) := by
   simp [hilbertSum_apply]
 
-/-- **Norm of a direct sum of representations.** `‖(⊕ π i) a‖ = ⨆ i, ‖π i a‖`, which is `0` for an
-empty family. -/
+/-- *Norm of a direct sum of representations.* $`\|(\oplus \pi i) a\| = \sup_i \|\pi i a\|`, which
+is $`0` for an empty family. -/
 theorem norm_hilbertSum_apply (a : A) : ‖hilbertSum π a‖ = ⨆ i, ‖π i a‖ := by
   simp [hilbertSum_apply, lp.norm_mapCLM]
 
@@ -112,18 +120,18 @@ theorem hilbertSum_apply_eq_zero_iff {a : A} : hilbertSum π a = 0 ↔ ∀ i, π
   rw [hilbertSum_apply, ← lp.mapCLM_zero (p := 2) (le_refl (0 : ℝ)) (fun i => by simp),
     lp.mapCLM_inj, funext_iff]
 
-/-- **Faithfulness of a direct sum.** The direct sum of representations is injective exactly when
-the summands jointly separate points: no nonzero `a` is killed by every `π i`. -/
+/-- *Faithfulness of a direct sum.* The direct sum of representations is injective exactly when
+the summands jointly separate points: no nonzero $`a` is killed by every $`\pi i`. -/
 theorem injective_hilbertSum_iff :
     Function.Injective (hilbertSum π) ↔ ∀ a, (∀ i, π i a = 0) → a = 0 := by
   simp [injective_iff_map_eq_zero]
 
-/-- If one summand `π i` is injective, then `hilbertSum π` is injective. -/
+/-- If one summand {lean}`π i` is injective, then {lean}`hilbertSum π` is injective. -/
 theorem injective_hilbertSum_of_injective (i : ι) (hi : Function.Injective (π i)) :
     Function.Injective (hilbertSum π) :=
   (injective_hilbertSum_iff π).2 fun _ h => hi (by rw [h i, map_zero])
 
-/-- **Nondegeneracy of a direct sum.** The direct sum of representations is nondegenerate exactly
+/-- *Nondegeneracy of a direct sum.* The direct sum of representations is nondegenerate exactly
 when every summand is. -/
 @[simp]
 theorem isNondegenerate_hilbertSum_iff :
@@ -138,7 +146,7 @@ theorem isNondegenerate_hilbertSum_iff :
 
 end
 
-/-- `hilbertSum` is injective as a map on families of representations. -/
+/-- {name}`hilbertSum` is injective as a map on families of representations. -/
 theorem hilbertSum_injective :
     Function.Injective
       (hilbertSum : (∀ i, A →⋆ₙₐ[ℂ] (H i →L[ℂ] H i)) → A →⋆ₙₐ[ℂ] (lp H 2 →L[ℂ] lp H 2)) := by

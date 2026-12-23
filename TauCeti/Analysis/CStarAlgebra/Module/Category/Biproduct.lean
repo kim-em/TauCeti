@@ -10,12 +10,14 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Pi
 public import TauCeti.Analysis.CStarAlgebra.Module.Category.Basic
 public import TauCeti.CategoryTheory.Dagger.Biproduct
 
+set_option doc.verso true
+
 /-!
 # Direct sums of Hilbert C⋆-modules are orthogonal sums
 
 For a finite family `F` of complete Hilbert C⋆-modules over a C⋆-algebra `A`, the direct sum
 `C⋆ᵐᵒᵈ(A, Π j, F j)`, with inner product `⟪x, y⟫_A = ∑ j, ⟪x j, y j⟫_A`, is an orthogonal sum of
-`F` in the C*-category `TauCeti.HilbertModuleCat A`. Its bicone
+`F` in the C\*-category `TauCeti.HilbertModuleCat A`. Its bicone
 `TauCeti.HilbertModuleCat.piBicone F` has the coordinate inclusions
 `TauCeti.AdjointableMap.single` as inclusions and their adjoints, the coordinate projections, as
 projections. Since the range projections of the inclusions sum to the identity, this is a limit
@@ -25,7 +27,7 @@ Hence `HilbertModuleCat A` has finite orthogonal sums, so it has finite biproduc
 orthogonal sums of a finite family are unitarily isomorphic
 (`CategoryTheory.Limits.Bicone.IsOrthogonal.isUnitary_conePointUniqueUpToIso_hom`). Together with
 the zero module as a zero object (`TauCeti.HilbertModuleCat.isZero_of_subsingleton`), this gives
-the finite orthogonal sums of the C*-category of Hilbert C⋆-modules.
+the finite orthogonal sums of the C\*-category of Hilbert C⋆-modules.
 
 ## Main declarations
 
@@ -37,8 +39,8 @@ the finite orthogonal sums of the C*-category of Hilbert C⋆-modules.
 
 ## References
 
-* P. D. Mitchener, *C*-categories*, Proc. London Math. Soc. 84 (2002), 375–404, Example 2.4.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
+* P. D. Mitchener, _C\*-categories_, Proc. London Math. Soc. 84 (2002), 375–404, Example 2.4.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
 -/
 
 public section
@@ -59,7 +61,7 @@ section Fintype
 
 variable [Fintype J] [DecidableEq J] (F : J → HilbertModuleCat.{max w v} A)
 
-/-- The direct sum `C⋆ᵐᵒᵈ(A, Π j, F j)` of a finite family of Hilbert C⋆-modules, as a bicone
+/-- The direct sum {lean}`C⋆ᵐᵒᵈ(A, Π j, F j)` of a finite family of Hilbert C⋆-modules, as a bicone
 whose inclusions are the coordinate inclusions and whose projections are their adjoints, the
 coordinate projections. -/
 @[expose] def piBicone : Bicone F where
@@ -72,7 +74,7 @@ coordinate projections. -/
       exact hom_ext (AdjointableMap.adjoint_single_comp_single j)
     · exact hom_ext (AdjointableMap.adjoint_single_comp_single_of_ne h)
 
-/-- The point of the direct-sum bicone is the direct sum `C⋆ᵐᵒᵈ(A, Π j, F j)`. -/
+/-- The point of the direct-sum bicone is the direct sum {lean}`C⋆ᵐᵒᵈ(A, Π j, F j)`. -/
 @[simp] theorem piBicone_pt : (piBicone F).pt = of A C⋆ᵐᵒᵈ(A, Π j, F j) := (rfl)
 
 /-- The projections of the direct-sum bicone are the coordinate projections. -/

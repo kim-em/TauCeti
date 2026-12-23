@@ -11,18 +11,20 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import TauCeti.Analysis.CStarAlgebra.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # Lower semicontinuity, semifiniteness and density of traces
 
 For a trace `τ : B → ℝ≥0∞` on a C⋆-algebra `B` (`TauCeti.IsTrace`) we consider three regularity
 conditions:
 
-* `τ` is **lower semicontinuous** when it is `LowerSemicontinuousOn` the positive cone `B₊` for
+* `τ` is *lower semicontinuous* when it is `LowerSemicontinuousOn` the positive cone `B₊` for
   the norm topology;
-* `τ` is **semifinite** (`TauCeti.IsSemifinite`) when
+* `τ` is *semifinite* (`TauCeti.IsSemifinite`) when
   `τ(x) = sup{τ(y) : y ∈ B₊, y ≤ x, τ(y) < ∞}` for every `x ∈ B₊` (Dixmier 1963, Définition 2,
   p. 224);
-* `τ` is **densely defined** (`TauCeti.IsDenselyDefined`) when `𝔪_τ⁺` is dense in `B₊`.
+* `τ` is *densely defined* (`TauCeti.IsDenselyDefined`) when `𝔪_τ⁺` is dense in `B₊`.
 
 For a lower semicontinuous trace and an increasing sequence or net `xᵢ → x` of positive elements
 converging in norm, `τ(xᵢ) → τ(x)` (`TauCeti.IsTrace.tendsto_comp_of_monotone`, Dixmier 1963,
@@ -47,7 +49,7 @@ The case `p = 2` gives lower semicontinuity of `b ↦ τ(b⋆b)`.
 
 ## References
 
-* Jacques Dixmier, *Traces sur les C*-algèbres*, Ann. Inst. Fourier (Grenoble) 13 (1963),
+* Jacques Dixmier, _Traces sur les C\*-algèbres_, Ann. Inst. Fourier (Grenoble) 13 (1963),
   219–262. Chapitre I: Définition 2, p. 224; Remarque 2, p. 225.
 -/
 
@@ -61,28 +63,28 @@ namespace TauCeti
 variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {τ : B → ℝ≥0∞}
 
-/-- A trace is **semifinite** if `τ(x) = sup{τ(y) : y ∈ B₊, y ≤ x, τ(y) < ∞}` for every `x ∈ B₊`
-(Dixmier 1963, Définition 2, p. 224). -/
+/-- A trace is *semifinite* if $`\tau(x) = \sup\{\tau(y) : y \in B_+,\ y \le x,\ \tau(y) < \infty\}`
+for every $`x \in B_+` (Dixmier 1963, Définition 2, p. 224). -/
 def IsSemifinite (τ : B → ℝ≥0∞) : Prop :=
   ∀ ⦃x : B⦄, 0 ≤ x → τ x = ⨆ (y : B) (_ : 0 ≤ y ∧ y ≤ x ∧ τ y < ∞), τ y
 
-/-- A trace is **densely defined** if its finite part `𝔪_τ⁺` is dense in `B₊`. -/
+/-- A trace is *densely defined* if its finite part $`\mathfrak{m}_{\tau}^+` is dense in $`B_+`. -/
 def IsDenselyDefined (τ : B → ℝ≥0∞) : Prop :=
   {x : B | 0 ≤ x} ⊆ closure (finitePart τ)
 
 omit [StarOrderedRing B] in
-/-- Unfolds `IsSemifinite`. -/
+/-- Unfolds {name}`IsSemifinite`. -/
 theorem isSemifinite_iff :
     IsSemifinite τ ↔ ∀ ⦃x : B⦄, 0 ≤ x → τ x = ⨆ (y : B) (_ : 0 ≤ y ∧ y ≤ x ∧ τ y < ∞), τ y :=
   Iff.rfl
 
 omit [StarOrderedRing B] in
-/-- Unfolds `IsDenselyDefined`. -/
+/-- Unfolds {name}`IsDenselyDefined`. -/
 theorem isDenselyDefined_iff : IsDenselyDefined τ ↔ {x : B | 0 ≤ x} ⊆ closure (finitePart τ) :=
   Iff.rfl
 
 omit [StarOrderedRing B] in
-/-- A trace finite on `B₊` is densely defined. -/
+/-- A trace finite on $`B_+` is densely defined. -/
 theorem isDenselyDefined_of_lt_top (hfin : ∀ x : B, 0 ≤ x → τ x < ∞) : IsDenselyDefined τ :=
   fun x hx ↦ subset_closure (mem_finitePart.2 ⟨hx, hfin x hx⟩)
 
@@ -94,21 +96,22 @@ theorem _root_.LowerSemicontinuousOn.comp_abs_nnrpow
   exact hlsc.comp ((CFC.continuousOn_nnrpow p).comp CFC.continuous_abs.continuousOn
     fun b _ ↦ CFC.abs_nonneg b) fun _ _ ↦ CFC.nnrpow_nonneg
 
-/-- If `τ` is lower semicontinuous on `B₊`, then `x ↦ τ(x⋆x)` is lower semicontinuous on `B`. -/
+/-- If {lean}`τ` is lower semicontinuous on $`B_+`, then {lean}`fun x : B ↦ τ (star x * x)` is lower
+semicontinuous on {lean}`B`. -/
 theorem lowerSemicontinuous_star_mul_self (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x}) :
     LowerSemicontinuous fun x : B ↦ τ (star x * x) := by
   simpa only [CFC.abs_nnrpow_two] using hlsc.comp_abs_nnrpow 2
 
 namespace IsTrace
 
-/-- A trace finite on `B₊` is semifinite. -/
+/-- A trace finite on $`B_+` is semifinite. -/
 theorem isSemifinite_of_lt_top (hτ : IsTrace τ) (hfin : ∀ x : B, 0 ≤ x → τ x < ∞) :
     IsSemifinite τ :=
   fun x hx ↦ le_antisymm (le_iSup₂_of_le x ⟨hx, le_rfl, hfin x hx⟩ le_rfl)
     (iSup₂_le fun _ hy ↦ hτ.mono hy.1 hy.2.1)
 
-/-- For a lower semicontinuous trace and an increasing net `xᵢ → x` of positive elements,
-`τ(x) = sup τ(xᵢ)` (Dixmier 1963, Remarque 2, p. 225). -/
+/-- For a lower semicontinuous trace and an increasing net $`x_i \to x` of positive elements,
+$`\tau(x) = \sup \tau(x_i)` (Dixmier 1963, Remarque 2, p. 225). -/
 theorem iSup_eq_of_monotone (hτ : IsTrace τ) (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x})
     {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι] {f : ι → B} (hf : Monotone f)
     (hf₀ : ∀ i, 0 ≤ f i) {x : B} (hx : Tendsto f atTop (𝓝 x)) : ⨆ i, τ (f i) = τ x := by
@@ -120,8 +123,8 @@ theorem iSup_eq_of_monotone (hτ : IsTrace τ) (hlsc : LowerSemicontinuousOn τ 
   obtain ⟨i, hi⟩ := ((hxw.eventually (hlsc x hx₀ y hy)).exists)
   exact hi.trans_le (le_iSup (fun i ↦ τ (f i)) i)
 
-/-- **Continuity along increasing nets.** For a lower semicontinuous trace and an increasing net
-`xᵢ → x` of positive elements, `τ(xᵢ) → τ(x)` (Dixmier 1963, Remarque 2, p. 225). -/
+/-- *Continuity along increasing nets.* For a lower semicontinuous trace and an increasing net
+$`x_i \to x` of positive elements, $`\tau(x_i) \to \tau(x)` (Dixmier 1963, Remarque 2, p. 225). -/
 theorem tendsto_comp_of_monotone (hτ : IsTrace τ) (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x})
     {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι] {f : ι → B} (hf : Monotone f)
     (hf₀ : ∀ i, 0 ≤ f i) {x : B} (hx : Tendsto f atTop (𝓝 x)) :

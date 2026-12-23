@@ -8,32 +8,39 @@ module
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 public import Mathlib.Analysis.CStarAlgebra.Module.Defs
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram matrices in right Hilbert C⋆-modules
 
-A right Hilbert `A`-module is represented, following Mathlib's convention, as
-`CStarModule Aᵐᵒᵖ E`: the right action `x a` is `MulOpposite.op a • x` and the `A`-valued inner
-product is `MulOpposite.unop (inner Aᵐᵒᵖ x y)`. For a finite family `x : n → E`, its Gram matrix
-`CStarMatrix.gram A x` has entries `⟨x i, x j⟩_A` and lies in the C⋆-algebra
-`CStarMatrix n n A`.
+A right Hilbert $`A`-module is represented, following Mathlib's convention, as
+$`\operatorname{CStarModule}(A^{\mathrm{mop}}, E)`: the right action $`x a` is
+{name}`MulOpposite.op` of $`a` acting on $`x`, i.e. $`\operatorname{op}(a) \cdot x` and the
+$`A`-valued inner product is $`\operatorname{unop}(\operatorname{inner}_{A^{\mathrm{mop}}}(x, y))`.
+For a finite family $`x : n \to E`, its Gram matrix {forward}`CStarMatrix.gram` applied to $`A` and
+$`x` has entries $`\langle x i, x j\rangle_A` and lies in the C⋆-algebra
+{forward_lean}`CStarMatrix n n A`.
 
 The Gram matrix is positive. Its quadratic forms are the inner products of the corresponding
-combinations, `∑ i j, (a i)⋆ ⟨x i, x j⟩_A (b j) = ⟨∑ i, x i a i, ∑ j, x j b j⟩_A`, so this follows
-from the quadratic-form criterion `CStarMatrix.nonneg_iff_forall_sum_nonneg`. Positivity of Gram
-matrices is the basic input for positivity of the inner products on interior tensor products and
-for the comparison between finite frames and projections.
+combinations,
+$`\sum_{i,j} a(i)^\star \langle x(i), x(j)\rangle_A\, b(j) = \left\langle \sum_i x(i)\, a(i), \sum_j x(j)\, b(j)\right\rangle_A`,
+so this follows from the quadratic-form criterion {name}`CStarMatrix.nonneg_iff_forall_sum_nonneg`.
+Positivity of Gram matrices is the basic input for positivity of the inner products on interior
+tensor products and for the comparison between finite frames and projections.
 
 ## Main declarations
 
-* `CStarMatrix.gram`: the Gram matrix of a finite family in a right Hilbert C⋆-module.
-* `CStarMatrix.sum_star_mul_gram_mul`: the quadratic forms of a Gram matrix are inner products.
-* `CStarMatrix.gram_nonneg`: Gram matrices are positive.
+* {forward}`CStarMatrix.gram`: the Gram matrix of a finite family in a right Hilbert C⋆-module.
+* {forward}`CStarMatrix.sum_star_mul_gram_mul`: the quadratic forms of a Gram matrix are inner
+  products.
+* {forward}`CStarMatrix.gram_nonneg`: Gram matrices are positive.
 
 ## References
 
-* E. C. Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Lemma 4.2.
-* I. Raeburn and D. P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. C. Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Lemma 4.2.
+* I. Raeburn and D. P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Lemma 2.65.
 -/
 
@@ -45,8 +52,8 @@ namespace CStarMatrix
 
 variable {A E n : Type*}
 
-/-- The Gram matrix `(⟨x i, x j⟩_A)_(i,j)` of a family `x` of vectors in a right Hilbert
-`A`-module `E`, given as `CStarModule Aᵐᵒᵖ E`. -/
+/-- The Gram matrix $`(\langle x i, x j\rangle_A)_{i,j}` of a family {lean}`x` of vectors in a right
+Hilbert {lean}`A`-module {lean}`E`, given as $`\operatorname{CStarModule}(A^{\mathrm{mop}}, E)`. -/
 def gram (A : Type*) [Inner Aᵐᵒᵖ E] (x : n → E) : CStarMatrix n n A :=
   ofMatrix (Matrix.of fun i j => unop (inner Aᵐᵒᵖ (x i) (x j)))
 
@@ -59,9 +66,9 @@ section Algebraic
 variable [NonUnitalSeminormedRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A] [PartialOrder A]
   [AddCommGroup E] [Module ℂ E] [SMul Aᵐᵒᵖ E] [Norm E] [CStarModule Aᵐᵒᵖ E]
 
-/-- The quadratic forms of a Gram matrix are the inner products of the corresponding right
-linear combinations. This only uses the algebraic `CStarModule` axioms, so the coefficients need
-not form a complete C⋆-algebra. -/
+/-- The quadratic forms of a Gram matrix are the inner products of the corresponding right linear
+combinations. This only uses the algebraic {name}`CStarModule` axioms, so the coefficients need not
+form a complete C⋆-algebra. -/
 lemma sum_star_mul_gram_mul [Fintype n] (x : n → E) (a b : n → A) :
     ∑ i, ∑ j, star (a i) * gram A x i j * b j =
       unop (inner Aᵐᵒᵖ (∑ i, op (a i) • x i) (∑ j, op (b j) • x j)) := by

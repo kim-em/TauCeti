@@ -12,51 +12,62 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Integral.CompactlySupported
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-valued integration along Hilbert-space representations
 
-Let `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` be a (possibly degenerate) Hilbert-space `⋆`-representation of a
-possibly nonunital C⋆-algebra `A`. Because `π` is automatically norm-continuous and contractive,
-vector evaluation `a ↦ π a w` commutes with Bochner integration
-(`NonUnitalStarAlgHom.integral_apply_apply`).
+Let $`\pi : A \to_{\star\mathrm{n}\mathrm{a}[\mathbb{C}]} (H \to_{L[\mathbb{C}]} H)` be a (possibly
+degenerate) Hilbert-space $`\star`-representation of a possibly nonunital C⋆-algebra $`A`. Because
+$`\pi` is automatically norm-continuous and contractive, vector evaluation
+$`a \mapsto \pi(a)(w)` commutes with Bochner integration
+({forward}`NonUnitalStarAlgHom.integral_apply_apply`).
 
-Given a topological measurable space `X` with `[OpensMeasurableSpace X]`, a measure `μ` finite on
-compacts, and a strongly continuous uniformly bounded operator family `U : X → H →L[ℂ] H`, every
-compactly supported continuous function `f : C_c(X, A)` integrates pointwise in `H` to a bounded
-linear operator
+Given a topological measurable space $`X` satisfying {name}`OpensMeasurableSpace`, a measure
+$`\mu` finite on compacts, and a strongly continuous uniformly bounded operator family
+$`U : X \to (H \to_{L[\mathbb{C}]} H)`, every compactly supported continuous function
+$`f \in C_c(X, A)` integrates pointwise in $`H` to a bounded linear operator
 
-`π.integratedOperator U hU hbdd μ f v = ∫ x, π (f x) (U x v) ∂μ`,
+$`\pi.\operatorname{integratedOperator}(U, hU, hbdd, \mu, f)(v) = \int \pi(f(x))(U(x)(v)) \, d\mu(x)`,
 
-with `‖π.integratedOperator U hU hbdd μ f‖ ≤ C * ∫ x, ‖f x‖ ∂μ` whenever `‖U x‖ ≤ C` for all `x`.
-Integrating in `H` rather than `H →L[ℂ] H` requires only strong continuity of `U` and needs no
-group structure on `X`, no covariance or multiplicativity of `U`, and no separability, second
-countability, or σ-finiteness. On a topological group with a left-invariant measure finite on
-compacts, compact-support Fubini and left-translation invariance turn a convolution-type integral
-`h s = ∫ r, F r (r⁻¹ * s) ∂μ` satisfying `π (f r) * U r * (π (g t) * U t) = π (F r t) * U (r * t)`
-into the operator product of the integrated forms of `f` and `g`
-(`NonUnitalStarAlgHom.integratedOperator_eq_mul`), still without σ-finiteness. Both untwisted
-(`CovariantRepresentation.integratedOperator`) and cocycle-twisted
-(`CentralCovariantPair.integratedOperator`) covariant integrated forms specialize this
-construction.
+with
+$`\lVert \pi.\operatorname{integratedOperator}(U, hU, hbdd, \mu, f) \rVert \le C \int \lVert f(x) \rVert \, d\mu(x)`
+whenever $`\lVert U(x) \rVert \le C` for all $`x`. Integrating in $`H` rather than
+$`H \to_{L[\mathbb{C}]} H` requires only strong continuity of $`U` and needs no group structure on
+$`X`, no covariance or multiplicativity of $`U`, and no separability, second countability, or
+σ-finiteness. On a topological group with a left-invariant measure finite on compacts,
+compact-support Fubini and left-translation invariance turn a convolution-type integral
+$`h(s) = \int F(r, r^{-1} s) \, d\mu(r)` satisfying
+$`\pi(f(r))\,U(r)\,(\pi(g(t))\,U(t)) = \pi(F(r, t))\,U(r t)` into the operator product of the
+integrated forms of $`f` and $`g` ({forward}`NonUnitalStarAlgHom.integratedOperator_eq_mul`), still
+without σ-finiteness. Both untwisted
+({name (scope := "TauCeti.Analysis.CStarAlgebra.Action.Covariant.Integrated")}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator`)
+and cocycle-twisted
+({name (scope := "TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.Covariant")}`TauCeti.CStarAction.CentralCovariantPair.integratedOperator`)
+covariant integrated forms specialize this construction.
 
 ## Main definitions and results
 
-* `NonUnitalStarAlgHom.integral_apply_apply`: `∫ x, π (F x) w ∂ν = π (∫ x, F x ∂ν) w` for
-  integrable `F : X → A`.
-* `NonUnitalStarAlgHom.integratedOperator`: the vector-valued integrated form
-  `C_c(X, A) →ₗ[ℂ] (H →L[ℂ] H)` of `π` and a strongly continuous bounded family `U : X → H →L[ℂ] H`.
-* `NonUnitalStarAlgHom.norm_integratedOperator_le`: operator-norm bound by `C * ∫ x, ‖f x‖ ∂μ`.
-* `NonUnitalStarAlgHom.inner_integratedOperator_apply`,
-  `NonUnitalStarAlgHom.integratedOperator_smul`, and
-  `NonUnitalStarAlgHom.integratedOperator_apply_apply`: matrix-coefficient, left-multiplier, and
-  right-covariance formulas.
-* `NonUnitalStarAlgHom.integratedOperator_eq_mul`: multiplicativity for convolution-type integrals
-  against a left-invariant measure.
+* {forward}`NonUnitalStarAlgHom.integral_apply_apply`:
+  $`\int \pi(F(x))(w) \, d\nu(x) = \pi\left(\int F(x) \, d\nu(x)\right)(w)` for integrable
+  $`F : X \to A`.
+* {forward}`NonUnitalStarAlgHom.integratedOperator`: the vector-valued integrated form
+  $`C_c(X, A) \to_{\mathrm{l}[\mathbb{C}]} (H \to_{L[\mathbb{C}]} H)` of $`\pi` and a strongly
+  continuous bounded family $`U : X \to (H \to_{L[\mathbb{C}]} H)`.
+* {forward}`NonUnitalStarAlgHom.norm_integratedOperator_le`: operator-norm bound by
+  $`C \int \lVert f(x) \rVert \, d\mu(x)`.
+* {forward}`NonUnitalStarAlgHom.inner_integratedOperator_apply`,
+  {forward}`NonUnitalStarAlgHom.integratedOperator_smul`, and
+  {forward}`NonUnitalStarAlgHom.integratedOperator_apply_apply`: matrix-coefficient,
+  left-multiplier, and right-covariance formulas.
+* {forward}`NonUnitalStarAlgHom.integratedOperator_eq_mul`: multiplicativity for convolution-type
+  integrals against a left-invariant measure.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 -/
 
 public section
@@ -73,7 +84,8 @@ section Bochner
 variable {X A H : Type*} [MeasurableSpace X] [NonUnitalCStarAlgebra A]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Vector evaluation of a Hilbert-space `⋆`-representation commutes with Bochner integration. -/
+/-- Vector evaluation of a Hilbert-space $`\star`-representation commutes with Bochner integration.
+-/
 theorem integral_apply_apply (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) {ν : Measure X} {F : X → A}
     (hF : Integrable F ν) (w : H) :
     ∫ x, π (F x) w ∂ν = π (∫ x, F x ∂ν) w := by
@@ -91,22 +103,22 @@ variable {X A H : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurab
   (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) {U : X → H →L[ℂ] H}
 
 omit [MeasurableSpace X] [OpensMeasurableSpace X] in
-/-- For a strongly continuous operator family `U : X → H →L[ℂ] H` and `f : C_c(X, A)`, the vector
-integrand `x ↦ π (f x) (U x v)` is continuous. -/
+/-- For a strongly continuous operator family {lean}`U : X → H →L[ℂ] H` and $`f : C_c(X, A)`, the
+vector integrand {lean}`fun x => π (f x) (U x v)` is continuous. -/
 @[fun_prop]
 theorem continuous_integrand (hU : ∀ v : H, Continuous fun x => U x v) (f : C_c(X, A)) (v : H) :
     Continuous fun x => π (f x) (U x v) :=
   (map_continuous π |>.comp f.continuous).clm_apply (hU v)
 
 omit [MeasurableSpace X] [OpensMeasurableSpace X] in
-/-- The vector integrand `x ↦ π (f x) (U x v)` vanishes outside the support of `f`, hence has
-compact support. -/
+/-- The vector integrand $`x \mapsto \pi(f(x))(U(x)(v))` vanishes outside the support of {lean}`f`,
+hence has compact support. -/
 theorem hasCompactSupport_integrand (U : X → H →L[ℂ] H) (f : C_c(X, A)) (v : H) :
     HasCompactSupport fun x => π (f x) (U x v) :=
   f.hasCompactSupport.mono fun _ hf hzero => hf (by simp [hzero])
 
-/-- Against any measure finite on compact sets, the vector integrand `x ↦ π (f x) (U x v)` of a
-strongly continuous operator family is integrable. -/
+/-- Against any measure finite on compact sets, the vector integrand
+{lean}`fun x => π (f x) (U x v)` of a strongly continuous operator family is integrable. -/
 theorem integrable_integrand (hU : ∀ v : H, Continuous fun x => U x v) (μ : Measure X)
     [IsFiniteMeasureOnCompacts μ] (f : C_c(X, A)) (v : H) :
     Integrable (fun x => π (f x) (U x v)) μ :=
@@ -128,9 +140,9 @@ private theorem norm_integral_le {C : ℝ} (hC : ∀ x, ‖U x‖ ≤ C) (μ : M
     _ = max C 0 * (∫ x, ‖f x‖ ∂μ) * ‖v‖ := by rw [integral_mul_const]; ring
 
 variable (U) in
-/-- Vector-valued integrated form `v ↦ ∫ x, π (f x) (U x v) ∂μ` on `C_c(X, A)` for a
-`⋆`-representation `π` and a strongly continuous uniformly bounded operator family
-`U : X → H →L[ℂ] H`. -/
+/-- Vector-valued integrated form $`v \mapsto \int \pi(f(x))(U(x)(v)) \, d\mu(x)` on $`C_c(X, A)`
+for a $`\star`-representation {lean}`π` and a strongly continuous uniformly bounded operator family
+{lean}`U : X → H →L[ℂ] H`. -/
 def integratedOperator (hU : ∀ v : H, Continuous fun x => U x v) (hbdd : ∃ C, ∀ x, ‖U x‖ ≤ C)
     (μ : Measure X) [IsFiniteMeasureOnCompacts μ] : C_c(X, A) →ₗ[ℂ] (H →L[ℂ] H) where
   toFun f := LinearMap.mkContinuous
@@ -155,14 +167,15 @@ def integratedOperator (hU : ∀ v : H, Continuous fun x => U x v) (hbdd : ∃ C
 
 variable {π}
 
-/-- Defining vector formula for `NonUnitalStarAlgHom.integratedOperator`. -/
+/-- Defining vector formula for {name}`NonUnitalStarAlgHom.integratedOperator`. -/
 theorem integratedOperator_apply (hU : ∀ v : H, Continuous fun x => U x v)
     (hbdd : ∃ C, ∀ x, ‖U x‖ ≤ C) (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
     (f : C_c(X, A)) (v : H) :
     π.integratedOperator U hU hbdd μ f v = ∫ x, π (f x) (U x v) ∂μ :=
   (rfl)
 
-/-- If `‖U x‖ ≤ C` for every `x`, then `‖π.integratedOperator U hU hbdd μ f‖ ≤ C * ∫ x, ‖f x‖ ∂μ`.
+/-- If $`\|U x\| \le C` for every $`x`, then
+{lean}`‖π.integratedOperator U hU hbdd μ f‖ ≤ C * ∫ x, ‖f x‖ ∂μ`.
 -/
 theorem norm_integratedOperator_le (hU : ∀ v : H, Continuous fun x => U x v)
     (hbdd : ∃ C, ∀ x, ‖U x‖ ≤ C) (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
@@ -178,7 +191,8 @@ theorem norm_integratedOperator_le (hU : ∀ v : H, Continuous fun x => U x v)
     refine ContinuousLinearMap.opNorm_le_bound _ (by simp [integral_of_isEmpty]) fun v => ?_
     simp [integratedOperator_apply, integral_of_isEmpty]
 
-/-- Matrix coefficients of `π.integratedOperator` are integrals of pointwise matrix coefficients. -/
+/-- Matrix coefficients of {lean}`π.integratedOperator (X := X)` are integrals of pointwise matrix
+coefficients. -/
 theorem inner_integratedOperator_apply (hU : ∀ v : H, Continuous fun x => U x v)
     (hbdd : ∃ C, ∀ x, ‖U x‖ ≤ C) (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
     (f : C_c(X, A)) (w v : H) :
@@ -186,7 +200,7 @@ theorem inner_integratedOperator_apply (hU : ∀ v : H, Continuous fun x => U x 
   rw [integratedOperator_apply]
   simpa using ((innerSL ℂ w).integral_comp_comm (π.integrable_integrand hU μ f v)).symm
 
-/-- Left multiplication of `f` by `a : A` becomes left multiplication by `π a`. -/
+/-- Left multiplication of {lean}`f` by $`a : A` becomes left multiplication by {lean}`π a`. -/
 @[simp]
 theorem integratedOperator_smul (hU : ∀ v : H, Continuous fun x => U x v)
     (hbdd : ∃ C, ∀ x, ‖U x‖ ≤ C) (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
@@ -197,8 +211,9 @@ theorem integratedOperator_smul (hU : ∀ v : H, Continuous fun x => U x v)
     map_mul, mul_apply_eq_comp]
   exact (π a).integral_comp_comm (π.integrable_integrand hU μ f v)
 
-/-- Whenever `U x (π a v) = π (b x) (U x v)` for all `x`, applying `π.integratedOperator` to
-`π a v` moves `b x` inside the coefficient product. -/
+/-- Whenever $`U(x)(\pi(a)(v)) = \pi(b(x))(U(x)(v))` for all $`x`, applying
+{lean}`π.integratedOperator (X := X)` to {lean}`π a v` moves $`b(x)` inside the coefficient
+product. -/
 theorem integratedOperator_apply_apply (hU : ∀ v : H, Continuous fun x => U x v)
     (hbdd : ∃ C, ∀ x, ‖U x‖ ≤ C) (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
     {b : X → A} {a : A} {v : H} (hcov : ∀ x, U x (π a v) = π (b x) (U x v)) (f : C_c(X, A)) :
@@ -214,11 +229,13 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [NonUnitalCStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)} {U : G → H →L[ℂ] H}
 
-/-- On a topological group with a left-invariant measure finite on compacts, if `h : C_c(G, A)` is
-given pointwise by `h s = ∫ r, F r (r⁻¹ * s) ∂μ` for a jointly continuous compactly supported
-kernel `F : G → G → A` satisfying `π (f r) * U r * (π (g t) * U t) = π (F r t) * U (r * t)`, then
-`π.integratedOperator U hU hbdd μ h` is the operator product of the integrated forms of `f` and `g`.
-Compact-support Fubini exchanges the integrals without assuming σ-finiteness. -/
+/-- On a topological group with a left-invariant measure finite on compacts, if $`h : C_c(G, A)` is
+given pointwise by {lean}`∀ s, h s = ∫ r, F r (r⁻¹ * s) ∂μ` for a jointly continuous compactly
+supported kernel $`F : G \to G \to A` satisfying
+$`\pi(f(r)) \cdot U(r) \cdot (\pi(g(t)) \cdot U(t)) = \pi(F(r, t)) \cdot U(r \cdot t)`, then
+{lean}`π.integratedOperator U hU hbdd μ h` is the operator product of the integrated forms of
+{lean}`f` and {lean}`g`. Compact-support Fubini exchanges the integrals without assuming
+σ-finiteness. -/
 theorem integratedOperator_eq_mul (hU : ∀ v : H, Continuous fun g => U g v)
     (hbdd : ∃ C, ∀ g, ‖U g‖ ≤ C) (μ : Measure G) [IsFiniteMeasureOnCompacts μ]
     [μ.IsMulLeftInvariant] {f g h : C_c(G, A)} {F : G → G → A}

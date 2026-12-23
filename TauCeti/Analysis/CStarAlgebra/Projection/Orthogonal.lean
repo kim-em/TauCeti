@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Algebra.Star.Orthogonal
 public import Mathlib.Analysis.CStarAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The difference of orthogonal projections in a C⋆-ring
 
-If `p` and `q` are star-orthogonal star projections of a C⋆-ring, then
-`star (p - q) * (p - q) = p + q` is again a star projection, so the C⋆-identity gives
-`‖p - q‖ ≤ 1` (`IsStarProjection.norm_sub_le_one`). On a Hilbert space, `p - q` is the
-self-adjoint contraction acting as `1` on the range of `p`, as `-1` on the range of `q`, and as `0`
-on the orthogonal complement of both.
+If $`p` and $`q` are star-orthogonal star projections of a C⋆-ring, then
+$`\operatorname{star}(p - q) \cdot (p - q) = p + q` is again a star projection, so the C⋆-identity
+gives $`\|p - q\| \le 1` ({forward}`IsStarProjection.norm_sub_le_one`). On a Hilbert space, $`p - q`
+is the self-adjoint contraction acting as $`1` on the range of $`p`, as $`-1` on the range of $`q`,
+and as $`0` on the orthogonal complement of both.
 
 ## Main results
 
-* `IsStarProjection.norm_sub_le_one`: `‖p - q‖ ≤ 1` for star-orthogonal star projections.
+* {forward}`IsStarProjection.norm_sub_le_one`: $`\|p - q\| \le 1` for star-orthogonal star
+  projections.
 -/
 
 public section
 
 open scoped StarRing
 
-/-- **The difference of orthogonal projections is a contraction**: `‖p - q‖ ≤ 1` for
-star-orthogonal star projections `p` and `q` of a C⋆-ring, since
-`star (p - q) * (p - q) = p + q` is a star projection. -/
+/-- *The difference of orthogonal projections is a contraction*: $`\|p - q\| \le 1` for
+star-orthogonal star projections {lean}`p` and {lean}`q` of a C⋆-ring, since
+{lean}`star (p - q) * (p - q) = p + q` is a star projection. -/
 theorem IsStarProjection.norm_sub_le_one {E : Type*} [NonUnitalNormedRing E] [StarRing E]
     [CStarRing E] {p q : E} (hp : IsStarProjection p) (hq : IsStarProjection q) (h : p ⋆⟂ q) :
     ‖p - q‖ ≤ 1 := by

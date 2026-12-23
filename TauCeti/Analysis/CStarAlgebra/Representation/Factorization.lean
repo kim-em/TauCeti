@@ -7,15 +7,23 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Representation.EssentialSubspace
 import TauCeti.Analysis.CStarAlgebra.CohenFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohen–Hewitt factorization for Hilbert-space representations
 
-Applies `TauCeti.Analysis.CStarAlgebra.CohenFactorization` to a Hilbert-space representation
-`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`: `π.essentialSubspace` already equals `⋃ a, Set.range (π a)`
-(`coe_essentialSubspace_eq_iUnion_range`), so `π` is nondegenerate iff `H = π(A)H`
-(`isNondegenerate_iff_iUnion_range_eq_univ`), and every vector factors as `ξ = π a η` with `‖a‖ ≤ 1`
-and `η` arbitrarily close to `ξ` (`IsNondegenerate.exists_apply_eq_of_pos`).
+Applies {module}`TauCeti.Analysis.CStarAlgebra.CohenFactorization` to a Hilbert-space representation
+$`\pi`, a non-unital $`\star`-algebra homomorphism over $`\mathbb{C}` from $`A` to the continuous
+$`\mathbb{C}`-linear operators on $`H`: the essential subspace of $`\pi` already equals
+$`\bigcup_a \operatorname{range}(\pi(a))`
+({forward (full := NonUnitalStarAlgHom.coe_essentialSubspace_eq_iUnion_range)}`coe_essentialSubspace_eq_iUnion_range`),
+so $`\pi` is nondegenerate iff $`H = \pi(A)H`
+({forward (full := NonUnitalStarAlgHom.isNondegenerate_iff_iUnion_range_eq_univ)}`isNondegenerate_iff_iUnion_range_eq_univ`),
+and every vector factors as $`\xi = \pi a \eta` with $`\|a\| \le 1` and $`\eta` arbitrarily close to
+$`\xi`
+({forward (full := NonUnitalStarAlgHom.IsNondegenerate.exists_apply_eq_of_pos)}`IsNondegenerate.exists_apply_eq_of_pos`).
 
 ## References
 
@@ -43,8 +51,8 @@ private lemma essentialSubmodule_repActionCLM (π : A →⋆ₙₐ[ℂ] (H →L[
   ext z
   simp [repActionCLM, Prod.exists]
 
-/-- **Cohen–Hewitt factorization for nondegenerate representations.** Every `ξ : H` factors as
-`ξ = π a η` with `‖a‖ ≤ 1` and `η` arbitrarily close to `ξ`. -/
+/-- *Cohen–Hewitt factorization for nondegenerate representations.* Every $`\xi : H` factors as
+$`\xi = \pi a \eta` with $`\|a\| \le 1` and $`\eta` arbitrarily close to {lean}`ξ`. -/
 theorem IsNondegenerate.exists_apply_eq_of_pos {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
     (hπ : π.IsNondegenerate) (ξ : H) {ε : ℝ} (hε : 0 < ε) :
     ∃ a η, ‖a‖ ≤ 1 ∧ ‖η - ξ‖ < ε ∧ π a η = ξ := by
@@ -56,21 +64,22 @@ theorem IsNondegenerate.exists_apply_eq_of_pos {π : A →⋆ₙₐ[ℂ] (H →L
       (fun a b v => by simp [repActionCLM, mul_apply_eq_comp]) hx hε
   exact ⟨a, η, ha, hη, hfac⟩
 
-/-- Every `ξ : H` factors as `ξ = π a η` when `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is nondegenerate. -/
+/-- Every $`\xi : H` factors as $`\xi = \pi a \eta` when {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is
+nondegenerate. -/
 theorem IsNondegenerate.exists_apply_eq {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
     (hπ : π.IsNondegenerate) (ξ : H) : ∃ a η, π a η = ξ :=
   let ⟨a, η, _, _, h⟩ := hπ.exists_apply_eq_of_pos ξ one_pos; ⟨a, η, h⟩
 
-/-- By Cohen–Hewitt factorization, `π.essentialSubspace` already equals `⋃ a, Set.range (π a)` as a
-set, without taking linear spans or closures. -/
+/-- By Cohen–Hewitt factorization, {lean}`π.essentialSubspace` already equals
+{lean}`⋃ a, Set.range (π a)` as a set, without taking linear spans or closures. -/
 theorem coe_essentialSubspace_eq_iUnion_range (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) :
     (π.essentialSubspace : Set H) = ⋃ a, Set.range (π a) := by
   rw [← essentialSubmodule_repActionCLM]
   exact (repActionCLM π).coe_essentialSubmodule_eq_iUnion_range fun a b v => by
     simp [repActionCLM, mul_apply_eq_comp]
 
-/-- A Hilbert-space representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is nondegenerate if and only if
-every vector in `H` lies in the range of some `π a` (`H = π(A)H`). -/
+/-- A Hilbert-space representation {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is nondegenerate if and only if
+every vector in {lean}`H` lies in the range of some $`\pi a` ($`H = \pi(A)H`). -/
 theorem isNondegenerate_iff_iUnion_range_eq_univ {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)} :
     π.IsNondegenerate ↔ (⋃ a, Set.range (π a)) = Set.univ := by
   rw [π.isNondegenerate_iff_essentialSubspace_eq_top, ← SetLike.coe_set_eq,

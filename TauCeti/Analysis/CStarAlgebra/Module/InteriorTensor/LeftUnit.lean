@@ -9,30 +9,41 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Nondegenerate
 public import TauCeti.Analysis.CStarAlgebra.Module.InteriorTensor.Basic
 public import TauCeti.Analysis.CStarAlgebra.Module.Self
 public import TauCeti.Analysis.CStarAlgebra.Module.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The left unit unitary `B ⊗_B F ≅ F`
+# The left unit unitary $`B \otimes_B F \cong F`
 
-Let `(F, φ)` be a Hilbert `A`-module with a left action `φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F`, and
-regard `B` as a right Hilbert `B`-module over itself (`CStarModule.instMulOpposite`). The map
-`b ⊗ y ↦ φ b y` preserves inner products, `⟨b ⊗ y, b' ⊗ y'⟩ = ⟨y, φ (b* b') y'⟩ = ⟨φ b y, φ b' y'⟩`,
-so it is an isometry of the interior tensor product `B ⊗_B F` into `F`. When the action is
-nondegenerate, that is, the span of the `φ b y` is dense in `F`, it is onto, and `B ⊗_B F ≅ F` as
-Hilbert `A`-modules (Raeburn–Williams, Chapter 2). For the zero action, `B ⊗_B F` is the zero
-module, so nondegeneracy cannot be dropped.
+Let $`(F, \varphi)` be a Hilbert $`A`-module with a left action $`\varphi`, a non-unital
+$`\star`-algebra homomorphism over $`\mathbb{C}` from $`B` to the adjointable operators on $`F`, and
+regard $`B` as a right Hilbert $`B`-module over itself ({name}`CStarModule.instMulOpposite`). The
+map $`b \otimes y \mapsto \varphi b y` preserves inner products,
+$`\langle b \otimes y, b' \otimes y'\rangle = \langle y, \varphi (b^* b') y'\rangle = \langle\varphi b y, \varphi b' y'\rangle`,
+so it is an isometry of the interior tensor product $`B \otimes_B F` into $`F`. When the action is
+nondegenerate, that is, the span of the $`\varphi b y` is dense in $`F`, it is onto, and
+$`B \otimes_B F \cong F` as Hilbert $`A`-modules (Raeburn–Williams, Chapter 2). For the zero action,
+$`B \otimes_B F` is the zero module, so nondegeneracy cannot be dropped.
 
 ## Main declarations
 
-* `TauCeti.InteriorTensor.actionLift`: `b ⊗ y ↦ φ b y` on the algebraic tensor product, with
-  `innerForm_eq_inner_actionLift`.
-* `TauCeti.InteriorTensorProduct.leftUnitor φ hφ : CStarModuleUnitary A (B ⊗_B F) F` for a
-  nondegenerate action (`NonUnitalStarAlgHom.IsNondegenerateAction`), with `leftUnitor_ofTensor`,
-  `leftUnitor_tmul` and `leftUnitor_symm_apply`.
-* `TauCeti.InteriorTensorProduct.subsingleton_zero`: for the zero action, `B ⊗_B F` is zero.
+* {forward}`TauCeti.InteriorTensor.actionLift`: $`b \otimes y \mapsto \varphi b y` on the algebraic
+  tensor product, with
+  {forward (full := TauCeti.InteriorTensor.innerForm_eq_inner_actionLift)}`innerForm_eq_inner_actionLift`.
+* {forward}`TauCeti.InteriorTensorProduct.leftUnitor`: for a nondegenerate action $`\varphi`
+  ({name}`NonUnitalStarAlgHom.IsNondegenerateAction`), a
+  {name (full := TauCeti.CStarModuleUnitary)}`CStarModuleUnitary` over $`A` from $`B \otimes_B F`
+  to $`F`, with
+  {forward (full := TauCeti.InteriorTensorProduct.leftUnitor_ofTensor)}`leftUnitor_ofTensor`,
+  {forward (full := TauCeti.InteriorTensorProduct.leftUnitor_tmul)}`leftUnitor_tmul` and
+  {forward (full := TauCeti.InteriorTensorProduct.leftUnitor_symm_apply)}`leftUnitor_symm_apply`.
+* {forward}`TauCeti.InteriorTensorProduct.subsingleton_zero`: for the zero action, $`B \otimes_B F`
+  is zero.
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -48,7 +59,8 @@ variable {A B F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
 
 namespace InteriorTensor
 
-/-- The map `b ⊗ y ↦ φ b y` from the algebraic tensor product `B ⊗[ℂ] F` to `F`. -/
+/-- The map $`b \otimes y \mapsto \varphi b y` from the algebraic tensor product
+$`B \otimes_{\mathbb{C}} F` to {lean}`F`. -/
 noncomputable def actionLift (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F) : B ⊗[ℂ] F →ₗ[ℂ] F :=
   TensorProduct.lift <| LinearMap.mk₂ ℂ (fun b y => φ b y)
     (fun b₁ b₂ y => by rw [map_add, add_apply])
@@ -62,8 +74,10 @@ omit [StarOrderedRing A] [PartialOrder B] [StarOrderedRing B] in
   simp [actionLift]
 
 omit [StarOrderedRing A] in
-/-- The form of `B ⊗_B F` is the inner product of `F` transported along `b ⊗ y ↦ φ b y`:
-`⟨b ⊗ y, b' ⊗ y'⟩ = ⟨y, φ (b* b') y'⟩ = ⟨φ b y, φ b' y'⟩`. -/
+/-- The form of $`B \otimes_B F` is the inner product of {lean}`F` transported along
+$`b \otimes y \mapsto \varphi b y`:
+$`\langle b \otimes y, b' \otimes y'\rangle = \langle y, \varphi (b^* b') y'\rangle = \langle\varphi b y, \varphi b' y'\rangle`.
+-/
 theorem innerForm_eq_inner_actionLift (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F) (t t' : B ⊗[ℂ] F) :
     innerForm φ t t' = inner A (actionLift φ t) (actionLift φ t') := by
   induction t using TensorProduct.inductionOn with
@@ -82,7 +96,7 @@ open InteriorTensor
 
 namespace InteriorTensorProduct
 
-/-- `b ⊗ y ↦ φ b y` on the algebraic interior tensor product, an isometry. -/
+/-- $`b \otimes y \mapsto \varphi b y` on the algebraic interior tensor product, an isometry. -/
 private noncomputable def preLeftUnitor (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F) :
     Pre B φ →L[ℂ] F :=
   LinearMap.mkContinuous (actionLift φ ∘ₗ (Pre.linearEquivTensor B φ).toLinearMap) 1
@@ -94,7 +108,7 @@ private noncomputable def preLeftUnitor (φ : B →⋆ₙₐ[ℂ] AdjointableMap
 
 variable [CompleteSpace F] (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F)
 
-/-- `b ⊗ y ↦ φ b y` on `B ⊗_B F`, as a continuous linear map. -/
+/-- $`b \otimes y \mapsto \varphi b y` on $`B \otimes_B F`, as a continuous linear map. -/
 private noncomputable def leftUnitorCLM : InteriorTensorProduct B φ →L[ℂ] F :=
   liftCLM (preLeftUnitor φ)
 
@@ -123,14 +137,14 @@ private theorem leftUnitorCLM_surjective (hφ : φ.IsNondegenerateAction) :
     (NonUnitalStarAlgHom.isNondegenerateAction_iff_dense.1 hφ).mono fun _ hy =>
       LinearMap.mem_range.1 (hspan hy)
 
-/-- **The left unit unitary** `B ⊗_B F ≅ F`, `b ⊗ y ↦ φ b y`, for a nondegenerate left action
-`φ` of `B` on a Hilbert `A`-module `F`. -/
+/-- *The left unit unitary* $`B \otimes_B F \cong F`, $`b \otimes y \mapsto \varphi b y`, for a
+nondegenerate left action {lean}`φ` of {lean}`B` on a Hilbert {lean}`A`-module {lean}`F`. -/
 noncomputable def leftUnitor (hφ : φ.IsNondegenerateAction) :
     CStarModuleUnitary A (InteriorTensorProduct B φ) F :=
   CStarModuleUnitary.ofSurjective (leftUnitorCLM φ) (leftUnitorCLM_surjective φ hφ)
     (inner_leftUnitorCLM φ)
 
-/-- On the algebraic tensor product, the left unit unitary is `InteriorTensor.actionLift`. -/
+/-- On the algebraic tensor product, the left unit unitary is {name}`InteriorTensor.actionLift`. -/
 @[simp] theorem leftUnitor_ofTensor (hφ : φ.IsNondegenerateAction) (t : B ⊗[ℂ] F) :
     leftUnitor φ hφ (ofTensor B φ t) = actionLift φ t := by
   rw [leftUnitor, CStarModuleUnitary.ofSurjective_apply, leftUnitorCLM_ofTensor]
@@ -144,8 +158,8 @@ noncomputable def leftUnitor (hφ : φ.IsNondegenerateAction) :
   (leftUnitor φ hφ).symm_apply_eq.2 (leftUnitor_tmul φ hφ b y).symm
 
 omit [CompleteSpace F] in
-/-- For the zero action, `B ⊗_B F` is the zero module: every inner product of elementary tensors
-vanishes. So the left unit unitary needs nondegeneracy. -/
+/-- For the zero action, $`B \otimes_B F` is the zero module: every inner product of elementary
+tensors vanishes. So the left unit unitary needs nondegeneracy. -/
 theorem subsingleton_zero : Subsingleton (InteriorTensorProduct B (0 : B →⋆ₙₐ[ℂ]
     AdjointableMap A F F)) :=
   subsingleton_of_forall_eq 0 fun z =>

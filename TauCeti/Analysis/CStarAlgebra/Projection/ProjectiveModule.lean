@@ -12,48 +12,54 @@ public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.KZero
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Idempotent
 import TauCeti.Analysis.CStarAlgebra.Unitary.Polar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections and projective modules over a unital C⋆-algebra
 
-Over a unital C⋆-algebra `A`, the operator `K₀`-group built from matrix projections agrees with
-the algebraic `K₀`-group built from finitely generated projective right `A`-modules. A matrix
-projection `p` of size `n` determines the projective module `p Aⁿ`, its column range, and
+Over a unital C⋆-algebra $`A`, the operator $`K_0`-group built from matrix projections agrees with
+the algebraic $`K_0`-group built from finitely generated projective right $`A`-modules. A matrix
+projection $`p` of size $`n` determines the projective module $`p A^n`, its column range, and
 
-* two projections `p` and `q` have isomorphic modules exactly when they are Murray–von Neumann
+* two projections $`p` and $`q` have isomorphic modules exactly when they are Murray–von Neumann
   equivalent;
-* every finitely generated projective module is isomorphic to `p Aⁿ` for a projection `p`.
+* every finitely generated projective module is isomorphic to $`p A^n` for a projection $`p`.
 
-The modules `e Aⁿ` and `f Aᵐ` of idempotent matrices are isomorphic exactly when `e` and `f` are
-equivalent idempotents, and every finitely generated projective module is of this form. So the
+The modules $`e A^n` and $`f A^m` of idempotent matrices are isomorphic exactly when $`e` and $`f`
+are equivalent idempotents, and every finitely generated projective module is of this form. So the
 two facts above say that passing from projections to idempotents
-(`TauCeti.ProjectionMonoid.toIdempotentMonoid`) is injective and surjective.
+({name}`TauCeti.ProjectionMonoid.toIdempotentMonoid`) is injective and surjective.
 
-Injectivity: if `e = x * y` and `f = y * x`, then `e ⊕ 0` and `0 ⊕ f` are conjugate by an
-invertible matrix `a`. When `e` and `f` are projections, the unitary factor of the polar
-decomposition of `a` still conjugates `e ⊕ 0` to `0 ⊕ f`
-(`Units.polarUnitary_mul_eq_mul_polarUnitary`), and unitarily conjugate projections are
+Injectivity: if $`e = x \cdot y` and $`f = y \cdot x`, then $`e \oplus 0` and $`0 \oplus f` are
+conjugate by an invertible matrix $`a`. When $`e` and $`f` are projections, the unitary factor of
+the polar decomposition of $`a` still conjugates $`e \oplus 0` to $`0 \oplus f`
+({name}`Units.polarUnitary_mul_eq_mul_polarUnitary`), and unitarily conjugate projections are
 Murray–von Neumann equivalent.
 
-Surjectivity: an idempotent matrix `e` has a range projection `p`, the unique projection with
-`e * p = p` and `p * e = e`; these identities say that `e` and `p` have the same column range.
+Surjectivity: an idempotent matrix $`e` has a range projection $`p`, the unique projection with
+$`e \cdot p = p` and $`p \cdot e = e`; these identities say that $`e` and $`p` have the same column
+range.
 
 ## Main statements
 
-* `Matrix.isMurrayVonNeumannEquivalent_iff_idempotentEquivalent`: matrix projections over a unital
-  C⋆-algebra are Murray–von Neumann equivalent exactly when they are equivalent idempotents.
-* `IsIdempotentElem.matrix_existsUnique_isStarProjection_mul_eq_right`: every idempotent matrix
-  `e` has a unique projection `p` with `e * p = p` and `p * e = e`.
-* `TauCeti.ProjectionMonoid.idempotentMonoidEquiv`: the isomorphism `V(A) ≃+ IdempotentMonoid A`
-  from the projection monoid to the idempotent monoid.
-* `TauCeti.ProjectionKZero.kZeroEquiv`: the isomorphism from the projection `K₀`-group of `A` to
-  the split Grothendieck group `TauCeti.KZero A` of finitely generated projective right
-  `A`-modules, sending `[p]` to `[p Aⁿ]` (`TauCeti.ProjectionKZero.kZeroEquiv_of_mk`), natural for
-  unital star ring homomorphisms (`TauCeti.ProjectionKZero.map_kZeroEquiv`).
+* {forward}`Matrix.isMurrayVonNeumannEquivalent_iff_idempotentEquivalent`: matrix projections over a
+  unital C⋆-algebra are Murray–von Neumann equivalent exactly when they are equivalent idempotents.
+* {forward}`IsIdempotentElem.matrix_existsUnique_isStarProjection_mul_eq_right`: every idempotent
+  matrix $`e` has a unique projection $`p` with $`e \cdot p = p` and $`p \cdot e = e`.
+* {forward}`TauCeti.ProjectionMonoid.idempotentMonoidEquiv`: the isomorphism
+  $`V(A) \simeq_{+} \operatorname{IdempotentMonoid}(A)` from the projection monoid to the idempotent
+  monoid.
+* {forward}`TauCeti.ProjectionKZero.kZeroEquiv`: the isomorphism from the projection $`K_0`-group of
+  $`A` to the split Grothendieck group $`\operatorname{KZero}(A)` of finitely generated projective
+  right $`A`-modules, sending $`[p]` to $`[p A^n]`
+  ({forward}`TauCeti.ProjectionKZero.kZeroEquiv_of_mk`), natural for unital star ring homomorphisms
+  ({forward}`TauCeti.ProjectionKZero.map_kZeroEquiv`).
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §1.7.2 and Propositions 4.6.2–4.6.5.
 -/
 
@@ -67,7 +73,7 @@ namespace Matrix
 
 variable {A : Type*} [CStarAlgebra A] {m n : Type*} [Fintype m] [Fintype n]
 
-/-- **Algebraically equivalent projections are Murray–von Neumann equivalent.** If two matrix
+/-- *Algebraically equivalent projections are Murray–von Neumann equivalent.* If two matrix
 projections over a unital C⋆-algebra are equivalent idempotents, they are Murray–von Neumann
 equivalent. -/
 theorem IdempotentEquivalent.isMurrayVonNeumannEquivalent {p : Matrix m m A} {q : Matrix n n A}
@@ -99,7 +105,7 @@ theorem IdempotentEquivalent.isMurrayVonNeumannEquivalent {p : Matrix m m A} {q 
     (w := e.symm w) (Unitary.map_mem e.symm hw) ?_
   simpa only [map_mul, map_star, StarAlgEquiv.symm_apply_apply] using congrArg e.symm hwPQ
 
-/-- **Murray–von Neumann equivalence is algebraic equivalence.** Matrix projections over a unital
+/-- *Murray–von Neumann equivalence is algebraic equivalence.* Matrix projections over a unital
 C⋆-algebra are Murray–von Neumann equivalent exactly when they are equivalent idempotents. -/
 theorem isMurrayVonNeumannEquivalent_iff_idempotentEquivalent {p : Matrix m m A}
     {q : Matrix n n A} (hp : IsStarProjection p) (hq : IsStarProjection q) :
@@ -109,9 +115,9 @@ theorem isMurrayVonNeumannEquivalent_iff_idempotentEquivalent {p : Matrix m m A}
 
 end Matrix
 
-/-- **Range projections of idempotent matrices.** Every idempotent matrix `e` over a unital
-C⋆-algebra has a unique star projection `p` with `e * p = p` and `p * e = e`; these identities say
-that `e` and `p` have the same column range. -/
+/-- *Range projections of idempotent matrices.* Every idempotent matrix {lean}`e` over a unital
+C⋆-algebra has a unique star projection $`p` with $`e \cdot p = p` and $`p \cdot e = e`; these
+identities say that {lean}`e` and $`p` have the same column range. -/
 theorem IsIdempotentElem.matrix_existsUnique_isStarProjection_mul_eq_right {A : Type*}
     [CStarAlgebra A] {n : Type*} [Fintype n] {e : Matrix n n A} (he : IsIdempotentElem e) :
     ∃! p : Matrix n n A, IsStarProjection p ∧ e * p = p ∧ p * e = e := by
@@ -150,23 +156,24 @@ theorem toIdempotentMonoid_surjective : Function.Surjective (toIdempotentMonoid 
   exact ⟨mk p hp, toIdempotentMonoid_mk_eq_mk he hp hep hpe⟩
 
 variable (A) in
-/-- **Projections and idempotents give the same monoid.** Over a unital C⋆-algebra `A`, the
-projection monoid `V(A)` of matrix projections modulo Murray–von Neumann equivalence is isomorphic
-to the idempotent monoid of `A`, the monoid of isomorphism classes of finitely generated projective
-right `A`-modules. -/
+/-- *Projections and idempotents give the same monoid.* Over a unital C⋆-algebra {lean}`A`, the
+projection monoid $`V(A)` of matrix projections modulo Murray–von Neumann equivalence is isomorphic
+to the idempotent monoid of {lean}`A`, the monoid of isomorphism classes of finitely generated
+projective right {lean}`A`-modules. -/
 noncomputable def idempotentMonoidEquiv : ProjectionMonoid A ≃+ IdempotentMonoid A :=
   AddEquiv.ofBijective toIdempotentMonoid
     ⟨toIdempotentMonoid_injective, toIdempotentMonoid_surjective⟩
 
-/-- `TauCeti.ProjectionMonoid.idempotentMonoidEquiv` is
-`TauCeti.ProjectionMonoid.toIdempotentMonoid`. -/
+/-- {name}`TauCeti.ProjectionMonoid.idempotentMonoidEquiv` is
+{name}`TauCeti.ProjectionMonoid.toIdempotentMonoid`. -/
 @[simp]
 theorem idempotentMonoidEquiv_apply (x : ProjectionMonoid A) :
     idempotentMonoidEquiv A x = toIdempotentMonoid x :=
   (rfl)
 
-/-- The inverse of `TauCeti.ProjectionMonoid.idempotentMonoidEquiv` sends the class of an
-idempotent matrix `e` to the class of any projection `p` with `e * p = p` and `p * e = e`. -/
+/-- The inverse of {name}`TauCeti.ProjectionMonoid.idempotentMonoidEquiv` sends the class of an
+idempotent matrix {lean}`e` to the class of any projection {lean}`p` with $`e \cdot p = p` and
+$`p \cdot e = e`. -/
 theorem idempotentMonoidEquiv_symm_mk {e p : Matrix m m A} (he : IsIdempotentElem e)
     (hp : IsStarProjection p) (hep : e * p = p) (hpe : p * e = e) :
     (idempotentMonoidEquiv A).symm (IdempotentMonoid.mk e he) = mk p hp :=
@@ -180,17 +187,17 @@ open _root_.Algebra (GrothendieckAddGroup)
 
 variable (A : Type u) [CStarAlgebra A]
 
-/-- **The projection `K₀`-group is the `K₀`-group of projective modules.** Over a unital
-C⋆-algebra `A`, the Grothendieck group of matrix projections is isomorphic to the split
-Grothendieck group `TauCeti.KZero A` of finitely generated projective right `A`-modules, by
-`[p] ↦ [p Aⁿ]` (`TauCeti.ProjectionKZero.kZeroEquiv_of_mk`). -/
+/-- *The projection $`K_0`-group is the $`K_0`-group of projective modules.* Over a unital
+C⋆-algebra {lean}`A`, the Grothendieck group of matrix projections is isomorphic to the split
+Grothendieck group {lean}`TauCeti.KZero A` of finitely generated projective right {lean}`A`-modules,
+by $`[p] \mapsto [p A^n]` ({forward}`TauCeti.ProjectionKZero.kZeroEquiv_of_mk`). -/
 noncomputable def kZeroEquiv : ProjectionKZero A ≃+ KZero A :=
   (GrothendieckAddGroup.congr (ProjectionMonoid.idempotentMonoidEquiv A)).trans
     (IdempotentMonoid.kZeroEquiv A)
 
 variable {A}
 
-/-- On the image of `V(A)`, `TauCeti.ProjectionKZero.kZeroEquiv` is the class map of the
+/-- On the image of $`V(A)`, {name}`TauCeti.ProjectionKZero.kZeroEquiv` is the class map of the
 idempotent monoid. -/
 theorem kZeroEquiv_of (x : ProjectionMonoid A) :
     kZeroEquiv A (GrothendieckAddGroup.of x) =
@@ -198,8 +205,8 @@ theorem kZeroEquiv_of (x : ProjectionMonoid A) :
   rw [kZeroEquiv, AddEquiv.trans_apply, GrothendieckAddGroup.congr_of,
     ProjectionMonoid.idempotentMonoidEquiv_apply, IdempotentMonoid.kZeroEquiv_of]
 
-/-- `TauCeti.ProjectionKZero.kZeroEquiv` sends the class of a matrix projection `p` to the class
-of any module isomorphic to its column range `p Aⁿ`. -/
+/-- {name}`TauCeti.ProjectionKZero.kZeroEquiv` sends the class of a matrix projection {lean}`p` to
+the class of any module isomorphic to its column range $`p A^n`. -/
 theorem kZeroEquiv_of_mk {m : Type*} [Fintype m] {p : Matrix m m A} (hp : IsStarProjection p)
     (X : FiniteProjectiveRight A)
     (θ : X.obj ≃ₗ[Aᵐᵒᵖ] LinearMap.range (p.mulVecBilin A Aᵐᵒᵖ)) :
@@ -207,9 +214,9 @@ theorem kZeroEquiv_of_mk {m : Type*} [Fintype m] {p : Matrix m m A} (hp : IsStar
   rw [kZeroEquiv_of, ProjectionMonoid.toIdempotentMonoid_mk, ← IdempotentMonoid.kZeroEquiv_of,
     IdempotentMonoid.kZeroEquiv_of_mk _ X θ]
 
-/-- **Naturality.** For a unital star ring homomorphism `f : A → B` of unital C⋆-algebras,
-`TauCeti.ProjectionKZero.kZeroEquiv` carries the map `K₀(f)` of projection `K₀`-groups to the map of
-projective-module `K₀`-groups given by extension of scalars along `f`. -/
+/-- *Naturality.* For a unital star ring homomorphism $`f : A \to B` of unital C⋆-algebras,
+{name}`TauCeti.ProjectionKZero.kZeroEquiv` carries the map $`K_0(f)` of projection $`K_0`-groups to
+the map of projective-module $`K_0`-groups given by extension of scalars along {lean}`f`. -/
 theorem map_comp_kZeroEquiv {B : Type u} [CStarAlgebra B] {F : Type*} [FunLike F A B]
     [RingHomClass F A B] [StarHomClass F A B] (f : F) :
     (SplitK0.map.{u, u} (RingHom.op (f : A →+* B)).finiteProjectiveModulesExtendScalars).comp
@@ -223,8 +230,8 @@ theorem map_comp_kZeroEquiv {B : Type u} [CStarAlgebra B] {F : Type*} [FunLike F
   rw [kZeroEquiv_of, IdempotentMonoid.map_toKZero, map_of, kZeroEquiv_of, hf,
     ProjectionMonoid.map_toIdempotentMonoid]
 
-/-- **Naturality**, pointwise: `TauCeti.ProjectionKZero.kZeroEquiv` carries `K₀(f)` to extension
-of scalars along `f`. -/
+/-- *Naturality*, pointwise: {name}`TauCeti.ProjectionKZero.kZeroEquiv` carries $`K_0(f)` to
+extension of scalars along {lean}`f`. -/
 theorem map_kZeroEquiv {B : Type u} [CStarAlgebra B] {F : Type*} [FunLike F A B]
     [RingHomClass F A B] [StarHomClass F A B] (f : F) (x : ProjectionKZero A) :
     SplitK0.map.{u, u} (RingHom.op (f : A →+* B)).finiteProjectiveModulesExtendScalars

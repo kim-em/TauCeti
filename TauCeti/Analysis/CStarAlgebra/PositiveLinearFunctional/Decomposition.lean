@@ -18,30 +18,37 @@ import TauCeti.Analysis.LocallyConvex.WeakDual.Basic
 import TauCeti.Analysis.Normed.Module.HahnBanach.Basic
 import TauCeti.Analysis.Normed.Operator.IntrinsicStar
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan and four-positive decompositions of bounded functionals
 
-Every bounded self-adjoint (Hermitian) linear functional `φ : A →L[ℂ] ℂ` on a (possibly nonunital)
-C⋆-algebra `A` admits a norm-preserving Jordan decomposition `φ = ω₁ - ω₂` with
-`ω₁, ω₂ : A →P[ℂ] ℂ` and `‖ω₁‖ + ‖ω₂‖ = ‖φ‖`
-(`ContinuousLinearMap.exists_sub_positiveContinuousLinearMap_of_map_star`). For unital algebras,
-a nonzero Hermitian `φ` is first normalized to norm `1` before separating it from the weak-*
-compact convex set `convexJoin ℝ (TauCeti.stateSpace D) (-TauCeti.stateSpace D)` via Hahn–Banach
-and testing against a spectral norm-attaining state
-(`ContinuousLinearMap.toWeakDual_mem_convexJoin_stateSpace_of_norm_eq_one`); the nonunital case
-follows by norm-preserving Hahn–Banach extension to `Unitization ℂ A` and symmetrization via
-`realPart`.
+Every bounded self-adjoint (Hermitian) linear functional $`\varphi \colon A \to \mathbb{C}` on a
+(possibly nonunital) C⋆-algebra $`A` admits a norm-preserving Jordan decomposition
+$`\varphi = \omega_1 - \omega_2` with positive continuous linear functionals
+$`\omega_1, \omega_2 \colon A \to \mathbb{C}` and $`\|\omega_1\| + \|\omega_2\| = \|\varphi\|`
+({forward}`ContinuousLinearMap.exists_sub_positiveContinuousLinearMap_of_map_star`). For unital
+algebras, a nonzero Hermitian $`\varphi` is first normalized to norm $`1` before separating it from
+the weak-\* compact convex set {name}`convexJoin` (over $`\mathbb{R}`) of the state space
+{name}`TauCeti.stateSpace` and its negation via Hahn–Banach and testing against a spectral
+norm-attaining state
+({forward}`ContinuousLinearMap.toWeakDual_mem_convexJoin_stateSpace_of_norm_eq_one`); the nonunital
+case follows by norm-preserving Hahn–Banach extension to the unitization {name}`Unitization` of
+$`A` and symmetrization via {name}`realPart`.
 
-Splitting an arbitrary `φ : A →L[ℂ] ℂ` into its real and imaginary parts gives the four-positive
-decomposition (`ContinuousLinearMap.exists_four_positiveContinuousLinearMap`). Consequently, a net
-in `A` converges weakly if and only if it converges under every positive continuous linear
-functional (`TauCeti.CStarAlgebra.tendsto_toWeakSpace_iff_forall_positiveContinuousLinearMap`).
+Splitting an arbitrary bounded functional $`\varphi \colon A \to \mathbb{C}` into its real and
+imaginary parts gives the four-positive decomposition
+({forward}`ContinuousLinearMap.exists_four_positiveContinuousLinearMap`). Consequently, a net in
+$`A` converges weakly if and only if it converges under every positive continuous linear
+functional
+({forward}`TauCeti.CStarAlgebra.tendsto_toWeakSpace_iff_forall_positiveContinuousLinearMap`).
 
 ## References
 
-* B. Blackadar, *Operator Algebras*, II.6.3.4.
-* R. V. Kadison and J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras, Vol. I*,
+* B. Blackadar, _Operator Algebras_, II.6.3.4.
+* R. V. Kadison and J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras, Vol. I_,
   Theorem 4.3.6.
 -/
 
@@ -57,7 +64,7 @@ namespace ContinuousLinearMap
 section JordanDecomposition
 
 /-- Every norm-one Hermitian continuous linear functional on a unital C⋆-algebra lies in the
-convex join of `TauCeti.stateSpace D` and `-TauCeti.stateSpace D` in the weak-* dual. -/
+convex join of the state space {name}`TauCeti.stateSpace` and its negation in the weak-\* dual. -/
 theorem toWeakDual_mem_convexJoin_stateSpace_of_norm_eq_one
     {D : Type*} [CStarAlgebra D] [PartialOrder D] [StarOrderedRing D]
     {ψ : D →L[ℂ] ℂ} (hψ_norm : ‖ψ‖ = 1) (hψ_star : ∀ a, ψ (star a) = star (ψ a)) :
@@ -111,7 +118,7 @@ theorem toWeakDual_mem_convexJoin_stateSpace_of_norm_eq_one
     (Complex.re_le_norm (ψ h)).trans <| by simpa [hψ_norm] using ψ.le_opNorm h
   linarith
 
-/-- Nonnegative real scalar multiple of a weak-* state as a `PositiveContinuousLinearMap`. -/
+/-- Nonnegative real scalar multiple of a weak-\* state as a {name}`PositiveContinuousLinearMap`. -/
 private def smulState {D : Type*} [CStarAlgebra D] [PartialOrder D] [StarOrderedRing D]
     {c : ℝ} (_hc : 0 ≤ c) {η : WeakDual ℂ D} (hη : η ∈ TauCeti.stateSpace D) : D →P[ℂ] ℂ :=
   c.toNNReal • PositiveContinuousLinearMap.mk₀ (WeakDual.toStrongDual η) fun _ ha => by
@@ -130,7 +137,8 @@ private theorem opNorm_smulState {D : Type*} [CStarAlgebra D] [PartialOrder D] [
     TauCeti.norm_toStrongDual_of_mem_stateSpace hη, mul_one, Real.coe_toNNReal c hc]
 
 /-- On a unital C⋆-algebra, every bounded Hermitian functional admits a norm-preserving Jordan
-decomposition `φ = ω₁ - ω₂` into positive functionals with `‖ω₁‖ + ‖ω₂‖ = ‖φ‖`. -/
+decomposition $`\varphi = \omega_1 - \omega_2` into positive functionals with
+$`\|\omega_1\| + \|\omega_2\| = \|\varphi\|`. -/
 private theorem exists_sub_positiveContinuousLinearMap_unital
     {D : Type*} [CStarAlgebra D] [PartialOrder D] [StarOrderedRing D]
     (φ : D →L[ℂ] ℂ) (hφ : ∀ a, φ (star a) = star (φ a)) :
@@ -167,9 +175,11 @@ private theorem exists_sub_positiveContinuousLinearMap_unital
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- **Jordan decomposition of bounded Hermitian functionals.** Every continuous linear functional
-`φ : A →L[ℂ] ℂ` on a (possibly nonunital) C⋆-algebra satisfying `φ (star a) = star (φ a)` is the
-difference `ω₁ - ω₂` of two positive continuous linear functionals with `‖ω₁‖ + ‖ω₂‖ = ‖φ‖`. -/
+/-- *Jordan decomposition of bounded Hermitian functionals.* Every continuous linear functional
+{lean}`φ : A →L[ℂ] ℂ` on a (possibly nonunital) C⋆-algebra satisfying
+$`\varphi(\operatorname{star}(a)) = \operatorname{star}(\varphi(a))` is the difference
+$`\omega_1 - \omega_2` of two positive continuous linear functionals with
+$`\|\omega_1\| + \|\omega_2\| = \|\varphi\|`. -/
 theorem exists_sub_positiveContinuousLinearMap_of_map_star (φ : A →L[ℂ] ℂ)
     (hφ : ∀ a, φ (star a) = star (φ a)) :
     ∃ ω₁ ω₂ : A →P[ℂ] ℂ, (∀ a, φ a = ω₁ a - ω₂ a) ∧
@@ -222,10 +232,11 @@ theorem exists_sub_positiveContinuousLinearMap_of_map_star (φ : A →L[ℂ] ℂ
     exact norm_sub_le _ _
   exact ⟨ω₁, ω₂, hω_eq, le_antisymm hsum_le hφ_le⟩
 
-/-- **Four-positive decomposition of bounded linear functionals.** Every continuous linear
-functional `φ : A →L[ℂ] ℂ` on a (possibly nonunital) C⋆-algebra is a complex linear combination
-`φ = (ω₁ - ω₂) + i (ω₃ - ω₄)` of four positive continuous linear functionals with
-`‖ω₁‖ + ‖ω₂‖ ≤ ‖φ‖` and `‖ω₃‖ + ‖ω₄‖ ≤ ‖φ‖`. -/
+/-- *Four-positive decomposition of bounded linear functionals.* Every continuous linear functional
+{lean}`φ : A →L[ℂ] ℂ` on a (possibly nonunital) C⋆-algebra is a complex linear combination
+$`\varphi = (\omega_1 - \omega_2) + i (\omega_3 - \omega_4)` of four positive continuous linear
+functionals with $`\|\omega_1\| + \|\omega_2\| \le \|\varphi\|` and
+$`\|\omega_3\| + \|\omega_4\| \le \|\varphi\|`. -/
 theorem exists_four_positiveContinuousLinearMap (φ : A →L[ℂ] ℂ) :
     ∃ ω₁ ω₂ ω₃ ω₄ : A →P[ℂ] ℂ,
       (∀ a, φ a = (ω₁ a - ω₂ a) + Complex.I * (ω₃ a - ω₄ a)) ∧

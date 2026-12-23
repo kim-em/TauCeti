@@ -9,10 +9,12 @@ public import TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.Topology.Algebra.Module.Span
 
+set_option doc.verso true
+
 /-!
 # Nondegenerate homomorphisms into multiplier algebras
 
-A `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` between C⋆-algebras is *nondegenerate*
+A `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` between C⋆-algebras is _nondegenerate_
 (`NonUnitalStarAlgHom.IsMultiplierNondegenerate`) when `(φ a).fst b` — equivalently `(φ a).snd b`
 (`isMultiplierNondegenerate_iff_dense_snd`) — has dense span in `B`, or `(φ e).fst b → b` /
 `(φ e).snd b → b` along norm-bounded approximate units (`isMultiplierNondegenerate_iff_tendsto_fst`,
@@ -23,8 +25,8 @@ A `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` between C⋆-algebras is *nondegenerat
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 2.39 and Proposition 2.46.
-* Iain Raeburn and Dana Williams, *Morita Equivalence and Continuous-Trace C*-Algebras*,
+* Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 2.39 and Proposition 2.46.
+* Iain Raeburn and Dana Williams, _Morita Equivalence and Continuous-Trace C\*-Algebras_,
   Proposition 2.50.
 -/
 
@@ -40,19 +42,22 @@ namespace NonUnitalStarAlgHom
 variable {A B C : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NonUnitalCStarAlgebra C]
 
-/-- A ⋆-homomorphism `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is *nondegenerate* when the elements `(φ a).fst b`
-span a dense subspace of `B`. -/
+/-- A ⋆-homomorphism {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is _nondegenerate_ when the elements
+$`\operatorname{fst}(\varphi(a))(b)` span a dense subspace of {lean}`B`. -/
 def IsMultiplierNondegenerate (φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)) : Prop :=
   Dense (Submodule.span ℂ (⋃ a, Set.range (φ a).fst) : Set B)
 
 variable {φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)}
 
-/-- Unfolding lemma: nondegeneracy is density of the span of `(φ a).fst b` in `B`. -/
+/-- Unfolding lemma: nondegeneracy is density of the span of $`\operatorname{fst}(\varphi(a))(b)` in
+{lean}`B`. -/
 theorem isMultiplierNondegenerate_iff_dense :
     φ.IsMultiplierNondegenerate ↔ Dense (Submodule.span ℂ (⋃ a, Set.range (φ a).fst) : Set B) :=
   Iff.rfl
 
-/-- Nondegeneracy of `φ` is equivalent to density of the span of `(φ a).snd b` in `B`. -/
+/-- Nondegeneracy of {lean}`φ` is equivalent to density of the span of
+$`\operatorname{snd}(\varphi(a))(b)` in {lean}`B`.
+-/
 theorem isMultiplierNondegenerate_iff_dense_snd :
     φ.IsMultiplierNondegenerate ↔ Dense (Submodule.span ℂ (⋃ a, Set.range (φ a).snd) : Set B) := by
   have hcl {L₁ L₂ : A → B → B} (hswap : ∀ a b, star (L₂ a b) = L₁ (star a) (star b))
@@ -71,31 +76,33 @@ theorem isMultiplierNondegenerate_iff_dense_snd :
     simpa using (isClosed_closure.preimage continuous_star).closure_subset_iff.2 hmem (hd (star b))
   exact ⟨hcl fun _ _ => by simp [map_star], hcl fun _ _ => by simp [map_star]⟩
 
-/-- Bounded operators on `B` agreeing after every `(φ a).fst` are equal when `φ` is
-nondegenerate. -/
+/-- Bounded operators on {lean}`B` agreeing after every $`\operatorname{fst}(\varphi(a))` are equal
+when {lean}`φ` is nondegenerate. -/
 theorem IsMultiplierNondegenerate.clm_ext (hφ : φ.IsMultiplierNondegenerate) {S T : B →L[ℂ] B}
     (h : ∀ a, S * (φ a).fst = T * (φ a).fst) : S = T := by
   refine ContinuousLinearMap.ext_on hφ fun x hx => ?_
   obtain ⟨a, b, rfl⟩ := Set.mem_iUnion.1 hx
   simpa using congr($(h a) b)
 
-/-- Multipliers of `B` agreeing on the left of every `φ a` are equal when `φ` is nondegenerate. -/
+/-- Multipliers of {lean}`B` agreeing on the left of every $`\varphi a` are equal when {lean}`φ` is
+nondegenerate. -/
 theorem IsMultiplierNondegenerate.ext (hφ : φ.IsMultiplierNondegenerate) {m n : 𝓜(ℂ, B)}
     (h : ∀ a, m * φ a = n * φ a) : m = n :=
   DoubleCentralizer.ext_fst fun b =>
     congr($(hφ.clm_ext fun a => congrArg (fun x : 𝓜(ℂ, B) => x.fst) (h a)) b)
 
-/-- Multipliers of `B` agreeing on the right of every `φ a` are equal when `φ` is nondegenerate. -/
+/-- Multipliers of {lean}`B` agreeing on the right of every $`\varphi a` are equal when {lean}`φ` is
+nondegenerate. -/
 theorem IsMultiplierNondegenerate.ext_mul_left (hφ : φ.IsMultiplierNondegenerate) {m n : 𝓜(ℂ, B)}
     (h : ∀ a, φ a * m = φ a * n) : m = n :=
   star_injective <| hφ.ext fun a => by simpa [← map_star] using congrArg star (h (star a))
 
-/-- A homomorphism from a unital C⋆-algebra sending `1` to `1` is nondegenerate. -/
+/-- A homomorphism from a unital C⋆-algebra sending $`1` to $`1` is nondegenerate. -/
 theorem isMultiplierNondegenerate_of_map_one {D : Type*} [CStarAlgebra D]
     {ψ : D →⋆ₙₐ[ℂ] 𝓜(ℂ, B)} (hψ : ψ 1 = 1) : ψ.IsMultiplierNondegenerate := fun b =>
   subset_closure <| Submodule.subset_span <| Set.mem_iUnion.2 ⟨1, b, by simp [hψ]⟩
 
-/-- The canonical inclusion `A →⋆ₙₐ[ℂ] 𝓜(ℂ, A)` is nondegenerate. -/
+/-- The canonical inclusion {lean}`A →⋆ₙₐ[ℂ] 𝓜(ℂ, A)` is nondegenerate. -/
 @[simp]
 theorem isMultiplierNondegenerate_coeHom :
     (DoubleCentralizer.coeHom (𝕜 := ℂ) : A →⋆ₙₐ[ℂ] 𝓜(ℂ, A)).IsMultiplierNondegenerate := by
@@ -172,8 +179,9 @@ private theorem mul_extensionMultiplier (hφ : φ.IsMultiplierNondegenerate) (m 
     φ a * extensionMultiplier hφ m = φ (m.snd a) :=
   hφ.ext fun _ => by rw [mul_assoc, extensionMultiplier_mul, ← map_mul, ← map_mul, m.central]
 
-/-- The unital extension of a nondegenerate ⋆-homomorphism `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` to multiplier
-algebras: the unique multiplier `φ' m` satisfying `φ' m * φ a = φ (m.fst a)` for every `a : A`. -/
+/-- The unital extension of a nondegenerate ⋆-homomorphism {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` to
+multiplier algebras: the unique multiplier $`\varphi' m` satisfying
+$`\varphi'(m) \cdot \varphi(a) = \varphi(\operatorname{fst}(m)(a))` for every $`a : A`. -/
 def extendToMultiplier (hφ : φ.IsMultiplierNondegenerate) : 𝓜(ℂ, A) →⋆ₐ[ℂ] 𝓜(ℂ, B) where
   toFun := extensionMultiplier hφ
   map_one' := (eq_extensionMultiplier hφ fun _ => by simp).symm
@@ -189,47 +197,54 @@ def extendToMultiplier (hφ : φ.IsMultiplierNondegenerate) : 𝓜(ℂ, A) →�
 
 variable (hφ : φ.IsMultiplierNondegenerate)
 
-/-- The defining identity `φ' m * φ a = φ (m.fst a)` of the multiplier extension. -/
+/-- The defining identity $`\varphi'(m) \cdot \varphi(a) = \varphi(\operatorname{fst}(m)(a))` of the
+multiplier extension. -/
 @[simp]
 theorem extendToMultiplier_mul_eq_fst (m : 𝓜(ℂ, A)) (a : A) :
     φ.extendToMultiplier hφ m * φ a = φ (m.fst a) :=
   extensionMultiplier_mul hφ m a
 
-/-- The right-handed identity `φ a * φ' m = φ (m.snd a)` of the multiplier extension. -/
+/-- The right-handed identity $`\varphi(a) \cdot \varphi'(m) = \varphi(\operatorname{snd}(m)(a))` of
+the multiplier extension. -/
 @[simp]
 theorem mul_extendToMultiplier_eq_snd (m : 𝓜(ℂ, A)) (a : A) :
     φ a * φ.extendToMultiplier hφ m = φ (m.snd a) :=
   mul_extensionMultiplier hφ m a
 
-/-- On `(φ a).fst b`, the left centralizer of `φ' m` acts as `(φ (m.fst a)).fst b`. -/
+/-- On {lean}`(φ a).fst b`, the left centralizer of $`\varphi' m` acts as
+{lean}`(φ (m.fst a)).fst b`. -/
 @[simp]
 theorem extendToMultiplier_fst_apply (m : 𝓜(ℂ, A)) (a : A) (b : B) :
     (φ.extendToMultiplier hφ m).fst ((φ a).fst b) = (φ (m.fst a)).fst b :=
   congr(($(extendToMultiplier_mul_eq_fst hφ m a)).fst b)
 
-/-- On `(φ a).snd b`, the right centralizer of `φ' m` acts as `(φ (m.snd a)).snd b`. -/
+/-- On {lean}`(φ a).snd b`, the right centralizer of $`\varphi' m` acts as
+{lean}`(φ (m.snd a)).snd b`. -/
 @[simp]
 theorem extendToMultiplier_snd_apply (m : 𝓜(ℂ, A)) (a : A) (b : B) :
     (φ.extendToMultiplier hφ m).snd ((φ a).snd b) = (φ (m.snd a)).snd b :=
   congr(($(mul_extendToMultiplier_eq_snd hφ m a)).snd b)
 
-/-- A multiplier equals `φ' m` if and only if it satisfies `n * φ a = φ (m.fst a)` for all `a`. -/
+/-- A multiplier equals $`\varphi' m` if and only if it satisfies
+$`n \cdot \varphi(a) = \varphi(\operatorname{fst}(m)(a))` for all $`a`. -/
 theorem eq_extendToMultiplier_iff {m : 𝓜(ℂ, A)} {n : 𝓜(ℂ, B)} :
     n = φ.extendToMultiplier hφ m ↔ ∀ a, n * φ a = φ (m.fst a) :=
   ⟨fun h a => h ▸ extendToMultiplier_mul_eq_fst hφ m a, eq_extensionMultiplier hφ⟩
 
-/-- A multiplier equals `φ' m` if and only if it satisfies `φ a * n = φ (m.snd a)` for all `a`. -/
+/-- A multiplier equals $`\varphi' m` if and only if it satisfies
+$`\varphi(a) \cdot n = \varphi(\operatorname{snd}(m)(a))` for all $`a`. -/
 theorem eq_extendToMultiplier_iff_snd {m : 𝓜(ℂ, A)} {n : 𝓜(ℂ, B)} :
     n = φ.extendToMultiplier hφ m ↔ ∀ a, φ a * n = φ (m.snd a) :=
   ⟨fun h a => h ▸ mul_extendToMultiplier_eq_snd hφ m a,
     fun h => hφ.ext_mul_left fun a => (h a).trans (mul_extendToMultiplier_eq_snd hφ m a).symm⟩
 
-/-- The multiplier extension restricts to `φ` on `A`. -/
+/-- The multiplier extension restricts to {lean}`φ` on {lean}`A`. -/
 @[simp]
 theorem extendToMultiplier_coe (a : A) : φ.extendToMultiplier hφ (a : 𝓜(ℂ, A)) = φ a :=
   ((eq_extendToMultiplier_iff hφ).2 fun _ => by simp).symm
 
-/-- `φ.extendToMultiplier hφ` is the unique multiplicative map on `𝓜(ℂ, A)` extending `φ`. -/
+/-- {lean}`φ.extendToMultiplier hφ` is the unique multiplicative map on
+$`\mathcal{M}(\mathbb{C}, A)` extending {lean}`φ`. -/
 theorem eq_extendToMultiplier_of_apply_coe {F : Type*} [FunLike F 𝓜(ℂ, A) 𝓜(ℂ, B)]
     [MulHomClass F 𝓜(ℂ, A) 𝓜(ℂ, B)] (ψ : F) (hψ : ∀ a : A, ψ a = φ a) :
     ⇑ψ = φ.extendToMultiplier hφ := by
@@ -237,7 +252,8 @@ theorem eq_extendToMultiplier_of_apply_coe {F : Type*} [FunLike F 𝓜(ℂ, A) �
   refine (eq_extendToMultiplier_iff hφ).2 fun a => ?_
   rw [← hψ, ← map_mul, DoubleCentralizer.mul_coe_eq_coe_fst, hψ]
 
-/-- Extending the canonical inclusion `A →⋆ₙₐ[ℂ] 𝓜(ℂ, A)` gives the identity on `𝓜(ℂ, A)`. -/
+/-- Extending the canonical inclusion {lean}`A →⋆ₙₐ[ℂ] 𝓜(ℂ, A)` gives the identity on
+$`\mathcal{M}(\mathbb{C}, A)`. -/
 @[simp]
 theorem extendToMultiplier_coeHom
     (h : (DoubleCentralizer.coeHom (𝕜 := ℂ) : A →⋆ₙₐ[ℂ] 𝓜(ℂ, A)).IsMultiplierNondegenerate) :
@@ -246,8 +262,9 @@ theorem extendToMultiplier_coeHom
   StarAlgHom.ext <| congrFun (eq_extendToMultiplier_of_apply_coe h
     (StarAlgHom.id ℂ 𝓜(ℂ, A)) fun _ => rfl).symm
 
-/-- Along any eventually norm-bounded net `e` with `e * a → a` for all `a : A`,
-`(φ (m.fst e)).fst b` converges in norm to `(φ.extendToMultiplier hφ m).fst b`. -/
+/-- Along any eventually norm-bounded net $`e` with $`e \cdot a \to a` for all $`a : A`,
+$`\operatorname{fst}(\varphi(\operatorname{fst}(m)(e)))(b)` converges in norm to
+{lean}`(φ.extendToMultiplier hφ m).fst b`. -/
 theorem tendsto_extendToMultiplier_fst {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) (m : 𝓜(ℂ, A)) (b : B) :
     Tendsto (fun e => (φ (m.fst e)).fst b) l (𝓝 ((φ.extendToMultiplier hφ m).fst b)) := by
@@ -255,8 +272,9 @@ theorem tendsto_extendToMultiplier_fst {l : Filter A} [l.NeBot] {C : ℝ}
   exact (hφ.clm_ext fun a => (hT a).trans
     (congrArg (fun x : 𝓜(ℂ, B) => x.fst) (extendToMultiplier_mul_eq_fst hφ m a)).symm) ▸ hlim b
 
-/-- Along any eventually norm-bounded net `e` with `a * e → a` for all `a : A`,
-`(φ (m.snd e)).snd b` converges in norm to `(φ.extendToMultiplier hφ m).snd b`. -/
+/-- Along any eventually norm-bounded net $`e` with $`a \cdot e \to a` for all $`a : A`,
+$`\operatorname{snd}(\varphi(\operatorname{snd}(m)(e)))(b)` converges in norm to
+{lean}`(φ.extendToMultiplier hφ m).snd b`. -/
 theorem tendsto_extendToMultiplier_snd {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (a * ·) l (𝓝 a)) (m : 𝓜(ℂ, A)) (b : B) :
     Tendsto (fun e => (φ (m.snd e)).snd b) l (𝓝 ((φ.extendToMultiplier hφ m).snd b)) := by
@@ -268,8 +286,9 @@ theorem tendsto_extendToMultiplier_snd {l : Filter A} [l.NeBot] {C : ℝ}
   simpa [Function.comp_def, map_star] using
     (tendsto_map'_iff.1 (tendsto_extendToMultiplier_fst hφ hC' hl' (star m) (star b))).star
 
-/-- Norm-bounded left-strictly continuous families in `𝓜(ℂ, A)` map to left-strictly continuous
-families in `𝓜(ℂ, B)` under `extendToMultiplier`. -/
+/-- Norm-bounded left-strictly continuous families in $`\mathcal{M}(\mathbb{C}, A)` map to
+left-strictly continuous families in $`\mathcal{M}(\mathbb{C}, B)` under {name}`extendToMultiplier`.
+-/
 theorem continuous_extendToMultiplier_fst_apply {X : Type*} [TopologicalSpace X]
     {u : X → 𝓜(ℂ, A)} (hu : ∀ a, Continuous fun x => (u x).fst a) {K : ℝ}
     (hK : ∀ x, ‖u x‖ ≤ K) (b : B) :
@@ -283,7 +302,8 @@ theorem continuous_extendToMultiplier_fst_apply {X : Type*} [TopologicalSpace X]
   simp only [extendToMultiplier_fst_apply]
   fun_prop
 
-/-- Norm-bounded right-strictly continuous families remain right-strictly continuous under `φ'`. -/
+/-- Norm-bounded right-strictly continuous families remain right-strictly continuous under
+$`\varphi'`. -/
 theorem continuous_extendToMultiplier_snd_apply {X : Type*} [TopologicalSpace X]
     {u : X → 𝓜(ℂ, A)} (hu : ∀ a, Continuous fun x => (u x).snd a) {K : ℝ}
     (hK : ∀ x, ‖u x‖ ≤ K) (b : B) :
@@ -293,8 +313,9 @@ theorem continuous_extendToMultiplier_snd_apply {X : Type*} [TopologicalSpace X]
   exact (continuous_extendToMultiplier_fst_apply hφ hu'
     (fun x => (norm_star _).trans_le (hK x)) (star b)).star.congr fun x => by simp [map_star]
 
-/-- Along any eventually norm-bounded net `e` with `e * a → a` for all `a : A`, `φ` is
-nondegenerate if and only if `(φ e).fst b → b` in norm for every `b : B`. -/
+/-- Along any eventually norm-bounded net $`e` with $`e \cdot a \to a` for all $`a : A`, {lean}`φ`
+is nondegenerate if and only if $`\operatorname{fst}(\varphi(e))(b) \to b` in norm for every
+$`b : B`. -/
 theorem isMultiplierNondegenerate_iff_tendsto_fst {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) :
     φ.IsMultiplierNondegenerate ↔ ∀ b, Tendsto (fun e => (φ e).fst b) l (𝓝 b) :=
@@ -302,8 +323,9 @@ theorem isMultiplierNondegenerate_iff_tendsto_fst {l : Filter A} [l.NeBot] {C : 
     fun h b => mem_closure_of_tendsto (h b) <| .of_forall fun e =>
       Submodule.subset_span <| Set.mem_iUnion.2 ⟨e, b, rfl⟩⟩
 
-/-- Along any eventually norm-bounded net `e` with `a * e → a` for all `a : A`, `φ` is
-nondegenerate if and only if `(φ e).snd b → b` in norm for every `b : B`. -/
+/-- Along any eventually norm-bounded net $`e` with $`a \cdot e \to a` for all $`a : A`, {lean}`φ`
+is nondegenerate if and only if $`\operatorname{snd}(\varphi(e))(b) \to b` in norm for every
+$`b : B`. -/
 theorem isMultiplierNondegenerate_iff_tendsto_snd {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (a * ·) l (𝓝 a)) :
     φ.IsMultiplierNondegenerate ↔ ∀ b, Tendsto (fun e => (φ e).snd b) l (𝓝 b) :=
@@ -333,8 +355,8 @@ private theorem dense_span_of_apply_eq {E : Type*} [SeminormedAddCommGroup E] [N
   exact Submodule.le_topologicalClosure S <| Submodule.subset_span <|
     Set.mem_iUnion.2 ⟨a, L d ξ, by simp [f, hcomp]⟩
 
-/-- Composing a nondegenerate `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` with `ψ.extendToMultiplier hψ` for a
-nondegenerate `ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)` produces a nondegenerate multiplier homomorphism. -/
+/-- Composing a nondegenerate {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` with {lean}`ψ.extendToMultiplier hψ` for
+a nondegenerate {lean}`ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)` produces a nondegenerate multiplier homomorphism. -/
 theorem IsMultiplierNondegenerate.extendToMultiplier_comp
     {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)} (hψ : ψ.IsMultiplierNondegenerate)
     (hφ : φ.IsMultiplierNondegenerate) :
@@ -343,7 +365,7 @@ theorem IsMultiplierNondegenerate.extendToMultiplier_comp
     (L' := fun a => (((ψ.extendToMultiplier hψ).toNonUnitalStarAlgHom.comp φ) a).fst)
     (fun _ _ => by simp) (fun _ _ => by simp) (fun _ => by fun_prop) hψ fun _ _ _ => by simp
 
-/-- The multiplier extension of `(ψ.extendToMultiplier hψ) ∘ φ` is the composite of the two
+/-- The multiplier extension of {lean}`(ψ.extendToMultiplier hψ) ∘ φ` is the composite of the two
 multiplier extensions. -/
 @[simp]
 theorem extendToMultiplier_comp {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)} (hψ : ψ.IsMultiplierNondegenerate)
@@ -354,8 +376,9 @@ theorem extendToMultiplier_comp {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)} (hψ : �
   StarAlgHom.ext <| congrFun (eq_extendToMultiplier_of_apply_coe (hψ.extendToMultiplier_comp hφ)
     ((ψ.extendToMultiplier hψ).comp (φ.extendToMultiplier hφ)) fun _ => by simp).symm
 
-/-- Composing a nondegenerate `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` with `π.multiplierExtension hπ` for a
-nondegenerate representation `π : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)` produces a nondegenerate representation. -/
+/-- Composing a nondegenerate {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` with {lean}`π.multiplierExtension hπ`
+for a nondegenerate representation {lean}`π : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)` produces a nondegenerate
+representation. -/
 theorem IsNondegenerate.multiplierExtension_comp {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {π : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
     (hπ : π.IsNondegenerate) (hφ : φ.IsMultiplierNondegenerate) :
@@ -365,8 +388,8 @@ theorem IsNondegenerate.multiplierExtension_comp {H : Type*} [NormedAddCommGroup
     (map_add π) (map_smul π) (fun _ => by fun_prop) (isNondegenerate_iff_dense.1 hπ)
     fun _ _ _ => by simp
 
-/-- The Hilbert-space multiplier extension of `(π.multiplierExtension hπ) ∘ φ` factors through
-`φ.extendToMultiplier hφ`. -/
+/-- The Hilbert-space multiplier extension of {lean}`(π.multiplierExtension hπ) ∘ φ` factors through
+{lean}`φ.extendToMultiplier hφ`. -/
 @[simp]
 theorem multiplierExtension_comp {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {π : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
@@ -377,8 +400,8 @@ theorem multiplierExtension_comp {H : Type*} [NormedAddCommGroup H]
   StarAlgHom.ext <| congrFun (eq_multiplierExtension_of_apply_coe (hπ.multiplierExtension_comp hφ)
     ((π.multiplierExtension hπ).comp (φ.extendToMultiplier hφ)) fun _ => by simp).symm
 
-/-- Restricting a multiplier homomorphism `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` to a dense subset `Set.range g`
-generates the same closed essential subspace of `B`. -/
+/-- Restricting a multiplier homomorphism {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` to a dense subset
+{lean}`Set.range g` generates the same closed essential subspace of {lean}`B`. -/
 theorem topologicalClosure_span_fst_comp_eq {ι : Type*} {g : ι → A}
     (hg : DenseRange g) (φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)) :
     (Submodule.span ℂ (⋃ i, Set.range (φ (g i)).fst)).topologicalClosure =
@@ -386,8 +409,9 @@ theorem topologicalClosure_span_fst_comp_eq {ι : Type*} {g : ι → A}
   hg.topologicalClosure_span_iUnion_range_comp_eq (R := ℂ) (L := fun a => ⇑(φ a).fst) fun _ =>
     by fun_prop
 
-/-- For any `g : ι → A` with dense range, `φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is nondegenerate if and only if
-the elements `(φ (g i)).fst b` span a dense subspace of `B`. -/
+/-- For any $`g : \iota \to A` with dense range, {lean}`φ : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is nondegenerate if
+and only if the elements $`\operatorname{fst}(\varphi(g(i)))(b)` span a dense subspace of {lean}`B`.
+-/
 theorem isMultiplierNondegenerate_iff_dense_span_comp {ι : Type*} {g : ι → A} (hg : DenseRange g) :
     φ.IsMultiplierNondegenerate ↔
       Dense (Submodule.span ℂ (⋃ i, Set.range (φ (g i)).fst) : Set B) := by

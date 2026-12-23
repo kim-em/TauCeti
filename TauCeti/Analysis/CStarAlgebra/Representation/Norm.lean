@@ -8,16 +8,19 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 public import TauCeti.Analysis.CStarAlgebra.Hom
 import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator norms of C⋆-representations
 
-Using the contractive `CStarAlgebra.approximateUnit`,
-`NonUnitalStarAlgHom.norm_toContinuousLinearMap_of_ne_zero` shows that a nonzero nonunital star
-algebra homomorphism has norm one. The zero case follows by simp using
-`NonUnitalStarAlgHom.toContinuousLinearMap_zero` and `norm_zero`.
-Taking the codomain to be the `ContinuousLinearMap` endomorphisms of a complex Hilbert space
-gives the norm dichotomy for Hilbert space representations.
+Using the contractive {name}`CStarAlgebra.approximateUnit`,
+{forward}`NonUnitalStarAlgHom.norm_toContinuousLinearMap_of_ne_zero` shows that a nonzero nonunital
+star algebra homomorphism has norm one. The zero case follows by simp using
+{name}`NonUnitalStarAlgHom.toContinuousLinearMap_zero` and {name}`norm_zero`. Taking the codomain to
+be the {name}`ContinuousLinearMap` endomorphisms of a complex Hilbert space gives the norm dichotomy
+for Hilbert space representations.
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace NonUnitalStarAlgHom
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- A nonzero nonunital star algebra homomorphism `φ` between complex C⋆-algebras has
+/-- A nonzero nonunital star algebra homomorphism {lean}`φ` between complex C⋆-algebras has
 operator norm one. -/
 theorem norm_toContinuousLinearMap_of_ne_zero {φ : A →⋆ₙₐ[ℂ] B} (hφ : φ ≠ 0) :
     ‖φ.toContinuousLinearMap‖ = 1 := by

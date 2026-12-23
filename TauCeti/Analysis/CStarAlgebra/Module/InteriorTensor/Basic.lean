@@ -9,47 +9,66 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Action
 public import TauCeti.Analysis.CStarAlgebra.Module.Completion
 public import TauCeti.Analysis.CStarAlgebra.Module.InteriorTensor.Form
 public import TauCeti.Analysis.CStarAlgebra.Module.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior tensor product of Hilbert C⋆-modules
 
-Let `E` be a right Hilbert `B`-module (`CStarModule Bᵐᵒᵖ E`), `F` a Hilbert C⋆-module over `A`
-(`CStarModule A F`; for a right Hilbert `C`-module take `A = Cᵐᵒᵖ`), and
-`φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F` a left action of `B` on `F`. The interior tensor product
-`E ⊗_B F` is the completion of the algebraic tensor product `E ⊗[ℂ] F` for the positive form
-`⟨x ⊗ y, x' ⊗ y'⟩ = ⟨y, φ (⟨x, x'⟩_B) y'⟩_A` of `TauCeti.InteriorTensor.innerForm`, with the
-coefficient action `a • (x ⊗ y) = x ⊗ (a • y)` (Raeburn–Williams, Chapter 2). Null vectors are
+Let $`E` be a right Hilbert $`B`-module ($`\operatorname{CStarModule}(B^{mop}, E)`), $`F` a Hilbert
+C⋆-module over $`A` ($`\operatorname{CStarModule}(A, F)`; for a right Hilbert $`C`-module take
+$`A = C^{mop}`), and $`\varphi`, a non-unital $`\star`-algebra homomorphism over $`\mathbb{C}` from
+$`B` to $`\operatorname{AdjointableMap}(A, F, F)`, a left action of $`B` on $`F`. The interior
+tensor product $`E \otimes_B F` is the completion of the algebraic tensor product
+$`E \otimes_{\mathbb{C}} F` for the positive form
+$`\langle x \otimes y, x' \otimes y'\rangle = \langle y, \varphi (\langle x, x'\rangle_B) y'\rangle_A`
+of {name}`TauCeti.InteriorTensor.innerForm`, with the coefficient action
+$`a \cdot (x \otimes y) = x \otimes (a \cdot y)` (Raeburn–Williams, Chapter 2). Null vectors are
 identified in the completion, which is Hausdorff.
 
 ## Main declarations
 
-* `TauCeti.InteriorTensor.coeffAction`, `innerForm_coeffAction_right`: the coefficient action on
-  `E ⊗[ℂ] F` and the identity `⟨t, a • t'⟩ = a * ⟨t, t'⟩`.
-* `TauCeti.InteriorTensor.Pre E φ`: the algebraic tensor product as a positive semidefinite
-  `A`-module, built from `TauCeti.InteriorTensor.core` (`PosSemidefCStarModule.Core`).
-* `TauCeti.InteriorTensorProduct E φ`: its completion, a Hilbert `A`-module (`CStarModule A`,
-  `CompleteSpace`).
-* `TauCeti.InteriorTensorProduct.ofTensor : E ⊗[ℂ] F →ₗ[ℂ] E ⊗_B F` and `tmul`, with
-  `inner_ofTensor_ofTensor`, `inner_tmul_tmul`, `smul_ofTensor`, `coeff_smul_tmul`.
-* `TauCeti.InteriorTensorProduct.op_smul_tmul`: the balancing identity
-  `x b ⊗ y = x ⊗ φ b y`.
-* `TauCeti.InteriorTensorProduct.denseRange_ofTensor`, `topologicalClosure_span_range_tmul`:
+* {forward}`TauCeti.InteriorTensor.coeffAction`,
+  {forward (full := TauCeti.InteriorTensor.innerForm_coeffAction_right)}`innerForm_coeffAction_right`:
+  the coefficient action on $`E \otimes_{\mathbb{C}} F` and the identity
+  $`\langle t, a \cdot t'\rangle = a \cdot \langle t, t'\rangle`.
+* {forward}`TauCeti.InteriorTensor.Pre`, written $`\operatorname{Pre}(E, \varphi)`: the algebraic
+  tensor product as a positive semidefinite $`A`-module, built from
+  {forward}`TauCeti.InteriorTensor.core`
+  ({name (full := TauCeti.PosSemidefCStarModule.Core)}`PosSemidefCStarModule.Core`).
+* {forward}`TauCeti.InteriorTensorProduct`, written $`E \otimes_B F`: its completion, a Hilbert
+  $`A`-module ({forward_lean}`CStarModule A`, {name}`CompleteSpace`).
+* {forward}`TauCeti.InteriorTensorProduct.ofTensor`, the $`\mathbb{C}`-linear map
+  $`E \otimes_{\mathbb{C}} F \to E \otimes_B F`, and
+  {forward (full := TauCeti.InteriorTensorProduct.tmul)}`tmul`, with
+  {forward (full := TauCeti.InteriorTensorProduct.inner_ofTensor_ofTensor)}`inner_ofTensor_ofTensor`,
+  {forward (full := TauCeti.InteriorTensorProduct.inner_tmul_tmul)}`inner_tmul_tmul`,
+  {forward (full := TauCeti.InteriorTensorProduct.smul_ofTensor)}`smul_ofTensor`,
+  {forward (full := TauCeti.InteriorTensorProduct.coeff_smul_tmul)}`coeff_smul_tmul`.
+* {forward}`TauCeti.InteriorTensorProduct.op_smul_tmul`: the balancing identity
+  $`x b \otimes y = x \otimes \varphi b y`.
+* {forward}`TauCeti.InteriorTensorProduct.denseRange_ofTensor`,
+  {forward (full := TauCeti.InteriorTensorProduct.topologicalClosure_span_range_tmul)}`topologicalClosure_span_range_tmul`:
   density of the algebraic tensor product and of the span of the elementary tensors.
-* `TauCeti.InteriorTensorProduct.induction_on`, `TauCeti.InteriorTensorProduct.ext`: closed
-  properties and continuous (semi)linear maps out of `E ⊗_B F` are determined on the algebraic
-  tensor product, respectively on the elementary tensors.
-* `TauCeti.InteriorTensorProduct.liftCLM`: the universal property of the completion, extending a
-  continuous (semi)linear map on `Pre E φ` to `E ⊗_B F`, without changing its operator norm
-  (`norm_liftCLM`).
-* `TauCeti.InteriorTensorProduct.mapCLM`: a continuous linear map `Pre E φ →L[ℂ] Pre E' ψ`
-  extended to `E ⊗_B F →L[ℂ] E' ⊗_B' F'`.
-* `TauCeti.InteriorTensorProduct.unitaryOfInner`: an inner-product-preserving linear map with
-  dense range from `Pre E φ` to a Hilbert `A`-module `G` extends to a module unitary
-  `E ⊗_B F ≅ G`.
+* {forward}`TauCeti.InteriorTensorProduct.induction_on`,
+  {forward}`TauCeti.InteriorTensorProduct.ext`: closed properties and continuous (semi)linear maps
+  out of $`E \otimes_B F` are determined on the algebraic tensor product, respectively on the
+  elementary tensors.
+* {forward}`TauCeti.InteriorTensorProduct.liftCLM`: the universal property of the completion,
+  extending a continuous (semi)linear map on $`\operatorname{Pre}(E, \varphi)` to $`E \otimes_B F`,
+  without changing its operator norm
+  ({forward (full := TauCeti.InteriorTensorProduct.norm_liftCLM)}`norm_liftCLM`).
+* {forward}`TauCeti.InteriorTensorProduct.mapCLM`: a continuous linear map from
+  $`\operatorname{Pre}(E, \varphi)` to $`\operatorname{Pre}(E', \psi)` extended to
+  a continuous $`\mathbb{C}`-linear map $`E \otimes_B F \to E' \otimes_{B'} F'`.
+* {forward}`TauCeti.InteriorTensorProduct.unitaryOfInner`: an inner-product-preserving linear map
+  with dense range from $`\operatorname{Pre}(E, \varphi)` to a Hilbert $`A`-module $`G` extends to a
+  module unitary $`E \otimes_B F \cong G`.
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -68,7 +87,8 @@ variable {A B E F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrder
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
 
 variable (E) in
-/-- The coefficient action `x ⊗ y ↦ x ⊗ (a • y)` of `a : A` on `E ⊗[ℂ] F`. -/
+/-- The coefficient action $`x \otimes y \mapsto x \otimes (a \cdot y)` of $`a : A` on
+$`E \otimes_{\mathbb{C}} F`. -/
 noncomputable def coeffAction (a : A) : E ⊗[ℂ] F →ₗ[ℂ] E ⊗[ℂ] F :=
   (CStarModule.smulCLM (E := F) a).toLinearMap.lTensor E
 
@@ -79,7 +99,8 @@ noncomputable def coeffAction (a : A) : E ⊗[ℂ] F →ₗ[ℂ] E ⊗[ℂ] F :=
 variable [NonUnitalCStarAlgebra B] [PartialOrder B] [SMul Bᵐᵒᵖ E] [CStarModule Bᵐᵒᵖ E]
   (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F)
 
-/-- The form is `A`-linear in the second variable: `⟨t, a • t'⟩ = a * ⟨t, t'⟩`. -/
+/-- The form is {lean}`A`-linear in the second variable:
+$`\langle t, a \cdot t'\rangle = a \cdot \langle t, t'\rangle`. -/
 theorem innerForm_coeffAction_right (a : A) (t t' : E ⊗[ℂ] F) :
     innerForm φ t (coeffAction E a t') = a * innerForm φ t t' := by
   induction t using TensorProduct.inductionOn with
@@ -97,19 +118,21 @@ variable {A B F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [NonUnitalCS
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
   (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The algebraic interior tensor product: `E ⊗[ℂ] F`, wrapped so that it can carry the
-seminorm and the coefficient action of the interior tensor product of `E` and `(F, φ)`. -/
+/-- The algebraic interior tensor product: $`E \otimes_{\mathbb{C}} F`, wrapped so that it can carry
+the seminorm and the coefficient action of the interior tensor product of {lean}`E` and
+$`(F, \varphi)`. -/
 structure Pre (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F) where
-  /-- An element of `E ⊗[ℂ] F` as an element of the algebraic interior tensor product. -/
+  /-- An element of $`E \otimes_{\mathbb{C}} F` as an element of the algebraic interior tensor
+  product. -/
   ofTensor ::
-  /-- The underlying element of `E ⊗[ℂ] F`. -/
+  /-- The underlying element of $`E \otimes_{\mathbb{C}} F`. -/
   toTensor : E ⊗[ℂ] F
 
 namespace Pre
 
 variable (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F)
 
-/-- `Pre E φ` is a copy of `E ⊗[ℂ] F`. -/
+/-- {lean}`Pre E φ` is a copy of $`E \otimes_{\mathbb{C}} F`. -/
 def equivTensor : Pre E φ ≃ E ⊗[ℂ] F where
   toFun := toTensor
   invFun := ofTensor
@@ -122,7 +145,7 @@ noncomputable instance instAddCommGroup : AddCommGroup (Pre E φ) :=
 noncomputable instance instModule : Module ℂ (Pre E φ) :=
   (equivTensor E φ).addEquiv.module ℂ
 
-/-- `Pre E φ` is linearly equivalent to `E ⊗[ℂ] F`. -/
+/-- {lean}`Pre E φ` is linearly equivalent to $`E \otimes_{\mathbb{C}} F`. -/
 noncomputable def linearEquivTensor : Pre E φ ≃ₗ[ℂ] E ⊗[ℂ] F :=
   (equivTensor E φ).addEquiv.linearEquiv ℂ
 
@@ -198,8 +221,8 @@ variable {A B F : Type*}
 
 variable (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F)
 
-/-- The positive semidefinite `A`-valued inner product of `TauCeti.InteriorTensor.innerForm` on
-the algebraic interior tensor product. -/
+/-- The positive semidefinite {lean}`A`-valued inner product of
+{name}`TauCeti.InteriorTensor.innerForm` on the algebraic interior tensor product. -/
 noncomputable def core : PosSemidefCStarModule.Core A (Pre E φ) where
   inner t t' := innerForm φ t.toTensor t'.toTensor
   inner_add_right := by simp
@@ -232,10 +255,11 @@ variable {A B F : Type*}
   [NormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F] [CStarModule A F]
   (φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F)
 
-/-- The interior tensor product `E ⊗_B F` of a right Hilbert `B`-module `E` and a Hilbert
-`A`-module `F` with a left action `φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F`: the completion of the
-algebraic tensor product `E ⊗[ℂ] F` for `⟨x ⊗ y, x' ⊗ y'⟩ = ⟨y, φ (⟨x, x'⟩_B) y'⟩_A`, a Hilbert
-`A`-module. -/
+/-- The interior tensor product $`E \otimes_B F` of a right Hilbert {lean}`B`-module {lean}`E` and a
+Hilbert {lean}`A`-module {lean}`F` with a left action {lean}`φ : B →⋆ₙₐ[ℂ] AdjointableMap A F F`:
+the completion of the algebraic tensor product $`E \otimes_{\mathbb{C}} F` for
+$`\langle x \otimes y, x' \otimes y'\rangle = \langle y, \varphi (\langle x, x'\rangle_B) y'\rangle_A`,
+a Hilbert {lean}`A`-module. -/
 def InteriorTensorProduct : Type _ := Completion (Pre E φ)
 
 namespace InteriorTensorProduct
@@ -255,7 +279,8 @@ noncomputable instance instSMul : SMul A (InteriorTensorProduct E φ) :=
 noncomputable instance instCStarModule : CStarModule A (InteriorTensorProduct E φ) :=
   inferInstanceAs (CStarModule A (Completion (Pre E φ)))
 
-/-- The algebraic tensor product `E ⊗[ℂ] F` mapped into the interior tensor product. -/
+/-- The algebraic tensor product $`E \otimes_{\mathbb{C}} F` mapped into the interior tensor
+product. -/
 noncomputable def ofTensor : E ⊗[ℂ] F →ₗ[ℂ] InteriorTensorProduct E φ :=
   (Completion.toComplₗᵢ (𝕜 := ℂ) (E := Pre E φ)).toLinearMap ∘ₗ
     (Pre.linearEquivTensor E φ).symm.toLinearMap
@@ -267,20 +292,21 @@ private theorem ofTensor_apply (t : E ⊗[ℂ] F) :
   (rfl)
 
 /-- The norm of the interior tensor product on the algebraic tensor product is the seminorm of
-`TauCeti.InteriorTensor.Pre`. -/
+{name}`TauCeti.InteriorTensor.Pre`. -/
 theorem norm_ofTensor (t : E ⊗[ℂ] F) : ‖ofTensor E φ t‖ = ‖(Pre.ofTensor t : Pre E φ)‖ := by
   rw [ofTensor_apply]
   exact Completion.norm_coe _
 
 /-- The inner product of the interior tensor product on the algebraic tensor product is
-`TauCeti.InteriorTensor.innerForm`. -/
+{name}`TauCeti.InteriorTensor.innerForm`. -/
 @[simp] theorem inner_ofTensor_ofTensor (t t' : E ⊗[ℂ] F) :
     inner A (ofTensor E φ t) (ofTensor E φ t') = innerForm φ t t' := by
   rw [ofTensor_apply, ofTensor_apply]
   -- The synonym `InteriorTensorProduct E φ` carries the inner product of `Completion (Pre E φ)`.
   exact (PosSemidefCStarModule.inner_coe (A := A) _ _).trans (Pre.inner_def ..)
 
-/-- The coefficient action on the algebraic tensor product: `a • ofTensor t = ofTensor (a • t)`. -/
+/-- The coefficient action on the algebraic tensor product:
+$`a \cdot \operatorname{ofTensor}(t) = \operatorname{ofTensor}(a \cdot t)`. -/
 @[simp] theorem smul_ofTensor (a : A) (t : E ⊗[ℂ] F) :
     a • ofTensor E φ t = ofTensor E φ (coeffAction E a t) :=
   -- `ofTensor E φ t` is the coercion `↑(Pre.ofTensor t)` into `Completion (Pre E φ)`
@@ -289,23 +315,25 @@ theorem norm_ofTensor (t : E ⊗[ℂ] F) : ‖ofTensor E φ t‖ = ‖(Pre.ofTen
   (Completion.coe_smul a (Pre.ofTensor t : Pre E φ)).symm
 
 /-- An element of the algebraic tensor product vanishes in the interior tensor product exactly
-when it is a null vector of `TauCeti.InteriorTensor.innerForm`. -/
+when it is a null vector of {name}`TauCeti.InteriorTensor.innerForm`. -/
 theorem ofTensor_eq_zero_iff {t : E ⊗[ℂ] F} : ofTensor E φ t = 0 ↔ innerForm φ t t = 0 := by
   rw [← CStarModule.inner_self (A := A), inner_ofTensor_ofTensor]
 
 /-- Two elements of the algebraic tensor product agree in the interior tensor product exactly
-when their difference is a null vector of `TauCeti.InteriorTensor.innerForm`. -/
+when their difference is a null vector of {name}`TauCeti.InteriorTensor.innerForm`. -/
 theorem ofTensor_eq_ofTensor_iff {t t' : E ⊗[ℂ] F} :
     ofTensor E φ t = ofTensor E φ t' ↔ innerForm φ (t - t') (t - t') = 0 := by
   rw [← sub_eq_zero, ← map_sub, ofTensor_eq_zero_iff]
 
 variable (E φ) in
-/-- The elementary tensor `x ⊗ y` in the interior tensor product. -/
+/-- The elementary tensor $`x \otimes y` in the interior tensor product. -/
 noncomputable def tmul (x : E) (y : F) : InteriorTensorProduct E φ := ofTensor E φ (x ⊗ₜ y)
 
 @[simp] theorem ofTensor_tmul (x : E) (y : F) : ofTensor E φ (x ⊗ₜ y) = tmul E φ x y := (rfl)
 
-/-- The inner product of elementary tensors: `⟨x ⊗ y, x' ⊗ y'⟩ = ⟨y, φ (⟨x, x'⟩_B) y'⟩_A`. -/
+/-- The inner product of elementary tensors:
+$`\langle x \otimes y, x' \otimes y'\rangle = \langle y, \varphi (\langle x, x'\rangle_B) y'\rangle_A`.
+-/
 @[simp] theorem inner_tmul_tmul (x x' : E) (y y' : F) :
     inner A (tmul E φ x y) (tmul E φ x' y') = inner A y (φ (unop (inner Bᵐᵒᵖ x x')) y') := by
   simp [← ofTensor_tmul]
@@ -346,12 +374,13 @@ theorem smul_tmul' (c : ℂ) (x : E) (y : F) :
     tmul E φ x (c • y) = c • tmul E φ x y := by
   simp [← ofTensor_tmul, TensorProduct.tmul_smul]
 
-/-- The coefficient action on elementary tensors: `a • (x ⊗ y) = x ⊗ (a • y)`. -/
+/-- The coefficient action on elementary tensors: $`a \cdot (x \otimes y) = x \otimes (a \cdot y)`.
+-/
 @[simp] theorem coeff_smul_tmul (a : A) (x : E) (y : F) :
     a • tmul E φ x y = tmul E φ x (a • y) := by
   rw [← ofTensor_tmul, smul_ofTensor, coeffAction_tmul, ofTensor_tmul]
 
-/-- **The balancing identity** `x b ⊗ y = x ⊗ φ b y`. -/
+/-- *The balancing identity* $`x b \otimes y = x \otimes \varphi b y`. -/
 theorem op_smul_tmul (b : B) (x : E) (y : F) :
     tmul E φ (op b • x) y = tmul E φ x (φ b y) := by
   rw [← ofTensor_tmul, ← ofTensor_tmul, ofTensor_eq_ofTensor_iff]
@@ -403,24 +432,25 @@ variable {R G : Type*} [Semiring R] {σ : ℂ →+* R} [AddCommGroup G] [Uniform
   [UniformContinuousConstSMul R G]
 
 /-- The universal property of the completion: a continuous (semi)linear map out of the algebraic
-interior tensor product `Pre E φ`, continuous for the seminorm of
-`TauCeti.InteriorTensor.innerForm`, extends uniquely to `E ⊗_B F`. -/
+interior tensor product {lean}`Pre E φ`, continuous for the seminorm of
+{name}`TauCeti.InteriorTensor.innerForm`, extends uniquely to $`E \otimes_B F`. -/
 noncomputable def liftCLM (f : Pre E φ →SL[σ] G) : InteriorTensorProduct E φ →SL[σ] G :=
   -- `InteriorTensorProduct E φ` is `Completion (Pre E φ)`, with its instances.
   f.fromCompletion
 
-/-- `TauCeti.InteriorTensorProduct.liftCLM f` extends `f`. -/
+/-- {lean}`TauCeti.InteriorTensorProduct.liftCLM f` extends {lean}`f`. -/
 @[simp] theorem liftCLM_ofTensor (f : Pre E φ →SL[σ] G) (t : E ⊗[ℂ] F) :
     liftCLM f (ofTensor E φ t) = f (Pre.ofTensor t) := by
   rw [ofTensor_apply]
   exact f.fromCompletion_apply_coe _
 
-/-- `TauCeti.InteriorTensorProduct.liftCLM f` on elementary tensors. -/
+/-- {lean}`TauCeti.InteriorTensorProduct.liftCLM f` on elementary tensors. -/
 @[simp] theorem liftCLM_tmul (f : Pre E φ →SL[σ] G) (x : E) (y : F) :
     liftCLM f (tmul E φ x y) = f (Pre.ofTensor (x ⊗ₜ y)) :=
   liftCLM_ofTensor f _
 
-/-- `TauCeti.InteriorTensorProduct.liftCLM f` is the only continuous extension of `f`. -/
+/-- {lean}`TauCeti.InteriorTensorProduct.liftCLM f` is the only continuous extension of {lean}`f`.
+-/
 theorem liftCLM_unique (f : Pre E φ →SL[σ] G) (g : InteriorTensorProduct E φ →SL[σ] G)
     (h : ∀ t, g (ofTensor E φ t) = f (Pre.ofTensor t)) : liftCLM f = g :=
   -- `ofTensor E φ t` is the coercion `↑(Pre.ofTensor t)` (`ofTensor_apply`).
@@ -428,7 +458,7 @@ theorem liftCLM_unique (f : Pre E φ →SL[σ] G) (g : InteriorTensorProduct E �
 
 end Lift
 
-/-- `TauCeti.InteriorTensorProduct.liftCLM` preserves the operator norm. -/
+/-- {name}`TauCeti.InteriorTensorProduct.liftCLM` preserves the operator norm. -/
 @[simp] theorem norm_liftCLM {𝕜 G : Type*} [NontriviallyNormedField 𝕜] {σ : ℂ →+* 𝕜}
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G] (f : Pre E φ →SL[σ] G) :
     ‖liftCLM f‖ = ‖f‖ :=
@@ -442,13 +472,13 @@ variable {B' E' F' : Type*} [NonUnitalCStarAlgebra B'] [PartialOrder B'] [StarOr
   {ψ : B' →⋆ₙₐ[ℂ] AdjointableMap A F' F'}
 
 /-- A continuous linear map of algebraic interior tensor products, extended to the interior
-tensor products (`ContinuousLinearMap.completion`). -/
+tensor products ({name}`ContinuousLinearMap.completion`). -/
 noncomputable def mapCLM (f : Pre E φ →L[ℂ] Pre E' ψ) :
     InteriorTensorProduct E φ →L[ℂ] InteriorTensorProduct E' ψ :=
   -- `InteriorTensorProduct E φ` is `Completion (Pre E φ)`, with its instances.
   f.completion
 
-/-- `TauCeti.InteriorTensorProduct.mapCLM f` extends `f`. -/
+/-- {lean}`TauCeti.InteriorTensorProduct.mapCLM f` extends {lean}`f`. -/
 @[simp] theorem mapCLM_ofTensor (f : Pre E φ →L[ℂ] Pre E' ψ) (t : E ⊗[ℂ] F) :
     mapCLM f (ofTensor E φ t) = ofTensor E' ψ (f (Pre.ofTensor t)).toTensor := by
   rw [ofTensor_apply, ofTensor_apply]
@@ -461,9 +491,9 @@ section Unitary
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [SMul A G] [CStarModule A G]
   [CompleteSpace G]
 
-/-- A `ℂ`-linear map `f` from the algebraic interior tensor product `Pre E φ` to a complete
-Hilbert `A`-module `G` that preserves the `A`-valued inner product and has dense range extends to
-a module unitary `E ⊗_B F ≅ G`. -/
+/-- A $`\mathbb{C}`-linear map {lean}`f` from the algebraic interior tensor product {lean}`Pre E φ`
+to a complete Hilbert {lean}`A`-module {lean}`G` that preserves the {lean}`A`-valued inner product
+and has dense range extends to a module unitary $`E \otimes_B F \cong G`. -/
 noncomputable def unitaryOfInner (f : Pre E φ →ₗ[ℂ] G)
     (hf : ∀ t t', inner A (f t) (f t') = inner A t t') (hd : DenseRange f) :
     CStarModuleUnitary A (InteriorTensorProduct E φ) G where
@@ -472,26 +502,27 @@ noncomputable def unitaryOfInner (f : Pre E φ →ₗ[ℂ] G)
     IsPosSemidefCStarModuleAlong.equivOfInner (NonUnitalStarAlgHom.id ℂ A) f hf hd
   inner_map_map' := IsPosSemidefCStarModuleAlong.inner_equivOfInner denseRange_id f hf hd
 
-/-- `TauCeti.InteriorTensorProduct.unitaryOfInner f` extends `f`. -/
+/-- {lean}`TauCeti.InteriorTensorProduct.unitaryOfInner f` extends {lean}`f`. -/
 @[simp] theorem unitaryOfInner_ofTensor (f : Pre E φ →ₗ[ℂ] G)
     (hf : ∀ t t', inner A (f t) (f t') = inner A t t') (hd : DenseRange f) (t : E ⊗[ℂ] F) :
     unitaryOfInner f hf hd (ofTensor E φ t) = f (Pre.ofTensor t) := by
   rw [ofTensor_apply]
   exact IsPosSemidefCStarModuleAlong.equivOfInner_coe _ f hf hd _
 
-/-- `TauCeti.InteriorTensorProduct.unitaryOfInner f` on elementary tensors. -/
+/-- {lean}`TauCeti.InteriorTensorProduct.unitaryOfInner f` on elementary tensors. -/
 @[simp] theorem unitaryOfInner_tmul (f : Pre E φ →ₗ[ℂ] G)
     (hf : ∀ t t', inner A (f t) (f t') = inner A t t') (hd : DenseRange f) (x : E) (y : F) :
     unitaryOfInner f hf hd (tmul E φ x y) = f (Pre.ofTensor (x ⊗ₜ y)) :=
   unitaryOfInner_ofTensor f hf hd _
 
-/-- The inverse of `TauCeti.InteriorTensorProduct.unitaryOfInner f` sends `f t` back to `t`. -/
+/-- The inverse of {lean}`TauCeti.InteriorTensorProduct.unitaryOfInner f` sends
+{lean}`f (Pre.ofTensor t)` back to {lean}`t`. -/
 @[simp] theorem unitaryOfInner_symm_apply (f : Pre E φ →ₗ[ℂ] G)
     (hf : ∀ t t', inner A (f t) (f t') = inner A t t') (hd : DenseRange f) (t : E ⊗[ℂ] F) :
     (unitaryOfInner f hf hd).symm (f (Pre.ofTensor t)) = ofTensor E φ t :=
   (unitaryOfInner f hf hd).symm_apply_eq.2 (unitaryOfInner_ofTensor f hf hd t).symm
 
-/-- The inverse of `TauCeti.InteriorTensorProduct.unitaryOfInner f` on images of elementary
+/-- The inverse of {lean}`TauCeti.InteriorTensorProduct.unitaryOfInner f` on images of elementary
 tensors. -/
 theorem unitaryOfInner_symm_tmul (f : Pre E φ →ₗ[ℂ] G)
     (hf : ∀ t t', inner A (f t) (f t') = inner A t t') (hd : DenseRange f) (x : E) (y : F) :

@@ -11,11 +11,13 @@ public import TauCeti.Analysis.CStarAlgebra.Trace.LowerSemicontinuous
 public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
+set_option doc.verso true
+
 /-!
 # Trace gauges on C⋆-algebras
 
-The extended gauge of exponent `p > 0` measures an element `b` by the `p`-th root of the
-trace of `|b|^p`. Its finite locus is the set `J_p`. We work with sets so that
+The extended gauge of exponent $`p > 0` measures an element $`b` by the $`p`-th root of the
+trace of $`|b|^p`. Its finite locus is the set $`J_p`. We work with sets so that
 adjoint invariance and inclusions between exponents are available before establishing
 the triangle inequality. Adjoint invariance, scaling and exponent comparisons require
 neither semifiniteness nor lower semicontinuity.
@@ -33,15 +35,15 @@ namespace TauCeti
 variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {τ : B → ℝ≥0∞} {p q : ℝ≥0}
 
-/-- The extended trace gauge of exponent `p`, intended for `0 < p`. -/
+/-- The extended trace gauge of exponent {lean}`p`, intended for $`0 < p`. -/
 noncomputable def traceGauge (τ : B → ℝ≥0∞) (p : ℝ≥0) (b : B) : ℝ≥0∞ :=
   τ (CFC.abs b ^ p) ^ (p : ℝ)⁻¹
 
-/-- The set `J_p` of elements with finite `p`-th absolute moment, intended for `0 < p`. -/
+/-- The set $`J_p` of elements with finite {lean}`p`-th absolute moment, intended for $`0 < p`. -/
 def powIntegrable (τ : B → ℝ≥0∞) (p : ℝ≥0) : Set B :=
   {b | τ (CFC.abs b ^ p) < ∞}
 
-/-- The gauge is the absolute moment raised to the exponent `(p : ℝ)⁻¹`. -/
+/-- The gauge is the absolute moment raised to the exponent $`(p : \mathbb{R})^{-1}`. -/
 theorem traceGauge_def (b : B) : traceGauge τ p b = τ (CFC.abs b ^ p) ^ (p : ℝ)⁻¹ :=
   (rfl)
 
@@ -105,7 +107,7 @@ theorem traceGauge_eq_zero_iff (h₀ : τ 0 = 0) (hf : IsFaithful τ) (hp : 0 < 
   · rintro rfl
     exact traceGauge_zero h₀ hp
 
-/-- Zero belongs to every finite locus when `τ` vanishes at zero. -/
+/-- Zero belongs to every finite locus when {lean}`τ` vanishes at zero. -/
 @[simp high]
 theorem zero_mem_powIntegrable (h₀ : τ 0 = 0) : (0 : B) ∈ powIntegrable τ p := by
   simp [mem_powIntegrable, CFC.zero_nnrpow, h₀]
@@ -121,8 +123,8 @@ variable (hsmul : ∀ c : ℝ≥0, ∀ ⦃x : B⦄, 0 ≤ x → τ ((c : ℝ) �
 
 include hsmul
 
-/-- For a functional homogeneous on the positive cone, scaling by `c` multiplies the
-`p`-th absolute moment by `‖c‖^p`. -/
+/-- For a functional homogeneous on the positive cone, scaling by {lean}`c` multiplies the
+{lean}`p`-th absolute moment by $`\|c\|^p`. -/
 theorem map_abs_smul_nnrpow (p : ℝ≥0) (c : ℂ) (b : B) :
     τ (CFC.abs (c • b) ^ p) = (‖c‖₊ : ℝ≥0∞) ^ (p : ℝ) * τ (CFC.abs b ^ p) := by
   have habs : CFC.abs (c • b) = ‖c‖₊ • CFC.abs b := by
@@ -177,7 +179,7 @@ theorem traceGauge_le_nnNorm_rpow_mul_traceGauge_rpow (hp : 0 < p) (hpq : p ≤ 
   rwa [h₂, ← h₁]
 
 /-- The sum of ambient norm and gauge grows by a factor of at most two under the inclusion
-from exponent `p` to exponent `q`. This estimate also holds for extended values. -/
+from exponent {lean}`p` to exponent {lean}`q`. This estimate also holds for extended values. -/
 theorem eNorm_add_traceGauge_le (hp : 0 < p) (hpq : p ≤ q) (b : B) :
     ‖b‖ₑ + traceGauge τ q b ≤ 2 * (‖b‖ₑ + traceGauge τ p b) := by
   have hw : p / q ≤ 1 := (div_le_one (hp.trans_le hpq)).mpr hpq
@@ -192,7 +194,7 @@ theorem eNorm_add_traceGauge_le (hp : 0 < p) (hpq : p ≤ q) (b : B) :
 
 end
 
-/-- Lower semicontinuity of `τ` on the positive cone implies lower semicontinuity of the gauge
+/-- Lower semicontinuity of {lean}`τ` on the positive cone implies lower semicontinuity of the gauge
 in the ambient norm. -/
 theorem _root_.LowerSemicontinuousOn.traceGauge
     (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x}) (p : ℝ≥0) :

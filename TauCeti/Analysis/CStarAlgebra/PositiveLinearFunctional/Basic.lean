@@ -13,72 +13,78 @@ public import TauCeti.Analysis.CStarAlgebra.ApproximateUnit.Basic
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Norms of positive functionals on C⋆-algebras
 
 ## Norm along approximate units
 
 The norm of a positive functional on a possibly nonunital C⋆-algebra is its limit along any
-increasing approximate unit, Mathlib's `PositiveContinuousLinearMap.tendsto_nhds_opNorm`. As direct
-consequences:
+increasing approximate unit, Mathlib's
+{name}`PositiveContinuousLinearMap.tendsto_nhds_opNorm`. As direct consequences:
 
-* `PositiveContinuousLinearMap.opNorm_add`: the operator norm is additive on positive functionals,
-  `‖ω₁ + ω₂‖ = ‖ω₁‖ + ‖ω₂‖`.
-* `PositiveContinuousLinearMap.opNorm_smul`: positive functionals form an `ℝ≥0`-module, and
-  scaling by a nonnegative real multiplies the norm. Normalizing a nonzero positive functional by
-  its operator norm (`PositiveContinuousLinearMap.normalize`) produces a norm-one functional
-  (`PositiveContinuousLinearMap.opNorm_normalize`), and a state on a unital C⋆-algebra
-  (`PositiveContinuousLinearMap.normalize_map_one`).
+* {forward}`PositiveContinuousLinearMap.opNorm_add`: the operator norm is additive on positive
+  functionals, $`\|\omega_1 + \omega_2\| = \|\omega_1\| + \|\omega_2\|`.
+* {forward}`PositiveContinuousLinearMap.opNorm_smul`: positive functionals form an
+  $`\mathbb{R}_{\ge 0}`-module, and scaling by a nonnegative real multiplies the norm. Normalizing
+  a nonzero positive functional by its operator norm
+  ({forward}`PositiveContinuousLinearMap.normalize`) produces a norm-one functional
+  ({forward}`PositiveContinuousLinearMap.opNorm_normalize`), and a state on a unital C⋆-algebra
+  ({forward}`PositiveContinuousLinearMap.normalize_map_one`).
 
 ## Pullback and lifting along star homomorphisms
 
-* `PositiveContinuousLinearMap.opNorm_comp_ofClass_of_surjective`: a surjective star-algebra
-  homomorphism carries increasing approximate units to increasing approximate units, so pulling a
-  positive functional back along it does not change the norm. In particular states pull back to
-  states along quotient maps; without surjectivity the norm can drop, for instance to `0`.
-  Along a star isomorphism `e`, pulling back along `e` and then along `e.symm` (or the other way
-  round) recovers the functional,
-  `PositiveContinuousLinearMap.comp_ofClass_comp_ofClass_symm` and
-  `PositiveContinuousLinearMap.comp_ofClass_symm_comp_ofClass`. On unital C⋆-algebras,
-  `‖ω‖ = ω 1`, so pulling back along any star homomorphism that preserves `1` also preserves the
-  norm (`PositiveContinuousLinearMap.opNorm_comp_ofClass_of_map_one`,
-  `PositiveContinuousLinearMap.opNorm_comp_ofClass`).
+* {forward}`PositiveContinuousLinearMap.opNorm_comp_ofClass_of_surjective`: a surjective
+  star-algebra homomorphism carries increasing approximate units to increasing approximate units,
+  so pulling a positive functional back along it does not change the norm. In particular states
+  pull back to states along quotient maps; without surjectivity the norm can drop, for instance to
+  $`0`. Along a star isomorphism $`e`, pulling back along $`e` and then along $`e^{-1}` (or the
+  other way round) recovers the functional,
+  {forward}`PositiveContinuousLinearMap.comp_ofClass_comp_ofClass_symm` and
+  {forward}`PositiveContinuousLinearMap.comp_ofClass_symm_comp_ofClass`. On unital C⋆-algebras,
+  $`\|\omega\| = \omega(1)`, so pulling back along any star homomorphism that preserves $`1` also
+  preserves the norm ({forward}`PositiveContinuousLinearMap.opNorm_comp_ofClass_of_map_one`,
+  {forward}`PositiveContinuousLinearMap.opNorm_comp_ofClass`).
 
 ## Cauchy–Schwarz vanishing criteria
 
-* `PositiveLinearMap.map_mul_eq_zero_of_map_star_mul_eq_zero` and
-  `PositiveLinearMap.map_mul_eq_zero_of_map_mul_star_eq_zero`: if a positive linear functional
-  vanishes on `star b * b` (resp. `b * star b`), it vanishes on `a * b` (resp. `b * a`).
-* `PositiveLinearMap.map_eq_zero_of_map_star_mul_self_eq_zero` and
-  `PositiveLinearMap.map_eq_zero_of_map_mul_star_self_eq_zero`: on a C⋆-algebra, a positive linear
-  functional vanishing on `star x * x` or `x * star x` vanishes on `x`.
-* `PositiveLinearMap.map_eq_zero_of_re_eq_zero`: a positive map vanishing in real part on a
-  nonnegative element vanishes on that element.
+* {forward}`PositiveLinearMap.map_mul_eq_zero_of_map_star_mul_eq_zero` and
+  {forward}`PositiveLinearMap.map_mul_eq_zero_of_map_mul_star_eq_zero`: if a positive linear
+  functional vanishes on $`b^* b` (resp. $`b b^*`), it vanishes on $`a b` (resp. $`b a`).
+* {forward}`PositiveLinearMap.map_eq_zero_of_map_star_mul_self_eq_zero` and
+  {forward}`PositiveLinearMap.map_eq_zero_of_map_mul_star_self_eq_zero`: on a C⋆-algebra, a
+  positive linear functional vanishing on $`x^* x` or $`x x^*` vanishes on $`x`.
+* {forward}`PositiveLinearMap.map_eq_zero_of_re_eq_zero`: a positive map vanishing in real part on
+  a nonnegative element vanishes on that element.
 
-Conversely, any positive functional `ω : A →P[ℂ] ℂ` vanishing on the kernel of a surjective star
-homomorphism `f : A → B` lifts uniquely (`PositiveContinuousLinearMap.eq_liftOfSurjective_iff`) to
-a positive continuous linear functional `ω.liftOfSurjective f hf hker` on `B` of the same operator
-norm (`PositiveContinuousLinearMap.opNorm_liftOfSurjective`).
+Conversely, any positive functional $`\omega` on $`A` vanishing on the kernel of a surjective star
+homomorphism $`f \colon A \to B` lifts uniquely
+({forward}`PositiveContinuousLinearMap.eq_liftOfSurjective_iff`) to a positive continuous linear
+functional {forward}`PositiveContinuousLinearMap.liftOfSurjective` on $`B` of the same operator
+norm ({forward}`PositiveContinuousLinearMap.opNorm_liftOfSurjective`).
 
-## Positive functionals in the weak-* dual
+## Positive functionals in the weak-\* dual
 
-For a functional `φ : WeakDual ℂ A` on a C⋆-algebra that is nonnegative on nonnegative elements,
-this file records the norm facts about positive functionals in the form used on the weak-* dual.
+For a functional $`\varphi` in the weak-\* dual {name}`WeakDual` of a C⋆-algebra $`A` that is
+nonnegative on nonnegative elements, this file records the norm facts about positive functionals
+in the form used on the weak-\* dual.
 
-* `WeakDual.toPositiveLinearMap`: bundles `φ` as a positive linear map `A →ₚ[ℂ] ℂ`.
-* `WeakDual.norm_apply_sq_le_mul_of_map_nonneg`: the Cauchy–Schwarz inequality
-  `‖φ a‖ ^ 2 ≤ ‖φ‖ * ‖φ (star a * a)‖`.
-* `WeakDual.monotone_toStrongDual_of_map_nonneg`: `φ` is monotone.
-* `WeakDual.tendsto_approximateUnit_norm_of_map_nonneg`: along the approximate unit, `φ` tends
-  to its norm.
-* `WeakDual.norm_toStrongDual_eq_map_one_of_map_nonneg`: if `A` is unital, the norm of `φ` is
-  `φ 1`.
+* {forward}`WeakDual.toPositiveLinearMap`: bundles $`\varphi` as a positive linear map
+  ({name}`PositiveLinearMap`) from $`A` to $`\mathbb{C}`.
+* {forward}`WeakDual.norm_apply_sq_le_mul_of_map_nonneg`: the Cauchy–Schwarz inequality
+  $`\|\varphi(a)\|^2 \le \|\varphi\| \, \|\varphi(a^* a)\|`.
+* {forward}`WeakDual.monotone_toStrongDual_of_map_nonneg`: $`\varphi` is monotone.
+* {forward}`WeakDual.tendsto_approximateUnit_norm_of_map_nonneg`: along the approximate unit,
+  $`\varphi` tends to its norm.
+* {forward}`WeakDual.norm_toStrongDual_eq_map_one_of_map_nonneg`: if $`A` is unital, the norm of
+  $`\varphi` is $`\varphi(1)`.
 
-These restate Mathlib's `PositiveContinuousLinearMap.norm_map_sq_le_opNorm_mul`,
-`ContinuousLinearMap.monotone_iff_tendsto_nhds_opNorm`, and
-`ContinuousLinearMap.monotone_iff_opNorm_eq_map_one` for `WeakDual ℂ A`.
+These restate Mathlib's {name}`PositiveContinuousLinearMap.norm_map_sq_le_opNorm_mul`,
+{name}`ContinuousLinearMap.monotone_iff_tendsto_nhds_opNorm`, and
+{name}`ContinuousLinearMap.monotone_iff_opNorm_eq_map_one` for {name}`WeakDual`.
 
-Finally, `WeakDual.ext_nonneg`: a functional on a C⋆-algebra is determined by its values on
+Finally, {forward}`WeakDual.ext_nonneg`: a functional on a C⋆-algebra is determined by its values on
 nonnegative elements, since these span the algebra.
 -/
 
@@ -102,7 +108,7 @@ noncomputable instance instSMulNNReal : SMul ℝ≥0 (E →P[ℂ] ℂ) where
 
 instance : IsSMulApply ℝ≥0 (E →P[ℂ] ℂ) where
 
-/-- The continuous linear map underlying `c • τ` is `c • τ`. -/
+/-- The continuous linear map underlying $`c \cdot \tau` is $`c \cdot \tau`. -/
 @[simp]
 theorem toContinuousLinearMap_smul (c : ℝ≥0) (τ : E →P[ℂ] ℂ) :
     ((c • τ : E →P[ℂ] ℂ) : E →L[ℂ] ℂ) = c • (τ : E →L[ℂ] ℂ) :=
@@ -119,31 +125,32 @@ section Normed
 variable {E : Type*} [SeminormedAddCommGroup E] [PartialOrder E] [IsOrderedAddMonoid E]
   [NormedSpace ℂ E]
 
-/-- Scaling a positive functional by a nonnegative real `c` multiplies its norm by `c`. -/
+/-- Scaling a positive functional by a nonnegative real {lean}`c` multiplies its norm by {lean}`c`.
+-/
 theorem opNorm_smul (c : ℝ≥0) (τ : E →P[ℂ] ℂ) :
     ‖((c • τ : E →P[ℂ] ℂ) : E →L[ℂ] ℂ)‖ = c * ‖(τ : E →L[ℂ] ℂ)‖ := by
   rw [toContinuousLinearMap_smul, NNReal.smul_def, norm_smul, NNReal.norm_eq]
 
-/-- Normalize a positive continuous functional by its operator norm (`‖ψ‖⁻¹ • ψ`, or `0` when
-`ψ = 0`). -/
+/-- Normalize a positive continuous functional by its operator norm ($`\|\psi\|^{-1} \cdot \psi`, or
+$`0` when $`\psi = 0`). -/
 noncomputable def normalize (ψ : E →P[ℂ] ℂ) : E →P[ℂ] ℂ :=
   Real.toNNReal ‖(ψ : E →L[ℂ] ℂ)‖⁻¹ • ψ
 
-/-- The continuous linear map underlying `ψ.normalize` is `‖ψ‖⁻¹ • ψ`. -/
+/-- The continuous linear map underlying {lean}`ψ.normalize` is $`\|\psi\|^{-1} \cdot \psi`. -/
 @[simp]
 theorem toContinuousLinearMap_normalize (ψ : E →P[ℂ] ℂ) :
     ((ψ.normalize : E →P[ℂ] ℂ) : E →L[ℂ] ℂ) = ‖(ψ : E →L[ℂ] ℂ)‖⁻¹ • (ψ : E →L[ℂ] ℂ) := by
   rw [normalize, toContinuousLinearMap_smul, NNReal.smul_def,
     Real.coe_toNNReal _ (inv_nonneg.mpr (norm_nonneg _))]
 
-/-- Evaluating a normalized positive continuous functional scales by `‖ψ‖⁻¹`. -/
+/-- Evaluating a normalized positive continuous functional scales by $`\|\psi\|^{-1}`. -/
 @[simp]
 theorem normalize_apply (ψ : E →P[ℂ] ℂ) (a : E) :
     ψ.normalize a = ((‖(ψ : E →L[ℂ] ℂ)‖⁻¹ : ℝ) : ℂ) * ψ a := by
   simp [normalize, NNReal.smul_def, Complex.real_smul,
     Real.coe_toNNReal _ (inv_nonneg.mpr (norm_nonneg _))]
 
-/-- Normalizing the zero positive continuous functional yields `0`. -/
+/-- Normalizing the zero positive continuous functional yields $`0`. -/
 @[simp]
 theorem normalize_zero : (0 : E →P[ℂ] ℂ).normalize = 0 := by
   ext x
@@ -162,8 +169,8 @@ theorem opNorm_normalize (ψ : E →P[ℂ] ℂ) (hψ : (ψ : E →L[ℂ] ℂ) �
   rw [normalize, opNorm_smul, Real.coe_toNNReal _ (inv_nonneg.mpr hnorm.le),
     inv_mul_cancel₀ hnorm.ne']
 
-/-- Normalizing a nonzero positive functional whose value at `1` equals its operator norm yields
-value `1` at `1`. -/
+/-- Normalizing a nonzero positive functional whose value at $`1` equals its operator norm yields
+value $`1` at $`1`. -/
 theorem normalize_map_one [One E] (ψ : E →P[ℂ] ℂ) (hψ : (ψ : E →L[ℂ] ℂ) ≠ 0)
     (h1 : ψ 1 = (‖(ψ : E →L[ℂ] ℂ)‖ : ℂ)) : ψ.normalize 1 = 1 := by
   simp [normalize_apply, h1, Complex.ofReal_ne_zero.mpr (opNorm_pos_of_ne_zero hψ).ne']
@@ -210,8 +217,8 @@ theorem comp_ofClass_symm_comp_ofClass (e : A ≃⋆ₐ[ℂ] B) (ω : A →P[ℂ
   ext a
   simp
 
-/-- Lift a positive continuous linear functional `ω : A →P[ℂ] ℂ` along a surjective star
-homomorphism `f : A → B` on whose kernel `ω` vanishes. -/
+/-- Lift a positive continuous linear functional {lean}`ω : A →P[ℂ] ℂ` along a surjective star
+homomorphism $`f : A \to B` on whose kernel {lean}`ω` vanishes. -/
 noncomputable def liftOfSurjective (ω : A →P[ℂ] ℂ) (f : F) (hf : Function.Surjective f)
     (hker : ∀ a : A, f a = 0 → ω a = 0) : B →P[ℂ] ℂ :=
   -- Positive linear maps between C⋆-algebras are automatically continuous (`ofClass`).
@@ -228,7 +235,7 @@ noncomputable def liftOfSurjective (ω : A →P[ℂ] ℂ) (f : F) (hf : Function
     exact ω.map_nonneg (star_mul_self_nonneg a)
   .ofClass (PositiveLinearMap.mk₀ L hpos)
 
-/-- `ω.liftOfSurjective f hf hker` evaluates at `f a` as `ω a`. -/
+/-- {lean}`ω.liftOfSurjective f hf hker` evaluates at {lean}`f a` as {lean}`ω a`. -/
 @[simp]
 theorem liftOfSurjective_apply (ω : A →P[ℂ] ℂ) (f : F) (hf : Function.Surjective f)
     (hker : ∀ a : A, f a = 0 → ω a = 0) (a : A) :
@@ -238,7 +245,7 @@ theorem liftOfSurjective_apply (ω : A →P[ℂ] ℂ) (f : F) (hf : Function.Sur
   LinearMap.equivOfSurjective_apply (f := LinearMap.ofClass f) hf
     (fun x hx => LinearMap.mem_ker.mpr (hker x (LinearMap.mem_ker.mp hx))) (m := a)
 
-/-- Pulling `ω.liftOfSurjective f hf hker` back along `f` recovers `ω`. -/
+/-- Pulling {lean}`ω.liftOfSurjective f hf hker` back along {lean}`f` recovers {lean}`ω`. -/
 @[simp]
 theorem liftOfSurjective_comp_ofClass (ω : A →P[ℂ] ℂ) (f : F) (hf : Function.Surjective f)
     (hker : ∀ a : A, f a = 0 → ω a = 0) :
@@ -246,8 +253,9 @@ theorem liftOfSurjective_comp_ofClass (ω : A →P[ℂ] ℂ) (f : F) (hf : Funct
   ext a
   exact ω.liftOfSurjective_apply f hf hker a
 
-/-- **Uniqueness of `liftOfSurjective`.** A positive continuous linear functional `ψ` on `B` equals
-`ω.liftOfSurjective f hf hker` if and only if its pullback along `f` equals `ω`. -/
+/-- *Uniqueness of {name}`liftOfSurjective`.* A positive continuous linear functional {lean}`ψ` on
+{lean}`B` equals {lean}`ω.liftOfSurjective f hf hker` if and only if its pullback along {lean}`f`
+equals {lean}`ω`. -/
 theorem eq_liftOfSurjective_iff (ω : A →P[ℂ] ℂ) (f : F) (hf : Function.Surjective f)
     (hker : ∀ a : A, f a = 0 → ω a = 0) {ψ : B →P[ℂ] ℂ} :
     ψ = ω.liftOfSurjective f hf hker ↔ ψ.comp (.ofClass f) = ω := by
@@ -268,8 +276,8 @@ end NonUnital
 
 section Unital
 
-/-- A positive contraction `e` bounds the value of a positive functional on the positive
-square of `1 - e` by the norm of the functional minus the real part of its value at `e`. -/
+/-- A positive contraction {lean}`e` bounds the value of a positive functional on the positive
+square of $`1 - e` by the norm of the functional minus the real part of its value at {lean}`e`. -/
 theorem norm_map_star_one_sub_mul_one_sub_le {A : Type*}
     [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
     (f : A →P[ℂ] ℂ) {e : A} (he : 0 ≤ e) (he₁ : ‖e‖ ≤ 1) :
@@ -285,7 +293,7 @@ theorem norm_map_star_one_sub_mul_one_sub_le {A : Type*}
     (Complex.le_def.mp hle).1
 
 /-- Pulling a positive functional on a unital C⋆-algebra back along a star homomorphism that
-preserves `1` preserves its operator norm. -/
+preserves $`1` preserves its operator norm. -/
 theorem opNorm_comp_ofClass_of_map_one {A B F : Type*}
     [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
     [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
@@ -317,16 +325,16 @@ variable {A : Type*} [NonUnitalRing A] [PartialOrder A] [Module ℂ A] [StarRing
   [StarOrderedRing A] [SelfAdjointDecompose A] [StarModule ℂ A] [IsScalarTower ℂ A A]
   {F : Type*} [FunLike F A ℂ] [LinearMapClass F ℂ A ℂ] [OrderHomClass F A ℂ]
 
-/-- A positive linear functional that vanishes at `b⋆ b` kills every product `a * b`, by the
-Cauchy–Schwarz inequality. -/
+/-- A positive linear functional that vanishes at {lean}`star b * b` kills every product
+$`a \cdot b`, by the Cauchy–Schwarz inequality. -/
 theorem map_mul_eq_zero_of_map_star_mul_eq_zero (f : F) {b : A} (hb : f (star b * b) = 0)
     (a : A) : f (a * b) = 0 := by
   have h := norm_map_star_mul_le f (star a) b
   simp only [star_star, hb, norm_zero, Real.sqrt_zero, mul_zero, norm_le_zero_iff] at h
   exact h
 
-/-- A positive linear functional that vanishes at `b b⋆` kills every product `b * a`, by the
-Cauchy–Schwarz inequality. -/
+/-- A positive linear functional that vanishes at {lean}`b * star b` kills every product
+$`b \cdot a`, by the Cauchy–Schwarz inequality. -/
 theorem map_mul_eq_zero_of_map_mul_star_eq_zero (f : F) {b : A} (hb : f (b * star b) = 0)
     (a : A) : f (b * a) = 0 := by
   have h := norm_map_mul_star_le f b (star a)
@@ -350,16 +358,16 @@ section CStar
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {F : Type*} [FunLike F A ℂ] [LinearMapClass F ℂ A ℂ] [OrderHomClass F A ℂ]
 
-/-- On a C⋆-algebra, if a positive linear functional vanishes on `star x * x`, it vanishes on
-`x`. -/
+/-- On a C⋆-algebra, if a positive linear functional vanishes on {lean}`star x * x`, it vanishes on
+{lean}`x`. -/
 theorem map_eq_zero_of_map_star_mul_self_eq_zero (f : F) {x : A} (hx : f (star x * x) = 0) :
     f x = 0 := by
   have hcs := (PositiveContinuousLinearMap.ofClass (R := ℂ) f).norm_map_le_sqrt_opNorm_mul x
   rw [PositiveContinuousLinearMap.coe_ofClass, hx, norm_zero, Real.sqrt_zero, mul_zero] at hcs
   exact norm_eq_zero.mp (le_antisymm hcs (norm_nonneg _))
 
-/-- On a C⋆-algebra, if a positive linear functional vanishes on `x * star x`, it vanishes on
-`x`. -/
+/-- On a C⋆-algebra, if a positive linear functional vanishes on {lean}`x * star x`, it vanishes on
+{lean}`x`. -/
 theorem map_eq_zero_of_map_mul_star_self_eq_zero (f : F) {x : A} (hx : f (x * star x) = 0) :
     f x = 0 := by
   have h : f (star x) = 0 :=
@@ -378,26 +386,26 @@ section NonUnital
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {φ : WeakDual ℂ A}
 
-/-- Bundle a weak-* functional that is nonnegative on nonnegative elements as a `PositiveLinearMap`
-`A →ₚ[ℂ] ℂ`. -/
+/-- Bundle a weak-\* functional that is nonnegative on nonnegative elements as a
+{name}`PositiveLinearMap` {lean}`A →ₚ[ℂ] ℂ`. -/
 noncomputable def toPositiveLinearMap (φ : WeakDual ℂ A) (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) :
     A →ₚ[ℂ] ℂ :=
   .mk₀ (toStrongDual φ : A →ₗ[ℂ] ℂ) hφ
 
-/-- `φ.toPositiveLinearMap hφ` evaluates as `φ`. -/
+/-- {lean}`φ.toPositiveLinearMap hφ` evaluates as {lean}`φ`. -/
 @[simp]
 theorem toPositiveLinearMap_apply (φ : WeakDual ℂ A) (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) (a : A) :
     φ.toPositiveLinearMap hφ a = φ a :=
   (rfl)
 
-/-- The underlying linear map of `φ.toPositiveLinearMap hφ` is `toStrongDual φ`. -/
+/-- The underlying linear map of {lean}`φ.toPositiveLinearMap hφ` is {lean}`toStrongDual φ`. -/
 @[simp]
 theorem toLinearMap_toPositiveLinearMap (φ : WeakDual ℂ A) (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) :
     (φ.toPositiveLinearMap hφ).toLinearMap = (toStrongDual φ : A →ₗ[ℂ] ℂ) :=
   (rfl)
 
-/-- Bundling `φ.toPositiveLinearMap hφ` as a continuous positive functional recovers
-`toStrongDual φ`. -/
+/-- Bundling {lean}`φ.toPositiveLinearMap hφ` as a continuous positive functional recovers
+{lean}`toStrongDual φ`. -/
 @[simp]
 theorem toContinuousLinearMap_ofClass_toPositiveLinearMap (φ : WeakDual ℂ A)
     (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) :
@@ -406,7 +414,8 @@ theorem toContinuousLinearMap_ofClass_toPositiveLinearMap (φ : WeakDual ℂ A)
   ext a
   simp
 
-/-- Two positive functionals define the same `PositiveLinearMap` if and only if they are equal. -/
+/-- Two positive functionals define the same {name}`PositiveLinearMap` if and only if they are
+equal. -/
 @[simp]
 theorem toPositiveLinearMap_inj {φ ψ : WeakDual ℂ A}
     {hφ : ∀ a, 0 ≤ a → 0 ≤ φ a} {hψ : ∀ a, 0 ≤ a → 0 ≤ ψ a} :
@@ -414,8 +423,8 @@ theorem toPositiveLinearMap_inj {φ ψ : WeakDual ℂ A}
   ⟨fun h => DFunLike.ext _ _ fun a => by simpa using DFunLike.congr_fun h a,
     fun h => by subst h; rfl⟩
 
-/-- Cauchy–Schwarz inequality for a positive functional in the weak-* dual:
-`‖φ a‖ ^ 2 ≤ ‖φ‖ * ‖φ (star a * a)‖`. -/
+/-- Cauchy–Schwarz inequality for a positive functional in the weak-\* dual:
+$`\|\varphi(a)\|^2 \le \|\varphi\| \, \|\varphi(a^* a)\|`. -/
 theorem norm_apply_sq_le_mul_of_map_nonneg (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) (a : A) :
     ‖φ a‖ ^ 2 ≤ ‖toStrongDual φ‖ * ‖φ (star a * a)‖ := by
   simpa using
@@ -443,7 +452,7 @@ theorem tendsto_approximateUnit_norm_of_map_nonneg (hφ : ∀ a, 0 ≤ a → 0 �
 end NonUnital
 
 /-- On a unital C⋆-algebra, the norm of a functional that is nonnegative on nonnegative elements
-is its value at `1`. -/
+is its value at $`1`. -/
 theorem norm_toStrongDual_eq_map_one_of_map_nonneg {A : Type*} [CStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] {φ : WeakDual ℂ A} (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) :
     (‖toStrongDual φ‖ : ℂ) = φ 1 := by

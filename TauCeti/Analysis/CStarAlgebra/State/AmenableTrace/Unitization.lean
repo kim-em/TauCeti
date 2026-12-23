@@ -10,22 +10,23 @@ import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Matrix
 import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Unitization
 import TauCeti.Analysis.Normed.Algebra.Unitization.Continuity
 
+set_option doc.verso true
+
 /-!
 # Amenable traces and unitization
 
-A norm-one positive functional has an amenable, quasidiagonal, or uniform amenable extension
-to the unitization exactly when it has that property itself. Restriction from the unitization
-preserves each property without a norm hypothesis. No traciality hypothesis is needed.
-Completely positive matrix contractions extend by `λ + a ↦ λ 1 + φ a`; their
-multiplicativity defects and trace recovery errors are those of `φ` on the algebra component
-when the target has positive size. A witness into `M_0` is first replaced by the zero map
-into `M_1`.
+A norm-one positive functional has an amenable, quasidiagonal, or uniform amenable extension to the
+unitization exactly when it has that property itself. Restriction from the unitization preserves
+each property without a norm hypothesis. No traciality hypothesis is needed. Completely positive
+matrix contractions extend by $`\lambda + a \mapsto \lambda 1 + \varphi(a)`; their multiplicativity
+defects and trace recovery errors are those of $`\varphi` on the algebra component when the target
+has positive size. A witness into $`M_0` is first replaced by the zero map into $`M_1`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*,
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_,
   Mem. Amer. Math. Soc. 184 (2006), no. 865; arXiv:math/0304009v2, Proposition 3.5.10.
-* A. Tikuisis, S. White, W. Winter, *Quasidiagonality of nuclear C⋆-algebras*,
+* A. Tikuisis, S. White, W. Winter, _Quasidiagonality of nuclear C⋆-algebras_,
   Ann. of Math. 185 (2017), Remark 1.5.
 -/
 

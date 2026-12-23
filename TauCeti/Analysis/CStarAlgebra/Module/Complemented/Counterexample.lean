@@ -15,37 +15,42 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Complemented.Basic
 import Mathlib.Topology.Perfect
 import Mathlib.Topology.UrysohnsLemma
 import TauCeti.Analysis.CStarAlgebra.Module.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Non-complemented closed right ideals in `C(X, ℂ)` and `C([0, 1], ℂ)`
+# Non-complemented closed right ideals in $`C(X, \mathbb{C})` and $`C([0, 1], \mathbb{C})`
 
-Unlike in Hilbert spaces, a closed C⋆-submodule `J` of a complete Hilbert C⋆-module need not be
-orthogonally complemented, nor even satisfy `J⊥⊥ = J`. This file verifies the standard
-counterexample: for any compact Hausdorff space `X` and non-isolated point `x₀ : X` (in particular
-`X = [0, 1]` and `x₀ = 0`), the closed right ideal
-`TauCeti.CStarSubmodule.vanishingAt X x₀ = {f ∈ C(X, ℂ) | f x₀ = 0}` in the right self-module
-`C(X, ℂ)` has orthogonal complement `⊥`, satisfies `J < J⊥⊥ = ⊤`, is not orthogonally
-complemented, and its subtype inclusion admits no C⋆-module adjoint.
+Unlike in Hilbert spaces, a closed C⋆-submodule $`J` of a complete Hilbert C⋆-module need not be
+orthogonally complemented, nor even satisfy $`J\bot\bot = J`. This file verifies the standard
+counterexample: for any compact Hausdorff space $`X` and non-isolated point $`x_0 : X` (in
+particular $`X = [0, 1]` and $`x_0 = 0`), the closed right ideal
+$`\operatorname{vanishingAt}(X, x_0) = \{f \in C(X, \mathbb{C}) \mid f(x_0) = 0\}` in the right
+self-module $`C(X, \mathbb{C})` has orthogonal complement $`\bot`, satisfies
+$`J < J\bot\bot = \top`, is not orthogonally complemented, and its subtype inclusion admits no
+C⋆-module adjoint.
 
 ## Main declarations
 
-* `TauCeti.CStarSubmodule.vanishingAt`: the closed right ideal `{f ∈ C(X, ℂ) | f x₀ = 0}` as a
-  `CStarSubmodule C(X, ℂ)ᵐᵒᵖ C(X, ℂ)`.
-* `TauCeti.CStarSubmodule.orthogonal_vanishingAt`,
-  `TauCeti.CStarSubmodule.lt_orthogonal_orthogonal_vanishingAt`,
-  `TauCeti.CStarSubmodule.not_isOrthogonallyComplemented_vanishingAt`,
-  `TauCeti.CStarSubmodule.not_exists_adjoint_subtype_vanishingAt`: failure of double-orthogonal
-  reflexivity, orthogonal complementability, and adjointability of the inclusion.
-* `TauCeti.CStarSubmodule.lt_orthogonal_orthogonal_vanishingAt_unitInterval`,
-  `TauCeti.CStarSubmodule.not_isOrthogonallyComplemented_vanishingAt_unitInterval`,
-  `TauCeti.CStarSubmodule.not_exists_adjoint_subtype_vanishingAt_unitInterval`: specialization to
-  `X = [0, 1]` at `0`.
+* {forward}`TauCeti.CStarSubmodule.vanishingAt`: the closed right ideal
+  $`\{f \in C(X, \mathbb{C}) \mid f(x_0) = 0\}` as a
+  $`\operatorname{CStarSubmodule}(C(X, \mathbb{C})^{\mathrm{mop}}, C(X, \mathbb{C}))`.
+* {forward}`TauCeti.CStarSubmodule.orthogonal_vanishingAt`,
+  {forward}`TauCeti.CStarSubmodule.lt_orthogonal_orthogonal_vanishingAt`,
+  {forward}`TauCeti.CStarSubmodule.not_isOrthogonallyComplemented_vanishingAt`,
+  {forward}`TauCeti.CStarSubmodule.not_exists_adjoint_subtype_vanishingAt`: failure of
+  double-orthogonal reflexivity, orthogonal complementability, and adjointability of the inclusion.
+* {forward}`TauCeti.CStarSubmodule.lt_orthogonal_orthogonal_vanishingAt_unitInterval`,
+  {forward}`TauCeti.CStarSubmodule.not_isOrthogonallyComplemented_vanishingAt_unitInterval`,
+  {forward}`TauCeti.CStarSubmodule.not_exists_adjoint_subtype_vanishingAt_unitInterval`:
+  specialization to $`X = [0, 1]` at $`0`.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1 and
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1 and
   Chapter 3.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -67,8 +72,9 @@ private lemma vanishingAt_mul_mem {X : Type*} [TopologicalSpace X] (x₀ : X)
     ((ContinuousMap.idealOfSet ℂ ({x₀}ᶜ : Set X)).mul_mem_right g
       ((Submodule.restrictScalars_mem ℂ _ _).mp hf))
 
-/-- The right ideal `{f ∈ C(X, ℂ) | f x₀ = 0}` of continuous complex-valued functions vanishing at
-`x₀`, viewed as a C⋆-submodule of the right self-module `C(X, ℂ)`. -/
+/-- The right ideal $`\{f \in C(X, \mathbb{C}) \mid f(x_0) = 0\}` of continuous complex-valued
+functions vanishing at {lean}`x₀`, viewed as a C⋆-submodule of the right self-module
+$`C(X, \mathbb{C})`. -/
 noncomputable def vanishingAt (X : Type*) [TopologicalSpace X] (x₀ : X) :
     CStarSubmodule C(X, ℂ)ᵐᵒᵖ C(X, ℂ) :=
   ofRightIdeal ((ContinuousMap.idealOfSet ℂ ({x₀}ᶜ : Set X)).restrictScalars ℂ)
@@ -93,8 +99,9 @@ theorem vanishingAt_ne_top (X : Type*) [TopologicalSpace X] (x₀ : X) :
   rw [mem_vanishingAt, one_apply] at h1
   exact one_ne_zero h1
 
-/-- If `X` is compact Hausdorff and `{x₀}ᶜ` is dense (i.e. `x₀` is not isolated), then the closed
-right ideal `vanishingAt X x₀` has orthogonal complement `⊥` in `C(X, ℂ)`. -/
+/-- If {lean}`X` is compact Hausdorff and {lean}`({x₀}ᶜ : Set X)` is dense (i.e. {lean}`x₀` is not
+isolated), then the closed right ideal {lean}`vanishingAt X x₀` has orthogonal complement $`\bot` in
+$`C(X, \mathbb{C})`. -/
 theorem orthogonal_vanishingAt {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
     {x₀ : X} (hx₀ : Dense ({x₀}ᶜ : Set X)) :
     (vanishingAt X x₀).orthogonal = ⊥ := by
@@ -126,24 +133,26 @@ theorem orthogonal_orthogonal_vanishingAt {X : Type*} [TopologicalSpace X] [Comp
     (vanishingAt X x₀).orthogonal.orthogonal = ⊤ := by
   rw [orthogonal_vanishingAt hx₀, orthogonal_bot]
 
-/-- For any compact Hausdorff space `X` and non-isolated point `x₀`, the closed right ideal
-`vanishingAt X x₀` is strictly smaller than its double orthogonal complement `⊤`. -/
+/-- For any compact Hausdorff space {lean}`X` and non-isolated point {lean}`x₀`, the closed right
+ideal {lean}`vanishingAt X x₀` is strictly smaller than its double orthogonal complement
+{lean}`(⊤ : CStarSubmodule C(X, ℂ)ᵐᵒᵖ C(X, ℂ))`. -/
 theorem lt_orthogonal_orthogonal_vanishingAt {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [T2Space X] {x₀ : X} (hx₀ : Dense ({x₀}ᶜ : Set X)) :
     vanishingAt X x₀ < (vanishingAt X x₀).orthogonal.orthogonal := by
   rw [orthogonal_orthogonal_vanishingAt hx₀]
   exact lt_top_iff_ne_top.mpr (vanishingAt_ne_top X x₀)
 
-/-- For any compact Hausdorff space `X` and non-isolated point `x₀`, the closed right ideal
-`vanishingAt X x₀` is not orthogonally complemented in `C(X, ℂ)`. -/
+/-- For any compact Hausdorff space {lean}`X` and non-isolated point {lean}`x₀`, the closed right
+ideal {lean}`vanishingAt X x₀` is not orthogonally complemented in $`C(X, \mathbb{C})`. -/
 theorem not_isOrthogonallyComplemented_vanishingAt {X : Type*} [TopologicalSpace X]
     [CompactSpace X] [T2Space X] {x₀ : X} (hx₀ : Dense ({x₀}ᶜ : Set X)) :
     ¬ (vanishingAt X x₀).IsOrthogonallyComplemented := by
   intro h
   exact (lt_orthogonal_orthogonal_vanishingAt hx₀).ne h.orthogonal_orthogonal.symm
 
-/-- For any compact Hausdorff space `X` and non-isolated point `x₀`, the inclusion of the closed
-right ideal `vanishingAt X x₀` into `C(X, ℂ)` has no C⋆-module adjoint. -/
+/-- For any compact Hausdorff space {lean}`X` and non-isolated point {lean}`x₀`, the inclusion of
+the closed right ideal {lean}`vanishingAt X x₀` into $`C(X, \mathbb{C})` has no C⋆-module adjoint.
+-/
 theorem not_exists_adjoint_subtype_vanishingAt {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [T2Space X] {x₀ : X} (hx₀ : Dense ({x₀}ᶜ : Set X)) :
     ¬ ∃ P : C(X, ℂ) → vanishingAt X x₀,
@@ -153,19 +162,20 @@ theorem not_exists_adjoint_subtype_vanishingAt {X : Type*} [TopologicalSpace X] 
   rw [← isOrthogonallyComplemented_iff_exists_adjoint_subtype]
   exact not_isOrthogonallyComplemented_vanishingAt hx₀
 
-/-- The closed right ideal `J = {f ∈ C([0, 1], ℂ) | f 0 = 0}` is strictly contained in `J⊥⊥ = ⊤`. -/
+/-- The closed right ideal $`J = \{f \in C([0, 1], \mathbb{C}) \mid f(0) = 0\}` is strictly
+contained in $`J\bot\bot = \top`. -/
 theorem lt_orthogonal_orthogonal_vanishingAt_unitInterval :
     vanishingAt unitInterval 0 < (vanishingAt unitInterval 0).orthogonal.orthogonal :=
   lt_orthogonal_orthogonal_vanishingAt (dense_compl_singleton (0 : unitInterval))
 
-/-- The closed right ideal `J = {f ∈ C([0, 1], ℂ) | f 0 = 0}` is closed yet not orthogonally
-complemented in `C([0, 1], ℂ)`. -/
+/-- The closed right ideal $`J = \{f \in C([0, 1], \mathbb{C}) \mid f(0) = 0\}` is closed yet not
+orthogonally complemented in $`C([0, 1], \mathbb{C})`. -/
 theorem not_isOrthogonallyComplemented_vanishingAt_unitInterval :
     ¬ (vanishingAt unitInterval 0).IsOrthogonallyComplemented :=
   not_isOrthogonallyComplemented_vanishingAt (dense_compl_singleton (0 : unitInterval))
 
-/-- The subtype inclusion of `J = {f ∈ C([0, 1], ℂ) | f 0 = 0}` into `C([0, 1], ℂ)` admits no
-C⋆-module adjoint. -/
+/-- The subtype inclusion of $`J = \{f \in C([0, 1], \mathbb{C}) \mid f(0) = 0\}` into
+$`C([0, 1], \mathbb{C})` admits no C⋆-module adjoint. -/
 theorem not_exists_adjoint_subtype_vanishingAt_unitInterval :
     ¬ ∃ P : C(unitInterval, ℂ) → vanishingAt unitInterval 0,
       LinearMap.IsAdjointPair

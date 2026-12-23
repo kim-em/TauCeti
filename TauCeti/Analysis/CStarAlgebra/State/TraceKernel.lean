@@ -12,65 +12,76 @@ public import TauCeti.Analysis.CStarAlgebra.State.Tracial
 public import TauCeti.Analysis.StarAlgebra.GNS.Basic
 public import TauCeti.RingTheory.TraceFunctional.Radical
 import TauCeti.Algebra.Star.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace kernel and faithful quotient descent of a tracial positive functional
 
-For a positive functional `τ` on a possibly nonunital C⋆-algebra `A` with
-`τ (a * b) = τ (b * a)`, the *trace kernel* is `N_τ = {a | τ (star a * a) = 0}`. For an
-arbitrary positive functional this set is only a closed left ideal; traciality makes it
-closed under `star`, since `τ (star a * a) = τ (a * star a)`, and hence a closed two-sided
-ideal. It is the kernel of the GNS representation of `τ`, and for unital `A` it is the
-algebraic trace radical `LinearMap.traceRadical` of `τ`.
+For a positive functional $`\tau` on a possibly nonunital C⋆-algebra $`A` with
+$`\tau(a \cdot b) = \tau(b \cdot a)`, the _trace kernel_ is
+$`N_{\tau} = \{a \mid \tau(\operatorname{star}(a) \cdot a) = 0\}`. For an arbitrary positive
+functional this set is only a closed left ideal; traciality makes it closed under {name}`star`,
+since $`\tau(\operatorname{star}(a) \cdot a) = \tau(a \cdot \operatorname{star}(a))`, and hence a
+closed two-sided ideal. It is the kernel of the GNS representation of $`\tau`, and for unital $`A`
+it is the algebraic trace radical {name}`LinearMap.traceRadical` of $`\tau`.
 
-A positive functional is *faithful* (`PositiveContinuousLinearMap.IsFaithfulTrace`) when
-`τ (star a * a) = 0` only for `a = 0`, equivalently when no nonzero nonnegative element maps
-to `0` (`PositiveContinuousLinearMap.isFaithfulTrace_iff_eq_zero_of_nonneg`) or when strictly
+A positive functional is _faithful_ ({forward}`PositiveContinuousLinearMap.IsFaithfulTrace`) when
+$`\tau(\operatorname{star}(a) \cdot a) = 0` only for $`a = 0`, equivalently when no nonzero
+nonnegative element maps to $`0`
+({forward}`PositiveContinuousLinearMap.isFaithfulTrace_iff_eq_zero_of_nonneg`) or when strictly
 positive elements map to strictly positive scalars
-(`PositiveContinuousLinearMap.isFaithfulTrace_iff_map_pos`). For a tracial one this means that
-the trace kernel is zero, equivalently that the GNS representation is injective. Faithfulness
-pulls back along injective star homomorphisms and restricts to closed star subalgebras, and
-every tracial state of a C⋆-algebra without nontrivial closed two-sided ideals is faithful,
-because the trace kernel of a nonzero functional is a proper closed ideal.
+({forward}`PositiveContinuousLinearMap.isFaithfulTrace_iff_map_pos`). For a tracial one this means
+that the trace kernel is zero, equivalently that the GNS representation is injective. Faithfulness
+pulls back along injective star homomorphisms and restricts to closed star subalgebras, and every
+tracial state of a C⋆-algebra without nontrivial closed two-sided ideals is faithful, because the
+trace kernel of a nonzero functional is a proper closed ideal.
 
 Finally, lifting a positive functional along a surjective star homomorphism via
-`PositiveContinuousLinearMap.liftOfSurjective` produces a faithful functional exactly when the
-homomorphism kills `{a | τ (star a * a) = 0}` (`isFaithfulTrace_liftOfSurjective_iff`).
-Specializing to the range restriction of the GNS representation and to the quotient map
-`A →⋆ₙₐ[ℂ] A ⧸ τ.traceKernel hτ` yields the faithful descended traces
-`PositiveContinuousLinearMap.gnsRangeTrace` (on `π_τ(A)`) and
-`PositiveContinuousLinearMap.quotientTrace` (on `A ⧸ τ.traceKernel hτ`), which are faithful
-tracial states whenever `τ` is a tracial state.
+{name}`PositiveContinuousLinearMap.liftOfSurjective` produces a faithful functional exactly when the
+homomorphism kills $`\{a \mid \tau(\operatorname{star}(a) \cdot a) = 0\}`
+({forward (full := PositiveContinuousLinearMap.isFaithfulTrace_liftOfSurjective_iff)}`isFaithfulTrace_liftOfSurjective_iff`).
+Specializing to the range restriction of the GNS representation and to the quotient map from $`A` to
+the quotient $`A / N_{\tau}`, a non-unital ⋆-algebra homomorphism over $`\mathbb{C}`, yields the
+faithful descended traces {forward}`PositiveContinuousLinearMap.gnsRangeTrace` (on $`\pi_{\tau}(A)`)
+and {forward}`PositiveContinuousLinearMap.quotientTrace` (on $`A / N_{\tau}`), which are faithful
+tracial states whenever $`\tau` is a tracial state.
 
 ## Main declarations
 
-* `PositiveContinuousLinearMap.traceKernel`: the trace kernel `N_τ` as a `TwoSidedIdeal`,
-  closed (`PositiveContinuousLinearMap.isClosed_traceKernel`) and stable under `star`.
-* `PositiveContinuousLinearMap.mem_traceKernel_iff_forall_map_mul_eq_zero`: `a ∈ N_τ` iff
-  `τ (a * b) = 0` for every `b`; for unital `A` this identifies `N_τ` with the trace radical
-  (`PositiveContinuousLinearMap.asIdeal_traceKernel`,
-  `PositiveContinuousLinearMap.toTwoSided_traceRadical`).
-* `PositiveContinuousLinearMap.traceKernel_eq_ker_gnsNonUnitalStarAlgHom`: `N_τ = ker π_τ`.
-* `PositiveContinuousLinearMap.traceKernel_eq_top_iff`: `N_τ = A` only for `τ = 0`.
-* `PositiveContinuousLinearMap.isFaithfulTrace_iff_eq_zero_of_nonneg`,
-  `PositiveContinuousLinearMap.isFaithfulTrace_iff_map_pos`,
-  `PositiveContinuousLinearMap.isFaithfulTrace_iff_traceKernel_eq_bot`, and
-  `PositiveContinuousLinearMap.isFaithfulTrace_iff_gnsNonUnitalStarAlgHom_injective`.
-* `PositiveContinuousLinearMap.IsTracialState.isFaithfulTrace_of_forall_isClosed_eq_bot_or_eq_top`:
-  on a C⋆-algebra whose only closed two-sided ideals are `⊥` and `⊤`, every tracial state is
-  faithful (`PositiveContinuousLinearMap.isFaithfulTrace_of_forall_isClosed_eq_bot_or_eq_top`
-  for nonzero tracial positive functionals).
-* `PositiveContinuousLinearMap.IsFaithfulTrace.comp` and
-  `PositiveContinuousLinearMap.IsFaithfulTrace.domRestrict`: faithfulness pulls back along
+* {forward}`PositiveContinuousLinearMap.traceKernel`: the trace kernel $`N_{\tau}` as a
+  {name}`TwoSidedIdeal`, closed ({forward}`PositiveContinuousLinearMap.isClosed_traceKernel`) and
+  stable under {name}`star`.
+* {forward}`PositiveContinuousLinearMap.mem_traceKernel_iff_forall_map_mul_eq_zero`:
+  $`a \in N_{\tau}` iff $`\tau(a \cdot b) = 0` for every $`b`; for unital $`A` this identifies
+  $`N_{\tau}` with the trace radical ({forward}`PositiveContinuousLinearMap.asIdeal_traceKernel`,
+  {forward}`PositiveContinuousLinearMap.toTwoSided_traceRadical`).
+* {forward}`PositiveContinuousLinearMap.traceKernel_eq_ker_gnsNonUnitalStarAlgHom`:
+  $`N_{\tau} = \ker \pi_{\tau}`.
+* {forward}`PositiveContinuousLinearMap.traceKernel_eq_top_iff`: $`N_{\tau} = A` only for
+  $`\tau = 0`.
+* {forward}`PositiveContinuousLinearMap.isFaithfulTrace_iff_eq_zero_of_nonneg`,
+  {forward}`PositiveContinuousLinearMap.isFaithfulTrace_iff_map_pos`,
+  {forward}`PositiveContinuousLinearMap.isFaithfulTrace_iff_traceKernel_eq_bot`, and
+  {forward}`PositiveContinuousLinearMap.isFaithfulTrace_iff_gnsNonUnitalStarAlgHom_injective`.
+* {forward}`PositiveContinuousLinearMap.IsTracialState.isFaithfulTrace_of_forall_isClosed_eq_bot_or_eq_top`:
+  on a C⋆-algebra whose only closed two-sided ideals are $`\bot` and $`\top`, every tracial state is
+  faithful
+  ({forward}`PositiveContinuousLinearMap.isFaithfulTrace_of_forall_isClosed_eq_bot_or_eq_top` for
+  nonzero tracial positive functionals).
+* {forward}`PositiveContinuousLinearMap.IsFaithfulTrace.comp` and
+  {forward}`PositiveContinuousLinearMap.IsFaithfulTrace.domRestrict`: faithfulness pulls back along
   injective star homomorphisms and restricts to closed star subalgebras.
-* `PositiveContinuousLinearMap.gnsRangeTrace` and `PositiveContinuousLinearMap.quotientTrace`:
-  the faithful descended traces on `π_τ(A)` and on `A ⧸ τ.traceKernel hτ`.
+* {forward}`PositiveContinuousLinearMap.gnsRangeTrace` and
+  {forward}`PositiveContinuousLinearMap.quotientTrace`: the faithful descended traces on
+  $`\pi_{\tau}(A)` and on $`A / N_{\tau}`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), no. 865, Section 3.5 (Proposition 3.5.8).
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
 -/
 
 public section
@@ -93,19 +104,20 @@ private theorem map_star_mul_self_eq_zero_iff_star (hτ : ∀ a b, τ (a * b) = 
   rw [star_star, hτ]
 
 open TauCeti.StarPositiveFunctional in
-/-- The GNS null space of `τ` consists of the elements with `τ (star a * a) = 0`. -/
+/-- The GNS null space of {lean}`τ` consists of the elements with {lean}`τ (star a * a) = 0`. -/
 private theorem mem_nullSubmodule_ofPositiveLinearMap_iff (a : A) :
     a ∈ (ofPositiveLinearMap (τ : A →ₚ[ℂ] ℂ)).nullSubmodule ↔ τ (star a * a) = 0 := by
   rw [mem_nullSubmodule_iff_apply_star_mul_self_eq_zero, ofPositiveLinearMap_apply,
     coe_toPositiveLinearMap]
 
 open TauCeti.StarPositiveFunctional in
-/-- The **trace kernel** `N_τ = {a | τ (star a * a) = 0}` of a positive functional `τ` with
-`τ (a * b) = τ (b * a)`, as a two-sided ideal. It is closed (`isClosed_traceKernel`), stable
-under `star` (`star_mem_traceKernel_iff`), and equal to the kernel of the GNS representation
-(`traceKernel_eq_ker_gnsNonUnitalStarAlgHom`). Without traciality the set is only a left
-ideal: for the vector state `x ↦ x₁₁` on `2 × 2` matrices it contains `e₁₂` but not
-`e₁₂ * e₂₁ = e₁₁`. -/
+/-- The *trace kernel* $`N_{\tau} = \{a \mid \tau(\operatorname{star}(a) \cdot a) = 0\}` of a
+positive functional {lean}`τ` with $`\tau(a \cdot b) = \tau(b \cdot a)`, as a two-sided ideal. It is
+closed ({forward}`isClosed_traceKernel`), stable under {name}`star`
+({forward}`star_mem_traceKernel_iff`), and equal to the kernel of the GNS representation
+({forward}`traceKernel_eq_ker_gnsNonUnitalStarAlgHom`). Without traciality the set is only a left
+ideal: for the vector state $`x \mapsto x_{11}` on $`2 \times 2` matrices it contains $`e_{12}` but
+not $`e_{12} \cdot e_{21} = e_{11}`. -/
 def traceKernel (hτ : ∀ a b, τ (a * b) = τ (b * a)) : TwoSidedIdeal A :=
   .mk' {a | τ (star a * a) = 0} (by simp)
     (fun {a b} ha hb => (mem_nullSubmodule_ofPositiveLinearMap_iff τ _).mp <|
@@ -129,12 +141,12 @@ section TraceKernel
 
 variable (hτ : ∀ a b, τ (a * b) = τ (b * a))
 
-/-- Membership in the trace kernel is vanishing of `τ (star a * a)`. -/
+/-- Membership in the trace kernel is vanishing of {lean}`τ (star a * a)`. -/
 @[simp]
 theorem mem_traceKernel_iff {a : A} : a ∈ τ.traceKernel hτ ↔ τ (star a * a) = 0 := by
   simp [traceKernel]
 
-/-- The trace kernel is stable under `star`. -/
+/-- The trace kernel is stable under {name}`star`. -/
 -- Not a simp lemma: `mem_traceKernel_iff` and traciality already decide membership of `star a`.
 theorem star_mem_traceKernel_iff {a : A} :
     star a ∈ τ.traceKernel hτ ↔ a ∈ τ.traceKernel hτ := by
@@ -148,12 +160,13 @@ instance isClosed_traceKernel : IsClosed (τ.traceKernel hτ : Set A) := by
   rw [this]
   exact isClosed_singleton.preimage (by fun_prop)
 
-/-- `τ` vanishes on its trace kernel. -/
+/-- {lean}`τ` vanishes on its trace kernel. -/
 theorem map_eq_zero_of_mem_traceKernel {a : A} (ha : a ∈ τ.traceKernel hτ) : τ a = 0 :=
   PositiveLinearMap.map_eq_zero_of_map_star_mul_self_eq_zero τ ((mem_traceKernel_iff τ hτ).mp ha)
 
-/-- An element lies in the trace kernel exactly when `τ (a * b) = 0` for every `b`. The
-right-hand side is the trace radical of `τ` as a linear map, see `asIdeal_traceKernel`. -/
+/-- An element lies in the trace kernel exactly when $`\tau(a \cdot b) = 0` for every $`b`. The
+right-hand side is the trace radical of {lean}`τ` as a linear map, see
+{forward}`asIdeal_traceKernel`. -/
 theorem mem_traceKernel_iff_forall_map_mul_eq_zero {a : A} :
     a ∈ τ.traceKernel hτ ↔ ∀ b, τ (a * b) = 0 := by
   rw [mem_traceKernel_iff]
@@ -163,7 +176,7 @@ theorem mem_traceKernel_iff_forall_map_mul_eq_zero {a : A} :
   have h : τ (b * a) = 0 := by simpa [ha] using PositiveLinearMap.norm_map_star_mul_le τ (star b) a
   rw [hτ, h]
 
-/-- The trace kernel is the kernel of the GNS representation of `τ`. -/
+/-- The trace kernel is the kernel of the GNS representation of {lean}`τ`. -/
 theorem traceKernel_eq_ker_gnsNonUnitalStarAlgHom :
     τ.traceKernel hτ = TwoSidedIdeal.ker (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom := by
   ext a
@@ -179,14 +192,14 @@ theorem traceKernel_eq_ker_gnsNonUnitalStarAlgHom :
   simp only [Function.comp_apply, f.gnsNonUnitalStarAlgHom_apply_toGNS, zero_apply]
   exact hac
 
-/-- For a tracial positive functional, the GNS representation kills `a` if and only if
-`τ (star a * a) = 0`. -/
+/-- For a tracial positive functional, the GNS representation kills {lean}`a` if and only if
+{lean}`τ (star a * a) = 0`. -/
 theorem gnsNonUnitalStarAlgHom_apply_eq_zero_iff (hτ : ∀ a b, τ (a * b) = τ (b * a)) {a : A} :
     (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom a = 0 ↔ τ (star a * a) = 0 := by
   rw [← TwoSidedIdeal.mem_ker, ← traceKernel_eq_ker_gnsNonUnitalStarAlgHom τ hτ,
     mem_traceKernel_iff]
 
-/-- The trace kernel is all of `A` only for the zero functional. -/
+/-- The trace kernel is all of {lean}`A` only for the zero functional. -/
 @[simp]
 theorem traceKernel_eq_top_iff : τ.traceKernel hτ = ⊤ ↔ τ = 0 := by
   refine ⟨fun h => ext fun a => τ.map_eq_zero_of_mem_traceKernel hτ (by simp [h]), fun h => ?_⟩
@@ -195,33 +208,35 @@ theorem traceKernel_eq_top_iff : τ.traceKernel hτ = ⊤ ↔ τ = 0 := by
 
 end TraceKernel
 
-/-- The trace kernel of a tracial state is a proper closed two-sided ideal (`N_τ ≠ ⊤`). -/
+/-- The trace kernel of a tracial state is a proper closed two-sided ideal ($`N_{\tau} \ne \top`).
+-/
 theorem IsTracialState.traceKernel_ne_top {τ : A →P[ℂ] ℂ} (hτ : τ.IsTracialState) :
     τ.traceKernel hτ.map_mul_comm ≠ ⊤ :=
   (traceKernel_eq_top_iff τ hτ.map_mul_comm).not.mpr hτ.ne_zero
 
-/-- A positive functional `τ` is **faithful** when `τ (star a * a) = 0` only for `a = 0`. For a
-tracial functional this says that its trace kernel is zero
-(`isFaithfulTrace_iff_traceKernel_eq_bot`), equivalently that its GNS representation is
-injective (`isFaithfulTrace_iff_gnsNonUnitalStarAlgHom_injective`). -/
+/-- A positive functional {lean}`τ` is *faithful* when $`\tau(\operatorname{star}(a) \cdot a) = 0`
+only for $`a = 0`. For a tracial functional this says that its trace kernel is zero
+({forward}`isFaithfulTrace_iff_traceKernel_eq_bot`), equivalently that its GNS representation is
+injective ({forward}`isFaithfulTrace_iff_gnsNonUnitalStarAlgHom_injective`). -/
 def IsFaithfulTrace : Prop :=
   ∀ a, τ (star a * a) = 0 → a = 0
 
 variable {τ}
 
 omit [StarOrderedRing A] in
-/-- A positive functional is faithful when `τ (star a * a) = 0` only for `a = 0`. -/
+/-- A positive functional is faithful when $`\tau(\operatorname{star}(a) \cdot a) = 0` only for
+$`a = 0`. -/
 theorem isFaithfulTrace_iff : τ.IsFaithfulTrace ↔ ∀ a, τ (star a * a) = 0 → a = 0 :=
   Iff.rfl
 
 omit [StarOrderedRing A] in
-/-- A faithful positive functional vanishes on `star a * a` only for `a = 0`. -/
+/-- A faithful positive functional vanishes on {lean}`star a * a` only for $`a = 0`. -/
 theorem IsFaithfulTrace.eq_zero_of_map_star_mul_self_eq_zero (h : τ.IsFaithfulTrace) {a : A}
     (ha : τ (star a * a) = 0) : a = 0 :=
   isFaithfulTrace_iff.mp h a ha
 
-/-- A positive functional is faithful exactly when it is strictly positive on `star a * a` for
-every `a ≠ 0`. -/
+/-- A positive functional is faithful exactly when it is strictly positive on
+$`\operatorname{star}(a) \cdot a` for every $`a \ne 0`. -/
 theorem isFaithfulTrace_iff_pos : τ.IsFaithfulTrace ↔ ∀ a ≠ 0, 0 < τ (star a * a) := by
   refine ⟨fun h a ha => (τ.map_nonneg (star_mul_self_nonneg a)).lt_of_ne' fun h0 =>
     ha (h.eq_zero_of_map_star_mul_self_eq_zero h0), fun h => isFaithfulTrace_iff.mpr fun a ha => ?_⟩
@@ -254,9 +269,10 @@ theorem isFaithfulTrace_iff_traceKernel_eq_bot (hτ : ∀ a b, τ (a * b) = τ (
   simp only [eq_bot_iff, IsMemLE.le_iff_mem_imp_mem, mem_traceKernel_iff, TwoSidedIdeal.mem_bot,
     isFaithfulTrace_iff]
 
-/-- A tracial positive functional is faithful exactly when its GNS representation is
-injective. Traciality is needed for the converse: the vector state `x ↦ x₁₁` on `2 × 2`
-matrices has an injective GNS representation but vanishes at `star e₁₂ * e₁₂ = e₂₂`. -/
+/-- A tracial positive functional is faithful exactly when its GNS representation is injective.
+Traciality is needed for the converse: the vector state $`x \mapsto x_{11}` on $`2 \times 2`
+matrices has an injective GNS representation but vanishes at
+$`\operatorname{star}(e_{12}) \cdot e_{12} = e_{22}`. -/
 theorem isFaithfulTrace_iff_gnsNonUnitalStarAlgHom_injective
     (hτ : ∀ a b, τ (a * b) = τ (b * a)) :
     τ.IsFaithfulTrace ↔ Function.Injective (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom := by
@@ -264,15 +280,15 @@ theorem isFaithfulTrace_iff_gnsNonUnitalStarAlgHom_injective
     TwoSidedIdeal.ker_eq_bot]
 
 /-- A nonzero tracial positive functional on a C⋆-algebra whose only closed two-sided ideals are
-`⊥` and `⊤` is faithful, since its trace kernel is a proper closed ideal. -/
+$`\bot` and $`\top` is faithful, since its trace kernel is a proper closed ideal. -/
 theorem isFaithfulTrace_of_forall_isClosed_eq_bot_or_eq_top (hτ : ∀ a b, τ (a * b) = τ (b * a))
     (hτ0 : τ ≠ 0)
     (hA : ∀ I : TwoSidedIdeal A, IsClosed (I : Set A) → I = ⊥ ∨ I = ⊤) : τ.IsFaithfulTrace :=
   (isFaithfulTrace_iff_traceKernel_eq_bot hτ).mpr <|
     (hA _ (isClosed_traceKernel τ hτ)).resolve_right ((traceKernel_eq_top_iff τ hτ).not.mpr hτ0)
 
-/-- **Tracial states of simple C⋆-algebras are faithful.** If the only closed two-sided ideals
-of `A` are `⊥` and `⊤`, every tracial state of `A` is faithful. -/
+/-- *Tracial states of simple C⋆-algebras are faithful.* If the only closed two-sided ideals
+of {lean}`A` are $`\bot` and $`\top`, every tracial state of {lean}`A` is faithful. -/
 theorem IsTracialState.isFaithfulTrace_of_forall_isClosed_eq_bot_or_eq_top
     (hτ : τ.IsTracialState)
     (hA : ∀ I : TwoSidedIdeal A, IsClosed (I : Set A) → I = ⊥ ∨ I = ⊤) : τ.IsFaithfulTrace :=
@@ -284,7 +300,7 @@ section Pullback
 variable {B F : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B] {σ : B →P[ℂ] ℂ}
 
-/-- **Pullback of faithfulness.** A faithful positive functional composed with an injective star
+/-- *Pullback of faithfulness.* A faithful positive functional composed with an injective star
 homomorphism is faithful. -/
 theorem IsFaithfulTrace.comp (hσ : σ.IsFaithfulTrace) (f : F) (hf : Function.Injective f) :
     (σ.comp (.ofClass f)).IsFaithfulTrace := isFaithfulTrace_iff.mpr fun a ha =>
@@ -311,14 +327,14 @@ variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {τ :
   (hτ : ∀ a b, τ (a * b) = τ (b * a))
 
 /-- On a unital C⋆-algebra the trace kernel is the algebraic trace radical
-`{x | ∀ y, τ (x * y) = 0}` of `τ`. -/
+{lean}`{x | ∀ y, τ (x * y) = 0}` of {lean}`τ`. -/
 theorem asIdeal_traceKernel :
     (τ.traceKernel hτ).asIdeal = (τ : A →ₗ[ℂ] ℂ).traceRadical hτ := by
   ext a
   simpa using mem_traceKernel_iff_forall_map_mul_eq_zero τ hτ
 
-/-- Converting the algebraic trace radical of `τ` on a unital C⋆-algebra to a `TwoSidedIdeal`
-recovers `τ.traceKernel hτ`. -/
+/-- Converting the algebraic trace radical of {lean}`τ` on a unital C⋆-algebra to a
+{name}`TwoSidedIdeal` recovers {lean}`τ.traceKernel hτ`. -/
 theorem toTwoSided_traceRadical :
     ((τ : A →ₗ[ℂ] ℂ).traceRadical hτ).toTwoSided = τ.traceKernel hτ := by
   ext a
@@ -334,8 +350,8 @@ variable {A B F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- The lifted positive functional `τ.liftOfSurjective f hf hker` is faithful if and only if `f`
-annihilates `{a : A | τ (star a * a) = 0}`. -/
+/-- The lifted positive functional {lean}`τ.liftOfSurjective f hf hker` is faithful if and only if
+{lean}`f` annihilates {lean}`{a : A | τ (star a * a) = 0}`. -/
 theorem isFaithfulTrace_liftOfSurjective_iff (τ : A →P[ℂ] ℂ) (f : F) (hf : Function.Surjective f)
     (hker : ∀ a : A, f a = 0 → τ a = 0) :
     (τ.liftOfSurjective f hf hker).IsFaithfulTrace ↔ ∀ a : A, τ (star a * a) = 0 → f a = 0 := by
@@ -347,8 +363,8 @@ theorem isFaithfulTrace_liftOfSurjective_iff (τ : A →P[ℂ] ℂ) (f : F) (hf 
     rw [← map_star, ← map_mul, liftOfSurjective_apply] at hy
     exact h a hy
 
-/-- When `f` annihilates `{a : A | τ (star a * a) = 0}`, the lifted positive functional
-`τ.liftOfSurjective f hf hker` is faithful. -/
+/-- When {lean}`f` annihilates {lean}`{a : A | τ (star a * a) = 0}`, the lifted positive functional
+{lean}`τ.liftOfSurjective f hf hker` is faithful. -/
 theorem isFaithfulTrace_liftOfSurjective (τ : A →P[ℂ] ℂ) (f : F) (hf : Function.Surjective f)
     (hker : ∀ a : A, f a = 0 → τ a = 0) (hnull : ∀ a : A, τ (star a * a) = 0 → f a = 0) :
     (τ.liftOfSurjective f hf hker).IsFaithfulTrace :=
@@ -360,9 +376,10 @@ section GNSRangeAndQuotient
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- **The faithful descended trace on the GNS image `π_τ(A)`.** For a tracial positive continuous
-linear functional `τ : A →P[ℂ] ℂ`, `τ.gnsRangeTrace hτ` is the positive continuous linear
-functional on `(τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.range` sending `π_τ a` to `τ a`. -/
+/-- *The faithful descended trace on the GNS image $`\pi_{\tau}(A)`.* For a tracial positive
+continuous linear functional {lean}`τ : A →P[ℂ] ℂ`, {lean}`τ.gnsRangeTrace hτ` is the positive
+continuous linear functional on {lean}`(τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.range` sending
+$`\pi_{\tau} a` to $`\tau a`. -/
 noncomputable def gnsRangeTrace (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a)) :
     (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.range →P[ℂ] ℂ :=
   τ.liftOfSurjective (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict
@@ -370,14 +387,15 @@ noncomputable def gnsRangeTrace (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a
       PositiveLinearMap.map_eq_zero_of_map_star_mul_self_eq_zero τ
         ((τ.gnsNonUnitalStarAlgHom_apply_eq_zero_iff hτ).mp (congrArg Subtype.val ha))
 
-/-- `τ.gnsRangeTrace hτ` evaluates on `π_τ(a)` as `τ a`. -/
+/-- {lean}`τ.gnsRangeTrace hτ` evaluates on $`\pi_{\tau}(a)` as {lean}`τ a`. -/
 @[simp]
 theorem gnsRangeTrace_rangeRestrict (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     (a : A) :
     τ.gnsRangeTrace hτ ((τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict a) = τ a :=
   τ.liftOfSurjective_apply (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict _ _ a
 
-/-- Pulling `τ.gnsRangeTrace hτ` back along `π_τ.rangeRestrict` recovers `τ`. -/
+/-- Pulling {lean}`τ.gnsRangeTrace hτ` back along the range restriction of $`\pi_{\tau}` recovers
+{lean}`τ`. -/
 @[simp]
 theorem gnsRangeTrace_comp_rangeRestrict (τ : A →P[ℂ] ℂ)
     (hτ : ∀ a b : A, τ (a * b) = τ (b * a)) :
@@ -385,27 +403,28 @@ theorem gnsRangeTrace_comp_rangeRestrict (τ : A →P[ℂ] ℂ)
       (.ofClass (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict) = τ :=
   τ.liftOfSurjective_comp_ofClass (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict _ _
 
-/-- **Uniqueness of `gnsRangeTrace`.** A positive functional `ψ` on `π_τ(A)` equals
-`τ.gnsRangeTrace hτ` if and only if its pullback along `π_τ.rangeRestrict` equals `τ`. -/
+/-- *Uniqueness of {name}`gnsRangeTrace`.* A positive functional {lean}`ψ` on $`\pi_{\tau}(A)`
+equals {lean}`τ.gnsRangeTrace hτ` if and only if its pullback along the range restriction of
+$`\pi_{\tau}` equals {lean}`τ`. -/
 theorem eq_gnsRangeTrace_iff (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     {ψ : (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.range →P[ℂ] ℂ} :
     ψ = τ.gnsRangeTrace hτ ↔
       ψ.comp (.ofClass (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict) = τ :=
   τ.eq_liftOfSurjective_iff (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict _ _
 
-/-- `τ.gnsRangeTrace hτ` is tracial. -/
+/-- {lean}`τ.gnsRangeTrace hτ` is tracial. -/
 theorem gnsRangeTrace_map_mul_comm (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     (x y : (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.range) :
     τ.gnsRangeTrace hτ (x * y) = τ.gnsRangeTrace hτ (y * x) :=
   τ.liftOfSurjective_map_mul_comm (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict _ _ hτ x y
 
-/-- **Faithfulness on `π_τ(A)`.** `τ.gnsRangeTrace hτ` is always faithful. -/
+/-- *Faithfulness on $`\pi_{\tau}(A)`.* {lean}`τ.gnsRangeTrace hτ` is always faithful. -/
 theorem isFaithfulTrace_gnsRangeTrace (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a)) :
     IsFaithfulTrace (A := (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.range) (τ.gnsRangeTrace hτ) :=
   τ.isFaithfulTrace_liftOfSurjective (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict _ _
     fun _ ha => Subtype.ext ((τ.gnsNonUnitalStarAlgHom_apply_eq_zero_iff hτ).mpr ha)
 
-/-- `τ.gnsRangeTrace hτ` is a tracial state if and only if `τ` is a tracial state. -/
+/-- {lean}`τ.gnsRangeTrace hτ` is a tracial state if and only if {lean}`τ` is a tracial state. -/
 @[simp]
 theorem isTracialState_gnsRangeTrace_iff (τ : A →P[ℂ] ℂ)
     (hτ : ∀ a b : A, τ (a * b) = τ (b * a)) :
@@ -414,16 +433,17 @@ theorem isTracialState_gnsRangeTrace_iff (τ : A →P[ℂ] ℂ)
   τ.isTracialState_liftOfSurjective_iff
     (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.rangeRestrict _ _
 
-/-- If `τ` is a tracial state, then `τ.gnsRangeTrace hτ.map_mul_comm` is a tracial state on
-`π_τ(A)`. -/
+/-- If {lean}`τ` is a tracial state, then {lean}`τ.gnsRangeTrace hτ.map_mul_comm` is a tracial state
+on $`\pi_{\tau}(A)`. -/
 theorem IsTracialState.gnsRangeTrace {τ : A →P[ℂ] ℂ} (hτ : τ.IsTracialState) :
     IsTracialState (A := (τ : A →ₚ[ℂ] ℂ).gnsNonUnitalStarAlgHom.range)
       (τ.gnsRangeTrace hτ.map_mul_comm) :=
   (τ.isTracialState_gnsRangeTrace_iff hτ.map_mul_comm).mpr hτ
 
-/-- **The faithful descended trace on `A ⧸ τ.traceKernel hτ`.** Equipped with its C⋆-algebra order,
-the quotient C⋆-algebra `A ⧸ τ.traceKernel hτ` carries the lifted positive continuous linear
-functional `τ.quotientTrace hτ` satisfying `τ.quotientTrace hτ (mk a) = τ a`. -/
+/-- *The faithful descended trace on {lean}`A ⧸ τ.traceKernel hτ`.* Equipped with its C⋆-algebra
+order, the quotient C⋆-algebra {lean}`A ⧸ τ.traceKernel hτ` carries the lifted positive continuous
+linear functional {lean}`τ.quotientTrace hτ` satisfying
+{lean}`∀ a : A, τ.quotientTrace hτ (TwoSidedIdeal.Quotient.mk (τ.traceKernel hτ) a) = τ a`. -/
 noncomputable def quotientTrace (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     [PartialOrder (A ⧸ τ.traceKernel hτ)] [StarOrderedRing (A ⧸ τ.traceKernel hτ)] :
     (A ⧸ τ.traceKernel hτ) →P[ℂ] ℂ :=
@@ -432,7 +452,8 @@ noncomputable def quotientTrace (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a
       rw [TwoSidedIdeal.Quotient.mkStarAlgHom_apply, TwoSidedIdeal.Quotient.eq_zero_iff_mem] at ha
       exact τ.map_eq_zero_of_mem_traceKernel hτ ha
 
-/-- `τ.quotientTrace hτ` evaluates on a quotient class `mk a` as `τ a`. -/
+/-- {lean}`τ.quotientTrace hτ` evaluates on a quotient class
+{lean}`TwoSidedIdeal.Quotient.mk (τ.traceKernel hτ) a` as {lean}`τ a`. -/
 @[simp]
 theorem quotientTrace_mk (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     [PartialOrder (A ⧸ τ.traceKernel hτ)] [StarOrderedRing (A ⧸ τ.traceKernel hτ)] (a : A) :
@@ -440,7 +461,8 @@ theorem quotientTrace_mk (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) =
   rw [← TwoSidedIdeal.Quotient.mkStarAlgHom_apply]
   exact τ.liftOfSurjective_apply (TwoSidedIdeal.Quotient.mkStarAlgHom (τ.traceKernel hτ)) _ _ a
 
-/-- Pulling `τ.quotientTrace hτ` back along `mkStarAlgHom` recovers `τ`. -/
+/-- Pulling {lean}`τ.quotientTrace hτ` back along
+{name (full := TwoSidedIdeal.Quotient.mkStarAlgHom)}`mkStarAlgHom` recovers {lean}`τ`. -/
 @[simp]
 theorem quotientTrace_comp_mkStarAlgHom (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     [PartialOrder (A ⧸ τ.traceKernel hτ)] [StarOrderedRing (A ⧸ τ.traceKernel hτ)] :
@@ -448,8 +470,9 @@ theorem quotientTrace_comp_mkStarAlgHom (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : 
       τ :=
   τ.liftOfSurjective_comp_ofClass (TwoSidedIdeal.Quotient.mkStarAlgHom (τ.traceKernel hτ)) _ _
 
-/-- **Uniqueness of `quotientTrace`.** A positive functional `ψ` on `A ⧸ τ.traceKernel hτ` equals
-`τ.quotientTrace hτ` if and only if its pullback along `mkStarAlgHom` equals `τ`. -/
+/-- *Uniqueness of {name}`quotientTrace`.* A positive functional {lean}`ψ` on
+{lean}`A ⧸ τ.traceKernel hτ` equals {lean}`τ.quotientTrace hτ` if and only if its pullback along
+{name (full := TwoSidedIdeal.Quotient.mkStarAlgHom)}`mkStarAlgHom` equals {lean}`τ`. -/
 theorem eq_quotientTrace_iff (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     [PartialOrder (A ⧸ τ.traceKernel hτ)] [StarOrderedRing (A ⧸ τ.traceKernel hτ)]
     {ψ : (A ⧸ τ.traceKernel hτ) →P[ℂ] ℂ} :
@@ -457,14 +480,14 @@ theorem eq_quotientTrace_iff (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * 
       ψ.comp (.ofClass (TwoSidedIdeal.Quotient.mkStarAlgHom (τ.traceKernel hτ))) = τ :=
   τ.eq_liftOfSurjective_iff (TwoSidedIdeal.Quotient.mkStarAlgHom (τ.traceKernel hτ)) _ _
 
-/-- `τ.quotientTrace hτ` has the same operator norm as `τ`. -/
+/-- {lean}`τ.quotientTrace hτ` has the same operator norm as {lean}`τ`. -/
 @[simp]
 theorem opNorm_quotientTrace (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     [PartialOrder (A ⧸ τ.traceKernel hτ)] [StarOrderedRing (A ⧸ τ.traceKernel hτ)] :
     ‖(τ.quotientTrace hτ : (A ⧸ τ.traceKernel hτ) →L[ℂ] ℂ)‖ = ‖(τ : A →L[ℂ] ℂ)‖ :=
   τ.opNorm_liftOfSurjective (TwoSidedIdeal.Quotient.mkStarAlgHom (τ.traceKernel hτ)) _ _
 
-/-- `τ.quotientTrace hτ` is tracial. -/
+/-- {lean}`τ.quotientTrace hτ` is tracial. -/
 theorem quotientTrace_map_mul_comm (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     [PartialOrder (A ⧸ τ.traceKernel hτ)] [StarOrderedRing (A ⧸ τ.traceKernel hτ)]
     (x y : A ⧸ τ.traceKernel hτ) :
@@ -472,7 +495,7 @@ theorem quotientTrace_map_mul_comm (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ
   τ.liftOfSurjective_map_mul_comm
     (TwoSidedIdeal.Quotient.mkStarAlgHom (τ.traceKernel hτ)) _ _ hτ x y
 
-/-- `τ.quotientTrace hτ` is faithful on `A ⧸ τ.traceKernel hτ`. -/
+/-- {lean}`τ.quotientTrace hτ` is faithful on {lean}`A ⧸ τ.traceKernel hτ`. -/
 theorem isFaithfulTrace_quotientTrace (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     [PartialOrder (A ⧸ τ.traceKernel hτ)] [StarOrderedRing (A ⧸ τ.traceKernel hτ)] :
     (τ.quotientTrace hτ).IsFaithfulTrace :=
@@ -482,15 +505,15 @@ theorem isFaithfulTrace_quotientTrace (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A,
         mem_traceKernel_iff]
       exact ha
 
-/-- `τ.quotientTrace hτ` is a tracial state if and only if `τ` is a tracial state. -/
+/-- {lean}`τ.quotientTrace hτ` is a tracial state if and only if {lean}`τ` is a tracial state. -/
 @[simp]
 theorem isTracialState_quotientTrace_iff (τ : A →P[ℂ] ℂ) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
     [PartialOrder (A ⧸ τ.traceKernel hτ)] [StarOrderedRing (A ⧸ τ.traceKernel hτ)] :
     (τ.quotientTrace hτ).IsTracialState ↔ τ.IsTracialState :=
   τ.isTracialState_liftOfSurjective_iff (TwoSidedIdeal.Quotient.mkStarAlgHom (τ.traceKernel hτ)) _ _
 
-/-- If `τ` is a tracial state, then `τ.quotientTrace hτ.map_mul_comm` is a tracial state on
-`A ⧸ τ.traceKernel hτ.map_mul_comm`. -/
+/-- If {lean}`τ` is a tracial state, then {lean}`τ.quotientTrace hτ.map_mul_comm` is a tracial state
+on {lean}`A ⧸ τ.traceKernel hτ.map_mul_comm`. -/
 theorem IsTracialState.quotientTrace {τ : A →P[ℂ] ℂ} (hτ : τ.IsTracialState)
     [PartialOrder (A ⧸ τ.traceKernel hτ.map_mul_comm)]
     [StarOrderedRing (A ⧸ τ.traceKernel hτ.map_mul_comm)] :

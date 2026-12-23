@@ -11,24 +11,31 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 import TauCeti.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arveson's Radon–Nikodym theorem for completely positive maps
 
-Given a minimal Stinespring dilation `(K, π, V)` of `φ : A →CP (H →L[ℂ] H)`, completely positive
-maps `ψ ≤ φ` correspond order-isomorphically (`CompletelyPositiveMap.radonNikodymOrderIso`) to
-positive contractions `T : K →L[ℂ] K` (`0 ≤ T ≤ 1`) in the commutant of `π(A)` via
-`ψ a = V† ∘L T ∘L π a ∘L V` (`NonUnitalStarAlgHom.radonNikodymMap`,
-`CompletelyPositiveMap.radonNikodym_nonUnital`, `CompletelyPositiveMap.cp_radonNikodym`).
+Given a minimal Stinespring dilation $`(K, \pi, V)` of a completely positive map
+$`\varphi : A \to_{\mathrm{CP}} (H \to_{L[\mathbb{C}]} H)`, completely positive maps
+$`\psi \le \varphi` correspond order-isomorphically
+({forward}`CompletelyPositiveMap.radonNikodymOrderIso`) to positive contractions $`T`, continuous
+$`\mathbb{C}`-linear maps from $`K` to $`K` ($`0 \le T \le 1`) in the commutant of $`\pi(A)` via
+$`\psi(a) = V^\dagger \circ T \circ \pi(a) \circ V` ({forward}`NonUnitalStarAlgHom.radonNikodymMap`,
+{forward}`CompletelyPositiveMap.radonNikodym_nonUnital`,
+{forward}`CompletelyPositiveMap.cp_radonNikodym`).
 
-As a boundary check on `φ = id_{B(H)}`, the commutant of `B(H)` is `ℂ • 1`
-(`ContinuousLinearMap.commute_forall_iff`), so `Set.Icc 0 id` consists of `[0, 1]`-multiples of `id`
-(`CompletelyPositiveMap.mem_Icc_zero_id_iff`).
+As a boundary check on $`\varphi = id_{B(H)}`, the commutant of $`B(H)` is $`\mathbb{C} \cdot 1`
+({name}`ContinuousLinearMap.commute_forall_iff`), so the interval $`[0, \operatorname{id}]`
+({name}`Set.Icc`) consists of $`[0, 1]`-multiples of {name}`id`
+({forward}`CompletelyPositiveMap.mem_Icc_zero_id_iff`).
 
 ## References
 
-* W. B. Arveson, *Subalgebras of C⋆-algebras*, Acta Math. 123 (1969), 141–224, Theorem 1.4.2.
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Theorem 4.4.
+* W. B. Arveson, _Subalgebras of C⋆-algebras_, Acta Math. 123 (1969), 141–224, Theorem 1.4.2.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Theorem 4.4.
 -/
 
 public section
@@ -47,8 +54,10 @@ variable {A : Type u} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRin
   {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   (π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K)
 
-/-- The completely positive map `((CFC.sqrt T).comp V).conjAdjoint.comp π` associated with
-`T : K →L[ℂ] K`, evaluating to `a ↦ V† ∘L T ∘L π a ∘L V` when `0 ≤ T` commutes with `π(A)`. -/
+/-- The completely positive map
+$`a \mapsto (\sqrt{T} \circ V)^\dagger \circ \pi(a) \circ (\sqrt{T} \circ V)` associated with
+{lean}`T : K →L[ℂ] K`, evaluating to $`a \mapsto V^\dagger \circ T \circ \pi(a) \circ V` when
+$`0 \le T` commutes with $`\pi(A)`. -/
 noncomputable def radonNikodymMap (T : K →L[ℂ] K) : A →CP (H →L[ℂ] H) :=
   (((CFC.sqrt T).comp V).conjAdjoint).comp
     (CompletelyPositiveMap.ofClass π)
@@ -119,8 +128,8 @@ variable {A : Type u} [NonUnitalCStarAlgebra A]
   {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
-/-- In a minimal Stinespring dilation `(K, π, V)`, `T` in the commutant of `π(A)` is uniquely
-determined by `a ↦ V† ∘L T ∘L π a ∘L V`. -/
+/-- In a minimal Stinespring dilation $`(K, \pi, V)`, $`T` in the commutant of $`\pi(A)` is uniquely
+determined by $`a \mapsto V^\dagger \circ T \circ \pi(a) \circ V`. -/
 theorem radonNikodym_unique (π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K)
     (hmin : (Submodule.span ℂ {x : K | ∃ (a : A) (ξ : H), x = π a (V ξ)}).topologicalClosure = ⊤)
     {T₁ T₂ : K →L[ℂ] K} (hcomm₁ : ∀ a, Commute T₁ (π a)) (hcomm₂ : ∀ a, Commute T₂ (π a))
@@ -167,7 +176,7 @@ variable {A : Type u} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRin
   {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
-/-- **Arveson's Radon–Nikodym theorem (nonunital domain)**. -/
+/-- *Arveson's Radon–Nikodym theorem (nonunital domain)*. -/
 theorem radonNikodym_nonUnital (φ ψ : A →CP (H →L[ℂ] H))
     (π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K)
     (hφ : ∀ a, φ a = V.adjoint.comp ((π a).comp V))
@@ -226,7 +235,7 @@ theorem radonNikodym_nonUnital (φ ψ : A →CP (H →L[ℂ] H))
     fun T' ⟨_, _, hT'comm, hT'ψ⟩ =>
       π.radonNikodym_unique V hmin hT'comm hcommW fun a => (hT'ψ a).symm.trans (hψW a)⟩
 
-/-- **Arveson's Radon–Nikodym order isomorphism** onto `Set.Icc 0 φ`. -/
+/-- *Arveson's Radon–Nikodym order isomorphism* onto {lean}`Set.Icc 0 φ`. -/
 noncomputable def radonNikodymOrderIso (φ : A →CP (H →L[ℂ] H))
     (π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K)
     (hφ : ∀ a, φ a = V.adjoint.comp ((π a).comp V))
@@ -281,7 +290,7 @@ variable {D : Type u} [CStarAlgebra D] [PartialOrder D] [StarOrderedRing D]
   {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
-/-- **Arveson's Radon–Nikodym theorem** (Arveson 1969, Theorem 1.4.2). -/
+/-- *Arveson's Radon–Nikodym theorem* (Arveson 1969, Theorem 1.4.2). -/
 theorem cp_radonNikodym (φ ψ : D →CP (H →L[ℂ] H))
     (π : D →⋆ₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K)
     (hφ : ∀ a, φ a = V.adjoint.comp ((π a).comp V))
@@ -299,8 +308,8 @@ section IdentityOrderInterval
 
 variable {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- On a nontrivial `H`, `Set.Icc 0 (CompletelyPositiveMap.id (H →L[ℂ] H))` consists strictly of
-`[0, 1]`-multiples of `id`. -/
+/-- On a nontrivial {lean}`H`, {lean}`Set.Icc 0 (CompletelyPositiveMap.id (H →L[ℂ] H))` consists
+strictly of $`[0, 1]`-multiples of {name}`id`. -/
 theorem mem_Icc_zero_id_iff [Nontrivial H] {ψ : (H →L[ℂ] H) →CP (H →L[ℂ] H)} :
     ψ ∈ Set.Icc 0 (CompletelyPositiveMap.id (H →L[ℂ] H)) ↔
       ∃ t ∈ Set.Icc (0 : ℝ≥0) 1, ψ = t • CompletelyPositiveMap.id (H →L[ℂ] H) := by

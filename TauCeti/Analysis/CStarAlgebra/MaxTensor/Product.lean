@@ -13,29 +13,32 @@ set_option doc.verso true
 /-!
 # The maximal C\*-tensor product
 
-Let `A` and `B` be (possibly non-unital) C\*-algebras. The maximal C\*-norm `TauCeti.maxTensorNorm`
-is a C\*-norm on `A ⊗[ℂ] B` (`TauCeti.maxCStarTensorNorm A B`). The completion of `A ⊗[ℂ] B` in it
-is the *maximal tensor product* `TauCeti.MaxTensorProduct A B` (written A ⊗max B in the
+Let $`A` and $`B` be (possibly non-unital) C\*-algebras. The maximal C\*-norm
+{name}`TauCeti.maxTensorNorm` is a C\*-norm on $`A \otimes_{\mathbb{C}} B`
+({forward}`TauCeti.maxCStarTensorNorm`). The completion of $`A \otimes_{\mathbb{C}} B` in it is the
+*maximal tensor product* {forward}`TauCeti.MaxTensorProduct` (written A ⊗max B in the
 literature; this file declares no notation for it), the C\*-tensor product
-`TauCeti.CStarTensorProduct` of the maximal norm, with the star homomorphism
-`TauCeti.CStarTensorProduct.of (TauCeti.maxCStarTensorNorm A B)` from `A ⊗[ℂ] B`, which is
-injective, isometric for the maximal norm and has dense range.
+{name}`TauCeti.CStarTensorProduct` of the maximal norm, with the star homomorphism
+{name}`TauCeti.CStarTensorProduct.of` (applied to {forward}`TauCeti.maxCStarTensorNorm`) from
+$`A \otimes_{\mathbb{C}} B`, which is injective, isometric for the maximal norm and has dense range.
 
-*Universal property.* Commuting star homomorphisms `φ : A → C` and `ψ : B → C` into a
-C\*-algebra `C` in the universe `max u v` integrate to a star homomorphism `a ⊗ b ↦ φ a * ψ b` on
-`A ⊗[ℂ] B` bounded by the maximal norm (`TauCeti.norm_liftNonUnitalStarAlgHom_le_maxTensorNorm`),
-which extends uniquely to `TauCeti.MaxTensorProduct A B` (`TauCeti.MaxTensorProduct.lift`, with
-`TauCeti.MaxTensorProduct.lift_of_tmul` and the uniqueness
-`TauCeti.CStarTensorProduct.starAlgHom_ext`).
-In particular every commuting pair of representations of `A` and `B` integrates to a
-representation of `TauCeti.MaxTensorProduct A B`
-(`TauCeti.CommutingRepresentationPair.maxTensorHom`).
+*Universal property.* Commuting star homomorphisms $`\varphi : A \to C` and $`\psi : B \to C`
+into a C\*-algebra $`C` in the universe $`\max(u, v)` integrate to a star homomorphism
+$`a \otimes b \mapsto \varphi(a) * \psi(b)` on $`A \otimes_{\mathbb{C}} B` bounded by the maximal
+norm ({name}`TauCeti.norm_liftNonUnitalStarAlgHom_le_maxTensorNorm`), which extends uniquely to
+{forward}`TauCeti.MaxTensorProduct` ({forward}`TauCeti.MaxTensorProduct.lift`, with
+{forward}`TauCeti.MaxTensorProduct.lift_of_tmul` and the uniqueness
+{name}`TauCeti.CStarTensorProduct.starAlgHom_ext`).
+In particular every commuting pair of representations of $`A` and $`B` integrates to a
+representation of {forward}`TauCeti.MaxTensorProduct`
+({forward}`TauCeti.CommutingRepresentationPair.maxTensorHom`).
 
 ## Main declarations
 
-* `TauCeti.maxCStarTensorNorm A B`: the maximal norm as a C\*-norm.
-* `TauCeti.MaxTensorProduct A B`: the completion of `A ⊗[ℂ] B` in it, a C\*-algebra.
-* `TauCeti.MaxTensorProduct.lift`: the universal property.
+* {forward}`TauCeti.maxCStarTensorNorm`: the maximal norm as a C\*-norm.
+* {forward}`TauCeti.MaxTensorProduct`: the completion of $`A \otimes_{\mathbb{C}} B` in it, a
+  C\*-algebra.
+* {forward}`TauCeti.MaxTensorProduct.lift`: the universal property.
 
 ## References
 
@@ -55,7 +58,7 @@ namespace TauCeti
 
 variable (A : Type u) (B : Type v) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- The maximal norm `TauCeti.maxTensorNorm` as a C\*-norm on `A ⊗[ℂ] B`. -/
+/-- The maximal norm {name}`TauCeti.maxTensorNorm` as a C\*-norm on {lean}`A ⊗[ℂ] B`. -/
 def maxCStarTensorNorm : CStarTensorNorm A B where
   toFun := maxTensorNorm A B
   map_zero' := maxTensorNorm_zero
@@ -70,10 +73,10 @@ def maxCStarTensorNorm : CStarTensorNorm A B where
 theorem maxCStarTensorNorm_apply (x : A ⊗[ℂ] B) : maxCStarTensorNorm A B x = maxTensorNorm A B x :=
   (rfl)
 
-/-- The *maximal tensor product* of C\*-algebras `A` and `B`: the completion of the
-algebraic tensor product `A ⊗[ℂ] B` in the maximal C\*-norm. It is a C\*-algebra, and the
-canonical map `TauCeti.CStarTensorProduct.of (TauCeti.maxCStarTensorNorm A B)` from `A ⊗[ℂ] B` is
-injective and isometric with dense range. -/
+/-- The *maximal tensor product* of C\*-algebras {lean}`A` and {lean}`B`: the completion of the
+algebraic tensor product {lean}`A ⊗[ℂ] B` in the maximal C\*-norm. It is a C\*-algebra, and the
+canonical map {lean}`TauCeti.CStarTensorProduct.of (TauCeti.maxCStarTensorNorm A B)` from
+{lean}`A ⊗[ℂ] B` is injective and isometric with dense range. -/
 abbrev MaxTensorProduct : Type (max u v) :=
   CStarTensorProduct (maxCStarTensorNorm A B)
 
@@ -91,11 +94,11 @@ theorem norm_of_tmul (a : A) (b : B) :
 variable {C : Type (max u v)} [NonUnitalCStarAlgebra C] (φ : A →⋆ₙₐ[ℂ] C) (ψ : B →⋆ₙₐ[ℂ] C)
   (h : ∀ a b, Commute (φ a) (ψ b))
 
-/-- *The universal property of `MaxTensorProduct A B`.* Commuting star homomorphisms
-`φ : A → C` and `ψ : B → C` into a C\*-algebra `C` in the universe `max u v` extend to the star
-homomorphism `MaxTensorProduct A B → C` sending `a ⊗ b` to `φ a * ψ b`
-(`TauCeti.MaxTensorProduct.lift_of_tmul`); it is unique by
-`TauCeti.CStarTensorProduct.starAlgHom_ext`. -/
+/-- *The universal property of {lean}`MaxTensorProduct A B`.* Commuting star homomorphisms
+{lean}`φ : A → C` and {lean}`ψ : B → C` into a C\*-algebra {lean}`C` in the universe
+$`\max(u, v)` extend to the star homomorphism {lean}`MaxTensorProduct A B → C` sending
+$`a \otimes b` to $`\varphi(a) * \psi(b)` ({forward}`TauCeti.MaxTensorProduct.lift_of_tmul`); it
+is unique by {name}`TauCeti.CStarTensorProduct.starAlgHom_ext`. -/
 def lift : MaxTensorProduct A B →⋆ₙₐ[ℂ] C :=
   extend (Algebra.TensorProduct.liftNonUnitalStarAlgHom φ ψ h)
     (norm_liftNonUnitalStarAlgHom_le_maxTensorNorm φ ψ h)

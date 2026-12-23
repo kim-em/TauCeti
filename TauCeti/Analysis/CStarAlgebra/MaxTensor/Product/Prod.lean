@@ -14,15 +14,18 @@ set_option doc.verso true
 /-!
 # The maximal C\*-tensor product distributes over direct sums
 
-For C\*-algebras `A`, `A'` and `B`, the star homomorphism `(fst ⊗ id, snd ⊗ id)` is a star
-isomorphism `TauCeti.MaxTensorProduct.prodLeft : (A × A') ⊗max B ≃ (A ⊗max B) × (A' ⊗max B)`.
-It is the instance of `TauCeti.CStarTensorProduct.prodLeft` for the norm formula
-`‖x‖_max = max ‖x₁‖_max ‖x₂‖_max` (`TauCeti.maxTensorNorm_prod`).
+For C\*-algebras $`A`, $`A'` and $`B`, the star homomorphism
+$`(\operatorname{fst} \otimes \operatorname{id}, \operatorname{snd} \otimes \operatorname{id})` is a
+star isomorphism {forward}`TauCeti.MaxTensorProduct.prodLeft`, namely
+$`(A \times A') \otimes_{\max} B \simeq (A \otimes_{\max} B) \times (A' \otimes_{\max} B)`.
+It is the instance of {name}`TauCeti.CStarTensorProduct.prodLeft` for the norm formula
+$`\|x\|_{\max} = \max(\|x_1\|_{\max}, \|x_2\|_{\max})` ({name}`TauCeti.maxTensorNorm_prod`).
 
 ## Main declarations
 
-* `TauCeti.MaxTensorProduct.prodLeft`: `(A × A') ⊗max B ≃⋆ₐ[ℂ] (A ⊗max B) × (A' ⊗max B)`, with
-  inverse `TauCeti.MaxTensorProduct.prodLeft_symm_apply`.
+* {forward}`TauCeti.MaxTensorProduct.prodLeft`: the star algebra isomorphism over $`\mathbb{C}`
+  $`(A \times A') \otimes_{\max} B \simeq_{\star\mathrm{a}[\mathbb{C}]} (A \otimes_{\max} B) \times (A' \otimes_{\max} B)`,
+  with inverse {forward}`TauCeti.MaxTensorProduct.prodLeft_symm_apply`.
 
 ## References
 

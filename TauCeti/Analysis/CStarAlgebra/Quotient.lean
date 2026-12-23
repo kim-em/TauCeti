@@ -10,47 +10,64 @@ public import TauCeti.Analysis.CStarAlgebra.Ideal
 public import TauCeti.Analysis.Normed.Ring.TwoSidedIdeal
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
 import TauCeti.Algebra.Star.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quotient C⋆-algebras and closed range of `⋆`-homomorphisms
+# Quotient C⋆-algebras and closed range of $`\star`-homomorphisms
 
-If `I` is a closed two-sided ideal of a (possibly nonunital) complex C⋆-algebra `A`, then the
-quotient `A ⧸ I` equipped with the quotient norm `‖mk I a‖ = inf_{y ∈ I} ‖a + y‖` is a C⋆-algebra,
-unital whenever `A` is unital. As an immediate consequence, every `⋆`-algebra homomorphism
-`φ : A →⋆ₙₐ[ℂ] B` between C⋆-algebras factors through an isometric `⋆`-isomorphism
-`A ⧸ ker φ ≃⋆ₐ[ℂ] φ.range` onto its range, so `φ.range` is automatically closed and every
-dense-range `⋆`-homomorphism between C⋆-algebras is surjective.
+If $`I` is a closed two-sided ideal of a (possibly nonunital) complex C⋆-algebra $`A`, then the
+quotient $`A / I` equipped with the quotient norm $`\|mk I a\| = \inf_{y \in I} \|a + y\|` is a
+C⋆-algebra, unital whenever $`A` is unital. As an immediate consequence, every $`\star`-algebra
+homomorphism $`\varphi` from $`A` to $`B` between C⋆-algebras factors through an isometric
+$`\star`-isomorphism $`A / \ker \varphi \simeq_{\star\text{-alg}} \operatorname{range}(\varphi)`
+onto its range, so $`\operatorname{range}(\varphi)` is automatically closed and every dense-range
+$`\star`-homomorphism between C⋆-algebras is surjective.
 
-To prove the C⋆-identity `‖x‖ ^ 2 ≤ ‖star x * x‖` on `A ⧸ I`, let `x = mk I a` and `z ∈ I`. Along
-the increasing approximate unit `e` of `I.toNonUnitalStarSubalgebra`, ideal absorption gives
-`mk I a = mk I (a - a * e)`, while in the unitization `A⁺¹` with `u = 1 - e` (`0 ≤ u ≤ 1`),
-`star (a * u) * (a * u) = u * (star a * a + z) * u - u * (z - z * e)`
-(`TauCeti.CStarAlgebra.norm_sub_mul_sq_le`),
-giving `‖mk I a‖ ^ 2 ≤ ‖star a * a + z‖ + ‖z - z * e‖ → ‖star a * a + z‖` and taking the infimum
-over `z ∈ I` (see Gerard J. Murphy, *C*-Algebras and Operator Theory*, Theorem 3.1.4, or Kenneth R.
-Davidson, *C*-Algebras by Example*, Theorem I.5.4 and Corollary I.5.5).
+To prove the C⋆-identity $`\|x\|^2 \le \|\operatorname{star}(x) \cdot x\|` on $`A / I`, let
+$`x = \operatorname{mk}(I, a)` and $`z \in I`. Along the increasing approximate unit $`e` of $`I`
+viewed as a non-unital $`\star`-subalgebra, ideal absorption gives
+$`\operatorname{mk}(I, a) = \operatorname{mk}(I, a - a \cdot e)`, while in the unitization $`A^{+1}`
+with $`u = 1 - e` ($`0 \le u \le 1`),
+$`\operatorname{star}(a \cdot u) \cdot (a \cdot u) = u \cdot (\operatorname{star}(a) \cdot a + z) \cdot u - u \cdot (z - z \cdot e)`
+({name}`TauCeti.CStarAlgebra.norm_sub_mul_sq_le`), giving
+$`\|\operatorname{mk}(I, a)\|^2 \le \|\operatorname{star}(a) \cdot a + z\| + \|z - z \cdot e\| \to \|\operatorname{star}(a) \cdot a + z\|`
+and taking the infimum over $`z \in I` (see Gerard J. Murphy, _C_-Algebras and Operator Theory*,
+Theorem 3.1.4, or Kenneth R. Davidson, _C_-Algebras by Example*, Theorem I.5.4 and Corollary I.5.5).
 
 ## Main declarations
 
-* `TwoSidedIdeal.Quotient.nonUnitalCStarAlgebra` and `TwoSidedIdeal.Quotient.cstarAlgebra`: C⋆-norm
-  and C⋆-algebra instances on `A ⧸ I` for a closed two-sided ideal `I : TwoSidedIdeal A`.
-* `TwoSidedIdeal.Quotient.mkStarAlgHom`, `TwoSidedIdeal.Quotient.liftStarAlgHom`,
-  `TwoSidedIdeal.Quotient.factorStarAlgHom`, `TwoSidedIdeal.Quotient.quotStarAlgEquivOfEq`, and
-  `TwoSidedIdeal.Quotient.opStarAlgEquiv`: universal `⋆`-homomorphisms and `⋆`-equivalences on
-  C⋆-quotients. `mkStarAlgHom` and `liftStarAlgHom` have unital counterparts
-  `TwoSidedIdeal.Quotient.mkUnitalStarAlgHom` and `TwoSidedIdeal.Quotient.liftUnitalStarAlgHom`.
-* `NonUnitalStarAlgHom.isClosed_range`, `StarAlgHom.isClosed_range`,
-  `TwoSidedIdeal.isClosed_map_mk`, and `TwoSidedIdeal.isClosed_sup`: `⋆`-homomorphism ranges,
-  images of closed ideals in quotients, and sums `I ⊔ J` of closed ideals are automatically closed.
-* `NonUnitalStarAlgHom.norm_apply_eq_infDist_ker`: `‖φ a‖` is the distance from `a` to `ker φ`.
-* `NonUnitalStarAlgHom.norm_apply_le_norm_apply_of_ker_le`: a `⋆`-homomorphism killing the kernel
-  of another is dominated by it in norm.
-* `NonUnitalStarAlgHom.exists_mem_comap_norm_sub_lt`: the distance from `a` to the preimage of a
-  closed ideal `J` under `φ` is at most `‖φ a - x‖` for every `x ∈ J`.
-* `NonUnitalStarAlgHom.quotientKerEquivRange`, `NonUnitalStarAlgHom.quotientKerEquivOfSurjective`,
-  `NonUnitalStarAlgHom.quotientEquivOfSurjective`, `NonUnitalStarAlgHom.liftOfSurjective`, and
-  `NonUnitalStarAlgHom.surjective_of_denseRange` (plus `StarAlgHom` counterparts): isometric first
-  `⋆`-isomorphism theorem, factorization through surjections, and surjectivity from dense range.
+* {forward}`TwoSidedIdeal.Quotient.nonUnitalCStarAlgebra` and
+  {forward}`TwoSidedIdeal.Quotient.cstarAlgebra`: C⋆-norm and C⋆-algebra instances on $`A / I` for a
+  closed two-sided ideal $`I` (a {name}`TwoSidedIdeal` of $`A`).
+* {forward}`TwoSidedIdeal.Quotient.mkStarAlgHom`, {forward}`TwoSidedIdeal.Quotient.liftStarAlgHom`,
+  {forward}`TwoSidedIdeal.Quotient.factorStarAlgHom`,
+  {forward}`TwoSidedIdeal.Quotient.quotStarAlgEquivOfEq`, and
+  {forward}`TwoSidedIdeal.Quotient.opStarAlgEquiv`: universal $`\star`-homomorphisms and
+  $`\star`-equivalences on C⋆-quotients.
+  {forward (full := TwoSidedIdeal.Quotient.mkStarAlgHom)}`mkStarAlgHom` and
+  {forward (full := TwoSidedIdeal.Quotient.liftStarAlgHom)}`liftStarAlgHom` have unital counterparts
+  {forward}`TwoSidedIdeal.Quotient.mkUnitalStarAlgHom` and
+  {forward}`TwoSidedIdeal.Quotient.liftUnitalStarAlgHom`.
+* {forward}`NonUnitalStarAlgHom.isClosed_range`, {forward}`StarAlgHom.isClosed_range`,
+  {forward}`TwoSidedIdeal.isClosed_map_mk`, and {forward}`TwoSidedIdeal.isClosed_sup`:
+  $`\star`-homomorphism ranges, images of closed ideals in quotients, and sums $`I \sqcup J` of
+  closed ideals are automatically closed.
+* {forward}`NonUnitalStarAlgHom.norm_apply_eq_infDist_ker`: $`\|\varphi a\|` is the distance from
+  $`a` to $`\ker \varphi`.
+* {forward}`NonUnitalStarAlgHom.norm_apply_le_norm_apply_of_ker_le`: a $`\star`-homomorphism killing
+  the kernel of another is dominated by it in norm.
+* {forward}`NonUnitalStarAlgHom.exists_mem_comap_norm_sub_lt`: the distance from $`a` to the
+  preimage of a closed ideal $`J` under $`\varphi` is at most $`\|\varphi a - x\|` for every
+  $`x \in J`.
+* {forward}`NonUnitalStarAlgHom.quotientKerEquivRange`,
+  {forward}`NonUnitalStarAlgHom.quotientKerEquivOfSurjective`,
+  {forward}`NonUnitalStarAlgHom.quotientEquivOfSurjective`,
+  {forward}`NonUnitalStarAlgHom.liftOfSurjective`, and
+  {forward}`NonUnitalStarAlgHom.surjective_of_denseRange` (plus {name}`StarAlgHom` counterparts):
+  isometric first $`\star`-isomorphism theorem, factorization through surjections, and surjectivity
+  from dense range.
 -/
 
 public section
@@ -176,7 +193,8 @@ noncomputable instance nonUnitalCommCStarAlgebra {A : Type*}
     NonUnitalCommCStarAlgebra (A ⧸ I) :=
   { nonUnitalCStarAlgebra I, nonUnitalNormedCommRing I with }
 
-/-- The canonical surjective `⋆`-algebra homomorphism `A →⋆ₙₐ[ℂ] A ⧸ I` onto a C⋆-quotient. -/
+/-- The canonical surjective $`\star`-algebra homomorphism {lean}`A →⋆ₙₐ[ℂ] A ⧸ I` onto a
+C⋆-quotient. -/
 def mkStarAlgHom : A →⋆ₙₐ[ℂ] A ⧸ I where
   toFun := mk I
   map_smul' := mk_smul_complex I
@@ -200,8 +218,8 @@ theorem mkStarAlgHom_surjective : Function.Surjective (mkStarAlgHom I) :=
 theorem ker_mkStarAlgHom : TwoSidedIdeal.ker (mkStarAlgHom I) = I :=
   ker_mk I
 
-/-- Two nonunital `⋆`-homomorphisms out of `A ⧸ I` agree when their compositions with
-`mkStarAlgHom I` agree. -/
+/-- Two nonunital $`\star`-homomorphisms out of $`A / I` agree when their compositions with
+{lean}`mkStarAlgHom I` agree. -/
 @[ext 1100]
 theorem nonUnitalStarAlgHom_ext {I : TwoSidedIdeal A} [IsClosed (I : Set A)]
     ⦃f g : A ⧸ I →⋆ₙₐ[ℂ] B⦄ (h : f.comp (mkStarAlgHom I) = g.comp (mkStarAlgHom I)) : f = g := by
@@ -209,7 +227,8 @@ theorem nonUnitalStarAlgHom_ext {I : TwoSidedIdeal A} [IsClosed (I : Set A)]
   obtain ⟨a, rfl⟩ := mk_surjective I x
   exact DFunLike.congr_fun h a
 
-/-- Descend a `⋆`-algebra homomorphism `f : A →⋆ₙₐ[ℂ] B` vanishing on `I` to `A ⧸ I →⋆ₙₐ[ℂ] B`. -/
+/-- Descend a $`\star`-algebra homomorphism {lean}`f : A →⋆ₙₐ[ℂ] B` vanishing on {lean}`I` to
+{lean}`A ⧸ I →⋆ₙₐ[ℂ] B`. -/
 def liftStarAlgHom (f : A →⋆ₙₐ[ℂ] B) (hf : ∀ a ∈ I, f a = 0) : A ⧸ I →⋆ₙₐ[ℂ] B :=
   let hf' : ∀ y ∈ I, (f : A →ₙ+* B) y = 0 := hf
   { toFun := lift I (f : A →ₙ+* B) hf'
@@ -245,7 +264,9 @@ theorem liftStarAlgHom_injective_of_ker_le {I : TwoSidedIdeal A} [IsClosed (I : 
     Function.Injective (liftStarAlgHom I f hf) :=
   lift_injective_of_ker_le (f := (f : A →ₙ+* B)) hf hker
 
-/-- The canonical `⋆`-algebra homomorphism `A ⧸ I →⋆ₙₐ[ℂ] A ⧸ J` for closed ideals `I ≤ J`. -/
+/-- The canonical $`\star`-algebra homomorphism {lean}`A ⧸ I →⋆ₙₐ[ℂ] A ⧸ J` for closed ideals
+$`I \le J`.
+-/
 noncomputable def factorStarAlgHom {I J : TwoSidedIdeal A} [IsClosed (I : Set A)]
     [IsClosed (J : Set A)] (h : I ≤ J) : A ⧸ I →⋆ₙₐ[ℂ] A ⧸ J :=
   liftStarAlgHom I (mkStarAlgHom J) fun _ hx => eq_zero_iff_mem.mpr (h hx)
@@ -286,7 +307,7 @@ theorem factorStarAlgHom_comp_apply {I J K : TwoSidedIdeal A} [IsClosed (I : Set
     factorStarAlgHom h₂ (factorStarAlgHom h₁ x) = factorStarAlgHom (h₁.trans h₂) x :=
   DFunLike.congr_fun (factorStarAlgHom_comp h₁ h₂) x
 
-/-- Isometric `⋆`-algebra equivalence between C⋆-quotients by equal closed two-sided ideals. -/
+/-- Isometric $`\star`-algebra equivalence between C⋆-quotients by equal closed two-sided ideals. -/
 noncomputable def quotStarAlgEquivOfEq {I J : TwoSidedIdeal A} [IsClosed (I : Set A)]
     [IsClosed (J : Set A)] (h : I = J) : A ⧸ I ≃⋆ₐ[ℂ] A ⧸ J where
   toFun := factorStarAlgHom h.le
@@ -310,8 +331,8 @@ theorem quotStarAlgEquivOfEq_symm {I J : TwoSidedIdeal A} [IsClosed (I : Set A)]
     (quotStarAlgEquivOfEq h).symm = quotStarAlgEquivOfEq h.symm :=
   (rfl)
 
-/-- Canonical isometric `⋆`-algebra isomorphism `(A ⧸ I)ᵐᵒᵖ ≃⋆ₐ[ℂ] Aᵐᵒᵖ ⧸ I.op` identifying the
-opposite of a C⋆-quotient with the quotient of `Aᵐᵒᵖ` by `I.op`. -/
+/-- Canonical isometric $`\star`-algebra isomorphism {lean}`(A ⧸ I)ᵐᵒᵖ ≃⋆ₐ[ℂ] Aᵐᵒᵖ ⧸ I.op`
+identifying the opposite of a C⋆-quotient with the quotient of $`A^{mop}` by {lean}`I.op`. -/
 noncomputable def opStarAlgEquiv (I : TwoSidedIdeal A) [IsClosed (I : Set A)] :
     (A ⧸ I)ᵐᵒᵖ ≃⋆ₐ[ℂ] Aᵐᵒᵖ ⧸ I.op where
   toFun := opEquiv I
@@ -360,7 +381,7 @@ noncomputable instance commCStarAlgebra {A : Type*} [CommCStarAlgebra A]
 example : (cstarAlgebra I).toNonUnitalCStarAlgebra = nonUnitalCStarAlgebra I :=
   rfl
 
-/-- The canonical surjective unital `⋆`-algebra homomorphism `A →⋆ₐ[ℂ] A ⧸ I`. -/
+/-- The canonical surjective unital $`\star`-algebra homomorphism {lean}`A →⋆ₐ[ℂ] A ⧸ I`. -/
 def mkUnitalStarAlgHom : A →⋆ₐ[ℂ] A ⧸ I where
   toFun := mk I
   map_one' := mk_one I
@@ -388,14 +409,14 @@ theorem toNonUnitalStarAlgHom_mkUnitalStarAlgHom :
 theorem mkUnitalStarAlgHom_surjective : Function.Surjective (mkUnitalStarAlgHom I) :=
   mk_surjective I
 
-/-- The kernel of `mkUnitalStarAlgHom I` is `I`. -/
+/-- The kernel of {lean}`mkUnitalStarAlgHom I` is {lean}`I`. -/
 @[simp]
 theorem ker_mkUnitalStarAlgHom : TwoSidedIdeal.ker (mkUnitalStarAlgHom I) = I := by
   ext a
   simp [TwoSidedIdeal.mem_ker, eq_zero_iff_mem]
 
-/-- Two unital `⋆`-homomorphisms out of `A ⧸ I` agree when their compositions with
-`mkUnitalStarAlgHom I` agree. -/
+/-- Two unital $`\star`-homomorphisms out of $`A / I` agree when their compositions with
+{lean}`mkUnitalStarAlgHom I` agree. -/
 @[ext 1100]
 theorem starAlgHom_ext {I : TwoSidedIdeal A} [IsClosed (I : Set A)]
     ⦃f g : A ⧸ I →⋆ₐ[ℂ] B⦄
@@ -406,8 +427,8 @@ theorem starAlgHom_ext {I : TwoSidedIdeal A} [IsClosed (I : Set A)]
     exact congrArg StarAlgHom.toNonUnitalStarAlgHom h
   exact StarAlgHom.ext fun x ↦ DFunLike.congr_fun (nonUnitalStarAlgHom_ext h') x
 
-/-- Descend a unital `⋆`-algebra homomorphism `f : A →⋆ₐ[ℂ] B` vanishing on `I` to
-`A ⧸ I →⋆ₐ[ℂ] B`. -/
+/-- Descend a unital $`\star`-algebra homomorphism {lean}`f : A →⋆ₐ[ℂ] B` vanishing on {lean}`I` to
+{lean}`A ⧸ I →⋆ₐ[ℂ] B`. -/
 noncomputable def liftUnitalStarAlgHom (f : A →⋆ₐ[ℂ] B) (hf : ∀ a ∈ I, f a = 0) :
     A ⧸ I →⋆ₐ[ℂ] B :=
   let hf' : ∀ a ∈ I, f.toNonUnitalStarAlgHom a = 0 := hf
@@ -448,7 +469,8 @@ namespace NonUnitalStarAlgHom
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B] (φ : A →⋆ₙₐ[ℂ] B)
 
-/-- The injective `⋆`-homomorphism `A ⧸ ker φ →⋆ₙₐ[ℂ] B` factored from `φ : A →⋆ₙₐ[ℂ] B`. -/
+/-- The injective $`\star`-homomorphism {lean}`A ⧸ TwoSidedIdeal.ker φ →⋆ₙₐ[ℂ] B` factored from
+{lean}`φ : A →⋆ₙₐ[ℂ] B`. -/
 def quotientKerHom : A ⧸ TwoSidedIdeal.ker φ →⋆ₙₐ[ℂ] B :=
   TwoSidedIdeal.Quotient.liftStarAlgHom (TwoSidedIdeal.ker φ) φ fun _ ha =>
     (TwoSidedIdeal.mem_ker φ).mp ha
@@ -469,8 +491,9 @@ theorem quotientKerHom_injective : Function.Injective φ.quotientKerHom :=
 theorem isometry_quotientKerHom : Isometry φ.quotientKerHom :=
   NonUnitalStarAlgHom.isometry φ.quotientKerHom φ.quotientKerHom_injective
 
-/-- The norm of `φ a` for a star homomorphism `φ` of C*-algebras is the distance from `a` to the
-kernel of `φ`: the induced map `A ⧸ ker φ → B` is isometric. -/
+/-- The norm of {lean}`φ a` for a star homomorphism {lean}`φ` of C⋆-algebras is the distance from
+{lean}`a` to the kernel of {lean}`φ`: the induced map {lean}`A ⧸ TwoSidedIdeal.ker φ → B` is
+isometric. -/
 theorem norm_apply_eq_infDist_ker (a : A) :
     ‖φ a‖ = Metric.infDist a (TwoSidedIdeal.ker φ : Set A) := by
   rw [← φ.quotientKerHom_mk a, φ.isometry_quotientKerHom.norm_map_of_map_zero (map_zero _),
@@ -482,23 +505,25 @@ theorem range_quotientKerHom : Set.range φ.quotientKerHom = Set.range φ := by
     ((TwoSidedIdeal.Quotient.mk_surjective (TwoSidedIdeal.ker φ)).range_comp
       φ.quotientKerHom).symm
 
-/-- Every `⋆`-algebra homomorphism between C⋆-algebras has closed range as a subset of `B`. -/
+/-- Every $`\star`-algebra homomorphism between C⋆-algebras has closed range as a subset of
+{lean}`B`. -/
 theorem isClosed_setRange : IsClosed (Set.range φ) := by
   rw [← φ.range_quotientKerHom]
   exact φ.isometry_quotientKerHom.isClosedEmbedding.isClosed_range
 
-/-- The `⋆`-subalgebra range `φ.range` of any `⋆`-homomorphism between C⋆-algebras is closed, hence
-a C⋆-subalgebra in its own right. -/
+/-- The $`\star`-subalgebra range {lean}`φ.range` of any $`\star`-homomorphism between C⋆-algebras
+is closed, hence a C⋆-subalgebra in its own right. -/
 instance isClosed_range : IsClosed (φ.range : Set B) := by
   rw [NonUnitalStarAlgHom.coe_range]
   exact φ.isClosed_setRange
 
-/-- Every `⋆`-homomorphism between C⋆-algebras with dense range is surjective. -/
+/-- Every $`\star`-homomorphism between C⋆-algebras with dense range is surjective. -/
 theorem surjective_of_denseRange {φ : A →⋆ₙₐ[ℂ] B} (hφ : DenseRange φ) :
     Function.Surjective φ := by
   rw [← Set.range_eq_univ, ← φ.isClosed_setRange.closure_eq, hφ.closure_eq]
 
-/-- First isometric `⋆`-isomorphism theorem for C⋆-algebras: `A ⧸ ker φ ≃⋆ₐ[ℂ] φ.range`. -/
+/-- First isometric $`\star`-isomorphism theorem for C⋆-algebras:
+$`A / \ker \varphi \simeq_{\star\text{-alg}} \operatorname{range}(\varphi)`. -/
 noncomputable def quotientKerEquivRange : A ⧸ TwoSidedIdeal.ker φ ≃⋆ₐ[ℂ] φ.range :=
   StarAlgEquiv.ofBijective
     (TwoSidedIdeal.Quotient.liftStarAlgHom (TwoSidedIdeal.ker φ) φ.rangeRestrict
@@ -516,8 +541,8 @@ theorem coe_quotientKerEquivRange_mk (a : A) :
     (φ.quotientKerEquivRange (TwoSidedIdeal.Quotient.mk (TwoSidedIdeal.ker φ) a) : B) = φ a :=
   congrArg Subtype.val (φ.quotientKerEquivRange_mk a)
 
-/-- Isometric `⋆`-isomorphism `A ⧸ ker φ ≃⋆ₐ[ℂ] B` induced by a surjective `⋆`-homomorphism of
-C⋆-algebras. -/
+/-- Isometric $`\star`-isomorphism {lean}`A ⧸ TwoSidedIdeal.ker φ ≃⋆ₐ[ℂ] B` induced by a surjective
+$`\star`-homomorphism of C⋆-algebras. -/
 noncomputable def quotientKerEquivOfSurjective {φ : A →⋆ₙₐ[ℂ] B} (hφ : Function.Surjective φ) :
     A ⧸ TwoSidedIdeal.ker φ ≃⋆ₐ[ℂ] B :=
   StarAlgEquiv.ofBijective φ.quotientKerHom
@@ -537,8 +562,8 @@ theorem quotientKerEquivOfSurjective_symm_apply {φ : A →⋆ₙₐ[ℂ] B}
   (quotientKerEquivOfSurjective hφ).symm_apply_eq.mpr
     (quotientKerEquivOfSurjective_mk hφ a).symm
 
-/-- Isometric `⋆`-isomorphism `A ⧸ I ≃⋆ₐ[ℂ] B` induced by a surjective `⋆`-homomorphism of
-C⋆-algebras with kernel `I`. -/
+/-- Isometric $`\star`-isomorphism {lean}`A ⧸ I ≃⋆ₐ[ℂ] B` induced by a surjective
+$`\star`-homomorphism of C⋆-algebras with kernel {lean}`I`. -/
 noncomputable def quotientEquivOfSurjective {φ : A →⋆ₙₐ[ℂ] B} {I : TwoSidedIdeal A}
     [IsClosed (I : Set A)] (hφ : Function.Surjective φ) (hker : TwoSidedIdeal.ker φ = I) :
     A ⧸ I ≃⋆ₐ[ℂ] B :=
@@ -572,8 +597,8 @@ theorem quotientEquivOfSurjective_symm_comp {φ : A →⋆ₙₐ[ℂ] B} {I : Tw
       TwoSidedIdeal.Quotient.mkStarAlgHom I :=
   NonUnitalStarAlgHom.ext (quotientEquivOfSurjective_symm_apply hφ hker)
 
-/-- Factor a `⋆`-homomorphism `ψ : A →⋆ₙₐ[ℂ] C` vanishing on `ker φ` through a surjective
-`⋆`-homomorphism `φ : A →⋆ₙₐ[ℂ] B` of C⋆-algebras. -/
+/-- Factor a $`\star`-homomorphism {lean}`ψ : A →⋆ₙₐ[ℂ] C` vanishing on $`\ker \varphi` through a
+surjective $`\star`-homomorphism {lean}`φ : A →⋆ₙₐ[ℂ] B` of C⋆-algebras. -/
 noncomputable def liftOfSurjective {C : Type*} [NonUnitalCStarAlgebra C]
     (hφ : Function.Surjective φ) (ψ : A →⋆ₙₐ[ℂ] C) (hψ : ∀ a, φ a = 0 → ψ a = 0) :
     B →⋆ₙₐ[ℂ] C :=
@@ -593,8 +618,8 @@ theorem liftOfSurjective_comp {C : Type*} [NonUnitalCStarAlgebra C]
     (φ.liftOfSurjective hφ ψ hψ).comp φ = ψ :=
   NonUnitalStarAlgHom.ext (φ.liftOfSurjective_apply hφ ψ hψ)
 
-/-- Uniqueness of factorization through a surjective `⋆`-homomorphism `φ`: `θ = φ.liftOfSurjective`
-if and only if `θ.comp φ = ψ`. -/
+/-- Uniqueness of factorization through a surjective $`\star`-homomorphism {lean}`φ`:
+{lean}`θ = φ.liftOfSurjective hφ ψ hψ` if and only if {lean}`θ.comp φ = ψ`. -/
 theorem eq_liftOfSurjective_iff {C : Type*} [NonUnitalCStarAlgebra C]
     (hφ : Function.Surjective φ) (ψ : A →⋆ₙₐ[ℂ] C) (hψ : ∀ a, φ a = 0 → ψ a = 0)
     {θ : B →⋆ₙₐ[ℂ] C} :
@@ -610,7 +635,7 @@ theorem liftOfSurjective_comp_self {C : Type*} [NonUnitalCStarAlgebra C]
     φ.liftOfSurjective hφ (θ.comp φ) hθ = θ :=
   ((φ.eq_liftOfSurjective_iff hφ (θ.comp φ) hθ).mpr rfl).symm
 
-/-- The image of a closed two-sided ideal of a C⋆-algebra under any `⋆`-algebra homomorphism is
+/-- The image of a closed two-sided ideal of a C⋆-algebra under any $`\star`-algebra homomorphism is
 closed. -/
 theorem isClosed_image_ideal (I : TwoSidedIdeal A) [IsClosed (I : Set A)] :
     IsClosed (φ '' (I : Set A)) := by
@@ -628,8 +653,8 @@ variable {F G A B C : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NonUnitalCStarAlgebra C] [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
   [FunLike G A C] [NonUnitalAlgHomClass G ℂ A C] [StarHomClass G A C]
 
-/-- If every element killed by `φ` is killed by a `⋆`-homomorphism `ψ` between C⋆-algebras, then
-`ψ` is dominated in norm by `φ`: `‖ψ a‖ ≤ ‖φ a‖`. -/
+/-- If every element killed by {lean}`φ` is killed by a $`\star`-homomorphism {lean}`ψ` between
+C⋆-algebras, then {lean}`ψ` is dominated in norm by {lean}`φ`: {lean}`‖ψ a‖ ≤ ‖φ a‖`. -/
 theorem norm_apply_le_norm_apply_of_ker_le {φ : F} {ψ : G}
     (h : TwoSidedIdeal.ker φ ≤ TwoSidedIdeal.ker ψ) (a : A) : ‖ψ a‖ ≤ ‖φ a‖ := by
   -- `ψ` factors contractively through `A ⧸ ker φ`, which `φ` embeds isometrically
@@ -644,9 +669,9 @@ theorem norm_apply_le_norm_apply_of_ker_le {φ : F} {ψ : G}
     _ = ‖φ a‖ := (φ'.isometry_quotientKerHom.norm_map_of_map_zero (map_zero _) _).symm.trans
         (congrArg norm (φ'.quotientKerHom_mk a))
 
-/-- **Distance to the preimage of an ideal.** If `x` lies in a closed two-sided ideal `J` of `B`,
-then for every `a ∈ A` and `ε > 0` there is `b` in the preimage of `J` under `φ` with
-`‖a - b‖ < ‖φ a - x‖ + ε`. -/
+/-- *Distance to the preimage of an ideal.* If {lean}`x` lies in a closed two-sided ideal {lean}`J`
+of {lean}`B`, then for every $`a \in A` and $`\varepsilon > 0` there is $`b` in the preimage of
+{lean}`J` under {lean}`φ` with $`\|a - b\| < \|\varphi a - x\| + \varepsilon`. -/
 theorem exists_mem_comap_norm_sub_lt (φ : F) (J : TwoSidedIdeal B) [IsClosed (J : Set B)]
     {x : B} (hx : x ∈ J) (a : A) {ε : ℝ} (hε : 0 < ε) :
     ∃ b ∈ J.comap φ, ‖a - b‖ < ‖φ a - x‖ + ε := by
@@ -682,24 +707,25 @@ namespace StarAlgHom
 
 variable {A B : Type*} [CStarAlgebra A] [CStarAlgebra B] (φ : A →⋆ₐ[ℂ] B)
 
-/-- Every unital `⋆`-algebra homomorphism between C⋆-algebras has closed range as a subset of `B`.
+/-- Every unital $`\star`-algebra homomorphism between C⋆-algebras has closed range as a subset of
+{lean}`B`.
 -/
 theorem isClosed_setRange : IsClosed (Set.range φ) :=
   NonUnitalStarAlgHom.isClosed_setRange φ.toNonUnitalStarAlgHom
 
-/-- The unital `⋆`-subalgebra range `φ.range` of any unital `⋆`-homomorphism between C⋆-algebras is
-closed, hence a unital C⋆-subalgebra in its own right. -/
+/-- The unital $`\star`-subalgebra range {lean}`φ.range` of any unital $`\star`-homomorphism between
+C⋆-algebras is closed, hence a unital C⋆-subalgebra in its own right. -/
 instance isClosed_range : IsClosed (φ.range : Set B) := by
   have hcoe : (φ.range : Set B) = Set.range φ := φ.toAlgHom.coe_range
   rw [hcoe]
   exact φ.isClosed_setRange
 
-/-- Every unital `⋆`-homomorphism between C⋆-algebras with dense range is surjective. -/
+/-- Every unital $`\star`-homomorphism between C⋆-algebras with dense range is surjective. -/
 theorem surjective_of_denseRange {φ : A →⋆ₐ[ℂ] B} (hφ : DenseRange φ) : Function.Surjective φ :=
   NonUnitalStarAlgHom.surjective_of_denseRange (φ := φ.toNonUnitalStarAlgHom) hφ
 
-/-- Isometric `⋆`-isomorphism `A ⧸ ker φ ≃⋆ₐ[ℂ] B` induced by a surjective unital `⋆`-homomorphism
-of C⋆-algebras. -/
+/-- Isometric $`\star`-isomorphism {lean}`A ⧸ TwoSidedIdeal.ker φ ≃⋆ₐ[ℂ] B` induced by a surjective
+unital $`\star`-homomorphism of C⋆-algebras. -/
 noncomputable def quotientKerEquivOfSurjective {φ : A →⋆ₐ[ℂ] B} (hφ : Function.Surjective φ) :
     A ⧸ TwoSidedIdeal.ker φ ≃⋆ₐ[ℂ] B :=
   NonUnitalStarAlgHom.quotientKerEquivOfSurjective (φ := φ.toNonUnitalStarAlgHom) hφ
@@ -717,7 +743,8 @@ theorem quotientKerEquivOfSurjective_symm_apply {φ : A →⋆ₐ[ℂ] B}
   NonUnitalStarAlgHom.quotientKerEquivOfSurjective_symm_apply
     (φ := φ.toNonUnitalStarAlgHom) hφ a
 
-/-- First isometric `⋆`-isomorphism theorem for unital C⋆-algebras: `A ⧸ ker φ ≃⋆ₐ[ℂ] φ.range`. -/
+/-- First isometric $`\star`-isomorphism theorem for unital C⋆-algebras:
+$`A / \ker \varphi \simeq_{\star\text{-alg}} \operatorname{range}(\varphi)`. -/
 noncomputable def quotientKerEquivRange : A ⧸ TwoSidedIdeal.ker φ ≃⋆ₐ[ℂ] φ.range :=
   (TwoSidedIdeal.Quotient.quotStarAlgEquivOfEq φ.ker_rangeRestrict.symm).trans
     (quotientKerEquivOfSurjective φ.rangeRestrict_surjective)
@@ -740,28 +767,28 @@ namespace TwoSidedIdeal
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- Under a surjective `⋆`-algebra homomorphism between C⋆-algebras, the pushforward of a closed
-two-sided ideal is already closed without taking closure. -/
+/-- Under a surjective $`\star`-algebra homomorphism between C⋆-algebras, the pushforward of a
+closed two-sided ideal is already closed without taking closure. -/
 theorem isClosed_map_of_surjective {φ : A →⋆ₙₐ[ℂ] B} (hφ : Function.Surjective φ)
     (I : TwoSidedIdeal A) [IsClosed (I : Set A)] :
     IsClosed (TwoSidedIdeal.map φ I : Set B) := by
   rw [TwoSidedIdeal.coe_map_of_surjective hφ]
   exact φ.isClosed_image_ideal I
 
-/-- The image of a closed two-sided ideal `I` in the C⋆-quotient `A ⧸ J` by a closed ideal `J` is
-closed. -/
+/-- The image of a closed two-sided ideal {lean}`I` in the C⋆-quotient $`A / J` by a closed ideal
+{lean}`J` is closed. -/
 instance isClosed_map_mk (I J : TwoSidedIdeal A) [IsClosed (I : Set A)] [IsClosed (J : Set A)] :
     IsClosed (TwoSidedIdeal.map (Quotient.mk J) I : Set (A ⧸ J)) :=
   isClosed_map_of_surjective (φ := Quotient.mkStarAlgHom J) (Quotient.mkStarAlgHom_surjective J) I
 
-/-- Normalizing `TwoSidedIdeal.map` along `Quotient.mkStarAlgHom J` to `Quotient.mk J`, so
-`TwoSidedIdeal.isClosed_map_mk` applies uniformly. -/
+/-- Normalizing {name}`TwoSidedIdeal.map` along {lean}`Quotient.mkStarAlgHom J` to
+{lean}`Quotient.mk J`, so {name}`TwoSidedIdeal.isClosed_map_mk` applies uniformly. -/
 @[simp]
 theorem map_mkStarAlgHom (I J : TwoSidedIdeal A) [IsClosed (J : Set A)] :
     TwoSidedIdeal.map (Quotient.mkStarAlgHom J) I = TwoSidedIdeal.map (Quotient.mk J) I :=
   (rfl)
 
-/-- The algebraic sum `I ⊔ J` of two closed two-sided ideals in a C⋆-algebra is automatically
+/-- The algebraic sum $`I \sqcup J` of two closed two-sided ideals in a C⋆-algebra is automatically
 closed. -/
 instance isClosed_sup (I J : TwoSidedIdeal A) [IsClosed (I : Set A)] [IsClosed (J : Set A)] :
     IsClosed ((I ⊔ J : TwoSidedIdeal A) : Set A) := by

@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Spectrum
 import Mathlib.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral perturbation of normal elements
 
-`Units.exists_mem_spectrum_norm_eq_inv_norm_inv` gives a spectral value of modulus
-`‖↑u⁻¹‖⁻¹` for a normal unit `u` in a nontrivial complex C⋆-algebra.
-`TauCeti.exists_mem_spectrum_norm_sub_le_of_isStarNormal` shows that when `a` is normal,
-every spectral value of `a + b` lies within `‖b‖` of some spectral value of `a`.
+{forward}`Units.exists_mem_spectrum_norm_eq_inv_norm_inv` gives a spectral value of modulus
+$`\|u^{-1}\|^{-1}` for a normal unit $`u` in a nontrivial complex C⋆-algebra.
+{forward}`TauCeti.exists_mem_spectrum_norm_sub_le_of_isStarNormal` shows that when $`a` is normal,
+every spectral value of $`a + b` lies within $`\|b\|` of some spectral value of $`a`.
 This spectral stability bound is the C⋆-algebra form of the normal-matrix case of
 the Bauer–Fike theorem.
 -/
 
 open scoped Pointwise
 
-/-- A normal unit `u` in a nontrivial complex C⋆-algebra has a spectral value of modulus
-`‖↑u⁻¹‖⁻¹`. -/
+/-- A normal unit {lean}`u` in a nontrivial complex C⋆-algebra has a spectral value of modulus
+$`\|u^{-1}\|^{-1}`. -/
 public theorem Units.exists_mem_spectrum_norm_eq_inv_norm_inv
     {A : Type*} [CStarAlgebra A] [Nontrivial A] (u : Aˣ) [IsStarNormal (u : A)] :
     ∃ z ∈ spectrum ℂ (u : A), ‖z‖ = ‖(↑u⁻¹ : A)‖⁻¹ := by
@@ -35,8 +38,8 @@ public theorem Units.exists_mem_spectrum_norm_eq_inv_norm_inv
 
 namespace TauCeti
 
-/-- In a complex C⋆-algebra, if `a` is normal, every spectral value `μ` of `a + b` lies
-within `‖b‖` of some spectral value of `a`. For complex matrices with the operator
+/-- In a complex C⋆-algebra, if {lean}`a` is normal, every spectral value {lean}`μ` of $`a + b` lies
+within $`\|b\|` of some spectral value of {lean}`a`. For complex matrices with the operator
 norm, this is the normal-matrix case of the Bauer–Fike theorem. -/
 public theorem exists_mem_spectrum_norm_sub_le_of_isStarNormal
     {A : Type*} [CStarAlgebra A] {a b : A} [IsStarNormal a] {μ : ℂ}

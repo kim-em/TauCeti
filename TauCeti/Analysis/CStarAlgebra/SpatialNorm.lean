@@ -12,9 +12,12 @@ public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion.Slice
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The spatial C*-norm on an algebraic tensor product of operator algebras
+# The spatial C\*-norm on an algebraic tensor product of operator algebras
 
 Let `E` and `F` be Hilbert spaces over `𝕜 = ℝ` or `ℂ`, with completed Hilbert tensor product
 `E ⊗₂ F = Completion (E ⊗[𝕜] F)`. A bounded operator `a` on `E` and a bounded operator `b` on `F`
@@ -26,7 +29,7 @@ and `1 ⊗ b`, which commute. More generally, star homomorphisms `π : A → B(E
 from arbitrary star algebras give the star homomorphism `a ⊗ b ↦ π a ⊗ ρ b`
 (`NonUnitalStarAlgHom.spatialTensorHom π ρ`); the concrete version is the one for the inclusions.
 
-These homomorphisms are **injective** for injective `π` and `ρ`
+These homomorphisms are *injective* for injective `π` and `ρ`
 (`NonUnitalStarAlgHom.spatialTensorHom_injective`), in particular for concrete operator algebras
 (`NonUnitalStarSubalgebra.spatialTensorHom_injective`). Already the linear map
 `B(E, E') ⊗[𝕜] B(F, F') → B(E ⊗₂ F, E' ⊗₂ F')` is injective
@@ -37,9 +40,9 @@ map `A ⊗[𝕜] B → B(E) ⊗[𝕜] B(F)`, `a ⊗ b ↦ π a ⊗ ρ b`, is inj
 flat.
 
 So `‖x‖_min = ‖(spatialTensorHom A B) x‖` is a norm on `A ⊗[𝕜] B`
-(`NonUnitalStarSubalgebra.spatialNorm`), the **spatial** C*-norm relative to the given
+(`NonUnitalStarSubalgebra.spatialNorm`), the *spatial* C*-norm relative to the given
 representations `A ⊆ B(E)` and `B ⊆ B(F)`: it is submultiplicative, satisfies the C*-identity
-`‖x⋆ x‖_min = ‖x‖_min ^ 2`, and `‖a ⊗ b‖_min = ‖a‖ ‖b‖`. The **spatial tensor product**
+`‖x⋆ x‖_min = ‖x‖_min ^ 2`, and `‖a ⊗ b‖_min = ‖a‖ ‖b‖`. The *spatial tensor product*
 `A ⊗_min B` (`NonUnitalStarSubalgebra.minTensor A B`) is the norm closure of the image, a closed
 star subalgebra of `B(E ⊗₂ F)`.
 
@@ -52,7 +55,7 @@ that of `A₀` and `B₀`.
 
 Both are defined from the chosen concrete representations. This file does not prove that they are
 independent of the representations (Takesaki I, Theorem IV.4.9), nor that the spatial norm is the
-smallest C*-norm on `A ⊗[𝕜] B`; the subscript `min` is only the conventional name.
+smallest C\*-norm on `A ⊗[𝕜] B`; the subscript `min` is only the conventional name.
 
 ## Main declarations
 
@@ -89,7 +92,7 @@ smallest C*-norm on `A ⊗[𝕜] B`; the subscript `min` is only the conventiona
 
 ## References
 
-* M. Takesaki, *Theory of Operator Algebras I*, Chapter IV, §4 (Theorem IV.4.9 is the
+* M. Takesaki, _Theory of Operator Algebras I_, Chapter IV, §4 (Theorem IV.4.9 is the
   representation independence of the spatial norm).
 -/
 
@@ -109,7 +112,8 @@ variable {𝕜 E F E' F' : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerPro
 /-! ### The linear map on operator spaces -/
 
 variable (𝕜 E F E' F') in
-/-- The linear map `B(E, E') ⊗[𝕜] B(F, F') → B(E ⊗₂ F, E' ⊗₂ F')`, `a ⊗ b ↦ a ⊗ b`. -/
+/-- The linear map $`B(E, E') \otimes_{\mathbb{k}} B(F, F') \to B(E \otimes_2 F, E' \otimes_2 F')`,
+$`a \otimes b \mapsto a \otimes b`. -/
 def spatialTensorLinearMap :
     (E →L[𝕜] E') ⊗[𝕜] (F →L[𝕜] F') →ₗ[𝕜] Completion (E ⊗[𝕜] F) →L[𝕜] Completion (E' ⊗[𝕜] F') :=
   TensorProduct.lift <| LinearMap.mk₂ 𝕜 mapLCompletion mapLCompletion_add_left
@@ -120,9 +124,11 @@ theorem spatialTensorLinearMap_tmul (a : E →L[𝕜] E') (b : F →L[𝕜] F') 
     spatialTensorLinearMap 𝕜 E F E' F' (a ⊗ₜ b) = mapLCompletion a b :=
   (rfl)
 
-/-- Testing `a ⊗ b` on `ξ ⊗ η` against `ξ' ⊗ η'` gives `⟪ξ', a ξ⟫ ⟪η', b η⟫`: for every `x`, the
-matrix coefficient of `spatialTensorLinearMap x` is that of the operator in `B(F, F')` obtained by
-applying the vector functional `a ↦ ⟪ξ', a ξ⟫` to the first factor of `x`. -/
+/-- Testing $`a \otimes b` on $`\xi \otimes \eta` against $`\xi' \otimes \eta'` gives
+$`\langle \xi', a \xi \rangle \langle \eta', b \eta \rangle`: for every {lean}`x`, the matrix
+coefficient of {forward_lean}`spatialTensorLinearMap x` is that of the operator in $`B(F, F')`
+obtained by applying the vector functional $`a \mapsto \langle \xi', a \xi \rangle` to the first
+factor of {lean}`x`. -/
 theorem inner_spatialTensorLinearMap (ξ : E) (ξ' : E') (η : F) (η' : F')
     (x : (E →L[𝕜] E') ⊗[𝕜] (F →L[𝕜] F')) :
     ⟪((ξ' ⊗ₜ η' : E' ⊗[𝕜] F') : Completion (E' ⊗[𝕜] F')),
@@ -135,8 +141,9 @@ theorem inner_spatialTensorLinearMap (ξ : E) (ξ' : E') (η : F) (η' : F')
   | tmul a b =>
     simp [UniformSpace.Completion.inner_coe, inner_smul_right]
 
-/-- The right slice of the operator `spatialTensorLinearMap x` at `(η, η')` is the contraction of
-`x` against the vector functional `b ↦ ⟪η', b η⟫` on its second factor. -/
+/-- The right slice of the operator {forward_lean}`spatialTensorLinearMap x` at $`(\eta, \eta')` is
+the contraction of {lean}`x` against the vector functional
+$`b \mapsto \langle \eta', b \eta \rangle` on its second factor. -/
 @[simp]
 theorem sliceRight_spatialTensorLinearMap [CompleteSpace E'] (x : (E →L[𝕜] E') ⊗[𝕜] (F →L[𝕜] F'))
     (η : F) (η' : F') :
@@ -146,8 +153,8 @@ theorem sliceRight_spatialTensorLinearMap [CompleteSpace E'] (x : (E →L[𝕜] 
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
-/-- The right slice of `(π ⊗ 1)(y)` at `(g, f)` is `π` applied to the contraction of `y` against
-the vector functional `b ↦ ⟪f, b g⟫` on its second factor. -/
+/-- The right slice of $`(\pi \otimes 1)(y)` at $`(g, f)` is {lean}`π` applied to the contraction of
+{lean}`y` against the vector functional $`b \mapsto \langle f, b g \rangle` on its second factor. -/
 theorem sliceRight_spatialTensorLinearMap_rTensor {A : Type*} [AddCommGroup A] [Module 𝕜 A]
     [CompleteSpace E'] (π : A →ₗ[𝕜] E →L[𝕜] E') (y : A ⊗[𝕜] (F →L[𝕜] F')) (g : F) (f : F') :
     sliceRight g f (spatialTensorLinearMap 𝕜 E F E' F' (π.rTensor _ y)) =
@@ -156,7 +163,7 @@ theorem sliceRight_spatialTensorLinearMap_rTensor {A : Type*} [AddCommGroup A] [
   rw [sliceRight_spatialTensorLinearMap, LinearMap.rTensor, LinearMap.tensorComponent_map,
     LinearMap.comp_id]
 
-/-- **Injectivity of the spatial tensor map** on the full operator spaces. -/
+/-- *Injectivity of the spatial tensor map* on the full operator spaces. -/
 theorem spatialTensorLinearMap_injective :
     Function.Injective (spatialTensorLinearMap 𝕜 E F E' F') := by
   classical
@@ -184,7 +191,7 @@ theorem spatialTensorLinearMap_injective :
 
 /-! ### The flip -/
 
-/-- The flip of completed tensor products intertwines `spatialTensorLinearMap` and its flipped
+/-- The flip of completed tensor products intertwines {name}`spatialTensorLinearMap` and its flipped
 version. -/
 theorem spatialTensorLinearMap_comm_apply (x : (E →L[𝕜] E') ⊗[𝕜] (F →L[𝕜] F'))
     (u : Completion (E ⊗[𝕜] F)) :
@@ -195,8 +202,8 @@ theorem spatialTensorLinearMap_comm_apply (x : (E →L[𝕜] E') ⊗[𝕜] (F �
   | tmul a b => simpa using mapLCompletion_commIsometry_completion a b u
   | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
-/-- **Flip invariance**: `‖(b ⊗ a)‖ = ‖(a ⊗ b)‖` for the spatial operator of a tensor and of its
-flip. -/
+/-- *Flip invariance*: $`\|(b \otimes a)\| = \|(a \otimes b)\|` for the spatial operator of a tensor
+and of its flip. -/
 theorem norm_spatialTensorLinearMap_comm (x : (E →L[𝕜] E') ⊗[𝕜] (F →L[𝕜] F')) :
     ‖spatialTensorLinearMap 𝕜 F E F' E' (TensorProduct.comm 𝕜 _ _ x)‖ =
       ‖spatialTensorLinearMap 𝕜 E F E' F' x‖ := by
@@ -227,29 +234,32 @@ variable {𝕜 A B E F : Type*} [RCLike 𝕜] [NonUnitalRing A] [StarRing A] [Mo
 variable [SMulCommClass 𝕜 A A] [IsScalarTower 𝕜 A A] [StarModule 𝕜 A] [SMulCommClass 𝕜 B B]
   [IsScalarTower 𝕜 B B] [StarModule 𝕜 B]
 
-/-- The **spatial tensor homomorphism** of representations `π : A → B(E)` and `ρ : B → B(F)`:
-the star homomorphism `A ⊗[𝕜] B → B(E ⊗₂ F)`, `a ⊗ b ↦ π a ⊗ ρ b`, the product of the commuting
-amplifications `π a ⊗ 1` and `1 ⊗ ρ b`. -/
+/-- The *spatial tensor homomorphism* of representations $`\pi : A \to B(E)` and
+$`\rho : B \to B(F)`: the star homomorphism $`A \otimes_{\mathbb{k}} B \to B(E \otimes_2 F)`,
+$`a \otimes b \mapsto \pi a \otimes \rho b`, the product of the commuting amplifications
+$`\pi a \otimes 1` and $`1 \otimes \rho b`. -/
 def spatialTensorHom (π : A →⋆ₙₐ[𝕜] (E →L[𝕜] E)) (ρ : B →⋆ₙₐ[𝕜] (F →L[𝕜] F)) :
     A ⊗[𝕜] B →⋆ₙₐ[𝕜] (Completion (E ⊗[𝕜] F) →L[𝕜] Completion (E ⊗[𝕜] F)) :=
   Algebra.TensorProduct.liftNonUnitalStarAlgHom (π.rTensorCompletion F) (ρ.lTensorCompletion E)
     (π.commute_rTensorCompletion_lTensorCompletion ρ)
 
-/-- Unfolding `NonUnitalStarAlgHom.spatialTensorHom`. -/
+/-- Unfolding {name}`NonUnitalStarAlgHom.spatialTensorHom`. -/
 theorem spatialTensorHom_def (π : A →⋆ₙₐ[𝕜] (E →L[𝕜] E)) (ρ : B →⋆ₙₐ[𝕜] (F →L[𝕜] F)) :
     π.spatialTensorHom ρ =
       Algebra.TensorProduct.liftNonUnitalStarAlgHom (π.rTensorCompletion F)
         (ρ.lTensorCompletion E) (π.commute_rTensorCompletion_lTensorCompletion ρ) :=
   (rfl)
 
-/-- The spatial tensor homomorphism of `π` and `ρ` sends `a ⊗ b` to the operator `π a ⊗ ρ b`. -/
+/-- The spatial tensor homomorphism of {lean}`π` and {lean}`ρ` sends $`a \otimes b` to the operator
+$`\pi a \otimes \rho b`. -/
 @[simp]
 theorem spatialTensorHom_tmul (π : A →⋆ₙₐ[𝕜] (E →L[𝕜] E)) (ρ : B →⋆ₙₐ[𝕜] (F →L[𝕜] F)) (a : A)
     (b : B) : π.spatialTensorHom ρ (a ⊗ₜ b) = mapLCompletion (π a) (ρ b) := by
   simp [spatialTensorHom_def, ContinuousLinearMap.mul_def,
     rTensorCompletion_comp_lTensorCompletion]
 
-/-- The spatial tensor homomorphism of `π` and `ρ` factors through the full operator algebras. -/
+/-- The spatial tensor homomorphism of {lean}`π` and {lean}`ρ` factors through the full operator
+algebras. -/
 theorem spatialTensorHom_apply (π : A →⋆ₙₐ[𝕜] (E →L[𝕜] E)) (ρ : B →⋆ₙₐ[𝕜] (F →L[𝕜] F))
     (x : A ⊗[𝕜] B) :
     π.spatialTensorHom ρ x =
@@ -259,7 +269,7 @@ theorem spatialTensorHom_apply (π : A →⋆ₙₐ[𝕜] (E →L[𝕜] E)) (ρ 
   | add x y hx hy => rw [map_add, map_add, map_add, hx, hy]
   | tmul a b => simp
 
-/-- **For faithful representations, the spatial tensor homomorphism is injective.** -/
+/-- *For faithful representations, the spatial tensor homomorphism is injective.* -/
 theorem spatialTensorHom_injective {π : A →⋆ₙₐ[𝕜] (E →L[𝕜] E)} {ρ : B →⋆ₙₐ[𝕜] (F →L[𝕜] F)}
     (hπ : Function.Injective π) (hρ : Function.Injective ρ) :
     Function.Injective (π.spatialTensorHom ρ) := by
@@ -281,21 +291,21 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace E] [CompleteSpace F]
   (A : NonUnitalStarSubalgebra 𝕜 (E →L[𝕜] E)) (B : NonUnitalStarSubalgebra 𝕜 (F →L[𝕜] F))
 
-/-- The **spatial tensor homomorphism** of concrete operator algebras `A ⊆ B(E)` and
-`B ⊆ B(F)`: the star homomorphism `A ⊗[𝕜] B → B(E ⊗₂ F)`, `a ⊗ b ↦ a ⊗ b`, the spatial tensor
-homomorphism of the two inclusions. -/
+/-- The *spatial tensor homomorphism* of concrete operator algebras $`A \subseteq B(E)` and
+$`B \subseteq B(F)`: the star homomorphism $`A \otimes_{\mathbb{k}} B \to B(E \otimes_2 F)`,
+$`a \otimes b \mapsto a \otimes b`, the spatial tensor homomorphism of the two inclusions. -/
 def spatialTensorHom :
     A ⊗[𝕜] B →⋆ₙₐ[𝕜] (Completion (E ⊗[𝕜] F) →L[𝕜] Completion (E ⊗[𝕜] F)) :=
   (NonUnitalStarSubalgebraClass.subtype A).spatialTensorHom (NonUnitalStarSubalgebraClass.subtype B)
 
-/-- Unfolding `NonUnitalStarSubalgebra.spatialTensorHom`. -/
+/-- Unfolding {name}`NonUnitalStarSubalgebra.spatialTensorHom`. -/
 theorem spatialTensorHom_def :
     spatialTensorHom A B =
       (NonUnitalStarSubalgebraClass.subtype A).spatialTensorHom
         (NonUnitalStarSubalgebraClass.subtype B) :=
   (rfl)
 
-/-- The spatial tensor homomorphism sends `a ⊗ b` to the operator `a ⊗ b`. -/
+/-- The spatial tensor homomorphism sends $`a \otimes b` to the operator $`a \otimes b`. -/
 @[simp]
 theorem spatialTensorHom_tmul (a : A) (b : B) :
     spatialTensorHom A B (a ⊗ₜ b) = mapLCompletion (a : E →L[𝕜] E) (b : F →L[𝕜] F) := by
@@ -309,19 +319,19 @@ theorem spatialTensorHom_apply (x : A ⊗[𝕜] B) :
           (NonUnitalStarSubalgebraClass.subtype B : B →ₗ[𝕜] F →L[𝕜] F) x) := by
   rw [spatialTensorHom_def, NonUnitalStarAlgHom.spatialTensorHom_apply]
 
-/-- **The spatial tensor homomorphism is injective.** -/
+/-- *The spatial tensor homomorphism is injective.* -/
 theorem spatialTensorHom_injective : Function.Injective (spatialTensorHom A B) := by
   rw [spatialTensorHom_def]
   exact NonUnitalStarAlgHom.spatialTensorHom_injective Subtype.val_injective Subtype.val_injective
 
 /-! ### The spatial norm -/
 
-/-- The **spatial norm** `‖x‖_min = ‖(spatialTensorHom A B) x‖` on `A ⊗[𝕜] B`, the norm of the
-operator on `E ⊗₂ F`. -/
+/-- The *spatial norm* $`\|x\|_{\min} =` {lean}`‖spatialTensorHom A B x‖` on
+$`A \otimes_{\mathbb{k}} B`, the norm of the operator on $`E \otimes_2 F`. -/
 def spatialNorm (x : A ⊗[𝕜] B) : ℝ :=
   ‖spatialTensorHom A B x‖
 
-/-- Unfolding `NonUnitalStarSubalgebra.spatialNorm`. -/
+/-- Unfolding {name}`NonUnitalStarSubalgebra.spatialNorm`. -/
 theorem spatialNorm_def (x : A ⊗[𝕜] B) : spatialNorm A B x = ‖spatialTensorHom A B x‖ :=
   (rfl)
 
@@ -329,13 +339,13 @@ theorem spatialNorm_def (x : A ⊗[𝕜] B) : spatialNorm A B x = ‖spatialTens
 theorem spatialNorm_nonneg (x : A ⊗[𝕜] B) : 0 ≤ spatialNorm A B x :=
   norm_nonneg _
 
-/-- **The spatial norm is definite**, by injectivity of the spatial tensor homomorphism. -/
+/-- *The spatial norm is definite*, by injectivity of the spatial tensor homomorphism. -/
 @[simp]
 theorem spatialNorm_eq_zero_iff {x : A ⊗[𝕜] B} : spatialNorm A B x = 0 ↔ x = 0 := by
   rw [spatialNorm_def, norm_eq_zero,
     (injective_iff_map_eq_zero' _).1 (spatialTensorHom_injective A B)]
 
-/-- The spatial norm of `0` is `0`. -/
+/-- The spatial norm of $`0` is $`0`. -/
 @[simp]
 theorem spatialNorm_zero : spatialNorm A B 0 = 0 := by
   rw [spatialNorm_eq_zero_iff]
@@ -356,25 +366,25 @@ theorem spatialNorm_smul (c : 𝕜) (x : A ⊗[𝕜] B) :
     spatialNorm A B (c • x) = ‖c‖ * spatialNorm A B x := by
   simp only [spatialNorm_def, map_smul, norm_smul]
 
-/-- **The spatial norm is submultiplicative.** -/
+/-- *The spatial norm is submultiplicative.* -/
 theorem spatialNorm_mul_le (x y : A ⊗[𝕜] B) :
     spatialNorm A B (x * y) ≤ spatialNorm A B x * spatialNorm A B y := by
   simpa only [spatialNorm_def, map_mul] using norm_mul_le _ _
 
-/-- **The C*-identity for the spatial norm**: `‖x⋆ x‖_min = ‖x‖_min ^ 2`. -/
+/-- _The C\*-identity for the spatial norm_: $`\|x^\star x\|_{\min} = \|x\|_{\min}^2`. -/
 theorem spatialNorm_star_mul_self (x : A ⊗[𝕜] B) :
     spatialNorm A B (star x * x) = spatialNorm A B x ^ 2 := by
   rw [spatialNorm_def, spatialNorm_def, map_mul, map_star, sq]
   exact CStarRing.norm_star_mul_self
 
-/-- **The spatial norm is a cross norm**: `‖a ⊗ b‖_min = ‖a‖ ‖b‖`. -/
+/-- *The spatial norm is a cross norm*: $`\|a \otimes b\|_{\min} = \|a\| \|b\|`. -/
 @[simp]
 theorem spatialNorm_tmul (a : A) (b : B) : spatialNorm A B (a ⊗ₜ b) = ‖a‖ * ‖b‖ := by
   rw [spatialNorm_def, spatialTensorHom_tmul, norm_mapLCompletion, AddSubgroupClass.coe_norm,
     AddSubgroupClass.coe_norm]
 
-/-- **Flip invariance of the spatial norm**: `‖τ(x)‖_min = ‖x‖_min` for the flip
-`τ : A ⊗[𝕜] B ≃ B ⊗[𝕜] A`. -/
+/-- *Flip invariance of the spatial norm*: $`\|\tau(x)\|_{\min} = \|x\|_{\min}` for the flip
+$`\tau : A \otimes_{\mathbb{k}} B \simeq B \otimes_{\mathbb{k}} A`. -/
 @[simp]
 theorem spatialNorm_comm (x : A ⊗[𝕜] B) :
     spatialNorm B A (TensorProduct.comm 𝕜 A B x) = spatialNorm A B x := by
@@ -383,12 +393,12 @@ theorem spatialNorm_comm (x : A ⊗[𝕜] B) :
 
 /-! ### The spatial tensor product -/
 
-/-- The **spatial tensor product** `A ⊗_min B`: the norm closure in `B(E ⊗₂ F)` of the image of the
-algebraic tensor product `A ⊗[𝕜] B`, a closed star subalgebra. -/
+/-- The *spatial tensor product* $`A \otimes_{\min} B`: the norm closure in $`B(E \otimes_2 F)` of
+the image of the algebraic tensor product $`A \otimes_{\mathbb{k}} B`, a closed star subalgebra. -/
 def minTensor : NonUnitalStarSubalgebra 𝕜 (Completion (E ⊗[𝕜] F) →L[𝕜] Completion (E ⊗[𝕜] F)) :=
   (NonUnitalStarAlgHom.range (spatialTensorHom A B)).topologicalClosure
 
-/-- Unfolding `NonUnitalStarSubalgebra.minTensor`. -/
+/-- Unfolding {name}`NonUnitalStarSubalgebra.minTensor`. -/
 theorem minTensor_def :
     minTensor A B = (NonUnitalStarAlgHom.range (spatialTensorHom A B)).topologicalClosure :=
   (rfl)
@@ -407,7 +417,7 @@ theorem mem_minTensor_iff {T : Completion (E ⊗[𝕜] F) →L[𝕜] Completion 
     T ∈ minTensor A B ↔ T ∈ closure (Set.range (spatialTensorHom A B)) := by
   rw [← SetLike.mem_coe, coe_minTensor]
 
-/-- The spatial tensor product is closed, so over `ℂ` it is a C*-algebra. -/
+/-- The spatial tensor product is closed, so over {lean}`ℂ` it is a C\*-algebra. -/
 instance isClosed_minTensor :
     IsClosed (minTensor A B : Set (Completion (E ⊗[𝕜] F) →L[𝕜] Completion (E ⊗[𝕜] F))) :=
   isClosed_topologicalClosure _
@@ -425,25 +435,27 @@ theorem minTensor_le
     (h : NonUnitalStarAlgHom.range (spatialTensorHom A B) ≤ S) : minTensor A B ≤ S :=
   topologicalClosure_minimal _ h hS
 
-/-- The spatial tensor product contains the operators `a ⊗ b` for `a ∈ A` and `b ∈ B`. -/
+/-- The spatial tensor product contains the operators $`a \otimes b` for $`a \in A` and $`b \in B`.
+-/
 theorem mapLCompletion_mem_minTensor {a : E →L[𝕜] E} {b : F →L[𝕜] F} (ha : a ∈ A) (hb : b ∈ B) :
     mapLCompletion a b ∈ minTensor A B := by
   simpa using spatialTensorHom_mem_minTensor A B (⟨a, ha⟩ ⊗ₜ ⟨b, hb⟩)
 
 /-- The spatial tensor homomorphism with codomain the spatial tensor product,
-`A ⊗[𝕜] B → A ⊗_min B`. -/
+$`A \otimes_{\mathbb{k}} B \to A \otimes_{\min} B`. -/
 def toMinTensor : A ⊗[𝕜] B →⋆ₙₐ[𝕜] minTensor A B :=
   NonUnitalStarAlgHom.codRestrict (spatialTensorHom A B) (minTensor A B)
     (spatialTensorHom_mem_minTensor A B)
 
-/-- As an operator on `E ⊗₂ F`, `toMinTensor A B x` is `spatialTensorHom A B x`. -/
+/-- As an operator on $`E \otimes_2 F`, {lean}`toMinTensor A B x` is {lean}`spatialTensorHom A B x`.
+-/
 @[simp]
 theorem coe_toMinTensor (x : A ⊗[𝕜] B) :
     (toMinTensor A B x : Completion (E ⊗[𝕜] F) →L[𝕜] Completion (E ⊗[𝕜] F)) =
       spatialTensorHom A B x :=
   (rfl)
 
-/-- The norm of `x` in the spatial tensor product is its spatial norm. -/
+/-- The norm of {lean}`x` in the spatial tensor product is its spatial norm. -/
 theorem norm_toMinTensor (x : A ⊗[𝕜] B) : ‖toMinTensor A B x‖ = spatialNorm A B x := by
   rw [spatialNorm_def, ← coe_toMinTensor, AddSubgroupClass.coe_norm]
 
@@ -453,8 +465,8 @@ theorem denseRange_toMinTensor : DenseRange (toMinTensor A B) := by
   exact (coe_minTensor A B).subset
 
 variable {A B} in
-/-- Two continuous maps out of the spatial tensor product `A ⊗_min B` that agree on the dense
-algebraic tensor product agree. -/
+/-- Two continuous maps out of the spatial tensor product $`A \otimes_{\min} B` that agree on the
+dense algebraic tensor product agree. -/
 theorem minTensor_funext {G : Type*} [TopologicalSpace G] [T2Space G]
     {f g : minTensor A B → G} (hf : Continuous f) (hg : Continuous g)
     (h : ∀ x, f (toMinTensor A B x) = g (toMinTensor A B x)) : f = g :=
@@ -462,7 +474,7 @@ theorem minTensor_funext {G : Type*} [TopologicalSpace G] [T2Space G]
 
 variable {A B} in
 /-- Two continuous linear maps out of the spatial tensor product agree when they agree on pure
-tensors `a ⊗ₜ b`: these span the algebraic tensor product, which is dense. -/
+tensors $`a \otimes b`: these span the algebraic tensor product, which is dense. -/
 @[ext]
 theorem minTensor_continuousLinearMap_ext {G : Type*} [TopologicalSpace G] [AddCommMonoid G]
     [Module 𝕜 G] [T2Space G] {f g : minTensor A B →L[𝕜] G}
@@ -480,19 +492,19 @@ section Inclusion
 variable {A B} {A₀ : NonUnitalStarSubalgebra 𝕜 (E →L[𝕜] E)}
   {B₀ : NonUnitalStarSubalgebra 𝕜 (F →L[𝕜] F)} (hA : A₀ ≤ A) (hB : B₀ ≤ B)
 
-/-- The star homomorphism `A₀ ⊗[𝕜] B₀ → A ⊗[𝕜] B`, `a ⊗ b ↦ a ⊗ b`, induced by inclusions
-`A₀ ≤ A` and `B₀ ≤ B`. -/
+/-- The star homomorphism $`A_0 \otimes_{\mathbb{k}} B_0 \to A \otimes_{\mathbb{k}} B`,
+$`a \otimes b \mapsto a \otimes b`, induced by inclusions $`A_0 \le A` and $`B_0 \le B`. -/
 def tensorInclusion : A₀ ⊗[𝕜] B₀ →⋆ₙₐ[𝕜] A ⊗[𝕜] B :=
   Algebra.TensorProduct.mapNonUnitalStarAlgHom (inclusion hA) (inclusion hB)
 
-/-- The induced star homomorphism sends `a ⊗ b` to `a ⊗ b`. -/
+/-- The induced star homomorphism sends $`a \otimes b` to $`a \otimes b`. -/
 @[simp]
 theorem tensorInclusion_tmul (a : A₀) (b : B₀) :
     tensorInclusion hA hB (a ⊗ₜ b) = inclusion hA a ⊗ₜ inclusion hB b :=
   Algebra.TensorProduct.mapNonUnitalStarAlgHom_tmul _ _ _ _
 
-/-- For inclusions `A₀ ≤ A` and `B₀ ≤ B`, the spatial tensor homomorphism of `A` and `B` extends
-that of `A₀` and `B₀`. -/
+/-- For inclusions $`A_0 \le A` and $`B_0 \le B`, the spatial tensor homomorphism of {lean}`A` and
+{lean}`B` extends that of {lean}`A₀` and {lean}`B₀`. -/
 @[simp]
 theorem spatialTensorHom_tensorInclusion (x : A₀ ⊗[𝕜] B₀) :
     spatialTensorHom A B (tensorInclusion hA hB x) = spatialTensorHom A₀ B₀ x := by
@@ -506,17 +518,19 @@ theorem tensorInclusion_injective : Function.Injective (tensorInclusion hA hB) :
   exact TensorProduct.map_injective_of_flat_flat _ _ (inclusion_injective hA)
     (inclusion_injective hB)
 
-/-- **The spatial norm is functorial for inclusions**: for `A₀ ≤ A` and `B₀ ≤ B`, the inclusion
-`A₀ ⊗[𝕜] B₀ → A ⊗[𝕜] B` is isometric for the spatial norms. -/
+/-- *The spatial norm is functorial for inclusions*: for $`A_0 \le A` and $`B_0 \le B`, the
+inclusion $`A_0 \otimes_{\mathbb{k}} B_0 \to A \otimes_{\mathbb{k}} B` is isometric for the spatial
+norms. -/
 @[simp]
 theorem spatialNorm_tensorInclusion (x : A₀ ⊗[𝕜] B₀) :
     spatialNorm A B (tensorInclusion hA hB x) = spatialNorm A₀ B₀ x := by
   rw [spatialNorm_def, spatialNorm_def, spatialTensorHom_tensorInclusion]
 
 include hA hB in
-/-- **Monotonicity of the spatial tensor product**: `A₀ ⊗_min B₀ ⊆ A ⊗_min B` for `A₀ ≤ A` and
-`B₀ ≤ B`. As both are closed star subalgebras of `B(E ⊗₂ F)` carrying the operator norm, the
-inclusion is isometric. -/
+/-- *Monotonicity of the spatial tensor product*:
+$`A_0 \otimes_{\min} B_0 \subseteq A \otimes_{\min} B` for $`A_0 \le A` and $`B_0 \le B`. As both
+are closed star subalgebras of $`B(E \otimes_2 F)` carrying the operator norm, the inclusion is
+isometric. -/
 @[gcongr]
 theorem minTensor_mono : minTensor A₀ B₀ ≤ minTensor A B :=
   minTensor_le A₀ B₀ (isClosed_minTensor A B) (by
@@ -525,8 +539,8 @@ theorem minTensor_mono : minTensor A₀ B₀ ≤ minTensor A B :=
     rw [spatialTensorHom_tensorInclusion] at h
     exact h)
 
-/-- The inclusion `A₀ ⊗_min B₀ → A ⊗_min B` extends the inclusion of algebraic tensor
-products. -/
+/-- The inclusion $`A_0 \otimes_{\min} B_0 \to A \otimes_{\min} B` extends the inclusion of
+algebraic tensor products. -/
 @[simp]
 theorem inclusion_toMinTensor (x : A₀ ⊗[𝕜] B₀) :
     inclusion (minTensor_mono hA hB) (toMinTensor A₀ B₀ x) =

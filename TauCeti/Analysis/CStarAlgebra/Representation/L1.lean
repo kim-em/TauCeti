@@ -11,19 +11,24 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import TauCeti.Analysis.CStarAlgebra.Representation.Norm
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.InnerRegular
 import TauCeti.MeasureTheory.Integral.Bochner.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrated representations on Bochner L¹
 
-For a coefficient representation `π` and a strongly continuous, uniformly bounded family `U`,
-`NonUnitalStarAlgHom.integratedOperatorBochnerL1` integrates `x ↦ π (f x) (U x v)` in the
-Hilbert space for each vector `v`. It agrees with `NonUnitalStarAlgHom.integratedOperator`
-on compactly supported continuous functions when the measure is finite on compact sets.
+For a coefficient representation $`\pi` and a strongly continuous, uniformly bounded family $`U`,
+{forward}`NonUnitalStarAlgHom.integratedOperatorBochnerL1` integrates
+$`x \mapsto \pi(f(x), U(x, v))` in the Hilbert space for each vector $`v`. It agrees with
+{name}`NonUnitalStarAlgHom.integratedOperator` on compactly supported continuous functions when the
+measure is finite on compact sets.
 
-This generalizes the construction in `CovariantRepresentation.integratedOperatorBochnerL1`
-to include twisted covariant pairs. Only the orbit continuity and norm bound enter, so the
-index space needs no group structure. We use `TauCeti.orbitIntegralCLM` to integrate the
-orbits without assuming measurability in the operator norm.
+This generalizes the construction in
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Action.Covariant.L1")}`TauCeti.CovariantRepresentation.integratedOperatorBochnerL1`
+to include twisted covariant pairs. Only the orbit continuity and norm bound enter, so the index
+space needs no group structure. We use {name}`TauCeti.orbitIntegralCLM` to integrate the orbits
+without assuming measurability in the operator norm.
 -/
 
 public section

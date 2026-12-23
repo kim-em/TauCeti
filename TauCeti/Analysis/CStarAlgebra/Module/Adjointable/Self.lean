@@ -10,54 +10,67 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Compact
 public import TauCeti.Analysis.CStarAlgebra.Module.Self
 public import TauCeti.Analysis.CStarAlgebra.Multiplier.Basic
 import TauCeti.Analysis.CStarAlgebra.Module.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjointable and module-compact operators on the right self-module
 
-A C⋆-algebra `A` is a right Hilbert module over itself (`CStarModule.instMulOpposite`), with right
-action `x b = x * b` and inner product `⟨x, y⟩_A = star x * y`. This file identifies its
-module-compact operators `K_A(A)` with `A` and its adjointable operators `L_A(A)` with the
-multiplier algebra `𝓜(ℂ, A)`.
+A C⋆-algebra $`A` is a right Hilbert module over itself ({name}`CStarModule.instMulOpposite`), with
+right action $`x(b) = x \cdot b` and inner product
+$`\langle x, y\rangle_A = \operatorname{star}(x) \cdot y`. This file identifies its module-compact
+operators $`K_A(A)` with $`A` and its adjointable operators $`L_A(A)` with the multiplier algebra
+$`\mathcal{M}(\mathbb{C}, A)`.
 
-Left multiplication `L_a : x ↦ a * x` is adjointable with adjoint `L_{star a}`, and `a ↦ L_a` is an
-isometric `⋆`-homomorphism `A →⋆ₙₐ[ℂ] L_A(A)`. The rank-one operator `θ_{a,b} : x ↦ a ⟨b, x⟩_A` is
-`L_{a * star b}`. Since `a * e → a` along an approximate unit `e` of `A`, every `L_a` is a limit
-of rank-one operators, and conversely the range of the isometry `a ↦ L_a` is closed and contains
-every rank-one operator. Hence `K_A(A)` is exactly the range of `a ↦ L_a`, which gives the
-`⋆`-isomorphism `A ≃⋆ₐ[ℂ] K_A(A)`.
+Left multiplication $`L_a : x \mapsto a \cdot x` is adjointable with adjoint
+$`L_{\operatorname{star}(a)}`, and $`a \mapsto L_a` is an isometric $`\star`-homomorphism from $`A`
+to $`L_A(A)` (non-unital, $`\mathbb{C}`-linear). The rank-one operator
+$`\theta_{a,b} : x \mapsto a \langle b, x\rangle_A` is $`L_{a \cdot \operatorname{star}(b)}`. Since
+$`a \cdot e \to a` along an approximate unit $`e` of $`A`, every $`L_a` is a limit of rank-one
+operators, and conversely the range of the isometry $`a \mapsto L_a` is closed and contains every
+rank-one operator. Hence $`K_A(A)` is exactly the range of $`a \mapsto L_a`, which gives the
+$`\star`-isomorphism $`A \simeq_{\star_{\mathbb{C}}} K_A(A)`.
 
-The adjoint of an adjointable operator `T` satisfies `star (T* x) * y = star x * T y`. Thus
-`(T, star ∘ T* ∘ star)` is a double centralizer of `A`; conversely the left centralizer `L` of a
-double centralizer `(L, R)` is adjointable, with adjoint the left centralizer `star ∘ R ∘ star` of
-its star. This gives the isometric `⋆`-isomorphism
-`L_A(A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A)`, which sends `L_a` to the canonical image of `a` in `𝓜(ℂ, A)`.
-Under it, `K_A(A)` corresponds to the image of `A` in its multiplier algebra.
+The adjoint of an adjointable operator $`T` satisfies
+$`\operatorname{star}(T^*(x)) \cdot y = \operatorname{star}(x) \cdot T(y)`. Thus
+$`(T, \operatorname{star} \circ T^* \circ \operatorname{star})` is a double centralizer of $`A`;
+conversely the left centralizer $`L` of a double centralizer $`(L, R)` is adjointable, with adjoint
+the left centralizer $`\operatorname{star} \circ R \circ \operatorname{star}` of its star. This
+gives the isometric $`\star`-isomorphism
+$`L_A(A) \simeq_{\star_{\mathbb{C}}} \mathcal{M}(\mathbb{C}, A)`, which sends $`L_a` to the
+canonical image of $`a` in $`\mathcal{M}(\mathbb{C}, A)`. Under it, $`K_A(A)` corresponds to the
+image of $`A` in its multiplier algebra.
 
-No unit in `A` is assumed. For unital `A`, `L_1` is the identity, which is therefore
+No unit in $`A` is assumed. For unital $`A`, $`L_1` is the identity, which is therefore
 module-compact.
 
 ## Main declarations
 
-* `TauCeti.AdjointableMap.mulLeft A a`: left multiplication by `a` as an adjointable operator on
-  the right self-module, with adjoint `mulLeft A (star a)` (`adjoint_mulLeft`) and norm `‖a‖`
-  (`norm_mulLeft`).
-* `TauCeti.AdjointableMap.mulLeftStarHom A`: the isometric `⋆`-homomorphism `a ↦ L_a`.
-* `TauCeti.AdjointableMap.rankOne_eq_mulLeft`: `θ_{a,b} = L_{a * star b}`.
-* `TauCeti.AdjointableMap.mem_compactOperator_mulOpposite_iff`: an adjointable operator on the
-  right self-module is module-compact iff it is a left multiplication.
-* `TauCeti.AdjointableMap.compactOperatorMulOppositeStarAlgEquiv A`: the `⋆`-isomorphism
-  `A ≃⋆ₐ[ℂ] K_A(A)`, `a ↦ L_a`.
-* `TauCeti.AdjointableMap.multiplierMulOppositeStarAlgEquiv A`: the `⋆`-isomorphism
-  `L_A(A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A)`, `T ↦ (T, star ∘ T* ∘ star)`, isometric by
-  `norm_multiplierMulOppositeStarAlgEquiv`.
-* `TauCeti.AdjointableMap.multiplierMulOppositeStarAlgEquiv_mulLeft`: it sends `L_a` to
-  `(a : 𝓜(ℂ, A))`.
+* {forward}`TauCeti.AdjointableMap.mulLeft` applied to $`A` and $`a`: left multiplication by $`a` as
+  an adjointable operator on the right self-module, with adjoint $`L_{\operatorname{star}(a)}`
+  ({forward (full := TauCeti.AdjointableMap.adjoint_mulLeft)}`adjoint_mulLeft`) and norm $`\|a\|`
+  ({forward (full := TauCeti.AdjointableMap.norm_mulLeft)}`norm_mulLeft`).
+* {forward}`TauCeti.AdjointableMap.mulLeftStarHom` applied to $`A`: the isometric
+  $`\star`-homomorphism $`a \mapsto L_a`.
+* {forward}`TauCeti.AdjointableMap.rankOne_eq_mulLeft`:
+  $`\theta_{a,b} = L_{a \cdot \operatorname{star}(b)}`.
+* {forward}`TauCeti.AdjointableMap.mem_compactOperator_mulOpposite_iff`: an adjointable operator on
+  the right self-module is module-compact iff it is a left multiplication.
+* {forward}`TauCeti.AdjointableMap.compactOperatorMulOppositeStarAlgEquiv` applied to $`A`: the
+  $`\star`-isomorphism $`A \simeq_{\star_{\mathbb{C}}} K_A(A)`, $`a \mapsto L_a`.
+* {forward}`TauCeti.AdjointableMap.multiplierMulOppositeStarAlgEquiv` applied to $`A`: the
+  $`\star`-isomorphism $`L_A(A) \simeq_{\star_{\mathbb{C}}} \mathcal{M}(\mathbb{C}, A)`,
+  $`T \mapsto (T, \operatorname{star} \circ T^* \circ \operatorname{star})`, isometric by
+  {forward (full := TauCeti.AdjointableMap.norm_multiplierMulOppositeStarAlgEquiv)}`norm_multiplierMulOppositeStarAlgEquiv`.
+* {forward}`TauCeti.AdjointableMap.multiplierMulOppositeStarAlgEquiv_mulLeft`: it sends $`L_a` to
+  $`(a : \mathcal{M}(\mathbb{C}, A))`.
 
 ## References
 
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Section 2.2 and Corollary 2.54.
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 2.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 2.
 -/
 
 public section
@@ -76,8 +89,8 @@ variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing
 section MulLeft
 
 variable (A) in
-/-- Left multiplication `x ↦ a * x` as an adjointable operator on the right self-module of `A`,
-with adjoint `x ↦ star a * x`. -/
+/-- Left multiplication $`x \mapsto a \cdot x` as an adjointable operator on the right self-module
+of {lean}`A`, with adjoint {lean}`fun x : A => star a * x`. -/
 noncomputable def mulLeft (a : A) : AdjointableMap Aᵐᵒᵖ A A where
   toContinuousLinearMap := ContinuousLinearMap.mul ℂ A a
   adjoint' := ContinuousLinearMap.mul ℂ A (star a)
@@ -92,20 +105,20 @@ theorem toContinuousLinearMap_mulLeft (a : A) :
     (mulLeft A a).toContinuousLinearMap = ContinuousLinearMap.mul ℂ A a :=
   (rfl)
 
-/-- The adjoint of left multiplication by `a` is left multiplication by `star a`. -/
+/-- The adjoint of left multiplication by {lean}`a` is left multiplication by {lean}`star a`. -/
 @[simp]
 theorem adjoint_mulLeft (a : A) : (mulLeft A a).adjoint = mulLeft A (star a) :=
   -- The adjoint field of `mulLeft A a` is by construction the map underlying `mulLeft A (star a)`.
   ext fun x ↦ adjoint_mk_apply _ _ _ x
 
-/-- Left multiplication by `a` on the right self-module has operator norm `‖a‖`. -/
+/-- Left multiplication by {lean}`a` on the right self-module has operator norm $`\|a\|`. -/
 @[simp]
 theorem norm_mulLeft (a : A) : ‖mulLeft A a‖ = ‖a‖ :=
   ContinuousLinearMap.opNorm_mul_apply ℂ A a
 
 variable (A) in
-/-- The `⋆`-homomorphism `a ↦ L_a` from `A` into the adjointable operators on its right
-self-module. It is isometric (`isometry_mulLeftStarHom`). -/
+/-- The $`\star`-homomorphism $`a \mapsto L_a` from {lean}`A` into the adjointable operators on its
+right self-module. It is isometric ({forward}`isometry_mulLeftStarHom`). -/
 noncomputable def mulLeftStarHom : A →⋆ₙₐ[ℂ] AdjointableMap Aᵐᵒᵖ A A where
   toFun := mulLeft A
   map_smul' c a := ext fun x ↦ smul_mul_assoc c a x
@@ -154,11 +167,11 @@ theorem mulLeft_inj {a b : A} : mulLeft A a = mulLeft A b ↔ a = b :=
 theorem continuous_mulLeft : Continuous (mulLeft A) :=
   (isometry_mulLeftStarHom (A := A)).continuous
 
-/-- The range of `a ↦ L_a` is norm-closed in `L_A(A)`. -/
+/-- The range of $`a \mapsto L_a` is norm-closed in $`L_A(A)`. -/
 theorem isClosed_range_mulLeft : IsClosed (Set.range (mulLeft A)) :=
   (isometry_mulLeftStarHom (A := A)).isClosedEmbedding.isClosed_range
 
-/-- For unital `A`, left multiplication by `1` is the identity operator. -/
+/-- For unital {lean}`A`, left multiplication by $`1` is the identity operator. -/
 @[simp]
 theorem mulLeft_one {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] :
     mulLeft A 1 = 1 :=
@@ -170,8 +183,8 @@ end MulLeft
 
 section Compact
 
-/-- On the right self-module, the rank-one operator `θ_{a,b} : x ↦ a ⟨b, x⟩_A` is left
-multiplication by `a * star b`. -/
+/-- On the right self-module, the rank-one operator
+$`\theta_{a,b} : x \mapsto a \langle b, x\rangle_A` is left multiplication by {lean}`a * star b`. -/
 theorem rankOne_eq_mulLeft (a b : A) : rankOne Aᵐᵒᵖ a b = mulLeft A (a * star b) :=
   ext fun x ↦ by simp [MulOpposite.smul_eq_mul_unop]
 
@@ -187,7 +200,8 @@ theorem exists_rankOne_apply_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace 
     MulOpposite.op_unop, hz]⟩
 
 /-- Every left multiplication on the right self-module is module-compact: it is the limit of the
-rank-one operators `θ_{a,e} = L_{a * e}` along an increasing approximate unit `e` of `A`. -/
+rank-one operators $`\theta_{a,e} = L_{a \cdot e}` along an increasing approximate unit $`e` of
+{lean}`A`. -/
 theorem mulLeft_mem_compactOperator (a : A) : mulLeft A a ∈ compactOperator Aᵐᵒᵖ A A := by
   have hl := CStarAlgebra.increasingApproximateUnit A
   have := hl.neBot
@@ -197,8 +211,8 @@ theorem mulLeft_mem_compactOperator (a : A) : mulLeft A a ∈ compactOperator A�
   have h := rankOne_mem_compactOperator (A := Aᵐᵒᵖ) a e
   rwa [rankOne_eq_mulLeft, he] at h
 
-/-- An adjointable operator on the right self-module of `A` is module-compact if and only if it is
-left multiplication by an element of `A`. -/
+/-- An adjointable operator on the right self-module of {lean}`A` is module-compact if and only if
+it is left multiplication by an element of {lean}`A`. -/
 theorem mem_compactOperator_mulOpposite_iff {T : AdjointableMap Aᵐᵒᵖ A A} :
     T ∈ compactOperator Aᵐᵒᵖ A A ↔ ∃ a : A, mulLeft A a = T := by
   refine ⟨fun hT ↦ ?_, fun ⟨a, ha⟩ ↦ ha ▸ mulLeft_mem_compactOperator a⟩
@@ -210,15 +224,15 @@ theorem mem_compactOperator_mulOpposite_iff {T : AdjointableMap Aᵐᵒᵖ A A} 
   obtain ⟨a, rfl⟩ := hle hT
   exact ⟨a, by simp⟩
 
-/-- The module-compact operators on the right self-module of `A` are exactly the left
+/-- The module-compact operators on the right self-module of {lean}`A` are exactly the left
 multiplications. -/
 theorem coe_compactOperator_mulOpposite :
     (compactOperator Aᵐᵒᵖ A A : Set (AdjointableMap Aᵐᵒᵖ A A)) = Set.range (mulLeft A) :=
   Set.ext fun _ ↦ mem_compactOperator_mulOpposite_iff
 
 variable (A) in
-/-- The `⋆`-isomorphism `A ≃⋆ₐ[ℂ] K_A(A)`, `a ↦ L_a`, between a C⋆-algebra and the module-compact
-operators on its right self-module. -/
+/-- The $`\star`-isomorphism $`A \simeq_{\star_{\mathbb{C}}} K_A(A)`, $`a \mapsto L_a`, between a
+C⋆-algebra and the module-compact operators on its right self-module. -/
 noncomputable def compactOperatorMulOppositeStarAlgEquiv :
     A ≃⋆ₐ[ℂ] compactOperatorIdeal Aᵐᵒᵖ A :=
   (StarAlgEquiv.ofBijective
@@ -236,21 +250,22 @@ theorem coe_compactOperatorMulOppositeStarAlgEquiv_apply (a : A) :
     (compactOperatorMulOppositeStarAlgEquiv A a : AdjointableMap Aᵐᵒᵖ A A) = mulLeft A a :=
   TwoSidedIdeal.coe_toNonUnitalStarSubalgebraEquiv_symm_apply _ _
 
-/-- The inverse of `compactOperatorMulOppositeStarAlgEquiv` sends `θ_{a,b}` to `a * star b`. -/
+/-- The inverse of {name}`compactOperatorMulOppositeStarAlgEquiv` sends $`\theta_{a,b}` to
+{lean}`a * star b`. -/
 @[simp]
 theorem compactOperatorMulOppositeStarAlgEquiv_symm_rankOne (a b : A) :
     (compactOperatorMulOppositeStarAlgEquiv A).symm (rankOneIdeal Aᵐᵒᵖ a b) = a * star b :=
   (StarAlgEquiv.symm_apply_eq _).mpr <| Subtype.ext <| (coe_rankOneIdeal a b).trans <|
     (rankOne_eq_mulLeft a b).trans (coe_compactOperatorMulOppositeStarAlgEquiv_apply _).symm
 
-/-- Left multiplication by the preimage of a module-compact operator `T` under
-`compactOperatorMulOppositeStarAlgEquiv` is `T`. -/
+/-- Left multiplication by the preimage of a module-compact operator {lean}`T` under
+{name}`compactOperatorMulOppositeStarAlgEquiv` is {lean}`T`. -/
 @[simp]
 theorem mulLeft_compactOperatorMulOppositeStarAlgEquiv_symm (T : compactOperatorIdeal Aᵐᵒᵖ A) :
     mulLeft A ((compactOperatorMulOppositeStarAlgEquiv A).symm T) = T := by
   rw [← coe_compactOperatorMulOppositeStarAlgEquiv_apply, StarAlgEquiv.apply_symm_apply]
 
-/-- The `⋆`-isomorphism `A ≃⋆ₐ[ℂ] K_A(A)` is isometric. -/
+/-- The $`\star`-isomorphism $`A \simeq_{\star_{\mathbb{C}}} K_A(A)` is isometric. -/
 theorem norm_compactOperatorMulOppositeStarAlgEquiv (a : A) :
     ‖compactOperatorMulOppositeStarAlgEquiv A a‖ = ‖a‖ :=
   (congrArg norm (coe_compactOperatorMulOppositeStarAlgEquiv_apply a)).trans (norm_mulLeft a)
@@ -261,16 +276,19 @@ end Compact
 
 section Multiplier
 
-/-- The adjoint identity on the right self-module: `star (T* x) * y = star x * T y`. -/
+/-- The adjoint identity on the right self-module:
+$`\operatorname{star}(T^*(x)) \cdot y = \operatorname{star}(x) \cdot T(y)`. -/
 theorem star_adjoint_apply_mul (T : AdjointableMap Aᵐᵒᵖ A A) (x y : A) :
     star (T.adjoint x) * y = star x * T y := by
   simpa using congrArg unop (T.adjoint_inner_left y x)
 
 variable (A) in
-/-- The `⋆`-isomorphism `L_A(A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A)` between the adjointable operators on the right
-self-module of `A` and its multiplier algebra. It sends `T` to the double centralizer
-`(T, star ∘ T* ∘ star)`; the inverse sends `(L, R)` to `L`, whose adjoint is `star ∘ R ∘ star`.
-It is isometric (`norm_multiplierMulOppositeStarAlgEquiv`). -/
+/-- The $`\star`-isomorphism $`L_A(A) \simeq_{\star_{\mathbb{C}}} \mathcal{M}(\mathbb{C}, A)`
+between the adjointable operators on the right self-module of {lean}`A` and its multiplier algebra.
+It sends $`T` to the double centralizer
+$`(T, \operatorname{star} \circ T^* \circ \operatorname{star})`; the inverse sends $`(L, R)` to
+$`L`, whose adjoint is $`\operatorname{star} \circ R \circ \operatorname{star}`. It is isometric
+({forward}`norm_multiplierMulOppositeStarAlgEquiv`). -/
 noncomputable def multiplierMulOppositeStarAlgEquiv :
     AdjointableMap Aᵐᵒᵖ A A ≃⋆ₐ[ℂ] 𝓜(ℂ, A) where
   toFun T := .ofAdjoint T.toContinuousLinearMap T.adjoint.toContinuousLinearMap
@@ -304,29 +322,31 @@ theorem multiplierMulOppositeStarAlgEquiv_symm_apply (m : 𝓜(ℂ, A)) (x : A) 
     (multiplierMulOppositeStarAlgEquiv A).symm m x = m.fst x :=
   (rfl)
 
-/-- The adjoint of the adjointable operator corresponding to a double centralizer `(L, R)` is
-`star ∘ R ∘ star`. -/
+/-- The adjoint of the adjointable operator corresponding to a double centralizer $`(L, R)` is
+$`\operatorname{star} \circ R \circ \operatorname{star}`. -/
 @[simp]
 theorem adjoint_multiplierMulOppositeStarAlgEquiv_symm_apply (m : 𝓜(ℂ, A)) (x : A) :
     ((multiplierMulOppositeStarAlgEquiv A).symm m).adjoint x = star (m.snd (star x)) :=
   -- The adjoint field of the inverse is by construction `(star m).fst`.
   adjoint_mk_apply _ _ _ x
 
-/-- The `⋆`-isomorphism `L_A(A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A)` is isometric. -/
+/-- The $`\star`-isomorphism $`L_A(A) \simeq_{\star_{\mathbb{C}}} \mathcal{M}(\mathbb{C}, A)` is
+isometric. -/
 @[simp]
 theorem norm_multiplierMulOppositeStarAlgEquiv (T : AdjointableMap Aᵐᵒᵖ A A) :
     ‖multiplierMulOppositeStarAlgEquiv A T‖ = ‖T‖ := by
   rw [← DoubleCentralizer.norm_fst, multiplierMulOppositeStarAlgEquiv_fst,
     norm_toContinuousLinearMap]
 
-/-- `L_A(A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A)` sends left multiplication by `a` to the canonical image of `a`. -/
+/-- $`L_A(A) \simeq_{\star_{\mathbb{C}}} \mathcal{M}(\mathbb{C}, A)` sends left multiplication by
+{lean}`a` to the canonical image of {lean}`a`. -/
 @[simp]
 theorem multiplierMulOppositeStarAlgEquiv_mulLeft (a : A) :
     multiplierMulOppositeStarAlgEquiv A (mulLeft A a) = (a : 𝓜(ℂ, A)) :=
   DoubleCentralizer.ext_fst fun _ ↦ by simp
 
-/-- Under `L_A(A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A)`, the module-compact operators `K_A(A)` correspond to the image
-of `A` in its multiplier algebra. -/
+/-- Under $`L_A(A) \simeq_{\star_{\mathbb{C}}} \mathcal{M}(\mathbb{C}, A)`, the module-compact
+operators $`K_A(A)` correspond to the image of {lean}`A` in its multiplier algebra. -/
 theorem mem_compactOperator_mulOpposite_iff_multiplierMulOppositeStarAlgEquiv
     {T : AdjointableMap Aᵐᵒᵖ A A} :
     T ∈ compactOperator Aᵐᵒᵖ A A ↔

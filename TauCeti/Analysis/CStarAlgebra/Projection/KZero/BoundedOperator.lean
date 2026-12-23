@@ -15,17 +15,19 @@ import TauCeti.Analysis.Normed.Lp.Shift
 import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Swindle
 import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.TracePairing
 
+set_option doc.verso true
+
 /-!
 # The projection monoid and K₀ of bounded operators
 
-For an infinite-dimensional Hilbert space `H`, the identity class in `V(B(H))` is nonzero
-and satisfies `[1] + [1] = [1]`. Thus cancellation fails. In the Grothendieck group every
+For an infinite-dimensional Hilbert space $`H`, the identity class in $`V(B(H))` is nonzero
+and satisfies $`[1] + [1] = [1]`. Thus cancellation fails. In the Grothendieck group every
 class vanishes, including classes of finite-rank projections. This vanishing is one input to
 the index isomorphism for the extension by compact operators.
 
-The countable amplification `lp.ampliationStarAlgHom` splits into the original operator on
+The countable amplification {name}`lp.ampliationStarAlgHom` splits into the original operator on
 the first coordinate and the same amplification on the tail. Transporting this splitting to
-`H` gives the shift argument of B. Blackadar, *K-Theory for Operator Algebras*, second edition,
+$`H` gives the shift argument of B. Blackadar, _K-Theory for Operator Algebras_, second edition,
 Proposition 12.2.1 and Corollary 12.2.3. In positive finite dimension the ordinary trace detects
 the identity class.
 -/
@@ -72,7 +74,7 @@ theorem exists_starAlgHom_continuousLinearMap_eq_add
     ext i
     cases i <;> simp [φ, hs', hs, ht', t, lp.ampliationStarAlgHom_apply, lp.single_apply]
 
-/-- In zero or infinite dimension, the identity matrix of any finite size over `B(H)` has
+/-- In zero or infinite dimension, the identity matrix of any finite size over $`B(H)` has
 the same projection class as its double. -/
 theorem ProjectionMonoid.mk_one_add_mk_one_continuousLinearMap
     {m : Type*} [Fintype m] [DecidableEq m] (hH : Subsingleton H ∨ ¬ FiniteDimensional 𝕜 H) :
@@ -96,7 +98,7 @@ theorem not_hasProjectionCancellation_continuousLinearMap (hH : ¬ FiniteDimensi
   exact one_ne_zero ((ProjectionMonoid.mk_eq_zero_iff _).mp
     (add_right_cancel (h.trans (zero_add _).symm)))
 
-/-- The projection `K₀` of bounded operators vanishes exactly in zero or infinite dimension. -/
+/-- The projection $`K_0` of bounded operators vanishes exactly in zero or infinite dimension. -/
 theorem ProjectionKZero.subsingleton_continuousLinearMap_iff :
     Subsingleton (ProjectionKZero (H →L[𝕜] H)) ↔ Subsingleton H ∨ ¬ FiniteDimensional 𝕜 H := by
   constructor
@@ -116,7 +118,7 @@ theorem ProjectionKZero.subsingleton_continuousLinearMap_iff :
       exists_starAlgHom_continuousLinearMap_eq_add hH
     exact subsingleton_of_isometries (φ := NonUnitalStarRingHom.ofClass φ) hs ht hst hφ
 
-/-- The same vanishing criterion for operator `K₀` defined through the forced unitization. -/
+/-- The same vanishing criterion for operator $`K_0` defined through the forced unitization. -/
 theorem UnitizationKZero.subsingleton_continuousLinearMap_iff :
     Subsingleton (UnitizationKZero 𝕜 (H →L[𝕜] H)) ↔ Subsingleton H ∨ ¬ FiniteDimensional 𝕜 H :=
   (unitalEquiv 𝕜 (H →L[𝕜] H)).toEquiv.subsingleton_congr.trans

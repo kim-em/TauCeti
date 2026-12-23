@@ -9,54 +9,62 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Order
 public import TauCeti.Analysis.CStarAlgebra.Module.Orthogonal
 
 import TauCeti.Analysis.CStarAlgebra.Module.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and ranges of adjointable operators
 
-For an adjointable operator `T : E → F` between Hilbert C⋆-modules, this file bundles the kernel
-and the range of `T` as C⋆-submodules and relates them through orthogonal complements and the
-modulus `|T| = √(T* T)`:
+For an adjointable operator $`T : E \to F` between Hilbert C⋆-modules, this file bundles the kernel
+and the range of $`T` as C⋆-submodules and relates them through orthogonal complements and the
+modulus $`|T| = \sqrt{T^* T}`:
 
-* `ker T = (range T*)ᗮ` and `ker T* = (range T)ᗮ`, so `closure (range T*) ≤ (ker T)ᗮ`;
-* for complete `E`, the ranges of `T*`, of `T* T` and of `|T|` have the same closure;
-* for complete `E` and `F`, `T` is surjective if and only if `T T*` is invertible, if and only if
-  `T` has an adjointable right inverse.
+* $`\ker T = (\operatorname{range} T^*)^\perp` and $`\ker T^* = (\operatorname{range} T)^\perp`, so
+  $`\overline{\operatorname{range} T^*} \le (\ker T)^\perp`;
+* for complete $`E`, the ranges of $`T^*`, of $`T^* T` and of $`|T|` have the same closure;
+* for complete $`E` and $`F`, $`T` is surjective if and only if $`T T^*` is invertible, if and only
+  if $`T` has an adjointable right inverse.
 
-The surjectivity criterion rests on the open mapping theorem, which makes `T*` and then `T T*`
+The surjectivity criterion rests on the open mapping theorem, which makes $`T^*` and then $`T T^*`
 bounded below, and on the fact that a bounded-below normal operator is invertible.
 
-These are the first steps of the closed-range theorem and of the polar decomposition of
-adjointable operators. Unlike in Hilbert space, `closure (range T*)` can be strictly smaller than
-`(ker T)ᗮ`: multiplication by `t` on `C([0, 1])`, as a module over itself, is self-adjoint and
-injective, but its range is not dense.
+These are the first steps of the closed-range theorem and of the polar decomposition of adjointable
+operators. Unlike in Hilbert space, $`\overline{\operatorname{range} T^*}` can be strictly smaller
+than $`(\ker T)^\perp`: multiplication by $`t` on $`C([0, 1])`, as a module over itself, is
+self-adjoint and injective, but its range is not dense.
 
 ## Main declarations
 
-* `TauCeti.AdjointableMap.kerSubmodule`, `TauCeti.AdjointableMap.rangeSubmodule`: the kernel and
-  the range of an adjointable operator as C⋆-submodules.
-* `TauCeti.AdjointableMap.kerSubmodule_eq_orthogonal_rangeSubmodule_adjoint`,
-  `kerSubmodule_adjoint_eq_orthogonal_rangeSubmodule`: kernels are orthogonal complements of the
-  ranges of the adjoints.
-* `TauCeti.AdjointableMap.topologicalClosure_rangeSubmodule_adjoint_le_orthogonal_kerSubmodule`:
-  `closure (range T*) ≤ (ker T)ᗮ`.
-* `TauCeti.AdjointableMap.adjoint_apply_mem_closure_range_adjoint_comp_self`: `T* y` is a limit of
-  vectors `T* T x`, through the estimate `‖(1 - T* T (T* T + ε)⁻¹) T*‖ ≤ √ε / 2`.
-* `TauCeti.AdjointableMap.topologicalClosure_rangeSubmodule_adjoint_comp_self`,
-  `topologicalClosure_rangeSubmodule_abs`: `closure (range (T* T)) = closure (range T*)` and
-  `closure (range |T|) = closure (range T*)`; in particular `|T|` has dense range exactly when `T*`
-  does (`denseRange_abs_iff`).
-* `TauCeti.AdjointableMap.isUnit_iff_exists_antilipschitzWith`: a normal adjointable operator is
-  invertible if and only if it is bounded below.
-* `TauCeti.AdjointableMap.exists_antilipschitzWith_adjoint_of_surjective`,
-  `antilipschitzWith_adjoint_comp_self`: the adjoint of a surjective map is bounded below, and
-  `T* T` is bounded below whenever `T` is.
-* `TauCeti.AdjointableMap.isStrictlyPositive_self_comp_adjoint_iff_surjective`,
-  `surjective_iff_exists_comp_eq_id`: `T` is surjective if and only if `T T*` is strictly
-  positive, if and only if `T` has an adjointable right inverse.
+* {forward}`TauCeti.AdjointableMap.kerSubmodule`, {forward}`TauCeti.AdjointableMap.rangeSubmodule`:
+  the kernel and the range of an adjointable operator as C⋆-submodules.
+* {forward}`TauCeti.AdjointableMap.kerSubmodule_eq_orthogonal_rangeSubmodule_adjoint`,
+  {forward (full := TauCeti.AdjointableMap.kerSubmodule_adjoint_eq_orthogonal_rangeSubmodule)}`kerSubmodule_adjoint_eq_orthogonal_rangeSubmodule`:
+  kernels are orthogonal complements of the ranges of the adjoints.
+* {forward}`TauCeti.AdjointableMap.topologicalClosure_rangeSubmodule_adjoint_le_orthogonal_kerSubmodule`:
+  $`\overline{\operatorname{range} T^*} \le (\ker T)^\perp`.
+* {forward}`TauCeti.AdjointableMap.adjoint_apply_mem_closure_range_adjoint_comp_self`: $`T^* y` is a
+  limit of vectors $`T^* T x`, through the estimate
+  $`\|(1 - T^* T (T^* T + \varepsilon)^{-1}) T^*\| \le \sqrt{\varepsilon} / 2`.
+* {forward}`TauCeti.AdjointableMap.topologicalClosure_rangeSubmodule_adjoint_comp_self`,
+  {forward (full := TauCeti.AdjointableMap.topologicalClosure_rangeSubmodule_abs)}`topologicalClosure_rangeSubmodule_abs`:
+  $`\overline{\operatorname{range}(T^* T)} = \overline{\operatorname{range} T^*}` and
+  $`\overline{\operatorname{range} |T|} = \overline{\operatorname{range} T^*}`; in particular $`|T|`
+  has dense range exactly when $`T^*` does
+  ({forward (full := TauCeti.AdjointableMap.denseRange_abs_iff)}`denseRange_abs_iff`).
+* {forward}`TauCeti.AdjointableMap.isUnit_iff_exists_antilipschitzWith`: a normal adjointable
+  operator is invertible if and only if it is bounded below.
+* {forward}`TauCeti.AdjointableMap.exists_antilipschitzWith_adjoint_of_surjective`,
+  {forward (full := TauCeti.AdjointableMap.antilipschitzWith_adjoint_comp_self)}`antilipschitzWith_adjoint_comp_self`:
+  the adjoint of a surjective map is bounded below, and $`T^* T` is bounded below whenever $`T` is.
+* {forward}`TauCeti.AdjointableMap.isStrictlyPositive_self_comp_adjoint_iff_surjective`,
+  {forward (full := TauCeti.AdjointableMap.surjective_iff_exists_comp_eq_id)}`surjective_iff_exists_comp_eq_id`:
+  $`T` is surjective if and only if $`T T^*` is strictly positive, if and only if $`T` has an
+  adjointable right inverse.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 3.
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 3.
 -/
 
 public section
@@ -108,7 +116,7 @@ theorem coe_rangeSubmodule (T : AdjointableMap A E F) :
     (T.rangeSubmodule : Set F) = Set.range T :=
   Set.ext fun _ ↦ mem_rangeSubmodule
 
-/-- The kernel of `T` is the orthogonal complement of the range of `T*`. -/
+/-- The kernel of {lean}`T` is the orthogonal complement of the range of $`T^*`. -/
 theorem kerSubmodule_eq_orthogonal_rangeSubmodule_adjoint (T : AdjointableMap A E F) :
     T.kerSubmodule = T.adjoint.rangeSubmodule.orthogonal := by
   ext x
@@ -118,20 +126,21 @@ theorem kerSubmodule_eq_orthogonal_rangeSubmodule_adjoint (T : AdjointableMap A 
   rw [← CStarModule.inner_self (A := A)]
   exact h (T x)
 
-/-- The kernel of `T*` is the orthogonal complement of the range of `T`. -/
+/-- The kernel of $`T^*` is the orthogonal complement of the range of {lean}`T`. -/
 theorem kerSubmodule_adjoint_eq_orthogonal_rangeSubmodule (T : AdjointableMap A E F) :
     T.adjoint.kerSubmodule = T.rangeSubmodule.orthogonal := by
   rw [kerSubmodule_eq_orthogonal_rangeSubmodule_adjoint, adjoint_adjoint]
 
 variable [StarOrderedRing A] in
-/-- The closure of the range of `T*` lies in the orthogonal complement of the kernel of `T`. -/
+/-- The closure of the range of $`T^*` lies in the orthogonal complement of the kernel of {lean}`T`.
+-/
 theorem topologicalClosure_rangeSubmodule_adjoint_le_orthogonal_kerSubmodule
     (T : AdjointableMap A E F) :
     T.adjoint.rangeSubmodule.topologicalClosure ≤ T.kerSubmodule.orthogonal := by
   rw [kerSubmodule_eq_orthogonal_rangeSubmodule_adjoint]
   exact CStarSubmodule.topologicalClosure_le_orthogonal_orthogonal _
 
-/-- The kernel of `T* T` is the kernel of `T`. -/
+/-- The kernel of $`T^* T` is the kernel of {lean}`T`. -/
 @[simp]
 theorem kerSubmodule_adjoint_comp_self (T : AdjointableMap A E F) :
     (T.adjoint.comp T).kerSubmodule = T.kerSubmodule := by
@@ -141,7 +150,7 @@ theorem kerSubmodule_adjoint_comp_self (T : AdjointableMap A E F) :
   rw [← CStarModule.inner_self (A := A), ← adjoint_inner_right, h,
     CStarModule.inner_zero_right]
 
-/-! ### Closures of the ranges of `T*`, `T* T` and `|T|` -/
+/-! ### Closures of the ranges of $`T^*`, $`T^* T` and $`|T|` -/
 
 section Closure
 
@@ -152,9 +161,10 @@ private theorem continuousOn_inv_add (a : AdjointableMap A E E) (ha : 0 ≤ a) {
   (continuousOn_id.add continuousOn_const).inv₀ fun _ ht ↦
     (add_pos_of_nonneg_of_pos (spectrum_nonneg_of_nonneg ha ht) hε).ne'
 
-/-- **Approximating `T*` by `T* T`.** For `ε > 0`, the operator
-`T* T (T* T + ε)⁻¹ T*`, which factors through `T* T`, is within `√ε / 2` of `T*`; here
-`(T* T + ε)⁻¹` is the continuous functional calculus of `t ↦ (t + ε)⁻¹` at `T* T`. -/
+/-- *Approximating $`T^*` by $`T^* T`.* For $`\varepsilon > 0`, the operator
+$`T^* T (T^* T + \varepsilon)^{-1} T^*`, which factors through $`T^* T`, is within
+$`\sqrt{\varepsilon} / 2` of $`T^*`; here $`(T^* T + \varepsilon)^{-1}` is the continuous functional
+calculus of $`t \mapsto (t + \varepsilon)^{-1}` at $`T^* T`. -/
 theorem norm_adjoint_sub_adjoint_comp_self_mul_cfc_inv_add_comp_adjoint_le
     (T : AdjointableMap A E F) {ε : ℝ} (hε : 0 < ε) :
     ‖T.adjoint - (T.adjoint.comp T * cfc (fun t : ℝ ↦ (t + ε)⁻¹) (T.adjoint.comp T)).comp
@@ -202,7 +212,7 @@ theorem norm_adjoint_sub_adjoint_comp_self_mul_cfc_inv_add_comp_adjoint_le
   · rw [div_le_div_iff₀ (by positivity) (by positivity)]
     nlinarith [sq_nonneg (t - ε), mul_pos hε hε]
 
-/-- Every vector `T* y` is a limit of vectors `T* T x`. -/
+/-- Every vector $`T^* y` is a limit of vectors $`T^* T x`. -/
 theorem adjoint_apply_mem_closure_range_adjoint_comp_self (T : AdjointableMap A E F) (y : F) :
     T.adjoint y ∈ closure (Set.range (T.adjoint.comp T)) := by
   set a := T.adjoint.comp T
@@ -225,7 +235,7 @@ theorem adjoint_apply_mem_closure_range_adjoint_comp_self (T : AdjointableMap A 
         gcongr
         exact norm_adjoint_sub_adjoint_comp_self_mul_cfc_inv_add_comp_adjoint_le T hε
 
-/-- The ranges of `T* T` and of `T*` have the same closure. -/
+/-- The ranges of $`T^* T` and of $`T^*` have the same closure. -/
 theorem topologicalClosure_rangeSubmodule_adjoint_comp_self (T : AdjointableMap A E F) :
     (T.adjoint.comp T).rangeSubmodule.topologicalClosure =
       T.adjoint.rangeSubmodule.topologicalClosure := by
@@ -239,7 +249,7 @@ theorem topologicalClosure_rangeSubmodule_adjoint_comp_self (T : AdjointableMap 
     rw [← SetLike.mem_coe, CStarSubmodule.coe_topologicalClosure, coe_rangeSubmodule]
     exact adjoint_apply_mem_closure_range_adjoint_comp_self T y
 
-/-- The ranges of the modulus `|T|` and of `T*` have the same closure. -/
+/-- The ranges of the modulus $`|T|` and of $`T^*` have the same closure. -/
 theorem topologicalClosure_rangeSubmodule_abs (T : AdjointableMap A E F) :
     T.abs.rangeSubmodule.topologicalClosure = T.adjoint.rangeSubmodule.topologicalClosure := by
   have h := topologicalClosure_rangeSubmodule_adjoint_comp_self T.abs
@@ -247,7 +257,7 @@ theorem topologicalClosure_rangeSubmodule_abs (T : AdjointableMap A E F) :
   rw [hs, ← mul_def, abs_mul_abs] at h
   rw [← h, topologicalClosure_rangeSubmodule_adjoint_comp_self]
 
-/-- The modulus `|T|` of an adjointable map has dense range if and only if `T*` does. -/
+/-- The modulus $`|T|` of an adjointable map has dense range if and only if $`T^*` does. -/
 theorem denseRange_abs_iff {T : AdjointableMap A E F} :
     DenseRange T.abs ↔ DenseRange T.adjoint := by
   have h := congrArg ((↑) : CStarSubmodule A E → Set E) (topologicalClosure_rangeSubmodule_abs T)
@@ -308,8 +318,10 @@ theorem isUnit_iff_exists_antilipschitzWith [CompleteSpace E] (T : AdjointableMa
     nlinarith [norm_nonneg (cfc f T x), norm_nonneg x]
   linarith
 
-/-- If an adjointable map `T` is bounded below with constant `K`, then `T* T` is bounded below with
-constant `K²`: `‖x‖² ≤ K² ‖⟪T x, T x⟫_A‖ = K² ‖⟪x, T* T x⟫_A‖ ≤ K² ‖x‖ ‖T* T x‖`. -/
+/-- If an adjointable map {lean}`T` is bounded below with constant {lean}`K`, then $`T^* T` is
+bounded below with constant $`K^2`:
+$`\|x\|^2 \le K^2 \|\langle T x, T x\rangle_A\| = K^2 \|\langle x, T^* T x\rangle_A\| \le K^2 \|x\| \|T^* T x\|`.
+-/
 theorem antilipschitzWith_adjoint_comp_self (T : AdjointableMap A E F) {K : NNReal}
     (hK : AntilipschitzWith K T) : AntilipschitzWith (K ^ 2) (T.adjoint.comp T) := by
   refine AddMonoidHomClass.antilipschitz_of_bound _ fun x ↦ ?_
@@ -326,8 +338,8 @@ theorem antilipschitzWith_adjoint_comp_self (T : AdjointableMap A E F) {K : NNRe
   nlinarith [mul_nonneg (K ^ 2 : NNReal).coe_nonneg (norm_nonneg (T.adjoint.comp T x))]
 
 /-- The adjoint of a surjective adjointable map between complete Hilbert C⋆-modules is bounded
-below. By the open mapping theorem every `z` is `S x` with `‖x‖ ≤ C ‖z‖`, so
-`‖z‖² = ‖⟪x, S* z⟫_A‖ ≤ C ‖z‖ ‖S* z‖`. -/
+below. By the open mapping theorem every $`z` is $`S(x)` with $`\|x\| \le C \|z\|`, so
+$`\|z\|^2 = \|\langle x, S^* z\rangle_A\| \le C \|z\| \|S^* z\|`. -/
 theorem exists_antilipschitzWith_adjoint_of_surjective [CompleteSpace E] [CompleteSpace F]
     {S : AdjointableMap A E F} (hS : Function.Surjective S) :
     ∃ K, AntilipschitzWith K S.adjoint := by
@@ -344,8 +356,9 @@ theorem exists_antilipschitzWith_adjoint_of_surjective [CompleteSpace E] [Comple
       _ = C * ‖S.adjoint z‖ * ‖z‖ := by ring
   nlinarith [mul_nonneg hC.le (norm_nonneg (S.adjoint z))]
 
-/-- An adjointable map `S : E → F` between complete Hilbert C⋆-modules is surjective if and only if
-`S ∘ S*` is strictly positive, that is positive and invertible, in the C⋆-algebra `L_A(F)`. -/
+/-- An adjointable map $`S : E \to F` between complete Hilbert C⋆-modules is surjective if and only
+if $`S \circ S^*` is strictly positive, that is positive and invertible, in the C⋆-algebra
+$`L_A(F)`. -/
 theorem isStrictlyPositive_self_comp_adjoint_iff_surjective [CompleteSpace E] [CompleteSpace F]
     {S : AdjointableMap A E F} :
     IsStrictlyPositive (S.comp S.adjoint) ↔ Function.Surjective S := by

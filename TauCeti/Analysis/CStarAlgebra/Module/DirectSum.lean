@@ -9,47 +9,51 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import TauCeti.Analysis.CStarAlgebra.Module.FiniteFamily
 import TauCeti.Analysis.CStarAlgebra.Module.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert direct sums of Hilbert C⋆-modules
 
-For a family `E i` of Hilbert C⋆-modules over a C⋆-algebra `A`, indexed by an arbitrary type, the
-*Hilbert direct sum* `TauCeti.HilbertDirectSum A E` consists of the families `x` with `x i : E i`
-for which the series `∑ i, ⟪x i, x i⟫_A` converges unconditionally in the norm of `A`, that is,
-for which the net of its finite partial sums converges. Its inner product is
-`⟪x, y⟫_A = ∑' i, ⟪x i, y i⟫_A`, and it is again a Hilbert C⋆-module over `A`, complete when every
-`E i` is.
+For a family $`E(i)` of Hilbert C⋆-modules over a C⋆-algebra $`A`, indexed by an arbitrary type, the
+_Hilbert direct sum_ {forward}`TauCeti.HilbertDirectSum` $`A` $`E` consists of the families $`x`
+with $`x(i) \in E(i)` for which the series $`\sum_i \langle x(i), x(i)\rangle_A` converges
+unconditionally in the norm of $`A`, that is, for which the net of its finite partial sums
+converges. Its inner product is $`\langle x, y\rangle_A = \sum_i \langle x(i), y(i)\rangle_A`, and
+it is again a Hilbert C⋆-module over $`A`, complete when every $`E(i)` is.
 
-The condition is convergence of a series in `A`, not of the scalar series `∑ i, ‖x i‖ ^ 2`:
+The condition is convergence of a series in $`A`, not of the scalar series $`\sum_i \|x(i)\|^2`:
 over a general C⋆-algebra it is implied by, and not equivalent to, the convergence of the latter,
 and it is not implied by boundedness of the partial sums. All norm estimates therefore go through
-the finite partial sums `∑ i ∈ s, ⟪x i, x i⟫_A`, which the Cauchy–Schwarz and triangle
-inequalities for finite families control.
+the finite partial sums $`\sum_{i \in s} \langle x(i), x(i)\rangle_A`, which the Cauchy–Schwarz and
+triangle inequalities for finite families control.
 
-Finite orthogonal sums are Mathlib's `C⋆ᵐᵒᵈ(A, Π i, E i)`; this file is about arbitrary index
-types. Right Hilbert `B`-modules are the case `A = Bᵐᵒᵖ`, as everywhere for Mathlib's
-`CStarModule`. The Hilbert direct sum of countably many copies of a C⋆-algebra, as a module over
-itself, is the standard Hilbert module of Kasparov's stabilization theorem.
+Finite orthogonal sums are Mathlib's $`C^\star_{\mathrm{mod}}(A, \Pi_i E(i))`; this file is about
+arbitrary index types. Right Hilbert $`B`-modules are the case $`A = B^{mop}`, as everywhere for
+Mathlib's {name}`CStarModule`. The Hilbert direct sum of countably many copies of a C⋆-algebra, as a
+module over itself, is the standard Hilbert module of Kasparov's stabilization theorem.
 
 ## Main declarations
 
-* `TauCeti.HilbertDirectSum`: the Hilbert direct sum of a family of Hilbert C⋆-modules.
-* `TauCeti.HilbertDirectSum.summable_inner`, `TauCeti.HilbertDirectSum.hasSum_inner`,
-  `TauCeti.HilbertDirectSum.inner_def`: the series `∑ i, ⟪x i, y i⟫_A` converges, and its sum is
-  the inner product.
-* `TauCeti.HilbertDirectSum.instCStarModule`, `TauCeti.HilbertDirectSum.instCompleteSpace`: the
-  Hilbert direct sum is a Hilbert C⋆-module, complete when its summands are.
-* `TauCeti.HilbertDirectSum.norm_sum_inner_self_le`,
-  `TauCeti.HilbertDirectSum.norm_le_of_forall_norm_sum_inner_self_le`: the norm is controlled by
-  the finite partial sums of `∑ i, ⟪x i, x i⟫_A`, and conversely.
-* `TauCeti.HilbertDirectSum.single`: the inclusion of a summand, a linear isometry, with
-  `TauCeti.HilbertDirectSum.inner_single_left` and `TauCeti.HilbertDirectSum.inner_single_right`
-  relating it to the coordinates.
+* {forward}`TauCeti.HilbertDirectSum`: the Hilbert direct sum of a family of Hilbert C⋆-modules.
+* {forward}`TauCeti.HilbertDirectSum.summable_inner`,
+  {forward}`TauCeti.HilbertDirectSum.hasSum_inner`, {forward}`TauCeti.HilbertDirectSum.inner_def`:
+  the series $`\sum_i \langle x(i), y(i)\rangle_A` converges, and its sum is the inner product.
+* {forward}`TauCeti.HilbertDirectSum.instCStarModule`,
+  {forward}`TauCeti.HilbertDirectSum.instCompleteSpace`: the Hilbert direct sum is a Hilbert
+  C⋆-module, complete when its summands are.
+* {forward}`TauCeti.HilbertDirectSum.norm_sum_inner_self_le`,
+  {forward}`TauCeti.HilbertDirectSum.norm_le_of_forall_norm_sum_inner_self_le`: the norm is
+  controlled by the finite partial sums of $`\sum_i \langle x(i), x(i)\rangle_A`, and conversely.
+* {forward}`TauCeti.HilbertDirectSum.single`: the inclusion of a summand, a linear isometry, with
+  {forward}`TauCeti.HilbertDirectSum.inner_single_left` and
+  {forward}`TauCeti.HilbertDirectSum.inner_single_right` relating it to the coordinates.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -60,16 +64,17 @@ open scoped InnerProductSpace
 
 namespace TauCeti
 
-/-- The Hilbert direct sum of a family `E i` of Hilbert C⋆-modules over `A`: the families `x`
-with `x i : E i` for which `∑ i, ⟪x i, x i⟫_A` converges unconditionally in `A`, that is, the net
-of its finite partial sums converges. For a C⋆-algebra `A` this is convergence in norm; it is
-not the condition that `∑ i, ‖x i‖ ^ 2` converges. The inner product is
-`⟪x, y⟫_A = ∑' i, ⟪x i, y i⟫_A` (`TauCeti.HilbertDirectSum.inner_def`). -/
+/-- The Hilbert direct sum of a family $`E(i)` of Hilbert C⋆-modules over {lean}`A`: the families
+$`x` with $`x(i) \in E(i)` for which $`\sum_i \langle x(i), x(i)\rangle_A` converges unconditionally
+in {lean}`A`, that is, the net of its finite partial sums converges. For a C⋆-algebra {lean}`A` this
+is convergence in norm; it is not the condition that $`\sum_i \|x(i)\|^2` converges. The inner
+product is $`\langle x, y\rangle_A = \sum_i \langle x(i), y(i)\rangle_A`
+({forward}`TauCeti.HilbertDirectSum.inner_def`). -/
 structure HilbertDirectSum (A : Type*) {ι : Type*} (E : ι → Type*) [AddCommMonoid A]
     [TopologicalSpace A] [∀ i, Inner A (E i)] where
   /-- The family of coordinates of an element of the Hilbert direct sum. -/
   toFun : ∀ i, E i
-  /-- The diagonal inner products of the coordinates are summable in `A`. -/
+  /-- The diagonal inner products of the coordinates are summable in {lean}`A`. -/
   summable_inner_self' : Summable fun i ↦ ⟪toFun i, toFun i⟫_A
 
 namespace HilbertDirectSum
@@ -160,9 +165,9 @@ variable [StarOrderedRing A]
 
 /-! ### Summability of the inner products, and addition -/
 
-/-- For two elements of the Hilbert direct sum the series `∑ i, ⟪x i, y i⟫_A` converges
-unconditionally in norm. Its sum is the inner product `⟪x, y⟫_A`
-(`TauCeti.HilbertDirectSum.hasSum_inner`). -/
+/-- For two elements of the Hilbert direct sum the series $`\sum_i \langle x(i), y(i)\rangle_A`
+converges unconditionally in norm. Its sum is the inner product {lean}`⟪x, y⟫_A`
+({forward}`TauCeti.HilbertDirectSum.hasSum_inner`). -/
 theorem summable_inner (x y : HilbertDirectSum A E) : Summable fun i ↦ ⟪x i, y i⟫_A := by
   classical
   rw [summable_iff_vanishing_norm]
@@ -212,12 +217,14 @@ instance : Module ℂ (HilbertDirectSum A E) :=
 
 /-! ### The Hilbert C⋆-module structure -/
 
-/-- The norm of the Hilbert direct sum, `‖x‖ = √‖∑' i, ⟪x i, x i⟫_A‖`. -/
+/-- The norm of the Hilbert direct sum,
+$`\|x\| = \sqrt{\left\|\sum_i \langle x(i), x(i)\rangle_A\right\|}`. -/
 noncomputable instance instNorm : Norm (HilbertDirectSum A E) where
   norm x := √‖∑' i, ⟪x i, x i⟫_A‖
 
-/-- The Hilbert direct sum of a family of Hilbert C⋆-modules over `A` is a Hilbert C⋆-module
-over `A`, with inner product `⟪x, y⟫_A = ∑' i, ⟪x i, y i⟫_A` and the coordinatewise action. -/
+/-- The Hilbert direct sum of a family of Hilbert C⋆-modules over {lean}`A` is a Hilbert C⋆-module
+over {lean}`A`, with inner product $`\langle x, y\rangle_A = \sum_i \langle x(i), y(i)\rangle_A` and
+the coordinatewise action. -/
 noncomputable instance instCStarModule : CStarModule A (HilbertDirectSum A E) where
   inner x y := ∑' i, ⟪x i, y i⟫_A
   inner_add_right {x y z} := (x.summable_inner (y + z)).hasSum.unique <| by
@@ -242,7 +249,7 @@ noncomputable instance instCStarModule : CStarModule A (HilbertDirectSum A E) wh
   norm_eq_sqrt_norm_inner_self _ := rfl
 
 /-- The inner product of the Hilbert direct sum is the sum of the inner products of the
-coordinates. The series converges by `TauCeti.HilbertDirectSum.summable_inner`. -/
+coordinates. The series converges by {name}`TauCeti.HilbertDirectSum.summable_inner`. -/
 theorem inner_def (x y : HilbertDirectSum A E) : ⟪x, y⟫_A = ∑' i, ⟪x i, y i⟫_A := (rfl)
 
 /-- The inner products of the coordinates of two elements of the Hilbert direct sum sum to their
@@ -258,20 +265,22 @@ noncomputable instance instNormedSpace : NormedSpace ℂ (HilbertDirectSum A E) 
 
 /-! ### Finite partial sums and coordinates -/
 
-/-- The finite partial sums of `∑ i, ⟪x i, x i⟫_A` are bounded by its sum `⟪x, x⟫_A`. -/
+/-- The finite partial sums of $`\sum_i \langle x(i), x(i)\rangle_A` are bounded by its sum
+{lean}`⟪x, x⟫_A`. -/
 theorem sum_inner_self_le (x : HilbertDirectSum A E) (s : Finset ι) :
     ∑ i ∈ s, ⟪x i, x i⟫_A ≤ ⟪x, x⟫_A :=
   sum_le_hasSum s (fun _ _ ↦ CStarModule.inner_self_nonneg) (hasSum_inner x x)
 
-/-- The finite partial sums of `∑ i, ⟪x i, x i⟫_A` have norm at most `‖x‖ ^ 2`. -/
+/-- The finite partial sums of $`\sum_i \langle x(i), x(i)\rangle_A` have norm at most $`\|x\|^2`.
+-/
 theorem norm_sum_inner_self_le (x : HilbertDirectSum A E) (s : Finset ι) :
     ‖∑ i ∈ s, ⟪x i, x i⟫_A‖ ≤ ‖x‖ ^ 2 := by
   rw [CStarModule.norm_sq_eq A]
   exact CStarAlgebra.norm_le_norm_of_le_of_nonneg (x.sum_inner_self_le s)
     (Finset.sum_nonneg fun _ _ ↦ CStarModule.inner_self_nonneg)
 
-/-- An element of the Hilbert direct sum has norm at most `C` as soon as every finite partial sum
-of `∑ i, ⟪x i, x i⟫_A` has norm at most `C ^ 2`. -/
+/-- An element of the Hilbert direct sum has norm at most {lean}`C` as soon as every finite partial
+sum of $`\sum_i \langle x(i), x(i)\rangle_A` has norm at most $`C^2`. -/
 theorem norm_le_of_forall_norm_sum_inner_self_le {x : HilbertDirectSum A E} {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ s : Finset ι, ‖∑ i ∈ s, ⟪x i, x i⟫_A‖ ≤ C ^ 2) : ‖x‖ ≤ C := by
   refine abs_le_of_sq_le_sq' ?_ hC |>.2
@@ -296,8 +305,9 @@ section Single
 
 variable [DecidableEq ι]
 
-/-- The inclusion of the `i`-th summand into the Hilbert direct sum, as a linear isometry:
-`single i v` has `i`-th coordinate `v` and all other coordinates zero. -/
+/-- The inclusion of the {lean}`i`-th summand into the Hilbert direct sum, as a linear isometry:
+{forward}`TauCeti.HilbertDirectSum.single` {lean}`i` $`v` has {lean}`i`-th coordinate $`v` and all
+other coordinates zero. -/
 noncomputable def single (i : ι) : E i →ₗᵢ[ℂ] HilbertDirectSum A E where
   toFun v := ⟨Pi.single i v, (CStarModule.hasSum_inner_single i v (Pi.single i v)).summable⟩
   map_add' v w := DFunLike.coe_injective (Pi.single_add i v w)
@@ -310,14 +320,14 @@ theorem coe_single (i : ι) (v : E i) :
     ⇑(single i v : HilbertDirectSum A E) = Pi.single i v :=
   (rfl)
 
-/-- Pairing with the inclusion of the `i`-th summand on the left reads off the `i`-th
+/-- Pairing with the inclusion of the {lean}`i`-th summand on the left reads off the {lean}`i`-th
 coordinate: the inclusion is adjoint to the coordinate projection. -/
 @[simp]
 theorem inner_single_left (i : ι) (v : E i) (x : HilbertDirectSum A E) :
     ⟪single i v, x⟫_A = ⟪v, x i⟫_A :=
   (hasSum_inner (single i v) x).unique (CStarModule.hasSum_inner_single i v x)
 
-/-- Pairing with the inclusion of the `i`-th summand on the right reads off the `i`-th
+/-- Pairing with the inclusion of the {lean}`i`-th summand on the right reads off the {lean}`i`-th
 coordinate. -/
 @[simp]
 theorem inner_single_right (i : ι) (v : E i) (x : HilbertDirectSum A E) :
@@ -338,9 +348,9 @@ end Single
 
 section Complete
 
-/-- If a family `F k` of elements of the Hilbert direct sum is eventually bounded by `C` and
-converges coordinatewise to a family `f`, then the finite partial sums of `∑ i, ⟪f i, f i⟫_A`
-have norm at most `C ^ 2`. -/
+/-- If a family $`F(k)` of elements of the Hilbert direct sum is eventually bounded by {lean}`C` and
+converges coordinatewise to a family {lean}`f`, then the finite partial sums of
+$`\sum_i \langle f(i), f(i)\rangle_A` have norm at most $`C^2`. -/
 private theorem norm_sum_inner_self_le_of_tendsto {κ : Type*} {l : Filter κ} [l.NeBot] {C : ℝ}
     {F : κ → HilbertDirectSum A E} (hCF : ∀ᶠ k in l, ‖F k‖ ≤ C) {f : ∀ i, E i}
     (hf : ∀ i, Tendsto (fun k ↦ F k i) l (𝓝 (f i))) (s : Finset ι) :

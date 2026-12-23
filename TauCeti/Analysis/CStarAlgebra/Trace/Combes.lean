@@ -12,49 +12,57 @@ import Mathlib.Topology.UrysohnsLemma
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Cutdown
 import TauCeti.Analysis.CStarAlgebra.PositiveLinearFunctional.OfRealDual
 
+set_option doc.verso true
+
 /-!
 # Combes's theorem for traces
 
-A trace `τ` on a C⋆-algebra `B` (`TauCeti.IsTrace`) is lower semicontinuous on `B₊` iff it is the
-supremum of the positive functionals below it:
-`τ(x) = sup{ω(x) : ω ∈ B →P[ℂ] ℂ, ω ≤ τ on B₊}` for every `x ∈ B₊`
-(`TauCeti.IsTrace.lowerSemicontinuousOn_iff`). The functionals `ω` are not tracial in general:
+A trace $`\tau` on a C⋆-algebra $`B` ({name}`TauCeti.IsTrace`) is lower semicontinuous on
+$`B_+` iff it is the supremum of the positive functionals below it:
+$`\tau(x) = \sup\{\omega(x) : \omega \in B \to_{P[\mathbb{C}]} \mathbb{C},\ \omega \le \tau \text{ on } B_+\}`
+for every $`x \in B_+` ({forward}`TauCeti.IsTrace.lowerSemicontinuousOn_iff`). The functionals
+$`\omega` are not tracial in general:
 on the compact operators of an infinite-dimensional Hilbert space the canonical trace has no
 nonzero positive tracial functional below it, yet it is the supremum of the functionals
-`x ↦ Tr(ρx)` with `0 ≤ ρ ≤ 1` of finite rank.
+$`x \mapsto \operatorname{Tr}(\rho x)` with $`0 \le \rho \le 1` of finite rank.
 
 A supremum of continuous functions is lower semicontinuous, which gives the reverse implication
-for any `τ : B → ℝ≥0∞` (`TauCeti.lowerSemicontinuousOn_of_forall_eq_iSup`). For the forward
-implication (`TauCeti.IsTrace.eq_iSup_of_lowerSemicontinuousOn`), fix `x ∈ B₊` and `0 < r < τ(x)`
-and separate `x` by Hahn–Banach from the closure of the convex set
-`C = {y : y ≤ z for some z ∈ B₊ with τ(z) ≤ r}`. As `C` contains `-B₊`, the separating real
-functional is positive, and as it is bounded on `{z ∈ B₊ : τ(z) ≤ r}`, a multiple of it lies below
-`τ`; its hermitian part, extended complex-linearly (`PositiveContinuousLinearMap.ofRealDual`), is
-the required `ω`.
+for any $`\tau : B \to [0, \infty]` ({forward}`TauCeti.lowerSemicontinuousOn_of_forall_eq_iSup`).
+For the forward implication ({forward}`TauCeti.IsTrace.eq_iSup_of_lowerSemicontinuousOn`), fix
+$`x \in B_+` and $`0 < r < \tau(x)` and separate $`x` by Hahn–Banach from the closure of the
+convex set $`C = \{y : y \le z \text{ for some } z \in B_+ \text{ with } \tau(z) \le r\}`. As
+$`C` contains $`-B_+`, the separating real functional is positive, and as it is bounded on
+$`\{z \in B_+ : \tau(z) \le r\}`, a multiple of it lies below $`\tau`; its hermitian part,
+extended complex-linearly ({name}`PositiveContinuousLinearMap.ofRealDual`), is the required
+$`\omega`.
 
-That `x` lies outside the closure of `C` is where lower semicontinuity and the trace property
-enter (`TauCeti.IsTrace.exists_nonneg_norm_sub_le_map_le`): if `y ≤ z` with `z ∈ B₊` and
-`‖x - y‖ ≤ ε`, then some `w ∈ B₊` with `‖w - x‖ ≤ 2ε` has `τ(w) ≤ τ(z)`. Indeed, with
-`c = k(x)` for a continuous cut-off `0 ≤ k ≤ 1` vanishing on `[0, ε]` and equal to `1` on
-`[2ε, ∞)`, the element `w = cxc - εc²` satisfies `w ≤ czc` and
-`τ(czc) = τ(z^{1/2}c²z^{1/2}) ≤ τ(z)`. Lower semicontinuity at `x` then keeps `τ > r` on the
-elements `w` built from points `y ∈ C` close to `x`, while `τ(w) ≤ τ(z) ≤ r`.
+That $`x` lies outside the closure of $`C` is where lower semicontinuity and the trace property
+enter ({forward}`TauCeti.IsTrace.exists_nonneg_norm_sub_le_map_le`): if $`y \le z` with
+$`z \in B_+` and $`\|x - y\| \le \varepsilon`, then some $`w \in B_+` with
+$`\|w - x\| \le 2\varepsilon` has $`\tau(w) \le \tau(z)`. Indeed, with $`c = k(x)` for a
+continuous cut-off $`0 \le k \le 1` vanishing on $`[0, \varepsilon]` and equal to $`1` on
+$`[2\varepsilon, \infty)`, the element $`w = cxc - \varepsilon c^2` satisfies $`w \le czc` and
+$`\tau(czc) = \tau(z^{1/2} c^2 z^{1/2}) \le \tau(z)`. Lower semicontinuity at $`x` then keeps
+$`\tau > r` on the elements $`w` built from points $`y \in C` close to $`x`, while
+$`\tau(w) \le \tau(z) \le r`.
 
 ## Main results
 
-* `TauCeti.IsTrace.exists_nonneg_norm_sub_le_map_le`: a positive element within `ε` of an
-  element below `z ∈ B₊` lies within `2ε` of a positive element of trace at most `τ(z)`.
-* `TauCeti.IsTrace.eq_iSup_of_lowerSemicontinuousOn`: a lower semicontinuous trace is the supremum
-  of the positive functionals below it.
-* `TauCeti.lowerSemicontinuousOn_of_forall_eq_iSup`: such a supremum is lower semicontinuous.
-* `TauCeti.IsTrace.lowerSemicontinuousOn_iff`: Combes's theorem for traces.
+* {forward}`TauCeti.IsTrace.exists_nonneg_norm_sub_le_map_le`: a positive element within
+  $`\varepsilon` of an element below $`z \in B_+` lies within $`2\varepsilon` of a positive
+  element of trace at most $`\tau(z)`.
+* {forward}`TauCeti.IsTrace.eq_iSup_of_lowerSemicontinuousOn`: a lower semicontinuous trace is the
+  supremum of the positive functionals below it.
+* {forward}`TauCeti.lowerSemicontinuousOn_of_forall_eq_iSup`: such a supremum is lower
+  semicontinuous.
+* {forward}`TauCeti.IsTrace.lowerSemicontinuousOn_iff`: Combes's theorem for traces.
 
 ## References
 
-* François Combes, *Poids sur une C*-algèbre*, J. Math. Pures Appl. (9) 47 (1968), 57–100.
-* Klaus Thomsen, *An introduction to KMS weights*, arXiv:2204.01125, version of December 2023:
+* François Combes, _Poids sur une C⋆-algèbre_, J. Math. Pures Appl. (9) 47 (1968), 57–100.
+* Klaus Thomsen, _An introduction to KMS weights_, arXiv:2204.01125, version of December 2023:
   Theorem 1.1.1.
-* Johan Kustermans and Stefaan Vaes, *Weight theory for C*-algebraic quantum groups*,
+* Johan Kustermans and Stefaan Vaes, _Weight theory for C⋆-algebraic quantum groups_,
   arXiv:math/9901063: Theorem 1.6.
 -/
 
@@ -70,8 +78,9 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
 
 namespace IsTrace
 
-/-- **Approximate domination.** If `y ≤ z` with `z ∈ B₊` and `x ∈ B₊` lies within `ε` of `y`,
-then some `w ∈ B₊` within `2ε` of `x` satisfies `τ(w) ≤ τ(z)`. -/
+/-- *Approximate domination.* If $`y \le z` with $`z \in B_+` and $`x \in B_+` lies within {lean}`ε`
+of {lean}`y`, then some $`w \in B_+` within $`2\varepsilon` of {lean}`x` satisfies
+$`\tau(w) \le \tau(z)`. -/
 theorem exists_nonneg_norm_sub_le_map_le (hτ : IsTrace τ) {x y z : B} (hx : 0 ≤ x)
     (hz : 0 ≤ z) (hyz : y ≤ z) {ε : ℝ} (hxy : ‖x - y‖ ≤ ε) :
     ∃ w, 0 ≤ w ∧ ‖w - x‖ ≤ 2 * ε ∧ τ w ≤ τ z := by
@@ -117,7 +126,7 @@ theorem exists_nonneg_norm_sub_le_map_le (hτ : IsTrace τ) {x y z : B} (hx : 0 
       rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
       exact hc1
 
-/-- The set `{y : y ≤ z for some z ∈ B₊ with τ(z) ≤ r}` is convex. -/
+/-- The set $`\{y : y \le z \text{ for some } z \in B_+ \text{ with } \tau(z) \le r\}` is convex. -/
 private theorem convex_setOf_le (hτ : IsTrace τ) (r : ℝ≥0∞) :
     Convex ℝ {y : B | ∃ z, 0 ≤ z ∧ τ z ≤ r ∧ y ≤ z} := by
   rintro y₁ ⟨z₁, hz₁, hτ₁, h₁⟩ y₂ ⟨z₂, hz₂, hτ₂, h₂⟩ a b ha hb hab
@@ -137,8 +146,9 @@ private theorem convex_setOf_le (hτ : IsTrace τ) (r : ℝ≥0∞) :
     _ ≤ a * r + b * r := by gcongr
     _ = r := by rw [← add_mul, hab', one_mul]
 
-/-- A real functional below `u > 0` on `{y : y ≤ z for some z ∈ B₊ with τ(z) ≤ r}` is at most
-`(u / r) τ` on `B₊`, since `(r / s) p` lies in that set whenever `τ(p) ≤ s`. -/
+/-- A real functional below $`u > 0` on
+$`\{y : y \le z \text{ for some } z \in B_+ \text{ with } \tau(z) \le r\}` is at most
+$`(u / r) \tau` on $`B_+`, since $`(r / s) p` lies in that set whenever $`\tau(p) \le s`. -/
 private theorem ofReal_div_mul_le (hτ : IsTrace τ) {f : StrongDual ℝ B} {r : ℝ≥0} {u : ℝ}
     (hu : 0 < u) (hf : ∀ y ∈ {y : B | ∃ z, 0 ≤ z ∧ τ z ≤ r ∧ y ≤ z}, f y < u) {p : B}
     (hp : 0 ≤ p) : ENNReal.ofReal (r / u * f p) ≤ τ p := by
@@ -162,8 +172,9 @@ private theorem ofReal_div_mul_le (hτ : IsTrace τ) {f : StrongDual ℝ B} {r :
     _ ≤ ((r / s : ℝ≥0) : ℝ≥0∞) * s := by gcongr
     _ = r := by rw [← ENNReal.coe_mul, div_mul_cancel₀ _ hs₀.ne']
 
-/-- For a lower semicontinuous trace, `x ∈ B₊` lies outside the norm closure of
-`{y : y ≤ z for some z ∈ B₊ with τ(z) ≤ r}` whenever `r < τ(x)`. -/
+/-- For a lower semicontinuous trace, $`x \in B_+` lies outside the norm closure of
+$`\{y : y \le z \text{ for some } z \in B_+ \text{ with } \tau(z) \le r\}` whenever $`r < \tau(x)`.
+-/
 private theorem notMem_closure_le_of_lt (hτ : IsTrace τ)
     (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x}) {x : B} (hx : 0 ≤ x) {r : ℝ≥0∞}
     (hrx : r < τ x) : x ∉ closure {y : B | ∃ z, 0 ≤ z ∧ τ z ≤ r ∧ y ≤ z} := by
@@ -176,8 +187,8 @@ private theorem notMem_closure_le_of_lt (hτ : IsTrace τ)
   have hrw : r < τ w := hball (by rw [dist_eq_norm]; linarith) hw
   exact (hrw.trans_le (hwz.trans hzr)).false
 
-/-- **Separation by a positive functional.** For a lower semicontinuous trace, `x ∈ B₊` and
-`0 < r < τ(x)`, some positive functional `ω ≤ τ` on `B₊` has `r < ω(x)`. -/
+/-- *Separation by a positive functional.* For a lower semicontinuous trace, $`x \in B_+` and
+$`0 < r < \tau(x)`, some positive functional $`\omega \le \tau` on $`B_+` has $`r < \omega(x)`. -/
 private theorem exists_positiveFunctional_lt (hτ : IsTrace τ)
     (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x}) {x : B} (hx : 0 ≤ x) {r : ℝ≥0} (hr : 0 < r)
     (hrx : (r : ℝ≥0∞) < τ x) :
@@ -210,7 +221,7 @@ private theorem exists_positiveFunctional_lt (hτ : IsTrace τ)
       lt_div_iff₀ hu]
     exact mul_lt_mul_of_pos_left hux (NNReal.coe_pos.2 hr)
 
-/-- A lower semicontinuous trace is the supremum of the positive functionals below it on `B₊`. -/
+/-- A lower semicontinuous trace is the supremum of the positive functionals below it on $`B_+`. -/
 theorem eq_iSup_of_lowerSemicontinuousOn (hτ : IsTrace τ)
     (hlsc : LowerSemicontinuousOn τ {x | 0 ≤ x}) {x : B} (hx : 0 ≤ x) :
     τ x = ⨆ (ω : B →P[ℂ] ℂ) (_ : ∀ y : B, 0 ≤ y → ENNReal.ofReal (ω y).re ≤ τ y),
@@ -226,8 +237,8 @@ theorem eq_iSup_of_lowerSemicontinuousOn (hτ : IsTrace τ)
 end IsTrace
 
 omit [StarOrderedRing B] in
-/-- A map `τ : B → ℝ≥0∞` that is, on `B₊`, the supremum of the positive functionals below it is
-lower semicontinuous on `B₊`. -/
+/-- A map $`\tau : B \to \mathbb{R}\ge0\infty` that is, on $`B_+`, the supremum of the positive
+functionals below it is lower semicontinuous on $`B_+`. -/
 theorem lowerSemicontinuousOn_of_forall_eq_iSup
     (h : ∀ x : B, 0 ≤ x → τ x = ⨆ (ω : B →P[ℂ] ℂ)
       (_ : ∀ y : B, 0 ≤ y → ENNReal.ofReal (ω y).re ≤ τ y), ENNReal.ofReal (ω x).re) :
@@ -242,10 +253,11 @@ theorem lowerSemicontinuousOn_of_forall_eq_iSup
   filter_upwards [hF.lowerSemicontinuousWithinAt _ x t ht, self_mem_nhdsWithin] with y hy hy₀
   rwa [h y hy₀]
 
-/-- **Combes's theorem for traces.** A trace is lower semicontinuous on `B₊` iff it is the
-supremum of the positive functionals below it:
-`τ(x) = sup{ω(x) : ω ∈ B →P[ℂ] ℂ, ω ≤ τ on B₊}` for every `x ∈ B₊` (Thomsen [KMS],
-Theorem 1.1.1; Kustermans–Vaes, Theorem 1.6). -/
+/-- *Combes's theorem for traces.* A trace is lower semicontinuous on $`B_+` iff it is the supremum
+of the positive functionals below it:
+$`\tau(x) = \sup\{\omega(x) : \omega \le \tau \text{ on } B_+\}`, with $`\omega` ranging over
+positive linear maps ({name}`PositiveLinearMap`) from $`B` to $`\mathbb{C}` for every $`x \in B_+`
+(Thomsen \[KMS\], Theorem 1.1.1; Kustermans–Vaes, Theorem 1.6). -/
 theorem IsTrace.lowerSemicontinuousOn_iff (hτ : IsTrace τ) :
     LowerSemicontinuousOn τ {x : B | 0 ≤ x} ↔
       ∀ x : B, 0 ≤ x → τ x = ⨆ (ω : B →P[ℂ] ℂ)

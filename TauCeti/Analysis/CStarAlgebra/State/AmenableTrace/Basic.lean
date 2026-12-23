@@ -10,88 +10,99 @@ public import TauCeti.Analysis.CStarAlgebra.State.AmenableTrace.Approximation
 public import TauCeti.Analysis.CStarAlgebra.State.TraceKernel
 public import TauCeti.Analysis.CStarAlgebra.State.Tracial
 import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amenable, quasidiagonal and uniform amenable traces
 
-A tracial state `τ` of a C⋆-algebra `A` is approximated by matrix traces when, for every finite
-set `F ⊆ A` and every `ε > 0`, there is a completely positive contraction `φ : A → M_k` into a
-full matrix algebra `M_k = CStarMatrix (Fin k) (Fin k) ℂ` which is almost multiplicative on `F`
-and whose normalized trace `tr_k ∘ φ` almost recovers `τ`. Measuring the two errors in different
-ways gives three classes of traces:
+A tracial state $`\tau` of a C⋆-algebra $`A` is approximated by matrix traces when, for every
+finite set $`F \subseteq A` and every $`\varepsilon > 0`, there is a completely positive
+contraction $`\varphi : A \to M_k` into a full matrix algebra $`M_k`, that is a
+{name}`CStarMatrix` indexed by $`\operatorname{Fin} k` with entries in $`\mathbb{C}`, which is
+almost multiplicative on $`F` and whose normalized trace $`tr_k \circ \varphi` almost recovers
+$`\tau`. Measuring the two errors in different ways gives three classes of traces:
 
-* `PositiveContinuousLinearMap.IsAmenableTrace`: `‖φ(ab) - φ(a)φ(b)‖₂ < ε` in the normalized
-  2-norm `CStarMatrix.normalizedTwoNorm` and `|tr_k(φ(a)) - τ(a)| < ε` for `a, b ∈ F`;
-* `PositiveContinuousLinearMap.IsQuasidiagonalTrace`: the same, with the operator norm of `M_k`
-  in place of the 2-norm;
-* `PositiveContinuousLinearMap.IsUniformAmenableTrace`: the 2-norm condition on `F`, and
-  `|tr_k(φ(a)) - τ(a)| ≤ ε‖a‖` for every `a ∈ A`, that is, `tr_k ∘ φ` is `ε`-close to `τ` in the
-  norm of the dual.
+* {forward}`PositiveContinuousLinearMap.IsAmenableTrace`:
+  $`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 < \varepsilon` in the normalized 2-norm
+  {name}`CStarMatrix.normalizedTwoNorm` and $`|tr_k(\varphi(a)) - \tau(a)| < \varepsilon` for
+  $`a, b \in F`;
+* {forward}`PositiveContinuousLinearMap.IsQuasidiagonalTrace`: the same, with the operator norm
+  of $`M_k` in place of the 2-norm;
+* {forward}`PositiveContinuousLinearMap.IsUniformAmenableTrace`: the 2-norm condition on $`F`,
+  and $`|tr_k(\varphi(a)) - \tau(a)| \le \varepsilon\|a\|` for every $`a \in A`, that is,
+  $`tr_k \circ \varphi` is $`\varepsilon`-close to $`\tau` in the norm of the dual.
 
-The traces are normalized: with the unnormalized trace `Tr_k` the maps `a ↦ τ(a) • 1 / k`
-would recover any tracial state exactly with operator-norm defect of order `1 / k`, so every
-tracial state would qualify.
+The traces are normalized: with the unnormalized trace $`Tr_k` the maps
+$`a \mapsto \tau(a) \cdot 1 / k` would recover any tracial state exactly with operator-norm defect
+of order $`1 / k`, so every tracial state would qualify.
 
-The sets `TauCeti.amenableTraces A`, `TauCeti.quasidiagonalTraces A` and
-`TauCeti.uniformAmenableTraces A` of tracial states with these properties are subsets of the
-tracial state space `TauCeti.tracialStates A` in the weak-* dual.
-`TauCeti.AdmitsFaithfulAmenableTrace A` says that some amenable tracial state of `A` is faithful
-(`PositiveContinuousLinearMap.IsFaithfulTrace`).
+The sets {forward}`TauCeti.amenableTraces`, {forward}`TauCeti.quasidiagonalTraces` and
+{forward}`TauCeti.uniformAmenableTraces` of tracial states of $`A` with these properties are
+subsets of the tracial state space {name}`TauCeti.tracialStates` in the weak-\* dual.
+{forward}`TauCeti.AdmitsFaithfulAmenableTrace` says that some amenable tracial state of $`A` is
+faithful ({name}`PositiveContinuousLinearMap.IsFaithfulTrace`).
 
 ## Main results
 
-* `PositiveContinuousLinearMap.isAmenableTrace_iff` and its siblings unfold the three predicates;
-  `PositiveContinuousLinearMap.isAmenableTrace_iff_approxBy` and its siblings express them through
-  the shared matrix approximation predicate; and
-  `PositiveContinuousLinearMap.isAmenableTrace_iff_exists_superset` and its siblings record
-  their monotonicity: a witness for `(F', ε')` is a witness for every `F ⊆ F'` and `ε ≥ ε'`.
-* `PositiveContinuousLinearMap.IsQuasidiagonalTrace.isAmenableTrace` and
-  `PositiveContinuousLinearMap.IsUniformAmenableTrace.isAmenableTrace`: quasidiagonal and uniform
-  amenable traces are amenable, because `‖x‖₂ ≤ ‖x‖` and the recovery error `ε‖a‖` is uniformly
-  small on a finite set.
-* `PositiveContinuousLinearMap.IsAmenableTrace.comp` and its two siblings: the three properties
-  pull back along every star homomorphism `f : A → B`, by composing approximants with `f`, and
-  `PositiveContinuousLinearMap.isAmenableTrace_comp_iff` and its siblings: they are invariant
-  under star isomorphisms.
-* `CStarMatrix.isQuasidiagonalTrace_normalizedTrace`,
-  `CStarMatrix.isUniformAmenableTrace_normalizedTrace` and
-  `CStarMatrix.isAmenableTrace_normalizedTrace`: the normalized trace of a matrix algebra has
-  all three properties, witnessed by the identity map; composing with `IsAmenableTrace.comp`, so
-  does `tr_k ∘ π` for every star homomorphism `π : A → M_k`.
-* `CStarMatrix.admitsFaithfulAmenableTrace`: a nonempty matrix algebra admits a faithful amenable
-  trace, its normalized trace.
-* `TauCeti.admitsFaithfulAmenableTrace_congr`: admitting a faithful amenable trace is invariant
-  under star isomorphisms, and `TauCeti.not_admitsFaithfulAmenableTrace_of_subsingleton`: the
-  zero algebra admits none.
-* `TauCeti.convex_amenableTraces`, `TauCeti.convex_quasidiagonalTraces` and
-  `TauCeti.convex_uniformAmenableTraces`: the three sets are convex. For `τ = θ τ₁ + (1 - θ) τ₂`,
-  approximants `φ₁ : A → M_{k₁}` and `φ₂ : A → M_{k₂}` of `τ₁` and `τ₂` give the block-diagonal
-  sum of `p k₂` copies of `φ₁` and `(N - p) k₁` copies of `φ₂`, whose normalized trace is
-  `(p / N) tr ∘ φ₁ + (1 - p / N) tr ∘ φ₂`; choosing `p / N` close to `θ` recovers `τ`, and the
-  multiplicativity defect of a block-diagonal sum is bounded by the largest defect of its blocks
-  (with equality in the operator norm).
-* `TauCeti.closure_amenableTraces_inter_tracialStates` and
-  `TauCeti.closure_quasidiagonalTraces_inter_tracialStates`: `AT(A)` and `AT_QD(A)` are weak-*
-  closed in `T(A)`, hence weak-* closed for unital `A` (`TauCeti.isClosed_amenableTraces`,
-  `TauCeti.isClosed_quasidiagonalTraces`), and
-  `TauCeti.isClosed_preimage_toWeakDual_uniformAmenableTraces`: `UAT(A)` is closed in the norm
-  topology of the continuous dual. It need not be weak-* closed (Brown 2006, Remark 4.1.7).
-* `TauCeti.pullbackFunctional_mem_amenableTraces` and its siblings: the restriction of an element
-  of each of the three sets along a star homomorphism lies in the corresponding set as soon as it
-  is a state. Hence `TauCeti.mapsTo_pullbackFunctional_amenableTraces_of_surjective` and its
-  siblings lift the three sets from quotients, and
-  `TauCeti.mapsTo_pullbackFunctional_amenableTraces` and its siblings restrict them along unital
-  star homomorphisms of unital algebras.
+* {forward}`PositiveContinuousLinearMap.isAmenableTrace_iff` and its siblings unfold the three
+  predicates; {forward}`PositiveContinuousLinearMap.isAmenableTrace_iff_approxBy` and its siblings
+  express them through the shared matrix approximation predicate; and
+  {forward}`PositiveContinuousLinearMap.isAmenableTrace_iff_exists_superset` and its siblings
+  record their monotonicity: a witness for $`(F', \varepsilon')` is a witness for every
+  $`F \subseteq F'` and $`\varepsilon \ge \varepsilon'`.
+* {forward}`PositiveContinuousLinearMap.IsQuasidiagonalTrace.isAmenableTrace` and
+  {forward}`PositiveContinuousLinearMap.IsUniformAmenableTrace.isAmenableTrace`: quasidiagonal and
+  uniform amenable traces are amenable, because $`\|x\|_2 \le \|x\|` and the recovery error
+  $`\varepsilon\|a\|` is uniformly small on a finite set.
+* {forward}`PositiveContinuousLinearMap.IsAmenableTrace.comp` and its two siblings: the three
+  properties pull back along every star homomorphism $`f : A \to B`, by composing approximants
+  with $`f`, and {forward}`PositiveContinuousLinearMap.isAmenableTrace_comp_iff` and its siblings:
+  they are invariant under star isomorphisms.
+* {forward}`CStarMatrix.isQuasidiagonalTrace_normalizedTrace`,
+  {forward}`CStarMatrix.isUniformAmenableTrace_normalizedTrace` and
+  {forward}`CStarMatrix.isAmenableTrace_normalizedTrace`: the normalized trace of a matrix algebra
+  has all three properties, witnessed by the identity map; composing with
+  {forward}`PositiveContinuousLinearMap.IsAmenableTrace.comp`, so does $`tr_k \circ \pi` for every
+  star homomorphism $`\pi : A \to M_k`.
+* {forward}`CStarMatrix.admitsFaithfulAmenableTrace`: a nonempty matrix algebra admits a faithful
+  amenable trace, its normalized trace.
+* {forward}`TauCeti.admitsFaithfulAmenableTrace_congr`: admitting a faithful amenable trace is
+  invariant under star isomorphisms, and
+  {forward}`TauCeti.not_admitsFaithfulAmenableTrace_of_subsingleton`: the zero algebra admits none.
+* {forward}`TauCeti.convex_amenableTraces`, {forward}`TauCeti.convex_quasidiagonalTraces` and
+  {forward}`TauCeti.convex_uniformAmenableTraces`: the three sets are convex. For
+  $`\tau = \theta \tau_1 + (1 - \theta) \tau_2`, approximants $`\varphi_1 : A \to M_{k_1}` and
+  $`\varphi_2 : A \to M_{k_2}` of $`\tau_1` and $`\tau_2` give the block-diagonal sum of
+  $`p k_2` copies of $`\varphi_1` and $`(N - p) k_1` copies of $`\varphi_2`, whose normalized
+  trace is $`(p / N) tr \circ \varphi_1 + (1 - p / N) tr \circ \varphi_2`; choosing $`p / N` close
+  to $`\theta` recovers $`\tau`, and the multiplicativity defect of a block-diagonal sum is bounded
+  by the largest defect of its blocks (with equality in the operator norm).
+* {forward}`TauCeti.closure_amenableTraces_inter_tracialStates` and
+  {forward}`TauCeti.closure_quasidiagonalTraces_inter_tracialStates`: $`\operatorname{AT}(A)` and
+  $`\operatorname{AT}_{QD}(A)` are weak-\* closed in $`T(A)`, hence weak-\* closed for unital
+  $`A` ({forward}`TauCeti.isClosed_amenableTraces`,
+  {forward}`TauCeti.isClosed_quasidiagonalTraces`), and
+  {forward}`TauCeti.isClosed_preimage_toWeakDual_uniformAmenableTraces`:
+  $`\operatorname{UAT}(A)` is closed in the norm topology of the continuous dual. It need not be
+  weak-\* closed (Brown 2006, Remark 4.1.7).
+* {forward}`TauCeti.pullbackFunctional_mem_amenableTraces` and its siblings: the restriction of an
+  element of each of the three sets along a star homomorphism lies in the corresponding set as
+  soon as it is a state. Hence
+  {forward}`TauCeti.mapsTo_pullbackFunctional_amenableTraces_of_surjective` and its siblings lift
+  the three sets from quotients, and {forward}`TauCeti.mapsTo_pullbackFunctional_amenableTraces`
+  and its siblings restrict them along unital star homomorphisms of unital algebras.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*,
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_,
   Mem. Amer. Math. Soc. 184 (2006), no. 865; arXiv:math/0304009v2 (numbering cited),
   Theorem 3.1.6 (2), Definitions 3.2.1 and 3.3.1, Section 3.5 (Proposition 3.5.1 for convexity
   and closure).
-* A. Tikuisis, S. White, W. Winter, *Quasidiagonality of nuclear C⋆-algebras*, Ann. of Math.
+* A. Tikuisis, S. White, W. Winter, _Quasidiagonality of nuclear C⋆-algebras_, Ann. of Math.
   185 (2017), Definition 1.2 and Remark 1.5.
-* C. Schafhauser, *Subalgebras of simple AF-algebras*, Ann. of Math. 192 (2020), no. 2,
+* C. Schafhauser, _Subalgebras of simple AF-algebras_, Ann. of Math. 192 (2020), no. 2,
   Theorem A.
 -/
 
@@ -106,41 +117,45 @@ namespace PositiveContinuousLinearMap
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {τ : A →P[ℂ] ℂ}
 
-/-- `τ` is an **amenable trace**: for every finite `F ⊆ A` and `ε > 0` some completely positive
-contraction `φ : A → M_k` satisfies `‖φ(ab) - φ(a)φ(b)‖₂ < ε` in the normalized 2-norm and
-`|tr_k(φ(a)) - τ(a)| < ε` for all `a, b ∈ F`. The predicate is applied to tracial states. -/
+/-- {lean}`τ` is an *amenable trace*: for every finite $`F \subseteq A` and $`\varepsilon > 0` some
+completely positive contraction $`\varphi : A \to M_k` satisfies
+$`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 < \varepsilon` in the normalized 2-norm and
+$`|tr_k(\varphi(a)) - \tau(a)| < \varepsilon` for all $`a, b \in F`. The predicate is applied to
+tracial states. -/
 def IsAmenableTrace (τ : A →P[ℂ] ℂ) : Prop :=
   ∀ (F : Finset A) (ε : ℝ), 0 < ε →
     ApproxBy (fun _ => CStarMatrix.normalizedTwoNorm) (RecoverOn τ) F ε
 
-/-- `τ` is a **quasidiagonal trace**: the condition of `IsAmenableTrace` with the
-multiplicativity defect `‖φ(ab) - φ(a)φ(b)‖ < ε` measured in the operator norm of `M_k`. -/
+/-- {lean}`τ` is a *quasidiagonal trace*: the condition of {name}`IsAmenableTrace` with the
+multiplicativity defect $`\|\varphi(ab) - \varphi(a)\varphi(b)\| < \varepsilon` measured in the
+operator norm of $`M_k`. -/
 def IsQuasidiagonalTrace (τ : A →P[ℂ] ℂ) : Prop :=
   ∀ (F : Finset A) (ε : ℝ), 0 < ε → ApproxBy (fun _ => norm) (RecoverOn τ) F ε
 
-/-- `τ` is a **uniform amenable trace**: the condition of `IsAmenableTrace` with the trace
-recovered in the norm of the dual, `|tr_k(φ(a)) - τ(a)| ≤ ε‖a‖` for every `a ∈ A`. -/
+/-- {lean}`τ` is a *uniform amenable trace*: the condition of {name}`IsAmenableTrace` with the trace
+recovered in the norm of the dual, $`|tr_k(\varphi(a)) - \tau(a)| \le \varepsilon\|a\|` for every
+$`a \in A`. -/
 def IsUniformAmenableTrace (τ : A →P[ℂ] ℂ) : Prop :=
   ∀ (F : Finset A) (ε : ℝ), 0 < ε →
     ApproxBy (fun _ => CStarMatrix.normalizedTwoNorm) (RecoverUniform τ) F ε
 
-/-- Matrix approximation characterization of `IsAmenableTrace`. -/
+/-- Matrix approximation characterization of {name}`IsAmenableTrace`. -/
 theorem isAmenableTrace_iff_approxBy : τ.IsAmenableTrace ↔ ∀ (F : Finset A) (ε : ℝ),
     0 < ε → ApproxBy (fun _ => CStarMatrix.normalizedTwoNorm) (RecoverOn τ) F ε :=
   Iff.rfl
 
-/-- Matrix approximation characterization of `IsQuasidiagonalTrace`. -/
+/-- Matrix approximation characterization of {name}`IsQuasidiagonalTrace`. -/
 theorem isQuasidiagonalTrace_iff_approxBy : τ.IsQuasidiagonalTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ApproxBy (fun _ => norm) (RecoverOn τ) F ε :=
   Iff.rfl
 
-/-- Matrix approximation characterization of `IsUniformAmenableTrace`. -/
+/-- Matrix approximation characterization of {name}`IsUniformAmenableTrace`. -/
 theorem isUniformAmenableTrace_iff_approxBy : τ.IsUniformAmenableTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε →
       ApproxBy (fun _ => CStarMatrix.normalizedTwoNorm) (RecoverUniform τ) F ε :=
   Iff.rfl
 
-/-- Unfolding lemma for `IsAmenableTrace`. -/
+/-- Unfolding lemma for {name}`IsAmenableTrace`. -/
 theorem isAmenableTrace_iff : τ.IsAmenableTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ),
       (∀ a, ‖φ a‖ ≤ ‖a‖) ∧
@@ -149,7 +164,7 @@ theorem isAmenableTrace_iff : τ.IsAmenableTrace ↔
   rw [isAmenableTrace_iff_approxBy]
   simp only [TauCeti.approxBy_iff, recoverOn_iff]
 
-/-- Unfolding lemma for `IsQuasidiagonalTrace`. -/
+/-- Unfolding lemma for {name}`IsQuasidiagonalTrace`. -/
 theorem isQuasidiagonalTrace_iff : τ.IsQuasidiagonalTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ),
       (∀ a, ‖φ a‖ ≤ ‖a‖) ∧
@@ -158,7 +173,7 @@ theorem isQuasidiagonalTrace_iff : τ.IsQuasidiagonalTrace ↔
   rw [isQuasidiagonalTrace_iff_approxBy]
   simp only [TauCeti.approxBy_iff, recoverOn_iff]
 
-/-- Unfolding lemma for `IsUniformAmenableTrace`. -/
+/-- Unfolding lemma for {name}`IsUniformAmenableTrace`. -/
 theorem isUniformAmenableTrace_iff : τ.IsUniformAmenableTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ),
       (∀ a, ‖φ a‖ ≤ ‖a‖) ∧
@@ -167,9 +182,9 @@ theorem isUniformAmenableTrace_iff : τ.IsUniformAmenableTrace ↔
   rw [isUniformAmenableTrace_iff_approxBy]
   simp only [TauCeti.approxBy_iff, recoverUniform_iff]
 
-/-- **Monotonicity of amenability.** A witness for `(F', ε')` is a witness for every `F ⊆ F'`
-and `ε ≥ ε'`, so it suffices to find, for each `(F, ε)`, a witness for some larger finite set
-and some smaller error. -/
+/-- *Monotonicity of amenability.* A witness for $`(F', \varepsilon')` is a witness for every
+$`F \subseteq F'` and $`\varepsilon \ge \varepsilon'`, so it suffices to find, for each
+$`(F, \varepsilon)`, a witness for some larger finite set and some smaller error. -/
 theorem isAmenableTrace_iff_exists_superset : τ.IsAmenableTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ F' : Finset A, F ⊆ F' ∧ ∃ ε' ≤ ε,
       ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ), (∀ a, ‖φ a‖ ≤ ‖a‖) ∧
@@ -180,8 +195,8 @@ theorem isAmenableTrace_iff_exists_superset : τ.IsAmenableTrace ↔
     (forall_approxBy_iff_exists_superset (d := fun _ => CStarMatrix.normalizedTwoNorm)
       (R := RecoverOn τ) fun _ _ _ _ _ _ hF hε h => h.mono hF hε)
 
-/-- **Monotonicity of quasidiagonality.** A witness for `(F', ε')` is a witness for every
-`F ⊆ F'` and `ε ≥ ε'`. -/
+/-- *Monotonicity of quasidiagonality.* A witness for $`(F', \varepsilon')` is a witness for every
+$`F \subseteq F'` and $`\varepsilon \ge \varepsilon'`. -/
 theorem isQuasidiagonalTrace_iff_exists_superset : τ.IsQuasidiagonalTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ F' : Finset A, F ⊆ F' ∧ ∃ ε' ≤ ε,
       ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ), (∀ a, ‖φ a‖ ≤ ‖a‖) ∧
@@ -192,8 +207,8 @@ theorem isQuasidiagonalTrace_iff_exists_superset : τ.IsQuasidiagonalTrace ↔
     (forall_approxBy_iff_exists_superset (d := fun _ => norm)
       (R := RecoverOn τ) fun _ _ _ _ _ _ hF hε h => h.mono hF hε)
 
-/-- **Monotonicity of uniform amenability.** A witness for `(F', ε')` is a witness for every
-`F ⊆ F'` and `ε ≥ ε'`. -/
+/-- *Monotonicity of uniform amenability.* A witness for $`(F', \varepsilon')` is a witness for
+every $`F \subseteq F'` and $`\varepsilon \ge \varepsilon'`. -/
 theorem isUniformAmenableTrace_iff_exists_superset : τ.IsUniformAmenableTrace ↔
     ∀ (F : Finset A) (ε : ℝ), 0 < ε → ∃ F' : Finset A, F ⊆ F' ∧ ∃ ε' ≤ ε,
       ∃ (k : ℕ) (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ), (∀ a, ‖φ a‖ ≤ ‖a‖) ∧
@@ -204,7 +219,7 @@ theorem isUniformAmenableTrace_iff_exists_superset : τ.IsUniformAmenableTrace �
     (forall_approxBy_iff_exists_superset (d := fun _ => CStarMatrix.normalizedTwoNorm)
       (R := RecoverUniform τ) fun _ _ _ _ _ _ _ hε h => h.mono hε)
 
-/-- A quasidiagonal trace is amenable, since `‖x‖₂ ≤ ‖x‖` on matrix algebras. -/
+/-- A quasidiagonal trace is amenable, since $`\|x\|_2 \le \|x\|` on matrix algebras. -/
 theorem IsQuasidiagonalTrace.isAmenableTrace (hτ : τ.IsQuasidiagonalTrace) :
     τ.IsAmenableTrace := by
   rw [isAmenableTrace_iff]
@@ -214,8 +229,8 @@ theorem IsQuasidiagonalTrace.isAmenableTrace (hτ : τ.IsQuasidiagonalTrace) :
   exact ⟨k, φ, hφ, fun a ha b hb => (CStarMatrix.normalizedTwoNorm_le_norm _).trans_lt
     (hmul a ha b hb), htr⟩
 
-/-- A uniform amenable trace is amenable: on a finite set `F` the recovery error `ε‖a‖` is at
-most `ε` times the largest norm on `F`. -/
+/-- A uniform amenable trace is amenable: on a finite set {lean}`F` the recovery error
+$`\varepsilon\|a\|` is at most {lean}`ε` times the largest norm on {lean}`F`. -/
 theorem IsUniformAmenableTrace.isAmenableTrace (hτ : τ.IsUniformAmenableTrace) :
     τ.IsAmenableTrace := by
   rw [isAmenableTrace_iff]
@@ -237,10 +252,10 @@ section Pullback
 variable {B F : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B] {σ : B →P[ℂ] ℂ}
 
-/-- **Pullback of amenable traces.** If `σ` is an amenable trace of `B`, then so is its composite
-with any star homomorphism `f : A → B`: an approximant `φ` of `σ` gives the approximant
-`φ ∘ f` of `σ ∘ f`. The composite is a tracial state only under a norm condition, see
-`PositiveContinuousLinearMap.IsTracialState.comp_of_norm_eq_one`. -/
+/-- *Pullback of amenable traces.* If {lean}`σ` is an amenable trace of {lean}`B`, then so is its
+composite with any star homomorphism $`f : A \to B`: an approximant $`\varphi` of {lean}`σ` gives
+the approximant $`\varphi \circ f` of $`\sigma \circ f`. The composite is a tracial state only under
+a norm condition, see {name}`PositiveContinuousLinearMap.IsTracialState.comp_of_norm_eq_one`. -/
 theorem IsAmenableTrace.comp (hσ : σ.IsAmenableTrace) (f : F) :
     (σ.comp (.ofClass f)).IsAmenableTrace := by
   classical
@@ -248,7 +263,7 @@ theorem IsAmenableTrace.comp (hσ : σ.IsAmenableTrace) (f : F) :
     (isAmenableTrace_iff_approxBy.1 hσ (S.image f) ε hε).comp f ?_
   exact fun {_ _} h => RecoverOn.comp f h
 
-/-- **Pullback of quasidiagonal traces** along any star homomorphism `f : A → B`. -/
+/-- *Pullback of quasidiagonal traces* along any star homomorphism $`f : A \to B`. -/
 theorem IsQuasidiagonalTrace.comp (hσ : σ.IsQuasidiagonalTrace) (f : F) :
     (σ.comp (.ofClass f)).IsQuasidiagonalTrace := by
   classical
@@ -256,8 +271,8 @@ theorem IsQuasidiagonalTrace.comp (hσ : σ.IsQuasidiagonalTrace) (f : F) :
     (isQuasidiagonalTrace_iff_approxBy.1 hσ (S.image f) ε hε).comp f ?_
   exact fun {_ _} h => RecoverOn.comp f h
 
-/-- **Pullback of uniform amenable traces** along any star homomorphism `f : A → B`; the
-recovery error at `a` is the error of `σ` at `f a`, and `‖f a‖ ≤ ‖a‖`. -/
+/-- *Pullback of uniform amenable traces* along any star homomorphism $`f : A \to B`; the
+recovery error at $`a` is the error of {lean}`σ` at $`f(a)`, and $`\|f a\| \le \|a\|`. -/
 theorem IsUniformAmenableTrace.comp (hσ : σ.IsUniformAmenableTrace) (f : F) :
     (σ.comp (.ofClass f)).IsUniformAmenableTrace := by
   classical
@@ -286,9 +301,10 @@ section Convex
 
 open CompletelyPositiveMap
 
-/-- The normalized trace of the block-diagonal sum of `m₁` copies of `φ₁ : A → M_{k₁}` and `m₂`
-copies of `φ₂ : A → M_{k₂}` weights `tr ∘ φ₁` by `m₁ k₁ / (m₁ k₁ + m₂ k₂)` and `tr ∘ φ₂` by
-`m₂ k₂ / (m₁ k₁ + m₂ k₂)`. -/
+/-- The normalized trace of the block-diagonal sum of {lean}`m₁` copies of
+$`\varphi_1 : A \to M_{k_1}` and {lean}`m₂` copies of $`\varphi_2 : A \to M_{k_2}` weights
+$`tr \circ \varphi_1` by $`m_1 k_1 / (m_1 k_1 + m_2 k_2)` and $`tr \circ \varphi_2` by
+$`m_2 k_2 / (m_1 k_1 + m_2 k_2)`. -/
 private theorem normalizedTrace_blockDiagonal_sumRec {k₁ k₂ m₁ m₂ : ℕ}
     (φ₁ : A →CP CStarMatrix (Fin k₁) (Fin k₁) ℂ) (φ₂ : A →CP CStarMatrix (Fin k₂) (Fin k₂) ℂ)
     (a : A) :
@@ -314,10 +330,11 @@ private theorem normalizedTrace_blockDiagonal_sumRec {k₁ k₂ m₁ m₂ : ℕ}
   push_cast
   ring
 
-/-- The block-diagonal sum of `p k₂` copies of `φ₁ : A → M_{k₁}` and `(N - p) k₁` copies of
-`φ₂ : A → M_{k₂}`, reindexed to `M_{N k₁ k₂}`, is a completely positive contraction with
-normalized trace `(p / N) tr(φ₁) + (1 - p / N) tr(φ₂)`, whose multiplicativity defects are bounded
-by the larger of those of `φ₁` and `φ₂`, in the normalized 2-norm and in the operator norm. -/
+/-- The block-diagonal sum of $`p k_2` copies of $`\varphi_1 : A \to M_{k_1}` and $`(N - p) k_1`
+copies of $`\varphi_2 : A \to M_{k_2}`, reindexed to $`M_{N k_1 k_2}`, is a completely positive
+contraction with normalized trace $`(p / N) tr(\varphi_1) + (1 - p / N) tr(\varphi_2)`, whose
+multiplicativity defects are bounded by the larger of those of {lean}`φ₁` and {lean}`φ₂`, in the
+normalized 2-norm and in the operator norm. -/
 private theorem exists_blockDiagonal_approximant {k₁ k₂ : ℕ}
     (φ₁ : A →CP CStarMatrix (Fin k₁) (Fin k₁) ℂ) (φ₂ : A →CP CStarMatrix (Fin k₂) (Fin k₂) ℂ)
     (h₁ : ∀ a, ‖φ₁ a‖ ≤ ‖a‖) (h₂ : ∀ a, ‖φ₂ a‖ ≤ ‖a‖) (hk₁ : 0 < k₁) (hk₂ : 0 < k₂) {N p : ℕ}
@@ -372,12 +389,14 @@ private theorem exists_blockDiagonal_approximant {k₁ k₂ : ℕ}
     rintro (_ | _)
     exacts [le_max_left _ _, le_max_right _ _]
 
-/-- **Approximants of a convex combination.** If `τ = θ τ₁ + (1 - θ) τ₂` with `θ ∈ [0, 1]`, then
-for every `η > 0` completely positive contractions `φ₁` and `φ₂` combine into a completely
-positive contraction `Φ` whose multiplicativity defects are bounded by the larger of those of `φ₁`
-and `φ₂`, and which recovers `τ` at `a` up to the larger of the recovery errors of `φ₁` and `φ₂`
-plus `η (|τ₁ a| + |τ₂ a|)`. The map `Φ` is a block-diagonal sum of copies of `φ₁` and `φ₂` whose
-normalized trace has weight `w = p / N` on `φ₁`, with `|w - θ| ≤ η`. -/
+/-- *Approximants of a convex combination.* If $`\tau = \theta \tau_1 + (1 - \theta) \tau_2` with
+$`\theta \in [0, 1]`, then for every $`\eta > 0` completely positive contractions {lean}`φ₁` and
+{lean}`φ₂` combine into a completely positive contraction $`\Phi` whose multiplicativity defects are
+bounded by the larger of those of {lean}`φ₁` and {lean}`φ₂`, and which recovers {lean}`τ` at $`a` up
+to the larger of the recovery errors of {lean}`φ₁` and {lean}`φ₂` plus
+$`\eta (|\tau_1 a| + |\tau_2 a|)`. The map $`\Phi` is a block-diagonal sum of copies of {lean}`φ₁`
+and {lean}`φ₂` whose normalized trace has weight $`w = p / N` on {lean}`φ₁`, with
+$`|w - \theta| \le \eta`. -/
 private theorem exists_approximant_of_apply_eq {τ₁ τ₂ : A →P[ℂ] ℂ} {θ : ℝ} (hθ₀ : 0 ≤ θ)
     (hθ₁ : θ ≤ 1) (hτ : ∀ a, τ a = θ * τ₁ a + (1 - θ) * τ₂ a) {k₁ k₂ : ℕ}
     (φ₁ : A →CP CStarMatrix (Fin k₁) (Fin k₁) ℂ) (φ₂ : A →CP CStarMatrix (Fin k₂) (Fin k₂) ℂ)
@@ -432,8 +451,8 @@ private theorem exists_approximant_of_apply_eq {τ₁ τ₂ : A →P[ℂ] ℂ} {
     mul_le_mul_of_nonneg_left hmax₂ (sub_nonneg.2 hw₁)]
 
 /-- Convex combinations preserve the approximation property shared by amenable and quasidiagonal
-traces, for a measure `d` of the multiplicativity defect for which approximants combine as in
-`exists_approximant_of_apply_eq`. -/
+traces, for a measure {lean}`d` of the multiplicativity defect for which approximants combine as in
+{name}`exists_approximant_of_apply_eq`. -/
 private theorem forall_approxBy_recoverOn_of_apply_eq
     {d : ∀ k : ℕ, CStarMatrix (Fin k) (Fin k) ℂ → ℝ} {τ₁ τ₂ : A →P[ℂ] ℂ}
     (hd : ∀ {k₁ k₂ : ℕ} (φ₁ : A →CP CStarMatrix (Fin k₁) (Fin k₁) ℂ)
@@ -467,8 +486,9 @@ private theorem forall_approxBy_recoverOn_of_apply_eq
       _ = ε / 2 := by field_simp
   linarith [max_lt (r₁ a ha) (r₂ a ha)]
 
-/-- **Convex combinations of amenable traces.** If `τ₁` and `τ₂` are amenable traces and
-`τ = θ τ₁ + (1 - θ) τ₂` with `θ ∈ [0, 1]`, then `τ` is amenable. -/
+/-- *Convex combinations of amenable traces.* If {lean}`τ₁` and {lean}`τ₂` are amenable traces and
+$`\tau = \theta \tau_1 + (1 - \theta) \tau_2` with $`\theta \in [0, 1]`, then {lean}`τ` is amenable.
+-/
 private theorem IsAmenableTrace.of_apply_eq {τ₁ τ₂ : A →P[ℂ] ℂ} (h₁ : τ₁.IsAmenableTrace)
     (h₂ : τ₂.IsAmenableTrace) {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1)
     (hτ : ∀ a, τ a = θ * τ₁ a + (1 - θ) * τ₂ a) : τ.IsAmenableTrace :=
@@ -477,8 +497,9 @@ private theorem IsAmenableTrace.of_apply_eq {τ₁ τ₂ : A →P[ℂ] ℂ} (h�
     ⟨K, Φ, c, m, r⟩)
     (isAmenableTrace_iff_approxBy.1 h₁) (isAmenableTrace_iff_approxBy.1 h₂)
 
-/-- **Convex combinations of quasidiagonal traces.** If `τ₁` and `τ₂` are quasidiagonal traces
-and `τ = θ τ₁ + (1 - θ) τ₂` with `θ ∈ [0, 1]`, then `τ` is quasidiagonal. -/
+/-- *Convex combinations of quasidiagonal traces.* If {lean}`τ₁` and {lean}`τ₂` are quasidiagonal
+traces and $`\tau = \theta \tau_1 + (1 - \theta) \tau_2` with $`\theta \in [0, 1]`, then {lean}`τ`
+is quasidiagonal. -/
 private theorem IsQuasidiagonalTrace.of_apply_eq {τ₁ τ₂ : A →P[ℂ] ℂ}
     (h₁ : τ₁.IsQuasidiagonalTrace) (h₂ : τ₂.IsQuasidiagonalTrace) {θ : ℝ} (hθ₀ : 0 ≤ θ)
     (hθ₁ : θ ≤ 1) (hτ : ∀ a, τ a = θ * τ₁ a + (1 - θ) * τ₂ a) : τ.IsQuasidiagonalTrace :=
@@ -488,9 +509,10 @@ private theorem IsQuasidiagonalTrace.of_apply_eq {τ₁ τ₂ : A →P[ℂ] ℂ}
     ⟨K, Φ, c, n, r⟩)
     (isQuasidiagonalTrace_iff_approxBy.1 h₁) (isQuasidiagonalTrace_iff_approxBy.1 h₂)
 
-/-- **Convex combinations of uniform amenable traces.** If `τ₁` and `τ₂` are uniform amenable
-traces and `τ = θ τ₁ + (1 - θ) τ₂` with `θ ∈ [0, 1]`, then `τ` is uniform amenable; the extra
-recovery error `η (|τ₁ a| + |τ₂ a|)` is at most `η (‖τ₁‖ + ‖τ₂‖) ‖a‖`. -/
+/-- *Convex combinations of uniform amenable traces.* If {lean}`τ₁` and {lean}`τ₂` are uniform
+amenable traces and $`\tau = \theta \tau_1 + (1 - \theta) \tau_2` with $`\theta \in [0, 1]`, then
+{lean}`τ` is uniform amenable; the extra recovery error $`\eta (|\tau_1 a| + |\tau_2 a|)` is at most
+$`\eta (\|\tau_1\| + \|\tau_2\|) \|a\|`. -/
 private theorem IsUniformAmenableTrace.of_apply_eq {τ₁ τ₂ : A →P[ℂ] ℂ}
     (h₁ : τ₁.IsUniformAmenableTrace) (h₂ : τ₂.IsUniformAmenableTrace) {θ : ℝ} (hθ₀ : 0 ≤ θ)
     (hθ₁ : θ ≤ 1) (hτ : ∀ a, τ a = θ * τ₁ a + (1 - θ) * τ₂ a) : τ.IsUniformAmenableTrace := by
@@ -525,26 +547,27 @@ open PositiveContinuousLinearMap
 
 variable (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- `A` **admits a faithful amenable trace**: some tracial state of `A` is both faithful and
-amenable. This is the trace hypothesis of Schafhauser's embedding theorem into simple AF
+/-- {lean}`A` *admits a faithful amenable trace*: some tracial state of {lean}`A` is both faithful
+and amenable. This is the trace hypothesis of Schafhauser's embedding theorem into simple AF
 algebras (Schafhauser 2020, Theorem A). -/
 def AdmitsFaithfulAmenableTrace : Prop :=
   ∃ τ : A →P[ℂ] ℂ, τ.IsTracialState ∧ τ.IsFaithfulTrace ∧ τ.IsAmenableTrace
 
 variable {A}
 
-/-- Unfolding lemma for `TauCeti.AdmitsFaithfulAmenableTrace`. -/
+/-- Unfolding lemma for {name}`TauCeti.AdmitsFaithfulAmenableTrace`. -/
 theorem admitsFaithfulAmenableTrace_iff : AdmitsFaithfulAmenableTrace A ↔
     ∃ τ : A →P[ℂ] ℂ, τ.IsTracialState ∧ τ.IsFaithfulTrace ∧ τ.IsAmenableTrace :=
   Iff.rfl
 
 /-- The zero algebra admits no faithful amenable trace: it has no tracial state, since every
-functional on it has norm `0`. -/
+functional on it has norm $`0`. -/
 theorem not_admitsFaithfulAmenableTrace_of_subsingleton [Subsingleton A] :
     ¬ AdmitsFaithfulAmenableTrace A :=
   fun ⟨τ, hτ, _⟩ => by simpa [Subsingleton.elim (τ : A →L[ℂ] ℂ) 0] using hτ.norm_eq_one
 
-/-- A faithful amenable tracial state of `B` pulls back along a star isomorphism `e : A ≃ B`. -/
+/-- A faithful amenable tracial state of {lean}`B` pulls back along a star isomorphism
+$`e : A \simeq B`. -/
 private theorem AdmitsFaithfulAmenableTrace.of_starAlgEquiv {B : Type*} [NonUnitalCStarAlgebra B]
     [PartialOrder B] [StarOrderedRing B] (e : A ≃⋆ₐ[ℂ] B) (h : AdmitsFaithfulAmenableTrace B) :
     AdmitsFaithfulAmenableTrace A :=
@@ -571,8 +594,8 @@ theorem isTracialState_normalizedTrace [Nonempty n] :
     (normalizedTrace (n := n)).IsTracialState :=
   isTracialState_iff.2 ⟨opNorm_normalizedTrace n, normalizedTrace_mul_comm⟩
 
-/-- The normalized trace of a matrix algebra is a quasidiagonal trace: on `M_k` the identity map
-is an exact approximant, and a general finite index type is reindexed to `Fin k`. -/
+/-- The normalized trace of a matrix algebra is a quasidiagonal trace: on $`M_k` the identity map
+is an exact approximant, and a general finite index type is reindexed to {forward_lean}`Fin k`. -/
 theorem isQuasidiagonalTrace_normalizedTrace : (normalizedTrace (n := n)).IsQuasidiagonalTrace := by
   have hfin (k : ℕ) : (normalizedTrace (n := Fin k)).IsQuasidiagonalTrace :=
     isQuasidiagonalTrace_iff_approxBy.2 fun _ ε hε =>
@@ -617,61 +640,66 @@ section NonUnital
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
 variable (A) in
-/-- The set `AT(A)` of **amenable traces** of `A`: the amenable tracial states, as a subset of the
-weak-* dual. -/
+/-- The set $`\operatorname{AT}(A)` of *amenable traces* of {lean}`A`: the amenable tracial
+states, as a subset of the weak-\* dual. -/
 noncomputable def amenableTraces : Set (WeakDual ℂ A) :=
   (fun τ : A →P[ℂ] ℂ => StrongDual.toWeakDual (τ : A →L[ℂ] ℂ)) ''
     {τ | τ.IsTracialState ∧ τ.IsAmenableTrace}
 
 variable (A) in
-/-- The set `AT_QD(A)` of **quasidiagonal traces** of `A`: the quasidiagonal tracial states, as a
-subset of the weak-* dual. -/
+/-- The set $`\operatorname{AT}_{QD}(A)` of *quasidiagonal traces* of {lean}`A`: the
+quasidiagonal tracial states, as a subset of the weak-\* dual. -/
 noncomputable def quasidiagonalTraces : Set (WeakDual ℂ A) :=
   (fun τ : A →P[ℂ] ℂ => StrongDual.toWeakDual (τ : A →L[ℂ] ℂ)) ''
     {τ | τ.IsTracialState ∧ τ.IsQuasidiagonalTrace}
 
 variable (A) in
-/-- The set `UAT(A)` of **uniform amenable traces** of `A`: the uniform amenable tracial states,
-as a subset of the weak-* dual. -/
+/-- The set $`\operatorname{UAT}(A)` of *uniform amenable traces* of {lean}`A`: the uniform
+amenable tracial states, as a subset of the weak-\* dual. -/
 noncomputable def uniformAmenableTraces : Set (WeakDual ℂ A) :=
   (fun τ : A →P[ℂ] ℂ => StrongDual.toWeakDual (τ : A →L[ℂ] ℂ)) ''
     {τ | τ.IsTracialState ∧ τ.IsUniformAmenableTrace}
 
-/-- A positive functional lies in `AT(A)` exactly when it is an amenable tracial state. -/
+/-- A positive functional lies in $`\operatorname{AT}(A)` exactly when it is an amenable tracial
+state. -/
 @[simp]
 theorem toWeakDual_mem_amenableTraces_iff {τ : A →P[ℂ] ℂ} :
     StrongDual.toWeakDual (τ : A →L[ℂ] ℂ) ∈ amenableTraces A ↔
       τ.IsTracialState ∧ τ.IsAmenableTrace :=
   (StrongDual.toWeakDual.injective.comp toContinuousLinearMap_injective).mem_set_image
 
-/-- A positive functional lies in `AT_QD(A)` exactly when it is a quasidiagonal tracial state. -/
+/-- A positive functional lies in $`\operatorname{AT}_{QD}(A)` exactly when it is a quasidiagonal
+tracial state. -/
 @[simp]
 theorem toWeakDual_mem_quasidiagonalTraces_iff {τ : A →P[ℂ] ℂ} :
     StrongDual.toWeakDual (τ : A →L[ℂ] ℂ) ∈ quasidiagonalTraces A ↔
       τ.IsTracialState ∧ τ.IsQuasidiagonalTrace :=
   (StrongDual.toWeakDual.injective.comp toContinuousLinearMap_injective).mem_set_image
 
-/-- A positive functional lies in `UAT(A)` exactly when it is a uniform amenable tracial
-state. -/
+/-- A positive functional lies in $`\operatorname{UAT}(A)` exactly when it is a uniform amenable
+tracial state. -/
 @[simp]
 theorem toWeakDual_mem_uniformAmenableTraces_iff {τ : A →P[ℂ] ℂ} :
     StrongDual.toWeakDual (τ : A →L[ℂ] ℂ) ∈ uniformAmenableTraces A ↔
       τ.IsTracialState ∧ τ.IsUniformAmenableTrace :=
   (StrongDual.toWeakDual.injective.comp toContinuousLinearMap_injective).mem_set_image
 
-/-- The elements of `AT(A)` are the functionals induced by amenable tracial states. -/
+/-- The elements of $`\operatorname{AT}(A)` are the functionals induced by amenable tracial states.
+-/
 theorem mem_amenableTraces_iff {φ : WeakDual ℂ A} : φ ∈ amenableTraces A ↔
     ∃ τ : A →P[ℂ] ℂ, τ.IsTracialState ∧ τ.IsAmenableTrace ∧
       StrongDual.toWeakDual (τ : A →L[ℂ] ℂ) = φ :=
   exists_congr fun _ => and_assoc
 
-/-- The elements of `AT_QD(A)` are the functionals induced by quasidiagonal tracial states. -/
+/-- The elements of $`\operatorname{AT}_{QD}(A)` are the functionals induced by quasidiagonal
+tracial states. -/
 theorem mem_quasidiagonalTraces_iff {φ : WeakDual ℂ A} : φ ∈ quasidiagonalTraces A ↔
     ∃ τ : A →P[ℂ] ℂ, τ.IsTracialState ∧ τ.IsQuasidiagonalTrace ∧
       StrongDual.toWeakDual (τ : A →L[ℂ] ℂ) = φ :=
   exists_congr fun _ => and_assoc
 
-/-- The elements of `UAT(A)` are the functionals induced by uniform amenable tracial states. -/
+/-- The elements of $`\operatorname{UAT}(A)` are the functionals induced by uniform amenable tracial
+states. -/
 theorem mem_uniformAmenableTraces_iff {φ : WeakDual ℂ A} : φ ∈ uniformAmenableTraces A ↔
     ∃ τ : A →P[ℂ] ℂ, τ.IsTracialState ∧ τ.IsUniformAmenableTrace ∧
       StrongDual.toWeakDual (τ : A →L[ℂ] ℂ) = φ :=
@@ -693,17 +721,20 @@ theorem uniformAmenableTraces_subset_tracialStates :
   rintro _ ⟨τ, hτ, rfl⟩
   exact toWeakDual_mem_tracialStates_iff.2 hτ.1
 
-/-- `AT_QD(A) ⊆ AT(A)`: quasidiagonal traces are amenable. -/
+/-- $`\operatorname{AT}_{QD}(A) \subseteq \operatorname{AT}(A)`: quasidiagonal traces are amenable.
+-/
 theorem quasidiagonalTraces_subset_amenableTraces : quasidiagonalTraces A ⊆ amenableTraces A :=
   image_mono fun _ hτ => ⟨hτ.1, hτ.2.isAmenableTrace⟩
 
-/-- `UAT(A) ⊆ AT(A)`: uniform amenable traces are amenable. -/
+/-- $`\operatorname{UAT}(A) \subseteq \operatorname{AT}(A)`: uniform amenable traces are amenable.
+-/
 theorem uniformAmenableTraces_subset_amenableTraces :
     uniformAmenableTraces A ⊆ amenableTraces A :=
   image_mono fun _ hτ => ⟨hτ.1, hτ.2.isAmenableTrace⟩
 
-/-- The set of tracial states with a property `P` is convex as soon as `P` passes to convex
-combinations `θ τ₁ + (1 - θ) τ₂` of tracial states, since `T(A)` is convex. -/
+/-- The set of tracial states with a property {lean}`P` is convex as soon as {lean}`P` passes to
+convex combinations $`\theta \tau_1 + (1 - \theta) \tau_2` of tracial states, since $`T(A)` is
+convex. -/
 private theorem convex_image_toWeakDual {P : (A →P[ℂ] ℂ) → Prop}
     (hP : ∀ ⦃τ₁ τ₂ τ : A →P[ℂ] ℂ⦄, P τ₁ → P τ₂ → ∀ ⦃θ : ℝ⦄, 0 ≤ θ → θ ≤ 1 →
       (∀ a, τ a = θ * τ₁ a + (1 - θ) * τ₂ a) → P τ) :
@@ -721,26 +752,27 @@ private theorem convex_image_toWeakDual {P : (A →P[ℂ] ℂ) → Prop}
     _ = s • τ₁ a + (1 - s) • τ₂ a := rfl
     _ = s * τ₁ a + (1 - s) * τ₂ a := by simp [Complex.real_smul]
 
-/-- **Convexity of `AT(A)`.** Convex combinations of amenable traces are amenable: the
+/-- *Convexity of $`\operatorname{AT}(A)`.* Convex combinations of amenable traces are amenable: the
 approximants are block-diagonal sums of copies of approximants of the two traces. -/
 theorem convex_amenableTraces : Convex ℝ (amenableTraces A) :=
   convex_image_toWeakDual fun _ _ _ h₁ h₂ _ hθ₀ hθ₁ hτ =>
     IsAmenableTrace.of_apply_eq h₁ h₂ hθ₀ hθ₁ hτ
 
-/-- **Convexity of `AT_QD(A)`.** Convex combinations of quasidiagonal traces are quasidiagonal. -/
+/-- *Convexity of $`\operatorname{AT}_{QD}(A)`.* Convex combinations of quasidiagonal traces are
+quasidiagonal. -/
 theorem convex_quasidiagonalTraces : Convex ℝ (quasidiagonalTraces A) :=
   convex_image_toWeakDual fun _ _ _ h₁ h₂ _ hθ₀ hθ₁ hτ =>
     IsQuasidiagonalTrace.of_apply_eq h₁ h₂ hθ₀ hθ₁ hτ
 
-/-- **Convexity of `UAT(A)`.** Convex combinations of uniform amenable traces are uniform
-amenable. -/
+/-- *Convexity of $`\operatorname{UAT}(A)`.* Convex combinations of uniform amenable traces are
+uniform amenable. -/
 theorem convex_uniformAmenableTraces : Convex ℝ (uniformAmenableTraces A) :=
   convex_image_toWeakDual fun _ _ _ h₁ h₂ _ hθ₀ hθ₁ hτ =>
     IsUniformAmenableTrace.of_apply_eq h₁ h₂ hθ₀ hθ₁ hτ
 
-/-- A tracial state in the weak-* closure of the tracial states with an approximation property of
-amenable or quasidiagonal type has that property: near `τ` on a finite set `F` there is such a
-state `σ`, and an approximant of `σ` for `F` approximates `τ` on `F`. -/
+/-- A tracial state in the weak-\* closure of the tracial states with an approximation property of
+amenable or quasidiagonal type has that property: near $`\tau` on a finite set $`F` there is such
+a state $`\sigma`, and an approximant of $`\sigma` for $`F` approximates $`\tau` on $`F`. -/
 private theorem of_mem_closure_image_toWeakDual {d : ∀ k : ℕ, CStarMatrix (Fin k) (Fin k) ℂ → ℝ}
     {P : (A →P[ℂ] ℂ) → Prop}
     (hP : ∀ σ, P σ ↔ ∀ (F : Finset A) (ε : ℝ), 0 < ε → ApproxBy d (RecoverOn σ) F ε)
@@ -769,8 +801,8 @@ private theorem of_mem_closure_image_toWeakDual {d : ∀ k : ℕ, CStarMatrix (F
     _ < ε / 2 + ε / 2 := add_lt_add (hr a ha) hστ
     _ = ε := add_halves ε
 
-/-- **`AT(A)` is weak-* closed in `T(A)`.** A tracial state in the weak-* closure of the amenable
-traces is amenable. -/
+/-- *$`\operatorname{AT}(A)` is weak-\* closed in $`T(A)`.* A tracial state in the weak-\*
+closure of the amenable traces is amenable. -/
 theorem closure_amenableTraces_inter_tracialStates :
     closure (amenableTraces A) ∩ tracialStates A = amenableTraces A := by
   refine Subset.antisymm ?_ (subset_inter subset_closure amenableTraces_subset_tracialStates)
@@ -779,8 +811,8 @@ theorem closure_amenableTraces_inter_tracialStates :
   exact toWeakDual_mem_amenableTraces_iff.2
     ⟨hτ, of_mem_closure_image_toWeakDual (fun _ => isAmenableTrace_iff_approxBy) hcl⟩
 
-/-- **`AT_QD(A)` is weak-* closed in `T(A)`.** A tracial state in the weak-* closure of the
-quasidiagonal traces is quasidiagonal. -/
+/-- *$`\operatorname{AT}_{QD}(A)` is weak-\* closed in $`T(A)`.* A tracial state in the weak-\*
+closure of the quasidiagonal traces is quasidiagonal. -/
 theorem closure_quasidiagonalTraces_inter_tracialStates :
     closure (quasidiagonalTraces A) ∩ tracialStates A = quasidiagonalTraces A := by
   refine Subset.antisymm ?_ (subset_inter subset_closure quasidiagonalTraces_subset_tracialStates)
@@ -789,9 +821,10 @@ theorem closure_quasidiagonalTraces_inter_tracialStates :
   exact toWeakDual_mem_quasidiagonalTraces_iff.2
     ⟨hτ, of_mem_closure_image_toWeakDual (fun _ => isQuasidiagonalTrace_iff_approxBy) hcl⟩
 
-/-- **`UAT(A)` is norm closed.** In the norm topology of the continuous dual, the uniform amenable
-traces form a closed set: if `‖σ - τ‖ ≤ ε / 2`, an approximant of `σ` with recovery error
-`(ε / 2)‖a‖` recovers `τ` with error `ε ‖a‖`. -/
+/-- *$`\operatorname{UAT}(A)` is norm closed.* In the norm topology of the continuous dual, the
+uniform amenable traces form a closed set: if $`\|\sigma - \tau\| \le \varepsilon / 2`, an
+approximant of $`\sigma` with recovery error $`(\varepsilon / 2)\|a\|` recovers $`\tau` with error
+$`\varepsilon \|a\|`. -/
 theorem isClosed_preimage_toWeakDual_uniformAmenableTraces :
     IsClosed (StrongDual.toWeakDual ⁻¹' uniformAmenableTraces A) := by
   refine isClosed_of_closure_subset fun x hx => ?_
@@ -822,9 +855,9 @@ theorem isClosed_preimage_toWeakDual_uniformAmenableTraces :
 variable {B F : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B] {φ : WeakDual ℂ B}
 
-/-- The restriction along `f` of the functional of a tracial state of `B` with a property `PB`
-is the functional of a tracial state of `A` with a property `PA`, as soon as it is a state and `PB`
-passes to `PA` under composition with `f`. -/
+/-- The restriction along {lean}`f` of the functional of a tracial state of {lean}`B` with a
+property {lean}`PB` is the functional of a tracial state of {lean}`A` with a property {lean}`PA`, as
+soon as it is a state and {lean}`PB` passes to {lean}`PA` under composition with {lean}`f`. -/
 private theorem pullbackFunctional_mem_image {PA : (A →P[ℂ] ℂ) → Prop}
     {PB : (B →P[ℂ] ℂ) → Prop} (f : F) (hP : ∀ σ, PB σ → PA (σ.comp (.ofClass f)))
     (hφ : φ ∈ (fun σ : B →P[ℂ] ℂ => StrongDual.toWeakDual (σ : B →L[ℂ] ℂ)) ''
@@ -837,37 +870,40 @@ private theorem pullbackFunctional_mem_image {PA : (A →P[ℂ] ℂ) → Prop}
   rw [pullbackFunctional_toWeakDual]
   exact ⟨_, ⟨hσ.comp_of_norm_eq_one f hf, hP σ hσ'⟩, rfl⟩
 
-/-- **Pullback of amenable traces.** If `φ ∈ AT(B)` and its restriction along a star
-homomorphism `f : A → B` is a state, then that restriction lies in `AT(A)`. -/
+/-- *Pullback of amenable traces.* If $`\varphi \in \operatorname{AT}(B)` and its restriction along
+a star homomorphism $`f : A \to B` is a state, then that restriction lies in
+$`\operatorname{AT}(A)`. -/
 theorem pullbackFunctional_mem_amenableTraces (f : F) (hφ : φ ∈ amenableTraces B)
     (hf : pullbackFunctional A f φ ∈ stateSpace A) :
     pullbackFunctional A f φ ∈ amenableTraces A :=
   pullbackFunctional_mem_image f (fun _ h => h.comp f) hφ hf
 
-/-- **Pullback of quasidiagonal traces.** If `φ ∈ AT_QD(B)` and its restriction along a star
-homomorphism `f : A → B` is a state, then that restriction lies in `AT_QD(A)`. -/
+/-- *Pullback of quasidiagonal traces.* If $`\varphi \in \operatorname{AT}_{QD}(B)` and its
+restriction along a star homomorphism $`f : A \to B` is a state, then that restriction lies in
+$`\operatorname{AT}_{QD}(A)`. -/
 theorem pullbackFunctional_mem_quasidiagonalTraces (f : F) (hφ : φ ∈ quasidiagonalTraces B)
     (hf : pullbackFunctional A f φ ∈ stateSpace A) :
     pullbackFunctional A f φ ∈ quasidiagonalTraces A :=
   pullbackFunctional_mem_image f (fun _ h => h.comp f) hφ hf
 
-/-- **Pullback of uniform amenable traces.** If `φ ∈ UAT(B)` and its restriction along a star
-homomorphism `f : A → B` is a state, then that restriction lies in `UAT(A)`. -/
+/-- *Pullback of uniform amenable traces.* If $`\varphi \in \operatorname{UAT}(B)` and its
+restriction along a star homomorphism $`f : A \to B` is a state, then that restriction lies in
+$`\operatorname{UAT}(A)`. -/
 theorem pullbackFunctional_mem_uniformAmenableTraces (f : F) (hφ : φ ∈ uniformAmenableTraces B)
     (hf : pullbackFunctional A f φ ∈ stateSpace A) :
     pullbackFunctional A f φ ∈ uniformAmenableTraces A :=
   pullbackFunctional_mem_image f (fun _ h => h.comp f) hφ hf
 
-/-- **Lifting amenable traces from quotients.** Precomposition with a surjective star
-homomorphism `A → B` maps `AT(B)` to `AT(A)`. -/
+/-- *Lifting amenable traces from quotients.* Precomposition with a surjective star
+homomorphism $`A \to B` maps $`\operatorname{AT}(B)` to $`\operatorname{AT}(A)`. -/
 theorem mapsTo_pullbackFunctional_amenableTraces_of_surjective (f : F)
     (hf : Function.Surjective f) :
     MapsTo (pullbackFunctional A f) (amenableTraces B) (amenableTraces A) := fun _ hφ =>
   pullbackFunctional_mem_amenableTraces f hφ <| mapsTo_pullbackFunctional_stateSpace_of_surjective
     f hf <| tracialStates_subset_stateSpace <| amenableTraces_subset_tracialStates hφ
 
-/-- **Lifting quasidiagonal traces from quotients.** Precomposition with a surjective star
-homomorphism `A → B` maps `AT_QD(B)` to `AT_QD(A)`. -/
+/-- *Lifting quasidiagonal traces from quotients.* Precomposition with a surjective star
+homomorphism $`A \to B` maps $`\operatorname{AT}_{QD}(B)` to $`\operatorname{AT}_{QD}(A)`. -/
 theorem mapsTo_pullbackFunctional_quasidiagonalTraces_of_surjective (f : F)
     (hf : Function.Surjective f) :
     MapsTo (pullbackFunctional A f) (quasidiagonalTraces B) (quasidiagonalTraces A) := fun _ hφ =>
@@ -875,8 +911,8 @@ theorem mapsTo_pullbackFunctional_quasidiagonalTraces_of_surjective (f : F)
     mapsTo_pullbackFunctional_stateSpace_of_surjective f hf <| tracialStates_subset_stateSpace <|
       quasidiagonalTraces_subset_tracialStates hφ
 
-/-- **Lifting uniform amenable traces from quotients.** Precomposition with a surjective star
-homomorphism `A → B` maps `UAT(B)` to `UAT(A)`. -/
+/-- *Lifting uniform amenable traces from quotients.* Precomposition with a surjective star
+homomorphism $`A \to B` maps $`\operatorname{UAT}(B)` to $`\operatorname{UAT}(A)`. -/
 theorem mapsTo_pullbackFunctional_uniformAmenableTraces_of_surjective (f : F)
     (hf : Function.Surjective f) :
     MapsTo (pullbackFunctional A f) (uniformAmenableTraces B) (uniformAmenableTraces A) :=
@@ -892,34 +928,37 @@ variable {A B F : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [FunLike F A B] [AlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- **Restriction of amenable traces.** Precomposition with a unital star homomorphism `A → B`
-maps `AT(B)` to `AT(A)`; in particular amenable traces restrict to unital C⋆-subalgebras. -/
+/-- *Restriction of amenable traces.* Precomposition with a unital star homomorphism $`A \to B` maps
+$`\operatorname{AT}(B)` to $`\operatorname{AT}(A)`; in particular amenable traces restrict to unital
+C⋆-subalgebras. -/
 theorem mapsTo_pullbackFunctional_amenableTraces (f : F) :
     MapsTo (pullbackFunctional A f) (amenableTraces B) (amenableTraces A) := fun _ hφ =>
   pullbackFunctional_mem_amenableTraces f hφ <| mapsTo_pullbackFunctional_stateSpace f <|
     tracialStates_subset_stateSpace <| amenableTraces_subset_tracialStates hφ
 
-/-- **Restriction of quasidiagonal traces.** Precomposition with a unital star homomorphism
-`A → B` maps `AT_QD(B)` to `AT_QD(A)`. -/
+/-- *Restriction of quasidiagonal traces.* Precomposition with a unital star homomorphism
+$`A \to B` maps $`\operatorname{AT}_{QD}(B)` to $`\operatorname{AT}_{QD}(A)`. -/
 theorem mapsTo_pullbackFunctional_quasidiagonalTraces (f : F) :
     MapsTo (pullbackFunctional A f) (quasidiagonalTraces B) (quasidiagonalTraces A) := fun _ hφ =>
   pullbackFunctional_mem_quasidiagonalTraces f hφ <| mapsTo_pullbackFunctional_stateSpace f <|
     tracialStates_subset_stateSpace <| quasidiagonalTraces_subset_tracialStates hφ
 
-/-- **Restriction of uniform amenable traces.** Precomposition with a unital star homomorphism
-`A → B` maps `UAT(B)` to `UAT(A)`. -/
+/-- *Restriction of uniform amenable traces.* Precomposition with a unital star homomorphism
+$`A \to B` maps $`\operatorname{UAT}(B)` to $`\operatorname{UAT}(A)`. -/
 theorem mapsTo_pullbackFunctional_uniformAmenableTraces (f : F) :
     MapsTo (pullbackFunctional A f) (uniformAmenableTraces B) (uniformAmenableTraces A) :=
   fun _ hφ => pullbackFunctional_mem_uniformAmenableTraces f hφ <|
     mapsTo_pullbackFunctional_stateSpace f <| tracialStates_subset_stateSpace <|
       uniformAmenableTraces_subset_tracialStates hφ
 
-/-- For unital `A`, the set `AT(A)` of amenable traces is weak-* closed, as `T(A)` is. -/
+/-- For unital {lean}`A`, the set $`\operatorname{AT}(A)` of amenable traces is weak-\* closed, as
+$`T(A)` is. -/
 theorem isClosed_amenableTraces : IsClosed (amenableTraces A) :=
   isClosed_of_closure_subset fun _ hx => closure_amenableTraces_inter_tracialStates (A := A) ▸
     ⟨hx, closure_minimal amenableTraces_subset_tracialStates isClosed_tracialStates hx⟩
 
-/-- For unital `A`, the set `AT_QD(A)` of quasidiagonal traces is weak-* closed, as `T(A)` is. -/
+/-- For unital {lean}`A`, the set $`\operatorname{AT}_{QD}(A)` of quasidiagonal traces is weak-\*
+closed, as $`T(A)` is. -/
 theorem isClosed_quasidiagonalTraces : IsClosed (quasidiagonalTraces A) :=
   isClosed_of_closure_subset fun _ hx => closure_quasidiagonalTraces_inter_tracialStates (A := A) ▸
     ⟨hx, closure_minimal quasidiagonalTraces_subset_tracialStates isClosed_tracialStates hx⟩

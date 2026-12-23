@@ -9,29 +9,37 @@ public import TauCeti.Analysis.CStarAlgebra.GNS.Uniqueness
 public import TauCeti.Analysis.CStarAlgebra.Stinespring.Basic
 public import TauCeti.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary uniqueness of minimal Stinespring dilations
 
-Any minimal Stinespring dilation `(K, π, V)` of `φ : A →CP (H →L[ℂ] H)` is unitarily equivalent to
-the canonical dilation `(φ.Stinespring, φ.stinespringHom, φ.stinespringOp)` by a unique unitary
-`U : φ.Stinespring ≃ₗᵢ[ℂ] K` (`CompletelyPositiveMap.stinespringEquiv`) satisfying
-`U (φ.stinespringOp ξ) = V ξ` and `U (φ.stinespringHom a x) = π a (U x)`. The dense-isometry
-unitary uniqueness construction (`stinespringEquiv` via `LinearEquiv.extendOfIsometry`) follows the
-formal pattern of TauCeti's `PositiveLinearMap.gnsEquiv`
-(`TauCeti.Analysis.CStarAlgebra.GNS.Uniqueness`).
+Any minimal Stinespring dilation $`(K, \pi, V)` of $`\varphi`, a completely positive map from $`A`
+to the continuous $`\mathbb{C}`-linear operators on $`H` is unitarily equivalent to the canonical
+dilation (the Stinespring space {name}`CompletelyPositiveMap.Stinespring` of $`\varphi`, with
+{name}`CompletelyPositiveMap.stinespringHom` and {name}`CompletelyPositiveMap.stinespringOp`) by a
+unique unitary $`U`, a linear isometric equivalence from the Stinespring space of $`\varphi` to $`K`
+({forward}`CompletelyPositiveMap.stinespringEquiv`) satisfying
+$`U(\operatorname{stinespringOp}_\varphi(\xi)) = V(\xi)` and
+$`U(\operatorname{stinespringHom}_\varphi(a)(x)) = \pi(a)(U(x))`. The dense-isometry unitary
+uniqueness construction
+({forward (full := CompletelyPositiveMap.stinespringEquiv)}`stinespringEquiv` via
+{name}`LinearEquiv.extendOfIsometry`) follows the formal pattern of TauCeti's
+{name}`PositiveLinearMap.gnsEquiv` ({module}`TauCeti.Analysis.CStarAlgebra.GNS.Uniqueness`).
 
-We also relate scalar positive functionals (`H = ℂ`) to their GNS representation
-(`PositiveLinearMap.gnsStinespringEquiv`, using `PositiveLinearMap.toCompletelyPositiveMapOfId`) and
-contrast the minimal dilation `(H, id, 1)` of `id_{B(H)}` with the non-minimal doubled dilation on
-`H ⊕ H`.
+We also relate scalar positive functionals ($`H = \mathbb{C}`) to their GNS representation
+({forward}`PositiveLinearMap.gnsStinespringEquiv`, using
+{name}`PositiveLinearMap.toCompletelyPositiveMapOfId`) and contrast the minimal dilation
+$`(H, \operatorname{id}, 1)` of $`id_{B(H)}` with the non-minimal doubled dilation on $`H \oplus H`.
 
 ## References
 
-* W. F. Stinespring, *Positive functions on C⋆-algebras*, Proc. Amer. Math. Soc. 6 (1955),
+* W. F. Stinespring, _Positive functions on C⋆-algebras_, Proc. Amer. Math. Soc. 6 (1955),
   Theorems 1 and 3.
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*, II.6.9.7.
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Proposition 4.2.
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_, II.6.9.7.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Proposition 4.2.
 -/
 
 public section
@@ -50,7 +58,8 @@ variable {A : Type u} [NonUnitalCStarAlgebra A]
   {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   (π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K)
 
-/-- The algebraic evaluation map `A ⊗[ℂ] H →ₗ[ℂ] K` sending `a ⊗ₜ ξ` to `π a (V ξ)`. -/
+/-- The algebraic evaluation map {lean}`A ⊗[ℂ] H →ₗ[ℂ] K` sending $`a \otimes \xi` to
+$`\pi(a)(V(\xi))`. -/
 noncomputable def stinespringLiftLinear : (A ⊗[ℂ] H) →ₗ[ℂ] K :=
   TensorProduct.lift <| LinearMap.mk₂ ℂ (fun a ξ => π a (V ξ))
     (fun _ _ _ => by simp) (fun _ _ _ => by simp) (fun _ _ _ => by simp) (fun _ _ _ => by simp)
@@ -70,7 +79,7 @@ theorem denseRange_stinespringLiftLinear
   rwa [DenseRange, ← LinearMap.coe_range, π.range_stinespringLiftLinear V,
     Submodule.dense_iff_topologicalClosure_eq_top]
 
-/-- In any minimal dilation `(K, π, V)`, `π` is automatically nondegenerate. -/
+/-- In any minimal dilation $`(K, \pi, V)`, {lean}`π` is automatically nondegenerate. -/
 theorem isNondegenerate_of_minimal
     (hmin : (Submodule.span ℂ {x : K | ∃ (a : A) (ξ : H), x = π a (V ξ)}).topologicalClosure = ⊤) :
     π.IsNondegenerate := by
@@ -92,8 +101,8 @@ variable {A : Type u} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRin
   {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   (φ : A →CP (H →L[ℂ] H)) (π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K)
 
-/-- Any dilation `(K, π, V)` of `φ` induces the canonical Stinespring inner product on
-`A ⊗[ℂ] H`. -/
+/-- Any dilation $`(K, \pi, V)` of {lean}`φ` induces the canonical Stinespring inner product on
+$`A \otimes_{\mathbb{C}} H`. -/
 theorem inner_stinespringLiftLinear_eq (hφ : ∀ a, φ a = V.adjoint.comp ((π a).comp V))
     (s t : A ⊗[ℂ] H) :
     ⟪π.stinespringLiftLinear V s, π.stinespringLiftLinear V t⟫_ℂ =
@@ -115,7 +124,8 @@ theorem inner_stinespringLiftLinear_eq (hφ : ∀ a, φ a = V.adjoint.comp ((π 
     | add t₁ t₂ ht₁ ht₂ => rw [map_add, map_add, inner_add_right, inner_add_right, ht₁, ht₂]
   | add s₁ s₂ hs₁ hs₂ => rw [map_add, map_add, inner_add_left, inner_add_left, hs₁, hs₂]
 
-/-- Any dilation `(K, π, V)` of `φ` preserves the Stinespring norm on `A ⊗[ℂ] H`. -/
+/-- Any dilation $`(K, \pi, V)` of {lean}`φ` preserves the Stinespring norm on
+$`A \otimes_{\mathbb{C}} H`. -/
 theorem norm_stinespringLiftLinear_eq (hφ : ∀ a, φ a = V.adjoint.comp ((π a).comp V))
     (t : A ⊗[ℂ] H) : ‖π.stinespringLiftLinear V t‖ = ‖φ.toStinespringLinearMap t‖ := by
   rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← RCLike.ofReal_inj (K := ℂ),
@@ -128,8 +138,8 @@ section Minimal
 variable (hφ : ∀ a, φ a = V.adjoint.comp ((π a).comp V))
   (hmin : (Submodule.span ℂ {x : K | ∃ (a : A) (ξ : H), x = π a (V ξ)}).topologicalClosure = ⊤)
 
-/-- The canonical unitary equivalence from `φ.Stinespring` to any minimal Stinespring dilation
-`(K, π, V)` of `φ`, sending `[a ⊗ ξ]` to `π a (V ξ)`. -/
+/-- The canonical unitary equivalence from {lean}`φ.Stinespring` to any minimal Stinespring dilation
+$`(K, \pi, V)` of {lean}`φ`, sending $`[a \otimes \xi]` to $`\pi(a)(V(\xi))`. -/
 noncomputable def stinespringEquiv : φ.Stinespring ≃ₗᵢ[ℂ] K :=
   (LinearEquiv.refl ℂ (A ⊗[ℂ] H)).extendOfIsometry
     φ.toStinespringLinearMap (π.stinespringLiftLinear V)
@@ -190,8 +200,8 @@ theorem stinespringEquiv_symm_apply (a : A) (ξ : H) :
     (φ.stinespringEquiv π V hφ hmin).symm (V ξ) = φ.stinespringOp ξ :=
   (φ.stinespringEquiv π V hφ hmin).injective (by simp)
 
-/-- Any unitary sending `φ.stinespringOp` to `V` and intertwining `φ.stinespringHom` with `π`
-equals `φ.stinespringEquiv`. -/
+/-- Any unitary sending {lean}`φ.stinespringOp` to {lean}`V` and intertwining
+{lean}`φ.stinespringHom` with {lean}`π` equals {lean}`φ.stinespringEquiv π V hφ hmin`. -/
 theorem stinespringEquiv_unique (U : φ.Stinespring ≃ₗᵢ[ℂ] K)
     (hV : ∀ ξ, U (φ.stinespringOp ξ) = V ξ)
     (hπ : ∀ a x, U (φ.stinespringHom a x) = π a (U x)) :
@@ -211,8 +221,8 @@ theorem stinespringEquiv_unique (U : φ.Stinespring ≃ₗᵢ[ℂ] K)
     simp only [Function.comp_apply, map_add] at hs₁ hs₂ ⊢; rw [hs₁, hs₂]
 
 include hφ hmin in
-/-- Existence and uniqueness of a unitary intertwiner from `φ.Stinespring` to any minimal
-Stinespring dilation `(K, π, V)` of `φ`. -/
+/-- Existence and uniqueness of a unitary intertwiner from {lean}`φ.Stinespring` to any minimal
+Stinespring dilation $`(K, \pi, V)` of {lean}`φ`. -/
 theorem existsUnique_stinespringEquiv :
     ∃! U : φ.Stinespring ≃ₗᵢ[ℂ] K, (∀ ξ, U (φ.stinespringOp ξ) = V ξ) ∧
       ∀ (a : A) (x : φ.Stinespring), U (φ.stinespringHom a x) = π a (U x) :=
@@ -221,7 +231,7 @@ theorem existsUnique_stinespringEquiv :
     fun U ⟨hV, hπ⟩ => φ.stinespringEquiv_unique π V hφ hmin U hV hπ⟩
 
 include hφ hmin in
-/-- In any minimal Stinespring dilation `(K, π, V)` of `φ`, `‖V‖ ^ 2 = ‖φ‖`. -/
+/-- In any minimal Stinespring dilation $`(K, \pi, V)` of {lean}`φ`, $`\|V\|^2 = \|\varphi\|`. -/
 theorem norm_op_sq_of_minimal : ‖V‖ ^ 2 = ‖φ.toContinuousLinearMap‖ := by
   let U := φ.stinespringEquiv π V hφ hmin
   have hV : V = U.toLinearIsometry.toContinuousLinearMap.comp φ.stinespringOp :=
@@ -230,8 +240,8 @@ theorem norm_op_sq_of_minimal : ‖V‖ ^ 2 = ‖φ.toContinuousLinearMap‖ := 
 
 end Minimal
 
-/-- Any two minimal Stinespring dilations of `φ` are intertwined by a unique unitary preserving
-both `π` and `V`. -/
+/-- Any two minimal Stinespring dilations of {lean}`φ` are intertwined by a unique unitary
+preserving both {lean}`π` and {lean}`V`. -/
 theorem existsUnique_unitary_of_minimal
     {K₂ : Type w'} [NormedAddCommGroup K₂] [InnerProductSpace ℂ K₂] [CompleteSpace K₂]
     (π₂ : A →⋆ₙₐ[ℂ] (K₂ →L[ℂ] K₂)) (V₂ : H →L[ℂ] K₂)
@@ -261,7 +271,7 @@ variable {D : Type u} [CStarAlgebra D] [PartialOrder D] [StarOrderedRing D]
   {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   (φ : D →CP (H →L[ℂ] H)) (π : D →⋆ₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K)
 
-/-- Unital form of `CompletelyPositiveMap.existsUnique_stinespringEquiv`. -/
+/-- Unital form of {name}`CompletelyPositiveMap.existsUnique_stinespringEquiv`. -/
 theorem existsUnique_stinespringEquiv_unital
     (hφ : ∀ a, φ a = V.adjoint.comp ((π a).comp V))
     (hmin : (Submodule.span ℂ {x : K | ∃ (a : D) (ξ : H), x = π a (V ξ)}).topologicalClosure = ⊤) :
@@ -270,7 +280,7 @@ theorem existsUnique_stinespringEquiv_unital
   simpa only [coe_stinespringStarAlgHom, StarAlgHom.coe_toNonUnitalStarAlgHom] using
     φ.existsUnique_stinespringEquiv π.toNonUnitalStarAlgHom V hφ hmin
 
-/-- Unital form of `CompletelyPositiveMap.existsUnique_unitary_of_minimal`. -/
+/-- Unital form of {name}`CompletelyPositiveMap.existsUnique_unitary_of_minimal`. -/
 theorem existsUnique_unitary_of_minimal_unital
     {K₂ : Type w'} [NormedAddCommGroup K₂] [InnerProductSpace ℂ K₂] [CompleteSpace K₂]
     (π₂ : D →⋆ₐ[ℂ] (K₂ →L[ℂ] K₂)) (V₂ : H →L[ℂ] K₂)
@@ -295,8 +305,9 @@ section Unital
 
 variable {D : Type u} [CStarAlgebra D] [PartialOrder D] [StarOrderedRing D] (ω : D →ₚ[ℂ] ℂ)
 
-/-- `(ω.GNS, ω.gnsStarAlgHom, toSpanSingleton ℂ ω.gnsVector)` dilates
-`ω.toCompletelyPositiveMapOfId (ℂ →L[ℂ] ℂ)`. -/
+/-- ({lean}`ω.GNS`, {lean}`ω.gnsStarAlgHom`,
+{lean}`ContinuousLinearMap.toSpanSingleton ℂ ω.gnsVector`) dilates
+{lean}`ω.toCompletelyPositiveMapOfId (ℂ →L[ℂ] ℂ)`. -/
 theorem gns_dilation_eq (a : D) :
     (ω.toCompletelyPositiveMapOfId (ℂ →L[ℂ] ℂ)) a =
       (ContinuousLinearMap.toSpanSingleton ℂ ω.gnsVector).adjoint.comp
@@ -305,8 +316,8 @@ theorem gns_dilation_eq (a : D) :
   simp [ContinuousLinearMap.adjoint_toSpanSingleton, innerSL_apply_apply,
     gnsStarAlgHom_apply, gnsNonUnitalStarAlgHom_apply_gnsVector, mul_comm]
 
-/-- `(ω.GNS, ω.gnsStarAlgHom, toSpanSingleton ℂ ω.gnsVector)` is minimal as a Stinespring
-dilation. -/
+/-- ({lean}`ω.GNS`, {lean}`ω.gnsStarAlgHom`,
+{lean}`ContinuousLinearMap.toSpanSingleton ℂ ω.gnsVector`) is minimal as a Stinespring dilation. -/
 theorem gns_dilation_minimal :
     (Submodule.span ℂ {x : ω.GNS | ∃ (a : D) (z : ℂ),
       x = ω.gnsStarAlgHom a (ContinuousLinearMap.toSpanSingleton ℂ ω.gnsVector z)}
@@ -316,8 +327,8 @@ theorem gns_dilation_minimal :
   rintro _ ⟨a, rfl⟩
   exact Submodule.subset_span ⟨a, 1, by simp⟩
 
-/-- The canonical Stinespring dilation of `ω : D →ₚ[ℂ] ℂ` (`H = ℂ`) is unitarily equivalent to
-GNS. -/
+/-- The canonical Stinespring dilation of {lean}`ω : D →ₚ[ℂ] ℂ` ($`H = \mathbb{C}`) is unitarily
+equivalent to GNS. -/
 noncomputable def gnsStinespringEquiv :
     (ω.toCompletelyPositiveMapOfId (ℂ →L[ℂ] ℂ)).Stinespring ≃ₗᵢ[ℂ] ω.GNS :=
   (ω.toCompletelyPositiveMapOfId (ℂ →L[ℂ] ℂ)).stinespringEquiv
@@ -351,14 +362,15 @@ section IdentityDilation
 
 variable (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- `(H, id, 1)` dilates `CompletelyPositiveMap.id (H →L[ℂ] H)`. -/
+/-- $`(H, \operatorname{id}, 1)` dilates {lean}`CompletelyPositiveMap.id (H →L[ℂ] H)`. -/
 theorem id_dilation_eq (a : H →L[ℂ] H) :
     CompletelyPositiveMap.id (H →L[ℂ] H) a =
       (ContinuousLinearMap.id ℂ H).adjoint.comp
         ((StarAlgHom.id ℂ (H →L[ℂ] H) a).comp (ContinuousLinearMap.id ℂ H)) := by
   simp [ContinuousLinearMap.adjoint_id]
 
-/-- `(H, id, 1)` is a minimal Stinespring dilation of `CompletelyPositiveMap.id (H →L[ℂ] H)`. -/
+/-- $`(H, \operatorname{id}, 1)` is a minimal Stinespring dilation of
+{lean}`CompletelyPositiveMap.id (H →L[ℂ] H)`. -/
 theorem id_dilation_minimal :
     (Submodule.span ℂ {x : H | ∃ (a : H →L[ℂ] H) (ξ : H),
       x = StarAlgHom.id ℂ (H →L[ℂ] H) a (ContinuousLinearMap.id ℂ H ξ)}
@@ -366,7 +378,8 @@ theorem id_dilation_minimal :
   eq_top_iff.mpr fun x _ =>
     Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨1, x, by simp⟩)
 
-/-- The diagonal `⋆`-representation `a ↦ a ⊕ a` of `H →L[ℂ] H` on `WithLp 2 (H × H)`. -/
+/-- The diagonal $`\star`-representation $`a \mapsto a \oplus a` of {lean}`H →L[ℂ] H` on
+{lean}`WithLp 2 (H × H)`. -/
 noncomputable def prodDiagStarAlgHom :
     (H →L[ℂ] H) →⋆ₐ[ℂ] (WithLp 2 (H × H) →L[ℂ] WithLp 2 (H × H)) where
   toFun a := (WithLp.inlL2 ℂ H H).comp (a.comp (WithLp.fstL 2 ℂ H H)) +
@@ -385,15 +398,17 @@ noncomputable def prodDiagStarAlgHom :
     prodDiagStarAlgHom H a x = WithLp.toLp 2 (a x.fst, a x.snd) :=
   ext_inner_left ℂ fun _ => by simp [prodDiagStarAlgHom]
 
-/-- `(WithLp 2 (H × H), id ⊕ id, ξ ↦ (ξ, 0))` dilates `CompletelyPositiveMap.id (H →L[ℂ] H)`. -/
+/-- ({lean}`WithLp 2 (H × H)`, $`\operatorname{id} \oplus \operatorname{id}`,
+$`\xi \mapsto (\xi, 0)`) dilates {lean}`CompletelyPositiveMap.id (H →L[ℂ] H)`.
+-/
 theorem prodDiag_dilation_eq (a : H →L[ℂ] H) :
     CompletelyPositiveMap.id (H →L[ℂ] H) a =
       (WithLp.inlL2 ℂ H H).adjoint.comp
         ((prodDiagStarAlgHom H a).comp (WithLp.inlL2 ℂ H H)) := by
   ext; simp
 
-/-- On any nontrivial `H`, the doubled dilation `(WithLp 2 (H × H), id ⊕ id, inlL2 ℂ H H)` is not
-minimal. -/
+/-- On any nontrivial {lean}`H`, the doubled dilation ({lean}`WithLp 2 (H × H)`,
+$`\operatorname{id} \oplus \operatorname{id}`, {lean}`WithLp.inlL2 ℂ H H`) is not minimal. -/
 theorem topologicalClosure_span_prodDiag_ne_top [Nontrivial H] :
     (Submodule.span ℂ
       {x : WithLp 2 (H × H) | ∃ (a : H →L[ℂ] H) (ξ : H),

@@ -11,22 +11,26 @@ public import TauCeti.Algebra.MonoidAlgebra.Star
 import TauCeti.Algebra.MonoidAlgebra.Basis
 import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.Normed.Module.Bases.NormBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group ⋆-algebras in C⋆-rings
 
-A ⋆-algebra homomorphism `ρ` from the group algebra `ℂ[G]` into a C⋆-ring sends every group
-element to a unitary, which has norm at most `1`. So `‖ρ x‖` is bounded by the `ℓ¹` norm of the
-coefficients of `x`, `MonoidAlgebra.norm_starAlgHom_apply_le_sum_norm_coeff`. This makes the
-supremum of `‖ρ x‖` over all such `ρ`, the universal C⋆-seminorm of `ℂ[G]`, finite.
+A ⋆-algebra homomorphism $`\rho` from the group algebra $`\mathbb{C}[G]` into a C⋆-ring sends every
+group element to a unitary, which has norm at most $`1`. So $`\|\rho x\|` is bounded by the
+$`\mathcal{l}^1` norm of the coefficients of $`x`,
+{forward}`MonoidAlgebra.norm_starAlgHom_apply_le_sum_norm_coeff`. This makes the supremum of
+$`\|\rho x\|` over all such $`\rho`, the universal C⋆-seminorm of $`\mathbb{C}[G]`, finite.
 -/
 
 public section
 
 namespace MonoidAlgebra
 
-/-- A ⋆-algebra homomorphism from a group algebra into a C⋆-ring is bounded by the `ℓ¹` norm of
-the coefficients, since group elements map to unitaries. -/
+/-- A ⋆-algebra homomorphism from a group algebra into a C⋆-ring is bounded by the $`\mathcal{l}^1`
+norm of the coefficients, since group elements map to unitaries. -/
 theorem norm_starAlgHom_apply_le_sum_norm_coeff {G B : Type*} [Group G] [NormedRing B]
     [StarRing B] [CStarRing B] [NormedAlgebra ℂ B]
     (ρ : MonoidAlgebra ℂ G →⋆ₐ[ℂ] B) (x : MonoidAlgebra ℂ G) :

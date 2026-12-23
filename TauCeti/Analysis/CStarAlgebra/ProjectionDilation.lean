@@ -8,26 +8,31 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import TauCeti.Algebra.Star.Projection.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive contractions as compressions of projections
 
-Let `q` be a star projection in a unital C⋆-algebra, and let `u` satisfy `star u * u = q` and
-`q * u = 0`, so that `u` carries `q` to an orthogonal copy of itself. Then every positive
-contraction `a` has the same compression to `q` as some star projection `p`:
-`q * p * q = q * a * q`. With `c = q * a * q`, the projection is the projection dilation
-`TauCeti.projectionDilation q u c (CFC.sqrt (c - c * c))`, the block operator
-`[[c, √(c - c²)], [√(c - c²), q - c]]` relative to `q` and `u * star u`.
+Let $`q` be a star projection in a unital C⋆-algebra, and let $`u` satisfy
+$`\operatorname{star}(u) \cdot u = q` and $`q \cdot u = 0`, so that $`u` carries $`q` to an
+orthogonal copy of itself. Then every positive contraction $`a` has the same compression to $`q` as
+some star projection $`p`: $`q \cdot p \cdot q = q \cdot a \cdot q`. With $`c = q \cdot a \cdot q`,
+the projection is the projection dilation {forward}`TauCeti.projectionDilation` applied to $`q`,
+$`u`, $`c` and {name}`CFC.sqrt` of $`c - c \cdot c`, the block operator
+$`[[c, \sqrt{c - c^2}], [\sqrt{c - c^2}, q - c]]` relative to $`q` and
+$`u \cdot \operatorname{star}(u)`.
 
-On `B(H)` with `q` the projection onto a finite-dimensional subspace this produces, for every
+On $`B(H)` with $`q` the projection onto a finite-dimensional subspace this produces, for every
 positive contraction, projections with prescribed matrix coefficients on that subspace. This
 identifies the positive contractions with the weak operator closure of the projections on an
 infinite-dimensional Hilbert space.
 
 ## Main statements
 
-* `IsStarProjection.exists_isStarProjection_mul_mul_eq`: a positive contraction has the same
-  compression to `q` as some star projection.
+* {forward}`IsStarProjection.exists_isStarProjection_mul_mul_eq`: a positive contraction has the
+  same compression to $`q` as some star projection.
 -/
 
 public section
@@ -36,9 +41,9 @@ open TauCeti
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- Let `q` be a star projection and `u` satisfy `star u * u = q` and `q * u = 0`. Then every
-positive contraction `a` has the same compression to `q` as a star projection `p`:
-`q * p * q = q * a * q`. -/
+/-- Let {lean}`q` be a star projection and {lean}`u` satisfy {lean}`star u * u = q` and
+$`q \cdot u = 0`. Then every positive contraction {lean}`a` has the same compression to {lean}`q` as
+a star projection $`p`: $`q \cdot p \cdot q = q \cdot a \cdot q`. -/
 theorem IsStarProjection.exists_isStarProjection_mul_mul_eq {q u a : A} (hq : IsStarProjection q)
     (hu : star u * u = q) (hqu : q * u = 0) (ha : a ∈ Set.Icc 0 1) :
     ∃ p : A, IsStarProjection p ∧ q * p * q = q * a * q := by

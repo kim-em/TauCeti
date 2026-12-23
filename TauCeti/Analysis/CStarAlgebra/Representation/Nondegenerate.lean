@@ -12,11 +12,13 @@ import TauCeti.Analysis.Normed.Module.Multiplier
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.Topology.Algebra.Module.Span
 
+set_option doc.verso true
+
 /-!
 # Nondegenerate representations and their extension to multipliers
 
 A representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` of a possibly nonunital C⋆-algebra on a Hilbert
-space is *nondegenerate* when the vectors `π a ξ` span a dense subspace of `H`. Equivalently, no
+space is _nondegenerate_ when the vectors `π a ξ` span a dense subspace of `H`. Equivalently, no
 nonzero vector is annihilated by every `π a`, and `π e ξ → ξ` along any eventually norm-bounded left
 approximate unit `e`.
 
@@ -56,8 +58,8 @@ with unitary multipliers `U_s` are obtained from nondegenerate representations o
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Section 1.1 and Proposition 2.39.
-* Iain Raeburn and Dana Williams, *Morita Equivalence and Continuous-Trace C*-Algebras*,
+* Dana Williams, _Crossed Products of C\*-Algebras_, Section 1.1 and Proposition 2.39.
+* Iain Raeburn and Dana Williams, _Morita Equivalence and Continuous-Trace C\*-Algebras_,
   Corollary 2.51.
 -/
 
@@ -73,14 +75,14 @@ namespace NonUnitalStarAlgHom
 variable {A H : Type*} [NonUnitalCStarAlgebra A]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- A representation of a C⋆-algebra on a Hilbert space is *nondegenerate* when the vectors
-`π a ξ` span a dense subspace. -/
+/-- A representation of a C⋆-algebra on a Hilbert space is _nondegenerate_ when the vectors
+$`\pi a \xi` span a dense subspace. -/
 def IsNondegenerate (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) : Prop :=
   Dense (Submodule.span ℂ (⋃ a, Set.range (π a)) : Set H)
 
 variable {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
 
-/-- Unfolding lemma: nondegeneracy is density of the span of the vectors `π a ξ`. -/
+/-- Unfolding lemma: nondegeneracy is density of the span of the vectors $`\pi a \xi`. -/
 theorem isNondegenerate_iff_dense :
     π.IsNondegenerate ↔ Dense (Submodule.span ℂ (⋃ a, Set.range (π a)) : Set H) :=
   Iff.rfl
@@ -105,7 +107,7 @@ theorem IsNondegenerate.map_one {B : Type*} [CStarAlgebra B] {ρ : B →⋆ₙ�
     (hρ : ρ.IsNondegenerate) : ρ 1 = 1 :=
   hρ.ext fun b => by rw [← map_mul, one_mul, one_mul]
 
-/-- Upgrade a nondegenerate representation of a unital C⋆-algebra to a unital `⋆`-algebra
+/-- Upgrade a nondegenerate representation of a unital C⋆-algebra to a unital $`\star`-algebra
 homomorphism. -/
 def IsNondegenerate.toStarAlgHom {B : Type*} [CStarAlgebra B] {ρ : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
     (hρ : ρ.IsNondegenerate) : B →⋆ₐ[ℂ] (H →L[ℂ] H) where
@@ -113,14 +115,15 @@ def IsNondegenerate.toStarAlgHom {B : Type*} [CStarAlgebra B] {ρ : B →⋆ₙ�
   map_one' := hρ.map_one
   commutes' r := by simp [Algebra.algebraMap_eq_smul_one, hρ.map_one]
 
-/-- Coercing `hρ.toStarAlgHom` to a function recovers `ρ`. -/
+/-- Coercing {lean}`hρ.toStarAlgHom` to a function recovers {lean}`ρ`. -/
 @[simp]
 theorem IsNondegenerate.coe_toStarAlgHom {B : Type*} [CStarAlgebra B]
     {ρ : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hρ : ρ.IsNondegenerate) :
     ⇑hρ.toStarAlgHom = ρ :=
   (rfl)
 
-/-- Coercing `hρ.toStarAlgHom` to a non-unital `⋆`-algebra homomorphism recovers `ρ`. -/
+/-- Coercing {lean}`hρ.toStarAlgHom` to a non-unital $`\star`-algebra homomorphism recovers
+{lean}`ρ`. -/
 @[simp]
 theorem IsNondegenerate.toNonUnitalStarAlgHom_toStarAlgHom {B : Type*} [CStarAlgebra B]
     {ρ : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hρ : ρ.IsNondegenerate) :
@@ -152,7 +155,7 @@ private theorem mul_extensionAlgHom (hπ : π.IsNondegenerate) (m : 𝓜(ℂ, A)
   hπ.ext fun b => by rw [mul_assoc, extensionAlgHom_mul, ← map_mul, ← map_mul, m.central]
 
 /-- The extension of a nondegenerate representation to the multiplier algebra: the unique
-operator `π' m` with `π' m * π a = π (m * a)` for every `a`. -/
+operator $`\pi' m` with $`\pi'(m) \cdot \pi(a) = \pi(m \cdot a)` for every $`a`. -/
 def multiplierExtension (hπ : π.IsNondegenerate) : 𝓜(ℂ, A) →⋆ₐ[ℂ] (H →L[ℂ] H) where
   toAlgHom := extensionAlgHom hπ
   map_star' m := (eq_extensionAlgHom hπ fun a => by
@@ -162,35 +165,37 @@ def multiplierExtension (hπ : π.IsNondegenerate) : 𝓜(ℂ, A) →⋆ₐ[ℂ]
 
 variable (hπ : π.IsNondegenerate)
 
-/-- The defining identity `π' m * π a = π (m * a)` of the multiplier extension. -/
+/-- The defining identity $`\pi'(m) \cdot \pi(a) = \pi(m \cdot a)` of the multiplier extension. -/
 @[simp]
 theorem multiplierExtension_mul_eq_fst (m : 𝓜(ℂ, A)) (a : A) :
     π.multiplierExtension hπ m * π a = π (m.fst a) :=
   extensionAlgHom_mul hπ m a
 
-/-- The right-handed identity `π a * π' m = π (a * m)` of the multiplier extension. -/
+/-- The right-handed identity $`\pi(a) \cdot \pi'(m) = \pi(a \cdot m)` of the multiplier extension.
+-/
 @[simp]
 theorem mul_multiplierExtension_eq_snd (m : 𝓜(ℂ, A)) (a : A) :
     π a * π.multiplierExtension hπ m = π (m.snd a) :=
   mul_extensionAlgHom hπ m a
 
-/-- The multiplier extension sends `π a ξ` to `π (m * a) ξ`. -/
+/-- The multiplier extension sends {lean}`π a ξ` to $`\pi(m \cdot a, \xi)`. -/
 @[simp]
 theorem multiplierExtension_apply_apply (m : 𝓜(ℂ, A)) (a : A) (ξ : H) :
     π.multiplierExtension hπ m (π a ξ) = π (m.fst a) ξ :=
   congr($(multiplierExtension_mul_eq_fst hπ m a) ξ)
 
-/-- An operator equals `π' m` exactly when it satisfies the defining identity. -/
+/-- An operator equals $`\pi' m` exactly when it satisfies the defining identity. -/
 theorem eq_multiplierExtension_iff {m : 𝓜(ℂ, A)} {T : H →L[ℂ] H} :
     T = π.multiplierExtension hπ m ↔ ∀ a, T * π a = π (m.fst a) :=
   ⟨fun h a => h ▸ multiplierExtension_mul_eq_fst hπ m a, eq_extensionAlgHom hπ⟩
 
-/-- The multiplier extension restricts to `π` on `A`. -/
+/-- The multiplier extension restricts to {lean}`π` on {lean}`A`. -/
 @[simp]
 theorem multiplierExtension_coe (a : A) : π.multiplierExtension hπ (a : 𝓜(ℂ, A)) = π a :=
   ((eq_multiplierExtension_iff hπ).2 fun b => by simp).symm
 
-/-- The multiplier extension is the only multiplicative map on `𝓜(ℂ, A)` extending `π`. -/
+/-- The multiplier extension is the only multiplicative map on $`\mathcal{M}(\mathbb{C}, A)`
+extending {lean}`π`. -/
 theorem eq_multiplierExtension_of_apply_coe {F : Type*} [FunLike F 𝓜(ℂ, A) (H →L[ℂ] H)]
     [MulHomClass F 𝓜(ℂ, A) (H →L[ℂ] H)] (ψ : F) (hψ : ∀ a : A, ψ a = π a) :
     ⇑ψ = π.multiplierExtension hπ := by
@@ -198,8 +203,8 @@ theorem eq_multiplierExtension_of_apply_coe {F : Type*} [FunLike F 𝓜(ℂ, A) 
   refine (eq_multiplierExtension_iff hπ).2 fun a => ?_
   rw [← hψ, ← map_mul, DoubleCentralizer.mul_coe_eq_coe_fst, hψ]
 
-/-- Along any eventually norm-bounded net `e` with `e * a → a` for all `a : A`, the operators
-`π (m * e)` converge strongly to the multiplier extension `π' m`. -/
+/-- Along any eventually norm-bounded net $`e` with $`e \cdot a \to a` for all $`a : A`, the
+operators $`\pi(m \cdot e)` converge strongly to the multiplier extension $`\pi' m`. -/
 theorem tendsto_multiplierExtension_apply {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) (m : 𝓜(ℂ, A)) (ξ : H) :
     Tendsto (fun e => π (m.fst e) ξ) l (𝓝 (π.multiplierExtension hπ m ξ)) := by
@@ -223,9 +228,10 @@ theorem mapsTo_multiplierExtension {S : Set H} (hS : IsClosed S)
     (.of_forall fun e => h (m.fst e) hξ)
 
 /-- Strict continuity of a norm-bounded family of multipliers gives strong continuity of its image
-under the multiplier extension: if `x ↦ u x * a` is norm continuous for every `a` and
-`‖u x‖ ≤ C`, then `x ↦ π' (u x) ξ` is continuous for every vector `ξ`. Only the left half of
-strict continuity is needed. This applies to strictly continuous unitary multiplier groups. -/
+under the multiplier extension: if $`x \mapsto u(x) * a` is norm continuous for every $`a` and
+$`\|u x\| \le C`, then $`x \mapsto \pi'(u(x))\,\xi` is continuous for every vector {lean}`ξ`. Only
+the left half of strict continuity is needed. This applies to strictly continuous unitary multiplier
+groups. -/
 theorem continuous_multiplierExtension_apply {X : Type*} [TopologicalSpace X]
     {u : X → 𝓜(ℂ, A)} (hu : ∀ a, Continuous fun x => (u x).fst a) {C : ℝ}
     (hC : ∀ x, ‖u x‖ ≤ C) (ξ : H) : Continuous fun x => π.multiplierExtension hπ (u x) ξ := by
@@ -237,8 +243,8 @@ theorem continuous_multiplierExtension_apply {X : Type*} [TopologicalSpace X]
   simp only [multiplierExtension_apply_apply]
   fun_prop
 
-/-- Along any eventually norm-bounded net `e` with `e * a → a` for all `a : A`, a representation is
-nondegenerate exactly when `π e` converges strongly to the identity. -/
+/-- Along any eventually norm-bounded net $`e` with $`e \cdot a \to a` for all $`a : A`, a
+representation is nondegenerate exactly when $`\pi e` converges strongly to the identity. -/
 theorem isNondegenerate_iff_tendsto {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) :
     π.IsNondegenerate ↔ ∀ ξ, Tendsto (fun e => π e ξ) l (𝓝 ξ) :=
@@ -265,8 +271,8 @@ theorem isNondegenerate_iff_forall_apply_eq_zero :
     exact (Submodule.mem_orthogonal _ _).1 hξ _ <|
       Submodule.subset_span <| Set.mem_iUnion.2 ⟨star a, v, rfl⟩
 
-/-- Restricting a Hilbert-space representation of `A` to a dense subset `Set.range g` generates the
-same closed essential subspace of `H`. -/
+/-- Restricting a Hilbert-space representation of {lean}`A` to a dense subset {lean}`Set.range g`
+generates the same closed essential subspace of {lean}`H`. -/
 theorem topologicalClosure_span_range_comp_eq {ι : Type*} {g : ι → A} (hg : DenseRange g)
     (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) :
     (Submodule.span ℂ (⋃ i, Set.range (π (g i)))).topologicalClosure =
@@ -274,8 +280,8 @@ theorem topologicalClosure_span_range_comp_eq {ι : Type*} {g : ι → A} (hg : 
   hg.topologicalClosure_span_iUnion_range_comp_eq (R := ℂ) (L := fun a => ⇑(π a)) fun _ =>
     by fun_prop
 
-/-- For any `g : ι → A` with dense range, `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is nondegenerate if and only
-if the vectors `π (g i) ξ` span a dense subspace of `H`. -/
+/-- For any $`g : \iota \to A` with dense range, {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` is nondegenerate
+if and only if the vectors $`\pi(g(i))\,\xi` span a dense subspace of {lean}`H`. -/
 theorem isNondegenerate_iff_dense_span_comp {ι : Type*} {g : ι → A} (hg : DenseRange g) :
     π.IsNondegenerate ↔ Dense (Submodule.span ℂ (⋃ i, Set.range (π (g i))) : Set H) := by
   simp_rw [isNondegenerate_iff_dense, Submodule.dense_iff_topologicalClosure_eq_top,

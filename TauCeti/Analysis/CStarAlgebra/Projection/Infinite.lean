@@ -9,40 +9,47 @@ public import Mathlib.Algebra.Order.Star.Projection
 public import Mathlib.Analysis.Matrix.Order
 public import TauCeti.Algebra.Star.PartialIsometry
 
+set_option doc.verso true
+
 /-!
 # Infinite and properly infinite projections
 
-A projection `p` of a star-ordered ring is **infinite** (`TauCeti.IsInfiniteProjection`) if it
-is Murray–von Neumann equivalent to a proper subprojection of itself: some `v` has `v⋆v = p`,
-`vv⋆ ≤ p` and `vv⋆ ≠ p`. It is **properly infinite** (`TauCeti.IsProperlyInfiniteProjection`) if
-it contains two orthogonal subprojections each equivalent to `p`: some `v, w` have
-`v⋆v = w⋆w = p`, `vv⋆ ≤ p`, `ww⋆ ≤ p` and `vv⋆ · ww⋆ = 0` (Rørdam, §4.1).
+A projection $`p` of a star-ordered ring is *infinite* ({forward}`TauCeti.IsInfiniteProjection`)
+if it is Murray–von Neumann equivalent to a proper subprojection of itself: some $`v` has
+$`v^{\star} v = p`, $`v v^{\star} \le p` and $`v v^{\star} \ne p`. It is *properly infinite*
+({forward}`TauCeti.IsProperlyInfiniteProjection`) if it contains two orthogonal subprojections
+each equivalent to $`p`: some $`v, w` have $`v^{\star} v = w^{\star} w = p`, $`v v^{\star} \le p`,
+$`w w^{\star} \le p` and $`v v^{\star} \cdot w w^{\star} = 0` (Rørdam, §4.1).
 
-Nonzeroness is kept explicit: `p = 0` is properly infinite but not infinite. In a ring with a
+Nonzeroness is kept explicit: $`p = 0` is properly infinite but not infinite. In a ring with a
 proper star (for instance a C⋆-algebra) an infinite projection is nonzero
-(`TauCeti.IsInfiniteProjection.ne_zero`), while `p = 0` is properly infinite
-(`TauCeti.isProperlyInfiniteProjection_zero`). A nonzero properly infinite projection is infinite
-(`TauCeti.IsProperlyInfiniteProjection.isInfiniteProjection`): if `vv⋆ = p`, then `ww⋆ ≤ p` and
-`p · ww⋆ = 0` force `ww⋆ = 0`, hence `w = 0` and `p = w⋆w = 0`.
+({forward}`TauCeti.IsInfiniteProjection.ne_zero`), while $`p = 0` is properly infinite
+({forward}`TauCeti.isProperlyInfiniteProjection_zero`). A nonzero properly infinite projection is
+infinite ({forward}`TauCeti.IsProperlyInfiniteProjection.isInfiniteProjection`): if
+$`v v^{\star} = p`, then $`w w^{\star} \le p` and $`p \cdot w w^{\star} = 0` force
+$`w w^{\star} = 0`, hence $`w = 0` and $`p = w^{\star} w = 0`.
 
-Both notions are invariant under Murray–von Neumann equivalence: if `u⋆u = p` and `uu⋆ = q`,
-the witnesses `v` of `p` give witnesses `u v u⋆` of `q`
-(`TauCeti.IsInfiniteProjection.of_star_mul_self_eq`,
-`TauCeti.IsProperlyInfiniteProjection.of_star_mul_self_eq`). Witnesses lie in the corner `q R q`
-of every projection `q ≥ p` (`TauCeti.IsInfiniteProjection.exists_mul_mul_eq_self`,
-`TauCeti.IsProperlyInfiniteProjection.exists_mul_mul_eq_self`), so both notions are the same
-in such a corner. A properly infinite projection splits into a sequence of mutually orthogonal
-subprojections each equivalent to `p` (`TauCeti.IsProperlyInfiniteProjection.exists_seq`): with
-witnesses `v`, `w`, take the ranges of `wⁱ v`.
+Both notions are invariant under Murray–von Neumann equivalence: if $`u^{\star} u = p` and
+$`u u^{\star} = q`, the witnesses $`v` of $`p` give witnesses $`u v u^{\star}` of $`q`
+({forward}`TauCeti.IsInfiniteProjection.of_star_mul_self_eq`,
+{forward}`TauCeti.IsProperlyInfiniteProjection.of_star_mul_self_eq`). Witnesses lie in the corner
+$`q R q` of every projection $`q \ge p`
+({forward}`TauCeti.IsInfiniteProjection.exists_mul_mul_eq_self`,
+{forward}`TauCeti.IsProperlyInfiniteProjection.exists_mul_mul_eq_self`), so both notions are the
+same in such a corner. A properly infinite projection splits into a sequence of mutually
+orthogonal subprojections each equivalent to $`p`
+({forward}`TauCeti.IsProperlyInfiniteProjection.exists_seq`): with witnesses $`v`, $`w`, take the
+ranges of $`w^i v`.
 
-The matrix algebra `M_n(𝕜)` over `𝕜 = ℝ` or `ℂ` has no infinite projection
-(`Matrix.not_isInfiniteProjection`): `p - vv⋆` is positive semidefinite with trace
-`tr(v⋆v) - tr(vv⋆) = 0`, so `vv⋆ = p`.
+The matrix algebra $`M_n(\mathbb{k})` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` has no
+infinite projection ({forward}`Matrix.not_isInfiniteProjection`): $`p - v v^{\star}` is positive
+semidefinite with trace $`\operatorname{tr}(v^{\star} v) - \operatorname{tr}(v v^{\star}) = 0`, so
+$`v v^{\star} = p`.
 
 ## References
 
-* Rørdam, Part I of Rørdam–Størmer, *Classification of Nuclear C*-Algebras. Entropy in Operator
-  Algebras*, Encyclopaedia of Mathematical Sciences 126, Springer, 2002, §4.1.
+* Rørdam, Part I of Rørdam–Størmer, _Classification of Nuclear $`C^*`-Algebras. Entropy in Operator
+  Algebras_, Encyclopaedia of Mathematical Sciences 126, Springer, 2002, §4.1.
 -/
 
 public section
@@ -51,13 +58,13 @@ namespace TauCeti
 
 variable {R : Type*} [NonUnitalRing R] [StarRing R] [PartialOrder R]
 
-/-- A projection `p` is **infinite** if it is Murray–von Neumann equivalent to a proper
-subprojection: some `v` has `v⋆v = p`, `vv⋆ ≤ p` and `vv⋆ ≠ p`. -/
+/-- A projection {lean}`p` is *infinite* if it is Murray–von Neumann equivalent to a proper
+subprojection: some $`v` has $`v^{\star} v = p`, $`v v^{\star} \le p` and $`v v^{\star} \ne p`. -/
 def IsInfiniteProjection (p : R) : Prop :=
   IsStarProjection p ∧ ∃ v : R, star v * v = p ∧ v * star v ≤ p ∧ v * star v ≠ p
 
-/-- A projection `p` is **properly infinite** if it contains two orthogonal subprojections each
-Murray–von Neumann equivalent to `p`. The zero projection is properly infinite. -/
+/-- A projection {lean}`p` is *properly infinite* if it contains two orthogonal subprojections each
+Murray–von Neumann equivalent to {lean}`p`. The zero projection is properly infinite. -/
 def IsProperlyInfiniteProjection (p : R) : Prop :=
   IsStarProjection p ∧ ∃ v w : R, star v * v = p ∧ star w * w = p ∧
     v * star v ≤ p ∧ w * star w ≤ p ∧ v * star v * (w * star w) = 0
@@ -83,7 +90,7 @@ theorem IsProperlyInfiniteProjection.isStarProjection {p : R}
     (hp : IsProperlyInfiniteProjection p) : IsStarProjection p :=
   hp.1
 
-/-- The zero projection is properly infinite, with `v = w = 0`. -/
+/-- The zero projection is properly infinite, with $`v = w = 0`. -/
 @[simp]
 theorem isProperlyInfiniteProjection_zero : IsProperlyInfiniteProjection (0 : R) :=
   ⟨.zero R, 0, 0, by simp⟩
@@ -114,17 +121,18 @@ theorem IsProperlyInfiniteProjection.isInfiniteProjection {p : R}
   rw [mul_star_self_eq_zero] at hw0
   rw [← hw, hw0, star_zero, zero_mul]
 
-/-! ### Permanence under equivalence and splitting -/
+/-! # Permanence under equivalence and splitting -/
 
-/-- A witness `v` for a subprojection of `p` (`v⋆v = p` and `vv⋆ ≤ p`) is fixed by `p` on both
-sides: `p v = v` and `v p = v`. -/
+/-- A witness {lean}`v` for a subprojection of {lean}`p` ($`v^{\star} v = p` and
+$`v v^{\star} \le p`) is fixed by {lean}`p` on both sides: $`p v = v` and $`v p = v`. -/
 private theorem mul_eq_self_and_mul_eq_self {p v : R} (hp : IsStarProjection p)
     (hv : star v * v = p) (hvp : v * star v ≤ p) : p * v = v ∧ v * p = v :=
   have hvi := IsStarPartialIsometry.of_star_mul_self_eq hp hv
   ⟨hvi.mul_eq_self_of_mul_star_self_le hp hvp, hvi.mul_eq_self_of_star_mul_self_le hp hv.le⟩
 
-/-- Conjugating a witness: if `u⋆u = p`, `uu⋆ = q`, `v⋆v = p` and `vv⋆ ≤ p`, then `w = u v u⋆`
-has `w⋆w = q`, `ww⋆ = u (vv⋆) u⋆` and `ww⋆ ≤ q`. -/
+/-- Conjugating a witness: if $`u^{\star} u = p`, $`u u^{\star} = q`, $`v^{\star} v = p` and
+$`v v^{\star} \le p`, then $`w = u v u^{\star}` has $`w^{\star} w = q`,
+$`w w^{\star} = u (v v^{\star}) u^{\star}` and $`w w^{\star} \le q`. -/
 private theorem conj_witness {p q u v : R} (hp : IsStarProjection p) (hu : star u * u = p)
     (hu' : u * star u = q) (hv : star v * v = p) (hvp : v * star v ≤ p) :
     star (u * v * star u) * (u * v * star u) = q ∧
@@ -145,8 +153,9 @@ private theorem conj_witness {p q u v : R} (hp : IsStarProjection p) (hu : star 
   · rw [h₂, ← hqe]
     exact star_right_conjugate_le_conjugate hvp u
 
-/-- **Infiniteness is invariant under Murray–von Neumann equivalence**: if `u⋆u = p` and
-`uu⋆ = q` with `p` infinite, then `q` is infinite, witnessed by `u v u⋆`. -/
+/-- *Infiniteness is invariant under Murray–von Neumann equivalence*: if $`u^{\star} u = p` and
+$`u u^{\star} = q` with {lean}`p` infinite, then {lean}`q` is infinite, witnessed by
+$`u v u^{\star}`. -/
 theorem IsInfiniteProjection.of_star_mul_self_eq {p q u : R} (hp : IsInfiniteProjection p)
     (hu : star u * u = p) (hu' : u * star u = q) : IsInfiniteProjection q := by
   obtain ⟨hpp, v, hv, hvp, hne⟩ := hp
@@ -165,9 +174,9 @@ theorem IsInfiniteProjection.of_star_mul_self_eq {p q u : R} (hp : IsInfinitePro
       _ = p := by rw [hu, hpp.isIdempotentElem.eq]
   rw [← e₁, ← h₂, h, e₂]
 
-/-- **Proper infiniteness is invariant under Murray–von Neumann equivalence**: if `u⋆u = p` and
-`uu⋆ = q` with `p` properly infinite, then `q` is properly infinite, witnessed by `u v u⋆` and
-`u w u⋆`. -/
+/-- *Proper infiniteness is invariant under Murray–von Neumann equivalence*: if $`u^{\star} u = p`
+and $`u u^{\star} = q` with {lean}`p` properly infinite, then {lean}`q` is properly infinite,
+witnessed by $`u v u^{\star}` and $`u w u^{\star}`. -/
 theorem IsProperlyInfiniteProjection.of_star_mul_self_eq {p q u : R}
     (hp : IsProperlyInfiniteProjection p) (hu : star u * u = p) (hu' : u * star u = q) :
     IsProperlyInfiniteProjection q := by
@@ -185,8 +194,8 @@ theorem IsProperlyInfiniteProjection.of_star_mul_self_eq {p q u : R}
         simp only [mul_assoc]
     _ = 0 := by rw [hu, hvvp, hvw, mul_zero, zero_mul]
 
-/-- **Infiniteness in corners**: an infinite projection `p` is infinite in the corner `q R q` of
-every projection `q ≥ p`, that is, it has a witness `v` with `q v q = v`. -/
+/-- *Infiniteness in corners*: an infinite projection {lean}`p` is infinite in the corner $`q R q`
+of every projection $`q \ge p`, that is, it has a witness $`v` with $`q v q = v`. -/
 theorem IsInfiniteProjection.exists_mul_mul_eq_self {p q : R} (hp : IsInfiniteProjection p)
     (hq : IsStarProjection q) (hpq : p ≤ q) :
     ∃ v : R, q * v * q = v ∧ star v * v = p ∧ v * star v ≤ p ∧ v * star v ≠ p := by
@@ -194,9 +203,9 @@ theorem IsInfiniteProjection.exists_mul_mul_eq_self {p q : R} (hp : IsInfinitePr
   exact ⟨v, (IsStarPartialIsometry.of_star_mul_self_eq hpp hv).mul_mul_eq_self_of_le hq
     (hv.le.trans hpq) (hvp.trans hpq), hv, hvp, hne⟩
 
-/-- **Proper infiniteness in corners**: a properly infinite projection `p` is properly infinite in
-the corner `q R q` of every projection `q ≥ p`, that is, it has witnesses `v`, `w` with
-`q v q = v` and `q w q = w`. -/
+/-- *Proper infiniteness in corners*: a properly infinite projection {lean}`p` is properly infinite
+in the corner $`q R q` of every projection $`q \ge p`, that is, it has witnesses $`v`, $`w` with
+$`q v q = v` and $`q w q = w`. -/
 theorem IsProperlyInfiniteProjection.exists_mul_mul_eq_self {p q : R}
     (hp : IsProperlyInfiniteProjection p) (hq : IsStarProjection q) (hpq : p ≤ q) :
     ∃ v w : R, q * v * q = v ∧ q * w * q = w ∧ star v * v = p ∧ star w * w = p ∧
@@ -208,9 +217,9 @@ theorem IsProperlyInfiniteProjection.exists_mul_mul_eq_self {p q : R}
     (IsStarPartialIsometry.of_star_mul_self_eq hpp hw).mul_mul_eq_self_of_le hq (hw.le.trans hpq)
       (hwp.trans hpq), hv, hw, hvp, hwp, hvw⟩
 
-/-- **Splitting a properly infinite projection**: a properly infinite projection `p` contains a
-sequence of mutually orthogonal subprojections each equivalent to `p`. With witnesses `v`, `w`,
-the `i`-th one is `fᵢ fᵢ⋆` for `fᵢ = wⁱ v`. -/
+/-- *Splitting a properly infinite projection*: a properly infinite projection {lean}`p` contains a
+sequence of mutually orthogonal subprojections each equivalent to {lean}`p`. With witnesses $`v`,
+$`w`, the $`i`-th one is $`f_i f_i^{\star}` for $`f_i = w^i v`. -/
 theorem IsProperlyInfiniteProjection.exists_seq {p : R} (hp : IsProperlyInfiniteProjection p) :
     ∃ f : ℕ → R, (∀ i, star (f i) * f i = p) ∧ (∀ i, f i * star (f i) ≤ p) ∧
       Pairwise fun i j ↦ f i * star (f i) * (f j * star (f j)) = 0 := by
@@ -263,11 +272,11 @@ theorem IsProperlyInfiniteProjection.exists_seq {p : R} (hp : IsProperlyInfinite
   · exact key i j h
   · simpa [star_mul, mul_assoc] using congrArg star (key j i h)
 
-/-! ### Matrix algebras -/
+/-! # Matrix algebras -/
 
 open scoped MatrixOrder ComplexOrder
 
-/-- The matrix algebra `M_n(𝕜)` has no infinite projection. -/
+/-- The matrix algebra $`M_n(\mathbb{k})` has no infinite projection. -/
 theorem _root_.Matrix.not_isInfiniteProjection {𝕜 n : Type*} [RCLike 𝕜] [Fintype n]
     (p : _root_.Matrix n n 𝕜) : ¬ IsInfiniteProjection p := by
   -- `p - vv⋆` is positive semidefinite of trace `tr(v⋆v) - tr(vv⋆) = 0`, so `vv⋆ = p`.

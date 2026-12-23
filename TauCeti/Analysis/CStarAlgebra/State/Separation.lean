@@ -8,23 +8,27 @@ module
 public import TauCeti.Analysis.CStarAlgebra.State.Space
 import TauCeti.Analysis.CStarAlgebra.State.Spectrum
 import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of points by states
 
-Using spectral and norm attainment from `TauCeti.Analysis.CStarAlgebra.State.Spectrum`, states of a
-possibly nonunital C⋆-algebra `A` separate points without assuming `[Nontrivial A]`:
+Using spectral and norm attainment from {module}`TauCeti.Analysis.CStarAlgebra.State.Spectrum`,
+states of a possibly nonunital C⋆-algebra $`A` separate points without assuming
+{forward_lean}`[Nontrivial A]`:
 
-* `TauCeti.eq_zero_of_forall_mem_stateSpace_apply_eq_zero`,
-  `TauCeti.eq_zero_of_forall_mem_stateSpace_apply_star_mul_self_eq_zero`,
-  `TauCeti.forall_mem_stateSpace_apply_eq_zero_iff`,
-  `TauCeti.eq_of_forall_mem_stateSpace_apply_eq`, and `TauCeti.forall_mem_stateSpace_apply_eq_iff`:
-  states separate all elements of `A`.
+* {forward}`TauCeti.eq_zero_of_forall_mem_stateSpace_apply_eq_zero`,
+  {forward}`TauCeti.eq_zero_of_forall_mem_stateSpace_apply_star_mul_self_eq_zero`,
+  {forward}`TauCeti.forall_mem_stateSpace_apply_eq_zero_iff`,
+  {forward}`TauCeti.eq_of_forall_mem_stateSpace_apply_eq`, and
+  {forward}`TauCeti.forall_mem_stateSpace_apply_eq_iff`: states separate all elements of $`A`.
 
 ## References
 
-* J. Peterson, *Notes on von Neumann algebras* (2013), Proposition 4.1.5, p. 56.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, Academic Press, 1990, Theorem 3.3.6.
+* J. Peterson, _Notes on von Neumann algebras_ (2013), Proposition 4.1.5, p. 56.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, Academic Press, 1990, Theorem 3.3.6.
 -/
 
 public section
@@ -36,7 +40,8 @@ namespace TauCeti
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- **State separation of zero.** If `φ a = 0` for every state `φ` of `A`, then `a = 0`. -/
+/-- *State separation of zero.* If $`\varphi a = 0` for every state $`\varphi` of {lean}`A`, then
+$`a = 0`. -/
 theorem eq_zero_of_forall_mem_stateSpace_apply_eq_zero {a : A}
     (h : ∀ φ ∈ stateSpace A, φ a = 0) : a = 0 := by
   have hsa (x : selfAdjoint A) (hx : ∀ φ : stateSpace A, φ.val x = 0) : (x : A) = 0 := by
@@ -50,18 +55,20 @@ theorem eq_zero_of_forall_mem_stateSpace_apply_eq_zero {a : A}
   rw [← realPart_add_I_smul_imaginaryPart a]
   simp [hre, him]
 
-/-- If `φ (star a * a) = 0` for every state `φ` of `A`, then `a = 0`. -/
+/-- If $`\varphi(\operatorname{star}(a) \cdot a) = 0` for every state $`\varphi` of {lean}`A`, then
+$`a = 0`. -/
 theorem eq_zero_of_forall_mem_stateSpace_apply_star_mul_self_eq_zero {a : A}
     (h : ∀ φ ∈ stateSpace A, φ (star a * a) = 0) : a = 0 :=
   star_mul_self_eq_zero.1 (eq_zero_of_forall_mem_stateSpace_apply_eq_zero h)
 
-/-- An element `a` of a C⋆-algebra is zero if and only if every state vanishes on `a`. -/
+/-- An element {lean}`a` of a C⋆-algebra is zero if and only if every state vanishes on {lean}`a`.
+-/
 @[simp]
 theorem forall_mem_stateSpace_apply_eq_zero_iff {a : A} :
     (∀ φ ∈ stateSpace A, φ a = 0) ↔ a = 0 :=
   ⟨eq_zero_of_forall_mem_stateSpace_apply_eq_zero, by rintro rfl φ _; simp⟩
 
-/-- **States separate points.** Two elements of a C⋆-algebra are equal if every state takes the
+/-- *States separate points.* Two elements of a C⋆-algebra are equal if every state takes the
 same value on them. -/
 theorem eq_of_forall_mem_stateSpace_apply_eq {a b : A}
     (h : ∀ φ ∈ stateSpace A, φ a = φ b) : a = b :=

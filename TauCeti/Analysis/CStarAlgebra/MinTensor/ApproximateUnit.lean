@@ -16,12 +16,12 @@ set_option doc.verso true
 # Approximate units of the minimal tensor product
 
 Along approximate units $`d` of $`A` and $`f` of $`B`, the elementary tensors $`d \otimes f` form a
-right approximate unit of $`\operatorname{MinTensorProduct}(A, B)`: $`y (d \otimes f) \to y` for every $`y`
-({forward}`TauCeti.MinTensorProduct.tendsto_mul_of_tmul_approximateUnit`). On an elementary tensor
-$`a \otimes b` this is $`(a d) \otimes (b f) \to a \otimes b`; it extends to the dense image of
-$`A \otimes_{\mathbb{C}} B` by additivity, and to all of $`\operatorname{MinTensorProduct}(A, B)` because
-$`\|d \otimes f\| = \|d\| \|f\|` is eventually at most $`1`
-({name}`TauCeti.tendsto_mul_of_mem_closure`).
+right approximate unit of $`\operatorname{MinTensorProduct}(A, B)`: $`y (d \otimes f) \to y` for
+every $`y` ({forward}`TauCeti.MinTensorProduct.tendsto_mul_of_tmul_approximateUnit`). On an
+elementary tensor $`a \otimes b` this is $`(a d) \otimes (b f) \to a \otimes b`; it extends to the
+dense image of $`A \otimes_{\mathbb{C}} B` by additivity, and to all of
+$`\operatorname{MinTensorProduct}(A, B)` because $`\|d \otimes f\| = \|d\| \|f\|` is eventually at
+most $`1` ({name}`TauCeti.tendsto_mul_of_mem_closure`).
 -/
 
 public section

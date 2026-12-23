@@ -8,11 +8,14 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Tensor
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Product
 
+set_option doc.verso true
+
 /-!
 # Minimal tensor products with full matrix algebras
 
-The algebraic identification `M_n(ℂ) ⊗[ℂ] A ≃ M_n(A)` extends to the minimal tensor
-product. Under this identification, a star homomorphism on the right factor acts entrywise.
+The algebraic identification $`M_n(\mathbb{C}) \otimes_{\mathbb{C}} A \simeq M_n(A)` extends to the
+minimal tensor product. Under this identification, a star homomorphism on the right factor acts
+entrywise.
 -/
 
 public section
@@ -30,7 +33,8 @@ variable (n : Type*) [Fintype n] [DecidableEq n]
 variable (A : Type*) [NonUnitalCStarAlgebra A]
   [PartialOrder A] [StarOrderedRing A]
 
-/-- The minimal tensor product `M_n(ℂ) ⊗min A` is naturally isomorphic to `M_n(A)`. -/
+/-- The minimal tensor product $`M_n(\mathbb{C}) \otimes\min A` is naturally isomorphic to
+$`M_n(A)`. -/
 def cstarMatrixEquiv : MinTensorProduct (CStarMatrix n n ℂ) A ≃⋆ₐ[ℂ] CStarMatrix n n A :=
   let f := (cstarMatrixTensorEquiv n A).toNonUnitalStarAlgHom
   have hn : ∀ x, ‖f x‖ = minCStarTensorNorm (CStarMatrix n n ℂ) A x :=

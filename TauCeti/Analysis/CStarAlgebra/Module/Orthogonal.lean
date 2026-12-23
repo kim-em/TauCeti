@@ -12,44 +12,57 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Submodule
 public import TauCeti.Topology.Algebra.Module.Orthogonal
 
 import TauCeti.Analysis.CStarAlgebra.Module.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements in Hilbert C⋆-modules
 
-Given a C⋆-submodule `F : TauCeti.CStarSubmodule A E` of a (pre-)Hilbert C⋆-module `E`, its
-orthogonal complement `F.orthogonal` consists of all `y : E` satisfying `⟪x, y⟫_A = 0` for all
-`x ∈ F`.
+Given a C⋆-submodule $`F`, a {name}`TauCeti.CStarSubmodule` over $`A` in $`E` of a (pre-)Hilbert
+C⋆-module $`E`, its orthogonal complement {forward}`TauCeti.CStarSubmodule.orthogonal` of $`F`
+consists of all $`y : E` satisfying $`\langle x, y \rangle_A = 0` for all $`x \in F`.
 
-We establish the algebraic and metric properties of `F.orthogonal`:
+We establish the algebraic and metric properties of $`\operatorname{orthogonal}(F)`:
 
-* `F.orthogonal` is always a norm-closed C⋆-submodule forming a self-adjoint Galois connection on
-  `CStarSubmodule A E`, satisfying `F ⊓ F.orthogonal = ⊥`, `F ≤ F.orthogonal.orthogonal`, and
-  `F.topologicalClosure.orthogonal = F.orthogonal`.
-* The canonical addition map `F.addₗᵢ G hFG : C⋆ᵐᵒᵈ(A, F × G) →ₗᵢ[ℂ] E` for orthogonal
-  submodules `G ≤ F.orthogonal` (and in particular `F.orthogonalAddₗᵢ`) preserves the `A`-valued
-  inner product, the `A`-action, and the module norm; hence `F ⊔ G` is norm-closed whenever `F`
-  and `G` are complete (in particular, `F ⊔ F.orthogonal` is closed when `E` is complete and `F`
-  is closed).
+* {forward}`TauCeti.CStarSubmodule.orthogonal` of $`F` is always a norm-closed C⋆-submodule forming
+  a self-adjoint Galois connection on {name}`TauCeti.CStarSubmodule` (over $`A`, in $`E`),
+  satisfying $`F \sqcap \operatorname{orthogonal}(F) = \bot`,
+  $`F \le \operatorname{orthogonal}(\operatorname{orthogonal}(F))`, and
+  $`\operatorname{orthogonal}(\operatorname{topologicalClosure}(F)) = \operatorname{orthogonal}(F)`.
+* The canonical addition map {forward}`TauCeti.CStarSubmodule.addₗᵢ` of $`F` and $`G`, a
+  $`\mathbb{C}`-linear isometry from the C⋆-module product $`F \times G` to $`E`, for orthogonal
+  submodules $`G \le \operatorname{orthogonal}(F)` (and in particular
+  {forward}`TauCeti.CStarSubmodule.orthogonalAddₗᵢ` of $`F`) preserves the $`A`-valued inner
+  product, the $`A`-action, and the module norm; hence $`F \sqcup G` is norm-closed whenever $`F`
+  and $`G` are complete (in particular, $`F \sqcup \operatorname{orthogonal}(F)` is closed when $`E`
+  is complete and $`F` is closed).
 
-For orthogonal complementability (`F ⊔ F.orthogonal = ⊤`), canonical projections, and
-characterizations via adjoints and self-adjoint idempotents, see
-`TauCeti.Analysis.CStarAlgebra.Module.Complemented.Basic` (and `.Complex`, `.Counterexample`).
+For orthogonal complementability ($`F \sqcup \operatorname{orthogonal}(F) = \top`), canonical
+projections, and characterizations via adjoints and self-adjoint idempotents, see
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Complemented.Basic` (and
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Complemented.Complex`,
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Module.Complemented.Counterexample`).
 
 ## Main declarations
 
-* `TauCeti.CStarSubmodule.orthogonal`: the orthogonal complement of a C⋆-submodule, with its
-  Galois connection (`orthogonal_gc`), closedness (`isClosed_orthogonal`), and invariance under
-  closure (`orthogonal_topologicalClosure`).
-* `TauCeti.CStarSubmodule.addₗᵢ`, `TauCeti.CStarSubmodule.isClosed_sup_of_le_orthogonal`,
-  `TauCeti.CStarSubmodule.orthogonalAddₗᵢ`, `TauCeti.CStarSubmodule.isClosed_sup_orthogonal`,
-  `TauCeti.CStarSubmodule.isClosed_sup_orthogonal_of_isClosed`: orthogonal direct-sum isometries and
-  closedness of `F ⊔ G` and `F ⊔ F.orthogonal`.
+* {forward}`TauCeti.CStarSubmodule.orthogonal`: the orthogonal complement of a C⋆-submodule, with
+  its Galois connection ({forward (full := TauCeti.CStarSubmodule.orthogonal_gc)}`orthogonal_gc`),
+  closedness ({forward (full := TauCeti.CStarSubmodule.isClosed_orthogonal)}`isClosed_orthogonal`),
+  and invariance under closure
+  ({forward (full := TauCeti.CStarSubmodule.orthogonal_topologicalClosure)}`orthogonal_topologicalClosure`).
+* {forward}`TauCeti.CStarSubmodule.addₗᵢ`,
+  {forward}`TauCeti.CStarSubmodule.isClosed_sup_of_le_orthogonal`,
+  {forward}`TauCeti.CStarSubmodule.orthogonalAddₗᵢ`,
+  {forward}`TauCeti.CStarSubmodule.isClosed_sup_orthogonal`,
+  {forward}`TauCeti.CStarSubmodule.isClosed_sup_orthogonal_of_isClosed`: orthogonal direct-sum
+  isometries and closedness of $`F \sqcup G` and $`F \sqcup \operatorname{orthogonal}(F)`.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1 and
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1 and
   Chapter 3.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -65,8 +78,8 @@ section Algebraic
 variable {A E : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A]
   [PartialOrder A] [Norm A] [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
-/-- The orthogonal complement of any complex submodule with respect to `CStarModule.innerₛₗ` is
-stable under the coefficient action `SMul A E`. -/
+/-- The orthogonal complement of any complex submodule with respect to {name}`CStarModule.innerₛₗ`
+is stable under the coefficient action {lean}`SMul A E`. -/
 theorem smul_mem_orthogonalBilin_innerₛₗ (S : Submodule ℂ E) (a : A) {y : E}
     (hy : y ∈ S.orthogonalBilin (CStarModule.innerₛₗ (A := A))) :
     a • y ∈ S.orthogonalBilin (CStarModule.innerₛₗ (A := A)) := by
@@ -82,8 +95,8 @@ section Analytic
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [SeminormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
 
-/-- The orthogonal complement of any complex submodule with respect to `CStarModule.innerₛₗ` is
-closed in the module norm. -/
+/-- The orthogonal complement of any complex submodule with respect to {name}`CStarModule.innerₛₗ`
+is closed in the module norm. -/
 theorem isClosed_orthogonalBilin_innerₛₗ (S : Submodule ℂ E) :
     IsClosed (S.orthogonalBilin (CStarModule.innerₛₗ (A := A)) : Set E) :=
   S.isClosed_orthogonalBilin (CStarModule.innerₛₗ (A := A)) fun x _ ↦
@@ -103,8 +116,8 @@ section OrthogonalAlgebraic
 variable {A E : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A]
   [PartialOrder A] [Norm A] [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
-/-- The orthogonal complement of a C⋆-submodule `F`, consisting of all `y : E` such that
-`⟪x, y⟫_A = 0` for all `x ∈ F`. -/
+/-- The orthogonal complement of a C⋆-submodule {lean}`F`, consisting of all $`y : E` such that
+$`\langle x, y \rangle_A = 0` for all $`x \in F`. -/
 def orthogonal (F : CStarSubmodule A E) : CStarSubmodule A E where
   toSubmodule := F.toSubmodule.orthogonalBilin (CStarModule.innerₛₗ (A := A))
   smul_mem_coeff' a _ hy := F.toSubmodule.smul_mem_orthogonalBilin_innerₛₗ a hy
@@ -148,7 +161,7 @@ theorem le_orthogonal_iff {F G : CStarSubmodule A E} :
   ⟨fun h _ hy _ hx ↦ inner_left_of_mem_orthogonal hy (h hx),
     fun h _ hx _ hy ↦ inner_left_of_mem_orthogonal hx (h hy)⟩
 
-/-- `orthogonal` forms a self-adjoint Galois connection on `CStarSubmodule A E`. -/
+/-- {name}`orthogonal` forms a self-adjoint Galois connection on {lean}`CStarSubmodule A E`. -/
 theorem orthogonal_gc :
     @GaloisConnection (CStarSubmodule A E) (CStarSubmodule A E)ᵒᵈ _ _
       orthogonal (fun F ↦ (OrderDual.ofDual F).orthogonal) :=
@@ -219,8 +232,8 @@ section OrthogonalRight
 variable {A E : Type*} [NonUnitalSeminormedRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A]
   [PartialOrder A] [AddCommGroup E] [Module ℂ E] [SMul Aᵐᵒᵖ E] [Norm E] [CStarModule Aᵐᵒᵖ E]
 
-/-- In a right C⋆-module (`CStarModule Aᵐᵒᵖ E`), `y ∈ F.orthogonal` means `⟨x, y⟩_A = 0` for all
-`x ∈ F`. -/
+/-- In a right C⋆-module ({lean}`CStarModule Aᵐᵒᵖ E`), {lean}`y ∈ F.orthogonal` means
+$`\langle x, y\rangle_A = 0` for all $`x \in F`. -/
 theorem mem_orthogonal_unop_iff {F : CStarSubmodule Aᵐᵒᵖ E} {y : E} :
     y ∈ F.orthogonal ↔ ∀ x ∈ F, unop (inner Aᵐᵒᵖ x y) = 0 := by
   rw [mem_orthogonal]
@@ -242,7 +255,8 @@ instance instOrthogonalCompleteSpace [CompleteSpace E] (F : CStarSubmodule A E) 
     CompleteSpace F.orthogonal :=
   (isClosed_orthogonal F).completeSpace_coe
 
-/-- The norm closure of `F` is always contained in its double orthogonal complement `F⊥⊥`. -/
+/-- The norm closure of {lean}`F` is always contained in its double orthogonal complement
+$`F\bot\bot`. -/
 theorem topologicalClosure_le_orthogonal_orthogonal (F : CStarSubmodule A E) :
     F.topologicalClosure ≤ F.orthogonal.orthogonal :=
   topologicalClosure_minimal (le_orthogonal_orthogonal F) (isClosed_orthogonal F.orthogonal)
@@ -256,16 +270,16 @@ theorem orthogonal_topologicalClosure (F : CStarSubmodule A E) :
 
 end OrthogonalAnalytic
 
-/-! ### Orthogonal direct-sum isometry and closedness of `F ⊔ G` -/
+/-! ### Orthogonal direct-sum isometry and closedness of $`F \sqcup G` -/
 
 section OrthogonalDirectSum
 
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E]
 
-/-- The canonical addition map `C⋆ᵐᵒᵈ(A, F × G) →ₗᵢ[ℂ] E` sending `(x, y)` to `x + y` for
-orthogonal C⋆-submodules `G ≤ F.orthogonal`. It preserves both the `A`-valued inner product and
-the `A`-action. -/
+/-- The canonical addition map {lean}`C⋆ᵐᵒᵈ(A, F × G) →ₗᵢ[ℂ] E` sending $`(x, y)` to $`x + y` for
+orthogonal C⋆-submodules {lean}`G ≤ F.orthogonal`. It preserves both the {lean}`A`-valued inner
+product and the {lean}`A`-action. -/
 noncomputable def addₗᵢ (F G : CStarSubmodule A E) (hFG : G ≤ F.orthogonal) :
     C⋆ᵐᵒᵈ(A, F × G) →ₗᵢ[ℂ] E where
   toFun p := (p.1 : E) + (p.2 : E)
@@ -318,8 +332,8 @@ theorem range_addₗᵢ (F G : CStarSubmodule A E) (hFG : G ≤ F.orthogonal) :
   · rintro ⟨x, hx, y, hy, rfl⟩
     exact ⟨(WithCStarModule.equiv A (F × G)).symm (⟨x, hx⟩, ⟨y, hy⟩), rfl⟩
 
-/-- If `F` and `G` are complete orthogonal C⋆-submodules (`G ≤ F.orthogonal`), then their
-algebraic sum `F ⊔ G` is norm-closed in `E`. -/
+/-- If {lean}`F` and {lean}`G` are complete orthogonal C⋆-submodules ({lean}`G ≤ F.orthogonal`),
+then their algebraic sum $`F \sqcup G` is norm-closed in {lean}`E`. -/
 theorem isClosed_sup_of_le_orthogonal {F G : CStarSubmodule A E} (hFG : G ≤ F.orthogonal)
     [CompleteSpace F] [CompleteSpace G] :
     IsClosed ((F ⊔ G : CStarSubmodule A E) : Set E) := by
@@ -329,8 +343,8 @@ theorem isClosed_sup_of_le_orthogonal {F G : CStarSubmodule A E} (hFG : G ≤ F.
   rw [hrange]
   exact (F.addₗᵢ G hFG).isometry.isUniformInducing.isComplete_range.isClosed
 
-/-- If `E` is complete and `F`, `G` are closed orthogonal C⋆-submodules (`G ≤ F.orthogonal`), then
-their algebraic sum `F ⊔ G` is norm-closed in `E`. -/
+/-- If {lean}`E` is complete and {lean}`F`, {lean}`G` are closed orthogonal C⋆-submodules
+({lean}`G ≤ F.orthogonal`), then their algebraic sum $`F \sqcup G` is norm-closed in {lean}`E`. -/
 theorem isClosed_sup_of_le_orthogonal_of_isClosed [CompleteSpace E] {F G : CStarSubmodule A E}
     (hFG : G ≤ F.orthogonal) (hF : IsClosed (F : Set E)) (hG : IsClosed (G : Set E)) :
     IsClosed ((F ⊔ G : CStarSubmodule A E) : Set E) := by
@@ -338,8 +352,8 @@ theorem isClosed_sup_of_le_orthogonal_of_isClosed [CompleteSpace E] {F G : CStar
   have _ : CompleteSpace G := hG.completeSpace_coe
   exact isClosed_sup_of_le_orthogonal hFG
 
-/-- The canonical addition map `C⋆ᵐᵒᵈ(A, F × F.orthogonal) →ₗᵢ[ℂ] E` sending `(x, y)` to `x + y`.
-It preserves both the `A`-valued inner product and the `A`-action. -/
+/-- The canonical addition map {lean}`C⋆ᵐᵒᵈ(A, F × F.orthogonal) →ₗᵢ[ℂ] E` sending $`(x, y)` to
+$`x + y`. It preserves both the {lean}`A`-valued inner product and the {lean}`A`-action. -/
 noncomputable def orthogonalAddₗᵢ (F : CStarSubmodule A E) :
     C⋆ᵐᵒᵈ(A, F × F.orthogonal) →ₗᵢ[ℂ] E :=
   F.addₗᵢ F.orthogonal le_rfl
@@ -363,15 +377,16 @@ theorem range_orthogonalAddₗᵢ (F : CStarSubmodule A E) :
     LinearMap.range F.orthogonalAddₗᵢ.toLinearMap = (F ⊔ F.orthogonal).toSubmodule :=
   F.range_addₗᵢ F.orthogonal le_rfl
 
-/-- If `F` and `F.orthogonal` are complete (in particular, if `E` is complete and `F` is closed),
-then the algebraic orthogonal sum `F ⊔ F.orthogonal` is norm-closed in `E`. -/
+/-- If {lean}`F` and {lean}`F.orthogonal` are complete (in particular, if {lean}`E` is complete and
+{lean}`F` is closed), then the algebraic orthogonal sum {lean}`F ⊔ F.orthogonal` is norm-closed in
+{lean}`E`. -/
 theorem isClosed_sup_orthogonal (F : CStarSubmodule A E) [CompleteSpace F]
     [CompleteSpace F.orthogonal] :
     IsClosed ((F ⊔ F.orthogonal : CStarSubmodule A E) : Set E) :=
   isClosed_sup_of_le_orthogonal (F := F) (G := F.orthogonal) le_rfl
 
-/-- If `E` is complete and `F` is closed, then the algebraic orthogonal sum `F ⊔ F.orthogonal` is
-norm-closed in `E`. -/
+/-- If {lean}`E` is complete and {lean}`F` is closed, then the algebraic orthogonal sum
+{lean}`F ⊔ F.orthogonal` is norm-closed in {lean}`E`. -/
 theorem isClosed_sup_orthogonal_of_isClosed [CompleteSpace E] {F : CStarSubmodule A E}
     (hF : IsClosed (F : Set E)) :
     IsClosed ((F ⊔ F.orthogonal : CStarSubmodule A E) : Set E) :=

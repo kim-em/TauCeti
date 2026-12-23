@@ -8,34 +8,51 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Module.Self
 public import TauCeti.Analysis.CStarAlgebra.Module.Semidef
 public import TauCeti.Analysis.Normed.Operator.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions of pre-Hilbert and positive semidefinite C⋆-modules
 
-For `E` carrying `TauCeti.IsPosSemidefCStarModuleAlong ι E` along dense `ι : A₀ →⋆ₙₐ[ℂ] A`,
-`UniformSpace.Completion.toInner` extends `⟪·, ·⟫_A` continuously to `Completion E` with
-`‖z‖ = √‖⟪z, z⟫_A‖` and definiteness `⟪z, z⟫_A = 0 ↔ z = 0`. At `ι = id`,
-`UniformSpace.Completion.instCStarModule` gives a global `CStarModule A` instance; for general
-dense `ι`, `extAction` extends the `A₀`-action (`cstarModuleOfDense`).
+For $`E` carrying {name}`TauCeti.IsPosSemidefCStarModuleAlong` along dense $`\iota`, a non-unital
+$`\star`-algebra homomorphism from $`A_0` to $`A` over $`\mathbb{C}`,
+{name}`UniformSpace.Completion.toInner` extends $`\langle \cdot, \cdot \rangle_A` continuously to
+{name}`UniformSpace.Completion` of $`E` with $`\|z\| = \sqrt{\|\langle z, z\rangle_A\|}` and
+definiteness $`\langle z, z\rangle_A = 0 \iff z = 0`. At $`\iota = id`,
+{forward}`UniformSpace.Completion.instCStarModule` gives a global {forward_lean}`CStarModule A`
+instance; for general dense $`\iota`,
+{forward (full := TauCeti.IsPosSemidefCStarModuleAlong.extAction)}`extAction` extends the
+$`A_0`-action
+({forward (full := TauCeti.IsPosSemidefCStarModuleAlong.cstarModuleOfDense)}`cstarModuleOfDense`).
 
 ## Main declarations
 
-* `UniformSpace.Completion.instCStarModule`, `inner_completionSeparationQuotientₗᵢ`.
-* `TauCeti.IsPosSemidefCStarModuleAlong.extAction`, `extSMul`, `cstarModuleOfDense`,
-  `ContinuousLinearMap.fromCompletion_extAction`, `fromCompletion_extAction_iff`, `liftOfInner`,
-  `equivOfInner`.
-* `TauCeti.IsPosSemidefCStarModuleAlong.topologicalClosure_span_range_inner_completion` and
-  `topologicalClosure_span_range_unop_inner_completion`: completion preserves fullness.
-* `TauCeti.IsPosSemidefCStarModuleAlong.completionRightModuleEquiv`: completing a dense
-  `⋆`-subalgebra `s` of `A` as a right `s`-module recovers `A` as a right Hilbert `A`-module.
+* {forward}`UniformSpace.Completion.instCStarModule`,
+  {forward (full := TauCeti.PosSemidefCStarModule.inner_completionSeparationQuotientₗᵢ)}`inner_completionSeparationQuotientₗᵢ`.
+* {forward}`TauCeti.IsPosSemidefCStarModuleAlong.extAction`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.extSMul)}`extSMul`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.cstarModuleOfDense)}`cstarModuleOfDense`,
+  {forward}`ContinuousLinearMap.fromCompletion_extAction`,
+  {forward (full := ContinuousLinearMap.fromCompletion_extAction_iff)}`fromCompletion_extAction_iff`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.liftOfInner)}`liftOfInner`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.equivOfInner)}`equivOfInner`.
+* {forward}`TauCeti.IsPosSemidefCStarModuleAlong.topologicalClosure_span_range_inner_completion` and
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.topologicalClosure_span_range_unop_inner_completion)}`topologicalClosure_span_range_unop_inner_completion`:
+  completion preserves fullness.
+* {forward}`TauCeti.IsPosSemidefCStarModuleAlong.completionRightModuleEquiv`: completing a dense
+  $`\star`-subalgebra $`s` of $`A` as a right $`s`-module recovers $`A` as a right Hilbert
+  $`A`-module.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2, Lemma 2.16.
-* `inner_coe`, `continuous_inner_completion`, and the `Completion.induction_on₂` laws adapt
-  `Mathlib.Analysis.InnerProductSpace.Completion`.
+* {forward}`TauCeti.IsPosSemidefCStarModuleAlong.inner_coe`,
+  {forward}`TauCeti.IsPosSemidefCStarModuleAlong.continuous_inner_completion`, and the
+  {name (full := UniformSpace.Completion.induction_on₂)}`Completion.induction_on₂` laws adapt
+  {module}`Mathlib.Analysis.InnerProductSpace.Completion`.
 -/
 
 public section
@@ -43,7 +60,8 @@ public section
 open MulOpposite UniformSpace
 open scoped ComplexOrder
 
-/-! ### Inner product extension, definiteness, and extended action over a dense `⋆`-subalgebra -/
+/-! ### Inner product extension, definiteness, and extended action over a dense $`\star`-subalgebra
+-/
 
 namespace TauCeti.IsPosSemidefCStarModuleAlong
 
@@ -57,9 +75,10 @@ variable {A₀ A E F : Type*} [NonUnitalSemiring A₀] [StarRing A₀] [Module �
   (f : E →ₗ[ℂ] F) (hf : ∀ x y : E, inner A (f x) (f y) = inner A x y)
 include ι
 
-/-- **Universal property of `Completion E` for inner-product-preserving maps:** any `ℂ`-linear map
-`f : E →ₗ[ℂ] F` into a complete Hilbert `A`-module `F` preserving `inner A` (without assuming
-continuity or module linearity in advance) extends to a linear isometry `Completion E →ₗᵢ[ℂ] F`. -/
+/-- *Universal property of {lean}`Completion E` for inner-product-preserving maps:* any
+$`\mathbb{C}`-linear map {lean}`f : E →ₗ[ℂ] F` into a complete Hilbert {lean}`A`-module {lean}`F`
+preserving $`\operatorname{inner}(A)` (without assuming continuity or module linearity in advance)
+extends to a linear isometry {lean}`Completion E →ₗᵢ[ℂ] F`. -/
 noncomputable def liftOfInner : Completion E →ₗᵢ[ℂ] F :=
   LinearIsometry.fromCompletion ⟨f, fun x ↦ by
     rw [CStarModule.norm_eq_sqrt_norm_inner_self (A := A) (f x), hf,
@@ -72,8 +91,9 @@ theorem eq_liftOfInner_iff (g : Completion E →ₗᵢ[ℂ] F) :
   ⟨fun h x ↦ by rw [h, liftOfInner_coe], fun h ↦ LinearIsometry.toContinuousLinearMap_inj.mp
     (ContinuousLinearMap.fromCompletion_unique _ g.toContinuousLinearMap fun x ↦ (h x).symm).symm⟩
 
-/-- When an `inner A`-preserving linear map `f : E →ₗ[ℂ] F` into a complete Hilbert `A`-module `F`
-has dense range, `liftOfInner` upgrades to `Completion E ≃ₗᵢ[ℂ] F`. -/
+/-- When an $`\operatorname{inner}(A)`-preserving linear map {lean}`f : E →ₗ[ℂ] F` into a complete
+Hilbert {lean}`A`-module {lean}`F` has dense range, {name}`liftOfInner` upgrades to
+{lean}`Completion E ≃ₗᵢ[ℂ] F`. -/
 noncomputable def equivOfInner (hdense : DenseRange f) : Completion E ≃ₗᵢ[ℂ] F :=
   LinearIsometryEquiv.ofSurjective (liftOfInner ι f hf)
     (LinearIsometry.fromCompletion_surjective_of_denseRange _ hdense)
@@ -101,13 +121,14 @@ variable {A₀ A E : Type*} [NonUnitalSemiring A₀] [StarRing A₀] [Module ℂ
   [SeminormedAddCommGroup E] [NormedSpace ℂ E] [SMul A₀ E] [Inner A E]
   [IsPosSemidefCStarModuleAlong ι E]
 
-/-- On `Completion E`, the extended `A`-valued inner product agrees with `inner A` on `E`. -/
+/-- On {lean}`Completion E`, the extended {lean}`A`-valued inner product agrees with
+$`\operatorname{inner}(A)` on {lean}`E`. -/
 theorem inner_coe (hι : DenseRange ι) (x y : E) :
     inner A (x : Completion E) (y : Completion E) = inner A x y :=
   (Completion.isDenseInducing_coe.prodMap Completion.isDenseInducing_coe).extend_eq
     (continuous_inner hι) (x, y)
 
-/-- Joint continuity of the extended `A`-valued inner product on `Completion E`. -/
+/-- Joint continuity of the extended {lean}`A`-valued inner product on {lean}`Completion E`. -/
 theorem continuous_inner_completion (hι : DenseRange ι) :
     Continuous (Function.uncurry (inner A (E := Completion E))) := by
   let inner' : E →+ E →+ A :=
@@ -189,8 +210,8 @@ theorem norm_eq_sqrt_norm_inner_self_completion (hι : DenseRange ι) (x : Compl
       (continuous_inner_completion_comp hι continuous_id continuous_id).norm))
     fun _ ↦ by rw [Completion.norm_coe, inner_coe hι, norm_eq_sqrt_norm_inner_self (ι := ι)]
 
-/-- Definiteness of the extended `A`-valued inner product on `Completion E`: `⟪x, x⟫_A = 0 ↔ x = 0`
-even when `E` has nonzero null vectors. -/
+/-- Definiteness of the extended {lean}`A`-valued inner product on {lean}`Completion E`:
+$`\langle x, x\rangle_A = 0 \iff x = 0` even when {lean}`E` has nonzero null vectors. -/
 theorem inner_self_eq_zero_completion (hι : DenseRange ι) {x : Completion E} :
     inner A x x = 0 ↔ x = 0 := by
   rw [← norm_eq_zero (a := x), norm_eq_sqrt_norm_inner_self_completion hι,
@@ -200,7 +221,8 @@ theorem ext_inner_left_completion (hι : DenseRange ι) {z₁ z₂ : Completion 
   rw [← sub_eq_zero, ← inner_self_eq_zero_completion hι, inner_sub_right_completion hι,
     h (z₁ - z₂), sub_self]
 
-/-- Testing inner products against vectors from `E` already separates elements of `Completion E`. -/
+/-- Testing inner products against vectors from {lean}`E` already separates elements of
+{lean}`Completion E`. -/
 theorem ext_inner_coe_left_completion (hι : DenseRange ι) {z₁ z₂ : Completion E}
     (h : ∀ x : E, inner A (x : Completion E) z₁ = inner A (x : Completion E) z₂) : z₁ = z₂ :=
   ext_inner_left_completion hι fun w ↦ Completion.induction_on w
@@ -208,8 +230,9 @@ theorem ext_inner_coe_left_completion (hι : DenseRange ι) {z₁ z₂ : Complet
       (continuous_inner_completion_comp hι continuous_id continuous_const)) h
 
 variable (E) in
-/-- Completion preserves the closed complex linear span of the `A`-valued inner products, so
-`Completion E` is full if and only if the inner products of `E` span a dense subspace of `A`. -/
+/-- Completion preserves the closed complex linear span of the {lean}`A`-valued inner products, so
+{lean}`Completion E` is full if and only if the inner products of {lean}`E` span a dense subspace of
+{lean}`A`. -/
 theorem topologicalClosure_span_range_inner_completion (hι : DenseRange ι) :
     (Submodule.span ℂ
         (Set.range fun p : Completion E × Completion E ↦ inner A p.1 p.2)).topologicalClosure =
@@ -225,7 +248,7 @@ theorem topologicalClosure_span_range_inner_completion (hι : DenseRange ι) :
     exact Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨(u, v), rfl⟩)
   · rintro _ ⟨⟨u, v⟩, rfl⟩; exact ⟨((u : Completion E), (v : Completion E)), inner_coe hι u v⟩
 
-/-! #### Inner-product preservation of `liftOfInner` and `equivOfInner` -/
+/-! #### Inner-product preservation of {forward}`liftOfInner` and {forward}`equivOfInner` -/
 
 section LiftOfInnerInner
 
@@ -234,7 +257,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F
   (f : E →ₗ[ℂ] F) (hf : ∀ x y : E, inner A (f x) (f y) = inner A x y)
 include hι
 
-/-- `liftOfInner` preserves the extended `A`-valued inner product on `Completion E`. -/
+/-- {name}`liftOfInner` preserves the extended {lean}`A`-valued inner product on
+{lean}`Completion E`. -/
 @[simp] theorem inner_liftOfInner (u v : Completion E) :
     inner A (liftOfInner ι f hf u) (liftOfInner ι f hf v) = inner A u v := by
   let L := liftOfInner ι f hf
@@ -257,7 +281,8 @@ include hι
 
 end LiftOfInnerInner
 
-/-! #### Extending the action of a dense `⋆`-subalgebra to `Completion E` -/
+/-! #### Extending the action of a dense $`\star`-subalgebra to {name}`UniformSpace.Completion` of
+$`E` -/
 
 private lemma smul_add_completion (hι : DenseRange ι) (a₀ : A₀) (y z : Completion E) :
     a₀ • (y + z) = a₀ • y + a₀ • z :=
@@ -307,9 +332,9 @@ private noncomputable def actLM (hι : DenseRange ι) :
       smul_mul_assoc]
 
 variable (E) in
-/-- Extension of the `A₀`-action on `E` along a dense `⋆`-algebra homomorphism `ι : A₀ →⋆ₙₐ[ℂ] A`
-to a contractive continuous bilinear action `A →L[ℂ] (Completion E →L[ℂ] Completion E)` on
-`Completion E`. -/
+/-- Extension of the {lean}`A₀`-action on {lean}`E` along a dense $`\star`-algebra homomorphism
+{lean}`ι : A₀ →⋆ₙₐ[ℂ] A` to a contractive continuous bilinear action
+{lean}`A →L[ℂ] (Completion E →L[ℂ] Completion E)` on {lean}`Completion E`. -/
 noncomputable def extAction (hι : DenseRange ι) : A →L[ℂ] Completion E →L[ℂ] Completion E :=
   (actLM E hι).extendOfNorm (LinearMap.ofClass ι)
 
@@ -353,7 +378,8 @@ theorem extAction_mul_eq_comp (hι : DenseRange ι) (a b : A) :
     extAction E hι (a * b) = (extAction E hι a).comp (extAction E hι b) :=
   ContinuousLinearMap.ext (extAction_mul hι a b)
 
-/-- Uniqueness of the extended action on `Completion E` from its values on `(ι a₀, x)`. -/
+/-- Uniqueness of the extended action on {lean}`Completion E` from its values on $`(\iota a_0, x)`.
+-/
 theorem eq_extAction_iff (hι : DenseRange ι) (g : A →L[ℂ] Completion E →L[ℂ] Completion E) :
     g = extAction E hι ↔
       ∀ (a₀ : A₀) (x : E), g (ι a₀) (x : Completion E) = ((a₀ • x : E) : Completion E) := by
@@ -366,14 +392,16 @@ theorem eq_extAction_iff (hι : DenseRange ι) (g : A →L[ℂ] Completion E →
       (h a₀ x).trans (Completion.coe_smul a₀ x)
 
 variable (E) in
-/-- Scalar multiplication of `A` on `Completion E` extending the `A₀`-action along dense `ι`
-(kept as a reducible non-instance because `ι` is not determined by `A` and `Completion E`). -/
+/-- Scalar multiplication of {lean}`A` on {lean}`Completion E` extending the {lean}`A₀`-action along
+dense {lean}`ι` (kept as a reducible non-instance because {lean}`ι` is not determined by {lean}`A`
+and {lean}`Completion E`). -/
 noncomputable abbrev extSMul (hι : DenseRange ι) : SMul A (Completion E) := ⟨(extAction E hι · ·)⟩
 @[simp] theorem extSMul_smul (hι : DenseRange ι) (a : A) (z : Completion E) :
     (letI := extSMul E hι; a • z) = extAction E hι a z := (rfl)
 
 variable (E) in
-/-- Equipped with `extSMul E hι`, `Completion E` is a complete Hilbert `A`-module. -/
+/-- Equipped with {lean}`extSMul E hι`, {lean}`Completion E` is a complete Hilbert {lean}`A`-module.
+-/
 noncomputable abbrev cstarModuleOfDense (hι : DenseRange ι) :
     letI : SMul A (Completion E) := extSMul E hι; CStarModule A (Completion E) :=
   letI : SMul A (Completion E) := extSMul E hι
@@ -385,11 +413,13 @@ noncomputable abbrev cstarModuleOfDense (hι : DenseRange ι) :
     star_inner := star_inner_completion hι,
     norm_eq_sqrt_norm_inner_self := norm_eq_sqrt_norm_inner_self_completion hι }
 
-/-! #### Bounded module map extension and action equivariance on `Completion E` -/
+/-! #### Bounded module map extension and action equivariance on {name}`UniformSpace.Completion` of
+$`E` -/
 
-/-- **Universal property of `Completion E` for bounded module maps over a dense `⋆`-subalgebra:**
-if `f : E →L[ℂ] F` into a complete normed space `F` carrying a continuous `A`-action intertwines the
-`A₀`-action with `ι`, then `f.fromCompletion` intertwines `extAction E hι` with `A` on `F`. -/
+/-- *Universal property of {lean}`Completion E` for bounded module maps over a dense
+$`\star`-subalgebra:* if {lean}`f : E →L[ℂ] F` into a complete normed space {lean}`F` carrying a
+continuous {lean}`A`-action intertwines the {lean}`A₀`-action with {lean}`ι`, then
+{lean}`f.fromCompletion` intertwines {lean}`extAction E hι` with {lean}`A` on {lean}`F`. -/
 theorem _root_.ContinuousLinearMap.fromCompletion_extAction {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] [SMul A F] [ContinuousSMul A F]
     (f : E →L[ℂ] F) (hι : DenseRange ι)
@@ -404,8 +434,8 @@ theorem _root_.ContinuousLinearMap.fromCompletion_extAction {F : Type*}
   rintro _ ⟨a₀, rfl⟩
   simpa only [P, extAction_iota_apply] using f.fromCompletion_smul (hf a₀) z
 
-/-- `f.fromCompletion` intertwines `extAction E hι` with the `A`-action on `F` if and only if
-`f : E →L[ℂ] F` intertwines the `A₀`-action with `ι`. -/
+/-- {lean}`f.fromCompletion` intertwines {lean}`extAction E hι` with the {lean}`A`-action on
+{lean}`F` if and only if {lean}`f : E →L[ℂ] F` intertwines the {lean}`A₀`-action with {lean}`ι`. -/
 theorem _root_.ContinuousLinearMap.fromCompletion_extAction_iff {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] [SMul A F] [ContinuousSMul A F]
     (f : E →L[ℂ] F) (hι : DenseRange ι) :
@@ -438,7 +468,8 @@ end LiftOfInnerExtAction
 end Ring
 end InnerCompletion
 
-/-- Over a unital C⋆-algebra `A`, `extAction` sends `1 : A` to the identity on `Completion E`. -/
+/-- Over a unital C⋆-algebra {lean}`A`, {name}`extAction` sends $`1 : A` to the identity on
+{lean}`Completion E`. -/
 @[simp] theorem extAction_one {A₀ A E : Type*} [NonUnitalRing A₀] [StarRing A₀] [Module ℂ A₀]
     [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {ι : A₀ →⋆ₙₐ[ℂ] A}
     [SeminormedAddCommGroup E] [NormedSpace ℂ E] [SMul A₀ E] [Inner A E]
@@ -446,8 +477,9 @@ end InnerCompletion
     extAction E hι (1 : A) z = z :=
   ext_inner_left_completion hι fun _ ↦ by rw [inner_extAction_right hι, one_mul]
 
-/-- Right-module form of `topologicalClosure_span_range_inner_completion`: completion preserves
-the closed complex linear span of the `A`-valued inner products `⟨x, y⟩_A = unop ⟪x, y⟫_Aᵐᵒᵖ`. -/
+/-- Right-module form of {name}`topologicalClosure_span_range_inner_completion`: completion
+preserves the closed complex linear span of the {lean}`A`-valued inner products
+$`\langle x, y\rangle_A = \operatorname{unop}(\langle x, y\rangle_{A^{\mathrm{mop}}})`. -/
 theorem topologicalClosure_span_range_unop_inner_completion {A₀ A : Type*} (E : Type*)
     [NonUnitalSemiring A₀] [StarRing A₀] [Module ℂ A₀]
     [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {ι : A₀ →⋆ₙₐ[ℂ] Aᵐᵒᵖ}
@@ -476,14 +508,15 @@ theorem topologicalClosure_span_range_unop_inner_completion {A₀ A : Type*} (E 
 
 end TauCeti.IsPosSemidefCStarModuleAlong
 
-/-! ### Global `CStarModule` instance and universal properties for `Completion E` -/
+/-! ### Global {name}`CStarModule` instance and universal properties for
+{name}`UniformSpace.Completion` of $`E` -/
 
 namespace UniformSpace.Completion
 
 open TauCeti IsPosSemidefCStarModuleAlong
 
-/-- The completion of any positive semidefinite `A`-module (and hence of any pre-Hilbert
-`A`-module `CStarModule A E`) is a complete Hilbert `A`-module. -/
+/-- The completion of any positive semidefinite {lean}`A`-module (and hence of any pre-Hilbert
+{lean}`A`-module {lean}`CStarModule A E`) is a complete Hilbert {lean}`A`-module. -/
 noncomputable instance instCStarModule {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] [SeminormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E]
     [PosSemidefCStarModule A E] : CStarModule A (Completion E) :=
@@ -521,8 +554,9 @@ theorem continuous_inner_completion :
     Continuous fun t ↦ inner A (f t) (g t) :=
   IsPosSemidefCStarModuleAlong.continuous_inner_completion_comp (ι := .id ℂ A) denseRange_id hf hg
 
-/-- `Completion.completionSeparationQuotientₗᵢ ℂ E` preserves the `A`-valued inner product,
-identifying `Completion (SeparationQuotient E)` with `Completion E` as Hilbert `A`-modules. -/
+/-- {lean}`Completion.completionSeparationQuotientₗᵢ ℂ E` preserves the {lean}`A`-valued inner
+product, identifying {lean}`Completion (SeparationQuotient E)` with {lean}`Completion E` as Hilbert
+{lean}`A`-modules. -/
 @[simp] theorem inner_completionSeparationQuotientₗᵢ (u v : Completion (SeparationQuotient E)) :
     inner A (Completion.completionSeparationQuotientₗᵢ ℂ E u)
       (Completion.completionSeparationQuotientₗᵢ ℂ E v) = inner A u v := by
@@ -545,7 +579,7 @@ identifying `Completion (SeparationQuotient E)` with `Completion E` as Hilbert `
       ((Completion.completionSeparationQuotientₗᵢ ℂ E).symm v)).symm
 
 variable (E) in
-/-- Completion preserves the closed complex linear span of the `A`-valued inner products. -/
+/-- Completion preserves the closed complex linear span of the {lean}`A`-valued inner products. -/
 theorem topologicalClosure_span_range_inner_completion :
     (Submodule.span ℂ
         (Set.range fun p : Completion E × Completion E ↦ inner A p.1 p.2)).topologicalClosure =
@@ -599,7 +633,7 @@ variable {A E F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   inner_equivOfInner_symm denseRange_id f hf hdense u v
 
 end IdSMul
-/-! ### Completing a dense `⋆`-subalgebra as a right Hilbert module -/
+/-! ### Completing a dense $`\star`-subalgebra as a right Hilbert module -/
 
 section SubalgebraRightModule
 
@@ -612,9 +646,9 @@ private lemma inner_subtype_eq (s : S) (x y : s) :
   rw [CStarModule.inner_mulOpposite]
   exact (PosSemidefCStarModule.rightModuleCoreAlong_inner s x y).symm
 
-/-- Completing a dense `⋆`-subalgebra `s` of a C⋆-algebra `A` in its right-module inner product
-recovers `A` as a right Hilbert `A`-module via `equivOfInner`, intertwining `extAction` with right
-multiplication in `A`. -/
+/-- Completing a dense $`\star`-subalgebra {lean}`s` of a C⋆-algebra {lean}`A` in its right-module
+inner product recovers {lean}`A` as a right Hilbert {lean}`A`-module via {name}`equivOfInner`,
+intertwining {name}`extAction` with right multiplication in {lean}`A`. -/
 noncomputable def completionRightModuleEquiv (s : S) (hs : Dense (s : Set A)) :
     Completion s ≃ₗᵢ[ℂ] A :=
   equivOfInner (NonUnitalStarSubalgebraClass.subtype s).op

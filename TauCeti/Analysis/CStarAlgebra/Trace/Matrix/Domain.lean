@@ -9,31 +9,40 @@ public import TauCeti.Analysis.CStarAlgebra.Trace.Domain
 public import TauCeti.Analysis.CStarAlgebra.Trace.Matrix.Basic
 import TauCeti.Analysis.CStarAlgebra.Matrix.MatrixUnit
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The domain of the matrix amplification of a trace
 
-For a trace `τ` on a C⋆-algebra `B` (`TauCeti.IsTrace`) and its matrix amplification
-`τ_n(x) = Σᵢ τ(xᵢᵢ)` on `M_n(B) = CStarMatrix n n B` (`TauCeti.matrixTrace`), the domain of `τ_n`
-consists of the matrices with all entries in the domain of `τ`: `𝔪_{τ_n} = M_n(𝔪_τ)`
-(`TauCeti.IsTrace.mem_domain_matrixTrace_iff`, Thomsen [WTK], Lemma 3.1 (f)), and on it the linear
-extension of `τ_n` is `x ↦ Σᵢ τ(xᵢᵢ)` for the linear extension of `τ`
-(`TauCeti.IsTrace.linearMap_matrixTrace`).
+For a trace $`\tau` on a C⋆-algebra $`B` ({name}`TauCeti.IsTrace`) and its matrix amplification
+$`\tau_n(x) = \Sigma_i \tau(x_{ii})` on $`M_n(B)` =
+{forward_lean (ns := TauCeti)}`CStarMatrix n n B` ({name}`TauCeti.matrixTrace`), the domain of
+$`\tau_n` consists of the matrices with all entries in the domain of $`\tau`:
+$`\mathfrak{m}_{\tau_n} = M_n(\mathfrak{m}_{\tau})`
+({forward}`TauCeti.IsTrace.mem_domain_matrixTrace_iff`, Thomsen \[WTK\], Lemma 3.1 (f)), and on it
+the linear extension of $`\tau_n` is $`x \mapsto \Sigma_i \tau(x_{ii})` for the linear extension of
+$`\tau` ({forward}`TauCeti.IsTrace.linearMap_matrixTrace`).
 
-Both domains are spanned by products `y⋆x` of square-integrable elements
-(`TauCeti.IsTrace.domain_eq_span_star_mul`), and `𝔫_{τ_n} = M_n(𝔫_τ)`
-(`TauCeti.IsTrace.mem_sqIntegrable_matrixTrace_iff`). The entries `Σₖ y⋆ₖᵢ xₖⱼ` of `y⋆x` then lie in
-`𝔪_τ`; conversely the matrix unit `Eᵢⱼ(b⋆a)` is `Eᵢᵢ(b)⋆ Eᵢⱼ(a)`, and every matrix is the sum of
-its entries placed at matrix units.
+Both domains are spanned by products $`y^\star x` of square-integrable elements
+({name}`TauCeti.IsTrace.domain_eq_span_star_mul`), and
+$`\mathfrak{n}_{\tau_n} = M_n(\mathfrak{n}_{\tau})`
+({name}`TauCeti.IsTrace.mem_sqIntegrable_matrixTrace_iff`). The entries
+$`\Sigma_k y^\star_{ki} x_{kj}` of $`y^\star x` then lie in $`\mathfrak{m}_{\tau}`; conversely the
+matrix unit $`E_{ij}(b^\star a)` is $`E_{ii}(b)^\star E_{ij}(a)`, and every matrix is the sum of its
+entries placed at matrix units.
 
 ## Main results
 
-* `TauCeti.IsTrace.mem_domain_matrixTrace_iff`: `𝔪_{τ_n} = M_n(𝔪_τ)`.
-* `TauCeti.IsTrace.linearMap_matrixTrace`: `τ_n(x) = Σᵢ τ(xᵢᵢ)` on `𝔪_{τ_n}`.
+* {forward}`TauCeti.IsTrace.mem_domain_matrixTrace_iff`:
+  $`\mathfrak{m}_{\tau_n} = M_n(\mathfrak{m}_{\tau})`.
+* {forward}`TauCeti.IsTrace.linearMap_matrixTrace`: $`\tau_n(x) = \Sigma_i \tau(x_{ii})` on
+  $`\mathfrak{m}_{\tau_n}`.
 
 ## References
 
-* Klaus Thomsen, *On weights, traces and K-theory*, arXiv:2211.03172, version of 15 March 2024:
+* Klaus Thomsen, _On weights, traces and K-theory_, arXiv:2211.03172, version of 15 March 2024:
   Lemma 3.1.
 -/
 
@@ -48,8 +57,8 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
 
 namespace IsTrace
 
-/-- The matrix with the single entry `z` at `(i, j)` is square-integrable for `τ_n` when `z` is
-square-integrable for `τ`. -/
+/-- The matrix with the single entry {lean}`z` at $`(i, j)` is square-integrable for $`\tau_n` when
+{lean}`z` is square-integrable for {lean}`τ`. -/
 private theorem single_mem_sqIntegrable_matrixTrace [DecidableEq n] (hτ : IsTrace τ) (i j : n)
     {z : B} (hz : z ∈ sqIntegrable τ) :
     CStarMatrix.ofMatrix (Matrix.single i j z) ∈ sqIntegrable (matrixTrace τ n) := by
@@ -59,8 +68,8 @@ private theorem single_mem_sqIntegrable_matrixTrace [DecidableEq n] (hτ : IsTra
     simpa [CStarMatrix.ofMatrix_apply] using hz
   · simpa [CStarMatrix.ofMatrix_apply, Matrix.single_apply, h] using hτ.zero_mem_sqIntegrable
 
-/-- The matrix with the single entry `b` at `(i, j)` lies in the domain of `τ_n` when `b` lies in
-the domain of `τ`. -/
+/-- The matrix with the single entry {lean}`b` at $`(i, j)` lies in the domain of $`\tau_n` when
+{lean}`b` lies in the domain of {lean}`τ`. -/
 private theorem single_mem_domain_matrixTrace [DecidableEq n] (hτ : IsTrace τ) (i j : n) {b : B}
     (hb : b ∈ domain τ) :
     CStarMatrix.ofMatrix (Matrix.single i j b) ∈ domain (matrixTrace τ n) := by
@@ -80,8 +89,9 @@ private theorem single_mem_domain_matrixTrace [DecidableEq n] (hτ : IsTrace τ)
   | smul c x _ hx =>
     simpa [Matrix.smul_single] using (domain (matrixTrace τ n)).smul_mem c hx
 
-/-- **`𝔪_{τ_n} = M_n(𝔪_τ)`**: a matrix lies in the domain of the matrix amplification exactly
-when all its entries lie in the domain of `τ` (Thomsen [WTK], Lemma 3.1 (f)). -/
+/-- *$`\mathfrak{m}_{\tau_n} = M_n(\mathfrak{m}_{\tau})`*: a matrix lies in the domain of the matrix
+amplification exactly when all its entries lie in the domain of {lean}`τ` (Thomsen \[WTK\], Lemma
+3.1 (f)). -/
 theorem mem_domain_matrixTrace_iff (hτ : IsTrace τ) {x : CStarMatrix n n B} :
     x ∈ domain (matrixTrace τ n) ↔ ∀ i j, x i j ∈ domain τ := by
   constructor
@@ -105,8 +115,9 @@ theorem mem_domain_matrixTrace_iff (hτ : IsTrace τ) {x : CStarMatrix n n B} :
     exact Submodule.sum_mem _ fun i _ ↦ Submodule.sum_mem _ fun j _ ↦
       hτ.single_mem_domain_matrixTrace i j (hx i j)
 
-/-- **The linear extension of `τ_n`**: on `𝔪_{τ_n} = M_n(𝔪_τ)`, the linear extension of the
-matrix amplification is `x ↦ Σᵢ τ(xᵢᵢ)`, for the linear extension of `τ`. -/
+/-- *The linear extension of $`\tau_n`*: on $`\mathfrak{m}_{\tau_n} = M_n(\mathfrak{m}_{\tau})`, the
+linear extension of the matrix amplification is $`x \mapsto \Sigma_i \tau(x_{ii})`, for the linear
+extension of {lean}`τ`. -/
 theorem linearMap_matrixTrace (hτ : IsTrace τ) (x : domain (matrixTrace τ n)) :
     hτ.isTrace_matrixTrace.linearMap x =
       ∑ i, hτ.linearMap ⟨(x : CStarMatrix n n B) i i,

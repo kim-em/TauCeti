@@ -12,41 +12,63 @@ public import Mathlib.Analysis.Normed.Group.NullSubmodule
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 public import TauCeti.Analysis.Normed.Operator.LinearIsometry
 public import TauCeti.Topology.Algebra.NonUnitalStarAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positive semidefinite C⋆-modules, dense `⋆`-subalgebra actions, and separated quotients
+# Positive semidefinite C⋆-modules, dense $`\star`-subalgebra actions, and separated quotients
 
-`PosSemidefCStarModule A E` drops definiteness `⟪x, x⟫_A = 0 ↔ x = 0` from `CStarModule A E`.
-For `ι : A₀ →⋆ₙₐ[ℂ] A` into a C⋆-algebra `A`, `IsPosSemidefCStarModuleAlong ι E` records a positive
-semidefinite `A`-valued pairing on an `A₀`-module `E` with `⟪x, a₀ • y⟫_A = ι a₀ * ⟪x, y⟫_A` and
-`‖x‖ = √‖⟪x, x⟫_A‖`, assuming no norm or order on `A₀`; `CoreAlong` and `Core` build the seminormed
-structure when `DenseRange ι`, and `SeparationQuotient E` kills null vectors.
+{forward}`TauCeti.PosSemidefCStarModule` for $`A` and $`E` drops definiteness
+$`\langle x, x\rangle_A = 0 \iff x = 0` from $`\operatorname{CStarModule}(A, E)`. For a non-unital
+$`\mathbb{C}`-linear $`\star`-algebra homomorphism $`\iota` from $`A_0` into a C⋆-algebra $`A`,
+$`\operatorname{IsPosSemidefCStarModuleAlong}(\iota, E)` records a positive semidefinite $`A`-valued
+pairing on an $`A_0`-module $`E` with
+$`\langle x, a_0 \cdot y\rangle_A = \iota(a_0) \langle x, y\rangle_A` and
+$`\|x\| = \sqrt{\|\langle x, x\rangle_A\|}`, assuming no norm or order on $`A_0`;
+{forward (full := TauCeti.PosSemidefCStarModule.CoreAlong)}`CoreAlong` and
+{forward (full := TauCeti.PosSemidefCStarModule.Core)}`Core` build the seminormed structure when
+$`\iota` has dense range, and {name}`SeparationQuotient` of $`E` kills null vectors.
 
 ## Main declarations
 
-* `TauCeti.PosSemidefCStarModule`, `TauCeti.IsPosSemidefCStarModuleAlong`, `CoreAlong`, `Core`.
-* `TauCeti.IsPosSemidefCStarModuleAlong.inner_mul_inner_swap_le`, `norm_inner_le`,
-  `map_smul_of_inner_eq`: C⋆-algebra and norm Cauchy–Schwarz inequalities without definiteness, and
-  automatic `A₀`-equivariance of inner-product-preserving maps into definite C⋆-modules.
-* `TauCeti.IsPosSemidefCStarModuleAlong.linearIsometryOfInner`: any plain inner-product-preserving
-  map into a definite C⋆-module is a `ℂ`-linear isometry; `inner_map_polarization` and
-  `of_map_inner` give polarization for maps and a constructor from an `A₀`-valued form.
-* `TauCeti.PosSemidefCStarModule.star_unop_inner_mul_unop_inner_le`, `norm_unop_inner_le`,
-  `norm_op_smul_le`: right-module Cauchy–Schwarz and action bounds without definiteness.
-* `TauCeti.PosSemidefCStarModule.rightModuleCoreAlong`, `isPosSemidefCStarModuleAlong_op`, and
-  scoped instances `TauCeti.IsPosSemidefCStarModuleAlong.instInnerRightModule`,
-  `instIsPosSemidefCStarModuleAlongOp`.
-* `SeparationQuotient.instCStarModule`, `separationQuotientInner`, `separationQuotientSMul`,
-  `separationQuotientLiftOfInner`: separated-quotient structure and universal property.
+* {forward}`TauCeti.PosSemidefCStarModule`, {forward}`TauCeti.IsPosSemidefCStarModuleAlong`,
+  {forward (full := TauCeti.PosSemidefCStarModule.CoreAlong)}`CoreAlong`,
+  {forward (full := TauCeti.PosSemidefCStarModule.Core)}`Core`.
+* {forward}`TauCeti.IsPosSemidefCStarModuleAlong.inner_mul_inner_swap_le`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.norm_inner_le)}`norm_inner_le`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.map_smul_of_inner_eq)}`map_smul_of_inner_eq`:
+  C⋆-algebra and norm Cauchy–Schwarz inequalities without definiteness, and automatic
+  $`A_0`-equivariance of inner-product-preserving maps into definite C⋆-modules.
+* {forward}`TauCeti.IsPosSemidefCStarModuleAlong.linearIsometryOfInner`: any plain
+  inner-product-preserving map into a definite C⋆-module is a $`\mathbb{C}`-linear isometry;
+  {name (scope := "Mathlib.Analysis.InnerProductSpace.LinearMap")}`inner_map_polarization` and
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.of_map_inner)}`of_map_inner` give
+  polarization for maps and a constructor from an $`A_0`-valued form.
+* {forward}`TauCeti.PosSemidefCStarModule.star_unop_inner_mul_unop_inner_le`,
+  {forward (full := TauCeti.PosSemidefCStarModule.norm_unop_inner_le)}`norm_unop_inner_le`,
+  {forward (full := TauCeti.PosSemidefCStarModule.norm_op_smul_le)}`norm_op_smul_le`: right-module
+  Cauchy–Schwarz and action bounds without definiteness.
+* {forward}`TauCeti.PosSemidefCStarModule.rightModuleCoreAlong`,
+  {forward (full := TauCeti.PosSemidefCStarModule.isPosSemidefCStarModuleAlong_op)}`isPosSemidefCStarModuleAlong_op`,
+  and scoped instances {forward}`TauCeti.IsPosSemidefCStarModuleAlong.instInnerRightModule`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.instIsPosSemidefCStarModuleAlongOp)}`instIsPosSemidefCStarModuleAlongOp`.
+* {forward}`SeparationQuotient.instCStarModule`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.separationQuotientInner)}`separationQuotientInner`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.separationQuotientSMul)}`separationQuotientSMul`,
+  {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.separationQuotientLiftOfInner)}`separationQuotientLiftOfInner`:
+  separated-quotient structure and universal property.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2, Lemma 2.16.
-* `inner_mul_inner_swap_le` and `norm_inner_le` adapt `CStarModule.inner_mul_inner_swap_le` and
-  `CStarModule.norm_inner_le` (`Mathlib.Analysis.CStarAlgebra.Module.Defs`), extended by density
-  along `ι` and a `t → 0⁺` limit for null vectors.
+* {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.inner_mul_inner_swap_le)}`inner_mul_inner_swap_le`
+  and {forward (full := TauCeti.IsPosSemidefCStarModuleAlong.norm_inner_le)}`norm_inner_le` adapt
+  {name}`CStarModule.inner_mul_inner_swap_le` and {name}`CStarModule.norm_inner_le`
+  ({module}`Mathlib.Analysis.CStarAlgebra.Module.Defs`), extended by density along $`\iota` and a
+  $`t \to 0^+` limit for null vectors.
 -/
 
 public section
@@ -56,11 +78,12 @@ open scoped ComplexOrder InnerProductSpace
 
 namespace TauCeti
 
-/-! ### Classes for positive semidefinite modules and dense `⋆`-subalgebra actions -/
+/-! ### Classes for positive semidefinite modules and dense $`\star`-subalgebra actions -/
 
-/-- A positive semidefinite C⋆-module over `A`: a complex module `E` with an action of `A` and an
-`A`-valued positive semidefinite inner product inducing `‖x‖ = √‖⟪x, x⟫_A‖`, without assuming
-`⟪x, x⟫_A = 0 ↔ x = 0`. For right `B`-modules, take `A = Bᵐᵒᵖ`. -/
+/-- A positive semidefinite C⋆-module over {lean}`A`: a complex module {lean}`E` with an action of
+{lean}`A` and an {lean}`A`-valued positive semidefinite inner product inducing
+$`\|x\| = \sqrt{\|\langle x, x\rangle_A\|}`, without assuming
+$`\langle x, x\rangle_A = 0 \iff x = 0`. For right $`B`-modules, take $`A = B^{mop}`. -/
 class PosSemidefCStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
     [Module ℂ A] [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
     extends Inner A E where
@@ -74,7 +97,7 @@ class PosSemidefCStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
 attribute [simp] PosSemidefCStarModule.inner_add_right PosSemidefCStarModule.star_inner
   PosSemidefCStarModule.inner_smul_right PosSemidefCStarModule.inner_smul_right_complex
 
-/-- Every pre-Hilbert C⋆-module (`CStarModule A E`) is positive semidefinite. -/
+/-- Every pre-Hilbert C⋆-module ({lean}`CStarModule A E`) is positive semidefinite. -/
 instance PosSemidefCStarModule.ofCStarModule {A E : Type*} [NonUnitalSemiring A] [StarRing A]
     [Module ℂ A] [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
     [CStarModule A E] : PosSemidefCStarModule A E :=
@@ -85,7 +108,8 @@ instance PosSemidefCStarModule.ofCStarModule {A E : Type*} [NonUnitalSemiring A]
     star_inner := CStarModule.star_inner,
     norm_eq_sqrt_norm_inner_self := CStarModule.norm_eq_sqrt_norm_inner_self }
 
-/-- A positive semidefinite `A`-module satisfying `⟪x, x⟫_A = 0 → x = 0` is a `CStarModule A E`. -/
+/-- A positive semidefinite {lean}`A`-module satisfying $`\langle x, x\rangle_A = 0 \to x = 0` is a
+{lean}`CStarModule A E`. -/
 abbrev PosSemidefCStarModule.toCStarModule {A E : Type*} [NonUnitalRing A] [StarRing A]
     [Module ℂ A] [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
     [PosSemidefCStarModule A E] (hdef : ∀ x : E, inner A x x = 0 → x = 0) : CStarModule A E :=
@@ -100,8 +124,9 @@ abbrev PosSemidefCStarModule.toCStarModule {A E : Type*} [NonUnitalRing A] [Star
     star_inner := PosSemidefCStarModule.star_inner,
     norm_eq_sqrt_norm_inner_self := PosSemidefCStarModule.norm_eq_sqrt_norm_inner_self }
 
-/-- A positive semidefinite module over `A₀` along `ι : A₀ →⋆ₙₐ[ℂ] A`, where positivity and
-seminorm `‖x‖ = √‖⟪x, x⟫_A‖` are measured in `A` (requiring no norm or order on `A₀`). -/
+/-- A positive semidefinite module over {lean}`A₀` along {lean}`ι : A₀ →⋆ₙₐ[ℂ] A`, where positivity
+and seminorm $`\|x\| = \sqrt{\|\langle x, x\rangle_A\|}` are measured in {lean}`A` (requiring no
+norm or order on {lean}`A₀`). -/
 class IsPosSemidefCStarModuleAlong {A₀ A : Type*} [NonUnitalSemiring A₀] [StarRing A₀]
     [Module ℂ A₀] [NonUnitalSemiring A] [StarRing A] [Module ℂ A] [PartialOrder A] [Norm A]
     (ι : A₀ →⋆ₙₐ[ℂ] A) (E : Type*) [AddCommGroup E] [Module ℂ E] [SMul A₀ E] [Norm E]
@@ -113,7 +138,8 @@ class IsPosSemidefCStarModuleAlong {A₀ A : Type*} [NonUnitalSemiring A₀] [St
   star_inner (x y : E) : star (inner A x y) = inner A y x
   norm_eq_sqrt_norm_inner_self (x : E) : ‖x‖ = √‖inner A x x‖
 
-/-- A `PosSemidefCStarModule A E` satisfies `IsPosSemidefCStarModuleAlong` for `id` on `A`. -/
+/-- A {lean}`PosSemidefCStarModule A E` satisfies {name}`IsPosSemidefCStarModuleAlong` for
+{name}`id` on {lean}`A`. -/
 instance PosSemidefCStarModule.instAlongId {A E : Type*} [NonUnitalSemiring A] [StarRing A]
     [Module ℂ A] [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
     [PosSemidefCStarModule A E] : IsPosSemidefCStarModuleAlong (NonUnitalStarAlgHom.id ℂ A) E :=
@@ -124,8 +150,9 @@ instance PosSemidefCStarModule.instAlongId {A E : Type*} [NonUnitalSemiring A] [
     star_inner := PosSemidefCStarModule.star_inner,
     norm_eq_sqrt_norm_inner_self := PosSemidefCStarModule.norm_eq_sqrt_norm_inner_self }
 
-/-- Restricting the scalar action of `PosSemidefCStarModule A E` to a `⋆`-subsemiring `s` of `A`
-yields `IsPosSemidefCStarModuleAlong` along `NonUnitalStarSubalgebraClass.subtype s`. -/
+/-- Restricting the scalar action of {lean}`PosSemidefCStarModule A E` to a $`\star`-subsemiring
+{lean}`s` of {lean}`A` yields {name}`IsPosSemidefCStarModuleAlong` along
+{lean}`NonUnitalStarSubalgebraClass.subtype s`. -/
 instance PosSemidefCStarModule.instAlongSubalgebra {A E S : Type*} [NonUnitalSemiring A]
     [StarRing A] [Module ℂ A] [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E]
     [Norm A] [Norm E] [PosSemidefCStarModule A E] [SetLike S A]
@@ -138,8 +165,9 @@ instance PosSemidefCStarModule.instAlongSubalgebra {A E S : Type*} [NonUnitalSem
     star_inner := PosSemidefCStarModule.star_inner,
     norm_eq_sqrt_norm_inner_self := PosSemidefCStarModule.norm_eq_sqrt_norm_inner_self }
 
-/-- Build `IsPosSemidefCStarModuleAlong ι E` from an `A₀`-valued sesquilinear form whose images
-`ι ⟪x, x⟫_{A₀}` are nonnegative in `A`, when the `A`-valued pairing is `ι ∘ ⟪·, ·⟫_{A₀}`. -/
+/-- Build {lean}`IsPosSemidefCStarModuleAlong ι E` from an {lean}`A₀`-valued sesquilinear form whose
+images $`\iota(\langle x, x\rangle_{A_0})` are nonnegative in {lean}`A`, when the {lean}`A`-valued
+pairing is $`\iota \circ \langle \cdot, \cdot\rangle_{A_0}`. -/
 theorem IsPosSemidefCStarModuleAlong.of_map_inner {A₀ A E : Type*}
     [NonUnitalSemiring A₀] [StarRing A₀] [Module ℂ A₀]
     [NonUnitalSemiring A] [StarRing A] [Module ℂ A] [PartialOrder A] [Norm A]
@@ -191,7 +219,7 @@ lemma inner_smul_left_complex (z : ℂ) (x y : E) :
 lemma inner_smul_left_real (r : ℝ) (x y : E) : inner A (r • x) y = r • inner A x y := by
   simpa only [coe_smul, Complex.star_def, conj_ofReal] using inner_smul_left_complex ι (r : ℂ) x y
 
-/-- The pairing `⟪x, y⟫_A` bundled as a sesquilinear map. -/
+/-- The pairing $`\langle x, y\rangle_A` bundled as a sesquilinear map. -/
 def innerₛₗ : E →ₗ⋆[ℂ] E →ₗ[ℂ] A where
   toFun x := ⟨⟨inner A x, fun _ _ ↦ inner_add_right (ι := ι)⟩,
     fun _ _ ↦ inner_smul_right_complex (ι := ι)⟩
@@ -226,7 +254,7 @@ lemma inner_smul_sub_sub_smul_sub_right (a₀ : A₀) (x y z : E) :
   simp only [inner_sub_right ι, inner_smul_right (ι := ι), mul_sub]; abel
 
 /-- Polarization for a pair of complex-linear maps into a positive semidefinite module: the
-pairing `⟪S x, T y⟫_A` is determined by its diagonal values `⟪S z, T z⟫_A`. -/
+pairing {lean}`⟪S x, T y⟫_A` is determined by its diagonal values $`\langle S(z), T(z)\rangle_A`. -/
 lemma inner_map_polarization {V M₁ M₂ : Type*} [AddCommGroup V] [Module ℂ V]
     [FunLike M₁ V E] [LinearMapClass M₁ ℂ V E] [FunLike M₂ V E] [LinearMapClass M₂ ℂ V E]
     (S : M₁) (T : M₂) (x y : V) :
@@ -245,32 +273,36 @@ variable {F : Type*} [AddCommGroup F] [Module ℂ F] [SMul A F] [Norm F] [CStarM
   {f : E → F} (hf : ∀ x y : E, inner A (f x) (f y) = inner A x y)
 include hf
 
-/-- Any map into a definite `CStarModule A F` preserving `inner A` automatically intertwines the
-`A₀`-action with the `A`-action along `ι`. -/
+/-- Any map into a definite {lean}`CStarModule A F` preserving $`\operatorname{inner}(A)`
+automatically intertwines the {lean}`A₀`-action with the {lean}`A`-action along {lean}`ι`. -/
 theorem map_smul_of_inner_eq (a₀ : A₀) (x : E) : f (a₀ • x) = ι a₀ • f x := by
   apply sub_eq_zero.mp; apply (CStarModule.inner_self (A := A)).mp
   simp only [CStarModule.inner_sub_left, CStarModule.inner_sub_right,
     CStarModule.inner_smul_left, CStarModule.inner_smul_right, hf,
     inner_smul_left ι, inner_smul_right (ι := ι)]; noncomm_ring
 
-/-- Any map into a definite `CStarModule A F` preserving `inner A` sends `0` to `0`. -/
+/-- Any map into a definite {lean}`CStarModule A F` preserving $`\operatorname{inner}(A)` sends $`0`
+to $`0`. -/
 theorem map_zero_of_inner : f 0 = 0 :=
   (CStarModule.inner_self (A := A)).mp <| by rw [hf, inner_zero_right ι]
 
 omit [StarModule ℂ A] in
-/-- Any map into a definite `CStarModule A F` preserving `inner A` preserves norms. -/
+/-- Any map into a definite {lean}`CStarModule A F` preserving $`\operatorname{inner}(A)` preserves
+norms. -/
 theorem norm_map_of_inner (x : E) : ‖f x‖ = ‖x‖ := by
   rw [CStarModule.norm_eq_sqrt_norm_inner_self (A := A) (f x), hf,
     norm_eq_sqrt_norm_inner_self (ι := ι) x]
 
-/-- Any map into a definite `CStarModule A F` preserving `inner A` is additive. -/
+/-- Any map into a definite {lean}`CStarModule A F` preserving $`\operatorname{inner}(A)` is
+additive. -/
 theorem map_add_of_inner (x y : E) : f (x + y) = f x + f y := by
   rw [← sub_eq_zero, ← CStarModule.inner_self (A := A)]
   simp only [CStarModule.inner_sub_left, CStarModule.inner_sub_right, CStarModule.inner_add_left,
     CStarModule.inner_add_right, hf, inner_add_left ι, inner_add_right (ι := ι)]
   abel
 
-/-- Any map into a definite `CStarModule A F` preserving `inner A` is `ℂ`-homogeneous. -/
+/-- Any map into a definite {lean}`CStarModule A F` preserving $`\operatorname{inner}(A)` is
+$`\mathbb{C}`-homogeneous. -/
 theorem map_smul_complex_of_inner (c : ℂ) (x : E) : f (c • x) = c • f x := by
   rw [← sub_eq_zero, ← CStarModule.inner_self (A := A)]
   simp [CStarModule.inner_sub_left, CStarModule.inner_sub_right,
@@ -289,8 +321,9 @@ variable {A₀ A E F : Type*} [NonUnitalSemiring A₀] [StarRing A₀] [Module �
   [IsPosSemidefCStarModuleAlong ι E] [SeminormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F]
   [CStarModule A F] (f : E → F) (hf : ∀ x y : E, inner A (f x) (f y) = inner A x y)
 
-/-- Any plain map into a definite `CStarModule A F` preserving `inner A` is a `ℂ`-linear isometry;
-compose with `separationQuotientLiftOfInner` or `liftOfInner` for the universal properties. -/
+/-- Any plain map into a definite {lean}`CStarModule A F` preserving $`\operatorname{inner}(A)` is a
+$`\mathbb{C}`-linear isometry; compose with {forward}`separationQuotientLiftOfInner` or
+{forward}`TauCeti.IsPosSemidefCStarModuleAlong.liftOfInner` for the universal properties. -/
 def linearIsometryOfInner : E →ₗᵢ[ℂ] F where
   toFun := f
   map_add' := map_add_of_inner ι hf
@@ -357,8 +390,8 @@ private lemma inner_quad_nonneg (hι : DenseRange ι) (x y : E) (t : ℝ) :
   simpa only [P, star_inner (ι := ι)] using hι.induction (P := P)
     (fun _ ⟨a₀, ha₀⟩ ↦ ha₀ ▸ hstep a₀) (isClosed_le (by fun_prop) (by fun_prop)) (inner A x y)
 
-/-- The C⋆-algebra Cauchy–Schwarz inequality `⟪x, y⟫_A * ⟪y, x⟫_A ≤ ‖x‖ ^ 2 • ⟪y, y⟫_A` over a
-dense `⋆`-subalgebra. -/
+/-- The C⋆-algebra Cauchy–Schwarz inequality {lean}`⟪x, y⟫_A * ⟪y, x⟫_A ≤ ‖x‖ ^ 2 • ⟪y, y⟫_A` over a
+dense $`\star`-subalgebra. -/
 theorem inner_mul_inner_swap_le (hι : DenseRange ι) (x y : E) :
     inner A x y * inner A y x ≤ ‖x‖ ^ 2 • inner A y y := by
   set p := inner A x y * inner A y x
@@ -378,7 +411,9 @@ theorem inner_mul_inner_swap_le (hι : DenseRange ι) (x y : E) :
         ‖x‖ ^ 2 • (‖x‖ ^ 2 • inner A y y) - ‖x‖ ^ 2 • p := by rw [smul_smul, ← sq]; abel
     rw [hq_eq, sub_nonneg] at hq; exact (smul_le_smul_iff_of_pos_left hx_pos).mp hq
 
-/-- The norm Cauchy–Schwarz inequality `‖⟪x, y⟫_A‖ ≤ ‖x‖ * ‖y‖` over a dense `⋆`-subalgebra. -/
+/-- The norm Cauchy–Schwarz inequality {lean}`‖⟪x, y⟫_A‖ ≤ ‖x‖ * ‖y‖` over a dense
+$`\star`-subalgebra.
+-/
 theorem norm_inner_le (hι : DenseRange ι) (x y : E) : ‖inner A x y‖ ≤ ‖x‖ * ‖y‖ := by
   refine (pow_le_pow_iff_left₀ (n := 2) (norm_nonneg _)
     (mul_nonneg (IsPosSemidefCStarModuleAlong.norm_nonneg ι x)
@@ -405,12 +440,14 @@ protected theorem norm_triangle (hι : DenseRange ι) (x y : E) : ‖x + y‖ �
         rw [← norm_sq_eq ι x, ← norm_sq_eq ι y]; gcongr <;> exact norm_inner_le hι _ _
     _ = (‖x‖ + ‖y‖) ^ 2 := by ring
 
-/-- Over a dense `⋆`-subalgebra, vectors of seminorm zero are left-orthogonal to every vector. -/
+/-- Over a dense $`\star`-subalgebra, vectors of seminorm zero are left-orthogonal to every vector.
+-/
 theorem inner_eq_zero_of_norm_eq_zero_left (hι : DenseRange ι) {x : E} (hx : ‖x‖ = 0) (y : E) :
     inner A x y = 0 :=
   norm_le_zero_iff.mp <| by simpa [hx] using norm_inner_le hι x y
 
-/-- Over a dense `⋆`-subalgebra, vectors of seminorm zero are right-orthogonal to every vector. -/
+/-- Over a dense $`\star`-subalgebra, vectors of seminorm zero are right-orthogonal to every vector.
+-/
 theorem inner_eq_zero_of_norm_eq_zero_right (hι : DenseRange ι) (x : E) {y : E} (hy : ‖y‖ = 0) :
     inner A x y = 0 :=
   norm_le_zero_iff.mp <| by simpa [hy] using norm_inner_le hι x y
@@ -463,7 +500,8 @@ theorem norm_smul_sub_self (a₀ : A₀) (x : E) :
 protected theorem norm_smul_le (a₀ : A₀) (x : E) : ‖a₀ • x‖ ≤ ‖ι a₀‖ * ‖x‖ :=
   (IsPosSemidefCStarModuleAlong.norm_smul ι a₀ x).trans_le (norm_mul_sqrt_inner_self_le ι (ι a₀) x)
 
-/-- Norm bound `‖a₀ • x - b₀ • x‖ ≤ ‖ι a₀ - ι b₀‖ * ‖x‖`, without assuming subtraction on `A₀`. -/
+/-- Norm bound {lean}`‖a₀ • x - b₀ • x‖ ≤ ‖ι a₀ - ι b₀‖ * ‖x‖`, without assuming subtraction on
+{lean}`A₀`. -/
 theorem norm_smul_sub_smul_le (a₀ b₀ : A₀) (x : E) :
     ‖a₀ • x - b₀ • x‖ ≤ ‖ι a₀ - ι b₀‖ * ‖x‖ := by
   have hdiag : inner A (a₀ • x - b₀ • x) (a₀ • x - b₀ • x) =
@@ -544,7 +582,8 @@ theorem mem_nullSubmodule_iff_forall_inner_right (hι : DenseRange ι) (x : E) :
   exact ⟨fun h y ↦ by simpa [star_inner (ι := ι)] using congrArg star (h y),
     fun h y ↦ by simpa [star_inner (ι := ι)] using congrArg star (h y)⟩
 
-/-- Under `DenseRange ι`, the pairing `⟪·, ·⟫_A` is a continuous sesquilinear map of norm `≤ 1`. -/
+/-- Under {lean}`DenseRange ι`, the pairing $`\langle \cdot, \cdot\rangle_A` is a continuous
+sesquilinear map of norm $`\le 1`. -/
 noncomputable def innerSL (hι : DenseRange ι) : E →L⋆[ℂ] E →L[ℂ] A :=
   LinearMap.mkContinuous₂ (innerₛₗ ι) 1 fun x y ↦ by simpa using norm_inner_le hι x y
 
@@ -552,7 +591,7 @@ noncomputable def innerSL (hι : DenseRange ι) : E →L⋆[ℂ] E →L[ℂ] A :
 theorem continuous_inner (hι : DenseRange ι) : Continuous fun p : E × E ↦ inner A p.1 p.2 := by
   simp_rw [← innerSL_apply hι]; fun_prop
 
-/-- Inseparable vectors have equal `A`-valued inner products. -/
+/-- Inseparable vectors have equal {lean}`A`-valued inner products. -/
 theorem inner_eq_inner_of_inseparable (hι : DenseRange ι) {x₁ x₂ y₁ y₂ : E}
     (hx : Inseparable x₁ x₂) (hy : Inseparable y₁ y₂) : inner A x₁ y₁ = inner A x₂ y₂ :=
   ((hx.prod hy).map (continuous_inner hι)).eq
@@ -562,14 +601,16 @@ end NormedSpace
 end Seminormed
 end IsPosSemidefCStarModuleAlong
 
-/-! ### Specializations and `Core` constructors for `PosSemidefCStarModule` -/
+/-! ### Specializations and {forward (full := TauCeti.PosSemidefCStarModule.Core)}`Core`
+constructors for {forward}`PosSemidefCStarModule` -/
 
 namespace PosSemidefCStarModule
 
 section CoreAlong
 
-/-- Data constructing a positive semidefinite module over `A₀` along `ι : A₀ →⋆ₙₐ[ℂ] A` on a type
-`E` that carries no pre-existing seminorm. Determined extensionally by its `A`-valued pairing. -/
+/-- Data constructing a positive semidefinite module over {lean}`A₀` along {lean}`ι : A₀ →⋆ₙₐ[ℂ] A`
+on a type {lean}`E` that carries no pre-existing seminorm. Determined extensionally by its
+{lean}`A`-valued pairing. -/
 structure CoreAlong {A₀ A : Type*} [NonUnitalSemiring A₀] [StarRing A₀] [Module ℂ A₀]
     [NonUnitalSemiring A] [StarRing A] [Module ℂ A] [PartialOrder A]
     (ι : A₀ →⋆ₙₐ[ℂ] A) (E : Type*) [AddCommGroup E] [Module ℂ E] [SMul A₀ E]
@@ -580,12 +621,13 @@ structure CoreAlong {A₀ A : Type*} [NonUnitalSemiring A₀] [StarRing A₀] [M
   inner_smul_right_complex {z : ℂ} {x y : E} : inner x (z • y) = z • inner x y
   star_inner (x y : E) : star (inner x y) = inner y x
 
-/-- Data constructing a positive semidefinite `A`-module on `E` with no pre-existing seminorm. -/
+/-- Data constructing a positive semidefinite {lean}`A`-module on {lean}`E` with no pre-existing
+seminorm. -/
 abbrev Core (A E : Type*) [NonUnitalSemiring A] [StarRing A] [Module ℂ A] [PartialOrder A]
     [AddCommGroup E] [Module ℂ E] [SMul A E] : Type _ :=
   CoreAlong (NonUnitalStarAlgHom.id ℂ A) E
 
-/-- Extract the underlying `Core A E` from a `PosSemidefCStarModule A E`. -/
+/-- Extract the underlying {lean}`Core A E` from a {lean}`PosSemidefCStarModule A E`. -/
 def Core.ofPosSemidefCStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A] [Module ℂ A]
     [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
     [PosSemidefCStarModule A E] : Core A E :=
@@ -612,7 +654,8 @@ variable {A₀ A E : Type*} [NonUnitalSemiring A₀] [StarRing A₀] [Module ℂ
   rcases c₁ with ⟨⟨_⟩, _, _, _, _, _⟩; rcases c₂ with ⟨⟨_⟩, _, _, _, _, _⟩
   congr; ext x y; exact h x y
 
-/-- Pull a `CoreAlong` back along a complex-linear `A₀`-equivariant map `f : F →ₗ[ℂ] E`. -/
+/-- Pull a {name}`CoreAlong` back along a complex-linear {lean}`A₀`-equivariant map
+{lean}`f : F →ₗ[ℂ] E`. -/
 def comap {F : Type*} [AddCommGroup F] [Module ℂ F] [SMul A₀ F] (c : CoreAlong ι E)
     (f : F →ₗ[ℂ] E) (hf : ∀ (a₀ : A₀) (x : F), f (a₀ • x) = a₀ • f x) : CoreAlong ι F :=
   { inner x y := c.inner (f x) (f y), inner_add_right := by simp [c.inner_add_right],
@@ -633,7 +676,8 @@ variable {A₀ A E : Type*} [NonUnitalSemiring A₀] [StarRing A₀] [Module ℂ
   [NonUnitalCStarAlgebra A] [PartialOrder A]
   {ι : A₀ →⋆ₙₐ[ℂ] A} [AddCommGroup E] [Module ℂ E] [SMul A₀ E]
 
-/-- Norm `‖x‖ = √‖c.inner x x‖` induced by a `CoreAlong` (non-instance). -/
+/-- Norm $`\|x\| = \sqrt{\|\langle x, x\rangle\|}` (with the pairing of {lean}`c`) induced by a
+{name}`CoreAlong` (non-instance). -/
 noncomputable abbrev toNorm (c : CoreAlong ι E) : Norm E := @CStarModule.norm A E _ c.toInner
 @[simp] theorem norm_toNorm (c : CoreAlong ι E) (x : E) :
     (letI := c.toNorm; ‖x‖) = √‖c.inner x x‖ := (rfl)
@@ -653,12 +697,13 @@ theorem toSeminormedSpaceCore (c : CoreAlong ι E) (hι : DenseRange ι) :
   have : IsPosSemidefCStarModuleAlong ι E := c.toIsPosSemidefCStarModuleAlong
   IsPosSemidefCStarModuleAlong.seminormedSpaceCore hι
 
-/-- `SeminormedAddCommGroup E` constructed from `c` when `ι` has dense range. -/
+/-- {lean}`SeminormedAddCommGroup E` constructed from {lean}`c` when {lean}`ι` has dense range. -/
 noncomputable abbrev toSeminormedAddCommGroup (c : CoreAlong ι E) (hι : DenseRange ι) :
     SeminormedAddCommGroup E :=
   letI : Norm E := c.toNorm; SeminormedAddCommGroup.ofCore (c.toSeminormedSpaceCore hι)
 
-/-- `NormedSpace ℂ E` constructed from `c` when `ι` has dense range. -/
+/-- Normed space structure of $`E` over $`\mathbb{C}` constructed from {lean}`c` when {lean}`ι` has
+dense range. -/
 noncomputable abbrev toNormedSpace (c : CoreAlong ι E) (hι : DenseRange ι) :
     @NormedSpace ℂ E _ (c.toSeminormedAddCommGroup hι) :=
   letI : SeminormedAddCommGroup E := c.toSeminormedAddCommGroup hι
@@ -667,7 +712,8 @@ noncomputable abbrev toNormedSpace (c : CoreAlong ι E) (hι : DenseRange ι) :
 end NormConstruction
 end CoreAlong
 
-/-- Build a `PosSemidefCStarModule A E` from `c : Core A E` on `c.toSeminormedAddCommGroup`. -/
+/-- Build a {forward}`TauCeti.PosSemidefCStarModule` for $`A` and $`E` from {lean}`c : Core A E` on
+{lean}`c.toSeminormedAddCommGroup`. -/
 noncomputable abbrev Core.toPosSemidefCStarModule {A E : Type*} [NonUnitalCStarAlgebra A]
     [PartialOrder A] [StarOrderedRing A] [AddCommGroup E] [Module ℂ E] [SMul A E]
     (c : Core A E) :
@@ -680,7 +726,7 @@ noncomputable abbrev Core.toPosSemidefCStarModule {A E : Type*} [NonUnitalCStarA
 
 end CoreAlong
 
-/-! ### Direct API for `PosSemidefCStarModule A E` -/
+/-! ### Direct API for $`\operatorname{PosSemidefCStarModule}(A, E)` -/
 
 section Direct
 
@@ -739,8 +785,8 @@ theorem norm_eq_zero_iff_inner_self_eq_zero [AddCommGroup E] [Module ℂ E] [SMu
     [PosSemidefCStarModule A E] (x : E) : ‖x‖ = 0 ↔ inner A x x = 0 :=
   IsPosSemidefCStarModuleAlong.norm_eq_zero_iff_inner_self_eq_zero (.id ℂ A) x
 
-/-- On a separated normed space (`NormedAddCommGroup E`), any `PosSemidefCStarModule A E` is
-automatically definite, hence a `CStarModule A E`. -/
+/-- On a separated normed space ({lean}`NormedAddCommGroup E`), any
+{lean}`PosSemidefCStarModule A E` is automatically definite, hence a {lean}`CStarModule A E`. -/
 abbrev toCStarModuleOfNormedAddCommGroup {E : Type*} [NormedAddCommGroup E] [Module ℂ E]
     [SMul A E] [PosSemidefCStarModule A E] : CStarModule A E :=
   toCStarModule fun x hx ↦ norm_eq_zero.mp <| (norm_eq_zero_iff_inner_self_eq_zero x).mpr hx
@@ -769,35 +815,41 @@ protected theorem norm_smul_le (a : A) (x : E) : ‖a • x‖ ≤ ‖a‖ * ‖
 
 end AddCommGroup
 
-/-! #### Right modules: `PosSemidefCStarModule Aᵐᵒᵖ E` with `⟨x, y⟩_A = unop ⟪x, y⟫_Aᵐᵒᵖ` -/
+/-! #### Right modules: $`\operatorname{PosSemidefCStarModule}(A^{mop}, E)` with
+$`\langle x, y\rangle_A = \operatorname{unop}(\langle x, y\rangle_{A^{mop}})` -/
 
 section Right
 
 variable [AddCommGroup E] [Module ℂ E] [SMul Aᵐᵒᵖ E] [Norm E] [PosSemidefCStarModule Aᵐᵒᵖ E]
 
 omit [StarOrderedRing A] in
-/-- Conjugate-linearity of a right-module pairing in the first slot: `⟨x a, y⟩_A = a⋆ ⟨x, y⟩_A`. -/
+/-- Conjugate-linearity of a right-module pairing in the first slot:
+$`\langle x a, y\rangle_A = a^\star \langle x, y\rangle_A`. -/
 lemma unop_inner_op_smul_left (a : A) (x y : E) :
     unop (inner Aᵐᵒᵖ (op a • x) y) = star a * unop (inner Aᵐᵒᵖ x y) := by
   simp
 
 omit [StarOrderedRing A] in
-/-- Linearity of a right-module pairing in the second slot: `⟨x, y a⟩_A = ⟨x, y⟩_A a`. -/
+/-- Linearity of a right-module pairing in the second slot:
+$`\langle x, y a\rangle_A = \langle x, y\rangle_A a`. -/
 lemma unop_inner_op_smul_right (a : A) (x y : E) :
     unop (inner Aᵐᵒᵖ x (op a • y)) = unop (inner Aᵐᵒᵖ x y) * a := by
   simp
 
-/-- Right-module Cauchy–Schwarz without definiteness: `⟨x, y⟩_A⋆ ⟨x, y⟩_A ≤ ‖x‖² ⟨y, y⟩_A`. -/
+/-- Right-module Cauchy–Schwarz without definiteness:
+$`\langle x, y\rangle_A^\star \langle x, y\rangle_A \le \|x\|^2 \langle y, y\rangle_A`. -/
 theorem star_unop_inner_mul_unop_inner_le (x y : E) :
     star (unop (inner Aᵐᵒᵖ x y)) * unop (inner Aᵐᵒᵖ x y) ≤ ‖x‖ ^ 2 • unop (inner Aᵐᵒᵖ y y) := by
   have h := unop_le_unop.mpr (inner_mul_inner_swap_le (A := Aᵐᵒᵖ) x y)
   rwa [unop_mul, unop_smul, ← PosSemidefCStarModule.star_inner (A := Aᵐᵒᵖ) x y, unop_star] at h
 
-/-- Right-module norm Cauchy–Schwarz without definiteness: `‖⟨x, y⟩_A‖ ≤ ‖x‖ ‖y‖`. -/
+/-- Right-module norm Cauchy–Schwarz without definiteness:
+$`\|\langle x, y\rangle_A\| \le \|x\| \|y\|`. -/
 theorem norm_unop_inner_le (x y : E) : ‖unop (inner Aᵐᵒᵖ x y)‖ ≤ ‖x‖ * ‖y‖ := by
   rw [norm_unop]; exact norm_inner_le x y
 
-/-- The right action on a positive semidefinite right module is bounded: `‖x a‖ ≤ ‖x‖ ‖a‖`. -/
+/-- The right action on a positive semidefinite right module is bounded: $`\|x a\| \le \|x\| \|a\|`.
+-/
 theorem norm_op_smul_le (a : A) (x : E) : ‖op a • x‖ ≤ ‖x‖ * ‖a‖ := by
   rw [mul_comm, ← norm_op a]; exact PosSemidefCStarModule.norm_smul_le _ x
 
@@ -807,7 +859,7 @@ section Seminormed
 
 variable [SeminormedAddCommGroup E]
 
-/-- Jointly bounded action `IsBoundedSMul A E` on a positive semidefinite `A`-module. -/
+/-- Jointly bounded action {lean}`IsBoundedSMul A E` on a positive semidefinite {lean}`A`-module. -/
 instance instIsBoundedSMul [Module ℂ E] [SMul A E] [PosSemidefCStarModule A E] :
     IsBoundedSMul A E where
   dist_smul_pair' a x y := by
@@ -839,10 +891,11 @@ end Direct
 end PosSemidefCStarModule
 end TauCeti
 
-/-! ### Concrete witnesses: complex pre-inner product spaces and `⋆`-subalgebra self-modules -/
+/-! ### Concrete witnesses: complex pre-inner product spaces and $`\star`-subalgebra self-modules -/
 
-/-- Any complex seminormed `InnerProductSpace ℂ E` (possibly with nonzero null vectors) is a
-`PosSemidefCStarModule ℂ E`, generalizing `WithCStarModule.instCStarModuleComplex`. -/
+/-- Any complex seminormed {lean}`InnerProductSpace ℂ E` (possibly with nonzero null vectors) is a
+{lean}`TauCeti.PosSemidefCStarModule ℂ E`, generalizing
+{name}`WithCStarModule.instCStarModuleComplex`. -/
 noncomputable instance WithCStarModule.instPosSemidefCStarModuleComplex {E : Type*}
     [SeminormedAddCommGroup E] [InnerProductSpace ℂ E] : TauCeti.PosSemidefCStarModule ℂ E :=
   { inner x y := ⟪x, y⟫_ℂ, inner_add_right := by simp [_root_.inner_add_right],
@@ -862,8 +915,10 @@ variable {A S : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRi
 
 namespace PosSemidefCStarModule
 
-/-- Any `⋆`-subalgebra `s` of a C⋆-algebra `A` is a right module over itself (`sᵐᵒᵖ`) with
-`Aᵐᵒᵖ`-valued inner product `op (star (x : A) * (y : A))` along `(subtype s).op`. -/
+/-- Any $`\star`-subalgebra {lean}`s` of a C⋆-algebra {lean}`A` is a right module over itself
+($`s^{mop}`) with $`A^{mop}`-valued inner product
+$`\operatorname{op}(\operatorname{star}(x : A) \cdot (y : A))` along
+{lean}`(NonUnitalStarSubalgebraClass.subtype s).op`. -/
 noncomputable def rightModuleCoreAlong (s : S) :
     CoreAlong (NonUnitalStarSubalgebraClass.subtype s).op s :=
   { inner x y := op (star (x : A) * (y : A)), inner_add_right := by simp [mul_add],
@@ -875,8 +930,9 @@ noncomputable def rightModuleCoreAlong (s : S) :
 @[simp] theorem rightModuleCoreAlong_inner (s : S) (x y : s) :
     (rightModuleCoreAlong s).inner x y = op (star (x : A) * (y : A)) := (rfl)
 
-/-- With its subtype norm and right multiplication over `sᵐᵒᵖ`, any `⋆`-subalgebra `s` of a
-C⋆-algebra `A` satisfies `IsPosSemidefCStarModuleAlong (subtype s).op s`. -/
+/-- With its subtype norm and right multiplication over $`s^{mop}`, any $`\star`-subalgebra
+{lean}`s` of a C⋆-algebra {lean}`A` satisfies {name}`TauCeti.IsPosSemidefCStarModuleAlong` along
+{lean}`(NonUnitalStarSubalgebraClass.subtype s).op` on {lean}`s`. -/
 theorem isPosSemidefCStarModuleAlong_op (s : S) :
     letI : Inner Aᵐᵒᵖ s := (rightModuleCoreAlong s).toInner
     IsPosSemidefCStarModuleAlong (NonUnitalStarSubalgebraClass.subtype s).op s := by
@@ -893,12 +949,14 @@ end PosSemidefCStarModule
 
 namespace IsPosSemidefCStarModuleAlong
 
-/-- Right-module `Aᵐᵒᵖ`-valued inner product `MulOpposite.op (star (x : A) * (y : A))` on a
-`⋆`-subalgebra `s` of `A`. -/
+/-- Right-module $`A^{mop}`-valued inner product
+{lean}`fun x y : s => MulOpposite.op (star (x : A) * (y : A))` on a $`\star`-subalgebra {lean}`s` of
+{lean}`A`. -/
 noncomputable scoped instance instInnerRightModule (s : S) : Inner Aᵐᵒᵖ s :=
   (PosSemidefCStarModule.rightModuleCoreAlong s).toInner
 
-/-- Right-module `IsPosSemidefCStarModuleAlong` instance on a `⋆`-subalgebra `s` of `A`. -/
+/-- Right-module {name}`IsPosSemidefCStarModuleAlong` instance on a $`\star`-subalgebra {lean}`s` of
+{lean}`A`. -/
 scoped instance instIsPosSemidefCStarModuleAlongOp (s : S) :
     IsPosSemidefCStarModuleAlong (NonUnitalStarSubalgebraClass.subtype s).op s :=
   PosSemidefCStarModule.isPosSemidefCStarModuleAlong_op s
@@ -933,7 +991,8 @@ section QuotientStructure
 
 variable [StarOrderedRing A]
 
-/-- Descend the `A`-valued inner product along a dense `ι` to `SeparationQuotient E`. -/
+/-- Descend the {lean}`A`-valued inner product along a dense {lean}`ι` to
+{lean}`SeparationQuotient E`. -/
 noncomputable abbrev separationQuotientInner {ι : A₀ →⋆ₙₐ[ℂ] A}
     [IsPosSemidefCStarModuleAlong ι E] (hι : DenseRange ι) : Inner A (SeparationQuotient E) where
   inner := SeparationQuotient.lift₂ (inner A) fun _ _ _ _ ↦ inner_eq_inner_of_inseparable hι
@@ -943,7 +1002,8 @@ noncomputable abbrev separationQuotientInner {ι : A₀ →⋆ₙₐ[ℂ] A}
     (letI := separationQuotientInner (E := E) hι;
       inner A (SeparationQuotient.mk x) (SeparationQuotient.mk y)) = inner A x y := (rfl)
 
-/-- Descend the `A₀`-action to `SeparationQuotient E` (requires no `DenseRange` assumption). -/
+/-- Descend the {lean}`A₀`-action to {lean}`SeparationQuotient E` (requires no {name}`DenseRange`
+assumption). -/
 noncomputable abbrev separationQuotientSMul (ι : A₀ →⋆ₙₐ[ℂ] A)
     [IsPosSemidefCStarModuleAlong ι E] : SMul A₀ (SeparationQuotient E) :=
   haveI : UniformContinuousConstSMul A₀ E := uniformContinuousConstSMul ι; inferInstance
@@ -953,8 +1013,8 @@ theorem separationQuotientSMul_mk (ι : A₀ →⋆ₙₐ[ℂ] A) [IsPosSemidefC
     (letI := separationQuotientSMul (E := E) ι; a₀ • SeparationQuotient.mk x) =
       SeparationQuotient.mk (a₀ • x) := (rfl)
 
-/-- On `SeparationQuotient E`, `separationQuotientInner` and `separationQuotientSMul` satisfy
-`IsPosSemidefCStarModuleAlong`. -/
+/-- On {lean}`SeparationQuotient E`, {name}`separationQuotientInner` and
+{name}`separationQuotientSMul` satisfy {name}`IsPosSemidefCStarModuleAlong`. -/
 theorem isPosSemidefCStarModuleAlong_separationQuotient {ι : A₀ →⋆ₙₐ[ℂ] A}
     [IsPosSemidefCStarModuleAlong ι E] (hι : DenseRange ι) :
     @IsPosSemidefCStarModuleAlong A₀ A _ _ _ _ _ _ _ _ ι (SeparationQuotient E) _ _
@@ -992,9 +1052,10 @@ section Explicit
 variable (ι : A₀ →⋆ₙₐ[ℂ] A) [IsPosSemidefCStarModuleAlong ι E]
   (f : E →ₗ[ℂ] F) (hf : ∀ x y : E, inner A (f x) (f y) = inner A x y)
 
-/-- **Universal property of `SeparationQuotient E` for inner-product-preserving maps:** any
-`ℂ`-linear map `f : E →ₗ[ℂ] F` into a pre-Hilbert `A`-module `F` preserving `inner A` lifts to a
-linear isometry `SeparationQuotient E →ₗᵢ[ℂ] F`. -/
+/-- *Universal property of {lean}`SeparationQuotient E` for inner-product-preserving maps:* any
+$`\mathbb{C}`-linear map {lean}`f : E →ₗ[ℂ] F` into a pre-Hilbert {lean}`A`-module {lean}`F`
+preserving $`\operatorname{inner}(A)` lifts to a linear isometry
+{lean}`SeparationQuotient E →ₗᵢ[ℂ] F`. -/
 noncomputable def separationQuotientLiftOfInner : SeparationQuotient E →ₗᵢ[ℂ] F :=
   SeparationQuotient.liftₗᵢ ⟨f, fun x ↦ by
     rw [CStarModule.norm_eq_sqrt_norm_inner_self (A := A) (f x), hf,
@@ -1035,12 +1096,13 @@ open TauCeti
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [SeminormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [PosSemidefCStarModule A E]
 
-/-- `A`-valued inner product on the separated quotient of a positive semidefinite `A`-module. -/
+/-- {lean}`A`-valued inner product on the separated quotient of a positive semidefinite
+{lean}`A`-module. -/
 noncomputable instance instInnerCStarModule : Inner A (SeparationQuotient E) :=
   IsPosSemidefCStarModuleAlong.separationQuotientInner (ι := .id ℂ A) denseRange_id
 
-/-- The separated quotient of a positive semidefinite `A`-module is a pre-Hilbert `A`-module
-(`CStarModule A (SeparationQuotient E)`). -/
+/-- The separated quotient of a positive semidefinite {lean}`A`-module is a pre-Hilbert
+{lean}`A`-module ({lean}`CStarModule A (SeparationQuotient E)`). -/
 noncomputable instance instCStarModule : CStarModule A (SeparationQuotient E) :=
   let h := IsPosSemidefCStarModuleAlong.isPosSemidefCStarModuleAlong_separationQuotient
     (E := E) (ι := .id ℂ A) denseRange_id

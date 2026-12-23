@@ -8,62 +8,77 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Module.Semidef
 public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
 import TauCeti.Topology.ApproximateUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic norm estimates for Hilbert C⋆-modules
 
-For a Hilbert C⋆-module `CStarModule A E`, this file proves norm recovery from inner products
-against the closed unit ball, and the basic norm estimates for the action of `A`. The key
-computation is that `⟪a x, a x⟫_A = (a |x|) (a |x|)⋆` for the positive square root
-`|x| = ⟪x, x⟫_A ^ (1/2)`. Hence `‖a x‖ = ‖a |x|‖ ≤ ‖a‖ ‖x‖`, and likewise
-`‖a x - x‖ = ‖a |x| - |x|‖`. The second identity shows that the action is essential:
-`e x → x` along any filter `e` with `e b → b` for every `b ∈ A`, in particular along an
-approximate unit of `A`, with no boundedness assumption on the approximate unit.
+For a Hilbert C⋆-module $`E` over $`A` ({name}`CStarModule`), this file proves norm recovery from
+inner products against the closed unit ball, and the basic norm estimates for the action of $`A`.
+The key computation is that
+$`\langle\!\langle a x, a x\rangle\!\rangle_A = (a |x|) (a |x|)^\star` for the positive
+square root $`|x| = \langle\!\langle x, x\rangle\!\rangle_A^{1/2}`. Hence
+$`\|a x\| = \|a |x|\| \le \|a\| \|x\|`, and likewise $`\|a x - x\| = \|a |x| - |x|\|`. The second
+identity shows that the action is essential: $`e x \to x` along any filter $`e` with $`e b \to b`
+for every $`b \in A`, in particular along an approximate unit of $`A`, with no boundedness
+assumption on the approximate unit.
 
-Right Hilbert `A`-modules are represented with Mathlib's class as `CStarModule Aᵐᵒᵖ E`: the right
-action is `x a = MulOpposite.op a • x` and the usual `A`-valued inner product is
-`⟨x, y⟩_A = MulOpposite.unop (inner Aᵐᵒᵖ x y)`. This file restates Mathlib's inner-product
-identities and Cauchy–Schwarz inequalities and the results above in this right-module form, where
-they read `⟨x a, x a⟩_A = (|x| a)⋆ (|x| a)`, `‖x a‖ ≤ ‖x‖ ‖a‖`, and `x e → x`. The
-coefficient-valued inner product also separates vectors in either variable, so identities of
-module operators can be checked by pairing against arbitrary vectors, without a scalar-valued
-Riesz theorem.
+Right Hilbert $`A`-modules are represented with Mathlib's class as
+$`\operatorname{CStarModule}(A^{\mathrm{mop}}, E)`: the right action is
+$`x a = \operatorname{op}(a) \bullet x`, with {name}`MulOpposite.op` and the usual $`A`-valued inner
+product is
+$`\langle x, y\rangle_A = \operatorname{unop}(\operatorname{inner}(A^{\mathrm{mop}}, x, y))`, via
+{name}`MulOpposite.unop` and {name}`inner`. This file restates Mathlib's inner-product identities
+and Cauchy–Schwarz inequalities and the results above in this right-module form, where they read
+$`\langle x a, x a\rangle_A = (|x| a)^\star (|x| a)`, $`\|x a\| \le \|x\| \|a\|`, and $`x e \to x`.
+The coefficient-valued inner product also separates vectors in either variable, so identities of
+module operators can be checked by pairing against arbitrary vectors, without a scalar-valued Riesz
+theorem.
 
 ## Main declarations
 
-* `CStarModule.inner_zero_left'`, `CStarModule.inner_zero_right'`, `CStarModule.inner_neg_left'`,
-  `CStarModule.inner_neg_right'`: zero and negation inner-product identities without
-  `[StarModule ℂ A]`.
-* `CStarModule.inner_map_polarization`, `CStarModule.inner_polarization`: polarization identities
-  expressing `⟪S x, T y⟫_A` and `⟪x, y⟫_A` through diagonal inner products.
-* `CStarModule.ext_inner_left`, `CStarModule.ext_inner_right`: vectors are determined by their
-  inner products against all vectors.
-* `CStarModule.eq_of_forall_inner_map_self`,
-  `CStarModule.inner_map_map_iff_forall_inner_map_map_self`: complex-linear endomorphisms are
-  determined by diagonal inner products `⟪x, T x⟫_A`, and a complex-linear map preserves all inner
-  products iff it preserves the diagonal inner products `⟪x, x⟫_A`.
-* `CStarModule.inner_eq_zero_symm`, `CStarModule.inner_add_self_of_inner_eq_zero`,
-  `CStarModule.norm_add_sq_le_of_inner_eq_zero`,
-  `CStarModule.norm_le_norm_add_right_of_inner_eq_zero`,
-  `CStarModule.norm_le_norm_add_left_of_inner_eq_zero`: algebraic and norm Pythagorean identities
-  and bounds for orthogonal vectors.
-* `CStarModule.isGreatest_norm_inner`: norm recovery, `‖x‖` is the largest value of
-  `‖⟪y, x⟫_A‖` over the closed unit ball.
-* `CStarModule.norm_smul_le`: `‖a x‖ ≤ ‖a‖ ‖x‖`, and `CStarModule.norm_inner_smul_le`:
-  `‖⟪y, z⟫_A x‖ ≤ ‖x‖ ‖y‖ ‖z‖`.
-* `CStarModule.inner_map_map_le_norm_sq_smul`: Paschke's inequality
-  `⟪T x, T x⟫_A ≤ ‖T‖ ^ 2 • ⟪x, x⟫_A` for any bounded `A`-linear operator `T : E →L[ℂ] F`.
-* `CStarModule.tendsto_smul`: the action is essential, `e x → x` along an approximate unit.
-* `CStarModule.star_unop_inner_mul_unop_inner_le`: the Cauchy–Schwarz inequality
-  `⟨x, y⟩_A⋆ ⟨x, y⟩_A ≤ ‖x‖² ⟨y, y⟩_A` for right modules.
-* `CStarModule.isGreatest_norm_unop_inner`, `CStarModule.norm_op_smul_le`,
-  `CStarModule.tendsto_op_smul`: norm recovery, `‖x a‖ ≤ ‖x‖ ‖a‖`, and essentiality of the
-  action for right modules.
+* {forward}`CStarModule.inner_zero_left'`, {forward}`CStarModule.inner_zero_right'`,
+  {forward}`CStarModule.inner_neg_left'`, {forward}`CStarModule.inner_neg_right'`: zero and negation
+  inner-product identities without a {name}`StarModule` instance for $`\mathbb{C}` acting on $`A`.
+* {forward}`CStarModule.inner_map_polarization`, {forward}`CStarModule.inner_polarization`:
+  polarization identities expressing $`\langle\!\langle S(x), T(y)\rangle\!\rangle_A` and
+  $`\langle\!\langle x, y\rangle\!\rangle_A` through diagonal inner products.
+* {forward}`CStarModule.ext_inner_left`, {forward}`CStarModule.ext_inner_right`: vectors are
+  determined by their inner products against all vectors.
+* {forward}`CStarModule.eq_of_forall_inner_map_self`,
+  {forward}`CStarModule.inner_map_map_iff_forall_inner_map_map_self`: complex-linear endomorphisms
+  are determined by diagonal inner products $`\langle\!\langle x, T(x)\rangle\!\rangle_A`, and a
+  complex-linear map preserves all inner products iff it preserves the diagonal inner products
+  $`\langle\!\langle x, x\rangle\!\rangle_A`.
+* {forward}`CStarModule.inner_eq_zero_symm`, {forward}`CStarModule.inner_add_self_of_inner_eq_zero`,
+  {forward}`CStarModule.norm_add_sq_le_of_inner_eq_zero`,
+  {forward}`CStarModule.norm_le_norm_add_right_of_inner_eq_zero`,
+  {forward}`CStarModule.norm_le_norm_add_left_of_inner_eq_zero`: algebraic and norm Pythagorean
+  identities and bounds for orthogonal vectors.
+* {forward}`CStarModule.isGreatest_norm_inner`: norm recovery, $`\|x\|` is the largest value of
+  $`\|\langle\!\langle y, x\rangle\!\rangle_A\|` over the closed unit ball.
+* {forward}`CStarModule.norm_smul_le`: $`\|a x\| \le \|a\| \|x\|`, and
+  {forward}`CStarModule.norm_inner_smul_le`:
+  $`\|\langle\!\langle y, z\rangle\!\rangle_A x\| \le \|x\| \|y\| \|z\|`.
+* {forward}`CStarModule.inner_map_map_le_norm_sq_smul`: Paschke's inequality
+  $`\langle\!\langle T(x), T(x)\rangle\!\rangle_A \le \|T\|^2 \cdot \langle\!\langle x, x\rangle\!\rangle_A`
+  for any bounded $`A`-linear operator $`T`, a continuous $`\mathbb{C}`-linear map
+  ({name}`ContinuousLinearMap`) from $`E` to $`F`.
+* {forward}`CStarModule.tendsto_smul`: the action is essential, $`e x \to x` along an approximate
+  unit.
+* {forward}`CStarModule.star_unop_inner_mul_unop_inner_le`: the Cauchy–Schwarz inequality
+  $`\langle x, y\rangle_A^\star \langle x, y\rangle_A \le \|x\|^2 \langle y, y\rangle_A` for right
+  modules.
+* {forward}`CStarModule.isGreatest_norm_unop_inner`, {forward}`CStarModule.norm_op_smul_le`,
+  {forward}`CStarModule.tendsto_op_smul`: norm recovery, $`\|x a\| \le \|x\| \|a\|`, and
+  essentiality of the action for right modules.
 
 ## References
 
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Chapter 2.
 -/
 
@@ -84,14 +99,14 @@ section Right
 variable [NonUnitalSeminormedRing A] [StarRing A] [Module ℂ A] [PartialOrder A]
   [AddCommGroup E] [Module ℂ E] [SMul Aᵐᵒᵖ E] [Norm E] [CStarModule Aᵐᵒᵖ E]
 
-/-- The `A`-valued inner product is conjugate-linear for the right action in its first variable:
-`⟨x a, y⟩_A = a⋆ ⟨x, y⟩_A`. -/
+/-- The {lean}`A`-valued inner product is conjugate-linear for the right action in its first
+variable: $`\langle x a, y\rangle_A = a^\star \langle x, y\rangle_A`. -/
 lemma unop_inner_op_smul_left (a : A) (x y : E) :
     unop (inner Aᵐᵒᵖ (op a • x) y) = star a * unop (inner Aᵐᵒᵖ x y) := by
   simp
 
-/-- The `A`-valued inner product is linear for the right action in its second variable:
-`⟨x, y a⟩_A = ⟨x, y⟩_A a`. -/
+/-- The {lean}`A`-valued inner product is linear for the right action in its second variable:
+$`\langle x, y a\rangle_A = \langle x, y\rangle_A a`. -/
 lemma unop_inner_op_smul_right (a : A) (x y : E) :
     unop (inner Aᵐᵒᵖ x (op a • y)) = unop (inner Aᵐᵒᵖ x y) * a := by
   simp
@@ -103,27 +118,29 @@ section NoStarModule
 variable [NonUnitalRing A] [StarRing A] [Module ℂ A] [PartialOrder A] [Norm A]
   [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
-/-- Left zero inner product `⟪0, y⟫_A = 0`, without requiring `[StarModule ℂ A]` (compare
-Mathlib's `CStarModule.inner_zero_left`). -/
+/-- Left zero inner product $`\langle\!\langle 0, y\rangle\!\rangle_A = 0`, without requiring
+{lean}`[StarModule ℂ A]` (compare Mathlib's {name}`CStarModule.inner_zero_left`). -/
 @[simp]
 theorem inner_zero_left' {y : E} : inner A (0 : E) y = 0 := by
   simpa using inner_add_left (A := A) (x := (0 : E)) (y := 0) (z := y)
 
-/-- Right zero inner product `⟪x, 0⟫_A = 0`, without requiring `[StarModule ℂ A]` (compare
-Mathlib's `CStarModule.inner_zero_right`). -/
+/-- Right zero inner product $`\langle\!\langle x, 0\rangle\!\rangle_A = 0`, without requiring
+{lean}`[StarModule ℂ A]` (compare Mathlib's {name}`CStarModule.inner_zero_right`). -/
 @[simp]
 theorem inner_zero_right' {x : E} : inner A x (0 : E) = 0 := by
   simpa using inner_add_right (A := A) (x := x) (y := (0 : E)) (z := 0)
 
-/-- Left negation inner product `⟪-x, y⟫_A = -⟪x, y⟫_A`, without requiring `[StarModule ℂ A]`
-(compare Mathlib's `CStarModule.inner_neg_left`). -/
+/-- Left negation inner product
+$`\langle\!\langle -x, y\rangle\!\rangle_A = -\langle\!\langle x, y\rangle\!\rangle_A`, without
+requiring {lean}`[StarModule ℂ A]` (compare Mathlib's {name}`CStarModule.inner_neg_left`). -/
 @[simp]
 theorem inner_neg_left' {x y : E} : inner A (-x) y = -inner A x y :=
   eq_neg_of_add_eq_zero_left <| by
     rw [← inner_add_left, neg_add_cancel, inner_zero_left']
 
-/-- Right negation inner product `⟪x, -y⟫_A = -⟪x, y⟫_A`, without requiring `[StarModule ℂ A]`
-(compare Mathlib's `CStarModule.inner_neg_right`). -/
+/-- Right negation inner product
+$`\langle\!\langle x, -y\rangle\!\rangle_A = -\langle\!\langle x, y\rangle\!\rangle_A`, without
+requiring {lean}`[StarModule ℂ A]` (compare Mathlib's {name}`CStarModule.inner_neg_right`). -/
 @[simp]
 theorem inner_neg_right' {x y : E} : inner A x (-y) = -inner A x y :=
   eq_neg_of_add_eq_zero_left <| by
@@ -147,7 +164,8 @@ variable [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A] [Parti
   [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
 /-- Polarization for a pair of complex-linear maps into a C⋆-module: the sesquilinear pairing
-`⟪S x, T y⟫_A` is determined by its diagonal values `⟪S z, T z⟫_A`. -/
+$`\langle\!\langle S(x), T(y)\rangle\!\rangle_A` is determined by its diagonal values
+$`\langle\!\langle S(z), T(z)\rangle\!\rangle_A`. -/
 lemma inner_map_polarization {V M₁ M₂ : Type*} [AddCommGroup V] [Module ℂ V]
     [FunLike M₁ V E] [LinearMapClass M₁ ℂ V E] [FunLike M₂ V E] [LinearMapClass M₂ ℂ V E]
     (S : M₁) (T : M₂) (x y : V) :
@@ -159,16 +177,17 @@ lemma inner_map_polarization {V M₁ M₂ : Type*} [AddCommGroup V] [Module ℂ 
     smul_add, smul_sub, smul_neg, smul_smul, neg_smul, I_mul_I]
   module
 
-/-- The polarization identity: the `A`-valued inner product, conjugate-linear in its first
-variable, is determined by its values `⟪z, z⟫_A` on the diagonal. This holds for either side
-convention, in particular for right Hilbert modules `CStarModule Aᵐᵒᵖ E`. -/
+/-- The polarization identity: the {lean}`A`-valued inner product, conjugate-linear in its first
+variable, is determined by its values $`\langle\!\langle z, z\rangle\!\rangle_A` on the diagonal.
+This holds for either side convention, in particular for right Hilbert modules
+$`\operatorname{CStarModule}(A^{\mathrm{mop}}, E)`. -/
 lemma inner_polarization (x y : E) :
     inner A x y = (4 : ℂ)⁻¹ • (inner A (x + y) (x + y) - inner A (x - y) (x - y) -
       I • inner A (x + I • y) (x + I • y) + I • inner A (x - I • y) (x - I • y)) :=
   inner_map_polarization (LinearMap.id : E →ₗ[ℂ] E) (LinearMap.id : E →ₗ[ℂ] E) x y
 
 /-- Complex-linear endomorphisms of a C⋆-module are determined by their diagonal inner products
-`⟪x, T x⟫_A`. -/
+$`\langle\!\langle x, T(x)\rangle\!\rangle_A`. -/
 theorem eq_of_forall_inner_map_self {M : Type*} [FunLike M E E] [LinearMapClass M ℂ E E]
     {S T : M} (h : ∀ x : E, inner A x (S x) = inner A x (T x)) : S = T :=
   DFunLike.ext S T fun y ↦ ext_inner_left (A := A) fun x ↦ by
@@ -178,7 +197,7 @@ theorem eq_of_forall_inner_map_self {M : Type*} [FunLike M E E] [LinearMapClass 
     exact hS.trans hT.symm
 
 /-- A complex-linear map between C⋆-modules preserves all inner products if and only if it
-preserves diagonal inner products `⟪x, x⟫_A`. -/
+preserves diagonal inner products $`\langle\!\langle x, x\rangle\!\rangle_A`. -/
 theorem inner_map_map_iff_forall_inner_map_map_self {F M : Type*} [AddCommGroup F] [Module ℂ F]
     [SMul A F] [Norm F] [CStarModule A F] [FunLike M E F] [LinearMapClass M ℂ E F] (U : M) :
     (∀ x y : E, inner A (U x) (U y) = inner A x y) ↔
@@ -188,8 +207,8 @@ theorem inner_map_map_iff_forall_inner_map_map_self {F M : Type*} [AddCommGroup 
     simp only [h]⟩
 
 omit [StarModule ℂ A] in
-/-- Any plain function from a C⋆-module into a type with an `A`-valued inner product that preserves
-the `A`-valued inner product is injective. -/
+/-- Any plain function from a C⋆-module into a type with an {lean}`A`-valued inner product that
+preserves the {lean}`A`-valued inner product is injective. -/
 theorem injective_of_inner_map_map {F : Type*} [Inner A F] {f : E → F}
     (hf : ∀ x y : E, inner A (f x) (f y) = inner A x y) :
     Function.Injective f := fun x y hxy ↦
@@ -197,7 +216,7 @@ theorem injective_of_inner_map_map {F : Type*} [Inner A F] {f : E → F}
     rw [← hf z x, ← hf z y, hxy]
 
 omit [StarModule ℂ A] in
-/-- Vectors with equal diagonal `A`-valued inner products have equal norms. -/
+/-- Vectors with equal diagonal {lean}`A`-valued inner products have equal norms. -/
 theorem norm_eq_of_inner_self_eq {F : Type*} [AddCommGroup F] [Module ℂ F] [SMul A F]
     [Norm F] [CStarModule A F] {x : E} {y : F} (h : inner A x x = inner A y y) :
     ‖x‖ = ‖y‖ := by
@@ -208,7 +227,8 @@ section Semiring
 variable {A E : Type*} [NonUnitalSemiring A] [StarRing A] [Module ℂ A] [PartialOrder A] [Norm A]
   [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
-/-- Orthogonality for the C⋆-module inner product is symmetric: `⟪x, y⟫_A = 0 ↔ ⟪y, x⟫_A = 0`. -/
+/-- Orthogonality for the C⋆-module inner product is symmetric:
+$`\langle\!\langle x, y\rangle\!\rangle_A = 0 \iff \langle\!\langle y, x\rangle\!\rangle_A = 0`. -/
 protected theorem inner_eq_zero_symm {x y : E} : inner A x y = 0 ↔ inner A y x = 0 :=
   ⟨fun h ↦ by rw [← star_inner, h, star_zero], fun h ↦ by rw [← star_inner, h, star_zero]⟩
 
@@ -220,7 +240,8 @@ variable {A E : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [PartialOrd
   [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
 /-- Orthogonal vectors satisfy the algebraic Pythagorean identity
-`⟪x + y, x + y⟫_A = ⟪x, x⟫_A + ⟪y, y⟫_A`. -/
+$`\langle\!\langle x + y, x + y\rangle\!\rangle_A = \langle\!\langle x, x\rangle\!\rangle_A + \langle\!\langle y, y\rangle\!\rangle_A`.
+-/
 theorem inner_add_self_of_inner_eq_zero {x y : E} (h : inner A x y = 0) :
     inner A (x + y) (x + y) = inner A x x + inner A y y := by
   simp [CStarModule.inner_add_left, inner_add_right, h, CStarModule.inner_eq_zero_symm.mp h]
@@ -234,8 +255,8 @@ section NormSeminormed
 variable {A E : Type*} [NonUnitalSeminormedRing A] [StarRing A] [Module ℂ A] [PartialOrder A]
   [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
-/-- Sub-Pythagorean norm inequality for orthogonal vectors: if `⟪x, y⟫_A = 0`, then
-`‖x + y‖ ^ 2 ≤ ‖x‖ ^ 2 + ‖y‖ ^ 2`. -/
+/-- Sub-Pythagorean norm inequality for orthogonal vectors: if
+$`\langle\!\langle x, y\rangle\!\rangle_A = 0`, then $`\|x + y\|^2 \le \|x\|^2 + \|y\|^2`. -/
 theorem norm_add_sq_le_of_inner_eq_zero {x y : E} (h : inner A x y = 0) :
     ‖x + y‖ ^ 2 ≤ ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
   rw [CStarModule.norm_eq_sqrt_norm_inner_self (A := A) (x := x + y),
@@ -255,30 +276,31 @@ section Norm
 
 variable [AddCommGroup E] [Module ℂ E] [SMul A E] [Norm E] [CStarModule A E]
 
-/-- Monotonicity of the module norm in the diagonal `A`-valued inner product: if
-`⟪x, x⟫_A ≤ ⟪y, y⟫_A`, then `‖x‖ ≤ ‖y‖`. -/
+/-- Monotonicity of the module norm in the diagonal {lean}`A`-valued inner product: if
+$`\langle\!\langle x, x\rangle\!\rangle_A \le \langle\!\langle y, y\rangle\!\rangle_A`, then
+$`\|x\| \le \|y\|`. -/
 theorem norm_le_of_inner_self_le {F : Type*} [AddCommGroup F] [Module ℂ F] [SMul A F]
     [Norm F] [CStarModule A F] {x : E} {y : F} (h : inner A x x ≤ inner A y y) :
     ‖x‖ ≤ ‖y‖ := by
   rw [norm_eq_sqrt_norm_inner_self (A := A), norm_eq_sqrt_norm_inner_self (A := A) (x := y)]
   exact Real.sqrt_le_sqrt (CStarAlgebra.norm_le_norm_of_le_of_nonneg h inner_self_nonneg)
 
-/-- Orthogonal summands are bounded in norm by their sum: if `⟪x, y⟫_A = 0`, then
-`‖x‖ ≤ ‖x + y‖`. -/
+/-- Orthogonal summands are bounded in norm by their sum: if
+$`\langle\!\langle x, y\rangle\!\rangle_A = 0`, then $`\|x\| \le \|x + y\|`. -/
 theorem norm_le_norm_add_right_of_inner_eq_zero {x y : E} (h : inner A x y = 0) :
     ‖x‖ ≤ ‖x + y‖ :=
   CStarModule.norm_le_of_inner_self_le (A := A)
     (by rw [inner_add_self_of_inner_eq_zero h]; exact le_add_of_nonneg_right inner_self_nonneg)
 
-/-- Orthogonal summands are bounded in norm by their sum: if `⟪x, y⟫_A = 0`, then
-`‖y‖ ≤ ‖x + y‖`. -/
+/-- Orthogonal summands are bounded in norm by their sum: if
+$`\langle\!\langle x, y\rangle\!\rangle_A = 0`, then $`\|y\| \le \|x + y\|`. -/
 theorem norm_le_norm_add_left_of_inner_eq_zero {x y : E} (h : inner A x y = 0) :
     ‖y‖ ≤ ‖x + y‖ := by
   rw [add_comm]
   exact norm_le_norm_add_right_of_inner_eq_zero (A := A) (CStarModule.inner_eq_zero_symm.mp h)
 
-/-- Norm recovery: `‖x‖` is the largest value of `‖⟪y, x⟫_A‖` for `y` in the closed unit ball,
-attained at `y = ‖x‖⁻¹ x`. -/
+/-- Norm recovery: $`\|x\|` is the largest value of $`\|\langle\!\langle y, x\rangle\!\rangle_A\|`
+for $`y` in the closed unit ball, attained at $`y = \|x\|^{-1} x`. -/
 theorem isGreatest_norm_inner (x : E) :
     IsGreatest {‖inner A y x‖ | (y : E) (_ : ‖y‖ ≤ 1)} ‖x‖ := by
   refine ⟨⟨(‖x‖⁻¹ : ℂ) • x, ?_, ?_⟩, ?_⟩
@@ -293,36 +315,38 @@ theorem isGreatest_norm_inner (x : E) :
       _ ≤ 1 * ‖x‖ := by gcongr; exact CStarModule.norm_nonneg A
       _ = ‖x‖ := one_mul _
 
-/-- The inner product of `a x` with itself is `(a |x|) (a |x|)⋆`, where
-`|x| = CFC.sqrt ⟪x, x⟫_A`. -/
+/-- The inner product of $`a x` with itself is $`(a |x|) (a |x|)^\star`, where
+$`|x|` = {lean}`CFC.sqrt (inner A x x)`. -/
 lemma inner_smul_smul (a : A) (x : E) :
     inner A (a • x) (a • x) =
       a * CFC.sqrt (inner A x x) * star (a * CFC.sqrt (inner A x x)) :=
   TauCeti.IsPosSemidefCStarModuleAlong.inner_smul_smul (NonUnitalStarAlgHom.id ℂ A) a x
 
-/-- The inner product of `a x - x` with itself is `(a |x| - |x|) (a |x| - |x|)⋆`, where
-`|x| = CFC.sqrt ⟪x, x⟫_A`. -/
+/-- The inner product of $`a x - x` with itself is $`(a |x| - |x|) (a |x| - |x|)^\star`, where
+$`|x|` = {lean}`CFC.sqrt (inner A x x)`. -/
 lemma inner_smul_sub_self (a : A) (x : E) :
     inner A (a • x - x) (a • x - x) =
       (a * CFC.sqrt (inner A x x) - CFC.sqrt (inner A x x)) *
         star (a * CFC.sqrt (inner A x x) - CFC.sqrt (inner A x x)) :=
   TauCeti.IsPosSemidefCStarModuleAlong.inner_smul_sub_self (NonUnitalStarAlgHom.id ℂ A) a x
 
-/-- The norm of `a x` is the norm of `a |x|` in `A`, where `|x| = CFC.sqrt ⟪x, x⟫_A`. -/
+/-- The norm of $`a x` is the norm of $`a |x|` in {lean}`A`, where $`|x|` =
+{lean}`CFC.sqrt (inner A x x)`. -/
 protected theorem norm_smul (a : A) (x : E) : ‖a • x‖ = ‖a * CFC.sqrt (inner A x x)‖ :=
   TauCeti.IsPosSemidefCStarModuleAlong.norm_smul (NonUnitalStarAlgHom.id ℂ A) a x
 
-/-- The norm of `a x - x` is the norm of `a |x| - |x|` in `A`, where `|x| = CFC.sqrt ⟪x, x⟫_A`. -/
+/-- The norm of $`a x - x` is the norm of $`a |x| - |x|` in {lean}`A`, where
+$`|x|` = {lean}`CFC.sqrt (inner A x x)`. -/
 theorem norm_smul_sub_self (a : A) (x : E) :
     ‖a • x - x‖ = ‖a * CFC.sqrt (inner A x x) - CFC.sqrt (inner A x x)‖ :=
   TauCeti.IsPosSemidefCStarModuleAlong.norm_smul_sub_self (NonUnitalStarAlgHom.id ℂ A) a x
 
-/-- The action of a C⋆-algebra on a Hilbert C⋆-module is bounded: `‖a x‖ ≤ ‖a‖ ‖x‖`. -/
+/-- The action of a C⋆-algebra on a Hilbert C⋆-module is bounded: $`\|a x\| \le \|a\| \|x\|`. -/
 protected theorem norm_smul_le (a : A) (x : E) : ‖a • x‖ ≤ ‖a‖ * ‖x‖ :=
   TauCeti.IsPosSemidefCStarModuleAlong.norm_smul_le (NonUnitalStarAlgHom.id ℂ A) a x
 
 variable (A) in
-/-- The bound `‖⟪y, z⟫_A x‖ ≤ ‖x‖ ‖y‖ ‖z‖`. -/
+/-- The bound $`\|\langle\!\langle y, z\rangle\!\rangle_A x\| \le \|x\| \|y\| \|z\|`. -/
 theorem norm_inner_smul_le {F : Type*} [AddCommGroup F] [Module ℂ F] [SMul A F] [Norm F]
     [CStarModule A F] (x : F) (y z : E) : ‖inner A y z • x‖ ≤ ‖x‖ * ‖y‖ * ‖z‖ :=
   calc ‖inner A y z • x‖ ≤ ‖inner A y z‖ * ‖x‖ := CStarModule.norm_smul_le _ _
@@ -339,52 +363,54 @@ section Right
 variable [AddCommGroup E] [Module ℂ E] [SMul Aᵐᵒᵖ E] [Norm E] [CStarModule Aᵐᵒᵖ E]
 
 /-- The Cauchy–Schwarz inequality for a right Hilbert C⋆-module, in the C⋆-algebra:
-`⟨x, y⟩_A⋆ ⟨x, y⟩_A ≤ ‖x‖² ⟨y, y⟩_A`. -/
+$`\langle x, y\rangle_A^\star \langle x, y\rangle_A \le \|x\|^2 \langle y, y\rangle_A`. -/
 theorem star_unop_inner_mul_unop_inner_le (x y : E) :
     star (unop (inner Aᵐᵒᵖ x y)) * unop (inner Aᵐᵒᵖ x y) ≤ ‖x‖ ^ 2 • unop (inner Aᵐᵒᵖ y y) := by
   have h := unop_le_unop.mpr (inner_mul_inner_swap_le (A := Aᵐᵒᵖ) (x := x) (y := y))
   rwa [unop_mul, unop_smul, ← star_inner x y, unop_star] at h
 
 /-- The Cauchy–Schwarz inequality for a right Hilbert C⋆-module, in norm:
-`‖⟨x, y⟩_A‖ ≤ ‖x‖ ‖y‖`. -/
+$`\|\langle x, y\rangle_A\| \le \|x\| \|y\|`. -/
 theorem norm_unop_inner_le (x y : E) : ‖unop (inner Aᵐᵒᵖ x y)‖ ≤ ‖x‖ * ‖y‖ := by
   rw [norm_unop]
   exact norm_inner_le E
 
-/-- Norm recovery for a right Hilbert C⋆-module: `‖x‖` is the largest value of `‖⟨y, x⟩_A‖` for
-`y` in the closed unit ball, attained at `y = ‖x‖⁻¹ x`. -/
+/-- Norm recovery for a right Hilbert C⋆-module: $`\|x\|` is the largest value of
+$`\|\langle y, x\rangle_A\|` for $`y` in the closed unit ball, attained at $`y = \|x\|^{-1} x`. -/
 theorem isGreatest_norm_unop_inner (x : E) :
     IsGreatest {‖unop (inner Aᵐᵒᵖ y x)‖ | (y : E) (_ : ‖y‖ ≤ 1)} ‖x‖ := by
   simpa only [norm_unop] using isGreatest_norm_inner (A := Aᵐᵒᵖ) x
 
-/-- The inner product of `x a` with itself is `(|x| a)⋆ (|x| a)`, where
-`|x| = CFC.sqrt ⟨x, x⟩_A`. -/
+/-- The inner product of $`x a` with itself is $`(|x| a)^\star (|x| a)`, where
+$`|x|` = {lean}`CFC.sqrt (unop (inner Aᵐᵒᵖ x x))`. -/
 lemma unop_inner_op_smul_op_smul (a : A) (x : E) :
     unop (inner Aᵐᵒᵖ (op a • x) (op a • x)) =
       star (CFC.sqrt (unop (inner Aᵐᵒᵖ x x)) * a) * (CFC.sqrt (unop (inner Aᵐᵒᵖ x x)) * a) := by
   simp only [inner_smul_smul, unop_mul, unop_star, unop_op, CFC.unop_sqrt]
 
-/-- The inner product of `x a - x` with itself is `(|x| a - |x|)⋆ (|x| a - |x|)`, where
-`|x| = CFC.sqrt ⟨x, x⟩_A`. -/
+/-- The inner product of $`x a - x` with itself is $`(|x| a - |x|)^\star (|x| a - |x|)`, where
+$`|x|` = {lean}`CFC.sqrt (unop (inner Aᵐᵒᵖ x x))`. -/
 lemma unop_inner_op_smul_sub_self (a : A) (x : E) :
     unop (inner Aᵐᵒᵖ (op a • x - x) (op a • x - x)) =
       star (CFC.sqrt (unop (inner Aᵐᵒᵖ x x)) * a - CFC.sqrt (unop (inner Aᵐᵒᵖ x x))) *
         (CFC.sqrt (unop (inner Aᵐᵒᵖ x x)) * a - CFC.sqrt (unop (inner Aᵐᵒᵖ x x))) := by
   simp only [inner_smul_sub_self, unop_mul, unop_star, unop_sub, unop_op, CFC.unop_sqrt]
 
-/-- The norm of `x a` is the norm of `|x| a` in `A`, where `|x| = CFC.sqrt ⟨x, x⟩_A`. -/
+/-- The norm of $`x a` is the norm of $`|x| a` in {lean}`A`, where $`|x|` =
+{lean}`CFC.sqrt (unop (inner Aᵐᵒᵖ x x))`. -/
 theorem norm_op_smul (a : A) (x : E) :
     ‖op a • x‖ = ‖CFC.sqrt (unop (inner Aᵐᵒᵖ x x)) * a‖ := by
   rw [CStarModule.norm_smul, ← norm_unop, unop_mul, unop_op, CFC.unop_sqrt (A := A)]
 
-/-- The norm of `x a - x` is the norm of `|x| a - |x|` in `A`, where `|x| = CFC.sqrt ⟨x, x⟩_A`. -/
+/-- The norm of $`x a - x` is the norm of $`|x| a - |x|` in {lean}`A`, where
+$`|x|` = {lean}`CFC.sqrt (unop (inner Aᵐᵒᵖ x x))`. -/
 theorem norm_op_smul_sub_self (a : A) (x : E) :
     ‖op a • x - x‖ =
       ‖CFC.sqrt (unop (inner Aᵐᵒᵖ x x)) * a - CFC.sqrt (unop (inner Aᵐᵒᵖ x x))‖ := by
   rw [norm_smul_sub_self, ← norm_unop, unop_sub, unop_mul, unop_op, CFC.unop_sqrt (A := A)]
 
 /-- The right action of a C⋆-algebra on a right Hilbert module is bounded:
-`‖x a‖ ≤ ‖x‖ ‖a‖`. -/
+$`\|x a\| \le \|x\| \|a\|`. -/
 theorem norm_op_smul_le (a : A) (x : E) : ‖op a • x‖ ≤ ‖x‖ * ‖a‖ := by
   rw [mul_comm, ← norm_op a]
   exact CStarModule.norm_smul_le _ x
@@ -397,17 +423,18 @@ section Essential
 
 variable [NormedAddCommGroup E] [Module ℂ E]
 
-/-- The action on a Hilbert C⋆-module is essential: `e x → x` along any filter `l` on `A` such
-that `e b → b` for every `b ∈ A`. -/
+/-- The action on a Hilbert C⋆-module is essential: $`e x \to x` along any filter {lean}`l` on
+{lean}`A` such that $`e b \to b` for every $`b \in A`. -/
 theorem tendsto_smul [SMul A E] [CStarModule A E] {l : Filter A}
     (hl : ∀ b : A, Tendsto (· * b) l (𝓝 b)) (x : E) : Tendsto (· • x) l (𝓝 x) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
   simp_rw [norm_smul_sub_self]
   exact tendsto_iff_norm_sub_tendsto_zero.mp (hl _)
 
-/-- The right action on a right Hilbert C⋆-module is essential: `x e → x` along any filter `l`
-on `A` such that `b e → b` for every `b ∈ A`. This applies to any approximate unit `l` of `A`
-through `Filter.IsApproximateUnit.tendsto_mul_left`; no norm bound on `l` is needed. -/
+/-- The right action on a right Hilbert C⋆-module is essential: $`x e \to x` along any filter
+{lean}`l` on {lean}`A` such that $`b e \to b` for every $`b \in A`. This applies to any approximate
+unit {lean}`l` of {lean}`A` through {name}`Filter.IsApproximateUnit.tendsto_mul_left`; no norm bound
+on {lean}`l` is needed. -/
 theorem tendsto_op_smul [SMul Aᵐᵒᵖ E] [CStarModule Aᵐᵒᵖ E] {l : Filter A}
     (hl : ∀ b : A, Tendsto (b * ·) l (𝓝 b)) (x : E) :
     Tendsto (fun e ↦ op e • x) l (𝓝 x) :=
@@ -423,8 +450,8 @@ section Paschke
 open scoped ComplexOrder Ring
 
 omit [StarOrderedRing A] in
-/-- The diagonal inner product of `u.fst • z + u.snd • z` embeds into `Unitization ℂ A` as
-`u * ⟪z, z⟫_A * star u`. -/
+/-- The diagonal inner product of {lean}`u.fst • z + u.snd • z` embeds into {lean}`Unitization ℂ A`
+as $`u \cdot \langle\!\langle z, z\rangle\!\rangle_A \cdot \operatorname{star}(u)`. -/
 private lemma inr_inner_unitization_smul {E : Type*} [AddCommGroup E] [Module ℂ E] [SMul A E]
     [Norm E] [CStarModule A E] (u : Unitization ℂ A) (z : E) :
     (inner A (u.fst • z + u.snd • z) (u.fst • z + u.snd • z) : Unitization ℂ A) =
@@ -438,12 +465,15 @@ private lemma inr_inner_unitization_smul {E : Type*} [AddCommGroup E] [Module �
       mul_smul_comm,
       mul_assoc]
 
-/-- Regularized Paschke estimate: for any strictly positive majorant `b ≥ ⟪x, x⟫_A` in
-`Unitization ℂ A`, we have `⟪T x, T x⟫_A ≤ ‖T‖ ^ 2 • b`.
+/-- Regularized Paschke estimate: for any strictly positive majorant
+$`b \ge \langle\!\langle x, x\rangle\!\rangle_A` in {lean}`Unitization ℂ A`, we have
+$`\langle\!\langle T(x), T(x)\rangle\!\rangle_A \le \|T\|^2 \cdot b`.
 
-The proof normalizes `x` by `v = √(b⁻¹)`, forming `y = v • x` in the unit ball of `E`;
-boundedness of `T` then bounds `v ⟪T x, T x⟫_A v = ⟪T y, T y⟫_A` by `‖T‖ ^ 2`, and
-`CFC.conjSqrt_ringInverse_le_algebraMap_iff` conjugates back by `√b`. -/
+The proof normalizes {lean}`x` by $`v = \sqrt{b^{-1}}`, forming $`y = v \cdot x` in the unit ball of
+{lean}`E`; boundedness of {lean}`T` then bounds
+$`v \langle\!\langle T(x), T(x)\rangle\!\rangle_A v = \langle\!\langle T(y), T(y)\rangle\!\rangle_A`
+by $`\|T\|^2`, and {name}`CFC.conjSqrt_ringInverse_le_algebraMap_iff` conjugates back by
+$`\sqrt{b}`. -/
 private lemma inr_inner_map_map_le_norm_sq_smul_of_le {E F : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℂ E] [SMul A E] [CStarModule A E] [SeminormedAddCommGroup F] [NormedSpace ℂ F]
     [SMul A F] [CStarModule A F] (T : E →L[ℂ] F)
@@ -485,9 +515,9 @@ private lemma inr_inner_map_map_le_norm_sq_smul_of_le {E F : Type*} [SeminormedA
   -- Conjugate back by `√b` to recover `p ≤ ‖T‖² • b`.
   exact (CFC.conjSqrt_ringInverse_le_algebraMap_iff hb).mp hvpv_le
 
-/-- Paschke's inequality for bounded `A`-linear operators between Hilbert C⋆-modules:
-`⟪T x, T x⟫_A ≤ ‖T‖ ^ 2 • ⟪x, x⟫_A`, with no adjointability or completeness assumptions
-(Lance, Proposition 1.2). -/
+/-- Paschke's inequality for bounded {lean}`A`-linear operators between Hilbert C⋆-modules:
+$`\langle\!\langle T(x), T(x)\rangle\!\rangle_A \le \|T\|^2 \cdot \langle\!\langle x, x\rangle\!\rangle_A`,
+with no adjointability or completeness assumptions (Lance, Proposition 1.2). -/
 theorem inner_map_map_le_norm_sq_smul {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
     [SMul A E] [CStarModule A E] [SeminormedAddCommGroup F] [NormedSpace ℂ F] [SMul A F]
     [CStarModule A F] (T : E →L[ℂ] F) (hT : ∀ (a : A) (x : E), T (a • x) = a • T x) (x : E) :

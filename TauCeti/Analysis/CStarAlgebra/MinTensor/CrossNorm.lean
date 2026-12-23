@@ -13,36 +13,44 @@ import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.CStarAlgebra.MaxTensor.Comparison
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# C*-norms on the algebraic tensor product of unital C*-algebras are cross norms
+# C\*-norms on the algebraic tensor product of unital C\*-algebras are cross norms
 
-Let `A` and `B` be unital C*-algebras. A C*-norm on the algebraic tensor product `A ⊗[ℂ] B` is
-presented as `x ↦ ‖Ψ x‖` for an injective star homomorphism `Ψ : A ⊗[ℂ] B → D` into a
-C*-algebra `D`. Such a `Ψ` restricts to commuting star homomorphisms `a ↦ Ψ (a ⊗ 1)` and
-`b ↦ Ψ (1 ⊗ b)` (its compositions with `Algebra.TensorProduct.includeLeftNonUnitalStarAlgHom`
-and `Algebra.TensorProduct.includeRightNonUnitalStarAlgHom`), so `‖Ψ (a ⊗ 1)‖ ≤ ‖a‖`
-(`NonUnitalStarAlgHom.norm_apply_tmul_one_le`), and `‖Ψ (a ⊗ b)‖ ≤ ‖a‖ ‖b‖` for every star
-homomorphism `Ψ` (`NonUnitalStarAlgHom.norm_apply_tmul_le`, in
-`TauCeti.Analysis.CStarAlgebra.MaxTensor.Comparison`). This file proves the reverse inequality for
-injective `Ψ`: every C*-norm on `A ⊗[ℂ] B` is a cross norm, `‖Ψ (a ⊗ b)‖ = ‖a‖ ‖b‖`
-(`TauCeti.norm_apply_tmul_of_injective`).
+Let $`A` and $`B` be unital C\*-algebras. A C\*-norm on the algebraic tensor product
+$`A \otimes_{\mathbb{C}} B` is presented as $`x \mapsto \|\Psi(x)\|` for an injective star
+homomorphism $`\Psi : A \otimes_{\mathbb{C}} B \to D` into a C\*-algebra $`D`. Such a $`\Psi`
+restricts to commuting star homomorphisms $`a \mapsto \Psi(a \otimes 1)` and
+$`b \mapsto \Psi(1 \otimes b)` (its compositions with
+{name}`Algebra.TensorProduct.includeLeftNonUnitalStarAlgHom` and
+{name}`Algebra.TensorProduct.includeRightNonUnitalStarAlgHom`), so
+$`\|\Psi(a \otimes 1)\| \le \|a\|` ({forward}`NonUnitalStarAlgHom.norm_apply_tmul_one_le`), and
+$`\|\Psi(a \otimes b)\| \le \|a\| \, \|b\|` for every star homomorphism $`\Psi`
+({name}`NonUnitalStarAlgHom.norm_apply_tmul_le`, in
+{module}`TauCeti.Analysis.CStarAlgebra.MaxTensor.Comparison`). This file proves the reverse
+inequality for injective $`\Psi`: every C\*-norm on $`A \otimes_{\mathbb{C}} B` is a cross norm,
+$`\|\Psi(a \otimes b)\| = \|a\| \, \|b\|` ({forward}`TauCeti.norm_apply_tmul_of_injective`).
 
-The proof reduces to positive `a`, `b` of norm one through the C*-identity. If
-`c = ‖Ψ (a ⊗ b)‖ < 1`, choose `c < t ^ 2`, `t < s < 1`, a continuous `g` with `g = 0` on
-`(-∞, t]`, `g = 1` on `[s, ∞)` and `g(x) ≤ x / t`, and a continuous `f` vanishing on `(-∞, s]`
-with `f 1 = 1`, so that `f g = f`. Then `w₂ = Ψ (g(a) ⊗ g(b))` has norm at most `c / t ^ 2 < 1`,
-while `w₁ = Ψ (f(a) ⊗ f(b))` satisfies `w₁ = w₁ w₂`, so `w₁ = 0`. Since `1` lies in the spectra
-of `a` and `b`, `f(a)` and `f(b)` are nonzero, so `f(a) ⊗ f(b) ≠ 0`, contradicting injectivity.
+The proof reduces to positive $`a`, $`b` of norm one through the C\*-identity. If
+$`c = \|\Psi(a \otimes b)\| < 1`, choose $`c < t^2`, $`t < s < 1`, a continuous $`g` with
+$`g = 0` on $`(-\infty, t]`, $`g = 1` on $`[s, \infty)` and $`g(x) \le x / t`, and a continuous
+$`f` vanishing on $`(-\infty, s]` with $`f(1) = 1`, so that $`f g = f`. Then
+$`w_2 = \Psi(g(a) \otimes g(b))` has norm at most $`c / t^2 < 1`, while
+$`w_1 = \Psi(f(a) \otimes f(b))` satisfies $`w_1 = w_1 w_2`, so $`w_1 = 0`. Since $`1` lies in
+the spectra of $`a` and $`b`, $`f(a)` and $`f(b)` are nonzero, so $`f(a) \otimes f(b) \ne 0`,
+contradicting injectivity.
 
 ## Main declarations
 
-* `NonUnitalStarAlgHom.norm_apply_tmul_one_le`: `‖Ψ (a ⊗ 1)‖ ≤ ‖a‖`.
-* `TauCeti.norm_apply_tmul_of_injective`: **every C*-norm is a cross norm**.
+* {forward}`NonUnitalStarAlgHom.norm_apply_tmul_one_le`: $`\|\Psi(a \otimes 1)\| \le \|a\|`.
+* {forward}`TauCeti.norm_apply_tmul_of_injective`: *every C\*-norm is a cross norm*.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.5.1–II.9.5.2.
 -/
 
@@ -59,15 +67,15 @@ namespace TauCeti
 variable {A : Type u} {B : Type v} {D : Type w} [CStarAlgebra A] [CStarAlgebra B]
   [NonUnitalCStarAlgebra D]
 
-/-- Every star homomorphism out of `A ⊗[ℂ] B` into a C*-algebra is bounded by `‖a‖` on
-`a ⊗ 1`. -/
+/-- Every star homomorphism out of {lean}`A ⊗[ℂ] B` into a C\*-algebra is bounded by
+{lean}`‖a‖` on $`a \otimes 1`. -/
 theorem _root_.NonUnitalStarAlgHom.norm_apply_tmul_one_le (Ψ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D) (a : A) :
     ‖Ψ (a ⊗ₜ 1)‖ ≤ ‖a‖ := by
   simpa using NonUnitalStarAlgHom.norm_apply_le
     (Ψ.comp Algebra.TensorProduct.includeLeftNonUnitalStarAlgHom) a
 
-/-- The real functions of the proof of `TauCeti.one_le_norm_apply_tmul_of_injective`: with
-`0 < t < s < 1`, `g` is `0` on `(-∞, t]` and `1` on `[s, ∞)`. -/
+/-- The real functions of the proof of {forward}`TauCeti.one_le_norm_apply_tmul_of_injective`: with
+$`0 < t < s < 1`, $`g` is $`0` on $`(-\infty, t]` and $`1` on $`[s, \infty)`. -/
 private def cutoff (t s x : ℝ) : ℝ :=
   max 0 (min 1 ((x - t) / (s - t)))
 
@@ -92,7 +100,7 @@ private theorem cutoff_eq_one {t s x : ℝ} (hts : t < s) (hx : s ≤ x) : cutof
     linarith
   rw [cutoff, min_eq_left this, max_eq_right zero_le_one]
 
-/-- `x ↦ g(x) / x` made continuous: `g(x) / max x t`. -/
+/-- $`x \mapsto g(x) / x` made continuous: $`g(x) / \max(x, t)`. -/
 private def cutoffDiv (t s x : ℝ) : ℝ :=
   cutoff t s x / max x t
 
@@ -115,7 +123,7 @@ private theorem norm_cutoffDiv_le {t s : ℝ} (ht : 0 < t) (x : ℝ) :
     _ = t⁻¹ * t := (inv_mul_cancel₀ ht.ne').symm
     _ ≤ t⁻¹ * max x t := by gcongr; exact le_max_right x t
 
-/-- The bump `max 0 ((x - s) / (1 - s))`, vanishing on `(-∞, s]` and `1` at `1`. -/
+/-- The bump {lean}`max 0 ((x - s) / (1 - s))`, vanishing on $`(-\infty, s]` and $`1` at $`1`. -/
 private def bump (s x : ℝ) : ℝ :=
   max 0 ((x - s) / (1 - s))
 
@@ -160,7 +168,7 @@ private theorem cfc_bump_ne_zero {C : Type*} [CStarAlgebra C] {s : ℝ} (hs1 : s
   rw [h0, norm_zero, bump_one hs1, norm_one] at this
   exact absurd this (by norm_num)
 
-/-- For `0 ≤ c < 1` there are `0 < t < s < 1` with `c / t ^ 2 < 1`. -/
+/-- For $`0 \le c < 1` there are $`0 < t < s < 1` with $`c / t^2 < 1`. -/
 private theorem exists_cutoff_params {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c < 1) :
     ∃ t s : ℝ, 0 < t ∧ t < s ∧ s < 1 ∧ t⁻¹ * t⁻¹ * c < 1 := by
   set q : ℝ := (1 + c) / 2 with hq
@@ -172,8 +180,8 @@ private theorem exists_cutoff_params {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c < 1) :
   rw [← mul_inv, ← pow_two, Real.sq_sqrt hq0.le, inv_mul_lt_iff₀ hq0, mul_one, hq]
   linarith
 
-/-- The core of `TauCeti.norm_apply_tmul_of_injective`: for an injective `Ψ` and positive `a`, `b`
-of norm one, `‖Ψ (a ⊗ b)‖ ≥ 1`. -/
+/-- The core of {forward}`TauCeti.norm_apply_tmul_of_injective`: for an injective {lean}`Ψ` and
+positive {lean}`a`, {lean}`b` of norm one, $`\|\Psi (a \otimes b)\| \ge 1`. -/
 theorem one_le_norm_apply_tmul_of_injective [PartialOrder A] [StarOrderedRing A]
     [PartialOrder B] [StarOrderedRing B] {Ψ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D}
     (hΨ : Function.Injective Ψ) {a : A} {b : B} (ha : 0 ≤ a) (hb : 0 ≤ b) (ha1 : ‖a‖ = 1)
@@ -202,9 +210,9 @@ theorem one_le_norm_apply_tmul_of_injective [PartialOrder A] [StarOrderedRing A]
   exact tmul_ne_zero (cfc_bump_ne_zero hs1 a hsa ha_mem)
     (cfc_bump_ne_zero hs1 b hsb hb_mem) (hΨ (hw₁.trans (map_zero Ψ).symm))
 
-/-- **Every C*-norm on the algebraic tensor product of unital C*-algebras is a cross norm**:
-an injective star homomorphism `Ψ : A ⊗[ℂ] B → D` into a C*-algebra has
-`‖Ψ (a ⊗ b)‖ = ‖a‖ ‖b‖`. -/
+/-- *Every C\*-norm on the algebraic tensor product of unital C\*-algebras is a cross norm*:
+an injective star homomorphism $`\Psi : A \otimes_{\mathbb{C}} B \to D` into a C\*-algebra has
+$`\|\Psi(a \otimes b)\| = \|a\| \, \|b\|`. -/
 theorem norm_apply_tmul_of_injective {Ψ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (hΨ : Function.Injective Ψ)
     (a : A) (b : B) : ‖Ψ (a ⊗ₜ b)‖ = ‖a‖ * ‖b‖ := by
   refine le_antisymm (Ψ.norm_apply_tmul_le a b) ?_

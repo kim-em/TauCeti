@@ -12,37 +12,46 @@ public import TauCeti.Analysis.CStarAlgebra.Projection.Perturbation
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Basic
 import TauCeti.Algebra.Ring.Idempotent.Basic
 import TauCeti.Algebra.Star.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K₀` of a direct sum of C⋆-algebras
+# $`K_0` of a direct sum of C⋆-algebras
 
-Let `e`, `e + x` and `e + y` be matrix projections over a C⋆-algebra with `x y = 0`. Then
-`e + x + y` is a projection (`IsStarProjection.add_add_of_mul_eq_zero`), and
-`[e + x + y] + [e] = [e + x] + [e + y]` in the projection monoid
-(`TauCeti.ProjectionMonoid.mk_add_add_add_mk_of_mul_eq_zero`). The proof is a rotation homotopy:
-`diag(e + x + y, e)` and `diag(e + x, e + y)` are joined by the path of projections
-`diag(e, e) + diag(x, 0) + R_t diag(y, 0) R_t⋆`, where `R_t` is the rotation by the angle `t`
-acting on the two blocks, and homotopic projections are Murray–von Neumann equivalent.
+Let $`e`, $`e + x` and $`e + y` be matrix projections over a C⋆-algebra with $`x y = 0`. Then
+$`e + x + y` is a projection ({name}`IsStarProjection.add_add_of_mul_eq_zero`), and
+$`[e + x + y] + [e] = [e + x] + [e + y]` in the projection monoid
+({forward}`TauCeti.ProjectionMonoid.mk_add_add_add_mk_of_mul_eq_zero`). The proof is a rotation
+homotopy: $`\operatorname{diag}(e + x + y, e)` and $`\operatorname{diag}(e + x, e + y)` are joined
+by the path of projections
+$`\operatorname{diag}(e, e) + \operatorname{diag}(x, 0) + R_t \operatorname{diag}(y, 0) R_t^\star`,
+where $`R_t` is the rotation by the angle $`t` acting on the two blocks, and homotopic projections
+are Murray–von Neumann equivalent.
 
-For C⋆-algebras `A` and `B`, a projection `p` over the unitization `(A × B)⁺` has scalar part `e`,
-`A`-part `x` and `B`-part `y`, which satisfy these hypotheses. So the endomorphisms of `(A × B)⁺`
-induced by the corner maps `inl ∘ fst` and `inr ∘ snd` add up, on `K₀((A × B)⁺)`, to the identity
-plus the scalar part, and on the `K₀`-group of the nonunital algebra `A × B` to the identity
-(`TauCeti.UnitizationKZero.map_inl_comp_fst_add_map_inr_comp_snd`). Hence
-`K₀(A × B) ≃ K₀(A) × K₀(B)` (`TauCeti.UnitizationKZero.prodFstSndEquiv`).
+For C⋆-algebras $`A` and $`B`, a projection $`p` over the unitization $`(A \times B)^+` has scalar
+part $`e`, $`A`-part $`x` and $`B`-part $`y`, which satisfy these hypotheses. So the endomorphisms
+of $`(A \times B)^+` induced by the corner maps {name (full := NonUnitalStarAlgHom.inl)}`inl` ∘
+{name (full := NonUnitalStarAlgHom.fst)}`fst` and {name (full := NonUnitalStarAlgHom.inr)}`inr` ∘
+{name (full := NonUnitalStarAlgHom.snd)}`snd` add up, on $`K_0((A \times B)^+)`, to the identity
+plus the scalar part, and on the $`K_0`-group of the nonunital algebra $`A \times B` to the identity
+({forward}`TauCeti.UnitizationKZero.map_inl_comp_fst_add_map_inr_comp_snd`). Hence
+$`K_0(A \times B) \simeq K_0(A) \times K_0(B)`
+({forward}`TauCeti.UnitizationKZero.prodFstSndEquiv`).
 
 ## Main statements
 
-* `TauCeti.ProjectionMonoid.mk_add_add_add_mk_of_mul_eq_zero`:
-  `[e + x + y] + [e] = [e + x] + [e + y]` when `x y = 0`.
-* `TauCeti.UnitizationKZero.map_inl_comp_fst_add_map_inr_comp_snd`: the corner maps of `A × B`
-  add up to the identity of `K₀(A × B)`.
-* `TauCeti.UnitizationKZero.prodFstSndEquiv`: `K₀(A × B) ≃+ K₀(A) × K₀(B)`, induced by the
-  projections and inverse to the sum of the maps induced by the inclusions.
+* {forward}`TauCeti.ProjectionMonoid.mk_add_add_add_mk_of_mul_eq_zero`:
+  $`[e + x + y] + [e] = [e + x] + [e + y]` when $`x y = 0`.
+* {forward}`TauCeti.UnitizationKZero.map_inl_comp_fst_add_map_inr_comp_snd`: the corner maps of
+  $`A \times B` add up to the identity of $`K_0(A \times B)`.
+* {forward}`TauCeti.UnitizationKZero.prodFstSndEquiv`:
+  $`K_0(A \times B) \simeq_{+} K_0(A) \times K_0(B)`, induced by the projections and inverse to the
+  sum of the maps induced by the inclusions.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   Section 5.5 (finite direct sums).
 -/
 
@@ -56,7 +65,8 @@ section Rotation
 
 variable {C : Type*} [NonUnitalCStarAlgebra C] {n : Type*} [Fintype n] {e x y : Matrix n n C}
 
-/-- The rotation path at the angle with cosine `c` and sine `s` consists of projections. -/
+/-- The rotation path at the angle with cosine {lean}`c` and sine {lean}`s` consists of projections.
+-/
 private theorem isStarProjection_rotation (he : IsStarProjection e)
     (hex : IsStarProjection (e + x)) (hey : IsStarProjection (e + y)) (hxy : x * y = 0)
     {c s : ℂ} (hc : star c = c) (hs : star s = s) (hcs : c ^ 2 + s ^ 2 = 1) :
@@ -90,8 +100,8 @@ private theorem isStarProjection_rotation (he : IsStarProjection e)
     simp [fromBlocks_conjTranspose, conjTranspose_smul, he's, hx's, hy's, hc, hs, star_pow,
       star_mul']
 
-/-- **Rotation of orthogonal summands.** If `e`, `e + x` and `e + y` are matrix projections over a
-C⋆-algebra and `x y = 0`, then `[e + x + y] + [e] = [e + x] + [e + y]` in the projection
+/-- *Rotation of orthogonal summands.* If {lean}`e`, $`e + x` and $`e + y` are matrix projections
+over a C⋆-algebra and $`x y = 0`, then $`[e + x + y] + [e] = [e + x] + [e + y]` in the projection
 monoid. -/
 theorem ProjectionMonoid.mk_add_add_add_mk_of_mul_eq_zero (he : IsStarProjection e)
     (hex : IsStarProjection (e + x)) (hey : IsStarProjection (e + y)) (hxy : x * y = 0) :
@@ -121,29 +131,30 @@ namespace UnitizationKZero
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- The corner map `(a, b) ↦ (a, 0)` of `A × B`. -/
+/-- The corner map $`(a, b) \mapsto (a, 0)` of $`A \times B`. -/
 private abbrev cornerFst : A × B →⋆ₙₐ[ℂ] A × B :=
   (NonUnitalStarAlgHom.inl ℂ A B).comp (NonUnitalStarAlgHom.fst ℂ A B)
 
-/-- The corner map `(a, b) ↦ (0, b)` of `A × B`. -/
+/-- The corner map $`(a, b) \mapsto (0, b)` of $`A \times B`. -/
 private abbrev cornerSnd : A × B →⋆ₙₐ[ℂ] A × B :=
   (NonUnitalStarAlgHom.inr ℂ A B).comp (NonUnitalStarAlgHom.snd ℂ A B)
 
-/-- The unitization of the corner map `(a, b) ↦ (a, 0)`, as a star ring endomorphism of
-`(A × B)⁺`. -/
+/-- The unitization of the corner map $`(a, b) \mapsto (a, 0)`, as a star ring endomorphism of
+$`(A \times B)^+`. -/
 private abbrev starMapFst : Unitization ℂ (A × B) →⋆ₙ+* Unitization ℂ (A × B) :=
   NonUnitalStarRingHom.ofClass (Unitization.starMap (cornerFst (A := A) (B := B)))
 
-/-- The unitization of the corner map `(a, b) ↦ (0, b)`, as a star ring endomorphism of
-`(A × B)⁺`. -/
+/-- The unitization of the corner map $`(a, b) \mapsto (0, b)`, as a star ring endomorphism of
+$`(A \times B)^+`. -/
 private abbrev starMapSnd : Unitization ℂ (A × B) →⋆ₙ+* Unitization ℂ (A × B) :=
   NonUnitalStarRingHom.ofClass (Unitization.starMap (cornerSnd (A := A) (B := B)))
 
-/-- The scalar part `(r, a) ↦ (r, 0)` of `(A × B)⁺`, the unitization of the zero map. -/
+/-- The scalar part $`(r, a) \mapsto (r, 0)` of $`(A \times B)^+`, the unitization of the zero map.
+-/
 private abbrev scalarPart : Unitization ℂ (A × B) →⋆ₙ+* Unitization ℂ (A × B) :=
   NonUnitalStarRingHom.ofClass (Unitization.starMap (0 : A × B →⋆ₙₐ[ℂ] A × B))
 
-/-- On the projection monoid of `(A × B)⁺`, the corner maps add up to the identity plus the
+/-- On the projection monoid of $`(A \times B)^+`, the corner maps add up to the identity plus the
 scalar part. -/
 private theorem projectionMonoid_map_add_map (v : ProjectionMonoid (Unitization ℂ (A × B))) :
     ProjectionMonoid.map starMapFst v + ProjectionMonoid.map starMapSnd v =
@@ -180,7 +191,7 @@ private theorem projectionMonoid_map_add_map (v : ProjectionMonoid (Unitization 
           congr 1
           exact ProjectionMonoid.mk_eq_mk (by rw [← hp']; exact .refl hp)
 
-/-- On `K₀((A × B)⁺)`, the corner maps add up to the identity plus the scalar part. -/
+/-- On $`K_0((A \times B)^+)`, the corner maps add up to the identity plus the scalar part. -/
 private theorem projectionKZero_map_add_map :
     ProjectionKZero.map starMapFst + ProjectionKZero.map starMapSnd =
       AddMonoidHom.id _ + ProjectionKZero.map (scalarPart (A := A) (B := B)) :=
@@ -188,8 +199,8 @@ private theorem projectionKZero_map_add_map :
     simp only [AddMonoidHom.add_apply, AddMonoidHom.id_apply, ProjectionKZero.map_of, ← map_add,
       projectionMonoid_map_add_map]
 
-/-- **Additivity of the corner maps.** The maps `K₀(A × B) → K₀(A × B)` induced by the corner
-maps `(a, b) ↦ (a, 0)` and `(a, b) ↦ (0, b)` add up to the identity. -/
+/-- *Additivity of the corner maps.* The maps $`K_0(A \times B) \to K_0(A \times B)` induced by the
+corner maps $`(a, b) \mapsto (a, 0)` and $`(a, b) \mapsto (0, b)` add up to the identity. -/
 theorem map_inl_comp_fst_add_map_inr_comp_snd :
     map ((NonUnitalStarAlgHom.inl ℂ A B).comp (NonUnitalStarAlgHom.fst ℂ A B)) +
         map ((NonUnitalStarAlgHom.inr ℂ A B).comp (NonUnitalStarAlgHom.snd ℂ A B)) =
@@ -204,8 +215,9 @@ theorem map_inl_comp_fst_add_map_inr_comp_snd :
   rw [AddMonoidHom.add_apply, AddSubgroup.coe_add, coe_map, coe_map, AddMonoidHom.id_apply]
   exact h
 
-/-- **`K₀` of a direct sum.** The projections of `A × B` induce an isomorphism
-`K₀(A × B) ≃+ K₀(A) × K₀(B)`, whose inverse is the sum of the maps induced by the inclusions. -/
+/-- *$`K_0` of a direct sum.* The projections of $`A \times B` induce an isomorphism
+$`K_0(A \times B) \simeq_{+} K_0(A) \times K_0(B)`, whose inverse is the sum of the maps induced by
+the inclusions. -/
 noncomputable def prodFstSndEquiv :
     UnitizationKZero ℂ (A × B) ≃+ UnitizationKZero ℂ A × UnitizationKZero ℂ B where
   toFun x := (map (NonUnitalStarAlgHom.fst ℂ A B) x, map (NonUnitalStarAlgHom.snd ℂ A B) x)

@@ -12,87 +12,101 @@ public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Range
 public import TauCeti.Analysis.CStarAlgebra.Module.Gram
 public import TauCeti.Analysis.CStarAlgebra.Module.Synonym
 public import TauCeti.Analysis.CStarAlgebra.Module.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Parseval frames in Hilbert C⋆-modules
 
-A finite family `x : ι → E` in a Hilbert C⋆-module over `A` is a *Parseval frame* when every
-vector is reconstructed from its inner products with the family, `z = ∑ i, ⟪x i, z⟫_A • x i`. For
-a right Hilbert `B`-module (`A = Bᵐᵒᵖ`) this is the familiar `z = ∑ i, x i ⟨x i, z⟩_B`, i.e.
-`∑ i, θ_{x i, x i} = id_E`.
+A finite family $`x : \iota \to E` in a Hilbert C⋆-module over $`A` is a _Parseval frame_ when every
+vector is reconstructed from its inner products with the family,
+$`z = \sum_i \langle\!\langle x(i), z \rangle\!\rangle_A \cdot x(i)`. For a right Hilbert
+$`B`-module ($`A = B^{mop}`) this is the familiar $`z = \sum_i x(i) \langle x(i), z \rangle_B`, i.e.
+$`\sum_i \theta_{x(i), x(i)} = \operatorname{id}_E`.
 
-The family sits between `E` and the standard module `A^ι = C⋆ᵐᵒᵈ(A, ι → A)` through two
-adjointable operators, adjoint to each other:
+The family sits between $`E` and the standard module
+$`A^{\iota} = C^{\star\mathrm{mod}}(A, \iota \to A)` through two adjointable operators, adjoint to
+each other:
 
-* the *synthesis* operator `a ↦ ∑ i, a i • x i`, from `A^ι` to `E`;
-* the *analysis* operator `z ↦ (⟪x i, z⟫_A)_i`, from `E` to `A^ι`.
+* the _synthesis_ operator $`a \mapsto \sum_i a(i) \cdot x(i)`, from $`A^{\iota}` to $`E`;
+* the _analysis_ operator $`z \mapsto (\langle\!\langle x(i), z \rangle\!\rangle_A)_i`, from $`E` to
+  $`A^{\iota}`.
 
-Synthesis after analysis is `∑ i, θ_{x i, x i}`, so `x` is a Parseval frame exactly when the
-analysis operator is an isometry for the `A`-valued inner products. Analysis after synthesis is
-then a projection on `A^ι`; for right modules it is left multiplication by the Gram matrix
-`(⟨x i, x j⟩_B)_(i,j)`, which is therefore a projection in `CStarMatrix ι ι B`. Thus a module with a
-finite Parseval frame is a complemented submodule of a free module of finite rank: over a unital
-coefficient algebra it is finitely generated and projective as an algebraic module, and its
-identity operator is module-compact.
+Synthesis after analysis is $`\sum_i \theta_{x(i), x(i)}`, so $`x` is a Parseval frame exactly when
+the analysis operator is an isometry for the $`A`-valued inner products. Analysis after synthesis is
+then a projection on $`A^{\iota}`; for right modules it is left multiplication by the Gram matrix
+$`(\langle x i, x j\rangle_B)_{i,j}`, which is therefore a projection in
+{forward_lean}`CStarMatrix ι ι B`. Thus a module with a finite Parseval frame is a complemented
+submodule of a free module of finite rank: over a unital coefficient algebra it is finitely
+generated and projective as an algebraic module, and its identity operator is module-compact.
 
-Conversely, if the identity operator of a complete module is module-compact, the module has a
-finite Parseval frame. The identity is then within distance `1` of a finite sum of rank-one
-operators `∑ i, θ_{x i, y i}`, which is therefore invertible; it factors as the synthesis
-operator of `x` after the analysis operator of `y`, so the synthesis operator of `x` has an
-adjointable right inverse and the frame operator `Q = ∑ i, θ_{x i, x i}` is invertible. The
-normalized family `Q ^ (-1/2) (x i)` is a Parseval frame.
+Conversely, if the identity operator of a complete module is module-compact, the module has a finite
+Parseval frame. The identity is then within distance $`1` of a finite sum of rank-one operators
+$`\sum_i \theta_{x(i), y(i)}`, which is therefore invertible; it factors as the synthesis operator
+of $`x` after the analysis operator of $`y`, so the synthesis operator of $`x` has an adjointable
+right inverse and the frame operator $`Q = \sum_i \theta_{x(i), x(i)}` is invertible. The normalized
+family $`Q^{-1/2} (x i)` is a Parseval frame.
 
-More generally, the frame operator `∑ i, θ_{x i, x i}` of a finite family is invertible exactly when
-the synthesis operator of `x` is surjective, by the open mapping theorem. Over a unital `A` a
-finite algebraic generating family has surjective synthesis operator, so a complete module has a
-finite Parseval frame if and only if it is finitely generated as an algebraic `A`-module, and then
-it is also projective.
+More generally, the frame operator $`\sum_i \theta_{x(i), x(i)}` of a finite family is invertible
+exactly when the synthesis operator of $`x` is surjective, by the open mapping theorem. Over a
+unital $`A` a finite algebraic generating family has surjective synthesis operator, so a complete
+module has a finite Parseval frame if and only if it is finitely generated as an algebraic
+$`A`-module, and then it is also projective.
 
 ## Main declarations
 
-* `CStarModule.IsParsevalFrame A x`: the reconstruction formula `∑ i, ⟪x i, z⟫_A • x i = z`.
-* `TauCeti.AdjointableMap.synthesis A x` and `TauCeti.AdjointableMap.analysis A x`: the synthesis
-  and analysis operators, with `adjoint_synthesis`, `adjoint_analysis`, and
-  `synthesis_comp_analysis` (`(synthesis A x).comp (analysis A y) = ∑ i, θ_{x i, y i}`).
-* `TauCeti.AdjointableMap.isParsevalFrame_iff_sum_rankOne_eq_one` and
-  `TauCeti.AdjointableMap.isParsevalFrame_iff_inner_analysis_analysis`: a family is a Parseval
-  frame iff its rank-one operators sum to the identity, iff its analysis operator preserves the
-  `A`-valued inner product.
-* `CStarModule.IsParsevalFrame.one_mem_compactOperator`: the identity operator of a module with a
-  finite Parseval frame is module-compact.
-* `TauCeti.AdjointableMap.isParsevalFrame_rpow_neg_one_half_apply`: if the frame operator
-  `Q = ∑ i, θ_{x i, x i}` of a finite family is invertible, then `Q ^ (-1/2) (x i)` is a Parseval
-  frame.
-* `TauCeti.AdjointableMap.isUnit_sum_rankOne_self_iff_surjective_synthesis`: the frame operator
-  of a finite family is invertible if and only if its synthesis operator is surjective.
-* `TauCeti.AdjointableMap.exists_isParsevalFrame_iff_one_mem_compactOperator`: a complete
+* {forward}`CStarModule.IsParsevalFrame` of $`A` and $`x`: the reconstruction formula
+  $`\sum_i \langle\!\langle x(i), z \rangle\!\rangle_A \cdot x(i) = z`.
+* {forward}`TauCeti.AdjointableMap.synthesis` and {forward}`TauCeti.AdjointableMap.analysis` of
+  $`A` and $`x`: the synthesis and analysis operators, with
+  {forward (full := TauCeti.AdjointableMap.adjoint_synthesis)}`adjoint_synthesis`,
+  {forward (full := TauCeti.AdjointableMap.adjoint_analysis)}`adjoint_analysis`, and
+  {forward (full := TauCeti.AdjointableMap.synthesis_comp_analysis)}`synthesis_comp_analysis`
+  ($`\operatorname{synthesis}(A, x) \circ \operatorname{analysis}(A, y) = \sum_i \theta_{x(i), y(i)}`).
+* {forward}`TauCeti.AdjointableMap.isParsevalFrame_iff_sum_rankOne_eq_one` and
+  {forward}`TauCeti.AdjointableMap.isParsevalFrame_iff_inner_analysis_analysis`: a family is a
+  Parseval frame iff its rank-one operators sum to the identity, iff its analysis operator preserves
+  the $`A`-valued inner product.
+* {forward}`CStarModule.IsParsevalFrame.one_mem_compactOperator`: the identity operator of a module
+  with a finite Parseval frame is module-compact.
+* {forward}`TauCeti.AdjointableMap.isParsevalFrame_rpow_neg_one_half_apply`: if the frame operator
+  $`Q = \sum_i \theta_{x(i), x(i)}` of a finite family is invertible, then $`Q^{-1/2} (x i)` is a
+  Parseval frame.
+* {forward}`TauCeti.AdjointableMap.isUnit_sum_rankOne_self_iff_surjective_synthesis`: the frame
+  operator of a finite family is invertible if and only if its synthesis operator is surjective.
+* {forward}`TauCeti.AdjointableMap.exists_isParsevalFrame_iff_one_mem_compactOperator`: a complete
   Hilbert C⋆-module has a finite Parseval frame if and only if its identity operator is
   module-compact.
-* `TauCeti.AdjointableMap.exists_isParsevalFrame_iff_finite_projective` and
-  `TauCeti.AdjointableMap.one_mem_compactOperator_iff_finite_projective`: over a unital `A`, a
-  complete Hilbert C⋆-module has a finite Parseval frame, equivalently a module-compact identity
-  operator, if and only if it is finitely generated and projective as an algebraic `A`-module;
-  `exists_isParsevalFrame_iff_finite` and `one_mem_compactOperator_iff_finite` show that finite
-  generation alone suffices.
-* `CStarModule.IsParsevalFrame.isStarProjection_analysis_comp_synthesis` and
-  `CStarMatrix.isStarProjection_gram`: for a Parseval frame, analysis after synthesis is a
-  projection on `A^ι`, and for a right Hilbert module the Gram matrix is a projection;
-  `TauCeti.AdjointableMap.unop_analysis_synthesis_apply` shows that the former acts as left
+* {forward}`TauCeti.AdjointableMap.exists_isParsevalFrame_iff_finite_projective` and
+  {forward}`TauCeti.AdjointableMap.one_mem_compactOperator_iff_finite_projective`: over a unital
+  $`A`, a complete Hilbert C⋆-module has a finite Parseval frame, equivalently a module-compact
+  identity operator, if and only if it is finitely generated and projective as an algebraic
+  $`A`-module;
+  {forward (full := TauCeti.AdjointableMap.exists_isParsevalFrame_iff_finite)}`exists_isParsevalFrame_iff_finite`
+  and
+  {forward (full := TauCeti.AdjointableMap.one_mem_compactOperator_iff_finite)}`one_mem_compactOperator_iff_finite`
+  show that finite generation alone suffices.
+* {forward}`CStarModule.IsParsevalFrame.isStarProjection_analysis_comp_synthesis` and
+  {forward}`CStarMatrix.isStarProjection_gram`: for a Parseval frame, analysis after synthesis is a
+  projection on $`A^{\iota}`, and for a right Hilbert module the Gram matrix is a projection;
+  {forward}`TauCeti.AdjointableMap.unop_analysis_synthesis_apply` shows that the former acts as left
   multiplication by the latter.
-* `CStarModule.isParsevalFrame_single`: over a unital `A`, the standard basis of `A^ι` is a
-  Parseval frame.
-* `Module.Finite.of_isParsevalFrame` and `Module.Projective.of_isParsevalFrame`: over a unital
-  `A`, a module with a finite Parseval frame is finitely generated and projective; so is a
-  complete module whose identity operator is module-compact
-  (`Module.Finite.of_one_mem_compactOperator` and `Module.Projective.of_one_mem_compactOperator`).
+* {forward}`CStarModule.isParsevalFrame_single`: over a unital $`A`, the standard basis of
+  $`A^{\iota}` is a Parseval frame.
+* {forward}`Module.Finite.of_isParsevalFrame` and {forward}`Module.Projective.of_isParsevalFrame`:
+  over a unital $`A`, a module with a finite Parseval frame is finitely generated and projective; so
+  is a complete module whose identity operator is module-compact
+  ({forward}`Module.Finite.of_one_mem_compactOperator` and
+  {forward}`Module.Projective.of_one_mem_compactOperator`).
 
 ## References
 
-* John Roe, *Lectures on K-Theory and Operator Algebras*, Proposition 10.2.
-* Michael Frank and David R. Larson, *Frames in Hilbert C⋆-modules and C⋆-algebras*,
+* John Roe, _Lectures on K-Theory and Operator Algebras_, Proposition 10.2.
+* Michael Frank and David R. Larson, _Frames in Hilbert C⋆-modules and C⋆-algebras_,
   J. Operator Theory 48 (2002).
-* E. Christopher Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Chapter 1.
-* Iain Raeburn and Dana P. Williams, *Morita Equivalence and Continuous-Trace C⋆-Algebras*,
+* E. Christopher Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Chapter 1.
+* Iain Raeburn and Dana P. Williams, _Morita Equivalence and Continuous-Trace C⋆-Algebras_,
   Section 2.2.
 -/
 
@@ -102,15 +116,16 @@ open CStarModule MulOpposite WithCStarModule
 
 namespace CStarModule
 
-/-- A finite family `x : ι → E` in a C⋆-module over `A` is a *Parseval frame* if every vector is
-reconstructed from its inner products with the family: `∑ i, ⟪x i, z⟫_A • x i = z` for every `z`.
-For right Hilbert `B`-modules (`A = Bᵐᵒᵖ`) this reads `z = ∑ i, x i ⟨x i, z⟩_B`, that is,
-`∑ i, θ_{x i, x i} = id_E`. -/
+/-- A finite family $`x : \iota \to E` in a C⋆-module over {lean}`A` is a _Parseval frame_ if every
+vector is reconstructed from its inner products with the family:
+$`\sum_i \langle\!\langle x(i), z \rangle\!\rangle_A \cdot x(i) = z` for every $`z`. For right
+Hilbert $`B`-modules ($`A = B^{mop}`) this reads $`z = \sum_i x(i) \langle x(i), z \rangle_B`, that
+is, $`\sum_i \theta_{x(i), x(i)} = \operatorname{id}_E`. -/
 def IsParsevalFrame (A : Type*) {E ι : Type*} [Fintype ι] [AddCommMonoid E] [SMul A E] [Inner A E]
     (x : ι → E) : Prop :=
   ∀ z : E, ∑ i, inner A (x i) z • x i = z
 
-/-- Unfolds `IsParsevalFrame` to the reconstruction formula. -/
+/-- Unfolds {name}`IsParsevalFrame` to the reconstruction formula. -/
 theorem isParsevalFrame_iff {A E ι : Type*} [Fintype ι] [AddCommMonoid E] [SMul A E] [Inner A E]
     {x : ι → E} : IsParsevalFrame A x ↔ ∀ z : E, ∑ i, inner A (x i) z • x i = z :=
   Iff.rfl
@@ -127,7 +142,8 @@ variable {A E ι : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdere
 section Operators
 
 variable (A) in
-/-- The bounded complex-linear map `a ↦ ∑ i, a i • x i` underlying `synthesis A x`. -/
+/-- The bounded complex-linear map $`a \mapsto \sum_i a(i) \cdot x(i)` underlying
+{lean}`synthesis A x`. -/
 private noncomputable def synthesisCLM (x : ι → E) : C⋆ᵐᵒᵈ(A, ι → A) →L[ℂ] E :=
   LinearMap.mkContinuous
     { toFun a := ∑ i, a i • x i
@@ -142,7 +158,8 @@ private noncomputable def synthesisCLM (x : ι → E) : C⋆ᵐᵒᵈ(A, ι → 
       exact mul_le_mul_of_nonneg_left (norm_apply_le_norm a i) (norm_nonneg _)
 
 variable (A) in
-/-- The bounded complex-linear map `z ↦ (⟪x i, z⟫_A)_i` underlying `analysis A x`. -/
+/-- The bounded complex-linear map $`z \mapsto (\langle\!\langle x(i), z \rangle\!\rangle_A)_i`
+underlying {lean}`analysis A x`. -/
 private noncomputable def analysisCLM (x : ι → E) : E →L[ℂ] C⋆ᵐᵒᵈ(A, ι → A) :=
   LinearMap.mkContinuous
     { toFun z := (WithCStarModule.equiv A (ι → A)).symm fun i ↦ inner A (x i) z
@@ -154,9 +171,10 @@ private noncomputable def analysisCLM (x : ι → E) : E →L[ℂ] C⋆ᵐᵒᵈ
       exact Finset.sum_le_sum fun i _ ↦ CStarModule.norm_inner_le E
 
 variable (A) in
-/-- The synthesis operator `a ↦ ∑ i, a i • x i` of a finite family `x : ι → E`, from the standard
-module `A^ι = C⋆ᵐᵒᵈ(A, ι → A)` to `E`. Its adjoint is the analysis operator `analysis A x`. For
-right Hilbert `B`-modules (`A = Bᵐᵒᵖ`) it is `a ↦ ∑ i, x i a i`. -/
+/-- The synthesis operator $`a \mapsto \sum_i a(i) \cdot x(i)` of a finite family
+$`x : \iota \to E`, from the standard module $`A^{\iota} = C^{\star\mathrm{mod}}(A, \iota \to A)` to
+{lean}`E`. Its adjoint is the analysis operator {lean}`analysis A x`. For right Hilbert $`B`-modules
+($`A = B^{mop}`) it is $`a \mapsto \sum_i x(i) \, a(i)`. -/
 noncomputable def synthesis (x : ι → E) : AdjointableMap A C⋆ᵐᵒᵈ(A, ι → A) E where
   toContinuousLinearMap := synthesisCLM A x
   adjoint' := analysisCLM A x
@@ -165,8 +183,9 @@ noncomputable def synthesis (x : ι → E) : AdjointableMap A C⋆ᵐᵒᵈ(A, �
       CStarModule.inner_smul_left]
 
 variable (A) in
-/-- The analysis operator `z ↦ (⟪x i, z⟫_A)_i` of a finite family `x : ι → E`, from `E` to the
-standard module `A^ι = C⋆ᵐᵒᵈ(A, ι → A)`: the adjoint of the synthesis operator. -/
+/-- The analysis operator $`z \mapsto (\langle\!\langle x(i), z \rangle\!\rangle_A)_i` of a finite
+family $`x : \iota \to E`, from {lean}`E` to the standard module
+$`A^{\iota} = C^{\star\mathrm{mod}}(A, \iota \to A)`: the adjoint of the synthesis operator. -/
 noncomputable def analysis (x : ι → E) : AdjointableMap A E C⋆ᵐᵒᵈ(A, ι → A) :=
   (synthesis A x).adjoint
 
@@ -187,7 +206,8 @@ theorem adjoint_synthesis (x : ι → E) : (synthesis A x).adjoint = analysis A 
 theorem adjoint_analysis (x : ι → E) : (analysis A x).adjoint = synthesis A x :=
   adjoint_adjoint _
 
-/-- The synthesis operator sends the `i`-th coordinate vector with entry `a` to `a • x i`. -/
+/-- The synthesis operator sends the {lean}`i`-th coordinate vector with entry {lean}`a` to
+{lean}`a • x i`. -/
 theorem synthesis_single [DecidableEq ι] (x : ι → E) (i : ι) (a : A) :
     synthesis A x ((WithCStarModule.equiv A (ι → A)).symm (Pi.single i a)) = a • x i := by
   rw [synthesis_apply, Finset.sum_eq_single i]
@@ -196,19 +216,20 @@ theorem synthesis_single [DecidableEq ι] (x : ι → E) (i : ι) (a : A) :
     simp [Pi.single_eq_of_ne hj, (CStarModule.smulWithZero A E).zero_smul]
   · simp
 
-/-- The synthesis operator of `x` after the analysis operator of `y` is the sum of the rank-one
-operators `θ_{x i, y i}`. -/
+/-- The synthesis operator of {lean}`x` after the analysis operator of {lean}`y` is the sum of the
+rank-one operators $`\theta_{x i, y i}`. -/
 theorem synthesis_comp_analysis (x y : ι → E) :
     (synthesis A x).comp (analysis A y) = ∑ i, rankOne A (x i) (y i) :=
   ext fun z ↦ by simp
 
-/-- Analysis after synthesis has entries `∑ j, a j * ⟪x i, x j⟫_A`. -/
+/-- Analysis after synthesis has entries
+$`\sum_j a(j) \, \langle\!\langle x(i), x(j) \rangle\!\rangle_A`. -/
 theorem analysis_synthesis_apply (x : ι → E) (a : C⋆ᵐᵒᵈ(A, ι → A)) (i : ι) :
     analysis A x (synthesis A x a) i = ∑ j, a j * inner A (x i) (x j) := by
   simp [inner_sum_right, CStarModule.inner_smul_right]
 
-/-- For a right Hilbert `B`-module, analysis after synthesis is left multiplication by the Gram
-matrix: its `i`-th entry is `∑ j, ⟨x i, x j⟩_B a j`. -/
+/-- For a right Hilbert {lean}`B`-module, analysis after synthesis is left multiplication by the
+Gram matrix: its {lean}`i`-th entry is $`\sum_j \langle x(i), x(j) \rangle_B \, a(j)`. -/
 theorem unop_analysis_synthesis_apply {B E₁ : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B]
     [StarOrderedRing B] [NormedAddCommGroup E₁] [NormedSpace ℂ E₁] [SMul Bᵐᵒᵖ E₁]
     [CStarModule Bᵐᵒᵖ E₁] (x : ι → E₁) (a : C⋆ᵐᵒᵈ(Bᵐᵒᵖ, ι → Bᵐᵒᵖ)) (i : ι) :
@@ -228,14 +249,16 @@ theorem isParsevalFrame_iff_synthesis_comp_analysis_eq_id {x : ι → E} :
   simp [isParsevalFrame_iff, AdjointableMap.ext_iff]
 
 /-- A family is a Parseval frame exactly when its rank-one operators sum to the identity,
-`∑ i, θ_{x i, x i} = 1`. -/
+$`\sum_i \theta_{x(i), x(i)} = 1`. -/
 theorem isParsevalFrame_iff_sum_rankOne_eq_one {x : ι → E} :
     IsParsevalFrame A x ↔ ∑ i, rankOne A (x i) (x i) = 1 := by
   rw [isParsevalFrame_iff_synthesis_comp_analysis_eq_id, synthesis_comp_analysis, one_def]
 
-/-- A family is a Parseval frame exactly when its analysis operator preserves the `A`-valued inner
-product: `∑ i, ⟪x i, w⟫_A * star ⟪x i, z⟫_A = ⟪z, w⟫_A` for all `z, w`. For right Hilbert
-`B`-modules this is `∑ i, ⟨z, x i⟩_B ⟨x i, w⟩_B = ⟨z, w⟩_B`. -/
+/-- A family is a Parseval frame exactly when its analysis operator preserves the {lean}`A`-valued
+inner product:
+$`\sum_i \langle\!\langle x(i), w \rangle\!\rangle_A \, \langle\!\langle x(i), z \rangle\!\rangle_A^* = \langle\!\langle z, w \rangle\!\rangle_A`
+for all $`z, w`. For right Hilbert $`B`-modules this is
+$`\sum_i \langle z, x(i) \rangle_B \langle x(i), w \rangle_B = \langle z, w \rangle_B`. -/
 theorem isParsevalFrame_iff_inner_analysis_analysis {x : ι → E} :
     IsParsevalFrame A x ↔
       ∀ z w : E, inner A (analysis A x z) (analysis A x w) = inner A z w := by
@@ -259,11 +282,12 @@ theorem synthesis_comp_analysis_eq_id (hx : IsParsevalFrame A x) :
     (synthesis A x).comp (analysis A x) = .id A E :=
   isParsevalFrame_iff_synthesis_comp_analysis_eq_id.mp hx
 
-/-- The rank-one operators of a Parseval frame sum to the identity, `∑ i, θ_{x i, x i} = 1`. -/
+/-- The rank-one operators of a Parseval frame sum to the identity,
+$`\sum_i \theta_{x(i), x(i)} = 1`. -/
 theorem sum_rankOne_eq_one (hx : IsParsevalFrame A x) : ∑ i, rankOne A (x i) (x i) = 1 :=
   isParsevalFrame_iff_sum_rankOne_eq_one.mp hx
 
-/-- The analysis operator of a Parseval frame preserves the `A`-valued inner product. -/
+/-- The analysis operator of a Parseval frame preserves the {lean}`A`-valued inner product. -/
 theorem inner_analysis_analysis (hx : IsParsevalFrame A x) (z w : E) :
     inner A (analysis A x z) (analysis A x w) = inner A z w :=
   isParsevalFrame_iff_inner_analysis_analysis.mp hx z w
@@ -274,14 +298,14 @@ theorem norm_analysis_apply (hx : IsParsevalFrame A x) (z : E) : ‖analysis A x
     (by rw [adjoint_analysis]; exact hx.synthesis_comp_analysis_eq_id) z
 
 /-- The identity operator of a Hilbert C⋆-module with a finite Parseval frame is module-compact:
-it is the finite sum `∑ i, θ_{x i, x i}`. -/
+it is the finite sum $`\sum_i \theta_{x(i), x(i)}`. -/
 theorem one_mem_compactOperator (hx : IsParsevalFrame A x) :
     (1 : AdjointableMap A E E) ∈ compactOperator A E E := by
   rw [← hx.sum_rankOne_eq_one]
   exact Submodule.sum_mem _ fun i _ ↦ rankOne_mem_compactOperator _ _
 
 /-- For a Parseval frame, analysis after synthesis is a projection on the standard module
-`A^ι = C⋆ᵐᵒᵈ(A, ι → A)`. -/
+$`A^{\iota} = C^{\star\mathrm{mod}}(A, \iota \to A)`. -/
 theorem isStarProjection_analysis_comp_synthesis (hx : IsParsevalFrame A x) :
     IsStarProjection ((analysis A x).comp (synthesis A x)) := by
   rw [← adjoint_analysis]
@@ -297,8 +321,9 @@ variable {B E ι : Type*} [NonUnitalSeminormedRing B] [StarRing B] [Module ℂ B
   [PartialOrder B] [AddCommGroup E] [Module ℂ E] [SMul Bᵐᵒᵖ E] [Norm E] [CStarModule Bᵐᵒᵖ E]
   [Fintype ι]
 
-/-- The Gram matrix `(⟨x i, x j⟩_B)_(i,j)` of a Parseval frame of a right Hilbert `B`-module is a
-projection in `CStarMatrix ι ι B`. Only the algebraic `CStarModule` axioms are used. -/
+/-- The Gram matrix $`(\langle x i, x j\rangle_B)_{i,j}` of a Parseval frame of a right Hilbert
+{lean}`B`-module is a projection in {lean}`CStarMatrix ι ι B`. Only the algebraic
+{name}`CStarModule` axioms are used. -/
 theorem isStarProjection_gram {x : ι → E} (hx : IsParsevalFrame Bᵐᵒᵖ x) :
     IsStarProjection (gram B x) where
   isIdempotentElem := by
@@ -317,8 +342,8 @@ namespace CStarModule
 
 variable {A E ι : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [Fintype ι]
 
-/-- Over a unital C⋆-algebra `A`, the coordinate vectors of the standard module
-`A^ι = C⋆ᵐᵒᵈ(A, ι → A)` form a Parseval frame. -/
+/-- Over a unital C⋆-algebra {lean}`A`, the coordinate vectors of the standard module
+$`A^{\iota} = C^{\star\mathrm{mod}}(A, \iota \to A)` form a Parseval frame. -/
 theorem isParsevalFrame_single [DecidableEq ι] :
     IsParsevalFrame A fun i : ι ↦ (WithCStarModule.equiv A (ι → A)).symm (Pi.single i 1) := by
   intro z
@@ -336,8 +361,8 @@ variable {A E ι : Type*} [Ring A] [StarRing A] [Module ℂ A] [PartialOrder A] 
   [AddCommGroup E] [Module ℂ E] [Module A E] [Norm E] [CStarModule A E] [Fintype ι]
   {x : ι → E}
 
-/-- The analysis map `z ↦ (⟪x i, z⟫_A)_i` of a finite family, as an `A`-linear map to the free
-module `ι → A`. -/
+/-- The analysis map $`z \mapsto (\langle\!\langle x(i), z \rangle\!\rangle_A)_i` of a finite
+family, as an {lean}`A`-linear map to the free module $`\iota \to A`. -/
 private noncomputable def analysisLinearMap (x : ι → E) : E →ₗ[A] ι → A where
   toFun z i := inner A (x i) z
   map_add' z w := by ext i; simp [CStarModule.inner_add_right]
@@ -348,15 +373,15 @@ private theorem linearCombination_comp_analysisLinearMap (hx : IsParsevalFrame A
   LinearMap.ext fun z ↦ by
     simpa [Fintype.linearCombination_apply, analysisLinearMap] using hx z
 
-/-- Over a unital coefficient ring `A`, such as a unital C⋆-algebra, a C⋆-module with a finite
-Parseval frame is finitely generated as an algebraic `A`-module. -/
+/-- Over a unital coefficient ring {lean}`A`, such as a unital C⋆-algebra, a C⋆-module with a finite
+Parseval frame is finitely generated as an algebraic {lean}`A`-module. -/
 theorem Module.Finite.of_isParsevalFrame (hx : IsParsevalFrame A x) : Module.Finite A E :=
   Module.Finite.of_surjective (Fintype.linearCombination A x) fun z ↦
     ⟨analysisLinearMap x z, LinearMap.congr_fun (linearCombination_comp_analysisLinearMap hx) z⟩
 
-/-- Over a unital coefficient ring `A`, such as a unital C⋆-algebra, a C⋆-module with a finite
-Parseval frame is projective as an algebraic `A`-module: the analysis map splits the synthesis map
-from the free module `ι → A`. -/
+/-- Over a unital coefficient ring {lean}`A`, such as a unital C⋆-algebra, a C⋆-module with a finite
+Parseval frame is projective as an algebraic {lean}`A`-module: the analysis map splits the synthesis
+map from the free module $`\iota \to A`. -/
 theorem Module.Projective.of_isParsevalFrame (hx : IsParsevalFrame A x) :
     Module.Projective A E :=
   Module.Projective.of_split (analysisLinearMap x) (Fintype.linearCombination A x)
@@ -373,8 +398,8 @@ open CStarModule
 variable {A E : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [SMul A E] [CStarModule A E] [CompleteSpace E]
 
-/-- If the frame operator `Q = ∑ i, θ_{x i, x i}` of a finite family `x` is invertible, then the
-family `Q ^ (-1/2) (x i)` is a Parseval frame. -/
+/-- If the frame operator $`Q = \sum_i \theta_{x(i), x(i)}` of a finite family {lean}`x` is
+invertible, then the family $`Q^{-1/2} (x i)` is a Parseval frame. -/
 theorem isParsevalFrame_rpow_neg_one_half_apply {ι : Type*} [Fintype ι] {x : ι → E}
     (hx : IsUnit (∑ i, rankOne A (x i) (x i))) :
     IsParsevalFrame A fun i ↦ ((∑ j, rankOne A (x j) (x j)) ^ (-(1 / 2) : ℝ)) (x i) := by
@@ -387,9 +412,9 @@ theorem isParsevalFrame_rpow_neg_one_half_apply {ι : Type*} [Fintype ι] {x : �
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [mul_rankOne, rankOne_mul, hP]
 
-/-- The frame operator `∑ i, θ_{x i, x i}` of a finite family is invertible if and only if the
-synthesis operator of the family is surjective, that is, every vector is `∑ i, a i • x i` for some
-coefficients `a i`. -/
+/-- The frame operator $`\sum_i \theta_{x(i), x(i)}` of a finite family is invertible if and only if
+the synthesis operator of the family is surjective, that is, every vector is
+$`\sum_i a(i) \cdot x(i)` for some coefficients $`a(i)`. -/
 theorem isUnit_sum_rankOne_self_iff_surjective_synthesis {ι : Type*} [Fintype ι] {x : ι → E} :
     IsUnit (∑ i, rankOne A (x i) (x i)) ↔ Function.Surjective (synthesis A x) := by
   rw [← isStrictlyPositive_self_comp_adjoint_iff_surjective, adjoint_synthesis,
@@ -429,15 +454,15 @@ open TauCeti TauCeti.AdjointableMap
 variable {A E : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [Module A E] [CStarModule A E] [CompleteSpace E]
 
-/-- Over a unital C⋆-algebra `A`, a complete Hilbert C⋆-module whose identity operator is
-module-compact is finitely generated as an algebraic `A`-module. -/
+/-- Over a unital C⋆-algebra {lean}`A`, a complete Hilbert C⋆-module whose identity operator is
+module-compact is finitely generated as an algebraic {lean}`A`-module. -/
 theorem Module.Finite.of_one_mem_compactOperator
     (h : (1 : AdjointableMap A E E) ∈ compactOperator A E E) : Module.Finite A E :=
   let ⟨_, _, hx⟩ := exists_isParsevalFrame_of_one_mem_compactOperator h
   .of_isParsevalFrame hx
 
-/-- Over a unital C⋆-algebra `A`, a complete Hilbert C⋆-module whose identity operator is
-module-compact is projective as an algebraic `A`-module. -/
+/-- Over a unital C⋆-algebra {lean}`A`, a complete Hilbert C⋆-module whose identity operator is
+module-compact is projective as an algebraic {lean}`A`-module. -/
 theorem Module.Projective.of_one_mem_compactOperator
     (h : (1 : AdjointableMap A E E) ∈ compactOperator A E E) : Module.Projective A E :=
   let ⟨_, _, hx⟩ := exists_isParsevalFrame_of_one_mem_compactOperator h
@@ -454,8 +479,8 @@ open CStarModule
 variable {A E : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [Module A E] [CStarModule A E] [CompleteSpace E]
 
-/-- Over a unital C⋆-algebra `A`, a complete Hilbert C⋆-module that is finitely generated as an
-algebraic `A`-module has a finite Parseval frame. -/
+/-- Over a unital C⋆-algebra {lean}`A`, a complete Hilbert C⋆-module that is finitely generated as
+an algebraic {lean}`A`-module has a finite Parseval frame. -/
 theorem exists_isParsevalFrame_of_finite [Module.Finite A E] :
     ∃ (n : ℕ) (x : Fin n → E), IsParsevalFrame A x := by
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := A) (M := E)
@@ -467,29 +492,29 @@ theorem exists_isParsevalFrame_of_finite [Module.Finite A E] :
   exact ⟨n, _, isParsevalFrame_rpow_neg_one_half_apply
     (isUnit_sum_rankOne_self_iff_surjective_synthesis.mpr hS)⟩
 
-/-- Over a unital C⋆-algebra `A`, a complete Hilbert C⋆-module has a finite Parseval frame if and
-only if it is finitely generated as an algebraic `A`-module. -/
+/-- Over a unital C⋆-algebra {lean}`A`, a complete Hilbert C⋆-module has a finite Parseval frame if
+and only if it is finitely generated as an algebraic {lean}`A`-module. -/
 theorem exists_isParsevalFrame_iff_finite :
     (∃ (n : ℕ) (x : Fin n → E), IsParsevalFrame A x) ↔ Module.Finite A E :=
   ⟨fun ⟨_, _, hx⟩ ↦ .of_isParsevalFrame hx, fun _ ↦ exists_isParsevalFrame_of_finite⟩
 
-/-- Over a unital C⋆-algebra `A`, a complete Hilbert C⋆-module has a finite Parseval frame if and
-only if it is finitely generated and projective as an algebraic `A`-module. -/
+/-- Over a unital C⋆-algebra {lean}`A`, a complete Hilbert C⋆-module has a finite Parseval frame if
+and only if it is finitely generated and projective as an algebraic {lean}`A`-module. -/
 theorem exists_isParsevalFrame_iff_finite_projective :
     (∃ (n : ℕ) (x : Fin n → E), IsParsevalFrame A x) ↔
       Module.Finite A E ∧ Module.Projective A E :=
   ⟨fun ⟨_, _, hx⟩ ↦ ⟨.of_isParsevalFrame hx, .of_isParsevalFrame hx⟩,
     fun ⟨_, _⟩ ↦ exists_isParsevalFrame_of_finite⟩
 
-/-- Over a unital C⋆-algebra `A`, the identity operator of a complete Hilbert C⋆-module is
-module-compact if and only if the module is finitely generated as an algebraic `A`-module. -/
+/-- Over a unital C⋆-algebra {lean}`A`, the identity operator of a complete Hilbert C⋆-module is
+module-compact if and only if the module is finitely generated as an algebraic {lean}`A`-module. -/
 theorem one_mem_compactOperator_iff_finite :
     (1 : AdjointableMap A E E) ∈ compactOperator A E E ↔ Module.Finite A E := by
   rw [← exists_isParsevalFrame_iff_one_mem_compactOperator, exists_isParsevalFrame_iff_finite]
 
-/-- Over a unital C⋆-algebra `A`, the identity operator of a complete Hilbert C⋆-module is
+/-- Over a unital C⋆-algebra {lean}`A`, the identity operator of a complete Hilbert C⋆-module is
 module-compact if and only if the module is finitely generated and projective as an algebraic
-`A`-module. -/
+{lean}`A`-module. -/
 theorem one_mem_compactOperator_iff_finite_projective :
     (1 : AdjointableMap A E E) ∈ compactOperator A E E ↔
       Module.Finite A E ∧ Module.Projective A E := by

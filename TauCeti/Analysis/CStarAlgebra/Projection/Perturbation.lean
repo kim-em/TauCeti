@@ -18,57 +18,63 @@ import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.InvSqrtOneSub
 import TauCeti.Analysis.CStarAlgebra.Projection.Equivalence
 import TauCeti.Analysis.CStarAlgebra.Unitary.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearby and homotopic projections
 
-Two star projections `p` and `q` in a unital C⋆-algebra with `‖p - q‖ < 1` are conjugate by a
-unitary `u` with `‖u - 1‖ ≤ √2 * ‖p - q‖`. The unitary is the unitary part of the polar
-decomposition of the intertwiner `z = q * p + (1 - q) * (1 - p)`: since
-`star z * z = z * star z = 1 - (p - q) ^ 2` commutes with `p` and `q`, the element
-`u = z * (1 - (p - q) ^ 2) ^ (-1 / 2)` is a unitary with `u * p * star u = q`, and its real part
-`(1 - (p - q) ^ 2) ^ (1 / 2)` gives the norm estimate. Since `‖u - 1‖ < 2`, the unitary lies in
-the path component of the identity of the unitary group.
+Two star projections $`p` and $`q` in a unital C⋆-algebra with $`\|p - q\| < 1` are conjugate by a
+unitary $`u` with $`\|u - 1\| \le \sqrt{2} \cdot \|p - q\|`. The unitary is the unitary part of the
+polar decomposition of the intertwiner $`z = q \cdot p + (1 - q) \cdot (1 - p)`: since
+$`\operatorname{star}(z) \cdot z = z \cdot \operatorname{star}(z) = 1 - (p - q)^2` commutes with
+$`p` and $`q`, the element $`u = z \cdot (1 - (p - q)^2)^{-1 / 2}` is a unitary with
+$`u \cdot p \cdot \operatorname{star}(u) = q`, and its real part $`(1 - (p - q)^2)^{1 / 2}` gives
+the norm estimate. Since $`\|u - 1\| < 2`, the unitary lies in the path component of the identity of
+the unitary group.
 
 Consequently the values of a norm-continuous family of projections over a preconnected space are
-mutually unitarily equivalent, through unitaries joined to `1`. In a C⋆-algebra without unit,
+mutually unitarily equivalent, through unitaries joined to $`1`. In a C⋆-algebra without unit,
 applying this in the unitization shows that nearby projections, and the values of a continuous
 family of projections, are Murray–von Neumann equivalent. For matrices over a C⋆-algebra this says
 that matrix projections joined by a path of matrix projections are Murray–von Neumann equivalent,
-so they have the same class in the projection monoid `V(A)`. Conversely, over a unital C⋆-algebra,
-equivalent matrix projections `p` and `q` are joined by a path of projections after
-stabilization, from `p ⊕ 0` to `0 ⊕ q`.
+so they have the same class in the projection monoid $`V(A)`. Conversely, over a unital C⋆-algebra,
+equivalent matrix projections $`p` and $`q` are joined by a path of projections after
+stabilization, from $`p \oplus 0` to $`0 \oplus q`.
 
 ## Main statements
 
-* `IsStarProjection.exists_mem_unitary_mul_mul_star_eq_of_norm_sub_lt_one`: projections `p` and
-  `q` of a unital C⋆-algebra with `‖p - q‖ < 1` are conjugate by a unitary `u` with
-  `‖u - 1‖ ≤ √2 * ‖p - q‖`.
-* `IsStarProjection.exists_joined_one_mul_mul_star_eq_of_norm_sub_lt_one`: the conjugating
-  unitary can be chosen in the path component of `1`.
-* `IsStarProjection.exists_star_mul_self_eq_of_norm_sub_lt_one`: in a C⋆-algebra, possibly
-  without unit, projections with `‖p - q‖ < 1` are Murray–von Neumann equivalent.
-* `Continuous.exists_joined_one_mul_mul_star_eq`: the values of a continuous family of projections
-  of a unital C⋆-algebra over a preconnected space are conjugate by unitaries joined to `1`.
-* `Continuous.exists_star_mul_self_eq`: the values of a continuous family of projections over a
-  preconnected space are Murray–von Neumann equivalent.
-* `Continuous.isMurrayVonNeumannEquivalent`: the values of a continuous family of matrix
+* {forward}`IsStarProjection.exists_mem_unitary_mul_mul_star_eq_of_norm_sub_lt_one`: projections
+  $`p` and $`q` of a unital C⋆-algebra with $`\|p - q\| < 1` are conjugate by a unitary $`u` with
+  $`\|u - 1\| \le \sqrt{2} \cdot \|p - q\|`.
+* {forward}`IsStarProjection.exists_joined_one_mul_mul_star_eq_of_norm_sub_lt_one`: the conjugating
+  unitary can be chosen in the path component of $`1`.
+* {forward}`IsStarProjection.exists_star_mul_self_eq_of_norm_sub_lt_one`: in a C⋆-algebra, possibly
+  without unit, projections with $`\|p - q\| < 1` are Murray–von Neumann equivalent.
+* {forward}`Continuous.exists_joined_one_mul_mul_star_eq`: the values of a continuous family of
+  projections of a unital C⋆-algebra over a preconnected space are conjugate by unitaries joined to
+  $`1`.
+* {forward}`Continuous.exists_star_mul_self_eq`: the values of a continuous family of projections
+  over a preconnected space are Murray–von Neumann equivalent.
+* {forward}`Continuous.isMurrayVonNeumannEquivalent`: the values of a continuous family of matrix
   projections over a C⋆-algebra are Murray–von Neumann equivalent matrix projections.
-* `Matrix.IsMurrayVonNeumannEquivalent.exists_path_fromBlocks`: over a unital C⋆-algebra,
-  equivalent matrix projections `p` and `q` are joined by a path of projections from `p ⊕ 0` to
-  `0 ⊕ q`.
+* {forward}`Matrix.IsMurrayVonNeumannEquivalent.exists_path_fromBlocks`: over a unital C⋆-algebra,
+  equivalent matrix projections $`p` and $`q` are joined by a path of projections from $`p \oplus 0`
+  to $`0 \oplus q`.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Section 2.2.
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   Section 4.6.
 -/
 
 public section
 
-/-- For `|t| ≤ s < 1`, the defect `2 - 2 * √(1 - t)` is at most `2 * s` in absolute value. -/
+/-- For $`|t| \le s < 1`, the defect $`2 - 2 \cdot \sqrt{1 - t}` is at most $`2 \cdot s` in absolute
+value. -/
 private theorem abs_two_sub_two_mul_sqrt_one_sub_le {t s : ℝ} (hts : |t| ≤ s) (hs : s < 1) :
     |2 - 2 * √(1 - t)| ≤ 2 * s := by
   have ht : 0 ≤ 1 - t := by linarith [le_abs_self t]
@@ -85,13 +91,13 @@ variable {A : Type*} [CStarAlgebra A] {p q : A}
 
 section Defect
 
-/-! In this section `h` is a self-adjoint element with `‖h‖ < 1`, so that `1 - h` has the
-inverse square root `cfc (fun t ↦ (√(1 - t))⁻¹) h`. -/
+/-! In this section $`h` is a self-adjoint element with $`\|h\| < 1`, so that $`1 - h` has the
+inverse square root $`\operatorname{cfc}(t \mapsto (\sqrt{1 - t})^{-1}, h)`. -/
 
 variable {h : A} (hh : IsSelfAdjoint h) (h₁ : ‖h‖ < 1)
 include hh h₁
 
-/-- `‖2 - 2 * (1 - h) ^ (1 / 2)‖ ≤ 2 * ‖h‖`. -/
+/-- $`\|2 - 2 \cdot (1 - h)^{1 / 2}\| \le 2 \cdot \|h\|`. -/
 private theorem norm_two_sub_two_mul_cfc_sqrt_one_sub_le :
     ‖2 - 2 * cfc (fun t : ℝ ↦ √(1 - t)) h‖ ≤ 2 * ‖h‖ := by
   rw [show 2 - 2 * cfc (fun t : ℝ ↦ √(1 - t)) h = cfc (fun t : ℝ ↦ 2 - 2 * √(1 - t)) h by
@@ -103,9 +109,10 @@ private theorem norm_two_sub_two_mul_cfc_sqrt_one_sub_le :
 
 end Defect
 
-/-- **Nearby projections are unitarily equivalent.** Star projections `p` and `q` of a unital
-C⋆-algebra with `‖p - q‖ < 1` are conjugate, `u * p * star u = q`, by a unitary `u` with
-`‖u - 1‖ ≤ √2 * ‖p - q‖`. -/
+/-- *Nearby projections are unitarily equivalent.* Star projections {lean}`p` and {lean}`q` of a
+unital C⋆-algebra with $`\|p - q\| < 1` are conjugate,
+$`u \cdot p \cdot \operatorname{star}(u) = q`, by a unitary $`u` with
+$`\|u - 1\| \le \sqrt{2} \cdot \|p - q\|`. -/
 theorem exists_mem_unitary_mul_mul_star_eq_of_norm_sub_lt_one (hp : IsStarProjection p)
     (hq : IsStarProjection q) (hpq : ‖p - q‖ < 1) :
     ∃ u ∈ unitary A, u * p * star u = q ∧ ‖u - 1‖ ≤ √2 * ‖p - q‖ := by
@@ -162,8 +169,9 @@ theorem exists_mem_unitary_mul_mul_star_eq_of_norm_sub_lt_one (hp : IsStarProjec
   refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 ?_
   rwa [mul_pow, Real.sq_sqrt zero_le_two]
 
-/-- **Nearby projections are homotopic through unitaries.** Star projections `p` and `q` of a
-unital C⋆-algebra with `‖p - q‖ < 1` are conjugate by a unitary in the path component of `1`. -/
+/-- *Nearby projections are homotopic through unitaries.* Star projections {lean}`p` and {lean}`q`
+of a unital C⋆-algebra with $`\|p - q\| < 1` are conjugate by a unitary in the path component of
+$`1`. -/
 theorem exists_joined_one_mul_mul_star_eq_of_norm_sub_lt_one (hp : IsStarProjection p)
     (hq : IsStarProjection q) (hpq : ‖p - q‖ < 1) :
     ∃ u : unitary A, Joined 1 u ∧ (u : A) * p * star (u : A) = q := by
@@ -183,9 +191,9 @@ section NonUnital
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] {p q : A}
 
-/-- **Nearby projections are Murray–von Neumann equivalent.** Star projections `p` and `q` of a
-C⋆-algebra, possibly without unit, with `‖p - q‖ < 1` satisfy `star v * v = p` and
-`v * star v = q` for some `v`. -/
+/-- *Nearby projections are Murray–von Neumann equivalent.* Star projections {lean}`p` and {lean}`q`
+of a C⋆-algebra, possibly without unit, with $`\|p - q\| < 1` satisfy
+$`\operatorname{star}(v) \cdot v = p` and $`v \cdot \operatorname{star}(v) = q` for some $`v`. -/
 theorem exists_star_mul_self_eq_of_norm_sub_lt_one (hp : IsStarProjection p)
     (hq : IsStarProjection q) (hpq : ‖p - q‖ < 1) : ∃ v : A, star v * v = p ∧ v * star v = q := by
   have hp' := hp.map (Unitization.inrNonUnitalStarAlgHom ℂ A)
@@ -201,15 +209,15 @@ end IsStarProjection
 
 section Continuous
 
-/-! The statements below write `Star.star`: in a declaration named `Continuous.foo`, plain `star`
-resolves to `Continuous.star`. -/
+/-! The statements below write {name}`Star.star`: in a declaration named {lit}`Continuous.foo`,
+plain {name}`star` resolves to {name}`Continuous.star`. -/
 
 variable {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
 
-/-- **Homotopic projections are unitarily equivalent.** For a continuous family `f` of star
-projections of a unital C⋆-algebra over a preconnected space, any two values `f x` and `f y` are
-conjugate by a unitary in the path component of `1`. For a path of projections this compares its
-endpoints. -/
+/-- *Homotopic projections are unitarily equivalent.* For a continuous family {lean}`f` of star
+projections of a unital C⋆-algebra over a preconnected space, any two values {lean}`f x` and
+{lean}`f y` are conjugate by a unitary in the path component of $`1`. For a path of projections this
+compares its endpoints. -/
 theorem Continuous.exists_joined_one_mul_mul_star_eq {A : Type*} [CStarAlgebra A] {f : X → A}
     (hf : Continuous f) (hfp : ∀ x, IsStarProjection (f x)) (x y : X) :
     ∃ u : unitary A, Joined 1 u ∧ (u : A) * f x * Star.star (u : A) = f y := by
@@ -225,9 +233,10 @@ theorem Continuous.exists_joined_one_mul_mul_star_eq {A : Type*} [CStarAlgebra A
   · rw [Submonoid.coe_mul, star_mul, ← hbc, ← hab]
     simp only [mul_assoc]
 
-/-- **Homotopic projections are Murray–von Neumann equivalent.** For a continuous family `f` of
+/-- *Homotopic projections are Murray–von Neumann equivalent.* For a continuous family {lean}`f` of
 star projections of a C⋆-algebra, possibly without unit, over a preconnected space, any two values
-satisfy `star v * v = f x` and `v * star v = f y` for some `v`. -/
+satisfy $`\operatorname{star}(v) \cdot v = f(x)` and $`v \cdot \operatorname{star}(v) = f(y)` for
+some $`v`. -/
 theorem Continuous.exists_star_mul_self_eq {A : Type*} [NonUnitalCStarAlgebra A] {f : X → A}
     (hf : Continuous f) (hfp : ∀ x, IsStarProjection (f x)) (x y : X) :
     ∃ v : A, Star.star v * v = f x ∧ v * Star.star v = f y := by
@@ -237,10 +246,10 @@ theorem Continuous.exists_star_mul_self_eq {A : Type*} [NonUnitalCStarAlgebra A]
     ((Unitization.continuous_inr (𝕜 := ℂ)).comp hf).exists_joined_one_mul_mul_star_eq hfp' x y
   exact (hfp x).exists_star_mul_self_eq_of_mem_unitary_unitization u.property hu
 
-/-- **Homotopic matrix projections are Murray–von Neumann equivalent.** For a continuous family `f`
-of matrix projections over a C⋆-algebra, possibly without unit, over a preconnected space, any two
-values `f x` and `f y` are Murray–von Neumann equivalent. The topology on matrices is the entrywise
-one, which is the norm topology of `CStarMatrix n n A`. -/
+/-- *Homotopic matrix projections are Murray–von Neumann equivalent.* For a continuous family
+{lean}`f` of matrix projections over a C⋆-algebra, possibly without unit, over a preconnected space,
+any two values {lean}`f x` and {lean}`f y` are Murray–von Neumann equivalent. The topology on
+matrices is the entrywise one, which is the norm topology of {lean}`CStarMatrix n n A`. -/
 theorem Continuous.isMurrayVonNeumannEquivalent {A : Type*} [NonUnitalCStarAlgebra A]
     {n : Type*} [Fintype n] {f : X → Matrix n n A} (hf : Continuous f)
     (hfp : ∀ x, IsStarProjection (f x)) (x y : X) :
@@ -258,9 +267,9 @@ theorem Continuous.isMurrayVonNeumannEquivalent {A : Type*} [NonUnitalCStarAlgeb
 
 end Continuous
 
-/-- **Equivalent projections are homotopic after stabilization.** Murray–von Neumann equivalent
-matrix projections `p` and `q` over a unital C⋆-algebra are joined by a continuous path of
-projections from `p ⊕ 0` to `0 ⊕ q`. -/
+/-- *Equivalent projections are homotopic after stabilization.* Murray–von Neumann equivalent matrix
+projections {lean}`p` and {lean}`q` over a unital C⋆-algebra are joined by a continuous path of
+projections from $`p \oplus 0` to $`0 \oplus q`. -/
 theorem Matrix.IsMurrayVonNeumannEquivalent.exists_path_fromBlocks {A : Type*} [CStarAlgebra A]
     {m n : Type*} [Fintype m] [Fintype n] {p : Matrix m m A} {q : Matrix n n A}
     (h : Matrix.IsMurrayVonNeumannEquivalent p q) :

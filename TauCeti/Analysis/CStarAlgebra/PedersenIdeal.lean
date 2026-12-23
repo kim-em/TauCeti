@@ -17,49 +17,58 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Cutdown
 import TauCeti.Analysis.CStarAlgebra.Ideal
 import TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pedersen ideal of a C⋆-algebra
 
-The Pedersen ideal `TauCeti.pedersenIdeal A` of a (possibly nonunital) C⋆-algebra `A` is the
-intersection of all dense two-sided ideals of `A`. It is itself dense
-(`TauCeti.dense_pedersenIdeal`), so it is the smallest dense two-sided ideal of `A`
-(`TauCeti.isLeast_pedersenIdeal`). It is generated, as a two-sided ideal, by the elements
-`cfcₙ f a` with `0 ≤ a` and `f` vanishing on a neighbourhood of `0`
-(`TauCeti.pedersenIdeal_eq_span`). In a unital C⋆-algebra it is the whole algebra
-(`TauCeti.pedersenIdeal_eq_top`).
+The Pedersen ideal {forward}`TauCeti.pedersenIdeal` $`A` of a (possibly nonunital) C⋆-algebra $`A`
+is the intersection of all dense two-sided ideals of $`A`. It is itself dense
+({forward}`TauCeti.dense_pedersenIdeal`), so it is the smallest dense two-sided ideal of $`A`
+({forward}`TauCeti.isLeast_pedersenIdeal`). It is generated, as a two-sided ideal, by the elements
+$`\operatorname{cfc}_n(f, a)` with $`0 \le a` and $`f` vanishing on a neighbourhood of $`0`
+({forward}`TauCeti.pedersenIdeal_eq_span`). In a unital C⋆-algebra it is the whole algebra
+({forward}`TauCeti.pedersenIdeal_eq_top`).
 
-The key step is that every dense two-sided ideal `I` contains `cfcₙ f a` whenever `f` vanishes on
-`{t | ‖t‖ < ε}` (`TwoSidedIdeal.cfcₙ_mem_of_dense`). With `ψ t = star t / max (‖t‖², ε²)` one has
-`f t * (ψ t * t) = f t` and `‖ψ t‖ ≤ ε⁻¹`. Choose `b ∈ I` with `‖a - b‖ < ε` and put
-`z = ψ(a) (b - a)`, so that `‖z‖ < 1` and `f(a) + f(a) z = f(a) ψ(a) b ∈ I`. Since `z` is
-quasiregular, `f(a)` lies in `I`.
+The key step is that every dense two-sided ideal $`I` contains $`\operatorname{cfc}_n(f, a)`
+whenever $`f` vanishes on $`\{t \mid \|t\| < \varepsilon\}`
+({forward}`TwoSidedIdeal.cfcₙ_mem_of_dense`). With
+$`\psi(t) = \operatorname{star}(t) / \max(\|t\|^2, \varepsilon^2)` one has
+$`f(t) \cdot (\psi(t) \cdot t) = f(t)` and $`\|\psi t\| \le \varepsilon^{-1}`. Choose $`b \in I`
+with $`\|a - b\| < \varepsilon` and put $`z = \psi(a) (b - a)`, so that $`\|z\| < 1` and
+$`f(a) + f(a) z = f(a) \psi(a) b \in I`. Since $`z` is quasiregular, $`f(a)` lies in $`I`.
 
-The Pedersen ideal is functorial: every `⋆`-homomorphism `φ : A → B` maps `pedersenIdeal A` into
-`pedersenIdeal B` (`TauCeti.pedersenIdeal_le_comap`), and onto it when `φ` has dense range
-(`TauCeti.map_pedersenIdeal`). Applied to the inclusion of a closed `⋆`-subalgebra `B` of `A`, the
-first gives `Ped(B) ⊆ Ped(A) ∩ B` (`TauCeti.pedersenIdeal_le_comap_subtype`); applied to the
-quotient map `A → A ⧸ J` by a closed ideal, the second says that the image of `Ped(A)` is
-`Ped(A ⧸ J)` (`TauCeti.map_mk_pedersenIdeal`).
+The Pedersen ideal is functorial: every $`\star`-homomorphism $`\varphi : A \to B` maps
+{forward}`TauCeti.pedersenIdeal` $`A` into {forward}`TauCeti.pedersenIdeal` $`B`
+({forward}`TauCeti.pedersenIdeal_le_comap`), and onto it when $`\varphi` has dense range
+({forward}`TauCeti.map_pedersenIdeal`). Applied to the inclusion of a closed $`\star`-subalgebra
+$`B` of $`A`, the first gives $`\operatorname{Ped}(B) \subseteq \operatorname{Ped}(A) \cap B`
+({forward}`TauCeti.pedersenIdeal_le_comap_subtype`); applied to the quotient map $`A \to A / J` by a
+closed ideal, the second says that the image of $`\operatorname{Ped}(A)` is
+$`\operatorname{Ped}(A / J)` ({forward}`TauCeti.map_mk_pedersenIdeal`).
 
 ## Main declarations
 
-* `TwoSidedIdeal.cfcₙ_mem_of_dense`: a dense two-sided ideal of a Banach algebra with an isometric
-  nonunital continuous functional calculus contains `cfcₙ f a` for every `f` vanishing near `0`.
-* `TauCeti.pedersenIdeal`: the Pedersen ideal, with `TauCeti.mem_pedersenIdeal`,
-  `TauCeti.pedersenIdeal_le_of_dense`, `TauCeti.dense_pedersenIdeal` and
-  `TauCeti.isLeast_pedersenIdeal`.
-* `TauCeti.cfcₙ_mem_pedersenIdeal` and `TauCeti.pedersenIdeal_eq_span`: its generators.
-* `TauCeti.pedersenIdeal_eq_top`: the unital case.
-* `TauCeti.pedersenIdeal_le_comap` and `TauCeti.map_pedersenIdeal`: functoriality, with the
-  special cases `TauCeti.pedersenIdeal_le_comap_subtype` for closed `⋆`-subalgebras and
-  `TauCeti.map_mk_pedersenIdeal` for quotients.
+* {forward}`TwoSidedIdeal.cfcₙ_mem_of_dense`: a dense two-sided ideal of a Banach algebra with an
+  isometric nonunital continuous functional calculus contains $`\operatorname{cfc}_n(f, a)` for
+  every $`f` vanishing near $`0`.
+* {forward}`TauCeti.pedersenIdeal`: the Pedersen ideal, with {forward}`TauCeti.mem_pedersenIdeal`,
+  {forward}`TauCeti.pedersenIdeal_le_of_dense`, {forward}`TauCeti.dense_pedersenIdeal` and
+  {forward}`TauCeti.isLeast_pedersenIdeal`.
+* {forward}`TauCeti.cfcₙ_mem_pedersenIdeal` and {forward}`TauCeti.pedersenIdeal_eq_span`: its
+  generators.
+* {forward}`TauCeti.pedersenIdeal_eq_top`: the unital case.
+* {forward}`TauCeti.pedersenIdeal_le_comap` and {forward}`TauCeti.map_pedersenIdeal`: functoriality,
+  with the special cases {forward}`TauCeti.pedersenIdeal_le_comap_subtype` for closed
+  $`\star`-subalgebras and {forward}`TauCeti.map_mk_pedersenIdeal` for quotients.
 
 ## References
 
-* G. K. Pedersen, *Measure theory for C⋆-algebras*, Math. Scand. 19 (1966), 131–145.
-* G. K. Pedersen, *C⋆-Algebras and their Automorphism Groups*, Theorem 5.6.1.
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*,
+* G. K. Pedersen, _Measure theory for C⋆-algebras_, Math. Scand. 19 (1966), 131–145.
+* G. K. Pedersen, _C⋆-Algebras and their Automorphism Groups_, Theorem 5.6.1.
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   II.5.2.4 and II.5.2.5.
 -/
 
@@ -70,8 +79,9 @@ open scoped CStarAlgebra
 
 namespace TwoSidedIdeal
 
-/-- For `ε > 0`, the function `ψ t = star t / max (‖t‖², ε²)` is continuous, vanishes at `0`, is
-bounded by `ε⁻¹`, and inverts `t` wherever `ε ≤ ‖t‖`. -/
+/-- For $`\varepsilon > 0`, the function
+$`\psi(t) = \operatorname{star}(t) / \max(\|t\|^2, \varepsilon^2)` is continuous, vanishes at $`0`,
+is bounded by $`\varepsilon^{-1}`, and inverts $`t` wherever $`\varepsilon \le \|t\|`. -/
 private theorem exists_inv_cutoff {𝕜 : Type*} [RCLike 𝕜] {ε : ℝ} (hε : 0 < ε) :
     ∃ ψ : 𝕜 → 𝕜, Continuous ψ ∧ ψ 0 = 0 ∧ (∀ t, ‖ψ t‖ ≤ ε⁻¹) ∧ ∀ t, ε ≤ ‖t‖ → ψ t * t = 1 := by
   set m : 𝕜 → ℝ := fun t => max (‖t‖ ^ 2) (ε ^ 2)
@@ -92,7 +102,8 @@ variable {𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalNormedRing A]
   [NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p]
 
 /-- A dense two-sided ideal of a Banach algebra with an isometric nonunital continuous functional
-calculus contains `cfcₙ f a` for every function `f` vanishing on a neighbourhood of `0`. -/
+calculus contains {lean}`cfcₙ f a` for every function {lean}`f` vanishing on a neighbourhood of
+$`0`. -/
 theorem cfcₙ_mem_of_dense {I : TwoSidedIdeal A} (hI : Dense (I : Set A)) {f : 𝕜 → 𝕜}
     (hf : f =ᶠ[𝓝 0] 0) (a : A) : cfcₙ f a ∈ I := by
   by_cases ha : p a
@@ -151,9 +162,9 @@ section NonUnital
 
 variable (A : Type*) [NonUnitalCStarAlgebra A]
 
-/-- The **Pedersen ideal** of a C⋆-algebra `A`: the intersection of all dense two-sided ideals of
-`A`. It is itself dense (`TauCeti.dense_pedersenIdeal`), so it is the smallest dense two-sided
-ideal of `A` (`TauCeti.isLeast_pedersenIdeal`). -/
+/-- The *Pedersen ideal* of a C⋆-algebra {lean}`A`: the intersection of all dense two-sided ideals
+of {lean}`A`. It is itself dense ({forward}`TauCeti.dense_pedersenIdeal`), so it is the smallest
+dense two-sided ideal of {lean}`A` ({forward}`TauCeti.isLeast_pedersenIdeal`). -/
 def pedersenIdeal : TwoSidedIdeal A :=
   sInf {I : TwoSidedIdeal A | Dense (I : Set A)}
 
@@ -169,17 +180,17 @@ theorem pedersenIdeal_le_of_dense {I : TwoSidedIdeal A} (hI : Dense (I : Set A))
     pedersenIdeal A ≤ I :=
   sInf_le hI
 
-/-- The Pedersen ideal contains `cfcₙ f a` for every function `f` vanishing on a neighbourhood
-of `0`; this applies both to the real functional calculus of self-adjoint elements and to the
-complex functional calculus of normal elements. -/
+/-- The Pedersen ideal contains {lean}`cfcₙ f a` for every function {lean}`f` vanishing on a
+neighbourhood of $`0`; this applies both to the real functional calculus of self-adjoint elements
+and to the complex functional calculus of normal elements. -/
 theorem cfcₙ_mem_pedersenIdeal {𝕜 : Type*} {p : A → Prop} [RCLike 𝕜] [NormedSpace 𝕜 A]
     [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
     [NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p] {f : 𝕜 → 𝕜} (hf : f =ᶠ[𝓝 0] 0)
     (a : A) : cfcₙ f a ∈ pedersenIdeal A :=
   mem_pedersenIdeal.mpr fun _ hI => TwoSidedIdeal.cfcₙ_mem_of_dense hI hf a
 
-/-- The two-sided ideal generated by the elements `cfcₙ f a` with `0 ≤ a` and `f` vanishing near
-`0` is dense. -/
+/-- The two-sided ideal generated by the elements $`\operatorname{cfc}_n(f, a)` with $`0 \le a` and
+$`f` vanishing near $`0` is dense. -/
 private theorem dense_span_cfcₙ [PartialOrder A] [StarOrderedRing A] :
     Dense ((TwoSidedIdeal.span
       {x | ∃ (f : ℝ → ℝ) (a : A), 0 ≤ a ∧ f =ᶠ[𝓝 0] 0 ∧ cfcₙ f a = x} : TwoSidedIdeal A) :
@@ -206,8 +217,8 @@ private theorem dense_span_cfcₙ [PartialOrder A] [StarOrderedRing A] :
     | smul c x _ hx => exact J.smul_mem_of_isClosed c hx
   exact TwoSidedIdeal.mem_topologicalClosure.mp haJ
 
-/-- The Pedersen ideal is generated, as a two-sided ideal, by the elements `cfcₙ f a` with
-`0 ≤ a` and `f` vanishing on a neighbourhood of `0`. -/
+/-- The Pedersen ideal is generated, as a two-sided ideal, by the elements
+$`\operatorname{cfc}_n(f, a)` with $`0 \le a` and $`f` vanishing on a neighbourhood of $`0`. -/
 theorem pedersenIdeal_eq_span [PartialOrder A] [StarOrderedRing A] :
     pedersenIdeal A = TwoSidedIdeal.span
       {x | ∃ (f : ℝ → ℝ) (a : A), 0 ≤ a ∧ f =ᶠ[𝓝 0] 0 ∧ cfcₙ f a = x} := by
@@ -230,7 +241,7 @@ theorem isLeast_pedersenIdeal :
 variable {B F : Type*} [NonUnitalCStarAlgebra B] [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B]
   [StarHomClass F A B]
 
-/-- A `⋆`-homomorphism maps the Pedersen ideal into the Pedersen ideal. -/
+/-- A $`\star`-homomorphism maps the Pedersen ideal into the Pedersen ideal. -/
 theorem pedersenIdeal_le_comap (φ : F) :
     pedersenIdeal A ≤ (pedersenIdeal B).comap φ := by
   let := CStarAlgebra.spectralOrder A
@@ -245,7 +256,7 @@ theorem pedersenIdeal_le_comap (φ : F) :
   · rw [cfcₙ_apply_of_not_continuousOn a hfc, map_zero]
     exact (pedersenIdeal B).zero_mem
 
-/-- A `⋆`-homomorphism with dense range, such as the quotient map by a closed ideal, maps the
+/-- A $`\star`-homomorphism with dense range, such as the quotient map by a closed ideal, maps the
 Pedersen ideal onto the Pedersen ideal. -/
 theorem map_pedersenIdeal {φ : F} (hφ : DenseRange φ) :
     (pedersenIdeal A).map φ = pedersenIdeal B := by
@@ -254,14 +265,14 @@ theorem map_pedersenIdeal {φ : F} (hφ : DenseRange φ) :
   rw [TwoSidedIdeal.map]
   exact (hφ.dense_image (map_continuous φ) dense_pedersenIdeal).mono TwoSidedIdeal.subset_span
 
-/-- The quotient map by a closed two-sided ideal `J` maps the Pedersen ideal of `A` onto the
-Pedersen ideal of `A ⧸ J`. -/
+/-- The quotient map by a closed two-sided ideal {lean}`J` maps the Pedersen ideal of {lean}`A` onto
+the Pedersen ideal of $`A / J`. -/
 theorem map_mk_pedersenIdeal (J : TwoSidedIdeal A) [IsClosed (J : Set A)] :
     (pedersenIdeal A).map (TwoSidedIdeal.Quotient.mkStarAlgHom J) = pedersenIdeal (A ⧸ J) :=
   map_pedersenIdeal (TwoSidedIdeal.Quotient.mkStarAlgHom_surjective J).denseRange
 
-/-- The Pedersen ideal of a closed `⋆`-subalgebra `s` of `A` is contained in the Pedersen ideal
-of `A`: `Ped(s) ⊆ Ped(A) ∩ s`. -/
+/-- The Pedersen ideal of a closed $`\star`-subalgebra {lean}`s` of {lean}`A` is contained in the
+Pedersen ideal of {lean}`A`: $`\operatorname{Ped}(s) \subseteq \operatorname{Ped}(A) \cap s`. -/
 theorem pedersenIdeal_le_comap_subtype {S : Type*} [SetLike S A] [NonUnitalSubringClass S A]
     [SMulMemClass S ℂ A] [StarMemClass S A] (s : S) [IsClosed (s : Set A)] :
     pedersenIdeal s ≤ (pedersenIdeal A).comap (NonUnitalStarSubalgebraClass.subtype s) :=
