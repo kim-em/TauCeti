@@ -9,71 +9,88 @@ public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Estimate
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Resonant
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bony product on Besov spaces
 
-Let `α < 0 < β` with `α + β > 0`. A tempered distribution `u ∈ B^α_{p₁,q₁}` of negative
-regularity cannot be multiplied by an arbitrary function, but it can be multiplied by an element
-`v ∈ B^β_{p₂,q₂}` of the larger positive regularity `β > -α`: the products `S_M u · S_M v` of the
-low-frequency cut-offs `S_M = ∑_{k < M} Δₖ` converge in the tempered distributions, and the limit,
-the product `u v`, lies in `B^α_{r,q₁}` for `1/r = 1/p₁ + 1/p₂`, with norm `O(‖u‖ ‖v‖)`. On the
-Hölder–Zygmund scale `𝒞^s = B^s_{∞,∞}` this is the product map `𝒞^α × 𝒞^β → 𝒞^α`, the
-multiplication used to give a meaning to products of distributional fields with Hölder
-coefficients in singular stochastic equations.
+Let $`\alpha < 0 < \beta` with $`\alpha + \beta > 0`. A tempered distribution
+$`u \in B^{\alpha}_{p_1,q_1}` of negative regularity cannot be multiplied by an arbitrary function,
+but it can be multiplied by an element $`v \in B^{\beta}_{p_2,q_2}` of the larger positive
+regularity $`\beta > -\alpha`: the products $`S_M u \cdot S_M v` of the low-frequency cut-offs
+$`S_M = \sum_{k < M} \Delta_k` converge in the tempered distributions, and the limit, the product
+$`u v`, lies in $`B^{\alpha}_{r,q_1}` for $`1/r = 1/p_1 + 1/p_2`, with norm $`O(\|u\| \|v\|)`. On
+the Hölder–Zygmund scale $`\mathcal{C}^s = B^s_{\infty,\infty}` this is the product map
+$`\mathcal{C}^{\alpha} \times \mathcal{C}^{\beta} \to \mathcal{C}^{\alpha}`, the multiplication used
+to give a meaning to products of distributional fields with Hölder coefficients in singular
+stochastic equations.
 
-The proof is Bony's decomposition (`TauCeti.BesovSpace.lowPass_smul_lowPass`): with a gap `N` such
-that `φ.rOut < 2^N φ.rIn`, `S_M u · S_M v` is the sum of the truncations of the paraproducts
-`T_u v = ∑ⱼ S_{j-N} u · Δⱼ v` and `T_v u = ∑ⱼ Δⱼ u · S_{j-N} v` and of the resonant part
-`R(u, v) = ∑ⱼ Δⱼ u · ∑_{|k - j| ≤ N} Δₖ v`, up to the resonant tail pairs `(j, k)` with
-`j < M ≤ k`, handled by `TauCeti.BesovSpace.tendsto_sum_block_smul_sum_resonantCLM`. The three
-series converge via the bundled operators:
+The proof is Bony's decomposition ({name}`TauCeti.BesovSpace.lowPass_smul_lowPass`): with a gap $`N`
+such that $`\operatorname{rOut}(\varphi) < 2^N \operatorname{rIn}(\varphi)`, $`S_M u \cdot S_M v` is
+the sum of the truncations of the paraproducts $`T_u v = \sum_j S_{j-N} u \cdot \Delta_j v` and
+$`T_v u = \sum_j \Delta_j u \cdot S_{j-N} v` and of the resonant part
+$`R(u, v) = \sum_j \Delta_j u \cdot \sum_{|k - j| \le N} \Delta_k v`, up to the resonant tail pairs
+$`(j, k)` with $`j < M \le k`, handled by
+{name}`TauCeti.BesovSpace.tendsto_sum_block_smul_sum_resonantCLM`. The three series converge via the
+bundled operators:
 
-* `T_u v` lies in `B^{α+β}_{r,q₁}` since `α < 0`
-  (`TauCeti.BesovSpace.paraproductNegCLM` with `inclusion` of `v` into `B^β_{p₂,∞}`);
-* `T_v u` lies in `B^α_{r,q₁}` since `v` is an `L^{p₂}` function for `β > 0`
-  (`TauCeti.BesovSpace.toLpCLM` and `TauCeti.BesovSpace.paraproductRightLpCLM`);
-* `R(u, v)` lies in `B^{α+β}_{r,q₁}` since `α + β > 0`
-  (`TauCeti.BesovSpace.resonantCLM` with `inclusion` of `v` into `B^β_{p₂,∞}`);
+* $`T_u v` lies in $`B^{\alpha+\beta}_{r,q_1}` since $`\alpha < 0`
+  ({name}`TauCeti.BesovSpace.paraproductNegCLM` with {tactic}`inclusion` of $`v` into
+  $`B^{\beta}_{p_2,\infty}`);
+* $`T_v u` lies in $`B^{\alpha}_{r,q_1}` since $`v` is an $`L^{p_2}` function for $`\beta > 0`
+  ({name}`TauCeti.BesovSpace.toLpCLM` and {name}`TauCeti.BesovSpace.paraproductRightLpCLM`);
+* $`R(u, v)` lies in $`B^{\alpha+\beta}_{r,q_1}` since $`\alpha + \beta > 0`
+  ({name}`TauCeti.BesovSpace.resonantCLM` with {tactic}`inclusion` of $`v` into
+  $`B^{\beta}_{p_2,\infty}`);
 
-and `B^{α+β}_{r,q₁} ⊆ B^α_{r,q₁}` since `β > 0`.
+and $`B^{\alpha+\beta}_{r,q_1} \subseteq B^{\alpha}_{r,q_1}` since $`\beta > 0`.
 
-For two factors of the same positive regularity `s > 0` that are also Lebesgue functions, the same
-decomposition gives the **tame product estimate**
-`‖u v‖_{B^s_{r,q}} ≤ C (‖u‖_{p₃} ‖v‖_{B^s_{p₂,q}} + ‖u‖_{B^s_{p₁,q}} ‖v‖_{p₄})` for
-`1/r = 1/p₁ + 1/p₄ = 1/p₃ + 1/p₂` (`TauCeti.BesovSpace.exists_toDistr_eq_smul_and_norm_le`); the
-classical case is `p₃ = p₄ = ∞`. Now `T_u v` and `T_v u` are bounded by the paraproduct estimates
-with the Lebesgue factor at low frequency (`TauCeti.BesovSpace.paraproductLpCLM`,
-`TauCeti.BesovSpace.paraproductRightLpCLM`), and `R(u, v)` by the resonant estimate with
-`v ∈ L^{p₄} ⊆ B^0_{p₄,∞}` (`TauCeti.BesovSpace.ofLpCLM`). The products `S_M u · S_M v` converge to
-the pointwise product `u v` in `Lʳ`, since `S_M v` is bounded in `L^{p₄}` and `S_M u → u` in
-`L^{p₁}`, `S_M v → v` in `L^{p₂}`.
+For two factors of the same positive regularity $`s > 0` that are also Lebesgue functions, the same
+decomposition gives the *tame product estimate*
+$`\|u v\|_{B^s_{r,q}} \le C (\|u\|_{p_3} \|v\|_{B^s_{p_2,q}} + \|u\|_{B^s_{p_1,q}} \|v\|_{p_4})` for
+$`1/r = 1/p_1 + 1/p_4 = 1/p_3 + 1/p_2`
+({forward}`TauCeti.BesovSpace.exists_toDistr_eq_smul_and_norm_le`); the classical case is
+$`p_3 = p_4 = \infty`. Now $`T_u v` and $`T_v u` are bounded by the paraproduct estimates with the
+Lebesgue factor at low frequency ({name}`TauCeti.BesovSpace.paraproductLpCLM`,
+{name}`TauCeti.BesovSpace.paraproductRightLpCLM`), and $`R(u, v)` by the resonant estimate with
+$`v \in L^{p_4} \subseteq B^0_{p_4,\infty}` ({name}`TauCeti.BesovSpace.ofLpCLM`). The products
+$`S_M u \cdot S_M v` converge to the pointwise product $`u v` in $`L^r`, since $`S_M v` is bounded
+in $`L^{p_4}` and $`S_M u \to u` in $`L^{p_1}`, $`S_M v \to v` in $`L^{p_2}`.
 
 The time-weighted product estimate lives in
-`TauCeti.Analysis.FunctionalSpaces.BesovSpace.TimeWeighted`.
+{module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.TimeWeighted`.
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.smulL`: the product `B^α_{p₁,q₁} × B^β_{p₂,q₂} → B^α_{r,q₁}` as a continuous
-  bilinear map, for `α < 0 < α + β` and `1/r = 1/p₁ + 1/p₂`.
-* `TauCeti.BesovSpace.tendsto_lowPass_smul_lowPass` and `TauCeti.BesovSpace.smulL_eq_iff`: the
-  product is the limit of `S_M u · S_M v` in the tempered distributions, and is characterized by it.
-* `TauCeti.BesovSpace.exists_norm_smulL_apply_le`: the bound `‖u v‖ ≤ C ‖u‖ ‖v‖` with a constant
-  depending only on the bump function and the regularities, not on the integrability exponents.
-* `TauCeti.BesovSpace.toDistr_smulL_of_toDistr_eq`: when `u` is an `L^{p₃}` function, `p₃ < ∞`,
-  and `v` an `L^{p₂}` function, the product `u v` is their pointwise product.
-* `TauCeti.BesovSpace.smulL_eq_paraproductNegCLM_add`: identifies `smulL` with
-  `T_u^N v + T_v^N u + R_N(u, v)` for any admissible gap `N`.
-* Single-block (`toDistr_smulL_of_block_eq_zero`) and constant-`1` (`smulL_one_left`,
-  `smulL_one_right`) identities.
-* `TauCeti.BesovSpace.tendsto_lowPass_smul_lowPass_of_toDistr_eq`: if `u` has positive regularity
-  and `v` is an `L^{p₂}` function with `p₂ < ∞`, the products `S_M u · S_M v` converge to the
-  pointwise product in the tempered distributions, whatever the regularity of `v`.
-* `TauCeti.BesovSpace.toDistr_paraproductLpCLM_add_paraproductRightLpCLM_add_resonantCLM_eq_smul`:
+* {forward}`TauCeti.BesovSpace.smulL`: the product
+  $`B^{\alpha}_{p_1,q_1} \times B^{\beta}_{p_2,q_2} \to B^{\alpha}_{r,q_1}` as a continuous bilinear
+  map, for $`\alpha < 0 < \alpha + \beta` and $`1/r = 1/p_1 + 1/p_2`.
+* {forward}`TauCeti.BesovSpace.tendsto_lowPass_smul_lowPass` and
+  {forward}`TauCeti.BesovSpace.smulL_eq_iff`: the product is the limit of $`S_M u \cdot S_M v` in
+  the tempered distributions, and is characterized by it.
+* {forward}`TauCeti.BesovSpace.exists_norm_smulL_apply_le`: the bound $`\|u v\| \le C \|u\| \|v\|`
+  with a constant depending only on the bump function and the regularities, not on the integrability
+  exponents.
+* {forward}`TauCeti.BesovSpace.toDistr_smulL_of_toDistr_eq`: when $`u` is an $`L^{p_3}` function,
+  $`p_3 < \infty`, and $`v` an $`L^{p_2}` function, the product $`u v` is their pointwise product.
+* {forward}`TauCeti.BesovSpace.smulL_eq_paraproductNegCLM_add`: identifies
+  {forward (full := TauCeti.BesovSpace.smulL)}`smulL` with $`T_u^N v + T_v^N u + R_N(u, v)` for any
+  admissible gap $`N`.
+* Single-block
+  ({forward (full := TauCeti.BesovSpace.toDistr_smulL_of_block_eq_zero)}`toDistr_smulL_of_block_eq_zero`)
+  and constant-$`1` ({forward (full := TauCeti.BesovSpace.smulL_one_left)}`smulL_one_left`,
+  {forward (full := TauCeti.BesovSpace.smulL_one_right)}`smulL_one_right`) identities.
+* {forward}`TauCeti.BesovSpace.tendsto_lowPass_smul_lowPass_of_toDistr_eq`: if $`u` has positive
+  regularity and $`v` is an $`L^{p_2}` function with $`p_2 < \infty`, the products
+  $`S_M u \cdot S_M v` converge to the pointwise product in the tempered distributions, whatever the
+  regularity of $`v`.
+* {forward}`TauCeti.BesovSpace.toDistr_paraproductLpCLM_add_paraproductRightLpCLM_add_resonantCLM_eq_smul`:
   Bony's decomposition of the pointwise product of elements of positive regularity.
-* `TauCeti.BesovSpace.exists_toDistr_eq_smul_and_norm_le`: for `s > 0`, the product of
-  `u ∈ B^s_{p₁,q} ∩ L^{p₃}` and `v ∈ B^s_{p₂,q} ∩ L^{p₄}` lies in `B^s_{r,q}`, with the tame
-  estimate above, uniformly in the exponents.
+* {forward}`TauCeti.BesovSpace.exists_toDistr_eq_smul_and_norm_le`: for $`s > 0`, the product of
+  $`u \in B^s_{p_1,q} \cap L^{p_3}` and $`v \in B^s_{p_2,q} \cap L^{p_4}` lies in $`B^s_{r,q}`, with
+  the tame estimate above, uniformly in the exponents.
 
 ## References
 
@@ -100,10 +117,11 @@ namespace TauCeti.BesovSpace
 variable {φ : ContDiffBump (0 : E)} {α β : ℝ} {p₁ p₂ r q₁ q₂ : ℝ≥0∞} [Fact (1 ≤ p₁)]
   [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [p₁.HolderTriple p₂ r]
 
-/-- **Bony's decomposition in the limit.** If the paraproduct series `∑ⱼ S_{j-N} u · Δⱼ v` and
-`∑ⱼ Δⱼ u · S_{j-N} v` have sums `w₁` and `w₂` in `𝓢'(E, F)`, and the truncated resonant sums
-`∑_{j < M} Δⱼ u · ∑_{k < M, |k - j| ≤ N} Δₖ v` converge to `w₃`, then the products
-`S_M u · S_M v` of the cut-offs converge to `w₁ + w₂ + w₃`. -/
+/-- *Bony's decomposition in the limit.* If the paraproduct series
+$`\sum_j S_{j-N} u \cdot \Delta_j v` and $`\sum_j \Delta_j u \cdot S_{j-N} v` have sums {lean}`w₁`
+and {lean}`w₂` in $`\mathcal{S}'(E, F)`, and the truncated resonant sums
+$`\sum_{j < M} \Delta_j u \cdot \sum_{k < M, |k - j| \le N} \Delta_k v` converge to {lean}`w₃`, then
+the products $`S_M u \cdot S_M v` of the cut-offs converge to $`w_1 + w_2 + w_3`. -/
 theorem tendsto_lowPass_smul_lowPass_of_hasSum {N : ℕ} {q₁' q₂' : ℝ≥0∞}
     {s₁ s₂ : ℝ} (u : BesovSpace ℂ φ s₁ p₁ q₁')
     (v : BesovSpace F φ s₂ p₂ q₂') {w₁ w₂ w₃ : 𝓢'(E, F)}
@@ -122,8 +140,8 @@ theorem tendsto_lowPass_smul_lowPass_of_hasSum {N : ℕ} {q₁' q₂' : ℝ≥0�
   simp_rw [← Lp.toTemperedDistributionCLM_apply]
   rw [← map_sum, ← map_sum, ← map_add, ← map_add, lowPass_smul_lowPass N M u v]
 
-/-- For every admissible gap `N`, `S_M u · S_M v` converges in `𝓢'(E, F)` to
-`T_u^N v + T_v^N u + R_N(u, v)`. -/
+/-- For every admissible gap {lean}`N`, $`S_M u \cdot S_M v` converges in $`\mathcal{S}'(E, F)` to
+$`T_u^N v + T_v^N u + R_N(u, v)`. -/
 private theorem tendsto_lowPass_smul_lowPass_paraproductNegCLM_add {N : ℕ}
     (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : α < 0) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
@@ -144,7 +162,7 @@ private theorem tendsto_lowPass_smul_lowPass_paraproductNegCLM_add {N : ℕ}
   exact tendsto_lowPass_smul_lowPass_of_hasSum u v h₁ h₂ h₃
 
 variable (φ) in
-/-- **The product estimate**, with a constant independent of the integrability exponents. -/
+/-- *The product estimate*, with a constant independent of the integrability exponents. -/
 private theorem exists_tendsto_lowPass_smul_lowPass_and_norm_le (hα : α < 0) (hαβ : 0 < α + β) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)]
       [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [p₁.HolderTriple p₂ r] (u : BesovSpace ℂ φ α p₁ q₁)
@@ -213,13 +231,14 @@ private theorem smulAux_eq_iff (hα : α < 0) (hαβ : 0 < α + β) {u : BesovSp
     fun h ↦ ext (tendsto_nhds_unique (tendsto_smulAux hα hαβ u v) h)⟩
 
 variable (r) in
-/-- **The product of Besov elements of negative and positive regularity.** Let `α < 0 < α + β`
-and `1/r = 1/p₁ + 1/p₂`. For `u ∈ B^α_{p₁,q₁}` and `v ∈ B^β_{p₂,q₂}`, the product
-`u v ∈ B^α_{r,q₁}` is the limit in the tempered distributions of the products `S_M u · S_M v` of
-the low-frequency cut-offs
-(`TauCeti.BesovSpace.tendsto_lowPass_smul_lowPass`), and `(u, v) ↦ u v` is a continuous bilinear
-map. For `p₁ = p₂ = r = q₁ = q₂ = ∞` this is the product map `𝒞^α × 𝒞^β → 𝒞^α` on the
-Hölder–Zygmund scale. -/
+/-- *The product of Besov elements of negative and positive regularity.* Let
+$`\alpha < 0 < \alpha + \beta` and $`1/r = 1/p_1 + 1/p_2`. For $`u \in B^{\alpha}_{p_1,q_1}` and
+$`v \in B^{\beta}_{p_2,q_2}`, the product $`u v \in B^{\alpha}_{r,q_1}` is the limit in the tempered
+distributions of the products $`S_M u \cdot S_M v` of the low-frequency cut-offs
+({forward}`TauCeti.BesovSpace.tendsto_lowPass_smul_lowPass`), and $`(u, v) \mapsto u v` is a
+continuous bilinear map. For $`p_1 = p_2 = r = q_1 = q_2 = \infty` this is the product map
+$`\mathcal{C}^{\alpha} \times \mathcal{C}^{\beta} \to \mathcal{C}^{\alpha}` on the Hölder–Zygmund
+scale. -/
 def smulL (hα : α < 0) (hαβ : 0 < α + β) :
     BesovSpace ℂ φ α p₁ q₁ →L[ℂ] BesovSpace F φ β p₂ q₂ →L[ℂ] BesovSpace F φ α r q₁ :=
   LinearMap.mkContinuous₂
@@ -246,8 +265,8 @@ private theorem smulL_apply (hα : α < 0) (hαβ : 0 < α + β) (u : BesovSpace
     (v : BesovSpace F φ β p₂ q₂) : smulL r hα hαβ u v = smulAux r hα hαβ u v :=
   (LinearMap.mkContinuous₂_apply _ _ u v).trans (LinearMap.mk₂_apply _ _ u v)
 
-/-- **The product is the limit of the products of the low-frequency cut-offs:**
-`S_M u · S_M v → u v` in the tempered distributions. -/
+/-- *The product is the limit of the products of the low-frequency cut-offs:*
+$`S_M u \cdot S_M v \to u v` in the tempered distributions. -/
 theorem tendsto_lowPass_smul_lowPass (hα : α < 0) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
     Tendsto (fun M ↦ ((u.lowPass M • v.lowPass M : Lp F r (volume : Measure E)) : 𝓢'(E, F)))
@@ -255,7 +274,7 @@ theorem tendsto_lowPass_smul_lowPass (hα : α < 0) (hαβ : 0 < α + β)
   rw [smulL_apply]
   exact tendsto_smulAux hα hαβ u v
 
-/-- **Characterization of the product:** `u v = w` exactly when `S_M u · S_M v → w` in the
+/-- *Characterization of the product:* $`u v = w` exactly when $`S_M u \cdot S_M v \to w` in the
 tempered distributions. -/
 theorem smulL_eq_iff (hα : α < 0) (hαβ : 0 < α + β) {u : BesovSpace ℂ φ α p₁ q₁}
     {v : BesovSpace F φ β p₂ q₂} {w : BesovSpace F φ α r q₁} :
@@ -266,10 +285,10 @@ theorem smulL_eq_iff (hα : α < 0) (hαβ : 0 < α + β) {u : BesovSpace ℂ φ
   exact smulAux_eq_iff hα hαβ
 
 variable (F φ) in
-/-- **The product estimate.** For `α < 0 < α + β` there
-is `C ≥ 0`, depending only on `φ`, `α` and `β`, such that `‖u v‖_{B^α_{r,q₁}} ≤ C ‖u‖ ‖v‖` for
-all exponents `1 ≤ p₁, p₂, r, q₁, q₂ ≤ ∞` with `1/r = 1/p₁ + 1/p₂`, all `u ∈ B^α_{p₁,q₁}` and
-all `v ∈ B^β_{p₂,q₂}`. -/
+/-- *The product estimate.* For $`\alpha < 0 < \alpha + \beta` there is $`C \ge 0`, depending only
+on {lean}`φ`, {lean}`α` and {lean}`β`, such that $`\|u v\|_{B^{\alpha}_{r,q_1}} \le C \|u\| \|v\|`
+for all exponents $`1 \le p_1, p_2, r, q_1, q_2 \le \infty` with $`1/r = 1/p_1 + 1/p_2`, all
+$`u \in B^{\alpha}_{p_1,q_1}` and all $`v \in B^{\beta}_{p_2,q_2}`. -/
 theorem exists_norm_smulL_apply_le (hα : α < 0) (hαβ : 0 < α + β) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)]
       [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [p₁.HolderTriple p₂ r] (u : BesovSpace ℂ φ α p₁ q₁)
@@ -280,10 +299,11 @@ theorem exists_norm_smulL_apply_le (hα : α < 0) (hαβ : 0 < α + β) :
       rw [smulL_apply]
       exact norm_smulAux_le hα hαβ u v⟩
 
-/-- **The product of two functions is their pointwise product.** Let `α < 0 < α + β`, let
-`u ∈ B^α_{p₁,q₁}` be represented by a function `f ∈ L^{p₃}` with `p₃ < ∞`, and let
-`v ∈ B^β_{p₂,q₂}` be represented by `g ∈ L^{p₂}`. If `1/r₀ = 1/p₃ + 1/p₂`, then the product
-`u v ∈ B^α_{r,q₁}` is the tempered distribution of the pointwise product `f g ∈ L^{r₀}`. -/
+/-- *The product of two functions is their pointwise product.* Let $`\alpha < 0 < \alpha + \beta`,
+let $`u \in B^{\alpha}_{p_1,q_1}` be represented by a function $`f \in L^{p_3}` with
+$`p_3 < \infty`, and let $`v \in B^{\beta}_{p_2,q_2}` be represented by $`g \in L^{p_2}`. If
+$`1/r_0 = 1/p_3 + 1/p_2`, then the product $`u v \in B^{\alpha}_{r,q_1}` is the tempered
+distribution of the pointwise product $`f g \in L^{r_0}`. -/
 theorem toDistr_smulL_of_toDistr_eq (r₀ : ℝ≥0∞) {p₃ : ℝ≥0∞} [Fact (1 ≤ p₃)] [Fact (1 ≤ r₀)]
     [p₃.HolderTriple p₂ r₀] (hα : α < 0) (hαβ : 0 < α + β) (hp₃ : p₃ ≠ ∞)
     {u : BesovSpace ℂ φ α p₁ q₁} {v : BesovSpace F φ β p₂ q₂}
@@ -306,8 +326,9 @@ theorem toDistr_smulL_of_toDistr_eq (r₀ : ℝ≥0∞) {p₃ : ℝ≥0∞} [Fac
 
 section BonyDecomposition
 
-/-- **Bony decomposition of `TauCeti.BesovSpace.smulL`.** For every gap `N` satisfying
-`φ.rOut < 2 ^ N * φ.rIn`, `smulL r hα hαβ u v` equals `T_u^N v + T_v^N u + R_N(u, v)`. -/
+/-- *Bony decomposition of {name}`TauCeti.BesovSpace.smulL`.* For every gap {lean}`N` satisfying
+{lean}`φ.rOut < 2 ^ N * φ.rIn`, {lean}`smulL r hα hαβ u v` equals $`T_u^N v + T_v^N u + R_N(u, v)`.
+-/
 theorem smulL_eq_paraproductNegCLM_add {N : ℕ} (hN : φ.rOut < 2 ^ N * φ.rIn)
     (hα : α < 0) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
@@ -329,10 +350,11 @@ variable {s : ℝ} {p₃ p₄ q : ℝ≥0∞}
 
 omit [p₁.HolderTriple p₂ r] in
 open scoped FourierTransform in
-/-- For `s > 0`, let `u ∈ B^s_{p₁,q}` be represented by `f ∈ L^{p₃}` and `v ∈ B^s_{p₂,q}` by
-`g ∈ L^{p₄}`, with `1/r = 1/p₁ + 1/p₄ = 1/p₃ + 1/p₂`. Then `S_M u · S_M g → u g` in `Lʳ`: the
-factor `S_M g` is bounded in `L^{p₄}`, and `S_M g - g = S_M v - v` almost everywhere tends to `0`
-in `L^{p₂}`, against the factor `f ∈ L^{p₃}`. -/
+/-- For $`s > 0`, let $`u \in B^s_{p_1,q}` be represented by $`f \in L^{p_3}` and
+$`v \in B^s_{p_2,q}` by $`g \in L^{p_4}`, with $`1/r = 1/p_1 + 1/p_4 = 1/p_3 + 1/p_2`. Then
+$`S_M u \cdot S_M g \to u g` in $`L^r`: the factor $`S_M g` is bounded in $`L^{p_4}`, and
+$`S_M g - g = S_M v - v` almost everywhere tends to $`0` in $`L^{p_2}`, against the factor
+$`f \in L^{p_3}`. -/
 private theorem tendsto_lowPass_smul_lowPass_ofLpCLM [Fact (1 ≤ p₃)] [Fact (1 ≤ p₄)]
     [Fact (1 ≤ q)] [p₁.HolderTriple p₄ r] [p₃.HolderTriple p₂ r] (hs : 0 < s)
     (u : BesovSpace ℂ φ s p₁ q) (v : BesovSpace F φ s p₂ q) {f : Lp ℂ p₃ (volume : Measure E)}
@@ -371,12 +393,13 @@ private theorem tendsto_lowPass_smul_lowPass_ofLpCLM [Fact (1 ≤ p₃)] [Fact (
   exact mul_le_mul_of_nonneg_left (norm_lowPass_le_of_toDistr_eq g' (toDistr_ofLpCLM g) M)
     (norm_nonneg _)
 
-/-- **The products of the low-frequency cut-offs converge to the pointwise product.** For `s > 0`,
-let `u ∈ B^s_{p₁,q}` be represented by `f ∈ L^{p₃}`, and let `v`, an element of any Besov space
-built on `L^{p₄}`, be represented by `g ∈ L^{p₂}` with `p₂ < ∞`. If `1/p₁ + 1/p₂ = 1/r₀ ≤ 1`, then
-`S_M u · S_M v → f g` in the tempered distributions: the products converge in `L^{r₀}`. The
-exponents `r₁` and `r₂` in which `S_M u · S_M v` and `f g` are formed, with
-`1/r₁ = 1/p₁ + 1/p₄` and `1/r₂ = 1/p₃ + 1/p₂`, may be different from `r₀`. -/
+/-- *The products of the low-frequency cut-offs converge to the pointwise product.* For $`s > 0`,
+let $`u \in B^s_{p_1,q}` be represented by $`f \in L^{p_3}`, and let {lean}`v`, an element of any
+Besov space built on $`L^{p_4}`, be represented by $`g \in L^{p_2}` with $`p_2 < \infty`. If
+$`1/p_1 + 1/p_2 = 1/r_0 \le 1`, then $`S_M u \cdot S_M v \to f g` in the tempered distributions: the
+products converge in $`L^{r_0}`. The exponents {lean}`r₁` and {lean}`r₂` in which
+$`S_M u \cdot S_M v` and $`f g` are formed, with $`1/r_1 = 1/p_1 + 1/p_4` and
+$`1/r_2 = 1/p_3 + 1/p_2`, may be different from {lean}`r₀`. -/
 theorem tendsto_lowPass_smul_lowPass_of_toDistr_eq (r₀ : ℝ≥0∞) {q' r₁ r₂ : ℝ≥0∞}
     [Fact (1 ≤ r₀)] [Fact (1 ≤ p₃)] [Fact (1 ≤ p₄)] [Fact (1 ≤ q)] [Fact (1 ≤ r₁)] [Fact (1 ≤ r₂)]
     [p₁.HolderTriple p₂ r₀] [p₁.HolderTriple p₄ r₁] [p₃.HolderTriple p₂ r₂] (hs : 0 < s)
@@ -398,10 +421,11 @@ theorem tendsto_lowPass_smul_lowPass_of_toDistr_eq (r₀ : ℝ≥0∞) {q' r₁ 
   exact hlim.congr fun M ↦ Lp.toTemperedDistribution_smul_eq_smul_of_ae_eq .rfl (hgv M)
 
 omit [p₁.HolderTriple p₂ r] in
-/-- **Bony's decomposition of a product at positive regularity.** For `s > 0`, let `u ∈ B^s_{p₁,q}`
-be represented by `f ∈ L^{p₃}` and `v ∈ B^s_{p₂,q}` by `g ∈ L^{p₄}`, with
-`1/r = 1/p₁ + 1/p₄ = 1/p₃ + 1/p₂`. For every gap `N` with `φ.rOut < 2 ^ N * φ.rIn`, the paraproducts
-`T_f v` and `T_g u` and the resonant part `R_N(u, g)` add up to the pointwise product `u g`. -/
+/-- *Bony's decomposition of a product at positive regularity.* For $`s > 0`, let
+$`u \in B^s_{p_1,q}` be represented by $`f \in L^{p_3}` and $`v \in B^s_{p_2,q}` by
+$`g \in L^{p_4}`, with $`1/r = 1/p_1 + 1/p_4 = 1/p_3 + 1/p_2`. For every gap {lean}`N` with
+{lean}`φ.rOut < 2 ^ N * φ.rIn`, the paraproducts $`T_f v` and $`T_g u` and the resonant part
+$`R_N(u, g)` add up to the pointwise product $`u g`. -/
 theorem toDistr_paraproductLpCLM_add_paraproductRightLpCLM_add_resonantCLM_eq_smul {N : ℕ}
     (hN : φ.rOut < 2 ^ N * φ.rIn) [Fact (1 ≤ p₃)] [Fact (1 ≤ p₄)] [Fact (1 ≤ q)]
     [p₁.HolderTriple p₄ r] [p₃.HolderTriple p₂ r] (hs : 0 < s)
@@ -426,18 +450,19 @@ theorem toDistr_paraproductLpCLM_add_paraproductRightLpCLM_add_resonantCLM_eq_sm
     _).comp (tendsto_lowPass_smul_lowPass_ofLpCLM hs u v hf hg)
 
 variable (F φ) in
-/-- **The tame product estimate on Besov spaces** (Bahouri–Chemin–Danchin, Corollary 2.86). Let
-`s > 0`. There is `C ≥ 0`, depending only on `E`, `F`, `φ` and `s`, with the following property
-for all exponents `1 ≤ p₁, p₂, p₃, p₄, r, q ≤ ∞` with `1/r = 1/p₁ + 1/p₄ = 1/p₃ + 1/p₂`. If
-`u ∈ B^s_{p₁,q}` is represented by `f ∈ L^{p₃}` and `v ∈ B^s_{p₂,q}` by `g ∈ L^{p₄}`, then their
-product lies in `B^s_{r,q}` with
+/-- *The tame product estimate on Besov spaces* (Bahouri–Chemin–Danchin, Corollary 2.86). Let
+$`s > 0`. There is $`C \ge 0`, depending only on {lean}`E`, {lean}`F`, {lean}`φ` and {lean}`s`, with
+the following property for all exponents $`1 \le p_1, p_2, p_3, p_4, r, q \le \infty` with
+$`1/r = 1/p_1 + 1/p_4 = 1/p_3 + 1/p_2`. If $`u \in B^s_{p_1,q}` is represented by $`f \in L^{p_3}`
+and $`v \in B^s_{p_2,q}` by $`g \in L^{p_4}`, then their product lies in $`B^s_{r,q}` with
 
-`‖u v‖_{B^s_{r,q}} ≤ C (‖f‖_{p₃} ‖v‖_{B^s_{p₂,q}} + ‖u‖_{B^s_{p₁,q}} ‖g‖_{p₄})`.
+$`\|u v\|_{B^s_{r,q}} \le C (\|f\|_{p_3} \|v\|_{B^s_{p_2,q}} + \|u\|_{B^s_{p_1,q}} \|g\|_{p_4})`.
 
-Here the product is the pointwise product of the `L^{p₁}` function `toLpCLM ℂ φ p₁ q hs u` of `u`
-with `g`. Each factor enters the estimate with its full Besov norm only once, against the Lebesgue
-norm of the other. The classical case is `p₁ = p₂ = r = p` and `p₃ = p₄ = ∞`: bounded elements of
-`B^s_{p,q}` multiply in `B^s_{p,q}`. -/
+Here the product is the pointwise product of the $`L^{p_1}` function
+$`\operatorname{toLpCLM}(\mathbb{C}, \varphi, p_1, q, hs, u)` of $`u` with $`g`. Each factor enters
+the estimate with its full Besov norm only once, against the Lebesgue norm of the other. The
+classical case is $`p_1 = p_2 = r = p` and $`p_3 = p_4 = \infty`: bounded elements of $`B^s_{p,q}`
+multiply in $`B^s_{p,q}`. -/
 theorem exists_toDistr_eq_smul_and_norm_le (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ p₃ p₄ r q : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)]
       [Fact (1 ≤ p₃)] [Fact (1 ≤ p₄)] [Fact (1 ≤ r)] [Fact (1 ≤ q)] [p₁.HolderTriple p₄ r]
@@ -483,8 +508,8 @@ end Tame
 
 section Checks
 
-/-- **Same-frequency Bony product (`α < 0`, `0 < α + β`).** Both paraproducts vanish and the
-resonant term carries `Δ_{j₀} u · Δ_{j₀} v`. -/
+/-- *Same-frequency Bony product ($`\alpha < 0`, $`0 < \alpha + \beta`).* Both paraproducts vanish
+and the resonant term carries $`\Delta_{j_0} u \cdot \Delta_{j_0} v`. -/
 theorem toDistr_smulL_of_block_eq_zero (hα : α < 0) (hαβ : 0 < α + β)
     {j₀ : ℕ} {u : BesovSpace ℂ φ α p₁ q₁} {v : BesovSpace F φ β p₂ q₂}
     (hu : ∀ k ≠ j₀, u.block k = 0) (hv : ∀ k ≠ j₀, v.block k = 0) :
@@ -503,9 +528,9 @@ theorem toDistr_smulL_of_block_eq_zero (hα : α < 0) (hαβ : 0 < α + β)
 
 section One
 
-/-- **Unitality of `smulL` on the left (`α < 0`, `0 < α + β`):**
-`T_1^N v = v - S_{N + 1} v`, `T_v^N 1 = 0`, and `R_N(1, v) = S_{N + 1} v` sum to `v` in
-`B^α_{p₂,q₁}`. -/
+/-- *Unitality of {name}`smulL` on the left ($`\alpha < 0`, $`0 < \alpha + \beta`):*
+$`T_1^N v = v - S_{N + 1} v`, $`T_v^N 1 = 0`, and $`R_N(1, v) = S_{N + 1} v` sum to {lean}`v` in
+$`B^{\alpha}_{p_2,q_1}`. -/
 @[simp]
 theorem smulL_one_left (hα : α < 0) (hαβ : 0 < α + β)
     (v : BesovSpace F φ β p₂ q₂) :
@@ -516,8 +541,8 @@ theorem smulL_one_left (hα : α < 0) (hαβ : 0 < α + β)
   rw [smulL_eq_paraproductNegCLM_add hN hα hαβ 1 v, paraproductRightLpCLM_one_left]
   simp [toDistr_paraproductNegCLM_one_left hN hα]
 
-/-- **Unitality of `smulL` on the right (`α < 0`, `0 < α + β`):** `T_u^N 1 = 0`,
-`T_1^N u = u - S_{N + 1} u`, and `R_N(u, 1) = S_{N + 1} u` sum to `u`. -/
+/-- *Unitality of {name}`smulL` on the right ($`\alpha < 0`, $`0 < \alpha + \beta`):*
+$`T_u^N 1 = 0`, $`T_1^N u = u - S_{N + 1} u`, and $`R_N(u, 1) = S_{N + 1} u` sum to {lean}`u`. -/
 @[simp]
 theorem smulL_one_right (hα : α < 0) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) :

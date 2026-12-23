@@ -10,12 +10,14 @@ public import TauCeti.Analysis.Green.WindingWeight.Basic
 public import TauCeti.MeasureTheory.Integral.CurveIntegral.Convergence
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # Passage to the limit in the two Green integrals
 
-Uniform convergence of absolutely continuous curves and `L¹` convergence of derivatives
-preserve circulation of compactly supported continuous fields. `L¹` convergence of the winding
-weights preserves the curl area integral for globally `C¹`, compactly supported fields.
+Uniform convergence of absolutely continuous curves and $`L^1` convergence of derivatives
+preserve circulation of compactly supported continuous fields. $`L^1` convergence of the winding
+weights preserves the curl area integral for globally $`C^1`, compactly supported fields.
 Both integrals are integrable; index vanishing identifies the whole-plane area integral
 with its restriction to the field domain.
 -/
@@ -29,7 +31,7 @@ open scoped Topology
 
 namespace TauCeti.Green
 
-/-- Uniform convergence of AC curves and derivative `L¹` convergence preserve the actual
+/-- Uniform convergence of AC curves and derivative $`L^1` convergence preserve the actual
 circulation integral of compactly supported continuous planar fields. -/
 theorem _root_.AbsolutelyContinuousOnInterval.tendsto_integral_circulationFun
     {γn : ℕ → ℝ → ℂ} {γ : ℝ → ℂ} {a b : ℝ}
@@ -47,7 +49,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.tendsto_integral_circulationFun
     hγ.tendsto_integral_oneForm_of_tendstoUniformlyOn hγn hab
       (Continuous.oneForm hP hQ) hC hconv hdconv
 
-/-- The winding-weighted curl of globally `C¹` fields is integrable for every closed AC curve. -/
+/-- The winding-weighted curl of globally $`C^1` fields is integrable for every closed AC curve. -/
 theorem _root_.AbsolutelyContinuousOnInterval.integrable_windingWeight_mul_curl
     {γ : ℝ → ℂ} {a b : ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
@@ -59,7 +61,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.integrable_windingWeight_mul_curl
   exact (hγ.integrable_windingWeight hclosed).integrableOn.mul_continuousOn
     (ContDiff.continuous_curl hP hQ).continuousOn hc
 
-/-- Actual winding-weighted curl integrals converge under `L¹` convergence of the weights.
+/-- Actual winding-weighted curl integrals converge under $`L^1` convergence of the weights.
 There is no uniform bound on the winding numbers. -/
 theorem _root_.AbsolutelyContinuousOnInterval.tendsto_integral_windingWeight_mul_curl
     {γn : ℕ → ℝ → ℂ} {γ : ℝ → ℂ} {a b : ℝ}
@@ -82,7 +84,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.tendsto_integral_windingWeight_mul
     (.of_forall hC) hwconv
 
 /-- The weighted curl integrals over an index-vanishing domain converge when the winding
-weights converge in `L¹`. The approximating indices need vanish outside the domain only
+weights converge in $`L^1`. The approximating indices need vanish outside the domain only
 eventually. -/
 theorem _root_.AbsolutelyContinuousOnInterval.tendsto_setIntegral_windingWeight_mul_curl
     {γn : ℕ → ℝ → ℂ} {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ}
@@ -105,7 +107,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.tendsto_setIntegral_windingWeight_
   exact integral_windingWeight_mul_eq_setIntegral hn (curl P Q)
 
 /-- Passage to the limit in both actual Green integrals. Any approximating Green identities
-valid eventually pass to the closed AC limit, using uniform, derivative `L¹`, and weight `L¹`
+valid eventually pass to the closed AC limit, using uniform, derivative $`L^1`, and weight $`L^1`
 convergence. In particular this applies to the endpoint-preserving polygonal approximations. -/
 theorem _root_.AbsolutelyContinuousOnInterval.integral_circulationFun_eq_setIntegral
     {γn : ℕ → ℝ → ℂ} {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ}

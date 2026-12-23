@@ -8,75 +8,81 @@ module
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Involution.Complex
 public import TauCeti.RingTheory.RootsOfUnity.OddOrder
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical orientations of operators commuting with a symmetry of odd order
 
-Let `σE` and `σF` be continuous linear endomorphisms of real Banach spaces `E` and `F` with
-`σ ^ n = 1` for an odd `n`, commuting with almost complex structures `J` of `E` and `J'` of `F`, and
-let `B` be a compact perturbation of a Fredholm operator `A` intertwining `J` and `J'`, both
-intertwining `σE` and `σF`. On a cyclic cover of odd degree of a torus, `σ` is a generator of the
-deck group and `B` the normal operator of the cover. This file shows that the determinant sign of
-the canonical orientation of `B` (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`) is
-that of its restriction to the vectors fixed by `σ`, once `A` and `B` are bijective on the
-complement
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_of_pow_eq_one`).
+Let $`\sigma_E` and $`\sigma_F` be continuous linear endomorphisms of real Banach spaces $`E` and
+$`F` with $`\sigma^n = 1` for an odd $`n`, commuting with almost complex structures $`J` of $`E` and
+$`J'` of $`F`, and let $`B` be a compact perturbation of a Fredholm operator $`A` intertwining $`J`
+and $`J'`, both intertwining $`\sigma_E` and $`\sigma_F`. On a cyclic cover of odd degree of a
+torus, $`\sigma` is a generator of the deck group and $`B` the normal operator of the cover. This
+file shows that the determinant sign of the canonical orientation of $`B`
+({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`) is that of its restriction to the
+vectors fixed by $`\sigma`, once $`A` and $`B` are bijective on the complement
+({forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_of_pow_eq_one`).
 
-For double covers the deck transformation is an involution, and the determinant sign of `B` is
-the product of the signs of its restrictions to the two eigenspaces
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`). For odd `n` the
-cyclic reflection `τ = 2 e(σ) - 1` (`TauCeti.cyclicReflectionPoly`), with `e(σ)` the average of
-the powers of `σ`, is an involution commuting with everything that commutes with `σ`. Its
-`1`-eigenspace consists of the vectors fixed by `σ`, and on its `-1`-eigenspace the polynomial
-`K = f(σ)` of `TauCeti.cyclicComplexStructurePoly` is an almost complex structure
-(`TauCeti.aeval_cyclicComplexStructurePoly_sq`). The restriction `B₋` of `B` to the
-`-1`-eigenspaces is complex linear for `K`, and so is the whole segment from `A₋` to `B₋`.
+For double covers the deck transformation is an involution, and the determinant sign of $`B` is the
+product of the signs of its restrictions to the two eigenspaces
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`). For odd $`n`
+the cyclic reflection $`\tau = 2 e(\sigma) - 1` ({name}`TauCeti.cyclicReflectionPoly`), with
+$`e(\sigma)` the average of the powers of $`\sigma`, is an involution commuting with everything that
+commutes with $`\sigma`. Its $`1`-eigenspace consists of the vectors fixed by $`\sigma`, and on its
+$`-1`-eigenspace the polynomial $`K = f(\sigma)` of {name}`TauCeti.cyclicComplexStructurePoly` is an
+almost complex structure ({name}`TauCeti.aeval_cyclicComplexStructurePoly_sq`). The restriction
+$`B_-` of $`B` to the $`-1`-eigenspaces is complex linear for $`K`, and so is the whole segment from
+$`A_-` to $`B_-`.
 
-* **The general statement.** Let `τE`, `τF` be involutions commuting with the almost complex
-  structures and with `A`, `B`, and `KE`, `KF` continuous linear maps commuting with `τ`, `A` and
-  `B` and squaring to `-1` on the `-1`-eigenspaces of `τ`. If `A₋` and `B₋` are bijective, the
-  determinant sign of the canonical orientation of `B` is that of its restriction `B₊` to the
-  `1`-eigenspaces
-  (`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`).
-  The sign of `B` is the product of the signs of `B₊` and `B₋`. The complex orientations of the
-  bijective `A₋` for `J` and for `K` are both the orientation given by bijectivity
-  (`TauCeti.IsComplexLinearMap.complexDetLineOrientation_of_bijective`), so the canonical
-  orientations of `B₋` built from `A₋` for `J` and for `K` agree. Here `K` is the almost complex
-  structure `TauCeti.AlmostComplexStructure.ofEigenspace`, for which `A₋` and `B₋` are
-  complex linear (`TauCeti.isComplexLinearMap_restrictEigenspace_ofEigenspace`). For `K` the
-  reference can be moved to `B₋` itself
-  (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_congr`), where the canonical
-  orientation of the bijective `B₋` has sign `1`.
-* **Symmetries of odd order.** With `τ = 2 e(σ) - 1` and `K = f(σ)` this gives the statement for
-  `σ ^ n = 1`, `n` odd
-  (`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_of_pow_eq_one`).
-  The cyclic reflection is an involution (`TauCeti.involutive_aeval_cyclicReflectionPoly`), and
-  `K` squares to `-1` on its `-1`-eigenspace
-  (`TauCeti.aeval_cyclicComplexStructurePoly_apply_apply`). Polynomials in intertwined operators
-  are intertwined (`Function.Semiconj.aeval`, `ContinuousLinearMap.comp_aeval_eq_aeval_comp`,
-  `TauCeti.AlmostComplexStructure.aeval_apply_comm`), so `τ` and `K` commute with `A`, `B` and the
-  almost complex structures.
+* *The general statement.* Let $`\tau_E`, $`\tau_F` be involutions commuting with the almost complex
+  structures and with $`A`, $`B`, and $`K_E`, $`K_F` continuous linear maps commuting with $`\tau`,
+  $`A` and $`B` and squaring to $`-1` on the $`-1`-eigenspaces of $`\tau`. If $`A_-` and $`B_-` are
+  bijective, the determinant sign of the canonical orientation of $`B` is that of its restriction
+  $`B_+` to the $`1`-eigenspaces
+  ({forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`).
+  The sign of $`B` is the product of the signs of $`B_+` and $`B_-`. The complex orientations of the
+  bijective $`A_-` for $`J` and for $`K` are both the orientation given by bijectivity
+  ({name}`TauCeti.IsComplexLinearMap.complexDetLineOrientation_of_bijective`), so the canonical
+  orientations of $`B_-` built from $`A_-` for $`J` and for $`K` agree. Here $`K` is the almost
+  complex structure {name}`TauCeti.AlmostComplexStructure.ofEigenspace`, for which $`A_-` and $`B_-`
+  are complex linear ({name}`TauCeti.isComplexLinearMap_restrictEigenspace_ofEigenspace`). For $`K`
+  the reference can be moved to $`B_-` itself
+  ({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_congr`), where the canonical
+  orientation of the bijective $`B_-` has sign $`1`.
+* *Symmetries of odd order.* With $`\tau = 2 e(\sigma) - 1` and $`K = f(\sigma)` this gives the
+  statement for $`\sigma^n = 1`, $`n` odd
+  ({forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_of_pow_eq_one`).
+  The cyclic reflection is an involution ({name}`TauCeti.involutive_aeval_cyclicReflectionPoly`),
+  and $`K` squares to $`-1` on its $`-1`-eigenspace
+  ({name}`TauCeti.aeval_cyclicComplexStructurePoly_apply_apply`). Polynomials in intertwined
+  operators are intertwined ({name}`Function.Semiconj.aeval`,
+  {name}`ContinuousLinearMap.comp_aeval_eq_aeval_comp`,
+  {name}`TauCeti.AlmostComplexStructure.aeval_apply_comm`), so $`\tau` and $`K` commute with $`A`,
+  $`B` and the almost complex structures.
 
-The hypothesis that `A` is bijective on the complement of the fixed vectors concerns only the
-complex-linear reference, which can be changed without changing the canonical orientation of `B`
-(`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_congr`). For the normal operator
-`∂bar + ν + μ conj` on a cover of a torus, the natural reference is `∂bar`, whose kernel and
-cokernel consist of constants, which the deck transformation fixes.
+The hypothesis that $`A` is bijective on the complement of the fixed vectors concerns only the
+complex-linear reference, which can be changed without changing the canonical orientation of $`B`
+({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_congr`). For the normal operator
+$`\bar\partial + \nu + \mu \operatorname{conj}` on a cover of a torus, the natural reference is
+$`\bar\partial`, whose kernel and cokernel consist of constants, which the deck transformation
+fixes.
 
 ## Main results
 
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`:
-  the general statement, for an involution and a complex structure on its `-1`-eigenspace.
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_of_pow_eq_one`: for a
-  symmetry of odd order, the determinant sign of `B` is that of its restriction to the fixed
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`:
+  the general statement, for an involution and a complex structure on its $`-1`-eigenspace.
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_of_pow_eq_one`:
+  for a symmetry of odd order, the determinant sign of $`B` is that of its restriction to the fixed
   vectors.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893 (the determinant signs of multiply covered tori).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (orientations of determinant lines through
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (orientations of determinant lines through
   the complex-linear part).
 -/
 
@@ -92,15 +98,17 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {J : AlmostComplexStructure E} {J' : AlmostComplexStructure F} {A B : E →L[ℝ] F}
 
-/-- **The determinant sign on the fixed part of an involution with a complex complement.** Let
-`A` be a Fredholm operator intertwining the almost complex structures `J` and `J'`, and `B` an
-operator with `B - A` compact, both intertwining the involutions `τE` and `τF`, which commute with
-`J` and `J'`. Let `KE`, `KF` be continuous linear maps commuting with `τE`, `τF`, with
-`A ∘ KE = KF ∘ A` and `B ∘ KE = KF ∘ B`, which square to `-1` on the `-1`-eigenspaces of `τE` and
-`τF`. If the restrictions of `A` and `B` to the `-1`-eigenspaces are bijective, for instance if
-`A` and `B` are bijective (`ContinuousLinearMap.restrictEigenspace_bijective`), the determinant
-sign of the canonical orientation of `B` is that of its restriction to the `1`-eigenspaces, built
-from the restriction of `A`. -/
+/-- *The determinant sign on the fixed part of an involution with a complex complement.* Let
+{lean}`A` be a Fredholm operator intertwining the almost complex structures {lean}`J` and
+{lean}`J'`, and {lean}`B` an operator with $`B - A` compact, both intertwining the involutions
+{lean}`τE` and {lean}`τF`, which commute with {lean}`J` and {lean}`J'`. Let {lean}`KE`, {lean}`KF`
+be continuous linear maps commuting with {lean}`τE`, {lean}`τF`, with {lean}`A ∘ KE = KF ∘ A` and
+{lean}`B ∘ KE = KF ∘ B`, which square to $`-1` on the $`-1`-eigenspaces of {lean}`τE` and
+{lean}`τF`. If the restrictions of {lean}`A` and {lean}`B` to the $`-1`-eigenspaces are bijective,
+for instance if {lean}`A` and {lean}`B` are bijective
+({name}`ContinuousLinearMap.restrictEigenspace_bijective`), the determinant sign of the canonical
+orientation of {lean}`B` is that of its restriction to the $`1`-eigenspaces, built from the
+restriction of {lean}`A`. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one
     {τE KE : E →L[ℝ] E} {τF KF : F →L[ℝ] F} (hτE : Function.Involutive τE)
     (hτF : Function.Involutive τF) (hJE : ∀ x, τE (J x) = J (τE x))
@@ -159,14 +167,16 @@ theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEi
   exact hBm.detLineSign_canonicalDetLineOrientation_of_forall_bijective hBFm hK₀ fun t _ ↦ by
     rwa [sub_self, smul_zero, add_zero]
 
-/-- **The determinant sign under a symmetry of odd order.** Let `σE`, `σF` be continuous linear
-endomorphisms with `σ ^ n = 1` for an odd `n`, commuting with the almost complex structures `J` and
-`J'`, let `A` be a Fredholm operator intertwining `J` and `J'`, and `B` an operator with `B - A`
-compact, both intertwining `σE` and `σF`. Let `τ = 2 e(σ) - 1` be the cyclic reflection
-(`TauCeti.cyclicReflectionPoly`), whose `1`-eigenvectors are the vectors fixed by `σ`
-(`TauCeti.eigenspace_aeval_cyclicReflectionPoly_one`). If `A` and `B` are bijective on the
-`-1`-eigenspaces of `τ`, the determinant sign of the canonical orientation of `B` is that of its
-restriction to the `1`-eigenspaces of `τ`, built from the restriction of `A`. -/
+/-- *The determinant sign under a symmetry of odd order.* Let {lean}`σE`, {lean}`σF` be continuous
+linear endomorphisms with $`\sigma^n = 1` for an odd {lean}`n`, commuting with the almost complex
+structures {lean}`J` and {lean}`J'`, let {lean}`A` be a Fredholm operator intertwining {lean}`J` and
+{lean}`J'`, and {lean}`B` an operator with $`B - A` compact, both intertwining {lean}`σE` and
+{lean}`σF`. Let $`\tau = 2 e(\sigma) - 1` be the cyclic reflection
+({name}`TauCeti.cyclicReflectionPoly`), whose $`1`-eigenvectors are the vectors fixed by $`\sigma`
+({name}`TauCeti.eigenspace_aeval_cyclicReflectionPoly_one`). If {lean}`A` and {lean}`B` are
+bijective on the $`-1`-eigenspaces of $`\tau`, the determinant sign of the canonical orientation of
+{lean}`B` is that of its restriction to the $`1`-eigenspaces of $`\tau`, built from the restriction
+of {lean}`A`. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_of_pow_eq_one {n : ℕ}
     (hn : Odd n) {σE : E →L[ℝ] E} {σF : F →L[ℝ] F} (hσE : σE ^ n = 1) (hσF : σF ^ n = 1)
     (hJE : ∀ x, σE (J x) = J (σE x)) (hJF : ∀ y, σF (J' y) = J' (σF y))

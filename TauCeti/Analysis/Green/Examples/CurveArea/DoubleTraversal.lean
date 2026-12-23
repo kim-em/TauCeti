@@ -8,11 +8,14 @@ module
 public import TauCeti.Analysis.Green.Examples.CurveArea.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
+set_option doc.verso true
+
 /-!
 # A circle traversed twice
 
-Traversing `circleMap` over `[0,4π]` doubles the actual generalized winding number off the circle,
-and hence doubles its integrable winding weight. Both signed-area integrals have value `2π R²`.
+Traversing {name}`circleMap` over $`[0,4\pi]` doubles the actual generalized winding number off the
+circle, and hence doubles its integrable winding weight. Both signed-area integrals have value
+$`2\pi R^2`.
 -/
 
 public section

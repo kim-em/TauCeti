@@ -8,40 +8,46 @@ module
 public import TauCeti.Analysis.Fredholm.Spectral.CommonDomain
 public import TauCeti.Analysis.Fredholm.Spectral.Prod
 import TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral flow on a common domain of a direct sum
 
-Let `ι₁ : D₁ →L H₁` and `ι₂ : D₂ →L H₂` be compact operators from Banach spaces into Hilbert
-spaces, and let `A₁ : ℝ → (D₁ →L H₁)` and `A₂ : ℝ → (D₂ →L H₂)` be continuous paths of operators
-symmetric through `ι₁` and `ι₂`, each with some invertible shift, as in
-`TauCeti.Analysis.Fredholm.Spectral.CommonDomain`. Their direct sum is the path
-`t ↦ A₁ t ⊕ A₂ t` of operators from the common domain `WithLp 2 (D₁ × D₂)` into the Hilbert direct
-sum `WithLp 2 (H₁ × H₂)`, embedded by the compact operator `ι₁ ⊕ ι₂`
-(`ContinuousLinearMap.withLpProdMap`). This file proves that the spectral flow
-`TauCeti.domainSpectralFlow` is additive under this direct sum.
+Let $`\iota_1 : D_1 \to L H_1` and $`\iota_2 : D_2 \to L H_2` be compact operators from Banach
+spaces into Hilbert spaces, and let $`A_1 : \mathbb{R} \to (D_1 \to L H_1)` and
+$`A_2 : \mathbb{R} \to (D_2 \to L H_2)` be continuous paths of operators symmetric through
+$`\iota_1` and $`\iota_2`, each with some invertible shift, as in
+{module}`TauCeti.Analysis.Fredholm.Spectral.CommonDomain`. Their direct sum is the path
+$`t \mapsto A_1 t \oplus A_2 t` of operators from the common domain
+{forward_lean}`WithLp 2 (D₁ × D₂)` into the Hilbert direct sum {forward_lean}`WithLp 2 (H₁ × H₂)`,
+embedded by the compact operator $`\iota_1 \oplus \iota_2`
+({name}`ContinuousLinearMap.withLpProdMap`). This file proves that the spectral flow
+{name}`TauCeti.domainSpectralFlow` is additive under this direct sum.
 
-A shift `c (ι₁ ⊕ ι₂) - (A₁ t ⊕ A₂ t)` is the block sum of the shifts `c ιᵢ - Aᵢ t`, so it is
-invertible exactly when both are, and then its shifted resolvent transform is the block sum of
-theirs (`ContinuousLinearMap.shiftedResolventTransform_withLpProdMap`). Hence, over an interval
+A shift $`c (\iota_1 \oplus \iota_2) - (A_1 t \oplus A_2 t)` is the block sum of the shifts
+$`c \iota_i - A_i t`, so it is invertible exactly when both are, and then its shifted resolvent
+transform is the block sum of theirs
+({forward}`ContinuousLinearMap.shiftedResolventTransform_withLpProdMap`). Hence, over an interval
 with a shift admissible for the direct sum, the shift is admissible for both summands and the
-spectral flow of the transforms of the direct sum is the sum of theirs, by additivity of the
-bounded spectral flow (`TauCeti.spectralFlow_withLpProdMap`). So the sum of spectral flow
-potentials of `A₁` and `A₂` is a potential of `A₁ ⊕ A₂`. The direct sum also has some invertible
+spectral flow of the transforms of the direct sum is the sum of theirs, by additivity of the bounded
+spectral flow ({name}`TauCeti.spectralFlow_withLpProdMap`). So the sum of spectral flow potentials
+of $`A_1` and $`A_2` is a potential of $`A_1 \oplus A_2`. The direct sum also has some invertible
 shift at every time: the shifts that fail to be invertible for either summand form a discrete set
-(`ContinuousLinearMap.eventually_isInvertible_smul_sub`).
+({name}`ContinuousLinearMap.eventually_isInvertible_smul_sub`).
 
 ## Main results
 
-* `ContinuousLinearMap.shiftedResolventTransform_withLpProdMap`: the shifted resolvent transform
-  of a block sum is the block sum of the shifted resolvent transforms.
-* `TauCeti.domainSpectralFlow_withLpProdMap`: the spectral flow on a common domain is additive
-  under direct sums.
+* {forward}`ContinuousLinearMap.shiftedResolventTransform_withLpProdMap`: the shifted resolvent
+  transform of a block sum is the block sum of the shifted resolvent transforms.
+* {forward}`TauCeti.domainSpectralFlow_withLpProdMap`: the spectral flow on a common domain is
+  additive under direct sums.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Section 4.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Section 4.
 -/
 
 public section
@@ -57,9 +63,9 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 namespace ContinuousLinearMap
 
-/-- The shifted resolvent transform at a shift `c` of a block sum `A₁ ⊕ A₂`, on the common domain
-embedded by `ι₁ ⊕ ι₂`, is the block sum of the shifted resolvent transforms at `c`, when both
-shifts `c ιᵢ - Aᵢ` are invertible. -/
+/-- The shifted resolvent transform at a shift {lean}`c` of a block sum $`A_1 \oplus A_2`, on the
+common domain embedded by $`\iota_1 \oplus \iota_2`, is the block sum of the shifted resolvent
+transforms at {lean}`c`, when both shifts $`c \iota_i - A_i` are invertible. -/
 theorem shiftedResolventTransform_withLpProdMap {ι₁ A₁ : D₁ →L[𝕜] H₁} {ι₂ A₂ : D₂ →L[𝕜] H₂}
     {c : ℝ} (h₁ : ((c : 𝕜) • ι₁ - A₁).IsInvertible) (h₂ : ((c : 𝕜) • ι₂ - A₂).IsInvertible) :
     (ι₁.withLpProdMap 2 ι₂).shiftedResolventTransform (A₁.withLpProdMap 2 A₂) c =
@@ -86,10 +92,11 @@ variable [CompleteSpace H₁] [CompleteSpace H₂]
   [CompleteSpace D₁] [CompleteSpace D₂]
   {ι₁ : D₁ →L[𝕜] H₁} {ι₂ : D₂ →L[𝕜] H₂} {A₁ : ℝ → D₁ →L[𝕜] H₁} {A₂ : ℝ → D₂ →L[𝕜] H₂}
 
-/-- **The spectral flow on a common domain is additive under direct sums.** For continuous paths
-`A₁` and `A₂` of operators symmetric through compact operators `ι₁` and `ι₂`, each with some
-invertible shift, the spectral flow of the block-diagonal path `t ↦ A₁ t ⊕ A₂ t` on the common
-domain embedded by `ι₁ ⊕ ι₂` is the spectral flow of `A₁` plus that of `A₂`. -/
+/-- *The spectral flow on a common domain is additive under direct sums.* For continuous paths
+{lean}`A₁` and {lean}`A₂` of operators symmetric through compact operators {lean}`ι₁` and
+{lean}`ι₂`, each with some invertible shift, the spectral flow of the block-diagonal path
+$`t \mapsto A_1 t \oplus A_2 t` on the common domain embedded by $`\iota_1 \oplus \iota_2` is the
+spectral flow of {lean}`A₁` plus that of {lean}`A₂`. -/
 theorem domainSpectralFlow_withLpProdMap {a b : ℝ} (hab : a ≤ b) (hι₁ : IsCompactOperator ι₁)
     (hι₂ : IsCompactOperator ι₂) (hA₁ : ContinuousOn A₁ (Icc a b))
     (hA₂ : ContinuousOn A₂ (Icc a b))

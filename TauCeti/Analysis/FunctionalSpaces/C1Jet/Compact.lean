@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Topology.ContinuousMap.Ascoli
 import Mathlib.Topology.MetricSpace.UniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Compact value map for C¹ jets
 

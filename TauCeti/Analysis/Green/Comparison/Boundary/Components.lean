@@ -12,6 +12,8 @@ public import TauCeti.Analysis.Green.Comparison.Area.Image
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Parametrization
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Stokes
 
+set_option doc.verso true
+
 /-!
 # Green on finitely many actual boundary components
 

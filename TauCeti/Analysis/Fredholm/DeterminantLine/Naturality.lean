@@ -7,43 +7,49 @@ module
 
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Transport
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of Fredholm determinant lines and of their orientations
 
-A commuting square `S ∘ e₁ = e₂ ∘ T` of operators, with isomorphisms `e₁` of the sources and `e₂`
-of the targets, induces an isomorphism of determinant lines `det T ≃ det S`
-(`LinearMap.detLineCongr`). This file shows that these isomorphisms are compatible with the
-structure through which the determinant lines of Fredholm operators are compared and oriented:
-stabilizations, kernel charts, coherent families and orientation transport. Orientations of
-determinant lines can therefore be moved between conjugate families of operators, for instance
-between the expressions of a family of operators in two trivializations of a bundle, or along a
-rescaling of the target.
+A commuting square $`S \circ e_1 = e_2 \circ T` of operators, with isomorphisms $`e_1` of the
+sources and $`e_2` of the targets, induces an isomorphism of determinant lines
+$`\det T \simeq \det S` ({name}`LinearMap.detLineCongr`). This file shows that these isomorphisms
+are compatible with the structure through which the determinant lines of Fredholm operators are
+compared and oriented: stabilizations, kernel charts, coherent families and orientation transport.
+Orientations of determinant lines can therefore be moved between conjugate families of operators,
+for instance between the expressions of a family of operators in two trivializations of a bundle, or
+along a rescaling of the target.
 
 The underlying linear algebra is in the files where stabilizations and kernel charts are defined:
 the normalized stabilization isomorphisms are natural
-(`ContinuousLinearMap.detLineStabilizationEquiv_congr`), and so are the kernel charts
-(`ContinuousLinearMap.detLineChartEquiv_detLineCongr_of_comp_eq`), and over `ℝ` a kernel chart
-whose stabilizer and coordinate move continuously is, nearby, a positive multiple of the chart
-with the data frozen (`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`).
+({name}`ContinuousLinearMap.detLineStabilizationEquiv_congr`), and so are the kernel charts
+({name}`ContinuousLinearMap.detLineChartEquiv_detLineCongr_of_comp_eq`), and over $`\mathbb{R}` a
+kernel chart whose stabilizer and coordinate move continuously is, nearby, a positive multiple of
+the chart with the data frozen ({name}`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`).
 
-* **Coherence and transport.** Let `S x ∘ e₁ x = e₂ x ∘ T x` for families of isomorphisms which
-  are continuous in the operator norm. The transport along these squares of a family coherent for
-  `T` is coherent for `S` (`TauCeti.IsDetLineCoherentWithinAt.detLineCongr`,
-  `TauCeti.IsDetLineCoherentOn.detLineCongr`): read on `T x`, a fixed kernel chart of `S x` has the
-  moving stabilizer `(e₂ x)⁻¹ ∘ D₂` and coordinate `q ∘ (e₁ x × 1)`. Hence orientation transport
-  along `S` is orientation transport along `T`, conjugated by the transports along the squares at
-  the two ends (`TauCeti.detLineOrientationTransport_map_detLineCongr`).
-* **Isomorphisms of the target.** For a Fredholm operator `T₀` and a path `A` of isomorphisms of
-  its target, orientation transport along `t ↦ A t ∘ T₀` is the isomorphism of determinant lines
-  induced by `A b ∘ (A a)⁻¹`, whatever the path (`TauCeti.detLineOrientationTransport_comp_left`).
-  For example, the positive block rescaling `(f, η) ↦ (2 f, η / √2)` of the target, joined to the
-  identity through positive block rescalings, carries the orientations of the determinant line of
-  `(-d^*, √2 d⁺)` to those of `(-2 d^*, d⁺)` by the isomorphism of determinant lines it induces.
+* *Coherence and transport.* Let $`S x \circ e_1 x = e_2 x \circ T x` for families of isomorphisms
+  which are continuous in the operator norm. The transport along these squares of a family coherent
+  for $`T` is coherent for $`S` ({forward}`TauCeti.IsDetLineCoherentWithinAt.detLineCongr`,
+  {forward}`TauCeti.IsDetLineCoherentOn.detLineCongr`): read on $`T x`, a fixed kernel chart of
+  $`S x` has the moving stabilizer $`(e_2 x)^{-1} \circ D_2` and coordinate
+  $`q \circ (e_1 x \times 1)`. Hence orientation transport along $`S` is orientation transport along
+  $`T`, conjugated by the transports along the squares at the two ends
+  ({forward}`TauCeti.detLineOrientationTransport_map_detLineCongr`).
+* *Isomorphisms of the target.* For a Fredholm operator $`T_0` and a path $`A` of isomorphisms of
+  its target, orientation transport along $`t \mapsto A t \circ T_0` is the isomorphism of
+  determinant lines induced by $`A b \circ (A a)^{-1}`, whatever the path
+  ({forward}`TauCeti.detLineOrientationTransport_comp_left`). For example, the positive block
+  rescaling $`(f, \eta) \mapsto (2 f, \eta / \sqrt{2})` of the target, joined to the identity
+  through positive block rescalings, carries the orientations of the determinant line of
+  $`(-d^*, \sqrt{2}\, d^{+})` to those of $`(-2 d^*, d^{+})` by the isomorphism of determinant lines
+  it induces.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -67,11 +73,11 @@ variable {E F E' F' X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Compl
 
 variable {S : X → E' →L[ℝ] F'} {e₁ : X → E ≃L[ℝ] E'} {e₂ : X → F ≃L[ℝ] F'}
 
-/-- **Naturality of coherence.** Let `T` be a family of operators continuous within `s` at `x₀`,
-with `T x₀` Fredholm, and let `S x ∘ e₁ x = e₂ x ∘ T x` for families of isomorphisms `e₁` of the
-sources and `e₂` of the targets, continuous within `s` at `x₀`. If `v` is coherent for `T` within
-`s` at `x₀`, then its transport along the squares, `LinearMap.detLineCongr`, is coherent for
-`S`. -/
+/-- *Naturality of coherence.* Let {lean}`T` be a family of operators continuous within {lean}`s` at
+{lean}`x₀`, with {lean}`T x₀` Fredholm, and let $`S x \circ e_1 x = e_2 x \circ T x` for families of
+isomorphisms {lean}`e₁` of the sources and {lean}`e₂` of the targets, continuous within {lean}`s` at
+{lean}`x₀`. If {lean}`v` is coherent for {lean}`T` within {lean}`s` at {lean}`x₀`, then its
+transport along the squares, {name}`LinearMap.detLineCongr`, is coherent for {lean}`S`. -/
 theorem IsDetLineCoherentWithinAt.detLineCongr (hv : IsDetLineCoherentWithinAt T v s x₀)
     (hT : ContinuousWithinAt T s x₀) (hF : IsFredholm (T x₀))
     (he₁ : ContinuousWithinAt (fun x ↦ (e₁ x : E →L[ℝ] E')) s x₀)
@@ -121,10 +127,10 @@ theorem IsDetLineCoherentWithinAt.detLineCongr (hv : IsDetLineCoherentWithinAt T
   rwa [detLineChartEquiv_detLineCongr_of_comp_eq (h x) hx,
     detLineChartEquiv_detLineCongr_of_comp_eq (h x₀) h₀]
 
-/-- **Naturality of continuous orientations.** Let `T` be a family of operators continuous on `s`
-and Fredholm at every point of `s`. Transporting a family coherent for `T` on `s` along squares
-`S x ∘ e₁ x = e₂ x ∘ T x` of families of isomorphisms continuous on `s` gives a family coherent
-for `S` on `s`. -/
+/-- *Naturality of continuous orientations.* Let {lean}`T` be a family of operators continuous on
+{lean}`s` and Fredholm at every point of {lean}`s`. Transporting a family coherent for {lean}`T` on
+{lean}`s` along squares {lean}`S x ∘ e₁ x = e₂ x ∘ T x` of families of isomorphisms continuous on
+{lean}`s` gives a family coherent for {lean}`S` on {lean}`s`. -/
 theorem IsDetLineCoherentOn.detLineCongr (hv : IsDetLineCoherentOn T v s) (hT : ContinuousOn T s)
     (hF : ∀ x ∈ s, IsFredholm (T x)) (he₁ : ContinuousOn (fun x ↦ (e₁ x : E →L[ℝ] E')) s)
     (he₂ : ContinuousOn (fun x ↦ (e₂ x : F →L[ℝ] F')) s)
@@ -146,10 +152,11 @@ variable {E F E' F' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Complet
   {T : ℝ → E →L[ℝ] F} {S : ℝ → E' →L[ℝ] F'} {e₁ : ℝ → E ≃L[ℝ] E'} {e₂ : ℝ → F ≃L[ℝ] F'}
   {a b : ℝ}
 
-/-- **Naturality of orientation transport.** Let `S t ∘ e₁ t = e₂ t ∘ T t` along paths of
-isomorphisms `e₁` of the sources and `e₂` of the targets, continuous between `a` and `b`. Then
-transporting an orientation along `S` from `a` to `b` is transporting it along `T`, conjugated by
-the transports of determinant lines along the squares at `a` and at `b`. -/
+/-- *Naturality of orientation transport.* Let $`S t \circ e_1 t = e_2 t \circ T t` along paths of
+isomorphisms {lean}`e₁` of the sources and {lean}`e₂` of the targets, continuous between {lean}`a`
+and {lean}`b`. Then transporting an orientation along {lean}`S` from {lean}`a` to {lean}`b` is
+transporting it along {lean}`T`, conjugated by the transports of determinant lines along the squares
+at {lean}`a` and at {lean}`b`. -/
 theorem detLineOrientationTransport_map_detLineCongr (hT : ContinuousOn T (uIcc a b))
     (hF : ∀ t ∈ uIcc a b, IsFredholm (T t)) (hS : ContinuousOn S (uIcc a b))
     (hFS : ∀ t ∈ uIcc a b, IsFredholm (S t))
@@ -168,9 +175,10 @@ theorem detLineOrientationTransport_map_detLineCongr (hT : ContinuousOn T (uIcc 
     Module.Ray.map_apply]
   exact detLineOrientationTransport_rayOfNeZero hS hFS (hv.detLineCongr hT hF he₁ he₂ h)
 
-/-- **Transport along a path of target isomorphisms.** For a Fredholm operator `T₀` and a path
-`A` of isomorphisms of its target, transporting an orientation along `t ↦ A t ∘ T₀` from `a` to
-`b` is the transport of determinant lines along `A b ∘ (A a)⁻¹`. -/
+/-- *Transport along a path of target isomorphisms.* For a Fredholm operator {lean}`T₀` and a path
+{lean}`A` of isomorphisms of its target, transporting an orientation along
+$`t \mapsto A t \circ T_0` from {lean}`a` to {lean}`b` is the transport of determinant lines along
+$`A b \circ (A a)^{-1}`. -/
 theorem detLineOrientationTransport_comp_left {T₀ : E →L[ℝ] F} (hT₀ : IsFredholm T₀)
     {A : ℝ → F ≃L[ℝ] F'} (hA : ContinuousOn (fun t ↦ (A t : F →L[ℝ] F')) (uIcc a b))
     (o : Module.Ray ℝ (T₀ : E →ₗ[ℝ] F).detLine) :

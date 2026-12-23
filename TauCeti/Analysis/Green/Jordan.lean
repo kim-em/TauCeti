@@ -12,29 +12,37 @@ public import TauCeti.LinearAlgebra.Trace.Complex
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import TauCeti.Analysis.Green.Winding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green's theorem and flux for simple closed absolutely continuous curves
 
 Combining the Jordan index theorem
-(`TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Jordan.Basic`) with the winding-weighted
-Green theorem (`TauCeti.Green.green_ac_winding`) yields Green's curl and flux-divergence formulas
-for an arbitrary simple closed absolutely continuous curve `γ` on `[a, b]` (`a < b`, `γ a = γ b`,
-`InjOn γ (Ico a b)`), with **no supplied index hypothesis**: the orientation sign
-`TauCeti.Contour.jordanSign γ a b ∈ {1, -1}` is a conclusion of simplicity.
+({module}`TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Jordan.Basic`) with the
+winding-weighted Green theorem ({name}`TauCeti.Green.green_ac_winding`) yields Green's curl and
+flux-divergence formulas for an arbitrary simple closed absolutely continuous curve $`\gamma` on
+$`[a, b]` ($`a < b`, $`\gamma a = \gamma b`,
+$`\operatorname{InjOn}(\gamma, \operatorname{Ico}(a, b))`), with *no supplied index hypothesis*: the
+orientation sign {forward_lean}`TauCeti.Contour.jordanSign γ a b ∈ ({1, -1} : Set ℤ)` is a
+conclusion of simplicity.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.windingWeight_eq_indicator_jordanSign`: the winding weight of a
-  simple closed AC curve is the indicator of `filledHull C \ C` times `jordanSign γ a b`.
-* `TauCeti.Green.green_ac_jordan`: circulation around a simple closed AC curve equals
-  `jordanSign γ a b` times the integral of `curl P Q` over `filledHull C \ C`, with both
-  integrabilities deduced automatically.
-* `TauCeti.Green.green_ac_flux_jordan`: flux-divergence form for a simple closed AC curve.
-* `AbsolutelyContinuousOnInterval.integrableOn_filledHull_sdiff_trace_fderiv`,
-  `AbsolutelyContinuousOnInterval.intervalIntegrable_inner_jordanSign_smul_I_mul_deriv`, and
-  `AbsolutelyContinuousOnInterval.setIntegral_filledHull_sdiff_trace_fderiv_eq`: trace-divergence
-  and normal-flux form of Green's theorem for a `C¹` vector field `φ : ℂ → ℂ`.
+* {forward}`AbsolutelyContinuousOnInterval.windingWeight_eq_indicator_jordanSign`: the winding
+  weight of a simple closed AC curve is the indicator of $`\operatorname{filledHull}(C) \setminus C`
+  times $`\operatorname{jordanSign}(\gamma, a, b)`.
+* {forward}`TauCeti.Green.green_ac_jordan`: circulation around a simple closed AC curve equals
+  $`\operatorname{jordanSign}(\gamma, a, b)` times the integral of
+  {forward_lean (ns := TauCeti.Green)}`curl P Q` over $`\operatorname{filledHull}(C) \setminus C`,
+  with both integrabilities deduced automatically.
+* {forward}`TauCeti.Green.green_ac_flux_jordan`: flux-divergence form for a simple closed AC curve.
+* {forward}`AbsolutelyContinuousOnInterval.integrableOn_filledHull_sdiff_trace_fderiv`,
+  {forward}`AbsolutelyContinuousOnInterval.intervalIntegrable_inner_jordanSign_smul_I_mul_deriv`,
+  and {forward}`AbsolutelyContinuousOnInterval.setIntegral_filledHull_sdiff_trace_fderiv_eq`:
+  trace-divergence and normal-flux form of Green's theorem for a $`C^1` vector field
+  $`\varphi : \mathbb{C} \to \mathbb{C}`.
 -/
 
 public section
@@ -45,9 +53,9 @@ open MeasureTheory Set
 
 namespace TauCeti.Green
 
-/-- For a simple closed absolutely continuous curve on `[a, b]` (`a < b`), the winding weight is
-`Contour.jordanSign γ a b` times the indicator of the bounded inside
-`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
+/-- For a simple closed absolutely continuous curve on $`[a, b]` ($`a < b`), the winding weight is
+{lean}`Contour.jordanSign γ a b` times the indicator of the bounded inside
+{lean}`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.windingWeight_eq_indicator_jordanSign
     {γ : ℝ → ℂ} {a b : ℝ} (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) :
@@ -57,10 +65,10 @@ theorem _root_.AbsolutelyContinuousOnInterval.windingWeight_eq_indicator_jordanS
   hγ.windingWeight_eq_indicator_of_index hclosed (Contour.jordanSign γ a b) fun _ hz ↦
     hγ.windingNumber_eq_jordanSign_of_mem_filledHull_sdiff hab hclosed hinj hz
 
-/-- **Green's theorem for a simple closed absolutely continuous curve:** with no supplied index
+/-- *Green's theorem for a simple closed absolutely continuous curve:* with no supplied index
 hypothesis, both the boundary circulation and the interior curl are integrable and the circulation
-equals `Contour.jordanSign γ a b ∈ {1, -1}` times the integral of `curl P Q` over the bounded inside
-`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
+equals {lean}`Contour.jordanSign γ a b ∈ ({1, -1} : Set ℤ)` times the integral of {lean}`curl P Q`
+over the bounded inside {lean}`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
 theorem green_ac_jordan {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ} {P Q : ℂ → ℝ}
     (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hinj : InjOn γ (Ico a b)) (hU : IsOpen U) (hregion : filledHull (γ '' uIcc a b) ⊆ U)
@@ -93,9 +101,9 @@ theorem green_ac_jordan {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ} {P Q : ℂ 
   refine ⟨h.1, hint, ?_⟩
   rw [h.2.2, hw, setIntegral_indicator hD, inter_eq_right.mpr hDU, integral_const_mul]
 
-/-- **Flux-divergence form of Green's theorem for a simple closed absolutely continuous curve:**
-the boundary integral of `X dy - Y dx` equals `Contour.jordanSign γ a b ∈ {1, -1}` times the
-divergence integral over `filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
+/-- *Flux-divergence form of Green's theorem for a simple closed absolutely continuous curve:* the
+boundary integral of $`X\,dy - Y\,dx` equals {lean}`Contour.jordanSign γ a b ∈ ({1, -1} : Set ℤ)`
+times the divergence integral over {lean}`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
 theorem green_ac_flux_jordan {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ} {X Y : ℂ → ℝ}
     (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hinj : InjOn γ (Ico a b)) (hU : IsOpen U) (hregion : filledHull (γ '' uIcc a b) ⊆ U)
@@ -178,8 +186,9 @@ private theorem integrableOn_and_setIntegral_filledHull_sdiff_trace_fderiv {W : 
     simp_rw [hpt, intervalIntegral.integral_const_mul]
     rw [← setIntegral_congr_fun hD htr, hflux.2.2, ← mul_assoc, hσsq, one_mul]
 
-/-- The divergence `tr(Dφ)` of a `C¹` vector field on an open neighbourhood of
-`filledHull (γ '' uIcc a b)` is integrable on `filledHull (γ '' uIcc a b) \ γ '' uIcc a b`. -/
+/-- The divergence $`\operatorname{tr}(D\varphi)` of a $`C^1` vector field on an open neighbourhood
+of $`\operatorname{filledHull}(\gamma '' \operatorname{uIcc}(a, b))` is integrable on
+{lean}`TauCeti.filledHull (γ '' uIcc a b) \ γ '' uIcc a b`. -/
 theorem integrableOn_filledHull_sdiff_trace_fderiv {W : Set ℂ} {φ : ℂ → ℂ}
     (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hinj : InjOn γ (Ico a b)) (hW : IsOpen W)
@@ -188,9 +197,10 @@ theorem integrableOn_filledHull_sdiff_trace_fderiv {W : Set ℂ} {φ : ℂ → �
       (TauCeti.filledHull (γ '' uIcc a b) \ γ '' uIcc a b) :=
   (hγ.integrableOn_and_setIntegral_filledHull_sdiff_trace_fderiv hab hclosed hinj hW hregion hφ).1
 
-/-- Along a simple closed absolutely continuous curve `γ`, the normal flux integrand
-`⟪φ (γ t), -(jordanSign γ a b : ℝ) • (I * deriv γ t)⟫` is interval-integrable on `[a, b]` for any
-`C¹` vector field `φ` on an open neighbourhood of `filledHull (γ '' uIcc a b)`. -/
+/-- Along a simple closed absolutely continuous curve {lean}`γ`, the normal flux integrand
+$`\langle \varphi(\gamma(t)), -\operatorname{jordanSign}(\gamma, a, b) \cdot (I \cdot \operatorname{deriv}(\gamma)(t)) \rangle`
+is interval-integrable on $`[a, b]` for any $`C^1` vector field {lean}`φ` on an open neighbourhood
+of $`\operatorname{filledHull}(\gamma '' \operatorname{uIcc}(a, b))`. -/
 theorem intervalIntegrable_inner_jordanSign_smul_I_mul_deriv {W : Set ℂ} {φ : ℂ → ℂ}
     (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hinj : InjOn γ (Ico a b)) (hW : IsOpen W)
@@ -200,9 +210,11 @@ theorem intervalIntegrable_inner_jordanSign_smul_I_mul_deriv {W : Set ℂ} {φ :
       volume a b :=
   (hγ.integrableOn_and_setIntegral_filledHull_sdiff_trace_fderiv hab hclosed hinj hW hregion hφ).2.1
 
-/-- **Divergence-flux form of Green's theorem for a simple closed absolutely continuous curve.**
-For any `C¹` vector field `φ : ℂ → ℂ` on an open neighbourhood `W` of `filledHull (γ '' uIcc a b)`,
-`∫_{filledHull C \ C} tr(Dφ) = ∫ₐᵇ ⟪φ (γ t), -(jordanSign γ a b : ℝ) • (I * deriv γ t)⟫`. -/
+/-- *Divergence-flux form of Green's theorem for a simple closed absolutely continuous curve.* For
+any $`C^1` vector field $`\varphi : \mathbb{C} \to \mathbb{C}` on an open neighbourhood {lean}`W` of
+$`\operatorname{filledHull}(\gamma '' \operatorname{uIcc}(a, b))`,
+$`\int_{\operatorname{filledHull}(C) \setminus C} \operatorname{tr}(D\varphi) = \int_a^b \langle \varphi(\gamma(t)), -\operatorname{jordanSign}(\gamma, a, b) \cdot (I \cdot \operatorname{deriv}(\gamma)(t)) \rangle`.
+-/
 theorem setIntegral_filledHull_sdiff_trace_fderiv_eq {W : Set ℂ} {φ : ℂ → ℂ}
     (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hinj : InjOn γ (Ico a b)) (hW : IsOpen W)

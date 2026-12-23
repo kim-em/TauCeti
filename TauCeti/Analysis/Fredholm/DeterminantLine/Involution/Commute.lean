@@ -6,65 +6,70 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Involution.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex orientations for two commuting almost complex structures
 
-Let `J` and `K` be commuting almost complex structures on a real Banach space `E`, and `J'` and
-`K'` commuting almost complex structures on `F`. An operator `A : E →L F` complex linear for both
-pairs, `A ∘ J = J' ∘ A` and `A ∘ K = K' ∘ A`, has two complex orientations of its determinant line
-`det A = det (ker A) ⊗ (det (coker A))^*`, one for each pair. This file compares them.
+Let $`J` and $`K` be commuting almost complex structures on a real Banach space $`E`, and $`J'` and
+$`K'` commuting almost complex structures on $`F`. An operator $`A : E \to L F` complex linear for
+both pairs, $`A \circ J = J' \circ A` and $`A \circ K = K' \circ A`, has two complex orientations of
+its determinant line $`\det A = \det(\ker A) \otimes (\det(\operatorname{coker} A))^*`, one for each
+pair. This file compares them.
 
-The composites `σE = J K` and `σF = J' K'` are involutions commuting with all four structures,
-and `A` intertwines them. On the `-1`-eigenspace of `σE` the two structures agree, `K = J`, and
-on the `1`-eigenspace they are opposite, `K = -J`; likewise on `F`. Splitting `A` along the
-eigenspaces into `A₊ ⊕ A₋` (`ContinuousLinearMap.detLineEigenspaceEquiv`) splits both complex
-orientations
-(`TauCeti.IsComplexLinearMap.isComplexPositiveDetLine_detLineEigenspaceEquiv_symm_tmul`).
-They therefore agree on `det A₋`, while on `det A₊` they differ by the sign of the identity viewed
-as a conjugate-linear map, `(-1) ^ (k₊ + c₊)` with `k₊` and `c₊` the complex dimensions of the
-kernel and cokernel of `A₊`
-(`TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_neg_neg`). Hence a complex
-positive element `z` of `det A` for `J` and `J'` gives the complex positive element
-`(-1) ^ (k₊ + c₊) • z` for `K` and `K'`
-(`TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_of_commute`): the two
-complex orientations differ by `(-1)` to the complex index of `A₊`.
+The composites $`\sigma_E = J K` and $`\sigma_F = J' K'` are involutions commuting with all four
+structures, and $`A` intertwines them. On the $`-1`-eigenspace of $`\sigma_E` the two structures
+agree, $`K = J`, and on the $`1`-eigenspace they are opposite, $`K = -J`; likewise on $`F`.
+Splitting $`A` along the eigenspaces into $`A_+ \oplus A_-`
+({name}`ContinuousLinearMap.detLineEigenspaceEquiv`) splits both complex orientations
+({name}`TauCeti.IsComplexLinearMap.isComplexPositiveDetLine_detLineEigenspaceEquiv_symm_tmul`). They
+therefore agree on $`\det A_-`, while on $`\det A_+` they differ by the sign of the identity viewed
+as a conjugate-linear map, $`(-1)^{k_+ + c_+}` with $`k_+` and $`c_+` the complex dimensions of the
+kernel and cokernel of $`A_+`
+({name}`TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_neg_neg`). Hence a
+complex positive element $`z` of $`\det A` for $`J` and $`J'` gives the complex positive element
+$`(-1)^{k_+ + c_+} \cdot z` for $`K` and $`K'`
+({forward}`TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_of_commute`): the
+two complex orientations differ by $`(-1)` to the complex index of $`A_+`.
 
-This is the comparison needed to orient the determinant line of an operator invariant under a
-circle action through its Fourier modes. On the sum of the `n`-th and `-n`-th Fourier modes,
-`n ≠ 0`, of sections over `S¹ × Y`, the rescaled derivative `n⁻¹ ∂_s` is an almost complex
-structure, and it commutes with every `s`-independent almost complex structure `J` of the fibres.
-An `s`-independent operator complex linear for `J` is complex linear for both, so its restriction
-to the paired modes carries the complex orientation of `J` and that of the mode rotation, and this
+This is the comparison needed to orient the determinant line of an operator invariant under a circle
+action through its Fourier modes. On the sum of the $`n`-th and $`-n`-th Fourier modes, $`n \ne 0`,
+of sections over $`S^1 \times Y`, the rescaled derivative $`n^{-1} \partial_s` is an almost complex
+structure, and it commutes with every $`s`-independent almost complex structure $`J` of the fibres.
+An $`s`-independent operator complex linear for $`J` is complex linear for both, so its restriction
+to the paired modes carries the complex orientation of $`J` and that of the mode rotation, and this
 file computes the sign between them.
 
-The same comparison orients a compact perturbation `B` of `A` that is complex linear for `K`, `K'`
-but not for `J`, `J'`: its canonical orientation, transported from the complex orientation of `A`
-for `J`, `J'`, is `(-1) ^ (k₊ + c₊)` times its complex orientation for `K`, `K'`. This is the case
-of the normal operator `∂bar + ν + μ conj` of a torus twisted by a sign character of a double cover
-that is not pulled back from the base: with `σ` the deck translation, `∂bar + ν` commutes with `σ`
-and `μ conj` anticommutes with it, so the operator is complex linear for `K = -i σ`. When `A₊`
-has index `0` the determinant sign of `B` is then never `-1`.
+The same comparison orients a compact perturbation $`B` of $`A` that is complex linear for $`K`,
+$`K'` but not for $`J`, $`J'`: its canonical orientation, transported from the complex orientation
+of $`A` for $`J`, $`J'`, is $`(-1)^{k_+ + c_+}` times its complex orientation for $`K`, $`K'`. This
+is the case of the normal operator $`\bar\partial + \nu + \mu \operatorname{conj}` of a torus
+twisted by a sign character of a double cover that is not pulled back from the base: with $`\sigma`
+the deck translation, $`\bar\partial + \nu` commutes with $`\sigma` and $`\mu \operatorname{conj}`
+anticommutes with it, so the operator is complex linear for $`K = -i \sigma`. When $`A_+` has index
+$`0` the determinant sign of $`B` is then never $`-1`.
 
 ## Main results
 
-* `TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_of_commute`: the complex
-  orientations of `det A` for `(J, J')` and for `(K, K')` differ by `(-1) ^ (k₊ + c₊)`.
-* `TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_eq_neg_one_pow_smul_of_commute`: the
-  canonical orientation of an operator complex linear for `(K, K')` is `(-1) ^ (k₊ + c₊)` times
-  its complex orientation for `(K, K')`.
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_ne_neg_one_of_comp_eq`: if
-  `B (J (σE x)) = J' (σF (B x))` and the invariant part of `A` has index `0`, the determinant sign
-  of `B` is not `-1`.
+* {forward}`TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_of_commute`: the
+  complex orientations of $`\det A` for $`(J, J')` and for $`(K, K')` differ by $`(-1)^{k_+ + c_+}`.
+* {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_eq_neg_one_pow_smul_of_commute`:
+  the canonical orientation of an operator complex linear for $`(K, K')` is $`(-1)^{k_+ + c_+}`
+  times its complex orientation for $`(K, K')`.
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_ne_neg_one_of_comp_eq`:
+  if $`B(J(\sigma_E(x))) = J'(\sigma_F(B(x)))` and the invariant part of $`A` has index $`0`, the
+  determinant sign of $`B` is not $`-1`.
 
-The algebra of the involutions, that `J K` is an involution commuting with `J` and `K` on whose
-eigenspaces `K = ±J`, and that `A` intertwines `J K` and `J' K'`, is in
-`TauCeti.Geometry.Symplectic.AlmostComplex`.
+The algebra of the involutions, that $`J K` is an involution commuting with $`J` and $`K` on whose
+eigenspaces $`K = \pm J`, and that $`A` intertwines $`J K` and $`J' K'`, is in
+{module}`TauCeti.Geometry.Symplectic.AlmostComplex`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (orientations of determinant lines through
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (orientations of determinant lines through
   the complex-linear part).
 -/
 
@@ -80,15 +85,16 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F] {J K : AlmostComplexStructure E} {J' K' : AlmostComplexStructure F}
   {σE : E →L[ℝ] E} {σF : F →L[ℝ] F}
 
-/-- **The complex orientations of two commuting complex structures.** Let `A` be an operator
-with finite-dimensional kernel and cokernel, complex linear for the almost complex structures `J`,
-`J'` and for `K`, `K'`, where `J` commutes with `K` and `J'` with `K'`. It intertwines
-`σE = J K` and `σF = J' K'` (`TauCeti.IsComplexLinearMap.comp_eq_comp_of_isComplexLinearMap`); let
-`A₊` be its restriction to the `1`-eigenspaces, on whose domain and target `K = -J` and
-`K' = -J'`. Then a complex positive element `z` of the determinant line of `A` for `J`, `J'` gives
-the complex positive element `(-1) ^ (k₊ + c₊) • z` for `K`, `K'`, where `2 k₊` and `2 c₊` are the
-real dimensions of the kernel and the cokernel of `A₊`: the two complex orientations differ by
-`(-1)` to the complex index of `A₊`. -/
+/-- *The complex orientations of two commuting complex structures.* Let {lean}`A` be an operator
+with finite-dimensional kernel and cokernel, complex linear for the almost complex structures
+{lean}`J`, {lean}`J'` and for {lean}`K`, {lean}`K'`, where {lean}`J` commutes with {lean}`K` and
+{lean}`J'` with {lean}`K'`. It intertwines $`\sigma_E = J K` and $`\sigma_F = J' K'`
+({name}`TauCeti.IsComplexLinearMap.comp_eq_comp_of_isComplexLinearMap`); let $`A_+` be its
+restriction to the $`1`-eigenspaces, on whose domain and target $`K = -J` and $`K' = -J'`. Then a
+complex positive element {lean}`z` of the determinant line of {lean}`A` for {lean}`J`, {lean}`J'`
+gives the complex positive element $`(-1)^{k_+ + c_+} \cdot z` for {lean}`K`, {lean}`K'`, where
+$`2 k_+` and $`2 c_+` are the real dimensions of the kernel and the cokernel of $`A_+`: the two
+complex orientations differ by $`(-1)` to the complex index of $`A_+`. -/
 theorem IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_of_commute {A : E →L[ℝ] F}
     {hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)} (hAK : IsComplexLinearMap K K' (A : E →ₗ[ℝ] F))
     [FiniteDimensional ℝ A.ker] [FiniteDimensional ℝ (F ⧸ A.range)] (hJK : ∀ x, J (K x) = K (J x))
@@ -144,20 +150,23 @@ section Canonical
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **The canonical orientation through a second complex structure.** Let `A` be a Fredholm
-operator complex linear for `J`, `J'` and for `K`, `K'`, where `J` commutes with `K` and `J'` with
-`K'`, let `B` differ from `A` by a compact operator, and let `B` be complex linear for `K`, `K'`
-but not necessarily for `J`, `J'`. Then the canonical orientation of `B`, the complex orientation
-of `A` for `J`, `J'` transported along the segment from `A` to `B`
-(`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`), is `(-1) ^ (k₊ + c₊)` times the
-complex orientation of `B` for `K`, `K'`, where `2 k₊` and `2 c₊` are the real dimensions of the
-kernel and the cokernel of the restriction `A₊` of `A` to the `1`-eigenspaces of `σE = J K` and
-`σF = J' K'`, the sign by which the two complex orientations of `A` differ
-(`IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_of_commute`).
+/-- *The canonical orientation through a second complex structure.* Let {lean}`A` be a Fredholm
+operator complex linear for {lean}`J`, {lean}`J'` and for {lean}`K`, {lean}`K'`, where {lean}`J`
+commutes with {lean}`K` and {lean}`J'` with {lean}`K'`, let {lean}`B` differ from {lean}`A` by a
+compact operator, and let {lean}`B` be complex linear for {lean}`K`, {lean}`K'` but not necessarily
+for {lean}`J`, {lean}`J'`. Then the canonical orientation of {lean}`B`, the complex orientation of
+{lean}`A` for {lean}`J`, {lean}`J'` transported along the segment from {lean}`A` to {lean}`B`
+({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`), is $`(-1)^{k_+ + c_+}` times the
+complex orientation of {lean}`B` for {lean}`K`, {lean}`K'`, where $`2 k_+` and $`2 c_+` are the real
+dimensions of the kernel and the cokernel of the restriction $`A_+` of {lean}`A` to the
+$`1`-eigenspaces of $`\sigma_E = J K` and $`\sigma_F = J' K'`, the sign by which the two complex
+orientations of {lean}`A` differ
+({name}`IsComplexLinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_of_commute`).
 
-This orients an operator `∂bar + ν + μ conj` whose antilinear term anticommutes with an involution
-commuting with `∂bar + ν`: with `J` multiplication by `i` and `σE`, `σF` the involutions, the
-structures `K = -J σE` and `K' = -J' σF` make the whole operator complex linear. -/
+This orients an operator $`\bar\partial + \nu + \mu \operatorname{conj}` whose antilinear term
+anticommutes with an involution commuting with $`\bar\partial + \nu`: with {lean}`J` multiplication
+by $`i` and {lean}`σE`, {lean}`σF` the involutions, the structures $`K = -J \sigma_E` and
+$`K' = -J' \sigma_F` make the whole operator complex linear. -/
 theorem IsComplexLinearMap.canonicalDetLineOrientation_eq_neg_one_pow_smul_of_commute
     (hKc : Continuous K) {A B : E →L[ℝ] F} (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F))
     (hAF : A.IsFredholm) (hBA : IsCompactOperator ⇑(B - A))
@@ -197,18 +206,19 @@ theorem IsComplexLinearMap.canonicalDetLineOrientation_eq_neg_one_pow_smul_of_co
   rw [← hcanK]
   exact hA.canonicalDetLineOrientation_eq_units_smul hAK hAF hBA hcomplex
 
-/-- **Operators whose antilinear part anticommutes with an involution have no negative sign.**
-Let `σE`, `σF` be continuous involutions commuting with almost complex structures `J` (continuous)
-and `J'`, let `A` be a Fredholm operator complex linear for `J`, `J'` and intertwining the
-involutions, and let `B` differ from `A` by a compact operator and satisfy
-`B (J (σE x)) = J' (σF (B x))`, as when the antilinear part of `B` anticommutes with the
-involutions and its complex-linear part commutes with them. If the restriction `A₊` of `A` to the
-`1`-eigenspaces of the involutions has kernel and cokernel of the same dimension, the determinant
-sign of the canonical orientation of `B` (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`)
-is not `-1`: it is `1` when `B` is bijective and `0` otherwise. Indeed `B` is complex linear for
-the almost complex structures `-J σE` and `-J' σF`, and its canonical orientation is its complex
+/-- *Operators whose antilinear part anticommutes with an involution have no negative sign.* Let
+{lean}`σE`, {lean}`σF` be continuous involutions commuting with almost complex structures {lean}`J`
+(continuous) and {lean}`J'`, let {lean}`A` be a Fredholm operator complex linear for {lean}`J`,
+{lean}`J'` and intertwining the involutions, and let {lean}`B` differ from {lean}`A` by a compact
+operator and satisfy $`B(J(\sigma_E(x))) = J'(\sigma_F(B(x)))`, as when the antilinear part of
+{lean}`B` anticommutes with the involutions and its complex-linear part commutes with them. If the
+restriction $`A_+` of {lean}`A` to the $`1`-eigenspaces of the involutions has kernel and cokernel
+of the same dimension, the determinant sign of the canonical orientation of {lean}`B`
+({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`) is not $`-1`: it is $`1` when
+{lean}`B` is bijective and $`0` otherwise. Indeed {lean}`B` is complex linear for the almost complex
+structures $`-J \sigma_E` and $`-J' \sigma_F`, and its canonical orientation is its complex
 orientation for them
-(`IsComplexLinearMap.canonicalDetLineOrientation_eq_neg_one_pow_smul_of_commute`). -/
+({name}`IsComplexLinearMap.canonicalDetLineOrientation_eq_neg_one_pow_smul_of_commute`). -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_ne_neg_one_of_comp_eq
     (hJc : Continuous J) (hσE : Function.Involutive σE) (hσF : Function.Involutive σF)
     (hJE : ∀ x, σE (J x) = J (σE x)) (hJF : ∀ y, σF (J' y) = J' (σF y)) {A B : E →L[ℝ] F}

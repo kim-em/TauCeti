@@ -15,12 +15,14 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Convex.Hull
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+
 /-!
 # Affine pullback and invertible changes of planar coordinates
 
-The pullback of `P dx + Q dy` along `z ↦ A z + c` transports circulation along absolutely
-continuous curves. Its curl scales by the signed real determinant of `A`, whereas planar area
-scales by its absolute value. The coordinate interchange has determinant `-1`.
+The pullback of $`P\,dx + Q\,dy` along $`z \mapsto A z + c` transports circulation along absolutely
+continuous curves. Its curl scales by the signed real determinant of $`A`, whereas planar area
+scales by its absolute value. The coordinate interchange has determinant $`-1`.
 -/
 
 public section
@@ -38,11 +40,11 @@ def affineMap (A : ℂ →L[ℝ] ℂ) (c : ℂ) (z : ℂ) : ℂ := A z + c
 @[simp]
 theorem affineMap_apply (A : ℂ →L[ℝ] ℂ) (c z : ℂ) : affineMap A c z = A z + c := (rfl)
 
-/-- The horizontal coefficient of the pullback of `P dx + Q dy`. -/
+/-- The horizontal coefficient of the pullback of $`P\,dx + Q\,dy`. -/
 def affinePullbackP (A : ℂ →L[ℝ] ℂ) (c : ℂ) (P Q : ℂ → ℝ) (z : ℂ) : ℝ :=
   oneForm P Q (affineMap A c z) (A 1)
 
-/-- The vertical coefficient of the pullback of `P dx + Q dy`. -/
+/-- The vertical coefficient of the pullback of $`P\,dx + Q\,dy`. -/
 def affinePullbackQ (A : ℂ →L[ℝ] ℂ) (c : ℂ) (P Q : ℂ → ℝ) (z : ℂ) : ℝ :=
   oneForm P Q (affineMap A c z) (A Complex.I)
 
@@ -72,7 +74,7 @@ theorem oneForm_affinePullback (A : ℂ →L[ℝ] ℂ) (c : ℂ) (P Q : ℂ → 
     affinePullbackP, affinePullbackQ]
   ring
 
-/-- The affine coordinate map has constant derivative `A`. -/
+/-- The affine coordinate map has constant derivative {lean}`A`. -/
 theorem hasFDerivAt_affineMap (A : ℂ →L[ℝ] ℂ) (c z : ℂ) :
     HasFDerivAt (affineMap A c) A z :=
   A.hasFDerivAt.add_const c
@@ -82,7 +84,7 @@ theorem continuous_affineMap (A : ℂ →L[ℝ] ℂ) (c : ℂ) : Continuous (aff
   continuous_iff_continuousAt.2 fun z ↦ (hasFDerivAt_affineMap A c z).continuousAt
 
 /-- Curl transforms by the signed determinant under an affine pullback. Only differentiability
-at the image point is needed, in particular this applies to locally real `C¹` fields. -/
+at the image point is needed, in particular this applies to locally real $`C^1` fields. -/
 theorem curl_affinePullback (A : ℂ →L[ℝ] ℂ) (c : ℂ) {P Q : ℂ → ℝ} {z : ℂ}
     (hP : DifferentiableAt ℝ P (affineMap A c z))
     (hQ : DifferentiableAt ℝ Q (affineMap A c z)) :
@@ -157,7 +159,7 @@ theorem integral_circulationFun_affineMap (A : ℂ →L[ℝ] ℂ) (c : ℂ)
   exact intervalIntegral.integral_congr_ae_restrict
     (circulationFun_affineMap_ae A c P Q hγ)
 
-/-- An invertible affine coordinate map is the translation by `c` after the linear part. -/
+/-- An invertible affine coordinate map is the translation by {lean}`c` after the linear part. -/
 private theorem affineMap_eq_add (A : ℂ ≃L[ℝ] ℂ) (c : ℂ) :
     affineMap A.toContinuousLinearMap c = fun z ↦ c + A z := by
   funext z
@@ -220,8 +222,8 @@ theorem integrableOn_curl_affinePullback_iff (A : ℂ ≃L[ℝ] ℂ) (c : ℂ) {
       curl_affinePullback A.toContinuousLinearMap c (hP z hz) (hQ z hz)) hs]
   exact integrable_smul_iff A.toLinearEquiv.isUnit_det'.ne_zero _
 
-/-- Curl integration transports with the orientation factor `det A / |det A|`. The source
-hypotheses hold, in particular, for fields locally real `C¹` on the affine image. -/
+/-- Curl integration transports with the orientation factor $`\det A / |\det A|`. The source
+hypotheses hold, in particular, for fields locally real $`C^1` on the affine image. -/
 theorem integral_curl_affinePullback (A : ℂ ≃L[ℝ] ℂ) (c : ℂ) {s : Set ℂ}
     (hs : MeasurableSet s) {P Q : ℂ → ℝ}
     (hP : ∀ z ∈ s, DifferentiableAt ℝ P (affineMap A.toContinuousLinearMap c z))

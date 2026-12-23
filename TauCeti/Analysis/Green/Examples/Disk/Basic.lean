@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Green.Examples.Disk.Boundary
 public import TauCeti.Analysis.Green.Comparison.Loop
 public import TauCeti.Geometry.Manifold.Orientation.ClosedBall
 
+set_option doc.verso true
+
 /-!
 # Green's theorem on the actual closed-disk manifold
 
@@ -78,7 +80,7 @@ theorem green_unitDisk (P Q : ℂ → ℝ) (hP : ContDiff ℝ 1 P) (hQ : ContDif
     unitDiskBoundaryLoop_injOn e (fun z hz ↦ (he z hz).1) (fun z hz ↦ (he z hz).2)
   simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using h
 
-/-- The area form on the actual counterclockwise disk boundary integrates to `π`. -/
+/-- The area form on the actual counterclockwise disk boundary integrates to $`\pi`. -/
 theorem curveIntegral_unitDisk_area :
     curveIntegral (oneForm Examples.areaP Examples.areaQ)
       (unitDiskBoundaryLoop.map (continuous_subtypeVal.comp continuous_subtypeVal)) =

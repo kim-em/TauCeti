@@ -15,81 +15,88 @@ import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Order.Interval.Basic
 import TauCeti.Topology.Order.Interval.Jumps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular-crossing formula on a compactly embedded common domain
 
-Let `ι : D →L H` be a compact operator from a real Banach space `D` into a real Hilbert space `H`,
-and let `A : ℝ → (D →L H)` be a continuous path of operators symmetric through `ι`,
-`⟪A t x, ι y⟫ = ⟪ι x, A t y⟫`, each with some invertible shift `c₀ ι - A t`. This is how a path of
-unbounded self-adjoint operators with common domain and compact resolvent is given, such as the
-asymptotic operators `J₀ ∂ₜ + S(t)` of the Floer equation with `D = H¹` and `H = L²`. Its spectral
-flow is `TauCeti.domainSpectralFlow ι A a b`.
+Let $`\iota : D \to L H` be a compact operator from a real Banach space $`D` into a real Hilbert
+space $`H`, and let $`A : \mathbb{R} \to (D \to L H)` be a continuous path of operators symmetric
+through $`\iota`, $`\langle A(t)(x), \iota(y) \rangle = \langle \iota(x), A(t)(y) \rangle`, each
+with some invertible shift $`c_0 \iota - A t`. This is how a path of unbounded self-adjoint
+operators with common domain and compact resolvent is given, such as the asymptotic operators
+$`J_0 \partial_t + S(t)` of the Floer equation with $`D = H^1` and $`H = L^2`. Its spectral flow is
+$`\operatorname{domainSpectralFlow}(\iota, A, a, b)`.
 
-A *crossing* is a time `t` at which `A t` is not injective. If `A` has a derivative `A'` at `t`,
-the **crossing form** at `t` is the quadratic form `x ↦ ⟪A' x, ι x⟫` on the kernel of `A t`
-(`ContinuousLinearMap.domainCrossingForm ι (A t) A'`), and the crossing is *regular* when this
-form is nondegenerate. This file proves **Robbin and Salamon's regular-crossing formula** for this
-spectral flow: if the endpoints `A a` and `A b` are injective and every crossing is regular, there
-are finitely many crossings, and
+A _crossing_ is a time $`t` at which $`A(t)` is not injective. If $`A` has a derivative $`A'` at
+$`t`, the *crossing form* at $`t` is the quadratic form $`x \mapsto \langle A'(x), \iota(x) \rangle`
+on the kernel of $`A(t)` ({forward}`ContinuousLinearMap.domainCrossingForm` applied to $`\iota`,
+$`A(t)` and $`A'`), and the crossing is _regular_ when this form is nondegenerate. This file
+proves *Robbin and Salamon's regular-crossing formula* for this spectral flow: if the endpoints
+$`A(a)` and $`A(b)` are injective and every crossing is regular, there are finitely many crossings,
+and
 
-`domainSpectralFlow ι A a b = ∑ᶠ t ∈ (a, b), (sigPos Γₜ - sigNeg Γₜ)`
+$`\operatorname{domainSpectralFlow}(\iota, A, a, b) = \sum_{t \in (a, b)} (\operatorname{sigPos}(\Gamma_t) - \operatorname{sigNeg}(\Gamma_t))`
 
-(`TauCeti.domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm`), where `Γₜ` is the
-crossing form at `t`. Positive crossings count positively.
+({forward}`TauCeti.domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm`), where
+$`\Gamma_t` is the crossing form at $`t`. Positive crossings count positively.
 
 The formula is reduced to the regular-crossing formula for bounded paths
-(`TauCeti.Analysis.Fredholm.Spectral.RegularCrossings`) through the shifted resolvent transforms
-`τ_c (A t) = c A t (c ι - A t)⁻¹` that define the spectral flow. At a shift `c ≠ 0` with
-`c ι - A t₀` invertible:
+({module -checked}`TauCeti.Analysis.Fredholm.Spectral.RegularCrossings`) through the shifted
+resolvent transforms $`\tau_c (A t) = c A t (c \iota - A t)^{-1}` that define the spectral flow. At
+a shift $`c \ne 0` with $`c \iota - A t_0` invertible:
 
-* the kernel of `τ_c (A t₀)` is `ι (ker A t₀)`
-  (`ContinuousLinearMap.ker_shiftedResolventTransform`);
-* the transforms have derivative `c² ι R A' R` at `t₀`, for `R = (c ι - A t₀)⁻¹`
-  (`HasDerivAt.shiftedResolventTransform`);
-* `x ↦ ι x` identifies the crossing form of `A` at `t₀` with the crossing form of the transforms,
-  `y ↦ ⟪(c² ι R A' R) y, y⟫` on `ker τ_c (A t₀)`
-  (`ContinuousLinearMap.domainCrossingForm_equivalent_crossingForm_shiftedResolventTransform`).
-  For `A x = 0` one has `R (ι x) = c⁻¹ x`, and for `w = R (A' x)` the symmetry of `A t₀` gives
-  `c ⟪ι w, ι x⟫ = ⟪(c ι - A t₀) w, ι x⟫ = ⟪A' x, ι x⟫`.
+* the kernel of $`\tau_c(A(t_0))` is $`\iota(\ker(A, t_0))`
+  ({name}`ContinuousLinearMap.ker_shiftedResolventTransform`);
+* the transforms have derivative $`c^2 \iota R A' R` at $`t_0`, for $`R = (c \iota - A t_0)^{-1}`
+  ({name}`HasDerivAt.shiftedResolventTransform`);
+* $`x \mapsto \iota x` identifies the crossing form of $`A` at $`t_0` with the crossing form of the
+  transforms, $`y \mapsto \langle (c^2 \iota R A' R)(y), y \rangle` on $`\ker(\tau_c, A(t_0))`
+  ({forward}`ContinuousLinearMap.domainCrossingForm_equivalent_crossingForm_shiftedResolventTransform`).
+  For $`A(x) = 0` one has $`R(\iota(x)) = c^{-1} x`, and for $`w = R(A'(x))` the symmetry of
+  $`A t_0` gives
+  $`c \langle \iota(w), \iota(x) \rangle = \langle (c \iota - A(t_0))(w), \iota(x) \rangle = \langle A'(x), \iota(x) \rangle`.
 
-So a regular crossing of `A` is a regular crossing of the transforms, and near it the spectral flow
-of `A` jumps by the signature of its crossing form
-(`TauCeti.eventually_domainSpectralFlow_eq_sigPos_sub_sigNeg_domainCrossingForm`). Regular
-crossings are isolated (`TauCeti.eventually_ker_eq_bot_of_domainCrossingForm_nondegenerate`), and
-an injective `A t` is invertible, since its shifts are invertible exactly when they are injective;
-so a path without crossings has no spectral flow
-(`TauCeti.domainSpectralFlow_eq_zero_of_forall_ker_eq_bot`), and the crossings in `[a, b]` are
-finitely many (`TauCeti.finite_setOf_ker_ne_bot_of_domainCrossingForm`). Since the spectral flow
-is additive under concatenation, it is the sum of its jumps at the crossings
-(`TauCeti.eq_finsum_of_eventually_eq_of_add`).
+So a regular crossing of $`A` is a regular crossing of the transforms, and near it the spectral flow
+of $`A` jumps by the signature of its crossing form
+({forward}`TauCeti.eventually_domainSpectralFlow_eq_sigPos_sub_sigNeg_domainCrossingForm`). Regular
+crossings are isolated
+({forward}`TauCeti.eventually_ker_eq_bot_of_domainCrossingForm_nondegenerate`), and an injective
+$`A(t)` is invertible, since its shifts are invertible exactly when they are injective; so a path
+without crossings has no spectral flow
+({forward}`TauCeti.domainSpectralFlow_eq_zero_of_forall_ker_eq_bot`), and the crossings in $`[a, b]`
+are finitely many ({forward}`TauCeti.finite_setOf_ker_ne_bot_of_domainCrossingForm`). Since the
+spectral flow is additive under concatenation, it is the sum of its jumps at the crossings
+({name}`TauCeti.eq_finsum_of_eventually_eq_of_add`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.domainCrossingForm ι A A'`: the crossing form `x ↦ ⟪A' x, ι x⟫` on the
-  kernel of `A`.
+* {forward}`ContinuousLinearMap.domainCrossingForm` applied to $`\iota`, $`A` and $`A'`: the
+  crossing form $`x \mapsto \langle A'(x), \iota(x) \rangle` on the kernel of $`A`.
 
 ## Main results
 
-* `ContinuousLinearMap.domainCrossingForm_equivalent_crossingForm_shiftedResolventTransform`: the
-  crossing form of `A` is equivalent to that of its shifted resolvent transforms.
-* `ContinuousLinearMap.sigPos_sub_sigNeg_domainCrossingForm_eq_zero_of_ker_eq_bot`: the crossing
-  form of an injective operator has signature `0`.
-* `TauCeti.eventually_domainSpectralFlow_eq_sigPos_sub_sigNeg_domainCrossingForm`: the spectral
-  flow across a regular crossing is the signature of its crossing form.
-* `TauCeti.eventually_ker_eq_bot_of_domainCrossingForm_nondegenerate`: regular crossings are
-  isolated.
-* `TauCeti.domainSpectralFlow_eq_zero_of_forall_ker_eq_bot`: a path without crossings has no
-  spectral flow.
-* `TauCeti.finite_setOf_ker_ne_bot_of_domainCrossingForm`: a path with regular crossings has
-  finitely many crossings.
-* `TauCeti.domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm`: the
+* {forward}`ContinuousLinearMap.domainCrossingForm_equivalent_crossingForm_shiftedResolventTransform`:
+  the crossing form of $`A` is equivalent to that of its shifted resolvent transforms.
+* {forward}`ContinuousLinearMap.sigPos_sub_sigNeg_domainCrossingForm_eq_zero_of_ker_eq_bot`: the
+  crossing form of an injective operator has signature $`0`.
+* {forward}`TauCeti.eventually_domainSpectralFlow_eq_sigPos_sub_sigNeg_domainCrossingForm`: the
+  spectral flow across a regular crossing is the signature of its crossing form.
+* {forward}`TauCeti.eventually_ker_eq_bot_of_domainCrossingForm_nondegenerate`: regular crossings
+  are isolated.
+* {forward}`TauCeti.domainSpectralFlow_eq_zero_of_forall_ker_eq_bot`: a path without crossings has
+  no spectral flow.
+* {forward}`TauCeti.finite_setOf_ker_ne_bot_of_domainCrossingForm`: a path with regular crossings
+  has finitely many crossings.
+* {forward}`TauCeti.domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm`: the
   regular-crossing formula.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Theorem 4.21 (the spectral flow as a sum of crossing signatures) and
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Theorem 4.21 (the spectral flow as a sum of crossing signatures) and
   Section 4 (paths of self-adjoint operators on a compactly embedded common domain).
 -/
 
@@ -103,15 +110,16 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddComm
 
 namespace ContinuousLinearMap
 
-/-- The **crossing form** of an operator `A : D →L H` on a common domain `D`, embedded in `H` by
-`ι`, with respect to a derivative `A'`: the quadratic form `x ↦ ⟪A' x, ι x⟫` on the kernel of `A`.
-For a path `A` of operators symmetric through `ι` with derivative `A'` at a crossing `t₀`, the
-crossing form of `A t₀` and `A'` governs how the eigenvalues of `A t` cross `0` as `t` passes
-`t₀`. -/
+/-- The *crossing form* of an operator $`A : D \to L H` on a common domain {lean}`D`, embedded in
+{lean}`H` by {lean}`ι`, with respect to a derivative {lean}`A'`: the quadratic form
+$`x \mapsto \langle A'(x), \iota(x) \rangle` on the kernel of {lean}`A`. For a path {lean}`A` of
+operators symmetric through {lean}`ι` with derivative {lean}`A'` at a crossing $`t_0`, the crossing
+form of $`A t_0` and {lean}`A'` governs how the eigenvalues of $`A(t)` cross $`0` as $`t` passes
+$`t_0`. -/
 noncomputable def domainCrossingForm (ι A A' : D →L[ℝ] H) : QuadraticForm ℝ A.ker :=
   ((innerSL ℝ).bilinearComp A' ι).toBilinForm.toQuadraticMap.restrict A.ker
 
-/-- The crossing form evaluates `⟪A' x, ι x⟫` on the kernel. -/
+/-- The crossing form evaluates {lean}`⟪A' x, ι x⟫_ℝ` on the kernel. -/
 @[simp]
 theorem domainCrossingForm_apply (ι A A' : D →L[ℝ] H) (x : A.ker) :
     ι.domainCrossingForm A A' x = ⟪A' x, ι x⟫_ℝ := by
@@ -128,8 +136,9 @@ theorem sigPos_sub_sigNeg_domainCrossingForm_eq_zero_of_ker_eq_bot {ι A : D →
 
 variable {ι A A' : D →L[ℝ] H} {c : ℝ}
 
-/-- At an invertible shift `c ι - A` with `c ≠ 0`, `x ↦ ι x` is a linear equivalence from the
-kernel of `A` onto the kernel of the bilinear form of the shifted resolvent transform. -/
+/-- At an invertible shift $`c \iota - A` with $`c \ne 0`, $`x \mapsto \iota x` is a linear
+equivalence from the kernel of {lean}`A` onto the kernel of the bilinear form of the shifted
+resolvent transform. -/
 private noncomputable def kerEquivKerShiftedResolventTransform (h : (c • ι - A).IsInvertible)
     (hc : c ≠ 0) :
     A.ker ≃ₗ[ℝ] (((innerSL ℝ).comp (ι.shiftedResolventTransform A c) : H →L[ℝ] H →L[ℝ] ℝ) :
@@ -144,12 +153,13 @@ private theorem kerEquivKerShiftedResolventTransform_apply (h : (c • ι - A).I
     (kerEquivKerShiftedResolventTransform h hc x : H) = ι x :=
   rfl
 
-/-- **The crossing form of the shifted resolvent transforms.** Let `A` be symmetric through `ι`,
-with `c ι - A` invertible at a shift `c ≠ 0`, and let `R = (c ι - A)⁻¹`. Then `x ↦ ι x` is an
-isometry from the crossing form `x ↦ ⟪A' x, ι x⟫` on the kernel of `A` onto the crossing form
-`y ↦ ⟪(c² ι R A' R) y, y⟫` on the kernel of the shifted resolvent transform `τ_c A`. Here
-`c² ι R A' R` is the derivative of the transforms along a path with derivative `A'`
-(`HasDerivAt.shiftedResolventTransform`). -/
+/-- *The crossing form of the shifted resolvent transforms.* Let {lean}`A` be symmetric through
+{lean}`ι`, with $`c \iota - A` invertible at a shift $`c \ne 0`, and let $`R = (c \iota - A)^{-1}`.
+Then $`x \mapsto \iota x` is an isometry from the crossing form
+$`x \mapsto \langle A'(x), \iota(x) \rangle` on the kernel of {lean}`A` onto the crossing form
+$`y \mapsto \langle (c^2 \iota R A' R)(y), y \rangle` on the kernel of the shifted resolvent
+transform $`\tau_c A`. Here $`c^2 \iota R A' R` is the derivative of the transforms along a path
+with derivative {lean}`A'` ({name}`HasDerivAt.shiftedResolventTransform`). -/
 theorem domainCrossingForm_equivalent_crossingForm_shiftedResolventTransform (hc : c ≠ 0)
     (h : (c • ι - A).IsInvertible) (hsymm : ∀ x y, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) :
     (ι.domainCrossingForm A A').Equivalent
@@ -184,9 +194,9 @@ variable [CompleteSpace D] [CompleteSpace H] {ι : D →L[ℝ] H} {A : ℝ → D
   {A' : D →L[ℝ] H} {t₀ : ℝ}
 
 omit [CompleteSpace H] in
-/-- Around a time `t₀` at which `A` is continuous nearby, symmetric nearby and has an invertible
-shift, a single shift `c ≠ 0` is admissible on a whole ball around `t₀`, on which `A` is
-continuous and symmetric. -/
+/-- Around a time {lean}`t₀` at which {lean}`A` is continuous nearby, symmetric nearby and has an
+invertible shift, a single shift $`c \ne 0` is admissible on a whole ball around {lean}`t₀`, on
+which {lean}`A` is continuous and symmetric. -/
 private theorem exists_ball_isInvertible_smul_sub (hι : IsCompactOperator ι)
     (hA : ∀ᶠ t in 𝓝 t₀, ContinuousAt A t)
     (hsymm : ∀ᶠ t in 𝓝 t₀, ∀ x y, ⟪A t x, ι y⟫_ℝ = ⟪ι x, A t y⟫_ℝ)
@@ -201,11 +211,11 @@ private theorem exists_ball_isInvertible_smul_sub (hι : IsCompactOperator ι)
   obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff_ball.1 (hA.and (hinv.and hsymm))
   exact ⟨c, hc.1.ne', ε, hε, fun t ht ↦ ⟨(hball t ht).1, (hball t ht).2.1, (hball t ht).2.2⟩⟩
 
-/-- At a regular crossing `t₀` of a path continuous and symmetric near `t₀` with an invertible
-shift at `t₀`, a single shift `c ≠ 0` is admissible on a ball around `t₀`, on which `A` is
-continuous and symmetric. The crossing form of `A` at `t₀` is equivalent to that of the shifted
-resolvent transforms at `c`, which is therefore nondegenerate, and these transforms are continuous
-and self-adjoint near `t₀` and Fredholm at `t₀`. -/
+/-- At a regular crossing {lean}`t₀` of a path continuous and symmetric near {lean}`t₀` with an
+invertible shift at {lean}`t₀`, a single shift $`c \ne 0` is admissible on a ball around {lean}`t₀`,
+on which {lean}`A` is continuous and symmetric. The crossing form of {lean}`A` at {lean}`t₀` is
+equivalent to that of the shifted resolvent transforms at $`c`, which is therefore nondegenerate,
+and these transforms are continuous and self-adjoint near {lean}`t₀` and Fredholm at {lean}`t₀`. -/
 private theorem exists_ball_domainCrossingForm_equivalent (hι : IsCompactOperator ι)
     (hA : ∀ᶠ t in 𝓝 t₀, ContinuousAt A t)
     (hsymm : ∀ᶠ t in 𝓝 t₀, ∀ x y, ⟪A t x, ι y⟫_ℝ = ⟪ι x, A t y⟫_ℝ)
@@ -234,11 +244,12 @@ private theorem exists_ball_domainCrossingForm_equivalent (hι : IsCompactOperat
     eventually_of_mem (ball_mem_nhds t₀ hε) (isOpen_ball.continuousOn_iff.1 hτc),
     eventually_of_mem (ball_mem_nhds t₀ hε) hτsa, hτF t₀ (mem_ball_self hε)⟩
 
-/-- **The spectral flow across a regular crossing.** Let `ι` be compact, and let `A` be continuous
-and symmetric through `ι` near `t₀`, with an invertible shift at `t₀` and a derivative `A'` at
-`t₀` whose crossing form `x ↦ ⟪A' x, ι x⟫` on the kernel of `A t₀` is nondegenerate. Then for `a`
-just below and `b` just above `t₀`, the spectral flow of `A` from `a` to `b` is the signature of
-the crossing form. -/
+/-- *The spectral flow across a regular crossing.* Let {lean}`ι` be compact, and let {lean}`A` be
+continuous and symmetric through {lean}`ι` near {lean}`t₀`, with an invertible shift at {lean}`t₀`
+and a derivative {lean}`A'` at {lean}`t₀` whose crossing form
+$`x \mapsto \langle A'(x), \iota(x) \rangle` on the kernel of {lean}`A t₀` is nondegenerate. Then
+for $`a` just below and $`b` just above {lean}`t₀`, the spectral flow of {lean}`A` from $`a` to $`b`
+is the signature of the crossing form. -/
 theorem eventually_domainSpectralFlow_eq_sigPos_sub_sigNeg_domainCrossingForm
     (hι : IsCompactOperator ι) (hA : ∀ᶠ t in 𝓝 t₀, ContinuousAt A t)
     (hsymm : ∀ᶠ t in 𝓝 t₀, ∀ x y, ⟪A t x, ι y⟫_ℝ = ⟪ι x, A t y⟫_ℝ)
@@ -262,9 +273,9 @@ theorem eventually_domainSpectralFlow_eq_sigPos_sub_sigNeg_domainCrossingForm
     (fun t ht ↦ isInvertible_ofReal_smul_sub_iff.2 (hball t (hsub ht)).2.1), hb,
     (QuadraticMap.Equivalent.sigPos_eq ⟨e⟩), (QuadraticMap.Equivalent.sigNeg_eq ⟨e⟩)]
 
-/-- **Regular crossings are isolated.** Under the hypotheses of
-`TauCeti.eventually_domainSpectralFlow_eq_sigPos_sub_sigNeg_domainCrossingForm`, `A t` is
-injective for every `t ≠ t₀` near `t₀`. -/
+/-- *Regular crossings are isolated.* Under the hypotheses of
+{name}`TauCeti.eventually_domainSpectralFlow_eq_sigPos_sub_sigNeg_domainCrossingForm`, $`A(t)` is
+injective for every $`t \ne t_0` near {lean}`t₀`. -/
 theorem eventually_ker_eq_bot_of_domainCrossingForm_nondegenerate (hι : IsCompactOperator ι)
     (hA : ∀ᶠ t in 𝓝 t₀, ContinuousAt A t)
     (hsymm : ∀ᶠ t in 𝓝 t₀, ∀ x y, ⟪A t x, ι y⟫_ℝ = ⟪ι x, A t y⟫_ℝ)
@@ -287,8 +298,8 @@ theorem eventually_ker_eq_bot_of_domainCrossingForm_nondegenerate (hι : IsCompa
   simpa using injective_comp_subtype_ker_of_injective_smul_sub hinv.injective
     (a₁ := ⟨x, hx⟩) (a₂ := 0) (by simp [hιx])
 
-/-- **A path without crossings has no spectral flow.** If every `A t` with `t ∈ [a, b]` is
-injective, the spectral flow of `A` from `a` to `b` vanishes. -/
+/-- *A path without crossings has no spectral flow.* If every $`A(t)` with $`t \in [a, b]` is
+injective, the spectral flow of {lean}`A` from {lean}`a` to {lean}`b` vanishes. -/
 theorem domainSpectralFlow_eq_zero_of_forall_ker_eq_bot (hι : IsCompactOperator ι) {a b : ℝ}
     (hab : a ≤ b) (hA : ContinuousOn A (Icc a b))
     (hsymm : ∀ t ∈ Icc a b, ∀ x y, ⟪A t x, ι y⟫_ℝ = ⟪ι x, A t y⟫_ℝ)
@@ -299,11 +310,11 @@ theorem domainSpectralFlow_eq_zero_of_forall_ker_eq_bot (hι : IsCompactOperator
     exact (isInvertible_iff_injective_of_isInvertible_smul_sub hι hc₀).2
       (LinearMap.ker_eq_bot.1 (hker t ht))
 
-/-- **A path with regular crossings has finitely many crossings.** Let `ι` be compact and `A` a
-continuous path of operators symmetric through `ι` over `[a, b]`, each with an invertible shift,
-and injective at both endpoints. If at every crossing `t ∈ (a, b)`, where `A t` is not injective,
-the path has a derivative `A' t` with nondegenerate crossing form, then the crossings in `[a, b]`
-form a finite set. -/
+/-- *A path with regular crossings has finitely many crossings.* Let {lean}`ι` be compact and
+{lean}`A` a continuous path of operators symmetric through {lean}`ι` over $`[a, b]`, each with an
+invertible shift, and injective at both endpoints. If at every crossing $`t \in (a, b)`, where
+$`A(t)` is not injective, the path has a derivative $`A'(t)` with nondegenerate crossing form, then
+the crossings in $`[a, b]` form a finite set. -/
 theorem finite_setOf_ker_ne_bot_of_domainCrossingForm (hι : IsCompactOperator ι) {a b : ℝ}
     {A' : ℝ → D →L[ℝ] H} (hA : ContinuousOn A (Icc a b))
     (hsymm : ∀ t ∈ Icc a b, ∀ x y, ⟪A t x, ι y⟫_ℝ = ⟪ι x, A t y⟫_ℝ)
@@ -324,15 +335,17 @@ theorem finite_setOf_ker_ne_bot_of_domainCrossingForm (hι : IsCompactOperator �
     exact eventually_ker_eq_bot_of_domainCrossingForm_nondegenerate hι hcont hsymm'
       (h₀ z (Ioo_subset_Icc_self hz')) (hderiv z hz' hnz) (hreg z hz' hnz)
 
-/-- **The regular-crossing formula for the spectral flow on a common domain** (Robbin–Salamon).
-Let `ι : D →L H` be a compact operator from a real Banach space into a real Hilbert space, and
-`A` a continuous path of operators `D →L H` over `[a, b]`, symmetric through `ι`, each with an
-invertible shift `c₀ ι - A t`, and injective (hence invertible) at both endpoints. Suppose that
-every crossing `t ∈ (a, b)`, a time at which `A t` is not injective, is regular: `A` has a
-derivative `A' t` at `t`, and the crossing form `Γₜ : x ↦ ⟪A' t x, ι x⟫` on the kernel of `A t` is
-nondegenerate. Then the spectral flow of `A` is the sum over the crossings of the signatures
-`sigPos Γₜ - sigNeg Γₜ`. Times at which `A t` is injective contribute zero to the sum, and there
-are only finitely many crossings (`TauCeti.finite_setOf_ker_ne_bot_of_domainCrossingForm`). -/
+/-- *The regular-crossing formula for the spectral flow on a common domain* (Robbin–Salamon). Let
+$`\iota : D \to L H` be a compact operator from a real Banach space into a real Hilbert space, and
+{lean}`A` a continuous path of operators $`D \to L H` over $`[a, b]`, symmetric through {lean}`ι`,
+each with an invertible shift $`c_0 \iota - A t`, and injective (hence invertible) at both
+endpoints. Suppose that every crossing $`t \in (a, b)`, a time at which $`A(t)` is not injective, is
+regular: {lean}`A` has a derivative $`A'(t)` at $`t`, and the crossing form
+$`\Gamma_t : x \mapsto \langle A'(t)(x), \iota(x) \rangle` on the kernel of $`A(t)` is
+nondegenerate. Then the spectral flow of {lean}`A` is the sum over the crossings of the signatures
+$`\operatorname{sigPos}(\Gamma_t) - \operatorname{sigNeg}(\Gamma_t)`. Times at which $`A(t)` is
+injective contribute zero to the sum, and there are only finitely many crossings
+({name}`TauCeti.finite_setOf_ker_ne_bot_of_domainCrossingForm`). -/
 theorem domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm
     (hι : IsCompactOperator ι) {a b : ℝ} {A' : ℝ → D →L[ℝ] H} (hab : a ≤ b)
     (hA : ContinuousOn A (Icc a b))

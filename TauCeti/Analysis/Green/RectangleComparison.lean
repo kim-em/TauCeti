@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Integral.DivergenceTheorem
 import TauCeti.Analysis.Calculus.Bilinear
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 
+set_option doc.verso true
+
 /-!
 # Agreement with existing rectangle formulas
 
@@ -57,7 +59,8 @@ theorem integral_rectangle_boundary {a b c e : ℝ} (hab : a < b) (hce : c < e)
   exact ⟨hdx.1, hdy.1, by rw [hdx.2, hdy.2]⟩
 
 /-- Mathlib's rectangle divergence theorem agrees with the actual gauge circulation of
-`-g dx + f dy` on the finite-chain rectangle boundary, including countable derivative exceptions. -/
+$`-g\,dx + f\,dy` on the finite-chain rectangle boundary, including countable derivative exceptions.
+-/
 theorem integral_rectangle_boundary_eq_divergence (f g : ℝ × ℝ → ℝ)
     (f' g' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ) (a b : ℝ × ℝ)
     (hx : a.1 < b.1) (hy : a.2 < b.2) (s : Set (ℝ × ℝ)) (hs : s.Countable)
@@ -82,7 +85,8 @@ theorem integral_rectangle_boundary_eq_divergence (f g : ℝ × ℝ → ℝ)
   ring
 
 /-- Tau Ceti's bilinear rectangle Green formula is the same gauge circulation on the actual
-four-path boundary. The pullback coefficients are `B u (∂x u)` and `B u (∂y u)`. -/
+four-path boundary. The pullback coefficients are $`B(u, \partial_x u)` and $`B(u, \partial_y u)`.
+-/
 theorem integral_rectangle_boundary_eq_bilinear {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ) {u : ℝ × ℝ → V} {a b : ℝ × ℝ}
     (hx : a.1 < b.1) (hy : a.2 < b.2)

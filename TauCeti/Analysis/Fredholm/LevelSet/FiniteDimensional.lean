@@ -10,65 +10,69 @@ public import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Measure.OpenPos
 import TauCeti.Analysis.Calculus.Sard.OutermostStratum
 import TauCeti.MeasureTheory.Measure.LocallyNull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric transversality in finite dimensions: the exceptional parameters are null
 
-Let `f : E × Λ → F` be a parametrized equation between finite-dimensional real normed spaces and
-`U ⊆ E × Λ` any set. A parameter `l` is *regular on `U`* at the level `c`
-(`TauCeti.IsRegularParameterOn`, in `TauCeti.Analysis.Fredholm.LevelSet.GlobalParametric`) when
-the fixed-parameter linearization of `x ↦ f (x, l)` is surjective at every solution `x` with
-`(x, l) ∈ U`. This file proves that the parameters which are not regular on `U` form a set of
-additive Haar measure zero in `Λ`, provided the total linearization is surjective at every solution
-in `U` and `f` is sufficiently smooth there. The regular parameters are then dense.
+Let $`f : E \times \Lambda \to F` be a parametrized equation between finite-dimensional real normed
+spaces and $`U \subseteq E \times \Lambda` any set. A parameter $`l` is _regular on $`U`_ at the
+level $`c` ({name}`TauCeti.IsRegularParameterOn`, in
+{module}`TauCeti.Analysis.Fredholm.LevelSet.GlobalParametric`) when the fixed-parameter
+linearization of $`x \mapsto f (x, l)` is surjective at every solution $`x` with $`(x, l) \in U`.
+This file proves that the parameters which are not regular on $`U` form a set of additive Haar
+measure zero in $`\Lambda`, provided the total linearization is surjective at every solution in $`U`
+and $`f` is sufficiently smooth there. The regular parameters are then dense.
 
 This is the finite-dimensional parametric transversality theorem in its measure-theoretic form
-(Guillemin--Pollack, *Differential Topology*, Chapter 2 §3, the transversality theorem; Hirsch,
-*Differential Topology*, Chapter 3 Theorem 2.7). It is not a special case of
-`TauCeti.isMeagre_setOf_not_isRegularParameter` and its corollary
-`TauCeti.dense_setOf_isRegularParameter`, for two reasons. Those theorems conclude that the
+(Guillemin--Pollack, _Differential Topology_, Chapter 2 §3, the transversality theorem; Hirsch,
+_Differential Topology_, Chapter 3 Theorem 2.7). It is not a special case of
+{name}`TauCeti.isMeagre_setOf_not_isRegularParameter` and its corollary
+{name}`TauCeti.dense_setOf_isRegularParameter`, for two reasons. Those theorems conclude that the
 non-regular parameters are meagre and the regular ones dense, and in finite dimensions meagreness
-neither implies nor is implied by measure zero; the applications here, to the Morse--Smale
-condition for almost every small perturbation of a Morse function, need the measure statement. And
-their hypotheses are imposed at every solution of an equation defined on all of `E × Λ`, while the
-universal equations of those applications are only smooth, and only transverse, on a subset of
+neither implies nor is implied by measure zero; the applications here, to the Morse--Smale condition
+for almost every small perturbation of a Morse function, need the measure statement. And their
+hypotheses are imposed at every solution of an equation defined on all of $`E \times \Lambda`, while
+the universal equations of those applications are only smooth, and only transverse, on a subset of
 their domain.
 
 ## The proof
 
 The local step is the finite-dimensional counterpart of
-`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_not_surjective_levelSetParameterMap`. Near a
-solution with surjective total linearization, `TauCeti.levelSetChart` parametrizes the universal
-level set `{f = c}` by the kernel of the total linearization, and `TauCeti.levelSetParameterMap`,
-the projection to `Λ` read in that chart, is as smooth as `f`. By
-`TauCeti.surjective_fderiv_levelSetParameterMap_iff_of_mem` its critical points are the solutions
-at which the fixed-parameter linearization is not surjective. The Morse--Sard theorem
-`TauCeti.addHaar_image_criticalPoints_eq_zero` makes its critical values near the chart origin a
-null set. The global step is `TauCeti.measure_image_null_of_locally_null`: the exceptional
-parameters are the projection to `Λ` of the non-regular solutions in `U`, a Lindelöf set, and a
-set whose projection is null near each of its points has null projection.
+{name}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_not_surjective_levelSetParameterMap`.
+Near a solution with surjective total linearization, {name}`TauCeti.levelSetChart` parametrizes the
+universal level set $`\{f = c\}` by the kernel of the total linearization, and
+{name}`TauCeti.levelSetParameterMap`, the projection to $`\Lambda` read in that chart, is as smooth
+as $`f`. By {name}`TauCeti.surjective_fderiv_levelSetParameterMap_iff_of_mem` its critical points
+are the solutions at which the fixed-parameter linearization is not surjective. The Morse--Sard
+theorem {name}`TauCeti.addHaar_image_criticalPoints_eq_zero` makes its critical values near the
+chart origin a null set. The global step is {name}`TauCeti.measure_image_null_of_locally_null`: the
+exceptional parameters are the projection to $`\Lambda` of the non-regular solutions in $`U`, a
+Lindelöf set, and a set whose projection is null near each of its points has null projection.
 
 The regularity threshold is the one of the Morse--Sard theorem for the parameter map,
-`n > max (dim - dim Λ, 0)` with `dim = dim E + dim Λ − dim F` the dimension of its source: the
-kernel of the *total* linearization, which has this dimension at every solution by rank--nullity
-since the total linearization is surjective there. This is `n > max (dim E - dim F, 0)`, Smale's
-threshold for the index `dim E - dim F` of the fixed-parameter linearization, as on the
-Sard--Smale route.
+$`n > \max(\dim - \dim \Lambda, 0)` with $`\dim = \dim E + \dim \Lambda - \dim F` the dimension of
+its source: the kernel of the _total_ linearization, which has this dimension at every solution by
+rank--nullity since the total linearization is surjective there. This is
+$`n > \max(\dim E - \dim F, 0)`, Smale's threshold for the index $`\dim E - \dim F` of the
+fixed-parameter linearization, as on the Sard--Smale route.
 
 ## Main results
 
-* `TauCeti.exists_mem_nhds_addHaar_setOf_exists_not_surjective_fderiv_comp_inl_eq_zero`: the local
-  theorem, near one solution.
-* `TauCeti.addHaar_setOf_not_isRegularParameterOn_eq_zero`,
-  `TauCeti.ae_isRegularParameterOn`: the non-regular parameters on a set are null.
-* `TauCeti.dense_setOf_isRegularParameterOn`: the regular parameters are dense.
+* {forward}`TauCeti.exists_mem_nhds_addHaar_setOf_exists_not_surjective_fderiv_comp_inl_eq_zero`:
+  the local theorem, near one solution.
+* {forward}`TauCeti.addHaar_setOf_not_isRegularParameterOn_eq_zero`,
+  {forward}`TauCeti.ae_isRegularParameterOn`: the non-regular parameters on a set are null.
+* {forward}`TauCeti.dense_setOf_isRegularParameterOn`: the regular parameters are dense.
 
 ## References
 
-* V. Guillemin, A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 2 §3.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* V. Guillemin, A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 2 §3.
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 3, Theorem 2.7.
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Appendix A.3.
 -/
 
@@ -86,14 +90,14 @@ variable {E Λ F : Type*}
 
 variable [MeasurableSpace Λ] [BorelSpace Λ] (ν : Measure Λ) [IsAddHaarMeasure ν]
 
-/-- **Local parametric transversality, measure form.** Near a solution `(x, l)` of a
+/-- *Local parametric transversality, measure form.* Near a solution $`(x, l)` of a
 parametrized equation whose total linearization is surjective, the parameters carrying a nearby
 solution at which the fixed-parameter linearization fails to be surjective form a set of additive
 Haar measure zero.
 
-The smoothness order must exceed `max (dim E - dim F, 0)`. This is the Morse--Sard threshold for
+The smoothness order must exceed $`\max(\dim E - \dim F, 0)`. This is the Morse--Sard threshold for
 the local parameter map, whose source is the kernel of the total linearization, of dimension
-`dim E + dim Λ − dim F`, and whose target is `Λ`. -/
+$`\dim E + \dim \Lambda - \dim F`, and whose target is {lean}`Λ`. -/
 theorem exists_mem_nhds_addHaar_setOf_exists_not_surjective_fderiv_comp_inl_eq_zero
     {f : E × Λ → F} {c : F} {n : ℕ∞ω} {x : E} {l : Λ}
     (hcont : ContDiffAt ℝ n f (x, l)) (htotal : Surjective (fderiv ℝ f (x, l)))
@@ -155,13 +159,13 @@ theorem exists_mem_nhds_addHaar_setOf_exists_not_surjective_fderiv_comp_inl_eq_z
   have h := (hW _ hwW).2.1 hs
   rwa [Φ.left_inv hwsource] at h
 
-/-- **Parametric transversality in finite dimensions, measure form.** For a parametrized equation
-between finite-dimensional real normed spaces, the parameters that are not regular on a set `U`
-form a set of additive Haar measure zero, provided the total linearization is surjective at
-every solution in `U` and the smoothness order exceeds `max (dim E - dim F, 0)`, the Morse--Sard
-threshold for the local parameter maps out of the universal level set there.
+/-- *Parametric transversality in finite dimensions, measure form.* For a parametrized equation
+between finite-dimensional real normed spaces, the parameters that are not regular on a set
+{lean}`U` form a set of additive Haar measure zero, provided the total linearization is surjective
+at every solution in {lean}`U` and the smoothness order exceeds $`\max(\dim E - \dim F, 0)`, the
+Morse--Sard threshold for the local parameter maps out of the universal level set there.
 
-The hypotheses are imposed only along the level set `f⁻¹(c)` inside `U`. -/
+The hypotheses are imposed only along the level set $`f^{-1}(c)` inside {lean}`U`. -/
 theorem addHaar_setOf_not_isRegularParameterOn_eq_zero {f : E × Λ → F} {U : Set (E × Λ)}
     {c : F} {n : ℕ∞ω}
     (hcont : ∀ z ∈ U, f z = c → ContDiffAt ℝ n f z)
@@ -191,7 +195,7 @@ theorem addHaar_setOf_not_isRegularParameterOn_eq_zero {f : E × Λ → F} {U : 
   rintro _ ⟨⟨x', l'⟩, ⟨hx'Q, -, hx'c, hx'bad⟩, rfl⟩
   exact ⟨x', hx'Q, hx'c, hx'bad⟩
 
-/-- Almost every parameter is regular on a set `U`, for additive Haar measure. -/
+/-- Almost every parameter is regular on a set {lean}`U`, for additive Haar measure. -/
 theorem ae_isRegularParameterOn {f : E × Λ → F} {U : Set (E × Λ)} {c : F} {n : ℕ∞ω}
     (hcont : ∀ z ∈ U, f z = c → ContDiffAt ℝ n f z)
     (htotal : ∀ z ∈ U, f z = c → Surjective (fderiv ℝ f z))
@@ -200,8 +204,8 @@ theorem ae_isRegularParameterOn {f : E × Λ → F} {U : Set (E × Λ)} {c : F} 
   ae_iff.2 (addHaar_setOf_not_isRegularParameterOn_eq_zero ν hcont htotal hn)
 
 omit [MeasurableSpace Λ] [BorelSpace Λ] in
-/-- The parameters that are regular on a set `U` are dense. The statement needs no measurable
-structure on `Λ`. -/
+/-- The parameters that are regular on a set {lean}`U` are dense. The statement needs no measurable
+structure on {lean}`Λ`. -/
 theorem dense_setOf_isRegularParameterOn {f : E × Λ → F} {U : Set (E × Λ)} {c : F}
     {n : ℕ∞ω} (hcont : ∀ z ∈ U, f z = c → ContDiffAt ℝ n f z)
     (htotal : ∀ z ∈ U, f z = c → Surjective (fderiv ℝ f z))

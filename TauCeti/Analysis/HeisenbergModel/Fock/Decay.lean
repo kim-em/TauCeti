@@ -11,55 +11,61 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.Homogeneous
 import TauCeti.Data.Nat.Factorial.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Integral.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of the Fock matrix coefficients of homogeneous polynomial vectors
 
-Let `ε : ι → ℤˣ` be signs, `v = v_P` the polynomial vector of a polynomial `P` homogeneous of
-degree `d` in the Fock model `𝓕(ε)` of `U(ε)`, `σ ∈ U(ε)` and `y ∈ ℂ^ι`. This file shows that the
-matrix coefficient `⟨v, ϱ(y) ω(σ) v⟩` of the Heisenberg action `ϱ` and the Weil representation `ω`
-decays faster than every power of the Euclidean norm `|y|`: for natural numbers `A ≥ d + |ι|` and
-`n`,
+Let $`\varepsilon : \iota \to \mathbb{Z}^x` be signs, $`v = v_P` the polynomial vector of a
+polynomial $`P` homogeneous of degree $`d` in the Fock model $`\mathcal{F}(\varepsilon)` of
+$`U(\varepsilon)`, $`\sigma \in U(\varepsilon)` and $`y \in \mathbb{C}^{\iota}`. This file shows
+that the matrix coefficient $`\langle v, \varrho(y) \omega(\sigma) v\rangle` of the Heisenberg
+action $`\varrho` and the Weil representation $`\omega` decays faster than every power of the
+Euclidean norm $`|y|`: for natural numbers $`A \ge d + |\iota|` and $`n`,
 
-`|y|^{2n} |⟨v, ϱ(y) ω(σ) v⟩| ≤ (4 (A + n))^n ‖σ‖^{|ι| + 2n} ⟨v, v⟩`,
+$`|y|^{2n} |\langle v, \varrho(y) \omega(\sigma) v\rangle| \le (4 (A + n))^n \|\sigma\|^{|\iota| + 2n} \langle v, v\rangle`,
 
-with `‖σ‖` the operator norm
-(`TauCeti.Fock.norm_toLp_pow_mul_norm_innerSL_heisenbergRep_weilRep_le`).
+with $`\|\sigma\|` the operator norm
+({forward}`TauCeti.Fock.norm_toLp_pow_mul_norm_innerSL_heisenbergRep_weilRep_le`).
 
-The coefficient is an integral of `v(σ⁻¹ z)` against `conj (v (y + z))`, with the multiplier
-`|Δ_∞(σ)| ≤ ‖σ‖^{|ι|}` in front (`TauCeti.ReproducingModel.innerSL_heisenbergRep_weilOp`). Since
-`|y| ≤ ‖σ‖ (|y + z| + |σ⁻¹ z|)`, the weight `|y|^{2n}` is shared between the two factors, and
-Cauchy–Schwarz reduces the bound to the Gaussian moments of `v`. These are computed exactly by
-integration by parts against the Gaussian: `|v(x)|² = |P(ζ(x))|² exp (-|x|²)` with
-`|P(ζ(x))|²` homogeneous of degree `2d` under real scalings, so
-`∫ |x|^{2m} |v(x)|² dμ = ∏_{j < m} (d + |ι| + j) * ∫ |v(x)|² dμ`
-(`TauCeti.Fock.lintegral_enorm_pow_mul_enorm_polyVector_sq`), and the rising factorial of even
-length `2n` is at most `(d + |ι| + n)^{2n}` (`Nat.ascFactorial_two_mul_le_pow_add`).
+The coefficient is an integral of $`v(\sigma^{-1} z)` against $`\operatorname{conj}(v(y + z))`, with
+the multiplier $`|\Delta_{\infty}(\sigma)| \le \|\sigma\|^{|\iota|}` in front
+({name}`TauCeti.ReproducingModel.innerSL_heisenbergRep_weilOp`). Since
+$`|y| \le \|\sigma\| (|y + z| + |\sigma^{-1} z|)`, the weight $`|y|^{2n}` is shared between the two
+factors, and Cauchy–Schwarz reduces the bound to the Gaussian moments of $`v`. These are computed
+exactly by integration by parts against the Gaussian: $`|v(x)|^2 = |P(\zeta(x))|^2 \exp(-|x|^2)`
+with $`|P(\zeta(x))|^2` homogeneous of degree $`2d` under real scalings, so
+$`\int |x|^{2m} |v(x)|^2 \, d\mu = \prod_{j < m} (d + |\iota| + j) \cdot \int |v(x)|^2 \, d\mu`
+({forward}`TauCeti.Fock.lintegral_enorm_pow_mul_enorm_polyVector_sq`), and the rising factorial of
+even length $`2n` is at most $`(d + |\iota| + n)^{2n}`
+({name}`Nat.ascFactorial_two_mul_le_pow_add`).
 
 This decay is what makes a theta series over a lattice without short vectors close to the term of
 its zero vector.
 
 ## Main results
 
-* `TauCeti.Fock.lintegral_enorm_pow_mul_enorm_polyVector_sq`: the Gaussian moments of a
+* {forward}`TauCeti.Fock.lintegral_enorm_pow_mul_enorm_polyVector_sq`: the Gaussian moments of a
   homogeneous polynomial vector.
-* `TauCeti.Fock.norm_toLp_pow_mul_norm_innerSL_heisenbergRep_weilRep_le`: the decay of the matrix
-  coefficients.
+* {forward}`TauCeti.Fock.norm_toLp_pow_mul_norm_innerSL_heisenbergRep_weilRep_le`: the decay of the
+  matrix coefficients.
 
 ## Provenance
 
 The statement and the method, integration by parts against the Gaussian, follow grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`New.Fock.norm_fockInner_realHeisenbergOp_le` in
-`src/New/OneLift/ComparisonOperator/ThetaKernelEstimates.lean`. The proof here is written
-independently: the Gaussian moments come from the scaling law of
-`MeasureTheory.Measure.lintegral_ofReal_pow_mul_mul_ofReal_exp_neg_of_homogeneous`.
+the source's theorem on the norm of the Fock inner product of the real Heisenberg operator in
+the source file src/New/OneLift/ComparisonOperator/ThetaKernelEstimates.lean. The proof here is
+written independently: the Gaussian moments come from the scaling law of
+{name}`MeasureTheory.Measure.lintegral_ofReal_pow_mul_mul_ofReal_exp_neg_of_homogeneous`.
 
 ## References
 
 * V. Bargmann, *On a Hilbert space of analytic functions and an associated integral transform,
   part I*, Comm. Pure Appl. Math. 14 (1961), 187–214.
-* G. B. Folland, *Harmonic analysis in phase space*, Ann. of Math. Stud. 122 (1989), Chapter 1.
+* G. B. Folland, _Harmonic analysis in phase space_, Ann. of Math. Stud. 122 (1989), Chapter 1.
 -/
 
 public section
@@ -73,7 +79,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
 /-! ### Gaussian moments of homogeneous polynomial vectors -/
 
-/-- The moments in the degenerate case of no coordinates, where both sides vanish unless `m = 0`. -/
+/-- The moments in the degenerate case of no coordinates, where both sides vanish unless $`m = 0`.
+-/
 private theorem lintegral_enorm_pow_mul_enorm_polyVector_sq_of_isEmpty [IsEmpty ι]
     {P : MvPolynomial ι ℂ} {d : ℕ} (hP : P.IsHomogeneous d) (m : ℕ) :
     ∫⁻ x, ‖WithLp.toLp 2 x‖ₑ ^ (2 * m) * ‖polyVector ε P x‖ₑ ^ 2 ∂measure ι =
@@ -95,9 +102,11 @@ private theorem lintegral_enorm_pow_mul_enorm_polyVector_sq_of_isEmpty [IsEmpty 
           hP.eval_smul, zero_pow hd.ne', zero_mul, zero_mul]
       simp [h_vec]
 
-/-- **Gaussian moments of homogeneous polynomial vectors.** If `P` is homogeneous of degree `d`,
-then `∫ |x|^{2m} |v_P(x)|² dμ = ∏_{j < m} (d + |ι| + j) * ∫ |v_P(x)|² dμ` for every `m`, with
-`|x|` the Euclidean norm and `μ = π^{-|ι|} dx` the measure of the Fock space. -/
+/-- *Gaussian moments of homogeneous polynomial vectors.* If {lean}`P` is homogeneous of degree
+{lean}`d`, then
+$`\int |x|^{2m} |v_P(x)|^2 \, d\mu = \prod_{j < m} (d + |\iota| + j) \cdot \int |v_P(x)|^2 \, d\mu`
+for every {lean}`m`, with $`|x|` the Euclidean norm and $`\mu = \pi^{-|\iota|} dx` the measure of
+the Fock space. -/
 theorem lintegral_enorm_pow_mul_enorm_polyVector_sq {P : MvPolynomial ι ℂ} {d : ℕ}
     (hP : P.IsHomogeneous d) (m : ℕ) :
     ∫⁻ x, ‖WithLp.toLp 2 x‖ₑ ^ (2 * m) * ‖polyVector ε P x‖ₑ ^ 2 ∂measure ι =
@@ -150,9 +159,9 @@ theorem lintegral_enorm_pow_mul_enorm_polyVector_sq {P : MvPolynomial ι ℂ} {d
 
 /-! ### Decay of the matrix coefficients -/
 
-/-- Cauchy–Schwarz for the product of two values of `v` along measure-preserving maps `p`, `q`,
-weighted at the first: if `∫ |x|^{4n} |v|² ≤ C² ∫ |v|²`, then
-`∫ |p z|^{2n} |v (p z)| |v (q z)| dz ≤ C ∫ |v|²`. -/
+/-- Cauchy–Schwarz for the product of two values of {lean}`v` along measure-preserving maps
+{lean}`p`, {lean}`q`, weighted at the first: if $`\int |x|^{4n} |v|^2 \le C^2 \int |v|^2`, then
+$`\int |p(z)|^{2n} |v(p(z))| |v(q(z))| \, dz \le C \int |v|^2`. -/
 private theorem lintegral_enorm_pow_mul_enorm_mul_enorm_le {v : FockSpace ε} {n : ℕ} {C : ℝ≥0∞}
     (hC : ∫⁻ x, ‖WithLp.toLp 2 x‖ₑ ^ (2 * (2 * n)) * ‖v x‖ₑ ^ 2 ∂measure ι ≤
       C ^ 2 * ∫⁻ x, ‖v x‖ₑ ^ 2 ∂measure ι)
@@ -185,8 +194,9 @@ private theorem lintegral_enorm_pow_mul_enorm_mul_enorm_le {v : FockSpace ε} {n
       norm_num
 
 open scoped Matrix.Norms.L2Operator in
-/-- The weight `|y|^{2n}` is shared between `y + z` and `σ⁻¹ z`:
-`2 |y|^{2n} ≤ 4^n ‖σ‖^{2n} (|y + z|^{2n} + |σ⁻¹ z|^{2n})` for `σ ∈ U(ε)`. -/
+/-- The weight $`|y|^{2n}` is shared between $`y + z` and $`\sigma^{-1} z`:
+$`2 |y|^{2n} \le 4^n \|\sigma\|^{2n} (|y + z|^{2n} + |\sigma^{-1} z|^{2n})` for
+$`\sigma \in U(\varepsilon)`. -/
 private theorem two_mul_norm_toLp_pow_le (σ : unitaryGroup ε) (y z : ι → ℂ) (n : ℕ) :
     2 * ‖WithLp.toLp 2 y‖ ^ (2 * n) ≤ 4 ^ n * ‖((σ : GL ι ℂ) : Matrix ι ι ℂ)‖ ^ (2 * n) *
       (‖WithLp.toLp 2 (y + z)‖ ^ (2 * n) + ‖WithLp.toLp 2 (σ⁻¹ • z)‖ ^ (2 * n)) := by
@@ -219,8 +229,8 @@ private theorem two_mul_norm_toLp_pow_le (σ : unitaryGroup ε) (y z : ι → �
       rw [← mul_assoc 2, ← pow_succ', Nat.sub_add_cancel (by omega), h4]
       ring
 
-/-- The matrix coefficient `⟨u, ϱ(y) ω(σ) w⟩` is bounded by `|Δ_∞(σ)|` times the integral of
-`|w(σ⁻¹ z)| |u(y + z)|`. -/
+/-- The matrix coefficient $`\langle u, \varrho(y) \omega(\sigma) w\rangle` is bounded by
+$`|\Delta_{\infty}(\sigma)|` times the integral of $`|w(\sigma^{-1} z)| |u(y + z)|`. -/
 private theorem enorm_innerSL_heisenbergRep_weilRep_le (u w : FockSpace ε) (σ : unitaryGroup ε)
     (y : ι → ℂ) :
     ‖ReproducingModel.innerSL u (ReproducingModel.heisenbergRep y (weilRep ε σ w))‖ₑ ≤
@@ -231,9 +241,10 @@ private theorem enorm_innerSL_heisenbergRep_weilRep_le (u w : FockSpace ε) (σ 
   simp [eNorm_mul]
 
 open scoped Matrix.Norms.L2Operator in
-/-- The weighted integral `|y|^{2n} ∫ |v(σ⁻¹ z)| |v(y + z)| dz` is at most
-`4^n ‖σ‖^{2n} C ∫ |v|²` when `∫ |x|^{4n} |v|² ≤ C² ∫ |v|²`: the weight is shared between the two
-factors (`two_mul_norm_toLp_pow_le`) and each half is bounded by Cauchy–Schwarz. -/
+/-- The weighted integral $`|y|^{2n} \int |v(\sigma^{-1} z)| |v(y + z)| \, dz` is at most
+$`4^n \|\sigma\|^{2n} C \int |v|^2` when $`\int |x|^{4n} |v|^2 \le C^2 \int |v|^2`: the weight is
+shared between the two factors ({name}`two_mul_norm_toLp_pow_le`) and each half is bounded by
+Cauchy–Schwarz. -/
 private theorem enorm_toLp_pow_mul_lintegral_le {v : FockSpace ε} {n : ℕ} {C : ℝ≥0∞}
     (hC : ∫⁻ x, ‖WithLp.toLp 2 x‖ₑ ^ (2 * (2 * n)) * ‖v x‖ₑ ^ 2 ∂measure ι ≤
       C ^ 2 * ∫⁻ x, ‖v x‖ₑ ^ 2 ∂measure ι) (σ : unitaryGroup ε) (y : ι → ℂ) :
@@ -269,8 +280,8 @@ private theorem enorm_toLp_pow_mul_lintegral_le {v : FockSpace ε} {n : ℕ} {C 
     _ ≤ K * (C * V + C * V) := by gcongr
     _ = 2 * (K * (C * V)) := by ring
 
-/-- The Gaussian moment of order `4n` of a homogeneous polynomial vector of degree `d` is at most
-`(A + n)^{4n}` times its squared norm, for `A ≥ d + |ι|`. -/
+/-- The Gaussian moment of order $`4n` of a homogeneous polynomial vector of degree {lean}`d` is at
+most $`(A + n)^{4n}` times its squared norm, for $`A \ge d + |\iota|`. -/
 private theorem lintegral_enorm_pow_mul_enorm_polyVector_sq_le {P : MvPolynomial ι ℂ} {d : ℕ}
     (hP : P.IsHomogeneous d) {A : ℕ} (hA : d + Fintype.card ι ≤ A) (n : ℕ) :
     ∫⁻ x, ‖WithLp.toLp 2 x‖ₑ ^ (2 * (2 * n)) * ‖polyVector ε P x‖ₑ ^ 2 ∂measure ι ≤
@@ -282,11 +293,13 @@ private theorem lintegral_enorm_pow_mul_enorm_polyVector_sq_le {P : MvPolynomial
   exact (Nat.ascFactorial_two_mul_le_pow_add _ n).trans (by gcongr)
 
 open scoped Matrix.Norms.L2Operator in
-/-- **Decay of Fock matrix coefficients.** Let `P` be homogeneous of degree `d` with polynomial
-vector `v = v_P`, `σ ∈ U(ε)` and `y : ι → ℂ`. For natural numbers `A ≥ d + |ι|` and `n`,
-`|y|^{2n} |⟨v, ϱ(y) ω(σ) v⟩| ≤ (4 (A + n))^n ‖σ‖^{|ι| + 2n} ⟨v, v⟩`, with `|y|` the Euclidean
-norm, `‖σ‖` the operator norm, `ϱ` the Heisenberg action and `ω` the Weil representation; for
-`y ≠ 0` this bounds the coefficient by `(4 (A + n))^n |y|^{-2n} ‖σ‖^{|ι| + 2n} ⟨v, v⟩`. -/
+/-- *Decay of Fock matrix coefficients.* Let {lean}`P` be homogeneous of degree {lean}`d` with
+polynomial vector $`v = v_P`, $`\sigma \in U(\varepsilon)` and $`y : \iota \to \mathbb{C}`. For
+natural numbers $`A \ge d + |\iota|` and {lean}`n`,
+$`|y|^{2n} |\langle v, \varrho(y) \omega(\sigma) v\rangle| \le (4 (A + n))^n \|\sigma\|^{|\iota| + 2n} \langle v, v\rangle`,
+with $`|y|` the Euclidean norm, $`\|\sigma\|` the operator norm, $`\varrho` the Heisenberg action
+and $`\omega` the Weil representation; for $`y \ne 0` this bounds the coefficient by
+$`(4 (A + n))^n |y|^{-2n} \|\sigma\|^{|\iota| + 2n} \langle v, v\rangle`. -/
 theorem norm_toLp_pow_mul_norm_innerSL_heisenbergRep_weilRep_le {P : MvPolynomial ι ℂ} {d : ℕ}
     (hP : P.IsHomogeneous d) (σ : unitaryGroup ε) (y : ι → ℂ) {A : ℕ}
     (hA : d + Fintype.card ι ≤ A) (n : ℕ) :

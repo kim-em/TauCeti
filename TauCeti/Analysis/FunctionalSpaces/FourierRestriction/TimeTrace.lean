@@ -14,66 +14,76 @@ import TauCeti.Analysis.Fourier.Prod
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
 import TauCeti.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity in time of Fourier restriction spaces
 
-Let `(Ξ, m)` be an s-finite measure space of frequencies, `h` a dispersion relation and `w` a
-weight, and let `H = L²(Ξ, w² m)`. An element `F` of the Fourier restriction norm space
-`X^{w,b}_h` (`TauCeti.FourierRestrictionSpace`) is the space-time Fourier transform of a function
-of time with values in `H`: its value at time `t` is
+Let $`(\Xi, m)` be an s-finite measure space of frequencies, $`h` a dispersion relation and $`w` a
+weight, and let $`H = L^2(\Xi, w^2 m)`. An element $`F` of the Fourier restriction norm space
+$`X^{w,b}_h` ({name}`TauCeti.FourierRestrictionSpace`) is the space-time Fourier transform of a
+function of time with values in $`H`: its value at time $`t` is
 
-`u(t)(ξ) = ∫ e^{2πitτ} F(τ, ξ) dτ`,
+$`u(t)(\xi) = \int e^{2\pi i t\tau} F(\tau, \xi)\, d\tau`,
 
-the inverse Fourier transform `𝓕⁻` in `τ` of the slice `F(·, ξ)`, evaluated at `t`. For
-`Ξ = ℝ` or the frequencies of a circle and `w = ⟨ξ⟩^s`, `H` is the Sobolev space `H^s` on the
-Fourier side, and `u(t)` is the transform in space of the solution at time `t`.
+the inverse Fourier transform $`\mathcal{F}^-` in $`\tau` of the slice $`F(\cdot, \xi)`, evaluated
+at $`t`. For $`\Xi = \mathbb{R}` or the frequencies of a circle and $`w = \langle\xi\rangle^s`, $`H`
+is the Sobolev space $`H^s` on the Fourier side, and $`u(t)` is the transform in space of the
+solution at time $`t`.
 
-For `b > 1/2` this makes sense, and `u` is a continuous function of time with values in `H` that
-tends to `0` at infinity, with `sup_t ‖u(t)‖_H ≤ C_b ‖F‖_{X^{w,b}_h}`, where
-`C_b² = ∫ ⟨σ⟩^{-2b} dσ` and `⟨σ⟩ = (1 + σ²)^{1/2}`. This is what makes the elements of
-`X^{w,b}_h` functions of time with values in `H`, so that they can solve an evolution equation
-with an initial value at `t = 0`.
+For $`b > 1/2` this makes sense, and $`u` is a continuous function of time with values in $`H` that
+tends to $`0` at infinity, with $`\sup_t \|u(t)\|_H \le C_b \|F\|_{X^{w,b}_h}`, where
+$`C_b^2 = \int \langle\sigma\rangle^{-2b}\, d\sigma` and
+$`\langle\sigma\rangle = (1 + \sigma^2)^{1/2}`. This is what makes the elements of $`X^{w,b}_h`
+functions of time with values in $`H`, so that they can solve an evolution equation with an initial
+value at $`t = 0`.
 
-The bound comes from the Cauchy–Schwarz inequality in `τ`, for each frequency:
+The bound comes from the Cauchy–Schwarz inequality in $`\tau`, for each frequency:
 
-`(∫ ‖F(τ, ξ)‖ dτ)² ≤ (∫ ⟨τ - h(ξ)⟩^{-2b} dτ) (∫ ⟨τ - h(ξ)⟩^{2b} ‖F(τ, ξ)‖² dτ)`,
+$`\left(\int \|F(\tau, \xi)\|\, d\tau\right)^2 \le \left(\int \langle\tau - h(\xi)\rangle^{-2b}\, d\tau\right) \left(\int \langle\tau - h(\xi)\rangle^{2b} \|F(\tau, \xi)\|^2\, d\tau\right)`,
 
-and the first factor is `C_b²` for every `ξ`, by translation invariance. Integrating against
-`w² m` bounds the mixed norm `‖w F‖_{L²_ξ L¹_τ}` by `C_b ‖F‖_{X^{w,b}_h}`, for every real `b`
-(the constant is infinite for `b ≤ 1/2`). So for `b > 1/2` almost every slice is integrable,
-`|u(t)(ξ)| ≤ ∫ ‖F(τ, ξ)‖ dτ`, and continuity and the limit at infinity follow from dominated
-convergence, using the continuity of the Fourier transform of an integrable function and the
-Riemann–Lebesgue lemma for each slice. Moving the weight into the frequency measure
-(`TauCeti.fourierRestrictionMeasure_eq_fourierRestrictionMeasure_withDensity`) lets all of this
-be done for `w = 1`.
+and the first factor is $`C_b^2` for every $`\xi`, by translation invariance. Integrating against
+$`w^2 m` bounds the mixed norm $`\|w F\|_{L^2_{\xi} L^1_{\tau}}` by $`C_b \|F\|_{X^{w,b}_h}`, for
+every real $`b` (the constant is infinite for $`b \le 1/2`). So for $`b > 1/2` almost every slice is
+integrable, $`|u(t)(\xi)| \le \int \|F(\tau, \xi)\|\, d\tau`, and continuity and the limit at
+infinity follow from dominated convergence, using the continuity of the Fourier transform of an
+integrable function and the Riemann–Lebesgue lemma for each slice. Moving the weight into the
+frequency measure
+({name}`TauCeti.fourierRestrictionMeasure_eq_fourierRestrictionMeasure_withDensity`) lets all of
+this be done for $`w = 1`.
 
 ## Main definitions
 
-* `TauCeti.FourierRestrictionSpace.timeTrace`: for `b > 1/2` and a time `t`, the bounded operator
-  `F ↦ u(t)` from `X^{w,b}_h` to `L²(w² m)`.
-* `TauCeti.FourierRestrictionSpace.timeTraceZeroAtInfty`: for `b > 1/2`, the bounded operator
-  `F ↦ u` from `X^{w,b}_h` to the continuous functions `ℝ → L²(w² m)` vanishing at infinity.
+* {forward}`TauCeti.FourierRestrictionSpace.timeTrace`: for $`b > 1/2` and a time $`t`, the bounded
+  operator $`F \mapsto u(t)` from $`X^{w,b}_h` to $`L^2(w^2 m)`.
+* {forward}`TauCeti.FourierRestrictionSpace.timeTraceZeroAtInfty`: for $`b > 1/2`, the bounded
+  operator $`F \mapsto u` from $`X^{w,b}_h` to the continuous functions $`\mathbb{R} \to L^2(w^2 m)`
+  vanishing at infinity.
 
 ## Main statements
 
-* `TauCeti.lintegral_lintegral_enorm_sq_le_eLpNorm_fourierRestrictionMeasure`: the bound
-  `‖w F‖²_{L²_ξ L¹_τ} ≤ C_b² ‖F‖²_{X^{w,b}_h}`, for every real `b`.
-* `TauCeti.lintegral_lintegral_enorm_sq_lt_top_of_memLp_fourierRestrictionMeasure`: for `b > 1/2`
-  and `F ∈ X^{w,b}_h`, the mixed norm `‖w F‖_{L²_ξ L¹_τ}` is finite.
-* `TauCeti.ae_integrable_of_memLp_fourierRestrictionMeasure`: for `b > 1/2` and
-  `F ∈ X^{w,b}_h`, the slice `F(·, ξ)` is integrable for almost every `ξ` with respect to `w² m`.
-* `TauCeti.FourierRestrictionSpace.coeFn_timeTrace`: `u(t)(ξ) = 𝓕⁻ (F(·, ξ)) t` for almost
-  every `ξ`.
-* `TauCeti.FourierRestrictionSpace.norm_timeTrace_apply_le`: `‖u(t)‖_H ≤ C_b ‖F‖_{X^{w,b}_h}`.
-* `TauCeti.FourierRestrictionSpace.continuous_timeTrace`: `t ↦ u(t)` is continuous.
-* `TauCeti.FourierRestrictionSpace.tendsto_timeTrace_cocompact`: `u(t) → 0` as `|t| → ∞`.
-* `TauCeti.FourierRestrictionSpace.norm_timeTraceZeroAtInfty_le`:
-  `sup_t ‖u(t)‖_H ≤ C_b ‖F‖_{X^{w,b}_h}`.
+* {forward}`TauCeti.lintegral_lintegral_enorm_sq_le_eLpNorm_fourierRestrictionMeasure`: the bound
+  $`\|w F\|^2_{L^2_{\xi} L^1_{\tau}} \le C_b^2 \|F\|^2_{X^{w,b}_h}`, for every real $`b`.
+* {forward}`TauCeti.lintegral_lintegral_enorm_sq_lt_top_of_memLp_fourierRestrictionMeasure`: for
+  $`b > 1/2` and $`F \in X^{w,b}_h`, the mixed norm $`\|w F\|_{L^2_{\xi} L^1_{\tau}}` is finite.
+* {forward}`TauCeti.ae_integrable_of_memLp_fourierRestrictionMeasure`: for $`b > 1/2` and
+  $`F \in X^{w,b}_h`, the slice $`F(\cdot, \xi)` is integrable for almost every $`\xi` with respect
+  to $`w^2 m`.
+* {forward}`TauCeti.FourierRestrictionSpace.coeFn_timeTrace`:
+  $`u(t)(\xi) = \mathcal{F}^- (F(\cdot, \xi)) t` for almost every $`\xi`.
+* {forward}`TauCeti.FourierRestrictionSpace.norm_timeTrace_apply_le`:
+  $`\|u(t)\|_H \le C_b \|F\|_{X^{w,b}_h}`.
+* {forward}`TauCeti.FourierRestrictionSpace.continuous_timeTrace`: $`t \mapsto u(t)` is continuous.
+* {forward}`TauCeti.FourierRestrictionSpace.tendsto_timeTrace_cocompact`: $`u(t) \to 0` as
+  $`|t| \to \infty`.
+* {forward}`TauCeti.FourierRestrictionSpace.norm_timeTraceZeroAtInfty_le`:
+  $`\sup_t \|u(t)\|_H \le C_b \|F\|_{X^{w,b}_h}`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Lemma 2.9 and Corollary 2.10.
 * J. Ginibre, *Le problème de Cauchy pour des EDP semi-linéaires périodiques en variables
   d'espace (d'après Bourgain)*, Séminaire Bourbaki 796, Astérisque 237 (1996), Lemma 3.3.
@@ -94,11 +104,11 @@ namespace TauCeti
 variable {Ξ : Type*} [MeasurableSpace Ξ] {E : Type*} [NormedAddCommGroup E] {m : Measure Ξ}
   [SFinite m] {h w : Ξ → ℝ} {b : ℝ}
 
-/-! ### The mixed norm `L²_ξ L¹_τ` -/
+/-! ### The mixed norm $`L^2_{\xi} L^1_{\tau}` -/
 
-/-- **The mixed norm `L²_ξ L¹_τ`.** For every real `b`,
-`∫ (∫ ‖F(τ, ξ)‖ dτ)² w(ξ)² dm(ξ) ≤ (∫ ⟨σ⟩^{-2b} dσ) ‖F‖²_{X^{w,b}_h}`. The constant is finite
-exactly when `b > 1/2`. -/
+/-- *The mixed norm $`L^2_{\xi} L^1_{\tau}`.* For every real {lean}`b`,
+$`\int \left(\int \|F(\tau, \xi)\|\, d\tau\right)^2 w(\xi)^2\, dm(\xi) \le \left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right) \|F\|^2_{X^{w,b}_h}`.
+The constant is finite exactly when $`b > 1/2`. -/
 theorem lintegral_lintegral_enorm_sq_le_eLpNorm_fourierRestrictionMeasure (hh : Measurable h)
     (hw : Measurable w) (b : ℝ) {F : ℝ × Ξ → E}
     (hF : AEStronglyMeasurable F (fourierRestrictionMeasure m h w b)) :
@@ -118,7 +128,8 @@ theorem lintegral_lintegral_enorm_sq_le_eLpNorm_fourierRestrictionMeasure (hh : 
   filter_upwards [hF'.prod_swap.prodMk_left] with ξ hξ
   simpa using sq_lintegral_enorm_le_lintegral_one_add_sq_rpow_neg_mul_lintegral hξ (h ξ) b
 
-/-- For `b > 1/2` and `F ∈ X^{w,b}_h`, the mixed norm `‖w F‖_{L²_ξ L¹_τ}` is finite. -/
+/-- For $`b > 1/2` and $`F \in X^{w,b}_h`, the mixed norm $`\|w F\|_{L^2_{\xi} L^1_{\tau}}` is
+finite. -/
 theorem lintegral_lintegral_enorm_sq_lt_top_of_memLp_fourierRestrictionMeasure
     (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b) {F : ℝ × Ξ → E}
     (hF : MemLp F 2 (fourierRestrictionMeasure m h w b)) :
@@ -127,8 +138,8 @@ theorem lintegral_lintegral_enorm_sq_lt_top_of_memLp_fourierRestrictionMeasure
     hF.aestronglyMeasurable).trans_lt (ENNReal.mul_lt_top
       (lintegral_ofReal_one_add_sq_rpow_lt_top hb) (ENNReal.pow_lt_top hF.eLpNorm_lt_top))
 
-/-- For `b > 1/2` and `F ∈ X^{w,b}_h`, the slice `τ ↦ F(τ, ξ)` is integrable for almost every
-frequency `ξ` with respect to `w² m`. -/
+/-- For $`b > 1/2` and $`F \in X^{w,b}_h`, the slice $`\tau \mapsto F(\tau, \xi)` is integrable for
+almost every frequency $`\xi` with respect to $`w^2 m`. -/
 theorem ae_integrable_of_memLp_fourierRestrictionMeasure (hh : Measurable h) (hw : Measurable w)
     (hb : 1 / 2 < b) {F : ℝ × Ξ → E} (hF : MemLp F 2 (fourierRestrictionMeasure m h w b)) :
     ∀ᵐ ξ ∂(m.withDensity fun ξ => ENNReal.ofReal (w ξ ^ 2)), Integrable fun τ => F (τ, ξ) := by
@@ -141,7 +152,7 @@ theorem ae_integrable_of_memLp_fourierRestrictionMeasure (hh : Measurable h) (hw
 
 omit [NormedAddCommGroup E] in
 /-- Functions that agree almost everywhere for the Fourier restriction measure have slices that
-agree almost everywhere, for almost every frequency with respect to `w² m`. -/
+agree almost everywhere, for almost every frequency with respect to $`w^2 m`. -/
 private theorem ae_ae_eq_of_ae_eq (hh : Measurable h) (hw : Measurable w) (b : ℝ)
     {F G : ℝ × Ξ → E} (hFG : F =ᵐ[fourierRestrictionMeasure m h w b] G) :
     ∀ᵐ ξ ∂(m.withDensity fun ξ => ENNReal.ofReal (w ξ ^ 2)),
@@ -155,8 +166,9 @@ section Fourier
 
 variable [NormedSpace ℂ E]
 
-/-- For every real `b`, the inverse transforms in `τ` of the slices of `F`, at a time `t`, have
-`L²(w² m)` norm at most `(∫ ⟨σ⟩^{-2b} dσ)^{1/2} ‖F‖_{X^{w,b}_h}`. -/
+/-- For every real {lean}`b`, the inverse transforms in $`\tau` of the slices of {lean}`F`, at a
+time {lean}`t`, have $`L^2(w^2 m)` norm at most
+$`\left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right)^{1/2} \|F\|_{X^{w,b}_h}`. -/
 theorem eLpNorm_fourierInv_le_eLpNorm_fourierRestrictionMeasure (hh : Measurable h)
     (hw : Measurable w) (b : ℝ) {F : ℝ × Ξ → E}
     (hF : AEStronglyMeasurable F (fourierRestrictionMeasure m h w b)) (t : ℝ) :
@@ -176,8 +188,8 @@ theorem eLpNorm_fourierInv_le_eLpNorm_fourierRestrictionMeasure (hh : Measurable
   gcongr
   exact Real.enorm_fourierInv_le_lintegral_enorm _ t
 
-/-- For `b > 1/2` and `F ∈ X^{w,b}_h`, the inverse transforms in `τ` of the slices of `F`, at a
-time `t`, form a function in `L²(w² m)`. -/
+/-- For $`b > 1/2` and $`F \in X^{w,b}_h`, the inverse transforms in $`\tau` of the slices of
+{lean}`F`, at a time {lean}`t`, form a function in $`L^2(w^2 m)`. -/
 theorem memLp_fourierInv_of_memLp_fourierRestrictionMeasure (hh : Measurable h)
     (hw : Measurable w) (hb : 1 / 2 < b) {F : ℝ × Ξ → E}
     (hF : MemLp F 2 (fourierRestrictionMeasure m h w b)) (t : ℝ) :
@@ -194,8 +206,8 @@ namespace FourierRestrictionSpace
 
 variable [NormedSpace ℂ E]
 
-/-- The inverse transforms of the slices of `F + G` are the sums of those of `F` and `G`, almost
-everywhere: almost every slice of `F` and of `G` is integrable. -/
+/-- The inverse transforms of the slices of $`F + G` are the sums of those of {lean}`F` and
+{lean}`G`, almost everywhere: almost every slice of {lean}`F` and of {lean}`G` is integrable. -/
 private theorem fourierInv_add_ae_eq (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b)
     (F G : FourierRestrictionSpace E m h w b) (t : ℝ) :
     (fun ξ => 𝓕⁻ (fun τ => (F + G) (τ, ξ)) t) =ᵐ[m.withDensity fun ξ => ENNReal.ofReal (w ξ ^ 2)]
@@ -207,8 +219,8 @@ private theorem fourierInv_add_ae_eq (hh : Measurable h) (hw : Measurable w) (hb
     ← hF.fourierInv_add hG]
   simp only [Pi.add_def]
 
-/-- The inverse transforms of the slices of `c • F` are `c` times those of `F`, almost
-everywhere. -/
+/-- The inverse transforms of the slices of $`c \cdot F` are {lean}`c` times those of {lean}`F`,
+almost everywhere. -/
 private theorem fourierInv_smul_ae_eq (hh : Measurable h) (hw : Measurable w) (c : ℂ)
     (F : FourierRestrictionSpace E m h w b) (t : ℝ) :
     (fun ξ => 𝓕⁻ (fun τ => (c • F) (τ, ξ)) t) =ᵐ[m.withDensity fun ξ => ENNReal.ofReal (w ξ ^ 2)]
@@ -218,7 +230,8 @@ private theorem fourierInv_smul_ae_eq (hh : Measurable h) (hw : Measurable w) (c
     ← Real.fourierInv_const_smul]
   simp only [Pi.smul_def]
 
-/-- The bound `‖u(t)‖_{L²(w² m)} ≤ C_b ‖F‖_{X^{w,b}_h}` with `C_b = (∫ ⟨σ⟩^{-2b} dσ)^{1/2}`. -/
+/-- The bound $`\|u(t)\|_{L^2(w^2 m)} \le C_b \|F\|_{X^{w,b}_h}` with
+$`C_b = \left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right)^{1/2}`. -/
 private theorem norm_toLp_fourierInv_le (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b)
     (F : FourierRestrictionSpace E m h w b) (t : ℝ) :
     ‖(memLp_fourierInv_of_memLp_fourierRestrictionMeasure hh hw hb (Lp.memLp F) t).toLp _‖ ≤
@@ -234,10 +247,11 @@ private theorem norm_toLp_fourierInv_le (hh : Measurable h) (hw : Measurable w) 
   exact eLpNorm_fourierInv_le_eLpNorm_fourierRestrictionMeasure hh hw b
     (Lp.aestronglyMeasurable F) t
 
-/-- **The value at time `t`** of an element of `X^{w,b}_h`, for `b > 1/2`: the bounded operator
-`F ↦ u(t)` to `L²(w² m)`, where `u(t)(ξ) = ∫ e^{2πitτ} F(τ, ξ) dτ` is the inverse Fourier transform
-in `τ` of the slice `F(·, ξ)` at `t` (`coeFn_timeTrace`). Its norm is at most
-`(∫ ⟨σ⟩^{-2b} dσ)^{1/2}`. -/
+/-- *The value at time {lean}`t`* of an element of $`X^{w,b}_h`, for $`b > 1/2`: the bounded
+operator $`F \mapsto u(t)` to $`L^2(w^2 m)`, where
+$`u(t)(\xi) = \int e^{2\pi i t\tau} F(\tau, \xi)\, d\tau` is the inverse Fourier transform in
+$`\tau` of the slice $`F(\cdot, \xi)` at {lean}`t` ({forward}`coeFn_timeTrace`). Its norm is at most
+$`\left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right)^{1/2}`. -/
 def timeTrace (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b) (t : ℝ) :
     FourierRestrictionSpace E m h w b →L[ℂ]
       Lp E 2 (m.withDensity fun ξ => ENNReal.ofReal (w ξ ^ 2)) :=
@@ -252,29 +266,35 @@ def timeTrace (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b) (t : ℝ)
         exact fourierInv_smul_ae_eq hh hw c F t }
     √(∫ σ, (1 + σ ^ 2) ^ (-b)) (norm_toLp_fourierInv_le hh hw hb · t)
 
-/-- The value at time `t` of `F ∈ X^{w,b}_h` is `ξ ↦ 𝓕⁻ (F(·, ξ)) t = ∫ e^{2πitτ} F(τ, ξ) dτ`,
-almost everywhere for `w² m`. -/
+/-- The value at time {lean}`t` of $`F \in X^{w,b}_h` is
+$`\xi \mapsto \mathcal{F}^- (F(\cdot, \xi)) t = \int e^{2\pi i t\tau} F(\tau, \xi)\, d\tau`, almost
+everywhere for $`w^2 m`. -/
 theorem coeFn_timeTrace (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b) (t : ℝ)
     (F : FourierRestrictionSpace E m h w b) :
     timeTrace hh hw hb t F =ᵐ[m.withDensity fun ξ => ENNReal.ofReal (w ξ ^ 2)]
       fun ξ => 𝓕⁻ (fun τ => F (τ, ξ)) t :=
   (memLp_fourierInv_of_memLp_fourierRestrictionMeasure hh hw hb (Lp.memLp F) t).coeFn_toLp
 
-/-- The operator norm of `F ↦ u(t)` is at most `(∫ ⟨σ⟩^{-2b} dσ)^{1/2}`, for every `t`. -/
+/-- The operator norm of $`F \mapsto u(t)` is at most
+$`\left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right)^{1/2}`, for every {lean}`t`.
+-/
 theorem norm_timeTrace_le (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b) (t : ℝ) :
     ‖(timeTrace hh hw hb t : FourierRestrictionSpace E m h w b →L[ℂ] _)‖ ≤
       √(∫ σ, (1 + σ ^ 2) ^ (-b)) :=
   LinearMap.mkContinuous_norm_le _ (Real.sqrt_nonneg _) _
 
-/-- `‖u(t)‖_{L²(w² m)} ≤ (∫ ⟨σ⟩^{-2b} dσ)^{1/2} ‖F‖_{X^{w,b}_h}` for every `t`. -/
+/-- For every {lean}`t`,
+$`\|u(t)\|_{L^2(w^2 m)} \le \left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right)^{1/2}
+\|F\|_{X^{w,b}_h}`. -/
 theorem norm_timeTrace_apply_le (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b) (t : ℝ)
     (F : FourierRestrictionSpace E m h w b) :
     ‖timeTrace hh hw hb t F‖ ≤ √(∫ σ, (1 + σ ^ 2) ^ (-b)) * ‖F‖ :=
   norm_toLp_fourierInv_le hh hw hb F t
 
-/-- Dominated convergence for the slices of `F`: if the inverse transforms in `τ` of the slices of
-`F` converge along `l` to `g(ξ)` for almost every `ξ`, and `‖g(ξ)‖ ≤ ∫ ‖F(τ, ξ)‖ dτ`, then they
-converge to `g` in `L²(w² m)`. -/
+/-- Dominated convergence for the slices of {lean}`F`: if the inverse transforms in $`\tau` of the
+slices of {lean}`F` converge along {lean}`l` to $`g(\xi)` for almost every $`\xi`, and
+$`\|g(\xi)\| \le \int \|F(\tau, \xi)\|\, d\tau`, then they converge to {lean}`g` in $`L^2(w^2 m)`.
+-/
 private theorem tendsto_eLpNorm_fourierInv_sub (hh : Measurable h) (hw : Measurable w)
     (hb : 1 / 2 < b) (F : FourierRestrictionSpace E m h w b) {l : Filter ℝ}
     [l.IsCountablyGenerated] {g : Ξ → E}
@@ -317,8 +337,8 @@ private theorem tendsto_eLpNorm_fourierInv_sub (hh : Measurable h) (hw : Measura
   · simp
   · exact (hu s).sub hg
 
-/-- **Continuity in time.** For `b > 1/2` and `F ∈ X^{w,b}_h`, the function of time
-`t ↦ u(t)` with values in `L²(w² m)` is continuous. -/
+/-- *Continuity in time.* For $`b > 1/2` and $`F \in X^{w,b}_h`, the function of time
+$`t \mapsto u(t)` with values in $`L^2(w^2 m)` is continuous. -/
 theorem continuous_timeTrace (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b)
     (F : FourierRestrictionSpace E m h w b) :
     Continuous fun t => timeTrace hh hw hb t F := by
@@ -336,8 +356,8 @@ theorem continuous_timeTrace (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2
   · filter_upwards [coeFn_timeTrace hh hw hb s F] with ξ hξ
     rw [Pi.sub_apply, hξ]
 
-/-- **Decay at infinity.** For `b > 1/2` and `F ∈ X^{w,b}_h`, `u(t)` tends to `0` in
-`L²(w² m)` as `|t| → ∞`. For each frequency this is the Riemann–Lebesgue lemma. -/
+/-- *Decay at infinity.* For $`b > 1/2` and $`F \in X^{w,b}_h`, $`u(t)` tends to $`0` in
+$`L^2(w^2 m)` as $`|t| \to \infty`. For each frequency this is the Riemann–Lebesgue lemma. -/
 theorem tendsto_timeTrace_cocompact (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b)
     (F : FourierRestrictionSpace E m h w b) :
     Tendsto (fun t => timeTrace hh hw hb t F) (cocompact ℝ) (𝓝 0) := by
@@ -350,9 +370,10 @@ theorem tendsto_timeTrace_cocompact (hh : Measurable h) (hw : Measurable w) (hb 
     Lp.coeFn_zero E 2 (m.withDensity fun ξ => ENNReal.ofReal (w ξ ^ 2))] with ξ h1 h2
   rw [Pi.sub_apply, h1, h2]
 
-/-- **Elements of `X^{w,b}_h` as functions of time**, for `b > 1/2`: the bounded operator
-`F ↦ u` to the continuous functions `ℝ → L²(w² m)` that vanish at infinity, with the sup norm.
-Its norm is at most `(∫ ⟨σ⟩^{-2b} dσ)^{1/2}`. -/
+/-- *Elements of $`X^{w,b}_h` as functions of time*, for $`b > 1/2`: the bounded operator
+$`F \mapsto u` to the continuous functions $`\mathbb{R} \to L^2(w^2 m)` that vanish at infinity,
+with the sup norm. Its norm is at most
+$`\left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right)^{1/2}`. -/
 def timeTraceZeroAtInfty (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b) :
     FourierRestrictionSpace E m h w b →L[ℂ]
       C₀(ℝ, Lp E 2 (m.withDensity fun ξ => ENNReal.ofReal (w ξ ^ 2))) :=
@@ -376,8 +397,10 @@ theorem timeTraceZeroAtInfty_apply (hh : Measurable h) (hw : Measurable w) (hb :
     timeTraceZeroAtInfty hh hw hb F t = timeTrace hh hw hb t F :=
   (rfl)
 
-/-- `sup_t ‖u(t)‖_{L²(w² m)} ≤ (∫ ⟨σ⟩^{-2b} dσ)^{1/2} ‖F‖_{X^{w,b}_h}`: the operator norm of
-`F ↦ u` is at most `(∫ ⟨σ⟩^{-2b} dσ)^{1/2}`. -/
+/-- The sup bound
+$`\sup_t \|u(t)\|_{L^2(w^2 m)} \le \left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right)^{1/2}
+\|F\|_{X^{w,b}_h}`: the operator norm of $`F \mapsto u` is at most
+$`\left(\int \langle\sigma\rangle^{-2b}\, d\sigma\right)^{1/2}`. -/
 theorem norm_timeTraceZeroAtInfty_le (hh : Measurable h) (hw : Measurable w) (hb : 1 / 2 < b) :
     ‖(timeTraceZeroAtInfty hh hw hb : FourierRestrictionSpace E m h w b →L[ℂ] _)‖ ≤
       √(∫ σ, (1 + σ ^ 2) ^ (-b)) :=

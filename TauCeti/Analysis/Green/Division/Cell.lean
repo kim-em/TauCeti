@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.Green.BoundaryChain.Cell
 public import TauCeti.Analysis.Calculus.FDeriv.FiniteExceptions
 
+set_option doc.verso true
+
 /-!
 # Graph cells for finite directional divisions
 
 A cell carries continuous graphs on its actual closed base interval. Their extension to the
-real line is the canonical constant endpoint extension. Regularity means `C¹` off a finite
+real line is the canonical constant endpoint extension. Regularity means $`C^1` off a finite
 exceptional set, with no regularity up to the exceptional points and no absolute-continuity
 assumption. The same cell data give either a type-I or a type-II planar cell.
 -/
@@ -25,7 +27,7 @@ open MeasureTheory Set
 
 namespace TauCeti.Green
 
-/-- A graph-cell presentation with `C¹` graphs away from finitely many exceptions.
+/-- A graph-cell presentation with $`C^1` graphs away from finitely many exceptions.
 Only values on the base interval are stored. -/
 @[ext]
 structure GraphCell where
@@ -75,14 +77,14 @@ theorem lowerFun_le_upperFun (K : GraphCell) {x : ℝ} (hx : x ∈ Icc K.a K.b) 
     K.lowerFun x ≤ K.upperFun x := by
   simpa only [lowerFun_apply K hx, upperFun_apply K hx] using K.ordered ⟨x, hx⟩
 
-/-- Finite-exception `C¹` regularity supplies the graph-arc hypothesis for the lower edge. -/
+/-- Finite-exception $`C^1` regularity supplies the graph-arc hypothesis for the lower edge. -/
 theorem exists_countable_differentiableAt_lowerFun (K : GraphCell) :
     ∃ s : Set ℝ, s.Countable ∧
       ∀ t ∈ Ioo K.a K.b \ s, DifferentiableAt ℝ K.lowerFun t := by
   obtain ⟨s, hs, h⟩ := K.lower_regular
   exact (h.differentiableOn one_ne_zero).exists_countable_differentiableAt_of_finite hs
 
-/-- Finite-exception `C¹` regularity supplies the graph-arc hypothesis for the upper edge. -/
+/-- Finite-exception $`C^1` regularity supplies the graph-arc hypothesis for the upper edge. -/
 theorem exists_countable_differentiableAt_upperFun (K : GraphCell) :
     ∃ s : Set ℝ, s.Countable ∧
       ∀ t ∈ Ioo K.a K.b \ s, DifferentiableAt ℝ K.upperFun t := by

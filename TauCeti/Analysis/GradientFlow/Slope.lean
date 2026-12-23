@@ -11,47 +11,54 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Order.Filter.ENNReal
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descending slope of an energy
 
-For an extended-real energy `φ : X → EReal` on an extended metric space, the *descending slope*
-(or *local slope*) of `φ` at `x` is
+For an extended-real energy {forward_lean (ns := TauCeti)}`fun (φ : X → EReal) ↦ φ` on an extended
+metric space, the _descending slope_ (or _local slope_) of $`\varphi` at $`x` is
 
-`|∂φ|(x) = limsup_{y → x, y ≠ x} (φ x - φ y)⁺ / d(x, y)`,
+$`|\partial\varphi|(x) = \limsup_{y \to x, y \ne x} (\varphi x - \varphi y)^+ / d(x, y)`,
 
-the steepest rate at which `φ` can decrease near `x`. It is the metric replacement for the norm of
-the gradient: for a function on a real normed space that is differentiable at `x`, the descending
-slope is the operator norm of the derivative (`HasFDerivAt.descendingSlope_eq`). The descending
-slope is the basic object of the theory of gradient flows in metric spaces of
+the steepest rate at which $`\varphi` can decrease near $`x`. It is the metric replacement for the
+norm of the gradient: for a function on a real normed space that is differentiable at $`x`, the
+descending slope is the operator norm of the derivative ({forward}`HasFDerivAt.descendingSlope_eq`).
+The descending slope is the basic object of the theory of gradient flows in metric spaces of
 Ambrosio–Gigli–Savaré: curves of maximal slope, the energy-dissipation inequality and the slope
 estimates for minimizing movements are all phrased through it.
 
-The positive part `(φ x - φ y)⁺` is `EReal.toENNReal (φ x - φ y)`. Ambrosio–Gigli–Savaré define
-the slope only on the effective domain `{x | φ x ≠ ⊤}`; the formula here is total, and its value
-off the effective domain carries no meaning.
+The positive part $`(\varphi x - \varphi y)^+` is
+{forward_lean (ns := TauCeti)}`EReal.toENNReal (φ x - φ y)`. Ambrosio–Gigli–Savaré define the slope
+only on the effective domain
+$`\{x \mid \varphi(x) \ne \top\}`; the formula here is total, and its value off the effective domain
+carries no meaning.
 
 ## Main definitions
 
-* `TauCeti.descendingSlope φ x`: the descending slope of `φ` at `x`, an extended nonnegative real.
+* {forward}`TauCeti.descendingSlope` φ x: the descending slope of $`\varphi` at $`x`, an extended
+  nonnegative real.
 
 ## Main results
 
-* `Isometry.descendingSlope_comp`: an isometry preserves the slope where its range contains a
-  neighbourhood, in particular when restricting an energy to an open subset.
-* `TauCeti.descendingSlope_le_of_eventually_le`: an upper bound for the slope from a local bound
-  on the decrease of `φ`.
-* `TauCeti.le_descendingSlope_of_tendsto`: a lower bound for the slope from the rates of decrease
-  of `φ` along a map tending to `x`.
-* `TauCeti.descendingSlope_le_iSup`: on a metric space, the slope is at most the global slope
-  `sup_y (φ x - φ y + (m / 2) d(x, y)²)⁺ / d(x, y)`, for every `m`.
-* `IsLocalMin.descendingSlope_eq_zero`: the slope vanishes at a local minimum.
-* `LipschitzOnWith.descendingSlope_le` and `LipschitzWith.descendingSlope_le`: the slope of a
-  function that is `K`-Lipschitz near `x` is at most `K`.
-* `TauCeti.descendingSlope_const_mul`: positive homogeneity of the slope of real-valued
+* {forward}`Isometry.descendingSlope_comp`: an isometry preserves the slope where its range contains
+  a neighbourhood, in particular when restricting an energy to an open subset.
+* {forward}`TauCeti.descendingSlope_le_of_eventually_le`: an upper bound for the slope from a local
+  bound on the decrease of $`\varphi`.
+* {forward}`TauCeti.le_descendingSlope_of_tendsto`: a lower bound for the slope from the rates of
+  decrease of $`\varphi` along a map tending to $`x`.
+* {forward}`TauCeti.descendingSlope_le_iSup`: on a metric space, the slope is at most the global
+  slope $`\sup_y (\varphi x - \varphi y + (m / 2) d(x, y)^2)^+ / d(x, y)`, for every $`m`.
+* {forward}`IsLocalMin.descendingSlope_eq_zero`: the slope vanishes at a local minimum.
+* {forward}`LipschitzOnWith.descendingSlope_le` and {forward}`LipschitzWith.descendingSlope_le`: the
+  slope of a function that is $`K`-Lipschitz near $`x` is at most $`K`.
+* {forward}`TauCeti.descendingSlope_const_mul`: positive homogeneity of the slope of real-valued
   functions.
-* `HasFDerivAt.descendingSlope_eq`: on a real normed space the slope of a function differentiable
-  at `x` is the norm of its derivative; `HasDerivAt.descendingSlope_eq` is the one-variable case.
+* {forward}`HasFDerivAt.descendingSlope_eq`: on a real normed space the slope of a function
+  differentiable at $`x` is the norm of its derivative; {forward}`HasDerivAt.descendingSlope_eq` is
+  the one-variable case.
 
 ## References
 
@@ -72,9 +79,9 @@ section EMetricSpace
 
 variable {X : Type*} [EMetricSpace X] {φ : X → EReal} {x : X}
 
-/-- The *descending slope* (or *local slope*) of an energy `φ` at `x`: the upper limit, as `y → x`
-with `y ≠ x`, of the rate of decrease `(φ x - φ y)⁺ / d(x, y)`. At an isolated point the slope is
-`0`. -/
+/-- The _descending slope_ (or _local slope_) of an energy {lean}`φ` at {lean}`x`: the upper limit,
+as $`y \to x` with $`y \ne x`, of the rate of decrease $`(\varphi x - \varphi y)^+ / d(x, y)`. At an
+isolated point the slope is $`0`. -/
 def descendingSlope (φ : X → EReal) (x : X) : ℝ≥0∞ :=
   limsup (fun y ↦ (φ x - φ y).toENNReal / edist x y) (𝓝[≠] x)
 
@@ -96,22 +103,22 @@ theorem _root_.Isometry.descendingSlope_comp {Y : Type*} [EMetricSpace Y] {f : X
   simp only [Function.comp_def, hf.edist_eq]
 
 /-- For a real-valued function, the positive part in the descending slope is
-`ENNReal.ofReal (f x - f y)`. -/
+{name}`ENNReal.ofReal` of $`f(x) - f(y)`. -/
 theorem descendingSlope_coe (f : X → ℝ) (x : X) :
     descendingSlope (fun y ↦ (f y : EReal)) x =
       limsup (fun y ↦ ENNReal.ofReal (f x - f y) / edist x y) (𝓝[≠] x) := by
   simp only [descendingSlope_def, ← EReal.coe_sub, EReal.real_coe_toENNReal]
 
-/-- If near `x` the energy decreases at most like `C * d(x, y)`, then the descending slope of `φ`
-at `x` is at most `C`. -/
+/-- If near {lean}`x` the energy decreases at most like $`C \cdot d(x, y)`, then the descending
+slope of {lean}`φ` at {lean}`x` is at most {lean}`C`. -/
 theorem descendingSlope_le_of_eventually_le {C : ℝ≥0∞}
     (h : ∀ᶠ y in 𝓝[≠] x, (φ x - φ y).toENNReal ≤ C * edist x y) : descendingSlope φ x ≤ C := by
   rw [descendingSlope_def]
   exact limsup_le_of_le (h := h.mono fun _ hy ↦ ENNReal.div_le_of_le_mul hy)
 
-/-- If `g` tends to `x` from outside `x`, and along `g` the rates of decrease
-`(φ x - φ (g t))⁺ / d(x, g t)` are eventually at least `f t`, where `f t` tends to `L`, then the
-descending slope of `φ` at `x` is at least `L`. -/
+/-- If {lean}`g` tends to {lean}`x` from outside {lean}`x`, and along {lean}`g` the rates of
+decrease $`(\varphi x - \varphi (g t))^+ / d(x, g t)` are eventually at least $`f(t)`, where $`f(t)`
+tends to {lean}`L`, then the descending slope of {lean}`φ` at {lean}`x` is at least {lean}`L`. -/
 theorem le_descendingSlope_of_tendsto {α : Type*} {l : Filter α} [l.NeBot] {g : α → X}
     {f : α → ℝ≥0∞} {L : ℝ≥0∞} (hg : Tendsto g l (𝓝[≠] x)) (hf : Tendsto f l (𝓝 L))
     (hle : ∀ᶠ t in l, f t ≤ (φ x - φ (g t)).toENNReal / edist x (g t)) :
@@ -134,8 +141,8 @@ theorem _root_.IsLocalMin.descendingSlope_eq_zero (h : IsLocalMin φ x) :
 theorem descendingSlope_const (c : EReal) (x : X) : descendingSlope (fun _ ↦ c) x = 0 :=
   isLocalMin_const.descendingSlope_eq_zero
 
-/-- The descending slope at `x` of a function that is `K`-Lipschitz on a neighbourhood of `x` is at
-most `K`. -/
+/-- The descending slope at {lean}`x` of a function that is {lean}`K`-Lipschitz on a neighbourhood
+of {lean}`x` is at most {lean}`K`. -/
 theorem _root_.LipschitzOnWith.descendingSlope_le {f : X → ℝ} {K : ℝ≥0} {s : Set X}
     (hf : LipschitzOnWith K f s) (hs : s ∈ 𝓝 x) :
     descendingSlope (fun y ↦ (f y : EReal)) x ≤ K := by
@@ -147,12 +154,12 @@ theorem _root_.LipschitzOnWith.descendingSlope_le {f : X → ℝ} {K : ℝ≥0} 
     _ = edist (f x) (f y) := by rw [edist_dist, Real.dist_eq]
     _ ≤ K * edist x y := hf (mem_of_mem_nhds hs) hy
 
-/-- The descending slope of a `K`-Lipschitz function is at most `K` everywhere. -/
+/-- The descending slope of a {lean}`K`-Lipschitz function is at most {lean}`K` everywhere. -/
 theorem _root_.LipschitzWith.descendingSlope_le {f : X → ℝ} {K : ℝ≥0} (hf : LipschitzWith K f)
     (x : X) : descendingSlope (fun y ↦ (f y : EReal)) x ≤ K :=
   hf.lipschitzOnWith.descendingSlope_le univ_mem
 
-/-- Scaling a real-valued function by `c ≥ 0` scales its descending slope by `c`. -/
+/-- Scaling a real-valued function by $`c \ge 0` scales its descending slope by {lean}`c`. -/
 theorem descendingSlope_const_mul {c : ℝ} (hc : 0 ≤ c) (f : X → ℝ) (x : X) :
     descendingSlope (fun y ↦ ((c * f y : ℝ) : EReal)) x =
       ENNReal.ofReal c * descendingSlope (fun y ↦ (f y : EReal)) x := by
@@ -168,8 +175,8 @@ section MetricSpace
 variable {X : Type*} [MetricSpace X]
 
 /-- The descending slope of any energy is at most its global slope
-`sup_y (φ x - φ y + (m / 2) d(x, y)²)⁺ / d(x, y)`, for every `m`: near `x` the correction
-`(m / 2) d(x, y)` vanishes. -/
+$`\sup_y (\varphi x - \varphi y + (m / 2) d(x, y)^2)^+ / d(x, y)`, for every {lean}`m`: near
+{lean}`x` the correction $`(m / 2) d(x, y)` vanishes. -/
 theorem descendingSlope_le_iSup (m : ℝ) (φ : X → EReal) (x : X) :
     descendingSlope φ x ≤
       ⨆ y, (φ x - φ y + ((m / 2 * dist x y ^ 2 : ℝ) : EReal)).toENNReal / edist x y := by
@@ -216,8 +223,8 @@ section NormedSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {f' : E →L[ℝ] ℝ}
   {x : E}
 
-/-- The descending slope at `x` of a function differentiable at `x` is at most the norm of its
-derivative. -/
+/-- The descending slope at {lean}`x` of a function differentiable at {lean}`x` is at most the norm
+of its derivative. -/
 private theorem descendingSlope_le_enorm_of_hasFDerivAt (hf : HasFDerivAt f f' x) :
     descendingSlope (fun y ↦ (f y : EReal)) x ≤ ‖f'‖ₑ := by
   refine ENNReal.le_of_forall_pos_le_add fun ε hε _ ↦ descendingSlope_le_of_eventually_le ?_
@@ -232,9 +239,9 @@ private theorem descendingSlope_le_enorm_of_hasFDerivAt (hf : HasFDerivAt f f' x
   simpa [ENNReal.ofReal_mul (add_nonneg (norm_nonneg f') ε.coe_nonneg), ENNReal.ofReal_add,
     ofReal_norm] using ENNReal.ofReal_le_ofReal key
 
-/-- The descending slope at `x` of a function differentiable at `x` is at least the norm of its
-derivative: the function decreases at rate close to `‖f'‖` along a ray `t ↦ x - t • w` on which
-`f'` nearly attains its norm. -/
+/-- The descending slope at {lean}`x` of a function differentiable at {lean}`x` is at least the norm
+of its derivative: the function decreases at rate close to $`\|f'\|` along a ray
+$`t \mapsto x - t \cdot w` on which {lean}`f'` nearly attains its norm. -/
 private theorem enorm_le_descendingSlope_of_hasFDerivAt (hf : HasFDerivAt f f' x) :
     ‖f'‖ₑ ≤ descendingSlope (fun y ↦ (f y : EReal)) x := by
   refine ENNReal.le_of_forall_nnreal_lt fun r hr ↦ ?_
@@ -286,16 +293,16 @@ private theorem enorm_le_descendingSlope_of_hasFDerivAt (hf : HasFDerivAt f f' x
         exact (limsup_comp (fun y ↦ ENNReal.ofReal (f x - f y) / edist x y) (fun t ↦ x - t • w)
           (𝓝[>] 0)).trans_le (limsup_le_limsup_of_le hmap)
 
-/-- On a real normed space, the descending slope at `x` of a function with derivative `f'` at `x`
-is the norm of `f'`: the function decreases fastest in the direction opposite to where `f'`
-is largest. -/
+/-- On a real normed space, the descending slope at {lean}`x` of a function with derivative
+{lean}`f'` at {lean}`x` is the norm of {lean}`f'`: the function decreases fastest in the direction
+opposite to where {lean}`f'` is largest. -/
 theorem _root_.HasFDerivAt.descendingSlope_eq (hf : HasFDerivAt f f' x) :
     descendingSlope (fun y ↦ (f y : EReal)) x = ‖f'‖ₑ :=
   le_antisymm (descendingSlope_le_enorm_of_hasFDerivAt hf)
     (enorm_le_descendingSlope_of_hasFDerivAt hf)
 
-/-- The descending slope at `t` of a real function of a real variable with derivative `D` at `t`
-is `|D|`. -/
+/-- The descending slope at {lean}`t` of a real function of a real variable with derivative
+{lean}`D` at {lean}`t` is $`|D|`. -/
 theorem _root_.HasDerivAt.descendingSlope_eq {g : ℝ → ℝ} {D t : ℝ} (hg : HasDerivAt g D t) :
     descendingSlope (fun u ↦ (g u : EReal)) t = ‖D‖ₑ := by
   rw [hg.hasFDerivAt.descendingSlope_eq]

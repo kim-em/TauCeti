@@ -12,74 +12,89 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The duality pairing of the Besov spaces `B^s_{p,q}` and `B^{-s}_{p',q'}`
+# The duality pairing of the Besov spaces $`B^s_{p,q}` and $`B^{-s}_{p',q'}`
 
-Let `φ : E → ℝ` be a smooth bump function on a finite-dimensional real inner product space, with
-inhomogeneous Littlewood–Paley blocks `Δⱼ`, let `p, p'` and `q, q'` be pairs of Hölder conjugate
-exponents in `[1, ∞]`, and let `B : F →L[ℂ] G →L[ℂ] K` be a continuous bilinear map, for instance
-the scalar multiplication of `F` or the evaluation pairing of a fiber `F` with its dual. The
-**Besov duality pairing** of `u ∈ B^s_{p,q}(E, F)` and `w ∈ B^{-s}_{p',q'}(E, G)` is
+Let $`\varphi : E \to \mathbb{R}` be a smooth bump function on a finite-dimensional real inner
+product space, with inhomogeneous Littlewood–Paley blocks $`\Delta_j`, let $`p, p'` and $`q, q'` be
+pairs of Hölder conjugate exponents in $`[1, \infty]`, and let $`B`, taking $`F` and $`G` to $`K`,
+be a continuous bilinear map, for instance the scalar multiplication of $`F` or the evaluation
+pairing of a fiber $`F` with its dual. The *Besov duality pairing* of $`u \in B^s_{p,q}(E, F)` and
+$`w \in B^{-s}_{p',q'}(E, G)` is
 
-`⟨u, w⟩ = ∑ₖ ∫ B ((Δₖ u) x) ((Δ⁺ₖ w) x) dx`,  `Δ⁺ₖ = ∑_{k + 1 - L ≤ j < k + L} Δⱼ`,
+$`\langle u, w\rangle = \sum_k \int B((\Delta_k u)(x), (\Delta^+_k w)(x)) \, dx`,
+$`\Delta^+_k = \sum_{k + 1 - L \le j < k + L} \Delta_j`,
 
-where `L = φ.littlewoodPaleyOverlap φ` is the overlap of the partition: pieces whose indices differ
-by at least `L` have disjoint supports, so that `Δ⁺ₖ Δₖ = Δₖ`
-(`TemperedDistribution.enlargedLittlewoodPaleyBlock_littlewoodPaleyBlock`). Smoothness `s` is
-paired with smoothness `-s`, and the integrability and fine indices with their conjugates.
+where $`L` = {name}`ContDiffBump.littlewoodPaleyOverlap` of $`\varphi` and $`\varphi` is the overlap
+of the partition: pieces whose indices differ by at least $`L` have disjoint supports, so that
+$`\Delta^+_k \Delta_k = \Delta_k`
+({name}`TemperedDistribution.enlargedLittlewoodPaleyBlock_littlewoodPaleyBlock`). Smoothness $`s` is
+paired with smoothness $`-s`, and the integrability and fine indices with their conjugates.
 
-Each term is bounded by Hölder's inequality in `Lᵖ × L^{p'}`, and after weighting the `k`-th
-term by `2^{ks} 2^{-ks} = 1` the series is bounded by Hölder's inequality in `ℓ^q × ℓ^{q'}`
-(Mathlib's `lp.dualPairing`). Hence `⟨·, ·⟩` is a continuous bilinear map with
+Each term is bounded by Hölder's inequality in $`L^p \times L^{p'}`, and after weighting the $`k`-th
+term by $`2^{ks} 2^{-ks} = 1` the series is bounded by Hölder's inequality in
+$`\mathcal{l}^q \times \mathcal{l}^{q'}` (Mathlib's {name}`lp.dualPairing`). Hence
+$`\langle \cdot, \cdot \rangle` is a continuous bilinear map with
 
-`‖⟨u, w⟩‖ ≤ C ‖B‖ ‖u‖_{B^s_{p,q}} ‖w‖_{B^{-s}_{p',q'}}`,
+$`\|\langle u, w\rangle\| \le C \|B\| \|u\|_{B^s_{p,q}} \|w\|_{B^{-s}_{p',q'}}`,
 
-where `C` is independent of the exponents, of `B` and of `u, w`. The double series
-`∑ₖ ∑_{|j - k| < L} ∫ B ((Δₖ u) x) ((Δⱼ w) x) dx` converges absolutely, so the pairing is symmetric:
-pairing `w` with `u` through the flipped map `(w, u) ↦ B u w` gives `⟨u, w⟩`.
+where $`C` is independent of the exponents, of $`B` and of $`u, w`. The double series
+$`\sum_k \sum_{|j - k| < L} \int B((\Delta_k u)(x), (\Delta_j w)(x)) \, dx` converges absolutely, so
+the pairing is symmetric: pairing $`w` with $`u` through the flipped map $`(w, u) \mapsto B u w`
+gives $`\langle u, w\rangle`.
 
 The pairing extends the action of tempered distributions on test functions, from either side. If
-`w` is a scalar Schwartz function `ψ`, then `⟨u, w⟩ = u ψ` for the pairing `B v c = c • v`
-(`TauCeti.BesovSpace.toDistr_apply_eq_besovPairing`). If `u` is a scalar Schwartz function `ψ`,
-then `⟨u, w⟩ = w ψ` for the pairing `B c v = c • v`
-(`TauCeti.BesovSpace.besovPairing_eq_toDistr_apply`). The first follows from the symmetry
-`(Δⱼ u) ψ = u (Δⱼ ψ)` of the blocks, whose pieces are even
-(`TemperedDistribution.littlewoodPaleyBlock_apply_apply`), and the reconstruction `u = ∑ₖ Δₖ u`;
-the second follows from the first by the symmetry of the pairing.
+$`w` is a scalar Schwartz function $`\psi`, then $`\langle u, w\rangle = u \psi` for the pairing
+$`B v c = c \cdot v` ({forward}`TauCeti.BesovSpace.toDistr_apply_eq_besovPairing`). If $`u` is a
+scalar Schwartz function $`\psi`, then $`\langle u, w\rangle = w \psi` for the pairing
+$`B c v = c \cdot v` ({forward}`TauCeti.BesovSpace.besovPairing_eq_toDistr_apply`). The first
+follows from the symmetry $`(\Delta_j u)(\psi) = u(\Delta_j \psi)` of the blocks, whose pieces are
+even ({name}`TemperedDistribution.littlewoodPaleyBlock_apply_apply`), and the reconstruction
+$`u = \sum_k \Delta_k u`; the second follows from the first by the symmetry of the pairing.
 
-In particular an element `v` of `B^{-s}_{p',q'}`, with values in any complex Banach space, acts
-boundedly on the Schwartz functions for the norm of `B^s_{p,q}`: there is a constant `C`,
-depending only on `φ` and `s`, with `‖⟨v, f⟩‖ ≤ C ‖v‖_{B^{-s}_{p',q'}} ‖f‖_{B^s_{p,q}}` for every
-Schwartz function `f` (`TauCeti.BesovSpace.exists_norm_toDistr_apply_le`). For `F = G = K = ℂ` the
-pairing gives a bounded map from `B^{-s}_{p',q'}` to the continuous dual of `B^s_{p,q}`, which is
-the half of the duality `(B^s_{p,q})* = B^{-s}_{p',q'}`, `p, q < ∞`, that holds for all exponents.
+In particular an element $`v` of $`B^{-s}_{p',q'}`, with values in any complex Banach space, acts
+boundedly on the Schwartz functions for the norm of $`B^s_{p,q}`: there is a constant $`C`,
+depending only on $`\varphi` and $`s`, with
+$`\|\langle v, f\rangle\| \le C \|v\|_{B^{-s}_{p',q'}} \|f\|_{B^s_{p,q}}` for every Schwartz
+function $`f` ({forward}`TauCeti.BesovSpace.exists_norm_toDistr_apply_le`). For
+$`F = G = K = \mathbb{C}` the pairing gives a bounded map from $`B^{-s}_{p',q'}` to the continuous
+dual of $`B^s_{p,q}`, which is the half of the duality $`(B^s_{p,q})^* = B^{-s}_{p',q'}`,
+$`p, q < \infty`, that holds for all exponents.
 
 ## Main declarations
 
-* `ContinuousLinearMap.besovPairing B φ s p p' q q'`: the duality pairing
-  `B^s_{p,q}(E, F) × B^{-s}_{p',q'}(E, G) → K` induced by `B`, as a continuous bilinear map.
-* `ContinuousLinearMap.hasSum_besovPairing` and `ContinuousLinearMap.besovPairing_apply`: the
-  pairing is the sum of the series `∑ₖ ∑_{k + 1 - L ≤ j < k + L} ∫ B ((Δₖ u) x) ((Δⱼ w) x) dx`.
-* `ContinuousLinearMap.exists_norm_besovPairing_le`: `‖⟨u, w⟩‖ ≤ C ‖B‖ ‖u‖ ‖w‖`, with `C`
-  independent of the exponents, of `B` and of `u, w`.
-* `ContinuousLinearMap.besovPairing_flip_apply`: the pairing through `B.flip` at smoothness `-s`
-  and swapped exponents is the pairing through `B` with its arguments swapped.
-* `TauCeti.BesovSpace.toDistr_apply_eq_besovPairing` and
-  `TauCeti.BesovSpace.besovPairing_eq_toDistr_apply`: on scalar Schwartz functions the pairing is
-  the action of a tempered distribution; `TauCeti.BesovSpace.besovPairing_toBesovSpaceCLM_left`
-  and `TauCeti.BesovSpace.besovPairing_toBesovSpaceCLM_right` are their `simp` forms for the
-  canonical inclusion `SchwartzMap.toBesovSpaceCLM`.
-* `TauCeti.BesovSpace.exists_norm_toDistr_apply_le`: the duality bound
-  `‖⟨v, f⟩‖ ≤ C ‖v‖_{B^{-s}_{p',q'}} ‖f‖_{B^s_{p,q}}`.
+* $`\operatorname{besovPairing}(B, \varphi, s, p, p', q, q')`: the duality pairing
+  $`B^s_{p,q}(E, F) \times B^{-s}_{p',q'}(E, G) \to K` induced by $`B`, as a continuous bilinear
+  map.
+* {forward}`ContinuousLinearMap.hasSum_besovPairing` and
+  {forward}`ContinuousLinearMap.besovPairing_apply`: the pairing is the sum of the series
+  $`\sum_k \sum_{k + 1 - L \le j < k + L} \int B((\Delta_k u)(x), (\Delta_j w)(x)) \, dx`.
+* {forward}`ContinuousLinearMap.exists_norm_besovPairing_le`:
+  $`\|\langle u, w\rangle\| \le C \|B\| \|u\| \|w\|`, with $`C` independent of the exponents, of
+  $`B` and of $`u, w`.
+* {forward}`ContinuousLinearMap.besovPairing_flip_apply`: the pairing through
+  {name}`ContinuousLinearMap.flip` of $`B` at smoothness $`-s` and swapped exponents is the pairing
+  through $`B` with its arguments swapped.
+* {forward}`TauCeti.BesovSpace.toDistr_apply_eq_besovPairing` and
+  {forward}`TauCeti.BesovSpace.besovPairing_eq_toDistr_apply`: on scalar Schwartz functions the
+  pairing is the action of a tempered distribution;
+  {forward}`TauCeti.BesovSpace.besovPairing_toBesovSpaceCLM_left` and
+  {forward}`TauCeti.BesovSpace.besovPairing_toBesovSpaceCLM_right` are their {tactic}`simp` forms
+  for the canonical inclusion {name}`SchwartzMap.toBesovSpaceCLM`.
+* {forward}`TauCeti.BesovSpace.exists_norm_toDistr_apply_le`: the duality bound
+  $`\|\langle v, f\rangle\| \le C \|v\|_{B^{-s}_{p',q'}} \|f\|_{B^s_{p,q}}`.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Proposition 2.76.
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, Section 2.11.2 (the dual of
-  `B^s_{p,q}` is `B^{-s}_{p',q'}` for `1 ≤ p, q < ∞`).
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976,
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, Section 2.11.2 (the dual of
+  $`B^s_{p,q}` is $`B^{-s}_{p',q'}` for $`1 \le p, q < \infty`).
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976,
   Theorem 6.2.7.
 -/
 
@@ -102,14 +117,15 @@ variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p
 
 /-! ### The enlarged blocks -/
 
-/-- The sum `Δ⁺ₖ w = ∑_{k + 1 - L ≤ j < k + L} Δⱼ w` of the blocks of `w` near `k`, as an `Lᵖ`
-function. -/
+/-- The sum $`\Delta^+_k w = \sum_{k + 1 - L \le j < k + L} \Delta_j w` of the blocks of {lean}`w`
+near {lean}`k`, as an $`L^p` function. -/
 private def enlargedBlock (w : BesovSpace G φ s p q) (k : ℕ) : Lp G p (volume : Measure E) :=
   ∑ j ∈ Finset.Ico (k + 1 - φ.littlewoodPaleyOverlap φ) (k + φ.littlewoodPaleyOverlap φ), w.block j
 
 omit [Fact (1 ≤ q)] in
-/-- The weighted sum `2^{ks} ∑_{k + 1 - L ≤ j < k + L} ‖Δⱼ w‖` of the norms of the blocks of `w`
-near `k` is controlled by the weighted blocks of `w` of index within `L` of `k`. -/
+/-- The weighted sum $`2^{ks} \sum_{k + 1 - L \le j < k + L} \|\Delta_j w\|` of the norms of the
+blocks of {lean}`w` near {lean}`k` is controlled by the weighted blocks of {lean}`w` of index within
+$`L` of {lean}`k`. -/
 private theorem mul_sum_norm_block_le (w : BesovSpace G φ s p q) (k : ℕ) :
     2 ^ (s * k) * ∑ j ∈ Finset.Ico (k + 1 - φ.littlewoodPaleyOverlap φ)
         (k + φ.littlewoodPaleyOverlap φ), ‖w.block j‖ ≤
@@ -126,8 +142,8 @@ private theorem mul_sum_norm_block_le (w : BesovSpace G φ s p q) (k : ℕ) :
     (Real.rpow_mul_natCast_le_of_mem_Ico' one_le_two s (hsub hj)) (norm_nonneg _)
 
 omit [Fact (1 ≤ q)] in
-/-- The weighted enlarged block `2^{ks} Δ⁺ₖ w` is controlled by the weighted blocks of `w` of index
-within `L` of `k`. -/
+/-- The weighted enlarged block $`2^{ks} \Delta^+_k w` is controlled by the weighted blocks of
+{lean}`w` of index within $`L` of {lean}`k`. -/
 private theorem norm_smul_enlargedBlock_le (w : BesovSpace G φ s p q) (k : ℕ) :
     ‖(((2 : ℝ) ^ (s * k) : ℝ) : ℂ) • enlargedBlock w k‖ ≤
       2 ^ (|s| * φ.littlewoodPaleyOverlap φ) * ∑ j ∈ Finset.Ico (k - φ.littlewoodPaleyOverlap φ)
@@ -136,8 +152,8 @@ private theorem norm_smul_enlargedBlock_le (w : BesovSpace G φ s p q) (k : ℕ)
   exact (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (by positivity)).trans
     (mul_sum_norm_block_le w k)
 
-/-- The weighted enlarged blocks `(2^{ks} Δ⁺ₖ w)ₖ` of `w ∈ B^s_{p,q}`, an `ℓ^q` sequence of `Lᵖ`
-functions. -/
+/-- The weighted enlarged blocks $`(2^{ks} \Delta^+_k w)_k` of $`w \in B^s_{p,q}`, an
+$`\mathcal{l}^q` sequence of $`L^p` functions. -/
 private def enlargedWeightedBlocks (w : BesovSpace G φ s p q) :
     lp (fun _ : ℕ ↦ Lp G p (volume : Measure E)) q :=
   ⟨fun k ↦ (((2 : ℝ) ^ (s * k) : ℝ) : ℂ) • enlargedBlock w k,
@@ -170,7 +186,8 @@ private theorem norm_enlargedWeightedBlocks_le (w : BesovSpace G φ s p q) :
     _ = _ := by ring
 
 variable (G φ s p q) in
-/-- `w ↦ (2^{ks} Δ⁺ₖ w)ₖ` as a bounded operator from `B^s_{p,q}` to `ℓ^q(Lᵖ)`. -/
+/-- $`w \mapsto (2^{ks} \Delta^+_k w)_k` as a bounded operator from $`B^s_{p,q}` to
+$`\mathcal{l}^q(L^p)`. -/
 private def enlargedWeightedBlocksL :
     BesovSpace G φ s p q →L[ℂ] lp (fun _ : ℕ ↦ Lp G p (volume : Measure E)) q :=
   LinearMap.mkContinuous
@@ -200,17 +217,19 @@ variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p p' q q' : ℝ≥0∞} [Fact (1
   [Fact (1 ≤ q)] [Fact (1 ≤ q')] [p.HolderConjugate p'] [q.HolderConjugate q']
 
 variable (φ s p p' q q') in
-/-- The **Besov duality pairing** `⟨u, w⟩ = ∑ₖ ∫ B ((Δₖ u) x) ((Δ⁺ₖ w) x) dx` of
-`u ∈ B^s_{p,q}(E, F)` and `w ∈ B^{-s}_{p',q'}(E, G)` for Hölder conjugate pairs `p, p'` and
-`q, q'`, induced by a continuous bilinear map `B`. Here `Δ⁺ₖ` is the sum of the blocks `Δⱼ` with
-`|j - k| < L`, where `L = φ.littlewoodPaleyOverlap φ` is a width such that pieces of the
-partition whose indices differ by at least `L` have disjoint supports
-(`ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero`); thus `Δ⁺ₖ Δₖ = Δₖ`
-(`TemperedDistribution.enlargedLittlewoodPaleyBlock_littlewoodPaleyBlock`). The pairing is the
-sum of the series `∑ₖ ∑_{|j - k| < L} ∫ B ((Δₖ u) x) ((Δⱼ w) x) dx`
-(`ContinuousLinearMap.besovPairing_apply`). On scalar Schwartz functions it is the action of a
-tempered distribution (`TauCeti.BesovSpace.toDistr_apply_eq_besovPairing`,
-`TauCeti.BesovSpace.besovPairing_eq_toDistr_apply`). -/
+/-- The *Besov duality pairing*
+$`\langle u, w\rangle = \sum_k \int B((\Delta_k u)(x), (\Delta^+_k w)(x)) \, dx` of
+$`u \in B^s_{p,q}(E, F)` and $`w \in B^{-s}_{p',q'}(E, G)` for Hölder conjugate pairs $`p, p'` and
+$`q, q'`, induced by a continuous bilinear map {lean}`B`. Here $`\Delta^+_k` is the sum of the
+blocks $`\Delta_j` with $`|j - k| < L`, where $`L` = {name}`ContDiffBump.littlewoodPaleyOverlap` of
+$`\varphi` and $`\varphi` is a width such that pieces of the partition whose indices differ by at
+least $`L` have disjoint supports ({name}`ContDiffBump.inhomogeneousLittlewoodPaley_mul_eq_zero`);
+thus $`\Delta^+_k \Delta_k = \Delta_k`
+({name}`TemperedDistribution.enlargedLittlewoodPaleyBlock_littlewoodPaleyBlock`). The pairing is the
+sum of the series $`\sum_k \sum_{|j - k| < L} \int B((\Delta_k u)(x), (\Delta_j w)(x)) \, dx`
+({forward}`ContinuousLinearMap.besovPairing_apply`). On scalar Schwartz functions it is the action
+of a tempered distribution ({forward}`TauCeti.BesovSpace.toDistr_apply_eq_besovPairing`,
+{forward}`TauCeti.BesovSpace.besovPairing_eq_toDistr_apply`). -/
 def besovPairing (B : F →L[ℂ] G →L[ℂ] K) :
     BesovSpace F φ s p q →L[ℂ] BesovSpace G φ (-s) p' q' →L[ℂ] K :=
   (lp.dualPairing q q' (fun _ : ℕ ↦ B.lpPairing volume p p') (K := ‖B.lpPairing volume p p'‖₊)
@@ -218,8 +237,8 @@ def besovPairing (B : F →L[ℂ] G →L[ℂ] K) :
     (weightedBlocksₗᵢ F φ s p q).toContinuousLinearMap
     (enlargedWeightedBlocksL G φ (-s) p' q')
 
-/-- The pairing is the `ℓ^q × ℓ^{q'}` pairing of the weighted blocks `(2^{ks} Δₖ u)ₖ` and the
-weighted enlarged blocks `(2^{-ks} Δ⁺ₖ w)ₖ`. -/
+/-- The pairing is the $`\mathcal{l}^q \times \mathcal{l}^{q'}` pairing of the weighted blocks
+$`(2^{ks} \Delta_k u)_k` and the weighted enlarged blocks $`(2^{-ks} \Delta^+_k w)_k`. -/
 private theorem besovPairing_apply_eq_dualPairing (B : F →L[ℂ] G →L[ℂ] K)
     (u : BesovSpace F φ s p q) (w : BesovSpace G φ (-s) p' q') :
     B.besovPairing φ s p p' q q' u w =
@@ -229,8 +248,8 @@ private theorem besovPairing_apply_eq_dualPairing (B : F →L[ℂ] G →L[ℂ] K
   rw [besovPairing, bilinearComp_apply, LinearIsometry.coe_toContinuousLinearMap,
     weightedBlocksₗᵢ_apply, enlargedWeightedBlocksL_apply]
 
-/-- The pairing is the sum over `k` of the pairings of the weighted blocks `2^{ks} Δₖ u` and
-`2^{-ks} Δ⁺ₖ w`. -/
+/-- The pairing is the sum over $`k` of the pairings of the weighted blocks $`2^{ks} \Delta_k u` and
+$`2^{-ks} \Delta^+_k w`. -/
 private theorem besovPairing_apply_eq_tsum_lpPairing (B : F →L[ℂ] G →L[ℂ] K)
     (u : BesovSpace F φ s p q) (w : BesovSpace G φ (-s) p' q') :
     B.besovPairing φ s p p' q q' u w =
@@ -239,8 +258,8 @@ private theorem besovPairing_apply_eq_tsum_lpPairing (B : F →L[ℂ] G →L[ℂ
   exact lp.dualPairing_apply ..
 
 omit [Fact (1 ≤ q)] [Fact (1 ≤ q')] in
-/-- The terms of the pairing are summable: they form an `ℓ¹` sequence by Hölder's inequality in
-`ℓ^q × ℓ^{q'}`. -/
+/-- The terms of the pairing are summable: they form an $`\mathcal{l}^1` sequence by Hölder's
+inequality in $`\mathcal{l}^q \times \mathcal{l}^{q'}`. -/
 private theorem summable_lpPairing (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace F φ s p q)
     (w : BesovSpace G φ (-s) p' q') :
     Summable fun k ↦
@@ -250,8 +269,8 @@ private theorem summable_lpPairing (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpa
     fun _ ↦ le_rfl).summable_of_one
 
 omit [Fact (1 ≤ q)] [Fact (1 ≤ q')] [q.HolderConjugate q'] in
-/-- The `k`-th term of the pairing is `∫ B ((Δₖ u) x) ((Δ⁺ₖ w) x) dx`: the weights `2^{ks}` and
-`2^{-ks}` cancel. -/
+/-- The {lean}`k`-th term of the pairing is $`\int B((\Delta_k u)(x), (\Delta^+_k w)(x)) \, dx`: the
+weights $`2^{ks}` and $`2^{-ks}` cancel. -/
 private theorem lpPairing_weightedBlocks_enlargedWeightedBlocks (B : F →L[ℂ] G →L[ℂ] K)
     (u : BesovSpace F φ s p q) (w : BesovSpace G φ (-s) p' q') (k : ℕ) :
     B.lpPairing volume p p' (u.weightedBlocks k) (enlargedWeightedBlocks w k) =
@@ -264,8 +283,9 @@ private theorem lpPairing_weightedBlocks_enlargedWeightedBlocks (B : F →L[ℂ]
     smul_smul, hweight, one_smul, lpPairing_eq_integral]
 
 omit [Fact (1 ≤ q)] [Fact (1 ≤ q')] [q.HolderConjugate q'] in
-/-- The `k`-th term `∫ B ((Δₖ u) x) ((Δ⁺ₖ w) x) dx` of the pairing is the sum of the integrals
-`∫ B ((Δₖ u) x) ((Δⱼ w) x) dx` over the blocks `Δⱼ w` that make up `Δ⁺ₖ w`. -/
+/-- The {lean}`k`-th term $`\int B((\Delta_k u)(x), (\Delta^+_k w)(x)) \, dx` of the pairing is the
+sum of the integrals $`\int B((\Delta_k u)(x), (\Delta_j w)(x)) \, dx` over the blocks $`\Delta_j w`
+that make up $`\Delta^+_k w`. -/
 private theorem integral_enlargedBlock (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace F φ s p q)
     (w : BesovSpace G φ (-s) p' q') (k : ℕ) :
     ∫ x, B (u.block k x) (enlargedBlock w k x) =
@@ -274,9 +294,11 @@ private theorem integral_enlargedBlock (B : F →L[ℂ] G →L[ℂ] K) (u : Beso
   rw [← lpPairing_eq_integral (p := p) (q := p'), enlargedBlock, map_sum]
   simp only [lpPairing_eq_integral]
 
-/-- **The pairing as a series.** The Besov pairing of `u` and `w` is the sum of the convergent
-series `∑ₖ ∑_{k + 1 - L ≤ j < k + L} ∫ B ((Δₖ u) x) ((Δⱼ w) x) dx`, where
-`L = φ.littlewoodPaleyOverlap φ` is the overlap of the partition. -/
+/-- *The pairing as a series.* The Besov pairing of {lean}`u` and {lean}`w` is the sum of the
+convergent series
+$`\sum_k \sum_{k + 1 - L \le j < k + L} \int B((\Delta_k u)(x), (\Delta_j w)(x)) \, dx`, where $`L`
+= {name}`ContDiffBump.littlewoodPaleyOverlap` of $`\varphi` and $`\varphi` is the overlap of the
+partition. -/
 theorem hasSum_besovPairing (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace F φ s p q)
     (w : BesovSpace G φ (-s) p' q') :
     HasSum (fun k ↦
@@ -286,9 +308,10 @@ theorem hasSum_besovPairing (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace F φ
   simpa only [lpPairing_weightedBlocks_enlargedWeightedBlocks, integral_enlargedBlock] using
     (summable_lpPairing B u w).hasSum
 
-/-- The Besov pairing of `u` and `w` is
-`∑ₖ ∑_{k + 1 - L ≤ j < k + L} ∫ B ((Δₖ u) x) ((Δⱼ w) x) dx`, where `L = φ.littlewoodPaleyOverlap φ`
-is the overlap of the partition. -/
+/-- The Besov pairing of {lean}`u` and {lean}`w` is
+$`\sum_k \sum_{k + 1 - L \le j < k + L} \int B((\Delta_k u)(x), (\Delta_j w)(x)) \, dx`, where $`L`
+= {name}`ContDiffBump.littlewoodPaleyOverlap` of $`\varphi` and $`\varphi` is the overlap of the
+partition. -/
 theorem besovPairing_apply (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace F φ s p q)
     (w : BesovSpace G φ (-s) p' q') :
     B.besovPairing φ s p p' q q' u w =
@@ -297,10 +320,10 @@ theorem besovPairing_apply (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace F φ 
   (hasSum_besovPairing B u w).tsum_eq.symm
 
 omit [Fact (1 ≤ q)] [Fact (1 ≤ q')] in
-/-- The integrals `∫ B ((Δₖ u) x) ((Δⱼ w) x) dx` over the pairs `(k, j)` with
-`k + 1 - L ≤ j < k + L` form a summable family: they are bounded by
-`‖B‖ 2^{|s| L} (2^{ks} ‖Δₖ u‖) ∑_{k - L ≤ i < k + L} 2^{-is} ‖Δᵢ w‖`, an `ℓ¹` sequence by
-Hölder's inequality in `ℓ^q × ℓ^{q'}`. -/
+/-- The integrals $`\int B((\Delta_k u)(x), (\Delta_j w)(x)) \, dx` over the pairs $`(k, j)` with
+$`k + 1 - L \le j < k + L` form a summable family: they are bounded by
+$`\|B\| 2^{|s| L} (2^{ks} \|\Delta_k u\|) \sum_{k - L \le i < k + L} 2^{-is} \|\Delta_i w\|`, an
+$`\mathcal{l}^1` sequence by Hölder's inequality in $`\mathcal{l}^q \times \mathcal{l}^{q'}`. -/
 private theorem summable_integral_block (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace F φ s p q)
     (w : BesovSpace G φ (-s) p' q') :
     Summable fun x : ℕ × ℕ ↦
@@ -343,9 +366,10 @@ private theorem summable_integral_block (B : F →L[ℂ] G →L[ℂ] K) (u : Bes
       exact norm_lpPairing_apply_apply_le B _ _
     · simp
 
-/-- **The flipped pairing.** Pairing `w ∈ B^{-s}_{p',q'}` with `u ∈ B^s_{p,q}` through the flipped
-bilinear map `(w, u) ↦ B u w` is the pairing of `u` with `w` through `B`. Here `u'` is `u` viewed as
-an element of `B^{-(-s)}_{p,q}`, that is, any element with the same distribution as `u`. -/
+/-- *The flipped pairing.* Pairing $`w \in B^{-s}_{p',q'}` with $`u \in B^s_{p,q}` through the
+flipped bilinear map $`(w, u) \mapsto B u w` is the pairing of {lean}`u` with {lean}`w` through
+{lean}`B`. Here {lean}`u'` is {lean}`u` viewed as an element of $`B^{-(-s)}_{p,q}`, that is, any
+element with the same distribution as {lean}`u`. -/
 theorem besovPairing_flip_apply (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace F φ s p q)
     (w : BesovSpace G φ (-s) p' q') {u' : BesovSpace F φ (-(-s)) p q}
     (hu : u'.toDistr = u.toDistr) :
@@ -360,8 +384,9 @@ theorem besovPairing_flip_apply (B : F →L[ℂ] G →L[ℂ] K) (u : BesovSpace 
   simp only [flip_apply, block_eq_of_toDistr_eq hu]
   exact if_congr (by simp only [Finset.mem_Ico]; omega) rfl rfl
 
-/-- **The pairing as a limit.** If the `k`-th term `∫ B ((Δₖ u) x) ((Δ⁺ₖ w) x) dx` of the pairing
-is `a k` and the partial sums of `a` tend to `y`, then the pairing is `y`. -/
+/-- *The pairing as a limit.* If the $`k`-th term
+$`\int B((\Delta_k u)(x), (\Delta^+_k w)(x)) \, dx` of the pairing is $`a(k)` and the partial sums
+of {lean}`a` tend to {lean}`y`, then the pairing is {lean}`y`. -/
 private theorem besovPairing_eq_of_tendsto (B : F →L[ℂ] G →L[ℂ] K) {u : BesovSpace F φ s p q}
     {w : BesovSpace G φ (-s) p' q'} {a : ℕ → K}
     (ha : ∀ k, ∫ x, B (u.block k x) (enlargedBlock w k x) = a k) {y : K}
@@ -371,10 +396,10 @@ private theorem besovPairing_eq_of_tendsto (B : F →L[ℂ] G →L[ℂ] K) {u : 
     (hasSum_besovPairing B u w).tendsto_sum_nat) hy
 
 variable (φ s) in
-/-- **Hölder's inequality for the Besov pairing.** There is `C`, independent of the exponents, of
-`B` and of `u, w`, such that `‖⟨u, w⟩‖ ≤ C ‖B‖ ‖u‖_{B^s_{p,q}} ‖w‖_{B^{-s}_{p',q'}}` for all
-Hölder conjugate pairs `p, p'` and `q, q'`, every continuous bilinear map `B` and all `u` and
-`w`. -/
+/-- *Hölder's inequality for the Besov pairing.* There is $`C`, independent of the exponents, of
+$`B` and of $`u, w`, such that
+$`\|\langle u, w\rangle\| \le C \|B\| \|u\|_{B^s_{p,q}} \|w\|_{B^{-s}_{p',q'}}` for all Hölder
+conjugate pairs $`p, p'` and $`q, q'`, every continuous bilinear map $`B` and all $`u` and $`w`. -/
 theorem exists_norm_besovPairing_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ q)]
       [Fact (1 ≤ q')] [p.HolderConjugate p'] [q.HolderConjugate q'] (B : F →L[ℂ] G →L[ℂ] K)
@@ -404,8 +429,8 @@ namespace TauCeti.BesovSpace
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')]
   [Fact (1 ≤ q)] [Fact (1 ≤ q')] [p.HolderConjugate p'] [q.HolderConjugate q']
 
-/-- The `Lᵖ` block of an element of a Besov space whose distribution is a scalar Schwartz function
-`ψ` is the Schwartz function `Δⱼ ψ`. -/
+/-- The $`L^p` block of an element of a Besov space whose distribution is a scalar Schwartz function
+{lean}`ψ` is the Schwartz function $`\Delta_j \psi`. -/
 private theorem block_eq_toLp {u : BesovSpace ℂ φ s p q} {ψ : 𝓢(E, ℂ)}
     (hu : u.toDistr = (ψ : 𝓢'(E, ℂ))) (j : ℕ) :
     u.block j = (SchwartzMap.fourierMultiplierCLM ℂ
@@ -414,7 +439,7 @@ private theorem block_eq_toLp {u : BesovSpace ℂ φ s p q} {ψ : 𝓢(E, ℂ)}
     (block_toBesovSpaceCLM ψ j)
 
 /-- The enlarged block of an element of a Besov space whose distribution is a scalar Schwartz
-function `ψ` is the Schwartz function `∑ⱼ Δⱼ ψ`. -/
+function {lean}`ψ` is the Schwartz function $`\sum_j \Delta_j \psi`. -/
 private theorem enlargedBlock_eq_toLp {u : BesovSpace ℂ φ s p q} {ψ : 𝓢(E, ℂ)}
     (hu : u.toDistr = (ψ : 𝓢'(E, ℂ))) (k : ℕ) :
     enlargedBlock u k =
@@ -424,9 +449,10 @@ private theorem enlargedBlock_eq_toLp {u : BesovSpace ℂ φ s p q} {ψ : 𝓢(E
   simp_rw [enlargedBlock, block_eq_toLp hu]
   exact (map_sum (SchwartzMap.toLpCLM ℂ ℂ p (volume : Measure E)) _ _).symm
 
-/-- **The pairing extends distributions, acting on the right.** If `w ∈ B^{-s}_{p',q'}` is a scalar
-Schwartz function `ψ`, then the Besov pairing of `u ∈ B^s_{p,q}(E, F)` with `w` for the scalar
-multiplication `(v, c) ↦ c • v` is the action `u ψ` of the tempered distribution `u`. -/
+/-- *The pairing extends distributions, acting on the right.* If $`w \in B^{-s}_{p',q'}` is a scalar
+Schwartz function {lean}`ψ`, then the Besov pairing of $`u \in B^s_{p,q}(E, F)` with {lean}`w` for
+the scalar multiplication $`(v, c) \mapsto c \cdot v` is the action $`u \psi` of the tempered
+distribution {lean}`u`. -/
 theorem toDistr_apply_eq_besovPairing (u : BesovSpace F φ s p q)
     {w : BesovSpace ℂ φ (-s) p' q'} {ψ : 𝓢(E, ℂ)} (hw : w.toDistr = (ψ : 𝓢'(E, ℂ))) :
     u.toDistr ψ =
@@ -452,9 +478,10 @@ theorem toDistr_apply_eq_besovPairing (u : BesovSpace F φ s p q)
           enlargedLittlewoodPaleyBlock_littlewoodPaleyBlock φ
             fun _ _ hjk ξ ↦ φ.inhomogeneousLittlewoodPaley_mul_eq_zero φ hjk ξ]
 
-/-- **The pairing extends distributions, acting on the left.** If `u ∈ B^s_{p,q}` is a scalar
-Schwartz function `ψ`, then the Besov pairing of `u` with `w ∈ B^{-s}_{p',q'}(E, G)` for the scalar
-multiplication `(c, v) ↦ c • v` is the action `w ψ` of the tempered distribution `w`. -/
+/-- *The pairing extends distributions, acting on the left.* If $`u \in B^s_{p,q}` is a scalar
+Schwartz function {lean}`ψ`, then the Besov pairing of {lean}`u` with $`w \in B^{-s}_{p',q'}(E, G)`
+for the scalar multiplication $`(c, v) \mapsto c \cdot v` is the action $`w \psi` of the tempered
+distribution {lean}`w`. -/
 theorem besovPairing_eq_toDistr_apply {u : BesovSpace ℂ φ s p q} {ψ : 𝓢(E, ℂ)}
     (hu : u.toDistr = (ψ : 𝓢'(E, ℂ))) (w : BesovSpace G φ (-s) p' q') :
     (ContinuousLinearMap.lsmul ℂ ℂ).besovPairing φ s p p' q q' u w = w.toDistr ψ := by
@@ -463,29 +490,31 @@ theorem besovPairing_eq_toDistr_apply {u : BesovSpace ℂ φ s p q} {ψ : 𝓢(E
   rw [← (ContinuousLinearMap.lsmul ℂ ℂ).besovPairing_flip_apply u w (hψ.trans hu.symm)]
   exact (toDistr_apply_eq_besovPairing w hψ).symm
 
-/-- The pairing of a scalar Schwartz function `ψ ∈ B^s_{p,q}` with `w ∈ B^{-s}_{p',q'}(E, G)` for
-the scalar multiplication `(c, v) ↦ c • v` is the action `w ψ` of the tempered distribution `w`. -/
+/-- The pairing of a scalar Schwartz function $`\psi \in B^s_{p,q}` with
+$`w \in B^{-s}_{p',q'}(E, G)` for the scalar multiplication $`(c, v) \mapsto c \cdot v` is the
+action $`w \psi` of the tempered distribution {lean}`w`. -/
 @[simp]
 theorem besovPairing_toBesovSpaceCLM_left (ψ : 𝓢(E, ℂ)) (w : BesovSpace G φ (-s) p' q') :
     (ContinuousLinearMap.lsmul ℂ ℂ).besovPairing φ s p p' q q'
       (SchwartzMap.toBesovSpaceCLM ℂ φ s p q ψ) w = w.toDistr ψ :=
   besovPairing_eq_toDistr_apply (SchwartzMap.toDistr_toBesovSpaceCLM φ s p q ψ) w
 
-/-- The pairing of `u ∈ B^s_{p,q}(E, F)` with a scalar Schwartz function `ψ ∈ B^{-s}_{p',q'}` for
-the scalar multiplication `(v, c) ↦ c • v` is the action `u ψ` of the tempered distribution `u`. -/
+/-- The pairing of $`u \in B^s_{p,q}(E, F)` with a scalar Schwartz function
+$`\psi \in B^{-s}_{p',q'}` for the scalar multiplication $`(v, c) \mapsto c \cdot v` is the action
+$`u \psi` of the tempered distribution {lean}`u`. -/
 @[simp]
 theorem besovPairing_toBesovSpaceCLM_right (u : BesovSpace F φ s p q) (ψ : 𝓢(E, ℂ)) :
     (ContinuousLinearMap.lsmul ℂ ℂ).flip.besovPairing φ s p p' q q' u
       (SchwartzMap.toBesovSpaceCLM ℂ φ (-s) p' q' ψ) = u.toDistr ψ :=
   (toDistr_apply_eq_besovPairing u (SchwartzMap.toDistr_toBesovSpaceCLM φ (-s) p' q' ψ)).symm
 
-/-- **The duality bound.** There is a constant `C`, depending only on the bump function `φ` and
-on `s`, such that for all Hölder conjugate pairs `p, p'` and `q, q'` of exponents in `[1, ∞]`,
-every `v ∈ B^{-s}_{p',q'}` and every Schwartz function `f`,
+/-- *The duality bound.* There is a constant $`C`, depending only on the bump function {lean}`φ` and
+on {lean}`s`, such that for all Hölder conjugate pairs $`p, p'` and $`q, q'` of exponents in
+$`[1, \infty]`, every $`v \in B^{-s}_{p',q'}` and every Schwartz function $`f`,
 
-`‖⟨v, f⟩‖ ≤ C ‖v‖_{B^{-s}_{p',q'}} ‖f‖_{B^s_{p,q}}`,
+$`\|\langle v, f\rangle\| \le C \|v\|_{B^{-s}_{p',q'}} \|f\|_{B^s_{p,q}}`,
 
-where `⟨v, f⟩` is the value of the tempered distribution of `v` at `f`. -/
+where $`\langle v, f\rangle` is the value of the tempered distribution of $`v` at $`f`. -/
 theorem exists_norm_toDistr_apply_le (φ : ContDiffBump (0 : E)) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ q)]
       [Fact (1 ≤ q')] [p.HolderConjugate p'] [q.HolderConjugate q']

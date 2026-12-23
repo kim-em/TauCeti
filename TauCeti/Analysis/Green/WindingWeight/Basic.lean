@@ -12,6 +12,8 @@ import TauCeti.Analysis.Complex.CauchyKernel
 import TauCeti.MeasureTheory.Integral.Kernel.Potential
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Winding weights of planar curves
 

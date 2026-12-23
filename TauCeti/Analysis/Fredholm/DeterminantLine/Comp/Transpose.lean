@@ -7,48 +7,53 @@ module
 
 public import TauCeti.Analysis.Fredholm.Transpose
 public import TauCeti.LinearAlgebra.Determinant.Comp.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composition law of determinant lines, the transpose and the Hilbert adjoint
 
-For Fredholm operators `T : E → F` and `S : F → G`, the determinant line of the composite splits as
-`det (S ∘ T) ≃ det T ⊗ det S` (`LinearMap.detLineCompEquiv`), and the determinant line of the
-transpose `T' = ContinuousLinearMap.precomp 𝕜 T` is identified with that of `T`
-(`ContinuousLinearMap.detLinePrecompEquiv`). The transpose of `S ∘ T` is `T' ∘ S'`, so there are
-two ways to identify `det (S ∘ T)'` with `det T ⊗ det S`: through `det (S ∘ T)' ≃ det (S ∘ T)` and
-the composition law of `S ∘ T`, or through the composition law `det (T' ∘ S') ≃ det S' ⊗ det T'`
-of the transposes, followed by `det S' ≃ det S`, `det T' ≃ det T` and the exchange of the two
-factors. They agree up to the sign
+For Fredholm operators $`T : E \to F` and $`S : F \to G`, the determinant line of the composite
+splits as $`\det (S \circ T) \simeq \det T \otimes \det S` ({name}`LinearMap.detLineCompEquiv`), and
+the determinant line of the transpose $`T'`, given by {name}`ContinuousLinearMap.precomp` over
+$`\Bbbk` applied to $`T` is identified with that of $`T`
+({name}`ContinuousLinearMap.detLinePrecompEquiv`). The transpose of $`S \circ T` is $`T' \circ S'`,
+so there are two ways to identify $`\det (S \circ T)'` with $`\det T \otimes \det S`: through
+$`\det (S \circ T)' \simeq \det (S \circ T)` and the composition law of $`S \circ T`, or through the
+composition law $`\det (T' \circ S') \simeq \det S' \otimes \det T'` of the transposes, followed by
+$`\det S' \simeq \det S`, $`\det T' \simeq \det T` and the exchange of the two factors. They agree
+up to the sign
 
-`(-1) ^ ((k_T + k_{ST}) (k_{ST} + k_S) + (c_T + c_{ST}) (c_{ST} + c_S))`,
+$`(-1)^{(k_T + k_{ST})(k_{ST} + k_S) + (c_T + c_{ST})(c_{ST} + c_S)}`,
 
-where `k` and `c` are the dimensions of the kernels and cokernels
-(`ContinuousLinearMap.detLineCompEquiv_detLinePrecompEquiv`).
+where $`k` and $`c` are the dimensions of the kernels and cokernels
+({forward}`ContinuousLinearMap.detLineCompEquiv_detLinePrecompEquiv`).
 
 The kernels and cokernels of the transposes are those of the algebraic dual maps
-(`ContinuousLinearMap.kerPrecompEquivKerDualMap`,
-`ContinuousLinearMap.cokerPrecompEquivCokerDualMap`), and these identifications commute with the
-maps of the two kernel–cokernel sequences. So the statement is the one for algebraic dual maps,
-`LinearMap.detLineCompEquiv_detLineDualMapEquiv`, transported along the naturality of the
-composition law `LinearMap.detLineCompEquiv_detLineCongrKerCoker`.
+({name}`ContinuousLinearMap.kerPrecompEquivKerDualMap`,
+{name}`ContinuousLinearMap.cokerPrecompEquivCokerDualMap`), and these identifications commute with
+the maps of the two kernel–cokernel sequences. So the statement is the one for algebraic dual maps,
+{name}`LinearMap.detLineCompEquiv_detLineDualMapEquiv`, transported along the naturality of the
+composition law {name}`LinearMap.detLineCompEquiv_detLineCongrKerCoker`.
 
-On real Hilbert spaces the Riesz isomorphisms carry the adjoint `T†` to the transpose, and
-`(S ∘ T)† = T† ∘ S†` (`ContinuousLinearMap.adjoint_comp`). The same sign then compares the
-composition law with `ContinuousLinearMap.detLineAdjointEquiv`
-(`ContinuousLinearMap.detLineCompEquiv_detLineAdjointEquiv`), by the naturality of the
-composition law along the Riesz isomorphisms (`LinearMap.detLineCompEquiv_detLineCongr`).
+On real Hilbert spaces the Riesz isomorphisms carry the adjoint $`T^\dagger` to the transpose, and
+$`(S \circ T)^\dagger = T^\dagger \circ S^\dagger` ({name}`ContinuousLinearMap.adjoint_comp`). The
+same sign then compares the composition law with {name}`ContinuousLinearMap.detLineAdjointEquiv`
+({forward}`ContinuousLinearMap.detLineCompEquiv_detLineAdjointEquiv`), by the naturality of the
+composition law along the Riesz isomorphisms ({name}`LinearMap.detLineCompEquiv_detLineCongr`).
 
 ## Main results
 
-* `ContinuousLinearMap.detLineCompEquiv_detLinePrecompEquiv`: the composition law of determinant
-  lines is compatible with transposes, up to the sign above.
-* `ContinuousLinearMap.detLineCompEquiv_detLineAdjointEquiv`: the composition law of determinant
-  lines is compatible with Hilbert adjoints, up to the same sign.
+* {forward}`ContinuousLinearMap.detLineCompEquiv_detLinePrecompEquiv`: the composition law of
+  determinant lines is compatible with transposes, up to the sign above.
+* {forward}`ContinuousLinearMap.detLineCompEquiv_detLineAdjointEquiv`: the composition law of
+  determinant lines is compatible with Hilbert adjoints, up to the same sign.
 
 ## References
 
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
-  classification*, Math. Scand. **118** (2016), 203–268, arXiv:1304.6368 (dualization of
+  classification*, Math. Scand. *118* (2016), 203–268, arXiv:1304.6368 (dualization of
   determinant lines).
 -/
 
@@ -71,9 +76,9 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [ContinuousSMul 𝕜 G] [T2Space G]
   {T : E →L[𝕜] F} {S : F →L[𝕜] G}
 
-/-- The identifications of the kernels and cokernels of the transposes `S'`, `T'` and
-`(S ∘ T)' = T' ∘ S'` with those of the algebraic dual maps intertwine the composition laws of the
-transposes and of the dual maps. -/
+/-- The identifications of the kernels and cokernels of the transposes $`S'`, $`T'` and
+$`(S \circ T)' = T' \circ S'` with those of the algebraic dual maps intertwine the composition laws
+of the transposes and of the dual maps. -/
 private theorem detLineCompEquiv_detLineCongrKerCoker_precomp (hT : IsFredholm T)
     (hS : IsFredholm S) [FiniteDimensional 𝕜 T.ker] [FiniteDimensional 𝕜 (F ⧸ T.range)]
     [FiniteDimensional 𝕜 S.ker] [FiniteDimensional 𝕜 (G ⧸ S.range)]
@@ -140,15 +145,16 @@ private theorem detLineCompEquiv_detLineCongrKerCoker_precomp (hT : IsFredholm T
       cokerPrecompEquivCokerDualMap_mk]
     exact congrArg (Submodule.factor _) (cokerPrecompEquivCokerDualMap_mk (T := S ∘L T) _ θ)
 
-/-- **The composition law of determinant lines is compatible with transposes.** For Fredholm
-operators `T : E → F` and `S : F → G`, and `z` in the determinant line of the transpose
-`(S ∘ T)' = T' ∘ S'`, identifying `z` with an element of `det T ⊗ det S` through
-`det (S ∘ T)' ≃ det (S ∘ T) ≃ det T ⊗ det S` gives
-`(-1) ^ ((k_T + k_{ST}) (k_{ST} + k_S) + (c_T + c_{ST}) (c_{ST} + c_S))` times the identification
-through `det (T' ∘ S') ≃ det S' ⊗ det T' ≃ det S ⊗ det T ≃ det T ⊗ det S`, where `k` and `c`
-denote the dimensions of kernels and cokernels. The kernels and cokernels of `T`, `S` and their
-transposes are finite-dimensional; they are assumed as instances so that the composition laws can
-be stated. -/
+/-- *The composition law of determinant lines is compatible with transposes.* For Fredholm operators
+$`T : E \to F` and $`S : F \to G`, and {lean}`z` in the determinant line of the transpose
+$`(S \circ T)' = T' \circ S'`, identifying {lean}`z` with an element of $`\det T \otimes \det S`
+through $`\det (S \circ T)' \simeq \det (S \circ T) \simeq \det T \otimes \det S` gives
+$`(-1)^{(k_T + k_{ST})(k_{ST} + k_S) + (c_T + c_{ST})(c_{ST} + c_S)}` times the identification
+through
+$`\det (T' \circ S') \simeq \det S' \otimes \det T' \simeq \det S \otimes \det T \simeq \det T \otimes \det S`,
+where $`k` and $`c` denote the dimensions of kernels and cokernels. The kernels and cokernels of
+{lean}`T`, {lean}`S` and their transposes are finite-dimensional; they are assumed as instances so
+that the composition laws can be stated. -/
 theorem detLineCompEquiv_detLinePrecompEquiv (hT : IsFredholm T) (hS : IsFredholm S)
     [FiniteDimensional 𝕜 T.ker] [FiniteDimensional 𝕜 (F ⧸ T.range)]
     [FiniteDimensional 𝕜 S.ker] [FiniteDimensional 𝕜 (G ⧸ S.range)]
@@ -199,15 +205,18 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Compl
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [CompleteSpace G]
   {T : E →L[ℝ] F} {S : F →L[ℝ] G}
 
-/-- **The composition law of determinant lines is compatible with Hilbert adjoints.** For Fredholm
-operators `T : E → F` and `S : F → G` between real Hilbert spaces, and `z` in the determinant line
-of `(S ∘ T)†`, identifying `z` with an element of `det T ⊗ det S` through
-`det (S ∘ T)† ≃ det (S ∘ T) ≃ det T ⊗ det S` gives
-`(-1) ^ ((k_T + k_{ST}) (k_{ST} + k_S) + (c_T + c_{ST}) (c_{ST} + c_S))` times the identification
-through `det (S ∘ T)† = det (T† ∘ S†) ≃ det S† ⊗ det T† ≃ det S ⊗ det T ≃ det T ⊗ det S`, where
-`k` and `c` denote the dimensions of kernels and cokernels and the first step is
-`ContinuousLinearMap.adjoint_comp`. The kernels and cokernels of `T`, `S` and their adjoints are
-finite-dimensional; they are assumed as instances so that the composition laws can be stated. -/
+/-- *The composition law of determinant lines is compatible with Hilbert adjoints.* For Fredholm
+operators $`T : E \to F` and $`S : F \to G` between real Hilbert spaces, and {lean}`z` in the
+determinant line of {lean}`(S ∘L T)†`, identifying {lean}`z` with an element of
+$`\det T \otimes \det S` through
+$`\det (S \circ T)^\dagger \simeq \det (S \circ T) \simeq \det T \otimes \det S` gives
+$`(-1)^{(k_T + k_{ST})(k_{ST} + k_S) + (c_T + c_{ST})(c_{ST} + c_S)}` times the identification
+through
+$`\det (S \circ T)^\dagger = \det (T^\dagger \circ S^\dagger) \simeq \det S^\dagger \otimes \det T^\dagger \simeq \det S \otimes \det T \simeq \det T \otimes \det S`,
+where $`k` and $`c` denote the dimensions of kernels and cokernels and the first step is
+{name}`ContinuousLinearMap.adjoint_comp`. The kernels and cokernels of {lean}`T`, {lean}`S` and
+their adjoints are finite-dimensional; they are assumed as instances so that the composition laws
+can be stated. -/
 theorem detLineCompEquiv_detLineAdjointEquiv (hT : IsFredholm T) (hS : IsFredholm S)
     [FiniteDimensional ℝ T.ker] [FiniteDimensional ℝ (F ⧸ T.range)]
     [FiniteDimensional ℝ S.ker] [FiniteDimensional ℝ (G ⧸ S.range)]

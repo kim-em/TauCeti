@@ -9,17 +9,28 @@ public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.ChangeOfBump
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.LowPass
 public import TauCeti.MeasureTheory.Function.Lp.One
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The constant function `1` in Besov spaces
+# The constant function $`1` in Besov spaces
 
-The constant function `1` belongs to `B^s_{∞,q}` for every `s : ℝ` and `1 ≤ q ≤ ∞`, with
-underlying tempered distribution `(volume : Measure E).toTemperedDistribution`
-(`TemperedDistribution.memBesov_toTemperedDistribution_volume`), zeroth Littlewood–Paley block
-`1 ∈ L^∞`, vanishing higher blocks (`TauCeti.BesovSpace.block_eq_ite_of_toDistr_eq_volume`), and
-Besov norm `1` (`NormOneClass (TauCeti.BesovSpace ℂ φ s ∞ q)`). This module collects the `One` and
-`NormOneClass` instances along with their compatibility lemmas for `lowPass`, `inclusion`,
-`inclusionOfLT`, `bumpEquiv`, `ofLpCLM`, and `toLpCLM`.
+The constant function $`1` belongs to $`B^s_{\infty,q}` for every $`s : \mathbb{R}` and
+$`1 \le q \le \infty`, with underlying tempered distribution
+{name}`MeasureTheory.Measure.toTemperedDistribution` applied to Lebesgue measure
+$`\operatorname{volume}` on $`E`
+({forward}`TemperedDistribution.memBesov_toTemperedDistribution_volume`), zeroth Littlewood–Paley
+block $`1 \in L^{\infty}`, vanishing higher blocks
+({forward}`TauCeti.BesovSpace.block_eq_ite_of_toDistr_eq_volume`), and Besov norm $`1` (an instance
+of {name}`NormOneClass` for {name}`TauCeti.BesovSpace` over $`\mathbb{C}` with parameters
+$`\varphi`, $`s`, $`\infty`, $`q`). This module collects the {name}`One` and {name}`NormOneClass`
+instances along with their compatibility lemmas for
+{name (full := TauCeti.BesovSpace.lowPass)}`lowPass`, {tactic}`inclusion`,
+{forward_lean (ns := TauCeti.BesovSpace)}`inclusionOfLT`,
+{forward_lean (ns := TauCeti.BesovSpace)}`bumpEquiv`,
+{forward_lean (ns := TauCeti.BesovSpace)}`ofLpCLM`, and
+{forward_lean (ns := TauCeti.BesovSpace)}`toLpCLM`.
 -/
 
 public section
@@ -36,8 +47,9 @@ namespace TauCeti.BesovSpace
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {q : ℝ≥0∞}
 
-/-- The constant function `1` as an element of `B^s_{∞,q}`: its tempered distribution is Lebesgue
-measure, its zeroth Littlewood–Paley block is `1 ∈ L∞`, and every higher block vanishes. -/
+/-- The constant function $`1` as an element of $`B^s_{\infty,q}`: its tempered distribution is
+Lebesgue measure, its zeroth Littlewood–Paley block is $`1 \in L^{\infty}`, and every higher block
+vanishes. -/
 instance : One (BesovSpace ℂ φ s ∞ q) where
   one := ⟨(volume : Measure E).toTemperedDistribution, lp.single q 0 1, fun j ↦ by
     rcases j with _ | j
@@ -51,16 +63,16 @@ instance : One (BesovSpace ℂ φ s ∞ q) where
 @[simp] theorem weightedBlocks_one :
     (1 : BesovSpace ℂ φ s ∞ q).weightedBlocks = lp.single q 0 1 := rfl
 
-/-- **The constant `1` lies in every Hölder–Zygmund space.** As a tempered distribution, `1` is
-the volume, which lies in `B^s_{∞,q}` for every `s` and `q`. -/
+/-- *The constant $`1` lies in every Hölder–Zygmund space.* As a tempered distribution, $`1` is
+the volume, which lies in $`B^s_{\infty,q}` for every {lean}`s` and {lean}`q`. -/
 theorem _root_.TemperedDistribution.memBesov_toTemperedDistribution_volume (s : ℝ)
     (q : ℝ≥0∞) : (volume : Measure E).toTemperedDistribution.MemBesov φ s ∞ q :=
   memBesov_of_littlewoodPaleyBlock_eq_ite (m := 0) (p := ∞)
     (f := 1) (fun k ↦ by
       rw [littlewoodPaleyBlock_toTemperedDistribution_volume, Lp.toTemperedDistribution_one])
 
-/-- **The blocks of the constant `1`.** If the tempered distribution of `u ∈ B^s_{∞,q}` is the
-constant function `1`, then `Δ₀ u = 1` and `Δⱼ u = 0` for `j ≥ 1`. -/
+/-- *The blocks of the constant $`1`.* If the tempered distribution of $`u \in B^s_{\infty,q}` is
+the constant function $`1`, then $`\Delta_0 u = 1` and $`\Delta_j u = 0` for $`j \ge 1`. -/
 theorem block_eq_ite_of_toDistr_eq_volume {u : BesovSpace ℂ φ s ∞ q}
     (hu : u.toDistr = (volume : Measure E).toTemperedDistribution) (k : ℕ) :
     u.block k = if k = 0 then 1 else 0 :=
@@ -70,7 +82,8 @@ theorem block_eq_ite_of_toDistr_eq_volume {u : BesovSpace ℂ φ s ∞ q}
     · rw [Lp.toTemperedDistribution_one]
     · simp
 
-/-- The `j`-th Littlewood–Paley block of `1 ∈ B^s_{∞,q}` is `1` at `j = 0` and `0` for `j ≥ 1`. -/
+/-- The {lean}`j`-th Littlewood–Paley block of $`1 \in B^s_{\infty,q}` is $`1` at $`j = 0` and $`0`
+for $`j \ge 1`. -/
 theorem block_one (j : ℕ) : (1 : BesovSpace ℂ φ s ∞ q).block j = if j = 0 then 1 else 0 :=
   block_eq_ite_of_toDistr_eq_volume toDistr_one j
 
@@ -79,17 +92,19 @@ theorem block_one (j : ℕ) : (1 : BesovSpace ℂ φ s ∞ q).block j = if j = 0
 @[simp] theorem block_one_succ (j : ℕ) : (1 : BesovSpace ℂ φ s ∞ q).block (j + 1) = 0 := by
   simp [block_one]
 
-/-- The low-frequency cut-off `S_m 1` of `1 ∈ B^s_{∞,q}` is `0` at `m = 0` and `1` for `m ≥ 1`. -/
+/-- The low-frequency cut-off $`S_m 1` of $`1 \in B^s_{\infty,q}` is $`0` at $`m = 0` and $`1` for
+$`m \ge 1`. -/
 theorem lowPass_one (m : ℕ) : (1 : BesovSpace ℂ φ s ∞ q).lowPass m = if m = 0 then 0 else 1 := by
   rw [lowPass_eq_ite_of_block_eq_zero (m := 0) (fun k hk ↦ by rw [block_one, ite_eq_right hk]),
     block_one_zero]
   rcases m with _ | m <;> simp
 
-/-- For every `m ≥ 1`, the low-frequency cut-off `S_m 1` of `1 ∈ B^s_{∞,q}` equals `1 ∈ L^∞`. -/
+/-- For every $`m \ge 1`, the low-frequency cut-off $`S_m 1` of $`1 \in B^s_{\infty,q}` equals
+$`1 \in L^{\infty}`. -/
 @[simp] theorem lowPass_one_succ (m : ℕ) : (1 : BesovSpace ℂ φ s ∞ q).lowPass (m + 1) = 1 := by
   simp [lowPass_one]
 
-/-- The Besov norm of `1 ∈ B^s_{∞,q}` is `1`. -/
+/-- The Besov norm of $`1 \in B^s_{\infty,q}` is $`1`. -/
 instance [Fact (1 ≤ q)] : NormOneClass (BesovSpace ℂ φ s ∞ q) where
   norm_one := by
     rw [← norm_weightedBlocks, weightedBlocks_one, lp.norm_single (zero_lt_one.trans_le Fact.out),

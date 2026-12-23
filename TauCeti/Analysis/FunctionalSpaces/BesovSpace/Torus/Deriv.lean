@@ -8,53 +8,62 @@ module
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus
 import TauCeti.Analysis.Fourier.Torus.Bernstein
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives on periodic Besov spaces
 
-On the torus `𝕋ᵈ = UnitAddTorus d` the `i`-th partial derivative acts on a formal Fourier series
-`c : ℤᵈ → ℂ` by `(∂ᵢ c)(n) = 2πi nᵢ c(n)` (`TauCeti.UnitAddTorus.partialDeriv`). This file shows
-that one derivative is exactly one order on the periodic Besov scale `B^s_{p,q}(𝕋ᵈ)`
-(`TauCeti.UnitAddTorus.BesovSpace`): for all `s ∈ ℝ` and `1 ≤ p ≤ ∞`,
+On the torus $`\mathbb{T}^d` (that is, {forward_lean (ns := TauCeti.UnitAddTorus)}`UnitAddTorus d`)
+the $`i`-th partial derivative acts on a formal Fourier series $`c : \mathbb{Z}^d \to \mathbb{C}` by
+$`(\partial_i c)(n) = 2\pi i\, n_i\, c(n)` ({forward}`TauCeti.UnitAddTorus.partialDeriv`). This file
+shows that one derivative is exactly one order on the periodic Besov scale
+$`B^s_{p,q}(\mathbb{T}^d)` ({name}`TauCeti.UnitAddTorus.BesovSpace`): for all $`s \in \mathbb{R}`
+and $`1 \le p \le \infty`,
 
-`c ∈ B^{s+1}_{p,q}(𝕋ᵈ) ↔ ∂ᵢ c ∈ B^s_{p,q}(𝕋ᵈ)` for every `i`
+$`c \in B^{s+1}_{p,q}(\mathbb{T}^d) \iff \partial_i c \in B^s_{p,q}(\mathbb{T}^d)` for every $`i`
 
-(`TauCeti.UnitAddTorus.memBesov_add_one_iff`), with the norm estimates
+({forward}`TauCeti.UnitAddTorus.memBesov_add_one_iff`), with the norm estimates
 
-`‖∂ᵢ u‖_{B^s_{p,q}} ≤ C ‖u‖_{B^{s+1}_{p,q}}` and
-`‖u‖_{B^{s+1}_{p,q}} ≤ ‖Δ₀ u‖_p + C ∑ᵢ ‖∂ᵢ u‖_{B^s_{p,q}}`,
+$`\|\partial_i u\|_{B^s_{p,q}} \le C \|u\|_{B^{s+1}_{p,q}}` and
+$`\|u\|_{B^{s+1}_{p,q}} \le \|\Delta_0 u\|_p + C \sum_i \|\partial_i u\|_{B^s_{p,q}}`,
 
-where `C` depends only on the bump function `φ` and on `d`, not on `s`, `p` or `q`
-(`TauCeti.UnitAddTorus.BesovSpace.exists_norm_partialDerivCLM_le` and
-`TauCeti.UnitAddTorus.BesovSpace.exists_norm_le_norm_littlewoodPaleyBlockLp_zero_add_mul_sum`).
-No integrability of `c` itself is needed in the converse direction: the low-frequency block
-`Δ₀ c` is a trigonometric polynomial.
+where $`C` depends only on the bump function $`\varphi` and on $`d`, not on $`s`, $`p` or $`q`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_partialDerivCLM_le` and
+{forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_le_norm_littlewoodPaleyBlockLp_zero_add_mul_sum`).
+No integrability of $`c` itself is needed in the converse direction: the low-frequency block
+$`\Delta_0 c` is a trigonometric polynomial.
 
-Both directions are blockwise. The block `Δⱼ c` is a trigonometric polynomial with frequencies of
-size at most of order `2^j`, so Bernstein's inequality
-(`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul`) gives
-`‖Δⱼ ∂ᵢ c‖_p ≤ C 2^j ‖Δⱼ c‖_p`. For `j ≥ 1` the frequencies of `Δⱼ c` lie in the annulus
-`2^{j-1} φ.rIn ≤ ‖n‖ ≤ 2^j φ.rOut`, where the reverse Bernstein inequality
-(`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq`) gives
-`2^j ‖Δⱼ c‖_p ≤ C ∑ᵢ ‖Δⱼ ∂ᵢ c‖_p`. The argument is the periodic counterpart of the whole-space
-lifting `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_lineDerivOp_eq`
-(`TauCeti/Analysis/FunctionalSpaces/BesovSpace/LineDeriv.lean`), with the same annulus ratio
-`2 φ.rOut / φ.rIn`.
+Both directions are blockwise. The block $`\Delta_j c` is a trigonometric polynomial with
+frequencies of size at most of order $`2^j`, so Bernstein's inequality
+({name}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul`) gives
+$`\|\Delta_j \partial_i c\|_p \le C 2^j \|\Delta_j c\|_p`. For $`j \ge 1` the frequencies of
+$`\Delta_j c` lie in the annulus $`2^{j-1} r_{\mathrm{in}} \le \|n\| \le 2^j r_{\mathrm{out}}`, with
+$`r_{\mathrm{in}}` and $`r_{\mathrm{out}}` the radii {name}`ContDiffBump.rIn` and
+{name}`ContDiffBump.rOut` of $`\varphi`, where the reverse Bernstein inequality
+({name}`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq`) gives
+$`2^j \|\Delta_j c\|_p \le C \sum_i \|\Delta_j \partial_i c\|_p`. The argument is the periodic
+counterpart of the whole-space lifting
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.LineDeriv")}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_lineDerivOp_eq`
+({module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.LineDeriv`), with the same annulus
+ratio $`2 r_{\mathrm{out}} / r_{\mathrm{in}}`.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.partialDeriv`: the partial derivative of a formal Fourier series.
-* `TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_partialDeriv_le` and
-  `TauCeti.UnitAddTorus.exists_pow_mul_norm_littlewoodPaleyBlockLp_succ_le_mul_sum`: the two
-  Bernstein inequalities for the periodic blocks.
-* `TauCeti.UnitAddTorus.MemBesov.partialDeriv` and `TauCeti.UnitAddTorus.memBesov_add_one_iff`:
-  membership in `B^{s+1}_{p,q}(𝕋ᵈ)` through the partial derivatives.
-* `TauCeti.UnitAddTorus.BesovSpace.partialDerivCLM`: the partial derivative as a continuous linear
-  map `B^{s+1}_{p,q}(𝕋ᵈ) → B^s_{p,q}(𝕋ᵈ)`.
+* {forward}`TauCeti.UnitAddTorus.partialDeriv`: the partial derivative of a formal Fourier series.
+* {forward}`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_partialDeriv_le` and
+  {forward}`TauCeti.UnitAddTorus.exists_pow_mul_norm_littlewoodPaleyBlockLp_succ_le_mul_sum`: the
+  two Bernstein inequalities for the periodic blocks.
+* {forward}`TauCeti.UnitAddTorus.MemBesov.partialDeriv` and
+  {forward}`TauCeti.UnitAddTorus.memBesov_add_one_iff`: membership in $`B^{s+1}_{p,q}(\mathbb{T}^d)`
+  through the partial derivatives.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.partialDerivCLM`: the partial derivative as a continuous
+  linear map $`B^{s+1}_{p,q}(\mathbb{T}^d) \to B^s_{p,q}(\mathbb{T}^d)`.
 
 ## References
 
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (periodic Besov spaces and the lifting property).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Lemma 2.1
@@ -80,10 +89,12 @@ attribute [local instance 2000] instMeasureSpaceUnitAddCircle
 
 /-! ### The partial derivatives of a formal Fourier series -/
 
-/-- The `i`-th **partial derivative** of a formal Fourier series `c : ℤᵈ → ℂ`, with coefficients
-`(∂ᵢ c)(n) = 2πi nᵢ c(n)`. When `c` is the coefficient sequence of a function whose lift to `ℝᵈ`
-is `C¹`, these are the coefficients of its `i`-th partial derivative
-(`TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`). -/
+/-- The {lean}`i`-th *partial derivative* of a formal Fourier series
+$`c : \mathbb{Z}^d \to \mathbb{C}`, with coefficients $`(\partial_i c)(n) = 2\pi i\, n_i\, c(n)`.
+When $`c` is the coefficient sequence of a function whose lift to $`\mathbb{R}^d` is $`C^1`, these
+are the coefficients of its {lean}`i`-th partial derivative
+({name (scope := "TauCeti.Analysis.Fourier.Torus.Decay")}`TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`).
+-/
 def partialDeriv (i : d) : ((d → ℤ) → ℂ) →ₗ[ℂ] (d → ℤ) → ℂ where
   toFun c n := 2 * Real.pi * Complex.I * n i * c n
   map_add' c c' := by
@@ -101,8 +112,8 @@ theorem partialDeriv_apply (i : d) (c : (d → ℤ) → ℂ) (n : d → ℤ) :
 
 variable [Fintype d] {φ : ContDiffBump (0 : EuclideanSpace ℝ d)}
 
-/-- The Fourier coefficients of the block `Δⱼ ∂ᵢ c` are those of `Δⱼ c` multiplied by `2πi nᵢ`:
-the blocks commute with the partial derivatives. -/
+/-- The Fourier coefficients of the block $`\Delta_j \partial_i c` are those of $`\Delta_j c`
+multiplied by $`2\pi i\, n_i`: the blocks commute with the partial derivatives. -/
 theorem mFourierCoeff_littlewoodPaleyBlockLp_partialDeriv {p : ℝ≥0∞} [Fact (1 ≤ p)] (i : d)
     (j : ℕ) (c : (d → ℤ) → ℂ) (n : d → ℤ) :
     mFourierCoeff (littlewoodPaleyBlockLp φ p j (partialDeriv i c)) n =
@@ -113,9 +124,9 @@ theorem mFourierCoeff_littlewoodPaleyBlockLp_partialDeriv {p : ℝ≥0∞} [Fact
 /-! ### Bernstein's inequalities for the blocks -/
 
 /-- The blocks are integrable for the global volume on the torus, built from Mathlib's
-`AddCircle.measureSpace`, the measure for which the Bernstein inequalities are stated:
-`volume_eq_pi_haarAddCircle` identifies it with the product of the Haar probability measures,
-which is by definition the file-local `volume`. -/
+{name}`AddCircle.measureSpace`, the measure for which the Bernstein inequalities are stated:
+{name}`volume_eq_pi_haarAddCircle` identifies it with the product of the Haar probability measures,
+which is by definition the file-local {name}`volume`. -/
 private theorem integrable_littlewoodPaleyBlockLp {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ)
     (c : (d → ℤ) → ℂ) :
     letI : MeasureSpace UnitAddCircle := AddCircle.measureSpace 1
@@ -126,9 +137,9 @@ private theorem integrable_littlewoodPaleyBlockLp {p : ℝ≥0∞} [Fact (1 ≤ 
   exact (Lp.memLp _).integrable Fact.out
 
 variable (φ) in
-/-- **Bernstein's inequality for the periodic blocks.** There is `C ≥ 0`, depending only on `d` and
-`φ`, such that for every `1 ≤ p ≤ ∞`, every `i`, every `j` and every formal Fourier series `c`,
-`‖Δⱼ ∂ᵢ c‖_p ≤ C 2^j ‖Δⱼ c‖_p`. -/
+/-- *Bernstein's inequality for the periodic blocks.* There is $`C \ge 0`, depending only on
+{lean}`d` and {lean}`φ`, such that for every $`1 \le p \le \infty`, every $`i`, every $`j` and every
+formal Fourier series $`c`, $`\|\Delta_j \partial_i c\|_p \le C 2^j \|\Delta_j c\|_p`. -/
 theorem exists_norm_littlewoodPaleyBlockLp_partialDeriv_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (i : d) (j : ℕ) (c : (d → ℤ) → ℂ),
       ‖littlewoodPaleyBlockLp φ p j (partialDeriv i c)‖ ≤
@@ -170,10 +181,12 @@ theorem exists_norm_littlewoodPaleyBlockLp_partialDeriv_le :
         ring
 
 variable (φ) in
-/-- **The reverse Bernstein inequality for the periodic blocks.** There is `C ≥ 0`, depending only
-on `d` and `φ`, such that for every `1 ≤ p ≤ ∞`, every `j` and every formal Fourier series `c`,
-`2^j ‖Δ_{j+1} c‖_p ≤ C ∑ᵢ ‖Δ_{j+1} ∂ᵢ c‖_p`. The frequencies of `Δ_{j+1} c` lie in the annulus
-`2^j φ.rIn ≤ ‖n‖ ≤ 2^{j+1} φ.rOut`. -/
+/-- *The reverse Bernstein inequality for the periodic blocks.* There is $`C \ge 0`, depending only
+on {lean}`d` and {lean}`φ`, such that for every $`1 \le p \le \infty`, every $`j` and every formal
+Fourier series $`c`, $`2^j \|\Delta_{j+1} c\|_p \le C \sum_i \|\Delta_{j+1} \partial_i c\|_p`. The
+frequencies of $`\Delta_{j+1} c` lie in the annulus
+$`2^j r_{\mathrm{in}} \le \|n\| \le 2^{j+1} r_{\mathrm{out}}`, with $`r_{\mathrm{in}} =`
+{lean}`φ.rIn` and $`r_{\mathrm{out}} =` {lean}`φ.rOut`. -/
 theorem exists_pow_mul_norm_littlewoodPaleyBlockLp_succ_le_mul_sum :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ) (c : (d → ℤ) → ℂ),
       2 ^ j * ‖littlewoodPaleyBlockLp φ p (j + 1) c‖ ≤
@@ -222,8 +235,8 @@ section MemBesov
 variable {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (φ) in
-/-- The weighted form of `exists_norm_littlewoodPaleyBlockLp_partialDeriv_le`: the weight
-`2^{j(s+1)}` controls the weighted blocks of order `s` of every partial derivative. -/
+/-- The weighted form of {name}`exists_norm_littlewoodPaleyBlockLp_partialDeriv_le`: the weight
+$`2^{j(s+1)}` controls the weighted blocks of order $`s` of every partial derivative. -/
 private theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_partialDeriv_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] (i : d) (j : ℕ) (c : (d → ℤ) → ℂ),
       2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j (partialDeriv i c)‖ ≤
@@ -239,9 +252,10 @@ private theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_partialDeriv_le :
     _ = _ := by rw [h2]; ring
 
 variable (φ) in
-/-- The weighted form of `exists_pow_mul_norm_littlewoodPaleyBlockLp_succ_le_mul_sum`, for every
-index `j`: the weighted block of order `s + 1` is bounded by the low-frequency block `Δ₀ c` when
-`j = 0`, and by the weighted blocks of order `s` of the partial derivatives otherwise. -/
+/-- The weighted form of {name}`exists_pow_mul_norm_littlewoodPaleyBlockLp_succ_le_mul_sum`, for
+every index $`j`: the weighted block of order $`s + 1` is bounded by the low-frequency block
+$`\Delta_0 c` when $`j = 0`, and by the weighted blocks of order $`s` of the partial derivatives
+otherwise. -/
 private theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_ite_add_sum :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ) (c : (d → ℤ) → ℂ),
       2 ^ ((s + 1) * j) * ‖littlewoodPaleyBlockLp φ p j c‖ ≤
@@ -267,8 +281,8 @@ private theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_ite_add_sum :
         rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **One derivative costs one order.** If `c ∈ B^{s+1}_{p,q}(𝕋ᵈ)`, then every partial derivative
-`∂ᵢ c` lies in `B^s_{p,q}(𝕋ᵈ)`. -/
+/-- *One derivative costs one order.* If $`c \in B^{s+1}_{p,q}(\mathbb{T}^d)`, then every partial
+derivative $`\partial_i c` lies in $`B^s_{p,q}(\mathbb{T}^d)`. -/
 theorem MemBesov.partialDeriv {c : (d → ℤ) → ℂ} (hc : MemBesov φ (s + 1) p q c) (i : d) :
     MemBesov φ s p q (partialDeriv i c) := by
   obtain ⟨C, -, h⟩ := exists_rpow_mul_norm_littlewoodPaleyBlockLp_partialDeriv_le φ
@@ -276,8 +290,9 @@ theorem MemBesov.partialDeriv {c : (d → ℤ) → ℂ} (hc : MemBesov φ (s + 1
   rw [Real.norm_of_nonneg (by positivity)]
   exact h s p i j c
 
-/-- **Besov regularity from the partial derivatives.** A formal Fourier series lies in
-`B^{s+1}_{p,q}(𝕋ᵈ)` exactly when all its partial derivatives lie in `B^s_{p,q}(𝕋ᵈ)`. -/
+/-- *Besov regularity from the partial derivatives.* A formal Fourier series lies in
+$`B^{s+1}_{p,q}(\mathbb{T}^d)` exactly when all its partial derivatives lie in
+$`B^s_{p,q}(\mathbb{T}^d)`. -/
 theorem memBesov_add_one_iff {c : (d → ℤ) → ℂ} :
     MemBesov φ (s + 1) p q c ↔ ∀ i, MemBesov φ s p q (partialDeriv i c) := by
   refine ⟨fun hc i ↦ hc.partialDeriv i, fun hc ↦ ?_⟩
@@ -307,9 +322,10 @@ namespace BesovSpace
 variable {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 variable (φ s p q) in
-/-- The `i`-th partial derivative `∂ᵢ : B^{s+1}_{p,q}(𝕋ᵈ) → B^s_{p,q}(𝕋ᵈ)`, a continuous linear
-map whose norm is bounded uniformly in `s`, `p` and `q`
-(`TauCeti.UnitAddTorus.BesovSpace.exists_norm_partialDerivCLM_le`). -/
+/-- The {lean}`i`-th partial derivative
+$`\partial_i : B^{s+1}_{p,q}(\mathbb{T}^d) \to B^s_{p,q}(\mathbb{T}^d)`, a continuous linear map
+whose norm is bounded uniformly in {lean}`s`, {lean}`p` and {lean}`q`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_partialDerivCLM_le`). -/
 def partialDerivCLM (i : d) : BesovSpace φ (s + 1) p q →L[ℂ] BesovSpace φ s p q :=
   LinearMap.mkContinuousOfExistsBound
     { toFun u := ⟨UnitAddTorus.partialDeriv i u.coeff, u.memBesov_coeff.partialDeriv i⟩
@@ -324,8 +340,9 @@ theorem coeff_partialDerivCLM (i : d) (u : BesovSpace φ (s + 1) p q) :
   (rfl)
 
 variable (φ) in
-/-- **The partial derivatives are bounded uniformly in `s`, `p` and `q`.** There is `C ≥ 0`,
-depending only on `d` and `φ`, with `‖∂ᵢ u‖_{B^s_{p,q}} ≤ C ‖u‖_{B^{s+1}_{p,q}}`. -/
+/-- *The partial derivatives are bounded uniformly in $`s`, $`p` and $`q`.* There is $`C \ge 0`,
+depending only on {lean}`d` and {lean}`φ`, with
+$`\|\partial_i u\|_{B^s_{p,q}} \le C \|u\|_{B^{s+1}_{p,q}}`. -/
 theorem exists_norm_partialDerivCLM_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (i : d)
       (u : BesovSpace φ (s + 1) p q), ‖partialDerivCLM φ s p q i u‖ ≤ C * ‖u‖ := by
@@ -334,11 +351,12 @@ theorem exists_norm_partialDerivCLM_le :
     norm_le_mul_norm_of_forall_rpow_mul_norm_le hC fun j ↦ h s p i j u.coeff⟩
 
 variable (φ) in
-/-- **The norm of `B^{s+1}_{p,q}(𝕋ᵈ)` through the partial derivatives.** There is `C ≥ 0`,
-depending only on `d` and `φ`, with
-`‖u‖_{B^{s+1}_{p,q}} ≤ ‖Δ₀ u‖_p + C ∑ᵢ ‖∂ᵢ u‖_{B^s_{p,q}}` for every `s`, `p`, `q` and `u`.
-Together with `TauCeti.UnitAddTorus.BesovSpace.exists_norm_partialDerivCLM_le` and the bound
-`‖Δ₀ u‖_p ≤ ‖u‖`, this is an equivalence of norms. -/
+/-- *The norm of $`B^{s+1}_{p,q}(\mathbb{T}^d)` through the partial derivatives.* There is
+$`C \ge 0`, depending only on {lean}`d` and {lean}`φ`, with
+$`\|u\|_{B^{s+1}_{p,q}} \le \|\Delta_0 u\|_p + C \sum_i \|\partial_i u\|_{B^s_{p,q}}` for every
+$`s`, $`p`, $`q` and $`u`. Together with
+{name}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_partialDerivCLM_le` and the bound
+$`\|\Delta_0 u\|_p \le \|u\|`, this is an equivalence of norms. -/
 theorem exists_norm_le_norm_littlewoodPaleyBlockLp_zero_add_mul_sum :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
       (u : BesovSpace φ (s + 1) p q),

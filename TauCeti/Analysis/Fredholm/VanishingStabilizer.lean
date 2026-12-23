@@ -10,34 +10,39 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Topology.Algebra.Module.Complement
 import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.MeasureTheory.Function.Lp.VanishingOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers vanishing on a prescribed set
 
-A Fredholm operator `D` with values in `Lᵖ(μ, F)` need not be onto. Adjoining a
-finite-dimensional space `S` of sections that complements the range of `D` makes the stabilized
-operator `(ξ, σ) ↦ D ξ + σ` onto. Linear gluing of Cauchy–Riemann and Floer operators along long
-necks needs such stabilizers whose sections vanish where the necks are inserted, far out on the
-ends of the domain.
+A Fredholm operator $`D` with values in $`L^p(\mu, F)` need not be onto. Adjoining a
+finite-dimensional space $`S` of sections that complements the range of $`D` makes the stabilized
+operator $`(\xi, \sigma) \mapsto D \xi + \sigma` onto. Linear gluing of Cauchy–Riemann and Floer
+operators along long necks needs such stabilizers whose sections vanish where the necks are
+inserted, far out on the ends of the domain.
 
-This file provides them for every finite `p`. Let `s i` be a decreasing family of measurable sets
-with empty intersection, for instance the parts of a domain beyond the height `i` on its
-cylindrical ends. The sections vanishing on some `s i` are dense in `Lᵖ`, since cutting a section
-off to the complement of `s i` approximates it
-(`MeasureTheory.Lp.tendsto_indicatorMultiplication_compl`). So a stabilizer can be chosen among
-them (`ContinuousLinearMap.IsFredholm.exists_le_isTopCompl_rightInverse_coprod_of_dense`), and,
-being finite-dimensional, it vanishes on one common `s i`
-(`ContinuousLinearMap.IsFredholm.exists_isTopCompl_forall_ae_eq_zero_of_antitone`). For the
-superlevel sets `{x | n < f x}` of a measurable real function `f`, such as a height on the ends of
-the domain, the stabilizer vanishes where `f` exceeds a common bound
-(`ContinuousLinearMap.IsFredholm.exists_isTopCompl_forall_ae_eq_zero_of_measurable`). The last step
-is `Submodule.FG.exists_forall_ae_eq_zero_of_antitone`, for every finitely generated space of `Lᵖ`
-sections, each vanishing on some `s i`. Both steps use the submodule
-`MeasureTheory.Lp.vanishingOn 𝕜 F p μ s` of the sections vanishing almost everywhere on `s`.
+This file provides them for every finite $`p`. Let $`s(i)` be a decreasing family of measurable sets
+with empty intersection, for instance the parts of a domain beyond the height $`i` on its
+cylindrical ends. The sections vanishing on some $`s(i)` are dense in $`L^p`, since cutting a
+section off to the complement of $`s(i)` approximates it
+({name}`MeasureTheory.Lp.tendsto_indicatorMultiplication_compl`). So a stabilizer can be chosen
+among them
+({name}`ContinuousLinearMap.IsFredholm.exists_le_isTopCompl_rightInverse_coprod_of_dense`), and,
+being finite-dimensional, it vanishes on one common $`s(i)`
+({forward}`ContinuousLinearMap.IsFredholm.exists_isTopCompl_forall_ae_eq_zero_of_antitone`). For the
+superlevel sets $`\{x \mid n < f(x)\}` of a measurable real function $`f`, such as a height on the
+ends of the domain, the stabilizer vanishes where $`f` exceeds a common bound
+({forward}`ContinuousLinearMap.IsFredholm.exists_isTopCompl_forall_ae_eq_zero_of_measurable`). The
+last step is {name}`Submodule.FG.exists_forall_ae_eq_zero_of_antitone`, for every finitely generated
+space of $`L^p` sections, each vanishing on some $`s(i)`. Both steps use the submodule
+{name}`MeasureTheory.Lp.vanishingOn` (over $`\mathbb{K}`, with values in $`F`, exponent $`p`
+and measure $`\mu`) of the sections vanishing almost everywhere on $`s`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   (stabilizing a Fredholm operator by a finite-dimensional space complementing its range) and
   Chapter 10 (linear gluing).
 -/
@@ -55,11 +60,12 @@ variable {𝕜 E F α ι : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 
   [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)]
   [Preorder ι] [IsDirected ι (· ≤ ·)] [Nonempty ι] [IsCountablyGenerated (atTop : Filter ι)]
 
-/-- **Stabilizers vanishing on a prescribed set.** Let `s i` be a decreasing family of measurable
-sets with empty intersection. For `p ≠ ∞`, a Fredholm operator `D` from a Banach space into
-`Lᵖ(μ, F)` has a stabilizer `S` that is a topological complement of the range of `D`, hence
-finite-dimensional and isomorphic to the cokernel of `D`, whose sections all vanish on one common
-set `s i`. The stabilized operator `(ξ, σ) ↦ D ξ + σ` has a bounded linear right inverse `Q`. -/
+/-- *Stabilizers vanishing on a prescribed set.* Let $`s(i)` be a decreasing family of measurable
+sets with empty intersection. For $`p \ne \infty`, a Fredholm operator {lean}`D` from a Banach space
+into $`L^p(\mu, F)` has a stabilizer $`S` that is a topological complement of the range of
+{lean}`D`, hence finite-dimensional and isomorphic to the cokernel of {lean}`D`, whose sections all
+vanish on one common set $`s(i)`. The stabilized operator $`(\xi, \sigma) \mapsto D \xi + \sigma`
+has a bounded linear right inverse $`Q`. -/
 theorem IsFredholm.exists_isTopCompl_forall_ae_eq_zero_of_antitone {s : ι → Set α}
     (hs : ∀ i, MeasurableSet (s i)) (hanti : Antitone s) (hempty : ⋂ i, s i = ∅)
     {D : E →L[𝕜] Lp F p μ} (hD : D.IsFredholm) (hp : p ≠ ∞) :
@@ -82,11 +88,12 @@ theorem IsFredholm.exists_isTopCompl_forall_ae_eq_zero_of_antitone {s : ι → S
   obtain ⟨i, hi⟩ := (Submodule.mem_iSup_of_directed V hmono.directed_le).1 (hSV hη)
   exact ⟨i, Lp.mem_vanishingOn_iff.1 hi⟩
 
-/-- **Stabilizers vanishing where a function is large.** Let `f` be a measurable real function. For
-`p ≠ ∞`, a Fredholm operator `D` from a Banach space into `Lᵖ(μ, F)` has a stabilizer `S` that is a
-topological complement of the range of `D`, hence finite-dimensional and isomorphic to the cokernel
-of `D`, whose sections all vanish where `f` exceeds a common bound `T`. The stabilized operator
-`(ξ, σ) ↦ D ξ + σ` has a bounded linear right inverse `Q`. -/
+/-- *Stabilizers vanishing where a function is large.* Let {lean}`f` be a measurable real function.
+For $`p \ne \infty`, a Fredholm operator {lean}`D` from a Banach space into $`L^p(\mu, F)` has a
+stabilizer $`S` that is a topological complement of the range of {lean}`D`, hence finite-dimensional
+and isomorphic to the cokernel of {lean}`D`, whose sections all vanish where {lean}`f` exceeds a
+common bound $`T`. The stabilized operator $`(\xi, \sigma) \mapsto D \xi + \sigma` has a bounded
+linear right inverse $`Q`. -/
 theorem IsFredholm.exists_isTopCompl_forall_ae_eq_zero_of_measurable {f : α → ℝ}
     (hf : Measurable f) {D : E →L[𝕜] Lp F p μ} (hD : D.IsFredholm) (hp : p ≠ ∞) :
     ∃ S : Submodule 𝕜 (Lp F p μ), S.IsTopCompl D.range ∧ FiniteDimensional 𝕜 S ∧

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Green.BoundaryChain.Relations
 public import TauCeti.Analysis.Green.Directional
 
+set_option doc.verso true
+
 /-!
 # The oriented four-edge boundary of a graph cell
 
@@ -27,8 +29,8 @@ namespace TauCeti.Green
 
 namespace BoundaryChain
 
-/-- The signed four-edge boundary of a graph cell, positive when `a ≤ b` and `lower ≤ upper`.
-Repeated edges and collapsed endpoint fibers are permitted. -/
+/-- The signed four-edge boundary of a graph cell, positive when $`a \le b` and
+{lean}`lower ≤ upper`. Repeated edges and collapsed endpoint fibers are permitted. -/
 def cellBoundary (d : Coordinate) (a b : ℝ) (lower upper : ℝ → ℝ)
     (hl : ContinuousOn lower (uIcc a b)) (hu : ContinuousOn upper (uIcc a b)) : BoundaryChain :=
   d.orientation • quadrilateral (graphPath d lower a b hl)

@@ -11,13 +11,15 @@ public import TauCeti.Analysis.GradientFlow.MaximalSlope.Basic
 public import TauCeti.Analysis.GradientFlow.RelaxedSlope
 import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Limits of minimizing movements are curves of maximal slope
 
 For a bounded-below lower semicontinuous energy, limits of implicit Euler schemes satisfy
 not just an energy–action inequality but the full energy–dissipation inequality for the
-relaxed slope, and for every function `g` below the relaxed slope on the effective domain.
-If such a `g` is a strong upper gradient, the limit is a curve of maximal slope for `g`.
+relaxed slope, and for every function $`g` below the relaxed slope on the effective domain.
+If such a $`g` is a strong upper gradient, the limit is a curve of maximal slope for $`g`.
 The two standard choices are the relaxed slope itself and, when the descending slope is
 lower semicontinuous on the effective domain (for instance for geodesically convex
 energies), the descending slope, which then agrees with the relaxed slope there.
@@ -48,7 +50,7 @@ namespace TauCeti
 variable {X : Type*} [MetricSpace X] {φ : X → EReal} {g : X → ℝ≥0∞} {τ : ℕ → ℝ≥0}
   {U : ℕ → ℕ → X} {V : ℕ → ℕ → ℝ → X} {u : ℝ → X} {L S T : ℝ}
 
-/-- **Lower bound for the slope dissipation.** If `g` is below the relaxed slope on the
+/-- *Lower bound for the slope dissipation.* If {lean}`g` is below the relaxed slope on the
 effective domain, its quadratic integral along a limiting curve is bounded by the lower
 limit of the integrals of the descending slope along measurable variational interpolants.
 The energy is bounded below and the initial energies are uniformly bounded above. -/
@@ -85,10 +87,10 @@ theorem lintegral_le_liminf_lintegral_descendingSlope_deGiorgiInterpolant
     ((ENNReal.continuous_div_const 2 (by norm_num)).comp
       (ENNReal.continuous_pow 2)).continuousAt)
 
-/-- **Energy–dissipation inequality for minimizing movements.** For a bounded-below lower
+/-- *Energy–dissipation inequality for minimizing movements.* For a bounded-below lower
 semicontinuous energy, fixed finite-energy initial nodes and positive time steps tending to
 zero, pointwise limits of the discrete interpolants satisfy the quadratic
-energy–dissipation inequality for every `g` below the relaxed slope on the effective
+energy–dissipation inequality for every {lean}`g` below the relaxed slope on the effective
 domain. The intermediate resolvent selections must have a.e.-measurable slope integrands. -/
 theorem apply_add_dissipation_le_of_forall_mem_moreauYosidaResolvent
     (hφ : LowerSemicontinuous φ) (hL : ∀ x, (L : EReal) ≤ φ x)
@@ -149,14 +151,14 @@ theorem apply_add_dissipation_le_of_forall_mem_moreauYosidaResolvent
       (add_le_add EReal.le_liminf_add le_rfl).trans EReal.le_liminf_add
     _ ≤ φ x₀ := by simpa using liminf_le_liminf (f := atTop) (.of_forall hdisc)
 
-/-- **Limits of minimizing movements are curves of maximal slope.** Let `φ` be a
-bounded-below lower semicontinuous energy and `g` a strong upper gradient of `φ` which is
-below the relaxed slope on the effective domain, such as the relaxed slope itself when it
-is a strong upper gradient. Then every pointwise limit on `[0,T]` of implicit Euler
-interpolants started at a fixed finite-energy point is a curve of maximal slope for `g`,
-provided intermediate resolvent selections with a.e.-measurable slope integrands are
-supplied. If the descending slope is lower semicontinuous on the effective domain, it is
-such a `g` by `TauCeti.relaxedSlope_eq_descendingSlope`. -/
+/-- *Limits of minimizing movements are curves of maximal slope.* Let {lean}`φ` be a bounded-below
+lower semicontinuous energy and {lean}`g` a strong upper gradient of {lean}`φ` which is below the
+relaxed slope on the effective domain, such as the relaxed slope itself when it is a strong upper
+gradient. Then every pointwise limit on $`[0,T]` of implicit Euler interpolants started at a fixed
+finite-energy point is a curve of maximal slope for {lean}`g`, provided intermediate resolvent
+selections with a.e.-measurable slope integrands are supplied. If the descending slope is lower
+semicontinuous on the effective domain, it is such a {lean}`g` by
+{name}`TauCeti.relaxedSlope_eq_descendingSlope`. -/
 theorem isCurveOfMaximalSlope_of_forall_mem_moreauYosidaResolvent
     (hφ : LowerSemicontinuous φ) (hL : ∀ x, (L : EReal) ≤ φ x)
     (hg : ∀ x, φ x ≠ ⊤ → g x ≤ relaxedSlope φ x) (hstrong : IsStrongUpperGradient φ g)

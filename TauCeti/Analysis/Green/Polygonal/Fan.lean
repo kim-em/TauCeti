@@ -15,6 +15,8 @@ import TauCeti.Data.Fin.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Order.Interval.Set.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Winding weights of polygonal triangle fans
 

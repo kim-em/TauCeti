@@ -9,84 +9,93 @@ public import TauCeti.Analysis.Fredholm.DeterminantLine.Endomorphism
 public import TauCeti.Analysis.Normed.Operator.Banach
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Analysis.Fredholm.ClosedRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional reductions of Fredholm determinant lines
 
-Let `T : E →L[ℝ] F` be an operator between real Banach spaces and `A : V →L[ℝ] W` a linear map of
-finite-dimensional spaces with isomorphic kernels and cokernels,
-`eK : ker T ≃ ker A` and `eC : coker T ≃ coker A`. The pair identifies the determinant lines,
-`ρ = LinearMap.detLineCongrKerCoker eK eC : det T ≃ det A`. For instance, the operator
-`ζ ↦ ζ' - S ζ` on loops has the kernel and cokernel of `1 - P`, `P` its return map. This file
-shows that `ρ` is compatible with the kernel charts through which the determinant lines of a
-family of Fredholm operators are compared, as soon as it comes from a *reduction*: a map
-`r : E →L[ℝ] V` onto `V`, a stabilization `σ : W →L[ℝ] F` and an automorphism `M` of `W` with
+Let $`T` from $`E` to $`F` be an operator between real Banach spaces and $`A` from $`V` to $`W` a
+linear map of finite-dimensional spaces with isomorphic kernels and cokernels,
+$`\operatorname{eK} : \ker T \simeq \ker A` and
+$`\operatorname{eC} : \operatorname{coker} T \simeq \operatorname{coker} A`. The pair identifies the
+determinant lines, $`\rho : \det T \simeq \det A`, given by {name}`LinearMap.detLineCongrKerCoker`
+applied to $`\operatorname{eK}` and $`\operatorname{eC}`. For instance, the operator
+$`\zeta \mapsto \zeta' - S \zeta` on loops has the kernel and cokernel of $`1 - P`, $`P` its return
+map. This file shows that $`\rho` is compatible with the kernel charts through which the determinant
+lines of a family of Fredholm operators are compared, as soon as it comes from a _reduction_: a map
+$`r` from $`E` onto $`V`, a stabilization $`\sigma` from $`W` to $`F` and an automorphism $`M` of
+$`W` with
 
-* `eK k = r k` on the kernel of `T`;
-* `eC [σ w] = [M w]` on the cokernel classes of the stabilizing directions;
-* `A (r e) + M w = 0` whenever `T e + σ w = 0`.
+* $`\operatorname{eK}(k) = r(k)` on the kernel of $`T`;
+* $`\operatorname{eC}([\sigma w]) = [M w]` on the cokernel classes of the stabilizing directions;
+* $`A(r(e)) + M(w) = 0` whenever $`T e + \sigma w = 0`.
 
-Under these conditions, `T` has the kernel chart with stabilizer `σ` and coordinate `(e, w) ↦ r e`
-(`ContinuousLinearMap.isInvertible_prod_coprod_comp_fst`), and every linear map `A` of
-finite-dimensional spaces has the kernel chart with stabilizer the identity of `W` and coordinate
-`(v, w) ↦ v` (`ContinuousLinearMap.isInvertible_coprod_id_prod_fst`). Both charts take values in
-the line `det V ⊗ (det W)^*`, and the first reads `v ∈ det T` as `det M` times the reading of
-`ρ v` in the second
-(`ContinuousLinearMap.detLineChartEquiv_eq_det_smul_detLineChartEquiv_detLineCongrKerCoker`). The
-proof compares the exact sequences `0 → ker T → ker (T.coprod σ) → W → coker T → 0` and
-`0 → ker A → ker (A.coprod 1) → W → coker A → 0` through `eK`, the identification of the stabilized
-kernels by their coordinates in `V`, `M` and `eC`, and uses the naturality of the isomorphism
-`det B ⊗ (det C)^* ≃ det A ⊗ (det D)^*` of a four-term exact sequence
-(`TauCeti.detLineFourTermEquiv_congr`). The Koszul signs of the two normalized stabilizations
+Under these conditions, $`T` has the kernel chart with stabilizer $`\sigma` and coordinate
+$`(e, w) \mapsto r e` ({forward}`ContinuousLinearMap.isInvertible_prod_coprod_comp_fst`), and every
+linear map $`A` of finite-dimensional spaces has the kernel chart with stabilizer the identity of
+$`W` and coordinate $`(v, w) \mapsto v`
+({name}`ContinuousLinearMap.isInvertible_coprod_id_prod_fst`). Both charts take values in the line
+$`\det V \otimes (\det W)^*`, and the first reads $`v \in \det T` as $`\det M` times the reading of
+$`\rho v` in the second
+({forward}`ContinuousLinearMap.detLineChartEquiv_eq_det_smul_detLineChartEquiv_detLineCongrKerCoker`).
+The proof compares the exact sequences
+$`0 \to \ker T \to \ker(\operatorname{coprod}(T, \sigma)) \to W \to \operatorname{coker} T \to 0`
+and $`0 \to \ker A \to \ker(\operatorname{coprod}(A, 1)) \to W \to \operatorname{coker} A \to 0`
+through $`\operatorname{eK}`, the identification of the stabilized kernels by their coordinates in
+$`V`, $`M` and $`\operatorname{eC}`, and uses the naturality of the isomorphism
+$`\det B \otimes (\det C)^* \simeq \det A \otimes (\det D)^*` of a four-term exact sequence
+({name}`TauCeti.detLineFourTermEquiv_congr`). The Koszul signs of the two normalized stabilizations
 agree because the cokernels have the same dimension.
 
-Consequently reductions transport coherent families: if, for families `T x`, `A x`, `M x`
-continuous at `x₀` with `M x₀` invertible, the conditions hold for every `x`, then
-`x ↦ ρₓ⁻¹ (u x)` is coherent for `T` within `s` at `x₀` whenever `u` is coherent for `A`
-(`TauCeti.IsDetLineCoherentWithinAt.detLineCongrKerCoker_symm`). The operator `T x₀` is then
-Fredholm, since its kernel and cokernel are those of `A x₀`, and the factor `det (M x)` keeps the
-sign of `det (M x₀)` near `x₀`, so it does not change the orientations.
+Consequently reductions transport coherent families: if, for families $`T(x)`, $`A(x)`, $`M(x)`
+continuous at $`x_0` with $`M x_0` invertible, the conditions hold for every $`x`, then
+$`x \mapsto \rho_x^{-1}(u(x))` is coherent for $`T` within $`s` at $`x_0` whenever $`u` is coherent
+for $`A` ({forward}`TauCeti.IsDetLineCoherentWithinAt.detLineCongrKerCoker_symm`). The operator
+$`T x_0` is then Fredholm, since its kernel and cokernel are those of $`A x_0`, and the factor
+$`\det(M(x))` keeps the sign of $`\det(M(x_0))` near $`x_0`, so it does not change the orientations.
 
-**Orientation signs.** At a bijective `T x`, a reduction to an endomorphism `A` of `V` with
-`M = 1` is a reduction between operators with zero kernels and cokernels, so it carries the
-generator of the trivialization of `det (T x)` given by bijectivity
-(`LinearMap.detLineEquivOfBijective`) to that of `det A`, which is `(det A)⁻¹` times the
-normalized generator `LinearMap.detLineEndGenerator`. So the chart `(σ, r)` reads the former as
-`(det A)⁻¹` times the reading of the latter in the identity chart of `A`
-(`ContinuousLinearMap.detLineChartEquiv_detLineEquivOfBijective_symm_one`). The identity charts
-of all endomorphisms of `V` read their normalized generators on one ray
-(`ContinuousLinearMap.sameRay_detLineChartEquiv_detLineEndGenerator`), since both families are
-coherent over the connected space of endomorphisms. Hence a continuous orientation `v` of the
-determinant lines of a family `T x`, read in a fixed kernel chart `(σ, r)` valid at `x₀`, has
-sign `ε · sign (det A)` at every bijective `T x` near `x₀`, for every such reduction `A` and one
-sign `ε ≠ 0` fixed at `x₀`
-(`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`). This is how
-the orientation signs of the nondegenerate zeros of a nonlinear Fredholm map are computed from a
+*Orientation signs.* At a bijective $`T(x)`, a reduction to an endomorphism $`A` of $`V` with
+$`M = 1` is a reduction between operators with zero kernels and cokernels, so it carries the
+generator of the trivialization of $`\det(T(x))` given by bijectivity
+({name}`LinearMap.detLineEquivOfBijective`) to that of $`\det A`, which is $`(\det A)^{-1}` times
+the normalized generator {name}`LinearMap.detLineEndGenerator`. So the chart $`(\sigma, r)` reads
+the former as $`(\det A)^{-1}` times the reading of the latter in the identity chart of $`A`
+({forward}`ContinuousLinearMap.detLineChartEquiv_detLineEquivOfBijective_symm_one`). The identity
+charts of all endomorphisms of $`V` read their normalized generators on one ray
+({name}`ContinuousLinearMap.sameRay_detLineChartEquiv_detLineEndGenerator`), since both families are
+coherent over the connected space of endomorphisms. Hence a continuous orientation $`v` of the
+determinant lines of a family $`T(x)`, read in a fixed kernel chart $`(\sigma, r)` valid at $`x_0`,
+has sign $`\varepsilon \cdot \operatorname{sign}(\det A)` at every bijective $`T(x)` near $`x_0`,
+for every such reduction $`A` and one sign $`\varepsilon \ne 0` fixed at $`x_0`
+({forward}`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`). This is
+how the orientation signs of the nondegenerate zeros of a nonlinear Fredholm map are computed from a
 finite-dimensional Lyapunov–Schmidt reduction.
 
 ## Main results
 
-* `ContinuousLinearMap.isInvertible_prod_coprod_comp_fst`: a reduction gives a kernel chart of
-  `T`.
-* `ContinuousLinearMap.bijective_of_bijective_reduction`: an operator with a bijective reduction
-  to an endomorphism is bijective.
-* `ContinuousLinearMap.isInvertible_prod_coprod_of_bijective_parameterToCoker`: stabilizing
+* {forward}`ContinuousLinearMap.isInvertible_prod_coprod_comp_fst`: a reduction gives a kernel chart
+  of $`T`.
+* {forward}`ContinuousLinearMap.bijective_of_bijective_reduction`: an operator with a bijective
+  reduction to an endomorphism is bijective.
+* {forward}`ContinuousLinearMap.isInvertible_prod_coprod_of_bijective_parameterToCoker`: stabilizing
   directions mapping bijectively onto the cokernel, together with a projection onto the kernel,
   give a kernel chart.
-* `ContinuousLinearMap.detLineChartEquiv_eq_det_smul_detLineChartEquiv_detLineCongrKerCoker`: the
-  kernel charts of `T` and `A` are related by `ρ` and the factor `det M`.
-* `TauCeti.IsDetLineCoherentWithinAt.detLineCongrKerCoker_symm`: reductions continuous in a
-  parameter carry coherent families for `A` to coherent families for `T`.
-* `ContinuousLinearMap.detLineChartEquiv_detLineEquivOfBijective_symm_one`: at a bijective
-  operator, the chart of a reduction reads the generator given by bijectivity as `(det A)⁻¹` times
-  the normalized generator of `A`.
-* `TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`: near `x₀`, a
-  continuous orientation has, at bijective members, the sign of the determinant of any reduction,
-  up to a fixed sign.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_eq_det_smul_detLineChartEquiv_detLineCongrKerCoker`:
+  the kernel charts of $`T` and $`A` are related by $`\rho` and the factor $`\det M`.
+* {forward}`TauCeti.IsDetLineCoherentWithinAt.detLineCongrKerCoker_symm`: reductions continuous in a
+  parameter carry coherent families for $`A` to coherent families for $`T`.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_detLineEquivOfBijective_symm_one`: at a bijective
+  operator, the chart of a reduction reads the generator given by bijectivity as $`(\det A)^{-1}`
+  times the normalized generator of $`A`.
+* {forward}`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`: near
+  $`x_0`, a continuous orientation has, at bijective members, the sign of the determinant of any
+  reduction, up to a fixed sign.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -109,8 +118,8 @@ variable {E F V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAdd
 /-! ### The kernel charts of a reduction -/
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- The kernel coordinate of the chart `(id, fst)` of `A` reads a pair `(v, w)` of the stabilized
-kernel as `v`; its kernel section sends `v` to `(v, -A v)`. -/
+/-- The kernel coordinate of the chart {lean}`(id, fst)` of {lean}`A` reads a pair $`(v, w)` of the
+stabilized kernel as {lean}`v`; its kernel section sends {lean}`v` to {lean}`(v, -A v)`. -/
 @[simp]
 theorem kerSection_coprod_id_fst_apply (A : V →L[ℝ] W) (v : V) :
     (A.coprod (ContinuousLinearMap.id ℝ W)).kerSection (fst ℝ V W) v = (v, -A v) := by
@@ -124,7 +133,7 @@ variable {T : E →L[ℝ] F} {A : V →L[ℝ] W} {r : E →L[ℝ] V} {σ : W →
   {eC : (F ⧸ range (T : E →ₗ[ℝ] F)) ≃ₗ[ℝ] (W ⧸ range (A : V →ₗ[ℝ] W))}
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- The pair `(e, w) ↦ (T e + σ w, r e)` of a reduction is injective. -/
+/-- The pair $`(e, w) \mapsto (T e + \sigma w, r e)` of a reduction is injective. -/
 private theorem injective_prod_coprod_comp_fst (hM : Function.Injective M)
     (hK : ∀ e w, T e + σ w = 0 → A (r e) + M w = 0) (heK : ∀ k, (eK k : V) = r k) :
     Function.Injective ((T.coprod σ).prod (r ∘L fst ℝ E W)) := by
@@ -138,7 +147,9 @@ private theorem injective_prod_coprod_comp_fst (hM : Function.Injective M)
   simpa using congrArg Subtype.val ((map_eq_zero_iff eK eK.injective).1 h0)
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- Every point of `V` is the coordinate `r e` of a pair `(e, w)` with `T e + σ w = 0`. -/
+/-- Every point of {lean}`V` is the coordinate $`r(e)` of a pair $`(e, w)` with
+$`T e + \sigma w = 0`.
+-/
 private theorem exists_coprod_eq_zero_and_eq (hr : Function.Surjective r)
     (hM : Function.Surjective M) (hK : ∀ e w, T e + σ w = 0 → A (r e) + M w = 0)
     (heK : ∀ k, (eK k : V) = r k)
@@ -173,11 +184,12 @@ private theorem exists_coprod_eq_zero_and_eq (hr : Function.Surjective r)
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **The kernel chart of a reduction.** Let `r : E →L[ℝ] V` be onto, `σ : W →L[ℝ] F` and
-`M : W →L[ℝ] W` bijective, with isomorphisms `eK : ker T ≃ ker A` restricting `r` and
-`eC : coker T ≃ coker A` sending the class of `σ w` to that of `M w`, and suppose
-`A (r e) + M w = 0` whenever `T e + σ w = 0`. Then `(e, w) ↦ (T e + σ w, r e)` is invertible: `σ`
-stabilizes `T`, with kernel coordinate `r`. -/
+/-- *The kernel chart of a reduction.* Let {lean}`r : E →L[ℝ] V` be onto, {lean}`σ : W →L[ℝ] F` and
+{lean}`M : W →L[ℝ] W` bijective, with isomorphisms {lean}`eK : ker T ≃ ker A` restricting {lean}`r`
+and $`\operatorname{eC} : \operatorname{coker} T \simeq \operatorname{coker} A` sending the class of
+$`\sigma w` to that of $`M(w)`, and suppose $`A(r(e)) + M(w) = 0` whenever $`T e + \sigma w = 0`.
+Then $`(e, w) \mapsto (T e + \sigma w, r e)` is invertible: {lean}`σ` stabilizes {lean}`T`, with
+kernel coordinate {lean}`r`. -/
 theorem isInvertible_prod_coprod_comp_fst (hr : Function.Surjective r)
     (hM : Function.Bijective M) (hK : ∀ e w, T e + σ w = 0 → A (r e) + M w = 0)
     (heK : ∀ k, (eK k : V) = r k)
@@ -199,9 +211,9 @@ theorem isInvertible_prod_coprod_comp_fst (hr : Function.Surjective r)
   · simp [hr₃]
 
 omit [CompleteSpace E] [CompleteSpace F] [FiniteDimensional ℝ V] in
-/-- **Bijectivity from a bijective reduction.** If `σ` and `r` give a kernel chart of `T₀`, and an
-endomorphism `A` of `V` with `A (r e) + w = 0` for every solution of `T₀ e + σ w = 0` is bijective,
-then `T₀` is bijective. -/
+/-- *Bijectivity from a bijective reduction.* If {lean}`σ` and {lean}`r` give a kernel chart of
+{lean}`T₀`, and an endomorphism {lean}`A` of {lean}`V` with $`A(r(e)) + w = 0` for every solution of
+$`T_0 e + \sigma w = 0` is bijective, then {lean}`T₀` is bijective. -/
 theorem bijective_of_bijective_reduction {T₀ : E →L[ℝ] F} {σ : V →L[ℝ] F} {r : E →L[ℝ] V}
     (h : ((T₀.coprod σ).prod (r ∘L fst ℝ E V)).IsInvertible) {A : V →L[ℝ] V}
     (hK : ∀ e w, T₀ e + σ w = 0 → A (r e) + w = 0) (hA : Function.Bijective A) :
@@ -230,9 +242,10 @@ theorem bijective_of_bijective_reduction {T₀ : E →L[ℝ] F} {σ : V →L[ℝ
     abel
 
 omit [FiniteDimensional ℝ V] in
-/-- **Kernel charts from a bijective crossing map.** If `σ : V →L[ℝ] F` induces a bijection
-`V → F ⧸ range T₀` and `r : E →L[ℝ] ker T₀` is a projection onto the kernel, then `σ` and `r` give
-a kernel chart of `T₀`: `(e, w) ↦ (T₀ e + σ w, r e)` is invertible. -/
+/-- *Kernel charts from a bijective crossing map.* If {lean}`σ : V →L[ℝ] F` induces a bijection
+$`V \to F / \operatorname{range} T_0` and {lean}`r : E →L[ℝ] ker T₀` is a projection onto the
+kernel, then {lean}`σ` and {lean}`r` give a kernel chart of {lean}`T₀`:
+$`(e, w) \mapsto (T_0 e + \sigma w, r e)` is invertible. -/
 theorem isInvertible_prod_coprod_of_bijective_parameterToCoker [CompleteSpace V]
     {T₀ : E →L[ℝ] F} {σ : V →L[ℝ] F}
     (hΓ : Function.Bijective (parameterToCoker T₀ σ))
@@ -259,8 +272,8 @@ theorem isInvertible_prod_coprod_of_bijective_parameterToCoker [CompleteSpace V]
     · simp [hr]
 
 omit [CompleteSpace E] [CompleteSpace F] [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- The stabilized kernels of `T` and `A` are identified by their coordinates in `V`; the
-identification is `(e, w) ↦ (r e, M w)`. -/
+/-- The stabilized kernels of {lean}`T` and {lean}`A` are identified by their coordinates in
+{lean}`V`; the identification is $`(e, w) \mapsto (r e, M w)`. -/
 private theorem exists_kerEquiv (hK : ∀ e w, T e + σ w = 0 → A (r e) + M w = 0)
     (h : ((T.coprod σ).prod (r ∘L fst ℝ E W)).IsInvertible) :
     ∃ Φ : (T.coprod σ).ker ≃ₗ[ℝ] (A.coprod (ContinuousLinearMap.id ℝ W)).ker,
@@ -277,11 +290,12 @@ private theorem exists_kerEquiv (hK : ∀ e w, T e + σ w = 0 → A (r e) + M w 
     coe_kerEquivOfProd_apply, kerSection_coprod_id_fst_apply, eq_neg_of_add_eq_zero_right hx]
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- **The kernel sequences of a reduction.** The exact sequences
-`0 → ker T → ker (T.coprod σ) → W → coker T → 0` and
-`0 → ker A → ker (A.coprod 1) → W → coker A → 0` are isomorphic through `eK`, the
-identification `Φ` of the stabilized kernels, `M` and `eC`, so their four-term isomorphisms
-`ContinuousLinearMap.detLineCoprodEquiv` correspond. -/
+/-- *The kernel sequences of a reduction.* The exact sequences
+$`0 \to \ker T \to \ker(\operatorname{coprod}(T, \sigma)) \to W \to \operatorname{coker} T \to 0`
+and $`0 \to \ker A \to \ker(\operatorname{coprod}(A, 1)) \to W \to \operatorname{coker} A \to 0` are
+isomorphic through {lean}`eK`, the identification {lean}`Φ` of the stabilized kernels, {lean}`M` and
+{lean}`eC`, so their four-term isomorphisms {name}`ContinuousLinearMap.detLineCoprodEquiv`
+correspond. -/
 private theorem detLineCongrKerCoker_detLineCoprodEquiv {Mₑ : W ≃ₗ[ℝ] W}
     (hMₑ : (Mₑ : W →ₗ[ℝ] W) = M) (heK : ∀ k, (eK k : V) = r k)
     (heC : ∀ w, eC (Submodule.Quotient.mk (σ w)) = Submodule.Quotient.mk (M w))
@@ -321,8 +335,8 @@ private theorem detLineCongrKerCoker_detLineCoprodEquiv {Mₑ : W ≃ₗ[ℝ] W}
     eK Φ Mₑ eC hsq₁ hsq₂ hsq₃ t).symm
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- The normalized stabilization isomorphisms of `T` and `A` correspond as well: their Koszul signs
-agree, since `eC` identifies the cokernels. -/
+/-- The normalized stabilization isomorphisms of {lean}`T` and {lean}`A` correspond as well: their
+Koszul signs agree, since {lean}`eC` identifies the cokernels. -/
 private theorem detLineCongrKerCoker_detLineStabilizationEquiv {Mₑ : W ≃ₗ[ℝ] W}
     (hMₑ : (Mₑ : W →ₗ[ℝ] W) = M) (heK : ∀ k, (eK k : V) = r k)
     (heC : ∀ w, eC (Submodule.Quotient.mk (σ w)) = Submodule.Quotient.mk (M w))
@@ -341,11 +355,13 @@ private theorem detLineCongrKerCoker_detLineStabilizationEquiv {Mₑ : W ≃ₗ[
     hsign, detLineCongrKerCoker_detLineCoprodEquiv hMₑ heK heC hΦ]
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- **The kernel charts of a reduction.** In the situation of
-`ContinuousLinearMap.isInvertible_prod_coprod_comp_fst`, the kernel chart of `T` with stabilizer
-`σ` and coordinate `(e, w) ↦ r e` reads `v ∈ det T` as `det M` times the reading of
-`ρ v = LinearMap.detLineCongrKerCoker eK eC v ∈ det A` in the kernel chart of `A` with stabilizer
-the identity of `W` and coordinate `(v, w) ↦ v`. Both charts take values in `det V ⊗ (det W)^*`. -/
+/-- *The kernel charts of a reduction.* In the situation of
+{name}`ContinuousLinearMap.isInvertible_prod_coprod_comp_fst`, the kernel chart of {lean}`T` with
+stabilizer {lean}`σ` and coordinate $`(e, w) \mapsto r e` reads $`v \in \det T` as {lean}`det M`
+times the reading of $`\rho v \in \det A`, where $`\rho` is {name}`LinearMap.detLineCongrKerCoker`
+applied to {lean}`eK` and {lean}`eC`, in the kernel chart of {lean}`A` with stabilizer the identity
+of {lean}`W` and coordinate $`(v, w) \mapsto v`. Both charts take values in
+$`\det V \otimes (\det W)^*`. -/
 theorem detLineChartEquiv_eq_det_smul_detLineChartEquiv_detLineCongrKerCoker
     (hM : Function.Bijective M) (hK : ∀ e w, T e + σ w = 0 → A (r e) + M w = 0)
     (heK : ∀ k, (eK k : V) = r k)
@@ -386,15 +402,18 @@ variable {E F V W X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Complet
   {eC : ∀ x, (F ⧸ range (T x : E →ₗ[ℝ] F)) ≃ₗ[ℝ] (W ⧸ range (A x : V →ₗ[ℝ] W))}
   {u : ∀ x, (A x : V →ₗ[ℝ] W).detLine} {s : Set X} {x₀ : X}
 
-/-- **Reductions transport coherent families.** Let `T x : E →L[ℝ] F` and `A x : V →L[ℝ] W` be
-families continuous within `s` at `x₀`, with `V`, `W` finite-dimensional, and let
-`eK x : ker (T x) ≃ ker (A x)` and `eC x : coker (T x) ≃ coker (A x)` come from a reduction
-(`ContinuousLinearMap.isInvertible_prod_coprod_comp_fst`): a fixed map `r : E →L[ℝ] V` onto `V`
-restricting to `eK x`, a fixed stabilization `σ : W →L[ℝ] F` and a family `M x` of endomorphisms
-of `W`, continuous within `s` at `x₀` and invertible at `x₀`, with `eC x [σ w] = [M x w]` and
-`A x (r e) + M x w = 0` whenever `T x e + σ w = 0`. If `u` is coherent for `A` within `s` at
-`x₀`, then its transport `x ↦ (LinearMap.detLineCongrKerCoker (eK x) (eC x))⁻¹ (u x)` is coherent
-for `T` within `s` at `x₀`. -/
+/-- *Reductions transport coherent families.* Let $`T(x)` from $`E` to $`F` and $`A(x)` from $`V` to
+$`W` be families continuous within {lean}`s` at {lean}`x₀`, with {lean}`V`, {lean}`W`
+finite-dimensional, and let $`\operatorname{eK}(x) : \ker(T(x)) \simeq \ker(A(x))` and
+$`\operatorname{eC}(x) : \operatorname{coker}(T(x)) \simeq \operatorname{coker}(A(x))` come from a
+reduction ({name}`ContinuousLinearMap.isInvertible_prod_coprod_comp_fst`): a fixed map
+{lean}`r : E →L[ℝ] V` onto {lean}`V` restricting to $`\operatorname{eK}(x)`, a fixed stabilization
+{lean}`σ : W →L[ℝ] F` and a family $`M(x)` of endomorphisms of {lean}`W`, continuous within
+{lean}`s` at {lean}`x₀` and invertible at {lean}`x₀`, with
+$`\operatorname{eC}(x)([\sigma w]) = [M(x)(w)]` and $`A(x)(r(e)) + M(x)(w) = 0` whenever
+$`T x e + \sigma w = 0`. If {lean}`u` is coherent for {lean}`A` within {lean}`s` at {lean}`x₀`, then
+its transport {lean}`fun x ↦ (LinearMap.detLineCongrKerCoker (eK x) (eC x)).symm (u x)` is coherent
+for {lean}`T` within {lean}`s` at {lean}`x₀`. -/
 theorem IsDetLineCoherentWithinAt.detLineCongrKerCoker_symm
     (hu : IsDetLineCoherentWithinAt A u s x₀) (hT : ContinuousWithinAt T s x₀)
     (hA : ContinuousWithinAt A s x₀) (hM : ContinuousWithinAt M s x₀)
@@ -449,13 +468,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **The kernel chart of a reduction at a bijective operator.** Let `T : E →L[ℝ] F` be bijective,
-let `σ : V →L[ℝ] F` and `r : E →L[ℝ] V`, with `V` finite-dimensional, give a kernel chart of
-`T`, and let an endomorphism `A` of `V` satisfy `A (r e) + w = 0` for every solution of
-`T e + σ w = 0`. Such an `A` is necessarily bijective, and the chart reads the generator of the
-trivialization of the determinant line of `T` given by bijectivity
-(`LinearMap.detLineEquivOfBijective`) as `(det A)⁻¹` times the reading of the normalized generator
-of `A` (`LinearMap.detLineEndGenerator`) in its identity chart. -/
+/-- *The kernel chart of a reduction at a bijective operator.* Let {lean}`T : E →L[ℝ] F` be
+bijective, let {lean}`σ : V →L[ℝ] F` and {lean}`r : E →L[ℝ] V`, with {lean}`V` finite-dimensional,
+give a kernel chart of {lean}`T`, and let an endomorphism {lean}`A` of {lean}`V` satisfy
+$`A(r(e)) + w = 0` for every solution of $`T e + \sigma w = 0`. Such an {lean}`A` is necessarily
+bijective, and the chart reads the generator of the trivialization of the determinant line of
+{lean}`T` given by bijectivity ({name}`LinearMap.detLineEquivOfBijective`) as {lean}`(det A)⁻¹`
+times the reading of the normalized generator of {lean}`A` ({name}`LinearMap.detLineEndGenerator`)
+in its identity chart. -/
 theorem detLineChartEquiv_detLineEquivOfBijective_symm_one {T : E →L[ℝ] F}
     (hb : Function.Bijective T) {σ : V →L[ℝ] F} {r : E →L[ℝ] V}
     (h : ((T.coprod σ).prod (r ∘L fst ℝ E V)).IsInvertible) {A : V →L[ℝ] V}
@@ -507,17 +527,19 @@ variable {E F V X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteS
   [NormedSpace ℝ V] [FiniteDimensional ℝ V] [TopologicalSpace X]
   {T : X → E →L[ℝ] F} {v : ∀ x, (T x : E →ₗ[ℝ] F).detLine} {s : Set X} {x₀ : X}
 
-/-- **Orientation signs at invertible operators are read off reductions.** Let `v` be a continuous
-orientation of the determinant lines of a family `T x : E →L[ℝ] F` over `s`, with `T` continuous
-within `s` at `x₀ ∈ s`, and let `σ : V →L[ℝ] F` and `r : E →L[ℝ] V`, with `V` finite-dimensional,
-give a kernel chart of `T x₀`: `(e, w) ↦ (T x₀ e + σ w, r e)` is invertible. Then there is a sign
-`ε ≠ 0` such that for `x ∈ s` near `x₀` the following holds. If `T x` is bijective and an
-endomorphism `A` of `V` satisfies `A (r e) + w = 0` for every solution of `T x e + σ w = 0`, then
-`v x` reads with the sign `ε · sign (det A)` in the trivialization of the determinant line of `T x`
-given by bijectivity (`LinearMap.detLineEquivOfBijective`).
+/-- *Orientation signs at invertible operators are read off reductions.* Let {lean}`v` be a
+continuous orientation of the determinant lines of a family $`T(x)` from $`E` to $`F` over
+{lean}`s`, with {lean}`T` continuous within {lean}`s` at $`x_0 \in s`, and let {lean}`σ : V →L[ℝ] F`
+and {lean}`r : E →L[ℝ] V`, with {lean}`V` finite-dimensional, give a kernel chart of {lean}`T x₀`:
+$`(e, w) \mapsto (T x_0 e + \sigma w, r e)` is invertible. Then there is a sign $`\varepsilon \ne 0`
+such that for $`x \in s` near {lean}`x₀` the following holds. If $`T(x)` is bijective and an
+endomorphism $`A` of {lean}`V` satisfies $`A(r(e)) + w = 0` for every solution of
+$`T x e + \sigma w = 0`, then $`v(x)` reads with the sign
+$`\varepsilon \cdot \operatorname{sign}(\det A)` in the trivialization of the determinant line of
+$`T(x)` given by bijectivity ({name}`LinearMap.detLineEquivOfBijective`).
 
 So along the nondegenerate members of the family, the orientation signs are those of the
-determinants of finite-dimensional reductions, up to one sign fixed at `x₀`. -/
+determinants of finite-dimensional reductions, up to one sign fixed at {lean}`x₀`. -/
 theorem IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq
     (hv : IsDetLineCoherentOn T v s) (hx₀ : x₀ ∈ s) (hT : ContinuousWithinAt T s x₀)
     {σ : V →L[ℝ] F} {r : E →L[ℝ] V}

@@ -7,30 +7,40 @@ module
 
 public import TauCeti.Analysis.HeisenbergModel.Fock.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.ComplementaryMinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Determinants of the block of sign `−1`
+# Determinants of the block of sign $`-1`
 
-For the signs `+1` on `p` and `−1` on `q`, the block `u₋₋` of a matrix `u` on `p ⊕ q` on the
-coordinates of sign `−1` has the determinant of the lower right block of `u`.
+For the signs $`+1` on $`p` and $`-1` on $`q`, the block $`u_{--}` of a matrix $`u` on $`p \oplus q`
+on the coordinates of sign $`-1` has the determinant of the lower right block of $`u`.
 
-The block of sign `−1` for the opposite signs `−ε` is the block `u₊₊` of `u` on the coordinates
-of sign `+1`. For `g ∈ U(ε)`, Jacobi's complementary-minor identity
-(`Matrix.det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl`) gives
-`det g₊₊ = det g · det (g⁻¹)₋₋`, and `(g⁻¹)₋₋ = (g₋₋)ᴴ`.
+The block of sign $`-1` for the opposite signs $`-\varepsilon` is the block $`u_{++}` of $`u` on the
+coordinates of sign $`+1`. For $`g \in U(\varepsilon)`, Jacobi's complementary-minor identity
+({name}`Matrix.det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl`) gives
+$`\det g_{++} = \det g \cdot \det (g^{-1})_{--}`, and $`(g^{-1})_{--} = (g_{--})^{H}`.
 
 ## Main results
 
-* `TauCeti.Fock.det_negBlock_sumElim`: `det (negBlock (Sum.elim 1 (-1)) u) = det u₂₂`.
-* `TauCeti.Fock.det_negBlock_neg`: `det (negBlock (-ε) u) = det u₊₊`.
-* `TauCeti.Fock.det_posBlock`: `det g₊₊ = det g · conj (det g₋₋)` for `g ∈ U(ε)`.
+* {forward}`TauCeti.Fock.det_negBlock_sumElim`:
+  $`\det(\operatorname{negBlock}(\operatorname{Sum.elim}(1, -1), u)) = \det u_{22}`.
+* {forward}`TauCeti.Fock.det_negBlock_neg`:
+  $`\det(\operatorname{negBlock}(-\varepsilon, u)) = \det u_{++}`.
+* {forward}`TauCeti.Fock.det_posBlock`:
+  $`\det g_{++} = \det g \cdot \operatorname{conj}(\det g_{--})` for $`g \in U(\varepsilon)`.
 
 ## References
 
-Used in `New.Space.Splitting.realMultiplier_mul_det_div_norm_nonneg` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Used in the source's real-multiplier nonnegativity lemma in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -40,8 +50,9 @@ open scoped ComplexConjugate
 
 namespace TauCeti.Fock
 
-/-- For the signs `+1` on `p` and `-1` on `q`, the block `u₋₋` of a matrix `u` on `p ⊕ q` on the
-coordinates of sign `-1` has the determinant of the lower right block of `u`. -/
+/-- For the signs $`+1` on {lean}`p` and $`-1` on {lean}`q`, the block $`u_{--}` of a matrix
+{lean}`u` on $`p \oplus q` on the coordinates of sign $`-1` has the determinant of the lower right
+block of {lean}`u`. -/
 theorem det_negBlock_sumElim {p q : Type*} [Fintype p] [Fintype q] [DecidableEq p]
     [DecidableEq q] (u : Matrix (p ⊕ q) (p ⊕ q) ℂ) :
     (negBlock (Sum.elim (1 : p → ℤˣ) (-1 : q → ℤˣ)) u).det = u.toBlocks₂₂.det := by
@@ -58,8 +69,9 @@ theorem det_negBlock_sumElim {p q : Type*} [Fintype p] [Fintype q] [DecidableEq 
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
-/-- The block of sign `-1` for the signs `-ε` is the block `u₊₊` of sign `1` for `ε`, up to the
-names of the indices: `det (negBlock (-ε) u) = det u₊₊`. -/
+/-- The block of sign $`-1` for the signs $`-\varepsilon` is the block $`u_{++}` of sign $`1` for
+{lean}`ε`, up to the names of the indices:
+$`\det(\operatorname{negBlock}(-\varepsilon, u)) = \det u_{++}`. -/
 theorem det_negBlock_neg (u : Matrix ι ι ℂ) : (negBlock (-ε) u).det = (posBlock ε u).det := by
   -- The indices of sign `-1` for `-ε` are those of sign other than `-1` for `ε`.
   have hσ (i : ι) : ε i ≠ -1 ↔ (-ε) i = -1 := by
@@ -70,8 +82,8 @@ theorem det_negBlock_neg (u : Matrix ι ι ℂ) : (negBlock (-ε) u).det = (posB
   ext i j
   simp only [submatrix_apply, negBlock_apply, posBlock_apply, Equiv.subtypeEquivRight_apply_coe]
 
-/-- **Jacobi's complementary minor for `U(ε)`.** For `g ∈ U(ε)`, the block `g₊₊` of sign `1` has
-determinant `det g · conj (det g₋₋)`. -/
+/-- *Jacobi's complementary minor for $`U(\varepsilon)`.* For $`g \in U(\varepsilon)`, the block
+$`g_{++}` of sign $`1` has determinant $`\det g \cdot \operatorname{conj}(\det g_{--})`. -/
 theorem det_posBlock (g : unitaryGroup ε) :
     (posBlock ε ((g : GL ι ℂ) : Matrix ι ι ℂ)).det =
       ((g : GL ι ℂ) : Matrix ι ι ℂ).det * conj (negBlock ε ((g : GL ι ℂ) : Matrix ι ι ℂ)).det := by

@@ -12,60 +12,69 @@ import TauCeti.Analysis.Calculus.Deriv.Matrix
 import TauCeti.Analysis.Calculus.Deriv.Star
 import TauCeti.Analysis.HeisenbergModel.Fock.Differentiability
 import TauCeti.Analysis.HeisenbergModel.Fock.Fischer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the Weil representation on polynomial vectors
 
-Let `ω_ε` be the Weil representation of `U(ε)` on the Fock space `𝓕(ε)` and `v_P` the polynomial
-vector of a complex polynomial `P`. The orbit `t ↦ ω_ε(γ t) v_P` along a differentiable curve `γ`
-in `U(ε)` is differentiable (`TauCeti.Fock.differentiableAt_weilRep_polyVector`); this file
-computes its derivative. If `γ t = 1` and the matrix of `γ` has derivative `Y` at `t`, then the
-derivative of `s ↦ ω_ε(γ s) v_P` at `t` is the polynomial vector `v_{dω(Y) P}`, where
+Let $`\omega_{\varepsilon}` be the Weil representation of $`U(\varepsilon)` on the Fock space
+$`\mathcal{F}(\varepsilon)` and $`v_P` the polynomial vector of a complex polynomial $`P`. The orbit
+$`t \mapsto \omega_{\varepsilon}(\gamma t) v_P` along a differentiable curve $`\gamma` in
+$`U(\varepsilon)` is differentiable ({name}`TauCeti.Fock.differentiableAt_weilRep_polyVector`); this
+file computes its derivative. If $`\gamma t = 1` and the matrix of $`\gamma` has derivative $`Y` at
+$`t`, then the derivative of $`s \mapsto \omega_{\varepsilon}(\gamma s) v_P` at $`t` is the
+polynomial vector `v_{dω(Y) P}`, where
 
 `dω(Y) = ∑ a, ∑ b, Y a b • A_a B_b`
 
-is the quadratic operator in the raising and lowering operators `A_a`, `B_b`
-(`TauCeti.Fock.raiseOp`, `TauCeti.Fock.lowerOp`). These are the oscillator operators `R a`, `L b`
-with the indices of sign `1` as the even variables (`TauCeti.Fock.raiseOp_eq_oscRaise`,
-`TauCeti.Fock.lowerOp_eq_oscLower`),
-so `dω(Y)` is the oscillator representation `TauCeti.oscillatorHom` of `Y`: the infinitesimal
-Weil representation in the Fock model is the oscillator representation of `gl ι` on polynomials.
-At a general point the representation law moves the derivative to the identity: the derivative
-is `ω_ε(γ t) v_{dω(γ(t)⁻¹ Y) P}`.
+is the quadratic operator in the raising and lowering operators $`A_a`, $`B_b`
+({name}`TauCeti.Fock.raiseOp`, {name}`TauCeti.Fock.lowerOp`). These are the oscillator operators
+`R a`, `L b` with the indices of sign $`1` as the even variables
+({name}`TauCeti.Fock.raiseOp_eq_oscRaise`, {name}`TauCeti.Fock.lowerOp_eq_oscLower`), so `dω(Y)` is
+the oscillator representation {name}`TauCeti.oscillatorHom` of $`Y`: the infinitesimal Weil
+representation in the Fock model is the oscillator representation of $`gl \iota` on polynomials. At
+a general point the representation law moves the derivative to the identity: the derivative is
+`ω_ε(γ t) v_{dω(γ(t)⁻¹ Y) P}`.
 
-Both sides are compared through their inner products with the dense family of polynomial
-vectors. Differentiating the commutation rules `TauCeti.Fock.innerSL_weilRep_raiseOp` and
-`TauCeti.Fock.innerSL_weilRep_lowerOp` along `γ` shows that the sesquilinear form
-`B(Q, P) = ⟨v_Q, D P - v_{dω(Y) P}⟩`, with `D P` the derivative of the orbit of `v_P`, moves `X_j`
+Both sides are compared through their inner products with the dense family of polynomial vectors.
+Differentiating the commutation rules {name}`TauCeti.Fock.innerSL_weilRep_raiseOp` and
+{name}`TauCeti.Fock.innerSL_weilRep_lowerOp` along $`\gamma` shows that the sesquilinear form
+`B(Q, P) = ⟨v_Q, D P - v_{dω(Y) P}⟩`, with `D P` the derivative of the orbit of $`v_P`, moves $`X_j`
 from one side to `∂_j` on the other; the commutators of `dω(Y)` with `R j` and `L j`
-(`TauCeti.oscillatorHom_mul_oscRaise`, `TauCeti.oscillatorHom_mul_oscLower`) and the
-skew-adjointness of `Y` for the form of `ε` supply the terms involving `Y`. At `(1, 1)` both
-sides are `-tr(Y₋₋)`, the derivative of the vacuum coefficient `(ω_ε(γ s) e)(0) = det((γ s)₋₋)⁻¹`.
-Such a form vanishes (`MvPolynomial.eq_zero_of_X_mul_adjoint_pderiv`), so `D P = v_{dω(Y) P}` by
-density.
+({name}`TauCeti.oscillatorHom_mul_oscRaise`, {name}`TauCeti.oscillatorHom_mul_oscLower`) and the
+skew-adjointness of $`Y` for the form of $`\varepsilon` supply the terms involving $`Y`. At
+$`(1, 1)` both sides are $`-tr(Y_{--})`, the derivative of the vacuum coefficient
+$`(\omega_{\varepsilon}(\gamma s) e)(0) = \det((\gamma s)_{--})^{-1}`. Such a form vanishes
+({name}`MvPolynomial.eq_zero_of_X_mul_adjoint_pderiv`), so `D P = v_{dω(Y) P}` by density.
 
 ## Main results
 
-* `TauCeti.Fock.hasDerivAt_weilRep_polyVector_of_eq_one`: along a curve through the identity
-  with velocity `Y`, the orbit of `v_P` has derivative `v_{dω(Y) P}`.
-* `TauCeti.Fock.hasDerivAt_weilRep_polyVector`: the derivative at a general point.
+* {forward}`TauCeti.Fock.hasDerivAt_weilRep_polyVector_of_eq_one`: along a curve through the
+  identity with velocity $`Y`, the orbit of $`v_P` has derivative `v_{dω(Y) P}`.
+* {forward}`TauCeti.Fock.hasDerivAt_weilRep_polyVector`: the derivative at a general point.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit 72fead1, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/Weil/Fock/PolynomialVectors.lean`, declaration
-`New.Fock.hasDerivAt_realWeil` (with `New.Fock.weilDeriv` from `src/Lib/Weil/Fock/Basic.lean`,
-here `TauCeti.oscillatorHom`), which is the case `γ 0 = 1`; its private steps
-`hasDerivAt_det_posProj_add_mul`, `star_mul_sign_eq_neg_sign_mul_of_hasDerivAt`,
-`fockInner_raiseOp_eq_of_hasDerivAt` and `fockInner_lowerOp_eq_of_hasDerivAt` are followed in the
-private lemmas here. The method, testing the derivative against polynomial vectors with the
-differentiated commutation rules, follows the source.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit 72fead1, Apache 2.0, Copyright
+2026 Anthropic, PBC), file [src/Lib/Weil/Fock/PolynomialVectors.lean][PolynomialVectors],
+declaration `New.Fock.hasDerivAt_realWeil` (with `New.Fock.weilDeriv` from
+[src/Lib/Weil/Fock/Basic.lean][Basic], here {name}`TauCeti.oscillatorHom`), which is the case
+$`\gamma 0 = 1`; its private steps `hasDerivAt_det_posProj_add_mul`,
+`star_mul_sign_eq_neg_sign_mul_of_hasDerivAt`, `fockInner_raiseOp_eq_of_hasDerivAt` and
+`fockInner_lowerOp_eq_of_hasDerivAt` are followed in the private lemmas here. The method, testing
+the derivative against polynomial vectors with the differentiated commutation rules, follows the
+source.
 
 ## References
 
-* M. Kashiwara, M. Vergne, *On the Segal–Shale–Weil representations and harmonic polynomials*,
+* M. Kashiwara, M. Vergne, _On the Segal–Shale–Weil representations and harmonic polynomials_,
   Invent. Math. 44 (1978), 1–48.
-* G. B. Folland, *Harmonic analysis in phase space*, Ann. of Math. Stud. 122 (1989), Chapter 4.
+* G. B. Folland, _Harmonic analysis in phase space_, Ann. of Math. Stud. 122 (1989), Chapter 4.
+
+[PolynomialVectors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Fock/PolynomialVectors.lean
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Fock/Basic.lean
 -/
 
 public noncomputable section
@@ -83,8 +92,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
 variable {γ : ℝ → unitaryGroup ε} {Y : Matrix ι ι ℂ} {t : ℝ}
 
-/-- The velocity `Y` at the identity of a curve in `U(ε)` is skew-adjoint for the form of `ε`:
-`conj (Y i j) = -(ε_i ε_j Y j i)`. -/
+/-- The velocity {lean}`Y` at the identity of a curve in $`U(\varepsilon)` is skew-adjoint for the
+form of {lean}`ε`: $`\operatorname{conj}(Y(i, j)) = -(\varepsilon_i(\varepsilon_j, Y, j, i))`. -/
 private theorem conj_eq_neg_sign_mul_sign_mul_of_hasDerivAt (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t) (i j : ι) :
     conj (Y i j) = -(((ε i : ℤ) : ℂ) * ((ε j : ℤ) : ℂ) * Y j i) := by
@@ -98,8 +107,10 @@ private theorem conj_eq_neg_sign_mul_sign_mul_of_hasDerivAt (h₀ : γ t = 1)
     ← starRingEnd_apply] at h_entry
   linear_combination ((ε i : ℤ) : ℂ) * h_entry - conj (Y i j) * sign_mul_sign (ε := ε) i
 
-/-- The vacuum coefficient `⟨e, ω_ε(γ s) e⟩ = det((γ s)₋₋)⁻¹` has derivative `-tr(Y₋₋)` at a
-point `t` with `γ t = 1`, if the matrix of `γ` has derivative `Y` there. -/
+/-- The vacuum coefficient
+$`\langle e, \omega_{\varepsilon}(\gamma s) e\rangle = \det((\gamma s)_{--})^{-1}` has derivative
+$`-tr(Y_{--})` at a point {lean}`t` with {lean}`γ t = 1`, if the matrix of {lean}`γ` has derivative
+{lean}`Y` there. -/
 private theorem hasDerivAt_innerSL_vacuum_weilRep_vacuum (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t) :
     HasDerivAt (fun s ↦ innerSL (vacuum : FockSpace ε) (weilRep ε (γ s) vacuum))
@@ -118,9 +129,9 @@ private theorem hasDerivAt_innerSL_vacuum_weilRep_vacuum (h₀ : γ t = 1)
     exact (sum_subtype _ (fun i ↦ by simp [Int.units_ne_iff_eq_neg]) fun i ↦ Y i i).symm
   simpa [innerSL_vacuum, h₀, h_one, h_trace] using h_det.fun_inv (by simp [h₀, h_one])
 
-/-- The raising rule `TauCeti.Fock.innerSL_weilRep_raiseOp` differentiated along a curve `γ`
-through the identity with velocity `Y`, where `D P` is the derivative of the orbit of `v_P`:
-`⟨v_Q, D(A_j P)⟩ = ∑ i, Y i j ε_i ⟨v_{B_i Q}, v_P⟩ + ε_j ⟨v_{B_j Q}, D P⟩`. -/
+/-- The raising rule {name}`TauCeti.Fock.innerSL_weilRep_raiseOp` differentiated along a curve
+{lean}`γ` through the identity with velocity {lean}`Y`, where {lean}`D P` is the derivative of the
+orbit of $`v_P`: `⟨v_Q, D(A_j P)⟩ = ∑ i, Y i j ε_i ⟨v_{B_i Q}, v_P⟩ + ε_j ⟨v_{B_j Q}, D P⟩`. -/
 private theorem innerSL_raiseOp_eq_of_hasDerivAt (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t)
     {D : MvPolynomial ι ℂ → FockSpace ε}
@@ -142,9 +153,9 @@ private theorem innerSL_raiseOp_eq_of_hasDerivAt (h₀ : γ t = 1)
     (.of_forall fun s ↦ innerSL_weilRep_raiseOp (γ s) P Q j))
   simpa [h₀, Matrix.one_apply, sum_add_distrib] using h
 
-/-- The lowering rule `TauCeti.Fock.innerSL_weilRep_lowerOp` differentiated along a curve `γ`
-through the identity with velocity `Y`, where `D P` is the derivative of the orbit of `v_P`:
-`⟨v_Q, D(B_j P)⟩ = ε_j (∑ i, conj (Y i j) ⟨v_{A_i Q}, v_P⟩ + ⟨v_{A_j Q}, D P⟩)`. -/
+/-- The lowering rule {name}`TauCeti.Fock.innerSL_weilRep_lowerOp` differentiated along a curve
+{lean}`γ` through the identity with velocity {lean}`Y`, where {lean}`D P` is the derivative of the
+orbit of $`v_P`: `⟨v_Q, D(B_j P)⟩ = ε_j (∑ i, conj (Y i j) ⟨v_{A_i Q}, v_P⟩ + ⟨v_{A_j Q}, D P⟩)`. -/
 private theorem innerSL_lowerOp_eq_of_hasDerivAt (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t)
     {D : MvPolynomial ι ℂ → FockSpace ε}
@@ -168,9 +179,9 @@ private theorem innerSL_lowerOp_eq_of_hasDerivAt (h₀ : γ t = 1)
     (.of_forall fun s ↦ by simp only [innerSL_weilRep_lowerOp, starRingEnd_apply]))
   simpa [h₀, Matrix.one_apply, sum_add_distrib, ← starRingEnd_apply] using h
 
-/-- The raising operator `A_j` moves across the form `⟨v_Q, D P - v_{dω(Y) P}⟩` as `ε_j B_j`,
-where `D P` is the derivative of the orbit of `v_P` along a curve through the identity with
-velocity `Y`. -/
+/-- The raising operator $`A_j` moves across the form `⟨v_Q, D P - v_{dω(Y) P}⟩` as
+$`\varepsilon_j B_j`, where {lean}`D P` is the derivative of the orbit of $`v_P` along a curve
+through the identity with velocity {lean}`Y`. -/
 private theorem innerSL_sub_raiseOp_eq_of_hasDerivAt (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t)
     {D : MvPolynomial ι ℂ → FockSpace ε}
@@ -195,9 +206,9 @@ private theorem innerSL_sub_raiseOp_eq_of_hasDerivAt (h₀ : γ t = 1)
     map_smul, smul_eq_mul, innerSL_polyVector_raiseOp, mul_sub, mul_assoc]
   ring
 
-/-- The lowering operator `B_j` moves across the form `⟨v_Q, D P - v_{dω(Y) P}⟩` as `ε_j A_j`,
-where `D P` is the derivative of the orbit of `v_P` along a curve through the identity with
-velocity `Y`. -/
+/-- The lowering operator $`B_j` moves across the form `⟨v_Q, D P - v_{dω(Y) P}⟩` as
+$`\varepsilon_j A_j`, where {lean}`D P` is the derivative of the orbit of $`v_P` along a curve
+through the identity with velocity {lean}`Y`. -/
 private theorem innerSL_sub_lowerOp_eq_of_hasDerivAt (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t)
     {D : MvPolynomial ι ℂ → FockSpace ε}
@@ -232,8 +243,9 @@ private theorem innerSL_sub_lowerOp_eq_of_hasDerivAt (h₀ : γ t = 1)
   ring
 
 /-- Multiplication by `X j` on the left of the form `⟨v_Q, D P - v_{dω(Y) P}⟩` is `∂_j` on the
-right, where `D P` is the derivative of the orbit of `v_P` along a curve through the identity with
-velocity `Y`: it is the move of `B_j` if `ε j = 1` and of `A_j` if `ε j = -1`. -/
+right, where {lean}`D P` is the derivative of the orbit of $`v_P` along a curve through the identity
+with velocity {lean}`Y`: it is the move of $`B_j` if {lean}`ε j = 1` and of $`A_j` if
+{lean}`ε j = -1`. -/
 private theorem innerSL_sub_X_mul_left_of_hasDerivAt (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t)
     {D : MvPolynomial ι ℂ →ₗ[ℂ] FockSpace ε}
@@ -254,8 +266,9 @@ private theorem innerSL_sub_X_mul_left_of_hasDerivAt (h₀ : γ t = 1)
     linear_combination h
 
 /-- Multiplication by `X j` on the right of the form `⟨v_Q, D P - v_{dω(Y) P}⟩` is `∂_j` on the
-left, where `D P` is the derivative of the orbit of `v_P` along a curve through the identity with
-velocity `Y`: it is the move of `A_j` if `ε j = 1` and of `B_j` if `ε j = -1`. -/
+left, where {lean}`D P` is the derivative of the orbit of $`v_P` along a curve through the identity
+with velocity {lean}`Y`: it is the move of $`A_j` if {lean}`ε j = 1` and of $`B_j` if
+{lean}`ε j = -1`. -/
 private theorem innerSL_sub_X_mul_right_of_hasDerivAt (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t)
     {D : MvPolynomial ι ℂ →ₗ[ℂ] FockSpace ε}
@@ -276,9 +289,9 @@ private theorem innerSL_sub_X_mul_right_of_hasDerivAt (h₀ : γ t = 1)
       Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, _root_.neg_apply] at h
     linear_combination h
 
-/-- At the vacuum both sides of the derivative formula pair to `-tr(Y₋₋)` with the vacuum:
-`⟨e, D 1⟩ = ⟨e, v_{dω(Y) 1}⟩`, where `D P` is the derivative of the orbit of `v_P` along a curve
-through the identity with velocity `Y`. -/
+/-- At the vacuum both sides of the derivative formula pair to $`-tr(Y_{--})` with the vacuum:
+`⟨e, D 1⟩ = ⟨e, v_{dω(Y) 1}⟩`, where `D P` is the derivative of the orbit of $`v_P` along a curve
+through the identity with velocity {lean}`Y`. -/
 private theorem innerSL_one_eq_of_hasDerivAt (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t)
     {D : MvPolynomial ι ℂ → FockSpace ε}
@@ -294,11 +307,11 @@ private theorem innerSL_one_eq_of_hasDerivAt (h₀ : γ t = 1)
     polyVector_one, innerSL_vacuum, polyVector_apply, h_zero, eval_zero_oscillatorHom_one]
   simp [gaussian_apply]
 
-/-- **The derivative of the Weil representation on polynomial vectors.** If `γ` is a curve in
-`U(ε)` with `γ t = 1` whose matrix has derivative `Y` at `t`, then `s ↦ ω_ε(γ s) v_P` has
-derivative `v_{dω(Y) P}` at `t` in the Fock space, where `dω(Y) = ∑ a, ∑ b, Y a b • A_a B_b` is
-the oscillator representation `TauCeti.oscillatorHom` of `Y` with the indices of sign `1` as the
-even variables. -/
+/-- *The derivative of the Weil representation on polynomial vectors.* If {lean}`γ` is a curve in
+$`U(\varepsilon)` with {lean}`γ t = 1` whose matrix has derivative {lean}`Y` at {lean}`t`, then
+$`s \mapsto \omega_{\varepsilon}(\gamma s) v_P` has derivative `v_{dω(Y) P}` at {lean}`t` in the
+Fock space, where `dω(Y) = ∑ a, ∑ b, Y a b • A_a B_b` is the oscillator representation
+{name}`TauCeti.oscillatorHom` of {lean}`Y` with the indices of sign $`1` as the even variables. -/
 theorem hasDerivAt_weilRep_polyVector_of_eq_one (h₀ : γ t = 1)
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t) (P : MvPolynomial ι ℂ) :
     HasDerivAt (fun s ↦ weilRep ε (γ s) (polyVector ε P))
@@ -340,9 +353,10 @@ theorem hasDerivAt_weilRep_polyVector_of_eq_one (h₀ : γ t = 1)
       simpa [hB, map_sub] using congr($hB_zero Q P)
   exact (h_diff P).hasDerivAt.congr_deriv ((hD_apply P).symm.trans h_eq)
 
-/-- **The derivative of the Weil representation on polynomial vectors**, at a general point. If
-the matrix of a curve `γ` in `U(ε)` has derivative `Y` at `t`, then `s ↦ ω_ε(γ s) v_P` has
-derivative `ω_ε(γ t) v_{dω(γ(t)⁻¹ Y) P}` at `t`. -/
+/-- *The derivative of the Weil representation on polynomial vectors*, at a general point. If the
+matrix of a curve {lean}`γ` in $`U(\varepsilon)` has derivative {lean}`Y` at {lean}`t`, then
+$`s \mapsto \omega_{\varepsilon}(\gamma s) v_P` has derivative `ω_ε(γ t) v_{dω(γ(t)⁻¹ Y) P}` at
+{lean}`t`. -/
 theorem hasDerivAt_weilRep_polyVector
     (hγ : HasDerivAt (fun s ↦ ((γ s : GL ι ℂ) : Matrix ι ι ℂ)) Y t) (P : MvPolynomial ι ℂ) :
     HasDerivAt (fun s ↦ weilRep ε (γ s) (polyVector ε P))

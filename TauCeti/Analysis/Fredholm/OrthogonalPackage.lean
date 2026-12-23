@@ -8,39 +8,45 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal Fredholm package of a Fredholm operator between Hilbert spaces
 
-A Fredholm operator `T : E → F` between Hilbert spaces has a canonical Fredholm package: Mathlib's
-`ContinuousLinearMap.IsFredholm.fredholmPackage` for the orthogonal decompositions
-`E = (ker T)ᗮ ⊕ ker T` and `F = range T ⊕ (range T)ᗮ`, in which `T` is the isomorphism
-`(ker T)ᗮ ≃ range T` it induces (`ContinuousLinearMap.IsFredholm.orthogonalFredholmPackage`). Its
-finite-dimensional codomain summand is `(range T)ᗮ = ker T†`, and the projections of its
-decompositions are the orthogonal projections. Operators near `T` are then put in triangular
-normal form relative to `ker T` and `ker T†` (see
-`TauCeti/Analysis/Fredholm/NormalForm/Triangular.lean`).
+A Fredholm operator $`T : E \to F` between Hilbert spaces has a canonical Fredholm package:
+Mathlib's {name}`ContinuousLinearMap.IsFredholm.fredholmPackage` for the orthogonal decompositions
+$`E = (\ker T)^\perp \oplus \ker T` and
+$`F = \operatorname{range} T \oplus (\operatorname{range} T)^\perp`, in which $`T` is the
+isomorphism $`(\ker T)^\perp \simeq \operatorname{range} T` it induces
+({forward}`ContinuousLinearMap.IsFredholm.orthogonalFredholmPackage`). Its finite-dimensional
+codomain summand is $`(\operatorname{range} T)^\perp = \ker T^\dagger`, and the projections of its
+decompositions are the orthogonal projections. Operators near $`T` are then put in triangular normal
+form relative to $`\ker T` and $`\ker T^\dagger` (see
+{module -checked}`TauCeti.Analysis.Fredholm.NormalForm.Triangular`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.IsFredholm.orthogonalFredholmPackage`: the Fredholm package of a Fredholm
-  operator between Hilbert spaces given by orthogonal complements.
+* {forward}`ContinuousLinearMap.IsFredholm.orthogonalFredholmPackage`: the Fredholm package of a
+  Fredholm operator between Hilbert spaces given by orthogonal complements.
 
 ## Main results
 
-* `ContinuousLinearMap.IsFredholm.hasOrthogonalProjection_range`: the range of a Fredholm operator
-  has an orthogonal projection.
-* `ContinuousLinearMap.IsFredholm.orthogonalFredholmPackage_decCodom_X₀_eq_ker_adjoint`: the
-  finite-dimensional codomain summand is the kernel of the adjoint.
-* `ContinuousLinearMap.IsFredholm.coe_orthogonalFredholmPackage_decDom_proj_apply`,
-  `ContinuousLinearMap.IsFredholm.coe_orthogonalFredholmPackage_decCodom_proj_apply` and their
-  `projectionOntoL` siblings: the projections of the package are the orthogonal projections.
+* {forward}`ContinuousLinearMap.IsFredholm.hasOrthogonalProjection_range`: the range of a Fredholm
+  operator has an orthogonal projection.
+* {forward}`ContinuousLinearMap.IsFredholm.orthogonalFredholmPackage_decCodom_X₀_eq_ker_adjoint`:
+  the finite-dimensional codomain summand is the kernel of the adjoint.
+* {forward}`ContinuousLinearMap.IsFredholm.coe_orthogonalFredholmPackage_decDom_proj_apply`,
+  {forward}`ContinuousLinearMap.IsFredholm.coe_orthogonalFredholmPackage_decCodom_proj_apply` and
+  their {name}`Submodule.projectionOntoL` siblings: the projections of the package are the
+  orthogonal projections.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators. I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators. I_, Ann. of Math. 87 (1968),
   484–530, §1.
-* D. S. Freed, *The Atiyah–Singer index theorem*, Bull. Amer. Math. Soc. 58 (2021), 517–566, §3.
+* D. S. Freed, _The Atiyah–Singer index theorem_, Bull. Amer. Math. Soc. 58 (2021), 517–566, §3.
 -/
 
 public section
@@ -61,9 +67,11 @@ theorem hasOrthogonalProjection_range (hT : T.IsFredholm) :
   have : CompleteSpace (T : E →ₗ[𝕜] F).range := hT.isClosed_range.completeSpace_coe
   inferInstance
 
-/-- The **orthogonal Fredholm package** of a Fredholm operator `T` between Hilbert spaces: Mathlib's
-`ContinuousLinearMap.IsFredholm.fredholmPackage` for the decompositions `E = (ker T)ᗮ ⊕ ker T` and
-`F = range T ⊕ (range T)ᗮ`, in which `T` is the isomorphism `(ker T)ᗮ ≃ range T` it induces. -/
+/-- The *orthogonal Fredholm package* of a Fredholm operator {lean}`T` between Hilbert spaces:
+Mathlib's {name}`ContinuousLinearMap.IsFredholm.fredholmPackage` for the decompositions
+$`E = (\ker T)^\perp \oplus \ker T` and
+$`F = \operatorname{range} T \oplus (\operatorname{range} T)^\perp`, in which {lean}`T` is the
+isomorphism $`(\ker T)^\perp \simeq \operatorname{range} T` it induces. -/
 noncomputable def orthogonalFredholmPackage (hT : T.IsFredholm) : T.FredholmPackage :=
   have := hT.hasOrthogonalProjection_range
   hT.fredholmPackage (T : E →ₗ[𝕜] F).ker.isTopCompl_orthogonal
@@ -92,12 +100,13 @@ theorem orthogonalFredholmPackage_decCodom_X₀ :
   (rfl)
 
 /-- The finite-dimensional codomain summand of the orthogonal package is the kernel of the adjoint
-`T†`. -/
+$`T^\dagger`. -/
 theorem orthogonalFredholmPackage_decCodom_X₀_eq_ker_adjoint :
     hT.orthogonalFredholmPackage.decCodom.X₀ = (adjoint T : F →ₗ[𝕜] E).ker := by
   rw [orthogonalFredholmPackage_decCodom_X₀, orthogonal_range]
 
-/-- The isomorphism `(ker T)ᗮ ≃ range T` of the orthogonal package acts by `T`. -/
+/-- The isomorphism $`(\ker T)^\perp \simeq \operatorname{range} T` of the orthogonal package acts
+by {lean}`T`. -/
 @[simp]
 theorem coe_orthogonalFredholmPackage_equiv_apply
     (x : hT.orthogonalFredholmPackage.decDom.X₁) :
@@ -108,13 +117,13 @@ theorem coe_orthogonalFredholmPackage_equiv_apply
   exact h.symm
 
 /-- The domain projection of the orthogonal package is the orthogonal projection onto
-`(ker T)ᗮ`. -/
+$`(\ker T)^\perp`. -/
 theorem coe_orthogonalFredholmPackage_decDom_proj_apply (x : E) :
     (hT.orthogonalFredholmPackage.decDom.proj x : E) = (T : E →ₗ[𝕜] F).kerᗮ.starProjection x :=
   coe_projectionOntoL_apply_eq_starProjection _ (le_orthogonal_orthogonal _) x
 
-/-- The projection of the orthogonal package onto its finite-dimensional domain summand `ker T`
-is the orthogonal projection onto `ker T`. -/
+/-- The projection of the orthogonal package onto its finite-dimensional domain summand $`\ker T`
+is the orthogonal projection onto $`\ker T`. -/
 theorem coe_orthogonalFredholmPackage_decDom_projectionOntoL_apply (x : E) :
     (hT.orthogonalFredholmPackage.decDom.X₀.projectionOntoL
         hT.orthogonalFredholmPackage.decDom.X₁
@@ -122,8 +131,9 @@ theorem coe_orthogonalFredholmPackage_decDom_projectionOntoL_apply (x : E) :
       (T : E →ₗ[𝕜] F).ker.starProjection x :=
   coe_projectionOntoL_apply_eq_starProjection (K := (T : E →ₗ[𝕜] F).ker) _ le_rfl x
 
-/-- The codomain projection of the orthogonal package is the orthogonal projection onto the range
-of `T`. The instance on the range is `ContinuousLinearMap.IsFredholm.hasOrthogonalProjection_range`.
+/-- The codomain projection of the orthogonal package is the orthogonal projection onto the range of
+{lean}`T`. The instance on the range is
+{name}`ContinuousLinearMap.IsFredholm.hasOrthogonalProjection_range`.
 -/
 theorem coe_orthogonalFredholmPackage_decCodom_proj_apply
     [(T : E →ₗ[𝕜] F).range.HasOrthogonalProjection] (y : F) :
@@ -132,8 +142,9 @@ theorem coe_orthogonalFredholmPackage_decCodom_proj_apply
   coe_projectionOntoL_apply_eq_starProjection (K := (T : E →ₗ[𝕜] F).range) _ le_rfl y
 
 /-- The projection of the orthogonal package onto its finite-dimensional codomain summand
-`(range T)ᗮ = ker T†` is the orthogonal projection onto `(range T)ᗮ`. The instance on the range is
-`ContinuousLinearMap.IsFredholm.hasOrthogonalProjection_range`. -/
+$`(\operatorname{range} T)^\perp = \ker T^\dagger` is the orthogonal projection onto
+$`(\operatorname{range} T)^\perp`. The instance on the range is
+{name}`ContinuousLinearMap.IsFredholm.hasOrthogonalProjection_range`. -/
 theorem coe_orthogonalFredholmPackage_decCodom_projectionOntoL_apply
     [(T : E →ₗ[𝕜] F).range.HasOrthogonalProjection] (y : F) :
     (hT.orthogonalFredholmPackage.decCodom.X₀.projectionOntoL

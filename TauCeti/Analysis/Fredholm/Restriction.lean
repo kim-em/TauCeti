@@ -8,27 +8,31 @@ module
 public import TauCeti.Analysis.Fredholm.Criteria
 public import TauCeti.Analysis.Normed.Operator.Banach
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm operators from finite-codimension restrictions
 
-Let `T : E →L[𝕜] F` carry a closed finite-codimensional subspace `E₁` into a closed
-finite-codimensional subspace `F₁`. Mathlib's `ContinuousLinearMap.IsFredholm.of_restrict` shows
-that `T` is Fredholm when the induced operator `E₁ →L[𝕜] F₁` is. This file records the accompanying
-index formula: the index of `T` is the index of the restriction plus `codim E₁ - codim F₁`. It is a
-basic reduction, in particular when an operator is first controlled after discarding finitely many
-modes.
+Let a continuous $`\Bbbk`-linear map $`T` from $`E` to $`F` carry a closed finite-codimensional
+subspace $`E_1` into a closed finite-codimensional subspace $`F_1`. Mathlib's
+{name}`ContinuousLinearMap.IsFredholm.of_restrict` shows that $`T` is Fredholm when the induced
+operator from $`E_1` to $`F_1`, a continuous $`\Bbbk`-linear map, is. This file records the
+accompanying index formula: the index of $`T` is the index of the restriction plus
+$`\operatorname{codim} E_1 - \operatorname{codim} F_1`. It is a basic reduction, in particular when
+an operator is first controlled after discarding finitely many modes.
 
 ## Main declarations
 
-* `ContinuousLinearMap.index_restrict`: the index formula for the restriction of a
+* {forward}`ContinuousLinearMap.index_restrict`: the index formula for the restriction of a
   continuous linear map to closed finite-codimensional subspaces.
-* `ContinuousLinearMap.isInvertible_restrict_map_of_disjoint_ker`: a continuous linear map that is
-  injective on a closed subspace `E₁` of a Banach space, with closed image, restricts to an
-  invertible operator from `E₁` onto its image.
+* {forward}`ContinuousLinearMap.isInvertible_restrict_map_of_disjoint_ker`: a continuous linear map
+  that is injective on a closed subspace $`E_1` of a Banach space, with closed image, restricts to
+  an invertible operator from $`E_1` onto its image.
 
 The finite-codimension reduction and index convention follow McDuff--Salamon,
-*J-holomorphic Curves and Symplectic Topology*, Appendix A.1. The proof factors `T` through
+_J-holomorphic Curves and Symplectic Topology_, Appendix A.1. The proof factors $`T` through
 the inclusions of the subspaces and applies Mathlib's composition formula for the index.
 -/
 
@@ -44,9 +48,9 @@ variable [NormedAddCommGroup F] [NormedSpace K F]
 variable {T : E →L[K] F} {E₁ : Submodule K E} {F₁ : Submodule K F}
 
 
-/-- The index of the restriction of a continuous linear map from `E` to `F` to closed
-finite-codimensional subspaces `E₁` and `F₁` is the index of the full operator minus `codim E₁`
-plus `codim F₁`. -/
+/-- The index of the restriction of a continuous linear map from {lean}`E` to {lean}`F` to closed
+finite-codimensional subspaces {lean}`E₁` and {lean}`F₁` is the index of the full operator minus
+$`\operatorname{codim} E_1` plus $`\operatorname{codim} F_1`. -/
 @[simp]
 theorem index_restrict (hE₁ : IsClosed (E₁ : Set E)) [E₁.CoFG]
     (hF₁ : IsClosed (F₁ : Set F)) [F₁.CoFG] (hT : Set.MapsTo T E₁ F₁)
@@ -75,8 +79,9 @@ theorem index_restrict (hE₁ : IsClosed (E₁ : Set E)) [E₁.CoFG]
   omega
 
 omit [CompleteSpace K] in
-/-- If a continuous linear map `T` between Banach spaces is injective on a closed subspace `E₁` and
-`T(E₁)` is closed, then `T` restricts to an invertible operator from `E₁` onto `T(E₁)`. -/
+/-- If a continuous linear map {lean}`T` between Banach spaces is injective on a closed subspace
+{lean}`E₁` and $`T(E_1)` is closed, then {lean}`T` restricts to an invertible operator from
+{lean}`E₁` onto $`T(E_1)`. -/
 theorem isInvertible_restrict_map_of_disjoint_ker [CompleteSpace E] [CompleteSpace F]
     (hE₁ : IsClosed (E₁ : Set E)) (hker : Disjoint E₁ T.ker)
     (hTE₁ : IsClosed (E₁.map (T : E →ₗ[K] F) : Set F)) :

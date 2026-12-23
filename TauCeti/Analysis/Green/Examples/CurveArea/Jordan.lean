@@ -8,42 +8,47 @@ module
 public import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Jordan.Basic
 public import TauCeti.Analysis.Green.Examples.CurveArea.RectifiableSignedArea
 public import TauCeti.Analysis.Green.Examples.CurveArea.Winding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed area of simple closed curves
 
-For a simple closed plane curve `γ` on `[a, b]`, with trace `C` and bounded inside
-`Ω = filledHull C \ C`, the signed boundary area is the orientation sign `σ ∈ {1, -1}` of the
-curve times the Lebesgue area of `Ω`. Hence the absolute value of the signed area is the
-actual area enclosed by the curve, whatever its orientation.
+For a simple closed plane curve $`\gamma` on $`[a, b]`, with trace $`C` and bounded inside
+$`\Omega = \operatorname{filledHull}(C) \setminus C`, the signed boundary area is the orientation
+sign $`\sigma \in \{1, -1\}` of the curve times the Lebesgue area of $`\Omega`. Hence the absolute
+value of the signed area is the actual area enclosed by the curve, whatever its orientation.
 
 For an absolutely continuous curve the signed area is the derivative integral
-`TauCeti.signedArea γ a b = ½ ∫ₐᵇ (x y' - y x')` and `σ = TauCeti.Contour.jordanSign γ a b`
-(`AbsolutelyContinuousOnInterval.signedArea_eq_jordanSign_mul_volume_real`). This is the
-constant-index case `TauCeti.signedArea_eq_intCast_mul_volume_real_of_windingNumber_eq` of Green's
-winding-weighted area identity, with the constant index supplied by the Jordan index theorem
-`AbsolutelyContinuousOnInterval.windingNumber_eq_jordanSign_of_mem_filledHull_sdiff`.
+$`\operatorname{signedArea}(\gamma, a, b) = \frac{1}{2} \int_a^b (x y' - y x')` and
+{forward_lean}`σ = TauCeti.Contour.jordanSign γ a b`
+({forward}`AbsolutelyContinuousOnInterval.signedArea_eq_jordanSign_mul_volume_real`). This is the
+constant-index case {name}`TauCeti.signedArea_eq_intCast_mul_volume_real_of_windingNumber_eq` of
+Green's winding-weighted area identity, with the constant index supplied by the Jordan index theorem
+{name}`AbsolutelyContinuousOnInterval.windingNumber_eq_jordanSign_of_mem_filledHull_sdiff`.
 
 For a continuous curve of bounded variation, which need not be absolutely continuous, the signed
-area is the geometric signed area `TauCeti.rectifiableSignedArea γ a b`, and `σ` is the
-orientation sign of the arclength parametrization `naturalParameterization γ (Icc a b) a`
-(`BoundedVariationOn.rectifiableSignedArea_eq_jordanSign_mul_volume_real`). The arclength
+area is the geometric signed area {forward_lean}`TauCeti.rectifiableSignedArea γ a b`, and $`\sigma`
+is the orientation sign of the arclength parametrization
+$`\operatorname{naturalParameterization}(\gamma, [a, b], a)`
+({forward}`BoundedVariationOn.rectifiableSignedArea_eq_jordanSign_mul_volume_real`). The arclength
 parametrization is a simple closed absolutely continuous curve with the same trace, so the
 absolutely continuous case applies to it.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.signedArea_eq_jordanSign_mul_volume_real` and
-  `AbsolutelyContinuousOnInterval.abs_signedArea_eq_volume_real`: the signed area of a simple
-  closed absolutely continuous curve is `σ` times the area of its inside, so its absolute value is
-  that area.
-* `BoundedVariationOn.rectifiableSignedArea_eq_jordanSign_mul_volume_real` and
-  `BoundedVariationOn.abs_rectifiableSignedArea_eq_volume_real`: the same for the geometric signed
-  area of a rectifiable simple closed curve.
+* {forward}`AbsolutelyContinuousOnInterval.signedArea_eq_jordanSign_mul_volume_real` and
+  {forward}`AbsolutelyContinuousOnInterval.abs_signedArea_eq_volume_real`: the signed area of a
+  simple closed absolutely continuous curve is $`\sigma` times the area of its inside, so its
+  absolute value is that area.
+* {forward}`BoundedVariationOn.rectifiableSignedArea_eq_jordanSign_mul_volume_real` and
+  {forward}`BoundedVariationOn.abs_rectifiableSignedArea_eq_volume_real`: the same for the geometric
+  signed area of a rectifiable simple closed curve.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4, §2, for the index of a simple closed curve.
+* L. Ahlfors, _Complex Analysis_, Chapter 4, §2, for the index of a simple closed curve.
 -/
 
 public section
@@ -54,10 +59,10 @@ namespace AbsolutelyContinuousOnInterval
 
 variable {γ : ℝ → ℂ} {a b : ℝ}
 
-/-- **Signed area of a simple closed absolutely continuous curve.** For a simple closed
-absolutely continuous curve on `[a, b]` (`a < b`), the signed area `½ ∫ₐᵇ (x y' - y x')` is the
-orientation sign `TauCeti.Contour.jordanSign γ a b ∈ {1, -1}` times the Lebesgue area of the
-inside `filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
+/-- *Signed area of a simple closed absolutely continuous curve.* For a simple closed absolutely
+continuous curve on $`[a, b]` ($`a < b`), the signed area $`\frac{1}{2} \int_a^b (x y' - y x')` is
+the orientation sign {lean}`TauCeti.Contour.jordanSign γ a b` $`\in \{1, -1\}` times the Lebesgue
+area of the inside {lean}`TauCeti.filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
 theorem signedArea_eq_jordanSign_mul_volume_real (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hinj : InjOn γ (Ico a b)) :
@@ -66,10 +71,10 @@ theorem signedArea_eq_jordanSign_mul_volume_real (hab : a < b)
   TauCeti.signedArea_eq_intCast_mul_volume_real_of_windingNumber_eq hγ hclosed _
     fun _ hz ↦ hγ.windingNumber_eq_jordanSign_of_mem_filledHull_sdiff hab hclosed hinj hz
 
-/-- **The signed area of a simple closed absolutely continuous curve is the enclosed area up to
-sign.** For a simple closed absolutely continuous curve on `[a, b]` (`a < b`), the absolute value
-of the signed area `½ ∫ₐᵇ (x y' - y x')` is the Lebesgue area of the inside
-`filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
+/-- *The signed area of a simple closed absolutely continuous curve is the enclosed area up to
+sign.* For a simple closed absolutely continuous curve on $`[a, b]` ($`a < b`), the absolute value
+of the signed area $`\frac{1}{2} \int_a^b (x y' - y x')` is the Lebesgue area of the inside
+{lean}`TauCeti.filledHull (γ '' uIcc a b) \ (γ '' uIcc a b)`. -/
 theorem abs_signedArea_eq_volume_real (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) :
     |TauCeti.signedArea γ a b| =
@@ -84,10 +89,10 @@ namespace BoundedVariationOn
 
 variable {γ : ℝ → ℂ} {a b : ℝ}
 
-/-- **Geometric signed area of a rectifiable simple closed curve.** For a continuous simple
-closed curve of bounded variation on `[a, b]` (`a < b`), the geometric signed area is the
-orientation sign `σ ∈ {1, -1}` of its arclength parametrization times the Lebesgue area of the
-inside `filledHull (γ '' Icc a b) \ (γ '' Icc a b)`. The curve need not be absolutely
+/-- *Geometric signed area of a rectifiable simple closed curve.* For a continuous simple closed
+curve of bounded variation on $`[a, b]` ($`a < b`), the geometric signed area is the orientation
+sign $`\sigma \in \{1, -1\}` of its arclength parametrization times the Lebesgue area of the inside
+{lean}`TauCeti.filledHull (γ '' Icc a b) \ (γ '' Icc a b)`. The curve need not be absolutely
 continuous. -/
 theorem rectifiableSignedArea_eq_jordanSign_mul_volume_real (hab : a < b)
     (hγ : BoundedVariationOn γ (Icc a b)) (hcont : ContinuousOn γ (Icc a b))
@@ -106,10 +111,11 @@ theorem rectifiableSignedArea_eq_jordanSign_mul_volume_real (hab : a < b)
     (hγ.naturalParameterization_zero_eq_naturalParameterization_toReal_eVariationOn hab.le hclosed)
     (hγ.injOn_naturalParameterization_Ico hcont hinj hab.le)
 
-/-- **The geometric signed area of a rectifiable simple closed curve is the enclosed area up to
-sign.** For a continuous simple closed curve of bounded variation on `[a, b]` (`a < b`), the
+/-- *The geometric signed area of a rectifiable simple closed curve is the enclosed area up to
+sign.* For a continuous simple closed curve of bounded variation on $`[a, b]` ($`a < b`), the
 absolute value of the geometric signed area is the Lebesgue area of the inside
-`filledHull (γ '' Icc a b) \ (γ '' Icc a b)`. The curve need not be absolutely continuous. -/
+{lean}`TauCeti.filledHull (γ '' Icc a b) \ (γ '' Icc a b)`. The curve need not be absolutely
+continuous. -/
 theorem abs_rectifiableSignedArea_eq_volume_real (hab : a < b)
     (hγ : BoundedVariationOn γ (Icc a b)) (hcont : ContinuousOn γ (Icc a b))
     (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) :

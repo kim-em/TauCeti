@@ -14,122 +14,134 @@ import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of orientations of Fredholm determinant lines
 
-Let `T : X → E →L[ℝ] F` be a continuous family of operators between real Banach spaces. At a
-Fredholm member the determinant line `det (ker T x) ⊗ (det (F ⧸ range T x))^*` is a real line,
-but kernel and cokernel jump with `x`, so the lines of the family are compared through the kernel
-charts of `ContinuousLinearMap.detLineChartEquiv`: a stabilizer `D₂` and a kernel coordinate `q`
-with `((T x).coprod D₂).prod q` invertible identify the determinant line of `T x` with one fixed
-line, for all `x` near a given parameter. Transitions between kernel charts are continuous and
-nowhere zero (`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`).
+Let $`T`, a map from $`X` to continuous $`\mathbb{R}`-linear maps from $`E` to $`F`, be a continuous
+family of operators between real Banach spaces. At a Fredholm member the determinant line
+$`\det(\ker T(x)) \otimes (\det(F / \operatorname{range} T(x)))^*` is a real line, but kernel and
+cokernel jump with $`x`, so the lines of the family are compared through the kernel charts of
+{name}`ContinuousLinearMap.detLineChartEquiv`: a stabilizer $`D_2` and a kernel coordinate $`q` with
+the map $`(e, \lambda) \mapsto (T(x)e + D_2\lambda, q(e, \lambda))` invertible identify the
+determinant line of $`T(x)` with one fixed line, for all $`x` near a given parameter. Transitions
+between kernel charts are continuous and nowhere zero
+({name}`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`).
 
-A family `v x` of elements of the determinant lines is **coherent** at `x₀` within `s`
-(`TauCeti.IsDetLineCoherentWithinAt`) if `v x₀ ≠ 0` and some kernel chart valid at `x₀` reads `v x`,
-for `x ∈ s` near `x₀`, as a nonnegative (possibly zero) multiple of its reading of `v x₀`. A
-family is **coherent on `s`** (`TauCeti.IsDetLineCoherentOn`) if it is coherent within `s` at every
-point of `s`. It is then nonzero at every point of `s`, so the nearby multiples are positive: a
-family coherent on `s` is a continuous section of the determinant line bundle over `s` up to
-rescaling by positive functions, that is, a continuous orientation of the determinant lines over
-`s`. The transition between two kernel charts valid at `x₀` is, at `x` near `x₀`, a scalar multiple
-of the same transition at `x₀`, with a coefficient which depends continuously on `x` and equals `1`
-at `x₀`, hence is positive nearby (`ContinuousLinearMap.eventually_detLineChartEquiv_symm_eq_smul`).
-So the condition holds for every kernel chart valid at `x₀` as soon as it holds for one
-(`TauCeti.IsDetLineCoherentWithinAt.eventually_sameRay`), and conversely, when `T x₀` is Fredholm,
-coherence may be checked in any kernel chart valid at `x₀`
-(`TauCeti.isDetLineCoherentWithinAt_of_eventually_sameRay`).
+A family $`v(x)` of elements of the determinant lines is *coherent* at $`x_0` within $`s`
+({forward}`TauCeti.IsDetLineCoherentWithinAt`) if $`v x_0 \ne 0` and some kernel chart valid at
+$`x_0` reads $`v(x)`, for $`x \in s` near $`x_0`, as a nonnegative (possibly zero) multiple of its
+reading of $`v x_0`. A family is *coherent on $`s`* ({forward}`TauCeti.IsDetLineCoherentOn`) if it
+is coherent within $`s` at every point of $`s`. It is then nonzero at every point of $`s`, so the
+nearby multiples are positive: a family coherent on $`s` is a continuous section of the determinant
+line bundle over $`s` up to rescaling by positive functions, that is, a continuous orientation of
+the determinant lines over $`s`. The transition between two kernel charts valid at $`x_0` is, at
+$`x` near $`x_0`, a scalar multiple of the same transition at $`x_0`, with a coefficient which
+depends continuously on $`x` and equals $`1` at $`x_0`, hence is positive nearby
+({name}`ContinuousLinearMap.eventually_detLineChartEquiv_symm_eq_smul`). So the condition holds for
+every kernel chart valid at $`x_0` as soon as it holds for one
+({forward}`TauCeti.IsDetLineCoherentWithinAt.eventually_sameRay`), and conversely, when $`T x_0` is
+Fredholm, coherence may be checked in any kernel chart valid at $`x_0`
+({forward}`TauCeti.isDetLineCoherentWithinAt_of_eventually_sameRay`).
 
-* **Uniqueness.** Two coherent families on a preconnected set that lie on the same ray at one point
-  lie on the same ray everywhere (`TauCeti.IsDetLineCoherentOn.sameRay`). The set where they agree
-  up to positive scaling is open and closed, because both are read in one kernel chart near each
-  point.
-* **Existence along intervals.** If `T : ℝ → E →L[ℝ] F` is continuous and Fredholm on `[p, q]`,
-  every nonzero element of the determinant line at any `x₀ ∈ [p, q]` extends to a coherent family
-  on `[p, q]` (`TauCeti.exists_isDetLineCoherentOn_Icc`). The set of `t` for which a coherent family
-  exists on `[p, t]` is open and closed in `[p, q]`: a family on `[p, u]` is continued past `u` by
-  holding its reading constant in a kernel chart valid near `u`.
+* *Uniqueness.* Two coherent families on a preconnected set that lie on the same ray at one point
+  lie on the same ray everywhere ({forward}`TauCeti.IsDetLineCoherentOn.sameRay`). The set where
+  they agree up to positive scaling is open and closed, because both are read in one kernel chart
+  near each point.
+* *Existence along intervals.* If $`T`, a map from $`\mathbb{R}` to continuous $`\mathbb{R}`-linear
+  maps from $`E` to $`F`, is continuous and Fredholm on $`[p, q]`, every nonzero element of the
+  determinant line at any $`x_0 \in [p, q]` extends to a coherent family on $`[p, q]`
+  ({forward}`TauCeti.exists_isDetLineCoherentOn_Icc`). The set of $`t` for which a coherent family
+  exists on $`[p, t]` is open and closed in $`[p, q]`: a family on $`[p, u]` is continued past $`u`
+  by holding its reading constant in a kernel chart valid near $`u`.
 
-Together these give the **transport of orientations** along a path of Fredholm operators which is
-continuous on the interval `[[a, b]]` of transport (`TauCeti.detLineOrientationTransport`): the
-orientation of the determinant line of `T a` given by `v₀ ≠ 0` is carried to the orientation of
-`T b` given by `v b`, for the coherent family `v` on `[[a, b]]` with `v a = v₀`. It is
-characterized by `TauCeti.detLineOrientationTransport_rayOfNeZero` and satisfies the identity
-(`TauCeti.detLineOrientationTransport_self`), reversal
-(`TauCeti.detLineOrientationTransport_symm`) and concatenation
-(`TauCeti.detLineOrientationTransport_trans`) laws, and is the identity along a constant path
-(`TauCeti.detLineOrientationTransport_const`). Since the negative of a coherent family is coherent
-(`TauCeti.IsDetLineCoherentOn.neg`), the opposite orientation is transported to the opposite
-orientation (`TauCeti.detLineOrientationTransport_neg`), and more generally transport commutes with
-scaling orientations by units (`TauCeti.detLineOrientationTransport_units_smul`). Only orientations
-are transported: a line bundle carries no canonical linear isomorphism between distant fibres, and
-none is constructed here.
+Together these give the *transport of orientations* along a path of Fredholm operators which is
+continuous on the interval $`[[a, b]]` of transport
+({forward}`TauCeti.detLineOrientationTransport`): the orientation of the determinant line of $`T(a)`
+given by $`v_0 \ne 0` is carried to the orientation of $`T(b)` given by $`v(b)`, for the coherent
+family $`v` on $`[[a, b]]` with $`v a = v_0`. It is characterized by
+{forward}`TauCeti.detLineOrientationTransport_rayOfNeZero` and satisfies the identity
+({forward}`TauCeti.detLineOrientationTransport_self`), reversal
+({forward}`TauCeti.detLineOrientationTransport_symm`) and concatenation
+({forward}`TauCeti.detLineOrientationTransport_trans`) laws, and is the identity along a constant
+path ({forward}`TauCeti.detLineOrientationTransport_const`). Since the negative of a coherent family
+is coherent ({forward}`TauCeti.IsDetLineCoherentOn.neg`), the opposite orientation is transported to
+the opposite orientation ({forward}`TauCeti.detLineOrientationTransport_neg`), and more generally
+transport commutes with scaling orientations by units
+({forward}`TauCeti.detLineOrientationTransport_units_smul`). Only orientations are transported: a
+line bundle carries no canonical linear isomorphism between distant fibres, and none is constructed
+here.
 
 This is how the determinant lines of linearized operators are oriented: an orientation fixed at a
 reference operator, for instance the complex orientation of a complex-linear operator
-(`TauCeti.IsComplexPositiveTMulDual`), is transported along a path of Fredholm operators to the
-operator of interest.
+({name (scope := "TauCeti.LinearAlgebra.Determinant.Complex.Orientation")}`TauCeti.IsComplexPositiveTMulDual`),
+is transported along a path of Fredholm operators to the operator of interest.
 
-**Invertible operators.** The determinant line of an invertible operator is identified with the
-scalars (`LinearMap.detLineEquivOfBijective`), and the element `1` orients it. These orientations
-are coherent over any set of invertible operators
-(`TauCeti.isDetLineCoherentOn_of_isInvertible`): the kernel chart with zero stabilization and
-coordinate spaces is valid at each of them and reads every such element `1` as the same vector. So
-along a path of invertible operators, orientation transport carries the orientation given by
+*Invertible operators.* The determinant line of an invertible operator is identified with the
+scalars ({name}`LinearMap.detLineEquivOfBijective`), and the element $`1` orients it. These
+orientations are coherent over any set of invertible operators
+({forward}`TauCeti.isDetLineCoherentOn_of_isInvertible`): the kernel chart with zero stabilization
+and coordinate spaces is valid at each of them and reads every such element $`1` as the same vector.
+So along a path of invertible operators, orientation transport carries the orientation given by
 invertibility to the orientation given by invertibility
-(`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`). At a
+({forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`). At a
 complex-linear invertible operator this orientation is the complex orientation
-(`LinearMap.isComplexPositiveDetLine_detLineEquivOfBijective_symm_one`), so the complex orientation
-transported along an invertible homotopy from a complex-linear operator is the orientation given
-by invertibility: the determinant sign of the endpoint is positive.
+({name (scope := "TauCeti.LinearAlgebra.Determinant.Complex.LinearMap")}`LinearMap.isComplexPositiveDetLine_detLineEquivOfBijective_symm_one`),
+so the complex orientation transported along an invertible homotopy from a complex-linear operator
+is the orientation given by invertibility: the determinant sign of the endpoint is positive.
 
 ## Main definitions
 
-* `TauCeti.IsDetLineCoherentWithinAt T v s x₀`: the family `v` of elements of the determinant
-  lines is coherent at `x₀` within `s`, nonzero at `x₀` and read in a kernel chart, nearby, as
-  nonnegative multiples of its reading at `x₀`.
-* `TauCeti.IsDetLineCoherentOn T v s`: `v` is coherent at every point of `s`; it is a continuous
-  orientation of the determinant lines over `s`.
-* `TauCeti.detLineOrientationTransport`: the transport of orientations of determinant lines along
-  a continuous path of Fredholm operators.
+* {forward}`TauCeti.IsDetLineCoherentWithinAt` (for $`T`, $`v`, $`s`, $`x_0`): the family $`v` of
+  elements of the determinant lines is coherent at $`x_0` within $`s`, nonzero at $`x_0` and read in
+  a kernel chart, nearby, as nonnegative multiples of its reading at $`x_0`.
+* {forward}`TauCeti.IsDetLineCoherentOn` (for $`T`, $`v`, $`s`): $`v` is coherent at every point of
+  $`s`; it is a continuous orientation of the determinant lines over $`s`.
+* {forward}`TauCeti.detLineOrientationTransport`: the transport of orientations of determinant lines
+  along a continuous path of Fredholm operators.
 
 ## Main results
 
-* `TauCeti.eventually_sameRay_detLineChartEquiv_of_eventually_sameRay`: readings on the same ray
-  in one kernel chart valid at `x₀` are on the same ray in every other.
-* `TauCeti.IsDetLineCoherentWithinAt.eventually_sameRay`: coherence holds in every kernel chart,
-  and conversely `TauCeti.isDetLineCoherentWithinAt_of_eventually_sameRay`: at a Fredholm
-  operator, coherence can be checked in any one kernel chart.
-* `TauCeti.IsDetLineCoherentOn.sameRay`: uniqueness on preconnected sets.
-* `TauCeti.isDetLineCoherentOn_of_detLineChartEquiv_eq`: a family with constant reading in a
-  kernel chart is coherent.
-* `TauCeti.exists_isDetLineCoherentOn_Icc`: existence along a compact interval.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero`: orientation transport follows coherent
+* {forward}`TauCeti.eventually_sameRay_detLineChartEquiv_of_eventually_sameRay`: readings on the
+  same ray in one kernel chart valid at $`x_0` are on the same ray in every other.
+* {forward}`TauCeti.IsDetLineCoherentWithinAt.eventually_sameRay`: coherence holds in every kernel
+  chart, and conversely {forward}`TauCeti.isDetLineCoherentWithinAt_of_eventually_sameRay`: at a
+  Fredholm operator, coherence can be checked in any one kernel chart.
+* {forward}`TauCeti.IsDetLineCoherentOn.sameRay`: uniqueness on preconnected sets.
+* {forward}`TauCeti.isDetLineCoherentOn_of_detLineChartEquiv_eq`: a family with constant reading in
+  a kernel chart is coherent.
+* {forward}`TauCeti.exists_isDetLineCoherentOn_Icc`: existence along a compact interval.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero`: orientation transport follows coherent
   families.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_of_mul_pos`,
-  `TauCeti.detLineOrientationTransport_rayOfNeZero_of_mul_neg`: if a coherent family is
-  `c_a • g_a` at `a` and `c_b • g_b` at `b`, transport carries the orientation of `g_a` to that of
-  `g_b` or to its opposite, according to the sign of `c_a * c_b`.
-* `TauCeti.isDetLineCoherentOn_of_isInvertible`: the orientations given by invertibility are
-  coherent.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`: transport
-  along a path of invertible operators preserves the orientation given by invertibility.
-* `TauCeti.detLineSign_detLineOrientationTransport`: transport along a path of invertible
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_of_mul_pos`,
+  {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_of_mul_neg`: if a coherent family is
+  $`c_a \cdot g_a` at $`a` and $`c_b \cdot g_b` at $`b`, transport carries the orientation of $`g_a`
+  to that of $`g_b` or to its opposite, according to the sign of $`c_a \cdot c_b`.
+* {forward}`TauCeti.isDetLineCoherentOn_of_isInvertible`: the orientations given by invertibility
+  are coherent.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`:
+  transport along a path of invertible operators preserves the orientation given by invertibility.
+* {forward}`TauCeti.detLineSign_detLineOrientationTransport`: transport along a path of invertible
   operators preserves determinant signs.
-* `TauCeti.IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_of_forall_bijective`: on an
+* {forward}`TauCeti.IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_of_forall_bijective`: on an
   interval of bijective operators, a continuous orientation keeps its sign relative to the
   orientations given by bijectivity.
-* `TauCeti.detLineOrientationTransport_self`, `TauCeti.detLineOrientationTransport_symm`,
-  `TauCeti.detLineOrientationTransport_trans`, `TauCeti.detLineOrientationTransport_neg`,
-  `TauCeti.detLineOrientationTransport_units_smul`, `TauCeti.detLineOrientationTransport_const`: the
-  laws of orientation transport.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_apply_tmul`: transport commutes with linear
-  maps `det (T t) ⊗ det (T' t) → det (S t)` which carry coherent pairs to coherent families.
+* {forward}`TauCeti.detLineOrientationTransport_self`,
+  {forward}`TauCeti.detLineOrientationTransport_symm`,
+  {forward}`TauCeti.detLineOrientationTransport_trans`,
+  {forward}`TauCeti.detLineOrientationTransport_neg`,
+  {forward}`TauCeti.detLineOrientationTransport_units_smul`,
+  {forward}`TauCeti.detLineOrientationTransport_const`: the laws of orientation transport.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_apply_tmul`: transport commutes with
+  linear maps $`\det(T(t)) \otimes \det(T'(t)) \to \det(S(t))` which carry coherent pairs to
+  coherent families.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -146,13 +158,14 @@ variable {E F X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Coherent
 
-/-- A family `v x` of elements of the determinant lines of the operators `T x` is **coherent at
-`x₀` within `s`** if `v x₀ ≠ 0` and some kernel chart valid at `x₀`, with stabilizer a
-finite-dimensional subspace `S` of the target and kernel coordinate `q`, reads `v x`, for `x ∈ s`
-near `x₀`, as a nonnegative (possibly zero) multiple of its reading of `v x₀`. By
-`TauCeti.IsDetLineCoherentWithinAt.eventually_sameRay`, every kernel chart valid at `x₀` reads it
-in this way when the family `T` is continuous within `s` at `x₀`. A family coherent at every point
-of `s` is a continuous orientation over `s` (`TauCeti.IsDetLineCoherentOn`). -/
+/-- A family $`v(x)` of elements of the determinant lines of the operators $`T(x)` is *coherent at
+{lean}`x₀` within {lean}`s`* if {lean}`v x₀ ≠ 0` and some kernel chart valid at {lean}`x₀`, with
+stabilizer a finite-dimensional subspace $`S` of the target and kernel coordinate $`q`, reads
+$`v(x)`, for $`x \in s` near {lean}`x₀`, as a nonnegative (possibly zero) multiple of its reading of
+{lean}`v x₀`. By {forward}`TauCeti.IsDetLineCoherentWithinAt.eventually_sameRay`, every kernel chart
+valid at {lean}`x₀` reads it in this way when the family {lean}`T` is continuous within {lean}`s` at
+{lean}`x₀`. A family coherent at every point of {lean}`s` is a continuous orientation over {lean}`s`
+({forward}`TauCeti.IsDetLineCoherentOn`). -/
 def IsDetLineCoherentWithinAt (T : X → E →L[ℝ] F) (v : ∀ x, (T x : E →ₗ[ℝ] F).detLine)
     (s : Set X) (x₀ : X) : Prop :=
   v x₀ ≠ 0 ∧ ∃ (S : Submodule ℝ F) (_ : FiniteDimensional ℝ S) (G : Submodule ℝ (E × S))
@@ -162,10 +175,10 @@ def IsDetLineCoherentWithinAt (T : X → E →L[ℝ] F) (v : ∀ x, (T x : E →
       SameRay ℝ (detLineChartEquiv (T x) S.subtypeL q h (v x))
         (detLineChartEquiv (T x₀) S.subtypeL q h₀ (v x₀))
 
-/-- A family of elements of the determinant lines is **coherent on `s`** if it is coherent within
-`s` at every point of `s`. It is then nonzero at every point of `s`, so its nearby readings in a
-kernel chart are positive multiples of each other: it is a continuous orientation of the
-determinant lines over `s`. -/
+/-- A family of elements of the determinant lines is *coherent on {lean}`s`* if it is coherent
+within {lean}`s` at every point of {lean}`s`. It is then nonzero at every point of {lean}`s`, so its
+nearby readings in a kernel chart are positive multiples of each other: it is a continuous
+orientation of the determinant lines over {lean}`s`. -/
 def IsDetLineCoherentOn (T : X → E →L[ℝ] F) (v : ∀ x, (T x : E →ₗ[ℝ] F).detLine)
     (s : Set X) : Prop :=
   ∀ x ∈ s, IsDetLineCoherentWithinAt T v s x
@@ -193,8 +206,8 @@ theorem IsDetLineCoherentOn.ne_zero (hv : IsDetLineCoherentOn T v s) {x : X} (hx
     v x ≠ 0 :=
   (hv x hx).ne_zero
 
-/-- Coherence within `s` at `x₀` implies coherence within any set which is a neighbourhood of `x₀`
-within `t` and contained in `s` near `x₀`. -/
+/-- Coherence within {lean}`s` at {lean}`x₀` implies coherence within any set which is a
+neighbourhood of {lean}`x₀` within {lean}`t` and contained in {lean}`s` near {lean}`x₀`. -/
 theorem IsDetLineCoherentWithinAt.mono_of_mem_nhdsWithin (hv : IsDetLineCoherentWithinAt T v s x₀)
     (hst : s ∈ 𝓝[t] x₀) : IsDetLineCoherentWithinAt T v t x₀ := by
   obtain ⟨hv0, S, hS, G, hG, q, h₀, hev⟩ := hv
@@ -208,7 +221,7 @@ theorem IsDetLineCoherentOn.mono (hv : IsDetLineCoherentOn T v s) (hts : t ⊆ s
     IsDetLineCoherentOn T v t :=
   fun x hx ↦ (hv x (hts hx)).mono hts
 
-/-- Coherence only depends on the family near `x₀`. -/
+/-- Coherence only depends on the family near {lean}`x₀`. -/
 theorem IsDetLineCoherentWithinAt.congr (hv : IsDetLineCoherentWithinAt T v s x₀)
     (hvw : ∀ᶠ x in 𝓝[s] x₀, v x = w x) (hx₀ : v x₀ = w x₀) :
     IsDetLineCoherentWithinAt T w s x₀ := by
@@ -239,9 +252,9 @@ theorem IsDetLineCoherentOn.neg (hv : IsDetLineCoherentOn T v s) :
     IsDetLineCoherentOn T (fun x ↦ -v x) s :=
   fun x hx ↦ (hv x hx).neg
 
-/-- Coherence pulls back along maps of the parameter space: if `v` is coherent within `s` at
-`f y₀` and `f` maps `𝓝[t] y₀` into `𝓝[s] (f y₀)`, then `y ↦ v (f y)` is coherent within `t` at
-`y₀` for the family `T ∘ f`. -/
+/-- Coherence pulls back along maps of the parameter space: if {lean}`v` is coherent within
+{lean}`s` at {lean}`f y₀` and {lean}`f` maps $`\mathcal{N}[t] y_0` into {lean}`𝓝[s] (f y₀)`, then
+{lean}`fun y ↦ v (f y)` is coherent within {lean}`t` at {lean}`y₀` for the family $`T \circ f`. -/
 theorem IsDetLineCoherentWithinAt.comp {Y : Type*} [TopologicalSpace Y] {f : Y → X} {t : Set Y}
     {y₀ : Y} (hv : IsDetLineCoherentWithinAt T v s (f y₀))
     (hf : Tendsto f (𝓝[t] y₀) (𝓝[s] (f y₀))) :
@@ -251,10 +264,10 @@ theorem IsDetLineCoherentWithinAt.comp {Y : Type*} [TopologicalSpace Y] {f : Y �
 
 variable [CompleteSpace E]
 
-/-- **Changing the kernel chart in which a family is read.** Let `(D₂, q)` and `(D₂', q')` be kernel
-charts valid at `T x₀`, for a family `T` continuous within `s` at `x₀`. If the chart `(D₂', q')`
-reads `v x`, for `x ∈ s` near `x₀`, as a nonnegative multiple of its reading of `v x₀`, then so
-does the chart `(D₂, q)`. -/
+/-- *Changing the kernel chart in which a family is read.* Let $`(D_2, q)` and $`(D_2', q')` be
+kernel charts valid at {lean}`T x₀`, for a family {lean}`T` continuous within {lean}`s` at
+{lean}`x₀`. If the chart $`(D_2', q')` reads $`v(x)`, for $`x \in s` near {lean}`x₀`, as a
+nonnegative multiple of its reading of {lean}`v x₀`, then so does the chart $`(D_2, q)`. -/
 theorem eventually_sameRay_detLineChartEquiv_of_eventually_sameRay
     (hT : ContinuousWithinAt T s x₀) {Λ G Λ' G' : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -282,9 +295,10 @@ theorem eventually_sameRay_detLineChartEquiv_of_eventually_sameRay
       ← hcu]
     using this
 
-/-- **Coherence holds in every kernel chart.** If `v` is coherent within `s` at `x₀` for a
-family continuous within `s` at `x₀`, then every kernel chart valid at `x₀` reads `v x`, for `x ∈ s`
-near `x₀`, as a nonnegative multiple of its reading of `v x₀`. -/
+/-- *Coherence holds in every kernel chart.* If {lean}`v` is coherent within {lean}`s` at {lean}`x₀`
+for a family continuous within {lean}`s` at {lean}`x₀`, then every kernel chart valid at {lean}`x₀`
+reads $`v(x)`, for $`x \in s` near {lean}`x₀`, as a nonnegative multiple of its reading of
+{lean}`v x₀`. -/
 theorem IsDetLineCoherentWithinAt.eventually_sameRay (hT : ContinuousWithinAt T s x₀)
     (hv : IsDetLineCoherentWithinAt T v s x₀) {Λ G : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -297,9 +311,9 @@ theorem IsDetLineCoherentWithinAt.eventually_sameRay (hT : ContinuousWithinAt T 
   exact eventually_sameRay_detLineChartEquiv_of_eventually_sameRay hT h₀ h₁ hev
 
 variable [CompleteSpace F] in
-/-- **Coherence can be tested in any kernel chart.** A family `v` which is nonzero at `x₀` and
-which some kernel chart valid at the Fredholm operator `T x₀` reads, near `x₀`, as nonnegative
-multiples of its reading of `v x₀`, is coherent within `s` at `x₀`. -/
+/-- *Coherence can be tested in any kernel chart.* A family {lean}`v` which is nonzero at {lean}`x₀`
+and which some kernel chart valid at the Fredholm operator {lean}`T x₀` reads, near {lean}`x₀`, as
+nonnegative multiples of its reading of {lean}`v x₀`, is coherent within {lean}`s` at {lean}`x₀`. -/
 theorem isDetLineCoherentWithinAt_of_eventually_sameRay (hT : ContinuousWithinAt T s x₀)
     (hF : IsFredholm (T x₀)) (hv : v x₀ ≠ 0) {Λ G : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -312,7 +326,7 @@ theorem isDetLineCoherentWithinAt_of_eventually_sameRay (hT : ContinuousWithinAt
   exact isDetLineCoherentWithinAt_iff.2 ⟨hv, S, hS, G₁, hG₁, q₁, hinv _ hxU,
     eventually_sameRay_detLineChartEquiv_of_eventually_sameRay hT (hinv _ hxU) h₀ hev⟩
 
-/-- **Uniqueness of coherent families.** Two coherent families on a preconnected set which lie on
+/-- *Uniqueness of coherent families.* Two coherent families on a preconnected set which lie on
 the same ray at one point lie on the same ray at every point. -/
 theorem IsDetLineCoherentOn.sameRay (hT : ContinuousOn T s) (hs : IsPreconnected s)
     (hv : IsDetLineCoherentOn T v s) (hw : IsDetLineCoherentOn T w s) {x y : X} (hx : x ∈ s)
@@ -352,7 +366,7 @@ theorem isDetLineCoherentOn_const {T₀ : E →L[ℝ] F} (hT₀ : IsFredholm T�
   exact ⟨hv₀, S, hS, G, hG, q, hinv _ hxU, Eventually.of_forall fun _ ↦ ⟨hinv _ hxU, SameRay.rfl⟩⟩
 
 /-- A family of elements of the determinant lines which a kernel chart reads as one fixed nonzero
-element `u` at every point of `s` is coherent on `s`. -/
+element {lean}`u` at every point of {lean}`s` is coherent on {lean}`s`. -/
 theorem isDetLineCoherentOn_of_detLineChartEquiv_eq {Λ G : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [FiniteDimensional ℝ G] {D₂ : Λ →L[ℝ] F} {q : E × Λ →L[ℝ] G} (hT : ContinuousOn T s)
@@ -393,9 +407,9 @@ section Interval
 variable {T : ℝ → E →L[ℝ] F} {v : ∀ x, (T x : E →ₗ[ℝ] F).detLine}
 
 omit [CompleteSpace F] in
-/-- **Continuation of a coherent family.** A coherent family on `[a, u]` continues to a coherent
-family on `[a, t]` through a kernel chart valid on `[u, t]`: beyond `u` the continued family is
-read in the chart as the constant reading of the family at `u`. -/
+/-- *Continuation of a coherent family.* A coherent family on $`[a, u]` continues to a coherent
+family on $`[a, t]` through a kernel chart valid on $`[u, t]`: beyond {lean}`u` the continued family
+is read in the chart as the constant reading of the family at {lean}`u`. -/
 private theorem exists_isDetLineCoherentOn_Icc_of_le {a u t : ℝ}
     (hT : ContinuousOn T (Icc a t)) (hau : a ≤ u) (hut : u ≤ t)
     (hv : IsDetLineCoherentOn T v (Icc a u))
@@ -453,9 +467,9 @@ private theorem exists_isDetLineCoherentOn_Icc_of_le {a u t : ℝ}
     have hy' := hwr y hy
     exact ⟨hy'.1, (congrArg₂ (SameRay ℝ) hy'.2 hxw).mpr SameRay.rfl⟩
 
-/-- **Existence of coherent families along an interval.** For a family `T` of operators which are
-continuous and Fredholm on `[p, q]`, every nonzero element of the determinant line at a point `x₀`
-of `[p, q]` is the value at `x₀` of a coherent family on `[p, q]`. -/
+/-- *Existence of coherent families along an interval.* For a family {lean}`T` of operators which
+are continuous and Fredholm on $`[p, q]`, every nonzero element of the determinant line at a point
+{lean}`x₀` of $`[p, q]` is the value at {lean}`x₀` of a coherent family on $`[p, q]`. -/
 theorem exists_isDetLineCoherentOn_Icc {p q : ℝ} (hT : ContinuousOn T (Icc p q))
     (hF : ∀ t ∈ Icc p q, IsFredholm (T t)) {x₀ : ℝ} (hx₀ : x₀ ∈ Icc p q)
     {v₀ : (T x₀ : E →ₗ[ℝ] F).detLine} (hv₀ : v₀ ≠ 0) :
@@ -510,12 +524,13 @@ section Transport
 
 variable [CompleteSpace E] [CompleteSpace F] {T : ℝ → E →L[ℝ] F} {a b c : ℝ}
 
-/-- **Transport of orientations** of determinant lines along a path `T` of operators which are
-continuous and Fredholm between `a` and `b`. The orientation of the determinant line of `T a` given
-by `v₀ ≠ 0` is carried to the orientation of the determinant line of `T b` given by `v b`, for any
-coherent family `v` on `[[a, b]]` with `v a = v₀` (`TauCeti.exists_isDetLineCoherentOn_Icc`);
-by uniqueness (`TauCeti.IsDetLineCoherentOn.sameRay`) the result does not depend on the choice
-of `v` or of `v₀` in its ray. -/
+/-- *Transport of orientations* of determinant lines along a path {lean}`T` of operators which are
+continuous and Fredholm between {lean}`a` and {lean}`b`. The orientation of the determinant line of
+{lean}`T a` given by $`v_0 \ne 0` is carried to the orientation of the determinant line of
+{lean}`T b` given by $`v(b)`, for any coherent family $`v` on $`[[a, b]]` with $`v a = v_0`
+({name}`TauCeti.exists_isDetLineCoherentOn_Icc`); by uniqueness
+({name}`TauCeti.IsDetLineCoherentOn.sameRay`) the result does not depend on the choice of $`v` or of
+$`v_0` in its ray. -/
 noncomputable def detLineOrientationTransport (a b : ℝ) (hT : ContinuousOn T (uIcc a b))
     (hF : ∀ t ∈ uIcc a b, IsFredholm (T t)) :
     Module.Ray ℝ (T a : E →ₗ[ℝ] F).detLine → Module.Ray ℝ (T b : E →ₗ[ℝ] F).detLine :=
@@ -530,8 +545,8 @@ noncomputable def detLineOrientationTransport (a b : ℝ) (hT : ContinuousOn T (
       exact (ray_eq_iff _ _).2 (hu.2.sameRay hT isPreconnected_uIcc hu'.2 left_mem_uIcc
         right_mem_uIcc (by rwa [hu.1, hu'.1]))
 
-/-- **Characterization of orientation transport**: along a coherent family `v` on `[[a, b]]`,
-the orientation of `v a` is transported to the orientation of `v b`. -/
+/-- *Characterization of orientation transport*: along a coherent family {lean}`v` on $`[[a, b]]`,
+the orientation of {lean}`v a` is transported to the orientation of {lean}`v b`. -/
 theorem detLineOrientationTransport_rayOfNeZero (hT : ContinuousOn T (uIcc a b))
     (hF : ∀ t ∈ uIcc a b, IsFredholm (T t)) {v : ∀ t, (T t : E →ₗ[ℝ] F).detLine}
     (hv : IsDetLineCoherentOn T v (uIcc a b)) :
@@ -542,9 +557,9 @@ theorem detLineOrientationTransport_rayOfNeZero (hT : ContinuousOn T (uIcc a b))
   exact (ray_eq_iff _ _).2 (hex.2.sameRay hT isPreconnected_uIcc hv left_mem_uIcc right_mem_uIcc
     (by rw [hex.1]))
 
-/-- **Transport between multiples of a coherent family, with the same sign.** If a coherent family
-`v` on `[[a, b]]` is `c_a • g_a` at `a` and `c_b • g_b` at `b` with `c_a * c_b > 0`, orientation
-transport carries the orientation of `g_a` to that of `g_b`. -/
+/-- *Transport between multiples of a coherent family, with the same sign.* If a coherent family
+{lean}`v` on $`[[a, b]]` is $`c_a \cdot g_a` at {lean}`a` and $`c_b \cdot g_b` at {lean}`b` with
+$`c_a \cdot c_b > 0`, orientation transport carries the orientation of $`g_a` to that of $`g_b`. -/
 theorem detLineOrientationTransport_rayOfNeZero_of_mul_pos
     (hT : ContinuousOn T (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
     {v : ∀ t, (T t : E →ₗ[ℝ] F).detLine} (hv : IsDetLineCoherentOn T v (uIcc a b)) {ca cb : ℝ}
@@ -561,9 +576,10 @@ theorem detLineOrientationTransport_rayOfNeZero_of_mul_pos
   · rw [hvb, smul_smul]
     exact SameRay.sameRay_pos_smul_left _ h
 
-/-- **Transport between multiples of a coherent family, with opposite signs.** If a coherent
-family `v` on `[[a, b]]` is `c_a • g_a` at `a` and `c_b • g_b` at `b` with `c_a * c_b < 0`,
-orientation transport carries the orientation of `g_a` to the opposite of that of `g_b`. -/
+/-- *Transport between multiples of a coherent family, with opposite signs.* If a coherent family
+{lean}`v` on $`[[a, b]]` is $`c_a \cdot g_a` at {lean}`a` and $`c_b \cdot g_b` at {lean}`b` with
+$`c_a \cdot c_b < 0`, orientation transport carries the orientation of $`g_a` to the opposite of
+that of $`g_b`. -/
 theorem detLineOrientationTransport_rayOfNeZero_of_mul_neg
     (hT : ContinuousOn T (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
     {v : ∀ t, (T t : E →ₗ[ℝ] F).detLine} (hv : IsDetLineCoherentOn T v (uIcc a b)) {ca cb : ℝ}
@@ -587,8 +603,8 @@ theorem detLineOrientationTransport_self (a : ℝ) (hT : ContinuousOn T (uIcc a 
   obtain ⟨v, rfl, hv⟩ := exists_isDetLineCoherentOn_Icc hT hF left_mem_uIcc hv₀
   exact detLineOrientationTransport_rayOfNeZero hT hF hv
 
-/-- **Reversal law**: transporting an orientation from `a` to `b` and back gives the original
-orientation. -/
+/-- *Reversal law*: transporting an orientation from {lean}`a` to {lean}`b` and back gives the
+original orientation. -/
 @[simp]
 theorem detLineOrientationTransport_symm (hT : ContinuousOn T (uIcc a b))
     (hT' : ContinuousOn T (uIcc b a)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
@@ -599,8 +615,8 @@ theorem detLineOrientationTransport_symm (hT : ContinuousOn T (uIcc a b))
   rw [detLineOrientationTransport_rayOfNeZero hT hF hv]
   exact detLineOrientationTransport_rayOfNeZero hT' hF' (uIcc_comm a b ▸ hv)
 
-/-- **Concatenation law**: transporting an orientation from `a` to `b` and then from `b` to `c`
-is transporting it from `a` to `c`. -/
+/-- *Concatenation law*: transporting an orientation from {lean}`a` to {lean}`b` and then from
+{lean}`b` to {lean}`c` is transporting it from {lean}`a` to {lean}`c`. -/
 theorem detLineOrientationTransport_trans (hTab : ContinuousOn T (uIcc a b))
     (hTbc : ContinuousOn T (uIcc b c)) (hTac : ContinuousOn T (uIcc a c))
     (hab : ∀ t ∈ uIcc a b, IsFredholm (T t)) (hbc : ∀ t ∈ uIcc b c, IsFredholm (T t))
@@ -663,15 +679,19 @@ theorem detLineOrientationTransport_const {T₀ : E →L[ℝ] F} (hT₀ : IsFred
   exact detLineOrientationTransport_rayOfNeZero continuousOn_const _
     (isDetLineCoherentOn_const hT₀ hv₀ _)
 
-/-- **Orientation transport commutes with binary operations on determinant lines.** Let `T`, `T'`
-and `S` be paths of operators which are continuous and Fredholm between `a` and `b`, and let `Φa`
-and `Φb` be linear maps from `det (T a) ⊗ det (T' a)` and `det (T b) ⊗ det (T' b)` to the
-determinant lines of `S a` and `S b`. Suppose that any two coherent families `V` and `W` on
-`[[a, b]]` for `T` and `T'` give a coherent family for `S` which is `Φa (V a ⊗ W a)` at `a` and
-`Φb (V b ⊗ W b)` at `b`. If the orientations of `v₀` and `w₀` are transported to those of `v₁`
-and `w₁`, then the orientation of `Φa (v₀ ⊗ w₀)` is transported to that of `Φb (v₁ ⊗ w₁)`. This
-is how direct sums (`TauCeti.detLineOrientationTransport_prodMap`) and compositions
-(`TauCeti.detLineOrientationTransport_clm_comp`) of operators act on transport. -/
+/-- *Orientation transport commutes with binary operations on determinant lines.* Let {lean}`T`,
+{lean}`T'` and {lean}`S` be paths of operators which are continuous and Fredholm between {lean}`a`
+and {lean}`b`, and let {lean}`Φa` and {lean}`Φb` be linear maps from
+$`\det(T(a)) \otimes \det(T'(a))` and $`\det(T(b)) \otimes \det(T'(b))` to the determinant lines of
+{lean}`S a` and {lean}`S b`. Suppose that any two coherent families $`V` and $`W` on $`[[a, b]]` for
+{lean}`T` and {lean}`T'` give a coherent family for {lean}`S` which is $`\Phi_a(V(a) \otimes W(a))`
+at {lean}`a` and $`\Phi_b(V(b) \otimes W(b))` at {lean}`b`. If the orientations of {lean}`v₀` and
+{lean}`w₀` are transported to those of {lean}`v₁` and {lean}`w₁`, then the orientation of
+{lean}`Φa (v₀ ⊗ₜ w₀)` is transported to that of {lean}`Φb (v₁ ⊗ₜ w₁)`. This is how direct sums
+({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.DirectSum")}`TauCeti.detLineOrientationTransport_prodMap`)
+and compositions
+({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Comp.Family")}`TauCeti.detLineOrientationTransport_clm_comp`)
+of operators act on transport. -/
 theorem detLineOrientationTransport_rayOfNeZero_apply_tmul {E' F' E'' F'' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpace E'] [NormedAddCommGroup F']
     [NormedSpace ℝ F'] [CompleteSpace F'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
@@ -716,13 +736,14 @@ section Invertible
 
 /-! ### Invertible operators -/
 
-/-- **The invertibility orientation is coherent.** The determinant line of an invertible operator
-`T x` is identified with `ℝ` by `LinearMap.detLineEquivOfBijective`. A family `v` of elements of
-the determinant lines which is positive under these identifications over a set `s` of parameters
-with invertible operators is coherent on `s`. No continuity of `T` is needed: the zero kernel chart
-(`ContinuousLinearMap.IsInvertible.prod_coprod_of_subsingleton`) is valid at every invertible
-operator and reads every such determinant line through its identification with `ℝ`, times the same
-vector (`ContinuousLinearMap.detLineChartEquiv_eq_detLineEquivOfBijective_smul`). -/
+/-- *The invertibility orientation is coherent.* The determinant line of an invertible operator
+{lean}`T x` is identified with $`\mathbb{R}` by {name}`LinearMap.detLineEquivOfBijective`. A family
+{lean}`v` of elements of the determinant lines which is positive under these identifications over a
+set {lean}`s` of parameters with invertible operators is coherent on {lean}`s`. No continuity of
+{lean}`T` is needed: the zero kernel chart
+({name}`ContinuousLinearMap.IsInvertible.prod_coprod_of_subsingleton`) is valid at every invertible
+operator and reads every such determinant line through its identification with $`\mathbb{R}`, times
+the same vector ({name}`ContinuousLinearMap.detLineChartEquiv_eq_detLineEquivOfBijective_smul`). -/
 theorem isDetLineCoherentOn_of_isInvertible {T : X → E →L[ℝ] F}
     {v : ∀ x, (T x : E →ₗ[ℝ] F).detLine} {s : Set X} (hT : ∀ x ∈ s, (T x).IsInvertible)
     (hv : ∀ x (hx : x ∈ s), 0 < LinearMap.detLineEquivOfBijective (hT x hx).bijective (v x)) :
@@ -741,13 +762,14 @@ theorem isDetLineCoherentOn_of_isInvertible {T : X → E →L[ℝ] F}
 
 variable [CompleteSpace E] [CompleteSpace F] {T : ℝ → E →L[ℝ] F} {a b : ℝ}
 
-/-- **Transport along invertible operators.** Along a path of invertible operators, orientation
+/-- *Transport along invertible operators.* Along a path of invertible operators, orientation
 transport carries the orientation of the determinant line given by invertibility, that of the
-element `1` under `LinearMap.detLineEquivOfBijective`, to the orientation given by invertibility.
-Combined with the complex positivity of that element at a complex-linear invertible operator
-(`LinearMap.isComplexPositiveDetLine_detLineEquivOfBijective_symm_one`), this says that the
-complex orientation transported along an invertible homotopy from a complex-linear operator is
-the orientation given by invertibility. -/
+element $`1` under {name}`LinearMap.detLineEquivOfBijective`, to the orientation given by
+invertibility. Combined with the complex positivity of that element at a complex-linear invertible
+operator
+({name (scope := "TauCeti.LinearAlgebra.Determinant.Complex.LinearMap")}`LinearMap.isComplexPositiveDetLine_detLineEquivOfBijective_symm_one`),
+this says that the complex orientation transported along an invertible homotopy from a
+complex-linear operator is the orientation given by invertibility. -/
 theorem detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one
     (hT : ContinuousOn T (uIcc a b)) (hinv : ∀ t ∈ uIcc a b, (T t).IsInvertible) :
     detLineOrientationTransport a b hT (fun t ht ↦ (hinv t ht).isFredholm)
@@ -763,10 +785,10 @@ theorem detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one
   convert detLineOrientationTransport_rayOfNeZero hT (fun t ht ↦ (hinv t ht).isFredholm) hv <;>
     simp [v, hinv a left_mem_uIcc, hinv b right_mem_uIcc]
 
-/-- **Transport along invertible operators preserves determinant signs.** Along a path of
-bijective Fredholm operators, orientation transport carries an orientation of sign `1`, the
+/-- *Transport along invertible operators preserves determinant signs.* Along a path of
+bijective Fredholm operators, orientation transport carries an orientation of sign $`1`, the
 orientation given by invertibility, to the orientation given by invertibility, and so an
-orientation of sign `-1` to its opposite (`Module.Ray.detLineSign`). So the sign of an
+orientation of sign $`-1` to its opposite ({name}`Module.Ray.detLineSign`). So the sign of an
 orientation transported along such a path is the sign of the orientation it started from. -/
 theorem detLineSign_detLineOrientationTransport (hT : ContinuousOn T (uIcc a b))
     (hF : ∀ t ∈ uIcc a b, IsFredholm (T t)) (hb : ∀ t ∈ uIcc a b, Function.Bijective (T t))
@@ -785,11 +807,12 @@ theorem detLineSign_detLineOrientationTransport (hT : ContinuousOn T (uIcc a b))
   · rw [(Module.Ray.detLineSign_eq_one_iff ha o).1 hs, htr]
     exact (Module.Ray.detLineSign_eq_one_iff hb' _).2 rfl
 
-/-- **Signs along bijective operators.** On an interval `[a, b]` of bijective operators, a
-continuous orientation `v` of the determinant lines keeps its sign relative to the
-trivializations given by bijectivity (`LinearMap.detLineEquivOfBijective`): orientation transport
-carries `v a` to `v b` and the generator given by bijectivity at `a` to the one at `b`
-(`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`). -/
+/-- *Signs along bijective operators.* On an interval $`[a, b]` of bijective operators, a continuous
+orientation {lean}`v` of the determinant lines keeps its sign relative to the trivializations given
+by bijectivity ({name}`LinearMap.detLineEquivOfBijective`): orientation transport carries
+{lean}`v a` to {lean}`v b` and the generator given by bijectivity at {lean}`a` to the one at
+{lean}`b`
+({name}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`). -/
 theorem IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_of_forall_bijective
     {v : ∀ t, (T t : E →ₗ[ℝ] F).detLine} (hT : ContinuousOn T (uIcc a b))
     (hv : IsDetLineCoherentOn T v (uIcc a b)) (hbij : ∀ t ∈ uIcc a b, Function.Bijective (T t)) :

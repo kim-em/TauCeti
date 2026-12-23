@@ -16,138 +16,148 @@ import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Analysis.Normed.Operator.Splitting.Family
 import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.LinearAlgebra.Submodule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex orientations of determinant lines of complex-linear Fredholm operators
 
-The determinant line `det (ker T) ⊗ (det (coker T))^*` of a complex-linear operator `T` with
-finite-dimensional kernel and cokernel carries a canonical orientation, its complex orientation
-(`LinearMap.IsComplexPositiveDetLine`): kernel and cokernel are complex vector spaces, and each is
-oriented by the real bases `b₀, I • b₀, b₁, I • b₁, …` underlying its complex bases. Moduli spaces
-of pseudoholomorphic curves are oriented through these orientations: the linearized operator of
-a holomorphic sphere is complex-linear up to a term of order zero, and the complex orientation of
-the complex-linear operator is transported along the homotopy removing that term. For this to
-orient a family of moduli spaces, the complex orientations themselves must vary continuously in a
-family of complex-linear Fredholm operators, although kernel and cokernel jump. This file proves
-that they do. The complex structures of the real Banach spaces involved need not come from complex
-norms, and a complex-linear operator counts as Fredholm when its underlying real operator is.
+The determinant line $`\det(\ker T) \otimes (\det(\operatorname{coker} T))^*` of a complex-linear
+operator $`T` with finite-dimensional kernel and cokernel carries a canonical orientation, its
+complex orientation ({name}`LinearMap.IsComplexPositiveDetLine`): kernel and cokernel are complex
+vector spaces, and each is oriented by the real bases $`b_0, I \cdot b_0, b_1, I \cdot b_1, \ldots`
+underlying its complex bases. Moduli spaces of pseudoholomorphic curves are oriented through these
+orientations: the linearized operator of a holomorphic sphere is complex-linear up to a term of
+order zero, and the complex orientation of the complex-linear operator is transported along the
+homotopy removing that term. For this to orient a family of moduli spaces, the complex orientations
+themselves must vary continuously in a family of complex-linear Fredholm operators, although kernel
+and cokernel jump. This file proves that they do. The complex structures of the real Banach spaces
+involved need not come from complex norms, and a complex-linear operator counts as Fredholm when its
+underlying real operator is.
 
 Determinant lines of a family are compared through kernel charts (see
-`TauCeti.Analysis.Fredholm.DeterminantLine.Chart`): a stabilization `D₂ : Λ →L F` by a
-finite-dimensional space together with a kernel coordinate `q : E × Λ →L G` for which the pair
-`((T.coprod D₂).prod q)` is invertible identifies the determinant line of `T` with the fixed line
-`det G ⊗ (det Λ)^*` (`ContinuousLinearMap.detLineChartEquiv`). If `T`, `D₂` and `q` are
-complex-linear, this identification of the real determinant lines reads the complex orientation
-of `T` as the complex orientation of `det G ⊗ (det Λ)^*`
-(`ContinuousLinearMap.isComplexPositiveTMulDual_detLineChartEquiv_iff`). Its proof passes through
-the exact sequence `0 → ker T → ker (T.coprod D₂) → Λ → coker T → 0`: for complex-linear maps its
-determinant isomorphism respects complex orientations
-(`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv`), and the sequence of the underlying real
-operators is isomorphic to it through the identifications of the complex kernels and cokernels
-with the real ones (`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv_of_congr`). The Koszul
-sign `(-1) ^ (dim (coker T) * dim Λ)` normalizing the stabilization isomorphism is `1`, because `Λ`
-has even real dimension.
+{module}`TauCeti.Analysis.Fredholm.DeterminantLine.Chart`): a stabilization $`D_2 : \Lambda \to L F`
+by a finite-dimensional space together with a kernel coordinate $`q : E \times \Lambda \to L G` for
+which the pair $`(\operatorname{coprod}(T, D_2), q)` is invertible identifies the determinant line
+of $`T` with the fixed line $`\det G \otimes (\det \Lambda)^*`
+({name}`ContinuousLinearMap.detLineChartEquiv`). If $`T`, $`D_2` and $`q` are complex-linear, this
+identification of the real determinant lines reads the complex orientation of $`T` as the complex
+orientation of $`\det G \otimes (\det \Lambda)^*`
+({forward}`ContinuousLinearMap.isComplexPositiveTMulDual_detLineChartEquiv_iff`). Its proof passes
+through the exact sequence
+$`0 \to \ker T \to \ker(\operatorname{coprod}(T, D_2)) \to \Lambda \to \operatorname{coker} T \to 0`:
+for complex-linear maps its determinant isomorphism respects complex orientations
+({name}`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv`), and the sequence of the underlying
+real operators is isomorphic to it through the identifications of the complex kernels and cokernels
+with the real ones ({name}`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv_of_congr`). The
+Koszul sign $`(-1)^{\dim(\operatorname{coker}(T)) \cdot \dim \Lambda}` normalizing the stabilization
+isomorphism is $`1`, because $`\Lambda` has even real dimension.
 
-Complex kernel charts need no complex norm. Let `E` and `F` be real Banach spaces on which the
-complex numbers act compatibly with the real scalars, `E` with continuous multiplication by `i`,
-such as a real Banach space with a continuous almost complex structure; multiplication by `i` need
+Complex kernel charts need no complex norm. Let $`E` and $`F` be real Banach spaces on which the
+complex numbers act compatibly with the real scalars, $`E` with continuous multiplication by $`i`,
+such as a real Banach space with a continuous almost complex structure; multiplication by $`i` need
 not be an isometry, as for Sobolev sections of a complex vector bundle, whose norms are built from
-real components. At a complex-linear operator `S : E →L[ℂ] F` whose underlying real operator is
-onto with finite-dimensional kernel, a continuous complex-linear projection `P` onto the kernel of
-`S`, read in complex coordinates of that kernel, is a complex kernel coordinate with the trivial
-stabilizer (`ContinuousLinearMap.exists_isInvertible_prod_restrictScalars_of_surjective`), and it
-remains one throughout a neighbourhood of `S` in a continuous family
-(`ContinuousLinearMap.exists_isOpen_isInvertible_prod_coprod_of_surjective`). At a complex-linear
-operator `T₀` whose underlying real operator is Fredholm, finitely many vectors spanning `F` modulo
-the range of `T₀` give a complex-linear stabilization `D₂ : ℂⁿ →L[ℂ] F` with `T₀.coprod D₂` onto,
-and the coordinate of that onto operator gives a complex kernel chart of `T₀`, valid at every real
-operator near `T₀` (`ContinuousLinearMap.IsFredholm.exists_isOpen_isInvertible_prod_coprod`).
-Complex kernel charts are kernel charts of the underlying real operators. Since the transitions
-between kernel charts are continuous and nowhere zero
-(`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`), over a preconnected
-parameter space the complex orientations of a continuous family of complex-linear operators are
-read in any real kernel chart as positive multiples of one fixed vector
-(`ContinuousLinearMap.exists_forall_isComplexPositiveDetLine_detLineChartEquiv_eq_smul`): the
-complex orientations form a continuous orientation of the determinant line bundle of the family.
+real components. At a complex-linear operator $`S`, continuous from $`E` to $`F`, whose underlying
+real operator is onto with finite-dimensional kernel, a continuous complex-linear projection $`P`
+onto the kernel of $`S`, read in complex coordinates of that kernel, is a complex kernel coordinate
+with the trivial stabilizer
+({forward}`ContinuousLinearMap.exists_isInvertible_prod_restrictScalars_of_surjective`), and it
+remains one throughout a neighbourhood of $`S` in a continuous family
+({forward}`ContinuousLinearMap.exists_isOpen_isInvertible_prod_coprod_of_surjective`). At a
+complex-linear operator $`T_0` whose underlying real operator is Fredholm, finitely many vectors
+spanning $`F` modulo the range of $`T_0` give a complex-linear stabilization $`D_2`, continuous from
+$`\mathbb{C}^n` to $`F`, with $`\operatorname{coprod}(T_0, D_2)` onto, and the coordinate of that
+onto operator gives a complex kernel chart of $`T_0`, valid at every real operator near $`T_0`
+({forward}`ContinuousLinearMap.IsFredholm.exists_isOpen_isInvertible_prod_coprod`). Complex kernel
+charts are kernel charts of the underlying real operators. Since the transitions between kernel
+charts are continuous and nowhere zero
+({name}`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`), over a preconnected
+parameter space the complex orientations of a continuous family of complex-linear operators are read
+in any real kernel chart as positive multiples of one fixed vector
+({forward}`ContinuousLinearMap.exists_forall_isComplexPositiveDetLine_detLineChartEquiv_eq_smul`):
+the complex orientations form a continuous orientation of the determinant line bundle of the family.
 Being complex, a complex kernel chart reads the complex orientations of all the operators near
-`T₀` as the one complex orientation of the fixed line `det ℂᵐ ⊗ (det ℂⁿ)^*`
-(`ContinuousLinearMap.isComplexPositiveTMulDual_detLineChartEquiv_iff`).
+$`T_0` as the one complex orientation of the fixed line
+$`\det \mathbb{C}^m \otimes (\det \mathbb{C}^n)^*`
+({forward}`ContinuousLinearMap.isComplexPositiveTMulDual_detLineChartEquiv_iff`).
 
 Over an arbitrary parameter space, a family of complex positive elements along a family of
-complex-linear operators whose underlying real operators are continuous and Fredholm on `s` is
-coherent on `s`
-(`TauCeti.isDetLineCoherentOn_of_isComplexPositiveDetLine`): near each parameter, one complex
-kernel chart reads any two complex positive elements as positive multiples of each other, and
-coherence may be checked in that chart
-(`TauCeti.isDetLineCoherentWithinAt_of_eventually_sameRay`). Hence orientation transport along a
-path of complex-linear operators which are Fredholm as real operators carries the complex
-orientation
-(`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`) at one end to the complex
-orientation at the other (`TauCeti.detLineOrientationTransport_complexDetLineOrientation`).
+complex-linear operators whose underlying real operators are continuous and Fredholm on $`s` is
+coherent on $`s` ({forward}`TauCeti.isDetLineCoherentOn_of_isComplexPositiveDetLine`): near each
+parameter, one complex kernel chart reads any two complex positive elements as positive multiples of
+each other, and coherence may be checked in that chart
+({name}`TauCeti.isDetLineCoherentWithinAt_of_eventually_sameRay`). Hence orientation transport along
+a path of complex-linear operators which are Fredholm as real operators carries the complex
+orientation ({forward}`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`) at one end to the
+complex orientation at the other
+({forward}`TauCeti.detLineOrientationTransport_complexDetLineOrientation`).
 
 At a bijective complex-linear operator the complex orientation is the orientation given by
-bijectivity (`LinearMap.isComplexPositiveDetLine_detLineEquivOfBijective_symm_one`), and along a
-path of invertible operators transport preserves the orientations given by invertibility. Hence,
-along a path of invertible operators starting at a complex-linear one, transport carries the
-complex orientation to the orientation given by invertibility at the other end
-(`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`):
+bijectivity ({name}`LinearMap.isComplexPositiveDetLine_detLineEquivOfBijective_symm_one`), and along
+a path of invertible operators transport preserves the orientations given by invertibility. Hence,
+along a path of invertible operators starting at a complex-linear one, transport carries the complex
+orientation to the orientation given by invertibility at the other end
+({forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`):
 an operator joined to a complex-linear reference through invertible operators has positive
-determinant sign. This holds for real Banach spaces with compatible complex structures that need
-not come from complex norms.
+determinant sign. This holds for real Banach spaces with compatible complex structures that need not
+come from complex norms.
 
-Real isomorphisms anticommuting with multiplication by `i`, such as the charge conjugation of
-spinors, carry complex orientations to complex orientations up to the sign `(-1)` to the complex
+Real isomorphisms anticommuting with multiplication by $`i`, such as the charge conjugation of
+spinors, carry complex orientations to complex orientations up to the sign $`(-1)` to the complex
 index: transport along a commuting square of conjugate-linear isomorphisms carries the complex
-orientation of `A` to `(-1) ^ (dim_ℂ ker A + dim_ℂ coker A)` times that of the conjugated operator
-(`ContinuousLinearMap.IsFredholm.map_detLineCongr_complexDetLineOrientation_eq_neg_one_pow_smul`).
+orientation of $`A` to $`(-1)^{\dim_{\mathbb{C}} \ker A + \dim_{\mathbb{C}} \operatorname{coker} A}`
+times that of the conjugated operator
+({forward}`ContinuousLinearMap.IsFredholm.map_detLineCongr_complexDetLineOrientation_eq_neg_one_pow_smul`).
 
 Complex orientations split over direct sums
-(`LinearMap.IsComplexPositiveDetLine.detLineCongrOfEq_detLineProdMapEquiv_symm_tmul`), and
-orientation transport commutes with direct sums (`TauCeti.detLineOrientationTransport_prodMap`).
-Together, along paths `T` and `T'` starting at complex-linear operators, transport along `T ⊕ T'`
-carries the complex orientation at the start to the direct sum of the orientations transported
-along `T` and `T'`, normalized by the sign `(-1) ^ (dim coker T b * dim coker T' b)` of
-`TauCeti.detLineOrientationTransport_prodMap`
-(`TauCeti.detLineOrientationTransport_prodMap_of_isComplexPositiveDetLine`): up to this sign at
-the end of the paths, determinant signs relative to complex-linear references multiply over direct
-sums.
+({name}`LinearMap.IsComplexPositiveDetLine.detLineCongrOfEq_detLineProdMapEquiv_symm_tmul`), and
+orientation transport commutes with direct sums
+({name}`TauCeti.detLineOrientationTransport_prodMap`). Together, along paths $`T` and $`T'` starting
+at complex-linear operators, transport along $`T \oplus T'` carries the complex orientation at the
+start to the direct sum of the orientations transported along $`T` and $`T'`, normalized by the sign
+$`(-1)^{\dim \operatorname{coker}(T(b)) \cdot \dim \operatorname{coker}(T'(b))}` of
+{name}`TauCeti.detLineOrientationTransport_prodMap`
+({forward}`TauCeti.detLineOrientationTransport_prodMap_of_isComplexPositiveDetLine`): up to this
+sign at the end of the paths, determinant signs relative to complex-linear references multiply over
+direct sums.
 
 ## Main definitions
 
-* `ContinuousLinearMap.IsFredholm.complexDetLineOrientation`: the complex orientation of the
-  determinant line of a complex-linear operator which is Fredholm as a real operator.
+* {forward}`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`: the complex orientation of
+  the determinant line of a complex-linear operator which is Fredholm as a real operator.
 
 ## Main results
 
-* `ContinuousLinearMap.isComplexPositiveTMulDual_detLineChartEquiv_iff`: complex kernel charts read
-  complex orientations as complex orientations.
-* `ContinuousLinearMap.exists_forall_isComplexPositiveDetLine_detLineChartEquiv_eq_smul`: the
-  complex orientations of a continuous family of complex-linear operators are continuous.
-* `ContinuousLinearMap.exists_isInvertible_prod_restrictScalars_of_surjective`,
-  `ContinuousLinearMap.exists_isOpen_isInvertible_prod_coprod_of_surjective`: at an onto
+* {forward}`ContinuousLinearMap.isComplexPositiveTMulDual_detLineChartEquiv_iff`: complex kernel
+  charts read complex orientations as complex orientations.
+* {forward}`ContinuousLinearMap.exists_forall_isComplexPositiveDetLine_detLineChartEquiv_eq_smul`:
+  the complex orientations of a continuous family of complex-linear operators are continuous.
+* {forward}`ContinuousLinearMap.exists_isInvertible_prod_restrictScalars_of_surjective`,
+  {forward}`ContinuousLinearMap.exists_isOpen_isInvertible_prod_coprod_of_surjective`: at an onto
   complex-linear operator with finite-dimensional kernel there is a complex kernel chart with
   trivial stabilizer, without a complex norm.
-* `ContinuousLinearMap.IsFredholm.exists_isOpen_isInvertible_prod_coprod`: at a complex-linear
-  operator which is Fredholm as a real operator there is a complex kernel chart, valid at all
-  nearby real operators, without a complex norm.
-* `TauCeti.isDetLineCoherentOn_of_isComplexPositiveDetLine`: complex orientations of a continuous
-  family of complex-linear operators which are Fredholm as real operators are coherent.
-* `TauCeti.detLineOrientationTransport_complexDetLineOrientation`: transport along complex-linear
-  paths preserves complex orientations.
-* `ContinuousLinearMap.IsFredholm.map_detLineCongr_complexDetLineOrientation_eq_neg_one_pow_smul`:
+* {forward}`ContinuousLinearMap.IsFredholm.exists_isOpen_isInvertible_prod_coprod`: at a
+  complex-linear operator which is Fredholm as a real operator there is a complex kernel chart,
+  valid at all nearby real operators, without a complex norm.
+* {forward}`TauCeti.isDetLineCoherentOn_of_isComplexPositiveDetLine`: complex orientations of a
+  continuous family of complex-linear operators which are Fredholm as real operators are coherent.
+* {forward}`TauCeti.detLineOrientationTransport_complexDetLineOrientation`: transport along
+  complex-linear paths preserves complex orientations.
+* {forward}`ContinuousLinearMap.IsFredholm.map_detLineCongr_complexDetLineOrientation_eq_neg_one_pow_smul`:
   conjugate-linear isomorphisms carry complex orientations to complex orientations up to the sign
-  `(-1) ^ ind_ℂ`.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`:
+  $`(-1)^{\operatorname{ind}_{\mathbb{C}}}`.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`:
   transport from a complex-linear operator along invertible operators gives the orientation of
   invertibility.
-* `TauCeti.detLineOrientationTransport_prodMap_of_isComplexPositiveDetLine`: transport of the
-  complex orientation of a direct sum is the direct sum of the transports, normalized by the sign
-  `(-1) ^ (dim coker T b * dim coker T' b)`.
+* {forward}`TauCeti.detLineOrientationTransport_prodMap_of_isComplexPositiveDetLine`: transport of
+  the complex orientation of a direct sum is the direct sum of the transports, normalized by the
+  sign $`(-1)^{\dim \operatorname{coker}(T(b)) \cdot \dim \operatorname{coker}(T'(b))}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (the canonical orientation of the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (the canonical orientation of the
   determinant line bundle of a family of complex-linear Fredholm operators).
 -/
 
@@ -167,17 +177,19 @@ variable {E F : Type*} [AddCommGroup E] [Module ℂ E] [Module ℝ E] [IsScalarT
   [TopologicalSpace E] [AddCommGroup F] [Module ℂ F] [Module ℝ F] [IsScalarTower ℝ ℂ F]
   [TopologicalSpace F] (T : E →L[ℂ] F)
 
-/-- The complex kernel of `T`, with its real structure, as the kernel of `T.restrictScalars ℝ`.
-This is `LinearMap.kerRestrictScalarsEquiv`, whose target is the kernel of
-`(T : E →ₗ[ℂ] F).restrictScalars ℝ`; that is the linear map underlying `T.restrictScalars ℝ` by
-definition (`ContinuousLinearMap.coe_restrictScalars`). Restating its type matters: with the
-kernel of `(T : E →ₗ[ℂ] F).restrictScalars ℝ` as target, instance search does not find the real
-finite-dimensionality of the kernel of `T.restrictScalars ℝ`. -/
+/-- The complex kernel of {lean}`T`, with its real structure, as the kernel of
+{lean}`T.restrictScalars ℝ`. This is {name}`LinearMap.kerRestrictScalarsEquiv`, whose target is the
+kernel of {lean}`(T : E →ₗ[ℂ] F).restrictScalars ℝ`; that is the linear map underlying
+{lean}`T.restrictScalars ℝ` by definition ({name}`ContinuousLinearMap.coe_restrictScalars`).
+Restating its type matters: with the kernel of {lean}`(T : E →ₗ[ℂ] F).restrictScalars ℝ` as target,
+instance search does not find the real finite-dimensionality of the kernel of
+{lean}`T.restrictScalars ℝ`. -/
 private def kerEquiv : T.ker ≃ₗ[ℝ] (T.restrictScalars ℝ).ker :=
   (T : E →ₗ[ℂ] F).kerRestrictScalarsEquiv ℝ
 
-/-- The complex cokernel of `T`, with its real structure, as the cokernel of
-`T.restrictScalars ℝ`, through `LinearMap.cokerRestrictScalarsEquiv` as for `kerEquiv`. -/
+/-- The complex cokernel of {lean}`T`, with its real structure, as the cokernel of
+{lean}`T.restrictScalars ℝ`, through {name}`LinearMap.cokerRestrictScalarsEquiv` as for
+{name}`kerEquiv`. -/
 private def cokerEquiv : (F ⧸ (T.restrictScalars ℝ).range) ≃ₗ[ℝ] F ⧸ T.range :=
   (T : E →ₗ[ℂ] F).cokerRestrictScalarsEquiv ℝ
 
@@ -188,10 +200,11 @@ private theorem cokerEquiv_mk (y : F) :
     cokerEquiv T (Submodule.Quotient.mk y) = Submodule.Quotient.mk y :=
   LinearMap.cokerRestrictScalarsEquiv_mk ℝ (T : E →ₗ[ℂ] F) y
 
-/-- Complex positivity of an element of the determinant line of `T.restrictScalars ℝ`, read in the
-complex kernel and cokernel of `T`. This is `LinearMap.isComplexPositiveDetLine_iff`, with
-`LinearMap.detLineRestrictScalarsEquiv` unfolded by `LinearMap.detLineRestrictScalarsEquiv_eq_congr`
-and with the kernel and cokernel retyped through `kerEquiv` and `cokerEquiv`. -/
+/-- Complex positivity of an element of the determinant line of {lean}`T.restrictScalars ℝ`, read in
+the complex kernel and cokernel of {lean}`T`. This is
+{name}`LinearMap.isComplexPositiveDetLine_iff`, with {name}`LinearMap.detLineRestrictScalarsEquiv`
+unfolded by {name}`LinearMap.detLineRestrictScalarsEquiv_eq_congr` and with the kernel and cokernel
+retyped through {name}`kerEquiv` and {name}`cokerEquiv`. -/
 private theorem isComplexPositiveDetLine_iff_congr
     {z : (T.restrictScalars ℝ : E →ₗ[ℝ] F).detLine} :
     (T : E →ₗ[ℂ] F).IsComplexPositiveDetLine z ↔
@@ -212,12 +225,14 @@ variable {E Λ F : Type*} [AddCommGroup E] [Module ℂ E] [Module ℝ E] [IsScal
   [TopologicalSpace F] [ContinuousAdd F] {D₁ : E →L[ℂ] F} {D₂ : Λ →L[ℂ] F}
   [FiniteDimensional ℝ (D₁.restrictScalars ℝ).ker] [FiniteDimensional ℝ Λ]
 
-/-- Complex stabilizations respect complex orientations. Let `D₁ : E →L[ℂ] F` be
-complex-linear and `D₂ : Λ →L[ℂ] F` a stabilization by a finite-dimensional complex space with
-`D₁.coprod D₂` onto. The normalized identification `ContinuousLinearMap.detLineStabilizationEquiv`
-of `det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*` with the determinant line of `D₁`, formed for the
-underlying real operators, sends complex positive elements to complex positive elements. Here
-`eB` identifies the complex kernel of `D₁.coprod D₂` with the real one. -/
+/-- Complex stabilizations respect complex orientations. Let {lean}`D₁ : E →L[ℂ] F` be
+complex-linear and {lean}`D₂ : Λ →L[ℂ] F` a stabilization by a finite-dimensional complex space with
+{lean}`D₁.coprod D₂` onto. The normalized identification
+{name}`ContinuousLinearMap.detLineStabilizationEquiv` of
+$`\det(\ker(\operatorname{coprod}(D_1, D_2))) \otimes (\det \Lambda)^*` with the determinant line of
+{lean}`D₁`, formed for the underlying real operators, sends complex positive elements to complex
+positive elements. Here {lean}`eB` identifies the complex kernel of {lean}`D₁.coprod D₂` with the
+real one. -/
 private theorem isComplexPositiveDetLine_detLineStabilizationEquiv
     (h : Function.Surjective ((D₁.restrictScalars ℝ).coprod (D₂.restrictScalars ℝ)))
     (eB : (D₁.coprod D₂).ker ≃ₗ[ℝ] ((D₁.restrictScalars ℝ).coprod (D₂.restrictScalars ℝ)).ker)
@@ -267,12 +282,12 @@ variable {E Λ F G : Type*} [AddCommGroup E] [Module ℂ E] [Module ℝ E] [IsSc
 -- `ContinuousLinearMap.detLineChartEquiv` over `ℝ` takes it as an instance argument.
 variable [FiniteDimensional ℝ Λ] [FiniteDimensional ℝ G]
 
-/-- **Complex kernel charts read complex orientations as complex orientations.** Let `(D₂, q)` be a
-kernel chart of a complex-linear operator `T` with complex-linear stabilization `D₂ : Λ →L[ℂ] F`
-and complex-linear kernel coordinate `q : E × Λ →L[ℂ] G`. Then the chart
-`ContinuousLinearMap.detLineChartEquiv` of the underlying real operators sends an element of the
-determinant line of `T` to a complex positive element of `det G ⊗ (det Λ)^*` exactly when the
-element is complex positive. -/
+/-- *Complex kernel charts read complex orientations as complex orientations.* Let $`(D_2, q)` be a
+kernel chart of a complex-linear operator {lean}`T` with complex-linear stabilization
+{lean}`D₂ : Λ →L[ℂ] F` and complex-linear kernel coordinate {lean}`q : E × Λ →L[ℂ] G`. Then the
+chart {name}`ContinuousLinearMap.detLineChartEquiv` of the underlying real operators sends an
+element of the determinant line of {lean}`T` to a complex positive element of
+$`\det G \otimes (\det \Lambda)^*` exactly when the element is complex positive. -/
 theorem isComplexPositiveTMulDual_detLineChartEquiv_iff
     (h : (((T.restrictScalars ℝ).coprod (D₂.restrictScalars ℝ)).prod
       (q.restrictScalars ℝ)).IsInvertible)
@@ -350,15 +365,15 @@ variable {E Λ F G Λ₃ G₃ X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   [TopologicalSpace X] [PreconnectedSpace X] {T : X → E →L[ℂ] F}
   {D₂ : Λ →L[ℂ] F} {q : E × Λ →L[ℂ] G} {D₃ : Λ₃ →L[ℝ] F} {q₃ : E × Λ₃ →L[ℝ] G₃}
 
-/-- **Complex orientations of a continuous family are continuous.** Let `T` be a family of
+/-- *Complex orientations of a continuous family are continuous.* Let {lean}`T` be a family of
 complex-linear operators over a preconnected space, continuous as a family of real operators,
-with a complex kernel chart `(D₂, q)` valid at every parameter. Then in any real kernel chart
-`(D₃, q₃)` of the underlying real operators valid at every parameter, the complex positive
+with a complex kernel chart $`(D_2, q)` valid at every parameter. Then in any real kernel chart
+$`(D_3, q_3)` of the underlying real operators valid at every parameter, the complex positive
 elements of all the determinant lines of the family are read as positive multiples of one fixed
-vector `w`. In other words, the complex orientations of the determinant lines form a continuous
+vector $`w`. In other words, the complex orientations of the determinant lines form a continuous
 orientation of the determinant line bundle of the family. Complex kernel charts exist near every
 complex-linear operator whose underlying real operator is Fredholm
-(`ContinuousLinearMap.IsFredholm.exists_isOpen_isInvertible_prod_coprod`). -/
+({forward}`ContinuousLinearMap.IsFredholm.exists_isOpen_isInvertible_prod_coprod`). -/
 theorem exists_forall_isComplexPositiveDetLine_detLineChartEquiv_eq_smul
     (hT : Continuous fun x ↦ (T x).restrictScalars ℝ)
     (h : ∀ x, (((T x).coprod D₂).prod q).IsInvertible)
@@ -416,14 +431,14 @@ variable {E F X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [CompleteSpace F] [Module ℂ F] [IsScalarTower ℝ ℂ F] [TopologicalSpace X]
   {T : X → E →L[ℂ] F} {x₀ : X}
 
-/-- **A complex kernel coordinate at an onto operator.** Let `S` be a complex-linear operator
-between real Banach spaces with compatible complex structures, `E` with continuous multiplication
-by `i`, whose underlying real operator is onto with finite-dimensional kernel. Then there is a
-complex-linear kernel coordinate `q : E →L[ℂ] ℂᵐ`, with `m` the complex dimension of the kernel,
-for which the pair `(S, q)` of underlying real operators is invertible. The coordinate is a
-continuous complex-linear projection onto the kernel of `S`
-(`Submodule.ClosedComplemented.of_restrictScalars`), read in a complex basis of it; neither `E`
-nor `F` needs a complex norm. -/
+/-- *A complex kernel coordinate at an onto operator.* Let {lean}`S` be a complex-linear operator
+between real Banach spaces with compatible complex structures, {lean}`E` with continuous
+multiplication by $`i`, whose underlying real operator is onto with finite-dimensional kernel. Then
+there is a complex-linear kernel coordinate $`q`, continuous from $`E` to $`\mathbb{C}^m`, with $`m`
+the complex dimension of the kernel, for which the pair $`(S, q)` of underlying real operators is
+invertible. The coordinate is a continuous complex-linear projection onto the kernel of {lean}`S`
+({name}`Submodule.ClosedComplemented.of_restrictScalars`), read in a complex basis of it; neither
+{lean}`E` nor {lean}`F` needs a complex norm. -/
 theorem exists_isInvertible_prod_restrictScalars_of_surjective {S : E →L[ℂ] F}
     (h₀ : Function.Surjective (S.restrictScalars ℝ))
     [FiniteDimensional ℝ (S.restrictScalars ℝ).ker] :
@@ -459,17 +474,18 @@ theorem exists_isInvertible_prod_restrictScalars_of_surjective {S : E →L[ℂ] 
     · simp [hP]
   exact ⟨ContinuousLinearEquiv.ofBijective B hinj hsurj, rfl⟩
 
-/-- **Complex kernel charts at an onto operator.** Let `T` be a family of complex-linear operators
-between real Banach spaces with compatible complex structures, continuous at `x₀` as a family of
-real operators, with `T x₀` onto and with finite-dimensional kernel, of real dimension `2 m`. Then
-there is a complex-linear kernel coordinate `q : E × ℂ⁰ →L[ℂ] ℂᵐ` such that, with the zero
-stabilizer, the pair `(T x).coprod 0` and `q` of underlying real operators is invertible for every
-`x` in an open neighbourhood of `x₀`. The coordinate is that of
-`ContinuousLinearMap.exists_isInvertible_prod_restrictScalars_of_surjective` at `T x₀`; neither `E`
-nor `F` needs a complex norm. Since the chart is complex,
-`ContinuousLinearMap.isComplexPositiveTMulDual_detLineChartEquiv_iff` reads the complex
-orientations of the determinant lines of all these `T x` as the complex orientation of
-`det ℂᵐ ⊗ (det ℂ⁰)^*`. -/
+/-- *Complex kernel charts at an onto operator.* Let {lean}`T` be a family of complex-linear
+operators between real Banach spaces with compatible complex structures, continuous at {lean}`x₀` as
+a family of real operators, with {lean}`T x₀` onto and with finite-dimensional kernel, of real
+dimension $`2m`. Then there is a complex-linear kernel coordinate $`q`, continuous from
+$`E \times \mathbb{C}^0` to $`\mathbb{C}^m`, such that, with the zero stabilizer, the pair
+$`\operatorname{coprod}(T(x), 0)` and $`q` of underlying real operators is invertible for every $`x`
+in an open neighbourhood of {lean}`x₀`. The coordinate is that of
+{name}`ContinuousLinearMap.exists_isInvertible_prod_restrictScalars_of_surjective` at {lean}`T x₀`;
+neither {lean}`E` nor {lean}`F` needs a complex norm. Since the chart is complex,
+{name}`ContinuousLinearMap.isComplexPositiveTMulDual_detLineChartEquiv_iff` reads the complex
+orientations of the determinant lines of all these $`T(x)` as the complex orientation of
+$`\det \mathbb{C}^m \otimes (\det \mathbb{C}^0)^*`. -/
 theorem exists_isOpen_isInvertible_prod_coprod_of_surjective
     (hT : ContinuousAt (fun x ↦ (T x).restrictScalars ℝ) x₀)
     (h₀ : Function.Surjective ((T x₀).restrictScalars ℝ))
@@ -494,16 +510,19 @@ theorem exists_isOpen_isInvertible_prod_coprod_of_surjective
   exact exists_isOpen_isInvertible_prod (hT.continuousLinearMapCoprod continuousAt_const)
     (h ▸ hq.comp isInvertible_equiv)
 
-/-- **Complex kernel charts at a Fredholm operator.** Let `T₀` be a complex-linear operator between
-real Banach spaces with compatible complex structures, `E` with continuous multiplication by `i`,
-whose underlying real operator is Fredholm. Then `T₀` has a complex kernel chart: a complex-linear
-stabilization `D₂ : ℂⁿ →L[ℂ] F` and a complex-linear kernel coordinate `q : E × ℂⁿ →L[ℂ] ℂᵐ` for
-which the pair `(A.coprod D₂, q)` of real operators is invertible for every real operator `A` in an
-open neighbourhood of `T₀`. The stabilization sends the standard basis of `ℂⁿ` to vectors spanning
-`F` modulo the range of `T₀`, and the coordinate is that of
-`ContinuousLinearMap.exists_isInvertible_prod_restrictScalars_of_surjective` at the onto operator
-`T₀.coprod D₂`. This is `ContinuousLinearMap.IsFredholm.exists_isOpen_kernelChart` with a
-complex chart, without a complex norm on `E` or `F`. -/
+/-- *Complex kernel charts at a Fredholm operator.* Let {lean}`T₀` be a complex-linear operator
+between real Banach spaces with compatible complex structures, {lean}`E` with continuous
+multiplication by $`i`, whose underlying real operator is Fredholm. Then {lean}`T₀` has a complex
+kernel chart: a complex-linear stabilization $`D_2`, continuous from $`\mathbb{C}^n` to $`F`, and a
+complex-linear kernel coordinate $`q`, continuous from $`E \times \mathbb{C}^n` to $`\mathbb{C}^m`,
+for which the pair $`(\operatorname{coprod}(A, D_2), q)` of real operators is invertible for every
+real operator $`A` in an open neighbourhood of {lean}`T₀`. The stabilization sends the standard
+basis of $`\mathbb{C}^n` to vectors spanning {lean}`F` modulo the range of {lean}`T₀`, and the
+coordinate is that of
+{name}`ContinuousLinearMap.exists_isInvertible_prod_restrictScalars_of_surjective` at the onto
+operator $`\operatorname{coprod}(T_0, D_2)`. This is
+{name}`ContinuousLinearMap.IsFredholm.exists_isOpen_kernelChart` with a complex chart, without a
+complex norm on {lean}`E` or {lean}`F`. -/
 theorem IsFredholm.exists_isOpen_isInvertible_prod_coprod {T₀ : E →L[ℂ] F}
     (hF : IsFredholm (T₀.restrictScalars ℝ)) :
     ∃ (n m : ℕ) (D₂ : (Fin n → ℂ) →L[ℂ] F) (q : E × (Fin n → ℂ) →L[ℂ] (Fin m → ℂ))
@@ -581,12 +600,12 @@ variable {E F X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [CompleteSpace F] [Module ℂ F] [IsScalarTower ℝ ℂ F] [TopologicalSpace X]
   {T : X → E →L[ℂ] F} {s : Set X}
 
-/-- **Complex orientations are coherent.** Along a family of complex-linear operators between real
-Banach spaces with compatible complex structures, `E` with continuous multiplication by `i`, whose
-underlying real operators are continuous and Fredholm on `s`, a family of complex positive
-elements of their determinant lines is coherent on `s`: the complex orientations form a
-continuous orientation of the determinant line bundle over `s`. The complex structures need not
-come from complex norms. -/
+/-- *Complex orientations are coherent.* Along a family of complex-linear operators between real
+Banach spaces with compatible complex structures, {lean}`E` with continuous multiplication by $`i`,
+whose underlying real operators are continuous and Fredholm on {lean}`s`, a family of complex
+positive elements of their determinant lines is coherent on {lean}`s`: the complex orientations form
+a continuous orientation of the determinant line bundle over {lean}`s`. The complex structures need
+not come from complex norms. -/
 theorem isDetLineCoherentOn_of_isComplexPositiveDetLine
     (hT : ContinuousOn (fun x ↦ (T x).restrictScalars ℝ) s)
     (hF : ∀ x ∈ s, IsFredholm ((T x).restrictScalars ℝ))
@@ -625,11 +644,11 @@ theorem exists_isComplexPositiveDetLine (hA : IsFredholm (A.restrictScalars ℝ)
   obtain ⟨z, hz⟩ := (A : E →ₗ[ℂ] F).exists_isComplexPositiveDetLine
   exact ⟨z, hz, hz.ne_zero⟩
 
-/-- The **complex orientation** of the determinant line of the real operator underlying a
-complex-linear operator `A` which is Fredholm as a real operator: the orientation given by its
-complex positive elements (`LinearMap.IsComplexPositiveDetLine`), which orient the complex kernel
-and cokernel of `A` by their complex structures. The complex structures of `E` and `F` need not
-come from complex norms. -/
+/-- The *complex orientation* of the determinant line of the real operator underlying a
+complex-linear operator {lean}`A` which is Fredholm as a real operator: the orientation given by its
+complex positive elements ({name}`LinearMap.IsComplexPositiveDetLine`), which orient the complex
+kernel and cokernel of {lean}`A` by their complex structures. The complex structures of {lean}`E`
+and {lean}`F` need not come from complex norms. -/
 def complexDetLineOrientation (hA : IsFredholm (A.restrictScalars ℝ)) :
     Module.Ray ℝ (A.restrictScalars ℝ : E →ₗ[ℝ] F).detLine :=
   rayOfNeZero ℝ hA.exists_isComplexPositiveDetLine.choose
@@ -649,12 +668,13 @@ variable {E' F' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Module �
   [IsScalarTower ℝ ℂ E'] [NormedAddCommGroup F'] [NormedSpace ℝ F'] [Module ℂ F']
   [IsScalarTower ℝ ℂ F'] {A' : E' →L[ℂ] F'}
 
-/-- **Conjugate-linear transport of complex orientations.** Let real isomorphisms `e₁ : E ≃ E'` and
-`e₂ : F ≃ F'` anticommute with multiplication by `i`, that is, be conjugate linear, and conjugate
-the complex-linear operator `A` to `A'`: `A' ∘ e₁ = e₂ ∘ A`. Transport along this commuting square
-(`LinearMap.detLineCongr`) carries the complex orientation of `A` to `(-1) ^ (k + c)` times the
-complex orientation of `A'`, where `k` and `c` are the complex dimensions of the kernel and the
-cokernel of `A`. The sign is `(-1)` to the complex index of `A`. -/
+/-- *Conjugate-linear transport of complex orientations.* Let real isomorphisms $`e_1 : E \simeq E'`
+and $`e_2 : F \simeq F'` anticommute with multiplication by $`i`, that is, be conjugate linear, and
+conjugate the complex-linear operator {lean}`A` to {lean}`A'`: $`A' \circ e_1 = e_2 \circ A`.
+Transport along this commuting square ({name}`LinearMap.detLineCongr`) carries the complex
+orientation of {lean}`A` to $`(-1)^{k + c}` times the complex orientation of {lean}`A'`, where $`k`
+and $`c` are the complex dimensions of the kernel and the cokernel of {lean}`A`. The sign is $`(-1)`
+to the complex index of {lean}`A`. -/
 theorem map_detLineCongr_complexDetLineOrientation_eq_neg_one_pow_smul
     (hA : IsFredholm (A.restrictScalars ℝ)) (hA' : IsFredholm (A'.restrictScalars ℝ))
     (e₁ : E ≃ₗ[ℝ] E') (e₂ : F ≃ₗ[ℝ] F')
@@ -694,10 +714,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [IsScalarTower ℝ ℂ E] [ContinuousConstSMul ℂ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [CompleteSpace F] [Module ℂ F] [IsScalarTower ℝ ℂ F]
 
-/-- **Transport preserves complex orientations.** Along a path of complex-linear operators whose
-underlying real operators are continuous and Fredholm between `a` and `b`, orientation transport
-of the determinant lines of the underlying real operators carries the complex orientation at `a`
-to the complex orientation at `b`. The complex structures need not come from complex norms. -/
+/-- *Transport preserves complex orientations.* Along a path of complex-linear operators whose
+underlying real operators are continuous and Fredholm between {lean}`a` and {lean}`b`, orientation
+transport of the determinant lines of the underlying real operators carries the complex orientation
+at {lean}`a` to the complex orientation at {lean}`b`. The complex structures need not come from
+complex norms. -/
 theorem detLineOrientationTransport_complexDetLineOrientation {T : ℝ → E →L[ℂ] F} {a b : ℝ}
     (hT : ContinuousOn (fun t ↦ (T t).restrictScalars ℝ) (uIcc a b))
     (hF : ∀ t ∈ uIcc a b, IsFredholm ((T t).restrictScalars ℝ)) :
@@ -725,9 +746,9 @@ section Invertible
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module ℂ E] [IsScalarTower ℝ ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [Module ℂ F] [IsScalarTower ℝ ℂ F]
 
-/-- A complex positive element `z` of the determinant line of a complex-linear map `f` whose
-underlying real map is an onto operator `A` is nonzero, and so is its image in the determinant line
-of `A`. -/
+/-- A complex positive element {lean}`z` of the determinant line of a complex-linear map {lean}`f`
+whose underlying real map is an onto operator {lean}`A` is nonzero, and so is its image in the
+determinant line of {lean}`A`. -/
 theorem _root_.LinearMap.IsComplexPositiveDetLine.detLineCongrOfEq_ne_zero {f : E →ₗ[ℂ] F}
     {z : (f.restrictScalars ℝ).detLine} (hz : f.IsComplexPositiveDetLine z) {A : E →L[ℝ] F}
     (hf : f.restrictScalars ℝ = A) (hA : Function.Surjective A) :
@@ -737,9 +758,9 @@ theorem _root_.LinearMap.IsComplexPositiveDetLine.detLineCongrOfEq_ne_zero {f : 
   rw [← LinearMap.coe_restrictScalars ℝ f, hf, ContinuousLinearMap.coe_coe]
   exact hA
 
-/-- A complex positive element `z` of the determinant line of a complex-linear map `f` whose
-underlying real map is a Fredholm operator `A` is nonzero, and so is its image in the determinant
-line of `A`. -/
+/-- A complex positive element {lean}`z` of the determinant line of a complex-linear map {lean}`f`
+whose underlying real map is a Fredholm operator {lean}`A` is nonzero, and so is its image in the
+determinant line of {lean}`A`. -/
 theorem _root_.LinearMap.IsComplexPositiveDetLine.detLineCongrOfEq_ne_zero_of_isFredholm
     {f : E →ₗ[ℂ] F} {z : (f.restrictScalars ℝ).detLine} (hz : f.IsComplexPositiveDetLine z)
     {A : E →L[ℝ] F} (hf : f.restrictScalars ℝ = A) (hA : A.IsFredholm) :
@@ -749,14 +770,16 @@ theorem _root_.LinearMap.IsComplexPositiveDetLine.detLineCongrOfEq_ne_zero_of_is
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **Transport from a complex-linear operator along invertible operators.** Let `T` be a path of
-invertible operators between real Banach spaces with compatible complex structures, continuous
-between `a` and `b`, whose operator `T a` is complex linear: it is the real map underlying `f`.
-Orientation transport carries the complex orientation of `T a`, that of any complex positive
-element `z` of its determinant line (`LinearMap.IsComplexPositiveDetLine`), to the orientation of
-the determinant line of `T b` given by invertibility, that of the element `1` under
-`LinearMap.detLineEquivOfBijective`. So, relative to the complex orientation at `T a`, the
-determinant sign of `T b` is positive. The complex structures need not come from complex norms. -/
+/-- *Transport from a complex-linear operator along invertible operators.* Let {lean}`T` be a path
+of invertible operators between real Banach spaces with compatible complex structures, continuous
+between {lean}`a` and {lean}`b`, whose operator {lean}`T a` is complex linear: it is the real map
+underlying {lean}`f`. Orientation transport carries the complex orientation of {lean}`T a`, that of
+any complex positive element {lean}`z` of its determinant line
+({name}`LinearMap.IsComplexPositiveDetLine`), to the orientation of the determinant line of
+{lean}`T b` given by invertibility, that of the element $`1` under
+{name}`LinearMap.detLineEquivOfBijective`. So, relative to the complex orientation at {lean}`T a`,
+the determinant sign of {lean}`T b` is positive. The complex structures need not come from complex
+norms. -/
 theorem detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine
     {T : ℝ → E →L[ℝ] F} {a b : ℝ} (hT : ContinuousOn T (uIcc a b))
     (hinv : ∀ t ∈ uIcc a b, (T t).IsInvertible) {f : E →ₗ[ℂ] F}
@@ -797,15 +820,17 @@ variable {E F E' F' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module 
   [NormedSpace ℝ F'] [Module ℂ F'] [IsScalarTower ℝ ℂ F'] [CompleteSpace F']
   {T : ℝ → E →L[ℝ] F} {T' : ℝ → E' →L[ℝ] F'} {a b : ℝ}
 
-/-- **Transport of the complex orientation of a direct sum.** Let `T` and `T'` be paths of
+/-- *Transport of the complex orientation of a direct sum.* Let {lean}`T` and {lean}`T'` be paths of
 operators between real Banach spaces with compatible complex structures, continuous and Fredholm
-between `a` and `b`, whose operators at `a` are complex linear: `T a` and `T' a` are the real maps
-underlying `f` and `f'`, and their direct sum is the real map underlying `h`. If transport along
-`T` and `T'` carries the complex orientations at `a`, those of complex positive elements `z₁` and
-`z₁'`, to the orientations of `u` and `u'`, then transport along `T ⊕ T'` carries the complex
-orientation of `h` to that of the direct sum of `u` and `u'`, normalized by the sign
-`(-1) ^ (dim coker T b * dim coker T' b)` of `TauCeti.detLineOrientationTransport_prodMap`. So
-determinant signs relative to complex-linear references multiply over direct sums. -/
+between {lean}`a` and {lean}`b`, whose operators at {lean}`a` are complex linear: {lean}`T a` and
+{lean}`T' a` are the real maps underlying {lean}`f` and {lean}`f'`, and their direct sum is the real
+map underlying {lean}`h`. If transport along {lean}`T` and {lean}`T'` carries the complex
+orientations at {lean}`a`, those of complex positive elements {lean}`z₁` and {lean}`z₁'`, to the
+orientations of {lean}`u` and {lean}`u'`, then transport along $`T \oplus T'` carries the complex
+orientation of {lean}`h` to that of the direct sum of {lean}`u` and {lean}`u'`, normalized by the
+sign $`(-1)^{\dim \operatorname{coker}(T(b)) \cdot \dim \operatorname{coker}(T'(b))}` of
+{name}`TauCeti.detLineOrientationTransport_prodMap`. So determinant signs relative to complex-linear
+references multiply over direct sums. -/
 theorem detLineOrientationTransport_prodMap_of_isComplexPositiveDetLine
     (hT : ContinuousOn T (uIcc a b)) (hT' : ContinuousOn T' (uIcc a b))
     (hF : ∀ t ∈ uIcc a b, IsFredholm (T t)) (hF' : ∀ t ∈ uIcc a b, IsFredholm (T' t))

@@ -14,27 +14,30 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Annulus
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.LowPass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator of a Bessel potential with a paraproduct
 
-Let `f` be a bounded Lipschitz function and `T_f v = ∑ⱼ S_{j-N} f · Δⱼ v` the paraproduct with `f`
-at low frequency. The commutator of `T_f` with the Bessel potential `J^t` is of order `t - 1`: for
-every real `s` and all `1 ≤ p, q ≤ ∞` it maps `B^s_{p,q}` to `B^{s-t+1}_{p,q}`, with norm at most a
-multiple of the Lipschitz constant of `f`
-(`TauCeti.BesovSpace.exists_toDistr_eq_besselPotential_paraproductLpCLM_sub_and_norm_le`). Neither
-`‖f‖_∞` nor any higher regularity of `f` enters the bound.
+Let $`f` be a bounded Lipschitz function and $`T_f v = \sum_j S_{j-N} f \cdot \Delta_j v` the
+paraproduct with $`f` at low frequency. The commutator of $`T_f` with the Bessel potential $`J^t` is
+of order $`t - 1`: for every real $`s` and all $`1 \le p, q \le \infty` it maps $`B^s_{p,q}` to
+$`B^{s-t+1}_{p,q}`, with norm at most a multiple of the Lipschitz constant of $`f`
+({forward}`TauCeti.BesovSpace.exists_toDistr_eq_besselPotential_paraproductLpCLM_sub_and_norm_le`).
+Neither $`\|f\|_{\infty}` nor any higher regularity of $`f` enters the bound.
 
-The truncations `S_{j-N} f` are Lipschitz with a constant independent of `j`
-(`TauCeti.BesovSpace.exists_lipschitzWith_lowPass_ofLpCLM`). Each term of the commutator has
-frequencies of size `2^j` and is bounded by
-`TemperedDistribution.exists_norm_besselPotential_smul_sub_smul_le`. The terms are summed by
-`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`.
+The truncations $`S_{j-N} f` are Lipschitz with a constant independent of $`j`
+({name}`TauCeti.BesovSpace.exists_lipschitzWith_lowPass_ofLpCLM`). Each term of the commutator has
+frequencies of size $`2^j` and is bounded by
+{name}`TemperedDistribution.exists_norm_besselPotential_smul_sub_smul_le`. The terms are summed by
+{name}`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`.
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Section 2.10.
 -/
@@ -55,8 +58,8 @@ private theorem sub_div_two_pow_div_two_pos {r R : ℝ} {N : ℕ} (hN : R < 2 ^ 
   have : R / 2 ^ N < r := (div_lt_iff₀ (by positivity)).2 (by linarith)
   linarith
 
-/-- For `j ≥ 1` the frequencies of the block `Δⱼ v` lie in the annulus containing those of the
-`j`-th term of a paraproduct with gap `N`. -/
+/-- For $`j \ge 1` the frequencies of the block $`\Delta_j v` lie in the annulus containing those of
+the {lean}`j`-th term of a paraproduct with gap {lean}`N`. -/
 private theorem isVanishingOn_fourier_block_paraproduct_annulus {φ : ContDiffBump (0 : E)}
     {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] (N : ℕ) {j : ℕ} (hj : j ≠ 0) (v : BesovSpace F φ s p q) :
     IsVanishingOn (𝓕 (v.block j : 𝓢'(E, F)) : 𝓢'(E, F)) (closedBall 0 (2 ^ j * (2 * φ.rOut)) \
@@ -76,9 +79,9 @@ private theorem isVanishingOn_fourier_block_paraproduct_annulus {φ : ContDiffBu
           gcongr
           linarith
 
-/-- The terms of the commutator of `J^t` with the paraproduct `T_f`. With the gap `N`, the function
-`c j` is `J^t (S_{j-N} f · Δⱼ v) - S_{j-N} f · Δⱼ J^t v`; its frequencies have size `2^j`, and it
-is bounded by `C 2^{j(t-1)} K ‖Δⱼ v‖`. -/
+/-- The terms of the commutator of $`J^t` with the paraproduct $`T_f`. With the gap {lean}`N`, the
+function $`c(j)` is $`J^t (S_{j-N} f \cdot \Delta_j v) - S_{j-N} f \cdot \Delta_j J^t v`; its
+frequencies have size $`2^j`, and it is bounded by $`C 2^{j(t-1)} K \|\Delta_j v\|`. -/
 private theorem exists_besselPotential_lowPass_smul_block_sub_eq (φ : ContDiffBump (0 : E)) {N : ℕ}
     (hN : φ.rOut < 2 ^ N * φ.rIn) (t : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {s s' : ℝ} (hs' : s' = s - t) {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
@@ -131,16 +134,17 @@ private theorem exists_besselPotential_lowPass_smul_block_sub_eq (φ : ContDiffB
     push_cast
     ring
 
-/-- **The commutator of a Bessel potential with a paraproduct.** Let `T_f` be the paraproduct
-with a gap `N` such that `φ.rOut < 2 ^ N * φ.rIn`, and let `s` and `t` be real. There is `C ≥ 0`
-with the following property. Let `1 ≤ p, q ≤ ∞`, let `f` be a bounded function almost everywhere
-equal to a `K`-Lipschitz function `a`, and let `v ∈ B^s_{p,q}`. Then `J^t T_f v - T_f J^t v` is the
-tempered distribution of an element `z` of `B^{s-t+1}_{p,q}` with
+/-- *The commutator of a Bessel potential with a paraproduct.* Let $`T_f` be the paraproduct with a
+gap {lean}`N` such that {lean}`φ.rOut < 2 ^ N * φ.rIn`, and let {lean}`s` and {lean}`t` be real.
+There is $`C \ge 0` with the following property. Let $`1 \le p, q \le \infty`, let $`f` be a bounded
+function almost everywhere equal to a $`K`-Lipschitz function $`a`, and let $`v \in B^s_{p,q}`. Then
+$`J^t T_f v - T_f J^t v` is the tempered distribution of an element $`z` of $`B^{s-t+1}_{p,q}` with
 
-`‖z‖ ≤ C K ‖v‖`.
+$`\|z\| \le C K \|v\|`.
 
-The constant `C` depends neither on `p` and `q` nor on `f` and `‖f‖_∞`. The regularities `s - t` of
-`J^t v` and `s - t + 1` of `z` enter as variables `s'` and `s''`, with equations for them. -/
+The constant $`C` depends neither on $`p` and $`q` nor on $`f` and $`\|f\|_{\infty}`. The
+regularities $`s - t` of $`J^t v` and $`s - t + 1` of $`z` enter as variables {lean}`s'` and
+{lean}`s''`, with equations for them. -/
 theorem exists_toDistr_eq_besselPotential_paraproductLpCLM_sub_and_norm_le
     (φ : ContDiffBump (0 : E)) {N : ℕ} (hN : φ.rOut < 2 ^ N * φ.rIn) (t : ℝ) {s s' s'' : ℝ}
     (hs' : s' = s - t) (hs'' : s'' = s - t + 1) :

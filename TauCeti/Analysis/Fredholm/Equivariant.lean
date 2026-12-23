@@ -8,28 +8,32 @@ module
 public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Topology.Algebra.Module.InvariantComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant Fredholm packages
 
-Let a finite group `G`, whose order is invertible in the scalar field, act on `E` and on `F` by
-continuous linear maps, and let `u : E →L[𝕜] F` be a Fredholm operator intertwining the two
-actions. The kernel of `u` and its range are then invariant, and averaging projections over `G`
-(`Submodule.ClosedComplemented.exists_isTopCompl_forall_mapsTo`) gives them invariant topological
-complements. So `u` has a Fredholm package whose four summands are `G`-invariant
-(`ContinuousLinearMap.IsFredholm.exists_fredholmPackage_forall_mapsTo`).
+Let a finite group $`G`, whose order is invertible in the scalar field, act on $`E` and on $`F` by
+continuous linear maps, and let a continuous $`𝕜`-linear map $`u` from $`E` to $`F` be a Fredholm
+operator intertwining the two actions. The kernel of $`u` and its range are then invariant, and
+averaging projections over $`G`
+({name}`Submodule.ClosedComplemented.exists_isTopCompl_forall_mapsTo`) gives them invariant
+topological complements. So $`u` has a Fredholm package whose four summands are $`G`-invariant
+({forward}`ContinuousLinearMap.IsFredholm.exists_fredholmPackage_forall_mapsTo`).
 
 This is the linear input of the equivariant Lyapunov–Schmidt reduction in
-`TauCeti.Analysis.Fredholm.NormalForm.Equivariant`.
+{module -checked}`TauCeti.Analysis.Fredholm.NormalForm.Equivariant`.
 
 ## Main results
 
-* `ContinuousLinearMap.IsFredholm.exists_fredholmPackage_forall_mapsTo`: an equivariant Fredholm
-  operator has a Fredholm package with invariant summands.
+* {forward}`ContinuousLinearMap.IsFredholm.exists_fredholmPackage_forall_mapsTo`: an equivariant
+  Fredholm operator has a Fredholm package with invariant summands.
 
 ## References
 
-* M. Golubitsky and D. G. Schaeffer, *Singularities and Groups in Bifurcation Theory, Vol. I*,
+* M. Golubitsky and D. G. Schaeffer, _Singularities and Groups in Bifurcation Theory, Vol. I_,
   Applied Mathematical Sciences 51, Springer, 1985, Chapter VII, §3 (the equivariant
   Lyapunov–Schmidt reduction).
 -/
@@ -45,10 +49,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [TopologicalSpace E] [TopologicalSpace F] [IsTopologicalAddGroup E] [IsTopologicalAddGroup F]
   [ContinuousConstSMul 𝕜 E] [ContinuousSMul 𝕜 F]
 
-/-- **Equivariant Fredholm packages.** Let a finite group `G`, whose order is invertible in `𝕜`,
-act on `E` and on `F` by continuous linear maps, and let `u` be a Fredholm operator intertwining
-the two actions. Then `u` has a Fredholm package whose four summands are invariant under the
-actions. -/
+/-- *Equivariant Fredholm packages.* Let a finite group {lean}`G`, whose order is invertible in
+{lean}`𝕜`, act on {lean}`E` and on {lean}`F` by continuous linear maps, and let {lean}`u` be a
+Fredholm operator intertwining the two actions. Then {lean}`u` has a Fredholm package whose four
+summands are invariant under the actions. -/
 theorem IsFredholm.exists_fredholmPackage_forall_mapsTo {G : Type*} [Group G] [Finite G]
     (hG : IsUnit (Nat.card G : 𝕜)) {u : E →L[𝕜] F} (hu : u.IsFredholm)
     (ρ : G →* E →L[𝕜] E) (ρ' : G →* F →L[𝕜] F) (hρ : ∀ g x, u (ρ g x) = ρ' g (u x)) :

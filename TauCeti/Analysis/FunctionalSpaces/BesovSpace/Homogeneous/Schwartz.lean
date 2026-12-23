@@ -15,54 +15,61 @@ import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.Analysis.Fourier.Bernstein
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Schwartz functions and the homogeneous Besov spaces over `L²`
+# Schwartz functions and the homogeneous Besov spaces over $`L^2`
 
-Let `Pⱼ`, `j ∈ ℤ`, be the homogeneous Littlewood–Paley blocks built from a bump function `φ` on a
-real inner product space `E` of dimension `n`. For a Schwartz function `f` the blocks `Pⱼ f` are
-`L²` functions with two kinds of control:
+Let $`P_j`, $`j \in \mathbb{Z}`, be the homogeneous Littlewood–Paley blocks built from a bump
+function $`\varphi` on a real inner product space $`E` of dimension $`n`. For a Schwartz function
+$`f` the blocks $`P_j f` are $`L^2` functions with two kinds of control:
 
-* at high frequencies they decay faster than every power of `2^{-j}`, because `f` lies in every
-  inhomogeneous Besov space `B^s_{2,∞}` (`SchwartzMap.memBesov`), whose blocks agree with the
-  homogeneous ones for `j ≥ 1`;
-* at low frequencies Bernstein's inequality from `L¹` to `L²`
-  (`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le`) and the uniform `L¹`
-  bound of the blocks give `‖Pⱼ f‖₂ ≤ C 2^{jn/2} ‖f‖₁`.
+* at high frequencies they decay faster than every power of $`2^{-j}`, because $`f` lies in every
+  inhomogeneous Besov space $`B^s_{2,\infty}` ({name}`SchwartzMap.memBesov`), whose blocks agree
+  with the homogeneous ones for $`j \ge 1`;
+* at low frequencies Bernstein's inequality from $`L^1` to $`L^2`
+  ({name}`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le`) and the uniform
+  $`L^1` bound of the blocks give $`\|P_j f\|_2 \le C 2^{jn/2} \|f\|_1`.
 
-So `2^{js} ‖Pⱼ f‖₂` is bounded over `j ∈ ℤ` exactly when the low-frequency weight `2^{j(s + n/2)}`
-stays bounded as `j → -∞`, that is for `s ≥ -n/2`
-(`SchwartzMap.exists_two_rpow_mul_norm_fourierMultiplierCLM_littlewoodPaley_le`): every Schwartz
-function lies in `\dot B^s_{2,∞}` for `s ≥ -n/2` (`SchwartzMap.memHomogeneousBesov_two_top`).
-The bound `s ≥ -n/2` cannot be lowered in general, since `‖Pⱼ f‖₂` is comparable to
-`2^{jn/2} |𝓕 f (0)|` as `j → -∞`. For `s > -n/2` the weighted blocks decay geometrically in both
-directions, so every Schwartz function lies in `\dot B^s_{2,q}` for every `q ≠ 0`
-(`SchwartzMap.memHomogeneousBesov_two`), in particular in the spaces `\dot B^s_{2,1}` of the data of
-the Strichartz estimates.
+So $`2^{js} \|P_j f\|_2` is bounded over $`j \in \mathbb{Z}` exactly when the low-frequency weight
+$`2^{j(s + n/2)}` stays bounded as $`j \to -\infty`, that is for $`s \ge -n/2`
+({forward}`SchwartzMap.exists_two_rpow_mul_norm_fourierMultiplierCLM_littlewoodPaley_le`): every
+Schwartz function lies in $`\dot B^s_{2,\infty}` for $`s \ge -n/2`
+({forward}`SchwartzMap.memHomogeneousBesov_two_top`). The bound $`s \ge -n/2` cannot be lowered in
+general, since $`\|P_j f\|_2` is comparable to $`2^{jn/2} |\mathcal{F} f (0)|` as $`j \to -\infty`.
+For $`s > -n/2` the weighted blocks decay geometrically in both directions, so every Schwartz
+function lies in $`\dot B^s_{2,q}` for every $`q \ne 0`
+({forward}`SchwartzMap.memHomogeneousBesov_two`), in particular in the spaces $`\dot B^s_{2,1}` of
+the data of the Strichartz estimates.
 
-With `σ = -s ≤ n/2` the bound reads `‖Pⱼ f‖₂ ≤ C 2^{jσ}`. Since the blocks are self-adjoint, it
-bounds the pairing of `f` with every `v ∈ L²` whose spectrum lies at the scale `2^j`, in the sense
-that `v` is reproduced by the blocks `P_{d + j}`, `-L ≤ d < L`:
-`|⟪f, v⟫| ≤ K 2^{jσ} ‖v‖₂` (`SchwartzMap.exists_norm_inner_le_of_sum_fourierMultiplierCLM_eq`). The
-blocks of an element `u` of `\dot B^s_{2,q}` are such functions, and so are their images `A Pⱼ u`
-under every bounded operator `A` on `L²` commuting with the `L²` Fourier multipliers, for every
-order `σ ≤ n/2` of the bound (`TauCeti.HomogeneousBesovSpace.exists_norm_inner_apply_block_le`).
-So under the realisation condition `s < n/2`, or `s = n/2` and `q ≤ 1`, the pairings `⟪f, A Pⱼ u⟫`
-are dominated by a summable sequence, uniformly over the operators `A` of norm at most `1`
-(`TauCeti.HomogeneousBesovSpace.exists_summable_norm_inner_apply_block_le`), and the pairings
-`⟪f, Pⱼ u⟫` are absolutely summable
-(`TauCeti.HomogeneousBesovSpace.summable_norm_inner_toLp_block`): at `s = n/2` the bound
-with `σ = s` is the weighted block norm `2^{js} ‖Pⱼ u‖₂`, summable for `q ≤ 1`, and for `s < n/2`
-the bounds with `σ = s ± ε`, `ε = n/2 - s`, gain the factor `2^{-ε|j|}` over the weighted block
-norms, which are bounded for every `q`. This covers the homogeneous Sobolev spaces
-`\dot H^s = \dot B^s_{2,2}` with `s < n/2`. The uniformity over `A` is what lets the pairings of
-`f` with the dyadic series of an evolution `∑ⱼ A(t) Pⱼ u` be differentiated term by term in `t`.
-For scalar `f`, the sum of the pairings
-`∫ f(x) Pⱼ u(x) dx` is the value at `f` of the realisation `∑ⱼ Pⱼ u` of `u` as a tempered
-distribution (`TauCeti.HomogeneousBesovSpace.hasSum_integral_mul_block`), and the sum of the
-`⟪f, Pⱼ u⟫` is its value at `conj f` (`TauCeti.HomogeneousBesovSpace.hasSum_inner_toLp_block`).
-This is how test functions are paired with dyadic series of evolutions of homogeneous Besov and
-Sobolev data.
+With $`\sigma = -s \le n/2` the bound reads $`\|P_j f\|_2 \le C 2^{j\sigma}`. Since the blocks are
+self-adjoint, it bounds the pairing of $`f` with every $`v \in L^2` whose spectrum lies at the scale
+$`2^j`, in the sense that $`v` is reproduced by the blocks $`P_{d + j}`, $`-L \le d < L`:
+$`|\langle f, v\rangle| \le K 2^{j\sigma} \|v\|_2`
+({forward}`SchwartzMap.exists_norm_inner_le_of_sum_fourierMultiplierCLM_eq`). The blocks of an
+element $`u` of $`\dot B^s_{2,q}` are such functions, and so are their images $`A P_j u` under every
+bounded operator $`A` on $`L^2` commuting with the $`L^2` Fourier multipliers, for every order
+$`\sigma \le n/2` of the bound
+({forward}`TauCeti.HomogeneousBesovSpace.exists_norm_inner_apply_block_le`). So under the
+realisation condition $`s < n/2`, or $`s = n/2` and $`q \le 1`, the pairings
+$`\langle f, A P_j u\rangle` are dominated by a summable sequence, uniformly over the operators $`A`
+of norm at most $`1`
+({forward}`TauCeti.HomogeneousBesovSpace.exists_summable_norm_inner_apply_block_le`), and the
+pairings $`\langle f, P_j u\rangle` are absolutely summable
+({forward}`TauCeti.HomogeneousBesovSpace.summable_norm_inner_toLp_block`): at $`s = n/2` the bound
+with $`\sigma = s` is the weighted block norm $`2^{js} \|P_j u\|_2`, summable for $`q \le 1`, and
+for $`s < n/2` the bounds with $`\sigma = s \pm \varepsilon`, $`\varepsilon = n/2 - s`, gain the
+factor $`2^{-\varepsilon|j|}` over the weighted block norms, which are bounded for every $`q`. This
+covers the homogeneous Sobolev spaces $`\dot H^s = \dot B^s_{2,2}` with $`s < n/2`. The uniformity
+over $`A` is what lets the pairings of $`f` with the dyadic series of an evolution
+$`\sum_j A(t) P_j u` be differentiated term by term in $`t`. For scalar $`f`, the sum of the
+pairings $`\int f(x) P_j u(x)\,dx` is the value at $`f` of the realisation $`\sum_j P_j u` of $`u`
+as a tempered distribution ({forward}`TauCeti.HomogeneousBesovSpace.hasSum_integral_mul_block`), and
+the sum of the $`\langle f, P_j u\rangle` is its value at $`\operatorname{conj}(f)`
+({forward}`TauCeti.HomogeneousBesovSpace.hasSum_inner_toLp_block`). This is how test functions are
+paired with dyadic series of evolutions of homogeneous Besov and Sobolev data.
 
 ## References
 
@@ -82,10 +89,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace SchwartzMap
 
-/-- **The homogeneous blocks of a Schwartz function are bounded in `\dot B^s_{2,∞}`.** Let `n` be
-the dimension of `E` and `s ≥ -n/2`. For every Schwartz function `f` there is `C` such that
-`2^{js} ‖Pⱼ f‖₂ ≤ C` for every `j ∈ ℤ`, where `Pⱼ` is the `L²` Fourier multiplier with any symbol
-in `L^∞` almost everywhere equal to `ψⱼ`. -/
+/-- *The homogeneous blocks of a Schwartz function are bounded in $`\dot B^s_{2,\infty}`.* Let $`n`
+be the dimension of {lean}`E` and $`s \ge -n/2`. For every Schwartz function {lean}`f` there is $`C`
+such that $`2^{js} \|P_j f\|_2 \le C` for every $`j \in \mathbb{Z}`, where $`P_j` is the $`L^2`
+Fourier multiplier with any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_two_rpow_mul_norm_fourierMultiplierCLM_littlewoodPaley_le (f : 𝓢(E, F))
     (φ : ContDiffBump (0 : E)) {s : ℝ} (hs : -((Module.finrank ℝ E : ℝ) / 2) ≤ s) :
     ∃ C : ℝ, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
@@ -139,10 +146,10 @@ theorem exists_two_rpow_mul_norm_fourierMultiplierCLM_littlewoodPaley_le (f : �
       one_le_two ?_)
     nlinarith [(Int.cast_lt_zero.2 hj : (j : ℝ) < 0)]
 
-/-- **Schwartz functions lie in `\dot B^s_{2,∞}` for `s ≥ -n/2`**, where `n` is the dimension of
-`E`: the weighted blocks `2^{js} ‖Pⱼ f‖₂` of a Schwartz function `f` are bounded over `j ∈ ℤ`.
-This is the case `p = 2`, `q = ∞` of the homogeneous Besov membership, the exponents of the `L²`
-multiplier calculus. -/
+/-- *Schwartz functions lie in $`\dot B^s_{2,\infty}` for $`s \ge -n/2`*, where $`n` is the
+dimension of {lean}`E`: the weighted blocks $`2^{js} \|P_j f\|_2` of a Schwartz function {lean}`f`
+are bounded over $`j \in \mathbb{Z}`. This is the case $`p = 2`, $`q = \infty` of the homogeneous
+Besov membership, the exponents of the $`L^2` multiplier calculus. -/
 theorem memHomogeneousBesov_two_top (f : 𝓢(E, F)) (φ : ContDiffBump (0 : E)) {s : ℝ}
     (hs : -((Module.finrank ℝ E : ℝ) / 2) ≤ s) :
     (f : 𝓢'(E, F)).MemHomogeneousBesov φ s 2 ∞ := by
@@ -160,21 +167,22 @@ theorem memHomogeneousBesov_two_top (f : 𝓢(E, F)) (φ : ContDiffBump (0 : E))
     rw [Real.norm_of_nonneg (by positivity)]
     exact hC j (m j) (hm j)
 
-/-- **Schwartz functions lie in `\dot B^s_{2,q}` for `s > -n/2`**, where `n` is the dimension of
-`E`, for every `q ≠ 0`; in particular in `\dot B^s_{2,1}`, the data space of the Strichartz
-estimates. Their weighted blocks are bounded at the orders `-n/2` and `s + 1`, so at the order `s`
-they decay geometrically in both directions. -/
+/-- *Schwartz functions lie in $`\dot B^s_{2,q}` for $`s > -n/2`*, where $`n` is the dimension of
+{lean}`E`, for every $`q \ne 0`; in particular in $`\dot B^s_{2,1}`, the data space of the
+Strichartz estimates. Their weighted blocks are bounded at the orders $`-n/2` and $`s + 1`, so at
+the order {lean}`s` they decay geometrically in both directions. -/
 theorem memHomogeneousBesov_two (f : 𝓢(E, F)) (φ : ContDiffBump (0 : E)) {s : ℝ} {q : ℝ≥0∞}
     (hs : -((Module.finrank ℝ E : ℝ) / 2) < s) (hq : q ≠ 0) :
     (f : 𝓢'(E, F)).MemHomogeneousBesov φ s 2 q :=
   (f.memHomogeneousBesov_two_top φ le_rfl).of_lt_of_lt
     (f.memHomogeneousBesov_two_top φ (by linarith)) hs (lt_add_one s) hq
 
-/-- **Pairing a Schwartz function with a function at frequency scale `2^j`.** Let `n` be the
-dimension of `E`, `σ ≤ n/2` and `L : ℕ`. For every Schwartz function `f` there is `K` such that
-`‖⟪f, v⟫‖ ≤ K 2^{jσ} ‖v‖₂` for every `j ∈ ℤ` and every `v ∈ L²` reproduced by the blocks
-`P_{d + j}`, `-L ≤ d < L`, that is with `∑_{-L ≤ d < L} P_{d + j} v = v`, where `Pₖ` is the `L²`
-Fourier multiplier with any symbol in `L^∞` almost everywhere equal to `ψₖ`. -/
+/-- *Pairing a Schwartz function with a function at frequency scale $`2^j`.* Let $`n` be the
+dimension of {lean}`E`, $`\sigma \le n/2` and $`L : \mathbb{N}`. For every Schwartz function
+{lean}`f` there is $`K` such that $`\|\langle f, v\rangle\| \le K 2^{j\sigma} \|v\|_2` for every
+$`j \in \mathbb{Z}` and every $`v \in L^2` reproduced by the blocks $`P_{d + j}`, $`-L \le d < L`,
+that is with $`\sum_{-L \le d < L} P_{d + j} v = v`, where $`P_k` is the $`L^2` Fourier multiplier
+with any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_k`. -/
 theorem exists_norm_inner_le_of_sum_fourierMultiplierCLM_eq (f : 𝓢(E, F))
     (φ : ContDiffBump (0 : E)) {σ : ℝ} (hσ : σ ≤ (Module.finrank ℝ E : ℝ) / 2) (L : ℕ) :
     ∃ K : ℝ≥0, ∀ {m : ℤ → Lp ℂ ∞ (volume : Measure E)},
@@ -222,12 +230,12 @@ namespace TauCeti.HomogeneousBesovSpace
 variable {φ : ContDiffBump (0 : E)} {σ : ℝ}
 
 variable (φ) in
-/-- **Schwartz functions against operators applied to the blocks of `\dot B^σ_{2,q}`.** Let `n` be
-the dimension of `E` and `τ ≤ n/2`. For every Schwartz function `f` there is `K` such that
-`‖⟪f, A Pⱼ u⟫‖ ≤ K 2^{jτ} ‖A Pⱼ u‖₂` for every `u ∈ \dot B^σ_{2,q}`, every `j ∈ ℤ` and every bounded
-operator `A` on `L²` commuting with the `L²` Fourier multipliers; with `A` the identity this bounds
-the pairings with the blocks themselves. The order `τ` is independent of the regularity `σ` of
-`u`. -/
+/-- *Schwartz functions against operators applied to the blocks of $`\dot B^\sigma_{2,q}`.* Let $`n`
+be the dimension of {lean}`E` and $`\tau \le n/2`. For every Schwartz function {lean}`f` there is
+$`K` such that $`\|\langle f, A P_j u\rangle\| \le K 2^{j\tau} \|A P_j u\|_2` for every
+$`u \in \dot B^\sigma_{2,q}`, every $`j \in \mathbb{Z}` and every bounded operator $`A` on $`L^2`
+commuting with the $`L^2` Fourier multipliers; with $`A` the identity this bounds the pairings with
+the blocks themselves. The order {lean}`τ` is independent of the regularity {lean}`σ` of $`u`. -/
 theorem exists_norm_inner_apply_block_le {q : ℝ≥0∞} {τ : ℝ}
     (hτ : τ ≤ (Module.finrank ℝ E : ℝ) / 2) (f : 𝓢(E, F)) :
     ∃ K : ℝ≥0, ∀ A : Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E),
@@ -245,16 +253,17 @@ theorem exists_norm_inner_apply_block_le {q : ℝ≥0∞} {τ : ℝ}
   refine ⟨K, fun A hA u j ↦ hK hm j (A (u.block j)) ?_⟩
   simp_rw [← hA, ← map_sum, hL hm u j]
 
-/-- **Pairings of a Schwartz function with contractions applied to the blocks of
-`\dot B^σ_{2,q}`** are dominated by a summable sequence under the realisation condition:
-`σ < n/2`, or `σ = n/2` and `q ≤ 1`, where `n` is the dimension of `E`. For every Schwartz function
-`f` there is a summable `a : ℤ → ℝ` with `‖⟪f, A Pⱼ u⟫‖ ≤ a j` for every `j ∈ ℤ` and every operator
-`A` on `L²` of norm at most `1` commuting with the `L²` Fourier multipliers, such as the
-propagators `cos(tD)` of the wave equation at all times `t` at once. At `σ = n/2` the pairings are
-bounded by the weighted block norms, which are summable for `q ≤ 1`. Below it they are bounded by
-`2^{-ε|j|}` times the weighted block norms, with `ε = n/2 - σ`, and the weighted block norms are
-bounded for every `q`; in particular this covers the homogeneous Sobolev spaces
-`\dot H^σ = \dot B^σ_{2,2}`, `σ < n/2`. -/
+/-- *Pairings of a Schwartz function with contractions applied to the blocks of
+$`\dot B^\sigma_{2,q}`* are dominated by a summable sequence under the realisation condition:
+$`\sigma < n/2`, or $`\sigma = n/2` and $`q \le 1`, where $`n` is the dimension of {lean}`E`. For
+every Schwartz function {lean}`f` there is a summable $`a : \mathbb{Z} \to \mathbb{R}` with
+$`\|\langle f, A P_j u\rangle\| \le a(j)` for every $`j \in \mathbb{Z}` and every operator $`A` on
+$`L^2` of norm at most $`1` commuting with the $`L^2` Fourier multipliers, such as the propagators
+$`\cos(tD)` of the wave equation at all times $`t` at once. At $`\sigma = n/2` the pairings are
+bounded by the weighted block norms, which are summable for $`q \le 1`. Below it they are bounded by
+$`2^{-\varepsilon|j|}` times the weighted block norms, with $`\varepsilon = n/2 - \sigma`, and the
+weighted block norms are bounded for every {lean}`q`; in particular this covers the homogeneous
+Sobolev spaces $`\dot H^\sigma = \dot B^\sigma_{2,2}`, $`\sigma < n/2`. -/
 theorem exists_summable_norm_inner_apply_block_le {q : ℝ≥0∞}
     (hσ : RealizationCondition E σ 2 q) (u : HomogeneousBesovSpace F φ σ 2 q) (f : 𝓢(E, F)) :
     ∃ a : ℤ → ℝ, Summable a ∧
@@ -313,11 +322,11 @@ theorem exists_summable_norm_inner_apply_block_le {q : ℝ≥0∞}
       fun A hA hA₁ j ↦ (hK A hA hA₁ j).trans_eq ?_⟩
     rw [sub_self, zero_mul, Real.rpow_zero, mul_one]
 
-/-- **The pairings of a Schwartz function with the blocks of `\dot B^σ_{2,q}` are absolutely
-summable** under the realisation condition: `σ < n/2`, or `σ = n/2` and `q ≤ 1`, where `n` is the
-dimension of `E`. This is the case of the identity operator in
-`TauCeti.HomogeneousBesovSpace.exists_summable_norm_inner_apply_block_le`; in particular it covers
-the homogeneous Sobolev spaces `\dot H^σ = \dot B^σ_{2,2}`, `σ < n/2`. -/
+/-- *The pairings of a Schwartz function with the blocks of $`\dot B^\sigma_{2,q}` are absolutely
+summable* under the realisation condition: $`\sigma < n/2`, or $`\sigma = n/2` and $`q \le 1`, where
+$`n` is the dimension of {lean}`E`. This is the case of the identity operator in
+{name}`TauCeti.HomogeneousBesovSpace.exists_summable_norm_inner_apply_block_le`; in particular it
+covers the homogeneous Sobolev spaces $`\dot H^\sigma = \dot B^\sigma_{2,2}`, $`\sigma < n/2`. -/
 theorem summable_norm_inner_toLp_block {q : ℝ≥0∞} (hσ : RealizationCondition E σ 2 q)
     (u : HomogeneousBesovSpace F φ σ 2 q) (f : 𝓢(E, F)) :
     Summable fun j ↦ ‖⟪f.toLp 2, u.block j⟫_ℂ‖ := by
@@ -325,10 +334,11 @@ theorem summable_norm_inner_toLp_block {q : ℝ≥0∞} (hσ : RealizationCondit
   exact Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _)
     (fun j ↦ hle (ContinuousLinearMap.id ℂ _) (fun _ _ ↦ rfl) ContinuousLinearMap.norm_id_le j) ha
 
-/-- **The realisation paired with a Schwartz function.** Let `u ∈ \dot B^σ_{2,q}` with `σ < n/2`,
-or `σ = n/2` and `q ≤ 1`. The value of the realisation `∑ⱼ Pⱼ u` of `u` at a Schwartz function `ψ`
-is the sum of the pairings `∫ ψ(x) Pⱼ u(x) dx`. These pairings are `⟪conj ψ, Pⱼ u⟫`, so the series
-also converges absolutely, by `summable_norm_inner_toLp_block`. -/
+/-- *The realisation paired with a Schwartz function.* Let $`u \in \dot B^\sigma_{2,q}` with
+$`\sigma < n/2`, or $`\sigma = n/2` and $`q \le 1`. The value of the realisation $`\sum_j P_j u` of
+{lean}`u` at a Schwartz function {lean}`ψ` is the sum of the pairings $`\int \psi(x) P_j u(x)\,dx`.
+These pairings are $`\langle \operatorname{conj}(\psi), P_j u\rangle`, so the series also converges
+absolutely, by {name}`summable_norm_inner_toLp_block`. -/
 theorem hasSum_integral_mul_block {q : ℝ≥0∞} (hσ : RealizationCondition E σ 2 q)
     (u : HomogeneousBesovSpace ℂ φ σ 2 q) (ψ : 𝓢(E, ℂ)) :
     HasSum (fun j ↦ ∫ x, ψ x * u.block j x) (realization hσ u ψ) := by
@@ -353,9 +363,10 @@ theorem hasSum_integral_mul_block {q : ℝ≥0∞} (hσ : RealizationCondition E
   rw [← coe_block, Lp.toTemperedDistribution_apply]
   simp_rw [smul_eq_mul]
 
-/-- **The realisation paired with a Schwartz function, in inner product form.** Let
-`u ∈ \dot B^σ_{2,q}` with `σ < n/2`, or `σ = n/2` and `q ≤ 1`. The pairings
-`⟪ψ, Pⱼ u⟫ = ∫ conj (ψ(x)) Pⱼ u(x) dx` sum to the value of the realisation of `u` at `conj ψ`. -/
+/-- *The realisation paired with a Schwartz function, in inner product form.* Let
+$`u \in \dot B^\sigma_{2,q}` with $`\sigma < n/2`, or $`\sigma = n/2` and $`q \le 1`. The pairings
+$`\langle \psi, P_j u\rangle = \int \operatorname{conj}(\psi(x)) P_j u(x)\,dx` sum to the value of
+the realisation of {lean}`u` at $`\operatorname{conj}(\psi)`. -/
 theorem hasSum_inner_toLp_block {q : ℝ≥0∞} (hσ : RealizationCondition E σ 2 q)
     (u : HomogeneousBesovSpace ℂ φ σ 2 q) (ψ : 𝓢(E, ℂ)) :
     HasSum (fun j ↦ ⟪ψ.toLp 2, u.block j⟫_ℂ) (realization hσ u (SchwartzMap.conjCLM ψ)) := by

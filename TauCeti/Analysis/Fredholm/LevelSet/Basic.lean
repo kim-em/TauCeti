@@ -12,72 +12,77 @@ public import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 public import TauCeti.Analysis.Fredholm.Criteria
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular level sets of a Fredholm map
 
-Let `f : E → F` be a map between Banach spaces which is strictly differentiable at a point `a` of
-the level set `{x | f x = c}`, and whose derivative `f'` there is a **surjective Fredholm
-operator**. This file shows that the level set is, near `a`, homeomorphic to an open subset of
-`ker f'`, a space whose dimension is exactly the Fredholm index of `f'`; and it packages that
-local model, when the index is a fixed `n` along the whole level set, as a `ChartedSpace`
-structure on `{x | f x = c}` modelled on `Fin n → 𝕜`.
+Let $`f : E \to F` be a map between Banach spaces which is strictly differentiable at a point $`a`
+of the level set $`\{x \mid f(x) = c\}`, and whose derivative $`f'` there is a *surjective Fredholm
+operator*. This file shows that the level set is, near $`a`, homeomorphic to an open subset of
+$`\ker f'`, a space whose dimension is exactly the Fredholm index of $`f'`; and it packages that
+local model, when the index is a fixed $`n` along the whole level set, as a {name}`ChartedSpace`
+structure on $`\{x \mid f(x) = c\}` modelled on {forward_lean}`Fin n → 𝕜`.
 
-This is the local half of the standard "a moduli space is the zero set of a Fredholm section, and
-at a regular point it is a manifold of dimension the index" package (McDuff--Salamon,
-*J-holomorphic Curves and Symplectic Topology*, Appendix A.3). The linear half is already available:
-`ContinuousLinearMap.IsFredholm` provides the
-finite-dimensional, topologically complemented kernel, and
-`ContinuousLinearMap.index_of_surjective` identifies its dimension with the index. What is
-added here is the nonlinear half, which is Mathlib's implicit function theorem for a map with
-surjective derivative and complemented kernel,
-`HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented`, restricted to the level set:
-that homeomorphism carries `{x | f x = c}` to the "vertical" slice `{c} × ker f'`, and the chart
-below is the resulting homeomorphism of the level set with an open subset of `ker f'`.
+This is the local half of the standard "a moduli space is the zero set of a Fredholm section, and at
+a regular point it is a manifold of dimension the index" package (McDuff--Salamon, _J-holomorphic
+Curves and Symplectic Topology_, Appendix A.3). The linear half is already available:
+{name}`ContinuousLinearMap.IsFredholm` provides the finite-dimensional, topologically complemented
+kernel, and {name}`ContinuousLinearMap.index_of_surjective` identifies its dimension with the index.
+What is added here is the nonlinear half, which is Mathlib's implicit function theorem for a map
+with surjective derivative and complemented kernel,
+{name}`HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented`, restricted to the level
+set: that homeomorphism carries $`\{x \mid f(x) = c\}` to the "vertical" slice
+$`\{c\} \times \ker f'`, and the chart below is the resulting homeomorphism of the level set with an
+open subset of $`\ker f'`.
 
 Three consequences record that the dimension count is not vacuous, and are stated with Mathlib's
-accumulation-point vocabulary `AccPt`. A point where the derivative is injective with closed range
-— in particular a regular point of index `0` — is **isolated** in the level set through it, so a
-compact piece of such a level set is **finite**: one ingredient in the well-definedness of a
-Floer-type differential, which counts index-`0` solutions; making such a count well defined also
+accumulation-point vocabulary {name}`AccPt`. A point where the derivative is injective with closed
+range — in particular a regular point of index $`0` — is *isolated* in the level set through it, so
+a compact piece of such a level set is *finite*: one ingredient in the well-definedness of a
+Floer-type differential, which counts index-$`0` solutions; making such a count well defined also
 needs a separate compactness result placing the counted solutions inside one such piece, which is
 not proved here. Where the kernel is nontrivial — in particular at a regular point of nonzero index
-— the level set on the contrary accumulates at the point, so a level set is locally the single
-point `a` precisely when the index vanishes.
+— the level set on the contrary accumulates at the point, so a level set is locally the single point
+$`a` precisely when the index vanishes.
 
-What is proved is exactly a `ChartedSpace` structure, that is, a covering family of local models;
-nothing more is claimed. In particular this is *not* the assertion that the level set is a
+What is proved is exactly a {name}`ChartedSpace` structure, that is, a covering family of local
+models; nothing more is claimed. In particular this is _not_ the assertion that the level set is a
 topological manifold in the usual sense, which would additionally need global hypotheses such as
 second countability, and none are assumed here. Smooth compatibility of the charts, under a
-`ContDiff` hypothesis on `f`, is `TauCeti.isManifold_levelSet` in
-`TauCeti/Analysis/Fredholm/LevelSet/Manifold.lean`; the preferred charts installed below are
-already cut down to `TauCeti.levelSetImplicitCoordSource` so that they can be compared smoothly.
+{name}`ContDiff` hypothesis on $`f`, is
+{name (scope := "TauCeti.Analysis.Fredholm.LevelSet.Manifold")}`TauCeti.isManifold_levelSet` in
+{module -checked}`TauCeti.Analysis.Fredholm.LevelSet.Manifold`; the preferred charts installed below
+are already cut down to {forward}`TauCeti.levelSetImplicitCoordSource` so that they can be compared
+smoothly.
 
 ## Main declarations
 
-* `TauCeti.levelSetChart`: the chart `{x | f x = c} → ker f'` at a regular point `a`, given by
-  projecting `x - a` onto `ker f'` along the chosen complement.
-* `TauCeti.exists_mem_nhds_forall_mem_source_and_levelSetChart_mem`: a neighbourhood of the chart
-  origin pulls back to a neighbourhood of the base point on which the chart is defined.
-* `ContinuousLinearMap.kerModelEquiv`: the identification of `ker f'` with the model space
-  `Fin n → 𝕜`, when `ker f'` is finite-dimensional of dimension `n`.
-* `TauCeti.levelSetChartModel`: the chart read through that identification.
-* `TauCeti.levelSetImplicitCoordSource`: the neighbourhood of a point of the level set to which the
-  preferred chart there is cut down.
-* `TauCeti.levelSetChartedSpace`: a regular level set on which the index is constantly `n` is a
-  charted space modelled on `Fin n → 𝕜`; by
-  `ContinuousLinearMap.index_of_surjective` the model dimension is the Fredholm index.
-* `TauCeti.not_accPt_levelSet_of_injective_of_isClosed_range` and
-  `TauCeti.not_accPt_levelSet_of_index_eq_zero`: a point where the derivative is injective with
-  closed range, in particular a regular point of index `0`, is isolated in the level set through
-  it.
-* `TauCeti.isDiscrete_levelSet_inter_of_injective_of_isClosed_range`,
-  `TauCeti.finite_levelSet_inter_of_injective_of_isClosed_range` and
-  `TauCeti.finite_levelSet_inter_of_index_eq_zero`: hence such a piece of a level set is discrete,
-  and a compact one is finite.
-* `TauCeti.accPt_levelSet_of_nontrivial_ker` and `TauCeti.accPt_levelSet_of_index_ne_zero`: where
-  the kernel is nontrivial, in particular in nonzero index, the level set accumulates at the
-  point.
+* {forward}`TauCeti.levelSetChart`: the chart $`\{x \mid f(x) = c\} \to \ker f'` at a regular point
+  $`a`, given by projecting $`x - a` onto $`\ker f'` along the chosen complement.
+* {forward}`TauCeti.exists_mem_nhds_forall_mem_source_and_levelSetChart_mem`: a neighbourhood of the
+  chart origin pulls back to a neighbourhood of the base point on which the chart is defined.
+* {forward}`ContinuousLinearMap.kerModelEquiv`: the identification of $`\ker f'` with the model
+  space {forward_lean}`Fin n → 𝕜`, when $`\ker f'` is finite-dimensional of dimension $`n`.
+* {forward}`TauCeti.levelSetChartModel`: the chart read through that identification.
+* {forward}`TauCeti.levelSetImplicitCoordSource`: the neighbourhood of a point of the level set to
+  which the preferred chart there is cut down.
+* {forward}`TauCeti.levelSetChartedSpace`: a regular level set on which the index is constantly $`n`
+  is a charted space modelled on {forward_lean}`Fin n → 𝕜`; by
+  {name}`ContinuousLinearMap.index_of_surjective` the model dimension is the Fredholm index.
+* {forward}`TauCeti.not_accPt_levelSet_of_injective_of_isClosed_range` and
+  {forward}`TauCeti.not_accPt_levelSet_of_index_eq_zero`: a point where the derivative is injective
+  with closed range, in particular a regular point of index $`0`, is isolated in the level set
+  through it.
+* {forward}`TauCeti.isDiscrete_levelSet_inter_of_injective_of_isClosed_range`,
+  {forward}`TauCeti.finite_levelSet_inter_of_injective_of_isClosed_range` and
+  {forward}`TauCeti.finite_levelSet_inter_of_index_eq_zero`: hence such a piece of a level set is
+  discrete, and a compact one is finite.
+* {forward}`TauCeti.accPt_levelSet_of_nontrivial_ker` and
+  {forward}`TauCeti.accPt_levelSet_of_index_ne_zero`: where the kernel is nontrivial, in particular
+  in nonzero index, the level set accumulates at the point.
 -/
 
 public section
@@ -93,7 +98,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### The chart of a level set at a regular point -/
 
-/-- On the level set `{x | f x = c}`, reinserting the constant first coordinate recovers the
+/-- On the level set {lean}`{x | f x = c}`, reinserting the constant first coordinate recovers the
 implicit-function chart value. -/
 private theorem implicit_mk_snd_eq_apply (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) {x : E} (hx : f x = c) :
@@ -101,8 +106,8 @@ private theorem implicit_mk_snd_eq_apply (hf : HasStrictFDerivAt f f' a) (hf' : 
       hf.implicitToOpenPartialHomeomorphOfComplemented f f' hf' hker x :=
   Prod.ext (by rw [hf.implicitToOpenPartialHomeomorphOfComplemented_fst hf' hker, hx]) rfl
 
-/-- A point of the slice `{c} × ker f'` in the implicit-function target is the image of a point of
-the level set `{x | f x = c}`. -/
+/-- A point of the slice $`\{c\} \times \ker f'` in the implicit-function target is the image of a
+point of the level set {lean}`{x | f x = c}`. -/
 private theorem apply_implicit_symm_eq (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) {k : ↥f'.ker}
     (hk : (c, k) ∈ (hf.implicitToOpenPartialHomeomorphOfComplemented f f' hf' hker).target) :
@@ -110,13 +115,13 @@ private theorem apply_implicit_symm_eq (hf : HasStrictFDerivAt f f' a) (hf' : f'
   rw [← hf.implicitToOpenPartialHomeomorphOfComplemented_fst hf' hker,
     (hf.implicitToOpenPartialHomeomorphOfComplemented f f' hf' hker).right_inv hk]
 
-/-- The chart of the level set `{x | f x = c}` at a point `a` where `f` is strictly differentiable
-with surjective derivative `f'` of complemented kernel: it sends `x` to the projection of `x - a`
-onto `ker f'` along the complement chosen by `hker`, and is a homeomorphism from a neighbourhood
-of `a` in the level set onto an open subset of `ker f'`.
+/-- The chart of the level set {lean}`{x | f x = c}` at a point {lean}`a` where {lean}`f` is
+strictly differentiable with surjective derivative {lean}`f'` of complemented kernel: it sends $`x`
+to the projection of $`x - a` onto $`\ker f'` along the complement chosen by {lean}`hker`, and is a
+homeomorphism from a neighbourhood of {lean}`a` in the level set onto an open subset of $`\ker f'`.
 
-This is Mathlib's implicit-function homeomorphism `x ↦ (f x, proj (x - a))` restricted to the
-level set, on which its first component is constantly `c`. -/
+This is Mathlib's implicit-function homeomorphism $`x \mapsto (f(x), \operatorname{proj}(x - a))`
+restricted to the level set, on which its first component is constantly {lean}`c`. -/
 noncomputable def levelSetChart (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (ha : f a = c) :
     OpenPartialHomeomorph ↥{x | f x = c} ↥f'.ker :=
@@ -135,8 +140,8 @@ theorem levelSetChart_source (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = �
   unfold levelSetChart
   apply OpenPartialHomeomorph.subtypeCoord_source
 
-/-- The target of the chart of a level set is the slice `{c} × ker f'` of the target of Mathlib's
-implicit-function homeomorphism, read in `ker f'`. -/
+/-- The target of the chart of a level set is the slice $`\{c\} \times \ker f'` of the target of
+Mathlib's implicit-function homeomorphism, read in $`\ker f'`. -/
 theorem levelSetChart_target (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (ha : f a = c) :
     (levelSetChart hf hf' hker ha).target =
@@ -145,8 +150,8 @@ theorem levelSetChart_target (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = �
   unfold levelSetChart
   apply OpenPartialHomeomorph.subtypeCoord_target
 
-/-- The chart of a level set is computed by the projection onto `ker f'` chosen by `hker`, applied
-to `x - a`. -/
+/-- The chart of a level set is computed by the projection onto $`\ker f'` chosen by {lean}`hker`,
+applied to $`x - a`. -/
 theorem levelSetChart_apply (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (ha : f a = c) (z : ↥{x | f x = c}) :
     levelSetChart hf hf' hker ha z = Classical.choose hker (z.val - a) := by
@@ -158,9 +163,9 @@ theorem levelSetChart_apply (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = �
     _ = Classical.choose hker (z.val - a) :=
       congrArg Prod.snd (hf.implicitToOpenPartialHomeomorphOfComplemented_apply hf' hker z.val)
 
-/-- On its target, the inverse of the chart of a level set is the implicit function of `f` at the
-constant value `c`: the inverse of Mathlib's implicit-function homeomorphism, read on the slice
-`{c} × ker f'`. -/
+/-- On its target, the inverse of the chart of a level set is the implicit function of {lean}`f` at
+the constant value {lean}`c`: the inverse of Mathlib's implicit-function homeomorphism, read on the
+slice $`\{c\} \times \ker f'`. -/
 theorem levelSetChart_symm_apply (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (ha : f a = c) {k : ↥f'.ker}
     (hk : k ∈ (levelSetChart hf hf' hker ha).target) :
@@ -171,8 +176,8 @@ theorem levelSetChart_symm_apply (hf : HasStrictFDerivAt f f' a) (hf' : f'.range
   apply OpenPartialHomeomorph.coe_subtypeCoord_symm_apply
   exact hk
 
-/-- The chart of a level set is normalised at its base point: it sends `a` to the origin of
-`ker f'`. -/
+/-- The chart of a level set is normalised at its base point: it sends {lean}`a` to the origin of
+$`\ker f'`. -/
 @[simp]
 theorem levelSetChart_apply_self (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (ha : f a = c) :
@@ -187,7 +192,7 @@ theorem mem_levelSetChart_source (hf : HasStrictFDerivAt f f' a) (hf' : f'.range
   rw [levelSetChart_source, Set.mem_preimage]
   exact hf.mem_implicitToOpenPartialHomeomorphOfComplemented_source hf' hker
 
-/-- The origin of `ker f'`, the value of the chart at its base point, lies in its target. -/
+/-- The origin of $`\ker f'`, the value of the chart at its base point, lies in its target. -/
 theorem mem_levelSetChart_target (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (ha : f a = c) :
     (0 : ↥f'.ker) ∈ (levelSetChart hf hf' hker ha).target :=
@@ -195,7 +200,7 @@ theorem mem_levelSetChart_target (hf : HasStrictFDerivAt f f' a) (hf' : f'.range
     (levelSetChart hf hf' hker ha).map_source (mem_levelSetChart_source hf hf' hker ha)
 
 /-- The inverse of the chart of a level set is normalised at its base point: it sends the origin
-of `ker f'` back to `a`. -/
+of $`\ker f'` back to {lean}`a`. -/
 @[simp]
 theorem levelSetChart_symm_zero (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (ha : f a = c) :
@@ -203,10 +208,10 @@ theorem levelSetChart_symm_zero (hf : HasStrictFDerivAt f f' a) (hf' : f'.range 
   rw [← levelSetChart_apply_self hf hf' hker ha]
   exact (levelSetChart hf hf' hker ha).left_inv (mem_levelSetChart_source hf hf' hker ha)
 
-/-- A neighbourhood `N` of the chart origin pulls back along the level-set chart to a
-neighbourhood `Q` of the base point in the ambient space: every point of the level set in `Q` lies
-in the source of the chart, and its chart image lies in `N`. This confines a statement about the
-chart, near its origin, to a neighbourhood of the base point itself. -/
+/-- A neighbourhood {lean}`N` of the chart origin pulls back along the level-set chart to a
+neighbourhood $`Q` of the base point in the ambient space: every point of the level set in $`Q` lies
+in the source of the chart, and its chart image lies in {lean}`N`. This confines a statement about
+the chart, near its origin, to a neighbourhood of the base point itself. -/
 theorem exists_mem_nhds_forall_mem_source_and_levelSetChart_mem
     (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (ha : f a = c) {N : Set f'.ker}
@@ -227,9 +232,9 @@ section Model
 
 variable [CompleteSpace 𝕜]
 
-/-- The identification of the kernel of a continuous linear map with the model space `Fin n → 𝕜`,
-when that kernel is finite-dimensional of dimension `n` — by
-`ContinuousLinearMap.index_of_surjective`, for a surjective Fredholm operator, the Fredholm
+/-- The identification of the kernel of a continuous linear map with the model space
+{lean}`Fin n → 𝕜`, when that kernel is finite-dimensional of dimension {lean}`n` — by
+{name}`ContinuousLinearMap.index_of_surjective`, for a surjective Fredholm operator, the Fredholm
 index. -/
 noncomputable def _root_.ContinuousLinearMap.kerModelEquiv {n : ℕ} (T : E →L[𝕜] F)
     (hfin : FiniteDimensional 𝕜 ↥T.ker) (hn : finrank 𝕜 ↥T.ker = n) :
@@ -237,8 +242,8 @@ noncomputable def _root_.ContinuousLinearMap.kerModelEquiv {n : ℕ} (T : E →L
   have := hfin
   ContinuousLinearEquiv.ofFinrankEq (by rw [hn, Module.finrank_fin_fun])
 
-/-- The chart of a regular level set, read in the model space `Fin n → 𝕜` through
-`ContinuousLinearMap.kerModelEquiv`. -/
+/-- The chart of a regular level set, read in the model space {lean}`Fin n → 𝕜` through
+{name}`ContinuousLinearMap.kerModelEquiv`. -/
 noncomputable def levelSetChartModel {n : ℕ} (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
     (hfin : FiniteDimensional 𝕜 ↥f'.ker) (hn : finrank 𝕜 ↥f'.ker = n) (ha : f a = c) :
@@ -246,7 +251,7 @@ noncomputable def levelSetChartModel {n : ℕ} (hf : HasStrictFDerivAt f f' a)
   (levelSetChart hf hf' hker ha).transHomeomorph (f'.kerModelEquiv hfin hn).toHomeomorph
 
 /-- The model chart is the chart of the level set read through
-`ContinuousLinearMap.kerModelEquiv`. -/
+{name}`ContinuousLinearMap.kerModelEquiv`. -/
 theorem levelSetChartModel_apply {n : ℕ} (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
     (hfin : FiniteDimensional 𝕜 ↥f'.ker) (hn : finrank 𝕜 ↥f'.ker = n) (ha : f a = c)
@@ -257,7 +262,7 @@ theorem levelSetChartModel_apply {n : ℕ} (hf : HasStrictFDerivAt f f' a)
     ContinuousLinearEquiv.coe_toHomeomorph, Function.comp_apply]
 
 /-- The inverse of the model chart is the inverse of the chart of the level set, read through
-`ContinuousLinearMap.kerModelEquiv`. -/
+{name}`ContinuousLinearMap.kerModelEquiv`. -/
 theorem levelSetChartModel_symm_apply {n : ℕ} (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
     (hfin : FiniteDimensional 𝕜 ↥f'.ker) (hn : finrank 𝕜 ↥f'.ker = n) (ha : f a = c)
@@ -276,7 +281,7 @@ theorem levelSetChartModel_source {n : ℕ} (hf : HasStrictFDerivAt f f' a)
   rw [levelSetChartModel, OpenPartialHomeomorph.transHomeomorph_source]
 
 /-- The target of the model chart is the target of the chart of the level set it is read from,
-pulled back along `ContinuousLinearMap.kerModelEquiv`. -/
+pulled back along {name}`ContinuousLinearMap.kerModelEquiv`. -/
 @[simp]
 theorem levelSetChartModel_target {n : ℕ} (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
@@ -286,7 +291,8 @@ theorem levelSetChartModel_target {n : ℕ} (hf : HasStrictFDerivAt f f' a)
   rw [levelSetChartModel, OpenPartialHomeomorph.transHomeomorph_target,
     ContinuousLinearEquiv.coe_symm_toHomeomorph]
 
-/-- The model chart is normalised at its base point: it sends `a` to the origin of `Fin n → 𝕜`. -/
+/-- The model chart is normalised at its base point: it sends {lean}`a` to the origin of
+{lean}`Fin n → 𝕜`. -/
 @[simp]
 theorem levelSetChartModel_apply_self {n : ℕ} (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
@@ -303,7 +309,7 @@ theorem mem_levelSetChartModel_source {n : ℕ} (hf : HasStrictFDerivAt f f' a)
   rw [levelSetChartModel_source]
   exact mem_levelSetChart_source hf hf' hker ha
 
-/-- The origin of `Fin n → 𝕜`, the value of the model chart at its base point, lies in its
+/-- The origin of {lean}`Fin n → 𝕜`, the value of the model chart at its base point, lies in its
 target. -/
 theorem mem_levelSetChartModel_target {n : ℕ} (hf : HasStrictFDerivAt f f' a)
     (hf' : f'.range = ⊤) (hker : f'.ker.ClosedComplemented)
@@ -317,9 +323,9 @@ theorem mem_levelSetChartModel_target {n : ℕ} (hf : HasStrictFDerivAt f f' a)
 
 variable {D : E → E →L[𝕜] F} {n : ℕ}
 
-/-- The neighbourhood of a point `z` of a regular level set to which the preferred chart at `z` is
-cut down: the set on which the coordinate map of the implicit function theorem keeps an invertible
-derivative, `HasStrictFDerivAt.implicitCoordSource`, read inside the level set. -/
+/-- The neighbourhood of a point {lean}`z` of a regular level set to which the preferred chart at
+{lean}`z` is cut down: the set on which the coordinate map of the implicit function theorem keeps an
+invertible derivative, {name}`HasStrictFDerivAt.implicitCoordSource`, read inside the level set. -/
 noncomputable def levelSetImplicitCoordSource
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
     (hsurj : ∀ x ∈ {x | f x = c}, Function.Surjective (D x))
@@ -338,8 +344,8 @@ theorem isOpen_levelSetImplicitCoordSource
   ((hf z.val z.property).isOpen_implicitCoordSource _ _).preimage continuous_subtypeVal
 
 omit [CompleteSpace 𝕜] in
-/-- Membership in `TauCeti.levelSetImplicitCoordSource` is membership of the ambient point in
-`HasStrictFDerivAt.implicitCoordSource`. -/
+/-- Membership in {name}`TauCeti.levelSetImplicitCoordSource` is membership of the ambient point in
+{name}`HasStrictFDerivAt.implicitCoordSource`. -/
 @[simp]
 theorem mem_levelSetImplicitCoordSource_iff
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
@@ -361,10 +367,10 @@ theorem mem_levelSetImplicitCoordSource
   (hf z.val z.property).mem_implicitCoordSource _ _
 
 /-- The preferred chart at a point of a regular level set along which the Fredholm index is
-constantly `n`.
+constantly {lean}`n`.
 
-It is the implicit-function chart `TauCeti.levelSetChartModel`, cut down to
-`TauCeti.levelSetImplicitCoordSource`. That restriction costs nothing — the set is an open
+It is the implicit-function chart {name}`TauCeti.levelSetChartModel`, cut down to
+{name}`TauCeti.levelSetImplicitCoordSource`. That restriction costs nothing — the set is an open
 neighbourhood of the base point — and it buys the smoothness that the inverse chart lacks away from
 its own centre, so that two of these charts can be smoothly compatible. -/
 noncomputable def levelSetChartAt
@@ -381,8 +387,8 @@ noncomputable def levelSetChartAt
       (isOpen_levelSetImplicitCoordSource hf hsurj
         (fun x hx => (hFred x hx).closedComplemented_ker) z)
 
-/-- The source of the preferred chart at `z` is the source of the chart of the level set at `z`,
-cut down to `TauCeti.levelSetImplicitCoordSource`. -/
+/-- The source of the preferred chart at {lean}`z` is the source of the chart of the level set at
+{lean}`z`, cut down to {name}`TauCeti.levelSetImplicitCoordSource`. -/
 @[simp]
 theorem levelSetChartAt_source
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
@@ -397,9 +403,9 @@ theorem levelSetChartAt_source
           (fun x hx => (hFred x hx).closedComplemented_ker) z := by
   rw [levelSetChartAt, OpenPartialHomeomorph.restrOpen_source, levelSetChartModel_source]
 
-/-- The target of the preferred chart at `z` is the target of the chart of the level set at `z`,
-pulled back along `ContinuousLinearMap.kerModelEquiv`, cut down to the part of
-`TauCeti.levelSetImplicitCoordSource` that the chart sees. -/
+/-- The target of the preferred chart at {lean}`z` is the target of the chart of the level set at
+{lean}`z`, pulled back along {name}`ContinuousLinearMap.kerModelEquiv`, cut down to the part of
+{name}`TauCeti.levelSetImplicitCoordSource` that the chart sees. -/
 @[simp]
 theorem levelSetChartAt_target
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
@@ -420,8 +426,8 @@ theorem levelSetChartAt_target
     PartialEquiv.restr_target, levelSetChartModel_target]
   rfl
 
-/-- The preferred chart at `z` is the chart of the level set at `z`, read in the model space
-through `ContinuousLinearMap.kerModelEquiv`. -/
+/-- The preferred chart at {lean}`z` is the chart of the level set at {lean}`z`, read in the model
+space through {name}`ContinuousLinearMap.kerModelEquiv`. -/
 theorem levelSetChartAt_apply
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
     (hFred : ∀ x ∈ {x | f x = c}, ContinuousLinearMap.IsFredholm (D x))
@@ -436,8 +442,8 @@ theorem levelSetChartAt_apply
           (hFred z.val z.property).closedComplemented_ker z.property w) :=
   levelSetChartModel_apply _ _ _ _ _ _ _
 
-/-- The inverse of the preferred chart at `z` is the inverse of the chart of the level set at `z`,
-read through `ContinuousLinearMap.kerModelEquiv`. -/
+/-- The inverse of the preferred chart at {lean}`z` is the inverse of the chart of the level set at
+{lean}`z`, read through {name}`ContinuousLinearMap.kerModelEquiv`. -/
 theorem levelSetChartAt_symm_apply
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
     (hFred : ∀ x ∈ {x | f x = c}, ContinuousLinearMap.IsFredholm (D x))
@@ -452,7 +458,8 @@ theorem levelSetChartAt_symm_apply
             (hindex z.val z.property))).symm k) :=
   levelSetChartModel_symm_apply _ _ _ _ _ _ _
 
-/-- The preferred chart at `z` is normalised at `z`: it sends `z` to the origin of `Fin n → 𝕜`. -/
+/-- The preferred chart at {lean}`z` is normalised at {lean}`z`: it sends {lean}`z` to the origin of
+{lean}`Fin n → 𝕜`. -/
 @[simp]
 theorem levelSetChartAt_apply_self
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
@@ -462,7 +469,8 @@ theorem levelSetChartAt_apply_self
     (z : ↥{x | f x = c}) : levelSetChartAt hf hFred hsurj hindex z z = 0 :=
   levelSetChartModel_apply_self _ _ _ _ _ _
 
-/-- The inverse of the preferred chart at `z` sends the origin of `Fin n → 𝕜` back to `z`. -/
+/-- The inverse of the preferred chart at {lean}`z` sends the origin of {lean}`Fin n → 𝕜` back to
+{lean}`z`. -/
 @[simp]
 theorem levelSetChartAt_symm_zero
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
@@ -488,7 +496,7 @@ theorem mem_levelSetChartAt_source
   rw [levelSetChartAt_source]
   exact ⟨mem_levelSetChart_source _ _ _ z.property, mem_levelSetImplicitCoordSource _ _ _ z⟩
 
-/-- The origin of `Fin n → 𝕜`, the value of the preferred chart at its base point, lies in its
+/-- The origin of {lean}`Fin n → 𝕜`, the value of the preferred chart at its base point, lies in its
 target. -/
 theorem mem_levelSetChartAt_target
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
@@ -503,17 +511,21 @@ theorem mem_levelSetChartAt_target
   · rw [Set.mem_preimage, levelSetChartAt_symm_zero]
     exact mem_levelSetImplicitCoordSource _ _ _ z
 
-/-- **A regular level set of a Fredholm map is locally modelled on `Fin n → 𝕜`, `n` its index.**
-If `f` is strictly differentiable at every point of the level set `{x | f x = c}` with surjective
-Fredholm derivative of index `n` there, then the level set is a charted space modelled on
-`Fin n → 𝕜`, the charts being the implicit-function charts `TauCeti.levelSetChartAt`.
+/-- *A regular level set of a Fredholm map is locally modelled on {lean}`Fin n → 𝕜`, {lean}`n` its
+index.* If {lean}`f` is strictly differentiable at every point of the level set
+{lean}`{x | f x = c}` with surjective Fredholm derivative of index {lean}`n` there, then the level
+set is a charted space modelled on {lean}`Fin n → 𝕜`, the charts being the implicit-function charts
+{name}`TauCeti.levelSetChartAt`.
 
-This is a `ChartedSpace` structure only: no global hypothesis such as second countability is
+This is a {name}`ChartedSpace` structure only: no global hypothesis such as second countability is
 assumed, so this does not by itself say that the level set is a topological manifold.
 
-The definition is `irreducible`: its behaviour is available through
-`TauCeti.levelSetChartedSpace_chartAt` and `TauCeti.levelSetChartedSpace_atlas`, which together
-with the `TauCeti.levelSetChartAt_*` lemmas describe the installed charts, so no consumer needs to
+The definition is {attr}`irreducible`: its behaviour is available through
+{forward}`TauCeti.levelSetChartedSpace_chartAt` and {forward}`TauCeti.levelSetChartedSpace_atlas`,
+which together with the lemmas {name}`TauCeti.levelSetChartAt_source`,
+{name}`TauCeti.levelSetChartAt_target`, {name}`TauCeti.levelSetChartAt_apply`,
+{name}`TauCeti.levelSetChartAt_symm_apply`, {name}`TauCeti.levelSetChartAt_apply_self` and
+{name}`TauCeti.levelSetChartAt_symm_zero` describe the installed charts, so no consumer needs to
 unfold the structure literal. -/
 @[irreducible]
 noncomputable def levelSetChartedSpace
@@ -527,7 +539,8 @@ noncomputable def levelSetChartedSpace
   mem_chart_source z := mem_levelSetChartAt_source hf hFred hsurj hindex z
   chart_mem_atlas z := Set.mem_range_self z
 
-/-- The preferred chart of the charted-space structure at `z` is `TauCeti.levelSetChartAt`. -/
+/-- The preferred chart of the charted-space structure at {lean}`z` is
+{name}`TauCeti.levelSetChartAt`. -/
 @[simp]
 theorem levelSetChartedSpace_chartAt
     (hf : ∀ x ∈ {x | f x = c}, HasStrictFDerivAt f (D x) x)
@@ -556,22 +569,22 @@ end Model
 
 /-! ### Isolated points, discreteness and accumulation -/
 
-/-- A point at which `f` is differentiable with **injective** derivative of closed range is
-isolated in the level set through it: it is not an accumulation point of `{x | f x = c}`. No
-relation between `f a` and `c` is assumed; if `f a ≠ c` this is the statement that `a` is not an
-accumulation point of a set it does not belong to. -/
+/-- A point at which {lean}`f` is differentiable with *injective* derivative of closed range is
+isolated in the level set through it: it is not an accumulation point of {lean}`{x | f x = c}`. No
+relation between {lean}`f a` and {lean}`c` is assumed; if {lean}`f a ≠ c` this is the statement that
+{lean}`a` is not an accumulation point of a set it does not belong to. -/
 theorem not_accPt_levelSet_of_injective_of_isClosed_range (hf : HasFDerivAt f f' a)
     (hinj : Function.Injective f') (hclosed : IsClosed (Set.range f')) :
     ¬ AccPt a (𝓟 {x | f x = c}) := by
   rw [accPt_iff_frequently_nhdsNE, not_frequently]
   exact hf.eventually_ne (f'.antilipschitz_of_injective_of_isClosed_range hinj hclosed)
 
-/-- A point at which the derivative is surjective **of index zero**, with finite-dimensional
-kernel, is isolated in the level set through it: the local model `ker f'` is then the zero space.
-Finite-dimensionality of the kernel is what rules out the reading of `index f' = 0` in which both
-`finrank` values are the junk value `0`; the full Fredholm property is not needed, and for a
-surjective operator is anyway equivalent to it by
-`TauCeti.isFredholm_iff_finite_ker_of_surjective`. -/
+/-- A point at which the derivative is surjective *of index zero*, with finite-dimensional kernel,
+is isolated in the level set through it: the local model $`\ker f'` is then the zero space.
+Finite-dimensionality of the kernel is what rules out the reading of $`\operatorname{index}(f') = 0`
+in which both {name}`finrank` values are the junk value $`0`; the full Fredholm property is not
+needed, and for a surjective operator is anyway equivalent to it by
+{name}`TauCeti.isFredholm_iff_finite_ker_of_surjective`. -/
 theorem not_accPt_levelSet_of_index_eq_zero (hf : HasFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hfin : FiniteDimensional 𝕜 ↥f'.ker) (hindex : ContinuousLinearMap.index f' = 0) :
     ¬ AccPt a (𝓟 {x | f x = c}) :=
@@ -580,9 +593,9 @@ theorem not_accPt_levelSet_of_index_eq_zero (hf : HasFDerivAt f f' a) (hf' : f'.
     (ContinuousLinearMap.bijective_of_surjective_of_index_eq_zero f' hfin hsurj hindex).injective
     (by rw [hsurj.range_eq]; exact isClosed_univ)
 
-/-- A piece `{x | f x = c} ∩ K` of a level set along which the derivative is injective with closed
-range is **discrete**. Only the points of that piece are constrained: nothing is assumed about `f`
-away from it. -/
+/-- A piece {lean}`{x | f x = c} ∩ K` of a level set along which the derivative is injective with
+closed range is *discrete*. Only the points of that piece are constrained: nothing is assumed about
+{lean}`f` away from it. -/
 theorem isDiscrete_levelSet_inter_of_injective_of_isClosed_range {D : E → E →L[𝕜] F} {K : Set E}
     (hf : ∀ x ∈ {x | f x = c} ∩ K, HasFDerivAt f (D x) x)
     (hinj : ∀ x ∈ {x | f x = c} ∩ K, Function.Injective (D x))
@@ -592,8 +605,8 @@ theorem isDiscrete_levelSet_inter_of_injective_of_isClosed_range {D : E → E �
     not_accPt_levelSet_of_injective_of_isClosed_range (hf y hy) (hinj y hy) (hclosed y hy)
       (hy'.mono (principal_mono.2 Set.inter_subset_left))
 
-/-- A **compact** piece of a level set along which the derivative is injective with closed range is
-**finite**. -/
+/-- A *compact* piece of a level set along which the derivative is injective with closed range is
+*finite*. -/
 theorem finite_levelSet_inter_of_injective_of_isClosed_range {D : E → E →L[𝕜] F} {K : Set E}
     (hK : IsCompact ({x | f x = c} ∩ K))
     (hf : ∀ x ∈ {x | f x = c} ∩ K, HasFDerivAt f (D x) x)
@@ -602,10 +615,10 @@ theorem finite_levelSet_inter_of_injective_of_isClosed_range {D : E → E →L[�
     ({x | f x = c} ∩ K).Finite :=
   hK.finite (isDiscrete_levelSet_inter_of_injective_of_isClosed_range hf hinj hclosed)
 
-/-- A **compact** piece `{x | f x = c} ∩ K` of a level set along which the derivative is surjective
-of index zero with finite-dimensional kernel is **finite**. When `f` is continuous the level set is
-closed, so for a compact `K` the compactness hypothesis is
-`hK.inter_left (isClosed_eq hcont continuous_const)`.
+/-- A *compact* piece {lean}`{x | f x = c} ∩ K` of a level set along which the derivative is
+surjective of index zero with finite-dimensional kernel is *finite*. When {lean}`f` is continuous
+the level set is closed, so for a compact {lean}`K` the compactness hypothesis is
+{lean}`fun (hK : IsCompact K) (hcont : Continuous f) => (hK.inter_left (isClosed_eq hcont continuous_const) : IsCompact ({x | f x = c} ∩ K))`.
 
 This is one ingredient in the well-definedness of a count of index-zero solutions, such as a Floer
 differential: it makes the counted set finite once a separate compactness result has placed the
@@ -622,8 +635,8 @@ theorem finite_levelSet_inter_of_index_eq_zero {D : E → E →L[𝕜] F} {K : S
       (hsurj x hx) (hindex x hx)).injective)
     fun x hx => by rw [(hsurj x hx).range_eq]; exact isClosed_univ
 
-/-- At a point of a level set where the derivative is surjective with complemented **nontrivial**
-kernel, the level set is not locally the single point `a`: it accumulates at `a`. -/
+/-- At a point of a level set where the derivative is surjective with complemented *nontrivial*
+kernel, the level set is not locally the single point {lean}`a`: it accumulates at {lean}`a`. -/
 theorem accPt_levelSet_of_nontrivial_ker (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) [Nontrivial ↥f'.ker] (ha : f a = c) :
     AccPt a (𝓟 {x | f x = c}) := by
@@ -651,11 +664,10 @@ theorem accPt_levelSet_of_nontrivial_ker (hf : HasStrictFDerivAt f f' a) (hf' : 
   exact hk0 (Set.mem_singleton_iff.2 (by rw [← Ψ.right_inv hkT, hsub, hΨ0]))
 
 /-- At a point of a level set where the derivative is surjective with complemented kernel and of
-**nonzero** index the level set accumulates. With
-`TauCeti.not_accPt_levelSet_of_index_eq_zero` this says that the level set reduces to the point `a`
-near `a` — equivalently, that the local model `ker f'` is trivial — exactly when the index
-vanishes. No finiteness of the kernel is assumed: a nonzero index already forces a nonzero, hence
-positive, `finrank` of the kernel. -/
+*nonzero* index the level set accumulates. With {name}`TauCeti.not_accPt_levelSet_of_index_eq_zero`
+this says that the level set reduces to the point {lean}`a` near {lean}`a` — equivalently, that the
+local model $`\ker f'` is trivial — exactly when the index vanishes. No finiteness of the kernel is
+assumed: a nonzero index already forces a nonzero, hence positive, {name}`finrank` of the kernel. -/
 theorem accPt_levelSet_of_index_ne_zero (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
     (hker : f'.ker.ClosedComplemented) (hindex : ContinuousLinearMap.index f' ≠ 0)
     (ha : f a = c) : AccPt a (𝓟 {x | f x = c}) := by

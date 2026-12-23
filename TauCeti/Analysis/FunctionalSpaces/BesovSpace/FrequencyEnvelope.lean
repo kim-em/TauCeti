@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Homogeneous.Basic
 public import TauCeti.Analysis.SpecificLimits.FrequencyEnvelope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frequency envelopes in homogeneous Besov spaces
 
-The weighted block sizes `a_k = 2^{ks} ‖P_k u‖_{Lᵖ}`, `k ∈ ℤ`, of an element `u` of the
-homogeneous Besov space `\dot B^s_{p,2}` form a square-summable sequence whose `ℓ²` norm is
-`‖u‖_{\dot B^s_{p,2}}`. The construction `TauCeti.exists_isFrequencyEnvelope_of_summable_sq` of
-admissible frequency envelopes for `ℓ²` sequences therefore applies to them. For `p = 2` this is
-the homogeneous Sobolev space `\dot H^s = \dot B^s_{2,2}`.
+The weighted block sizes $`a_k = 2^{ks} \|P_k u\|_{L^p}`, $`k \in \mathbb{Z}`, of an element $`u` of
+the homogeneous Besov space $`\dot B^s_{p,2}` form a square-summable sequence whose $`\mathcal{l}^2`
+norm is $`\|u\|_{\dot B^s_{p,2}}`. The construction
+{name}`TauCeti.exists_isFrequencyEnvelope_of_summable_sq` of admissible frequency envelopes for
+$`\mathcal{l}^2` sequences therefore applies to them. For $`p = 2` this is the homogeneous Sobolev
+space $`\dot H^s = \dot B^s_{2,2}`.
 
 ## Main results
 
-* `TauCeti.HomogeneousBesovSpace.exists_isFrequencyEnvelope`: for every `u ∈ \dot B^s_{p,2}` the
-  weighted block sizes `2^{ks} ‖P_k u‖_{Lᵖ}` have a frequency envelope `c` that is
-  `(-σ₁, σ₂)`-admissible, with `‖c‖_{ℓ²} ≲ ‖u‖_{\dot B^s_{p,2}}` and a constant independent of
-  `u`.
+* {forward}`TauCeti.HomogeneousBesovSpace.exists_isFrequencyEnvelope`: for every
+  $`u \in \dot B^s_{p,2}` the weighted block sizes $`2^{ks} \|P_k u\|_{L^p}` have a frequency
+  envelope $`c` that is $`(-\sigma_1, \sigma_2)`-admissible, with
+  $`\|c\|_{\ell^2} \lesssim \|u\|_{\dot B^s_{p,2}}` and a constant independent of $`u`.
 
 ## References
 
-* S.-J. Oh and D. Tataru, *The Yang–Mills heat flow and the caloric gauge*, Astérisque 436
+* S.-J. Oh and D. Tataru, _The Yang–Mills heat flow and the caloric gauge_, Astérisque 436
   (2022), arXiv:1709.08599, Section 3 (frequency envelopes).
 -/
 
@@ -40,11 +44,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   {φ : ContDiffBump (0 : E)} {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Admissible envelopes in `\dot B^s_{p,2}`.** For rates `δ > 0`, `σ₁(1 - ε) > 0` and
-`σ₂(1 - ε) > 0` there is a constant `C` such that the weighted block sizes `2^{ks} ‖P_k u‖_{Lᵖ}`
-of every `u ∈ \dot B^s_{p,2}` have a frequency envelope `c` with rate `δ` that is
-`(-σ₁, σ₂)`-admissible and has `‖c‖_{ℓ²}² ≤ C ‖u‖_{\dot B^s_{p,2}}²`. For `p = 2` this covers
-`\dot H^s = \dot B^s_{2,2}`. -/
+/-- *Admissible envelopes in $`\dot B^s_{p,2}`.* For rates $`\delta > 0`,
+$`\sigma_1(1 - \varepsilon) > 0` and $`\sigma_2(1 - \varepsilon) > 0` there is a constant $`C` such
+that the weighted block sizes $`2^{ks} \|P_k u\|_{L^p}` of every $`u \in \dot B^s_{p,2}` have a
+frequency envelope $`c` with rate {lean}`δ` that is $`(-\sigma_1, \sigma_2)`-admissible and has
+$`\|c\|_{\ell^2}^2 \le C \|u\|_{\dot B^s_{p,2}}^2`. For $`p = 2` this covers
+$`\dot H^s = \dot B^s_{2,2}`. -/
 theorem HomogeneousBesovSpace.exists_isFrequencyEnvelope {δ σ₁ σ₂ ε : ℝ} (hδ : 0 < δ)
     (h₁ : 0 < σ₁ * (1 - ε)) (h₂ : 0 < σ₂ * (1 - ε)) :
     ∃ C, ∀ u : HomogeneousBesovSpace F φ s p 2, ∃ c,

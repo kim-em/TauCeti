@@ -13,41 +13,49 @@ import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The low-frequency cut-offs of a Besov space element
 
-Let `Δⱼ` be the inhomogeneous Littlewood–Paley blocks of a bump function `φ`
-(`TemperedDistribution.littlewoodPaleyBlock`). The **low-frequency cut-off** of an element `u` of
-a Besov space `B^s_{p,q}` is the `Lᵖ` function `S_m u = ∑_{k < m} Δₖ u`. For `m ≥ 1` it is the
-Fourier multiplier by `φ (2^{1-m} ·)`, so its spectrum lies in a ball of radius `O(2^m)`, and only
-finitely many of its own blocks are nonzero. As a tempered distribution it is the dyadic partial
-sum `TauCeti.BesovSpace.partialSumCLM`, through which it lies in every Besov space built on `Lᵖ`.
-If the blocks of `u` are `Lᵖ` limits of Schwartz functions, so is `S_m u`. The size of `S_m u`
-itself is bounded uniformly in `m` when `u` is an `Lᵖ` function (in particular for `s > 0`, where
-`S_m u → toLpCLM u`), with `S_m u → u` in `Lᵖ` if `p < ∞`, and geometrically in `m` when `s < 0`
-(with an `ℓ^q`-weighted bound).
+Let $`\Delta_j` be the inhomogeneous Littlewood–Paley blocks of a bump function $`\varphi`
+({name}`TemperedDistribution.littlewoodPaleyBlock`). The *low-frequency cut-off* of an element $`u`
+of a Besov space $`B^s_{p,q}` is the $`L^p` function $`S_m u = \sum_{k < m} \Delta_k u`. For
+$`m \ge 1` it is the Fourier multiplier by $`\varphi (2^{1-m} \cdot)`, so its spectrum lies in a
+ball of radius $`O(2^m)`, and only finitely many of its own blocks are nonzero. As a tempered
+distribution it is the dyadic partial sum
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.PartialSum")}`TauCeti.BesovSpace.partialSumCLM`,
+through which it lies in every Besov space built on $`L^p`. If the blocks of $`u` are $`L^p` limits
+of Schwartz functions, so is $`S_m u`. The size of $`S_m u` itself is bounded uniformly in $`m` when
+$`u` is an $`L^p` function (in particular for $`s > 0`, where
+$`S_m(u) \to \operatorname{toLpCLM}(u)`), with $`S_m u \to u` in $`L^p` if $`p < \infty`, and
+geometrically in $`m` when $`s < 0` (with an $`\mathcal{l}^q`-weighted bound).
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.lowPass`: the low-frequency cut-off `S_m u = ∑_{k < m} Δₖ u` as an `Lᵖ`
-  function (with linear-map form `TauCeti.BesovSpace.lowPassₗ`);
-  `TauCeti.BesovSpace.coe_lowPass_succ` identifies `S_{m+1}` with the Fourier multiplier by
-  `φ (2^{-m} ·)`.
-* `TauCeti.BesovSpace.isVanishingOn_fourier_lowPass_succ`: `S_{m+1} u` has spectrum in the ball of
-  radius `2^m φ.rOut`.
-* `TauCeti.BesovSpace.exists_littlewoodPaleyBlock_lowPass_eq_zero`: the blocks of `S_m u` vanish
-  from index `m + L` on, for an `L` depending only on the bump function.
-* `TauCeti.BesovSpace.lowPass_mem_closure_range_toLp`: if the blocks of `u` are `Lᵖ` limits of
-  Schwartz functions, so is `S_m u`.
-* `TauCeti.BesovSpace.norm_lowPass_le_of_toDistr_eq`, `TauCeti.BesovSpace.norm_lowPass_le_of_pos`,
-  `TauCeti.BesovSpace.tendsto_lowPass`, `TauCeti.BesovSpace.tendsto_lowPass_of_toDistr_eq`,
-  `TauCeti.BesovSpace.norm_lowPass_le_of_neg`,
-  `TauCeti.BesovSpace.exists_lp_lowPass_le_of_neg`, and
-  `TauCeti.BesovSpace.exists_lp_lowPass_sub_le_of_neg`: the size and convergence of the
+* {forward}`TauCeti.BesovSpace.lowPass`: the low-frequency cut-off
+  $`S_m u = \sum_{k < m} \Delta_k u` as an $`L^p` function (with linear-map form
+  {forward}`TauCeti.BesovSpace.lowPassₗ`); {forward}`TauCeti.BesovSpace.coe_lowPass_succ` identifies
+  $`S_{m+1}` with the Fourier multiplier by $`\varphi (2^{-m} \cdot)`.
+* {forward}`TauCeti.BesovSpace.isVanishingOn_fourier_lowPass_succ`: $`S_{m+1} u` has spectrum in the
+  ball of radius $`2^m r_{\mathrm{out}}(\varphi)`.
+* {forward}`TauCeti.BesovSpace.exists_littlewoodPaleyBlock_lowPass_eq_zero`: the blocks of $`S_m u`
+  vanish from index $`m + L` on, for an $`L` depending only on the bump function.
+* {forward}`TauCeti.BesovSpace.lowPass_mem_closure_range_toLp`: if the blocks of $`u` are $`L^p`
+  limits of Schwartz functions, so is $`S_m u`.
+* {forward}`TauCeti.BesovSpace.norm_lowPass_le_of_toDistr_eq`,
+  {forward}`TauCeti.BesovSpace.norm_lowPass_le_of_pos`,
+  {forward}`TauCeti.BesovSpace.tendsto_lowPass`,
+  {forward}`TauCeti.BesovSpace.tendsto_lowPass_of_toDistr_eq`,
+  {forward}`TauCeti.BesovSpace.norm_lowPass_le_of_neg`,
+  {forward}`TauCeti.BesovSpace.exists_lp_lowPass_le_of_neg`, and
+  {forward}`TauCeti.BesovSpace.exists_lp_lowPass_sub_le_of_neg`: the size and convergence of the
   low-frequency cut-offs.
-* `TauCeti.BesovSpace.exists_lipschitzWith_lowPass_ofLpCLM`: the low-frequency cut-offs of a
-  bounded `K`-Lipschitz function are Lipschitz, with a constant `A K` independent of the cut-off.
+* {forward}`TauCeti.BesovSpace.exists_lipschitzWith_lowPass_ofLpCLM`: the low-frequency cut-offs of
+  a bounded $`K`-Lipschitz function are Lipschitz, with a constant $`A K` independent of the
+  cut-off.
 
 ## References
 
@@ -69,13 +77,14 @@ namespace TauCeti.BesovSpace
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The **low-frequency cut-off** `S_m u = ∑_{k < m} Δₖ u` of an element of a Besov space, as an
-`Lᵖ` function: the sum of the Littlewood–Paley blocks of index less than `m`. For `m ≥ 1` it is
-the Fourier multiplier by `φ (2^{1-m} ·)` (`TauCeti.BesovSpace.coe_lowPass_succ`). -/
+/-- The *low-frequency cut-off* $`S_m u = \sum_{k < m} \Delta_k u` of an element of a Besov space,
+as an $`L^p` function: the sum of the Littlewood–Paley blocks of index less than {lean}`m`. For
+$`m \ge 1` it is the Fourier multiplier by $`\varphi (2^{1-m} \cdot)`
+({forward}`TauCeti.BesovSpace.coe_lowPass_succ`). -/
 def lowPass (u : BesovSpace F φ s p q) (m : ℕ) : Lp F p (volume : Measure E) :=
   ∑ k ∈ Finset.range m, u.block k
 
-/-- Unfolding `TauCeti.BesovSpace.lowPass`. -/
+/-- Unfolding {name}`TauCeti.BesovSpace.lowPass`. -/
 theorem lowPass_eq_sum (u : BesovSpace F φ s p q) (m : ℕ) :
     u.lowPass m = ∑ k ∈ Finset.range m, u.block k :=
   (rfl)
@@ -88,8 +97,8 @@ theorem lowPass_succ (u : BesovSpace F φ s p q) (m : ℕ) :
     u.lowPass (m + 1) = u.lowPass m + u.block m := by
   simp [lowPass_eq_sum, Finset.sum_range_succ]
 
-/-- **The low-frequency cut-offs of a single block.** If every block of `u` other than `Δₘ u`
-vanishes, then `S_n u = Δₘ u` for `n > m` and `S_n u = 0` for `n ≤ m`. -/
+/-- *The low-frequency cut-offs of a single block.* If every block of {lean}`u` other than
+$`\Delta_m u` vanishes, then $`S_n u = \Delta_m u` for $`n > m` and $`S_n u = 0` for $`n \le m`. -/
 theorem lowPass_eq_ite_of_block_eq_zero {u : BesovSpace F φ s p q} {m : ℕ}
     (hu : ∀ k, k ≠ m → u.block k = 0) (n : ℕ) :
     u.lowPass n = if m < n then u.block m else 0 := by
@@ -122,7 +131,9 @@ theorem lowPass_sub (u v : BesovSpace F φ s p q) (m : ℕ) :
   simp [lowPass_eq_sum]
 
 variable (F φ s p q) in
-/-- The low-frequency cut-off `u ↦ S_m u` as a `ℂ`-linear map `B^s_{p,q} →ₗ[ℂ] Lᵖ`. -/
+/-- The low-frequency cut-off $`u \mapsto S_m u` as a $`\mathbb{C}`-linear map from $`B^s_{p,q}` to
+$`L^p`.
+-/
 def lowPassₗ (m : ℕ) : BesovSpace F φ s p q →ₗ[ℂ] Lp F p (volume : Measure E) where
   toFun u := u.lowPass m
   map_add' u v := lowPass_add u v m
@@ -132,14 +143,14 @@ def lowPassₗ (m : ℕ) : BesovSpace F φ s p q →ₗ[ℂ] Lp F p (volume : Me
 theorem lowPassₗ_apply (u : BesovSpace F φ s p q) (m : ℕ) :
     lowPassₗ F φ s p q m u = u.lowPass m := by simp [lowPassₗ]
 
-/-- The `Lᵖ` function `u.lowPass m` is the low-frequency truncation `S_m u = ∑_{k < m} Δₖ u` of
-the tempered distribution of `u`. -/
+/-- The $`L^p` function {lean}`u.lowPass m` is the low-frequency truncation
+$`S_m u = \sum_{k < m} \Delta_k u` of the tempered distribution of {lean}`u`. -/
 @[simp]
 theorem coe_lowPass (u : BesovSpace F φ s p q) (m : ℕ) :
     (u.lowPass m : 𝓢'(E, F)) = littlewoodPaleyLowPass F φ m u.toDistr := by
   simp [lowPass_eq_sum, littlewoodPaleyLowPass_apply]
 
-/-- The low-frequency cut-off `S_{m+1}` is the Fourier multiplier by `φ (2^{-m} ·)`. -/
+/-- The low-frequency cut-off $`S_{m+1}` is the Fourier multiplier by $`\varphi (2^{-m} \cdot)`. -/
 theorem coe_lowPass_succ (u : BesovSpace F φ s p q) (m : ℕ) :
     (u.lowPass (m + 1) : 𝓢'(E, F)) =
       fourierMultiplierCLM F (fun ξ ↦ (φ (((2 : ℝ) ^ m)⁻¹ • ξ) : ℂ)) u.toDistr := by
@@ -152,8 +163,8 @@ theorem lowPass_eq_of_toDistr_eq {s' : ℝ} {q' : ℝ≥0∞} {u : BesovSpace F 
     u.lowPass m = v.lowPass m := by
   simp only [lowPass_eq_sum, block_eq_of_toDistr_eq h]
 
-/-- **The spectrum of a low-frequency cut-off.** The Fourier transform of `S_{m+1} u` vanishes
-outside the closed ball of radius `2^m φ.rOut`. -/
+/-- *The spectrum of a low-frequency cut-off.* The Fourier transform of $`S_{m+1} u` vanishes
+outside the closed ball of radius $`2^m r_{\mathrm{out}}(\varphi)`. -/
 theorem isVanishingOn_fourier_lowPass_succ (u : BesovSpace F φ s p q) (m : ℕ) :
     IsVanishingOn (𝓕 (u.lowPass (m + 1) : 𝓢'(E, F)) : 𝓢'(E, F))
       (closedBall 0 (2 ^ m * φ.rOut))ᶜ := by
@@ -161,8 +172,8 @@ theorem isVanishingOn_fourier_lowPass_succ (u : BesovSpace F φ s p q) (m : ℕ)
   exact isVanishingOn_fourier_sum_littlewoodPaleyBlock φ
     (fun k hk ↦ Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) _
 
-/-- **The low-frequency cut-offs are band-limited.** There is `L`, depending only on `φ`, such
-that the blocks `Δₖ S_m u` vanish for `k ≥ m + L`. -/
+/-- *The low-frequency cut-offs are band-limited.* There is $`L`, depending only on {lean}`φ`, such
+that the blocks $`\Delta_k S_m u` vanish for $`k \ge m + L`. -/
 theorem exists_littlewoodPaleyBlock_lowPass_eq_zero :
     ∃ L : ℕ, ∀ {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] (u : BesovSpace F φ s p q) (m k : ℕ),
       m + L ≤ k → littlewoodPaleyBlock F φ k (u.lowPass m : 𝓢'(E, F)) = 0 := by
@@ -173,8 +184,8 @@ theorem exists_littlewoodPaleyBlock_lowPass_eq_zero :
   · rw [coe_lowPass, littlewoodPaleyLowPass_apply]
     exact (hL k N).2 (by omega) u.toDistr
 
-/-- If every block `Δⱼ u` is a limit of Schwartz functions in `Lᵖ`, then so is every
-low-frequency cut-off `S_m u = ∑_{k < m} Δₖ u`. -/
+/-- If every block $`\Delta_j u` is a limit of Schwartz functions in $`L^p`, then so is every
+low-frequency cut-off $`S_m u = \sum_{k < m} \Delta_k u`. -/
 theorem lowPass_mem_closure_range_toLp {u : BesovSpace F φ s p q}
     (hblock : ∀ j, u.block j ∈ closure (Set.range fun f : 𝓢(E, F) ↦ f.toLp p)) (m : ℕ) :
     u.lowPass m ∈ closure (Set.range fun f : 𝓢(E, F) ↦ f.toLp p) := by
@@ -183,8 +194,9 @@ theorem lowPass_mem_closure_range_toLp {u : BesovSpace F φ s p q}
   rw [hS, lowPass_eq_sum]
   exact Submodule.sum_mem _ fun j _ ↦ by rw [← SetLike.mem_coe, ← hS]; exact hblock j
 
-/-- **The low-frequency cut-offs of an `Lᵖ` function are uniformly bounded.** If the tempered
-distribution of `u` is an `Lᵖ` function `f`, then `‖S_m u‖_p ≤ ‖𝓕⁻ φ‖₁ ‖f‖_p` for every `m`. -/
+/-- *The low-frequency cut-offs of an $`L^p` function are uniformly bounded.* If the tempered
+distribution of {lean}`u` is an $`L^p` function {lean}`f`, then
+$`\|S_m u\|_p \le \|\mathcal{F}^{-1} \varphi\|_1 \|f\|_p` for every {lean}`m`. -/
 theorem norm_lowPass_le_of_toDistr_eq (u : BesovSpace F φ s p q)
     {f : Lp F p (volume : Measure E)} (hf : u.toDistr = f) (m : ℕ) :
     ‖u.lowPass m‖ ≤ (∫ x, ‖𝓕⁻ (fun ξ ↦ (φ ξ : ℂ)) x‖) * ‖f‖ := by
@@ -198,9 +210,9 @@ theorem norm_lowPass_le_of_toDistr_eq (u : BesovSpace F φ s p q)
       rw [coe_lowPass, hf, hg]
   rwa [h]
 
-/-- **The low-frequency cut-offs of a Lipschitz function are uniformly Lipschitz.** There is `A`,
-depending only on `φ`, such that for every bounded `K`-Lipschitz function `f` every cut-off `S_m f`
-is almost everywhere equal to an `A K`-Lipschitz function. -/
+/-- *The low-frequency cut-offs of a Lipschitz function are uniformly Lipschitz.* There is $`A`,
+depending only on {lean}`φ`, such that for every bounded $`K`-Lipschitz function $`f` every cut-off
+$`S_m f` is almost everywhere equal to an $`A K`-Lipschitz function. -/
 theorem exists_lipschitzWith_lowPass_ofLpCLM (φ : ContDiffBump (0 : E)) :
     ∃ A : ℝ≥0, ∀ {f : Lp F ∞ (volume : Measure E)} {a : E → F} {K : ℝ≥0},
       LipschitzWith K a → f =ᵐ[volume] a → ∀ m : ℕ, ∃ b : E → F, LipschitzWith (A * K) b ∧
@@ -237,20 +249,21 @@ theorem exists_lipschitzWith_lowPass_ofLpCLM (φ : ContDiffBump (0 : E)) :
         (Measure.quasiMeasurePreserving_smul volume (by positivity : c ≠ 0))
     exact integral_congr_ae ((hqmp.ae hfa).mono fun y hy ↦ by dsimp only; rw [hy])
 
-/-- **The low-frequency cut-offs at negative regularity.** If `u ∈ B^s_{p,q}` with `s < 0`, then
-`‖S_m u‖_p ≤ 2^{-s m} ‖u‖ / (2^{-s} - 1)`. -/
+/-- *The low-frequency cut-offs at negative regularity.* If $`u \in B^s_{p,q}` with $`s < 0`, then
+$`\|S_m u\|_p \le 2^{-s m} \|u\| / (2^{-s} - 1)`. -/
 theorem norm_lowPass_le_of_neg [Fact (1 ≤ q)] (hs : s < 0) (u : BesovSpace F φ s p q) (m : ℕ) :
     ‖u.lowPass m‖ ≤ 2 ^ (-s * m) / (2 ^ (-s) - 1) * ‖u‖ :=
   (norm_sum_le _ _).trans (sum_norm_block_le_of_neg hs u m)
 
-/-- For `s > 0`, the low-frequency cut-offs `S_m u` converge in `Lᵖ` to `toLpCLM F φ p q hs u`. -/
+/-- For $`s > 0`, the low-frequency cut-offs $`S_m u` converge in $`L^p` to
+{lean}`toLpCLM F φ p q hs u`. -/
 theorem tendsto_lowPass [Fact (1 ≤ q)] (hs : 0 < s) (u : BesovSpace F φ s p q) :
     Tendsto u.lowPass atTop (𝓝 (toLpCLM F φ p q hs u)) :=
   (hasSum_block hs u).tendsto_sum_nat.congr fun m ↦ (u.lowPass_eq_sum m).symm
 
-/-- **The low-frequency cut-offs of an `Lᵖ` function converge to it.** Let `p < ∞`. If the tempered
-distribution of `u` is an `Lᵖ` function `f`, then `S_m u → f` in `Lᵖ`. Compare
-`TauCeti.BesovSpace.tendsto_lowPass`, which needs `s > 0` but not `p < ∞`. -/
+/-- *The low-frequency cut-offs of an $`L^p` function converge to it.* Let $`p < \infty`. If the
+tempered distribution of {lean}`u` is an $`L^p` function {lean}`f`, then $`S_m u \to f` in $`L^p`.
+Compare {name}`TauCeti.BesovSpace.tendsto_lowPass`, which needs $`s > 0` but not $`p < \infty`. -/
 theorem tendsto_lowPass_of_toDistr_eq (hp : p ≠ ∞) {u : BesovSpace F φ s p q}
     {f : Lp F p (volume : Measure E)} (hf : u.toDistr = f) : Tendsto u.lowPass atTop (𝓝 f) := by
   -- The cut-offs are uniformly bounded operators on `Lᵖ`, so it is enough to consider Schwartz
@@ -273,7 +286,8 @@ theorem tendsto_lowPass_of_toDistr_eq (hp : p ≠ ∞) {u : BesovSpace F φ s p 
   refine hg.congr fun m ↦ (lowPass_eq_of_toDistr_eq ?_ m).symm
   simp [v]
 
-/-- For `s > 0`, the low-frequency cut-offs `S_m u` are bounded in `Lᵖ` uniformly in `m`. -/
+/-- For $`s > 0`, the low-frequency cut-offs $`S_m u` are bounded in $`L^p` uniformly in {lean}`m`.
+-/
 theorem norm_lowPass_le_of_pos [Fact (1 ≤ q)] (hs : 0 < s) (u : BesovSpace F φ s p q) (m : ℕ) :
     ‖u.lowPass m‖ ≤ (∫ x, ‖𝓕⁻ (fun ξ ↦ (φ ξ : ℂ)) x‖) * (1 - 2 ^ (-s))⁻¹ * ‖u‖ := by
   calc ‖u.lowPass m‖ ≤ (∫ x, ‖𝓕⁻ (fun ξ ↦ (φ ξ : ℂ)) x‖) * ‖toLpCLM F φ p q hs u‖ :=
@@ -283,9 +297,9 @@ theorem norm_lowPass_le_of_pos [Fact (1 ≤ q)] (hs : 0 < s) (u : BesovSpace F �
           (MeasureTheory.integral_nonneg fun _ ↦ norm_nonneg _)
     _ = _ := by ring
 
-/-- **Weighted `ℓ^q` bound for the low-frequency cut-offs at negative regularity.** For `s < 0` and
-`u ∈ B^s_{p,q}`, the sequence `2^{s m} ‖S_m u‖_p` is bounded pointwise by a nonnegative sequence
-`a ∈ ℓ^q` of norm at most `(2^{-s} - 1)⁻¹ ‖u‖`. -/
+/-- *Weighted $`\mathcal{l}^q` bound for the low-frequency cut-offs at negative regularity.* For
+$`s < 0` and $`u \in B^s_{p,q}`, the sequence $`2^{s m} \|S_m u\|_p` is bounded pointwise by a
+nonnegative sequence $`a \in \mathcal{l}^q` of norm at most $`(2^{-s} - 1)^{-1} \|u\|`. -/
 theorem exists_lp_lowPass_le_of_neg [Fact (1 ≤ q)] (hs : s < 0) (u : BesovSpace F φ s p q) :
     ∃ a : lp (fun _ : ℕ ↦ ℝ) q, (∀ m, 0 ≤ a m) ∧
       (∀ m : ℕ, 2 ^ (s * m) * ‖u.lowPass m‖ ≤ a m) ∧ ‖a‖ ≤ (2 ^ (-s) - 1)⁻¹ * ‖u‖ := by
@@ -310,8 +324,9 @@ theorem exists_lp_lowPass_le_of_neg [Fact (1 ≤ q)] (hs : s < 0) (u : BesovSpac
     congr 2; exact_mod_cast (Nat.sub_add_cancel (Finset.mem_range.1 hk).le).symm
   rw [smul_eq_mul, lp.coe_toNorm, hexp, mul_assoc, u.norm_weightedBlocks_apply]
 
-/-- Shifted version of `exists_lp_lowPass_le_of_neg` for `S_{j - N} u`: for `s < 0`, the sequence
-`2^{s j} ‖S_{j - N} u‖_p` is bounded by an `ℓ^q` sequence of norm at most `(2^{-s} - 1)⁻¹ ‖u‖`. -/
+/-- Shifted version of {name}`exists_lp_lowPass_le_of_neg` for $`S_{j - N} u`: for $`s < 0`, the
+sequence $`2^{s j} \|S_{j - N} u\|_p` is bounded by an $`\mathcal{l}^q` sequence of norm at most
+$`(2^{-s} - 1)^{-1} \|u\|`. -/
 theorem exists_lp_lowPass_sub_le_of_neg [Fact (1 ≤ q)] (hs : s < 0) (N : ℕ)
     (u : BesovSpace F φ s p q) :
     ∃ a : lp (fun _ : ℕ ↦ ℝ) q,

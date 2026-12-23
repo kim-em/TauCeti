@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Order.Archimedean
 public import TauCeti.Algebra.Order.BigOperators.Fin
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monovarying sums force an affine relation
@@ -36,7 +39,7 @@ statistic suffices.
 * R. Borges and J. Pfanzagl, *A characterization of the one parameter exponential family of
   distributions by monotonicity of likelihood ratios*, Z. Wahrscheinlichkeitstheorie verw.
   Gebiete 2 (1963), 111–117, for the affine characterization of monovarying sample sums.
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Theorem 1.7.16,
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Theorem 1.7.16,
   pp. 36–37, for the statistical characterization using monotone sufficient statistics.
 -/
 
@@ -86,8 +89,8 @@ private theorem monovary_sum_rat_increments
 
 variable [Archimedean K] [TopologicalSpace K] [OrderTopology K]
 
-/-- If all sample sums of `f` and `g` vary together, every two pairs of their increments are
-collinear. No nonconstancy assumption is needed. -/
+/-- If all sample sums of {lean}`f` and {lean}`g` vary together, every two pairs of their increments
+are collinear. No nonconstancy assumption is needed. -/
 theorem sub_mul_sub_eq_sub_mul_sub_of_monovary_sum
     (h : ∀ n, Monovary (fun x : Fin n → X ↦ ∑ i, f (x i))
       (fun x : Fin n → X ↦ ∑ i, g (x i))) (a b c d : X) :
@@ -103,7 +106,7 @@ theorem sub_mul_sub_eq_sub_mul_sub_of_monovary_sum
   dsimp [discrim] at hd
   nlinarith [sq_nonneg ((f b - f a) * (g d - g c) - (g b - g a) * (f d - f c))]
 
-/-- The case of `exists_mul_add_of_monovary_sum_of_infinite` in which the sample sums vary
+/-- The case of {forward}`exists_mul_add_of_monovary_sum_of_infinite` in which the sample sums vary
 together at every size. -/
 private theorem exists_mul_add_of_monovary_sum (hf : ∃ a b, f a ≠ f b)
     (h : ∀ n, Monovary (fun x : Fin n → X ↦ ∑ i, f (x i))
@@ -123,9 +126,9 @@ private theorem exists_mul_add_of_monovary_sum (hf : ∃ a b, f a ≠ f b)
     field_simp
     nlinarith [hx]
 
-/-- If the sample sums of `f` and `g` vary together for infinitely many sizes and `f` is
-nonconstant, then `g` is affine in `f` with nonnegative slope. Callers that know the comparison
-at every size can take `N = Set.univ`. -/
+/-- If the sample sums of {lean}`f` and {lean}`g` vary together for infinitely many sizes and
+{lean}`f` is nonconstant, then {lean}`g` is affine in {lean}`f` with nonnegative slope. Callers that
+know the comparison at every size can take {lean}`N = Set.univ`. -/
 theorem exists_mul_add_of_monovary_sum_of_infinite {N : Set ℕ} (hN : N.Infinite)
     (hf : ∃ a b, f a ≠ f b)
     (h : ∀ n ∈ N, Monovary (fun x : Fin n → X ↦ ∑ i, f (x i))

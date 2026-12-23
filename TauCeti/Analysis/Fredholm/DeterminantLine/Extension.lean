@@ -8,102 +8,121 @@ module
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Basic
 public import TauCeti.LinearAlgebra.Determinant.Pi.Basic
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Shear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of an operator extended by finitely many directions
 
-Let `D₁ : E →L[𝕜] F` have finite-dimensional kernel and cokernel, and let `D₂ : Λ →L[𝕜] F` be a
-map from a finite-dimensional space `Λ`. The **extended operator** `D₁.coprod D₂ : E × Λ →L[𝕜] F`,
-`(x, l) ↦ D₁ x + D₂ l`, adjoins the directions `D₂` to the domain of `D₁`. Unlike a
-stabilization (`ContinuousLinearMap.detLineCoprodEquiv`), it is not assumed to be onto. Its index
-is `ind D₁ + dim Λ` (`ContinuousLinearMap.index_coprod`), and the five-term exact sequence
+Let $`D_1 : E \to F` (continuous and $`\Bbbk`-linear) have finite-dimensional kernel and cokernel,
+and let $`D_2 : \Lambda \to F` (continuous and $`\Bbbk`-linear) be a map from a finite-dimensional
+space $`\Lambda`. The *extended operator*
+$`\operatorname{coprod}(D_1, D_2) : E \times \Lambda \to F` (continuous and $`\Bbbk`-linear, built
+by {name}`ContinuousLinearMap.coprod`), $`(x, l) \mapsto D_1 x + D_2 l`, adjoins the directions
+$`D_2` to the domain of $`D_1`. Unlike a stabilization
+({name}`ContinuousLinearMap.detLineCoprodEquiv`), it is not assumed to be onto. Its index is
+$`\operatorname{ind}(D_1) + \dim \Lambda` ({name}`ContinuousLinearMap.index_coprod`), and the
+five-term exact sequence
 
-`0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → F ⧸ range (D₁.coprod D₂) → 0`
+$`0 \to \ker D_1 \to \ker(\operatorname{coprod}(D_1, D_2)) \to \Lambda \to F / \operatorname{range} D_1 \to F / \operatorname{range}(\operatorname{coprod}(D_1, D_2)) \to 0`
 
-of `TauCeti.Analysis.Fredholm.Parametric` refines this to a canonical isomorphism of determinant
-lines
+of {module}`TauCeti.Analysis.Fredholm.Parametric` refines this to a canonical isomorphism of
+determinant lines
 
-`det (D₁.coprod D₂) ≃ det D₁ ⊗ det Λ`
+$`\det(\operatorname{coprod}(D_1, D_2)) \simeq \det D_1 \otimes \det \Lambda`
 
-(`ContinuousLinearMap.detLineCoprodTensorEquiv`), with no choice of bases or complements. It is
-the six-term isomorphism `TauCeti.detLineSixTermEquiv` of that sequence followed by the zero space,
-whose determinant line is canonically `𝕜`.
+({forward}`ContinuousLinearMap.detLineCoprodTensorEquiv`), with no choice of bases or complements.
+It is the six-term isomorphism {name}`TauCeti.detLineSixTermEquiv` of that sequence followed by the
+zero space, whose determinant line is canonically $`\mathbb{k}`.
 
 Extended operators arise at the ends of Fredholm problems with degenerate asymptotics. When the
-asymptotic operator `A_e` at an end has a kernel, one works in a weighted Sobolev space on which
-the operator `D` is Fredholm, and adjoins the cutoff extensions `E_e (v) = χ_e v` of the vectors
-`v ∈ ker A_e` as free endpoint variables: the extended operator
-`(ξ, v) ↦ D ξ + D (E_e v)` is `D.coprod (D ∘ E_e)`. Its determinant line, which orients the moduli
-spaces with free asymptotic ends, is then `det D ⊗ det (ker A_e)`.
+asymptotic operator $`A_e` at an end has a kernel, one works in a weighted Sobolev space on which
+the operator $`D` is Fredholm, and adjoins the cutoff extensions $`E_e (v) = \chi_e v` of the
+vectors $`v \in \ker A_e` as free endpoint variables: the extended operator
+$`(\xi, v) \mapsto D \xi + D(E_e(v))` is $`\operatorname{coprod}(D, D \circ E_e)`. Its determinant
+line, which orients the moduli spaces with free asymptotic ends, is then
+$`\det D \otimes \det(\ker A_e)`.
 
 The identification is natural for isomorphisms of extended operators
-(`ContinuousLinearMap.detLineCoprodTensorEquiv_detLineCongr`). Let `e : E × Λ ≃ E' × Λ'` and
-`eF : F ≃ F'` intertwine `D₁.coprod D₂` with `D₁'.coprod D₂'`, where `e` restricts to
-`eE : E ≃ E'` on `E × 0` and induces `eΛ : Λ ≃ Λ'` on the second factor. Transporting determinant
-lines along `(e, eF)` carries the identification for `D₁.coprod D₂` to the one for
-`D₁'.coprod D₂'`, through the transport along `(eE, eF)` of the determinant line of `D₁` and the
-isomorphism of determinant lines induced by `eΛ`. This covers
+({forward}`ContinuousLinearMap.detLineCoprodTensorEquiv_detLineCongr`). Let
+$`e : E \times \Lambda \simeq E' \times \Lambda'` and $`eF : F \simeq F'` intertwine
+$`\operatorname{coprod}(D_1, D_2)` with $`\operatorname{coprod}(D_1', D_2')`, where $`e` restricts
+to $`eE : E \simeq E'` on $`E \times 0` and induces $`e\Lambda : \Lambda \simeq \Lambda'` on the
+second factor. Transporting determinant lines along $`(e, eF)` carries the identification for
+$`\operatorname{coprod}(D_1, D_2)` to the one for $`\operatorname{coprod}(D_1', D_2')`, through the
+transport along $`(eE, eF)` of the determinant line of $`D_1` and the isomorphism of determinant
+lines induced by $`e\Lambda`. This covers
 
-* changes of cutoff, where `D₂ = D₂' + D₁ ∘ L` for a linear `L : Λ → E` and
-  `e (x, l) = (x + L l, l)`: the cutoff extensions of two cutoff functions differ by a vector of
+* changes of cutoff, where $`D_2 = D_2' + D_1 \circ L` for a linear $`L : \Lambda \to E` and
+  $`e(x, l) = (x + L(l), l)`: the cutoff extensions of two cutoff functions differ by a vector of
   the weighted domain;
-* relabelings of the free variables, where `D₂ = D₂' ∘ eΛ` and `e = id × eΛ`;
-* changes of trivialization, where `e = eE × eΛ` and `eF` conjugate `D₁` to `D₁'` and `D₂` to
-  `D₂'`: the extended operator written in two trivializations of the bundles over the domain and
-  of the asymptotic kernels at the ends.
+* relabelings of the free variables, where $`D_2 = D_2' \circ e\Lambda` and
+  $`e = \operatorname{id} \times e\Lambda`;
+* changes of trivialization, where $`e = eE \times e\Lambda` and $`eF` conjugate $`D_1` to $`D_1'`
+  and $`D_2` to $`D_2'`: the extended operator written in two trivializations of the bundles over
+  the domain and of the asymptotic kernels at the ends.
 
 The same holds for any isomorphisms of the kernels, cokernels and free directions which commute
 with the maps of the two exact sequences, whether or not they come from a commuting square of the
-operators (`ContinuousLinearMap.detLineCoprodTensorEquiv_congrKerCoker`).
+operators ({forward}`ContinuousLinearMap.detLineCoprodTensorEquiv_congrKerCoker`).
 
-For a change of cutoff the transport is the identity on `det D₁ ⊗ det Λ`: if
-`(D₁.coprod D₂') ∘ shear L = D₁.coprod D₂` for the shear `(x, l) ↦ (x + L l, l)` along
-`L : Λ →L[𝕜] E`, transporting along the shear and then identifying `det (D₁.coprod D₂')` with
-`det D₁ ⊗ det Λ` is the identification for `D₁.coprod D₂`
-(`ContinuousLinearMap.detLineCongr_shearEquiv_trans_detLineCoprodTensorEquiv`). Applied to the
-shears of `TauCeti.WeakDerivStep.coprod_endTailL_comp_cutoffChangeL_shearEquiv` and
-`TauCeti.WeakDerivStep.coprod_endTailL_comp_domainCutoffChangeL_shearEquiv`, when the weighted
-operator `D` has finite-dimensional kernel and cokernel and the asymptotic kernels `ker A_e` are
-finite-dimensional, this says that the identification of the determinant line of the extended
-trajectory operator with `det D ⊗ det (Π e, ker A_e)` is compatible with transport along the change
-of cutoffs. That specialization is not stated in this file.
+For a change of cutoff the transport is the identity on $`\det D_1 \otimes \det \Lambda`: if
+$`\operatorname{coprod}(D_1, D_2') \circ \operatorname{shear}(L) = \operatorname{coprod}(D_1, D_2)`
+for the shear $`(x, l) \mapsto (x + L l, l)` along $`L : \Lambda \to E` (continuous and
+$`\Bbbk`-linear), transporting along the shear and then identifying
+$`\det(\operatorname{coprod}(D_1, D_2'))` with $`\det D_1 \otimes \det \Lambda` is the
+identification for $`\operatorname{coprod}(D_1, D_2)`
+({forward}`ContinuousLinearMap.detLineCongr_shearEquiv_trans_detLineCoprodTensorEquiv`). Applied to
+the shears of
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CutoffChange")}`TauCeti.WeakDerivStep.coprod_endTailL_comp_cutoffChangeL_shearEquiv`
+and
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.CutoffChange")}`TauCeti.WeakDerivStep.coprod_endTailL_comp_domainCutoffChangeL_shearEquiv`,
+when the weighted operator $`D` has finite-dimensional kernel and cokernel and the asymptotic
+kernels $`\ker A_e` are finite-dimensional, this says that the identification of the determinant
+line of the extended trajectory operator with $`\det D \otimes \det(\Pi(e), \ker A_e)` is compatible
+with transport along the change of cutoffs. That specialization is not stated in this file.
 
-When the free directions form a finite product `Λ = Π i, U i`, one factor for each end, an
-enumeration `e : Fin n ≃ κ` of the ends orders the determinant line of `Λ` as a tensor product
-(`TauCeti.detLinePiOrderedEquiv`), and gives the ordered identification
-`det (D₁.coprod D₃) ≃ det D₁ ⊗ ⨂ i, det (U i)` (`ContinuousLinearMap.detLineCoprodPiTensorEquiv`).
-Reordering the ends multiplies it by the Koszul sign of the permutation on the dimensions of the
-factors (`ContinuousLinearMap.detLineCoprodPiTensorEquiv_perm_trans`), and it is natural in the same
-way, with the isomorphism induced on `⨂ i, det (U i)` by isomorphisms of the factors
-(`ContinuousLinearMap.detLineCoprodPiTensorEquiv_detLineCongr`); in particular it does not change
-under shears (`ContinuousLinearMap.detLineCongr_shearEquiv_trans_detLineCoprodPiTensorEquiv`).
+When the free directions form a finite product $`\Lambda = \Pi i, U i`, one factor for each end, an
+enumeration $`e : \operatorname{Fin}(n) \simeq \kappa` of the ends orders the determinant line of
+$`\Lambda` as a tensor product ({name}`TauCeti.detLinePiOrderedEquiv`), and gives the ordered
+identification
+$`\det(\operatorname{coprod}(D_1, D_3)) \simeq \det D_1 \otimes \bigotimes i, \det(U(i))`
+({forward}`ContinuousLinearMap.detLineCoprodPiTensorEquiv`). Reordering the ends multiplies it by
+the Koszul sign of the permutation on the dimensions of the factors
+({forward}`ContinuousLinearMap.detLineCoprodPiTensorEquiv_perm_trans`), and it is natural in the
+same way, with the isomorphism induced on $`\bigotimes i, \det(U(i))` by isomorphisms of the factors
+({forward}`ContinuousLinearMap.detLineCoprodPiTensorEquiv_detLineCongr`); in particular it does not
+change under shears
+({forward}`ContinuousLinearMap.detLineCongr_shearEquiv_trans_detLineCoprodPiTensorEquiv`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.detLineCoprodTensorEquiv`: the isomorphism
-  `det (D₁.coprod D₂) ≃ det D₁ ⊗ det Λ`.
-* `ContinuousLinearMap.detLineCoprodPiTensorEquiv`: for a product of free directions and an
-  enumeration of its factors, the isomorphism `det (D₁.coprod D₃) ≃ det D₁ ⊗ ⨂ i, det (U i)`.
+* {forward}`ContinuousLinearMap.detLineCoprodTensorEquiv`: the isomorphism
+  $`\det(\operatorname{coprod}(D_1, D_2)) \simeq \det D_1 \otimes \det \Lambda`.
+* {forward}`ContinuousLinearMap.detLineCoprodPiTensorEquiv`: for a product of free directions and an
+  enumeration of its factors, the isomorphism
+  $`\det(\operatorname{coprod}(D_1, D_3)) \simeq \det D_1 \otimes \bigotimes i, \det(U(i))`.
 
 ## Main results
 
-* `ContinuousLinearMap.detLineCoprodTensorEquiv_tmul`: its value on exterior products.
-* `ContinuousLinearMap.detLineCoprodTensorEquiv_detLineCongr`: it is natural for isomorphisms of
-  extended operators.
-* `ContinuousLinearMap.detLineCoprodTensorEquiv_congrKerCoker`: it is natural for isomorphisms
-  of the five-term exact sequences.
-* `ContinuousLinearMap.detLineCongr_shearEquiv_trans_detLineCoprodTensorEquiv`,
-  `ContinuousLinearMap.detLineCongr_shearEquiv_trans_detLineCoprodPiTensorEquiv`: the unordered
-  and ordered identifications do not change when the directions are moved by a shear, as under a
-  change of cutoff.
-* `ContinuousLinearMap.detLineCoprodPiTensorEquiv_detLineCongr`: the ordered identification is
-  natural for isomorphisms of extended operators acting on the free directions factorwise.
-* `ContinuousLinearMap.detLineCoprodPiTensorEquiv_perm_trans`: the permutation law of the ordered
-  identification.
+* {forward}`ContinuousLinearMap.detLineCoprodTensorEquiv_tmul`: its value on exterior products.
+* {forward}`ContinuousLinearMap.detLineCoprodTensorEquiv_detLineCongr`: it is natural for
+  isomorphisms of extended operators.
+* {forward}`ContinuousLinearMap.detLineCoprodTensorEquiv_congrKerCoker`: it is natural for
+  isomorphisms of the five-term exact sequences.
+* {forward}`ContinuousLinearMap.detLineCongr_shearEquiv_trans_detLineCoprodTensorEquiv`,
+  {forward}`ContinuousLinearMap.detLineCongr_shearEquiv_trans_detLineCoprodPiTensorEquiv`: the
+  unordered and ordered identifications do not change when the directions are moved by a shear, as
+  under a change of cutoff.
+* {forward}`ContinuousLinearMap.detLineCoprodPiTensorEquiv_detLineCongr`: the ordered identification
+  is natural for isomorphisms of extended operators acting on the free directions factorwise.
+* {forward}`ContinuousLinearMap.detLineCoprodPiTensorEquiv_perm_trans`: the permutation law of the
+  ordered identification.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant lines of exact sequences).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -127,8 +146,8 @@ private theorem finrank_punit : finrank 𝕜 PUnit.{1} = 0 :=
   finrank_zero_of_subsingleton
 
 variable (𝕜 Λ) in
-/-- The isomorphism `det Λ ⊗ (det 0)^* ≃ det Λ`, through the canonical generator of the
-determinant line of the zero space. -/
+/-- The isomorphism $`\det \Lambda \otimes (\det 0)^* \simeq \det \Lambda`, through the canonical
+generator of the determinant line of the zero space. -/
 private noncomputable def detLineTensorDualPUnitEquiv :
     TauCeti.detLine 𝕜 Λ ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 PUnit.{1}) ≃ₗ[𝕜] TauCeti.detLine 𝕜 Λ :=
   TensorProduct.congr (LinearEquiv.refl 𝕜 _)
@@ -143,8 +162,8 @@ private theorem detLineTensorDualPUnitEquiv_tmul (γ : TauCeti.detLine 𝕜 Λ) 
   simp [detLineTensorDualPUnitEquiv]
 
 variable (D₁ D₂) in
-/-- The six-term isomorphism `TauCeti.detLineSixTermEquiv` of the exact sequence
-`0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → F ⧸ range (D₁.coprod D₂) → 0 → 0`
+/-- The six-term isomorphism {name}`TauCeti.detLineSixTermEquiv` of the exact sequence
+$`0 \to \ker D_1 \to \ker(\operatorname{coprod}(D_1, D_2)) \to \Lambda \to F / \operatorname{range} D_1 \to F / \operatorname{range}(\operatorname{coprod}(D_1, D_2)) \to 0 \to 0`
 of the extension. -/
 private noncomputable def detLineCoprodSixTermEquiv :
     ((D₁.coprod D₂ : E × Λ →L[𝕜] F) : E × Λ →ₗ[𝕜] F).detLine ≃ₗ[𝕜]
@@ -157,35 +176,39 @@ private noncomputable def detLineCoprodSixTermEquiv :
     (Function.surjective_to_subsingleton _)
 
 variable (D₁ D₂) in
-/-- **The determinant line of an extended operator.** For `D₁ : E →L[𝕜] F` with
-finite-dimensional kernel and cokernel and finitely many directions `D₂ : Λ →L[𝕜] F`, the
-canonical isomorphism `det (D₁.coprod D₂) ≃ det D₁ ⊗ det Λ`. It is `TauCeti.detLineSixTermEquiv`
-for the exact sequence
-`0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → F ⧸ range (D₁.coprod D₂) → 0 → 0`,
-followed by the identification of the determinant line of the zero space with `𝕜`; its value on
-exterior products is `ContinuousLinearMap.detLineCoprodTensorEquiv_tmul`. The extended operator
-need not be onto. -/
+/-- *The determinant line of an extended operator.* For {lean}`D₁ : E →L[𝕜] F` with
+finite-dimensional kernel and cokernel and finitely many directions {lean}`D₂ : Λ →L[𝕜] F`, the
+canonical isomorphism $`\det(\operatorname{coprod}(D_1, D_2)) \simeq \det D_1 \otimes \det \Lambda`.
+It is {name}`TauCeti.detLineSixTermEquiv` for the exact sequence
+$`0 \to \ker D_1 \to \ker(\operatorname{coprod}(D_1, D_2)) \to \Lambda \to F / \operatorname{range} D_1 \to F / \operatorname{range}(\operatorname{coprod}(D_1, D_2)) \to 0 \to 0`,
+followed by the identification of the determinant line of the zero space with {lean}`𝕜`; its value
+on exterior products is {forward}`ContinuousLinearMap.detLineCoprodTensorEquiv_tmul`. The extended
+operator need not be onto. -/
 noncomputable def detLineCoprodTensorEquiv :
     ((D₁.coprod D₂ : E × Λ →L[𝕜] F) : E × Λ →ₗ[𝕜] F).detLine ≃ₗ[𝕜]
       (D₁ : E →ₗ[𝕜] F).detLine ⊗[𝕜] TauCeti.detLine 𝕜 Λ :=
   detLineCoprodSixTermEquiv D₁ D₂ ≪≫ₗ (detLineTensorDualPUnitEquiv 𝕜 Λ).lTensor _
 
-/-- `ContinuousLinearMap.detLineCoprodTensorEquiv` is the six-term isomorphism of the exact
-sequence of the extension, followed by the identification of `det 0` with `𝕜`. -/
+/-- {name}`ContinuousLinearMap.detLineCoprodTensorEquiv` is the six-term isomorphism of the exact
+sequence of the extension, followed by the identification of $`\det 0` with {lean}`𝕜`. -/
 private theorem detLineCoprodTensorEquiv_apply
     (t : ((D₁.coprod D₂ : E × Λ →L[𝕜] F) : E × Λ →ₗ[𝕜] F).detLine) :
     detLineCoprodTensorEquiv D₁ D₂ t =
       (detLineTensorDualPUnitEquiv 𝕜 Λ).lTensor _ (detLineCoprodSixTermEquiv D₁ D₂ t) :=
   (rfl)
 
-/-- **The value of `ContinuousLinearMap.detLineCoprodTensorEquiv` on exterior products.** Choose
-`u`, a family of `dim (ker D₁)` vectors of `ker D₁`, and families `v`, `w` and `x` in
-`ker (D₁.coprod D₂)`, `Λ` and `F ⧸ range D₁` whose images complete them along the exact sequence
-`0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → F ⧸ range (D₁.coprod D₂) → 0`. Let `β`, `γ`,
-`δ` and `ε` be the exterior products in `ker (D₁.coprod D₂)`, `Λ`, `F ⧸ range D₁` and
-`F ⧸ range (D₁.coprod D₂)` of the images of `u`, `v`, `w` and `x` followed by `v`, `w`, `x` and
-nothing. If `ψ` takes the value `1` at `δ`, then `β ⊗ φ` goes to `φ ε • ((α ⊗ ψ) ⊗ γ)`, with `α`
-the exterior product of `u`. -/
+/-- *The value of {name}`ContinuousLinearMap.detLineCoprodTensorEquiv` on exterior products.* Choose
+{lean}`u`, a family of $`\dim(\ker D_1)` vectors of $`\ker D_1`, and families {lean}`v`, {lean}`w`
+and {lean}`x` in $`\ker(\operatorname{coprod}(D_1, D_2))`, {lean}`Λ` and
+$`F / \operatorname{range} D_1` whose images complete them along the exact sequence
+$`0 \to \ker D_1 \to \ker(\operatorname{coprod}(D_1, D_2)) \to \Lambda \to F / \operatorname{range} D_1 \to F / \operatorname{range}(\operatorname{coprod}(D_1, D_2)) \to 0`.
+Let {lean}`β`, {lean}`γ`, {lean}`δ` and {lean}`ε` be the exterior products in
+$`\ker(\operatorname{coprod}(D_1, D_2))`, {lean}`Λ`, $`F / \operatorname{range} D_1` and
+$`F / \operatorname{range}(\operatorname{coprod}(D_1, D_2))` of the images of {lean}`u`, {lean}`v`,
+{lean}`w` and {lean}`x` followed by {lean}`v`, {lean}`w`, {lean}`x` and nothing. If {lean}`ψ` takes
+the value $`1` at {lean}`δ`, then $`\beta \otimes \varphi` goes to
+$`\varphi \varepsilon \cdot ((\alpha \otimes \psi) \otimes \gamma)`, with $`\alpha` the exterior
+product of {lean}`u`. -/
 theorem detLineCoprodTensorEquiv_tmul (u : Fin (finrank 𝕜 D₁.ker) → D₁.ker)
     (v : Fin (finrank 𝕜 (parameterProj D₁ D₂).range) → (D₁.coprod D₂).ker)
     (w : Fin (finrank 𝕜 (LinearMap.range (parameterToCoker D₁ D₂))) → Λ)
@@ -224,8 +247,9 @@ variable {E' Λ' F' : Type*} [AddCommGroup E'] [Module 𝕜 E'] [TopologicalSpac
   [FiniteDimensional 𝕜 D₁'.ker] [FiniteDimensional 𝕜 (F' ⧸ D₁'.range)]
 
 omit [TopologicalSpace Λ] [FiniteDimensional 𝕜 Λ] [TopologicalSpace Λ'] [FiniteDimensional 𝕜 Λ'] in
-/-- The identification `det Λ ⊗ (det 0)^* ≃ det Λ`, applied to the second factor, commutes with
-the isomorphisms induced by `eΛ : Λ ≃ Λ'` and by isomorphisms of the other factors. -/
+/-- The identification $`\det \Lambda \otimes (\det 0)^* \simeq \det \Lambda`, applied to the second
+factor, commutes with the isomorphisms induced by {lean}`eΛ : Λ ≃ Λ'` and by isomorphisms of the
+other factors. -/
 private theorem lTensor_detLineTensorDualPUnitEquiv_congr {A B A' B' : Type*} [AddCommGroup A]
     [Module 𝕜 A] [AddCommGroup B] [Module 𝕜 B] [AddCommGroup A'] [Module 𝕜 A'] [AddCommGroup B']
     [Module 𝕜 B'] (eA : A ≃ₗ[𝕜] A') (eB : B ≃ₗ[𝕜] B') (eΛ : Λ ≃ₗ[𝕜] Λ')
@@ -244,14 +268,18 @@ private theorem lTensor_detLineTensorDualPUnitEquiv_congr {A B A' B' : Type*} [A
     | add s₁ s₂ h₁ h₂ => simp only [map_add, TensorProduct.tmul_add, h₁, h₂]
     | tmul γ χ => simp [detLineTensorDualPUnitEquiv]
 
-/-- **Naturality of the determinant line of an extended operator along exact sequences.** Let `eK`,
-`eS`, `eΛ`, `eC` and `eC'` be isomorphisms of the kernels, of the kernels of the extended
-operators, of the free directions, of the cokernels and of the cokernels of the extended operators
-of `D₁.coprod D₂` and `D₁'.coprod D₂'`, commuting with the maps of the five-term exact sequences
-`0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → F ⧸ range (D₁.coprod D₂) → 0`. Then the
-identifications `det (D₁.coprod D₂) ≃ det D₁ ⊗ det Λ` intertwine the isomorphism of determinant
-lines induced by `eS` and `eC'` with the isomorphism induced by `eK`, `eC` and `eΛ`. The
-isomorphisms need not come from a commuting square of the operators themselves. -/
+/-- *Naturality of the determinant line of an extended operator along exact sequences.* Let
+{lean}`eK`, {lean}`eS`, {lean}`eΛ`, {lean}`eC` and {lean}`eC'` be isomorphisms of the kernels, of
+the kernels of the extended operators, of the free directions, of the cokernels and of the cokernels
+of the extended operators of {lean}`D₁.coprod D₂` and {lean}`D₁'.coprod D₂'`, commuting with the
+maps of the five-term exact sequences
+$`0 \to \ker D_1 \to \ker(\operatorname{coprod}(D_1, D_2)) \to \Lambda \to F / \operatorname{range} D_1 \to F / \operatorname{range}(\operatorname{coprod}(D_1, D_2)) \to 0`.
+Then the identifications
+$`\det(\operatorname{coprod}(D_1, D_2)) \simeq \det D_1 \otimes \det \Lambda` intertwine the
+isomorphism of determinant lines induced by {lean}`eS` and {lean}`eC'` with the isomorphism induced
+by {lean}`eK`, {lean}`eC` and {lean}`eΛ`. The isomorphisms need not come from a commuting square of
+the operators themselves.
+-/
 theorem detLineCoprodTensorEquiv_congrKerCoker {eΛ : Λ ≃ₗ[𝕜] Λ'} (eK : D₁.ker ≃ₗ[𝕜] D₁'.ker)
     (eS : (D₁.coprod D₂).ker ≃ₗ[𝕜] (D₁'.coprod D₂').ker)
     (eC : (F ⧸ D₁.range) ≃ₗ[𝕜] (F' ⧸ D₁'.range))
@@ -273,17 +301,20 @@ theorem detLineCoprodTensorEquiv_congrKerCoker {eΛ : Λ ≃ₗ[𝕜] Λ'} (eK :
     (LinearEquiv.refl 𝕜 PUnit.{1}) (LinearMap.ext fun u ↦ (hK u).symm) (LinearMap.ext hS)
     (LinearMap.ext hC) (LinearMap.ext hC') (LinearMap.ext fun _ ↦ rfl) t
 
-/-- **Naturality of the determinant line of an extended operator.** Let `e : E × Λ ≃ E' × Λ'` and
-`eF : F ≃ F'` intertwine `D₁.coprod D₂` with `D₁'.coprod D₂'`, and let `e` restrict to
-`eE : E ≃ E'` on `E × 0` and induce `eΛ : Λ ≃ Λ'` on the second factor. Then `eE` and `eF`
-intertwine `D₁` with `D₁'`, and transporting determinant lines along `(e, eF)`
-(`LinearMap.detLineCongr`) carries the identification `det (D₁.coprod D₂) ≃ det D₁ ⊗ det Λ` to
-the identification `det (D₁'.coprod D₂') ≃ det D₁' ⊗ det Λ'`, through the transport along
-`(eE, eF)` and the isomorphism `det Λ ≃ det Λ'` induced by `eΛ`.
+/-- *Naturality of the determinant line of an extended operator.* Let
+$`e : E \times \Lambda \simeq E' \times \Lambda'` and {lean}`eF : F ≃ F'` intertwine
+{lean}`D₁.coprod D₂` with {lean}`D₁'.coprod D₂'`, and let {lean}`e` restrict to {lean}`eE : E ≃ E'`
+on $`E \times 0` and induce {lean}`eΛ : Λ ≃ Λ'` on the second factor. Then {lean}`eE` and {lean}`eF`
+intertwine {lean}`D₁` with {lean}`D₁'`, and transporting determinant lines along {lean}`(e, eF)`
+({name}`LinearMap.detLineCongr`) carries the identification
+$`\det(\operatorname{coprod}(D_1, D_2)) \simeq \det D_1 \otimes \det \Lambda` to the identification
+$`\det(\operatorname{coprod}(D_1', D_2')) \simeq \det D_1' \otimes \det \Lambda'`, through the
+transport along {lean}`(eE, eF)` and the isomorphism $`\det \Lambda \simeq \det \Lambda'` induced by
+{lean}`eΛ`.
 
-For instance, with `eE`, `eF` the identities, `e (x, l) = (x + L l, eΛ l)` changes the cutoff of
-the extension and relabels the free variables; with `e = eE × eΛ`, the extended operators are the
-expressions of one extended operator in two trivializations. -/
+For instance, with {lean}`eE`, {lean}`eF` the identities, $`e(x, l) = (x + L(l), e\Lambda(l))`
+changes the cutoff of the extension and relabels the free variables; with $`e = eE \times e\Lambda`,
+the extended operators are the expressions of one extended operator in two trivializations. -/
 theorem detLineCoprodTensorEquiv_detLineCongr (e : (E × Λ) ≃ₗ[𝕜] E' × Λ') (eE : E ≃ₗ[𝕜] E')
     (eΛ : Λ ≃ₗ[𝕜] Λ') (eF : F ≃ₗ[𝕜] F') (heE : ∀ x, e (x, 0) = (eE x, 0))
     (heΛ : ∀ p, (e p).2 = eΛ p.2)
@@ -304,13 +335,15 @@ theorem detLineCoprodTensorEquiv_detLineCongr (e : (E × Λ) ≃ₗ[𝕜] E' × 
   · induction z using Submodule.Quotient.induction_on with
     | H y => simp
 
-/-- **Changing the directions of an extension by a shear.** Let `L : Λ →L[𝕜] E`, and let `D₂'` be
-directions with `(D₁.coprod D₂') ∘ shear L = D₁.coprod D₂`, that is `D₂ = D₂' + D₁ ∘ L`. Then
-transport of determinant lines along the shear `(x, l) ↦ (x + L l, l)` and the identity of `F`,
-followed by the identification `det (D₁.coprod D₂') ≃ det D₁ ⊗ det Λ`, is the identification
-`det (D₁.coprod D₂) ≃ det D₁ ⊗ det Λ`. So the identification does not change when the directions
-are moved by vectors of the domain of `D₁`, as for changes of cutoff of free endpoint
-variables. -/
+/-- *Changing the directions of an extension by a shear.* Let {lean}`L : Λ →L[𝕜] E`, and let
+{lean}`D₂'` be directions with
+$`\operatorname{coprod}(D_1, D_2') \circ \operatorname{shear}(L) = \operatorname{coprod}(D_1, D_2)`,
+that is $`D_2 = D_2' + D_1 \circ L`. Then transport of determinant lines along the shear
+$`(x, l) \mapsto (x + L l, l)` and the identity of {lean}`F`, followed by the identification
+$`\det(\operatorname{coprod}(D_1, D_2')) \simeq \det D_1 \otimes \det \Lambda`, is the
+identification $`\det(\operatorname{coprod}(D_1, D_2)) \simeq \det D_1 \otimes \det \Lambda`. So the
+identification does not change when the directions are moved by vectors of the domain of {lean}`D₁`,
+as for changes of cutoff of free endpoint variables. -/
 theorem detLineCongr_shearEquiv_trans_detLineCoprodTensorEquiv [IsTopologicalAddGroup E]
     {D₂' : Λ →L[𝕜] F} (L : Λ →L[𝕜] E)
     (h : (D₁.coprod D₂').comp (L.shearEquiv : E × Λ →L[𝕜] E × Λ) = D₁.coprod D₂) :
@@ -330,31 +363,35 @@ section Ordered
 
 /-! ### Ordered free directions
 
-When the free directions are a finite product `Λ = Π i, U i`, as for the free endpoint variables
-attached to the ends `i` of a Fredholm problem, an enumeration `e : Fin n ≃ κ` of the factors orders
-the determinant line of `Λ` as a tensor product of the determinant lines of the factors
-(`TauCeti.detLinePiOrderedEquiv`). -/
+When the free directions are a finite product $`\Lambda = \Pi i, U i`, as for the free endpoint
+variables attached to the ends $`i` of a Fredholm problem, an enumeration
+$`e : \operatorname{Fin}(n) \simeq \kappa` of the factors orders the determinant line of $`\Lambda`
+as a tensor product of the determinant lines of the factors ({name}`TauCeti.detLinePiOrderedEquiv`).
+-/
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] {U : κ → Type*} [∀ i, AddCommGroup (U i)]
   [∀ i, Module 𝕜 (U i)] [∀ i, TopologicalSpace (U i)] [∀ i, FiniteDimensional 𝕜 (U i)] {n : ℕ}
   {D₃ : ((i : κ) → U i) →L[𝕜] F}
 
 variable (D₁ D₃) in
-/-- **The ordered determinant line of an operator extended by a product of directions.** For an
-operator `D₁` with finite-dimensional kernel and cokernel, directions `D₃ : Π i, U i →L[𝕜] F` with
-finite-dimensional factors `U i`, and an enumeration `e : Fin n ≃ κ` of the factors, the
-isomorphism `det (D₁.coprod D₃) ≃ det D₁ ⊗ ⨂ᵢ det (U i)`. It is
-`ContinuousLinearMap.detLineCoprodTensorEquiv` followed by the inverse of the ordered isomorphism
-`⨂ᵢ det (U i) ≃ det (Π i, U i)` of `e` (`TauCeti.detLinePiOrderedEquiv`), which lists the factors
-in the order `e 0, …, e (n - 1)`. -/
+/-- *The ordered determinant line of an operator extended by a product of directions.* For an
+operator {lean}`D₁` with finite-dimensional kernel and cokernel, directions
+{lean}`D₃ : Π i, U i →L[𝕜] F` with finite-dimensional factors $`U(i)`, and an enumeration
+{lean}`e : Fin n ≃ κ` of the factors, the isomorphism
+$`\det(\operatorname{coprod}(D_1, D_3)) \simeq \det D_1 \otimes \bigotimes_i \det(U(i))`. It is
+{name}`ContinuousLinearMap.detLineCoprodTensorEquiv` followed by the inverse of the ordered
+isomorphism $`\bigotimes_i \det(U(i)) \simeq \det(\Pi i, U(i))` of {lean}`e`
+({name}`TauCeti.detLinePiOrderedEquiv`), which lists the factors in the order
+$`e 0, \ldots, e (n - 1)`. -/
 noncomputable def detLineCoprodPiTensorEquiv (e : Fin n ≃ κ) :
     ((D₁.coprod D₃ : E × ((i : κ) → U i) →L[𝕜] F) : E × ((i : κ) → U i) →ₗ[𝕜] F).detLine ≃ₗ[𝕜]
       (D₁ : E →ₗ[𝕜] F).detLine ⊗[𝕜] (⨂[𝕜] i, TauCeti.detLine 𝕜 (U i)) :=
   detLineCoprodTensorEquiv D₁ D₃ ≪≫ₗ
     TensorProduct.congr (LinearEquiv.refl 𝕜 _) (TauCeti.detLinePiOrderedEquiv 𝕜 U e).symm
 
-/-- `ContinuousLinearMap.detLineCoprodPiTensorEquiv` followed by the ordered isomorphism
-`⨂ᵢ det (U i) ≃ det (Π i, U i)` is `ContinuousLinearMap.detLineCoprodTensorEquiv`. -/
+/-- {name}`ContinuousLinearMap.detLineCoprodPiTensorEquiv` followed by the ordered isomorphism
+$`\bigotimes_i \det(U(i)) \simeq \det(\Pi i, U(i))` is
+{name}`ContinuousLinearMap.detLineCoprodTensorEquiv`. -/
 theorem congr_detLineCoprodPiTensorEquiv (e : Fin n ≃ κ)
     (t : ((D₁.coprod D₃ : E × ((i : κ) → U i) →L[𝕜] F) :
       E × ((i : κ) → U i) →ₗ[𝕜] F).detLine) :
@@ -365,10 +402,11 @@ theorem congr_detLineCoprodPiTensorEquiv (e : Fin n ≃ κ)
     ← TensorProduct.congr_trans]
   simp
 
-/-- **The permutation law of the ordered free directions.** Listing the factors in the order
-`e (σ 0), …, e (σ (n - 1))` instead of `e 0, …, e (n - 1)` multiplies the identification
-`det (D₁.coprod D₃) ≃ det D₁ ⊗ ⨂ᵢ det (U i)` by the Koszul sign `σ.koszulSign` of the dimensions
-of the factors. -/
+/-- *The permutation law of the ordered free directions.* Listing the factors in the order
+$`e (\sigma 0), \ldots, e (\sigma (n - 1))` instead of $`e 0, \ldots, e (n - 1)` multiplies the
+identification
+$`\det(\operatorname{coprod}(D_1, D_3)) \simeq \det D_1 \otimes \bigotimes_i \det(U(i))` by the
+Koszul sign {name}`Equiv.Perm.koszulSign` of $`\sigma` for the dimensions of the factors. -/
 theorem detLineCoprodPiTensorEquiv_perm_trans (σ : Equiv.Perm (Fin n)) (e : Fin n ≃ κ)
     (t : ((D₁.coprod D₃ : E × ((i : κ) → U i) →L[𝕜] F) :
       E × ((i : κ) → U i) →ₗ[𝕜] F).detLine) :
@@ -382,17 +420,18 @@ theorem detLineCoprodPiTensorEquiv_perm_trans (σ : Equiv.Perm (Fin n)) (e : Fin
       TauCeti.detLinePiOrderedEquiv_symm_perm_trans, TensorProduct.tmul_smul]
   | add a b ha hb => rw [map_add, map_add, ha, hb, smul_add]
 
-/-- **Naturality of the ordered determinant line of an extended operator.** Let
-`e : E × Π i, U i ≃ E' × Π i, V i` and `eF : F ≃ F'` intertwine `D₁.coprod D₃` with
-`D₁'.coprod D₃'`, and let `e` restrict to `eE : E ≃ E'` on `E × 0` and act on the second factor
-by isomorphisms `g i : U i ≃ V i` of the factors. Then transporting determinant lines along
-`(e, eF)` carries the ordered identification `det (D₁.coprod D₃) ≃ det D₁ ⊗ ⨂ᵢ det (U i)` to the
-ordered identification for `D₁'.coprod D₃'` of the same enumeration of the factors, through the
-transport along `(eE, eF)` and the tensor product of the isomorphisms `det (U i) ≃ det (V i)`
-induced by the `g i`.
+/-- *Naturality of the ordered determinant line of an extended operator.* Let
+{lean}`e : E × Π i, U i ≃ E' × Π i, V i` and {lean}`eF : F ≃ F'` intertwine {lean}`D₁.coprod D₃`
+with {lean}`D₁'.coprod D₃'`, and let {lean}`e` restrict to {lean}`eE : E ≃ E'` on $`E \times 0` and
+act on the second factor by isomorphisms $`g i : U i \simeq V i` of the factors. Then transporting
+determinant lines along {lean}`(e, eF)` carries the ordered identification
+$`\det(\operatorname{coprod}(D_1, D_3)) \simeq \det D_1 \otimes \bigotimes_i \det(U(i))` to the
+ordered identification for {lean}`D₁'.coprod D₃'` of the same enumeration of the factors, through
+the transport along {lean}`(eE, eF)` and the tensor product of the isomorphisms
+$`\det(U(i)) \simeq \det(V(i))` induced by the $`g(i)`.
 
-With `eE`, `eF` and the `g i` the identities, this says that the ordered identification does not
-depend on the cutoffs of the extension. -/
+With {lean}`eE`, {lean}`eF` and the $`g(i)` the identities, this says that the ordered
+identification does not depend on the cutoffs of the extension. -/
 theorem detLineCoprodPiTensorEquiv_detLineCongr {E' F' : Type*} [AddCommGroup E'] [Module 𝕜 E']
     [TopologicalSpace E'] [AddCommGroup F'] [Module 𝕜 F'] [TopologicalSpace F'] [ContinuousAdd F']
     {D₁' : E' →L[𝕜] F'} [FiniteDimensional 𝕜 D₁'.ker] [FiniteDimensional 𝕜 (F' ⧸ D₁'.range)]
@@ -424,11 +463,13 @@ theorem detLineCoprodPiTensorEquiv_detLineCongr {E' F' : Type*} [AddCommGroup E'
       LinearEquiv.apply_symm_apply]
   | add a b ha hb => rw [map_add, map_add, map_add, ha, hb, map_add]
 
-/-- **Changing the directions of an extension by a shear, ordered form.** Let
-`L : Π i, U i →L[𝕜] E`, and let `D₃'` be directions with `(D₁.coprod D₃') ∘ shear L = D₁.coprod D₃`.
-For every enumeration `e` of the factors, transport of determinant lines along the shear
-`(x, l) ↦ (x + L l, l)` and the identity of `F`, followed by the ordered identification
-`det (D₁.coprod D₃') ≃ det D₁ ⊗ ⨂ᵢ det (U i)`, is the ordered identification for `D₁.coprod D₃`. -/
+/-- *Changing the directions of an extension by a shear, ordered form.* Let
+{lean}`L : Π i, U i →L[𝕜] E`, and let {lean}`D₃'` be directions with
+$`\operatorname{coprod}(D_1, D_3') \circ \operatorname{shear}(L) = \operatorname{coprod}(D_1, D_3)`.
+For every enumeration {lean}`e` of the factors, transport of determinant lines along the shear
+$`(x, l) \mapsto (x + L l, l)` and the identity of {lean}`F`, followed by the ordered identification
+$`\det(\operatorname{coprod}(D_1, D_3')) \simeq \det D_1 \otimes \bigotimes_i \det(U(i))`, is the
+ordered identification for {lean}`D₁.coprod D₃`. -/
 theorem detLineCongr_shearEquiv_trans_detLineCoprodPiTensorEquiv [IsTopologicalAddGroup E]
     {D₃' : ((i : κ) → U i) →L[𝕜] F} (L : ((i : κ) → U i) →L[𝕜] E)
     (h : (D₁.coprod D₃').comp (L.shearEquiv : E × ((i : κ) → U i) →L[𝕜] E × ((i : κ) → U i)) =

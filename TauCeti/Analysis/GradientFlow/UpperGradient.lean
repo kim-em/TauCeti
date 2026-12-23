@@ -10,50 +10,57 @@ public import TauCeti.Analysis.GradientFlow.Slope
 public import TauCeti.Data.EReal.Operations
 public import TauCeti.MeasureTheory.Function.MetricDerivative.Basic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong upper gradients
 
-A function `g : X → [0, ∞]` is a *strong upper gradient* of an energy `φ : X → EReal` on a metric
-space if along every absolutely continuous curve `γ` the energy varies by at most the integral of
-`g` against the metric speed:
+A function $`g : X \to [0, \infty]` is a _strong upper gradient_ of an energy $`\varphi : X \to`
+{name}`EReal` on a metric space if along every absolutely continuous curve $`\gamma` the energy
+varies by at most the integral of $`g` against the metric speed:
 
-`|φ (γ b) - φ (γ a)| ≤ ∫_a^b g (γ r) |γ'|(r) dr`.
+$`|\varphi(\gamma(b)) - \varphi(\gamma(a))| \le \int_a^b g(\gamma(r)) \, |\gamma'|(r) \, dr`.
 
 Upper gradients replace the norm of the gradient in the theory of gradient flows in metric spaces
 of Ambrosio–Gigli–Savaré: curves of maximal slope and the energy-dissipation inequality are stated
-with respect to an upper gradient, and the descending slope `TauCeti.descendingSlope` is the
+with respect to an upper gradient, and the descending slope {name}`TauCeti.descendingSlope` is the
 canonical candidate.
 
 ## Main definitions
 
-* `TauCeti.IsStrongUpperGradient φ g`: `g` is a strong upper gradient of `φ`.
+* {forward_lean (ns := TauCeti)}`IsStrongUpperGradient φ g`: $`g` is a strong upper gradient
+  of $`\varphi`.
 
 ## Main results
 
-* the **chain rule inequality** `|(f ∘ γ)'(t)| ≤ |∂f|(γ t) |γ'|(t)` at every time where `f ∘ γ` is
-  differentiable and the right-hand side is not of the form `0 · ∞`, comparing the derivative of a
-  real function along a curve with its descending slope and the metric derivative of the curve
-  (`HasDerivAt.enorm_le_descendingSlope_mul_metricDerivative`);
+* the *chain rule inequality* $`|(f \circ \gamma)'(t)| \le |\partial f|(\gamma t) |\gamma'|(t)` at
+  every time where $`f \circ \gamma` is differentiable and the right-hand side is not of the form
+  $`0 \cdot \infty`, comparing the derivative of a real function along a curve with its descending
+  slope and the metric derivative of the curve
+  ({forward}`HasDerivAt.enorm_le_descendingSlope_mul_metricDerivative`);
 * the descending slope of a locally Lipschitz function is a strong upper gradient
-  (`LocallyLipschitz.isStrongUpperGradient_descendingSlope`);
-* for a real function with strong upper gradient `g`, the bound
-  `|f (γ a) - f (γ b)| ≤ ∫ g (γ r) |γ'|(r) dr` (`TauCeti.IsStrongUpperGradient.edist_le_lintegral`),
-  so that along an absolutely continuous curve on which `g (γ r) |γ'|(r)` is integrable the function
-  is absolutely continuous
-  (`TauCeti.IsStrongUpperGradient.absolutelyContinuousOnInterval_comp`).
+  ({forward}`LocallyLipschitz.isStrongUpperGradient_descendingSlope`);
+* for a real function with strong upper gradient $`g`, the bound
+  $`|f(\gamma(a)) - f(\gamma(b))| \le \int g(\gamma(r)) \, |\gamma'|(r) \, dr`
+  ({forward}`TauCeti.IsStrongUpperGradient.edist_le_lintegral`), so that along an absolutely
+  continuous curve on which $`g (\gamma r) |\gamma'|(r)` is integrable the function is absolutely
+  continuous ({forward}`TauCeti.IsStrongUpperGradient.absolutelyContinuousOnInterval_comp`).
 
 ## Implementation notes
 
-Since `φ` takes values in `EReal`, the absolute value of a difference is replaced by the two
-one-sided inequalities `φ (γ a) ≤ φ (γ b) + ∫ ...` and `φ (γ b) ≤ φ (γ a) + ∫ ...`; the definition
-states the first for every absolutely continuous curve on `[a, b]`, and the second follows by
-exchanging `a` and `b`. When the integral is finite this is exactly the two-sided bound, and it
-forces `φ (γ a) = ⊤` exactly when `φ (γ b) = ⊤`.
+Since $`\varphi` takes values in {name}`EReal`, the absolute value of a difference is replaced by
+the two one-sided inequalities $`\varphi(\gamma(a)) \le \varphi(\gamma(b)) + \int \cdots` and
+$`\varphi(\gamma(b)) \le \varphi(\gamma(a)) + \int \cdots`; the definition states the first for
+every absolutely continuous curve on $`[a, b]`, and the second follows by exchanging $`a` and $`b`.
+When the integral is finite this is exactly the two-sided bound, and it forces
+$`\varphi(\gamma(a)) = \top` exactly when $`\varphi(\gamma(b)) = \top`.
 
-The integral is the lower Lebesgue integral `lintegral`, which is defined for every function.
-Ambrosio–Gigli–Savaré require `g ∘ γ` to be Borel so that the integral makes sense; for a Borel
-`g` the two definitions agree, since `γ` is continuous.
+The integral is the lower Lebesgue integral {name (full := MeasureTheory.lintegral)}`lintegral`,
+which is defined for every function. Ambrosio–Gigli–Savaré require $`g \circ \gamma` to be Borel so
+that the integral makes sense; for a Borel $`g` the two definitions agree, since $`\gamma` is
+continuous.
 
 ## References
 
@@ -74,10 +81,11 @@ section PseudoMetricSpace
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- `g` is a *strong upper gradient* of the energy `φ` if for every curve `γ` absolutely continuous
-on `[a, b]`, `φ (γ a) ≤ φ (γ b) + ∫⁻ r in Ι a b, g (γ r) * |γ'|(r)`. Exchanging `a` and `b` gives
-the reverse inequality, so for a finite integral this is the bound
-`|φ (γ b) - φ (γ a)| ≤ ∫ g (γ r) |γ'|(r) dr`. -/
+/-- {lean}`g` is a _strong upper gradient_ of the energy {lean}`φ` if for every curve $`\gamma`
+absolutely continuous on $`[a, b]`,
+$`\varphi(\gamma(a)) \le \varphi(\gamma(b)) + \int^{-}_{r \in \mathrm{I}(a, b)} g(\gamma(r)) \cdot |\gamma'|(r)`.
+Exchanging $`a` and $`b` gives the reverse inequality, so for a finite integral this is the bound
+$`|\varphi(\gamma(b)) - \varphi(\gamma(a))| \le \int g(\gamma(r)) \, |\gamma'|(r) \, dr`. -/
 def IsStrongUpperGradient (φ : X → EReal) (g : X → ℝ≥0∞) : Prop :=
   ∀ ⦃γ : ℝ → X⦄ ⦃a b : ℝ⦄, AbsolutelyContinuousOnInterval γ a b →
     φ (γ a) ≤ φ (γ b) + ∫⁻ r in Ι a b, g (γ r) * metricDerivative γ r
@@ -90,8 +98,10 @@ theorem isStrongUpperGradient_iff :
       φ (γ a) ≤ φ (γ b) + ∫⁻ r in Ι a b, g (γ r) * metricDerivative γ r :=
   Iff.rfl
 
-/-- Along a curve `γ` absolutely continuous on `[a, b]`, an energy with strong upper gradient `g`
-satisfies `φ (γ a) ≤ φ (γ b) + ∫⁻ r in Ι a b, g (γ r) * |γ'|(r)`. -/
+/-- Along a curve {lean}`γ` absolutely continuous on $`[a, b]`, an energy with strong upper gradient
+{lean}`g` satisfies
+$`\varphi(\gamma(a)) \le \varphi(\gamma(b)) + \int^{-}_{r \in \mathrm{I}(a, b)} g(\gamma(r)) \cdot |\gamma'|(r)`.
+-/
 theorem IsStrongUpperGradient.le_add_lintegral (hg : IsStrongUpperGradient φ g) {γ : ℝ → X}
     {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b) :
     φ (γ a) ≤ φ (γ b) + ∫⁻ r in Ι a b, g (γ r) * metricDerivative γ r :=
@@ -103,8 +113,10 @@ theorem IsStrongUpperGradient.mono (hg : IsStrongUpperGradient φ g) (hgg' : ∀
   (hg hγ).trans <| add_le_add_right (EReal.coe_ennreal_le_coe_ennreal_iff.2 <|
     lintegral_mono fun _ ↦ mul_le_mul_left (hgg' _) _) _
 
-/-- For a real function `f` with strong upper gradient `g` and a curve `γ` absolutely continuous on
-`[a, b]`, `|f (γ a) - f (γ b)| ≤ ∫⁻ r in Ι a b, g (γ r) * |γ'|(r)`. -/
+/-- For a real function {lean}`f` with strong upper gradient {lean}`g` and a curve {lean}`γ`
+absolutely continuous on $`[a, b]`,
+$`|f(\gamma(a)) - f(\gamma(b))| \le \int^{-}_{r \in \mathrm{I}(a, b)} g(\gamma(r)) \cdot |\gamma'|(r)`.
+-/
 theorem IsStrongUpperGradient.edist_le_lintegral {f : X → ℝ}
     (hg : IsStrongUpperGradient (fun x ↦ (f x : EReal)) g) {γ : ℝ → X} {a b : ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) :
@@ -117,9 +129,9 @@ theorem IsStrongUpperGradient.edist_le_lintegral {f : X → ℝ}
   rw [edist_dist, Real.dist_eq, ← ENNReal.ofReal_toReal hI]
   exact ENNReal.ofReal_le_ofReal (abs_sub_le_iff.2 ⟨by linarith, by linarith⟩)
 
-/-- Along an absolutely continuous curve `γ` on `[a, b]` with
-`∫⁻ r in Ι a b, g (γ r) * |γ'|(r) < ∞`, a real function with strong upper gradient `g` is absolutely
-continuous on `[a, b]`. -/
+/-- Along an absolutely continuous curve {lean}`γ` on $`[a, b]` with
+$`\int^{-}_{r \in \mathrm{I}(a, b)} g(\gamma(r)) \cdot |\gamma'|(r) < \infty`, a real function with
+strong upper gradient {lean}`g` is absolutely continuous on $`[a, b]`. -/
 theorem IsStrongUpperGradient.absolutelyContinuousOnInterval_comp {f : X → ℝ}
     (hg : IsStrongUpperGradient (fun x ↦ (f x : EReal)) g) {γ : ℝ → X} {a b : ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ a b)
@@ -134,8 +146,9 @@ section EMetricSpace
 
 variable {X : Type*} [EMetricSpace X]
 
-/-- If `γ` is continuous at `t`, the rates of decrease of `f` from `γ t` to `γ u` have upper limit
-at most the descending slope of `f` at `γ t` as `u → t`. -/
+/-- If {lean}`γ` is continuous at {lean}`t`, the rates of decrease of {lean}`f` from {lean}`γ t` to
+$`\gamma u` have upper limit at most the descending slope of {lean}`f` at {lean}`γ t` as $`u \to t`.
+-/
 private lemma limsup_ofReal_sub_div_edist_le_descendingSlope {f : X → ℝ} {γ : ℝ → X} {t : ℝ}
     (hγ : ContinuousAt γ t) :
     limsup (fun u ↦ ENNReal.ofReal (f (γ t) - f (γ u)) / edist (γ t) (γ u)) (𝓝[≠] t) ≤
@@ -149,9 +162,10 @@ private lemma limsup_ofReal_sub_div_edist_le_descendingSlope {f : X → ℝ} {γ
     _ ≤ _ := max_le (descendingSlope_coe f (γ t)).ge <|
       limsup_le_of_le (h := eventually_pure.2 (by simp [Q]))
 
-/-- **Chain rule inequality** for the descending slope: if `f ∘ γ` has derivative `D` at `t`, then
-`|D| ≤ |∂f|(γ t) * |γ'|(t)`. The hypotheses `h₀` and `htop` exclude the products `0 * ∞` and
-`∞ * 0`, for which the inequality can fail. -/
+/-- *Chain rule inequality* for the descending slope: if $`f \circ \gamma` has derivative {lean}`D`
+at {lean}`t`, then $`|D| \le |\partial f|(\gamma(t)) \cdot |\gamma'|(t)`. The hypotheses {lean}`h₀`
+and {lean}`htop` exclude the products $`0 \cdot \infty` and $`\infty \cdot 0`, for which the
+inequality can fail. -/
 theorem _root_.HasDerivAt.enorm_le_descendingSlope_mul_metricDerivative {f : X → ℝ} {γ : ℝ → X}
     {t D : ℝ} (hD : HasDerivAt (fun r ↦ f (γ r)) D t)
     (h₀ : descendingSlope (fun x ↦ (f x : EReal)) (γ t) ≠ 0 ∨ metricDerivative γ t ≠ ∞)
@@ -195,8 +209,8 @@ section MetricSpace
 variable {X : Type*} [MetricSpace X]
 
 /-- The descending slope of a locally Lipschitz function is a strong upper gradient: along every
-absolutely continuous curve `γ` on `[a, b]`,
-`|f (γ b) - f (γ a)| ≤ ∫ |∂f|(γ r) |γ'|(r) dr`. -/
+absolutely continuous curve {lean}`γ` on $`[a, b]`,
+$`|f(\gamma(b)) - f(\gamma(a))| \le \int |\partial f|(\gamma(r)) \, |\gamma'|(r) \, dr`. -/
 theorem _root_.LocallyLipschitz.isStrongUpperGradient_descendingSlope {f : X → ℝ}
     (hf : LocallyLipschitz f) :
     IsStrongUpperGradient (fun x ↦ (f x : EReal)) (descendingSlope fun x ↦ (f x : EReal)) := by

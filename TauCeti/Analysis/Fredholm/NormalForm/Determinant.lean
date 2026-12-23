@@ -12,73 +12,79 @@ public import Mathlib.Basic.Sign.Basic
 import Mathlib.Topology.Instances.Sign
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of zeros under the Lyapunov–Schmidt reduction
 
-Let `f : E → E` be a `C¹` map of a finite-dimensional real normed space whose derivative at `a`
-is `T`, and fix a Fredholm package for `T`: splittings `E = X₁ ⊕ X₀` of the domain, with `X₀` the
-kernel, and `E = Y₁ ⊕ Y₀` of the codomain, with `Y₁` the range. In the normal-form chart `Φ` of
-`TauCeti.Analysis.Fredholm.NormalForm.Basic`, `f` reads `y ↦ y.1 + q y` with the obstruction
-`q` valued in `Y₀`. Writing `v = v₁ + v₀`, the solutions of `f x = v` near `a` are the
-solutions of `q (v₁, z) = v₀` for the finite-dimensional *obstruction slice*
-`z ↦ q (v₁, z) : X₀ → Y₀`
-(`ContinuousLinearMap.FredholmPackage.apply_normalFormOpenPartialHomeomorph_symm_eq_iff`). This is
-the Lyapunov–Schmidt reduction. This file shows that it is an *oriented* correspondence: up to
-one sign fixed at the base point, a solution of `f x = v` and the corresponding solution of
-`q (v₁, z) = v₀` have the same Jacobian sign.
+Let $`f : E \to E` be a $`C^1` map of a finite-dimensional real normed space whose derivative at
+$`a` is $`T`, and fix a Fredholm package for $`T`: splittings $`E = X_1 \oplus X_0` of the domain,
+with $`X_0` the kernel, and $`E = Y_1 \oplus Y_0` of the codomain, with $`Y_1` the range. In the
+normal-form chart $`\Phi` of {module}`TauCeti.Analysis.Fredholm.NormalForm.Basic`, $`f` reads
+$`y \mapsto y_1 + q(y)` with the obstruction $`q` valued in $`Y_0`. Writing $`v = v_1 + v_0`, the
+solutions of $`f(x) = v` near $`a` are the solutions of $`q (v_1, z) = v_0` for the
+finite-dimensional _obstruction slice_ $`z \mapsto q (v_1, z) : X_0 \to Y_0`
+({name}`ContinuousLinearMap.FredholmPackage.apply_normalFormOpenPartialHomeomorph_symm_eq_iff`).
+This is the Lyapunov–Schmidt reduction. This file shows that it is an _oriented_ correspondence: up
+to one sign fixed at the base point, a solution of $`f(x) = v` and the corresponding solution of
+$`q (v_1, z) = v_0` have the same Jacobian sign.
 
-Since `X₀` and `Y₀` have the same dimension, Jacobians of the slice become determinants once an
-identification `ι : Y₀ ≃ X₀` is chosen, as an orientation of a determinant line would be chosen.
-With `Θ = (proj₁, ι ∘ proj₀) : E ≃ Y₁ × X₀` (`ContinuousLinearMap.FredholmPackage.codomainEquiv`),
-the derivative of `Θ ∘ f ∘ Φ⁻¹` is block lower triangular, with diagonal blocks the identity of
-`Y₁` and `ι ∘ S`, where `S` is the derivative of the slice. Hence
+Since $`X_0` and $`Y_0` have the same dimension, Jacobians of the slice become determinants once an
+identification $`\iota : Y_0 \simeq X_0` is chosen, as an orientation of a determinant line would be
+chosen. With
+$`\Theta = (\operatorname{proj}_1, \iota \circ \operatorname{proj}_0) : E \simeq Y_1 \times X_0`
+({forward}`ContinuousLinearMap.FredholmPackage.codomainEquiv`), the derivative of
+$`\Theta \circ f \circ \Phi^{-1}` is block lower triangular, with diagonal blocks the identity of
+$`Y_1` and $`\iota \circ S`, where $`S` is the derivative of the slice. Hence
 
-`det Df(Φ⁻¹ y) · det (DΦ⁻¹(y) ∘ Θ) = det (ι ∘ S)`
+$`\det Df(\Phi^{-1}(y)) \cdot \det(D\Phi^{-1}(y) \circ \Theta) = \det(\iota \circ S)`
 
-at every point of the chart
-(`ContinuousLinearMap.FredholmPackage.det_fderiv_mul_det_eq`, from the block determinant formula
-`LinearMap.det_eq_det_snd_comp_comp_inr`). The middle factor depends continuously on `y` and is
-nonzero at the base point, where `DΦ⁻¹` is the linear normal-form coordinate change. So near the
-base point its sign is the **reduction sign** `ContinuousLinearMap.FredholmPackage.reductionSign`,
-which depends only on the Fredholm package and `ι`, and
+at every point of the chart ({forward}`ContinuousLinearMap.FredholmPackage.det_fderiv_mul_det_eq`,
+from the block determinant formula {name}`LinearMap.det_eq_det_snd_comp_comp_inr`). The middle
+factor depends continuously on $`y` and is nonzero at the base point, where $`D\Phi^{-1}` is the
+linear normal-form coordinate change. So near the base point its sign is the *reduction sign*
+{forward}`ContinuousLinearMap.FredholmPackage.reductionSign`, which depends only on the Fredholm
+package and $`\iota`, and
 
-`sign det Df(Φ⁻¹ y) = reductionSign ι · sign det (ι ∘ S)`
+$`\operatorname{sign} \det Df(\Phi^{-1}(y)) = \operatorname{reductionSign}(\iota) \cdot \operatorname{sign} \det(\iota \circ S)`
 
-(`ContinuousLinearMap.FredholmPackage.eventually_sign_det_fderiv_eq`). Summing over solutions,
-the signed count of the solutions of `f x = v` in a fixed neighbourhood of `a` is the reduction
-sign times the signed count of the solutions of `q (v₁, z) = v₀`, for every `v`
-(`ContinuousLinearMap.FredholmPackage.exists_mem_nhds_finsum_sign_det_eq`).
+({forward}`ContinuousLinearMap.FredholmPackage.eventually_sign_det_fderiv_eq`). Summing over
+solutions, the signed count of the solutions of $`f(x) = v` in a fixed neighbourhood of $`a` is the
+reduction sign times the signed count of the solutions of $`q (v_1, z) = v_0`, for every $`v`
+({forward}`ContinuousLinearMap.FredholmPackage.exists_mem_nhds_finsum_sign_det_eq`).
 
-In Taubes's construction of the weighted count of pseudoholomorphic curves, the deformation
-problem near a degenerate curve is reduced in this way to a finite-dimensional obstruction map
-between the kernel and the cokernel of the linearized operator. Births and deaths of curves, and
-the local degrees of covered tori, are then read off the obstruction map. There the problem is
-infinite-dimensional, and orientations are transported by the analogous correspondence with
-Jacobian signs replaced by orientations of the Fredholm determinant line; this file proves only
-the finite-dimensional case. The fold and pitchfork models of
-`TauCeti.Analysis.Calculus.Bifurcation` describe the one-dimensional obstruction maps that arise.
+In Taubes's construction of the weighted count of pseudoholomorphic curves, the deformation problem
+near a degenerate curve is reduced in this way to a finite-dimensional obstruction map between the
+kernel and the cokernel of the linearized operator. Births and deaths of curves, and the local
+degrees of covered tori, are then read off the obstruction map. There the problem is
+infinite-dimensional, and orientations are transported by the analogous correspondence with Jacobian
+signs replaced by orientations of the Fredholm determinant line; this file proves only the
+finite-dimensional case. The fold and pitchfork models of
+{module -checked}`TauCeti.Analysis.Calculus.Bifurcation` describe the one-dimensional obstruction
+maps that arise.
 
 ## Main definitions
 
-* `ContinuousLinearMap.FredholmPackage.codomainEquiv`: the identification `Θ` of the codomain
-  with the normal-form coordinate space determined by `ι : Y₀ ≃ X₀`.
-* `ContinuousLinearMap.FredholmPackage.reductionSign`: the sign of `det (Φ₀⁻¹ ∘ Θ)`, with `Φ₀` the
-  linear normal-form coordinate change.
+* {forward}`ContinuousLinearMap.FredholmPackage.codomainEquiv`: the identification $`\Theta` of the
+  codomain with the normal-form coordinate space determined by $`\iota : Y_0 \simeq X_0`.
+* {forward}`ContinuousLinearMap.FredholmPackage.reductionSign`: the sign of
+  $`\det (\Phi_0^{-1} \circ \Theta)`, with $`\Phi_0` the linear normal-form coordinate change.
 
 ## Main results
 
-* `ContinuousLinearMap.FredholmPackage.det_fderiv_mul_det_eq`: the Jacobian identity above.
-* `ContinuousLinearMap.FredholmPackage.eventually_sign_det_fderiv_eq`: near the base point, the
-  Jacobian sign of `f` is the reduction sign times that of the obstruction slice.
-* `ContinuousLinearMap.FredholmPackage.exists_mem_nhds_finsum_sign_det_eq`: the signed counts of
-  solutions agree up to the reduction sign.
+* {forward}`ContinuousLinearMap.FredholmPackage.det_fderiv_mul_det_eq`: the Jacobian identity above.
+* {forward}`ContinuousLinearMap.FredholmPackage.eventually_sign_det_fderiv_eq`: near the base point,
+  the Jacobian sign of $`f` is the reduction sign times that of the obstruction slice.
+* {forward}`ContinuousLinearMap.FredholmPackage.exists_mem_nhds_finsum_sign_det_eq`: the signed
+  counts of solutions agree up to the reduction sign.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society, 2012, Appendix A.
 -/
 
@@ -97,10 +103,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {T : E →L[𝕜] F} (pkg : T.FredholmPackage)
 
-/-- The identification of the codomain `F = Y₁ ⊕ Y₀` of a Fredholm package with the normal-form
-coordinate space `Y₁ × X₀`, using a chosen linear equivalence `ι : Y₀ ≃ X₀` from the
-complement of the range to the complement of the essential domain summand. Here `Y₁` is the
-range of `T`, so `Y₀` is a cokernel and `X₀` the kernel. -/
+/-- The identification of the codomain $`F = Y_1 \oplus Y_0` of a Fredholm package with the
+normal-form coordinate space $`Y_1 \times X_0`, using a chosen linear equivalence
+$`\iota : Y_0 \simeq X_0` from the complement of the range to the complement of the essential domain
+summand. Here $`Y_1` is the range of {lean}`T`, so $`Y_0` is a cokernel and $`X_0` the kernel. -/
 def codomainEquiv (ι : pkg.decCodom.X₀ ≃ₗ[𝕜] pkg.decDom.X₀) :
     F ≃ₗ[𝕜] pkg.decCodom.X₁ × pkg.decDom.X₀ :=
   (Submodule.prodEquivOfIsCompl _ _ pkg.decCodom.isTopCompl.isCompl).symm.trans
@@ -124,11 +130,12 @@ end CodomainEquiv
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {T : E →L[ℝ] E} (pkg : T.FredholmPackage)
 
-/-- The **reduction sign** of a Fredholm package with index-zero identification
-`ι : Y₀ ≃ X₀`: the sign of the determinant of `Φ₀⁻¹ ∘ Θ`, where `Φ₀ = pkg.normalFormEquivL` is
-the linear normal-form coordinate change and `Θ = pkg.codomainEquiv ι`. It is the fixed sign
-relating the Jacobian of a map to the Jacobian of its finite-dimensional obstruction slice
-(`ContinuousLinearMap.FredholmPackage.eventually_sign_det_fderiv_eq`). -/
+/-- The *reduction sign* of a Fredholm package with index-zero identification
+$`\iota : Y_0 \simeq X_0`: the sign of the determinant of $`\Phi_0^{-1} \circ \Theta`, where
+$`\Phi_0 =` {lean}`pkg.normalFormEquivL` is the linear normal-form coordinate change and $`\Theta =`
+{lean}`pkg.codomainEquiv ι`. It is the fixed sign relating the Jacobian of a map to the Jacobian of
+its finite-dimensional obstruction slice
+({forward}`ContinuousLinearMap.FredholmPackage.eventually_sign_det_fderiv_eq`). -/
 def reductionSign (ι : pkg.decCodom.X₀ ≃ₗ[ℝ] pkg.decDom.X₀) : SignType :=
   SignType.sign (LinearMap.det
     ((pkg.normalFormEquivL.symm : (pkg.decCodom.X₁ × pkg.decDom.X₀) →L[ℝ] E).toLinearMap ∘ₗ
@@ -150,15 +157,18 @@ variable {f : E → E} {a : E}
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Jacobians under the Lyapunov–Schmidt reduction.** Let `Φ` be the normal-form chart of `f`
-at `a`, in which `f` reads `y ↦ y.1 + q y`, and let `S = D_z q(y.1, ·)` be the derivative of the
-obstruction slice. At a point `y` of the chart's target where `Φ⁻¹` is differentiable, and `f` is
-differentiable at `Φ⁻¹ y`,
+/-- *Jacobians under the Lyapunov–Schmidt reduction.* Let $`\Phi` be the normal-form chart of
+{lean}`f` at {lean}`a`, in which {lean}`f` reads $`y \mapsto y_1 + q(y)`, and let
+$`S = D_z q(y_1, \cdot)` be the derivative of the obstruction slice. At a point {lean}`y` of the
+chart's target where $`\Phi^{-1}` is differentiable, and {lean}`f` is differentiable at
+$`\Phi^{-1} y`,
 
-`det Df(Φ⁻¹ y) · det (DΦ⁻¹(y) ∘ Θ) = det (ι ∘ S)`,
+$`\det Df(\Phi^{-1}(y)) \cdot \det(D\Phi^{-1}(y) \circ \Theta) = \det(\iota \circ S)`,
 
-with `Θ = pkg.codomainEquiv ι`. In the coordinates `Θ` of the codomain the derivative of
-`f ∘ Φ⁻¹` is block lower triangular with diagonal blocks `id` and `ι ∘ S`. -/
+with $`\Theta =` {lean}`pkg.codomainEquiv ι`. In the coordinates $`\Theta` of the codomain the
+derivative of $`f \circ \Phi^{-1}` is block lower triangular with diagonal blocks {name}`id` and
+$`\iota \circ S`.
+-/
 theorem det_fderiv_mul_det_eq (hT : HasStrictFDerivAt f T a)
     (ι : pkg.decCodom.X₀ ≃ₗ[ℝ] pkg.decDom.X₀) {y : pkg.decCodom.X₁ × pkg.decDom.X₀}
     (hy : y ∈ (pkg.normalFormOpenPartialHomeomorph hT).target)
@@ -204,8 +214,9 @@ theorem det_fderiv_mul_det_eq (hT : HasStrictFDerivAt f T a)
   rw [← hdiag, ← LinearMap.det_eq_det_snd_comp_comp_inr htri, hconj, LinearMap.det_conj,
     LinearMap.det_comp]
 
-/-- Near the base coordinate of the chart of a `C¹` map, `det (DΦ⁻¹(y) ∘ Θ)` has the reduction
-sign: at the base coordinate `DΦ⁻¹` is the linear normal-form coordinate change. -/
+/-- Near the base coordinate of the chart of a $`C^1` map, $`\det(D\Phi^{-1}(y) \circ \Theta)` has
+the reduction sign: at the base coordinate $`D\Phi^{-1}` is the linear normal-form coordinate
+change. -/
 private theorem eventually_sign_det_fderiv_symm_comp_codomainEquiv (hT : HasStrictFDerivAt f T a)
     (hf : ContDiffAt ℝ 1 f a) (ι : pkg.decCodom.X₀ ≃ₗ[ℝ] pkg.decDom.X₀) :
     ∀ᶠ y in 𝓝 (pkg.decCodom.proj (f a), (0 : pkg.decDom.X₀)),
@@ -239,14 +250,15 @@ private theorem eventually_sign_det_fderiv_symm_comp_codomainEquiv (hT : HasStri
     ((isOpen_discrete {SignType.sign (c y₀)}).mem_nhds rfl)] with y hy
   rwa [← hc_eq]
 
-/-- **Signs of the Jacobian under the Lyapunov–Schmidt reduction.** Let `f` be `C¹` at `a`, with
-derivative `T` and a Fredholm package for `T`, and let `ι : Y₀ ≃ X₀` identify the complement of
-the range with the kernel. Near the normal-form coordinate of `a`, the obstruction slice
-`z ↦ q (y.1, z)` is differentiable and the sign of the Jacobian of `f` at `Φ⁻¹ y` is the fixed
-sign `pkg.reductionSign ι` times the sign of the Jacobian of `ι ∘ q (y.1, ·)` at `y.2`. In
-particular `Φ⁻¹ y` is a nondegenerate point of `f` exactly when `y.2` is a nondegenerate point of
-the slice, and nondegenerate zeros of `f` near `a` carry the signs of the corresponding zeros of
-the slice, all multiplied by one sign. -/
+/-- *Signs of the Jacobian under the Lyapunov–Schmidt reduction.* Let {lean}`f` be $`C^1` at
+{lean}`a`, with derivative {lean}`T` and a Fredholm package for {lean}`T`, and let
+$`\iota : Y_0 \simeq X_0` identify the complement of the range with the kernel. Near the normal-form
+coordinate of {lean}`a`, the obstruction slice $`z \mapsto q(y_1, z)` is differentiable and the sign
+of the Jacobian of {lean}`f` at $`\Phi^{-1} y` is the fixed sign {lean}`pkg.reductionSign ι` times
+the sign of the Jacobian of $`\iota \circ q(y_1, \cdot)` at $`y_2`. In particular $`\Phi^{-1} y` is
+a nondegenerate point of {lean}`f` exactly when $`y_2` is a nondegenerate point of the slice, and
+nondegenerate zeros of {lean}`f` near {lean}`a` carry the signs of the corresponding zeros of the
+slice, all multiplied by one sign. -/
 theorem eventually_sign_det_fderiv_eq (hT : HasStrictFDerivAt f T a) (hf : ContDiffAt ℝ 1 f a)
     (ι : pkg.decCodom.X₀ ≃ₗ[ℝ] pkg.decDom.X₀) :
     ∀ᶠ y in 𝓝 (pkg.decCodom.proj (f a), (0 : pkg.decDom.X₀)),
@@ -274,15 +286,17 @@ theorem eventually_sign_det_fderiv_eq (hT : HasStrictFDerivAt f T a) (hf : ContD
     generalize pkg.reductionSign ι = σ at hσ ⊢
     cases σ <;> simp_all
 
-/-- **Signed counts under the Lyapunov–Schmidt reduction.** Let `f` be `C¹` at `a`, with
-derivative `T`, a Fredholm package for `T` and an identification `ι : Y₀ ≃ X₀`. There is a
-neighbourhood `V` of the normal-form coordinate of `a`, whose image `Φ⁻¹ V` is a neighbourhood
-of `a`, such that for every value `v` the signed count of the solutions of `f x = v` in `Φ⁻¹ V`
-is `pkg.reductionSign ι` times the signed count of the solutions of the finite-dimensional equation
-`q (v₁, z) = v₀` in the slice of `V` over the essential part `v₁` of `v`, where `v₀` is the
-complementary part. Solutions are counted by the signs of the Jacobians of `f` and of
-`ι ∘ q (v₁, ·)`; a degenerate solution contributes `0` on both sides, and if infinitely many
-solutions are nondegenerate, both counts are `0` (the `finsum` convention). -/
+/-- *Signed counts under the Lyapunov–Schmidt reduction.* Let {lean}`f` be $`C^1` at {lean}`a`, with
+derivative {lean}`T`, a Fredholm package for {lean}`T` and an identification
+$`\iota : Y_0 \simeq X_0`. There is a neighbourhood $`V` of the normal-form coordinate of {lean}`a`,
+whose image $`\Phi^{-1} V` is a neighbourhood of {lean}`a`, such that for every value $`v` the
+signed count of the solutions of $`f(x) = v` in $`\Phi^{-1} V` is {lean}`pkg.reductionSign ι` times
+the signed count of the solutions of the finite-dimensional equation $`q (v_1, z) = v_0` in the
+slice of $`V` over the essential part $`v_1` of $`v`, where $`v_0` is the complementary part.
+Solutions are counted by the signs of the Jacobians of {lean}`f` and of
+$`\iota \circ q (v_1, \cdot)`; a degenerate solution contributes $`0` on both sides, and if
+infinitely many solutions are nondegenerate, both counts are $`0` (the {name}`finsum` convention).
+-/
 theorem exists_mem_nhds_finsum_sign_det_eq (hT : HasStrictFDerivAt f T a)
     (hf : ContDiffAt ℝ 1 f a) (ι : pkg.decCodom.X₀ ≃ₗ[ℝ] pkg.decDom.X₀) :
     ∃ V ∈ 𝓝 (pkg.decCodom.proj (f a), (0 : pkg.decDom.X₀)),

@@ -14,6 +14,8 @@ import Mathlib.Topology.Compactness.SigmaCompact
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Stokes
 
+set_option doc.verso true
+
 /-!
 # Global circulation on an actual smooth boundary
 

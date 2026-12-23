@@ -13,47 +13,55 @@ import TauCeti.Analysis.Fredholm.ClosedRange
 import TauCeti.Analysis.Fredholm.SmallPerturbation
 import TauCeti.Analysis.Normed.Operator.ClosedRange
 import TauCeti.Analysis.Normed.Operator.Compact.Estimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of operators with closed range and finite-dimensional kernel
 
-An operator `T : E →L[𝕜] F` between Banach spaces with closed range and finite-dimensional kernel
-is *upper semi-Fredholm*: it is Fredholm exactly when its range moreover has finite codimension.
-Elliptic estimates typically produce exactly this property: Peetre's argument turns an estimate
-`‖x‖ ≤ C ‖T x‖ + ‖K x‖` with `K` compact into closed range and finite-dimensional kernel
-(`ContinuousLinearMap.isClosed_range_of_compact_estimate`), but says nothing about the cokernel.
-This file proves that the property is stable under small perturbations, and that along a
+An operator $`T`, a continuous $`\Bbbk`-linear map from $`E` to $`F`, between Banach spaces with
+closed range and finite-dimensional kernel is _upper semi-Fredholm_: it is Fredholm exactly when its
+range moreover has finite codimension. Elliptic estimates typically produce exactly this property:
+Peetre's argument turns an estimate $`\|x\| \le C \|T x\| + \|K x\|` with $`K` compact into closed
+range and finite-dimensional kernel
+({name}`ContinuousLinearMap.isClosed_range_of_compact_estimate`), but says nothing about the
+cokernel. This file proves that the property is stable under small perturbations, and that along a
 connected family of such operators Fredholmness and the index propagate from a single member.
 
-* **Openness.** If `T` has closed range and finite-dimensional kernel, so has every `S` near `T`,
-  and `dim ker S ≤ dim ker T`
-  (`ContinuousLinearMap.eventually_nhds_finiteDimensional_ker_and_finrank_ker_le`,
-  `ContinuousLinearMap.eventually_nhds_isClosed_range`). The a priori estimate
-  `‖x‖ ≤ C ‖T x‖ + ‖P x‖` of `T`, with `P` a projection onto `ker T`
-  (`ContinuousLinearMap.exists_projection_norm_le`), survives the perturbation as
-  `‖x‖ ≤ 2 C ‖S x‖ + 2 ‖P x‖` as soon as `C ‖S - T‖ ≤ 1 / 2`; the finite-rank projection `P` is
-  compact, so Peetre's argument applies to `S`, and `P` is injective on `ker S`.
-* **Fredholmness is locally constant.** If moreover `F` is a Hilbert space, then every `S` near
-  `T` is Fredholm exactly when `T` is (`ContinuousLinearMap.eventually_nhds_isFredholm_iff`).
+* *Openness.* If $`T` has closed range and finite-dimensional kernel, so has every $`S` near $`T`,
+  and $`\dim \ker S \le \dim \ker T`
+  ({forward}`ContinuousLinearMap.eventually_nhds_finiteDimensional_ker_and_finrank_ker_le`,
+  {forward}`ContinuousLinearMap.eventually_nhds_isClosed_range`). The a priori estimate
+  $`\|x\| \le C \|T x\| + \|P x\|` of $`T`, with $`P` a projection onto $`\ker T`
+  ({name}`ContinuousLinearMap.exists_projection_norm_le`), survives the perturbation as
+  $`\|x\| \le 2 C \|S x\| + 2 \|P x\|` as soon as $`C \|S - T\| \le 1 / 2`; the finite-rank
+  projection $`P` is compact, so Peetre's argument applies to $`S`, and $`P` is injective on
+  $`\ker S`.
+* *Fredholmness is locally constant.* If moreover $`F` is a Hilbert space, then every $`S` near $`T`
+  is Fredholm exactly when $`T` is ({forward}`ContinuousLinearMap.eventually_nhds_isFredholm_iff`).
   Mathlib proves one direction for all Banach spaces
-  (`ContinuousLinearMap.IsFredholm.eventually_nhds`). For the other, let `X = ker P`, a closed
-  complement of `ker T`. On `X` both `T` and `S` are bounded below, `‖x‖ ≤ 2 C ‖S x‖`, and
-  `T X = range T`. A vector `m = S x` of `S X` orthogonal to `range T` satisfies
-  `‖m‖² = re ⟪S x - T x, m⟫ ≤ 2 C ‖S - T‖ ‖m‖²`, so it vanishes when `2 C ‖S - T‖ < 1`. Hence
-  `(range T)ᗮ` injects into `F ⧸ S X`, which is finite-dimensional when `S` is Fredholm since
-  `range S = S X + S (ker T)`. So `range T` has finite codimension and `T` is Fredholm.
-* **Fredholmness from the orthogonal complement.** Into a Hilbert space, an operator with closed
+  ({name (scope := "Mathlib.Analysis.Normed.Operator.Fredholm.Open")}`ContinuousLinearMap.IsFredholm.eventually_nhds`).
+  For the other, let $`X = \ker P`, a closed complement of $`\ker T`. On $`X` both $`T` and $`S` are
+  bounded below, $`\|x\| \le 2 C \|S x\|`, and $`T X = \operatorname{range} T`. A vector $`m = S x`
+  of $`S X` orthogonal to $`\operatorname{range} T` satisfies
+  $`\|m\|^2 = \operatorname{re} \langle S x - T x, m \rangle \le 2 C \|S - T\| \|m\|^2`, so it
+  vanishes when $`2 C \|S - T\| < 1`. Hence $`(\operatorname{range} T)^\perp` injects into
+  $`F / S X`, which is finite-dimensional when $`S` is Fredholm since
+  $`\operatorname{range} S = S X + S(\ker T)`. So $`\operatorname{range} T` has finite codimension
+  and $`T` is Fredholm.
+* *Fredholmness from the orthogonal complement.* Into a Hilbert space, an operator with closed
   range and finite-dimensional kernel is Fredholm once the orthogonal complement of its range is
   finite-dimensional, as the cokernel is isomorphic to that complement
-  (`ContinuousLinearMap.IsFredholm.of_finite_ker_of_isClosed_range_of_finite_orthogonal`).
-* **Connected families.** Along a family `T x` of operators with closed range and
-  finite-dimensional kernel, continuous on a preconnected set `s`, Fredholmness is constant on
-  `s`: if one member is Fredholm, every member is
-  (`ContinuousOn.isFredholm_of_isPreconnected`), since by the previous point the Fredholm members
-  form a relatively clopen subset of `s`. The index, locally constant on Fredholm operators, is
-  then constant on `s` as well (`ContinuousOn.index_eq_of_isPreconnected`). Over a preconnected
-  parameter space, any two members are thus Fredholm together
-  (`Continuous.isFredholm_iff_of_preconnectedSpace`).
+  ({forward}`ContinuousLinearMap.IsFredholm.of_finite_ker_of_isClosed_range_of_finite_orthogonal`).
+* *Connected families.* Along a family $`T x` of operators with closed range and finite-dimensional
+  kernel, continuous on a preconnected set $`s`, Fredholmness is constant on $`s`: if one member is
+  Fredholm, every member is ({forward}`ContinuousOn.isFredholm_of_isPreconnected`), since by the
+  previous point the Fredholm members form a relatively clopen subset of $`s`. The index, locally
+  constant on Fredholm operators, is then constant on $`s` as well
+  ({name (scope := "TauCeti.Analysis.Fredholm.ContinuousFamily")}`ContinuousOn.index_eq_of_isPreconnected`).
+  Over a preconnected parameter space, any two members are thus Fredholm together
+  ({forward}`Continuous.isFredholm_iff_of_preconnectedSpace`).
 
 With the connected-family statement, the Fredholm property of an elliptic operator can be
 obtained from semi-Fredholm estimates without proving the regularity of weak cokernel elements:
@@ -66,9 +74,9 @@ complement makes the comparison of codimensions elementary.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, second edition, Chapter IV, §5.1
+* T. Kato, _Perturbation Theory for Linear Operators_, second edition, Chapter IV, §5.1
   (stability of the nullity, deficiency and index of semi-Fredholm operators).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix A.1.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix A.1.
 -/
 
 public section
@@ -86,8 +94,8 @@ section Banach
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
 /-- The a priori estimate of an operator with closed range and finite-dimensional kernel, with a
-projection `P` into its kernel, persists for every operator `S` near `T`, namely with
-`2 C ‖S - T‖ < 1`, at the cost of a factor `2`. -/
+projection $`P` into its kernel, persists for every operator $`S` near {lean}`T`, namely with
+$`2 C \|S - T\| < 1`, at the cost of a factor $`2`. -/
 private theorem exists_projection_eventually_forall_norm_le {T : E →L[𝕜] F}
     [FiniteDimensional 𝕜 T.ker] (hrange : IsClosed (T.range : Set F)) :
     ∃ (P : E →L[𝕜] E) (C : ℝ), IsIdempotentElem P ∧ (∀ x, P x ∈ T.ker) ∧
@@ -106,9 +114,9 @@ private theorem exists_projection_eventually_forall_norm_le {T : E →L[𝕜] F}
   have hx : C * ‖S - T‖ * ‖x‖ ≤ 1 / 2 * ‖x‖ := by gcongr; linarith
   nlinarith
 
-/-- **Openness of the upper semi-Fredholm operators, kernel part.** Near an operator with closed
+/-- *Openness of the upper semi-Fredholm operators, kernel part.* Near an operator with closed
 range and finite-dimensional kernel, every operator has a finite-dimensional kernel, of dimension
-at most that of `ker T`. -/
+at most that of $`\ker T`. -/
 theorem eventually_nhds_finiteDimensional_ker_and_finrank_ker_le {T : E →L[𝕜] F}
     [FiniteDimensional 𝕜 T.ker] (hrange : IsClosed (T.range : Set F)) :
     ∀ᶠ S in 𝓝 T, FiniteDimensional 𝕜 S.ker ∧ finrank 𝕜 S.ker ≤ finrank 𝕜 T.ker := by
@@ -125,7 +133,7 @@ theorem eventually_nhds_finiteDimensional_ker_and_finrank_ker_le {T : E →L[�
     exact Subtype.ext (norm_le_zero_iff.mp (by simpa using this))
   exact ⟨Module.Finite.of_injective _ hinj, LinearMap.finrank_le_finrank_of_injective hinj⟩
 
-/-- **Openness of the upper semi-Fredholm operators, range part.** Near an operator with closed
+/-- *Openness of the upper semi-Fredholm operators, range part.* Near an operator with closed
 range and finite-dimensional kernel, every operator has closed range. -/
 theorem eventually_nhds_isClosed_range {T : E →L[𝕜] F} [FiniteDimensional 𝕜 T.ker]
     (hrange : IsClosed (T.range : Set F)) : ∀ᶠ S in 𝓝 T, IsClosed (S.range : Set F) := by
@@ -152,7 +160,7 @@ section Hilbert
 
 variable [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Fredholm operators into a Hilbert space.** An operator into a Hilbert space with
+/-- *Fredholm operators into a Hilbert space.* An operator into a Hilbert space with
 finite-dimensional kernel and closed range is Fredholm as soon as the orthogonal complement of its
 range is finite-dimensional: the cokernel is isomorphic to that complement. -/
 theorem IsFredholm.of_finite_ker_of_isClosed_range_of_finite_orthogonal (T : E →L[𝕜] F)
@@ -163,8 +171,8 @@ theorem IsFredholm.of_finite_ker_of_isClosed_range_of_finite_orthogonal (T : E �
     (Module.Finite.equiv (Submodule.quotientEquivOfIsCompl _ _ T.range.isCompl_orthogonal).symm)
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- The image under `S` of the complement `ker P` of `ker T` meets the orthogonal complement of
-`range T` only in `0`, when `S` is close to `T`. -/
+/-- The image under {lean}`S` of the complement $`\ker P` of $`\ker T` meets the orthogonal
+complement of $`\operatorname{range} T` only in $`0`, when {lean}`S` is close to {lean}`T`. -/
 private theorem eq_zero_of_mem_orthogonal_range_of_mem_map {T S : E →L[𝕜] F}
     {P : E →L[𝕜] E} {C : ℝ} (hS : 2 * C * ‖S - T‖ < 1)
     (hest : ∀ x, P x = 0 → ‖x‖ ≤ 2 * C * ‖S x‖) {m : F} (hm : m ∈ T.rangeᗮ)
@@ -183,9 +191,9 @@ private theorem eq_zero_of_mem_orthogonal_range_of_mem_map {T S : E →L[𝕜] F
   have h0 : ‖S x‖ ^ 2 ≤ 0 := by nlinarith [sq_nonneg ‖S x‖]
   simpa using h0
 
-/-- **Fredholmness is locally constant on the upper semi-Fredholm operators** into a Hilbert space.
-Near an operator `T` with closed range and finite-dimensional kernel, an operator is Fredholm
-exactly when `T` is. -/
+/-- *Fredholmness is locally constant on the upper semi-Fredholm operators* into a Hilbert space.
+Near an operator {lean}`T` with closed range and finite-dimensional kernel, an operator is Fredholm
+exactly when {lean}`T` is. -/
 theorem eventually_nhds_isFredholm_iff {T : E →L[𝕜] F} [FiniteDimensional 𝕜 T.ker]
     (hrange : IsClosed (T.range : Set F)) : ∀ᶠ S in 𝓝 T, (IsFredholm S ↔ IsFredholm T) := by
   by_cases hT : IsFredholm T
@@ -222,10 +230,12 @@ end Hilbert
 end ContinuousLinearMap
 
 open ContinuousLinearMap in
-/-- **Fredholmness along a connected family of upper semi-Fredholm operators.** Let `T x` be
+/-- *Fredholmness along a connected family of upper semi-Fredholm operators.* Let {lean}`T x` be
 operators from a Banach space to a Hilbert space with closed range and finite-dimensional kernel,
-depending continuously on `x` in a preconnected set `s`. If one member `T x₀` is Fredholm, then
-every member is. By `ContinuousOn.index_eq_of_isPreconnected` they then all have the same index. -/
+depending continuously on {lean}`x` in a preconnected set {lean}`s`. If one member {lean}`T x₀` is
+Fredholm, then every member is. By
+{name (scope := "TauCeti.Analysis.Fredholm.ContinuousFamily")}`ContinuousOn.index_eq_of_isPreconnected`
+they then all have the same index. -/
 theorem ContinuousOn.isFredholm_of_isPreconnected {𝕜 E F X : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F] [TopologicalSpace X]
@@ -243,10 +253,11 @@ theorem ContinuousOn.isFredholm_of_isPreconnected {𝕜 E F X : Type*} [RCLike �
   simpa [h₀] using hs.constant hφ hx hx₀
 
 open ContinuousLinearMap in
-/-- **Fredholmness over a preconnected parameter space.** Let `T x` be operators from a Banach
+/-- *Fredholmness over a preconnected parameter space.* Let {lean}`T x` be operators from a Banach
 space to a Hilbert space with closed range and finite-dimensional kernel, depending continuously on
-`x` in a preconnected space. Then `T x` is Fredholm if and only if `T y` is. By
-`Continuous.index_eq_of_preconnectedSpace` they then have the same index. -/
+{lean}`x` in a preconnected space. Then {lean}`T x` is Fredholm if and only if {lean}`T y` is. By
+{name (scope := "TauCeti.Analysis.Fredholm.ContinuousFamily")}`Continuous.index_eq_of_preconnectedSpace`
+they then have the same index. -/
 theorem Continuous.isFredholm_iff_of_preconnectedSpace {𝕜 E F X : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F] [TopologicalSpace X]

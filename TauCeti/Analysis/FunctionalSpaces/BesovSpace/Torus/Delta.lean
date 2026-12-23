@@ -12,47 +12,58 @@ import TauCeti.Analysis.Fourier.Torus.SchwartzMultiplier
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus.Continuous
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.Normed.Lp.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Besov regularity of the periodic Dirac mass
 
-Let `φ` be a smooth bump function on `EuclideanSpace ℝ d`. The Dirac mass `δ` at the origin of the
-torus `𝕋ᵈ = UnitAddTorus d` is the periodic distribution all of whose Fourier coefficients equal
-`1`: in the periodic Besov spaces `TauCeti.UnitAddTorus.MemBesov`, which live on formal Fourier
-series, it is the constant sequence `1 : ℤᵈ → ℂ`. Its Littlewood–Paley blocks are the
-trigonometric polynomials `Δⱼ δ = ∑ₙ ψⱼ(n) eₙ`, and their `Lᵖ` norms are of order `2^{jd/p'}`,
-where `1/p + 1/p' = 1`:
+Let $`\varphi` be a smooth bump function on {forward_lean}`EuclideanSpace ℝ d`. The Dirac mass
+$`\delta` at the origin of the torus $`\mathbb{T}^d = \operatorname{UnitAddTorus}(d)` is the
+periodic distribution all of whose Fourier coefficients equal $`1`: in the periodic Besov spaces
+{name}`TauCeti.UnitAddTorus.MemBesov`, which live on formal Fourier series, it is the constant
+sequence $`1 : \mathbb{Z}^d \to \mathbb{C}`. Its Littlewood–Paley blocks are the trigonometric
+polynomials $`\Delta_j \delta = \sum_n \psi_j(n) e_n`, and their $`L^p` norms are of order
+$`2^{jd/p'}`, where $`1/p + 1/p' = 1`:
 
-* **Upper bound.** By Poisson summation `Δⱼ δ` is the periodization of the kernel `𝓕⁻ ψⱼ` on `ℝᵈ`,
-  so `‖Δⱼ δ‖₁ ≤ ‖𝓕⁻ ψⱼ‖_{L¹(ℝᵈ)}`, which is bounded uniformly in `j`. Bernstein's inequality from
-  `L¹` to `Lᵖ` then gives `‖Δⱼ δ‖_p ≤ C 2^{jd/p'}`.
-* **Lower bound.** The value of `Δⱼ δ` at the origin is `∑ₙ ψⱼ(n)`. For a bump function whose
-  pieces are nonnegative and equal to `1` on dyadic annuli of thickness proportional to their
-  radius, this sum is at least the number of lattice points in such an annulus, of order
-  `2^{jd}`. Bernstein's inequality from `Lᵖ` to `L^∞` costs the factor `2^{jd/p}`, so
-  `‖Δⱼ δ‖_p ≥ c 2^{jd/p'}` for large `j`. Membership in a periodic Besov space does not depend on
-  the bump function (`TauCeti.UnitAddTorus.MemBesov.of_bump`), so one such bump function suffices.
+* *Upper bound.* By Poisson summation $`\Delta_j \delta` is the periodization of the kernel
+  $`\mathcal{F}^- \psi_j` on $`\mathbb{R}^d`, so
+  $`\|\Delta_j \delta\|_1 \le \|\mathcal{F}^- \psi_j\|_{L^1(\mathbb{R}^d)}`, which is bounded
+  uniformly in $`j`. Bernstein's inequality from $`L^1` to $`L^p` then gives
+  $`\|\Delta_j \delta\|_p \le C 2^{jd/p'}`.
+* *Lower bound.* The value of $`\Delta_j \delta` at the origin is $`\sum_n \psi_j(n)`. For a bump
+  function whose pieces are nonnegative and equal to $`1` on dyadic annuli of thickness proportional
+  to their radius, this sum is at least the number of lattice points in such an annulus, of order
+  $`2^{jd}`. Bernstein's inequality from $`L^p` to $`L^{\infty}` costs the factor $`2^{jd/p}`, so
+  $`\|\Delta_j \delta\|_p \ge c 2^{jd/p'}` for large $`j`. Membership in a periodic Besov space does
+  not depend on the bump function ({name}`TauCeti.UnitAddTorus.MemBesov.of_bump`), so one such bump
+  function suffices.
 
-The weighted block norms `2^{js} ‖Δⱼ δ‖_p` are therefore comparable to the geometric sequence
-`2^{j (s + d/p')}`. This gives the exact Besov regularity of `δ`: for `d ≥ 1`, `1 ≤ p ≤ ∞` and
-`q ≠ 0`,
+The weighted block norms $`2^{js} \|\Delta_j \delta\|_p` are therefore comparable to the geometric
+sequence $`2^{j (s + d/p')}`. This gives the exact Besov regularity of $`\delta`: for $`d \ge 1`,
+$`1 \le p \le \infty` and $`q \ne 0`,
 
-`δ ∈ B^s_{p,q}(𝕋ᵈ)` if and only if `s < -d/p'`, or `s = -d/p'` and `q = ∞`.
+$`\delta \in B^s_{p,q}(\mathbb{T}^d)` if and only if $`s < -d/p'`, or $`s = -d/p'` and
+$`q = \infty`.
 
-In particular `δ ∈ B^{-d/p'}_{p,∞}(𝕋ᵈ)`, and `δ` lies in the Hölder–Zygmund space `𝒞^{-d}(𝕋ᵈ)`,
-the case `p = ∞`. The negative regularity of a point mass is exactly `-d/p'`, not `0`. This is the
-periodic counterpart of `TemperedDistribution.memBesov_delta_zero_iff` on `ℝⁿ`.
+In particular $`\delta \in B^{-d/p'}_{p,\infty}(\mathbb{T}^d)`, and $`\delta` lies in the
+Hölder–Zygmund space $`\mathcal{C}^{-d}(\mathbb{T}^d)`, the case $`p = \infty`. The negative
+regularity of a point mass is exactly $`-d/p'`, not $`0`. This is the periodic counterpart of
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Delta")}`TemperedDistribution.memBesov_delta_zero_iff`
+on $`\mathbb{R}^n`.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_one_le`: the upper bound
-  `‖Δⱼ δ‖_p ≤ C 2^{jd/p'}`, uniformly in `j` and `p`.
-* `TauCeti.UnitAddTorus.memBesov_one_iff`: the exact Besov regularity of `δ`.
-* `TauCeti.UnitAddTorus.memBesov_one`: `δ ∈ B^{-d/p'}_{p,∞}(𝕋ᵈ)`, in every dimension.
+* {forward}`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_one_le`: the upper bound
+  $`\|\Delta_j \delta\|_p \le C 2^{jd/p'}`, uniformly in $`j` and $`p`.
+* {forward}`TauCeti.UnitAddTorus.memBesov_one_iff`: the exact Besov regularity of $`\delta`.
+* {forward}`TauCeti.UnitAddTorus.memBesov_one`: $`\delta \in B^{-d/p'}_{p,\infty}(\mathbb{T}^d)`, in
+  every dimension.
 
 ## References
 
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (periodic distributions and the periodic Besov spaces).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Section 2.7.
@@ -73,8 +84,8 @@ variable {d : Type*} [Fintype d]
 
 open scoped TauCeti.UnitAddTorus.Haar
 
-/-- The continuous block `Δⱼ δ` of the periodic Dirac mass is the periodic kernel `∑ₙ ψⱼ(n) eₙ`
-of the Schwartz function `ψⱼ`. -/
+/-- The continuous block $`\Delta_j \delta` of the periodic Dirac mass is the periodic kernel
+$`\sum_n \psi_j(n) e_n` of the Schwartz function $`\psi_j`. -/
 private theorem littlewoodPaleyBlockContinuousMap_one_eq_periodicKernel
     (φ : ContDiffBump (0 : EuclideanSpace ℝ d)) (j : ℕ) :
     littlewoodPaleyBlockContinuousMap φ j 1 =
@@ -83,10 +94,11 @@ private theorem littlewoodPaleyBlockContinuousMap_one_eq_periodicKernel
   rw [coe_littlewoodPaleyBlockContinuousMap, SchwartzMap.periodicKernel_apply]
   simp
 
-/-- **The blocks of the periodic Dirac mass are bounded above.** There is `C ≥ 0`, depending only
-on `φ`, such that the block `Δⱼ δ = ∑ₙ ψⱼ(n) eₙ` of the periodic Dirac mass, the formal Fourier
-series with all coefficients `1`, satisfies `‖Δⱼ δ‖_p ≤ C 2^{j d (1 - 1/p)}` for every
-`1 ≤ p ≤ ∞` and every `j`, where `d` is the dimension of the torus and `1/∞ = 0`. -/
+/-- *The blocks of the periodic Dirac mass are bounded above.* There is $`C \ge 0`, depending only
+on {lean}`φ`, such that the block $`\Delta_j \delta = \sum_n \psi_j(n) e_n` of the periodic Dirac
+mass, the formal Fourier series with all coefficients $`1`, satisfies
+$`\|\Delta_j \delta\|_p \le C 2^{j d (1 - 1/p)}` for every $`1 \le p \le \infty` and every $`j`,
+where {lean}`d` is the dimension of the torus and $`1/\infty = 0`. -/
 theorem exists_norm_littlewoodPaleyBlockLp_one_le (φ : ContDiffBump (0 : EuclideanSpace ℝ d)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ),
       ‖littlewoodPaleyBlockLp φ p j 1‖ ≤
@@ -121,9 +133,9 @@ theorem exists_norm_littlewoodPaleyBlockLp_one_le (φ : ContDiffBump (0 : Euclid
         rw [ENNReal.toReal_one, inv_one]
         ring
 
-/-- If the pieces `ψⱼ` are nonnegative on the lattice and equal to `1` on a finite set `s` of
-frequencies, then the block `Δⱼ δ` has `L^∞` norm at least the number of elements of `s`: its value
-at the origin is `∑ₙ ψⱼ(n)`. -/
+/-- If the pieces $`\psi_j` are nonnegative on the lattice and equal to $`1` on a finite set
+{lean}`s` of frequencies, then the block $`\Delta_j \delta` has $`L^{\infty}` norm at least the
+number of elements of {lean}`s`: its value at the origin is $`\sum_n \psi_j(n)`. -/
 private theorem card_le_norm_littlewoodPaleyBlockLp_top_one
     {φ : ContDiffBump (0 : EuclideanSpace ℝ d)} {j : ℕ} {s : Finset (d → ℤ)}
     (h0 : ∀ n, 0 ≤ φ.inhomogeneousLittlewoodPaley j (latticePoint n))
@@ -146,9 +158,9 @@ private theorem card_le_norm_littlewoodPaleyBlockLp_top_one
         hsum.sum_le_tsum s fun n _ ↦ h0 n
     _ ≤ _ := le_abs_self _
 
-/-- The bump function equal to `1` on the unit ball and to `0` outside the ball of radius `3/2`. Its
-Littlewood–Paley pieces are nonnegative, and `ψ_{j+1}` equals `1` on the annulus
-`2^j (3/2) ≤ ‖ξ‖ ≤ 2^{j+1}`. -/
+/-- The bump function equal to $`1` on the unit ball and to $`0` outside the ball of radius $`3/2`.
+Its Littlewood–Paley pieces are nonnegative, and $`\psi_{j+1}` equals $`1` on the annulus
+$`2^j (3/2) \le \|\xi\| \le 2^{j+1}`. -/
 private def thickBump (d : Type*) : ContDiffBump (0 : EuclideanSpace ℝ d) :=
   ⟨1, 3 / 2, one_pos, by norm_num⟩
 
@@ -160,11 +172,12 @@ private theorem inhomogeneousLittlewoodPaley_thickBump_nonneg (j : ℕ) (ξ : Eu
   · rw [ContDiffBump.inhomogeneousLittlewoodPaley_succ]
     exact (thickBump d).littlewoodPaley_nonneg (by norm_num [thickBump]) _ _
 
-/-- **The blocks of the periodic Dirac mass are bounded below.** For the bump function `thickBump`
-there are `c > 0` and `j₀` with `c 2^{j d (1 - 1/p)} ≤ ‖Δⱼ δ‖_p` for every `1 ≤ p ≤ ∞` and every
-`j ≥ j₀`. The value of `Δⱼ δ` at the origin is `∑ₙ ψⱼ(n)`, at least the number `≈ 2^{jd}` of lattice
-points of the annulus on which `ψⱼ = 1`; Bernstein's inequality from `Lᵖ` to `L^∞` costs the factor
-`2^{jd/p}`. -/
+/-- *The blocks of the periodic Dirac mass are bounded below.* For the bump function
+{name}`thickBump` there are $`c > 0` and $`j_0` with
+$`c 2^{j d (1 - 1/p)} \le \|\Delta_j \delta\|_p` for every $`1 \le p \le \infty` and every
+$`j \ge j_0`. The value of $`\Delta_j \delta` at the origin is $`\sum_n \psi_j(n)`, at least the
+number $`\approx 2^{jd}` of lattice points of the annulus on which $`\psi_j = 1`; Bernstein's
+inequality from $`L^p` to $`L^{\infty}` costs the factor $`2^{jd/p}`. -/
 private theorem exists_le_norm_littlewoodPaleyBlockLp_thickBump_one [Nonempty d] :
     ∃ c : ℝ, 0 < c ∧ ∃ j₀ : ℕ, ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ), j₀ ≤ j →
       c * 2 ^ (Fintype.card d * (1 - p.toReal⁻¹) * j) ≤
@@ -217,16 +230,16 @@ private theorem exists_le_norm_littlewoodPaleyBlockLp_thickBump_one [Nonempty d]
         have : 0 ≤ E * ‖littlewoodPaleyBlockLp (thickBump d) p (i + 1) 1‖ := by positivity
         nlinarith
 
-/-- The weighted bound `2^{js} (C 2^{jm})` is the geometric sequence `C (2^{s+m})^j`. -/
+/-- The weighted bound $`2^{js} (C 2^{jm})` is the geometric sequence $`C (2^{s+m})^j`. -/
 private theorem two_rpow_mul_mul_two_rpow_mul (s m C : ℝ) (j : ℕ) :
     (2 : ℝ) ^ (s * j) * (C * 2 ^ (m * j)) = C * ((2 : ℝ) ^ (s + m)) ^ j := by
   rw [mul_left_comm, ← Real.rpow_add two_pos, ← add_mul, Real.rpow_mul_natCast zero_le_two]
 
 variable (φ : ContDiffBump (0 : EuclideanSpace ℝ d))
 
-/-- Membership of the periodic Dirac mass in `B^s_{p,q}(𝕋ᵈ)` below the critical order, and at the
-critical order for `q = ∞`: the weighted block norms are dominated by a geometric sequence of ratio
-`2^{s + d (1 - 1/p)}`. -/
+/-- Membership of the periodic Dirac mass in $`B^s_{p,q}(\mathbb{T}^d)` below the critical order,
+and at the critical order for $`q = \infty`: the weighted block norms are dominated by a geometric
+sequence of ratio $`2^{s + d (1 - 1/p)}`. -/
 private theorem memBesov_one_of {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] (hq : q ≠ 0)
     (h : s < -(Fintype.card d * (1 - p.toReal⁻¹)) ∨
       s = -(Fintype.card d * (1 - p.toReal⁻¹)) ∧ q = ∞) :
@@ -245,10 +258,11 @@ private theorem memBesov_one_of {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] (h
         gcongr
         linarith
 
-/-- **The exact Besov regularity of the periodic Dirac mass.** On the torus `𝕋ᵈ` of dimension
-`d ≥ 1`, for `1 ≤ p ≤ ∞` with conjugate exponent `p'` and `q ≠ 0`, the periodic Dirac mass, the
-formal Fourier series with all coefficients `1`, lies in `B^s_{p,q}(𝕋ᵈ)` exactly when `s < -d/p'`,
-or `s = -d/p'` and `q = ∞`. Here `d/p' = d (1 - 1/p)` with `1/∞ = 0`. -/
+/-- *The exact Besov regularity of the periodic Dirac mass.* On the torus $`\mathbb{T}^d` of
+dimension $`d \ge 1`, for $`1 \le p \le \infty` with conjugate exponent $`p'` and $`q \ne 0`, the
+periodic Dirac mass, the formal Fourier series with all coefficients $`1`, lies in
+$`B^s_{p,q}(\mathbb{T}^d)` exactly when $`s < -d/p'`, or $`s = -d/p'` and $`q = \infty`. Here
+$`d/p' = d(1 - 1/p)` with $`1/\infty = 0`. -/
 theorem memBesov_one_iff [Nonempty d] {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] (hq : q ≠ 0) :
     MemBesov φ s p q 1 ↔
       s < -(Fintype.card d * (1 - p.toReal⁻¹)) ∨
@@ -267,10 +281,11 @@ theorem memBesov_one_iff [Nonempty d] {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ 
   rwa [memℓp_const_mul_two_rpow_pow_iff (by positivity) hq, ← lt_neg_iff_add_neg,
     ← eq_neg_iff_add_eq_zero] at hg
 
-/-- **The periodic Dirac mass lies in `B^{-d/p'}_{p,∞}(𝕋ᵈ)`.** On the torus `𝕋ᵈ`, for
-`1 ≤ p ≤ ∞` with conjugate exponent `p'`, the formal Fourier series with all coefficients `1` lies
-in `B^{-d/p'}_{p,∞}(𝕋ᵈ)`, where `d/p' = d (1 - 1/p)` with `1/∞ = 0`. For `p = ∞` this is
-`δ ∈ 𝒞^{-d}(𝕋ᵈ) = B^{-d}_{∞,∞}(𝕋ᵈ)`. -/
+/-- *The periodic Dirac mass lies in $`B^{-d/p'}_{p,\infty}(\mathbb{T}^d)`.* On the torus
+$`\mathbb{T}^d`, for $`1 \le p \le \infty` with conjugate exponent $`p'`, the formal Fourier series
+with all coefficients $`1` lies in $`B^{-d/p'}_{p,\infty}(\mathbb{T}^d)`, where $`d/p' = d(1 - 1/p)`
+with $`1/\infty = 0`. For $`p = \infty` this is
+$`\delta \in \mathcal{C}^{-d}(\mathbb{T}^d) = B^{-d}_{\infty,\infty}(\mathbb{T}^d)`. -/
 theorem memBesov_one (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     MemBesov φ (-(Fintype.card d * (1 - p.toReal⁻¹))) p ∞ 1 :=
   memBesov_one_of φ ENNReal.top_ne_zero (Or.inr ⟨rfl, rfl⟩)

@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Green.Comparison.Loop
 public import TauCeti.Analysis.Green.IndexOne
 
+set_option doc.verso true
+
 /-!
 # Agreement of manifold boundary integration with index-one Green and flux
 
 A positively oriented parametrization of an actual compact one-dimensional manifold computes
 its canonical top-form integral. Under the geometric index-one hypothesis, this same integral
-is the unweighted filled-hull area integral from AC Green. Applying the result to `(-Y,X)`
+is the unweighted filled-hull area integral from AC Green. Applying the result to $`(-Y,X)`
 gives outward flux, including both genuine boundary and area integrability conclusions.
 -/
 
@@ -90,7 +92,7 @@ theorem integralTopForm_mpullback_eq_index_one_area
 
 /-- Outward manifold flux agrees with the AC index-one divergence formula. The positive
 boundary orientation is encoded by the actual derivative of the parametrization; the flux
-one-form is `X dy - Y dx`. -/
+one-form is $`X\,dy - Y\,dx`. -/
 theorem integralTopForm_mpullback_flux_eq_index_one_area
     (o : Manifold.Orientation 𝓘(ℝ, E) N (Fin 1)) {p : N} (q : Path p p)
     (f : N → ℂ) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℂ) 1 f)

@@ -14,58 +14,68 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import TauCeti.Analysis.Fourier.Archimedean.PontryaginDual
 import TauCeti.Analysis.Fourier.STFT.Moyal
 import TauCeti.Analysis.HeisenbergModel.VacuumVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schrödinger model of the Fock datum
 
-Let `ε` be signs on a finite type `ι`, and `β_ε`, `e` and `μ` the Heisenberg datum, the Gaussian
-vacuum and the measure `π^{-|ι|} dx` of the Fock model on `ℂ^ι` (`TauCeti.Fock.heisenbergDatum`,
-`TauCeti.Fock.gaussian`, `TauCeti.Fock.measure`). Write `E = EuclideanSpace ℝ ι` with its
-Lebesgue measure.
+Let $`\varepsilon` be signs on a finite type $`\iota`, and $`\beta_{\varepsilon}`, $`e` and $`\mu`
+the Heisenberg datum, the Gaussian vacuum and the measure $`\pi^{-|\iota|} dx` of the Fock model on
+$`\mathbb{C}^{\iota}` ({name}`TauCeti.Fock.heisenbergDatum`, {name}`TauCeti.Fock.gaussian`,
+{name}`TauCeti.Fock.measure`). Write {forward_lean}`E = EuclideanSpace ℝ ι` with its Lebesgue
+measure.
 
-* `(u, t) ↦ u + i t`, the inverse of `TauCeti.complexEuclideanEquivRealProd`, is a Lagrangian
-  decomposition `E × E ≃ ℂ^ι` of `β_ε`. In these coordinates
-  `β_ε(u + i t, u' + i t') = exp (i ∑ᵢ εᵢ (u'ᵢ tᵢ - uᵢ t'ᵢ))`, so `β_ε` is `1` on `ℝ^ι` and on
-  `i ℝ^ι`, and `t ↦ β_ε(·, i t) ^ 2 = 𝐞 (-π⁻¹ ∑ᵢ εᵢ uᵢ tᵢ)` identifies the second factor with the
-  Pontryagin dual of the first. The vacuum is `e(u + i t) = exp (-(|u|² + |t|²) / 2)`.
-* Its Schrödinger representation on `L²(E)` is
+* $`(u, t) \mapsto u + i t`, the inverse of {name}`TauCeti.complexEuclideanEquivRealProd`, is a
+  Lagrangian decomposition $`E \times E \simeq \mathbb{C}^{\iota}` of $`\beta_{\varepsilon}`. In
+  these coordinates `β_ε(u + i t, u' + i t') = exp (i ∑ᵢ εᵢ (u'ᵢ tᵢ - uᵢ t'ᵢ))`, so
+  $`\beta_{\varepsilon}` is $`1` on $`\mathbb{R}^{\iota}` and on $`i \mathbb{R}^{\iota}`, and
+  `t ↦ β_ε(·, i t) ^ 2 = 𝐞 (-π⁻¹ ∑ᵢ εᵢ uᵢ tᵢ)` identifies the second factor with the Pontryagin dual
+  of the first. The vacuum is `e(u + i t) = exp (-(|u|² + |t|²) / 2)`.
+* Its Schrödinger representation on $`L^2(E)` is
   `(ϱ(s + i t) φ)(u) = exp (-i ∑ᵢ εᵢ sᵢ tᵢ) exp (-2i ∑ᵢ εᵢ uᵢ tᵢ) φ(u + s)`. The time-frequency
-  shift `shift (x, ω)` of `TauCeti.TimeFrequencyAnalysis` is `exp (π i ⟪x, ω⟫)` times the operator
-  of `-x - π i ε ω`.
+  shift $`\operatorname{shift}(x, \omega)` of `TauCeti.TimeFrequencyAnalysis` is `exp (π i ⟪x, ω⟫)`
+  times the operator of $`-x - \pi i \varepsilon \omega`.
 * The vacuum vector is the Schwartz function `φ_e(u) = (2 / π)^{|ι|/4} exp (-|u|²)`: its
-  coefficient `⟪φ_e, ϱ(z) φ_e⟫` is `e(z)` for every `z`. For `z = s + i t`, the substitution
-  `u = v - s / 2` turns the coefficient into `(2 / π)^{|ι|/2} exp (-|s|² / 2)` times the Gaussian
+  coefficient `⟪φ_e, ϱ(z) φ_e⟫` is $`e(z)` for every $`z`. For `z = s + i t`, the substitution
+  $`u = v - s / 2` turns the coefficient into `(2 / π)^{|ι|/2} exp (-|s|² / 2)` times the Gaussian
   integral `∫ exp (-2 |v|² - 2i ⟪ε t, v⟫) dv = (π / 2)^{|ι|/2} exp (-|t|² / 2)`.
-* `ϱ` is irreducible: a bounded operator that commutes with every `ϱ(z)` commutes with every
-  time-frequency shift, so it is the scalar `⟪φ_e, T φ_e⟫` by Moyal's identity
-  (`TauCeti.TimeFrequencyAnalysis.eq_smul_one_of_commute_shift`).
+* $`\varrho` is irreducible: a bounded operator that commutes with every $`\varrho(z)` commutes with
+  every time-frequency shift, so it is the scalar `⟪φ_e, T φ_e⟫` by Moyal's identity
+  ({name}`TauCeti.TimeFrequencyAnalysis.eq_smul_one_of_commute_shift`).
 
-So `ϱ` and `φ_e` satisfy the two hypotheses, scalar commutant and vacuum vector, of the
-Stone–von Neumann theorem `TauCeti.HeisenbergDatum.Representation.vacuumEquiv`.
+So $`\varrho` and $`\varphi_e` satisfy the two hypotheses, scalar commutant and vacuum vector, of
+the Stone–von Neumann theorem `TauCeti.HeisenbergDatum.Representation.vacuumEquiv`.
 
 ## Main definitions
 
-* `TauCeti.Fock.realLagrangian`: the Lagrangian decomposition `(u, t) ↦ u + i t` of `β_ε`.
-* `TauCeti.Fock.schroedingerRep`: its Schrödinger representation on `L²(E)`.
-* `TauCeti.Fock.schroedingerVacuum`: the vacuum vector `φ_e`, as a Schwartz function.
+* {forward}`TauCeti.Fock.realLagrangian`: the Lagrangian decomposition $`(u, t) \mapsto u + i t` of
+  $`\beta_{\varepsilon}`.
+* {forward}`TauCeti.Fock.schroedingerRep`: its Schrödinger representation on $`L^2(E)`.
+* {forward}`TauCeti.Fock.schroedingerVacuum`: the vacuum vector $`\varphi_e`, as a Schwartz
+  function.
 
 ## Main results
 
-* `TauCeti.Fock.heisenbergDatum_realLagrangian_equiv`,
-  `TauCeti.Fock.gaussian_realLagrangian_equiv`: `β_ε` and `e` in the real coordinates.
-* `TauCeti.Fock.coeFn_schroedingerRep`: the formula for `ϱ(s + i t)`.
-* `TauCeti.Fock.shift_eq_smul_schroedingerRep`: each time-frequency shift is a phase times an
-  operator `ϱ(z)`.
-* `TauCeti.Fock.inner_toLp_schroedingerVacuum_schroedingerRep`,
-  `TauCeti.Fock.norm_toLp_schroedingerVacuum`: `⟪φ_e, ϱ(z) φ_e⟫ = e(z)`, and `‖φ_e‖ = 1`.
-* `TauCeti.Fock.eq_smul_one_of_commute_schroedingerRep`: an operator commuting with every
-  `ϱ(z)` is `⟪φ_e, T φ_e⟫ • 1`.
+* {forward}`TauCeti.Fock.heisenbergDatum_realLagrangian_equiv`,
+  {forward}`TauCeti.Fock.gaussian_realLagrangian_equiv`: $`\beta_{\varepsilon}` and $`e` in the real
+  coordinates.
+* {forward}`TauCeti.Fock.coeFn_schroedingerRep`: the formula for $`\varrho(s + i t)`.
+* {forward}`TauCeti.Fock.shift_eq_smul_schroedingerRep`: each time-frequency shift is a phase times
+  an operator $`\varrho(z)`.
+* {forward}`TauCeti.Fock.inner_toLp_schroedingerVacuum_schroedingerRep`,
+  {forward}`TauCeti.Fock.norm_toLp_schroedingerVacuum`: `⟪φ_e, ϱ(z) φ_e⟫ = e(z)`, and
+  $`\|\varphi_e\| = 1`.
+* {forward}`TauCeti.Fock.eq_smul_one_of_commute_schroedingerRep`: an operator commuting with every
+  $`\varrho(z)` is `⟪φ_e, T φ_e⟫ • 1`.
 
 ## References
 
 * The Lagrangian decompositions and the Schrödinger representation are those of
-  `TauCeti.Analysis.HeisenbergModel.Schroedinger`, and the time-frequency shifts and Moyal's
-  identity those of `TauCeti.Analysis.Fourier.STFT.Basic` and `TauCeti.Analysis.Fourier.STFT.Moyal`.
+  {module}`TauCeti.Analysis.HeisenbergModel.Schroedinger`, and the time-frequency shifts and Moyal's
+  identity those of {module}`TauCeti.Analysis.Fourier.STFT.Basic` and
+  {module}`TauCeti.Analysis.Fourier.STFT.Moyal`.
 -/
 
 public noncomputable section
@@ -81,7 +91,7 @@ variable {ι : Type*} [Fintype ι]
 
 variable (ε : ι → ℤˣ)
 
-/-- The sign map `t ↦ (εᵢ tᵢ)ᵢ` of `ℝ^ι`. -/
+/-- The sign map $`t \mapsto (\varepsilon_i t_i)_i` of $`\mathbb{R}^{\iota}`. -/
 private def signVec : EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ ι where
   toFun t := WithLp.toLp 2 fun i ↦ ((ε i : ℤ) : ℝ) * t.ofLp i
   map_add' s t := by ext i; simp [mul_add]
@@ -110,7 +120,7 @@ private theorem norm_signVec (t : EuclideanSpace ℝ ι) : ‖signVec ε t‖ = 
   simp [EuclideanSpace.norm_eq, signVec_apply, norm_mul, h]
 
 /-- The pairing `(u, t) ↦ -π⁻¹ ⟪u, ε t⟫ = -π⁻¹ ∑ᵢ εᵢ uᵢ tᵢ`, for which
-`β_ε(u, i t) ^ 2 = 𝐞 (B u t)`. -/
+$`\beta_{\varepsilon}(u, i t)^2 = \mathbf{e} (B u t)`. -/
 private def pairing : EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ ι →ₗ[ℝ] ℝ :=
   -π⁻¹ • (innerₗ (EuclideanSpace ℝ ι)).compl₂ (signVec ε)
 
@@ -128,7 +138,7 @@ private theorem pairing_flip_injective : Function.Injective (pairing ε).flip :=
 variable [DecidableEq ι]
 
 /-- The Fock datum at the points `p.1 + i p.2` and `q.1 + i q.2`, written with the inverse of
-`TauCeti.complexEuclideanEquivRealProd`. -/
+{name}`TauCeti.complexEuclideanEquivRealProd`. -/
 private theorem heisenbergDatum_ofLp_complexEuclideanEquivRealProd_symm
     (p q : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     heisenbergDatum ε ((complexEuclideanEquivRealProd ι).symm p).ofLp
@@ -141,11 +151,13 @@ private theorem heisenbergDatum_ofLp_complexEuclideanEquivRealProd_symm
   simp only [complexEuclideanEquivRealProd_symm_apply, map_add, map_mul, conj_ofReal, conj_I]
   ring
 
-/-- The *real Lagrangian decomposition* `(u, t) ↦ u + i t` of the Fock datum `β_ε` on `ℂ^ι`, with
-both factors `EuclideanSpace ℝ ι`: the inverse of `TauCeti.complexEuclideanEquivRealProd`, read
-as a map to `ι → ℂ`. `β_ε` is `1` on `ℝ^ι` and on `i ℝ^ι`, and
+/-- The _real Lagrangian decomposition_ $`(u, t) \mapsto u + i t` of the Fock datum
+$`\beta_{\varepsilon}` on $`\mathbb{C}^{\iota}`, with both factors {lean}`EuclideanSpace ℝ ι`: the
+inverse of {name}`TauCeti.complexEuclideanEquivRealProd`, read as a map to $`\iota \to \mathbb{C}`.
+$`\beta_{\varepsilon}` is $`1` on $`\mathbb{R}^{\iota}` and on $`i \mathbb{R}^{\iota}`, and
 `t ↦ (u ↦ β_ε(u, i t) ^ 2) = (u ↦ exp (-2i ∑ᵢ εᵢ uᵢ tᵢ))` is an isomorphism of topological groups
-onto the Pontryagin dual of `ℝ^ι` (`TauCeti.Fock.heisenbergDatum_realLagrangian_equiv`). -/
+onto the Pontryagin dual of $`\mathbb{R}^{\iota}`
+({forward}`TauCeti.Fock.heisenbergDatum_realLagrangian_equiv`). -/
 def realLagrangian :
     (heisenbergDatum ε).LagrangianDecomposition (EuclideanSpace ℝ ι) (EuclideanSpace ℝ ι) where
   equiv := ((complexEuclideanEquivRealProd ι).symm.trans
@@ -171,21 +183,21 @@ def realLagrangian :
     push_cast
     field_simp
 
-/-- The decomposition map of `TauCeti.Fock.realLagrangian` is the inverse of
-`TauCeti.complexEuclideanEquivRealProd`, read as a map to `ι → ℂ`. -/
+/-- The decomposition map of {name}`TauCeti.Fock.realLagrangian` is the inverse of
+{name}`TauCeti.complexEuclideanEquivRealProd`, read as a map to $`\iota \to \mathbb{C}`. -/
 theorem coe_realLagrangian_equiv :
     ⇑(realLagrangian ε).equiv = WithLp.ofLp ∘ (complexEuclideanEquivRealProd ι).symm := by
   funext p
   simp [realLagrangian, PiLp.coe_continuousLinearEquiv]
 
-/-- The decomposition map of `TauCeti.Fock.realLagrangian` is `(u, t) ↦ u + i t`. -/
+/-- The decomposition map of {name}`TauCeti.Fock.realLagrangian` is $`(u, t) \mapsto u + i t`. -/
 @[simp]
 theorem realLagrangian_equiv_apply (p : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (i : ι) :
     (realLagrangian ε).equiv p i = (p.1.ofLp i : ℂ) + p.2.ofLp i * I := by
   rw [coe_realLagrangian_equiv, Function.comp_apply, complexEuclideanEquivRealProd_symm_apply]
 
-/-- The inverse of the decomposition map of `TauCeti.Fock.realLagrangian` takes `z` to its real and
-imaginary parts `(Re z, Im z)`. -/
+/-- The inverse of the decomposition map of {name}`TauCeti.Fock.realLagrangian` takes {lean}`z` to
+its real and imaginary parts $`(\operatorname{Re} z, \operatorname{Im} z)`. -/
 @[simp]
 theorem realLagrangian_equiv_symm_apply (z : ι → ℂ) :
     (realLagrangian ε).equiv.symm z =
@@ -214,10 +226,10 @@ theorem gaussian_realLagrangian_equiv (s t : EuclideanSpace ℝ ι) :
 
 /-! ### The Schrödinger representation -/
 
-/-- The *Schrödinger representation* of the Fock datum `β_ε` on `L²(ℝ^ι)` for the real Lagrangian
-decomposition and Lebesgue measure:
+/-- The _Schrödinger representation_ of the Fock datum $`\beta_{\varepsilon}` on
+$`L^2(\mathbb{R}^{\iota})` for the real Lagrangian decomposition and Lebesgue measure:
 `(ϱ(s + i t) φ)(u) = exp (-i ∑ᵢ εᵢ sᵢ tᵢ) exp (-2i ∑ᵢ εᵢ uᵢ tᵢ) φ(u + s)`
-(`TauCeti.Fock.coeFn_schroedingerRep`). -/
+({forward}`TauCeti.Fock.coeFn_schroedingerRep`). -/
 abbrev schroedingerRep :
     (heisenbergDatum ε).Representation (Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ ι))) :=
   (realLagrangian ε).schroedinger volume 2 ENNReal.ofNat_ne_top
@@ -238,7 +250,8 @@ theorem coeFn_schroedingerRep (s t : EuclideanSpace ℝ ι)
   ring_nf
 
 /-- Each time-frequency shift is a phase times a Schrödinger operator:
-`shift (x, ω) = exp (π i ⟪x, ω⟫) ϱ(-x - π i ε ω)`, where `(ε ω)ᵢ = εᵢ ωᵢ`. -/
+`shift (x, ω) = exp (π i ⟪x, ω⟫) ϱ(-x - π i ε ω)`, where
+$`(\varepsilon \omega)_i = \varepsilon_i \omega_i`. -/
 theorem shift_eq_smul_schroedingerRep (x ω : EuclideanSpace ℝ ι)
     (f : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ ι))) :
     TimeFrequencyAnalysis.shift (x, ω) f = cexp (π * I * ⟪x, ω⟫_ℝ) •
@@ -270,9 +283,10 @@ theorem shift_eq_smul_schroedingerRep (x ω : EuclideanSpace ℝ ι)
 /-! ### The vacuum vector -/
 
 variable (ι) in
-/-- The *vacuum vector* `φ_e(u) = (2 / π)^{|ι|/4} exp (-|u|²)` of the Schrödinger model of the Fock
-datum, as a Schwartz function on `ℝ^ι`. Its class in `L²(ℝ^ι)` is a unit vector with
-`⟪φ_e, ϱ(z) φ_e⟫ = e(z)` (`TauCeti.Fock.inner_toLp_schroedingerVacuum_schroedingerRep`). -/
+/-- The _vacuum vector_ `φ_e(u) = (2 / π)^{|ι|/4} exp (-|u|²)` of the Schrödinger model of the Fock
+datum, as a Schwartz function on $`\mathbb{R}^{\iota}`. Its class in $`L^2(\mathbb{R}^{\iota})` is a
+unit vector with `⟪φ_e, ϱ(z) φ_e⟫ = e(z)`
+({forward}`TauCeti.Fock.inner_toLp_schroedingerVacuum_schroedingerRep`). -/
 def schroedingerVacuum : 𝓢(EuclideanSpace ℝ ι, ℂ) :=
   (((2 / π) ^ ((Fintype.card ι : ℝ) / 4) : ℝ) : ℂ) •
     SchwartzMap.gaussian (V := EuclideanSpace ℝ ι) (b := 1) (by simp)
@@ -286,7 +300,7 @@ theorem schroedingerVacuum_apply (u : EuclideanSpace ℝ ι) :
   simp [schroedingerVacuum]
 
 omit [DecidableEq ι] in
-/-- The normalisation `((2 / π)^{|ι|/4})² (π / 2)^{|ι|/2} = 1`. -/
+/-- The normalisation $`((2 / \pi)^{|\iota|/4})^2 (\pi / 2)^{|\iota|/2} = 1`. -/
 private theorem sq_mul_cpow_eq_one :
     (((2 / π) ^ ((Fintype.card ι : ℝ) / 4) : ℝ) : ℂ) ^ 2 *
       ((π : ℂ) / 2) ^ ((Fintype.card ι : ℂ) / 2) = 1 := by
@@ -345,8 +359,8 @@ private theorem integral_conj_mul_schroedingerVacuum (s t : EuclideanSpace ℝ �
   linear_combination (cexp (-(‖s‖ : ℂ) ^ 2 / 2) * cexp ((-2 * I) ^ 2 * (‖t‖ : ℂ) ^ 2 / (4 * 2))) *
     sq_mul_cpow_eq_one (ι := ι)
 
-/-- **The vacuum vector of the Schrödinger model**: `⟪φ_e, ϱ(z) φ_e⟫ = e(z)` for every `z`, where
-`e(z) = exp (-|z|² / 2)` is the Gaussian vacuum of the Fock datum. -/
+/-- *The vacuum vector of the Schrödinger model*: `⟪φ_e, ϱ(z) φ_e⟫ = e(z)` for every {lean}`z`,
+where `e(z) = exp (-|z|² / 2)` is the Gaussian vacuum of the Fock datum. -/
 theorem inner_toLp_schroedingerVacuum_schroedingerRep (z : ι → ℂ) :
     ⟪(schroedingerVacuum ι).toLp 2, schroedingerRep ε z ((schroedingerVacuum ι).toLp 2)⟫_ℂ =
       gaussian ι z := by
@@ -362,7 +376,7 @@ theorem inner_toLp_schroedingerVacuum_schroedingerRep (z : ι → ℂ) :
   simp only [sum_eq_inner_signVec]
 
 omit [DecidableEq ι] in
-/-- The vacuum vector is a unit vector of `L²(ℝ^ι)`. -/
+/-- The vacuum vector is a unit vector of $`L^2(\mathbb{R}^{\iota})`. -/
 theorem norm_toLp_schroedingerVacuum : ‖(schroedingerVacuum ι).toLp 2‖ = 1 := by
   classical
   -- `‖φ_e‖ ^ 2` is the vacuum coefficient at `0` for any signs, here all `1`.
@@ -371,8 +385,9 @@ theorem norm_toLp_schroedingerVacuum : ‖(schroedingerVacuum ι).toLp 2‖ = 1 
 
 /-! ### Irreducibility -/
 
-/-- **The Schrödinger representation of the Fock datum is irreducible**: a bounded operator `T` of
-`L²(ℝ^ι)` that commutes with every `ϱ(z)` is the scalar `⟪φ_e, T φ_e⟫`. -/
+/-- *The Schrödinger representation of the Fock datum is irreducible*: a bounded operator {lean}`T`
+of $`L^2(\mathbb{R}^{\iota})` that commutes with every $`\varrho(z)` is the scalar `⟪φ_e, T φ_e⟫`.
+-/
 theorem eq_smul_one_of_commute_schroedingerRep
     (T : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ ι)) →L[ℂ]
       Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ ι)))

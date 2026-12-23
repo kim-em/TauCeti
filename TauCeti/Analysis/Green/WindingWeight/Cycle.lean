@@ -11,19 +11,25 @@ import TauCeti.Analysis.Contour.Cycle.Trace
 import TauCeti.Analysis.Contour.Winding.Number.Reparam
 import TauCeti.Analysis.Convex.Segment
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Reparam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of contour-cycle winding weights
 
-The trace-zero winding weight `C.windingWeight` of any contour cycle agrees almost everywhere with
-the coefficient-weighted sum of the winding weights of its affine-normalized generators
-(`TauCeti.Green.sum_windingWeight_comp_lineMap_ae`). Consequently `C.windingWeight` is globally
-integrable on `ℂ` (`TauCeti.Contour.Cycle.integrable_windingWeight`), and its product with any map
-continuous on `tsupport C.windingWeight` is globally integrable on `ℂ`
-(`TauCeti.Contour.Cycle.integrable_windingWeight_smul`). When `C` lies in `U` (`C.IsIn U`) and is
-null-homologous in `U` (`C.IsNullHomologous U`), `tsupport C.windingWeight ⊆ U`, so the product
-with any map continuous on `U` is integrable on `U`
-(`TauCeti.Contour.Cycle.integrableOn_windingWeight_smul`).
+The trace-zero winding weight {forward_lean}`(C : TauCeti.Contour.Cycle).windingWeight` of any
+contour cycle agrees almost everywhere with the coefficient-weighted sum of the winding weights of
+its affine-normalized generators ({forward}`TauCeti.Green.sum_windingWeight_comp_lineMap_ae`).
+Consequently {forward_lean}`(C : TauCeti.Contour.Cycle).windingWeight` is globally integrable on
+$`\mathbb{C}` ({forward}`TauCeti.Contour.Cycle.integrable_windingWeight`), and its product with any
+map continuous on {forward_lean}`tsupport (C : TauCeti.Contour.Cycle).windingWeight` is globally
+integrable on $`\mathbb{C}` ({forward}`TauCeti.Contour.Cycle.integrable_windingWeight_smul`). When
+$`C` lies in $`U` ({forward_lean}`(C : TauCeti.Contour.Cycle).IsIn (U : Set ℂ)`) and is
+null-homologous in $`U` ({forward_lean}`(C : TauCeti.Contour.Cycle).IsNullHomologous (U : Set ℂ)`),
+{forward_lean}`tsupport (C : TauCeti.Contour.Cycle).windingWeight ⊆ (U : Set ℂ)`, so the product
+with any map continuous on $`U` is integrable on $`U`
+({forward}`TauCeti.Contour.Cycle.integrableOn_windingWeight_smul`).
 -/
 
 public section
@@ -52,7 +58,7 @@ theorem sum_windingWeight_comp_lineMap_ae (C : Contour.Cycle) :
     Contour.windingNumber_comp_lineMap]
   simp
 
-/-- The trace-zero real winding weight of any contour cycle is integrable on `ℂ`. -/
+/-- The trace-zero real winding weight of any contour cycle is integrable on $`\mathbb{C}`. -/
 theorem _root_.TauCeti.Contour.Cycle.integrable_windingWeight (C : Contour.Cycle) :
     Integrable C.windingWeight := by
   classical
@@ -63,8 +69,9 @@ theorem _root_.TauCeti.Contour.Cycle.integrable_windingWeight (C : Contour.Cycle
       γ.absolutelyContinuousOnInterval)
     (fun γ _ ↦ by simp [γ.source_eq_target])).congr (sum_windingWeight_comp_lineMap_ae C)
 
-/-- For any contour cycle `C` and any map `g : ℂ → E` continuous on `tsupport C.windingWeight`,
-`z ↦ C.windingWeight z • g z` is integrable on `ℂ`. -/
+/-- For any contour cycle {lean}`C` and any map $`g : \mathbb{C} \to E` continuous on
+{lean}`tsupport C.windingWeight`, {lean}`fun z ↦ C.windingWeight z • g z` is integrable on
+$`\mathbb{C}`. -/
 theorem _root_.TauCeti.Contour.Cycle.integrable_windingWeight_smul {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Contour.Cycle) {g : ℂ → E}
     (hg : ContinuousOn g (tsupport C.windingWeight)) :
@@ -73,8 +80,9 @@ theorem _root_.TauCeti.Contour.Cycle.integrable_windingWeight_smul {E : Type*}
     ((Function.support_smul_subset_left _ _).trans (subset_tsupport _))).mp
     (C.integrable_windingWeight.integrableOn.smul_continuousOn hg C.hasCompactSupport_windingWeight)
 
-/-- If `C` lies in `U` and is null-homologous in `U`, then `C.windingWeight • g` is integrable on
-`U` for every map `g : ℂ → E` continuous on `U`. -/
+/-- If {lean}`C` lies in {lean}`U` and is null-homologous in {lean}`U`, then
+{lean}`C.windingWeight • g` is integrable on {lean}`U` for every map $`g : \mathbb{C} \to E`
+continuous on {lean}`U`. -/
 theorem _root_.TauCeti.Contour.Cycle.integrableOn_windingWeight_smul {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Contour.Cycle) {U : Set ℂ} {g : ℂ → E}
     (htrace : C.IsIn U) (hnull : C.IsNullHomologous U) (hg : ContinuousOn g U) :

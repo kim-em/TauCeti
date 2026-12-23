@@ -8,32 +8,37 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Embedding
 import TauCeti.Analysis.SpecialFunctions.Log.PosLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic interpolation in Besov spaces
 
-The space `B^0_{p,∞}` is not contained in `Lᵖ`: the blocks `Δⱼ u` of its elements are bounded in
-`Lᵖ`, but their sum need not converge. If `u` also has positive smoothness, that is, if
-`u ∈ B^s_{p,q}` for some `s > 0`, then `u ∈ Lᵖ`, and the stronger norm enters the estimate only
-through its logarithm. With `A = ‖u‖_{B^0_{p,q'}}` and `M = ‖u‖_{B^s_{p,q}}`,
+The space $`B^0_{p,\infty}` is not contained in $`L^p`: the blocks $`\Delta_j u` of its elements are
+bounded in $`L^p`, but their sum need not converge. If $`u` also has positive smoothness, that is,
+if $`u \in B^s_{p,q}` for some $`s > 0`, then $`u \in L^p`, and the stronger norm enters the
+estimate only through its logarithm. With $`A = \|u\|_{B^0_{p,q'}}` and $`M = \|u\|_{B^s_{p,q}}`,
 
-`‖u‖_p ≤ A (1 + (1 - 2^{-s})⁻¹ + log⁺ (M / A) / (s log 2))`.
+$`\|u\|_p \le A (1 + (1 - 2^{-s})^{-1} + \log^+ (M / A) / (s \log 2))`.
 
-For `p = ∞` this is the form of the Brezis–Gallouet–Wainger inequality that is used for operators
-bounded on `B^0_{∞,∞}` but not on `L^∞`, such as Fourier multipliers of order `0`. Such an operator
-is bounded on `L^∞` up to a logarithm of a higher norm.
+For $`p = \infty` this is the form of the Brezis–Gallouet–Wainger inequality that is used for
+operators bounded on $`B^0_{\infty,\infty}` but not on $`L^{\infty}`, such as Fourier multipliers of
+order $`0`. Such an operator is bounded on $`L^{\infty}` up to a logarithm of a higher norm.
 
-The first `N` blocks have norm at most `A` each, and the sum of the others has norm at most
-`2^{-sN} (1 - 2^{-s})⁻¹ M`. The estimate follows by choosing `N` so that `2^{-sN} M ≤ A`.
+The first $`N` blocks have norm at most $`A` each, and the sum of the others has norm at most
+$`2^{-sN} (1 - 2^{-s})^{-1} M`. The estimate follows by choosing $`N` so that $`2^{-sN} M \le A`.
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.norm_toLpCLM_apply_le_sum_norm_block_add`: the bound by the first `N` blocks
-  and a geometric remainder.
-* `TauCeti.BesovSpace.norm_toLpCLM_apply_le_mul_posLog`: the logarithmic interpolation inequality.
-* `TauCeti.BesovSpace.norm_toLpCLM_apply_le_mul_posLog_of_le`: the same inequality with both norms
-  replaced by upper bounds.
-* `TauCeti.BesovSpace.logInterpolationConst`: the constant in the version with upper bounds.
+* {forward}`TauCeti.BesovSpace.norm_toLpCLM_apply_le_sum_norm_block_add`: the bound by the first
+  $`N` blocks and a geometric remainder.
+* {forward}`TauCeti.BesovSpace.norm_toLpCLM_apply_le_mul_posLog`: the logarithmic interpolation
+  inequality.
+* {forward}`TauCeti.BesovSpace.norm_toLpCLM_apply_le_mul_posLog_of_le`: the same inequality with
+  both norms replaced by upper bounds.
+* {forward}`TauCeti.BesovSpace.logInterpolationConst`: the constant in the version with upper
+  bounds.
 
 ## References
 
@@ -52,22 +57,22 @@ open scoped ENNReal
 
 namespace TauCeti.BesovSpace
 
-/-- The constant `1 + (1 - 2^{-s})⁻¹ + (s log 2)⁻¹` in the logarithmic interpolation inequality
-`TauCeti.BesovSpace.norm_toLpCLM_apply_le_mul_posLog_of_le`. -/
+/-- The constant $`1 + (1 - 2^{-s})^{-1} + (s \log 2)^{-1}` in the logarithmic interpolation
+inequality {forward}`TauCeti.BesovSpace.norm_toLpCLM_apply_le_mul_posLog_of_le`. -/
 noncomputable def logInterpolationConst (s : ℝ) : ℝ :=
   1 + (1 - 2 ^ (-s))⁻¹ + (s * log 2)⁻¹
 
-/-- The value of the constant `logInterpolationConst s`. -/
+/-- The value of the constant {lean}`logInterpolationConst s`. -/
 theorem logInterpolationConst_def (s : ℝ) :
     logInterpolationConst s = 1 + (1 - 2 ^ (-s))⁻¹ + (s * log 2)⁻¹ :=
   (rfl)
 
-/-- The sum `(1 - 2^{-s})⁻¹` of the geometric series is nonnegative for `s > 0`. -/
+/-- The sum $`(1 - 2^{-s})^{-1}` of the geometric series is nonnegative for $`s > 0`. -/
 private theorem inv_one_sub_two_rpow_neg_nonneg {s : ℝ} (hs : 0 < s) :
     0 ≤ (1 - (2 : ℝ) ^ (-s))⁻¹ :=
   inv_nonneg.2 (sub_nonneg.2 (rpow_le_one_of_one_le_of_nonpos one_le_two (neg_nonpos.2 hs.le)))
 
-/-- The constant `logInterpolationConst s` is nonnegative for `s > 0`. -/
+/-- The constant {lean}`logInterpolationConst s` is nonnegative for $`s > 0`. -/
 theorem logInterpolationConst_nonneg {s : ℝ} (hs : 0 < s) : 0 ≤ logInterpolationConst s := by
   have hgeom := inv_one_sub_two_rpow_neg_nonneg hs
   rw [logInterpolationConst_def]
@@ -78,8 +83,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {φ : ContDiffBump (0 : E)} {s : ℝ} {p q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   [Fact (1 ≤ q')]
 
-/-- **Cutting off at the `N`-th block.** For `s > 0`, the `Lᵖ` norm of `u ∈ B^s_{p,q}` is at most
-the sum of the norms of its first `N` blocks plus `2^{-sN} (1 - 2^{-s})⁻¹ ‖u‖`. -/
+/-- *Cutting off at the {lean}`N`-th block.* For $`s > 0`, the $`L^p` norm of $`u \in B^s_{p,q}` is
+at most the sum of the norms of its first {lean}`N` blocks plus $`2^{-sN} (1 - 2^{-s})^{-1} \|u\|`.
+-/
 theorem norm_toLpCLM_apply_le_sum_norm_block_add (hs : 0 < s) (u : BesovSpace F φ s p q) (N : ℕ) :
     ‖toLpCLM F φ p q hs u‖ ≤
       ∑ j ∈ Finset.range N, ‖u.block j‖ + (2 ^ (-s)) ^ N * ((1 - 2 ^ (-s))⁻¹ * ‖u‖) := by
@@ -95,9 +101,9 @@ theorem norm_toLpCLM_apply_le_sum_norm_block_add (hs : 0 < s) (u : BesovSpace F 
         rw [add_sub_cancel]
     _ ≤ _ := (norm_add_le _ _).trans (add_le_add (norm_sum_le _ _) htail)
 
-/-- **Logarithmic interpolation.** Let `s > 0`, and let the same tempered distribution be given by
-`u ∈ B^s_{p,q}` and by `v ∈ B^0_{p,q'}`. Its `Lᵖ` norm is at most
-`‖v‖ (1 + (1 - 2^{-s})⁻¹ + log⁺ (‖u‖ / ‖v‖) / (s log 2))`. -/
+/-- *Logarithmic interpolation.* Let $`s > 0`, and let the same tempered distribution be given by
+$`u \in B^s_{p,q}` and by $`v \in B^0_{p,q'}`. Its $`L^p` norm is at most
+$`\|v\| (1 + (1 - 2^{-s})^{-1} + \log^+ (\|u\| / \|v\|) / (s \log 2))`. -/
 theorem norm_toLpCLM_apply_le_mul_posLog (hs : 0 < s) {u : BesovSpace F φ s p q}
     {v : BesovSpace F φ 0 p q'} (huv : u.toDistr = v.toDistr) :
     ‖toLpCLM F φ p q hs u‖ ≤
@@ -137,11 +143,12 @@ theorem norm_toLpCLM_apply_le_mul_posLog (hs : 0 < s) {u : BesovSpace F φ s p q
     _ ≤ ‖v‖ * (L + 1) + (1 - 2 ^ (-s))⁻¹ * ‖v‖ := by gcongr
     _ = ‖v‖ * (1 + (1 - 2 ^ (-s))⁻¹ + L) := by ring
 
-/-- **Logarithmic interpolation from upper bounds.** Let `s > 0` and `K > 0`, and let the same
-tempered distribution be given by `u ∈ B^s_{p,q}` with `‖u‖ ≤ K M` and by `v ∈ B^0_{p,q'}` with
-`‖v‖ ≤ K A`. Its `Lᵖ` norm is at most `K A (1 + log⁺ (M / A))` times the constant
-`logInterpolationConst s`, which depends only on `s`. This is the form for the image of a function
-under an operator that is bounded with norm at most `K` into both spaces. -/
+/-- *Logarithmic interpolation from upper bounds.* Let $`s > 0` and $`K > 0`, and let the same
+tempered distribution be given by $`u \in B^s_{p,q}` with $`\|u\| \le K M` and by
+$`v \in B^0_{p,q'}` with $`\|v\| \le K A`. Its $`L^p` norm is at most $`K A (1 + \log^+ (M / A))`
+times the constant {lean}`logInterpolationConst s`, which depends only on {lean}`s`. This is the
+form for the image of a function under an operator that is bounded with norm at most {lean}`K` into
+both spaces. -/
 theorem norm_toLpCLM_apply_le_mul_posLog_of_le (hs : 0 < s) {u : BesovSpace F φ s p q}
     {v : BesovSpace F φ 0 p q'} (huv : u.toDistr = v.toDistr) {K A M : ℝ} (hK : 0 < K)
     (hu : ‖u‖ ≤ K * M) (hv : ‖v‖ ≤ K * A) :

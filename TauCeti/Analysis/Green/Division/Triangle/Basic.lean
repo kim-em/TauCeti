@@ -10,10 +10,12 @@ public import TauCeti.Analysis.Green.Polygonal.Basic
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+
 /-!
 # The standard triangular division
 
-The right triangle with vertices `0`, `1`, and `I` is simultaneously a vertical and a
+The right triangle with vertices $`0`, $`1`, and $`I` is simultaneously a vertical and a
 horizontal graph cell. Its actual convex hull is identified with the graph region, and
 its finite directional divisions compare geometrically with the three straight edges.
 -/

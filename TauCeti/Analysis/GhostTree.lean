@@ -10,69 +10,74 @@ public import TauCeti.Order.NestedOrDisjoint
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ghost tree of colliding marked points
 
-In Gromov compactness for maps with marked points, finitely many marks `z k n`, `k ∈ S`, may
-converge to the same point `z₀` of the domain while the maps converge near `z₀`. Rescaling at the
-colliding marks by their spread gives one constant ghost component, on which the marks land at at
-least two distinct points
-(`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_smul` in
-`TauCeti.Analysis.MarkCollision`). Marks that land at the same point of that ghost collide
-again, and rescaling at them gives a ghost component attached there, and so on. This file
-constructs the whole tree of ghost components.
+In Gromov compactness for maps with marked points, finitely many marks $`z(k, n)`, $`k \in S`, may
+converge to the same point $`z_0` of the domain while the maps converge near $`z_0`. Rescaling at
+the colliding marks by their spread gives one constant ghost component, on which the marks land at
+at least two distinct points
+({name}`TendstoLocallyUniformlyOn.exists_strictMono_tendstoLocallyUniformly_comp_add_smul` in
+{module}`TauCeti.Analysis.MarkCollision`). Marks that land at the same point of that ghost collide
+again, and rescaling at them gives a ghost component attached there, and so on. This file constructs
+the whole tree of ghost components.
 
-A ghost component is described by the cluster `T ⊆ S` of marks it carries. Its natural scale at
-time `n` is the diameter `diam {z k n | k ∈ T}` of the cluster, which needs no choice of centre.
-A family `𝒞` of clusters is a *ghost tree* of the marks (`TauCeti.IsGhostTree`) when
+A ghost component is described by the cluster $`T \subseteq S` of marks it carries. Its natural
+scale at time $`n` is the diameter $`\operatorname{diam}\{z(k, n) \mid k \in T\}` of the cluster,
+which needs no choice of centre. A family $`\mathcal{C}` of clusters is a _ghost tree_ of the marks
+({forward}`TauCeti.IsGhostTree`) when
 
-* it is laminar: two clusters are nested or disjoint (`TauCeti.NestedOrDisjoint`), so the
+* it is laminar: two clusters are nested or disjoint ({name}`TauCeti.NestedOrDisjoint`), so the
   clusters are the vertices of a forest, a cluster lying above the clusters it contains;
-* for every cluster `T` the differences of its marks, divided by its diameter, converge: there is a
-  limit configuration `ζ` with `(diam_T n)⁻¹ • (z k n - z l n) → ζ k - ζ l` for `k, l ∈ T`. These
-  are the positions of the marks on the ghost component of `T`, up to translation;
-* this configuration has diameter one, so the marks of `T` land at at least two distinct points of
+* for every cluster $`T` the differences of its marks, divided by its diameter, converge: there is a
+  limit configuration $`\zeta` with
+  $`(\operatorname{diam}_T n)^{-1} \cdot (z k n - z l n) \to \zeta k - \zeta l` for $`k, l \in T`.
+  These are the positions of the marks on the ghost component of $`T`, up to translation;
+* this configuration has diameter one, so the marks of $`T` land at at least two distinct points of
   their ghost component, which with its node is therefore stable;
-* two marks of `T` land at the same point exactly when they are equal or lie together in a smaller
-  cluster of `𝒞`. So the clusters directly below `T` are exactly the sets of at least two marks
-  landing at one point of the ghost component of `T`, the points where further ghost components
-  are attached.
+* two marks of $`T` land at the same point exactly when they are equal or lie together in a smaller
+  cluster of $`\mathcal{C}`. So the clusters directly below $`T` are exactly the sets of at least
+  two marks landing at one point of the ghost component of $`T`, the points where further ghost
+  components are attached.
 
-Along a ghost tree a smaller cluster lives at an infinitely smaller scale: for clusters `T ⊂ S`
-the ratio `diam_T n / diam_S n` tends to `0`
-(`TauCeti.IsGhostTree.tendsto_diam_div_diam_of_ssubset`).
+Along a ghost tree a smaller cluster lives at an infinitely smaller scale: for clusters
+$`T \subset S` the ratio $`\operatorname{diam}_T n / \operatorname{diam}_S n` tends to $`0`
+({forward}`TauCeti.IsGhostTree.tendsto_diam_div_diam_of_ssubset`).
 
 Along a subsequence, finitely many marks, pairwise distinct at every time, have a ghost tree
 containing the cluster of all marks when there are at least two
-(`TauCeti.exists_strictMono_isGhostTree`); its top level is
-`TauCeti.exists_strictMono_tendsto_inv_diam_smul_sub`. When the marks converge to a point near
-which the maps converge locally uniformly to a map continuous there, every scale of the ghost tree
-tends to `0`, and on every ghost component the rescaled maps converge to the constant map at the
-limit value
-(`TendstoLocallyUniformlyOn.exists_strictMono_isGhostTree`): the ghost tree of the collision.
+({forward}`TauCeti.exists_strictMono_isGhostTree`); its top level is
+{forward}`TauCeti.exists_strictMono_tendsto_inv_diam_smul_sub`. When the marks converge to a point
+near which the maps converge locally uniformly to a map continuous there, every scale of the ghost
+tree tends to $`0`, and on every ghost component the rescaled maps converge to the constant map at
+the limit value ({forward}`TendstoLocallyUniformlyOn.exists_strictMono_isGhostTree`): the ghost tree
+of the collision.
 
 ## Main definitions
 
-* `TauCeti.IsGhostTree`: a laminar family of clusters of marks, each with a limit configuration
-  of diameter one whose coincidences are exactly the smaller clusters.
+* {forward}`TauCeti.IsGhostTree`: a laminar family of clusters of marks, each with a limit
+  configuration of diameter one whose coincidences are exactly the smaller clusters.
 
 ## Main results
 
-* `TauCeti.exists_strictMono_tendsto_inv_diam_smul_sub`: marks rescaled by their diameter
+* {forward}`TauCeti.exists_strictMono_tendsto_inv_diam_smul_sub`: marks rescaled by their diameter
   converge, along a subsequence, to a configuration with two points at distance one.
-* `TauCeti.IsGhostTree.exists_tendsto_diam_eq_one`: the limit configuration of every cluster has
-  diameter one.
-* `TauCeti.IsGhostTree.tendsto_diam_div_diam_of_ssubset`: smaller clusters live at infinitely
-  smaller scales.
-* `TauCeti.exists_strictMono_isGhostTree`: pairwise distinct marks have a ghost tree along a
-  subsequence.
-* `TendstoLocallyUniformlyOn.exists_strictMono_isGhostTree`: the ghost tree at a collision of
-  marks at a point of convergence of the maps, with constant ghost components.
+* {forward}`TauCeti.IsGhostTree.exists_tendsto_diam_eq_one`: the limit configuration of every
+  cluster has diameter one.
+* {forward}`TauCeti.IsGhostTree.tendsto_diam_div_diam_of_ssubset`: smaller clusters live at
+  infinitely smaller scales.
+* {forward}`TauCeti.exists_strictMono_isGhostTree`: pairwise distinct marks have a ghost tree along
+  a subsequence.
+* {forward}`TendstoLocallyUniformlyOn.exists_strictMono_isGhostTree`: the ghost tree at a collision
+  of marks at a point of convergence of the maps, with constant ghost components.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Section 5.3 (Gromov convergence of stable maps with marked
   points) and the proof of Theorem 5.3.1, where colliding marked points create trees of ghost
   bubbles.
@@ -87,12 +92,13 @@ namespace TauCeti
 
 variable {κ E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Ghost trees of colliding marks.** A family `𝒞` of finite sets of marks, the *clusters*, is a
-ghost tree of the configurations `k ↦ w k n` when it is laminar, and for every cluster `S` the
-differences `w k n - w l n` of its marks, divided by the diameter of the cluster at time `n`,
-converge to the differences `ζ k - ζ l` of a limit configuration `ζ`. This configuration is the
-position of the marks on the ghost component of `S`; it has diameter one, and two marks of `S` land
-at the same point of it exactly when they are equal or lie together in a smaller cluster. -/
+/-- *Ghost trees of colliding marks.* A family {lean}`𝒞` of finite sets of marks, the _clusters_, is
+a ghost tree of the configurations $`k \mapsto w k n` when it is laminar, and for every cluster $`S`
+the differences $`w(k, n) - w(l, n)` of its marks, divided by the diameter of the cluster at time
+$`n`, converge to the differences $`\zeta k - \zeta l` of a limit configuration $`\zeta`. This
+configuration is the position of the marks on the ghost component of $`S`; it has diameter one, and
+two marks of $`S` land at the same point of it exactly when they are equal or lie together in a
+smaller cluster. -/
 structure IsGhostTree (w : κ → ℕ → E) (𝒞 : Finset (Finset κ)) : Prop where
   /-- Two clusters are nested or disjoint. -/
   nestedOrDisjoint : ∀ S ∈ 𝒞, ∀ T ∈ 𝒞, NestedOrDisjoint S T
@@ -120,9 +126,9 @@ theorem comp_strictMono (h : IsGhostTree w 𝒞) {φ : ℕ → ℕ} (hφ : Stric
     obtain ⟨ζ, hlim, h1, hiff⟩ := h.exists_tendsto S hS
     exact ⟨ζ, fun k hk l hl ↦ (hlim k hk l hl).comp hφ.tendsto_atTop, h1, hiff⟩
 
-/-- **The limit configuration of a cluster has diameter one.** Every cluster `S` of a ghost tree has
-a limit configuration `ζ` as in `TauCeti.IsGhostTree.exists_tendsto` with
-`diam {ζ k | k ∈ S} = 1`. -/
+/-- *The limit configuration of a cluster has diameter one.* Every cluster {lean}`S` of a ghost tree
+has a limit configuration $`\zeta` as in {name}`TauCeti.IsGhostTree.exists_tendsto` with
+$`\operatorname{diam}\{\zeta(k) \mid k \in S\} = 1`. -/
 theorem exists_tendsto_diam_eq_one (h : IsGhostTree w 𝒞) {S : Finset κ} (hS : S ∈ 𝒞) :
     ∃ ζ : κ → E,
       (∀ k ∈ S, ∀ l ∈ S, Tendsto (fun n ↦ (diam ((w · n) '' S))⁻¹ • (w k n - w l n)) atTop
@@ -140,8 +146,8 @@ theorem exists_tendsto_diam_eq_one (h : IsGhostTree w 𝒞) {S : Finset κ} (hS 
     exact dist_le_diam_of_mem (S.finite_toSet.image _).isBounded (mem_image_of_mem _ ha)
       (mem_image_of_mem _ hb)
 
-/-- **Smaller clusters live at infinitely smaller scales.** For clusters `T ⊂ S` of a ghost tree,
-the ratio of the diameters of `T` and of `S` tends to `0`. -/
+/-- *Smaller clusters live at infinitely smaller scales.* For clusters $`T \subset S` of a ghost
+tree, the ratio of the diameters of {lean}`T` and of {lean}`S` tends to $`0`. -/
 theorem tendsto_diam_div_diam_of_ssubset (h : IsGhostTree w 𝒞) {S T : Finset κ} (hS : S ∈ 𝒞)
     (hT : T ∈ 𝒞) (hTS : T ⊂ S) :
     Tendsto (fun n ↦ diam ((w · n) '' T) / diam ((w · n) '' S)) atTop (𝓝 0) := by
@@ -177,12 +183,12 @@ theorem tendsto_diam_div_diam_of_ssubset (h : IsGhostTree w 𝒞) {S T : Finset 
 
 end IsGhostTree
 
-/-- **One level of the ghost tree.** Let `w k n`, `k ∈ S`, be marks in a proper space, two of
-which, `a` and `b`, are distinct for every `n`. Along a subsequence, the differences of the marks
-divided by the diameter of `{w k n | k ∈ S}` converge to the differences of a configuration `ζ`
-with two points at distance one. Unlike the rescaling by the spread about a chosen mark of
-`TauCeti.exists_strictMono_tendsto_smul_sub`, the diameter needs no centre, and the marks need not
-converge. -/
+/-- *One level of the ghost tree.* Let $`w(k, n)`, $`k \in S`, be marks in a proper space, two of
+which, {lean}`a` and {lean}`b`, are distinct for every $`n`. Along a subsequence, the differences of
+the marks divided by the diameter of $`\{w(k, n) \mid k \in S\}` converge to the differences of a
+configuration $`\zeta` with two points at distance one. Unlike the rescaling by the spread about a
+chosen mark of {name}`TauCeti.exists_strictMono_tendsto_smul_sub`, the diameter needs no centre, and
+the marks need not converge. -/
 theorem exists_strictMono_tendsto_inv_diam_smul_sub [ProperSpace E] {w : κ → ℕ → E}
     {S : Finset κ} {a b : κ} (ha : a ∈ S) (hb : b ∈ S) (hab : ∀ n, w a n ≠ w b n) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ ζ : κ → E,
@@ -226,7 +232,7 @@ theorem exists_strictMono_tendsto_inv_diam_smul_sub [ProperSpace E] {w : κ → 
   exact ⟨k, k.property, l, l.property, isClosed_singleton.mem_of_frequently_of_tendsto hp
     (hconv k k.property l l.property).norm⟩
 
-/-- The marks of `S` whose limit position `ζ` is that of the mark `k`. -/
+/-- The marks of {lean}`S` whose limit position {lean}`ζ` is that of the mark {lean}`k`. -/
 private noncomputable def levelClass {β : Type*} (S : Finset κ) (ζ : κ → β) (k : κ) :
     Finset κ := by
   classical exact S.filter (ζ · = ζ k)
@@ -241,7 +247,7 @@ private theorem levelClass_subset {β : Type*} (S : Finset κ) (ζ : κ → β) 
   fun _ hl ↦ (mem_levelClass.1 hl).1
 
 omit [NormedSpace ℝ E] in
-/-- A level class is a proper subset when the configuration is not constant on `S`. -/
+/-- A level class is a proper subset when the configuration is not constant on {lean}`S`. -/
 private theorem levelClass_ssubset {S : Finset κ} {ζ : κ → E}
     (h1 : ∃ k ∈ S, ∃ l ∈ S, ‖ζ k - ζ l‖ = 1) (a : κ) : levelClass S ζ a ⊂ S := by
   obtain ⟨k, hk, l, hl, hkl⟩ := h1
@@ -260,8 +266,9 @@ variable {w : κ → ℕ → E} {S : Finset κ} {ζ : κ → E} {𝒦 : Finset (
   {𝒞 : Finset κ → Finset (Finset κ)}
 
 omit [NormedSpace ℝ E] in
-/-- The clusters of the trees `𝒞 C` attached at the level classes `C ∈ 𝒦` of `S` are proper
-subsets of `S`, and two of them sharing a mark come from the same level class. -/
+/-- The clusters of the trees {lean}`𝒞 C` attached at the level classes $`C \in \mathcal{K}` of
+{lean}`S` are proper subsets of {lean}`S`, and two of them sharing a mark come from the same level
+class. -/
 private theorem ssubset_and_eq_of_mem_of_mem (h1 : ∃ k ∈ S, ∃ l ∈ S, ‖ζ k - ζ l‖ = 1)
     (h𝒦 : ∀ C ∈ 𝒦, ∃ a ∈ S, C = levelClass S ζ a) (hsub : ∀ C ∈ 𝒦, ∀ T ∈ 𝒞 C, T ⊆ C)
     ⦃C C' T T' : Finset κ⦄ (hC : C ∈ 𝒦) (hC' : C' ∈ 𝒦) (hT : T ∈ 𝒞 C) (hT' : T' ∈ 𝒞 C') :
@@ -271,10 +278,10 @@ private theorem ssubset_and_eq_of_mem_of_mem (h1 : ∃ k ∈ S, ∃ l ∈ S, ‖
   exact ⟨(hsub _ hC T hT).trans_ssubset (levelClass_ssubset h1 a), fun x hx hx' ↦
     levelClass_eq_of_mem (hsub _ hC T hT hx) (hsub _ hC' T' hT' hx')⟩
 
-/-- **Gluing a ghost tree from its top level.** Let `ζ` be a limit configuration of the marks of
-`S` with two points at distance one, and attach to each of its level classes `C` with at least two
-marks a ghost tree `𝒞 C` of clusters of `C` containing `C`. Together with `S` these clusters form a
-ghost tree. -/
+/-- *Gluing a ghost tree from its top level.* Let {lean}`ζ` be a limit configuration of the marks of
+{lean}`S` with two points at distance one, and attach to each of its level classes $`C` with at
+least two marks a ghost tree $`\mathcal{C} C` of clusters of $`C` containing $`C`. Together with
+{lean}`S` these clusters form a ghost tree. -/
 private theorem isGhostTree_insert_biUnion [DecidableEq κ]
     (hlim : ∀ k ∈ S, ∀ l ∈ S, Tendsto (fun n ↦ (diam ((w · n) '' S))⁻¹ • (w k n - w l n)) atTop
       (𝓝 (ζ k - ζ l)))
@@ -324,10 +331,10 @@ private theorem isGhostTree_insert_biUnion [DecidableEq κ]
     obtain rfl := (key hC' hC hT hA).2 k hkT hk
     exact ⟨T, hT, hTA, hkT, hlT⟩
 
-/-- **Ghost trees exist along a subsequence.** Let the marks `w k n`, `k ∈ S`, of a proper space be
-pairwise distinct for every `n`. Along a subsequence they have a ghost tree `𝒞` of clusters of `S`
-which contains `S` itself when `S` has at least two marks: the root ghost component carries all
-the marks. -/
+/-- *Ghost trees exist along a subsequence.* Let the marks $`w(k, n)`, $`k \in S`, of a proper space
+be pairwise distinct for every $`n`. Along a subsequence they have a ghost tree $`\mathcal{C}` of
+clusters of {lean}`S` which contains {lean}`S` itself when {lean}`S` has at least two marks: the
+root ghost component carries all the marks. -/
 theorem exists_strictMono_isGhostTree [ProperSpace E] {w : κ → ℕ → E} {S : Finset κ}
     (hw : ∀ n, InjOn (w · n) S) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ 𝒞 : Finset (Finset κ),
@@ -375,17 +382,19 @@ open TauCeti
 variable {κ E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [UniformSpace X] {z₀ : E}
   {v : E → X} {U : Set E}
 
-/-- **The ghost tree at a collision of marks.** Let `u n` converge locally uniformly on a
-neighbourhood `U` of `z₀` to a map `v` continuous at `z₀`, and let the marks `z k n`, `k ∈ S`, of a
-proper (for instance finite dimensional) domain converge to `z₀`, pairwise distinct for every `n`.
-Then along a subsequence the marks have a ghost tree `𝒞` of clusters of `S`, containing `S` when
-`S` has at least two marks, such that for every cluster `T ∈ 𝒞`
+/-- *The ghost tree at a collision of marks.* Let $`u(n)` converge locally uniformly on a
+neighbourhood {lean}`U` of {lean}`z₀` to a map {lean}`v` continuous at {lean}`z₀`, and let the marks
+$`z(k, n)`, $`k \in S`, of a proper (for instance finite dimensional) domain converge to {lean}`z₀`,
+pairwise distinct for every $`n`. Then along a subsequence the marks have a ghost tree
+$`\mathcal{C}` of clusters of {lean}`S`, containing {lean}`S` when {lean}`S` has at least two marks,
+such that for every cluster $`T \in \mathcal{C}`
 
-* the scale `diam {z k n | k ∈ T}` of its ghost component tends to `0`;
-* the maps rescaled at any mark `c ∈ T` by this scale, `w ↦ u n (z c n + diam_T n • w)`, converge
-  locally uniformly to the constant map at `v z₀`.
+* the scale $`\operatorname{diam}\{z(k, n) \mid k \in T\}` of its ghost component tends to $`0`;
+* the maps rescaled at any mark $`c \in T` by this scale,
+  $`w \mapsto u(n, z(c, n) + \operatorname{diam}_T(n) \cdot w)`, converge locally uniformly to the
+  constant map at {lean}`v z₀`.
 
-So every ghost component of the tree is a constant component at `v z₀`. -/
+So every ghost component of the tree is a constant component at {lean}`v z₀`. -/
 theorem exists_strictMono_isGhostTree [ProperSpace E] {u : ℕ → E → X} {S : Finset κ}
     {z : κ → ℕ → E} (hu : TendstoLocallyUniformlyOn u v atTop U) (hU : U ∈ 𝓝 z₀)
     (hv : ContinuousAt v z₀) (hz : ∀ k ∈ S, Tendsto (z k) atTop (𝓝 z₀))

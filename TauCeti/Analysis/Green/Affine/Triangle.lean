@@ -9,13 +9,17 @@ public import TauCeti.Analysis.Green.Affine.Basic
 import TauCeti.LinearAlgebra.Complex.Determinant
 public import TauCeti.Analysis.Green.Polygonal.Geometry
 public import TauCeti.Analysis.Green.Division.Triangle.Green
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine coordinates on nondegenerate triangles
 
-The positive real basis `(1,I)` gives an invertible affine coordinate map from the standard
-triangle to any nondegenerate ordered triangle. Its determinant is the existing `triangleDet`.
-Area uses the absolute determinant; the oriented three-segment circulation retains its sign.
+The positive real basis $`(1,I)` gives an invertible affine coordinate map from the standard
+triangle to any nondegenerate ordered triangle. Its determinant is the existing
+{forward_lean (ns := TauCeti.Green)}`triangleDet`. Area uses the absolute determinant; the oriented
+three-segment circulation retains its sign.
 -/
 
 public section
@@ -26,7 +30,7 @@ open MeasureTheory Set
 
 namespace TauCeti.Green
 
-/-- The real linear map sending the positive basis to the two edges based at `c`. -/
+/-- The real linear map sending the positive basis to the two edges based at {lean}`c`. -/
 def triangleLinearMap (c p q : ℂ) : ℂ →ₗ[ℝ] ℂ :=
   Complex.basisOneI.constr ℝ ![p - c, q - c]
 
@@ -59,7 +63,7 @@ theorem triangleCoordinates_toLinearMap (c p q : ℂ) (hdet : triangleDet c p q 
   rw [triangleCoordinates, LinearEquiv.toLinearEquiv_toContinuousLinearEquiv]
   exact LinearMap.coe_equivOfIsUnitDet _
 
-/-- Triangle coordinates send `1` to the first edge vector. -/
+/-- Triangle coordinates send $`1` to the first edge vector. -/
 @[simp]
 theorem triangleCoordinates_one (c p q : ℂ) (hdet : triangleDet c p q ≠ 0) :
     triangleCoordinates c p q hdet 1 = p - c := by
@@ -67,7 +71,7 @@ theorem triangleCoordinates_one (c p q : ℂ) (hdet : triangleDet c p q ≠ 0) :
   simpa only [triangleLinearMap_one, LinearEquiv.coe_toLinearMap,
     ContinuousLinearEquiv.coe_toLinearEquiv] using h
 
-/-- Triangle coordinates send `I` to the second edge vector. -/
+/-- Triangle coordinates send $`I` to the second edge vector. -/
 @[simp]
 theorem triangleCoordinates_I (c p q : ℂ) (hdet : triangleDet c p q ≠ 0) :
     triangleCoordinates c p q hdet Complex.I = q - c := by
@@ -129,7 +133,7 @@ theorem integral_convexHull_triangle (c p q : ℂ) (hdet : triangleDet c p q ≠
     det_triangleCoordinates]
 
 /-- Green's theorem on any nondegenerate ordered triangle. The sign of its orientation is
-`triangleDet / |triangleDet|`, and the area integral uses the usual positive planar volume. -/
+{lean}`triangleDet / |triangleDet|`, and the area integral uses the usual positive planar volume. -/
 theorem green_triangle_of_det_ne_zero {c p q : ℂ} (hdet : triangleDet c p q ≠ 0)
     {U : Set ℂ} (hU : IsOpen U) (hTU : convexHull ℝ {c, p, q} ⊆ U)
     {P Q : ℂ → ℝ} (hP : ContDiffOn ℝ 1 P U) (hQ : ContDiffOn ℝ 1 Q U) :

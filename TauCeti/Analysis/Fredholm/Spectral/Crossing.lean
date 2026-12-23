@@ -17,80 +17,86 @@ import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Eigenvector
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Signature
 import TauCeti.Analysis.Normed.Operator.Restrict
 import TauCeti.LinearAlgebra.End.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral flow at a regular crossing
 
-Let `A` be a path of self-adjoint operators on a real Hilbert space `H`, continuous near `t₀`,
-with `A t₀` Fredholm and derivative `A'` at `t₀`. Its *crossing form* at `t₀` is the quadratic
-form `Γ v = ⟪A' v, v⟫` on the kernel of `A t₀`
-(`ContinuousLinearMap.crossingForm ((innerSL ℝ).comp (A t₀)) ((innerSL ℝ).comp A')`), and the
-crossing is *regular* when `Γ` is nondegenerate. This file proves the regular-crossing formula
-for Phillips' spectral flow `TauCeti.spectralFlow`: across a regular crossing the spectral flow is
-the signature of the crossing form,
+Let $`A` be a path of self-adjoint operators on a real Hilbert space $`H`, continuous near $`t_0`,
+with $`A t_0` Fredholm and derivative $`A'` at $`t_0`. Its _crossing form_ at $`t_0` is the
+quadratic form $`\Gamma(v) = \langle A'(v), v \rangle` on the kernel of $`A t_0`
+({lean}`fun {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] (A : ℝ → H →L[ℝ] H) (t₀ : ℝ) (A' : H →L[ℝ] H) => ContinuousLinearMap.crossingForm ((innerSL ℝ).comp (A t₀)) ((innerSL ℝ).comp A')`),
+and the crossing is _regular_ when $`\Gamma` is nondegenerate. This file proves the regular-crossing
+formula for Phillips' spectral flow {name}`TauCeti.spectralFlow`: across a regular crossing the
+spectral flow is the signature of the crossing form,
 
-`spectralFlow A a b = sigPos Γ - sigNeg Γ`
+$`\operatorname{spectralFlow}(A, a, b) = \operatorname{sigPos}(\Gamma) - \operatorname{sigNeg}(\Gamma)`
 
-for every `a < t₀` close to `t₀` and every `b > t₀` close enough to `t₀` (how close may depend on
-`a`), so that positive crossings count positively. One-sided versions hold for a path given only
-on one side of `t₀`, with one-sided continuity and derivatives: from `t₀` to `b > t₀` the spectral
-flow is `-sigNeg Γ`, and from `a < t₀` to `t₀` it is `sigPos Γ`; they apply to a crossing at an
-endpoint of the parameter interval. This is the infinite-dimensional counterpart of the crossing
-computations of `TauCeti.Analysis.Matrix.Hermitian.Signature.Crossing`, to which the proof
-reduces.
+for every $`a < t_0` close to $`t_0` and every $`b > t_0` close enough to $`t_0` (how close may
+depend on $`a`), so that positive crossings count positively. One-sided versions hold for a path
+given only on one side of $`t_0`, with one-sided continuity and derivatives: from $`t_0` to
+$`b > t_0` the spectral flow is $`-\operatorname{sigNeg}(\Gamma)`, and from $`a < t_0` to $`t_0` it
+is $`\operatorname{sigPos}(\Gamma)`; they apply to a crossing at an endpoint of the parameter
+interval. This is the infinite-dimensional counterpart of the crossing computations of
+{module}`TauCeti.Analysis.Matrix.Hermitian.Signature.Crossing`, to which the proof reduces.
 
-**Reduction to a finite-dimensional path.** Take a cut `c > 0` of `A t₀` for which the spectral
-projection `P t₀` of `A t₀` for `[-c, c]` is the projection onto `K = ker (A t₀)`. For `t` near
-`t₀` the spectral projection `P t` of `A t` for `[-c, c]` has the same finite rank and is close to
-`P t₀`, so it maps `K` isomorphically onto its range. The path of forms on the fixed
-finite-dimensional space `K`
+*Reduction to a finite-dimensional path.* Take a cut $`c > 0` of $`A t_0` for which the spectral
+projection $`P t_0` of $`A t_0` for $`[-c, c]` is the projection onto $`K = \ker(A(t_0))`. For $`t`
+near $`t_0` the spectral projection $`P(t)` of $`A(t)` for $`[-c, c]` has the same finite rank and
+is close to $`P t_0`, so it maps $`K` isomorphically onto its range. The path of forms on the fixed
+finite-dimensional space $`K`
 
-`V t (v, w) = ⟪A t (P t v), P t w⟫`
+$`V(t)(v, w) = \langle A(t)(P(t)(v)), P(t)(w) \rangle`
 
-vanishes at `t₀` and has derivative `⟪A' v, w⟫` there, since `V t (v, w) = ⟪(A t - A t₀) v, P t w⟫`.
-Its crossing form at `t₀` is therefore `Γ`, and the finite-dimensional crossing theorems
-(`ContinuousLinearMap.eventually_sigNeg_eq_add_sigNeg_crossingForm` and
-`ContinuousLinearMap.eventually_sigNeg_eq_add_sigPos_crossingForm`) give the negative index of
-`V t` just after and just before `t₀`. On the other hand the negative index of `V t` counts the
-eigenvalues of `A t` in `[-c, 0)` (`IsSelfAdjoint.sigNeg_add_spectralCount_eq_finrank`): the form
-`x ↦ ⟪A t x, x⟫` is negative definite on the spectral subspace for `[-c, 0)` and nonnegative on
-that for `[0, c]`
-(`ContinuousLinearMap.re_inner_apply_self_neg_of_mem_range_cfc_indicator` and
-`ContinuousLinearMap.re_inner_apply_self_nonneg_of_mem_range_cfc_indicator`), and these two
-subspaces split the range of `P t`, so Sylvester's law of inertia
-(`QuadraticForm.sigNeg_eq_finrank_of_injective`) applies. So `V t` has negative index
-`dim K - spectralCount c (A t)`, and the spectral flow over an interval with the single cut `c` is
-a difference of these counts.
+vanishes at $`t_0` and has derivative $`\langle A'(v), w \rangle` there, since
+$`V(t)(v, w) = \langle (A(t) - A(t_0))(v), P(t)(w) \rangle`. Its crossing form at $`t_0` is
+therefore $`\Gamma`, and the finite-dimensional crossing theorems
+({name}`ContinuousLinearMap.eventually_sigNeg_eq_add_sigNeg_crossingForm` and
+{name}`ContinuousLinearMap.eventually_sigNeg_eq_add_sigPos_crossingForm`) give the negative index of
+$`V(t)` just after and just before $`t_0`. On the other hand the negative index of $`V(t)` counts
+the eigenvalues of $`A(t)` in $`[-c, 0)`
+({forward}`IsSelfAdjoint.sigNeg_add_spectralCount_eq_finrank`): the form
+$`x \mapsto \langle A(t)(x), x \rangle` is negative definite on the spectral subspace for $`[-c, 0)`
+and nonnegative on that for $`[0, c]`
+({name}`ContinuousLinearMap.re_inner_apply_self_neg_of_mem_range_cfc_indicator` and
+{name}`ContinuousLinearMap.re_inner_apply_self_nonneg_of_mem_range_cfc_indicator`), and these two
+subspaces split the range of $`P(t)`, so Sylvester's law of inertia
+({name}`QuadraticForm.sigNeg_eq_finrank_of_injective`) applies. So $`V(t)` has negative index
+$`\dim K - \operatorname{spectralCount}(c, A(t))`, and the spectral flow over an interval with the
+single cut $`c` is a difference of these counts.
 
-**Regular crossings are isolated.** The compressed path also detects injectivity: a vector of the
-kernel of `A t` is an eigenvector for the eigenvalue `0 ∈ [-c, c]`, so it is fixed by `P t` and is
-`P t v` for some `v ∈ K`, along which `V t` vanishes. So `A t` is injective wherever `V t` is
-nondegenerate, and by the finite-dimensional isolation of regular crossings
-(`ContinuousLinearMap.eventually_nondegenerate_of_crossingForm_nondegenerate`) `A t` is injective
-at every `t ≠ t₀` close to a regular crossing `t₀`
-(`TauCeti.eventually_ker_eq_bot_of_crossingForm_nondegenerate`). These local results are summed
-over the crossings of a path on a compact interval in
-`TauCeti.Analysis.Fredholm.Spectral.RegularCrossings`.
+*Regular crossings are isolated.* The compressed path also detects injectivity: a vector of the
+kernel of $`A(t)` is an eigenvector for the eigenvalue $`0 \in [-c, c]`, so it is fixed by $`P(t)`
+and is $`P(t)(v)` for some $`v \in K`, along which $`V(t)` vanishes. So $`A(t)` is injective
+wherever $`V(t)` is nondegenerate, and by the finite-dimensional isolation of regular crossings
+({name}`ContinuousLinearMap.eventually_nondegenerate_of_crossingForm_nondegenerate`) $`A(t)` is
+injective at every $`t \ne t_0` close to a regular crossing $`t_0`
+({forward}`TauCeti.eventually_ker_eq_bot_of_crossingForm_nondegenerate`). These local results are
+summed over the crossings of a path on a compact interval in
+{module -checked}`TauCeti.Analysis.Fredholm.Spectral.RegularCrossings`.
 
 ## Main results
 
-* `IsSelfAdjoint.sigNeg_add_spectralCount_eq_finrank`: the negative index of the form of a
-  self-adjoint operator on the range of its spectral projection for a cut `[-c, c]`, plus the
-  number of its eigenvalues in `[0, c]`, is the rank of that projection.
-* `TauCeti.eventually_spectralFlow_right_eq_neg_sigNeg_crossingForm`: the spectral flow just after
-  a regular crossing.
-* `TauCeti.eventually_spectralFlow_left_eq_sigPos_crossingForm`: the spectral flow just before a
-  regular crossing.
-* `TauCeti.eventually_spectralFlow_eq_sigPos_sub_sigNeg_crossingForm`: **the regular-crossing
-  formula**, the spectral flow across a regular crossing.
-* `TauCeti.eventually_ker_eq_bot_of_crossingForm_nondegenerate`: regular crossings are isolated.
+* {forward}`IsSelfAdjoint.sigNeg_add_spectralCount_eq_finrank`: the negative index of the form of a
+  self-adjoint operator on the range of its spectral projection for a cut $`[-c, c]`, plus the
+  number of its eigenvalues in $`[0, c]`, is the rank of that projection.
+* {forward}`TauCeti.eventually_spectralFlow_right_eq_neg_sigNeg_crossingForm`: the spectral flow
+  just after a regular crossing.
+* {forward}`TauCeti.eventually_spectralFlow_left_eq_sigPos_crossingForm`: the spectral flow just
+  before a regular crossing.
+* {forward}`TauCeti.eventually_spectralFlow_eq_sigPos_sub_sigNeg_crossingForm`: *the
+  regular-crossing formula*, the spectral flow across a regular crossing.
+* {forward}`TauCeti.eventually_ker_eq_bot_of_crossingForm_nondegenerate`: regular crossings are
+  isolated.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Section 4 (the crossing operator, and Theorem 4.21 on the spectral flow
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Section 4 (the crossing operator, and Theorem 4.21 on the spectral flow
   across regular crossings).
-* J. Phillips, *Self-adjoint Fredholm operators and spectral flow*, Canad. Math. Bull. **39**
+* J. Phillips, _Self-adjoint Fredholm operators and spectral flow_, Canad. Math. Bull. *39*
   (1996), 460--467.
 -/
 
@@ -105,9 +111,10 @@ namespace TauCeti
 
 /-! ### The negative index of a self-adjoint operator near a cut -/
 
-/-- **The spectral splitting at a cut.** At a cut `c` of a self-adjoint operator `S`, the ranges of
-the spectral projections for `[-c, 0)` and for `[0, c]` lie in the range of the projection `P` for
-`[-c, c]`, are finite-dimensional and independent, and their dimensions add up to the rank of `P`.
+/-- *The spectral splitting at a cut.* At a cut {lean}`c` of a self-adjoint operator {lean}`S`, the
+ranges of the spectral projections for $`[-c, 0)` and for $`[0, c]` lie in the range of the
+projection $`P` for $`[-c, c]`, are finite-dimensional and independent, and their dimensions add up
+to the rank of $`P`.
 -/
 private theorem spectralSplitting {S : H →L[ℝ] H} (hS : IsSelfAdjoint S) {c : ℝ} (hc : 0 ≤ c)
     (h₁ : -c ∉ spectrum ℝ S) (h₂ : c ∉ spectrum ℝ S)
@@ -155,12 +162,12 @@ private theorem spectralSplitting {S : H →L[ℝ] H} (hS : IsSelfAdjoint S) {c 
   · have h := S.finrank_range_cfc_indicator_union hdisj hcm hcp
     rwa [Ico_union_Icc_eq_Icc (by linarith) hc, ← spectralCount_def] at h
 
-/-- **Counting the eigenvalues below `0` by a negative index.** Let `c ≥ 0` be a cut of a
-self-adjoint operator `S`: neither `-c` nor `c` is in its spectrum, and its spectral projection
-`P` for `[-c, c]` has finite rank. Let `U : K → H` be an injective map onto the range of `P`. Then
-the negative index of the form `(v, w) ↦ ⟪S (U v), U w⟫` on `K`, plus the number
-`spectralCount c S` of eigenvalues of `S` in `[0, c]`, is the dimension of `K`: the negative index
-counts the eigenvalues of `S` in `[-c, 0)`. -/
+/-- *Counting the eigenvalues below $`0` by a negative index.* Let $`c \ge 0` be a cut of a
+self-adjoint operator {lean}`S`: neither $`-c` nor {lean}`c` is in its spectrum, and its spectral
+projection $`P` for $`[-c, c]` has finite rank. Let $`U : K \to H` be an injective map onto the
+range of $`P`. Then the negative index of the form {lean}`fun v w => ⟪S (U v), U w⟫_ℝ` on {lean}`K`,
+plus the number {lean}`spectralCount c S` of eigenvalues of {lean}`S` in $`[0, c]`, is the dimension
+of {lean}`K`: the negative index counts the eigenvalues of {lean}`S` in $`[-c, 0)`. -/
 theorem _root_.IsSelfAdjoint.sigNeg_add_spectralCount_eq_finrank {S : H →L[ℝ] H}
     (hS : IsSelfAdjoint S) {c : ℝ} (hc : 0 ≤ c) (h₁ : -c ∉ spectrum ℝ S) (h₂ : c ∉ spectrum ℝ S)
     (hfd : FiniteDimensional ℝ (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) S).range)
@@ -192,8 +199,8 @@ theorem _root_.IsSelfAdjoint.sigNeg_add_spectralCount_eq_finrank {S : H →L[ℝ
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The form `(v, w) ↦ ⟪B (ι v), ι w⟫` on `E` of an operator `B` on `H`, as a continuous linear
-map in `B`. -/
+/-- The form $`(v, w) \mapsto \langle B(\iota(v)), \iota(w) \rangle` on {lean}`E` of an operator
+$`B` on {lean}`H`, as a continuous linear map in $`B`. -/
 private noncomputable def restrictForm (ι : E →L[ℝ] H) :
     (H →L[ℝ] H) →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
   compL ℝ E (H →L[ℝ] ℝ) (E →L[ℝ] ℝ) ((compL ℝ E H ℝ).flip ι) ∘L
@@ -208,15 +215,16 @@ private theorem restrictForm_apply (ι : E →L[ℝ] H) (B : H →L[ℝ] H) (v w
 
 variable {A : ℝ → H →L[ℝ] H} {A' : H →L[ℝ] H} {t₀ c : ℝ} {ι : E →L[ℝ] H}
 
-/-- The path of forms `V t (v, w) = ⟪A t (P t (ι v)), P t (ι w)⟫` on `E`, where `P t` is the
-spectral projection of `A t` for `[-c, c]`. -/
+/-- The path of forms $`V(t)(v, w) = \langle A(t)(P(t)(\iota(v))), P(t)(\iota(w)) \rangle` on
+{lean}`E`, where $`P(t)` is the spectral projection of {lean}`A t` for $`[-c, c]`. -/
 private noncomputable def compressedForm (A : ℝ → H →L[ℝ] H) (c : ℝ) (ι : E →L[ℝ] H) (t : ℝ) :
     E →L[ℝ] E →L[ℝ] ℝ :=
   ((innerSL ℝ).comp (A t)).bilinearComp (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t) ∘L ι)
     (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t) ∘L ι)
 
-/-- If `A t₀` vanishes on the image of `ι`, then `V t (v, w) = ⟪P t ((A t - A t₀) (ι v)), ι w⟫`,
-since `P t` is a self-adjoint idempotent commuting with `A t`. -/
+/-- If {lean}`A t₀` vanishes on the image of {lean}`ι`, then
+$`V(t)(v, w) = \langle P(t)((A(t) - A(t_0))(\iota(v))), \iota(w) \rangle`, since $`P(t)` is a
+self-adjoint idempotent commuting with {lean}`A t`. -/
 private theorem compressedForm_eq (hK : ∀ v, A t₀ (ι v) = 0) (t : ℝ) :
     compressedForm A c ι t =
       restrictForm ι (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t) * (A t - A t₀)) := by
@@ -232,15 +240,16 @@ private theorem compressedForm_eq (hK : ∀ v, A t₀ (ι v) = 0) (t : ℝ) :
     innerSL_apply_apply]
   rw [h₁, ← h₂, cfc_indicator_cfc_indicator_apply]
 
-/-- The compressed path vanishes at `t₀` when `A t₀` vanishes on the image of `ι`. -/
+/-- The compressed path vanishes at {lean}`t₀` when {lean}`A t₀` vanishes on the image of {lean}`ι`.
+-/
 private theorem compressedForm_self (hK : ∀ v, A t₀ (ι v) = 0) :
     compressedForm A c ι t₀ = 0 := by
   rw [compressedForm_eq hK, sub_self, mul_zero, map_zero]
 
-/-- **The slope of the compressed path.** If `A t₀` vanishes on the image of `ι` and the spectral
-projection `P t₀` fixes it, then along any filter on which `P t` tends to `P t₀` and the slope of
-`A` at `t₀` tends to `A'`, the slope of the compressed path at `t₀` tends to
-`(v, w) ↦ ⟪A' (ι v), ι w⟫`. -/
+/-- *The slope of the compressed path.* If {lean}`A t₀` vanishes on the image of {lean}`ι` and the
+spectral projection $`P t_0` fixes it, then along any filter on which $`P(t)` tends to $`P t_0` and
+the slope of {lean}`A` at {lean}`t₀` tends to {lean}`A'`, the slope of the compressed path at
+{lean}`t₀` tends to {lean}`fun v w => ⟪A' (ι v), ι w⟫_ℝ`. -/
 private theorem tendsto_slope_compressedForm {l : Filter ℝ} (hK : ∀ v, A t₀ (ι v) = 0)
     (hPK : ∀ v, cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t₀) (ι v) = ι v)
     (hP : Tendsto (fun t ↦ cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t)) l
@@ -260,9 +269,10 @@ private theorem tendsto_slope_compressedForm {l : Filter ℝ} (hK : ∀ v, A t�
   rw [heq, hlim]
   exact ((restrictForm ι).continuous.tendsto _).comp (hP.mul hA)
 
-/-- **The derivative of the compressed path.** If `A t₀` vanishes on the image of `ι`, the spectral
-projection `P t₀` fixes it and `P` is continuous within `s` at `t₀`, then the compressed path has
-derivative `(v, w) ↦ ⟪A' (ι v), ι w⟫` within `s` at `t₀`. -/
+/-- *The derivative of the compressed path.* If {lean}`A t₀` vanishes on the image of {lean}`ι`, the
+spectral projection $`P t_0` fixes it and $`P` is continuous within {lean}`s` at {lean}`t₀`, then
+the compressed path has derivative {lean}`fun v w => ⟪A' (ι v), ι w⟫_ℝ` within {lean}`s` at
+{lean}`t₀`. -/
 private theorem hasDerivWithinAt_compressedForm {s : Set ℝ} (hK : ∀ v, A t₀ (ι v) = 0)
     (hPK : ∀ v, cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t₀) (ι v) = ι v)
     (hP : ContinuousWithinAt (fun t ↦ cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t)) s t₀)
@@ -273,8 +283,8 @@ private theorem hasDerivWithinAt_compressedForm {s : Set ℝ} (hK : ∀ v, A t�
   exact tendsto_slope_compressedForm hK hPK
     (hP.tendsto.mono_left (nhdsWithin_mono _ sdiff_subset)) hA
 
-/-- **The derivative of the compressed path**, two-sided version of
-`hasDerivWithinAt_compressedForm`. -/
+/-- *The derivative of the compressed path*, two-sided version of
+{name}`hasDerivWithinAt_compressedForm`. -/
 private theorem hasDerivAt_compressedForm (hK : ∀ v, A t₀ (ι v) = 0)
     (hPK : ∀ v, cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t₀) (ι v) = ι v)
     (hP : ContinuousAt (fun t ↦ cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t)) t₀)
@@ -284,7 +294,7 @@ private theorem hasDerivAt_compressedForm (hK : ∀ v, A t₀ (ι v) = 0)
   rw [hasDerivAt_iff_tendsto_slope (f := compressedForm A c ι) (f' := restrictForm ι A')]
   exact tendsto_slope_compressedForm hK hPK (hP.tendsto.mono_left nhdsWithin_le_nhds) hA
 
-/-- The compressed path is symmetric at every time at which `A` is self-adjoint. -/
+/-- The compressed path is symmetric at every time at which {lean}`A` is self-adjoint. -/
 private theorem isSymm_compressedForm {t : ℝ} (hst : IsSelfAdjoint (A t)) :
     (compressedForm A c ι t).toBilinForm.IsSymm :=
   isSymm_toBilinForm_iff.2 fun v w ↦ by
@@ -292,11 +302,12 @@ private theorem isSymm_compressedForm {t : ℝ} (hst : IsSelfAdjoint (A t)) :
       innerSL_apply_apply]
     exact (hst.isSymmetric _ _).trans (real_inner_comm _ _)
 
-/-- **The compressed path detects the kernel.** Let `c ≥ 0` be such that neither `-c` nor `c` is in
-the spectrum of the self-adjoint operator `A t`, and let `P t ∘ ι` map onto the range of the
-spectral projection `P t` of `A t` for `[-c, c]`. If `V t` is nondegenerate, then `A t` is
-injective: a vector of its kernel is an eigenvector for `0 ∈ [-c, c]`, so it is fixed by `P t`,
-hence of the form `P t (ι v)`, and then `V t (v, ·) = 0`. -/
+/-- *The compressed path detects the kernel.* Let $`c \ge 0` be such that neither $`-c` nor
+{lean}`c` is in the spectrum of the self-adjoint operator {lean}`A t`, and let $`P t \circ \iota`
+map onto the range of the spectral projection $`P(t)` of {lean}`A t` for $`[-c, c]`. If $`V(t)` is
+nondegenerate, then {lean}`A t` is injective: a vector of its kernel is an eigenvector for
+$`0 \in [-c, c]`, so it is fixed by $`P(t)`, hence of the form $`P(t)(\iota(v))`, and then
+$`V t (v, \cdot) = 0`. -/
 private theorem ker_eq_bot_of_nondegenerate_compressedForm {t : ℝ} (hst : IsSelfAdjoint (A t))
     (hc : 0 ≤ c) (h₁ : -c ∉ spectrum ℝ (A t)) (h₂ : c ∉ spectrum ℝ (A t))
     (hrange : ((cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A t) ∘L ι : E →L[ℝ] H) :
@@ -320,13 +331,15 @@ private theorem ker_eq_bot_of_nondegenerate_compressedForm {t : ℝ} (hst : IsSe
 
 /-! ### The spectral flow across a regular crossing -/
 
-/-- **The spectral flow near a crossing as a drop of negative index.** Let `s` contain `t₀`, and
-let `A` be continuous within `s` and self-adjoint at the times of `s` near `t₀`, with `A t₀`
-Fredholm and kernel `K`. There is a cut `c > 0` such that the spectral projection `P t₀` of `A t₀`
-for `[-c, c]` fixes `K`, `P` is continuous within `s` at `t₀`, at the times of `s` near `t₀` the
-operator `A t` is injective as soon as the compressed path `V t (v, w) = ⟪A t (P t v), P t w⟫` on
-`K` is nondegenerate, and for `a ≤ b` near `t₀` with `[a, b] ⊆ s` the spectral flow from `a` to `b`
-is the drop of the negative index of `V`. -/
+/-- *The spectral flow near a crossing as a drop of negative index.* Let {lean}`s` contain
+{lean}`t₀`, and let {lean}`A` be continuous within {lean}`s` and self-adjoint at the times of
+{lean}`s` near {lean}`t₀`, with {lean}`A t₀` Fredholm and kernel {lean}`K`. There is a cut $`c > 0`
+such that the spectral projection $`P t_0` of {lean}`A t₀` for $`[-c, c]` fixes {lean}`K`, $`P` is
+continuous within {lean}`s` at {lean}`t₀`, at the times of {lean}`s` near {lean}`t₀` the operator
+$`A(t)` is injective as soon as the compressed path
+$`V(t)(v, w) = \langle A(t)(P(t)(v)), P(t)(w) \rangle` on {lean}`K` is nondegenerate, and for
+$`a \le b` near {lean}`t₀` with $`[a, b] \subseteq s` the spectral flow from $`a` to $`b` is the
+drop of the negative index of $`V`. -/
 private theorem exists_spectralFlow_eq_sigNeg_sub_sigNeg {s : Set ℝ} (ht₀ : t₀ ∈ s)
     {K : Submodule ℝ H} (hK : K = (A t₀).ker) (hA : ∀ᶠ t in 𝓝[s] t₀, ContinuousWithinAt A s t)
     (hsa : ∀ᶠ t in 𝓝[s] t₀, IsSelfAdjoint (A t)) (hF : (A t₀).IsFredholm) :
@@ -388,15 +401,17 @@ private theorem exists_spectralFlow_eq_sigNeg_sub_sigNeg {s : Set ℝ} (ht₀ : 
   rw [spectralFlow_eq_of_isSpectralCutOn hab hcont hsab hcut]
   omega
 
-/-- **The compressed path at a crossing.** Let `s` contain `t₀`, and let `A` be continuous within
-`s` and self-adjoint at the times of `s` near `t₀`, with `A t₀` Fredholm. The kernel `K` of the
-form `⟪A t₀ ·, ·⟫` is finite-dimensional, and there are a cut `c` and `ε > 0` such that the
-compressed path `V` on `K` is symmetric with negative index `0` at `t₀`, has derivative
-`⟪A' ·, ·⟫` within `s` at `t₀` whenever `A` has derivative `A'` within `s` there (and at `t₀` when
-`s` is a neighbourhood of `t₀` and `A` has derivative `A'` at `t₀`), has crossing form
-at `t₀` equivalent to the crossing form `Γ` of `A`, computes the spectral flow of `A` between
-any two times `a ≤ b` within `ε` of `t₀` with `[a, b] ⊆ s`, and is nondegenerate at the times of
-`s` near `t₀` only where `A` is injective. -/
+/-- *The compressed path at a crossing.* Let {lean}`s` contain {lean}`t₀`, and let {lean}`A` be
+continuous within {lean}`s` and self-adjoint at the times of {lean}`s` near {lean}`t₀`, with
+{lean}`A t₀` Fredholm. The kernel {lean}`K` of the form {lean}`(⟪A t₀ ·, ·⟫_ℝ)` is
+finite-dimensional, and there are a cut $`c` and $`\varepsilon > 0` such that the compressed path
+$`V` on {lean}`K` is symmetric with negative index $`0` at {lean}`t₀`, has derivative
+{lean}`(⟪A' ·, ·⟫_ℝ)` within {lean}`s` at {lean}`t₀` whenever {lean}`A` has derivative {lean}`A'`
+within {lean}`s` there (and at {lean}`t₀` when {lean}`s` is a neighbourhood of {lean}`t₀` and
+{lean}`A` has derivative {lean}`A'` at {lean}`t₀`), has crossing form at {lean}`t₀` equivalent to
+the crossing form $`\Gamma` of {lean}`A`, computes the spectral flow of {lean}`A` between any two
+times $`a \le b` within $`\varepsilon` of {lean}`t₀` with $`[a, b] \subseteq s`, and is
+nondegenerate at the times of {lean}`s` near {lean}`t₀` only where {lean}`A` is injective. -/
 private theorem exists_compressedForm_of_crossing {s : Set ℝ} (ht₀ : t₀ ∈ s)
     {K : Submodule ℝ H} (hK : K = ((innerSL ℝ).comp (A t₀)).ker)
     (hA : ∀ᶠ t in 𝓝[s] t₀, ContinuousWithinAt A s t)
@@ -434,12 +449,13 @@ private theorem exists_compressedForm_of_crossing {s : Set ℝ} (ht₀ : t₀ �
       = ((innerSL ℝ).comp A') v v := crossingForm_apply _ _ _
     _ = _ := by simp [restrictForm_apply]
 
-/-- **The spectral flow just after a regular crossing.** Let `A` be a path of operators on a real
-Hilbert space, defined on `[t₀, ∞)` near `t₀`: continuous and self-adjoint there, with `A t₀`
-Fredholm and right derivative `A'` at `t₀`. If the crossing form `Γ v = ⟪A' v, v⟫` on the kernel
-of `A t₀` is nondegenerate, then the spectral flow of `A` from `t₀` to every `b > t₀` close to
-`t₀` is `-sigNeg Γ`: the eigenvalues leaving `0` downwards are those of the negative directions
-of `Γ`. -/
+/-- *The spectral flow just after a regular crossing.* Let {lean}`A` be a path of operators on a
+real Hilbert space, defined on $`[t_0, \infty)` near {lean}`t₀`: continuous and self-adjoint there,
+with {lean}`A t₀` Fredholm and right derivative {lean}`A'` at {lean}`t₀`. If the crossing form
+$`\Gamma(v) = \langle A'(v), v \rangle` on the kernel of {lean}`A t₀` is nondegenerate, then the
+spectral flow of {lean}`A` from {lean}`t₀` to every $`b > t_0` close to {lean}`t₀` is
+$`-\operatorname{sigNeg}(\Gamma)`: the eigenvalues leaving $`0` downwards are those of the negative
+directions of $`\Gamma`. -/
 theorem eventually_spectralFlow_right_eq_neg_sigNeg_crossingForm
     (hA : ∀ᶠ t in 𝓝[≥] t₀, ContinuousWithinAt A (Ici t₀) t)
     (hsa : ∀ᶠ t in 𝓝[≥] t₀, IsSelfAdjoint (A t))
@@ -456,12 +472,13 @@ theorem eventually_spectralFlow_right_eq_neg_sigNeg_crossingForm
   push_cast
   ring
 
-/-- **The spectral flow just before a regular crossing.** Let `A` be a path of operators on a real
-Hilbert space, defined on `(-∞, t₀]` near `t₀`: continuous and self-adjoint there, with `A t₀`
-Fredholm and left derivative `A'` at `t₀`. If the crossing form `Γ v = ⟪A' v, v⟫` on the kernel
-of `A t₀` is nondegenerate, then the spectral flow of `A` from every `a < t₀` close to `t₀` to
-`t₀` is `sigPos Γ`: the eigenvalues arriving at `0` from below are those of the positive
-directions of `Γ`. -/
+/-- *The spectral flow just before a regular crossing.* Let {lean}`A` be a path of operators on a
+real Hilbert space, defined on $`(-\infty, t_0]` near {lean}`t₀`: continuous and self-adjoint there,
+with {lean}`A t₀` Fredholm and left derivative {lean}`A'` at {lean}`t₀`. If the crossing form
+$`\Gamma(v) = \langle A'(v), v \rangle` on the kernel of {lean}`A t₀` is nondegenerate, then the
+spectral flow of {lean}`A` from every $`a < t_0` close to {lean}`t₀` to {lean}`t₀` is
+$`\operatorname{sigPos}(\Gamma)`: the eigenvalues arriving at $`0` from below are those of the
+positive directions of $`\Gamma`. -/
 theorem eventually_spectralFlow_left_eq_sigPos_crossingForm
     (hA : ∀ᶠ t in 𝓝[≤] t₀, ContinuousWithinAt A (Iic t₀) t)
     (hsa : ∀ᶠ t in 𝓝[≤] t₀, IsSelfAdjoint (A t))
@@ -478,12 +495,13 @@ theorem eventually_spectralFlow_left_eq_sigPos_crossingForm
   push_cast
   ring
 
-/-- **The regular-crossing formula.** Let `A` be a path of self-adjoint operators on a real Hilbert
-space, continuous near `t₀`, with `A t₀` Fredholm and derivative `A'` at `t₀`. If the crossing
-form `Γ v = ⟪A' v, v⟫` on the kernel of `A t₀` is nondegenerate, then the spectral flow of `A`
-across `t₀` is the signature `sigPos Γ - sigNeg Γ` of the crossing form: for every `a < t₀` close
-to `t₀`, it holds from `a` to every `b > t₀` close enough to `t₀`, where how close `b` must be may
-depend on `a`. -/
+/-- *The regular-crossing formula.* Let {lean}`A` be a path of self-adjoint operators on a real
+Hilbert space, continuous near {lean}`t₀`, with {lean}`A t₀` Fredholm and derivative {lean}`A'` at
+{lean}`t₀`. If the crossing form $`\Gamma(v) = \langle A'(v), v \rangle` on the kernel of
+{lean}`A t₀` is nondegenerate, then the spectral flow of {lean}`A` across {lean}`t₀` is the
+signature $`\operatorname{sigPos}(\Gamma) - \operatorname{sigNeg}(\Gamma)` of the crossing form: for
+every $`a < t_0` close to {lean}`t₀`, it holds from $`a` to every $`b > t_0` close enough to
+{lean}`t₀`, where how close $`b` must be may depend on $`a`. -/
 theorem eventually_spectralFlow_eq_sigPos_sub_sigNeg_crossingForm
     (hA : ∀ᶠ t in 𝓝 t₀, ContinuousAt A t) (hsa : ∀ᶠ t in 𝓝 t₀, IsSelfAdjoint (A t))
     (hF : (A t₀).IsFredholm) (hd : HasDerivAt A A' t₀)
@@ -502,10 +520,11 @@ theorem eventually_spectralFlow_eq_sigPos_sub_sigNeg_crossingForm
   rw [hSF a b haε.1 (haε.2.trans hbε.1).le hbε.2 (subset_univ _), hab,
     QuadraticMap.Equivalent.sigPos_eq ⟨e⟩, QuadraticMap.Equivalent.sigNeg_eq ⟨e⟩]
 
-/-- **Regular crossings are isolated.** Let `A` be a path of self-adjoint operators on a real
-Hilbert space, continuous near `t₀`, with `A t₀` Fredholm and derivative `A'` at `t₀`. If the
-crossing form `Γ v = ⟪A' v, v⟫` on the kernel of `A t₀` is nondegenerate, then `A t` is injective
-at every `t ≠ t₀` close to `t₀`. -/
+/-- *Regular crossings are isolated.* Let {lean}`A` be a path of self-adjoint operators on a real
+Hilbert space, continuous near {lean}`t₀`, with {lean}`A t₀` Fredholm and derivative {lean}`A'` at
+{lean}`t₀`. If the crossing form $`\Gamma(v) = \langle A'(v), v \rangle` on the kernel of
+{lean}`A t₀` is nondegenerate, then $`A(t)` is injective at every $`t \ne t_0` close to {lean}`t₀`.
+-/
 theorem eventually_ker_eq_bot_of_crossingForm_nondegenerate
     (hA : ∀ᶠ t in 𝓝 t₀, ContinuousAt A t) (hsa : ∀ᶠ t in 𝓝 t₀, IsSelfAdjoint (A t))
     (hF : (A t₀).IsFredholm) (hd : HasDerivAt A A' t₀)

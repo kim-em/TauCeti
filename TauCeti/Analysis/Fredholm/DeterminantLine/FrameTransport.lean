@@ -8,35 +8,38 @@ module
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Bundle
 public import TauCeti.Topology.VectorBundle.Frame.Transport
 import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear transport of Fredholm determinant lines along paths
 
-The determinant lines `det (ker T) ⊗ (det (F ⧸ range T))^*` of the real Fredholm operators form a
-line bundle `TauCeti.FredholmDetLine ℝ E F` over the space of Fredholm operators. Along a path of
-Fredholm operators, orientations of the determinant lines are transported canonically, by lifting
-the path to the orientation double cover. A linear isomorphism between the determinant lines at the
-two ends needs an additional choice. This file makes that choice a continuous frame of the
-determinant lines along the path, using the linear transport of frames,
-`TauCeti.frameTransport`.
+The determinant lines $`\det(\ker T) \otimes (\det(F / \operatorname{range} T))^*` of the real
+Fredholm operators $`T : E \to F` form a line bundle {name}`TauCeti.FredholmDetLine` (with scalars
+$`\mathbb{R}`) over the space of Fredholm operators. Along a path of Fredholm operators,
+orientations of the determinant lines are transported canonically, by lifting the path to the
+orientation double cover. A linear isomorphism between the determinant lines at the two ends
+needs an additional choice. This file makes that choice a continuous frame of the determinant
+lines along the path, using the linear transport of frames, {name}`TauCeti.frameTransport`.
 
-Every continuous path `T` of real Fredholm operators carries such a frame, and its linear transport
-`φ 1 ∘ (φ 0)⁻¹`, from the determinant line of `T 0` to that of `T 1`, carries every orientation to
-its orientation transport along `T`
-(`TauCeti.FredholmDetLine.exists_continuous_frame_and_orientationTransport_eq_map`). The linear
-transport is not determined by the path: the transports of two continuous frames differ by a
-positive scalar (`TauCeti.exists_pos_forall_frameTransport_eq_smul`), which is the change-of-choice
-law, so their common orientation is the only canonical datum.
+Every continuous path $`T` of real Fredholm operators carries such a frame, and its linear transport
+$`\varphi 1 \circ (\varphi 0)^{-1}`, from the determinant line of $`T(0)` to that of $`T(1)`,
+carries every orientation to its orientation transport along $`T`
+({forward}`TauCeti.FredholmDetLine.exists_continuous_frame_and_orientationTransport_eq_map`). The
+linear transport is not determined by the path: the transports of two continuous frames differ by a
+positive scalar ({name}`TauCeti.exists_pos_forall_frameTransport_eq_smul`), which is the
+change-of-choice law, so their common orientation is the only canonical datum.
 
 ## Main results
 
-* `TauCeti.FredholmDetLine.exists_continuous_frame_and_orientationTransport_eq_map`: along a
-  continuous path of real Fredholm operators the determinant lines have a continuous frame, whose
+* {forward}`TauCeti.FredholmDetLine.exists_continuous_frame_and_orientationTransport_eq_map`: along
+  a continuous path of real Fredholm operators the determinant lines have a continuous frame, whose
   linear transport induces orientation transport.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -54,11 +57,12 @@ namespace TauCeti.FredholmDetLine
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Linear transport of determinant lines.** Along a continuous path `T` of real Fredholm
-operators the determinant lines have a continuous frame `φ`, linear isomorphisms
-`φ t : ℝ ≃ det (T t)` depending continuously on `t` in the determinant line bundle. Its linear
-transport `φ 1 ∘ (φ 0)⁻¹` carries every orientation of the determinant line of `T 0` to its
-orientation transport along `T`, the monodromy of the orientation double cover. -/
+/-- *Linear transport of determinant lines.* Along a continuous path {lean}`T` of real Fredholm
+operators the determinant lines have a continuous frame $`\varphi`, linear isomorphisms
+$`\varphi(t) : \mathbb{R} \simeq \det(T(t))` depending continuously on $`t` in the determinant line
+bundle. Its linear transport $`\varphi 1 \circ (\varphi 0)^{-1}` carries every orientation of the
+determinant line of {lean}`T 0` to its orientation transport along {lean}`T`, the monodromy of the
+orientation double cover. -/
 theorem exists_continuous_frame_and_orientationTransport_eq_map
     (T : C(I, {T : E →L[ℝ] F // T.IsFredholm})) :
     ∃ φ : ∀ t : I, ℝ ≃L[ℝ] FredholmDetLine ℝ E F (T t),

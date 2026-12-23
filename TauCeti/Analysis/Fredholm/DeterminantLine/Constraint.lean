@@ -9,98 +9,110 @@ public import TauCeti.Analysis.Fredholm.Constraint
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Basic
 public import TauCeti.LinearAlgebra.Determinant.Complex.LinearMap
 public import TauCeti.LinearAlgebra.Determinant.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of an operator extended by finitely many constraints
 
-Let `D : E →L[𝕜] F` have finite-dimensional kernel and cokernel, and let `L : E →L[𝕜] G` be a map
-to a finite-dimensional space `G`. The **constrained operator** `D.prod L : E →L[𝕜] F × G`,
-`x ↦ (D x, L x)`, is the linearization of a problem cut down by finitely many conditions, such as
-a pseudoholomorphic curve required to pass through given points, with `L` the evaluation at the
-points followed by the projection to the normal spaces of the constraints. It is not assumed to
-be onto. Its index is `ind D - dim G` (`ContinuousLinearMap.index_prod`), and the five-term exact
-sequence
+Let $`D`, a continuous $`\mathbb{k}`-linear map from $`E` to $`F`, have finite-dimensional kernel
+and cokernel, and let $`L`, a continuous $`\mathbb{k}`-linear map from $`E` to $`G`, be a map to a
+finite-dimensional space $`G`. The *constrained operator* $`\operatorname{prod}(D, L)`
+({name}`ContinuousLinearMap.prod`), a continuous $`\mathbb{k}`-linear map from $`E` to
+$`F \times G`, $`x \mapsto (D x, L x)`, is the linearization of a problem cut down by finitely many
+conditions, such as a pseudoholomorphic curve required to pass through given points, with $`L` the
+evaluation at the points followed by the projection to the normal spaces of the constraints. It is
+not assumed to be onto. Its index is $`\operatorname{ind}(D) - \dim G`
+({name}`ContinuousLinearMap.index_prod`), and the five-term exact sequence
 
-`0 → ker (D.prod L) → ker D → G → (F × G) ⧸ range (D.prod L) → F ⧸ range D → 0`
+$`0 \to \ker(\operatorname{prod}(D, L)) \to \ker D \to G \to (F \times G) / \operatorname{range}(\operatorname{prod}(D, L)) \to F / \operatorname{range} D \to 0`
 
-of `TauCeti.Analysis.Fredholm.Constraint` refines this to a canonical isomorphism of determinant
-lines
+of {module}`TauCeti.Analysis.Fredholm.Constraint` refines this to a canonical isomorphism of
+determinant lines
 
-`det (D.prod L) ≃ det D ⊗ (det G)^*`
+$`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\det G)^*`
 
-(`ContinuousLinearMap.detLineProdTensorEquiv`), with no choice of bases or complements. It is the
-six-term isomorphism `TauCeti.detLineSixTermEquiv` of that sequence preceded by the zero space,
-whose determinant line is canonically `𝕜`. This is the target-side counterpart of
-`ContinuousLinearMap.detLineCoprodTensorEquiv`, which treats directions adjoined to the domain.
+({forward}`ContinuousLinearMap.detLineProdTensorEquiv`), with no choice of bases or complements. It
+is the six-term isomorphism {name}`TauCeti.detLineSixTermEquiv` of that sequence preceded by the
+zero space, whose determinant line is canonically $`\mathbb{k}`. This is the target-side counterpart
+of
+{name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Extension")}`ContinuousLinearMap.detLineCoprodTensorEquiv`,
+which treats directions adjoined to the domain.
 
-An orientation of `det D`, for instance the orientation of a moduli space of curves, together with
-an orientation of the constraint space `G`, for instance the complex orientation of the normal
-spaces at the points, therefore orients the constrained problem, whether or not it is regular.
-When `D.prod L` is onto, `det (D.prod L)` is the determinant line of the kernel of the constrained
-problem, the tangent space to the constrained moduli space; when it is bijective, the isomorphism
-compares `det D` with `det G`, which is how a rigid curve through the points is counted with a sign.
+An orientation of $`\det D`, for instance the orientation of a moduli space of curves, together with
+an orientation of the constraint space $`G`, for instance the complex orientation of the normal
+spaces at the points, therefore orients the constrained problem, whether or not it is regular. When
+$`\operatorname{prod}(D, L)` is onto, $`\det(\operatorname{prod}(D, L))` is the determinant line of
+the kernel of the constrained problem, the tangent space to the constrained moduli space; when it is
+bijective, the isomorphism compares $`\det D` with $`\det G`, which is how a rigid curve through the
+points is counted with a sign.
 
 The identification does not depend on how the constraints are presented
-(`ContinuousLinearMap.detLineProdTensorEquiv_detLineCongr`). An isomorphism
-`e : F × G ≃ F × G'` that does not change the first component, restricts to `eG : G ≃ G'` on
-`0 × G` and intertwines `D.prod L` with `D.prod L'` carries the identification for `L` to that for
-`L'`, through the isomorphism of dual determinant lines induced by `eG`. This covers
+({forward}`ContinuousLinearMap.detLineProdTensorEquiv_detLineCongr`). An isomorphism
+$`e : F \times G \simeq F \times G'` that does not change the first component, restricts to
+$`e_G : G \simeq G'` on $`0 \times G` and intertwines $`\operatorname{prod}(D, L)` with
+$`\operatorname{prod}(D, L')` carries the identification for $`L` to that for $`L'`, through the
+isomorphism of dual determinant lines induced by $`e_G`. This covers
 
-* changes of the constraint map by the equation, where `L' = L + M ∘ D` for a linear `M : F → G`
-  and `e (y, g) = (y, g + M y)`;
-* relabelings of the constraint space, where `L' = eG ∘ L` and `e = id × eG`.
+* changes of the constraint map by the equation, where $`L' = L + M \circ D` for a linear
+  $`M : F \to G` and $`e(y, g) = (y, g + M(y))`;
+* relabelings of the constraint space, where $`L' = e_G \circ L` and
+  $`e = \operatorname{id} \times e_G`.
 
-When the constraints form a finite product `G = Π i, V i`, one factor for each point, an
-enumeration `e : Fin n ≃ κ` of the points orders the determinant line of `G` as a tensor product
-(`TauCeti.detLinePiOrderedEquiv`), and gives the ordered identification
-`det (D.prod L) ≃ det D ⊗ (⨂ i, det (V i))^*`
-(`ContinuousLinearMap.detLineProdPiTensorEquiv`). Reordering the points multiplies it by the
-Koszul sign of the permutation on the dimensions of the factors
-(`ContinuousLinearMap.detLineProdPiTensorEquiv_perm_trans`). A point constraint on a curve in a
-four-manifold has the normal plane as its factor, of even real dimension, so this sign is `+1`
+When the constraints form a finite product $`G = \Pi i, V i`, one factor for each point, an
+enumeration $`e : \operatorname{Fin}(n) \simeq \kappa` of the points orders the determinant line of
+$`G` as a tensor product ({name}`TauCeti.detLinePiOrderedEquiv`), and gives the ordered
+identification $`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\bigotimes_i \det(V(i)))^*`
+({forward}`ContinuousLinearMap.detLineProdPiTensorEquiv`). Reordering the points multiplies it by
+the Koszul sign of the permutation on the dimensions of the factors
+({forward}`ContinuousLinearMap.detLineProdPiTensorEquiv_perm_trans`). A point constraint on a curve
+in a four-manifold has the normal plane as its factor, of even real dimension, so this sign is $`+1`
 and the ordered identification does not depend on the order of the points
-(`ContinuousLinearMap.detLineProdPiTensorEquiv_eq_of_even`). It is compatible with changes of the
-constraint map by the equation in the same way
-(`ContinuousLinearMap.detLineProdPiTensorEquiv_detLineCongr`).
+({forward}`ContinuousLinearMap.detLineProdPiTensorEquiv_eq_of_even`). It is compatible with changes
+of the constraint map by the equation in the same way
+({forward}`ContinuousLinearMap.detLineProdPiTensorEquiv_detLineCongr`).
 
-When `D` and `L` are complex linear, the determinant lines of `D` and of `D.prod L` and that of the
-complex space `G` carry complex orientations, and the identification respects them
-(`LinearMap.isComplexPositiveDetLine_prod_iff`): it is the six-term isomorphism of the real
-restriction of a complex exact sequence
-(`TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`), and complex spaces
-have even real dimension. In particular, when `D.prod L` is bijective, the comparison of the
-complex orientations of `det D` and of `G` through it has sign `+1`
-(`LinearMap.exists_detLineProdTensorEquiv_detLineEquivOfBijective_symm_one_eq_tmul`): a regular
-complex-linear incidence problem, such as the normal Cauchy–Riemann operator of a holomorphic curve
-in a complex surface constrained by its values at points, counts with sign `+1`.
+When $`D` and $`L` are complex linear, the determinant lines of $`D` and of
+$`\operatorname{prod}(D, L)` and that of the complex space $`G` carry complex orientations, and the
+identification respects them ({forward}`LinearMap.isComplexPositiveDetLine_prod_iff`): it is the
+six-term isomorphism of the real restriction of a complex exact sequence
+({name}`TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`), and complex
+spaces have even real dimension. In particular, when $`\operatorname{prod}(D, L)` is bijective, the
+comparison of the complex orientations of $`\det D` and of $`G` through it has sign $`+1`
+({forward}`LinearMap.exists_detLineProdTensorEquiv_detLineEquivOfBijective_symm_one_eq_tmul`): a
+regular complex-linear incidence problem, such as the normal Cauchy–Riemann operator of a
+holomorphic curve in a complex surface constrained by its values at points, counts with sign $`+1`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.detLineProdTensorEquiv`: the isomorphism
-  `det (D.prod L) ≃ det D ⊗ (det G)^*`.
-* `ContinuousLinearMap.detLineProdPiTensorEquiv`: for a product of constraint spaces and an
-  enumeration of its factors, the isomorphism `det (D.prod L) ≃ det D ⊗ (⨂ i, det (V i))^*`.
+* {forward}`ContinuousLinearMap.detLineProdTensorEquiv`: the isomorphism
+  $`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\det G)^*`.
+* {forward}`ContinuousLinearMap.detLineProdPiTensorEquiv`: for a product of constraint spaces and an
+  enumeration of its factors, the isomorphism
+  $`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\bigotimes_i \det(V(i)))^*`.
 
 ## Main results
 
-* `ContinuousLinearMap.detLineProdTensorEquiv_tmul`: its value on exterior products.
-* `ContinuousLinearMap.detLineProdTensorEquiv_detLineCongr`: it is natural for changes of the
-  presentation of the constraints fixing `D`.
-* `ContinuousLinearMap.detLineProdPiTensorEquiv_detLineCongr`: the ordered identification is
-  natural for changes of the presentation of the constraints fixing `D` and the constraint space.
-* `ContinuousLinearMap.detLineProdPiTensorEquiv_perm_trans`: the permutation law of the ordered
-  identification.
-* `ContinuousLinearMap.detLineProdPiTensorEquiv_eq_of_even`: for even-dimensional constraint
-  spaces it does not depend on the enumeration.
-* `LinearMap.IsComplexPositiveDetLine.exists_detLineProdTensorEquiv_eq_tmul`,
-  `LinearMap.isComplexPositiveDetLine_prod_iff`: for complex-linear `D` and `L` the identification
-  respects complex orientations.
-* `LinearMap.exists_detLineProdTensorEquiv_detLineEquivOfBijective_symm_one_eq_tmul`: a bijective
-  complex-linear constrained operator compares the complex orientations with sign `+1`.
+* {forward}`ContinuousLinearMap.detLineProdTensorEquiv_tmul`: its value on exterior products.
+* {forward}`ContinuousLinearMap.detLineProdTensorEquiv_detLineCongr`: it is natural for changes of
+  the presentation of the constraints fixing $`D`.
+* {forward}`ContinuousLinearMap.detLineProdPiTensorEquiv_detLineCongr`: the ordered identification
+  is natural for changes of the presentation of the constraints fixing $`D` and the constraint
+  space.
+* {forward}`ContinuousLinearMap.detLineProdPiTensorEquiv_perm_trans`: the permutation law of the
+  ordered identification.
+* {forward}`ContinuousLinearMap.detLineProdPiTensorEquiv_eq_of_even`: for even-dimensional
+  constraint spaces it does not depend on the enumeration.
+* {forward}`LinearMap.IsComplexPositiveDetLine.exists_detLineProdTensorEquiv_eq_tmul`,
+  {forward}`LinearMap.isComplexPositiveDetLine_prod_iff`: for complex-linear $`D` and $`L` the
+  identification respects complex orientations.
+* {forward}`LinearMap.exists_detLineProdTensorEquiv_detLineEquivOfBijective_symm_one_eq_tmul`: a
+  bijective complex-linear constrained operator compares the complex orientations with sign $`+1`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 3.4 (evaluation maps and transversality to cycles)
   and Section A.2 (determinant lines of exact sequences).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
@@ -134,8 +146,8 @@ private theorem exact_punitToKerProd_kerProdToKer :
   (LinearMap.exact_zero_iff_injective _ _).2 (kerProdToKer_injective D L)
 
 variable (𝕜 G) in
-/-- The isomorphism `det 0 ⊗ (det G)^* ≃ (det G)^*`, through the canonical generator of the
-determinant line of the zero space. -/
+/-- The isomorphism $`\det 0 \otimes (\det G)^* \simeq (\det G)^*`, through the canonical generator
+of the determinant line of the zero space. -/
 private noncomputable def detLinePUnitTensorDualEquiv :
     TauCeti.detLine 𝕜 PUnit.{1} ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 G) ≃ₗ[𝕜]
       Dual 𝕜 (TauCeti.detLine 𝕜 G) :=
@@ -150,8 +162,8 @@ private theorem detLinePUnitTensorDualEquiv_tmul (u : Fin (finrank 𝕜 PUnit.{1
   simp [detLinePUnitTensorDualEquiv]
 
 variable (D L) in
-/-- The six-term isomorphism `TauCeti.detLineSixTermEquiv` of the exact sequence
-`0 → 0 → ker (D.prod L) → ker D → G → (F × G) ⧸ range (D.prod L) → F ⧸ range D → 0`
+/-- The six-term isomorphism {name}`TauCeti.detLineSixTermEquiv` of the exact sequence
+$`0 \to 0 \to \ker(\operatorname{prod}(D, L)) \to \ker D \to G \to (F \times G) / \operatorname{range}(\operatorname{prod}(D, L)) \to F / \operatorname{range} D \to 0`
 of the constraints. -/
 private noncomputable def detLineProdSixTermEquiv :
     ((D.prod L : E →L[𝕜] F × G) : E →ₗ[𝕜] F × G).detLine ≃ₗ[𝕜]
@@ -162,23 +174,23 @@ private noncomputable def detLineProdSixTermEquiv :
     (exact_constraintToCoker_cokerProdHom D L) (cokerProdHom_surjective D L)
 
 variable (D L) in
-/-- **The determinant line of a constrained operator.** For `D : E →L[𝕜] F` with
-finite-dimensional kernel and cokernel and finitely many constraints `L : E →L[𝕜] G`, the
-canonical isomorphism `det (D.prod L) ≃ det D ⊗ (det G)^*`. It is `TauCeti.detLineSixTermEquiv`
-for the exact sequence
-`0 → 0 → ker (D.prod L) → ker D → G → (F × G) ⧸ range (D.prod L) → F ⧸ range D → 0`,
-followed by the identification of the determinant line of the zero space with `𝕜`; its value on
-exterior products is `ContinuousLinearMap.detLineProdTensorEquiv_tmul`. The constrained operator
-need not be onto. -/
+/-- *The determinant line of a constrained operator.* For {lean}`D : E →L[𝕜] F` with
+finite-dimensional kernel and cokernel and finitely many constraints {lean}`L : E →L[𝕜] G`, the
+canonical isomorphism $`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\det G)^*`. It is
+{name}`TauCeti.detLineSixTermEquiv` for the exact sequence
+$`0 \to 0 \to \ker(\operatorname{prod}(D, L)) \to \ker D \to G \to (F \times G) / \operatorname{range}(\operatorname{prod}(D, L)) \to F / \operatorname{range} D \to 0`,
+followed by the identification of the determinant line of the zero space with {lean}`𝕜`; its value
+on exterior products is {forward}`ContinuousLinearMap.detLineProdTensorEquiv_tmul`. The constrained
+operator need not be onto. -/
 noncomputable def detLineProdTensorEquiv :
     ((D.prod L : E →L[𝕜] F × G) : E →ₗ[𝕜] F × G).detLine ≃ₗ[𝕜]
       (D : E →ₗ[𝕜] F).detLine ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 G) :=
   detLineProdSixTermEquiv D L ≪≫ₗ (detLinePUnitTensorDualEquiv 𝕜 G).rTensor _ ≪≫ₗ
     TensorProduct.comm 𝕜 _ _
 
-/-- `ContinuousLinearMap.detLineProdTensorEquiv` is the six-term isomorphism of the exact sequence
-of the constraints, followed by the identification of `det 0` with `𝕜` and the exchange of the
-two factors. -/
+/-- {name}`ContinuousLinearMap.detLineProdTensorEquiv` is the six-term isomorphism of the exact
+sequence of the constraints, followed by the identification of $`\det 0` with {lean}`𝕜` and the
+exchange of the two factors. -/
 private theorem detLineProdTensorEquiv_apply
     (t : ((D.prod L : E →L[𝕜] F × G) : E →ₗ[𝕜] F × G).detLine) :
     detLineProdTensorEquiv D L t =
@@ -186,14 +198,19 @@ private theorem detLineProdTensorEquiv_apply
         ((detLinePUnitTensorDualEquiv 𝕜 G).rTensor _ (detLineProdSixTermEquiv D L t)) :=
   (rfl)
 
-/-- **The value of `ContinuousLinearMap.detLineProdTensorEquiv` on exterior products.** Choose
-`v`, a family of `dim (ker (D.prod L))` vectors of `ker (D.prod L)`, and families `w`, `x`
-and `y` in `ker D`, `G` and `(F × G) ⧸ range (D.prod L)` whose images complete them along the
-exact sequence `0 → ker (D.prod L) → ker D → G → (F × G) ⧸ range (D.prod L) → F ⧸ range D → 0`.
-Let `β`, `γ`, `δ` and `ε` be the exterior products in `ker (D.prod L)`, `ker D`, `G` and
-`(F × G) ⧸ range (D.prod L)` of `v` and of the images of `v`, `w` and `x` followed by `w`, `x` and
-`y`. If `ψ` takes the value `1` at `δ` and `χ` takes the value `1` at the exterior product of the
-images of `y` in `F ⧸ range D`, then `β ⊗ φ` goes to `φ ε • ((γ ⊗ χ) ⊗ ψ)`. -/
+/-- *The value of {name}`ContinuousLinearMap.detLineProdTensorEquiv` on exterior products.* Choose
+{lean}`v`, a family of $`\dim(\ker(\operatorname{prod}(D, L)))` vectors of
+$`\ker(\operatorname{prod}(D, L))`, and families {lean}`w`, {lean}`x` and {lean}`y` in $`\ker D`,
+{lean}`G` and $`(F \times G) / \operatorname{range}(\operatorname{prod}(D, L))` whose images
+complete them along the exact sequence
+$`0 \to \ker(\operatorname{prod}(D, L)) \to \ker D \to G \to (F \times G) / \operatorname{range}(\operatorname{prod}(D, L)) \to F / \operatorname{range} D \to 0`.
+Let {lean}`β`, {lean}`γ`, {lean}`δ` and {lean}`ε` be the exterior products in
+$`\ker(\operatorname{prod}(D, L))`, $`\ker D`, {lean}`G` and
+$`(F \times G) / \operatorname{range}(\operatorname{prod}(D, L))` of {lean}`v` and of the images of
+{lean}`v`, {lean}`w` and {lean}`x` followed by {lean}`w`, {lean}`x` and {lean}`y`. If {lean}`ψ`
+takes the value $`1` at {lean}`δ` and {lean}`χ` takes the value $`1` at the exterior product of the
+images of {lean}`y` in $`F / \operatorname{range} D`, then $`\beta \otimes \varphi` goes to
+$`\varphi \varepsilon \cdot ((\gamma \otimes \chi) \otimes \psi)`. -/
 theorem detLineProdTensorEquiv_tmul (v : Fin (finrank 𝕜 (D.prod L).ker) → (D.prod L).ker)
     (w : Fin (finrank 𝕜 (L.domRestrict D.ker).range) → D.ker)
     (x : Fin (finrank 𝕜 (LinearMap.range (constraintToCoker D L))) → G)
@@ -243,9 +260,9 @@ variable {G' : Type*} [AddCommGroup G'] [Module 𝕜 G'] [TopologicalSpace G'] [
 
 omit [TopologicalSpace G] [FiniteDimensional 𝕜 G] [TopologicalSpace G']
   [FiniteDimensional 𝕜 G'] in
-/-- The identification `det 0 ⊗ (det G)^* ≃ (det G)^*`, applied to the first factor and followed
-by the exchange of the factors, commutes with the isomorphisms induced by `eG : G ≃ G'` and by
-identities. -/
+/-- The identification $`\det 0 \otimes (\det G)^* \simeq (\det G)^*`, applied to the first factor
+and followed by the exchange of the factors, commutes with the isomorphisms induced by
+{lean}`eG : G ≃ G'` and by identities. -/
 private theorem comm_rTensor_detLinePUnitTensorDualEquiv_congr {A B : Type*} [AddCommGroup A]
     [Module 𝕜 A] [AddCommGroup B] [Module 𝕜 B] (eG : G ≃ₗ[𝕜] G')
     (s : (TauCeti.detLine 𝕜 PUnit.{1} ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 G)) ⊗[𝕜]
@@ -265,9 +282,9 @@ private theorem comm_rTensor_detLinePUnitTensorDualEquiv_congr {A B : Type*} [Ad
     | add s₁ s₂ h₁ h₂ => simp only [map_add, TensorProduct.add_tmul, h₁, h₂]
     | tmul a ψ => simp [detLinePUnitTensorDualEquiv]
 
-/-- `ContinuousLinearMap.detLineProdTensorEquiv_detLineCongr` for given isomorphisms `e₂` of the
-kernels and `e₅` of the cokernels of the two constrained operators, compatible with the five-term
-exact sequences. -/
+/-- {forward}`ContinuousLinearMap.detLineProdTensorEquiv_detLineCongr` for given isomorphisms
+{lean}`e₂` of the kernels and {lean}`e₅` of the cokernels of the two constrained operators,
+compatible with the five-term exact sequences. -/
 private theorem detLineProdTensorEquiv_congr (eG : G ≃ₗ[𝕜] G')
     (e₂ : (D.prod L).ker ≃ₗ[𝕜] (D.prod L').ker)
     (e₅ : ((F × G) ⧸ (D.prod L).range) ≃ₗ[𝕜] (F × G') ⧸ (D.prod L').range)
@@ -290,15 +307,17 @@ private theorem detLineProdTensorEquiv_congr (eG : G ≃ₗ[𝕜] G')
   exacts [LinearMap.ext fun _ ↦ (map_zero e₂).symm, LinearMap.ext h₂, LinearMap.ext h₃,
     LinearMap.ext h₄, LinearMap.ext h₅]
 
-/-- **Independence of the presentation of the constraints.** Let `e : F × G ≃ F × G'` not change
-the first component, restrict to `eG : G ≃ G'` on `0 × G`, and intertwine `D.prod L` with
-`D.prod L'`. Then transporting determinant lines along `e` (`LinearMap.detLineCongr`) carries the
-identification `det (D.prod L) ≃ det D ⊗ (det G)^*` to the identification
-`det (D.prod L') ≃ det D ⊗ (det G')^*`, through the isomorphism `(det G)^* ≃ (det G')^*` induced by
-`eG`.
+/-- *Independence of the presentation of the constraints.* Let $`e : F \times G \simeq F \times G'`
+not change the first component, restrict to {lean}`eG : G ≃ G'` on $`0 \times G`, and intertwine
+{lean}`D.prod L` with {lean}`D.prod L'`. Then transporting determinant lines along {lean}`e`
+({name}`LinearMap.detLineCongr`) carries the identification
+$`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\det G)^*` to the identification
+$`\det(\operatorname{prod}(D, L')) \simeq \det D \otimes (\det G')^*`, through the isomorphism
+$`(\det G)^* \simeq (\det G')^*` induced by {lean}`eG`.
 
-For instance `e (y, g) = (y, g + M y)` with `L' = L + M ∘ D` changes the constraint map by the
-equation, and `e = id × eG` with `L' = eG ∘ L` relabels the constraint space. -/
+For instance $`e(y, g) = (y, g + M(y))` with $`L' = L + M \circ D` changes the constraint map by the
+equation, and $`e = \operatorname{id} \times e_G` with {lean}`L' = eG ∘ L` relabels the constraint
+space. -/
 theorem detLineProdTensorEquiv_detLineCongr (e : (F × G) ≃ₗ[𝕜] F × G') (eG : G ≃ₗ[𝕜] G')
     (heF : ∀ p, (e p).1 = p.1) (heG : ∀ g, e (0, g) = (0, eG g))
     (hD : ((D.prod L' : E →L[𝕜] F × G') : E →ₗ[𝕜] F × G') ∘ₗ (LinearEquiv.refl 𝕜 E).toLinearMap =
@@ -333,32 +352,34 @@ section Ordered
 
 /-! ### Ordered point constraints
 
-When the constraint space is a finite product `G = Π i, V i`, as for the normal spaces at finitely
-many points through which a curve is required to pass, an enumeration `e : Fin n ≃ κ` of the
-factors orders the determinant line of `G` as a tensor product of the determinant lines of the
-factors (`TauCeti.detLinePiOrderedEquiv`). -/
+When the constraint space is a finite product $`G = \Pi i, V i`, as for the normal spaces at
+finitely many points through which a curve is required to pass, an enumeration
+$`e : \operatorname{Fin}(n) \simeq \kappa` of the factors orders the determinant line of $`G` as a
+tensor product of the determinant lines of the factors ({name}`TauCeti.detLinePiOrderedEquiv`). -/
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] {V : κ → Type*} [∀ i, AddCommGroup (V i)]
   [∀ i, Module 𝕜 (V i)] [∀ i, TopologicalSpace (V i)] [∀ i, FiniteDimensional 𝕜 (V i)] {n : ℕ}
   {L₃ : E →L[𝕜] (i : κ) → V i}
 
 variable (D L₃) in
-/-- **The ordered determinant line of an operator constrained at finitely many points.** For an
-operator `D` with finite-dimensional kernel and cokernel, constraints `L₃ : E →L[𝕜] Π i, V i` with
-finite-dimensional factors `V i`, and an enumeration `e : Fin n ≃ κ` of the factors, the
-isomorphism `det (D.prod L₃) ≃ det D ⊗ (⨂ᵢ det (V i))^*`. It is
-`ContinuousLinearMap.detLineProdTensorEquiv` followed by the dual of the ordered isomorphism
-`⨂ᵢ det (V i) ≃ det (Π i, V i)` of `e` (`TauCeti.detLinePiOrderedEquiv`), which lists the factors
-in the order `e 0, …, e (n - 1)`. -/
+/-- *The ordered determinant line of an operator constrained at finitely many points.* For an
+operator {lean}`D` with finite-dimensional kernel and cokernel, constraints
+{lean}`L₃ : E →L[𝕜] Π i, V i` with finite-dimensional factors $`V(i)`, and an enumeration
+{lean}`e : Fin n ≃ κ` of the factors, the isomorphism
+$`\det(\operatorname{prod}(D, L_3)) \simeq \det D \otimes (\bigotimes_i \det(V(i)))^*`. It is
+{name}`ContinuousLinearMap.detLineProdTensorEquiv` followed by the dual of the ordered isomorphism
+$`\bigotimes_i \det(V(i)) \simeq \det(\Pi i, V(i))` of {lean}`e`
+({name}`TauCeti.detLinePiOrderedEquiv`), which lists the factors in the order
+$`e 0, \ldots, e (n - 1)`. -/
 noncomputable def detLineProdPiTensorEquiv (e : Fin n ≃ κ) :
     ((D.prod L₃ : E →L[𝕜] F × ((i : κ) → V i)) : E →ₗ[𝕜] F × ((i : κ) → V i)).detLine ≃ₗ[𝕜]
       (D : E →ₗ[𝕜] F).detLine ⊗[𝕜] Dual 𝕜 (⨂[𝕜] i, TauCeti.detLine 𝕜 (V i)) :=
   detLineProdTensorEquiv D L₃ ≪≫ₗ
     TensorProduct.congr (LinearEquiv.refl 𝕜 _) (TauCeti.detLinePiOrderedEquiv 𝕜 V e).dualMap
 
-/-- `ContinuousLinearMap.detLineProdPiTensorEquiv` followed by the dual of the inverse of the
-ordered isomorphism `⨂ᵢ det (V i) ≃ det (Π i, V i)` is
-`ContinuousLinearMap.detLineProdTensorEquiv`. -/
+/-- {name}`ContinuousLinearMap.detLineProdPiTensorEquiv` followed by the dual of the inverse of the
+ordered isomorphism $`\bigotimes_i \det(V(i)) \simeq \det(\Pi i, V(i))` is
+{name}`ContinuousLinearMap.detLineProdTensorEquiv`. -/
 theorem congr_detLineProdPiTensorEquiv (e : Fin n ≃ κ)
     (t : ((D.prod L₃ : E →L[𝕜] F × ((i : κ) → V i)) :
       E →ₗ[𝕜] F × ((i : κ) → V i)).detLine) :
@@ -373,10 +394,11 @@ theorem congr_detLineProdPiTensorEquiv (e : Fin n ≃ κ)
     ← TensorProduct.congr_trans, h]
   simp
 
-/-- **The permutation law of ordered point constraints.** Listing the factors in the order
-`e (σ 0), …, e (σ (n - 1))` instead of `e 0, …, e (n - 1)` multiplies the identification
-`det (D.prod L₃) ≃ det D ⊗ (⨂ᵢ det (V i))^*` by the Koszul sign `σ.koszulSign` of the dimensions
-of the factors. -/
+/-- *The permutation law of ordered point constraints.* Listing the factors in the order
+$`e (\sigma 0), \ldots, e (\sigma (n - 1))` instead of $`e 0, \ldots, e (n - 1)` multiplies the
+identification
+$`\det(\operatorname{prod}(D, L_3)) \simeq \det D \otimes (\bigotimes_i \det(V(i)))^*` by the Koszul
+sign $`\operatorname{koszulSign}(\sigma)` of the dimensions of the factors. -/
 theorem detLineProdPiTensorEquiv_perm_trans (σ : Equiv.Perm (Fin n)) (e : Fin n ≃ κ)
     (t : ((D.prod L₃ : E →L[𝕜] F × ((i : κ) → V i)) :
       E →ₗ[𝕜] F × ((i : κ) → V i)).detLine) :
@@ -392,10 +414,10 @@ theorem detLineProdPiTensorEquiv_perm_trans (σ : Equiv.Perm (Fin n)) (e : Fin n
     simp [TauCeti.detLinePiOrderedEquiv_perm_trans]
   | add a b ha hb => rw [map_add, map_add, ha, hb, smul_add]
 
-/-- **Even-dimensional point constraints need no order.** If every factor `V i` has even
-dimension, as the normal plane at a point of a curve in a four-manifold does, the identification
-`det (D.prod L₃) ≃ det D ⊗ (⨂ᵢ det (V i))^*` is the same for every enumeration of the factors:
-the Koszul signs of the permutation law are all `+1`. -/
+/-- *Even-dimensional point constraints need no order.* If every factor $`V(i)` has even dimension,
+as the normal plane at a point of a curve in a four-manifold does, the identification
+$`\det(\operatorname{prod}(D, L_3)) \simeq \det D \otimes (\bigotimes_i \det(V(i)))^*` is the same
+for every enumeration of the factors: the Koszul signs of the permutation law are all $`+1`. -/
 theorem detLineProdPiTensorEquiv_eq_of_even (h : ∀ i, Even (finrank 𝕜 (V i)))
     (e e' : Fin n ≃ κ) :
     detLineProdPiTensorEquiv D L₃ e' = detLineProdPiTensorEquiv D L₃ e := by
@@ -405,11 +427,12 @@ theorem detLineProdPiTensorEquiv_eq_of_even (h : ∀ i, Even (finrank 𝕜 (V i)
     Int.cast_one, one_smul]
   exact fun k ↦ (h (e k)).neg_one_pow
 
-/-- **Independence of the presentation of ordered point constraints.** If
-`e : F × Π i, V i ≃ F × Π i, V i` does not change the first component, fixes `0 × Π i, V i`
-pointwise and intertwines `D.prod L₃` with `D.prod L₃'`, then transporting determinant lines along
-`e` (`LinearMap.detLineCongr`) carries the ordered identification for `L₃` to the one for `L₃'`,
-for every enumeration of the factors. This covers `L₃' = L₃ + M ∘ D` with `e (y, g) = (y, g + M y)`.
+/-- *Independence of the presentation of ordered point constraints.* If
+{lean}`e : F × Π i, V i ≃ F × Π i, V i` does not change the first component, fixes
+$`0 \times \Pi i, V i` pointwise and intertwines {lean}`D.prod L₃` with {lean}`D.prod L₃'`, then
+transporting determinant lines along {lean}`e` ({name}`LinearMap.detLineCongr`) carries the ordered
+identification for {lean}`L₃` to the one for {lean}`L₃'`, for every enumeration of the factors. This
+covers $`L_3' = L_3 + M \circ D` with $`e(y, g) = (y, g + M(y))`.
 -/
 theorem detLineProdPiTensorEquiv_detLineCongr {L₃' : E →L[𝕜] (i : κ) → V i}
     (e : (F × ((i : κ) → V i)) ≃ₗ[𝕜] F × ((i : κ) → V i)) (heF : ∀ p, (e p).1 = p.1)
@@ -434,11 +457,14 @@ end ContinuousLinearMap
 
 /-! ### Complex orientations
 
-For complex-linear `D : E →L[ℂ] F` and constraints `L : E →L[ℂ] G`, the real determinant lines of
-`D` and of `D.prod L` carry complex orientations (`LinearMap.IsComplexPositiveDetLine`), and so
-does the real determinant line of the complex space `G` (`TauCeti.IsComplexPositive`). The
-identification `det (D.prod L) ≃ det D ⊗ (det G)^*` of the underlying real operators respects
-them. -/
+For complex-linear $`D`, continuous from $`E` to $`F`, and constraints $`L`, continuous and
+complex-linear from $`E` to $`G`,, the real determinant lines of $`D` and of
+$`\operatorname{prod}(D, L)` carry complex orientations
+({name}`LinearMap.IsComplexPositiveDetLine`), and so does the real determinant line of the complex
+space $`G` ({name}`TauCeti.IsComplexPositive`). The identification
+$`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\det G)^*` of the underlying real operators
+respects them.
+-/
 
 namespace LinearMap
 
@@ -519,9 +545,9 @@ private theorem cokerProdHom_comp_cokerRestrictScalarsEquiv_symm :
       ((cokerRestrictScalarsEquiv_symm_mk ℝ (D : E →ₗ[ℂ] F) y.1).symm.trans
         (congrArg _ (cokerProdHom_mk D L y).symm))
 
-/-- The six-term exact sequence of the constraints of `D.restrictScalars ℝ` is the real
-restriction of that of `D`, through the identifications of the real and complex kernels and
-cokernels. So `TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`
+/-- The six-term exact sequence of the constraints of {lean}`D.restrictScalars ℝ` is the real
+restriction of that of {lean}`D`, through the identifications of the real and complex kernels and
+cokernels. So {name}`TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`
 applies: the six-term isomorphism sends a complex positive element of the determinant line of the
 constrained operator to a tensor product of complex positive elements. -/
 private theorem exists_detLineProdSixTermEquiv_eq_tmul
@@ -568,12 +594,13 @@ private theorem exists_detLineProdSixTermEquiv_eq_tmul
   rw [detLineRestrictScalarsEquiv_symm_eq_congr]
   exact (congrArg _ hz').symm.trans h
 
-/-- **The identification of a constrained determinant line respects complex orientations.** For
-complex-linear `D` and complex-linear constraints `L` to a finite-dimensional complex space `G`,
-the isomorphism `det (D.prod L) ≃ det D ⊗ (det G)^*` of the underlying real operators
-(`ContinuousLinearMap.detLineProdTensorEquiv`) sends a complex positive element of
-`det (D.prod L)` to `x ⊗ ψ` for a complex positive `x ∈ det D` and a complex positive functional
-`ψ` on `det G`. No sign enters, because complex vector spaces have even real dimension. -/
+/-- *The identification of a constrained determinant line respects complex orientations.* For
+complex-linear {lean}`D` and complex-linear constraints {lean}`L` to a finite-dimensional complex
+space {lean}`G`, the isomorphism $`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\det G)^*`
+of the underlying real operators ({name}`ContinuousLinearMap.detLineProdTensorEquiv`) sends a
+complex positive element of $`\det(\operatorname{prod}(D, L))` to $`x \otimes \psi` for a complex
+positive $`x \in \det D` and a complex positive functional $`\psi` on $`\det G`. No sign enters,
+because complex vector spaces have even real dimension. -/
 theorem IsComplexPositiveDetLine.exists_detLineProdTensorEquiv_eq_tmul
     {z : (((D.restrictScalars ℝ).prod (L.restrictScalars ℝ) : E →L[ℝ] F × G) :
       E →ₗ[ℝ] F × G).detLine}
@@ -595,13 +622,14 @@ theorem IsComplexPositiveDetLine.exists_detLineProdTensorEquiv_eq_tmul
   rw [← TensorProduct.smul_tmul', LinearEquiv.rTensor_tmul, map_smul,
     detLinePUnitTensorDualEquiv_tmul, TensorProduct.comm_tmul]
 
-/-- **The complex orientation of a constrained determinant line.** For complex-linear `D` and
-complex-linear constraints `L` to a finite-dimensional complex space `G`, an element of the real
-determinant line of `D.prod L` is complex positive exactly when the isomorphism
-`det (D.prod L) ≃ det D ⊗ (det G)^*` (`ContinuousLinearMap.detLineProdTensorEquiv`) sends it to
-`x ⊗ ψ` for a complex positive `x ∈ det D` and a complex positive functional `ψ` on `det G`. So
-the complex orientation of the constrained problem is the one induced by the complex orientations
-of `det D` and of the constraint space. -/
+/-- *The complex orientation of a constrained determinant line.* For complex-linear {lean}`D` and
+complex-linear constraints {lean}`L` to a finite-dimensional complex space {lean}`G`, an element of
+the real determinant line of {lean}`D.prod L` is complex positive exactly when the isomorphism
+$`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\det G)^*`
+({name}`ContinuousLinearMap.detLineProdTensorEquiv`) sends it to $`x \otimes \psi` for a complex
+positive $`x \in \det D` and a complex positive functional $`\psi` on $`\det G`. So the complex
+orientation of the constrained problem is the one induced by the complex orientations of $`\det D`
+and of the constraint space. -/
 theorem isComplexPositiveDetLine_prod_iff
     {z : (((D.restrictScalars ℝ).prod (L.restrictScalars ℝ) : E →L[ℝ] F × G) :
       E →ₗ[ℝ] F × G).detLine} :
@@ -647,14 +675,16 @@ theorem isComplexPositiveDetLine_prod_iff
   rw [hzz₀]
   exact hz₀.smul (mul_pos ha hb)
 
-/-- **A regular complex-linear constrained problem has sign `+1`.** If the underlying real operator
-of `D.prod L` is bijective, for complex-linear `D` and `L`, the isomorphism
-`det (D.prod L) ≃ det D ⊗ (det G)^*` (`ContinuousLinearMap.detLineProdTensorEquiv`) sends the
-generator `1` of `det (D.prod L)` given by bijectivity (`LinearMap.detLineEquivOfBijective`) to
-`x ⊗ ψ` for a complex positive `x ∈ det D` and a complex positive functional `ψ` on `det G`. In
-other words, comparing the complex orientation of `det D` with the complex orientation of `G`
-through the bijective constrained operator gives the sign `+1`, the sign with which a rigid
-solution of a complex-linear problem cut down by complex-linear conditions is counted. -/
+/-- *A regular complex-linear constrained problem has sign $`+1`.* If the underlying real operator
+of {lean}`D.prod L` is bijective, for complex-linear {lean}`D` and {lean}`L`, the isomorphism
+$`\det(\operatorname{prod}(D, L)) \simeq \det D \otimes (\det G)^*`
+({name}`ContinuousLinearMap.detLineProdTensorEquiv`) sends the generator $`1` of
+$`\det(\operatorname{prod}(D, L))` given by bijectivity ({name}`LinearMap.detLineEquivOfBijective`)
+to $`x \otimes \psi` for a complex positive $`x \in \det D` and a complex positive functional
+$`\psi` on $`\det G`. In other words, comparing the complex orientation of $`\det D` with the
+complex orientation of {lean}`G` through the bijective constrained operator gives the sign $`+1`,
+the sign with which a rigid solution of a complex-linear problem cut down by complex-linear
+conditions is counted. -/
 theorem exists_detLineProdTensorEquiv_detLineEquivOfBijective_symm_one_eq_tmul
     (h : Function.Bijective ((D.restrictScalars ℝ).prod (L.restrictScalars ℝ))) :
     ∃ (x : ((D.restrictScalars ℝ : E →L[ℝ] F) : E →ₗ[ℝ] F).detLine)

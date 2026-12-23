@@ -10,63 +10,72 @@ public import TauCeti.Analysis.Fredholm.OrthogonalSplitting
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of the orthogonal kernel projections and right inverses
 
-Let `T t : E →L[ℝ] F` be a family of real operators between Banach spaces, `C^n` at `t₀`, with
-`T t₀` Fredholm and onto, and let `ι : E →L[ℝ] H` be injective into a Hilbert space. Write `π t`
-for the projection onto `ker (T t)` along its `ι`-orthogonal complement
-(`ContinuousLinearMap.orthogonalKerProjection`) and `Q t` for the right inverse of `T t` with
-values in that complement (`ContinuousLinearMap.orthogonalRightInverse`), and `Tᵢ`, `πᵢ`, `Qᵢ` for
-the `i`-th derivatives of `T`, `π`, `Q` at `t₀`. Near `t₀` these satisfy
+Let $`T(t)`, continuous $`\mathbb{R}`-linear maps from $`E` to $`F`, be a family of real operators
+between Banach spaces, $`C^n` at $`t_0`, with $`T t_0` Fredholm and onto, and let $`\iota`, a
+continuous $`\mathbb{R}`-linear map from $`E` to $`H`, be injective into a Hilbert space. Write
+$`\pi t` for the projection onto $`\ker(T(t))` along its $`\iota`-orthogonal complement
+({name}`ContinuousLinearMap.orthogonalKerProjection`) and $`Q(t)` for the right inverse of $`T(t)`
+with values in that complement ({name}`ContinuousLinearMap.orthogonalRightInverse`), and $`T_i`,
+$`\pi_i`, $`Q_i` for the $`i`-th derivatives of $`T`, $`\pi`, $`Q` at $`t_0`. Near $`t_0` these
+satisfy
 
-`T t ∘ Q t = 1`,  `T t ∘ π t = 0`,  `π t ∘ π t = π t`,
-`⟪ι (Q t y), ι (π t e)⟫ = 0`,  `⟪ι (π t e), ι e'⟫ = ⟪ι e, ι (π t e')⟫`,
+$`T t \circ Q t = 1`, $`T t \circ \pi t = 0`, $`\pi t \circ \pi t = \pi t`,
+$`\langle \iota(Q(t)(y)), \iota(\pi(t)(e)) \rangle = 0`,
+$`\langle \iota(\pi(t)(e)), \iota(e') \rangle = \langle \iota(e), \iota(\pi(t)(e')) \rangle`,
 
-the last because an orthogonal projection is symmetric for the `ι`-pairing
-(`ContinuousLinearMap.IsOrthogonalKerProjection.inner_apply_left_eq_right`). Differentiating each
-identity `n` times by Leibniz's rule (`ContinuousLinearMap.iteratedDeriv_of_bilinear`) gives the
-identities of this file, which determine `Qₙ` and `πₙ` from the derivatives of lower order:
+the last because an orthogonal projection is symmetric for the $`\iota`-pairing
+({name}`ContinuousLinearMap.IsOrthogonalKerProjection.inner_apply_left_eq_right`). Differentiating
+each identity $`n` times by Leibniz's rule ({name}`ContinuousLinearMap.iteratedDeriv_of_bilinear`)
+gives the identities of this file, which determine $`Q_n` and $`\pi_n` from the derivatives of lower
+order:
 
-* `T₀ (Qₙ y) = -∑_{i < n} (n choose i) T_(n-i) (Qᵢ y)` for `n ≥ 1`, so the component of `Qₙ y`
-  in the `ι`-orthogonal complement of `ker T₀` is
-  `Qₙ y - π₀ (Qₙ y) = -Q₀ (∑_{i < n} (n choose i) T_(n-i) (Qᵢ y))`
-  (`IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalRightInverse_apply`);
-* its kernel component is determined by the pairings with `k ∈ ker T₀`,
-  `⟪ι (Qₙ y), ι k⟫ = -∑_{i < n} (n choose i) ⟪ι (Qᵢ y), ι (π_(n-i) k)⟫`
-  (`IsFredholm.inner_iteratedDeriv_orthogonalRightInverse_apply`);
-* likewise `πₙ e - π₀ (πₙ e) = -Q₀ (∑_{i < n} (n choose i) T_(n-i) (πᵢ e))`
-  (`IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalKerProjection_apply`);
-* on the kernel, `π₀ (π_(m+1) k) = -∑_{i < m} (m + 1 choose i + 1) π_(i+1) (π_(m-i) k)`
-  (`IsFredholm.orthogonalKerProjection_iteratedDeriv_orthogonalKerProjection_of_mem_ker`),
-  and the pairings of `πₙ` are symmetric
-  (`IsFredholm.inner_iteratedDeriv_orthogonalKerProjection_apply_left_eq_right`), so the kernel
-  component of `πₙ e` is determined by `⟪ι (πₙ e), ι k⟫ = ⟪ι e, ι (πₙ k)⟫` and the two previous
-  identities applied to `k`.
+* $`T_0(Q_n y) = -\sum_{i < n} \binom{n}{i} T_{n-i}(Q_i y)` for $`n \ge 1`, so the component of
+  $`Q_n y` in the $`\iota`-orthogonal complement of $`\ker T_0` is
+  $`Q_n y - \pi_0(Q_n y) = -Q_0\left(\sum_{i < n} \binom{n}{i} T_{n-i}(Q_i y)\right)`
+  ({forward (full := ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalRightInverse_apply)}`IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalRightInverse_apply`);
+* its kernel component is determined by the pairings with $`k \in \ker T_0`,
+  $`\langle \iota(Q_n y), \iota(k) \rangle = -\sum_{i < n} \binom{n}{i} \langle \iota(Q_i y), \iota(\pi_{n-i} k) \rangle`
+  ({forward (full := ContinuousLinearMap.IsFredholm.inner_iteratedDeriv_orthogonalRightInverse_apply)}`IsFredholm.inner_iteratedDeriv_orthogonalRightInverse_apply`);
+* likewise $`\pi_n e - \pi_0(\pi_n e) = -Q_0\left(\sum_{i < n} \binom{n}{i} T_{n-i}(\pi_i e)\right)`
+  ({forward (full := ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalKerProjection_apply)}`IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalKerProjection_apply`);
+* on the kernel, $`\pi_0(\pi_{m+1} k) = -\sum_{i < m} \binom{m+1}{i+1} \pi_{i+1}(\pi_{m-i} k)`
+  ({forward (full := ContinuousLinearMap.IsFredholm.orthogonalKerProjection_iteratedDeriv_orthogonalKerProjection_of_mem_ker)}`IsFredholm.orthogonalKerProjection_iteratedDeriv_orthogonalKerProjection_of_mem_ker`),
+  and the pairings of $`\pi_n` are symmetric
+  ({forward (full := ContinuousLinearMap.IsFredholm.inner_iteratedDeriv_orthogonalKerProjection_apply_left_eq_right)}`IsFredholm.inner_iteratedDeriv_orthogonalKerProjection_apply_left_eq_right`),
+  so the kernel component of $`\pi_n e` is determined by
+  $`\langle \iota(\pi_n e), \iota(k) \rangle = \langle \iota(e), \iota(\pi_n k) \rangle` and the two
+  previous identities applied to $`k`.
 
-When `F` is also a Hilbert space, the first two identities give the adjoints of `ι ∘ Qₙ : F → H`
-through derivatives of lower order: if `ι k` is the orthogonal projection of `h` onto
-`ι (ker T₀)`, then for `n ≥ 1`
-`(ι ∘ Qₙ)† h = -∑_{i < n} (n choose i) ((T_(n-i) ∘ Qᵢ)† ((ι ∘ Q₀)† h) + (ι ∘ Qᵢ)† (ι (π_(n-i) k)))`
-(`IsFredholm.adjoint_comp_iteratedDeriv_orthogonalRightInverse_apply`).
+When $`F` is also a Hilbert space, the first two identities give the adjoints of
+$`\iota \circ Q_n : F \to H` through derivatives of lower order: if $`\iota k` is the orthogonal
+projection of $`h` onto $`\iota(\ker T_0)`, then for $`n \ge 1`
+$`(\iota \circ Q_n)^\dagger h = -\sum_{i < n} \binom{n}{i} \left((T_{n-i} \circ Q_i)^\dagger((\iota \circ Q_0)^\dagger h) + (\iota \circ Q_i)^\dagger(\iota(\pi_{n-i} k))\right)`
+({forward (full := ContinuousLinearMap.IsFredholm.adjoint_comp_iteratedDeriv_orthogonalRightInverse_apply)}`IsFredholm.adjoint_comp_iteratedDeriv_orthogonalRightInverse_apply`).
 
 These are the identities of every order behind the first- and second-order ones of
-`TauCeti.Analysis.Fredholm.OrthogonalSplitting`, stated along a curve: the derivatives are
-`iteratedDeriv` in one real parameter. Through them, estimates on `Q₀`, `π₀` and the derivatives
-of `T` pass to the derivatives of every order of the orthogonal splitting, by induction on the
-order.
+{module}`TauCeti.Analysis.Fredholm.OrthogonalSplitting`, stated along a curve: the derivatives are
+{name}`iteratedDeriv` in one real parameter. Through them, estimates on $`Q_0`, $`\pi_0` and the
+derivatives of $`T` pass to the derivatives of every order of the orthogonal splitting, by induction
+on the order.
 
 ## Main results
 
-* `IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
-  `IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`,
-  `IsFredholm.sum_inner_iteratedDeriv_orthogonalRightInverse_orthogonalKerProjection`
+* {forward (full := ContinuousLinearMap.IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply)}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
+  {forward (full := ContinuousLinearMap.IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply)}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`,
+  {forward (full := ContinuousLinearMap.IsFredholm.sum_inner_iteratedDeriv_orthogonalRightInverse_orthogonalKerProjection)}`IsFredholm.sum_inner_iteratedDeriv_orthogonalRightInverse_orthogonalKerProjection`
   and
-  `IsFredholm.sum_iteratedDeriv_orthogonalKerProjection_apply_apply`:
+  {forward (full := ContinuousLinearMap.IsFredholm.sum_iteratedDeriv_orthogonalKerProjection_apply_apply)}`IsFredholm.sum_iteratedDeriv_orthogonalKerProjection_apply_apply`:
   the differentiated identities, as Leibniz sums.
 * The component identities listed above, and
-  `IsFredholm.adjoint_comp_iteratedDeriv_orthogonalRightInverse_apply` for the adjoints.
+  {forward (full := ContinuousLinearMap.IsFredholm.adjoint_comp_iteratedDeriv_orthogonalRightInverse_apply)}`IsFredholm.adjoint_comp_iteratedDeriv_orthogonalRightInverse_apply`
+  for the adjoints.
 -/
 
 public section
@@ -84,10 +93,11 @@ variable {E F H : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {ι : E →L[ℝ] H} {T : ℝ → E →L[ℝ] F} {t₀ : ℝ} {n : ℕ}
 
-/-- **Leibniz's rule for `T ∘ Q = 1`.** Let `T` be a family of real operators, `C^n` at `t₀`, where
-`T t₀` is Fredholm and onto, and `Q t` the right inverse of `T t` with values `ι`-orthogonal to its
-kernel. For `n ≠ 0`, `∑_{i ≤ n} (n choose i) T_(n-i) (Qᵢ y) = 0`, where `Tⱼ` and `Qⱼ` are the
-`j`-th derivatives of `T` and `Q` at `t₀`. -/
+/-- *Leibniz's rule for $`T \circ Q = 1`.* Let {lean}`T` be a family of real operators, $`C^n` at
+{lean}`t₀`, where {lean}`T t₀` is Fredholm and onto, and $`Q(t)` the right inverse of $`T(t)` with
+values {lean}`ι`-orthogonal to its kernel. For $`n \ne 0`,
+$`\sum_{i \le n} \binom{n}{i} T_{n-i}(Q_i y) = 0`, where $`T_j` and $`Q_j` are the $`j`-th
+derivatives of {lean}`T` and $`Q` at {lean}`t₀`. -/
 theorem IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀))
     (hd : ContDiffAt ℝ n T t₀) (hn : n ≠ 0) (y : F) :
@@ -107,10 +117,10 @@ theorem IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_
   simp only [hid.iteratedDeriv_eq n, iteratedDeriv_const, hn, ↓reduceIte] at h
   simpa using (DFunLike.congr_fun h y).symm
 
-/-- **Leibniz's rule for `T ∘ π = 0`.** In the setting of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
-with `π t` the projection onto `ker (T t)` along its `ι`-orthogonal complement,
-`∑_{i ≤ n} (n choose i) T_(n-i) (πᵢ e) = 0` for every `n`. -/
+/-- *Leibniz's rule for $`T \circ \pi = 0`.* In the setting of
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
+with $`\pi t` the projection onto $`\ker(T(t))` along its {lean}`ι`-orthogonal complement,
+$`\sum_{i \le n} \binom{n}{i} T_{n-i}(\pi_i e) = 0` for every {lean}`n`. -/
 theorem IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀))
     (hd : ContDiffAt ℝ n T t₀) (e : E) :
@@ -130,10 +140,10 @@ theorem IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection
   simp only [h0.iteratedDeriv_eq n, iteratedDeriv_const, ite_self] at h
   simpa using (DFunLike.congr_fun h e).symm
 
-/-- **Leibniz's rule for the orthogonality of `Q` to the kernel.** In the setting of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
-`∑_{i ≤ n} (n choose i) ⟪ι (Qᵢ y), ι (π_(n-i) e)⟫ = 0` for every `n`, since
-`⟪ι (Q t y), ι (π t e)⟫ = 0` near `t₀`. -/
+/-- *Leibniz's rule for the orthogonality of $`Q` to the kernel.* In the setting of
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
+$`\sum_{i \le n} \binom{n}{i} \langle \iota(Q_i y), \iota(\pi_{n-i} e) \rangle = 0` for every
+{lean}`n`, since $`\langle \iota(Q(t)(y)), \iota(\pi(t)(e)) \rangle = 0` near {lean}`t₀`. -/
 theorem IsFredholm.sum_inner_iteratedDeriv_orthogonalRightInverse_orthogonalKerProjection
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀))
     (hd : ContDiffAt ℝ n T t₀) (y : F) (e : E) :
@@ -157,9 +167,9 @@ theorem IsFredholm.sum_inner_iteratedDeriv_orthogonalRightInverse_orthogonalKerP
   simp only [h0.iteratedDeriv_eq n, iteratedDeriv_const, ite_self] at h
   simpa [B] using h.symm
 
-/-- **Leibniz's rule for `π ∘ π = π`.** In the setting of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`,
-`∑_{i ≤ n} (n choose i) πᵢ (π_(n-i) e) = πₙ e` for every `n`. -/
+/-- *Leibniz's rule for $`\pi \circ \pi = \pi`.* In the setting of
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`,
+$`\sum_{i \le n} \binom{n}{i} \pi_i(\pi_{n-i} e) = \pi_n e` for every {lean}`n`. -/
 theorem IsFredholm.sum_iteratedDeriv_orthogonalKerProjection_apply_apply
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀))
     (hd : ContDiffAt ℝ n T t₀) (e : E) :
@@ -181,9 +191,10 @@ theorem IsFredholm.sum_iteratedDeriv_orthogonalKerProjection_apply_apply
   rw [hidem.iteratedDeriv_eq n] at h
   simpa using (DFunLike.congr_fun h e).symm
 
-/-- **The derivatives of the orthogonal kernel projections are symmetric:**
-`⟪ι (πₙ e), ι e'⟫ = ⟪ι e, ι (πₙ e')⟫` for every `n`, in the setting of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`. -/
+/-- *The derivatives of the orthogonal kernel projections are symmetric:*
+$`\langle \iota(\pi_n e), \iota(e') \rangle = \langle \iota(e), \iota(\pi_n e') \rangle` for every
+{lean}`n`, in the setting of
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`. -/
 theorem IsFredholm.inner_iteratedDeriv_orthogonalKerProjection_apply_left_eq_right
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀))
     (hd : ContDiffAt ℝ n T t₀) (e e' : E) :
@@ -206,12 +217,11 @@ theorem IsFredholm.inner_iteratedDeriv_orthogonalKerProjection_apply_left_eq_rig
     at h
   rw [real_inner_comm, ← sub_eq_zero, h]
 
-/-- **The complement component of the iterated derivatives of the right inverses.** In the setting
-of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
-for `n ≠ 0` the component of `Qₙ y` in the `ι`-orthogonal complement of `ker (T t₀)` is
+/-- *The complement component of the iterated derivatives of the right inverses.* In the setting of
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`, for
+$`n \ne 0` the component of $`Q_n y` in the {lean}`ι`-orthogonal complement of $`\ker(T(t_0))` is
 
-`Qₙ y - π₀ (Qₙ y) = -Q₀ (∑_{i < n} (n choose i) T_(n-i) (Qᵢ y))`. -/
+$`Q_n y - \pi_0(Q_n y) = -Q_0\left(\sum_{i < n} \binom{n}{i} T_{n-i}(Q_i y)\right)`. -/
 theorem IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalRightInverse_apply
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀))
     (hd : ContDiffAt ℝ n T t₀) (hn : n ≠ 0) (y : F) :
@@ -226,11 +236,12 @@ theorem IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalRightInve
   rw [Finset.sum_range_succ_choose_nsmul, Nat.sub_self, iteratedDeriv_zero] at h
   rw [hT.sub_orthogonalKerProjection_apply hι hsurj, eq_neg_of_add_eq_zero_right h, map_neg]
 
-/-- **The kernel pairings of the iterated derivatives of the right inverses.** In the setting of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
-for `k` in the kernel of `T t₀`,
+/-- *The kernel pairings of the iterated derivatives of the right inverses.* In the setting of
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`,
+for {lean}`k` in the kernel of {lean}`T t₀`,
 
-`⟪ι (Qₙ y), ι k⟫ = -∑_{i < n} (n choose i) ⟪ι (Qᵢ y), ι (π_(n-i) k)⟫`. -/
+$`\langle \iota(Q_n y), \iota(k) \rangle = -\sum_{i < n} \binom{n}{i} \langle \iota(Q_i y), \iota(\pi_{n-i} k) \rangle`.
+-/
 theorem IsFredholm.inner_iteratedDeriv_orthogonalRightInverse_apply (hι : Injective ι)
     (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀)) (hd : ContDiffAt ℝ n T t₀) (y : F)
     {k : E} (hk : k ∈ (T t₀).ker) :
@@ -246,12 +257,12 @@ theorem IsFredholm.inner_iteratedDeriv_orthogonalRightInverse_apply (hι : Injec
     (isOrthogonalKerProjection_orthogonalKerProjection hι (T t₀)).apply_of_mem_ker hι hk] at h
   exact eq_neg_of_add_eq_zero_right h
 
-/-- **The complement component of the iterated derivatives of the kernel projections.** In the
+/-- *The complement component of the iterated derivatives of the kernel projections.* In the
 setting of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`,
-the component of `πₙ e` in the `ι`-orthogonal complement of `ker (T t₀)` is
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`,
+the component of $`\pi_n e` in the {lean}`ι`-orthogonal complement of $`\ker(T(t_0))` is
 
-`πₙ e - π₀ (πₙ e) = -Q₀ (∑_{i < n} (n choose i) T_(n-i) (πᵢ e))`. -/
+$`\pi_n e - \pi_0(\pi_n e) = -Q_0\left(\sum_{i < n} \binom{n}{i} T_{n-i}(\pi_i e)\right)`. -/
 theorem IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalKerProjection_apply
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀))
     (hd : ContDiffAt ℝ n T t₀) (e : E) :
@@ -266,14 +277,14 @@ theorem IsFredholm.sub_orthogonalKerProjection_iteratedDeriv_orthogonalKerProjec
   rw [Finset.sum_range_succ_choose_nsmul, Nat.sub_self, iteratedDeriv_zero] at h
   rw [hT.sub_orthogonalKerProjection_apply hι hsurj, eq_neg_of_add_eq_zero_right h, map_neg]
 
-/-- **The kernel component of the iterated derivatives of the kernel projections on the
-kernel.** In the setting of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`,
-for `k` in the kernel of `T t₀`,
+/-- *The kernel component of the iterated derivatives of the kernel projections on the
+kernel.* In the setting of
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalKerProjection_apply`,
+for {lean}`k` in the kernel of {lean}`T t₀`,
 
-`π₀ (π_(m+1) k) = -∑_{i < m} (m + 1 choose i + 1) π_(i+1) (π_(m-i) k)`.
+$`\pi_0(\pi_{m+1} k) = -\sum_{i < m} \binom{m+1}{i+1} \pi_{i+1}(\pi_{m-i} k)`.
 
-In particular `π₀ (π' k) = 0`. -/
+In particular $`\pi_0 (\pi' k) = 0`. -/
 theorem IsFredholm.orthogonalKerProjection_iteratedDeriv_orthogonalKerProjection_of_mem_ker
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀)) {m : ℕ}
     (hd : ContDiffAt ℝ (m + 1) T t₀) {k : E} (hk : k ∈ (T t₀).ker) :
@@ -312,18 +323,19 @@ variable {E F H : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {ι : E →L[ℝ] H} {T : ℝ → E →L[ℝ] F} {t₀ : ℝ} {n : ℕ}
 
-/-- **The adjoints of the iterated derivatives of the right inverses.** In the setting of
-`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`, let `F` also be a
-Hilbert space, and let `k` be in the kernel of `T t₀` with `h - ι k` `ι`-orthogonal to that kernel,
-so that `ι k` is the orthogonal projection of `h` onto the closed subspace `ι (ker T₀)`. Then, for
-`n ≠ 0`, the adjoints of `ι ∘ Qᵢ : F → H` satisfy
+/-- *The adjoints of the iterated derivatives of the right inverses.* In the setting of
+{name}`IsFredholm.sum_iteratedDeriv_apply_iteratedDeriv_orthogonalRightInverse_apply`, let {lean}`F`
+also be a Hilbert space, and let {lean}`k` be in the kernel of {lean}`T t₀` with {lean}`h - ι k`
+{lean}`ι`-orthogonal to that kernel, so that {lean}`ι k` is the orthogonal projection of {lean}`h`
+onto the closed subspace $`\iota(\ker T_0)`. Then, for $`n \ne 0`, the adjoints of
+$`\iota \circ Q_i : F \to H` satisfy
 
-`(ι ∘ Qₙ)† h = -∑_{i < n} (n choose i) ((T_(n-i) ∘ Qᵢ)† ((ι ∘ Q₀)† h) + (ι ∘ Qᵢ)† (ι (π_(n-i) k)))`.
+$`(\iota \circ Q_n)^\dagger h = -\sum_{i < n} \binom{n}{i} \left((T_{n-i} \circ Q_i)^\dagger((\iota \circ Q_0)^\dagger h) + (\iota \circ Q_i)^\dagger(\iota(\pi_{n-i} k))\right)`.
 
-Indeed `(ι ∘ Q₀)†` vanishes on `ι k`, and pairing with `f` splits `⟪h, ι (Qₙ f)⟫` into the
-complement component of `Qₙ f`, paired with `h - ι k`, and its kernel component, paired with
-`ι k`. For `n = 1` and `k = 0` this is
-`IsFredholm.adjoint_comp_fderiv_orthogonalRightInverse_apply` along a curve. -/
+Indeed $`(\iota \circ Q_0)^\dagger` vanishes on {lean}`ι k`, and pairing with $`f` splits
+$`\langle h, \iota(Q_n f) \rangle` into the complement component of $`Q_n f`, paired with
+{lean}`h - ι k`, and its kernel component, paired with {lean}`ι k`. For $`n = 1` and $`k = 0` this
+is {name}`IsFredholm.adjoint_comp_fderiv_orthogonalRightInverse_apply` along a curve. -/
 theorem IsFredholm.adjoint_comp_iteratedDeriv_orthogonalRightInverse_apply
     (hι : Injective ι) (hT : IsFredholm (T t₀)) (hsurj : Surjective (T t₀))
     (hd : ContDiffAt ℝ n T t₀) (hn : n ≠ 0) {k : E} (hk : k ∈ (T t₀).ker) {h : H}

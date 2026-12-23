@@ -10,36 +10,39 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 
 import Mathlib.Analysis.Normed.Operator.Fredholm.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of Fredholm operators under small perturbations
 
-This file records that Fredholm operators from a Banach space to a normed space are stable
-under small perturbations and that their index is locally constant in the operator norm topology.
-Equivalently, every Fredholm operator `T` has an `ε > 0` such that any operator `S` with
-`‖S - T‖ < ε` is Fredholm and has the same index.
+This file records that Fredholm operators from a Banach space to a normed space are stable under
+small perturbations and that their index is locally constant in the operator norm topology.
+Equivalently, every Fredholm operator $`T` has an $`\varepsilon > 0` such that any operator $`S`
+with $`\|S - T\| < \varepsilon` is Fredholm and has the same index.
 
-The stability itself is Mathlib's: `ContinuousLinearMap.IsFredholm.eventually_nhds` and
-`ContinuousLinearMap.IsFredholm.eventually_nhds_index_eq` in
-`Mathlib.Analysis.Normed.Operator.Fredholm.Open`, proved there from the block decomposition of a
-`ContinuousLinearMap.FredholmPackage`. That file also shows that the Fredholm operators form an
-open set (`ContinuousLinearMap.isOpen_setOfPred_isFredholm`). This file combines the two
-neighbourhood statements and derives the operator-norm `ε` form and the openness of the set of
-Fredholm operators of a fixed index.
+The stability itself is Mathlib's: {name}`ContinuousLinearMap.IsFredholm.eventually_nhds` and
+{name}`ContinuousLinearMap.IsFredholm.eventually_nhds_index_eq` in
+{module}`Mathlib.Analysis.Normed.Operator.Fredholm.Open`, proved there from the block decomposition
+of a {name}`ContinuousLinearMap.FredholmPackage`. That file also shows that the Fredholm operators
+form an open set ({name}`ContinuousLinearMap.isOpen_setOfPred_isFredholm`). This file combines the
+two neighbourhood statements and derives the operator-norm $`\varepsilon` form and the openness of
+the set of Fredholm operators of a fixed index.
 
 ## Main declarations
 
-* `ContinuousLinearMap.IsFredholm.eventually_isFredholm_and_index_eq`: Fredholmness and the index
-  are stable in a neighbourhood of a Fredholm operator.
-* `ContinuousLinearMap.IsFredholm.exists_pos_isFredholm_and_index_eq_of_norm_sub_lt`: the
-  corresponding operator-norm `ε` statement.
-* `TauCeti.isOpen_setOf_isFredholm_index_eq`: Fredholm operators of a fixed index form an open
-  set.
-* `TauCeti.eventually_nhdsSet_isFredholm_and_index`: a continuous family of operators which is
-  Fredholm on a set, with index satisfying a given predicate there, is so on a neighbourhood of that
-  set.
+* {forward}`ContinuousLinearMap.IsFredholm.eventually_isFredholm_and_index_eq`: Fredholmness and the
+  index are stable in a neighbourhood of a Fredholm operator.
+* {forward}`ContinuousLinearMap.IsFredholm.exists_pos_isFredholm_and_index_eq_of_norm_sub_lt`: the
+  corresponding operator-norm $`\varepsilon` statement.
+* {forward}`TauCeti.isOpen_setOf_isFredholm_index_eq`: Fredholm operators of a fixed index form an
+  open set.
+* {forward}`TauCeti.eventually_nhdsSet_isFredholm_and_index`: a continuous family of operators which
+  is Fredholm on a set, with index satisfying a given predicate there, is so on a neighbourhood of
+  that set.
 
-The statements follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix
+The statements follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix
 A.1.
 -/
 
@@ -76,8 +79,8 @@ theorem _root_.ContinuousLinearMap.IsFredholm.exists_pos_isFredholm_and_index_eq
     Metric.mem_nhds_iff.mp hT.eventually_isFredholm_and_index_eq
   exact ⟨ε, hε, fun S hS => hball (by simpa [dist_eq_norm] using hS)⟩
 
-/-- For every integer `n`, the set of Fredholm operators of index `n` is open in the operator
-norm topology. -/
+/-- For every integer {lean}`n`, the set of Fredholm operators of index {lean}`n` is open in the
+operator norm topology. -/
 theorem isOpen_setOf_isFredholm_index_eq (n : ℤ) :
     IsOpen {T : E →L[𝕜] F |
       ContinuousLinearMap.IsFredholm T ∧ ContinuousLinearMap.index T = n} := by
@@ -86,10 +89,10 @@ theorem isOpen_setOf_isFredholm_index_eq (n : ℤ) :
   filter_upwards [hT.eventually_isFredholm_and_index_eq] with S hS
   exact ⟨hS.1, hS.2.trans hindex⟩
 
-/-- **Fredholm near a set.** If a family of operators `D x`, continuous at every point of a set
-`s`, is Fredholm at every point of `s` with index satisfying a predicate `P`, then it is Fredholm
-with index satisfying `P` on a neighbourhood of `s`. For instance `P` may fix the index or bound it
-above. -/
+/-- *Fredholm near a set.* If a family of operators {lean}`fun x => D x`, continuous at every point
+of a set {lean}`s`, is Fredholm at every point of {lean}`s` with index satisfying a predicate
+{lean}`P`, then it is Fredholm with index satisfying {lean}`P` on a neighbourhood of {lean}`s`. For
+instance {lean}`P` may fix the index or bound it above. -/
 theorem eventually_nhdsSet_isFredholm_and_index {X : Type*} [TopologicalSpace X]
     {D : X → E →L[𝕜] F} {s : Set X} {P : ℤ → Prop} (hD : ∀ x ∈ s, ContinuousAt D x)
     (hF : ∀ x ∈ s, ContinuousLinearMap.IsFredholm (D x) ∧ P (ContinuousLinearMap.index (D x))) :

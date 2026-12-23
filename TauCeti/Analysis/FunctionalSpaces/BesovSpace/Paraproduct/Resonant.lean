@@ -15,27 +15,40 @@ import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bony's resonant remainder
 
-For a bump function `φ` and gap `N : ℕ`, Bony's decomposition
-(`TauCeti.BesovSpace.lowPass_smul_lowPass`) splits `S_M u · S_M v` into two paraproducts and the
-truncated resonant remainder. Each piece
-`Δⱼ u · ∑_{|k - j| ≤ N} Δₖ v` (`TauCeti.BesovSpace.resonantTerm`) is spectrally supported in the
-ball `‖ξ‖ ≤ 2 ^ j (1 + 2 ^ N) φ.rOut` (`TauCeti.BesovSpace.isVanishingOn_fourier_resonantTerm`).
-Reconstructing Besov norms from dyadic-ball series (`exists_hasSum_toDistr_and_norm_le_of_ball`)
-for `0 < α + β` yields Bahouri–Chemin–Danchin, Theorem 2.85:
+For a bump function $`\varphi` and gap $`N : \mathbb{N}`, Bony's decomposition
+({name}`TauCeti.BesovSpace.lowPass_smul_lowPass`) splits $`S_M u \cdot S_M v` into two paraproducts
+and the truncated resonant remainder. Each piece $`\Delta_j u \cdot \sum_{|k - j| \le N} \Delta_k v`
+({forward}`TauCeti.BesovSpace.resonantTerm`) is spectrally supported in the ball
+$`\|\xi\| \le 2^j (1 + 2^N) R`, where $`R` is the outer radius {name}`ContDiffBump.rOut` of
+$`\varphi` ({forward}`TauCeti.BesovSpace.isVanishingOn_fourier_resonantTerm`). Reconstructing Besov
+norms from dyadic-ball series
+({name (full := TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_ball)}`exists_hasSum_toDistr_and_norm_le_of_ball`)
+for $`0 < \alpha + \beta` yields Bahouri–Chemin–Danchin, Theorem 2.85:
 
-* `TauCeti.BesovSpace.resonantCLM`: `B^α_{p₁,q₁} × B^β_{p₂,q₂} →L[ℂ] B^{α + β}_{r,q}` for
-  `0 < α + β`, `1/r = 1/p₁ + 1/p₂`, `1/q = 1/q₁ + 1/q₂`, with uniform norm bound, truncated-sum
-  convergence (`tendsto_sum_block_smul_sum_resonantCLM`), and scalar symmetry
-  (`toDistr_resonantCLM_comm`).
-* Single-block (`toDistr_resonantCLM_of_block_eq_zero`) and constant-`1`
-  (`toDistr_resonantCLM_one_left`, `toDistr_resonantCLM_one_right`) identities; companion
-  paraproduct estimates live in `TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Estimate`,
-  and the Bony product (`TauCeti.BesovSpace.smulL`) lives in
-  `TauCeti.Analysis.FunctionalSpaces.BesovSpace.Product`.
+* {forward}`TauCeti.BesovSpace.resonantCLM`: a continuous $`\mathbb{C}`-bilinear map from
+  $`B^{\alpha}_{p_1,q_1} \times B^{\beta}_{p_2,q_2}` to $`B^{\alpha + \beta}_{r,q}` for
+  $`0 < \alpha + \beta`, $`1/r = 1/p_1 + 1/p_2`, $`1/q = 1/q_1 + 1/q_2`, with uniform norm bound,
+  truncated-sum convergence
+  ({forward (full := TauCeti.BesovSpace.tendsto_sum_block_smul_sum_resonantCLM)}`tendsto_sum_block_smul_sum_resonantCLM`),
+  and scalar symmetry
+  ({forward (full := TauCeti.BesovSpace.toDistr_resonantCLM_comm)}`toDistr_resonantCLM_comm`).
+* Single-block
+  ({forward (full := TauCeti.BesovSpace.toDistr_resonantCLM_of_block_eq_zero)}`toDistr_resonantCLM_of_block_eq_zero`)
+  and constant-$`1`
+  ({forward (full := TauCeti.BesovSpace.toDistr_resonantCLM_one_left)}`toDistr_resonantCLM_one_left`,
+  {forward (full := TauCeti.BesovSpace.toDistr_resonantCLM_one_right)}`toDistr_resonantCLM_one_right`)
+  identities; companion paraproduct estimates live in
+  {module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Estimate`, and the Bony
+  product
+  ({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Product")}`TauCeti.BesovSpace.smulL`)
+  lives in {module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Product`.
 
 ## References
 
@@ -65,20 +78,21 @@ variable {φ : ContDiffBump (0 : E)} {α β : ℝ} {p₁ p₂ r q₁ q₂ : ℝ�
   [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [p₁.HolderTriple p₂ r]
 
 variable (r) in
-/-- Bilinear map packaging the `j`-th resonant piece `Δⱼ u · ∑_{|k - j| ≤ N} Δₖ v`. -/
+/-- Bilinear map packaging the {lean}`j`-th resonant piece
+$`\Delta_j u \cdot \sum_{|k - j| \le N} \Delta_k v`. -/
 private def resonantTermₗ (N j : ℕ) :
     BesovSpace ℂ φ α p₁ q₁ →ₗ[ℂ] BesovSpace F φ β p₂ q₂ →ₗ[ℂ] Lp F r (volume : Measure E) :=
   ((Lp.lpSMulₗ ℂ).comp (blockₗ ℂ φ α p₁ q₁ j)).compl₂
     (∑ k ∈ Finset.Icc (j - N) (j + N), blockₗ F φ β p₂ q₂ k)
 
 variable (r) in
-/-- The `j`-th piece `Δⱼ u · ∑_{|k - j| ≤ N} Δₖ v` of Bony's resonant remainder with gap `N`, as an
-`Lʳ` function (`1/r = 1/p₁ + 1/p₂`). -/
+/-- The {lean}`j`-th piece $`\Delta_j u \cdot \sum_{|k - j| \le N} \Delta_k v` of Bony's resonant
+remainder with gap {lean}`N`, as an $`L^r` function ($`1/r = 1/p_1 + 1/p_2`). -/
 def resonantTerm (N : ℕ) (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) (j : ℕ) :
     Lp F r (volume : Measure E) :=
   resonantTermₗ r N j u v
 
-/-- Unfolding `TauCeti.BesovSpace.resonantTerm`. -/
+/-- Unfolding {name}`TauCeti.BesovSpace.resonantTerm`. -/
 theorem resonantTerm_eq_smul_sum (N : ℕ) (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂)
     (j : ℕ) :
     resonantTerm r N u v j = u.block j • ∑ k ∈ Finset.Icc (j - N) (j + N), v.block k := by
@@ -133,8 +147,9 @@ theorem resonantTerm_eq_smul_sum (N : ℕ) (u : BesovSpace ℂ φ α p₁ q₁) 
     resonantTerm r N u (v₁ - v₂) j = resonantTerm r N u v₁ j - resonantTerm r N u v₂ j := by
   simp [resonantTerm]
 
-/-- **Spectral localisation of a resonant piece.** The Fourier transform of `resonantTerm r N u v j`
-vanishes outside the closed ball of radius `2 ^ j (1 + 2 ^ N) φ.rOut`. -/
+/-- *Spectral localisation of a resonant piece.* The Fourier transform of
+$`\operatorname{resonantTerm}(r, N, u, v, j)` vanishes outside the closed ball of radius
+{lean}`2 ^ j * ((1 + 2 ^ N) * φ.rOut)`. -/
 theorem isVanishingOn_fourier_resonantTerm [Fact (1 ≤ r)] (N j : ℕ)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
     IsVanishingOn (𝓕 ((resonantTerm r N u v j : Lp F r (volume : Measure E)) :
@@ -143,8 +158,9 @@ theorem isVanishingOn_fourier_resonantTerm [Fact (1 ≤ r)] (N j : ℕ)
   rw [resonantTerm_eq_smul_sum]
   exact isVanishingOn_fourier_block_smul_sum_block N j (fun _ hk ↦ (Finset.mem_Icc.1 hk).2) u v
 
-/-- Weighted `Lʳ` bound on `Δⱼ u · ∑_{k ∈ t} Δₖ v` for any window `t ⊆ [j - N, j + N]`: moving the
-dyadic weight `2 ^ (β j)` onto `k` costs at most `2 ^ (|β| (N + 1))`. -/
+/-- Weighted $`L^r` bound on $`\Delta_j u \cdot \sum_{k \in t} \Delta_k v` for any window
+$`t \subseteq [j - N, j + N]`: moving the dyadic weight $`2^{\beta j}` onto $`k` costs at most
+$`2^{|\beta| (N + 1)}`. -/
 private theorem two_rpow_mul_norm_block_smul_sum_le (N j : ℕ) {t : Finset ℕ}
     (ht : t ⊆ Finset.Icc (j - N) (j + N)) (u : BesovSpace ℂ φ α p₁ q₁)
     (v : BesovSpace F φ β p₂ q₂) :
@@ -176,7 +192,7 @@ variable {φ : ContDiffBump (0 : E)} {α β : ℝ} {p₁ p₂ r q₁ q₂ q : �
   [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
   [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [Fact (1 ≤ q)] [q₁.HolderTriple q₂ q]
 
-/-- Uniform existence and Besov bound for Bony's resonant remainder when `0 < α + β`. -/
+/-- Uniform existence and Besov bound for Bony's resonant remainder when $`0 < \alpha + \beta`. -/
 private theorem exists_resonant (N : ℕ) (α β : ℝ) (hαβ : 0 < α + β) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ q : ℝ≥0∞}
       [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
@@ -212,18 +228,18 @@ private theorem exists_resonant (N : ℕ) (α β : ℝ) (hαβ : 0 < α + β) :
     _ = C₀ * K * (2 * (N + 1 : ℕ)) * ‖u‖ * ‖v‖ := by rw [ha, hb₀]; ring
 
 variable (r q) in
-/-- **Bony's resonant remainder** (Bahouri–Chemin–Danchin, Theorem 2.85). For any gap `N : ℕ`,
-`0 < α + β`, `1/r = 1/p₁ + 1/p₂`, and `1/q = 1/q₁ + 1/q₂`, the series
-`R_N(u, v) = ∑ⱼ Δⱼ u · ∑_{|k - j| ≤ N} Δₖ v` defines a continuous bilinear map
-`B^α_{p₁,q₁} × B^β_{p₂,q₂} → B^{α + β}_{r,q}`, with operator norm bounded independently of
-`p₁, p₂, r, q₁, q₂, q`. -/
+/-- *Bony's resonant remainder* (Bahouri–Chemin–Danchin, Theorem 2.85). For any gap
+$`N : \mathbb{N}`, $`0 < \alpha + \beta`, $`1/r = 1/p_1 + 1/p_2`, and $`1/q = 1/q_1 + 1/q_2`, the
+series $`R_N(u, v) = \sum_j \Delta_j u \cdot \sum_{|k - j| \le N} \Delta_k v` defines a continuous
+bilinear map $`B^{\alpha}_{p_1,q_1} \times B^{\beta}_{p_2,q_2} \to B^{\alpha + \beta}_{r,q}`, with
+operator norm bounded independently of $`p_1, p_2, r, q_1, q_2, q`. -/
 def resonantCLM (N : ℕ) (hαβ : 0 < α + β) :
     BesovSpace ℂ φ α p₁ q₁ →L[ℂ] BesovSpace F φ β p₂ q₂ →L[ℂ] BesovSpace F φ (α + β) r q :=
   mkContinuousOfHasSum₂ (resonantTermₗ r N)
     ((exists_resonant (F := F) (φ := φ) N α β hαβ).choose_spec.2)
 
-/-- The tempered distribution of `resonantCLM r q N hαβ u v` is the sum of the resonant series
-`∑ⱼ Δⱼ u · ∑_{|k - j| ≤ N} Δₖ v`. -/
+/-- The tempered distribution of {lean}`resonantCLM r q N hαβ u v` is the sum of the resonant series
+$`\sum_j \Delta_j u \cdot \sum_{|k - j| \le N} \Delta_k v`. -/
 theorem hasSum_resonantCLM (N : ℕ) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
     HasSum (fun j ↦ ((resonantTerm r N u v j : Lp F r (volume : Measure E)) : 𝓢'(E, F)))
@@ -233,8 +249,9 @@ theorem hasSum_resonantCLM (N : ℕ) (hαβ : 0 < α + β)
     (Y := BesovSpace F φ β p₂ q₂) (r := r) (q := q) (γ := α + β) (resonantTermₗ r N)
     ((exists_resonant (F := F) (φ := φ) N α β hαβ).choose_spec.2) u v
 
-/-- **Uniform operator norm bound for `resonantCLM`.** The operator norm is bounded by a constant
-depending only on `E`, `F`, `φ`, `N`, `α` and `β`, independently of `p₁, p₂, r, q₁, q₂, q`. -/
+/-- *Uniform operator norm bound for {name}`resonantCLM`.* The operator norm is bounded by a
+constant depending only on {lean}`E`, {lean}`F`, {lean}`φ`, {lean}`N`, {lean}`α` and {lean}`β`,
+independently of $`p_1, p_2, r, q_1, q_2, q`. -/
 theorem exists_norm_resonantCLM_le (N : ℕ) (α β : ℝ) (hαβ : 0 < α + β) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ q : ℝ≥0∞}
       [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
@@ -248,8 +265,8 @@ theorem exists_norm_resonantCLM_le (N : ℕ) (α β : ℝ) (hαβ : 0 < α + β)
         (exists_resonant (F := F) (φ := φ) N α β hαβ).choose_spec.1⟩
 
 omit [Fact (1 ≤ r)] [Fact (1 ≤ q)] [q₁.HolderTriple q₂ q] in
-/-- Geometric decay bound on any partial-window resonant piece when `u ∈ B^α_{p₁,q₁}` and
-`v ∈ B^β_{p₂,q₂}`. -/
+/-- Geometric decay bound on any partial-window resonant piece when $`u \in B^{\alpha}_{p_1,q_1}`
+and $`v \in B^{\beta}_{p_2,q_2}`. -/
 private theorem norm_block_smul_sum_le_pow (N j : ℕ) {t : Finset ℕ}
     (ht : t ⊆ Finset.Icc (j - N) (j + N)) (u : BesovSpace ℂ φ α p₁ q₁)
     (v : BesovSpace F φ β p₂ q₂) :
@@ -275,8 +292,9 @@ private theorem norm_block_smul_sum_le_pow (N j : ℕ) {t : Finset ℕ}
     _ = _ := by ring
 
 omit [Fact (1 ≤ q)] [q₁.HolderTriple q₂ q] in
-/-- Quantitative `Lʳ` tail bound between the doubly-truncated resonant sum and the partial sum of
-`resonantTerm`: only indices `M - N ≤ j < M` differ, contributing `O(2 ^ (-(α + β) (M - N)))`. -/
+/-- Quantitative $`L^r` tail bound between the doubly-truncated resonant sum and the partial sum of
+{name}`resonantTerm`: only indices $`M - N \le j < M` differ, contributing
+$`O(2^{-(\alpha + \beta) (M - N)})`. -/
 private theorem norm_sum_block_smul_sum_sub_le (N M : ℕ) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
     ‖(∑ j ∈ Finset.range M, (u.block j •
@@ -315,11 +333,12 @@ private theorem norm_sum_block_smul_sum_sub_le (N M : ℕ) (hαβ : 0 < α + β)
   · have : 0 ≤ 2 * K * ρ ^ (M - N) := by positivity
     rw [nsmul_eq_mul, mul_assoc (N : ℝ)]; gcongr; rw [Nat.card_Ico]; omega
 
-/-- **Convergence of the truncated resonant sums.** For `0 < α + β`, the truncated resonant sums
-`∑_{j < M} Δⱼ u · ∑_{k < M, |k - j| ≤ N} Δₖ v` appearing in Bony's decomposition of `S_M u · S_M v`
-converge in `𝓢'(E, F)` to `(resonantCLM r q N hαβ u v).toDistr` as `M → ∞`: the inner truncation
-`k < M` affects at most the top `N` indices `M - N ≤ j < M`, whose `Lʳ` norms decay as
-`O(2^{-(α + β) M})`. -/
+/-- *Convergence of the truncated resonant sums.* For $`0 < \alpha + \beta`, the truncated resonant
+sums $`\sum_{j < M} \Delta_j u \cdot \sum_{k < M, |k - j| \le N} \Delta_k v` appearing in Bony's
+decomposition of $`S_M u \cdot S_M v` converge in $`\mathcal{S}'(E, F)` to
+{lean}`(resonantCLM r q N hαβ u v).toDistr` as $`M \to \infty`: the inner truncation $`k < M`
+affects at most the top {lean}`N` indices $`M - N \le j < M`, whose $`L^r` norms decay as
+$`O(2^{-(\alpha + \beta) M})`. -/
 theorem tendsto_sum_block_smul_sum_resonantCLM (N : ℕ) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
     Tendsto (fun M ↦ ((∑ j ∈ Finset.range M, (u.block j •
@@ -345,8 +364,8 @@ theorem tendsto_sum_block_smul_sum_resonantCLM (N : ℕ) (hαβ : 0 < α + β)
   rw [← add_zero (resonantCLM r q N hαβ u v).toDistr]
   exact (hS₁.add hdiff').congr fun M ↦ by simp
 
-/-- **Scalar symmetry of the resonant remainder.** When `F = ℂ` and `0 < α + β`, swapping the two
-factors leaves `(resonantCLM r q N hαβ u v).toDistr` unchanged. -/
+/-- *Scalar symmetry of the resonant remainder.* When $`F = \mathbb{C}` and $`0 < \alpha + \beta`,
+swapping the two factors leaves {lean}`(resonantCLM r q N hαβ u v).toDistr` unchanged. -/
 theorem toDistr_resonantCLM_comm (N : ℕ) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace ℂ φ β p₂ q₂) :
     (resonantCLM r q N hαβ u v).toDistr =
@@ -376,8 +395,9 @@ variable {φ : ContDiffBump (0 : E)} {α β : ℝ} {p₁ p₂ r q₁ q₂ q : �
   [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
   [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [Fact (1 ≤ q)]
 
-/-- **Same-frequency resonant term carries the product.** When `u` and `v` are both carried by the
-single dyadic block `j₀`, `R_N(u, v)` equals `Δ_{j₀} u · Δ_{j₀} v`. -/
+/-- *Same-frequency resonant term carries the product.* When {lean}`u` and {lean}`v` are both
+carried by the single dyadic block {lean}`j₀`, $`R_N(u, v)` equals
+$`\Delta_{j_0} u \cdot \Delta_{j_0} v`. -/
 theorem toDistr_resonantCLM_of_block_eq_zero [q₁.HolderTriple q₂ q] (N : ℕ) (hαβ : 0 < α + β)
     {j₀ : ℕ} {u : BesovSpace ℂ φ α p₁ q₁} {v : BesovSpace F φ β p₂ q₂}
     (hu : ∀ k ≠ j₀, u.block k = 0) (hv : ∀ k ≠ j₀, v.block k = 0) :
@@ -394,8 +414,8 @@ section One
 variable {φ : ContDiffBump (0 : E)} {α β : ℝ} {p₁ p₂ q₁ q₂ q : ℝ≥0∞}
   [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [Fact (1 ≤ q)]
 
-/-- **Resonant remainder with `1` on the left.** Only the `j = 0` term survives, giving
-`R_N(1, v) = ∑_{k ≤ N} Δₖ v = S_{N + 1} v` (at `N = 1`, `Δ₀ v + Δ₁ v`). -/
+/-- *Resonant remainder with $`1` on the left.* Only the $`j = 0` term survives, giving
+$`R_N(1, v) = \sum_{k \le N} \Delta_k v = S_{N + 1} v` (at $`N = 1`, $`\Delta_0 v + \Delta_1 v`). -/
 @[simp]
 theorem toDistr_resonantCLM_one_left [q₁.HolderTriple q₂ q] (N : ℕ) (hαβ : 0 < α + β)
     (v : BesovSpace F φ β p₂ q₂) :
@@ -405,7 +425,7 @@ theorem toDistr_resonantCLM_one_left [q₁.HolderTriple q₂ q] (N : ℕ) (hαβ
     (by simpa [resonantTerm_eq_smul_sum, coe_lowPass, littlewoodPaleyLowPass_apply] using
       hasSum_block_smul_sum_block_of_toDistr_eq_volume toDistr_one N v)
 
-/-- **Resonant remainder with `1` on the right (`F = ℂ`).** -/
+/-- *Resonant remainder with $`1` on the right ($`F = \mathbb{C}`).* -/
 @[simp]
 theorem toDistr_resonantCLM_one_right [q₁.HolderTriple q₂ q] (N : ℕ) (hαβ : 0 < α + β)
     (u : BesovSpace ℂ φ α p₁ q₁) :

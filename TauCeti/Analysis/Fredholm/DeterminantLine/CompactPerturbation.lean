@@ -11,80 +11,85 @@ public import TauCeti.Analysis.Fredholm.DeterminantLine.Homotopy
 import TauCeti.Analysis.Fredholm.DeterminantLine.Naturality
 import TauCeti.LinearAlgebra.Ray
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical orientations of compact perturbations of complex-linear Fredholm operators
 
 The linearized operator of a pseudoholomorphic sphere, of a component of a nodal curve, or of the
-normal directions at a node is a real Cauchy–Riemann operator: a complex-linear operator plus a
-term of order zero, which is compact between the relevant Sobolev spaces. Its determinant line
-`det (ker T) ⊗ (det (F ⧸ range T))^*` is oriented by deforming the operator to its complex-linear
-part, whose determinant line carries the complex orientation
-(`LinearMap.IsComplexPositiveDetLine`), and transporting that orientation back along the
-deformation (`TauCeti.detLineOrientationTransport`). This file constructs this canonical
+normal directions at a node is a real Cauchy–Riemann operator: a complex-linear operator plus a term
+of order zero, which is compact between the relevant Sobolev spaces. Its determinant line
+$`\det(\ker T) \otimes (\det(F / \operatorname{range} T))^*` is oriented by deforming the operator
+to its complex-linear part, whose determinant line carries the complex orientation
+({name}`LinearMap.IsComplexPositiveDetLine`), and transporting that orientation back along the
+deformation ({name}`TauCeti.detLineOrientationTransport`). This file constructs this canonical
 orientation and proves that it does not depend on the choices made.
 
 The spaces are real Banach spaces on which the complex numbers act compatibly with the real
 scalars, and a complex-linear operator counts as Fredholm when its underlying real operator is.
-The complex structures need not come from complex norms: multiplication by `i` on Sobolev sections
+The complex structures need not come from complex norms: multiplication by $`i` on Sobolev sections
 of a complex vector bundle, whose norms are built from real components, is continuous but need not
 be an isometry.
 
-* **Complex orientations.** The complex orientation of a complex-linear Fredholm operator
-  (`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`) is carried to the complex
+* *Complex orientations.* The complex orientation of a complex-linear Fredholm operator
+  ({name}`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`) is carried to the complex
   orientation by orientation transport along any path of complex-linear Fredholm operators
-  (`TauCeti.detLineOrientationTransport_complexDetLineOrientation`, in
-  `TauCeti.Analysis.Fredholm.DeterminantLine.Complex`).
-* **The canonical orientation.** For a complex-linear Fredholm operator `A` and a compact
-  real-linear `K`, the operators `A + t K`, `0 ≤ t ≤ 1`, are Fredholm. The canonical orientation
-  of the determinant line of `A + K`
-  (`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`) is the complex orientation of
-  `A` (`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`) transported along this path. For
-  `K = 0` it is the complex orientation of `A`
-  (`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_zero`).
-* **Families.** Along a path `x ↦ A x + K x` of such operators, with `A` and `K` continuous,
-  orientation transport carries the canonical orientation at one end to the canonical orientation
-  at the other (`TauCeti.detLineOrientationTransport_canonicalDetLineOrientation`). The proof
-  transports around the rectangle `(x, t) ↦ A x + t K x`: its bottom edge is a path of
+  ({name}`TauCeti.detLineOrientationTransport_complexDetLineOrientation`, in
+  {module}`TauCeti.Analysis.Fredholm.DeterminantLine.Complex`).
+* *The canonical orientation.* For a complex-linear Fredholm operator $`A` and a compact real-linear
+  $`K`, the operators $`A + t K`, $`0 \le t \le 1`, are Fredholm. The canonical orientation of the
+  determinant line of $`A + K`
+  ({forward}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`) is the complex orientation
+  of $`A` ({name}`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`) transported along this
+  path. For $`K = 0` it is the complex orientation of $`A`
+  ({forward}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_zero`).
+* *Families.* Along a path $`x \mapsto A x + K x` of such operators, with $`A` and $`K` continuous,
+  orientation transport carries the canonical orientation at one end to the canonical orientation at
+  the other ({forward}`TauCeti.detLineOrientationTransport_canonicalDetLineOrientation`). The proof
+  transports around the rectangle $`(x, t) \mapsto A x + t K x`: its bottom edge is a path of
   complex-linear operators, along which complex orientations are transported to complex
   orientations, and transport around a rectangle commutes
-  (`TauCeti.detLineOrientationTransport_comm`).
-* **Independence of the splitting.** An operator may be written as a complex-linear Fredholm
+  ({name}`TauCeti.detLineOrientationTransport_comm`).
+* *Independence of the splitting.* An operator may be written as a complex-linear Fredholm
   operator plus a compact operator in many ways. All of them give the same canonical orientation
-  (`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`): two splittings
-  `A + K = A' + K'` are joined by the path of splittings `A + s (A' - A)`, `K + s (K' - K)`, along
+  ({forward}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`): two splittings
+  $`A + K = A' + K'` are joined by the path of splittings $`A + s(A' - A)`, $`K + s(K' - K)`, along
   which the operator itself is constant.
-* **Conjugation.** Real isomorphisms anticommuting with multiplication by `i` which conjugate `A`
-  to `A'` and `A + K` to `A' + K'` carry the canonical orientation of `A + K` to
-  `(-1) ^ (dim_ℂ ker A + dim_ℂ coker A)` times that of `A' + K'`
-  (`map_detLineCongr_canonicalDetLineOrientation_eq_neg_one_pow_smul`, in the namespace
-  `ContinuousLinearMap.IsFredholm`). They carry the complex orientation of `A` to that of `A'` up
-  to the same sign (`map_detLineCongr_complexDetLineOrientation_eq_neg_one_pow_smul`), and they
-  conjugate the segment `A + t K` to the segment `A' + t K'`
-  (`ContinuousLinearMap.add_smul_comp_eq_comp_add_smul`), along which orientation transport is
-  natural (`TauCeti.detLineOrientationTransport_map_detLineCongr`).
+* *Conjugation.* Real isomorphisms anticommuting with multiplication by $`i` which conjugate $`A` to
+  $`A'` and $`A + K` to $`A' + K'` carry the canonical orientation of $`A + K` to
+  $`(-1)^{\dim_{\mathbb{C}} \ker A + \dim_{\mathbb{C}} \operatorname{coker} A}` times that of
+  $`A' + K'`
+  ({forward (full := ContinuousLinearMap.IsFredholm.map_detLineCongr_canonicalDetLineOrientation_eq_neg_one_pow_smul)}`map_detLineCongr_canonicalDetLineOrientation_eq_neg_one_pow_smul`,
+  in the namespace {name}`ContinuousLinearMap.IsFredholm`). They carry the complex orientation of
+  $`A` to that of $`A'` up to the same sign
+  ({name (full := ContinuousLinearMap.IsFredholm.map_detLineCongr_complexDetLineOrientation_eq_neg_one_pow_smul)}`map_detLineCongr_complexDetLineOrientation_eq_neg_one_pow_smul`),
+  and they conjugate the segment $`A + t K` to the segment $`A' + t K'`
+  ({name}`ContinuousLinearMap.add_smul_comp_eq_comp_add_smul`), along which orientation transport is
+  natural ({name}`TauCeti.detLineOrientationTransport_map_detLineCongr`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`: the canonical orientation of the
-  determinant line of a complex-linear Fredholm operator plus a compact operator.
+* {forward}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`: the canonical orientation
+  of the determinant line of a complex-linear Fredholm operator plus a compact operator.
 
 ## Main results
 
-* `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_eq_map`: the canonical orientation
-  read along any path pointwise equal to the segment `t ↦ A + t K`.
-* `TauCeti.detLineOrientationTransport_canonicalDetLineOrientation`: transport along paths of
-  compact perturbations preserves canonical orientations.
-* `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`: the canonical orientation does
-  not depend on the splitting into a complex-linear and a compact part.
-* `ContinuousLinearMap.IsFredholm.map_detLineCongr_canonicalDetLineOrientation_eq_neg_one_pow_smul`:
+* {forward}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_eq_map`: the canonical
+  orientation read along any path pointwise equal to the segment $`t \mapsto A + t K`.
+* {forward}`TauCeti.detLineOrientationTransport_canonicalDetLineOrientation`: transport along paths
+  of compact perturbations preserves canonical orientations.
+* {forward}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`: the canonical
+  orientation does not depend on the splitting into a complex-linear and a compact part.
+* {forward}`ContinuousLinearMap.IsFredholm.map_detLineCongr_canonicalDetLineOrientation_eq_neg_one_pow_smul`:
   conjugate-linear isomorphisms carry canonical orientations to canonical orientations up to the
-  sign `(-1) ^ ind_ℂ`.
+  sign $`(-1)^{\operatorname{ind}_{\mathbb{C}}}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 3.1 (the orientation of the moduli space of
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 3.1 (the orientation of the moduli space of
   simple spheres through the complex-linear part of real Cauchy–Riemann operators) and
   Appendix A.2 (determinant line bundles).
 -/
@@ -103,18 +108,18 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [IsScalarTower ℝ ℂ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] [Module ℂ F]
   [IsScalarTower ℝ ℂ F] {A : E →L[ℂ] F} {K : E →L[ℝ] F}
 
-/-- The operators `A + t K` on the segment from a complex-linear operator `A`, Fredholm as a real
-operator, to a compact perturbation `A + K` are Fredholm. -/
+/-- The operators $`A + t K` on the segment from a complex-linear operator {lean}`A`, Fredholm as a
+real operator, to a compact perturbation $`A + K` are Fredholm. -/
 theorem restrictScalars_add_smul_of_isCompactOperator (hA : IsFredholm (A.restrictScalars ℝ))
     (hK : IsCompactOperator K) (t : ℝ) : IsFredholm (A.restrictScalars ℝ + t • K) :=
   hA.add_of_isCompactOperator (by simpa using hK.smul t)
 
-/-- The **canonical orientation** of the determinant line of `A + K`, for a complex-linear
-Fredholm operator `A` and a compact real-linear operator `K`: the complex orientation of `A`
-(`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`) transported along the path of
-Fredholm operators `A + t K`, `0 ≤ t ≤ 1` (`TauCeti.detLineOrientationTransport`). It depends only
-on the operator `A + K`, not on its splitting
-(`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`). -/
+/-- The *canonical orientation* of the determinant line of $`A + K`, for a complex-linear Fredholm
+operator {lean}`A` and a compact real-linear operator {lean}`K`: the complex orientation of
+{lean}`A` ({name}`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`) transported along the
+path of Fredholm operators $`A + t K`, $`0 \le t \le 1`
+({name}`TauCeti.detLineOrientationTransport`). It depends only on the operator $`A + K`, not on its
+splitting ({forward}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`). -/
 def canonicalDetLineOrientation (hA : IsFredholm (A.restrictScalars ℝ)) (hK : IsCompactOperator K) :
     Module.Ray ℝ ((A.restrictScalars ℝ + K : E →L[ℝ] F) : E →ₗ[ℝ] F).detLine :=
   Module.Ray.map (LinearMap.detLineCongrOfEq (by simp only [one_smul]))
@@ -124,9 +129,9 @@ def canonicalDetLineOrientation (hA : IsFredholm (A.restrictScalars ℝ)) (hK : 
       (Module.Ray.map (LinearMap.detLineCongrOfEq (by simp only [zero_smul, add_zero]))
         hA.complexDetLineOrientation))
 
-/-- The defining formula of `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`: the
-complex orientation of `A`, carried to the determinant line of `A + 0 K`, transported along
-`t ↦ A + t K` from `0` to `1`, and carried from `A + 1 K` to `A + K`. -/
+/-- The defining formula of {name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`: the
+complex orientation of {lean}`A`, carried to the determinant line of $`A + 0 K`, transported along
+$`t \mapsto A + t K` from $`0` to $`1`, and carried from $`A + 1 K` to $`A + K`. -/
 theorem canonicalDetLineOrientation_def (hA : IsFredholm (A.restrictScalars ℝ))
     (hK : IsCompactOperator K) :
     hA.canonicalDetLineOrientation hK =
@@ -138,8 +143,8 @@ theorem canonicalDetLineOrientation_def (hA : IsFredholm (A.restrictScalars ℝ)
             hA.complexDetLineOrientation)) := by
   rw [canonicalDetLineOrientation]
 
-/-- The canonical orientation of `A + K` is the complex orientation of `A` transported along any
-path `P` which is pointwise equal to the segment `t ↦ A + t K`. -/
+/-- The canonical orientation of $`A + K` is the complex orientation of {lean}`A` transported along
+any path {lean}`P` which is pointwise equal to the segment $`t \mapsto A + t K`. -/
 theorem canonicalDetLineOrientation_eq_map (hA : IsFredholm (A.restrictScalars ℝ))
     (hK : IsCompactOperator K) {P : ℝ → E →L[ℝ] F} (hP : ∀ t, P t = A.restrictScalars ℝ + t • K)
     (hPc : ContinuousOn P (uIcc 0 1)) (hPF : ∀ t ∈ uIcc (0 : ℝ) 1, IsFredholm (P t)) :
@@ -159,11 +164,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [IsScalarTower ℝ ℂ E] [ContinuousConstSMul ℂ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [CompleteSpace F] [Module ℂ F] [IsScalarTower ℝ ℂ F]
 
-/-- **Transport preserves canonical orientations.** Let `A` be a path of complex-linear operators,
-Fredholm and continuous as real operators between `a` and `b`, and `K` a path of compact
-real-linear operators, continuous between `a` and `b`.
-Orientation transport along the path `A + K` carries the canonical orientation of `A a + K a` to
-the canonical orientation of `A b + K b`. -/
+/-- *Transport preserves canonical orientations.* Let {lean}`A` be a path of complex-linear
+operators, Fredholm and continuous as real operators between {lean}`a` and {lean}`b`, and {lean}`K`
+a path of compact real-linear operators, continuous between {lean}`a` and {lean}`b`. Orientation
+transport along the path $`A + K` carries the canonical orientation of $`A(a) + K(a)` to the
+canonical orientation of $`A(b) + K(b)`. -/
 theorem detLineOrientationTransport_canonicalDetLineOrientation {A : ℝ → E →L[ℂ] F}
     {K : ℝ → E →L[ℝ] F} {a b : ℝ} (hA : ContinuousOn (fun x ↦ (A x).restrictScalars ℝ) (uIcc a b))
     (hK : ContinuousOn K (uIcc a b)) (hAF : ∀ x ∈ uIcc a b, IsFredholm ((A x).restrictScalars ℝ))
@@ -252,8 +257,8 @@ theorem canonicalDetLineOrientation_zero (hA : IsFredholm (A.restrictScalars ℝ
     _ = _ := LinearMap.map_detLineCongrOfEq_map_detLineCongrOfEq _ _ _
 
 omit [CompleteSpace E] [CompleteSpace F] [ContinuousConstSMul ℂ E] in
-/-- Two splittings `A + K = A' + K'` into complex-linear and real-linear parts differ by
-`A' - A = K - K'`. -/
+/-- Two splittings $`A + K = A' + K'` into complex-linear and real-linear parts differ by
+$`A' - A = K - K'`. -/
 private theorem sub_eq_sub_of_restrictScalars_add_eq {A' : E →L[ℂ] F} {K K' : E →L[ℝ] F}
     (h : A.restrictScalars ℝ + K = A'.restrictScalars ℝ + K') (v : E) :
     A' v - A v = K v - K' v := by
@@ -261,10 +266,10 @@ private theorem sub_eq_sub_of_restrictScalars_add_eq {A' : E →L[ℂ] F} {K K' 
   simp only [add_apply, coe_restrictScalars'] at hv
   linear_combination (norm := module) (-1 : ℝ) • hv
 
-/-- **The canonical orientation does not depend on the splitting.** If `A + K = A' + K'` for
-complex-linear Fredholm operators `A`, `A'` and compact real-linear operators `K`, `K'`, the
-canonical orientations of the two splittings agree, once the determinant lines of the equal
-operators are identified. -/
+/-- *The canonical orientation does not depend on the splitting.* If $`A + K = A' + K'` for
+complex-linear Fredholm operators {lean}`A`, {lean}`A'` and compact real-linear operators {lean}`K`,
+{lean}`K'`, the canonical orientations of the two splittings agree, once the determinant lines of
+the equal operators are identified. -/
 theorem canonicalDetLineOrientation_congr {A' : E →L[ℂ] F} {K K' : E →L[ℝ] F}
     (hA : IsFredholm (A.restrictScalars ℝ)) (hK : IsCompactOperator K)
     (hA' : IsFredholm (A'.restrictScalars ℝ)) (hK' : IsCompactOperator K')
@@ -328,13 +333,14 @@ variable {E' F' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteS
   [Module ℂ F'] [IsScalarTower ℝ ℂ F'] {A' : E' →L[ℂ] F'} {K : E →L[ℝ] F} {K' : E' →L[ℝ] F'}
 
 omit [ContinuousConstSMul ℂ E] in
-/-- **Conjugate-linear transport of canonical orientations.** Let real isomorphisms `e₁ : E ≃ E'`
-and `e₂ : F ≃ F'` anticommute with multiplication by `i`, that is, be conjugate linear, and
-conjugate the complex-linear operator `A` to `A'` and its compact perturbation `A + K` to
-`A' + K'`. Transport along the commuting square `(A' + K') ∘ e₁ = e₂ ∘ (A + K)`
-(`LinearMap.detLineCongr`) carries the canonical orientation of `A + K` to `(-1) ^ (k + c)` times
-the canonical orientation of `A' + K'`, where `k` and `c` are the complex dimensions of the kernel
-and the cokernel of `A`. The sign is `(-1)` to the complex index of `A`, which is that of `A + K`.
+/-- *Conjugate-linear transport of canonical orientations.* Let real isomorphisms
+$`e_1 : E \simeq E'` and $`e_2 : F \simeq F'` anticommute with multiplication by $`i`, that is, be
+conjugate linear, and conjugate the complex-linear operator {lean}`A` to {lean}`A'` and its compact
+perturbation $`A + K` to $`A' + K'`. Transport along the commuting square
+$`(A' + K') \circ e_1 = e_2 \circ (A + K)` ({name}`LinearMap.detLineCongr`) carries the canonical
+orientation of $`A + K` to $`(-1)^{k + c}` times the canonical orientation of $`A' + K'`, where $`k`
+and $`c` are the complex dimensions of the kernel and the cokernel of {lean}`A`. The sign is $`(-1)`
+to the complex index of {lean}`A`, which is that of $`A + K`.
 -/
 theorem map_detLineCongr_canonicalDetLineOrientation_eq_neg_one_pow_smul
     (hA : IsFredholm (A.restrictScalars ℝ)) (hK : IsCompactOperator K)

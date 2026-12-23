@@ -16,56 +16,63 @@ import TauCeti.Analysis.SumIntegralComparisons.Dyadic
 import TauCeti.Basic.ENNReal.Real
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marchaud's inequality
 
 Marchaud's inequality bounds a modulus of smoothness of low order by an integral of a modulus of
-higher order: for orders `1 ≤ k ≤ r`, an exponent `p` and `ρ = min 1 p`,
+higher order: for orders $`1 \le k \le r`, an exponent $`p` and $`\rho = \min 1 p`,
 
-`ω_k(f, t)_p ^ ρ ≤ C t ^ (k ρ) ∫_t^∞ (u ^ (-k) ω_r(f, u)_p) ^ ρ du / u`
+$`\omega_k(f, t)_p^{\rho} \le C t^{k \rho} \int_t^{\infty} (u^{-k} \omega_r(f, u)_p)^{\rho} du / u`
 
-whenever `‖f‖_p < ∞`, for a translation-invariant measure on a normed additive group and functions
-with values in a real normed space. The constant is explicit,
-`C = 2 · 2 ^ (k ρ) (2 ^ r (1 - 2 ^ (-ρ))⁻¹) ^ (r - k)`; it depends on `k`, `r` and `ρ` only. It is
-the converse, up to the integral, of the bound `ω_r(f, t)_p ^ ρ ≤ 2 ^ (r - k) ω_k(f, t)_p ^ ρ`, and
-the main tool for comparing Besov quasi-norms built from moduli of different orders.
+whenever $`\|f\|_p < \infty`, for a translation-invariant measure on a normed additive group and
+functions with values in a real normed space. The constant is explicit,
+$`C = 2 \cdot 2^{k \rho} (2^r (1 - 2^{-\rho})^{-1})^{r - k}`; it depends on $`k`, $`r` and $`\rho`
+only. It is the converse, up to the integral, of the bound
+$`\omega_r(f, t)_p^{\rho} \le 2^{r - k} \omega_k(f, t)_p^{\rho}`, and the main tool for comparing
+Besov quasi-norms built from moduli of different orders.
 
-The proof rests on the identity `Δ_h = 2⁻¹ Δ_{2h} - 2⁻¹ Δ_h²`, which gives the doubling bound
-`ω_k(f, t)_p ^ ρ ≤ 2 ^ (-k ρ) ω_k(f, 2 t)_p ^ ρ + 2 ^ k ω_{k+1}(f, t)_p ^ ρ`. Iterated over the
-dyadic radii `2 ^ m t`, `m < N`, and closed off by `ω_k(f, s)_p ^ ρ ≤ 2 ^ k ‖f‖_p ^ ρ`, it bounds
-`ω_k` by `ω_{k+1}`; an induction on `r - k` gives, for `k < r`, the discrete form
+The proof rests on the identity $`\Delta_h = 2^{-1} \Delta_{2h} - 2^{-1} \Delta_h^2`, which gives
+the doubling bound
+$`\omega_k(f, t)_p^{\rho} \le 2^{-k \rho} \omega_k(f, 2 t)_p^{\rho} + 2^k \omega_{k+1}(f, t)_p^{\rho}`.
+Iterated over the dyadic radii $`2^m t`, $`m < N`, and closed off by
+$`\omega_k(f, s)_p^{\rho} \le 2^k \|f\|_p^{\rho}`, it bounds $`\omega_k` by $`\omega_{k+1}`; an
+induction on $`r - k` gives, for $`k < r`, the discrete form
 
-`ω_k(f, t)_p ^ ρ ≤ C (2 ^ (-N k ρ) ‖f‖_p ^ ρ + ∑_{m < N} 2 ^ (-m k ρ) ω_r(f, 2^m t)_p ^ ρ)`
+$`\omega_k(f, t)_p^{\rho} \le C \left(2^{-N k \rho} \|f\|_p^{\rho} + \sum_{m < N} 2^{-m k \rho} \omega_r(f, 2^m t)_p^{\rho}\right)`
 
-for every `N`. Letting `N → ∞` removes the norm term, and comparing the dyadic sum with the
-integral (each `ω_r(f, ·)_p` is monotone, so `Monotone.sum_rpow_le_lintegral_Ioc` applies) gives
-the integral form. Keeping `N` finite with
-`2 ^ N t ≤ 1` gives instead the form with an integral over `[t, 1]` and an added term
-`C t ^ (k ρ) ‖f‖_p ^ ρ`, which is the natural one on the torus, where steps have norm at most
-`1 / 2`. For `1 ≤ p` all bounds hold with `ρ = 1`; for `p < 1` they are stated for `ρ`-th powers,
-the form in which the `ρ`-triangle inequality of `Lᵖ` lets them be summed.
+for every $`N`. Letting $`N \to \infty` removes the norm term, and comparing the dyadic sum with the
+integral (each $`\omega_r(f, \cdot)_p` is monotone, so {name}`Monotone.sum_rpow_le_lintegral_Ioc`
+applies) gives the integral form. Keeping $`N` finite with $`2^N t \le 1` gives instead the form
+with an integral over $`[t, 1]` and an added term $`C t^{k \rho} \|f\|_p^{\rho}`, which is the
+natural one on the torus, where steps have norm at most $`1 / 2`. For $`1 \le p` all bounds hold
+with $`\rho = 1`; for $`p < 1` they are stated for $`\rho`-th powers, the form in which the
+$`\rho`-triangle inequality of $`L^p` lets them be summed.
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_fwdDiff_iter_rpow_min_le_two_nsmul_add` and
-  `MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_two_mul_add`: the doubling bound, for one
-  difference and for the modulus.
-* `MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_sum`: the discrete form with `N` steps,
-  for `k < r`.
-* `MeasureTheory.Measure.two_pow_mul_modulusOfSmoothness_rpow_min_le_sum`: the same at the dyadic
-  radius `2 ^ (-n)` with `n` steps, weighted by `2 ^ (n k)`, which bounds the terms of dyadic
-  Besov-type quasi-norms of order `k` by those of order `r`.
-* `MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_tsum`: the discrete form with all steps,
-  for `‖f‖_p < ∞` and `k ≥ 1`.
-* `MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_lintegral_Ioi`: **Marchaud's inequality**.
-* `MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_lintegral_Ioc`: Marchaud's inequality
-  with the integral over `[t, 1]` and the norm term, for every `f` and `k < r`.
+* {forward}`TauCeti.eLpNorm_fwdDiff_iter_rpow_min_le_two_nsmul_add` and
+  {forward}`MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_two_mul_add`: the doubling bound,
+  for one difference and for the modulus.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_sum`: the discrete form with $`N`
+  steps, for $`k < r`.
+* {forward}`MeasureTheory.Measure.two_pow_mul_modulusOfSmoothness_rpow_min_le_sum`: the same at the
+  dyadic radius $`2^{-n}` with $`n` steps, weighted by $`2^{n k}`, which bounds the terms of dyadic
+  Besov-type quasi-norms of order $`k` by those of order $`r`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_tsum`: the discrete form with all
+  steps, for $`\|f\|_p < \infty` and $`k \ge 1`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_lintegral_Ioi`: *Marchaud's
+  inequality*.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_lintegral_Ioc`: Marchaud's
+  inequality with the integral over $`[t, 1]` and the norm term, for every $`f` and $`k < r`.
 
 ## References
 
-* R. A. DeVore, G. G. Lorentz, *Constructive Approximation*, Chapter 2, §8, Theorem 8.1.
-* Yu. Kolomoitsev, S. Tikhonov, *Properties of moduli of smoothness in `L_p(ℝ^d)`*,
+* R. A. DeVore, G. G. Lorentz, _Constructive Approximation_, Chapter 2, §8, Theorem 8.1.
+* Yu. Kolomoitsev, S. Tikhonov, _Properties of moduli of smoothness in $`L_p(\mathbb{R}^d)`_,
   J. Approx. Theory 257 (2020), Property 7 and Remark 2.
 -/
 
@@ -84,9 +91,9 @@ variable {G F : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd G]
 
 open MeasureTheory
 
-/-- **Doubling the step of a difference**: for a translation-invariant measure and
-`ρ = min 1 p`,
-`‖Δ_h^j g‖_p ^ ρ ≤ 2 ^ (-j ρ) ‖Δ_{2h}^j g‖_p ^ ρ + 2 ^ j ‖Δ_h^{j+1} g‖_p ^ ρ`. -/
+/-- *Doubling the step of a difference*: for a translation-invariant measure and $`\rho = \min 1 p`,
+$`\|\Delta_h^j g\|_p^{\rho} \le 2^{-j \rho} \|\Delta_{2h}^j g\|_p^{\rho} + 2^j \|\Delta_h^{j+1} g\|_p^{\rho}`.
+-/
 theorem eLpNorm_fwdDiff_iter_rpow_min_le_two_nsmul_add (g : G → F) (h : G) (j : ℕ) :
     eLpNorm (Δ_[h]^[j] g) p μ ^ (min 1 p).toReal ≤
       ((2⁻¹ : ℝ≥0∞) ^ (min 1 p).toReal) ^ j *
@@ -140,8 +147,8 @@ theorem eLpNorm_fwdDiff_iter_rpow_min_le_two_nsmul_add (g : G → F) (h : G) (j 
                 exact pow_le_one₀ bot_le ha
             _ = 2 ^ (j + 1) := by ring
 
-/-- For `0 < t < 1` there is a number `N` of dyadic steps with `2 ^ N t ≤ 1` whose weight
-`2 ^ (-N k ρ)` is at most `(2 t) ^ (k ρ)`. -/
+/-- For $`0 < t < 1` there is a number $`N` of dyadic steps with $`2^N t \le 1` whose weight
+$`2^{-N k \rho}` is at most $`(2 t)^{k \rho}`. -/
 private theorem exists_two_pow_mul_le_one_and_pow_le {t : ℝ} (ht : 0 < t) (ht1 : t < 1) (k : ℕ)
     {ρ : ℝ} (hρ : 0 ≤ ρ) :
     ∃ N : ℕ, 2 ^ N * t ≤ 1 ∧
@@ -170,8 +177,10 @@ variable {G F : Type*} [NormedAddCommGroup G] [MeasurableSpace G] [MeasurableAdd
 
 variable (f : G → F)
 
-/-- **Doubling the radius of the modulus**: for a translation-invariant measure and
-`ρ = min 1 p`, `ω_k(f, t)_p ^ ρ ≤ 2 ^ (-k ρ) ω_k(f, 2 t)_p ^ ρ + 2 ^ k ω_{k+1}(f, t)_p ^ ρ`. -/
+/-- *Doubling the radius of the modulus*: for a translation-invariant measure and
+$`\rho = \min 1 p`,
+$`\omega_k(f, t)_p^{\rho} \le 2^{-k \rho} \omega_k(f, 2 t)_p^{\rho} + 2^k \omega_{k+1}(f, t)_p^{\rho}`.
+-/
 theorem modulusOfSmoothness_rpow_min_le_two_mul_add (k : ℕ) (t : ℝ) :
     μ.modulusOfSmoothness p k f t ^ (min 1 p).toReal ≤
       ((2⁻¹ : ℝ≥0∞) ^ (min 1 p).toReal) ^ k *
@@ -188,8 +197,9 @@ theorem modulusOfSmoothness_rpow_min_le_two_mul_add (k : ℕ) (t : ℝ) :
   · exact eLpNorm_fwdDiff_iter_le_modulusOfSmoothness h2
   · exact eLpNorm_fwdDiff_iter_le_modulusOfSmoothness hh
 
-/-- The doubling bound iterated `N` times and closed off by `ω_k(f, s)_p ^ ρ ≤ 2 ^ k ‖f‖_p ^ ρ`:
-`ω_k(f, t)_p ^ ρ ≤ 2 ^ k (2 ^ (-N k ρ) ‖f‖_p ^ ρ + ∑_{j < N} 2 ^ (-j k ρ) ω_{k+1}(f, 2^j t)_p ^ ρ)`.
+/-- The doubling bound iterated {lean}`N` times and closed off by
+$`\omega_k(f, s)_p^{\rho} \le 2^k \|f\|_p^{\rho}`:
+$`\omega_k(f, t)_p^{\rho} \le 2^k \left(2^{-N k \rho} \|f\|_p^{\rho} + \sum_{j < N} 2^{-j k \rho} \omega_{k+1}(f, 2^j t)_p^{\rho}\right)`.
 -/
 private theorem modulusOfSmoothness_rpow_min_le_succ (k N : ℕ) (t : ℝ) :
     μ.modulusOfSmoothness p k f t ^ (min 1 p).toReal ≤
@@ -229,7 +239,7 @@ private theorem modulusOfSmoothness_rpow_min_le_succ (k N : ℕ) (t : ℝ) :
     _ = 2 ^ k * (a ^ (N * k) * eLpNorm f p μ ^ ρ) := by ring
 
 /-- The weights of the norm terms in the induction behind Marchaud's inequality:
-`∑_{j < N} a ^ (j k) a ^ ((N - j) (k + 1)) ≤ (1 - a)⁻¹ a ^ (N k)`. -/
+$`\sum_{j < N} a^{j k} a^{(N - j) (k + 1)} \le (1 - a)^{-1} a^{N k}`. -/
 private theorem sum_pow_mul_pow_sub_le (a : ℝ≥0∞) (k N : ℕ) :
     ∑ j ∈ range N, a ^ (j * k) * a ^ ((N - j) * (k + 1)) ≤ (1 - a)⁻¹ * a ^ (N * k) := by
   calc ∑ j ∈ range N, a ^ (j * k) * a ^ ((N - j) * (k + 1))
@@ -245,8 +255,8 @@ private theorem sum_pow_mul_pow_sub_le (a : ℝ≥0∞) (k N : ℕ) :
           (ENNReal.sum_range_pow_sub_le_inv_one_sub a N)
 
 /-- The weights of the modulus terms in the induction behind Marchaud's inequality: regrouping a
-double sum by `m = i + j`,
-`∑_{j < N} a ^ (j k) ∑_{i < N - j} a ^ (i (k + 1)) w(i + j) ≤ (1 - a)⁻¹ ∑_{m < N} a ^ (m k) w(m)`.
+double sum by $`m = i + j`,
+$`\sum_{j < N} a^{j k} \sum_{i < N - j} a^{i (k + 1)} w(i + j) \le (1 - a)^{-1} \sum_{m < N} a^{m k} w(m)`.
 -/
 private theorem sum_pow_mul_sum_pow_mul_le (a : ℝ≥0∞) (k N : ℕ) (w : ℕ → ℝ≥0∞) :
     ∑ j ∈ range N, a ^ (j * k) * ∑ i ∈ range (N - j), a ^ (i * (k + 1)) * w (i + j) ≤
@@ -266,14 +276,14 @@ private theorem sum_pow_mul_sum_pow_mul_le (a : ℝ≥0∞) (k N : ℕ) (w : ℕ
         exact ENNReal.sum_range_pow_sub_le_inv_one_sub a m
 
 /-- The constant in the induction behind Marchaud's inequality:
-`2 ^ k (1 + C g) ≤ 2 ^ r g C` for `k < r` and `C, g ≥ 1`. -/
+{lean}`2 ^ k * (1 + C * g) ≤ 2 ^ r * g * C` for $`k < r` and $`C, g \ge 1`. -/
 private theorem two_pow_mul_one_add_mul_le {k r : ℕ} (hkr : k < r) {C g : ℝ≥0∞} (hC : 1 ≤ C)
     (hg : 1 ≤ g) : 2 ^ k * (1 + C * g) ≤ 2 ^ r * g * C := by
   calc 2 ^ k * (1 + C * g) ≤ 2 ^ k * (C * g + C * g) := by gcongr; exact one_le_mul hC hg
     _ = 2 ^ (k + 1) * g * C := by ring
     _ ≤ 2 ^ r * g * C := by gcongr; exacts [one_le_two, hkr]
 
-/-- The induction behind Marchaud's inequality, on the gap `d + 1 = r - k` between the orders. -/
+/-- The induction behind Marchaud's inequality, on the gap $`d + 1 = r - k` between the orders. -/
 private theorem modulusOfSmoothness_rpow_min_le_sum_aux (r : ℕ) :
     ∀ d k : ℕ, k + d + 1 = r → ∀ (N : ℕ) (t : ℝ),
       μ.modulusOfSmoothness p k f t ^ (min 1 p).toReal ≤
@@ -331,10 +341,10 @@ private theorem modulusOfSmoothness_rpow_min_le_sum_aux (r : ℕ) :
           gcongr ?_ * _
           exact two_pow_mul_one_add_mul_le (by omega) (one_le_pow₀ hrg) hg
 
-/-- **Marchaud's inequality**, discrete form with a finite number of dyadic steps: for orders
-`k < r`, a translation-invariant measure and `ρ = min 1 p`,
-`ω_k(f, t)_p ^ ρ ≤ C (2 ^ (-N k ρ) ‖f‖_p ^ ρ + ∑_{m < N} 2 ^ (-m k ρ) ω_r(f, 2^m t)_p ^ ρ)` with
-`C = (2 ^ r (1 - 2 ^ (-ρ))⁻¹) ^ (r - k)`, for every `N`. -/
+/-- *Marchaud's inequality*, discrete form with a finite number of dyadic steps: for orders
+$`k < r`, a translation-invariant measure and $`\rho = \min 1 p`,
+$`\omega_k(f, t)_p^{\rho} \le C \left(2^{-N k \rho} \|f\|_p^{\rho} + \sum_{m < N} 2^{-m k \rho} \omega_r(f, 2^m t)_p^{\rho}\right)`
+with $`C = (2^r (1 - 2^{-\rho})^{-1})^{r - k}`, for every {lean}`N`. -/
 theorem modulusOfSmoothness_rpow_min_le_sum {k r : ℕ} (hkr : k < r) (N : ℕ) (t : ℝ) :
     μ.modulusOfSmoothness p k f t ^ (min 1 p).toReal ≤
       (2 ^ r * (1 - (2⁻¹ : ℝ≥0∞) ^ (min 1 p).toReal)⁻¹) ^ (r - k) *
@@ -345,12 +355,12 @@ theorem modulusOfSmoothness_rpow_min_le_sum {k r : ℕ} (hkr : k < r) (N : ℕ) 
     (by omega) N t
   rwa [show r - k - 1 + 1 = r - k by omega] at h
 
-/-- **Marchaud's inequality at a dyadic radius**, discrete form with weights: for orders `k < r`,
-a translation-invariant measure, `ρ = min 1 p` and every `n`,
-`(2 ^ (n k) ω_k(f, 2 ^ (-n))_p) ^ ρ ≤ C (‖f‖_p ^ ρ + ∑_{1 ≤ j ≤ n} a_j ^ ρ)`, where
-`a_j = 2 ^ (j k) ω_r(f, 2 ^ (-j))_p`, with `C = (2 ^ r (1 - 2 ^ (-ρ))⁻¹) ^ (r - k)`. This is
-`MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_sum` with `N = n` steps from the radius
-`2 ^ (-n)`. -/
+/-- *Marchaud's inequality at a dyadic radius*, discrete form with weights: for orders $`k < r`, a
+translation-invariant measure, $`\rho = \min 1 p` and every {lean}`n`,
+$`(2^{n k} \omega_k(f, 2^{-n})_p)^{\rho} \le C \left(\|f\|_p^{\rho} + \sum_{1 \le j \le n} a_j^{\rho}\right)`,
+where $`a_j = 2^{j k} \omega_r(f, 2^{-j})_p`, with $`C = (2^r (1 - 2^{-\rho})^{-1})^{r - k}`. This
+is {name}`MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_sum` with $`N = n` steps from the
+radius $`2^{-n}`. -/
 theorem two_pow_mul_modulusOfSmoothness_rpow_min_le_sum {k r : ℕ} (hkr : k < r) (n : ℕ) :
     ((2 : ℝ≥0∞) ^ (n * k) * μ.modulusOfSmoothness p k f ((2 ^ n)⁻¹)) ^ (min 1 p).toReal ≤
       (2 ^ r * (1 - (2⁻¹ : ℝ≥0∞) ^ (min 1 p).toReal)⁻¹) ^ (r - k) *
@@ -403,10 +413,10 @@ theorem two_pow_mul_modulusOfSmoothness_rpow_min_le_sum {k r : ℕ} (hkr : k < r
         rw [mul_left_comm, mul_add, mul_sum, hhead,
           Finset.sum_congr rfl fun m hm ↦ hterm (mem_range.1 hm).le, hreflect]
 
-/-- **Marchaud's inequality**, discrete form: for orders `1 ≤ k ≤ r`, a translation-invariant
-measure, `ρ = min 1 p` and `‖f‖_p < ∞`,
-`ω_k(f, t)_p ^ ρ ≤ C ∑_{m ≥ 0} 2 ^ (-m k ρ) ω_r(f, 2^m t)_p ^ ρ` with
-`C = (2 ^ r (1 - 2 ^ (-ρ))⁻¹) ^ (r - k)`. -/
+/-- *Marchaud's inequality*, discrete form: for orders $`1 \le k \le r`, a translation-invariant
+measure, $`\rho = \min 1 p` and $`\|f\|_p < \infty`,
+$`\omega_k(f, t)_p^{\rho} \le C \sum_{m \ge 0} 2^{-m k \rho} \omega_r(f, 2^m t)_p^{\rho}` with
+$`C = (2^r (1 - 2^{-\rho})^{-1})^{r - k}`. -/
 theorem modulusOfSmoothness_rpow_min_le_tsum (hf : eLpNorm f p μ ≠ ∞) {k r : ℕ} (hk : k ≠ 0)
     (hkr : k ≤ r) (t : ℝ) :
     μ.modulusOfSmoothness p k f t ^ (min 1 p).toReal ≤
@@ -441,11 +451,11 @@ theorem modulusOfSmoothness_rpow_min_le_tsum (hf : eLpNorm f p μ ≠ ∞) {k r 
   gcongr
   exact sum_le_tsum _
 
-/-- **Marchaud's inequality**: for orders `1 ≤ k ≤ r`, a translation-invariant measure,
-`ρ = min 1 p` and `‖f‖_p < ∞`,
-`ω_k(f, t)_p ^ ρ ≤ C t ^ (k ρ) ∫_t^∞ (u ^ (-k) ω_r(f, u)_p) ^ ρ du / u` with
-`C = 2 · 2 ^ (k ρ) (2 ^ r (1 - 2 ^ (-ρ))⁻¹) ^ (r - k)`. The model case is a finite-dimensional
-real inner product space with Lebesgue measure. -/
+/-- *Marchaud's inequality*: for orders $`1 \le k \le r`, a translation-invariant measure,
+$`\rho = \min 1 p` and $`\|f\|_p < \infty`,
+$`\omega_k(f, t)_p^{\rho} \le C t^{k \rho} \int_t^{\infty} (u^{-k} \omega_r(f, u)_p)^{\rho} du / u`
+with $`C = 2 \cdot 2^{k \rho} (2^r (1 - 2^{-\rho})^{-1})^{r - k}`. The model case is a
+finite-dimensional real inner product space with Lebesgue measure. -/
 theorem modulusOfSmoothness_rpow_min_le_lintegral_Ioi (hf : eLpNorm f p μ ≠ ∞) {k r : ℕ}
     (hk : k ≠ 0) (hkr : k ≤ r) (t : ℝ) :
     μ.modulusOfSmoothness p k f t ^ (min 1 p).toReal ≤
@@ -490,11 +500,11 @@ theorem modulusOfSmoothness_rpow_min_le_lintegral_Ioi (hf : eLpNorm f p μ ≠ �
         exact Set.Ioc_subset_Ioi_self
     _ = _ := by ring
 
-/-- **Marchaud's inequality with the norm term**: for orders `k < r`, a translation-invariant
-measure and `ρ = min 1 p`,
-`ω_k(f, t)_p ^ ρ ≤ C t ^ (k ρ) (‖f‖_p ^ ρ + ∫_t^1 (u ^ (-k) ω_r(f, u)_p) ^ ρ du / u)` with
-`C = 2 · 2 ^ (k ρ) (2 ^ r (1 - 2 ^ (-ρ))⁻¹) ^ (r - k)`. The model case is the torus, where steps
-have norm at most `1 / 2` and the modulus is constant for `t ≥ 1 / 2`. -/
+/-- *Marchaud's inequality with the norm term*: for orders $`k < r`, a translation-invariant measure
+and $`\rho = \min 1 p`,
+$`\omega_k(f, t)_p^{\rho} \le C t^{k \rho} \left(\|f\|_p^{\rho} + \int_t^1 (u^{-k} \omega_r(f, u)_p)^{\rho} \, du / u\right)`
+with $`C = 2 \cdot 2^{k \rho} (2^r (1 - 2^{-\rho})^{-1})^{r - k}`. The model case is the torus,
+where steps have norm at most $`1 / 2` and the modulus is constant for $`t \ge 1 / 2`. -/
 theorem modulusOfSmoothness_rpow_min_le_lintegral_Ioc {k r : ℕ} (hkr : k < r) (t : ℝ) :
     μ.modulusOfSmoothness p k f t ^ (min 1 p).toReal ≤
       2 * (2 ^ k) ^ (min 1 p).toReal *

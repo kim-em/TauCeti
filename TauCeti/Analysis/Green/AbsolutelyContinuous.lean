@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Green.Basic
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import TauCeti.MeasureTheory.Integral.CurveIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Circulation along absolutely continuous curves
 
 Continuous planar fields have integrable circulation along an absolutely continuous curve.
-The orientation is that of the existing `intervalIntegral`.
+The orientation is that of the existing {name}`intervalIntegral`.
 
 These results supply boundary integrability for Green's theorem along absolutely continuous curves.
 -/
@@ -43,7 +45,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.intervalIntegrable_circulationFun
     (hr.continuousOn_mul hPc).add (hi.continuousOn_mul hQc)
 
 /-- A continuous planar 1-form is curve integrable along a path whose extension is absolutely
-continuous on `[0, 1]`. -/
+continuous on $`[0, 1]`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.curveIntegrable_oneForm
     {p q : ℂ} {γ : Path p q} {P Q : ℂ → ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1)

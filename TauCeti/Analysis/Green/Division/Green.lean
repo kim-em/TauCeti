@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Green.Division.Basic
 public import TauCeti.Analysis.Green.BoundaryChain.CurveIntegral
 
+set_option doc.verso true
+
 /-!
 # Green's theorem for independent finite directional divisions
 
@@ -21,7 +23,7 @@ circulation integrability. No Fréchet differentiability or continuity of the de
 ## References
 
 * Mohammad Abdulaziz and Lawrence C. Paulson,
-  [*An Isabelle/HOL formalisation of Green's Theorem*](https://isa-afp.org/entries/Green.html),
+  [_An Isabelle/HOL formalisation of Green's Theorem_](https://isa-afp.org/entries/Green.html),
   Archive of Formal Proofs, 2018: the directional division and path-equivalence formulation.
 -/
 

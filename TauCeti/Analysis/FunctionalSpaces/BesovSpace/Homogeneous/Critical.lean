@@ -8,41 +8,45 @@ module
 public import TauCeti.Analysis.Fourier.Bernstein
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Homogeneous.Basic
 import TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The critical homogeneous Besov space `\dot B^{n/2}_{2,1}` lies in `L^∞`
+# The critical homogeneous Besov space $`\dot B^{n/2}_{2,1}` lies in $`L^{\infty}`
 
-Let `V` be a nontrivial real inner product space of dimension `n` and let `Pⱼ`, `j ∈ ℤ`, be the
-homogeneous Littlewood–Paley blocks built from a bump function `φ`, acting on `L²(V, F)` as the
-Fourier multipliers with the cutoffs `ψⱼ` (`ContDiffBump.littlewoodPaley`). For `f ∈ L²(V, F)`,
+Let $`V` be a nontrivial real inner product space of dimension $`n` and let $`P_j`,
+$`j \in \mathbb{Z}`, be the homogeneous Littlewood–Paley blocks built from a bump function
+$`\varphi`, acting on $`L^2(V, F)` as the Fourier multipliers with the cutoffs $`\psi_j`
+({name}`ContDiffBump.littlewoodPaley`). For $`f \in L^2(V, F)`,
 
-`‖f‖_∞ ≤ C ∑ⱼ 2^{jn/2} ‖Pⱼ f‖₂`
+$`\|f\|_\infty \le C \sum_j 2^{jn/2} \|P_j f\|_2`
 
-with `C` depending only on `φ`
-(`ContDiffBump.exists_eLpNorm_top_le_tsum_fourierMultiplierCLM_littlewoodPaley`). The right-hand
-side is the norm of `f` in the homogeneous Besov space `\dot B^{n/2}_{2,1}`, so an `L²` function
-of that space is essentially bounded
-(`TemperedDistribution.MemHomogeneousBesov.memLp_top`).
+with $`C` depending only on $`\varphi`
+({forward}`ContDiffBump.exists_eLpNorm_top_le_tsum_fourierMultiplierCLM_littlewoodPaley`). The
+right-hand side is the norm of $`f` in the homogeneous Besov space $`\dot B^{n/2}_{2,1}`, so an
+$`L^2` function of that space is essentially bounded
+({forward}`TemperedDistribution.MemHomogeneousBesov.memLp_top`).
 
-This is the embedding behind the Strichartz estimates at the spatial exponent `r = ∞`, such as the
-bound `‖cos(tD) f‖_{L^∞_t L^∞_x} ≤ C ‖f‖_{\dot B^{n/2}_{2,1}}` for the wave equation. The space
-`\dot B^{n/2}_{2,1}` cannot be replaced there by the homogeneous Sobolev space
-`\dot H^{n/2} = \dot B^{n/2}_{2,2}`, which is not contained in `L^∞`; see
-`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Homogeneous.LogLogExample`.
+This is the embedding behind the Strichartz estimates at the spatial exponent $`r = \infty`, such as
+the bound $`\|\cos(tD) f\|_{L^\infty_t L^\infty_x} \le C \|f\|_{\dot B^{n/2}_{2,1}}` for the wave
+equation. The space $`\dot B^{n/2}_{2,1}` cannot be replaced there by the homogeneous Sobolev space
+$`\dot H^{n/2} = \dot B^{n/2}_{2,2}`, which is not contained in $`L^{\infty}`; see
+{module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Homogeneous.LogLogExample`.
 
 ## The argument
 
-Bernstein's inequality (`ContDiffBump.eLpNorm_dyadicMultiplier_le_of_le`) bounds each block,
-`‖Pⱼ f‖_∞ ≤ C 2^{jn/2} ‖Pⱼ f‖₂`: some dyadic multiplier `Qⱼ` reproduces `Pⱼ`, and its kernel has
-`L²` norm `2^{jn/2}` times that of `Q₀`. Since the partial sums of the blocks converge to `f` in
-`L²`, `‖f‖_∞ ≤ ∑ⱼ ‖Pⱼ f‖_∞`
-(`ContDiffBump.eLpNorm_apply_le_tsum_eLpNorm_apply_fourierMultiplierCLM`).
+Bernstein's inequality ({name}`ContDiffBump.eLpNorm_dyadicMultiplier_le_of_le`) bounds each block,
+$`\|P_j f\|_\infty \le C 2^{jn/2} \|P_j f\|_2`: some dyadic multiplier $`Q_j` reproduces $`P_j`, and
+its kernel has $`L^2` norm $`2^{jn/2}` times that of $`Q_0`. Since the partial sums of the blocks
+converge to $`f` in $`L^2`, $`\|f\|_\infty \le \sum_j \|P_j f\|_\infty`
+({name}`ContDiffBump.eLpNorm_apply_le_tsum_eLpNorm_apply_fourierMultiplierCLM`).
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Chapter 2 (the
-  embedding of `\dot B^{n/p}_{p,1}` into the bounded continuous functions).
+  embedding of $`\dot B^{n/p}_{p,1}` into the bounded continuous functions).
 -/
 
 public section
@@ -60,12 +64,12 @@ namespace ContDiffBump
 
 variable (φ : ContDiffBump (0 : V))
 
-/-- **The critical homogeneous Besov space `\dot B^{n/2}_{2,1}` lies in `L^∞`.** Let `V` be a
-nontrivial real inner product space of dimension `n` and let `Pⱼ` be the `L²` Fourier multiplier
-with the homogeneous Littlewood–Paley cutoff `ψⱼ` built from `φ`. There is `C` such that every
-`f ∈ L²(V, F)` satisfies
+/-- *The critical homogeneous Besov space $`\dot B^{n/2}_{2,1}` lies in $`L^{\infty}`.* Let
+{lean}`V` be a nontrivial real inner product space of dimension $`n` and let $`P_j` be the $`L^2`
+Fourier multiplier with the homogeneous Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ`.
+There is $`C` such that every $`f \in L^2(V, F)` satisfies
 
-`‖f‖_∞ ≤ C ∑ⱼ 2^{jn/2} ‖Pⱼ f‖₂`.
+$`\|f\|_\infty \le C \sum_j 2^{jn/2} \|P_j f\|_2`.
 
 The right-hand side may be infinite. -/
 theorem exists_eLpNorm_top_le_tsum_fourierMultiplierCLM_littlewoodPaley [Nontrivial V] :
@@ -113,10 +117,10 @@ end ContDiffBump
 
 namespace TemperedDistribution
 
-/-- **An `L²` function in `\dot B^{n/2}_{2,1}` is essentially bounded.** On a nontrivial real
-inner product space `V` of dimension `n`, if the tempered distribution of `f ∈ L²(V, F)` lies in
-the homogeneous Besov space `\dot B^{n/2}_{2,1}`, then `f ∈ L^∞`. The norm bound is
-`ContDiffBump.exists_eLpNorm_top_le_tsum_fourierMultiplierCLM_littlewoodPaley`. -/
+/-- *An $`L^2` function in $`\dot B^{n/2}_{2,1}` is essentially bounded.* On a nontrivial real inner
+product space {lean}`V` of dimension $`n`, if the tempered distribution of $`f \in L^2(V, F)` lies
+in the homogeneous Besov space $`\dot B^{n/2}_{2,1}`, then $`f \in L^{\infty}`. The norm bound is
+{name}`ContDiffBump.exists_eLpNorm_top_le_tsum_fourierMultiplierCLM_littlewoodPaley`. -/
 theorem MemHomogeneousBesov.memLp_top [Nontrivial V]
     {φ : ContDiffBump (0 : V)} {f : Lp F 2 (volume : Measure V)}
     (hf : (f : 𝓢'(V, F)).MemHomogeneousBesov φ ((Module.finrank ℝ V : ℝ) / 2) 2 1) :

@@ -10,45 +10,53 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic partial-sum operators on inhomogeneous Besov spaces
 
-Let `φ : E → ℝ` be a smooth bump function on a finite-dimensional real inner product space and let
-`Δⱼ` (`j ≥ 0`) be its inhomogeneous Littlewood–Paley blocks. For any `u ∈ B^s_{p,q}(E, F)` the
-dyadic partial sums `S_N u = ∑_{j < N} Δⱼ u` define uniformly bounded operators
-`TauCeti.BesovSpace.partialSumCLM` on `B^s_{p,q}(E, F)`; the Fourier transform of each `S_N u` is
-supported in `Metric.closedBall 0 (2 ^ N * φ.rOut)`.
+Let $`\varphi : E \to \mathbb{R}` be a smooth bump function on a finite-dimensional real inner
+product space and let $`\Delta_j` ($`j \ge 0`) be its inhomogeneous Littlewood–Paley blocks. For any
+$`u \in B^s_{p,q}(E, F)` the dyadic partial sums $`S_N u = \sum_{j < N} \Delta_j u` define uniformly
+bounded operators {forward}`TauCeti.BesovSpace.partialSumCLM` on $`B^s_{p,q}(E, F)`; the Fourier
+transform of each $`S_N u` is supported in $`\overline{B}(0, 2^N R)`, the {name}`Metric.closedBall`
+of radius $`2^N R` with $`R` the outer radius {name}`ContDiffBump.rOut` of $`\varphi`.
 
-Because the blocks `Δₖ` and `Δⱼ` interact only at bounded distance `|k - j| < L`
-(`TemperedDistribution.exists_littlewoodPaleyBlock_sub_sum_range_eq`), the block `Δₖ (u - S_N u)` is
-a bounded window sum of the blocks `Δⱼ u` with `j ≥ N`. Thus `‖u - S_N u‖_{B^s_{p,q}}` is controlled
-by the `ℓ^q` norm of the tail `(2^{js} ‖Δⱼ u‖_p)_{j ≥ N}`:
+Because the blocks $`\Delta_k` and $`\Delta_j` interact only at bounded distance $`|k - j| < L`
+({name}`TemperedDistribution.exists_littlewoodPaleyBlock_sub_sum_range_eq`), the block
+$`\Delta_k (u - S_N u)` is a bounded window sum of the blocks $`\Delta_j u` with $`j \ge N`. Thus
+$`\|u - S_N u\|_{B^s_{p,q}}` is controlled by the $`\mathcal{l}^q` norm of the tail
+$`(2^{js} \|\Delta_j u\|_p)_{j \ge N}`:
 
-* for `q < ∞` (and all `1 ≤ p ≤ ∞`), `S_N u → u` in `B^s_{p,q}(E, F)` as `N → ∞`
-  (`TauCeti.BesovSpace.tendsto_partialSumCLM`);
-* at `q = ∞` (and all `1 ≤ p ≤ ∞`), `S_N u → u` in `B^s_{p,∞}(E, F)` if and only if
-  `2^{js} ‖Δⱼ u‖_p → 0` (`TauCeti.BesovSpace.tendsto_partialSumCLM_top_iff`);
-* since the Fourier transform of each `S_N u` has compact support, `S_N u` lies in `B^{s'}_{p,q'}`
-  for every `s' ∈ ℝ` and `q' ∈ [0, ∞]` (`TauCeti.BesovSpace.memBesov_toDistr_partialSumCLM`).
+* for $`q < \infty` (and all $`1 \le p \le \infty`), $`S_N u \to u` in $`B^s_{p,q}(E, F)` as
+  $`N \to \infty` ({forward}`TauCeti.BesovSpace.tendsto_partialSumCLM`);
+* at $`q = \infty` (and all $`1 \le p \le \infty`), $`S_N u \to u` in $`B^s_{p,\infty}(E, F)` if and
+  only if $`2^{js} \|\Delta_j u\|_p \to 0`
+  ({forward}`TauCeti.BesovSpace.tendsto_partialSumCLM_top_iff`);
+* since the Fourier transform of each $`S_N u` has compact support, $`S_N u` lies in
+  $`B^{s'}_{p,q'}` for every $`s' \in \mathbb{R}` and $`q' \in [0, \infty]`
+  ({forward}`TauCeti.BesovSpace.memBesov_toDistr_partialSumCLM`).
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.partialSumCLM`: the dyadic partial-sum operator `u ↦ ∑_{j < N} Δⱼ u` on
-  `B^s_{p,q}(E, F)`, bounded uniformly in `N`, `p` and `q`
-  (`TauCeti.BesovSpace.exists_norm_sub_partialSumCLM_le`,
-  `TauCeti.BesovSpace.exists_norm_partialSumCLM_le`).
-* `TauCeti.BesovSpace.memBesov_toDistr_partialSumCLM` and
-  `TauCeti.BesovSpace.partialSumCLM_mem_range_inclusionOfLT`: smoothing property of `S_N u`.
-* `TauCeti.BesovSpace.tendsto_partialSumCLM`,
-  `TauCeti.BesovSpace.tendsto_partialSumCLM_top_of_tendsto`, and
-  `TauCeti.BesovSpace.tendsto_partialSumCLM_top_iff`: convergence of `S_N u` to `u` for `q < ∞` and
-  its characterization at `q = ∞`.
+* {forward}`TauCeti.BesovSpace.partialSumCLM`: the dyadic partial-sum operator
+  $`u \mapsto \sum_{j < N} \Delta_j u` on $`B^s_{p,q}(E, F)`, bounded uniformly in $`N`, $`p` and
+  $`q` ({forward}`TauCeti.BesovSpace.exists_norm_sub_partialSumCLM_le`,
+  {forward}`TauCeti.BesovSpace.exists_norm_partialSumCLM_le`).
+* {forward}`TauCeti.BesovSpace.memBesov_toDistr_partialSumCLM` and
+  {forward}`TauCeti.BesovSpace.partialSumCLM_mem_range_inclusionOfLT`: smoothing property of
+  $`S_N u`.
+* {forward}`TauCeti.BesovSpace.tendsto_partialSumCLM`,
+  {forward}`TauCeti.BesovSpace.tendsto_partialSumCLM_top_of_tendsto`, and
+  {forward}`TauCeti.BesovSpace.tendsto_partialSumCLM_top_iff`: convergence of $`S_N u` to $`u` for
+  $`q < \infty` and its characterization at $`q = \infty`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Section 6.2.
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.2.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Section 6.2.
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.2.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Section 2.7.
 -/
@@ -67,10 +75,11 @@ namespace TauCeti.BesovSpace
 
 open TemperedDistribution
 
-/-- **Tail bound for dyadic partial sums.** There is `C ≥ 0`, depending only on `φ` and `s`, such
-that for every `1 ≤ p, q ≤ ∞`, `N : ℕ` and `u ∈ B^s_{p,q}`, the remainder
-`u - ∑_{j < N} Δⱼ u` lies in `B^s_{p,q}` with norm at most `C` times the `ℓ^q` norm of the tail of
-`u.weightedBlocks` from index `N` onwards. -/
+/-- *Tail bound for dyadic partial sums.* There is $`C \ge 0`, depending only on {lean}`φ` and
+{lean}`s`, such that for every $`1 \le p, q \le \infty`, $`N : \mathbb{N}` and $`u \in B^s_{p,q}`,
+the remainder $`u - \sum_{j < N} \Delta_j u` lies in $`B^s_{p,q}` with norm at most $`C` times the
+$`\mathcal{l}^q` norm of the tail of the weighted blocks {name}`weightedBlocks` of $`u` from index
+$`N` onwards. -/
 private theorem exists_remainder_toDistr_eq_and_norm_le (φ : ContDiffBump (0 : E)) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (N : ℕ)
       (u : BesovSpace F φ s p q),
@@ -122,10 +131,10 @@ private theorem exists_remainder_toDistr_eq_and_norm_le (φ : ContDiffBump (0 : 
     _ ≤ K * (2 * L * ‖b‖) := by gcongr; exact lp.norm_le_of_forall_eq_sum_Ico_sub_add L fun _ ↦ rfl
     _ ≤ K * (2 * L) * ‖w‖ := by rw [mul_assoc K]; gcongr
 
-/-- **Smoothing property of dyadic partial sums.** Because the Fourier transform of
-`∑_{j < N} Δⱼ u` is supported in `closedBall 0 (2^N φ.rOut)`, it has only finitely many nonzero
-Littlewood–Paley blocks, so it lies in `B^{s'}_{p,q'}` for every `s' : ℝ` and every `q' : ℝ≥0∞`
-(including `q' = 0`). -/
+/-- *Smoothing property of dyadic partial sums.* Because the Fourier transform of
+$`\sum_{j < N} \Delta_j u` is supported in {lean}`Metric.closedBall (0 : E) (2 ^ N * φ.rOut)`, it
+has only finitely many nonzero Littlewood–Paley blocks, so it lies in $`B^{s'}_{p,q'}` for every
+$`s' : \mathbb{R}` and every $`q' : \mathbb{R}\ge0\infty` (including $`q' = 0`). -/
 private theorem memBesov_sum_littlewoodPaleyBlock {φ : ContDiffBump (0 : E)} {s : ℝ}
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] (s' : ℝ) (q' : ℝ≥0∞) (N : ℕ) (u : BesovSpace F φ s p q) :
     (∑ j ∈ Finset.range N, littlewoodPaleyBlock F φ j u.toDistr).MemBesov φ s' p q' := by
@@ -153,10 +162,11 @@ private theorem memBesov_sum_littlewoodPaleyBlock {φ : ContDiffBump (0 : E)} {s
   exact memBesov_iff.2 ⟨g, hg', (memℓp_zero hfin).of_exponent_ge zero_le⟩
 
 variable (F) in
-/-- **The dyadic partial-sum operator** `S_N u = ∑_{j < N} Δⱼ u` on the inhomogeneous Besov space
-`B^s_{p,q}(E, F)`. Its operator norm is bounded uniformly in `N`, `p` and `q`
-(`TauCeti.BesovSpace.exists_norm_partialSumCLM_le`), and for `q < ∞` it converges strongly to the
-identity as `N → ∞` (`TauCeti.BesovSpace.tendsto_partialSumCLM`). -/
+/-- *The dyadic partial-sum operator* $`S_N u = \sum_{j < N} \Delta_j u` on the inhomogeneous Besov
+space $`B^s_{p,q}(E, F)`. Its operator norm is bounded uniformly in {lean}`N`, {lean}`p` and
+{lean}`q` ({forward}`TauCeti.BesovSpace.exists_norm_partialSumCLM_le`), and for $`q < \infty` it
+converges strongly to the identity as $`N \to \infty`
+({forward}`TauCeti.BesovSpace.tendsto_partialSumCLM`). -/
 def partialSumCLM (φ : ContDiffBump (0 : E)) (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (N : ℕ) : BesovSpace F φ s p q →L[ℂ] BesovSpace F φ s p q :=
   let hC := (exists_remainder_toDistr_eq_and_norm_le (F := F) φ s).choose_spec
@@ -194,9 +204,11 @@ theorem partialSumCLM_zero : partialSumCLM F φ s p q 0 = 0 := by
   ext u : 1
   exact ext (by simp)
 
-/-- **Uniform tail estimate for `partialSumCLM`.** There is `C ≥ 0`, depending only on `φ` and `s`,
-such that for all `1 ≤ p, q ≤ ∞`, `N : ℕ` and `u ∈ B^s_{p,q}(E, F)`,
-`‖u - S_N u‖ ≤ C ‖u.weightedBlocks - ∑_{i < N} single i (u.weightedBlocks i)‖`. -/
+/-- *Uniform tail estimate for {name}`partialSumCLM`.* There is $`C \ge 0`, depending only on
+{lean}`φ` and {lean}`s`, such that for all $`1 \le p, q \le \infty`, $`N : \mathbb{N}` and
+$`u \in B^s_{p,q}(E, F)`,
+$`\|u - S_N u\| \le C \, \|\operatorname{weightedBlocks}(u) - \sum_{i < N} \operatorname{single}(i, \operatorname{weightedBlocks}(u)(i))\|`.
+-/
 theorem exists_norm_sub_partialSumCLM_le (φ : ContDiffBump (0 : E)) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (N : ℕ)
       (u : BesovSpace F φ s p q),
@@ -208,8 +220,9 @@ theorem exists_norm_sub_partialSumCLM_le (φ : ContDiffBump (0 : E)) (s : ℝ) :
   have hur : u - partialSumCLM F φ s p q N u = r := ext (by simp [hr])
   rwa [hur]
 
-/-- **Uniform boundedness of `partialSumCLM`.** There is `C ≥ 0`, depending only on `φ` and `s`,
-such that `‖partialSumCLM F φ s p q N‖ ≤ C` for all `N : ℕ` and all `1 ≤ p, q ≤ ∞`. -/
+/-- *Uniform boundedness of {name}`partialSumCLM`.* There is $`C \ge 0`, depending only on {lean}`φ`
+and {lean}`s`, such that $`\|\operatorname{partialSumCLM}(F, \varphi, s, p, q, N)\| \le C` for all
+$`N : \mathbb{N}` and all $`1 \le p, q \le \infty`. -/
 theorem exists_norm_partialSumCLM_le (φ : ContDiffBump (0 : E)) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (N : ℕ),
       ‖partialSumCLM F φ s p q N‖ ≤ C := by
@@ -219,24 +232,25 @@ theorem exists_norm_partialSumCLM_le (φ : ContDiffBump (0 : E)) (s : ℝ) :
   rw [partialSumCLM]
   exact LinearMap.mkContinuous_norm_le _ (by positivity) _
 
-/-- **Smoothing property of dyadic partial sums.** Because the Fourier transform of `S_N u` is
-supported in `closedBall 0 (2^N φ.rOut)`, `S_N u` has only finitely many nonzero Littlewood–Paley
-blocks, so it lies in `B^{s'}_{p,q'}` for every `s' : ℝ` and every `q' : ℝ≥0∞` (including
-`q' = 0`). -/
+/-- *Smoothing property of dyadic partial sums.* Because the Fourier transform of $`S_N u` is
+supported in {lean}`Metric.closedBall (0 : E) (2 ^ N * φ.rOut)`, $`S_N u` has only finitely many
+nonzero Littlewood–Paley blocks, so it lies in $`B^{s'}_{p,q'}` for every $`s' : \mathbb{R}` and
+every $`q' : \mathbb{R}\ge0\infty` (including $`q' = 0`). -/
 theorem memBesov_toDistr_partialSumCLM (s' : ℝ) (q' : ℝ≥0∞) (N : ℕ) (u : BesovSpace F φ s p q) :
     (partialSumCLM F φ s p q N u).toDistr.MemBesov φ s' p q' := by
   rw [toDistr_partialSumCLM]
   exact memBesov_sum_littlewoodPaleyBlock s' q' N u
 
-/-- Every dyadic partial sum `S_N u` comes from any higher-order Besov space `B^{s'}_{p,q'}` with
-`s < s'`. -/
+/-- Every dyadic partial sum $`S_N u` comes from any higher-order Besov space $`B^{s'}_{p,q'}` with
+$`s < s'`. -/
 theorem partialSumCLM_mem_range_inclusionOfLT {s' : ℝ} (hs : s < s') (q' : ℝ≥0∞) [Fact (1 ≤ q')]
     (N : ℕ) (u : BesovSpace F φ s p q) :
     partialSumCLM F φ s p q N u ∈ Set.range (inclusionOfLT F φ p q' q hs) :=
   ⟨(memBesov_toDistr_partialSumCLM s' q' N u).toBesovSpace, ext (by simp)⟩
 
-/-- **Dyadic partial sums converge in `B^s_{p,q}` for `q < ∞`.** For every `1 ≤ p ≤ ∞` and
-`1 ≤ q < ∞`, `S_N u → u` in the `B^s_{p,q}` norm as `N → ∞`. -/
+/-- *Dyadic partial sums converge in $`B^s_{p,q}` for $`q < \infty`.* For every
+$`1 \le p \le \infty` and $`1 \le q < \infty`, $`S_N u \to u` in the $`B^s_{p,q}` norm as
+$`N \to \infty`. -/
 theorem tendsto_partialSumCLM (hq : q ≠ ∞) (u : BesovSpace F φ s p q) :
     Tendsto (fun N ↦ partialSumCLM F φ s p q N u) atTop (𝓝 u) := by
   obtain ⟨C, -, hC⟩ := exists_norm_sub_partialSumCLM_le (F := F) φ s
@@ -248,8 +262,8 @@ theorem tendsto_partialSumCLM (hq : q ≠ ∞) (u : BesovSpace F φ s p q) :
   exact hC N u
 
 omit [Fact (1 ≤ q)] in
-/-- **Dyadic partial sums converge in `B^s_{p,∞}` when the weighted block norms vanish at
-infinity.** For the equivalence, see `TauCeti.BesovSpace.tendsto_partialSumCLM_top_iff`. -/
+/-- *Dyadic partial sums converge in $`B^s_{p,\infty}` when the weighted block norms vanish at
+infinity.* For the equivalence, see {forward}`TauCeti.BesovSpace.tendsto_partialSumCLM_top_iff`. -/
 theorem tendsto_partialSumCLM_top_of_tendsto {u : BesovSpace F φ s p ∞}
     (hu : Tendsto (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * ‖u.block j‖) atTop (𝓝 0)) :
     Tendsto (fun N ↦ partialSumCLM F φ s p ∞ N u) atTop (𝓝 u) := by
@@ -275,9 +289,9 @@ theorem tendsto_partialSumCLM_top_of_tendsto {u : BesovSpace F φ s p ∞}
   exact hC N u
 
 omit [Fact (1 ≤ q)] in
-/-- **Characterization of partial-sum convergence at `q = ∞`.** For every `1 ≤ p ≤ ∞` and
-`u ∈ B^s_{p,∞}(E, F)`, `S_N u → u` in `B^s_{p,∞}(E, F)` if and only if `2^{js} ‖Δⱼ u‖_p → 0` as
-`j → ∞`. -/
+/-- *Characterization of partial-sum convergence at $`q = \infty`.* For every $`1 \le p \le \infty`
+and $`u \in B^s_{p,\infty}(E, F)`, $`S_N u \to u` in $`B^s_{p,\infty}(E, F)` if and only if
+$`2^{js} \|\Delta_j u\|_p \to 0` as $`j \to \infty`. -/
 theorem tendsto_partialSumCLM_top_iff {u : BesovSpace F φ s p ∞} :
     Tendsto (fun N ↦ partialSumCLM F φ s p ∞ N u) atTop (𝓝 u) ↔
       Tendsto (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * ‖u.block j‖) atTop (𝓝 0) := by

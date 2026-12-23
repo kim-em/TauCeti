@@ -11,170 +11,189 @@ public import TauCeti.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.InnerProductSpace.RangeProjection
 import TauCeti.Analysis.Calculus.FDeriv.SecondOrderIdentity
 import TauCeti.Analysis.Normed.Operator.ClosedRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal kernel projections and right inverses of Fredholm families
 
-Let `T x : E →L[𝕜] F` be a family of operators between Banach spaces over `ℝ` or `ℂ`, continuous
-in a parameter `x` and Fredholm at `x₀`, and let `ι : E →L[𝕜] H` be an injective operator into a
-Hilbert space. Typically `E` is a Sobolev space of sections and `ι` its inclusion into `L²`, so
-that `⟪ι e, ι e'⟫` is the `L²` pairing on `E`, for whose norm `E` is in general not complete.
-Near every parameter where the kernel of `T x` has the dimension of that of `T x₀`, the kernel
-has a projection along its `ι`-orthogonal complement, and when `T x₀` is onto, the operators `T x`
-near `x₀` have right inverses with values in that complement. This file shows that both depend
-continuously on `x`.
+Let $`T x \colon E \to F` (continuous and $`\Bbbk`-linear) be a family of operators between Banach
+spaces over $`\mathbb{R}` or $`\mathbb{C}`, continuous in a parameter $`x` and Fredholm at $`x_0`,
+and let $`\iota \colon E \to H` (continuous and $`\Bbbk`-linear) be an injective operator into a
+Hilbert space. Typically $`E` is a Sobolev space of sections and $`\iota` its inclusion into $`L^2`,
+so that $`\langle \iota e, \iota e' \rangle` is the $`L^2` pairing on $`E`, for whose norm $`E` is
+in general not complete. Near every parameter where the kernel of $`T(x)` has the dimension of that
+of $`T x_0`, the kernel has a projection along its $`\iota`-orthogonal complement, and when $`T x_0`
+is onto, the operators $`T(x)` near $`x_0` have right inverses with values in that complement. This
+file shows that both depend continuously on $`x`.
 
 The kernels move continuously by
-`ContinuousLinearMap.IsFredholm.exists_continuousOn_ker_parametrization`: there is a continuous
-family `κ x : ker (T x₀) →L[𝕜] E` whose range is `ker (T x)` at the parameters of constant
-nullity. Reading `κ x` on `V = EuclideanSpace 𝕜 (Fin (finrank 𝕜 (T x₀).ker))` through a linear
-equivalence, so that the Gram operator is defined, and with `A = ι ∘ κ x`, the projection is
+{name}`ContinuousLinearMap.IsFredholm.exists_continuousOn_ker_parametrization`: there is a
+continuous family $`\kappa x \colon \ker(T(x_0)) \to E` (continuous and $`\Bbbk`-linear) whose range
+is $`\ker(T(x))` at the parameters of constant nullity. Reading $`\kappa x` on
+$`V = \operatorname{EuclideanSpace}(\Bbbk, \operatorname{Fin}(\operatorname{finrank}(\Bbbk, \ker(T(x_0)))))`
+through a linear equivalence, so that the Gram operator is defined, and with
+$`A = \iota \circ \kappa x`, the projection is
 
-`π x = κ x (A† A)⁻¹ A† ι`
+$`\pi x = \kappa x (A^\dagger A)^{-1} A^\dagger \iota`
 
-(`ContinuousLinearMap.gramProjection`), where the Gram operator `A† A` of `V` is invertible as
-long as `A` is injective, which is an open condition. Since inversion is continuous on the units of
-the complete normed ring `V →L[𝕜] V`, `π x` is continuous in `x`. It fixes `ker (T x)` and
-`ι (e - π x e)` is orthogonal to `ι (ker (T x))`. When `T x₀` is onto, so is every `T x` near
-`x₀`, with a continuous family of right inverses `R x`
-(`ContinuousLinearMap.IsFredholm.exists_continuousOn_splitting`), and `Q x = (1 - π x) R x` is
-the right inverse with values in the `ι`-orthogonal complement of the kernel. Every `e ∈ E` then
-splits as `e = π x e + Q x (T x e)`.
+({name}`ContinuousLinearMap.gramProjection`), where the Gram operator $`A^\dagger A` of $`V` is
+invertible as long as $`A` is injective, which is an open condition. Since inversion is continuous
+on the units of the complete normed ring of continuous $`\Bbbk`-linear maps from $`V` to $`V`,
+$`\pi x` is continuous in $`x`. It fixes $`\ker(T(x))` and $`\iota(e - \pi x e)` is orthogonal to
+$`\iota(\ker(T(x)))`. When $`T x_0` is onto, so is every $`T(x)` near $`x_0`, with a continuous
+family of right inverses $`R x`
+({name}`ContinuousLinearMap.IsFredholm.exists_continuousOn_splitting`), and $`Q x = (1 - \pi x) R x`
+is the right inverse with values in the $`\iota`-orthogonal complement of the kernel. Every
+$`e \in E` then splits as $`e = \pi x e + Q x (T x e)`.
 
-Over `ℝ`, a `C^n` family has `C^n` projections and right inverses, since the adjoint is a real
-continuous linear map of operators (`ContinuousLinearMap.adjointRealCLM`) and inversion is
-analytic. Over `ℂ` the projection depends on `κ x` conjugate-linearly as well, so it is not
-complex-differentiable, and the `C^n` statements are made for real families.
+Over $`\mathbb{R}`, a $`C^n` family has $`C^n` projections and right inverses, since the adjoint is
+a real continuous linear map of operators ({name}`ContinuousLinearMap.adjointRealCLM`) and inversion
+is analytic. Over $`\mathbb{C}` the projection depends on $`\kappa x` conjugate-linearly as well, so
+it is not complex-differentiable, and the $`C^n` statements are made for real families.
 
 For the gauge-fixed operator of a plane vortex or of the linearized Seiberg–Witten equations on
-a Sobolev space, these are the kernel projections and right inverses on `L²`-orthogonal
+a Sobolev space, these are the kernel projections and right inverses on $`L^2`-orthogonal
 complements of the kernel, which move continuously with the solution about which one linearizes.
 
-Their derivatives are determined by differentiating the defining identities. Let `T` be a real
-family, differentiable at `x₀`, with `T x₀` Fredholm and onto, write `π x` and `Q x` for the
-orthogonal kernel projection and right inverse of `T x`, and `T'`, `π'`, `Q'` for the derivatives
-of `T`, `π`, `Q` at `x₀` along a direction `v`, with `π = π x₀` and `Q = Q x₀`. Differentiating
-`T x ∘ π x = 0` and `T x ∘ Q x = 1` gives `T x₀ ∘ π' = -T' ∘ π` and `T x₀ ∘ Q' = -T' ∘ Q`, so the
-components of `π' e` and `Q' y` in the `ι`-orthogonal complement of `ker (T x₀)` are `-Q T' π e`
-and `-Q T' Q y`. Differentiating the orthogonality relations gives their kernel components through
+Their derivatives are determined by differentiating the defining identities. Let $`T` be a real
+family, differentiable at $`x_0`, with $`T x_0` Fredholm and onto, write $`\pi x` and $`Q x` for the
+orthogonal kernel projection and right inverse of $`T(x)`, and $`T'`, $`\pi'`, $`Q'` for the
+derivatives of $`T`, $`\pi`, $`Q` at $`x_0` along a direction $`v`, with $`\pi = \pi x_0` and
+$`Q = Q x_0`. Differentiating $`T x \circ \pi x = 0` and $`T x \circ Q x = 1` gives
+$`T x_0 \circ \pi' = -T' \circ \pi` and $`T x_0 \circ Q' = -T' \circ Q`, so the components of
+$`\pi' e` and $`Q' y` in the $`\iota`-orthogonal complement of $`\ker(T(x_0))` are $`-Q T' \pi e`
+and $`-Q T' Q y`. Differentiating the orthogonality relations gives their kernel components through
 the pairings
 
-`⟪ι (π' e), ι k⟫ = -⟪ι (e - π e), ι (Q (T' k))⟫`,  `⟪ι (Q' y), ι k⟫ = ⟪ι (Q y), ι (Q (T' k))⟫`
+$`\langle \iota(\pi' e), \iota k \rangle = -\langle \iota(e - \pi e), \iota(Q(T' k)) \rangle`,
+$`\langle \iota(Q' y), \iota k \rangle = \langle \iota(Q y), \iota(Q(T' k)) \rangle`
 
-for `k ∈ ker (T x₀)`, and these two conditions characterize `π' e` and `Q' y`. No adjoint of `T'`
-or `Q` with respect to the `ι`-pairing is needed, which matters when `E` is a Sobolev space and
-the pairing is the `L²` pairing. These are the differentiated identities through which estimates
-on kernel projections and right inverses along a family of operators, such as the linearizations
-at a smooth family of plane vortices, pass to their parameter derivatives.
+for $`k \in \ker(T(x_0))`, and these two conditions characterize $`\pi' e` and $`Q' y`. No adjoint
+of $`T'` or $`Q` with respect to the $`\iota`-pairing is needed, which matters when $`E` is a
+Sobolev space and the pairing is the $`L^2` pairing. These are the differentiated identities through
+which estimates on kernel projections and right inverses along a family of operators, such as the
+linearizations at a smooth family of plane vortices, pass to their parameter derivatives.
 
-For a family `C²` at `x₀`, differentiating these identities once more gives the second
-derivatives `π''` and `Q''`, the derivatives along `w` of `x ↦ π'_v(x)` and `x ↦ Q'_v(x)`. With
-`T''` the derivative along `w` of `x ↦ T'_v(x)`, their components in the `ι`-orthogonal complement
-of the kernel are `-Q (T'' (π e) + T'_v (π'_w e) + T'_w (π'_v e))` and
-`-Q (T'' (Q y) + T'_v (Q'_w y) + T'_w (Q'_v y))`, and their kernel components are determined by
+For a family $`C^2` at $`x_0`, differentiating these identities once more gives the second
+derivatives $`\pi''` and $`Q''`, the derivatives along $`w` of $`x \mapsto \pi'_v(x)` and
+$`x \mapsto Q'_v(x)`. With $`T''` the derivative along $`w` of $`x \mapsto T'_v(x)`, their
+components in the $`\iota`-orthogonal complement of the kernel are
+$`-Q(T''(\pi e) + T'_v(\pi'_w e) + T'_w(\pi'_v e))` and
+$`-Q(T''(Q y) + T'_v(Q'_w y) + T'_w(Q'_v y))`, and their kernel components are determined by
 
-`⟪ι (π'' e), ι k⟫ = -⟪ι (e - π e), ι (Q (T'' k + T'_v (π'_w k) + T'_w (π'_v k)))⟫`
-`  - ⟪ι (π'_v e), ι (π'_w k)⟫ - ⟪ι (π'_w e), ι (π'_v k)⟫`,
-`⟪ι (Q'' y), ι k⟫ = ⟪ι (Q y), ι (Q (T'' k + T'_v (π'_w k) + T'_w (π'_v k)))⟫`
-`  - ⟪ι (Q'_v y), ι (π'_w k)⟫ - ⟪ι (Q'_w y), ι (π'_v k)⟫`.
+$`\langle \iota(\pi'' e), \iota k \rangle = -\langle \iota(e - \pi e), \iota(Q(T'' k + T'_v(\pi'_w k) + T'_w(\pi'_v k))) \rangle`
+$`- \langle \iota(\pi'_v e), \iota(\pi'_w k) \rangle - \langle \iota(\pi'_w e), \iota(\pi'_v k) \rangle`,
+$`\langle \iota(Q'' y), \iota k \rangle = \langle \iota(Q y), \iota(Q(T'' k + T'_v(\pi'_w k) + T'_w(\pi'_v k))) \rangle`
+$`- \langle \iota(Q'_v y), \iota(\pi'_w k) \rangle - \langle \iota(Q'_w y), \iota(\pi'_v k) \rangle`.
 
-Second derivatives are stated as derivatives of first derivatives applied to fixed vectors, such
-as `fderiv ℝ (fun x ↦ fderiv ℝ Q x v y) x₀ w`, which take values in `E` or `F`.
+Second derivatives are stated as derivatives of first derivatives applied to fixed vectors, such as
+$`\operatorname{fderiv}(\mathbb{R}, x \mapsto \operatorname{fderiv}(\mathbb{R}, Q, x)(v)(y), x_0)(w)`,
+which take values in $`E` or $`F`.
 
-When `F` is a Hilbert space as well, `ι ∘ Q x` is an operator between Hilbert spaces with an
-adjoint `(ι ∘ Q x)†`, formally the operator `(T x T x*)⁻¹ T x` on `H`. On the `ι`-orthogonal
-complement of `ker (T x₀)` the derivative of these adjoints is
-`(ι ∘ Q')† g = -(T' ∘ Q)† ((ι ∘ Q)† g)`: the kernel component of `Q' y` pairs to zero with such a
-`g`, and the complement component is `-Q T' Q y`.
+When $`F` is a Hilbert space as well, $`\iota \circ Q x` is an operator between Hilbert spaces with
+an adjoint $`(\iota \circ Q x)^\dagger`, formally the operator $`(T x T x^*)^{-1} T x` on $`H`. On
+the $`\iota`-orthogonal complement of $`\ker(T(x_0))` the derivative of these adjoints is
+$`(\iota \circ Q')^\dagger g = -(T' \circ Q)^\dagger((\iota \circ Q)^\dagger g)`: the kernel
+component of $`Q' y` pairs to zero with such a $`g`, and the complement component is $`-Q T' Q y`.
 
 ## Main results
 
-* `ContinuousLinearMap.rightInverse_sub_comp` and
-  `ContinuousLinearMap.apply_add_apply_apply_eq_self`: for a single operator `T` and `π` with
-  values in its kernel, `R - π R` is a right inverse of `T` whenever `R` is, and when `π` projects
-  along the `ι`-orthogonal complement of the kernel, a right inverse `Q` with values in that
-  complement splits every `e` as `e = π e + Q (T e)`.
-* `ContinuousLinearMap.eq_zero_of_mem_ker_of_forall_inner_eq_zero`: an element of the kernel
-  `ι`-orthogonal to the kernel vanishes.
-* `ContinuousLinearMap.IsOrthogonalKerProjection.inner_apply_left_eq_right`: the orthogonal kernel
-  projection is symmetric for the `ι`-pairing, `⟪ι (π e), ι e'⟫ = ⟪ι e, ι (π e')⟫`.
-* `ContinuousLinearMap.IsOrthogonalKerProjection.apply_eq_zero_iff`: the orthogonal kernel
-  projection vanishes exactly on the `ι`-orthogonal complement of the kernel.
-* `ContinuousLinearMap.IsOrthogonalKerProjection.isCompl_ker`: the kernel of the orthogonal kernel
-  projection is a complement of the kernel.
-* `ContinuousLinearMap.exists_norm_le_mul_norm_of_forall_inner_eq_zero`: an operator with closed
-  range and finite-dimensional kernel is bounded below on the `ι`-orthogonal complement of its
-  kernel, `‖e‖ ≤ C ‖T e‖`.
-* `ContinuousLinearMap.apply_eq_of_ker_projection_conj` and
-  `ContinuousLinearMap.apply_eq_of_rightInverse_conj`: an equivalence `e` carrying the kernel of
-  `T` to that of `T'` and the `ι`-pairing to the `ι'`-pairing conjugates the orthogonal kernel
-  projections and right inverses, `π' (e y) = e (π y)` and `Q' (σ f) = e (Q f)` when
-  `T' ∘ e = σ ∘ T`. With `e` the identity, this is their uniqueness.
-* `ContinuousLinearMap.orthogonalKerProjection_conj` and
-  `ContinuousLinearMap.orthogonalRightInverse_conj`: for a continuous linear equivalence `e`
-  preserving the pairings, the canonical orthogonal kernel projection of `T'` is `e ∘ π ∘ e⁻¹`
-  when `e` carries the kernel of `T` onto that of `T'`, and the canonical orthogonal right
-  inverse is `e ∘ Q ∘ σ⁻¹` when `T' ∘ e = σ ∘ T`, with no hypothesis on `T`; they
-  rest on the transport lemmas `ContinuousLinearMap.IsOrthogonalKerProjection.conj` and
-  `ContinuousLinearMap.IsOrthogonalRightInverse.conj`.
-* `ContinuousLinearMap.IsOrthogonalKerProjection.unique` and
-  `ContinuousLinearMap.IsOrthogonalRightInverse.unique`: the projection onto the kernel along its
-  `ι`-orthogonal complement, and the right inverse with values in that complement, are unique.
-  They are named `ContinuousLinearMap.orthogonalKerProjection ι T` and
-  `ContinuousLinearMap.orthogonalRightInverse ι T`.
-* `ContinuousLinearMap.isOrthogonalKerProjection_orthogonalKerProjection` and
-  `ContinuousLinearMap.IsFredholm.isOrthogonalRightInverse_orthogonalRightInverse`: they exist
-  when the kernel is finite-dimensional, respectively when `T` is Fredholm and onto.
-* `ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_apply`: for `T` Fredholm and onto,
-  the component of `e` in the `ι`-orthogonal complement of the kernel is `e - π e = Q (T e)`.
-* `ContinuousLinearMap.IsFredholm.continuousAt_orthogonalKerProjection` and
-  `ContinuousLinearMap.IsFredholm.continuousAt_orthogonalRightInverse`: they are continuous in `T`
-  at every Fredholm operator that is onto.
-* `ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_ker_projection`: continuous
-  projections onto the kernels along their `ι`-orthogonal complements, at the parameters of
-  constant nullity.
-* `ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_rightInverse`: for a family onto
-  at `x₀`, continuous kernel projections and right inverses near `x₀`, with values in the
-  `ι`-orthogonal complements of the kernels, splitting `E` as `ker (T x) ⊕ Q x F`.
-* `ContinuousLinearMap.IsFredholm.exists_contDiffOn_orthogonal_ker_projection` and
-  `ContinuousLinearMap.IsFredholm.exists_contDiffOn_orthogonal_rightInverse`: the same for a
-  real `C^n` family, with `C^n` projections and right inverses.
-* `ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalKerProjection` and
-  `ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalRightInverse`: over `ℝ`, the orthogonal
-  kernel projection and right inverse are `C^n` functions of the operator at every Fredholm
-  operator that is onto.
-* `ContinuousLinearMap.IsFredholm.eventually_isOrthogonalKerProjection_and_isOrthogonalRightInverse`
+* {forward}`ContinuousLinearMap.rightInverse_sub_comp` and
+  {forward}`ContinuousLinearMap.apply_add_apply_apply_eq_self`: for a single operator $`T` and
+  $`\pi` with values in its kernel, $`R - \pi R` is a right inverse of $`T` whenever $`R` is, and
+  when $`\pi` projects along the $`\iota`-orthogonal complement of the kernel, a right inverse $`Q`
+  with values in that complement splits every $`e` as $`e = \pi e + Q(T e)`.
+* {forward}`ContinuousLinearMap.eq_zero_of_mem_ker_of_forall_inner_eq_zero`: an element of the
+  kernel $`\iota`-orthogonal to the kernel vanishes.
+* {forward}`ContinuousLinearMap.IsOrthogonalKerProjection.inner_apply_left_eq_right`: the orthogonal
+  kernel projection is symmetric for the $`\iota`-pairing,
+  $`\langle \iota(\pi e), \iota e' \rangle = \langle \iota e, \iota(\pi e') \rangle`.
+* {forward}`ContinuousLinearMap.IsOrthogonalKerProjection.apply_eq_zero_iff`: the orthogonal kernel
+  projection vanishes exactly on the $`\iota`-orthogonal complement of the kernel.
+* {forward}`ContinuousLinearMap.IsOrthogonalKerProjection.isCompl_ker`: the kernel of the orthogonal
+  kernel projection is a complement of the kernel.
+* {forward}`ContinuousLinearMap.exists_norm_le_mul_norm_of_forall_inner_eq_zero`: an operator with
+  closed range and finite-dimensional kernel is bounded below on the $`\iota`-orthogonal complement
+  of its kernel, $`\|e\| \le C \|T e\|`.
+* {forward}`ContinuousLinearMap.apply_eq_of_ker_projection_conj` and
+  {forward}`ContinuousLinearMap.apply_eq_of_rightInverse_conj`: an equivalence $`e` carrying the
+  kernel of $`T` to that of $`T'` and the $`\iota`-pairing to the $`\iota'`-pairing conjugates the
+  orthogonal kernel projections and right inverses, $`\pi'(e y) = e(\pi y)` and
+  $`Q'(\sigma f) = e(Q f)` when $`T' \circ e = \sigma \circ T`. With $`e` the identity, this is
+  their uniqueness.
+* {forward}`ContinuousLinearMap.orthogonalKerProjection_conj` and
+  {forward}`ContinuousLinearMap.orthogonalRightInverse_conj`: for a continuous linear equivalence
+  $`e` preserving the pairings, the canonical orthogonal kernel projection of $`T'` is
+  $`e \circ \pi \circ e^{-1}` when $`e` carries the kernel of $`T` onto that of $`T'`, and the
+  canonical orthogonal right inverse is $`e \circ Q \circ \sigma^{-1}` when
+  $`T' \circ e = \sigma \circ T`, with no hypothesis on $`T`; they rest on the transport lemmas
+  {forward}`ContinuousLinearMap.IsOrthogonalKerProjection.conj` and
+  {forward}`ContinuousLinearMap.IsOrthogonalRightInverse.conj`.
+* {forward}`ContinuousLinearMap.IsOrthogonalKerProjection.unique` and
+  {forward}`ContinuousLinearMap.IsOrthogonalRightInverse.unique`: the projection onto the kernel
+  along its $`\iota`-orthogonal complement, and the right inverse with values in that complement,
+  are unique. For $`\iota` and $`T` they are named
+  {forward}`ContinuousLinearMap.orthogonalKerProjection` and
+  {forward}`ContinuousLinearMap.orthogonalRightInverse`.
+* {forward}`ContinuousLinearMap.isOrthogonalKerProjection_orthogonalKerProjection` and
+  {forward}`ContinuousLinearMap.IsFredholm.isOrthogonalRightInverse_orthogonalRightInverse`: they
+  exist when the kernel is finite-dimensional, respectively when $`T` is Fredholm and onto.
+* {forward}`ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_apply`: for $`T` Fredholm and
+  onto, the component of $`e` in the $`\iota`-orthogonal complement of the kernel is
+  $`e - \pi e = Q(T e)`.
+* {forward}`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalKerProjection` and
+  {forward}`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalRightInverse`: they are continuous
+  in $`T` at every Fredholm operator that is onto.
+* {forward}`ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_ker_projection`:
+  continuous projections onto the kernels along their $`\iota`-orthogonal complements, at the
+  parameters of constant nullity.
+* {forward}`ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_rightInverse`: for a
+  family onto at $`x_0`, continuous kernel projections and right inverses near $`x_0`, with values
+  in the $`\iota`-orthogonal complements of the kernels, splitting $`E` as
+  $`\ker(T(x)) \oplus Q x F`.
+* {forward}`ContinuousLinearMap.IsFredholm.exists_contDiffOn_orthogonal_ker_projection` and
+  {forward}`ContinuousLinearMap.IsFredholm.exists_contDiffOn_orthogonal_rightInverse`: the same for
+  a real $`C^n` family, with $`C^n` projections and right inverses.
+* {forward}`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalKerProjection` and
+  {forward}`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalRightInverse`: over $`\mathbb{R}`,
+  the orthogonal kernel projection and right inverse are $`C^n` functions of the operator at every
+  Fredholm operator that is onto.
+* {forward}`ContinuousLinearMap.IsFredholm.eventually_isOrthogonalKerProjection_and_isOrthogonalRightInverse`
   says that near a Fredholm operator that is onto, every operator has its orthogonal kernel
   projection and right inverse.
-* `ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`,
-  `ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalKerProjection_apply`,
-  `ContinuousLinearMap.IsFredholm.inner_fderiv_orthogonalKerProjection_apply` and
-  `ContinuousLinearMap.IsFredholm.fderiv_orthogonalKerProjection_apply_eq_iff`: the derivative of
-  the orthogonal kernel projections along a real family, through `T x₀ ∘ π' = -T' ∘ π`, its
-  splitting and its kernel pairings, which characterize it.
-* `ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`,
-  `ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalRightInverse_apply`,
-  `ContinuousLinearMap.IsFredholm.inner_fderiv_orthogonalRightInverse_apply` and
-  `ContinuousLinearMap.IsFredholm.fderiv_orthogonalRightInverse_apply_eq_iff`: the same for the
-  orthogonal right inverses.
-* `ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply`,
-  `IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalKerProjection_apply` and
-  `ContinuousLinearMap.IsFredholm.inner_fderiv_fun_fderiv_orthogonalKerProjection_apply`: the
-  second derivative of the orthogonal kernel projections along a real `C²` family, through
-  `T x₀ ∘ π''`, its complement component and its kernel pairings.
-* `ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply`,
-  `IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalRightInverse_apply` and
-  `ContinuousLinearMap.IsFredholm.inner_fderiv_fun_fderiv_orthogonalRightInverse_apply`: the
-  same for the orthogonal right inverses.
-* `ContinuousLinearMap.IsFredholm.adjoint_comp_fderiv_orthogonalRightInverse_apply`: on the
-  `ι`-orthogonal complement of the kernel, the derivative of the adjoints `(ι ∘ Q x)†` is
-  `-(T' ∘ Q)† ∘ (ι ∘ Q)†`.
+* {forward}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`,
+  {forward}`ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalKerProjection_apply`,
+  {forward}`ContinuousLinearMap.IsFredholm.inner_fderiv_orthogonalKerProjection_apply` and
+  {forward}`ContinuousLinearMap.IsFredholm.fderiv_orthogonalKerProjection_apply_eq_iff`: the
+  derivative of the orthogonal kernel projections along a real family, through
+  $`T x_0 \circ \pi' = -T' \circ \pi`, its splitting and its kernel pairings, which characterize it.
+* {forward}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`,
+  {forward}`ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalRightInverse_apply`,
+  {forward}`ContinuousLinearMap.IsFredholm.inner_fderiv_orthogonalRightInverse_apply` and
+  {forward}`ContinuousLinearMap.IsFredholm.fderiv_orthogonalRightInverse_apply_eq_iff`: the same for
+  the orthogonal right inverses.
+* {forward}`ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply`,
+  {forward (full := ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalKerProjection_apply)}`IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalKerProjection_apply`
+  and
+  {forward}`ContinuousLinearMap.IsFredholm.inner_fderiv_fun_fderiv_orthogonalKerProjection_apply`:
+  the second derivative of the orthogonal kernel projections along a real $`C^2` family, through
+  $`T x_0 \circ \pi''`, its complement component and its kernel pairings.
+* {forward}`ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply`,
+  {forward (full := ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalRightInverse_apply)}`IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalRightInverse_apply`
+  and
+  {forward}`ContinuousLinearMap.IsFredholm.inner_fderiv_fun_fderiv_orthogonalRightInverse_apply`:
+  the same for the orthogonal right inverses.
+* {forward}`ContinuousLinearMap.IsFredholm.adjoint_comp_fderiv_orthogonalRightInverse_apply`: on the
+  $`\iota`-orthogonal complement of the kernel, the derivative of the adjoints
+  $`(\iota \circ Q x)^\dagger` is $`-(T' \circ Q)^\dagger \circ (\iota \circ Q)^\dagger`.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, second edition, Springer, 1976,
+* T. Kato, _Perturbation Theory for Linear Operators_, second edition, Springer, 1976,
   Chapter IV, §5 (stability of the nullity and of the kernel under small perturbations).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix A.2 (Fredholm families and their kernels).
 -/
 
@@ -189,8 +208,8 @@ section SingleOperator
 
 variable {𝕜 E F : Type*} [TopologicalSpace E] [TopologicalSpace F]
 
-/-- If `π` takes values in the kernel of `T` and `R` is a right inverse of `T`, then so is
-`R - π R`. -/
+/-- If {lean}`π` takes values in the kernel of {lean}`T` and {lean}`R` is a right inverse of
+{lean}`T`, then so is $`R - \pi R`. -/
 theorem rightInverse_sub_comp [Ring 𝕜] [AddCommGroup E] [Module 𝕜 E]
     [IsTopologicalAddGroup E] [AddCommGroup F] [Module 𝕜 F]
     {T : E →L[𝕜] F} {π : E →L[𝕜] E} {R : F →L[𝕜] E}
@@ -198,17 +217,18 @@ theorem rightInverse_sub_comp [Ring 𝕜] [AddCommGroup E] [Module 𝕜 E]
   have h0 : T (π (R y)) = 0 := LinearMap.mem_ker.1 (hmem (R y))
   simp [hR y, h0]
 
-/-- Let `ι` be an injective operator into an inner product space. An element of the kernel of `T`
-whose image under `ι` is orthogonal to `ι` of the kernel vanishes. -/
+/-- Let {lean}`ι` be an injective operator into an inner product space. An element of the kernel of
+{lean}`T` whose image under {lean}`ι` is orthogonal to {lean}`ι` of the kernel vanishes. -/
 theorem eq_zero_of_mem_ker_of_forall_inner_eq_zero {H : Type*} [RCLike 𝕜] [AddCommGroup E]
     [Module 𝕜 E] [AddCommGroup F] [Module 𝕜 F] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     {ι : E →L[𝕜] H} (hι : Injective ι) {T : E →L[𝕜] F} {w : E} (hw : w ∈ T.ker)
     (h : ∀ k ∈ T.ker, ⟪ι w, ι k⟫_𝕜 = 0) : w = 0 :=
   hι ((inner_self_eq_zero.1 (h w hw)).trans (map_zero ι).symm)
 
-/-- Let `ι` be an injective operator into an inner product space, let `π` take values in the kernel
-of `T` with `ι (e - π e)` orthogonal to `ι` of the kernel, and let `Q` be a right inverse of `T`
-whose values are `ι`-orthogonal to the kernel. Then every `e` splits as `e = π e + Q (T e)`. -/
+/-- Let {lean}`ι` be an injective operator into an inner product space, let {lean}`π` take values in
+the kernel of {lean}`T` with {lean}`ι (e - π e)` orthogonal to {lean}`ι` of the kernel, and let
+{lean}`Q` be a right inverse of {lean}`T` whose values are {lean}`ι`-orthogonal to the kernel. Then
+every {lean}`e` splits as {lean}`e = π e + Q (T e)`. -/
 theorem apply_add_apply_apply_eq_self {H : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]
     [AddCommGroup F] [Module 𝕜 F] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     {ι : E →L[𝕜] H} (hι : Injective ι) {T : E →L[𝕜] F}
@@ -229,23 +249,26 @@ section Orthogonal
 variable {H : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommGroup F] [Module 𝕜 F]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {ι : E →L[𝕜] H} {T : E →L[𝕜] F}
 
-/-- `π` is the projection onto the kernel of `T` along its `ι`-orthogonal complement: it takes
-values in the kernel, and `ι (e - π e)` is orthogonal to `ι k` for every `k` in the kernel. -/
+/-- {lean}`π` is the projection onto the kernel of {lean}`T` along its {lean}`ι`-orthogonal
+complement: it takes values in the kernel, and $`\iota(e - \pi e)` is orthogonal to $`\iota k` for
+every $`k` in the kernel. -/
 structure IsOrthogonalKerProjection (ι : E →L[𝕜] H) (T : E →L[𝕜] F) (π : E →L[𝕜] E) : Prop where
   /-- The projection takes values in the kernel. -/
   mem_ker : ∀ e, π e ∈ T.ker
-  /-- The projection is along the `ι`-orthogonal complement of the kernel. -/
+  /-- The projection is along the {lean}`ι`-orthogonal complement of the kernel. -/
   inner_sub_eq_zero : ∀ e, ∀ k ∈ T.ker, ⟪ι (e - π e), ι k⟫_𝕜 = 0
 
-/-- `Q` is a right inverse of `T` whose values are `ι`-orthogonal to the kernel of `T`. -/
+/-- {lean}`Q` is a right inverse of {lean}`T` whose values are {lean}`ι`-orthogonal to the kernel of
+{lean}`T`. -/
 structure IsOrthogonalRightInverse (ι : E →L[𝕜] H) (T : E →L[𝕜] F) (Q : F →L[𝕜] E) : Prop where
-  /-- `Q` is a right inverse of `T`. -/
+  /-- {lean}`Q` is a right inverse of {lean}`T`. -/
   rightInverse : RightInverse Q T
-  /-- The values of `Q` are `ι`-orthogonal to the kernel. -/
+  /-- The values of {lean}`Q` are {lean}`ι`-orthogonal to the kernel. -/
   inner_eq_zero : ∀ y, ∀ k ∈ T.ker, ⟪ι (Q y), ι k⟫_𝕜 = 0
 
-/-- **Uniqueness of the orthogonal kernel projection.** For an injective `ι` into an inner product
-space, two projections onto the kernel of `T` along its `ι`-orthogonal complement agree. -/
+/-- *Uniqueness of the orthogonal kernel projection.* For an injective {lean}`ι` into an inner
+product space, two projections onto the kernel of {lean}`T` along its {lean}`ι`-orthogonal
+complement agree. -/
 theorem IsOrthogonalKerProjection.unique (hι : Injective ι) {π π' : E →L[𝕜] E}
     (h : IsOrthogonalKerProjection ι T π) (h' : IsOrthogonalKerProjection ι T π') : π = π' := by
   ext e
@@ -255,14 +278,14 @@ theorem IsOrthogonalKerProjection.unique (hι : Injective ι) {π π' : E →L[�
   rw [hd, map_sub, inner_sub_left, h'.inner_sub_eq_zero e k hk, h.inner_sub_eq_zero e k hk,
     sub_zero]
 
-/-- The orthogonal kernel projection fixes the kernel, for an injective `ι`. -/
+/-- The orthogonal kernel projection fixes the kernel, for an injective {lean}`ι`. -/
 theorem IsOrthogonalKerProjection.apply_of_mem_ker (hι : Injective ι) {π : E →L[𝕜] E}
     (h : IsOrthogonalKerProjection ι T π) {k : E} (hk : k ∈ T.ker) : π k = k :=
   (sub_eq_zero.1 (eq_zero_of_mem_ker_of_forall_inner_eq_zero hι
     (T.ker.sub_mem hk (h.mem_ker k)) (h.inner_sub_eq_zero k))).symm
 
-/-- The orthogonal kernel projection vanishes exactly on the `ι`-orthogonal complement of the
-kernel, for an injective `ι`. -/
+/-- The orthogonal kernel projection vanishes exactly on the {lean}`ι`-orthogonal complement of the
+kernel, for an injective {lean}`ι`. -/
 theorem IsOrthogonalKerProjection.apply_eq_zero_iff (hι : Injective ι) {π : E →L[𝕜] E}
     (h : IsOrthogonalKerProjection ι T π) {e : E} :
     π e = 0 ↔ ∀ k ∈ T.ker, ⟪ι e, ι k⟫_𝕜 = 0 := by
@@ -271,7 +294,7 @@ theorem IsOrthogonalKerProjection.apply_eq_zero_iff (hι : Injective ι) {π : E
     simpa [inner_sub_left, he k hk] using h.inner_sub_eq_zero e k hk
 
 /-- The kernel of the orthogonal kernel projection is a complement of the kernel, for an injective
-`ι`. -/
+{lean}`ι`. -/
 theorem IsOrthogonalKerProjection.isCompl_ker (hι : Injective ι) {π : E →L[𝕜] E}
     (h : IsOrthogonalKerProjection ι T π) : IsCompl π.ker T.ker := by
   simpa [LinearMap.ker_codRestrict] using (LinearMap.isCompl_of_proj
@@ -279,7 +302,8 @@ theorem IsOrthogonalKerProjection.isCompl_ker (hι : Injective ι) {π : E →L[
     fun x ↦ Subtype.ext (h.apply_of_mem_ker hι x.property)).symm
 
 /-- Pairing with the orthogonal kernel projection gives its squared norm:
-`⟪ι e, ι (π e)⟫ = ‖ι (π e)‖²`, since `ι (e - π e)` is orthogonal to `ι (π e)`. -/
+$`\langle \iota e, \iota(\pi e) \rangle = \|\iota(\pi e)\|^2`, since {lean}`ι (e - π e)` is
+orthogonal to {lean}`ι (π e)`. -/
 theorem IsOrthogonalKerProjection.inner_apply_eq_norm_sq {π : E →L[𝕜] E}
     (h : IsOrthogonalKerProjection ι T π) (e : E) :
     ⟪ι e, ι (π e)⟫_𝕜 = (‖ι (π e)‖ : 𝕜) ^ 2 := by
@@ -287,15 +311,16 @@ theorem IsOrthogonalKerProjection.inner_apply_eq_norm_sq {π : E →L[𝕜] E}
   rw [map_sub, inner_sub_left, sub_eq_zero] at h₀
   rw [h₀, inner_self_eq_norm_sq_to_K]
 
-/-- The real form of `IsOrthogonalKerProjection.inner_apply_eq_norm_sq`, without the coercion:
-`⟪ι e, ι (π e)⟫_ℝ = ‖ι (π e)‖²`. -/
+/-- The real form of {name}`IsOrthogonalKerProjection.inner_apply_eq_norm_sq`, without the coercion:
+$`\langle \iota e, \iota(\pi e) \rangle_{\mathbb{R}} = \|\iota(\pi e)\|^2`. -/
 theorem IsOrthogonalKerProjection.real_inner_apply_eq_norm_sq [Module ℝ E] [Module ℝ F]
     [InnerProductSpace ℝ H] {ι : E →L[ℝ] H} {T : E →L[ℝ] F} {π : E →L[ℝ] E}
     (h : IsOrthogonalKerProjection ι T π) (e : E) : ⟪ι e, ι (π e)⟫_ℝ = ‖ι (π e)‖ ^ 2 := by
   simpa only [RCLike.ofReal_real_eq_id, id_eq] using h.inner_apply_eq_norm_sq e
 
-/-- **An orthogonal kernel projection is symmetric for the `ι`-pairing:**
-`⟪ι (π e), ι e'⟫ = ⟪ι e, ι (π e')⟫`, both sides being `⟪ι (π e), ι (π e')⟫`. -/
+/-- *An orthogonal kernel projection is symmetric for the {lean}`ι`-pairing:*
+$`\langle \iota(\pi e), \iota e' \rangle = \langle \iota e, \iota(\pi e') \rangle`, both sides being
+{lean}`⟪ι (π e), ι (π e')⟫_𝕜`. -/
 theorem IsOrthogonalKerProjection.inner_apply_left_eq_right {π : E →L[𝕜] E}
     (h : IsOrthogonalKerProjection ι T π) (e e' : E) : ⟪ι (π e), ι e'⟫_𝕜 = ⟪ι e, ι (π e')⟫_𝕜 := by
   have h₁ := h.inner_sub_eq_zero e' (π e) (h.mem_ker e)
@@ -303,8 +328,9 @@ theorem IsOrthogonalKerProjection.inner_apply_left_eq_right {π : E →L[𝕜] E
   rw [map_sub, inner_sub_left, sub_eq_zero] at h₁ h₂
   rw [h₂, ← inner_conj_symm, h₁, inner_conj_symm]
 
-/-- **Uniqueness of the orthogonal right inverse.** For an injective `ι` into an inner product
-space, two right inverses of `T` whose values are `ι`-orthogonal to the kernel of `T` agree. -/
+/-- *Uniqueness of the orthogonal right inverse.* For an injective {lean}`ι` into an inner product
+space, two right inverses of {lean}`T` whose values are {lean}`ι`-orthogonal to the kernel of
+{lean}`T` agree. -/
 theorem IsOrthogonalRightInverse.unique (hι : Injective ι) {Q Q' : F →L[𝕜] E}
     (h : IsOrthogonalRightInverse ι T Q) (h' : IsOrthogonalRightInverse ι T Q') : Q = Q' := by
   ext y
@@ -312,9 +338,10 @@ theorem IsOrthogonalRightInverse.unique (hι : Injective ι) {Q Q' : F →L[𝕜
     (LinearMap.mem_ker.2 (by simp [h.rightInverse y, h'.rightInverse y])) fun k hk ↦ ?_)
   rw [map_sub, inner_sub_left, h.inner_eq_zero y k hk, h'.inner_eq_zero y k hk, sub_zero]
 
-/-- **The orthogonal splitting.** For an injective `ι`, if `π` is the projection onto the kernel
-of `T` along its `ι`-orthogonal complement and `Q` is a right inverse of `T` with values in that
-complement, then every `e` splits as `e = π e + Q (T e)`. -/
+/-- *The orthogonal splitting.* For an injective {lean}`ι`, if {lean}`π` is the projection onto the
+kernel of {lean}`T` along its {lean}`ι`-orthogonal complement and {lean}`Q` is a right inverse of
+{lean}`T` with values in that complement, then every {lean}`e` splits as {lean}`e = π e + Q (T e)`.
+-/
 theorem IsOrthogonalKerProjection.apply_add_apply_apply_eq_self (hι : Injective ι)
     {π : E →L[𝕜] E} {Q : F →L[𝕜] E} (hπ : IsOrthogonalKerProjection ι T π)
     (hQ : IsOrthogonalRightInverse ι T Q) (e : E) : π e + Q (T e) = e :=
@@ -322,26 +349,27 @@ theorem IsOrthogonalKerProjection.apply_add_apply_apply_eq_self (hι : Injective
     hQ.rightInverse hQ.inner_eq_zero e
 
 open Classical in
-/-- **The orthogonal kernel projection** of `T` for `ι`: the projection onto the kernel of `T`
-along its `ι`-orthogonal complement. It is unique for an injective `ι`
-(`ContinuousLinearMap.IsOrthogonalKerProjection.unique`) and exists when the kernel is
+/-- *The orthogonal kernel projection* of {lean}`T` for {lean}`ι`: the projection onto the kernel of
+{lean}`T` along its {lean}`ι`-orthogonal complement. It is unique for an injective {lean}`ι`
+({name}`ContinuousLinearMap.IsOrthogonalKerProjection.unique`) and exists when the kernel is
 finite-dimensional
-(`ContinuousLinearMap.isOrthogonalKerProjection_orthogonalKerProjection`); it is `0` when no
-such projection exists. -/
+({forward}`ContinuousLinearMap.isOrthogonalKerProjection_orthogonalKerProjection`); it is $`0` when
+no such projection exists. -/
 noncomputable def orthogonalKerProjection (ι : E →L[𝕜] H) (T : E →L[𝕜] F) : E →L[𝕜] E :=
   if h : ∃ π, IsOrthogonalKerProjection ι T π then h.choose else 0
 
 open Classical in
-/-- **The orthogonal right inverse** of `T` for `ι`: the right inverse of `T` whose values are
-`ι`-orthogonal to the kernel of `T`. It is unique for an injective `ι`
-(`ContinuousLinearMap.IsOrthogonalRightInverse.unique`) and exists when `T` is Fredholm and onto
-(`ContinuousLinearMap.IsFredholm.isOrthogonalRightInverse_orthogonalRightInverse`); it is `0`
-when no such right inverse exists. -/
+/-- *The orthogonal right inverse* of {lean}`T` for {lean}`ι`: the right inverse of {lean}`T` whose
+values are {lean}`ι`-orthogonal to the kernel of {lean}`T`. It is unique for an injective {lean}`ι`
+({name}`ContinuousLinearMap.IsOrthogonalRightInverse.unique`) and exists when {lean}`T` is Fredholm
+and onto
+({forward}`ContinuousLinearMap.IsFredholm.isOrthogonalRightInverse_orthogonalRightInverse`); it is
+$`0` when no such right inverse exists. -/
 noncomputable def orthogonalRightInverse (ι : E →L[𝕜] H) (T : E →L[𝕜] F) : F →L[𝕜] E :=
   if h : ∃ Q, IsOrthogonalRightInverse ι T Q then h.choose else 0
 
-/-- Whenever a projection onto the kernel along its `ι`-orthogonal complement exists,
-`ContinuousLinearMap.orthogonalKerProjection ι T` is one. -/
+/-- Whenever a projection onto the kernel along its {lean}`ι`-orthogonal complement exists,
+{lean}`ContinuousLinearMap.orthogonalKerProjection ι T` is one. -/
 theorem IsOrthogonalKerProjection.isOrthogonalKerProjection_orthogonalKerProjection
     {π : E →L[𝕜] E} (h : IsOrthogonalKerProjection ι T π) :
     IsOrthogonalKerProjection ι T (orthogonalKerProjection ι T) := by
@@ -349,8 +377,8 @@ theorem IsOrthogonalKerProjection.isOrthogonalKerProjection_orthogonalKerProject
   rw [orthogonalKerProjection, dite_eq_left_of_eq_true (eq_true he)]
   exact he.choose_spec
 
-/-- Whenever a right inverse with values `ι`-orthogonal to the kernel exists,
-`ContinuousLinearMap.orthogonalRightInverse ι T` is one. -/
+/-- Whenever a right inverse with values {lean}`ι`-orthogonal to the kernel exists,
+{lean}`ContinuousLinearMap.orthogonalRightInverse ι T` is one. -/
 theorem IsOrthogonalRightInverse.isOrthogonalRightInverse_orthogonalRightInverse
     {Q : F →L[𝕜] E} (h : IsOrthogonalRightInverse ι T Q) :
     IsOrthogonalRightInverse ι T (orthogonalRightInverse ι T) := by
@@ -358,14 +386,14 @@ theorem IsOrthogonalRightInverse.isOrthogonalRightInverse_orthogonalRightInverse
   rw [orthogonalRightInverse, dite_eq_left_of_eq_true (eq_true he)]
   exact he.choose_spec
 
-/-- For an injective `ι`, a projection onto the kernel of `T` along its `ι`-orthogonal complement
-is `ContinuousLinearMap.orthogonalKerProjection ι T`. -/
+/-- For an injective {lean}`ι`, a projection onto the kernel of {lean}`T` along its
+{lean}`ι`-orthogonal complement is {lean}`ContinuousLinearMap.orthogonalKerProjection ι T`. -/
 theorem IsOrthogonalKerProjection.eq_orthogonalKerProjection (hι : Injective ι) {π : E →L[𝕜] E}
     (h : IsOrthogonalKerProjection ι T π) : π = orthogonalKerProjection ι T :=
   h.unique hι h.isOrthogonalKerProjection_orthogonalKerProjection
 
-/-- For an injective `ι`, a right inverse of `T` with values `ι`-orthogonal to the kernel is
-`ContinuousLinearMap.orthogonalRightInverse ι T`. -/
+/-- For an injective {lean}`ι`, a right inverse of {lean}`T` with values {lean}`ι`-orthogonal to the
+kernel is {lean}`ContinuousLinearMap.orthogonalRightInverse ι T`. -/
 theorem IsOrthogonalRightInverse.eq_orthogonalRightInverse (hι : Injective ι) {Q : F →L[𝕜] E}
     (h : IsOrthogonalRightInverse ι T Q) : Q = orthogonalRightInverse ι T :=
   h.unique hι h.isOrthogonalRightInverse_orthogonalRightInverse
@@ -378,9 +406,9 @@ variable {H E' F' H' : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Ad
   [NormedAddCommGroup H'] [InnerProductSpace 𝕜 H'] {ι : E →L[𝕜] H} {ι' : E' →L[𝕜] H'}
   {T : E →L[𝕜] F} {T' : E' →L[𝕜] F'}
 
-/-- An equivalence carrying the kernel of `T` onto the kernel of `T'` and the pairing through `ι`
-to the pairing through `ι'` carries vectors `ι`-orthogonal to the kernel of `T` to vectors
-`ι'`-orthogonal to the kernel of `T'`. -/
+/-- An equivalence carrying the kernel of {lean}`T` onto the kernel of {lean}`T'` and the pairing
+through {lean}`ι` to the pairing through {lean}`ι'` carries vectors {lean}`ι`-orthogonal to the
+kernel of {lean}`T` to vectors {lean}`ι'`-orthogonal to the kernel of {lean}`T'`. -/
 private theorem inner_map_eq_zero_of_ker_conj (e : E ≃ₗ[𝕜] E')
     (hker : ∀ y, e y ∈ T'.ker ↔ y ∈ T.ker)
     (he : ∀ y y', ⟪ι' (e y), ι' (e y')⟫_𝕜 = ⟪ι y, ι y'⟫_𝕜) {y : E}
@@ -389,12 +417,12 @@ private theorem inner_map_eq_zero_of_ker_conj (e : E ≃ₗ[𝕜] E')
   rw [← e.apply_symm_apply k, he]
   exact hy _ ((hker _).1 (by rwa [e.apply_symm_apply]))
 
-/-- **Orthogonal kernel projections are equivariant.** Let `e : E ≃ₗ[𝕜] E'` carry the kernel of
-`T` onto the kernel of `T'` and the pairing through `ι` to the pairing through `ι'`, with `ι'`
-injective. If `π` takes values in the kernel of `T` with `ι (y - π y)` orthogonal to `ι` of the
-kernel, and `π'` is such a projection for `T'` and `ι'`, then `π' (e y) = e (π y)`. For
-`e = LinearEquiv.refl` this is the uniqueness of the projection. No linearity of `π` or `π'` is
-assumed. -/
+/-- *Orthogonal kernel projections are equivariant.* Let {lean}`e : E ≃ₗ[𝕜] E'` carry the kernel of
+{lean}`T` onto the kernel of {lean}`T'` and the pairing through {lean}`ι` to the pairing through
+{lean}`ι'`, with {lean}`ι'` injective. If {lean}`π` takes values in the kernel of {lean}`T` with
+{lean}`ι (y - π y)` orthogonal to {lean}`ι` of the kernel, and {lean}`π'` is such a projection for
+{lean}`T'` and {lean}`ι'`, then {lean}`π' (e y) = e (π y)`. For {forward_lean}`e = LinearEquiv.refl`
+this is the uniqueness of the projection. No linearity of {lean}`π` or {lean}`π'` is assumed. -/
 theorem apply_eq_of_ker_projection_conj (hι' : Injective ι') (e : E ≃ₗ[𝕜] E')
     (hker : ∀ y, e y ∈ T'.ker ↔ y ∈ T.ker)
     (he : ∀ y y', ⟪ι' (e y), ι' (e y')⟫_𝕜 = ⟪ι y, ι y'⟫_𝕜) {π : E → E} {π' : E' → E'}
@@ -410,12 +438,13 @@ theorem apply_eq_of_ker_projection_conj (hι' : Injective ι') (e : E ≃ₗ[�
   rw [h, map_sub, inner_sub_left, inner_map_eq_zero_of_ker_conj e hker he (hπo y) hk,
     hπ'o _ k hk, sub_zero]
 
-/-- **Orthogonal right inverses are equivariant.** Let `e : E ≃ₗ[𝕜] E'` carry the kernel of `T`
-onto the kernel of `T'` and the pairing through `ι` to the pairing through `ι'`, with `ι'`
-injective, and let `T' (e y) = σ (T y)`. If `Q` is a right inverse of `T` with values
-`ι`-orthogonal to the kernel, and `Q'` such a right inverse of `T'` for `ι'`, then
-`Q' (σ f) = e (Q f)`. For `e = LinearEquiv.refl` this is the uniqueness of the right inverse.
-No linearity of `Q`, `Q'` or `σ` is assumed. -/
+/-- *Orthogonal right inverses are equivariant.* Let {lean}`e : E ≃ₗ[𝕜] E'` carry the kernel of
+{lean}`T` onto the kernel of {lean}`T'` and the pairing through {lean}`ι` to the pairing through
+{lean}`ι'`, with {lean}`ι'` injective, and let {lean}`∀ y, T' (e y) = σ (T y)`. If {lean}`Q` is a
+right inverse of {lean}`T` with values {lean}`ι`-orthogonal to the kernel, and {lean}`Q'` such a
+right inverse of {lean}`T'` for {lean}`ι'`, then {lean}`Q' (σ f) = e (Q f)`. For
+{forward_lean}`e = LinearEquiv.refl` this is the uniqueness of the right inverse. No linearity of
+{lean}`Q`, {lean}`Q'` or {lean}`σ` is assumed. -/
 theorem apply_eq_of_rightInverse_conj (hι' : Injective ι') (e : E ≃ₗ[𝕜] E') (σ : F → F')
     (hTe : ∀ y, T' (e y) = σ (T y)) (hker : ∀ y, e y ∈ T'.ker ↔ y ∈ T.ker)
     (he : ∀ y y', ⟪ι' (e y), ι' (e y')⟫_𝕜 = ⟪ι y, ι y'⟫_𝕜) {Q : F → E} {Q' : F' → E'}
@@ -431,28 +460,31 @@ theorem apply_eq_of_rightInverse_conj (hι' : Injective ι') (e : E ≃ₗ[𝕜]
 
 section Conj
 
-/-- An element of `E'` lies in the kernel of `T'` exactly when its preimage under `e` lies in the
-kernel of `T`, when `e` carries the kernel of `T` onto the kernel of `T'`. -/
+/-- An element of {lean}`E'` lies in the kernel of {lean}`T'` exactly when its preimage under
+{lean}`e` lies in the kernel of {lean}`T`, when {lean}`e` carries the kernel of {lean}`T` onto the
+kernel of {lean}`T'`. -/
 private theorem symm_apply_mem_ker_iff (e : E ≃L[𝕜] E') (hker : ∀ y, e y ∈ T'.ker ↔ y ∈ T.ker)
     (k : E') : e.symm k ∈ T.ker ↔ k ∈ T'.ker := by
   rw [← hker, e.apply_symm_apply]
 
-/-- An equivalence `e` with `T' ∘ e = σ ∘ T` carries the kernel of `T` onto the kernel of `T'`. -/
+/-- An equivalence {lean}`e` with $`T' \circ e = \sigma \circ T` carries the kernel of {lean}`T`
+onto the kernel of {lean}`T'`. -/
 private theorem map_mem_ker_iff_of_comp_eq (e : E ≃L[𝕜] E') (σ : F ≃L[𝕜] F')
     (hTe : ∀ y, T' (e y) = σ (T y)) (y : E) : e y ∈ T'.ker ↔ y ∈ T.ker := by
   simp only [LinearMap.mem_ker, coe_coe, hTe, σ.map_eq_zero_iff]
 
-/-- The inverse of an equivalence carrying the pairing through `ι` to the pairing through `ι'`
-carries the pairing through `ι'` back to the pairing through `ι`. -/
+/-- The inverse of an equivalence carrying the pairing through {lean}`ι` to the pairing through
+{lean}`ι'` carries the pairing through {lean}`ι'` back to the pairing through {lean}`ι`. -/
 private theorem inner_symm_apply (e : E ≃L[𝕜] E')
     (he : ∀ y y', ⟪ι' (e y), ι' (e y')⟫_𝕜 = ⟪ι y, ι y'⟫_𝕜) (y y' : E') :
     ⟪ι (e.symm y), ι (e.symm y')⟫_𝕜 = ⟪ι' y, ι' y'⟫_𝕜 := by
   rw [← he, e.apply_symm_apply, e.apply_symm_apply]
 
-/-- **Transport of orthogonal kernel projections.** Let `e : E ≃L[𝕜] E'` carry the kernel of `T`
-onto the kernel of `T'` and the pairing through `ι` to the pairing through `ι'`. If `π` is the
-projection onto the kernel of `T` along its `ι`-orthogonal complement, then `e ∘ π ∘ e⁻¹` is the
-projection onto the kernel of `T'` along its `ι'`-orthogonal complement. -/
+/-- *Transport of orthogonal kernel projections.* Let {lean}`e : E ≃L[𝕜] E'` carry the kernel of
+{lean}`T` onto the kernel of {lean}`T'` and the pairing through {lean}`ι` to the pairing through
+{lean}`ι'`. If {lean}`π` is the projection onto the kernel of {lean}`T` along its
+{lean}`ι`-orthogonal complement, then $`e \circ \pi \circ e^{-1}` is the projection onto the kernel
+of {lean}`T'` along its {lean}`ι'`-orthogonal complement. -/
 theorem IsOrthogonalKerProjection.conj (e : E ≃L[𝕜] E') (hker : ∀ y, e y ∈ T'.ker ↔ y ∈ T.ker)
     (he : ∀ y y', ⟪ι' (e y), ι' (e y')⟫_𝕜 = ⟪ι y, ι y'⟫_𝕜) {π : E →L[𝕜] E}
     (hπ : IsOrthogonalKerProjection ι T π) :
@@ -464,10 +496,11 @@ theorem IsOrthogonalKerProjection.conj (e : E ≃L[𝕜] E') (hker : ∀ y, e y 
     rw [hd, ← e.apply_symm_apply k, he]
     exact hπ.inner_sub_eq_zero _ _ ((symm_apply_mem_ker_iff e hker k).2 hk)
 
-/-- **Transport of orthogonal right inverses.** Let `e : E ≃L[𝕜] E'` and `σ : F ≃L[𝕜] F'` satisfy
-`T' ∘ e = σ ∘ T`, and let `e` carry the pairing through `ι` to the pairing through `ι'`. If `Q`
-is a right inverse of `T` with values `ι`-orthogonal to its kernel, then `e ∘ Q ∘ σ⁻¹` is a right
-inverse of `T'` with values `ι'`-orthogonal to its kernel. -/
+/-- *Transport of orthogonal right inverses.* Let {lean}`e : E ≃L[𝕜] E'` and {lean}`σ : F ≃L[𝕜] F'`
+satisfy $`T' \circ e = \sigma \circ T`, and let {lean}`e` carry the pairing through {lean}`ι` to the
+pairing through {lean}`ι'`. If {lean}`Q` is a right inverse of {lean}`T` with values
+{lean}`ι`-orthogonal to its kernel, then $`e \circ Q \circ \sigma^{-1}` is a right inverse of
+{lean}`T'` with values {lean}`ι'`-orthogonal to its kernel. -/
 theorem IsOrthogonalRightInverse.conj (e : E ≃L[𝕜] E') (σ : F ≃L[𝕜] F')
     (hTe : ∀ y, T' (e y) = σ (T y)) (he : ∀ y y', ⟪ι' (e y), ι' (e y')⟫_𝕜 = ⟪ι y, ι y'⟫_𝕜)
     {Q : F →L[𝕜] E} (hQ : IsOrthogonalRightInverse ι T Q) :
@@ -478,10 +511,11 @@ theorem IsOrthogonalRightInverse.conj (e : E ≃L[𝕜] E') (σ : F ≃L[𝕜] F
     exact hQ.inner_eq_zero _ _
       ((symm_apply_mem_ker_iff e (map_mem_ker_iff_of_comp_eq e σ hTe) k).2 hk)
 
-/-- **Conjugation law of the orthogonal kernel projections.** Let `e : E ≃L[𝕜] E'` carry the
-kernel of `T` onto the kernel of `T'` and the pairing through `ι` to the pairing through `ι'`,
-with `ι'` injective. Then the orthogonal kernel projection of `T'` is that of `T` conjugated by
-`e`. No finiteness of the kernels is assumed: if neither projection exists, both sides are `0`. -/
+/-- *Conjugation law of the orthogonal kernel projections.* Let {lean}`e : E ≃L[𝕜] E'` carry the
+kernel of {lean}`T` onto the kernel of {lean}`T'` and the pairing through {lean}`ι` to the pairing
+through {lean}`ι'`, with {lean}`ι'` injective. Then the orthogonal kernel projection of {lean}`T'`
+is that of {lean}`T` conjugated by {lean}`e`. No finiteness of the kernels is assumed: if neither
+projection exists, both sides are $`0`. -/
 theorem orthogonalKerProjection_conj (e : E ≃L[𝕜] E') (hker : ∀ y, e y ∈ T'.ker ↔ y ∈ T.ker)
     (he : ∀ y y', ⟪ι' (e y), ι' (e y')⟫_𝕜 = ⟪ι y, ι y'⟫_𝕜) (hι' : Injective ι') :
     orthogonalKerProjection ι' T' =
@@ -494,11 +528,12 @@ theorem orthogonalKerProjection_conj (e : E ≃L[𝕜] E') (hker : ∀ y, e y �
       h ⟨_, hπ'.conj e.symm (symm_apply_mem_ker_iff e hker) (inner_symm_apply e he)⟩
     simp [orthogonalKerProjection, h, h']
 
-/-- **Conjugation law of the orthogonal right inverses.** Let `e : E ≃L[𝕜] E'` and
-`σ : F ≃L[𝕜] F'` satisfy `T' ∘ e = σ ∘ T`, and let `e` carry the pairing through `ι` to the
-pairing through `ι'`, with `ι'` injective. Then the orthogonal right inverse of `T'` is
-`e ∘ Q ∘ σ⁻¹` for the orthogonal right inverse `Q` of `T`. No Fredholm property is assumed: if
-neither right inverse exists, both sides are `0`. -/
+/-- *Conjugation law of the orthogonal right inverses.* Let {lean}`e : E ≃L[𝕜] E'` and
+{lean}`σ : F ≃L[𝕜] F'` satisfy $`T' \circ e = \sigma \circ T`, and let {lean}`e` carry the pairing
+through {lean}`ι` to the pairing through {lean}`ι'`, with {lean}`ι'` injective. Then the orthogonal
+right inverse of {lean}`T'` is $`e \circ Q \circ \sigma^{-1}` for the orthogonal right inverse $`Q`
+of {lean}`T`. No Fredholm property is assumed: if neither right inverse exists, both sides are $`0`.
+-/
 theorem orthogonalRightInverse_conj (e : E ≃L[𝕜] E') (σ : F ≃L[𝕜] F')
     (hTe : ∀ y, T' (e y) = σ (T y)) (he : ∀ y y', ⟪ι' (e y), ι' (e y')⟫_𝕜 = ⟪ι y, ι y'⟫_𝕜)
     (hι' : Injective ι') :
@@ -531,11 +566,12 @@ private noncomputable def euclideanEquiv (K : Submodule 𝕜 E) [FiniteDimension
   ContinuousLinearEquiv.ofFinrankEq (by simp)
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- The pointwise half of the kernel projection theorems. Let `κ x` be operators on `ker (T x₀)`
-which are injective with range `ker (T x)` at the parameters of constant nullity, and let `κ' x`
-be `κ x` read on a Euclidean space. On an open set `U' ∋ x₀` the Gram operators of `ι κ' x` are
-invertible, and the Gram projections of `κ' x` are projections onto the kernels along their
-`ι`-orthogonal complements at the parameters of constant nullity. -/
+/-- The pointwise half of the kernel projection theorems. Let $`\kappa x` be operators on
+$`\ker(T(x_0))` which are injective with range $`\ker(T(x))` at the parameters of constant nullity,
+and let $`\kappa' x` be $`\kappa x` read on a Euclidean space. On an open set $`U' \ni x_0` the Gram
+operators of $`\iota \kappa' x` are invertible, and the Gram projections of $`\kappa' x` are
+projections onto the kernels along their {lean}`ι`-orthogonal complements at the parameters of
+constant nullity. -/
 private theorem orthogonal_ker_projection_of_ker_parametrization {X : Type*} [TopologicalSpace X]
     {T : X → E →L[𝕜] F} {x₀ : X} (ι : E →L[𝕜] H) (hι : Injective ι)
     [FiniteDimensional 𝕜 (T x₀).ker] {U : Set X} (hU : IsOpen U) (hx₀U : x₀ ∈ U)
@@ -575,8 +611,8 @@ private theorem orthogonal_ker_projection_of_ker_parametrization {X : Type*} [To
 variable {X : Type*} [TopologicalSpace X] {T : X → E →L[𝕜] F} {x₀ : X}
 
 omit [CompleteSpace F] in
-/-- Near a parameter where a continuous family is Fredholm and onto, the right inverses `R x` of a
-splitting with `T x (R x y) + P x y = y` are right inverses, every `T x` is onto, and the nullity
+/-- Near a parameter where a continuous family is Fredholm and onto, the right inverses $`R x` of a
+splitting with $`T x (R x y) + P x y = y` are right inverses, every $`T(x)` is onto, and the nullity
 is constant. -/
 private theorem surjective_of_splitting (hT₀ : IsFredholm (T x₀)) (hsurj : Surjective (T x₀))
     (hT : ContinuousAt T x₀) {S : Submodule 𝕜 F} {U : Set X} (hx₀U : x₀ ∈ U)
@@ -600,10 +636,10 @@ private theorem surjective_of_splitting (hT₀ : IsFredholm (T x₀)) (hsurj : S
     (by rw [LinearMap.range_eq_top.2 hsurjx, LinearMap.range_eq_top.2 hsurj])⟩
 
 omit [CompleteSpace E] [CompleteSpace F] [CompleteSpace H] [TopologicalSpace X] in
-/-- The pointwise half of the right inverse theorems for families: where `π x` is the projection
-onto `ker (T x)` along its `ι`-orthogonal complement at constant nullity and `R x` is a right
-inverse of `T x` at constant nullity, `T x` is onto and `R x - π x R x` is the right inverse with
-values in that complement. -/
+/-- The pointwise half of the right inverse theorems for families: where {lean}`π x` is the
+projection onto $`\ker(T(x))` along its {lean}`ι`-orthogonal complement at constant nullity and
+{lean}`R x` is a right inverse of {lean}`T x` at constant nullity, {lean}`T x` is onto and
+$`R x - \pi x R x` is the right inverse with values in that complement. -/
 private theorem orthogonal_rightInverse_of_projection {ι : E →L[𝕜] H} (hι : Injective ι)
     {U₁ U₂ W : Set X} {π : X → E →L[𝕜] E} {R : X → F →L[𝕜] E}
     (hπker : ∀ x ∈ U₁, finrank 𝕜 (T x).ker = finrank 𝕜 (T x₀).ker →
@@ -623,12 +659,13 @@ private theorem orthogonal_rightInverse_of_projection {ι : E →L[𝕜] H} (hι
   exact ⟨fun y ↦ ⟨R x y, hTR y⟩, hmem, hfix, horth, rightInverse_sub_comp hmem hTR, hQorth,
     apply_add_apply_apply_eq_self hι hmem horth (rightInverse_sub_comp hmem hTR) hQorth⟩
 
-/-- **Orthogonal kernel projections of a Fredholm family move continuously.** Let `T` be
-continuous on an open set `s` and Fredholm at `x₀ ∈ s`, and let `ι : E →L[𝕜] H` be injective, into
-a Hilbert space. Near `x₀` there is a continuous family of operators `π x : E →L[𝕜] E` which, at
-every parameter where the kernel of `T x` has the dimension of that of `T x₀`, is the projection
-onto `ker (T x)` along its `ι`-orthogonal complement: `π x` takes values in `ker (T x)`, fixes it,
-and `ι (e - π x e)` is orthogonal to `ι k` for every `k ∈ ker (T x)`. -/
+/-- *Orthogonal kernel projections of a Fredholm family move continuously.* Let {lean}`T` be
+continuous on an open set {lean}`s` and Fredholm at $`x_0 \in s`, and let {lean}`ι : E →L[𝕜] H` be
+injective, into a Hilbert space. Near {lean}`x₀` there is a continuous family of operators
+$`\pi x \colon E \to E` (continuous and $`\Bbbk`-linear) which, at every parameter where the kernel
+of $`T(x)` has the dimension of that of {lean}`T x₀`, is the projection onto $`\ker(T(x))` along its
+{lean}`ι`-orthogonal complement: $`\pi x` takes values in $`\ker(T(x))`, fixes it, and
+$`\iota(e - \pi x e)` is orthogonal to $`\iota k` for every $`k \in \ker(T(x))`. -/
 theorem IsFredholm.exists_continuousOn_orthogonal_ker_projection (ι : E →L[𝕜] H)
     (hι : Injective ι) {s : Set X} (hT₀ : IsFredholm (T x₀)) (hT : ContinuousOn T s)
     (hs : IsOpen s) (hx₀ : x₀ ∈ s) :
@@ -647,12 +684,14 @@ theorem IsFredholm.exists_continuousOn_orthogonal_ker_projection (ι : E →L[�
       (f := fun x ↦ κ x ∘L eL) ((hκ.clm_comp continuousOn_const x (hU'U hx)).mono hU'U),
     fun x hx ↦ (hG x hx).2⟩
 
-/-- **Orthogonal right inverses of a surjective Fredholm family move continuously.** Let `T` be
-continuous on an open set `s` and Fredholm and onto at `x₀ ∈ s`, and let `ι : E →L[𝕜] H` be
-injective, into a Hilbert space. Near `x₀` every `T x` is onto, and there are continuous families
-of operators `π x : E →L[𝕜] E` and `Q x : F →L[𝕜] E` such that `π x` is the projection onto
-`ker (T x)` along its `ι`-orthogonal complement and `Q x` is a right inverse of `T x` with values in
-that complement. Every `e ∈ E` splits as `e = π x e + Q x (T x e)`. -/
+/-- *Orthogonal right inverses of a surjective Fredholm family move continuously.* Let {lean}`T` be
+continuous on an open set {lean}`s` and Fredholm and onto at $`x_0 \in s`, and let
+{lean}`ι : E →L[𝕜] H` be injective, into a Hilbert space. Near {lean}`x₀` every $`T(x)` is onto, and
+there are continuous families of operators $`\pi(x)` in {lean}`E →L[𝕜] E` and $`Q(x)` in
+{lean}`F →L[𝕜] E` such that
+$`\pi x` is the projection onto $`\ker(T(x))` along its {lean}`ι`-orthogonal complement and $`Q x`
+is a right inverse of $`T(x)` with values in that complement. Every $`e \in E` splits as
+$`e = \pi x e + Q x (T x e)`. -/
 theorem IsFredholm.exists_continuousOn_orthogonal_rightInverse (ι : E →L[𝕜] H)
     (hι : Injective ι) {s : Set X} (hT₀ : IsFredholm (T x₀)) (hsurj : Surjective (T x₀))
     (hT : ContinuousOn T s) (hs : IsOpen s) (hx₀ : x₀ ∈ s) :
@@ -684,9 +723,10 @@ variable {𝕜 E F H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H] {ι : E →L[𝕜] H}
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- **Existence of the orthogonal kernel projection.** For an injective `ι` into a Hilbert space and
-an operator `T` with finite-dimensional kernel, `ContinuousLinearMap.orthogonalKerProjection ι T`
-is the projection onto the kernel of `T` along its `ι`-orthogonal complement. -/
+/-- *Existence of the orthogonal kernel projection.* For an injective {lean}`ι` into a Hilbert space
+and an operator {lean}`T` with finite-dimensional kernel,
+{lean}`ContinuousLinearMap.orthogonalKerProjection ι T` is the projection onto the kernel of
+{lean}`T` along its {lean}`ι`-orthogonal complement. -/
 theorem isOrthogonalKerProjection_orthogonalKerProjection (hι : Injective ι) (T : E →L[𝕜] F)
     [FiniteDimensional 𝕜 T.ker] :
     IsOrthogonalKerProjection ι T (orthogonalKerProjection ι T) := by
@@ -703,12 +743,13 @@ theorem isOrthogonalKerProjection_orthogonalKerProjection (hι : Injective ι) (
     rw [hkκ]
     exact gramProjection_inner_eq_zero hG e _
 
-/-- **A closed-range operator is bounded below on the `ι`-orthogonal complement of its kernel.**
-Let `T` be an operator between Banach spaces with closed range and finite-dimensional kernel, for
-instance a Fredholm operator, and let `ι` be an injective operator into a Hilbert space. There is
-`C > 0` with `‖e‖ ≤ C * ‖T e‖` for every `e` such that `ι e` is orthogonal to `ι k` for every `k`
-in the kernel. With `ι` the inclusion of a Sobolev space into `L²`, this is the a priori estimate
-of an elliptic operator on the `L²`-orthogonal complement of its kernel, with no lower-order term.
+/-- *A closed-range operator is bounded below on the {lean}`ι`-orthogonal complement of its kernel.*
+Let {lean}`T` be an operator between Banach spaces with closed range and finite-dimensional kernel,
+for instance a Fredholm operator, and let {lean}`ι` be an injective operator into a Hilbert space.
+There is $`C > 0` with $`\|e\| \le C \cdot \|T e\|` for every $`e` such that $`\iota e` is
+orthogonal to $`\iota k` for every $`k` in the kernel. With {lean}`ι` the inclusion of a Sobolev
+space into $`L^2`, this is the a priori estimate of an elliptic operator on the $`L^2`-orthogonal
+complement of its kernel, with no lower-order term.
 -/
 theorem exists_norm_le_mul_norm_of_forall_inner_eq_zero (hι : Injective ι) {T : E →L[𝕜] F}
     (hT : IsClosed (T.range : Set F)) [FiniteDimensional 𝕜 T.ker] :
@@ -723,7 +764,7 @@ theorem exists_norm_le_mul_norm_of_forall_inner_eq_zero (hι : Injective ι) {T 
       π.isClosed_ker).symm
   exact ⟨C, hC, fun e he ↦ hbound e (LinearMap.mem_ker.2 ((hπ.apply_eq_zero_iff hι).2 he))⟩
 
-/-- Near a Fredholm operator `T₀` that is onto, the orthogonal kernel projections and right
+/-- Near a Fredholm operator {lean}`T₀` that is onto, the orthogonal kernel projections and right
 inverses exist and depend continuously on the operator. -/
 private theorem IsFredholm.exists_continuousOn_orthogonalKerProjection (hι : Injective ι)
     {T₀ : E →L[𝕜] F} (hT₀ : IsFredholm T₀) (hsurj : Surjective T₀) :
@@ -741,19 +782,19 @@ private theorem IsFredholm.exists_continuousOn_orthogonalKerProjection (hι : In
     hQ.congr fun T hT ↦ ((hspec T hT).2.eq_orthogonalRightInverse hι).symm,
     fun T hT ↦ (hspec T hT).2.isOrthogonalRightInverse_orthogonalRightInverse⟩
 
-/-- **Existence of the orthogonal right inverse.** For an injective `ι` into a Hilbert space and a
-Fredholm operator `T` that is onto, `ContinuousLinearMap.orthogonalRightInverse ι T` is a right
-inverse of `T` whose values are `ι`-orthogonal to the kernel of `T`. -/
+/-- *Existence of the orthogonal right inverse.* For an injective {lean}`ι` into a Hilbert space and
+a Fredholm operator {lean}`T` that is onto, {lean}`ContinuousLinearMap.orthogonalRightInverse ι T`
+is a right inverse of {lean}`T` whose values are {lean}`ι`-orthogonal to the kernel of {lean}`T`. -/
 theorem IsFredholm.isOrthogonalRightInverse_orthogonalRightInverse (hι : Injective ι)
     {T : E →L[𝕜] F} (hT : IsFredholm T) (hsurj : Surjective T) :
     IsOrthogonalRightInverse ι T (orthogonalRightInverse ι T) := by
   obtain ⟨U, -, hTU, -, -, h⟩ := hT.exists_continuousOn_orthogonalKerProjection hι hsurj
   exact h T hTU
 
-/-- **The complement component through the right inverse.** For an injective `ι` into a Hilbert
-space and a Fredholm operator `T` that is onto, the component of `e` in the `ι`-orthogonal
-complement of the kernel is `e - π e = Q (T e)`, where `π` is the orthogonal kernel projection
-and `Q` the orthogonal right inverse of `T`. -/
+/-- *The complement component through the right inverse.* For an injective {lean}`ι` into a Hilbert
+space and a Fredholm operator {lean}`T` that is onto, the component of {lean}`e` in the
+{lean}`ι`-orthogonal complement of the kernel is $`e - \pi e = Q(T e)`, where $`\pi` is the
+orthogonal kernel projection and $`Q` the orthogonal right inverse of {lean}`T`. -/
 theorem IsFredholm.sub_orthogonalKerProjection_apply (hι : Injective ι) {T : E →L[𝕜] F}
     (hT : IsFredholm T) (hsurj : Surjective T) (e : E) :
     e - orthogonalKerProjection ι T e = orthogonalRightInverse ι T (T e) := by
@@ -762,25 +803,28 @@ theorem IsFredholm.sub_orthogonalKerProjection_apply (hι : Injective ι) {T : E
     T).apply_add_apply_apply_eq_self hι
       (hT.isOrthogonalRightInverse_orthogonalRightInverse hι hsurj) e).symm
 
-/-- **The orthogonal kernel projection moves continuously** near a Fredholm operator `T` that is
-onto: `ContinuousLinearMap.orthogonalKerProjection ι` is continuous at `T` in operator norm. -/
+/-- *The orthogonal kernel projection moves continuously* near a Fredholm operator {lean}`T` that is
+onto: {lean}`ContinuousLinearMap.orthogonalKerProjection (F := F) ι` is continuous at {lean}`T` in
+operator norm. -/
 theorem IsFredholm.continuousAt_orthogonalKerProjection (hι : Injective ι) {T : E →L[𝕜] F}
     (hT : IsFredholm T) (hsurj : Surjective T) : ContinuousAt (orthogonalKerProjection ι) T := by
   obtain ⟨U, hU, hTU, h, -⟩ := hT.exists_continuousOn_orthogonalKerProjection hι hsurj
   exact h.continuousAt (hU.mem_nhds hTU)
 
-/-- **The orthogonal right inverse moves continuously** near a Fredholm operator `T` that is
-onto: `ContinuousLinearMap.orthogonalRightInverse ι` is continuous at `T` in operator norm. -/
+/-- *The orthogonal right inverse moves continuously* near a Fredholm operator {lean}`T` that is
+onto: {lean}`ContinuousLinearMap.orthogonalRightInverse (F := F) ι` is continuous at {lean}`T` in
+operator norm. -/
 theorem IsFredholm.continuousAt_orthogonalRightInverse (hι : Injective ι) {T : E →L[𝕜] F}
     (hT : IsFredholm T) (hsurj : Surjective T) : ContinuousAt (orthogonalRightInverse ι) T := by
   obtain ⟨U, hU, hTU, -, h, -⟩ := hT.exists_continuousOn_orthogonalKerProjection hι hsurj
   exact h.continuousAt (hU.mem_nhds hTU)
 
-/-- **The orthogonal splitting persists near a surjective Fredholm operator.** For an injective `ι`
-into a Hilbert space and a Fredholm operator `T` that is onto, every operator `T'` near `T` has the
-projection `ContinuousLinearMap.orthogonalKerProjection ι T'` onto its kernel along the
-`ι`-orthogonal complement, and the right inverse `ContinuousLinearMap.orthogonalRightInverse ι T'`
-with values in that complement. -/
+/-- *The orthogonal splitting persists near a surjective Fredholm operator.* For an injective
+{lean}`ι` into a Hilbert space and a Fredholm operator {lean}`T` that is onto, every operator $`T'`
+near {lean}`T` has as its projection onto its kernel along the {lean}`ι`-orthogonal complement the
+value at $`T'` of {lean}`ContinuousLinearMap.orthogonalKerProjection (F := F) ι`, and as its right
+inverse with values in that complement the value at $`T'` of
+{lean}`ContinuousLinearMap.orthogonalRightInverse (F := F) ι`. -/
 theorem IsFredholm.eventually_isOrthogonalKerProjection_and_isOrthogonalRightInverse
     (hι : Injective ι) {T : E →L[𝕜] F} (hT : IsFredholm T) (hsurj : Surjective T) :
     ∀ᶠ T' in 𝓝 T, IsOrthogonalKerProjection ι T' (orthogonalKerProjection ι T') ∧
@@ -804,8 +848,8 @@ variable {E F H X : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [NormedAddCommGroup X] [NormedSpace ℝ X] {T : X → E →L[ℝ] F} {x₀ : X} {n : WithTop ℕ∞}
 
-/-- **Orthogonal kernel projections of a real `C^n` Fredholm family are `C^n`.** The projections
-of `ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_ker_projection` have the
+/-- *Orthogonal kernel projections of a real $`C^n` Fredholm family are $`C^n`.* The projections
+of {name}`ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_ker_projection` have the
 regularity of the family. -/
 theorem IsFredholm.exists_contDiffOn_orthogonal_ker_projection (ι : E →L[ℝ] H)
     (hι : Injective ι) {s : Set X} (hT₀ : IsFredholm (T x₀)) (hT : ContDiffOn ℝ n T s)
@@ -825,10 +869,10 @@ theorem IsFredholm.exists_contDiffOn_orthogonal_ker_projection (ι : E →L[ℝ]
   exact (contDiffAt_gramProjection ι (hG x hx).1).comp_contDiffWithinAt (f := fun x ↦ κ x ∘L eL)
     x ((hκ.clm_comp contDiffOn_const x (hU'U hx)).mono hU'U)
 
-/-- **Orthogonal right inverses of a real surjective `C^n` Fredholm family are `C^n`.** The
+/-- *Orthogonal right inverses of a real surjective $`C^n` Fredholm family are $`C^n`.* The
 projections and right inverses of
-`ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_rightInverse` have the regularity
-of the family. -/
+{name}`ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_rightInverse` have the
+regularity of the family. -/
 theorem IsFredholm.exists_contDiffOn_orthogonal_rightInverse (ι : E →L[ℝ] H)
     (hι : Injective ι) {s : Set X} (hT₀ : IsFredholm (T x₀)) (hsurj : Surjective (T x₀))
     (hT : ContDiffOn ℝ n T s) (hs : IsOpen s) (hx₀ : x₀ ∈ s) :
@@ -851,8 +895,8 @@ theorem IsFredholm.exists_contDiffOn_orthogonal_rightInverse (ι : E →L[ℝ] H
   exact hR'.sub ((hπ.mono inter_subset_left).clm_comp hR')
 
 omit [NormedAddCommGroup X] [NormedSpace ℝ X] in
-/-- Near a real Fredholm operator `T₀` that is onto, the orthogonal kernel projections and right
-inverses are `C^n` functions of the operator. -/
+/-- Near a real Fredholm operator {lean}`T₀` that is onto, the orthogonal kernel projections and
+right inverses are $`C^n` functions of the operator. -/
 private theorem IsFredholm.exists_contDiffOn_orthogonalKerProjection {ι : E →L[ℝ] H}
     (hι : Injective ι) {T₀ : E →L[ℝ] F} (hT₀ : IsFredholm T₀) (hsurj : Surjective T₀) :
     ∃ U : Set (E →L[ℝ] F), IsOpen U ∧ T₀ ∈ U ∧ ContDiffOn ℝ n (orthogonalKerProjection ι) U ∧
@@ -868,8 +912,9 @@ private theorem IsFredholm.exists_contDiffOn_orthogonalKerProjection {ι : E →
     hQ.congr fun T hT ↦ ((hspec T hT).2.eq_orthogonalRightInverse hι).symm⟩
 
 omit [NormedAddCommGroup X] [NormedSpace ℝ X] in
-/-- **The orthogonal kernel projection is a `C^n` function of the operator** near a real Fredholm
-operator `T` that is onto: `ContinuousLinearMap.orthogonalKerProjection ι` is `C^n` at `T`. -/
+/-- *The orthogonal kernel projection is a $`C^n` function of the operator* near a real Fredholm
+operator {lean}`T` that is onto: {lean}`ContinuousLinearMap.orthogonalKerProjection (F := F) ι` is
+$`C^n` at {lean}`T`. -/
 theorem IsFredholm.contDiffAt_orthogonalKerProjection {ι : E →L[ℝ] H} (hι : Injective ι)
     {T : E →L[ℝ] F} (hT : IsFredholm T) (hsurj : Surjective T) :
     ContDiffAt ℝ n (orthogonalKerProjection ι) T := by
@@ -877,8 +922,9 @@ theorem IsFredholm.contDiffAt_orthogonalKerProjection {ι : E →L[ℝ] H} (hι 
   exact h.contDiffAt (hU.mem_nhds hTU)
 
 omit [NormedAddCommGroup X] [NormedSpace ℝ X] in
-/-- **The orthogonal right inverse is a `C^n` function of the operator** near a real Fredholm
-operator `T` that is onto: `ContinuousLinearMap.orthogonalRightInverse ι` is `C^n` at `T`. -/
+/-- *The orthogonal right inverse is a $`C^n` function of the operator* near a real Fredholm
+operator {lean}`T` that is onto: {lean}`ContinuousLinearMap.orthogonalRightInverse (F := F) ι` is
+$`C^n` at {lean}`T`. -/
 theorem IsFredholm.contDiffAt_orthogonalRightInverse {ι : E →L[ℝ] H} (hι : Injective ι)
     {T : E →L[ℝ] F} (hT : IsFredholm T) (hsurj : Surjective T) :
     ContDiffAt ℝ n (orthogonalRightInverse ι) T := by
@@ -920,11 +966,11 @@ private theorem IsFredholm.hasFDerivAt_orthogonalRightInverse_comp (hι : Inject
   ((hT.contDiffAt_orthogonalRightInverse (n := 1) hι hsurj).differentiableAt_one.comp x₀
     hd).hasFDerivAt
 
-/-- **The derivative of the orthogonal kernel projections, applied by the operator.** Let `T` be a
-family of real operators, differentiable at `x₀`, where `T x₀` is Fredholm and onto, and write
-`π x` for its projection onto `ker (T x)` along the `ι`-orthogonal complement. Differentiating
-`T x (π x e) = 0` gives `T x₀ (π' e) = -T' (π x₀ e)`, where `π'` and `T'` are the derivatives of
-`π` and `T` at `x₀` along `v`. -/
+/-- *The derivative of the orthogonal kernel projections, applied by the operator.* Let {lean}`T` be
+a family of real operators, differentiable at {lean}`x₀`, where {lean}`T x₀` is Fredholm and onto,
+and write $`\pi x` for its projection onto $`\ker(T(x))` along the {lean}`ι`-orthogonal complement.
+Differentiating $`T x (\pi x e) = 0` gives $`T x_0 (\pi' e) = -T'(\pi x_0 e)`, where $`\pi'` and
+$`T'` are the derivatives of $`\pi` and {lean}`T` at {lean}`x₀` along {lean}`v`. -/
 theorem IsFredholm.apply_fderiv_orthogonalKerProjection_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) (e : E) :
@@ -941,11 +987,12 @@ theorem IsFredholm.apply_fderiv_orthogonalKerProjection_apply (hι : Injective �
   simp only [add_apply, comp_apply, flip_apply, zero_apply, map_zero, zero_add] at hv
   exact eq_neg_of_add_eq_zero_left hv
 
-/-- **The complement component of the derivative of the kernel projections.** In the setting of
-`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`, with `Q` the right
-inverse of `T x₀` with values `ι`-orthogonal to its kernel, the component of `π' e` in the
-`ι`-orthogonal complement of the kernel is `π' e - π (π' e) = -Q (T' (π e))`, where `π'` is the
-derivative of the kernel projections along `v`. -/
+/-- *The complement component of the derivative of the kernel projections.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`, with $`Q` the
+right inverse of {lean}`T x₀` with values {lean}`ι`-orthogonal to its kernel, the component of
+$`\pi' e` in the {lean}`ι`-orthogonal complement of the kernel is
+$`\pi' e - \pi(\pi' e) = -Q(T'(\pi e))`, where $`\pi'` is the derivative of the kernel projections
+along {lean}`v`. -/
 theorem IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalKerProjection_apply
     (hι : Injective ι) (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀))
     (hd : DifferentiableAt ℝ T x₀) (v : X) (e : E) :
@@ -957,7 +1004,8 @@ theorem IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalKerProjection_ap
   rw [hT.sub_orthogonalKerProjection_apply hι hsurj,
     hT.apply_fderiv_orthogonalKerProjection_apply hι hsurj hd, map_neg]
 
-/-- Differentiating the orthogonality `⟪ι (e - π x e), ι (π x f)⟫ = 0` of the kernel projections. -/
+/-- Differentiating the orthogonality $`\langle \iota(e - \pi x e), \iota(\pi x f) \rangle = 0` of
+the kernel projections. -/
 private theorem IsFredholm.inner_sub_fderiv_orthogonalKerProjection (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) (e f : E) :
@@ -980,11 +1028,12 @@ private theorem IsFredholm.inner_sub_fderiv_orthogonalKerProjection (hι : Injec
     comp_zero, zero_add, flip_apply, map_neg, inner_neg_left, zero_apply, Function.comp_apply] at hv
   linarith
 
-/-- **The derivative of the orthogonal kernel projections, paired with the kernel.** In the setting
-of `ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`, the kernel component
-of `π' e` is determined by `⟪ι (π' e), ι k⟫ = -⟪ι (e - π e), ι (Q (T' k))⟫` for every `k` in the
-kernel of `T x₀`, where `Q` is the right inverse of `T x₀` with values `ι`-orthogonal to its
-kernel. -/
+/-- *The derivative of the orthogonal kernel projections, paired with the kernel.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`, the kernel
+component of $`\pi' e` is determined by
+$`\langle \iota(\pi' e), \iota k \rangle = -\langle \iota(e - \pi e), \iota(Q(T' k)) \rangle` for
+every {lean}`k` in the kernel of {lean}`T x₀`, where $`Q` is the right inverse of {lean}`T x₀` with
+values {lean}`ι`-orthogonal to its kernel. -/
 theorem IsFredholm.inner_fderiv_orthogonalKerProjection_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) (e : E) {k : E} (hk : k ∈ (T x₀).ker) :
@@ -1001,10 +1050,12 @@ theorem IsFredholm.inner_fderiv_orthogonalKerProjection_apply (hι : Injective �
     hπ.inner_sub_eq_zero e _ (hπ.mem_ker _), zero_add, map_neg, inner_neg_right] at h
   exact h.symm
 
-/-- **Characterization of the derivative of the orthogonal kernel projections.** In the setting of
-`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`, the derivative `π' e`
-of the kernel projections along `v` is the unique `w` with `T x₀ w = -T' (π e)` and
-`⟪ι w, ι k⟫ = -⟪ι (e - π e), ι (Q (T' k))⟫` for every `k` in the kernel of `T x₀`. -/
+/-- *Characterization of the derivative of the orthogonal kernel projections.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`, the derivative
+$`\pi' e` of the kernel projections along {lean}`v` is the unique {lean}`w` with
+$`T x_0 w = -T'(\pi e)` and
+$`\langle \iota w, \iota k \rangle = -\langle \iota(e - \pi e), \iota(Q(T' k)) \rangle` for every
+$`k` in the kernel of {lean}`T x₀`. -/
 theorem IsFredholm.fderiv_orthogonalKerProjection_apply_eq_iff (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) (e w : E) :
@@ -1024,11 +1075,11 @@ theorem IsFredholm.fderiv_orthogonalKerProjection_apply_eq_iff (hι : Injective 
     · rw [map_sub, inner_sub_left, hT.inner_fderiv_orthogonalKerProjection_apply hι hsurj hd v e hk,
         h₂ k hk, sub_self]
 
-/-- **The derivative of the orthogonal right inverses, applied by the operator.** Let `T` be a
-family of real operators, differentiable at `x₀`, where `T x₀` is Fredholm and onto, and write
-`Q x` for its right inverse with values `ι`-orthogonal to `ker (T x)`. Differentiating
-`T x (Q x y) = y` gives `T x₀ (Q' y) = -T' (Q x₀ y)`, where `Q'` and `T'` are the derivatives of
-`Q` and `T` at `x₀` along `v`. -/
+/-- *The derivative of the orthogonal right inverses, applied by the operator.* Let {lean}`T` be a
+family of real operators, differentiable at {lean}`x₀`, where {lean}`T x₀` is Fredholm and onto, and
+write $`Q x` for its right inverse with values {lean}`ι`-orthogonal to $`\ker(T(x))`.
+Differentiating $`T x (Q x y) = y` gives $`T x_0 (Q' y) = -T'(Q x_0 y)`, where $`Q'` and $`T'` are
+the derivatives of $`Q` and {lean}`T` at {lean}`x₀` along {lean}`v`. -/
 theorem IsFredholm.apply_fderiv_orthogonalRightInverse_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) (y : F) :
@@ -1044,11 +1095,12 @@ theorem IsFredholm.apply_fderiv_orthogonalRightInverse_apply (hι : Injective ι
   simp only [add_apply, comp_apply, flip_apply, zero_apply, map_zero, zero_add] at hv
   exact eq_neg_of_add_eq_zero_left hv
 
-/-- **The complement component of the derivative of the right inverses.** In the setting of
-`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`, with `π` the projection
-onto the kernel of `T x₀` along its `ι`-orthogonal complement, the component of `Q' y` in the
-`ι`-orthogonal complement of the kernel is `Q' y - π (Q' y) = -Q (T' (Q y))`, where `Q'` is the
-derivative of the right inverses along `v`. -/
+/-- *The complement component of the derivative of the right inverses.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`, with $`\pi` the
+projection onto the kernel of {lean}`T x₀` along its {lean}`ι`-orthogonal complement, the component
+of $`Q' y` in the {lean}`ι`-orthogonal complement of the kernel is
+$`Q' y - \pi(Q' y) = -Q(T'(Q y))`, where $`Q'` is the derivative of the right inverses along
+{lean}`v`. -/
 theorem IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalRightInverse_apply
     (hι : Injective ι) (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀))
     (hd : DifferentiableAt ℝ T x₀) (v : X) (y : F) :
@@ -1060,8 +1112,8 @@ theorem IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalRightInverse_app
   rw [hT.sub_orthogonalKerProjection_apply hι hsurj,
     hT.apply_fderiv_orthogonalRightInverse_apply hι hsurj hd, map_neg]
 
-/-- Differentiating the orthogonality `⟪ι (Q x y), ι (π x f)⟫ = 0` of the right inverses to the
-kernels. -/
+/-- Differentiating the orthogonality $`\langle \iota(Q x y), \iota(\pi x f) \rangle = 0` of the
+right inverses to the kernels. -/
 private theorem IsFredholm.inner_fderiv_orthogonalRightInverse_eq_neg (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) (y : F) (f : E) :
@@ -1084,10 +1136,11 @@ private theorem IsFredholm.inner_fderiv_orthogonalRightInverse_eq_neg (hι : Inj
     map_zero, zero_add, Function.comp_apply] at hv
   linarith
 
-/-- **The derivative of the orthogonal right inverses, paired with the kernel.** In the setting of
-`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`, the kernel component of
-`Q' y` is determined by `⟪ι (Q' y), ι k⟫ = ⟪ι (Q y), ι (Q (T' k))⟫` for every `k` in the kernel
-of `T x₀`. -/
+/-- *The derivative of the orthogonal right inverses, paired with the kernel.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`, the kernel
+component of $`Q' y` is determined by
+$`\langle \iota(Q' y), \iota k \rangle = \langle \iota(Q y), \iota(Q(T' k)) \rangle` for every
+{lean}`k` in the kernel of {lean}`T x₀`. -/
 theorem IsFredholm.inner_fderiv_orthogonalRightInverse_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) (y : F) {k : E} (hk : k ∈ (T x₀).ker) :
@@ -1105,10 +1158,11 @@ theorem IsFredholm.inner_fderiv_orthogonalRightInverse_apply (hι : Injective ι
     hQ.inner_eq_zero y _ (hπ.mem_ker _), zero_add, map_neg, inner_neg_right, neg_neg] at h
   exact h
 
-/-- **Characterization of the derivative of the orthogonal right inverses.** In the setting of
-`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`, the derivative `Q' y`
-of the right inverses along `v` is the unique `w` with `T x₀ w = -T' (Q y)` and
-`⟪ι w, ι k⟫ = ⟪ι (Q y), ι (Q (T' k))⟫` for every `k` in the kernel of `T x₀`. -/
+/-- *Characterization of the derivative of the orthogonal right inverses.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`, the derivative
+$`Q' y` of the right inverses along {lean}`v` is the unique {lean}`w` with $`T x_0 w = -T'(Q y)` and
+$`\langle \iota w, \iota k \rangle = \langle \iota(Q y), \iota(Q(T' k)) \rangle` for every $`k` in
+the kernel of {lean}`T x₀`. -/
 theorem IsFredholm.fderiv_orthogonalRightInverse_apply_eq_iff (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) (y : F) (w : E) :
@@ -1135,9 +1189,11 @@ section SecondDerivative
 /-! ### Second derivatives of the orthogonal kernel projections and right inverses
 
 Second derivatives are written as derivatives of first derivatives applied to fixed vectors, such as
-`fderiv ℝ (fun x ↦ fderiv ℝ Q x v y) x₀ w` for the second derivative of `Q` along `w` and `v`
-applied to `y`. These take values in `E` or `F`, and do not involve the iterated operator space
-`X →L[ℝ] F →L[ℝ] E` of `fderiv ℝ (fderiv ℝ Q) x₀`. -/
+$`\operatorname{fderiv}(\mathbb{R}, x \mapsto \operatorname{fderiv}(\mathbb{R}, Q, x)(v)(y), x_0)(w)`
+for the second derivative of $`Q` along $`w` and $`v` applied to $`y`. These take values in $`E` or
+$`F`, and do not involve the iterated operator space
+$`\mathcal{L}_{\mathbb{R}}(X, \mathcal{L}_{\mathbb{R}}(F, E))` of
+$`\operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, Q), x_0)`. -/
 
 variable {E F H X : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -1145,8 +1201,8 @@ variable {E F H X : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [NormedAddCommGroup X] [NormedSpace ℝ X] {ι : E →L[ℝ] H} {T : X → E →L[ℝ] F} {x₀ : X}
 
-/-- Near a parameter where a `C²` family is Fredholm and onto, its orthogonal kernel projections
-and right inverses are `C²`, and have their defining properties. -/
+/-- Near a parameter where a $`C^2` family is Fredholm and onto, its orthogonal kernel projections
+and right inverses are $`C^2`, and have their defining properties. -/
 private theorem IsFredholm.contDiffAt_two_and_eventually (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hT2 : ContDiffAt ℝ 2 T x₀) :
     ContDiffAt ℝ 2 (fun x ↦ orthogonalKerProjection ι (T x)) x₀ ∧
@@ -1158,12 +1214,13 @@ private theorem IsFredholm.contDiffAt_two_and_eventually (hι : Injective ι)
     hT2.continuousAt.eventually
       (hT.eventually_isOrthogonalKerProjection_and_isOrthogonalRightInverse hι hsurj)⟩
 
-/-- **The second derivative of the orthogonal kernel projections, applied by the operator.** Let
-`T` be a family of real operators, `C²` at `x₀`, where `T x₀` is Fredholm and onto, and write
-`π x` for its projection onto `ker (T x)` along the `ι`-orthogonal complement. Write `T'_v`, `π'_v`
-for the derivatives at `x₀` along `v`, and `π''` for the derivative along `w` of `x ↦ π'_v(x)`,
-and `T''` for that of `x ↦ T'_v(x)`. Differentiating `T x (π x e) = 0` twice gives
-`T x₀ (π'' e) = -(T'' (π x₀ e) + T'_v (π'_w e) + T'_w (π'_v e))`. -/
+/-- *The second derivative of the orthogonal kernel projections, applied by the operator.* Let
+{lean}`T` be a family of real operators, $`C^2` at {lean}`x₀`, where {lean}`T x₀` is Fredholm and
+onto, and write $`\pi x` for its projection onto $`\ker(T(x))` along the {lean}`ι`-orthogonal
+complement. Write $`T'_v`, $`\pi'_v` for the derivatives at {lean}`x₀` along {lean}`v`, and $`\pi''`
+for the derivative along {lean}`w` of $`x \mapsto \pi'_v(x)`, and $`T''` for that of
+$`x \mapsto T'_v(x)`. Differentiating $`T x (\pi x e) = 0` twice gives
+$`T x_0 (\pi'' e) = -(T''(\pi x_0 e) + T'_v(\pi'_w e) + T'_w(\pi'_v e))`. -/
 theorem IsFredholm.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hT2 : ContDiffAt ℝ 2 T x₀)
     (v w : X) (e : E) :
@@ -1175,12 +1232,12 @@ theorem IsFredholm.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply (hι : 
   exact TauCeti.apply_fderiv_fun_fderiv_apply_of_eventually hT2 hπ e
     (h.mono fun x hx ↦ LinearMap.mem_ker.1 (hx.1.mem_ker e)) v w
 
-/-- **The second derivative of the orthogonal right inverses, applied by the operator.** Let `T`
-be a family of real operators, `C²` at `x₀`, where `T x₀` is Fredholm and onto, and write `Q x`
-for its right inverse with values `ι`-orthogonal to `ker (T x)`. Write `T'_v`, `Q'_v` for the
-derivatives at `x₀` along `v`, and `Q''`, `T''` for the derivatives along `w` of `x ↦ Q'_v(x)` and
-`x ↦ T'_v(x)`. Differentiating `T x (Q x y) = y` twice gives
-`T x₀ (Q'' y) = -(T'' (Q x₀ y) + T'_v (Q'_w y) + T'_w (Q'_v y))`. -/
+/-- *The second derivative of the orthogonal right inverses, applied by the operator.* Let {lean}`T`
+be a family of real operators, $`C^2` at {lean}`x₀`, where {lean}`T x₀` is Fredholm and onto, and
+write $`Q x` for its right inverse with values {lean}`ι`-orthogonal to $`\ker(T(x))`. Write $`T'_v`,
+$`Q'_v` for the derivatives at {lean}`x₀` along {lean}`v`, and $`Q''`, $`T''` for the derivatives
+along {lean}`w` of $`x \mapsto Q'_v(x)` and $`x \mapsto T'_v(x)`. Differentiating $`T x (Q x y) = y`
+twice gives $`T x_0 (Q'' y) = -(T''(Q x_0 y) + T'_v(Q'_w y) + T'_w(Q'_v y))`. -/
 theorem IsFredholm.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hT2 : ContDiffAt ℝ 2 T x₀)
     (v w : X) (y : F) :
@@ -1192,12 +1249,11 @@ theorem IsFredholm.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply (hι : I
   exact TauCeti.apply_fderiv_fun_fderiv_apply_of_eventually hT2 hQ y
     (h.mono fun x hx ↦ hx.2.rightInverse y) v w
 
-/-- **The complement component of the second derivative of the kernel projections.** In the
-setting of
-`ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply`, with `Q`
-the right inverse of `T x₀` with values `ι`-orthogonal to its kernel, the component of `π'' e` in
-the `ι`-orthogonal complement of the kernel is
-`π'' e - π (π'' e) = -Q (T'' (π e) + T'_v (π'_w e) + T'_w (π'_v e))`. -/
+/-- *The complement component of the second derivative of the kernel projections.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply`, with
+$`Q` the right inverse of {lean}`T x₀` with values {lean}`ι`-orthogonal to its kernel, the component
+of $`\pi'' e` in the {lean}`ι`-orthogonal complement of the kernel is
+$`\pi'' e - \pi(\pi'' e) = -Q(T''(\pi e) + T'_v(\pi'_w e) + T'_w(\pi'_v e))`. -/
 theorem IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalKerProjection_apply
     (hι : Injective ι) (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀))
     (hT2 : ContDiffAt ℝ 2 T x₀) (v w : X) (e : E) :
@@ -1211,11 +1267,11 @@ theorem IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalKerPr
   rw [hT.sub_orthogonalKerProjection_apply hι hsurj,
     hT.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply hι hsurj hT2, map_neg]
 
-/-- **The complement component of the second derivative of the right inverses.** In the setting
-of `ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply`, with `π`
-the projection onto the kernel of `T x₀` along its `ι`-orthogonal complement, the component of
-`Q'' y` in the `ι`-orthogonal complement of the kernel is
-`Q'' y - π (Q'' y) = -Q (T'' (Q y) + T'_v (Q'_w y) + T'_w (Q'_v y))`. -/
+/-- *The complement component of the second derivative of the right inverses.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply`, with
+$`\pi` the projection onto the kernel of {lean}`T x₀` along its {lean}`ι`-orthogonal complement, the
+component of $`Q'' y` in the {lean}`ι`-orthogonal complement of the kernel is
+$`Q'' y - \pi(Q'' y) = -Q(T''(Q y) + T'_v(Q'_w y) + T'_w(Q'_v y))`. -/
 theorem IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalRightInverse_apply
     (hι : Injective ι) (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀))
     (hT2 : ContDiffAt ℝ 2 T x₀) (v w : X) (y : F) :
@@ -1229,9 +1285,10 @@ theorem IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalRight
   rw [hT.sub_orthogonalKerProjection_apply hι hsurj,
     hT.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply hι hsurj hT2, map_neg]
 
-/-- For `z` with `ι z` orthogonal to `ι` of the kernel of `T x₀`, and `k` in that kernel, the
-pairing of `ι z` with `ι (π'' k)` is minus its pairing with `ι (Q (T'' k + T'_v (π'_w k) +
-T'_w (π'_v k)))`: only the complement component of `π'' k` contributes. -/
+/-- For {lean}`z` with {lean}`ι z` orthogonal to {lean}`ι` of the kernel of {lean}`T x₀`, and
+{lean}`k` in that kernel, the pairing of {lean}`ι z` with $`\iota (\pi'' k)` is minus its pairing
+with $`\iota(Q(T'' k + T'_v(\pi'_w k) + T'_w(\pi'_v k)))`: only the complement component of
+$`\pi'' k` contributes. -/
 private theorem IsFredholm.inner_fderiv_fun_fderiv_orthogonalKerProjection_apply_eq_neg
     (hι : Injective ι) (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀))
     (hT2 : ContDiffAt ℝ 2 T x₀) (v w : X) {z : E} (hz : ∀ k ∈ (T x₀).ker, ⟪ι z, ι k⟫_ℝ = 0)
@@ -1249,14 +1306,14 @@ private theorem IsFredholm.inner_fderiv_fun_fderiv_orthogonalKerProjection_apply
     map_add ι (orthogonalKerProjection ι (T x₀) _), inner_add_right, hz _ (hπ.mem_ker _), zero_add,
     map_neg, inner_neg_right]
 
-/-- **The second derivative of the orthogonal right inverses, paired with the kernel.** In the
-setting of `ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply`,
-with `π` the orthogonal kernel projections, the kernel component of `Q'' y` is determined by
+/-- *The second derivative of the orthogonal right inverses, paired with the kernel.* In the setting
+of {name}`ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalRightInverse_apply`, with
+$`\pi` the orthogonal kernel projections, the kernel component of $`Q'' y` is determined by
 
-`⟪ι (Q'' y), ι k⟫ = ⟪ι (Q y), ι (Q (T'' k + T'_v (π'_w k) + T'_w (π'_v k)))⟫`
-`  - ⟪ι (Q'_v y), ι (π'_w k)⟫ - ⟪ι (Q'_w y), ι (π'_v k)⟫`
+$`\langle \iota(Q'' y), \iota k \rangle = \langle \iota(Q y), \iota(Q(T'' k + T'_v(\pi'_w k) + T'_w(\pi'_v k))) \rangle`
+$`- \langle \iota(Q'_v y), \iota(\pi'_w k) \rangle - \langle \iota(Q'_w y), \iota(\pi'_v k) \rangle`
 
-for every `k` in the kernel of `T x₀`. -/
+for every {lean}`k` in the kernel of {lean}`T x₀`. -/
 theorem IsFredholm.inner_fderiv_fun_fderiv_orthogonalRightInverse_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hT2 : ContDiffAt ℝ 2 T x₀)
     (v w : X) (y : F) {k : E} (hk : k ∈ (T x₀).ker) :
@@ -1282,14 +1339,16 @@ theorem IsFredholm.inner_fderiv_fun_fderiv_orthogonalRightInverse_apply (hι : I
     (hQ.inner_eq_zero y) hk, hπ.apply_of_mem_ker hι hk] at h₂
   linarith
 
-/-- **The second derivative of the orthogonal kernel projections, paired with the kernel.** In the
-setting of `ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply`,
-with `Q` the orthogonal right inverse of `T x₀`, the kernel component of `π'' e` is determined by
+/-- *The second derivative of the orthogonal kernel projections, paired with the kernel.* In the
+setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_fun_fderiv_orthogonalKerProjection_apply`, with
+$`Q` the orthogonal right inverse of {lean}`T x₀`, the kernel component of $`\pi'' e` is determined
+by
 
-`⟪ι (π'' e), ι k⟫ = -⟪ι (e - π e), ι (Q (T'' k + T'_v (π'_w k) + T'_w (π'_v k)))⟫`
-`  - ⟪ι (π'_v e), ι (π'_w k)⟫ - ⟪ι (π'_w e), ι (π'_v k)⟫`
+$`\langle \iota(\pi'' e), \iota k \rangle = -\langle \iota(e - \pi e), \iota(Q(T'' k + T'_v(\pi'_w k) + T'_w(\pi'_v k))) \rangle`
+$`- \langle \iota(\pi'_v e), \iota(\pi'_w k) \rangle - \langle \iota(\pi'_w e), \iota(\pi'_v k) \rangle`
 
-for every `k` in the kernel of `T x₀`. -/
+for every {lean}`k` in the kernel of {lean}`T x₀`. -/
 theorem IsFredholm.inner_fderiv_fun_fderiv_orthogonalKerProjection_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hT2 : ContDiffAt ℝ 2 T x₀)
     (v w : X) (e : E) {k : E} (hk : k ∈ (T x₀).ker) :
@@ -1338,12 +1397,13 @@ variable {E F H X : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [NormedAddCommGroup X] [NormedSpace ℝ X] {ι : E →L[ℝ] H} {T : X → E →L[ℝ] F} {x₀ : X}
 
-/-- **The derivative of the adjoints of the orthogonal right inverses.** In the setting of
-`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`, with `F` a Hilbert
-space, let `Q x` be the right inverse of `T x` with values `ι`-orthogonal to `ker (T x)`, read as
-the operator `ι ∘ Q x` between Hilbert spaces. If `g` is orthogonal to `ι` of the kernel of `T x₀`,
-then `(ι ∘ Q')† g = -(T' ∘ Q)† ((ι ∘ Q)† g)`, where `Q'` and `T'` are the derivatives of `Q` and
-`T` at `x₀` along `v`. -/
+/-- *The derivative of the adjoints of the orthogonal right inverses.* In the setting of
+{name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`, with {lean}`F` a
+Hilbert space, let $`Q x` be the right inverse of $`T(x)` with values {lean}`ι`-orthogonal to
+$`\ker(T(x))`, read as the operator $`\iota \circ Q x` between Hilbert spaces. If {lean}`g` is
+orthogonal to {lean}`ι` of the kernel of {lean}`T x₀`, then
+$`(\iota \circ Q')^\dagger g = -(T' \circ Q)^\dagger((\iota \circ Q)^\dagger g)`, where $`Q'` and
+$`T'` are the derivatives of $`Q` and {lean}`T` at {lean}`x₀` along {lean}`v`. -/
 theorem IsFredholm.adjoint_comp_fderiv_orthogonalRightInverse_apply (hι : Injective ι)
     (hT : IsFredholm (T x₀)) (hsurj : Surjective (T x₀)) (hd : DifferentiableAt ℝ T x₀)
     (v : X) {g : H} (hg : ∀ k ∈ (T x₀).ker, ⟪g, ι k⟫_ℝ = 0) :

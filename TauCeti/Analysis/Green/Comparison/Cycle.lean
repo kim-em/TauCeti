@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Green.Comparison.Weighted
 public import TauCeti.Analysis.Green.Cycle
 
+set_option doc.verso true
+
 /-!
 # Existing contour cycles as canonical manifold integrals
 

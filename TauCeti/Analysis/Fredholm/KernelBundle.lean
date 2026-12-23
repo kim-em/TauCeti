@@ -9,31 +9,33 @@ public import TauCeti.Analysis.Fredholm.Stabilization
 public import TauCeti.Geometry.Manifold.VectorBundle.Kernel
 import TauCeti.Geometry.Manifold.ContMDiff.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Local bundles of stabilized Fredholm kernels
 
 For a continuous family Fredholm at a base point, one finite-dimensional
-subspace `S` of the target makes `T x + inclusion_S` surjective nearby. It can be
+subspace $`S` of the target makes $`T(x) + \operatorname{inclusion}_S` surjective nearby. It can be
 chosen inside any dense subspace of the target, such as smooth compactly supported
 sections.
 The kernels of these stabilized operators form a native vector bundle on
 that neighbourhood, modelled on the finite-dimensional stabilized kernel
 at the base point. Its total space has the subspace topology from the
-product of the neighbourhood and `E × S`.
+product of the neighbourhood and $`E \times S`.
 
 This supplies the kernel bundles whose top exterior powers enter the local
 construction of Fredholm determinant lines. The unstabilized kernels may
 jump in dimension; no bundle assertion about those kernels is made.
-For a `C^n` family, the stabilized kernel bundle and its inclusion into the
-ambient product are `C^n`.
+For a $`C^n` family, the stabilized kernel bundle and its inclusion into the
+ambient product are $`C^n`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second
   edition, Appendix A.2 (finite stabilization and determinant bundles).
 
 The stabilizer and complementary coordinate come from
-`ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates`.
+{name}`ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates`.
 -/
 
 public section
@@ -48,12 +50,12 @@ variable {𝕜 E F X : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   [TopologicalSpace X] {T : X → E →L[𝕜] F} {x₀ : X}
 
-/-- A continuous family Fredholm at `x₀` has a finite target stabilizer, inside any
-prescribed dense subspace `D`, whose kernels form a vector bundle on an open
-neighbourhood of `x₀`. Both the stabilizer and the model kernel are finite
+/-- A continuous family Fredholm at {lean}`x₀` has a finite target stabilizer, inside any
+prescribed dense subspace {lean}`D`, whose kernels form a vector bundle on an open
+neighbourhood of {lean}`x₀`. Both the stabilizer and the model kernel are finite
 dimensional. The chosen global chart on that neighbourhood is
-`TauCeti.kernelTrivialization`, with fibre coordinate `q` and inverse `kerSection`;
-the total-space topology is induced from `U × (E × S)`. -/
+{name}`TauCeti.kernelTrivialization`, with fibre coordinate $`q` and inverse {name}`kerSection`;
+the total-space topology is induced from $`U \times (E \times S)`. -/
 theorem IsFredholm.exists_stabilization_kernel_vectorBundle (hT₀ : IsFredholm (T x₀))
     (hT : Continuous T) {D : Submodule 𝕜 F} (hD : Dense (D : Set F)) :
     ∃ S : Submodule 𝕜 F, S ≤ D ∧ ∃ hS : FiniteDimensional 𝕜 S,
@@ -81,9 +83,9 @@ variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace 𝕜 EX]
   [TopologicalSpace HX] {I : ModelWithCorners 𝕜 EX HX}
   [ChartedSpace HX X] {n : ℕ∞ω}
 
-/-- A `C^n` family Fredholm at one point has a finite target stabilizer inside any
-prescribed dense subspace `D`, on an open neighbourhood, with a `C^n` finite-rank
-kernel bundle and `C^n` inclusion
+/-- A $`C^n` family Fredholm at one point has a finite target stabilizer inside any
+prescribed dense subspace {lean}`D`, on an open neighbourhood, with a $`C^n` finite-rank
+kernel bundle and $`C^n` inclusion
 into the ambient product. The topology and charts are the native split-kernel
 ones. No constant-rank hypothesis on the unstabilized kernels is required. -/
 theorem IsFredholm.exists_stabilization_kernel_contMDiffVectorBundle

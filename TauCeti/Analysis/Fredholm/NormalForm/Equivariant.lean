@@ -8,76 +8,84 @@ module
 public import TauCeti.Analysis.Fredholm.NormalForm.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Topology.Algebra.Module.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant Lyapunov–Schmidt reduction
 
-Let `f : E → F` be a map whose derivative `T` at a point `a` is Fredholm, and let
-`ContinuousLinearMap.FredholmPackage.obstructionMap` be its finite-dimensional obstruction in the
-normal-form coordinates of a Fredholm package `pkg` of `T`. This file shows that the reduction
-inherits the symmetries of `f`.
+Let $`f : E \to F` be a map whose derivative $`T` at a point $`a` is Fredholm, and let
+{name}`ContinuousLinearMap.FredholmPackage.obstructionMap` be its finite-dimensional obstruction in
+the normal-form coordinates of a Fredholm package $`\mathrm{pkg}` of $`T`. This file shows that the
+reduction inherits the symmetries of $`f`.
 
-Suppose that continuous linear maps `σ : E → E` and `τ : F → F` intertwine `f` near `a`,
-`f (σ x) = τ (f x)`, that `σ` fixes `a`, and that `σ` preserves the two summands of the domain
-splitting of `pkg` and `τ` the two summands of its codomain splitting. Write `σ₀` and `τ₀`, `τ₁`
-for the restrictions of `σ` and `τ` to the finite-dimensional summands and to the essential
-codomain summand. Then near the coordinate of `a`:
+Suppose that continuous linear maps $`\sigma : E \to E` and $`\tau : F \to F` intertwine $`f` near
+$`a`, $`f(\sigma(x)) = \tau(f(x))`, that $`\sigma` fixes $`a`, and that $`\sigma` preserves the two
+summands of the domain splitting of $`\mathrm{pkg}` and $`\tau` the two summands of its codomain
+splitting. Write $`\sigma_0` and $`\tau_0`, $`\tau_1` for the restrictions of $`\sigma` and $`\tau`
+to the finite-dimensional summands and to the essential codomain summand. Then near the coordinate
+of $`a`:
 
-* the normal-form coordinates intertwine `σ` with `τ₁ × σ₀`
-  (`ContinuousLinearMap.FredholmPackage.normalFormMap_map`), and so does the inverse chart
-  (`ContinuousLinearMap.FredholmPackage.eventually_normalFormOpenPartialHomeomorph_symm_prodMap`);
-* the obstruction map intertwines `τ₁ × σ₀` with `τ₀`
-  (`ContinuousLinearMap.FredholmPackage.eventually_obstructionMap_prodMap`), and its slice through
-  the base point intertwines `σ₀` with `τ₀`
-  (`ContinuousLinearMap.FredholmPackage.eventually_obstructionSlice_map`).
+* the normal-form coordinates intertwine $`\sigma` with $`\tau_1 \times \sigma_0`
+  ({forward}`ContinuousLinearMap.FredholmPackage.normalFormMap_map`), and so does the inverse chart
+  ({forward}`ContinuousLinearMap.FredholmPackage.eventually_normalFormOpenPartialHomeomorph_symm_prodMap`);
+* the obstruction map intertwines $`\tau_1 \times \sigma_0` with $`\tau_0`
+  ({forward}`ContinuousLinearMap.FredholmPackage.eventually_obstructionMap_prodMap`), and its slice
+  through the base point intertwines $`\sigma_0` with $`\tau_0`
+  ({forward}`ContinuousLinearMap.FredholmPackage.eventually_obstructionSlice_map`).
 
-Two of these four invariance conditions hold automatically: differentiating `f ∘ σ = τ ∘ f` at `a`
-gives `T ∘ σ = τ ∘ T`, so `σ` preserves the kernel of `T` and `τ` its range
-(`ContinuousLinearMap.FredholmPackage.mapsTo_decDom_X₀`,
-`ContinuousLinearMap.FredholmPackage.mapsTo_decCodom_X₁`), so the statements about the inverse
-chart, the obstruction map and its slice assume only the invariance of the essential domain summand
-and of the finite-dimensional codomain summand. Splittings with all four invariance
-properties exist: if a finite group `G` of invertible order acts on
-`E` and `F` by continuous linear maps and `T` intertwines the two actions, then `T` has a Fredholm
-package whose four summands are `G`-invariant
-(`ContinuousLinearMap.IsFredholm.exists_fredholmPackage_forall_mapsTo` in
-`TauCeti.Analysis.Fredholm.Equivariant`), obtained by averaging projections over `G`.
+Two of these four invariance conditions hold automatically: differentiating
+$`f \circ \sigma = \tau \circ f` at $`a` gives $`T \circ \sigma = \tau \circ T`, so $`\sigma`
+preserves the kernel of $`T` and $`\tau` its range
+({forward}`ContinuousLinearMap.FredholmPackage.mapsTo_decDom_X₀`,
+{forward}`ContinuousLinearMap.FredholmPackage.mapsTo_decCodom_X₁`), so the statements about the
+inverse chart, the obstruction map and its slice assume only the invariance of the essential domain
+summand and of the finite-dimensional codomain summand. Splittings with all four invariance
+properties exist: if a finite group $`G` of invertible order acts on $`E` and $`F` by continuous
+linear maps and $`T` intertwines the two actions, then $`T` has a Fredholm package whose four
+summands are $`G`-invariant
+({name (scope := "TauCeti.Analysis.Fredholm.Equivariant")}`ContinuousLinearMap.IsFredholm.exists_fredholmPackage_forall_mapsTo`
+in {module -checked}`TauCeti.Analysis.Fredholm.Equivariant`), obtained by averaging projections over
+$`G`.
 
-The case of an involution acting by `-1` on the kernel and on the cokernel of `T` is the source of
-odd obstruction maps (`ContinuousLinearMap.FredholmPackage.eventually_obstructionSlice_neg`). In
-Taubes's count of pseudoholomorphic curves this is the expected situation at a period-doubling
-bifurcation of a torus: the deformation problem of its double cover commutes with the deck
-involution, the double cover itself is a fixed solution, and at the bifurcation the kernel of the
-linearization consists of sections that are odd under the involution. The reduced obstruction slice
-is then an odd function. This is the oddness at a single parameter value only: before the pitchfork
-model `TauCeti.eventually_pitchfork` of `TauCeti.Analysis.Calculus.Bifurcation` applies, one still
-needs a reduction of the whole one-parameter family, identifications of the kernel and cokernel
-with the scalars, and the conditions on the parameter derivatives that the pitchfork model
-requires. A pair of opposite nonzero zeros of the slice is one orbit of the involution, which would
-correspond to one embedded torus in twice the class of the original one. This file proves only the
-abstract reduction at a fixed parameter, not these further steps or geometric identifications.
+The case of an involution acting by $`-1` on the kernel and on the cokernel of $`T` is the source of
+odd obstruction maps
+({forward}`ContinuousLinearMap.FredholmPackage.eventually_obstructionSlice_neg`). In Taubes's count
+of pseudoholomorphic curves this is the expected situation at a period-doubling bifurcation of a
+torus: the deformation problem of its double cover commutes with the deck involution, the double
+cover itself is a fixed solution, and at the bifurcation the kernel of the linearization consists of
+sections that are odd under the involution. The reduced obstruction slice is then an odd function.
+This is the oddness at a single parameter value only: before the pitchfork model
+{name (scope := "TauCeti.Analysis.Calculus.Bifurcation")}`TauCeti.eventually_pitchfork` of
+{module -checked}`TauCeti.Analysis.Calculus.Bifurcation` applies, one still needs a reduction of the
+whole one-parameter family, identifications of the kernel and cokernel with the scalars, and the
+conditions on the parameter derivatives that the pitchfork model requires. A pair of opposite
+nonzero zeros of the slice is one orbit of the involution, which would correspond to one embedded
+torus in twice the class of the original one. This file proves only the abstract reduction at a
+fixed parameter, not these further steps or geometric identifications.
 
 ## Main results
 
-* `ContinuousLinearMap.FredholmPackage.mapsTo_decDom_X₀`,
-  `ContinuousLinearMap.FredholmPackage.mapsTo_decCodom_X₁`: the symmetries of an equivariant map
-  preserve the kernel and the range of its derivative at a fixed point.
-* `ContinuousLinearMap.FredholmPackage.normalFormMap_map`,
-  `ContinuousLinearMap.FredholmPackage.eventually_normalFormOpenPartialHomeomorph_symm_prodMap`:
+* {forward}`ContinuousLinearMap.FredholmPackage.mapsTo_decDom_X₀`,
+  {forward}`ContinuousLinearMap.FredholmPackage.mapsTo_decCodom_X₁`: the symmetries of an
+  equivariant map preserve the kernel and the range of its derivative at a fixed point.
+* {forward}`ContinuousLinearMap.FredholmPackage.normalFormMap_map`,
+  {forward}`ContinuousLinearMap.FredholmPackage.eventually_normalFormOpenPartialHomeomorph_symm_prodMap`:
   the normal-form chart and its inverse are equivariant.
-* `ContinuousLinearMap.FredholmPackage.eventually_obstructionMap_prodMap`: the obstruction map of
-  an equivariant map is equivariant.
-* `ContinuousLinearMap.FredholmPackage.eventually_obstructionSlice_map`: so is its slice through the
-  base point.
-* `ContinuousLinearMap.FredholmPackage.eventually_obstructionSlice_neg`: for an involution acting by
-  `-1` on the kernel and the cokernel, the slice is odd.
+* {forward}`ContinuousLinearMap.FredholmPackage.eventually_obstructionMap_prodMap`: the obstruction
+  map of an equivariant map is equivariant.
+* {forward}`ContinuousLinearMap.FredholmPackage.eventually_obstructionSlice_map`: so is its slice
+  through the base point.
+* {forward}`ContinuousLinearMap.FredholmPackage.eventually_obstructionSlice_neg`: for an involution
+  acting by $`-1` on the kernel and the cokernel, the slice is odd.
 
 ## References
 
-* M. Golubitsky and D. G. Schaeffer, *Singularities and Groups in Bifurcation Theory, Vol. I*,
+* M. Golubitsky and D. G. Schaeffer, _Singularities and Groups in Bifurcation Theory, Vol. I_,
   Applied Mathematical Sciences 51, Springer, 1985, Chapter VII, §3 (the equivariant
   Lyapunov–Schmidt reduction).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -108,9 +116,10 @@ private theorem proj_map (y : F) :
   exact Submodule.projectionOntoL_apply_of_mapsTo pkg.decCodom.isTopCompl hτ₁ hτ₀ y
 
 include hσ₀ hσ₁ hτ₀ hτ₁ in
-/-- **The normal-form coordinates are equivariant.** If `σ` fixes the base point `a`, preserves both
-domain summands, `τ` preserves both codomain summands and `f (σ x) = τ (f x)`, then the normal-form
-coordinates of `σ x` are those of `x` moved by the restrictions of `τ` and `σ`. -/
+/-- *The normal-form coordinates are equivariant.* If {lean}`σ` fixes the base point {lean}`a`,
+preserves both domain summands, {lean}`τ` preserves both codomain summands and
+{lean}`f (σ x) = τ (f x)`, then the normal-form coordinates of {lean}`σ x` are those of {lean}`x`
+moved by the restrictions of {lean}`τ` and {lean}`σ`. -/
 theorem normalFormMap_map (ha : σ a = a) {x : E} (hx : f (σ x) = τ (f x)) :
     pkg.normalFormMap f a (σ x) =
       Prod.map (τ.restrict fun _ hy ↦ hτ₁ hy) (σ.restrict fun _ hy ↦ hσ₀ hy)
@@ -118,8 +127,9 @@ theorem normalFormMap_map (ha : σ a = a) {x : E} (hx : f (σ x) = τ (f x)) :
   rw [normalFormMap_apply, normalFormMap_apply, Prod.map_apply, hx, ← pkg.proj_map hτ₀ hτ₁,
     ← Submodule.projectionOntoL_apply_of_mapsTo pkg.decDom.isTopCompl.symm hσ₀ hσ₁, map_sub σ, ha]
 
-/-- If `f` intertwines `σ` with `τ` near a point `a` fixed by `σ`, then `σ` preserves the kernel
-of the derivative `T` of `f` at `a`, which is the finite-dimensional domain summand. -/
+/-- If {lean}`f` intertwines {lean}`σ` with {lean}`τ` near a point {lean}`a` fixed by {lean}`σ`,
+then {lean}`σ` preserves the kernel of the derivative {lean}`T` of {lean}`f` at {lean}`a`, which is
+the finite-dimensional domain summand. -/
 theorem mapsTo_decDom_X₀ (hf : HasFDerivAt f T a) (ha : σ a = a)
     (hfσ : ∀ᶠ x in 𝓝 a, f (σ x) = τ (f x)) : MapsTo σ pkg.decDom.X₀ pkg.decDom.X₀ := by
   rw [← pkg.ker_eq]
@@ -127,8 +137,9 @@ theorem mapsTo_decDom_X₀ (hf : HasFDerivAt f T a) (ha : σ a = a)
   exact Function.Semiconj.mapsTo_preimage (s := {0}) (t := {0})
     (fun x ↦ congr($h x) : Function.Semiconj T σ τ) (by simp)
 
-/-- If `f` intertwines `σ` with `τ` near a point `a` fixed by `σ`, then `τ` preserves the range of
-the derivative `T` of `f` at `a`, which is the essential codomain summand. -/
+/-- If {lean}`f` intertwines {lean}`σ` with {lean}`τ` near a point {lean}`a` fixed by {lean}`σ`,
+then {lean}`τ` preserves the range of the derivative {lean}`T` of {lean}`f` at {lean}`a`, which is
+the essential codomain summand. -/
 theorem mapsTo_decCodom_X₁ (hf : HasFDerivAt f T a) (ha : σ a = a)
     (hfσ : ∀ᶠ x in 𝓝 a, f (σ x) = τ (f x)) : MapsTo τ pkg.decCodom.X₁ pkg.decCodom.X₁ := by
   rw [← pkg.range_eq]
@@ -141,10 +152,11 @@ section Chart
 variable [CompleteSpace E]
 
 include hσ₁ hτ₀ in
-/-- **The inverse normal-form chart is equivariant.** Near the coordinate of the base point, the
-inverse normal-form chart intertwines the restrictions of `τ` and `σ` with `σ`. Only the invariance
-of the complementary summands is assumed: `σ` preserves the finite-dimensional domain summand by
-`mapsTo_decDom_X₀` and `τ` the essential codomain summand by `mapsTo_decCodom_X₁`. -/
+/-- *The inverse normal-form chart is equivariant.* Near the coordinate of the base point, the
+inverse normal-form chart intertwines the restrictions of {lean}`τ` and {lean}`σ` with {lean}`σ`.
+Only the invariance of the complementary summands is assumed: {lean}`σ` preserves the
+finite-dimensional domain summand by {name}`mapsTo_decDom_X₀` and {lean}`τ` the essential codomain
+summand by {name}`mapsTo_decCodom_X₁`. -/
 theorem eventually_normalFormOpenPartialHomeomorph_symm_prodMap (hf : HasStrictFDerivAt f T a)
     (ha : σ a = a) (hfσ : ∀ᶠ x in 𝓝 a, f (σ x) = τ (f x)) :
     ∀ᶠ y in 𝓝 (pkg.decCodom.proj (f a), (0 : pkg.decDom.X₀)),
@@ -168,11 +180,12 @@ theorem eventually_normalFormOpenPartialHomeomorph_symm_prodMap (hf : HasStrictF
   rw [← hΦ, Φ.left_inv hsrc]
 
 include hσ₁ hτ₀ in
-/-- **The obstruction map is equivariant.** If `σ` fixes the base point `a` and preserves the
-essential domain summand, `τ` preserves the finite-dimensional codomain summand and `f` intertwines
-`σ` with `τ` near `a`, then near the coordinate of `a` the obstruction map intertwines the
-restrictions of `τ` and `σ` with the restriction of `τ` to the finite-dimensional codomain summand.
-The other two summands are preserved by `mapsTo_decDom_X₀` and `mapsTo_decCodom_X₁`. -/
+/-- *The obstruction map is equivariant.* If {lean}`σ` fixes the base point {lean}`a` and preserves
+the essential domain summand, {lean}`τ` preserves the finite-dimensional codomain summand and
+{lean}`f` intertwines {lean}`σ` with {lean}`τ` near {lean}`a`, then near the coordinate of {lean}`a`
+the obstruction map intertwines the restrictions of {lean}`τ` and {lean}`σ` with the restriction of
+{lean}`τ` to the finite-dimensional codomain summand. The other two summands are preserved by
+{name}`mapsTo_decDom_X₀` and {name}`mapsTo_decCodom_X₁`. -/
 theorem eventually_obstructionMap_prodMap (hf : HasStrictFDerivAt f T a) (ha : σ a = a)
     (hfσ : ∀ᶠ x in 𝓝 a, f (σ x) = τ (f x)) :
     ∀ᶠ y in 𝓝 (pkg.decCodom.proj (f a), (0 : pkg.decDom.X₀)),
@@ -187,10 +200,10 @@ theorem eventually_obstructionMap_prodMap (hf : HasStrictFDerivAt f T a) (ha : �
     (pkg.mapsTo_decCodom_X₁ hf.hasFDerivAt ha hfσ) _
 
 include hσ₁ hτ₀ in
-/-- **The obstruction slice through the base point is equivariant.** Under the hypotheses of
-`eventually_obstructionMap_prodMap`, the essential coordinate `pkg.decCodom.proj (f a)` of the base
-point is fixed by `τ`, and near `0` the slice of the obstruction map through it intertwines the
-restrictions of `σ` and `τ` to the finite-dimensional summands. -/
+/-- *The obstruction slice through the base point is equivariant.* Under the hypotheses of
+{name}`eventually_obstructionMap_prodMap`, the essential coordinate {lean}`pkg.decCodom.proj (f a)`
+of the base point is fixed by {lean}`τ`, and near $`0` the slice of the obstruction map through it
+intertwines the restrictions of {lean}`σ` and {lean}`τ` to the finite-dimensional summands. -/
 theorem eventually_obstructionSlice_map (hf : HasStrictFDerivAt f T a) (ha : σ a = a)
     (hfσ : ∀ᶠ x in 𝓝 a, f (σ x) = τ (f x)) :
     ∀ᶠ z in 𝓝 (0 : pkg.decDom.X₀),
@@ -209,10 +222,11 @@ theorem eventually_obstructionSlice_map (hf : HasStrictFDerivAt f T a) (ha : σ 
     with z hz
   rw [obstructionSlice_apply, obstructionSlice_apply, ← hz, Prod.map_apply, hy₁]
 
-/-- **Odd obstruction slices.** Suppose that `σ` fixes the base point `a`, acts by `-1` on the
-finite-dimensional domain summand (the kernel of `T`) and preserves the essential one, that `τ` acts
-by `-1` on the finite-dimensional codomain summand, and that `f` intertwines `σ` with `τ` near `a`.
-Then near `0` the slice of the obstruction map through the base point is odd. -/
+/-- *Odd obstruction slices.* Suppose that {lean}`σ` fixes the base point {lean}`a`, acts by $`-1`
+on the finite-dimensional domain summand (the kernel of {lean}`T`) and preserves the essential one,
+that {lean}`τ` acts by $`-1` on the finite-dimensional codomain summand, and that {lean}`f`
+intertwines {lean}`σ` with {lean}`τ` near {lean}`a`. Then near $`0` the slice of the obstruction map
+through the base point is odd. -/
 theorem eventually_obstructionSlice_neg (hf : HasStrictFDerivAt f T a)
     (hσ₀ : ∀ x ∈ pkg.decDom.X₀, σ x = -x) (hσ₁ : MapsTo σ pkg.decDom.X₁ pkg.decDom.X₁)
     (hτ₀ : ∀ y ∈ pkg.decCodom.X₀, τ y = -y) (ha : σ a = a) (hfσ : ∀ᶠ x in 𝓝 a, f (σ x) = τ (f x)) :

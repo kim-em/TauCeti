@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Fredholm.Adjoint
 public import TauCeti.Analysis.Fredholm.Zero
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm operators and Hilbert dimension
@@ -15,34 +18,35 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
 A Fredholm operator between Hilbert spaces changes the space only by finite-dimensional pieces: it
 maps the orthogonal complement of its finite-dimensional kernel isomorphically onto its closed
 range, whose orthogonal complement is finite-dimensional. Since the Hilbert dimension
-(`TauCeti.hilbertDim`) is invariant under continuous linear equivalences and additive on
+({name}`TauCeti.hilbertDim`) is invariant under continuous linear equivalences and additive on
 orthogonal decompositions, an infinite-dimensional Hilbert space has the same Hilbert dimension as
 every Hilbert space it maps to by a Fredholm operator.
 
-This determines exactly when Fredholm operators `E →L[𝕜] F` exist. If both spaces are
-finite-dimensional, every operator is Fredholm. If exactly one is, there is none
-(`ContinuousLinearMap.IsFredholm.finiteDimensional_iff`). If both are infinite-dimensional, a
-Fredholm operator exists if and only if `E` and `F` have the same Hilbert dimension, in which case
-a unitary equivalence is one. The Hamel rank is not the right invariant here: `ℓ²(ℕ, ℂ)` and
-`ℓ²(ℝ, ℂ)` both have Hamel rank the continuum, but Hilbert dimensions `ℵ₀` and the continuum, so
-there is no Fredholm operator between them.
+This determines exactly when Fredholm operators continuous $`\Bbbk`-linear maps from $`E` to $`F`
+exist. If both spaces are finite-dimensional, every operator is Fredholm. If exactly one is, there
+is none ({name}`ContinuousLinearMap.IsFredholm.finiteDimensional_iff`). If both are
+infinite-dimensional, a Fredholm operator exists if and only if $`E` and $`F` have the same Hilbert
+dimension, in which case a unitary equivalence is one. The Hamel rank is not the right invariant
+here: $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` and $`\mathcal{l}^2(\mathbb{R}, \mathbb{C})` both
+have Hamel rank the continuum, but Hilbert dimensions {forward_lean}`ℵ₀` and the continuum, so there
+is no Fredholm operator between them.
 
 ## Main results
 
-* `ContinuousLinearMap.lift_hilbertDim_range_add_hilbertDim_ker`: rank–nullity for Hilbert
+* {forward}`ContinuousLinearMap.lift_hilbertDim_range_add_hilbertDim_ker`: rank–nullity for Hilbert
   dimension; an operator with closed range satisfies
-  `hilbertDim (range T) + hilbertDim (ker T) = hilbertDim E`.
-* `ContinuousLinearMap.IsFredholm.lift_hilbertDim_eq`: a Fredholm operator out of an
+  $`\operatorname{hilbertDim}(\operatorname{range}(T)) + \operatorname{hilbertDim}(\ker(T)) = \operatorname{hilbertDim}(E)`.
+* {forward}`ContinuousLinearMap.IsFredholm.lift_hilbertDim_eq`: a Fredholm operator out of an
   infinite-dimensional Hilbert space joins spaces of the same Hilbert dimension.
-* `ContinuousLinearMap.nonempty_isFredholm_iff`: the Fredholm locus
-  `{T : E →L[𝕜] F // T.IsFredholm}` is nonempty if and only if both spaces are finite-dimensional
-  or they have the same Hilbert dimension.
+* {forward}`ContinuousLinearMap.nonempty_isFredholm_iff`: the Fredholm locus of Fredholm continuous
+  $`\Bbbk`-linear maps $`T` from $`E` to $`F` is nonempty if and only if both spaces are
+  finite-dimensional or they have the same Hilbert dimension.
 
 ## References
 
-* D. S. Freed, *The Atiyah–Singer index theorem*, Bull. Amer. Math. Soc. **58** (2021), 517–566,
+* D. S. Freed, _The Atiyah–Singer index theorem_, Bull. Amer. Math. Soc. *58* (2021), 517–566,
   arXiv:2107.03557, §3.
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Chapter I, §§4–5.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Chapter I, §§4–5.
 -/
 
 public section
@@ -58,9 +62,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type u} {F : Type v}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Rank–nullity for Hilbert dimension.** For an operator `T : E →L[𝕜] F` between Hilbert spaces
-with closed (equivalently, complete) range, the Hilbert dimensions of its range and kernel add up
-to that of `E`. -/
+/-- *Rank–nullity for Hilbert dimension.* For an operator {lean}`T : E →L[𝕜] F` between Hilbert
+spaces with closed (equivalently, complete) range, the Hilbert dimensions of its range and kernel
+add up to that of {lean}`E`. -/
 theorem lift_hilbertDim_range_add_hilbertDim_ker (T : E →L[𝕜] F)
     [CompleteSpace (LinearMap.range (T : E →ₗ[𝕜] F))] :
     lift.{u} (hilbertDim 𝕜 (LinearMap.range (T : E →ₗ[𝕜] F))) +
@@ -71,8 +75,8 @@ theorem lift_hilbertDim_range_add_hilbertDim_ker (T : E →L[𝕜] F)
   rw [← (T.orthogonalKerEquivRange hT).lift_hilbertDim_eq, ← lift_add, add_comm,
     Submodule.hilbertDim_add_hilbertDim_orthogonal]
 
-/-- A Fredholm operator out of an infinite-dimensional Hilbert space `E` joins spaces of the same
-Hilbert dimension. -/
+/-- A Fredholm operator out of an infinite-dimensional Hilbert space {lean}`E` joins spaces of the
+same Hilbert dimension. -/
 theorem IsFredholm.lift_hilbertDim_eq {T : E →L[𝕜] F} (hT : T.IsFredholm)
     (hE : ¬ FiniteDimensional 𝕜 E) :
     lift.{v} (hilbertDim 𝕜 E) = lift.{u} (hilbertDim 𝕜 F) := by
@@ -94,9 +98,9 @@ theorem IsFredholm.lift_hilbertDim_eq {T : E →L[𝕜] F} (hT : T.IsFredholm)
     exact (hdomain ▸ hE').not_gt (add_lt_aleph0 h natCast_lt_aleph0)
   rw [← hdomain, ← hcodomain, lift_add, lift_natCast, add_nat_eq _ hR, add_nat_eq _ hR]
 
-/-- **Nonemptiness of the Fredholm locus.** Between Hilbert spaces `E` and `F` over `𝕜`, a Fredholm
-operator `E →L[𝕜] F` exists if and only if both spaces are finite-dimensional or they have the same
-Hilbert dimension. -/
+/-- *Nonemptiness of the Fredholm locus.* Between Hilbert spaces {lean}`E` and {lean}`F` over
+{lean}`𝕜`, a Fredholm operator {lean}`E →L[𝕜] F` exists if and only if both spaces are
+finite-dimensional or they have the same Hilbert dimension. -/
 theorem nonempty_isFredholm_iff :
     Nonempty {T : E →L[𝕜] F // T.IsFredholm} ↔
       FiniteDimensional 𝕜 E ∧ FiniteDimensional 𝕜 F ∨

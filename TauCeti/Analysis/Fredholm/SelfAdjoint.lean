@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Fredholm.Adjoint
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-adjoint Fredholm operators
@@ -19,23 +22,23 @@ kernel-equality hypothesis, it identifies the cokernel with the original kernel.
 
 ## Main declarations
 
-* `ContinuousLinearMap.IsFredholm.cokerEquivKerOfKerAdjointEq`: identify the cokernel with the
-  kernel when the operator and its adjoint have equal kernels.
-* `ContinuousLinearMap.index_eq_zero_of_ker_adjoint_eq`: the corresponding index-zero
+* {forward}`ContinuousLinearMap.IsFredholm.cokerEquivKerOfKerAdjointEq`: identify the cokernel with
+  the kernel when the operator and its adjoint have equal kernels.
+* {forward}`ContinuousLinearMap.index_eq_zero_of_ker_adjoint_eq`: the corresponding index-zero
   criterion.
-* `ContinuousLinearMap.index_eq_zero_of_isSelfAdjoint`: a self-adjoint Fredholm operator
+* {forward}`ContinuousLinearMap.index_eq_zero_of_isSelfAdjoint`: a self-adjoint Fredholm operator
   has index zero.
-* `ContinuousLinearMap.index_eq_zero_of_isSymmetric`: the same result in terms of
+* {forward}`ContinuousLinearMap.index_eq_zero_of_isSymmetric`: the same result in terms of
   symmetry of the underlying linear map.
-* `ContinuousLinearMap.IsFredholm.isInvertible_of_injective_of_isSelfAdjoint`: an injective
+* {forward}`ContinuousLinearMap.IsFredholm.isInvertible_of_injective_of_isSelfAdjoint`: an injective
   self-adjoint Fredholm operator is invertible.
-* `ContinuousLinearMap.IsFredholm.isUnit_of_injective_of_isSelfAdjoint`: the same result in terms
-  of units of the ring of continuous endomorphisms.
-* `ContinuousLinearMap.IsFredholm.zero_notMem_spectrum_of_injective_of_isSelfAdjoint`: an
-  injective self-adjoint Fredholm operator does not have `0` in its spectrum.
+* {forward}`ContinuousLinearMap.IsFredholm.isUnit_of_injective_of_isSelfAdjoint`: the same result in
+  terms of units of the ring of continuous endomorphisms.
+* {forward}`ContinuousLinearMap.IsFredholm.zero_notMem_spectrum_of_injective_of_isSelfAdjoint`: an
+  injective self-adjoint Fredholm operator does not have $`0` in its spectrum.
 
 This is the elementary self-adjoint index computation for Fredholm operators. The convention and
-argument follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix A.1.
+argument follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix A.1.
 -/
 
 public section
@@ -101,7 +104,7 @@ theorem IsFredholm.isUnit_of_injective_of_isSelfAdjoint {T : E →L[𝕜] E}
     (hT : IsFredholm T) (hself : IsSelfAdjoint T) (hinj : Function.Injective T) : IsUnit T :=
   isInvertible_iff_isUnit.1 (hT.isInvertible_of_injective_of_isSelfAdjoint hself hinj)
 
-/-- An injective self-adjoint Fredholm operator on a Hilbert space does not have `0` in its
+/-- An injective self-adjoint Fredholm operator on a Hilbert space does not have $`0` in its
 spectrum. -/
 theorem IsFredholm.zero_notMem_spectrum_of_injective_of_isSelfAdjoint {T : E →L[𝕜] E}
     (hT : IsFredholm T) (hself : IsSelfAdjoint T) (hinj : Function.Injective T) :

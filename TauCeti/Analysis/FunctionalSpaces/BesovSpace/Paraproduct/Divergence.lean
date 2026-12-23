@@ -13,44 +13,53 @@ import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Estimate
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.PowerSingularity
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Product
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divergence of the resonant series of a function with non-integrable square
 
-Bony's decomposition (`TauCeti.BesovSpace.lowPass_smul_lowPass`) writes the product
-`S_M u · S_M v` of the low-frequency cut-offs `S_M = ∑_{k < M} Δₖ` as the truncations of the two
-paraproducts `T_u v`, `T_v u` and of the resonant part
+Bony's decomposition ({name}`TauCeti.BesovSpace.lowPass_smul_lowPass`) writes the product
+$`S_M u \cdot S_M v` of the low-frequency cut-offs $`S_M = \sum_{k < M} \Delta_k` as the truncations
+of the two paraproducts $`T_u v`, $`T_v u` and of the resonant part
 
-`R(u, v) = ∑_{|j - k| ≤ N} Δⱼ u · Δₖ v`.
+$`R(u, v) = \sum_{|j - k| \le N} \Delta_j u \cdot \Delta_k v`.
 
-For `u ∈ 𝒞^α` and `v ∈ 𝒞^β` the resonant part converges when `α + β > 0`
-(`TauCeti.BesovSpace.tendsto_sum_block_smul_sum_resonantCLM`), and the product `u v` is then
-defined (`TauCeti.BesovSpace.smulL`). This file shows that the condition `α + β > 0` cannot simply
-be dropped: the resonant series can diverge, and the products of the cut-offs with it.
+For $`u \in \mathcal{C}^{\alpha}` and $`v \in \mathcal{C}^{\beta}` the resonant part converges when
+$`\alpha + \beta > 0` ({name}`TauCeti.BesovSpace.tendsto_sum_block_smul_sum_resonantCLM`), and the
+product $`u v` is then defined ({name}`TauCeti.BesovSpace.smulL`). This file shows that the
+condition $`\alpha + \beta > 0` cannot simply be dropped: the resonant series can diverge, and the
+products of the cut-offs with it.
 
-Let `u` be an element of a Besov space `B^s_{∞,q}` whose tempered distribution is a real `Lᵖ`
-function `f` with `f²` not locally integrable. Then the products `S_M u · S_M u` do not converge in
-the tempered distributions (`TauCeti.BesovSpace.not_tendsto_lowPass_smul_lowPass`): a nonnegative
-bump `ψ` with `∫ ψ f² = ∞` has pairings `∫ ψ (S_M u)²` that are unbounded, by Fatou's lemma,
-since `S_M u → f` in `Lᵖ` (`TauCeti.BesovSpace.tendsto_lowPass_of_toDistr_eq`) and the cut-offs
-of a real function are real. Both paraproducts converge whatever the regularity, since `u` lies in
-`𝒞^{s'}` for some `s' < 0`, where the paraproduct estimates hold for every second factor
-(`TauCeti.BesovSpace.paraproductNegCLM`, `TauCeti.BesovSpace.paraproductRightNegCLM`). So the
-truncated resonant sums `∑_{j < M} Δⱼ u · ∑_{k < M, |k - j| ≤ N} Δₖ u` of Bony's decomposition
-diverge as well (`TauCeti.BesovSpace.not_tendsto_sum_block_smul_sum_block`).
+Let $`u` be an element of a Besov space $`B^s_{\infty,q}` whose tempered distribution is a real
+$`L^p` function $`f` with $`f^2` not locally integrable. Then the products $`S_M u \cdot S_M u` do
+not converge in the tempered distributions
+({forward}`TauCeti.BesovSpace.not_tendsto_lowPass_smul_lowPass`): a nonnegative bump $`\psi` with
+$`\int \psi f^2 = \infty` has pairings $`\int \psi (S_M u)^2` that are unbounded, by Fatou's lemma,
+since $`S_M u \to f` in $`L^p` ({name}`TauCeti.BesovSpace.tendsto_lowPass_of_toDistr_eq`) and the
+cut-offs of a real function are real. Both paraproducts converge whatever the regularity, since $`u`
+lies in $`\mathcal{C}^{s'}` for some $`s' < 0`, where the paraproduct estimates hold for every
+second factor ({name}`TauCeti.BesovSpace.paraproductNegCLM`,
+{name}`TauCeti.BesovSpace.paraproductRightNegCLM`). So the truncated resonant sums
+$`\sum_{j < M} \Delta_j u \cdot \sum_{k < M, |k - j| \le N} \Delta_k u` of Bony's decomposition
+diverge as well ({forward}`TauCeti.BesovSpace.not_tendsto_sum_block_smul_sum_block`).
 
-The model case is `u = ‖x‖ ^ (-n/2)` cut off outside the unit ball, in dimension `n ≥ 1`. It lies in
-`𝒞^{-n/2}` and its square `‖x‖ ^ (-n)` is not locally integrable
-(`TauCeti.BesovSpace.exists_memBesov_and_not_locallyIntegrable_mul_self`), so its resonant series
-diverges (`TauCeti.BesovSpace.exists_not_tendsto_sum_block_smul_sum_block`). Here the total
-regularity is `α + β = -n`. On the line this is `|x| ^ (-1/2) ∈ 𝒞^{-1/2}`, whose square is `|x|⁻¹`.
+The model case is $`u = \|x\|^{-n/2}` cut off outside the unit ball, in dimension $`n \ge 1`. It
+lies in $`\mathcal{C}^{-n/2}` and its square $`\|x\|^{-n}` is not locally integrable
+({name}`TauCeti.BesovSpace.exists_memBesov_and_not_locallyIntegrable_mul_self`), so its resonant
+series diverges ({forward}`TauCeti.BesovSpace.exists_not_tendsto_sum_block_smul_sum_block`). Here
+the total regularity is $`\alpha + \beta = -n`. On the line this is
+$`|x|^{-1/2} \in \mathcal{C}^{-1/2}`, whose square is $`|x|^{-1}`.
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.not_tendsto_lowPass_smul_lowPass`: the products `S_M u · S_M u` diverge.
-* `TauCeti.BesovSpace.not_tendsto_sum_block_smul_sum_block`: the truncated resonant sums diverge.
-* `TauCeti.BesovSpace.exists_not_tendsto_sum_block_smul_sum_block`: the resonant series of
-  `‖x‖ ^ (-n/2)` cut off outside the unit ball diverges.
+* {forward}`TauCeti.BesovSpace.not_tendsto_lowPass_smul_lowPass`: the products $`S_M u \cdot S_M u`
+  diverge.
+* {forward}`TauCeti.BesovSpace.not_tendsto_sum_block_smul_sum_block`: the truncated resonant sums
+  diverge.
+* {forward}`TauCeti.BesovSpace.exists_not_tendsto_sum_block_smul_sum_block`: the resonant series of
+  $`\|x\|^{-n/2}` cut off outside the unit ball diverges.
 
 ## References
 
@@ -72,8 +81,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti.BesovSpace
 
-/-- The pairing of the square of an almost everywhere real bounded function `g` with a Schwartz
-function `Ψ` taking the nonnegative real values `ψ` is the weighted square integral `∫ ψ |g|²`. -/
+/-- The pairing of the square of an almost everywhere real bounded function {lean}`g` with a
+Schwartz function {lean}`Ψ` taking the nonnegative real values {lean}`ψ` is the weighted square
+integral $`\int \psi |g|^2`. -/
 private theorem enorm_toTemperedDistribution_smul_apply {ψ : E → ℝ} (hψ0 : ∀ x, 0 ≤ ψ x)
     {Ψ : 𝓢(E, ℂ)} (hΨ : ∀ x, Ψ x = ψ x)
     (g : Lp ℂ ∞ (volume : Measure E)) (hg : ∀ᵐ x, conj (g x) = g x) :
@@ -100,10 +110,10 @@ private theorem enorm_toTemperedDistribution_smul_apply {ψ : E → ℝ} (hψ0 :
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The products of the cut-offs of a function with non-integrable square diverge.** Let
-`u ∈ B^s_{∞,q}` have as tempered distribution a real `Lᵖ` function `f` whose square is not locally
-integrable. Then the products `S_M u · S_M u` of the low-frequency cut-offs of `u` do not converge
-in `𝓢'(E, ℂ)`. -/
+/-- *The products of the cut-offs of a function with non-integrable square diverge.* Let
+$`u \in B^s_{\infty,q}` have as tempered distribution a real $`L^p` function {lean}`f` whose square
+is not locally integrable. Then the products $`S_M u \cdot S_M u` of the low-frequency cut-offs of
+{lean}`u` do not converge in $`\mathcal{S}'(E, \mathbb{C})`. -/
 theorem not_tendsto_lowPass_smul_lowPass (u : BesovSpace ℂ φ s ∞ q)
     {f : Lp ℂ p (volume : Measure E)} (hf : u.toDistr = f) (hreal : ∀ᵐ x, conj (f x) = f x)
     (hsq : ¬LocallyIntegrable (fun x ↦ f x * f x) volume) (T : 𝓢'(E, ℂ)) :
@@ -159,11 +169,12 @@ theorem not_tendsto_lowPass_smul_lowPass (u : BesovSpace ℂ φ s ∞ q)
   rw [hψinf] at hfatou
   exact ENNReal.ofReal_ne_top (top_le_iff.1 hfatou)
 
-/-- **The resonant series of a function with non-integrable square diverges.** Let
-`u ∈ B^s_{∞,q}` have as tempered distribution a real `Lᵖ` function `f` whose square is not locally
-integrable, and let the gap `N` satisfy `φ.rOut < 2 ^ N * φ.rIn`. Then the truncated resonant sums
-`∑_{j < M} Δⱼ u · ∑_{k < M, |k - j| ≤ N} Δₖ u` of Bony's decomposition of `S_M u · S_M u` do not
-converge in `𝓢'(E, ℂ)`. -/
+/-- *The resonant series of a function with non-integrable square diverges.* Let
+$`u \in B^s_{\infty,q}` have as tempered distribution a real $`L^p` function {lean}`f` whose square
+is not locally integrable, and let the gap {lean}`N` satisfy {lean}`φ.rOut < 2 ^ N * φ.rIn`. Then
+the truncated resonant sums $`\sum_{j < M} \Delta_j u \cdot \sum_{k < M, |k - j| \le N} \Delta_k u`
+of Bony's decomposition of $`S_M u \cdot S_M u` do not converge in $`\mathcal{S}'(E, \mathbb{C})`.
+-/
 theorem not_tendsto_sum_block_smul_sum_block {N : ℕ}
     (hN : φ.rOut < 2 ^ N * φ.rIn) (u : BesovSpace ℂ φ s ∞ q)
     {f : Lp ℂ p (volume : Measure E)} (hf : u.toDistr = f) (hreal : ∀ᵐ x, conj (f x) = f x)
@@ -184,10 +195,11 @@ theorem not_tendsto_sum_block_smul_sum_block {N : ℕ}
       (hasSum_paraproductRightNegCLM (q := ∞) hN hs v v) (hT.congr fun M ↦ ?_))
   simp only [block_eq_of_toDistr_eq hv]
 
-/-- **The resonant series of `‖x‖ ^ (-n/2)` diverges.** In dimension `n ≥ 1`, the function
-`‖x‖ ^ (-n/2)` cut off outside the unit ball defines an element `u` of `𝒞^{-n/2}` whose truncated
-resonant sums `∑_{j < M} Δⱼ u · ∑_{k < M, |k - j| ≤ N} Δₖ u` do not converge in `𝓢'(E, ℂ)`, for
-every gap `N` with `φ.rOut < 2 ^ N * φ.rIn`. The total regularity of the pair `(u, u)` is `-n`. -/
+/-- *The resonant series of $`\|x\|^{-n/2}` diverges.* In dimension $`n \ge 1`, the function
+$`\|x\|^{-n/2}` cut off outside the unit ball defines an element $`u` of $`\mathcal{C}^{-n/2}` whose
+truncated resonant sums $`\sum_{j < M} \Delta_j u \cdot \sum_{k < M, |k - j| \le N} \Delta_k u` do
+not converge in $`\mathcal{S}'(E, \mathbb{C})`, for every gap $`N` with {lean}`φ.rOut` less than
+$`2^N` times {lean}`φ.rIn`. The total regularity of the pair $`(u, u)` is $`-n`. -/
 theorem exists_not_tendsto_sum_block_smul_sum_block [Nontrivial E] (φ : ContDiffBump (0 : E)) :
     ∃ u : BesovSpace ℂ φ (-(Module.finrank ℝ E / 2 : ℝ)) ∞ ∞,
       (∃ g : Lp ℂ 1 (volume : Measure E), g =ᵐ[volume]

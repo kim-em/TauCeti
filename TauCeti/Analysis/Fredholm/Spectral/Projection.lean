@@ -7,36 +7,39 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 public import TauCeti.Analysis.InnerProductSpace.Spectral.ContinuousFunctionalCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral projections of self-adjoint Fredholm operators
 
-A self-adjoint Fredholm operator `T` on a real or complex Hilbert space has some `a > 0` such that
-for every self-adjoint `S` near `T` the numbers `±a` are not in the spectrum of `S` and the
-spectral projection `cfc ((Icc (-a) a).indicator 1) S` has finite rank equal to the dimension of
-the kernel of `T`. This combines the spectral gap of `T` at `0`, the identification of its
-spectral projection with the projection onto its kernel, and the local constancy of the rank of
-spectral projections, all proved for general self-adjoint operators in
-`TauCeti.Analysis.InnerProductSpace.Spectral.ContinuousFunctionalCalculus`.
-This is the local input in Phillips' construction of the spectral flow: the spectral flow of a path
-counts, along a partition, the changes of the ranks of the spectral projections for `[0, a]`.
+A self-adjoint Fredholm operator $`T` on a real or complex Hilbert space has some $`a > 0` such that
+for every self-adjoint $`S` near $`T` the numbers $`\pm a` are not in the spectrum of $`S` and the
+spectral projection $`\operatorname{cfc}(\mathbf{1}_{[-a, a]}, S)` has finite rank equal to the
+dimension of the kernel of $`T`. This combines the spectral gap of $`T` at $`0`, the identification
+of its spectral projection with the projection onto its kernel, and the local constancy of the rank
+of spectral projections, all proved for general self-adjoint operators in
+{module}`TauCeti.Analysis.InnerProductSpace.Spectral.ContinuousFunctionalCalculus`. This is the
+local input in Phillips' construction of the spectral flow: the spectral flow of a path counts,
+along a partition, the changes of the ranks of the spectral projections for $`[0, a]`.
 
 ## Main results
 
-* `IsSelfAdjoint.exists_pos_cfc_indicator_Icc_eq_starProjection_ker_of_isFredholm`: a self-adjoint
-  Fredholm operator has arbitrarily small cuts `[-a, a]` whose spectral projection is the
-  projection onto its kernel,
-  and nearby self-adjoint operators have spectral projections for `[-a, a]` of the same rank.
-* `IsSelfAdjoint.exists_pos_eventually_finrank_range_cfc_indicator_Icc_eq_of_isFredholm`: near a
-  self-adjoint Fredholm operator the spectral projections for a fixed interval `[-a, a]` have rank
-  equal to the dimension of its kernel.
+* {forward}`IsSelfAdjoint.exists_pos_cfc_indicator_Icc_eq_starProjection_ker_of_isFredholm`: a
+  self-adjoint Fredholm operator has arbitrarily small cuts $`[-a, a]` whose spectral projection is
+  the projection onto its kernel, and nearby self-adjoint operators have spectral projections for
+  $`[-a, a]` of the same rank.
+* {forward}`IsSelfAdjoint.exists_pos_eventually_finrank_range_cfc_indicator_Icc_eq_of_isFredholm`:
+  near a self-adjoint Fredholm operator the spectral projections for a fixed interval $`[-a, a]`
+  have rank equal to the dimension of its kernel.
 
 ## References
 
-* J. Phillips, *Self-adjoint Fredholm operators and spectral flow*, Canad. Math. Bull. **39**
+* J. Phillips, _Self-adjoint Fredholm operators and spectral flow_, Canad. Math. Bull. *39*
   (1996), 460--467.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33.
 -/
 
 public section
@@ -51,11 +54,12 @@ namespace IsSelfAdjoint
 
 variable {T : H →L[𝕜] H}
 
-/-- **The kernel cut of a self-adjoint Fredholm operator.** For a self-adjoint Fredholm operator
-`T` and every `ε > 0` there is `a ∈ (0, ε)` such that neither `-a` nor `a` is in the spectrum of
-`T`, the spectral projection of `T` for `[-a, a]` is the orthogonal projection onto the kernel of
-`T`, and every self-adjoint `S` near `T` has neither `-a` nor `a` in its spectrum and a spectral
-projection for `[-a, a]` of finite rank equal to the dimension of the kernel of `T`. -/
+/-- *The kernel cut of a self-adjoint Fredholm operator.* For a self-adjoint Fredholm operator
+{lean}`T` and every $`\varepsilon > 0` there is $`a \in (0, \varepsilon)` such that neither $`-a`
+nor $`a` is in the spectrum of {lean}`T`, the spectral projection of {lean}`T` for $`[-a, a]` is the
+orthogonal projection onto the kernel of {lean}`T`, and every self-adjoint $`S` near {lean}`T` has
+neither $`-a` nor $`a` in its spectrum and a spectral projection for $`[-a, a]` of finite rank equal
+to the dimension of the kernel of {lean}`T`. -/
 theorem exists_pos_cfc_indicator_Icc_eq_starProjection_ker_of_isFredholm
     (hT : IsSelfAdjoint T) (hF : T.IsFredholm) {ε : ℝ} (hε : 0 < ε) :
     ∃ a > 0, a < ε ∧ Disjoint (frontier (Icc (-a) a)) (spectrum ℝ T) ∧
@@ -99,11 +103,10 @@ theorem exists_pos_cfc_indicator_Icc_eq_starProjection_ker_of_isFredholm
     congr_arg Cardinal.toNat hrank⟩
   exact Module.rank_lt_aleph0_iff.1 (hrank ▸ Module.rank_lt_aleph0 𝕜 T.ker)
 
-/-- **Finite spectral projections near a self-adjoint Fredholm operator.** For a self-adjoint
-Fredholm operator `T` and every `ε > 0` there is `a ∈ (0, ε)` such that every self-adjoint `S` near
-`T` has neither `-a`
-nor `a` in its spectrum, and its spectral projection for `[-a, a]` has finite rank equal to the
-dimension of the kernel of `T`. -/
+/-- *Finite spectral projections near a self-adjoint Fredholm operator.* For a self-adjoint Fredholm
+operator {lean}`T` and every $`\varepsilon > 0` there is $`a \in (0, \varepsilon)` such that every
+self-adjoint $`S` near {lean}`T` has neither $`-a` nor $`a` in its spectrum, and its spectral
+projection for $`[-a, a]` has finite rank equal to the dimension of the kernel of {lean}`T`. -/
 theorem exists_pos_eventually_finrank_range_cfc_indicator_Icc_eq_of_isFredholm
     (hT : IsSelfAdjoint T) (hF : T.IsFredholm) {ε : ℝ} (hε : 0 < ε) :
     ∃ a > 0, a < ε ∧ ∀ᶠ S in 𝓝[{S | IsSelfAdjoint S}] T,

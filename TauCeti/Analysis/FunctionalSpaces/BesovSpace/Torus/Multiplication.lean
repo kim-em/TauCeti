@@ -10,57 +10,66 @@ public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by smooth functions on periodic Besov spaces
 
-Let `B^s_{p,q}(𝕋ᵈ)` be the periodic Besov space (`TauCeti.UnitAddTorus.BesovSpace φ s p q`) of
-formal Fourier series `c : ℤᵈ → ℂ`, for `s : ℝ` and `1 ≤ p, q ≤ ∞`. This file proves that
-multiplication by a smooth function `g` on the torus is a bounded operator on `B^s_{p,q}(𝕋ᵈ)` for
-every `s`, `p` and `q` (`TauCeti.UnitAddTorus.BesovSpace.smulLeftCLM`). On Fourier coefficients
-the product is the convolution
+Let $`B^s_{p,q}(\mathbb{T}^d)` be the periodic Besov space
+({name}`TauCeti.UnitAddTorus.BesovSpace` with parameters φ, s, p and q) of formal Fourier series
+$`c : \mathbb{Z}^d \to \mathbb{C}`, for $`s : \mathbb{R}` and $`1 \le p, q \le \infty`. This file
+proves that multiplication by a smooth function $`g` on the torus is a bounded operator on
+$`B^s_{p,q}(\mathbb{T}^d)` for every $`s`, $`p` and $`q`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.smulLeftCLM`). On Fourier coefficients the product is the
+convolution
 
-`(g c)(n) = ∑ₘ ĝ(m) c(n - m)`
+$`(g c)(n) = \sum_m \hat{g}(m) c(n - m)`
 
-(`TauCeti.UnitAddTorus.BesovSpace.coeff_smulLeftCLM`), and when `c` is the coefficient sequence of
-an integrable function `f` this is the coefficient sequence of the pointwise product `g f`
-(`TauCeti.UnitAddTorus.BesovSpace.coeff_smulLeftCLM_eq_mFourierCoeff_mul`); for the monomial
-`g = eₘ` it is the shift `(eₘ c)(n) = c(n - m)`
-(`TauCeti.UnitAddTorus.BesovSpace.smulLeftCLM_mFourierSmooth`). The operator norm is
-bounded by a constant times any bound `M` for the derivatives of `g` of order at most
-`⌈|s|⌉₊ + card d + 2` (`TauCeti.UnitAddTorus.BesovSpace.exists_norm_smulLeftCLM_le`), and it is
-additive and homogeneous in `g` (`TauCeti.UnitAddTorus.BesovSpace.smulLeftCLM_add` and
-`TauCeti.UnitAddTorus.BesovSpace.smulLeftCLM_smul`). This is the periodic counterpart of
-`TauCeti.BesovSpace.smulLeftCLM` on `ℝᵈ`.
+({forward}`TauCeti.UnitAddTorus.BesovSpace.coeff_smulLeftCLM`), and when $`c` is the coefficient
+sequence of an integrable function $`f` this is the coefficient sequence of the pointwise product
+$`g f` ({forward}`TauCeti.UnitAddTorus.BesovSpace.coeff_smulLeftCLM_eq_mFourierCoeff_mul`); for the
+monomial $`g = e_m` it is the shift $`(e_m c)(n) = c(n - m)`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.smulLeftCLM_mFourierSmooth`). The operator norm is
+bounded by a constant times any bound $`M` for the derivatives of $`g` of order at most
+$`\lceil|s|\rceil_+ + \operatorname{card} d + 2`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_smulLeftCLM_le`), and it is additive and
+homogeneous in $`g` ({forward}`TauCeti.UnitAddTorus.BesovSpace.smulLeftCLM_add` and
+{forward}`TauCeti.UnitAddTorus.BesovSpace.smulLeftCLM_smul`). This is the periodic counterpart of
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Multiplication")}`TauCeti.BesovSpace.smulLeftCLM`
+on $`\mathbb{R}^d`.
 
 ## The argument
 
-The building blocks are the multiplications by the Fourier monomials `eₘ`, which shift the
-frequencies by `m`: `(eₘ c)(n) = c(n - m)` (`TauCeti.UnitAddTorus.BesovSpace.mulMFourier`).
+The building blocks are the multiplications by the Fourier monomials $`e_m`, which shift the
+frequencies by $`m`: $`(e_m c)(n) = c(n - m)`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.mulMFourier`).
 
-* **Shifted blocks.** The block `Δⱼ (eₘ c)` has the coefficients `ψⱼ(n) c(n - m)`. Since the
-  `ψₖ(n - m)` sum to one, it is the sum of the `Δⱼ (eₘ (ψₖ c))`, and the translate `ψⱼ(· + m)`
-  only meets the pieces `ψₖ` with `2^{|j - k|} ≤ c_φ (1 + ‖m‖)`
-  (`ContDiffBump.two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero`). So only the indices `k`
-  in a window `|j - k| < L` contribute, where `2^L` is comparable to `1 + ‖m‖`.
-* **One shifted block.** `eₘ (Δₖ c)` is the trigonometric polynomial `Δₖ c` multiplied by `eₘ`, so
-  it has the same `Lᵖ` norm (`TauCeti.UnitAddTorus.norm_sum_smul_mFourierLp_add`), and the block
-  `Δⱼ` is bounded on `Lᵖ` uniformly in `j`
-  (`TauCeti.UnitAddTorus.exists_eLpNorm_littlewoodPaleyBlock_le`).
-  Hence `‖Δⱼ (eₘ (ψₖ c))‖_p ≤ A ‖Δₖ c‖_p`.
-* **The weights.** Within the window `2^{js} ≤ 2^{|s| L} 2^{ks}`, and the window sums of an `ℓ^q`
-  sequence have norm at most `2L` times its norm. This bounds the operator norm of `eₘ` by
-  `C (1 + ‖m‖)^{|s| + 1}`, with `C` independent of `m`, `p` and `q`
-  (`TauCeti.UnitAddTorus.BesovSpace.exists_norm_mulMFourier_le`).
-* **Smooth functions.** The Fourier coefficients of a smooth `g` decay faster than every power,
-  so the series `∑ₘ ĝ(m) eₘ` converges absolutely in the operator norm on `B^s_{p,q}(𝕋ᵈ)`; its sum
-  is the multiplication by `g`.
+* *Shifted blocks.* The block $`\Delta_j (e_m c)` has the coefficients $`\psi_j(n) c(n - m)`. Since
+  the $`\psi_k(n - m)` sum to one, it is the sum of the $`\Delta_j (e_m (\psi_k c))`, and the
+  translate $`\psi_j(\cdot + m)` only meets the pieces $`\psi_k` with
+  $`2^{|j - k|} \le c_{\varphi} (1 + \|m\|)`
+  ({name}`ContDiffBump.two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero`). So only the indices
+  $`k` in a window $`|j - k| < L` contribute, where $`2^L` is comparable to $`1 + \|m\|`.
+* *One shifted block.* $`e_m (\Delta_k c)` is the trigonometric polynomial $`\Delta_k c` multiplied
+  by $`e_m`, so it has the same $`L^p` norm
+  ({name}`TauCeti.UnitAddTorus.norm_sum_smul_mFourierLp_add`), and the block $`\Delta_j` is bounded
+  on $`L^p` uniformly in $`j` ({name}`TauCeti.UnitAddTorus.exists_eLpNorm_littlewoodPaleyBlock_le`).
+  Hence $`\|\Delta_j (e_m (\psi_k c))\|_p \le A \|\Delta_k c\|_p`.
+* *The weights.* Within the window $`2^{js} \le 2^{|s| L} 2^{ks}`, and the window sums of an
+  $`\mathcal{l}^q` sequence have norm at most $`2L` times its norm. This bounds the operator norm of
+  $`e_m` by $`C (1 + \|m\|)^{|s| + 1}`, with $`C` independent of $`m`, $`p` and $`q`
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_mulMFourier_le`).
+* *Smooth functions.* The Fourier coefficients of a smooth $`g` decay faster than every power, so
+  the series $`\sum_m \hat{g}(m) e_m` converges absolutely in the operator norm on
+  $`B^s_{p,q}(\mathbb{T}^d)`; its sum is the multiplication by $`g`.
 
 ## References
 
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (pointwise multipliers of the periodic Besov spaces).
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §2.8.2 (smooth functions as pointwise
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §2.8.2 (smooth functions as pointwise
   multipliers of Besov spaces).
 -/
 
@@ -87,9 +96,10 @@ attribute [local instance 2000] instMeasureSpaceUnitAddCircle
 
 /-! ### Shifted blocks -/
 
-/-- **Shifted blocks meet only nearby blocks.** If `c_φ (1 + ‖m‖) < 2^L` for
-`c_φ = 2 (φ.rOut + 1) / φ.rIn`, then the block `Δⱼ` of the shifted series `n ↦ c(n - m)` is the sum
-over `j - L ≤ k < j + L` of the blocks `Δⱼ` of the shifted series `n ↦ ψₖ(n - m) c(n - m)`. -/
+/-- *Shifted blocks meet only nearby blocks.* If $`c_{\varphi} (1 + \|m\|) < 2^L` for
+$`c_{\varphi} =` {lean}`2 * (φ.rOut + 1) / φ.rIn`, then the block $`\Delta_j` of the shifted series
+$`n \mapsto c(n - m)` is the sum over $`j - L \le k < j + L` of the blocks $`\Delta_j` of the
+shifted series $`n \mapsto \psi_k(n - m) c(n - m)`. -/
 theorem littlewoodPaleyBlockLp_shift_eq_sum_Ico {m : d → ℤ} {L : ℕ}
     (hL : 2 * (φ.rOut + 1) / φ.rIn * (1 + ‖latticePoint m‖) < 2 ^ L) (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (j : ℕ) (c : (d → ℤ) → ℂ) :
@@ -137,9 +147,10 @@ theorem littlewoodPaleyBlockLp_shift_eq_sum_Ico {m : d → ℤ} {L : ℕ}
   exact Finset.sum_congr rfl fun k _ ↦ by ring
 
 variable (φ) in
-/-- **One shifted block.** There is `A ≥ 0`, depending only on `φ`, such that the block `Δⱼ` of the
-shifted series `n ↦ ψₖ(n - m) c(n - m)`, the coefficients of `eₘ Δₖ c`, has `Lᵖ` norm at most
-`A ‖Δₖ c‖_p`, for all `j`, `k`, `m`, `1 ≤ p ≤ ∞` and `c`. -/
+/-- *One shifted block.* There is $`A \ge 0`, depending only on {lean}`φ`, such that the block
+$`\Delta_j` of the shifted series $`n \mapsto \psi_k(n - m) c(n - m)`, the coefficients of
+$`e_m \Delta_k c`, has $`L^p` norm at most $`A \|\Delta_k c\|_p`, for all $`j`, $`k`, $`m`,
+$`1 \le p \le \infty` and $`c`. -/
 theorem exists_norm_littlewoodPaleyBlockLp_shift_mul_le :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (j k : ℕ) (m : d → ℤ) (c : (d → ℤ) → ℂ),
       ‖littlewoodPaleyBlockLp φ p j
@@ -184,8 +195,10 @@ theorem exists_norm_littlewoodPaleyBlockLp_shift_mul_le :
     _ = _ := by rw [ENNReal.toReal_mul, ENNReal.coe_toReal]
 
 variable (φ) in
-/-- The window length for a shift by `m`: there is `L` with `c_φ (1 + ‖m‖) < 2^L ≤ 2 c_φ (1 + ‖m‖)`
-for `c_φ = 2 (φ.rOut + 1) / φ.rIn`. -/
+/-- The window length for a shift by {lean}`m`: there is $`L` with
+$`c_{\varphi} (1 + \|m\|) < 2^L \le 2 c_{\varphi} (1 + \|m\|)` for $`c_{\varphi} =`
+{lean}`2 * (φ.rOut + 1) / φ.rIn`.
+-/
 private theorem exists_window (m : d → ℤ) :
     ∃ L : ℕ, 2 * (φ.rOut + 1) / φ.rIn * (1 + ‖latticePoint m‖) < 2 ^ L ∧
       (2 : ℝ) ^ L ≤ 2 * (2 * (φ.rOut + 1) / φ.rIn * (1 + ‖latticePoint m‖)) := by
@@ -204,10 +217,13 @@ section MemBesov
 variable {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (φ s) in
-/-- **The weighted blocks of a shifted series.** There is `A ≥ 0`, depending only on `φ`, such
-that for every shift `m` there is a window length `L` with `2^L ≤ 2 c_φ (1 + ‖m‖)` and
-`2^{js} ‖Δⱼ (eₘ c)‖_p ≤ A 2^{|s| L} ∑_{j - L ≤ k < j + L} 2^{ks} ‖Δₖ c‖_p` for all `j`, `p` and
-`c`. Here `c_φ = 2 (φ.rOut + 1) / φ.rIn` and `eₘ c` is the shifted series `n ↦ c(n - m)`. -/
+/-- *The weighted blocks of a shifted series.* There is $`A \ge 0`, depending only on {lean}`φ`,
+such that for every shift $`m` there is a window length $`L` with
+$`2^L \le 2 c_{\varphi} (1 + \|m\|)` and
+$`2^{js} \|\Delta_j (e_m c)\|_p \le A 2^{|s| L} \sum_{j - L \le k < j + L} 2^{ks} \|\Delta_k c\|_p`
+for all $`j`, $`p` and $`c`. Here $`c_{\varphi} =` {lean}`2 * (φ.rOut + 1) / φ.rIn` and $`e_m c` is
+the shifted series $`n \mapsto c(n - m)`.
+-/
 theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_shift_le :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ m : d → ℤ, ∃ L : ℕ,
       (2 : ℝ) ^ L ≤ 2 * (2 * (φ.rOut + 1) / φ.rIn * (1 + ‖latticePoint m‖)) ∧
@@ -226,8 +242,8 @@ theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_shift_le :
     (x := fun k ↦ littlewoodPaleyBlockLp φ p k c) (fun k ↦ hA p j k m c) j L
   rwa [max_eq_left hA0] at h
 
-/-- **Shifts preserve the periodic Besov spaces.** If `c ∈ B^s_{p,q}(𝕋ᵈ)`, then so is the shifted
-series `n ↦ c(n - m)`, the coefficients of `eₘ c`. -/
+/-- *Shifts preserve the periodic Besov spaces.* If $`c \in B^s_{p,q}(\mathbb{T}^d)`, then so is the
+shifted series $`n \mapsto c(n - m)`, the coefficients of $`e_m c`. -/
 theorem MemBesov.shift {c : (d → ℤ) → ℂ} (hc : MemBesov φ s p q c) (m : d → ℤ) :
     MemBesov φ s p q (fun n ↦ c (n - m)) := by
   obtain ⟨A, -, hA⟩ := exists_rpow_mul_norm_littlewoodPaleyBlockLp_shift_le φ s
@@ -248,10 +264,10 @@ variable {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 /-! ### Multiplication by Fourier monomials -/
 
 variable (φ) in
-/-- The operator norm of the multiplication by `eₘ` on `B^s_{p,q}(𝕋ᵈ)` grows at most polynomially
-in `m`: there is `C`, depending only on `φ` and `s`, with
-`‖eₘ u‖ ≤ C (1 + ‖m‖)^{|s| + 1} ‖u‖` for all `m`, `p`, `q` and `u`, where `‖m‖` is the Euclidean
-norm of the lattice point `m`. -/
+/-- The operator norm of the multiplication by $`e_m` on $`B^s_{p,q}(\mathbb{T}^d)` grows at most
+polynomially in $`m`: there is $`C`, depending only on {lean}`φ` and {lean}`s`, with
+$`\|e_m u\| \le C (1 + \|m\|)^{|s| + 1} \|u\|` for all $`m`, $`p`, $`q` and $`u`, where $`\|m\|` is
+the Euclidean norm of the lattice point $`m`. -/
 private theorem exists_norm_shift_le (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (m : d → ℤ)
       (u : BesovSpace φ s p q),
@@ -281,9 +297,10 @@ private theorem exists_norm_shift_le (s : ℝ) :
     _ = _ := by ring
 
 variable (φ s p q) in
-/-- **Multiplication by a Fourier monomial.** Multiplying by `eₘ` shifts the Fourier coefficients
-by `m`, `(eₘ u)(n) = u(n - m)`, and is a bounded operator on `B^s_{p,q}(𝕋ᵈ)`, of norm at most a
-polynomial in `m` (`TauCeti.UnitAddTorus.BesovSpace.exists_norm_mulMFourier_le`). -/
+/-- *Multiplication by a Fourier monomial.* Multiplying by $`e_m` shifts the Fourier coefficients by
+{lean}`m`, $`(e_m u)(n) = u(n - m)`, and is a bounded operator on $`B^s_{p,q}(\mathbb{T}^d)`, of
+norm at most a polynomial in {lean}`m`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_mulMFourier_le`). -/
 def mulMFourier (m : d → ℤ) : BesovSpace φ s p q →L[ℂ] BesovSpace φ s p q :=
   LinearMap.mkContinuousOfExistsBound
     { toFun u := ⟨fun n ↦ u.coeff (n - m), u.memBesov_coeff.shift m⟩
@@ -296,22 +313,22 @@ def mulMFourier (m : d → ℤ) : BesovSpace φ s p q →L[ℂ] BesovSpace φ s 
 theorem coeff_mulMFourier (m : d → ℤ) (u : BesovSpace φ s p q) :
     (mulMFourier φ s p q m u).coeff = fun n ↦ u.coeff (n - m) := (rfl)
 
-/-- Multiplication by `e₀ = 1` is the identity. -/
+/-- Multiplication by $`e_0 = 1` is the identity. -/
 @[simp]
 theorem mulMFourier_zero : mulMFourier φ s p q (0 : d → ℤ) = ContinuousLinearMap.id ℂ _ :=
   ContinuousLinearMap.ext fun u ↦ ext (by simp)
 
-/-- Multiplication by `e_{m + m'} = eₘ e_{m'}` is the composite of the multiplications by `eₘ` and
-`e_{m'}`. -/
+/-- Multiplication by $`e_{m + m'} = e_m e_{m'}` is the composite of the multiplications by $`e_m`
+and $`e_{m'}`. -/
 theorem mulMFourier_add (m m' : d → ℤ) :
     mulMFourier φ s p q (m + m') = (mulMFourier φ s p q m).comp (mulMFourier φ s p q m') :=
   ContinuousLinearMap.ext fun u ↦ ext <| funext fun n ↦ by simp [sub_add_eq_sub_sub]
 
 variable (φ s) in
-/-- **The multiplications by Fourier monomials are bounded polynomially.** There is `C`, depending
-only on `φ` and `s`, such that multiplication by `eₘ` on `B^s_{p,q}(𝕋ᵈ)` has operator norm at most
-`C (1 + ‖m‖)^{|s| + 1}` for all `m`, `p` and `q`, where `‖m‖` is the Euclidean norm of the lattice
-point `m`. -/
+/-- *The multiplications by Fourier monomials are bounded polynomially.* There is $`C`, depending
+only on {lean}`φ` and {lean}`s`, such that multiplication by $`e_m` on $`B^s_{p,q}(\mathbb{T}^d)`
+has operator norm at most $`C (1 + \|m\|)^{|s| + 1}` for all $`m`, $`p` and $`q`, where $`\|m\|` is
+the Euclidean norm of the lattice point $`m`. -/
 theorem exists_norm_mulMFourier_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (m : d → ℤ),
       ‖mulMFourier φ s p q m‖ ≤ C * (1 + ‖latticePoint m‖) ^ (|s| + 1) := by
@@ -322,9 +339,10 @@ theorem exists_norm_mulMFourier_le :
 /-! ### Multiplication by smooth functions -/
 
 variable (φ s) in
-/-- The bound `exists_norm_mulMFourier_le` with a natural exponent and the supremum norm of `m`:
-there is `C ≥ 0`, depending only on `φ` and `s`, such that multiplication by `eₘ` on
-`B^s_{p,q}(𝕋ᵈ)` has operator norm at most `C (1 + ‖m‖)^{⌈|s|⌉₊ + 1}` for all `m`, `p` and `q`. -/
+/-- The bound {name}`exists_norm_mulMFourier_le` with a natural exponent and the supremum norm of
+$`m`: there is $`C \ge 0`, depending only on {lean}`φ` and {lean}`s`, such that multiplication by
+$`e_m` on $`B^s_{p,q}(\mathbb{T}^d)` has operator norm at most
+$`C (1 + \|m\|)^{\lceil|s|\rceil_+ + 1}` for all $`m`, $`p` and $`q`. -/
 private theorem exists_norm_mulMFourier_le_pow :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (m : d → ℤ),
       ‖mulMFourier φ s p q m‖ ≤ C * (1 + ‖m‖) ^ (⌈|s|⌉₊ + 1) := by
@@ -344,8 +362,8 @@ private theorem exists_norm_mulMFourier_le_pow :
           (Nat.cast_nonneg (Fintype.card d) : (0 : ℝ) ≤ Fintype.card d)]
     _ = _ := by rw [mul_pow, mul_assoc]
 
-/-- The series `∑ₘ ĝ(m) eₘ` of multiplications by Fourier monomials converges absolutely in the
-operator norm on `B^s_{p,q}(𝕋ᵈ)`, for every smooth `g`. -/
+/-- The series $`\sum_m \hat{g}(m) e_m` of multiplications by Fourier monomials converges absolutely
+in the operator norm on $`B^s_{p,q}(\mathbb{T}^d)`, for every smooth {lean}`g`. -/
 private theorem summable_mFourierCoeff_smul_mulMFourier {g : UnitAddTorus d → ℂ}
     (hg : g ∈ smoothFunctions d) :
     Summable fun m ↦ mFourierCoeff g m • mulMFourier φ s p q m := by
@@ -353,23 +371,24 @@ private theorem summable_mFourierCoeff_smul_mulMFourier {g : UnitAddTorus d → 
   exact summable_mFourierCoeff_smul_of_norm_le hg (hC p q)
 
 variable (φ s p q) in
-/-- **Multiplication by a smooth function on a periodic Besov space.** For a smooth function `g`
-on the torus, multiplication by `g` is a bounded operator on `B^s_{p,q}(𝕋ᵈ)`, for every `s` and
-`1 ≤ p, q ≤ ∞`. It is the sum `∑ₘ ĝ(m) eₘ` of the multiplications by the Fourier monomials, which
-converges absolutely in operator norm, so on Fourier coefficients it is the convolution
-`(g u)(n) = ∑ₘ ĝ(m) u(n - m)` (`TauCeti.UnitAddTorus.BesovSpace.coeff_smulLeftCLM`). -/
+/-- *Multiplication by a smooth function on a periodic Besov space.* For a smooth function {lean}`g`
+on the torus, multiplication by {lean}`g` is a bounded operator on $`B^s_{p,q}(\mathbb{T}^d)`, for
+every {lean}`s` and $`1 \le p, q \le \infty`. It is the sum $`\sum_m \hat{g}(m) e_m` of the
+multiplications by the Fourier monomials, which converges absolutely in operator norm, so on Fourier
+coefficients it is the convolution $`(g u)(n) = \sum_m \hat{g}(m) u(n - m)`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.coeff_smulLeftCLM`). -/
 def smulLeftCLM (g : smoothFunctions d) : BesovSpace φ s p q →L[ℂ] BesovSpace φ s p q :=
   ∑' m, mFourierCoeff (g : UnitAddTorus d → ℂ) m • mulMFourier φ s p q m
 
-/-- The multiplication by a smooth `g` is the absolutely convergent sum `∑ₘ ĝ(m) eₘ` of the
-multiplications by the Fourier monomials. -/
+/-- The multiplication by a smooth {lean}`g` is the absolutely convergent sum
+$`\sum_m \hat{g}(m) e_m` of the multiplications by the Fourier monomials. -/
 theorem hasSum_mFourierCoeff_smul_mulMFourier (g : smoothFunctions d) :
     HasSum (fun m ↦ mFourierCoeff (g : UnitAddTorus d → ℂ) m • mulMFourier φ s p q m)
       (smulLeftCLM φ s p q g) :=
   (summable_mFourierCoeff_smul_mulMFourier g.property).hasSum
 
-/-- **The coefficients of a product.** The Fourier coefficients of `g u` are the convolution
-`(g u)(n) = ∑ₘ ĝ(m) u(n - m)`, the series converging absolutely. -/
+/-- *The coefficients of a product.* The Fourier coefficients of $`g u` are the convolution
+$`(g u)(n) = \sum_m \hat{g}(m) u(n - m)`, the series converging absolutely. -/
 theorem hasSum_coeff_smulLeftCLM (g : smoothFunctions d) (u : BesovSpace φ s p q) (n : d → ℤ) :
     HasSum (fun m ↦ mFourierCoeff (g : UnitAddTorus d → ℂ) m * u.coeff (n - m))
       ((smulLeftCLM φ s p q g u).coeff n) := by
@@ -377,15 +396,15 @@ theorem hasSum_coeff_smulLeftCLM (g : smoothFunctions d) (u : BesovSpace φ s p 
     (ContinuousLinearMap.apply ℂ _ u)).mapL (coeffCLM φ s p q n)
   simpa using h
 
-/-- The Fourier coefficients of `g u` are the convolution `∑ₘ ĝ(m) u(n - m)`. -/
+/-- The Fourier coefficients of $`g u` are the convolution $`\sum_m \hat{g}(m) u(n - m)`. -/
 theorem coeff_smulLeftCLM (g : smoothFunctions d) (u : BesovSpace φ s p q) (n : d → ℤ) :
     (smulLeftCLM φ s p q g u).coeff n =
       ∑' m, mFourierCoeff (g : UnitAddTorus d → ℂ) m * u.coeff (n - m) :=
   (hasSum_coeff_smulLeftCLM g u n).tsum_eq.symm
 
-/-- **The product with an integrable function.** If the coefficients of `u ∈ B^s_{p,q}(𝕋ᵈ)` are
-those of an integrable function `f`, then the coefficients of `g u` are those of the pointwise
-product `g f`. -/
+/-- *The product with an integrable function.* If the coefficients of
+$`u \in B^s_{p,q}(\mathbb{T}^d)` are those of an integrable function {lean}`f`, then the
+coefficients of $`g u` are those of the pointwise product $`g f`. -/
 theorem coeff_smulLeftCLM_eq_mFourierCoeff_mul (g : smoothFunctions d) {u : BesovSpace φ s p q}
     {f : UnitAddTorus d → ℂ} (hf : Integrable f) (hu : u.coeff = mFourierCoeff f) :
     (smulLeftCLM φ s p q g u).coeff = mFourierCoeff (fun x ↦ (g : UnitAddTorus d → ℂ) x * f x) := by
@@ -397,7 +416,7 @@ theorem coeff_smulLeftCLM_eq_mFourierCoeff_mul (g : smoothFunctions d) {u : Beso
   exact hasSum_mFourierCoeff_mul (g := ⟨g, continuous_of_mem_smoothFunctions g.property⟩)
     hsum.of_norm hf n
 
-/-- Multiplication by smooth functions is additive in the function: `(g + g') u = g u + g' u`. -/
+/-- Multiplication by smooth functions is additive in the function: $`(g + g') u = g u + g' u`. -/
 theorem smulLeftCLM_add (g g' : smoothFunctions d) :
     smulLeftCLM φ s p q (g + g') = smulLeftCLM φ s p q g + smulLeftCLM φ s p q g' := by
   refine (hasSum_mFourierCoeff_smul_mulMFourier (g + g')).unique ?_
@@ -408,7 +427,7 @@ theorem smulLeftCLM_add (g g' : smoothFunctions d) :
     (integrable_of_mem_smoothFunctions g.property)
     (integrable_of_mem_smoothFunctions g'.property), add_smul]
 
-/-- Multiplication by smooth functions is homogeneous in the function: `(c g) u = c (g u)`. -/
+/-- Multiplication by smooth functions is homogeneous in the function: $`(c g) u = c (g u)`. -/
 theorem smulLeftCLM_smul (c : ℂ) (g : smoothFunctions d) :
     smulLeftCLM φ s p q (c • g) = c • smulLeftCLM φ s p q g := by
   refine (hasSum_mFourierCoeff_smul_mulMFourier (c • g)).unique ?_
@@ -416,8 +435,8 @@ theorem smulLeftCLM_smul (c : ℂ) (g : smoothFunctions d) :
   funext m
   rw [Submodule.coe_smul, _root_.UnitAddTorus.mFourierCoeff_smul, smul_eq_mul, mul_smul]
 
-/-- Multiplication by the smooth function `eₘ` is the multiplication by the Fourier monomial `eₘ`,
-the shift of the Fourier coefficients by `m`. -/
+/-- Multiplication by the smooth function $`e_m` is the multiplication by the Fourier monomial
+$`e_m`, the shift of the Fourier coefficients by {lean}`m`. -/
 @[simp]
 theorem smulLeftCLM_mFourierSmooth (m : d → ℤ) :
     smulLeftCLM φ s p q (mFourierSmooth m) = mulMFourier φ s p q m := by
@@ -427,10 +446,11 @@ theorem smulLeftCLM_mFourierSmooth (m : d → ℤ) :
   split_ifs with hk <;> simp [mFourierCoeff_mFourier, hk]
 
 variable (φ s) in
-/-- **The norm of a multiplication by a smooth function.** There is `C`, depending only on `φ` and
-`s`, such that multiplication by `g` on `B^s_{p,q}(𝕋ᵈ)` has operator norm at most `C M` for all
-`p`, `q` and every smooth `g` whose derivatives of order at most `⌈|s|⌉₊ + card d + 2` are bounded
-by `M` (`TauCeti.UnitAddTorus.DerivBound`). -/
+/-- *The norm of a multiplication by a smooth function.* There is $`C`, depending only on {lean}`φ`
+and {lean}`s`, such that multiplication by $`g` on $`B^s_{p,q}(\mathbb{T}^d)` has operator norm at
+most $`C M` for all $`p`, $`q` and every smooth $`g` whose derivatives of order at most
+$`\lceil|s|\rceil_+ + \operatorname{card} d + 2` are bounded by $`M`
+({name}`TauCeti.UnitAddTorus.DerivBound`). -/
 theorem exists_norm_smulLeftCLM_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (g : smoothFunctions d)
       {M : ℝ}, DerivBound (⌈|s|⌉₊ + 1 + Fintype.card d + 1) M (g : UnitAddTorus d → ℂ) →

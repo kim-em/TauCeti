@@ -9,41 +9,47 @@ public import TauCeti.Analysis.Fredholm.DeterminantLine.Gluing
 public import TauCeti.LinearAlgebra.Determinant.Surjective
 import TauCeti.LinearAlgebra.Determinant.DirectSum.Bijective
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing surjective operators without stabilizers
 
-The determinant line of a surjective operator `D` is the determinant line of its kernel
-(`LinearMap.detLineEquivOfSurjective`), so an orientation of a regular operator is an orientation
-of its kernel. This file shows that, for surjective operators, the stabilized constructions of
-`TauCeti.Analysis.Fredholm.DeterminantLine.Basic` and
-`TauCeti.Analysis.Fredholm.DeterminantLine.Gluing` reduce to the kernels when the stabilizing
-spaces are zero, as for the stabilizations by the zero maps on `Unit` that are used for regular
-pieces.
+The determinant line of a surjective operator $`D` is the determinant line of its kernel
+({name}`LinearMap.detLineEquivOfSurjective`), so an orientation of a regular operator is an
+orientation of its kernel. This file shows that, for surjective operators, the stabilized
+constructions of {module}`TauCeti.Analysis.Fredholm.DeterminantLine.Basic` and
+{module}`TauCeti.Analysis.Fredholm.DeterminantLine.Gluing` reduce to the kernels when the
+stabilizing spaces are zero, as for the stabilizations by the zero maps on {name}`Unit` that are
+used for regular pieces.
 
-* **Stabilization** (`ContinuousLinearMap.detLineEquivOfSurjective_detLineStabilizationEquiv`).
-  If the stabilizing space `Λ` of `D` is zero, the inclusion `x ↦ (x, 0)` is an isomorphism
-  `ker D ≃ ker (D.coprod D₂)` (`ContinuousLinearMap.kerCoprodHomEquiv`), and the normalized
-  stabilization isomorphism sends `a ⊗ φ`, for `a ∈ det (ker D)` transported along it, to `a`
-  times the value of `φ` at the empty exterior product of `Λ`.
-* **Gluing** (`ContinuousLinearMap.detLineEquivOfSurjective_detLineGluingEquiv`). If the
-  operators `D₁`, `D₂` and `D` are onto and their stabilizing spaces are zero, a gluing map
-  `g : ker (D₁.coprod ι₁) × ker (D₂.coprod ι₂) ≃ ker (D.coprod j)` is an isomorphism
-  `g' : ker D₁ × ker D₂ ≃ ker D` on the kernels themselves, and the gluing isomorphism
-  `det D₁ ⊗ det D₂ ≃ det D` (`ContinuousLinearMap.detLineGluingEquiv`) is, read through the
-  kernels, the exterior product `det (ker D₁) ⊗ det (ker D₂) ≃ det (ker D₁ × ker D₂)`
-  (`TauCeti.detLineProdEquiv`) transported along `g'`. No sign appears.
+* *Stabilization*
+  ({forward}`ContinuousLinearMap.detLineEquivOfSurjective_detLineStabilizationEquiv`). If the
+  stabilizing space $`\Lambda` of $`D` is zero, the inclusion $`x \mapsto (x, 0)` is an isomorphism
+  $`\ker D \simeq \ker(\operatorname{coprod}(D, D_2))`
+  ({name}`ContinuousLinearMap.kerCoprodHomEquiv`), and the normalized stabilization isomorphism
+  sends $`a \otimes \varphi`, for $`a \in \det(\ker D)` transported along it, to $`a` times the
+  value of $`\varphi` at the empty exterior product of $`\Lambda`.
+* *Gluing* ({forward}`ContinuousLinearMap.detLineEquivOfSurjective_detLineGluingEquiv`). If the
+  operators $`D_1`, $`D_2` and $`D` are onto and their stabilizing spaces are zero, a gluing map
+  $`g : \ker(\operatorname{coprod}(D_1, \iota_1)) \times \ker(\operatorname{coprod}(D_2, \iota_2)) \simeq \ker(\operatorname{coprod}(D, j))`
+  is an isomorphism $`g' : \ker D_1 \times \ker D_2 \simeq \ker D` on the kernels themselves, and
+  the gluing isomorphism $`\det D_1 \otimes \det D_2 \simeq \det D`
+  ({name}`ContinuousLinearMap.detLineGluingEquiv`) is, read through the kernels, the exterior
+  product $`\det(\ker D_1) \otimes \det(\ker D_2) \simeq \det(\ker D_1 \times \ker D_2)`
+  ({name}`TauCeti.detLineProdEquiv`) transported along $`g'`. No sign appears.
 
-So the orientation glued from orientations `a` of `ker D₁` and `b` of `ker D₂` is the orientation
-of `ker D` given by the images under `g'` of an oriented basis of `ker D₁` followed by one of
-`ker D₂`. For a rigid piece, `ker D₁ = 0`, this is the transport of `b` along the gluing map
-`ker D₂ ≃ ker D`. In particular, if `ker D₂` is a line, the glued orientation of `ker D` is the one
-given by the glued kernel vector; the intended application is at the boundary of one-dimensional
-moduli spaces, which this file does not treat.
+So the orientation glued from orientations $`a` of $`\ker D_1` and $`b` of $`\ker D_2` is the
+orientation of $`\ker D` given by the images under $`g'` of an oriented basis of $`\ker D_1`
+followed by one of $`\ker D_2`. For a rigid piece, $`\ker D_1 = 0`, this is the transport of $`b`
+along the gluing map $`\ker D_2 \simeq \ker D`. In particular, if $`\ker D_2` is a line, the glued
+orientation of $`\ker D` is the one given by the glued kernel vector; the intended application is at
+the boundary of one-dimensional moduli spaces, which this file does not treat.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles and stabilization).
 -/
 
@@ -61,13 +67,13 @@ variable {𝕜 E Λ F : Type*} [Field 𝕜] [AddCommGroup E] [Module 𝕜 E] [To
 
 variable {D₁ : E →L[𝕜] F} {D₂ : Λ →L[𝕜] F} [FiniteDimensional 𝕜 D₁.ker] [FiniteDimensional 𝕜 Λ]
 
-/-- **Stabilizing a surjective operator by a zero space.** Let `D₁` be onto, with
-finite-dimensional kernel, and let `Λ` be zero. Read through the identification of the determinant
-line of `D₁` with that of its kernel (`LinearMap.detLineEquivOfSurjective`), the normalized
-stabilization isomorphism (`ContinuousLinearMap.detLineStabilizationEquiv`) sends `a ⊗ φ`, for `a`
-in the determinant line of `ker D₁` transported to the stabilized kernel along
-`ContinuousLinearMap.kerCoprodHomEquiv`, to `a` times the value of `φ` at the empty exterior
-product of `Λ`. -/
+/-- *Stabilizing a surjective operator by a zero space.* Let {lean}`D₁` be onto, with
+finite-dimensional kernel, and let {lean}`Λ` be zero. Read through the identification of the
+determinant line of {lean}`D₁` with that of its kernel ({name}`LinearMap.detLineEquivOfSurjective`),
+the normalized stabilization isomorphism ({name}`ContinuousLinearMap.detLineStabilizationEquiv`)
+sends $`a \otimes \varphi`, for {lean}`a` in the determinant line of $`\ker D_1` transported to the
+stabilized kernel along {name}`ContinuousLinearMap.kerCoprodHomEquiv`, to {lean}`a` times the value
+of {lean}`φ` at the empty exterior product of {lean}`Λ`. -/
 theorem detLineEquivOfSurjective_detLineStabilizationEquiv (hD₁ : Function.Surjective D₁)
     (h : Function.Surjective (D₁.coprod D₂)) (a : TauCeti.detLine 𝕜 D₁.ker)
     (φ : Dual 𝕜 (TauCeti.detLine 𝕜 Λ)) :
@@ -131,15 +137,18 @@ variable {𝕜 E₁ S₁ F₁ E₂ S₂ F₂ E F : Type*} [Field 𝕜]
   [FiniteDimensional 𝕜 D₁.ker] [FiniteDimensional 𝕜 D₂.ker] [FiniteDimensional 𝕜 D.ker]
   [Subsingleton S₁] [Subsingleton S₂] [FiniteDimensional 𝕜 S₁] [FiniteDimensional 𝕜 S₂]
 
-/-- **Gluing surjective operators stabilized by zero spaces.** Let `D₁`, `D₂` and `D` be onto,
-with finite-dimensional kernels, and stabilized by zero spaces `S₁`, `S₂` and `S₁ × S₂`. Let
-`g : ker (D₁.coprod ι₁) × ker (D₂.coprod ι₂) ≃ ker (D.coprod j)` be a gluing isomorphism of the
-stabilized kernels, and `g' : ker D₁ × ker D₂ ≃ ker D` the isomorphism it induces on the kernels:
-the first component of `g ((k₁, 0), (k₂, 0))` is `g' (k₁, k₂)`. Then, read through the
-identifications of the determinant lines of `D₁`, `D₂` and `D` with those of their kernels
-(`LinearMap.detLineEquivOfSurjective`), the gluing isomorphism
-(`ContinuousLinearMap.detLineGluingEquiv`) sends `a ⊗ b` to the exterior product
-`TauCeti.detLineProdEquiv` of `a` and `b` transported along `g'`, with no sign. -/
+/-- *Gluing surjective operators stabilized by zero spaces.* Let {lean}`D₁`, {lean}`D₂` and
+{lean}`D` be onto, with finite-dimensional kernels, and stabilized by zero spaces {lean}`S₁`,
+{lean}`S₂` and $`S_1 \times S_2`. Let
+$`g : \ker(\operatorname{coprod}(D_1, \iota_1)) \times \ker(\operatorname{coprod}(D_2, \iota_2)) \simeq \ker(\operatorname{coprod}(D, j))`
+be a gluing isomorphism of the stabilized kernels, and
+$`g' : \ker D_1 \times \ker D_2 \simeq \ker D` the isomorphism it induces on the kernels: the first
+component of $`g ((k_1, 0), (k_2, 0))` is $`g' (k_1, k_2)`. Then, read through the identifications
+of the determinant lines of {lean}`D₁`, {lean}`D₂` and {lean}`D` with those of their kernels
+({name}`LinearMap.detLineEquivOfSurjective`), the gluing isomorphism
+({name}`ContinuousLinearMap.detLineGluingEquiv`) sends $`a \otimes b` to the exterior product
+{name}`TauCeti.detLineProdEquiv` of {lean}`a` and {lean}`b` transported along {lean}`g'`, with no
+sign. -/
 theorem detLineEquivOfSurjective_detLineGluingEquiv (hD₁ : Function.Surjective D₁)
     (hD₂ : Function.Surjective D₂) (hD : Function.Surjective D)
     (h₁ : Function.Surjective (D₁.coprod ι₁)) (h₂ : Function.Surjective (D₂.coprod ι₂))

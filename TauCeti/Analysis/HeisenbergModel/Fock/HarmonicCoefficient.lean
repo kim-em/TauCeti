@@ -10,71 +10,87 @@ public import TauCeti.Analysis.HeisenbergModel.Fock.Fischer
 import Mathlib.Analysis.Matrix.Order
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.PDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of the Fock model between harmonic polynomial vectors
 
-Let `ω_ε` be the Weil representation of `U(ε)` on the Fock space `𝓕(ε)`, `v_P` the polynomial
-vector of a complex polynomial `P`, and `⟨v_Q, ω_ε(u) v_P⟩` a matrix coefficient between
-polynomial vectors. In the harmonic matrix-coefficient formula, one takes a labelling `d` of the
-coordinates, a matrix `u ∈ U(ε)` block diagonal for `d` (`u_{ij} = 0` whenever `d_i ≠ d_j`), and
-*harmonic* polynomials killed by the mixed second derivatives `∂_i ∂_j` with `d_i = d_j` and
-`ε_i ≠ ε_j`. With `C(u) = P₊ u P₊ + P₋ conj(u) P₋` (`TauCeti.Fock.complexLinearPart`),
-`⟨v_Q, ω_ε(u) v_P⟩ = det(u₋₋)⁻¹ ⟨v_{Q'}, v_P⟩`, where `u₋₋` is the block of `u` on the
-coordinates of sign `-1` and `Q'` is `Q` after the substitution `X_b ↦ ∑ t, (C(u)⁻¹)_{tb} X_t`
-(`TauCeti.polynomialAction`). This file proves that formula and its consequence that
-`⟨v_P, ω_ε(u) v_P⟩ > 0` for positive definite `u` and harmonic `P ≠ 0`.
+Let $`\omega_{\varepsilon}` be the Weil representation of $`U(\varepsilon)` on the Fock space
+$`\mathcal{F}(\varepsilon)`, $`v_P` the polynomial vector of a complex polynomial $`P`, and
+$`\langle v_Q, \omega_{\varepsilon}(u) v_P\rangle` a matrix coefficient between polynomial vectors.
+In the harmonic matrix-coefficient formula, one takes a labelling $`d` of the coordinates, a matrix
+$`u \in U(\varepsilon)` block diagonal for $`d` ($`u_{ij} = 0` whenever $`d_i \ne d_j`), and
+_harmonic_ polynomials killed by the mixed second derivatives $`\partial_i \partial_j` with
+$`d_i = d_j` and $`\varepsilon_i \ne \varepsilon_j`. With
+$`C(u) = P_+ u P_+ + P_- \operatorname{conj}(u) P_-` ({name}`TauCeti.Fock.complexLinearPart`),
+$`\langle v_Q, \omega_{\varepsilon}(u) v_P\rangle = \det(u_{--})^{-1} \langle v_{Q'}, v_P\rangle`,
+where $`u_{--}` is the block of $`u` on the coordinates of sign $`-1` and $`Q'` is $`Q` after the
+substitution $`X_b \mapsto \sum_t (C(u)^{-1})_{tb} X_t` ({name}`TauCeti.polynomialAction`). This
+file proves that formula and its consequence that
+$`\langle v_P, \omega_{\varepsilon}(u) v_P\rangle > 0` for positive definite $`u` and harmonic
+$`P \ne 0`.
 
-The proof is an induction on the degree of `Q` (`MvPolynomial.pderiv_pderiv_eq_zero_induction_on`)
-driven by three recurrence identities, each stated under the weaker local hypotheses it actually
-uses:
+The proof is an induction on the degree of $`Q`
+({name}`MvPolynomial.pderiv_pderiv_eq_zero_induction_on`) driven by three recurrence identities,
+each stated under the weaker local hypotheses it actually uses:
 
-* *Derivatives on the right* (`TauCeti.Fock.innerSL_weilRep_pderiv`): no labelling is needed; it
-  suffices that `∂_k Q = 0` whenever `ε_k ≠ ε_i` and `u_{ki} ≠ 0`, yielding
-  `⟨v_Q, ω_ε(u) v_{∂_i P}⟩ = ∑ k, conj (C(u)_{ki}) ⟨v_{X_k Q}, ω_ε(u) v_P⟩`.
-* *Factors `X_j` on the left* (`TauCeti.Fock.innerSL_X_mul_weilRep`): it suffices that
-  `u_{ki} = 0` whenever `d_k ≠ d_j`, `d_i = d_j`, and `ε_i = ε_j`, and that `∂_i Q = 0` whenever
-  `d_i = d_j` and `ε_i ≠ ε_j`, yielding
-  `⟨v_{X_j Q}, ω_ε(u) v_P⟩ = ∑ i, conj ((C(u)⁻¹)_{ij}) ⟨v_Q, ω_ε(u) v_{∂_i P}⟩`.
-* *Vanishing against the vacuum* (`TauCeti.Fock.innerSL_vacuum_weilRep_X_mul_eq_zero`): it suffices
-  that `u_{ik} = 0` whenever `d_k ≠ d_j`, `d_i = d_j`, and `ε_i = ε_j`, and that `∂_i Q = 0`
-  whenever `d_i = d_j` and `ε_i ≠ ε_j`, yielding `⟨e, ω_ε(u) v_{X_j Q}⟩ = 0`.
+* _Derivatives on the right_ ({forward}`TauCeti.Fock.innerSL_weilRep_pderiv`): no labelling is
+  needed; it suffices that $`\partial_k Q = 0` whenever $`\varepsilon_k \ne \varepsilon_i` and
+  $`u_{ki} \ne 0`, yielding
+  $`\langle v_Q, \omega_{\varepsilon}(u) v_{\partial_i P}\rangle = \sum_k \operatorname{conj}(C(u)_{ki}) \langle v_{X_k Q}, \omega_{\varepsilon}(u) v_P\rangle`.
+* _Factors $`X_j` on the left_ ({forward}`TauCeti.Fock.innerSL_X_mul_weilRep`): it suffices that
+  $`u_{ki} = 0` whenever $`d_k \ne d_j`, $`d_i = d_j`, and $`\varepsilon_i = \varepsilon_j`, and
+  that $`\partial_i Q = 0` whenever $`d_i = d_j` and $`\varepsilon_i \ne \varepsilon_j`, yielding
+  $`\langle v_{X_j Q}, \omega_{\varepsilon}(u) v_P\rangle = \sum_i \operatorname{conj}((C(u)^{-1})_{ij}) \langle v_Q, \omega_{\varepsilon}(u) v_{\partial_i P}\rangle`.
+* _Vanishing against the vacuum_ ({forward}`TauCeti.Fock.innerSL_vacuum_weilRep_X_mul_eq_zero`): it
+  suffices that $`u_{ik} = 0` whenever $`d_k \ne d_j`, $`d_i = d_j`, and
+  $`\varepsilon_i = \varepsilon_j`, and that $`\partial_i Q = 0` whenever $`d_i = d_j` and
+  $`\varepsilon_i \ne \varepsilon_j`, yielding
+  $`\langle e, \omega_{\varepsilon}(u) v_{X_j Q}\rangle = 0`.
 
-The base case `Q = 1` is `⟨e, ω_ε(u) v_P⟩ = det(u₋₋)⁻¹ ⟨e, v_P⟩`, by a second induction on `P`
-starting from `TauCeti.Fock.weilRep_vacuum_apply_zero`. For positivity, `C(u)` is positive definite
-when `u` is, so `C(u)⁻¹ = Bᴴ B`, and the coefficient becomes `det(u₋₋)⁻¹ ⟨v_{B P}, v_{B P}⟩` by the
-adjointness of substitutions in the Fischer pairing
-(`TauCeti.Fock.innerSL_polyVector_polynomialAction`).
+The base case $`Q = 1` is
+$`\langle e, \omega_{\varepsilon}(u) v_P\rangle = \det(u_{--})^{-1} \langle e, v_P\rangle`, by a
+second induction on $`P` starting from {name}`TauCeti.Fock.weilRep_vacuum_apply_zero`. For
+positivity, $`C(u)` is positive definite when $`u` is, so $`C(u)^{-1} = B^{H} B`, and the
+coefficient becomes $`\det(u_{--})^{-1} \langle v_{B P}, v_{B P}\rangle` by the adjointness of
+substitutions in the Fischer pairing ({name}`TauCeti.Fock.innerSL_polyVector_polynomialAction`).
 
 ## Main results
 
-* `TauCeti.Fock.innerSL_weilRep_pderiv`: a derivative `∂_i` on the right.
-* `TauCeti.Fock.innerSL_X_mul_weilRep`: a factor `X_j` on the left.
-* `TauCeti.Fock.innerSL_vacuum_weilRep_X_mul_eq_zero`: vanishing against the vacuum.
-* `TauCeti.Fock.innerSL_vacuum_weilRep_polyVector`: the coefficient against the vacuum.
-* `TauCeti.Fock.innerSL_polyVector_weilRep_polyVector`: the harmonic matrix-coefficient formula.
-* `TauCeti.Fock.innerSL_polyVector_weilRep_polyVector_pos`: positivity at positive definite `u`.
+* {forward}`TauCeti.Fock.innerSL_weilRep_pderiv`: a derivative $`\partial_i` on the right.
+* {forward}`TauCeti.Fock.innerSL_X_mul_weilRep`: a factor $`X_j` on the left.
+* {forward}`TauCeti.Fock.innerSL_vacuum_weilRep_X_mul_eq_zero`: vanishing against the vacuum.
+* {forward}`TauCeti.Fock.innerSL_vacuum_weilRep_polyVector`: the coefficient against the vacuum.
+* {forward}`TauCeti.Fock.innerSL_polyVector_weilRep_polyVector`: the harmonic matrix-coefficient
+  formula.
+* {forward}`TauCeti.Fock.innerSL_polyVector_weilRep_polyVector_pos`: positivity at positive definite
+  $`u`.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit 72fead1, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/Weil/Fock/OscillatorPair.lean`
-(`New.Fock.fockMatrixCoeff_pderiv`, `New.Fock.fockMatrixCoeff_X_mul`, and the inductive step of
-`New.Fock.fockMatrixCoeff_one_left`), and from its descendant
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit 72fead1, Apache 2.0, Copyright
+2026 Anthropic, PBC), file [src/Lib/Weil/Fock/OscillatorPair.lean][OscillatorPair] (the source's
+lemma for a derivative on the right, the source's lemma for a factor on the left, and the inductive
+step of the source's lemma on the coefficient against the vacuum), and from its descendant
 leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis
-at commit bc0e48a9c6, Apache 2.0), same file (`New.Fock.fockMatrixCoeff_one_left`,
-`New.Fock.fockMatrixCoeff_eq_fockInner`, and the coefficient part of
-`New.Fock.fockInner_detTwist_pos`). The source's `linSubst A` is
-`TauCeti.polynomialAction A` here.
+at commit bc0e48a9c6, Apache 2.0), same file (the source's lemma on the coefficient against the
+vacuum, the source's lemma identifying the matrix coefficient with the Fock inner product, and the
+coefficient part of [fockInner_detTwist_pos][OscillatorPair-442]). The source's
+$`\operatorname{linSubst}(A)` is {name}`TauCeti.polynomialAction` applied to $`A` here.
 
 ## References
 
-* M. Kashiwara, M. Vergne, *On the Segal–Shale–Weil representations and harmonic polynomials*,
+* M. Kashiwara, M. Vergne, _On the Segal–Shale–Weil representations and harmonic polynomials_,
   Invent. Math. 44 (1978), 1–47.
 * M. G. Davidson, *The harmonic representation of U(p,q) and its connection with the generalized
   unit disk*, Pacific J. Math. 129 (1987), 33–55, Proposition 2.2 (the harmonic matrix-coefficient
-  formula `TauCeti.Fock.innerSL_polyVector_weilRep_polyVector`).
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535–552.
+  formula {forward}`TauCeti.Fock.innerSL_polyVector_weilRep_polyVector`).
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535–552.
+
+[OscillatorPair]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Fock/OscillatorPair.lean
+[OscillatorPair-442]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Fock/OscillatorPair.lean#L442
 -/
 
 public noncomputable section
@@ -89,11 +105,12 @@ open ReproducingModel
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} {κ : Type*} {d : ι → κ}
   (u : unitaryGroup ε)
 
-/-- Let `u ∈ U(ε)` and `Q` satisfy `∂_k Q = 0` for every `k` with `ε k ≠ ε i` and `u_{ki} ≠ 0`.
-Then a derivative `∂_i` on the right of a matrix coefficient of `ω_ε(u)` becomes a combination of
-factors `X_k` on the left:
-`⟨v_Q, ω_ε(u) v_{∂_i P}⟩ = ∑ k, conj (C(u)_{ki}) ⟨v_{X_k Q}, ω_ε(u) v_P⟩`, where
-`C(u) = P₊ u P₊ + P₋ conj(u) P₋` is the complex-linear part. -/
+/-- Let $`u \in U(\varepsilon)` and {lean}`Q` satisfy $`\partial_k Q = 0` for every $`k` with
+$`\varepsilon k \ne \varepsilon i` and $`u_{ki} \ne 0`. Then a derivative $`\partial_i` on the right
+of a matrix coefficient of $`\omega_{\varepsilon}(u)` becomes a combination of factors $`X_k` on the
+left:
+$`\langle v_Q, \omega_{\varepsilon}(u) v_{\partial_i P}\rangle = \sum_k \operatorname{conj}(C(u)_{ki}) \langle v_{X_k Q}, \omega_{\varepsilon}(u) v_P\rangle`,
+where $`C(u) = P_+ u P_+ + P_- \operatorname{conj}(u) P_-` is the complex-linear part. -/
 theorem innerSL_weilRep_pderiv
     (P : MvPolynomial ι ℂ) {Q : MvPolynomial ι ℂ} {i : ι}
     (hQ : ∀ k, ε k ≠ ε i → ((u : GL ι ℂ) : Matrix ι ι ℂ) k i ≠ 0 → pderiv k Q = 0) :
@@ -128,12 +145,12 @@ theorem innerSL_weilRep_pderiv
         Complex.conj_conj, hk, Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one,
         mul_neg_one, neg_mul, neg_neg]
 
-/-- Let `u ∈ U(ε)` satisfy `u_{ki} = 0` whenever `d k ≠ d j`, `d i = d j`, and `ε i = ε j`, and
-let `∂_i Q = 0` for every `i` with the label of `j` and the sign opposite to that of `j`. Then a
-factor `X_j` on the left of a matrix coefficient of `ω_ε(u)` becomes a combination of derivatives
-on the right:
-`⟨v_{X_j Q}, ω_ε(u) v_P⟩ = ∑ i, conj ((C(u)⁻¹)_{ij}) ⟨v_Q, ω_ε(u) v_{∂_i P}⟩`, where
-`C(u) = P₊ u P₊ + P₋ conj(u) P₋` is the complex-linear part. -/
+/-- Let $`u \in U(\varepsilon)` satisfy $`u_{ki} = 0` whenever $`d k \ne d j`, $`d i = d j`, and
+$`\varepsilon i = \varepsilon j`, and let $`\partial_i Q = 0` for every $`i` with the label of
+{lean}`j` and the sign opposite to that of {lean}`j`. Then a factor $`X_j` on the left of a matrix
+coefficient of $`\omega_{\varepsilon}(u)` becomes a combination of derivatives on the right:
+$`\langle v_{X_j Q}, \omega_{\varepsilon}(u) v_P\rangle = \sum_i \operatorname{conj}((C(u)^{-1})_{ij}) \langle v_Q, \omega_{\varepsilon}(u) v_{\partial_i P}\rangle`,
+where $`C(u) = P_+ u P_+ + P_- \operatorname{conj}(u) P_-` is the complex-linear part. -/
 theorem innerSL_X_mul_weilRep
     {j : ι}
     (hd : ∀ k i, d k ≠ d j → d i = d j → ε i = ε j → ((u : GL ι ℂ) : Matrix ι ι ℂ) k i = 0)
@@ -167,9 +184,10 @@ theorem innerSL_X_mul_weilRep
       · rw [h_row i hi]
       · rw [C.inv_apply_eq_zero_of_notMem_of_mem hC hi ⟨rfl, rfl⟩, map_zero, zero_mul, zero_mul]
 
-/-- Let `u ∈ U(ε)` satisfy `u_{ik} = 0` whenever `d k ≠ d j`, `d i = d j`, and `ε i = ε j`, and
-let `∂_i Q = 0` for every `i` with the label of `j` and the sign opposite to that of `j`. Then
-`ω_ε(u) v_{X_j Q}` is orthogonal to the vacuum: `⟨e, ω_ε(u) v_{X_j Q}⟩ = 0`. -/
+/-- Let $`u \in U(\varepsilon)` satisfy $`u_{ik} = 0` whenever $`d k \ne d j`, $`d i = d j`, and
+$`\varepsilon i = \varepsilon j`, and let $`\partial_i Q = 0` for every $`i` with the label of
+{lean}`j` and the sign opposite to that of {lean}`j`. Then $`\omega_{\varepsilon}(u) v_{X_j Q}` is
+orthogonal to the vacuum: $`\langle e, \omega_{\varepsilon}(u) v_{X_j Q}\rangle = 0`. -/
 theorem innerSL_vacuum_weilRep_X_mul_eq_zero
     {j : ι}
     (hd : ∀ k i, d k ≠ d j → d i = d j → ε i = ε j → ((u : GL ι ℂ) : Matrix ι ι ℂ) i k = 0)
@@ -183,10 +201,11 @@ theorem innerSL_vacuum_weilRep_X_mul_eq_zero
     simpa [polyVector_one] using innerSL_X_mul_weilRep u⁻¹ hd_inv 1 hQ
   rw [← innerSL_weilRep_inv, ← conj_innerSL, hvac, map_zero]
 
-/-- Let `u ∈ U(ε)` satisfy `u_{ij} = 0` whenever `d i ≠ d j`, and let `P` satisfy `∂_i ∂_j P = 0`
-whenever `d i = d j` and `ε i ≠ ε j`. Then the coefficient of `ω_ε(u) v_P` against the vacuum is
-`⟨e, ω_ε(u) v_P⟩ = det(u₋₋)⁻¹ ⟨e, v_P⟩`, where `u₋₋` is the block of `u` on the coordinates of
-sign `-1`. -/
+/-- Let $`u \in U(\varepsilon)` satisfy $`u_{ij} = 0` whenever $`d i \ne d j`, and let {lean}`P`
+satisfy $`\partial_i \partial_j P = 0` whenever $`d i = d j` and $`\varepsilon i \ne \varepsilon j`.
+Then the coefficient of $`\omega_{\varepsilon}(u) v_P` against the vacuum is
+$`\langle e, \omega_{\varepsilon}(u) v_P\rangle = \det(u_{--})^{-1} \langle e, v_P\rangle`, where
+$`u_{--}` is the block of {lean}`u` on the coordinates of sign $`-1`. -/
 theorem innerSL_vacuum_weilRep_polyVector
     (hd : ∀ i j, d i ≠ d j → ((u : GL ι ℂ) : Matrix ι ι ℂ) i j = 0)
     (P : MvPolynomial ι ℂ) (hP : ∀ i j, d i = d j → ε i ≠ ε j → pderiv i (pderiv j P) = 0) :
@@ -215,11 +234,15 @@ theorem innerSL_vacuum_weilRep_polyVector
       simp
     rw [h_left, h_right, mul_zero]
 
-/-- **Harmonic matrix coefficients.** Let `u ∈ U(ε)` satisfy `u_{ij} = 0` whenever `d i ≠ d j`,
-and let `P` and `Q` satisfy `∂_i ∂_j P = ∂_i ∂_j Q = 0` whenever `d i = d j` and `ε i ≠ ε j`. Then
-`⟨v_Q, ω_ε(u) v_P⟩ = det(u₋₋)⁻¹ ⟨v_{Q'}, v_P⟩`, where `u₋₋` is the block of `u` on the
-coordinates of sign `-1` and `Q'` is `Q` after the substitution `X_b ↦ ∑ t, (C(u)⁻¹)_{tb} X_t`
-(`TauCeti.polynomialAction`), with `C(u) = P₊ u P₊ + P₋ conj(u) P₋` the complex-linear part. -/
+/-- *Harmonic matrix coefficients.* Let $`u \in U(\varepsilon)` satisfy $`u_{ij} = 0` whenever
+$`d i \ne d j`, and let {lean}`P` and {lean}`Q` satisfy
+$`\partial_i \partial_j P = \partial_i \partial_j Q = 0` whenever $`d i = d j` and
+$`\varepsilon i \ne \varepsilon j`. Then
+$`\langle v_Q, \omega_{\varepsilon}(u) v_P\rangle = \det(u_{--})^{-1} \langle v_{Q'}, v_P\rangle`,
+where $`u_{--}` is the block of {lean}`u` on the coordinates of sign $`-1` and $`Q'` is {lean}`Q`
+after the substitution $`X_b \mapsto \sum_t (C(u)^{-1})_{tb} X_t`
+({name}`TauCeti.polynomialAction`), with $`C(u) = P_+ u P_+ + P_- \operatorname{conj}(u) P_-` the
+complex-linear part. -/
 theorem innerSL_polyVector_weilRep_polyVector
     (hd : ∀ i j, d i ≠ d j → ((u : GL ι ℂ) : Matrix ι ι ℂ) i j = 0)
     (Q : MvPolynomial ι ℂ) (hQ : ∀ i j, d i = d j → ε i ≠ ε j → pderiv i (pderiv j Q) = 0)
@@ -265,9 +288,10 @@ theorem innerSL_polyVector_weilRep_polyVector
     _ = c * innerSL (polyVector ε (polynomialAction A (X j * R))) (polyVector ε P) := by
       simp [h_subst, innerSL_polyVector_X_mul, Finset.mul_sum, mul_left_comm]
 
-/-- **Positivity of harmonic matrix coefficients.** Let `u ∈ U(ε)` be positive definite with
-`u_{ij} = 0` whenever `d i ≠ d j`, and let `P ≠ 0` satisfy `∂_i ∂_j P = 0` whenever `d i = d j`
-and `ε i ≠ ε j`. Then `⟨v_P, ω_ε(u) v_P⟩` is a positive real number. -/
+/-- *Positivity of harmonic matrix coefficients.* Let $`u \in U(\varepsilon)` be positive definite
+with $`u_{ij} = 0` whenever $`d i \ne d j`, and let $`P \ne 0` satisfy
+$`\partial_i \partial_j P = 0` whenever $`d i = d j` and $`\varepsilon i \ne \varepsilon j`. Then
+$`\langle v_P, \omega_{\varepsilon}(u) v_P\rangle` is a positive real number. -/
 theorem innerSL_polyVector_weilRep_polyVector_pos
     (hu : ((u : GL ι ℂ) : Matrix ι ι ℂ).PosDef)
     (hd : ∀ i j, d i ≠ d j → ((u : GL ι ℂ) : Matrix ι ι ℂ) i j = 0)

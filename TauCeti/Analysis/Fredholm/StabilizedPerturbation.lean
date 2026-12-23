@@ -14,41 +14,45 @@ import TauCeti.Analysis.Fredholm.Parametric
 import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.Normed.Operator.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small perturbations of stabilized Fredholm operators
 
-A Fredholm operator `T : E → F` between Banach spaces is stable under small perturbations:
-every operator close enough to `T` is Fredholm with the same index
-(`ContinuousLinearMap.IsFredholm.exists_pos_isFredholm_and_index_eq_of_norm_sub_lt`). That
-statement gives no information on how close is close enough, so it cannot be applied uniformly to
-a family of operators, such as the operators `D_R` glued along necks of length `R → ∞`.
+A Fredholm operator $`T : E \to F` between Banach spaces is stable under small perturbations: every
+operator close enough to $`T` is Fredholm with the same index
+({name (scope := "TauCeti.Analysis.Fredholm.SmallPerturbation")}`ContinuousLinearMap.IsFredholm.exists_pos_isFredholm_and_index_eq_of_norm_sub_lt`).
+That statement gives no information on how close is close enough, so it cannot be applied uniformly
+to a family of operators, such as the operators $`D_R` glued along necks of length $`R \to \infty`.
 
-This file gives an explicit radius. Stabilize `T` by a finite-dimensional space `S`, by a map
-`B : S → F` such that `(x, σ) ↦ T x + B σ` has a bounded linear right inverse `Q`, as every
-Fredholm operator admits
-(`ContinuousLinearMap.IsFredholm.exists_le_isTopCompl_rightInverse_coprod_of_dense`).
-Then every operator `T'` with `‖T' - T‖ ‖Q‖ < 1 / 2` is Fredholm with the index of `T`
-(`ContinuousLinearMap.IsFredholm.isFredholm_and_index_eq_of_norm_sub_mul_lt`). The radius
-`1 / (2 ‖Q‖)` depends on `T` only through `‖Q‖`, so it is uniform over a family of operators whose
-stabilizations have uniformly bounded right inverses.
+This file gives an explicit radius. Stabilize $`T` by a finite-dimensional space $`S`, by a map
+$`B : S \to F` such that $`(x, \sigma) \mapsto T x + B \sigma` has a bounded linear right inverse
+$`Q`, as every Fredholm operator admits
+({name}`ContinuousLinearMap.IsFredholm.exists_le_isTopCompl_rightInverse_coprod_of_dense`). Then
+every operator $`T'` with $`\|T' - T\| \|Q\| < 1 / 2` is Fredholm with the index of $`T`
+({forward}`ContinuousLinearMap.IsFredholm.isFredholm_and_index_eq_of_norm_sub_mul_lt`). The radius
+$`1 / (2 \|Q\|)` depends on $`T` only through $`\|Q\|`, so it is uniform over a family of operators
+whose stabilizations have uniformly bounded right inverses.
 
-The proof perturbs the stabilization. The operator `(x, σ) ↦ T' x + B σ` is within `‖T' - T‖` of
-`(x, σ) ↦ T x + B σ`, so `Q` is an approximate right inverse of it, which a Neumann series
-corrects to a right inverse `Q'` with `‖Q'‖ ≤ 2 ‖Q‖`. Both stabilizations are thus onto, and
-`ξ ↦ ξ - Q (A ξ)` and `ξ ↦ ξ - Q' (A' ξ)` embed their kernels into each other, so the kernels have
-the same dimension (`ContinuousLinearMap.projKerOfRightInverse_comp_ker_subtypeL_bijective`). For a
-surjective stabilization the index is the dimension of the kernel minus `dim S`
-(`ContinuousLinearMap.index_eq_finrank_ker_coprod_sub_of_surjective`).
+The proof perturbs the stabilization. The operator $`(x, \sigma) \mapsto T' x + B \sigma` is within
+$`\|T' - T\|` of $`(x, \sigma) \mapsto T x + B \sigma`, so $`Q` is an approximate right inverse of
+it, which a Neumann series corrects to a right inverse $`Q'` with $`\|Q'\| \le 2 \|Q\|`. Both
+stabilizations are thus onto, and $`\xi \mapsto \xi - Q (A \xi)` and
+$`\xi \mapsto \xi - Q' (A' \xi)` embed their kernels into each other, so the kernels have the same
+dimension ({name}`ContinuousLinearMap.projKerOfRightInverse_comp_ker_subtypeL_bijective`). For a
+surjective stabilization the index is the dimension of the kernel minus $`\dim S`
+({name}`ContinuousLinearMap.index_eq_finrank_ker_coprod_sub_of_surjective`).
 
 ## Main results
 
-* `ContinuousLinearMap.IsFredholm.isFredholm_and_index_eq_of_norm_sub_mul_lt`: the Fredholm
-  property and the index are stable under perturbations smaller than `1 / (2 ‖Q‖)`.
+* {forward}`ContinuousLinearMap.IsFredholm.isFredholm_and_index_eq_of_norm_sub_mul_lt`: the Fredholm
+  property and the index are stable under perturbations smaller than $`1 / (2 \|Q\|)`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix A.1 (stability of Fredholm operators and of their index).
 -/
 
@@ -61,15 +65,16 @@ variable {E F : Type*}
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Small perturbations of a stabilized Fredholm operator.** Let `T` be Fredholm and let
-`B : S → F`, with `S` finite-dimensional, stabilize it: the operator `(x, σ) ↦ T x + B σ` has a
-bounded linear right inverse `Q`. Then every operator `T'` with `‖T' - T‖ ‖Q‖ < 1 / 2` is
-Fredholm, with the same index as `T`.
+/-- *Small perturbations of a stabilized Fredholm operator.* Let {lean}`T` be Fredholm and let
+$`B : S \to F`, with {lean}`S` finite-dimensional, stabilize it: the operator
+$`(x, \sigma) \mapsto T x + B \sigma` has a bounded linear right inverse {lean}`Q`. Then every
+operator {lean}`T'` with $`\|T' - T\| \|Q\| < 1 / 2` is Fredholm, with the same index as {lean}`T`.
 
-The radius `1 / (2 ‖Q‖)` depends on `T` only through the norm of a right inverse of its
+The radius $`1 / (2 \|Q\|)` depends on {lean}`T` only through the norm of a right inverse of its
 stabilization. Unlike the radius of
-`ContinuousLinearMap.IsFredholm.exists_pos_isFredholm_and_index_eq_of_norm_sub_lt`, it is therefore
-uniform over families of operators whose stabilizations have uniformly bounded right inverses. -/
+{name (scope := "TauCeti.Analysis.Fredholm.SmallPerturbation")}`ContinuousLinearMap.IsFredholm.exists_pos_isFredholm_and_index_eq_of_norm_sub_lt`,
+it is therefore uniform over families of operators whose stabilizations have uniformly bounded right
+inverses. -/
 theorem _root_.ContinuousLinearMap.IsFredholm.isFredholm_and_index_eq_of_norm_sub_mul_lt
     {S : Type*} [NormedAddCommGroup S] [NormedSpace 𝕜 S] [FiniteDimensional 𝕜 S]
     {T : E →L[𝕜] F} (hT : T.IsFredholm) {B : S →L[𝕜] F} {Q : F →L[𝕜] E × S}

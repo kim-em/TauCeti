@@ -11,13 +11,15 @@ import TauCeti.Analysis.Green.Winding
 public import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 
+set_option doc.verso true
+
 /-!
 # Planar circulation as a manifold differential form
 
-The real linear circulation form converts to the existing degree-one `RoughForm` on the
-complex plane. Its manifold exterior derivative evaluates on the positive basis `(1,I)`
-to the curl. Thus the AC Green area integral is the coordinate coefficient of the existing
-manifold exterior derivative, and its boundary integral is the existing `curveIntegral`.
+The real linear circulation form converts to the existing degree-one {name}`TauCeti.RoughForm` on
+the complex plane. Its manifold exterior derivative evaluates on the positive basis $`(1,I)` to the
+curl. Thus the AC Green area integral is the coordinate coefficient of the existing manifold
+exterior derivative, and its boundary integral is the existing {name}`curveIntegral`.
 -/
 
 public section
@@ -91,7 +93,7 @@ theorem _root_.DifferentiableAt.mextDeriv_manifoldOneForm_apply {P Q : ℂ → �
   rw [curl, sub_eq_add_neg]
 
 /-- The coordinate form of AC Green agrees with the existing manifold exterior derivative.
-The coefficient is integrated against ordinary planar area in the basis `(1,I)`. -/
+The coefficient is integrated against ordinary planar area in the basis $`(1,I)`. -/
 theorem green_ac_mextDeriv {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ} {P Q : ℂ → ℝ}
     (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hU : IsOpen U) (htrace : γ '' uIcc a b ⊆ U)

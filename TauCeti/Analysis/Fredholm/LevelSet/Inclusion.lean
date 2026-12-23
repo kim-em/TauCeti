@@ -8,32 +8,37 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import TauCeti.Analysis.Fredholm.LevelSet.Manifold
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inclusion of a regular level set
 
-Let `f : E → F` be a map between Banach spaces which, along the level set `{x | f x = c}`, is
-strictly differentiable with surjective Fredholm derivative `D x` of constant index `n`.
-`TauCeti.levelSetChartedSpace` makes the level set a charted space modelled on `Fin n → 𝕜`, and
-`TauCeti.isManifold_levelSet` makes it a `C^m` manifold when `f` is `C^m` along the level set.
+Let $`f : E \to F` be a map between Banach spaces which, along the level set $`\{x \mid f(x) = c\}`,
+is strictly differentiable with surjective Fredholm derivative $`D(x)` of constant index $`n`.
+{name}`TauCeti.levelSetChartedSpace` makes the level set a charted space modelled on
+{forward_lean}`Fin n → 𝕜`, and {name}`TauCeti.isManifold_levelSet` makes it a $`C^m` manifold when
+$`f` is $`C^m` along the level set.
 
-`TauCeti.hasMFDerivAt_coe_levelSet` computes the differential of the inclusion of the level set
-into `E` for that atlas: at `z` it is the inclusion of `ker (D z)`, read in the model space through
-`ContinuousLinearMap.kerModelEquiv`. This file deduces that the inclusion is an immersion, and that
-its tangent space at `z` is `ker (D z)`. These are the facts needed to restrict functions on `E`
-to the level set and to compare their differentials, for instance to pull back a function along
-the inclusion and compute its critical points.
+{name}`TauCeti.hasMFDerivAt_coe_levelSet` computes the differential of the inclusion of the level
+set into $`E` for that atlas: at $`z` it is the inclusion of $`\ker(D(z))`, read in the model space
+through {name}`ContinuousLinearMap.kerModelEquiv`. This file deduces that the inclusion is an
+immersion, and that its tangent space at $`z` is $`\ker(D(z))`. These are the facts needed to
+restrict functions on $`E` to the level set and to compare their differentials, for instance to pull
+back a function along the inclusion and compute its critical points.
 
 ## Main results
 
-* `TauCeti.injective_mfderiv_coe_levelSet` and `TauCeti.range_mfderiv_coe_levelSet`: the
-  differential of the inclusion is injective, with range `ker (D z)`.
-* `ContMDiff.codRestrict_levelSet`: a smooth map into `E` with values in the level set is a smooth
-  map into the level set.
+* {forward}`TauCeti.injective_mfderiv_coe_levelSet` and
+  {forward}`TauCeti.range_mfderiv_coe_levelSet`: the differential of the inclusion is injective,
+  with range $`\ker(D(z))`.
+* {forward}`ContMDiff.codRestrict_levelSet`: a smooth map into $`E` with values in the level set is
+  a smooth map into the level set.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Corollary 5.14 and
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Corollary 5.14 and
   Proposition 5.38, for regular level sets and their tangent spaces.
 -/
 
@@ -66,8 +71,8 @@ theorem injective_mfderiv_coe_levelSet (z : ↥{x | f x = c}) :
       ((ContinuousLinearMap.finrank_ker_eq_iff_index_eq (D z.val) (hsurj z.val z.property)).2
         (hindex z.val z.property))).symm)
 
-/-- **The tangent space of a regular level set is the kernel of the derivative.** The range of
-the differential at `z` of the inclusion of a regular level set is `ker (D z)`. -/
+/-- *The tangent space of a regular level set is the kernel of the derivative.* The range of
+the differential at {lean}`z` of the inclusion of a regular level set is $`\ker(D(z))`. -/
 theorem range_mfderiv_coe_levelSet (z : ↥{x | f x = c}) :
     letI := levelSetChartedSpace hf hFred hsurj hindex
     (mfderiv 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, E) (Subtype.val : ↥{x | f x = c} → E) z).range =
@@ -80,8 +85,8 @@ theorem range_mfderiv_coe_levelSet (z : ↥{x | f x = c}) :
   exact (LinearMap.range_comp_of_range_eq_top (D z.val).ker.subtype
     K.symm.toLinearEquiv.range).trans (D z.val).ker.range_subtype
 
-/-- **Maps into a regular level set.** A `C^m` map into `E` with values in the level set is a
-`C^m` map into the level set. -/
+/-- *Maps into a regular level set.* A $`C^m` map into {lean}`E` with values in the level set is a
+$`C^m` map into the level set. -/
 theorem _root_.ContMDiff.codRestrict_levelSet {E' H M : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E' H} [TopologicalSpace M]
     [ChartedSpace H M] {m : ℕ∞ω} {g : M → E} (hg : ContMDiff I 𝓘(𝕜, E) m g)

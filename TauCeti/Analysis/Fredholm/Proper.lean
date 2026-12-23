@@ -11,51 +11,55 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic
 public import TauCeti.Analysis.Normed.Operator.ClosedRange
 import TauCeti.Topology.MetricSpace.Antilipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A map with upper semi-Fredholm derivative is proper near the point
 
 A continuous map between infinite-dimensional Banach spaces need not be proper: a Fredholm linear
-map with nonzero kernel has a noncompact fibre over zero. A map whose derivative at a point `a` is
-closed-range with finite-dimensional complemented kernel — in particular, a **Fredholm**
-operator — is nonetheless proper on a neighbourhood of `a`:
+map with nonzero kernel has a noncompact fibre over zero. A map whose derivative at a point $`a` is
+closed-range with finite-dimensional complemented kernel — in particular, a *Fredholm*
+operator — is nonetheless proper on a neighbourhood of $`a`:
 
-`∃ N ∈ 𝓝 a, ∀ L compact, N ∩ f ⁻¹' L is compact`.
+$`\exists N \in \mathcal{N}(a), \forall L \text{ compact}, N \cap f^{-1}(L) \text{ is compact}`.
 
 This is Smale's local properness lemma, the geometric half of the input to the Sard--Smale theorem
-(Smale, *An infinite dimensional version of Sard's theorem*, Amer. J. Math. 87 (1965), 861–866;
-McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix A). Its consequence
-recorded here is that the preimage `f ⁻¹' L` of a compact set — in particular a level set
-`f ⁻¹' {c}`, as occurs for moduli spaces defined by Fredholm equations — is a
-**locally compact** space, even when its ambient Banach space is not locally compact.
+(Smale, _An infinite dimensional version of Sard's theorem_, Amer. J. Math. 87 (1965), 861–866;
+McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix A). Its consequence
+recorded here is that the preimage {forward_lean}`f ⁻¹' L` of a compact set — in particular a level
+set {forward_lean}`f ⁻¹' {c}`, as occurs for moduli spaces defined by Fredholm equations — is a
+*locally compact* space, even when its ambient Banach space is not locally compact.
 
 The proof is quantitative rather than chart-theoretic. The a priori estimate
-`ContinuousLinearMap.exists_projection_norm_le` supplies a continuous projection `P`
-of `E` onto `ker f'` and a constant `C > 0` with `‖x‖ ≤ C * ‖f' x‖ + ‖P x‖`. On a small enough
-closed ball `N` around `a`, strict differentiability turns this into the two-sided bound
+{name}`ContinuousLinearMap.exists_projection_norm_le` supplies a continuous projection $`P` of $`E`
+onto $`\ker f'` and a constant $`C > 0` with $`\|x\| \le C \cdot \|f'(x)\| + \|P(x)\|`. On a small
+enough closed ball $`N` around $`a`, strict differentiability turns this into the two-sided bound
 
-`‖x - y‖ ≤ 2 * (C * ‖f x - f y‖) + 2 * ‖P x - P y‖`  for `x, y ∈ N`,
+$`\|x - y\| \le 2 \cdot (C \cdot \|f(x) - f(y)\|) + 2 \cdot \|P(x) - P(y)\|`  for $`x, y \in N`,
 
-so the map `x ↦ (f x, P x)` is anti-Lipschitz on `N`. Its second component takes values in the
-finite-dimensional space `ker f'`, where bounded sets have compact closure, so `x ↦ (f x, P x)`
-sends `N ∩ f ⁻¹' L` into a compact box; being anti-Lipschitz, it reflects total boundedness, and
-`N ∩ f ⁻¹' L` is totally bounded and closed, hence compact.
+so the map $`x \mapsto (f x, P x)` is anti-Lipschitz on $`N`. Its second component takes values in
+the finite-dimensional space $`\ker f'`, where bounded sets have compact closure, so
+$`x \mapsto (f x, P x)` sends {forward_lean}`N ∩ f ⁻¹' L` into a compact box; being anti-Lipschitz,
+it reflects total boundedness, and {forward_lean}`N ∩ f ⁻¹' L` is totally bounded and closed, hence
+compact.
 
 ## Main declarations
 
-* `HasStrictFDerivAt.exists_mem_nhds_forall_isCompact_inter_preimage`: local properness.
-* `HasStrictFDerivAt.exists_mem_nhds_isCompact_inter_preimage_singleton`: an arbitrary fibre is
-  compact near the point of differentiation.
-* `TauCeti.locallyCompactSpace_preimage` and `TauCeti.locallyCompactSpace_preimage_singleton`: the
-  preimage of a compact set, and in particular a level set, along which the derivative is Fredholm
-  is locally compact.
-* `ContinuousLinearMap.tendsto_subseq_of_isBounded`: for an upper semi-Fredholm operator, a bounded
-  sequence with convergent image has a convergent subsequence.
+* {forward}`HasStrictFDerivAt.exists_mem_nhds_forall_isCompact_inter_preimage`: local properness.
+* {forward}`HasStrictFDerivAt.exists_mem_nhds_isCompact_inter_preimage_singleton`: an arbitrary
+  fibre is compact near the point of differentiation.
+* {forward}`TauCeti.locallyCompactSpace_preimage` and
+  {forward}`TauCeti.locallyCompactSpace_preimage_singleton`: the preimage of a compact set, and in
+  particular a level set, along which the derivative is Fredholm is locally compact.
+* {forward}`ContinuousLinearMap.tendsto_subseq_of_isBounded`: for an upper semi-Fredholm operator, a
+  bounded sequence with convergent image has a convergent subsequence.
 
 At a regular point, the zero set of a Fredholm map is a manifold of dimension its index;
-`TauCeti.Analysis.Fredholm.LevelSet.Basic` supplies those charts. Local properness complements
-this description at singular points and makes the critical values of a Fredholm map locally
-closed in the Sard--Smale argument.
+{module -checked}`TauCeti.Analysis.Fredholm.LevelSet.Basic` supplies those charts. Local properness
+complements this description at singular points and makes the critical values of a Fredholm map
+locally closed in the Sard--Smale argument.
 -/
 
 public section
@@ -70,14 +74,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpac
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 variable {f : E → F} {f' : E →L[𝕜] F} {a : E}
 
-/-- **Local properness of a map with upper semi-Fredholm derivative.** If `f` is strictly
-differentiable at `a` and its derivative there has closed range and finite-dimensional
-complemented kernel, then `f` is proper on a neighbourhood `N` of `a`: the part of the preimage of
-any compact set lying in `N` is compact.
+/-- *Local properness of a map with upper semi-Fredholm derivative.* If {lean}`f` is strictly
+differentiable at {lean}`a` and its derivative there has closed range and finite-dimensional
+complemented kernel, then {lean}`f` is proper on a neighbourhood $`N` of {lean}`a`: the part of the
+preimage of any compact set lying in $`N` is compact.
 
-Compare `ContinuousLinearMap.exists_projection_norm_le`, the linear estimate this is read off
-from: the kernel direction, in which `f'` loses all control, is finite-dimensional, so the loss of
-compactness it causes is harmless. -/
+Compare {name}`ContinuousLinearMap.exists_projection_norm_le`, the linear estimate this is read off
+from: the kernel direction, in which {lean}`f'` loses all control, is finite-dimensional, so the
+loss of compactness it causes is harmless. -/
 theorem _root_.HasStrictFDerivAt.exists_mem_nhds_forall_isCompact_inter_preimage
     (hf : HasStrictFDerivAt f f' a) (hclosed : IsClosed (f'.range : Set F))
     (hfinite : FiniteDimensional 𝕜 f'.ker) (hcompl : f'.ker.ClosedComplemented) :
@@ -142,9 +146,9 @@ theorem _root_.HasStrictFDerivAt.exists_mem_nhds_forall_isCompact_inter_preimage
   exact htb.isCompact_of_isClosed
     (hcontOn.preimage_isClosed_of_isClosed Metric.isClosed_closedBall hL.isClosed)
 
-/-- An arbitrary fibre of `f` is compact near a point where the derivative has closed range and
-finite-dimensional complemented kernel. This is the case `L = {c}` of local properness, and it is
-the local compactness statement that a moduli space of a Fredholm problem inherits before any
+/-- An arbitrary fibre of {lean}`f` is compact near a point where the derivative has closed range
+and finite-dimensional complemented kernel. This is the case $`L = \{c\}` of local properness, and
+it is the local compactness statement that a moduli space of a Fredholm problem inherits before any
 global energy bound is imposed. -/
 theorem _root_.HasStrictFDerivAt.exists_mem_nhds_isCompact_inter_preimage_singleton
     (hf : HasStrictFDerivAt f f' a) (hclosed : IsClosed (f'.range : Set F))
@@ -154,10 +158,10 @@ theorem _root_.HasStrictFDerivAt.exists_mem_nhds_isCompact_inter_preimage_single
     hf.exists_mem_nhds_forall_isCompact_inter_preimage hclosed hfinite hcompl
   exact ⟨N, hN, hprop {c} isCompact_singleton⟩
 
-/-- **The preimage of a compact set under a map with upper semi-Fredholm derivative is locally
-compact.** If `f` is strictly differentiable at each point of `f ⁻¹' L`, its derivative there has
-closed range and finite-dimensional complemented kernel, and `L` is compact, then `f ⁻¹' L`, with
-the topology induced from `E`, is a locally compact space.
+/-- *The preimage of a compact set under a map with upper semi-Fredholm derivative is locally
+compact.* If {lean}`f` is strictly differentiable at each point of {lean}`f ⁻¹' L`, its derivative
+there has closed range and finite-dimensional complemented kernel, and {lean}`L` is compact, then
+{lean}`f ⁻¹' L`, with the topology induced from {lean}`E`, is a locally compact space.
 
 No compactness is assumed of the ambient Banach space, and none is available: the point is that
 the hypotheses confine the failure of local compactness to the finite-dimensional kernel
@@ -180,9 +184,9 @@ theorem locallyCompactSpace_preimage {D : E → E →L[𝕜] F} {L : Set F} (hL 
     · exact continuous_subtypeVal.continuousAt.preimage_mem_nhds hN
   infer_instance
 
-/-- **A level set of a map with upper semi-Fredholm derivative is locally compact**: the case
-`L = {c}` of `TauCeti.locallyCompactSpace_preimage`, and the shape every moduli space of a Fredholm
-problem takes. -/
+/-- *A level set of a map with upper semi-Fredholm derivative is locally compact*: the case
+$`L = \{c\}` of {name}`TauCeti.locallyCompactSpace_preimage`, and the shape every moduli space of a
+Fredholm problem takes. -/
 theorem locallyCompactSpace_preimage_singleton {D : E → E →L[𝕜] F} {c : F}
     (hf : ∀ x ∈ f ⁻¹' {c}, HasStrictFDerivAt f (D x) x)
     (hclosed : ∀ x ∈ f ⁻¹' {c}, IsClosed ((D x).range : Set F))
@@ -191,11 +195,11 @@ theorem locallyCompactSpace_preimage_singleton {D : E → E →L[𝕜] F} {c : F
     LocallyCompactSpace (f ⁻¹' {c}) :=
   locallyCompactSpace_preimage isCompact_singleton hf hclosed hfinite hcompl
 
-/-- **Upper semi-Fredholm operators are proper on bounded sets.** If `T` has closed range and
-finite-dimensional complemented kernel, then every bounded sequence `x` along which `T x`
-converges has a convergent subsequence. Equivalently, `T` admits no singular sequence: a bounded
-sequence with `T x → 0` and no convergent subsequence, such as a sequence of approximate kernel
-elements escaping to infinity, rules out the Fredholm property. -/
+/-- *Upper semi-Fredholm operators are proper on bounded sets.* If {lean}`T` has closed range and
+finite-dimensional complemented kernel, then every bounded sequence {lean}`x` along which $`T x`
+converges has a convergent subsequence. Equivalently, {lean}`T` admits no singular sequence: a
+bounded sequence with $`T x \to 0` and no convergent subsequence, such as a sequence of approximate
+kernel elements escaping to infinity, rules out the Fredholm property. -/
 theorem _root_.ContinuousLinearMap.tendsto_subseq_of_isBounded {T : E →L[𝕜] F}
     (hclosed : IsClosed (T.range : Set F)) (hfinite : FiniteDimensional 𝕜 T.ker)
     (hcompl : T.ker.ClosedComplemented) {x : ℕ → E} (hx : Bornology.IsBounded (range x))

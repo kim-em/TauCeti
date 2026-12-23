@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Green.Approximation
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Proximity
 
+set_option doc.verso true
+
 /-!
 # Simultaneous polygonal approximation of finite curve families
 
 Finite families of closed AC curves admit endpoint-preserving polygonal approximations with
-uniform and derivative `L¹` convergence on each curve's own parameter interval. The total
-integer-weighted winding weight converges in `L¹`. All traces eventually remain in a common
+uniform and derivative $`L^1` convergence on each curve's own parameter interval. The total
+integer-weighted winding weight converges in $`L^1`. All traces eventually remain in a common
 open field domain and the total index still vanishes outside it, even when individual indices
 cancel in holes.
 -/

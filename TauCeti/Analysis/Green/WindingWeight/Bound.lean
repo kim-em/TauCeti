@@ -12,10 +12,12 @@ import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Trace
 import TauCeti.MeasureTheory.Integral.Kernel.Potential
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-/-!
-# `L¹` bounds for winding weights
+set_option doc.verso true
 
-The winding weight of a curve contained in a disk has `L¹` norm bounded by twice the radius
+/-!
+# $`L^1` bounds for winding weights
+
+The winding weight of a curve contained in a disk has $`L^1` norm bounded by twice the radius
 multiplied by its total variation, equal to its integral speed. Differences of winding weights are
 controlled by the associated
 compactly truncated Cauchy potentials.
@@ -55,7 +57,7 @@ private theorem windingNumber_eq_cauchyPotential (hab : a ≤ b)
   rw [hγ.windingNumber_eq_integral hz,
     intervalIntegral.integral_of_le hab, heq, mul_neg, neg_mul]
 
-/-- A winding-weight difference is controlled in `L¹` by the truncated Cauchy potentials. -/
+/-- A winding-weight difference is controlled in $`L^1` by the truncated Cauchy potentials. -/
 theorem integral_norm_windingWeight_sub_le_cauchyPotential (hab : a ≤ b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hδ : AbsolutelyContinuousOnInterval δ a b)
     (hγclosed : γ a = γ b) (hδclosed : δ a = δ b)
@@ -98,8 +100,8 @@ theorem integral_norm_windingWeight_sub_le_cauchyPotential (hab : a ≤ b)
     exact mul_nonneg (norm_nonneg _) (norm_nonneg _)
 
 
-/-- A closed absolutely continuous curve in a disk of radius `R` has winding-weight `L¹` norm at
-most `2R` times its total variation. -/
+/-- A closed absolutely continuous curve in a disk of radius {lean}`R` has winding-weight $`L^1`
+norm at most $`2R` times its total variation. -/
 theorem integral_abs_windingWeight_le (hab : a ≤ b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)
     (hR : ∀ t ∈ uIcc a b, γ t ∈ closedBall c R) :

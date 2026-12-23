@@ -9,39 +9,46 @@ public import TauCeti.Analysis.Fredholm.Prod
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 public import TauCeti.Topology.Algebra.Module.Equiv.Fin
 public import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products of Fredholm operators
 
-For a finite family of operators `T i : E i →L[𝕜] F i`, the coordinatewise operator
-`ContinuousLinearMap.piMap T : (∀ i, E i) →L[𝕜] ∀ i, F i` is Fredholm exactly when every `T i` is.
-The index type may be empty, in which case the product operator acts on zero spaces and is
-Fredholm. A factor of a Fredholm product over any index type is Fredholm. The index of a finite
-product with finite free kernels and cokernels, in particular of a finite product of Fredholm
-operators, is the sum of the indices of the factors (`ContinuousLinearMap.index_piMap`).
+For a finite family of operators $`T(i)`, a continuous $`\Bbbk`-linear map from $`E(i)` to $`F(i)`,
+the coordinatewise operator {name}`ContinuousLinearMap.piMap` applied to $`T`, a continuous
+$`\Bbbk`-linear map from $`\prod_i E(i)` to $`\prod_i F(i)`, is Fredholm exactly when every
+$`T(i)` is. The index type may be empty, in which case the product operator acts
+on zero spaces and is Fredholm. A factor of a Fredholm product over any index type is Fredholm. The
+index of a finite product with finite free kernels and cokernels, in particular of a finite product
+of Fredholm operators, is the sum of the indices of the factors
+({name}`ContinuousLinearMap.index_piMap`).
 
-The same holds for the block-diagonal operator `PiLp.piMap p T` on the `Lᵖ` products
-`PiLp p E →L[𝕜] PiLp p F`, which is `ContinuousLinearMap.piMap T` transported along
-`PiLp.continuousLinearEquiv`. For `p = 2` and Hilbert spaces `E i = F i` this is the orthogonal
-direct sum `T₁ ⊕ ⋯ ⊕ Tᵣ` of operators on a finite Hilbert sum. For instance, a block operator
-that is diagonal on a Hilbert sum of `r` spaces, with Fredholm diagonal blocks, is Fredholm and
-has index the sum of the indices of its `r` diagonal blocks.
+The same holds for the block-diagonal operator {name}`PiLp.piMap` applied to $`p` and $`T` on the
+$`L^p` products (continuous $`\Bbbk`-linear maps from {name}`PiLp` of $`p` and $`E` to {name}`PiLp`
+of $`p` and $`F`), which is {name}`ContinuousLinearMap.piMap` applied to $`T` transported along
+{name}`PiLp.continuousLinearEquiv`. For $`p = 2` and Hilbert spaces $`E(i) = F(i)` this is the
+orthogonal direct sum $`T_1 \oplus \cdots \oplus T_r` of operators on a finite Hilbert sum. For
+instance, a block operator that is diagonal on a Hilbert sum of $`r` spaces, with Fredholm diagonal
+blocks, is Fredholm and has index the sum of the indices of its $`r` diagonal blocks.
 
-The binary case is `ContinuousLinearMap.isFredholm_prodMap_iff`. Splitting off the first
-coordinate with `Fin.consEquivL` reduces a product over `Fin (n + 1)` to a binary product
-(`ContinuousLinearMap.consEquivL_symm_comp_piMap`), and a finite index type is reindexed by
-some `Fin n` (`ContinuousLinearMap.piCongrLeft_symm_comp_piMap`). As in the binary case, the
-domains need only be topological additive groups and the scalars any nontrivially normed field;
-the spaces need not be finite-dimensional or complete.
+The binary case is {name}`ContinuousLinearMap.isFredholm_prodMap_iff`. Splitting off the first
+coordinate with {name}`Fin.consEquivL` reduces a product over {forward_lean}`Fin (n + 1)` to a
+binary product ({name}`ContinuousLinearMap.consEquivL_symm_comp_piMap`), and a finite index type is
+reindexed by some {forward_lean}`Fin n` ({name}`ContinuousLinearMap.piCongrLeft_symm_comp_piMap`).
+As in the binary case, the domains need only be topological additive groups and the scalars any
+nontrivially normed field; the spaces need not be finite-dimensional or complete.
 
 ## Main declarations
 
-* `ContinuousLinearMap.isFredholm_piMap_iff`: a finite product of operators is Fredholm if and
-  only if every factor is.
-* `ContinuousLinearMap.IsFredholm.of_piMap`: every factor of a Fredholm product is Fredholm.
-* `PiLp.isFredholm_piMap_iff` and `PiLp.index_piMap`: the Fredholm criterion and the index
-  formula for the block-diagonal operators `PiLp.piMap p T` on `Lᵖ` products, in particular on
-  finite Hilbert sums.
+* {forward}`ContinuousLinearMap.isFredholm_piMap_iff`: a finite product of operators is Fredholm if
+  and only if every factor is.
+* {forward}`ContinuousLinearMap.IsFredholm.of_piMap`: every factor of a Fredholm product is
+  Fredholm.
+* {forward}`PiLp.isFredholm_piMap_iff` and {forward}`PiLp.index_piMap`: the Fredholm criterion and
+  the index formula for the block-diagonal operators {name}`PiLp.piMap` applied to $`p` and $`T` on
+  $`L^p` products, in particular on finite Hilbert sums.
 -/
 
 public section
@@ -52,7 +59,7 @@ namespace ContinuousLinearMap
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- A product over `Fin n` is Fredholm exactly when every factor is. -/
+/-- A product over {lean}`Fin n` is Fredholm exactly when every factor is. -/
 private theorem isFredholm_piMap_fin_iff {n : ℕ} {E F : Fin n → Type*}
     [∀ i, AddCommGroup (E i)] [∀ i, TopologicalSpace (E i)] [∀ i, Module 𝕜 (E i)]
     [∀ i, IsTopologicalAddGroup (E i)]
@@ -122,7 +129,7 @@ variable [∀ i, AddCommGroup (E i)] [∀ i, TopologicalSpace (E i)] [∀ i, Mod
 variable [∀ i, IsTopologicalAddGroup (E i)]
 variable [∀ i, AddCommGroup (F i)] [∀ i, TopologicalSpace (F i)] [∀ i, Module 𝕜 (F i)]
 
-/-- A block-diagonal operator on finite `Lᵖ` products is Fredholm if and only if every block
+/-- A block-diagonal operator on finite $`L^p` products is Fredholm if and only if every block
 is. -/
 @[simp]
 theorem isFredholm_piMap_iff [Finite ι] (T : ∀ i, E i →L[𝕜] F i) :
@@ -136,7 +143,7 @@ variable [Ring 𝕜] [StrongRankCondition 𝕜] [Fintype ι]
 variable [∀ i, AddCommGroup (E i)] [∀ i, TopologicalSpace (E i)] [∀ i, Module 𝕜 (E i)]
 variable [∀ i, AddCommGroup (F i)] [∀ i, TopologicalSpace (F i)] [∀ i, Module 𝕜 (F i)]
 
-/-- The index of a block-diagonal operator on finite `Lᵖ` products whose blocks have finite free
+/-- The index of a block-diagonal operator on finite $`L^p` products whose blocks have finite free
 kernels and cokernels, in particular whose blocks are Fredholm, is the sum of the indices of the
 blocks. -/
 @[simp]

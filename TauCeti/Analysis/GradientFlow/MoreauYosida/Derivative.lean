@@ -11,52 +11,61 @@ import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Real.Inequalities
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the Moreau–Yosida approximation in the time step
 
-For an energy `φ : X → EReal` and a point `x`, the Moreau–Yosida approximation
-`φ_τ(x) = inf_y (φ y + d(x, y)² / (2τ))` is nonincreasing in the time step `τ`. This file computes
-its derivative: if `y_τ ∈ J_τ x` is a resolvent step for each `τ` in an interval, then
+For an energy $`\varphi : X \to` {name}`EReal` and a point $`x`, the Moreau–Yosida approximation
+$`\varphi_{\tau}(x) = \inf_y (\varphi y + d(x, y)^2 / (2\tau))` is nonincreasing in the time step
+$`\tau`. This file computes its derivative: if $`y_{\tau} \in J_{\tau} x` is a resolvent step for
+each $`\tau` in an interval, then
 
-`d/dτ φ_τ(x) = -d(x, y_τ)² / (2τ²)`
+$`\frac{d}{d\tau} \varphi_{\tau}(x) = -d(x, y_{\tau})^2 / (2\tau^2)`
 
-at every time where `τ ↦ d(x, y_τ)` is continuous, hence at all but countably many times, and
-integrating gives the energy identity of De Giorgi's variational interpolation
+at every time where $`\tau \mapsto d(x, y_{\tau})` is continuous, hence at all but countably many
+times, and integrating gives the energy identity of De Giorgi's variational interpolation
 
-`φ_τ(x) + ∫₀^τ d(x, y_r)² / (2r²) dr = φ(x)`
+$`\varphi_{\tau}(x) + \int_0^{\tau} d(x, y_r)^2 / (2r^2) \, dr = \varphi(x)`
 
-for a lower semicontinuous energy and `φ(x)` finite. Combined with the slope estimate
-`|∂φ|(y_r) ≤ d(x, y_r) / r` this gives the discrete energy–dissipation inequality
-`φ_τ(x) + ∫₀^τ |∂φ|²(y_r) / 2 dr ≤ φ(x)` that drives the convergence of the minimizing movement
-scheme.
+for a lower semicontinuous energy and $`\varphi(x)` finite. Combined with the slope estimate
+$`|\partial\varphi|(y_r) \le d(x, y_r) / r` this gives the discrete energy–dissipation inequality
+$`\varphi_{\tau}(x) + \int_0^{\tau} |\partial\varphi|^2(y_r) / 2 \, dr \le \varphi(x)` that drives
+the convergence of the minimizing movement scheme.
 
-The resolvent steps `y_τ` are an arbitrary selection, with no measurability assumed: the
-monotonicity of `τ ↦ d(x, y_τ)` is what makes the integrals meaningful. The time step is a real
-number `r`, entering the Moreau–Yosida approximation as `r.toNNReal`, so that the integrals are
-ordinary interval integrals.
+The resolvent steps $`y_{\tau}` are an arbitrary selection, with no measurability assumed: the
+monotonicity of $`\tau \mapsto d(x, y_{\tau})` is what makes the integrals meaningful. The time step
+is a real number $`r`, entering the Moreau–Yosida approximation as {name}`Real.toNNReal` of $`r`, so
+that the integrals are ordinary interval integrals.
 
 ## Main results
 
-* `TauCeti.moreauYosida_add_le_of_mem_moreauYosidaResolvent`: if `z ∈ J_τ x`, then
-  `φ_σ(x) + d(x, z)² / (2τ) ≤ φ_τ(x) + d(x, z)² / (2σ)` for every time step `σ`.
-* `TauCeti.hasDerivAt_toReal_moreauYosida`: the derivative `-d(x, y_r)² / (2r²)` of
-  `r ↦ φ_r(x)` at a time `r > 0` where `r ↦ d(x, y_r)` is continuous.
-* `TauCeti.countable_not_hasDerivAt_toReal_moreauYosida`: this derivative formula holds at all
-  but countably many times of an interval.
-* `TauCeti.moreauYosida_eq_add_integral`: `φ_τ(x) = φ_σ(x) + ∫_τ^σ d(x, y_r)² / (2r²) dr`.
-* `TauCeti.tendsto_moreauYosida_nhdsGT_zero`: for `φ` lower semicontinuous at `x` with
-  `φ_σ(x) ≠ ⊥` for some `σ > 0`, `φ_τ(x) → φ(x)` as `τ → 0⁺`.
-* `TauCeti.moreauYosida_add_integral_eq`: the De Giorgi energy identity
-  `φ_σ(x) + ∫₀^σ d(x, y_r)² / (2r²) dr = φ(x)`, with
-  `TauCeti.intervalIntegrable_edist_sq_div_of_forall_mem_moreauYosidaResolvent` for the
-  integrability of the integrand and `TauCeti.moreauYosida_add_integral_le` for the inequality
-  without lower semicontinuity.
-* `TauCeti.moreauYosida_add_lintegral_descendingSlope_le`: the discrete energy–dissipation
-  inequality `φ_σ(x) + ∫₀^σ |∂φ|²(y_r) / 2 dr ≤ φ(x)`.
-* `TauCeti.apply_add_add_lintegral_descendingSlope_le`: the same inequality for a resolvent step
-  `z ∈ J_τ x`, as `φ z + d(x, z)² / (2τ) + ∫₀^τ |∂φ|²(y_r) / 2 dr ≤ φ(x)`, with no finiteness
-  hypotheses.
+* {forward}`TauCeti.moreauYosida_add_le_of_mem_moreauYosidaResolvent`: if $`z \in J_{\tau} x`, then
+  $`\varphi_{\sigma}(x) + d(x, z)^2 / (2\tau) \le \varphi_{\tau}(x) + d(x, z)^2 / (2\sigma)` for
+  every time step $`\sigma`.
+* {forward}`TauCeti.hasDerivAt_toReal_moreauYosida`: the derivative $`-d(x, y_r)^2 / (2r^2)` of
+  $`r \mapsto \varphi_r(x)` at a time $`r > 0` where $`r \mapsto d(x, y_r)` is continuous.
+* {forward}`TauCeti.countable_not_hasDerivAt_toReal_moreauYosida`: this derivative formula holds at
+  all but countably many times of an interval.
+* {forward}`TauCeti.moreauYosida_eq_add_integral`:
+  $`\varphi_{\tau}(x) = \varphi_{\sigma}(x) + \int_{\tau}^{\sigma} d(x, y_r)^2 / (2r^2) dr`.
+* {forward}`TauCeti.tendsto_moreauYosida_nhdsGT_zero`: for $`\varphi` lower semicontinuous at $`x`
+  with $`\varphi_{\sigma}(x) \ne \bot` for some $`\sigma > 0`, $`\varphi_{\tau}(x) \to \varphi(x)`
+  as $`\tau \to 0^+`.
+* {forward}`TauCeti.moreauYosida_add_integral_eq`: the De Giorgi energy identity
+  $`\varphi_{\sigma}(x) + \int_0^{\sigma} d(x, y_r)^2 / (2r^2) \, dr = \varphi(x)`, with
+  {forward}`TauCeti.intervalIntegrable_edist_sq_div_of_forall_mem_moreauYosidaResolvent` for the
+  integrability of the integrand and {forward}`TauCeti.moreauYosida_add_integral_le` for the
+  inequality without lower semicontinuity.
+* {forward}`TauCeti.moreauYosida_add_lintegral_descendingSlope_le`: the discrete energy–dissipation
+  inequality
+  $`\varphi_{\sigma}(x) + \int_0^{\sigma} |\partial\varphi|^2(y_r) / 2 \, dr \le \varphi(x)`.
+* {forward}`TauCeti.apply_add_add_lintegral_descendingSlope_le`: the same inequality for a resolvent
+  step $`z \in J_{\tau} x`, as
+  $`\varphi(z) + d(x, z)^2 / (2\tau) + \int_0^{\tau} |\partial\varphi|^2(y_r) / 2 \, dr \le \varphi(x)`,
+  with no finiteness hypotheses.
 
 ## References
 
@@ -78,9 +87,10 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X] {φ : X → EReal} {x : X}
 
-/-- **Comparison of Moreau–Yosida approximations at two time steps.** If `z ∈ J_τ x` is a resolvent
-step, then `z` is a competitor for the Moreau–Yosida approximation at every other time step `σ`,
-which gives `φ_σ(x) + d(x, z)² / (2τ) ≤ φ_τ(x) + d(x, z)² / (2σ)`. -/
+/-- *Comparison of Moreau–Yosida approximations at two time steps.* If $`z \in J_{\tau} x` is a
+resolvent step, then {lean}`z` is a competitor for the Moreau–Yosida approximation at every other
+time step {lean}`σ`, which gives
+$`\varphi_{\sigma}(x) + d(x, z)^2 / (2\tau) \le \varphi_{\tau}(x) + d(x, z)^2 / (2\sigma)`. -/
 theorem moreauYosida_add_le_of_mem_moreauYosidaResolvent {τ : ℝ≥0} {z : X}
     (hz : z ∈ moreauYosidaResolvent φ τ x) (σ : ℝ≥0) :
     moreauYosida φ σ x + (edist x z ^ 2 / (2 * τ) : ℝ≥0∞) ≤
@@ -88,7 +98,8 @@ theorem moreauYosida_add_le_of_mem_moreauYosidaResolvent {τ : ℝ≥0} {z : X}
   rw [← (mem_moreauYosidaResolvent_iff_eq_moreauYosida.1 hz).2, add_right_comm]
   exact add_le_add_left (moreauYosida_le φ σ (edist_ne_top_of_mem_moreauYosidaResolvent hz)) _
 
-/-- If `J_τ x` contains a point and `φ_τ(x) < ⊤`, then `φ_σ(x) < ⊤` for every `σ > 0`. -/
+/-- If $`J_{\tau} x` contains a point and $`\varphi_{\tau}(x) < \top`, then
+$`\varphi_{\sigma}(x) < \top` for every $`\sigma > 0`. -/
 private theorem moreauYosida_ne_top_of_mem {τ σ : ℝ≥0} {z : X}
     (hz : z ∈ moreauYosidaResolvent φ τ x) (hτ : moreauYosida φ τ x ≠ ⊤) (hσ : 0 < σ) :
     moreauYosida φ σ x ≠ ⊤ := by
@@ -100,7 +111,8 @@ private theorem moreauYosida_ne_top_of_mem {τ σ : ℝ≥0} {z : X}
   rw [htop, EReal.top_add_of_ne_bot (EReal.coe_ennreal_ne_bot _), top_le_iff] at h
   exact (EReal.add_lt_top hτ (EReal.coe_ennreal_eq_top_iff.not.2 hpen)).ne h
 
-/-- If `J_σ x` contains a point and `φ_τ(x) > ⊥`, then `φ_σ(x) > ⊥`. -/
+/-- If $`J_{\sigma} x` contains a point and $`\varphi_{\tau}(x) > \bot`, then
+$`\varphi_{\sigma}(x) > \bot`. -/
 private theorem moreauYosida_ne_bot_of_mem {τ σ : ℝ≥0} {z : X}
     (hz : z ∈ moreauYosidaResolvent φ σ x) (hτ : moreauYosida φ τ x ≠ ⊥) :
     moreauYosida φ σ x ≠ ⊥ := by
@@ -109,8 +121,8 @@ private theorem moreauYosida_ne_bot_of_mem {τ σ : ℝ≥0} {z : X}
   rw [hbot, EReal.bot_add, le_bot_iff, EReal.add_eq_bot_iff] at h
   exact h.elim hτ (EReal.coe_ennreal_ne_bot _)
 
-/-- `TauCeti.moreauYosida_add_le_of_mem_moreauYosidaResolvent` in real numbers, for positive real
-time steps `s` and `t` at which the Moreau–Yosida approximation is finite. -/
+/-- {name}`TauCeti.moreauYosida_add_le_of_mem_moreauYosidaResolvent` in real numbers, for positive
+real time steps {lean}`s` and {lean}`t` at which the Moreau–Yosida approximation is finite. -/
 private theorem toReal_moreauYosida_add_le {s t : ℝ} (hs : 0 < s) (ht : 0 < t) {z : X}
     (hz : z ∈ moreauYosidaResolvent φ s.toNNReal x) (hs₁ : moreauYosida φ s.toNNReal x ≠ ⊤)
     (hs₂ : moreauYosida φ s.toNNReal x ≠ ⊥) (ht₁ : moreauYosida φ t.toNNReal x ≠ ⊤)
@@ -126,9 +138,10 @@ private theorem toReal_moreauYosida_add_le {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
   simpa [ENNReal.toReal_div, ENNReal.toReal_pow, ENNReal.toReal_mul, Real.coe_toNNReal _ hs.le,
     Real.coe_toNNReal _ ht.le] using h
 
-/-- **The derivative of the Moreau–Yosida approximation in the time step.** Let `y s ∈ J_s x` be a
-resolvent step for all times `s` near `r > 0`, with `φ_r(x)` finite. If `s ↦ d(x, y s)` is
-continuous at `r`, then `s ↦ φ_s(x)` has derivative `-d(x, y r)² / (2r²)` at `r`. -/
+/-- *The derivative of the Moreau–Yosida approximation in the time step.* Let $`y s \in J_s x` be a
+resolvent step for all times $`s` near $`r > 0`, with $`\varphi_r(x)` finite. If
+$`s \mapsto d(x, y s)` is continuous at {lean}`r`, then $`s \mapsto \varphi_s(x)` has derivative
+$`-d(x, y r)^2 / (2r^2)` at {lean}`r`. -/
 theorem hasDerivAt_toReal_moreauYosida {y : ℝ → X} {r : ℝ} (hr : 0 < r)
     (hy : ∀ᶠ s in 𝓝 r, y s ∈ moreauYosidaResolvent φ s.toNNReal x)
     (hr₁ : moreauYosida φ r.toNNReal x ≠ ⊤) (hr₂ : moreauYosida φ r.toNNReal x ≠ ⊥)
@@ -180,8 +193,9 @@ theorem hasDerivAt_toReal_moreauYosida {y : ℝ → X} {r : ℝ} (hr : 0 < r)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' (by simpa using hu.min hv)
     (by simpa using hu.max hv) (hbound.mono fun _ h ↦ h.1) (hbound.mono fun _ h ↦ h.2)
 
-/-- Along a selection `y r ∈ J_r x` of resolvent steps on an interval `s ⊆ (0, ∞)`, with the
-Moreau–Yosida approximation finite on `s`, the distance `r ↦ d(x, y r)` is monotone. -/
+/-- Along a selection $`y r \in J_r x` of resolvent steps on an interval $`s \subseteq (0, \infty)`,
+with the Moreau–Yosida approximation finite on {lean}`s`, the distance $`r \mapsto d(x, y r)` is
+monotone. -/
 private theorem monotoneOn_toReal_edist {y : ℝ → X} {s : Set ℝ} (hs : s ⊆ Ioi 0)
     (hy : ∀ r ∈ s, y r ∈ moreauYosidaResolvent φ r.toNNReal x)
     (hfin : ∀ r ∈ s, moreauYosida φ r.toNNReal x ≠ ⊤ ∧ moreauYosida φ r.toNNReal x ≠ ⊥) :
@@ -196,17 +210,18 @@ private theorem monotoneOn_toReal_edist {y : ℝ → X} {s : Set ℝ} (hs : s �
       (hfin r hr).2) (hfin r hr).1)
   exact Real.toNNReal_lt_toNNReal_iff'.2 ⟨hrt, hs ht⟩
 
-/-- The Moreau–Yosida approximation is finite at every time of `[a, b]` if it is not `⊤` at `a`
-and not `⊥` at `b`. -/
+/-- The Moreau–Yosida approximation is finite at every time of $`[a, b]` if it is not $`\top` at
+{lean}`a` and not $`\bot` at {lean}`b`. -/
 private theorem moreauYosida_ne_top_and_ne_bot {a b r : ℝ} (hr : r ∈ Icc a b)
     (ha : moreauYosida φ a.toNNReal x ≠ ⊤) (hb : moreauYosida φ b.toNNReal x ≠ ⊥) :
     moreauYosida φ r.toNNReal x ≠ ⊤ ∧ moreauYosida φ r.toNNReal x ≠ ⊥ :=
   ⟨ne_top_of_le_ne_top ha (antitone_moreauYosida φ x (Real.toNNReal_mono hr.1)),
     ne_bot_of_le_ne_bot hb (antitone_moreauYosida φ x (Real.toNNReal_mono hr.2))⟩
 
-/-- **The derivative formula holds off a countable set.** Let `y r ∈ J_r x` be a resolvent step for
-every time `r` in an interval `(a, b)` with `a ≥ 0`, and let `φ_a(x) ≠ ⊤` and `φ_b(x) ≠ ⊥`. Then
-`r ↦ φ_r(x)` has derivative `-d(x, y r)² / (2r²)` at all but countably many `r ∈ (a, b)`. -/
+/-- *The derivative formula holds off a countable set.* Let $`y r \in J_r x` be a resolvent step for
+every time $`r` in an interval $`(a, b)` with $`a \ge 0`, and let $`\varphi_a(x) \ne \top` and
+$`\varphi_b(x) \ne \bot`. Then $`r \mapsto \varphi_r(x)` has derivative $`-d(x, y r)^2 / (2r^2)` at
+all but countably many $`r \in (a, b)`. -/
 theorem countable_not_hasDerivAt_toReal_moreauYosida {y : ℝ → X} {a b : ℝ} (ha : 0 ≤ a)
     (hy : ∀ r ∈ Ioo a b, y r ∈ moreauYosidaResolvent φ r.toNNReal x)
     (ha' : moreauYosida φ a.toNNReal x ≠ ⊤) (hb' : moreauYosida φ b.toNNReal x ≠ ⊥) :
@@ -222,9 +237,9 @@ theorem countable_not_hasDerivAt_toReal_moreauYosida {y : ℝ → X} {a b : ℝ}
     (eventually_of_mem (isOpen_Ioo.mem_nhds hr) hy) (hfin r hr).1 (hfin r hr).2
     (hc.continuousAt (isOpen_Ioo.mem_nhds hr))
 
-/-- The integrand `d(x, y r)² / (2r²)` is integrable on `[τ, σ]` when `y r ∈ J_r x` for every
-`r ∈ [τ, σ]`, `0 < τ`, `φ_τ(x) ≠ ⊤` and `φ_σ(x) ≠ ⊥`: it is a monotone function times a continuous
-one. -/
+/-- The integrand $`d(x, y r)^2 / (2r^2)` is integrable on $`[\tau, \sigma]` when $`y r \in J_r x`
+for every $`r \in [\tau, \sigma]`, $`0 < \tau`, $`\varphi_{\tau}(x) \ne \top` and
+$`\varphi_{\sigma}(x) \ne \bot`: it is a monotone function times a continuous one. -/
 private theorem intervalIntegrable_edist_sq_div {y : ℝ → X} {τ σ : ℝ} (hτ : 0 < τ) (hτσ : τ ≤ σ)
     (hy : ∀ r ∈ Icc τ σ, y r ∈ moreauYosidaResolvent φ r.toNNReal x)
     (hτ' : moreauYosida φ τ.toNNReal x ≠ ⊤) (hσ' : moreauYosida φ σ.toNNReal x ≠ ⊥) :
@@ -238,9 +253,10 @@ private theorem intervalIntegrable_edist_sq_div {y : ℝ → X} {τ σ : ℝ} (h
   · rw [uIcc_of_le hτσ]
     exact ContinuousOn.inv₀ (by fun_prop) fun r hr ↦ by have : 0 < r := hpos hr; positivity
 
-/-- **Integrated derivative formula.** Let `y r ∈ J_r x` be a resolvent step for every time
-`r ∈ [τ, σ]`, with `0 < τ`, `φ_τ(x) ≠ ⊤` and `φ_σ(x) ≠ ⊥`. Then
-`φ_τ(x) = φ_σ(x) + ∫_τ^σ d(x, y r)² / (2r²) dr`. -/
+/-- *Integrated derivative formula.* Let $`y r \in J_r x` be a resolvent step for every time
+$`r \in [\tau, \sigma]`, with $`0 < \tau`, $`\varphi_{\tau}(x) \ne \top` and
+$`\varphi_{\sigma}(x) \ne \bot`. Then
+$`\varphi_{\tau}(x) = \varphi_{\sigma}(x) + \int_{\tau}^{\sigma} d(x, y r)^2 / (2r^2) dr`. -/
 theorem moreauYosida_eq_add_integral {y : ℝ → X} {τ σ : ℝ} (hτ : 0 < τ) (hτσ : τ ≤ σ)
     (hy : ∀ r ∈ Icc τ σ, y r ∈ moreauYosidaResolvent φ r.toNNReal x)
     (hτ' : moreauYosida φ τ.toNNReal x ≠ ⊤) (hσ' : moreauYosida φ σ.toNNReal x ≠ ⊥) :
@@ -297,9 +313,10 @@ theorem moreauYosida_eq_add_integral {y : ℝ → X} {τ σ : ℝ} (hτ : 0 < τ
   simp only [M, D] at hftc
   linarith
 
-/-- **Continuity of the Moreau–Yosida approximation at time zero.** If `φ` is lower semicontinuous
-at `x` and `φ_σ(x) ≠ ⊥` for some `σ > 0`, then `φ_τ(x) → φ(x)` as `τ → 0⁺`. This holds also when
-`φ x = ⊤`, and needs no resolvent steps. -/
+/-- *Continuity of the Moreau–Yosida approximation at time zero.* If {lean}`φ` is lower
+semicontinuous at {lean}`x` and $`\varphi_{\sigma}(x) \ne \bot` for some $`\sigma > 0`, then
+$`\varphi_{\tau}(x) \to \varphi(x)` as $`\tau \to 0^+`. This holds also when {lean}`φ x = ⊤`, and
+needs no resolvent steps. -/
 theorem tendsto_moreauYosida_nhdsGT_zero (hφ : LowerSemicontinuousAt φ x) {σ : ℝ≥0} (hσ : 0 < σ)
     (hσ' : moreauYosida φ σ x ≠ ⊥) :
     Tendsto (fun τ ↦ moreauYosida φ τ x) (𝓝[>] 0) (𝓝 (φ x)) := by
@@ -350,8 +367,10 @@ theorem tendsto_moreauYosida_nhdsGT_zero (hφ : LowerSemicontinuousAt φ x) {σ 
 
 variable {y : ℝ → X} {σ : ℝ}
 
-/-- `TauCeti.moreauYosida_eq_add_integral` on `[τ, σ] ⊆ (0, σ]`, under the hypotheses of the De
-Giorgi energy identity: `φ_τ(x) = φ_σ(x) + ∫_τ^σ d(x, y r)² / (2r²) dr` for `τ ∈ (0, σ]`. -/
+/-- {name}`TauCeti.moreauYosida_eq_add_integral` on $`[\tau, \sigma] \subseteq (0, \sigma]`, under
+the hypotheses of the De Giorgi energy identity:
+$`\varphi_{\tau}(x) = \varphi_{\sigma}(x) + \int_{\tau}^{\sigma} d(x, y r)^2 / (2r^2) dr` for
+$`\tau \in (0, \sigma]`. -/
 private theorem moreauYosida_eq_add_integral_of_mem_Ioc (hy : ∀ r ∈ Ioc 0 σ,
       y r ∈ moreauYosidaResolvent φ r.toNNReal x) (hx : φ x ≠ ⊤)
     (hσ' : moreauYosida φ σ.toNNReal x ≠ ⊥) {τ : ℝ} (hτ : τ ∈ Ioc 0 σ) :
@@ -360,8 +379,9 @@ private theorem moreauYosida_eq_add_integral_of_mem_Ioc (hy : ∀ r ∈ Ioc 0 σ
   moreauYosida_eq_add_integral hτ.1 hτ.2 (fun r hr ↦ hy r ⟨hτ.1.trans_le hr.1, hr.2⟩)
     (ne_top_of_le_ne_top hx (moreauYosida_le_self φ _ x)) hσ'
 
-/-- The integrand `d(x, y r)² / (2r²)` of the De Giorgi energy identity is integrable on `(0, σ]`,
-when `y r ∈ J_r x` for every `r ∈ (0, σ]`, `φ(x) ≠ ⊤` and `φ_σ(x) ≠ ⊥`. -/
+/-- The integrand $`d(x, y r)^2 / (2r^2)` of the De Giorgi energy identity is integrable on
+$`(0, \sigma]`, when $`y r \in J_r x` for every $`r \in (0, \sigma]`, $`\varphi(x) \ne \top` and
+$`\varphi_{\sigma}(x) \ne \bot`. -/
 theorem intervalIntegrable_edist_sq_div_of_forall_mem_moreauYosidaResolvent (hσ : 0 < σ)
     (hy : ∀ r ∈ Ioc 0 σ, y r ∈ moreauYosidaResolvent φ r.toNNReal x) (hx : φ x ≠ ⊤)
     (hσ' : moreauYosida φ σ.toNNReal x ≠ ⊥) :
@@ -393,8 +413,9 @@ theorem intervalIntegrable_edist_sq_div_of_forall_mem_moreauYosidaResolvent (hσ
   rw [setIntegral_congr_fun measurableSet_Ioc hg, ← intervalIntegral.integral_of_le (ha n).2]
   exact hbound (ha n)
 
-/-- As `τ → 0⁺`, `φ_τ(x) = φ_σ(x) + ∫_τ^σ d(x, y r)² / (2r²) dr` tends to
-`φ_σ(x) + ∫₀^σ d(x, y r)² / (2r²) dr`. -/
+/-- As $`\tau \to 0^+`,
+$`\varphi_{\tau}(x) = \varphi_{\sigma}(x) + \int_{\tau}^{\sigma} d(x, y r)^2 / (2r^2) dr` tends to
+$`\varphi_{\sigma}(x) + \int_0^{\sigma} d(x, y(r))^2 / (2r^2) \, dr`. -/
 private theorem tendsto_moreauYosida_nhdsGT_zero_add_integral (hσ : 0 < σ)
     (hy : ∀ r ∈ Ioc 0 σ, y r ∈ moreauYosidaResolvent φ r.toNNReal x) (hx : φ x ≠ ⊤)
     (hσ' : moreauYosida φ σ.toNNReal x ≠ ⊥) :
@@ -417,10 +438,11 @@ private theorem tendsto_moreauYosida_nhdsGT_zero_add_integral (hσ : 0 < σ)
   filter_upwards [Ioc_mem_nhdsGT hσ] with τ hτ
   rw [Function.comp_apply, moreauYosida_eq_add_integral_of_mem_Ioc hy hx hσ' hτ, hm, EReal.coe_add]
 
-/-- **De Giorgi energy inequality.** Let `y r ∈ J_r x` be a resolvent step for every time
-`r ∈ (0, σ]`, with `φ(x) ≠ ⊤` and `φ_σ(x) ≠ ⊥`. Then
-`φ_σ(x) + ∫₀^σ d(x, y r)² / (2r²) dr ≤ φ(x)`. Equality holds when `φ` is lower semicontinuous at
-`x` (`TauCeti.moreauYosida_add_integral_eq`). -/
+/-- *De Giorgi energy inequality.* Let $`y r \in J_r x` be a resolvent step for every time
+$`r \in (0, \sigma]`, with $`\varphi(x) \ne \top` and $`\varphi_{\sigma}(x) \ne \bot`. Then
+$`\varphi_{\sigma}(x) + \int_0^{\sigma} d(x, y(r))^2 / (2r^2) \, dr \le \varphi(x)`. Equality holds
+when {lean}`φ` is lower semicontinuous at {lean}`x`
+({forward}`TauCeti.moreauYosida_add_integral_eq`). -/
 theorem moreauYosida_add_integral_le (hσ : 0 < σ)
     (hy : ∀ r ∈ Ioc 0 σ, y r ∈ moreauYosidaResolvent φ r.toNNReal x) (hx : φ x ≠ ⊤)
     (hσ' : moreauYosida φ σ.toNNReal x ≠ ⊥) :
@@ -429,9 +451,10 @@ theorem moreauYosida_add_integral_le (hσ : 0 < σ)
   le_of_tendsto (tendsto_moreauYosida_nhdsGT_zero_add_integral hσ hy hx hσ')
     (Eventually.of_forall fun _ ↦ moreauYosida_le_self φ _ x)
 
-/-- **De Giorgi energy identity.** Let `φ` be lower semicontinuous at `x` with `φ(x) ≠ ⊤`, and let
-`y r ∈ J_r x` be a resolvent step for every time `r ∈ (0, σ]`, with `φ_σ(x) ≠ ⊥`. Then
-`φ_σ(x) + ∫₀^σ d(x, y r)² / (2r²) dr = φ(x)`. -/
+/-- *De Giorgi energy identity.* Let {lean}`φ` be lower semicontinuous at {lean}`x` with
+$`\varphi(x) \ne \top`, and let $`y r \in J_r x` be a resolvent step for every time
+$`r \in (0, \sigma]`, with $`\varphi_{\sigma}(x) \ne \bot`. Then
+$`\varphi_{\sigma}(x) + \int_0^{\sigma} d(x, y(r))^2 / (2r^2) \, dr = \varphi(x)`. -/
 theorem moreauYosida_add_integral_eq (hφ : LowerSemicontinuousAt φ x) (hσ : 0 < σ)
     (hy : ∀ r ∈ Ioc 0 σ, y r ∈ moreauYosidaResolvent φ r.toNNReal x) (hx : φ x ≠ ⊤)
     (hσ' : moreauYosida φ σ.toNNReal x ≠ ⊥) :
@@ -450,9 +473,10 @@ section EMetricSpace
 
 variable {X : Type*} [EMetricSpace X] {φ : X → EReal} {x : X} {y : ℝ → X} {σ : ℝ}
 
-/-- **Discrete energy–dissipation inequality.** Let `y r ∈ J_r x` be a resolvent step for every
-time `r ∈ (0, σ]`, with `φ(x) ≠ ⊤` and `φ_σ(x) ≠ ⊥`. Then
-`φ_σ(x) + ∫₀^σ |∂φ|²(y r) / 2 dr ≤ φ(x)`, where `|∂φ|` is the descending slope. -/
+/-- *Discrete energy–dissipation inequality.* Let $`y r \in J_r x` be a resolvent step for every
+time $`r \in (0, \sigma]`, with $`\varphi(x) \ne \top` and $`\varphi_{\sigma}(x) \ne \bot`. Then
+$`\varphi_{\sigma}(x) + \int_0^{\sigma} |\partial\varphi|^2(y(r)) / 2 \, dr \le \varphi(x)`, where
+$`|\partial\varphi|` is the descending slope. -/
 theorem moreauYosida_add_lintegral_descendingSlope_le (hσ : 0 < σ)
     (hy : ∀ r ∈ Ioc 0 σ, y r ∈ moreauYosidaResolvent φ r.toNNReal x) (hx : φ x ≠ ⊤)
     (hσ' : moreauYosida φ σ.toNNReal x ≠ ⊥) :
@@ -480,11 +504,13 @@ theorem moreauYosida_add_lintegral_descendingSlope_le (hσ : 0 < σ)
     Real.coe_toNNReal _ hr.1.le, ENNReal.toReal_ofNat, g]
   ring
 
-/-- **Discrete energy–dissipation inequality for one resolvent step.** Let `z ∈ J_τ x` be a
-resolvent step with time step `τ > 0`, and let `y r ∈ J_r x` be a resolvent step for every time
-`r ∈ (0, τ]`. Then `φ z + d(x, z)² / (2τ) + ∫₀^τ |∂φ|²(y r) / 2 dr ≤ φ(x)`, where `|∂φ|` is the
-descending slope. Unlike `TauCeti.moreauYosida_add_lintegral_descendingSlope_le`, no finiteness
-hypothesis is needed: the inequality is trivial when `φ x = ⊤` or `φ z = ⊥`. -/
+/-- *Discrete energy–dissipation inequality for one resolvent step.* Let $`z \in J_{\tau} x` be a
+resolvent step with time step $`\tau > 0`, and let $`y r \in J_r x` be a resolvent step for every
+time $`r \in (0, \tau]`. Then
+$`\varphi(z) + d(x, z)^2 / (2\tau) + \int_0^{\tau} |\partial\varphi|^2(y(r)) / 2 \, dr \le \varphi(x)`,
+where $`|\partial\varphi|` is the descending slope. Unlike
+{name}`TauCeti.moreauYosida_add_lintegral_descendingSlope_le`, no finiteness hypothesis is needed:
+the inequality is trivial when {lean}`φ x = ⊤` or {lean}`φ z = ⊥`. -/
 theorem apply_add_add_lintegral_descendingSlope_le {τ : ℝ≥0} (hτ : 0 < τ) {z : X}
     (hz : z ∈ moreauYosidaResolvent φ τ x)
     (hy : ∀ r ∈ Ioc 0 (τ : ℝ), y r ∈ moreauYosidaResolvent φ r.toNNReal x) :

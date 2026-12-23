@@ -10,52 +10,60 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Distribution.TemperedDistribution.Norming
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Annulus
 import TauCeti.Analysis.Normed.Lp.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Besov norms of negative order by duality
 
-Let `s : ℝ`, let `1 ≤ p < ∞` and `1 ≤ q ≤ ∞`, and let `p'` and `q'` be the Hölder conjugate
-exponents. If a tempered distribution `u` is bounded on the Schwartz functions in the norm of
-`B^s_{p,q}`,
+Let $`s : \mathbb{R}`, let $`1 \le p < \infty` and $`1 \le q \le \infty`, and let $`p'` and $`q'` be
+the Hölder conjugate exponents. If a tempered distribution $`u` is bounded on the Schwartz functions
+in the norm of $`B^s_{p,q}`,
 
-`‖u f‖ ≤ A ‖f‖_{B^s_{p,q}}` for every Schwartz function `f`,
+$`\|u(f)\| \le A \|f\|_{B^s_{p,q}}` for every Schwartz function $`f`,
 
-then `u` lies in `B^{-s}_{p',q'}` with `‖u‖_{B^{-s}_{p',q'}} ≤ C A`, where `C` depends only on the
-bump function and on `s`, not on the exponents
-(`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_norm_apply_le`; Bahouri–Chemin–Danchin,
-Proposition 2.76). In particular every continuous linear functional `Λ` on `B^s_{p,q}` is, on the
-Schwartz functions, the pairing with an element of `B^{-s}_{p',q'}` of norm at most `C ‖Λ‖`
-(`TauCeti.BesovSpace.exists_toDistr_apply_eq_and_norm_le`). Mathematically, this is the converse
-half of the duality `(B^s_{p,q})^* = B^{-s}_{p',q'}` for `1 ≤ p < ∞` and `q < ∞`. With the
-bound of the pairing between `B^{-s}_{p',q'}` and `B^s_{p,q}` and the density of the Schwartz
-functions in `B^s_{p,q}`, it gives the identification itself, `TauCeti.BesovSpace.strongDualEquiv`
-in `TauCeti.Analysis.FunctionalSpaces.BesovSpace.StrongDual`. At `p = 1` the blocks of `u` are
-`L^∞` functions and `B^{-s}_{∞,q'}` is the dual of `B^s_{1,q}`.
+then $`u` lies in $`B^{-s}_{p',q'}` with $`\|u\|_{B^{-s}_{p',q'}} \le C A`, where $`C` depends only
+on the bump function and on $`s`, not on the exponents
+({forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_norm_apply_le`;
+Bahouri–Chemin–Danchin, Proposition 2.76). In particular every continuous linear functional
+$`\Lambda` on $`B^s_{p,q}` is, on the Schwartz functions, the pairing with an element of
+$`B^{-s}_{p',q'}` of norm at most $`C \|\Lambda\|`
+({forward}`TauCeti.BesovSpace.exists_toDistr_apply_eq_and_norm_le`). Mathematically, this is the
+converse half of the duality $`(B^s_{p,q})^* = B^{-s}_{p',q'}` for $`1 \le p < \infty` and
+$`q < \infty`. With the bound of the pairing between $`B^{-s}_{p',q'}` and $`B^s_{p,q}` and the
+density of the Schwartz functions in $`B^s_{p,q}`, it gives the identification itself,
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.StrongDual")}`TauCeti.BesovSpace.strongDualEquiv`
+in {module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.StrongDual`. At $`p = 1` the
+blocks of $`u` are $`L^{\infty}` functions and $`B^{-s}_{\infty,q'}` is the dual of $`B^s_{1,q}`.
 
 ## The argument
 
-The blocks are symmetric for the pairing with Schwartz functions, `(Δⱼ u) g = u (Δⱼ g)`, because
-the pieces `ψⱼ` of the Littlewood–Paley partition are even. A finite sum `∑_{j ∈ t} Δⱼ gⱼ` of
-blocks of Schwartz functions has Besov norm at most `K ‖w‖_{ℓ^q}` whenever
-`2^{js} ‖gⱼ‖_p ≤ wⱼ`, since its pieces have spectra in dyadic annuli
-(`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`).
+The blocks are symmetric for the pairing with Schwartz functions,
+$`(\Delta_j u)(g) = u(\Delta_j g)`, because the pieces $`\psi_j` of the Littlewood–Paley partition
+are even. A finite sum $`\sum_{j \in t} \Delta_j g_j` of blocks of Schwartz functions has Besov norm
+at most $`K \|w\|_{\mathcal{l}^q}` whenever $`2^{js} \|g_j\|_p \le w_j`, since its pieces have
+spectra in dyadic annuli ({name}`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`).
 
-* *Each block is an `L^{p'}` function.* With a single block, `‖(Δⱼ u) g‖ ≤ A K 2^{js} ‖g‖_p`, so
-  `Δⱼ u` is an `L^{p'}` function `hⱼ` with `‖hⱼ‖_{p'} ≤ A K 2^{js}`
-  (`TemperedDistribution.exists_eq_toTemperedDistribution_and_norm_le`, for `1 ≤ p < ∞`).
-* *The weighted norms are in `ℓ^{q'}`.* Choose Schwartz functions `gⱼ` with `‖gⱼ‖_p ≤ 1` and
-  `‖hⱼ‖_{p'} ≤ 2 ‖(Δⱼ u) gⱼ‖`, by norming `L^{p'}` with Schwartz functions. For a finite set `t`
-  the functional `c ↦ ∑_{j ∈ t} cⱼ 2^{-js} (Δⱼ u) gⱼ` on `ℓ^q` is
-  `c ↦ u (∑_{j ∈ t} Δⱼ (cⱼ 2^{-js} gⱼ))`, of norm at most `A K`. The coordinates of a
-  functional on `ℓ^q` lie in `ℓ^{q'}` with norm at most its norm
-  (`ContinuousLinearMap.sum_norm_lp_single_rpow_le`), so the partial sums of
-  `(2^{-js} ‖hⱼ‖_{p'})^{q'}` are at most `(2 A K)^{q'}`.
+* _Each block is an $`L^{p'}` function._ With a single block,
+  $`\|(\Delta_j u) g\| \le A K 2^{js} \|g\|_p`, so $`\Delta_j u` is an $`L^{p'}` function $`h_j`
+  with $`\|h_j\|_{p'} \le A K 2^{js}`
+  ({name}`TemperedDistribution.exists_eq_toTemperedDistribution_and_norm_le`, for
+  $`1 \le p < \infty`).
+* _The weighted norms are in $`\mathcal{l}^{q'}`._ Choose Schwartz functions $`g_j` with
+  $`\|g_j\|_p \le 1` and $`\|h_j\|_{p'} \le 2 \|(\Delta_j u) g_j\|`, by norming $`L^{p'}` with
+  Schwartz functions. For a finite set $`t` the functional
+  $`c \mapsto \sum_{j \in t} c_j 2^{-js} (\Delta_j u) g_j` on $`\mathcal{l}^q` is
+  $`c \mapsto u (\sum_{j \in t} \Delta_j (c_j 2^{-js} g_j))`, of norm at most $`A K`. The
+  coordinates of a functional on $`\mathcal{l}^q` lie in $`\mathcal{l}^{q'}` with norm at most its
+  norm ({name}`ContinuousLinearMap.sum_norm_lp_single_rpow_le`), so the partial sums of
+  $`(2^{-js} \|h_j\|_{p'})^{q'}` are at most $`(2 A K)^{q'}`.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Proposition 2.76.
-* H. Triebel, *Theory of Function Spaces*, Section 2.11.2.
+* H. Triebel, _Theory of Function Spaces_, Section 2.11.2.
 -/
 
 public section
@@ -72,10 +80,10 @@ namespace TauCeti.BesovSpace
 
 variable (φ : ContDiffBump (0 : E))
 
-/-- **Blocks of Schwartz functions as `Lᵖ` functions.** There is `C₀ ≥ 0`, depending only on `φ`,
-such that the block `Δⱼ g` of a Schwartz function satisfies `‖Δⱼ g‖_p ≤ C₀ ‖g‖_p`, and its spectrum
-lies in the closed ball of radius `2^j φ.rOut` and, for `j > 0`, outside the open ball of radius
-`2^j (φ.rIn / 2)`. -/
+/-- *Blocks of Schwartz functions as $`L^p` functions.* There is $`C_0 \ge 0`, depending only on
+{lean}`φ`, such that the block $`\Delta_j g` of a Schwartz function satisfies
+$`\|\Delta_j g\|_p \le C_0 \|g\|_p`, and its spectrum lies in the closed ball of radius $`2^j` times
+{lean}`φ.rOut` and, for $`j > 0`, outside the open ball of radius $`2^j` times {lean}`φ.rIn / 2`. -/
 private theorem exists_norm_toLp_fourierMultiplierCLM_le :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ) (g : 𝓢(E, ℂ)),
       ‖(SchwartzMap.fourierMultiplierCLM ℂ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ))
@@ -107,9 +115,10 @@ private theorem exists_norm_toLp_fourierMultiplierCLM_le :
     calc ‖ξ‖ < 2 ^ (k + 1) * (φ.rIn / 2) := hξ
       _ = 2 ^ k * φ.rIn := by ring
 
-/-- **Finite sums of blocks of Schwartz functions.** There is `K ≥ 0`, depending only on `φ` and
-`s`, such that `‖∑_{j ∈ t} Δⱼ gⱼ‖_{B^s_{p,q}} ≤ K ‖w‖_{ℓ^q}` for Schwartz functions `gⱼ` and a
-nonnegative `w ∈ ℓ^q` with `2^{js} ‖gⱼ‖_p ≤ wⱼ` for `j ∈ t`. -/
+/-- *Finite sums of blocks of Schwartz functions.* There is $`K \ge 0`, depending only on {lean}`φ`
+and {lean}`s`, such that $`\|\sum_{j \in t} \Delta_j g_j\|_{B^s_{p,q}} \le K \|w\|_{\mathcal{l}^q}`
+for Schwartz functions $`g_j` and a nonnegative $`w \in \mathcal{l}^q` with
+$`2^{js} \|g_j\|_p \le w_j` for $`j \in t`. -/
 private theorem exists_norm_toBesovSpaceCLM_sum_le (s : ℝ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {q : ℝ≥0∞} [Fact (1 ≤ q)] (t : Finset ℕ)
       (g : ℕ → 𝓢(E, ℂ)) (w : lp (fun _ : ℕ ↦ ℝ) q), (∀ j, 0 ≤ w j) →
@@ -153,9 +162,10 @@ private theorem exists_norm_toBesovSpaceCLM_sum_le (s : ℝ) :
     _ ≤ max C 0 * ‖C₀ • w‖ := by gcongr; exact le_max_left _ _
     _ = max C 0 * C₀ * ‖w‖ := by rw [norm_smul, Real.norm_of_nonneg hC₀, mul_assoc]
 
-/-- **The pairing with blocks of nearly norming functions.** If pairing `u` with finite sums of
-blocks of Schwartz functions costs `A K` times an `ℓ^q` majorant of `2^{js} ‖gⱼ‖_p`, and
-`‖gⱼ‖_p ≤ 1`, then `‖∑_{j ∈ t} cⱼ 2^{-js} (Δⱼ u) gⱼ‖ ≤ A K ‖c‖_q` for every `c ∈ ℓ^q`. -/
+/-- *The pairing with blocks of nearly norming functions.* If pairing {lean}`u` with finite sums of
+blocks of Schwartz functions costs $`A K` times an $`\mathcal{l}^q` majorant of $`2^{js} \|g_j\|_p`,
+and $`\|g_j\|_p \le 1`, then $`\|\sum_{j \in t} c_j 2^{-js} (\Delta_j u) g_j\| \le A K \|c\|_q` for
+every $`c \in \mathcal{l}^q`. -/
 private theorem norm_sum_mul_littlewoodPaleyBlock_apply_le {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] {s A K : ℝ} (hAK : 0 ≤ A * K) (u : 𝓢'(E, ℂ)) (g : ℕ → 𝓢(E, ℂ))
     (hg : ∀ j, ‖(g j).toLp p‖ ≤ 1)
@@ -192,10 +202,10 @@ private theorem norm_sum_mul_littlewoodPaleyBlock_apply_le {p q : ℝ≥0∞} [F
         exact lp.norm_mono (x := ⟨fun j ↦ ‖c j‖, (lp.memℓp c).norm⟩) (y := c) hq0
           fun j ↦ (norm_norm (c j)).le
 
-/-- **Assembling the blocks.** Let `u` be a tempered distribution whose blocks `Δⱼ u` are
-`L^{p'}` functions `hⱼ`. If there are `zⱼ` with `2^{-js} ‖hⱼ‖ ≤ 2 ‖zⱼ‖` whose finite pairings with
-`ℓ^q` satisfy `‖∑_{j ∈ t} cⱼ zⱼ‖ ≤ B ‖c‖_q`, then `u` is an element of `B^{-s}_{p',q'}` of norm at
-most `2 B`. -/
+/-- *Assembling the blocks.* Let {lean}`u` be a tempered distribution whose blocks $`\Delta_j u` are
+$`L^{p'}` functions $`h_j`. If there are $`z_j` with $`2^{-js} \|h_j\| \le 2 \|z_j\|` whose finite
+pairings with $`\mathcal{l}^q` satisfy $`\|\sum_{j \in t} c_j z_j\| \le B \|c\|_q`, then {lean}`u`
+is an element of $`B^{-s}_{p',q'}` of norm at most $`2 B`. -/
 private theorem exists_toDistr_eq_and_norm_le_of_forall_norm_sum_mul_le {p' q q' : ℝ≥0∞}
     [Fact (1 ≤ p')] [Fact (1 ≤ q)] [Fact (1 ≤ q')] [q'.HolderConjugate q] {s B : ℝ} (hB : 0 ≤ B)
     (u : 𝓢'(E, ℂ)) (h : ℕ → Lp ℂ p' (volume : Measure E))
@@ -210,11 +220,11 @@ private theorem exists_toDistr_eq_and_norm_le_of_forall_norm_sum_mul_le {p' q q'
     fun j ↦ le_rfl
   exact ⟨v, hv, hvn.trans hxn⟩
 
-/-- **Besov norms of negative order by duality** (Bahouri–Chemin–Danchin, Proposition 2.76). Let
-`s : ℝ`. There is `C`, depending only on `φ` and `s`, with the following property. Let
-`1 ≤ p < ∞` and `1 ≤ q ≤ ∞`, with Hölder conjugate exponents `p'` and `q'`. If a tempered
-distribution `u` satisfies `‖u f‖ ≤ A ‖f‖_{B^s_{p,q}}` for every Schwartz function `f`, then `u`
-is an element of `B^{-s}_{p',q'}` of norm at most `C A`. -/
+/-- *Besov norms of negative order by duality* (Bahouri–Chemin–Danchin, Proposition 2.76). Let
+$`s : \mathbb{R}`. There is $`C`, depending only on {lean}`φ` and {lean}`s`, with the following
+property. Let $`1 \le p < \infty` and $`1 \le q \le \infty`, with Hölder conjugate exponents $`p'`
+and $`q'`. If a tempered distribution $`u` satisfies $`\|u(f)\| \le A \|f\|_{B^s_{p,q}}` for every
+Schwartz function $`f`, then $`u` is an element of $`B^{-s}_{p',q'}` of norm at most $`C A`. -/
 theorem exists_toDistr_eq_and_norm_le_of_norm_apply_le (s : ℝ) :
     ∃ C : ℝ, ∀ {p p' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [p'.HolderConjugate p]
       {q q' : ℝ≥0∞} [Fact (1 ≤ q)] [Fact (1 ≤ q')] [q'.HolderConjugate q], p ≠ ∞ →
@@ -265,11 +275,11 @@ theorem exists_toDistr_eq_and_norm_le_of_norm_apply_le (s : ℝ) :
     (norm_sum_mul_littlewoodPaleyBlock_apply_le φ (by positivity) u g hg1 hpair)
   exact ⟨v, hv, hvn.trans_eq (by ring)⟩
 
-/-- **Functionals on `B^s_{p,q}` are pairings with `B^{-s}_{p',q'}`.** Let `s : ℝ`. There is `C`,
-depending only on `φ` and `s`, with the following property. Let `1 ≤ p < ∞` and `1 ≤ q ≤ ∞`, with
-Hölder conjugate exponents `p'` and `q'`. For every continuous linear functional `Λ` on
-`B^s_{p,q}` there is `v ∈ B^{-s}_{p',q'}` with `‖v‖ ≤ C ‖Λ‖` whose pairing with every Schwartz
-function `f` is `Λ f`. -/
+/-- *Functionals on $`B^s_{p,q}` are pairings with $`B^{-s}_{p',q'}`.* Let $`s : \mathbb{R}`. There
+is $`C`, depending only on {lean}`φ` and {lean}`s`, with the following property. Let
+$`1 \le p < \infty` and $`1 \le q \le \infty`, with Hölder conjugate exponents $`p'` and $`q'`. For
+every continuous linear functional $`\Lambda` on $`B^s_{p,q}` there is $`v \in B^{-s}_{p',q'}` with
+$`\|v\| \le C \|\Lambda\|` whose pairing with every Schwartz function $`f` is $`\Lambda f`. -/
 theorem exists_toDistr_apply_eq_and_norm_le (s : ℝ) :
     ∃ C : ℝ, ∀ {p p' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [p'.HolderConjugate p]
       {q q' : ℝ≥0∞} [Fact (1 ≤ q)] [Fact (1 ≤ q')] [q'.HolderConjugate q], p ≠ ∞ →

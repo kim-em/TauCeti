@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.Examples.CurveArea.Basic
 public import TauCeti.Analysis.Green.Polygonal.Green
 import Mathlib.Basic.Complex.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Signed shoelace area
 

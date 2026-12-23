@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Green.Orientation
 public import TauCeti.Geometry.Manifold.Boundary.InducedOrientation
 
+set_option doc.verso true
+
 /-!
 # Planar velocities and induced boundary orientation
 
-An orientation-preserving tangent identification with the complex plane sends an outward-first
-frame to `(-I * v, v)`. Consequently, a boundary tangent parametrization with velocity `v` is
-positive whenever the transported normal `-I * v` points outward. The derivative in the statement
-is the actual inclusion derivative of the intrinsic boundary manifold.
+An orientation-preserving tangent identification with the complex plane sends an outward-first frame
+to $`(-I \cdot v, v)`. Consequently, a boundary tangent parametrization with velocity $`v` is
+positive whenever the transported normal $`-I \cdot v` points outward. The derivative in the
+statement is the actual inclusion derivative of the intrinsic boundary manifold.
 -/
 
 public section

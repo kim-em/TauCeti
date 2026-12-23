@@ -10,108 +10,113 @@ public import TauCeti.Analysis.Fredholm.DeterminantLine.Involution.Basic
 public import TauCeti.LinearAlgebra.Determinant.Complex.Prod
 public import TauCeti.LinearAlgebra.Complex.Finrank
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical orientations of operators commuting with involutions
 
-Let `σE` and `σF` be continuous linear involutions of real Banach spaces `E` and `F`, commuting
-with almost complex structures `J` of `E` and `J'` of `F`. An operator `T : E →L F` intertwining
-the involutions restricts to operators `T₊` and `T₋` between their `1`- and `-1`-eigenspaces, and
-its determinant line splits as `det T ≃ det T₊ ⊗ det T₋`
-(`ContinuousLinearMap.detLineEigenspaceEquiv`). This file shows that the complex and canonical
-orientations split in the same way.
+Let $`\sigma_E` and $`\sigma_F` be continuous linear involutions of real Banach spaces $`E` and
+$`F`, commuting with almost complex structures $`J` of $`E` and $`J'` of $`F`. An operator
+$`T : E \to L F` intertwining the involutions restricts to operators $`T_+` and $`T_-` between their
+$`1`- and $`-1`-eigenspaces, and its determinant line splits as
+$`\det T \simeq \det T_+ \otimes \det T_-` ({name}`ContinuousLinearMap.detLineEigenspaceEquiv`).
+This file shows that the complex and canonical orientations split in the same way.
 
-* **Eigenspaces are complex.** `J` restricts to an almost complex structure on each eigenspace of
-  an endomorphism commuting with it (`TauCeti.AlmostComplexStructure.restrictEigenspace`). An
-  operator intertwining `J` and `J'` restricts to operators intertwining these
-  (`TauCeti.IsComplexLinearMap.restrictEigenspace`). The same holds for the almost complex
-  structures induced on an eigenspace by commuting maps squaring to `-1` there
-  (`TauCeti.isComplexLinearMap_restrictEigenspace_ofEigenspace`).
-* **Complex orientations split.** For an operator `A` intertwining `J` and `J'` whose
-  restrictions have finite-dimensional kernels and cokernels, the element of `det A`
-  corresponding to the tensor product of complex positive elements of `det A₊` and `det A₋` is
-  complex positive
-  (`TauCeti.IsComplexLinearMap.isComplexPositiveDetLine_detLineEigenspaceEquiv_symm_tmul`): the
-  splitting of the domain and target by the involutions commutes with `J`, the complex orientation
-  of a direct sum is the direct sum of the complex orientations, and the sign
-  `(-1) ^ (dim coker A₊ * dim coker A₋)` normalizing the splitting is `1` because complex cokernels
-  are even-dimensional.
-* **Canonical orientations split.** Let `B` differ from `A` by a compact operator and intertwine
-  the involutions too. The canonical orientation of `det B`, the complex orientation of `A`
-  transported along the segment `A + t (B - A)`
-  (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`), corresponds to the tensor product of
-  the canonical orientations of `det B₊` and `det B₋`, built from `A₊` and `A₋`
-  (`IsComplexLinearMap.canonicalDetLineOrientation_eq_rayOfNeZero_detLineEigenspaceEquiv_symm`).
-  The segment intertwines the involutions at every time and its restrictions are the segments
-  from `A₊` to `B₊` and from `A₋` to `B₋`, so this follows from the splitting of complex
-  orientations at time `0` and of orientation transport along the segment
-  (`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`).
-* **Determinant signs multiply.** Hence the determinant sign of the canonical orientation of `B` is
-  the product of those of `B₊` and `B₋`
-  (`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`). If `B` is
-  bijective, so are `B₊` and `B₋`, and the trivializations given by bijectivity multiply
-  (`ContinuousLinearMap.detLineEquivOfBijective_detLineEigenspaceEquiv_symm_tmul`); if not, one of
-  `B₊` and `B₋` is not bijective and both sides are `0`.
-* **Exchanging the eigenspaces.** Isomorphisms `g` and `g'` of the source and the target that
-  commute with the almost complex structures, anticommute with the involutions and conjugate `A'`
-  to `A` and `B'` to `B` map the `1`-eigenspaces onto the `-1`-eigenspaces
-  (`ContinuousLinearEquiv.restrictEigenspaceNeg`) and conjugate `A'₊` to `A₋` and `B'₊` to `B₋`. By
-  naturality of canonical orientations, the determinant sign of `B₋` is that of `B'₊`
-  (`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq`).
-  So the determinant sign of `B` is the product of the determinant signs of the invariant parts
-  `B₊` and `B'₊` (`TauCeti.IsComplexLinearMap.restrictEigenspaceOneDetLineSign`,
-  `IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul_of_anticomm`).
-* **Identifying the invariant part.** Injective maps `P` and `Q` from other spaces onto the
-  `1`-eigenspaces, commuting with the almost complex structures and conjugating `A₀` to `A` and
-  `B₀` to `B`, are isomorphisms onto the eigenspaces by the open mapping theorem and identify
-  `B₊` with `B₀`. By naturality of canonical orientations
-  (`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`), the determinant
-  sign of `B₊` is that of `B₀`
-  (`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`). On a
-  covering space the pullbacks of sections are such maps, onto the sections invariant under the
+* *Eigenspaces are complex.* $`J` restricts to an almost complex structure on each eigenspace of
+  an endomorphism commuting with it ({name}`TauCeti.AlmostComplexStructure.restrictEigenspace`). An
+  operator intertwining $`J` and $`J'` restricts to operators intertwining these
+  ({forward}`TauCeti.IsComplexLinearMap.restrictEigenspace`). The same holds for the almost complex
+  structures induced on an eigenspace by commuting maps squaring to $`-1` there
+  ({forward}`TauCeti.isComplexLinearMap_restrictEigenspace_ofEigenspace`).
+* *Complex orientations split.* For an operator $`A` intertwining $`J` and $`J'` whose restrictions
+  have finite-dimensional kernels and cokernels, the element of $`\det A` corresponding to the
+  tensor product of complex positive elements of $`\det A_+` and $`\det A_-` is complex positive
+  ({forward}`TauCeti.IsComplexLinearMap.isComplexPositiveDetLine_detLineEigenspaceEquiv_symm_tmul`):
+  the splitting of the domain and target by the involutions commutes with $`J`, the complex
+  orientation of a direct sum is the direct sum of the complex orientations, and the sign
+  $`(-1)^{\dim \operatorname{coker} A_+ \cdot \dim \operatorname{coker} A_-}` normalizing the
+  splitting is $`1` because complex cokernels are even-dimensional.
+* *Canonical orientations split.* Let $`B` differ from $`A` by a compact operator and intertwine the
+  involutions too. The canonical orientation of $`\det B`, the complex orientation of $`A`
+  transported along the segment $`A + t(B - A)`
+  ({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`), corresponds to the tensor
+  product of the canonical orientations of $`\det B_+` and $`\det B_-`, built from $`A_+` and $`A_-`
+  ({forward (full := TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_eq_rayOfNeZero_detLineEigenspaceEquiv_symm)}`IsComplexLinearMap.canonicalDetLineOrientation_eq_rayOfNeZero_detLineEigenspaceEquiv_symm`).
+  The segment intertwines the involutions at every time and its restrictions are the segments from
+  $`A_+` to $`B_+` and from $`A_-` to $`B_-`, so this follows from the splitting of complex
+  orientations at time $`0` and of orientation transport along the segment
+  ({name}`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`).
+* *Determinant signs multiply.* Hence the determinant sign of the canonical orientation of $`B` is
+  the product of those of $`B_+` and $`B_-`
+  ({forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`). If $`B` is
+  bijective, so are $`B_+` and $`B_-`, and the trivializations given by bijectivity multiply
+  ({name}`ContinuousLinearMap.detLineEquivOfBijective_detLineEigenspaceEquiv_symm_tmul`); if not,
+  one of $`B_+` and $`B_-` is not bijective and both sides are $`0`.
+* *Exchanging the eigenspaces.* Isomorphisms $`g` and $`g'` of the source and the target that
+  commute with the almost complex structures, anticommute with the involutions and conjugate $`A'`
+  to $`A` and $`B'` to $`B` map the $`1`-eigenspaces onto the $`-1`-eigenspaces
+  ({name}`ContinuousLinearEquiv.restrictEigenspaceNeg`) and conjugate $`A'_+` to $`A_-` and $`B'_+`
+  to $`B_-`. By naturality of canonical orientations, the determinant sign of $`B_-` is that of
+  $`B'_+`
+  ({forward (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq)}`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq`).
+  So the determinant sign of $`B` is the product of the determinant signs of the invariant parts
+  $`B_+` and $`B'_+` ({forward}`TauCeti.IsComplexLinearMap.restrictEigenspaceOneDetLineSign`,
+  {forward (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul_of_anticomm)}`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul_of_anticomm`).
+* *Identifying the invariant part.* Injective maps $`P` and $`Q` from other spaces onto the
+  $`1`-eigenspaces, commuting with the almost complex structures and conjugating $`A_0` to $`A` and
+  $`B_0` to $`B`, are isomorphisms onto the eigenspaces by the open mapping theorem and identify
+  $`B_+` with $`B_0`. By naturality of canonical orientations
+  ({name}`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`), the determinant
+  sign of $`B_+` is that of $`B_0`
+  ({forward (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq)}`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`).
+  On a covering space the pullbacks of sections are such maps, onto the sections invariant under the
   deck transformations.
 
-In Taubes's count of pseudoholomorphic curves a square-zero torus `C` is labelled by the
-determinant signs of its normal operator twisted by the sign characters of `C`, each sign being
+In Taubes's count of pseudoholomorphic curves a square-zero torus $`C` is labelled by the
+determinant signs of its normal operator twisted by the sign characters of $`C`, each sign being
 that of the canonical orientation, built from the complex-linear part of the operator. On the
-double cover of `C` cut out by a sign character, the deck transformation is an involution
-commuting with the normal operator of the cover and with multiplication by `i`, and its
-eigenspaces are the sections twisted by two sign characters of `C`. With the deck transformation
+double cover of $`C` cut out by a sign character, the deck transformation is an involution
+commuting with the normal operator of the cover and with multiplication by $`i`, and its
+eigenspaces are the sections twisted by two sign characters of $`C`. With the deck transformation
 as the involution, the product formula is the algebraic input for comparing the determinant sign
-on the cover with the product of the two twisted determinant signs on `C`, and multiplication by
+on the cover with the product of the two twisted determinant signs on $`C`, and multiplication by
 the phase frame of the covering sign character, which changes sign under the deck transformation,
 exchanges the two eigenspaces.
 
 ## Main definitions
 
-* `TauCeti.IsComplexLinearMap.restrictEigenspaceOneDetLineSign`: the determinant sign of the
-  canonical orientation of the restriction of an operator to the `1`-eigenspaces.
+* {forward}`TauCeti.IsComplexLinearMap.restrictEigenspaceOneDetLineSign`: the determinant sign of
+  the canonical orientation of the restriction of an operator to the $`1`-eigenspaces.
 
 ## Main results
 
-* `TauCeti.isComplexLinearMap_restrictEigenspace_ofEigenspace`: an operator intertwining maps
-  that square to `-1` on eigenspaces restricts to a complex-linear map between them.
-* `TauCeti.IsComplexLinearMap.isComplexPositiveDetLine_detLineEigenspaceEquiv_symm_tmul`: complex
-  orientations split along the eigenspaces.
-* `IsComplexLinearMap.canonicalDetLineOrientation_eq_rayOfNeZero_detLineEigenspaceEquiv_symm`:
+* {forward}`TauCeti.isComplexLinearMap_restrictEigenspace_ofEigenspace`: an operator intertwining
+  maps that square to $`-1` on eigenspaces restricts to a complex-linear map between them.
+* {forward}`TauCeti.IsComplexLinearMap.isComplexPositiveDetLine_detLineEigenspaceEquiv_symm_tmul`:
+  complex orientations split along the eigenspaces.
+* {forward (full := TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_eq_rayOfNeZero_detLineEigenspaceEquiv_symm)}`IsComplexLinearMap.canonicalDetLineOrientation_eq_rayOfNeZero_detLineEigenspaceEquiv_symm`:
   canonical orientations split along the eigenspaces.
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`: the determinant
-  sign of the canonical orientation is the product of those of the restrictions.
-* `IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq`:
-  isomorphisms commuting with the complex structures and anticommuting with the involutions
-  identify the sign on the `-1`-eigenspaces of one operator with the sign on the `1`-eigenspaces of
-  the conjugate operator.
-* `IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul_of_anticomm`: the determinant
-  sign is the product of the signs of the invariant parts of the operator and of its conjugate.
-* `IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`: injective
-  maps onto the `1`-eigenspaces identify the sign on them with the sign of the conjugate operator.
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`: the
+  determinant sign of the canonical orientation is the product of those of the restrictions.
+* {forward (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq)}`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq`:
+  isomorphisms commuting with the complex structures and anticommuting with the involutions identify
+  the sign on the $`-1`-eigenspaces of one operator with the sign on the $`1`-eigenspaces of the
+  conjugate operator.
+* {forward (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul_of_anticomm)}`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul_of_anticomm`:
+  the determinant sign is the product of the signs of the invariant parts of the operator and of its
+  conjugate.
+* {forward (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq)}`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`:
+  injective maps onto the $`1`-eigenspaces identify the sign on them with the sign of the conjugate
+  operator.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 3.1 and Appendix A.2 (orientations of determinant
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 3.1 and Appendix A.2 (orientations of determinant
   lines through the complex-linear part).
 -/
 
@@ -129,9 +134,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 /-! ### Operators between eigenspaces -/
 
-/-- An operator `A` intertwining almost complex structures `J` and `J'`, and continuous linear
-endomorphisms `σE` and `σF` commuting with them, restricts to an operator between the
-`μ`-eigenspaces intertwining the restrictions of `J` and `J'`. -/
+/-- An operator {lean}`A` intertwining almost complex structures {lean}`J` and {lean}`J'`, and
+continuous linear endomorphisms {lean}`σE` and {lean}`σF` commuting with them, restricts to an
+operator between the {lean}`μ`-eigenspaces intertwining the restrictions of {lean}`J` and
+{lean}`J'`. -/
 theorem IsComplexLinearMap.restrictEigenspace {A : E →L[ℝ] F}
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hJE : ∀ x, σE (J x) = J (σE x))
     (hJF : ∀ y, σF (J' y) = J' (σF y)) (hAσ : A.comp σE = σF.comp A) (μ : ℝ) :
@@ -142,10 +148,11 @@ theorem IsComplexLinearMap.restrictEigenspace {A : E →L[ℝ] F}
   (isComplexLinearMap_iff_apply _ _ _).2 fun x ↦ Subtype.ext <| by
     simpa using (isComplexLinearMap_iff_apply _ _ _).1 hA x
 
-/-- An operator `C` intertwining continuous linear endomorphisms `σE`, `σF` and `KE`, `KF`, where
-`K` commutes with `σ` and squares to `-1` on the `μ`-eigenspace, restricts to a complex-linear map
-between the `μ`-eigenspaces for the almost complex structures induced there by `KE` and `KF`
-(`TauCeti.AlmostComplexStructure.ofEigenspace`). -/
+/-- An operator {lean}`C` intertwining continuous linear endomorphisms {lean}`σE`, {lean}`σF` and
+{lean}`KE`, {lean}`KF`, where $`K` commutes with $`\sigma` and squares to $`-1` on the
+{lean}`μ`-eigenspace, restricts to a complex-linear map between the {lean}`μ`-eigenspaces for the
+almost complex structures induced there by {lean}`KE` and {lean}`KF`
+({name}`TauCeti.AlmostComplexStructure.ofEigenspace`). -/
 theorem isComplexLinearMap_restrictEigenspace_ofEigenspace {KE : E →L[ℝ] E} {KF : F →L[ℝ] F}
     (hKσE : ∀ x, σE (KE x) = KE (σE x)) (hKσF : ∀ y, σF (KF y) = KF (σF y)) (μ : ℝ)
     (hKE : ∀ x, σE x = μ • x → KE (KE x) = -x) (hKF : ∀ y, σF y = μ • y → KF (KF y) = -y)
@@ -166,12 +173,13 @@ section Complex
 variable (hσE : Function.Involutive σE) (hσF : Function.Involutive σF)
   (hJE : ∀ x, σE (J x) = J (σE x)) (hJF : ∀ y, σF (J' y) = J' (σF y))
 
-/-- **Complex orientations split along the eigenspaces.** Let `A` be an operator intertwining the
-almost complex structures `J` and `J'` and the involutions `σE` and `σF`, which commute with `J`
-and `J'`, such that the restrictions `A₊` and `A₋` of `A` to the `1`- and `-1`-eigenspaces have
-finite-dimensional kernels and cokernels. If `z` and `z'` are complex positive elements of the
-determinant lines of `A₊` and `A₋`, then the element of the determinant line of `A` corresponding
-to `z ⊗ z'` (`ContinuousLinearMap.detLineEigenspaceEquiv`) is complex positive. -/
+/-- *Complex orientations split along the eigenspaces.* Let {lean}`A` be an operator intertwining
+the almost complex structures {lean}`J` and {lean}`J'` and the involutions {lean}`σE` and
+{lean}`σF`, which commute with {lean}`J` and {lean}`J'`, such that the restrictions $`A_+` and
+$`A_-` of {lean}`A` to the $`1`- and $`-1`-eigenspaces have finite-dimensional kernels and
+cokernels. If {lean}`z` and {lean}`z'` are complex positive elements of the determinant lines of
+$`A_+` and $`A_-`, then the element of the determinant line of {lean}`A` corresponding to
+$`z \otimes z'` ({name}`ContinuousLinearMap.detLineEigenspaceEquiv`) is complex positive. -/
 theorem IsComplexLinearMap.isComplexPositiveDetLine_detLineEigenspaceEquiv_symm_tmul
     {A : E →L[ℝ] F} (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAσ : A.comp σE = σF.comp A)
     [FiniteDimensional ℝ (A.restrictEigenspace hAσ 1).ker]
@@ -246,13 +254,14 @@ theorem IsComplexLinearMap.isComplexPositiveDetLine_detLineEigenspaceEquiv_symm_
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **Canonical orientations split along the eigenspaces.** Let `A` be a Fredholm operator
-intertwining the almost complex structures `J` and `J'`, and `B` an operator with `B - A`
-compact, both intertwining the involutions `σE` and `σF`, which commute with `J` and `J'`. If `u`
-and `u'` lie in the canonical orientations of the restrictions `B₊` and `B₋` of `B` to the `1`- and
-`-1`-eigenspaces, built from the restrictions `A₊` and `A₋` of `A`, then the canonical orientation
-of `B` is that of the element of `det B` corresponding to `u ⊗ u'`
-(`ContinuousLinearMap.detLineEigenspaceEquiv`). -/
+/-- *Canonical orientations split along the eigenspaces.* Let {lean}`A` be a Fredholm operator
+intertwining the almost complex structures {lean}`J` and {lean}`J'`, and {lean}`B` an operator with
+$`B - A` compact, both intertwining the involutions {lean}`σE` and {lean}`σF`, which commute with
+{lean}`J` and {lean}`J'`. If {lean}`u` and {lean}`u'` lie in the canonical orientations of the
+restrictions $`B_+` and $`B_-` of {lean}`B` to the $`1`- and $`-1`-eigenspaces, built from the
+restrictions $`A_+` and $`A_-` of {lean}`A`, then the canonical orientation of {lean}`B` is that of
+the element of $`\det B` corresponding to $`u \otimes u'`
+({name}`ContinuousLinearMap.detLineEigenspaceEquiv`). -/
 theorem IsComplexLinearMap.canonicalDetLineOrientation_eq_rayOfNeZero_detLineEigenspaceEquiv_symm
     {A B : E →L[ℝ] F} (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hAσ : A.comp σE = σF.comp A)
@@ -321,12 +330,13 @@ theorem IsComplexLinearMap.canonicalDetLineOrientation_eq_rayOfNeZero_detLineEig
   -- Reading `u` and `u'` at `P 1` and back is the identity.
   simp only [LinearMap.detLineCongrOfEq_apply_detLineCongrOfEq]
 
-/-- **Determinant signs multiply along the eigenspaces.** Let `A` be a Fredholm operator
-intertwining the almost complex structures `J` and `J'`, and `B` an operator with `B - A`
-compact, both intertwining the involutions `σE` and `σF`, which commute with `J` and `J'`. The
-determinant sign (`Module.Ray.detLineSign`) of the canonical orientation of `B` is the product of
-the determinant signs of the canonical orientations of its restrictions `B₊` and `B₋` to the `1`-
-and `-1`-eigenspaces, built from the restrictions of `A`. -/
+/-- *Determinant signs multiply along the eigenspaces.* Let {lean}`A` be a Fredholm operator
+intertwining the almost complex structures {lean}`J` and {lean}`J'`, and {lean}`B` an operator with
+$`B - A` compact, both intertwining the involutions {lean}`σE` and {lean}`σF`, which commute with
+{lean}`J` and {lean}`J'`. The determinant sign ({name}`Module.Ray.detLineSign`) of the canonical
+orientation of {lean}`B` is the product of the determinant signs of the canonical orientations of
+its restrictions $`B_+` and $`B_-` to the $`1`- and $`-1`-eigenspaces, built from the restrictions
+of {lean}`A`. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul
     {A B : E →L[ℝ] F} (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hAσ : A.comp σE = σF.comp A)
@@ -367,23 +377,25 @@ theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul
     · rw [Module.Ray.detLineSign_of_not_bijective h, zero_mul]
     · rw [Module.Ray.detLineSign_of_not_bijective h, mul_zero]
 
-/-- **The sign on the `-1`-eigenspaces as a sign on the `1`-eigenspaces.** Let `A` and `A'` be
-Fredholm operators intertwining the almost complex structures `J` and `J'`, and `B`, `B'`
-operators with `B - A` and `B' - A'` compact, all four intertwining the involutions `σE` and `σF`,
-which commute with `J` and `J'`. Let `g` and `g'` be isomorphisms commuting with `J` and `J'` and
-anticommuting with the involutions, `σE ∘ g = -(g ∘ σE)` and `σF ∘ g' = -(g' ∘ σF)`, which conjugate
-`A'` to `A` and `B'` to `B`. Then the determinant sign of the canonical orientation of the
-restriction of `B` to the `-1`-eigenspaces equals that of the restriction of `B'` to the
-`1`-eigenspaces, both built from the restrictions of `A` and `A'`: `g` and `g'` map the
-`1`-eigenspaces onto the `-1`-eigenspaces (`ContinuousLinearEquiv.restrictEigenspaceNeg`) and
-conjugate the restrictions, and canonical orientations are natural
-(`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`).
+/-- *The sign on the $`-1`-eigenspaces as a sign on the $`1`-eigenspaces.* Let {lean}`A` and
+{lean}`A'` be Fredholm operators intertwining the almost complex structures {lean}`J` and
+{lean}`J'`, and {lean}`B`, {lean}`B'` operators with $`B - A` and $`B' - A'` compact, all four
+intertwining the involutions {lean}`σE` and {lean}`σF`, which commute with {lean}`J` and {lean}`J'`.
+Let {lean}`g` and {lean}`g'` be isomorphisms commuting with {lean}`J` and {lean}`J'` and
+anticommuting with the involutions, {lean}`σE ∘ g = -(g ∘ σE)` and {lean}`σF ∘ g' = -(g' ∘ σF)`,
+which conjugate {lean}`A'` to {lean}`A` and {lean}`B'` to {lean}`B`. Then the determinant sign of
+the canonical orientation of the restriction of {lean}`B` to the $`-1`-eigenspaces equals that of
+the restriction of {lean}`B'` to the $`1`-eigenspaces, both built from the restrictions of {lean}`A`
+and {lean}`A'`: {lean}`g` and {lean}`g'` map the $`1`-eigenspaces onto the $`-1`-eigenspaces
+({name}`ContinuousLinearEquiv.restrictEigenspaceNeg`) and conjugate the restrictions, and canonical
+orientations are natural
+({name}`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`).
 
-On the double cover of a torus, with the deck transformation as the involution and multiplication
-by the phase frame of the covering sign character as `g` and `g'`, this identifies the sign of the
-`-1`-eigenspace factor in
-`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul` with the sign of the
-`1`-eigenspace factor of the operator in that frame. -/
+On the double cover of a torus, with the deck transformation as the involution and multiplication by
+the phase frame of the covering sign character as {lean}`g` and {lean}`g'`, this identifies the sign
+of the $`-1`-eigenspace factor in
+{name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul` with the sign of
+the $`1`-eigenspace factor of the operator in that frame. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq
     {A B A' B' : E →L[ℝ] F} (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hAσ : A.comp σE = σF.comp A)
@@ -413,11 +425,12 @@ theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigen
     (restrictEigenspace_comp_restrictEigenspaceNeg hB'σ hBσ hg hg' hBg 1)
   rw [← key, Module.Ray.detLineSign_map_detLineCongr]
 
-/-- The **determinant sign of the invariant part** of an operator commuting with involutions. Let
-`A` be a Fredholm operator intertwining the almost complex structures `J` and `J'`, and `B` an
-operator with `B - A` compact, both intertwining the involutions `σE` and `σF`, which commute with
-`J` and `J'`. This is the determinant sign (`Module.Ray.detLineSign`) of the canonical orientation
-of the restriction `B₊` of `B` to the `1`-eigenspaces, built from the restriction `A₊` of `A`. -/
+/-- The *determinant sign of the invariant part* of an operator commuting with involutions. Let
+{lean}`A` be a Fredholm operator intertwining the almost complex structures {lean}`J` and
+{lean}`J'`, and {lean}`B` an operator with $`B - A` compact, both intertwining the involutions
+{lean}`σE` and {lean}`σF`, which commute with {lean}`J` and {lean}`J'`. This is the determinant sign
+({name}`Module.Ray.detLineSign`) of the canonical orientation of the restriction $`B_+` of {lean}`B`
+to the $`1`-eigenspaces, built from the restriction $`A_+` of {lean}`A`. -/
 def IsComplexLinearMap.restrictEigenspaceOneDetLineSign {A B : E →L[ℝ] F}
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hAσ : A.comp σE = σF.comp A)
@@ -435,20 +448,22 @@ theorem IsComplexLinearMap.restrictEigenspaceOneDetLineSign_def {A B : E →L[�
         (hK.restrictEigenspace_sub hAσ hBσ 1)).detLineSign :=
   (rfl)
 
-/-- **Determinant signs on a double cover.** Let `A` and `A'` be Fredholm operators intertwining
-the almost complex structures `J` and `J'`, and `B`, `B'` operators with `B - A` and `B' - A'`
-compact, all four intertwining the involutions `σE` and `σF`, which commute with `J` and `J'`. Let
-`g` and `g'` be isomorphisms commuting with `J` and `J'` and anticommuting with the involutions,
-which conjugate `A'` to `A` and `B'` to `B`. Then the determinant sign of the canonical orientation
-of `B` is the product of the determinant signs of the invariant parts `B₊` and `B'₊`
-(`TauCeti.IsComplexLinearMap.restrictEigenspaceOneDetLineSign`).
+/-- *Determinant signs on a double cover.* Let {lean}`A` and {lean}`A'` be Fredholm operators
+intertwining the almost complex structures {lean}`J` and {lean}`J'`, and {lean}`B`, {lean}`B'`
+operators with $`B - A` and $`B' - A'` compact, all four intertwining the involutions {lean}`σE` and
+{lean}`σF`, which commute with {lean}`J` and {lean}`J'`. Let {lean}`g` and {lean}`g'` be
+isomorphisms commuting with {lean}`J` and {lean}`J'` and anticommuting with the involutions, which
+conjugate {lean}`A'` to {lean}`A` and {lean}`B'` to {lean}`B`. Then the determinant sign of the
+canonical orientation of {lean}`B` is the product of the determinant signs of the invariant parts
+$`B_+` and $`B'_+` ({name}`TauCeti.IsComplexLinearMap.restrictEigenspaceOneDetLineSign`).
 
 This combines the splitting of the sign along the eigenspaces
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`) with the
-identification of the `-1`-eigenspace factor of `B` with the `1`-eigenspace factor of `B'`
-(`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq`). On a
-double cover with deck involution `σ`, and `g`, `g'` multiplication by a frame that changes sign
-under `σ`, the invariant parts are operators on the base. -/
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`) with the
+identification of the $`-1`-eigenspace factor of {lean}`B` with the $`1`-eigenspace factor of
+{lean}`B'`
+({name}`IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq`).
+On a double cover with deck involution $`\sigma`, and {lean}`g`, {lean}`g'` multiplication by a
+frame that changes sign under $`\sigma`, the invariant parts are operators on the base. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul_of_anticomm
     {A B A' B' : E →L[ℝ] F} (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hAσ : A.comp σE = σF.comp A)
@@ -467,14 +482,16 @@ theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul_of_ant
     hA.detLineSign_canonicalDetLineOrientation_eq_mul hσE hσF hJE hJF hAF hK hAσ hBσ,
     hA.detLineSign_canonicalDetLineOrientation_restrictEigenspace_neg_one_eq hσE hσF hJE hJF hAF
       hK hAσ hBσ hA' hA'F hK' hA'σ hB'σ hg hg' hgJ hg'J hAg hBg]
-/-- **The sign on the `1`-eigenspaces as the sign of a conjugate operator.** Let `A` be a Fredholm
-operator intertwining the almost complex structures `J` and `J'`, and `B` an operator with `B - A`
-compact, both intertwining the involutions `σE` and `σF`, which commute with `J` and `J'`. Let
-`A₀` and `B₀` be operators between other spaces with the same properties for almost complex
-structures `J₀` and `J₀'`, and let `P` and `Q` be injective maps onto the `1`-eigenspaces of `σE`
-and `σF`, commuting with the almost complex structures, which conjugate `A₀` to `A` and `B₀` to
-`B`. Then the determinant sign of the canonical orientation of the restriction of `B` to the
-`1`-eigenspaces, built from the restriction of `A`, equals that of `B₀`.
+/-- *The sign on the $`1`-eigenspaces as the sign of a conjugate operator.* Let {lean}`A` be a
+Fredholm operator intertwining the almost complex structures {lean}`J` and {lean}`J'`, and {lean}`B`
+an operator with $`B - A` compact, both intertwining the involutions {lean}`σE` and {lean}`σF`,
+which commute with {lean}`J` and {lean}`J'`. Let {lean}`A₀` and {lean}`B₀` be operators between
+other spaces with the same properties for almost complex structures {lean}`J₀` and {lean}`J₀'`, and
+let {lean}`P` and {lean}`Q` be injective maps onto the $`1`-eigenspaces of {lean}`σE` and
+{lean}`σF`, commuting with the almost complex structures, which conjugate {lean}`A₀` to {lean}`A`
+and {lean}`B₀` to {lean}`B`. Then the determinant sign of the canonical orientation of the
+restriction of {lean}`B` to the $`1`-eigenspaces, built from the restriction of {lean}`A`, equals
+that of {lean}`B₀`.
 
 On a finite cover with the deck transformation as the involution, the pullbacks of sections and
 of forms are such maps, and this identifies the sign on the invariant sections with the sign of

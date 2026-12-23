@@ -9,28 +9,32 @@ public import TauCeti.Analysis.HeisenbergModel.Fock.Basic
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting unitary actions on matrix Fock space
 
-For signs `ε` on rows and `ε'` on columns, the action `x ↦ h x g⁻¹` preserves the
-Hermitian form with signs `ε r * ε' c`. Pulling back the Weil representation along this
-homomorphism gives commuting actions on matrix Fock space. Multiplying by arbitrary integral
-powers of the two determinants preserves the bounded positive definite sesquilinear form.
-We prove joint continuity, the Heisenberg intertwining law, and an operator bound in terms of
-the two unitary matrices, with exponent the number of entries. When the right factor of a
-Kronecker product does not mix its signs, the determinant of the negative block of the product
-is a product of powers of the determinants of the sign blocks of the two factors
-(`TauCeti.Fock.det_negBlock_kronecker_of_signBlocks`); this computes the multiplier of the pair.
+For signs $`\varepsilon` on rows and $`\varepsilon'` on columns, the action $`x \mapsto h x g^{-1}`
+preserves the Hermitian form with signs $`\varepsilon(r) \cdot \varepsilon'(c)`. Pulling back the
+Weil representation along this homomorphism gives commuting actions on matrix Fock space.
+Multiplying by arbitrary integral powers of the two determinants preserves the bounded positive
+definite sesquilinear form. We prove joint continuity, the Heisenberg intertwining law, and an
+operator bound in terms of the two unitary matrices, with exponent the number of entries. When the
+right factor of a Kronecker product does not mix its signs, the determinant of the negative block of
+the product is a product of powers of the determinants of the sign blocks of the two factors
+({forward}`TauCeti.Fock.det_negBlock_kronecker_of_signBlocks`); this computes the multiplier of the
+pair.
 
 These are the continuous group actions underlying the oscillator representation; no
 infinitesimal action or assertion about harmonic vectors is made here.
 
 ## References
 
-* M. Kashiwara, M. Vergne, *On the Segal–Shale–Weil representations and harmonic polynomials*,
+* M. Kashiwara, M. Vergne, _On the Segal–Shale–Weil representations and harmonic polynomials_,
   Invent. Math. 44 (1978), 1–48.
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535–552.
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535–552.
 -/
 
 public noncomputable section
@@ -52,7 +56,7 @@ theorem signMatrix_pairSigns :
 
 variable [Fintype R] [Fintype C]
 
-/-- The action of a unitary pair on matrix entries: `x ↦ h x g⁻¹`. -/
+/-- The action of a unitary pair on matrix entries: $`x \mapsto h x g^{-1}`. -/
 def pairHom : unitaryGroup ε × unitaryGroup ε' →* unitaryGroup (pairSigns ε ε') :=
   (MulEquiv.subgroupCongr (congrArg Matrix.unitaryGroupOf (by
     rw [signMatrix_pairSigns, signMatrix_eq_diagonal ε', diagonal_transpose]))).toMonoidHom.comp
@@ -100,10 +104,10 @@ theorem continuous_pairHom : Continuous (pairHom ε ε') := by
       continuous_fst).matrix_elem _ _).mul
       (((Units.continuous_coe_inv.comp continuous_subtypeVal).comp continuous_snd).matrix_elem _ _)
 
-/-- If `B` does not mix the signs of `ε'`, the negative block of `A ⊗ₖ B` for the signs
-`(r, c) ↦ ε r * ε' c` has determinant
-`∏_σ det(A|_{-σ})^{#{c : ε' c = σ}} * det(B|_σ)^{#{r : ε r = -σ}}`, where `M|_σ` is the block of
-sign `σ`. -/
+/-- If {lean}`B` does not mix the signs of {lean}`ε'`, the negative block of {lean}`A ⊗ₖ B` for the
+signs {lean}`fun ((r, c) : R × C) => ε r * ε' c` has determinant
+$`\prod_{\sigma} \det(A|_{-\sigma})^{\#\{c : \varepsilon'(c) = \sigma\}} \cdot \det(B|_{\sigma})^{\#\{r : \varepsilon(r) = -\sigma\}}`,
+where $`M|_{\sigma}` is the block of sign $`\sigma`. -/
 theorem det_negBlock_kronecker_of_signBlocks (A : Matrix R R ℂ) (B : Matrix C C ℂ)
     (hB : ∀ i j, ε' i ≠ ε' j → B i j = 0) :
     (negBlock (pairSigns ε ε') (A ⊗ₖ B)).det = ∏ σ : ℤˣ,
@@ -141,7 +145,7 @@ def pairCharacter (γ γ' : ℤ) : unitaryGroup ε × unitaryGroup ε' →* ℂ�
   map_mul' p q := by simp [mul_zpow, mul_left_comm, mul_assoc]
 
 -- Not `@[simp]`, so that the simplifier can still apply `norm_pairCharacter`.
-/-- The determinant character evaluates to `det h ^ γ * det g ^ γ'`. -/
+/-- The determinant character evaluates to $`\det(h)^{\gamma} \cdot \det(g)^{\gamma'}`. -/
 theorem pairCharacter_apply (γ γ' : ℤ) (p : unitaryGroup ε × unitaryGroup ε') :
     pairCharacter ε ε' γ γ' p = (p.1 : GL R ℂ).det ^ γ * (p.2 : GL C ℂ).det ^ γ' := (rfl)
 
@@ -191,7 +195,7 @@ theorem pairWeil_def (γ γ' : ℤ) (p : unitaryGroup ε × unitaryGroup ε') :
 
 -- Not `@[simp]`, so that the simplifier can still apply `innerSL_pairWeil`.
 /-- The twisted action on a vector is the determinant character times the Weil action of
-`h x g⁻¹`. -/
+$`h x g^{-1}`. -/
 theorem pairWeil_apply (γ γ' : ℤ) (p : unitaryGroup ε × unitaryGroup ε')
     (v : FockSpace (pairSigns ε ε')) :
     pairWeil ε ε' γ γ' p v =
@@ -217,7 +221,7 @@ theorem continuous_pairWeil (γ γ' : ℤ) :
     ((continuous_weilRep (ε := pairSigns ε ε')).comp
       (((continuous_pairHom ε ε').comp continuous_fst).prodMk continuous_snd)))
 
-/-- The pair action carries a Heisenberg translation to the translation of `h x g⁻¹`. -/
+/-- The pair action carries a Heisenberg translation to the translation of $`h x g^{-1}`. -/
 theorem pairWeil_heisenbergRep (γ γ' : ℤ) (p : unitaryGroup ε × unitaryGroup ε')
     (x : R × C → ℂ) (v : FockSpace (pairSigns ε ε')) :
     pairWeil ε ε' γ γ' p (ReproducingModel.heisenbergRep x v) =

@@ -8,54 +8,63 @@ module
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus.Little
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.Analysis.InnerProductSpace.Euclidean.IntegerPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lacunary Fourier series in the periodic Besov spaces
 
-A **lacunary** Fourier series on the torus `𝕋ᵈ` has its frequencies on a sequence of lattice points
-`ν j` with `‖ν j‖ = 2^j`, one in each dyadic shell. If the bump function `φ` has `1 ≤ φ.rIn` and
-`φ.rOut ≤ 2`, the piece `ψⱼ` of its Littlewood–Paley partition equals `1` at the frequencies of norm
-`2^j` and vanishes at the other dyadic frequencies
-(`ContDiffBump.inhomogeneousLittlewoodPaley_eq_ite_of_norm_eq_two_pow`). So the `j`-th block of a
-formal Fourier series `c` supported on the `ν j` is the single monomial `c(ν j) e_{ν j}`
-(`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_eq_smul_mFourierLp`), of `Lᵖ` norm `‖c(ν j)‖`
-for every `1 ≤ p ≤ ∞`. Its periodic Besov norms are therefore computed exactly by the coefficients:
+A *lacunary* Fourier series on the torus $`\mathbb{T}^d` has its frequencies on a sequence of
+lattice points $`\nu j` with $`\|\nu j\| = 2^j`, one in each dyadic shell. If the bump function
+$`\varphi` has inner radius {name}`ContDiffBump.rIn` at least $`1` and outer radius
+{name}`ContDiffBump.rOut` at most $`2`, the piece $`\psi_j` of its Littlewood–Paley partition equals
+$`1` at the frequencies of norm $`2^j` and vanishes at the other dyadic frequencies
+({name}`ContDiffBump.inhomogeneousLittlewoodPaley_eq_ite_of_norm_eq_two_pow`). So the $`j`-th block
+of a formal Fourier series $`c` supported on the $`\nu j` is the single monomial
+$`c(\nu j) e_{\nu j}` ({forward}`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_eq_smul_mFourierLp`),
+of $`L^p` norm $`\|c(\nu j)\|` for every $`1 \le p \le \infty`. Its periodic Besov norms are
+therefore computed exactly by the coefficients:
 
-`‖c‖_{B^s_{p,q}} = ‖(2^{js} ‖c(ν j)‖)ⱼ‖_{ℓ^q}`,
+$`\|c\|_{B^s_{p,q}} = \|(2^{js} \|c(\nu j)\|)_j\|_{\ell^q}`,
 
-and it lies in the little space `b^s_{p,∞}(𝕋ᵈ)` exactly when `2^{js} ‖c(ν j)‖ → 0`.
+and it lies in the little space $`b^s_{p,\infty}(\mathbb{T}^d)` exactly when
+$`2^{js} \|c(\nu j)\| \to 0`.
 
 This makes lacunary series the standard test functions of the Besov scale. With the coefficients
-`2^{-js}` along a coordinate axis every weighted block equals `1`: the series has norm `1` in
-`B^s_{p,∞}(𝕋ᵈ)` and is at distance `1` from the little space, the closure of the trigonometric
-polynomials (`TauCeti.UnitAddTorus.BesovSpace.exists_norm_eq_one_infDist_littleBesov_eq_one`).
-Hence, for every bump function, every `s` and every `1 ≤ p ≤ ∞`, the trigonometric polynomials
-are not dense in `B^s_{p,∞}(𝕋ᵈ)` in positive dimension
-(`TauCeti.UnitAddTorus.BesovSpace.littleBesov_ne_top`), even at `p = 2`. This is the periodic
-counterpart of `TauCeti.BesovSpace.littleBesov_ne_top` on `ℝⁿ`.
+$`2^{-js}` along a coordinate axis every weighted block equals $`1`: the series has norm $`1` in
+$`B^s_{p,\infty}(\mathbb{T}^d)` and is at distance $`1` from the little space, the closure of the
+trigonometric polynomials
+({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_eq_one_infDist_littleBesov_eq_one`). Hence,
+for every bump function, every $`s` and every $`1 \le p \le \infty`, the trigonometric polynomials
+are not dense in $`B^s_{p,\infty}(\mathbb{T}^d)` in positive dimension
+({forward}`TauCeti.UnitAddTorus.BesovSpace.littleBesov_ne_top`), even at $`p = 2`. This is the
+periodic counterpart of
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Little")}`TauCeti.BesovSpace.littleBesov_ne_top`
+on $`\mathbb{R}^n`.
 
 ## Main results
 
-* `TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_eq_smul_mFourierLp` and
-  `TauCeti.UnitAddTorus.norm_littlewoodPaleyBlockLp_eq_norm_apply`: the blocks of a lacunary
-  series are its monomials.
-* `TauCeti.UnitAddTorus.memBesov_iff_memℓp_of_support_subset_range` and
-  `TauCeti.UnitAddTorus.memBesov_extend_iff`: membership of a lacunary series in `B^s_{p,q}(𝕋ᵈ)`
-  is the condition `(2^{js} ‖c(ν j)‖)ⱼ ∈ ℓ^q`.
-* `TauCeti.UnitAddTorus.BesovSpace.norm_eq_ciSup_of_support_subset_range` and
-  `TauCeti.UnitAddTorus.BesovSpace.norm_eq_tsum_rpow_of_support_subset_range`: the norm of a
-  lacunary series.
-* `TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_iff_tendsto_of_support_subset_range`: a
-  lacunary series lies in `b^s_{p,∞}(𝕋ᵈ)` exactly when `2^{js} ‖c(ν j)‖ → 0`.
-* `TauCeti.UnitAddTorus.BesovSpace.exists_norm_eq_one_infDist_littleBesov_eq_one` and
-  `TauCeti.UnitAddTorus.BesovSpace.littleBesov_ne_top`: the little space is a proper closed
-  subspace of `B^s_{p,∞}(𝕋ᵈ)`.
+* {forward}`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_eq_smul_mFourierLp` and
+  {forward}`TauCeti.UnitAddTorus.norm_littlewoodPaleyBlockLp_eq_norm_apply`: the blocks of a
+  lacunary series are its monomials.
+* {forward}`TauCeti.UnitAddTorus.memBesov_iff_memℓp_of_support_subset_range` and
+  {forward}`TauCeti.UnitAddTorus.memBesov_extend_iff`: membership of a lacunary series in
+  $`B^s_{p,q}(\mathbb{T}^d)` is the condition $`(2^{js} \|c(\nu j)\|)_j \in \mathcal{l}^q`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.norm_eq_ciSup_of_support_subset_range` and
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.norm_eq_tsum_rpow_of_support_subset_range`: the norm of
+  a lacunary series.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_iff_tendsto_of_support_subset_range`: a
+  lacunary series lies in $`b^s_{p,\infty}(\mathbb{T}^d)` exactly when $`2^{js} \|c(\nu j)\| \to 0`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_eq_one_infDist_littleBesov_eq_one` and
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.littleBesov_ne_top`: the little space is a proper closed
+  subspace of $`B^s_{p,\infty}(\mathbb{T}^d)`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.3 (the closure of the smooth functions in
-  `B^s_{p,∞}`) and Chapter 9 (periodic spaces).
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.3 (the closure of the smooth functions in
+  $`B^s_{p,\infty}`) and Chapter 9 (periodic spaces).
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (periodic distributions and the periodic Besov spaces).
 -/
 
@@ -82,9 +91,9 @@ variable {φ : ContDiffBump (0 : EuclideanSpace ℝ d)} {ν : ℕ → d → ℤ}
 
 /-! ### The blocks of a lacunary series -/
 
-/-- **The blocks of a lacunary series.** If `1 ≤ φ.rIn`, `φ.rOut ≤ 2` and `‖ν j‖ = 2^j` for every
-`j`, the `j`-th block of a formal Fourier series supported on the frequencies `ν j` is the monomial
-`c(ν j) e_{ν j}`. -/
+/-- *The blocks of a lacunary series.* If {lean}`1 ≤ φ.rIn`, {lean}`φ.rOut ≤ 2` and
+{lean}`‖ν j‖ = 2^j` for every {lean}`j`, the {lean}`j`-th block of a formal Fourier series supported
+on the frequencies {lean}`ν j` is the monomial $`c(\nu j) e_{\nu j}`. -/
 theorem littlewoodPaleyBlockLp_eq_smul_mFourierLp (hIn : 1 ≤ φ.rIn) (hOut : φ.rOut ≤ 2)
     (hν : ∀ j, ‖latticePoint (ν j)‖ = 2 ^ j) {c : (d → ℤ) → ℂ}
     (hc : Function.support c ⊆ Set.range ν) (j : ℕ) :
@@ -102,7 +111,8 @@ theorem littlewoodPaleyBlockLp_eq_smul_mFourierLp (hIn : 1 ≤ φ.rIn) (hOut : �
   · intro hj
     simp [inhomogeneousLittlewoodPaley_eq_zero_of_notMem j hj]
 
-/-- The `j`-th block of a lacunary series has `Lᵖ` norm `‖c(ν j)‖`, for every `1 ≤ p ≤ ∞`. -/
+/-- The {lean}`j`-th block of a lacunary series has $`L^p` norm $`\|c(\nu j)\|`, for every
+$`1 \le p \le \infty`. -/
 theorem norm_littlewoodPaleyBlockLp_eq_norm_apply (hIn : 1 ≤ φ.rIn) (hOut : φ.rOut ≤ 2)
     (hν : ∀ j, ‖latticePoint (ν j)‖ = 2 ^ j) {c : (d → ℤ) → ℂ}
     (hc : Function.support c ⊆ Set.range ν) (j : ℕ) :
@@ -110,17 +120,18 @@ theorem norm_littlewoodPaleyBlockLp_eq_norm_apply (hIn : 1 ≤ φ.rIn) (hOut : �
   rw [littlewoodPaleyBlockLp_eq_smul_mFourierLp hIn hOut hν hc, norm_smul, norm_mFourierLp,
     mul_one]
 
-/-- **Lacunary series in the periodic Besov spaces.** A formal Fourier series supported on the
-frequencies `ν j`, `‖ν j‖ = 2^j`, lies in `B^s_{p,q}(𝕋ᵈ)` exactly when its weighted coefficients
-`2^{js} ‖c(ν j)‖` form an `ℓ^q` sequence. -/
+/-- *Lacunary series in the periodic Besov spaces.* A formal Fourier series supported on the
+frequencies $`\nu j`, $`\|\nu j\| = 2^j`, lies in $`B^s_{p,q}(\mathbb{T}^d)` exactly when its
+weighted coefficients $`2^{js} \|c(\nu j)\|` form an $`\mathcal{l}^q` sequence. -/
 theorem memBesov_iff_memℓp_of_support_subset_range (hIn : 1 ≤ φ.rIn) (hOut : φ.rOut ≤ 2)
     (hν : ∀ j, ‖latticePoint (ν j)‖ = 2 ^ j) {c : (d → ℤ) → ℂ}
     (hc : Function.support c ⊆ Set.range ν) :
     MemBesov φ s p q c ↔ Memℓp (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * ‖c (ν j)‖) q := by
   simp only [memBesov_def, norm_littlewoodPaleyBlockLp_eq_norm_apply hIn hOut hν hc]
 
-/-- The lacunary series `∑ⱼ aⱼ e_{ν j}`, with coefficients `Function.extend ν a 0`, lies in
-`B^s_{p,q}(𝕋ᵈ)` exactly when `(2^{js} ‖aⱼ‖)ⱼ` is an `ℓ^q` sequence. -/
+/-- The lacunary series $`\sum_j a_j e_{\nu j}`, with coefficients {lean}`Function.extend ν a 0`,
+lies in $`B^s_{p,q}(\mathbb{T}^d)` exactly when $`(2^{js} \|a_j\|)_j` is an $`\mathcal{l}^q`
+sequence. -/
 theorem memBesov_extend_iff (hIn : 1 ≤ φ.rIn) (hOut : φ.rOut ≤ 2)
     (hν : ∀ j, ‖latticePoint (ν j)‖ = 2 ^ j) {a : ℕ → ℂ} :
     MemBesov φ s p q (Function.extend ν a 0) ↔
@@ -133,25 +144,26 @@ namespace BesovSpace
 
 variable [Fact (1 ≤ q)]
 
-/-- **The norm of a lacunary series.** For `u ∈ B^s_{p,∞}(𝕋ᵈ)` supported on the frequencies `ν j`,
-`‖ν j‖ = 2^j`, the norm is `‖u‖ = supⱼ 2^{js} ‖u(ν j)‖`. -/
+/-- *The norm of a lacunary series.* For $`u \in B^s_{p,\infty}(\mathbb{T}^d)` supported on the
+frequencies $`\nu j`, $`\|\nu j\| = 2^j`, the norm is $`\|u\| = \sup_j 2^{js} \|u(\nu j)\|`. -/
 theorem norm_eq_ciSup_of_support_subset_range (hIn : 1 ≤ φ.rIn) (hOut : φ.rOut ≤ 2)
     (hν : ∀ j, ‖latticePoint (ν j)‖ = 2 ^ j) {u : BesovSpace φ s p ∞}
     (hu : Function.support u.coeff ⊆ Set.range ν) :
     ‖u‖ = ⨆ j : ℕ, 2 ^ (s * j) * ‖u.coeff (ν j)‖ := by
   simp only [norm_eq_ciSup, norm_littlewoodPaleyBlockLp_eq_norm_apply hIn hOut hν hu]
 
-/-- **The norm of a lacunary series.** For `q < ∞` and `u ∈ B^s_{p,q}(𝕋ᵈ)` supported on the
-frequencies `ν j`, `‖ν j‖ = 2^j`, the norm is `‖u‖ = (∑ⱼ (2^{js} ‖u(ν j)‖)^q)^{1/q}`. -/
+/-- *The norm of a lacunary series.* For $`q < \infty` and $`u \in B^s_{p,q}(\mathbb{T}^d)`
+supported on the frequencies $`\nu j`, $`\|\nu j\| = 2^j`, the norm is
+$`\|u\| = (\sum_j (2^{js} \|u(\nu j)\|)^q)^{1/q}`. -/
 theorem norm_eq_tsum_rpow_of_support_subset_range (hIn : 1 ≤ φ.rIn) (hOut : φ.rOut ≤ 2)
     (hν : ∀ j, ‖latticePoint (ν j)‖ = 2 ^ j) (hq : q ≠ ∞) {u : BesovSpace φ s p q}
     (hu : Function.support u.coeff ⊆ Set.range ν) :
     ‖u‖ = (∑' j : ℕ, (2 ^ (s * j) * ‖u.coeff (ν j)‖) ^ q.toReal) ^ (1 / q.toReal) := by
   simp only [norm_eq_tsum_rpow hq, norm_littlewoodPaleyBlockLp_eq_norm_apply hIn hOut hν hu]
 
-/-- **Lacunary series in the little space.** An element of `B^s_{p,∞}(𝕋ᵈ)` supported on the
-frequencies `ν j`, `‖ν j‖ = 2^j`, lies in `b^s_{p,∞}(𝕋ᵈ)` exactly when its weighted coefficients
-`2^{js} ‖u(ν j)‖` tend to `0`. -/
+/-- *Lacunary series in the little space.* An element of $`B^s_{p,\infty}(\mathbb{T}^d)` supported
+on the frequencies $`\nu j`, $`\|\nu j\| = 2^j`, lies in $`b^s_{p,\infty}(\mathbb{T}^d)` exactly
+when its weighted coefficients $`2^{js} \|u(\nu j)\|` tend to $`0`. -/
 theorem mem_littleBesov_iff_tendsto_of_support_subset_range (hIn : 1 ≤ φ.rIn)
     (hOut : φ.rOut ≤ 2) (hν : ∀ j, ‖latticePoint (ν j)‖ = 2 ^ j) {u : BesovSpace φ s p ∞}
     (hu : Function.support u.coeff ⊆ Set.range ν) :
@@ -161,10 +173,11 @@ theorem mem_littleBesov_iff_tendsto_of_support_subset_range (hIn : 1 ≤ φ.rIn)
 
 /-! ### The little space is a proper subspace -/
 
-/-- **A lacunary series far from the little space.** If `1 ≤ φ.rIn` and `φ.rOut ≤ 2`, the
-lacunary series `∑ⱼ 2^{-js} e_{2^j eᵢ}` along a coordinate axis has all its weighted blocks equal to
-`1`. It has norm `1` in `B^s_{p,∞}(𝕋ᵈ)` and lies at distance `1` from the little space
-`b^s_{p,∞}(𝕋ᵈ)`, so at distance at least `1` from every trigonometric polynomial. -/
+/-- *A lacunary series far from the little space.* If {lean}`1 ≤ φ.rIn` and {lean}`φ.rOut ≤ 2`, the
+lacunary series $`\sum_j 2^{-js} e_{2^j e_i}` along a coordinate axis has all its weighted blocks
+equal to $`1`. It has norm $`1` in $`B^s_{p,\infty}(\mathbb{T}^d)` and lies at distance $`1` from
+the little space $`b^s_{p,\infty}(\mathbb{T}^d)`, so at distance at least $`1` from every
+trigonometric polynomial. -/
 theorem exists_norm_eq_one_infDist_littleBesov_eq_one [Nonempty d] (hIn : 1 ≤ φ.rIn)
     (hOut : φ.rOut ≤ 2) (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ∃ u : BesovSpace φ s p ∞, ‖u‖ = 1 ∧
@@ -197,9 +210,10 @@ theorem exists_norm_eq_one_infDist_littleBesov_eq_one [Nonempty d] (hIn : 1 ≤ 
     rw [dist_eq_norm]
     exact le_norm_sub_of_frequently_le hv (Frequently.of_forall fun j ↦ (hblock j).ge)
 
-/-- **The trigonometric polynomials are not dense in `B^s_{p,∞}(𝕋ᵈ)`.** In positive dimension, for
-every bump function `φ`, every `s` and every `1 ≤ p ≤ ∞`, the little space `b^s_{p,∞}(𝕋ᵈ)`, the
-closure of the trigonometric polynomials, is a proper subspace of `B^s_{p,∞}(𝕋ᵈ)`. -/
+/-- *The trigonometric polynomials are not dense in $`B^s_{p,\infty}(\mathbb{T}^d)`.* In positive
+dimension, for every bump function {lean}`φ`, every {lean}`s` and every $`1 \le p \le \infty`, the
+little space $`b^s_{p,\infty}(\mathbb{T}^d)`, the closure of the trigonometric polynomials, is a
+proper subspace of $`B^s_{p,\infty}(\mathbb{T}^d)`. -/
 theorem littleBesov_ne_top [Nonempty d] (φ : ContDiffBump (0 : EuclideanSpace ℝ d)) (s : ℝ)
     (p : ℝ≥0∞) [Fact (1 ≤ p)] : littleBesov φ s p ≠ ⊤ := by
   intro h

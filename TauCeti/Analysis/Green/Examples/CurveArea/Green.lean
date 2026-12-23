@@ -13,6 +13,8 @@ public import TauCeti.Analysis.Green.Examples.CurveArea.SqrtReparam
 public import TauCeti.Analysis.Green.Examples.CurveArea.Annulus
 public import TauCeti.Analysis.Green.Examples.CurveArea.Winding
 
+set_option doc.verso true
+
 /-!
 # Green's theorem on circles, ellipses, repeated traversals, and annuli
 
@@ -55,7 +57,7 @@ theorem green_circle_area (R : ℝ) :
   exact ⟨h.1, h.2.1, integral_circulationFun_area_circleMap R,
     h.2.2.symm.trans (integral_circulationFun_area_circleMap R)⟩
 
-/-- Full Green's theorem on an ellipse gives the signed area `πab`, for either orientation. -/
+/-- Full Green's theorem on an ellipse gives the signed area $`\pi a b`, for either orientation. -/
 theorem green_ellipse_area (a b : ℝ) :
     IntervalIntegrable (circulationFun areaP areaQ (ellipse a b)) volume 0 (2 * Real.pi) ∧
       Integrable (windingWeight (ellipse a b) 0 (2 * Real.pi)) ∧
@@ -127,7 +129,7 @@ theorem green_sqrt_circle_area :
 
 /-- The two-component annulus satisfies the finite-family Green theorem using total-index
 cancellation in the hole. Its actual area integral and boundary circulation both equal
-`π(R²-r²)` on an annular field domain. -/
+$`\pi(R^2-r^2)` on an annular field domain. -/
 theorem green_annulus_area {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
     IntervalIntegrable (circulationFun areaP areaQ (circleMap 0 R)) volume 0 (2 * Real.pi) ∧
       IntervalIntegrable (circulationFun areaP areaQ (clockwiseCircle r)) volume 0 (2 * Real.pi) ∧

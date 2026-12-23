@@ -10,58 +10,69 @@ public import TauCeti.Analysis.GradientFlow.Slope
 import TauCeti.Algebra.Order.Ring.LinearPenalty
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moreau–Yosida approximation and the resolvent of an energy
 
-For an energy `φ : X → EReal` on an extended metric space and a time step `τ ≥ 0`, the
-*Moreau–Yosida approximation* of `φ` is
+For an energy $`\varphi : X \to` {name}`EReal` on an extended metric space and a time step
+$`\tau \ge 0`, the _Moreau–Yosida approximation_ of $`\varphi` is
 
-`φ_τ(x) = inf_y (φ y + d(x, y)² / (2τ))`,
+$`\varphi_{\tau}(x) = \inf_y (\varphi y + d(x, y)^2 / (2\tau))`,
 
-and the *resolvent* `J_τ x` is the set of points `y` at which this infimum is attained. A point of
-`J_τ x` is one step of the implicit Euler scheme for the gradient flow of `φ` started at `x`, and
-iterating resolvent steps gives the *minimizing movement* scheme of De Giorgi. The estimates proved
-here are the discrete counterparts of the energy-dissipation inequality on which the convergence of
-that scheme rests.
+and the _resolvent_ $`J_{\tau} x` is the set of points $`y` at which this infimum is attained. A
+point of $`J_{\tau} x` is one step of the implicit Euler scheme for the gradient flow of $`\varphi`
+started at $`x`, and iterating resolvent steps gives the _minimizing movement_ scheme of De Giorgi.
+The estimates proved here are the discrete counterparts of the energy-dissipation inequality on
+which the convergence of that scheme rests.
 
-The infimum and the minimization run only over the points at finite distance from `x`, so both
-depend only on the finite-distance component of `x`, and a resolvent step stays at finite distance
-from its starting point (`TauCeti.edist_ne_top_of_mem_moreauYosidaResolvent`). Ambrosio–Gigli–Savaré
-take energies with values in `(-∞, ∞]`; here `φ` may take the value `⊥`, and the results assume
-`φ ≠ ⊥` at the points where they need it.
+The infimum and the minimization run only over the points at finite distance from $`x`, so both
+depend only on the finite-distance component of $`x`, and a resolvent step stays at finite distance
+from its starting point ({forward}`TauCeti.edist_ne_top_of_mem_moreauYosidaResolvent`).
+Ambrosio–Gigli–Savaré take energies with values in $`(-\infty, \infty]`; here $`\varphi` may take
+the value {lean}`(⊥ : EReal)`, and the results assume $`\varphi \ne \bot` at the points where they
+need it.
 
 ## Main definitions
 
-* `TauCeti.moreauYosida φ τ x`: the Moreau–Yosida approximation `φ_τ(x)`.
-* `TauCeti.moreauYosidaResolvent φ τ x`: the resolvent `J_τ x`, the set of minimizers of
-  `y ↦ φ y + d(x, y)² / (2τ)` over the points at finite distance from `x`.
+* {forward_lean}`TauCeti.moreauYosida φ τ x`: the Moreau–Yosida approximation
+  $`\varphi_{\tau}(x)`.
+* {forward_lean}`TauCeti.moreauYosidaResolvent φ τ x`: the resolvent $`J_{\tau} x`, the set of
+  minimizers of $`y \mapsto \varphi y + d(x, y)^2 / (2\tau)`
+  over the points at finite distance from $`x`.
 
 ## Main results
 
-* `TauCeti.moreauYosida_eq_top_of_forall_eq_top` and
-  `TauCeti.self_mem_moreauYosidaResolvent_of_eq_top`: when `φ = ⊤` at finite distance from `x`,
-  `φ_τ(x) = ⊤` and `x ∈ J_τ x`.
-* `TauCeti.apply_add_le_of_mem_moreauYosidaResolvent`: the one-step energy estimate
-  `φ y + d(x, y)² / (2τ) ≤ φ x` for `y ∈ J_τ x`.
-* `TauCeti.edist_ne_top_of_mem_moreauYosidaResolvent`: a resolvent step has finite length.
-* `TauCeti.edist_le_edist_of_mem_moreauYosidaResolvent` and
-  `TauCeti.apply_le_apply_of_mem_moreauYosidaResolvent`: for `τ < σ`, a resolvent step of time `σ`
-  goes at least as far as one of time `τ`, and reaches energy at most as large.
-* `TauCeti.toENNReal_sub_le_of_mem_moreauYosidaResolvent`: the local decrease estimate
-  `(φ y - φ z)⁺ ≤ (d(x, y) / τ + d(y, z) / (2τ)) d(y, z)` for `y ∈ J_τ x`.
-* `TauCeti.descendingSlope_le_of_mem_moreauYosidaResolvent`: the slope estimate
-  `|∂φ|(y) ≤ d(x, y) / τ` for `y ∈ J_τ x`.
-* `TauCeti.apply_add_sum_le_of_forall_mem_moreauYosidaResolvent`: the discrete energy estimate
-  `φ (u N) + ∑_{n < N} d(u n, u (n + 1))² / (2τ) ≤ φ (u 0)` along a minimizing movement sequence.
-* `TauCeti.moreauYosida_eq_iInf` and `TauCeti.mem_moreauYosidaResolvent_iff_isMinOn`: on a
-  pseudometric space, `φ_τ(x)` is the infimum of the penalized energy over all points and `J_τ x`
-  is its set of global minimizers; `TauCeti.apply_add_le_apply_add_of_mem_moreauYosidaResolvent`
-  is the minimality of a resolvent step with the real penalty `dist x z ^ 2 / (2τ)`.
-* `TauCeti.moreauYosida_half_norm_sq`: on a seminormed real inner product space, the Moreau–Yosida
-  approximation of `‖·‖² / 2` is `‖x‖² / (2 (1 + τ))`.
-* `TauCeti.moreauYosidaResolvent_half_norm_sq`: on a normed real inner product space, the resolvent
-  of `‖·‖² / 2` is the single point `x / (1 + τ)`.
+* {forward}`TauCeti.moreauYosida_eq_top_of_forall_eq_top` and
+  {forward}`TauCeti.self_mem_moreauYosidaResolvent_of_eq_top`: when $`\varphi = \top` at finite
+  distance from $`x`, $`\varphi_{\tau}(x) = \top` and $`x \in J_{\tau} x`.
+* {forward}`TauCeti.apply_add_le_of_mem_moreauYosidaResolvent`: the one-step energy estimate
+  $`\varphi y + d(x, y)^2 / (2\tau) \le \varphi x` for $`y \in J_{\tau} x`.
+* {forward}`TauCeti.edist_ne_top_of_mem_moreauYosidaResolvent`: a resolvent step has finite length.
+* {forward}`TauCeti.edist_le_edist_of_mem_moreauYosidaResolvent` and
+  {forward}`TauCeti.apply_le_apply_of_mem_moreauYosidaResolvent`: for $`\tau < \sigma`, a resolvent
+  step of time $`\sigma` goes at least as far as one of time $`\tau`, and reaches energy at most as
+  large.
+* {forward}`TauCeti.toENNReal_sub_le_of_mem_moreauYosidaResolvent`: the local decrease estimate
+  $`(\varphi y - \varphi z)^+ \le (d(x, y) / \tau + d(y, z) / (2\tau)) d(y, z)` for
+  $`y \in J_{\tau} x`.
+* {forward}`TauCeti.descendingSlope_le_of_mem_moreauYosidaResolvent`: the slope estimate
+  $`|\partial\varphi|(y) \le d(x, y) / \tau` for $`y \in J_{\tau} x`.
+* {forward}`TauCeti.apply_add_sum_le_of_forall_mem_moreauYosidaResolvent`: the discrete energy
+  estimate $`\varphi(u(N)) + \sum_{n < N} d(u(n), u(n + 1))^2 / (2\tau) \le \varphi(u(0))` along a
+  minimizing movement sequence.
+* {forward}`TauCeti.moreauYosida_eq_iInf` and
+  {forward}`TauCeti.mem_moreauYosidaResolvent_iff_isMinOn`: on a pseudometric space,
+  $`\varphi_{\tau}(x)` is the infimum of the penalized energy over all points and $`J_{\tau} x` is
+  its set of global minimizers;
+  {forward}`TauCeti.apply_add_le_apply_add_of_mem_moreauYosidaResolvent` is the minimality of a
+  resolvent step with the real penalty $`\operatorname{dist} x z^2 / (2\tau)`.
+* {forward}`TauCeti.moreauYosida_half_norm_sq`: on a seminormed real inner product space, the
+  Moreau–Yosida approximation of $`\|\cdot\|^2 / 2` is $`\|x\|^2 / (2 (1 + \tau))`.
+* {forward}`TauCeti.moreauYosidaResolvent_half_norm_sq`: on a normed real inner product space, the
+  resolvent of $`\|\cdot\|^2 / 2` is the single point $`x / (1 + \tau)`.
 
 ## References
 
@@ -82,9 +93,10 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X] {φ ψ : X → EReal} {τ σ : ℝ≥0} {x y : X}
 
-/-- The *Moreau–Yosida approximation* `φ_τ(x) = inf_y (φ y + d(x, y)² / (2τ))` of an energy `φ`
-with time step `τ`. The infimum runs over the points `y` at finite distance from `x`, so points
-at infinite distance from `x` do not contribute, even where `φ y = ⊥`. -/
+/-- The _Moreau–Yosida approximation_
+$`\varphi_{\tau}(x) = \inf_y (\varphi y + d(x, y)^2 / (2\tau))` of an energy {lean}`φ` with time
+step {lean}`τ`. The infimum runs over the points $`y` at finite distance from {lean}`x`, so points
+at infinite distance from {lean}`x` do not contribute, even where $`\varphi y = \bot`. -/
 def moreauYosida (φ : X → EReal) (τ : ℝ≥0) (x : X) : EReal :=
   ⨅ (y) (_ : edist x y ≠ ⊤), φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞)
 
@@ -93,19 +105,20 @@ theorem moreauYosida_def (φ : X → EReal) (τ : ℝ≥0) (x : X) :
     moreauYosida φ τ x = ⨅ (y) (_ : edist x y ≠ ⊤), φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) :=
   (rfl)
 
-/-- The Moreau–Yosida approximation at `x` is at most the penalized energy at any point `y` at
-finite distance from `x`. -/
+/-- The Moreau–Yosida approximation at {lean}`x` is at most the penalized energy at any point
+{lean}`y` at finite distance from {lean}`x`. -/
 theorem moreauYosida_le (φ : X → EReal) (τ : ℝ≥0) {x y : X} (h : edist x y ≠ ⊤) :
     moreauYosida φ τ x ≤ φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) :=
   iInf₂_le (f := fun y (_ : edist x y ≠ ⊤) ↦ φ y + ((edist x y ^ 2 / (2 * τ) : ℝ≥0∞) : EReal)) y h
 
-/-- If the Moreau–Yosida approximation at `x` is not `⊥`, then neither is the energy at any point
-at finite distance from `x`: a coercive energy never takes the value `⊥` there. -/
+/-- If the Moreau–Yosida approximation at {lean}`x` is not {lean}`(⊥ : EReal)`, then neither is the
+energy at any point at finite distance from {lean}`x`: a coercive energy never takes the value
+{lean}`(⊥ : EReal)` there. -/
 theorem apply_ne_bot_of_moreauYosida_ne_bot (h : edist x y ≠ ⊤) (h₀ : moreauYosida φ τ x ≠ ⊥) :
     φ y ≠ ⊥ := fun hy ↦ h₀ (le_bot_iff.1 (by simpa [hy] using moreauYosida_le φ τ h))
 
 /-- A lower bound for the Moreau–Yosida approximation is a lower bound for the penalized energy
-at every point at finite distance from `x`. -/
+at every point at finite distance from {lean}`x`. -/
 theorem le_moreauYosida_iff {c : EReal} :
     c ≤ moreauYosida φ τ x ↔
       ∀ y, edist x y ≠ ⊤ → c ≤ φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) :=
@@ -125,45 +138,45 @@ theorem antitone_moreauYosida (φ : X → EReal) (x : X) : Antitone (moreauYosid
   fun _ _ h ↦ iInf₂_mono fun _ _ ↦ add_le_add_right (EReal.coe_ennreal_le_coe_ennreal_iff.2 <|
     ENNReal.div_le_div_left (mul_le_mul_right (ENNReal.coe_le_coe.2 h) _) _) _
 
-/-- The *resolvent* `J_τ x` of an energy `φ`: the set of points `y` at finite distance from `x`
-minimizing `y ↦ φ y + d(x, y)² / (2τ)` among the points at finite distance from `x`, that is,
-attaining the Moreau–Yosida approximation `φ_τ(x)`
-(`TauCeti.mem_moreauYosidaResolvent_iff_eq_moreauYosida`). It may be empty or contain several
-points. -/
+/-- The _resolvent_ $`J_{\tau} x` of an energy {lean}`φ`: the set of points $`y` at finite distance
+from {lean}`x` minimizing $`y \mapsto \varphi y + d(x, y)^2 / (2\tau)` among the points at finite
+distance from {lean}`x`, that is, attaining the Moreau–Yosida approximation $`\varphi_{\tau}(x)`
+({forward}`TauCeti.mem_moreauYosidaResolvent_iff_eq_moreauYosida`). It may be empty or contain
+several points. -/
 def moreauYosidaResolvent (φ : X → EReal) (τ : ℝ≥0) (x : X) : Set X :=
   {y | edist x y ≠ ⊤ ∧ ∀ z, edist x z ≠ ⊤ →
     φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) ≤ φ z + (edist x z ^ 2 / (2 * τ) : ℝ≥0∞)}
 
-/-- The defining property of the resolvent: `y` is at finite distance from `x` and minimizes the
-penalized energy among the points at finite distance from `x`. -/
+/-- The defining property of the resolvent: {lean}`y` is at finite distance from {lean}`x` and
+minimizes the penalized energy among the points at finite distance from {lean}`x`. -/
 theorem mem_moreauYosidaResolvent_iff :
     y ∈ moreauYosidaResolvent φ τ x ↔ edist x y ≠ ⊤ ∧ ∀ z, edist x z ≠ ⊤ →
       φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) ≤ φ z + (edist x z ^ 2 / (2 * τ) : ℝ≥0∞) :=
   Iff.rfl
 
-/-- A point lies in the resolvent exactly when it is at finite distance from `x` and attains the
-Moreau–Yosida approximation. -/
+/-- A point lies in the resolvent exactly when it is at finite distance from {lean}`x` and attains
+the Moreau–Yosida approximation. -/
 theorem mem_moreauYosidaResolvent_iff_eq_moreauYosida :
     y ∈ moreauYosidaResolvent φ τ x ↔
       edist x y ≠ ⊤ ∧ φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) = moreauYosida φ τ x :=
   ⟨fun h ↦ ⟨h.1, le_antisymm (le_iInf₂ h.2) (moreauYosida_le φ τ h.1)⟩,
     fun h ↦ ⟨h.1, fun _ hz ↦ h.2.le.trans (moreauYosida_le φ τ hz)⟩⟩
 
-/-- The Moreau–Yosida approximation at `x` is `⊤` whenever `φ` is `⊤` at every point at finite
-distance from `x`. -/
+/-- The Moreau–Yosida approximation at {lean}`x` is {lean}`(⊤ : EReal)` whenever {lean}`φ` is
+{lean}`(⊤ : EReal)` at every point at finite distance from {lean}`x`. -/
 theorem moreauYosida_eq_top_of_forall_eq_top (h : ∀ y, edist x y ≠ ⊤ → φ y = ⊤) :
     moreauYosida φ τ x = ⊤ :=
   top_unique <| le_moreauYosida_iff.2 fun y hy ↦ by
     rw [h y hy, EReal.top_add_of_ne_bot (EReal.coe_ennreal_ne_bot _)]
 
-/-- When `φ_τ(x) = ⊤`, `x` itself lies in the resolvent `J_τ x`. -/
+/-- When $`\varphi_{\tau}(x) = \top`, {lean}`x` itself lies in the resolvent $`J_{\tau} x`. -/
 theorem self_mem_moreauYosidaResolvent_of_eq_top (h : moreauYosida φ τ x = ⊤) :
     x ∈ moreauYosidaResolvent φ τ x :=
   mem_moreauYosidaResolvent_iff.2 ⟨by simp, fun _ hz ↦
     le_top.trans (by rw [← h]; exact moreauYosida_le φ τ hz)⟩
 
-/-- **One-step energy estimate.** A resolvent step `y ∈ J_τ x` lowers the energy by at least the
-penalty `d(x, y)² / (2τ)`. -/
+/-- *One-step energy estimate.* A resolvent step $`y \in J_{\tau} x` lowers the energy by at least
+the penalty $`d(x, y)^2 / (2\tau)`. -/
 theorem apply_add_le_of_mem_moreauYosidaResolvent (hy : y ∈ moreauYosidaResolvent φ τ x) :
     φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) ≤ φ x := by
   simpa using hy.2 x (by simp)
@@ -183,14 +196,15 @@ theorem apply_ne_top_of_mem_moreauYosidaResolvent (hy : y ∈ moreauYosidaResolv
     (EReal.coe_ennreal_ne_bot _)] at hx
   exact hx rfl
 
-/-- **Resolvent steps stay in the finite-distance component.** A resolvent step `y ∈ J_τ x` has
-finite length. -/
+/-- *Resolvent steps stay in the finite-distance component.* A resolvent step $`y \in J_{\tau} x`
+has finite length. -/
 theorem edist_ne_top_of_mem_moreauYosidaResolvent (hy : y ∈ moreauYosidaResolvent φ τ x) :
     edist x y ≠ ⊤ :=
   hy.1
 
-/-- A resolvent step `y ∈ J_τ x` with `φ y ≠ ⊥` forces `φ ≠ ⊥` at every point at finite distance
-from `x`: otherwise that point would have penalized energy `⊥`, below that of `y`. -/
+/-- A resolvent step $`y \in J_{\tau} x` with {lean}`φ y ≠ ⊥` forces $`\varphi \ne \bot` at every
+point at finite distance from {lean}`x`: otherwise that point would have penalized energy
+{lean}`(⊥ : EReal)`, below that of {lean}`y`. -/
 theorem apply_ne_bot_of_mem_moreauYosidaResolvent (hy : y ∈ moreauYosidaResolvent φ τ x)
     (hφy : φ y ≠ ⊥) {z : X} (hz : edist x z ≠ ⊤) : φ z ≠ ⊥ := by
   intro h
@@ -198,10 +212,10 @@ theorem apply_ne_bot_of_mem_moreauYosidaResolvent (hy : y ∈ moreauYosidaResolv
   rw [h, EReal.bot_add, le_bot_iff, EReal.add_eq_bot_iff] at this
   exact this.elim hφy (EReal.coe_ennreal_ne_bot _)
 
-/-- **Minimality of a resolvent step, in real numbers.** For a resolvent step `y ∈ J_τ x` with
-`τ > 0`, a point `z` at finite distance from `x`, and real energies `φ y = a` and `φ z = b`, the
-minimality of `y` against `z` is the real inequality
-`a + d(x, y)² / (2τ) ≤ b + d(x, z)² / (2τ)`. -/
+/-- *Minimality of a resolvent step, in real numbers.* For a resolvent step $`y \in J_{\tau} x` with
+$`\tau > 0`, a point {lean}`z` at finite distance from {lean}`x`, and real energies {lean}`φ y = a`
+and {lean}`φ z = b`, the minimality of {lean}`y` against {lean}`z` is the real inequality
+$`a + d(x, y)^2 / (2\tau) \le b + d(x, z)^2 / (2\tau)`. -/
 theorem add_toReal_sq_div_le_of_mem_moreauYosidaResolvent (hτ : 0 < τ)
     (hy : y ∈ moreauYosidaResolvent φ τ x) {z : X} (hz : edist x z ≠ ⊤) {a b : ℝ}
     (ha : φ y = a) (hb : φ z = b) :
@@ -212,8 +226,9 @@ theorem add_toReal_sq_div_le_of_mem_moreauYosidaResolvent (hτ : 0 < τ)
     (by finiteness)] at h
   simpa [ENNReal.toReal_div, ENNReal.toReal_pow, ENNReal.toReal_mul] using h
 
-/-- The distances and energies of two resolvent steps from `x`, with time steps `0 < τ < σ`,
-satisfy `d(x, y₀) ≤ d(x, y₁)` and `φ y₁ ≤ φ y₀`, provided the energy `φ y₀` is real. -/
+/-- The distances and energies of two resolvent steps from {lean}`x`, with time steps
+$`0 < \tau < \sigma`, satisfy $`d(x, y_0) \le d(x, y_1)` and $`\varphi y_1 \le \varphi y_0`,
+provided the energy $`\varphi y_0` is real. -/
 private theorem edist_le_edist_and_apply_le_apply (hτ : 0 < τ) (hτσ : τ < σ)
     (hy₀ : y ∈ moreauYosidaResolvent φ τ x) {y₁ : X} (hy₁ : y₁ ∈ moreauYosidaResolvent φ σ x)
     (hφy₀ : φ y ≠ ⊥) (hφy₀' : φ y ≠ ⊤) :
@@ -244,9 +259,10 @@ private theorem edist_le_edist_and_apply_le_apply (hτ : 0 < τ) (hτσ : τ < �
   refine ⟨(ENNReal.toReal_le_toReal hd₀ hd₁).1 ?_, EReal.coe_le_coe_iff.2 ha⟩
   exact (pow_le_pow_iff_left₀ ENNReal.toReal_nonneg ENNReal.toReal_nonneg two_ne_zero).1 hd
 
-/-- **Monotonicity of resolvent steps in the time step.** For time steps `τ < σ`, a resolvent
-step of time `σ` from `x` goes at least as far as a resolvent step `y` of time `τ`, provided the
-Moreau–Yosida approximation `φ_τ(x)` is finite and `φ y ≠ ⊥`. -/
+/-- *Monotonicity of resolvent steps in the time step.* For time steps $`\tau < \sigma`, a resolvent
+step of time {lean}`σ` from {lean}`x` goes at least as far as a resolvent step {lean}`y` of time
+{lean}`τ`, provided the Moreau–Yosida approximation $`\varphi_{\tau}(x)` is finite and
+{lean}`φ y ≠ ⊥`. -/
 theorem edist_le_edist_of_mem_moreauYosidaResolvent (hτσ : τ < σ)
     (hy₀ : y ∈ moreauYosidaResolvent φ τ x) {y₁ : X} (hy₁ : y₁ ∈ moreauYosidaResolvent φ σ x)
     (hφy₀ : φ y ≠ ⊥) (hx : moreauYosida φ τ x ≠ ⊤) :
@@ -262,8 +278,9 @@ theorem edist_le_edist_of_mem_moreauYosidaResolvent (hτσ : τ < σ)
   · exact (edist_le_edist_and_apply_le_apply (pos_iff_ne_zero.2 hτ) hτσ hy₀ hy₁ hφy₀
       (apply_ne_top_of_mem_moreauYosidaResolvent hy₀ hx)).1
 
-/-- **Monotonicity of resolvent steps in the time step.** For time steps `0 < τ < σ`, a resolvent
-step of time `σ` from `x` reaches energy at most that of a resolvent step of time `τ`. -/
+/-- *Monotonicity of resolvent steps in the time step.* For time steps $`0 < \tau < \sigma`, a
+resolvent step of time {lean}`σ` from {lean}`x` reaches energy at most that of a resolvent step of
+time {lean}`τ`. -/
 theorem apply_le_apply_of_mem_moreauYosidaResolvent (hτ : 0 < τ) (hτσ : τ < σ)
     (hy₀ : y ∈ moreauYosidaResolvent φ τ x) {y₁ : X} (hy₁ : y₁ ∈ moreauYosidaResolvent φ σ x) :
     φ y₁ ≤ φ y := by
@@ -276,9 +293,9 @@ theorem apply_le_apply_of_mem_moreauYosidaResolvent (hτ : 0 < τ) (hτσ : τ <
   · exact htop ▸ le_top
   exact (edist_le_edist_and_apply_le_apply hτ hτσ hy₀ hy₁ hbot htop).2
 
-/-- **Discrete energy estimate.** Along a minimizing movement sequence, in which each `u (n + 1)`
-is a resolvent step from `u n`, the energy at time `N` plus the accumulated penalties
-`∑_{n < N} d(u n, u (n + 1))² / (2τ)` is at most the initial energy. -/
+/-- *Discrete energy estimate.* Along a minimizing movement sequence, in which each $`u(n + 1)`
+is a resolvent step from $`u(n)`, the energy at time {lean}`N` plus the accumulated penalties
+$`\sum_{n < N} d(u n, u (n + 1))^2 / (2\tau)` is at most the initial energy. -/
 theorem apply_add_sum_le_of_forall_mem_moreauYosidaResolvent {u : ℕ → X}
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) (N : ℕ) :
     φ (u N) + (∑ n ∈ Finset.range N, edist (u n) (u (n + 1)) ^ 2 / (2 * τ) : ℝ≥0∞) ≤
@@ -301,10 +318,11 @@ theorem antitone_comp_of_forall_mem_moreauYosidaResolvent {u : ℕ → X}
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) : Antitone (φ ∘ u) :=
   antitone_nat_of_succ_le fun n ↦ (apply_le_of_mem_moreauYosidaResolvent (hu n) :)
 
-/-- **Local decrease estimate for resolvent steps.** If `y ∈ J_τ x` is a resolvent step with time
-step `τ > 0`, then for every `z` the decrease `(φ y - φ z)⁺` is at most
-`(d(x, y) / τ + d(y, z) / (2τ)) d(y, z)`. With `d = d(x, y)`, `e = d(x, z)` and `r = d(y, z)`,
-minimality of `y` gives `2τ (φ y - φ z) ≤ e² - d² ≤ (d + r)² - d² = 2dr + r²`. -/
+/-- *Local decrease estimate for resolvent steps.* If $`y \in J_{\tau} x` is a resolvent step with
+time step $`\tau > 0`, then for every {lean}`z` the decrease {lean}`(φ y - φ z)⁺` is at most
+$`(d(x, y) / \tau + d(y, z) / (2\tau)) d(y, z)`. With $`d = d(x, y)`, $`e = d(x, z)` and
+$`r = d(y, z)`, minimality of {lean}`y` gives
+$`2\tau (\varphi y - \varphi z) \le e^2 - d^2 \le (d + r)^2 - d^2 = 2dr + r^2`. -/
 theorem toENNReal_sub_le_of_mem_moreauYosidaResolvent (hτ : 0 < τ)
     (hy : y ∈ moreauYosidaResolvent φ τ x) {z : X} :
     (φ y - φ z).toENNReal ≤ (edist x y / τ + edist y z / (2 * τ)) * edist y z := by
@@ -349,8 +367,8 @@ section PseudoMetricSpace
 
 variable {X : Type*} [PseudoMetricSpace X] {φ : X → EReal} {τ : ℝ≥0} {x y : X}
 
-/-- On a pseudometric space with a time step `τ > 0`, the penalty `d(x, y)² / (2τ)` is the real
-number `dist x y ^ 2 / (2τ)`. -/
+/-- On a pseudometric space with a time step $`\tau > 0`, the penalty $`d(x, y)^2 / (2\tau)` is the
+real number $`\operatorname{dist} x y^2 / (2\tau)`. -/
 theorem coe_edist_sq_div_eq_coe_dist_sq_div (hτ : 0 < τ) (x y : X) :
     ((edist x y ^ 2 / (2 * τ) : ℝ≥0∞) : EReal) = ((dist x y ^ 2 / (2 * τ) : ℝ) : EReal) := by
   rw [← EReal.coe_ennreal_toReal (ENNReal.div_ne_top (by finiteness) (by simp [hτ.ne'])),
@@ -358,22 +376,23 @@ theorem coe_edist_sq_div_eq_coe_dist_sq_div (hτ : 0 < τ) (x y : X) :
   simp only [ENNReal.toReal_div, ENNReal.toReal_pow, ENNReal.toReal_mul, ← dist_edist,
     ENNReal.toReal_ofNat, ENNReal.coe_toReal]
 
-/-- On a pseudometric space every point is at finite distance from `x`, so the Moreau–Yosida
+/-- On a pseudometric space every point is at finite distance from {lean}`x`, so the Moreau–Yosida
 approximation is the infimum of the penalized energy over all points. -/
 theorem moreauYosida_eq_iInf (φ : X → EReal) (τ : ℝ≥0) (x : X) :
     moreauYosida φ τ x = ⨅ y, φ y + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) := by
   simp only [moreauYosida_def, ne_eq, edist_ne_top, not_false_eq_true, iInf_pos]
 
-/-- On a pseudometric space, the resolvent `J_τ x` is the set of global minimizers of the
-penalized energy `y ↦ φ y + d(x, y)² / (2τ)`. -/
+/-- On a pseudometric space, the resolvent $`J_{\tau} x` is the set of global minimizers of the
+penalized energy $`y \mapsto \varphi y + d(x, y)^2 / (2\tau)`. -/
 theorem mem_moreauYosidaResolvent_iff_isMinOn :
     y ∈ moreauYosidaResolvent φ τ x ↔
       IsMinOn (fun z ↦ φ z + (edist x z ^ 2 / (2 * τ) : ℝ≥0∞)) univ y := by
   simp only [mem_moreauYosidaResolvent_iff, ne_eq, edist_ne_top, not_false_eq_true,
     forall_const, true_and, isMinOn_univ_iff]
 
-/-- On a pseudometric space with a time step `τ > 0`, a resolvent step `y ∈ J_τ x` minimizes the
-penalized energy `z ↦ φ z + d(x, z)² / (2τ)`, written with the real penalty. -/
+/-- On a pseudometric space with a time step $`\tau > 0`, a resolvent step $`y \in J_{\tau} x`
+minimizes the penalized energy $`z \mapsto \varphi z + d(x, z)^2 / (2\tau)`, written with the real
+penalty. -/
 theorem apply_add_le_apply_add_of_mem_moreauYosidaResolvent (hτ : 0 < τ)
     (hy : y ∈ moreauYosidaResolvent φ τ x) (z : X) :
     φ y + ((dist x y ^ 2 / (2 * τ) : ℝ) : EReal) ≤
@@ -387,8 +406,8 @@ section EMetricSpace
 
 variable {X : Type*} [EMetricSpace X] {φ : X → EReal} {τ : ℝ≥0} {x y : X}
 
-/-- **Slope estimate for resolvent steps.** If `y ∈ J_τ x` is a resolvent step with time step
-`τ > 0`, then the descending slope of `φ` at `y` is at most `d(x, y) / τ`. -/
+/-- *Slope estimate for resolvent steps.* If $`y \in J_{\tau} x` is a resolvent step with time step
+$`\tau > 0`, then the descending slope of {lean}`φ` at {lean}`y` is at most $`d(x, y) / \tau`. -/
 theorem descendingSlope_le_of_mem_moreauYosidaResolvent (hτ : 0 < τ)
     (hy : y ∈ moreauYosidaResolvent φ τ x) :
     descendingSlope φ y ≤ edist x y / τ := by
@@ -406,10 +425,11 @@ section InnerProductSpace
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {τ : ℝ≥0}
 
-/-- The objective `φ y + d(x, y)² / (2τ)` for `φ = ‖·‖² / 2`, as a real number, with the square
-completed: its minimum value `‖x‖² / (2 (1 + τ))` plus `(1 + τ) / (2τ)` times the squared
-distance from `y` to the minimizer `x / (1 + τ)`. This is
-`TauCeti.norm_sq_div_two_add_norm_sub_sq_div` with the penalty read in `EReal`. -/
+/-- The objective $`\varphi y + d(x, y)^2 / (2\tau)` for $`\varphi = \|\cdot\|^2 / 2`, as a real
+number, with the square completed: its minimum value $`\|x\|^2 / (2 (1 + \tau))` plus
+$`(1 + \tau) / (2\tau)` times the squared distance from {lean}`y` to the minimizer
+$`x / (1 + \tau)`. This is {name}`TauCeti.norm_sq_div_two_add_norm_sub_sq_div` with the penalty read
+in {name}`EReal`. -/
 theorem half_norm_sq_add_edist_sq_div (hτ : 0 < τ) (x y : E) :
     ((‖y‖ ^ 2 / 2 : ℝ) : EReal) + (edist x y ^ 2 / (2 * τ) : ℝ≥0∞) =
       ((‖x‖ ^ 2 / (2 * (1 + τ)) + (1 + τ) / (2 * τ) * ‖y - (1 + (τ : ℝ))⁻¹ • x‖ ^ 2 : ℝ) :
@@ -418,7 +438,7 @@ theorem half_norm_sq_add_edist_sq_div (hτ : 0 < τ) (x y : E) :
     norm_sq_div_two_add_norm_sub_sq_div (NNReal.coe_pos.2 hτ).ne' (by positivity)]
 
 /-- On a seminormed real inner product space, the Moreau–Yosida approximation of the energy
-`‖·‖² / 2` with time step `τ` is `‖x‖² / (2 (1 + τ))`. -/
+$`\|\cdot\|^2 / 2` with time step {lean}`τ` is $`\|x\|^2 / (2 (1 + \tau))`. -/
 @[simp]
 theorem moreauYosida_half_norm_sq (τ : ℝ≥0) (x : E) :
     moreauYosida (fun y ↦ ((‖y‖ ^ 2 / 2 : ℝ) : EReal)) τ x =
@@ -451,8 +471,8 @@ section NormedInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {τ : ℝ≥0}
 
-/-- On a real inner product space, the resolvent of the energy `‖·‖² / 2` with time step `τ`
-is the single point `x / (1 + τ)`. -/
+/-- On a real inner product space, the resolvent of the energy $`\|\cdot\|^2 / 2` with time step
+{lean}`τ` is the single point $`x / (1 + \tau)`. -/
 @[simp]
 theorem moreauYosidaResolvent_half_norm_sq (τ : ℝ≥0) (x : E) :
     moreauYosidaResolvent (fun y ↦ ((‖y‖ ^ 2 / 2 : ℝ) : EReal)) τ x = {(1 + (τ : ℝ))⁻¹ • x} := by

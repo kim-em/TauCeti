@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Green.Orientation
 public import TauCeti.Geometry.Manifold.Orientation.Rectangle
 
+set_option doc.verso true
+
 /-!
 # Actual outward-first orientations of rectangle faces
 
@@ -83,9 +85,9 @@ theorem map_orientationAt_rectangle_complex {a b c d : ℝ} [Fact (a < b)] [Fact
     Module.Basis.prod_apply, Complex.equivRealProdCLM_symm_apply, Complex.coe_basisOneI]
 
 /-- The positive tangent of the signed horizontal face orientation has the counterclockwise
-velocity. Its outward-first frame has exactly the transported rectangle orientation, and its
-normal leaves the rectangle. `upper = false` is the bottom face; `upper = true` is the top.
-The assertions include both endpoints of each face. -/
+velocity. Its outward-first frame has exactly the transported rectangle orientation, and its normal
+leaves the rectangle. {lean}`upper = false` is the bottom face; {lean}`upper = true` is the top. The
+assertions include both endpoints of each face. -/
 theorem exists_horizontal_face_outwardFirst {a b c d : ℝ} [Fact (a < b)] [Fact (c < d)]
     (upper : Bool) (x : Icc a b) :
     let y : Icc c d := if upper then ⊤ else ⊥
@@ -131,10 +133,10 @@ theorem exists_horizontal_face_outwardFirst {a b c d : ℝ} [Fact (a < b)] [Fact
       exact (rectangle_face_normals_outward x (⊤ : Icc c d) ht).2.2.1
     · rw [orientation_outwardFirstBasis, map_orientationAt_rectangle_complex]
 
-/-- The positive tangent of the signed vertical face orientation has the counterclockwise
-velocity. Its outward-first frame has exactly the transported rectangle orientation, and its
-normal leaves the rectangle. `left = false` is the right face; `left = true` is the left.
-The assertions include both endpoints of each face. -/
+/-- The positive tangent of the signed vertical face orientation has the counterclockwise velocity.
+Its outward-first frame has exactly the transported rectangle orientation, and its normal leaves the
+rectangle. {lean}`left = false` is the right face; {lean}`left = true` is the left. The assertions
+include both endpoints of each face. -/
 theorem exists_vertical_face_outwardFirst {a b c d : ℝ} [Fact (a < b)] [Fact (c < d)]
     (left : Bool) (y : Icc c d) :
     let x : Icc a b := if left then ⊥ else ⊤

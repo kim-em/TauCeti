@@ -9,14 +9,18 @@ public import TauCeti.Analysis.BoxIntegral.IntervalIntegral
 public import Mathlib.Topology.Path
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer chains of planar paths
 
-An arc is an existing `Path` with its endpoints retained. Chains are finitely supported
-integer coefficients on these arcs. The endpoint boundary is terminal minus initial endpoint.
-The coordinate integral is the integer-linear extension of the actual Henstock integral.
-`Integrable` records genuine gauge integrability on every arc with nonzero coefficient.
+An arc is an existing {name}`Path` with its endpoints retained. Chains are finitely supported
+integer coefficients on these arcs. The endpoint boundary is terminal minus initial endpoint. The
+coordinate integral is the integer-linear extension of the actual Henstock integral.
+{forward (full := TauCeti.Green.BoundaryChain.Integrable)}`Integrable` records genuine gauge
+integrability on every arc with nonzero coefficient.
 -/
 
 public section

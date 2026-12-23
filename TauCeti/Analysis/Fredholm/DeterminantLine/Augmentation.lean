@@ -23,14 +23,14 @@ set_option doc.verso true
 
 Let $`T t : E \to F` be a path of Fredholm operators and $`g : E \to V` finitely many continuous
 linear conditions, with values in a finite-dimensional space $`V`. Where the augmented operator
-`(T t).prod g : E → F × V` is bijective, the determinant line of `T t` is identified with the
-determinant line of $`V` ({name}`LinearMap.detLineEquivOfBijectiveProd`): `T t` is onto, and $`g`
+$`(T(t), g) : E \to F \times V` is bijective, the determinant line of $`T(t)` is identified with the
+determinant line of $`V` ({name}`LinearMap.detLineEquivOfBijectiveProd`): $`T(t)` is onto, and $`g`
 maps its kernel isomorphically onto $`V`. This file shows that these identifications are compatible
 with the transport of orientations along the path ({name}`TauCeti.detLineOrientationTransport`) as
 long as every augmented operator of the path is bijective, and that they change by the sign
 $`(-1)^k` across a regular crossing of the augmented operators with a kernel of dimension $`k`.
 
-* *Transport.* If `(T t).prod g` is bijective for every $`t` between $`a` and $`b`, then for every
+* *Transport.* If $`(T(t), g)` is bijective for every $`t` between $`a` and $`b`, then for every
   nonzero $`c \in \det V` the orientation of the element of $`\det(T(a))` corresponding to $`c` is
   transported to the orientation of the element of $`\det(T(b))` corresponding to $`c`
   ({forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijectiveProd_symm`).
@@ -40,11 +40,11 @@ $`(-1)^k` across a regular crossing of the augmented operators with a kernel of 
   point of a moduli space cut down by the conditions is counted
   ({name}`Module.Ray.complexAugmentationSign`).
 * *Regular crossings.* If instead the augmented operators are bijective except at one parameter
-  $`t_0 \in (a, b)`, where the augmented path `(T t).prod g` crosses regularly (the map
-  $`v \mapsto [(T' v, 0)]` from the kernel of `(T t₀).prod g` to its cokernel is bijective, $`T'`
+  $`t_0 \in (a, b)`, where the augmented path $`(T(t), g)` crosses regularly (the map
+  $`v \mapsto [(T' v, 0)]` from the kernel of $`(T(t_0), g)` to its cokernel is bijective, $`T'`
   being the derivative of $`T` at $`t_0`), transport carries the element of $`\det(T(a))`
   corresponding to $`c` to $`(-1)^k` times the element of $`\det(T(b))` corresponding to $`c`, with
-  $`k` the dimension of the kernel of `(T t₀).prod g`
+  $`k` the dimension of the kernel of $`(T(t_0), g)`
   ({forward (full := TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijectiveProd_symm_eq_neg_one_pow_smul)}`detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijectiveProd_symm_eq_neg_one_pow_smul`),
   and so multiplies the complex sign by $`(-1)^k`
   ({forward}`TauCeti.complexAugmentationSign_detLineOrientationTransport_eq_neg_one_pow_mul`). The
@@ -55,22 +55,24 @@ $`(-1)^k` across a regular crossing of the augmented operators with a kernel of 
   ({name}`ContinuousLinearMap.parameterToCoker_comp_bijective_iff`).
 
 The identification $`\det(T(t)) \simeq \det V` is the composition law of determinant lines
-({name}`LinearMap.detLineCompEquiv`) for `T t = fst ∘ (T t).prod g`, followed by the trivialization
-of the determinant line of the bijective operator `(T t).prod g` and the identification
-`det fst ≃ det V` ({name}`LinearMap.detLineFstEquiv`). Orientation transport commutes with the
-composition law ({name}`TauCeti.detLineOrientationTransport_clm_comp`), carries the trivialization
-of a path of invertible operators to the trivialization at the other end
+({name}`LinearMap.detLineCompEquiv`) for $`T(t) = \operatorname{fst} \circ (T(t), g)`, followed by
+the trivialization of the determinant line of the bijective operator $`(T(t), g)` and the
+identification $`\det(\operatorname{fst}) \simeq \det V` ({name}`LinearMap.detLineFstEquiv`).
+Orientation transport commutes with the composition law
+({name}`TauCeti.detLineOrientationTransport_clm_comp`), carries the trivialization of a path of
+invertible operators to the trivialization at the other end
 ({name}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`) and is
-the identity along the constant path `fst` ({name}`TauCeti.detLineOrientationTransport_const`).
-Along such a path every `T t` is onto and $`g` maps its kernel isomorphically onto $`V`, so the
-kernel has constant dimension $`\dim V` and the cokernel is zero; the normalization sign of the
-composition law is $`1` because `(T t).prod g` and `fst` are onto. For a general finite-dimensional
-Hausdorff topological vector space $`V`, such as a sum of fibres of a vector bundle, the statement
-is read in a normed model of $`V` through a linear isomorphism, along which
+the identity along the constant path {name (full := ContinuousLinearMap.fst)}`fst`
+({name}`TauCeti.detLineOrientationTransport_const`). Along such a path every $`T(t)` is onto and
+$`g` maps its kernel isomorphically onto $`V`, so the kernel has constant dimension $`\dim V` and
+the cokernel is zero; the normalization sign of the composition law is $`1` because $`(T(t), g)` and
+{name (full := ContinuousLinearMap.fst)}`fst` are onto. For a general finite-dimensional Hausdorff
+topological vector space $`V`, such as a sum of fibres of a vector bundle, the statement is read in
+a normed model of $`V` through a linear isomorphism, along which
 {name}`LinearMap.detLineEquivOfBijectiveProd` is natural
 ({name}`LinearMap.detLineEquivOfBijectiveProd_eq_trans_detLineCongr`).
 
-In Taubes's count of pseudoholomorphic curves, this is meant to be applied with `T t` the normal
+In Taubes's count of pseudoholomorphic curves, this is meant to be applied with $`T(t)` the normal
 Cauchy–Riemann operator of a curve along a path of almost complex structures and $`g` the
 evaluation at the point constraints, once those operators are realized as a continuous Fredholm
 path, differentiable at its degenerate parameters; the complex sign is then the sign of the curve
@@ -84,7 +86,7 @@ regular crossing with a one-dimensional kernel.
   $`B'` relative to $`g` and $`g'`
   ({forward}`TauCeti.IsComplexLinearMap.complexAugmentationSign_canonicalDetLineOrientation_prodMap`).
   The canonical orientation of the direct sum is the direct sum of the canonical orientations up to
-  the sign `(-1) ^ (dim coker B * dim coker B')`
+  the sign $`(-1)^{\dim \operatorname{coker} B \cdot \dim \operatorname{coker} B'}`
   ({name}`TauCeti.IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap`),
   which is $`1` where the augmented operators are bijective since $`B` is then onto, and complex
   signs multiply over direct sums
@@ -94,9 +96,10 @@ regular crossing with a one-dimensional kernel.
   this says that the sign of the configuration is the product of the signs of its components; that
   identification is not made here.
 * *Finite direct sums.* The same holds for a finite family: the complex sign of the canonical
-  orientation of `⨁ᵢ B i`, built from `⨁ᵢ A i` with the coordinatewise almost complex structures
-  ({name}`TauCeti.AlmostComplexStructure.pi`), relative to `⨁ᵢ g i`, is the product of the complex
-  signs of the canonical orientations of the `B i` relative to the `g i`
+  orientation of $`\bigoplus_i B(i)`, built from $`\bigoplus_i A(i)` with the coordinatewise almost
+  complex structures ({name}`TauCeti.AlmostComplexStructure.pi`), relative to $`\bigoplus_i g(i)`,
+  is the product of the complex signs of the canonical orientations of the $`B(i)` relative to the
+  $`g(i)`
   ({forward}`TauCeti.IsComplexLinearMap.complexAugmentationSign_canonicalDetLineOrientation_piMap`),
   and $`1` for the empty family. For {forward_lean}`Fin (n + 1)` the splitting
   {name}`Fin.consEquivL` conjugates the direct sum to the binary direct sum of the first factor and
@@ -104,7 +107,7 @@ regular crossing with a one-dimensional kernel.
   ({name}`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`) and complex
   signs ({name}`Module.Ray.complexAugmentationSign_map_detLineCongr`) are natural; a general finite
   index type is reindexed by {forward_lean}`Fin n`. On zero spaces, the case of the empty family,
-  the canonical orientation has complex sign $`1` (`TauCeti.IsComplexLinearMap.`
+  the canonical orientation has complex sign $`1` ({name}`TauCeti.IsComplexLinearMap`.
   {forward (full := TauCeti.IsComplexLinearMap.complexAugmentationSign_canonicalDetLineOrientation_eq_one_of_subsingleton)}`complexAugmentationSign_canonicalDetLineOrientation_eq_one_of_subsingleton`):
   its sign $`s` is $`\pm1` and satisfies $`s = s \cdot s`, by the binary formula for $`B \oplus B`.
   Each of these conjugations is an instance of the naturality of the complex sign of the canonical
@@ -122,7 +125,7 @@ regular crossing with a one-dimensional kernel.
   the complex signs of canonical orientations multiply over direct sums.
 * {forward}`TauCeti.IsComplexLinearMap.complexAugmentationSign_canonicalDetLineOrientation_piMap`:
   the complex signs of canonical orientations multiply over finite direct sums.
-* `TauCeti.IsComplexLinearMap.`
+* {name}`TauCeti.IsComplexLinearMap`.
   {forward (full := TauCeti.IsComplexLinearMap.complexAugmentationSign_canonicalDetLineOrientation_eq_one_of_subsingleton)}`complexAugmentationSign_canonicalDetLineOrientation_eq_one_of_subsingleton`:
   on zero spaces the complex sign of the canonical orientation is $`1`.
 * {forward}`TauCeti.IsComplexLinearMap.complexAugmentationSign_canonicalDetLineOrientation_congr`:
@@ -155,10 +158,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 
 omit [CompleteSpace E] [CompleteSpace F] in
 /-- At a bijective augmented operator {lean}`T₀.prod g`, the element of $`\det T_0` corresponding to
-$`c \in \det W` is the image, under the normalized composition law for `T₀ = fst ∘ T₀.prod g`, of
-the generator of `det (T₀.prod g)` given by bijectivity tensored with the element of `det fst`
-corresponding to {lean}`c`. The normalization sign is $`1`, since {lean}`T₀.prod g` and {name}`fst`
-are onto. Here `fst ∘ T₀.prod g` is {lean}`T₀` by definition
+$`c \in \det W` is the image, under the normalized composition law for
+{lean}`T₀ = (fst ℝ F W).comp (T₀.prod g)`, of the generator of $`\det((T_0, g))` given by
+bijectivity tensored with the element of $`\det(\operatorname{fst})` corresponding to {lean}`c`. The
+normalization sign is $`1`, since {lean}`T₀.prod g` and {name}`fst` are onto. Here
+{lean}`(fst ℝ F W).comp (T₀.prod g)` is {lean}`T₀` by definition
 ({name}`ContinuousLinearMap.fst_comp_prod` holds by {name}`rfl` on each vector), so both sides lie
 in the determinant line of {lean}`T₀`. -/
 private theorem detLineEquivOfBijectiveProd_symm_eq_neg_one_pow_smul {W : Type*}
@@ -183,11 +187,11 @@ private theorem detLineEquivOfBijectiveProd_symm_eq_neg_one_pow_smul {W : Type*}
     LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply, one_smul]
 
 /-- Orientation transport along {lean}`T` read through the composition law for
-`T t = fst ∘ (T t).prod g`, for a normed space of conditions: if transport along the augmented path
-carries the generator of `det ((T a).prod g)` given by bijectivity to {lean}`u` times that of
-`det ((T b).prod g)`, for a unit {lean}`u`, then transport along {lean}`T` carries the element of
-$`\det(T(a))` corresponding to $`c \in \det W` to {lean}`u` times the element of $`\det(T(b))`
-corresponding to {lean}`c`. -/
+$`T(t) = \operatorname{fst} \circ (T(t), g)`, for a normed space of conditions: if transport along
+the augmented path carries the generator of $`\det((T(a), g))` given by bijectivity to {lean}`u`
+times that of $`\det((T(b), g))`, for a unit {lean}`u`, then transport along {lean}`T` carries the
+element of $`\det(T(a))` corresponding to $`c \in \det W` to {lean}`u` times the element of
+$`\det(T(b))` corresponding to {lean}`c`. -/
 private theorem detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijectiveProd_symm_of_prod
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     {g : E →L[ℝ] W} (hT : ContinuousOn T (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
@@ -309,7 +313,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [IsTop
 /-- *Transport along bijective augmented operators.* Let {lean}`T` be a path of operators which are
 continuous and Fredholm between {lean}`a` and {lean}`b`, and $`g : E \to V` continuous linear
 conditions with values in a finite-dimensional Hausdorff topological vector space, such that the
-augmented operator `(T t).prod g` is bijective for every $`t` between {lean}`a` and {lean}`b`. Then
+augmented operator $`(T(t), g)` is bijective for every $`t` between {lean}`a` and {lean}`b`. Then
 for every nonzero $`c \in \det V`, orientation transport carries the orientation of the element of
 $`\det(T(a))` corresponding to {lean}`c` under {name}`LinearMap.detLineEquivOfBijectiveProd` to the
 orientation of the element of $`\det(T(b))` corresponding to {lean}`c`. -/
@@ -333,7 +337,7 @@ theorem detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijectiveProd_symm
 /-- *Transport along bijective augmented operators keeps complex signs.* Let {lean}`T` be a path of
 operators which are continuous and Fredholm between {lean}`a` and {lean}`b`, and $`g : E \to V`
 continuous linear conditions with values in a finite-dimensional Hausdorff topological vector space
-which is complex, such that the augmented operator `(T t).prod g` is bijective for every $`t`
+which is complex, such that the augmented operator $`(T(t), g)` is bijective for every $`t`
 between {lean}`a` and {lean}`b`. Then orientation transport from {lean}`T a` to {lean}`T b` does not
 change the complex sign of an orientation relative to the conditions
 ({name}`Module.Ray.complexAugmentationSign`). For a Cauchy–Riemann operator augmented by the
@@ -362,11 +366,12 @@ variable {T' : E →L[ℝ] F} {t₀ : ℝ}
 /-- *Transport across a regular crossing of augmented operators.* Let {lean}`T` be a path of
 operators which are continuous and Fredholm between $`a < t_0 < b`, with derivative {lean}`T'` at
 {lean}`t₀`, and $`g : E \to V` continuous linear conditions with values in a finite-dimensional
-Hausdorff topological vector space. Suppose the augmented operator `(T t).prod g` is bijective for
+Hausdorff topological vector space. Suppose the augmented operator $`(T(t), g)` is bijective for
 every $`t \ne t_0` between {lean}`a` and {lean}`b`, and that at {lean}`t₀` the augmented path
-crosses regularly: the crossing map `ker ((T t₀).prod g) → (F × V) ⧸ range ((T t₀).prod g)`,
-$`v \mapsto [(T' v, 0)]`, is bijective. Then for every nonzero $`c \in \det V`, orientation
-transport carries the orientation of the element of $`\det(T(a))` corresponding to {lean}`c` under
+crosses regularly: the crossing map
+$`\ker((T(t_0), g)) \to (F \times V) / \operatorname{range}((T(t_0), g))`, $`v \mapsto [(T' v, 0)]`,
+is bijective. Then for every nonzero $`c \in \det V`, orientation transport carries the orientation
+of the element of $`\det(T(a))` corresponding to {lean}`c` under
 {name}`LinearMap.detLineEquivOfBijectiveProd` to $`(-1)^k` times the orientation of the element of
 $`\det(T(b))` corresponding to {lean}`c`, where $`k` is the dimension of the kernel of
 {lean}`(T t₀).prod g`. -/
@@ -654,13 +659,14 @@ variable {ι : Type*} {E F W : ι → Type*} [∀ i, NormedAddCommGroup (E i)] [
   {J : ∀ i, AlmostComplexStructure (E i)} {J' : ∀ i, AlmostComplexStructure (F i)}
   {A B : ∀ i, E i →L[ℝ] F i}
 
-/-- *Complex signs of canonical orientations multiply over finite direct sums.* Let `A i` be a
-finite family of Fredholm operators intertwining almost complex structures, `B i` operators with
-`B i - A i` compact, and `g i` finitely many conditions on their sources with values in complex
+/-- *Complex signs of canonical orientations multiply over finite direct sums.* Let $`A(i)` be a
+finite family of Fredholm operators intertwining almost complex structures, $`B(i)` operators with
+$`B(i) - A(i)` compact, and $`g(i)` finitely many conditions on their sources with values in complex
 spaces. The complex sign ({name}`Module.Ray.complexAugmentationSign`) of the canonical orientation
-of the direct sum `⨁ᵢ B i`, built from `⨁ᵢ A i` with the coordinatewise almost complex structures,
-relative to the conditions `⨁ᵢ g i`, is the product of the complex signs of the canonical
-orientations of the `B i` relative to the `g i`. For the empty family both sides are $`1`. -/
+of the direct sum $`\bigoplus_i B(i)`, built from $`\bigoplus_i A(i)` with the coordinatewise almost
+complex structures, relative to the conditions $`\bigoplus_i g(i)`, is the product of the complex
+signs of the canonical orientations of the $`B(i)` relative to the $`g(i)`. For the empty family
+both sides are $`1`. -/
 theorem IsComplexLinearMap.complexAugmentationSign_canonicalDetLineOrientation_piMap [Fintype ι]
     (hA : ∀ i, IsComplexLinearMap (J i) (J' i) (A i : E i →ₗ[ℝ] F i))
     (hAF : ∀ i, (A i).IsFredholm) (hK : ∀ i, IsCompactOperator ⇑(B i - A i))

@@ -9,21 +9,26 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import TauCeti.Analysis.GradientFlow.MoreauYosida.Existence
 public import TauCeti.Topology.Semicontinuity.GammaConvergence
 import TauCeti.Algebra.Order.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of resolvents under Γ-convergence
 
-Let `Φ n` be energies on a pseudometric space `X` that Γ-converge to an energy `φ`, let
-`x n → x₀` be base points and `τ > 0` a time step. A resolvent step `J_τ x` minimizes the
-penalized energy `y ↦ φ y + d(x, y)² / (2τ)`. The penalties `d(x n, ·)² / (2τ)` converge
-continuously to `d(x₀, ·)² / (2τ)`, so the penalized energies of `Φ n` at `x n` Γ-converge to the
-penalized energy of `φ` at `x₀`, and the fundamental theorem of Γ-convergence applies to them:
+Let $`\Phi n` be energies on a pseudometric space $`X` that Γ-converge to an energy $`\varphi`, let
+$`x n \to x_0` be base points and $`\tau > 0` a time step. A resolvent step $`J_{\tau} x` minimizes
+the penalized energy $`y \mapsto \varphi y + d(x, y)^2 / (2\tau)`. The penalties
+$`d(x n, \cdot)^2 / (2\tau)` converge continuously to $`d(x_0, \cdot)^2 / (2\tau)`, so the penalized
+energies of $`\Phi n` at $`x n` Γ-converge to the penalized energy of $`\varphi` at $`x_0`, and the
+fundamental theorem of Γ-convergence applies to them:
 
-* the Moreau–Yosida approximations converge, `(Φ n)_τ (x n) → φ_τ (x₀)`, once the penalized
-  energies are equicoercive;
-* cluster points of resolvent steps `y n ∈ J^{Φ n}_τ (x n)` are resolvent steps of `φ` from `x₀`;
-* under equicoercivity, and if `φ` is not identically `⊤`, every sequence of resolvent steps has a
-  subsequence converging to a resolvent step of `φ` from `x₀`.
+* the Moreau–Yosida approximations converge, $`(\Phi n)_{\tau} (x n) \to \varphi_{\tau} (x_0)`, once
+  the penalized energies are equicoercive;
+* cluster points of resolvent steps $`y n \in J^{\Phi n}_{\tau} (x n)` are resolvent steps of
+  $`\varphi` from $`x_0`;
+* under equicoercivity, and if $`\varphi` is not identically $`\top`, every sequence of resolvent
+  steps has a subsequence converging to a resolvent step of $`\varphi` from $`x_0`.
 
 This is the static half of the stability theory of gradient flows under Γ-convergence: one
 implicit Euler step of the limit energy is the limit of implicit Euler steps of the approximating
@@ -31,25 +36,26 @@ energies.
 
 Equicoercivity of the penalized energies is a hypothesis of the convergence results. On a proper
 space it holds as soon as the base points stay bounded and the energies are uniformly coercive,
-`(Φ n)_{τ₀}(z) ≥ c` for a time step `τ₀ > τ`, a point `z` and a real `c`
-(`TauCeti.equicoercive_add_edist_sq_div`). This is the uniform version of the coercivity
-hypothesis under which resolvent steps exist (`TauCeti.moreauYosidaResolvent_nonempty`).
+$`(\Phi n)_{\tau_0}(z) \ge c` for a time step $`\tau_0 > \tau`, a point $`z` and a real $`c`
+({forward}`TauCeti.equicoercive_add_edist_sq_div`). This is the uniform version of the coercivity
+hypothesis under which resolvent steps exist ({name}`TauCeti.moreauYosidaResolvent_nonempty`).
 
 ## Main results
 
-* `TauCeti.TendstoGamma.add_edist_sq_div`: the penalized energies Γ-converge.
-* `TauCeti.TendstoGamma.tendsto_moreauYosida`: convergence of the Moreau–Yosida approximations.
-* `TauCeti.TendstoGamma.mem_moreauYosidaResolvent_of_tendsto`: cluster points of resolvent steps
-  are resolvent steps.
-* `TauCeti.TendstoGamma.exists_tendsto_mem_moreauYosidaResolvent`: resolvent steps have a
+* {forward}`TauCeti.TendstoGamma.add_edist_sq_div`: the penalized energies Γ-converge.
+* {forward}`TauCeti.TendstoGamma.tendsto_moreauYosida`: convergence of the Moreau–Yosida
+  approximations.
+* {forward}`TauCeti.TendstoGamma.mem_moreauYosidaResolvent_of_tendsto`: cluster points of resolvent
+  steps are resolvent steps.
+* {forward}`TauCeti.TendstoGamma.exists_tendsto_mem_moreauYosidaResolvent`: resolvent steps have a
   subsequence converging to a resolvent step.
-* `TauCeti.equicoercive_add_edist_sq_div`: equicoercivity of the penalized energies on a proper
-  space.
+* {forward}`TauCeti.equicoercive_add_edist_sq_div`: equicoercivity of the penalized energies on a
+  proper space.
 
 ## References
 
-* A. Braides, *Γ-convergence for Beginners*, Oxford University Press 2002, Chapter 1.
-* H. Attouch, *Variational Convergence for Functions and Operators*, Pitman 1984.
+* A. Braides, _Γ-convergence for Beginners_, Oxford University Press 2002, Chapter 1.
+* H. Attouch, _Variational Convergence for Functions and Operators_, Pitman 1984.
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, Chapter 2.
 -/
@@ -68,25 +74,26 @@ variable {X : Type*} [PseudoMetricSpace X] {Φ : ℕ → X → EReal} {φ : X �
 
 namespace TendstoGamma
 
-/-- If `Φ n` Γ-converges to `φ` and `x n → x₀`, then for every time step `τ > 0` the penalized
-energies `Φ n + d(x n, ·)² / (2τ)` Γ-converge to `φ + d(x₀, ·)² / (2τ)`. -/
+/-- If $`\Phi n` Γ-converges to {lean}`φ` and $`x n \to x_0`, then for every time step $`\tau > 0`
+the penalized energies $`\Phi n + d(x n, \cdot)^2 / (2\tau)` Γ-converge to
+$`\varphi + d(x_0, \cdot)^2 / (2\tau)`. -/
 theorem add_edist_sq_div (h : TendstoGamma Φ φ) (hx : Tendsto x atTop (𝓝 x₀)) (hτ : 0 < τ) :
     TendstoGamma (fun n y ↦ Φ n y + (edist (x n) y ^ 2 / (2 * τ) : ℝ≥0∞))
       (fun y ↦ φ y + (edist x₀ y ^ 2 / (2 * τ) : ℝ≥0∞)) := by
   simp_rw [coe_edist_sq_div_eq_coe_dist_sq_div hτ]
   exact h.add_tendsto fun _ _ hu ↦ ((hx.dist hu).pow 2).div_const _
 
-/-- **Convergence of Moreau–Yosida approximations.** If `Φ n` Γ-converges to `φ`, `x n → x₀`,
-and the penalized energies `Φ n + d(x n, ·)² / (2τ)` are equicoercive, then
-`(Φ n)_τ (x n) → φ_τ (x₀)`. -/
+/-- *Convergence of Moreau–Yosida approximations.* If $`\Phi n` Γ-converges to {lean}`φ`,
+$`x n \to x_0`, and the penalized energies $`\Phi n + d(x n, \cdot)^2 / (2\tau)` are equicoercive,
+then $`(\Phi n)_{\tau} (x n) \to \varphi_{\tau} (x_0)`. -/
 theorem tendsto_moreauYosida (h : TendstoGamma Φ φ) (hx : Tendsto x atTop (𝓝 x₀)) (hτ : 0 < τ)
     (hc : Equicoercive fun n y ↦ Φ n y + (edist (x n) y ^ 2 / (2 * τ) : ℝ≥0∞)) :
     Tendsto (fun n ↦ moreauYosida (Φ n) τ (x n)) atTop (𝓝 (moreauYosida φ τ x₀)) := by
   simpa only [moreauYosida_eq_iInf] using (h.add_edist_sq_div hx hτ).tendsto_iInf hc
 
-/-- **Cluster points of resolvent steps are resolvent steps.** If `Φ n` Γ-converges to `φ`,
-`x n → x₀`, `y n ∈ J^{Φ n}_τ (x n)` for every `n`, and `y (ψ k) → y₀` along a sequence of
-indices `ψ k → ∞`, then `y₀ ∈ J^φ_τ x₀`. -/
+/-- *Cluster points of resolvent steps are resolvent steps.* If $`\Phi n` Γ-converges to {lean}`φ`,
+$`x n \to x_0`, $`y n \in J^{\Phi n}_{\tau} (x n)` for every $`n`, and $`y (\psi k) \to y_0` along a
+sequence of indices $`\psi k \to \infty`, then $`y_0 \in J^{\varphi}_{\tau} x_0`. -/
 theorem mem_moreauYosidaResolvent_of_tendsto (h : TendstoGamma Φ φ) (hx : Tendsto x atTop (𝓝 x₀))
     (hτ : 0 < τ) {y : ℕ → X} (hy : ∀ n, y n ∈ moreauYosidaResolvent (Φ n) τ (x n))
     {ψ : ℕ → ℕ} (hψ : Tendsto ψ atTop atTop) {y₀ : X} (hy₀ : Tendsto (y ∘ ψ) atTop (𝓝 y₀)) :
@@ -94,10 +101,10 @@ theorem mem_moreauYosidaResolvent_of_tendsto (h : TendstoGamma Φ φ) (hx : Tend
   mem_moreauYosidaResolvent_iff_isMinOn.2 <| (h.add_edist_sq_div hx hτ).isMinOn_of_tendsto
     (fun n ↦ mem_moreauYosidaResolvent_iff_isMinOn.1 (hy n)) hψ hy₀
 
-/-- **Compactness of resolvent steps.** If `Φ n` Γ-converges to `φ`, `x n → x₀`, the penalized
-energies `Φ n + d(x n, ·)² / (2τ)` are equicoercive and `φ` is not identically `⊤`, then every
-sequence of resolvent steps `y n ∈ J^{Φ n}_τ (x n)` has a subsequence converging to a resolvent
-step `y₀ ∈ J^φ_τ x₀`. -/
+/-- *Compactness of resolvent steps.* If $`\Phi n` Γ-converges to {lean}`φ`, $`x n \to x_0`, the
+penalized energies $`\Phi n + d(x n, \cdot)^2 / (2\tau)` are equicoercive and {lean}`φ` is not
+identically $`\top`, then every sequence of resolvent steps $`y n \in J^{\Phi n}_{\tau} (x n)` has a
+subsequence converging to a resolvent step $`y_0 \in J^{\varphi}_{\tau} x_0`. -/
 theorem exists_tendsto_mem_moreauYosidaResolvent (h : TendstoGamma Φ φ)
     (hx : Tendsto x atTop (𝓝 x₀)) (hτ : 0 < τ)
     (hc : Equicoercive fun n y ↦ Φ n y + (edist (x n) y ^ 2 / (2 * τ) : ℝ≥0∞))
@@ -122,10 +129,11 @@ theorem exists_tendsto_mem_moreauYosidaResolvent (h : TendstoGamma Φ φ)
 
 end TendstoGamma
 
-/-- **Equicoercivity of the penalized energies.** On a proper space, let the base points `x n`
-stay in a bounded set and let the energies be uniformly coercive: `c ≤ (Φ n)_{τ₀}(z)` for all `n`,
-for a time step `τ₀`, a point `z` and a real `c`. Then for every time step `0 < τ < τ₀` the
-penalized energies `Φ n + d(x n, ·)² / (2τ)` are equicoercive. -/
+/-- *Equicoercivity of the penalized energies.* On a proper space, let the base points $`x n` stay
+in a bounded set and let the energies be uniformly coercive: $`c \le (\Phi n)_{\tau_0}(z)` for all
+$`n`, for a time step {lean}`τ₀`, a point {lean}`z` and a real {lean}`c`. Then for every time step
+$`0 < \tau < \tau_0` the penalized energies $`\Phi n + d(x n, \cdot)^2 / (2\tau)` are equicoercive.
+-/
 theorem equicoercive_add_edist_sq_div [ProperSpace X] (hx : Bornology.IsBounded (range x))
     (hτ : 0 < τ) (hττ₀ : τ < τ₀) {z : X} {c : ℝ}
     (hΦ : ∀ n, (c : EReal) ≤ moreauYosida (Φ n) τ₀ z) :

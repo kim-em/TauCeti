@@ -14,124 +14,142 @@ import TauCeti.LinearAlgebra.Determinant.DirectSum.Comm
 import TauCeti.LinearAlgebra.Determinant.Segment
 import TauCeti.LinearAlgebra.Determinant.ShortExactProd
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant-line isomorphism of stabilized linear gluing
 
-Linear gluing compares an operator `D` with two pieces `D₁` and `D₂` through finite
-stabilizations. Let `ι₁ : S₁ → F₁` and `ι₂ : S₂ → F₂` be finite-dimensional stabilizers making
-`D₁.coprod ι₁` and `D₂.coprod ι₂` onto, with stabilized kernels `K₁ = ker (D₁.coprod ι₁)` and
-`K₂ = ker (D₂.coprod ι₂)`, and let `j : S₁ × S₂ → F` be a stabilizer of `D` by the product of the
-two stabilizing spaces, with `D.coprod j` onto and stabilized kernel `K = ker (D.coprod j)`. The
-analytic gluing construction supplies a linear isomorphism `g : K₁ × K₂ ≃ K` of stabilized
-kernels. Through the normalized stabilization isomorphisms
-`ContinuousLinearMap.detLineStabilizationEquiv`, the determinant lines of the three operators are
+Linear gluing compares an operator $`D` with two pieces $`D_1` and $`D_2` through finite
+stabilizations. Let $`\iota_1 : S_1 \to F_1` and $`\iota_2 : S_2 \to F_2` be finite-dimensional
+stabilizers making $`\operatorname{coprod}(D_1, \iota_1)` and $`\operatorname{coprod}(D_2, \iota_2)`
+onto, with stabilized kernels $`K_1 = \ker(\operatorname{coprod}(D_1, \iota_1))` and
+$`K_2 = \ker(\operatorname{coprod}(D_2, \iota_2))`, and let $`j : S_1 \times S_2 \to F` be a
+stabilizer of $`D` by the product of the two stabilizing spaces, with
+{name}`ContinuousLinearMap.coprod` of $`D` and $`j` onto and stabilized kernel
+$`K = \ker(\operatorname{coprod}(D, j))`. The analytic gluing construction supplies a linear
+isomorphism $`g : K_1 \times K_2 \simeq K` of stabilized kernels. Through the normalized
+stabilization isomorphisms {name}`ContinuousLinearMap.detLineStabilizationEquiv`, the determinant
+lines of the three operators are
 
-`det D₁ ≃ det K₁ ⊗ (det S₁)^*`, `det D₂ ≃ det K₂ ⊗ (det S₂)^*`, `det D ≃ det K ⊗ (det (S₁ × S₂))^*`,
+$`\det D_1 \simeq \det K_1 \otimes (\det S_1)^*`, $`\det D_2 \simeq \det K_2 \otimes (\det S_2)^*`,
+$`\det D \simeq \det K \otimes (\det (S_1 \times S_2))^*`,
 
-and gathering the factors of the pieces (`TauCeti.detLineTensorDualProdEquiv`) and transporting
-the kernel factor along `g` gives the **ordered gluing isomorphism**
+and gathering the factors of the pieces ({name}`TauCeti.detLineTensorDualProdEquiv`) and
+transporting the kernel factor along $`g` gives the *ordered gluing isomorphism*
 
-`det D₁ ⊗ det D₂ ≃ det D`
+$`\det D_1 \otimes \det D_2 \simeq \det D`
 
-(`ContinuousLinearMap.detLineGluingEquiv`). The order `D₁`, `D₂` and `S₁`, `S₂` is part of the
-data, and the isomorphism carries the Koszul sign `(-1) ^ (dim S₁ * (dim K₂ + dim S₂))`; its value
-on the stabilization isomorphisms of the pieces is
-`ContinuousLinearMap.detLineGluingEquiv_detLineStabilizationEquiv_tmul`.
+({forward}`ContinuousLinearMap.detLineGluingEquiv`). The order $`D_1`, $`D_2` and $`S_1`, $`S_2` is
+part of the data, and the isomorphism carries the Koszul sign
+$`(-1)^{\dim S_1 \cdot (\dim K_2 + \dim S_2)}`; its value on the stabilization isomorphisms of the
+pieces is {forward}`ContinuousLinearMap.detLineGluingEquiv_detLineStabilizationEquiv_tmul`.
 
-The sign is the one for which gluing with no analytic content is the direct sum. If `D` is the
-direct sum `D₁ ⊕ D₂`, stabilized by `ι₁ ⊕ ι₂`, and `g` is the identification of its stabilized
-kernel with `K₁ × K₂` (`ContinuousLinearMap.kerCoprodProdMapEquiv`), the gluing isomorphism is the
-inverse of the normalized direct sum isomorphism
-`(-1) ^ (dim coker D₁ * dim coker D₂) • LinearMap.detLineProdMapEquiv`
-(`ContinuousLinearMap.detLineGluingEquiv_kerCoprodProdMapEquiv`), which depends neither on the
-stabilizers nor on the sign conventions of the stabilizations. The construction also depends on
-the kernel isomorphism `g` only through the determinant of a change of `g`: replacing `g` by
-`g'` multiplies it by `det (g⁻¹ ∘ g')` (`ContinuousLinearMap.detLineGluingEquiv_apply_eq_det_smul`).
-Over `ℝ`, if the segment between `g` and `g'` consists of isomorphisms, this determinant is
-positive (`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul`), so the transported
-orientation does not change. This applies to kernel isomorphisms given by a family of maps affine
-in a right inverse `Q` of `D.coprod j` and bijective along the segment between two right inverses,
-as the gluing maps of analytic gluing are between right inverses of norm at most `C`: the two
-right inverses give the same orientation
-(`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul_of_rightInverse`). Through
-`g`, the stabilization sequence of `D` becomes an exact sequence
-`0 → ker D → K₁ × K₂ → S₁ × S₂ → coker D → 0`, and the gluing isomorphism is its four-term
-isomorphism up to sign
-(`ContinuousLinearMap.detLineGluingEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`).
+The sign is the one for which gluing with no analytic content is the direct sum. If $`D` is the
+direct sum $`D_1 \oplus D_2`, stabilized by $`\iota_1 \oplus \iota_2`, and $`g` is the
+identification of its stabilized kernel with $`K_1 \times K_2`
+({name}`ContinuousLinearMap.kerCoprodProdMapEquiv`), the gluing isomorphism is the inverse of the
+normalized direct sum isomorphism
+$`(-1)^{\dim \operatorname{coker}(D_1) \cdot \dim \operatorname{coker}(D_2)}` times
+{name}`LinearMap.detLineProdMapEquiv`
+({forward}`ContinuousLinearMap.detLineGluingEquiv_kerCoprodProdMapEquiv`), which depends neither on
+the stabilizers nor on the sign conventions of the stabilizations. The construction also depends on
+the kernel isomorphism $`g` only through the determinant of a change of $`g`: replacing $`g` by
+$`g'` multiplies it by $`\det (g^{-1} \circ g')`
+({forward}`ContinuousLinearMap.detLineGluingEquiv_apply_eq_det_smul`). Over $`\mathbb{R}`, if the
+segment between $`g` and $`g'` consists of isomorphisms, this determinant is positive
+({forward}`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul`), so the transported
+orientation does not change. This applies to kernel isomorphisms given by a family of maps affine in
+a right inverse $`Q` of $`\operatorname{coprod}(D, j)` and bijective along the segment between two
+right inverses, as the gluing maps of analytic gluing are between right inverses of norm at most
+$`C`: the two right inverses give the same orientation
+({forward}`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul_of_rightInverse`).
+Through $`g`, the stabilization sequence of $`D` becomes an exact sequence
+$`0 \to \ker D \to K_1 \times K_2 \to S_1 \times S_2 \to \operatorname{coker}(D) \to 0`, and the
+gluing isomorphism is its four-term isomorphism up to sign
+({forward}`ContinuousLinearMap.detLineGluingEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`).
 
-The isomorphism does not depend on the stabilizers. Enlarge `S₁` and `S₂` along injective maps
-`κᵢ : Sᵢ → Sᵢ'` compatible with the stabilizers, and let `g' : K₁' × K₂' ≃ K'` be a kernel
-isomorphism for the larger stabilizers which extends `g` along the inclusions of stabilized
-kernels and preserves stabilizer components modulo the smaller stabilizers. Then `g` and `g'`
-give the same gluing isomorphism
-(`ContinuousLinearMap.detLineGluingEquiv_eq_of_kerCoprodMap`). No sign appears: the Koszul sign
-`(-1) ^ (dim S₁ * (dim K₂ + dim S₂))` of the definition changes under the enlargement exactly by
-the sign of moving the new directions of `S₁'` past those of the second piece. The compatible
-`g'` is not constructed in this abstract setting. For the glued operator on a cylinder, where `g`
-is the gluing map of a right inverse `Q`, the enlarged right inverse `(id × (κ₁ × κ₂)) ∘ Q`
-supplies it (`TauCeti.StripSobolev.gluingDetLineEquiv_rightInverse_prodMap_comp`).
+The isomorphism does not depend on the stabilizers. Enlarge $`S_1` and $`S_2` along injective maps
+$`\kappa_i : S_i \to S_i'` compatible with the stabilizers, and let
+$`g' : K_1' \times K_2' \simeq K'` be a kernel isomorphism for the larger stabilizers which extends
+$`g` along the inclusions of stabilized kernels and preserves stabilizer components modulo the
+smaller stabilizers. Then $`g` and $`g'` give the same gluing isomorphism
+({forward}`ContinuousLinearMap.detLineGluingEquiv_eq_of_kerCoprodMap`). No sign appears: the Koszul
+sign $`(-1)^{\dim S_1 \cdot (\dim K_2 + \dim S_2)}` of the definition changes under the enlargement
+exactly by the sign of moving the new directions of $`S_1'` past those of the second piece. The
+compatible $`g'` is not constructed in this abstract setting. For the glued operator on a cylinder,
+where $`g` is the gluing map of a right inverse $`Q`, the enlarged right inverse
+$`(id \times (\kappa_1 \times \kappa_2)) \circ Q` supplies it
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.Glued.DetLine")}`TauCeti.StripSobolev.gluingDetLineEquiv_rightInverse_prodMap_comp`).
 
 Gluing in the opposite order is the same up to the exchange of the factors and the sign of
-exchanging the summands of a direct sum. If `D` is stabilized by `j'` on `S₂ × S₁` with
-`j' (s₂, s₁) = j (s₁, s₂)`, and `g' : K₂ × K₁ ≃ K'` agrees with `g` up to the swap and the
-reparametrization of the stabilized kernels of `D`, then gluing `D₂` to `D₁` along `g'` sends
-`t₂ ⊗ t₁` to `(-1) ^ ((dim ker D₁ + dim coker D₁) * (dim ker D₂ + dim coker D₂))` times the image
-of `t₁ ⊗ t₂` under gluing `D₁` to `D₂` along `g`
-(`ContinuousLinearMap.detLineGluingEquiv_comm`). The sign is `(-1) ^ (ind D₁ * ind D₂)` and does
-not depend on the stabilizers, although the Koszul signs of the two gluing isomorphisms do; the
-exchange law of the gathering isomorphism
-(`TauCeti.rTensor_detLineCongr_detLineTensorDualProdEquiv_comm`) accounts for the difference.
+exchanging the summands of a direct sum. If $`D` is stabilized by $`j'` on $`S_2 \times S_1` with
+$`j' (s_2, s_1) = j (s_1, s_2)`, and $`g' : K_2 \times K_1 \simeq K'` agrees with $`g` up to the
+swap and the reparametrization of the stabilized kernels of $`D`, then gluing $`D_2` to $`D_1` along
+$`g'` sends $`t_2 \otimes t_1` to
+$`(-1)^{(\dim \ker D_1 + \dim \operatorname{coker}(D_1)) \cdot (\dim \ker D_2 + \dim \operatorname{coker}(D_2))}`
+times the image of $`t_1 \otimes t_2` under gluing $`D_1` to $`D_2` along $`g`
+({forward}`ContinuousLinearMap.detLineGluingEquiv_comm`). The sign is
+$`(-1)^{\operatorname{ind}(D_1) \cdot \operatorname{ind}(D_2)}` and does not depend on the
+stabilizers, although the Koszul signs of the two gluing isomorphisms do; the exchange law of the
+gathering isomorphism ({name}`TauCeti.rTensor_detLineCongr_detLineTensorDualProdEquiv_comm`)
+accounts for the difference.
 
-The isomorphism is compatible with parameters. Over `ℝ`, let `D₁ x`, `D₂ x` and `D x` be
-continuous families of operators with fixed stabilizers, and let the kernel isomorphisms `g x` be
-restrictions of a continuous family of operators `(E₁ × S₁) × (E₂ × S₂) → E × (S₁ × S₂)`, as the
-gluing maps of analytic gluing are. Read in kernel charts with the gluing stabilizers, the gluing
-isomorphism is the gathering of the readings of the pieces, transported along the coordinate form
-of `g x` and multiplied by a Koszul sign depending only on the charts
-(`ContinuousLinearMap.detLineChartEquiv_detLineGluingEquiv_tmul`). The coordinate form depends
-continuously on `x`, so gluing carries coherent families of elements of the determinant lines of
-the pieces, that is continuous orientations, to a coherent family for `D`
-(`TauCeti.IsDetLineCoherentOn.detLineGluingEquiv`), and orientation transport along paths commutes
-with gluing (`TauCeti.detLineOrientationTransport_detLineGluingEquiv`).
+The isomorphism is compatible with parameters. Over $`\mathbb{R}`, let $`D_1 x`, $`D_2 x` and $`D x`
+be continuous families of operators with fixed stabilizers, and let the kernel isomorphisms $`g x`
+be restrictions of a continuous family of operators
+$`(E_1 \times S_1) \times (E_2 \times S_2) \to E \times (S_1 \times S_2)`, as the gluing maps of
+analytic gluing are. Read in kernel charts with the gluing stabilizers, the gluing isomorphism is
+the gathering of the readings of the pieces, transported along the coordinate form of $`g x` and
+multiplied by a Koszul sign depending only on the charts
+({forward}`ContinuousLinearMap.detLineChartEquiv_detLineGluingEquiv_tmul`). The coordinate form
+depends continuously on $`x`, so gluing carries coherent families of elements of the determinant
+lines of the pieces, that is continuous orientations, to a coherent family for $`D`
+({forward}`TauCeti.IsDetLineCoherentOn.detLineGluingEquiv`), and orientation transport along paths
+commutes with gluing ({forward}`TauCeti.detLineOrientationTransport_detLineGluingEquiv`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.detLineGluingEquiv`: the ordered isomorphism `det D₁ ⊗ det D₂ ≃ det D`
-  induced by an isomorphism `K₁ × K₂ ≃ K` of stabilized kernels.
+* {forward}`ContinuousLinearMap.detLineGluingEquiv`: the ordered isomorphism
+  $`\det D_1 \otimes \det D_2 \simeq \det D` induced by an isomorphism $`K_1 \times K_2 \simeq K` of
+  stabilized kernels.
 
 ## Main results
 
-* `ContinuousLinearMap.detLineGluingEquiv_detLineStabilizationEquiv_tmul`: its value on the
+* {forward}`ContinuousLinearMap.detLineGluingEquiv_detLineStabilizationEquiv_tmul`: its value on the
   stabilization isomorphisms of the pieces.
-* `ContinuousLinearMap.detLineGluingEquiv_apply_eq_det_smul`: changing the kernel isomorphism
-  multiplies it by the determinant of the change.
-* `ContinuousLinearMap.detLineGluingEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`:
+* {forward}`ContinuousLinearMap.detLineGluingEquiv_apply_eq_det_smul`: changing the kernel
+  isomorphism multiplies it by the determinant of the change.
+* {forward}`ContinuousLinearMap.detLineGluingEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`:
   it is the four-term isomorphism of the exact sequence
-  `0 → ker D → K₁ × K₂ → S₁ × S₂ → coker D → 0` defined by `g`, up to sign.
-* `ContinuousLinearMap.detLineGluingEquiv_kerCoprodProdMapEquiv`: for the direct sum and its
-  tautological kernel identification it is the inverse of the normalized direct sum isomorphism.
-* `ContinuousLinearMap.detLineGluingEquiv_eq_of_kerCoprodMap`: enlarging the stabilizers, with a
-  compatible kernel isomorphism, does not change it.
-* `ContinuousLinearMap.detLineGluingEquiv_comm`: gluing in the opposite order changes it by the
-  exchange of the factors and the sign `(-1) ^ (ind D₁ * ind D₂)`.
-* `ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul`: over `ℝ`, kernel
-  isomorphisms joined by a segment of isomorphisms give gluing isomorphisms differing by a
+  $`0 \to \ker D \to K_1 \times K_2 \to S_1 \times S_2 \to \operatorname{coker}(D) \to 0` defined by
+  $`g`, up to sign.
+* {forward}`ContinuousLinearMap.detLineGluingEquiv_kerCoprodProdMapEquiv`: for the direct sum and
+  its tautological kernel identification it is the inverse of the normalized direct sum isomorphism.
+* {forward}`ContinuousLinearMap.detLineGluingEquiv_eq_of_kerCoprodMap`: enlarging the stabilizers,
+  with a compatible kernel isomorphism, does not change it.
+* {forward}`ContinuousLinearMap.detLineGluingEquiv_comm`: gluing in the opposite order changes it by
+  the exchange of the factors and the sign
+  $`(-1)^{\operatorname{ind}(D_1) \cdot \operatorname{ind}(D_2)}`.
+* {forward}`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul`: over $`\mathbb{R}`,
+  kernel isomorphisms joined by a segment of isomorphisms give gluing isomorphisms differing by a
   positive factor.
-* `ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul_of_rightInverse`: over `ℝ`,
-  kernel isomorphisms affine in a right inverse and bijective along a segment of right inverses
-  give gluing isomorphisms differing by a positive factor.
-* `ContinuousLinearMap.detLineChartEquiv_detLineGluingEquiv_tmul`: read in kernel charts with the
-  gluing stabilizers, it is the gathering of the readings of the pieces transported along the
-  coordinate form `G₁ × G₂ ≃ G` of `g`, up to a Koszul sign depending only on the charts.
-* `TauCeti.IsDetLineCoherentOn.detLineGluingEquiv`: gluing coherent families along kernel
+* {forward}`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul_of_rightInverse`: over
+  $`\mathbb{R}`, kernel isomorphisms affine in a right inverse and bijective along a segment of
+  right inverses give gluing isomorphisms differing by a positive factor.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_detLineGluingEquiv_tmul`: read in kernel charts
+  with the gluing stabilizers, it is the gathering of the readings of the pieces transported along
+  the coordinate form $`G_1 \times G_2 \simeq G` of $`g`, up to a Koszul sign depending only on the
+  charts.
+* {forward}`TauCeti.IsDetLineCoherentOn.detLineGluingEquiv`: gluing coherent families along kernel
   isomorphisms which restrict a continuous family of ambient maps gives a coherent family.
-* `TauCeti.detLineOrientationTransport_detLineGluingEquiv`: orientation transport commutes with
-  gluing.
+* {forward}`TauCeti.detLineOrientationTransport_detLineGluingEquiv`: orientation transport commutes
+  with gluing.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles and stabilization).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -163,22 +181,26 @@ section Gluing
 
 variable {D : E →L[𝕜] F} {j : S₁ × S₂ →L[𝕜] F}
 
-/-- **The ordered determinant-line isomorphism of stabilized linear gluing.** Let `D₁.coprod ι₁`
-and `D₂.coprod ι₂` be onto, with finite-dimensional stabilizing spaces `S₁` and `S₂` and
-stabilized kernels `K₁ = ker (D₁.coprod ι₁)` and `K₂ = ker (D₂.coprod ι₂)`, and let `D.coprod j`
-be onto for a stabilizer `j` of `D` by `S₁ × S₂`. An isomorphism `g : K₁ × K₂ ≃ K` onto the
-stabilized kernel `K = ker (D.coprod j)` of `D` induces
+/-- *The ordered determinant-line isomorphism of stabilized linear gluing.* Let {lean}`D₁.coprod ι₁`
+and {lean}`D₂.coprod ι₂` be onto, with finite-dimensional stabilizing spaces {lean}`S₁` and
+{lean}`S₂` and stabilized kernels $`K_1 = \ker(\operatorname{coprod}(D_1, \iota_1))` and
+$`K_2 = \ker(\operatorname{coprod}(D_2, \iota_2))`, and let {lean}`D.coprod j` be onto for a
+stabilizer {lean}`j` of {lean}`D` by $`S_1 \times S_2`. An isomorphism
+$`g : K_1 \times K_2 \simeq K` onto the stabilized kernel $`K = \ker(\operatorname{coprod}(D, j))`
+of {lean}`D` induces
 
-`det D₁ ⊗ det D₂ ≃ det D`:
+$`\det D_1 \otimes \det D_2 \simeq \det D`:
 
-read `det Dᵢ` as `det Kᵢ ⊗ (det Sᵢ)^*` by the normalized stabilization isomorphisms
-(`ContinuousLinearMap.detLineStabilizationEquiv`), gather the two factors into
-`det (K₁ × K₂) ⊗ (det (S₁ × S₂))^*` (`TauCeti.detLineTensorDualProdEquiv`), transport the kernel
-factor along `g`, read the result as `det D`, and multiply by the Koszul sign
-`(-1) ^ (dim S₁ * (dim K₂ + dim S₂))`. The sign makes the direct sum with its tautological kernel
-identification glue to the normalized direct sum isomorphism
-(`ContinuousLinearMap.detLineGluingEquiv_kerCoprodProdMapEquiv`). The kernel of `D` is
-finite-dimensional, since `g` makes the stabilized kernel of `D` finite-dimensional. -/
+read $`\det D_i` as $`\det K_i \otimes (\det S_i)^*` by the normalized stabilization isomorphisms
+({name}`ContinuousLinearMap.detLineStabilizationEquiv`), gather the two factors into
+$`\det (K_1 \times K_2) \otimes (\det (S_1 \times S_2))^*`
+({name}`TauCeti.detLineTensorDualProdEquiv`), transport the kernel factor along {lean}`g`, read the
+result as $`\det D`, and multiply by the Koszul sign $`(-1)^{\dim S_1 \cdot (\dim K_2 + \dim S_2)}`.
+The sign makes the direct sum with its tautological kernel identification glue to the normalized
+direct sum isomorphism ({forward}`ContinuousLinearMap.detLineGluingEquiv_kerCoprodProdMapEquiv`).
+The kernel of {lean}`D` is finite-dimensional, since {lean}`g` makes the stabilized kernel of
+{lean}`D` finite-dimensional.
+-/
 noncomputable def detLineGluingEquiv (h₁ : Function.Surjective (D₁.coprod ι₁))
     (h₂ : Function.Surjective (D₂.coprod ι₂)) (h : Function.Surjective (D.coprod j))
     (g : ((D₁.coprod ι₁).ker × (D₂.coprod ι₂).ker) ≃ₗ[𝕜] (D.coprod j).ker) :
@@ -193,9 +215,9 @@ noncomputable def detLineGluingEquiv (h₁ : Function.Surjective (D₁.coprod ι
     detLineStabilizationEquiv D j h ≪≫ₗ
     LinearEquiv.smulOfUnit ((-1) ^ (finrank 𝕜 S₁ * (finrank 𝕜 (D₂.coprod ι₂).ker + finrank 𝕜 S₂)))
 
-/-- `ContinuousLinearMap.detLineGluingEquiv` is the composite of the inverse stabilization
-isomorphisms of the pieces, the gathering isomorphism `TauCeti.detLineTensorDualProdEquiv`, the
-transport along `g`, the stabilization isomorphism of `D` and the Koszul sign. -/
+/-- {name}`ContinuousLinearMap.detLineGluingEquiv` is the composite of the inverse stabilization
+isomorphisms of the pieces, the gathering isomorphism {name}`TauCeti.detLineTensorDualProdEquiv`,
+the transport along {lean}`g`, the stabilization isomorphism of {lean}`D` and the Koszul sign. -/
 theorem detLineGluingEquiv_def [FiniteDimensional 𝕜 D.ker] (h₁ : Function.Surjective (D₁.coprod ι₁))
     (h₂ : Function.Surjective (D₂.coprod ι₂)) (h : Function.Surjective (D.coprod j))
     (g : ((D₁.coprod ι₁).ker × (D₂.coprod ι₂).ker) ≃ₗ[𝕜] (D.coprod j).ker) :
@@ -209,11 +231,11 @@ theorem detLineGluingEquiv_def [FiniteDimensional 𝕜 D.ker] (h₁ : Function.S
           ((-1) ^ (finrank 𝕜 S₁ * (finrank 𝕜 (D₂.coprod ι₂).ker + finrank 𝕜 S₂))) :=
   (rfl)
 
-/-- **The gluing isomorphism on stabilizations of the pieces.** For `x₁` in
-`det K₁ ⊗ (det S₁)^*` and `x₂` in `det K₂ ⊗ (det S₂)^*`, the gluing isomorphism sends the tensor
-product of their images in `det D₁` and `det D₂` to the image in `det D` of their product
-(`TauCeti.detLineTensorDualProdEquiv`) transported along `g`, times
-`(-1) ^ (dim S₁ * (dim K₂ + dim S₂))`. -/
+/-- *The gluing isomorphism on stabilizations of the pieces.* For {lean}`x₁` in
+$`\det K_1 \otimes (\det S_1)^*` and {lean}`x₂` in $`\det K_2 \otimes (\det S_2)^*`, the gluing
+isomorphism sends the tensor product of their images in $`\det D_1` and $`\det D_2` to the image in
+$`\det D` of their product ({name}`TauCeti.detLineTensorDualProdEquiv`) transported along {lean}`g`,
+times $`(-1)^{\dim S_1 \cdot (\dim K_2 + \dim S_2)}`. -/
 theorem detLineGluingEquiv_detLineStabilizationEquiv_tmul [FiniteDimensional 𝕜 D.ker]
     (h₁ : Function.Surjective (D₁.coprod ι₁)) (h₂ : Function.Surjective (D₂.coprod ι₂))
     (h : Function.Surjective (D.coprod j))
@@ -227,10 +249,10 @@ theorem detLineGluingEquiv_detLineStabilizationEquiv_tmul [FiniteDimensional �
           (TauCeti.detLineTensorDualProdEquiv 𝕜 _ _ _ _ (x₁ ⊗ₜ x₂))) := by
   simp [detLineGluingEquiv_def, LinearEquiv.smulOfUnit, Units.smul_def]
 
-/-- **Changing the kernel isomorphism.** Replacing the isomorphism `g : K₁ × K₂ ≃ K` of stabilized
-kernels by `g'` multiplies the gluing isomorphism by the determinant of the automorphism
-`g⁻¹ ∘ g'` of `K₁ × K₂`. Over `ℝ`, two kernel isomorphisms therefore induce the same orientation
-transport exactly when this determinant is positive. -/
+/-- *Changing the kernel isomorphism.* Replacing the isomorphism $`g : K_1 \times K_2 \simeq K` of
+stabilized kernels by {lean}`g'` multiplies the gluing isomorphism by the determinant of the
+automorphism $`g^{-1} \circ g'` of $`K_1 \times K_2`. Over $`\mathbb{R}`, two kernel isomorphisms
+therefore induce the same orientation transport exactly when this determinant is positive. -/
 theorem detLineGluingEquiv_apply_eq_det_smul (h₁ : Function.Surjective (D₁.coprod ι₁))
     (h₂ : Function.Surjective (D₂.coprod ι₂)) (h : Function.Surjective (D.coprod j))
     (g g' : ((D₁.coprod ι₁).ker × (D₂.coprod ι₂).ker) ≃ₗ[𝕜] (D.coprod j).ker)
@@ -246,16 +268,19 @@ theorem detLineGluingEquiv_apply_eq_det_smul (h₁ : Function.Surjective (D₁.c
     (TauCeti.detLine 𝕜 (S₁ × S₂))) g g'
   simp only [detLineGluingEquiv_def, LinearEquiv.trans_apply, hg, map_smul]
 
-/-- **The gluing isomorphism and the exact sequence of gluing.** Let `fK : ker D → K₁ × K₂` and
-`b : K₁ × K₂ → S₁ × S₂` be the maps through which `g` identifies the stabilization sequence
-`0 → ker D → K → S₁ × S₂ → coker D → 0` of `D` with an exact sequence
+/-- *The gluing isomorphism and the exact sequence of gluing.* Let $`fK : \ker D \to K_1 \times K_2`
+and $`b : K_1 \times K_2 \to S_1 \times S_2` be the maps through which {lean}`g` identifies the
+stabilization sequence $`0 \to \ker D \to K \to S_1 \times S_2 \to \operatorname{coker}(D) \to 0` of
+{lean}`D` with an exact sequence
 
-`0 → ker D → K₁ × K₂ → S₁ × S₂ → coker D → 0`:
+$`0 \to \ker D \to K_1 \times K_2 \to S_1 \times S_2 \to \operatorname{coker}(D) \to 0`:
 
-`g ∘ fK` is the inclusion of `ker D` and `b` is the stabilizer component of `g`. Then the gluing
-isomorphism, on the stabilization isomorphisms of the pieces, is the four-term isomorphism
-(`TauCeti.detLineFourTermEquiv`) of this sequence applied to the product of `x₁` and `x₂`, times
-the sign `(-1) ^ (dim S₁ * (dim K₂ + dim S₂) + dim coker D * dim (S₁ × S₂))`. -/
+{lean}`g ∘ fK` is the inclusion of $`\ker D` and {lean}`b` is the stabilizer component of {lean}`g`.
+Then the gluing isomorphism, on the stabilization isomorphisms of the pieces, is the four-term
+isomorphism ({name}`TauCeti.detLineFourTermEquiv`) of this sequence applied to the product of
+{lean}`x₁` and {lean}`x₂`, times the sign
+$`(-1)^{\dim S_1 \cdot (\dim K_2 + \dim S_2) + \dim \operatorname{coker}(D) \cdot \dim (S_1 \times S_2)}`.
+-/
 theorem detLineGluingEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv
     [FiniteDimensional 𝕜 D.ker] (h₁ : Function.Surjective (D₁.coprod ι₁))
     (h₂ : Function.Surjective (D₂.coprod ι₂)) (h : Function.Surjective (D.coprod j))
@@ -296,10 +321,10 @@ section ChangeOfStabilizer
 
 /-! ### Changing the stabilizers -/
 
-/-- The sign bookkeeping of a change of stabilizers: with `dim Sᵢ' = sᵢ + qᵢ` and
-`dim K₂' = k₂ + q₂`, the Koszul and four-term signs of the larger stabilizers are those of the
+/-- The sign bookkeeping of a change of stabilizers: with $`\dim S_i' = s_i + q_i` and
+$`\dim K_2' = k_2 + q_2`, the Koszul and four-term signs of the larger stabilizers are those of the
 smaller ones times the signs of the cancellations, since the exponents differ by
-`2 * q₂ * (s₁ + q₁)`. -/
+$`2 \cdot q_2 \cdot (s_1 + q_1)`. -/
 private theorem neg_one_pow_stabilizerChange {R : Type*} [Monoid R] [HasDistribNeg R]
     (s₁ q₁ k₂ s₂ q₂ c : ℕ) :
     (-1 : R) ^ ((s₁ + q₁) * (k₂ + q₂ + (s₂ + q₂)) + c * (s₁ + q₁ + (s₂ + q₂))) =
@@ -315,9 +340,10 @@ variable {S₁' S₂' : Type*} [AddCommGroup S₁'] [Module 𝕜 S₁'] [Topolog
   {κ₁ : S₁ →ₗ[𝕜] S₁'} {κ₂ : S₂ →ₗ[𝕜] S₂'} {j' : S₁' × S₂' →L[𝕜] F}
 
 omit [TopologicalSpace S₁] [ContinuousAdd F] [TopologicalSpace S₁'] in
-/-- The signs of a change of stabilizers, in terms of the dimensions of `Sᵢ`, `Sᵢ'`, `K₂`, `K₂'`
-and `coker D`: since `dim Sᵢ' = dim Sᵢ + dim Qᵢ` and `dim K₂' = dim K₂ + dim Q₂` for
-`Qᵢ = Sᵢ' ⧸ range κᵢ`, this is `neg_one_pow_stabilizerChange`. -/
+/-- The signs of a change of stabilizers, in terms of the dimensions of $`S_i`, $`S_i'`, $`K_2`,
+$`K_2'` and $`\operatorname{coker}(D)`: since $`\dim S_i' = \dim S_i + \dim Q_i` and
+$`\dim K_2' = \dim K_2 + \dim Q_2` for $`Q_i = S_i' / \operatorname{range}(\kappa_i)`, this is
+{name}`neg_one_pow_stabilizerChange`. -/
 private theorem neg_one_pow_finrank_stabilizerChange (h₂ : Function.Surjective (D₂.coprod ι₂))
     (hκ₂ : ∀ l, ι₂' (κ₂ l) = ι₂ l) (hκ₁' : Function.Injective κ₁)
     (hκ₂' : Function.Injective κ₂) :
@@ -337,12 +363,14 @@ private theorem neg_one_pow_finrank_stabilizerChange (h₂ : Function.Surjective
   exact neg_one_pow_stabilizerChange _ _ _ _ _ _
 
 /-- The four-term isomorphisms of the gluing sequences
-`0 → ker D → K₁ × K₂ → S₁ × S₂ → coker D → 0` and `0 → ker D → K₁' × K₂' → S₁' × S₂' → coker D → 0`
-of a stabilizer change, evaluated on the gathered stabilized data of the pieces, agree up to the
-signs of cancelling `Q₁ = S₁' ⧸ range κ₁` and `Q₂ = S₂' ⧸ range κ₂`: the gathered change of
-stabilizer of the pieces is the cancellation of `Q₁ × Q₂`
-(`TauCeti.detLineShortExactCancelEquiv_prodMap`), which relates the two four-term isomorphisms
-(`TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv`). -/
+$`0 \to \ker D \to K_1 \times K_2 \to S_1 \times S_2 \to \operatorname{coker}(D) \to 0` and
+$`0 \to \ker D \to K_1' \times K_2' \to S_1' \times S_2' \to \operatorname{coker}(D) \to 0` of a
+stabilizer change, evaluated on the gathered stabilized data of the pieces, agree up to the signs of
+cancelling $`Q_1 = S_1' / \operatorname{range}(\kappa_1)` and
+$`Q_2 = S_2' / \operatorname{range}(\kappa_2)`: the gathered change of stabilizer of the pieces is
+the cancellation of $`Q_1 \times Q_2` ({name}`TauCeti.detLineShortExactCancelEquiv_prodMap`), which
+relates the two four-term isomorphisms
+({name}`TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv`). -/
 private theorem detLineFourTermEquiv_detLineCoprodMapEquiv_tmul [FiniteDimensional 𝕜 D.ker]
     (h₁ : Function.Surjective (D₁.coprod ι₁)) (h₂ : Function.Surjective (D₂.coprod ι₂))
     (h : Function.Surjective (D.coprod j)) (hκ₁ : ∀ l, ι₁' (κ₁ l) = ι₁ l)
@@ -422,13 +450,15 @@ private theorem detLineFourTermEquiv_detLineCoprodMapEquiv_tmul [FiniteDimension
       finrank 𝕜 (S₁' ⧸ LinearMap.range κ₁)) • x) hmid
   simpa only [smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul] using hmid'
 
-/-- **The gluing isomorphism does not depend on the stabilizers.** Enlarge the stabilizers along
-injective maps `κ₁ : S₁ → S₁'` and `κ₂ : S₂ → S₂'` with `ι₁' ∘ κ₁ = ι₁`, `ι₂' ∘ κ₂ = ι₂` and
-`j' ∘ (κ₁ × κ₂) = j`, so that the stabilized kernels `K₁ × K₂` and `K` embed in `K₁' × K₂'` and
-`K'` by `(x, l) ↦ (x, κ l)` (`ContinuousLinearMap.kerCoprodMap`). Let `g' : K₁' × K₂' ≃ K'` be a
-kernel isomorphism extending `g` along these inclusions whose stabilizer components agree with
-those of its argument modulo the smaller stabilizers. Then `g'` and `g` induce the same gluing
-isomorphism `det D₁ ⊗ det D₂ ≃ det D`. -/
+/-- *The gluing isomorphism does not depend on the stabilizers.* Enlarge the stabilizers along
+injective maps $`\kappa_1 : S_1 \to S_1'` and $`\kappa_2 : S_2 \to S_2'` with
+$`\iota_1' \circ \kappa_1 = \iota_1`, $`\iota_2' \circ \kappa_2 = \iota_2` and
+$`j' \circ (\kappa_1 \times \kappa_2) = j`, so that the stabilized kernels $`K_1 \times K_2` and
+$`K` embed in $`K_1' \times K_2'` and $`K'` by $`(x, l) \mapsto (x, \kappa l)`
+({name}`ContinuousLinearMap.kerCoprodMap`). Let $`g' : K_1' \times K_2' \simeq K'` be a kernel
+isomorphism extending {lean}`g` along these inclusions whose stabilizer components agree with those
+of its argument modulo the smaller stabilizers. Then {lean}`g'` and {lean}`g` induce the same gluing
+isomorphism $`\det D_1 \otimes \det D_2 \simeq \det D`. -/
 theorem detLineGluingEquiv_eq_of_kerCoprodMap (h₁ : Function.Surjective (D₁.coprod ι₁))
     (h₂ : Function.Surjective (D₂.coprod ι₂)) (h : Function.Surjective (D.coprod j))
     (hκ₁ : ∀ l, ι₁' (κ₁ l) = ι₁ l) (hκ₂ : ∀ l, ι₂' (κ₂ l) = ι₂ l)
@@ -496,8 +526,11 @@ end ChangeOfStabilizer
 
 section Comm
 
-/-- The parity of `dim K + dim S` for a surjective stabilization `D.coprod ι` with stabilized
-kernel `K` is that of `dim ker D + dim coker D`, since `dim K + dim coker D = dim ker D + dim S`. -/
+/-- The parity of $`\dim K + \dim S` for a surjective stabilization
+$`\operatorname{coprod}(D, \iota)` with stabilized kernel $`K` is that of
+$`\dim \ker D + \dim \operatorname{coker}(D)`, since
+$`\dim K + \dim \operatorname{coker}(D) = \dim \ker D + \dim S`.
+-/
 private theorem even_finrank_ker_coprod_add_iff {E' S' F' : Type*} [AddCommGroup E']
     [Module 𝕜 E'] [TopologicalSpace E'] [AddCommGroup S'] [Module 𝕜 S'] [TopologicalSpace S']
     [AddCommGroup F'] [Module 𝕜 F'] [TopologicalSpace F'] [ContinuousAdd F'] {T : E' →L[𝕜] F'}
@@ -511,9 +544,10 @@ private theorem even_finrank_ker_coprod_add_iff {E' S' F' : Type*} [AddCommGroup
   rw [Nat.even_iff, Nat.even_iff]
   omega
 
-/-- The signs of gluing in the two orders: with `kᵢ = dim Kᵢ` and `sᵢ = dim Sᵢ`, the exponents
-`s₂ (k₁ + s₁) + k₁ k₂ + s₁ s₂` and `(k₁ + s₁) (k₂ + s₂) + s₁ (k₂ + s₂)` differ by `2 s₁ k₂`, and
-`kᵢ + sᵢ` has the parity of `nᵢ = dim ker Dᵢ + dim coker Dᵢ`. -/
+/-- The signs of gluing in the two orders: with $`k_i = \dim K_i` and $`s_i = \dim S_i`, the
+exponents $`s_2 (k_1 + s_1) + k_1 k_2 + s_1 s_2` and $`(k_1 + s_1) (k_2 + s_2) + s_1 (k_2 + s_2)`
+differ by $`2 s_1 k_2`, and $`k_i + s_i` has the parity of
+$`n_i = \dim \ker D_i + \dim \operatorname{coker}(D_i)`. -/
 private theorem neg_one_pow_glue_comm {k₁ k₂ s₁ s₂ n₁ n₂ : ℕ} (e₁ : Even (k₁ + s₁) ↔ Even n₁)
     (e₂ : Even (k₂ + s₂) ↔ Even n₂) :
     (-1 : 𝕜) ^ (s₂ * (k₁ + s₁)) * (-1) ^ (k₁ * k₂ + s₁ * s₂) =
@@ -523,16 +557,19 @@ private theorem neg_one_pow_glue_comm {k₁ k₂ s₁ s₂ n₁ n₂ : ℕ} (e�
   simp only [Nat.even_add, Nat.even_mul] at e₁ e₂ ⊢
   grind
 
-/-- **Commutativity of the gluing isomorphism.** Glue `D₁` to `D₂` along `g : K₁ × K₂ ≃ K`, with
-`D` stabilized by `j` on `S₁ × S₂`, or glue `D₂` to `D₁` along `g' : K₂ × K₁ ≃ K'`, with `D`
-stabilized by `j'` on `S₂ × S₁`. If the stabilizers agree up to the swap,
-`j' (s₂, s₁) = j (s₁, s₂)`, and the kernel isomorphisms are compatible, `g' (k₂, k₁)` being the
-reparametrization (`ContinuousLinearMap.kerCoprodMap`) of `g (k₁, k₂)`, then the two isomorphisms
-`det D₁ ⊗ det D₂ ≃ det D` and `det D₂ ⊗ det D₁ ≃ det D` differ by the exchange of the factors and
-the sign `(-1) ^ (ind D₁ * ind D₂)`, written as
-`(-1) ^ ((dim ker D₁ + dim coker D₁) * (dim ker D₂ + dim coker D₂))`. This is the sign of
-exchanging the summands of a direct sum
-(`LinearMap.detLineProdMapEquiv_detLineCongr_prodComm`); it does not depend on the stabilizers. -/
+/-- *Commutativity of the gluing isomorphism.* Glue {lean}`D₁` to {lean}`D₂` along
+$`g : K_1 \times K_2 \simeq K`, with {lean}`D` stabilized by {lean}`j` on $`S_1 \times S_2`, or glue
+{lean}`D₂` to {lean}`D₁` along $`g' : K_2 \times K_1 \simeq K'`, with {lean}`D` stabilized by
+{lean}`j'` on $`S_2 \times S_1`. If the stabilizers agree up to the swap,
+$`j' (s_2, s_1) = j (s_1, s_2)`, and the kernel isomorphisms are compatible, $`g' (k_2, k_1)` being
+the reparametrization ({name}`ContinuousLinearMap.kerCoprodMap`) of $`g (k_1, k_2)`, then the two
+isomorphisms $`\det D_1 \otimes \det D_2 \simeq \det D` and
+$`\det D_2 \otimes \det D_1 \simeq \det D` differ by the exchange of the factors and the sign
+$`(-1)^{\operatorname{ind}(D_1) \cdot \operatorname{ind}(D_2)}`, written as
+$`(-1)^{(\dim \ker D_1 + \dim \operatorname{coker}(D_1)) \cdot (\dim \ker D_2 + \dim \operatorname{coker}(D_2))}`.
+This is the sign of exchanging the summands of a direct sum
+({name}`LinearMap.detLineProdMapEquiv_detLineCongr_prodComm`); it does not depend on the
+stabilizers. -/
 theorem detLineGluingEquiv_comm {j' : S₂ × S₁ →L[𝕜] F}
     (h₁ : Function.Surjective (D₁.coprod ι₁)) (h₂ : Function.Surjective (D₂.coprod ι₂))
     (h : Function.Surjective (D.coprod j))
@@ -584,15 +621,16 @@ variable {G₁ G₂ G : Type*} [AddCommGroup G₁] [Module 𝕜 G₁] [Topologic
   [TopologicalSpace G] [FiniteDimensional 𝕜 G₁] [FiniteDimensional 𝕜 G₂] [FiniteDimensional 𝕜 G]
   {q₁ : E₁ × S₁ →L[𝕜] G₁} {q₂ : E₂ × S₂ →L[𝕜] G₂} {q : E × (S₁ × S₂) →L[𝕜] G}
 
-/-- **The gluing isomorphism in kernel charts.** Let `(ι₁, q₁)`, `(ι₂, q₂)` and `(j, q)` be kernel
-charts of `D₁`, `D₂` and `D` whose stabilizers are those of the gluing, so that `qᵢ` identifies
-the stabilized kernel `Kᵢ` with `Gᵢ` and `q` identifies `K` with `G`. Read in these charts, the
-gluing isomorphism along `g : K₁ × K₂ ≃ K` sends the readings of `v₁` and `v₂` to the reading of
-their glued element: it gathers them into `det (G₁ × G₂) ⊗ (det (S₁ × S₂))^*`
-(`TauCeti.detLineTensorDualProdEquiv`), transports the first factor along the isomorphism
-`G₁ × G₂ ≃ K₁ × K₂ ≃ K ≃ G` induced by `g` and the coordinates, and multiplies by the Koszul sign
-`(-1) ^ (dim S₁ * (dim G₂ + dim S₂))`. The sign only involves the chart spaces, since
-`dim K₂ = dim G₂`. -/
+/-- *The gluing isomorphism in kernel charts.* Let $`(\iota_1, q_1)`, $`(\iota_2, q_2)` and
+$`(j, q)` be kernel charts of {lean}`D₁`, {lean}`D₂` and {lean}`D` whose stabilizers are those of
+the gluing, so that $`q_i` identifies the stabilized kernel $`K_i` with $`G_i` and {lean}`q`
+identifies $`K` with {lean}`G`. Read in these charts, the gluing isomorphism along
+$`g : K_1 \times K_2 \simeq K` sends the readings of {lean}`v₁` and {lean}`v₂` to the reading of
+their glued element: it gathers them into $`\det (G_1 \times G_2) \otimes (\det (S_1 \times S_2))^*`
+({name}`TauCeti.detLineTensorDualProdEquiv`), transports the first factor along the isomorphism
+$`G_1 \times G_2 \simeq K_1 \times K_2 \simeq K \simeq G` induced by {lean}`g` and the coordinates,
+and multiplies by the Koszul sign $`(-1)^{\dim S_1 \cdot (\dim G_2 + \dim S_2)}`. The sign only
+involves the chart spaces, since $`\dim K_2 = \dim G_2`. -/
 theorem detLineChartEquiv_detLineGluingEquiv_tmul (h₁ : ((D₁.coprod ι₁).prod q₁).IsInvertible)
     (h₂ : ((D₂.coprod ι₂).prod q₂).IsInvertible) (h : ((D.coprod j).prod q).IsInvertible)
     (g : ((D₁.coprod ι₁).ker × (D₂.coprod ι₂).ker) ≃ₗ[𝕜] (D.coprod j).ker)
@@ -651,11 +689,11 @@ variable {E₁ S₁ F₁ E₂ S₂ F₂ E F : Type*}
   [FiniteDimensional ℝ D₁.ker] [FiniteDimensional ℝ S₁]
   [FiniteDimensional ℝ D₂.ker] [FiniteDimensional ℝ S₂]
 
-/-- **Kernel isomorphisms joined by a segment of isomorphisms glue to the same orientation.** If
-every point `(1 - s) • g + s • g'`, `s ∈ [0, 1]`, of the segment between two isomorphisms
-`g g' : K₁ × K₂ ≃ K` of stabilized kernels is bijective, the gluing isomorphisms along `g` and
-`g'` differ by a positive factor, so they carry orientations of `det D₁ ⊗ det D₂` to the same
-orientation of `det D`. -/
+/-- *Kernel isomorphisms joined by a segment of isomorphisms glue to the same orientation.* If every
+point $`(1 - s) \cdot g + s \cdot g'`, $`s \in [0, 1]`, of the segment between two isomorphisms
+$`g g' : K_1 \times K_2 \simeq K` of stabilized kernels is bijective, the gluing isomorphisms along
+{lean}`g` and {lean}`g'` differ by a positive factor, so they carry orientations of
+$`\det D_1 \otimes \det D_2` to the same orientation of $`\det D`. -/
 theorem exists_pos_detLineGluingEquiv_apply_eq_smul (h₁ : Function.Surjective (D₁.coprod ι₁))
     (h₂ : Function.Surjective (D₂.coprod ι₂)) (h : Function.Surjective (D.coprod j))
     (g g' : ((D₁.coprod ι₁).ker × (D₂.coprod ι₂).ker) ≃ₗ[ℝ] (D.coprod j).ker)
@@ -666,16 +704,16 @@ theorem exists_pos_detLineGluingEquiv_apply_eq_smul (h₁ : Function.Surjective 
   ⟨_, LinearEquiv.det_trans_symm_pos_of_forall_bijective g g' hg,
     detLineGluingEquiv_apply_eq_det_smul h₁ h₂ h g g'⟩
 
-/-- **Gluing maps affine in the right inverse glue to the same orientation.** Let `Φ` assign to
-every right inverse `Q` of `D.coprod j` a continuous linear map `K₁ × K₂ → K` of stabilized
-kernels, affine in `Q`: the right inverse `a Q + b Q'` with `a + b = 1`
-(`ContinuousLinearMap.rightInverse_smul_add_smul`) is sent to `a Φ Q + b Φ Q'`. If `Φ` is
-bijective along the segment of right inverses `(1 - s) Q + s Q'`, `s ∈ [0, 1]`, as it is when
-`Φ` is bijective on a convex set of right inverses, such as a ball, containing `Q` and `Q'`, then
-the gluing isomorphisms along `Φ Q` and `Φ Q'` differ by a positive factor: the segment between
-`Φ Q` and `Φ Q'` consists of isomorphisms
-(`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul`). The gluing maps of analytic
-gluing, which correct a pregluing along the range of `Q`, are such a family. -/
+/-- *Gluing maps affine in the right inverse glue to the same orientation.* Let {lean}`Φ` assign to
+every right inverse {lean}`Q` of {lean}`D.coprod j` a continuous linear map $`K_1 \times K_2 \to K`
+of stabilized kernels, affine in {lean}`Q`: the right inverse $`a Q + b Q'` with $`a + b = 1`
+({name}`ContinuousLinearMap.rightInverse_smul_add_smul`) is sent to $`a \Phi Q + b \Phi Q'`. If
+{lean}`Φ` is bijective along the segment of right inverses $`(1 - s) Q + s Q'`, $`s \in [0, 1]`, as
+it is when {lean}`Φ` is bijective on a convex set of right inverses, such as a ball, containing
+{lean}`Q` and {lean}`Q'`, then the gluing isomorphisms along {lean}`Φ Q` and {lean}`Φ Q'` differ by
+a positive factor: the segment between {lean}`Φ Q` and {lean}`Φ Q'` consists of isomorphisms
+({name}`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul`). The gluing maps of
+analytic gluing, which correct a pregluing along the range of {lean}`Q`, are such a family. -/
 theorem exists_pos_detLineGluingEquiv_apply_eq_smul_of_rightInverse
     [ContinuousAdd E] [ContinuousConstSMul ℝ E] [ContinuousAdd S₁] [ContinuousConstSMul ℝ S₁]
     [ContinuousAdd S₂] [ContinuousConstSMul ℝ S₂]
@@ -706,11 +744,12 @@ section DirectSum
 
 variable [FiniteDimensional 𝕜 (F₁ ⧸ D₁.range)] [FiniteDimensional 𝕜 (F₂ ⧸ D₂.range)]
 
-/-- **Gluing a direct sum.** Stabilize the direct sum `D₁ ⊕ D₂` by `ι₁ ⊕ ι₂`, and identify its
-stabilized kernel with `K₁ × K₂` tautologically (`ContinuousLinearMap.kerCoprodProdMapEquiv`).
-Then the gluing isomorphism is the inverse of the normalized direct sum isomorphism
-`(-1) ^ (dim coker D₁ * dim coker D₂) • LinearMap.detLineProdMapEquiv`, which does not depend on
-the stabilizers. -/
+/-- *Gluing a direct sum.* Stabilize the direct sum $`D_1 \oplus D_2` by $`\iota_1 \oplus \iota_2`,
+and identify its stabilized kernel with $`K_1 \times K_2` tautologically
+({name}`ContinuousLinearMap.kerCoprodProdMapEquiv`). Then the gluing isomorphism is the inverse of
+the normalized direct sum isomorphism
+$`(-1)^{\dim \operatorname{coker}(D_1) \cdot \dim \operatorname{coker}(D_2)}` times
+{name}`LinearMap.detLineProdMapEquiv`, which does not depend on the stabilizers. -/
 theorem detLineGluingEquiv_kerCoprodProdMapEquiv (h₁ : Function.Surjective (D₁.coprod ι₁))
     (h₂ : Function.Surjective (D₂.coprod ι₂))
     (t : (D₁ : E₁ →ₗ[𝕜] F₁).detLine ⊗[𝕜] (D₂ : E₂ →ₗ[𝕜] F₂).detLine) :
@@ -780,10 +819,12 @@ variable {G₁ G₂ G : Type*} [NormedAddCommGroup G₁] [NormedSpace ℝ G₁] 
 
 omit [CompleteSpace F₁] [CompleteSpace F₂] [CompleteSpace E] [FiniteDimensional ℝ G₁]
   [FiniteDimensional ℝ G₂] in
-/-- Read in kernel charts `(ι₁, q₁)`, `(ι₂, q₂)` valid at `x₀` and in a coordinate `q`, a family of
-ambient maps `Γ x` continuous within `s` at `x₀` has the coordinate form
-`u ↦ q (Γ x (kerSection u.1, kerSection u.2))` on `G₁ × G₂`. Relative to an isomorphism `M₀` equal
-to the coordinate form at `x₀`, its determinant is positive near `x₀`. -/
+/-- Read in kernel charts $`(\iota_1, q_1)`, $`(\iota_2, q_2)` valid at {lean}`x₀` and in a
+coordinate {lean}`q`, a family of ambient maps $`\Gamma x` continuous within {lean}`s` at {lean}`x₀`
+has the coordinate form
+$`u \mapsto q(\Gamma x(\operatorname{kerSection}(u_1), \operatorname{kerSection}(u_2)))` on
+$`G_1 \times G_2`. Relative to an isomorphism {lean}`M₀` equal to the coordinate form at {lean}`x₀`,
+its determinant is positive near {lean}`x₀`. -/
 private theorem eventually_pos_det_symm_comp_gluingCoord (hD₁ : ContinuousWithinAt D₁ s x₀)
     (hD₂ : ContinuousWithinAt D₂ s x₀) (hΓ : ContinuousWithinAt Γ s x₀)
     (hq₁ : (((D₁ x₀).coprod ι₁).prod q₁).IsInvertible)
@@ -817,8 +858,9 @@ private theorem eventually_pos_det_symm_comp_gluingCoord (hD₁ : ContinuousWith
   exact hdet.tendsto.eventually (lt_mem_nhds (hdet₀ ▸ one_pos : (0 : ℝ) < (P x₀).det))
 
 omit [CompleteSpace F₁] [CompleteSpace F₂] in
-/-- The step of `TauCeti.IsDetLineCoherentOn.detLineGluingEquiv` at one parameter `x₀`, in kernel
-charts `(ι₁, q₁)`, `(ι₂, q₂)` and `(j, q)` valid at `x₀`. -/
+/-- The step of {forward}`TauCeti.IsDetLineCoherentOn.detLineGluingEquiv` at one parameter
+{lean}`x₀`, in kernel charts $`(\iota_1, q_1)`, $`(\iota_2, q_2)` and $`(j, q)` valid at {lean}`x₀`.
+-/
 private theorem isDetLineCoherentWithinAt_detLineGluingEquiv (hx₀ : x₀ ∈ s)
     (hD₁ : ContinuousOn D₁ s) (hD₂ : ContinuousOn D₂ s) (hD : ContinuousOn D s)
     (h₁ : ∀ x ∈ s, Function.Surjective ((D₁ x).coprod ι₁))
@@ -884,21 +926,22 @@ private theorem isDetLineCoherentWithinAt_detLineGluingEquiv (hx₀ : x₀ ∈ s
   exact (((hr₁.tmul hr₂).map L).pos_smul_left hdet).pos_smul_right
     (evdet.self_of_nhdsWithin hx₀)
 
-/-- **The gluing isomorphism carries coherent families to a coherent family.** Let `D₁`, `D₂` and
-`D` be continuous families of operators on `s`, stabilized by fixed finite-dimensional
-stabilizers `ι₁ : S₁ → F₁`, `ι₂ : S₂ → F₂` and `j : S₁ × S₂ → F` with `Dᵢ x + ιᵢ` and `D x + j`
-onto for every `x ∈ s`. Let `g x : K₁ x × K₂ x ≃ K x` be isomorphisms of the stabilized kernels
-which are restrictions of a family `Γ x : (E₁ × S₁) × (E₂ × S₂) → E × (S₁ × S₂)` of ambient
-operators continuous on `s`, as for the gluing maps of analytic linear gluing. If `v₁` and `v₂`
-are coherent families of elements of the determinant lines of `D₁` and `D₂` on `s`, then their
-glued family
+/-- *The gluing isomorphism carries coherent families to a coherent family.* Let {lean}`D₁`,
+{lean}`D₂` and {lean}`D` be continuous families of operators on {lean}`s`, stabilized by fixed
+finite-dimensional stabilizers $`\iota_1 : S_1 \to F_1`, $`\iota_2 : S_2 \to F_2` and
+$`j : S_1 \times S_2 \to F` with $`D_i x + \iota_i` and $`D x + j` onto for every $`x \in s`. Let
+$`g x : K_1 x \times K_2 x \simeq K x` be isomorphisms of the stabilized kernels which are
+restrictions of a family {lean}`Γ x : (E₁ × S₁) × (E₂ × S₂) → E × (S₁ × S₂)` of ambient operators
+continuous on {lean}`s`, as for the gluing maps of analytic linear gluing. If {lean}`v₁` and
+{lean}`v₂` are coherent families of elements of the determinant lines of {lean}`D₁` and {lean}`D₂`
+on {lean}`s`, then their glued family
 
-`w x = detLineGluingEquiv (g x) (v₁ x ⊗ v₂ x)`
+$`w(x) = \operatorname{detLineGluingEquiv}(g(x), v_1(x) \otimes v_2(x))`
 
-is coherent for `D` on `s`: the ordered gluing isomorphism carries continuous orientations of the
-determinant lines of the pieces to a continuous orientation of the determinant lines of the glued
-family, although kernels and cokernels jump. This is the compatibility of the gluing
-isomorphism with parameters: the gluing maps of a continuous family of gluing data give a
+is coherent for {lean}`D` on {lean}`s`: the ordered gluing isomorphism carries continuous
+orientations of the determinant lines of the pieces to a continuous orientation of the determinant
+lines of the glued family, although kernels and cokernels jump. This is the compatibility of the
+gluing isomorphism with parameters: the gluing maps of a continuous family of gluing data give a
 continuous family of gluing isomorphisms of determinant lines. -/
 theorem IsDetLineCoherentOn.detLineGluingEquiv (hD₁ : ContinuousOn D₁ s)
     (hD₂ : ContinuousOn D₂ s) (hD : ContinuousOn D s)
@@ -933,12 +976,13 @@ section Transport
 
 variable {D₁ : ℝ → E₁ →L[ℝ] F₁} {D₂ : ℝ → E₂ →L[ℝ] F₂} {D : ℝ → E →L[ℝ] F} {a b : ℝ}
 
-/-- **Orientation transport commutes with gluing.** Along paths `D₁`, `D₂` and `D` of operators
-which are continuous and Fredholm between `a` and `b`, glued as in
-`TauCeti.IsDetLineCoherentOn.detLineGluingEquiv` by kernel isomorphisms `g t` restricting a
-continuous family of ambient operators, let the orientations of `v₀` and `w₀` be transported to
-those of `v₁` and `w₁`. Then along `D` the orientation of the glued element of `v₀` and `w₀` is
-transported to the orientation of the glued element of `v₁` and `w₁`. -/
+/-- *Orientation transport commutes with gluing.* Along paths {lean}`D₁`, {lean}`D₂` and {lean}`D`
+of operators which are continuous and Fredholm between {lean}`a` and {lean}`b`, glued as in
+{name}`TauCeti.IsDetLineCoherentOn.detLineGluingEquiv` by kernel isomorphisms $`g t` restricting a
+continuous family of ambient operators, let the orientations of {lean}`v₀` and {lean}`w₀` be
+transported to those of {lean}`v₁` and {lean}`w₁`. Then along {lean}`D` the orientation of the glued
+element of {lean}`v₀` and {lean}`w₀` is transported to the orientation of the glued element of
+{lean}`v₁` and {lean}`w₁`. -/
 theorem detLineOrientationTransport_detLineGluingEquiv (hD₁ : ContinuousOn D₁ (uIcc a b))
     (hD₂ : ContinuousOn D₂ (uIcc a b)) (hD : ContinuousOn D (uIcc a b))
     (hF₁ : ∀ t ∈ uIcc a b, IsFredholm (D₁ t)) (hF₂ : ∀ t ∈ uIcc a b, IsFredholm (D₂ t))

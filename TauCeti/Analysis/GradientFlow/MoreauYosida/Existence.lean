@@ -11,63 +11,73 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Data.EReal.Operations
 import TauCeti.Topology.EMetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of resolvent steps and of minimizing movement sequences
 
-For an energy `φ : X → EReal` on an extended metric space and a time step `τ > 0`, a point of the
-resolvent `J_τ x` minimizes `y ↦ φ y + d(x, y)² / (2τ)`. This file proves, by the direct method of
-the calculus of variations, that such a minimizer exists under the hypotheses of
-Ambrosio–Gigli–Savaré, and hence that the minimizing movement scheme can be run from every point
-of the relevant finite-distance component.
+For an energy $`\varphi : X \to` {name}`EReal` on an extended metric space and a time step
+$`\tau > 0`, a point of the resolvent $`J_{\tau} x` minimizes
+$`y \mapsto \varphi y + d(x, y)^2 / (2\tau)`. This file proves, by the direct method of the calculus
+of variations, that such a minimizer exists under the hypotheses of Ambrosio–Gigli–Savaré, and hence
+that the minimizing movement scheme can be run from every point of the relevant finite-distance
+component.
 
-The hypotheses use an auxiliary notion of convergence on `X`, which need not be that of the
-metric. In applications it is weaker: the weak topology of a Hilbert space, or the narrow topology
-on the Wasserstein space `P₂(X)`, whose bounded sets are not relatively compact for the metric.
-Following Ambrosio–Gigli–Savaré, Assumption 2.1, with `y_n ⇀ y` denoting this convergence, the
+The hypotheses use an auxiliary notion of convergence on $`X`, which need not be that of the metric.
+In applications it is weaker: the weak topology of a Hilbert space, or the narrow topology on the
+Wasserstein space $`P_2(X)`, whose bounded sets are not relatively compact for the metric. Following
+Ambrosio–Gigli–Savaré, Assumption 2.1, with $`y_n \rightharpoonup y` denoting this convergence, the
 hypotheses are:
 
-* the distance is sequentially lower semicontinuous: if `y_n ⇀ y`, then
-  `d(x, y) ≤ liminf d(x, y_n)` (only the point `x` of the resolvent step is needed);
-* the energy is sequentially lower semicontinuous on bounded sets: if `y_n ⇀ y` and `(y_n)` has
-  finite diameter, then `φ y ≤ liminf φ (y_n)`;
-* bounded sublevels are relatively sequentially compact: a sequence of finite diameter along
-  which `φ` is bounded above by a real number has a subsequence with `y_{n_k} ⇀ y` for some `y`;
-* coercivity: `φ_{τ₀}(x₀) > -∞` for some time step `τ₀` and point `x₀`, where `φ_τ` is the
-  Moreau–Yosida approximation.
+* the distance is sequentially lower semicontinuous: if $`y_n \rightharpoonup y`, then
+  $`d(x, y) \le \liminf d(x, y_n)` (only the point $`x` of the resolvent step is needed);
+* the energy is sequentially lower semicontinuous on bounded sets: if $`y_n \rightharpoonup y` and
+  $`(y_n)` has finite diameter, then $`\varphi y \le \liminf \varphi (y_n)`;
+* bounded sublevels are relatively sequentially compact: a sequence of finite diameter along which
+  $`\varphi` is bounded above by a real number has a subsequence with $`y_{n_k} \rightharpoonup y`
+  for some $`y`;
+* coercivity: $`\varphi_{\tau_0}(x_0) > -\infty` for some time step $`\tau_0` and point $`x_0`,
+  where $`\varphi_{\tau}` is the Moreau–Yosida approximation.
 
-Coercivity at `(τ₀, x₀)` propagates to every smaller time step and every point at finite distance
-from `x₀` (`TauCeti.moreauYosida_ne_bot_of_lt`), through the quantitative bound
-`φ_{τ₀}(x₀) ≤ φ_τ(x) + d(x, x₀)² / (2 (τ₀ - τ))` for `τ < τ₀`. Together with the other hypotheses
-it makes a minimizing sequence for `φ_τ(x)` bounded and contained in a sublevel of `φ`, so that a
-limit of a subsequence is a resolvent step.
+Coercivity at $`(\tau_0, x_0)` propagates to every smaller time step and every point at finite
+distance from $`x_0` ({forward}`TauCeti.moreauYosida_ne_bot_of_lt`), through the quantitative bound
+$`\varphi_{\tau_0}(x_0) \le \varphi_{\tau}(x) + d(x, x_0)^2 / (2 (\tau_0 - \tau))` for
+$`\tau < \tau_0`. Together with the other hypotheses it makes a minimizing sequence for
+$`\varphi_{\tau}(x)` bounded and contained in a sublevel of $`\varphi`, so that a limit of a
+subsequence is a resolvent step.
 
 ## Main results
 
-* `TauCeti.moreauYosida_le_moreauYosida_add`: the bound
-  `φ_{τ₀}(x₀) ≤ φ_τ(x) + d(x, x₀)² / (2 (τ₀ - τ))` for `τ < τ₀` and `d(x, x₀) < ∞`, and
-  `TauCeti.moreauYosida_ne_bot_of_lt`,
-  `TauCeti.moreauYosida_ne_bot_of_forall_one_add_mul_pos`: propagation of coercivity to smaller
-  time steps and across `1 + m τ > 0` to points at finite extended distance from `x₀`.
-* `TauCeti.le_liminf_apply_add_edist_sq_div`: the penalized energy `φ + d(x, ·)² / (2τ)` is
-  lower semicontinuous along any convergence for which `φ` and `d(x, ·)` are.
-* `TauCeti.moreauYosidaResolvent_nonempty`: under the hypotheses above, the resolvent `J_τ x` is
-  nonempty for every `τ < τ₀` and every `x` at finite distance from `x₀`.
-* `TauCeti.moreauYosidaResolvent_nonempty_of_lowerSemicontinuous`: in a proper metric space, the
-  resolvent of a lower semicontinuous coercive energy is nonempty, the auxiliary convergence being
-  that of the metric.
-* `TauCeti.exists_forall_mem_moreauYosidaResolvent`: under the same hypotheses, every point at
-  finite distance from `x₀` starts a minimizing movement sequence, in which each term is a
+* {forward}`TauCeti.moreauYosida_le_moreauYosida_add`: the bound
+  $`\varphi_{\tau_0}(x_0) \le \varphi_{\tau}(x) + d(x, x_0)^2 / (2 (\tau_0 - \tau))` for
+  $`\tau < \tau_0` and $`d(x, x_0) < \infty`, and {forward}`TauCeti.moreauYosida_ne_bot_of_lt`,
+  {forward}`TauCeti.moreauYosida_ne_bot_of_forall_one_add_mul_pos`: propagation of coercivity to
+  smaller time steps and across $`1 + m \tau > 0` to points at finite extended distance from $`x_0`.
+* {forward}`TauCeti.le_liminf_apply_add_edist_sq_div`: the penalized energy
+  $`\varphi + d(x, \cdot)^2 / (2\tau)` is lower semicontinuous along any convergence for which
+  $`\varphi` and $`d(x, \cdot)` are.
+* {forward}`TauCeti.moreauYosidaResolvent_nonempty`: under the hypotheses above, the resolvent
+  $`J_{\tau} x` is nonempty for every $`\tau < \tau_0` and every $`x` at finite distance from
+  $`x_0`.
+* {forward}`TauCeti.moreauYosidaResolvent_nonempty_of_lowerSemicontinuous`: in a proper metric
+  space, the resolvent of a lower semicontinuous coercive energy is nonempty, the auxiliary
+  convergence being that of the metric.
+* {forward}`TauCeti.exists_forall_mem_moreauYosidaResolvent`: under the same hypotheses, every point
+  at finite distance from $`x_0` starts a minimizing movement sequence, in which each term is a
   resolvent step from the previous one.
 
 ## Implementation notes
 
-The auxiliary convergence is a map `l : X → Filter X`, with `y_n ⇀ y` meaning
-`Tendsto (fun n ↦ y_n) atTop (l y)`. For a topology `σ` on `X` one takes `l = @nhds X σ`, and
-for a topology induced by a map `f : X → Y`, such as the narrow topology on `P₂(X)` pulled back
-from probability measures, `l y = comap f (𝓝 (f y))`. No property of `l` is used. Taking a map
-rather than a second `TopologicalSpace X` instance keeps it from competing with the topology of
-the metric.
+The auxiliary convergence is a map $`l : X \to` {name}`Filter` $`X`, with $`y_n \rightharpoonup y`
+meaning $`\operatorname{Tendsto}(n \mapsto y_n, \operatorname{atTop}, l(y))`. For a topology
+$`\sigma` on $`X` one takes $`l = \operatorname{nhds}_{\sigma}`, i.e. $`l(y)` is the filter
+{name}`nhds` of $`y` for $`\sigma`, and for a topology induced by a map $`f : X \to Y`, such as the
+narrow topology on $`P_2(X)` pulled back from probability measures,
+$`l(y) = \operatorname{comap}(f, \mathcal{N}(f(y)))`. No property of $`l` is used. Taking a map
+rather than a second {forward_lean}`TopologicalSpace X` instance keeps it from competing with the
+topology of the metric.
 
 ## References
 
@@ -89,9 +99,9 @@ section EDist
 
 variable {X : Type*} [EDist X] {φ : X → EReal} {τ : ℝ≥0} {x : X}
 
-/-- **Lower semicontinuity of the penalized energy.** If `φ y ≤ liminf φ (w n)` and
-`d(x, y) ≤ liminf d(x, w n)`, then the penalized energy `φ + d(x, ·)² / (2τ)` satisfies the same
-inequality, including at `τ = 0` with extended nonnegative division. -/
+/-- *Lower semicontinuity of the penalized energy.* If {lean}`φ y ≤ liminf (fun n ↦ φ (w n)) f` and
+$`d(x, y) \le \liminf d(x, w n)`, then the penalized energy $`\varphi + d(x, \cdot)^2 / (2\tau)`
+satisfies the same inequality, including at $`\tau = 0` with extended nonnegative division. -/
 theorem le_liminf_apply_add_edist_sq_div {ι : Type*} {f : Filter ι} {w : ι → X}
     {y : X} (hd : edist x y ≤ liminf (fun n ↦ edist x (w n)) f)
     (hφ : φ y ≤ liminf (fun n ↦ φ (w n)) f) :
@@ -128,9 +138,10 @@ section WeakPseudoEMetricSpace
 
 variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X] {τ τ₀ : ℝ≥0}
 
-/-- For time steps `τ < τ₀`, the penalty `d(x₀, z)² / (2τ₀)` is at most
-`d(x, z)² / (2τ) + d(x, x₀)² / (2 (τ₀ - τ))`. With `a = d(x, z)`, `b = d(x, x₀)` and `s = τ₀ - τ`,
-this is the triangle inequality followed by `(a + b)² / (τ + s) ≤ a² / τ + b² / s`. -/
+/-- For time steps $`\tau < \tau_0`, the penalty $`d(x_0, z)^2 / (2\tau_0)` is at most
+$`d(x, z)^2 / (2\tau) + d(x, x_0)^2 / (2 (\tau_0 - \tau))`. With $`a = d(x, z)`, $`b = d(x, x_0)`
+and $`s = \tau_0 - \tau`, this is the triangle inequality followed by
+$`(a + b)^2 / (\tau + s) \le a^2 / \tau + b^2 / s`. -/
 theorem edist_sq_div_le_add (hττ₀ : τ < τ₀) (x x₀ z : X) :
     edist x₀ z ^ 2 / (2 * τ₀) ≤ edist x z ^ 2 / (2 * τ) + edist x x₀ ^ 2 / (2 * (τ₀ - τ)) := by
   have hs : (τ₀ : ℝ≥0∞) - τ ≠ 0 := (tsub_pos_of_lt (ENNReal.coe_lt_coe.2 hττ₀)).ne'
@@ -181,9 +192,9 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X] {φ : X → EReal} {τ τ' τ₀ : ℝ≥0} {x x₀ : X}
 
-/-- **Propagation of coercivity**, quantitatively (Ambrosio–Gigli–Savaré, Lemma 2.2.1). For time
-steps `τ < τ₀` and a point `x` at finite distance from `x₀`,
-`φ_{τ₀}(x₀) ≤ φ_τ(x) + d(x, x₀)² / (2 (τ₀ - τ))`. -/
+/-- *Propagation of coercivity*, quantitatively (Ambrosio–Gigli–Savaré, Lemma 2.2.1). For time
+steps $`\tau < \tau_0` and a point {lean}`x` at finite distance from {lean}`x₀`,
+$`\varphi_{\tau_0}(x_0) \le \varphi_{\tau}(x) + d(x, x_0)^2 / (2 (\tau_0 - \tau))`. -/
 theorem moreauYosida_le_moreauYosida_add (hττ₀ : τ < τ₀) (hx : edist x x₀ ≠ ⊤) :
     moreauYosida φ τ₀ x₀ ≤
       moreauYosida φ τ x + (edist x x₀ ^ 2 / (2 * (τ₀ - τ)) : ℝ≥0∞) := by
@@ -200,8 +211,9 @@ theorem moreauYosida_le_moreauYosida_add (hττ₀ : τ < τ₀) (hx : edist x x
   exact (moreauYosida_le φ τ₀ hx₀z).trans (add_le_add le_rfl
     (EReal.coe_ennreal_le_coe_ennreal_iff.2 (edist_sq_div_le_add hττ₀ x x₀ z)))
 
-/-- **Propagation of coercivity.** If `φ_{τ₀}(x₀) > -∞`, then `φ_τ(x) > -∞` for every time step
-`τ < τ₀` and every point `x` at finite distance from `x₀`. -/
+/-- *Propagation of coercivity.* If $`\varphi_{\tau_0}(x_0) > -\infty`, then
+$`\varphi_{\tau}(x) > -\infty` for every time step $`\tau < \tau_0` and every point {lean}`x` at
+finite distance from {lean}`x₀`. -/
 theorem moreauYosida_ne_bot_of_lt (hττ₀ : τ < τ₀) (hx : edist x x₀ ≠ ⊤)
     (h₀ : moreauYosida φ τ₀ x₀ ≠ ⊥) : moreauYosida φ τ x ≠ ⊥ := by
   intro h
@@ -209,9 +221,10 @@ theorem moreauYosida_ne_bot_of_lt (hττ₀ : τ < τ₀) (hx : edist x x₀ ≠
   rw [h, EReal.bot_add, le_bot_iff] at this
   exact h₀ this
 
-/-- **Propagation of coercivity across `1 + m τ > 0`.** If `φ_σ(x₀) ≠ ⊥` holds for every time step
-`σ > 0` satisfying `1 + m σ > 0`, then `φ_τ(x) ≠ ⊥` holds for every time step `τ ≥ 0` with
-`1 + m τ > 0` and every point `x` at finite extended distance from `x₀`. -/
+/-- *Propagation of coercivity across $`1 + m \tau > 0`.* If $`\varphi_{\sigma}(x_0) \ne \bot` holds
+for every time step $`\sigma > 0` satisfying $`1 + m \sigma > 0`, then $`\varphi_{\tau}(x) \ne \bot`
+holds for every time step $`\tau \ge 0` with $`1 + m \tau > 0` and every point {lean}`x` at finite
+extended distance from {lean}`x₀`. -/
 theorem moreauYosida_ne_bot_of_forall_one_add_mul_pos {m : ℝ}
     (hmτ : 0 < 1 + m * τ) (hx : edist x x₀ ≠ ⊤)
     (h : ∀ {σ : ℝ≥0}, 0 < σ → 0 < 1 + m * σ → moreauYosida φ σ x₀ ≠ ⊥) :
@@ -238,8 +251,9 @@ theorem moreauYosida_ne_bot_of_forall_one_add_mul_pos {m : ℝ}
   obtain ⟨τ₀, hττ₀, hmτ₀⟩ := hτ₀
   exact moreauYosida_ne_bot_of_lt hττ₀ hx (h (zero_le.trans_lt hττ₀) hmτ₀)
 
-/-- **Propagation of coercivity**, real form. If `φ_{τ₀}(x₀) = m` is a real number, `τ < τ₀`,
-and `x` lies within the real distance `D` of `x₀`, then `m - D² / (2 (τ₀ - τ)) ≤ φ_τ(x)`. -/
+/-- *Propagation of coercivity*, real form. If $`\varphi_{\tau_0}(x_0) = m` is a real number,
+$`\tau < \tau_0`, and {lean}`x` lies within the real distance {lean}`D` of {lean}`x₀`, then
+$`m - D^2 / (2 (\tau_0 - \tau)) \le \varphi_{\tau}(x)`. -/
 theorem coe_sub_div_le_moreauYosida {m D : ℝ} (hττ₀ : τ < τ₀) (hm : moreauYosida φ τ₀ x₀ = m)
     (hD : 0 ≤ D) (hxD : edist x x₀ ≤ ENNReal.ofReal D) :
     ((m - D ^ 2 / (2 * (τ₀ - τ)) : ℝ) : EReal) ≤ moreauYosida φ τ x := by
@@ -260,9 +274,11 @@ theorem coe_sub_div_le_moreauYosida {m D : ℝ} (hττ₀ : τ < τ₀) (hm : mo
     (.inl (EReal.coe_ne_top _))]
   exact hcoer.trans (add_le_add le_rfl (EReal.coe_le_coe_iff.2 hQD))
 
-/-- A point `v` at finite distance from `x` whose penalized energy with time step `τ` is at most
-`B` lies at distance `d` from `x` with `d² (τ' - τ) ≤ (B - A) 2ττ'`, where `A = φ_{τ'}(x)` for a
-larger time step `τ'`: subtract `A ≤ φ v + d² / (2τ')` from `φ v + d² / (2τ) ≤ B`. -/
+/-- A point {lean}`v` at finite distance from {lean}`x` whose penalized energy with time step
+{lean}`τ` is at most {lean}`B` lies at distance $`d` from {lean}`x` with
+$`d^2 (\tau' - \tau) \le (B - A) \, 2\tau\tau'`, where $`A = \varphi_{\tau'}(x)` for a larger time
+step {lean}`τ'`: subtract $`A \le \varphi v + d^2 / (2\tau')` from
+$`\varphi v + d^2 / (2\tau) \le B`. -/
 private theorem toReal_edist_sq_mul_le (hττ' : τ < τ') {A B : ℝ}
     (hA : moreauYosida φ τ' x = A) {v : X} (hv : edist x v ≠ ⊤)
     (hB : φ v + (edist x v ^ 2 / (2 * τ) : ℝ≥0∞) ≤ B) :
@@ -299,17 +315,19 @@ private theorem toReal_edist_sq_mul_le (hττ' : τ < τ') {A B : ℝ}
     linarith
   rwa [div_le_iff₀ (by positivity)] at key
 
-/-- **Existence of resolvent steps** (Ambrosio–Gigli–Savaré, Corollary 2.2.2). Let `l y` be the
-filter of an auxiliary convergence `y_n ⇀ y` on `X`, possibly weaker than that of the metric (for
-instance `l = @nhds X σ` for a topology `σ`), such that
+/-- *Existence of resolvent steps* (Ambrosio–Gigli–Savaré, Corollary 2.2.2). Let $`l(y)` be the
+filter of an auxiliary convergence $`y_n \rightharpoonup y` on {lean}`X`, possibly weaker than that
+of the metric (for instance $`l = \operatorname{nhds}_{\sigma}` for a topology $`\sigma`), such that
 
-* `y ↦ d(x, y)` is sequentially lower semicontinuous for `⇀`;
-* `φ` is sequentially lower semicontinuous for `⇀` along sequences of finite diameter;
-* every sequence of finite diameter along which `φ` is bounded above by a real number has a
-  `⇀`-convergent subsequence;
+* $`y \mapsto d(x, y)` is sequentially lower semicontinuous for $`\rightharpoonup`;
+* {lean}`φ` is sequentially lower semicontinuous for $`\rightharpoonup` along sequences of finite
+  diameter;
+* every sequence of finite diameter along which {lean}`φ` is bounded above by a real number has a
+  $`\rightharpoonup`-convergent subsequence;
 
-and let `φ` be coercive: `φ_{τ₀}(x₀) > -∞`. Then for every time step `τ < τ₀` and every
-point `x` at finite distance from `x₀`, the resolvent `J_τ x` is nonempty. -/
+and let {lean}`φ` be coercive: $`\varphi_{\tau_0}(x_0) > -\infty`. Then for every time step
+$`\tau < \tau_0` and every point {lean}`x` at finite distance from {lean}`x₀`, the resolvent
+$`J_{\tau} x` is nonempty. -/
 theorem moreauYosidaResolvent_nonempty {l : X → Filter X}
     (hd : ∀ ⦃v : ℕ → X⦄ ⦃y : X⦄, Tendsto v atTop (l y) →
       edist x y ≤ liminf (fun n ↦ edist x (v n)) atTop)
@@ -366,10 +384,11 @@ theorem moreauYosidaResolvent_nonempty {l : X → Filter X}
     (hφ (ne_top_of_le_ne_top hdiam (Metric.ediam_mono (range_comp_subset_range ψ v))) hy)).trans
     (liminf_le_liminf (Eventually.of_forall fun k ↦ (hv (ψ k)).le))
 
-/-- **Existence of minimizing movement sequences** (Ambrosio–Gigli–Savaré, Corollary 2.2.2).
-Under the hypotheses of `TauCeti.moreauYosidaResolvent_nonempty`, with the lower semicontinuity
-of the distance now required from every base point, every point `x` at finite distance from `x₀`
-starts a sequence `u` with `u 0 = x` in which each `u (n + 1)` is a resolvent step from `u n`. -/
+/-- *Existence of minimizing movement sequences* (Ambrosio–Gigli–Savaré, Corollary 2.2.2). Under the
+hypotheses of {name}`TauCeti.moreauYosidaResolvent_nonempty`, with the lower semicontinuity of the
+distance now required from every base point, every point {lean}`x` at finite distance from
+{lean}`x₀` starts a sequence $`u` with $`u(0) = x` in which each $`u(n + 1)` is a resolvent step
+from $`u(n)`. -/
 theorem exists_forall_mem_moreauYosidaResolvent {l : X → Filter X}
     (hd : ∀ (z : X) ⦃v : ℕ → X⦄ ⦃y : X⦄, Tendsto v atTop (l y) →
       edist z y ≤ liminf (fun n ↦ edist z (v n)) atTop)
@@ -400,10 +419,11 @@ theorem exists_forall_mem_moreauYosidaResolvent {l : X → Filter X}
 
 end PseudoEMetricSpace
 
-/-- **Existence of resolvent steps in a proper space.** In a proper metric space, the resolvent
-`J_τ x` of a lower semicontinuous energy `φ` with `φ_{τ₀}(x₀) > -∞` is nonempty for every time
-step `τ < τ₀`. This is `TauCeti.moreauYosidaResolvent_nonempty` with `l = 𝓝`, the
-convergence of the metric, for which bounded sequences have convergent subsequences. -/
+/-- *Existence of resolvent steps in a proper space.* In a proper metric space, the resolvent
+$`J_{\tau} x` of a lower semicontinuous energy {lean}`φ` with $`\varphi_{\tau_0}(x_0) > -\infty` is
+nonempty for every time step $`\tau < \tau_0`. This is
+{name}`TauCeti.moreauYosidaResolvent_nonempty` with $`l = \mathcal{N}`, the convergence of the
+metric, for which bounded sequences have convergent subsequences. -/
 theorem moreauYosidaResolvent_nonempty_of_lowerSemicontinuous {X : Type*} [PseudoMetricSpace X]
     [ProperSpace X] {φ : X → EReal} {τ τ₀ : ℝ≥0} {x x₀ : X} (hφ : LowerSemicontinuous φ)
     (hττ₀ : τ < τ₀) (h₀ : moreauYosida φ τ₀ x₀ ≠ ⊥) :

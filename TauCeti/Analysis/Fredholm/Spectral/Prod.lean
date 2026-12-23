@@ -9,38 +9,41 @@ public import TauCeti.Analysis.Fredholm.Prod
 public import TauCeti.Analysis.Fredholm.Spectral.Flow
 public import TauCeti.Analysis.InnerProductSpace.Spectral.BlockSum
 import TauCeti.Topology.Algebra.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral flow of a direct sum
 
-For paths `A₁` of operators on a Hilbert space `H₁` and `A₂` on `H₂`, the block-sum path
-`t ↦ A₁ t ⊕ A₂ t` acts on the Hilbert direct sum `WithLp 2 (H₁ × H₂)`
-(`ContinuousLinearMap.withLpProdMap`). This file proves that Phillips' spectral flow
-(`TauCeti.spectralFlow`) is additive under this direct sum: for continuous paths of self-adjoint
-Fredholm operators, the spectral flow of `t ↦ A₁ t ⊕ A₂ t` is the spectral flow of `A₁` plus that
-of `A₂`.
+For paths $`A_1` of operators on a Hilbert space $`H_1` and $`A_2` on $`H_2`, the block-sum path
+$`t \mapsto A_1 t \oplus A_2 t` acts on the Hilbert direct sum {forward_lean}`WithLp 2 (H₁ × H₂)`
+({name}`ContinuousLinearMap.withLpProdMap`). This file proves that Phillips' spectral flow
+({name}`TauCeti.spectralFlow`) is additive under this direct sum: for continuous paths of
+self-adjoint Fredholm operators, the spectral flow of $`t \mapsto A_1 t \oplus A_2 t` is the
+spectral flow of $`A_1` plus that of $`A_2`.
 
 The continuous functional calculus of a block sum acts block by block
-(`ContinuousLinearMap.cfc_withLpProdMap`), so the spectral projections of `A₁ t ⊕ A₂ t` are the
-block sums of those of `A₁ t` and `A₂ t`, and their ranks add
-(`TauCeti.spectralCount_withLpProdMap`). Since the spectrum of a block sum is the union of the
-spectra, a number `c` is a spectral cut of the direct sum exactly when it is a spectral cut of both
-summands (`TauCeti.isSpectralCutOn_withLpProdMap_iff`). Hence the sum of spectral flow potentials of
-`A₁` and `A₂` is a spectral flow potential of `A₁ ⊕ A₂`, which gives additivity
-(`TauCeti.spectralFlow_withLpProdMap`).
+({name}`ContinuousLinearMap.cfc_withLpProdMap`), so the spectral projections of
+$`A_1 t \oplus A_2 t` are the block sums of those of $`A_1 t` and $`A_2 t`, and their ranks add
+({forward}`TauCeti.spectralCount_withLpProdMap`). Since the spectrum of a block sum is the union of
+the spectra, a number $`c` is a spectral cut of the direct sum exactly when it is a spectral cut of
+both summands ({forward}`TauCeti.isSpectralCutOn_withLpProdMap_iff`). Hence the sum of spectral flow
+potentials of $`A_1` and $`A_2` is a spectral flow potential of $`A_1 \oplus A_2`, which gives
+additivity ({forward}`TauCeti.spectralFlow_withLpProdMap`).
 
 ## Main declarations
 
-* `TauCeti.spectralCount_withLpProdMap`: eigenvalue counts add under direct sums.
-* `TauCeti.isSpectralCutOn_withLpProdMap_iff`: spectral cuts of a direct sum.
-* `TauCeti.spectralFlow_withLpProdMap`: the spectral flow is additive under direct sums.
+* {forward}`TauCeti.spectralCount_withLpProdMap`: eigenvalue counts add under direct sums.
+* {forward}`TauCeti.isSpectralCutOn_withLpProdMap_iff`: spectral cuts of a direct sum.
+* {forward}`TauCeti.spectralFlow_withLpProdMap`: the spectral flow is additive under direct sums.
 
 ## References
 
-* J. Phillips, *Self-adjoint Fredholm operators and spectral flow*, Canad. Math. Bull. **39**
+* J. Phillips, _Self-adjoint Fredholm operators and spectral flow_, Canad. Math. Bull. *39*
   (1996), 460--467.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33.
 -/
 
 public section
@@ -64,9 +67,10 @@ variable [CompleteSpace H₁] [CompleteSpace H₂]
   [IsometricContinuousFunctionalCalculus ℝ (WithLp 2 (H₁ × H₂) →L[𝕜] WithLp 2 (H₁ × H₂))
     IsSelfAdjoint]
 
-/-- **Eigenvalue counts add under direct sums.** If the indicator of `[0, c]` is continuous on the
-spectra of the self-adjoint operators `T₁` and `T₂` and their spectral projections for `[0, c]` have
-finite rank, then `T₁ ⊕ T₂` has as many eigenvalues in `[0, c]` as `T₁` and `T₂` together. -/
+/-- *Eigenvalue counts add under direct sums.* If the indicator of $`[0, c]` is continuous on the
+spectra of the self-adjoint operators {lean}`T₁` and {lean}`T₂` and their spectral projections for
+$`[0, c]` have finite rank, then $`T_1 \oplus T_2` has as many eigenvalues in $`[0, c]` as
+{lean}`T₁` and {lean}`T₂` together. -/
 theorem spectralCount_withLpProdMap {c : ℝ} {T₁ : H₁ →L[𝕜] H₁} {T₂ : H₂ →L[𝕜] H₂}
     (h₁ : IsSelfAdjoint T₁) (h₂ : IsSelfAdjoint T₂)
     (hc : ContinuousOn ((Icc 0 c).indicator (1 : ℝ → ℝ)) (spectrum ℝ T₁ ∪ spectrum ℝ T₂))
@@ -78,10 +82,10 @@ theorem spectralCount_withLpProdMap {c : ℝ} {T₁ : H₁ →L[𝕜] H₁} {T�
 
 variable {A₁ : ℝ → H₁ →L[𝕜] H₁} {A₂ : ℝ → H₂ →L[𝕜] H₂} {c : ℝ} {s : Set ℝ}
 
-/-- **Spectral cuts of a direct sum.** For two paths of self-adjoint operators, `c` is a spectral
-cut of the direct sum `t ↦ A₁ t ⊕ A₂ t` exactly when it is a spectral cut of both: the spectrum of
-the direct sum is the union of the spectra, and its spectral projection for `[-c, c]` is the direct
-sum of theirs. -/
+/-- *Spectral cuts of a direct sum.* For two paths of self-adjoint operators, {lean}`c` is a
+spectral cut of the direct sum $`t \mapsto A_1 t \oplus A_2 t` exactly when it is a spectral cut of
+both: the spectrum of the direct sum is the union of the spectra, and its spectral projection for
+$`[-c, c]` is the direct sum of theirs. -/
 theorem isSpectralCutOn_withLpProdMap_iff (hsa₁ : ∀ u ∈ s, IsSelfAdjoint (A₁ u))
     (hsa₂ : ∀ u ∈ s, IsSelfAdjoint (A₂ u)) :
     IsSpectralCutOn (fun u ↦ (A₁ u).withLpProdMap 2 (A₂ u)) c s ↔
@@ -120,9 +124,10 @@ theorem isSpectralCutOn_withLpProdMap_iff (hsa₁ : ∀ u ∈ s, IsSelfAdjoint (
     exact ⟨hn, hp, (key h₁.pos u hu hn hp).2 ⟨h₁.finiteDimensional_range_cfc_indicator_Icc hu,
       h₂.finiteDimensional_range_cfc_indicator_Icc hu⟩⟩
 
-/-- **The spectral flow is additive under direct sums.** For continuous paths `A₁` and `A₂` of
-self-adjoint Fredholm operators on `[a, b]`, the spectral flow of the block-diagonal path
-`t ↦ A₁ t ⊕ A₂ t` on the Hilbert direct sum is the spectral flow of `A₁` plus that of `A₂`. -/
+/-- *The spectral flow is additive under direct sums.* For continuous paths {lean}`A₁` and
+{lean}`A₂` of self-adjoint Fredholm operators on $`[a, b]`, the spectral flow of the block-diagonal
+path $`t \mapsto A_1 t \oplus A_2 t` on the Hilbert direct sum is the spectral flow of {lean}`A₁`
+plus that of {lean}`A₂`. -/
 theorem spectralFlow_withLpProdMap {a b : ℝ} (hab : a ≤ b) (hA₁ : ContinuousOn A₁ (Icc a b))
     (hA₂ : ContinuousOn A₂ (Icc a b)) (hsa₁ : ∀ t ∈ Icc a b, IsSelfAdjoint (A₁ t))
     (hsa₂ : ∀ t ∈ Icc a b, IsSelfAdjoint (A₂ t)) (hF₁ : ∀ t ∈ Icc a b, (A₁ t).IsFredholm)

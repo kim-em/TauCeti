@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Topology.Path.Extend.Basic
 
+set_option doc.verso true
+
 /-!
 # Graph certificates for path integrals
 
@@ -31,7 +33,8 @@ namespace TauCeti.Green
 
 namespace BoundaryChain
 
-/-- The graph path with affine base coordinate from `a` to `b`, in either orientation. -/
+/-- The graph path with affine base coordinate from {lean}`a` to {lean}`b`, in either orientation.
+-/
 def graphPath (d : Coordinate) (g : ℝ → ℝ) (a b : ℝ)
     (hg : ContinuousOn g (uIcc a b)) : Path (d.graph g a) (d.graph g b) :=
   Path.ofLine ((d.continuousOn_graph hg).comp (by fun_prop)

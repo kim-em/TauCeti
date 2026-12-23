@@ -12,77 +12,85 @@ public import TauCeti.Topology.MetricSpace.CATZero
 public import TauCeti.Topology.MetricSpace.Length.GeodesicallyConvex
 
 import TauCeti.Analysis.Convex.Function.Along
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic convexity of energies
 
-Let `φ : X → EReal` be an energy on a metric space and `m : ℝ`. The predicate
-`TauCeti.ConvexAlong m φ γ` expresses `m`-convexity along a fixed curve `γ` on `[0, 1]`.
-Its stability properties are developed in `TauCeti.Analysis.Convex.Along`.
+Let $`\varphi : X \to \operatorname{EReal}` be an energy on a metric space and $`m : \mathbb{R}`.
+The predicate {forward_lean}`TauCeti.ConvexAlong m φ γ` expresses $`m`-convexity along a fixed
+curve $`\gamma` on $`[0, 1]`. Its stability properties are developed in
+{module}`TauCeti.Analysis.Convex.Along`.
 
-The energy is *`m`-geodesically convex* if any two points of its effective domain `{x | φ x ≠ ⊤}`
-are joined by a geodesic segment along which it is `m`-convex, and *`m`-convex along geodesics* if
-it is `m`-convex along every such segment. The effective domain includes points of energy `⊥`.
-The parameter `m` may be negative, and the two notions agree in a uniquely geodesic space.
-On the Wasserstein space `P_p(X)` these are the weak and the strong forms of displacement
-convexity. Geodesic convexity is the basic structural
+The energy is _$`m`-geodesically convex_ if any two points of its effective domain
+$`\{x \mid \varphi(x) \ne \top\}` are joined by a geodesic segment along which it is $`m`-convex,
+and _$`m`-convex along geodesics_ if it is $`m`-convex along every such segment. The effective
+domain includes points of energy {lean}`(⊥ : EReal)`. The parameter $`m` may be negative, and the
+two notions agree in a uniquely geodesic space. On the Wasserstein space $`P_p(X)` these are the
+weak and the strong forms of displacement convexity. Geodesic convexity is the basic structural
 hypothesis of the theory of gradient flows in metric spaces of Ambrosio–Gigli–Savaré; under it the
 descending slope, which drives curves of maximal slope, takes the global form below.
 
-The convention for `m` is the one of Mathlib's `StrongConvexOn`: an `m`-strongly convex function
-on a real normed space is `m`-geodesically convex (`StrongConvexOn.geodesicallyConvex`). In a
-CAT(0) space the squared distance from a point is `2`-convex along geodesics
-(`TauCeti.convexAlongGeodesics_dist_sq`).
+The convention for $`m` is the one of Mathlib's {name}`StrongConvexOn`: an $`m`-strongly convex
+function on a real normed space is $`m`-geodesically convex
+({forward}`StrongConvexOn.geodesicallyConvex`). In a CAT(0) space the squared distance from a point
+is $`2`-convex along geodesics ({forward}`TauCeti.convexAlongGeodesics_dist_sq`).
 
 The main result identifies the descending slope of a geodesically convex energy with a supremum
-over all points rather than a limit at `x`:
+over all points rather than a limit at $`x`:
 
-`|∂φ|(x) = sup_y ((φ x - φ y) / d(x, y) + (m / 2) d(x, y))⁺`
+$`|\partial\varphi|(x) = \sup_y ((\varphi x - \varphi y) / d(x, y) + (m / 2) d(x, y))^+`
 
-at every point `x` with `φ x ≠ ⊤` (`TauCeti.GeodesicallyConvex.descendingSlope_eq_iSup`). The
-supremum is written as `(φ x - φ y + (m / 2) d(x, y)²)⁺ / d(x, y)`; its term at `y = x` is `0`.
-The inequality `≤` holds for every energy (`TauCeti.descendingSlope_le_iSup`); geodesic convexity
-gives `≥`, by comparing `φ` with its convexity bound near `x` along a geodesic towards `y`. As a
-supremum of lower semicontinuous functions, the descending slope of a lower semicontinuous
-geodesically convex energy is lower semicontinuous on its effective domain `{x | φ x ≠ ⊤}`
-(`TauCeti.GeodesicallyConvex.lowerSemicontinuousOn_descendingSlope`), so it is also the relaxed
-slope there (`TauCeti.GeodesicallyConvex.relaxedSlope_eq_descendingSlope`).
+at every point $`x` with $`\varphi x \ne \top`
+({forward}`TauCeti.GeodesicallyConvex.descendingSlope_eq_iSup`). The supremum is written as
+$`(\varphi x - \varphi y + (m / 2) d(x, y)^2)^+ / d(x, y)`; its term at $`y = x` is $`0`. The
+inequality $`\le` holds for every energy ({name}`TauCeti.descendingSlope_le_iSup`); geodesic
+convexity gives $`\ge`, by comparing $`\varphi` with its convexity bound near $`x` along a geodesic
+towards $`y`. As a supremum of lower semicontinuous functions, the descending slope of a lower
+semicontinuous geodesically convex energy is lower semicontinuous on its effective domain
+$`\{x \mid \varphi(x) \ne \top\}`
+({forward}`TauCeti.GeodesicallyConvex.lowerSemicontinuousOn_descendingSlope`), so it is also the
+relaxed slope there ({forward}`TauCeti.GeodesicallyConvex.relaxedSlope_eq_descendingSlope`).
 
-Convexity along every geodesic inherits the stability properties of `TauCeti.ConvexAlong` and
+Convexity along every geodesic inherits the stability properties of {name}`TauCeti.ConvexAlong` and
 restricts to every piece of a geodesic. Geodesic convexity, which provides some geodesic for each
-pair of points, is stable under positive multiples and under adding an energy that is convex
-along every geodesic. Two geodesically convex energies may have different witnessing geodesics.
-The sum results for both notions assume that the energies never take the value `⊥`, so the
+pair of points, is stable under positive multiples and under adding an energy that is convex along
+every geodesic. Two geodesically convex energies may have different witnessing geodesics. The sum
+results for both notions assume that the energies never take the value {lean}`(⊥ : EReal)`, so the
 effective domain of a sum is the intersection of the effective domains.
 
 ## Main definitions
 
-* `TauCeti.GeodesicallyConvex m φ`: any two points with energy `≠ ⊤` are joined by a geodesic
-  segment along which `φ` is `m`-convex.
-* `TauCeti.ConvexAlongGeodesics m φ`: `φ` is `m`-convex along every geodesic segment joining two
-  points with energy `≠ ⊤`.
+* {forward_lean}`TauCeti.GeodesicallyConvex m φ`: any two points with energy $`\ne \top` are
+  joined by a geodesic segment along which $`\varphi` is $`m`-convex.
+* {forward_lean}`TauCeti.ConvexAlongGeodesics m φ`: $`\varphi` is $`m`-convex along every
+  geodesic segment joining two points with energy $`\ne \top`.
 
 ## Main results
 
-* `TauCeti.ConvexAlongGeodesics.geodesicallyConvex`: in a geodesic space, convexity along every
-  geodesic implies geodesic convexity.
-* `TauCeti.isGeodesicallyConvexSet_iff_convexAlongGeodesics`: a set is geodesically convex if and
-  only if the energy equal to `0` on it and `⊤` off it is `0`-convex along geodesics.
-* `TauCeti.ConvexAlongGeodesics.add`, `TauCeti.ConvexAlongGeodesics.const_mul`,
-  `TauCeti.ConvexAlongGeodesics.iSup` and `TauCeti.ConvexAlongGeodesics.of_tendsto`: convexity
-  along geodesics is stable under sums, nonnegative multiples, suprema and pointwise limits.
-* `TauCeti.ConvexAlongGeodesics.convexAlong_comp_lineMap`: convexity along geodesics restricts to
-  pieces of geodesics.
-* `TauCeti.GeodesicallyConvex.add_convexAlongGeodesics` and
-  `TauCeti.GeodesicallyConvex.const_mul`: geodesic convexity is stable under adding an energy
-  convex along geodesics and under positive multiples.
-* `TauCeti.GeodesicallyConvex.descendingSlope_eq_iSup`: the descending slope of an
-  `m`-geodesically convex energy is its global slope.
-* `TauCeti.GeodesicallyConvex.lowerSemicontinuousOn_descendingSlope`: the descending slope of a
-  lower semicontinuous `m`-geodesically convex energy is lower semicontinuous on its effective
+* {forward}`TauCeti.ConvexAlongGeodesics.geodesicallyConvex`: in a geodesic space, convexity along
+  every geodesic implies geodesic convexity.
+* {forward}`TauCeti.isGeodesicallyConvexSet_iff_convexAlongGeodesics`: a set is geodesically convex
+  if and only if the energy equal to $`0` on it and {lean}`(⊤ : EReal)` off it is $`0`-convex along
+  geodesics.
+* {forward}`TauCeti.ConvexAlongGeodesics.add`, {forward}`TauCeti.ConvexAlongGeodesics.const_mul`,
+  {forward}`TauCeti.ConvexAlongGeodesics.iSup` and
+  {forward}`TauCeti.ConvexAlongGeodesics.of_tendsto`: convexity along geodesics is stable under
+  sums, nonnegative multiples, suprema and pointwise limits.
+* {forward}`TauCeti.ConvexAlongGeodesics.convexAlong_comp_lineMap`: convexity along geodesics
+  restricts to pieces of geodesics.
+* {forward}`TauCeti.GeodesicallyConvex.add_convexAlongGeodesics` and
+  {forward}`TauCeti.GeodesicallyConvex.const_mul`: geodesic convexity is stable under adding an
+  energy convex along geodesics and under positive multiples.
+* {forward}`TauCeti.GeodesicallyConvex.descendingSlope_eq_iSup`: the descending slope of an
+  $`m`-geodesically convex energy is its global slope.
+* {forward}`TauCeti.GeodesicallyConvex.lowerSemicontinuousOn_descendingSlope`: the descending slope
+  of a lower semicontinuous $`m`-geodesically convex energy is lower semicontinuous on its effective
   domain.
-* `TauCeti.GeodesicallyConvex.relaxedSlope_eq_descendingSlope`: for such an energy the relaxed
-  and the descending slopes agree on the effective domain.
+* {forward}`TauCeti.GeodesicallyConvex.relaxedSlope_eq_descendingSlope`: for such an energy the
+  relaxed and the descending slopes agree on the effective domain.
 
 ## References
 
@@ -102,20 +110,21 @@ section PseudoMetricSpace
 
 variable {X : Type*} [PseudoMetricSpace X] {m m' : ℝ} {φ ψ : X → EReal} {γ : ℝ → X} {x y : X}
 
-/-- Convexity along a geodesic segment from `x` to `y`, in terms of its endpoints. -/
+/-- Convexity along a geodesic segment from {lean}`x` to {lean}`y`, in terms of its endpoints. -/
 theorem IsGeodesicSegment.convexAlong_iff (hγ : IsGeodesicSegment γ x y) :
     ConvexAlong m φ γ ↔ ∀ t ∈ Icc (0 : ℝ) 1, φ (γ t) ≤ ((1 - t : ℝ) : EReal) * φ x +
       (t : EReal) * φ y - ((m / 2 * t * (1 - t) * dist x y ^ 2 : ℝ) : EReal) := by
   rw [convexAlong_def, hγ.source, hγ.target]
 
-/-- The energy `φ` is *`m`-geodesically convex*: any two points of its effective domain, that is
-with `φ x ≠ ⊤` (energy `⊥` is allowed), are joined by a geodesic segment along which `φ` is
-`m`-convex. -/
+/-- The energy {lean}`φ` is _{lean}`m`-geodesically convex_: any two points of its effective domain,
+that is with $`\varphi x \ne \top` (energy {lean}`(⊥ : EReal)` is allowed), are joined by a geodesic
+segment along which {lean}`φ` is {lean}`m`-convex. -/
 def GeodesicallyConvex (m : ℝ) (φ : X → EReal) : Prop :=
   ∀ ⦃x y : X⦄, φ x ≠ ⊤ → φ y ≠ ⊤ → ∃ γ : ℝ → X, IsGeodesicSegment γ x y ∧ ConvexAlong m φ γ
 
-/-- The energy `φ` is *`m`-convex along geodesics*: it is `m`-convex along every geodesic segment
-joining two points of its effective domain, that is with `φ x ≠ ⊤` (energy `⊥` is allowed). -/
+/-- The energy {lean}`φ` is _{lean}`m`-convex along geodesics_: it is {lean}`m`-convex along every
+geodesic segment joining two points of its effective domain, that is with $`\varphi x \ne \top`
+(energy {lean}`(⊥ : EReal)` is allowed). -/
 def ConvexAlongGeodesics (m : ℝ) (φ : X → EReal) : Prop :=
   ∀ ⦃x y : X⦄, φ x ≠ ⊤ → φ y ≠ ⊤ → ∀ ⦃γ : ℝ → X⦄, IsGeodesicSegment γ x y → ConvexAlong m φ γ
 
@@ -131,23 +140,24 @@ theorem convexAlongGeodesics_def :
       ∀ ⦃γ : ℝ → X⦄, IsGeodesicSegment γ x y → ConvexAlong m φ γ :=
   Iff.rfl
 
-/-- Geodesic convexity with a parameter `m` implies it for every smaller parameter. -/
+/-- Geodesic convexity with a parameter {lean}`m` implies it for every smaller parameter. -/
 theorem GeodesicallyConvex.mono (h : GeodesicallyConvex m φ) (hm : m' ≤ m) :
     GeodesicallyConvex m' φ := fun _ _ hx hy ↦
   (h hx hy).imp fun _ hγ ↦ ⟨hγ.1, hγ.2.mono hm⟩
 
-/-- Convexity along geodesics with a parameter `m` implies it for every smaller parameter. -/
+/-- Convexity along geodesics with a parameter {lean}`m` implies it for every smaller parameter. -/
 theorem ConvexAlongGeodesics.mono (h : ConvexAlongGeodesics m φ) (hm : m' ≤ m) :
     ConvexAlongGeodesics m' φ := fun _ _ hx hy _ hγ ↦ (h hx hy hγ).mono hm
 
-/-- In a geodesic space, an energy that is `m`-convex along every geodesic segment is
-`m`-geodesically convex. -/
+/-- In a geodesic space, an energy that is {lean}`m`-convex along every geodesic segment is
+{lean}`m`-geodesically convex. -/
 theorem ConvexAlongGeodesics.geodesicallyConvex [IsGeodesicSpace X]
     (h : ConvexAlongGeodesics m φ) : GeodesicallyConvex m φ := fun x y hx hy ↦
   (IsGeodesicSpace.exists_isGeodesicSegment x y).imp fun _ hγ ↦ ⟨hγ, h hx hy hγ⟩
 
-/-- In a CAT(0) space the squared distance from a point is `2`-convex along geodesics: this is the
-CAT(0) comparison inequality `d(γ t, z)² ≤ (1 - t) d(x, z)² + t d(y, z)² - t (1 - t) d(x, y)²`. -/
+/-- In a CAT(0) space the squared distance from a point is $`2`-convex along geodesics: this is the
+CAT(0) comparison inequality
+$`d(\gamma t, z)^2 \le (1 - t) d(x, z)^2 + t d(y, z)^2 - t (1 - t) d(x, y)^2`. -/
 theorem convexAlongGeodesics_dist_sq [IsCATZeroSpace X] (z : X) :
     ConvexAlongGeodesics 2 fun x ↦ ((dist x z ^ 2 : ℝ) : EReal) := by
   intro x y _ _ γ hγ
@@ -160,8 +170,9 @@ theorem convexAlongGeodesics_dist_sq [IsCATZeroSpace X] (z : X) :
     linarith
   exact_mod_cast this
 
-/-- A set `C` is geodesically convex if and only if the energy equal to `0` on `C` and `⊤` off
-`C`, whose effective domain is `C`, is `0`-convex along geodesics. -/
+/-- A set {lean}`C` is geodesically convex if and only if the energy equal to $`0` on {lean}`C` and
+{lean}`(⊤ : EReal)` off {lean}`C`, whose effective domain is {lean}`C`, is $`0`-convex along
+geodesics. -/
 theorem isGeodesicallyConvexSet_iff_convexAlongGeodesics (C : Set X) :
     IsGeodesicallyConvexSet C ↔ ConvexAlongGeodesics 0 (Cᶜ.indicator fun _ ↦ (⊤ : EReal)) := by
   have hdom (z : X) : Cᶜ.indicator (fun _ ↦ (⊤ : EReal)) z ≠ ⊤ ↔ z ∈ C := by
@@ -179,9 +190,10 @@ theorem isGeodesicallyConvexSet_iff_convexAlongGeodesics (C : Set X) :
 
 /-! ### Endpoints, restriction and stability -/
 
-/-- **Restriction to a piece of a geodesic.** If `φ` is `m`-convex along geodesics, then along a
-geodesic segment `γ` between two points of its effective domain, `φ` is also `m`-convex along the
-piece of `γ` between any two times `a, b ∈ [0, 1]`, reparametrised over `[0, 1]`. -/
+/-- *Restriction to a piece of a geodesic.* If {lean}`φ` is {lean}`m`-convex along geodesics, then
+along a geodesic segment {lean}`γ` between two points of its effective domain, {lean}`φ` is also
+{lean}`m`-convex along the piece of {lean}`γ` between any two times $`a, b \in [0, 1]`,
+reparametrised over $`[0, 1]`. -/
 theorem ConvexAlongGeodesics.convexAlong_comp_lineMap (h : ConvexAlongGeodesics m φ)
     (hγ : IsGeodesicSegment γ x y) (hx : φ x ≠ ⊤) (hy : φ y ≠ ⊤) {a b : ℝ}
     (ha : a ∈ Icc (0 : ℝ) 1) (hb : b ∈ Icc (0 : ℝ) 1) :
@@ -191,8 +203,9 @@ theorem ConvexAlongGeodesics.convexAlong_comp_lineMap (h : ConvexAlongGeodesics 
   have h₁ : φ (γ 1) ≠ ⊤ := hγ.target ▸ hy
   exact h (hγφ.apply_ne_top h₀ h₁ ha) (hγφ.apply_ne_top h₀ h₁ hb) (hγ.comp_lineMap ha hb)
 
-/-- **Sum of energies convex along geodesics.** If `φ` is `m`-convex and `ψ` is `m'`-convex along
-geodesics, and neither takes the value `⊥`, then `φ + ψ` is `(m + m')`-convex along geodesics. -/
+/-- *Sum of energies convex along geodesics.* If {lean}`φ` is {lean}`m`-convex and {lean}`ψ` is
+{lean}`m'`-convex along geodesics, and neither takes the value {lean}`(⊥ : EReal)`, then
+$`\varphi + \psi` is $`(m + m')`-convex along geodesics. -/
 theorem ConvexAlongGeodesics.add (hφ : ConvexAlongGeodesics m φ) (hψ : ConvexAlongGeodesics m' ψ)
     (hφ' : ∀ x, φ x ≠ ⊥) (hψ' : ∀ x, ψ x ≠ ⊥) : ConvexAlongGeodesics (m + m') (φ + ψ) :=
   fun x y hx hy _ hγ ↦
@@ -200,9 +213,10 @@ theorem ConvexAlongGeodesics.add (hφ : ConvexAlongGeodesics m φ) (hψ : Convex
     have hy' := (EReal.add_ne_top_iff_ne_top₂ (hφ' y) (hψ' y)).1 hy
     (hφ hx'.1 hy'.1 hγ).add (hψ hx'.2 hy'.2 hγ)
 
-/-- **Adding an energy convex along geodesics.** If `φ` is `m`-geodesically convex and `ψ` is
-`m'`-convex along geodesics, and neither takes the value `⊥`, then `φ + ψ` is
-`(m + m')`-geodesically convex, along the geodesics that witness the convexity of `φ`. -/
+/-- *Adding an energy convex along geodesics.* If {lean}`φ` is {lean}`m`-geodesically convex and
+{lean}`ψ` is {lean}`m'`-convex along geodesics, and neither takes the value {lean}`(⊥ : EReal)`,
+then $`\varphi + \psi` is $`(m + m')`-geodesically convex, along the geodesics that witness the
+convexity of {lean}`φ`. -/
 theorem GeodesicallyConvex.add_convexAlongGeodesics (hφ : GeodesicallyConvex m φ)
     (hψ : ConvexAlongGeodesics m' ψ) (hφ' : ∀ x, φ x ≠ ⊥) (hψ' : ∀ x, ψ x ≠ ⊥) :
     GeodesicallyConvex (m + m') (φ + ψ) := fun x y hx hy ↦
@@ -210,16 +224,16 @@ theorem GeodesicallyConvex.add_convexAlongGeodesics (hφ : GeodesicallyConvex m 
   have hy' := (EReal.add_ne_top_iff_ne_top₂ (hφ' y) (hψ' y)).1 hy
   (hφ hx'.1 hy'.1).imp fun _ hγ ↦ ⟨hγ.1, hγ.2.add (hψ hx'.2 hy'.2 hγ.1)⟩
 
-/-- **Positive multiple of a geodesically convex energy.** If `φ` is `m`-geodesically convex and
-`c > 0`, then `c φ` is `(c m)`-geodesically convex. -/
+/-- *Positive multiple of a geodesically convex energy.* If {lean}`φ` is {lean}`m`-geodesically
+convex and $`c > 0`, then $`c \varphi` is $`(c m)`-geodesically convex. -/
 theorem GeodesicallyConvex.const_mul (h : GeodesicallyConvex m φ) {c : ℝ} (hc : 0 < c) :
     GeodesicallyConvex (c * m) fun x ↦ (c : EReal) * φ x := fun _ _ hx hy ↦
   (h (EReal.ne_top_of_coe_mul_ne_top hc hx) (EReal.ne_top_of_coe_mul_ne_top hc hy)).imp
     fun _ hγ ↦ ⟨hγ.1, hγ.2.const_mul hc.le⟩
 
-/-- **Nonnegative multiple of an energy convex along geodesics.** If `φ` is `m`-convex along
-geodesics and `c ≥ 0`, then `c φ` is `(c m)`-convex along geodesics. For `c = 0` this is the zero
-energy, which is convex along every curve. -/
+/-- *Nonnegative multiple of an energy convex along geodesics.* If {lean}`φ` is {lean}`m`-convex
+along geodesics and $`c \ge 0`, then $`c \varphi` is $`(c m)`-convex along geodesics. For $`c = 0`
+this is the zero energy, which is convex along every curve. -/
 theorem ConvexAlongGeodesics.const_mul (h : ConvexAlongGeodesics m φ) {c : ℝ} (hc : 0 ≤ c) :
     ConvexAlongGeodesics (c * m) fun x ↦ (c : EReal) * φ x := by
   rcases hc.eq_or_lt with rfl | hc
@@ -229,17 +243,17 @@ theorem ConvexAlongGeodesics.const_mul (h : ConvexAlongGeodesics m φ) {c : ℝ}
     (h (EReal.ne_top_of_coe_mul_ne_top hc hx) (EReal.ne_top_of_coe_mul_ne_top hc hy) hγ).const_mul
       hc.le
 
-/-- **Supremum of energies convex along geodesics.** The pointwise supremum of a family of
-energies, each `m`-convex along geodesics, is `m`-convex along geodesics. -/
+/-- *Supremum of energies convex along geodesics.* The pointwise supremum of a family of
+energies, each {lean}`m`-convex along geodesics, is {lean}`m`-convex along geodesics. -/
 theorem ConvexAlongGeodesics.iSup {ι : Sort*} {φs : ι → X → EReal}
     (h : ∀ i, ConvexAlongGeodesics m (φs i)) : ConvexAlongGeodesics m (⨆ i, φs i) :=
   fun x y hx hy _ hγ ↦ ConvexAlong.iSup fun i ↦
     h i (ne_top_of_le_ne_top hx (by rw [iSup_apply]; exact le_iSup (fun i ↦ φs i x) i))
       (ne_top_of_le_ne_top hy (by rw [iSup_apply]; exact le_iSup (fun i ↦ φs i y) i)) hγ
 
-/-- **Convexity along geodesics passes to pointwise limits.** If the energies `φs i` are eventually
-`m`-convex along geodesics and converge pointwise to `φ`, then `φ` is `m`-convex along
-geodesics. -/
+/-- *Convexity along geodesics passes to pointwise limits.* If the energies {lean}`φs` $`i` are
+eventually {lean}`m`-convex along geodesics and converge pointwise to {lean}`φ`, then {lean}`φ` is
+{lean}`m`-convex along geodesics. -/
 theorem ConvexAlongGeodesics.of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {φs : ι → X → EReal} (h : ∀ᶠ i in l, ConvexAlongGeodesics m (φs i))
     (hφ : ∀ x, Tendsto (fun i ↦ φs i x) l (𝓝 (φ x))) : ConvexAlongGeodesics m φ := by
@@ -254,8 +268,8 @@ theorem ConvexAlongGeodesics.of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
 
 end PseudoMetricSpace
 
-/-- An `m`-strongly convex function on a real normed space is `m`-geodesically convex: it is
-`m`-convex along the affine segments. -/
+/-- An {lean}`m`-strongly convex function on a real normed space is {lean}`m`-geodesically convex:
+it is {lean}`m`-convex along the affine segments. -/
 theorem _root_.StrongConvexOn.geodesicallyConvex {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {m : ℝ} {f : E → ℝ} (hf : StrongConvexOn univ m f) :
     GeodesicallyConvex m fun x ↦ (f x : EReal) :=
@@ -266,7 +280,8 @@ section MetricSpace
 
 variable {X : Type*} [MetricSpace X] {m : ℝ} {φ : X → EReal} {x : X}
 
-/-- If `φ y = ⊥` at the end of a geodesic segment from `x`, the slope at `x` is infinite. -/
+/-- If {lean}`φ y = ⊥` at the end of a geodesic segment from {lean}`x`, the slope at {lean}`x` is
+infinite. -/
 private theorem top_le_descendingSlope_of_eq_bot {γ : ℝ → X} {y : X}
     (hγ : IsGeodesicSegment γ x y) (hconv : ConvexAlong m φ γ) (hd : 0 < dist x y)
     (hx : φ x ≠ ⊤) (hxb : φ x ≠ ⊥) (hyb : φ y = ⊥) : ⊤ ≤ descendingSlope φ x := by
@@ -280,8 +295,8 @@ private theorem top_le_descendingSlope_of_eq_bot {γ : ℝ → X} {y : X}
   rw [h, hr, EReal.sub_bot (EReal.coe_ne_bot _), EReal.toENNReal_top,
     hγ.edist_source_apply ⟨ht.1.le, ht.2.le⟩, ENNReal.top_div_of_ne_top ENNReal.ofReal_ne_top]
 
-/-- The term of the global slope at a finite-valued `y`, at the end of a geodesic segment from `x`,
-is at most the descending slope at `x`. -/
+/-- The term of the global slope at a finite-valued {lean}`y`, at the end of a geodesic segment from
+{lean}`x`, is at most the descending slope at {lean}`x`. -/
 private theorem term_le_descendingSlope_of_finite {γ : ℝ → X} {y : X}
     (hγ : IsGeodesicSegment γ x y) (hconv : ConvexAlong m φ γ) (hd : 0 < dist x y)
     (hx : φ x ≠ ⊤) (hxb : φ x ≠ ⊥) (hy : φ y ≠ ⊤) (hyb : φ y ≠ ⊥) :
@@ -325,9 +340,10 @@ private theorem term_le_descendingSlope_of_finite {γ : ℝ → X} {y : X}
           _ ≤ ((r : EReal) - φ (γ t)).toENNReal :=
               EReal.toENNReal_le_toENNReal (EReal.sub_le_sub le_rfl hu)
 
-/-- **Lower bound for the slope of a geodesically convex energy.** At a point `x` with `φ x ≠ ⊤`
-of an `m`-geodesically convex energy, each term `(φ x - φ y + (m / 2) d(x, y)²)⁺ / d(x, y)` of the
-global slope is at most the descending slope. -/
+/-- *Lower bound for the slope of a geodesically convex energy.* At a point {lean}`x` with
+{lean}`φ x ≠ ⊤` of an {lean}`m`-geodesically convex energy, each term
+$`(\varphi x - \varphi y + (m / 2) d(x, y)^2)^+ / d(x, y)` of the global slope is at most the
+descending slope. -/
 theorem GeodesicallyConvex.le_descendingSlope (hφ : GeodesicallyConvex m φ) (hx : φ x ≠ ⊤)
     (y : X) : (φ x - φ y + ((m / 2 * dist x y ^ 2 : ℝ) : EReal)).toENNReal / edist x y ≤
       descendingSlope φ x := by
@@ -346,17 +362,18 @@ theorem GeodesicallyConvex.le_descendingSlope (hφ : GeodesicallyConvex m φ) (h
   · exact le_top.trans (top_le_descendingSlope_of_eq_bot hγ hconv hd hx hxb hyb)
   · exact term_le_descendingSlope_of_finite hγ hconv hd hx hxb hy hyb
 
-/-- **The slope of a geodesically convex energy is its global slope.** If `φ` is `m`-geodesically
-convex and `φ x ≠ ⊤`, then
-`|∂φ|(x) = sup_y (φ x - φ y + (m / 2) d(x, y)²)⁺ / d(x, y)`,
-that is, `|∂φ|(x) = sup_{y ≠ x} ((φ x - φ y) / d(x, y) + (m / 2) d(x, y))⁺`. -/
+/-- *The slope of a geodesically convex energy is its global slope.* If {lean}`φ` is
+{lean}`m`-geodesically convex and {lean}`φ x ≠ ⊤`, then
+$`|\partial\varphi|(x) = \sup_y (\varphi x - \varphi y + (m / 2) d(x, y)^2)^+ / d(x, y)`, that is,
+$`|\partial\varphi|(x) = \sup_{y \ne x} ((\varphi x - \varphi y) / d(x, y) + (m / 2) d(x, y))^+`. -/
 theorem GeodesicallyConvex.descendingSlope_eq_iSup (hφ : GeodesicallyConvex m φ) (hx : φ x ≠ ⊤) :
     descendingSlope φ x =
       ⨆ y, (φ x - φ y + ((m / 2 * dist x y ^ 2 : ℝ) : EReal)).toENNReal / edist x y :=
   le_antisymm (descendingSlope_le_iSup m φ x) (iSup_le (hφ.le_descendingSlope hx))
 
-/-- The finite-valued case of `GeodesicallyConvex.lowerSemicontinuousOn_descendingSlope`: if a term
-of the global slope at `x₀` exceeds `M`, then the slope exceeds `M` near `x₀`. -/
+/-- The finite-valued case of {forward}`GeodesicallyConvex.lowerSemicontinuousOn_descendingSlope`:
+if a term of the global slope at {lean}`x₀` exceeds {lean}`M`, then the slope exceeds {lean}`M` near
+{lean}`x₀`. -/
 private theorem eventually_lt_descendingSlope_of_finite (hφ : GeodesicallyConvex m φ)
     (hlsc : LowerSemicontinuousOn φ {x | φ x ≠ ⊤}) {x₀ y : X} {M : ℝ≥0∞} (hx₀ : φ x₀ ≠ ⊤)
     (hxb : φ x₀ ≠ ⊥) (hy : φ y ≠ ⊤) (hyb : φ y ≠ ⊥) (hd : 0 < dist x₀ y)
@@ -407,8 +424,8 @@ private theorem eventually_lt_descendingSlope_of_finite (hφ : GeodesicallyConve
           _ ≤ (φ x - s + ((m / 2 * dist x y ^ 2 : ℝ) : EReal)).toENNReal :=
               EReal.toENNReal_le_toENNReal (add_le_add_left (EReal.sub_le_sub hhx' le_rfl) _)
 
-/-- **The slope of a lower semicontinuous geodesically convex energy is lower semicontinuous** on
-its effective domain `{x | φ x ≠ ⊤}`, being a supremum of lower semicontinuous functions there. -/
+/-- *The slope of a lower semicontinuous geodesically convex energy is lower semicontinuous* on its
+effective domain {lean}`{x | φ x ≠ ⊤}`, being a supremum of lower semicontinuous functions there. -/
 theorem GeodesicallyConvex.lowerSemicontinuousOn_descendingSlope (hφ : GeodesicallyConvex m φ)
     (hlsc : LowerSemicontinuousOn φ {x | φ x ≠ ⊤}) :
     LowerSemicontinuousOn (descendingSlope φ) {x | φ x ≠ ⊤} := by
@@ -443,8 +460,8 @@ theorem GeodesicallyConvex.lowerSemicontinuousOn_descendingSlope (hφ : Geodesic
       ENNReal.top_div_of_ne_top (edist_ne_top x y)]
   exact eventually_lt_descendingSlope_of_finite hφ hlsc hx₀ hxb hy hyb hd hyM
 
-/-- **The relaxed slope of a lower semicontinuous geodesically convex energy is its descending
-slope** at every point of its effective domain `{x | φ x ≠ ⊤}`. -/
+/-- *The relaxed slope of a lower semicontinuous geodesically convex energy is its descending
+slope* at every point of its effective domain {lean}`{x | φ x ≠ ⊤}`. -/
 theorem GeodesicallyConvex.relaxedSlope_eq_descendingSlope (hφ : GeodesicallyConvex m φ)
     (hlsc : LowerSemicontinuousOn φ {x | φ x ≠ ⊤}) (hx : φ x ≠ ⊤) :
     relaxedSlope φ x = descendingSlope φ x :=

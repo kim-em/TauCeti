@@ -11,72 +11,77 @@ public import TauCeti.Analysis.Fredholm.UniversalLevelSet
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.Analysis.Fredholm.SardSmale
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter maps on universal Fredholm level sets
 
-Let `f : E × Λ → F` be a parametrized equation and suppose that its total linearization at a
-solution `(x, l)` is `D₁.coprod D₂`. When this linearization is surjective with complemented
-kernel, `TauCeti.levelSetChart` parametrizes the universal level set near `(x, l)` by
-`ker (D₁.coprod D₂)`. Composing its inverse with the projection to `Λ` gives the local parameter
-map `TauCeti.levelSetParameterMap`.
+Let $`f : E \times \Lambda \to F` be a parametrized equation and suppose that its total
+linearization at a solution $`(x, l)` is $`D_1` and $`D_2` combined by
+{name}`ContinuousLinearMap.coprod`. When this linearization is surjective with complemented kernel,
+{name}`TauCeti.levelSetChart` parametrizes the universal level set near $`(x, l)` by
+$`\ker(D_1 \operatorname{coprod} D_2)`. Composing its inverse with the projection to $`\Lambda`
+gives the local parameter map {forward}`TauCeti.levelSetParameterMap`.
 
-This file calculates that map's derivative at the chart origin. It is exactly
-`D₁.parameterProj D₂`, the linear parameter projection developed in
-`TauCeti.Analysis.Fredholm.Parametric`. Every statement about that linear map therefore transfers
-to the derivative at the origin: it is surjective exactly when `D₁` is, by
-`TauCeti.surjective_fderiv_levelSetParameterMap_iff`; it has the same index as `D₁`, by
-`TauCeti.index_fderiv_levelSetParameterMap`; and over a complete `RCLike` field it is Fredholm as
-soon as `D₁` is, by `TauCeti.isFredholm_fderiv_levelSetParameterMap`.
+This file calculates that map's derivative at the chart origin. It is exactly $`D_1` and $`D_2`
+combined by {name}`ContinuousLinearMap.parameterProj`, the linear parameter projection developed in
+{module}`TauCeti.Analysis.Fredholm.Parametric`. Every statement about that linear map therefore
+transfers to the derivative at the origin: it is surjective exactly when $`D_1` is, by
+{forward}`TauCeti.surjective_fderiv_levelSetParameterMap_iff`; it has the same index as $`D_1`, by
+{forward}`TauCeti.index_fderiv_levelSetParameterMap`; and over a complete {name}`RCLike` field it is
+Fredholm as soon as $`D_1` is, by {forward}`TauCeti.isFredholm_fderiv_levelSetParameterMap`.
 
 The same calculation is then carried out at the other points of the chart, where the level set may
-have turned and the derivative of the inverse chart is described in general by the kernel section
-of `TauCeti.Analysis.Fredholm.LevelSet.Tangent` rather than by an inclusion. That upgrades the
-regularity criterion from the chart origin to a whole neighbourhood of it, and the file closes
-with local Sard--Smale in the resulting geometric form: the parameters near `l` which carry a
-nearby solution where the fixed-parameter linearization fails to be surjective form a closed
-nowhere dense set of values. The regularity required of `f` is Smale's threshold
-`k > max (index D₁, 0)`, which does not depend on the kernel of `D₁`.
+have turned and the derivative of the inverse chart is described in general by the kernel section of
+{module}`TauCeti.Analysis.Fredholm.LevelSet.Tangent` rather than by an inclusion. That upgrades the
+regularity criterion from the chart origin to a whole neighbourhood of it, and the file closes with
+local Sard--Smale in the resulting geometric form: the parameters near $`l` which carry a nearby
+solution where the fixed-parameter linearization fails to be surjective form a closed nowhere dense
+set of values. The regularity required of $`f` is Smale's threshold
+$`k > \max(\operatorname{index}(D_1), 0)`, which does not depend on the kernel of $`D_1`.
 
 These results are the local nonlinear calculation in the parametric transversality package of
-McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix A.3. Passing
+McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix A.3. Passing
 from this one chart to a residual set of parameters for a whole universal moduli space requires
 smooth compatibility and a countable cover, and is not asserted here.
 
 ## Main results
 
-* `TauCeti.hasStrictFDerivAt_levelSetParameterMap`: the derivative at the chart origin is the
-  linear parameter projection.
-* `TauCeti.levelSetParameterMap_levelSetChart`: on the chart source, the local parameter map is
-  the parameter projection of the universal level set.
-* `TauCeti.exists_apply_levelSetParameterMap_eq`: every value of the local parameter map is a
-  parameter at which the equation has a solution.
-* `TauCeti.surjective_fderiv_levelSetParameterMap_iff`: the chart origin is a regular point of the
-  local parameter map exactly when the fixed-parameter linearization is surjective.
-* `TauCeti.index_fderiv_levelSetParameterMap`: that derivative has the index of the
+* {forward}`TauCeti.hasStrictFDerivAt_levelSetParameterMap`: the derivative at the chart origin is
+  the linear parameter projection.
+* {forward}`TauCeti.levelSetParameterMap_levelSetChart`: on the chart source, the local parameter
+  map is the parameter projection of the universal level set.
+* {forward}`TauCeti.exists_apply_levelSetParameterMap_eq`: every value of the local parameter map is
+  a parameter at which the equation has a solution.
+* {forward}`TauCeti.surjective_fderiv_levelSetParameterMap_iff`: the chart origin is a regular point
+  of the local parameter map exactly when the fixed-parameter linearization is surjective.
+* {forward}`TauCeti.index_fderiv_levelSetParameterMap`: that derivative has the index of the
   fixed-parameter linearization.
-* `TauCeti.isFredholm_fderiv_levelSetParameterMap`: over a complete normed field, that
+* {forward}`TauCeti.isFredholm_fderiv_levelSetParameterMap`: over a complete normed field, that
   derivative is Fredholm as soon as the fixed-parameter linearization is.
-* `TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints_levelSetParameterMap`:
+* {forward}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints_levelSetParameterMap`:
   local Sard--Smale for the parameter map of a universal level set.
-* `TauCeti.hasFDerivAt_levelSetParameterMap_of_mem`: the derivative of the local parameter map at
-  a nearby chart point.
-* `TauCeti.surjective_fderiv_levelSetParameterMap_iff_of_mem`: a nearby chart point is a regular
-  point of the local parameter map exactly when the linearization of the equation at the solution
-  it names is surjective.
-* `TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_not_surjective_levelSetParameterMap`:
+* {forward}`TauCeti.hasFDerivAt_levelSetParameterMap_of_mem`: the derivative of the local parameter
+  map at a nearby chart point.
+* {forward}`TauCeti.surjective_fderiv_levelSetParameterMap_iff_of_mem`: a nearby chart point is a
+  regular point of the local parameter map exactly when the linearization of the equation at the
+  solution it names is surjective.
+* {forward}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_not_surjective_levelSetParameterMap`:
   local parametric transversality.
-* `TauCeti.exists_mem_nhds_isNowhereDense_not_surjective_fderiv_comp_inl`: local parametric
+* {forward}`TauCeti.exists_mem_nhds_isNowhereDense_not_surjective_fderiv_comp_inl`: local parametric
   transversality as a neighbourhood of a solution in the level set together with one nowhere dense
   set of parameters.
-* `TauCeti.exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_comp_inl`: the same, stated
-  for a map whose derivative at the solution is a given universal operator `D.coprod T`.
+* {forward}`TauCeti.exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_comp_inl`: the same,
+  stated for a map whose derivative at the solution is a given universal operator $`D` and $`T`
+  combined by {name}`ContinuousLinearMap.coprod`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Appendix A.3.
-* S. Smale, *An infinite dimensional version of Sard's theorem*, Amer. J. Math. 87 (1965),
+* S. Smale, _An infinite dimensional version of Sard's theorem_, Amer. J. Math. 87 (1965),
   861--866.
 -/
 
@@ -95,10 +100,11 @@ variable {f : E × Λ → F} {D₁ : E →L[K] F} {D₂ : Λ →L[K] F}
 variable {x : E} {l : Λ} {c : F}
 
 /-- The local projection from a universal level set to its parameter space, written in the
-regular-level-set chart at `(x, l)`.
+regular-level-set chart at $`(x, l)`.
 
-The function is meaningful on the target of the level-set chart, a neighbourhood of the origin.
-As with `TauCeti.levelSetChart`, its value outside that target is an irrelevant total extension. -/
+The function is meaningful on the target of the level-set chart, a neighbourhood of the origin. As
+with {name}`TauCeti.levelSetChart`, its value outside that target is an irrelevant total extension.
+-/
 noncomputable def levelSetParameterMap
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
     (hD : Surjective (D₁.coprod D₂))
@@ -130,8 +136,8 @@ theorem levelSetParameterMap_zero
   rw [levelSetParameterMap_apply, levelSetChart_symm_zero]
 
 /-- On the source of the level-set chart, the local parameter map really is the parameter
-projection of the universal level set: it sends the chart image of a solution `z` back to the
-parameter component of `z`. -/
+projection of the universal level set: it sends the chart image of a solution {lean}`z` back to the
+parameter component of {lean}`z`. -/
 theorem levelSetParameterMap_levelSetChart
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
     (hD : Surjective (D₁.coprod D₂))
@@ -200,10 +206,10 @@ theorem fderiv_levelSetParameterMap
     fderiv K (levelSetParameterMap hf hD hker hxl) 0 = D₁.parameterProj D₂ :=
   (hasStrictFDerivAt_levelSetParameterMap hf hD hker hxl).hasFDerivAt.fderiv
 
-/-- **Regularity at the chart origin.** The derivative of the local parameter map at the chart
+/-- *Regularity at the chart origin.* The derivative of the local parameter map at the chart
 origin is surjective exactly when the fixed-parameter linearization is. This is the
 transversality criterion the parametric package is aimed at, transported to the nonlinear map by
-`TauCeti.fderiv_levelSetParameterMap`. -/
+{name}`TauCeti.fderiv_levelSetParameterMap`. -/
 theorem surjective_fderiv_levelSetParameterMap_iff
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
     (hD : Surjective (D₁.coprod D₂))
@@ -215,7 +221,7 @@ theorem surjective_fderiv_levelSetParameterMap_iff
 
 /-- The derivative of the local parameter map at the chart origin has the same index as the
 fixed-parameter linearization. Neither map is assumed Fredholm: both indices are differences of
-`Module.finrank`s, junk values included. -/
+{name}`Module.finrank`s, junk values included. -/
 theorem index_fderiv_levelSetParameterMap
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
     (hD : Surjective (D₁.coprod D₂))
@@ -229,10 +235,12 @@ theorem index_fderiv_levelSetParameterMap
 /-! ### The regularity criterion away from the chart origin -/
 
 /-- The derivative of the local parameter map at a chart point of the coordinate neighbourhood:
-the parameter component of the kernel section of the derivative of `f` there.
+the parameter component of the kernel section of the derivative of {lean}`f` there.
 
-`TauCeti.hasStrictFDerivAt_levelSetParameterMap` is the case `k = 0`, where the kernel section is
-the inclusion of `ker (D₁.coprod D₂)` and the composite is `D₁.parameterProj D₂`. -/
+{name}`TauCeti.hasStrictFDerivAt_levelSetParameterMap` is the case $`k = 0`, where the kernel
+section is the inclusion of {lean}`(D₁.coprod D₂).ker` and the composite is
+{lean}`D₁.parameterProj D₂`.
+-/
 theorem hasFDerivAt_levelSetParameterMap_of_mem
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
     (hD : Surjective (D₁.coprod D₂))
@@ -254,16 +262,16 @@ theorem hasFDerivAt_levelSetParameterMap_of_mem
   refine hcomp.congr_of_eventuallyEq (.of_forall fun k' ↦ ?_)
   simp
 
-/-- **Regularity away from the chart origin.** At a chart point of the coordinate neighbourhood,
+/-- *Regularity away from the chart origin.* At a chart point of the coordinate neighbourhood,
 the derivative of the local parameter map is surjective exactly when the fixed-parameter part of
-the derivative of `f` there is.
+the derivative of {lean}`f` there is.
 
-This is `TauCeti.surjective_fderiv_levelSetParameterMap_iff` with the chart origin replaced by an
-arbitrary nearby point: criticality of the local parameter map at `k` is failure of regularity of
-the equation at the solution `k` names. No surjectivity hypothesis on the derivative at that
-solution is needed, because `HasStrictFDerivAt.surjective_of_mem_implicitCoordSource` supplies it.
-Every derivative is of the displayed coproduct shape, by
-`ContinuousLinearMap.coprod_comp_inl_inr`. -/
+This is {name}`TauCeti.surjective_fderiv_levelSetParameterMap_iff` with the chart origin replaced by
+an arbitrary nearby point: criticality of the local parameter map at {lean}`k` is failure of
+regularity of the equation at the solution {lean}`k` names. No surjectivity hypothesis on the
+derivative at that solution is needed, because
+{name}`HasStrictFDerivAt.surjective_of_mem_implicitCoordSource` supplies it. Every derivative is of
+the displayed coproduct shape, by {name}`ContinuousLinearMap.coprod_comp_inl_inr`. -/
 theorem surjective_fderiv_levelSetParameterMap_iff_of_mem
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
     (hD : Surjective (D₁.coprod D₂))
@@ -319,12 +327,12 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 variable {f : E × Λ → F} {D₁ : E →L[ℝ] F} {D₂ : Λ →L[ℝ] F}
 variable {x : E} {l : Λ} {c : F}
 
-/-- **Criticality near the chart origin.** Eventually in `𝓝 0`, a point `k` lies in the target of
-the level-set chart and the derivative of the local parameter map at `k` is surjective exactly when
-the fixed-parameter part of the derivative of `f` at the solution `k` names is. This is
-`TauCeti.surjective_fderiv_levelSetParameterMap_iff_of_mem` with its membership hypotheses
-discharged on a neighbourhood of the origin; it needs only that `f` is differentiable near
-`(x, l)`. -/
+/-- *Criticality near the chart origin.* Eventually in {lean}`𝓝 0`, a point $`k` lies in the target
+of the level-set chart and the derivative of the local parameter map at $`k` is surjective exactly
+when the fixed-parameter part of the derivative of {lean}`f` at the solution $`k` names is. This is
+{name}`TauCeti.surjective_fderiv_levelSetParameterMap_iff_of_mem` with its membership hypotheses
+discharged on a neighbourhood of the origin; it needs only that {lean}`f` is differentiable near
+$`(x, l)`. -/
 theorem eventually_mem_target_and_surjective_fderiv_levelSetParameterMap_iff
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
     (hdiff : ∀ᶠ w in 𝓝 ((x, l) : E × Λ), DifferentiableAt ℝ f w) (hD : Surjective (D₁.coprod D₂))
@@ -362,24 +370,25 @@ theorem eventually_mem_target_and_surjective_fderiv_levelSetParameterMap_iff
     exact hkV.2.hasFDerivAt
   exact surjective_fderiv_levelSetParameterMap_iff_of_mem hf hD hker hxl hk hkV.1 hA
 
-/-- **Local parametric Sard--Smale.** In a regular chart of a universal level set whose
+/-- *Local parametric Sard--Smale.* In a regular chart of a universal level set whose
 fixed-parameter linearization is Fredholm, the critical values of the local parameter map coming
 from a sufficiently small neighbourhood of the chart origin form a closed nowhere dense set.
 
 The neighbourhood is contained in the target of the level-set chart, on which the local parameter
 map really is the parameter projection of the universal level set rather than the irrelevant total
-extension of `TauCeti.levelSetParameterMap`. It can also be confined to any prescribed
-neighbourhood `U` of the chart origin, as
-`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints` allows; take `U = univ` for
-the plain statement.
+extension of {name}`TauCeti.levelSetParameterMap`. It can also be confined to any prescribed
+neighbourhood {lean}`U` of the chart origin, as
+{name}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints` allows; take
+{lean}`U = univ` for the plain statement.
 
 Here criticality is defined intrinsically for the local parameter map;
-`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_not_surjective_levelSetParameterMap`
+{forward}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_not_surjective_levelSetParameterMap`
 rewrites it as failure of regularity of the original equation.
 
-The differentiability threshold is Smale's, `n > max (index D₁, 0)`: the derivative of the local
-parameter map at the chart origin, `D₁.parameterProj D₂`, has the same index as `D₁`, so this is
-the threshold required by `TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints`. -/
+The differentiability threshold is Smale's, $`n > \max(\operatorname{index}(D_1), 0)`: the
+derivative of the local parameter map at the chart origin, {lean}`D₁.parameterProj D₂`, has the same
+index as {lean}`D₁`, so this is the threshold required by
+{name}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints`. -/
 theorem exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints_levelSetParameterMap
     {n : ℕ∞ω} {U : Set (D₁.coprod D₂).ker}
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
@@ -411,23 +420,23 @@ theorem exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints_levelSetPar
   exact exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints hg hFred hn''
     (Filter.inter_mem hU htarget)
 
-/-- **Local parametric transversality.** Near a regular solution of a parametrized equation whose
+/-- *Local parametric transversality.* Near a regular solution of a parametrized equation whose
 fixed-parameter linearization is Fredholm, the parameters carrying a nearby solution at which the
 fixed-parameter linearization fails to be surjective form a closed nowhere dense set of values.
 
 This is
-`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints_levelSetParameterMap` with
-the intrinsic critical set of the local parameter map replaced by the geometric condition it
-encodes: by `TauCeti.surjective_fderiv_levelSetParameterMap_iff_of_mem` the two agree at every
+{name}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints_levelSetParameterMap`
+with the intrinsic critical set of the local parameter map replaced by the geometric condition it
+encodes: by {name}`TauCeti.surjective_fderiv_levelSetParameterMap_iff_of_mem` the two agree at every
 chart point close enough to the origin, so the statement is about non-regular parameters of the
-original equation rather than about a chart. Every value of the parameter map really is a
-parameter at which the equation has a solution, by
-`TauCeti.exists_apply_levelSetParameterMap_eq`.
+original equation rather than about a chart. Every value of the parameter map really is a parameter
+at which the equation has a solution, by {name}`TauCeti.exists_apply_levelSetParameterMap_eq`.
 
 Only a neighbourhood of one solution is described: passing to a residual set of parameters for a
 whole universal moduli space needs a countable cover, which is not asserted here. The regularity
-hypothesis `hn` is Smale's threshold, as in
-`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints_levelSetParameterMap`. -/
+hypothesis {lean}`hn` is Smale's threshold, as in
+{name}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints_levelSetParameterMap`.
+-/
 theorem exists_mem_nhds_isClosed_isNowhereDense_image_not_surjective_levelSetParameterMap
     {n : ℕ∞ω} {U : Set (D₁.coprod D₂).ker}
     (hf : HasStrictFDerivAt f (D₁.coprod D₂) (x, l))
@@ -474,11 +483,11 @@ theorem exists_mem_nhds_isClosed_isNowhereDense_image_not_surjective_levelSetPar
   · rw [← hset]; exact hNclosed
   · rw [← hset]; exact hNdense
 
-/-- **Local step of global parametric transversality.** Near a solution `z` of `f z = c` at which
-`f` is smooth enough, the linearization in the fixed variable is Fredholm and the total
-linearization is surjective, there is a neighbourhood `Q` of `z` in the level set and a nowhere
-dense set of parameters containing the parameter of every point of `Q` where the fixed-variable
-derivative fails to be surjective. -/
+/-- *Local step of global parametric transversality.* Near a solution {lean}`z` of {lean}`f z = c`
+at which {lean}`f` is smooth enough, the linearization in the fixed variable is Fredholm and the
+total linearization is surjective, there is a neighbourhood $`Q` of {lean}`z` in the level set and a
+nowhere dense set of parameters containing the parameter of every point of $`Q` where the
+fixed-variable derivative fails to be surjective. -/
 theorem exists_mem_nhds_isNowhereDense_not_surjective_fderiv_comp_inl
     {f : E × Λ → F} {c : F} {n : ℕ∞ω} (z : {z : E × Λ | f z = c})
     (hcont : ContDiffAt ℝ n f z)
@@ -536,11 +545,12 @@ theorem exists_mem_nhds_isNowhereDense_not_surjective_fderiv_comp_inl
   exact levelSetParameterMap_levelSetChart hstrict hsurj
     (hfixed.closedComplemented_ker_coprod hsurj) z.property hwsource
 
-/-- **Local parametric transversality from the universal derivative.** Let `f z = c`, let `f` be
-`Cⁿ` near `z` with derivative `D.coprod T` at `z`, where `D` is Fredholm, the ranges of `D` and `T`
-together span `F`, and `n > max (index D, 0)`. Then there are a neighbourhood `U` of `z` and a
-nowhere dense set `N` of parameters such that for every `l ∉ N`, at every solution `(x, l) ∈ U` of
-`f (x, l) = c` the derivative of `f` in the fixed variable is onto. -/
+/-- *Local parametric transversality from the universal derivative.* Let {lean}`f z = c`, let
+{lean}`f` be $`C^n` near {lean}`z` with derivative {lean}`D.coprod T` at {lean}`z`, where {lean}`D`
+is Fredholm, the ranges of {lean}`D` and {lean}`T` together span {lean}`F`, and
+$`n > \max(\operatorname{index}(D), 0)`. Then there are a neighbourhood $`U` of {lean}`z` and a
+nowhere dense set $`N` of parameters such that for every $`l \notin N`, at every solution
+$`(x, l) \in U` of $`f(x, l) = c` the derivative of {lean}`f` in the fixed variable is onto. -/
 theorem exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_comp_inl {f : E × Λ → F} {c : F}
     {n : ℕ} {z : E × Λ} {D : E →L[ℝ] F} {T : Λ →L[ℝ] F} (hz : f z = c)
     (hcont : ContDiffAt ℝ n f z) (hf : HasFDerivAt f (D.coprod T) z) (hFred : D.IsFredholm)

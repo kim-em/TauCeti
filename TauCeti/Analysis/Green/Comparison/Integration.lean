@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Orientation
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 
+set_option doc.verso true
+
 /-!
 # Planar area against the canonical manifold orientation
 

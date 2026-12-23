@@ -7,41 +7,45 @@ module
 
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import TauCeti.Analysis.Fredholm.Parametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal level sets of Fredholm families
 
-Let `f : E × Λ → F` be a parametrized equation. At a zero `(x, l)`, write its derivative as
-`D₁.coprod D₂`, where `D₁` differentiates in the `E` direction and `D₂` in the parameter
-direction. The implicit function theorem locally parametrizes the universal zero set near `(x, l)`
+Let $`f : E \times \Lambda \to F` be a parametrized equation. At a zero $`(x, l)`, write its
+derivative as the map $`(v, w) \mapsto D_1 v + D_2 w` ({name}`ContinuousLinearMap.coprod` of $`D_1`
+and $`D_2`), where $`D_1` differentiates in the $`E` direction and $`D_2` in the parameter
+direction. The implicit function theorem locally parametrizes the universal zero set near $`(x, l)`
 once the total derivative is surjective and its kernel is topologically complemented.
 
-The main result of this file obtains that complemented-kernel hypothesis from the condition used
-in Fredholm transversality: `D₁` is Fredholm and `D₁.coprod D₂` is surjective. The proof splits the
-finite-dimensional cokernel of `D₁` using parameter directions, and then solves the remaining
-range component using a Fredholm decomposition. Thus it does not assume that the universal zero
-set already has a manifold chart.
+The main result of this file obtains that complemented-kernel hypothesis from the condition used in
+Fredholm transversality: $`D_1` is Fredholm and $`(v, w) \mapsto D_1 v + D_2 w` is surjective. The
+proof splits the finite-dimensional cokernel of $`D_1` using parameter directions, and then solves
+the remaining range component using a Fredholm decomposition. Thus it does not assume that the
+universal zero set already has a manifold chart.
 
 The linear splitting results hold over a complete nontrivially normed field, for topological
-additive modules with continuous scalar multiplication in `Λ` and `F`. The three spaces need not
-be normable, complete, or Hausdorff.
+additive modules with continuous scalar multiplication in $`\Lambda` and $`F`. The three spaces need
+not be normable, complete, or Hausdorff.
 
 This is the splitting step in the parametric transversality package of McDuff--Salamon,
-*J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix A.3. The resulting complement
+_J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix A.3. The resulting complement
 feeds Mathlib's complemented-kernel implicit function theorem, while
-`ContinuousLinearMap.parameterProj` describes the derivative of the projection from the universal
-zero set to the parameter space.
+{name}`ContinuousLinearMap.parameterProj` describes the derivative of the projection from the
+universal zero set to the parameter space.
 
 ## Main results
 
-* `ContinuousLinearMap.IsFredholm.hasRightInverse_coprod`: a surjective total linearization whose
-  fixed-parameter part is Fredholm admits a continuous linear right inverse.
-* `ContinuousLinearMap.IsFredholm.closedComplemented_ker_coprod`: consequently, the kernel of the
-  total linearization is topologically complemented.
+* {forward}`ContinuousLinearMap.IsFredholm.hasRightInverse_coprod`: a surjective total linearization
+  whose fixed-parameter part is Fredholm admits a continuous linear right inverse.
+* {forward}`ContinuousLinearMap.IsFredholm.closedComplemented_ker_coprod`: consequently, the kernel
+  of the total linearization is topologically complemented.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Appendix A.3.
 -/
 
@@ -58,12 +62,13 @@ variable [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 variable [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 variable {D₁ : E →L[𝕜] F} {D₂ : Λ →L[𝕜] F}
 
-/-- **A surjective total linearization splits continuously when its fixed-parameter part is
-Fredholm.**
+/-- *A surjective total linearization splits continuously when its fixed-parameter part is
+Fredholm.*
 
-If `D₁ : E →L[𝕜] F` is Fredholm and `D₁.coprod D₂ : E × Λ →L[𝕜] F` is surjective, then the latter
-has a continuous linear right inverse. Parameter directions first solve the finite-dimensional
-cokernel component of `D₁`; a Fredholm quasi-inverse then solves the remaining range component. -/
+If {lean}`D₁ : E →L[𝕜] F` is Fredholm and {lean}`D₁.coprod D₂ : E × Λ →L[𝕜] F` is surjective, then
+the latter has a continuous linear right inverse. Parameter directions first solve the
+finite-dimensional cokernel component of {lean}`D₁`; a Fredholm quasi-inverse then solves the
+remaining range component. -/
 theorem hasRightInverse_coprod (hD₁ : ContinuousLinearMap.IsFredholm D₁)
     (hD : Function.Surjective (D₁.coprod D₂)) :
     (D₁.coprod D₂).HasRightInverse := by

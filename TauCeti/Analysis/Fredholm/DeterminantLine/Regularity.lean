@@ -8,92 +8,96 @@ module
 public import TauCeti.Analysis.Fredholm.DeterminantLine.AlmostComplex
 public import TauCeti.Analysis.Fredholm.Regularity
 import TauCeti.Analysis.Fredholm.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of Fredholm operators on a scale of spaces
 
-Let `T : E → F` be a Fredholm operator and `T' : E' → F'` the same operator on more regular
-elements: `T (i x) = j (T' x)` for injective maps `i : E' → E` and `j : F' → F`, with `j` of dense
-range and the *regularity property* that `T x = j y` only when `x = i x'` for some `x'`. The model
-is an elliptic operator `P : W^{k+m,p} → W^{k,p}` and its restriction to a higher regularity or a
-higher exponent. Then `i` identifies the kernels and `j` the cokernels
-(`LinearMap.kerEquivOfRegularity`, `LinearMap.cokerEquivOfRegularity`), and so the determinant
-lines `det (ker T') ⊗ (det (coker T'))^*` and `det (ker T) ⊗ (det (coker T))^*`
-(`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`).
+Let $`T : E \to F` be a Fredholm operator and $`T' : E' \to F'` the same operator on more regular
+elements: $`T(i(x)) = j(T'(x))` for injective maps $`i : E' \to E` and $`j : F' \to F`, with $`j` of
+dense range and the _regularity property_ that $`T(x) = j(y)` only when $`x = i(x')` for some $`x'`.
+The model is an elliptic operator $`P : W^{k+m,p} \to W^{k,p}` and its restriction to a higher
+regularity or a higher exponent. Then $`i` identifies the kernels and $`j` the cokernels
+({name}`LinearMap.kerEquivOfRegularity`, {name}`LinearMap.cokerEquivOfRegularity`), and so the
+determinant lines $`\det(\ker T') \otimes (\det(\operatorname{coker} T'))^*` and
+$`\det(\ker T) \otimes (\det(\operatorname{coker} T))^*`
+({forward}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`).
 
 This file shows that these identifications are compatible with the way determinant lines of
 families of Fredholm operators are oriented, so that an orientation obtained by transport along a
 path does not depend on the regularity level at which the operators are realized.
 
-* **Coherence.** For continuous families `T x` and `T' x` related by such squares at every `x`,
-  the identifications carry a family coherent for `T'` to a family coherent for `T`
-  (`TauCeti.IsDetLineCoherentWithinAt.detLineEquivOfRegularity`,
-  `TauCeti.IsDetLineCoherentOn.detLineEquivOfRegularity`). A kernel chart of `T x₀` can be
-  stabilized inside the dense range of `j`
-  (`ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates`); its stabilizing
-  directions are then the images under `j` of directions in `F'`, which, with the kernel
-  coordinate read through `i`, form a kernel chart of `T' x` reading corresponding elements of the
-  determinant lines in the same way (`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`).
-* **Transport.** Consequently orientation transport along `T` is orientation transport along
-  `T'`, conjugated by the identifications at the two ends
-  (`TauCeti.detLineOrientationTransport_map_detLineEquivOfRegularity`).
-* **Canonical orientations.** If moreover `i` and `j` intertwine almost complex structures, they
+* *Coherence.* For continuous families $`T(x)` and $`T'(x)` related by such squares at every $`x`,
+  the identifications carry a family coherent for $`T'` to a family coherent for $`T`
+  ({forward}`TauCeti.IsDetLineCoherentWithinAt.detLineEquivOfRegularity`,
+  {forward}`TauCeti.IsDetLineCoherentOn.detLineEquivOfRegularity`). A kernel chart of $`T x_0` can
+  be stabilized inside the dense range of $`j`
+  ({name}`ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates`); its stabilizing
+  directions are then the images under $`j` of directions in $`F'`, which, with the kernel
+  coordinate read through $`i`, form a kernel chart of $`T'(x)` reading corresponding elements of
+  the determinant lines in the same way
+  ({name}`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`).
+* *Transport.* Consequently orientation transport along $`T` is orientation transport along
+  $`T'`, conjugated by the identifications at the two ends
+  ({forward}`TauCeti.detLineOrientationTransport_map_detLineEquivOfRegularity`).
+* *Canonical orientations.* If moreover $`i` and $`j` intertwine almost complex structures, they
   identify complex orientations of complex-linear operators
-  (`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_complexDetLineOrientation`), and
-  therefore the canonical
-  orientations of compact perturbations of complex-linear Fredholm operators, transported from
-  the complex orientation along the segment
-  (`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientation`). This
-  is the input for showing that canonical orientations of realizations of real Cauchy–Riemann
+  ({forward}`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_complexDetLineOrientation`),
+  and therefore the canonical orientations of compact perturbations of complex-linear Fredholm
+  operators, transported from the complex orientation along the segment
+  ({forward}`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientation`).
+  This is the input for showing that canonical orientations of realizations of real Cauchy–Riemann
   operators do not depend on the exponent; see
-  `TauCeti.IsRealCauchyRiemannOperator.map_detLineEquivOfRegularity_canonicalDetLineOrientation`.
-* **The canonical orientation on regular elements.** Through a regularity square
-  `B (i x) = j (T' x)` the canonical orientation of `B` is read on the determinant line of `T'`,
-  although `E'` and `F'` carry no topology
-  (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientationOfRegularity`). It is the unique
-  orientation of `det T'` that the identification carries to the canonical orientation of `B`
-  (`TauCeti.IsComplexLinearMap.eq_canonicalDetLineOrientationOfRegularity_iff`), and it does not
-  depend on the regularity level through which it is read
-  (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientationOfRegularity_eq_of_comp`). For an
-  elliptic operator on a closed manifold this orients the determinant line of the operator on
-  smooth sections, which involves no Sobolev space; Taubes's canonical orientation of the
-  deformation operator of the Seiberg–Witten equations on a symplectic four-manifold is read
-  this way.
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Orientation")}`TauCeti.IsRealCauchyRiemannOperator.map_detLineEquivOfRegularity_canonicalDetLineOrientation`.
+* *The canonical orientation on regular elements.* Through a regularity square $`B(i(x)) = j(T'(x))`
+  the canonical orientation of $`B` is read on the determinant line of $`T'`, although $`E'` and
+  $`F'` carry no topology
+  ({forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientationOfRegularity`). It is the unique
+  orientation of $`\det T'` that the identification carries to the canonical orientation of $`B`
+  ({forward}`TauCeti.IsComplexLinearMap.eq_canonicalDetLineOrientationOfRegularity_iff`), and it
+  does not depend on the regularity level through which it is read
+  ({forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientationOfRegularity_eq_of_comp`). For an
+  elliptic operator on a closed manifold this orients the determinant line of the operator on smooth
+  sections, which involves no Sobolev space; Taubes's canonical orientation of the deformation
+  operator of the Seiberg–Witten equations on a symplectic four-manifold is read this way.
 
 ## Main definitions
 
-* `ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`: the isomorphism of determinant lines
-  induced by a commutative square with the regularity property.
-* `TauCeti.IsComplexLinearMap.canonicalDetLineOrientationOfRegularity`: the canonical orientation
-  of a compact perturbation of a complex-linear Fredholm operator, read on the determinant line
-  of the operator on regular elements.
+* {forward}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`: the isomorphism of determinant
+  lines induced by a commutative square with the regularity property.
+* {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientationOfRegularity`: the canonical
+  orientation of a compact perturbation of a complex-linear Fredholm operator, read on the
+  determinant line of the operator on regular elements.
 
 ## Main results
 
-* `ContinuousLinearMap.IsFredholm.detLineSign_map_detLineEquivOfRegularity`: the identifications
-  preserve determinant signs.
-* `ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity_trans`: the identifications of two
-  regularity squares compose to that of the composite square.
-* `TauCeti.IsDetLineCoherentWithinAt.detLineEquivOfRegularity`: the identifications preserve
-  coherence.
-* `TauCeti.detLineOrientationTransport_map_detLineEquivOfRegularity`: orientation transport
+* {forward}`ContinuousLinearMap.IsFredholm.detLineSign_map_detLineEquivOfRegularity`: the
+  identifications preserve determinant signs.
+* {forward}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity_trans`: the identifications of
+  two regularity squares compose to that of the composite square.
+* {forward}`TauCeti.IsDetLineCoherentWithinAt.detLineEquivOfRegularity`: the identifications
+  preserve coherence.
+* {forward}`TauCeti.detLineOrientationTransport_map_detLineEquivOfRegularity`: orientation transport
   commutes with the identifications.
-* `TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_complexDetLineOrientation`,
-  `TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientation`: the
-  identifications carry complex orientations to complex orientations, and canonical orientations
+* {forward}`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_complexDetLineOrientation`,
+  {forward}`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientation`:
+  the identifications carry complex orientations to complex orientations, and canonical orientations
   to canonical orientations.
-* `TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientationOfRegularity`,
-  `TauCeti.IsComplexLinearMap.eq_canonicalDetLineOrientationOfRegularity_iff`: the canonical
-  orientation on regular elements is the unique orientation carried to the canonical orientation.
-* `TauCeti.IsComplexLinearMap.canonicalDetLineOrientationOfRegularity_eq_of_comp`: it does not
-  depend on the regularity level.
+* {forward}`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientationOfRegularity`,
+  {forward}`TauCeti.IsComplexLinearMap.eq_canonicalDetLineOrientationOfRegularity_iff`: the
+  canonical orientation on regular elements is the unique orientation carried to the canonical
+  orientation.
+* {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientationOfRegularity_eq_of_comp`: it does
+  not depend on the regularity level.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles) and Theorem C.1.10
   (regularity of kernel and cokernel).
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609: the canonical orientation through the complex-linear part.
 -/
 
@@ -111,11 +115,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [ContinuousSMul 𝕜 F] [AddCommGroup E'] [Module 𝕜 E'] [AddCommGroup F'] [Module 𝕜 F']
   {T : E →L[𝕜] F} {T' : E' →ₗ[𝕜] F'} {i : E' →ₗ[𝕜] E} {j : F' →ₗ[𝕜] F}
 
-/-- **The determinant lines of a regularity square.** Let `T` be Fredholm and
-`T (i x) = j (T' x)` with `i` and `j` injective, `j` of dense range, and `T x = j y` only when `x`
-is in the range of `i`. Then `i` identifies the kernels and `j` the cokernels of `T'` and `T`, and
-so their determinant lines. Only `T` needs a topology: `T'` is any linear map, for instance an
-elliptic operator acting on smooth sections. -/
+/-- *The determinant lines of a regularity square.* Let {lean}`T` be Fredholm and
+$`T(i(x)) = j(T'(x))` with {lean}`i` and {lean}`j` injective, {lean}`j` of dense range, and
+$`T(x) = j(y)` only when $`x` is in the range of {lean}`i`. Then {lean}`i` identifies the kernels
+and {lean}`j` the cokernels of {lean}`T'` and {lean}`T`, and so their determinant lines. Only
+{lean}`T` needs a topology: {lean}`T'` is any linear map, for instance an elliptic operator acting
+on smooth sections. -/
 def IsFredholm.detLineEquivOfRegularity (hT : IsFredholm T) (hcomm : ∀ x, T (i x) = j (T' x))
     (hi : Function.Injective i) (hj : Function.Injective j) (hjd : DenseRange j)
     (hreg : ∀ x y, T x = j y → ∃ x', i x' = x) :
@@ -124,7 +129,7 @@ def IsFredholm.detLineEquivOfRegularity (hT : IsFredholm T) (hcomm : ∀ x, T (i
     (LinearMap.cokerEquivOfRegularity hcomm hj hreg (hT.range_sup_range_eq_top hjd))
 
 /-- The isomorphism of determinant lines of a regularity square is induced by the isomorphisms of
-kernels and cokernels given by `i` and `j`. -/
+kernels and cokernels given by {lean}`i` and {lean}`j`. -/
 theorem IsFredholm.detLineEquivOfRegularity_def (hT : IsFredholm T)
     (hcomm : ∀ x, T (i x) = j (T' x)) (hi : Function.Injective i) (hj : Function.Injective j)
     (hjd : DenseRange j) (hreg : ∀ x y, T x = j y → ∃ x', i x' = x) :
@@ -133,9 +138,10 @@ theorem IsFredholm.detLineEquivOfRegularity_def (hT : IsFredholm T)
         (LinearMap.cokerEquivOfRegularity hcomm hj hreg (hT.range_sup_range_eq_top hjd)) :=
   (rfl)
 
-/-- **The identification of a regularity square preserves determinant signs.** It is induced by
-isomorphisms of kernels and cokernels, so an orientation of the determinant line of `T'` and its
-image in the determinant line of `T` have the same sign (`Module.Ray.detLineSign`). -/
+/-- *The identification of a regularity square preserves determinant signs.* It is induced by
+isomorphisms of kernels and cokernels, so an orientation of the determinant line of {lean}`T'` and
+its image in the determinant line of {lean}`T` have the same sign ({name}`Module.Ray.detLineSign`).
+-/
 @[simp]
 theorem IsFredholm.detLineSign_map_detLineEquivOfRegularity [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] (hT : IsFredholm T) (hcomm : ∀ x, T (i x) = j (T' x))
@@ -146,7 +152,7 @@ theorem IsFredholm.detLineSign_map_detLineEquivOfRegularity [LinearOrder 𝕜]
   rw [detLineEquivOfRegularity_def, Module.Ray.detLineSign_map_detLineCongrKerCoker]
 
 /-- The isomorphisms of determinant lines of regularity squares of equal operators are related by
-the identifications of the determinant lines of equal maps (`LinearMap.detLineCongrOfEq`). -/
+the identifications of the determinant lines of equal maps ({name}`LinearMap.detLineCongrOfEq`). -/
 theorem IsFredholm.detLineCongrOfEq_trans_detLineEquivOfRegularity {T₂ : E →L[𝕜] F}
     {T₂' : E' →ₗ[𝕜] F'} (h : T = T₂) (h' : T' = T₂') (hT : IsFredholm T) (hT₂ : IsFredholm T₂)
     (hcomm : ∀ x, T (i x) = j (T' x)) (hcomm₂ : ∀ x, T₂ (i x) = j (T₂' x))
@@ -159,11 +165,12 @@ theorem IsFredholm.detLineCongrOfEq_trans_detLineEquivOfRegularity {T₂ : E →
   subst h h'
   simp only [LinearMap.detLineCongrOfEq_rfl, LinearEquiv.refl_trans, LinearEquiv.trans_refl]
 
-/-- **Regularity squares compose.** Let `T : E → F` and `T₁ : E₁ → F₁` be Fredholm, related by a
-regularity square `T ∘ i = j ∘ T₁`, and let `T₀ : E₀ → F₀` be related to `T₁` by a regularity
-square `T₁ ∘ i₀ = j₀ ∘ T₀`. Then `i'' = i ∘ i₀` and `j'' = j ∘ j₀` form a regularity square
-`T ∘ i'' = j'' ∘ T₀` as soon as `j''` has dense range, and its identification of the determinant
-lines of `T₀` and `T` is the composite of the identifications of the two squares. -/
+/-- *Regularity squares compose.* Let $`T : E \to F` and $`T_1 : E_1 \to F_1` be Fredholm, related
+by a regularity square $`T \circ i = j \circ T_1`, and let $`T_0 : E_0 \to F_0` be related to
+{lean}`T₁` by a regularity square $`T_1 \circ i_0 = j_0 \circ T_0`. Then $`i'' = i \circ i_0` and
+$`j'' = j \circ j_0` form a regularity square $`T \circ i'' = j'' \circ T_0` as soon as {lean}`j''`
+has dense range, and its identification of the determinant lines of {lean}`T₀` and {lean}`T` is the
+composite of the identifications of the two squares. -/
 theorem IsFredholm.detLineEquivOfRegularity_trans {E₁ F₁ E₀ F₀ : Type*} [AddCommGroup E₁]
     [Module 𝕜 E₁] [TopologicalSpace E₁] [AddCommGroup F₁] [Module 𝕜 F₁] [TopologicalSpace F₁]
     [IsTopologicalAddGroup F₁] [ContinuousSMul 𝕜 F₁] [AddCommGroup E₀] [Module 𝕜 E₀]
@@ -211,9 +218,10 @@ variable {E F E' F' X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Compl
 
 omit [CompleteSpace E] [CompleteSpace F] [TopologicalSpace X] in
 include hj in
-/-- A kernel chart of `T x` stabilized by a subspace `S` of the range of `j` gives a kernel chart
-of `T' x`: the stabilizer `D₂'` with `j ∘ D₂' = S.subtypeL` and the coordinate `q ∘ (i × 1)`. The
-two charts read corresponding elements of the determinant lines in the same way. -/
+/-- A kernel chart of {lean}`T x` stabilized by a subspace {lean}`S` of the range of {lean}`j` gives
+a kernel chart of {lean}`T' x`: the stabilizer {lean}`D₂'` with {lean}`j ∘ D₂' = S.subtypeL` and the
+coordinate $`q \circ (i \times 1)`. The two charts read corresponding elements of the determinant
+lines in the same way. -/
 private theorem isInvertible_and_detLineChartEquiv_eq {S : Submodule ℝ F} [FiniteDimensional ℝ S]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     {q : E × S →L[ℝ] G} {D₂' : S →L[ℝ] F'} (hD₂' : ∀ l, j (D₂' l) = l) (x : X)
@@ -253,12 +261,13 @@ private theorem isInvertible_and_detLineChartEquiv_eq {S : Submodule ℝ F} [Fin
   simpa [LinearEquiv.detLineCongr_refl] using this
 
 include hi hj hjd in
-/-- **The identifications of a regularity square preserve coherence.** Let `T x` and `T' x` be
-families of operators, continuous within `s` at `x₀`, related at `x₀` and at every point of `s`
-by a regularity square `T x ∘ i = j ∘ T' x`, with `T x` Fredholm. If `v` is coherent for `T'`
-within `s` at `x₀`, then a family `w` which is the image of `v` under the identifications of
-determinant lines (`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`) at these points is
-coherent for `T`. -/
+/-- *The identifications of a regularity square preserve coherence.* Let $`T(x)` and $`T'(x)` be
+families of operators, continuous within {lean}`s` at {lean}`x₀`, related at {lean}`x₀` and at every
+point of {lean}`s` by a regularity square $`T x \circ i = j \circ T' x`, with $`T(x)` Fredholm. If
+{lean}`v` is coherent for {lean}`T'` within {lean}`s` at {lean}`x₀`, then a family {lean}`w` which
+is the image of {lean}`v` under the identifications of determinant lines
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`) at these points is coherent for
+{lean}`T`. -/
 theorem IsDetLineCoherentWithinAt.detLineEquivOfRegularity
     (hv : IsDetLineCoherentWithinAt T' v s x₀) (hT : ContinuousWithinAt T s x₀)
     (hT' : ContinuousWithinAt T' s x₀) (hF : ∀ x ∈ insert x₀ s, IsFredholm (T x))
@@ -291,10 +300,10 @@ theorem IsDetLineCoherentWithinAt.detLineEquivOfRegularity
   exact ⟨hinv _ hxU', by rwa [hw x hxs', hw x₀ hx₀, hρ, hρ₀]⟩
 
 include hi hj hjd in
-/-- **The identifications of a regularity square preserve continuous orientations.** For
-families `T` and `T'` continuous on `s` and related by regularity squares at every point of `s`,
-a family which is the image on `s` of a family coherent for `T'` on `s` under the
-identifications of determinant lines is coherent for `T` on `s`. -/
+/-- *The identifications of a regularity square preserve continuous orientations.* For families
+{lean}`T` and {lean}`T'` continuous on {lean}`s` and related by regularity squares at every point of
+{lean}`s`, a family which is the image on {lean}`s` of a family coherent for {lean}`T'` on {lean}`s`
+under the identifications of determinant lines is coherent for {lean}`T` on {lean}`s`. -/
 theorem IsDetLineCoherentOn.detLineEquivOfRegularity (hv : IsDetLineCoherentOn T' v s)
     (hT : ContinuousOn T s) (hT' : ContinuousOn T' s) (hF : ∀ x ∈ s, IsFredholm (T x))
     (hcomm : ∀ x ∈ s, ∀ u, T x (i u) = j (T' x u))
@@ -318,12 +327,12 @@ variable {E F E' F' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Complet
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [CompleteSpace F']
   {T : ℝ → E →L[ℝ] F} {T' : ℝ → E' →L[ℝ] F'} {i : E' →L[ℝ] E} {j : F' →ₗ[ℝ] F} {a b : ℝ}
 
-/-- **Orientation transport does not depend on the regularity level.** Let `T t` and `T' t` be
-paths of operators, continuous between `a` and `b`, related at every `t` between `a` and `b` by a
-regularity square `T t ∘ i = j ∘ T' t`, with `T t` Fredholm. Then transporting an orientation
-along `T` from `a` to `b` is transporting it along `T'`, conjugated by the identifications of
-determinant lines (`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`) at `a` and at
-`b`. -/
+/-- *Orientation transport does not depend on the regularity level.* Let $`T(t)` and $`T'(t)` be
+paths of operators, continuous between {lean}`a` and {lean}`b`, related at every $`t` between
+{lean}`a` and {lean}`b` by a regularity square $`T t \circ i = j \circ T' t`, with $`T(t)` Fredholm.
+Then transporting an orientation along {lean}`T` from {lean}`a` to {lean}`b` is transporting it
+along {lean}`T'`, conjugated by the identifications of determinant lines
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`) at {lean}`a` and at {lean}`b`. -/
 theorem detLineOrientationTransport_map_detLineEquivOfRegularity (hT : ContinuousOn T (uIcc a b))
     (hT' : ContinuousOn T' (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
     (hcomm : ∀ t ∈ uIcc a b, ∀ u, T t (i u) = j (T' t u)) (hi : Function.Injective i)
@@ -371,11 +380,12 @@ variable {E F E' F' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Complet
   {A B : E →L[ℝ] F} {A' B' : E' →L[ℝ] F'} {i : E' →L[ℝ] E} {j : F' →ₗ[ℝ] F}
 
 omit [CompleteSpace E] [CompleteSpace F] [CompleteSpace E'] [CompleteSpace F'] in
-/-- **Complex orientations across regularity levels.** Let `A` and `A'` be Fredholm operators
-intertwining almost complex structures, related by a regularity square `A ∘ i = j ∘ A'` whose
-maps `i` and `j` intertwine the almost complex structures. Then the identification of their
-determinant lines (`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`) carries the complex
-orientation of `A'` to that of `A`. -/
+/-- *Complex orientations across regularity levels.* Let {lean}`A` and {lean}`A'` be Fredholm
+operators intertwining almost complex structures, related by a regularity square
+$`A \circ i = j \circ A'` whose maps {lean}`i` and {lean}`j` intertwine the almost complex
+structures. Then the identification of their determinant lines
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`) carries the complex orientation of
+{lean}`A'` to that of {lean}`A`. -/
 theorem IsComplexLinearMap.map_detLineEquivOfRegularity_complexDetLineOrientation
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hA' : IsComplexLinearMap J₁ J₁' (A' : E' →ₗ[ℝ] F'))
@@ -396,15 +406,17 @@ theorem IsComplexLinearMap.map_detLineEquivOfRegularity_complexDetLineOrientatio
   rw [hjJ, ← map_sub]
   exact hA.apply_mem_range h
 
-/-- **The canonical orientation does not depend on the regularity level.** Let `A` be a Fredholm
-operator intertwining almost complex structures `J` and `J'`, and `B` a compact perturbation of
-`A`, and let `A'`, `B'` be such operators at a higher regularity level: `A ∘ i = j ∘ A'` and
-`B ∘ i = j ∘ B'`, with `i` and `j` injective and intertwining the almost complex structures, `j`
-of dense range, and the regularity property for every operator `A + t (B - A)`, `t ∈ [0, 1]`, of
-the segment. Then the identification of the determinant lines of `B'` and `B`
-(`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`) carries the canonical orientation of
-`B'` to that of `B` (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`). For instance,
-`TauCeti.IsRealCauchyRiemannOperator.map_detLineEquivOfRegularity_canonicalDetLineOrientation`
+/-- *The canonical orientation does not depend on the regularity level.* Let {lean}`A` be a Fredholm
+operator intertwining almost complex structures {lean}`J` and {lean}`J'`, and {lean}`B` a compact
+perturbation of {lean}`A`, and let {lean}`A'`, {lean}`B'` be such operators at a higher regularity
+level: $`A \circ i = j \circ A'` and $`B \circ i = j \circ B'`, with {lean}`i` and {lean}`j`
+injective and intertwining the almost complex structures, {lean}`j` of dense range, and the
+regularity property for every operator $`A + t(B - A)`, $`t \in [0, 1]`, of the segment. Then the
+identification of the determinant lines of {lean}`B'` and {lean}`B`
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`) carries the canonical orientation
+of {lean}`B'` to that of {lean}`B` ({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`).
+For instance,
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Orientation")}`TauCeti.IsRealCauchyRiemannOperator.map_detLineEquivOfRegularity_canonicalDetLineOrientation`
 applies this to realizations of real Cauchy–Riemann operators. -/
 theorem IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientation
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
@@ -467,15 +479,16 @@ variable {E F E₂ F₂ E' F' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
 
 namespace IsComplexLinearMap
 
-/-- **The canonical orientation of an operator on regular elements.** Let `B` differ by a
-compact operator from a Fredholm operator `A` intertwining almost complex structures `J` and
-`J'`, and let `B (i x) = j (T' x)` be a regularity square: `i` and `j` injective, `j` of dense
-range, and `B x = j y` only when `x` is in the range of `i`. The canonical orientation of `B`
-(`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`) read on the determinant line of `T'`
-through the identification of the square
-(`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`). For an elliptic operator `T'` on
-smooth sections and its Sobolev realization `B`, this orients
-`det (ker T') ⊗ (det (coker T'))^*`, which involves no Sobolev space. -/
+/-- *The canonical orientation of an operator on regular elements.* Let {lean}`B` differ by a
+compact operator from a Fredholm operator {lean}`A` intertwining almost complex structures {lean}`J`
+and {lean}`J'`, and let $`B(i(x)) = j(T'(x))` be a regularity square: {lean}`i` and {lean}`j`
+injective, {lean}`j` of dense range, and $`B(x) = j(y)` only when $`x` is in the range of {lean}`i`.
+The canonical orientation of {lean}`B`
+({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`) read on the determinant line of
+{lean}`T'` through the identification of the square
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`). For an elliptic operator
+{lean}`T'` on smooth sections and its Sobolev realization {lean}`B`, this orients
+$`\det(\ker T') \otimes (\det(\operatorname{coker} T'))^*`, which involves no Sobolev space. -/
 def canonicalDetLineOrientationOfRegularity (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F))
     (hAF : A.IsFredholm) (hK : IsCompactOperator ⇑(B - A)) (hcomm : ∀ x, B (i x) = j (T' x))
     (hi : Function.Injective i) (hj : Function.Injective j) (hjd : DenseRange j)
@@ -483,8 +496,8 @@ def canonicalDetLineOrientationOfRegularity (hA : IsComplexLinearMap J J' (A : E
   Module.Ray.map ((hAF.of_isCompactOperator_sub hK).detLineEquivOfRegularity hcomm hi
     hj hjd hreg).symm (hA.canonicalDetLineOrientation hAF hK)
 
-/-- **The identification of the square carries the canonical orientation of `T'` to that of
-`B`.** -/
+/-- *The identification of the square carries the canonical orientation of {lean}`T'` to that of
+{lean}`B`.* -/
 theorem map_detLineEquivOfRegularity_canonicalDetLineOrientationOfRegularity
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hBF : B.IsFredholm) (hcomm : ∀ x, B (i x) = j (T' x))
@@ -496,9 +509,9 @@ theorem map_detLineEquivOfRegularity_canonicalDetLineOrientationOfRegularity
   rw [canonicalDetLineOrientationOfRegularity, ← Module.Ray.map_trans, LinearEquiv.symm_trans_self,
     Module.Ray.map_refl, Equiv.refl_apply]
 
-/-- **Characterization of the canonical orientation of `T'`.** An orientation of the determinant
-line of `T'` is the canonical orientation read through the regularity square exactly when the
-identification of the square carries it to the canonical orientation of `B`. -/
+/-- *Characterization of the canonical orientation of {lean}`T'`.* An orientation of the determinant
+line of {lean}`T'` is the canonical orientation read through the regularity square exactly when the
+identification of the square carries it to the canonical orientation of {lean}`B`. -/
 theorem eq_canonicalDetLineOrientationOfRegularity_iff
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hBF : B.IsFredholm) (hcomm : ∀ x, B (i x) = j (T' x))
@@ -511,19 +524,20 @@ theorem eq_canonicalDetLineOrientationOfRegularity_iff
     hi hj hjd hreg]
   exact (Module.Ray.map _).injective.eq_iff.symm
 
-/-- **The canonical orientation of `T'` does not depend on the regularity level.** Let `A`, `B` and
-`A₂`, `B₂` be the data of the canonical orientation at two levels of regularity, related by a
-regularity square `A (i₂₁ u) = j₂₁ (A₂ u)`, `B (i₂₁ u) = j₂₁ (B₂ u)` whose maps intertwine the
-almost complex structures and which has the regularity property along the whole segment from `A`
-to `B`, as for the inclusions of Sobolev spaces of higher into lower regularity. Let `T'` be the
-operator on regular elements, with a regularity square `B₂ (i₂ x) = j₂ (T' x)` into the higher
-level, and let `i`, `j` be maps into the lower level that factor as `i = i₂₁ ∘ i₂` and
-`j = j₂₁ ∘ j₂`, with `j` of dense range, so that they form a regularity square
-`B (i x) = j (T' x)` (`LinearMap.exists_comp_apply_eq_of_regularity`). Then reading the
-canonical orientations of `B` through `i`, `j` and of `B₂` through `i₂`, `j₂` on the determinant
-line of `T'` gives the same orientation. For the inclusions of smooth sections into Sobolev spaces,
-`i` and `j` are the inclusions at the lower order, which factor through those at the higher
-order. -/
+/-- *The canonical orientation of {lean}`T'` does not depend on the regularity level.* Let
+{lean}`A`, {lean}`B` and {lean}`A₂`, {lean}`B₂` be the data of the canonical orientation at two
+levels of regularity, related by a regularity square {lean}`∀ u, A (i₂₁ u) = j₂₁ (A₂ u)`,
+{lean}`∀ u, B (i₂₁ u) = j₂₁ (B₂ u)` whose maps intertwine the almost complex structures and which
+has the regularity property along the whole segment from {lean}`A` to {lean}`B`, as for the
+inclusions of Sobolev spaces of higher into lower regularity. Let {lean}`T'` be the operator on
+regular elements, with a regularity square {lean}`∀ x, B₂ (i₂ x) = j₂ (T' x)` into the higher level,
+and let {lean}`i`, {lean}`j` be maps into the lower level that factor as $`i = i_{21} \circ i_2` and
+$`j = j_{21} \circ j_2`, with {lean}`j` of dense range, so that they form a regularity square
+$`B(i(x)) = j(T'(x))` ({name}`LinearMap.exists_comp_apply_eq_of_regularity`). Then reading the
+canonical orientations of {lean}`B` through {lean}`i`, {lean}`j` and of {lean}`B₂` through
+{lean}`i₂`, {lean}`j₂` on the determinant line of {lean}`T'` gives the same orientation. For the
+inclusions of smooth sections into Sobolev spaces, {lean}`i` and {lean}`j` are the inclusions at the
+lower order, which factor through those at the higher order. -/
 theorem canonicalDetLineOrientationOfRegularity_eq_of_comp
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hA₂ : IsComplexLinearMap J₂ J₂' (A₂ : E₂ →ₗ[ℝ] F₂))

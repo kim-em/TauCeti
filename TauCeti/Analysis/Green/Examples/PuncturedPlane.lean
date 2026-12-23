@@ -11,13 +11,16 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # A family of one-forms on the punctured plane
 
-Weight the planar form `(x - y) dx + (x + y) dy` by `(x² + y²)^(-α)`. Its exterior derivative
-has coefficient `2 (1 - α) (x² + y²)^(-α)` in the positive area form. Thus precisely the
-member with exponent `α = 1` is closed. Every member restricts to the same form on the unit
-circle, with period `2π`, so none admits a single-valued real primitive on the punctured plane.
+Weight the planar form $`(x - y)\,dx + (x + y)\,dy` by $`(x^2 + y^2)^{-\alpha}`. Its exterior
+derivative has coefficient $`2 (1 - \alpha) (x^2 + y^2)^{-\alpha}` in the positive area form. Thus
+precisely the member with exponent $`\alpha = 1` is closed. Every member restricts to the same form
+on the unit circle, with period $`2\pi`, so none admits a single-valued real primitive on the
+punctured plane.
 -/
 
 public noncomputable section
@@ -27,11 +30,11 @@ open scoped ContDiff
 
 namespace TauCeti.Green.Examples
 
-/-- The coefficient of `dx` in the radially weighted form on the punctured plane. -/
+/-- The coefficient of $`dx` in the radially weighted form on the punctured plane. -/
 def puncturedPlaneP (α : ℝ) (z : ℂ) : ℝ :=
   (z.re - z.im) * normSq z ^ (-α)
 
-/-- The coefficient of `dy` in the radially weighted form on the punctured plane. -/
+/-- The coefficient of $`dy` in the radially weighted form on the punctured plane. -/
 def puncturedPlaneQ (α : ℝ) (z : ℂ) : ℝ :=
   (z.re + z.im) * normSq z ^ (-α)
 
@@ -71,7 +74,7 @@ private theorem hasFDerivAt_puncturedPlaneWeight (α : ℝ) {z : ℂ} (hz : z �
     ring
   simpa only [normSq_eq_norm_sq, hcoords] using hd
 
-/-- The curl in the positively oriented basis `(1, I)` at a nonzero point. -/
+/-- The curl in the positively oriented basis $`(1, I)` at a nonzero point. -/
 theorem curl_puncturedPlane (α : ℝ) {z : ℂ} (hz : z ≠ 0) :
     curl (puncturedPlaneP α) (puncturedPlaneQ α) z =
       2 * (1 - α) * normSq z ^ (-α) := by
@@ -93,7 +96,7 @@ theorem curl_puncturedPlane (α : ℝ) {z : ℂ} (hz : z ≠ 0) :
 attribute [local instance] Complex.finrank_real_complex_fact
 
 /-- The flat exterior derivative within the punctured plane is the computed multiple of
-`dx ∧ dy`, as an equality of alternating forms. -/
+$`dx \land dy`, as an equality of alternating forms. -/
 theorem extDerivWithin_oneForm_puncturedPlane (α : ℝ) {z : ℂ} (hz : z ≠ 0) :
     extDerivWithin (fun w ↦ ContinuousAlternatingMap.ofSubsingletonLIE (0 : Fin 1)
       (oneForm (puncturedPlaneP α) (puncturedPlaneQ α) w)) {0}ᶜ z =
@@ -131,7 +134,7 @@ theorem circulationFun_puncturedPlane_circleMap (α t : ℝ) :
   simp only [mul_one, mul_I_re, mul_I_im]
   nlinarith [normSq_apply (circleMap 0 1 t)]
 
-/-- The positively oriented unit-circle period is `2π` for every exponent. -/
+/-- The positively oriented unit-circle period is $`2\pi` for every exponent. -/
 theorem integral_circulationFun_puncturedPlane_circleMap (α : ℝ) :
     (∫ t in (0 : ℝ)..(2 * Real.pi),
       circulationFun (puncturedPlaneP α) (puncturedPlaneQ α) (circleMap 0 1) t) = 2 * Real.pi := by

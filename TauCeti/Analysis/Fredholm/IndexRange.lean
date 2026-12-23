@@ -10,56 +10,64 @@ public import TauCeti.Analysis.Fredholm.Shift
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 import TauCeti.LinearAlgebra.LinearIndependent.Sequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Range of the Fredholm index
 
-This file determines the values taken by the Fredholm index on `{T : E →L[𝕜] F // T.IsFredholm}`
-in finite and infinite dimensions (complementing the mixed-dimension emptiness results in
-`TauCeti.Analysis.Fredholm.Basic`):
+This file determines the values taken by the Fredholm index on the set of Fredholm continuous
+$`\Bbbk`-linear maps $`T` from $`E` to $`F` in finite and infinite dimensions (complementing the
+mixed-dimension emptiness results in {module}`TauCeti.Analysis.Fredholm.Basic`):
 
-* **Finite-dimensional spaces** (`ContinuousLinearMap.range_index_isFredholm_of_finiteDimensional`):
-  between finite-dimensional topological modules over a nontrivially normed field whenever the
-  Fredholm locus is nonempty (for instance when `F` is `T₁`, by
-  `ContinuousLinearMap.instNonemptyIsFredholmOfFiniteDimensional` in
-  `TauCeti.Analysis.Fredholm.Zero`), the image of the index on the Fredholm locus is the singleton
-  `{(finrank 𝕜 E : ℤ) - finrank 𝕜 F}`.
-* **Infinite-dimensional Hilbert spaces**
-  (`ContinuousLinearMap.exists_isFredholm_and_index_eq_self`,
-  `ContinuousLinearMap.IsFredholm.exists_isFredholm_and_index_eq`,
-  `ContinuousLinearMap.index_isFredholm_surjective`,
-  `ContinuousLinearMap.range_index_isFredholm_of_not_finiteDimensional`,
-  `ContinuousLinearEquiv.exists_isFredholm_and_index_eq`): if `E` is an infinite-dimensional real or
-  complex Hilbert space (with no separability assumption), every integer `n : ℤ` is the index of a
-  Fredholm endomorphism of `E`, and hence of a Fredholm map `E →L[𝕜] F` whenever `F` is a Hausdorff
-  topological vector space with nonempty Fredholm locus `{T : E →L[𝕜] F // T.IsFredholm}` (or along
-  any continuous linear equivalence `E ≃L[𝕜] F` without topological-group or separation hypotheses
-  on `F`).
+* *Finite-dimensional spaces*
+  ({forward}`ContinuousLinearMap.range_index_isFredholm_of_finiteDimensional`): between
+  finite-dimensional topological modules over a nontrivially normed field whenever the Fredholm
+  locus is nonempty (for instance when $`F` is $`T_1`, by
+  {name (scope := "TauCeti.Analysis.Fredholm.Zero")}`ContinuousLinearMap.instNonemptyIsFredholmOfFiniteDimensional`
+  in {module -checked}`TauCeti.Analysis.Fredholm.Zero`), the image of the index on the Fredholm
+  locus is the singleton
+  $`\{\operatorname{finrank}(\Bbbk, E) - \operatorname{finrank}(\Bbbk, F)\} \subseteq \mathbb{Z}`.
+* *Infinite-dimensional Hilbert spaces*
+  ({forward}`ContinuousLinearMap.exists_isFredholm_and_index_eq_self`,
+  {forward}`ContinuousLinearMap.IsFredholm.exists_isFredholm_and_index_eq`,
+  {forward}`ContinuousLinearMap.index_isFredholm_surjective`,
+  {forward}`ContinuousLinearMap.range_index_isFredholm_of_not_finiteDimensional`,
+  {forward}`ContinuousLinearEquiv.exists_isFredholm_and_index_eq`): if $`E` is an
+  infinite-dimensional real or complex Hilbert space (with no separability assumption), every
+  integer $`n : \mathbb{Z}` is the index of a Fredholm endomorphism of $`E`, and hence of a Fredholm
+  map from $`E` to $`F`, continuous and $`\Bbbk`-linear, whenever $`F` is a Hausdorff topological
+  vector space with nonempty Fredholm locus the set of Fredholm continuous $`\Bbbk`-linear maps $`T`
+  from $`E` to $`F` (or along any continuous linear equivalence between $`E` and $`F` over $`\Bbbk`
+  without topological-group or separation hypotheses on $`F`).
 
 The infinite-dimensional construction orthonormalizes a countably infinite linearly independent
-sequence in `E` via Gram–Schmidt, embeds `ℓ²(ℕ, 𝕜)` isometrically into `E`, and conjugates the
-product of a unilateral shift power from `TauCeti.Analysis.Fredholm.Shift` with the identity on the
-orthogonal complement across `LinearIsometry.prodOrthogonalRangeEquiv`.
+sequence in $`E` via Gram–Schmidt, embeds $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})` isometrically
+into $`E`, and conjugates the product of a unilateral shift power from
+{module}`TauCeti.Analysis.Fredholm.Shift` with the identity on the orthogonal complement across
+{name}`LinearIsometry.prodOrthogonalRangeEquiv`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.range_index_isFredholm_of_finiteDimensional`: in finite dimensions, the
-  range of the Fredholm index on a nonempty Fredholm locus is `{(finrank 𝕜 E : ℤ) - finrank 𝕜 F}`.
-* `ContinuousLinearMap.exists_isFredholm_and_index_eq_self`: every integer is a Fredholm index on an
-  infinite-dimensional Hilbert space.
-* `ContinuousLinearMap.IsFredholm.exists_isFredholm_and_index_eq`,
-  `ContinuousLinearMap.index_isFredholm_surjective`,
-  `ContinuousLinearMap.range_index_isFredholm_of_not_finiteDimensional`: every integer is realized
-  on any nonempty Fredholm locus out of an infinite-dimensional Hilbert space into a Hausdorff
-  topological vector space.
-* `ContinuousLinearEquiv.exists_isFredholm_and_index_eq`: every integer is a Fredholm index along a
-  continuous linear equivalence out of an infinite-dimensional Hilbert space.
+* {forward}`ContinuousLinearMap.range_index_isFredholm_of_finiteDimensional`: in finite dimensions,
+  the range of the Fredholm index on a nonempty Fredholm locus is
+  $`\{\operatorname{finrank}(\Bbbk, E) - \operatorname{finrank}(\Bbbk, F)\} \subseteq \mathbb{Z}`.
+* {forward}`ContinuousLinearMap.exists_isFredholm_and_index_eq_self`: every integer is a Fredholm
+  index on an infinite-dimensional Hilbert space.
+* {forward}`ContinuousLinearMap.IsFredholm.exists_isFredholm_and_index_eq`,
+  {forward}`ContinuousLinearMap.index_isFredholm_surjective`,
+  {forward}`ContinuousLinearMap.range_index_isFredholm_of_not_finiteDimensional`: every integer is
+  realized on any nonempty Fredholm locus out of an infinite-dimensional Hilbert space into a
+  Hausdorff topological vector space.
+* {forward}`ContinuousLinearEquiv.exists_isFredholm_and_index_eq`: every integer is a Fredholm index
+  along a continuous linear equivalence out of an infinite-dimensional Hilbert space.
 
 ## References
 
-* D. S. Freed, *The Atiyah–Singer index theorem*, Bull. Amer. Math. Soc. **58** (2021), 517–566,
+* D. S. Freed, _The Atiyah–Singer index theorem_, Bull. Amer. Math. Soc. *58* (2021), 517–566,
   arXiv:2107.03557, display (3.13).
-* H. B. Lawson, Jr., and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson, Jr., and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter III, §7, Example 7.5 and Theorem 7.8.
 -/
 
@@ -76,9 +84,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [FiniteDimensional 𝕜 E]
   [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [FiniteDimensional 𝕜 F]
 
-/-- Between finite-dimensional spaces with nonempty Fredholm locus (in particular whenever `F` is
-`T₁`), the range of the index on the Fredholm locus is the singleton
-`{(finrank 𝕜 E : ℤ) - finrank 𝕜 F}`. -/
+/-- Between finite-dimensional spaces with nonempty Fredholm locus (in particular whenever {lean}`F`
+is $`T_1`), the range of the index on the Fredholm locus is the singleton
+$`\{\operatorname{finrank}(\Bbbk, E) - \operatorname{finrank}(\Bbbk, F)\} \subseteq \mathbb{Z}`. -/
 @[simp]
 theorem range_index_isFredholm_of_finiteDimensional [Nonempty {T : E →L[𝕜] F // T.IsFredholm}] :
     Set.range (fun T : {T : E →L[𝕜] F // T.IsFredholm} ↦ T.val.index) =
@@ -96,8 +104,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 namespace ContinuousLinearMap
 
-/-- On an infinite-dimensional real or complex Hilbert space `E`, every integer is the index of a
-Fredholm endomorphism `E →L[𝕜] E`. No separability hypothesis is needed. -/
+/-- On an infinite-dimensional real or complex Hilbert space {lean}`E`, every integer is the index
+of a Fredholm endomorphism {lean}`E →L[𝕜] E`. No separability hypothesis is needed. -/
 theorem exists_isFredholm_and_index_eq_self (hE : ¬ FiniteDimensional 𝕜 E) (n : ℤ) :
     ∃ T : E →L[𝕜] E, T.IsFredholm ∧ T.index = n := by
   -- Orthonormalize a countably infinite linearly independent sequence via Gram–Schmidt, embed
@@ -122,9 +130,9 @@ section Nonempty
 variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [Module 𝕜 F] [ContinuousSMul 𝕜 F] [T2Space F]
 
-/-- Given any Fredholm operator `T₀ : E →L[𝕜] F` out of an infinite-dimensional Hilbert space `E`
-into a Hausdorff topological vector space `F`, every integer `n : ℤ` is the index of a Fredholm
-operator `E →L[𝕜] F`. -/
+/-- Given any Fredholm operator {lean}`T₀ : E →L[𝕜] F` out of an infinite-dimensional Hilbert space
+{lean}`E` into a Hausdorff topological vector space {lean}`F`, every integer $`n : \mathbb{Z}` is
+the index of a Fredholm operator {lean}`E →L[𝕜] F`. -/
 theorem IsFredholm.exists_isFredholm_and_index_eq {T₀ : E →L[𝕜] F} (hT₀ : T₀.IsFredholm)
     (hE : ¬ FiniteDimensional 𝕜 E) (n : ℤ) :
     ∃ T : E →L[𝕜] F, T.IsFredholm ∧ T.index = n := by
@@ -134,8 +142,9 @@ theorem IsFredholm.exists_isFredholm_and_index_eq {T₀ : E →L[𝕜] F} (hT₀
   rw [← index_def, ← index_def, ← index_def, hind] at hcomp
   omega
 
-/-- Out of an infinite-dimensional Hilbert space `E` into a Hausdorff topological vector space `F`
-with nonempty Fredholm locus (in particular for `F = E`), the Fredholm index surjects onto `ℤ`. -/
+/-- Out of an infinite-dimensional Hilbert space {lean}`E` into a Hausdorff topological vector space
+{lean}`F` with nonempty Fredholm locus (in particular for $`F = E`), the Fredholm index surjects
+onto $`\mathbb{Z}`. -/
 theorem index_isFredholm_surjective [Nonempty {T : E →L[𝕜] F // T.IsFredholm}]
     (hE : ¬ FiniteDimensional 𝕜 E) :
     Function.Surjective (fun T : {T : E →L[𝕜] F // T.IsFredholm} ↦ T.val.index) := fun n ↦ by
@@ -143,9 +152,9 @@ theorem index_isFredholm_surjective [Nonempty {T : E →L[𝕜] F // T.IsFredhol
   obtain ⟨T, hT, hind⟩ := hT₀.exists_isFredholm_and_index_eq hE n
   exact ⟨⟨T, hT⟩, hind⟩
 
-/-- Out of an infinite-dimensional Hilbert space `E` into a Hausdorff topological vector space `F`
-with nonempty Fredholm locus (in particular for `F = E`), the range of the index on the Fredholm
-locus is all of `ℤ`. -/
+/-- Out of an infinite-dimensional Hilbert space {lean}`E` into a Hausdorff topological vector space
+{lean}`F` with nonempty Fredholm locus (in particular for $`F = E`), the range of the index on the
+Fredholm locus is all of $`\mathbb{Z}`. -/
 @[simp]
 theorem range_index_isFredholm_of_not_finiteDimensional [Nonempty {T : E →L[𝕜] F // T.IsFredholm}]
     (hE : ¬ FiniteDimensional 𝕜 E) :
@@ -160,8 +169,8 @@ namespace ContinuousLinearEquiv
 
 variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
 
-/-- If `E` is an infinite-dimensional Hilbert space and `e : E ≃L[𝕜] F` is a continuous linear
-equivalence, every integer is the index of a Fredholm operator `E →L[𝕜] F`. -/
+/-- If {lean}`E` is an infinite-dimensional Hilbert space and {lean}`e : E ≃L[𝕜] F` is a continuous
+linear equivalence, every integer is the index of a Fredholm operator {lean}`E →L[𝕜] F`. -/
 theorem exists_isFredholm_and_index_eq (e : E ≃L[𝕜] F) (hE : ¬ FiniteDimensional 𝕜 E) (n : ℤ) :
     ∃ T : E →L[𝕜] F, T.IsFredholm ∧ T.index = n := by
   obtain ⟨T₀, hT₀, hind₀⟩ := ContinuousLinearMap.exists_isFredholm_and_index_eq_self hE n

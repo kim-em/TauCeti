@@ -11,40 +11,50 @@ import TauCeti.Analysis.HeisenbergModel.Fock.CompactAction
 import TauCeti.Analysis.HeisenbergModel.Fock.Fischer
 import TauCeti.RepresentationTheory.Compact.InvariantFunctional
 import TauCeti.RepresentationTheory.DiscreteSeries.MaximalCompact.FrameStabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant functionals under compact frame stabilizers in matrix Fock space
 
-On the Fock space of `R × C` matrices with the signs `ε i * ε' j`, a subgroup `G` of `U(ε)` acts
-through the left factor of the determinant-twisted pair action `TauCeti.Fock.pairWeil`. If `G`
-contains, for every matrix, the rotations of a negative line that fix its negative columns, and the
-twist weight is less than the number of positive columns, then every bounded functional invariant
-under `G` is zero (`TauCeti.Fock.eq_zero_of_forall_pairWeil_left_apply_eq`).
+On the Fock space of $`R \times C` matrices with the signs $`\varepsilon(i) \cdot \varepsilon'(j)`,
+a subgroup $`G` of $`U(\varepsilon)` acts through the left factor of the determinant-twisted pair
+action {name}`TauCeti.Fock.pairWeil`. If $`G` contains, for every matrix, the rotations of a
+negative line that fix its negative columns, and the twist weight is less than the number of
+positive columns, then every bounded functional invariant under $`G` is zero
+({forward}`TauCeti.Fock.eq_zero_of_forall_pairWeil_left_apply_eq`).
 
-This applies to the compact stabilizer of a frame `X` whose Gram matrix for the form `diag ε` is
-not negative semidefinite, once `X` is moved by a suitable element of `U(ε)`, provided `ε` has at
-least as many negative signs as the columns of `X` and the negative columns of the matrices
-together (`TauCeti.Fock.exists_forall_pairWeil_left_apply_eq_imp_eq_zero`). The element of
-`U(ε)` and the rotations in the stabilizer come from
-`Matrix.exists_forall_exists_maxCompact_rotation`.
+This applies to the compact stabilizer of a frame $`X` whose Gram matrix for the form
+$`\operatorname{diag}(\varepsilon)` is not negative semidefinite, once $`X` is moved by a suitable
+element of $`U(\varepsilon)`, provided $`\varepsilon` has at least as many negative signs as the
+columns of $`X` and the negative columns of the matrices together
+({forward}`TauCeti.Fock.exists_forall_pairWeil_left_apply_eq_imp_eq_zero`). The element of
+$`U(\varepsilon)` and the rotations in the stabilizer come from
+{name}`Matrix.exists_forall_exists_maxCompact_rotation`.
 
 ## Main results
 
-* `TauCeti.Fock.eq_zero_of_forall_pairWeil_left_apply_eq`: a subgroup of `U(ε)` with enough
-  negative-line rotations has no nonzero invariant functional.
-* `TauCeti.Fock.exists_forall_pairWeil_left_apply_eq_imp_eq_zero`: the compact stabilizer of a
-  moved frame has no nonzero invariant functional.
+* {forward}`TauCeti.Fock.eq_zero_of_forall_pairWeil_left_apply_eq`: a subgroup of $`U(\varepsilon)`
+  with enough negative-line rotations has no nonzero invariant functional.
+* {forward}`TauCeti.Fock.exists_forall_pairWeil_left_apply_eq_imp_eq_zero`: the compact stabilizer
+  of a moved frame has no nonzero invariant functional.
 
 ## Attribution
 
-Adapted from `New.Exchange.exists_isometry_fock_functional_eq_zero` in
-`src/New/Determinant/Exchange/NegativeIndices.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). The source works with the Fock space of all
-infinite places of a CM field and a group element placed at one of them; here the statement is for
-the Fock space of one place and any signs `ε`. The source asks `ε` to have exactly `card b` more
-negative signs than the columns; here an inequality suffices. The source chooses `u` by Witt's
-theorem; here it comes from `Matrix.exists_forall_exists_maxCompact_rotation`.
+Adapted from the source's lemma on isometries annihilating Fock functionals in
+[src/New/Determinant/Exchange/NegativeIndices.lean][NegativeIndices] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). The source works with the Fock space of all infinite places of
+a CM field and a group element placed at one of them; here the statement is for the Fock space of
+one place and any signs $`\varepsilon`. The source asks $`\varepsilon` to have exactly
+$`\operatorname{card} b` more negative signs than the columns; here an inequality suffices. The
+source chooses $`u` by Witt's theorem; here it comes from
+{name}`Matrix.exists_forall_exists_maxCompact_rotation`.
+
+[NegativeIndices]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Determinant/Exchange/NegativeIndices.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -57,11 +67,11 @@ namespace TauCeti.Fock
 variable {R C : Type*} [Fintype R] [Fintype C] [DecidableEq R] [DecidableEq C]
   {ε : R → ℤˣ} {ε' : C → ℤˣ}
 
-/-- Let `G` be a subgroup of `U(ε)`. Suppose that for every matrix `x` there is a matrix `D`,
-supported on the negative block and killing the negative columns of `x`, such that `G` contains
-`1 + (η - 1) • D` with determinant `η` for every `η` on the unit circle. If the row twist weight
-`γ` is less than the number of positive columns, a bounded functional on matrix Fock space
-invariant under the left action of `G` is zero. -/
+/-- Let {lean}`G` be a subgroup of $`U(\varepsilon)`. Suppose that for every matrix $`x` there is a
+matrix $`D`, supported on the negative block and killing the negative columns of $`x`, such that
+{lean}`G` contains $`1 + (\eta - 1) \cdot D` with determinant $`\eta` for every $`\eta` on the unit
+circle. If the row twist weight {lean}`γ` is less than the number of positive columns, a bounded
+functional on matrix Fock space invariant under the left action of {lean}`G` is zero. -/
 theorem eq_zero_of_forall_pairWeil_left_apply_eq (γ γ' : ℤ)
     (hγ : γ < (Fintype.card {j // ε' j = 1} : ℤ)) {G : Subgroup (unitaryGroup ε)}
     (hrot : ∀ x : Matrix R C ℂ, ∃ D : Matrix R R ℂ,
@@ -128,12 +138,12 @@ theorem eq_zero_of_forall_pairWeil_left_apply_eq (γ γ' : ℤ)
 
 /-! ### Compact frame stabilizers -/
 
-/-- Let `X` be a frame whose Gram matrix `Xᴴ diag(ε) X` is not negative semidefinite, and let the
-negative signs of `ε` be at least as many as the columns of `X` and the negative columns
-`ε' j = -1` together. Let the row twist weight `γ` be less than the number of positive columns.
-Then there is `u ∈ U(ε)` such that a bounded functional on matrix Fock space is zero as soon as it
-is invariant under the left action of every element of the maximal compact subgroup that fixes
-`u X`. -/
+/-- Let {name}`X` be a frame whose Gram matrix $`X^{\mathsf{H}} \operatorname{diag}(\varepsilon) X`
+is not negative semidefinite, and let the negative signs of {lean}`ε` be at least as many as the
+columns of {name}`X` and the negative columns $`\varepsilon' j = -1` together. Let the row twist
+weight {lean}`γ` be less than the number of positive columns. Then there is $`u \in U(\varepsilon)`
+such that a bounded functional on matrix Fock space is zero as soon as it is invariant under the
+left action of every element of the maximal compact subgroup that fixes $`u X`. -/
 theorem exists_forall_pairWeil_left_apply_eq_imp_eq_zero {b : Type*} [Fintype b] (γ γ' : ℤ)
     (hγ : γ < (Fintype.card {j // ε' j = 1} : ℤ)) (X : Matrix R b ℂ)
     (hX : ¬ (-(Xᴴ * signMatrix ε * X)).PosSemidef)

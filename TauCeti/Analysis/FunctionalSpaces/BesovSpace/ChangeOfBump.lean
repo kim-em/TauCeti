@@ -8,30 +8,36 @@ module
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Basic
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of inhomogeneous Besov spaces from the bump function
 
-The definition of the inhomogeneous Besov space `B^s_{p,q}` (`TauCeti.BesovSpace`) is relative to
-a chosen smooth bump function `φ : E → ℝ`, but the space itself is not: the Besov spaces built from
-two bump functions `φ` and `φ'` contain the same tempered distributions, with equivalent norms.
+The definition of the inhomogeneous Besov space $`B^s_{p,q}` ({name}`TauCeti.BesovSpace`) is
+relative to a chosen smooth bump function $`\varphi : E \to \mathbb{R}`, but the space itself is
+not: the Besov spaces built from two bump functions $`\varphi` and $`\varphi'` contain the same
+tempered distributions, with equivalent norms.
 
-Indeed, the Littlewood–Paley blocks `Δ'ⱼ` of a second bump function `φ'` interact only with the
-blocks `Δₖ` of nearby index, `Δ'ⱼ u = ∑_{j - L ≤ k < j + L} Δ'ⱼ Δₖ u`
-(`TemperedDistribution.exists_littlewoodPaleyBlock_eq_sum_Ico`), and the blocks are uniformly
-bounded on `Lᵖ`, so `2^{js} ‖Δ'ⱼ u‖_p` is at most a constant times a window sum of the
-`2^{ks} ‖Δₖ u‖_p`, whose `ℓ^q` norm is at most `2 L` times theirs.
+Indeed, the Littlewood–Paley blocks $`\Delta'_j` of a second bump function $`\varphi'` interact only
+with the blocks $`\Delta_k` of nearby index,
+$`\Delta'_j u = \sum_{j - L \le k < j + L} \Delta'_j \Delta_k u`
+({name}`TemperedDistribution.exists_littlewoodPaleyBlock_eq_sum_Ico`), and the blocks are uniformly
+bounded on $`L^p`, so $`2^{js} \|\Delta'_j u\|_p` is at most a constant times a window sum of the
+$`2^{ks} \|\Delta_k u\|_p`, whose $`\mathcal{l}^q` norm is at most $`2 L` times theirs.
 
 ## Main declarations
 
-* `TemperedDistribution.MemBesov.of_bump`: a tempered distribution in `B^s_{p,q}` for `φ` lies in
-  `B^s_{p,q}` for any other bump function `φ'`.
-* `TauCeti.BesovSpace.bumpEquiv`: the identity on tempered distributions is an isomorphism of
-  normed spaces between the Besov spaces built from two bump functions `φ` and `φ'`.
+* {forward}`TemperedDistribution.MemBesov.of_bump`: a tempered distribution in $`B^s_{p,q}` for
+  $`\varphi` lies in $`B^s_{p,q}` for any other bump function $`\varphi'`.
+* {forward}`TauCeti.BesovSpace.bumpEquiv`: the identity on tempered distributions is an isomorphism
+  of normed spaces between the Besov spaces built from two bump functions $`\varphi` and
+  $`\varphi'`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.2.
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.2.
 -/
 
 public section
@@ -46,10 +52,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace TemperedDistribution
 
-/-- **The blocks of another bump function.** If the blocks `Δₖ u` built from `φ` are `Lᵖ`
-functions `fₖ`, then the blocks `Δ'ⱼ u` built from `φ'` are `Lᵖ` functions `f'ⱼ`, with
-`2^{js} ‖f'ⱼ‖_p ≤ K ∑_{j - L ≤ k < j + L} 2^{ks} ‖fₖ‖_p`. The constants `K` and `L` depend only on
-`φ`, `φ'` and `s`. -/
+/-- *The blocks of another bump function.* If the blocks $`\Delta_k u` built from {lean}`φ` are
+$`L^p` functions $`f_k`, then the blocks $`\Delta'_j u` built from {lean}`φ'` are $`L^p` functions
+$`f'_j`, with $`2^{js} \|f'_j\|_p \le K \sum_{j - L \le k < j + L} 2^{ks} \|f_k\|_p`. The constants
+$`K` and $`L` depend only on {lean}`φ`, {lean}`φ'` and {lean}`s`. -/
 private theorem exists_littlewoodPaleyBlock_eq_and_le (φ φ' : ContDiffBump (0 : E)) (s : ℝ) :
     ∃ K : ℝ, ∃ L : ℕ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {u : 𝓢'(E, F)}
       (f : ℕ → Lp F p (volume : Measure E)), (∀ k, littlewoodPaleyBlock F φ k u = f k) →
@@ -66,9 +72,9 @@ private theorem exists_littlewoodPaleyBlock_eq_and_le (φ φ' : ContDiffBump (0 
     exact (map_sum (Lp.toTemperedDistributionCLM F volume p) _ _).symm
   · exact TauCeti.two_rpow_mul_norm_sum_Ico_le s (hgC j) j L
 
-/-- **Independence of the bump function.** A tempered distribution in the Besov space `B^s_{p,q}`
-built from the Littlewood–Paley partition of `φ` lies in the Besov space `B^s_{p,q}` built from any
-other bump function `φ'`. -/
+/-- *Independence of the bump function.* A tempered distribution in the Besov space $`B^s_{p,q}`
+built from the Littlewood–Paley partition of {lean}`φ` lies in the Besov space $`B^s_{p,q}` built
+from any other bump function {lean}`φ'`. -/
 theorem MemBesov.of_bump {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) (φ' : ContDiffBump (0 : E)) :
     u.MemBesov φ' s p q := by
@@ -87,8 +93,8 @@ open TemperedDistribution
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The Besov norms built from two bump functions are comparable: there is `C`, depending only on
-`φ`, `φ'` and `s`, with `‖u‖_{B'} ≤ C ‖u‖_B`. -/
+/-- The Besov norms built from two bump functions are comparable: there is $`C`, depending only on
+{lean}`φ`, {lean}`φ'` and {lean}`s`, with $`\|u\|_{B'} \le C \|u\|_B`. -/
 private theorem exists_norm_toBesovSpace_of_bump_le (φ' : ContDiffBump (0 : E)) :
     ∃ C : ℝ, ∀ u : BesovSpace F φ s p q,
       ‖(u.memBesov_toDistr.of_bump φ').toBesovSpace‖ ≤ C * ‖u‖ := by
@@ -109,10 +115,10 @@ private theorem exists_norm_toBesovSpace_of_bump_le (φ' : ContDiffBump (0 : E))
     _ = K * (2 * L) * ‖u‖ := by rw [norm_weightedBlockNorms, mul_assoc K]
 
 variable (F) in
-/-- **Independence of the bump function.** The Besov spaces `B^s_{p,q}` built from the
-Littlewood–Paley partitions of two bump functions `φ` and `φ'` consist of the same tempered
-distributions, with equivalent norms: the identity on tempered distributions is an isomorphism of
-normed spaces between them (Triebel, *Theory of Function Spaces*, Section 2.3.2). -/
+/-- *Independence of the bump function.* The Besov spaces $`B^s_{p,q}` built from the
+Littlewood–Paley partitions of two bump functions {lean}`φ` and {lean}`φ'` consist of the same
+tempered distributions, with equivalent norms: the identity on tempered distributions is an
+isomorphism of normed spaces between them (Triebel, _Theory of Function Spaces_, Section 2.3.2). -/
 def bumpEquiv (φ φ' : ContDiffBump (0 : E)) (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] :
     BesovSpace F φ s p q ≃L[ℂ] BesovSpace F φ' s p q :=
   LinearEquiv.toContinuousLinearEquivOfBounds

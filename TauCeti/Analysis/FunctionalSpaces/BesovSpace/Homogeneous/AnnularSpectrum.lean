@@ -8,41 +8,53 @@ module
 public import TauCeti.Analysis.Distribution.TemperedDistribution.PlaneWave
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Homogeneous.Basic
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous Besov norms of distributions with spectrum in a dyadic annulus
 
-When the Fourier transform of `u` is carried by one dyadic annulus, `u` is a single homogeneous
-Littlewood–Paley block, and its homogeneous Besov seminorm `‖(2^{ks} ‖Pₖ u‖_p)_{k ∈ ℤ}‖_{ℓ^q}` is
-computed exactly. With the convention here the cutoff `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)`, `j ∈ ℤ`,
-is supported in `2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut` and equals `1` where
-`2^{j-1} φ.rOut ≤ ‖ξ‖ ≤ 2^j φ.rIn`.
+When the Fourier transform of $`u` is carried by one dyadic annulus, $`u` is a single homogeneous
+Littlewood–Paley block, and its homogeneous Besov seminorm
+$`\|(2^{ks} \|P_k u\|_p)_{k \in \mathbb{Z}}\|_{\mathcal{l}^q}` is computed exactly. With the
+convention here the cutoff $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)`,
+$`j \in \mathbb{Z}`, is supported in
+$`2^{j-1} \operatorname{rIn}(\varphi) \le \|\xi\| \le 2^j \operatorname{rOut}(\varphi)` and equals
+$`1` where $`2^{j-1} \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^j \operatorname{rIn}(\varphi)`.
 
-* **One block.** If `u ∈ \dot B^s_{p,q}` is the `Lᵖ` function `f` and its spectrum lies in the
-  closed annulus `2^{j-1} φ.rOut ≤ ‖ξ‖ ≤ 2^j φ.rIn`, then `Pⱼ u = f`, every other block vanishes
-  (`TauCeti.HomogeneousBesovSpace.block_eq_ite_of_isVanishingOn_fourier`), and
-  `‖u‖ = 2^{js} ‖f‖_p` for every `q`
-  (`TauCeti.HomogeneousBesovSpace.norm_eq_of_isVanishingOn_fourier`).
-* **Plane waves.** The plane wave `e_ξ(x) = 𝐞 ⟪x, ξ⟫` with `2^{j-1} φ.rOut ≤ ‖ξ‖ ≤ 2^j φ.rIn`,
-  whose spectrum is the single point `ξ` where `ψⱼ = 1`, lies in every `\dot B^s_{∞,q}`
-  (`TemperedDistribution.memHomogeneousBesov_fourierInv_delta`) and has seminorm `2^{js}` there
-  (`TauCeti.HomogeneousBesovSpace.norm_eq_of_toDistr_eq_fourierInv_delta`).
+* *One block.* If $`u \in \dot B^s_{p,q}` is the $`L^p` function $`f` and its spectrum lies in the
+  closed annulus
+  $`2^{j-1} \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^j \operatorname{rIn}(\varphi)`, then
+  $`P_j u = f`, every other block vanishes
+  ({forward}`TauCeti.HomogeneousBesovSpace.block_eq_ite_of_isVanishingOn_fourier`), and
+  $`\|u\| = 2^{js} \|f\|_p` for every $`q`
+  ({forward}`TauCeti.HomogeneousBesovSpace.norm_eq_of_isVanishingOn_fourier`).
+* *Plane waves.* The plane wave $`e_{\xi}(x) = \mathbf{e}(\langle x, \xi \rangle)` with
+  $`2^{j-1} \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^j \operatorname{rIn}(\varphi)`, whose
+  spectrum is the single point $`\xi` where $`\psi_j = 1`, lies in every $`\dot B^s_{\infty,q}`
+  ({forward}`TemperedDistribution.memHomogeneousBesov_fourierInv_delta`) and has seminorm $`2^{js}`
+  there ({forward}`TauCeti.HomogeneousBesovSpace.norm_eq_of_toDistr_eq_fourierInv_delta`).
 
 The plane waves show the difference between the homogeneous and the inhomogeneous norms at low
-frequency. For `j ≥ 1` the homogeneous block `Pⱼ` is the inhomogeneous block `Δⱼ`
-(`TemperedDistribution.homogeneousLittlewoodPaleyBlock_natCast`), and the two norms of `e_ξ` agree:
-both are `2^{js}` (`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_fourierInv_delta`). For `j ≤ 0` the
-frequency satisfies `‖ξ‖ ≤ φ.rIn`, so the inhomogeneous decomposition puts `e_ξ` into its
-low-frequency block `Δ₀` and its inhomogeneous norm is `1` for every `s`
-(`TauCeti.BesovSpace.norm_eq_one_of_toDistr_eq_fourierInv_delta_of_norm_le`), whereas its
-homogeneous seminorm is still `2^{js}`. Since `e_ξ (2^m x) = e_{2^m ξ}(x)`, the homogeneous seminorm
-of a plane wave obeys the dilation law `‖u (2^m ·)‖ = 2^{ms} ‖u‖` of `\dot B^s_{∞,q}`
-(`TauCeti.HomogeneousBesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv`) at every
-frequency, while the inhomogeneous norm does not rescale at low frequency.
+frequency. For $`j \ge 1` the homogeneous block $`P_j` is the inhomogeneous block $`\Delta_j`
+({name}`TemperedDistribution.homogeneousLittlewoodPaleyBlock_natCast`), and the two norms of
+$`e_{\xi}` agree: both are $`2^{js}`
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.SingleBlock")}`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_fourierInv_delta`).
+For $`j \le 0` the frequency satisfies $`\|\xi\| \le \operatorname{rIn}(\varphi)`, so the
+inhomogeneous decomposition puts $`e_{\xi}` into its low-frequency block $`\Delta_0` and its
+inhomogeneous norm is $`1` for every $`s`
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.AnnularSpectrum")}`TauCeti.BesovSpace.norm_eq_one_of_toDistr_eq_fourierInv_delta_of_norm_le`),
+whereas its homogeneous seminorm is still $`2^{js}`. Since $`e_{\xi}(2^m x) = e_{2^m \xi}(x)`, the
+homogeneous seminorm of a plane wave obeys the dilation law $`\|u (2^m \cdot)\| = 2^{ms} \|u\|` of
+$`\dot B^s_{\infty,q}`
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Homogeneous.Dilation")}`TauCeti.HomogeneousBesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv`)
+at every frequency, while the inhomogeneous norm does not rescale at low frequency.
 
 The vanishing of the blocks off the annulus is
-`TemperedDistribution.homogeneousLittlewoodPaleyBlock_eq_ite_of_isVanishingOn`, and the seminorm
-of an element with a single block is `TauCeti.HomogeneousBesovSpace.norm_eq_of_block_eq_zero`.
+{name}`TemperedDistribution.homogeneousLittlewoodPaleyBlock_eq_ite_of_isVanishingOn`, and the
+seminorm of an element with a single block is
+{name}`TauCeti.HomogeneousBesovSpace.norm_eq_of_block_eq_zero`.
 
 ## References
 
@@ -65,9 +77,10 @@ namespace TauCeti.HomogeneousBesovSpace
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The blocks of a distribution with spectrum in one dyadic annulus.** If `u ∈ \dot B^s_{p,q}`
-is the `Lᵖ` function `f` and its Fourier transform is carried by the closed annulus
-`2^{j-1} φ.rOut ≤ ‖ξ‖ ≤ 2^j φ.rIn`, then `Pⱼ u = f` and all other blocks of `u` vanish. -/
+/-- *The blocks of a distribution with spectrum in one dyadic annulus.* If $`u \in \dot B^s_{p,q}`
+is the $`L^p` function {lean}`f` and its Fourier transform is carried by the closed annulus
+$`2^{j-1} \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^j \operatorname{rIn}(\varphi)`, then
+$`P_j u = f` and all other blocks of {lean}`u` vanish. -/
 theorem block_eq_ite_of_isVanishingOn_fourier {u : HomogeneousBesovSpace F φ s p q}
     {f : Lp F p (volume : Measure E)} (hf : u.toDistr = f) {j : ℤ}
     (hu : Distribution.IsVanishingOn (𝓕 u.toDistr : 𝓢'(E, F))
@@ -78,9 +91,11 @@ theorem block_eq_ite_of_isVanishingOn_fourier {u : HomogeneousBesovSpace F φ s 
     rw [homogeneousLittlewoodPaleyBlock_eq_ite_of_isVanishingOn φ hu k, hf]
     split_ifs <;> simp
 
-/-- **A distribution with spectrum in one dyadic annulus is a single block.** If
-`u ∈ \dot B^s_{p,q}` is the `Lᵖ` function `f` and its Fourier transform is carried by the closed
-annulus `2^{j-1} φ.rOut ≤ ‖ξ‖ ≤ 2^j φ.rIn`, where `ψⱼ = 1`, then `‖u‖ = 2^{js} ‖f‖_p`. -/
+/-- *A distribution with spectrum in one dyadic annulus is a single block.* If
+$`u \in \dot B^s_{p,q}` is the $`L^p` function {lean}`f` and its Fourier transform is carried by the
+closed annulus
+$`2^{j-1} \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^j \operatorname{rIn}(\varphi)`, where
+$`\psi_j = 1`, then $`\|u\| = 2^{js} \|f\|_p`. -/
 theorem norm_eq_of_isVanishingOn_fourier [Fact (1 ≤ q)] {u : HomogeneousBesovSpace F φ s p q}
     {f : Lp F p (volume : Measure E)} (hf : u.toDistr = f) {j : ℤ}
     (hu : Distribution.IsVanishingOn (𝓕 u.toDistr : 𝓢'(E, F))
@@ -90,9 +105,11 @@ theorem norm_eq_of_isVanishingOn_fourier [Fact (1 ≤ q)] {u : HomogeneousBesovS
   rw [norm_eq_of_block_eq_zero (m := j) fun k hk ↦ by simp [hb, hk], hb]
   simp only [↓reduceIte]
 
-/-- **A plane wave of dyadic frequency lies in every homogeneous Hölder–Zygmund space.** If
-`2^{j-1} φ.rOut ≤ ‖ξ‖ ≤ 2^j φ.rIn` for some `j ∈ ℤ`, then the plane wave `e_ξ = 𝓕⁻ δ_ξ` lies in
-`\dot B^s_{∞,q}` for every `s` and `q`. -/
+/-- *A plane wave of dyadic frequency lies in every homogeneous Hölder–Zygmund space.* If
+$`2^{j-1} \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^j \operatorname{rIn}(\varphi)` for some
+$`j \in \mathbb{Z}`, then the plane wave $`e_{\xi} = \mathcal{F}^- \delta_{\xi}` lies in
+$`\dot B^s_{\infty,q}` for every {lean}`s` and {lean}`q`.
+-/
 theorem _root_.TemperedDistribution.memHomogeneousBesov_fourierInv_delta {ξ : E} {j : ℤ}
     (h₁ : 2 ^ (j - 1) * φ.rOut ≤ ‖ξ‖) (h₂ : ‖ξ‖ ≤ 2 ^ j * φ.rIn) (s : ℝ) (q : ℝ≥0∞) :
     (𝓕⁻ (delta ξ) : 𝓢'(E, ℂ)).MemHomogeneousBesov φ s ∞ q :=
@@ -101,9 +118,11 @@ theorem _root_.TemperedDistribution.memHomogeneousBesov_fourierInv_delta {ξ : E
       rw [homogeneousLittlewoodPaleyBlock_fourierInv_delta_of_le_norm_of_norm_le φ h₁ h₂,
         TauCeti.toTemperedDistribution_toLp_fourierChar_inner]
 
-/-- **The homogeneous Besov seminorm of a plane wave.** If the tempered distribution of
-`u ∈ \dot B^s_{∞,q}` is the plane wave `e_ξ = 𝓕⁻ δ_ξ` with `2^{j-1} φ.rOut ≤ ‖ξ‖ ≤ 2^j φ.rIn` for
-some `j ∈ ℤ`, then `‖u‖ = 2^{js}`: its only block is `Pⱼ u = e_ξ`, of norm `1` in `L^∞`. -/
+/-- *The homogeneous Besov seminorm of a plane wave.* If the tempered distribution of
+$`u \in \dot B^s_{\infty,q}` is the plane wave $`e_{\xi} = \mathcal{F}^- \delta_{\xi}` with
+$`2^{j-1} \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^j \operatorname{rIn}(\varphi)` for some
+$`j \in \mathbb{Z}`, then $`\|u\| = 2^{js}`: its only block is $`P_j u = e_{\xi}`, of norm $`1` in
+$`L^{\infty}`. -/
 theorem norm_eq_of_toDistr_eq_fourierInv_delta [Fact (1 ≤ q)]
     {u : HomogeneousBesovSpace ℂ φ s ∞ q} {ξ : E} (hu : u.toDistr = 𝓕⁻ (delta ξ)) {j : ℤ}
     (h₁ : 2 ^ (j - 1) * φ.rOut ≤ ‖ξ‖) (h₂ : ‖ξ‖ ≤ 2 ^ j * φ.rIn) : ‖u‖ = 2 ^ (s * j) := by

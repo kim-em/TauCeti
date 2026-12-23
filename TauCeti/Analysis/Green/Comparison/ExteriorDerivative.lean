@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.Comparison.Area.Basic
 public import TauCeti.Analysis.Green.DifferentialForm
 import TauCeti.Analysis.Green.FlatDifferentialForm
 
+set_option doc.verso true
+
 /-!
 # The planar exterior derivative as an actual area form
 

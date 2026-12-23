@@ -10,60 +10,66 @@ import Mathlib.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Distribution.TemperedDistribution.DyadicSymbol
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier multipliers on Besov spaces
 
-Let `g : E → ℂ` be a smooth function with the symbol estimates
+Let $`g : E \to \mathbb{C}` be a smooth function with the symbol estimates
 
-`‖D^i g ξ‖ ≤ C_i (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)`
+$`\|D^i g \xi\| \le C_i (1 + \|\xi\|^2)^{(m - i) / 2}`
 
-of order `m ∈ ℝ`, so that `g` grows at most like `⟨ξ⟩ ^ m` and each derivative gains one power of
-`⟨ξ⟩⁻¹`. The Fourier multiplier `g(D) = 𝓕⁻ g 𝓕` then maps the inhomogeneous Besov space
-`B^s_{p,q}` to `B^{s-m}_{p,q}` for every real `s` and every `1 ≤ p, q ≤ ∞`: a symbol of order `m`
-costs exactly `m` derivatives on the whole Besov scale, including the Hölder–Zygmund scale
-`𝒞^s = B^s_{∞,∞}` and the endpoints `p = 1, ∞` where no Mihlin-type `Lᵖ` bound is available.
+of order $`m \in \mathbb{R}`, so that $`g` grows at most like $`\langle\xi\rangle^m` and each
+derivative gains one power of $`\langle\xi\rangle^{-1}`. The Fourier multiplier
+$`g(D) = \mathcal{F}^- g \mathcal{F}` then maps the inhomogeneous Besov space $`B^s_{p,q}` to
+$`B^{s-m}_{p,q}` for every real $`s` and every $`1 \le p, q \le \infty`: a symbol of order $`m`
+costs exactly $`m` derivatives on the whole Besov scale, including the Hölder–Zygmund scale
+$`\mathcal{C}^s = B^s_{\infty,\infty}` and the endpoints $`p = 1, \infty` where no Mihlin-type
+$`L^p` bound is available.
 
-The reason is that `g(D)` commutes with the Littlewood–Paley blocks `Δⱼ`, and on the `j`-th block
-it acts like multiplication by `2^{jm}`: the cut-off symbol `Ψⱼ g` has a convolution kernel of
-`L¹` norm `O(2^{jm})`, so by Young's inequality
-`‖Δⱼ g(D) u‖_p ≤ C W 2^{jm} ‖Δⱼ u‖_p`
-(`TemperedDistribution.exists_fourierMultiplierCLM_littlewoodPaleyBlock_eq_and_norm_le`). Here `W`
-is a constant in the symbol estimates of the derivatives of `g` of order at most `dim E + 1`, and
-`C` does not depend on `g`, `W`, `p` or `q`, so the bound scales linearly with `W`. Weighting by
-`2^{j(s-m)}` turns the `B^s_{p,q}` norm of `u` into a bound for the `B^{s-m}_{p,q}` norm of
-`g(D) u`.
+The reason is that $`g(D)` commutes with the Littlewood–Paley blocks $`\Delta_j`, and on the $`j`-th
+block it acts like multiplication by $`2^{jm}`: the cut-off symbol $`\Psi_j g` has a convolution
+kernel of $`L^1` norm $`O(2^{jm})`, so by Young's inequality
+$`\|\Delta_j g(D) u\|_p \le C W 2^{jm} \|\Delta_j u\|_p`
+({name}`TemperedDistribution.exists_fourierMultiplierCLM_littlewoodPaleyBlock_eq_and_norm_le`). Here
+$`W` is a constant in the symbol estimates of the derivatives of $`g` of order at most
+$`\dim E + 1`, and $`C` does not depend on $`g`, $`W`, $`p` or $`q`, so the bound scales linearly
+with $`W`. Weighting by $`2^{j(s-m)}` turns the $`B^s_{p,q}` norm of $`u` into a bound for the
+$`B^{s-m}_{p,q}` norm of $`g(D) u`.
 
-The main example is the Bessel potential `J^t = (1 + ‖ξ‖ ^ 2) ^ (t / 2)(D)` of order `t`. Since
-`J^{-t}` inverts it, `J^t` is an isomorphism `B^s_{p,q} ≃ B^{s-t}_{p,q}`, the *lifting property*
-of the Besov scale. It reduces statements about `B^s_{p,q}` to a single smoothness index, for
-instance the mapping properties of operators of order `m` to those of order `0`.
+The main example is the Bessel potential $`J^t = (1 + \|\xi\|^2)^{t / 2}(D)` of order $`t`. Since
+$`J^{-t}` inverts it, $`J^t` is an isomorphism $`B^s_{p,q} \simeq B^{s-t}_{p,q}`, the _lifting
+property_ of the Besov scale. It reduces statements about $`B^s_{p,q}` to a single smoothness index,
+for instance the mapping properties of operators of order $`m` to those of order $`0`.
 
 ## Main declarations
 
-* `TemperedDistribution.MemBesov.fourierMultiplierCLM`: if `u ∈ B^s_{p,q}` then
-  `g(D) u ∈ B^{s-m}_{p,q}`.
-* `TauCeti.BesovSpace.fourierMultiplierCLM`: the bounded operator
-  `g(D) : B^s_{p,q} → B^{s'}_{p,q}` for `s' = s - m`, with its tempered distribution
-  `TauCeti.BesovSpace.toDistr_fourierMultiplierCLM`.
-* `TauCeti.BesovSpace.exists_toDistr_eq_fourierMultiplierCLM_and_norm_le`,
-  `TauCeti.BesovSpace.exists_norm_fourierMultiplierCLM_le`: the bound `C W` for the norm of
-  `g(D) : B^s_{p,q} → B^{s-m}_{p,q}`, with `C` independent of `g`, `W`, `p` and `q`.
-* `TemperedDistribution.MemBesov.besselPotential`,
-  `TemperedDistribution.memBesov_besselPotential_iff`: `J^t u ∈ B^s_{p,q}` exactly when
-  `u ∈ B^{t+s}_{p,q}`.
-* `TemperedDistribution.MemBesov.lineDerivOp`: a directional derivative, the Fourier multiplier
-  with the symbol `2πi ⟪ξ, v⟫` of order `1`, maps `B^s_{p,q}` to `B^{s-1}_{p,q}`.
-* `TauCeti.BesovSpace.besselPotentialEquiv`: the lifting isomorphism
-  `J^t : B^s_{p,q} ≃L[ℂ] B^{s'}_{p,q}` for `s' = s - t`, with inverse `J^{-t}`
-  (`TauCeti.BesovSpace.besselPotentialEquiv_symm`).
+* {forward}`TemperedDistribution.MemBesov.fourierMultiplierCLM`: if $`u \in B^s_{p,q}` then
+  $`g(D) u \in B^{s-m}_{p,q}`.
+* {forward}`TauCeti.BesovSpace.fourierMultiplierCLM`: the bounded operator
+  $`g(D) : B^s_{p,q} \to B^{s'}_{p,q}` for $`s' = s - m`, with its tempered distribution
+  {forward}`TauCeti.BesovSpace.toDistr_fourierMultiplierCLM`.
+* {forward}`TauCeti.BesovSpace.exists_toDistr_eq_fourierMultiplierCLM_and_norm_le`,
+  {forward}`TauCeti.BesovSpace.exists_norm_fourierMultiplierCLM_le`: the bound $`C W` for the norm
+  of $`g(D) : B^s_{p,q} \to B^{s-m}_{p,q}`, with $`C` independent of $`g`, $`W`, $`p` and $`q`.
+* {forward}`TemperedDistribution.MemBesov.besselPotential`,
+  {forward}`TemperedDistribution.memBesov_besselPotential_iff`: $`J^t u \in B^s_{p,q}` exactly when
+  $`u \in B^{t+s}_{p,q}`.
+* {forward}`TemperedDistribution.MemBesov.lineDerivOp`: a directional derivative, the Fourier
+  multiplier with the symbol $`2\pi i \langle \xi, v \rangle` of order $`1`, maps $`B^s_{p,q}` to
+  $`B^{s-1}_{p,q}`.
+* {forward}`TauCeti.BesovSpace.besselPotentialEquiv`: the lifting isomorphism $`J^t`, a continuous
+  $`\mathbb{C}`-linear equivalence from $`B^s_{p,q}` to $`B^{s'}_{p,q}`, for $`s' = s - t`, with
+  inverse $`J^{-t}` ({forward}`TauCeti.BesovSpace.besselPotentialEquiv_symm`).
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Lemma 2.2 and Proposition 2.78.
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.8 (the lifting property).
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Lemma 6.2.1.
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.8 (the lifting property).
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Lemma 6.2.1.
 -/
 
 public section
@@ -79,11 +85,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace TemperedDistribution
 
-/-- The blocks of `g(D) u` for a symbol `g` of order `m`: there is `C ≥ 0` such that, if `g`
-satisfies the symbol estimates of order `m` with constant `W` for derivatives of order at most
-`n + 1` and the blocks `Δⱼ u` are `Lᵖ` functions `fⱼ`, then the blocks `Δⱼ g(D) u` are `Lᵖ`
-functions `f'ⱼ` with `2^{j(s-m)} ‖f'ⱼ‖_p ≤ C W 2^{js} ‖fⱼ‖_p`. The constant does not depend on `g`,
-`W`, `p`, `j` or `u`. -/
+/-- The blocks of $`g(D) u` for a symbol $`g` of order {lean}`m`: there is $`C \ge 0` such that, if
+$`g` satisfies the symbol estimates of order {lean}`m` with constant $`W` for derivatives of order
+at most $`n + 1` and the blocks $`\Delta_j u` are $`L^p` functions $`f_j`, then the blocks
+$`\Delta_j g(D) u` are $`L^p` functions $`f'_j` with
+$`2^{j(s-m)} \|f'_j\|_p \le C W 2^{js} \|f_j\|_p`. The constant does not depend on $`g`, $`W`, $`p`,
+$`j` or $`u`. -/
 private theorem exists_littlewoodPaleyBlock_fourierMultiplierCLM_eq_and_le
     (φ : ContDiffBump (0 : E)) (m s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {g : E → ℂ} {W : ℝ}, g.HasTemperateGrowth →
@@ -108,9 +115,9 @@ private theorem exists_littlewoodPaleyBlock_fourierMultiplierCLM_eq_and_le
           ring
       _ = C * W * (2 ^ (s * j) * ‖f j‖) := by ring_nf
 
-/-- **Fourier multipliers on Besov spaces.** If `g` is a smooth symbol of order `m`,
-`‖D^i g ξ‖ ≤ C_i (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)`, then the Fourier multiplier `g(D)` maps
-`B^s_{p,q}` to `B^{s-m}_{p,q}`. -/
+/-- *Fourier multipliers on Besov spaces.* If {lean}`g` is a smooth symbol of order {lean}`m`,
+$`\|D^i g \xi\| \le C_i (1 + \|\xi\|^2)^{(m - i) / 2}`, then the Fourier multiplier $`g(D)` maps
+$`B^s_{p,q}` to $`B^{s-m}_{p,q}`. -/
 theorem MemBesov.fourierMultiplierCLM (hg : ContDiff ℝ ∞ g)
     (hgm : ∀ i : ℕ, ∃ C, ∀ ξ, ‖iteratedFDeriv ℝ i g ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2))
     {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) :
@@ -125,15 +132,15 @@ theorem MemBesov.fourierMultiplierCLM (hg : ContDiff ℝ ∞ g)
   rw [Real.norm_of_nonneg (by positivity)]
   exact hle j
 
-/-- The Bessel potential `J^t` maps `B^s_{p,q}` to `B^{s-t}_{p,q}`. -/
+/-- The Bessel potential $`J^t` maps $`B^s_{p,q}` to $`B^{s-t}_{p,q}`. -/
 theorem MemBesov.besselPotential {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) (t : ℝ) :
     (besselPotential E F t u).MemBesov φ (s - t) p q :=
   hu.fourierMultiplierCLM
     (TauCeti.contDiff_ofReal_one_add_norm_sq_rpow (t / 2))
     (TauCeti.exists_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le t)
 
-/-- **The lifting property of Besov spaces.** `J^t u ∈ B^s_{p,q}` exactly when
-`u ∈ B^{t+s}_{p,q}`. -/
+/-- *The lifting property of Besov spaces.* $`J^t u \in B^s_{p,q}` exactly when
+$`u \in B^{t+s}_{p,q}`. -/
 @[simp]
 theorem memBesov_besselPotential_iff {u : 𝓢'(E, F)} {t : ℝ} :
     (besselPotential E F t u).MemBesov φ s p q ↔ u.MemBesov φ (t + s) p q := by
@@ -141,8 +148,9 @@ theorem memBesov_besselPotential_iff {u : 𝓢'(E, F)} {t : ℝ} :
   simpa [add_comm s t] using h.besselPotential (-t)
 
 open LineDeriv in
-/-- **Derivatives on Besov spaces.** A directional derivative `∂_v` maps `B^s_{p,q}` to
-`B^{s-1}_{p,q}`: it is the Fourier multiplier with the symbol `2πi ⟪ξ, v⟫` of order `1`. -/
+/-- *Derivatives on Besov spaces.* A directional derivative $`\partial_v` maps $`B^s_{p,q}` to
+$`B^{s-1}_{p,q}`: it is the Fourier multiplier with the symbol $`2\pi i \langle \xi, v \rangle` of
+order $`1`. -/
 theorem MemBesov.lineDerivOp {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) (v : E) :
     (∂_{v} u).MemBesov φ (s - 1) p q := by
   have hg : ContDiff ℝ ∞ fun ξ : E ↦ inner ℝ ξ v := contDiff_id.inner ℝ contDiff_const
@@ -163,11 +171,12 @@ open TemperedDistribution
 
 variable [Fact (1 ≤ q)]
 
-/-- **The norm of a Fourier multiplier on Besov spaces.** For real `m` there is `C ≥ 0`,
-depending only on `φ`, `m` and `s`, with the following property. If `g` is a function of temperate
-growth with the symbol estimates `‖D^i g ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m` for
-`i ≤ n + 1`, where `n = dim E`, then the Besov norm in `B^{s-m}_{p,q}` of `g(D) u` is at most
-`C W` times the norm of `u` in `B^s_{p,q}`, for all `1 ≤ p, q ≤ ∞`. -/
+/-- *The norm of a Fourier multiplier on Besov spaces.* For real {lean}`m` there is $`C \ge 0`,
+depending only on {lean}`φ`, {lean}`m` and {lean}`s`, with the following property. If $`g` is a
+function of temperate growth with the symbol estimates
+$`\|D^i g \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` of order {lean}`m` for $`i \le n + 1`, where
+$`n = \dim E`, then the Besov norm in $`B^{s-m}_{p,q}` of $`g(D) u` is at most $`C W` times the norm
+of $`u` in $`B^s_{p,q}`, for all $`1 \le p, q \le \infty`. -/
 theorem exists_toDistr_eq_fourierMultiplierCLM_and_norm_le (φ : ContDiffBump (0 : E))
     (m : ℝ) {s s' : ℝ} (hs : s' = s - m) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {g : E → ℂ} {W : ℝ}, g.HasTemperateGrowth →
@@ -200,10 +209,11 @@ theorem exists_toDistr_eq_fourierMultiplierCLM_and_norm_le (φ : ContDiffBump (0
   exact (hle j).trans_eq (by ring)
 
 variable (F φ p q) in
-/-- **Fourier multipliers on Besov spaces.** A smooth symbol `g` of order `m`,
-`‖D^i g ξ‖ ≤ C_i (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)`, defines a bounded operator
-`g(D) : B^s_{p,q} → B^{s'}_{p,q}` for `s' = s - m`. Its norm is controlled by the symbol estimates
-of order at most `dim E + 1` (`TauCeti.BesovSpace.exists_norm_fourierMultiplierCLM_le`). -/
+/-- *Fourier multipliers on Besov spaces.* A smooth symbol {lean}`g` of order {lean}`m`,
+$`\|D^i g \xi\| \le C_i (1 + \|\xi\|^2)^{(m - i) / 2}`, defines a bounded operator
+$`g(D) : B^s_{p,q} \to B^{s'}_{p,q}` for $`s' = s - m`. Its norm is controlled by the symbol
+estimates of order at most $`\dim E + 1`
+({forward}`TauCeti.BesovSpace.exists_norm_fourierMultiplierCLM_le`). -/
 def fourierMultiplierCLM (hg : ContDiff ℝ ∞ g)
     (hgm : ∀ i : ℕ, ∃ C, ∀ ξ, ‖iteratedFDeriv ℝ i g ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2))
     {s s' : ℝ} (hs : s' = s - m) : BesovSpace F φ s p q →L[ℂ] BesovSpace F φ s' p q :=
@@ -232,10 +242,11 @@ theorem toDistr_fourierMultiplierCLM (hg : ContDiff ℝ ∞ g)
       TemperedDistribution.fourierMultiplierCLM F g u.toDistr :=
   MemBesov.toDistr_toBesovSpace _
 
-/-- **The norm of a Fourier multiplier on Besov spaces.** For real `m` there is `C ≥ 0`,
-depending only on `φ`, `m` and `s`, such that `‖g(D)‖ ≤ C W` as an operator
-`B^s_{p,q} → B^{s-m}_{p,q}` for all `1 ≤ p, q ≤ ∞`, whenever `W` is a constant in the symbol
-estimates `‖D^i g ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` for `i ≤ n + 1`, where `n = dim E`. -/
+/-- *The norm of a Fourier multiplier on Besov spaces.* For real {lean}`m` there is $`C \ge 0`,
+depending only on {lean}`φ`, {lean}`m` and {lean}`s`, such that $`\|g(D)\| \le C W` as an operator
+$`B^s_{p,q} \to B^{s-m}_{p,q}` for all $`1 \le p, q \le \infty`, whenever $`W` is a constant in the
+symbol estimates $`\|D^i g \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` for $`i \le n + 1`, where
+$`n = \dim E`. -/
 theorem exists_norm_fourierMultiplierCLM_le (φ : ContDiffBump (0 : E)) (m : ℝ) {s s' : ℝ}
     (hs : s' = s - m) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {g : E → ℂ}
@@ -254,9 +265,9 @@ theorem exists_norm_fourierMultiplierCLM_le (φ : ContDiffBump (0 : E)) (m : ℝ
   exact hvC
 
 variable (F φ p q) in
-/-- **The lifting property of Besov spaces.** The Bessel potential `J^t` of order `t` is an
-isomorphism of normed spaces `B^s_{p,q} ≃L[ℂ] B^{s'}_{p,q}` for `s' = s - t`, with inverse
-`J^{-t}`. -/
+/-- *The lifting property of Besov spaces.* The Bessel potential $`J^t` of order {lean}`t` is an
+isomorphism of normed spaces (a continuous $`\mathbb{C}`-linear equivalence) from $`B^s_{p,q}` to
+$`B^{s'}_{p,q}` for $`s' = s - t`, with inverse $`J^{-t}`. -/
 def besselPotentialEquiv (t : ℝ) {s s' : ℝ} (hs : s' = s - t) :
     BesovSpace F φ s p q ≃L[ℂ] BesovSpace F φ s' p q :=
   ContinuousLinearEquiv.ofContinuousLinearMap
@@ -282,7 +293,7 @@ theorem toDistr_besselPotentialEquiv (t : ℝ) {s' : ℝ} (hs : s' = s - t)
   rw [besselPotentialEquiv, ContinuousLinearEquiv.coe_ofContinuousLinearMap,
     toDistr_fourierMultiplierCLM, besselPotential]
 
-/-- The inverse of the lifting isomorphism `J^t` is the lifting isomorphism `J^{-t}`. -/
+/-- The inverse of the lifting isomorphism $`J^t` is the lifting isomorphism $`J^{-t}`. -/
 @[simp]
 theorem besselPotentialEquiv_symm (t : ℝ) {s' : ℝ} (hs : s' = s - t) :
     (besselPotentialEquiv F φ p q t hs).symm =

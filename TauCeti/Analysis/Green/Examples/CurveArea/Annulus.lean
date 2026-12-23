@@ -10,11 +10,13 @@ public import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Reparam
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
+set_option doc.verso true
+
 /-!
 # The two boundary components of an annulus
 
 An outer counterclockwise circle and an inner clockwise circle have total index zero in the
-hole. Their actual circulation and total weighted area are `π(R²-r²)`. Localization requires
+hole. Their actual circulation and total weighted area are $`\pi(R^2-r^2)`. Localization requires
 vanishing of the total index; the individual indices do not vanish in the hole.
 -/
 

@@ -8,36 +8,46 @@ module
 public import TauCeti.Analysis.Fredholm.Prod
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm block operators and their Schur complements
 
-Let `M = ((A.coprod B).prod (C.coprod D)) : E₁ × E₂ → F₁ × F₂` be a `2 × 2` block operator whose
-upper left block `A : E₁ ≃L[K] F₁` is invertible, with Schur complement `S = D - C A⁻¹ B`.
-Up to continuous linear equivalences of domain and codomain, `M` is the block-diagonal operator
-`A ⊕ S` (`ContinuousLinearEquiv.exists_coprod_prod_coprod_eq_comp_prodMap_comp`). Hence `M` is
-Fredholm exactly when `S` is (`ContinuousLinearEquiv.isFredholm_coprod_prod_coprod_iff`), and
-then the two indices agree (`ContinuousLinearEquiv.index_coprod_prod_coprod`).
+Let
+$`M = \operatorname{prod}(\operatorname{coprod}(A, B), \operatorname{coprod}(C, D)) : E_1 \times E_2 \to F_1 \times F_2`
+be a $`2 \times 2` block operator whose upper left block $`A`, a continuous $`K`-linear equivalence
+from $`E_1` to $`F_1`, is invertible, with Schur complement $`S = D - C A^{-1} B`. Up to continuous
+linear equivalences of domain and codomain, $`M` is the block-diagonal operator $`A \oplus S`
+({name}`ContinuousLinearEquiv.exists_coprod_prod_coprod_eq_comp_prodMap_comp`). Hence $`M` is
+Fredholm exactly when $`S` is ({forward}`ContinuousLinearEquiv.isFredholm_coprod_prod_coprod_iff`),
+and then the two indices agree ({forward}`ContinuousLinearEquiv.index_coprod_prod_coprod`).
 
-This is how the Fredholm theory of an operator with an invertible *fast* block is reduced to that
-of its *slow* Schur complement.
+This is how the Fredholm theory of an operator with an invertible _fast_ block is reduced to that
+of its _slow_ Schur complement.
 
-**The Lyapunov–Schmidt form.** An operator `[L B] : E × G → F`, `(x, σ) ↦ L x + B σ`, whose fast
-block `L` is injective with a complement `ker P` of its range, for some `P : F →L[K] Y` with
-`P ∘ L` invertible, becomes such a block operator once its target is split as `F ≃ Y × ker P`
-by `y ↦ (P y, Π y)`, with `Π` the projection onto `ker P` along the range of `L`. This is
-`ContinuousLinearEquiv.equivOfRightInverse` for `P` and its right inverse `L ∘ (P ∘ L)⁻¹`
-(`ContinuousLinearMap.snd_equivOfRightInverse_eq_projectionOntoL`). The blocks are then
-`P ∘ L`, `P ∘ B`, `0` and `Π ∘ B`, and the Schur complement is the reduced operator `Π ∘ B`.
-Hence `[L B]` is Fredholm exactly when the reduced operator is
-(`ContinuousLinearMap.isFredholm_coprod_iff_of_isInvertible_comp`). The two have the same index
-whether or not they are Fredholm (`ContinuousLinearMap.index_coprod_of_isInvertible_comp`).
+*The Lyapunov–Schmidt form.* An operator $`[L B] : E \times G \to F`,
+$`(x, \sigma) \mapsto L x + B \sigma`, whose fast block $`L` is injective with a complement
+$`\ker P` of its range, for some $`P`, a continuous $`K`-linear map from $`F` to $`Y`, with
+$`P \circ L` invertible, becomes such a block operator once its target is split as
+$`F \simeq Y \times \ker P` by $`y \mapsto (P y, \Pi y)`, with $`\Pi` the projection onto $`\ker P`
+along the range of $`L`. This is {name}`ContinuousLinearEquiv.equivOfRightInverse` for $`P` and its
+right inverse $`L \circ (P \circ L)^{-1}`
+({name}`ContinuousLinearMap.snd_equivOfRightInverse_eq_projectionOntoL`). The blocks are then
+$`P \circ L`, $`P \circ B`, $`0` and $`\Pi \circ B`, and the Schur complement is the reduced
+operator $`\Pi \circ B`. Hence $`[L \; B]` is Fredholm exactly when the reduced operator is
+({forward}`ContinuousLinearMap.isFredholm_coprod_iff_of_isInvertible_comp`). The two have the same
+index whether or not they are Fredholm
+({name (scope := "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LyapunovSchmidt")}`ContinuousLinearMap.index_coprod_of_isInvertible_comp`).
 
-**Split operators.** An operator `T : P × E →L[K] F` whose target is split by an invertible
-`y ↦ (Π_f y, Π_s y) : F → Y × W`, with invertible fast block `Π_f ∘ T ∘ inr = A`, is Fredholm
-exactly when its Schur complement `Π_s T inl - Π_s T inr A⁻¹ Π_f T inl` is
-(`ContinuousLinearMap.isFredholm_iff_isFredholm_schurComplement`), and then the two have the same
-index (`ContinuousLinearMap.index_eq_index_schurComplement`).
+*Split operators.* An operator $`T`, a continuous $`K`-linear map from $`P \times E` to $`F`, whose
+target is split by an invertible $`y \mapsto (\Pi_f y, \Pi_s y) : F \to Y \times W`, with invertible
+fast block $`\Pi_f \circ T \circ \operatorname{inr} = A`, is Fredholm exactly when its Schur
+complement
+$`\Pi_s T \operatorname{inl} - \Pi_s T \operatorname{inr} A^{-1} \Pi_f T \operatorname{inl}` is
+({forward}`ContinuousLinearMap.isFredholm_iff_isFredholm_schurComplement`), and then the two have
+the same index ({forward}`ContinuousLinearMap.index_eq_index_schurComplement`).
 -/
 
 public section
@@ -54,8 +64,8 @@ variable {K E₁ E₂ F₁ F₂ : Type*} [NontriviallyNormedField K]
 
 variable (A : E₁ ≃L[K] F₁) (B : E₂ →L[K] F₁) (C : E₁ →L[K] F₂) (D : E₂ →L[K] F₂)
 
-/-- A block operator with invertible upper left block `A` is Fredholm exactly when its Schur
-complement `D - C A⁻¹ B` is. -/
+/-- A block operator with invertible upper left block {lean}`A` is Fredholm exactly when its Schur
+complement $`D - C A^{-1} B` is. -/
 theorem isFredholm_coprod_prod_coprod_iff :
     (((A : E₁ →L[K] F₁).coprod B).prod (C.coprod D)).IsFredholm ↔
       (A.schurComplement B C D).IsFredholm := by
@@ -67,8 +77,8 @@ theorem isFredholm_coprod_prod_coprod_iff :
     ext x <;> simp
   rw [isFredholm_iff_of_comp_eq U L.symm hL, isFredholm_prodMap_iff, and_iff_right A.isFredholm]
 
-/-- The index of a block operator with invertible upper left block `A` is the index of its Schur
-complement `D - C A⁻¹ B`, when the latter is Fredholm. -/
+/-- The index of a block operator with invertible upper left block {lean}`A` is the index of its
+Schur complement $`D - C A^{-1} B`, when the latter is Fredholm. -/
 theorem index_coprod_prod_coprod (hS : (A.schurComplement B C D).IsFredholm) :
     (((A : E₁ →L[K] F₁).coprod B).prod (C.coprod D)).index =
       (A.schurComplement B C D).index := by
@@ -87,10 +97,11 @@ variable {K E F G Y : Type*} [NontriviallyNormedField K]
   [TopologicalSpace Y] [AddCommGroup Y] [Module K Y] [IsTopologicalAddGroup Y]
   {L : E →L[K] F} {P : F →L[K] Y}
 
-/-- **Fredholmness under the Lyapunov–Schmidt reduction.** If `P ∘ L` is invertible, the operator
-`(x, σ) ↦ L x + B σ` is Fredholm exactly when the reduced operator `Π ∘ B` is, for the projection
-`Π` onto `ker P` along the range of `L`. Their indices agree by
-`ContinuousLinearMap.index_coprod_of_isInvertible_comp`. -/
+/-- *Fredholmness under the Lyapunov–Schmidt reduction.* If $`P \circ L` is invertible, the operator
+$`(x, \sigma) \mapsto L x + B \sigma` is Fredholm exactly when the reduced operator $`\Pi \circ B`
+is, for the projection $`\Pi` onto $`\ker P` along the range of {lean}`L`. Their indices agree by
+{name (scope := "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LyapunovSchmidt")}`ContinuousLinearMap.index_coprod_of_isInvertible_comp`.
+-/
 theorem isFredholm_coprod_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible)
     {B : G →L[K] F} :
     (L.coprod B).IsFredholm ↔
@@ -112,7 +123,7 @@ theorem isFredholm_coprod_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible)
     (hblock.trans (comp_id _).symm), ContinuousLinearEquiv.isFredholm_coprod_prod_coprod_iff,
     hschur]
 
-/-! ### Split operators -/
+/-! ## Split operators -/
 
 section Split
 
@@ -124,9 +135,10 @@ variable {K P E F Y W : Type*} [NontriviallyNormedField K]
   [TopologicalSpace W] [AddCommGroup W] [Module K W] [IsTopologicalAddGroup W]
   {T : P × E →L[K] F} {πf : F →L[K] Y} {πs : F →L[K] W} {A : E ≃L[K] Y}
 
-/-- A split operator `T : P × E →L[K] F` with invertible fast block `Π_f ∘ T ∘ inr = A`, split by
-an invertible `y ↦ (Π_f y, Π_s y)`, is Fredholm exactly when its Schur complement `D - C A⁻¹ B`
-is. -/
+/-- A split operator {lean}`T : P × E →L[K] F` with invertible fast block
+$`\Pi_f \circ T \circ \operatorname{inr} = A`, split by an invertible
+$`y \mapsto (\Pi_f y, \Pi_s y)`, is Fredholm exactly when its Schur complement $`D - C A^{-1} B` is.
+-/
 theorem isFredholm_iff_isFredholm_schurComplement (hA : πf ∘L T ∘L inr K P E = A)
     (hΘ : (πf.prod πs).IsInvertible) :
     T.IsFredholm ↔ (A.schurComplement (πf ∘L T ∘L inl K P E) (πs ∘L T ∘L inr K P E)
@@ -137,8 +149,9 @@ theorem isFredholm_iff_isFredholm_schurComplement (hA : πf ∘L T ∘L inr K P 
   refine isFredholm_iff_of_comp_eq (ContinuousLinearEquiv.prodComm K P E) Θ ?_
   ext v <;> simp
 
-/-- A split operator `T : P × E →L[K] F` with invertible fast block `Π_f ∘ T ∘ inr = A`, split by
-an invertible `y ↦ (Π_f y, Π_s y)`, has the index of its Schur complement `D - C A⁻¹ B` when the
+/-- A split operator {lean}`T : P × E →L[K] F` with invertible fast block
+$`\Pi_f \circ T \circ \operatorname{inr} = A`, split by an invertible
+$`y \mapsto (\Pi_f y, \Pi_s y)`, has the index of its Schur complement $`D - C A^{-1} B` when the
 latter is Fredholm. -/
 theorem index_eq_index_schurComplement (hA : πf ∘L T ∘L inr K P E = A)
     (hΘ : (πf.prod πs).IsInvertible)

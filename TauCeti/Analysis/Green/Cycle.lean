@@ -11,6 +11,9 @@ import TauCeti.Analysis.Green.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.Number.Reparam
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Reparam
 import TauCeti.Analysis.Convex.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding-weighted Green for contour cycles
@@ -21,12 +24,13 @@ normalization of each generator handles both orientations and constant parameter
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.green_winding`: Green's theorem for an existing contour cycle with its
-  trace-zero winding weight.
-* `TauCeti.Contour.Cycle.re_integral_eq_sum_circulationFun` and
-  `TauCeti.Contour.Cycle.im_integral_eq_sum_circulationFun`: the real and imaginary parts of
-  `C.integral F` written as coefficient-weighted sums of planar circulations of `(Re F, -Im F)`
-  and `(Im F, Re F)`.
+* {forward}`TauCeti.Contour.Cycle.green_winding`: Green's theorem for an existing contour cycle with
+  its trace-zero winding weight.
+* {forward}`TauCeti.Contour.Cycle.re_integral_eq_sum_circulationFun` and
+  {forward}`TauCeti.Contour.Cycle.im_integral_eq_sum_circulationFun`: the real and imaginary parts
+  of {name}`TauCeti.Contour.Cycle.integral` applied to $`C` and $`F` written as coefficient-weighted
+  sums of planar circulations of $`(\operatorname{Re} F, -\operatorname{Im} F)` and
+  $`(\operatorname{Im} F, \operatorname{Re} F)`.
 -/
 
 public section
@@ -106,9 +110,10 @@ private theorem clm_integral_eq_sum (C : Contour.Cycle) {F : ℂ → ℂ}
   rw [map_zsmul, zsmul_eq_mul, ← L.intervalIntegral_comp_comm (hF γ hγ)]
   exact congrArg _ (intervalIntegral.integral_congr fun t _ ↦ hpt γ t)
 
-/-- When `t ↦ deriv γ t • F (γ t)` is interval-integrable along every curve `γ` in the support
-of `C`, the real part of `C.integral F` equals the coefficient-weighted sum of the real
-circulations of `(Re F, -Im F)` over the supported generators. -/
+/-- When $`t \mapsto \gamma'(t) \cdot F(\gamma(t))` is interval-integrable along every curve
+$`\gamma` in the support of {lean}`C`, the real part of {lean}`C.integral F` equals the
+coefficient-weighted sum of the real circulations of $`(\operatorname{Re} F, -\operatorname{Im} F)`
+over the supported generators. -/
 theorem _root_.TauCeti.Contour.Cycle.re_integral_eq_sum_circulationFun (C : Contour.Cycle)
     {F : ℂ → ℂ}
     (hF : ∀ γ ∈ FreeAddCommGroup.support C,
@@ -118,9 +123,10 @@ theorem _root_.TauCeti.Contour.Cycle.re_integral_eq_sum_circulationFun (C : Cont
         ∫ t in γ.a..γ.b, circulationFun (fun z ↦ (F z).re) (fun z ↦ -(F z).im) γ t :=
   clm_integral_eq_sum C hF Complex.reCLM fun γ t ↦ re_deriv_mul_eq_circulationFun F γ t
 
-/-- When `t ↦ deriv γ t • F (γ t)` is interval-integrable along every curve `γ` in the support
-of `C`, the imaginary part of `C.integral F` equals the coefficient-weighted sum of the real
-circulations of `(Im F, Re F)` over the supported generators. -/
+/-- When $`t \mapsto \gamma'(t) \cdot F(\gamma(t))` is interval-integrable along every curve
+$`\gamma` in the support of {lean}`C`, the imaginary part of {lean}`C.integral F` equals the
+coefficient-weighted sum of the real circulations of $`(\operatorname{Im} F, \operatorname{Re} F)`
+over the supported generators. -/
 theorem _root_.TauCeti.Contour.Cycle.im_integral_eq_sum_circulationFun (C : Contour.Cycle)
     {F : ℂ → ℂ}
     (hF : ∀ γ ∈ FreeAddCommGroup.support C,

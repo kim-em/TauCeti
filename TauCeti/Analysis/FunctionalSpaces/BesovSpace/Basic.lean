@@ -12,82 +12,92 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.Normed.Operator.OfTendsto
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inhomogeneous Besov spaces
 
-Let `φ : E → ℝ` be a smooth bump function on a finite-dimensional real inner product space and let
-`Δⱼ` (`j ≥ 0`) be the inhomogeneous Littlewood–Paley blocks built from it
-(`TemperedDistribution.littlewoodPaleyBlock`). For `s : ℝ` and `1 ≤ p, q ≤ ∞`, the
-**inhomogeneous Besov space** `B^s_{p,q}` consists of the tempered distributions `u` whose blocks
-`Δⱼ u` are `Lᵖ` functions with
+Let $`\varphi : E \to \mathbb{R}` be a smooth bump function on a finite-dimensional real inner
+product space and let $`\Delta_j` ($`j \ge 0`) be the inhomogeneous Littlewood–Paley blocks built
+from it ({name}`TemperedDistribution.littlewoodPaleyBlock`). For $`s : \mathbb{R}` and
+$`1 \le p, q \le \infty`, the *inhomogeneous Besov space* $`B^s_{p,q}` consists of the tempered
+distributions $`u` whose blocks $`\Delta_j u` are $`L^p` functions with
 
-`‖u‖_{B^s_{p,q}} = ‖(2^{js} ‖Δⱼ u‖_p)ⱼ‖_{ℓ^q} < ∞`.
+$`\|u\|_{B^s_{p,q}} = \|(2^{js} \|\Delta_j u\|_p)_j\|_{\ell^q} < \infty`.
 
-The parameter `s` measures smoothness, `p` integrability and `q` is a fine index; for
-`p = q = ∞` this is the Hölder–Zygmund scale `𝒞^s = B^s_{∞,∞}`. The definition is relative to the
-chosen bump function `φ`, though the space itself does not depend on it (see
-`TauCeti.Analysis.FunctionalSpaces.BesovSpace.ChangeOfBump`); embeddings in the indices and
-comparisons with `Lᵖ` are in `TauCeti.Analysis.FunctionalSpaces.BesovSpace.Embedding`.
+The parameter $`s` measures smoothness, $`p` integrability and $`q` is a fine index; for
+$`p = q = \infty` this is the Hölder–Zygmund scale $`\mathcal{C}^s = B^s_{\infty,\infty}`. The
+definition is relative to the chosen bump function $`\varphi`, though the space itself does not
+depend on it (see {module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.ChangeOfBump`);
+embeddings in the indices and comparisons with $`L^p` are in
+{module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Embedding`.
 
-We encode the norm through the sequence of weighted blocks `(2^{js} Δⱼ u)ⱼ`, an element of the
-normed space `ℓ^q(ℕ, Lᵖ)`. A tempered distribution is determined by its blocks
-(`TemperedDistribution.eq_of_forall_littlewoodPaleyBlock_eq`) and an `Lᵖ` function by its
-tempered distribution, so this sequence is an injective linear image of `u`; the Besov norm is the
-norm it induces. As in Mathlib's `BesselPotentialSpace`, an element of the bundled space stores
-both its tempered distribution and this `Lᵖ` data.
+We encode the norm through the sequence of weighted blocks $`(2^{js} \Delta_j u)_j`, an element of
+the normed space $`\mathcal{l}^q(\mathbb{N}, L^p)`. A tempered distribution is determined by its
+blocks ({name}`TemperedDistribution.eq_of_forall_littlewoodPaleyBlock_eq`) and an $`L^p` function by
+its tempered distribution, so this sequence is an injective linear image of $`u`; the Besov norm is
+the norm it induces. As in Mathlib's Bessel potential space, an element of the bundled space stores
+both its tempered distribution and this $`L^p` data.
 
 ## Main declarations
 
-* `TemperedDistribution.MemBesov φ s p q u`: the unbundled predicate `u ∈ B^s_{p,q}`, and its
-  characterisation `TemperedDistribution.memBesov_iff` by `Lᵖ` blocks with weighted `ℓ^q` norms;
-  `TemperedDistribution.memBesov_iff_memℓp` is the same test for blocks already known to be `Lᵖ`
-  functions.
-* `TauCeti.BesovSpace F φ s p q`: the bundled space, a complex normed space whose elements carry
-  their tempered distribution `toDistr` and weighted blocks `weightedBlocks`. The weighted blocks
-  form a linear isometry `TauCeti.BesovSpace.weightedBlocksₗᵢ` into `ℓ^q(ℕ, Lᵖ)`.
-* `TauCeti.BesovSpace.block`: the block `Δⱼ u` as an `Lᵖ` function (with linear-map form
-  `TauCeti.BesovSpace.blockₗ`), with `TauCeti.BesovSpace.norm_eq_tsum_rpow` and
-  `TauCeti.BesovSpace.hasSum_norm` (`q < ∞`) and `TauCeti.BesovSpace.norm_eq_ciSup` (`q = ∞`)
-  expressing the norm through the blocks, with their forms
-  `TauCeti.BesovSpace.norm_eq_of_block_eq_zero` (a single nonzero block,
-  `‖u‖ = 2^{ms} ‖Δₘ u‖_p`), `TauCeti.BesovSpace.norm_rpow_eq_sum_of_block_eq_zero` and
-  `TauCeti.BesovSpace.norm_eq_sup'_of_block_eq_zero` (finitely many nonzero blocks), and the
-  single-block bounds `TauCeti.BesovSpace.rpow_mul_norm_block_le` and
-  `TauCeti.BesovSpace.norm_block_le`, and the block-norm sum at negative regularity
-  `TauCeti.BesovSpace.sum_norm_block_le_of_neg`; conversely
-  `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq` bounds the norm of a
-  distribution by any `ℓ^q` majorant of its weighted block norms, and
-  `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq_of_forall_le` by a
-  uniform bound on them in `B^s_{p,∞}`; `TauCeti.BesovSpace.weightedBlockNorms` is the sequence of
-  weighted block norms as an element of `ℓ^q`.
-* `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_block`: a tempered distribution whose
-  blocks are `L^{p'}` functions with weighted norms `2^{js'} ‖Δⱼ w‖_{p'} ≤ B 2^{js} ‖Δⱼ u‖_p` for
-  some `u ∈ B^s_{p,q}` lies in `B^{s'}_{p',q}`, with norm at most `B ‖u‖`.
-* `TauCeti.BesovSpace.toDistrCLM` and `TauCeti.BesovSpace.toDistrCLM_injective`: for `1 ≤ q`, the
-  continuous injective inclusion of `B^s_{p,q}` in the tempered distributions, and the instance
-  `CompleteSpace (TauCeti.BesovSpace F φ s p q)`: `B^s_{p,q}` is a Banach space.
-* `TauCeti.BesovSpace.mkContinuousOfHasSum₂`: bundles a bilinear series of `Lʳ` pieces whose sums in
-  `𝓢'(E, F)` belong to `B^γ_{r,q}` as a continuous bilinear map.
-* `TauCeti.BesovSpace.continuous_block`: each block depends continuously on the element.
-* `TauCeti.BesovSpace.block_eq_fourierMultiplierCLM`: the blocks of an `L²` element of
-  `B^s_{2,q}` are its `L²` Fourier multiplier blocks.
-* `TauCeti.BesovSpace.tendsto_rpow_mul_norm_block`: for `q < ∞` the weighted blocks vanish at high
-  frequency, and `TauCeti.BesovSpace.isClosed_setOf_tendsto_rpow_mul_norm_block`: the set of
-  elements with vanishing high-frequency weighted blocks is closed in `B^s_{p,q}`.
-* `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq_zero`: an `Lᵖ`
-  function whose blocks vanish from some index on lies in `B^s_{p,∞}`.
-* `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_eq`: a Schwartz function whose Fourier transform
-  is carried by the region where `ψⱼ = 1` lies in every Besov space, with norm `2^{js} ‖u‖_p`;
-  `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_eq_of_norm_le` is the low-frequency case `j = 0`,
-  where the norm is `‖u‖_p` for every `s`.
+* {forward}`TemperedDistribution.MemBesov`: the unbundled predicate $`u \in B^s_{p,q}`, and its
+  characterisation {forward}`TemperedDistribution.memBesov_iff` by $`L^p` blocks with weighted
+  $`\mathcal{l}^q` norms; {forward}`TemperedDistribution.memBesov_iff_memℓp` is the same test for
+  blocks already known to be $`L^p` functions.
+* {forward}`TauCeti.BesovSpace`: the bundled space $`B^s_{p,q}`, a complex normed space whose
+  elements carry their tempered distribution
+  {forward (full := TauCeti.BesovSpace.toDistr)}`toDistr` and weighted blocks
+  {forward (full := TauCeti.BesovSpace.weightedBlocks)}`weightedBlocks`. The weighted blocks form a
+  linear isometry {forward}`TauCeti.BesovSpace.weightedBlocksₗᵢ` into
+  $`\mathcal{l}^q(\mathbb{N}, L^p)`.
+* {forward}`TauCeti.BesovSpace.block`: the block $`\Delta_j u` as an $`L^p` function (with
+  linear-map form {forward}`TauCeti.BesovSpace.blockₗ`), with
+  {forward}`TauCeti.BesovSpace.norm_eq_tsum_rpow` and {forward}`TauCeti.BesovSpace.hasSum_norm`
+  ($`q < \infty`) and {forward}`TauCeti.BesovSpace.norm_eq_ciSup` ($`q = \infty`) expressing the
+  norm through the blocks, with their forms {forward}`TauCeti.BesovSpace.norm_eq_of_block_eq_zero`
+  (a single nonzero block, $`\|u\| = 2^{ms} \|\Delta_m u\|_p`),
+  {forward}`TauCeti.BesovSpace.norm_rpow_eq_sum_of_block_eq_zero` and
+  {forward}`TauCeti.BesovSpace.norm_eq_sup'_of_block_eq_zero` (finitely many nonzero blocks), and
+  the single-block bounds {forward}`TauCeti.BesovSpace.rpow_mul_norm_block_le` and
+  {forward}`TauCeti.BesovSpace.norm_block_le`, and the block-norm sum at negative regularity
+  {forward}`TauCeti.BesovSpace.sum_norm_block_le_of_neg`; conversely
+  {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq` bounds the
+  norm of a distribution by any $`\mathcal{l}^q` majorant of its weighted block norms, and
+  {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq_of_forall_le`
+  by a uniform bound on them in $`B^s_{p,\infty}`; {forward}`TauCeti.BesovSpace.weightedBlockNorms`
+  is the sequence of weighted block norms as an element of $`\mathcal{l}^q`.
+* {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_block`: a tempered distribution
+  whose blocks are $`L^{p'}` functions with weighted norms
+  $`2^{js'} \|\Delta_j w\|_{p'} \le B 2^{js} \|\Delta_j u\|_p` for some $`u \in B^s_{p,q}` lies in
+  $`B^{s'}_{p',q}`, with norm at most $`B \|u\|`.
+* {forward}`TauCeti.BesovSpace.toDistrCLM` and {forward}`TauCeti.BesovSpace.toDistrCLM_injective`:
+  for $`1 \le q`, the continuous injective inclusion of $`B^s_{p,q}` in the tempered distributions,
+  and the instance {forward}`TauCeti.BesovSpace.instCompleteSpace`: $`B^s_{p,q}` is a Banach space.
+* {forward}`TauCeti.BesovSpace.mkContinuousOfHasSum₂`: bundles a bilinear series of $`L^r` pieces
+  whose sums in $`\mathcal{S}'(E, F)` belong to $`B^{\gamma}_{r,q}` as a continuous bilinear map.
+* {forward}`TauCeti.BesovSpace.continuous_block`: each block depends continuously on the element.
+* {forward}`TauCeti.BesovSpace.block_eq_fourierMultiplierCLM`: the blocks of an $`L^2` element of
+  $`B^s_{2,q}` are its $`L^2` Fourier multiplier blocks.
+* {forward}`TauCeti.BesovSpace.tendsto_rpow_mul_norm_block`: for $`q < \infty` the weighted blocks
+  vanish at high frequency, and
+  {forward}`TauCeti.BesovSpace.isClosed_setOf_tendsto_rpow_mul_norm_block`: the set of elements with
+  vanishing high-frequency weighted blocks is closed in $`B^s_{p,q}`.
+* {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq_zero`: an
+  $`L^p` function whose blocks vanish from some index on lies in $`B^s_{p,\infty}`.
+* {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_eq`: a Schwartz function whose Fourier
+  transform is carried by the region where $`\psi_j = 1` lies in every Besov space, with norm
+  $`2^{js} \|u\|_p`; {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_eq_of_norm_le` is the
+  low-frequency case $`j = 0`, where the norm is $`\|u\|_p` for every $`s`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Section 6.2.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Section 6.2.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Definition 2.68.
-* H. Triebel, *Theory of Function Spaces*, Section 2.3; completeness and the embedding in the
+* H. Triebel, _Theory of Function Spaces_, Section 2.3; completeness and the embedding in the
   tempered distributions are in Section 2.3.3.
 -/
 
@@ -107,18 +117,18 @@ section MemBesov
 
 variable (φ : ContDiffBump (0 : E)) (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- A tempered distribution `u` lies in the **inhomogeneous Besov space** `B^s_{p,q}` built from the
-Littlewood–Paley partition of `φ` if its weighted blocks `2^{js} Δⱼ u` are `Lᵖ` functions forming
-an `ℓ^q` sequence. See `TemperedDistribution.memBesov_iff` for the formulation with the unweighted
-blocks. -/
+/-- A tempered distribution {lean}`u` lies in the *inhomogeneous Besov space* $`B^s_{p,q}` built
+from the Littlewood–Paley partition of {lean}`φ` if its weighted blocks $`2^{js} \Delta_j u` are
+$`L^p` functions forming an $`\mathcal{l}^q` sequence. See
+{forward}`TemperedDistribution.memBesov_iff` for the formulation with the unweighted blocks. -/
 def MemBesov (u : 𝓢'(E, F)) : Prop :=
   ∃ v : lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q,
     ∀ j : ℕ, (v j : 𝓢'(E, F)) = (((2 : ℝ) ^ (s * j) : ℝ) : ℂ) • littlewoodPaleyBlock F φ j u
 
 variable {φ s p q}
 
-/-- `u ∈ B^s_{p,q}` exactly when every Littlewood–Paley block `Δⱼ u` is an `Lᵖ` function `fⱼ` and
-the sequence `2^{js} ‖fⱼ‖_p` lies in `ℓ^q`. -/
+/-- $`u \in B^s_{p,q}` exactly when every Littlewood–Paley block $`\Delta_j u` is an $`L^p` function
+$`f_j` and the sequence $`2^{js} \|f_j\|_p` lies in $`\mathcal{l}^q`. -/
 theorem memBesov_iff {u : 𝓢'(E, F)} :
     u.MemBesov φ s p q ↔ ∃ f : ℕ → Lp F p (volume : Measure E),
       (∀ j, littlewoodPaleyBlock F φ j u = f j) ∧
@@ -140,8 +150,8 @@ theorem memBesov_iff {u : 𝓢'(E, F)} :
       rw [hf j]
       exact Lp.toTemperedDistribution_smul _ (f j)
 
-/-- If the Littlewood–Paley blocks `Δⱼ u` are the `Lᵖ` functions `fⱼ`, then `u ∈ B^s_{p,q}` exactly
-when the sequence `2^{js} ‖fⱼ‖_p` lies in `ℓ^q`. -/
+/-- If the Littlewood–Paley blocks $`\Delta_j u` are the $`L^p` functions $`f_j`, then
+$`u \in B^s_{p,q}` exactly when the sequence $`2^{js} \|f_j\|_p` lies in $`\mathcal{l}^q`. -/
 theorem memBesov_iff_memℓp {u : 𝓢'(E, F)} {f : ℕ → Lp F p (volume : Measure E)}
     (hf : ∀ j, littlewoodPaleyBlock F φ j u = f j) :
     u.MemBesov φ s p q ↔ Memℓp (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * ‖f j‖) q := by
@@ -153,9 +163,9 @@ theorem memBesov_iff_memℓp {u : 𝓢'(E, F)} {f : ℕ → Lp F p (volume : Mea
       simp only [ContinuousLinearMap.coe_coe, Lp.toTemperedDistributionCLM_apply, ← hg, hf]
   rwa [hgf] at hmem
 
-/-- **A distribution with a single block.** If the Littlewood–Paley blocks of `u` vanish except
-for the block of index `m`, which is the `Lᵖ` function `f`, then `u ∈ B^s_{p,q}` for every `s` and
-`q`. -/
+/-- *A distribution with a single block.* If the Littlewood–Paley blocks of {lean}`u` vanish except
+for the block of index {lean}`m`, which is the $`L^p` function {lean}`f`, then $`u \in B^s_{p,q}`
+for every {lean}`s` and {lean}`q`. -/
 theorem memBesov_of_littlewoodPaleyBlock_eq_ite {u : 𝓢'(E, F)} {m : ℕ}
     {f : Lp F p (volume : Measure E)}
     (hu : ∀ k, littlewoodPaleyBlock F φ k u = if k = m then (f : 𝓢'(E, F)) else 0) :
@@ -177,7 +187,7 @@ theorem MemBesov.add {u v : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) (hv : v.MemB
   refine ⟨a + b, fun j ↦ ?_⟩
   rw [FunLike.coe_add, Pi.add_apply, Lp.toTemperedDistribution_add, ha, hb, map_add, smul_add]
 
-/-- A finite sum of tempered distributions in `B^s_{p,q}` lies in `B^s_{p,q}`. -/
+/-- A finite sum of tempered distributions in $`B^s_{p,q}` lies in $`B^s_{p,q}`. -/
 theorem MemBesov.sum {ι : Type*} {t : Finset ι} {g : ι → 𝓢'(E, F)}
     (hg : ∀ i ∈ t, (g i).MemBesov φ s p q) : (∑ i ∈ t, g i).MemBesov φ s p q :=
   Finset.sum_induction g (MemBesov φ s p q) (fun _ _ ↦ MemBesov.add) MemBesov.zero hg
@@ -188,8 +198,8 @@ theorem MemBesov.smul {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) (c : ℂ) :
   refine ⟨c • a, fun j ↦ ?_⟩
   rw [FunLike.coe_smul, Pi.smul_apply, Lp.toTemperedDistribution_smul, ha, map_smul, smul_comm]
 
-/-- `B^s_{p,q}` is closed under scalar multiplication by any scalars acting on tempered
-distributions through `ℂ`, such as real numbers. -/
+/-- $`B^s_{p,q}` is closed under scalar multiplication by any scalars acting on tempered
+distributions through $`\mathbb{C}`, such as real numbers. -/
 theorem MemBesov.smul_of_tower {R : Type*} [SMul R ℂ] [SMul R 𝓢'(E, F)]
     [IsScalarTower R ℂ 𝓢'(E, F)] {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) (c : R) :
     (c • u).MemBesov φ s p q := by
@@ -212,19 +222,19 @@ namespace TauCeti
 open TemperedDistribution
 
 variable (F) in
-/-- The **inhomogeneous Besov space** `B^s_{p,q}` built from the Littlewood–Paley partition of the
-bump function `φ`: the tempered distributions `u` whose weighted Littlewood–Paley blocks
-`2^{js} Δⱼ u` are `Lᵖ` functions forming an `ℓ^q` sequence. An element stores both `u` and this
-sequence, which determine each other. For `1 ≤ q` it is a normed space with
-`‖u‖ = ‖(2^{js} ‖Δⱼ u‖_p)ⱼ‖_{ℓ^q}`. -/
+/-- The *inhomogeneous Besov space* $`B^s_{p,q}` built from the Littlewood–Paley partition of the
+bump function {lean}`φ`: the tempered distributions $`u` whose weighted Littlewood–Paley blocks
+$`2^{js} \Delta_j u` are $`L^p` functions forming an $`\mathcal{l}^q` sequence. An element stores
+both $`u` and this sequence, which determine each other. For $`1 \le q` it is a normed space with
+$`\|u\| = \|(2^{js} \|\Delta_j u\|_p)_j\|_{\mathcal{l}^q}`. -/
 structure BesovSpace (φ : ContDiffBump (0 : E)) (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] where
   /-- The underlying tempered distribution. -/
   toDistr : 𝓢'(E, F)
-  /-- The weighted Littlewood–Paley blocks `(2^{js} Δⱼ u)ⱼ`, an `ℓ^q` sequence of `Lᵖ`
-  functions. -/
+  /-- The weighted Littlewood–Paley blocks $`(2^{js} \Delta_j u)_j`, an $`\mathcal{l}^q` sequence of
+  $`L^p` functions. -/
   weightedBlocks : lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q
-  /-- The `j`-th weighted block is the `j`-th Littlewood–Paley block of `toDistr`, multiplied
-  by `2^{js}`. -/
+  /-- The {lean}`j`-th weighted block is the {lean}`j`-th Littlewood–Paley block of
+  {name (full := TauCeti.BesovSpace.toDistr)}`toDistr`, multiplied by $`2^{js}`. -/
   coe_weightedBlocks_apply : ∀ j : ℕ, (weightedBlocks j : 𝓢'(E, F)) =
     (((2 : ℝ) ^ (s * j) : ℝ) : ℂ) • littlewoodPaleyBlock F φ j toDistr
 
@@ -232,7 +242,7 @@ namespace BesovSpace
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The tempered distribution of an element of `B^s_{p,q}` lies in `B^s_{p,q}`. -/
+/-- The tempered distribution of an element of $`B^s_{p,q}` lies in $`B^s_{p,q}`. -/
 theorem memBesov_toDistr (u : BesovSpace F φ s p q) : u.toDistr.MemBesov φ s p q :=
   ⟨u.weightedBlocks, u.coe_weightedBlocks_apply⟩
 
@@ -336,15 +346,15 @@ instance : Module ℂ (BesovSpace F φ s p q) :=
     (⟨⟨toDistr, toDistr_zero⟩, toDistr_add⟩ : BesovSpace F φ s p q →+ 𝓢'(E, F))
     (fun _ _ ↦ ext) toDistr_smul
 
-/-- The real action on `B^s_{p,q}`, obtained from its complex structure, acts on the underlying
+/-- The real action on $`B^s_{p,q}`, obtained from its complex structure, acts on the underlying
 tempered distribution. -/
 @[simp]
 theorem toDistr_real_smul (a : ℝ) (u : BesovSpace F φ s p q) : (a • u).toDistr = a • u.toDistr :=
   (rfl)
 
 variable (F φ s p q) in
-/-- The weighted Littlewood–Paley blocks `u ↦ (2^{js} Δⱼ u)ⱼ`, as an injective linear map into
-`ℓ^q(ℕ, Lᵖ)`. -/
+/-- The weighted Littlewood–Paley blocks $`u \mapsto (2^{js} \Delta_j u)_j`, as an injective linear
+map into $`\mathcal{l}^q(\mathbb{N}, L^p)`. -/
 def weightedBlocksₗ :
     BesovSpace F φ s p q →ₗ[ℂ] lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q where
   toFun := weightedBlocks
@@ -355,18 +365,20 @@ def weightedBlocksₗ :
 theorem weightedBlocksₗ_apply (u : BesovSpace F φ s p q) :
     weightedBlocksₗ F φ s p q u = u.weightedBlocks := (rfl)
 
-/-- The Littlewood–Paley block `Δⱼ u` of an element of a Besov space, as an `Lᵖ` function. -/
+/-- The Littlewood–Paley block $`\Delta_j u` of an element of a Besov space, as an $`L^p` function.
+-/
 def block (u : BesovSpace F φ s p q) (j : ℕ) : Lp F p (volume : Measure E) :=
   (((2 : ℝ) ^ (s * j) : ℝ) : ℂ)⁻¹ • u.weightedBlocks j
 
-/-- The `Lᵖ` function `u.block j` is the Littlewood–Paley block `Δⱼ u`. -/
+/-- The $`L^p` function {lean}`u.block j` is the Littlewood–Paley block $`\Delta_j u`. -/
 @[simp]
 theorem coe_block (u : BesovSpace F φ s p q) (j : ℕ) :
     (u.block j : 𝓢'(E, F)) = littlewoodPaleyBlock F φ j u.toDistr := by
   rw [block, Lp.toTemperedDistribution_smul, coe_weightedBlocks_apply,
     inv_smul_smul₀ (Complex.ofReal_ne_zero.2 (by positivity))]
 
-/-- The block `u.block j` vanishes exactly when the Littlewood–Paley block `Δⱼ u` does. -/
+/-- The block {lean}`u.block j` vanishes exactly when the Littlewood–Paley block $`\Delta_j u` does.
+-/
 theorem block_eq_zero_iff {u : BesovSpace F φ s p q} {j : ℕ} :
     u.block j = 0 ↔ littlewoodPaleyBlock F φ j u.toDistr = 0 := by
   rw [← coe_block, ← Lp.toTemperedDistribution_zero (F := F) (p := p) (μ := volume),
@@ -380,7 +392,8 @@ theorem norm_weightedBlocks_apply (u : BesovSpace F φ s p q) (j : ℕ) :
     ‖u.weightedBlocks j‖ = 2 ^ (s * j) * ‖u.block j‖ := by
   rw [weightedBlocks_apply, norm_smul, Complex.norm_of_nonneg (by positivity)]
 
-/-- The weighted block norms `2^{js} ‖Δⱼ u‖_p` of `u ∈ B^s_{p,q}`, as an element of `ℓ^q`. -/
+/-- The weighted block norms $`2^{js} \|\Delta_j u\|_p` of $`u \in B^s_{p,q}`, as an element of
+$`\mathcal{l}^q`. -/
 def weightedBlockNorms (u : BesovSpace F φ s p q) : lp (fun _ : ℕ ↦ ℝ) q :=
   lp.toNorm u.weightedBlocks
 
@@ -413,7 +426,8 @@ theorem block_smul (c : ℂ) (u : BesovSpace F φ s p q) (j : ℕ) :
   rw [block, block, weightedBlocks_smul, FunLike.coe_smul, Pi.smul_apply, smul_comm]
 
 variable (F φ s p q) in
-/-- The `j`-th Littlewood–Paley block `u ↦ Δⱼ u` as a `ℂ`-linear map `B^s_{p,q} →ₗ[ℂ] Lᵖ`. -/
+/-- The {lean}`j`-th Littlewood–Paley block $`u \mapsto \Delta_j u` as a $`\mathbb{C}`-linear map
+from $`B^s_{p,q}` to $`L^p`. -/
 def blockₗ (j : ℕ) : BesovSpace F φ s p q →ₗ[ℂ] Lp F p (volume : Measure E) where
   toFun u := u.block j
   map_add' u v := block_add u v j
@@ -429,7 +443,7 @@ theorem block_eq_of_toDistr_eq {s' : ℝ} {q' : ℝ≥0∞} {u : BesovSpace F φ
   LinearMap.ker_eq_bot.1 Lp.ker_toTemperedDistributionCLM_eq_bot <| by
     simp only [ContinuousLinearMap.coe_coe, Lp.toTemperedDistributionCLM_apply, coe_block, h]
 
-/-- A tempered distribution in `B^s_{p,q}`, as an element of the bundled Besov space. -/
+/-- A tempered distribution in $`B^s_{p,q}`, as an element of the bundled Besov space. -/
 def _root_.TemperedDistribution.MemBesov.toBesovSpace {u : 𝓢'(E, F)}
     (hu : u.MemBesov φ s p q) : BesovSpace F φ s p q :=
   ⟨u, hu.choose, hu.choose_spec⟩
@@ -446,7 +460,8 @@ instance : NormedAddCommGroup (BesovSpace F φ s p q) :=
   fast_instance% NormedAddCommGroup.induced _ _ (weightedBlocksₗ F φ s p q)
     (by exact weightedBlocks_injective)
 
-/-- The Besov norm of `u` is the `ℓ^q(ℕ, Lᵖ)` norm of its weighted blocks. -/
+/-- The Besov norm of {lean}`u` is the $`\mathcal{l}^q(\mathbb{N}, L^p)` norm of its weighted
+blocks. -/
 @[simp]
 theorem norm_weightedBlocks (u : BesovSpace F φ s p q) : ‖u.weightedBlocks‖ = ‖u‖ := by rfl
 
@@ -454,8 +469,9 @@ instance : NormedSpace ℂ (BesovSpace F φ s p q) where
   norm_smul_le c u := by simp [← norm_weightedBlocks, norm_smul]
 
 variable (F φ s p q) in
-/-- The weighted Littlewood–Paley blocks `u ↦ (2^{js} Δⱼ u)ⱼ`, as a linear isometry into
-`ℓ^q(ℕ, Lᵖ)`: the Besov norm is the norm induced by the weighted blocks. -/
+/-- The weighted Littlewood–Paley blocks $`u \mapsto (2^{js} \Delta_j u)_j`, as a linear isometry
+into $`\mathcal{l}^q(\mathbb{N}, L^p)`: the Besov norm is the norm induced by the weighted blocks.
+-/
 def weightedBlocksₗᵢ :
     BesovSpace F φ s p q →ₗᵢ[ℂ] lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q where
   toLinearMap := weightedBlocksₗ F φ s p q
@@ -465,13 +481,13 @@ def weightedBlocksₗᵢ :
 theorem weightedBlocksₗᵢ_apply (u : BesovSpace F φ s p q) :
     weightedBlocksₗᵢ F φ s p q u = u.weightedBlocks := (rfl)
 
-/-- **The single-block bound.** Each weighted block `2^{js} ‖Δⱼ u‖_p` is at most `‖u‖`. -/
+/-- *The single-block bound.* Each weighted block $`2^{js} \|\Delta_j u\|_p` is at most $`\|u\|`. -/
 theorem rpow_mul_norm_block_le (u : BesovSpace F φ s p q) (j : ℕ) :
     2 ^ (s * j) * ‖u.block j‖ ≤ ‖u‖ := by
   rw [← norm_weightedBlocks_apply, ← norm_weightedBlocks]
   exact lp.norm_apply_le_norm (zero_lt_one.trans_le Fact.out).ne' _ j
 
-/-- The weighted block norm of `u` exceeds that of `v` by at most `‖u - v‖`. -/
+/-- The weighted block norm of {lean}`u` exceeds that of {lean}`v` by at most $`\|u - v\|`. -/
 theorem rpow_mul_norm_block_le_norm_sub_add (u v : BesovSpace F φ s p q) (j : ℕ) :
     2 ^ (s * j) * ‖u.block j‖ ≤ ‖u - v‖ + 2 ^ (s * j) * ‖v.block j‖ := by
   have hsub := rpow_mul_norm_block_le (u - v) j
@@ -481,21 +497,22 @@ theorem rpow_mul_norm_block_le_norm_sub_add (u v : BesovSpace F φ s p q) (j : �
         rw [← mul_add]; gcongr; exact norm_le_norm_sub_add _ _
     _ ≤ ‖u - v‖ + 2 ^ (s * j) * ‖v.block j‖ := by gcongr
 
-/-- The `ℓ^q` norm of the weighted block norms of `u` is the Besov norm of `u`. -/
+/-- The $`\mathcal{l}^q` norm of the weighted block norms of {lean}`u` is the Besov norm of
+{lean}`u`. -/
 @[simp]
 theorem norm_weightedBlockNorms (u : BesovSpace F φ s p q) : ‖u.weightedBlockNorms‖ = ‖u‖ := by
   rw [weightedBlockNorms, lp.norm_toNorm, norm_weightedBlocks]
 
-/-- **The single-block bound, unweighted:** `‖Δⱼ u‖_p ≤ (2^{-s})^j ‖u‖`. -/
+/-- *The single-block bound, unweighted:* $`\|\Delta_j u\|_p \le (2^{-s})^j \|u\|`. -/
 theorem norm_block_le (u : BesovSpace F φ s p q) (j : ℕ) :
     ‖u.block j‖ ≤ (2 ^ (-s)) ^ j * ‖u‖ := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul zero_le_two, neg_mul, Real.rpow_neg zero_le_two,
     ← div_eq_inv_mul, le_div_iff₀' (by positivity)]
   exact rpow_mul_norm_block_le u j
 
-/-- **The block norms at negative regularity.** If `u ∈ B^s_{p,q}` with `s < 0`, then
-`∑_{k < m} ‖Δₖ u‖_p ≤ 2^{-s m} ‖u‖ / (2^{-s} - 1)`, since the blocks satisfy
-`‖Δₖ u‖_p ≤ 2^{-s k} ‖u‖` and `∑_{k < m} 2^{-s k} ≤ 2^{-s m} / (2^{-s} - 1)`. -/
+/-- *The block norms at negative regularity.* If $`u \in B^s_{p,q}` with $`s < 0`, then
+$`\sum_{k < m} \|\Delta_k u\|_p \le 2^{-s m} \|u\| / (2^{-s} - 1)`, since the blocks satisfy
+$`\|\Delta_k u\|_p \le 2^{-s k} \|u\|` and $`\sum_{k < m} 2^{-s k} \le 2^{-s m} / (2^{-s} - 1)`. -/
 theorem sum_norm_block_le_of_neg (hs : s < 0) (u : BesovSpace F φ s p q) (m : ℕ) :
     ∑ k ∈ Finset.range m, ‖u.block k‖ ≤ 2 ^ (-s * m) / (2 ^ (-s) - 1) * ‖u‖ := by
   set x : ℝ := 2 ^ (-s)
@@ -510,7 +527,7 @@ theorem sum_norm_block_le_of_neg (hs : s < 0) (u : BesovSpace F φ s p q) (m : �
         linarith
     _ = 2 ^ (-s * m) / (2 ^ (-s) - 1) * ‖u‖ := by rw [hpow]
 
-/-- **The blocks depend continuously on the element:** `‖Δⱼ u‖_p ≤ 2^{-js} ‖u‖`. -/
+/-- *The blocks depend continuously on the element:* $`\|\Delta_j u\|_p \le 2^{-js} \|u\|`. -/
 theorem continuous_block (j : ℕ) : Continuous fun u : BesovSpace F φ s p q ↦ u.block j := by
   refine AddMonoidHomClass.continuous_of_bound
     (AddMonoidHom.mk' (fun u : BesovSpace F φ s p q ↦ u.block j) fun u v ↦ block_add u v j)
@@ -518,14 +535,16 @@ theorem continuous_block (j : ℕ) : Continuous fun u : BesovSpace F φ s p q �
   rw [AddMonoidHom.mk'_apply, inv_mul_eq_div, le_div_iff₀' (by positivity)]
   exact rpow_mul_norm_block_le u j
 
-/-- For `q < ∞` the Besov norm is `(∑ⱼ (2^{js} ‖Δⱼ u‖_p)^q)^{1/q}`. -/
+/-- For $`q < \infty` the Besov norm is $`(\sum_j (2^{js} \|\Delta_j u\|_p)^q)^{1/q}`. -/
 theorem norm_eq_tsum_rpow (hq : q ≠ ∞) (u : BesovSpace F φ s p q) :
     ‖u‖ = (∑' j : ℕ, (2 ^ (s * j) * ‖u.block j‖) ^ q.toReal) ^ (1 / q.toReal) := by
   rw [← norm_weightedBlocks,
     lp.norm_eq_tsum_rpow (ENNReal.toReal_pos (zero_lt_one.trans_le Fact.out).ne' hq)]
   simp_rw [norm_weightedBlocks_apply]
 
-/-- For `q < ∞` the `q`-th power of the Besov norm is the sum `∑ⱼ (2^{js} ‖Δⱼ u‖_p)^q`. -/
+/-- For $`q < \infty` the {lean}`q`-th power of the Besov norm is the sum
+$`\sum_j (2^{js} \|\Delta_j u\|_p)^q`.
+-/
 theorem hasSum_norm (hq : q ≠ ∞) (u : BesovSpace F φ s p q) :
     HasSum (fun j : ℕ ↦ (2 ^ (s * j) * ‖u.block j‖) ^ q.toReal) (‖u‖ ^ q.toReal) := by
   have h := lp.hasSum_norm (ENNReal.toReal_pos (zero_lt_one.trans_le Fact.out).ne' hq)
@@ -534,7 +553,8 @@ theorem hasSum_norm (hq : q ≠ ∞) (u : BesovSpace F φ s p q) :
 
 open Filter Topology in
 omit [Fact (1 ≤ q)] in
-/-- For `q < ∞` the weighted blocks vanish at high frequency: `2^{js} ‖Δⱼ u‖_p → 0`. -/
+/-- For $`q < \infty` the weighted blocks vanish at high frequency:
+$`2^{js} \|\Delta_j u\|_p \to 0`. -/
 theorem tendsto_rpow_mul_norm_block (hq : q ≠ ∞) (u : BesovSpace F φ s p q) :
     Tendsto (fun j : ℕ ↦ 2 ^ (s * j) * ‖u.block j‖) atTop (𝓝 0) := by
   simp_rw [← norm_weightedBlocks_apply]
@@ -552,9 +572,9 @@ theorem tendsto_rpow_mul_norm_block (hq : q ≠ ∞) (u : BesovSpace F φ s p q)
     exact h.congr fun j ↦ Real.rpow_rpow_inv (norm_nonneg _) hq0.ne'
 
 open Filter Topology in
-/-- The set of `u ∈ B^s_{p,q}` whose weighted block norms `2^{js} ‖Δⱼ u‖_p` vanish at high
-frequency is closed in `B^s_{p,q}` (nontrivial at `q = ∞`; for `q < ∞` it is the whole space by
-`tendsto_rpow_mul_norm_block`). -/
+/-- The set of $`u \in B^s_{p,q}` whose weighted block norms $`2^{js} \|\Delta_j u\|_p` vanish at
+high frequency is closed in $`B^s_{p,q}` (nontrivial at $`q = \infty`; for $`q < \infty` it is the
+whole space by {name}`tendsto_rpow_mul_norm_block`). -/
 theorem isClosed_setOf_tendsto_rpow_mul_norm_block :
     IsClosed {u : BesovSpace F φ s p q |
       Tendsto (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * ‖u.block j‖) atTop (𝓝 0)} := by
@@ -567,19 +587,19 @@ theorem isClosed_setOf_tendsto_rpow_mul_norm_block :
   rw [Real.dist_0_eq_abs, abs_of_nonneg (by positivity)] at hvj ⊢
   linarith [rpow_mul_norm_block_le_norm_sub_add u v j]
 
-/-- For `q = 2` the squared Besov norm is the sum `∑ⱼ (2^{js} ‖Δⱼ u‖_p)²`. -/
+/-- For $`q = 2` the squared Besov norm is the sum $`\sum_j (2^{js} \|\Delta_j u\|_p)^2`. -/
 theorem hasSum_norm_sq (u : BesovSpace F φ s p 2) :
     HasSum (fun j : ℕ ↦ (2 ^ (s * j) * ‖u.block j‖) ^ 2) (‖u‖ ^ 2) := by
   simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using hasSum_norm (by simp) u
 
-/-- For `q = ∞` the Besov norm is `supⱼ 2^{js} ‖Δⱼ u‖_p`. -/
+/-- For $`q = \infty` the Besov norm is $`\sup_j 2^{js} \|\Delta_j u\|_p`. -/
 theorem norm_eq_ciSup (u : BesovSpace F φ s p ∞) :
     ‖u‖ = ⨆ j : ℕ, 2 ^ (s * j) * ‖u.block j‖ := by
   rw [← norm_weightedBlocks, lp.norm_eq_ciSup]
   simp_rw [norm_weightedBlocks_apply]
 
-/-- **The norm of an element with a single block.** If every Littlewood–Paley block of `u` other
-than `Δₘ u` vanishes, then `‖u‖ = 2^{ms} ‖Δₘ u‖_p`, for every `q`. -/
+/-- *The norm of an element with a single block.* If every Littlewood–Paley block of {lean}`u` other
+than $`\Delta_m u` vanishes, then $`\|u\| = 2^{ms} \|\Delta_m u\|_p`, for every {lean}`q`. -/
 theorem norm_eq_of_block_eq_zero {u : BesovSpace F φ s p q} {m : ℕ}
     (hu : ∀ k, k ≠ m → u.block k = 0) : ‖u‖ = 2 ^ (s * m) * ‖u.block m‖ := by
   have h : u.weightedBlocks = lp.single q m (u.weightedBlocks m) := by
@@ -590,9 +610,9 @@ theorem norm_eq_of_block_eq_zero {u : BesovSpace F φ s p q} {m : ℕ}
   rw [← norm_weightedBlocks, h, lp.norm_single (zero_lt_one.trans_le Fact.out),
     norm_weightedBlocks_apply]
 
-/-- **The norm of an element with finitely many blocks.** For `q < ∞`, if the Littlewood–Paley
-blocks of `u` vanish outside a finite set `t` of indices, then
-`‖u‖^q = ∑_{k ∈ t} (2^{ks} ‖Δₖ u‖_p)^q`. -/
+/-- *The norm of an element with finitely many blocks.* For $`q < \infty`, if the Littlewood–Paley
+blocks of {lean}`u` vanish outside a finite set {lean}`t` of indices, then
+$`\|u\|^q = \sum_{k \in t} (2^{ks} \|\Delta_k u\|_p)^q`. -/
 theorem norm_rpow_eq_sum_of_block_eq_zero (hq : q ≠ ∞) {u : BesovSpace F φ s p q}
     {t : Finset ℕ} (hu : ∀ k ∉ t, u.block k = 0) :
     ‖u‖ ^ q.toReal = ∑ k ∈ t, (2 ^ (s * k) * ‖u.block k‖) ^ q.toReal := by
@@ -600,9 +620,9 @@ theorem norm_rpow_eq_sum_of_block_eq_zero (hq : q ≠ ∞) {u : BesovSpace F φ 
   rw [hu k hk, norm_zero, mul_zero,
     Real.zero_rpow (ENNReal.toReal_pos (zero_lt_one.trans_le Fact.out).ne' hq).ne']
 
-/-- **The norm of an element with finitely many blocks, for `q = ∞`.** If the Littlewood–Paley
-blocks of `u ∈ B^s_{p,∞}` vanish outside a nonempty finite set `t` of indices, then `‖u‖` is the
-largest of the weighted block norms `2^{ks} ‖Δₖ u‖_p`, `k ∈ t`. -/
+/-- *The norm of an element with finitely many blocks, for $`q = \infty`.* If the Littlewood–Paley
+blocks of $`u \in B^s_{p,\infty}` vanish outside a nonempty finite set {lean}`t` of indices, then
+$`\|u\|` is the largest of the weighted block norms $`2^{ks} \|\Delta_k u\|_p`, $`k \in t`. -/
 theorem norm_eq_sup'_of_block_eq_zero {u : BesovSpace F φ s p ∞} {t : Finset ℕ}
     (ht : t.Nonempty) (hu : ∀ k ∉ t, u.block k = 0) :
     ‖u‖ = t.sup' ht fun k : ℕ ↦ 2 ^ (s * k) * ‖u.block k‖ := by
@@ -616,9 +636,9 @@ theorem norm_eq_sup'_of_block_eq_zero {u : BesovSpace F φ s p ∞} {t : Finset 
     exact (by positivity : (0 : ℝ) ≤ 2 ^ (s * i) * ‖u.block i‖).trans
       (Finset.le_sup' (fun k : ℕ ↦ 2 ^ (s * k) * ‖u.block k‖) hi)
 
-/-- **Membership from a bound on the blocks.** If the blocks `Δⱼ u` of a tempered distribution
-are `Lᵖ` functions `gⱼ` with `2^{js} ‖gⱼ‖_p ≤ bⱼ` for a sequence `b ∈ ℓ^q`, then `u` is an element
-of `B^s_{p,q}` of norm at most `‖b‖`. -/
+/-- *Membership from a bound on the blocks.* If the blocks $`\Delta_j u` of a tempered distribution
+are $`L^p` functions $`g_j` with $`2^{js} \|g_j\|_p \le b_j` for a sequence $`b \in \mathcal{l}^q`,
+then {lean}`u` is an element of $`B^s_{p,q}` of norm at most $`\|b\|`. -/
 theorem exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq {u : 𝓢'(E, F)}
     (g : ℕ → Lp F p (volume : Measure E)) (b : lp (fun _ : ℕ ↦ ℝ) q)
     (hg : ∀ j, littlewoodPaleyBlock F φ j u = g j) (hb : ∀ j : ℕ, 2 ^ (s * j) * ‖g j‖ ≤ b j) :
@@ -635,9 +655,9 @@ theorem exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq {u : 𝓢'(E, F
   rw [norm_weightedBlocks_apply, hj]
   exact (hb j).trans (Real.le_norm_self _)
 
-/-- **Membership in `B^s_{p,∞}` from a uniform bound on the blocks.** If the blocks `Δⱼ u` of a
-tempered distribution are `Lᵖ` functions `gⱼ` with `2^{js} ‖gⱼ‖_p ≤ c` for every `j`, then `u` is
-an element of `B^s_{p,∞}` of norm at most `c`. -/
+/-- *Membership in $`B^s_{p,\infty}` from a uniform bound on the blocks.* If the blocks
+$`\Delta_j u` of a tempered distribution are $`L^p` functions $`g_j` with $`2^{js} \|g_j\|_p \le c`
+for every $`j`, then {lean}`u` is an element of $`B^s_{p,\infty}` of norm at most {lean}`c`. -/
 theorem exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq_of_forall_le {u : 𝓢'(E, F)}
     (g : ℕ → Lp F p (volume : Measure E)) {c : ℝ}
     (hg : ∀ j, littlewoodPaleyBlock F φ j u = g j) (hc : ∀ j : ℕ, 2 ^ (s * j) * ‖g j‖ ≤ c) :
@@ -653,10 +673,11 @@ theorem exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq_of_forall_le {u
     fun j ↦ (hc j).trans_eq (hbj j).symm
   exact ⟨v, hv, hvb.trans (lp.norm_le_of_forall_le hc0 fun _ ↦ (Real.norm_of_nonneg hc0).le)⟩
 
-/-- **A blockwise criterion for Besov membership.** Let `u ∈ B^s_{p,q}` and `B` a real number. If
-every block `Δ'ⱼ w`, for a bump function `φ'`, of a tempered distribution `w` with values in `F'` is
-an `L^{p'}` function `gⱼ` with `2^{js'} ‖gⱼ‖_{p'} ≤ B 2^{js} ‖Δⱼ u‖_p`, then `w ∈ B^{s'}_{p',q}`
-(for `φ'`) with `‖w‖_{B^{s'}_{p',q}} ≤ B ‖u‖_{B^s_{p,q}}`. -/
+/-- *A blockwise criterion for Besov membership.* Let $`u \in B^s_{p,q}` and {lean}`B` a real
+number. If every block $`\Delta'_j w`, for a bump function {lean}`φ'`, of a tempered distribution
+{lean}`w` with values in {lean}`F'` is an $`L^{p'}` function $`g_j` with
+$`2^{js'} \|g_j\|_{p'} \le B 2^{js} \|\Delta_j u\|_p`, then $`w \in B^{s'}_{p',q}` (for {lean}`φ'`)
+with $`\|w\|_{B^{s'}_{p',q}} \le B \|u\|_{B^s_{p,q}}`. -/
 theorem exists_toDistr_eq_and_norm_le_of_block {F' : Type*} [NormedAddCommGroup F']
     [NormedSpace ℂ F'] [CompleteSpace F'] {φ' : ContDiffBump (0 : E)} {p' : ℝ≥0∞}
     [Fact (1 ≤ p')] {s' B : ℝ}
@@ -691,22 +712,22 @@ section Complete
 /-!
 ### Completeness and the embedding in the tempered distributions
 
-The Bessel potential `J^{s-1}` maps `B^s_{p,q}` boundedly into `Lᵖ`. On the `j`-th block it acts
-with norm `O(2^{j(s-1)})`, by
-`TemperedDistribution.exists_besselPotential_littlewoodPaleyBlock_eq_and_norm_le`, so the series
-`∑ⱼ J^{s-1} Δⱼ u` converges absolutely in `Lᵖ`
-(`TauCeti.exists_hasSum_and_norm_le_of_two_rpow_mul_le`). Hence `u = J^{1-s} (J^{s-1} u)`
-depends continuously on `u`, and the limit of a Cauchy sequence `uₙ` in `B^s_{p,q}` is `J^{1-s}`
-of the `Lᵖ` limit of the `J^{s-1} uₙ`.
+The Bessel potential $`J^{s-1}` maps $`B^s_{p,q}` boundedly into $`L^p`. On the $`j`-th block it
+acts with norm $`O(2^{j(s-1)})`, by
+{name}`TemperedDistribution.exists_besselPotential_littlewoodPaleyBlock_eq_and_norm_le`, so the
+series $`\sum_j J^{s-1} \Delta_j u` converges absolutely in $`L^p`
+({name}`TauCeti.exists_hasSum_and_norm_le_of_two_rpow_mul_le`). Hence $`u = J^{1-s} (J^{s-1} u)`
+depends continuously on $`u`, and the limit of a Cauchy sequence $`u_n` in $`B^s_{p,q}` is
+$`J^{1-s}` of the $`L^p` limit of the $`J^{s-1} u_n`.
 -/
 
 open Filter Topology
 
 variable [Fact (1 ≤ q)]
 
-/-- The Bessel potential `J^{s-1}` of an element of `B^s_{p,q}` is an `Lᵖ` function, with norm at
-most a constant multiple of the Besov norm: `J^{s-1} Δⱼ u` has `Lᵖ` norm `O(2^{-j} ‖u‖)`, so the
-series `∑ⱼ J^{s-1} Δⱼ u` converges absolutely in `Lᵖ`. -/
+/-- The Bessel potential $`J^{s-1}` of an element of $`B^s_{p,q}` is an $`L^p` function, with norm
+at most a constant multiple of the Besov norm: $`J^{s-1} \Delta_j u` has $`L^p` norm
+$`O(2^{-j} \|u\|)`, so the series $`\sum_j J^{s-1} \Delta_j u` converges absolutely in $`L^p`. -/
 private theorem exists_besselPotential_toDistr_eq_and_norm_le :
     ∃ C : ℝ, ∀ u : BesovSpace F φ s p q, ∃ g : Lp F p (volume : Measure E),
       besselPotential E F (s - 1) u.toDistr = g ∧ ‖g‖ ≤ C * ‖u‖ := by
@@ -726,8 +747,8 @@ private theorem exists_besselPotential_toDistr_eq_and_norm_le :
   simpa only [Function.comp_def, map_sum, Lp.toTemperedDistributionCLM_apply, ← hh] using hlim
 
 variable (F φ s p q) in
-/-- The Bessel potential `u ↦ J^{s-1} u` from `B^s_{p,q}` to `Lᵖ`, an auxiliary continuous linear
-map: `B^s_{p,q}` lies in the tempered distributions as `J^{1-s}` of its image. -/
+/-- The Bessel potential $`u \mapsto J^{s-1} u` from $`B^s_{p,q}` to $`L^p`, an auxiliary continuous
+linear map: $`B^s_{p,q}` lies in the tempered distributions as $`J^{1-s}` of its image. -/
 private def besselPotentialLp : BesovSpace F φ s p q →L[ℂ] Lp F p (volume : Measure E) :=
   .ofTendstoOfInjective (Lp.toTemperedDistributionCLM F volume p)
     (LinearMap.ker_eq_bot.1 Lp.ker_toTemperedDistributionCLM_eq_bot) (l := (⊤ : Filter Unit))
@@ -736,7 +757,7 @@ private def besselPotentialLp : BesovSpace F φ s p q →L[ℂ] Lp F p (volume :
     fun u ↦ (exists_besselPotential_toDistr_eq_and_norm_le.choose_spec u).imp fun _ hg ↦
       ⟨tendsto_const_nhds_iff.2 hg.1, hg.2⟩
 
-/-- `besselPotentialLp` computes the Bessel potential `J^{s-1}`. -/
+/-- {name}`besselPotentialLp` computes the Bessel potential $`J^{s-1}`. -/
 private theorem besselPotential_toDistr_eq (u : BesovSpace F φ s p q) :
     besselPotential E F (s - 1) u.toDistr = besselPotentialLp F φ s p q u := by
   -- `besselPotentialLp` is built from the constant family `J^{s-1} u` over the filter `⊤` on
@@ -746,14 +767,15 @@ private theorem besselPotential_toDistr_eq (u : BesovSpace F φ s p q) :
     Tendsto.congr (fun _ ↦ ?_) (ContinuousLinearMap.tendsto_ofTendstoOfInjective _ _ _ _ u)
   simp only [LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk, ContinuousLinearMap.coe_coe]
 
-/-- The tempered distribution of `u` is `J^{1-s}` applied to the `Lᵖ` function `J^{s-1} u`. -/
+/-- The tempered distribution of {lean}`u` is $`J^{1-s}` applied to the $`L^p` function
+$`J^{s-1} u`. -/
 private theorem toDistr_eq_besselPotential (u : BesovSpace F φ s p q) :
     u.toDistr = besselPotential E F (1 - s) (besselPotentialLp F φ s p q u) := by
   rw [← besselPotential_toDistr_eq, besselPotential_besselPotential_apply,
     show s - 1 + (1 - s) = 0 by ring, besselPotential_zero, ContinuousLinearMap.id_apply]
 
-/-- **Besov spaces embed continuously in the tempered distributions.** The map
-`B^s_{p,q} → 𝓢'(E, F)` sending `u` to its tempered distribution is continuous. -/
+/-- *Besov spaces embed continuously in the tempered distributions.* The map
+$`B^s_{p,q} \to \mathcal{S}'(E, F)` sending $`u` to its tempered distribution is continuous. -/
 theorem continuous_toDistr : Continuous (toDistr : BesovSpace F φ s p q → 𝓢'(E, F)) := by
   have h : (toDistr : BesovSpace F φ s p q → 𝓢'(E, F)) = besselPotential E F (1 - s) ∘L
       Lp.toTemperedDistributionCLM F volume p ∘L besselPotentialLp F φ s p q := by
@@ -763,7 +785,7 @@ theorem continuous_toDistr : Continuous (toDistr : BesovSpace F φ s p q → �
   exact ContinuousLinearMap.continuous _
 
 variable (F φ s p q) in
-/-- The inclusion `B^s_{p,q} ⊆ 𝓢'(E, F)`, as a continuous linear map. -/
+/-- The inclusion $`B^s_{p,q} \subseteq \mathcal{S}'(E, F)`, as a continuous linear map. -/
 def toDistrCLM : BesovSpace F φ s p q →L[ℂ] 𝓢'(E, F) where
   toFun := toDistr
   map_add' := toDistr_add
@@ -774,16 +796,18 @@ def toDistrCLM : BesovSpace F φ s p q →L[ℂ] 𝓢'(E, F) where
 theorem toDistrCLM_apply (u : BesovSpace F φ s p q) : toDistrCLM F φ s p q u = u.toDistr :=
   (rfl)
 
-/-- The inclusion `B^s_{p,q} →L[ℂ] 𝓢'(E, F)` is injective. -/
+/-- The inclusion of $`B^s_{p,q}` into $`\mathcal{S}'(E, F)`, a continuous $`\mathbb{C}`-linear map,
+is injective. -/
 theorem toDistrCLM_injective : Function.Injective (toDistrCLM F φ s p q) :=
   fun _ _ h ↦ ext <| by simpa only [toDistrCLM_apply] using h
 
-/-- The weighted blocks form an isometry from `B^s_{p,q}` into `ℓ^q(ℕ, Lᵖ)`. -/
+/-- The weighted blocks form an isometry from $`B^s_{p,q}` into $`\mathcal{l}^q(\mathbb{N}, L^p)`.
+-/
 theorem isometry_weightedBlocks :
     Isometry (weightedBlocks : BesovSpace F φ s p q → _) :=
   AddMonoidHomClass.isometry_of_norm (weightedBlocksₗ F φ s p q) norm_weightedBlocks
 
-/-- **Besov spaces are complete.** For `1 ≤ q`, the Besov space `B^s_{p,q}` is a Banach space. -/
+/-- *Besov spaces are complete.* For $`1 \le q`, the Besov space $`B^s_{p,q}` is a Banach space. -/
 instance : CompleteSpace (BesovSpace F φ s p q) := by
   refine Metric.complete_of_cauchySeq_tendsto fun u hu ↦ ?_
   -- The weighted blocks converge in `ℓ^q(ℕ, Lᵖ)` to some `w`, and `J^{s-1} u` converges in `Lᵖ`
@@ -814,9 +838,9 @@ end Complete
 section BandLimited
 
 variable (F φ) in
-/-- **Band-limited `Lᵖ` functions lie in `B^s_{p,∞}`.** There is `C`, depending only on `φ`, such
-that if the blocks `Δₖ r` of `r ∈ Lᵖ` vanish for `k ≥ M`, then `r ∈ B^s_{p,∞}` with
-`‖r‖_{B^s_{p,∞}} ≤ 2^{|s| M} C ‖r‖_p`. -/
+/-- *Band-limited $`L^p` functions lie in $`B^s_{p,\infty}`.* There is $`C`, depending only on
+{lean}`φ`, such that if the blocks $`\Delta_k r` of $`r \in L^p` vanish for $`k \ge M`, then
+$`r \in B^s_{p,\infty}` with $`\|r\|_{B^s_{p,\infty}} \le 2^{|s| M} C \|r\|_p`. -/
 theorem exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_eq_zero :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (s : ℝ) (M : ℕ)
       (r : Lp F p (volume : Measure E)),
@@ -848,9 +872,9 @@ section SingleBlock
 
 variable [Fact (1 ≤ q)]
 
-/-- **A Schwartz function carried by one block.** If on the support of the Fourier transform of a
-Schwartz function `f` the piece `ψⱼ` equals `1` and every other piece vanishes, then `f` lies in
-every Besov space `B^s_{p,q}`, with norm `2^{js} ‖f‖_p`. -/
+/-- *A Schwartz function carried by one block.* If on the support of the Fourier transform of a
+Schwartz function {lean}`f` the piece $`\psi_j` equals $`1` and every other piece vanishes, then
+{lean}`f` lies in every Besov space $`B^s_{p,q}`, with norm $`2^{js} \|f\|_p`. -/
 theorem exists_toDistr_eq_and_norm_eq (j : ℕ) (f : 𝓢(E, F))
     (hf : ∀ k ξ, 𝓕 f ξ ≠ 0 → φ.inhomogeneousLittlewoodPaley k ξ = if k = j then 1 else 0) :
     ∃ v : BesovSpace F φ s p q, v.toDistr = f ∧ ‖v‖ = 2 ^ (s * j) * ‖f.toLp p‖ := by
@@ -863,9 +887,9 @@ theorem exists_toDistr_eq_and_norm_eq (j : ℕ) (f : 𝓢(E, F))
   · rw [← norm_weightedBlocks, lp.norm_single (zero_lt_one.trans_le Fact.out), norm_smul,
       Complex.norm_of_nonneg (by positivity)]
 
-/-- **Low frequencies.** A Schwartz function whose Fourier transform vanishes outside the ball of
-radius `φ.rIn`, where `φ = 1`, lies in every Besov space `B^s_{p,q}` with norm `‖f‖_p`,
-independently of `s`. -/
+/-- *Low frequencies.* A Schwartz function whose Fourier transform vanishes outside the ball of
+radius {lean}`φ.rIn`, where $`\varphi = 1`, lies in every Besov space $`B^s_{p,q}` with norm
+$`\|f\|_p`, independently of {lean}`s`. -/
 theorem exists_toDistr_eq_and_norm_eq_of_norm_le (f : 𝓢(E, F))
     (hf : ∀ ξ, 𝓕 f ξ ≠ 0 → ‖ξ‖ ≤ φ.rIn) :
     ∃ v : BesovSpace F φ s p q, v.toDistr = f ∧ ‖v‖ = ‖f.toLp p‖ := by
@@ -887,8 +911,9 @@ variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
   {C : ℝ} (hC : ∀ x y, ∃ w : BesovSpace F φ γ r q,
     HasSum (fun j ↦ (term j x y : 𝓢'(E, F))) w.toDistr ∧ ‖w‖ ≤ C * ‖x‖ * ‖y‖)
 
-/-- Bundles a bilinear series of `Lʳ` pieces whose sums in `𝓢'(E, F)` belong to `B^γ_{r,q}` with a
-bilinear norm bound as a continuous bilinear map into `B^γ_{r,q}`. -/
+/-- Bundles a bilinear series of $`L^r` pieces whose sums in $`\mathcal{S}'(E, F)` belong to
+$`B^{\gamma}_{r,q}` with a bilinear norm bound as a continuous bilinear map into
+$`B^{\gamma}_{r,q}`. -/
 def mkContinuousOfHasSum₂ : X →L[ℂ] Y →L[ℂ] BesovSpace F φ γ r q :=
   (LinearMap.mk₂ ℂ (fun x y ↦ (hC x y).choose)
     (fun x₁ x₂ y ↦ ext <| (hC (x₁ + x₂) y).choose_spec.1.unique <| by
@@ -905,19 +930,19 @@ def mkContinuousOfHasSum₂ : X →L[ℂ] Y →L[ℂ] BesovSpace F φ γ r q :=
         (hC x y).choose_spec.1.const_smul c)).mkContinuous₂ C
     fun x y ↦ (hC x y).choose_spec.2
 
-/-- The bilinear map built by `mkContinuousOfHasSum₂` has underlying tempered distribution equal to
-the sum of the series `∑' j, (term j x y : 𝓢'(E, F))`. -/
+/-- The bilinear map built by {name}`mkContinuousOfHasSum₂` has underlying tempered distribution
+equal to the sum of the series {lean}`∑' j, (term j x y : 𝓢'(E, F))`. -/
 theorem hasSum_mkContinuousOfHasSum₂ (x : X) (y : Y) :
     HasSum (fun j ↦ (term j x y : 𝓢'(E, F)))
       (mkContinuousOfHasSum₂ term hC x y).toDistr :=
   (hC x y).choose_spec.1
 
-/-- Pointwise norm bound for `mkContinuousOfHasSum₂`. -/
+/-- Pointwise norm bound for {name}`mkContinuousOfHasSum₂`. -/
 theorem norm_mkContinuousOfHasSum₂_apply_le (x : X) (y : Y) :
     ‖mkContinuousOfHasSum₂ term hC x y‖ ≤ C * ‖x‖ * ‖y‖ :=
   (hC x y).choose_spec.2
 
-/-- Operator-norm bound for `mkContinuousOfHasSum₂`. -/
+/-- Operator-norm bound for {name}`mkContinuousOfHasSum₂`. -/
 theorem norm_mkContinuousOfHasSum₂_le (hC0 : 0 ≤ C) :
     ‖mkContinuousOfHasSum₂ term hC‖ ≤ C :=
   LinearMap.mkContinuous₂_norm_le _ hC0 _
@@ -928,9 +953,9 @@ section L2
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
 
-/-- **The blocks of an `L²` function.** If `u ∈ B^s_{2,q}` is an `L²` function `u₀`, its block
-`Δⱼ u` is the `L²` Fourier multiplier with any symbol `m` almost everywhere equal to `ψⱼ`, applied
-to `u₀`. -/
+/-- *The blocks of an $`L^2` function.* If $`u \in B^s_{2,q}` is an $`L^2` function {lean}`u₀`, its
+block $`\Delta_j u` is the $`L^2` Fourier multiplier with any symbol {lean}`m` almost everywhere
+equal to $`\psi_j`, applied to {lean}`u₀`. -/
 theorem block_eq_fourierMultiplierCLM {u : BesovSpace G φ s 2 q}
     {u₀ : Lp G 2 (volume : Measure E)} (hu : u.toDistr = u₀) {j : ℕ}
     {m : Lp ℂ ∞ (volume : Measure E)}

@@ -15,92 +15,98 @@ import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Analysis.SpecificLimits.DiscreteGronwall
 import TauCeti.Algebra.Order.Floor.Semifield
 public import TauCeti.MeasureTheory.Function.CurveAction.PiecewiseConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized minimizing movements
 
 De Giorgi's minimizing movement scheme approximates the gradient flow of an energy
-`φ : X → EReal` on an extended metric space by the implicit Euler scheme. For a time step `τ > 0`,
-a *minimizing movement sequence* `u` has each `u (n + 1)` in the resolvent `J_τ (u n)`, and its
-*piecewise constant interpolant* is `t ↦ u ⌈t / τ⌉₊`. A *generalized minimizing movement* starting
-at `x₀` is a pointwise limit of such interpolants along time steps `τ k → 0`, with initial points
-tending to `x₀` (`TauCeti.IsGeneralizedMinimizingMovement`). Convergence is taken for an
-auxiliary convergence `y_n ⇀ y` on `X`, given by filters `l y`, as in
-`TauCeti.moreauYosidaResolvent_nonempty`: in the Wasserstein space it is narrow convergence,
-for which bounded energy sublevels can be relatively compact (for instance over a proper
-underlying space) even though they are not relatively compact for the metric.
+$`\varphi : X \to \operatorname{EReal}` on an extended metric space by the implicit Euler scheme.
+For a time step $`\tau > 0`, a _minimizing movement sequence_ $`u` has each $`u(n + 1)` in the
+resolvent $`J_\tau(u(n))`, and its _piecewise constant interpolant_ is
+$`t \mapsto u \lceil t / \tau\rceil_+`. A _generalized minimizing movement_ starting at $`x_0` is a
+pointwise limit of such interpolants along time steps $`\tau k \to 0`, with initial points tending
+to $`x_0` ({forward}`TauCeti.IsGeneralizedMinimizingMovement`). Convergence is taken for an
+auxiliary convergence $`y_n \rightharpoonup y` on $`X`, given by filters $`l(y)`, as in
+{name}`TauCeti.moreauYosidaResolvent_nonempty`: in the Wasserstein space it is narrow convergence,
+for which bounded energy sublevels can be relatively compact (for instance over a proper underlying
+space) even though they are not relatively compact for the metric.
 
 This file proves that generalized minimizing movements exist, under the hypotheses of
-Ambrosio–Gigli–Savaré: coercivity of `φ`, lower semicontinuity, compactness of bounded sublevels
-for `⇀`, and joint lower semicontinuity of the distance for `⇀`. They start at `x₀` and are
-`1/2`-Hölder continuous on bounded time intervals.
+Ambrosio–Gigli–Savaré: coercivity of $`\varphi`, lower semicontinuity, compactness of bounded
+sublevels for $`\rightharpoonup`, and joint lower semicontinuity of the distance for
+$`\rightharpoonup`. They start at $`x_0` and are $`1/2`-Hölder continuous on bounded time intervals.
 
-The proof rests on estimates for a single minimizing movement sequence that are uniform in the
-time step. Summing the one-step energy estimates and applying the Cauchy–Schwarz inequality
-bounds the distance travelled in `n - m` steps by the energy dissipated:
-`d(u m, u n)² ≤ 2 (n - m) τ (φ (u m) - φ (u n))`. The energy is not assumed to be bounded below;
-coercivity, in the form `φ_{τ'}(u 0) = A > -∞`, bounds it below by `A - d(u 0, ·)² / (2τ')`. A
-discrete Gronwall argument (`TauCeti.sq_le_mul_one_add_div_pow_of_sq_le_mul_sub`) combines the
-two into `d(u 0, u n)² ≤ 2τ' (E - A) (1 + 8τ / τ')ⁿ` for `4τ ≤ τ'`, where `E = φ (u 0)`. Up to a
-time `T` this is at most `2τ' (E - A) exp (8 (T + τ) / τ')`, independently of `τ`
-(`TauCeti.one_add_mul_pow_ceil_div_le_exp`). Hence the
-interpolants are uniformly bounded, have energy at most `E`, and are asymptotically
-`1/2`-Hölder:
-`d(u ⌈s / τ⌉₊, u ⌈t / τ⌉₊)² ≤ 2 (t - s + τ) (E - A) (1 + exp (8 (t + τ) / τ'))`.
-The refined Arzelà–Ascoli theorem `TauCeti.tendsto_subseq_of_limsup_edist_le` then extracts a
+The proof rests on estimates for a single minimizing movement sequence that are uniform in the time
+step. Summing the one-step energy estimates and applying the Cauchy–Schwarz inequality bounds the
+distance travelled in $`n - m` steps by the energy dissipated:
+$`d(u m, u n)^2 \le 2 (n - m) \tau (\varphi (u m) - \varphi (u n))`. The energy is not assumed to be
+bounded below; coercivity, in the form $`\varphi_{\tau'}(u 0) = A > -\infty`, bounds it below by
+$`A - d(u 0, \cdot)^2 / (2\tau')`. A discrete Gronwall argument
+({name}`TauCeti.sq_le_mul_one_add_div_pow_of_sq_le_mul_sub`) combines the two into
+$`d(u 0, u n)^2 \le 2\tau' (E - A) (1 + 8\tau / \tau')^n` for $`4\tau \le \tau'`, where
+$`E = \varphi (u 0)`. Up to a time $`T` this is at most
+$`2\tau' (E - A) \exp (8 (T + \tau) / \tau')`, independently of $`\tau`
+({name}`TauCeti.one_add_mul_pow_ceil_div_le_exp`). Hence the interpolants are uniformly bounded,
+have energy at most $`E`, and are asymptotically $`1/2`-Hölder:
+$`d(u \lceil s / \tau\rceil_+, u \lceil t / \tau\rceil_+)^2 \le 2 (t - s + \tau) (E - A) (1 + \exp (8 (t + \tau) / \tau'))`.
+The refined Arzelà–Ascoli theorem {name}`TauCeti.tendsto_subseq_of_limsup_edist_le` then extracts a
 pointwise convergent subsequence.
 
 On a pseudometric space, the limit curves are more regular than Hölder continuous. The discrete
-energy estimate `φ (u N) + ∑_{n < N} d(u n, u (n + 1))² / (2τ) ≤ φ (u 0)` bounds the discrete
-`2`-action of the minimizing movement sequences, uniformly in the time step once their energies are
-bounded below up to time `T`, which coercivity guarantees even when the initial points vary. By the
-lower semicontinuity of the action along piecewise constant interpolants
-(`TauCeti.curveAction_le_liminf_sum_edist_rpow`), every limit curve `u` is absolutely continuous
-with finite `2`-action on each interval `[0, T]`, and the energy estimate passes to the limit:
-`φ (u T) + (1/2) ∫₀ᵀ |u'|² ≤ liminf_k φ (U k 0)`.
+energy estimate $`\varphi(u(N)) + \sum_{n < N} d(u(n), u(n + 1))^2 / (2\tau) \le \varphi(u(0))`
+bounds the discrete $`2`-action of the minimizing movement sequences, uniformly in the time step
+once their energies are bounded below up to time $`T`, which coercivity guarantees even when the
+initial points vary. By the lower semicontinuity of the action along piecewise constant interpolants
+({name}`TauCeti.curveAction_le_liminf_sum_edist_rpow`), every limit curve $`u` is absolutely
+continuous with finite $`2`-action on each interval $`[0, T]`, and the energy estimate passes to the
+limit: $`\varphi(u(T)) + \frac{1}{2} \int_0^T |u'|^2 \le \liminf_k \varphi(U(k, 0))`.
 
 The time steps are uniform, and the existence theorem starts every minimizing movement sequence
-at `x₀` itself. Ambrosio–Gigli–Savaré also allow nonuniform partitions of the time axis; the
+at $`x_0` itself. Ambrosio–Gigli–Savaré also allow nonuniform partitions of the time axis; the
 definition here allows approximating initial data, but not nonuniform partitions.
 
 ## Main definitions
 
-* `TauCeti.IsGeneralizedMinimizingMovement l φ x₀ u`: `u` is a generalized minimizing movement
-  for `φ` starting at `x₀`.
+* {forward_lean}`TauCeti.IsGeneralizedMinimizingMovement l φ x₀ u`: $`u` is a generalized
+  minimizing movement for $`\varphi` starting at $`x_0`.
 
 ## Main results
 
-* `TauCeti.apply_add_edist_sq_div_le_of_forall_mem_moreauYosidaResolvent`: the multi-step energy
-  estimate `φ (u n) + d(u m, u n)² / (2 (n - m) τ) ≤ φ (u m)`.
-* `TauCeti.edist_sq_le_of_forall_mem_moreauYosidaResolvent` and
-  `TauCeti.le_apply_of_forall_mem_moreauYosidaResolvent`: the a priori bounds on the distance
-  from the start and on the energy.
-* `TauCeti.edist_ceil_sq_le_of_forall_mem_moreauYosidaResolvent`: the Hölder estimate for the
-  piecewise constant interpolant.
-* `TauCeti.tendsto_subseq_of_forall_mem_moreauYosidaResolvent`: compactness of the piecewise
-  constant interpolants as the time step tends to `0`.
-* `TauCeti.IsGeneralizedMinimizingMovement.apply_zero`: a generalized minimizing movement starts
-  at its initial point.
-* `TauCeti.exists_isGeneralizedMinimizingMovement`: existence of generalized minimizing
-  movements, with `1/2`-Hölder continuity on bounded time intervals.
-* `TauCeti.exists_eventually_forall_le_apply_and_edist_le_of_forall_mem_moreauYosidaResolvent`:
+* {forward}`TauCeti.apply_add_edist_sq_div_le_of_forall_mem_moreauYosidaResolvent`: the multi-step
+  energy estimate $`\varphi (u n) + d(u m, u n)^2 / (2 (n - m) \tau) \le \varphi (u m)`.
+* {forward}`TauCeti.edist_sq_le_of_forall_mem_moreauYosidaResolvent` and
+  {forward}`TauCeti.le_apply_of_forall_mem_moreauYosidaResolvent`: the a priori bounds on the
+  distance from the start and on the energy.
+* {forward}`TauCeti.edist_ceil_sq_le_of_forall_mem_moreauYosidaResolvent`: the Hölder estimate for
+  the piecewise constant interpolant.
+* {forward}`TauCeti.tendsto_subseq_of_forall_mem_moreauYosidaResolvent`: compactness of the
+  piecewise constant interpolants as the time step tends to $`0`.
+* {forward}`TauCeti.IsGeneralizedMinimizingMovement.apply_zero`: a generalized minimizing movement
+  starts at its initial point.
+* {forward}`TauCeti.exists_isGeneralizedMinimizingMovement`: existence of generalized minimizing
+  movements, with $`1/2`-Hölder continuity on bounded time intervals.
+* {forward}`TauCeti.exists_eventually_forall_le_apply_and_edist_le_of_forall_mem_moreauYosidaResolvent`:
   a priori bounds on energies and distances, uniform along minimizing movement sequences whose
   initial points converge.
-* `TauCeti.absolutelyContinuousOnInterval_of_forall_mem_moreauYosidaResolvent` and
-  `TauCeti.apply_add_curveAction_div_le_liminf_of_forall_mem_moreauYosidaResolvent`: a limit of
-  piecewise constant interpolants of minimizing movements is absolutely continuous, and satisfies
-  the energy–action inequality.
-* `TauCeti.IsGeneralizedMinimizingMovement.absolutelyContinuousOnInterval`,
-  `TauCeti.IsGeneralizedMinimizingMovement.continuousOn` and
-  `TauCeti.IsGeneralizedMinimizingMovement.curveAction_ne_top`: generalized minimizing movements
-  are absolutely continuous, hence continuous on `[0, ∞)`, with locally finite `2`-action.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_of_forall_mem_moreauYosidaResolvent` and
+  {forward}`TauCeti.apply_add_curveAction_div_le_liminf_of_forall_mem_moreauYosidaResolvent`: a
+  limit of piecewise constant interpolants of minimizing movements is absolutely continuous, and
+  satisfies the energy–action inequality.
+* {forward}`TauCeti.IsGeneralizedMinimizingMovement.absolutelyContinuousOnInterval`,
+  {forward}`TauCeti.IsGeneralizedMinimizingMovement.continuousOn` and
+  {forward}`TauCeti.IsGeneralizedMinimizingMovement.curveAction_ne_top`: generalized minimizing
+  movements are absolutely continuous, hence continuous on $`[0, \infty)`, with locally finite
+  $`2`-action.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, Chapter 2 (Definition 2.0.6 and Section 2.2)
   and Chapter 3 (Sections 3.2 and 3.3).
-* E. De Giorgi, *New problems on minimizing movements*, in *Boundary Value Problems for Partial
+* E. De Giorgi, _New problems on minimizing movements_, in *Boundary Value Problems for Partial
   Differential Equations and Applications*, RMA Res. Notes Appl. Math. 29, Masson 1993, 81–98.
 -/
 
@@ -117,9 +123,9 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X] {φ : X → EReal} {τ τ' : ℝ≥0} {u : ℕ → X}
 
-/-- **Multi-step energy estimate.** Along a minimizing movement sequence with time step `τ`, the
-`n - m` steps from `u m` to `u n` lower the energy by at least the penalty
-`d(u m, u n)² / (2 (n - m) τ)` of a single step of length `(n - m) τ`. -/
+/-- *Multi-step energy estimate.* Along a minimizing movement sequence with time step {lean}`τ`, the
+$`n - m` steps from {lean}`u m` to {lean}`u n` lower the energy by at least the penalty
+$`d(u m, u n)^2 / (2 (n - m) \tau)` of a single step of length $`(n - m) \tau`. -/
 theorem apply_add_edist_sq_div_le_of_forall_mem_moreauYosidaResolvent
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) {m n : ℕ} (hmn : m ≤ n) :
     φ (u n) + (edist (u m) (u n) ^ 2 / (2 * ((n - m : ℕ) * τ)) : ℝ≥0∞) ≤ φ (u m) := by
@@ -152,9 +158,9 @@ theorem apply_add_edist_sq_div_le_of_forall_mem_moreauYosidaResolvent
         rw [ENNReal.mul_div_mul_left _ _ hN' (ENNReal.natCast_ne_top N), ENNReal.sum_div]
         simp [hd]
 
-/-- Along a minimizing movement sequence started at energy `E` with `φ_{τ'}(u 0) = A`, every
-point is at finite distance from the start and has real energy `e` with
-`2τ' (A - e) ≤ d(u 0, u n)²`. -/
+/-- Along a minimizing movement sequence started at energy {lean}`E` with
+$`\varphi_{\tau'}(u 0) = A`, every point is at finite distance from the start and has real energy
+$`e` with $`2\tau' (A - e) \le d(u 0, u n)^2`. -/
 private theorem forall_edist_ne_top_and_exists_eq
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) (hτ' : 0 < τ') {A E : ℝ}
     (hA : moreauYosida φ τ' (u 0) = A) (hE : φ (u 0) = E) (n : ℕ) :
@@ -184,8 +190,9 @@ private theorem forall_edist_ne_top_and_exists_eq
     (edist (u 0) (u n)).toReal ^ 2 / (2 * τ'))
   linarith
 
-/-- The a priori distance bound of `TauCeti.edist_sq_le_of_forall_mem_moreauYosidaResolvent`, in
-real numbers, together with the real energies along the sequence. -/
+/-- The a priori distance bound of
+{forward}`TauCeti.edist_sq_le_of_forall_mem_moreauYosidaResolvent`, in real numbers, together with
+the real energies along the sequence. -/
 private theorem toReal_edist_sq_le (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n))
     (hτ : 0 < τ) (hττ' : 4 * τ ≤ τ') {A E : ℝ} (hA : moreauYosida φ τ' (u 0) = A)
     (hE : φ (u 0) = E) (n : ℕ) :
@@ -215,11 +222,11 @@ private theorem toReal_edist_sq_le (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolv
       (2 * τ) ≤ e n - e (n + 1))
     linarith
 
-/-- **A priori distance bound for minimizing movements.** Let `u` be a minimizing movement
-sequence with time step `τ > 0`, started at energy `φ (u 0) = E`, and let `A = φ_{τ'}(u 0)` be
-finite for a time step `τ' ≥ 4τ`. Then after `n` steps
-`d(u 0, u n)² ≤ 2τ' (E - A) (1 + 8τ / τ')ⁿ`. For `nτ ≤ T` the right-hand side is at most
-`2τ' (E - A) exp (8T / τ')`, a bound independent of the time step. -/
+/-- *A priori distance bound for minimizing movements.* Let {lean}`u` be a minimizing movement
+sequence with time step $`\tau > 0`, started at energy {lean}`φ (u 0) = E`, and let
+$`A = \varphi_{\tau'}(u 0)` be finite for a time step $`\tau' \ge 4\tau`. Then after {lean}`n` steps
+$`d(u 0, u n)^2 \le 2\tau' (E - A) (1 + 8\tau / \tau')^n`. For $`n\tau \le T` the right-hand side is
+at most $`2\tau' (E - A) \exp (8T / \tau')`, a bound independent of the time step. -/
 theorem edist_sq_le_of_forall_mem_moreauYosidaResolvent
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) (hτ : 0 < τ) (hττ' : 4 * τ ≤ τ')
     {A E : ℝ} (hA : moreauYosida φ τ' (u 0) = A) (hE : φ (u 0) = E) (n : ℕ) :
@@ -228,9 +235,9 @@ theorem edist_sq_le_of_forall_mem_moreauYosidaResolvent
   rw [← ENNReal.ofReal_toReal (ENNReal.pow_ne_top hfin), ENNReal.toReal_pow]
   exact ENNReal.ofReal_le_ofReal h
 
-/-- **A priori energy bound for minimizing movements.** Under the hypotheses of
-`TauCeti.edist_sq_le_of_forall_mem_moreauYosidaResolvent`, the energy after `n` steps is at least
-`A - (E - A) (1 + 8τ / τ')ⁿ`. -/
+/-- *A priori energy bound for minimizing movements.* Under the hypotheses of
+{name}`TauCeti.edist_sq_le_of_forall_mem_moreauYosidaResolvent`, the energy after {lean}`n` steps is
+at least $`A - (E - A) (1 + 8\tau / \tau')^n`. -/
 theorem le_apply_of_forall_mem_moreauYosidaResolvent
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) (hτ : 0 < τ) (hττ' : 4 * τ ≤ τ')
     {A E : ℝ} (hA : moreauYosida φ τ' (u 0) = A) (hE : φ (u 0) = E) (n : ℕ) :
@@ -242,8 +249,9 @@ theorem le_apply_of_forall_mem_moreauYosidaResolvent
   nlinarith
 
 /-- The multi-step estimate of
-`TauCeti.apply_add_edist_sq_div_le_of_forall_mem_moreauYosidaResolvent` in real numbers:
-`d(u m, u n)² ≤ 2 (n - m) τ (φ (u m) - φ (u n))` when `m ≤ n` and the energies are real. -/
+{name}`TauCeti.apply_add_edist_sq_div_le_of_forall_mem_moreauYosidaResolvent` in real numbers:
+$`d(u m, u n)^2 \le 2 (n - m) \tau (\varphi (u m) - \varphi (u n))` when $`m \le n` and the energies
+are real. -/
 theorem toReal_edist_sq_le_mul_sub_of_forall_mem_moreauYosidaResolvent
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) {m n : ℕ} (hmn : m ≤ n)
     {em en : ℝ} (hem : φ (u m) = em) (hen : φ (u n) = en) :
@@ -276,11 +284,12 @@ theorem toReal_edist_sq_le_mul_sub_of_forall_mem_moreauYosidaResolvent
     (by linarith : (edist (u m) (u n)).toReal ^ 2 / (2 * ((n - m : ℕ) * τ)) ≤ em - en)
   linarith
 
-/-- **Hölder estimate for the piecewise constant interpolant.** Under the hypotheses of
-`TauCeti.edist_sq_le_of_forall_mem_moreauYosidaResolvent`, the piecewise constant interpolant
-`t ↦ u ⌈t / τ⌉₊` of a minimizing movement sequence satisfies, for `0 ≤ s ≤ t`,
-`d(u ⌈s / τ⌉₊, u ⌈t / τ⌉₊)² ≤ 2 (t - s + τ) (E - A) (1 + exp (8 (t + τ) / τ'))`.
-As `τ → 0` this becomes a `1/2`-Hölder bound on bounded time intervals. -/
+/-- *Hölder estimate for the piecewise constant interpolant.* Under the hypotheses of
+{name}`TauCeti.edist_sq_le_of_forall_mem_moreauYosidaResolvent`, the piecewise constant interpolant
+$`t \mapsto u \lceil t / \tau\rceil_+` of a minimizing movement sequence satisfies, for
+$`0 \le s \le t`,
+$`d(u \lceil s / \tau\rceil_+, u \lceil t / \tau\rceil_+)^2 \le 2 (t - s + \tau) (E - A) (1 + \exp (8 (t + \tau) / \tau'))`.
+As $`\tau \to 0` this becomes a $`1/2`-Hölder bound on bounded time intervals. -/
 theorem edist_ceil_sq_le_of_forall_mem_moreauYosidaResolvent
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) (hτ : 0 < τ) (hττ' : 4 * τ ≤ τ')
     {A E : ℝ} (hA : moreauYosida φ τ' (u 0) = A) (hE : φ (u 0) = E) {s t : ℝ} (hs : 0 ≤ s)
@@ -333,10 +342,11 @@ theorem edist_ceil_sq_le_of_forall_mem_moreauYosidaResolvent
     _ ≤ 2 * (t - s + τ) * ((E - A) * (1 + Real.exp (8 * (t + τ) / τ'))) := by gcongr
     _ = _ := by ring
 
-/-- **A priori energy and distance bounds for one minimizing movement sequence.** If
-`A ≤ φ_{τ'}(u 0)` and `φ (u 0) ≤ S` for real numbers `A` and `S` with `0 < τ` and `4τ ≤ τ'`, then
-up to the step `⌈T / τ⌉₊` the energy is at least `A - (S - A) B` and the distance from `u 0` is at
-most `(2τ' (S - A) B) ^ (1 / 2)`, where `B = exp (8 (T + τ') / τ')` does not depend on `τ`. -/
+/-- *A priori energy and distance bounds for one minimizing movement sequence.* If
+$`A \le \varphi_{\tau'}(u 0)` and {lean}`φ (u 0) ≤ S` for real numbers {lean}`A` and {lean}`S` with
+$`0 < \tau` and $`4\tau \le \tau'`, then up to the step $`\lceil T / \tau\rceil_+` the energy is at
+least $`A - (S - A) B` and the distance from {lean}`u 0` is at most $`(2\tau' (S - A) B)^{1 / 2}`,
+where $`B = \exp (8 (T + \tau') / \tau')` does not depend on {lean}`τ`. -/
 theorem le_apply_and_edist_le_of_forall_mem_moreauYosidaResolvent
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) (hτ : 0 < τ) (hττ' : 4 * τ ≤ τ')
     {A S : ℝ} (hA : (A : EReal) ≤ moreauYosida φ τ' (u 0)) (hS : φ (u 0) ≤ S) {T : ℝ}
@@ -384,11 +394,12 @@ theorem le_apply_and_edist_le_of_forall_mem_moreauYosidaResolvent
     have : 0 ≤ 2 * (τ' : ℝ) := by positivity
     nlinarith
 
-/-- **Uniform a priori bounds for minimizing movements.** Let `φ` be coercive, `φ_{τ₀}(x₁) > -∞`,
-and let `U k` be minimizing movement sequences with time steps `τ k → 0`, whose initial points tend
-to a point `x₀` at finite distance from `x₁` with energies at most a real number `S`. Then for all
-but finitely many `k`, up to the step `⌈T / τ k⌉₊` the energies along `U k` are bounded below by
-one real number `L`, and the points of `U k` lie within one finite distance `R` of `x₀`. -/
+/-- *Uniform a priori bounds for minimizing movements.* Let {lean}`φ` be coercive,
+$`\varphi_{\tau_0}(x_1) > -\infty`, and let $`U(k)` be minimizing movement sequences with time steps
+$`\tau k \to 0`, whose initial points tend to a point {lean}`x₀` at finite distance from {lean}`x₁`
+with energies at most a real number {lean}`S`. Then for all but finitely many $`k`, up to the step
+$`\lceil T / \tau k\rceil_+` the energies along $`U(k)` are bounded below by one real number $`L`,
+and the points of $`U(k)` lie within one finite distance $`R` of {lean}`x₀`. -/
 theorem exists_eventually_forall_le_apply_and_edist_le_of_forall_mem_moreauYosidaResolvent
     {τ₀ : ℝ≥0} (hτ₀ : 0 < τ₀) {x₁ : X} (h₀ : moreauYosida φ τ₀ x₁ ≠ ⊥) {x₀ : X}
     (hx₀ : edist x₀ x₁ ≠ ⊤) {τ : ℕ → ℝ≥0} (hτ : ∀ k, 0 < τ k) (hτ0 : Tendsto τ atTop (𝓝 0))
@@ -440,9 +451,9 @@ theorem exists_eventually_forall_le_apply_and_edist_le_of_forall_mem_moreauYosid
   rw [edist_comm]
   exact hk1
 
-/-- A priori bounds for the interpolant of one minimizing movement sequence at time `t ≥ 0`: the
-energy is at most `E`, and the distance from `u 0` is at most `(2 τ' (E - A) B) ^ (1 / 2)`, where
-`B` bounds `exp (8 (t + τ) / τ')`. -/
+/-- A priori bounds for the interpolant of one minimizing movement sequence at time $`t \ge 0`: the
+energy is at most {lean}`E`, and the distance from {lean}`u 0` is at most
+$`(2 \tau' (E - A) B)^{1 / 2}`, where {lean}`B` bounds $`\exp (8 (t + \tau) / \tau')`. -/
 private theorem apply_le_and_edist_le_rpow_of_forall_mem_moreauYosidaResolvent
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) (hτ : 0 < τ) (hττ' : 4 * τ ≤ τ')
     {A E : ℝ} (hA : moreauYosida φ τ' (u 0) = A) (hE : φ (u 0) = E) (hEA : 0 ≤ E - A)
@@ -464,8 +475,8 @@ private theorem apply_le_and_edist_le_rpow_of_forall_mem_moreauYosidaResolvent
     exact this.trans hB
 
 /-- The a priori Hölder-type bound for the interpolant of one minimizing movement sequence:
-`d(u ⌈s / τ⌉₊, u ⌈t / τ⌉₊) ≤ (2 (t - s + τ) (E - A) (1 + B)) ^ (1 / 2)` for `0 ≤ s ≤ t`, where
-`B` bounds `exp (8 (t + τ) / τ')`. -/
+$`d(u \lceil s / \tau\rceil_+, u \lceil t / \tau\rceil_+) \le (2 (t - s + \tau) (E - A) (1 + B))^{1 / 2}`
+for $`0 \le s \le t`, where {lean}`B` bounds $`\exp (8 (t + \tau) / \tau')`. -/
 private theorem edist_ceil_le_rpow_of_forall_mem_moreauYosidaResolvent
     (hu : ∀ n, u (n + 1) ∈ moreauYosidaResolvent φ τ (u n)) (hτ : 0 < τ) (hττ' : 4 * τ ≤ τ')
     {A E : ℝ} (hA : moreauYosida φ τ' (u 0) = A) (hE : φ (u 0) = E) (hEA : 0 ≤ E - A)
@@ -480,10 +491,10 @@ private theorem edist_ceil_le_rpow_of_forall_mem_moreauYosidaResolvent
   exact mul_le_mul_of_nonneg_left (by linarith)
     (mul_nonneg (mul_nonneg zero_le_two this) hEA)
 
-/-- The interpolants `t ↦ U k ⌈t / τ k⌉₊` of minimizing movement sequences with time steps
-`τ k → 0` satisfy, for `0 ≤ s ≤ t`, the asymptotic Hölder bound
-`limsup d(U k ⌈s / τ k⌉₊, U k ⌈t / τ k⌉₊) ≤ (2 (t - s) (E - A) (1 + B)) ^ (1 / 2)`, where `B`
-bounds `exp (8 (t + τ k) / τ')` for all `k`. -/
+/-- The interpolants $`t \mapsto U k \lceil t / \tau k\rceil_+` of minimizing movement sequences
+with time steps $`\tau k \to 0` satisfy, for $`0 \le s \le t`, the asymptotic Hölder bound
+$`\limsup d(U k \lceil s / \tau k\rceil_+, U k \lceil t / \tau k\rceil_+) \le (2 (t - s) (E - A) (1 + B))^{1 / 2}`,
+where {lean}`B` bounds $`\exp (8 (t + \tau k) / \tau')` for all $`k`. -/
 private theorem limsup_edist_ceil_le_rpow_of_forall_mem_moreauYosidaResolvent
     {τ : ℕ → ℝ≥0} {U : ℕ → ℕ → X} (hτ : ∀ k, 0 < τ k) (hττ' : ∀ k, 4 * τ k ≤ τ')
     (hτ0 : Tendsto τ atTop (𝓝 0)) (hU : ∀ k n, U k (n + 1) ∈ moreauYosidaResolvent φ (τ k) (U k n))
@@ -511,13 +522,14 @@ section Definition
 
 variable {X : Type*} [PseudoEMetricSpace X]
 
-/-- A curve `u` is a *generalized minimizing movement* for the energy `φ` starting at `x₀`, with
-respect to the auxiliary convergence given by the filters `l y`, if it is the pointwise limit of
-piecewise constant interpolants of minimizing movement sequences along time steps tending to `0`:
-there are time steps `τ k > 0` with `τ k → 0` and sequences `U k` in which each `U k (n + 1)` is a
-resolvent step of time `τ k` from `U k n`, whose initial points tend to `x₀` with bounded energy,
-such that `U k ⌈t / τ k⌉₊ ⇀ u t` for every time `t ≥ 0`. The values of `u` at negative times play
-no role. -/
+/-- A curve {lean}`u` is a _generalized minimizing movement_ for the energy {lean}`φ` starting at
+{lean}`x₀`, with respect to the auxiliary convergence given by the filters $`l(y)`, if it is the
+pointwise limit of piecewise constant interpolants of minimizing movement sequences along time steps
+tending to $`0`: there are time steps $`\tau k > 0` with $`\tau k \to 0` and sequences $`U(k)` in
+which each $`U(k, n + 1)` is a resolvent step of time $`\tau k` from $`U(k, n)`, whose initial
+points tend to {lean}`x₀` with bounded energy, such that
+$`U(k, \lceil t / \tau(k)\rceil_+) \rightharpoonup u(t)` for every time $`t \ge 0`. The values of
+{lean}`u` at negative times play no role. -/
 def IsGeneralizedMinimizingMovement (l : X → Filter X) (φ : X → EReal) (x₀ : X) (u : ℝ → X) :
     Prop :=
   ∃ (τ : ℕ → ℝ≥0) (U : ℕ → ℕ → X), (∀ k, 0 < τ k) ∧ Tendsto τ atTop (𝓝 0) ∧
@@ -556,14 +568,16 @@ theorem IsGeneralizedMinimizingMovement.apply_zero (hl : ∀ y, pure y ≤ l y)
   rw [h3.liminf_eq] at h2
   exact edist_le_zero.1 h2
 
-/-- **Compactness of minimizing movements** (Ambrosio–Gigli–Savaré, Section 3.3). Let `l y` be
-the filter of an auxiliary convergence `y_n ⇀ y` for which the distance is jointly sequentially
-lower semicontinuous, and in which every sequence of finite diameter with energies bounded above
-by a real number has a `⇀`-convergent subsequence. Let `U k` be minimizing movement sequences
-from `x₀` with time steps `τ k → 0`, where `4 τ k ≤ τ'` and both `E = φ x₀` and `A = φ_{τ'}(x₀)`
-are real. Then a subsequence of the piecewise constant interpolants `t ↦ U k ⌈t / τ k⌉₊`
-converges pointwise on `[0, ∞)` to a curve `u` with
-`d(u s, u t)² ≤ 2 (t - s) (E - A) (1 + exp (8 (t + τ') / τ'))` for `0 ≤ s ≤ t`. -/
+/-- *Compactness of minimizing movements* (Ambrosio–Gigli–Savaré, Section 3.3). Let $`l(y)` be the
+filter of an auxiliary convergence $`y_n \rightharpoonup y` for which the distance is jointly
+sequentially lower semicontinuous, and in which every sequence of finite diameter with energies
+bounded above by a real number has a $`\rightharpoonup`-convergent subsequence. Let $`U(k)` be
+minimizing movement sequences from {lean}`x₀` with time steps $`\tau k \to 0`, where
+$`4 \tau k \le \tau'` and both {lean}`E = φ x₀` and $`A = \varphi_{\tau'}(x_0)` are real. Then a
+subsequence of the piecewise constant interpolants $`t \mapsto U k \lceil t / \tau k\rceil_+`
+converges pointwise on $`[0, \infty)` to a curve $`u` with
+$`d(u s, u t)^2 \le 2 (t - s) (E - A) (1 + \exp (8 (t + \tau') / \tau'))` for $`0 \le s \le t`.
+-/
 theorem tendsto_subseq_of_forall_mem_moreauYosidaResolvent
     (hd : ∀ ⦃v w : ℕ → X⦄ ⦃y z : X⦄, Tendsto v atTop (l y) → Tendsto w atTop (l z) →
       edist y z ≤ liminf (fun n ↦ edist (v n) (w n)) atTop)
@@ -628,18 +642,20 @@ theorem tendsto_subseq_of_forall_mem_moreauYosidaResolvent
     rw [← ENNReal.rpow_two]
     exact (ENNReal.le_rpow_inv_iff two_pos).1 h
 
-/-- **Existence of generalized minimizing movements** (Ambrosio–Gigli–Savaré, Section 2.2).
-Let `l y` be the filter of an auxiliary convergence `y_n ⇀ y` on an extended metric space `X`,
-possibly weaker than that of the metric, such that
+/-- *Existence of generalized minimizing movements* (Ambrosio–Gigli–Savaré, Section 2.2). Let
+$`l(y)` be the filter of an auxiliary convergence $`y_n \rightharpoonup y` on an extended metric
+space {lean}`X`, possibly weaker than that of the metric, such that
 
 * constant sequences converge, and the distance is jointly sequentially lower semicontinuous;
-* `φ` is sequentially lower semicontinuous for `⇀` along sequences of finite diameter;
-* every sequence of finite diameter along which `φ` is bounded above by a real number has a
-  `⇀`-convergent subsequence;
+* {lean}`φ` is sequentially lower semicontinuous for $`\rightharpoonup` along sequences of finite
+  diameter;
+* every sequence of finite diameter along which {lean}`φ` is bounded above by a real number has a
+  $`\rightharpoonup`-convergent subsequence;
 
-and let `φ` be coercive: `φ_{τ₀}(x₁) > -∞` for some `τ₀ > 0`. Then from every point `x₀` of finite
-energy at finite distance from `x₁` starts a generalized minimizing movement `u`, with `u 0 = x₀`,
-which is `1/2`-Hölder continuous on every bounded time interval `[0, T]`. -/
+and let {lean}`φ` be coercive: $`\varphi_{\tau_0}(x_1) > -\infty` for some $`\tau_0 > 0`. Then from
+every point {lean}`x₀` of finite energy at finite distance from {lean}`x₁` starts a generalized
+minimizing movement $`u`, with $`u 0 = x_0`, which is $`1/2`-Hölder continuous on every bounded time
+interval $`[0, T]`. -/
 theorem exists_isGeneralizedMinimizingMovement (hl : ∀ y, pure y ≤ l y)
     (hd : ∀ ⦃v w : ℕ → X⦄ ⦃y z : X⦄, Tendsto v atTop (l y) → Tendsto w atTop (l z) →
       edist y z ≤ liminf (fun n ↦ edist (v n) (w n)) atTop)
@@ -706,15 +722,16 @@ variable {X : Type*} [PseudoMetricSpace X] {φ : X → EReal} {l : X → Filter 
   {x₁ x₀ : X}
   {τ : ℕ → ℝ≥0} {U : ℕ → ℕ → X} {S : ℝ} {u : ℝ → X} {T : ℝ}
 
-/-- The discrete `2`-action of a minimizing movement step is twice its penalty. -/
+/-- The discrete $`2`-action of a minimizing movement step is twice its penalty. -/
 private lemma edist_rpow_two_div_rpow_eq (d : ℝ≥0∞) (τ : ℝ≥0) :
     d ^ (2 : ℝ) / (τ : ℝ≥0∞) ^ ((2 : ℝ) - 1) = 2 * (d ^ 2 / (2 * τ)) := by
   rw [ENNReal.rpow_two, show (2 : ℝ) - 1 = 1 by norm_num, ENNReal.rpow_one, ← mul_div_assoc,
     ENNReal.mul_div_mul_left _ _ two_ne_zero ENNReal.ofNat_ne_top]
 
 /-- Under the hypotheses of
-`TauCeti.exists_eventually_forall_le_apply_and_edist_le_of_forall_mem_moreauYosidaResolvent`, the
-discrete `2`-actions of the minimizing movement sequences up to time `T` have finite lower limit.
+{name}`TauCeti.exists_eventually_forall_le_apply_and_edist_le_of_forall_mem_moreauYosidaResolvent`,
+the discrete $`2`-actions of the minimizing movement sequences up to time {lean}`T` have finite
+lower limit.
 -/
 private lemma liminf_sum_edist_rpow_ne_top (hτ₀ : 0 < τ₀) (h₀ : moreauYosida φ τ₀ x₁ ≠ ⊥)
     (hτ : ∀ k, 0 < τ k) (hτ0 : Tendsto τ atTop (𝓝 0))
@@ -742,13 +759,14 @@ private lemma liminf_sum_edist_rpow_ne_top (hτ₀ : 0 < τ₀) (h₀ : moreauYo
   rw [← ENNReal.ofReal_toReal hP]
   exact ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- **Absolute continuity of limits of minimizing movements** (Ambrosio–Gigli–Savaré, Section 3.3).
-Let `l y` be the filter of an auxiliary convergence `y_n ⇀ y` for which the distance is jointly
-sequentially lower semicontinuous, let `φ` be coercive, `φ_{τ₀}(x₁) > -∞`, and let `U k` be
-minimizing movement sequences with time steps `τ k → 0`, whose initial points tend to `x₀` with
-energies bounded above by a real number. If the piecewise constant interpolants
-`t ↦ U k ⌈t / τ k⌉₊` converge to `u` pointwise on `[0, T]` for `⇀`, then `u` is absolutely
-continuous on `[0, T]`. -/
+/-- *Absolute continuity of limits of minimizing movements* (Ambrosio–Gigli–Savaré, Section 3.3).
+Let $`l(y)` be the filter of an auxiliary convergence $`y_n \rightharpoonup y` for which the
+distance is jointly sequentially lower semicontinuous, let {lean}`φ` be coercive,
+$`\varphi_{\tau_0}(x_1) > -\infty`, and let $`U(k)` be minimizing movement sequences with time steps
+$`\tau k \to 0`, whose initial points tend to {lean}`x₀` with energies bounded above by a real
+number. If the piecewise constant interpolants $`t \mapsto U k \lceil t / \tau k\rceil_+` converge
+to {lean}`u` pointwise on $`[0, T]` for $`\rightharpoonup`, then {lean}`u` is absolutely continuous
+on $`[0, T]`. -/
 theorem absolutelyContinuousOnInterval_of_forall_mem_moreauYosidaResolvent
     (hd : ∀ ⦃v w : ℕ → X⦄ ⦃y z : X⦄, Tendsto v atTop (l y) → Tendsto w atTop (l z) →
       edist y z ≤ liminf (fun n ↦ edist (v n) (w n)) atTop)
@@ -762,11 +780,13 @@ theorem absolutelyContinuousOnInterval_of_forall_mem_moreauYosidaResolvent
     (fun s hs t ht ↦ hd (hu s hs) (hu t ht))
     (liminf_sum_edist_rpow_ne_top hτ₀ h₀ hτ hτ0 hU hU0 hS hT)
 
-/-- **Energy–action inequality for limits of minimizing movements.** Under the hypotheses of
-`TauCeti.absolutelyContinuousOnInterval_of_forall_mem_moreauYosidaResolvent`, if moreover `φ` is
-sequentially lower semicontinuous for `⇀` along sequences of finite diameter, then the limit curve
-`u` satisfies `φ (u T) + (1/2) ∫₀ᵀ |u'|² ≤ liminf_k φ (U k 0)`, the continuous counterpart of the
-discrete energy estimate `φ (U k N) + ∑_{n < N} d(U k n, U k (n + 1))² / (2 τ k) ≤ φ (U k 0)`. -/
+/-- *Energy–action inequality for limits of minimizing movements.* Under the hypotheses of
+{name}`TauCeti.absolutelyContinuousOnInterval_of_forall_mem_moreauYosidaResolvent`, if moreover
+{lean}`φ` is sequentially lower semicontinuous for $`\rightharpoonup` along sequences of finite
+diameter, then the limit curve {lean}`u` satisfies
+$`\varphi(u(T)) + \frac{1}{2} \int_0^T |u'|^2 \le \liminf_k \varphi(U(k, 0))`, the continuous
+counterpart of the discrete energy estimate
+$`\varphi(U(k, N)) + \sum_{n < N} d(U(k, n), U(k, n + 1))^2 / (2 \tau(k)) \le \varphi(U(k, 0))`. -/
 theorem apply_add_curveAction_div_le_liminf_of_forall_mem_moreauYosidaResolvent
     (hd : ∀ ⦃v w : ℕ → X⦄ ⦃y z : X⦄, Tendsto v atTop (l y) → Tendsto w atTop (l z) →
       edist y z ≤ liminf (fun n ↦ edist (v n) (w n)) atTop)
@@ -811,10 +831,10 @@ theorem apply_add_curveAction_div_le_liminf_of_forall_mem_moreauYosidaResolvent
     _ ≤ liminf (fun k ↦ φ (U k 0)) atTop := liminf_le_liminf (Eventually.of_forall fun k ↦
         apply_add_sum_le_of_forall_mem_moreauYosidaResolvent (hU k) (N k))
 
-/-- **Generalized minimizing movements are absolutely continuous.** If the distance is jointly
-sequentially lower semicontinuous for the auxiliary convergence `⇀` and `φ` is coercive,
-`φ_{τ₀}(x₁) > -∞`, then every generalized minimizing movement `u` is absolutely continuous on every
-interval `[0, T]`. -/
+/-- *Generalized minimizing movements are absolutely continuous.* If the distance is jointly
+sequentially lower semicontinuous for the auxiliary convergence $`\rightharpoonup` and {lean}`φ` is
+coercive, $`\varphi_{\tau_0}(x_1) > -\infty`, then every generalized minimizing movement {lean}`u`
+is absolutely continuous on every interval $`[0, T]`. -/
 theorem IsGeneralizedMinimizingMovement.absolutelyContinuousOnInterval
     (hd : ∀ ⦃v w : ℕ → X⦄ ⦃y z : X⦄, Tendsto v atTop (l y) → Tendsto w atTop (l z) →
       edist y z ≤ liminf (fun n ↦ edist (v n) (w n)) atTop)
@@ -825,9 +845,9 @@ theorem IsGeneralizedMinimizingMovement.absolutelyContinuousOnInterval
   exact absolutelyContinuousOnInterval_of_forall_mem_moreauYosidaResolvent hd hτ₀ h₀ hτ hτ0 hU
     hU0 hS (fun t ht ↦ hconv t ht.1) hT
 
-/-- **Generalized minimizing movements are continuous.** Under the hypotheses of
-`TauCeti.IsGeneralizedMinimizingMovement.absolutelyContinuousOnInterval`, a generalized minimizing
-movement is continuous on `[0, ∞)`. -/
+/-- *Generalized minimizing movements are continuous.* Under the hypotheses of
+{name}`TauCeti.IsGeneralizedMinimizingMovement.absolutelyContinuousOnInterval`, a generalized
+minimizing movement is continuous on $`[0, \infty)`. -/
 theorem IsGeneralizedMinimizingMovement.continuousOn
     (hd : ∀ ⦃v w : ℕ → X⦄ ⦃y z : X⦄, Tendsto v atTop (l y) → Tendsto w atTop (l z) →
       edist y z ≤ liminf (fun n ↦ edist (v n) (w n)) atTop)
@@ -843,9 +863,9 @@ theorem IsGeneralizedMinimizingMovement.continuousOn
   rw [← Ici_inter_Iic]
   exact inter_mem_nhdsWithin _ (Iic_mem_nhds (by linarith))
 
-/-- **Generalized minimizing movements have locally finite `2`-action.** Under the hypotheses of
-`TauCeti.IsGeneralizedMinimizingMovement.absolutelyContinuousOnInterval`, the action
-`∫₀ᵀ |u'|²` of a generalized minimizing movement `u` is finite for every `T`. -/
+/-- *Generalized minimizing movements have locally finite $`2`-action.* Under the hypotheses of
+{name}`TauCeti.IsGeneralizedMinimizingMovement.absolutelyContinuousOnInterval`, the action
+$`\int_0^T |u'|^2` of a generalized minimizing movement {lean}`u` is finite for every {lean}`T`. -/
 theorem IsGeneralizedMinimizingMovement.curveAction_ne_top
     (hd : ∀ ⦃v w : ℕ → X⦄ ⦃y z : X⦄, Tendsto v atTop (l y) → Tendsto w atTop (l z) →
       edist y z ≤ liminf (fun n ↦ edist (v n) (w n)) atTop)

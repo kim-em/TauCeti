@@ -10,47 +10,49 @@ import TauCeti.Algebra.Algebra.Spectrum
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Resolvent
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral flow under a fractional linear change of operator
 
-Let `k` be a real number and `T` a self-adjoint operator on a real or complex Hilbert space with
-`1 + k T` invertible, that is, with `1 + k x ≠ 0` on the spectrum of `T`
-(`spectrum.isUnit_one_add_smul_iff`). The operator `T (1 + k T)⁻¹` is the image of `T`
-under the fractional linear function `x ↦ x / (1 + k x)`
-(`IsSelfAdjoint.cfc_div_one_add_mul`). This function fixes `0`, has derivative `1` there, and is
-increasing on each interval avoiding its pole
-`-1 / k`. So an eigenvalue of `T` crossing `0` upwards becomes an eigenvalue of `T (1 + k T)⁻¹`
-crossing `0` upwards, and a continuous path `A` of self-adjoint Fredholm operators along which
-`1 + k A` stays invertible has the same spectral flow as the path `A (1 + k A)⁻¹`
-(`TauCeti.spectralFlow_mul_ringInverse_one_add_smul`).
+Let $`k` be a real number and $`T` a self-adjoint operator on a real or complex Hilbert space with
+$`1 + k T` invertible, that is, with $`1 + k x \ne 0` on the spectrum of $`T`
+({name}`spectrum.isUnit_one_add_smul_iff`). The operator $`T (1 + k T)^{-1}` is the image of $`T`
+under the fractional linear function $`x \mapsto x / (1 + k x)`
+({name}`IsSelfAdjoint.cfc_div_one_add_mul`). This function fixes $`0`, has derivative $`1` there,
+and is increasing on each interval avoiding its pole $`-1 / k`. So an eigenvalue of $`T` crossing
+$`0` upwards becomes an eigenvalue of $`T (1 + k T)^{-1}` crossing $`0` upwards, and a continuous
+path $`A` of self-adjoint Fredholm operators along which $`1 + k A` stays invertible has the same
+spectral flow as the path $`A (1 + k A)^{-1}`
+({forward}`TauCeti.spectralFlow_mul_ringInverse_one_add_smul`).
 
-Such changes of operator relate the bounded transforms `c A (c - A)⁻¹` of an unbounded
-self-adjoint operator `A` at different real shifts `c`, which have the eigenvalues `c λ / (c - λ)`
-for the eigenvalues `λ` of `A`: the transform at `c'` is the transform at `c` composed with
-`x ↦ x / (1 + k x)` for `k = (c' - c) / (c c')`.
+Such changes of operator relate the bounded transforms $`c A (c - A)^{-1}` of an unbounded
+self-adjoint operator $`A` at different real shifts $`c`, which have the eigenvalues
+$`c \lambda / (c - \lambda)` for the eigenvalues $`\lambda` of $`A`: the transform at $`c'` is the
+transform at $`c` composed with $`x \mapsto x / (1 + k x)` for $`k = (c' - c) / (c c')`.
 
-The proof compares local counts of eigenvalues. For `0 < c'` with `k c' < 1`, the function
-`x ↦ x / (1 + k x)` maps the points of `[0, c' / (1 - k c')]` onto `[0, c']` and no other point of
-the real line off its pole into `[0, c']`. So at a spectral cut `c'` of `T (1 + k T)⁻¹`, its
-spectral projection for `[0, c']` is the spectral projection of `T` for `[0, c' / (1 - k c')]`. For
-a smaller cut `c` of `T`, the latter differs from the count of eigenvalues of `T` in `[0, c]` by the
-rank of the spectral projection for `(c, c' / (1 - k c')]`, which is locally constant along the
-path. Thus
-both paths have local counts which change alike, and
-`TauCeti.spectralFlow_eq_of_forall_exists_isSpectralCutOn` compares their spectral flows.
+The proof compares local counts of eigenvalues. For $`0 < c'` with $`k c' < 1`, the function
+$`x \mapsto x / (1 + k x)` maps the points of $`[0, c' / (1 - k c')]` onto $`[0, c']` and no other
+point of the real line off its pole into $`[0, c']`. So at a spectral cut $`c'` of
+$`T (1 + k T)^{-1}`, its spectral projection for $`[0, c']` is the spectral projection of $`T` for
+$`[0, c' / (1 - k c')]`. For a smaller cut $`c` of $`T`, the latter differs from the count of
+eigenvalues of $`T` in $`[0, c]` by the rank of the spectral projection for $`(c, c' / (1 - k c')]`,
+which is locally constant along the path. Thus both paths have local counts which change alike, and
+{name}`TauCeti.spectralFlow_eq_of_forall_exists_isSpectralCutOn` compares their spectral flows.
 
 ## Main results
 
-* `TauCeti.spectralFlow_mul_ringInverse_one_add_smul`: the spectral flow of `A (1 + k A)⁻¹` is that
-  of `A`.
+* {forward}`TauCeti.spectralFlow_mul_ringInverse_one_add_smul`: the spectral flow of
+  $`A (1 + k A)^{-1}` is that of $`A`.
 
 ## References
 
-* J. Phillips, *Self-adjoint Fredholm operators and spectral flow*, Canad. Math. Bull. **39**
+* J. Phillips, _Self-adjoint Fredholm operators and spectral flow_, Canad. Math. Bull. *39*
   (1996), 460--467.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33.
 -/
 
 public section
@@ -64,8 +66,8 @@ namespace TauCeti
 
 /-! ### The preimage of a small interval -/
 
-/-- For `k c < 1`, the fractional linear function `x ↦ x / (1 + k x)` sends a point
-`x` off its pole into `[0, c]` exactly when `x ∈ [0, c / (1 - k c)]`. -/
+/-- For {lean}`k * c < 1`, the fractional linear function $`x \mapsto x / (1 + k x)` sends a point
+{lean}`x` off its pole into $`[0, c]` exactly when $`x \in [0, c / (1 - k c)]`. -/
 private theorem div_one_add_mul_mem_Icc_iff {k c x : ℝ} (hkc : k * c < 1)
     (hx : 1 + k * x ≠ 0) : x / (1 + k * x) ∈ Icc 0 c ↔ x ∈ Icc 0 (c / (1 - k * c)) := by
   have hd : 0 < 1 - k * c := by linarith
@@ -89,8 +91,8 @@ private theorem div_one_add_mul_mem_Icc_iff {k c x : ℝ} (hkc : k * c < 1)
   · rw [div_le_iff₀ hpos, le_div_iff₀ hpos]
     constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> nlinarith
 
-/-- The fractional linear function `x ↦ x / (1 + k x)` sends `c / (1 - k c)` to `c` when
-`k c ≠ 1`. -/
+/-- The fractional linear function $`x \mapsto x / (1 + k x)` sends {lean}`c / (1 - k * c)` to
+{lean}`c` when $`k c \ne 1`. -/
 private theorem div_one_add_mul_div_one_sub_mul {k c : ℝ} (hkc : k * c ≠ 1) :
     c / (1 - k * c) / (1 + k * (c / (1 - k * c))) = c := by
   have hd : 1 - k * c ≠ 0 := sub_ne_zero.2 hkc.symm
@@ -103,9 +105,9 @@ private theorem div_one_add_mul_div_one_sub_mul {k c : ℝ} (hkc : k * c ≠ 1) 
 
 variable [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)] {T : H →L[𝕜] H} {k c c' : ℝ}
 
-/-- At a spectral cut `c'` of `T (1 + k T)⁻¹` with `k c' < 1`, the spectral projection of
-`T (1 + k T)⁻¹` for `[0, c']` is the spectral projection of `T` for `[0, c' / (1 - k c')]`, and
-`c' / (1 - k c')` is not in the spectrum of `T`. -/
+/-- At a spectral cut {lean}`c'` of $`T (1 + k T)^{-1}` with $`k c' < 1`, the spectral projection of
+$`T (1 + k T)^{-1}` for $`[0, c']` is the spectral projection of {lean}`T` for
+$`[0, c' / (1 - k c')]`, and {lean}`c' / (1 - k * c')` is not in the spectrum of {lean}`T`. -/
 private theorem cfc_indicator_Icc_mul_ringInverse_one_add_smul (hT : IsSelfAdjoint T)
     (hk : IsUnit (1 + k • T)) (hc' : 0 < c') (hkc : k * c' < 1)
     (h₁ : -c' ∉ spectrum ℝ (T * Ring.inverse (1 + k • T)))
@@ -139,9 +141,9 @@ private theorem cfc_indicator_Icc_mul_ringInverse_one_add_smul (hT : IsSelfAdjoi
 variable {A : ℝ → H →L[𝕜] H} {a b : ℝ}
 
 omit [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)] in
-/-- Along a continuous path `A` of self-adjoint Fredholm operators on a set `s` with `1 + k A`
-invertible, the path `A (1 + k A)⁻¹` is again a continuous path of self-adjoint Fredholm
-operators. -/
+/-- Along a continuous path {lean}`A` of self-adjoint Fredholm operators on a set {lean}`s` with
+$`1 + k A` invertible, the path $`A (1 + k A)^{-1}` is again a continuous path of self-adjoint
+Fredholm operators. -/
 private theorem mul_ringInverse_one_add_smul_regular {s : Set ℝ} (hA : ContinuousOn A s)
     (hsa : ∀ t ∈ s, IsSelfAdjoint (A t)) (hF : ∀ t ∈ s, (A t).IsFredholm)
     (hk : ∀ t ∈ s, IsUnit (1 + k • A t)) :
@@ -160,10 +162,10 @@ private theorem mul_ringInverse_one_add_smul_regular {s : Set ℝ} (hA : Continu
     rw [← hu, Ring.inverse_unit, ContinuousLinearMap.mul_def]
     exact (hF t ht).comp (ContinuousLinearMap.isInvertible_iff_isUnit.2 u⁻¹.isUnit).isFredholm
 
-/-- **Spectral flow under a fractional linear change of operator.** Let `A` be a continuous path of
-self-adjoint Fredholm operators on `[a, b]` and `k` a real number with `1 + k A t` invertible for
-every `t ∈ [a, b]`. Then the path `A (1 + k A)⁻¹`, the image of `A` under `x ↦ x / (1 + k x)`, has
-the same spectral flow as `A`. -/
+/-- *Spectral flow under a fractional linear change of operator.* Let {lean}`A` be a continuous path
+of self-adjoint Fredholm operators on $`[a, b]` and {lean}`k` a real number with $`1 + k A(t)`
+invertible for every $`t \in [a, b]`. Then the path $`A (1 + k A)^{-1}`, the image of {lean}`A`
+under $`x \mapsto x / (1 + k x)`, has the same spectral flow as {lean}`A`. -/
 theorem spectralFlow_mul_ringInverse_one_add_smul (hab : a ≤ b) (hA : ContinuousOn A (Icc a b))
     (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t)) (hF : ∀ t ∈ Icc a b, (A t).IsFredholm)
     (hk : ∀ t ∈ Icc a b, IsUnit (1 + k • A t)) :

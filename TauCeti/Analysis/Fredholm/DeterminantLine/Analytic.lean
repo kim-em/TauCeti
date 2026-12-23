@@ -15,11 +15,13 @@ set_option doc.verso true
 /-!
 # The determinant line bundle of Fredholm operators is analytic
 
-The determinant lines `det (ker T) ⊗ (det (F ⧸ range T))^*` of the Fredholm operators
-`T : E →L[𝕜] F` form a vector bundle `TauCeti.FredholmDetLine 𝕜 E F` over the space of Fredholm
-operators, whose local trivializations are the kernel charts of finite stabilizations
+The determinant lines $`\det(\ker T) \otimes (\det(F / \operatorname{range} T))^*` of the Fredholm
+operators $`T`, continuous $`\mathbb{k}`-linear maps from $`E` to $`F`, form a vector bundle
+{forward}`TauCeti.FredholmDetLine` of 𝕜, E and F over the space of Fredholm operators, whose local
+trivializations are the kernel charts of finite stabilizations
 ({module}`TauCeti.Analysis.Fredholm.DeterminantLine.Bundle`). The space of Fredholm operators is an
-open subset of `E →L[𝕜] F`, hence an analytic manifold
+open subset of the space $`E \to_{L[\mathbb{k}]} F` of continuous linear maps, hence an analytic
+manifold
 ({module}`TauCeti.Analysis.Fredholm.Manifold`). This file shows that the determinant line bundle is
 an analytic ($`C^{\omega}`) vector bundle over it, and so a $`C^n` vector bundle for every $`n`
 ({forward}`TauCeti.FredholmDetLine.contMDiffVectorBundle`).
@@ -36,10 +38,11 @@ prebundle of kernel charts has analytic coordinate changes
 {name}`VectorPrebundle.contMDiffVectorBundle` makes the determinant line bundle an analytic vector
 bundle.
 
-Consequently the determinant line bundle of a $`C^n` family of Fredholm operators
-`T : M → E →L[𝕜] F` on a manifold $`M`, the pullback along {name}`TauCeti.fredholmContMDiffMap`, is
-a $`C^n` line bundle over $`M` (`ContMDiffVectorBundle.pullback`): the determinant line bundle has
-the regularity of the family.
+Consequently the determinant line bundle of a $`C^n` family of Fredholm operators $`T`, a map from
+$`M` to the continuous $`\mathbb{k}`-linear maps from $`E` to $`F`, on a manifold $`M`, the pullback
+along {name}`TauCeti.fredholmContMDiffMap`, is a $`C^n` line bundle over $`M`
+({name (scope := "Mathlib.Geometry.Manifold.VectorBundle.Pullback")}`ContMDiffVectorBundle.pullback`):
+the determinant line bundle has the regularity of the family.
 
 ## Main results
 

@@ -21,79 +21,87 @@ import TauCeti.Topology.Baire.Lindelof
 import TauCeti.Topology.Constructions.SumProd
 import TauCeti.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Baire.CompleteMetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sard--Smale theorem
 
-A **Fredholm map** between Banach spaces is one whose Fréchet derivative is a Fredholm operator at
+A *Fredholm map* between Banach spaces is one whose Fréchet derivative is a Fredholm operator at
 every point. Sard's theorem fails outright in infinite dimensions -- there is no Haar measure to
 be null for, and the critical values of a smooth map on a Hilbert space can be everything -- but
 Smale observed that a Fredholm map is finite-dimensional in the only direction that matters, and
 that the finite-dimensional theorem therefore survives with "measure zero" replaced by "meagre":
 
-> **Sard--Smale.** The critical values of a sufficiently smooth Fredholm map on an open subset of
+> *Sard--Smale.* The critical values of a sufficiently smooth Fredholm map on an open subset of
 > a separable Banach space are meagre, so its regular values are residual, and in particular
 > dense.
 
 This file proves that, in the local form
-`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints` first and then in the
-global forms `TauCeti.isMeagre_image_criticalPoints_of_isFredholm` and
-`TauCeti.dense_compl_image_criticalPoints_of_isFredholm`. The local form needs no separability;
-the global ones apply on any Lindelöf subset of the domain, since their proof covers that subset
-by countably many of the local neighbourhoods. In particular, every subset of a separable Banach
-space satisfies this covering assumption; the subset need not be open.
+{forward}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints` first and then in
+the global forms {forward}`TauCeti.isMeagre_image_criticalPoints_of_isFredholm` and
+{forward}`TauCeti.dense_compl_image_criticalPoints_of_isFredholm`. The local form needs no
+separability; the global ones apply on any Lindelöf subset of the domain, since their proof covers
+that subset by countably many of the local neighbourhoods. In particular, every subset of a
+separable Banach space satisfies this covering assumption; the subset need not be open.
 
 ## The proof
 
 The two halves of the local statement are proved from the two halves of the substrate already in
 place over the linear Fredholm theory.
 
-*Empty interior* comes from the Lyapunov--Schmidt normal form of
-`TauCeti.Analysis.Fredholm.NormalForm.Basic`. In the normal-form chart `Φ` at a point `a`, the map
-reads `y ↦ y.1 + q y` where the **obstruction** `q` takes values in the finite-dimensional
-complement `pkg.decCodom.X₀` of the range; the first coordinate is therefore free, and the
-derivative at `Φ.symm y` is surjective exactly when the derivative of the *slice*
-`z ↦ q (y.1, z)` is, a map between the two finite-dimensional spaces `pkg.decDom.X₀ = ker` and
-`pkg.decCodom.X₀ = coker`. Finite-dimensional Morse--Sard
-(`TauCeti.interior_image_criticalPoints_eq_empty`) applies to each slice, so the image of the
-critical set meets every fibre of the product `pkg.decCodom.X₁ × pkg.decCodom.X₀` in a set with
-empty interior. A set whose vertical fibres all have empty interior has empty
-interior, because an interior point would supply a whole box; this is where the infinite
-dimension of the first factor is harmless.
+_Empty interior_ comes from the Lyapunov--Schmidt normal form of
+{module}`TauCeti.Analysis.Fredholm.NormalForm.Basic`. In the normal-form chart $`\Phi` at a point
+$`a`, the map reads $`y \mapsto y_1 + q(y)` where the *obstruction* $`q` takes values in the
+finite-dimensional complement $`X_0` of the range in the codomain decomposition
+{name}`ContinuousLinearMap.FredholmPackage.decCodom`; the first coordinate is therefore free, and
+the derivative at $`\Phi^{-1}(y)` is surjective exactly when the derivative of the _slice_
+$`z \mapsto q(y_1, z)` is, a map between the two finite-dimensional spaces $`X_0 = \ker` (of the
+domain decomposition {name}`ContinuousLinearMap.FredholmPackage.decDom`) and
+$`X_0 = \operatorname{coker}` (of the codomain decomposition
+{name}`ContinuousLinearMap.FredholmPackage.decCodom`). Finite-dimensional Morse--Sard
+({name}`TauCeti.interior_image_criticalPoints_eq_empty`) applies to each slice, so the image of the
+critical set meets every fibre of the product $`X_1 \times X_0` of the codomain decomposition
+{name}`ContinuousLinearMap.FredholmPackage.decCodom` in a set with empty interior. A set whose
+vertical fibres all have empty interior has empty interior, because an interior point would supply a
+whole box; this is where the infinite dimension of the first factor is harmless.
 
-*Closedness* comes from Smale's local properness lemma in `TauCeti.Analysis.Fredholm.Proper`: on a
-small closed ball `N` the preimage of a compact set is compact, and the critical locus is
-relatively closed there -- again read off the slice, whose target is finite dimensional, where
-`TauCeti.isOpen_setOf_surjective` applies. A convergent sequence of critical values then has its
-sources in a compact set, and a subsequential limit produces the missing critical point. Without
-this half only density, not residuality, would follow, since a countable union of sets with empty
-interior need not be meagre.
+_Closedness_ comes from Smale's local properness lemma in
+{module}`TauCeti.Analysis.Fredholm.Proper`: on a small closed ball $`N` the preimage of a compact
+set is compact, and the critical locus is relatively closed there -- again read off the slice, whose
+target is finite dimensional, where {name}`TauCeti.isOpen_setOf_surjective` applies. A convergent
+sequence of critical values then has its sources in a compact set, and a subsequential limit
+produces the missing critical point. Without this half only density, not residuality, would follow,
+since a countable union of sets with empty interior need not be meagre.
 
 The global statement follows by covering: countably many of these balls cover a Lindelöf subset
 of the domain, and a countable union of closed nowhere dense sets is meagre. Density of the
-regular values is then the Baire category theorem. The `CompleteSpace F` assumption supplies
-both the Baire instance and the local properness used above to prove closedness.
+regular values is then the Baire category theorem. The assumption that the codomain $`F` is
+complete ({name}`CompleteSpace`) supplies both the Baire instance and the local properness used
+above to prove closedness.
 
 The regularity threshold is inherited from the finite-dimensional theorem applied to the slices,
-maps from a space of dimension `dim ker` to one of dimension `dim coker`. The Morse--Sard theorem
-`TauCeti.interior_image_criticalPoints_eq_empty` holds for them at Sard's regularity
-`k > max (dim ker - dim coker, 0)`, which is Smale's threshold `k > max (index, 0)`.
+maps from a space of dimension $`\dim \ker` to one of dimension $`\dim \operatorname{coker}`. The
+Morse--Sard theorem {name}`TauCeti.interior_image_criticalPoints_eq_empty` holds for them at Sard's
+regularity $`k > \max(\dim \ker - \dim \operatorname{coker}, 0)`, which is Smale's threshold
+$`k > \max(\operatorname{index}, 0)`.
 
 ## Main results
 
-* `TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints`: the local form -- inside
-  any neighbourhood of a point with Fredholm derivative there is a neighbourhood whose critical
-  values are closed and nowhere dense.
-* `TauCeti.isMeagre_image_criticalPoints_of_isFredholm`: **the Sard--Smale theorem**, at Smale's
-  regularity `k > max (index, 0)`.
-* `TauCeti.dense_compl_image_criticalPoints_of_isFredholm`: the regular values of a Fredholm map
-  are dense, the form transversality arguments consume.
+* {forward}`TauCeti.exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints`: the local form --
+  inside any neighbourhood of a point with Fredholm derivative there is a neighbourhood whose
+  critical values are closed and nowhere dense.
+* {forward}`TauCeti.isMeagre_image_criticalPoints_of_isFredholm`: *the Sard--Smale theorem*, at
+  Smale's regularity $`k > \max(\operatorname{index}, 0)`.
+* {forward}`TauCeti.dense_compl_image_criticalPoints_of_isFredholm`: the regular values of a
+  Fredholm map are dense, the form transversality arguments consume.
 
 ## References
 
-* S. Smale, *An infinite dimensional version of Sard's theorem*, Amer. J. Math. 87 (1965),
+* S. Smale, _An infinite dimensional version of Sard's theorem_, Amer. J. Math. 87 (1965),
   861--866.
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix A.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix A.
 -/
 
 public section
@@ -112,9 +120,9 @@ section Local
 variable [CompleteSpace E] [CompleteSpace F] {T : E →L[ℝ] F} {f : E → F} {a : E}
 
 omit [CompleteSpace F] in
-/-- **Lyapunov--Schmidt reduction of regularity.** At a point of the normal-form chart where the
+/-- *Lyapunov--Schmidt reduction of regularity.* At a point of the normal-form chart where the
 chart, the obstruction and the map itself are all differentiable and the chart has invertible
-derivative, the derivative of `f` is surjective exactly when the derivative of the
+derivative, the derivative of {lean}`f` is surjective exactly when the derivative of the
 finite-dimensional obstruction slice is. -/
 private theorem surjective_fderiv_iff_slice (pkg : ContinuousLinearMap.FredholmPackage T)
     (hT : HasStrictFDerivAt f T a)
@@ -170,10 +178,11 @@ private theorem surjective_fderiv_iff_slice (pkg : ContinuousLinearMap.FredholmP
       D.surjective_fst_prod_iff
 
 omit [CompleteSpace F] in
-/-- On a set `V` of normal-form coordinates on which the obstruction is `C^k`, with
-`k > dim ker - dim coker`, the image under `f` of the critical points whose chart image lies in
-`V` has empty interior. This is the finite-dimensional Morse--Sard theorem
-`TauCeti.interior_image_criticalPoints_eq_empty` applied fibrewise to the obstruction slices. -/
+/-- On a set {lean}`V` of normal-form coordinates on which the obstruction is $`C^k`, with
+$`k > \dim \ker - \dim \operatorname{coker}`, the image under {lean}`f` of the critical points whose
+chart image lies in {lean}`V` has empty interior. This is the finite-dimensional Morse--Sard theorem
+{name}`TauCeti.interior_image_criticalPoints_eq_empty` applied fibrewise to the obstruction slices.
+-/
 private theorem interior_image_inter_not_surjective_eq_empty
     (pkg : ContinuousLinearMap.FredholmPackage T) (hT : HasStrictFDerivAt f T a) {k : ℕ}
     (hk : finrank ℝ T.ker - finrank ℝ (F ⧸ T.range) + 1 ≤ k)
@@ -241,8 +250,8 @@ private theorem interior_image_inter_not_surjective_eq_empty
   exact Set.eq_empty_of_subset_empty (h1 ▸ interior_mono himg)
 
 omit [CompleteSpace F] in
-/-- On an open set `V` of normal-form coordinates on which the obstruction is `C^k`, the regular
-points of `f` whose chart image lies in `V` form an open set. -/
+/-- On an open set {lean}`V` of normal-form coordinates on which the obstruction is $`C^k`, the
+regular points of {lean}`f` whose chart image lies in {lean}`V` form an open set. -/
 private theorem isOpen_inter_setOf_surjective_fderiv
     (pkg : ContinuousLinearMap.FredholmPackage T) (hT : HasStrictFDerivAt f T a) {k : ℕ}
     (hk : 1 ≤ k) {V : Set (pkg.decCodom.X₁ × pkg.decDom.X₀)} (hVopen : IsOpen V)
@@ -302,11 +311,11 @@ private theorem isOpen_inter_setOf_surjective_fderiv
   rw [heq]
   exact hNopen.inter (Φ.isOpen_inter_preimage hWopen)
 
-/-- **Sard--Smale, locally, on an open set.** Let `N` be an open set around a point `a` where `f` is
-strictly differentiable with Fredholm derivative, such that `f` is continuous on `N`, the regular
-points in `N` form an open set and the image of the critical points in `N` has empty interior. Then
-inside any neighbourhood `U` of `a` there is a neighbourhood on which the critical values form a
-closed nowhere dense set. -/
+/-- *Sard--Smale, locally, on an open set.* Let {lean}`N` be an open set around a point {lean}`a`
+where {lean}`f` is strictly differentiable with Fredholm derivative, such that {lean}`f` is
+continuous on {lean}`N`, the regular points in {lean}`N` form an open set and the image of the
+critical points in {lean}`N` has empty interior. Then inside any neighbourhood {lean}`U` of
+{lean}`a` there is a neighbourhood on which the critical values form a closed nowhere dense set. -/
 private theorem exists_mem_nhds_isClosed_isNowhereDense_image_of_isOpen
     (hT : HasStrictFDerivAt f T a) (hFred : T.IsFredholm) {N U : Set E} (hNopen : IsOpen N)
     (haN : a ∈ N) (hU : U ∈ 𝓝 a) (hcont : ∀ x ∈ N, ContinuousAt f x)
@@ -344,19 +353,19 @@ private theorem exists_mem_nhds_isClosed_isNowhereDense_image_of_isOpen
   exact interior_mono (Set.image_mono
     (Set.inter_subset_inter (fun z hz ↦ (hN'ball hz).1) (subset_refl _)))
 
-/-- **Sard--Smale, locally.** Near a point where the derivative of `f` is a Fredholm operator of
-index `i`, and `f` is `C^k` with `k > max (i, 0)`, there is a neighbourhood, inside any
-prescribed neighbourhood `U` of the point, on which the critical values form a closed nowhere
-dense set. The neighbourhood can be confined to `U`, a region on which `f` is known to be the map
-of interest.
+/-- *Sard--Smale, locally.* Near a point where the derivative of {lean}`f` is a Fredholm operator of
+index $`i`, and {lean}`f` is $`C^k` with $`k > \max (i, 0)`, there is a neighbourhood, inside any
+prescribed neighbourhood {lean}`U` of the point, on which the critical values form a closed nowhere
+dense set. The neighbourhood can be confined to {lean}`U`, a region on which {lean}`f` is known to
+be the map of interest.
 
 Completeness of the target enters through Smale's local properness lemma, which supplies the
 compactness used to prove that the local critical-value image is closed.
 
 This is Smale's regularity threshold. The obstruction slices of the normal form are maps from a
-space of dimension `dim ker` to one of dimension `dim coker`, whose difference is `i`, so the
-finite-dimensional Morse--Sard theorem `TauCeti.interior_image_criticalPoints_eq_empty` applies to
-them at this regularity. -/
+space of dimension $`\dim \ker` to one of dimension $`\dim \operatorname{coker}`, whose difference
+is $`i`, so the finite-dimensional Morse--Sard theorem
+{name}`TauCeti.interior_image_criticalPoints_eq_empty` applies to them at this regularity. -/
 theorem exists_mem_nhds_isClosed_isNowhereDense_image_criticalPoints
     {f : E → F} {a : E} {U : Set E} {n : ℕ∞ω} (hf : ContDiffAt ℝ n f a)
     (hFred : (fderiv ℝ f a).IsFredholm)
@@ -418,17 +427,17 @@ section Global
 
 variable [CompleteSpace E] [CompleteSpace F] {U : Set E} [LindelofSpace U] {f : E → F}
 
-/-- **The Sard--Smale theorem.** Let `f` be a Fredholm map on a Lindelöf subset `U` of a Banach
-space, which at each point `x` of `U` has derivative of index `i x` and is `C^k` with
-`k > max (i x, 0)`. Then the critical values taken on `U` form a meagre set. The subset need not
-be open; smoothness is assumed at each of its points in the ambient space. Every subset of a
-separable Banach space is Lindelöf.
+/-- *The Sard--Smale theorem.* Let {lean}`f` be a Fredholm map on a Lindelöf subset {lean}`U` of a
+Banach space, which at each point $`x` of {lean}`U` has derivative of index $`i(x)` and is $`C^k`
+with $`k > \max(i(x), 0)`. Then the critical values taken on {lean}`U` form a meagre set. The subset
+need not be open; smoothness is assumed at each of its points in the ambient space. Every subset of
+a separable Banach space is Lindelöf.
 
 Sard's theorem itself is false in infinite dimensions, and "measure zero" has no meaning there;
 what survives is that the Fredholm condition confines the failure of regularity to a
 finite-dimensional direction, in which the finite-dimensional theorem applies fibrewise. The
-regularity threshold is Smale's; in negative index, where the regular fibres are empty, `C¹`
-suffices, and `n = ∞` needs no side condition. -/
+regularity threshold is Smale's; in negative index, where the regular fibres are empty, $`C^1`
+suffices, and $`n = \infty` needs no side condition. -/
 theorem isMeagre_image_criticalPoints_of_isFredholm {n : ℕ∞ω}
     (hf : ∀ x ∈ U, ContDiffAt ℝ n f x) (hFred : ∀ x ∈ U, (fderiv ℝ f x).IsFredholm)
     (hn : ∀ x ∈ U, (((fderiv ℝ f x).index.toNat + 1 : ℕ) : ℕ∞ω) ≤ n) :
@@ -439,9 +448,9 @@ theorem isMeagre_image_criticalPoints_of_isFredholm {n : ℕ∞ω}
     (hf x hx) (hFred x hx) (hn x hx) (U := univ) Filter.univ_mem
   exact ⟨N, hN, hNnd.isMeagre⟩
 
-/-- **Sard--Smale**, in the form transversality arguments consume: the regular values of a
-Fredholm map restricted to a Lindelöf subset are dense, being the complement of a meagre set in a
-Baire space. The hypotheses are those of `TauCeti.isMeagre_image_criticalPoints_of_isFredholm`. -/
+/-- *Sard--Smale*, in the form transversality arguments consume: the regular values of a Fredholm
+map restricted to a Lindelöf subset are dense, being the complement of a meagre set in a Baire
+space. The hypotheses are those of {name}`TauCeti.isMeagre_image_criticalPoints_of_isFredholm`. -/
 theorem dense_compl_image_criticalPoints_of_isFredholm {n : ℕ∞ω}
     (hf : ∀ x ∈ U, ContDiffAt ℝ n f x) (hFred : ∀ x ∈ U, (fderiv ℝ f x).IsFredholm)
     (hn : ∀ x ∈ U, (((fderiv ℝ f x).index.toNat + 1 : ℕ) : ℕ∞ω) ≤ n) :

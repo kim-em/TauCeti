@@ -13,46 +13,56 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.Inverse
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unitary
 import TauCeti.RepresentationTheory.DiscreteSeries.MaximalCompact
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign-block action on polynomial Fock vectors
 
-A signed unitary matrix that does not mix the two signs is unitary for the ordinary metric.
-Its Weil action on polynomial Fock vectors is thus inverse substitution in the holomorphic
-coordinates, times the vacuum multiplier. In particular it preserves the finite-dimensional
-subspace of vectors of any fixed homogeneous degree, also for the determinant-twisted
-matrix action. These subspaces are used in compact stabilizer averaging for theta integrals,
-as in `New.Exchange.centreCoeff_eq_zero_of_not_representedBy` in lsernau/grh-lean (`72fead1`,
-`New/Determinant/Exchange/NegativeIndices.lean`).
+A signed unitary matrix that does not mix the two signs is unitary for the ordinary metric. Its Weil
+action on polynomial Fock vectors is thus inverse substitution in the holomorphic coordinates, times
+the vacuum multiplier. In particular it preserves the finite-dimensional subspace of vectors of any
+fixed homogeneous degree, also for the determinant-twisted matrix action. These subspaces are used
+in compact stabilizer averaging for theta integrals, as in the source's lemma on the vanishing of
+centre coefficients that are not represented in lsernau/grh-lean (commit 72fead1,
+[New/Determinant/Exchange/NegativeIndices.lean][NegativeIndices]).
 
-For a pair `(g, h)` of signed unitary matrices that do not mix their signs, the
-determinant-twisted pair action on matrix Fock space (`TauCeti.Fock.pairWeil`) sends the
-polynomial vector `v_P` to `c • v_{P′}`, where `c` is a product of powers of the determinants of
-the sign blocks of `g` and `h` and `P′` is an explicit linear substitution of `P`
-(`TauCeti.Fock.pairWeil_polyVector_of_signBlocks`).
+For a pair $`(g, h)` of signed unitary matrices that do not mix their signs, the determinant-twisted
+pair action on matrix Fock space ({name}`TauCeti.Fock.pairWeil`) sends the polynomial vector $`v_P`
+to $`c \cdot v_{P'}`, where $`c` is a product of powers of the determinants of the sign blocks of
+$`g` and $`h` and $`P'` is an explicit linear substitution of $`P`
+({forward}`TauCeti.Fock.pairWeil_polyVector_of_signBlocks`).
 
 ## Attribution
 
-`TauCeti.Fock.multiplier_pairHom_of_signBlocks` and
-`TauCeti.Fock.pairWeil_polyVector_of_signBlocks` are adapted from
-`New.Fock.realMultiplier_of_mem_blockDiagAlg`, `New.Fock.realWeil_polyVector_of_mem_blockDiagAlg`
-and `New.realPairWeil_polyVector` in `src/Lib/Weil/DualPair/WeilAction.lean` of the community
-Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
-`bc0e48a9c6`, Apache 2.0; it descends from https://github.com/lsernau/grh-lean). There the
-multiplier of the pair is computed through the inverse of the Kronecker product; here it is the
-determinant of the negative block of a Kronecker product whose right factor does not mix signs
-(`TauCeti.Fock.det_negBlock_kronecker_of_signBlocks`), and the action of a single element that
-does not mix signs is `TauCeti.Fock.weilRep_polyVector_of_signBlocks`. The source splits
-determinants into sign blocks with `New.det_eq_prod_principalMinor`; here this is Mathlib's
-`Matrix.BlockTriangular.det_fintype`.
+{forward}`TauCeti.Fock.multiplier_pairHom_of_signBlocks` and
+{forward}`TauCeti.Fock.pairWeil_polyVector_of_signBlocks` are adapted from the source's lemma
+computing the real multiplier of an element of the block diagonal algebra, the source's lemma
+computing the real Weil action of an element of the block diagonal algebra on polynomial vectors and
+the source's lemma computing the real pair Weil action on polynomial vectors in
+[src/Lib/Weil/DualPair/WeilAction.lean][WeilAction] of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). There the multiplier of the pair is computed through the
+inverse of the Kronecker product; here it is the determinant of the negative block of a Kronecker
+product whose right factor does not mix signs
+({name}`TauCeti.Fock.det_negBlock_kronecker_of_signBlocks`), and the action of a single element that
+does not mix signs is {forward}`TauCeti.Fock.weilRep_polyVector_of_signBlocks`. The source splits
+determinants into sign blocks with the source's lemma writing a determinant as a product of
+principal minors; here this is Mathlib's {name}`Matrix.BlockTriangular.det_fintype`.
 
 ## References
 
 For the polynomial Fock model and the classical compact Weil action, see:
 
-* M. Kashiwara, M. Vergne, *On the Segal–Shale–Weil representations and harmonic polynomials*,
+* M. Kashiwara, M. Vergne, _On the Segal–Shale–Weil representations and harmonic polynomials_,
   Invent. Math. 44 (1978), 1–48.
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535–552.
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535–552.
+
+[WeilAction]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/WeilAction.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[NegativeIndices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean
 -/
 
 public section
@@ -121,7 +131,7 @@ theorem weilRep_polyVector_of_signBlocks (g : unitaryGroup ε)
       simp only [polyVector_apply, smul_eval, eval_linearSubst, mul_assoc]
 
 variable (ε) in
-/-- The subspace of Fock vectors whose polynomial is homogeneous of degree `d`. -/
+/-- The subspace of Fock vectors whose polynomial is homogeneous of degree {lean}`d`. -/
 noncomputable def homogeneousPolyVectors (d : ℕ) : Submodule ℂ (FockSpace ε) :=
   (homogeneousSubmodule ι ℂ d).map (polyVector ε)
 
@@ -129,7 +139,8 @@ noncomputable def homogeneousPolyVectors (d : ℕ) : Submodule ℂ (FockSpace ε
 theorem homogeneousPolyVectors_def (d : ℕ) :
     homogeneousPolyVectors ε d = (homogeneousSubmodule ι ℂ d).map (polyVector ε) := (rfl)
 
-/-- Membership means that the vector is the image of a homogeneous polynomial of degree `d`. -/
+/-- Membership means that the vector is the image of a homogeneous polynomial of degree {lean}`d`.
+-/
 theorem mem_homogeneousPolyVectors_iff {d : ℕ} {v : FockSpace ε} :
     v ∈ homogeneousPolyVectors ε d ↔ ∃ P : MvPolynomial ι ℂ, P.IsHomogeneous d ∧
       polyVector ε P = v := by
@@ -162,8 +173,8 @@ theorem weilRep_mem_homogeneousPolyVectors_of_signBlocks (g : unitaryGroup ε)
 
 /-! ### Sign blocks -/
 
-/-- For `g ∈ U(ε)` not mixing the signs of `ε`, each block `g|_σ` of sign `σ` is a unitary
-matrix, so the conjugate of its determinant is its inverse. -/
+/-- For $`g \in U(\varepsilon)` not mixing the signs of {lean}`ε`, each block $`g|_{\sigma}` of sign
+{lean}`σ` is a unitary matrix, so the conjugate of its determinant is its inverse. -/
 theorem conj_det_toSquareBlock_of_signBlocks (g : unitaryGroup ε)
     (hg : ∀ i j, ε i ≠ ε j → ((g : GL ι ℂ) : Matrix ι ι ℂ) i j = 0) (σ : ℤˣ) :
     conj (((g : GL ι ℂ) : Matrix ι ι ℂ).toSquareBlock ε σ).det =
@@ -185,7 +196,8 @@ section Pair
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] {ε' : κ → ℤˣ}
 
-/-- If `g` and `h` do not mix their signs, neither does `x ↦ g x h⁻¹` on matrix entries. -/
+/-- If {lean}`g` and {lean}`h` do not mix their signs, neither does $`x \mapsto g x h^{-1}` on
+matrix entries. -/
 theorem pairHom_apply_eq_zero_of_signBlocks (g : unitaryGroup ε) (h : unitaryGroup ε')
     (hg : ∀ i j, ε i ≠ ε j → ((g : GL ι ℂ) : Matrix ι ι ℂ) i j = 0)
     (hh : ∀ i j, ε' i ≠ ε' j → ((h : GL κ ℂ) : Matrix κ κ ℂ) i j = 0) (i j : ι × κ)
@@ -208,8 +220,8 @@ theorem pairHom_apply_eq_zero_of_signBlocks (g : unitaryGroup ε) (h : unitaryGr
 end Pair
 
 /-- The determinant-twisted action of a pair on matrix Fock space preserves homogeneous degree
-when neither factor mixes its two signs, with arbitrary determinant twists. For `h = 1` it is the
-statement for row elements in `U(p) × U(q)` block form. -/
+when neither factor mixes its two signs, with arbitrary determinant twists. For $`h = 1` it is the
+statement for row elements in $`U(p) \times U(q)` block form. -/
 theorem pairWeil_mem_homogeneousPolyVectors_of_signBlocks
     {κ : Type*} [Fintype κ] [DecidableEq κ] {ε' : κ → ℤˣ} (γ γ' : ℤ) (g : unitaryGroup ε)
     (h : unitaryGroup ε')
@@ -228,9 +240,10 @@ section PolyVector
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] {ε' : κ → ℤˣ}
 
-/-- If `g ∈ U(ε)` and `h ∈ U(ε')` do not mix their signs, the Fock multiplier of `x ↦ g x h⁻¹`
-is `∏_σ det(g|_σ)^{-#{c : ε' c = -σ}} * det(h|_σ)^{#{r : ε r = -σ}}`, where `M|_σ` is the block
-of sign `σ`. -/
+/-- If $`g \in U(\varepsilon)` and $`h \in U(\varepsilon')` do not mix their signs, the Fock
+multiplier of $`x \mapsto g x h^{-1}` is
+$`\prod_{\sigma} \det(g|_{\sigma})^{-\#\{c : \varepsilon'(c) = -\sigma\}} \cdot \det(h|_{\sigma})^{\#\{r : \varepsilon(r) = -\sigma\}}`,
+where $`M|_{\sigma}` is the block of sign $`\sigma`. -/
 theorem multiplier_pairHom_of_signBlocks (g : unitaryGroup ε) (h : unitaryGroup ε')
     (hg : ∀ i j, ε i ≠ ε j → ((g : GL ι ℂ) : Matrix ι ι ℂ) i j = 0)
     (hh : ∀ i j, ε' i ≠ ε' j → ((h : GL κ ℂ) : Matrix κ κ ℂ) i j = 0) :
@@ -259,9 +272,10 @@ theorem multiplier_pairHom_of_signBlocks (g : unitaryGroup ε) (h : unitaryGroup
   congr 1
   exact Fintype.prod_equiv (Equiv.neg ℤˣ) _ _ fun σ ↦ by simp [G]
 
-/-- If `g ∈ U(ε)` and `h ∈ U(ε')` do not mix their signs, the determinant twist times the Fock
-multiplier of `x ↦ g x h⁻¹` is
-`∏_σ det(g|_σ)^(γ - #{c : ε' c = -σ}) * det(h|_σ)^(γ' + #{r : ε r = -σ})`. -/
+/-- If $`g \in U(\varepsilon)` and $`h \in U(\varepsilon')` do not mix their signs, the determinant
+twist times the Fock multiplier of $`x \mapsto g x h^{-1}` is
+$`\prod_{\sigma} \det(g|_{\sigma})^{\gamma - \#\{c : \varepsilon'(c) = -\sigma\}} \cdot \det(h|_{\sigma})^{\gamma' + \#\{r : \varepsilon(r) = -\sigma\}}`.
+-/
 theorem pairCharacter_mul_multiplier_pairHom_of_signBlocks (γ γ' : ℤ) (g : unitaryGroup ε)
     (h : unitaryGroup ε')
     (hg : ∀ i j, ε i ≠ ε j → ((g : GL ι ℂ) : Matrix ι ι ℂ) i j = 0)
@@ -282,9 +296,10 @@ theorem pairCharacter_mul_multiplier_pairHom_of_signBlocks (γ γ' : ℤ) (g : u
     zpow_natCast, inv_pow]
   ring
 
-/-- If `g ∈ U(ε)` and `h ∈ U(ε')` do not mix their signs, the matrix of the linear substitution
-by which `x ↦ g x h⁻¹` acts on polynomial vectors has entry `g_{ia} (h⁻¹)_{bj}` at
-`((a, b), (i, j))` if `ε a = ε' b`, and `(g⁻¹)_{ai} h_{jb}` otherwise. -/
+/-- If $`g \in U(\varepsilon)` and $`h \in U(\varepsilon')` do not mix their signs, the matrix of
+the linear substitution by which $`x \mapsto g x h^{-1}` acts on polynomial vectors has entry
+$`g_{ia} (h^{-1})_{bj}` at $`((a, b), (i, j))` if $`\varepsilon a = \varepsilon' b`, and
+$`(g^{-1})_{ai} h_{jb}` otherwise. -/
 theorem complexLinearPart_pairHom_inv_of_signBlocks (g : unitaryGroup ε) (h : unitaryGroup ε')
     (hg : ∀ i j, ε i ≠ ε j → ((g : GL ι ℂ) : Matrix ι ι ℂ) i j = 0)
     (hh : ∀ i j, ε' i ≠ ε' j → ((h : GL κ ℂ) : Matrix κ κ ℂ) i j = 0) :
@@ -309,12 +324,13 @@ theorem complexLinearPart_pairHom_inv_of_signBlocks (g : unitaryGroup ε) (h : u
     rcases Int.units_eq_one_or (ε' j) with hj | hj <;>
     simp [ha, hb, hi, hj, h_ne, h_ne.symm, hg i a, hh j b]
 
-/-- **The action of block diagonal points on polynomial vectors.** If neither `g ∈ U(ε)` nor
-`h ∈ U(ε')` mixes its signs, the determinant-twisted pair action sends the Fock vector `v_P` of
-a polynomial `P` in the matrix entries to `c • v_{P′}`. Here
-`c = ∏_σ det(g|_σ)^(γ - #{c : ε' c = -σ}) * det(h|_σ)^(γ' + #{r : ε r = -σ})`, with `|_σ` the
-block of sign `σ`, and `P′` is `P` after the substitution `X_{a,b} ↦ ∑_{i,j} m_{a,b,i,j} X_{i,j}`
-with `m = g_{ia} (h⁻¹)_{bj}` if `ε a = ε' b` and `m = (g⁻¹)_{ai} h_{jb}` otherwise. -/
+/-- *The action of block diagonal points on polynomial vectors.* If neither $`g \in U(\varepsilon)`
+nor $`h \in U(\varepsilon')` mixes its signs, the determinant-twisted pair action sends the Fock
+vector $`v_P` of a polynomial {lean}`P` in the matrix entries to $`c \cdot v_{P'}`. Here
+$`c = \prod_{\sigma} \det(g|_{\sigma})^{\gamma - \#\{c : \varepsilon'(c) = -\sigma\}} \cdot \det(h|_{\sigma})^{\gamma' + \#\{r : \varepsilon(r) = -\sigma\}}`,
+with $`|_{\sigma}` the block of sign $`\sigma`, and $`P'` is {lean}`P` after the substitution
+$`X_{a,b} \mapsto \sum_{i,j} m_{a,b,i,j} X_{i,j}` with $`m = g_{ia} (h^{-1})_{bj}` if
+$`\varepsilon a = \varepsilon' b` and $`m = (g^{-1})_{ai} h_{jb}` otherwise. -/
 theorem pairWeil_polyVector_of_signBlocks (γ γ' : ℤ) (g : unitaryGroup ε) (h : unitaryGroup ε')
     (hg : ∀ i j, ε i ≠ ε j → ((g : GL ι ℂ) : Matrix ι ι ℂ) i j = 0)
     (hh : ∀ i j, ε' i ≠ ε' j → ((h : GL κ ℂ) : Matrix κ κ ℂ) i j = 0)

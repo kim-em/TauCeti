@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.Cell
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # Directional Green identities on graph cells
 
@@ -22,7 +24,7 @@ The horizontal identity follows by interchanging the coordinates, with its corre
 
 ## References
 
-* M. Abdulaziz and L. C. Paulson, *Green's Theorem*, Archive of Formal Proofs.
+* M. Abdulaziz and L. C. Paulson, _Green's Theorem_, Archive of Formal Proofs.
 -/
 
 public section
@@ -76,7 +78,7 @@ theorem ae_integrableOn_verticalRegion_fiber
 
 /-- A continuous graph lying inside a vertical cell has a Bochner-integrable field value along
 its base interval. It applies to both boundary graphs
-when `lower ≤ upper` on `[a,b]`, without any graph-speed bound. -/
+when {lean}`lower ≤ upper` on $`[a,b]`, without any graph-speed bound. -/
 theorem intervalIntegrable_verticalRegion_graph {P : ℂ → E} {graph : ℝ → ℝ} (hab : a ≤ b)
     (hgraph : ContinuousOn graph (Icc a b))
     (hbetween : ∀ x ∈ Icc a b, graph x ∈ Icc (lower x) (upper x))
@@ -151,7 +153,7 @@ variable [CompleteSpace E]
 
 /-- The directional Green identity on a vertical graph cell. The positively oriented graph
 boundary contributes the bottom graph minus the top graph; the vertical sides contribute zero
-to `P dx`. Only continuity on each vertical fiber and the vertical derivative are assumed;
+to $`P\,dx`. Only continuity on each vertical fiber and the vertical derivative are assumed;
 no continuity in the horizontal direction or of the derivative is required. The integrand is the
 pointwise difference of graph values; the individual graph functions need not be integrable. -/
 theorem integral_graphs_sub_eq_neg_integral_verticalRegion {P : ℂ → E} (hab : a ≤ b)
@@ -178,7 +180,7 @@ theorem integral_graphs_sub_eq_neg_integral_verticalRegion {P : ℂ → E} (hab 
 
 /-- The directional Green identity on a horizontal graph cell. The positively oriented graph
 boundary contributes the right graph minus the left graph; the horizontal sides contribute zero
-to `Q dy`. Only continuity on each horizontal fiber and the horizontal derivative are assumed;
+to $`Q\,dy`. Only continuity on each horizontal fiber and the horizontal derivative are assumed;
 no continuity in the vertical direction or of the derivative is required. The integrand is the
 pointwise difference of graph values; the individual graph functions need not be integrable. -/
 theorem integral_graphs_sub_eq_integral_horizontalRegion {Q : ℂ → E} (hab : a ≤ b)

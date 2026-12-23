@@ -16,26 +16,33 @@ set_option doc.verso true
 /-!
 # The determinant line bundle of Fredholm operators
 
-The determinant lines `det (ker T) ⊗ (det (F ⧸ range T))^*` of the Fredholm operators
-`T : E →L[𝕜] F` between Banach spaces form a line bundle over the space of Fredholm operators,
-although kernel and cokernel jump. This file constructs it as a Mathlib vector bundle
-(`VectorBundle 𝕜 𝕜 (TauCeti.FredholmDetLine 𝕜 E F)`), with the kernel charts of
+The determinant lines $`\det(\ker T) \otimes (\det(F / \operatorname{range} T))^*` of the Fredholm
+operators $`T`, continuous $`\mathbb{k}`-linear maps from $`E` to $`F`, between Banach spaces form a
+line bundle over the space of Fredholm operators, although kernel and cokernel jump. This file
+constructs it as a Mathlib vector bundle (the instance
+{forward}`TauCeti.FredholmDetLine.vectorBundle` of {name}`VectorBundle` over $`\mathbb{k}` for the
+family {forward}`TauCeti.FredholmDetLine` of $`E` and $`F`), with the kernel charts of
 {module}`TauCeti.Analysis.Fredholm.DeterminantLine.Chart` as its local trivializations.
 
-The base is the subtype `{T : E →L[𝕜] F // T.IsFredholm}` of Fredholm operators with the
-operator-norm topology, and the fibre `TauCeti.FredholmDetLine 𝕜 E F T` over $`T` is a copy of the
-determinant line of $`T`, carrying the topology of a finite-dimensional vector space
+The base is the subtype $`\{T : E \to_{L[\mathbb{k}]} F \mid T \text{ is Fredholm}\}` of Fredholm
+operators with the operator-norm topology, and the fibre (the type
+{forward}`TauCeti.FredholmDetLine` for $`\mathbb{k}`, $`E`, $`F` evaluated at $`T`) over $`T` is a
+copy of the determinant line of $`T`, carrying the topology of a finite-dimensional vector space
 ({name}`moduleTopology`). For a continuous family of Fredholm operators
-`f : C(X, {T // T.IsFredholm})`, the determinant line bundle of the family is the pullback
-`f *ᵖ FredholmDetLine 𝕜 E F`, a vector bundle by Mathlib's `VectorBundle.pullback`.
+$`f \in C(X, \{T \mid T \text{ is Fredholm}\})`, the determinant line bundle of the family is the
+pullback $`f \mathbin{*^{p}} \operatorname{FredholmDetLine}(\mathbb{k}, E, F)`,
+a vector bundle by Mathlib's pullback instance of {name}`VectorBundle`.
 
-A kernel chart is a finite stabilization `D₂ : Λ →L[𝕜] F` together with a kernel coordinate
-`q : E × Λ →L[𝕜] G`, with $`\Lambda` and $`G` finite-dimensional. Its base set is the open set of
-the Fredholm operators $`T` for which the pair `(T.coprod D₂).prod q` is invertible
+A kernel chart is a finite stabilization $`D_2`, a continuous $`\mathbb{k}`-linear map from
+$`\Lambda` to $`F`, together with a kernel coordinate $`q`, a continuous $`\mathbb{k}`-linear map
+from $`E \times \Lambda` to $`G`,, with $`\Lambda` and $`G` finite-dimensional. Its base set is the
+open set of the Fredholm operators $`T` for which the pair
+$`\operatorname{prod}(\operatorname{coprod}(T, D_2), q)` is invertible
 ({forward}`TauCeti.FredholmDetLine.pretrivialization`), and over it the chart is the isomorphism
-{name}`ContinuousLinearMap.detLineChartEquiv` with the fixed line `det G ⊗ (det Λ)^*`, read in a
-fixed coordinate of that line ({forward}`TauCeti.FredholmDetLine.chartCoord`). The transition
-between two charts is multiplication by a continuous nowhere-vanishing scalar
+{name}`ContinuousLinearMap.detLineChartEquiv` with the fixed line
+$`\det G \otimes (\det \Lambda)^*`, read in a fixed coordinate of that line
+({forward}`TauCeti.FredholmDetLine.chartCoord`). The transition between two charts is multiplication
+by a continuous nowhere-vanishing scalar
 ({name}`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`), so the charts with
 standard models $`\Lambda = \mathbb{k}^n` and $`G = \mathbb{k}^m` form a vector prebundle
 ({forward}`TauCeti.FredholmDetLine.vectorPrebundle`). Every Fredholm operator lies in the base set
@@ -45,8 +52,9 @@ stabilization theorem
 
 ## Main definitions
 
-* `TauCeti.FredholmDetLine 𝕜 E F`: the determinant lines of the Fredholm operators from $`E` to
-  $`F`, as a family of topological vector spaces over the space of Fredholm operators.
+* {forward}`TauCeti.FredholmDetLine` for $`\mathbb{k}`, $`E`, $`F`: the determinant lines of the
+  Fredholm operators from $`E` to $`F`, as a family of topological vector spaces over the space of
+  Fredholm operators.
 * {forward}`TauCeti.FredholmDetLine.pretrivialization`: the kernel chart of a stabilization and a
   kernel coordinate, as a pretrivialization.
 * {forward}`TauCeti.FredholmDetLine.trivialization`: a kernel chart with standard models, as a
@@ -82,9 +90,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 variable (𝕜 E F) in
 /-- The *determinant lines of Fredholm operators*: over a Fredholm operator {lean}`T : E →L[𝕜] F`, a
-copy of its determinant line `det (ker T) ⊗ (det (F ⧸ range T))^*`. It carries the topology of a
-finite-dimensional vector space, and these lines form a vector bundle over the space of Fredholm
-operators ({forward}`TauCeti.FredholmDetLine.vectorBundle`). Use
+copy of its determinant line $`\det(\ker T) \otimes (\det(F / \operatorname{range} T))^*`. It
+carries the topology of a finite-dimensional vector space, and these lines form a vector bundle over
+the space of Fredholm operators ({forward}`TauCeti.FredholmDetLine.vectorBundle`). Use
 {forward}`TauCeti.FredholmDetLine.linearEquiv` to pass to the determinant line itself. -/
 def FredholmDetLine (T : {T : E →L[𝕜] F // T.IsFredholm}) : Type _ :=
   (T.val : E →ₗ[𝕜] F).detLine
@@ -126,8 +134,9 @@ variable {Λ G : Type*} [NormedAddCommGroup Λ] [NormedSpace 𝕜 Λ] [FiniteDim
   [NormedAddCommGroup G] [NormedSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
 /-- The coordinate of a kernel chart: the kernel chart {name}`ContinuousLinearMap.detLineChartEquiv`
-identifies the determinant line of {lean}`T` with the fixed line `det G ⊗ (det Λ)^*`, which is then
-identified with {lean}`𝕜` by a fixed isomorphism depending only on {lean}`Λ` and {lean}`G`. -/
+identifies the determinant line of {lean}`T` with the fixed line $`\det G \otimes (\det \Lambda)^*`,
+which is then identified with {lean}`𝕜` by a fixed isomorphism depending only on {lean}`Λ` and
+{lean}`G`. -/
 def chartCoord (D₂ : Λ →L[𝕜] F) (q : E × Λ →L[𝕜] G)
     (h : ((T.val.coprod D₂).prod q).IsInvertible) : FredholmDetLine 𝕜 E F T ≃ₗ[𝕜] 𝕜 :=
   linearEquiv T ≪≫ₗ detLineChartEquiv T.val D₂ q h ≪≫ₗ LinearEquiv.ofFinrankEq _ _ (by
@@ -136,8 +145,8 @@ def chartCoord (D₂ : Λ →L[𝕜] F) (q : E × Λ →L[𝕜] G)
 
 omit [CompleteSpace 𝕜] [CompleteSpace E] in
 /-- A chart coordinate is the kernel chart {name}`ContinuousLinearMap.detLineChartEquiv`, followed
-by an identification of the fixed line `det G ⊗ (det Λ)^*` with {lean}`𝕜` that does not depend on
-{lean}`T`. -/
+by an identification of the fixed line $`\det G \otimes (\det \Lambda)^*` with {lean}`𝕜` that does
+not depend on {lean}`T`. -/
 theorem chartCoord_def (D₂ : Λ →L[𝕜] F) (q : E × Λ →L[𝕜] G)
     (h : ((T.val.coprod D₂).prod q).IsInvertible) :
     chartCoord D₂ q h = linearEquiv T ≪≫ₗ detLineChartEquiv T.val D₂ q h ≪≫ₗ
@@ -191,8 +200,8 @@ private theorem exists_continuous_chartCoord_symm_eq_smul {X : Type*} [Topologic
 variable (D₂ : Λ →L[𝕜] F) (q : E × Λ →L[𝕜] G)
 
 omit [FiniteDimensional 𝕜 G] in
-/-- The Fredholm operators $`T` for which the stabilized pair `(T.coprod D₂).prod q` is invertible
-form an open set. -/
+/-- The Fredholm operators $`T` for which the stabilized pair
+$`\operatorname{prod}(\operatorname{coprod}(T, D_2), q)` is invertible form an open set. -/
 theorem isOpen_setOf_isInvertible_prod_coprod :
     IsOpen {T : {T : E →L[𝕜] F // T.IsFredholm} | ((T.val.coprod D₂).prod q).IsInvertible} := by
   have : CompleteSpace Λ := FiniteDimensional.completeSpace 𝕜 Λ
@@ -204,8 +213,9 @@ theorem isOpen_setOf_isInvertible_prod_coprod :
 
 open scoped Classical in
 /-- *The kernel chart as a pretrivialization.* Over the Fredholm operators $`T` for which the pair
-`(T.coprod D₂).prod q` is invertible, the determinant line of $`T` is identified with {lean}`𝕜` by
-the kernel chart coordinate {name}`TauCeti.FredholmDetLine.chartCoord`. -/
+$`\operatorname{prod}(\operatorname{coprod}(T, D_2), q)` is invertible, the determinant line of $`T`
+is identified with {lean}`𝕜` by the kernel chart coordinate
+{name}`TauCeti.FredholmDetLine.chartCoord`. -/
 def pretrivialization : Pretrivialization 𝕜 (π 𝕜 (FredholmDetLine 𝕜 E F)) where
   toFun p := ⟨p.proj, if h : ((p.proj.val.coprod D₂).prod q).IsInvertible then
     chartCoord D₂ q h p.snd else 0⟩

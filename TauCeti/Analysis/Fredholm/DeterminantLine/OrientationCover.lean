@@ -10,70 +10,75 @@ public import TauCeti.Analysis.Fredholm.DeterminantLine.Transport
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Transport
 public import TauCeti.Topology.VectorBundle.Orientation.ZeroSectionCompl
 import TauCeti.LinearAlgebra.Orientation.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport of Fredholm determinant lines through the orientation double cover
 
-The determinant lines `det (ker T) ⊗ (det (F ⧸ range T))^*` of the Fredholm operators
-`T : E →L[ℝ] F` form a real line bundle `TauCeti.FredholmDetLine ℝ E F` over the space of Fredholm
+The determinant lines $`\det(\ker T) \otimes (\det(F / \operatorname{range} T))^*` of the Fredholm
+operators $`T` (continuous $`\mathbb{R}`-linear maps from $`E` to $`F`) form a real line bundle
+({name}`TauCeti.FredholmDetLine` for $`\mathbb{R}`, $`E` and $`F`) over the space of Fredholm
 operators, whose local trivializations are kernel charts. Orientations of its fibres are
 transported along paths of Fredholm operators in two ways:
 
 * by lifting the path to the orientation double cover of the bundle
-  (`TauCeti.VectorBundleOrientationCover.orientationTransport`), which is defined for any real
+  ({name}`TauCeti.VectorBundleOrientationCover.orientationTransport`), which is defined for any real
   vector bundle;
-* by following a family of elements of the determinant lines which is *coherent*, read in kernel
-  charts as positive multiples of each other nearby (`TauCeti.detLineOrientationTransport`), which
-  needs neither the bundle nor its cover.
+* by following a family of elements of the determinant lines which is _coherent_, read in kernel
+  charts as positive multiples of each other nearby ({name}`TauCeti.detLineOrientationTransport`),
+  which needs neither the bundle nor its cover.
 
 This file proves that the two agree
-(`TauCeti.FredholmDetLine.orientationTransport_eq_iff_detLineOrientationTransport_eq`), so the
-transport along coherent families, through which the orientation results on determinant lines
+({forward}`TauCeti.FredholmDetLine.orientationTransport_eq_iff_detLineOrientationTransport_eq`), so
+the transport along coherent families, through which the orientation results on determinant lines
 are proved, is the monodromy of the orientation double cover of the determinant line bundle.
 
-The comparison rests on two facts. First, **coherent families lift to the cover.** If `v` is
-coherent on `s` along a family `S` of Fredholm operators continuous on `s`, the orientations of the
-fibres given by `v x` (`TauCeti.FredholmDetLine.orientationOfNeZero`, the orientation of the
-one-vector basis `(v x)`) form a continuous map from `s` to the orientation double cover
-(`TauCeti.IsDetLineCoherentOn.continuous_mk_orientationOfNeZero`). The preferred trivialization of
-the bundle at each operator is a kernel chart
-(`TauCeti.FredholmDetLine.exists_trivializationAt_eq_trivialization`), in which the readings of
-`v x` lie on one ray nearby, so the orientation of `(v x)` read in it is locally constant. Second,
-coherent families exist along every such family `S` with any nonzero initial value
-(`TauCeti.exists_isDetLineCoherentOn_Icc`), so both transports can be computed along one of them.
+The comparison rests on two facts. First, *coherent families lift to the cover.* If $`v` is coherent
+on $`s` along a family $`S` of Fredholm operators continuous on $`s`, the orientations of the fibres
+given by $`v(x)` ({forward}`TauCeti.FredholmDetLine.orientationOfNeZero`, the orientation of the
+one-vector basis $`(v(x))`) form a continuous map from $`s` to the orientation double cover
+({forward}`TauCeti.IsDetLineCoherentOn.continuous_mk_orientationOfNeZero`). The preferred
+trivialization of the bundle at each operator is a kernel chart
+({name}`TauCeti.FredholmDetLine.exists_trivializationAt_eq_trivialization`), in which the readings
+of $`v(x)` lie on one ray nearby, so the orientation of $`(v(x))` read in it is locally constant.
+Second, coherent families exist along every such family $`S` with any nonzero initial value
+({name}`TauCeti.exists_isDetLineCoherentOn_Icc`), so both transports can be computed along one of
+them.
 
-A companion fact runs in the converse direction: **continuous sections are coherent.** A family
-`v` which is a continuous section of the determinant line bundle over `s`, nonzero at every point of
-`s`, is coherent on `s` (`TauCeti.isDetLineCoherentOn_of_continuousOn`), since the orientations it
-gives form a continuous map to the orientation double cover
-(`TauCeti.zeroSectionComplOrientation`) and so stay in one sheet of a kernel chart nearby. In
-particular orientation transport carries the orientation of `v a` to that of `v b`
-(`TauCeti.detLineOrientationTransport_rayOfNeZero_of_continuousOn`). Such a section also
+A companion fact runs in the converse direction: *continuous sections are coherent.* A family $`v`
+which is a continuous section of the determinant line bundle over $`s`, nonzero at every point of
+$`s`, is coherent on $`s` ({forward}`TauCeti.isDetLineCoherentOn_of_continuousOn`), since the
+orientations it gives form a continuous map to the orientation double cover
+({name}`TauCeti.zeroSectionComplOrientation`) and so stay in one sheet of a kernel chart nearby. In
+particular orientation transport carries the orientation of $`v(a)` to that of $`v(b)`
+({forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_of_continuousOn`). Such a section also
 determines a linear isomorphism between the end fibres, which orientation transport does not; this
 compares the two.
 
 ## Main definitions
 
-* `TauCeti.FredholmDetLine.orientationOfNeZero`: the orientation of a fibre of the determinant line
-  bundle given by a nonzero element of the determinant line.
+* {forward}`TauCeti.FredholmDetLine.orientationOfNeZero`: the orientation of a fibre of the
+  determinant line bundle given by a nonzero element of the determinant line.
 
 ## Main results
 
-* `TauCeti.IsDetLineCoherentOn.continuous_mk_orientationOfNeZero`: a coherent family is a
+* {forward}`TauCeti.IsDetLineCoherentOn.continuous_mk_orientationOfNeZero`: a coherent family is a
   continuous map to the orientation double cover.
-* `TauCeti.isDetLineCoherentOn_of_continuousOn`: a nowhere-vanishing continuous section of the
-  determinant line bundle is coherent.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_of_continuousOn`: orientation transport follows
-  nowhere-vanishing continuous sections.
-* `TauCeti.IsDetLineCoherentOn.orientationTransport_orientationOfNeZero`: transport through the
-  orientation double cover follows coherent families.
-* `TauCeti.FredholmDetLine.orientationTransport_eq_iff_detLineOrientationTransport_eq`: the
+* {forward}`TauCeti.isDetLineCoherentOn_of_continuousOn`: a nowhere-vanishing continuous section of
+  the determinant line bundle is coherent.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_of_continuousOn`: orientation transport
+  follows nowhere-vanishing continuous sections.
+* {forward}`TauCeti.IsDetLineCoherentOn.orientationTransport_orientationOfNeZero`: transport through
+  the orientation double cover follows coherent families.
+* {forward}`TauCeti.FredholmDetLine.orientationTransport_eq_iff_detLineOrientationTransport_eq`: the
   transport of orientations through the orientation double cover agrees with the transport along
   coherent families.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -92,9 +97,9 @@ namespace FredholmDetLine
 
 variable {n m : ℕ} {D₂ : (Fin n → ℝ) →L[ℝ] F} {q : E × (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)}
 
-/-- The orientation of the fibre of the determinant line bundle over a Fredholm operator `T` given
-by a nonzero element `u` of the determinant line of `T`: the orientation of the one-vector basis
-`(u)`. -/
+/-- The orientation of the fibre of the determinant line bundle over a Fredholm operator {lean}`T`
+given by a nonzero element {lean}`u` of the determinant line of {lean}`T`: the orientation of the
+one-vector basis $`(u)`. -/
 noncomputable def orientationOfNeZero {T : {T : E →L[ℝ] F // T.IsFredholm}}
     (u : (T.val : E →ₗ[ℝ] F).detLine) (hu : u ≠ 0) :
     Orientation ℝ (FredholmDetLine ℝ E F T) (Fin 1) :=
@@ -109,8 +114,8 @@ theorem orientationOfNeZero_def {T : {T : E →L[ℝ] F // T.IsFredholm}}
         ((LinearEquiv.map_ne_zero_iff _).2 hu)).orientation :=
   (rfl)
 
-/-- The orientation given by a nonzero element `u` of a determinant line is the point of the
-orientation double cover given by `u` as a nonzero vector of the determinant line bundle. -/
+/-- The orientation given by a nonzero element {lean}`u` of a determinant line is the point of the
+orientation double cover given by {lean}`u` as a nonzero vector of the determinant line bundle. -/
 theorem zeroSectionComplOrientation_eq_mk_orientationOfNeZero
     {T : {T : E →L[ℝ] F // T.IsFredholm}} (u : (T.val : E →ₗ[ℝ] F).detLine) (hu : u ≠ 0) :
     zeroSectionComplOrientation (finrank_self ℝ)
@@ -149,9 +154,9 @@ theorem orientationOfNeZero_eq_iff {T : {T : E →L[ℝ] F // T.IsFredholm}}
   exact SameRay.sameRay_map_iff _
 
 /-- In a kernel chart, the orientations of the fibres of the determinant line bundle given by two
-nonzero elements `u` and `u₀` of determinant lines are read as the same orientation of `ℝ` exactly
-when the readings of `u` and `u₀` in the kernel chart `ContinuousLinearMap.detLineChartEquiv` lie on
-the same ray. -/
+nonzero elements {lean}`u` and {lean}`u₀` of determinant lines are read as the same orientation of
+$`\mathbb{R}` exactly when the readings of {lean}`u` and {lean}`u₀` in the kernel chart
+{name}`ContinuousLinearMap.detLineChartEquiv` lie on the same ray. -/
 private theorem mapOrientation_orientationOfNeZero_eq_iff {T T₀ : {T : E →L[ℝ] F // T.IsFredholm}}
     (h : ((T.val.coprod D₂).prod q).IsInvertible) (h₀ : ((T₀.val.coprod D₂).prod q).IsInvertible)
     (hT : T ∈ (trivialization D₂ q).baseSet) (hT₀ : T₀ ∈ (trivialization D₂ q).baseSet)
@@ -181,10 +186,12 @@ open FredholmDetLine
 variable {S : X → {T : E →L[ℝ] F // T.IsFredholm}} {s : Set X}
   {v : ∀ x, ((S x).val : E →ₗ[ℝ] F).detLine}
 
-/-- **Coherent families lift to the orientation double cover.** Let `S` be a family of Fredholm
-operators continuous on `s`, and `v` a family of elements of their determinant lines which is
-coherent on `s`. Then the orientations of the fibres given by `v x`, for `x ∈ s`, form a continuous
-map from `s` to the orientation double cover of the determinant line bundle. -/
+/-- *Coherent families lift to the orientation double cover.* Let {lean}`S` be a family of Fredholm
+operators continuous on {lean}`s`, and {lean}`v` a family of elements of their determinant lines
+which is coherent on {lean}`s`. Then the orientations of the fibres given by $`v(x)`, for
+$`x \in s`, form a continuous map from {lean}`s` to the orientation double cover of the determinant
+line bundle.
+-/
 theorem IsDetLineCoherentOn.continuous_mk_orientationOfNeZero (hS : ContinuousOn S s)
     (hv : IsDetLineCoherentOn (fun x ↦ (S x).val) v s) :
     Continuous fun x : s ↦ (⟨S x, orientationOfNeZero (v x) (hv.ne_zero x.property)⟩ :
@@ -215,9 +222,9 @@ theorem IsDetLineCoherentOn.continuous_mk_orientationOfNeZero (hS : ContinuousOn
   exact (mapOrientation_orientationOfNeZero_eq_iff h hi₀ hxe h₀ (hv.ne_zero x.property)
     (hv.ne_zero x₀.property)).2 hx
 
-/-- **Continuous sections are coherent.** Let `S` be a family of Fredholm operators. A family `v` of
-elements of their determinant lines which is continuous on `s` as a map to the determinant line
-bundle and nonzero at every point of `s` is coherent on `s`. -/
+/-- *Continuous sections are coherent.* Let {lean}`S` be a family of Fredholm operators. A family
+{lean}`v` of elements of their determinant lines which is continuous on {lean}`s` as a map to the
+determinant line bundle and nonzero at every point of {lean}`s` is coherent on {lean}`s`. -/
 theorem isDetLineCoherentOn_of_continuousOn
     (hv : ContinuousOn (fun x ↦ (⟨S x, (linearEquiv (S x)).symm (v x)⟩ :
       TotalSpace ℝ (FredholmDetLine ℝ E F))) s)
@@ -255,11 +262,12 @@ theorem isDetLineCoherentOn_of_continuousOn
   exact ⟨hix, (mapOrientation_orientationOfNeZero_eq_iff hix hi₀ hxe h₀ (hv0 x x.property)
     (hv0 x₀ hx₀)).1 hxo⟩
 
-/-- **Transport along a continuous section.** If `v` is a continuous section of the determinant
-line bundle along a family `S` of Fredholm operators, continuous on `[[a, b]]` and nonzero at every
-point of `[[a, b]]`, orientation transport carries the orientation of `v a` to that of `v b`. Such a
-section also determines a linear isomorphism between the end fibres, sending `v a` to `v b`; so
-this isomorphism carries orientations as orientation transport does, whatever section is chosen. -/
+/-- *Transport along a continuous section.* If {lean}`v` is a continuous section of the determinant
+line bundle along a family {lean}`S` of Fredholm operators, continuous on $`[[a, b]]` and nonzero at
+every point of $`[[a, b]]`, orientation transport carries the orientation of {lean}`v a` to that of
+{lean}`v b`. Such a section also determines a linear isomorphism between the end fibres, sending
+{lean}`v a` to {lean}`v b`; so this isomorphism carries orientations as orientation transport does,
+whatever section is chosen. -/
 theorem detLineOrientationTransport_rayOfNeZero_of_continuousOn
     {S : ℝ → {T : E →L[ℝ] F // T.IsFredholm}} {v : ∀ t, ((S t).val : E →ₗ[ℝ] F).detLine}
     {a b : ℝ} (hv : ContinuousOn (fun t ↦ (⟨S t, (linearEquiv (S t)).symm (v t)⟩ :
@@ -271,11 +279,12 @@ theorem detLineOrientationTransport_rayOfNeZero_of_continuousOn
       rayOfNeZero ℝ (v b) (hv0 b right_mem_uIcc) :=
   detLineOrientationTransport_rayOfNeZero _ _ (isDetLineCoherentOn_of_continuousOn hv hv0)
 
-/-- **Coherent families follow the lift to the orientation double cover.** Let `S` be a family of
-Fredholm operators continuous on `[[a, b]]`, `γ` the path `τ ↦ S ((1 - τ) a + τ b)` from `S a`
-to `S b` in the space of Fredholm operators, and `v` a family of elements of the determinant lines
-coherent on `[[a, b]]`. Transport along `γ` through the orientation double cover of the
-determinant line bundle carries the orientation given by `v a` to the orientation given by `v b`. -/
+/-- *Coherent families follow the lift to the orientation double cover.* Let {lean}`S` be a family
+of Fredholm operators continuous on $`[[a, b]]`, {lean}`γ` the path
+$`\tau \mapsto S ((1 - \tau) a + \tau b)` from {lean}`S a` to {lean}`S b` in the space of Fredholm
+operators, and {lean}`v` a family of elements of the determinant lines coherent on $`[[a, b]]`.
+Transport along {lean}`γ` through the orientation double cover of the determinant line bundle
+carries the orientation given by {lean}`v a` to the orientation given by {lean}`v b`. -/
 theorem IsDetLineCoherentOn.orientationTransport_orientationOfNeZero
     {S : ℝ → {T : E →L[ℝ] F // T.IsFredholm}} {a b : ℝ} (hS : ContinuousOn S (uIcc a b))
     (γ : Path (S a) (S b)) (hγ : ∀ τ : I, γ τ = S (AffineMap.lineMap a b (τ : ℝ)))
@@ -315,12 +324,14 @@ theorem IsDetLineCoherentOn.orientationTransport_orientationOfNeZero
 
 namespace FredholmDetLine
 
-/-- **The two transports of orientations agree.** Let `S` be a family of Fredholm operators
-continuous on `[[a, b]]`, and `γ` the path `τ ↦ S ((1 - τ) a + τ b)` from `S a` to `S b` in the
-space of Fredholm operators. For nonzero elements `u` and `w` of the determinant lines at the two
-ends, the lift of `γ` to the orientation double cover of the determinant line bundle carries the
-orientation given by `u` to that given by `w` exactly when orientation transport along coherent
-families (`TauCeti.detLineOrientationTransport`) carries the orientation of `u` to that of `w`. -/
+/-- *The two transports of orientations agree.* Let {lean}`S` be a family of Fredholm operators
+continuous on $`[[a, b]]`, and {lean}`γ` the path $`\tau \mapsto S ((1 - \tau) a + \tau b)` from
+{lean}`S a` to {lean}`S b` in the space of Fredholm operators. For nonzero elements {lean}`u` and
+{lean}`w` of the determinant lines at the two ends, the lift of {lean}`γ` to the orientation double
+cover of the determinant line bundle carries the orientation given by {lean}`u` to that given by
+{lean}`w` exactly when orientation transport along coherent families
+({name}`TauCeti.detLineOrientationTransport`) carries the orientation of {lean}`u` to that of
+{lean}`w`. -/
 theorem orientationTransport_eq_iff_detLineOrientationTransport_eq
     {S : ℝ → {T : E →L[ℝ] F // T.IsFredholm}} {a b : ℝ} (hS : ContinuousOn S (uIcc a b))
     (γ : Path (S a) (S b)) (hγ : ∀ τ : I, γ τ = S (AffineMap.lineMap a b (τ : ℝ)))

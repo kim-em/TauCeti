@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Operations
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Rectangle
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Interval.Basic
 
+set_option doc.verso true
+
 /-!
 # Rectangle faces and the actual manifold integral
 
@@ -34,8 +36,8 @@ namespace TauCeti.Green
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-- A horizontal face, as an actual oriented interval manifold, integrates the `dx`
-coefficient. No regularity is required of the unused `dy` coefficient. -/
+/-- A horizontal face, as an actual oriented interval manifold, integrates the $`dx`
+coefficient. No regularity is required of the unused $`dy` coefficient. -/
 theorem integralTopForm_horizontal_face {a b : ℝ} [Fact (a < b)] (y : ℝ)
     (P Q : ℂ → ℝ) (hP : IntervalIntegrable (fun t ↦ P ⟨t, y⟩) volume a b) :
     IntegrableTopForm (mpullback (𝓡∂ 1) 𝓘(ℝ, ℂ)
@@ -59,8 +61,8 @@ theorem integralTopForm_horizontal_face {a b : ℝ} [Fact (a < b)] (y : ℝ)
       Complex.mk_eq_add_mul_I] using hγ.contDiffOn) (by simpa only [he] using hP)
   simpa only [he] using h
 
-/-- A vertical face, as an actual oriented interval manifold, integrates the `dy`
-coefficient. No regularity is required of the unused `dx` coefficient. -/
+/-- A vertical face, as an actual oriented interval manifold, integrates the $`dy`
+coefficient. No regularity is required of the unused $`dx` coefficient. -/
 theorem integralTopForm_vertical_face {c d : ℝ} [Fact (c < d)] (x : ℝ)
     (P Q : ℂ → ℝ) (hQ : IntervalIntegrable (fun t ↦ Q ⟨x, t⟩) volume c d) :
     IntegrableTopForm (mpullback (𝓡∂ 1) 𝓘(ℝ, ℂ)
@@ -223,9 +225,10 @@ theorem _root_.ContinuousOn.integrableTopForm_rectangle_areaForm {a b c d : ℝ}
     (((EuclideanSpace.basisFun (Fin 1) ℝ).toBasis.prod
       (EuclideanSpace.basisFun (Fin 1) ℝ).toBasis).reindex finSumFinEquiv)
 
-/-- Green on the actual product interval manifold agrees with the existing finite rectangle
-boundary chain. The area integrand is the pullback of the actual manifold exterior derivative;
-`integralTopForm_rectangle_faces` identifies the chain with the four outward-oriented faces. -/
+/-- Green on the actual product interval manifold agrees with the existing finite rectangle boundary
+chain. The area integrand is the pullback of the actual manifold exterior derivative;
+{name}`integralTopForm_rectangle_faces` identifies the chain with the four outward-oriented faces.
+-/
 theorem integralTopForm_rectangle_mextDeriv {a b c d : ℝ} [hab : Fact (a < b)]
     [hcd : Fact (c < d)] {P Q : ℂ → ℝ}
     (hP : ∀ z ∈ verticalRegion a b (fun _ ↦ c) (fun _ ↦ d), ContDiffAt ℝ 1 P z)

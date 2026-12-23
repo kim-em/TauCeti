@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.DifferentialForm
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 
+set_option doc.verso true
+
 /-!
 # Regularity of planar circulation forms
 

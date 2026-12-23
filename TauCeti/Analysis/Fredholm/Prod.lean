@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import TauCeti.Analysis.Normed.Lp.ProdLp
 
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Fredholm operators
@@ -19,20 +22,21 @@ Cartesian products preserve Fredholmness, and their indices add.
 
 Fredholmness is preserved for topological modules over a nontrivially normed field, assuming only
 that the domains are topological additive groups. The index formula needs only finite free kernels
-and cokernels and is provided by `TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index`.
+and cokernels and is provided by
+{module}`TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.IsFredholm.prodMap`: a product of Fredholm operators is Fredholm.
-* `ContinuousLinearMap.index_prodMap`: the Fredholm index is additive under products.
-* `ContinuousLinearMap.IsFredholm.index_prodMap`: Fredholm hypotheses supply the finite/free
-  kernel and cokernel instances for the product-index formula.
-* `ContinuousLinearMap.isFredholm_prodMap_iff`: conversely, a product is Fredholm only if both
-  factors are.
-* `ContinuousLinearMap.isFredholm_withLpProdMap_iff`: the same for the block sum on an `L^p`
-  product.
-* `ContinuousLinearMap.isFredholm_inl`: the inclusion of a factor beside a finite-dimensional
-  space is Fredholm.
+* {forward}`ContinuousLinearMap.IsFredholm.prodMap`: a product of Fredholm operators is Fredholm.
+* {name}`ContinuousLinearMap.index_prodMap`: the Fredholm index is additive under products.
+* {forward}`ContinuousLinearMap.IsFredholm.index_prodMap`: Fredholm hypotheses supply the
+  finite/free kernel and cokernel instances for the product-index formula.
+* {forward}`ContinuousLinearMap.isFredholm_prodMap_iff`: conversely, a product is Fredholm only if
+  both factors are.
+* {forward}`ContinuousLinearMap.isFredholm_withLpProdMap_iff`: the same for the block sum on an
+  $`L^p` product.
+* {forward}`ContinuousLinearMap.isFredholm_inl`: the inclusion of a factor beside a
+  finite-dimensional space is Fredholm.
 -/
 
 public section
@@ -81,7 +85,7 @@ lemma IsFredholm.prodMap
         Submodule.subtypeL_apply, hPT ⟨x, hx⟩, hPS ⟨y, hy⟩]
 
 /-- If a Cartesian product of operators is Fredholm, so is its first factor: each of the five
-Fredholm conditions on `T.prodMap S` restricts to the first factor. -/
+Fredholm conditions on {lean}`T.prodMap S` restricts to the first factor. -/
 lemma IsFredholm.of_prodMap_left (h : IsFredholm (T.prodMap S)) : IsFredholm T := by
   have hker := h.finite_ker
   have hcoker := h.finite_coker
@@ -124,7 +128,7 @@ lemma IsFredholm.of_prodMap_right (h : IsFredholm (T.prodMap S)) : IsFredholm S 
 lemma isFredholm_prodMap_iff : IsFredholm (T.prodMap S) ↔ IsFredholm T ∧ IsFredholm S :=
   ⟨fun h ↦ ⟨h.of_prodMap_left, h.of_prodMap_right⟩, fun h ↦ h.1.prodMap h.2⟩
 
-/-- An `L^p` block sum of operators is Fredholm if and only if both blocks are. -/
+/-- An $`L^p` block sum of operators is Fredholm if and only if both blocks are. -/
 @[simp]
 lemma isFredholm_withLpProdMap_iff {p : ℝ≥0∞} :
     IsFredholm (T.withLpProdMap p S) ↔ IsFredholm T ∧ IsFredholm S := by
@@ -150,8 +154,8 @@ section Inclusion
 
 variable (F₁ F₂) [T1Space F₂] [FiniteDimensional K F₂]
 
-/-- The inclusion `y ↦ (y, 0)` of `F₁` into `F₁ × F₂` is Fredholm when `F₂` is finite
-dimensional. -/
+/-- The inclusion $`y \mapsto (y, 0)` of {lean}`F₁` into $`F_1 \times F_2` is Fredholm when
+{lean}`F₂` is finite dimensional. -/
 lemma isFredholm_inl : IsFredholm (inl K F₁ F₂) := by
   refine Topology.IsClosedEmbedding.isFredholm ⟨isEmbedding_prodMkLeft 0, ?_⟩ ?_
   · have : Set.range (inl K F₁ F₂) = Prod.snd ⁻¹' {0} := by

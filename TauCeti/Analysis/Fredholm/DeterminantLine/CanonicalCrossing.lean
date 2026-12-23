@@ -24,15 +24,17 @@ is bijective its sign is $`1`
 ({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bijective`).
 
 This file computes the sign when the segment degenerates exactly once, at a regular crossing
-$`t_0 \in (0, 1)`: the crossing map `ker T(t₀) → F ⧸ range T(t₀)`, $`v \mapsto [(B - A) v]`, of the
-segment $`T(t) = A + t(B - A)` ({name}`ContinuousLinearMap.parameterToCoker`) is bijective. Then the
-sign of $`B` is $`(-1)^k`, where $`k = \dim \ker T(t_0)` (`TauCeti.IsComplexLinearMap.`
+$`t_0 \in (0, 1)`: the crossing map $`\ker T(t_0) \to F / \operatorname{range} T(t_0)`,
+$`v \mapsto [(B - A) v]`, of the segment $`T(t) = A + t(B - A)`
+({name}`ContinuousLinearMap.parameterToCoker`) is bijective. Then the sign of $`B` is $`(-1)^k`,
+where $`k = \dim \ker T(t_0)` ({name}`TauCeti.IsComplexLinearMap`.
 {forward (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_parameterToCoker_bijective)}`detLineSign_canonicalDetLineOrientation_of_parameterToCoker_bijective`).
 Transport from $`0` to a point $`s \in (0, t_0)` stays among invertible operators, so it carries the
-complex orientation of $`A` to the orientation given by bijectivity (`TauCeti.IsComplexLinearMap.`
-`detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`), and
-transport from $`s` to $`1` across the crossing multiplies the orientation given by bijectivity by
-$`(-1)^k` ({name}`TauCeti.detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`).
+complex orientation of $`A` to the orientation given by bijectivity
+({name}`TauCeti.IsComplexLinearMap`.
+{name (full := TauCeti.IsComplexLinearMap.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine)}`detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`),
+and transport from $`s` to $`1` across the crossing multiplies the orientation given by bijectivity
+by $`(-1)^k` ({name}`TauCeti.detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`).
 
 In Taubes's count of pseudoholomorphic curves, this is how the untwisted normal operator of a
 positive hyperbolic orbit torus acquires the determinant sign $`-1`: its segment from the
@@ -42,7 +44,7 @@ kernel off the range ({name}`ContinuousLinearMap.parameterToCoker_bijective_of_f
 
 ## Main results
 
-* `TauCeti.IsComplexLinearMap.`
+* {name}`TauCeti.IsComplexLinearMap`.
   {forward (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_parameterToCoker_bijective)}`detLineSign_canonicalDetLineOrientation_of_parameterToCoker_bijective`:
   across one regular crossing with kernel of dimension $`k`, the canonical orientation has sign
   $`(-1)^k`.
@@ -70,8 +72,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 /-- *The canonical orientation across a regular crossing.* Let {lean}`A` intertwine almost complex
 structures, be Fredholm, and let $`B - A` be compact. Suppose that the segment
 $`T(t) = A + t(B - A)` is bijective for $`t \in [0, 1]` except at one $`t_0 \in (0, 1)`, where the
-crossing map `ker T(t₀) → F ⧸ range T(t₀)`, $`v \mapsto [(B - A) v]`, is bijective. Then the
-canonical orientation of the determinant line of {lean}`B` has sign `(-1) ^ dim ker T(t₀)`. -/
+crossing map $`\ker T(t_0) \to F / \operatorname{range} T(t_0)`, $`v \mapsto [(B - A) v]`, is
+bijective. Then the canonical orientation of the determinant line of {lean}`B` has sign
+$`(-1)^{\dim \ker T(t_0)}`. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_parameterToCoker_bijective
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1)

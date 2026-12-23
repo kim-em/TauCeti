@@ -11,17 +11,23 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Analytic.ExponentialIntegral
 
+set_option doc.verso true
+
 /-!
 # Taylor coefficients of the Fock Gaussian integral along a line
 
 Restrict the positive-sign Fock kernel to a complex line. The integral against an essentially
 bounded measurable function has infinite Taylor radius, and its derivatives at zero are pairings
-against polynomial vectors. Taking the direction to be `c • v` incorporates a scale `c`
-into the line `t ↦ t • v` without a separate rescaling lemma.
+against polynomial vectors. Taking the direction to be $`c \cdot v` incorporates a scale $`c`
+into the line $`t \mapsto t \cdot v` without a separate rescaling lemma.
 
-This is the differentiation underlying `New.Space.iteratedDeriv_integral_exp_mul_realVac`
-in `New/Derivatives/Vacuum/TightFrames.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-(`72fead1`).
+This is the differentiation underlying the source's lemma on iterated derivatives of the vacuum
+Gaussian integral (New.Space.iteratedDeriv_integral_exp_mul_realVac) in
+[New/Derivatives/Vacuum/TightFrames.lean][TightFrames] of
+[grh-lean](https://github.com/lsernau/grh-lean) ([72fead1][grhlean-72fead1]).
+
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,8 +39,8 @@ namespace TauCeti.Fock
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Along a line in direction `v`, the coefficient of degree `n` of the Gaussian integral
-is the pairing against the Fock vector of `(∑ i, v i • X i)^n`, divided by `n!`. -/
+/-- Along a line in direction {lean}`v`, the coefficient of degree $`n` of the Gaussian integral
+is the pairing against the Fock vector of $`\left(\sum_i v_i X_i\right)^n`, divided by $`n!`. -/
 theorem hasFPowerSeriesOnBall_integral_cexp_gaussian [DecidableEq ι] (v : ι → ℂ)
     {f : (ι → ℂ) → ℂ} (hf : MemLp f ⊤ (measure ι)) :
     HasFPowerSeriesOnBall
@@ -90,8 +96,8 @@ theorem hasFPowerSeriesOnBall_integral_cexp_gaussian [DecidableEq ι] (v : ι �
     simpa only [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm] using
       ENNReal.coe_lt_coe.mpr (lt_add_of_pos_right ‖z‖₊ (by norm_num : (0 : ℝ≥0) < 1))
 
-/-- The derivative of order `n` at zero of the Gaussian line integral is its pairing against
-the polynomial Fock vector of the `n`-th power of the line's linear form. -/
+/-- The derivative of order {lean}`n` at zero of the Gaussian line integral is its pairing against
+the polynomial Fock vector of the {lean}`n`-th power of the line's linear form. -/
 theorem iteratedDeriv_integral_cexp_gaussian_zero [DecidableEq ι] (v : ι → ℂ)
     {f : (ι → ℂ) → ℂ} (hf : MemLp f ⊤ (measure ι)) (n : ℕ) :
     iteratedDeriv n

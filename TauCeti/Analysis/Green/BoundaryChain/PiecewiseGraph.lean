@@ -12,6 +12,8 @@ import TauCeti.Analysis.Calculus.Deriv.Path
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Topology.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Finite graph-piece boundary arcs
 

@@ -9,46 +9,50 @@ public import TauCeti.Analysis.Fredholm.Spectral.Flow
 import TauCeti.Analysis.Fredholm.Basic
 import TauCeti.Topology.Algebra.Indicator
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral flow of the negated path
 
-Let `A` be a continuous path of self-adjoint Fredholm operators on a real or complex Hilbert space
-over `[a, b]`. The eigenvalues of `-A t` are those of `A t` with the opposite sign, so an eigenvalue
-crossing `0` upwards along `A` crosses downwards along `-A`, and one expects the spectral flow of
-`-A` to be minus that of `A`. Phillips' counts are not symmetric, though: they place the eigenvalue
-`0` with the nonnegative ones. So an eigenvalue that only reaches `0` at an endpoint counts for one
-of the two paths and not for the other, and the correct statement is
+Let $`A` be a continuous path of self-adjoint Fredholm operators on a real or complex Hilbert space
+over $`[a, b]`. The eigenvalues of $`-A(t)` are those of $`A(t)` with the opposite sign, so an
+eigenvalue crossing $`0` upwards along $`A` crosses downwards along $`-A`, and one expects the
+spectral flow of $`-A` to be minus that of $`A`. Phillips' counts are not symmetric, though: they
+place the eigenvalue $`0` with the nonnegative ones. So an eigenvalue that only reaches $`0` at an
+endpoint counts for one of the two paths and not for the other, and the correct statement is
 
-`SF(-A; a, b) = dim ker A(b) - dim ker A(a) - SF(A; a, b)`
+$`\operatorname{SF}(-A; a, b) = \dim\ker A(b) - \dim\ker A(a) - \operatorname{SF}(A; a, b)`
 
-(`TauCeti.spectralFlow_neg`). In particular negation negates the spectral flow when the endpoints
-are invertible (`TauCeti.spectralFlow_neg_of_ker_eq_bot`). This is how the two sign conventions for
-the trajectory operator, `d/ds + A` and `d/ds - A`, are compared.
+({forward}`TauCeti.spectralFlow_neg`). In particular negation negates the spectral flow when the
+endpoints are invertible ({forward}`TauCeti.spectralFlow_neg_of_ker_eq_bot`). This is how the two
+sign conventions for the trajectory operator, $`d/ds + A` and $`d/ds - A`, are compared.
 
-The proof compares local counts. A spectral cut of `A` is one of `-A`
-(`TauCeti.isSpectralCutOn_neg_iff`), since the interval `[-c, c]` is symmetric. At an operator `S`
-with a cut `c`, the eigenvalues of `-S` in `[0, c]` are those of `S` in `[-c, 0]`, and together
-with those of `S` in `[0, c]` they make up all the eigenvalues of `S` in `[-c, c]`, the eigenvalue
-`0` counted twice:
+The proof compares local counts. A spectral cut of $`A` is one of $`-A`
+({forward}`TauCeti.isSpectralCutOn_neg_iff`), since the interval $`[-c, c]` is symmetric. At an
+operator $`S` with a cut $`c`, the eigenvalues of $`-S` in $`[0, c]` are those of $`S` in
+$`[-c, 0]`, and together with those of $`S` in $`[0, c]` they make up all the eigenvalues of $`S` in
+$`[-c, c]`, the eigenvalue $`0` counted twice:
 
-`#(-S, [0, c]) + #(S, [0, c]) = #(S, [-c, c]) + dim ker S`
+$`\#(-S, [0, c]) + \#(S, [0, c]) = \#(S, [-c, c]) + \dim\ker S`
 
-(`TauCeti.spectralCount_neg_add_spectralCount`). Along an interval with a cut, the middle term is
-constant, so `t ↦ dim ker A(t) - F t` is a spectral flow potential of `-A` whenever `F` is one of
-`A`.
+({forward}`TauCeti.spectralCount_neg_add_spectralCount`). Along an interval with a cut, the middle
+term is constant, so $`t \mapsto \dim \ker A(t) - F t` is a spectral flow potential of $`-A`
+whenever $`F` is one of $`A`.
 
 ## Main results
 
-* `TauCeti.isSpectralCutOn_neg_iff`: spectral cuts of the negated family.
-* `TauCeti.spectralCount_neg_add_spectralCount`: the eigenvalue counts of `-S` and of `S`.
-* `TauCeti.spectralFlow_neg`: the spectral flow of `-A`.
-* `TauCeti.spectralFlow_neg_of_ker_eq_bot`: with invertible endpoints, negating the path negates
-  its spectral flow.
+* {forward}`TauCeti.isSpectralCutOn_neg_iff`: spectral cuts of the negated family.
+* {forward}`TauCeti.spectralCount_neg_add_spectralCount`: the eigenvalue counts of $`-S` and of
+  $`S`.
+* {forward}`TauCeti.spectralFlow_neg`: the spectral flow of $`-A`.
+* {forward}`TauCeti.spectralFlow_neg_of_ker_eq_bot`: with invertible endpoints, negating the path
+  negates its spectral flow.
 
 ## References
 
-* J. Phillips, *Self-adjoint Fredholm operators and spectral flow*, Canad. Math. Bull. **39**
+* J. Phillips, _Self-adjoint Fredholm operators and spectral flow_, Canad. Math. Bull. *39*
   (1996), 460--467.
 -/
 
@@ -62,8 +66,8 @@ variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpac
 
 namespace TauCeti
 
-/-- **Spectral cuts of the negated family.** `c` is a spectral cut of `u ↦ -A u` on `s` exactly
-when it is a spectral cut of `A` on `s`. -/
+/-- *Spectral cuts of the negated family.* {lean}`c` is a spectral cut of $`u \mapsto -A u` on
+{lean}`s` exactly when it is a spectral cut of {lean}`A` on {lean}`s`. -/
 theorem isSpectralCutOn_neg_iff {α : Type*} {A : α → H →L[𝕜] H} {c : ℝ} {s : Set α} :
     IsSpectralCutOn (fun u ↦ -A u) c s ↔ IsSpectralCutOn A c s := by
   simp only [isSpectralCutOn_iff]
@@ -82,10 +86,11 @@ theorem isSpectralCutOn_neg_iff {α : Type*} {A : α → H →L[𝕜] H} {c : �
 
 variable [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)]
 
-/-- **The eigenvalue counts of `-S` and of `S`.** Let `S` be self-adjoint and `c > 0` with `±c`
-outside its spectrum and a spectral projection for `[-c, c]` of finite rank. The eigenvalues of
-`-S` in `[0, c]` are those of `S` in `[-c, 0]`, so together with the eigenvalues of `S` in `[0, c]`
-they are the eigenvalues of `S` in `[-c, c]`, with the eigenvalue `0` counted twice. -/
+/-- *The eigenvalue counts of $`-S` and of {lean}`S`.* Let {lean}`S` be self-adjoint and $`c > 0`
+with $`\pm c` outside its spectrum and a spectral projection for $`[-c, c]` of finite rank. The
+eigenvalues of $`-S` in $`[0, c]` are those of {lean}`S` in $`[-c, 0]`, so together with the
+eigenvalues of {lean}`S` in $`[0, c]` they are the eigenvalues of {lean}`S` in $`[-c, c]`, with the
+eigenvalue $`0` counted twice. -/
 theorem spectralCount_neg_add_spectralCount {S : H →L[𝕜] H} (hS : IsSelfAdjoint S) {c : ℝ}
     (hc : 0 < c) (h₁ : -c ∉ spectrum ℝ S) (h₂ : c ∉ spectrum ℝ S)
     (hfd : FiniteDimensional 𝕜 (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) S).range) :
@@ -145,13 +150,13 @@ theorem spectralCount_neg_add_spectralCount {S : H →L[𝕜] H} (hS : IsSelfAdj
 
 variable {A : ℝ → H →L[𝕜] H} {a b : ℝ}
 
-/-- **The spectral flow of the negated path.** For a continuous path `A` of self-adjoint Fredholm
-operators on `[a, b]`,
+/-- *The spectral flow of the negated path.* For a continuous path {lean}`A` of self-adjoint
+Fredholm operators on $`[a, b]`,
 
-`SF(-A; a, b) = dim ker A(b) - dim ker A(a) - SF(A; a, b)`.
+$`\operatorname{SF}(-A; a, b) = \dim\ker A(b) - \dim\ker A(a) - \operatorname{SF}(A; a, b)`.
 
-The correction comes from Phillips' convention, which counts the eigenvalue `0` with the
-nonnegative ones, for `A` as for `-A`. -/
+The correction comes from Phillips' convention, which counts the eigenvalue $`0` with the
+nonnegative ones, for {lean}`A` as for $`-A`. -/
 theorem spectralFlow_neg (hab : a ≤ b) (hA : ContinuousOn A (Icc a b))
     (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t)) (hF : ∀ t ∈ Icc a b, (A t).IsFredholm) :
     spectralFlow (fun t ↦ -A t) a b =
@@ -183,9 +188,9 @@ theorem spectralFlow_neg (hab : a ≤ b) (hA : ContinuousOn A (Icc a b))
     spectralFlow_eq_sub hab hA hsa hF hFp]
   ring
 
-/-- **Negation with invertible endpoints.** For a continuous path `A` of self-adjoint Fredholm
-operators on `[a, b]` whose endpoints are injective, the spectral flow of `-A` is minus that of
-`A`. -/
+/-- *Negation with invertible endpoints.* For a continuous path {lean}`A` of self-adjoint Fredholm
+operators on $`[a, b]` whose endpoints are injective, the spectral flow of $`-A` is minus that of
+{lean}`A`. -/
 theorem spectralFlow_neg_of_ker_eq_bot (hab : a ≤ b) (hA : ContinuousOn A (Icc a b))
     (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t)) (hF : ∀ t ∈ Icc a b, (A t).IsFredholm)
     (ha : (A a).ker = ⊥) (hb : (A b).ker = ⊥) :

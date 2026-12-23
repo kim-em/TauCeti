@@ -8,33 +8,39 @@ module
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Basic
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Applying a continuous linear map to the values of Besov distributions
 
-A continuous linear map `L : F →L[ℂ] G` acts on `F`-valued tempered distributions by
-`(L u) ψ = L (u ψ)`. Every Littlewood–Paley block `Δⱼ` acts by precomposing the test function, so it
-commutes with `L`, and `L` maps `Lᵖ(E, F)` to `Lᵖ(E, G)` with operator norm at most `‖L‖`. Hence `L`
-induces a bounded linear map `B^s_{p,q}(E, F) →L[ℂ] B^s_{p,q}(E, G)` of norm at most `‖L‖`,
-functorial in `L`; a continuous linear equivalence `F ≃L[ℂ] G` induces an isomorphism of Besov
+A continuous linear map $`L` from $`F` to $`G` over $`\mathbb{C}` acts on $`F`-valued tempered
+distributions by $`(L u)(\psi) = L(u(\psi))`. Every Littlewood–Paley block $`\Delta_j` acts by
+precomposing the test function, so it commutes with $`L`, and $`L` maps $`L^p(E, F)` to $`L^p(E, G)`
+with operator norm at most $`\|L\|`. Hence $`L` induces a bounded linear map from $`B^s_{p,q}(E, F)`
+to $`B^s_{p,q}(E, G)` (continuous and $`\mathbb{C}`-linear) of norm at most $`\|L\|`, functorial in
+$`L`; a continuous linear equivalence $`F \simeq_{\mathbb{C}} G` induces an isomorphism of Besov
 spaces.
 
 ## Main declarations
 
-* `TemperedDistribution.MemBesov.postcomp`: `L` maps `B^s_{p,q}(E, F)` into `B^s_{p,q}(E, G)` at the
-  level of tempered distributions.
-* `TemperedDistribution.memBesov_iff_forall_postcomp_coord`: for finite-dimensional `F`, `u` lies in
-  `B^s_{p,q}(E, F)` exactly when its coordinates in a basis do.
-* `TauCeti.BesovSpace.postcomp`: the induced operator `B^s_{p,q}(E, F) →L[ℂ] B^s_{p,q}(E, G)`, of
-  norm at most `‖L‖` (`TauCeti.BesovSpace.norm_postcomp_le`).
-* `TauCeti.BesovSpace.sum_postcomp_toSpanSingleton_coord`: for finite-dimensional `F`, every
-  `u ∈ B^s_{p,q}(E, F)` is the sum of its scalar coordinates in a basis times the basis vectors.
-* `TauCeti.BesovSpace.postcompEquiv`: the isomorphism `B^s_{p,q}(E, F) ≃L[ℂ] B^s_{p,q}(E, G)`
-  induced by `F ≃L[ℂ] G`.
+* {forward}`TemperedDistribution.MemBesov.postcomp`: $`L` maps $`B^s_{p,q}(E, F)` into
+  $`B^s_{p,q}(E, G)` at the level of tempered distributions.
+* {forward}`TemperedDistribution.memBesov_iff_forall_postcomp_coord`: for finite-dimensional $`F`,
+  $`u` lies in $`B^s_{p,q}(E, F)` exactly when its coordinates in a basis do.
+* {forward}`TauCeti.BesovSpace.postcomp`: the induced operator from $`B^s_{p,q}(E, F)` to
+  $`B^s_{p,q}(E, G)` (continuous and $`\mathbb{C}`-linear), of norm at most $`\|L\|`
+  ({forward}`TauCeti.BesovSpace.norm_postcomp_le`).
+* {forward}`TauCeti.BesovSpace.sum_postcomp_toSpanSingleton_coord`: for finite-dimensional $`F`,
+  every $`u \in B^s_{p,q}(E, F)` is the sum of its scalar coordinates in a basis times the basis
+  vectors.
+* {forward}`TauCeti.BesovSpace.postcompEquiv`: the isomorphism
+  $`B^s_{p,q}(E, F) \simeq_{\mathbb{C}} B^s_{p,q}(E, G)` induced by $`F \simeq_{\mathbb{C}} G`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.
 -/
 
 public section
@@ -52,8 +58,8 @@ namespace TemperedDistribution
 
 variable [CompleteSpace F] [CompleteSpace G]
 
-/-- Applying a continuous linear map `L : F →L[ℂ] G` to the values of a tempered distribution in
-`B^s_{p,q}(E, F)` produces a tempered distribution in `B^s_{p,q}(E, G)`. -/
+/-- Applying a continuous linear map {lean}`L : F →L[ℂ] G` to the values of a tempered distribution
+in $`B^s_{p,q}(E, F)` produces a tempered distribution in $`B^s_{p,q}(E, G)`. -/
 theorem MemBesov.postcomp {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) (L : F →L[ℂ] G) :
     MemBesov φ s p q (PointwiseConvergenceCLM.postcomp 𝓢(E, ℂ) L u : 𝓢'(E, G)) := by
@@ -65,9 +71,10 @@ theorem MemBesov.postcomp {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0�
   gcongr
   exact L.norm_compLp_le (f j)
 
-/-- **Besov regularity is tested on coordinates.** For a basis `(e_j)` of a finite-dimensional `F`
-with coordinate functionals `(c_j)`, a tempered distribution `u` with values in `F` lies in
-`B^s_{p,q}(E, F)` exactly when each coordinate `ψ ↦ c_j (u ψ)` lies in `B^s_{p,q}(E, ℂ)`. -/
+/-- *Besov regularity is tested on coordinates.* For a basis $`(e_j)` of a finite-dimensional
+{lean}`F` with coordinate functionals $`(c_j)`, a tempered distribution {lean}`u` with values in
+{lean}`F` lies in $`B^s_{p,q}(E, F)` exactly when each coordinate $`\psi \mapsto c_j(u(\psi))` lies
+in $`B^s_{p,q}(E, \mathbb{C})`. -/
 theorem memBesov_iff_forall_postcomp_coord [FiniteDimensional ℂ F] {ι : Type*}
     (b : Module.Basis ι ℂ F) {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     {u : 𝓢'(E, F)} :
@@ -88,7 +95,7 @@ open TemperedDistribution
 variable [CompleteSpace F] [CompleteSpace G] [CompleteSpace H]
   {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The Besov norm of `L ∘ u` is at most `‖L‖ ‖u‖`. -/
+/-- The Besov norm of $`L \circ u` is at most $`\|L\| \|u\|`. -/
 private theorem norm_postcomp_le_aux (L : F →L[ℂ] G) (u : BesovSpace F φ s p q) :
     ‖(u.memBesov_toDistr.postcomp L).toBesovSpace‖ ≤ ‖L‖ * ‖u‖ := by
   obtain ⟨v, hv, hvn⟩ := exists_toDistr_eq_and_norm_le_of_block
@@ -100,9 +107,10 @@ private theorem norm_postcomp_le_aux (L : F →L[ℂ] G) (u : BesovSpace F φ s 
   rwa [← ext (hv.trans (MemBesov.toDistr_toBesovSpace _).symm)]
 
 variable (φ s p q) in
-/-- The bounded operator `B^s_{p,q}(E, F) →L[ℂ] B^s_{p,q}(E, G)` induced by a continuous linear map
-`L : F →L[ℂ] G` on the fiber. It sends `u` to the distribution `ψ ↦ L (u ψ)` and each block `Δⱼ u`
-to `L ∘ Δⱼ u`, with operator norm at most `‖L‖`. -/
+/-- The bounded operator from $`B^s_{p,q}(E, F)` to $`B^s_{p,q}(E, G)` (continuous and
+$`\mathbb{C}`-linear) induced by a continuous linear map {lean}`L : F →L[ℂ] G` on the fiber. It
+sends $`u` to the distribution $`\psi \mapsto L(u(\psi))` and each block $`\Delta_j u` to
+$`L \circ \Delta_j u`, with operator norm at most $`\|L\|`. -/
 def postcomp (L : F →L[ℂ] G) : BesovSpace F φ s p q →L[ℂ] BesovSpace G φ s p q :=
   LinearMap.mkContinuous
     { toFun u := (u.memBesov_toDistr.postcomp L).toBesovSpace
@@ -166,9 +174,10 @@ theorem postcomp_postcomp (L₁ : G →L[ℂ] H) (L₂ : F →L[ℂ] G) (u : Bes
     postcomp φ s p q L₁ (postcomp φ s p q L₂ u) = postcomp φ s p q (L₁.comp L₂) u := by
   rw [postcomp_comp, ContinuousLinearMap.comp_apply]
 
-/-- **Expansion in a basis of the values.** For a basis `(e_j)` of a finite-dimensional `F` with
-coordinate functionals `(c_j)`, every `u ∈ B^s_{p,q}(E, F)` is the sum `∑ⱼ e_j (c_j u)` of its
-scalar coordinates `c_j u ∈ B^s_{p,q}(E, ℂ)` times the basis vectors. -/
+/-- *Expansion in a basis of the values.* For a basis $`(e_j)` of a finite-dimensional {lean}`F`
+with coordinate functionals $`(c_j)`, every $`u \in B^s_{p,q}(E, F)` is the sum
+$`\sum_j e_j (c_j u)` of its scalar coordinates $`c_j u \in B^s_{p,q}(E, \mathbb{C})` times the
+basis vectors. -/
 theorem sum_postcomp_toSpanSingleton_coord [FiniteDimensional ℂ F] {ι : Type*} [Fintype ι]
     (b : Module.Basis ι ℂ F) (u : BesovSpace F φ s p q) :
     ∑ j, postcomp φ s p q (ContinuousLinearMap.toSpanSingleton ℂ (b j))
@@ -179,8 +188,8 @@ theorem sum_postcomp_toSpanSingleton_coord [FiniteDimensional ℂ F] {ι : Type*
   exact PointwiseConvergenceCLM.sum_postcomp_toSpanSingleton_coord b u.toDistr
 
 variable (φ s p q) in
-/-- A continuous linear equivalence `e : F ≃L[ℂ] G` on the fiber induces an isomorphism of Besov
-spaces `B^s_{p,q}(E, F) ≃L[ℂ] B^s_{p,q}(E, G)`. -/
+/-- A continuous linear equivalence {lean}`e : F ≃L[ℂ] G` on the fiber induces an isomorphism of
+Besov spaces $`B^s_{p,q}(E, F) \simeq_{\mathbb{C}} B^s_{p,q}(E, G)`. -/
 def postcompEquiv (e : F ≃L[ℂ] G) : BesovSpace F φ s p q ≃L[ℂ] BesovSpace G φ s p q :=
   ContinuousLinearEquiv.ofContinuousLinearMap
     (postcomp φ s p q (e : F →L[ℂ] G))

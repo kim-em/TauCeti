@@ -637,9 +637,10 @@ private theorem map_detLineCongrOfEq_rayOfNeZero_prodMap {T T₁ : E →L[ℝ] F
 
 omit [CompleteSpace E] [CompleteSpace F] [CompleteSpace E'] [CompleteSpace F'] in
 /-- For $`T_1 = T` and $`S_1 = S`, the identification of the determinant lines of $`T \oplus S` and
-$`T_1 \oplus S_1`, read on the determinant line of `(T₁ : E →ₗ[ℝ] F).prodMap S₁`, carries the
-orientation of the normalized direct sum of the identifications of {lean}`x` and {lean}`y` to that
-of the normalized direct sum of {lean}`x` and {lean}`y`. -/
+$`T_1 \oplus S_1`, read on the determinant line of
+{lean}`(T₁ : E →ₗ[ℝ] F).prodMap (S₁ : E' →ₗ[ℝ] F')`, carries the orientation of the normalized
+direct sum of the identifications of {lean}`x` and {lean}`y` to that of the normalized direct sum
+of {lean}`x` and {lean}`y`. -/
 private theorem map_detLineCongrOfEq_rayOfNeZero_prodMap_coe {T T₁ : E →L[ℝ] F}
     {S S₁ : E' →L[ℝ] F'} [FiniteDimensional ℝ (LinearMap.ker (T : E →ₗ[ℝ] F))]
     [FiniteDimensional ℝ (F ⧸ LinearMap.range (T : E →ₗ[ℝ] F))]
@@ -691,7 +692,8 @@ orientation of $`B \oplus B'`, built from $`A \oplus A'` with the product almost
 is that of the direct sum of {lean}`u` and {lean}`u'` ({name}`LinearMap.detLineProdMapEquiv`),
 normalized by the sign $`(-1)^{\dim \operatorname{coker} B \cdot \dim \operatorname{coker} B'}` of
 {name}`TauCeti.detLineOrientationTransport_prodMap`. It is read on the determinant line of
-`(B : E →ₗ[ℝ] F).prodMap B'` through {name}`ContinuousLinearMap.coe_prodMap`. -/
+{lean}`(B : E →ₗ[ℝ] F).prodMap (B' : E' →ₗ[ℝ] F')` through
+{name}`ContinuousLinearMap.coe_prodMap`. -/
 theorem IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hA' : IsComplexLinearMap J₁ J₁' (A' : E' →ₗ[ℝ] F'))

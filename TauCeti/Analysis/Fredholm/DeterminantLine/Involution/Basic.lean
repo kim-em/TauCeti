@@ -11,86 +11,92 @@ public import TauCeti.Analysis.Fredholm.Involution
 public import TauCeti.Analysis.Normed.Operator.Eigenspace
 public import TauCeti.LinearAlgebra.Eigenspace.ContinuousLinearMap
 public import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of operators commuting with involutions
 
-Let `σE` and `σF` be continuous linear involutions of `E` and `F`, and let `T : E →L F` intertwine
-them, `T ∘ σE = σF ∘ T`. Splitting `E` and `F` into the `±1`-eigenspaces of the involutions
-(`ContinuousLinearMap.equivEigenspaceProd`) conjugates `T` to the direct sum `T₊ ⊕ T₋` of its
-restrictions `T₊` and `T₋` to the `1`- and `-1`-eigenspaces
-(`ContinuousLinearMap.equivEigenspaceProd_comp`). So `T` is Fredholm exactly when `T₊` and `T₋`
-are (`ContinuousLinearMap.isFredholm_iff_isFredholm_restrictEigenspace_one_and_neg_one`), and its
+Let $`\sigma_E` and $`\sigma_F` be continuous linear involutions of $`E` and $`F`, and let
+$`T : E \to L F` intertwine them, $`T \circ \sigma_E = \sigma_F \circ T`. Splitting $`E` and $`F`
+into the $`\pm1`-eigenspaces of the involutions ({name}`ContinuousLinearMap.equivEigenspaceProd`)
+conjugates $`T` to the direct sum $`T_+ \oplus T_-` of its restrictions $`T_+` and $`T_-` to the
+$`1`- and $`-1`-eigenspaces ({name}`ContinuousLinearMap.equivEigenspaceProd_comp`). So $`T` is
+Fredholm exactly when $`T_+` and $`T_-` are
+({name}`ContinuousLinearMap.isFredholm_iff_isFredholm_restrictEigenspace_one_and_neg_one`), and its
 determinant line is the tensor product of theirs,
 
-`det T ≃ det T₊ ⊗ det T₋`  (`ContinuousLinearMap.detLineEigenspaceEquiv`):
+$`\det T \simeq \det T_+ \otimes \det T_-`  ({forward}`ContinuousLinearMap.detLineEigenspaceEquiv`):
 
-the transport along the splitting (`LinearMap.detLineCongr`), followed by the direct sum
-isomorphism `LinearMap.detLineProdMapEquiv`, normalized by the sign
-`(-1) ^ (dim coker T₊ * dim coker T₋)`. Cokernel dimensions jump along families of operators, and
-with this sign the direct sum isomorphism carries continuous orientations to continuous
-orientations (`TauCeti.IsDetLineCoherentOn.prodMap`).
+the transport along the splitting ({name}`LinearMap.detLineCongr`), followed by the direct sum
+isomorphism {name}`LinearMap.detLineProdMapEquiv`, normalized by the sign
+$`(-1)^{\dim \operatorname{coker} T_+ \cdot \dim \operatorname{coker} T_-}`. Cokernel dimensions
+jump along families of operators, and with this sign the direct sum isomorphism carries continuous
+orientations to continuous orientations ({name}`TauCeti.IsDetLineCoherentOn.prodMap`).
 
 This file shows that the splitting is compatible with orientation transport and with the
 orientations of bijective operators.
 
-* **Orientation transport.** Let `T t` be a path of Fredholm operators intertwining the same
-  involutions, continuous between `a` and `b`. Its restrictions are continuous paths of Fredholm
-  operators (`ContinuousOn.restrictEigenspace`). Transporting along `T` the orientation of `det T a`
-  that splits as the orientations of `v₀ ∈ det T₊ a` and `v₀' ∈ det T₋ a` gives the orientation
-  of `det T b` that splits as their transports along `T₊` and `T₋`
-  (`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`). The proof transports the
-  orientation along the constant splitting (`TauCeti.detLineOrientationTransport_map_detLineCongr`)
-  and splits the transport along the direct sum
-  (`TauCeti.detLineOrientationTransport_prodMap`).
-* **Bijective operators.** If `T` is bijective, so are `T₊` and `T₋`
-  (`ContinuousLinearMap.restrictEigenspace_bijective`), all cokernels vanish, and reading the
-  split element `v ⊗ v'` of `det T` in the trivialization given by bijectivity
-  (`LinearMap.detLineEquivOfBijective`) gives the product of the readings of `v` and `v'`
-  (`ContinuousLinearMap.detLineEquivOfBijective_detLineEigenspaceEquiv_symm_tmul`).
-* **Signs.** Together: when `T b` is bijective, the sign of an orientation transported along `T`
-  from a split orientation at `a` is the product of the signs of the orientations transported along
-  `T₊` and `T₋` (`TauCeti.sign_detLineEquivOfBijective_eq_mul_of_detLineOrientationTransport`).
+* *Orientation transport.* Let $`T(t)` be a path of Fredholm operators intertwining the same
+  involutions, continuous between $`a` and $`b`. Its restrictions are continuous paths of Fredholm
+  operators ({name}`ContinuousOn.restrictEigenspace`). Transporting along $`T` the orientation of
+  $`\det(T, a)` that splits as the orientations of $`v_0 \in \det T_+ a` and $`v_0' \in \det T_- a`
+  gives the orientation of $`\det(T, b)` that splits as their transports along $`T_+` and $`T_-`
+  ({forward}`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`). The proof transports
+  the orientation along the constant splitting
+  ({name}`TauCeti.detLineOrientationTransport_map_detLineCongr`) and splits the transport along the
+  direct sum ({name}`TauCeti.detLineOrientationTransport_prodMap`).
+* *Bijective operators.* If $`T` is bijective, so are $`T_+` and $`T_-`
+  ({name}`ContinuousLinearMap.restrictEigenspace_bijective`), all cokernels vanish, and reading the
+  split element $`v \otimes v'` of $`\det T` in the trivialization given by bijectivity
+  ({name}`LinearMap.detLineEquivOfBijective`) gives the product of the readings of $`v` and $`v'`
+  ({forward}`ContinuousLinearMap.detLineEquivOfBijective_detLineEigenspaceEquiv_symm_tmul`).
+* *Signs.* Together: when $`T(b)` is bijective, the sign of an orientation transported along $`T`
+  from a split orientation at $`a` is the product of the signs of the orientations transported along
+  $`T_+` and $`T_-`
+  ({forward}`TauCeti.sign_detLineEquivOfBijective_eq_mul_of_detLineOrientationTransport`).
 
 In Taubes's count of pseudoholomorphic curves the determinant signs of the normal operators of a
 square-zero torus twisted by its real sign characters label the torus. On the double cover of the
-torus cut out by a sign character `ι`, the deck transformation is an involution commuting with
-the normal operator of the cover, and its `±1`-eigenspaces are the sections twisted by the
-restriction of a character `χ` and by `χ + ι`. The sign of the operator on the cover is therefore
-the product of the signs of the two twisted operators, once the reference orientations at the
-starting point of the path split in the same way. For canonical orientations, transported from
+torus cut out by a sign character $`\iota`, the deck transformation is an involution commuting with
+the normal operator of the cover, and its $`\pm1`-eigenspaces are the sections twisted by the
+restriction of a character $`\chi` and by $`\chi + \iota`. The sign of the operator on the cover is
+therefore the product of the signs of the two twisted operators, once the reference orientations at
+the starting point of the path split in the same way. For canonical orientations, transported from
 complex-linear references, they do
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`, in
-`TauCeti.Analysis.Fredholm.DeterminantLine.Involution.Complex`). Along an equality of operators the
-splitting is natural
-(`TauCeti.map_detLineCongrOfEq_rayOfNeZero_detLineEigenspaceEquiv_symm_tmul`).
+({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Involution.Complex")}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_mul`,
+in {module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.Involution.Complex`). Along an
+equality of operators the splitting is natural
+({forward}`TauCeti.map_detLineCongrOfEq_rayOfNeZero_detLineEigenspaceEquiv_symm_tmul`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.detLineEigenspaceEquiv`: `det T ≃ det T₊ ⊗ det T₋` for an operator
-  commuting with involutions.
+* {forward}`ContinuousLinearMap.detLineEigenspaceEquiv`: $`\det T \simeq \det T_+ \otimes \det T_-`
+  for an operator commuting with involutions.
 
 ## Main results
 
-* `ContinuousLinearMap.detLineEigenspaceEquiv_symm_tmul`: the inverse isomorphism on pure tensors.
-* `ContinuousLinearMap.detLineCongr_detLineEigenspaceEquiv_symm_tmul`: read along the splitting,
-  it is the normalized direct sum in the determinant line of `T₊ ⊕ T₋`.
-* `ContinuousLinearMap.detLineEquivOfBijective_detLineEigenspaceEquiv_symm_tmul`: for bijective
-  operators the trivializations given by bijectivity multiply.
-* `TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`: orientation transport
+* {forward}`ContinuousLinearMap.detLineEigenspaceEquiv_symm_tmul`: the inverse isomorphism on pure
+  tensors.
+* {forward}`ContinuousLinearMap.detLineCongr_detLineEigenspaceEquiv_symm_tmul`: read along the
+  splitting, it is the normalized direct sum in the determinant line of $`T_+ \oplus T_-`.
+* {forward}`ContinuousLinearMap.detLineEquivOfBijective_detLineEigenspaceEquiv_symm_tmul`: for
+  bijective operators the trivializations given by bijectivity multiply.
+* {forward}`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`: orientation transport
   commutes with the splitting.
-* `TauCeti.sign_detLineEquivOfBijective_eq_mul_of_detLineOrientationTransport`: transported
+* {forward}`TauCeti.sign_detLineEquivOfBijective_eq_mul_of_detLineOrientationTransport`: transported
   signs multiply.
-* `TauCeti.map_detLineCongrOfEq_rayOfNeZero_detLineEigenspaceEquiv_symm_tmul`: the splitting is
-  natural along equalities of operators.
+* {forward}`TauCeti.map_detLineCongrOfEq_rayOfNeZero_detLineEigenspaceEquiv_symm_tmul`: the
+  splitting is natural along equalities of operators.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -116,13 +122,14 @@ variable (T : E →L[𝕜] F) (hσE : Function.Involutive σE) (hσF : Function.
   [FiniteDimensional 𝕜 (eigenspace (σF : End 𝕜 F) 1 ⧸ (T.restrictEigenspace hT 1).range)]
   [FiniteDimensional 𝕜 (eigenspace (σF : End 𝕜 F) (-1) ⧸ (T.restrictEigenspace hT (-1)).range)]
 
-/-- **The determinant line of an operator commuting with involutions.** If `T` intertwines the
-involutions `σE` and `σF`, its determinant line is the tensor product of the determinant lines of
-its restrictions `T₊` and `T₋` to the `1`- and `-1`-eigenspaces: the transport along the
-splitting of `E` and `F` by the involutions, followed by the direct sum isomorphism
-`LinearMap.detLineProdMapEquiv` and the sign `(-1) ^ (dim coker T₊ * dim coker T₋)`. With this
-sign the isomorphism is compatible with orientation transport along families
-(`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`). -/
+/-- *The determinant line of an operator commuting with involutions.* If {lean}`T` intertwines the
+involutions {lean}`σE` and {lean}`σF`, its determinant line is the tensor product of the determinant
+lines of its restrictions $`T_+` and $`T_-` to the $`1`- and $`-1`-eigenspaces: the transport along
+the splitting of {lean}`E` and {lean}`F` by the involutions, followed by the direct sum isomorphism
+{name}`LinearMap.detLineProdMapEquiv` and the sign
+$`(-1)^{\dim \operatorname{coker} T_+ \cdot \dim \operatorname{coker} T_-}`. With this sign the
+isomorphism is compatible with orientation transport along families
+({forward}`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`). -/
 def detLineEigenspaceEquiv :
     (T : E →ₗ[𝕜] F).detLine ≃ₗ[𝕜]
       (T.restrictEigenspace hT 1 : eigenspace (σE : End 𝕜 E) 1 →ₗ[𝕜]
@@ -136,8 +143,9 @@ def detLineEigenspaceEquiv :
       ((-1 : 𝕜ˣ) ^ (finrank 𝕜 (eigenspace (σF : End 𝕜 F) 1 ⧸ (T.restrictEigenspace hT 1).range) *
         finrank 𝕜 (eigenspace (σF : End 𝕜 F) (-1) ⧸ (T.restrictEigenspace hT (-1)).range)))))
 
-/-- `ContinuousLinearMap.detLineEigenspaceEquiv` is the transport along the splitting, followed by
-the direct sum isomorphism and the sign `(-1) ^ (dim coker T₊ * dim coker T₋)`. -/
+/-- {name}`ContinuousLinearMap.detLineEigenspaceEquiv` is the transport along the splitting,
+followed by the direct sum isomorphism and the sign
+$`(-1)^{\dim \operatorname{coker} T_+ \cdot \dim \operatorname{coker} T_-}`. -/
 theorem detLineEigenspaceEquiv_def :
     detLineEigenspaceEquiv T hσE hσF hT =
       ((T : E →ₗ[𝕜] F).detLineCongr (equivEigenspaceProd σE hσE).toLinearEquiv
@@ -150,8 +158,8 @@ theorem detLineEigenspaceEquiv_def :
                 (T.restrictEigenspace hT (-1)).range))))) :=
   (rfl)
 
-/-- The inverse of `ContinuousLinearMap.detLineEigenspaceEquiv` on pure tensors: the normalized
-direct sum of `v` and `v'`, transported back along the splitting. -/
+/-- The inverse of {name}`ContinuousLinearMap.detLineEigenspaceEquiv` on pure tensors: the
+normalized direct sum of {lean}`v` and {lean}`v'`, transported back along the splitting. -/
 theorem detLineEigenspaceEquiv_symm_tmul
     (v : (T.restrictEigenspace hT 1 : eigenspace (σE : End 𝕜 E) 1 →ₗ[𝕜]
       eigenspace (σF : End 𝕜 F) 1).detLine)
@@ -174,10 +182,11 @@ theorem detLineEigenspaceEquiv_symm_tmul
   -- The two signs `(-1) ^ (dim coker T₊ * dim coker T₋)` cancel.
   simp [← mul_pow]
 
-/-- Read along the splitting by the involutions (`LinearMap.detLineCongr` along
-`ContinuousLinearMap.equivEigenspaceProd`), the element of `det T` corresponding to `v ⊗ v'` is
-the normalized direct sum `(-1) ^ (dim coker T₊ * dim coker T₋) • (v ⊕ v')` in the determinant line
-of the direct sum `T₊ ⊕ T₋`. -/
+/-- Read along the splitting by the involutions ({name}`LinearMap.detLineCongr` along
+{name}`ContinuousLinearMap.equivEigenspaceProd`), the element of $`\det T` corresponding to
+$`v \otimes v'` is the normalized direct sum
+$`(-1)^{\dim \operatorname{coker} T_+ \cdot \dim \operatorname{coker} T_-} \cdot (v \oplus v')` in
+the determinant line of the direct sum $`T_+ \oplus T_-`. -/
 theorem detLineCongr_detLineEigenspaceEquiv_symm_tmul
     (v : (T.restrictEigenspace hT 1 : eigenspace (σE : End 𝕜 E) 1 →ₗ[𝕜]
       eigenspace (σF : End 𝕜 F) 1).detLine)
@@ -195,11 +204,12 @@ theorem detLineCongr_detLineEigenspaceEquiv_symm_tmul
           (v ⊗ₜ v') := by
   rw [detLineEigenspaceEquiv_symm_tmul, LinearEquiv.apply_symm_apply]
 
-/-- **Bijective operators.** If `T` is bijective, so are its restrictions `T₊` and `T₋`
-(`ContinuousLinearMap.restrictEigenspace_bijective`), and reading the element of `det T`
-corresponding to `v ⊗ v'` in the trivialization given by bijectivity
-(`LinearMap.detLineEquivOfBijective`) gives the product of the readings of `v` and `v'`. So the
-orientation given by bijectivity splits as the orientations given by bijectivity. -/
+/-- *Bijective operators.* If {lean}`T` is bijective, so are its restrictions $`T_+` and $`T_-`
+({name}`ContinuousLinearMap.restrictEigenspace_bijective`), and reading the element of $`\det T`
+corresponding to $`v \otimes v'` in the trivialization given by bijectivity
+({name}`LinearMap.detLineEquivOfBijective`) gives the product of the readings of {lean}`v` and
+{lean}`v'`. So the orientation given by bijectivity splits as the orientations given by bijectivity.
+-/
 theorem detLineEquivOfBijective_detLineEigenspaceEquiv_symm_tmul (hb : Function.Bijective T)
     (v : (T.restrictEigenspace hT 1 : eigenspace (σE : End 𝕜 E) 1 →ₗ[𝕜]
       eigenspace (σF : End 𝕜 F) 1).detLine)
@@ -236,9 +246,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   {T : ℝ → E →L[ℝ] F} {a b : ℝ}
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- The ray form of `ContinuousLinearMap.detLineCongr_detLineEigenspaceEquiv_symm_tmul`, with the
-direct sum `T₊ ⊕ T₋` written as a continuous linear map, as orientation transport along the direct
-sum (`TauCeti.detLineOrientationTransport_prodMap`) states it. -/
+/-- The ray form of {name}`ContinuousLinearMap.detLineCongr_detLineEigenspaceEquiv_symm_tmul`, with
+the direct sum $`T_+ \oplus T_-` written as a continuous linear map, as orientation transport along
+the direct sum ({name}`TauCeti.detLineOrientationTransport_prodMap`) states it. -/
 private theorem ray_map_detLineCongr_detLineEigenspaceEquiv_symm_tmul (T : E →L[ℝ] F)
     (hσE : Function.Involutive σE) (hσF : Function.Involutive σF) (hT : T.comp σE = σF.comp T)
     [FiniteDimensional ℝ (T.restrictEigenspace hT 1).ker]
@@ -279,12 +289,13 @@ private theorem ray_map_detLineCongr_detLineEigenspaceEquiv_symm_tmul (T : E →
   -- is the one of `ContinuousLinearMap.detLineCongr_detLineEigenspaceEquiv_symm_tmul`.
   exact (ray_eq_iff _ _).2 (detLineCongr_detLineEigenspaceEquiv_symm_tmul T hσE hσF hT v v' ▸ .rfl)
 
-/-- **Orientation transport commutes with the splitting by involutions.** Let `T` be a path of
-operators intertwining the involutions `σE` and `σF`, continuous and Fredholm between `a` and `b`,
-and let the orientations of `v₀` and `v₀'` be transported along its restrictions `T₊` and `T₋` to
-the `1`- and `-1`-eigenspaces to those of `u` and `u'`. Then along `T` the orientation of the
-element of `det T a` corresponding to `v₀ ⊗ v₀'` is transported to that of the element of
-`det T b` corresponding to `u ⊗ u'` (`ContinuousLinearMap.detLineEigenspaceEquiv`). -/
+/-- *Orientation transport commutes with the splitting by involutions.* Let {lean}`T` be a path of
+operators intertwining the involutions {lean}`σE` and {lean}`σF`, continuous and Fredholm between
+{lean}`a` and {lean}`b`, and let the orientations of {lean}`v₀` and {lean}`v₀'` be transported along
+its restrictions $`T_+` and $`T_-` to the $`1`- and $`-1`-eigenspaces to those of {lean}`u` and
+{lean}`u'`. Then along {lean}`T` the orientation of the element of $`\det(T, a)` corresponding to
+$`v_0 \otimes v_0'` is transported to that of the element of $`\det(T, b)` corresponding to
+$`u \otimes u'` ({name}`ContinuousLinearMap.detLineEigenspaceEquiv`). -/
 theorem detLineOrientationTransport_detLineEigenspaceEquiv_symm (hσE : Function.Involutive σE)
     (hσF : Function.Involutive σF) (hTσ : ∀ t, (T t).comp σE = σF.comp (T t))
     (hT : ContinuousOn T (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
@@ -340,12 +351,13 @@ theorem detLineOrientationTransport_detLineEigenspaceEquiv_symm (hσE : Function
   exact (Module.Ray.map _).injective (hnat.symm.trans (hsum.trans
     (ray_map_detLineCongr_detLineEigenspaceEquiv_symm_tmul (T b) hσE hσF (hTσ b) hu hu').symm))
 
-/-- **Transported signs multiply.** In the situation of
-`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`, let `T b` be bijective. Every
-element `x` of the determinant line of `T b` in the orientation transported along `T` from the
-split orientation of `v₀ ⊗ v₀'` reads, in the trivialization given by bijectivity
-(`LinearMap.detLineEquivOfBijective`), with the product of the signs of the readings of `u` and
-`u'`, in the orientations transported along the restrictions `T₊` and `T₋`. -/
+/-- *Transported signs multiply.* In the situation of
+{name}`TauCeti.detLineOrientationTransport_detLineEigenspaceEquiv_symm`, let {lean}`T b` be
+bijective. Every element {lean}`x` of the determinant line of {lean}`T b` in the orientation
+transported along {lean}`T` from the split orientation of $`v_0 \otimes v_0'` reads, in the
+trivialization given by bijectivity ({name}`LinearMap.detLineEquivOfBijective`), with the product of
+the signs of the readings of {lean}`u` and {lean}`u'`, in the orientations transported along the
+restrictions $`T_+` and $`T_-`. -/
 theorem sign_detLineEquivOfBijective_eq_mul_of_detLineOrientationTransport
     (hσE : Function.Involutive σE) (hσF : Function.Involutive σF)
     (hTσ : ∀ t, (T t).comp σE = σF.comp (T t)) (hT : ContinuousOn T (uIcc a b))
@@ -400,10 +412,10 @@ theorem sign_detLineEquivOfBijective_eq_mul_of_detLineOrientationTransport
 
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- **The splitting along equal operators.** Along an equality `T = T'` of operators intertwining
-the involutions, the identification of determinant lines (`LinearMap.detLineCongrOfEq`) carries
-the orientation of the element of `det T` corresponding to `v ⊗ v'` to that of the element of
-`det T'` corresponding to the identified factors. -/
+/-- *The splitting along equal operators.* Along an equality $`T = T'` of operators intertwining the
+involutions, the identification of determinant lines ({name}`LinearMap.detLineCongrOfEq`) carries
+the orientation of the element of $`\det T` corresponding to $`v \otimes v'` to that of the element
+of $`\det T'` corresponding to the identified factors. -/
 theorem map_detLineCongrOfEq_rayOfNeZero_detLineEigenspaceEquiv_symm_tmul
     (hσE : Function.Involutive σE) (hσF : Function.Involutive σF) {T T' : E →L[ℝ] F} (h : T = T')
     (hT : T.comp σE = σF.comp T) (hT' : T'.comp σE = σF.comp T')

@@ -8,38 +8,46 @@ module
 public import TauCeti.Analysis.Distribution.TemperedDistribution.Conjugation
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.LowPass
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation on the Besov spaces
 
-A continuous conjugate-linear map `L : F →L⋆[ℂ] G`, for instance complex conjugation on `ℂ`, acts
-on `F`-valued tempered distributions by `(L u) ψ = L (u (conj ψ))`
-(`TemperedDistribution.conjPostcompCLM`). The `j`-th Littlewood–Paley block `Δⱼ` is the Fourier
-multiplier by the `j`-th piece `ψⱼ` of the inhomogeneous Littlewood–Paley partition, a real and
-even function, so it commutes with this action
-(`TemperedDistribution.littlewoodPaleyBlock_conjPostcompCLM`). On `Lᵖ` functions the action is
-`f ↦ L ∘ f`, of norm at most `‖L‖`. Hence `L` maps the Besov space `B^s_{p,q}(E, F)` into
-`B^s_{p,q}(E, G)` (`TemperedDistribution.MemBesov.conjPostcompCLM`): the blocks of `L u` are the
-`Lᵖ` functions `L ∘ Δⱼ u`.
+A continuous conjugate-linear map $`L`, continuous and $`\mathbb{C}`-conjugate-linear from $`F` to
+$`G`, for instance complex conjugation on $`\mathbb{C}`, acts on $`F`-valued tempered distributions
+by $`(L(u))(\psi) = L(u(\operatorname{conj}(\psi)))` ({name}`TemperedDistribution.conjPostcompCLM`).
+The $`j`-th Littlewood–Paley block $`\Delta_j` is the Fourier multiplier by the $`j`-th piece
+$`\psi_j` of the inhomogeneous Littlewood–Paley partition, a real and even function, so it commutes
+with this action ({forward}`TemperedDistribution.littlewoodPaleyBlock_conjPostcompCLM`). On $`L^p`
+functions the action is $`f \mapsto L \circ f`, of norm at most $`\|L\|`. Hence $`L` maps the Besov
+space $`B^s_{p,q}(E, F)` into $`B^s_{p,q}(E, G)`
+({forward}`TemperedDistribution.MemBesov.conjPostcompCLM`): the blocks of $`L(u)` are the $`L^p`
+functions $`L \circ \Delta_j u`.
 
 In particular the complex conjugate and the real part of a scalar tempered distribution in
-`B^s_{p,q}` are again in `B^s_{p,q}`. This is the input for describing the Besov spaces of
+$`B^s_{p,q}` are again in $`B^s_{p,q}`. This is the input for describing the Besov spaces of
 sections of real vector bundles, whose chart components are real parts of complex tempered
 distributions.
 
-If `L` fixes `u`, it fixes the values of every low-frequency cut-off `S_m u = ∑_{k < m} Δₖ u`
-almost everywhere (`TauCeti.BesovSpace.ae_apply_lowPass_eq`): the cut-offs of a real distribution
-are real functions.
+If $`L` fixes $`u`, it fixes the values of every low-frequency cut-off
+$`S_m u = \sum_{k < m} \Delta_k u` almost everywhere
+({forward}`TauCeti.BesovSpace.ae_apply_lowPass_eq`): the cut-offs of a real distribution are real
+functions.
 
 ## Main declarations
 
-* `TemperedDistribution.littlewoodPaleyBlock_conjPostcompCLM`: `Δⱼ (L u) = L (Δⱼ u)`.
-* `TemperedDistribution.MemBesov.conjPostcompCLM`: conjugate-linear maps preserve `B^s_{p,q}`.
-* `TauCeti.BesovSpace.ae_apply_lowPass_eq`: `L` fixes the cut-offs of a distribution it fixes.
+* {forward}`TemperedDistribution.littlewoodPaleyBlock_conjPostcompCLM`:
+  $`\Delta_j(L(u)) = L(\Delta_j(u))`.
+* {forward}`TemperedDistribution.MemBesov.conjPostcompCLM`: conjugate-linear maps preserve
+  $`B^s_{p,q}`.
+* {forward}`TauCeti.BesovSpace.ae_apply_lowPass_eq`: $`L` fixes the cut-offs of a distribution it
+  fixes.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, Section 2.3.
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, Section 2.3.
 -/
 
 public section
@@ -55,8 +63,8 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
 
 namespace TemperedDistribution
 
-/-- **The Littlewood–Paley blocks commute with conjugate-linear maps.** The symbol `ψⱼ` of the
-block `Δⱼ` is real and even, so `Δⱼ (L u) = L (Δⱼ u)`. -/
+/-- *The Littlewood–Paley blocks commute with conjugate-linear maps.* The symbol $`\psi_j` of the
+block $`\Delta_j` is real and even, so $`\Delta_j(L(u)) = L(\Delta_j(u))`. -/
 @[simp]
 theorem littlewoodPaleyBlock_conjPostcompCLM (φ : ContDiffBump (0 : E)) (j : ℕ)
     (L : F →L⋆[ℂ] G) (u : 𝓢'(E, F)) :
@@ -69,9 +77,9 @@ theorem littlewoodPaleyBlock_conjPostcompCLM (φ : ContDiffBump (0 : E)) (j : �
 
 variable [CompleteSpace F] [CompleteSpace G]
 
-/-- **Conjugate-linear maps preserve the Besov spaces.** If `u ∈ B^s_{p,q}(E, F)` and
-`L : F →L⋆[ℂ] G` is a continuous conjugate-linear map, then `L u ∈ B^s_{p,q}(E, G)`: its blocks are
-the `Lᵖ` functions `L ∘ Δⱼ u`. -/
+/-- *Conjugate-linear maps preserve the Besov spaces.* If $`u \in B^s_{p,q}(E, F)` and
+{lean}`L : F →L⋆[ℂ] G` is a continuous conjugate-linear map, then $`L u \in B^s_{p,q}(E, G)`: its
+blocks are the $`L^p` functions $`L \circ \Delta_j u`. -/
 theorem MemBesov.conjPostcompCLM {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) (L : F →L⋆[ℂ] G) :
     (conjPostcompCLM L u).MemBesov φ s p q := by
@@ -91,10 +99,10 @@ open TemperedDistribution
 
 variable [CompleteSpace F] {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **A conjugate-linear map fixing `u` fixes its low-frequency cut-offs.** If
-`L : F →L⋆[ℂ] F` fixes the tempered distribution of `u ∈ B^s_{p,q}`, then `L (S_m u x) = S_m u x`
-for almost every `x`. For complex conjugation this says that the cut-offs of a real distribution
-are real. -/
+/-- *A conjugate-linear map fixing {lean}`u` fixes its low-frequency cut-offs.* If
+{lean}`L : F →L⋆[ℂ] F` fixes the tempered distribution of $`u \in B^s_{p,q}`, then
+$`L(S_m(u)(x)) = S_m(u)(x)` for almost every $`x`. For complex conjugation this says that the
+cut-offs of a real distribution are real. -/
 theorem ae_apply_lowPass_eq {L : F →L⋆[ℂ] F} {u : BesovSpace F φ s p q}
     (hu : conjPostcompCLM L u.toDistr = u.toDistr) (m : ℕ) :
     ∀ᵐ x, L (u.lowPass m x) = u.lowPass m x := by

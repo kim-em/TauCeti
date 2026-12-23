@@ -10,12 +10,14 @@ public import TauCeti.Analysis.InnerProductSpace.TwoDim
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 
+set_option doc.verso true
+
 /-!
 # The canonical planar area coefficient
 
 The existing complex orientation supplies its normalized volume form. Its continuous alternating
 map and tangent-fiber transport give an actual rough manifold top form. The coefficient in the
-positive basis `(1,I)` is one, and this basis's normalized Haar measure is the existing complex
+positive basis $`(1,I)` is one, and this basis's normalized Haar measure is the existing complex
 volume. Thus the actual coordinate top-form integral is ordinary planar area, with no new area
 or orientation carrier.
 -/

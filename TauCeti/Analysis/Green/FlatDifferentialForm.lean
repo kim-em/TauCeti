@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Analysis.Green.Basic
 public import TauCeti.Analysis.InnerProductSpace.TwoDim
 
+set_option doc.verso true
+
 /-!
 # Exterior derivative of planar circulation forms
 

@@ -14,6 +14,8 @@ import TauCeti.Analysis.Contour.Winding.Number.Concat
 import Mathlib.Analysis.Convex.Measure
 import TauCeti.Analysis.Contour.Winding.Continuity
 
+set_option doc.verso true
+
 /-!
 # The winding number of an oriented triangle
 
@@ -28,8 +30,8 @@ open Set MeasureTheory Complex
 
 namespace TauCeti.Green
 
-/-- Away from the three edges, the principal value of `(w - z)⁻¹` along the triangle curve exists
-on every subinterval of its parameter interval. -/
+/-- Away from the three edges, the principal value of $`(w - z)^{-1}` along the triangle curve
+exists on every subinterval of its parameter interval. -/
 private theorem cauchyPVExistsAt_triangleCurve {c p q z : ℂ}
     (hz : z ∉ segment ℝ c p ∪ segment ℝ p q ∪ segment ℝ q c) (s t : ℝ)
     (hs : s ∈ uIcc (0 : ℝ) 3) (ht : t ∈ uIcc (0 : ℝ) 3) :

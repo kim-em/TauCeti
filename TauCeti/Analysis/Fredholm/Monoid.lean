@@ -8,32 +8,37 @@ module
 public import TauCeti.Analysis.Fredholm.ContinuousFamily
 public import TauCeti.Topology.Algebra.Monoid.ZerothHomotopy
 import TauCeti.Analysis.Fredholm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoid of Fredholm operators and the index on its path components
 
-Composition preserves Fredholmness (Mathlib's `ContinuousLinearMap.IsFredholm.comp`), so the
-Fredholm operators on a topological vector space `E` form the submonoid
-`ContinuousLinearMap.fredholmSubmonoid 𝕜 E` of `E →L[𝕜] E`, and the Fredholm locus
-`{T : E →L[𝕜] E // T.IsFredholm}` is a monoid. On a normed space composition is jointly
-norm-continuous, so the locus is a topological monoid, and its path components form a monoid
-(`ZerothHomotopy.instMonoid`). Since the index of a composition is the sum of the indices
-(`ContinuousLinearMap.index_comp`), the Fredholm index on path components is a monoid homomorphism
-`ZerothHomotopy.fredholmIndexMonoidHom` to `Multiplicative ℤ`, the lift of the index along
-`ZerothHomotopy.liftMonoidHom`.
+Composition preserves Fredholmness (Mathlib's {name}`ContinuousLinearMap.IsFredholm.comp`), so the
+Fredholm operators on a topological vector space $`E` form the submonoid
+{forward}`ContinuousLinearMap.fredholmSubmonoid` 𝕜 E, for the field 𝕜 and the space $`E` of the
+continuous $`\Bbbk`-linear maps from $`E` to $`E`, and the Fredholm locus the subtype of continuous
+$`\Bbbk`-linear maps $`T` from $`E` to $`E` satisfying {name}`ContinuousLinearMap.IsFredholm` is a
+monoid. On a normed space composition is jointly norm-continuous, so the locus is a topological
+monoid, and its path components form a monoid ({name}`ZerothHomotopy.instMonoid`). Since the index
+of a composition is the sum of the indices ({name}`ContinuousLinearMap.index_comp`), the Fredholm
+index on path components is a monoid homomorphism {forward}`ZerothHomotopy.fredholmIndexMonoidHom`
+to {lean}`Multiplicative ℤ`, the lift of the index along {name}`ZerothHomotopy.liftMonoidHom`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.fredholmSubmonoid 𝕜 E`: the Fredholm operators as a submonoid of
-  `E →L[𝕜] E`, with the induced monoid structure on `{T : E →L[𝕜] E // T.IsFredholm}` and, over a
-  normed space, its continuous multiplication.
-* `ZerothHomotopy.fredholmIndexMonoidHom 𝕜 E`: the Fredholm index on the path components of the
-  Fredholm operators, as a monoid homomorphism to `Multiplicative ℤ`.
+* {forward}`ContinuousLinearMap.fredholmSubmonoid` 𝕜 E: the Fredholm operators as a submonoid of the
+  continuous $`\Bbbk`-linear maps from $`E` to $`E`, with the induced monoid structure on the
+  subtype of continuous $`\Bbbk`-linear maps $`T` from $`E` to $`E` satisfying
+  {name}`ContinuousLinearMap.IsFredholm` and, over a normed space, its continuous multiplication.
+* {forward}`ZerothHomotopy.fredholmIndexMonoidHom` 𝕜 E: the Fredholm index on the path components of
+  the Fredholm operators, as a monoid homomorphism to {lean}`Multiplicative ℤ`.
 
 ## Main results
 
-* `ZerothHomotopy.fredholmIndex_mul`, `ZerothHomotopy.fredholmIndex_one`: the index on path
-  components is additive and vanishes at the identity component.
+* {forward}`ZerothHomotopy.fredholmIndex_mul`, {forward}`ZerothHomotopy.fredholmIndex_one`: the
+  index on path components is additive and vanishes at the identity component.
 -/
 
 public section
@@ -47,7 +52,8 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [ContinuousSMul 𝕜 E] [T2Space E]
 
 variable (𝕜 E) in
-/-- The Fredholm operators on `E`, as a submonoid of the bounded operators under composition. -/
+/-- The Fredholm operators on {lean}`E`, as a submonoid of the bounded operators under composition.
+-/
 def fredholmSubmonoid : Submonoid (E →L[𝕜] E) where
   carrier := {T | T.IsFredholm}
   one_mem' := IsFredholm.id
@@ -57,7 +63,7 @@ def fredholmSubmonoid : Submonoid (E →L[𝕜] E) where
 theorem mem_fredholmSubmonoid {T : E →L[𝕜] E} : T ∈ fredholmSubmonoid 𝕜 E ↔ T.IsFredholm :=
   Iff.rfl
 
-/-- The Fredholm operators on `E` form a monoid under composition. -/
+/-- The Fredholm operators on {lean}`E` form a monoid under composition. -/
 instance instMonoidIsFredholm : Monoid {T : E →L[𝕜] E // T.IsFredholm} :=
   inferInstanceAs (Monoid (fredholmSubmonoid 𝕜 E))
 
@@ -90,8 +96,8 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 variable (𝕜 E) in
 /-- The Fredholm index on the monoid of path components of the Fredholm operators, as a monoid
-homomorphism to `Multiplicative ℤ`: the index of a composition is the sum of the indices. It is
-the lift along `ZerothHomotopy.liftMonoidHom` of the index on Fredholm operators. -/
+homomorphism to {lean}`Multiplicative ℤ`: the index of a composition is the sum of the indices. It
+is the lift along {name}`ZerothHomotopy.liftMonoidHom` of the index on Fredholm operators. -/
 noncomputable def fredholmIndexMonoidHom :
     ZerothHomotopy {T : E →L[𝕜] E // T.IsFredholm} →* Multiplicative ℤ :=
   liftMonoidHom
@@ -120,7 +126,7 @@ theorem fredholmIndex_mul (x y : ZerothHomotopy {T : E →L[𝕜] E // T.IsFredh
     (x * y).fredholmIndex = x.fredholmIndex + y.fredholmIndex := by
   simpa using congrArg Multiplicative.toAdd (map_mul (fredholmIndexMonoidHom 𝕜 E) x y)
 
-/-- The path component of the identity has index `0`. -/
+/-- The path component of the identity has index $`0`. -/
 @[simp]
 theorem fredholmIndex_one :
     (1 : ZerothHomotopy {T : E →L[𝕜] E // T.IsFredholm}).fredholmIndex = 0 := by

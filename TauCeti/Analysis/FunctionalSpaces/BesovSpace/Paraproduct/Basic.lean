@@ -11,58 +11,66 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Distribution.TemperedDistribution.ProductSpectrum
 import TauCeti.Analysis.Normed.Group.Pointwise
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bony's paraproduct decomposition
 
-Let `Δⱼ` be the inhomogeneous Littlewood–Paley blocks of a bump function `φ`
-(`TemperedDistribution.littlewoodPaleyBlock`), and let `S_m u = ∑_{k < m} Δₖ u` be the
-**low-frequency cut-off** (`TauCeti.BesovSpace.lowPass`). For scalar `u` with `L^{p₁}` blocks
-and `v` with `L^{p₂}` blocks, for instance elements of the Besov spaces `B^α_{p₁,q}` and
-`B^β_{p₂,q'}`, every product `Δₖ u · Δₗ v` is an `Lʳ` function, `1/r = 1/p₁ + 1/p₂`, and
-grouping the products by the relative size of the two frequencies gives **Bony's decomposition**
-of the product `u v` into two paraproducts and a resonant term,
+Let $`\Delta_j` be the inhomogeneous Littlewood–Paley blocks of a bump function $`\varphi`
+({name}`TemperedDistribution.littlewoodPaleyBlock`), and let $`S_m u = \sum_{k < m} \Delta_k u` be
+the *low-frequency cut-off* ({name}`TauCeti.BesovSpace.lowPass`). For scalar $`u` with $`L^{p_1}`
+blocks and $`v` with $`L^{p_2}` blocks, for instance elements of the Besov spaces
+$`B^{\alpha}_{p_1,q}` and $`B^{\beta}_{p_2,q'}`, every product $`\Delta_k u \cdot \Delta_l v` is an
+$`L^r` function, $`1/r = 1/p_1 + 1/p_2`, and grouping the products by the relative size of the two
+frequencies gives *Bony's decomposition* of the product $`u v` into two paraproducts and a resonant
+term,
 
-`u v = T_u v + T_v u + R(u, v)`, with
-`T_u v = ∑ⱼ S_{j-N} u · Δⱼ v`, `T_v u = ∑ⱼ Δⱼ u · S_{j-N} v`,
-`R(u, v) = ∑ⱼ Δⱼ u · ∑_{|k - j| ≤ N} Δₖ v`.
+$`u v = T_u v + T_v u + R(u, v)`, with
+$`T_u v = \sum_j S_{j-N} u \cdot \Delta_j v`, $`T_v u = \sum_j \Delta_j u \cdot S_{j-N} v`,
+$`R(u, v) = \sum_j \Delta_j u \cdot \sum_{|k - j| \le N} \Delta_k v`.
 
-Here `N` is a gap parameter: the paraproduct `T_u v` collects the pairs `(k, l)` of block indices
-of `u` and `v` with `k + N < l`, the term `T_v u` those with `l + N < k`, and `R(u, v)` the pairs
-with `|k - l| ≤ N`. These three classes partition all pairs, so on the truncations `S_M u` and
-`S_M v` the decomposition is an identity (`TauCeti.BesovSpace.lowPass_smul_lowPass`). The choice
-`N = 1` is the decomposition `T_u v = ∑ⱼ S_{j-1} u · Δⱼ v`,
-`R(u, v) = ∑_{|j - k| ≤ 1} Δⱼ u · Δₖ v` of Bahouri–Chemin–Danchin; a larger gap is needed when the
-pieces of the partition have wider supports.
+Here $`N` is a gap parameter: the paraproduct $`T_u v` collects the pairs $`(k, l)` of block indices
+of $`u` and $`v` with $`k + N < l`, the term $`T_v u` those with $`l + N < k`, and $`R(u, v)` the
+pairs with $`|k - l| \le N`. These three classes partition all pairs, so on the truncations $`S_M u`
+and $`S_M v` the decomposition is an identity ({forward}`TauCeti.BesovSpace.lowPass_smul_lowPass`).
+The choice $`N = 1` is the decomposition $`T_u v = \sum_j S_{j-1} u \cdot \Delta_j v`,
+$`R(u, v) = \sum_{|j - k| \le 1} \Delta_j u \cdot \Delta_k v` of Bahouri–Chemin–Danchin; a larger
+gap is needed when the pieces of the partition have wider supports.
 
-The point of the decomposition is the spectral localization of its terms. The block `Δⱼ v`,
-`j ≥ 1`, has Fourier transform carried by the annulus `2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut`, and
-`S_{j-N} u` by the much smaller ball of radius `2^{j-N-1} φ.rOut`, so the Fourier transform of the
-product `S_{j-N} u · Δⱼ v` is carried by an annulus of size `2^j`, with inner radius
-`2^{j-1} (φ.rIn - 2^{-N} φ.rOut)`. This is positive once `2^N φ.rIn > φ.rOut`, and then the terms
-of the paraproducts are spectrally localized in dyadic annuli
-(`TauCeti.BesovSpace.isVanishingOn_fourier_lowPass_smul_block`,
-`TauCeti.BesovSpace.isVanishingOn_fourier_block_smul_lowPass`). The terms of the resonant part are
-only localized in balls of radius `O(2^j)`
-(`TauCeti.BesovSpace.isVanishingOn_fourier_block_smul_sum_block`), which is why the resonant term
-needs positive total regularity. The products are located with the spectrum of a product of two
-band-limited functions (`MeasureTheory.Lp.isVanishingOn_fourier_smul`).
+The point of the decomposition is the spectral localization of its terms. The block $`\Delta_j v`,
+$`j \ge 1`, has Fourier transform carried by the annulus
+$`2^{j-1} r_{\mathrm{in}} \le \|\xi\| \le 2^j r_{\mathrm{out}}`, and $`S_{j-N} u` by the much
+smaller ball of radius $`2^{j-N-1} r_{\mathrm{out}}`, so the Fourier transform of the
+product $`S_{j-N} u \cdot \Delta_j v` is carried by an annulus of size $`2^j`, with inner radius
+$`2^{j-1} (r_{\mathrm{in}} - 2^{-N} r_{\mathrm{out}})`, with $`r_{\mathrm{in}}` and
+$`r_{\mathrm{out}}` the radii {name}`ContDiffBump.rIn` and {name}`ContDiffBump.rOut` of $`\varphi`.
+This is positive once $`2^N r_{\mathrm{in}} > r_{\mathrm{out}}`, and then the terms of the
+paraproducts are spectrally localized in dyadic annuli
+({forward}`TauCeti.BesovSpace.isVanishingOn_fourier_lowPass_smul_block`,
+{forward}`TauCeti.BesovSpace.isVanishingOn_fourier_block_smul_lowPass`). The terms of the resonant
+part are only localized in balls of radius $`O(2^j)`
+({forward}`TauCeti.BesovSpace.isVanishingOn_fourier_block_smul_sum_block`), which is why the
+resonant term needs positive total regularity. The products are located with the spectrum of a
+product of two band-limited functions ({name}`MeasureTheory.Lp.isVanishingOn_fourier_smul`).
 
 The paraproduct estimates live in
-`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Estimate` and the resonant remainder
-estimates live in `TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Resonant`.
+{module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Estimate` and the
+resonant remainder estimates live in
+{module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Resonant`.
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.isVanishingOn_fourier_lowPass_smul_block` and
-  `TauCeti.BesovSpace.isVanishingOn_fourier_block_smul_lowPass`: the terms of the two paraproducts
-  have spectra in dyadic annuli.
-* `TauCeti.BesovSpace.isVanishingOn_fourier_block_smul_sum_block`: the terms of the resonant part
-  have spectra in dyadic balls.
-* `TauCeti.BesovSpace.lowPass_smul_lowPass`: Bony's decomposition of `S_M u · S_M v`.
-* `TauCeti.BesovSpace.lowPass_smul_block_eq_zero` and
-  `TauCeti.BesovSpace.block_smul_lowPass_eq_zero`: termwise vanishing of paraproduct terms under
-  separated frequency support.
+* {forward}`TauCeti.BesovSpace.isVanishingOn_fourier_lowPass_smul_block` and
+  {forward}`TauCeti.BesovSpace.isVanishingOn_fourier_block_smul_lowPass`: the terms of the two
+  paraproducts have spectra in dyadic annuli.
+* {forward}`TauCeti.BesovSpace.isVanishingOn_fourier_block_smul_sum_block`: the terms of the
+  resonant part have spectra in dyadic balls.
+* {forward}`TauCeti.BesovSpace.lowPass_smul_lowPass`: Bony's decomposition of $`S_M u \cdot S_M v`.
+* {forward}`TauCeti.BesovSpace.lowPass_smul_block_eq_zero` and
+  {forward}`TauCeti.BesovSpace.block_smul_lowPass_eq_zero`: termwise vanishing of paraproduct terms
+  under separated frequency support.
 
 ## References
 
@@ -93,9 +101,9 @@ variable {s' : ℝ} {q' p₁ p₂ r : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 �
   [p₁.HolderTriple p₂ r]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The dyadic radii of a paraproduct term: adding the ball of radius `2^m φ.rOut` carrying
-`S_{m+1}` to the annulus carrying `Δ_{m+N+1}` gives an annulus of size `2^{m+N+1}` with inner
-radius `2^{m+N} (φ.rIn - 2^{-N} φ.rOut)`. -/
+/-- The dyadic radii of a paraproduct term: adding the ball of radius {lean}`2 ^ m * φ.rOut`
+carrying $`S_{m+1}` to the annulus carrying $`\Delta_{m+N+1}` gives an annulus of size $`2^{m+N+1}`
+with inner radius {lean}`2 ^ (m + N) * (φ.rIn - (2 : ℝ) ^ (-(N : ℤ)) * φ.rOut)`. -/
 private theorem closedBall_add_annulus_subset (φ : ContDiffBump (0 : E)) (N m : ℕ) :
     closedBall (0 : E) (2 ^ m * φ.rOut) +
         (closedBall 0 (2 ^ (m + N + 1) * φ.rOut) \ ball 0 (2 ^ (m + N) * φ.rIn)) ⊆
@@ -108,10 +116,12 @@ private theorem closedBall_add_annulus_subset (φ : ContDiffBump (0 : E)) (N m :
   · rw [pow_add, pow_succ, pow_add]
     field_simp
 
-/-- **The spectrum of a term of the paraproduct `T_u v`.** The Fourier transform of
-`S_{j-N} u · Δⱼ v` vanishes outside the annulus
-`2^{j-1} (φ.rIn - 2^{-N} φ.rOut) ≤ ‖ξ‖ ≤ 2^{j+1} φ.rOut`. The inner radius is positive when
-`2^N φ.rIn > φ.rOut`. -/
+/-- *The spectrum of a term of the paraproduct $`T_u v`.* The Fourier transform of
+$`S_{j-N} u \cdot \Delta_j v` vanishes outside the annulus
+$`2^{j-1} (r_{\mathrm{in}} - 2^{-N} r_{\mathrm{out}}) \le \|\xi\| \le 2^{j+1} r_{\mathrm{out}}`.
+The inner radius is positive when
+$`2^N r_{\mathrm{in}} > r_{\mathrm{out}}`, with $`r_{\mathrm{in}}` and $`r_{\mathrm{out}}` the radii
+{name}`ContDiffBump.rIn` and {name}`ContDiffBump.rOut` of $`\varphi`. -/
 theorem isVanishingOn_fourier_lowPass_smul_block (N j : ℕ) (u : BesovSpace ℂ φ s p₁ q)
     (v : BesovSpace F φ s' p₂ q') :
     IsVanishingOn (𝓕 ((u.lowPass (j - N) • v.block j : Lp F r (volume : Measure E)) :
@@ -131,9 +141,11 @@ theorem isVanishingOn_fourier_lowPass_smul_block (N j : ℕ) (u : BesovSpace ℂ
     ((isCompact_closedBall _ _).diff isOpen_ball) (u.isVanishingOn_fourier_lowPass_succ m) hv
   exact h.mono (compl_subset_compl.2 (closedBall_add_annulus_subset φ N m))
 
-/-- **The spectrum of a term of the paraproduct `T_v u`.** The Fourier transform of
-`Δⱼ u · S_{j-N} v` vanishes outside the annulus
-`2^{j-1} (φ.rIn - 2^{-N} φ.rOut) ≤ ‖ξ‖ ≤ 2^{j+1} φ.rOut`. -/
+/-- *The spectrum of a term of the paraproduct $`T_v u`.* The Fourier transform of
+$`\Delta_j u \cdot S_{j-N} v` vanishes outside the annulus
+$`2^{j-1} (r_{\mathrm{in}} - 2^{-N} r_{\mathrm{out}}) \le \|\xi\| \le 2^{j+1} r_{\mathrm{out}}`,
+with $`r_{\mathrm{in}}` and $`r_{\mathrm{out}}` the radii {name}`ContDiffBump.rIn` and
+{name}`ContDiffBump.rOut` of $`\varphi`. -/
 theorem isVanishingOn_fourier_block_smul_lowPass (N j : ℕ) (u : BesovSpace ℂ φ s p₁ q)
     (v : BesovSpace F φ s' p₂ q') :
     IsVanishingOn (𝓕 ((u.block j • v.lowPass (j - N) : Lp F r (volume : Measure E)) :
@@ -153,10 +165,10 @@ theorem isVanishingOn_fourier_block_smul_lowPass (N j : ℕ) (u : BesovSpace ℂ
   exact h.mono (compl_subset_compl.2
     ((add_comm _ _).subset.trans (closedBall_add_annulus_subset φ N m)))
 
-/-- **The spectrum of a term of the resonant part.** If every index in `t` is at most `j + N`,
-then the Fourier transform of `Δⱼ u · ∑_{k ∈ t} Δₖ v` vanishes outside the closed ball of radius
-`2^j (1 + 2^N) φ.rOut`. The resonant part `R(u, v)` with gap `N` has the terms with
-`t = {k | |k - j| ≤ N}`. -/
+/-- *The spectrum of a term of the resonant part.* If every index in {lean}`t` is at most $`j + N`,
+then the Fourier transform of $`\Delta_j u \cdot \sum_{k \in t} \Delta_k v` vanishes outside the
+closed ball of radius {lean}`2 ^ j * ((1 + 2 ^ N) * φ.rOut)`. The resonant part $`R(u, v)` with gap
+{lean}`N` has the terms with $`t = \{k \mid |k - j| \le N\}`. -/
 theorem isVanishingOn_fourier_block_smul_sum_block (N j : ℕ) {t : Finset ℕ}
     (ht : ∀ k ∈ t, k ≤ j + N) (u : BesovSpace ℂ φ s p₁ q) (v : BesovSpace F φ s' p₂ q') :
     IsVanishingOn (𝓕 ((u.block j • ∑ k ∈ t, v.block k : Lp F r (volume : Measure E)) :
@@ -178,10 +190,11 @@ section Decomposition
 
 variable {s' : ℝ} {q' p₁ p₂ r : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [p₁.HolderTriple p₂ r]
 
-/-- **Bony's decomposition.** For every gap `N`, the product of the low-frequency cut-offs
-`S_M u · S_M v = ∑_{k, l < M} Δₖ u · Δₗ v` splits into the truncated paraproducts
-`∑_{j < M} S_{j-N} u · Δⱼ v` (the pairs with `k + N < l`) and `∑_{j < M} Δⱼ u · S_{j-N} v` (the
-pairs with `l + N < k`) and the truncated resonant part, the pairs with `|k - l| ≤ N`. -/
+/-- *Bony's decomposition.* For every gap {lean}`N`, the product of the low-frequency cut-offs
+$`S_M u \cdot S_M v = \sum_{k, l < M} \Delta_k u \cdot \Delta_l v` splits into the truncated
+paraproducts $`\sum_{j < M} S_{j-N} u \cdot \Delta_j v` (the pairs with $`k + N < l`) and
+$`\sum_{j < M} \Delta_j u \cdot S_{j-N} v` (the pairs with $`l + N < k`) and the truncated resonant
+part, the pairs with $`|k - l| \le N`. -/
 theorem lowPass_smul_lowPass (N M : ℕ) (u : BesovSpace ℂ φ s p₁ q) (v : BesovSpace F φ s' p₂ q') :
     (u.lowPass M • v.lowPass M : Lp F r (volume : Measure E)) =
       ∑ j ∈ Finset.range M, (u.lowPass (j - N) • v.block j : Lp F r (volume : Measure E)) +
@@ -193,8 +206,9 @@ theorem lowPass_smul_lowPass (N M : ℕ) (u : BesovSpace ℂ φ s p₁ q) (v : B
     Finset.sum_congr rfl fun k _ ↦ Lp.smul_sum _ _ _, Finset.sum_range_sum_range_split_gap N]
   simp only [lowPass_eq_sum, Lp.sum_smul, Lp.smul_sum]
 
-/-- **Termwise vanishing of `T_u v` under separated frequency support.** If every `k` with
-`k + N < j` has either `Δₖ u = 0` or `Δⱼ v = 0`, then `S_{j-N} u · Δⱼ v = 0`. -/
+/-- *Termwise vanishing of $`T_u v` under separated frequency support.* If every $`k` with
+$`k + N < j` has either $`\Delta_k u = 0` or $`\Delta_j v = 0`, then
+$`S_{j-N} u \cdot \Delta_j v = 0`. -/
 theorem lowPass_smul_block_eq_zero (N : ℕ) {u : BesovSpace ℂ φ s p₁ q}
     {v : BesovSpace F φ s' p₂ q'} (j : ℕ)
     (h : ∀ k, k + N < j → u.block k = 0 ∨ v.block j = 0) :
@@ -204,8 +218,9 @@ theorem lowPass_smul_block_eq_zero (N : ℕ) {u : BesovSpace ℂ φ s p₁ q}
   · rw [lowPass_eq_sum, Finset.sum_eq_zero fun k hk ↦
       (h k (by rw [Finset.mem_range] at hk; omega)).resolve_right hv, Lp.zero_smul]
 
-/-- **Termwise vanishing of `T_v u` under separated frequency support.** If every `k` with
-`k + N < j` has either `Δⱼ u = 0` or `Δₖ v = 0`, then `Δⱼ u · S_{j-N} v = 0`. -/
+/-- *Termwise vanishing of $`T_v u` under separated frequency support.* If every $`k` with
+$`k + N < j` has either $`\Delta_j u = 0` or $`\Delta_k v = 0`, then
+$`\Delta_j u \cdot S_{j-N} v = 0`. -/
 theorem block_smul_lowPass_eq_zero (N : ℕ) {u : BesovSpace ℂ φ s p₁ q}
     {v : BesovSpace F φ s' p₂ q'} (j : ℕ)
     (h : ∀ k, k + N < j → u.block j = 0 ∨ v.block k = 0) :

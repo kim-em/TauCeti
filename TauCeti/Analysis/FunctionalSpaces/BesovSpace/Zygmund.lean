@@ -8,37 +8,40 @@ module
 public import TauCeti.Analysis.Holder.Zygmund.Basic
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Zygmund class `𝒞¹` is larger than the Lipschitz functions
+# The Zygmund class $`\mathcal{C}^1` is larger than the Lipschitz functions
 
-For non-integer `s = k + α` the Hölder–Zygmund space `𝒞^s = B^s_{∞,∞}` is the bounded Hölder space
-`C_b^{k,α}` (`TauCeti.BesovSpace.ckHolderSpaceEquiv`). At integer order this fails. This file
-shows it at `s = 1` on the line: there is an element of `𝒞¹(ℝ)` that is a bounded continuous
-function with no Lipschitz representative
-(`TauCeti.BesovSpace.exists_toDistr_eq_toLpTop_and_forall_lipschitzWith_toDistr_ne`), so
-`𝒞¹ ≠ C_b^{0,1}` and the non-integer hypothesis of the identification is load-bearing.
+For non-integer $`s = k + \alpha` the Hölder–Zygmund space $`\mathcal{C}^s = B^s_{\infty,\infty}` is
+the bounded Hölder space $`C_b^{k,\alpha}` ({name}`TauCeti.BesovSpace.ckHolderSpaceEquiv`). At
+integer order this fails. This file shows it at $`s = 1` on the line: there is an element of
+$`\mathcal{C}^1(\mathbb{R})` that is a bounded continuous function with no Lipschitz representative
+({forward}`TauCeti.BesovSpace.exists_toDistr_eq_toLpTop_and_forall_lipschitzWith_toDistr_ne`), so
+$`\mathcal{C}^1 \ne C_b^{0,1}` and the non-integer hypothesis of the identification is load-bearing.
 
-The witness is the second difference of `x log |x|` with step `1`,
+The witness is the second difference of $`x \log |x|` with step $`1`,
 
-`ζ(t) = (t + 1) log |t + 1| + (t - 1) log |t - 1| - 2 t log |t|`
+$`\zeta(t) = (t + 1) \log |t + 1| + (t - 1) \log |t - 1| - 2 t \log |t|`
 
-(in Lean `Real.log` already takes the absolute value). It is continuous, and bounded since the
-second differences of `x log |x|` are `O(|h|)`
-(`Real.abs_add_mul_log_add_add_sub_mul_log_sub_sub_two_mul_mul_log_le`, at `h = 1`). For the same
-reason, being a combination of three translates of `x log |x|`, it satisfies Zygmund's condition
-`|ζ(x + h) + ζ(x - h) - 2 ζ(x)| ≤ C |h|`, so it lies in `𝒞¹`
-(`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_norm_add_add_sub_two_nsmul_le`). Near `0`
-it behaves like `-2 t log t`: for `0 < t < 1`, `ζ(t) ≥ -2 t log t` and `ζ(0) = 0`, so its
-difference quotients at `0` are unbounded and it is not Lipschitz. A bounded continuous function
-is determined by its tempered distribution, so no Lipschitz function represents the same element
-of `𝒞¹`.
+(in Lean {name}`Real.log` already takes the absolute value). It is continuous, and bounded since the
+second differences of $`x \log |x|` are $`O(|h|)`
+({name}`Real.abs_add_mul_log_add_add_sub_mul_log_sub_sub_two_mul_mul_log_le`, at $`h = 1`). For the
+same reason, being a combination of three translates of $`x \log |x|`, it satisfies Zygmund's
+condition $`|\zeta(x + h) + \zeta(x - h) - 2 \zeta(x)| \le C |h|`, so it lies in $`\mathcal{C}^1`
+({name}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_norm_add_add_sub_two_nsmul_le`). Near
+$`0` it behaves like $`-2 t \log t`: for $`0 < t < 1`, $`\zeta(t) \ge -2 t \log t` and
+$`\zeta(0) = 0`, so its difference quotients at $`0` are unbounded and it is not Lipschitz. A
+bounded continuous function is determined by its tempered distribution, so no Lipschitz function
+represents the same element of $`\mathcal{C}^1`.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Section 2.7.
-* A. Zygmund, *Smooth functions*, Duke Math. J. 12 (1945), 47–76.
+* A. Zygmund, _Smooth functions_, Duke Math. J. 12 (1945), 47–76.
 -/
 
 public section
@@ -50,8 +53,8 @@ open scoped ENNReal NNReal BoundedContinuousFunction
 
 namespace TauCeti
 
-/-- The second difference of `x log |x|` with step `1`, a bounded function in the Zygmund class
-that is not Lipschitz at `0`. -/
+/-- The second difference of $`x \log |x|` with step $`1`, a bounded function in the Zygmund class
+that is not Lipschitz at $`0`. -/
 private def zygmundWitness (t : ℝ) : ℝ :=
   (t + 1) * log (t + 1) + (t - 1) * log (t - 1) - 2 * (t * log t)
 
@@ -87,7 +90,7 @@ private theorem abs_zygmundWitness_add_add_sub_two_mul_le (x h : ℝ) :
 private theorem zygmundWitness_zero : zygmundWitness 0 = 0 := by
   simp [zygmundWitness, log_neg_eq_log]
 
-/-- Near `0` the witness dominates `-2 t log t`. -/
+/-- Near $`0` the witness dominates $`-2 t \log t`. -/
 private theorem neg_two_mul_mul_log_le_zygmundWitness {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
     -2 * (t * log t) ≤ zygmundWitness t := by
   -- The two outer terms `(1 + t) log (1 + t) - (1 - t) log (1 - t)` are at least `2 t - t² ≥ 0`.
@@ -126,10 +129,12 @@ private theorem not_lipschitzWith_zygmundWitness (K : ℝ≥0) :
 
 namespace BesovSpace
 
-/-- **The Zygmund class `𝒞¹` contains non-Lipschitz functions.** For every Littlewood–Paley bump
-function `ψ` on `ℝ` there is an element `w` of the Hölder–Zygmund space `𝒞¹ = B¹_{∞,∞}` which is a
-bounded continuous function `f`, but which no Lipschitz bounded continuous function represents.
-So `𝒞¹ ≠ C_b^{0,1}`, unlike the identification `𝒞^{k+α} = C_b^{k,α}` at non-integer order. -/
+/-- *The Zygmund class $`\mathcal{C}^1` contains non-Lipschitz functions.* For every
+Littlewood–Paley bump function {lean}`ψ` on $`\mathbb{R}` there is an element $`w` of the
+Hölder–Zygmund space $`\mathcal{C}^1 = B^1_{\infty,\infty}` which is a bounded continuous function
+$`f`, but which no Lipschitz bounded continuous function represents. So
+$`\mathcal{C}^1 \ne C_b^{0,1}`, unlike the identification $`\mathcal{C}^{k+\alpha} = C_b^{k,\alpha}`
+at non-integer order. -/
 theorem exists_toDistr_eq_toLpTop_and_forall_lipschitzWith_toDistr_ne (ψ : ContDiffBump (0 : ℝ)) :
     ∃ (f : ℝ →ᵇ ℂ) (w : BesovSpace ℂ ψ 1 ∞ ∞), w.toDistr = toLpTop volume ℂ f ∧
       ∀ (K : ℝ≥0) (g : ℝ →ᵇ ℂ), LipschitzWith K g → w.toDistr ≠ toLpTop volume ℂ g := by

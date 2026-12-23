@@ -12,15 +12,17 @@ import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.MeasureTheory.Function.MetricDerivative.Variation
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.StarConvex
 
+set_option doc.verso true
+
 /-!
 # Signed ellipse area
 
-The ellipse `(a cos t,b sin t)` has signed-area circulation `πab`. Nonzero axes identify it
-with the invertible affine image of the unit circle, whose determinant is `ab`. Its trace is a
-circle exactly when the axes have equal length, `|a| = |b|`.
+The ellipse $`(a \cos t, b \sin t)` has signed-area circulation $`\pi a b`. Nonzero axes identify it
+with the invertible affine image of the unit circle, whose determinant is $`ab`. Its trace is a
+circle exactly when the axes have equal length, $`|a| = |b|`.
 
 Its length over one traversal, as metric total variation, is the integral of its speed, and
-exchanging the axes preserves the speed after reversing the angle about `π / 4`.
+exchanging the axes preserves the speed after reversing the angle about $`\pi / 4`.
 -/
 
 public section
@@ -67,7 +69,7 @@ theorem hasDerivAt_ellipse (a b t : ℝ) :
   · simp
 
 /-- Exchanging the axes of the ellipse reflects it in the diagonal and reverses the angle
-about `π / 4`, so the speeds agree. -/
+about $`\pi / 4`, so the speeds agree. -/
 theorem norm_deriv_ellipse_eq_norm_deriv_ellipse_swap (a b t : ℝ) :
     ‖deriv (ellipse a b) t‖ = ‖deriv (ellipse b a) (Real.pi / 2 - t)‖ := by
   rw [(hasDerivAt_ellipse a b t).deriv, (hasDerivAt_ellipse b a _).deriv,
@@ -87,7 +89,7 @@ theorem eVariationOn_ellipse_eq_ofReal_integral (a b : ℝ) :
     simpa only [BoundedVariationOn, uIcc_of_le Real.two_pi_pos.le] using hAC.boundedVariationOn
   rw [hlength, ENNReal.ofReal_toReal hfinite]
 
-/-- The signed-area circulation integrand is constantly `ab/2`. -/
+/-- The signed-area circulation integrand is constantly $`ab/2`. -/
 theorem circulationFun_area_ellipse (a b t : ℝ) :
     circulationFun areaP areaQ (ellipse a b) t = a * b / 2 := by
   rw [circulationFun, areaP_apply, areaQ_apply, ellipse_apply, (hasDerivAt_ellipse a b t).deriv]
@@ -98,7 +100,7 @@ theorem circulationFun_area_ellipse (a b t : ℝ) :
     _ = a * b * (Real.sin t ^ 2 + Real.cos t ^ 2) / 2 := by ring
     _ = a * b / 2 := by rw [Real.sin_sq_add_cos_sq]; ring
 
-/-- The actual signed-area circulation around the ellipse is `πab`, with either orientation. -/
+/-- The actual signed-area circulation around the ellipse is $`\pi a b`, with either orientation. -/
 theorem integral_circulationFun_area_ellipse (a b : ℝ) :
     (∫ t in (0 : ℝ)..(2 * Real.pi), circulationFun areaP areaQ (ellipse a b) t) =
       Real.pi * a * b := by
@@ -131,7 +133,7 @@ theorem ellipseLinearMap_apply (a b : ℝ) (z : ℂ) :
   push_cast
   ring
 
-/-- The diagonal axis map has determinant `ab`. -/
+/-- The diagonal axis map has determinant $`ab`. -/
 theorem det_ellipseLinearMap (a b : ℝ) : (ellipseLinearMap a b).det = a * b := by
   rw [← LinearMap.det_toMatrix Complex.basisOneI, Matrix.det_fin_two]
   simp [LinearMap.toMatrix_apply, Complex.coe_basisOneI, Complex.coe_basisOneI_repr]
@@ -190,7 +192,7 @@ theorem image_ellipse_uIcc (a b : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) :
   rw [ellipse_eq_affine_circle a b ha hb, image_comp, Complex.image_circleMap_uIcc]
   simp only [abs_one, affineMap_apply, add_zero, ContinuousLinearEquiv.coe_coe]
 
-/-- The ellipse coordinates scale every norm by `|a|` when the axes have equal length. -/
+/-- The ellipse coordinates scale every norm by $`|a|` when the axes have equal length. -/
 theorem norm_ellipseCoordinates_of_abs_eq_abs {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0)
     (hab : |a| = |b|) (z : ℂ) : ‖ellipseCoordinates a b ha hb z‖ = |a| * ‖z‖ := by
   have hsq : b ^ 2 = a ^ 2 := (sq_eq_sq_iff_abs_eq_abs b a).2 hab.symm
@@ -198,8 +200,8 @@ theorem norm_ellipseCoordinates_of_abs_eq_abs {a b : ℝ} (ha : a ≠ 0) (hb : b
     Complex.sq_norm, Complex.sq_norm, Complex.normSq_add_mul_I, Complex.normSq_apply]
   linear_combination z.im ^ 2 * hsq
 
-/-- **The circular ellipses.** The trace of an ellipse with nonzero axes `a` and `b` is a circle
-of positive radius exactly when `|a| = |b|`. -/
+/-- *The circular ellipses.* The trace of an ellipse with nonzero axes {lean}`a` and {lean}`b` is a
+circle of positive radius exactly when $`|a| = |b|`. -/
 theorem exists_image_ellipse_uIcc_eq_sphere_iff {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
     (∃ c : ℂ, ∃ r : ℝ, 0 < r ∧ ellipse a b '' uIcc 0 (2 * Real.pi) = sphere c r) ↔
       |a| = |b| := by
@@ -344,7 +346,7 @@ theorem windingWeight_ellipse {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (z : ℂ) :
       · rintro ⟨v, hv, heq⟩
         exact hu (A.injective heq ▸ hv)
 
-/-- The actual affine image of the open unit disc has positive area `π|ab|`. -/
+/-- The actual affine image of the open unit disc has positive area $`\pi|ab|`. -/
 theorem volume_ellipse_image_ball (a b : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) :
     volume (affineMap (ellipseCoordinates a b ha hb) 0 '' Metric.ball (0 : ℂ) 1) =
       ENNReal.ofReal (Real.pi * |a * b|) := by

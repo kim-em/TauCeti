@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Green.BoundaryChain.Subdivision
 import Mathlib.Analysis.Calculus.Deriv.Abs
 
+set_option doc.verso true
+
 /-!
 # An unsplit folded boundary and its graph-piece subdivision
 
-The upper boundary `y = 1 - |x|` is not a graph over `y`: it has two distinct points at every
+The upper boundary $`y = 1 - |x|` is not a graph over $`y`: it has two distinct points at every
 height below its peak. Its actual unsplit path nevertheless has a geometric null-chain
 comparison with its two graph pieces, and the genuine gauge integral is preserved.
 -/
@@ -118,7 +120,7 @@ theorem foldedGraphPath_graph_subdivision {U : Set ℂ}
   rw [folded_join] at h ⊢
   exact h.subdivision_trans hU
 
-/-- The whole folded arc is not a graph over the selected `y` coordinate. -/
+/-- The whole folded arc is not a graph over the selected $`y` coordinate. -/
 theorem not_graphArc_foldedGraphPath (g : ℝ → ℝ) (a b : ℝ) :
     ¬BoundaryChain.GraphArc .im g a b ⟨-1, 1, foldedGraphPath⟩ := by
   intro h
@@ -178,7 +180,7 @@ def squaredFoldedGraphPath : Path (-1 : ℂ) 1 :=
     (foldedGraphPath.continuous_extend.comp (by fun_prop)).continuousOn
     (by simp) (by simp)
 
-/-- The squared parameter traverses the original fold with real coordinate `2t² - 1`. -/
+/-- The squared parameter traverses the original fold with real coordinate $`2t^2 - 1`. -/
 @[simp]
 theorem squaredFoldedGraphPath_apply (t : unitInterval) :
     squaredFoldedGraphPath t =

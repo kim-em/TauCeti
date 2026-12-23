@@ -17,87 +17,100 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Basic.ENNReal.Real
 import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moduli of smoothness
 
-For a function `f : G → F` on a normed additive group `G` with a measure `μ`, an exponent `p` and
-an order `r`, the modulus of smoothness
+For a function $`f : G \to F` on a normed additive group $`G` with a measure $`\mu`, an exponent
+$`p` and an order $`r`, the modulus of smoothness
 
-`ω_r(f, t)_p = sup_{‖h‖ ≤ t} ‖Δ_h^r f‖_p`
+$`\omega_r(f, t)_p = \sup_{\|h\| \le t} \|\Delta_h^r f\|_p`
 
-measures the smoothness of `f` in `Lᵖ(μ)` by its iterated forward differences
-`Δ_h^r f = ∑_{k=0}^r (-1)^(r-k) C(r, k) f(· + k h)`, Mathlib's `fwdDiff` iterated `r` times
-(`fwdDiff_iter_eq_sum_shift` is the binomial expansion). The model cases are a finite-dimensional
-real inner product space with Lebesgue measure and the torus with its Haar measure. The modulus
-takes values in `ℝ≥0∞`, and `f` need not lie in `Lᵖ`. It is unrelated to the modulus of smoothness
-of a normed space, `TauCeti.modulusOfSmoothness`, which measures the geometry of its unit ball.
+measures the smoothness of $`f` in $`L^p(\mu)` by its iterated forward differences
+$`\Delta_h^r f = \sum_{k=0}^r (-1)^{r-k} C(r, k) f(\cdot + k h)`, Mathlib's {name}`fwdDiff` iterated
+$`r` times ({name}`fwdDiff_iter_eq_sum_shift` is the binomial expansion). The model cases are a
+finite-dimensional real inner product space with Lebesgue measure and the torus with its Haar
+measure. The modulus takes values in $`\mathbb{R}\ge0\infty`, and $`f` need not lie in $`L^p`. It is
+unrelated to the modulus of smoothness of a normed space,
+{name (scope := "TauCeti.Analysis.Convex.Uniform.Smoothness")}`TauCeti.modulusOfSmoothness`, which
+measures the geometry of its unit ball.
 
-The interesting range of exponents is `0 < p ≤ ∞`. For `p < 1` the `Lᵖ` seminorm is only a
-quasi-seminorm, but it is a `ρ`-seminorm with `ρ = min 1 p` (`TauCeti.eLpNorm_add_rpow_min_le`),
-so the bounds below are stated for `ρ`-th powers, the form in which they combine and iterate for
-every `p`. For `1 ≤ p` they are the familiar bounds of the modulus itself.
+The interesting range of exponents is $`0 < p \le \infty`. For $`p < 1` the $`L^p` seminorm is only
+a quasi-seminorm, but it is a $`\rho`-seminorm with $`\rho = \min 1 p`
+({name}`TauCeti.eLpNorm_add_rpow_min_le`), so the bounds below are stated for $`\rho`-th powers, the
+form in which they combine and iterate for every $`p`. For $`1 \le p` they are the familiar bounds
+of the modulus itself.
 
 This file proves the elementary properties of the modulus: the modulus of positive order vanishes
-for `t ≤ 0`; the modulus is monotone in `t`; its `ρ`-th power is subadditive in `f`; it is
-homogeneous; and, when `μ` is invariant under translation,
-`ω_{r+k}(f, t)_p ^ ρ ≤ 2 ^ k ω_r(f, t)_p ^ ρ`,
-`ω_r(f, t)_p ^ ρ ≤ 2 ^ r ‖f‖_p ^ ρ` (for `p ≠ 0` equivalently
-`ω_{r+k}(f, t)_p ≤ 2 ^ (k / ρ) ω_r(f, t)_p` and `ω_r(f, t)_p ≤ 2 ^ (r / ρ) ‖f‖_p`; for `p = 0` the
-`ρ`-th powers are all `1`, the factor `2 ^ (k / ρ)` is `(2 ^ k) ^ ρ⁻¹ = 1` in Lean, and the
-unpowered bounds hold because `‖·‖_0` only records measurability) and, on a real normed space or on
-the torus,
-`ω_r(f, m t)_p ^ ρ ≤ m ^ r ω_r(f, t)_p ^ ρ` for `m ≠ 0`. For `p < ∞` and `f ∈ Lᵖ`, the modulus of
-every positive order tends to zero with `t`, by the continuity of translation in `Lᵖ`.
+for $`t \le 0`; the modulus is monotone in $`t`; its $`\rho`-th power is subadditive in $`f`; it is
+homogeneous; and, when $`\mu` is invariant under translation,
+$`\omega_{r+k}(f, t)_p^{\rho} \le 2^k \omega_r(f, t)_p^{\rho}`,
+$`\omega_r(f, t)_p^{\rho} \le 2^r \|f\|_p^{\rho}` (for $`p \ne 0` equivalently
+$`\omega_{r+k}(f, t)_p \le 2^{k / \rho} \omega_r(f, t)_p` and
+$`\omega_r(f, t)_p \le 2^{r / \rho} \|f\|_p`; for $`p = 0` the $`\rho`-th powers are all $`1`, the
+factor $`2^{k / \rho}` is $`(2^k)^{\rho^{-1}} = 1` in Lean, and the unpowered bounds hold because
+$`\|\cdot\|_0` only records measurability) and, on a real normed space or on the torus,
+$`\omega_r(f, m t)_p^{\rho} \le m^r \omega_r(f, t)_p^{\rho}` for $`m \ne 0`. For $`p < \infty` and
+$`f \in L^p`, the modulus of every positive order tends to zero with $`t`, by the continuity of
+translation in $`L^p`.
 
-For an order `r ≠ 0` and a real dilation factor `a ≥ 0` the bound
-`ω_r(f, a t)_p ≤ r ^ (1/p - 1)₊ (1 + a) ^ (r + (1/p - 1)₊) ω_r(f, t)_p` holds, again on a real
-normed space and on the torus; in Lean the exponent `(1/p - 1)₊` is `(p⁻¹ - 1).toReal`. For
-`p < 1` its exponent of `1 + a` is `r - 1 + 1/p`, as in Kolomoitsev–Tikhonov, Section 2, rather
-than the `r / p` that iterating the `ρ`-triangle inequality gives. It rests
-on the identity `Δ_{m h}^r f = ∑_{i ∈ {0, …, m - 1}^r} Δ_h^r f(· + (i₁ + ⋯ + iᵣ) h)`: of its `m ^ r`
-translates at most `r (m - 1) + 1` are distinct, and the `ρ`-triangle inequality is needed only
-across distinct translates. Rounding `a` up to an integer `m ≤ 1 + a` then gives the bound. For
-`1 ≤ p` it reads `ω_r(f, a t)_p ≤ (1 + a) ^ r ω_r(f, t)_p`.
+For an order $`r \ne 0` and a real dilation factor $`a \ge 0` the bound
+$`\omega_r(f, a t)_p \le r^{1/p - 1}_+ (1 + a)^{r + (1/p - 1)_+} \omega_r(f, t)_p` holds, again on a
+real normed space and on the torus; in Lean the exponent $`(1/p - 1)_+` is
+{forward_lean}`(p⁻¹ - 1 : ENNReal).toReal`. For $`p < 1` its exponent of $`1 + a` is $`r - 1 + 1/p`,
+as in Kolomoitsev–Tikhonov, Section 2, rather than the $`r / p` that iterating the $`\rho`-triangle
+inequality gives. It rests on the identity
+$`\Delta_{m h}^r f = \sum_{i \in \{0, \dots, m - 1\}^r} \Delta_h^r f(\cdot + (i_1 + \dots + i_r) h)`:
+of its $`m^r` translates at most $`r(m - 1) + 1` are distinct, and the $`\rho`-triangle inequality
+is needed only across distinct translates. Rounding $`a` up to an integer $`m \le 1 + a` then gives
+the bound. For $`1 \le p` it reads $`\omega_r(f, a t)_p \le (1 + a)^r \omega_r(f, t)_p`.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.modulusOfSmoothness`: the modulus of smoothness `ω_r(f, t)_p`.
-* `MeasureTheory.Measure.eLpNorm_fwdDiff_iter_restrict_le_modulusOfSmoothness`: a difference with
-  a step of norm at most `t`, measured on any set, is bounded by the modulus at `t`.
-* `MeasureTheory.Measure.modulusOfSmoothness_add_rpow_min_le`: `ρ`-subadditivity in `f`.
-* `MeasureTheory.Measure.modulusOfSmoothness_const_smul`,
-  `MeasureTheory.Measure.modulusOfSmoothness_neg`: homogeneity in `f`.
-* `MeasureTheory.Measure.modulusOfSmoothness_order_add_rpow_min_le`: raising the order by `k`
-  costs at most a factor `2 ^ k` in the `ρ`-th power.
-* `MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_two_pow_mul`: the bound by `‖f‖_p`.
-* `MeasureTheory.Measure.modulusOfSmoothness_order_add_le`,
-  `MeasureTheory.Measure.modulusOfSmoothness_le_two_pow_rpow_inv_mul`: the same two bounds for
-  the modulus itself, `ω_{r+k}(f, t)_p ≤ 2 ^ (k / ρ) ω_r(f, t)_p` and
-  `ω_r(f, t)_p ≤ 2 ^ (r / ρ) ‖f‖_p`, where the factors `(2 ^ k) ^ ρ⁻¹` and `(2 ^ r) ^ ρ⁻¹` are
-  `1` for `p = 0`.
-* `MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le`: the dilation bound
-  `ω_r(f, m t)_p ^ ρ ≤ m ^ r ω_r(f, t)_p ^ ρ` on a real normed space, from the general
-  `MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_of_forall_exists_nsmul_eq` and
-  `MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_of_exists_nsmul_eq`.
-* `TauCeti.eLpNorm_fwdDiff_iter_nsmul_le`:
-  `‖Δ_{m h}^r f‖_p ≤ (r (m - 1) + 1) ^ (1/p - 1)₊ m ^ r ‖Δ_h^r f‖_p`, from the bound
-  `TauCeti.eLpNorm_sum_comp_add_le` for sums of translates with few distinct shifts.
-* `MeasureTheory.Measure.modulusOfSmoothness_mul_le`: the dilation bound
-  `ω_r(f, a t)_p ≤ r ^ (1/p - 1)₊ (1 + a) ^ (r + (1/p - 1)₊) ω_r(f, t)_p` for `r ≠ 0` and real
-  `a ≥ 0` on a real normed space, from the general
-  `MeasureTheory.Measure.modulusOfSmoothness_mul_le_of_forall_exists_nsmul_eq`.
-* `MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_unitAddTorus` and
-  `MeasureTheory.Measure.modulusOfSmoothness_mul_le_unitAddTorus`: both dilation bounds on the
-  torus `(ℝ / ℤ)^ι`, where every step of norm at most `m t` is `m` times a step of norm at most `t`
-  (`UnitAddTorus.exists_nsmul_eq_and_norm_eq_div`).
-* `MeasureTheory.Measure.tendsto_modulusOfSmoothness_zero`: `ω_r(f, t)_p → 0` as `t → 0` for
-  `f ∈ Lᵖ`, `p < ∞` and `r ≥ 1`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness`: the modulus of smoothness
+  $`\omega_r(f, t)_p`.
+* {forward}`MeasureTheory.Measure.eLpNorm_fwdDiff_iter_restrict_le_modulusOfSmoothness`: a
+  difference with a step of norm at most $`t`, measured on any set, is bounded by the modulus at
+  $`t`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_add_rpow_min_le`: $`\rho`-subadditivity in
+  $`f`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_const_smul`,
+  {forward}`MeasureTheory.Measure.modulusOfSmoothness_neg`: homogeneity in $`f`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_order_add_rpow_min_le`: raising the order by
+  $`k` costs at most a factor $`2^k` in the $`\rho`-th power.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_rpow_min_le_two_pow_mul`: the bound by
+  $`\|f\|_p`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_order_add_le`,
+  {forward}`MeasureTheory.Measure.modulusOfSmoothness_le_two_pow_rpow_inv_mul`: the same two bounds
+  for the modulus itself, $`\omega_{r+k}(f, t)_p \le 2^{k / \rho} \omega_r(f, t)_p` and
+  $`\omega_r(f, t)_p \le 2^{r / \rho} \|f\|_p`, where the factors $`(2^k)^{\rho^{-1}}` and
+  $`(2^r)^{\rho^{-1}}` are $`1` for $`p = 0`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le`: the dilation bound
+  $`\omega_r(f, m t)_p^{\rho} \le m^r \omega_r(f, t)_p^{\rho}` on a real normed space, from the
+  general
+  {forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_of_forall_exists_nsmul_eq` and
+  {forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_of_exists_nsmul_eq`.
+* {forward}`TauCeti.eLpNorm_fwdDiff_iter_nsmul_le`:
+  $`\|\Delta_{m h}^r f\|_p \le (r (m - 1) + 1)^{1/p - 1}_+ m^r \|\Delta_h^r f\|_p`, from the bound
+  {name}`TauCeti.eLpNorm_sum_comp_add_le` for sums of translates with few distinct shifts.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_le`: the dilation bound
+  $`\omega_r(f, a t)_p \le r^{1/p - 1}_+ (1 + a)^{r + (1/p - 1)_+} \omega_r(f, t)_p` for $`r \ne 0`
+  and real $`a \ge 0` on a real normed space, from the general
+  {forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_le_of_forall_exists_nsmul_eq`.
+* {forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_unitAddTorus` and
+  {forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_le_unitAddTorus`: both dilation bounds on
+  the torus $`(\mathbb{R} / \mathbb{Z})^{\iota}`, where every step of norm at most $`m t` is $`m`
+  times a step of norm at most $`t` ({name}`UnitAddTorus.exists_nsmul_eq_and_norm_eq_div`).
+* {forward}`MeasureTheory.Measure.tendsto_modulusOfSmoothness_zero`: $`\omega_r(f, t)_p \to 0` as
+  $`t \to 0` for $`f \in L^p`, $`p < \infty` and $`r \ge 1`.
 
 ## References
 
-* R. A. DeVore, G. G. Lorentz, *Constructive Approximation*, Chapter 2, §7.
-* Yu. Kolomoitsev, S. Tikhonov, *Properties of moduli of smoothness in `L_p(ℝ^d)`*,
+* R. A. DeVore, G. G. Lorentz, _Constructive Approximation_, Chapter 2, §7.
+* Yu. Kolomoitsev, S. Tikhonov, _Properties of moduli of smoothness in $`L_p(\mathbb{R}^d)`_,
   J. Approx. Theory 257 (2020), Section 2.
 -/
 
@@ -126,8 +139,9 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.fwdDiff_iter {f : G → F}
     rw [Function.iterate_succ_apply']
     exact (ih.comp_measurePreserving (measurePreserving_add_right μ h)).sub ih
 
-/-- A forward difference at most doubles the `ρ`-th power of the `Lᵖ` seminorm, `ρ = min 1 p`,
-for a translation-invariant measure: `‖Δ_h f‖_p ^ ρ ≤ 2 ‖f‖_p ^ ρ`. -/
+/-- A forward difference at most doubles the $`\rho`-th power of the $`L^p` seminorm,
+$`\rho = \min 1 p`, for a translation-invariant measure:
+$`\|\Delta_h f\|_p^{\rho} \le 2 \|f\|_p^{\rho}`. -/
 theorem eLpNorm_fwdDiff_rpow_min_le (f : G → F) (h : G) :
     eLpNorm (Δ_[h] f) p μ ^ (min 1 p).toReal ≤ 2 * eLpNorm f p μ ^ (min 1 p).toReal := by
   have hsplit : Δ_[h] f = (fun x ↦ f (x + h)) + -f := by
@@ -137,8 +151,8 @@ theorem eLpNorm_fwdDiff_rpow_min_le (f : G → F) (h : G) :
   refine (eLpNorm_add_rpow_min_le _ _).trans_eq ?_
   rw [eLpNorm_comp_add_right, eLpNorm_neg]
 
-/-- A forward difference of order `k` multiplies the `ρ`-th power of the `Lᵖ` seminorm,
-`ρ = min 1 p`, by at most `2 ^ k`, for a translation-invariant measure. -/
+/-- A forward difference of order {lean}`k` multiplies the $`\rho`-th power of the $`L^p` seminorm,
+$`\rho = \min 1 p`, by at most $`2^k`, for a translation-invariant measure. -/
 theorem eLpNorm_fwdDiff_iter_rpow_min_le (f : G → F) (h : G) (k : ℕ) :
     eLpNorm (Δ_[h]^[k] f) p μ ^ (min 1 p).toReal ≤ 2 ^ k * eLpNorm f p μ ^ (min 1 p).toReal := by
   induction k with
@@ -147,9 +161,10 @@ theorem eLpNorm_fwdDiff_iter_rpow_min_le (f : G → F) (h : G) (k : ℕ) :
     rw [Function.iterate_succ_apply', pow_succ', mul_assoc]
     exact (eLpNorm_fwdDiff_rpow_min_le _ h).trans (mul_le_mul_right ih _)
 
-/-- A forward difference of order `r` with step `m • h` is controlled by the one with step `h`:
-`‖Δ_{m h}^r f‖_p ^ ρ ≤ m ^ r ‖Δ_h^r f‖_p ^ ρ`, `ρ = min 1 p`, for `p ≠ 0` and a
-translation-invariant measure. Each factor `Δ_{m h}` is a sum of `m` translates of `Δ_h`. -/
+/-- A forward difference of order {lean}`r` with step $`m \cdot h` is controlled by the one with
+step {lean}`h`: $`\|\Delta_{m h}^r f\|_p^{\rho} \le m^r \|\Delta_h^r f\|_p^{\rho}`,
+$`\rho = \min 1 p`, for $`p \ne 0` and a translation-invariant measure. Each factor $`\Delta_{m h}`
+is a sum of {lean}`m` translates of $`\Delta_h`. -/
 theorem eLpNorm_fwdDiff_iter_nsmul_rpow_min_le (hp : p ≠ 0) (f : G → F) (h : G) (m r : ℕ) :
     eLpNorm (Δ_[m • h]^[r] f) p μ ^ (min 1 p).toReal ≤
       m ^ r * eLpNorm (Δ_[h]^[r] f) p μ ^ (min 1 p).toReal := by
@@ -179,13 +194,12 @@ theorem eLpNorm_fwdDiff_iter_nsmul_rpow_min_le (hp : p ≠ 0) (f : G → F) (h :
           rw [pow_succ', mul_assoc]
 
 open Finset in
-/-- **The step bound for differences with few distinct shifts**: for a translation-invariant
-measure,
-`‖Δ_{m h}^r f‖_p ≤ (r (m - 1) + 1) ^ (1/p - 1)₊ m ^ r ‖Δ_h^r f‖_p`. The difference `Δ_{m h}^r f` is
-a sum of `m ^ r` translates of `Δ_h^r f` with at most `r (m - 1) + 1` distinct shifts
-(`TauCeti.fwdDiff_iter_nsmul_eq_sum`). For `1 ≤ p` the factor is `m ^ r`; for `p < 1`, `r ≥ 2`
-and `m ≥ 2` it is smaller than the factor `m ^ (r / p)` of
-`TauCeti.eLpNorm_fwdDiff_iter_nsmul_rpow_min_le`. -/
+/-- *The step bound for differences with few distinct shifts*: for a translation-invariant measure,
+$`\|\Delta_{m h}^r f\|_p \le (r (m - 1) + 1)^{1/p - 1}_+ m^r \|\Delta_h^r f\|_p`. The difference
+$`\Delta_{m h}^r f` is a sum of $`m^r` translates of $`\Delta_h^r f` with at most $`r(m - 1) + 1`
+distinct shifts ({name}`TauCeti.fwdDiff_iter_nsmul_eq_sum`). For $`1 \le p` the factor is $`m^r`;
+for $`p < 1`, $`r \ge 2` and $`m \ge 2` it is smaller than the factor $`m^{r / p}` of
+{name}`TauCeti.eLpNorm_fwdDiff_iter_nsmul_rpow_min_le`. -/
 theorem eLpNorm_fwdDiff_iter_nsmul_le (f : G → F) (h : G) (m r : ℕ) :
     eLpNorm (Δ_[m • h]^[r] f) p μ ≤
       ((r * (m - 1) + 1 : ℕ) : ℝ≥0∞) ^ (p⁻¹ - 1).toReal * m ^ r *
@@ -220,46 +234,47 @@ namespace MeasureTheory.Measure
 variable {G F : Type*} [NormedAddCommGroup G] [MeasurableSpace G] [NormedAddCommGroup F]
   (μ : Measure G) (p : ℝ≥0∞) (r : ℕ) (f : G → F) {t : ℝ}
 
-/-- The **modulus of smoothness** `ω_r(f, t)_p = sup_{‖h‖ ≤ t} ‖Δ_h^r f‖_p` of order `r` of a
-function `f` on a normed additive group with a measure `μ`, where `Δ_h^r f` is the iterated
-forward difference
-`Δ_h^r f = ∑_{k=0}^r (-1)^(r-k) C(r, k) f(· + k h)`. It takes values in `ℝ≥0∞`. -/
+/-- The *modulus of smoothness* $`\omega_r(f, t)_p = \sup_{\|h\| \le t} \|\Delta_h^r f\|_p` of order
+{lean}`r` of a function {lean}`f` on a normed additive group with a measure {lean}`μ`, where
+$`\Delta_h^r f` is the iterated forward difference
+$`\Delta_h^r f = \sum_{k=0}^r (-1)^{r-k} C(r, k) f(\cdot + k h)`. It takes values in
+$`\mathbb{R}\ge0\infty`. -/
 def modulusOfSmoothness (t : ℝ) : ℝ≥0∞ :=
   ⨆ (h : G) (_ : ‖h‖ ≤ t), eLpNorm (Δ_[h]^[r] f) p μ
 
-/-- The modulus of smoothness is the supremum of `‖Δ_h^r f‖_p` over the steps `h` of norm at most
-`t`. -/
+/-- The modulus of smoothness is the supremum of $`\|\Delta_h^r f\|_p` over the steps $`h` of norm
+at most {lean}`t`. -/
 theorem modulusOfSmoothness_def (t : ℝ) :
     μ.modulusOfSmoothness p r f t = ⨆ (h : G) (_ : ‖h‖ ≤ t), eLpNorm (Δ_[h]^[r] f) p μ :=
   (rfl)
 
 variable {μ p r f}
 
-/-- Each difference with a step of norm at most `t` is bounded by the modulus at `t`. -/
+/-- Each difference with a step of norm at most {lean}`t` is bounded by the modulus at {lean}`t`. -/
 theorem eLpNorm_fwdDiff_iter_le_modulusOfSmoothness {h : G} (hh : ‖h‖ ≤ t) :
     eLpNorm (Δ_[h]^[r] f) p μ ≤ μ.modulusOfSmoothness p r f t :=
   le_iSup₂ (f := fun h (_ : ‖h‖ ≤ t) ↦ eLpNorm (Δ_[h]^[r] f) p μ) h hh
 
-/-- Each difference with a step of norm at most `t`, measured on any set `s`, is bounded by the
-modulus at `t`. -/
+/-- Each difference with a step of norm at most {lean}`t`, measured on any set {lean}`s`, is bounded
+by the modulus at {lean}`t`. -/
 theorem eLpNorm_fwdDiff_iter_restrict_le_modulusOfSmoothness {h : G} (hh : ‖h‖ ≤ t) (s : Set G) :
     eLpNorm (Δ_[h]^[r] f) p (μ.restrict s) ≤ μ.modulusOfSmoothness p r f t :=
   (eLpNorm_mono_measure _ restrict_le_self).trans (eLpNorm_fwdDiff_iter_le_modulusOfSmoothness hh)
 
-/-- The modulus at `t` is at most `c` exactly when every difference with a step of norm at most
-`t` is. -/
+/-- The modulus at {lean}`t` is at most {lean}`c` exactly when every difference with a step of norm
+at most {lean}`t` is. -/
 theorem modulusOfSmoothness_le_iff {c : ℝ≥0∞} :
     μ.modulusOfSmoothness p r f t ≤ c ↔ ∀ h : G, ‖h‖ ≤ t → eLpNorm (Δ_[h]^[r] f) p μ ≤ c :=
   iSup₂_le_iff
 
-/-- For `0 < s`, the `s`-th power of the modulus at `t` is at most `c` exactly when the `s`-th
-power of every difference with a step of norm at most `t` is. -/
+/-- For $`0 < s`, the {lean}`s`-th power of the modulus at {lean}`t` is at most {lean}`c` exactly
+when the {lean}`s`-th power of every difference with a step of norm at most {lean}`t` is. -/
 theorem modulusOfSmoothness_rpow_le_iff {s : ℝ} (hs : 0 < s) {c : ℝ≥0∞} :
     μ.modulusOfSmoothness p r f t ^ s ≤ c ↔
       ∀ h : G, ‖h‖ ≤ t → eLpNorm (Δ_[h]^[r] f) p μ ^ s ≤ c := by
   simp only [modulusOfSmoothness, ENNReal.iSup_rpow_of_pos hs, iSup₂_le_iff]
 
-/-- The modulus of positive order vanishes for `t ≤ 0`: every admissible step is `0`. -/
+/-- The modulus of positive order vanishes for $`t \le 0`: every admissible step is $`0`. -/
 theorem modulusOfSmoothness_of_nonpos (hr : r ≠ 0) (ht : t ≤ 0) :
     μ.modulusOfSmoothness p r f t = 0 := by
   refine le_antisymm (modulusOfSmoothness_le_iff.2 fun h hh ↦ ?_) bot_le
@@ -271,21 +286,21 @@ theorem modulusOfSmoothness_of_nonpos (hr : r ≠ 0) (ht : t ≤ 0) :
   rw [Function.iterate_succ_apply, hzero,
     Function.iterate_fixed (by ext; simp [fwdDiff]), eLpNorm_zero]
 
-/-- The modulus of order `0` at `t ≥ 0` is the `Lᵖ` seminorm of `f`. -/
+/-- The modulus of order $`0` at $`t \ge 0` is the $`L^p` seminorm of {lean}`f`. -/
 @[simp]
 theorem modulusOfSmoothness_order_zero (ht : 0 ≤ t) :
     μ.modulusOfSmoothness p 0 f t = eLpNorm f p μ :=
   le_antisymm (modulusOfSmoothness_le_iff.2 fun _ _ ↦ le_rfl)
     (eLpNorm_fwdDiff_iter_le_modulusOfSmoothness (r := 0) (h := (0 : G)) (by simpa using ht))
 
-/-- The modulus of smoothness is monotone in `t`. -/
+/-- The modulus of smoothness is monotone in $`t`. -/
 theorem modulusOfSmoothness_mono : Monotone (μ.modulusOfSmoothness p r f) :=
   fun _ _ hst ↦ modulusOfSmoothness_le_iff.2 fun _ hh ↦
     eLpNorm_fwdDiff_iter_le_modulusOfSmoothness (hh.trans hst)
 
 variable (f) in
-/-- **`ρ`-subadditivity of the modulus**, `ρ = min 1 p`:
-`ω_r(f + g, t)_p ^ ρ ≤ ω_r(f, t)_p ^ ρ + ω_r(g, t)_p ^ ρ`. -/
+/-- *$`\rho`-subadditivity of the modulus*, $`\rho = \min 1 p`:
+$`\omega_r(f + g, t)_p^{\rho} \le \omega_r(f, t)_p^{\rho} + \omega_r(g, t)_p^{\rho}`. -/
 theorem modulusOfSmoothness_add_rpow_min_le (g : G → F) (t : ℝ) :
     μ.modulusOfSmoothness p r (f + g) t ^ (min 1 p).toReal ≤
       μ.modulusOfSmoothness p r f t ^ (min 1 p).toReal +
@@ -298,7 +313,7 @@ theorem modulusOfSmoothness_add_rpow_min_le (g : G → F) (t : ℝ) :
     gcongr <;> exact eLpNorm_fwdDiff_iter_le_modulusOfSmoothness hh
 
 variable (f) in
-/-- **Homogeneity of the modulus**: `ω_r(c • f, t)_p = ‖c‖ ω_r(f, t)_p`. -/
+/-- *Homogeneity of the modulus*: $`\omega_r(c \cdot f, t)_p = \|c\| \omega_r(f, t)_p`. -/
 @[simp]
 theorem modulusOfSmoothness_const_smul {𝕜 : Type*} [NormedDivisionRing 𝕜] [Module 𝕜 F]
     [NormSMulClass 𝕜 F] (c : 𝕜) (t : ℝ) :
@@ -306,7 +321,7 @@ theorem modulusOfSmoothness_const_smul {𝕜 : Type*} [NormedDivisionRing 𝕜] 
   simp only [modulusOfSmoothness, fwdDiff_iter_const_smul, eLpNorm_const_smul, ENNReal.mul_iSup]
 
 variable (f) in
-/-- The modulus of smoothness of `-f` is that of `f`. -/
+/-- The modulus of smoothness of $`-f` is that of {lean}`f`. -/
 @[simp]
 theorem modulusOfSmoothness_neg (t : ℝ) :
     μ.modulusOfSmoothness p r (-f) t = μ.modulusOfSmoothness p r f t := by
@@ -319,9 +334,10 @@ section Invariant
 variable [MeasurableAdd G] [μ.IsAddRightInvariant]
 
 variable (f) in
-/-- **Raising the order of the modulus** by `k` multiplies its `ρ`-th power, `ρ = min 1 p`, by at
-most `2 ^ k`: `ω_{r+k}(f, t)_p ^ ρ ≤ 2 ^ k ω_r(f, t)_p ^ ρ`, for a translation-invariant
-measure. -/
+/-- *Raising the order of the modulus* by {lean}`k` multiplies its $`\rho`-th power,
+$`\rho = \min 1 p`, by at most $`2^k`:
+$`\omega_{r+k}(f, t)_p^{\rho} \le 2^k \omega_r(f, t)_p^{\rho}`, for a translation-invariant measure.
+-/
 theorem modulusOfSmoothness_order_add_rpow_min_le (r k : ℕ) (t : ℝ) :
     μ.modulusOfSmoothness p (r + k) f t ^ (min 1 p).toReal ≤
       2 ^ k * μ.modulusOfSmoothness p r f t ^ (min 1 p).toReal := by
@@ -334,8 +350,8 @@ theorem modulusOfSmoothness_order_add_rpow_min_le (r k : ℕ) (t : ℝ) :
   exact eLpNorm_fwdDiff_iter_le_modulusOfSmoothness hh
 
 variable (f) in
-/-- **The modulus is bounded by the function**: `ω_r(f, t)_p ^ ρ ≤ 2 ^ r ‖f‖_p ^ ρ`,
-`ρ = min 1 p`, for a translation-invariant measure. -/
+/-- *The modulus is bounded by the function*: $`\omega_r(f, t)_p^{\rho} \le 2^r \|f\|_p^{\rho}`,
+$`\rho = \min 1 p`, for a translation-invariant measure. -/
 theorem modulusOfSmoothness_rpow_min_le_two_pow_mul (r : ℕ) (t : ℝ) :
     μ.modulusOfSmoothness p r f t ^ (min 1 p).toReal ≤
       2 ^ r * eLpNorm f p μ ^ (min 1 p).toReal := by
@@ -345,9 +361,9 @@ theorem modulusOfSmoothness_rpow_min_le_two_pow_mul (r : ℕ) (t : ℝ) :
     TauCeti.eLpNorm_fwdDiff_iter_rpow_min_le f h r
 
 variable (f) in
-/-- **Raising the order of the modulus** by `k` costs at most a factor `2 ^ (k / ρ)`,
-`ρ = min 1 p`: `ω_{r+k}(f, t)_p ≤ 2 ^ (k / ρ) ω_r(f, t)_p`, for a translation-invariant
-measure. For `p = 0` the factor `(2 ^ k) ^ ρ⁻¹` is `1`. -/
+/-- *Raising the order of the modulus* by {lean}`k` costs at most a factor $`2^{k / \rho}`,
+$`\rho = \min 1 p`: $`\omega_{r+k}(f, t)_p \le 2^{k / \rho} \omega_r(f, t)_p`, for a
+translation-invariant measure. For $`p = 0` the factor $`(2^k)^{\rho^{-1}}` is $`1`. -/
 theorem modulusOfSmoothness_order_add_le (r k : ℕ) (t : ℝ) :
     μ.modulusOfSmoothness p (r + k) f t ≤
       (2 ^ k) ^ (min 1 p).toReal⁻¹ * μ.modulusOfSmoothness p r f t := by
@@ -364,9 +380,9 @@ theorem modulusOfSmoothness_order_add_le (r k : ℕ) (t : ℝ) :
     (modulusOfSmoothness_order_add_rpow_min_le f r k t)
 
 variable (f) in
-/-- **The modulus is bounded by the function**: `ω_r(f, t)_p ≤ 2 ^ (r / ρ) ‖f‖_p`,
-`ρ = min 1 p`, for a translation-invariant measure. For `p = 0` the factor `(2 ^ r) ^ ρ⁻¹` is
-`1`. -/
+/-- *The modulus is bounded by the function*: $`\omega_r(f, t)_p \le 2^{r / \rho} \|f\|_p`,
+$`\rho = \min 1 p`, for a translation-invariant measure. For $`p = 0` the factor
+$`(2^r)^{\rho^{-1}}` is $`1`. -/
 theorem modulusOfSmoothness_le_two_pow_rpow_inv_mul (r : ℕ) (t : ℝ) :
     μ.modulusOfSmoothness p r f t ≤ (2 ^ r) ^ (min 1 p).toReal⁻¹ * eLpNorm f p μ := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -381,11 +397,12 @@ theorem modulusOfSmoothness_le_two_pow_rpow_inv_mul (r : ℕ) (t : ℝ) :
     (modulusOfSmoothness_rpow_min_le_two_pow_mul f r t)
 
 variable (f) in
-/-- **The dilation bound** `ω_r(f, m t)_p ^ ρ ≤ m ^ r ω_r(f, t)_p ^ ρ`, `ρ = min 1 p`, for `p ≠ 0`,
-a translation-invariant measure and `m ∈ ℕ`, provided every step of norm at most `m t` is `m`
-times a step of norm at most `t`. On a real normed space and on the torus this always holds
-(`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le`,
-`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_unitAddTorus`). -/
+/-- *The dilation bound* $`\omega_r(f, m t)_p^{\rho} \le m^r \omega_r(f, t)_p^{\rho}`,
+$`\rho = \min 1 p`, for $`p \ne 0`, a translation-invariant measure and $`m \in \mathbb{N}`,
+provided every step of norm at most $`m t` is {lean}`m` times a step of norm at most {lean}`t`. On a
+real normed space and on the torus this always holds
+({forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le`,
+{forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_unitAddTorus`). -/
 theorem modulusOfSmoothness_mul_rpow_min_le_of_exists_nsmul_eq (hp : p ≠ 0) (r m : ℕ) (t : ℝ)
     (hdiv : ∀ h : G, ‖h‖ ≤ m * t → ∃ h' : G, ‖h'‖ ≤ t ∧ m • h' = h) :
     μ.modulusOfSmoothness p r f (m * t) ^ (min 1 p).toReal ≤
@@ -397,8 +414,8 @@ theorem modulusOfSmoothness_mul_rpow_min_le_of_exists_nsmul_eq (hp : p ≠ 0) (r
   exact eLpNorm_fwdDiff_iter_le_modulusOfSmoothness hh'
 
 omit [MeasurableSpace G] [MeasurableAdd G] in
-/-- If every `h` is `m` times an element of norm at most `‖h‖ / m`, `m ≠ 0`, then every step of
-norm at most `m t` is `m` times a step of norm at most `t`. -/
+/-- If every {lean}`h` is {lean}`m` times an element of norm at most $`\|h\| / m`, $`m \ne 0`, then
+every step of norm at most $`m t` is {lean}`m` times a step of norm at most {lean}`t`. -/
 private theorem exists_nsmul_eq_of_norm_le_mul {m : ℕ} (hm : m ≠ 0) {t : ℝ}
     (hdiv : ∀ h : G, ∃ h' : G, m • h' = h ∧ ‖h'‖ ≤ ‖h‖ / m) {h : G} (hh : ‖h‖ ≤ m * t) :
     ∃ h' : G, ‖h'‖ ≤ t ∧ m • h' = h := by
@@ -407,11 +424,11 @@ private theorem exists_nsmul_eq_of_norm_le_mul {m : ℕ} (hm : m ≠ 0) {t : ℝ
   exact ⟨h', hh'.trans ((div_le_iff₀ hm').2 (by rwa [mul_comm])), rfl⟩
 
 variable (f) in
-/-- **The dilation bound** `ω_r(f, m t)_p ^ ρ ≤ m ^ r ω_r(f, t)_p ^ ρ`, `ρ = min 1 p`, for `m ≠ 0`
-and a translation-invariant measure, provided every `h` is `m` times an element of norm at most
-`‖h‖ / m`. This holds on a real normed space
-(`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le`) and on the torus
-(`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_unitAddTorus`). -/
+/-- *The dilation bound* $`\omega_r(f, m t)_p^{\rho} \le m^r \omega_r(f, t)_p^{\rho}`,
+$`\rho = \min 1 p`, for $`m \ne 0` and a translation-invariant measure, provided every $`h` is
+{lean}`m` times an element of norm at most $`\|h\| / m`. This holds on a real normed space
+({forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le`) and on the torus
+({forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_rpow_min_le_unitAddTorus`). -/
 theorem modulusOfSmoothness_mul_rpow_min_le_of_forall_exists_nsmul_eq (r : ℕ) {m : ℕ}
     (hm : m ≠ 0) (t : ℝ) (hdiv : ∀ h : G, ∃ h' : G, m • h' = h ∧ ‖h'‖ ≤ ‖h‖ / m) :
     μ.modulusOfSmoothness p r f (m * t) ^ (min 1 p).toReal ≤
@@ -422,8 +439,9 @@ theorem modulusOfSmoothness_mul_rpow_min_le_of_forall_exists_nsmul_eq (r : ℕ) 
     exists_nsmul_eq_of_norm_le_mul hm hdiv
 
 variable (f) in
-/-- **The dilation bound on a real normed space**: `ω_r(f, m t)_p ^ ρ ≤ m ^ r ω_r(f, t)_p ^ ρ`,
-`ρ = min 1 p`, for `m ≠ 0` and a translation-invariant measure. -/
+/-- *The dilation bound on a real normed space*:
+$`\omega_r(f, m t)_p^{\rho} \le m^r \omega_r(f, t)_p^{\rho}`, $`\rho = \min 1 p`, for $`m \ne 0` and
+a translation-invariant measure. -/
 theorem modulusOfSmoothness_mul_rpow_min_le [NormedSpace ℝ G] (r : ℕ) {m : ℕ} (hm : m ≠ 0)
     (t : ℝ) :
     μ.modulusOfSmoothness p r f (m * t) ^ (min 1 p).toReal ≤
@@ -432,10 +450,10 @@ theorem modulusOfSmoothness_mul_rpow_min_le [NormedSpace ℝ G] (r : ℕ) {m : �
     (TauCeti.exists_nsmul_eq_and_norm_eq_div h hm).imp fun _ hh ↦ ⟨hh.1, hh.2.le⟩
 
 variable (f) in
-/-- **The dilation bound for integer factors**
-`ω_r(f, m t)_p ≤ (r (m - 1) + 1) ^ (1/p - 1)₊ m ^ r ω_r(f, t)_p`, for a translation-invariant
-measure and `m ∈ ℕ`, provided every step of norm at most `m t` is `m` times
-a step of norm at most `t`. For `1 ≤ p` the factor is `m ^ r`. -/
+/-- *The dilation bound for integer factors*
+$`\omega_r(f, m t)_p \le (r (m - 1) + 1)^{1/p - 1}_+ m^r \omega_r(f, t)_p`, for a
+translation-invariant measure and $`m \in \mathbb{N}`, provided every step of norm at most $`m t` is
+{lean}`m` times a step of norm at most {lean}`t`. For $`1 \le p` the factor is $`m^r`. -/
 theorem modulusOfSmoothness_mul_le_of_exists_nsmul_eq (r m : ℕ) (t : ℝ)
     (hdiv : ∀ h : G, ‖h‖ ≤ m * t → ∃ h' : G, ‖h'‖ ≤ t ∧ m • h' = h) :
     μ.modulusOfSmoothness p r f (m * t) ≤
@@ -448,13 +466,13 @@ theorem modulusOfSmoothness_mul_le_of_exists_nsmul_eq (r m : ℕ) (t : ℝ)
   exact eLpNorm_fwdDiff_iter_le_modulusOfSmoothness hh'
 
 variable (f) in
-/-- **The dilation bound**
-`ω_r(f, a t)_p ≤ r ^ (1/p - 1)₊ (1 + a) ^ (r + (1/p - 1)₊) ω_r(f, t)_p` for every real `a ≥ 0`,
-order `r ≠ 0` and translation-invariant measure, provided every `h` is `n` times an element
-of norm at most `‖h‖ / n`, for each `n ≠ 0`. For `1 ≤ p` it reads
-`ω_r(f, a t)_p ≤ (1 + a) ^ r ω_r(f, t)_p`. The hypothesis holds on a real normed space
-(`MeasureTheory.Measure.modulusOfSmoothness_mul_le`) and on the torus
-(`MeasureTheory.Measure.modulusOfSmoothness_mul_le_unitAddTorus`). -/
+/-- *The dilation bound*
+$`\omega_r(f, a t)_p \le r^{1/p - 1}_+ (1 + a)^{r + (1/p - 1)_+} \omega_r(f, t)_p` for every real
+$`a \ge 0`, order $`r \ne 0` and translation-invariant measure, provided every $`h` is $`n` times an
+element of norm at most $`\|h\| / n`, for each $`n \ne 0`. For $`1 \le p` it reads
+$`\omega_r(f, a t)_p \le (1 + a)^r \omega_r(f, t)_p`. The hypothesis holds on a real normed space
+({forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_le`) and on the torus
+({forward}`MeasureTheory.Measure.modulusOfSmoothness_mul_le_unitAddTorus`). -/
 theorem modulusOfSmoothness_mul_le_of_forall_exists_nsmul_eq {r : ℕ} (hr : r ≠ 0)
     (a : ℝ≥0) (t : ℝ) (hdiv : ∀ n : ℕ, n ≠ 0 → ∀ h : G, ∃ h' : G, n • h' = h ∧ ‖h'‖ ≤ ‖h‖ / n) :
     μ.modulusOfSmoothness p r f (a * t) ≤
@@ -495,9 +513,9 @@ theorem modulusOfSmoothness_mul_le_of_forall_exists_nsmul_eq {r : ℕ} (hr : r �
         ring
 
 variable (f) in
-/-- **The dilation bound on a real normed space**
-`ω_r(f, a t)_p ≤ r ^ (1/p - 1)₊ (1 + a) ^ (r + (1/p - 1)₊) ω_r(f, t)_p` for every real `a ≥ 0`,
-order `r ≠ 0` and translation-invariant measure. -/
+/-- *The dilation bound on a real normed space*
+$`\omega_r(f, a t)_p \le r^{1/p - 1}_+ (1 + a)^{r + (1/p - 1)_+} \omega_r(f, t)_p` for every real
+$`a \ge 0`, order $`r \ne 0` and translation-invariant measure. -/
 theorem modulusOfSmoothness_mul_le [NormedSpace ℝ G] {r : ℕ} (hr : r ≠ 0) (a : ℝ≥0) (t : ℝ) :
     μ.modulusOfSmoothness p r f (a * t) ≤
       (r : ℝ≥0∞) ^ (p⁻¹ - 1).toReal * (1 + (a : ℝ≥0∞)) ^ ((r : ℝ) + (p⁻¹ - 1).toReal) *
@@ -505,10 +523,10 @@ theorem modulusOfSmoothness_mul_le [NormedSpace ℝ G] {r : ℕ} (hr : r ≠ 0) 
   modulusOfSmoothness_mul_le_of_forall_exists_nsmul_eq f hr a t fun _ hn h ↦
     (TauCeti.exists_nsmul_eq_and_norm_eq_div h hn).imp fun _ hh ↦ ⟨hh.1, hh.2.le⟩
 
-/-- **The modulus tends to zero**: for `p < ∞`, `f ∈ Lᵖ` and an order `r ≠ 0`,
-`ω_r(f, t)_p → 0` as `t → 0`, for a translation-invariant, locally finite measure on a Borel space
-that is inner regular for compact sets on sets of finite measure. These hypotheses give the
-continuity of translation in `Lᵖ`. -/
+/-- *The modulus tends to zero*: for $`p < \infty`, $`f \in L^p` and an order $`r \ne 0`,
+$`\omega_r(f, t)_p \to 0` as $`t \to 0`, for a translation-invariant, locally finite measure on a
+Borel space that is inner regular for compact sets on sets of finite measure. These hypotheses give
+the continuity of translation in $`L^p`. -/
 theorem tendsto_modulusOfSmoothness_zero [BorelSpace G] [μ.InnerRegularCompactLTTop]
     [IsLocallyFiniteMeasure μ] (hp : p ≠ ∞) (hr : r ≠ 0) (hf : MemLp f p μ) :
     Tendsto (μ.modulusOfSmoothness p r f) (𝓝 0) (𝓝 0) := by
@@ -548,17 +566,19 @@ variable {ι : Type*} [Fintype ι] {μ : Measure (UnitAddTorus ι)} [μ.IsAddRig
 
 variable (f : UnitAddTorus ι → F)
 
-/-- **The dilation bound on the torus** `ω_r(f, m t)_p ^ ρ ≤ m ^ r ω_r(f, t)_p ^ ρ`,
-`ρ = min 1 p`, for `m ≠ 0` and a translation-invariant measure on `(ℝ / ℤ)^ι`. -/
+/-- *The dilation bound on the torus* $`\omega_r(f, m t)_p^{\rho} \le m^r \omega_r(f, t)_p^{\rho}`,
+$`\rho = \min 1 p`, for $`m \ne 0` and a translation-invariant measure on
+$`(\mathbb{R} / \mathbb{Z})^{\iota}`. -/
 theorem modulusOfSmoothness_mul_rpow_min_le_unitAddTorus (r : ℕ) {m : ℕ} (hm : m ≠ 0) (t : ℝ) :
     μ.modulusOfSmoothness p r f (m * t) ^ (min 1 p).toReal ≤
       m ^ r * μ.modulusOfSmoothness p r f t ^ (min 1 p).toReal :=
   modulusOfSmoothness_mul_rpow_min_le_of_forall_exists_nsmul_eq f r hm t fun h ↦
     (h.exists_nsmul_eq_and_norm_eq_div hm).imp fun _ hh ↦ ⟨hh.1, hh.2.le⟩
 
-/-- **The dilation bound on the torus**
-`ω_r(f, a t)_p ≤ r ^ (1/p - 1)₊ (1 + a) ^ (r + (1/p - 1)₊) ω_r(f, t)_p` for every real `a ≥ 0`,
-order `r ≠ 0` and translation-invariant measure on `(ℝ / ℤ)^ι`. -/
+/-- *The dilation bound on the torus*
+$`\omega_r(f, a t)_p \le r^{1/p - 1}_+ (1 + a)^{r + (1/p - 1)_+} \omega_r(f, t)_p` for every real
+$`a \ge 0`, order $`r \ne 0` and translation-invariant measure on
+$`(\mathbb{R} / \mathbb{Z})^{\iota}`. -/
 theorem modulusOfSmoothness_mul_le_unitAddTorus {r : ℕ} (hr : r ≠ 0) (a : ℝ≥0) (t : ℝ) :
     μ.modulusOfSmoothness p r f (a * t) ≤
       (r : ℝ≥0∞) ^ (p⁻¹ - 1).toReal * (1 + (a : ℝ≥0∞)) ^ ((r : ℝ) + (p⁻¹ - 1).toReal) *

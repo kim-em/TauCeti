@@ -12,21 +12,26 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.ResonantProduct
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bony's resonant remainder at total regularity zero
 
-The resonant remainder `R_N(u, v) = ∑_{|j - k| ≤ N} Δⱼ u · Δₖ v` is bounded on Besov spaces when the
-regularities of the two factors have a positive sum (`TauCeti.BesovSpace.resonantCLM`). When the
-sum is zero, the general estimate fails. It survives in `L²` when the factor of negative regularity
-is a derivative of a *bounded* function: for `u ∈ B^s_{2,2}` and `v = J^s g` with `g ∈ L^∞`, the
-truncated sums of `R_N(u, v)` are bounded in `L²` by a multiple of `‖u‖ ‖g‖_∞`
-(`TauCeti.BesovSpace.exists_norm_sum_block_smul_sum_block_le`), uniformly in the truncation. Here
-`v` lies in `B^{-s}_{∞,∞}`, but the bound by its norm in that space would be false.
+The resonant remainder $`R_N(u, v) = \sum_{|j - k| \le N} \Delta_j u \cdot \Delta_k v` is bounded on
+Besov spaces when the regularities of the two factors have a positive sum
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Paraproduct.Resonant")}`TauCeti.BesovSpace.resonantCLM`).
+When the sum is zero, the general estimate fails. It survives in $`L^2` when the factor of negative
+regularity is a derivative of a _bounded_ function: for $`u \in B^s_{2,2}` and $`v = J^s g` with
+$`g \in L^{\infty}`, the truncated sums of $`R_N(u, v)` are bounded in $`L^2` by a multiple of
+$`\|u\| \|g\|_{\infty}` ({forward}`TauCeti.BesovSpace.exists_norm_sum_block_smul_sum_block_le`),
+uniformly in the truncation. Here $`v` lies in $`B^{-s}_{\infty,\infty}`, but the bound by its norm
+in that space would be false.
 
-The sum is reorganized by the index `k` of the bounded factor. Its terms are then products of
-`Δₖ v` with window sums of the blocks of `u`, and
-`TemperedDistribution.exists_norm_sum_smul_littlewoodPaleyBlock_le` applies.
+The sum is reorganized by the index $`k` of the bounded factor. Its terms are then products of
+$`\Delta_k v` with window sums of the blocks of $`u`, and
+{name}`TemperedDistribution.exists_norm_sum_smul_littlewoodPaleyBlock_le` applies.
 -/
 
 public section
@@ -40,8 +45,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace TauCeti.BesovSpace
 
-/-- Sums of the blocks of `u ∈ B^s_{2,2}` over windows around `k` of width bounded by `L`, weighted
-by `2^{ks}`, are square-summable. -/
+/-- Sums of the blocks of $`u \in B^s_{2,2}` over windows around $`k` of width bounded by {lean}`L`,
+weighted by $`2^{ks}`, are square-summable. -/
 private theorem sqrt_sum_sq_norm_sum_block_le {φ : ContDiffBump (0 : E)} {s : ℝ}
     (u : BesovSpace ℂ φ s 2 2) {L : ℕ} {t : ℕ → Finset ℕ}
     (ht : ∀ k, t k ⊆ Finset.Ico (k - L) (k + L)) (M : ℕ) :
@@ -69,12 +74,13 @@ private theorem sqrt_sum_sq_norm_sum_block_le {φ : ContDiffBump (0 : E)} {s : �
     _ ≤ (2 ^ (|s| * L)) ^ 2 * (2 * L * ‖u‖) ^ 2 := by gcongr
     _ = (2 ^ (|s| * L) * (2 * L) * ‖u‖) ^ 2 := by ring
 
-/-- **The resonant remainder at total regularity zero.** For every real `s` and every gap `N` there
-is `C ≥ 0` with the following property. Let `u ∈ B^s_{2,2}`, let `g ∈ L^∞`, and let `v` be the
-element `J^s g` of any space `B^{s'}_{∞,q}`. Then the truncated resonant sums of `u` and `v`
-satisfy
+/-- *The resonant remainder at total regularity zero.* For every real {lean}`s` and every gap
+{lean}`N` there is $`C \ge 0` with the following property. Let $`u \in B^s_{2,2}`, let
+$`g \in L^{\infty}`, and let $`v` be the element $`J^s g` of any space $`B^{s'}_{\infty,q}`. Then
+the truncated resonant sums of $`u` and $`v` satisfy
 
-`‖∑_{j < M} Δⱼ u · ∑_{k < M, |j - k| ≤ N} Δₖ v‖₂ ≤ C ‖u‖ ‖g‖_∞` for every `M`. -/
+$`\left\| \sum_{j < M} \Delta_j u \cdot \sum_{k < M, |j - k| \le N} \Delta_k v \right\|_2 \le C \|u\| \|g\|_{\infty}`
+for every $`M`. -/
 theorem exists_norm_sum_block_smul_sum_block_le (φ : ContDiffBump (0 : E)) (N : ℕ) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : BesovSpace ℂ φ s 2 2) {s' : ℝ} {q : ℝ≥0∞}
       (v : BesovSpace H φ s' ∞ q) (g : Lp H ∞ (volume : Measure E)),

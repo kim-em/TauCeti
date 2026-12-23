@@ -8,35 +8,43 @@ module
 public import TauCeti.Analysis.Distribution.TemperedDistribution.VanishingAtLowFrequencies
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Homogeneous.Basic
 import TauCeti.Analysis.Distribution.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Realisation of homogeneous Besov spaces in `𝓢'_h`
+# Realisation of homogeneous Besov spaces in $`\mathcal{S}'_h`
 
-The homogeneous Besov seminorm `‖·‖_{\dot B^s_{p,q}}` only sees `u` modulo spectrum at the origin.
-Below the critical regularity, that is for `s < n / p`, or `s = n / p` and `q ≤ 1`, where `n` is the
-dimension of `E`, the blocks of `u ∈ \dot B^s_{p,q}` sum in `𝓢'`
-(`TemperedDistribution.MemHomogeneousBesov.exists_tendsto_sum_homogeneousLittlewoodPaleyBlock`),
-and their sum is the unique representative of the class of `u` in the space `𝓢'_h` of tempered
-distributions vanishing at low frequencies
-(`TemperedDistribution.MemHomogeneousBesov.existsUnique_mem_vanishingAtLowFrequencies`). On the
-bundled space this gives the **realisation**
-`TauCeti.HomogeneousBesovSpace.realization : \dot B^s_{p,q} →ₗ[ℂ] 𝓢'(E, F)`, a linear map that
-takes values in `𝓢'_h` and, for `1 ≤ q`, vanishes exactly on the null space of the seminorm.
+The homogeneous Besov seminorm $`\|\cdot\|_{\dot B^s_{p,q}}` only sees $`u` modulo spectrum at the
+origin. Below the critical regularity, that is for $`s < n / p`, or $`s = n / p` and $`q \le 1`,
+where $`n` is the dimension of $`E`, the blocks of $`u \in \dot B^s_{p,q}` sum in $`\mathcal{S}'`
+({name}`TemperedDistribution.MemHomogeneousBesov.exists_tendsto_sum_homogeneousLittlewoodPaleyBlock`),
+and their sum is the unique representative of the class of $`u` in the space $`\mathcal{S}'_h` of
+tempered distributions vanishing at low frequencies
+({forward}`TemperedDistribution.MemHomogeneousBesov.existsUnique_mem_vanishingAtLowFrequencies`). On
+the bundled space this gives the *realisation*
+{forward}`TauCeti.HomogeneousBesovSpace.realization`, a $`\mathbb{C}`-linear map
+$`\dot B^s_{p,q} \to \mathcal{S}'(E, F)` that takes values in $`\mathcal{S}'_h` and, for $`1 \le q`,
+vanishes exactly on the null space of the seminorm.
 
 ## Main declarations
 
-* `TemperedDistribution.MemHomogeneousBesov.existsUnique_mem_vanishingAtLowFrequencies`: the
-  unique representative in `𝓢'_h` below the critical regularity.
-* `TauCeti.HomogeneousBesovSpace.realization`: the realisation as a linear map, with
-  `realization_mem`, `isVanishingOn_fourier_toDistr_sub_realization`, `tendsto_sum_realization`
-  and `realization_eq_zero_iff`.
+* {forward}`TemperedDistribution.MemHomogeneousBesov.existsUnique_mem_vanishingAtLowFrequencies`:
+  the unique representative in $`\mathcal{S}'_h` below the critical regularity.
+* {forward}`TauCeti.HomogeneousBesovSpace.realization`: the realisation as a linear map, with
+  {forward (full := TauCeti.HomogeneousBesovSpace.realization_mem)}`realization_mem`,
+  {forward (full := TauCeti.HomogeneousBesovSpace.isVanishingOn_fourier_toDistr_sub_realization)}`isVanishingOn_fourier_toDistr_sub_realization`,
+  {forward (full := TauCeti.HomogeneousBesovSpace.tendsto_sum_realization)}`tendsto_sum_realization`
+  and
+  {forward (full := TauCeti.HomogeneousBesovSpace.realization_eq_zero_iff)}`realization_eq_zero_iff`.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
-  Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Definition 2.15
-  and Theorem 2.25 of Section 2.3 (homogeneous Besov spaces as subspaces of `𝓢'_h`; here `𝓢'_h`
-  is the weaker `𝓢'`-convergence variant, see `TemperedDistribution.vanishingAtLowFrequencies`).
+  Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Definition 2.15 and
+  Theorem 2.25 of Section 2.3 (homogeneous Besov spaces as subspaces of $`\mathcal{S}'_h`; here
+  $`\mathcal{S}'_h` is the weaker $`\mathcal{S}'`-convergence variant, see
+  {name}`TemperedDistribution.vanishingAtLowFrequencies`).
 -/
 
 public section
@@ -52,13 +60,13 @@ namespace TemperedDistribution
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [CompleteSpace F]
 
-/-- **The realisation of a homogeneous Besov class.** Let `u ∈ \dot B^s_{p,q}` with `s < n / p`, or
-`s = n / p` and `q ≤ 1`, where `n` is the dimension of `E` and `1/∞ = 0`. Then there is exactly one
-`v ∈ 𝓢'_h` such that `u - v` has spectrum at the origin. On the bundled space,
-`TauCeti.HomogeneousBesovSpace.tendsto_sum_realization` shows that `v` is the sum `∑_{j ∈ ℤ} Pⱼ u`
-of the homogeneous blocks of `u`, and
-`TauCeti.HomogeneousBesovSpace.memHomogeneousBesov_realization` that `v` lies in
-`\dot B^s_{p,q}`. -/
+/-- *The realisation of a homogeneous Besov class.* Let $`u \in \dot B^s_{p,q}` with $`s < n / p`,
+or $`s = n / p` and $`q \le 1`, where $`n` is the dimension of {lean}`E` and $`1/\infty = 0`. Then
+there is exactly one $`v \in \mathcal{S}'_h` such that $`u - v` has spectrum at the origin. On the
+bundled space, {forward}`TauCeti.HomogeneousBesovSpace.tendsto_sum_realization` shows that $`v` is
+the sum $`\sum_{j \in \mathbb{Z}} P_j u` of the homogeneous blocks of {lean}`u`, and
+{forward}`TauCeti.HomogeneousBesovSpace.memHomogeneousBesov_realization` that $`v` lies in
+$`\dot B^s_{p,q}`. -/
 theorem MemHomogeneousBesov.existsUnique_mem_vanishingAtLowFrequencies {u : 𝓢'(E, F)}
     (hu : u.MemHomogeneousBesov φ s p q)
     (hs : s < Module.finrank ℝ E * p.toReal⁻¹ ∨ (s = Module.finrank ℝ E * p.toReal⁻¹ ∧ q ≤ 1)) :
@@ -78,22 +86,23 @@ namespace TauCeti.HomogeneousBesovSpace
 open TemperedDistribution
 
 variable (E) in
-/-- The critical-regularity condition `s < n / p`, or `s = n / p` and `q ≤ 1`, where `n` is the
-dimension of `E` and `1/∞ = 0`, under which `\dot B^s_{p,q}` is realised in `𝓢'_h`. -/
+/-- The critical-regularity condition $`s < n / p`, or $`s = n / p` and $`q \le 1`, where $`n` is
+the dimension of {lean}`E` and $`1/\infty = 0`, under which $`\dot B^s_{p,q}` is realised in
+$`\mathcal{S}'_h`. -/
 abbrev RealizationCondition (s : ℝ) (p q : ℝ≥0∞) : Prop :=
   s < Module.finrank ℝ E * p.toReal⁻¹ ∨ (s = Module.finrank ℝ E * p.toReal⁻¹ ∧ q ≤ 1)
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [CompleteSpace F]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- At `p = 2` and `q ≤ 1` the realisation condition is `s ≤ n / 2`. -/
+/-- At $`p = 2` and $`q \le 1` the realisation condition is $`s \le n / 2`. -/
 theorem realizationCondition_two_of_le (hs : s ≤ (Module.finrank ℝ E : ℝ) / 2) (hq : q ≤ 1) :
     RealizationCondition E s 2 q :=
   hs.lt_or_eq.imp (fun h ↦ by simpa [div_eq_mul_inv] using h)
     fun h ↦ ⟨by simp [h, div_eq_mul_inv], hq⟩
 
-/-- The representative in `𝓢'_h` of an element of `\dot B^s_{p,q}`, used to build
-`TauCeti.HomogeneousBesovSpace.realization`. -/
+/-- The representative in $`\mathcal{S}'_h` of an element of $`\dot B^s_{p,q}`, used to build
+{forward}`TauCeti.HomogeneousBesovSpace.realization`. -/
 private noncomputable def realizationFun (hs : RealizationCondition E s p q)
     (u : HomogeneousBesovSpace F φ s p q) : 𝓢'(E, F) :=
   ((memHomogeneousBesov_toDistr u).existsUnique_mem_vanishingAtLowFrequencies hs).exists.choose
@@ -110,9 +119,10 @@ private theorem realizationFun_eq (hs : RealizationCondition E s p q)
   ((memHomogeneousBesov_toDistr u).existsUnique_mem_vanishingAtLowFrequencies hs).unique
     (realizationFun_spec hs u) ⟨hv, h⟩
 
-/-- **The realisation of `\dot B^s_{p,q}` in `𝓢'_h`.** For `s < n / p`, or `s = n / p` and `q ≤ 1`,
-each element `u` has a unique representative in `𝓢'_h` modulo distributions with spectrum at the
-origin, the sum `∑_{j ∈ ℤ} Pⱼ u` of its homogeneous blocks; this is a linear map. -/
+/-- *The realisation of $`\dot B^s_{p,q}` in $`\mathcal{S}'_h`.* For $`s < n / p`, or $`s = n / p`
+and $`q \le 1`, each element $`u` has a unique representative in $`\mathcal{S}'_h` modulo
+distributions with spectrum at the origin, the sum $`\sum_{j \in \mathbb{Z}} P_j u` of its
+homogeneous blocks; this is a linear map. -/
 noncomputable def realization (hs : RealizationCondition E s p q) :
     HomogeneousBesovSpace F φ s p q →ₗ[ℂ] 𝓢'(E, F) where
   toFun := realizationFun hs
@@ -129,27 +139,28 @@ noncomputable def realization (hs : RealizationCondition E s p q) :
 
 variable (hs : RealizationCondition E s p q)
 
-/-- The realisation lies in `𝓢'_h`. -/
+/-- The realisation lies in $`\mathcal{S}'_h`. -/
 @[simp]
 theorem realization_mem (u : HomogeneousBesovSpace F φ s p q) :
     realization hs u ∈ vanishingAtLowFrequencies F φ :=
   (realizationFun_spec hs u).1
 
-/-- The realisation differs from the distribution of `u` by a distribution with spectrum at the
-origin. -/
+/-- The realisation differs from the distribution of {lean}`u` by a distribution with spectrum at
+the origin. -/
 theorem isVanishingOn_fourier_toDistr_sub_realization (u : HomogeneousBesovSpace F φ s p q) :
     IsVanishingOn (𝓕 (u.toDistr - realization hs u) : 𝓢'(E, F)) {0}ᶜ :=
   (realizationFun_spec hs u).2
 
-/-- The realisation is characterised by the two properties `realization_mem` and
-`isVanishingOn_fourier_toDistr_sub_realization`. -/
+/-- The realisation is characterised by the two properties {name}`realization_mem` and
+{name}`isVanishingOn_fourier_toDistr_sub_realization`. -/
 theorem realization_eq_iff (u : HomogeneousBesovSpace F φ s p q) (v : 𝓢'(E, F)) :
     realization hs u = v ↔ v ∈ vanishingAtLowFrequencies F φ ∧
       IsVanishingOn (𝓕 (u.toDistr - v) : 𝓢'(E, F)) {0}ᶜ :=
   ⟨fun h ↦ h ▸ ⟨realization_mem hs u, isVanishingOn_fourier_toDistr_sub_realization hs u⟩,
     fun h ↦ realizationFun_eq hs u h.1 h.2⟩
 
-/-- The realisation of `u` is the sum `∑_{j ∈ ℤ} Pⱼ u` of the homogeneous blocks of `u`. -/
+/-- The realisation of {lean}`u` is the sum $`\sum_{j \in \mathbb{Z}} P_j u` of the homogeneous
+blocks of {lean}`u`. -/
 theorem tendsto_sum_realization (u : HomogeneousBesovSpace F φ s p q) :
     Tendsto (fun ab : ℤ × ℤ ↦
       ∑ j ∈ Finset.Ioc ab.1 ab.2, homogeneousLittlewoodPaleyBlock F φ j u.toDistr)
@@ -159,19 +170,19 @@ theorem tendsto_sum_realization (u : HomogeneousBesovSpace F φ s p q) :
   simpa only [hb] using
     (mem_vanishingAtLowFrequencies_iff_tendsto_sum φ).1 (realization_mem hs u)
 
-/-- The realisation of `u` lies in `\dot B^s_{p,q}`. -/
+/-- The realisation of {lean}`u` lies in $`\dot B^s_{p,q}`. -/
 theorem memHomogeneousBesov_realization (u : HomogeneousBesovSpace F φ s p q) :
     (realization hs u).MemHomogeneousBesov φ s p q :=
   (memHomogeneousBesov_toDistr u).of_isVanishingOn_fourier_sub
     (isVanishingOn_fourier_toDistr_sub_realization hs u)
 
-/-- The realisation of an element of `𝓢'_h` is its distribution. -/
+/-- The realisation of an element of $`\mathcal{S}'_h` is its distribution. -/
 theorem realization_eq_toDistr (u : HomogeneousBesovSpace F φ s p q)
     (hu : u.toDistr ∈ vanishingAtLowFrequencies F φ) : realization hs u = u.toDistr :=
   (realization_eq_iff hs u _).2 ⟨hu, fun ψ _ ↦ by simp⟩
 
 /-- The realisation vanishes exactly on the null space of the homogeneous Besov seminorm, so it
-descends to an injective map on `SeparationQuotient (HomogeneousBesovSpace F φ s p q)`. -/
+descends to an injective map on {lean}`SeparationQuotient (HomogeneousBesovSpace F φ s p q)`. -/
 theorem realization_eq_zero_iff [Fact (1 ≤ q)] (u : HomogeneousBesovSpace F φ s p q) :
     realization hs u = 0 ↔ ‖u‖ = 0 := by
   rw [realization_eq_iff, norm_eq_zero_iff, sub_zero]

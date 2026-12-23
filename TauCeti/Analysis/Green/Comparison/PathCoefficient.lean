@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Green.Comparison.Boundary.Basic
 
+set_option doc.verso true
+
 /-!
 # Actual tangent coefficients along a path
 

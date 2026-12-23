@@ -7,56 +7,65 @@ module
 
 public import TauCeti.Analysis.GradientFlow.MoreauYosida.Derivative
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi's variational interpolation
 
-Let `U` be a minimizing movement sequence for an energy `φ : X → EReal` with time step `τ > 0`, so
-that each `U (n + 1)` is a resolvent step `U (n + 1) ∈ J_τ (U n)`. Besides the piecewise constant
-interpolant `t ↦ U ⌈t / τ⌉₊`, De Giorgi's *variational interpolant* fills each time interval
-`(n τ, (n + 1) τ]` with resolvent steps of intermediate size from `U n`: at time `t = n τ + r` with
-`r ∈ (0, τ]` it takes a value `V n r ∈ J_r (U n)`. The family `V` is an arbitrary selection,
-usually with `V n τ = U (n + 1)`, so that the two interpolants agree at the nodes.
+Let $`U` be a minimizing movement sequence for an energy $`\varphi : X \to \operatorname{EReal}`
+with time step $`\tau > 0`, so that each $`U(n + 1)` is a resolvent step
+$`U(n + 1) \in J_\tau(U(n))`. Besides the piecewise constant interpolant
+$`t \mapsto U \lceil t / \tau\rceil_+`, De Giorgi's _variational interpolant_ fills each time
+interval $`(n \tau, (n + 1) \tau]` with resolvent steps of intermediate size from $`U(n)`: at time
+$`t = n \tau + r` with $`r \in (0, \tau]` it takes a value $`V(n, r) \in J_r(U(n))`. The family $`V`
+is an arbitrary selection, usually with $`V n \tau = U (n + 1)`, so that the two interpolants agree
+at the nodes.
 
-Along this interpolant the descending slope `|∂φ|` is controlled, and summing the one-step
-energy–dissipation inequality `TauCeti.apply_add_add_lintegral_descendingSlope_le` over the steps
-gives the discrete energy–dissipation inequality
+Along this interpolant the descending slope $`|\partial\varphi|` is controlled, and summing the
+one-step energy–dissipation inequality {name}`TauCeti.apply_add_add_lintegral_descendingSlope_le`
+over the steps gives the discrete energy–dissipation inequality
 
-`φ (U N) + ∑_{n < N} d(U n, U (n + 1))² / (2τ) + ∫₀^{Nτ} |∂φ|²(W t) / 2 dt ≤ φ (U 0)`,
+$`\varphi(U(N)) + \sum_{n < N} \frac{d(U(n), U(n + 1))^2}{2\tau} + \int_0^{N\tau} \frac{|\partial\varphi|^2(W(t))}{2}\,dt \le \varphi(U(0))`,
 
-with `W = deGiorgiInterpolant τ V` the variational interpolant. The sum is half the discrete
-`2`-action of the scheme and the integral is the discrete counterpart of
-`(1/2) ∫ |∂φ|²(u t) dt`, so this is the discrete form of the energy–dissipation inequality
-defining curves of maximal slope. Passing to the limit as `τ → 0` in it is how
-Ambrosio–Gigli–Savaré show that generalized minimizing movements are curves of maximal slope.
-For that limit the variational interpolant has to stay close to the piecewise constant one, which
-is the distance estimate `d(U n, W t) ≤ d(U n, U (n + 1))` on `(n τ, (n + 1) τ]`, valid when
-`V n τ = U (n + 1)`, `φ (U n) ≠ ⊤` and `φ (U (n + 1)) ≠ ⊥`.
+with {forward_lean (ns := TauCeti)}`W = deGiorgiInterpolant τ V` the variational interpolant. The
+sum is half the discrete $`2`-action of the scheme and the integral is the discrete counterpart of
+$`\frac{1}{2} \int |\partial\varphi|^2(u(t))\,dt`, so this is the discrete form of the
+energy–dissipation inequality defining curves of maximal slope. Passing to the limit as
+$`\tau \to 0` in it is how Ambrosio–Gigli–Savaré show that generalized minimizing movements are
+curves of maximal slope. For that limit the variational interpolant has to stay close to the
+piecewise constant one, which is the distance estimate $`d(U n, W t) \le d(U n, U (n + 1))` on
+$`(n \tau, (n + 1) \tau]`, valid when $`V n \tau = U (n + 1)`, $`\varphi(U(n)) \ne \top` and
+$`\varphi (U (n + 1)) \ne \bot`.
 
 ## Main definitions
 
-* `TauCeti.deGiorgiInterpolant τ V`: the variational interpolant `t ↦ V n (t - n τ)` on
-  `(n τ, (n + 1) τ]`, defined through `n = ⌈t / τ⌉₊ - 1`.
+* {forward_lean}`TauCeti.deGiorgiInterpolant τ V`: the variational interpolant
+  $`t \mapsto V(n, t - n \tau)` on $`(n \tau, (n + 1) \tau]`, defined through
+  $`n = \lceil t / \tau\rceil_+ - 1`.
 
 ## Main results
 
-* `TauCeti.deGiorgiInterpolant_of_mem_Ioc`: the value of the interpolant on `(n τ, (n + 1) τ]`.
-* `TauCeti.exists_forall_mem_moreauYosidaResolvent_and_eq`: a selection `V` with
-  `V n τ = U (n + 1)` exists as soon as the intermediate resolvents are nonempty.
-* `TauCeti.apply_deGiorgiInterpolant_le` and `TauCeti.edist_deGiorgiInterpolant_le`: on
-  `(n τ, (n + 1) τ]` the interpolant has energy at most `φ (U n)`, and, when `V n τ = U (n + 1)`,
-  `φ (U n) ≠ ⊤` and `φ (U (n + 1)) ≠ ⊥`, distance at most `d(U n, U (n + 1))` from `U n`.
-* `TauCeti.tendsto_deGiorgiInterpolant_of_forall_mem_moreauYosidaResolvent`: for bounded-below
-  energies and uniformly bounded initial energies, variational interpolants have the same
-  positive-time pointwise limits as the piecewise constant interpolants.
-* `TauCeti.apply_add_sum_add_lintegral_descendingSlope_le_of_forall_mem_moreauYosidaResolvent`:
+* {forward}`TauCeti.deGiorgiInterpolant_of_mem_Ioc`: the value of the interpolant on
+  $`(n \tau, (n + 1) \tau]`.
+* {forward}`TauCeti.exists_forall_mem_moreauYosidaResolvent_and_eq`: a selection $`V` with
+  $`V n \tau = U (n + 1)` exists as soon as the intermediate resolvents are nonempty.
+* {forward}`TauCeti.apply_deGiorgiInterpolant_le` and
+  {forward}`TauCeti.edist_deGiorgiInterpolant_le`: on $`(n \tau, (n + 1) \tau]` the interpolant has
+  energy at most $`\varphi(U(n))`, and, when $`V n \tau = U (n + 1)`, $`\varphi(U(n)) \ne \top` and
+  $`\varphi (U (n + 1)) \ne \bot`, distance at most $`d(U(n), U(n + 1))` from $`U(n)`.
+* {forward}`TauCeti.tendsto_deGiorgiInterpolant_of_forall_mem_moreauYosidaResolvent`: for
+  bounded-below energies and uniformly bounded initial energies, variational interpolants have the
+  same positive-time pointwise limits as the piecewise constant interpolants.
+* {forward}`TauCeti.apply_add_sum_add_lintegral_descendingSlope_le_of_forall_mem_moreauYosidaResolvent`:
   the discrete energy–dissipation inequality along a minimizing movement sequence.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, Chapter 3, Sections 3.1 and 3.2.
-* E. De Giorgi, *New problems on minimizing movements*, in *Boundary Value Problems for Partial
+* E. De Giorgi, _New problems on minimizing movements_, in *Boundary Value Problems for Partial
   Differential Equations and Applications*, RMA Res. Notes Appl. Math. 29, Masson 1993, 81–98.
 -/
 
@@ -73,15 +82,17 @@ section Interpolant
 
 variable {X : Type*} {τ : ℝ≥0} {V : ℕ → ℝ → X}
 
-/-- *De Giorgi's variational interpolant* of the family `V` with time step `τ`: on the time interval
-`(n τ, (n + 1) τ]` it is `t ↦ V n (t - n τ)`, where `V n r` is meant to be a resolvent step
-`V n r ∈ J_r (U n)` from the `n`-th point of a minimizing movement sequence. The index
-`n = ⌈t / τ⌉₊ - 1` is that of the interval containing `t`; the values at times `t ≤ 0` play no
-role. -/
+/-- _De Giorgi's variational interpolant_ of the family {lean}`V` with time step {lean}`τ`: on the
+time interval $`(n \tau, (n + 1) \tau]` it is $`t \mapsto V(n, t - n \tau)`, where $`V(n, r)` is
+meant to be a resolvent step $`V(n, r) \in J_r(U(n))` from the $`n`-th point of a minimizing
+movement sequence. The index $`n = \lceil t / \tau\rceil_+ - 1` is that of the interval containing
+{lean}`t`; the values at times $`t \le 0` play no role. -/
 def deGiorgiInterpolant (τ : ℝ≥0) (V : ℕ → ℝ → X) (t : ℝ) : X :=
   V (⌈t / τ⌉₊ - 1) (t - (⌈t / τ⌉₊ - 1 : ℕ) * τ)
 
-/-- On the time interval `(n τ, (n + 1) τ]`, the variational interpolant is `V n (t - n τ)`. -/
+/-- On the time interval $`(n \tau, (n + 1) \tau]`, the variational interpolant is
+{lean}`V n (t - n * τ)`.
+-/
 theorem deGiorgiInterpolant_of_mem_Ioc (hτ : 0 < τ) {n : ℕ} {t : ℝ}
     (ht : t ∈ Ioc (n * τ : ℝ) ((n + 1) * τ)) :
     deGiorgiInterpolant τ V t = V n (t - n * τ) := by
@@ -91,7 +102,7 @@ theorem deGiorgiInterpolant_of_mem_Ioc (hτ : 0 < τ) {n : ℕ} {t : ℝ}
   rw [deGiorgiInterpolant, hceil, Nat.add_sub_cancel]
 
 /-- The integral of a function of the variational interpolant over the time interval
-`(n τ, (n + 1) τ]` is the integral of the same function of `V n` over `(0, τ]`. -/
+$`(n \tau, (n + 1) \tau]` is the integral of the same function of {lean}`V n` over $`(0, \tau]`. -/
 theorem setLIntegral_deGiorgiInterpolant (hτ : 0 < τ) (f : X → ℝ≥0∞) (n : ℕ) :
     ∫⁻ t in Ioc (n * τ : ℝ) ((n + 1) * τ), f (deGiorgiInterpolant τ V t) =
       ∫⁻ r in Ioc 0 (τ : ℝ), f (V n r) := by
@@ -112,8 +123,9 @@ section PseudoEMetricSpace
 variable {X : Type*} [PseudoEMetricSpace X] {φ : X → EReal} {τ : ℝ≥0} {U : ℕ → X}
   {V : ℕ → ℝ → X}
 
-/-- On the time interval `(n τ, (n + 1) τ]`, the variational interpolant of a family of resolvent
-steps `V n r ∈ J_r (U n)` is the resolvent step of time `t - n τ` from `U n`. -/
+/-- On the time interval $`(n \tau, (n + 1) \tau]`, the variational interpolant of a family of
+resolvent steps $`V(n, r) \in J_r(U(n))` is the resolvent step of time $`t - n \tau` from
+{lean}`U n`. -/
 theorem deGiorgiInterpolant_mem_moreauYosidaResolvent (hτ : 0 < τ) {n : ℕ}
     (hV : ∀ r ∈ Ioc 0 (τ : ℝ), V n r ∈ moreauYosidaResolvent φ r.toNNReal (U n))
     {t : ℝ} (ht : t ∈ Ioc (n * τ : ℝ) ((n + 1) * τ)) :
@@ -121,9 +133,10 @@ theorem deGiorgiInterpolant_mem_moreauYosidaResolvent (hτ : 0 < τ) {n : ℕ}
   rw [deGiorgiInterpolant_of_mem_Ioc hτ ht]
   exact hV _ ⟨by linarith [ht.1], by linarith [ht.2]⟩
 
-/-- **Existence of a variational selection.** If every resolvent `J_r (U n)` with `0 < r < τ` is
-nonempty, then there are resolvent steps `V n r ∈ J_r (U n)` for all `r ∈ (0, τ]` with
-`V n τ = U (n + 1)`, provided `U` is a minimizing movement sequence with time step `τ`. -/
+/-- *Existence of a variational selection.* If every resolvent $`J_r(U(n))` with $`0 < r < \tau` is
+nonempty, then there are resolvent steps $`V(n, r) \in J_r(U(n))` for all $`r \in (0, \tau]` with
+$`V n \tau = U (n + 1)`, provided {lean}`U` is a minimizing movement sequence with time step
+{lean}`τ`. -/
 theorem exists_forall_mem_moreauYosidaResolvent_and_eq
     (hU : ∀ n, U (n + 1) ∈ moreauYosidaResolvent φ τ (U n))
     (hJ : ∀ n, ∀ r ∈ Ioo 0 (τ : ℝ), (moreauYosidaResolvent φ r.toNNReal (U n)).Nonempty) :
@@ -136,17 +149,18 @@ theorem exists_forall_mem_moreauYosidaResolvent_and_eq
   · simpa [hr.1, hrτ] using (hJ n r ⟨hr.1, hrτ⟩).some_mem
   · simpa using hU n
 
-/-- **The nodes are resolvent steps.** If the resolvent steps `V n r ∈ J_r (U n)` for
-`r ∈ (0, τ]` agree with the nodes at `r = τ`, then `U` is a minimizing movement sequence with time
-step `τ`. This is the converse of `TauCeti.exists_forall_mem_moreauYosidaResolvent_and_eq`. -/
+/-- *The nodes are resolvent steps.* If the resolvent steps $`V(n, r) \in J_r(U(n))` for
+$`r \in (0, \tau]` agree with the nodes at $`r = \tau`, then {lean}`U` is a minimizing movement
+sequence with time step {lean}`τ`. This is the converse of
+{name}`TauCeti.exists_forall_mem_moreauYosidaResolvent_and_eq`. -/
 theorem mem_moreauYosidaResolvent_of_forall_mem_Ioc_of_eq (hτ : 0 < τ)
     (hV : ∀ n, ∀ r ∈ Ioc 0 (τ : ℝ), V n r ∈ moreauYosidaResolvent φ r.toNNReal (U n))
     (hVU : ∀ n, V n τ = U (n + 1)) (n : ℕ) :
     U (n + 1) ∈ moreauYosidaResolvent φ τ (U n) := by
   simpa [hVU n] using hV n τ ⟨by exact_mod_cast hτ, le_rfl⟩
 
-/-- **Energy along the variational interpolant.** On the time interval `(n τ, (n + 1) τ]`, the
-variational interpolant has energy at most `φ (U n)`. -/
+/-- *Energy along the variational interpolant.* On the time interval $`(n \tau, (n + 1) \tau]`, the
+variational interpolant has energy at most {lean}`φ (U n)`. -/
 theorem apply_deGiorgiInterpolant_le (hτ : 0 < τ) {n : ℕ}
     (hV : ∀ r ∈ Ioc 0 (τ : ℝ), V n r ∈ moreauYosidaResolvent φ r.toNNReal (U n))
     {t : ℝ} (ht : t ∈ Ioc (n * τ : ℝ) ((n + 1) * τ)) :
@@ -171,9 +185,9 @@ theorem apply_deGiorgiInterpolant_le_initial (hτ : 0 < τ)
   exact (apply_deGiorgiInterpolant_le hτ (hV _) hmem).trans
     (antitone_comp_of_forall_mem_moreauYosidaResolvent hU (Nat.zero_le _))
 
-/-- **Distance along the variational interpolant.** On the time interval `(n τ, (n + 1) τ]`, the
-variational interpolant of a selection with `V n τ = U (n + 1)` stays within distance
-`d(U n, U (n + 1))` of `U n`, provided `φ (U n) ≠ ⊤` and `φ (U (n + 1)) ≠ ⊥`. -/
+/-- *Distance along the variational interpolant.* On the time interval $`(n \tau, (n + 1) \tau]`,
+the variational interpolant of a selection with {lean}`V n τ = U (n + 1)` stays within distance
+$`d(U(n), U(n + 1))` of {lean}`U n`, provided {lean}`φ (U n) ≠ ⊤` and {lean}`φ (U (n + 1)) ≠ ⊥`. -/
 theorem edist_deGiorgiInterpolant_le (hτ : 0 < τ) {n : ℕ}
     (hV : ∀ r ∈ Ioc 0 (τ : ℝ), V n r ∈ moreauYosidaResolvent φ r.toNNReal (U n))
     (hVU : V n τ = U (n + 1)) (hn : φ (U n) ≠ ⊤) (hn' : φ (U (n + 1)) ≠ ⊥) {t : ℝ}
@@ -201,7 +215,7 @@ section PseudoMetricSpace
 variable {X : Type*} [PseudoMetricSpace X] {φ : X → EReal} {τ : ℕ → ℝ≥0}
   {U : ℕ → ℕ → X} {V : ℕ → ℕ → ℝ → X} {u : ℝ → X} {L S : ℝ}
 
-/-- **The variational interpolation has the same limit as the discrete interpolation.**
+/-- *The variational interpolation has the same limit as the discrete interpolation.*
 For a bounded-below energy and uniformly bounded initial energies, any intermediate
 resolvent selections agreeing with the discrete steps at the nodes converge at every
 positive time where the piecewise constant interpolants converge. No measurability of
@@ -260,14 +274,14 @@ section EMetricSpace
 
 variable {X : Type*} [EMetricSpace X] {φ : X → EReal} {τ : ℝ≥0} {U : ℕ → X} {V : ℕ → ℝ → X}
 
-/-- **Discrete energy–dissipation inequality** (compare Ambrosio–Gigli–Savaré, Lemma 3.2.2).
-Let `U` be a minimizing movement sequence for `φ` with time step `τ > 0`, and let
-`V n r ∈ J_r (U n)` be resolvent steps for every `r ∈ (0, τ]`. Then, with `W` the variational
-interpolant `deGiorgiInterpolant τ V`, for every `N`
+/-- *Discrete energy–dissipation inequality* (compare Ambrosio–Gigli–Savaré, Lemma 3.2.2). Let
+{lean}`U` be a minimizing movement sequence for {lean}`φ` with time step $`\tau > 0`, and let
+$`V(n, r) \in J_r(U(n))` be resolvent steps for every $`r \in (0, \tau]`. Then, with $`W` the
+variational interpolant {lean}`deGiorgiInterpolant τ V`, for every {lean}`N`
 
-`φ (U N) + ∑_{n < N} d(U n, U (n + 1))² / (2τ) + ∫₀^{Nτ} |∂φ|²(W t) / 2 dt ≤ φ (U 0)`,
+$`\varphi(U(N)) + \sum_{n < N} \frac{d(U(n), U(n + 1))^2}{2\tau} + \int_0^{N\tau} \frac{|\partial\varphi|^2(W(t))}{2}\,dt \le \varphi(U(0))`,
 
-where `|∂φ|` is the descending slope. -/
+where $`|\partial\varphi|` is the descending slope. -/
 theorem apply_add_sum_add_lintegral_descendingSlope_le_of_forall_mem_moreauYosidaResolvent
     (hτ : 0 < τ) (hU : ∀ n, U (n + 1) ∈ moreauYosidaResolvent φ τ (U n))
     (hV : ∀ n, ∀ r ∈ Ioc 0 (τ : ℝ), V n r ∈ moreauYosidaResolvent φ r.toNNReal (U n)) (N : ℕ) :

@@ -12,11 +12,13 @@ public import TauCeti.Analysis.Contour.Curve.Circle.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Circular area examples
 
-The area form `(-y dx + x dy)/2` has curl one. Its actual circulation around a radius-`R`
-circle is `π R²`. The existing winding number makes its winding weight exactly the indicator
+The area form $`(-y\,dx + x\,dy)/2` has curl one. Its actual circulation around a radius-$`R`
+circle is $`\pi R^2`. The existing winding number makes its winding weight exactly the indicator
 of the open disc, including the prescribed zero value on the trace.
 -/
 
@@ -40,19 +42,19 @@ def areaQ (z : ℂ) : ℝ := z.re / 2
 /-- Evaluation of the vertical area coefficient. -/
 @[simp] theorem areaQ_apply (z : ℂ) : areaQ z = z.re / 2 := by rfl
 
-/-- The horizontal coefficient `areaP` of the signed-area form is smooth. -/
+/-- The horizontal coefficient {name}`areaP` of the signed-area form is smooth. -/
 theorem contDiff_areaP {n : WithTop ℕ∞} : ContDiff ℝ n areaP :=
   Complex.imCLM.contDiff.neg.div_const 2
 
-/-- The vertical coefficient `areaQ` of the signed-area form is smooth. -/
+/-- The vertical coefficient {name}`areaQ` of the signed-area form is smooth. -/
 theorem contDiff_areaQ {n : WithTop ℕ∞} : ContDiff ℝ n areaQ :=
   Complex.reCLM.contDiff.div_const 2
 
-/-- The signed-area form `(x dy - y dx) / 2` is a continuous field of real 1-forms. -/
+/-- The signed-area form $`(x\,dy - y\,dx) / 2` is a continuous field of real 1-forms. -/
 theorem continuous_oneForm_area : Continuous (oneForm areaP areaQ) :=
   (contDiff_areaP (n := 0)).continuous.oneForm (contDiff_areaQ (n := 0)).continuous
 
-/-- The signed-area form has curl one in the positive basis `(1,I)`. -/
+/-- The signed-area form has curl one in the positive basis $`(1,I)`. -/
 @[simp]
 theorem curl_area (z : ℂ) : curl areaP areaQ z = 1 := by
   have hp : HasFDerivAt areaP ((-(2 : ℝ)⁻¹) • Complex.imCLM) z := by
@@ -69,7 +71,7 @@ theorem curl_area (z : ℂ) : curl areaP areaQ z = 1 := by
   rw [curl, hp.fderiv, hq.fderiv]
   norm_num
 
-/-- The actual signed-area circulation integrand on a centered circle is `R²/2`. -/
+/-- The actual signed-area circulation integrand on a centered circle is $`R^2/2`. -/
 theorem circulationFun_area_circleMap (R t : ℝ) :
     circulationFun areaP areaQ (circleMap 0 R) t = R ^ 2 / 2 := by
   rw [circulationFun, deriv_circleMap, areaP, areaQ]
@@ -77,7 +79,7 @@ theorem circulationFun_area_circleMap (R t : ℝ) :
     mul_zero, mul_one, zero_sub, circleMap_zero_re, circleMap_zero_im]
   nlinarith [Real.sin_sq_add_cos_sq t]
 
-/-- Actual circulation of the signed-area form around a radius-`R` circle. -/
+/-- Actual circulation of the signed-area form around a radius-{lean}`R` circle. -/
 theorem integral_circulationFun_area_circleMap (R : ℝ) :
     (∫ t in (0 : ℝ)..(2 * Real.pi), circulationFun areaP areaQ (circleMap 0 R) t) =
       Real.pi * R ^ 2 := by
@@ -104,7 +106,7 @@ theorem windingWeight_circleMap {R : ℝ} (hR : 0 < R) (z : ℂ) :
         (lt_of_le_of_ne (le_of_not_gt (by simpa only [mem_ball] using hi)) hne.symm)]
       simp [hi]
 
-/-- The actual area integral of the circular winding weight is `π R²`. -/
+/-- The actual area integral of the circular winding weight is $`\pi R^2`. -/
 theorem integral_windingWeight_circleMap {R : ℝ} (hR : 0 < R) :
     (∫ z : ℂ, windingWeight (circleMap 0 R) 0 (2 * Real.pi) z) = Real.pi * R ^ 2 := by
   simp_rw [windingWeight_circleMap hR]

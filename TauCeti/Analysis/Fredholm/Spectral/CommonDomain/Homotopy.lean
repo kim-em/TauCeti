@@ -9,61 +9,67 @@ public import TauCeti.Analysis.Fredholm.Spectral.CommonDomain
 import TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.Perturbation
 import TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.Spectrum
 import TauCeti.Topology.LocallyConstant.Preconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of the spectral flow on a compactly embedded common domain
 
-Let `ι : D →L H` be a compact operator from a Banach space into a Hilbert space and let
-`G : ℝ → ℝ → (D →L H)` be a two-parameter family of operators, continuous on a rectangle
-`[u, v] × [a, b]`, each symmetric through `ι` and with some invertible shift `c₀ ι - G s t`. This
-file proves that the spectral flow `TauCeti.domainSpectralFlow` of the paths `G s`, as `t` runs
-from `a` to `b`, is invariant under such homotopies, provided the endpoints `G s a` and `G s b`
-either stay fixed or stay invertible as maps `D → H`.
+Let $`\iota : D \to L H` be a compact operator from a Banach space into a Hilbert space and let
+$`G : \mathbb{R} \to \mathbb{R} \to (D \to L H)` be a two-parameter family of operators, continuous
+on a rectangle $`[u, v] \times [a, b]`, each symmetric through $`\iota` and with some invertible
+shift $`c_0 \iota - G s t`. This file proves that the spectral flow
+{name}`TauCeti.domainSpectralFlow` of the paths $`G(s)`, as $`t` runs from $`a` to $`b`, is
+invariant under such homotopies, provided the endpoints $`G(s, a)` and $`G(s, b)` either stay fixed
+or stay invertible as maps $`D \to H`.
 
 The underlying statement is that the spectral flow around the boundary of the rectangle vanishes
-(`TauCeti.domainSpectralFlow_add_domainSpectralFlow_eq_add`). On a small enough box a single real
-shift `c ≠ 0` is admissible, by the Lebesgue number lemma, and there every side's spectral flow is
-the bounded spectral flow of the shifted resolvent transforms at `c`. The bounded statement
-`TauCeti.spectralFlow_add_spectralFlow_eq_add` then gives the identity on the box. Concatenation
-of the spectral flow along the sides extends it first from boxes to thin horizontal strips and
-then to the whole rectangle.
+({forward}`TauCeti.domainSpectralFlow_add_domainSpectralFlow_eq_add`). On a small enough box a
+single real shift $`c \ne 0` is admissible, by the Lebesgue number lemma, and there every side's
+spectral flow is the bounded spectral flow of the shifted resolvent transforms at $`c`. The bounded
+statement {name}`TauCeti.spectralFlow_add_spectralFlow_eq_add` then gives the identity on the box.
+Concatenation of the spectral flow along the sides extends it first from boxes to thin horizontal
+strips and then to the whole rectangle.
 
-Homotopy invariance makes the spectral flow depend only on the homotopy class of the path
-relative to its endpoints. This is what allows the path `A` in the index formula
-`ind (∂ₛ - A) = -SF(A)` for the linearized Floer operator to be deformed into a normal form; that
-formula is not proved here.
+Homotopy invariance makes the spectral flow depend only on the homotopy class of the path relative
+to its endpoints. This is what allows the path $`A` in the index formula
+$`\operatorname{ind}(\partial_s - A) = -\operatorname{SF}(A)` for the linearized Floer operator to
+be deformed into a normal form; that formula is not proved here.
 
-**Deformations bounded through `ι`.** The invertible shifts need only be given along one path
-`G u` when the other paths differ from it by operators bounded through `ι`,
-`‖(G s t - G u t) x‖ ≤ C ‖ι x‖`: a symmetric perturbation of this kind keeps an invertible shift
-(`ContinuousLinearMap.exists_isInvertible_ofReal_smul_sub_of_norm_sub_apply_le`). For instance the
-operators `J₀ ∂ₜ + S(t)` of the Floer equation differ by multiplication operators, bounded on `L²`.
-Since the straight segment between two paths is such a deformation, the spectral flow of a path
-with given endpoints `A a` and `A b` does not depend on the path, among those differing from it by
-operators bounded through `ι` (`TauCeti.domainSpectralFlow_eq_of_norm_sub_apply_le`). This is the
-counterpart of the fact that the index of the operator `∂ₛ + A` depends only on the limits of `A`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`); together they reduce the index
-formula to a single path for each pair of endpoints.
+*Deformations bounded through $`\iota`.* The invertible shifts need only be given along one path
+$`G(u)` when the other paths differ from it by operators bounded through $`\iota`,
+$`\|(G s t - G u t) x\| \le C \|\iota x\|`: a symmetric perturbation of this kind keeps an
+invertible shift
+({name}`ContinuousLinearMap.exists_isInvertible_ofReal_smul_sub_of_norm_sub_apply_le`). For instance
+the operators $`J_0 \partial_t + S(t)` of the Floer equation differ by multiplication operators,
+bounded on $`L^2`. Since the straight segment between two paths is such a deformation, the spectral
+flow of a path with given endpoints $`A(a)` and $`A(b)` does not depend on the path, among those
+differing from it by operators bounded through $`\iota`
+({forward}`TauCeti.domainSpectralFlow_eq_of_norm_sub_apply_le`). This is the counterpart of the fact
+that the index of the operator $`\partial_s + A` depends only on the limits of $`A`
+({name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm")}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`);
+together they reduce the index formula to a single path for each pair of endpoints.
 
 ## Main results
 
-* `TauCeti.domainSpectralFlow_add_domainSpectralFlow_eq_add`: the spectral flow around a
+* {forward}`TauCeti.domainSpectralFlow_add_domainSpectralFlow_eq_add`: the spectral flow around a
   rectangle vanishes.
-* `TauCeti.domainSpectralFlow_eq_of_homotopy`: homotopy invariance with fixed endpoints.
-* `TauCeti.domainSpectralFlow_eq_of_homotopy_of_isInvertible`: homotopy invariance with
+* {forward}`TauCeti.domainSpectralFlow_eq_of_homotopy`: homotopy invariance with fixed endpoints.
+* {forward}`TauCeti.domainSpectralFlow_eq_of_homotopy_of_isInvertible`: homotopy invariance with
   invertible endpoints.
-* `TauCeti.domainSpectralFlow_eq_of_homotopy_of_norm_sub_apply_le`,
-  `TauCeti.domainSpectralFlow_eq_of_homotopy_of_isInvertible_of_norm_sub_apply_le`: the same for
-  deformations bounded through `ι`, with invertible shifts given along one path only.
-* `TauCeti.domainSpectralFlow_eq_of_norm_sub_apply_le`: paths with the same endpoints, differing
-  by operators bounded through `ι`, have the same spectral flow.
+* {forward}`TauCeti.domainSpectralFlow_eq_of_homotopy_of_norm_sub_apply_le`,
+  {forward}`TauCeti.domainSpectralFlow_eq_of_homotopy_of_isInvertible_of_norm_sub_apply_le`: the
+  same for deformations bounded through $`\iota`, with invertible shifts given along one path only.
+* {forward}`TauCeti.domainSpectralFlow_eq_of_norm_sub_apply_le`: paths with the same endpoints,
+  differing by operators bounded through $`\iota`, have the same spectral flow.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Section 4.
-* B. Booss-Bavnbek, M. Lesch and J. Phillips, *Unbounded Fredholm operators and spectral flow*,
-  Canad. J. Math. **57** (2005), 225--250.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Section 4.
+* B. Booss-Bavnbek, M. Lesch and J. Phillips, _Unbounded Fredholm operators and spectral flow_,
+  Canad. J. Math. *57* (2005), 225--250.
 -/
 
 public section
@@ -82,9 +88,9 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 variable (hι : IsCompactOperator ι)
 include hι
 
-/-- The spectral flow around a box `[u, v] × [a, b]` along which a single shift `c ≠ 0` is
+/-- The spectral flow around a box $`[u, v] \times [a, b]` along which a single shift $`c \ne 0` is
 admissible vanishes: every side is the bounded spectral flow of the shifted resolvent transforms
-at `c`. -/
+at {lean}`c`. -/
 private theorem domainSpectralFlow_add_domainSpectralFlow_eq_add_of_isInvertible {c : ℝ}
     (hab : a ≤ b) (huv : u ≤ v) (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsymm : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, ∀ x y, ⟪G s t x, ι y⟫ = ⟪ι x, G s t y⟫) (hc : c ≠ 0)
@@ -104,9 +110,10 @@ private theorem domainSpectralFlow_add_domainSpectralFlow_eq_add_of_isInvertible
     (fun s hs t ht ↦ ι.isSelfAdjoint_shiftedResolventTransform (hsymm s hs t ht))
     fun s hs t ht ↦ ι.isFredholm_shiftedResolventTransform hι hc (hinv s hs t ht)
 
-/-- The spectral flow around a rectangle `[u, v] × [a, b]` vanishes if near every `t₀ ∈ [a, b]` a
-single shift `c ≠ 0` is admissible across the whole width `[u, v]`. The boxes over the subintervals
-of `[a, b]` of length less than `δ` are glued by concatenating the horizontal sides. -/
+/-- The spectral flow around a rectangle $`[u, v] \times [a, b]` vanishes if near every
+$`t_0 \in [a, b]` a single shift $`c \ne 0` is admissible across the whole width $`[u, v]`. The
+boxes over the subintervals of $`[a, b]` of length less than {lean}`δ` are glued by concatenating
+the horizontal sides. -/
 private theorem domainSpectralFlow_add_domainSpectralFlow_eq_add_of_forall_exists {δ : ℝ}
     (hab : a ≤ b) (huv : u ≤ v) (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsymm : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, ∀ x y, ⟪G s t x, ι y⟫ = ⟪ι x, G s t y⟫) (hδ : 0 < δ)
@@ -148,11 +155,11 @@ private theorem domainSpectralFlow_add_domainSpectralFlow_eq_add_of_forall_exist
   simp only [Φ, domainSpectralFlow_self] at this
   linarith
 
-/-- **The spectral flow around a rectangle vanishes.** For a continuous two-parameter family
-`G s t` of operators on `[u, v] × [a, b]`, symmetric through a compact `ι` and each with some
-invertible shift, the spectral flow along the bottom side `G u` followed by the right side
-`s ↦ G s b` equals the spectral flow along the left side `s ↦ G s a` followed by the top side
-`G v`. -/
+/-- *The spectral flow around a rectangle vanishes.* For a continuous two-parameter family
+$`G(s, t)` of operators on $`[u, v] \times [a, b]`, symmetric through a compact {lean}`ι` and each
+with some invertible shift, the spectral flow along the bottom side {lean}`G u` followed by the
+right side $`s \mapsto G s b` equals the spectral flow along the left side $`s \mapsto G s a`
+followed by the top side {lean}`G v`. -/
 theorem domainSpectralFlow_add_domainSpectralFlow_eq_add (hab : a ≤ b) (huv : u ≤ v)
     (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsymm : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, ∀ x y, ⟪G s t x, ι y⟫ = ⟪ι x, G s t y⟫)
@@ -195,10 +202,10 @@ theorem domainSpectralFlow_add_domainSpectralFlow_eq_add (hab : a ≤ b) (huv : 
   simp only [Θ, domainSpectralFlow_self] at this
   linarith
 
-/-- **Homotopy invariance of the spectral flow.** Two continuous paths of operators on `[a, b]`,
-symmetric through a compact `ι` and each with some invertible shift, joined by a continuous family
-`G` of such paths over `[u, v]` whose endpoints `G s a` and `G s b` do not move, have the same
-spectral flow. -/
+/-- *Homotopy invariance of the spectral flow.* Two continuous paths of operators on $`[a, b]`,
+symmetric through a compact {lean}`ι` and each with some invertible shift, joined by a continuous
+family {lean}`G` of such paths over $`[u, v]` whose endpoints $`G(s, a)` and $`G(s, b)` do not move,
+have the same spectral flow. -/
 theorem domainSpectralFlow_eq_of_homotopy (hab : a ≤ b) (huv : u ≤ v)
     (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsymm : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, ∀ x y, ⟪G s t x, ι y⟫ = ⟪ι x, G s t y⟫)
@@ -213,10 +220,10 @@ theorem domainSpectralFlow_eq_of_homotopy (hab : a ≤ b) (huv : u ≤ v)
     domainSpectralFlow_eq_zero_of_forall_eq hι huv (hsymm u hu b hb') (h₀ u hu b hb') hb] at this
   linarith
 
-/-- **Homotopy invariance with invertible endpoints.** Two continuous paths of operators on
-`[a, b]`, symmetric through a compact `ι` and each with some invertible shift, joined by a
-continuous family `G` of such paths over `[u, v]` whose endpoints `G s a` and `G s b` stay
-invertible as maps `D → H`, have the same spectral flow. -/
+/-- *Homotopy invariance with invertible endpoints.* Two continuous paths of operators on $`[a, b]`,
+symmetric through a compact {lean}`ι` and each with some invertible shift, joined by a continuous
+family {lean}`G` of such paths over $`[u, v]` whose endpoints $`G(s, a)` and $`G(s, b)` stay
+invertible as maps $`D \to H`, have the same spectral flow. -/
 theorem domainSpectralFlow_eq_of_homotopy_of_isInvertible (hab : a ≤ b) (huv : u ≤ v)
     (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsymm : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, ∀ x y, ⟪G s t x, ι y⟫ = ⟪ι x, G s t y⟫)
@@ -232,13 +239,13 @@ theorem domainSpectralFlow_eq_of_homotopy_of_isInvertible (hab : a ≤ b) (huv :
       (fun s hs ↦ hsymm s hs b hb') hb] at this
   linarith
 
-/-! ### Deformations bounded through `ι` -/
+/-! ### Deformations bounded through $`\iota` -/
 
 omit [NormedAlgebra ℝ (H →L[𝕜] H)]
   [IsometricContinuousFunctionalCalculus ℝ (H →L[𝕜] H) IsSelfAdjoint]
   [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)] in
-/-- Paths symmetric through `ι` and differing from a path `G u` with invertible shifts by operators
-bounded through `ι` have invertible shifts. -/
+/-- Paths symmetric through {lean}`ι` and differing from a path {lean}`G u` with invertible shifts
+by operators bounded through {lean}`ι` have invertible shifts. -/
 private theorem forall_exists_isInvertible_smul_sub_of_norm_sub_apply_le
     (hsymm : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, ∀ x y, ⟪G s t x, ι y⟫ = ⟪ι x, G s t y⟫)
     (h₀ : ∀ t ∈ Icc a b, ∃ c₀ : 𝕜, (c₀ • ι - G u t).IsInvertible)
@@ -250,11 +257,11 @@ private theorem forall_exists_isInvertible_smul_sub_of_norm_sub_apply_le
     (hsymm s hs t ht) hC
   exact ⟨c, hc⟩
 
-/-- **Homotopy invariance under deformations bounded through `ι`.** Let `G` be a continuous family
-over `[u, v]` of paths of operators on `[a, b]`, symmetric through a compact `ι`, whose endpoints
-`G s a` and `G s b` do not move. If every `G u t` has some invertible shift and every `G s t`
-differs from `G u t` by an operator bounded through `ι`, then `G v` and `G u` have the same spectral
-flow. -/
+/-- *Homotopy invariance under deformations bounded through {lean}`ι`.* Let {lean}`G` be a
+continuous family over $`[u, v]` of paths of operators on $`[a, b]`, symmetric through a compact
+{lean}`ι`, whose endpoints $`G(s, a)` and $`G(s, b)` do not move. If every $`G(u, t)` has some
+invertible shift and every $`G(s, t)` differs from $`G(u, t)` by an operator bounded through
+{lean}`ι`, then {lean}`G v` and {lean}`G u` have the same spectral flow. -/
 theorem domainSpectralFlow_eq_of_homotopy_of_norm_sub_apply_le (hab : a ≤ b) (huv : u ≤ v)
     (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsymm : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, ∀ x y, ⟪G s t x, ι y⟫ = ⟪ι x, G s t y⟫)
@@ -265,11 +272,12 @@ theorem domainSpectralFlow_eq_of_homotopy_of_norm_sub_apply_le (hab : a ≤ b) (
   domainSpectralFlow_eq_of_homotopy hι hab huv hG hsymm
     (forall_exists_isInvertible_smul_sub_of_norm_sub_apply_le hι hsymm h₀ hbdd) ha hb
 
-/-- **Homotopy invariance with invertible endpoints, under deformations bounded through `ι`.** Let
-`G` be a continuous family over `[u, v]` of paths of operators on `[a, b]`, symmetric through a
-compact `ι`, whose endpoints `G s a` and `G s b` stay invertible as maps `D → H`. If every `G u t`
-has some invertible shift and every `G s t` differs from `G u t` by an operator bounded through
-`ι`, then `G v` and `G u` have the same spectral flow. -/
+/-- *Homotopy invariance with invertible endpoints, under deformations bounded through {lean}`ι`.*
+Let {lean}`G` be a continuous family over $`[u, v]` of paths of operators on $`[a, b]`, symmetric
+through a compact {lean}`ι`, whose endpoints $`G(s, a)` and $`G(s, b)` stay invertible as maps
+$`D \to H`. If every $`G(u, t)` has some invertible shift and every $`G(s, t)` differs from
+$`G(u, t)` by an operator bounded through {lean}`ι`, then {lean}`G v` and {lean}`G u` have the same
+spectral flow. -/
 theorem domainSpectralFlow_eq_of_homotopy_of_isInvertible_of_norm_sub_apply_le (hab : a ≤ b)
     (huv : u ≤ v) (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsymm : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, ∀ x y, ⟪G s t x, ι y⟫ = ⟪ι x, G s t y⟫)
@@ -280,10 +288,11 @@ theorem domainSpectralFlow_eq_of_homotopy_of_isInvertible_of_norm_sub_apply_le (
   domainSpectralFlow_eq_of_homotopy_of_isInvertible hι hab huv hG hsymm
     (forall_exists_isInvertible_smul_sub_of_norm_sub_apply_le hι hsymm h₀ hbdd) ha hb
 
-/-- **The spectral flow depends only on the endpoints.** Let `A` and `A'` be continuous paths of
-operators on `[a, b]`, symmetric through a compact `ι`, with the same endpoints `A' a = A a` and
-`A' b = A b`. If every `A t` has some invertible shift and every `A' t` differs from `A t` by an
-operator bounded through `ι`, then `A` and `A'` have the same spectral flow. -/
+/-- *The spectral flow depends only on the endpoints.* Let {lean}`A` and {lean}`A'` be continuous
+paths of operators on $`[a, b]`, symmetric through a compact {lean}`ι`, with the same endpoints
+{lean}`A' a = A a` and {lean}`A' b = A b`. If every $`A(t)` has some invertible shift and every
+$`A'(t)` differs from $`A(t)` by an operator bounded through {lean}`ι`, then {lean}`A` and
+{lean}`A'` have the same spectral flow. -/
 theorem domainSpectralFlow_eq_of_norm_sub_apply_le {A A' : ℝ → D →L[𝕜] H} (hab : a ≤ b)
     (hA : ContinuousOn A (Icc a b)) (hA' : ContinuousOn A' (Icc a b))
     (hsymm : ∀ t ∈ Icc a b, ∀ x y, ⟪A t x, ι y⟫ = ⟪ι x, A t y⟫)

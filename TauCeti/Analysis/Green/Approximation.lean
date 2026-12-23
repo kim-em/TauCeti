@@ -9,12 +9,14 @@ public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.PolygonalAppro
 public import TauCeti.Analysis.Green.WindingWeight.Convergence
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Proximity
 
+set_option doc.verso true
+
 /-!
 # Polygonal approximation preserving an index domain
 
 Uniformly close closed absolutely continuous curves have the same index outside any open
 neighborhood of the original trace. Endpoint-preserving polygonal approximation therefore
-preserves an index-vanishing domain eventually, while the winding weights converge in `L¹`.
+preserves an index-vanishing domain eventually, while the winding weights converge in $`L^1`.
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti.Green
 variable {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ}
 
 /-- A closed AC curve with index vanishing outside its field domain has closed polygonal
-approximants converging uniformly, in derivative `L¹`, and in winding-weight `L¹`. Eventually
+approximants converging uniformly, in derivative $`L^1`, and in winding-weight $`L^1`. Eventually
 their traces lie in the domain and their indices also vanish outside it. -/
 theorem exists_polygonal_approximation_winding (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)

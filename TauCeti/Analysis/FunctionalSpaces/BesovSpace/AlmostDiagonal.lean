@@ -10,36 +10,40 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost diagonal operators on Besov spaces
 
-Let `T` be a continuous linear map of tempered distributions which moves frequencies between the
-Littlewood–Paley blocks only a little: for a real number `N`, the block `Δⱼ T Δₖ u` is an `Lᵖ`
-function with
+Let $`T` be a continuous linear map of tempered distributions which moves frequencies between the
+Littlewood–Paley blocks only a little: for a real number $`N`, the block $`\Delta_j T \Delta_k u` is
+an $`L^p` function with
 
-`‖Δⱼ T Δₖ u‖_p ≤ K 2^{-N |j - k|} ‖Δₖ u‖_p`.
+$`\|\Delta_j T \Delta_k u\|_p \le K 2^{-N |j - k|} \|\Delta_k u\|_p`.
 
-If `N > |s|`, then `T` maps `B^s_{p,q}` boundedly to itself, for all `1 ≤ p, q ≤ ∞`
-(`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_le`). Indeed the
-weighted interaction `2^{js} 2^{-N |j - k|} 2^{-ks}` of the blocks `j` and `k` is at most
-`r^{|j - k|}` with `r = 2^{|s| - N} < 1`, so the weighted blocks of `T u` are the row sums of a
-matrix with geometric decay away from the diagonal, applied to the weighted blocks of `u`. Grouping
-the terms by the offset `d = k - j ∈ ℤ` gives a series in `ℓ^q(ℕ, Lᵖ)` whose `d`-th term has norm
-`O(r^{|d|} ‖u‖)` (`lp.exists_hasSum_and_norm_le_of_summable`).
+If $`N > |s|`, then $`T` maps $`B^s_{p,q}` boundedly to itself, for all $`1 \le p, q \le \infty`
+({forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_le`). Indeed the
+weighted interaction $`2^{js} 2^{-N |j - k|} 2^{-ks}` of the blocks $`j` and $`k` is at most
+$`r^{|j - k|}` with $`r = 2^{|s| - N} < 1`, so the weighted blocks of $`T u` are the row sums of a
+matrix with geometric decay away from the diagonal, applied to the weighted blocks of $`u`. Grouping
+the terms by the offset $`d = k - j \in \mathbb{Z}` gives a series in
+$`\mathcal{l}^q(\mathbb{N}, L^p)` whose $`d`-th term has norm $`O(r^{|d|} \|u\|)`
+({name}`lp.exists_hasSum_and_norm_le_of_summable`).
 
 Multiplication by a smooth function and pullback by a diffeomorphism with bounded derivatives are
 almost diagonal in this sense, and this is how they are shown to be bounded on Besov spaces. For
-the blocks above the diagonal the decay comes from smoothness: if the derivatives of order `M` of
-a tempered distribution `T` along an orthonormal basis are `Lᵖ` functions of norm at most `A`,
-then the reverse Bernstein inequality on the `(j+1)`-st dyadic annulus bounds the block
-`Δ_{j+1} T` by a constant multiple of `2^{-jM} A`
-(`TauCeti.exists_norm_littlewoodPaleyBlock_succ_le_of_iteratedLineDerivOp`).
+the blocks above the diagonal the decay comes from smoothness: if the derivatives of order $`M` of
+a tempered distribution $`T` along an orthonormal basis are $`L^p` functions of norm at most $`A`,
+then the reverse Bernstein inequality on the $`(j+1)`-st dyadic annulus bounds the block
+$`\Delta_{j+1} T` by a constant multiple of $`2^{-jM} A`
+({forward}`TauCeti.exists_norm_littlewoodPaleyBlock_succ_le_of_iteratedLineDerivOp`).
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §2.8.
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976, §6.4.
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §2.8.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976, §6.4.
 -/
 
 public section
@@ -56,11 +60,11 @@ namespace TauCeti
 
 open TemperedDistribution
 
-/-- **Blocks of a smooth distribution.** Let `M` be a natural number. There is `C`, depending only
-on `φ` and `M`, with the following property. Let the block `Δ_{j+1} T` of a tempered distribution
-be an `Lᵖ` function `w`, and let the derivatives `∂_{b_{i₁}} ⋯ ∂_{b_{i_M}} T` of order `M` along
-the standard orthonormal basis `b` be `Lᵖ` functions of norm at most `A`. Then
-`‖w‖_p ≤ C A / (2^j)^M`. -/
+/-- *Blocks of a smooth distribution.* Let {lean}`M` be a natural number. There is $`C`, depending
+only on {lean}`φ` and {lean}`M`, with the following property. Let the block $`\Delta_{j+1} T` of a
+tempered distribution be an $`L^p` function $`w`, and let the derivatives
+$`\partial_{b_{i_1}} \cdots \partial_{b_{i_M}} T` of order {lean}`M` along the standard orthonormal
+basis $`b` be $`L^p` functions of norm at most $`A`. Then $`\|w\|_p \le C A / (2^j)^M`. -/
 theorem exists_norm_littlewoodPaleyBlock_succ_le_of_iteratedLineDerivOp
     (φ : ContDiffBump (0 : E)) (M : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ) (T : 𝓢'(E, F))
@@ -100,16 +104,20 @@ theorem exists_norm_littlewoodPaleyBlock_succ_le_of_iteratedLineDerivOp
         push_cast
         field_simp
 
-/-- **Off-diagonal decay between Littlewood–Paley blocks.** Let `T` be a map of tempered
-distributions and `M` a natural number, and let `1 ≤ p ≤ ∞`. Suppose that, whenever the block
-`Δₖ u` of a tempered distribution is an `Lᵖ` function `f`, the block `Δₖ T f` is an `Lᵖ` function
-of norm at most `K₀ ‖f‖_p`, for `j > k` the block `Δⱼ T f` is one of norm at most
-`K₁ (2^k / 2^j)^M ‖f‖_p`, and, for `k = k' + 1`, every block `Δⱼ T f` is one of norm at most
-`K₂ (2^j / (2^{k'} φ.rIn))^M ‖f‖_p`. Then every block `Δⱼ T f` of such an `f` is an `Lᵖ`
-function of norm at most `(K₁ + K₂ (2 / φ.rIn)^M + K₀) 2^{-M |j - k|} ‖f‖_p`. The hypotheses
-hold when they hold for all `f` with spectrum in the ball of radius `2^k φ.rOut`
-(`TauCeti.isVanishingOn_fourier_littlewoodPaleyBlock`), respectively in the annulus
-`2^{k'} φ.rIn ≤ ‖ξ‖ ≤ 2^{k'+1} φ.rOut` (`TauCeti.isVanishingOn_fourier_littlewoodPaleyBlock_succ`).
+/-- *Off-diagonal decay between Littlewood–Paley blocks.* Let {lean}`T` be a map of tempered
+distributions and {lean}`M` a natural number, and let $`1 \le p \le \infty`. Suppose that, whenever
+the block $`\Delta_k u` of a tempered distribution is an $`L^p` function {lean}`f`, the block
+$`\Delta_k T f` is an $`L^p` function of norm at most $`K_0 \|f\|_p`, for $`j > k` the block
+$`\Delta_j T f` is one of norm at most $`K_1 (2^k / 2^j)^M \|f\|_p`, and, for $`k = k' + 1`, every
+block $`\Delta_j T f` is one of norm at most $`K_2 (2^j / (2^{k'} \rho))^M \|f\|_p`, where $`\rho`
+is {lean}`φ.rIn`. Then every block $`\Delta_j T f` of such an {lean}`f` is an $`L^p` function of
+norm at most $`(K_1 + K_2 (2 / \rho)^M + K_0) 2^{-M |j - k|} \|f\|_p`, with $`\rho` again
+{lean}`φ.rIn`. The hypotheses hold when they hold for all {lean}`f` with spectrum in the ball of
+radius $`2^k` times {lean}`φ.rOut`
+({name}`TemperedDistribution.isVanishingOn_fourier_littlewoodPaleyBlock`),
+respectively in the annulus $`2^{k'} \rho \le \|\xi\| \le 2^{k'+1} \sigma`, where $`\rho` is
+{lean}`φ.rIn` and $`\sigma` is {lean}`φ.rOut`
+({name}`TemperedDistribution.isVanishingOn_fourier_littlewoodPaleyBlock_succ`).
 -/
 theorem exists_littlewoodPaleyBlock_eq_and_norm_le_of_block_le (φ : ContDiffBump (0 : E))
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (T : 𝓢'(E, F) → 𝓢'(E, F)) {M : ℕ} {K₀ K₁ K₂ : ℝ} (hK₀ : 0 ≤ K₀)
@@ -157,10 +165,11 @@ namespace BesovSpace
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Almost diagonal operators are bounded on Besov spaces.** Let `T` be a continuous linear map
-of tempered distributions, `N` a real number with `|s| < N` and `u ∈ B^s_{p,q}`. If every block
-`Δⱼ T Δₖ u` is an `Lᵖ` function of norm at most `K 2^{-N |j - k|} ‖Δₖ u‖_p`, then `T u` lies in
-`B^s_{p,q}`, with norm at most `K ∑_{d ∈ ℤ} r^{|d|} ‖u‖` for `r = 2^{|s| - N} < 1`. -/
+/-- *Almost diagonal operators are bounded on Besov spaces.* Let {lean}`T` be a continuous linear
+map of tempered distributions, {lean}`N` a real number with $`|s| < N` and $`u \in B^s_{p,q}`. If
+every block $`\Delta_j T \Delta_k u` is an $`L^p` function of norm at most
+$`K 2^{-N |j - k|} \|\Delta_k u\|_p`, then $`T u` lies in $`B^s_{p,q}`, with norm at most
+$`K \sum_{d \in \mathbb{Z}} r^{|d|} \|u\|` for $`r = 2^{|s| - N} < 1`. -/
 theorem exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_le
     (T : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F)) {N : ℝ} (hN : |s| < N) {K : ℝ} (hK : 0 ≤ K)
     (u : BesovSpace F φ s p q)

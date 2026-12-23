@@ -12,68 +12,84 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Star
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.RingTheory.MvPolynomial.JetPairing.LinearSubstitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fischer pairing of polynomial vectors in the Fock model
 
-Let `ω_ε` be the Weil representation of `U(ε)` on the Fock space `𝓕(ε)` and `v_P` the polynomial
-vector of a complex polynomial `P` (`TauCeti.Fock.polyVector`). This file computes the inner
-products of polynomial vectors and the matrix coefficients of `ω_ε` between them, and shows that
-the polynomial vectors are dense.
+Let $`\omega_{\varepsilon}` be the Weil representation of $`U(\varepsilon)` on the Fock space
+$`\mathcal{F}(\varepsilon)` and $`v_P` the polynomial vector of a complex polynomial $`P`
+({name}`TauCeti.Fock.polyVector`). This file computes the inner products of polynomial vectors and
+the matrix coefficients of $`\omega_{\varepsilon}` between them, and shows that the polynomial
+vectors are dense.
 
-* *Commutation rules.* The raising and lowering operators `A_j`, `B_j` move across `ω_ε(u)` in a
-  matrix coefficient:
-  `⟨v_Q, ω_ε(u) v_{A_j P}⟩ = ∑ i, u_{ij} ε_i ⟨v_{B_i Q}, ω_ε(u) v_P⟩` and
-  `⟨v_Q, ω_ε(u) v_{B_j P}⟩ = ε_j ∑ i, conj (u_{ij}) ⟨v_{A_i Q}, ω_ε(u) v_P⟩`.
-* *The Fischer pairing.* Multiplication by `X_i` is adjoint to `∂_i`, so `⟨v_P, v_Q⟩` is the
-  constant term of `(conj P)(∂) Q`, with `conj P` the polynomial with conjugate coefficients: the
-  jet pairing `MvPolynomial.jetPairing`. The vectors of distinct monomials are orthogonal and
-  `⟨v_{X^μ}, v_{X^μ}⟩ = μ!`. A linear substitution of the variables by a matrix `g` is adjoint
-  to the substitution by `gᴴ`.
-* *Density.* The polynomial vectors are dense in `𝓕(ε)`.
+* _Commutation rules._ The raising and lowering operators $`A_j`, $`B_j` move across
+  $`\omega_{\varepsilon}(u)` in a matrix coefficient:
+  $`\langle v_Q, \omega_{\varepsilon}(u) v_{A_j P}\rangle = \sum_i u_{ij} \varepsilon_i \langle v_{B_i Q}, \omega_{\varepsilon}(u) v_P\rangle`
+  and
+  $`\langle v_Q, \omega_{\varepsilon}(u) v_{B_j P}\rangle = \varepsilon_j \sum_i \operatorname{conj}(u_{ij}) \langle v_{A_i Q}, \omega_{\varepsilon}(u) v_P\rangle`.
+* _The Fischer pairing._ Multiplication by $`X_i` is adjoint to $`\partial_i`, so
+  $`\langle v_P, v_Q\rangle` is the constant term of $`(\operatorname{conj}(P))(\partial) Q`, with
+  $`\operatorname{conj}(P)` the polynomial with conjugate coefficients: the jet pairing
+  {name}`MvPolynomial.jetPairing`. The vectors of distinct monomials are orthogonal and
+  $`\langle v_{X^{\mu}}, v_{X^{\mu}}\rangle = \mu!`. A linear substitution of the variables by a
+  matrix $`g` is adjoint to the substitution by $`g^{\mathsf{H}}`.
+* _Density._ The polynomial vectors are dense in $`\mathcal{F}(\varepsilon)`.
 
-The commutation rules come from differentiating, at `t = 0`, the identity
-`⟨v_Q, ω_ε(u) ϱ(t x) v_P⟩ = conj ⟨ω_ε(u) v_P, ϱ(-t u x) v_Q⟩`, which holds because `ω_ε(u)` moves
-`ϱ(x)` to `ϱ(u x)` and `ϱ(-y)` is the adjoint of `ϱ(y)`; the Heisenberg derivatives of polynomial
-vectors are `TauCeti.Fock.hasDerivAt_heisenbergRep_polyVector`. Taking `x = c eⱼ` with `c = 1`
-and `c = I` separates the two rules, and `u = 1` gives the adjointness of `X_i` and `∂_i`. Density
-holds because every translate `ϱ(y) e` of the vacuum has finite moments, so is a limit of
-polynomial vectors (`TauCeti.Fock.exists_tendsto_moment`), and a bounded map is determined by its
-values on these translates (`TauCeti.ReproducingModel.hom_ext`).
+The commutation rules come from differentiating, at $`t = 0`, the identity
+$`\langle v_Q, \omega_{\varepsilon}(u) \varrho(t x) v_P\rangle = \operatorname{conj}\langle \omega_{\varepsilon}(u) v_P, \varrho(-t u x) v_Q\rangle`,
+which holds because $`\omega_{\varepsilon}(u)` moves $`\varrho(x)` to $`\varrho(u x)` and
+$`\varrho(-y)` is the adjoint of $`\varrho(y)`; the Heisenberg derivatives of polynomial vectors are
+{name}`TauCeti.Fock.hasDerivAt_heisenbergRep_polyVector`. Taking $`x = c e_j` with $`c = 1` and
+$`c = I` separates the two rules, and $`u = 1` gives the adjointness of $`X_i` and $`\partial_i`.
+Density holds because every translate $`\varrho(y) e` of the vacuum has finite moments, so is a
+limit of polynomial vectors ({name}`TauCeti.Fock.exists_tendsto_moment`), and a bounded map is
+determined by its values on these translates ({name}`TauCeti.ReproducingModel.hom_ext`).
 
 ## Main results
 
-* `TauCeti.Fock.innerSL_weilRep_raiseOp`, `TauCeti.Fock.innerSL_weilRep_lowerOp`: the commutation
-  rules.
-* `TauCeti.Fock.innerSL_polyVector_raiseOp`, `TauCeti.Fock.innerSL_polyVector_lowerOp`: `A_i` is
-  adjoint to `ε_i B_i`, and `B_i` to `ε_i A_i`.
-* `TauCeti.Fock.innerSL_polyVector_X_mul`: `⟨v_{X_i P}, v_Q⟩ = ⟨v_P, v_{∂_i Q}⟩`.
-* `TauCeti.Fock.innerSL_polyVector`: `⟨v_P, v_Q⟩ = ((conj P)(∂) Q)(0)`.
-* `TauCeti.Fock.innerSL_polyVector_monomial`: the monomial vectors are orthogonal with squared
-  norms `μ!`.
-* `TauCeti.Fock.innerSL_polyVector_polynomialAction`: `⟨v_Q, v_{g · P}⟩ = ⟨v_{gᴴ · Q}, v_P⟩`.
-* `TauCeti.Fock.denseRange_polyVector`, `TauCeti.Fock.eq_zero_of_forall_innerSL_polyVector_eq_zero`:
-  the polynomial vectors are dense, so a vector orthogonal to all of them is zero.
+* {forward}`TauCeti.Fock.innerSL_weilRep_raiseOp`, {forward}`TauCeti.Fock.innerSL_weilRep_lowerOp`:
+  the commutation rules.
+* {forward}`TauCeti.Fock.innerSL_polyVector_raiseOp`,
+  {forward}`TauCeti.Fock.innerSL_polyVector_lowerOp`: $`A_i` is adjoint to $`\varepsilon_i B_i`, and
+  $`B_i` to $`\varepsilon_i A_i`.
+* {forward}`TauCeti.Fock.innerSL_polyVector_X_mul`:
+  $`\langle v_{X_i P}, v_Q\rangle = \langle v_P, v_{\partial_i Q}\rangle`.
+* {forward}`TauCeti.Fock.innerSL_polyVector`:
+  $`\langle v_P, v_Q\rangle = ((\operatorname{conj}(P))(\partial) Q)(0)`.
+* {forward}`TauCeti.Fock.innerSL_polyVector_monomial`: the monomial vectors are orthogonal with
+  squared norms $`\mu!`.
+* {forward}`TauCeti.Fock.innerSL_polyVector_polynomialAction`:
+  $`\langle v_Q, v_{g \cdot P}\rangle = \langle v_{g^{\mathsf{H}} \cdot Q}, v_P\rangle`.
+* {forward}`TauCeti.Fock.denseRange_polyVector`,
+  {forward}`TauCeti.Fock.eq_zero_of_forall_innerSL_polyVector_eq_zero`: the polynomial vectors are
+  dense, so a vector orthogonal to all of them is zero.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit 72fead1, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/Weil/Fock/PolynomialVectors.lean`
-(`New.Fock.fockMatrixCoeff_raiseOp`, `New.Fock.fockMatrixCoeff_lowerOp`, `New.Fock.fockInner_X_mul`,
-`New.Fock.fockInner_polyVector`, `New.Fock.fockInner_polyVector_monomial`,
-`New.Fock.denseRange_polyVector`); its `New.Fock.realWeil_vacVector_apply_zero` is
-`TauCeti.Fock.weilRep_vacuum_apply_zero` in `TauCeti.Analysis.HeisenbergModel.Fock.Basic`. The
-source's `fockPairing` of two polynomials is here the jet pairing of a polynomial with a polynomial
-viewed as a power series, and its lowering rule is stated with the sign on the right.
-`TauCeti.Fock.innerSL_polyVector_polynomialAction` is the Fock form of `New.fockPairing_linSubst`
-in `src/Lib/GLn/SchurModule/Basic.lean` of leanprover-community/riemann-hypothesis
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit 72fead1, Apache 2.0, Copyright
+2026 Anthropic, PBC), file
+[src/Lib/Weil/Fock/PolynomialVectors.lean](https://github.com/lsernau/grh-lean/blob/72fead1/src/Lib/Weil/Fock/PolynomialVectors.lean)
+(New.Fock.fockMatrixCoeff_raiseOp, New.Fock.fockMatrixCoeff_lowerOp, New.Fock.fockInner_X_mul,
+New.Fock.fockInner_polyVector, New.Fock.fockInner_polyVector_monomial,
+New.Fock.denseRange_polyVector); its New.Fock.realWeil_vacVector_apply_zero is
+{name}`TauCeti.Fock.weilRep_vacuum_apply_zero` in
+{module}`TauCeti.Analysis.HeisenbergModel.Fock.Basic`. The source's fockPairing of two polynomials
+is here the jet pairing of a polynomial with a polynomial viewed as a power series, and its lowering
+rule is stated with the sign on the right.
+{forward}`TauCeti.Fock.innerSL_polyVector_polynomialAction` is the Fock form of
+New.fockPairing_linSubst in
+[src/Lib/GLn/SchurModule/Basic.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/GLn/SchurModule/Basic.lean)
+of leanprover-community/riemann-hypothesis
 (https://github.com/leanprover-community/riemann-hypothesis at commit bc0e48a9c6, Apache 2.0).
 
 ## References
 
 * V. Bargmann, *On a Hilbert space of analytic functions and an associated integral transform,
   part I*, Comm. Pure Appl. Math. 14 (1961), 187–214.
-* G. B. Folland, *Harmonic analysis in phase space*, Ann. of Math. Stud. 122 (1989), Chapter 1.
+* G. B. Folland, _Harmonic analysis in phase space_, Ann. of Math. Stud. 122 (1989), Chapter 1.
 -/
 
 public noncomputable section
@@ -89,7 +105,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
 /-! ### Commutation rules -/
 
-/-- The derivative at `t = 0` of `⟨v_Q, ω_ε(u) ϱ(t x) v_P⟩ = conj ⟨ω_ε(u) v_P, ϱ(-t u x) v_Q⟩`. -/
+/-- The derivative at $`t = 0` of
+$`\langle v_Q, \omega_{\varepsilon}(u) \varrho(t x) v_P\rangle = \operatorname{conj}\langle \omega_{\varepsilon}(u) v_P, \varrho(-t u x) v_Q\rangle`.
+-/
 private theorem innerSL_weilRep_heisenbergDeriv (u : unitaryGroup ε) (x : ι → ℂ)
     (P Q : MvPolynomial ι ℂ) :
     ReproducingModel.innerSL (polyVector ε Q)
@@ -146,34 +164,39 @@ private theorem commutation_rules (u : unitaryGroup ε) (P Q : MvPolynomial ι �
     exact sum_congr rfl fun i _ ↦ by ring
   linear_combination h + h_sum
 
-/-- **The raising rule.** The raising operator `A_j` on the right of a matrix coefficient of
-`ω_ε(u)` becomes `∑ i, u_{ij} ε_i B_i` on the left:
-`⟨v_Q, ω_ε(u) v_{A_j P}⟩ = ∑ i, u_{ij} ε_i ⟨v_{B_i Q}, ω_ε(u) v_P⟩`. -/
+/-- *The raising rule.* The raising operator $`A_j` on the right of a matrix coefficient of
+$`\omega_{\varepsilon}(u)` becomes $`\sum_i u_{ij} \varepsilon_i B_i` on the left:
+$`\langle v_Q, \omega_{\varepsilon}(u) v_{A_j P}\rangle = \sum_i u_{ij} \varepsilon_i \langle v_{B_i Q}, \omega_{\varepsilon}(u) v_P\rangle`.
+-/
 theorem innerSL_weilRep_raiseOp (u : unitaryGroup ε) (P Q : MvPolynomial ι ℂ) (j : ι) :
     ReproducingModel.innerSL (polyVector ε Q) (weilRep ε u (polyVector ε (raiseOp ε j P))) =
       ∑ i, ((u : GL ι ℂ) : Matrix ι ι ℂ) i j * ((ε i : ℤ) : ℂ) *
         ReproducingModel.innerSL (polyVector ε (lowerOp ε i Q)) (weilRep ε u (polyVector ε P)) :=
   sub_eq_zero.1 (commutation_rules u P Q j).1
 
-/-- **The lowering rule.** The lowering operator `B_j` on the right of a matrix coefficient of
-`ω_ε(u)` becomes `ε_j ∑ i, conj (u_{ij}) A_i` on the left:
-`⟨v_Q, ω_ε(u) v_{B_j P}⟩ = ε_j ∑ i, conj (u_{ij}) ⟨v_{A_i Q}, ω_ε(u) v_P⟩`. -/
+/-- *The lowering rule.* The lowering operator $`B_j` on the right of a matrix coefficient of
+$`\omega_{\varepsilon}(u)` becomes $`\varepsilon_j \sum_i \operatorname{conj}(u_{ij}) A_i` on the
+left:
+$`\langle v_Q, \omega_{\varepsilon}(u) v_{B_j P}\rangle = \varepsilon_j \sum_i \operatorname{conj}(u_{ij}) \langle v_{A_i Q}, \omega_{\varepsilon}(u) v_P\rangle`.
+-/
 theorem innerSL_weilRep_lowerOp (u : unitaryGroup ε) (P Q : MvPolynomial ι ℂ) (j : ι) :
     ReproducingModel.innerSL (polyVector ε Q) (weilRep ε u (polyVector ε (lowerOp ε j P))) =
       ((ε j : ℤ) : ℂ) * ∑ i, conj (((u : GL ι ℂ) : Matrix ι ι ℂ) i j) *
         ReproducingModel.innerSL (polyVector ε (raiseOp ε i Q)) (weilRep ε u (polyVector ε P)) := by
   rw [← sub_eq_zero.1 (commutation_rules u P Q j).2, ← mul_assoc, sign_mul_sign, one_mul]
 
-/-- The raising operator `A_i` is adjoint to `ε_i B_i`:
-`⟨v_Q, v_{A_i P}⟩ = ε_i ⟨v_{B_i Q}, v_P⟩`, the case `u = 1` of the raising rule. -/
+/-- The raising operator $`A_i` is adjoint to $`\varepsilon_i B_i`:
+$`\langle v_Q, v_{A_i P}\rangle = \varepsilon_i \langle v_{B_i Q}, v_P\rangle`, the case $`u = 1` of
+the raising rule. -/
 theorem innerSL_polyVector_raiseOp (P Q : MvPolynomial ι ℂ) (i : ι) :
     ReproducingModel.innerSL (polyVector ε Q) (polyVector ε (raiseOp ε i P)) =
       ((ε i : ℤ) : ℂ) *
         ReproducingModel.innerSL (polyVector ε (lowerOp ε i Q)) (polyVector ε P) := by
   simpa [Matrix.one_apply] using innerSL_weilRep_raiseOp (ε := ε) 1 P Q i
 
-/-- The lowering operator `B_i` is adjoint to `ε_i A_i`:
-`⟨v_Q, v_{B_i P}⟩ = ε_i ⟨v_{A_i Q}, v_P⟩`, the case `u = 1` of the lowering rule. -/
+/-- The lowering operator $`B_i` is adjoint to $`\varepsilon_i A_i`:
+$`\langle v_Q, v_{B_i P}\rangle = \varepsilon_i \langle v_{A_i Q}, v_P\rangle`, the case $`u = 1` of
+the lowering rule. -/
 theorem innerSL_polyVector_lowerOp (P Q : MvPolynomial ι ℂ) (i : ι) :
     ReproducingModel.innerSL (polyVector ε Q) (polyVector ε (lowerOp ε i P)) =
       ((ε i : ℤ) : ℂ) *
@@ -182,7 +205,8 @@ theorem innerSL_polyVector_lowerOp (P Q : MvPolynomial ι ℂ) (i : ι) :
 
 /-! ### The Fischer pairing -/
 
-/-- Multiplication by `X_i` is adjoint to `∂_i`: `⟨v_{X_i P}, v_Q⟩ = ⟨v_P, v_{∂_i Q}⟩`. -/
+/-- Multiplication by $`X_i` is adjoint to $`\partial_i`:
+$`\langle v_{X_i P}, v_Q\rangle = \langle v_P, v_{\partial_i Q}\rangle`. -/
 theorem innerSL_polyVector_X_mul (P Q : MvPolynomial ι ℂ) (i : ι) :
     ReproducingModel.innerSL (polyVector ε (X i * P)) (polyVector ε Q) =
       ReproducingModel.innerSL (polyVector ε P) (polyVector ε (pderiv i Q)) := by
@@ -191,8 +215,9 @@ theorem innerSL_polyVector_X_mul (P Q : MvPolynomial ι ℂ) (i : ι) :
   · simpa [hε] using (innerSL_polyVector_lowerOp (ε := ε) Q P i).symm
   · simpa [hε] using (innerSL_polyVector_raiseOp (ε := ε) Q P i).symm
 
-/-- **The Fischer pairing**: `⟨v_P, v_Q⟩ = ((conj P)(∂) Q)(0)`, the jet pairing of `Q` with the
-polynomial `conj P` with conjugate coefficients. -/
+/-- *The Fischer pairing*: $`\langle v_P, v_Q\rangle = ((\operatorname{conj}(P))(\partial) Q)(0)`,
+the jet pairing of {lean}`Q` with the polynomial $`\operatorname{conj}(P)` with conjugate
+coefficients. -/
 theorem innerSL_polyVector (P Q : MvPolynomial ι ℂ) :
     ReproducingModel.innerSL (polyVector ε P) (polyVector ε Q) =
       jetPairing (map (starRingEnd ℂ) P) (Q : MvPowerSeries ι ℂ) := by
@@ -210,7 +235,8 @@ theorem innerSL_polyVector (P Q : MvPolynomial ι ℂ) :
     rw [mul_comm P (X i), innerSL_polyVector_X_mul, hP, ← MvPowerSeries.pderiv_coe,
       ← jetPairing_mul_X, mul_comm (X i) P, map_mul (MvPolynomial.map (starRingEnd ℂ)), map_X]
 
-/-- The vectors of distinct monomials are orthogonal, and `⟨v_{X^μ}, v_{X^μ}⟩ = μ!`. -/
+/-- The vectors of distinct monomials are orthogonal, and
+$`\langle v_{X^{\mu}}, v_{X^{\mu}}\rangle = \mu!`. -/
 theorem innerSL_polyVector_monomial (μ μ' : ι →₀ ℕ) :
     ReproducingModel.innerSL (polyVector ε (monomial μ 1)) (polyVector ε (monomial μ' 1)) =
       if μ = μ' then μ.prod fun _ n ↦ (n.factorial : ℂ) else 0 := by
@@ -218,8 +244,9 @@ theorem innerSL_polyVector_monomial (μ μ' : ι →₀ ℕ) :
     coeff_monomial]
   simp
 
-/-- The substitution `X_b ↦ ∑ a, g_{ab} X_a` (`TauCeti.polynomialAction g`) is adjoint to the
-substitution by the conjugate transpose: `⟨v_Q, v_{g · P}⟩ = ⟨v_{gᴴ · Q}, v_P⟩`. -/
+/-- The substitution $`X_b \mapsto \sum_a g_{ab} X_a` ({lean}`TauCeti.polynomialAction g`) is
+adjoint to the substitution by the conjugate transpose:
+$`\langle v_Q, v_{g \cdot P}\rangle = \langle v_{g^{\mathsf{H}} \cdot Q}, v_P\rangle`. -/
 theorem innerSL_polyVector_polynomialAction (g : Matrix ι ι ℂ) (P Q : MvPolynomial ι ℂ) :
     ReproducingModel.innerSL (polyVector ε Q) (polyVector ε (polynomialAction g P)) =
       ReproducingModel.innerSL (polyVector ε (polynomialAction gᴴ Q)) (polyVector ε P) := by
@@ -233,7 +260,7 @@ theorem innerSL_polyVector_polynomialAction (g : Matrix ι ι ℂ) (P Q : MvPoly
 
 /-! ### Density -/
 
-/-- **Density**: the polynomial vectors are dense in the Fock space. -/
+/-- *Density*: the polynomial vectors are dense in the Fock space. -/
 theorem denseRange_polyVector : DenseRange (polyVector ε) := by
   -- The closure `V` of the range contains every translate of the vacuum: it has finite moments,
   -- so it is a limit of polynomial vectors in the moment of order `0`, which is the norm.

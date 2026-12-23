@@ -15,6 +15,9 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.Sobolev.SmoothCutoff
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev inequalities for smooth functions
@@ -23,75 +26,83 @@ This file contains inequalities bounding a smooth function by integrals of its d
 
 ## The Gagliardo–Nirenberg–Sobolev inequality for integrable functions
 
-Mathlib's Gagliardo–Nirenberg–Sobolev inequality `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one`
-bounds `‖u‖_p`, for `p = n / (n - 1)`, by `C ‖Du‖₁` for a compactly supported `C¹` function `u`
-on a space of dimension `n ≥ 2`, where `C = MeasureTheory.eLpNormLESNormFDerivOneConst μ p`.
-This file removes the compact support hypothesis: the same inequality, with the same constant,
-holds for every integrable `C¹` function, with `‖Du‖₁` finite or infinite.
+Mathlib's Gagliardo–Nirenberg–Sobolev inequality {name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one`
+bounds $`\|u\|_p`, for $`p = n / (n - 1)`, by $`C \|Du\|_1` for a compactly supported $`C^1`
+function $`u` on a space of dimension $`n \ge 2`, where $`C` is
+{name}`MeasureTheory.eLpNormLESNormFDerivOneConst` of $`\mu` and $`p`. This file removes the compact
+support hypothesis: the same inequality, with the same constant, holds for every integrable $`C^1`
+function, with $`\|Du\|_1` finite or infinite.
 
-The constant is positive (`TauCeti.eLpNormLESNormFDerivOneConst_pos`), as one sees by applying
-the inequality to a bump function; this is what makes the inequality meaningful when `‖Du‖₁` is
-infinite. When `‖Du‖₁` is finite, the compactly supported functions `χ(x / R) u(x)`, for a bump
-function `χ` equal to one near zero, converge to `u` in `L¹` and their derivatives converge to
-`Du` in `L¹` (`TauCeti.tendsto_eLpNorm_iteratedFDeriv_cutoff_sub`). Mathlib's inequality holds
-for each of them, and Fatou's lemma along an almost everywhere convergent subsequence passes it
-to `u`.
+The constant is positive ({forward}`TauCeti.eLpNormLESNormFDerivOneConst_pos`), as one sees by
+applying the inequality to a bump function; this is what makes the inequality meaningful when
+$`\|Du\|_1` is infinite. When $`\|Du\|_1` is finite, the compactly supported functions
+$`\chi(x / R) u(x)`, for a bump function $`\chi` equal to one near zero, converge to $`u` in $`L^1`
+and their derivatives converge to $`Du` in $`L^1`
+({name}`TauCeti.tendsto_eLpNorm_iteratedFDeriv_cutoff_sub`). Mathlib's inequality holds for each of
+them, and Fatou's lemma along an almost everywhere convergent subsequence passes it to $`u`.
 
 ## The critical case: a bound in the supremum norm
 
-On a real inner product space `E` of dimension `n`, every compactly supported `Cⁿ` function `u`
+On a real inner product space $`E` of dimension $`n`, every compactly supported $`C^n` function $`u`
 satisfies
 
-`‖u x‖ ≤ ∫ ‖Dⁿu y‖ dy` for every `x`
+$`\|u(x)\| \le \int \|D^n u(y)\| \, dy` for every $`x`
 
-(`HasCompactSupport.eNorm_le_lintegral_iteratedFDeriv`), with constant `1` and the Lebesgue
-measure `volume` of `E`. This is the endpoint `p = 1`, `k = n` of the Sobolev embeddings
-`W^{k,p} ⊆ C⁰`, which hold for `kp > n` and fail for `kp = n` when `p > 1`. In coordinates of an
-orthonormal basis `e₁, …, eₙ` it is the fundamental theorem of calculus applied once in each
-coordinate: `|u x| ≤ ∫ |∂ᵢu|` along the line through `x` in the direction `eᵢ`, since `u` vanishes
-at infinity on that line. Iterating over the `n` coordinates bounds `|u x|` by the integral of
-`|∂ₙ ⋯ ∂₁u|` over all of `E`, and `|∂ₙ ⋯ ∂₁u y| ≤ ‖Dⁿu y‖` since the `eᵢ` are unit vectors.
-On a normed space with an arbitrary additive Haar measure the same bound holds up to a constant
-(`TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_iteratedFDeriv_finrank`).
+({forward}`HasCompactSupport.eNorm_le_lintegral_iteratedFDeriv`), with constant $`1` and the
+Lebesgue measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume` of $`E`. This is the
+endpoint $`p = 1`, $`k = n` of the Sobolev embeddings $`W^{k,p} \subseteq C^0`, which hold for
+$`kp > n` and fail for $`kp = n` when $`p > 1`. In coordinates of an orthonormal basis
+$`e_1, \ldots, e_n` it is the fundamental theorem of calculus applied once in each coordinate:
+$`|u(x)| \le \int |\partial_i u|` along the line through $`x` in the direction $`e_i`, since $`u`
+vanishes at infinity on that line. Iterating over the $`n` coordinates bounds $`|u(x)|` by the
+integral of $`|\partial_n \cdots \partial_1 u|` over all of $`E`, and
+$`|\partial_n \cdots \partial_1 u(y)| \le \|D^n u(y)\|` since the $`e_i` are unit vectors. On a
+normed space with an arbitrary additive Haar measure the same bound holds up to a constant
+({forward}`TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_iteratedFDeriv_finrank`).
 
-## Higher-order inequalities for `p < n`
+## Higher-order inequalities for $`p < n`
 
-Iterating the Gagliardo–Nirenberg–Sobolev inequality bounds the `L^q` norm of a compactly supported
-function by the `Lᵖ` norms of its derivatives up to order `m` whenever `1 ≤ p < n`, `q ≥ p` is
-finite and `1 / q ≥ 1 / p - m / n`; this is the embedding `W^{m,p} ⊆ L^q` for test functions. The
-exponents between two steps of the iteration are reached by logarithmic convexity of the `Lᵖ`
-norms. It is stated for the derivative `Dʲ u` in terms of `D^{j + l} u`, `l ≤ m`
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_le_sum_of_lt_finrank`). At the exact exponent
-`1 / q = 1 / p - m / n` the highest derivative alone suffices,
-`‖Dʲ u‖_q ≤ C ‖D^{j + m} u‖_p` (`TauCeti.exists_eLpNorm_iteratedFDeriv_le_mul_of_inv_eq`).
+Iterating the Gagliardo–Nirenberg–Sobolev inequality bounds the $`L^q` norm of a compactly supported
+function by the $`L^p` norms of its derivatives up to order $`m` whenever $`1 \le p < n`, $`q \ge p`
+is finite and $`1 / q \ge 1 / p - m / n`; this is the embedding $`W^{m,p} \subseteq L^q` for test
+functions. The exponents between two steps of the iteration are reached by logarithmic convexity of
+the $`L^p` norms. It is stated for the derivative $`D^j u` in terms of $`D^{j + l} u`, $`l \le m`
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_sum_of_lt_finrank`). At the exact exponent
+$`1 / q = 1 / p - m / n` the highest derivative alone suffices,
+$`\|D^j u\|_q \le C \|D^{j + m} u\|_p`
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_mul_of_inv_eq`).
 
 ## Main results
 
-* `TauCeti.eLpNormLESNormFDerivOneConst_pos`: the constant of the Gagliardo–Nirenberg–Sobolev
-  inequality is positive.
-* `TauCeti.eLpNorm_le_eLpNorm_fderiv_one_of_integrable`: the Gagliardo–Nirenberg–Sobolev
-  inequality for integrable `C¹` functions.
-* `HasCompactSupport.eNorm_le_lintegral_iteratedFDeriv`: the bound `‖u x‖ ≤ ∫ ‖Dⁿu‖` for
-  compactly supported `Cⁿ` functions on a space of dimension `n`.
-* `HasCompactSupport.eNorm_le_lmarginal_iteratedFDeriv`: its iterated form over a finite set of
-  coordinates, along vectors of norm at most one.
-* `TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_iteratedFDeriv_finrank`: the bound
-  `‖u‖_∞ ≤ C ‖Dⁿu‖_{L¹}` for an additive Haar measure.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_le_sum_of_lt_finrank`: for `1 ≤ p < n` and
-  `1 / q ≥ 1 / p - m / n`, `‖Dʲ u‖_q ≤ C ∑_{l ≤ m} ‖D^{j + l} u‖_p` for compactly supported `u`.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_le_mul_of_inv_eq`: for `1 ≤ p` and
-  `1 / q = 1 / p - m / n`, `‖Dʲ u‖_q ≤ C ‖D^{j + m} u‖_p` for compactly supported `u`.
-* `TauCeti.sobolevConst`: the constant `C(n, p)` of the Gagliardo–Nirenberg–Sobolev inequality
-  `‖u‖_{p⋆} ≤ C(n, p) ‖Du‖_p`, depending on the dimension and the exponent alone.
-* `TauCeti.eLpNorm_le_sobolevConst_mul_eLpNorm_fderiv`: that inequality for compactly supported
-  `C¹` maps on any `n`-dimensional real inner product space, with `‖Du‖_p` the `Lᵖ` norm of the
-  pointwise operator norm of the derivative (so also with its larger Hilbert–Schmidt norm).
+* {forward}`TauCeti.eLpNormLESNormFDerivOneConst_pos`: the constant of the
+  Gagliardo–Nirenberg–Sobolev inequality is positive.
+* {forward}`TauCeti.eLpNorm_le_eLpNorm_fderiv_one_of_integrable`: the Gagliardo–Nirenberg–Sobolev
+  inequality for integrable $`C^1` functions.
+* {forward}`HasCompactSupport.eNorm_le_lintegral_iteratedFDeriv`: the bound
+  $`\|u(x)\| \le \int \|D^n u\|` for compactly supported $`C^n` functions on a space of dimension
+  $`n`.
+* {forward}`HasCompactSupport.eNorm_le_lmarginal_iteratedFDeriv`: its iterated form over a finite
+  set of coordinates, along vectors of norm at most one.
+* {forward}`TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_iteratedFDeriv_finrank`: the bound
+  $`\|u\|_{\infty} \le C \|D^nu\|_{L^1}` for an additive Haar measure.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_sum_of_lt_finrank`: for $`1 \le p < n` and
+  $`1 / q \ge 1 / p - m / n`, $`\|D^j u\|_q \le C \sum_{l \le m} \|D^{j + l} u\|_p` for compactly
+  supported $`u`.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_mul_of_inv_eq`: for $`1 \le p` and
+  $`1 / q = 1 / p - m / n`, $`\|D^j u\|_q \le C \|D^{j + m} u\|_p` for compactly supported $`u`.
+* {forward}`TauCeti.sobolevConst`: the constant $`C(n, p)` of the Gagliardo–Nirenberg–Sobolev
+  inequality $`\|u\|_{p^\star} \le C(n, p) \|Du\|_p`, depending on the dimension and the exponent
+  alone.
+* {forward}`TauCeti.eLpNorm_le_sobolevConst_mul_eLpNorm_fderiv`: that inequality for compactly
+  supported $`C^1` maps on any $`n`-dimensional real inner product space, with $`\|Du\|_p` the
+  $`L^p` norm of the pointwise operator norm of the derivative (so also with its larger
+  Hilbert–Schmidt norm).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.6.1, Theorem 1.
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.12, Part I, Case A, for
-  `p = 1` and `m = n`.
+* L. C. Evans, _Partial Differential Equations_, §5.6.1, Theorem 1.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.12, Part I, Case A, for
+  $`p = 1` and $`m = n`.
 -/
 
 public section
@@ -104,8 +115,8 @@ open scoped ENNReal NNReal Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- The constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the Gagliardo–Nirenberg–
-Sobolev inequality `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one` is positive. -/
+/-- The constant {lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the Gagliardo–Nirenberg–
+Sobolev inequality {name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one` is positive. -/
 theorem eLpNormLESNormFDerivOneConst_pos {p : ℝ≥0}
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) : 0 < eLpNormLESNormFDerivOneConst μ p := by
   let χ : ContDiffBump (0 : E) := ⟨1, 2, one_pos, one_lt_two⟩
@@ -118,11 +129,11 @@ theorem eLpNormLESNormFDerivOneConst_pos {p : ℝ≥0}
   rw [← χ.support_eq]
   exact ae_iff.1 hle
 
-/-- **The Gagliardo–Nirenberg–Sobolev inequality for integrable functions.** Let `E` have
-dimension `n ≥ 2` and let `p = n / (n - 1)`. Every integrable `C¹` function `u` satisfies
-`‖u‖_p ≤ C ‖Du‖₁`, with `‖Du‖₁` finite or infinite, where `C` is the constant
-`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the compactly supported case
-`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one`. -/
+/-- *The Gagliardo–Nirenberg–Sobolev inequality for integrable functions.* Let {lean}`E` have
+dimension $`n \ge 2` and let $`p = n / (n - 1)`. Every integrable $`C^1` function {lean}`u`
+satisfies $`\|u\|_p \le C \|Du\|_1`, with $`\|Du\|_1` finite or infinite, where $`C` is the constant
+{lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the compactly supported case
+{name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one`. -/
 theorem eLpNorm_le_eLpNorm_fderiv_one_of_integrable {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {u : E → F} (hu : ContDiff ℝ 1 u) (hi : Integrable u μ) {p : ℝ≥0}
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) :
@@ -156,10 +167,11 @@ open scoped ENNReal
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The iterated form of the one-dimensional bound `‖u x‖ ≤ ∫ ‖u'‖`. Write the points of `E` as
-`L y` for coordinates `y : ι → ℝ` along vectors `L (Pi.single i 1)` of norm at most one. Then for
-every finite set `s` of coordinates, the value of a compactly supported `C^#s` function `u` at
-`L y` is bounded by the integral of `‖D^#s u‖` over the coordinates in `s`. -/
+/-- The iterated form of the one-dimensional bound $`\|u(x)\| \le \int \|u'\|`. Write the points of
+{lean}`E` as {lean}`L y` for coordinates $`y : \iota \to \mathbb{R}` along vectors of
+norm at most one ({lean}`∀ i, ‖L (Pi.single i 1)‖ ≤ 1`). Then for every finite set {lean}`s` of
+coordinates, the value of a compactly supported $`C^{\# s}` function {lean}`u` at {lean}`L y` is
+bounded by the integral of $`\|D^{\# s} u\|` over the coordinates in {lean}`s`. -/
 theorem HasCompactSupport.eNorm_le_lmarginal_iteratedFDeriv {E ι : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Finite ι] [DecidableEq ι] (L : (ι → ℝ) ≃L[ℝ] E)
     (hL : ∀ i, ‖L (Pi.single i 1)‖ ≤ 1) (s : Finset ι) {u : E → F}
@@ -197,9 +209,9 @@ theorem HasCompactSupport.eNorm_le_lmarginal_iteratedFDeriv {E ι : Type*} [Norm
     exact (norm_iteratedFDeriv_clm_apply_const (hu.fderiv_right le_rfl).contDiffAt le_rfl).trans
       (mul_le_of_le_one_left (norm_nonneg _) (hL i))
 
-/-- **The Sobolev inequality in the critical case `W^{n,1} ⊆ L^∞`.** On a real inner product space
-of dimension `n` with its Lebesgue measure, a compactly supported `Cⁿ` function `u` satisfies
-`‖u x‖ ≤ ∫ ‖Dⁿu y‖ dy` at every point `x`. -/
+/-- *The Sobolev inequality in the critical case $`W^{n,1} \subseteq L^{\infty}`.* On a real inner
+product space of dimension $`n` with its Lebesgue measure, a compactly supported $`C^n` function
+{lean}`u` satisfies $`\|u(x)\| \le \int \|D^n u(y)\| \, dy` at every point {lean}`x`. -/
 theorem HasCompactSupport.eNorm_le_lintegral_iteratedFDeriv {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {u : E → F}
     (hu : ContDiff ℝ (finrank ℝ E) u) (h'u : HasCompactSupport u) (x : E) :
@@ -230,9 +242,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The Gagliardo–Nirenberg–Sobolev inequality for `Dʲ u`: if `1 ≤ r` and `1 / s = 1 / r - 1 / n`,
-then `‖Dʲ u‖_s ≤ C ‖D^{j + 1} u‖_r` for compactly supported `C^{j + 1}` functions `u`, since the
-derivative of `Dʲ u` has the pointwise norm of `D^{j + 1} u`. -/
+/-- The Gagliardo–Nirenberg–Sobolev inequality for $`D^j u`: if $`1 \le r` and
+$`1 / s = 1 / r - 1 / n`, then $`\|D^j u\|_s \le C \|D^{j + 1} u\|_r` for compactly supported
+$`C^{j + 1}` functions $`u`, since the derivative of $`D^j u` has the pointwise norm of
+$`D^{j + 1} u`. -/
 private theorem exists_eLpNorm_iteratedFDeriv_le_of_inv_eq (j : ℕ)
     {r s : ℝ≥0} (hr : 1 ≤ r) (hn : 0 < finrank ℝ E)
     (hrs : (s : ℝ)⁻¹ = (r : ℝ)⁻¹ - (finrank ℝ E : ℝ)⁻¹) :
@@ -244,9 +257,9 @@ private theorem exists_eLpNorm_iteratedFDeriv_le_of_inv_eq (j : ℕ)
     (hc.iteratedFDeriv j) hr hn hrs
   rwa [eLpNorm_fderiv_iteratedFDeriv] at h
 
-/-- The first step of the Sobolev inequality, for `1 ≤ p < n` and `p ≤ q ≤ p⋆`, where
-`1 / p⋆ = 1 / p - 1 / n`: by logarithmic convexity of the `Lᵖ` norms and the
-Gagliardo–Nirenberg–Sobolev inequality, `‖Dʲ u‖_q ≤ C (‖Dʲ u‖_p + ‖D^{j + 1} u‖_p)`. -/
+/-- The first step of the Sobolev inequality, for $`1 \le p < n` and $`p \le q \le p^\star`, where
+$`1 / p^\star = 1 / p - 1 / n`: by logarithmic convexity of the $`L^p` norms and the
+Gagliardo–Nirenberg–Sobolev inequality, $`\|D^j u\|_q \le C (\|D^j u\|_p + \|D^{j + 1} u\|_p)`. -/
 private theorem exists_eLpNorm_iteratedFDeriv_le_add_of_lt_finrank {p : ℝ≥0} (hp : 1 ≤ p)
     (hpn : (p : ℝ) < finrank ℝ E) (j : ℕ) {q : ℝ≥0} (hpq : p ≤ q)
     (hq : (p : ℝ)⁻¹ - (finrank ℝ E : ℝ)⁻¹ ≤ (q : ℝ)⁻¹) :
@@ -281,8 +294,8 @@ private theorem exists_eLpNorm_iteratedFDeriv_le_add_of_lt_finrank {p : ℝ≥0}
 
 omit [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] in
 /-- The exponent arithmetic of one step of the Sobolev inequality: if
-`1 / p - (m + 2) / n ≤ 1 / q < 1 / p - (m + 1) / n` with `p ≤ q`, then `r` with
-`1 / r = 1 / q + 1 / n` satisfies `p ≤ r` and `1 / r ≥ 1 / p - (m + 1) / n`. -/
+$`1 / p - (m + 2) / n \le 1 / q < 1 / p - (m + 1) / n` with $`p \le q`, then $`r` with
+$`1 / r = 1 / q + 1 / n` satisfies $`p \le r` and $`1 / r \ge 1 / p - (m + 1) / n`. -/
 private theorem exists_le_and_inv_eq_add_inv {p q : ℝ≥0} {m : ℕ} (hp0 : (0 : ℝ) < p)
     (hpq : p ≤ q) (hq : (p : ℝ)⁻¹ - ((m + 1 + 1 : ℕ) : ℝ) / finrank ℝ E ≤ (q : ℝ)⁻¹)
     (hqm : (q : ℝ)⁻¹ < (p : ℝ)⁻¹ - ((m + 1 : ℕ) : ℝ) / finrank ℝ E) :
@@ -303,17 +316,17 @@ private theorem exists_le_and_inv_eq_add_inv {p q : ℝ≥0} {m : ℕ} (hp0 : (0
     linarith
   · linarith
 
-/-- **The Sobolev inequality of order `m` for compactly supported functions, `p < n`.** Let
-`1 ≤ p < n`, where `n` is the dimension of `E`, and let `q ≥ p` be finite with
-`1 / q ≥ 1 / p - m / n`. For every order `j` there is a constant `C` such that every compactly
-supported `C^{j + m}` function `u` with values in a finite-dimensional space satisfies
+/-- *The Sobolev inequality of order {lean}`m` for compactly supported functions, $`p < n`.* Let
+$`1 \le p < n`, where $`n` is the dimension of {lean}`E`, and let $`q \ge p` be finite with
+$`1 / q \ge 1 / p - m / n`. For every order {lean}`j` there is a constant $`C` such that every
+compactly supported $`C^{j + m}` function $`u` with values in a finite-dimensional space satisfies
 
-`‖D^j u‖_{L^q} ≤ C ∑_{l ≤ m} ‖D^{j + l} u‖_{L^p}`.
+$`\|D^j u\|_{L^q} \le C \sum_{l \le m} \|D^{j + l} u\|_{L^p}`.
 
-This is the embedding `W^{m,p} ⊆ L^q` applied to `D^j u`. The exponents `q` with
-`1 / q = 1 / p - l / n`, `l ≤ m`, are reached by applying the Gagliardo–Nirenberg–Sobolev
-inequality `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq` `l` times, and those in between by
-logarithmic convexity of the `Lᵖ` norms. -/
+This is the embedding $`W^{m,p} \subseteq L^q` applied to $`D^j u`. The exponents {lean}`q` with
+$`1 / q = 1 / p - l / n`, $`l \le m`, are reached by applying the Gagliardo–Nirenberg–Sobolev
+inequality {name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq` $`l` times, and those in between by
+logarithmic convexity of the $`L^p` norms. -/
 theorem exists_eLpNorm_iteratedFDeriv_le_sum_of_lt_finrank {p : ℝ≥0} (hp : 1 ≤ p)
     (hpn : (p : ℝ) < finrank ℝ E) (j m : ℕ) {q : ℝ≥0} (hpq : p ≤ q)
     (hq : (p : ℝ)⁻¹ - m / finrank ℝ E ≤ (q : ℝ)⁻¹) :
@@ -364,17 +377,17 @@ theorem exists_eLpNorm_iteratedFDeriv_le_sum_of_lt_finrank {p : ℝ≥0} (hp : 1
           refine le_trans (le_of_eq (Finset.sum_congr rfl fun l _ ↦ ?_)) le_self_add
           rw [add_assoc, add_comm 1 l]
 
-/-- **The homogeneous Sobolev inequality of order `m` for compactly supported functions.** Let
-`E` have dimension `n > 0`, let `1 ≤ p` and let `1 / q = 1 / p - m / n`. For every order `j`
-there is a constant `C` such that every compactly supported `C^{j + m}` function `u` with values in
-a finite-dimensional space satisfies
+/-- *The homogeneous Sobolev inequality of order {lean}`m` for compactly supported functions.* Let
+{lean}`E` have dimension $`n > 0`, let $`1 \le p` and let $`1 / q = 1 / p - m / n`. For every order
+{lean}`j` there is a constant $`C` such that every compactly supported $`C^{j + m}` function $`u`
+with values in a finite-dimensional space satisfies
 
-`‖D^j u‖_{L^q} ≤ C ‖D^{j + m} u‖_{L^p}`.
+$`\|D^j u\|_{L^q} \le C \|D^{j + m} u\|_{L^p}`.
 
 Only the highest derivative appears on the right: the exponents are related exactly as scaling
-`x ↦ u (λ x)` requires, so no lower-order term is needed. This is the embedding
-`W^{m,p}_0 ⊆ L^q` for test functions. When `m p = n` the relation gives `q = 0` in `ℝ≥0`, and the
-inequality is trivial. -/
+$`x \mapsto u(\lambda x)` requires, so no lower-order term is needed. This is the embedding
+$`W^{m,p}_0 \subseteq L^q` for test functions. When $`m p = n` the relation gives $`q = 0` in
+$`\mathbb{R}\ge0`, and the inequality is trivial. -/
 theorem exists_eLpNorm_iteratedFDeriv_le_mul_of_inv_eq {p : ℝ≥0} (hp : 1 ≤ p)
     (hn : 0 < finrank ℝ E) (j m : ℕ) {q : ℝ≥0}
     (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - m / finrank ℝ E) :
@@ -418,12 +431,12 @@ theorem exists_eLpNorm_iteratedFDeriv_le_mul_of_inv_eq {p : ℝ≥0} (hp : 1 ≤
           rw [hjm, ENNReal.coe_mul, mul_assoc]
 
 omit [FiniteDimensional ℝ F] in
-/-- **The Sobolev inequality in the critical case `W^{n,1} ⊆ L^∞`, for an additive Haar
-measure.** On a finite-dimensional real normed space `E` of dimension `n` with an additive Haar
-measure `μ`, there is a constant `C` such that every compactly supported `Cⁿ` function `u`
-satisfies `‖u‖_∞ ≤ C ‖Dⁿu‖_{L¹}`. This transports
-`HasCompactSupport.eNorm_le_lintegral_iteratedFDeriv` along linear coordinates `ℝⁿ ≃ E`, which
-carry the Lebesgue measure to a multiple of `μ`. -/
+/-- *The Sobolev inequality in the critical case $`W^{n,1} \subseteq L^{\infty}`, for an additive
+Haar measure.* On a finite-dimensional real normed space {lean}`E` of dimension $`n` with an
+additive Haar measure {lean}`μ`, there is a constant $`C` such that every compactly supported $`C^n`
+function $`u` satisfies $`\|u\|_{\infty} \le C \|D^nu\|_{L^1}`. This transports
+{name}`HasCompactSupport.eNorm_le_lintegral_iteratedFDeriv` along linear coordinates
+$`\mathbb{R}^n \simeq E`, which carry the Lebesgue measure to a multiple of {lean}`μ`. -/
 theorem exists_eLpNorm_top_le_mul_eLpNorm_iteratedFDeriv_finrank :
     ∃ C : ℝ≥0, ∀ u : E → F, ContDiff ℝ (finrank ℝ E) u → HasCompactSupport u →
       eLpNorm u ∞ μ ≤ C * eLpNorm (iteratedFDeriv ℝ (finrank ℝ E) u) 1 μ := by
@@ -470,17 +483,17 @@ namespace TauCeti
 open MeasureTheory Module
 open scoped ENNReal NNReal
 
-/-- The constant `C(d, p)` of the **Gagliardo–Nirenberg–Sobolev inequality**
-`‖u‖_{p⋆} ≤ C(d, p) ‖Du‖_p`, `1 / p⋆ = 1 / p - 1 / d`, `1 ≤ p < d`, on a `d`-dimensional real
-inner product space with its Lebesgue measure
-(`TauCeti.eLpNorm_le_sobolevConst_mul_eLpNorm_fderiv`). It depends on the dimension `d` and the
-exponent `p` alone; it is Mathlib's constant `MeasureTheory.eLpNormLESNormFDerivOfEqInnerConst`
-for `EuclideanSpace ℝ (Fin d)`. -/
+/-- The constant $`C(d, p)` of the *Gagliardo–Nirenberg–Sobolev inequality*
+$`\|u\|_{p^\star} \le C(d, p) \|Du\|_p`, $`1 / p^\star = 1 / p - 1 / d`, $`1 \le p < d`, on a
+{lean}`d`-dimensional real inner product space with its Lebesgue measure
+({forward}`TauCeti.eLpNorm_le_sobolevConst_mul_eLpNorm_fderiv`). It depends on the dimension
+{lean}`d` and the exponent {lean}`p` alone; it is Mathlib's constant
+{name}`MeasureTheory.eLpNormLESNormFDerivOfEqInnerConst` for {lean}`EuclideanSpace ℝ (Fin d)`. -/
 noncomputable def sobolevConst (d : ℕ) (p : ℝ) : ℝ≥0 :=
   eLpNormLESNormFDerivOfEqInnerConst (volume : Measure (EuclideanSpace ℝ (Fin d))) p
 
-/-- `TauCeti.sobolevConst d p` is Mathlib's Gagliardo–Nirenberg–Sobolev constant for the
-`d`-dimensional Euclidean space. -/
+/-- {lean}`TauCeti.sobolevConst d p` is Mathlib's Gagliardo–Nirenberg–Sobolev constant for the
+{lean}`d`-dimensional Euclidean space. -/
 theorem sobolevConst_def (d : ℕ) (p : ℝ) :
     sobolevConst d p =
       eLpNormLESNormFDerivOfEqInnerConst (volume : Measure (EuclideanSpace ℝ (Fin d))) p :=
@@ -489,18 +502,21 @@ theorem sobolevConst_def (d : ℕ) (p : ℝ) :
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The Gagliardo–Nirenberg–Sobolev inequality with a dimensional constant.** Let `E` be a real
-inner product space of dimension `d > 0` with its Lebesgue measure, `1 ≤ p` and
-`1 / p⋆ = 1 / p - 1 / d`. A compactly supported `C¹` map `u` from `E` to a real inner product space
-satisfies `‖u‖_{p⋆} ≤ C(d, p) ‖Du‖_p`, where `C(d, p) = TauCeti.sobolevConst d p` depends on `d`
-and `p` alone. Here `‖Du‖_p` is the `Lᵖ` norm of the pointwise operator norm of the derivative
-`Du(x) : E →L[ℝ] F`; since the operator norm is at most the Hilbert–Schmidt norm, the same bound
-holds with the Hilbert–Schmidt norm of `Du` on the right. Since `1 / p⋆ ≥ 0`, the exponent relation
-forces `p ≤ d`; the genuine range is the subcritical one `p < d`, and at `p = d` it forces
-`p⋆ = 0`, where the inequality is trivial. The exponent and regularity hypotheses are those of
-Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner`, which is stated for any
-finite-dimensional normed space with an additive Haar measure and a constant depending on both;
-this version is restricted to real inner product spaces with their canonical measure `volume`. -/
+/-- *The Gagliardo–Nirenberg–Sobolev inequality with a dimensional constant.* Let {lean}`E` be a
+real inner product space of dimension $`d > 0` with its Lebesgue measure, $`1 \le p` and
+$`1 / p^\star = 1 / p - 1 / d`. A compactly supported $`C^1` map {lean}`u` from {lean}`E` to a real
+inner product space satisfies $`\|u\|_{p^\star} \le C(d, p) \|Du\|_p`, where $`C(d, p)`, which is
+{name}`TauCeti.sobolevConst` applied to $`d` and {lean}`p`, depends on $`d` and {lean}`p` alone.
+Here $`\|Du\|_p` is the $`L^p` norm of the pointwise operator norm of the derivative $`Du(x)`, a
+continuous $`\mathbb{R}`-linear map from {lean}`E` to {lean}`F`; since the operator norm is at most
+the Hilbert–Schmidt norm, the same bound holds with the Hilbert–Schmidt norm of $`Du` on the right.
+Since $`1 / p^\star \ge 0`, the exponent relation forces $`p \le d`; the genuine range is the
+subcritical one $`p < d`, and at $`p = d` it forces $`p^\star = 0`, where the inequality is trivial.
+The exponent and regularity hypotheses are those of Mathlib's
+{name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner`, which is stated for any
+finite-dimensional normed space with an additive Haar measure and a constant depending on both; this
+version is restricted to real inner product spaces with their canonical measure
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`. -/
 theorem eLpNorm_le_sobolevConst_mul_eLpNorm_fderiv {u : E → F} (hu : ContDiff ℝ 1 u)
     (h2u : HasCompactSupport u) {p p' : ℝ≥0} (hp : 1 ≤ p) (hn : 0 < finrank ℝ E)
     (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (finrank ℝ E : ℝ)⁻¹) :

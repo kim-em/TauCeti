@@ -16,60 +16,66 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.Reproducing
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial vectors in the Fock model
 
-For signs `ε : ι → ℤˣ` and a complex polynomial `P` in variables indexed by `ι`, the function
-`v_P(x) = P(ζ(x)) e(x)`, with `ζ` the holomorphic coordinates and `e` the Gaussian, is a vector of
-the Fock space `𝓕(ε)`. The map
-`P ↦ v_P` is injective, and the Heisenberg operators differentiate polynomial vectors into
-polynomial vectors: `t ↦ ϱ(t x) v_P` (`t ∈ ℝ`) is differentiable at `0` in `𝓕(ε)` with derivative
-`v_{D_x P}`, where `D_x = ∑ i, (x i • A_i - conj (x i * ε i) • B_i)` and `A_i`, `B_i` are the
-raising and lowering operators (`X_i` and `∂_i` for `ε i = 1`, `-∂_i` and `X_i` for `ε i = -1`).
+For signs $`\varepsilon : \iota \to \mathbb{Z}^x` and a complex polynomial $`P` in variables indexed
+by $`\iota`, the function $`v_P(x) = P(\zeta(x)) e(x)`, with $`\zeta` the holomorphic coordinates
+and $`e` the Gaussian, is a vector of the Fock space $`\mathcal{F}(\varepsilon)`. The map
+$`P \mapsto v_P` is injective, and the Heisenberg operators differentiate polynomial vectors into
+polynomial vectors: $`t \mapsto \varrho(t x) v_P` ($`t \in \mathbb{R}`) is differentiable at $`0` in
+$`\mathcal{F}(\varepsilon)` with derivative $`v_{D_x P}`, where
+`D_x = ∑ i, (x i • A_i - conj (x i * ε i) • B_i)` and $`A_i`, $`B_i` are the raising and lowering
+operators ($`X_i` and `∂_i` for $`\varepsilon i = 1`, `-∂_i` and $`X_i` for $`\varepsilon i = -1`).
 
-The proof shows both statements together, by induction on `P`. If `u = v_P` lies in `𝓕(ε)`, then
-`ϱ(t x) u = ∫ (ϱ(t x) u)(y) • ϱ(y) e dy` (superposition), and `(ϱ(t x) u)(y)` is
-`e(y) P(ζ(y) - t ζ(x)) exp (t S(x, y) - t² |x|² / 2)` with `S(x, y) = ∑ i, conj (ζ(x) i) ζ(y) i`.
-Its `t`-derivative is bounded by `K exp (k ‖y‖) |e(y)|` for `|t| < 1`, which is integrable, so the
-integral may be differentiated under the integral sign in `𝓕(ε)`; evaluating at points identifies
-the derivative with `v_{D_x P}`, which therefore lies in `𝓕(ε)`. Taking `x = ζ(eᵢ)` and
-`x = ζ(I eᵢ)` gives `v_{Xᵢ P}`.
+The proof shows both statements together, by induction on $`P`. If $`u = v_P` lies in
+$`\mathcal{F}(\varepsilon)`, then `ϱ(t x) u = ∫ (ϱ(t x) u)(y) • ϱ(y) e dy` (superposition), and
+$`(\varrho(t x) u)(y)` is `e(y) P(ζ(y) - t ζ(x)) exp (t S(x, y) - t² |x|² / 2)` with
+`S(x, y) = ∑ i, conj (ζ(x) i) ζ(y) i`. Its $`t`-derivative is bounded by $`K \exp (k \|y\|) |e(y)|`
+for $`|t| < 1`, which is integrable, so the integral may be differentiated under the integral sign
+in $`\mathcal{F}(\varepsilon)`; evaluating at points identifies the derivative with $`v_{D_x P}`,
+which therefore lies in $`\mathcal{F}(\varepsilon)`. Taking $`x = \zeta(e_i)` and
+$`x = \zeta(I e_i)` gives $`v_{X_i P}`.
 
 ## Main definitions
 
-* `TauCeti.Fock.raiseOp`, `TauCeti.Fock.lowerOp`, `TauCeti.Fock.heisenbergDeriv`: `A_i`, `B_i` and
-  `D_x`.
-* `TauCeti.Fock.polyVector`: the linear map `P ↦ v_P`.
+* {forward}`TauCeti.Fock.raiseOp`, {forward}`TauCeti.Fock.lowerOp`,
+  {forward}`TauCeti.Fock.heisenbergDeriv`: $`A_i`, $`B_i` and $`D_x`.
+* {forward}`TauCeti.Fock.polyVector`: the linear map $`P \mapsto v_P`.
 
 ## Main results
 
-* `TauCeti.Fock.polyVector_apply`, `TauCeti.Fock.polyVector_injective`: `v_P(x) = P(ζ(x)) e(x)`,
-  and `P ↦ v_P` is injective.
-* `TauCeti.Fock.raiseOp_eq_oscRaise`, `TauCeti.Fock.lowerOp_eq_oscLower`: `A_i` and `B_i` are the
-  oscillator operators `R i` and `L i` with the variables of sign `1` as the even ones.
-* `TauCeti.Fock.hasDerivAt_heisenbergRep_polyVector`: the Heisenberg operators differentiate
-  `v_P` into `v_{D_x P}`.
-* `TauCeti.Fock.integrable_exp_mul_norm_gaussian`: the exponential bound behind the domination,
-  which together with the polynomial growth bound
-  `MvPolynomial.norm_eval_le_l1Norm_mul_max_one_pow` controls the integrand.
+* {forward}`TauCeti.Fock.polyVector_apply`, {forward}`TauCeti.Fock.polyVector_injective`:
+  $`v_P(x) = P(\zeta(x)) e(x)`, and $`P \mapsto v_P` is injective.
+* {forward}`TauCeti.Fock.raiseOp_eq_oscRaise`, {forward}`TauCeti.Fock.lowerOp_eq_oscLower`: $`A_i`
+  and $`B_i` are the oscillator operators `R i` and `L i` with the variables of sign $`1` as the
+  even ones.
+* {forward}`TauCeti.Fock.hasDerivAt_heisenbergRep_polyVector`: the Heisenberg operators
+  differentiate $`v_P` into $`v_{D_x P}`.
+* {forward}`TauCeti.Fock.integrable_exp_mul_norm_gaussian`: the exponential bound behind the
+  domination, which together with the polynomial growth bound
+  {name}`MvPolynomial.norm_eval_le_l1Norm_mul_max_one_pow` controls the integrand.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
 PBC), file `src/Lib/Weil/Fock/Basic.lean` (`New.Fock.raiseOp`, `New.Fock.lowerOp`,
 `New.Fock.heisenbergDeriv`, `New.Fock.exists_norm_eval_le_exp` (here the polynomial growth bound
-`MvPolynomial.norm_eval_le_l1Norm_mul_max_one_pow`),
+{name}`MvPolynomial.norm_eval_le_l1Norm_mul_max_one_pow`),
 `New.Fock.integrable_exp_mul_realVac`, `New.Fock.exists_hasDerivAt_realHeisenbergOp`,
 `New.Fock.polyVector`, `New.Fock.polyVector_injective`, `New.Fock.hasDerivAt_realHeisenbergOp`).
 The source differentiates in a complex parameter with Cauchy estimates; here the derivative is
-bounded directly and Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` is used.
+bounded directly and Mathlib's {name}`hasDerivAt_integral_of_dominated_loc_of_deriv_le` is used.
 
 ## References
 
 * V. Bargmann, *On a Hilbert space of analytic functions and an associated integral transform,
   part I*, Comm. Pure Appl. Math. 14 (1961), 187–214.
-* G. B. Folland, *Harmonic analysis in phase space*, Ann. of Math. Stud. 122 (1989), Chapter 1.
+* G. B. Folland, _Harmonic analysis in phase space_, Ann. of Math. Stud. 122 (1989), Chapter 1.
 -/
 
 public noncomputable section
@@ -84,14 +90,14 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 /-! ### Raising and lowering operators -/
 
 variable (ε) in
-/-- The raising operator `A_i` on polynomials: multiplication by `X i` if `ε i = 1`, and `-∂_i`
-if `ε i = -1`. -/
+/-- The raising operator $`A_i` on polynomials: multiplication by `X i` if {lean}`ε i = 1`, and
+`-∂_i` if {lean}`ε i = -1`. -/
 def raiseOp (i : ι) : MvPolynomial ι ℂ →ₗ[ℂ] MvPolynomial ι ℂ :=
   if ε i = 1 then LinearMap.mulLeft ℂ (X i) else -(pderiv i).toLinearMap
 
 variable (ε) in
-/-- The lowering operator `B_i` on polynomials: `∂_i` if `ε i = 1`, and multiplication by `X i`
-if `ε i = -1`. -/
+/-- The lowering operator $`B_i` on polynomials: `∂_i` if {lean}`ε i = 1`, and multiplication by
+`X i` if {lean}`ε i = -1`. -/
 def lowerOp (i : ι) : MvPolynomial ι ℂ →ₗ[ℂ] MvPolynomial ι ℂ :=
   if ε i = 1 then (pderiv i).toLinearMap else LinearMap.mulLeft ℂ (X i)
 
@@ -120,8 +126,8 @@ theorem lowerOp_apply_of_eq_neg_one {i : ι} (h : ε i = -1) (P : MvPolynomial �
   simp [lowerOp, h]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- The raising operator `A_i` of the Fock model is the oscillator operator `R i` for the
-variables of sign `1` as the even ones. -/
+/-- The raising operator $`A_i` of the Fock model is the oscillator operator `R i` for the
+variables of sign $`1` as the even ones. -/
 theorem raiseOp_eq_oscRaise (i : ι) : raiseOp ε i = oscRaise ℂ (fun j ↦ ε j = 1) i := by
   refine LinearMap.ext fun P ↦ ?_
   rcases Int.units_eq_one_or (ε i) with hi | hi
@@ -129,8 +135,8 @@ theorem raiseOp_eq_oscRaise (i : ι) : raiseOp ε i = oscRaise ℂ (fun j ↦ ε
   · simp [hi, oscRaise_apply_of_neg (p := fun j ↦ ε j = 1) (by simp [hi] : ¬ε i = 1)]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- The lowering operator `B_i` of the Fock model is the oscillator operator `L i` for the
-variables of sign `1` as the even ones. -/
+/-- The lowering operator $`B_i` of the Fock model is the oscillator operator `L i` for the
+variables of sign $`1` as the even ones. -/
 theorem lowerOp_eq_oscLower (i : ι) : lowerOp ε i = oscLower ℂ (fun j ↦ ε j = 1) i := by
   refine LinearMap.ext fun P ↦ ?_
   rcases Int.units_eq_one_or (ε i) with hi | hi
@@ -139,7 +145,8 @@ theorem lowerOp_eq_oscLower (i : ι) : lowerOp ε i = oscLower ℂ (fun j ↦ ε
 
 variable (ε) in
 /-- The derivative `D_x = ∑ i, (x i • A_i - conj (x i * ε i) • B_i)` of the Heisenberg operators
-along `x` on polynomial vectors (`TauCeti.Fock.hasDerivAt_heisenbergRep_polyVector`). -/
+along {lean}`x` on polynomial vectors ({forward}`TauCeti.Fock.hasDerivAt_heisenbergRep_polyVector`).
+-/
 def heisenbergDeriv (x : ι → ℂ) : MvPolynomial ι ℂ →ₗ[ℂ] MvPolynomial ι ℂ :=
   ∑ i, (x i • raiseOp ε i - conj (x i * ((ε i : ℤ) : ℂ)) • lowerOp ε i)
 
@@ -157,7 +164,8 @@ theorem heisenbergDeriv_single (j : ι) (c : ℂ) :
   simp
 
 omit [DecidableEq ι] in
-/-- The value of `D_v P` at `l`: `(∑ i, conj (ζ(v) i) * l i) P(l) - ∑ i, ζ(v) i (∂_i P)(l)`. -/
+/-- The value of $`D_v P` at {lean}`l`: `(∑ i, conj (ζ(v) i) * l i) P(l) - ∑ i, ζ(v) i (∂_i P)(l)`.
+-/
 theorem eval_heisenbergDeriv (v l : ι → ℂ) (P : MvPolynomial ι ℂ) :
     eval l (heisenbergDeriv ε v P) =
       (∑ i, conj (holomorphicCoord ε v i) * l i) * eval l P -
@@ -170,7 +178,7 @@ theorem eval_heisenbergDeriv (v l : ι → ℂ) (P : MvPolynomial ι ℂ) :
 /-! ### Growth estimates -/
 
 omit [DecidableEq ι] in
-/-- For every real `C`, the function `exp (C ‖x‖) |e(x)|` is integrable. -/
+/-- For every real {name}`C`, the function $`\exp (C \|x\|) |e(x)|` is integrable. -/
 theorem integrable_exp_mul_norm_gaussian (C : ℝ) :
     Integrable (fun x : ι → ℂ ↦ Real.exp (C * ‖x‖) * ‖gaussian ι x‖) (measure ι) := by
   -- It is at most `exp (C ^ 2)` times the wider Gaussian `exp (-|x|² / 4)`.
@@ -207,7 +215,7 @@ section ExpBounded
 
 omit [DecidableEq ι]
 
-/-- A family `f t y` (`|t| < 1`, `y : ι → ℂ`) is bounded by `K exp (k ‖y‖)`. -/
+/-- A family `f t y` ($`|t| < 1`, $`y : \iota \to \mathbb{C}`) is bounded by $`K \exp (k \|y\|)`. -/
 private def ExpBounded (f : ℝ → (ι → ℂ) → ℂ) : Prop :=
   ∃ K k : ℝ, 0 ≤ K ∧ 0 ≤ k ∧ ∀ t : ℝ, |t| < 1 → ∀ y, ‖f t y‖ ≤ K * Real.exp (k * ‖y‖)
 
@@ -232,7 +240,7 @@ private theorem ExpBounded.mul {f g : ℝ → (ι → ℂ) → ℂ} (hf : ExpBou
   rw [norm_mul, add_mul, Real.exp_add, mul_mul_mul_comm]
   exact mul_le_mul (h₁ t ht y) (h₂ t ht y) (norm_nonneg _) (by positivity)
 
-/-- A polynomial evaluated on the line `ζ(y) - t ζ(v)` is exponentially bounded. -/
+/-- A polynomial evaluated on the line $`\zeta(y) - t \zeta(v)` is exponentially bounded. -/
 private theorem ExpBounded.eval (P : MvPolynomial ι ℂ) (v : ι → ℂ) :
     ExpBounded fun t y ↦ eval (holomorphicCoord ε y - (t : ℂ) • holomorphicCoord ε v) P := by
   have hP := P.l1Norm_nonneg
@@ -288,7 +296,8 @@ private theorem ExpBounded.real_mul (c : ℂ) : ExpBounded (ι := ι) fun t _ �
   exact mul_le_of_le_one_left (norm_nonneg _) ht.le
 
 variable (ε) in
-/-- The `t`-derivative of `P(ζ(y) - t ζ(v))` times the Gaussian factor `phaseFactor ε v t y`. -/
+/-- The {lean}`t`-derivative of $`P(\zeta(y) - t \zeta(v))` times the Gaussian factor
+{lean}`phaseFactor ε v t y`. -/
 private def derivIntegrand (P : MvPolynomial ι ℂ) (v : ι → ℂ) (t : ℝ) (y : ι → ℂ) : ℂ :=
   eval (holomorphicCoord ε y - (t : ℂ) • holomorphicCoord ε v)
       (∑ i, C (-holomorphicCoord ε v i) * pderiv i P) * phaseFactor ε v t y +
@@ -304,7 +313,8 @@ private theorem expBounded_derivIntegrand (P : MvPolynomial ι ℂ) (v : ι → 
   simpa [sub_eq_add_neg] using (ExpBounded.phase (ε := ε) v).add
     ((ExpBounded.real_mul (-∑ i, (‖v i‖ : ℂ) ^ 2)))
 
-/-- The derivative along `t ↦ ζ(y) - t ζ(v)` of `P` times the Gaussian factor. -/
+/-- The derivative along $`t \mapsto \zeta(y) - t \zeta(v)` of {lean}`P` times the Gaussian factor.
+-/
 private theorem hasDerivAt_eval_mul_phaseFactor (P : MvPolynomial ι ℂ) (v y : ι → ℂ) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ eval (holomorphicCoord ε y - (s : ℂ) • holomorphicCoord ε v) P *
       phaseFactor ε v s y) (derivIntegrand ε P v t y) t := by
@@ -333,7 +343,7 @@ private theorem hasDerivAt_eval_mul_phaseFactor (P : MvPolynomial ι ℂ) (v y :
 
 end ExpBounded
 
-/-- The value of a Heisenberg translate of a polynomial vector `u = v_P` at `y`:
+/-- The value of a Heisenberg translate of a polynomial vector $`u = v_P` at {lean}`y`:
 `e(y) P(ζ(y) - t ζ(v)) exp (t S(v, y) - t² |v|² / 2)`. -/
 private theorem heisenbergRep_real_smul_apply {u : FockSpace ε} {P : MvPolynomial ι ℂ}
     (hu : ∀ x, u x = eval (holomorphicCoord ε x) P * gaussian ι x) (v : ι → ℂ) (t : ℝ)
@@ -354,7 +364,7 @@ private theorem heisenbergRep_real_smul_apply {u : FockSpace ε} {P : MvPolynomi
     ← h_exp]
   linear_combination (eval (holomorphicCoord ε y - (t : ℂ) • holomorphicCoord ε v) P) * hk
 
-/-- The pointwise derivative of the Heisenberg translates of `u = v_P`. -/
+/-- The pointwise derivative of the Heisenberg translates of $`u = v_P`. -/
 private theorem hasDerivAt_heisenbergRep_apply {u : FockSpace ε} {P : MvPolynomial ι ℂ}
     (hu : ∀ x, u x = eval (holomorphicCoord ε x) P * gaussian ι x) (v y : ι → ℂ) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ ReproducingModel.heisenbergRep (s • v) u y)
@@ -362,8 +372,8 @@ private theorem hasDerivAt_heisenbergRep_apply {u : FockSpace ε} {P : MvPolynom
   simp_rw [heisenbergRep_real_smul_apply hu]
   exact (hasDerivAt_eval_mul_phaseFactor P v y t).const_mul _
 
-/-- The candidate derivative of `t ↦ ϱ(t v) u` at `0` is a continuous superposition of the
-translates of the vacuum. -/
+/-- The candidate derivative of $`t \mapsto \varrho(t v) u` at $`0` is a continuous superposition of
+the translates of the vacuum. -/
 private theorem continuous_derivIntegrand_smul (P : MvPolynomial ι ℂ) (v : ι → ℂ) :
     Continuous fun y ↦ (gaussian ι y * derivIntegrand ε P v 0 y) •
       ReproducingModel.heisenbergRep y (ReproducingModel.vacuum : FockSpace ε) := by
@@ -374,9 +384,9 @@ private theorem continuous_derivIntegrand_smul (P : MvPolynomial ι ℂ) (v : ι
   simp only [derivIntegrand, phaseFactor]
   fun_prop
 
-/-- **The derivative of the Heisenberg operators on a polynomial vector.** If `u = v_P`, then
-`t ↦ ϱ(t v) u` is differentiable at `0` in the Fock space, with derivative the function
-`v_{D_v P}`. -/
+/-- *The derivative of the Heisenberg operators on a polynomial vector.* If $`u = v_P`, then
+$`t \mapsto \varrho(t v) u` is differentiable at $`0` in the Fock space, with derivative the
+function $`v_{D_v P}`. -/
 private theorem exists_hasDerivAt_heisenbergRep {u : FockSpace ε} {P : MvPolynomial ι ℂ}
     (hu : ∀ x, u x = eval (holomorphicCoord ε x) P * gaussian ι x) (v : ι → ℂ) :
     ∃ D : FockSpace ε, HasDerivAt (fun t : ℝ ↦ ReproducingModel.heisenbergRep (t • v) u) D 0 ∧
@@ -420,9 +430,9 @@ private theorem exists_hasDerivAt_heisenbergRep {u : FockSpace ε} {P : MvPolyno
         ≤ ‖gaussian ι y‖ * (K * Real.exp (k * ‖y‖)) * ‖vac‖ := by gcongr; exact h_bound t ht y
       _ = K * (Real.exp (k * ‖y‖) * ‖gaussian ι y‖) * ‖vac‖ := by ring
 
-/-- Every polynomial `P` gives a vector `v_P(x) = P(ζ(x)) e(x)` of the Fock space: the constants
-are multiples of the vacuum, and `v_{X_i P}` is a combination of derivatives of Heisenberg
-translates of `v_P`. -/
+/-- Every polynomial {lean}`P` gives a vector $`v_P(x) = P(\zeta(x)) e(x)` of the Fock space: the
+constants are multiples of the vacuum, and $`v_{X_i P}` is a combination of derivatives of
+Heisenberg translates of $`v_P`. -/
 private theorem exists_polyVector (P : MvPolynomial ι ℂ) :
     ∃ u : FockSpace ε, ∀ x, u x = eval (holomorphicCoord ε x) P * gaussian ι x := by
   induction P using MvPolynomial.induction_on with
@@ -445,8 +455,8 @@ private theorem exists_polyVector (P : MvPolynomial ι ℂ) :
       gaussian ι x - (1 / 2) * eval (holomorphicCoord ε x) (pderiv i P) * gaussian ι x) * I_sq
 
 variable (ε) in
-/-- The *polynomial vectors*: the linear map `P ↦ v_P` to the Fock space, with
-`v_P(x) = P(ζ(x)) e(x)` (`TauCeti.Fock.polyVector_apply`). -/
+/-- The _polynomial vectors_: the linear map $`P \mapsto v_P` to the Fock space, with
+$`v_P(x) = P(\zeta(x)) e(x)` ({forward}`TauCeti.Fock.polyVector_apply`). -/
 def polyVector : MvPolynomial ι ℂ →ₗ[ℂ] FockSpace ε where
   toFun P := (exists_polyVector P).choose
   map_add' P Q := ReproducingModel.ext fun x ↦ by
@@ -456,7 +466,7 @@ def polyVector : MvPolynomial ι ℂ →ₗ[ℂ] FockSpace ε where
     rw [ReproducingModel.smul_apply, (exists_polyVector (c • P)).choose_spec,
       (exists_polyVector P).choose_spec, RingHom.id_apply, smul_eval, mul_assoc]
 
-/-- `v_P(x) = P(ζ(x)) e(x)`. -/
+/-- $`v_P(x) = P(\zeta(x)) e(x)`. -/
 @[simp]
 theorem polyVector_apply (P : MvPolynomial ι ℂ) (x : ι → ℂ) :
     polyVector ε P x = eval (holomorphicCoord ε x) P * gaussian ι x :=
@@ -466,14 +476,14 @@ theorem polyVector_apply (P : MvPolynomial ι ℂ) (x : ι → ℂ) :
 theorem polyVector_one : polyVector ε 1 = ReproducingModel.vacuum :=
   ReproducingModel.ext fun x ↦ by simp
 
-/-- `P ↦ v_P` is injective. -/
+/-- $`P \mapsto v_P` is injective. -/
 theorem polyVector_injective : Function.Injective (polyVector ε) := by
   refine fun P Q h ↦ MvPolynomial.funext fun x ↦ ?_
   have := congr($h (holomorphicCoord ε x))
   simpa [polyVector_apply] using this
 
-/-- **Heisenberg derivatives of polynomial vectors**: `t ↦ ϱ(t x) v_P` (`t ∈ ℝ`) is
-differentiable at `0` in the Fock space, with derivative `v_{D_x P}`. -/
+/-- *Heisenberg derivatives of polynomial vectors*: $`t \mapsto \varrho(t x) v_P`
+($`t \in \mathbb{R}`) is differentiable at $`0` in the Fock space, with derivative $`v_{D_x P}`. -/
 theorem hasDerivAt_heisenbergRep_polyVector (v : ι → ℂ) (P : MvPolynomial ι ℂ) :
     HasDerivAt (fun t : ℝ ↦ ReproducingModel.heisenbergRep (t • v) (polyVector ε P))
       (polyVector ε (heisenbergDeriv ε v P)) 0 := by

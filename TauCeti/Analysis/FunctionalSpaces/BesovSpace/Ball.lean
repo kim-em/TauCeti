@@ -10,41 +10,45 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstruction from pieces with spectra in dyadic balls
 
-Let `0 < s`, `R : ℝ` and `1 ≤ p, q ≤ ∞`. Suppose that `fⱼ ∈ Lᵖ`, `j ≥ 0`, has Fourier transform
-vanishing outside the dyadic ball `‖ξ‖ ≤ 2^j R`, and that `2^{js} ‖fⱼ‖_p ≤ aⱼ` for some
-`a ∈ ℓ^q`. Then the series `∑ⱼ fⱼ` converges in the tempered distributions to an element of the
-inhomogeneous Besov space `B^s_{p,q}`, with
+Let $`0 < s`, $`R : \mathbb{R}` and $`1 \le p, q \le \infty`. Suppose that $`f_j \in L^p`,
+$`j \ge 0`, has Fourier transform vanishing outside the dyadic ball $`\|\xi\| \le 2^j R`, and that
+$`2^{js} \|f_j\|_p \le a_j` for some $`a \in \mathcal{l}^q`. Then the series $`\sum_j f_j` converges
+in the tempered distributions to an element of the inhomogeneous Besov space $`B^s_{p,q}`, with
 
-`‖∑ⱼ fⱼ‖_{B^s_{p,q}} ≤ C ‖a‖_{ℓ^q}`,
+$`\|\sum_j f_j\|_{B^s_{p,q}} \le C \|a\|_{\ell^q}`,
 
-where `C` depends only on the bump function, `s` and `R`, not on `p` or `q`
-(`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_ball`; Bahouri–Chemin–Danchin,
+where $`C` depends only on the bump function, $`s` and $`R`, not on $`p` or $`q`
+({forward}`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_ball`; Bahouri–Chemin–Danchin,
 Lemma 2.84).
 
 This is the summation step behind Bony's remainder estimate: the remainder
-`∑_{|j - k| ≤ 1} Δⱼ f · Δₖ g` is a series of pieces with spectra in dyadic balls. For pieces with
-spectra in dyadic annuli the same conclusion holds for every `s`
-(`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`).
+$`\sum_{|j - k| \le 1} \Delta_j f \cdot \Delta_k g` is a series of pieces with spectra in dyadic
+balls. For pieces with spectra in dyadic annuli the same conclusion holds for every $`s`
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Annulus")}`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`).
 
 ## The argument
 
-A piece `fⱼ` has no block `Δₖ fⱼ` with `k ≥ j + N`, for some `N` depending only on the bump
-function and `R`
-(`TemperedDistribution.exists_littlewoodPaleyBlock_eq_zero_of_isVanishingOn_compl_closedBall`),
-but it may meet every block of lower index. So the block `Δₖ ∑ⱼ fⱼ` involves the whole tail
-`j > k - N`. Since `s > 0`, the pieces decay geometrically in `Lᵖ`, so the series converges
-absolutely in `Lᵖ`, and along the tail the weights `2^{(k - j)s}` decay geometrically too. Splitting
-each block at `j = k` bounds `2^{ks} ‖Δₖ ∑ⱼ fⱼ‖_p` by a window sum of `a` below `k` plus a
-geometric tail sum of `a` above it (`TauCeti.two_rpow_mul_norm_tsum_le`), and both have `ℓ^q` norm
-controlled by `‖a‖` (`lp.exists_eq_sum_Ico_sub_add_and_norm_le`,
-`lp.exists_forall_hasSum_pow_smul_add_and_norm_le`).
+A piece $`f_j` has no block $`\Delta_k f_j` with $`k \ge j + N`, for some $`N` depending only on the
+bump function and $`R`
+({name}`TemperedDistribution.exists_littlewoodPaleyBlock_eq_zero_of_isVanishingOn_compl_closedBall`),
+but it may meet every block of lower index. So the block $`\Delta_k \sum_j f_j` involves the whole
+tail $`j > k - N`. Since $`s > 0`, the pieces decay geometrically in $`L^p`, so the series converges
+absolutely in $`L^p`, and along the tail the weights $`2^{(k - j)s}` decay geometrically too.
+Splitting each block at $`j = k` bounds $`2^{ks} \|\Delta_k \sum_j f_j\|_p` by a window sum of $`a`
+below $`k` plus a geometric tail sum of $`a` above it ({name}`TauCeti.two_rpow_mul_norm_tsum_le`),
+and both have $`\mathcal{l}^q` norm controlled by $`\|a\|`
+({name}`lp.exists_eq_sum_Ico_sub_add_and_norm_le`,
+{name}`lp.exists_forall_hasSum_pow_smul_add_and_norm_le`).
 
-The positivity of `s` is needed: the pieces `fⱼ = Δ₀ u` for every `j`, with `u` a fixed nonzero
-function, satisfy the hypotheses for `s = 0`, `q = ∞` and their sum diverges.
+The positivity of $`s` is needed: the pieces $`f_j = \Delta_0 u` for every $`j`, with $`u` a fixed
+nonzero function, satisfy the hypotheses for $`s = 0`, $`q = \infty` and their sum diverges.
 
 ## References
 
@@ -65,11 +69,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {φ : ContDiffBump (0 : E)} {s : ℝ}
 
 variable (φ) in
-/-- **Series with spectra in dyadic balls.** For `0 < s` and `R` there is `C ≥ 0`, depending only
-on `φ`, `s` and `R`, with the following property for all `1 ≤ p, q ≤ ∞`. Let `fⱼ ∈ Lᵖ` have
-Fourier transforms vanishing outside the ball `‖ξ‖ ≤ 2^j R`, and let `a ∈ ℓ^q` bound their weighted
-norms, `2^{js} ‖fⱼ‖_p ≤ aⱼ`. Then `∑ⱼ fⱼ` converges in the tempered distributions to an element
-`v` of `B^s_{p,q}` with `‖v‖ ≤ C ‖a‖` (Bahouri, Chemin and Danchin, Lemma 2.84). -/
+/-- *Series with spectra in dyadic balls.* For $`0 < s` and {lean}`R` there is $`C \ge 0`, depending
+only on {lean}`φ`, {lean}`s` and {lean}`R`, with the following property for all
+$`1 \le p, q \le \infty`. Let $`f_j \in L^p` have Fourier transforms vanishing outside the ball
+$`\|\xi\| \le 2^j R`, and let $`a \in \mathcal{l}^q` bound their weighted norms,
+$`2^{js} \|f_j\|_p \le a_j`. Then $`\sum_j f_j` converges in the tempered distributions to an
+element $`v` of $`B^s_{p,q}` with $`\|v\| \le C \|a\|` (Bahouri, Chemin and Danchin, Lemma 2.84). -/
 theorem exists_hasSum_toDistr_and_norm_le_of_ball (hs : 0 < s) (R : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
       (f : ℕ → Lp F p (volume : Measure E)) (a : lp (fun _ : ℕ ↦ ℝ) q),

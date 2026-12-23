@@ -9,6 +9,8 @@ public import TauCeti.Analysis.GradientFlow.MaximalSlope.Basic
 import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Topology.Instances.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Limits of curves of maximal slope
 
@@ -16,7 +18,7 @@ The Sandier–Serfaty argument passes the energy-dissipation inequality to a lim
 well-prepared initial energies and lower bounds for the energy, action and upper gradients.
 Here all curves take values in one pseudometric space and converge pointwise on a compact
 time interval. Lower semicontinuity of the action supplies the action bound, and its finite
-lower limit implies absolute continuity of the limiting curve for every exponent `p > 1`.
+lower limit implies absolute continuity of the limiting curve for every exponent $`p > 1`.
 Fatou's lemma supplies the upper-gradient integral bound from an almost-everywhere slope
 bound. If the limiting upper gradient is strong, the endpoint dissipation inequality
 implies that the limit is a curve of maximal slope on the whole interval.
@@ -48,7 +50,7 @@ variable {X ι : Type*} [PseudoMetricSpace X] {l : Filter ι}
   {u : ℝ → X} {us : ι → ℝ → X} {g : X → ℝ≥0∞} {gs : ι → X → ℝ≥0∞}
 
 omit [l.NeBot] in
-/-- **Lower semicontinuity of dissipation.** Pointwise convergence of curves, eventually
+/-- *Lower semicontinuity of dissipation.* Pointwise convergence of curves, eventually
 absolutely continuous, and an almost-everywhere lower bound on the upper gradients give a
 lower bound on the limiting dissipation. No absolute continuity of the limit is assumed. -/
 theorem dissipation_le_liminf (hp : 1 < p) (hq : 0 < q)
@@ -100,8 +102,8 @@ theorem dissipation_le_liminf (hp : 1 < p) (hq : 0 < q)
     _ = _ := by rw [hdiv p (zero_lt_one.trans hp), hdiv q hq]
     _ ≤ _ := ENNReal.le_liminf_add _ _
 
-/-- **The Sandier–Serfaty limit argument on a fixed carrier.** Let the approximating curves
-eventually be curves of maximal slope and converge pointwise on `[a,b]`, with initial
+/-- *The Sandier–Serfaty limit argument on a fixed carrier.* Let the approximating curves
+eventually be curves of maximal slope and converge pointwise on $`[a,b]`, with initial
 energies converging to the limiting initial energy, a lower bound on the terminal energy,
 and an almost-everywhere lower bound on the upper gradients. If the limiting upper gradient
 is strong, the limit is a curve of maximal slope. Absolute continuity of the limit follows
@@ -165,7 +167,7 @@ theorem isCurveOfMaximalSlope_of_tendsto {φ : X → EReal} {φs : ι → X → 
     (dissipation_le_liminf hpq.lt hpq.symm.pos hAC hlim hgs hslope)
 
 omit [l.NeBot] [l.IsCountablyGenerated] in
-/-- **Convergence of energy and dissipation.** For a limiting curve of maximal slope with
+/-- *Convergence of energy and dissipation.* For a limiting curve of maximal slope with
 a strong upper gradient, well-prepared initial energies and lower bounds on the terminal
 energy and dissipation force convergence of both quantities, provided the approximating
 curves are eventually curves of maximal slope. This applies to any interval on which the

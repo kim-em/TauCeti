@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Green.Division.Grid
 
+set_option doc.verso true
+
 /-!
 # Divisions with a hole and with disconnected components
 

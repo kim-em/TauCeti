@@ -9,49 +9,56 @@ public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Basic
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Embedding
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power singularities in the Hölder–Zygmund spaces of negative order
 
-Let `φ` be a smooth bump function on a real inner product space `E` of finite dimension `n`, with
-inhomogeneous Littlewood–Paley blocks `Δⱼ`, and let `0 ≤ a < n`. A function `u` with a power
-singularity of order `a`,
+Let $`\varphi` be a smooth bump function on a real inner product space $`E` of finite dimension
+$`n`, with inhomogeneous Littlewood–Paley blocks $`\Delta_j`, and let $`0 \le a < n`. A function
+$`u` with a power singularity of order $`a`,
 
-`‖u x‖ ≤ C ‖x‖ ^ (-a)` almost everywhere,
+$`\|u x\| \le C \|x\|^{-a}` almost everywhere,
 
-lies in the Hölder–Zygmund space `𝒞^{-a} = B^{-a}_{∞,∞}` as soon as it lies in some `Lᵖ`, with
-`‖u‖_{𝒞^{-a}} ≤ K C` for a constant `K` depending only on `φ` and `a`
-(`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_norm_le_rpow`). The function `‖x‖ ^ (-a)`
-cut off at infinity is the model case. The exponent `-a` is the one dictated by scaling: the
-power is homogeneous of degree `-a`, and the block `Δⱼ` sees it at the scale `2^{-j}`.
+lies in the Hölder–Zygmund space $`\mathcal{C}^{-a} = B^{-a}_{\infty,\infty}` as soon as it lies in
+some $`L^p`, with $`\|u\|_{\mathcal{C}^{-a}} \le K C` for a constant $`K` depending only on
+$`\varphi` and $`a` ({forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_norm_le_rpow`).
+The function $`\|x\|^{-a}` cut off at infinity is the model case. The exponent $`-a` is the one
+dictated by scaling: the power is homogeneous of degree $`-a`, and the block $`\Delta_j` sees it at
+the scale $`2^{-j}`.
 
-The argument needs no cancellation. The block `Δⱼ u` is the convolution of `u` with the kernel
-`𝓕⁻ ψⱼ` (`TemperedDistribution.ae_eq_convolution_of_littlewoodPaleyBlock_eq`), so
-`‖Δⱼ u (x)‖ ≤ C ∫ ‖x - t‖ ^ (-a) ‖𝓕⁻ ψⱼ t‖ dt`. Since `𝓕⁻ ψ_{j+1}` is the dilate
-`2^{jn} 𝓕⁻ ψ₁ (2^j ·)` (`ContDiffBump.fourierInv_inhomogeneousLittlewoodPaley_succ_apply`), the
-change of variables `t ↦ 2^j t` turns this potential into `2^{ja}` times a potential of `𝓕⁻ ψ₁`,
-and the potential of a bounded integrable kernel against `‖x - t‖ ^ (-a)` is bounded uniformly in
-the pole `x` (`TauCeti.integrable_norm_sub_rpow_mul_norm_and_integral_le`). So
-`2^{-ja} ‖Δⱼ u‖_∞ ≤ K C` for every `j`.
+The argument needs no cancellation. The block $`\Delta_j u` is the convolution of $`u` with the
+kernel $`\mathcal{F}^- \psi_j`
+({name}`TemperedDistribution.ae_eq_convolution_of_littlewoodPaleyBlock_eq`), so
+$`\|\Delta_j u(x)\| \le C \int \|x - t\|^{-a} \|\mathcal{F}^- \psi_j(t)\| \, dt`. Since
+$`\mathcal{F}^- \psi_{j+1}` is the dilate $`2^{jn} \mathcal{F}^- \psi_1 (2^j \cdot)`
+({name}`ContDiffBump.fourierInv_inhomogeneousLittlewoodPaley_succ_apply`), the change of variables
+$`t \mapsto 2^j t` turns this potential into $`2^{ja}` times a potential of $`\mathcal{F}^- \psi_1`,
+and the potential of a bounded integrable kernel against $`\|x - t\|^{-a}` is bounded uniformly in
+the pole $`x` ({name}`TauCeti.integrable_norm_sub_rpow_mul_norm_and_integral_le`). So
+$`2^{-ja} \|\Delta_j u\|_{\infty} \le K C` for every $`j`.
 
 ## Products of negative regularity
 
-The product theorem `𝒞^α × 𝒞^β → 𝒞^α`, `α < 0 < β`, needs `α + β > 0`. At `α + β = -n` the
-pointwise product of two functions of these classes need not be locally integrable. With `n = 1`,
-the function `|x| ^ (-1/2)` cut off at infinity lies in `𝒞^{-1/2}`, while its square `|x|⁻¹` is not
+The product theorem $`\mathcal{C}^{\alpha} \times \mathcal{C}^{\beta} \to \mathcal{C}^{\alpha}`,
+$`\alpha < 0 < \beta`, needs $`\alpha + \beta > 0`. At $`\alpha + \beta = -n` the pointwise product
+of two functions of these classes need not be locally integrable. With $`n = 1`, the function
+$`|x|^{-1/2}` cut off at infinity lies in $`\mathcal{C}^{-1/2}`, while its square $`|x|^{-1}` is not
 integrable on any neighbourhood of the origin, so the pointwise product does not define a
-distribution by integration. In every dimension the function `‖x‖ ^ (-n/2)` cut off outside the
-unit ball lies in `𝒞^{-n/2}` and its square `‖x‖ ^ (-n)` is not locally integrable
-(`TauCeti.BesovSpace.exists_memBesov_and_not_locallyIntegrable_mul_self`).
+distribution by integration. In every dimension the function $`\|x\|^{-n/2}` cut off outside the
+unit ball lies in $`\mathcal{C}^{-n/2}` and its square $`\|x\|^{-n}` is not locally integrable
+({forward}`TauCeti.BesovSpace.exists_memBesov_and_not_locallyIntegrable_mul_self`).
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_norm_le_rpow`: an `Lᵖ` function bounded by
-  `C ‖x‖ ^ (-a)` is an element of `𝒞^{-a}` of norm at most `K C`.
-* `MeasureTheory.Lp.memBesov_of_norm_le_rpow`: the same as a membership statement, which holds for
-  every `a ≥ 0`.
-* `TauCeti.BesovSpace.exists_memBesov_and_not_locallyIntegrable_mul_self`:
-  `‖x‖ ^ (-n/2)` cut off outside the unit ball lies in `𝒞^{-n/2}`, and its square is not locally
+* {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_norm_le_rpow`: an $`L^p` function
+  bounded by $`C \|x\|^{-a}` is an element of $`\mathcal{C}^{-a}` of norm at most $`K C`.
+* {forward}`MeasureTheory.Lp.memBesov_of_norm_le_rpow`: the same as a membership statement, which
+  holds for every $`a \ge 0`.
+* {forward}`TauCeti.BesovSpace.exists_memBesov_and_not_locallyIntegrable_mul_self`: $`\|x\|^{-n/2}`
+  cut off outside the unit ball lies in $`\mathcal{C}^{-n/2}`, and its square is not locally
   integrable.
 
 ## References
@@ -73,8 +80,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace TauCeti.BesovSpace
 
-/-- Each dyadic kernel `𝓕⁻ ψⱼ` is a Schwartz function, hence integrable and bounded, so for
-`0 ≤ a < n` its potentials `∫ ‖x - t‖ ^ (-a) ‖𝓕⁻ ψⱼ t‖ dt` are bounded uniformly in the pole `x`. -/
+/-- Each dyadic kernel $`\mathcal{F}^- \psi_j` is a Schwartz function, hence integrable and bounded,
+so for $`0 \le a < n` its potentials $`\int \|x - t\|^{-a} \|\mathcal{F}^- \psi_j(t)\| \, dt` are
+bounded uniformly in the pole $`x`. -/
 private theorem exists_forall_integrable_and_integral_norm_sub_rpow_mul_norm_fourierInv_le
     (φ : ContDiffBump (0 : E)) {a : ℝ} (ha₀ : 0 ≤ a) (ha : a < finrank ℝ E) (j : ℕ) :
     ∃ M : ℝ, ∀ x : E,
@@ -89,9 +97,10 @@ private theorem exists_forall_integrable_and_integral_norm_sub_rpow_mul_norm_fou
   exact ⟨_, fun x ↦ hκ ▸ TauCeti.integrable_norm_sub_rpow_mul_norm_and_integral_le
     κ.integrable hA' (neg_nonpos.2 ha₀) (neg_lt_neg ha) x⟩
 
-/-- **The potentials of the dyadic kernels against a power singularity.** For `0 ≤ a < n`, the
-dimension, there is `M` such that for every `j` and every pole `x` the function
-`t ↦ ‖x - t‖ ^ (-a) ‖𝓕⁻ ψⱼ t‖` is integrable with integral at most `2^{ja} M`. -/
+/-- *The potentials of the dyadic kernels against a power singularity.* For $`0 \le a < n`, the
+dimension, there is $`M` such that for every $`j` and every pole $`x` the function
+$`t \mapsto \|x - t\|^{-a} \|\mathcal{F}^- \psi_j t\|` is integrable with integral at most
+$`2^{ja} M`. -/
 private theorem exists_integrable_and_integral_norm_sub_rpow_mul_norm_fourierInv_le
     (φ : ContDiffBump (0 : E)) {a : ℝ} (ha₀ : 0 ≤ a) (ha : a < finrank ℝ E) :
     ∃ M : ℝ, ∀ (j : ℕ) (x : E),
@@ -143,10 +152,10 @@ private theorem exists_integrable_and_integral_norm_sub_rpow_mul_norm_fourierInv
         · exact one_le_two
         · nlinarith
 
-/-- **Functions with a power singularity lie in `𝒞^{-a}`.** Let `0 ≤ a < n`, the dimension. There
-is `K`, depending only on `φ` and `a`, such that every `u ∈ Lᵖ`, `1 ≤ p ≤ ∞`, with
-`‖u x‖ ≤ C ‖x‖ ^ (-a)` almost everywhere is an element of the Hölder–Zygmund space
-`𝒞^{-a} = B^{-a}_{∞,∞}` of norm at most `K C`. -/
+/-- *Functions with a power singularity lie in $`\mathcal{C}^{-a}`.* Let $`0 \le a < n`, the
+dimension. There is $`K`, depending only on {lean}`φ` and {lean}`a`, such that every $`u \in L^p`,
+$`1 \le p \le \infty`, with $`\|u x\| \le C \|x\|^{-a}` almost everywhere is an element of the
+Hölder–Zygmund space $`\mathcal{C}^{-a} = B^{-a}_{\infty,\infty}` of norm at most $`K C`. -/
 theorem exists_toDistr_eq_and_norm_le_of_norm_le_rpow (φ : ContDiffBump (0 : E)) {a : ℝ}
     (ha₀ : 0 ≤ a) (ha : a < finrank ℝ E) :
     ∃ K : ℝ, ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : Lp F p (volume : Measure E)) {C : ℝ},
@@ -203,10 +212,11 @@ theorem exists_toDistr_eq_and_norm_le_of_norm_le_rpow (φ : ContDiffBump (0 : E)
 
 end TauCeti.BesovSpace
 
-/-- **Functions with a power singularity lie in `𝒞^{-a}`.** Let `0 ≤ a`. An `Lᵖ` function `u`,
-`1 ≤ p ≤ ∞`, with `‖u x‖ ≤ C ‖x‖ ^ (-a)` almost everywhere lies in the Hölder–Zygmund space
-`𝒞^{-a} = B^{-a}_{∞,∞}`. For `a` at least the dimension `n` the bound is not needed, since
-`Lᵖ ⊆ B^{-n/p}_{∞,∞} ⊆ 𝒞^{-a}`. -/
+/-- *Functions with a power singularity lie in $`\mathcal{C}^{-a}`.* Let $`0 \le a`. An $`L^p`
+function {lean}`u`, $`1 \le p \le \infty`, with $`\|u x\| \le C \|x\|^{-a}` almost everywhere lies
+in the Hölder–Zygmund space $`\mathcal{C}^{-a} = B^{-a}_{\infty,\infty}`. For {lean}`a` at least the
+dimension $`n` the bound is not needed, since
+$`L^p \subseteq B^{-n/p}_{\infty,\infty} \subseteq \mathcal{C}^{-a}`. -/
 theorem MeasureTheory.Lp.memBesov_of_norm_le_rpow (φ : ContDiffBump (0 : E)) {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (u : Lp F p (volume : Measure E)) {a C : ℝ} (ha₀ : 0 ≤ a)
     (hu : ∀ᵐ x ∂volume, ‖u x‖ ≤ C * ‖x‖ ^ (-a)) :
@@ -228,11 +238,12 @@ theorem MeasureTheory.Lp.memBesov_of_norm_le_rpow (φ : ContDiffBump (0 : E)) {p
 
 namespace TauCeti.BesovSpace
 
-/-- **A square that is not locally integrable at total regularity `-n`.** In dimension `n ≥ 1`,
-the function `‖x‖ ^ (-n/2)` cut off outside the unit ball is an integrable function `u` lying in
-`𝒞^{-n/2}`, whose pointwise square `‖x‖ ^ (-n)` is not locally integrable. So for `α + β = -n` the
-pointwise product of elements of `𝒞^α` and `𝒞^β` need not be locally integrable. On the line this
-is `|x| ^ (-1/2) ∈ 𝒞^{-1/2}`, with square `|x|⁻¹`. -/
+/-- *A square that is not locally integrable at total regularity $`-n`.* In dimension $`n \ge 1`,
+the function $`\|x\|^{-n/2}` cut off outside the unit ball is an integrable function $`u` lying in
+$`\mathcal{C}^{-n/2}`, whose pointwise square $`\|x\|^{-n}` is not locally integrable. So for
+$`\alpha + \beta = -n` the pointwise product of elements of $`\mathcal{C}^{\alpha}` and
+$`\mathcal{C}^{\beta}` need not be locally integrable. On the line this is
+$`|x|^{-1/2} \in \mathcal{C}^{-1/2}`, with square $`|x|^{-1}`. -/
 theorem exists_memBesov_and_not_locallyIntegrable_mul_self
     [Nontrivial E] (φ : ContDiffBump (0 : E)) :
     ∃ u : Lp ℂ 1 (volume : Measure E),

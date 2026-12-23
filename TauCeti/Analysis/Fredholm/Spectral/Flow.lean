@@ -12,109 +12,124 @@ import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Algebra.Indicator
 import TauCeti.Topology.LocallyConstant.Preconnected
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral flow of a path of self-adjoint Fredholm operators
 
-Let `A : ℝ → (H →L[𝕜] H)` be a continuous path of self-adjoint Fredholm operators on a real or
-complex Hilbert space `H`, over an interval `[a, b]`. Its **spectral flow** is the net number of
-eigenvalues of `A t` that cross `0` from negative to positive as `t` runs from `a` to `b`. This file
-constructs it following Phillips.
+Let $`A`, a map from $`\mathbb{R}` to the continuous $`\Bbbk`-linear operators on $`H`, be a
+continuous path of self-adjoint Fredholm operators on a real or complex Hilbert space $`H`, over an
+interval $`[a, b]`. Its *spectral flow* is the net number of eigenvalues of $`A(t)` that cross $`0`
+from negative to positive as $`t` runs from $`a` to $`b`. This file constructs it following
+Phillips.
 
-**Local counts.** A number `c > 0` is a *spectral cut* of `A` on a set `s` of times
-(`TauCeti.IsSpectralCutOn`) if for every `u ∈ s` neither `-c` nor `c` is in the spectrum of `A u`
-and the spectral projection of `A u` for `[-c, c]` has finite rank. Then the spectrum of `A u`
-meets `[-c, c]` in finitely many eigenvalues of finite multiplicity, and
-`TauCeti.spectralCount c (A u)`, the rank of the spectral projection for `[0, c]`, counts those in
-`[0, c]`. Along an interval `[s, t]` with a cut `c`, the change
-`spectralCount c (A t) - spectralCount c (A s)` is the net number of eigenvalues crossing `0`
-upwards: none cross `±c`. It does not depend on the cut
-(`TauCeti.IsSpectralCutOn.spectralCount_sub_spectralCount_eq`): for cuts `c' ≤ c`, the counts differ
-by the rank of the spectral projection for `(c', c]`, whose frontier avoids every spectrum along
-`[s, t]`, so this rank is constant. Near a self-adjoint Fredholm operator there is a cut
-(`IsSelfAdjoint.exists_pos_eventually_finrank_range_cfc_indicator_Icc_eq_of_isFredholm`), so every
-time has a neighbourhood with a cut (`TauCeti.exists_isSpectralCutOn_ball_inter`).
+*Local counts.* A number $`c > 0` is a _spectral cut_ of $`A` on a set $`s` of times
+({forward}`TauCeti.IsSpectralCutOn`) if for every $`u \in s` neither $`-c` nor $`c` is in the
+spectrum of $`A(u)` and the spectral projection of $`A(u)` for $`[-c, c]` has finite rank. Then the
+spectrum of $`A(u)` meets $`[-c, c]` in finitely many eigenvalues of finite multiplicity, and
+$`\operatorname{spectralCount}(c, A(u))` ({forward}`TauCeti.spectralCount`), the rank of the
+spectral projection for $`[0, c]`, counts those in $`[0, c]`. Along an interval $`[s, t]` with a
+cut $`c`, the change
+$`\operatorname{spectralCount}(c, A(t)) - \operatorname{spectralCount}(c, A(s))` is the net number
+of eigenvalues crossing $`0` upwards: none cross $`\pm c`. It does not depend on the cut
+({forward}`TauCeti.IsSpectralCutOn.spectralCount_sub_spectralCount_eq`): for cuts $`c' \le c`, the
+counts differ by the rank of the spectral projection for $`(c', c]`, whose frontier avoids every
+spectrum along $`[s, t]`, so this rank is constant. Near a self-adjoint Fredholm operator there is a
+cut ({name}`IsSelfAdjoint.exists_pos_eventually_finrank_range_cfc_indicator_Icc_eq_of_isFredholm`),
+so every time has a neighbourhood with a cut ({forward}`TauCeti.exists_isSpectralCutOn_ball_inter`).
 
-**Gluing the local counts.** A *spectral flow potential* (`TauCeti.IsSpectralFlowPotential`) is an
-integer function `F` on `[a, b]` whose increment over every subinterval `[s, t]` with a cut `c` is
-`spectralCount c (A t) - spectralCount c (A s)`. Potentials exist
-(`TauCeti.exists_isSpectralFlowPotential`): by the Lebesgue number lemma, all short enough
-subintervals have cuts, and summing the local counts along a fixed grid gives a potential. Two
-potentials differ by a locally constant, hence constant, function on `[a, b]`
-(`TauCeti.IsSpectralFlowPotential.sub_eq_sub`). For `a ≤ b`, the spectral flow
-`TauCeti.spectralFlow A a b` is `F b - F a` for any potential `F`. For `b < a` every function is
-vacuously a potential, and the spectral flow is a junk value.
+*Gluing the local counts.* A _spectral flow potential_ ({forward}`TauCeti.IsSpectralFlowPotential`)
+is an integer function $`F` on $`[a, b]` whose increment over every subinterval $`[s, t]` with a cut
+$`c` is $`\operatorname{spectralCount}(c, A(t)) - \operatorname{spectralCount}(c, A(s))`. Potentials
+exist ({forward}`TauCeti.exists_isSpectralFlowPotential`): by the Lebesgue number lemma, all short
+enough subintervals have cuts, and summing the local counts along a fixed grid gives a potential.
+Two potentials differ by a locally constant, hence constant, function on $`[a, b]`
+({forward}`TauCeti.IsSpectralFlowPotential.sub_eq_sub`). For $`a \le b`, the spectral flow
+{forward}`TauCeti.spectralFlow` of $`A` from $`a` to $`b` is $`F(b) - F(a)` for any potential $`F`.
+For $`b < a` every function is vacuously a potential, and the spectral flow is a junk value.
 
-Phillips' definition is recovered as the partition formula `TauCeti.spectralFlow_eq_sum`: for any
-partition `a = t₀ ≤ t₁ ≤ ⋯ ≤ tₙ = b` with a cut `cₖ` on each `[tₖ, tₖ₊₁]`, the spectral flow is the
-sum of the local counts, whatever the partition and the cuts. Spectral flow is additive under
-concatenation (`TauCeti.spectralFlow_add_adjacent_intervals`). It is unchanged by a continuous
-change of the parameter `φ` with `φ a ≤ φ b`, `SF(A ∘ φ, a, b) = SF(A, φ a, φ b)`
-(`TauCeti.spectralFlow_comp_of_mapsTo`), and changes sign when `φ b ≤ φ a`
-(`TauCeti.spectralFlow_comp_of_mapsTo_of_ge`), in particular when the path is reversed
-(`TauCeti.spectralFlow_comp_neg`). Here `φ` need not be monotone, and only has to map `[a, b]` into
-an interval on which `A` is a continuous path of self-adjoint Fredholm operators: a potential of
-`A` composed with `φ` is a potential of `A ∘ φ`, since by the intermediate value theorem `φ` maps
-each subinterval onto a set containing the interval between its values. More generally, two paths
-with the same potentials have the same spectral flow
-(`TauCeti.spectralFlow_eq_of_isSpectralFlowPotential_iff`); this compares paths on
-different Hilbert spaces, as in `TauCeti.Analysis.Fredholm.Spectral.Conjugation`. The scalar paths
-`t ↦ f t • 1` on a finite-dimensional space are computed in
-`TauCeti.Analysis.Fredholm.Spectral.FiniteDimensional`
-(`TauCeti.spectralFlow_algebraMap_comp`).
+Phillips' definition is recovered as the partition formula {forward}`TauCeti.spectralFlow_eq_sum`:
+for any partition $`a = t_0 \le t_1 \le \cdots \le t_n = b` with a cut $`c_k` on each
+$`[t_k, t_{k+1}]`, the spectral flow is the sum of the local counts, whatever the partition and the
+cuts. Spectral flow is additive under concatenation
+({forward}`TauCeti.spectralFlow_add_adjacent_intervals`). It is unchanged by a continuous change of
+the parameter $`\varphi` with $`\varphi a \le \varphi b`,
+$`\operatorname{SF}(A \circ \varphi, a, b) = \operatorname{SF}(A, \varphi(a), \varphi(b))`
+({forward}`TauCeti.spectralFlow_comp_of_mapsTo`), and changes sign when $`\varphi b \le \varphi a`
+({forward}`TauCeti.spectralFlow_comp_of_mapsTo_of_ge`), in particular when the path is reversed
+({forward}`TauCeti.spectralFlow_comp_neg`). Here $`\varphi` need not be monotone, and only has to
+map $`[a, b]` into an interval on which $`A` is a continuous path of self-adjoint Fredholm
+operators: a potential of $`A` composed with $`\varphi` is a potential of $`A \circ \varphi`, since
+by the intermediate value theorem $`\varphi` maps each subinterval onto a set containing the
+interval between its values. More generally, two paths with the same potentials have the same
+spectral flow ({forward}`TauCeti.spectralFlow_eq_of_isSpectralFlowPotential_iff`); this compares
+paths on different Hilbert spaces, as in
+{module -checked}`TauCeti.Analysis.Fredholm.Spectral.Conjugation`. The scalar paths
+$`t \mapsto f t \cdot 1` on a finite-dimensional space are computed in
+{module -checked}`TauCeti.Analysis.Fredholm.Spectral.FiniteDimensional`
+({name (scope := "TauCeti.Analysis.Fredholm.Spectral.FiniteDimensional")}`TauCeti.spectralFlow_algebraMap_comp`).
 
-**Homotopy invariance.** For a continuous family `G s t` of self-adjoint Fredholm operators on a
-rectangle `[u, v] × [a, b]`, the spectral flow around the boundary of the rectangle vanishes
-(`TauCeti.spectralFlow_add_spectralFlow_eq_add`): the spectral flow along the bottom side `G u`
-and then up the right side `s ↦ G s b` equals that up the left side `s ↦ G s a` and then along the
-top side `G v`. By the Lebesgue number lemma on the rectangle, there is a `δ > 0` such that every
-product of `δ`-balls carries a single cut. On a horizontal strip of height less than `δ`, the
-difference between the potentials of the bottom and top sides, minus the spectral flow of the
-vertical path through `t`, is then locally constant in `t`, so the difference between the two
-horizontal sides is the difference between the two vertical sides. Gluing the strips gives the
-whole rectangle. A path constant on `[a, b]` has no spectral flow
-(`TauCeti.spectralFlow_eq_zero_of_forall_eq`), so the spectral flow is invariant under homotopies
-that fix the endpoints (`TauCeti.spectralFlow_eq_of_homotopy`). Neither has a path of invertible
-operators (`TauCeti.spectralFlow_eq_zero_of_forall_zero_notMem_spectrum`), so the spectral flow is
+*Homotopy invariance.* For a continuous family $`G(s, t)` of self-adjoint Fredholm operators on a
+rectangle $`[u, v] \times [a, b]`, the spectral flow around the boundary of the rectangle vanishes
+({forward}`TauCeti.spectralFlow_add_spectralFlow_eq_add`): the spectral flow along the bottom side
+$`G(u)` and then up the right side $`s \mapsto G s b` equals that up the left side
+$`s \mapsto G s a` and then along the top side $`G(v)`. By the Lebesgue number lemma on the
+rectangle, there is a $`\delta > 0` such that every product of $`\delta`-balls carries a single cut.
+On a horizontal strip of height less than $`\delta`, the difference between the potentials of the
+bottom and top sides, minus the spectral flow of the vertical path through $`t`, is then locally
+constant in $`t`, so the difference between the two horizontal sides is the difference between the
+two vertical sides. Gluing the strips gives the whole rectangle. A path constant on $`[a, b]` has no
+spectral flow ({forward}`TauCeti.spectralFlow_eq_zero_of_forall_eq`), so the spectral flow is
+invariant under homotopies that fix the endpoints ({forward}`TauCeti.spectralFlow_eq_of_homotopy`).
+Neither has a path of invertible operators
+({forward}`TauCeti.spectralFlow_eq_zero_of_forall_zero_notMem_spectrum`), so the spectral flow is
 also invariant under homotopies whose endpoints stay invertible
-(`TauCeti.spectralFlow_eq_of_homotopy_of_zero_notMem_spectrum`).
+({forward}`TauCeti.spectralFlow_eq_of_homotopy_of_zero_notMem_spectrum`).
 
 ## Main definitions
 
-* `TauCeti.IsSpectralCutOn A c s`: `c` is a spectral cut of `A` at every time of `s`.
-* `TauCeti.spectralCount c T`: the rank of the spectral projection of `T` for `[0, c]`.
-* `TauCeti.IsSpectralFlowPotential A a b F`: `F` integrates the local counts on `[a, b]`.
-* `TauCeti.spectralFlow A a b`: the spectral flow of `A` from `a` to `b`.
+* {forward}`TauCeti.IsSpectralCutOn` for $`A`, $`c` and $`s`: $`c` is a spectral cut of $`A` at
+  every time of $`s`.
+* {forward}`TauCeti.spectralCount` for $`c` and $`T`: the rank of the spectral projection of $`T`
+  for $`[0, c]`.
+* {forward}`TauCeti.IsSpectralFlowPotential` for $`A`, $`a`, $`b` and $`F`: $`F` integrates the
+  local counts on $`[a, b]`.
+* {forward}`TauCeti.spectralFlow` of $`A` from $`a` to $`b`: the spectral flow of $`A` from $`a` to
+  $`b`.
 
 ## Main results
 
-* `TauCeti.isSpectralCutOn_of_norm_lt`: a bound above the norms is a spectral cut.
-* `TauCeti.IsSpectralCutOn.spectralCount_sub_spectralCount_eq`: the local count does not depend on
-  the cut.
-* `TauCeti.exists_isSpectralCutOn_ball_inter_lt`: small spectral cuts exist locally.
-* `TauCeti.exists_isSpectralFlowPotential`, `TauCeti.IsSpectralFlowPotential.sub_eq_sub`: existence
-  and uniqueness of potentials.
-* `TauCeti.spectralFlow_eq_sum`: Phillips' partition formula.
-* `TauCeti.spectralFlow_eq_of_isSpectralCutOn`: the spectral flow over an interval with a single
-  cut.
-* `TauCeti.spectralFlow_eq_of_isSpectralFlowPotential_iff`: paths with the same potentials have
-  the same spectral flow.
-* `TauCeti.spectralFlow_eq_of_forall_exists_isSpectralCutOn`: paths whose local counts change
-  alike have the same spectral flow.
-* `TauCeti.spectralFlow_add_adjacent_intervals`: concatenation.
-* `TauCeti.spectralFlow_comp_of_mapsTo`, `TauCeti.spectralFlow_comp_of_mapsTo_of_ge`,
-  `TauCeti.spectralFlow_comp_neg`: reparametrization and reversal.
-* `TauCeti.spectralFlow_add_spectralFlow_eq_add`: the spectral flow around a rectangle vanishes.
-* `TauCeti.spectralFlow_eq_of_homotopy`: homotopy invariance with fixed endpoints.
-* `TauCeti.spectralFlow_eq_of_homotopy_of_zero_notMem_spectrum`: homotopy invariance with
+* {forward}`TauCeti.isSpectralCutOn_of_norm_lt`: a bound above the norms is a spectral cut.
+* {forward}`TauCeti.IsSpectralCutOn.spectralCount_sub_spectralCount_eq`: the local count does not
+  depend on the cut.
+* {forward}`TauCeti.exists_isSpectralCutOn_ball_inter_lt`: small spectral cuts exist locally.
+* {forward}`TauCeti.exists_isSpectralFlowPotential`,
+  {forward}`TauCeti.IsSpectralFlowPotential.sub_eq_sub`: existence and uniqueness of potentials.
+* {forward}`TauCeti.spectralFlow_eq_sum`: Phillips' partition formula.
+* {forward}`TauCeti.spectralFlow_eq_of_isSpectralCutOn`: the spectral flow over an interval with a
+  single cut.
+* {forward}`TauCeti.spectralFlow_eq_of_isSpectralFlowPotential_iff`: paths with the same potentials
+  have the same spectral flow.
+* {forward}`TauCeti.spectralFlow_eq_of_forall_exists_isSpectralCutOn`: paths whose local counts
+  change alike have the same spectral flow.
+* {forward}`TauCeti.spectralFlow_add_adjacent_intervals`: concatenation.
+* {forward}`TauCeti.spectralFlow_comp_of_mapsTo`,
+  {forward}`TauCeti.spectralFlow_comp_of_mapsTo_of_ge`, {forward}`TauCeti.spectralFlow_comp_neg`:
+  reparametrization and reversal.
+* {forward}`TauCeti.spectralFlow_add_spectralFlow_eq_add`: the spectral flow around a rectangle
+  vanishes.
+* {forward}`TauCeti.spectralFlow_eq_of_homotopy`: homotopy invariance with fixed endpoints.
+* {forward}`TauCeti.spectralFlow_eq_of_homotopy_of_zero_notMem_spectrum`: homotopy invariance with
   invertible endpoints.
 
 ## References
 
-* J. Phillips, *Self-adjoint Fredholm operators and spectral flow*, Canad. Math. Bull. **39**
+* J. Phillips, _Self-adjoint Fredholm operators and spectral flow_, Canad. Math. Bull. *39*
   (1996), 460--467.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33.
 -/
 
 public section
@@ -128,26 +143,26 @@ namespace TauCeti
 
 /-! ### Spectral cuts and local counts -/
 
-/-- `c` is a **spectral cut** of the family `A` on the set `s` of parameters, typically the times
-of a path: `c > 0`, and for every `u ∈ s` neither `-c` nor `c` is in the spectrum of `A u`, and the
-spectral projection of `A u` for `[-c, c]` has finite rank. -/
+/-- {lean}`c` is a *spectral cut* of the family {lean}`A` on the set {lean}`s` of parameters,
+typically the times of a path: $`c > 0`, and for every $`u \in s` neither $`-c` nor {lean}`c` is in
+the spectrum of $`A(u)`, and the spectral projection of $`A(u)` for $`[-c, c]` has finite rank. -/
 def IsSpectralCutOn {α : Type*} (A : α → H →L[𝕜] H) (c : ℝ) (s : Set α) : Prop :=
   0 < c ∧ ∀ u ∈ s, -c ∉ spectrum ℝ (A u) ∧ c ∉ spectrum ℝ (A u) ∧
     FiniteDimensional 𝕜 (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A u)).range
 
-/-- The number of eigenvalues of `T` in `[0, c]`, counted with multiplicity: the rank of the
-spectral projection of `T` for `[0, c]`. When `c` is a spectral cut of `T`, the indicator of
-`[0, c]` is continuous on the spectrum and this rank is finite. -/
+/-- The number of eigenvalues of {lean}`T` in $`[0, c]`, counted with multiplicity: the rank of the
+spectral projection of {lean}`T` for $`[0, c]`. When {lean}`c` is a spectral cut of {lean}`T`, the
+indicator of $`[0, c]` is continuous on the spectrum and this rank is finite. -/
 noncomputable def spectralCount (c : ℝ) (T : H →L[𝕜] H) : ℕ :=
   Module.finrank 𝕜 (cfc ((Icc 0 c).indicator (1 : ℝ → ℝ)) T).range
 
-/-- Unfolds `TauCeti.spectralCount` to the rank of the spectral projection for `[0, c]`. -/
+/-- Unfolds {name}`TauCeti.spectralCount` to the rank of the spectral projection for $`[0, c]`. -/
 theorem spectralCount_def (c : ℝ) (T : H →L[𝕜] H) :
     spectralCount c T = Module.finrank 𝕜 (cfc ((Icc 0 c).indicator (1 : ℝ → ℝ)) T).range :=
   (rfl)
 
-/-- The number of eigenvalues in `[0, c]` of the scalar operator `x • 1` is the dimension of `H`
-if `x ∈ [0, c]`, and `0` otherwise. -/
+/-- The number of eigenvalues in $`[0, c]` of the scalar operator $`x \cdot 1` is the dimension of
+{lean}`H` if $`x \in [0, c]`, and $`0` otherwise. -/
 @[simp]
 theorem spectralCount_algebraMap (c x : ℝ) :
     spectralCount c (algebraMap ℝ (H →L[𝕜] H) x) =
@@ -169,14 +184,15 @@ section General
 
 variable {α : Type*} {A : α → H →L[𝕜] H} {c : ℝ} {s t : Set α}
 
-/-- Unfolds `TauCeti.IsSpectralCutOn`. -/
+/-- Unfolds {name}`TauCeti.IsSpectralCutOn`. -/
 theorem isSpectralCutOn_iff : IsSpectralCutOn A c s ↔ 0 < c ∧ ∀ u ∈ s,
     -c ∉ spectrum ℝ (A u) ∧ c ∉ spectrum ℝ (A u) ∧
       FiniteDimensional 𝕜 (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A u)).range :=
   Iff.rfl
 
-/-- A positive `c` strictly above the norms of `A` on `s` is a spectral cut on `s`, provided the
-spectral projections for `[-c, c]` have finite rank: then `±c` lie outside every spectrum. -/
+/-- A positive {lean}`c` strictly above the norms of {lean}`A` on {lean}`s` is a spectral cut on
+{lean}`s`, provided the spectral projections for $`[-c, c]` have finite rank: then $`\pm c` lie
+outside every spectrum. -/
 theorem isSpectralCutOn_of_norm_lt (hc : 0 < c) (h : ∀ u ∈ s, ‖A u‖ < c)
     (hfin : ∀ u ∈ s,
       FiniteDimensional 𝕜 (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A u)).range) :
@@ -195,17 +211,18 @@ theorem isSpectralCutOn_of_norm_lt (hc : 0 < c) (h : ∀ u ∈ s, ‖A u‖ < c)
 /-- A spectral cut is positive. -/
 theorem IsSpectralCutOn.pos (h : IsSpectralCutOn A c s) : 0 < c := h.1
 
-/-- At a parameter of a spectral cut `c`, `-c` is not in the spectrum. -/
+/-- At a parameter of a spectral cut {lean}`c`, $`-c` is not in the spectrum. -/
 theorem IsSpectralCutOn.neg_notMem_spectrum (h : IsSpectralCutOn A c s) {u : α} (hu : u ∈ s) :
     -c ∉ spectrum ℝ (A u) :=
   (h.2 u hu).1
 
-/-- At a parameter of a spectral cut `c`, `c` is not in the spectrum. -/
+/-- At a parameter of a spectral cut {lean}`c`, {lean}`c` is not in the spectrum. -/
 theorem IsSpectralCutOn.notMem_spectrum (h : IsSpectralCutOn A c s) {u : α} (hu : u ∈ s) :
     c ∉ spectrum ℝ (A u) :=
   (h.2 u hu).2.1
 
-/-- At a parameter of a spectral cut `c`, the spectral projection for `[-c, c]` has finite rank. -/
+/-- At a parameter of a spectral cut {lean}`c`, the spectral projection for $`[-c, c]` has finite
+rank. -/
 theorem IsSpectralCutOn.finiteDimensional_range_cfc_indicator_Icc (h : IsSpectralCutOn A c s)
     {u : α} (hu : u ∈ s) :
     FiniteDimensional 𝕜 (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) (A u)).range :=
@@ -215,8 +232,8 @@ theorem IsSpectralCutOn.finiteDimensional_range_cfc_indicator_Icc (h : IsSpectra
 theorem IsSpectralCutOn.mono (h : IsSpectralCutOn A c s) (hts : t ⊆ s) : IsSpectralCutOn A c t :=
   ⟨h.1, fun u hu ↦ h.2 u (hts hu)⟩
 
-/-- A spectral cut of a reparametrized family `A ∘ φ` on `s` is a spectral cut of `A` on every set
-of parameters covered by `φ '' s`. -/
+/-- A spectral cut of a reparametrized family $`A \circ \varphi` on {lean}`s` is a spectral cut of
+{lean}`A` on every set of parameters covered by $`\varphi '' s`. -/
 theorem IsSpectralCutOn.of_comp {β : Type*} {φ : β → α} {s : Set β}
     (h : IsSpectralCutOn (A ∘ φ) c s) (hts : t ⊆ φ '' s) : IsSpectralCutOn A c t := by
   refine ⟨h.1, fun u hu ↦ ?_⟩
@@ -227,37 +244,37 @@ end General
 
 variable {A : ℝ → H →L[𝕜] H} {c : ℝ} {s t : Set ℝ}
 
-/-- `F` is a **spectral flow potential** of the path `A` on `[a, b]`: over every subinterval
-`[s, t]` of `[a, b]` on which `A` has a spectral cut `c`, the increment of `F` is the change of the
-number of eigenvalues in `[0, c]`. -/
+/-- {lean}`F` is a *spectral flow potential* of the path {lean}`A` on $`[a, b]`: over every
+subinterval $`[s, t]` of $`[a, b]` on which {lean}`A` has a spectral cut $`c`, the increment of
+{lean}`F` is the change of the number of eigenvalues in $`[0, c]`. -/
 def IsSpectralFlowPotential (A : ℝ → H →L[𝕜] H) (a b : ℝ) (F : ℝ → ℤ) : Prop :=
   ∀ ⦃s t c : ℝ⦄, a ≤ s → s ≤ t → t ≤ b → IsSpectralCutOn A c (Icc s t) →
     F t - F s = (spectralCount c (A t) : ℤ) - spectralCount c (A s)
 
-/-- Unfolds `TauCeti.IsSpectralFlowPotential`. -/
+/-- Unfolds {name}`TauCeti.IsSpectralFlowPotential`. -/
 theorem isSpectralFlowPotential_iff {a b : ℝ} {F : ℝ → ℤ} :
     IsSpectralFlowPotential A a b F ↔ ∀ ⦃s t c : ℝ⦄, a ≤ s → s ≤ t → t ≤ b →
       IsSpectralCutOn A c (Icc s t) →
         F t - F s = (spectralCount c (A t) : ℤ) - spectralCount c (A s) :=
   Iff.rfl
 
-/-- The increment of a spectral flow potential over a subinterval `[s, t]` with a spectral cut `c`
-is the change of the number of eigenvalues in `[0, c]`. -/
+/-- The increment of a spectral flow potential over a subinterval $`[s, t]` with a spectral cut
+{lean}`c` is the change of the number of eigenvalues in $`[0, c]`. -/
 theorem IsSpectralFlowPotential.sub_eq {a b s t : ℝ} {F : ℝ → ℤ}
     (hF : IsSpectralFlowPotential A a b F) (has : a ≤ s) (hst : s ≤ t) (htb : t ≤ b)
     (hc : IsSpectralCutOn A c (Icc s t)) :
     F t - F s = (spectralCount c (A t) : ℤ) - spectralCount c (A s) :=
   hF has hst htb hc
 
-/-- A spectral flow potential on `[a, b]` is a spectral flow potential on every subinterval. -/
+/-- A spectral flow potential on $`[a, b]` is a spectral flow potential on every subinterval. -/
 theorem IsSpectralFlowPotential.mono {a b a' b' : ℝ} {F : ℝ → ℤ}
     (hF : IsSpectralFlowPotential A a b F) (ha : a ≤ a') (hb : b' ≤ b) :
     IsSpectralFlowPotential A a' b' F :=
   fun _ _ _ hs hst ht hc ↦ hF (ha.trans hs) hst (ht.trans hb) hc
 
-/-- The increment of a spectral flow potential between two times `s` and `t` of `[a, b]`, in
-either order, with a spectral cut `c` on the interval between them, is the change of the number of
-eigenvalues in `[0, c]`. -/
+/-- The increment of a spectral flow potential between two times {lean}`s` and {lean}`t` of
+$`[a, b]`, in either order, with a spectral cut {lean}`c` on the interval between them, is the
+change of the number of eigenvalues in $`[0, c]`. -/
 theorem IsSpectralFlowPotential.sub_eq_of_uIcc {a b s t : ℝ} {F : ℝ → ℤ}
     (hF : IsSpectralFlowPotential A a b F) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
     (hc : IsSpectralCutOn A c (uIcc s t)) :
@@ -267,9 +284,9 @@ theorem IsSpectralFlowPotential.sub_eq_of_uIcc {a b s t : ℝ} {F : ℝ → ℤ}
   · have := hF ht.1 h hs.2 (uIcc_of_ge h ▸ hc)
     linarith
 
-/-- A spectral flow potential `F` of `A` on `[p, q]`, for `φ` continuous on `[a, b]` and mapping it
-into `[p, q]`, gives the spectral flow potential `F ∘ φ` of the reparametrized path `A ∘ φ` on
-`[a, b]`. -/
+/-- A spectral flow potential {lean}`F` of {lean}`A` on $`[p, q]`, for {lean}`φ` continuous on
+$`[a, b]` and mapping it into $`[p, q]`, gives the spectral flow potential $`F \circ \varphi` of the
+reparametrized path $`A \circ \varphi` on $`[a, b]`. -/
 theorem IsSpectralFlowPotential.comp_of_mapsTo {φ : ℝ → ℝ} {a b p q : ℝ} {F : ℝ → ℤ}
     (hF : IsSpectralFlowPotential A p q F) (hφ : ContinuousOn φ (Icc a b))
     (hmaps : MapsTo φ (Icc a b) (Icc p q)) : IsSpectralFlowPotential (A ∘ φ) a b (F ∘ φ) := by
@@ -281,16 +298,16 @@ theorem IsSpectralFlowPotential.comp_of_mapsTo {φ : ℝ → ℝ} {a b p q : ℝ
     (hc.of_comp hivt)
 
 open scoped Classical in
-/-- The **spectral flow** of the path `A` from `a` to `b`: the increment `F b - F a` of a spectral
-flow potential `F` of `A` on `[a, b]`. For `a ≤ b` and a continuous path of self-adjoint Fredholm
-operators on `[a, b]`, potentials exist and all give the same value (`TauCeti.spectralFlow_eq_sub`);
-it is the net number of eigenvalues crossing `0` upwards. Otherwise it is a junk value: in
-particular, for `b < a` every function is vacuously a potential, so the value is arbitrary and need
-not be `-spectralFlow A b a`. -/
+/-- The *spectral flow* of the path {lean}`A` from {lean}`a` to {lean}`b`: the increment
+$`F(b) - F(a)` of a spectral flow potential $`F` of {lean}`A` on $`[a, b]`. For $`a \le b` and a
+continuous path of self-adjoint Fredholm operators on $`[a, b]`, potentials exist and all give the
+same value ({forward}`TauCeti.spectralFlow_eq_sub`); it is the net number of eigenvalues crossing
+$`0` upwards. Otherwise it is a junk value: in particular, for $`b < a` every function is vacuously
+a potential, so the value is arbitrary and need not be {lean}`-spectralFlow A b a`. -/
 noncomputable def spectralFlow (A : ℝ → H →L[𝕜] H) (a b : ℝ) : ℤ :=
   if h : ∃ F, IsSpectralFlowPotential A a b F then h.choose b - h.choose a else 0
 
-/-- The spectral flow from `a` to `b` only depends on the path on `[a, b]`. -/
+/-- The spectral flow from {lean}`a` to {lean}`b` only depends on the path on $`[a, b]`. -/
 theorem spectralFlow_congr {B : ℝ → H →L[𝕜] H} {a b : ℝ} (h : EqOn A B (Icc a b)) :
     spectralFlow A a b = spectralFlow B a b := by
   have key {A B : ℝ → H →L[𝕜] H} (h : EqOn A B (Icc a b)) (F : ℝ → ℤ)
@@ -321,8 +338,8 @@ variable (hS : IsSelfAdjoint S) (hc : 0 ≤ c) (h₁ : -c ∉ spectrum ℝ S) (h
   (hfd : FiniteDimensional 𝕜 (cfc ((Icc (-c) c).indicator (1 : ℝ → ℝ)) S).range)
 include hS hc h₁ h₂ hfd
 
-/-- At a cut `c`, the indicator of `[0, c]` is continuous on the spectrum, since the spectrum
-meets `[-c, c]` in finitely many points. -/
+/-- At a cut {lean}`c`, the indicator of $`[0, c]` is continuous on the spectrum, since the spectrum
+meets $`[-c, c]` in finitely many points. -/
 private theorem continuousOn_indicator_Icc_zero :
     ContinuousOn ((Icc 0 c).indicator (1 : ℝ → ℝ)) (spectrum ℝ S) :=
   Set.Finite.continuousOn_indicator
@@ -331,7 +348,7 @@ private theorem continuousOn_indicator_Icc_zero :
         (disjoint_frontier_Icc h₁ h₂)) hfd)
     (Icc_subset_Icc (by linarith) le_rfl) (disjoint_frontier_Icc h₁ h₂)
 
-/-- At a cut `c`, the spectral projection for `[0, c]` has finite rank. -/
+/-- At a cut {lean}`c`, the spectral projection for $`[0, c]` has finite rank. -/
 private theorem finiteDimensional_range_cfc_indicator_Icc_zero :
     FiniteDimensional 𝕜 (cfc ((Icc 0 c).indicator (1 : ℝ → ℝ)) S).range :=
   Submodule.finiteDimensional_of_le (S.range_cfc_indicator_le_of_subset
@@ -341,25 +358,27 @@ private theorem finiteDimensional_range_cfc_indicator_Icc_zero :
 
 end Single
 
-/-- At a time `u` of a spectral cut `c`, the indicator of `[0, c]` is continuous on the spectrum of
-the self-adjoint operator `A u`. -/
+/-- At a time {lean}`u` of a spectral cut {lean}`c`, the indicator of $`[0, c]` is continuous on the
+spectrum of the self-adjoint operator {lean}`A u`. -/
 theorem IsSpectralCutOn.continuousOn_indicator_Icc_zero (h : IsSpectralCutOn A c s) {u : ℝ}
     (hu : u ∈ s) (hsa : IsSelfAdjoint (A u)) :
     ContinuousOn ((Icc 0 c).indicator (1 : ℝ → ℝ)) (spectrum ℝ (A u)) :=
   TauCeti.continuousOn_indicator_Icc_zero hsa h.pos.le (h.neg_notMem_spectrum hu)
     (h.notMem_spectrum hu) (h.finiteDimensional_range_cfc_indicator_Icc hu)
 
-/-- At a time `u` of a spectral cut `c`, the spectral projection of the self-adjoint operator `A u`
-for `[0, c]` has finite rank, so `TauCeti.spectralCount c (A u)` is a genuine count. -/
+/-- At a time {lean}`u` of a spectral cut {lean}`c`, the spectral projection of the self-adjoint
+operator {lean}`A u` for $`[0, c]` has finite rank, so {lean}`TauCeti.spectralCount c (A u)` is a
+genuine count. -/
 theorem IsSpectralCutOn.finiteDimensional_range_cfc_indicator_Icc_zero (h : IsSpectralCutOn A c s)
     {u : ℝ} (hu : u ∈ s) (hsa : IsSelfAdjoint (A u)) :
     FiniteDimensional 𝕜 (cfc ((Icc 0 c).indicator (1 : ℝ → ℝ)) (A u)).range :=
   TauCeti.finiteDimensional_range_cfc_indicator_Icc_zero hsa h.pos.le (h.neg_notMem_spectrum hu)
     (h.notMem_spectrum hu) (h.finiteDimensional_range_cfc_indicator_Icc hu)
 
-/-- At a time `u` of a spectral cut `c`, and for `c < d` with `d` not in the spectrum of the
-self-adjoint operator `A u`, the rank of the spectral projection for `[0, d]`, if finite, is the
-count of eigenvalues in `[0, c]` plus the rank of the spectral projection for `(c, d]`. -/
+/-- At a time {lean}`u` of a spectral cut {lean}`c`, and for $`c < d` with {lean}`d` not in the
+spectrum of the self-adjoint operator {lean}`A u`, the rank of the spectral projection for
+$`[0, d]`, if finite, is the count of eigenvalues in $`[0, c]` plus the rank of the spectral
+projection for $`(c, d]`. -/
 theorem IsSpectralCutOn.finrank_range_cfc_indicator_Icc_eq_add (h : IsSpectralCutOn A c s)
     {u d : ℝ} (hu : u ∈ s) (hsa : IsSelfAdjoint (A u)) (hcd : c < d)
     (hd : d ∉ spectrum ℝ (A u))
@@ -383,9 +402,9 @@ theorem IsSpectralCutOn.finrank_range_cfc_indicator_Icc_eq_add (h : IsSpectralCu
   rw [spectralCount_def, ← Icc_union_Ioc_eq_Icc h.pos.le hcd.le]
   exact (A u).finrank_range_cfc_indicator_union hdisj h₀ hcont
 
-/-- **The local count does not depend on the cut.** If `c` and `c'` are spectral cuts of a
-continuous path of self-adjoint operators on `[s, t]`, the changes of the counts of eigenvalues in
-`[0, c]` and in `[0, c']` from `s` to `t` agree. -/
+/-- *The local count does not depend on the cut.* If {lean}`c` and {lean}`c'` are spectral cuts of a
+continuous path of self-adjoint operators on $`[s, t]`, the changes of the counts of eigenvalues in
+$`[0, c]` and in $`[0, c']` from {lean}`s` to {lean}`t` agree. -/
 theorem IsSpectralCutOn.spectralCount_sub_spectralCount_eq {s t c c' : ℝ} (hst : s ≤ t)
     (hA : ContinuousOn A (Icc s t)) (hsa : ∀ u ∈ Icc s t, IsSelfAdjoint (A u))
     (hc : IsSpectralCutOn A c (Icc s t)) (hc' : IsSpectralCutOn A c' (Icc s t)) :
@@ -409,9 +428,9 @@ theorem IsSpectralCutOn.spectralCount_sub_spectralCount_eq {s t c c' : ℝ} (hst
     linarith
   · rfl
 
-/-- **Small spectral cuts exist locally.** For every `η > 0`, every point `z` of a set `K` of
-parameters, on which a family of self-adjoint Fredholm operators is continuous, has a neighbourhood
-in `K` on which the family has a spectral cut `c < η`. -/
+/-- *Small spectral cuts exist locally.* For every $`\eta > 0`, every point {lean}`z` of a set
+{lean}`K` of parameters, on which a family of self-adjoint Fredholm operators is continuous, has a
+neighbourhood in {lean}`K` on which the family has a spectral cut $`c < \eta`. -/
 theorem exists_isSpectralCutOn_ball_inter_lt {X : Type*} [PseudoMetricSpace X]
     {B : X → H →L[𝕜] H} {K : Set X} {z : X} (hB : ContinuousOn B K)
     (hsa : ∀ x ∈ K, IsSelfAdjoint (B x)) (hF : ∀ x ∈ K, (B x).IsFredholm) (hz : z ∈ K) {η : ℝ}
@@ -423,10 +442,11 @@ theorem exists_isSpectralCutOn_ball_inter_lt {X : Type*} [PseudoMetricSpace X]
   obtain ⟨ε, hε, hball⟩ := nhdsWithin_basis_ball.eventually_iff.1 (hT.eventually hev)
   exact ⟨c, hcη, ε, hε, hc, fun u hu ↦ ⟨(hball hu).1, (hball hu).2.1, (hball hu).2.2.1⟩⟩
 
-/-- **Spectral cuts exist locally.** Every point `z` of a set `K` of parameters, on which a family
-of self-adjoint Fredholm operators is continuous, has a neighbourhood in `K` on which the family has
-a spectral cut. For instance, every time of a continuous path of self-adjoint Fredholm operators on
-`[a, b]` has a neighbourhood in `[a, b]` on which the path has a spectral cut. -/
+/-- *Spectral cuts exist locally.* Every point {lean}`z` of a set {lean}`K` of parameters, on which
+a family of self-adjoint Fredholm operators is continuous, has a neighbourhood in {lean}`K` on which
+the family has a spectral cut. For instance, every time of a continuous path of self-adjoint
+Fredholm operators on $`[a, b]` has a neighbourhood in $`[a, b]` on which the path has a spectral
+cut. -/
 theorem exists_isSpectralCutOn_ball_inter {X : Type*} [PseudoMetricSpace X] {B : X → H →L[𝕜] H}
     {K : Set X} {z : X} (hB : ContinuousOn B K) (hsa : ∀ x ∈ K, IsSelfAdjoint (B x))
     (hF : ∀ x ∈ K, (B x).IsFredholm) (hz : z ∈ K) :
@@ -435,9 +455,9 @@ theorem exists_isSpectralCutOn_ball_inter {X : Type*} [PseudoMetricSpace X] {B :
   ⟨c, h⟩
 
 omit [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)] in
-/-- By the Lebesgue number lemma, if every point of a compact set `K` has a neighbourhood in `K`
-with a spectral cut, then there is a `δ > 0` such that every `δ`-ball about a point of `K` meets
-`K` in a set with a spectral cut. -/
+/-- By the Lebesgue number lemma, if every point of a compact set {lean}`K` has a neighbourhood in
+{lean}`K` with a spectral cut, then there is a $`\delta > 0` such that every $`\delta`-ball about a
+point of {lean}`K` meets {lean}`K` in a set with a spectral cut. -/
 private theorem exists_pos_forall_exists_isSpectralCutOn_ball_inter {X : Type*}
     [PseudoMetricSpace X] {B : X → H →L[𝕜] H} {K : Set X} (hK : IsCompact K)
     (hloc : ∀ z ∈ K, ∃ c, ∃ ε > 0, IsSpectralCutOn B c (ball z ε ∩ K)) :
@@ -451,7 +471,7 @@ private theorem exists_pos_forall_exists_isSpectralCutOn_ball_inter {X : Type*}
 
 omit [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)] in
 /-- By the Lebesgue number lemma, if every time has a neighbourhood with a spectral cut, then all
-short enough subintervals of `[a, b]` have spectral cuts. -/
+short enough subintervals of $`[a, b]` have spectral cuts. -/
 private theorem exists_pos_forall_exists_isSpectralCutOn {a b : ℝ}
     (hloc : ∀ t ∈ Icc a b, ∃ c, ∃ ε > 0, IsSpectralCutOn A c (ball t ε ∩ Icc a b)) :
     ∃ δ > 0, ∀ s t, a ≤ s → s ≤ t → t ≤ b → t - s < δ → ∃ c, IsSpectralCutOn A c (Icc s t) := by
@@ -462,7 +482,7 @@ private theorem exists_pos_forall_exists_isSpectralCutOn {a b : ℝ}
     ⟨Real.Icc_subset_ball (by linarith) (by linarith) hu, has.trans hu.1, hu.2.trans htb⟩⟩
 
 open scoped Classical in
-/-- The change of the count over `[s, t]` for some spectral cut, or `0` if there is none. -/
+/-- The change of the count over $`[s, t]` for some spectral cut, or $`0` if there is none. -/
 private noncomputable def localCount (A : ℝ → H →L[𝕜] H) (s t : ℝ) : ℤ :=
   if h : ∃ c, IsSpectralCutOn A c (Icc s t) then
     (spectralCount h.choose (A t) : ℤ) - spectralCount h.choose (A s)
@@ -492,14 +512,14 @@ private theorem localCount_add {x y z c : ℝ} (hax : a ≤ x) (hxy : x ≤ y) (
 
 end Existence
 
-/-- The grid point `a + ⌊(x - a) / h⌋ h` is at most `x`. -/
+/-- The grid point $`a + \lfloor(x - a) / h\rfloor h` is at most {lean}`x`. -/
 private theorem add_floor_mul_le {a h x : ℝ} (hh : 0 < h) (hax : a ≤ x) :
     a + (⌊(x - a) / h⌋₊ : ℝ) * h ≤ x := by
   have := Nat.floor_le (div_nonneg (sub_nonneg.2 hax) hh.le)
   rw [le_div_iff₀ hh] at this
   linarith
 
-/-- The next grid point `a + (⌊(x - a) / h⌋ + 1) h` exceeds `x`. -/
+/-- The next grid point $`a + (\lfloor(x - a) / h\rfloor + 1) h` exceeds {lean}`x`. -/
 private theorem lt_add_floor_add_one_mul {a h x : ℝ} (hh : 0 < h) :
     x < a + ((⌊(x - a) / h⌋₊ + 1 : ℕ) : ℝ) * h := by
   have := Nat.lt_floor_add_one ((x - a) / h)
@@ -507,7 +527,7 @@ private theorem lt_add_floor_add_one_mul {a h x : ℝ} (hh : 0 < h) :
   push_cast
   linarith
 
-/-- Summing local counts along the grid `a + k h` up to `x`. -/
+/-- Summing local counts along the grid $`a + k h` up to {lean}`x`. -/
 private noncomputable def gridPotential (A : ℝ → H →L[𝕜] H) (a h x : ℝ) : ℤ :=
   ∑ k ∈ Finset.range ⌊(x - a) / h⌋₊,
       localCount A (a + (k : ℝ) * h) (a + ((k + 1 : ℕ) : ℝ) * h) +
@@ -519,8 +539,8 @@ variable {a b : ℝ} (hA : ContinuousOn A (Icc a b)) (hsa : ∀ t ∈ Icc a b, I
   {δ : ℝ} (hcut : ∀ s t, a ≤ s → s ≤ t → t ≤ b → t - s < δ → ∃ c, IsSpectralCutOn A c (Icc s t))
 include hA hsa hcut
 
-/-- Over a subinterval of length at most `h < δ`, the increment of the grid potential is the local
-count. -/
+/-- Over a subinterval of length at most $`h < \delta`, the increment of the grid potential is the
+local count. -/
 private theorem gridPotential_sub_gridPotential {h : ℝ} (hh : 0 < h) (hhδ : h < δ) {s t : ℝ}
     (has : a ≤ s) (hst : s ≤ t) (htb : t ≤ b) (hlen : t - s ≤ h) :
     gridPotential A a h t - gridPotential A a h s = localCount A s t := by
@@ -605,7 +625,7 @@ private theorem exists_isSpectralFlowPotential_of_loc {a b : ℝ} (hA : Continuo
   exact ⟨_, isSpectralFlowPotential_gridPotential hA hsa hcut hδ⟩
 
 omit [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)] in
-/-- Two potentials have the same increment over `[a, b]` when every time has a neighbourhood with a
+/-- Two potentials have the same increment over $`[a, b]` when every time has a neighbourhood with a
 spectral cut: their difference is locally constant on the interval. -/
 private theorem IsSpectralFlowPotential.sub_eq_sub_of_loc {a b : ℝ} {F G : ℝ → ℤ}
     (hF : IsSpectralFlowPotential A a b F) (hG : IsSpectralFlowPotential A a b G) (hab : a ≤ b)
@@ -621,7 +641,7 @@ private theorem IsSpectralFlowPotential.sub_eq_sub_of_loc {a b : ℝ} {F G : ℝ
     linarith) ⟨hab, le_rfl⟩ ⟨le_rfl, hab⟩
   linarith
 
-/-- **Existence of spectral flow potentials** for a continuous path of self-adjoint Fredholm
+/-- *Existence of spectral flow potentials* for a continuous path of self-adjoint Fredholm
 operators. -/
 theorem exists_isSpectralFlowPotential {a b : ℝ} (hA : ContinuousOn A (Icc a b))
     (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t)) (hF : ∀ t ∈ Icc a b, (A t).IsFredholm) :
@@ -629,8 +649,8 @@ theorem exists_isSpectralFlowPotential {a b : ℝ} (hA : ContinuousOn A (Icc a b
   exists_isSpectralFlowPotential_of_loc hA hsa fun _ ht ↦
     exists_isSpectralCutOn_ball_inter hA hsa hF ht
 
-/-- **Uniqueness of spectral flow potentials**: for a continuous path of self-adjoint Fredholm
-operators on `[a, b]`, any two potentials have the same increment over `[a, b]`. -/
+/-- *Uniqueness of spectral flow potentials*: for a continuous path of self-adjoint Fredholm
+operators on $`[a, b]`, any two potentials have the same increment over $`[a, b]`. -/
 theorem IsSpectralFlowPotential.sub_eq_sub {a b : ℝ} {F G : ℝ → ℤ}
     (hFp : IsSpectralFlowPotential A a b F) (hGp : IsSpectralFlowPotential A a b G) (hab : a ≤ b)
     (hA : ContinuousOn A (Icc a b)) (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t))
@@ -660,9 +680,9 @@ variable {K : Type*} [NormedAddCommGroup K] [InnerProductSpace 𝕜 K] [Complete
   [NormedAlgebra ℝ (K →L[𝕜] K)] [IsometricContinuousFunctionalCalculus ℝ (K →L[𝕜] K) IsSelfAdjoint]
 
 omit [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)] in
-/-- **Comparison of spectral flows.** Two paths `A` and `B`, on possibly different Hilbert spaces,
-with the same spectral flow potentials on `[a, b]` have the same spectral flow. No regularity of
-either path is assumed. -/
+/-- *Comparison of spectral flows.* Two paths {lean}`A` and {lean}`B`, on possibly different Hilbert
+spaces, with the same spectral flow potentials on $`[a, b]` have the same spectral flow. No
+regularity of either path is assumed. -/
 theorem spectralFlow_eq_of_isSpectralFlowPotential_iff {B : ℝ → K →L[𝕜] K} {a b : ℝ}
     (h : ∀ F, IsSpectralFlowPotential B a b F ↔ IsSpectralFlowPotential A a b F) :
     spectralFlow B a b = spectralFlow A a b := by
@@ -671,11 +691,11 @@ theorem spectralFlow_eq_of_isSpectralFlowPotential_iff {B : ℝ → K →L[𝕜]
   unfold spectralFlow
   rw [hpot]
 
-/-- **Local comparison of spectral flows.** Two continuous paths `A` and `B` of self-adjoint
-Fredholm operators, on possibly different Hilbert spaces, have the same spectral flow over
-`[a, b]` if near every time `t` they have spectral cuts `c` and `c'` across which their counts of
-eigenvalues change in the same way: for every nearby time `u`, the count of `B` in `[0, c']`
-changes from `t` to `u` as much as the count of `A` in `[0, c]`. -/
+/-- *Local comparison of spectral flows.* Two continuous paths {lean}`A` and {lean}`B` of
+self-adjoint Fredholm operators, on possibly different Hilbert spaces, have the same spectral flow
+over $`[a, b]` if near every time $`t` they have spectral cuts $`c` and $`c'` across which their
+counts of eigenvalues change in the same way: for every nearby time $`u`, the count of {lean}`B` in
+$`[0, c']` changes from $`t` to $`u` as much as the count of {lean}`A` in $`[0, c]`. -/
 theorem spectralFlow_eq_of_forall_exists_isSpectralCutOn [IsScalarTower ℝ 𝕜 (K →L[𝕜] K)]
     {B : ℝ → K →L[𝕜] K} {a b : ℝ} (hab : a ≤ b) (hA : ContinuousOn A (Icc a b))
     (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t))
@@ -702,9 +722,9 @@ theorem spectralFlow_eq_of_forall_exists_isSpectralCutOn [IsScalarTower ℝ 𝕜
 
 end Comparison
 
-/-- **Phillips' partition formula.** For a partition `a = p 0 ≤ p 1 ≤ ⋯ ≤ p n = b` and a spectral
-cut `c k` of `A` on each `[p k, p (k + 1)]`, the spectral flow is the sum of the changes of the
-counts of eigenvalues in `[0, c k]` over the pieces. -/
+/-- *Phillips' partition formula.* For a partition $`a = p 0 \le p 1 \le \cdots \le p n = b` and a
+spectral cut $`c(k)` of {lean}`A` on each $`[p(k), p(k + 1)]`, the spectral flow is the sum of the
+changes of the counts of eigenvalues in $`[0, c(k)]` over the pieces. -/
 theorem spectralFlow_eq_sum {a b : ℝ} (hA : ContinuousOn A (Icc a b))
     (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t)) (hF : ∀ t ∈ Icc a b, (A t).IsFredholm)
     {n : ℕ} {p : ℕ → ℝ} (hp : Monotone p) (hp0 : p 0 = a) (hpn : p n = b) {c : ℕ → ℝ}
@@ -719,8 +739,8 @@ theorem spectralFlow_eq_sum {a b : ℝ} (hA : ContinuousOn A (Icc a b))
   have hk := Finset.mem_range.1 hk
   exact hFp (hp0 ▸ hp (Nat.zero_le k)) (hp k.le_succ) (hpn ▸ hp hk) (hc k hk)
 
-/-- **The spectral flow over an interval with a single cut** `c` is the change of the number of
-eigenvalues in `[0, c]`. No Fredholm hypothesis is needed beyond the cut. -/
+/-- *The spectral flow over an interval with a single cut* {lean}`c` is the change of the number of
+eigenvalues in $`[0, c]`. No Fredholm hypothesis is needed beyond the cut. -/
 theorem spectralFlow_eq_of_isSpectralCutOn {a b c : ℝ} (hab : a ≤ b)
     (hA : ContinuousOn A (Icc a b)) (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t))
     (hc : IsSpectralCutOn A c (Icc a b)) :
@@ -731,8 +751,8 @@ theorem spectralFlow_eq_of_isSpectralCutOn {a b c : ℝ} (hab : a ≤ b)
   rw [spectralFlow_eq_sub_of_loc hab hloc hFp]
   exact hFp le_rfl hab le_rfl hc
 
-/-- **Concatenation.** The spectral flow from `a` to `d` is the spectral flow from `a` to `b` plus
-the spectral flow from `b` to `d`. -/
+/-- *Concatenation.* The spectral flow from {lean}`a` to {lean}`d` is the spectral flow from
+{lean}`a` to {lean}`b` plus the spectral flow from {lean}`b` to {lean}`d`. -/
 theorem spectralFlow_add_adjacent_intervals {a b d : ℝ} (hab : a ≤ b) (hbd : b ≤ d)
     (hA : ContinuousOn A (Icc a d)) (hsa : ∀ t ∈ Icc a d, IsSelfAdjoint (A t))
     (hF : ∀ t ∈ Icc a d, (A t).IsFredholm) :
@@ -749,9 +769,9 @@ theorem spectralFlow_add_adjacent_intervals {a b d : ℝ} (hab : a ≤ b) (hbd :
 
 /-! ### Reparametrization -/
 
-/-- For `φ` continuous on `[a, b]` and mapping it into `[p, q]`, the spectral flow of the
-reparametrized path `A ∘ φ` from `a` to `b` is the increment `F (φ b) - F (φ a)` of a spectral
-flow potential `F` of `A` on `[p, q]`. -/
+/-- For {lean}`φ` continuous on $`[a, b]` and mapping it into $`[p, q]`, the spectral flow of the
+reparametrized path $`A \circ \varphi` from {lean}`a` to {lean}`b` is the increment
+{lean}`F (φ b) - F (φ a)` of a spectral flow potential {lean}`F` of {lean}`A` on $`[p, q]`. -/
 private theorem spectralFlow_comp_eq_sub {φ : ℝ → ℝ} {a b p q : ℝ} {F : ℝ → ℤ} (hab : a ≤ b)
     (hφ : ContinuousOn φ (Icc a b)) (hmaps : MapsTo φ (Icc a b) (Icc p q))
     (hA : ContinuousOn A (Icc p q)) (hsa : ∀ t ∈ Icc p q, IsSelfAdjoint (A t))
@@ -760,10 +780,11 @@ private theorem spectralFlow_comp_eq_sub {φ : ℝ → ℝ} {a b p q : ℝ} {F :
   spectralFlow_eq_sub hab (hA.comp hφ hmaps) (fun _ ht ↦ hsa _ (hmaps ht))
     (fun _ ht ↦ hF _ (hmaps ht)) (hFp.comp_of_mapsTo hφ hmaps)
 
-/-- **Reparametrization.** For `φ` continuous on `[a, b]` with `φ a ≤ φ b`, mapping `[a, b]` into
-an interval `[p, q]` on which `A` is a continuous path of self-adjoint Fredholm operators, the
-spectral flow of the reparametrized path `A ∘ φ` from `a` to `b` is the spectral flow of `A` from
-`φ a` to `φ b`. The map `φ` need not be monotone, and may leave `[φ a, φ b]`. -/
+/-- *Reparametrization.* For {lean}`φ` continuous on $`[a, b]` with {lean}`φ a ≤ φ b`, mapping
+$`[a, b]` into an interval $`[p, q]` on which {lean}`A` is a continuous path of self-adjoint
+Fredholm operators, the spectral flow of the reparametrized path $`A \circ \varphi` from {lean}`a`
+to {lean}`b` is the spectral flow of {lean}`A` from {lean}`φ a` to {lean}`φ b`. The map {lean}`φ`
+need not be monotone, and may leave {lean}`[φ a, φ b]`. -/
 theorem spectralFlow_comp_of_mapsTo {φ : ℝ → ℝ} {a b p q : ℝ} (hab : a ≤ b)
     (hφ : ContinuousOn φ (Icc a b)) (hmaps : MapsTo φ (Icc a b) (Icc p q)) (hφab : φ a ≤ φ b)
     (hA : ContinuousOn A (Icc p q)) (hsa : ∀ t ∈ Icc p q, IsSelfAdjoint (A t))
@@ -777,10 +798,11 @@ theorem spectralFlow_comp_of_mapsTo {φ : ℝ → ℝ} {a b p q : ℝ} (hab : a 
     spectralFlow_eq_sub hφab (hA.mono hsub) (fun t ht ↦ hsa t (hsub ht))
       (fun t ht ↦ hF t (hsub ht)) (hFp.mono ha.1 hb.2)]
 
-/-- **Reparametrization reversing the direction.** For `φ` continuous on `[a, b]` with
-`φ b ≤ φ a`, mapping `[a, b]` into an interval `[p, q]` on which `A` is a continuous path of
-self-adjoint Fredholm operators, the spectral flow of the reparametrized path `A ∘ φ` from `a` to
-`b` is minus the spectral flow of `A` from `φ b` to `φ a`. -/
+/-- *Reparametrization reversing the direction.* For {lean}`φ` continuous on $`[a, b]` with
+{lean}`φ b ≤ φ a`, mapping $`[a, b]` into an interval $`[p, q]` on which {lean}`A` is a continuous
+path of self-adjoint Fredholm operators, the spectral flow of the reparametrized path
+$`A \circ \varphi` from {lean}`a` to {lean}`b` is minus the spectral flow of {lean}`A` from
+{lean}`φ b` to {lean}`φ a`. -/
 theorem spectralFlow_comp_of_mapsTo_of_ge {φ : ℝ → ℝ} {a b p q : ℝ} (hab : a ≤ b)
     (hφ : ContinuousOn φ (Icc a b)) (hmaps : MapsTo φ (Icc a b) (Icc p q)) (hφba : φ b ≤ φ a)
     (hA : ContinuousOn A (Icc p q)) (hsa : ∀ t ∈ Icc p q, IsSelfAdjoint (A t))
@@ -794,7 +816,7 @@ theorem spectralFlow_comp_of_mapsTo_of_ge {φ : ℝ → ℝ} {a b p q : ℝ} (ha
     spectralFlow_eq_sub hφba (hA.mono hsub) (fun t ht ↦ hsa t (hsub ht))
       (fun t ht ↦ hF t (hsub ht)) (hFp.mono hb.1 ha.2), neg_sub]
 
-/-- **Reversal.** Running the path backwards changes the sign of the spectral flow. -/
+/-- *Reversal.* Running the path backwards changes the sign of the spectral flow. -/
 theorem spectralFlow_comp_neg {a b : ℝ} (hab : a ≤ b) (hA : ContinuousOn A (Icc a b))
     (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t)) (hF : ∀ t ∈ Icc a b, (A t).IsFredholm) :
     spectralFlow (fun t ↦ A (-t)) (-b) (-a) = -spectralFlow A a b := by
@@ -806,7 +828,8 @@ theorem spectralFlow_comp_neg {a b : ℝ} (hab : a ≤ b) (hA : ContinuousOn A (
 
 /-! ### Homotopy invariance -/
 
-/-- A path that is constant on `[a, b]` at a self-adjoint Fredholm operator has no spectral flow. -/
+/-- A path that is constant on $`[a, b]` at a self-adjoint Fredholm operator has no spectral flow.
+-/
 theorem spectralFlow_eq_zero_of_forall_eq {a b : ℝ} (hab : a ≤ b) (hsa : IsSelfAdjoint (A a))
     (hF : (A a).IsFredholm) (hA : ∀ t ∈ Icc a b, A t = A a) : spectralFlow A a b = 0 := by
   obtain ⟨c, hc, -, hev⟩ :=
@@ -821,8 +844,8 @@ theorem spectralFlow_const {a b : ℝ} (hab : a ≤ b) {T : H →L[𝕜] H} (hsa
     (hF : T.IsFredholm) : spectralFlow (fun _ ↦ T) a b = 0 :=
   spectralFlow_eq_zero_of_forall_eq hab hsa hF fun _ _ ↦ rfl
 
-/-- A continuous path of invertible self-adjoint operators on `[a, b]`, that is, of self-adjoint
-operators without `0` in their spectra, has no spectral flow: no eigenvalue crosses `0`. -/
+/-- A continuous path of invertible self-adjoint operators on $`[a, b]`, that is, of self-adjoint
+operators without $`0` in their spectra, has no spectral flow: no eigenvalue crosses $`0`. -/
 theorem spectralFlow_eq_zero_of_forall_zero_notMem_spectrum {a b : ℝ} (hab : a ≤ b)
     (hA : ContinuousOn A (Icc a b)) (hsa : ∀ t ∈ Icc a b, IsSelfAdjoint (A t))
     (h0 : ∀ t ∈ Icc a b, (0 : ℝ) ∉ spectrum ℝ (A t)) : spectralFlow A a b = 0 := by
@@ -846,8 +869,9 @@ section Homotopy
 
 variable {G : ℝ → ℝ → H →L[𝕜] H} {u v a b : ℝ}
 
-/-- The spectral flow around a thin rectangle `[u, v] × [a, b]` vanishes when every time `t₀` of
-`[a, b]` has a neighbourhood which, together with `[u, v]`, carries a common spectral cut. -/
+/-- The spectral flow around a thin rectangle $`[u, v] \times [a, b]` vanishes when every time
+$`t_0` of $`[a, b]` has a neighbourhood which, together with $`[u, v]`, carries a common spectral
+cut. -/
 private theorem spectralFlow_sub_spectralFlow_of_forall_exists_isSpectralCutOn (hab : a ≤ b)
     (huv : u ≤ v) (hG₁ : ∀ s ∈ Icc u v, ContinuousOn (G s) (Icc a b))
     (hG₂ : ∀ t ∈ Icc a b, ContinuousOn (fun s ↦ G s t) (Icc u v))
@@ -882,9 +906,9 @@ private theorem spectralFlow_sub_spectralFlow_of_forall_exists_isSpectralCutOn (
     spectralFlow_eq_sub hab (hG₁ u hu) (hsa u hu) (hF u hu) hFu]
   linarith
 
-/-- By the Lebesgue number lemma on the compact rectangle `[u, v] × [a, b]`, there is a `δ > 0`
-such that every product of `δ`-balls about points of the rectangle carries a common spectral cut
-of a continuous family of self-adjoint Fredholm operators. -/
+/-- By the Lebesgue number lemma on the compact rectangle $`[u, v] \times [a, b]`, there is a
+$`\delta > 0` such that every product of $`\delta`-balls about points of the rectangle carries a
+common spectral cut of a continuous family of self-adjoint Fredholm operators. -/
 private theorem exists_pos_forall_exists_isSpectralCutOn_ball
     (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsa : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, IsSelfAdjoint (G s t))
@@ -905,10 +929,10 @@ private theorem exists_pos_forall_exists_isSpectralCutOn_ball
   rw [← ball_prod_same]
   exact ⟨hs.1, ht.1⟩
 
-/-- **The spectral flow around a rectangle vanishes.** For a continuous two-parameter family
-`G s t` of self-adjoint Fredholm operators on `[u, v] × [a, b]`, the spectral flow along the
-bottom side `G u` followed by the right side `s ↦ G s b` equals the spectral flow along the left
-side `s ↦ G s a` followed by the top side `G v`. -/
+/-- *The spectral flow around a rectangle vanishes.* For a continuous two-parameter family
+$`G(s, t)` of self-adjoint Fredholm operators on $`[u, v] \times [a, b]`, the spectral flow along
+the bottom side {lean}`G u` followed by the right side $`s \mapsto G s b` equals the spectral flow
+along the left side $`s \mapsto G s a` followed by the top side {lean}`G v`. -/
 theorem spectralFlow_add_spectralFlow_eq_add (hab : a ≤ b) (huv : u ≤ v)
     (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsa : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, IsSelfAdjoint (G s t))
@@ -945,9 +969,9 @@ theorem spectralFlow_add_spectralFlow_eq_add (hab : a ≤ b) (huv : u ≤ v)
   simp only [Θ, spectralFlow_self] at this
   linarith
 
-/-- **Homotopy invariance of the spectral flow.** Two continuous paths of self-adjoint Fredholm
-operators on `[a, b]` joined by a continuous family `G` of such paths over `[u, v]` whose
-endpoints `G s a` and `G s b` do not move have the same spectral flow. -/
+/-- *Homotopy invariance of the spectral flow.* Two continuous paths of self-adjoint Fredholm
+operators on $`[a, b]` joined by a continuous family {lean}`G` of such paths over $`[u, v]` whose
+endpoints $`G(s, a)` and $`G(s, b)` do not move have the same spectral flow. -/
 theorem spectralFlow_eq_of_homotopy (hab : a ≤ b) (huv : u ≤ v)
     (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsa : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, IsSelfAdjoint (G s t))
@@ -962,9 +986,9 @@ theorem spectralFlow_eq_of_homotopy (hab : a ≤ b) (huv : u ≤ v)
       hb] at this
   linarith
 
-/-- **Homotopy invariance with invertible endpoints.** Two continuous paths of self-adjoint
-Fredholm operators on `[a, b]` joined by a continuous family `G` of such paths over `[u, v]` whose
-endpoints `G s a` and `G s b` stay invertible have the same spectral flow. -/
+/-- *Homotopy invariance with invertible endpoints.* Two continuous paths of self-adjoint Fredholm
+operators on $`[a, b]` joined by a continuous family {lean}`G` of such paths over $`[u, v]` whose
+endpoints $`G(s, a)` and $`G(s, b)` stay invertible have the same spectral flow. -/
 theorem spectralFlow_eq_of_homotopy_of_zero_notMem_spectrum (hab : a ≤ b) (huv : u ≤ v)
     (hG : ContinuousOn (Function.uncurry G) (Icc u v ×ˢ Icc a b))
     (hsa : ∀ s ∈ Icc u v, ∀ t ∈ Icc a b, IsSelfAdjoint (G s t))

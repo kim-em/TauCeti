@@ -8,40 +8,47 @@ module
 public import Mathlib.Analysis.Normed.Operator.Fredholm.Open
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The manifold of Fredholm operators
 
-The Fredholm operators between a Banach space `E` and a normed space `F` over a complete field form
-an open subset of the space of all continuous linear operators
-(`ContinuousLinearMap.isOpen_setOfPred_isFredholm`). This
-file records this open set as `TauCeti.fredholmOpens 𝕜 E F` and gives the subtype
-`{T : E →L[𝕜] F // T.IsFredholm}`, whose points are by definition those of this open set, the
-structure of an open submanifold of `E →L[𝕜] F`. It is an analytic manifold, hence `C^n` for every
-`n`. This is the base over which the determinant lines of Fredholm operators form an analytic line
-bundle. The charts are those of an open subset (`TopologicalSpace.Opens.instChartedSpace`) rather
-than the single chart of an open embedding used for the units of a complete normed ring
-(`Topology.IsOpenEmbedding.singletonChartedSpace`), which needs a nonempty space: there may be no
-Fredholm operators at all, for instance when `E` is infinite-dimensional and `F` is trivial.
+The Fredholm operators between a Banach space $`E` and a normed space $`F` over a complete field
+form an open subset of the space of all continuous linear operators
+({name}`ContinuousLinearMap.isOpen_setOfPred_isFredholm`). This file records this open set
+as {forward_lean}`TauCeti.fredholmOpens 𝕜 E F` and gives the subtype of continuous 𝕜-linear maps
+$`T` from $`E` to $`F` satisfying {name}`ContinuousLinearMap.IsFredholm`, whose points are by
+definition those of this open set, the structure of an open submanifold of the continuous 𝕜-linear
+maps from $`E` to $`F`. It is an analytic manifold, hence $`C^n` for every $`n`. This is the base
+over which the determinant lines of Fredholm operators form an analytic line bundle. The charts are
+those of an open subset
+({name}`TopologicalSpace.Opens.instChartedSpace`) rather than the single chart of an open embedding
+used for the units of a complete normed ring
+({name}`Topology.IsOpenEmbedding.singletonChartedSpace`), which needs a nonempty space: there may be
+no Fredholm operators at all, for instance when $`E` is infinite-dimensional and $`F` is trivial.
 
-A map into the Fredholm operators is `C^n` exactly when it is `C^n` as a family of operators
-(`TauCeti.contMDiff_subtypeMk_isFredholm_iff`). A `C^n` family of Fredholm operators is therefore
-a `C^n` map into this manifold (`TauCeti.fredholmContMDiffMap`), along which `C^n` bundles over the
-Fredholm operators pull back to `C^n` bundles (`ContMDiffVectorBundle.pullback`).
+A map into the Fredholm operators is $`C^n` exactly when it is $`C^n` as a family of operators
+({forward}`TauCeti.contMDiff_subtypeMk_isFredholm_iff`). A $`C^n` family of Fredholm operators is
+therefore a $`C^n` map into this manifold ({forward}`TauCeti.fredholmContMDiffMap`), along which
+$`C^n` bundles over the Fredholm operators pull back to $`C^n` bundles
+({name (scope := "Mathlib.Geometry.Manifold.VectorBundle.Pullback")}`ContMDiffVectorBundle.pullback`).
 
 ## Main definitions
 
-* `TauCeti.fredholmOpens 𝕜 E F`: the Fredholm operators, as an open subset of `E →L[𝕜] F`.
-* `TauCeti.fredholmContMDiffMap`: a `C^n` family of Fredholm operators, as a `C^n` map into the
-  manifold of Fredholm operators.
+* {forward}`TauCeti.fredholmOpens` 𝕜 E F (taken over 𝕜, between $`E` and $`F`): the Fredholm
+  operators, as an open subset of the continuous 𝕜-linear maps from $`E` to $`F`.
+* {forward}`TauCeti.fredholmContMDiffMap`: a $`C^n` family of Fredholm operators, as a $`C^n` map
+  into the manifold of Fredholm operators.
 
 ## Main results
 
-* `TauCeti.contMDiff_subtypeVal_isFredholm`: the inclusion of the Fredholm operators into all
-  operators is `C^n` for every `n`.
-* `TauCeti.contMDiffAt_subtypeMk_isFredholm_iff`, `TauCeti.contMDiff_subtypeMk_isFredholm_iff`: a
-  map into the Fredholm operators is `C^n` (at a point, or globally) exactly when it is as a family
-  of operators.
+* {forward}`TauCeti.contMDiff_subtypeVal_isFredholm`: the inclusion of the Fredholm operators into
+  all operators is $`C^n` for every $`n`.
+* {forward}`TauCeti.contMDiffAt_subtypeMk_isFredholm_iff`,
+  {forward}`TauCeti.contMDiff_subtypeMk_isFredholm_iff`: a map into the Fredholm operators is $`C^n`
+  (at a point, or globally) exactly when it is as a family of operators.
 -/
 
 public section
@@ -58,9 +65,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedSpace 𝕜 F]
 
 variable (𝕜 E F) in
-/-- The Fredholm operators from `E` to `F`, as an open subset of the space of all continuous linear
-operators. Its points are, by definition, the elements of `{T : E →L[𝕜] F // T.IsFredholm}`, the
-base of the determinant line bundle, which inherits the charts of this open subset. -/
+/-- The Fredholm operators from {lean}`E` to {lean}`F`, as an open subset of the space of all
+continuous linear operators. Its points are, by definition, the elements of
+{lean}`{T : E →L[𝕜] F // T.IsFredholm}`, the base of the determinant line bundle, which inherits the
+charts of this open subset. -/
 @[expose] def fredholmOpens : Opens (E →L[𝕜] F) :=
   ⟨{T | T.IsFredholm}, ContinuousLinearMap.isOpen_setOfPred_isFredholm⟩
 
@@ -69,19 +77,20 @@ theorem mem_fredholmOpens {T : E →L[𝕜] F} : T ∈ fredholmOpens 𝕜 E F �
   (Iff.rfl)
 
 /-- The Fredholm operators are modelled on the space of all continuous linear operators, with the
-charts of the open subset `TauCeti.fredholmOpens 𝕜 E F`. -/
+charts of the open subset {lean}`TauCeti.fredholmOpens 𝕜 E F`. -/
 instance chartedSpaceIsFredholm : ChartedSpace (E →L[𝕜] F) {T : E →L[𝕜] F // T.IsFredholm} :=
   (fredholmOpens 𝕜 E F).instChartedSpace
 
-/-- **The manifold of Fredholm operators.** As an open subset of the space of all continuous linear
-operators, the Fredholm operators form a `C^n` manifold for every `n`, including `n = ω`. -/
+/-- *The manifold of Fredholm operators.* As an open subset of the space of all continuous linear
+operators, the Fredholm operators form a $`C^n` manifold for every {lean}`n`, including
+$`n = \omega`. -/
 instance isManifoldIsFredholm {n : ℕ∞ω} :
     IsManifold 𝓘(𝕜, E →L[𝕜] F) n {T : E →L[𝕜] F // T.IsFredholm} :=
   inferInstanceAs (IsManifold 𝓘(𝕜, E →L[𝕜] F) n (fredholmOpens 𝕜 E F))
 
 variable {n : ℕ∞ω}
 
-/-- The inclusion of the Fredholm operators into all operators is `C^n`, for every `n`. -/
+/-- The inclusion of the Fredholm operators into all operators is $`C^n`, for every {lean}`n`. -/
 theorem contMDiff_subtypeVal_isFredholm :
     ContMDiff 𝓘(𝕜, E →L[𝕜] F) 𝓘(𝕜, E →L[𝕜] F) n
       (Subtype.val : {T : E →L[𝕜] F // T.IsFredholm} → E →L[𝕜] F) :=
@@ -91,15 +100,15 @@ variable {H M : Type*} [TopologicalSpace H] {EM : Type*} [NormedAddCommGroup EM]
   [NormedSpace 𝕜 EM] {I : ModelWithCorners 𝕜 EM H} [TopologicalSpace M] [ChartedSpace H M]
   {T : M → E →L[𝕜] F}
 
-/-- A map into the Fredholm operators is `C^n` at a point exactly when it is `C^n` there as a family
-of operators. -/
+/-- A map into the Fredholm operators is $`C^n` at a point exactly when it is $`C^n` there as a
+family of operators. -/
 theorem contMDiffAt_subtypeMk_isFredholm_iff (hT : ∀ x, (T x).IsFredholm) {x : M} :
     ContMDiffAt I 𝓘(𝕜, E →L[𝕜] F) n
         (fun x ↦ (⟨T x, hT x⟩ : {T : E →L[𝕜] F // T.IsFredholm})) x ↔
       ContMDiffAt I 𝓘(𝕜, E →L[𝕜] F) n T x :=
   (TauCeti.ContMDiffAt.subtypeVal_comp_iff (fredholmOpens 𝕜 E F) (fun x ↦ ⟨T x, hT x⟩) x).symm
 
-/-- A map into the Fredholm operators is `C^n` exactly when it is `C^n` as a family of
+/-- A map into the Fredholm operators is $`C^n` exactly when it is $`C^n` as a family of
 operators. -/
 theorem contMDiff_subtypeMk_isFredholm_iff (hT : ∀ x, (T x).IsFredholm) :
     ContMDiff I 𝓘(𝕜, E →L[𝕜] F) n
@@ -107,9 +116,11 @@ theorem contMDiff_subtypeMk_isFredholm_iff (hT : ∀ x, (T x).IsFredholm) :
       ContMDiff I 𝓘(𝕜, E →L[𝕜] F) n T :=
   forall_congr' fun _ ↦ contMDiffAt_subtypeMk_isFredholm_iff hT
 
-/-- A `C^n` family of Fredholm operators, as a `C^n` map into the manifold of Fredholm operators.
-`C^n` bundles over the Fredholm operators, such as their determinant line bundle, pull back along
-it to `C^n` bundles over `M` (`ContMDiffVectorBundle.pullback`). -/
+/-- A $`C^n` family of Fredholm operators, as a $`C^n` map into the manifold of Fredholm operators.
+$`C^n` bundles over the Fredholm operators, such as their determinant line bundle, pull back along
+it to $`C^n` bundles over {lean}`M`
+({name (scope := "Mathlib.Geometry.Manifold.VectorBundle.Pullback")}`ContMDiffVectorBundle.pullback`).
+-/
 def fredholmContMDiffMap (hT : ∀ x, (T x).IsFredholm) (hTn : ContMDiff I 𝓘(𝕜, E →L[𝕜] F) n T) :
     C^n⟮I, M; 𝓘(𝕜, E →L[𝕜] F), {T : E →L[𝕜] F // T.IsFredholm}⟯ :=
   ⟨fun x ↦ ⟨T x, hT x⟩, (contMDiff_subtypeMk_isFredholm_iff hT).2 hTn⟩

@@ -13,12 +13,14 @@ import TauCeti.Analysis.Normed.Group.Pi
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Differentiability of polynomial Fock orbits
 
 Polynomial vectors have differentiable orbits under the Weil representation: a differentiable
 curve of matrices in the indefinite unitary group gives a differentiable curve in the Banach
-Fock space. The assertion concerns the `L¹` norm, rather than only pointwise derivatives.
+Fock space. The assertion concerns the $`L^1` norm, rather than only pointwise derivatives.
 
 The analytic input is holomorphic dependence of superpositions of polynomial times Gaussian
 functions. Homogeneity and compactness give a uniform integrable majorant near the undeformed
@@ -27,9 +29,12 @@ parameters before restricting to a real curve of unitary matrices.
 
 The argument follows the Gaussian deformation method of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/Weil/Fock/Basic.lean`, `differentiableAt_integral_smul_realHeisenbergOp`, and
-`src/Lib/Weil/Fock/PolynomialVectors.lean`, `differentiableAt_realWeil_polyVector`.
-Here the existing holomorphic parametric integral theorem and polynomial `l1Norm` bound are used.
+[src/Lib/Weil/Fock/Basic.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Fock/Basic.lean),
+the source's lemma on differentiability of integrals of the real Heisenberg operator action, and
+[src/Lib/Weil/Fock/PolynomialVectors.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Fock/PolynomialVectors.lean),
+the source's lemma on differentiability of the real Weil representation on polynomial vectors. Here
+the existing holomorphic parametric integral theorem and polynomial
+{name (full := MvPolynomial.l1Norm)}`l1Norm` bound are used.
 -/
 
 public noncomputable section
@@ -117,7 +122,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 /-- Superpositions of holomorphic homogeneous deformations of a polynomial times the Gaussian
 are analytic near the undeformed parameter. The two components have real degrees one and two
-in the homogenized integration variable `(s, x)`. -/
+in the homogenized integration variable $`(s, x)`. -/
 theorem analyticAt_integral_smul_heisenbergRep (P : MvPolynomial ι ℂ)
     (f : E → ℂ × (ι → ℂ) → (ι → ℂ) × ℂ) {a : E}
     (hd : ∀ y, Differentiable ℂ (f · y)) (hc : Continuous f.uncurry)
@@ -161,7 +166,7 @@ theorem analyticAt_integral_smul_heisenbergRep (P : MvPolynomial ι ℂ)
       (eval (f z (1, x)).1 P * cexp (f z (1, x)).2) •
         ReproducingModel.heisenbergRep x (ReproducingModel.vacuum : FockSpace ε)).differentiableOn
 
-/-! ### Matrix curves in the unitary group -/
+/-! ## Matrix curves in the unitary group -/
 
 /-- Independent complex variables for the inverse matrix and its conjugate transpose. -/
 private def matrixDeformation (ε : ι → ℤˣ)

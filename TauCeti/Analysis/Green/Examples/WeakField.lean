@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Green.RectangleComparison
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 
-/-!
-# A continuous field beyond the full `C¹` hypothesis
+set_option doc.verso true
 
-On the unit square, `P(x,y) = |x - 1/2|` and `Q(x,y) = x` satisfy the two directional
-hypotheses with `∂y P = 0` and `∂x Q = 1`. The independent-division Green theorem supplies
-both gauge integrabilities and the circulation-area identity. The field is not differentiable
-at the midpoint of the square.
+/-!
+# A continuous field beyond the full $`C^1` hypothesis
+
+On the unit square, $`P(x,y) = |x - 1/2|` and $`Q(x,y) = x` satisfy the two directional hypotheses
+with $`\partial y P = 0` and $`\partial x Q = 1`. The independent-division Green theorem supplies
+both gauge integrabilities and the circulation-area identity. The field is not differentiable at the
+midpoint of the square.
 -/
 
 public section
@@ -62,7 +64,7 @@ theorem green_abs_unitSquare :
   exact ⟨hg.1, hg.2.1, hg.2.2.1, hvalue, hg.2.2.2.symm.trans hvalue⟩
 
 /-- The first coefficient in the preceding Green example fails to be differentiable at an
-interior point, so the example does not arise from the full `C¹` theorem. -/
+interior point, so the example does not arise from the full $`C^1` theorem. -/
 theorem not_differentiableAt_abs_re_midpoint :
     ¬ DifferentiableAt ℝ (fun z : ℂ ↦ |z.re - 1 / 2|) ⟨1 / 2, 1 / 2⟩ := by
   intro h

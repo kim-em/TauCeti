@@ -12,76 +12,89 @@ public import TauCeti.Analysis.Fredholm.Prod
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.LinearAlgebra.Ray
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of Fredholm determinant lines
 
-The determinant lines `det (ker D) ⊗ (det (coker D))^*` of a family of Fredholm operators are
-trivialized locally by finite stabilizations: if `D₁.coprod D₂ : E × Λ → F` is onto, with `Λ`
+The determinant lines $`\det(\ker D) \otimes (\det(\operatorname{coker} D))^*` of a family of
+Fredholm operators are trivialized locally by finite stabilizations: if
+$`\operatorname{coprod}(D_1, D_2) : E \times \Lambda \to F` is onto, with $`\Lambda`
 finite-dimensional, the normalized stabilization isomorphism
-`ContinuousLinearMap.detLineStabilizationEquiv` identifies `det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*`
-with the determinant line of `D₁`, and kernel charts (`ContinuousLinearMap.detLineChartEquiv`) are
-built from it. This file compares the stabilization of a direct sum with the stabilizations of its
-summands, which is how the direct sum isomorphism of determinant lines
-`LinearMap.detLineProdMapEquiv : det (D₁ ⊕ D₁') ≃ det D₁ ⊗ det D₁'` is compared with the local
+{name}`ContinuousLinearMap.detLineStabilizationEquiv` identifies
+$`\det(\ker(\operatorname{coprod}(D_1, D_2))) \otimes (\det \Lambda)^*` with the determinant line of
+$`D_1`, and kernel charts ({name}`ContinuousLinearMap.detLineChartEquiv`) are built from it. This
+file compares the stabilization of a direct sum with the stabilizations of its summands, which is
+how the direct sum isomorphism of determinant lines {name}`LinearMap.detLineProdMapEquiv`,
+$`\det(D_1 \oplus D_1') \simeq \det D_1 \otimes \det D_1'`, is compared with the local
 trivializations.
 
-If `D₁.coprod D₂` and `D₁'.coprod D₂'` are onto, so is the stabilization
-`(D₁.prodMap D₁').coprod (D₂.prodMap D₂')` of the direct sum by the direct sum of the stabilizers
-(`ContinuousLinearMap.surjective_coprod_prodMap`), and its kernel is the product of the two
-stabilized kernels (`ContinuousLinearMap.kerCoprodProdMapEquiv`), both in
-`TauCeti.Analysis.Fredholm.Parametric`. The stabilization sequence
-`0 → ker D → ker (D.coprod D₂) → Λ → coker D → 0` of the direct sum is the product of the
-sequences of the summands, so the four-term product law `TauCeti.detLineFourTermEquiv_prodMap`
-computes its stabilization isomorphism. The result,
-`ContinuousLinearMap.detLineStabilizationEquiv_prodMap`, is that the stabilization isomorphism of
-the direct sum, applied to the product of `x` and `x'`, is the inverse direct sum isomorphism of
-the tensor product of the stabilization isomorphisms of `x` and `x'`, up to the sign
+If $`\operatorname{coprod}(D_1, D_2)` and $`\operatorname{coprod}(D_1', D_2')` are onto, so is the
+stabilization
+$`\operatorname{coprod}(\operatorname{prodMap}(D_1, D_1'), \operatorname{prodMap}(D_2, D_2'))` of
+the direct sum by the direct sum of the stabilizers
+({name}`ContinuousLinearMap.surjective_coprod_prodMap`), and its kernel is the product of the two
+stabilized kernels ({name}`ContinuousLinearMap.kerCoprodProdMapEquiv`), both in
+{module}`TauCeti.Analysis.Fredholm.Parametric`. The stabilization sequence
+$`0 \to \ker D \to \ker(\operatorname{coprod}(D, D_2)) \to \Lambda \to \operatorname{coker} D \to 0`
+of the direct sum is the product of the sequences of the summands, so the four-term product law
+{name}`TauCeti.detLineFourTermEquiv_prodMap` computes its stabilization isomorphism. The result,
+{forward}`ContinuousLinearMap.detLineStabilizationEquiv_prodMap`, is that the stabilization
+isomorphism of the direct sum, applied to the product of $`x` and $`x'`, is the inverse direct sum
+isomorphism of the tensor product of the stabilization isomorphisms of $`x` and $`x'`, up to the
+sign
 
-`(-1) ^ (dim Λ * (dim ker D₁' + dim coker D₁') + dim coker D₁ * dim coker D₁')`.
+$`(-1)^{\dim \Lambda \cdot (\dim \ker D_1' + \dim \operatorname{coker} D_1') + \dim \operatorname{coker} D_1 \cdot \dim \operatorname{coker} D_1'}`.
 
-The first term depends only on `dim Λ` and on the parity of the index of `D₁'`, and so is
-constant along a family read through fixed stabilizers. The second is not: cokernel dimensions
-jump along a family. So the multiple
-`(-1) ^ (dim coker D₁ * dim coker D₁') • LinearMap.detLineProdMapEquiv`, whose Koszul sign is
-`(-1) ^ (dim coker D₁ * (dim ker D₁' + dim coker D₁'))`, the parity of `dim coker D₁ * ind D₁'`,
-is the direct sum isomorphism compatible with the normalized stabilizations up to a locally
-constant sign.
+The first term depends only on $`\dim \Lambda` and on the parity of the index of $`D_1'`, and so is
+constant along a family read through fixed stabilizers. The second is not: cokernel dimensions jump
+along a family. So the multiple
+$`(-1)^{\dim \operatorname{coker} D_1 \cdot \dim \operatorname{coker} D_1'}` times
+{name}`LinearMap.detLineProdMapEquiv`, whose Koszul sign is
+$`(-1)^{\dim \operatorname{coker} D_1 \cdot (\dim \ker D_1' + \dim \operatorname{coker} D_1')}`, the
+parity of $`\dim \operatorname{coker} D_1 \cdot \operatorname{ind} D_1'`, is the direct sum
+isomorphism compatible with the normalized stabilizations up to a locally constant sign.
 
-The same holds for kernel charts. Kernel charts `(D₂, q)` of `T` and `(D₂', q')` of `T'` give the
-kernel chart `(D₂.prodMap D₂', ContinuousLinearMap.prodMapKerCoord q q')` of `T.prodMap T'`
-(`ContinuousLinearMap.IsInvertible.prod_coprod_prodMap`). It reads the normalized direct sum
-`(-1) ^ (dim coker T * dim coker T') • (detLineProdMapEquiv T T').symm (v ⊗ v')` as the product of
-the readings of `v` and `v'`, times `(-1) ^ (dim Λ * (dim G' + dim Λ'))`
-(`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_prodMap`). This sign depends only on the
-charts, because a kernel chart fixes the index, `dim ker T' - dim coker T' = dim G' - dim Λ'`
-(`ContinuousLinearMap.finrank_ker_add_finrank_eq_of_isInvertible_prod_coprod`). Hence over `ℝ`
-the normalized direct sum of coherent families of `T` and `T'` is coherent for `T ⊕ T'`
-(`TauCeti.IsDetLineCoherentOn.prodMap`): the direct sum isomorphism carries continuous orientations
-of the determinant lines of two families to a continuous orientation of the determinant lines of
-their direct sum, although kernels and cokernels jump. In particular orientation transport along
-a direct sum of paths is the direct sum of the transports
-(`TauCeti.detLineOrientationTransport_prodMap`).
+The same holds for kernel charts. Kernel charts $`(D_2, q)` of $`T` and $`(D_2', q')` of $`T'` give
+the kernel chart $`(\operatorname{prodMap}(D_2, D_2'), \operatorname{prodMapKerCoord}(q, q'))` of
+$`\operatorname{prodMap}(T, T')` ({forward}`ContinuousLinearMap.IsInvertible.prod_coprod_prodMap`).
+It reads the normalized direct sum
+$`(-1)^{\dim \operatorname{coker} T \cdot \dim \operatorname{coker} T'} \cdot \operatorname{detLineProdMapEquiv}(T, T')^{-1}(v \otimes v')`
+as the product of the readings of $`v` and $`v'`, times
+$`(-1)^{\dim \Lambda \cdot (\dim G' + \dim \Lambda')}`
+({forward}`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_prodMap`). This sign depends only
+on the charts, because a kernel chart fixes the index,
+$`\dim \ker T' - \dim \operatorname{coker} T' = \dim G' - \dim \Lambda'`
+({name}`ContinuousLinearMap.finrank_ker_add_finrank_eq_of_isInvertible_prod_coprod`). Hence over
+$`\mathbb{R}` the normalized direct sum of coherent families of $`T` and $`T'` is coherent for
+$`T \oplus T'` ({forward}`TauCeti.IsDetLineCoherentOn.prodMap`): the direct sum isomorphism carries
+continuous orientations of the determinant lines of two families to a continuous orientation of the
+determinant lines of their direct sum, although kernels and cokernels jump. In particular
+orientation transport along a direct sum of paths is the direct sum of the transports
+({forward}`TauCeti.detLineOrientationTransport_prodMap`).
 
 ## Main results
 
-* `ContinuousLinearMap.detLineStabilizationEquiv_prodMap`: the normalized stabilization
-  isomorphism of a direct sum, through `LinearMap.detLineProdMapEquiv`.
-* `ContinuousLinearMap.IsInvertible.prod_coprod_prodMap`: the direct sum of kernel charts is a
-  kernel chart.
-* `ContinuousLinearMap.detLineChartEquiv_prodMap`,
-  `ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_prodMap`: the direct sum kernel chart
-  reads the direct sum isomorphism.
-* `TauCeti.IsDetLineCoherentOn.prodMap`: normalized direct sums of coherent families are
+* {forward}`ContinuousLinearMap.detLineStabilizationEquiv_prodMap`: the normalized stabilization
+  isomorphism of a direct sum, through {name}`LinearMap.detLineProdMapEquiv`.
+* {forward}`ContinuousLinearMap.IsInvertible.prod_coprod_prodMap`: the direct sum of kernel charts
+  is a kernel chart.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_prodMap`,
+  {forward}`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_prodMap`: the direct sum kernel
+  chart reads the direct sum isomorphism.
+* {forward}`TauCeti.IsDetLineCoherentOn.prodMap`: normalized direct sums of coherent families are
   coherent.
-* `TauCeti.detLineOrientationTransport_prodMap`: orientation transport commutes with direct sums.
+* {forward}`TauCeti.detLineOrientationTransport_prodMap`: orientation transport commutes with direct
+  sums.
 
 ## References
 
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368 (stabilizations and the
   direct sum isomorphism of determinant lines).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -107,10 +120,10 @@ variable [FiniteDimensional 𝕜 D₁.ker] [FiniteDimensional 𝕜 Λ] [FiniteDi
   [FiniteDimensional 𝕜 Λ'] [FiniteDimensional 𝕜 (F ⧸ D₁.range)]
   [FiniteDimensional 𝕜 (F' ⧸ D₁'.range)]
 
-/-- The four-term isomorphism `ContinuousLinearMap.detLineCoprodEquiv` of a direct sum of
-stabilized operators is the product of those of the summands, read through the splittings `eA`
-and `eD` of the kernel and cokernel of `D₁.prodMap D₁'`, up to the Koszul sign of
-`TauCeti.detLineFourTermEquiv_prodMap`. -/
+/-- The four-term isomorphism {name}`ContinuousLinearMap.detLineCoprodEquiv` of a direct sum of
+stabilized operators is the product of those of the summands, read through the splittings {lean}`eA`
+and {lean}`eD` of the kernel and cokernel of {lean}`D₁.prodMap D₁'`, up to the Koszul sign of
+{name}`TauCeti.detLineFourTermEquiv_prodMap`. -/
 private theorem detLineCoprodEquiv_prodMap (h : Function.Surjective (D₁.coprod D₂))
     (h' : Function.Surjective (D₁'.coprod D₂'))
     (eA : (D₁.ker × D₁'.ker) ≃ₗ[𝕜] (D₁.prodMap D₁').ker)
@@ -176,15 +189,18 @@ private theorem detLineCoprodEquiv_prodMap (h : Function.Surjective (D₁.coprod
   simp only [detLineCoprodEquiv_def (D₁ := D₁.prodMap D₁') (D₂ := D₂.prodMap D₂'), hcongr,
     hprod, LinearEquiv.map_smul, detLineCoprodEquiv_def h, detLineCoprodEquiv_def h']
 
-/-- **The stabilization isomorphism of a direct sum.** Let `D₁.coprod D₂` and `D₁'.coprod D₂'` be
-onto, so that `D₁.prodMap D₁'` is stabilized by `D₂.prodMap D₂'`. Gather `x` and `x'` into
-`det (ker (D₁.coprod D₂) × ker (D₁'.coprod D₂')) ⊗ (det (Λ × Λ'))^*` by
-`TauCeti.detLineTensorDualProdEquiv`, with no sign, and read the product of the stabilized kernels
-as the stabilized kernel of the direct sum (`ContinuousLinearMap.kerCoprodProdMapEquiv`). Its
-image under the normalized stabilization isomorphism of the direct sum is the image of the
-tensor product of the normalized stabilization isomorphisms of `x` and `x'` under the inverse of
-the direct sum isomorphism `LinearMap.detLineProdMapEquiv`, times the sign
-`(-1) ^ (dim Λ * (dim ker D₁' + dim coker D₁') + dim coker D₁ * dim coker D₁')`. -/
+/-- *The stabilization isomorphism of a direct sum.* Let {lean}`D₁.coprod D₂` and
+{lean}`D₁'.coprod D₂'` be onto, so that {lean}`D₁.prodMap D₁'` is stabilized by
+{lean}`D₂.prodMap D₂'`. Gather {lean}`x` and {lean}`x'` into
+$`\det(\ker(\operatorname{coprod}(D_1, D_2)) \times \ker(\operatorname{coprod}(D_1', D_2'))) \otimes (\det(\Lambda \times \Lambda'))^*`
+by {name}`TauCeti.detLineTensorDualProdEquiv`, with no sign, and read the product of the stabilized
+kernels as the stabilized kernel of the direct sum
+({name}`ContinuousLinearMap.kerCoprodProdMapEquiv`). Its image under the normalized stabilization
+isomorphism of the direct sum is the image of the tensor product of the normalized stabilization
+isomorphisms of {lean}`x` and {lean}`x'` under the inverse of the direct sum isomorphism
+{name}`LinearMap.detLineProdMapEquiv`, times the sign
+$`(-1)^{\dim \Lambda \cdot (\dim \ker D_1' + \dim \operatorname{coker} D_1') + \dim \operatorname{coker} D_1 \cdot \dim \operatorname{coker} D_1'}`.
+-/
 theorem detLineStabilizationEquiv_prodMap
     (h : Function.Surjective (D₁.coprod D₂)) (h' : Function.Surjective (D₁'.coprod D₂'))
     (x : TauCeti.detLine 𝕜 (D₁.coprod D₂).ker ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 Λ))
@@ -247,10 +263,10 @@ variable {𝕜 E Λ F G E' Λ' F' G' : Type*} [Field 𝕜] [AddCommGroup E] [Mod
   {T' : E' →L[𝕜] F'} {D₂' : Λ' →L[𝕜] F'} {q' : E' × Λ' →L[𝕜] G'}
 
 variable (q q') in
-/-- **The kernel coordinate of a direct sum of kernel charts.** Kernel coordinates
-`q : E × Λ → G` and `q' : E' × Λ' → G'` of stabilizations of `T` and `T'` give the coordinate
-`((x, x'), (l, l')) ↦ (q (x, l), q' (x', l'))` of the stabilization of `T.prodMap T'` by
-`D₂.prodMap D₂'`. -/
+/-- *The kernel coordinate of a direct sum of kernel charts.* Kernel coordinates
+$`q : E \times \Lambda \to G` and $`q' : E' \times \Lambda' \to G'` of stabilizations of $`T` and
+$`T'` give the coordinate $`((x, x'), (l, l')) \mapsto (q (x, l), q' (x', l'))` of the stabilization
+of $`\operatorname{prodMap}(T, T')` by $`\operatorname{prodMap}(D_2, D_2')`. -/
 def prodMapKerCoord : (E × E') × (Λ × Λ') →L[𝕜] G × G' :=
   q.prodMap q' ∘L (ContinuousLinearEquiv.prodProdProdComm 𝕜 E E' Λ Λ' :
     (E × E') × (Λ × Λ') →L[𝕜] (E × Λ) × (E' × Λ'))
@@ -260,9 +276,10 @@ theorem prodMapKerCoord_apply (x : E × E') (l : Λ × Λ') :
     prodMapKerCoord q q' (x, l) = (q (x.1, l.1), q' (x.2, l.2)) :=
   (rfl)
 
-/-- **The direct sum of kernel charts is a kernel chart.** If `(D₂, q)` is a kernel chart of `T`
-and `(D₂', q')` one of `T'`, then `(D₂.prodMap D₂', prodMapKerCoord q q')` is a kernel chart of
-`T.prodMap T'`: up to reordering the factors, its pair is the product of the two pairs. -/
+/-- *The direct sum of kernel charts is a kernel chart.* If $`(D_2, q)` is a kernel chart of
+{lean}`T` and $`(D_2', q')` one of {lean}`T'`, then {lean}`(D₂.prodMap D₂', prodMapKerCoord q q')`
+is a kernel chart of {lean}`T.prodMap T'`: up to reordering the factors, its pair is the product of
+the two pairs. -/
 theorem IsInvertible.prod_coprod_prodMap (h : ((T.coprod D₂).prod q).IsInvertible)
     (h' : ((T'.coprod D₂').prod q').IsInvertible) :
     (((T.prodMap T').coprod (D₂.prodMap D₂')).prod (prodMapKerCoord q q')).IsInvertible := by
@@ -282,13 +299,14 @@ variable [FiniteDimensional 𝕜 Λ] [FiniteDimensional 𝕜 G]
 
 variable [FiniteDimensional 𝕜 Λ'] [FiniteDimensional 𝕜 G']
 
-/-- **The kernel chart of a direct sum reads the direct sum isomorphism.** In the direct sum
-`(D₂.prodMap D₂', prodMapKerCoord q q')` of kernel charts of `T` and `T'`, the element of the
-determinant line of `T.prodMap T'` corresponding to `v ⊗ v'` under the direct sum isomorphism
-`LinearMap.detLineProdMapEquiv` is read as the product, under
-`TauCeti.detLineTensorDualProdEquiv`, of the readings of `v` and `v'`, times the sign
-`(-1) ^ (dim Λ * (dim ker T' + dim coker T') + dim coker T * dim coker T')` of
-`ContinuousLinearMap.detLineStabilizationEquiv_prodMap`. -/
+/-- *The kernel chart of a direct sum reads the direct sum isomorphism.* In the direct sum
+{lean}`(D₂.prodMap D₂', prodMapKerCoord q q')` of kernel charts of {lean}`T` and {lean}`T'`, the
+element of the determinant line of {lean}`T.prodMap T'` corresponding to $`v \otimes v'` under the
+direct sum isomorphism {name}`LinearMap.detLineProdMapEquiv` is read as the product, under
+{name}`TauCeti.detLineTensorDualProdEquiv`, of the readings of {lean}`v` and {lean}`v'`, times the
+sign
+$`(-1)^{\dim \Lambda \cdot (\dim \ker T' + \dim \operatorname{coker} T') + \dim \operatorname{coker} T \cdot \dim \operatorname{coker} T'}`
+of {name}`ContinuousLinearMap.detLineStabilizationEquiv_prodMap`. -/
 theorem detLineChartEquiv_prodMap (h : ((T.coprod D₂).prod q).IsInvertible)
     (h' : ((T'.coprod D₂').prod q').IsInvertible) [FiniteDimensional 𝕜 T.ker]
     [FiniteDimensional 𝕜 (F ⧸ T.range)] [FiniteDimensional 𝕜 T'.ker]
@@ -325,10 +343,11 @@ theorem detLineChartEquiv_prodMap (h : ((T.coprod D₂).prod q).IsInvertible)
     ← TauCeti.rTensor_detLineCongr_prodCongr_detLineTensorDualProdEquiv,
     ← hE, LinearEquiv.detLineCongr_trans, LinearEquiv.rTensor_trans_apply]
 
-/-- **The normalized direct sum in a direct sum of kernel charts.** With the sign
-`(-1) ^ (dim coker T * dim coker T')`, the direct sum of `v` and `v'` is read in the direct sum of
-kernel charts of `T` and `T'` as the product of the readings of `v` and `v'` times the sign
-`(-1) ^ (dim Λ * (dim G' + dim Λ'))`, which depends only on the charts. -/
+/-- *The normalized direct sum in a direct sum of kernel charts.* With the sign
+$`(-1)^{\dim \operatorname{coker} T \cdot \dim \operatorname{coker} T'}`, the direct sum of
+{lean}`v` and {lean}`v'` is read in the direct sum of kernel charts of {lean}`T` and {lean}`T'` as
+the product of the readings of {lean}`v` and {lean}`v'` times the sign
+$`(-1)^{\dim \Lambda \cdot (\dim G' + \dim \Lambda')}`, which depends only on the charts. -/
 theorem detLineChartEquiv_neg_one_pow_smul_prodMap (h : ((T.coprod D₂).prod q).IsInvertible)
     (h' : ((T'.coprod D₂').prod q').IsInvertible) [FiniteDimensional 𝕜 T.ker]
     [FiniteDimensional 𝕜 (F ⧸ T.range)] [FiniteDimensional 𝕜 T'.ker]
@@ -373,9 +392,10 @@ variable {E F E' F' X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Compl
   {v : ∀ x, (T x : E →ₗ[ℝ] F).detLine} {v' : ∀ x, (T' x : E' →ₗ[ℝ] F').detLine}
   {w : ∀ x, ((T x).prodMap (T' x) : E × E' →ₗ[ℝ] F × F').detLine} {s : Set X}
 
-/-- The step of `TauCeti.IsDetLineCoherentOn.prodMap` at one parameter: if kernel charts of `T`
-and `T'` valid at `x₀` read `v x` and `v' x`, for `x ∈ s` near `x₀`, as nonnegative multiples of
-their readings at `x₀`, then the direct sum family is coherent within `s` at `x₀`. -/
+/-- The step of {forward}`TauCeti.IsDetLineCoherentOn.prodMap` at one parameter: if kernel charts of
+{lean}`T` and {lean}`T'` valid at {lean}`x₀` read $`v(x)` and $`v'(x)`, for $`x \in s` near
+{lean}`x₀`, as nonnegative multiples of their readings at {lean}`x₀`, then the direct sum family is
+coherent within {lean}`s` at {lean}`x₀`. -/
 private theorem isDetLineCoherentWithinAt_prodMap {Λ G Λ' G' : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [FiniteDimensional ℝ G] [NormedAddCommGroup Λ'] [NormedSpace ℝ Λ'] [FiniteDimensional ℝ Λ']
@@ -433,20 +453,20 @@ private theorem isDetLineCoherentWithinAt_prodMap {Λ G Λ' G' : Type*} [NormedA
       ((-1 : ℝ) ^ (finrank ℝ Λ * (finrank ℝ G' + finrank ℝ Λ')) •
         (detLineTensorDualProdEquiv ℝ G Λ G' Λ').toLinearMap)
 
-/-- **The direct sum of coherent families is coherent.** Let `v` and `v'` be coherent families of
-elements of the determinant lines of continuous families `T` and `T'` of Fredholm operators on
-`s`. Then the family `w` of their direct sums, normalized by the sign
-`(-1) ^ (dim coker T x * dim coker T' x)`,
+/-- *The direct sum of coherent families is coherent.* Let {lean}`v` and {lean}`v'` be coherent
+families of elements of the determinant lines of continuous families {lean}`T` and {lean}`T'` of
+Fredholm operators on {lean}`s`. Then the family {lean}`w` of their direct sums, normalized by the
+sign $`(-1)^{\dim \operatorname{coker} T(x) \cdot \dim \operatorname{coker} T'(x)}`,
 
-`w x = (-1) ^ (dim coker T x * dim coker T' x) • (detLineProdMapEquiv (T x) (T' x)).symm
-  (v x ⊗ v' x)`,
+$`w(x) = (-1)^{\dim \operatorname{coker} T(x) \cdot \dim \operatorname{coker} T'(x)} \cdot \operatorname{detLineProdMapEquiv}(T(x), T'(x))^{-1}(v(x) \otimes v'(x))`,
 
-is coherent for the family `T x ⊕ T' x` on `s`. The sign is needed because cokernel dimensions jump
-along the family. The direct sum of two kernel charts is a kernel chart
-(`ContinuousLinearMap.IsInvertible.prod_coprod_prodMap`), which reads `w x` as the product of the
-readings of `v x` and `v' x` times a sign depending only on the charts
-(`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_prodMap`). So the direct sum isomorphism
-carries continuous orientations of `T` and `T'` to a continuous orientation of `T ⊕ T'`. -/
+is coherent for the family $`T x \oplus T' x` on {lean}`s`. The sign is needed because cokernel
+dimensions jump along the family. The direct sum of two kernel charts is a kernel chart
+({name}`ContinuousLinearMap.IsInvertible.prod_coprod_prodMap`), which reads {lean}`w x` as the
+product of the readings of {lean}`v x` and {lean}`v' x` times a sign depending only on the charts
+({name}`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_prodMap`). So the direct sum
+isomorphism carries continuous orientations of {lean}`T` and {lean}`T'` to a continuous orientation
+of $`T \oplus T'`. -/
 theorem IsDetLineCoherentOn.prodMap (hT : ContinuousOn T s) (hT' : ContinuousOn T' s)
     (hF : ∀ x ∈ s, IsFredholm (T x)) (hF' : ∀ x ∈ s, IsFredholm (T' x))
     (hv : IsDetLineCoherentOn T v s) (hv' : IsDetLineCoherentOn T' v' s)
@@ -468,12 +488,13 @@ section Transport
 
 variable {T : ℝ → E →L[ℝ] F} {T' : ℝ → E' →L[ℝ] F'} {a b : ℝ}
 
-/-- **Orientation transport commutes with direct sums.** Along paths `T` and `T'` of operators
-which are continuous and Fredholm between `a` and `b`, let the orientations of `v₀` and `v₀'` be
-transported to those of `u` and `u'`. Then along the direct sum path `T ⊕ T'` the orientation of
-the direct sum of `v₀` and `v₀'` is transported to that of the direct sum of `u` and `u'`, each
-normalized by the sign `(-1) ^ (dim coker T t * dim coker T' t)` of
-`TauCeti.IsDetLineCoherentOn.prodMap` at its endpoint. -/
+/-- *Orientation transport commutes with direct sums.* Along paths {lean}`T` and {lean}`T'` of
+operators which are continuous and Fredholm between {lean}`a` and {lean}`b`, let the orientations of
+{lean}`v₀` and {lean}`v₀'` be transported to those of {lean}`u` and {lean}`u'`. Then along the
+direct sum path $`T \oplus T'` the orientation of the direct sum of {lean}`v₀` and {lean}`v₀'` is
+transported to that of the direct sum of {lean}`u` and {lean}`u'`, each normalized by the sign
+$`(-1)^{\dim \operatorname{coker} T(t) \cdot \dim \operatorname{coker} T'(t)}` of
+{name}`TauCeti.IsDetLineCoherentOn.prodMap` at its endpoint. -/
 theorem detLineOrientationTransport_prodMap (hT : ContinuousOn T (uIcc a b))
     (hT' : ContinuousOn T' (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
     (hF' : ∀ t ∈ uIcc a b, IsFredholm (T' t)) [FiniteDimensional ℝ (T a).ker]

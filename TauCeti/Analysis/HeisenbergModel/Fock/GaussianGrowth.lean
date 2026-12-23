@@ -8,40 +8,52 @@ module
 public import TauCeti.Analysis.HeisenbergModel.Fock.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.FiniteProduct
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Reproducing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian integrals and bounds for Fock coefficients
 
-A quadratic exponential growth bound below the vacuum decay rate gives an explicit bound
-on the norm of the vacuum-weighted integral. When the function is bounded by
-powers of squared singular values, the estimate retains the factorial of each row length.
-The Gaussian Fourier integral `∫ β₁(y, b) e(b) dμ(b) = 2^|ι| e(y)` is computed from the same
-complex Gaussian integral.
+A quadratic exponential growth bound below the vacuum decay rate gives an explicit bound on the norm
+of the vacuum-weighted integral. When the function is bounded by powers of squared singular values,
+the estimate retains the factorial of each row length. The Gaussian Fourier integral
+$`\int \beta_1(y, b)\, e(b)\, d\mu(b) = 2^{|\iota|} e(y)` is computed from the same complex Gaussian
+integral.
 
 ## Main results
 
-* `TauCeti.Fock.integral_exp_neg_mul_sum_norm_sq`: the Fock mass of a real Gaussian of rate `b`.
-* `TauCeti.Fock.norm_integral_gaussian_smul_le_of_growth`: growth at rate `a < 1/2` costs
-  `(1/2 - a)⁻¹` per complex coordinate.
-* `TauCeti.Fock.norm_integral_gaussian_smul_le_of_row_growth`: the bound for integrands controlled
-  by products of powers of squared sizes, retaining the row factorials.
-* `TauCeti.Fock.gaussian_mul_gaussian_add_add`: `e(c) e(2x + c) = e(x)² e(x + c)²`.
-* `TauCeti.Fock.integral_heisenbergDatum_one_mul_gaussian`: the Gaussian Fourier integral
-  `∫ β₁(y, b) e(b) dμ(b) = 2^|ι| e(y)`.
+* {forward}`TauCeti.Fock.integral_exp_neg_mul_sum_norm_sq`: the Fock mass of a real Gaussian of rate
+  $`b`.
+* {forward}`TauCeti.Fock.norm_integral_gaussian_smul_le_of_growth`: growth at rate $`a < 1/2` costs
+  $`(1/2 - a)^{-1}` per complex coordinate.
+* {forward}`TauCeti.Fock.norm_integral_gaussian_smul_le_of_row_growth`: the bound for integrands
+  controlled by products of powers of squared sizes, retaining the row factorials.
+* {forward}`TauCeti.Fock.gaussian_mul_gaussian_add_add`: $`e(c) e(2x + c) = e(x)^2 e(x + c)^2`.
+* {forward}`TauCeti.Fock.integral_heisenbergDatum_one_mul_gaussian`: the Gaussian Fourier integral
+  $`\int \beta_1(y, b)\, e(b)\, d\mu(b) = 2^{|\iota|} e(y)`.
 
 ## Provenance
 
-* This is the analytic part of the Gaussian jet estimate in
-  [`JetConjugatesAndBounds.lean` of lsernau/grh-lean][short-proof], in particular the estimates
-  in `norm_jet_translate_le` and `hasConjugateGrowth_schurCoeffPoly`.
+* This is the analytic part of the Gaussian jet estimate in [`JetConjugatesAndBounds.lean` of
+  lsernau/grh-lean][short-proof], in particular the estimates in the source's norm bound for
+  translated jets and the source's conjugate-growth lemma for Schur coefficient polynomials.
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #49967](https://github.com/TauCetiProject/TauCeti/pull/49967).
-* `gaussian_mul_gaussian_add_add` and `integral_heisenbergDatum_one_mul_gaussian` are ported from
-  `New.Space.Splitting.integral_beta_mul_realVac` in `src/Lib/Weil/MixedModel/RealTheta.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean).
+* {forward (full := TauCeti.Fock.gaussian_mul_gaussian_add_add)}`gaussian_mul_gaussian_add_add` and
+  {forward (full := TauCeti.Fock.integral_heisenbergDatum_one_mul_gaussian)}`integral_heisenbergDatum_one_mul_gaussian`
+  are ported from
+  [`New.Space.Splitting.integral_beta_mul_realVac`][RealTheta-434] in
+  [src/Lib/Weil/MixedModel/RealTheta.lean][RealTheta] of
+  https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+  https://github.com/lsernau/grh-lean).
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean
+
+[RealTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/RealTheta.lean
+[RealTheta-434]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/RealTheta.lean#L434
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -53,8 +65,8 @@ namespace TauCeti.Fock
 
 variable {ι : Type*} [Fintype ι]
 
-/-- A real Gaussian of rate `b` has mass `b⁻¹` per complex coordinate for the
-Fock measure, which divides complex Lebesgue measure by `π` in each coordinate. -/
+/-- A real Gaussian of rate {lean}`b` has mass $`b^{-1}` per complex coordinate for the
+Fock measure, which divides complex Lebesgue measure by $`\pi` in each coordinate. -/
 theorem integral_exp_neg_mul_sum_norm_sq {b : ℝ} (hb : 0 < b) :
     ∫ y : ι → ℂ, Real.exp (-b * ∑ i, ‖y i‖ ^ 2) ∂measure ι = b⁻¹ ^ Fintype.card ι := by
   have h := integral_cexp_neg_sum_mul_norm_sq_add (ι := ι) (a := fun _ ↦ (b : ℂ))
@@ -71,8 +83,8 @@ theorem integral_exp_neg_mul_sum_norm_sq {b : ℝ} (hb : 0 < b) :
   congr 1
   field_simp [Real.pi_ne_zero]
 
-/-- If the norm of an integrand grows at rate `a < 1/2` in the squared Euclidean norm,
-then integrating it against the vacuum costs a factor `(1/2 - a)⁻¹` per complex
+/-- If the norm of an integrand grows at rate $`a < 1/2` in the squared Euclidean norm,
+then integrating it against the vacuum costs a factor $`(1/2 - a)^{-1}` per complex
 coordinate. The bound only needs to hold almost everywhere. -/
 theorem norm_integral_gaussian_smul_le_of_growth {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] {f : (ι → ℂ) → V} {a C : ℝ} (ha : a < 1 / 2)
@@ -94,11 +106,11 @@ theorem norm_integral_gaussian_smul_le_of_growth {V : Type*} [NormedAddCommGroup
       congr 2
       ring
 
-/-- Suppose a Fock integrand is bounded by a product of powers in squared sizes `ρ`,
-with total squared size at most `exp u` times the squared Euclidean norm of the argument.
-In particular the `ρ` can be squared singular values at the different complex places.
-For any growth parameter `L > 0`, the vacuum integral retains the row factorials and has
-an additional Gaussian mass factor `(2 * L + 2)` per complex coordinate. -/
+/-- Suppose a Fock integrand is bounded by a product of powers in squared sizes {lean}`ρ`,
+with total squared size at most $`\exp u` times the squared Euclidean norm of the argument.
+In particular the {lean}`ρ` can be squared singular values at the different complex places.
+For any growth parameter $`L > 0`, the vacuum integral retains the row factorials and has
+an additional Gaussian mass factor $`(2 \cdot L + 2)` per complex coordinate. -/
 theorem norm_integral_gaussian_smul_le_of_row_growth {V κ : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] {s : Finset κ} {n : κ → ℕ} {ρ : (ι → ℂ) → κ → ℝ}
     {f : (ι → ℂ) → V} {u L C : ℝ} (hL : 0 < L) (hC : 0 ≤ C)
@@ -123,7 +135,7 @@ theorem norm_integral_gaussian_smul_le_of_row_growth {V κ : Type*} [NormedAddCo
     (s.sqrt_prod_pow_le_exp_of_sum_le (ρ y) n hL hy.1 hs) hC).trans_eq ?_)
   rw [Real.exp_add, mul_assoc, div_mul_eq_mul_div, mul_div_assoc]
 
-/-- The parallelogram law for the Gaussian: `e(c) e(2x + c) = e(x)² e(x + c)²`. -/
+/-- The parallelogram law for the Gaussian: $`e(c) e(2x + c) = e(x)^2 e(x + c)^2`. -/
 theorem gaussian_mul_gaussian_add_add (x c : ι → ℂ) :
     gaussian ι c * gaussian ι (x + (x + c)) = gaussian ι x ^ 2 * gaussian ι (x + c) ^ 2 := by
   simp only [gaussian_apply, ← Complex.exp_add, ← Complex.exp_natCast_mul, Nat.cast_ofNat]
@@ -141,8 +153,8 @@ theorem gaussian_mul_gaussian_add_add (x c : ι → ℂ) :
   push_cast at hs' ⊢
   linear_combination (-1 / 2 : ℂ) * hs'
 
-/-- The **Gaussian Fourier integral**: `∫ β₁(y, b) e(b) dμ(b) = 2^|ι| e(y)` for the bicharacter
-`β₁` of the positive signs and the Fock measure `μ`. -/
+/-- The *Gaussian Fourier integral*: $`\int \beta_1(y, b)\, e(b)\, d\mu(b) = 2^{|\iota|} e(y)` for
+the bicharacter $`\beta_1` of the positive signs and the Fock measure $`\mu`. -/
 theorem integral_heisenbergDatum_one_mul_gaussian [DecidableEq ι] (y : ι → ℂ) :
     ∫ b, heisenbergDatum 1 y b * gaussian ι b ∂measure ι = 2 ^ Fintype.card ι * gaussian ι y := by
   have h_eq (b : ι → ℂ) : heisenbergDatum 1 y b * gaussian ι b =

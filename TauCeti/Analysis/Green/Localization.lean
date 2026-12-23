@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.WindingWeight.FiniteSum
 public import TauCeti.Analysis.Green.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Localization of planar Green fields
 
@@ -16,7 +18,7 @@ The union of a closed absolutely continuous curve's trace and winding support is
 The same holds for finitely many closed AC traces and their total weighted winding support,
 without any index-vanishing assumption. If every trace lies in an open field domain and the
 single or total index vanishes outside that domain, the compact union is contained in the
-domain. Smooth cutoffs then give globally `C¹` fields preserving circulation along each curve
+domain. Smooth cutoffs then give globally $`C^1` fields preserving circulation along each curve
 and the single or total winding-weighted curl integral.
 -/
 
@@ -84,7 +86,7 @@ end
 
 variable {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ}
 
-/-- A locally `C¹` field can be cut off to a globally `C¹`, compactly supported field without
+/-- A locally $`C^1` field can be cut off to a globally $`C^1`, compactly supported field without
 changing circulation or the winding-weighted curl integral. -/
 theorem _root_.AbsolutelyContinuousOnInterval.exists_contDiff_localization {P Q : ℂ → ℝ}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)

@@ -7,36 +7,40 @@ module
 
 public import TauCeti.Analysis.Fredholm.Prod
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Involutions and Fredholm operators
 
-Let `σ_X`, `σ_Y` be continuous linear involutions anticommuted by continuous linear maps `J_X`,
-`J_Y` with `J² = -1`, and let `T : X →L Y` commute with both `σ` and `J`. By
-`TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Involution`, splitting into
-`±1`-eigenspaces conjugates `T` to the product of its two restrictions, `J` conjugates these
-restrictions to each other, and the kernel, cokernel and index of `T` are twice those of its
-restriction to the `1`-eigenspaces. This file adds that an operator commuting with the involutions
-is Fredholm exactly when both its restrictions are, and, in the presence of `J`, exactly when its
-restriction to the `1`-eigenspaces is, so that the doubling formula
-`ContinuousLinearMap.index_eq_two_mul_index_restrictEigenspace` is a statement about Fredholm
+Let $`\sigma_X`, $`\sigma_Y` be continuous linear involutions anticommuted by continuous linear maps
+$`J_X`, $`J_Y` with $`J^2 = -1`, and let $`T : X \to L Y` commute with both $`\sigma` and $`J`. By
+{module}`TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Involution`, splitting into
+$`\pm1`-eigenspaces conjugates $`T` to the product of its two restrictions, $`J` conjugates these
+restrictions to each other, and the kernel, cokernel and index of $`T` are twice those of its
+restriction to the $`1`-eigenspaces. This file adds that an operator commuting with the involutions
+is Fredholm exactly when both its restrictions are, and, in the presence of $`J`, exactly when its
+restriction to the $`1`-eigenspaces is, so that the doubling formula
+{name}`ContinuousLinearMap.index_eq_two_mul_index_restrictEigenspace` is a statement about Fredholm
 indices.
 
 This is the abstract form of the doubling step for real Cauchy–Riemann operators with totally real
-boundary conditions, McDuff–Salamon, *J-holomorphic Curves and Symplectic Topology*, proof of
+boundary conditions, McDuff–Salamon, _J-holomorphic Curves and Symplectic Topology_, proof of
 Theorem C.1.10.
 
 ## Main declarations
 
-* `ContinuousLinearMap.isFredholm_iff_isFredholm_restrictEigenspace_one_and_neg_one`: an operator
-  commuting with the involutions is Fredholm exactly when its restrictions to the `1`- and
-  `-1`-eigenspaces are.
-* `ContinuousLinearMap.IsFredholm.restrictEigenspace_one` and
-  `ContinuousLinearMap.IsFredholm.restrictEigenspace_neg_one`: these restrictions of a Fredholm
-  operator are Fredholm, and `ContinuousLinearMap.IsFredholm.finiteDimensional_restrictEigenspace`:
-  they have finite-dimensional kernels and cokernels.
-* `ContinuousLinearMap.isFredholm_iff_isFredholm_restrictEigenspace`: Fredholmness is detected on
-  the `1`-eigenspaces.
+* {forward}`ContinuousLinearMap.isFredholm_iff_isFredholm_restrictEigenspace_one_and_neg_one`: an
+  operator commuting with the involutions is Fredholm exactly when its restrictions to the $`1`- and
+  $`-1`-eigenspaces are.
+* {forward}`ContinuousLinearMap.IsFredholm.restrictEigenspace_one` and
+  {forward}`ContinuousLinearMap.IsFredholm.restrictEigenspace_neg_one`: these restrictions of a
+  Fredholm operator are Fredholm, and
+  {forward}`ContinuousLinearMap.IsFredholm.finiteDimensional_restrictEigenspace`: they have
+  finite-dimensional kernels and cokernels.
+* {forward}`ContinuousLinearMap.isFredholm_iff_isFredholm_restrictEigenspace`: Fredholmness is
+  detected on the $`1`-eigenspaces.
 -/
 
 public section
@@ -50,9 +54,9 @@ variable [AddCommGroup Y] [Module 𝕜 Y] [TopologicalSpace Y] [IsTopologicalAdd
 variable [ContinuousConstSMul 𝕜 Y]
 variable {σX JX : X →L[𝕜] X} {σY JY : Y →L[𝕜] Y}
 
-/-- An operator commuting with the involutions `σ` is Fredholm if and only if its restrictions to
-the `1`-eigenspaces and to the `-1`-eigenspaces are: splitting by the involutions conjugates it to
-the product of the two restrictions. -/
+/-- An operator commuting with the involutions $`\sigma` is Fredholm if and only if its restrictions
+to the $`1`-eigenspaces and to the $`-1`-eigenspaces are: splitting by the involutions conjugates it
+to the product of the two restrictions. -/
 theorem isFredholm_iff_isFredholm_restrictEigenspace_one_and_neg_one (T : X →L[𝕜] Y)
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY) (hT : T.comp σX = σY.comp T) :
     IsFredholm T ↔
@@ -60,22 +64,22 @@ theorem isFredholm_iff_isFredholm_restrictEigenspace_one_and_neg_one (T : X →L
   rw [isFredholm_iff_of_comp_eq _ _ (equivEigenspaceProd_comp T hσX hσY hT),
     isFredholm_prodMap_iff]
 
-/-- The restriction to the `1`-eigenspaces of a Fredholm operator commuting with the involutions
-`σ` is Fredholm. -/
+/-- The restriction to the $`1`-eigenspaces of a Fredholm operator commuting with the involutions
+$`\sigma` is Fredholm. -/
 theorem IsFredholm.restrictEigenspace_one {T : X →L[𝕜] Y} (hTF : IsFredholm T)
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY) (hT : T.comp σX = σY.comp T) :
     IsFredholm (T.restrictEigenspace hT 1) :=
   ((isFredholm_iff_isFredholm_restrictEigenspace_one_and_neg_one T hσX hσY hT).1 hTF).1
 
-/-- The restriction to the `-1`-eigenspaces of a Fredholm operator commuting with the involutions
-`σ` is Fredholm. -/
+/-- The restriction to the $`-1`-eigenspaces of a Fredholm operator commuting with the involutions
+$`\sigma` is Fredholm. -/
 theorem IsFredholm.restrictEigenspace_neg_one {T : X →L[𝕜] Y} (hTF : IsFredholm T)
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY) (hT : T.comp σX = σY.comp T) :
     IsFredholm (T.restrictEigenspace hT (-1)) :=
   ((isFredholm_iff_isFredholm_restrictEigenspace_one_and_neg_one T hσX hσY hT).1 hTF).2
 
-/-- The restrictions to the `1`- and `-1`-eigenspaces of a Fredholm operator commuting with the
-involutions `σ` have finite-dimensional kernels and cokernels, as the instances on determinant
+/-- The restrictions to the $`1`- and $`-1`-eigenspaces of a Fredholm operator commuting with the
+involutions $`\sigma` have finite-dimensional kernels and cokernels, as the instances on determinant
 lines of the restrictions require. -/
 theorem IsFredholm.finiteDimensional_restrictEigenspace {T : X →L[𝕜] Y} (hTF : IsFredholm T)
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY) (hT : T.comp σX = σY.comp T) :
@@ -89,8 +93,8 @@ theorem IsFredholm.finiteDimensional_restrictEigenspace {T : X →L[𝕜] Y} (hT
   have := hTF.finite_coker
   T.finiteDimensional_restrictEigenspace hσX hσY hT
 
-/-- An operator commuting with the involutions `σ` and the anticommuting maps `J` is Fredholm if
-and only if its restriction to the `1`-eigenspaces is. -/
+/-- An operator commuting with the involutions $`\sigma` and the anticommuting maps $`J` is Fredholm
+if and only if its restriction to the $`1`-eigenspaces is. -/
 theorem isFredholm_iff_isFredholm_restrictEigenspace (T : X →L[𝕜] Y)
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY)
     (hJX : JX.comp JX = -ContinuousLinearMap.id 𝕜 X) (hJσX : σX.comp JX = -JX.comp σX)

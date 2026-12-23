@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.Comparison.Weighted
 public import TauCeti.Analysis.Green.Winding
 public import TauCeti.Analysis.Green.WindingWeight.Domain
 
+set_option doc.verso true
+
 /-!
 # Winding-weighted Green as canonical manifold integration
 

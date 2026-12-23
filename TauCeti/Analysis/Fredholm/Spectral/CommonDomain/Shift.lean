@@ -13,60 +13,67 @@ import TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.Spectrum
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral flow of a path of shifts counts the eigenvalues it crosses
 
-Let `ι : D →L H` be a compact operator from a real Banach space into a real Hilbert space and
-`B : D →L H` an operator symmetric through `ι`, `⟪B x, ι y⟫ = ⟪ι x, B y⟫`, with some invertible
-shift `B - c₀ ι`, such as the asymptotic operator `J₀ ∂ₜ + S` of the Floer equation with
-`D = H¹` and `H = L²`. The *eigenvalues* of the pencil are the real `c` at which `B x = c ι x` for
-some `x ≠ 0`; the kernel of `B - c ι` is the eigenspace, and its dimension the multiplicity of `c`.
-These are finite (`ContinuousLinearMap.finiteDimensional_ker_smul_sub`), and only finitely many
-eigenvalues lie in a bounded set
-(`ContinuousLinearMap.finite_inter_setOf_not_isInvertible_smul_sub`).
+Let $`\iota : D \to L H` be a compact operator from a real Banach space into a real Hilbert space
+and $`B : D \to L H` an operator symmetric through $`\iota`,
+$`\langle B x, \iota y \rangle = \langle \iota x, B y \rangle`, with some invertible shift
+$`B - c_0 \iota`, such as the asymptotic operator $`J_0 \partial_t + S` of the Floer equation with
+$`D = H^1` and $`H = L^2`. The _eigenvalues_ of the pencil are the real $`c` at which
+$`B x = c \iota x` for some $`x \ne 0`; the kernel of $`B - c \iota` is the eigenspace, and its
+dimension the multiplicity of $`c`. These are finite
+({name}`ContinuousLinearMap.finiteDimensional_ker_smul_sub`), and only finitely many eigenvalues lie
+in a bounded set ({name}`ContinuousLinearMap.finite_inter_setOf_not_isInvertible_smul_sub`).
 
-This file computes the spectral flow `TauCeti.domainSpectralFlow` of the paths of shifts
-`s ↦ B - λ(s) ι`. These are the paths along which the asymptotic operator of an end of a Floer
-cylinder moves when the end is given an exponential weight: conjugating the trajectory operator by
-`exp w` replaces its asymptotic operator `B` by `B - w' ι`.
+This file computes the spectral flow {name}`TauCeti.domainSpectralFlow` of the paths of shifts
+$`s \mapsto B - \lambda(s) \iota`. These are the paths along which the asymptotic operator of an end
+of a Floer cylinder moves when the end is given an exponential weight: conjugating the trajectory
+operator by $`\exp w` replaces its asymptotic operator $`B` by $`B - w' \iota`.
 
-* **The linear path.** The path `t ↦ B - t ι` has derivative `-ι`, so its crossing form at a
-  crossing `t` is `x ↦ -‖ι x‖²` on the eigenspace of `t`. An invertible shift makes `ι` injective on
-  every eigenspace, so every crossing is regular and negative definite
-  (`ContinuousLinearMap.nondegenerate_domainCrossingForm_neg`,
-  `ContinuousLinearMap.sigNeg_domainCrossingForm_neg`). By the regular-crossing formula, for
-  `a ≤ b` both not eigenvalues, the spectral flow from `a` to `b` is minus the number of
-  eigenvalues in `(a, b)`, counted with multiplicity
-  (`TauCeti.domainSpectralFlow_sub_smul_eq_neg_finsum`): each eigenvalue `c` of the pencil gives
-  the eigenvalue `c - t` of `B - t ι`, which crosses `0` downwards at `t = c`.
-* **Paths of shifts.** For a continuous `λ` on `[a, b]` with `λ a` and `λ b` not eigenvalues, the
-  path `s ↦ B - λ(s) ι` is a reparametrization of the linear path, and its spectral flow is the
-  number of eigenvalues in `(λ b, λ a)` minus the number in `(λ a, λ b)`
-  (`TauCeti.domainSpectralFlow_sub_smul_comp_eq_finsum_sub_finsum`): it only depends on the
-  endpoints `λ a` and `λ b`.
-* **Shifts along a path.** For a path `A` with `A μ - c ι` invertible for every `μ ∈ [p, q]` and
-  some `c ≥ 0`, the spectral flow around the rectangle `(ε, μ) ↦ A μ - ε ι`, `ε ∈ [0, c]`, vanishes
-  and its side at `ε = c` has none. So the spectral flow of `A` from `p` to `q` is the spectral
-  flow of the shifts of `A p` from `0` to `c` minus that of the shifts of `A q`
-  (`TauCeti.domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul`).
+* *The linear path.* The path $`t \mapsto B - t \iota` has derivative $`-\iota`, so its crossing
+  form at a crossing $`t` is $`x \mapsto -\|\iota x\|^2` on the eigenspace of $`t`. An invertible
+  shift makes $`\iota` injective on every eigenspace, so every crossing is regular and negative
+  definite ({forward}`ContinuousLinearMap.nondegenerate_domainCrossingForm_neg`,
+  {forward}`ContinuousLinearMap.sigNeg_domainCrossingForm_neg`). By the regular-crossing formula,
+  for $`a \le b` both not eigenvalues, the spectral flow from $`a` to $`b` is minus the number of
+  eigenvalues in $`(a, b)`, counted with multiplicity
+  ({forward}`TauCeti.domainSpectralFlow_sub_smul_eq_neg_finsum`): each eigenvalue $`c` of the pencil
+  gives the eigenvalue $`c - t` of $`B - t \iota`, which crosses $`0` downwards at $`t = c`.
+* *Paths of shifts.* For a continuous $`\lambda` on $`[a, b]` with $`\lambda(a)` and $`\lambda(b)`
+  not eigenvalues, the path $`s \mapsto B - \lambda(s) \iota` is a reparametrization of the linear
+  path, and its spectral flow is the number of eigenvalues in $`(\lambda(b), \lambda(a))` minus the
+  number in $`(\lambda(a), \lambda(b))`
+  ({forward}`TauCeti.domainSpectralFlow_sub_smul_comp_eq_finsum_sub_finsum`): it only depends on the
+  endpoints $`\lambda(a)` and $`\lambda(b)`.
+* *Shifts along a path.* For a path $`A` with $`A \mu - c \iota` invertible for every
+  $`\mu \in [p, q]` and some $`c \ge 0`, the spectral flow around the rectangle
+  $`(\varepsilon, \mu) \mapsto A \mu - \varepsilon \iota`, $`\varepsilon \in [0, c]`, vanishes and
+  its side at $`\varepsilon = c` has none. So the spectral flow of $`A` from $`p` to $`q` is the
+  spectral flow of the shifts of $`A(p)` from $`0` to $`c` minus that of the shifts of $`A(q)`
+  ({forward}`TauCeti.domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul`).
 
 ## Main results
 
-* `ContinuousLinearMap.sigNeg_domainCrossingForm_neg`: the negative index of the crossing form of
-  a shift path at a crossing is the multiplicity of the eigenvalue.
-* `TauCeti.domainSpectralFlow_sub_smul_eq_neg_finsum`: the spectral flow of `t ↦ B - t ι` is minus
-  the number of eigenvalues crossed.
-* `TauCeti.domainSpectralFlow_sub_smul_comp_eq_finsum_sub_finsum`: the spectral flow of a path of
-  shifts `s ↦ B - λ(s) ι` is the signed number of eigenvalues crossed by `λ`.
-* `TauCeti.domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul`: over an interval along
-  which one shift `A μ - c ι` stays invertible, the spectral flow of `A` is a difference of
-  spectral flows of shifts at the ends.
+* {forward}`ContinuousLinearMap.sigNeg_domainCrossingForm_neg`: the negative index of the crossing
+  form of a shift path at a crossing is the multiplicity of the eigenvalue.
+* {forward}`TauCeti.domainSpectralFlow_sub_smul_eq_neg_finsum`: the spectral flow of
+  $`t \mapsto B - t \iota` is minus the number of eigenvalues crossed.
+* {forward}`TauCeti.domainSpectralFlow_sub_smul_comp_eq_finsum_sub_finsum`: the spectral flow of a
+  path of shifts $`s \mapsto B - \lambda(s) \iota` is the signed number of eigenvalues crossed by
+  $`\lambda`.
+* {forward}`TauCeti.domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul`: over an interval
+  along which one shift $`A \mu - c \iota` stays invertible, the spectral flow of $`A` is a
+  difference of spectral flows of shifts at the ends.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Theorem 4.21 (the regular-crossing formula) and Section 4.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Theorem 4.21 (the regular-crossing formula) and Section 4.
 -/
 
 public section
@@ -81,32 +88,32 @@ namespace ContinuousLinearMap
 
 variable {ι A : D →L[ℝ] H}
 
-/-- If `ι` is injective on the kernel of `A`, the crossing form `x ↦ -‖ι x‖²` with derivative
-`-ι` is negative at every nonzero vector. -/
+/-- If {lean}`ι` is injective on the kernel of {lean}`A`, the crossing form
+$`x \mapsto -\|\iota x\|^2` with derivative $`-\iota` is negative at every nonzero vector. -/
 private theorem domainCrossingForm_neg_lt_zero
     (hA : Injective ((ι : D →ₗ[ℝ] H) ∘ₗ A.ker.subtype)) {x : A.ker} (hx : x ≠ 0) :
     ι.domainCrossingForm A (-ι) x < 0 := by
   have h : ι x ≠ 0 := fun h ↦ hx (hA (by simpa using h))
   simpa [real_inner_self_eq_norm_sq] using pow_pos (norm_pos_iff.2 h) 2
 
-/-- If `ι` is injective on the kernel of `A`, the crossing form with derivative `-ι` is
-nondegenerate. -/
+/-- If {lean}`ι` is injective on the kernel of {lean}`A`, the crossing form with derivative
+$`-\iota` is nondegenerate. -/
 theorem nondegenerate_domainCrossingForm_neg (hA : Injective ((ι : D →ₗ[ℝ] H) ∘ₗ A.ker.subtype)) :
     (ι.domainCrossingForm A (-ι)).Nondegenerate :=
   QuadraticMap.Anisotropic.nondegenerate fun x hx ↦ by
     by_contra hne
     exact (domainCrossingForm_neg_lt_zero hA hne).ne hx
 
-/-- The crossing form with derivative `-ι`, which is `x ↦ -‖ι x‖²`, takes no positive values, so
-its positive index of inertia vanishes. -/
+/-- The crossing form with derivative $`-\iota`, which is $`x \mapsto -\|\iota x\|^2`, takes no
+positive values, so its positive index of inertia vanishes. -/
 @[simp]
 theorem sigPos_domainCrossingForm_neg : sigPos (ι.domainCrossingForm A (-ι)) = 0 := by
   by_cases hfin : FiniteDimensional ℝ A.ker
   · exact (QuadraticForm.forall_nonpos_iff_sigPos_eq_zero _).1 fun x ↦ by simp
   · exact QuadraticForm.sigPos_eq_zero_of_not_finite _ hfin
 
-/-- If `ι` is injective on the kernel of `A`, the crossing form with derivative `-ι` is negative
-definite, so its negative index of inertia is the dimension of the kernel. -/
+/-- If {lean}`ι` is injective on the kernel of {lean}`A`, the crossing form with derivative
+$`-\iota` is negative definite, so its negative index of inertia is the dimension of the kernel. -/
 theorem sigNeg_domainCrossingForm_neg (hA : Injective ((ι : D →ₗ[ℝ] H) ∘ₗ A.ker.subtype)) :
     sigNeg (ι.domainCrossingForm A (-ι)) = finrank ℝ A.ker := by
   by_cases hfin : FiniteDimensional ℝ A.ker
@@ -125,29 +132,31 @@ open ContinuousLinearMap
 
 variable {ι B : D →L[ℝ] H} {c₀ : ℝ}
 
-/-- An invertible shift `B - c₀ ι` makes `ι` injective on the kernel of every `B - c ι`. -/
+/-- An invertible shift $`B - c_0 \iota` makes {lean}`ι` injective on the kernel of every
+$`B - c \iota`. -/
 private theorem injective_comp_subtype_ker_sub_smul (h₀ : (B - c₀ • ι).IsInvertible) (c : ℝ) :
     Injective ((ι : D →ₗ[ℝ] H) ∘ₗ (B - c • ι).ker.subtype) :=
   injective_comp_subtype_ker_of_injective_smul_sub (c := c₀ - c) fun x y hxy ↦
     h₀.injective (by simpa [sub_smul, sub_sub_sub_cancel_right] using congrArg Neg.neg hxy)
 
-/-- A shift `B - t ι` of an operator `B` symmetric through `ι` is symmetric through `ι`. -/
+/-- A shift $`B - t \iota` of an operator {lean}`B` symmetric through {lean}`ι` is symmetric through
+{lean}`ι`. -/
 theorem inner_sub_smul_apply_comm (hSymm : ∀ x y, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) (t : ℝ)
     (x y : D) : ⟪(B - t • ι) x, ι y⟫_ℝ = ⟪ι x, (B - t • ι) y⟫_ℝ := by
   simp [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, hSymm]
 
-/-- An invertible shift `B - c₀ ι` provides an invertible shift `c • ι - (B - t ι)` of every
-`B - t ι`. -/
+/-- An invertible shift $`B - c_0 \iota` provides an invertible shift
+$`c \cdot \iota - (B - t \iota)` of every $`B - t \iota`. -/
 theorem exists_isInvertible_smul_sub_sub_smul (h₀ : (B - c₀ • ι).IsInvertible) (t : ℝ) :
     ∃ c : ℝ, (c • ι - (B - t • ι)).IsInvertible :=
   ⟨c₀ - t, by simpa [sub_smul, sub_sub_sub_cancel_right] using isInvertible_sub_comm.1 h₀⟩
 
 variable [CompleteSpace D] [CompleteSpace H]
 
-/-- **The spectral flow of the linear path of shifts.** Let `ι` be compact and `B` symmetric
-through `ι`. For `a ≤ b` such that `B - a ι` and `B - b ι` are invertible, the spectral flow of
-`t ↦ B - t ι` from `a` to `b` is minus the number of eigenvalues of the pencil `B x = c ι x` in
-`(a, b)`, counted with multiplicity. -/
+/-- *The spectral flow of the linear path of shifts.* Let {lean}`ι` be compact and {lean}`B`
+symmetric through {lean}`ι`. For $`a \le b` such that $`B - a \iota` and $`B - b \iota` are
+invertible, the spectral flow of $`t \mapsto B - t \iota` from {lean}`a` to {lean}`b` is minus the
+number of eigenvalues of the pencil $`B x = c \iota x` in $`(a, b)`, counted with multiplicity. -/
 theorem domainSpectralFlow_sub_smul_eq_neg_finsum (hι : IsCompactOperator ι)
     (hSymm : ∀ x y, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) {a b : ℝ} (hab : a ≤ b)
     (ha : (B - a • ι).IsInvertible) (hb : (B - b • ι).IsInvertible) :
@@ -167,11 +176,12 @@ theorem domainSpectralFlow_sub_smul_eq_neg_finsum (hι : IsCompactOperator ι)
     zero_sub]]
   simp only [finsum_neg_distrib]
 
-/-- **The spectral flow of a path of shifts.** Let `ι` be compact and `B` symmetric through `ι`,
-and let `λ` be continuous on `[a, b]`, with `B - λ(a) ι` and `B - λ(b) ι` invertible. The spectral
-flow of `s ↦ B - λ(s) ι` from `a` to `b` is the number of eigenvalues of the pencil
-`B x = c ι x` in `(λ b, λ a)` minus the number in `(λ a, λ b)`, counted with multiplicity. At most
-one of the two intervals is nonempty. -/
+/-- *The spectral flow of a path of shifts.* Let {lean}`ι` be compact and {lean}`B` symmetric
+through {lean}`ι`, and let $`\lambda` be continuous on $`[a, b]`, with $`B - \lambda(a) \iota` and
+$`B - \lambda(b) \iota` invertible. The spectral flow of $`s \mapsto B - \lambda(s) \iota` from
+{lean}`a` to {lean}`b` is the number of eigenvalues of the pencil $`B x = c \iota x` in
+$`(\lambda(b), \lambda(a))` minus the number in $`(\lambda(a), \lambda(b))`, counted with
+multiplicity. At most one of the two intervals is nonempty. -/
 theorem domainSpectralFlow_sub_smul_comp_eq_finsum_sub_finsum (hι : IsCompactOperator ι)
     (hSymm : ∀ x y, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) {lam : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hlam : ContinuousOn lam (Icc a b)) (ha : (B - lam a • ι).IsInvertible)
@@ -195,11 +205,14 @@ theorem domainSpectralFlow_sub_smul_comp_eq_finsum_sub_finsum (hι : IsCompactOp
       domainSpectralFlow_sub_smul_eq_neg_finsum hι hSymm h hb ha, Ioo_eq_empty_of_le h,
       finsum_mem_empty, sub_zero, neg_neg]
 
-/-- **The spectral flow over an interval of invertible shifts.** Let `ι` be compact and `A` a path
-of operators continuous on `[p, q]`, each symmetric through `ι`. If `A μ - c ι` is invertible for
-every `μ ∈ [p, q]`, with `c ≥ 0`, the spectral flow of `A` from `p` to `q` is the spectral flow of
-the shifts `ε ↦ A p - ε ι` from `0` to `c` minus that of `ε ↦ A q - ε ι`: the spectral flow around
-the rectangle `(ε, μ) ↦ A μ - ε ι` vanishes, and its side at `ε = c` has none. -/
+/-- *The spectral flow over an interval of invertible shifts.* Let {lean}`ι` be compact and
+{lean}`A` a path of operators continuous on $`[p, q]`, each symmetric through {lean}`ι`. If
+$`A \mu - c \iota` is invertible for every $`\mu \in [p, q]`, with $`c \ge 0`, the spectral flow of
+{lean}`A` from {lean}`p` to {lean}`q` is the spectral flow of the shifts
+$`\varepsilon \mapsto A p - \varepsilon \iota` from $`0` to {lean}`c` minus that of
+$`\varepsilon \mapsto A q - \varepsilon \iota`: the spectral flow around the rectangle
+$`(\varepsilon, \mu) \mapsto A \mu - \varepsilon \iota` vanishes, and its side at $`\varepsilon = c`
+has none. -/
 theorem domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul (hι : IsCompactOperator ι)
     {A : ℝ → D →L[ℝ] H} {p q c : ℝ} (hpq : p ≤ q) (hc : 0 ≤ c) (hA : ContinuousOn A (Icc p q))
     (hSymm : ∀ μ ∈ Icc p q, ∀ x y, ⟪A μ x, ι y⟫_ℝ = ⟪ι x, A μ y⟫_ℝ)

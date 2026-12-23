@@ -17,53 +17,69 @@ import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth density and Schwartz intertwining in Besov spaces
 
-Let `φ : E → ℝ` be a smooth bump function on a finite-dimensional real inner product space and let
-`Δⱼ` (`j ≥ 0`) be its inhomogeneous Littlewood–Paley blocks. Every Schwartz function `f ∈ 𝓢(E, F)`
-embeds continuously into `B^s_{p,q}(E, F)` via `SchwartzMap.toBesovSpaceCLM` (defined in
-`TauCeti.Analysis.Sobolev.BesselPotential.Besov` for all `s ∈ ℝ` and `1 ≤ p, q ≤ ∞`), intertwining
-Besov and Bernstein inclusions, change of bump, `postcomp`, Bessel-potential inclusions and the
-`B^s_{2,2} ≃ H^{s,2}` equivalence, dyadic partial sums `TauCeti.BesovSpace.partialSumCLM`
-(defined in `TauCeti.Analysis.FunctionalSpaces.BesovSpace.PartialSum`), Fourier multipliers,
+Let $`\varphi : E \to \mathbb{R}` be a smooth bump function on a finite-dimensional real inner
+product space and let $`\Delta_j` ($`j \ge 0`) be its inhomogeneous Littlewood–Paley blocks. Every
+Schwartz function $`f \in \mathcal{S}(E, F)` embeds continuously into $`B^s_{p,q}(E, F)` via
+{name}`SchwartzMap.toBesovSpaceCLM` (defined in
+{module}`TauCeti.Analysis.Sobolev.BesselPotential.Besov` for all $`s \in \mathbb{R}` and
+$`1 \le p, q \le \infty`), intertwining Besov and Bernstein inclusions, change of bump,
+{name (full := TauCeti.BesovSpace.postcomp)}`postcomp`, Bessel-potential inclusions and the
+$`B^s_{2,2} \simeq H^{s,2}` equivalence, dyadic partial sums
+{name}`TauCeti.BesovSpace.partialSumCLM` (defined in
+{module}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.PartialSum`), Fourier multipliers,
 Bessel-potential lifting, and smooth multiplication.
 
-Because the Fourier transform of each dyadic partial sum `S_N u` has compact support, `S_N u` lies
-in `B^{s+1}_{p,1} ⊆ H^{s+1,p}`, so for `1 ≤ p < ∞` it lies in the closure of `𝓢(E, F)` in
-`B^s_{p,q}` for *every* `1 ≤ q ≤ ∞` (including `q = ∞`). Combining this with `S_N u → u` for
-`q < ∞` (`TauCeti.BesovSpace.tendsto_partialSumCLM`) and the density of compactly supported smooth
-functions in `𝓢(E, F)` shows that both `𝓢(E, F)` and `{f ∈ 𝓢(E, F) | HasCompactSupport f}` are
-norm-dense in `B^s_{p,q}(E, F)` whenever `1 ≤ p < ∞` and `1 ≤ q < ∞`.
+Because the Fourier transform of each dyadic partial sum $`S_N u` has compact support, $`S_N u` lies
+in $`B^{s+1}_{p,1} \subseteq H^{s+1,p}`, so for $`1 \le p < \infty` it lies in the closure of
+$`\mathcal{S}(E, F)` in $`B^s_{p,q}` for _every_ $`1 \le q \le \infty` (including $`q = \infty`).
+Combining this with $`S_N u \to u` for $`q < \infty`
+({name}`TauCeti.BesovSpace.tendsto_partialSumCLM`) and the density of compactly supported smooth
+functions in $`\mathcal{S}(E, F)` shows that both $`\mathcal{S}(E, F)` and
+$`\{f \in \mathcal{S}(E, F) \mid \operatorname{HasCompactSupport}(f)\}` are norm-dense in
+$`B^s_{p,q}(E, F)` whenever $`1 \le p < \infty` and $`1 \le q < \infty`.
 
 ## Main declarations
 
-* `SchwartzMap.inclusion_toBesovSpaceCLM`, `SchwartzMap.inclusionOfLT_toBesovSpaceCLM`,
-  `SchwartzMap.inclusionOfExponentLE_toBesovSpaceCLM`, `SchwartzMap.bumpEquiv_toBesovSpaceCLM`,
-  `SchwartzMap.toBesovSpaceCLM_postcompCLM`, `SchwartzMap.toBesovSpace_toBesselPotentialSpaceCLM`,
-  `SchwartzMap.toBesselPotentialSpace_toBesovSpaceCLM`,
-  `SchwartzMap.besselPotentialSpaceEquiv_toBesovSpaceCLM`,
-  `SchwartzMap.besselPotentialSpaceEquiv_symm_toBesselPotentialSpaceCLM`,
-  `SchwartzMap.partialSumCLM_toBesovSpaceCLM`, `SchwartzMap.fourierMultiplierCLM_toBesovSpaceCLM`,
-  `SchwartzMap.besselPotentialEquiv_toBesovSpaceCLM`, `SchwartzMap.smulLeftCLM_toBesovSpaceCLM`
-  and `SchwartzMap.compCLM_toBesovSpaceCLM`: compatibility of `SchwartzMap.toBesovSpaceCLM` with
-  inclusions, change of bump, `postcomp`, `BesselPotentialSpace`, dyadic partial sums, Fourier
-  multipliers, Bessel-potential lifting, smooth multiplication and pullback by diffeomorphisms.
-* `SchwartzMap.toBesovSpaceCLM_injective`: the inclusion of `𝓢(E, F)` into `B^s_{p,q}` is
-  injective.
-* `SchwartzMap.denseRange_toBesovSpaceCLM` and
-  `SchwartzMap.dense_image_toBesovSpaceCLM_hasCompactSupport`: for `1 ≤ p < ∞` and `1 ≤ q < ∞`,
-  Schwartz functions and compactly supported smooth functions are dense in `B^s_{p,q}(E, F)`.
-* `TauCeti.BesovSpace.continuousLinearMap_ext` and
-  `TauCeti.BesovSpace.continuousLinearMap_ext_hasCompactSupport`: continuous semilinear maps out of
-  `B^s_{p,q}(E, F)` (`p, q < ∞`) are determined by their values on (compactly supported) Schwartz
-  functions.
+* {forward}`SchwartzMap.inclusion_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.inclusionOfLT_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.inclusionOfExponentLE_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.bumpEquiv_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.toBesovSpaceCLM_postcompCLM`,
+  {forward}`SchwartzMap.toBesovSpace_toBesselPotentialSpaceCLM`,
+  {forward}`SchwartzMap.toBesselPotentialSpace_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.besselPotentialSpaceEquiv_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.besselPotentialSpaceEquiv_symm_toBesselPotentialSpaceCLM`,
+  {forward}`SchwartzMap.partialSumCLM_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.fourierMultiplierCLM_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.besselPotentialEquiv_toBesovSpaceCLM`,
+  {forward}`SchwartzMap.smulLeftCLM_toBesovSpaceCLM` and
+  {forward}`SchwartzMap.compCLM_toBesovSpaceCLM`: compatibility of
+  {name}`SchwartzMap.toBesovSpaceCLM` with inclusions, change of bump,
+  {name (full := TauCeti.BesovSpace.postcomp)}`postcomp`, {name}`BesselPotentialSpace`, dyadic
+  partial sums, Fourier multipliers, Bessel-potential lifting, smooth multiplication and pullback by
+  diffeomorphisms.
+* {forward}`SchwartzMap.toBesovSpaceCLM_injective`: the inclusion of $`\mathcal{S}(E, F)` into
+  $`B^s_{p,q}` is injective.
+* {forward}`SchwartzMap.denseRange_toBesovSpaceCLM` and
+  {forward}`SchwartzMap.dense_image_toBesovSpaceCLM_hasCompactSupport`: for $`1 \le p < \infty` and
+  $`1 \le q < \infty`, Schwartz functions and compactly supported smooth functions are dense in
+  $`B^s_{p,q}(E, F)`.
+* {forward}`TauCeti.BesovSpace.continuousLinearMap_ext` and
+  {forward}`TauCeti.BesovSpace.continuousLinearMap_ext_hasCompactSupport`: continuous semilinear
+  maps out of $`B^s_{p,q}(E, F)` ($`p, q < \infty`) are determined by their values on (compactly
+  supported) Schwartz functions.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Section 6.2 (Theorem 6.2.3).
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.2.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Section 6.2 (Theorem 6.2.3).
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.2.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Proposition 2.74.
 -/
@@ -110,7 +126,8 @@ theorem bumpEquiv_toBesovSpaceCLM (φ' : ContDiffBump (0 : E)) (f : 𝓢(E, F)) 
       toBesovSpaceCLM F φ' s p q f :=
   TauCeti.BesovSpace.ext (by simp)
 
-/-- On Schwartz functions, `TauCeti.BesovSpace.postcomp` is post-composition of Schwartz maps. -/
+/-- On Schwartz functions, {name}`TauCeti.BesovSpace.postcomp` is post-composition of Schwartz maps.
+-/
 theorem toBesovSpaceCLM_postcompCLM (L : F →L[ℂ] G) (f : 𝓢(E, F)) :
     toBesovSpaceCLM G φ s p q (f.postcompCLM L) =
       TauCeti.BesovSpace.postcomp φ s p q L (toBesovSpaceCLM F φ s p q f) := by
@@ -187,8 +204,8 @@ theorem smulLeftCLM_toBesovSpaceCLM {g : E → ℂ}
       toBesovSpaceCLM F φ s p q (smulLeftCLM F g f) :=
   TauCeti.BesovSpace.ext (by simp [TemperedDistribution.smulLeftCLM_toTemperedDistributionCLM_eq])
 
-/-- On Schwartz functions, the pullback `TauCeti.BesovSpace.compCLM` along `Φ` is composition with
-`Φ`. -/
+/-- On Schwartz functions, the pullback {name}`TauCeti.BesovSpace.compCLM` along {lean}`Φ` is
+composition with {lean}`Φ`. -/
 @[simp]
 theorem compCLM_toBesovSpaceCLM {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
     (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
@@ -201,7 +218,7 @@ theorem compCLM_toBesovSpaceCLM {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperat
   TauCeti.BesovSpace.ext (by simp)
 
 variable (F φ s p q) in
-/-- The inclusion of Schwartz functions into `B^s_{p,q}` is injective. -/
+/-- The inclusion of Schwartz functions into $`B^s_{p,q}` is injective. -/
 theorem toBesovSpaceCLM_injective : Function.Injective (toBesovSpaceCLM F φ s p q) :=
   fun u v h ↦ toBesselPotentialSpaceCLM_injective s p <|
     BesselPotentialSpace.ext (by simpa using congrArg TauCeti.BesovSpace.toDistr h)
@@ -212,8 +229,8 @@ namespace TauCeti.BesovSpace
 
 open TemperedDistribution
 
-/-- Almost everywhere, the `j`-th block of `f` in `B^s_{p,q}` is the Schwartz function
-`𝓕⁻ (ψⱼ • 𝓕 f)`. -/
+/-- Almost everywhere, the {lean}`j`-th block of {lean}`f` in $`B^s_{p,q}` is the Schwartz function
+$`\mathcal{F}^- (\psi_j \cdot \mathcal{F} f)`. -/
 theorem coeFn_block_toBesovSpaceCLM {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞}
     [Fact (1 ≤ p)] [Fact (1 ≤ q)] (f : 𝓢(E, F)) (j : ℕ) :
     (SchwartzMap.toBesovSpaceCLM F φ s p q f).block j =ᵐ[volume]
@@ -226,9 +243,9 @@ section Density
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- For `1 ≤ p < ∞` and *every* `1 ≤ q ≤ ∞` (including `q = ∞`), each dyadic partial sum `S_N u`
-lies in the `B^s_{p,q}`-norm closure of `𝓢(E, F)`: it lifts to `H^{s+1,p}(E, F)`, where Schwartz
-functions are dense. -/
+/-- For $`1 \le p < \infty` and _every_ $`1 \le q \le \infty` (including $`q = \infty`), each dyadic
+partial sum $`S_N u` lies in the $`B^s_{p,q}`-norm closure of $`\mathcal{S}(E, F)`: it lifts to
+$`H^{s+1,p}(E, F)`, where Schwartz functions are dense. -/
 theorem partialSumCLM_mem_closure_range_toBesovSpaceCLM (hp : p ≠ ∞) (N : ℕ)
     (u : BesovSpace F φ s p q) :
     partialSumCLM F φ s p q N u ∈
@@ -249,8 +266,8 @@ theorem partialSumCLM_mem_closure_range_toBesovSpaceCLM (hp : p ≠ ∞) (N : �
   rwa [← Set.range_comp, hcomp] at himg
 
 /-- Compactly supported smooth functions and Schwartz functions have the same norm closure in every
-Besov space `B^s_{p,q}(E, F)` (`1 ≤ p, q ≤ ∞`), because compactly supported functions are dense in
-`𝓢(E, F)` and `SchwartzMap.toBesovSpaceCLM` is continuous. -/
+Besov space $`B^s_{p,q}(E, F)` ($`1 \le p, q \le \infty`), because compactly supported functions are
+dense in $`\mathcal{S}(E, F)` and {name}`SchwartzMap.toBesovSpaceCLM` is continuous. -/
 theorem closure_image_toBesovSpaceCLM_hasCompactSupport :
     closure (SchwartzMap.toBesovSpaceCLM F φ s p q ''
         {f : 𝓢(E, F) | HasCompactSupport (f : E → F)}) =
@@ -258,16 +275,16 @@ theorem closure_image_toBesovSpaceCLM_hasCompactSupport :
   rw [← closure_image_closure (map_continuous _), SchwartzMap.dense_hasCompactSupport.closure_eq,
     Set.image_univ]
 
-/-- **Schwartz functions are dense in `B^s_{p,q}(E, F)`** for `1 ≤ p < ∞` and `1 ≤ q < ∞`
-(Bergh–Löfström, Theorem 6.2.3 / Triebel, Section 2.3.2). -/
+/-- *Schwartz functions are dense in $`B^s_{p,q}(E, F)`* for $`1 \le p < \infty` and
+$`1 \le q < \infty` (Bergh–Löfström, Theorem 6.2.3 / Triebel, Section 2.3.2). -/
 theorem _root_.SchwartzMap.denseRange_toBesovSpaceCLM (φ : ContDiffBump (0 : E)) (s : ℝ)
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hp : p ≠ ∞) (hq : q ≠ ∞) :
     DenseRange (SchwartzMap.toBesovSpaceCLM (E := E) F φ s p q) := fun u ↦
   isClosed_closure.mem_of_tendsto (tendsto_partialSumCLM hq u)
     (Eventually.of_forall fun N ↦ partialSumCLM_mem_closure_range_toBesovSpaceCLM hp N u)
 
-/-- **Compactly supported smooth functions are dense in `B^s_{p,q}(E, F)`** for `1 ≤ p < ∞` and
-`1 ≤ q < ∞`. -/
+/-- *Compactly supported smooth functions are dense in $`B^s_{p,q}(E, F)`* for $`1 \le p < \infty`
+and $`1 \le q < \infty`. -/
 theorem _root_.SchwartzMap.dense_image_toBesovSpaceCLM_hasCompactSupport
     (φ : ContDiffBump (0 : E)) (s : ℝ) {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hp : p ≠ ∞) (hq : q ≠ ∞) :
@@ -276,8 +293,8 @@ theorem _root_.SchwartzMap.dense_image_toBesovSpaceCLM_hasCompactSupport
   (SchwartzMap.denseRange_toBesovSpaceCLM φ s hp hq).dense_image (map_continuous _)
     SchwartzMap.dense_hasCompactSupport
 
-/-- Explicit norm approximation in `B^s_{p,q}(E, F)` (`p, q < ∞`) by compactly supported Schwartz
-functions. -/
+/-- Explicit norm approximation in $`B^s_{p,q}(E, F)` ($`p, q < \infty`) by compactly supported
+Schwartz functions. -/
 theorem exists_hasCompactSupport_norm_sub_lt (hp : p ≠ ∞) (hq : q ≠ ∞)
     (u : BesovSpace F φ s p q) {ε : ℝ} (hε : 0 < ε) :
     ∃ f : 𝓢(E, F), HasCompactSupport (f : E → F) ∧
@@ -286,8 +303,8 @@ theorem exists_hasCompactSupport_norm_sub_lt (hp : p ≠ ∞) (hq : q ≠ ∞)
     ((SchwartzMap.dense_image_toBesovSpaceCLM_hasCompactSupport φ s hp hq) u) ε hε
   exact ⟨f, hf, by rwa [dist_eq_norm] at hdist⟩
 
-/-- Continuous semilinear maps out of `B^s_{p,q}(E, F)` (`p, q < ∞`) into a Hausdorff space are
-determined by their values on compactly supported Schwartz functions. -/
+/-- Continuous semilinear maps out of $`B^s_{p,q}(E, F)` ($`p, q < \infty`) into a Hausdorff space
+are determined by their values on compactly supported Schwartz functions. -/
 theorem continuousLinearMap_ext_hasCompactSupport {R : Type*} [Semiring R] {σ : ℂ →+* R}
     {Z : Type*} [AddCommMonoid Z] [Module R Z] [TopologicalSpace Z] [T2Space Z]
     (hp : p ≠ ∞) (hq : q ≠ ∞) {T T' : BesovSpace F φ s p q →SL[σ] Z}
@@ -301,8 +318,8 @@ theorem continuousLinearMap_ext_hasCompactSupport {R : Type*} [Semiring R] {σ :
   rintro _ ⟨f, hf, rfl⟩
   exact h f hf
 
-/-- Continuous semilinear maps out of `B^s_{p,q}(E, F)` (`p, q < ∞`) into a Hausdorff space are
-determined by their values on Schwartz functions. -/
+/-- Continuous semilinear maps out of $`B^s_{p,q}(E, F)` ($`p, q < \infty`) into a Hausdorff space
+are determined by their values on Schwartz functions. -/
 theorem continuousLinearMap_ext {R : Type*} [Semiring R] {σ : ℂ →+* R}
     {Z : Type*} [AddCommMonoid Z] [Module R Z] [TopologicalSpace Z] [T2Space Z]
     (hp : p ≠ ∞) (hq : q ≠ ∞) {T T' : BesovSpace F φ s p q →SL[σ] Z}

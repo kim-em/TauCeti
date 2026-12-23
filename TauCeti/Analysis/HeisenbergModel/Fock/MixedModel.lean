@@ -7,43 +7,57 @@ module
 
 public import TauCeti.Analysis.HeisenbergModel.Fock.Moment
 import TauCeti.Analysis.Matrix.LinftyOpMulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed Schrödinger–Fock models
 
-Let `ε'` be signs on `ι'` and `ε` signs on `ι`. A *mixed model* of the Fock space `𝓕(ε')` along
-`ℂ^p` reads a vector `v ∈ 𝓕(ε')` as the function `a ↦ slice a v` on `ℂ^p` with values in the smaller
-Fock space `𝓕(ε)`. It is described by a decomposition `ℂ^{ι'} = L ℂ^p + I ℂ^ι + K ℂ^p` and two laws:
-the Heisenberg operator of `L a' + I w + K b` translates the argument by `a'`, acts by `w` on the
-value and multiplies by the phase `β₁(2a + a', b) = exp (i Im b* (2a + a'))`, and the vacuum is
-read as `exp (-|a|²)` times the vacuum of `𝓕(ε)`.
+Let $`\varepsilon'` be signs on $`\iota'` and $`\varepsilon` signs on $`\iota`. A _mixed model_ of
+the Fock space $`\mathcal{F}(\varepsilon')` along $`\mathbb{C}^p` reads a vector
+$`v \in \mathcal{F}(\varepsilon')` as the function $`a \mapsto \operatorname{slice}(a, v)` on
+$`\mathbb{C}^p` with values in the smaller Fock space $`\mathcal{F}(\varepsilon)`. It is described
+by a decomposition $`\mathbb{C}^{\iota'} = L \mathbb{C}^p + I \mathbb{C}^{\iota} + K \mathbb{C}^p`
+and two laws: the Heisenberg operator of $`L a' + I w + K b` translates the argument by $`a'`, acts
+by $`w` on the value and multiplies by the phase
+$`\beta_1(2a + a', b) = \exp (i \operatorname{Im} b^* (2a + a'))`, and the vacuum is read as
+$`\exp(-|a|^2)` times the vacuum of $`\mathcal{F}(\varepsilon)`.
 
-The values of a mixed model decay rapidly: their moments, weighted by any power of `1 + ‖a‖`, are
-bounded by a higher moment of `v`. In particular the values of a vector with finite moments have
+The values of a mixed model decay rapidly: their moments, weighted by any power of $`1 + \|a\|`, are
+bounded by a higher moment of $`v`. In particular the values of a vector with finite moments have
 finite moments.
 
 ## Main definitions
 
-* `TauCeti.Fock.MixedModel`: a mixed model from the signs `ε'` to the signs `ε` along `p`.
+* {forward}`TauCeti.Fock.MixedModel`: a mixed model from the signs $`\varepsilon'` to the signs
+  $`\varepsilon` along $`p`.
 
 ## Main results
 
-* `TauCeti.Fock.MixedModel.exists_moment_slice_le`: for all `N`, `M` there is a finite `C` with
-  `(1 + ‖a‖) ^ M M_N(slice a v) ≤ C M_{N + M}(v)`.
-* `TauCeti.Fock.MixedModel.hasFiniteMoments_slice`: the values of a vector with finite moments have
-  finite moments.
+* {forward}`TauCeti.Fock.MixedModel.exists_moment_slice_le`: for all $`N`, $`M` there is a finite
+  $`C` with $`(1 + \|a\|)^M M_N(\operatorname{slice}(a, v)) \le C M_{N + M}(v)`.
+* {forward}`TauCeti.Fock.MixedModel.hasFiniteMoments_slice`: the values of a vector with finite
+  moments have finite moments.
 
 ## Provenance
 
 Adapted from leanprover-community/riemann-hypothesis
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
-https://github.com/lsernau/grh-lean), at commit `bc0e48a9c6`, file
-`src/Lib/Weil/MixedModel/FockSections.lean` (`New.Fock.MixedModel`,
-`New.Fock.MixedModel.exists_fockMoment_slice_le`, `New.Fock.MixedModel.isSchwartzVector_slice`).
+https://github.com/lsernau/grh-lean), at commit [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+[src/Lib/Weil/MixedModel/FockSections.lean][FockSections] (the source's structure
+New.Fock.MixedModel (here {forward}`TauCeti.Fock.MixedModel`), the source's lemma
+New.Fock.MixedModel.exists_fockMoment_slice_le (here
+{forward}`TauCeti.Fock.MixedModel.exists_moment_slice_le`), the source's lemma
+New.Fock.MixedModel.isSchwartzVector_slice (here
+{forward}`TauCeti.Fock.MixedModel.hasFiniteMoments_slice`)).
 
 ## References
 
-* G. B. Folland, *Harmonic analysis in phase space*, Ann. of Math. Stud. 122 (1989), Chapter 1.
+* G. B. Folland, _Harmonic analysis in phase space_, Ann. of Math. Stud. 122 (1989), Chapter 1.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[FockSections]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/FockSections.lean
 -/
 
 public noncomputable section
@@ -57,31 +71,33 @@ variable {ι ι' p : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [Decidab
   [DecidableEq p]
 
 variable (p) in
-/-- A *mixed (Schrödinger–Fock) model* of `𝓕(ε')` along `ℂ^p` with values in `𝓕(ε)`, for a
-decomposition `ℂ^{ι'} = L ℂ^p + I ℂ^ι + K ℂ^p`: a vector `v` is read as the function
-`a ↦ slice a v`. The Heisenberg operator of `L a' + I w + K b` translates the argument by `a'`, acts
-by `w` on the value and multiplies by `β₁(2a + a', b)`; the vacuum is read as `exp (-|a|²)` times
-the vacuum. -/
+/-- A _mixed (Schrödinger–Fock) model_ of $`\mathcal{F}(\varepsilon')` along $`\mathbb{C}^p` with
+values in $`\mathcal{F}(\varepsilon)`, for a decomposition
+$`\mathbb{C}^{\iota'} = L \mathbb{C}^p + I \mathbb{C}^{\iota} + K \mathbb{C}^p`: a vector $`v` is
+read as the function $`a \mapsto \operatorname{slice}(a, v)`. The Heisenberg operator of
+$`L a' + I w + K b` translates the argument by $`a'`, acts by $`w` on the value and multiplies by
+$`\beta_1(2a + a', b)`; the vacuum is read as $`\exp(-|a|^2)` times the vacuum. -/
 structure MixedModel (ε' : ι' → ℤˣ) (ε : ι → ℤˣ) where
-  /-- The directions that translate the argument in `ℂ^p`. -/
+  /-- The directions that translate the argument in $`\mathbb{C}^p`. -/
   L : Matrix ι' p ℂ
-  /-- The directions that multiply by a character of `ℂ^p`. -/
+  /-- The directions that multiply by a character of $`\mathbb{C}^p`. -/
   K : Matrix ι' p ℂ
   /-- The directions that act on the values, in the small Fock space. -/
   I : Matrix ι' ι ℂ
-  /-- The value at `a ∈ ℂ^p`, a bounded map from the large Fock space to the small one. -/
+  /-- The value at $`a \in \mathbb{C}^p`, a bounded map from the large Fock space to the small one.
+-/
   slice : (p → ℂ) → FockSpace ε' →L[ℂ] FockSpace ε
-  /-- Every vector `y` is `L (A y) + I (W y) + K (B y)` for some matrices `A`, `W`, `B`. -/
+  /-- Every vector $`y` is $`L(A y) + I(W y) + K(B y)` for some matrices $`A`, $`W`, $`B`. -/
   exists_decomp :
     ∃ (A : Matrix p ι' ℂ) (W : Matrix ι ι' ℂ) (B : Matrix p ι' ℂ),
       ∀ y : ι' → ℂ, L *ᵥ A *ᵥ y + I *ᵥ W *ᵥ y + K *ᵥ B *ᵥ y = y
-  /-- The Heisenberg operator of `L a' + I w + K b` translates the argument by `a'`, acts by `w` on
-  the value and multiplies by the phase `β₁(2a + a', b)`. -/
+  /-- The Heisenberg operator of $`L a' + I w + K b` translates the argument by {lean}`a'`, acts by
+  {lean}`w` on the value and multiplies by the phase $`\beta_1(2a + a', b)`. -/
   slice_heisenbergRep (a a' : p → ℂ) (w : ι → ℂ) (b : p → ℂ) (v : FockSpace ε') :
     slice a (ReproducingModel.heisenbergRep (L *ᵥ a' + I *ᵥ w + K *ᵥ b) v) =
       heisenbergDatum (1 : p → ℤˣ) (2 • a + a') b •
         ReproducingModel.heisenbergRep w (slice (a + a') v)
-  /-- The vacuum is read as the Gaussian `exp (-|a|²)` times the vacuum of the small space. -/
+  /-- The vacuum is read as the Gaussian $`\exp(-|a|^2)` times the vacuum of the small space. -/
   slice_vacuum (a : p → ℂ) :
     slice a ReproducingModel.vacuum = cexp (-(star a ⬝ᵥ a)) • ReproducingModel.vacuum
 
@@ -90,8 +106,9 @@ namespace MixedModel
 variable {ε' : ι' → ℤˣ} {ε : ι → ℤˣ} (h : MixedModel p ε' ε)
 
 open scoped Matrix.Norms.Operator in
-/-- *Rapid decay of the values* of a mixed model: for all `N`, `M` there is a finite `C` with
-`(1 + ‖a‖) ^ M M_N(slice a v) ≤ C M_{N + M}(v)` for all `a` and `v`. -/
+/-- _Rapid decay of the values_ of a mixed model: for all {lean}`N`, {lean}`M` there is a finite
+$`C` with $`(1 + \|a\|)^M M_N(\operatorname{slice}(a, v)) \le C M_{N + M}(v)` for all $`a` and $`v`.
+-/
 theorem exists_moment_slice_le (N M : ℕ) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (a : p → ℂ) (v : FockSpace ε'),
       (1 + ‖a‖ₑ) ^ M * moment N (h.slice a v) ≤ C * moment (N + M) v := by

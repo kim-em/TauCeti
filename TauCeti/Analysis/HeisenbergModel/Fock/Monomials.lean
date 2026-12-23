@@ -11,40 +11,54 @@ import Mathlib.Topology.Algebra.MvPolynomial
 import TauCeti.Analysis.HeisenbergModel.Fock.Fischer
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.SpecialFunctions.Gaussian.EntireDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The monomials in the Gaussian `L²` space of entire functions
+# The monomials in the Gaussian $`L^2` space of entire functions
 
-Write `|z|² = ∑ i, ‖z i‖²` on `ι → ℂ`, `μ = π^{-|ι|} dz` (`TauCeti.Fock.measure`), and let `ℬ` be
-the space of entire functions `F` on `ι → ℂ` with `‖F‖²_ℬ = ∫ |F(z)|² exp (-|z|²) dμ(z) < ∞`.
-For a multi-index `α : ι →₀ ℕ` write `z^α = ∏ i, z i ^ α i` and `α! = ∏ i, (α i)!`. This file
-shows that the monomials are an orthogonal family in `ℬ` with `‖z^α‖²_ℬ = α!`, and that it is
-complete: the polynomials are dense in `ℬ`, and an entire function of `ℬ` orthogonal to every
-monomial is zero. So the normalised monomials `(α!)^{-1/2} z^α` are orthonormal and complete.
+Write $`|z|^2 = \sum_i \|z_i\|^2` on $`\iota \to \mathbb{C}`, $`\mu = \pi^{-|\iota|} dz`
+({name}`TauCeti.Fock.measure`), and let $`\mathcal{B}` be the space of entire functions $`F` on
+$`\iota \to \mathbb{C}` with
+$`\|F\|_{\mathcal{B}}^2 = \int |F(z)|^2 \exp(-|z|^2) \, d\mu(z) < \infty`. For a multi-index
+$`\alpha`, a finitely supported function $`\iota \to \mathbb{N}`, write
+$`z^{\alpha} = \prod_i z_i^{\alpha_i}` and $`\alpha! = \prod_i (\alpha_i)!`. This file shows that
+the monomials are an orthogonal family in $`\mathcal{B}` with
+$`\|z^{\alpha}\|_{\mathcal{B}}^2 = \alpha!`, and that it is complete: the polynomials are dense in
+$`\mathcal{B}`, and an entire function of $`\mathcal{B}` orthogonal to every monomial is zero. So
+the normalised monomials $`(\alpha!)^{-1/2} z^{\alpha}` are orthonormal and complete.
 
-All three statements are read off the Fock space `𝓕(ε)` through the Bargmann map `𝔟`
-(`TauCeti.Fock.bargmann`), which sends the polynomial vector `v_P` to `P`, turns the inner product
-of `𝓕(ε)` into the pairing `∫ conj (F(z)) G(z) exp (-|z|²) dμ(z)`, and maps `𝓕(ε)` onto the entire
-functions with `‖F‖₁ = ∫ |F(z)| exp (-|z|² / 2) dμ(z) < ∞`, with `‖F‖_ℬ ≤ ‖F‖₁`.
+All three statements are read off the Fock space $`\mathcal{F}(\varepsilon)` through the Bargmann
+map $`\mathfrak{b}` ({name}`TauCeti.Fock.bargmann`), which sends the polynomial vector $`v_P` to
+$`P`, turns the inner product of $`\mathcal{F}(\varepsilon)` into the pairing
+$`\int \operatorname{conj}(F(z)) \, G(z) \exp(-|z|^2) \, d\mu(z)`, and maps
+$`\mathcal{F}(\varepsilon)` onto the entire functions with
+$`\|F\|_1 = \int |F(z)| \exp(-|z|^2 / 2) \, d\mu(z) < \infty`, with
+$`\|F\|_{\mathcal{B}} \le \|F\|_1`.
 
-* *Orthogonality* is the Fischer pairing of monomial vectors
-  (`TauCeti.Fock.innerSL_polyVector_monomial`).
-* *Density.* An entire `F ∈ ℬ` is close in `ℬ` to an entire `G` with `‖G‖₁ < ∞`
-  (`TauCeti.exists_integrable_norm_mul_exp_and_integral_norm_sub_sq_lt`), and `G = 𝔟 v` is close
-  to a polynomial for `‖·‖₁`, hence for `‖·‖_ℬ`, because the polynomial vectors are dense in
-  `𝓕(ε)` (`TauCeti.Fock.denseRange_polyVector`).
-* *Completeness.* If `F ∈ ℬ` is orthogonal to every monomial, it is orthogonal to every polynomial
-  `P`, so `‖F‖²_ℬ = ∫ conj (F - P) F exp (-|z|²) dμ ≤ ‖F - P‖²_ℬ + ‖F‖²_ℬ / 4`. Density makes the
-  first term small, so `‖F‖_ℬ = 0`, and `F = 0` because it is continuous.
+* _Orthogonality_ is the Fischer pairing of monomial vectors
+  ({name}`TauCeti.Fock.innerSL_polyVector_monomial`).
+* _Density._ An entire $`F \in \mathcal{B}` is close in $`\mathcal{B}` to an entire $`G` with
+  $`\|G\|_1 < \infty` ({name}`TauCeti.exists_integrable_norm_mul_exp_and_integral_norm_sub_sq_lt`),
+  and $`G = \mathfrak{b} v` is close to a polynomial for $`\|\cdot\|_1`, hence for
+  $`\|\cdot\|_{\mathcal{B}}`, because the polynomial vectors are dense in
+  $`\mathcal{F}(\varepsilon)` ({name}`TauCeti.Fock.denseRange_polyVector`).
+* _Completeness._ If $`F \in \mathcal{B}` is orthogonal to every monomial, it is orthogonal to every
+  polynomial $`P`, so
+  $`\|F\|_{\mathcal{B}}^2 = \int \operatorname{conj}(F - P) \, F \exp(-|z|^2) \, d\mu \le \|F - P\|_{\mathcal{B}}^2 + \|F\|_{\mathcal{B}}^2 / 4`.
+  Density makes the first term small, so $`\|F\|_{\mathcal{B}} = 0`, and $`F = 0` because it is
+  continuous.
 
 ## Main results
 
-* `MvPolynomial.integrable_norm_eval_sq_mul_exp`: the polynomials lie in `ℬ`.
-* `Finsupp.integral_conj_eval_monomial_mul_eval_monomial_mul_exp`: the monomials are
-  orthogonal in `ℬ`, with `‖z^α‖²_ℬ = α!`.
-* `TauCeti.Fock.exists_integral_norm_sub_eval_sq_mul_exp_lt`: the polynomials are dense in `ℬ`.
-* `TauCeti.Fock.eq_zero_of_forall_integral_conj_eval_monomial_mul_mul_exp_eq_zero`: an entire
-  function of `ℬ` orthogonal to every monomial is zero.
+* {forward}`MvPolynomial.integrable_norm_eval_sq_mul_exp`: the polynomials lie in $`\mathcal{B}`.
+* {forward}`Finsupp.integral_conj_eval_monomial_mul_eval_monomial_mul_exp`: the monomials are
+  orthogonal in $`\mathcal{B}`, with $`\|z^{\alpha}\|_{\mathcal{B}}^2 = \alpha!`.
+* {forward}`TauCeti.Fock.exists_integral_norm_sub_eval_sq_mul_exp_lt`: the polynomials are dense in
+  $`\mathcal{B}`.
+* {forward}`TauCeti.Fock.eq_zero_of_forall_integral_conj_eval_monomial_mul_mul_exp_eq_zero`: an
+  entire function of $`\mathcal{B}` orthogonal to every monomial is zero.
 -/
 
 public noncomputable section
@@ -54,14 +68,14 @@ open scoped ComplexConjugate
 
 variable {ι : Type*} [Fintype ι]
 
-/-! ### The polynomials in the Gaussian `L²` space -/
+/-! ### The polynomials in the Gaussian $`L^2` space -/
 
 namespace MvPolynomial
 
 open TauCeti.Fock
 
-/-- **The polynomials lie in the Gaussian `L²` space**: `|P(z)|² exp (-|z|²)` is integrable for
-`μ = π^{-|ι|} dz`. -/
+/-- *The polynomials lie in the Gaussian $`L^2` space*: $`|P(z)|^2 \exp(-|z|^2)` is integrable for
+$`\mu = \pi^{-|\iota|} dz`. -/
 theorem integrable_norm_eval_sq_mul_exp (P : MvPolynomial ι ℂ) :
     Integrable (fun z ↦ ‖eval z P‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) (measure ι) := by
   classical
@@ -75,9 +89,10 @@ namespace Finsupp
 
 open TauCeti.Fock
 
-/-- **The monomials are orthogonal in the Gaussian `L²` space**:
-`∫ conj (z^α) z^β exp (-|z|²) dμ(z)` is `α! = ∏ i, (α i)!` if `α = β` and `0` otherwise, for
-`μ = π^{-|ι|} dz`. -/
+/-- *The monomials are orthogonal in the Gaussian $`L^2` space*:
+$`\int \operatorname{conj}(z^{\alpha}) \, z^{\beta} \exp(-|z|^2) \, d\mu(z)` is
+$`\alpha! = \prod_i (\alpha_i)!` if $`\alpha = \beta` and $`0` otherwise, for
+$`\mu = \pi^{-|\iota|} dz`. -/
 theorem integral_conj_eval_monomial_mul_eval_monomial_mul_exp [DecidableEq ι]
     (α β : ι →₀ ℕ) :
     ∫ z, conj (eval z (monomial α 1)) * eval z (monomial β 1) *
@@ -94,10 +109,11 @@ namespace TauCeti.Fock
 
 /-! ### Density of the polynomials -/
 
-/-- **The polynomials are dense in the Gaussian `L²` space of entire functions.** Let `F` be an
-entire function on `ι → ℂ` with `∫ |F(z)|² exp (-|z|²) dμ(z) < ∞`, for `μ = π^{-|ι|} dz`. For
-every `δ > 0` there is a polynomial `P` such that `|F(z) - P(z)|² exp (-|z|²)` is integrable and
-`∫ |F(z) - P(z)|² exp (-|z|²) dμ(z) < δ`. -/
+/-- *The polynomials are dense in the Gaussian $`L^2` space of entire functions.* Let {lean}`F` be
+an entire function on $`\iota \to \mathbb{C}` with
+$`\int |F(z)|^2 \exp(-|z|^2) \, d\mu(z) < \infty`, for $`\mu = \pi^{-|\iota|} dz`. For every
+$`\delta > 0` there is a polynomial $`P` such that $`|F(z) - P(z)|^2 \exp(-|z|^2)` is integrable and
+$`\int |F(z) - P(z)|^2 \exp(-|z|^2) \, d\mu(z) < \delta`. -/
 theorem exists_integral_norm_sub_eval_sq_mul_exp_lt {F : (ι → ℂ) → ℂ} (hF : Differentiable ℂ F)
     (h2 : Integrable (fun z ↦ ‖F z‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) (measure ι))
     {δ : ℝ} (hδ : 0 < δ) :
@@ -142,8 +158,8 @@ theorem exists_integral_norm_sub_eval_sq_mul_exp_lt {F : (ι → ℂ) → ℂ} (
 
 /-! ### Completeness of the monomials -/
 
-/-- For `f` and `g` with `|f|² exp (-|z|²)` and `|g|² exp (-|z|²)` integrable,
-`conj (f(z)) g(z) exp (-|z|²)` is integrable. -/
+/-- For {lean}`f` and {lean}`g` with $`|f|^2 \exp(-|z|^2)` and $`|g|^2 \exp(-|z|^2)` integrable,
+$`\operatorname{conj}(f(z)) \, g(z) \exp(-|z|^2)` is integrable. -/
 private theorem integrable_conj_mul_mul_exp {f g : (ι → ℂ) → ℂ}
     (hf : AEStronglyMeasurable f (measure ι)) (hg : AEStronglyMeasurable g (measure ι))
     (hf2 : Integrable (fun z ↦ ‖f z‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) (measure ι))
@@ -156,8 +172,8 @@ private theorem integrable_conj_mul_mul_exp {f g : (ι → ℂ) → ℂ}
   rw [Pi.add_apply, norm_mul, norm_mul, Complex.norm_conj, Complex.norm_of_nonneg hw]
   nlinarith [mul_nonneg (mul_nonneg (norm_nonneg (f z)) (norm_nonneg (g z))) hw]
 
-/-- An `F` with `|F|² exp (-|z|²)` integrable that is orthogonal to every monomial is orthogonal to
-every polynomial. -/
+/-- An {lean}`F` with $`|F|^2 \exp(-|z|^2)` integrable that is orthogonal to every monomial is
+orthogonal to every polynomial. -/
 private theorem integral_conj_eval_mul_mul_exp_eq_zero {F : (ι → ℂ) → ℂ}
     (hF : AEStronglyMeasurable F (measure ι))
     (h2 : Integrable (fun z ↦ ‖F z‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) (measure ι))
@@ -180,9 +196,11 @@ private theorem integral_conj_eval_mul_mul_exp_eq_zero {F : (ι → ℂ) → ℂ
     simp only [map_add, add_mul]
     rw [integral_add (hint P) (hint Q), hP, hQ, add_zero]
 
-/-- **The monomials are complete in the Gaussian `L²` space of entire functions.** Let `F` be an
-entire function on `ι → ℂ` with `∫ |F(z)|² exp (-|z|²) dμ(z) < ∞`, for `μ = π^{-|ι|} dz`. If
-`∫ conj (z^α) F(z) exp (-|z|²) dμ(z) = 0` for every multi-index `α`, then `F = 0`. -/
+/-- *The monomials are complete in the Gaussian $`L^2` space of entire functions.* Let {lean}`F` be
+an entire function on $`\iota \to \mathbb{C}` with
+$`\int |F(z)|^2 \exp(-|z|^2) \, d\mu(z) < \infty`, for $`\mu = \pi^{-|\iota|} dz`. If
+$`\int \operatorname{conj}(z^{\alpha}) \, F(z) \exp(-|z|^2) \, d\mu(z) = 0` for every multi-index
+$`\alpha`, then $`F = 0`. -/
 theorem eq_zero_of_forall_integral_conj_eval_monomial_mul_mul_exp_eq_zero {F : (ι → ℂ) → ℂ}
     (hF : Differentiable ℂ F)
     (h2 : Integrable (fun z ↦ ‖F z‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) (measure ι))

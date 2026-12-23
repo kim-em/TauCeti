@@ -9,52 +9,62 @@ public import Mathlib.Analysis.Calculus.Monotone
 public import TauCeti.Analysis.GradientFlow.EVI.Basic
 public import TauCeti.Analysis.GradientFlow.MaximalSlope.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # EVI solutions are curves of maximal slope
 
-Let `φ : X → EReal` be a lower semicontinuous energy on a metric space and let `u` be an `EVI_λ`
-solution for `φ` (`TauCeti.IsEVISolution`). This file shows that `u` is also a gradient flow of `φ`
-in the energy-dissipation sense: on `(0, ∞)` it is a `2`-curve of maximal slope for `φ` with
-respect to the descending slope `|∂φ|`, and the energy-dissipation inequality is an identity,
+Let $`\varphi : X \to \operatorname{EReal}` be a lower semicontinuous energy on a metric space and
+let $`u` be an $`\mathrm{EVI}_\lambda` solution for $`\varphi` ({name}`TauCeti.IsEVISolution`). This
+file shows that $`u` is also a gradient flow of $`\varphi` in the energy-dissipation sense: on
+$`(0, \infty)` it is a $`2`-curve of maximal slope for $`\varphi` with respect to the descending
+slope $`|\partial\varphi|`, and the energy-dissipation inequality is an identity,
 
-`φ (u s) = φ (u t) + (1/2) ∫_s^t |u'|² + (1/2) ∫_s^t |∂φ|²(u)` for `0 < s ≤ t`.
+$`\varphi(u(s)) = \varphi(u(t)) + \frac{1}{2} \int_s^t |u'|^2 + \frac{1}{2} \int_s^t |\partial\varphi|^2(u)`
+for $`0 < s \le t`.
 
-For a general curve of maximal slope this identity needs `|∂φ|` to be a strong upper gradient
-(`TauCeti.IsCurveOfMaximalSlope.apply_eq_add_dissipation`); for `EVI_λ` solutions it holds with no
-such hypothesis. The results are the regularity of `EVI_λ` solutions at positive times:
+For a general curve of maximal slope this identity needs $`|\partial\varphi|` to be a strong upper
+gradient ({name}`TauCeti.IsCurveOfMaximalSlope.apply_eq_add_dissipation`); for
+$`\mathrm{EVI}_\lambda` solutions it holds with no such hypothesis. The results are the regularity
+of $`\mathrm{EVI}_\lambda` solutions at positive times:
 
-* `u` is locally Lipschitz on `(0, ∞)`. By `λ`-contraction, applied to `u` and its time translate
-  `u (· + τ)`, the increments `d(u t, u (t + τ))` grow at most like `e^{-λ(t - s)}` in `t ≥ s`. At a
-  time `s` where the nonincreasing energy is differentiable, the integrated evolution variational
-  inequality tested at `u s` bounds `d(u s, u (s + τ))` by a multiple of `τ`.
+* $`u` is locally Lipschitz on $`(0, \infty)`. By $`\lambda`-contraction, applied to $`u` and its
+  time translate $`u (\cdot + \tau)`, the increments $`d(u t, u (t + \tau))` grow at most like
+  $`e^{-\lambda(t - s)}` in $`t \ge s`. At a time $`s` where the nonincreasing energy is
+  differentiable, the integrated evolution variational inequality tested at $`u(s)` bounds
+  $`d(u s, u (s + \tau))` by a multiple of $`\tau`.
 * At every positive time the descending slope is at most the metric derivative,
-  `|∂φ|(u t) ≤ |u'|(t)`, and in particular it is finite. Testing the evolution variational
-  inequality at `y` and bounding the decrease of `d(u ·, y)²` by the speed of `u` gives
-  `φ (u t) - φ y ≤ K d(u t, y) - (λ/2) d(u t, y)²` whenever `K` bounds the speed just after `t`.
-* At almost every positive time, `|u'|(t) = |∂φ|(u t)` and `d/dt φ (u t) = -|∂φ|²(u t)`. At a time
-  where the energy is differentiable and the metric derivative `m` exists, the chain
-  `m² ≤ -d/dt φ (u t) ≤ |∂φ|(u t) m ≤ m²` closes up. The first inequality compares
-  `d(u σ, u t)² / 2` for `σ` just after `t` with `(-d/dt φ (u t) + ε) (σ - t)² / 2` through the
-  evolution variational inequality tested at `u t`; the second is the definition of the descending
-  slope; the third is the previous item.
+  $`|\partial\varphi|(u t) \le |u'|(t)`, and in particular it is finite. Testing the evolution
+  variational inequality at $`y` and bounding the decrease of $`d(u \cdot, y)^2` by the speed of
+  $`u` gives $`\varphi(u(t)) - \varphi(y) \le K d(u(t), y) - (\lambda/2) d(u(t), y)^2` whenever $`K`
+  bounds the speed just after $`t`.
+* At almost every positive time, $`|u'|(t) = |\partial\varphi|(u t)` and
+  $`d/dt\, \varphi(u(t)) = -|\partial\varphi|^2(u(t))`. At a time where the energy is differentiable
+  and the metric derivative $`m` exists, the chain
+  $`m^2 \le -d/dt \varphi (u t) \le |\partial\varphi|(u t) m \le m^2` closes up. The first
+  inequality compares $`d(u \sigma, u t)^2 / 2` for $`\sigma` just after $`t` with
+  $`(-d/dt \varphi (u t) + \varepsilon) (\sigma - t)^2 / 2` through the evolution variational
+  inequality tested at $`u(t)`; the second is the definition of the descending slope; the third is
+  the previous item.
 
 The energy identity follows by integrating the derivative of the energy, which is Lipschitz on
-compact subintervals of `(0, ∞)`.
+compact subintervals of $`(0, \infty)`.
 
 ## Main results
 
-* `TauCeti.IsEVISolution.locallyLipschitzOn`: an `EVI_λ` solution is locally Lipschitz on
-  `(0, ∞)`.
-* `TauCeti.IsEVISolution.descendingSlope_le_metricDerivative` and
-  `TauCeti.IsEVISolution.descendingSlope_ne_top`: at positive times the descending slope is at most
-  the speed, and finite.
-* `TauCeti.IsEVISolution.ae_descendingSlope_eq_metricDerivative` and
-  `TauCeti.IsEVISolution.ae_hasDerivAt_toReal`: almost everywhere the speed is the slope and the
-  energy decreases at rate the squared slope.
-* `TauCeti.IsEVISolution.apply_eq_add_dissipation`: the **energy identity**.
-* `TauCeti.IsEVISolution.isCurveOfMaximalSlope`: an `EVI_λ` solution is a curve of maximal slope
-  on `(0, ∞)`.
+* {forward}`TauCeti.IsEVISolution.locallyLipschitzOn`: an $`\mathrm{EVI}_\lambda` solution is
+  locally Lipschitz on $`(0, \infty)`.
+* {forward}`TauCeti.IsEVISolution.descendingSlope_le_metricDerivative` and
+  {forward}`TauCeti.IsEVISolution.descendingSlope_ne_top`: at positive times the descending slope is
+  at most the speed, and finite.
+* {forward}`TauCeti.IsEVISolution.ae_descendingSlope_eq_metricDerivative` and
+  {forward}`TauCeti.IsEVISolution.ae_hasDerivAt_toReal`: almost everywhere the speed is the slope
+  and the energy decreases at rate the squared slope.
+* {forward}`TauCeti.IsEVISolution.apply_eq_add_dissipation`: the *energy identity*.
+* {forward}`TauCeti.IsEVISolution.isCurveOfMaximalSlope`: an $`\mathrm{EVI}_\lambda` solution is a
+  curve of maximal slope on $`(0, \infty)`.
 
 ## References
 
@@ -84,13 +94,13 @@ private theorem coe_toReal (h : IsEVISolution lam φ u) (ht : 0 < t) :
     ((φ (u t)).toReal : EReal) = φ (u t) :=
   EReal.coe_toReal (h.apply_ne_top ht) (h.apply_ne_bot ht)
 
-/-- The real energy `t ↦ (φ (u t)).toReal` is nonincreasing on `(0, ∞)`. -/
+/-- The real energy {lean}`fun t ↦ (φ (u t)).toReal` is nonincreasing on $`(0, \infty)`. -/
 private theorem antitoneOn_toReal (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) :
     AntitoneOn (fun t ↦ (φ (u t)).toReal) (Ioi 0) := fun _ ha _ hb hab ↦
   EReal.toReal_le_toReal (h.antitoneOn hφ ha hb hab) (h.apply_ne_bot hb) (h.apply_ne_top ha)
 
-/-- A step of length `τ` from a positive time `s` moves at most
-`d(u (s + τ), u s)² ≤ 2 e^{2|λ|τ} τ (φ (u s) - φ (u (s + τ)))`. -/
+/-- A step of length {lean}`τ` from a positive time {lean}`s` moves at most
+$`d(u(s + \tau), u(s))^2 \le 2 e^{2|\lambda|\tau} \tau (\varphi(u(s)) - \varphi(u(s + \tau)))`. -/
 private theorem dist_sq_le (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) (hs : 0 < s)
     {τ : ℝ} (hτ : 0 ≤ τ) :
     dist (u (s + τ)) (u s) ^ 2 ≤
@@ -113,8 +123,9 @@ private theorem dist_sq_le (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuo
   nlinarith [mul_le_mul_of_nonneg_right hE hΔ, exp_pos (lam * τ), exp_pos (|lam| * τ),
     sq_nonneg (dist (u (s + τ)) (u s)), mul_nonneg (exp_pos (|lam| * τ)).le hτ]
 
-/-- **Contraction of increments.** For `0 ≤ s ≤ t` and `τ ≥ 0`, the step of length `τ` from time
-`t` is at most `e^{-λ(t-s)}` times the step of length `τ` from time `s`. -/
+/-- *Contraction of increments.* For $`0 \le s \le t` and $`\tau \ge 0`, the step of length
+{lean}`τ` from time {lean}`t` is at most $`e^{-\lambda(t-s)}` times the step of length {lean}`τ`
+from time {lean}`s`. -/
 private theorem dist_add_le (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) (hs : 0 ≤ s)
     (hst : s ≤ t) {τ : ℝ} (hτ : 0 ≤ τ) :
     dist (u t) (u (t + τ)) ≤ exp (-(lam * (t - s))) * dist (u s) (u (s + τ)) := by
@@ -160,8 +171,8 @@ private theorem exists_dist_le_of_hasDerivAt (h : IsEVISolution lam φ u)
     two_ne_zero).1 ?_
   rwa [mul_pow, sq_sqrt (by positivity)]
 
-/-- **EVI solutions are locally Lipschitz at positive times.** An `EVI_λ` solution of a lower
-semicontinuous energy is locally Lipschitz on `(0, ∞)`. -/
+/-- *EVI solutions are locally Lipschitz at positive times.* An $`\mathrm{EVI}_\lambda` solution of
+a lower semicontinuous energy is locally Lipschitz on $`(0, \infty)`. -/
 theorem locallyLipschitzOn (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) :
     LocallyLipschitzOn (Ioi 0) u := by
   intro t₀ (ht₀ : 0 < t₀)
@@ -213,9 +224,9 @@ theorem locallyLipschitzOn (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuo
   · rw [dist_comm, dist_comm x]
     exact hK y hy x hx hyx
 
-/-- **The slope inequality.** If the curve moves at most `K (σ - t)` between a positive time `t`
-and the times `σ` slightly after it, then the energy at `u t` exceeds that at any `y` by at most
-`K d(u t, y) - (λ/2) d(u t, y)²`. -/
+/-- *The slope inequality.* If the curve moves at most $`K (\sigma - t)` between a positive time
+{lean}`t` and the times $`\sigma` slightly after it, then the energy at {lean}`u t` exceeds that at
+any {lean}`y` by at most $`K d(u(t), y) - (\lambda/2) d(u(t), y)^2`. -/
 private theorem sub_le_of_eventually_dist_le (h : IsEVISolution lam φ u) (ht : 0 < t) {K : ℝ}
     (hK : ∀ᶠ σ in 𝓝[>] t, dist (u σ) (u t) ≤ K * (σ - t)) (y : X) :
     φ (u t) - φ y ≤ ((K * dist (u t) y - lam * (dist (u t) y ^ 2 / 2) : ℝ) : EReal) := by
@@ -260,8 +271,9 @@ section MetricSpace
 
 variable {X : Type*} [MetricSpace X] {lam : ℝ} {φ : X → EReal} {u : ℝ → X} {s t : ℝ}
 
-/-- **The descending slope is at most the speed.** At every positive time, the descending slope of
-the energy at a point of an `EVI_λ` solution is at most the metric derivative of the curve. -/
+/-- *The descending slope is at most the speed.* At every positive time, the descending slope of the
+energy at a point of an $`\mathrm{EVI}_\lambda` solution is at most the metric derivative of the
+curve. -/
 theorem descendingSlope_le_metricDerivative (h : IsEVISolution lam φ u) (ht : 0 < t) :
     descendingSlope φ (u t) ≤ metricDerivative u t := by
   refine le_of_forall_gt_imp_ge_of_dense fun c hc ↦ ?_
@@ -296,24 +308,26 @@ theorem descendingSlope_le_metricDerivative (h : IsEVISolution lam φ u) (ht : 0
   nlinarith [mul_le_mul_of_nonneg_right h₁ hD,
     mul_le_mul_of_nonneg_right (neg_le_abs lam) (sq_nonneg (dist (u t) y))]
 
-/-- The metric derivative of an `EVI_λ` solution of a lower semicontinuous energy is finite at
-positive times. -/
+/-- The metric derivative of an $`\mathrm{EVI}_\lambda` solution of a lower semicontinuous energy is
+finite at positive times. -/
 private theorem metricDerivative_ne_top (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ)
     (ht : 0 < t) : metricDerivative u t ≠ ⊤ := by
   obtain ⟨K, V, hV, hK⟩ := h.locallyLipschitzOn hφ ht
   rw [nhdsWithin_eq_nhds.2 (Ioi_mem_nhds ht)] at hV
   exact ne_top_of_le_ne_top ENNReal.coe_ne_top (hK.metricDerivative_le hV)
 
-/-- **Finite slope at positive times.** Along an `EVI_λ` solution of a lower semicontinuous energy,
-the descending slope of the energy is finite at every positive time. -/
+/-- *Finite slope at positive times.* Along an $`\mathrm{EVI}_\lambda` solution of a lower
+semicontinuous energy, the descending slope of the energy is finite at every positive time. -/
 theorem descendingSlope_ne_top (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ)
     (ht : 0 < t) : descendingSlope φ (u t) ≠ ⊤ :=
   ne_top_of_le_ne_top (h.metricDerivative_ne_top hφ ht) (h.descendingSlope_le_metricDerivative ht)
 
-/-- **The evolution variational inequality, tested at `u s`.** At a positive time `s`, if the energy
-drops by at most `(D + ε / 2) (σ - s)` and the curve moves by at most `(m + 1) (σ - s)` on
-`(s, s + δ]`, where `(|λ| + 1) (m + 1)² δ ≤ ε`, then the squared distance `d(u σ, u s)² / 2` has
-right difference quotients below any `r > (D + ε) (x - s)` at every `x ∈ [s, s + δ)`. -/
+/-- *The evolution variational inequality, tested at {lean}`u s`.* At a positive time {lean}`s`, if
+the energy drops by at most $`(D + \varepsilon / 2) (\sigma - s)` and the curve moves by at most
+$`(m + 1) (\sigma - s)` on $`(s, s + \delta]`, where
+$`(|\lambda| + 1) (m + 1)^2 \delta \le \varepsilon`, then the squared distance
+$`d(u \sigma, u s)^2 / 2` has right difference quotients below any $`r > (D + \varepsilon) (x - s)`
+at every $`x \in [s, s + \delta)`. -/
 private theorem frequently_slope_dist_sq_lt (h : IsEVISolution lam φ u) (hs : 0 < s)
     {m D ε δ : ℝ} (hδε : (|lam| + 1) * (m + 1) ^ 2 * δ ≤ ε)
     (hbd : ∀ σ ∈ Ioc s (s + δ), (φ (u s)).toReal - (φ (u σ)).toReal ≤ (D + ε / 2) * (σ - s) ∧
@@ -342,10 +356,11 @@ private theorem frequently_slope_dist_sq_lt (h : IsEVISolution lam φ u) (hs : 0
           mul_le_mul_of_nonneg_left hd2 (abs_nonneg lam)]
       linarith
 
-/-- **The speed is at most the dissipation rate.** At a positive time `s`, if the right difference
-quotients of the curve tend to `m` and the rates of decrease of the energy tend to `D`, then
-`m² ≤ D`: the evolution variational inequality tested at `u s` bounds `d(u σ, u s)² / 2` by
-`(D + ε) (σ - s)² / 2` for `σ` just after `s`. -/
+/-- *The speed is at most the dissipation rate.* At a positive time {lean}`s`, if the right
+difference quotients of the curve tend to {lean}`m` and the rates of decrease of the energy tend to
+{lean}`D`, then $`m^2 \le D`: the evolution variational inequality tested at {lean}`u s` bounds
+$`d(u \sigma, u s)^2 / 2` by $`(D + \varepsilon) (\sigma - s)^2 / 2` for $`\sigma` just after
+{lean}`s`. -/
 private theorem sq_le_of_tendsto (h : IsEVISolution lam φ u) (hs : 0 < s) {m D : ℝ}
     (hQ : Tendsto (fun σ ↦ dist (u σ) (u s) / (σ - s)) (𝓝[>] s) (𝓝 m))
     (hD : Tendsto (fun σ ↦ ((φ (u s)).toReal - (φ (u σ)).toReal) / (σ - s)) (𝓝[>] s) (𝓝 D)) :
@@ -389,9 +404,9 @@ private theorem sq_le_of_tendsto (h : IsEVISolution lam φ u) (hs : 0 < s) {m D 
     linarith
   · exact frequently_slope_dist_sq_lt h hs hδε hbd
 
-/-- **The dissipation rate is at most slope times speed.** At a positive time `s` with finite
-descending slope, if the right difference quotients of the curve tend to `m` and the rates of
-decrease of the energy tend to `D`, then `D ≤ |∂φ|(u s) m`. -/
+/-- *The dissipation rate is at most slope times speed.* At a positive time {lean}`s` with finite
+descending slope, if the right difference quotients of the curve tend to {lean}`m` and the rates of
+decrease of the energy tend to {lean}`D`, then $`D \le |\partial\varphi|(u s) m`. -/
 private theorem le_toReal_mul_of_tendsto (h : IsEVISolution lam φ u) (hs : 0 < s)
     (hGtop : descendingSlope φ (u s) ≠ ⊤) {m D : ℝ}
     (hQ : Tendsto (fun σ ↦ dist (u σ) (u s) / (σ - s)) (𝓝[>] s) (𝓝 m))
@@ -434,8 +449,9 @@ private theorem le_toReal_mul_of_tendsto (h : IsEVISolution lam φ u) (hs : 0 < 
     simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
   exact ge_of_tendsto hT (eventually_nhdsWithin_of_forall fun ε hε ↦ key ε hε)
 
-/-- At a positive time `s` where the energy has derivative `f'` and the difference quotients of the
-curve converge to a finite metric derivative `m`, the descending slope is `m` and `f' = -m²`. -/
+/-- At a positive time {lean}`s` where the energy has derivative {lean}`f'` and the difference
+quotients of the curve converge to a finite metric derivative $`m`, the descending slope is $`m` and
+$`f' = -m^2`. -/
 private theorem descendingSlope_eq_and_eq_neg_sq (h : IsEVISolution lam φ u) (hs : 0 < s)
     {f' : ℝ} (hf : HasDerivAt (fun t ↦ (φ (u t)).toReal) f' s)
     (hm : Tendsto (fun σ ↦ edist (u σ) (u s) / edist σ s) (𝓝[≠] s) (𝓝 (metricDerivative u s)))
@@ -472,9 +488,10 @@ private theorem descendingSlope_eq_and_eq_neg_sq (h : IsEVISolution lam φ u) (h
     exact congrArg ENNReal.ofReal hGeq
   · nlinarith
 
-/-- Between two positive times `s ≤ t`, an `EVI_λ` solution of a lower semicontinuous energy and its
-energy are absolutely continuous, and at almost every time the speed is finite, equals the
-descending slope, and is the square root of the rate of decrease of the energy. -/
+/-- Between two positive times $`s \le t`, an $`\mathrm{EVI}_\lambda` solution of a lower
+semicontinuous energy and its energy are absolutely continuous, and at almost every time the speed
+is finite, equals the descending slope, and is the square root of the rate of decrease of the
+energy. -/
 private theorem absolutelyContinuousOnInterval_and_ae (h : IsEVISolution lam φ u)
     (hφ : LowerSemicontinuous φ) (hs : 0 < s) (hst : s ≤ t) :
     AbsolutelyContinuousOnInterval u s t ∧
@@ -536,11 +553,12 @@ private theorem absolutelyContinuousOnInterval_and_ae (h : IsEVISolution lam φ 
   obtain ⟨h₃, h₄⟩ := h.descendingSlope_eq_and_eq_neg_sq hr0 (h₁ hr).hasDerivAt (h₂ hr) hmtop
   exact ⟨hmtop, h₃, h₄ ▸ (h₁ hr).hasDerivAt⟩
 
-/-- **The energy identity for `EVI_λ` solutions.** Along an `EVI_λ` solution `u` of a lower
-semicontinuous energy, between positive times `s ≤ t` the energy drops by exactly the quadratic
-dissipation `(1/2) ∫_s^t |u'|² + (1/2) ∫_s^t |∂φ|²(u)`:
+/-- *The energy identity for $`\mathrm{EVI}_\lambda` solutions.* Along an $`\mathrm{EVI}_\lambda`
+solution {lean}`u` of a lower semicontinuous energy, between positive times $`s \le t` the energy
+drops by exactly the quadratic dissipation
+$`\frac{1}{2} \int_s^t |u'|^2 + \frac{1}{2} \int_s^t |\partial\varphi|^2(u)`:
 
-`φ (u s) = φ (u t) + dissipation 2 2 (descendingSlope φ) u s t`.
+{lean}`φ (u s) = φ (u t) + dissipation 2 2 (descendingSlope φ) u s t`.
 
 No strong upper gradient hypothesis is needed: the identity is forced by the evolution variational
 inequality itself. -/
@@ -578,17 +596,17 @@ theorem apply_eq_add_dissipation (h : IsEVISolution lam φ u) (hφ : LowerSemico
   rw [hdiss, ← h.coe_toReal hs, ← h.coe_toReal ht, EReal.coe_ennreal_ofReal,
     max_eq_left (sub_nonneg.2 (h.antitoneOn_toReal hφ hs ht hst)), ← EReal.coe_add, add_sub_cancel]
 
-/-- **`EVI_λ` solutions are curves of maximal slope.** An `EVI_λ` solution of a lower
-semicontinuous energy is, on `(0, ∞)`, a `2`-curve of maximal slope for the energy with respect to
-its descending slope. -/
+/-- *$`\mathrm{EVI}_\lambda` solutions are curves of maximal slope.* An $`\mathrm{EVI}_\lambda`
+solution of a lower semicontinuous energy is, on $`(0, \infty)`, a $`2`-curve of maximal slope for
+the energy with respect to its descending slope. -/
 theorem isCurveOfMaximalSlope (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) :
     IsCurveOfMaximalSlope 2 2 φ (descendingSlope φ) u (Ioi 0) :=
   isCurveOfMaximalSlope_iff.2 ⟨fun _ hs ↦ ⟨h.apply_ne_top hs, h.apply_ne_bot hs⟩, fun _ hs _ _ hst ↦
     ⟨(h.absolutelyContinuousOnInterval_and_ae hφ hs hst).1,
       (h.apply_eq_add_dissipation hφ hs hst).ge⟩⟩
 
-/-- At almost every positive time, the speed of an `EVI_λ` solution equals the descending slope
-and the energy decreases at rate the squared slope. -/
+/-- At almost every positive time, the speed of an $`\mathrm{EVI}_\lambda` solution equals the
+descending slope and the energy decreases at rate the squared slope. -/
 private theorem ae_descendingSlope_eq_and_hasDerivAt (h : IsEVISolution lam φ u)
     (hφ : LowerSemicontinuous φ) :
     ∀ᵐ t, 0 < t → descendingSlope φ (u t) = metricDerivative u t ∧
@@ -608,16 +626,17 @@ private theorem ae_descendingSlope_eq_and_hasDerivAt (h : IsEVISolution lam φ u
   obtain ⟨n, hn⟩ := exists_nat_ge (max t t⁻¹)
   refine ht n ⟨inv_le_of_inv_le₀ ht0 ?_, ?_⟩ <;> linarith [le_max_left t t⁻¹, le_max_right t t⁻¹]
 
-/-- **Speed equals slope.** At almost every positive time, the metric derivative of an `EVI_λ`
-solution of a lower semicontinuous energy equals the descending slope of the energy. -/
+/-- *Speed equals slope.* At almost every positive time, the metric derivative of an
+$`\mathrm{EVI}_\lambda` solution of a lower semicontinuous energy equals the descending slope of the
+energy. -/
 theorem ae_descendingSlope_eq_metricDerivative (h : IsEVISolution lam φ u)
     (hφ : LowerSemicontinuous φ) :
     ∀ᵐ t, 0 < t → descendingSlope φ (u t) = metricDerivative u t := by
   filter_upwards [h.ae_descendingSlope_eq_and_hasDerivAt hφ] with t ht ht0 using (ht ht0).1
 
-/-- **The energy identity in differential form.** At almost every positive time, the energy along
-an `EVI_λ` solution of a lower semicontinuous energy is differentiable with derivative minus the
-squared descending slope: `d/dt φ (u t) = -|∂φ|²(u t)`. -/
+/-- *The energy identity in differential form.* At almost every positive time, the energy along an
+$`\mathrm{EVI}_\lambda` solution of a lower semicontinuous energy is differentiable with derivative
+minus the squared descending slope: $`d/dt\, \varphi(u(t)) = -|\partial\varphi|^2(u(t))`. -/
 theorem ae_hasDerivAt_toReal (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) :
     ∀ᵐ t, 0 < t →
       HasDerivAt (fun t ↦ (φ (u t)).toReal) (-(descendingSlope φ (u t)).toReal ^ 2) t := by

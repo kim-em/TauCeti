@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Analysis.Green.FiniteSum
 
+set_option doc.verso true
+
 /-!
 # Green's theorem for absolutely continuous curves
 
-For a closed AC curve, a real `C¹` field on an open neighborhood of the trace and winding
+For a closed AC curve, a real $`C^1` field on an open neighborhood of the trace and winding
 support satisfies the winding-weighted circulation identity. Both integrability statements
 are conclusions. A cutoff is constructed before applying the global polygonal theorem;
-uniform, derivative `L¹`, and winding-weight `L¹` approximation pass the identity to the curve.
+uniform, derivative $`L^1`, and winding-weight $`L^1` approximation pass the identity to the curve.
 -/
 
 public section
@@ -43,7 +45,7 @@ theorem green_ac_winding {γ : ℝ → ℂ} {a b : ℝ} {U : Set ℂ} {P Q : ℂ
   simpa only [Finset.sum_singleton, Int.cast_one, one_mul, Finset.mem_singleton,
     forall_eq, forall_const, true_implies] using h
 
-/-- Global real `C¹` fields satisfy Green's theorem for every closed AC curve, with both
+/-- Global real $`C^1` fields satisfy Green's theorem for every closed AC curve, with both
 integrability conclusions. Compact support of the field is not required. -/
 theorem green_ac {γ : ℝ → ℂ} {a b : ℝ} {P Q : ℂ → ℝ}
     (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)

@@ -19,67 +19,73 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.MvPolynomial.L1Norm
 import TauCeti.Analysis.Matrix.LinftyOpMulVec
 import TauCeti.Analysis.Normed.Group.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments on the Fock space and approximation by polynomial vectors
 
-For a Fock vector `v ∈ 𝓕(ε)` and `N ∈ ℕ` the *moment* `M_N(v) = ∫ (1 + ‖y‖)^N |v(y)| dμ(y)`, with
-`‖y‖` the sup norm on `ι → ℂ`, is a weighted `L¹` norm with values in `[0, ∞]`; `v` has *finite
-moments* if all of them are finite. They play the role of Schwartz seminorms, and the vectors with
-finite moments form a subspace stable under the Heisenberg operators and the Weil representation.
+For a Fock vector $`v \in \mathcal{F}(\varepsilon)` and $`N \in \mathbb{N}` the _moment_
+$`M_N(v) = \int (1 + \|y\|)^N |v(y)| \, d\mu(y)`, with $`\|y\|` the sup norm on $`\iota \to \mathbb{C}`, is a
+weighted $`L^1` norm with values in $`[0, \infty]`; $`v` has *finite moments* if all of them are
+finite. They play the role of Schwartz seminorms, and the vectors with finite moments form a
+subspace stable under the Heisenberg operators and the Weil representation.
 
 The moments grow at most polynomially under the Heisenberg operators and the Weil representation,
-satisfy Minkowski's inequality for Bochner integrals, and are finite on polynomial vectors. A
-vector with finite moments is approximated by polynomial vectors in all moments at once: the
-superposition `v = ∫ v(y) ϱ(y) e dy` is truncated in the exponential series of the reproducing
-kernel `e(x) e(y) exp (∑ i, conj (ζ(y) i) ζ(x) i)`, and dominated convergence applies. Finally a
-continuous linear form that is bounded by its differences under Heisenberg translations of size at
-most `t` is at most `C ‖ℓ‖ t^N` times the `N`-th moment, by Taylor expansion along the Heisenberg
-derivatives of polynomial vectors and induction on `N`.
+satisfy Minkowski's inequality for Bochner integrals, and are finite on polynomial vectors. A vector
+with finite moments is approximated by polynomial vectors in all moments at once: the superposition
+$`v = \int v(y) \varrho(y) e \, dy` is truncated in the exponential series of the reproducing kernel
+$`e(x) e(y) \exp\left(\sum_i \overline{\zeta(y)_i} \, \zeta(x)_i\right)`, and dominated convergence applies. Finally a continuous
+linear form that is bounded by its differences under Heisenberg translations of size at most $`t` is
+at most $`C \|\mathcal{l}\| t^N` times the $`N`-th moment, by Taylor expansion along the Heisenberg
+derivatives of polynomial vectors and induction on $`N`.
 
 ## Main definitions
 
-* `TauCeti.Fock.moment`, `TauCeti.Fock.HasFiniteMoments`: `M_N` and finiteness of all moments,
-  characterised by `TauCeti.Fock.hasFiniteMoments_iff`.
+* {forward}`TauCeti.Fock.moment`, {forward}`TauCeti.Fock.HasFiniteMoments`: $`M_N` and finiteness of
+  all moments, characterised by {forward}`TauCeti.Fock.hasFiniteMoments_iff`.
 
 ## Main results
 
-* `TauCeti.Fock.enorm_le_moment`, `TauCeti.Fock.norm_le_toReal_moment`: every moment bounds the
-  norm.
-* `TauCeti.Fock.moment_zero`, `TauCeti.Fock.moment_add_le`, `TauCeti.Fock.moment_heisenbergRep_le`,
-  `TauCeti.Fock.moment_weilRep_le`, `TauCeti.Fock.moment_integral_le`: `M_0` is the norm, the
-  moments are subadditive, grow at most polynomially under the Heisenberg operators and the Weil
-  representation, and satisfy Minkowski's inequality.
-* `TauCeti.Fock.hasFiniteMoments_polyVector`, `TauCeti.Fock.HasFiniteMoments.add`,
-  `TauCeti.Fock.HasFiniteMoments.smul`, `TauCeti.Fock.HasFiniteMoments.heisenbergRep`,
-  `TauCeti.Fock.HasFiniteMoments.weilRep`, `TauCeti.Fock.hasFiniteMoments_integral`: polynomial
-  vectors have finite moments, and so do sums, multiples, translates, Weil transforms and
-  integrals of vectors with finite moments.
-* `TauCeti.Fock.lintegral_moment_smul_le`, `TauCeti.Fock.pow_mul_norm_gaussian_le`: integrating a
-  family of vectors of polynomially growing moments against `v` costs a moment of `v`, and the
-  Gaussian absorbs polynomial weights.
-* `TauCeti.Fock.exists_tendsto_moment`: approximation by polynomial vectors in all moments.
-* `TauCeti.Fock.enorm_le_mul_moment`, `TauCeti.Fock.exists_enorm_le_mul_moment_of_norm_sub_le`:
-  bounds for linear forms by moments, the second for forms controlled by short Heisenberg
-  differences.
+* {forward}`TauCeti.Fock.enorm_le_moment`, {forward}`TauCeti.Fock.norm_le_toReal_moment`: every
+  moment bounds the norm.
+* {forward}`TauCeti.Fock.moment_zero`, {forward}`TauCeti.Fock.moment_add_le`,
+  {forward}`TauCeti.Fock.moment_heisenbergRep_le`, {forward}`TauCeti.Fock.moment_weilRep_le`,
+  {forward}`TauCeti.Fock.moment_integral_le`: $`M_0` is the norm, the moments are subadditive, grow
+  at most polynomially under the Heisenberg operators and the Weil representation, and satisfy
+  Minkowski's inequality.
+* {forward}`TauCeti.Fock.hasFiniteMoments_polyVector`, {forward}`TauCeti.Fock.HasFiniteMoments.add`,
+  {forward}`TauCeti.Fock.HasFiniteMoments.smul`,
+  {forward}`TauCeti.Fock.HasFiniteMoments.heisenbergRep`,
+  {forward}`TauCeti.Fock.HasFiniteMoments.weilRep`,
+  {forward}`TauCeti.Fock.hasFiniteMoments_integral`: polynomial vectors have finite moments, and so
+  do sums, multiples, translates, Weil transforms and integrals of vectors with finite moments.
+* {forward}`TauCeti.Fock.lintegral_moment_smul_le`,
+  {forward}`TauCeti.Fock.pow_mul_norm_gaussian_le`: integrating a family of vectors of polynomially
+  growing moments against $`v` costs a moment of $`v`, and the Gaussian absorbs polynomial weights.
+* {forward}`TauCeti.Fock.exists_tendsto_moment`: approximation by polynomial vectors in all moments.
+* {forward}`TauCeti.Fock.enorm_le_mul_moment`,
+  {forward}`TauCeti.Fock.exists_enorm_le_mul_moment_of_norm_sub_le`: bounds for linear forms by
+  moments, the second for forms controlled by short Heisenberg differences.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file `src/Lib/Weil/Fock/WeightedNorms.lean` (`New.Fock.fockMoment`,
-`New.Exchange.IsSchwartzVector`, `New.Fock.fockMoment_zero`,
-`New.Fock.fockMoment_realHeisenbergOp_le`, `New.Fock.enorm_le_mul_fockMoment`,
-`New.Fock.fockMoment_polyVector_ne_top`, `New.Fock.isSchwartzVector_vacVector`,
-`New.Fock.fockMoment_integral_le`, `New.Fock.isSchwartzVector_integral`,
-`New.Fock.exists_tendsto_fockMoment`, `New.Fock.fockMoment_realWeil_le`,
-`New.Fock.hasDerivAt_realHeisenbergOp_realHeisenbergOp`,
-`New.Fock.exists_norm_realHeisenbergOp_polyVector_le`,
-`New.Fock.exists_enorm_le_mul_fockMoment_of_norm_sub_le`).
+PBC), file [src/Lib/Weil/Fock/WeightedNorms.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Fock/WeightedNorms.lean) (the source's moment definition, here {forward}`TauCeti.Fock.moment`,
+its predicate of finite moments, here {forward}`TauCeti.Fock.HasFiniteMoments`, its lemma on the zeroth moment, here {forward}`TauCeti.Fock.moment_zero`,
+its moment bound under real Heisenberg operators, its bound of the extended norm by a moment,
+its finiteness of moments of polynomial vectors, its finiteness of moments of the vacuum vector,
+its Minkowski inequality for moments, here {forward}`TauCeti.Fock.moment_integral_le`, its finiteness of moments of integrals, here {forward}`TauCeti.Fock.hasFiniteMoments_integral`,
+its approximation by polynomial vectors in all moments, its moment bound under the real Weil representation,
+its derivative of composed real Heisenberg operators,
+its norm bound for real Heisenberg operators on polynomial vectors,
+its bound of a linear form by a moment from bounded Heisenberg differences).
 
 ## References
 
-* G. B. Folland, *Harmonic analysis in phase space*, Ann. of Math. Stud. 122 (1989), Chapter 1.
-* H. Reiter, *Metaplectic groups and Segal algebras*, Lecture Notes in Math. 1382 (1989).
+* G. B. Folland, _Harmonic analysis in phase space_, Ann. of Math. Stud. 122 (1989), Chapter 1.
+* H. Reiter, _Metaplectic groups and Segal algebras_, Lecture Notes in Math. 1382 (1989).
 -/
 
 public noncomputable section
@@ -93,11 +99,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
 /-! ### Moments -/
 
-/-- The *moment* `M_N(v) = ∫ (1 + ‖y‖) ^ N |v(y)| dμ(y) ∈ [0, ∞]` of a Fock vector, for the sup
-norm `‖y‖` on `ι → ℂ` and `μ = π^{-|ι|} dy`. -/
+/-- The _moment_ $`M_N(v) = \int (1 + \|y\|)^N |v(y)| \, d\mu(y) \in [0, \infty]` of a Fock vector, for the sup
+norm $`\|y\|` on $`\iota \to \mathbb{C}` and $`\mu = \pi^{-|\iota|} dy`. -/
 def moment (N : ℕ) (v : FockSpace ε) : ℝ≥0∞ := ∫⁻ y, (1 + ‖y‖ₑ) ^ N * ‖v y‖ₑ ∂measure ι
 
-/-- A Fock vector *has finite moments* if `M_N(v) < ∞` for every `N`. -/
+/-- A Fock vector _has finite moments_ if $`M_N(v) < \infty` for every $`N`. -/
 def HasFiniteMoments (v : FockSpace ε) : Prop := ∀ N, moment N v ≠ ⊤
 
 /-- A Fock vector has finite moments exactly when each of its moments is finite. -/
@@ -109,19 +115,19 @@ theorem HasFiniteMoments.moment_ne_top {v : FockSpace ε} (hv : HasFiniteMoments
     moment N v ≠ ⊤ :=
   hasFiniteMoments_iff.1 hv N
 
-/-- The moment of order `0` is the norm: `M_0(v) = ‖v‖`. -/
+/-- The moment of order $`0` is the norm: $`M_0(v) = \|v\|`. -/
 theorem moment_zero (v : FockSpace ε) : moment 0 v = ‖v‖ₑ := by
   rw [moment, ← ofReal_norm, ReproducingModel.norm_eq_integral_norm,
     ofReal_integral_norm_eq_lintegral_eNorm v.integrable]
   simp
 
-/-- The norm is at most every moment: `‖v‖ ≤ M_N(v)`. -/
+/-- The norm is at most every moment: $`\|v\| \le M_N(v)`. -/
 theorem enorm_le_moment (N : ℕ) (v : FockSpace ε) : ‖v‖ₑ ≤ moment N v := by
   -- The weight `(1 + ‖y‖) ^ N` is at least `1 = (1 + ‖y‖) ^ 0`.
   rw [← moment_zero]
   exact lintegral_mono fun y ↦ by gcongr <;> simp
 
-/-- The norm is at most every finite moment: `‖v‖ ≤ M_N(v)` when `M_N(v) < ∞`. -/
+/-- The norm is at most every finite moment: $`\|v\| \le M_N(v)` when $`M_N(v) < \infty`. -/
 theorem norm_le_toReal_moment {N : ℕ} {v : FockSpace ε} (hv : moment N v ≠ ⊤) :
     ‖v‖ ≤ (moment N v).toReal := by
   rw [← toReal_eNorm]
@@ -145,7 +151,7 @@ theorem moment_eq_lintegral_ofReal (N : ℕ) (v : FockSpace ε) :
     moment N v = ∫⁻ y, ENNReal.ofReal ((1 + ‖y‖) ^ N * ‖v y‖) ∂measure ι := by
   simp (disch := positivity) [moment, ENNReal.ofReal_mul, ENNReal.ofReal_pow, ENNReal.ofReal_add]
 
-/-- A Heisenberg translation by `y` multiplies a moment by at most `(1 + ‖y‖) ^ N`. -/
+/-- A Heisenberg translation by {lean}`y` multiplies a moment by at most $`(1 + \|y\|)^N`. -/
 theorem moment_heisenbergRep_le (N : ℕ) (y : ι → ℂ) (v : FockSpace ε) :
     moment N (ReproducingModel.heisenbergRep y v) ≤ (1 + ‖y‖ₑ) ^ N * moment N v := by
   have h_weight (x : ι → ℂ) : 1 + ‖x + y‖ₑ ≤ (1 + ‖y‖ₑ) * (1 + ‖x‖ₑ) :=
@@ -165,8 +171,9 @@ theorem moment_heisenbergRep_le (N : ℕ) (y : ι → ℂ) (v : FockSpace ε) :
     _ = (1 + ‖y‖ₑ) ^ N * moment N v := by
         simp [moment, mul_pow, mul_assoc, lintegral_const_mul']
 
-/-- *Superposition bound*: a bounded linear form `ℓ` with `|ℓ(ϱ(z) e)| ≤ S (1 + ‖z‖) ^ N` for all
-`z` satisfies `|ℓ(v)| ≤ S M_N(v)` for every Fock vector `v`. -/
+/-- _Superposition bound_: a bounded linear form {lean}`ℓ` with
+$`|\mathcal{l}(\varrho(z) e)| \le S (1 + \|z\|)^N` for all $`z` satisfies
+$`|\mathcal{l}(v)| \le S M_N(v)` for every Fock vector {lean}`v`. -/
 theorem enorm_le_mul_moment {N : ℕ} {S : ℝ} {ℓ : FockSpace ε →L[ℂ] ℂ}
     (h_bound : ∀ z : ι → ℂ,
       ‖ℓ (ReproducingModel.heisenbergRep z ReproducingModel.vacuum)‖ ≤ S * (1 + ‖z‖) ^ N)
@@ -240,7 +247,7 @@ section Integral
 
 variable {Y : Type*} [MeasurableSpace Y] {ν : Measure Y} [SFinite ν] {F : Y → FockSpace ε}
 
-/-- *Minkowski's inequality* for moments: `M_N(∫ F) ≤ ∫ M_N(F)`. -/
+/-- _Minkowski's inequality_ for moments: $`M_N\left(\int F\right) \le \int M_N(F)`. -/
 theorem moment_integral_le (N : ℕ) :
     moment N (∫ t, F t ∂ν) ≤ ∫⁻ t, moment N (F t) ∂ν := by
   by_cases hF : Integrable F ν
@@ -263,7 +270,7 @@ theorem moment_integral_le (N : ℕ) :
             N).aemeasurable.mul h_meas.aemeasurable.eNorm)).symm
   · simp [moment, integral_undef hF]
 
-/-- A strongly measurable family of Fock vectors with `∫ M_N(F) < ∞` for every `N` is Bochner
+/-- A strongly measurable family of Fock vectors with $`\int M_N(F) < \infty` for every $`N` is Bochner
 integrable, and its integral has finite moments. -/
 theorem hasFiniteMoments_integral (hF_meas : AEStronglyMeasurable F ν)
     (h_fin : ∀ N, ∫⁻ t, moment N (F t) ∂ν ≠ ⊤) :
@@ -273,8 +280,8 @@ theorem hasFiniteMoments_integral (hF_meas : AEStronglyMeasurable F ν)
 
 end Integral
 
-/-- If `M_{N'}(F y) ≤ C (1 + ‖y‖) ^ N`, then `∫ M_{N'}(v(y) F(y)) dμ(y) ≤ C M_N(v)`, for Fock
-vectors `F y` of any signature `η`. -/
+/-- If $`M_{N'}(F y) \le C (1 + \|y\|)^N`, then $`\int M_{N'}(v(y) F(y)) \, d\mu(y) \le C M_N(v)`, for Fock
+vectors $`F(y)` of any signature {lean}`η`. -/
 theorem lintegral_moment_smul_le {κ : Type*} [Fintype κ] [DecidableEq κ] {η : κ → ℤˣ}
     {N N' : ℕ} {C : ℝ≥0∞} {F : (ι → ℂ) → FockSpace η}
     (h_growth : ∀ y, moment N' (F y) ≤ C * (1 + ‖y‖ₑ) ^ N) (v : FockSpace ε) :
@@ -293,7 +300,7 @@ theorem lintegral_moment_smul_le {κ : Type*} [Fintype κ] [DecidableEq κ] {η 
 
 /-! ### The Weil representation -/
 
-/-- The Weil operator as an integral: `ω(g) v = Δ_∞(g) ∫ v(y) ϱ(g y) e dμ(y)`. -/
+/-- The Weil operator as an integral: $`\omega(g) v = \Delta_\infty(g) \int v(y) \varrho(g y) e \, d\mu(y)`. -/
 private theorem weilRep_eq_integral (g : unitaryGroup ε) (v : FockSpace ε) :
     weilRep ε g v = multiplier ε g • ∫ y, v y •
       ReproducingModel.heisenbergRep (g • y) ReproducingModel.vacuum ∂measure ι := by
@@ -303,8 +310,8 @@ private theorem weilRep_eq_integral (g : unitaryGroup ε) (v : FockSpace ε) :
 
 open scoped Matrix.Norms.Operator in
 /-- The Weil representation and moments:
-`M_N(ω_ε(u) v) ≤ |Δ_∞(u)| (1 + ‖u‖) ^ N M_N(e) M_N(v)`, for the operator norm of `u` for the
-sup norm. -/
+$`M_N(\omega_{\varepsilon}(u) v) \le |\Delta_{\infty}(u)| (1 + \|u\|)^N M_N(e) M_N(v)`, for the
+operator norm of $`u` for the sup norm. -/
 theorem moment_weilRep_le (N : ℕ) (g : unitaryGroup ε) (v : FockSpace ε) :
     moment N (weilRep ε g v) ≤ ‖multiplier ε g‖ₑ *
       ((1 + ‖((g : GL ι ℂ) : Matrix ι ι ℂ)‖ₑ) ^ N *
@@ -333,8 +340,8 @@ theorem HasFiniteMoments.weilRep {v : FockSpace ε} (hv : HasFiniteMoments v)
 /-! ### Approximation by polynomial vectors -/
 
 omit [DecidableEq ι] in
-/-- The Gaussian absorbs polynomial weights: if `0 ≤ s ≤ (‖u‖ + 1) t`, then
-`s ^ N |e(u)| ≤ exp (N²) t ^ N`. -/
+/-- The Gaussian absorbs polynomial weights: if $`0 \le s \le (\|u\| + 1) t`, then
+$`s^N |e(u)| \le \exp (N^2) t^N`. -/
 theorem pow_mul_norm_gaussian_le (N : ℕ) {s t : ℝ} {u : ι → ℂ}
     (h_le : s ≤ (‖u‖ + 1) * t) (hs : 0 ≤ s) :
     s ^ N * ‖gaussian ι u‖ ≤ Real.exp (N ^ 2) * t ^ N := by
@@ -354,13 +361,13 @@ theorem pow_mul_norm_gaussian_le (N : ℕ) {s t : ℝ} {u : ι → ℂ}
         gcongr
         nlinarith [sq_nonneg (‖u‖ - N)]
 
-/-- The phase `S(y, w) = ∑ i, conj (ζ(y) i) ζ(w) i` of the reproducing kernel. -/
+/-- The phase $`S(y, w) = \sum_i \overline{\zeta(y)_i} \, \zeta(w)_i` of the reproducing kernel. -/
 private abbrev kernelPhase (ε : ι → ℤˣ) (y w : ι → ℂ) : ℂ :=
   ∑ i, conj (holomorphicCoord ε y i) * holomorphicCoord ε w i
 
 omit [DecidableEq ι] in
 /-- Gaussian domination of the reproducing kernel:
-`(1 + ‖w‖) ^ N |e(w)| |e(y)| exp |S(y, w)| ≤ exp (N²) (1 + ‖y‖) ^ N`. -/
+$`(1 + \|w\|)^N |e(w)| |e(y)| \exp |S(y, w)| \le \exp (N^2) (1 + \|y\|)^N`. -/
 private theorem pow_mul_kernel_le (N : ℕ) (y w : ι → ℂ) :
     (1 + ‖w‖) ^ N * (‖gaussian ι w‖ * ‖gaussian ι y‖ * Real.exp ‖kernelPhase ε y w‖) ≤
       Real.exp (N ^ 2) * (1 + ‖y‖) ^ N := by
@@ -387,17 +394,18 @@ private theorem pow_mul_kernel_le (N : ℕ) (y w : ι → ℂ) :
   calc _ ≤ (1 + ‖w‖) ^ N * ‖gaussian ι u‖ := by gcongr
     _ ≤ _ := pow_mul_norm_gaussian_le N h_tri (by positivity)
 
-/-- The monomial `∏ j, X (p j)` of a word `p : Fin k → ι`. -/
+/-- The monomial $`\prod_j X(p(j))` of a word {lean}`p : Fin k → ι`. -/
 private def prodX {k : ℕ} (p : Fin k → ι) : MvPolynomial ι ℂ := ∏ j, MvPolynomial.X (p j)
 
-/-- The `n`-th partial sum of the exponential series of the reproducing kernel, as an operator:
-`∑_{k < n} (1 / k!) ∑_{p : Fin k → ι} ⟨w_p, ·⟩ w_p` with `w_p` the vector of `prodX p`. -/
+/-- The {lean}`n`-th partial sum of the exponential series of the reproducing kernel, as an
+operator: $`\sum_{k < n} \frac{1}{k!} \sum_{p : \mathrm{Fin}(k) \to \iota} \langle w_p, \cdot \rangle \, w_p` with $`w_p` the vector of $`\operatorname{prodX}(p)`.
+-/
 private def partialKernelOp (ε : ι → ℤˣ) (n : ℕ) : FockSpace ε →L[ℂ] FockSpace ε :=
   ∑ k ∈ range n, ∑ p : Fin k → ι, ((k.factorial : ℂ)⁻¹) •
     (ReproducingModel.innerSL (polyVector ε (prodX p))).smulRight (polyVector ε (prodX p))
 
-/-- The kernel of `1 - partialKernelOp ε n`: at `w`, the translate of the vacuum by `y` gives
-`e(w) e(y)` times the tail of the exponential series at `S(y, w)`. -/
+/-- The kernel of {lean}`1 - partialKernelOp ε n`: at {lean}`w`, the translate of the vacuum by
+{lean}`y` gives $`e(w) e(y)` times the tail of the exponential series at $`S(y, w)`. -/
 private theorem one_sub_partialKernelOp_apply (n : ℕ) (y w : ι → ℂ) :
     (1 - partialKernelOp ε n) (ReproducingModel.heisenbergRep y ReproducingModel.vacuum) w =
       gaussian ι w * gaussian ι y * (cexp (kernelPhase ε y w) -
@@ -426,8 +434,8 @@ private theorem one_sub_partialKernelOp_apply (n : ℕ) (y w : ι → ℂ) :
   rw [← h_pow, sum_div, mul_sum]
   exact sum_congr rfl fun p _ ↦ by ring
 
-/-- The moment of `v - K_n v` is at most the weighted `L¹` norm on `(ι → ℂ)²` of `v(y)` times the
-kernel of `1 - K_n`. -/
+/-- The moment of $`v - K_n v` is at most the weighted $`L^1` norm on $`(\iota \to \mathbb{C})^2` of
+$`v(y)` times the kernel of $`1 - K_n`. -/
 private theorem moment_sub_partialKernelOp_le (N n : ℕ) (v : FockSpace ε) :
     moment N (v - partialKernelOp ε n v) ≤ ∫⁻ p : (ι → ℂ) × (ι → ℂ), ENNReal.ofReal
       ((1 + ‖p.2‖) ^ N * ‖v p.1 * (gaussian ι p.2 * gaussian ι p.1 *
@@ -441,7 +449,7 @@ private theorem moment_sub_partialKernelOp_le (N n : ℕ) (v : FockSpace ε) :
   refine (moment_integral_le N).trans (le_of_eq (lintegral_congr fun y ↦ ?_))
   simp only [moment_eq_lintegral_ofReal, ReproducingModel.smul_apply, one_sub_partialKernelOp_apply]
 
-/-- The weighted partial sums of the reproducing kernel are dominated, uniformly in `n`. -/
+/-- The weighted partial sums of the reproducing kernel are dominated, uniformly in {lean}`n`. -/
 private theorem norm_smul_partialSum_le (N m n : ℕ) (v : FockSpace ε) (y w : ι → ℂ) :
     ‖(1 + ‖w‖) ^ N • (v y * (gaussian ι w * gaussian ι y *
       ∑ k ∈ range n, kernelPhase ε y w ^ k / k.factorial))‖ ≤
@@ -467,8 +475,8 @@ private theorem norm_smul_partialSum_le (N m n : ℕ) (v : FockSpace ε) (y w : 
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h_kernel (norm_nonneg _))
           (by positivity)
 
-/-- **Approximation by polynomial vectors**: a Fock vector with finite moments is the
-limit of polynomial vectors `v_{P_n}` in every moment at once. -/
+/-- *Approximation by polynomial vectors*: a Fock vector with finite moments is the
+limit of polynomial vectors $`v_{P_n}` in every moment at once. -/
 theorem exists_tendsto_moment {v : FockSpace ε} (hv : HasFiniteMoments v) :
     ∃ P : ℕ → MvPolynomial ι ℂ, ∀ N,
       Tendsto (fun n ↦ moment N (v - polyVector ε (P n))) atTop (nhds 0) := by
@@ -508,8 +516,8 @@ theorem exists_tendsto_moment {v : FockSpace ε} (hv : HasFiniteMoments v) :
 /-! ### Linear forms controlled by short differences -/
 
 /-- Heisenberg translations along a line through a translate of a polynomial vector: the curve
-`r ↦ ϱ(r y) ϱ(z) v_P` has derivative `ϱ(s y) ϱ(z) v_Q` at `s`, with
-`Q = κ P + D_y P` and `κ = z* ε y - y* ε z`. -/
+$`r \mapsto \varrho(r y) \varrho(z) v_P` has derivative $`\varrho(s y) \varrho(z) v_Q` at {lean}`s`,
+with $`Q = \kappa P + D_y P` and $`\kappa = z^* \varepsilon y - y^* \varepsilon z`. -/
 theorem hasDerivAt_heisenbergRep_heisenbergRep (y z : ι → ℂ) (P : MvPolynomial ι ℂ) (s : ℝ) :
     HasDerivAt (fun r : ℝ ↦ ReproducingModel.heisenbergRep (r • y)
         (ReproducingModel.heisenbergRep z (polyVector ε P)))
@@ -548,7 +556,8 @@ theorem hasDerivAt_heisenbergRep_heisenbergRep (y z : ι → ℂ) (P : MvPolynom
   exact ((ϱ (s • y)).restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt s
     (HasDerivAt.comp_sub_const s s (by rwa [sub_self]))
 
-/-- `κ P + D_y P` coordinate by coordinate, with `κ = z* ε y - y* ε z`. -/
+/-- $`\kappa P + D_y P` coordinate by coordinate, with
+$`\kappa = z^* \varepsilon y - y^* \varepsilon z`. -/
 private theorem smul_add_heisenbergDeriv_eq_sum (y z : ι → ℂ) (P : MvPolynomial ι ℂ) :
     (star z ⬝ᵥ signMatrix ε *ᵥ y - star y ⬝ᵥ signMatrix ε *ᵥ z) • P + heisenbergDeriv ε y P =
       ∑ i, ((((ε i : ℤ) : ℂ) * (conj (z i) * y i) - ((ε i : ℤ) : ℂ) * (conj (y i) * z i)) • P +
@@ -557,9 +566,9 @@ private theorem smul_add_heisenbergDeriv_eq_sum (y z : ι → ℂ) (P : MvPolyno
     ← sum_sub_distrib, sum_smul, ← sum_add_distrib]
   exact sum_congr rfl fun i _ ↦ by abel
 
-/-- One step of the induction of `exists_norm_heisenbergRep_polyVector_le`: if every polynomial
-vector satisfies the bound of order `N`, then a short difference of a translate of `v_P` gains a
-factor `t (1 + ‖z‖)`. -/
+/-- One step of the induction of {forward}`exists_norm_heisenbergRep_polyVector_le`: if every
+polynomial vector satisfies the bound of order {lean}`N`, then a short difference of a translate of
+$`v_P` gains a factor $`t (1 + \|z\|)`. -/
 private theorem norm_sub_heisenbergRep_le {N : ℕ} {C : MvPolynomial ι ℂ → ℝ}
     (hC : ∀ Q, 0 ≤ C Q) {t : ℝ} {ℓ : FockSpace ε →L[ℂ] ℂ} (ht : 0 ≤ t) (ht_le : t ≤ 1)
     (h_bound : ∀ Q z, ‖ℓ (ReproducingModel.heisenbergRep z (polyVector ε Q))‖ ≤
@@ -616,8 +625,8 @@ private theorem norm_sub_heisenbergRep_le {N : ℕ} {C : MvPolynomial ι ℂ →
   rw [norm_sub_rev]
   exact h_mv.trans_eq (by simp only [m, mul_pow]; ring)
 
-/-- The induction behind `exists_norm_heisenbergRep_polyVector_le`, for `0 ≤ t ≤ 1`: each
-Heisenberg derivative gains a factor `t` and costs a factor `1 + ‖z‖`. -/
+/-- The induction behind {forward}`exists_norm_heisenbergRep_polyVector_le`, for $`0 \le t \le 1`:
+each Heisenberg derivative gains a factor $`t` and costs a factor $`1 + \|z\|`. -/
 private theorem exists_norm_heisenbergRep_polyVector_le_aux (N : ℕ) (P : MvPolynomial ι ℂ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (t : ℝ) (ℓ : FockSpace ε →L[ℂ] ℂ), 0 ≤ t → t ≤ 1 →
       (∀ (f : FockSpace ε) (B : ℝ), (∀ y : ι → ℂ, ‖y‖ ≤ t →
@@ -636,10 +645,12 @@ private theorem exists_norm_heisenbergRep_polyVector_le_aux (N : ℕ) (P : MvPol
         (by positivity), fun t ℓ ht ht_le hℓ z ↦ hℓ _ _ fun y hy ↦ ?_⟩
     exact norm_sub_heisenbergRep_le hC ht ht_le (fun Q ↦ h_bound Q t ℓ ht ht_le hℓ) P z y hy
 
-/-- Each Heisenberg derivative gains a factor `t` and costs a factor `1 + ‖z‖`. For each `N` and
-`P` there is `C ≥ 0` such that for every `t` and every bounded linear form `ℓ` whose values are
-bounded, when `t < 1`, by any bound on its differences under translations of size at most `t`,
-`|ℓ(ϱ(z) v_P)| ≤ C ‖ℓ‖ t ^ N (1 + ‖z‖) ^ N`. For `t < 0` the hypothesis on `ℓ` cannot hold. -/
+/-- Each Heisenberg derivative gains a factor $`t` and costs a factor $`1 + \|z\|`. For each
+{lean}`N` and {lean}`P` there is $`C \ge 0` such that for every $`t` and every bounded linear form
+$`\mathcal{l}` whose values are bounded, when $`t < 1`, by any bound on its differences under
+translations of size at most $`t`,
+$`|\mathcal{l}(\varrho(z) v_P)| \le C \|\mathcal{l}\| t^N (1 + \|z\|)^N`. For $`t < 0` the
+hypothesis on $`\mathcal{l}` cannot hold. -/
 theorem exists_norm_heisenbergRep_polyVector_le (N : ℕ) (P : MvPolynomial ι ℂ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (t : ℝ) (ℓ : FockSpace ε →L[ℂ] ℂ),
       (t < 1 → ∀ (f : FockSpace ε) (B : ℝ), (∀ y : ι → ℂ, ‖y‖ ≤ t →
@@ -668,9 +679,11 @@ theorem exists_norm_heisenbergRep_polyVector_le (N : ℕ) (P : MvPolynomial ι �
           · exact one_le_pow₀ ht_ge
           · exact one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg z))
 
-/-- **Linear forms controlled by short differences.** For each `N` there is `C` such that for
-every `t`, every bounded linear form `ℓ` and every Fock vector `v`, `|ℓ(v)| ≤ C ‖ℓ‖ t ^ N M_N(v)`,
-provided (when `t < 1`) that `|ℓ(f)| ≤ B` whenever `|ℓ(f) - ℓ(ϱ(y) f)| ≤ B` for all `‖y‖ ≤ t`. -/
+/-- *Linear forms controlled by short differences.* For each {lean}`N` there is $`C` such that for
+every $`t`, every bounded linear form $`\mathcal{l}` and every Fock vector $`v`,
+$`|\mathcal{l}(v)| \le C \|\mathcal{l}\| t^N M_N(v)`, provided (when $`t < 1`) that
+$`|\mathcal{l}(f)| \le B` whenever $`|\mathcal{l}(f) - \mathcal{l}(\varrho(y) f)| \le B` for all
+$`\|y\| \le t`. -/
 theorem exists_enorm_le_mul_moment_of_norm_sub_le (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (t : ℝ) (ℓ : FockSpace ε →L[ℂ] ℂ) (v : FockSpace ε),
       (t < 1 → ∀ (f : FockSpace ε) (B : ℝ), (∀ y : ι → ℂ, ‖y‖ ≤ t →

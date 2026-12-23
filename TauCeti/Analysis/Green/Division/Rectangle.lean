@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Green.Division.Green
 
+set_option doc.verso true
+
 /-!
 # Rectangular divisions and their common boundary
 

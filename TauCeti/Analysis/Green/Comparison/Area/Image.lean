@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 
+set_option doc.verso true
+
 /-!
 # Planar image area of an oriented manifold embedding
 
@@ -59,7 +61,7 @@ theorem _root_.Module.Basis.integrableTopForm_mpullback_areaForm (b : Module.Bas
       (mpullback I 𝓘(ℝ, ℂ) f (fun z ↦ g z • manifoldAreaForm z))).isCompact b
 
 /-- The coefficient of pulled-back weighted planar area on the basis transported from the
-complex basis `1, i` along `e` is the weight at the image point. -/
+complex basis $`1, i` along {lean}`e` is the weight at the image point. -/
 private lemma mpullback_areaForm_coeff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (e : E ≃L[ℝ] ℂ) (g : ℂ → ℝ) (y : E) :
     mpullback 𝓘(ℝ, E) 𝓘(ℝ, ℂ) e (fun z ↦ g z • manifoldAreaForm z) y

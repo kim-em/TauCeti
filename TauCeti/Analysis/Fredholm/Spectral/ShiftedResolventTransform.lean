@@ -15,67 +15,74 @@ import TauCeti.Analysis.Fredholm.Basic
 import TauCeti.Analysis.Fredholm.CompactPerturbation
 import TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.Spectrum
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifted resolvent transforms of self-adjoint operators on a common domain
 
-Let `ι : D →L H` be an injective bounded operator from a Banach space `D` into a Hilbert space `H`,
-and `A : D →L H` a bounded operator which is symmetric through `ι`: `⟪A x, ι y⟫ = ⟪ι x, A y⟫`.
-The bounded operator `A` on the common domain `D` describes the unbounded operator
-`LinearMap.domainOperator ι A hι` on `H` with domain `range ι`; this is how a self-adjoint unbounded
-operator, such as `-J ∂_t` on a Sobolev space of loops, is given by a bounded operator on its domain
-with the graph norm. For a real shift `c ≠ 0` at which `c ι - A` is invertible, the
-**shifted resolvent transform**
+Let $`\iota : D \to L H` be an injective bounded operator from a Banach space $`D` into a Hilbert
+space $`H`, and $`A : D \to L H` a bounded operator which is symmetric through $`\iota`:
+$`\langle A x, \iota y \rangle = \langle \iota x, A y \rangle`. The bounded operator $`A` on the
+common domain $`D` describes the unbounded operator {name}`LinearMap.domainOperator` applied to ι, A
+and hι on $`H` with domain $`\operatorname{range} \iota`; this is how a self-adjoint unbounded
+operator, such as $`-J \partial_t` on a Sobolev space of loops, is given by a bounded operator on
+its domain with the graph norm. For a real shift $`c \ne 0` at which $`c \iota - A` is invertible,
+the *shifted resolvent transform*
 
-`τ_c A = c A (c ι - A)⁻¹ = c² ι (c ι - A)⁻¹ - c`
+$`\tau_c A = c A (c \iota - A)^{-1} = c^2 \iota (c \iota - A)^{-1} - c`
 
-(`ContinuousLinearMap.shiftedResolventTransform`,
-`ContinuousLinearMap.shiftedResolventTransform_eq_sub`) is a bounded operator on `H`. It is
-self-adjoint (`ContinuousLinearMap.isSelfAdjoint_shiftedResolventTransform`), it is a nonzero
-multiple of a compact perturbation of the identity when `ι` is compact, hence Fredholm
-(`ContinuousLinearMap.isFredholm_shiftedResolventTransform`), and it depends continuously on `A`
-(`ContinuousOn.shiftedResolventTransform`). An eigenvector `ι x` of the unbounded operator, with
-`A x = λ ι x`, is an eigenvector of `τ_c A` with eigenvalue `c λ / (c - λ)`
-(`ContinuousLinearMap.shiftedResolventTransform_apply_of_apply_eq_smul`). The full spectral
-correspondence is proved here only for the eigenvalue `0`: at a shift `c ≠ 0` with `c ι - A`
-invertible, the kernel of `τ_c A` is the image under `ι` of the kernel of `A`
-(`ContinuousLinearMap.ker_shiftedResolventTransform`), of the same dimension
-(`ContinuousLinearMap.finrank_ker_shiftedResolventTransform`). The function
-`λ ↦ c λ / (c - λ)` fixes `0` and has derivative `1` there. Along a real path `A` with derivative
-`A'` at `t₀`, the transforms have derivative `c² ι R A' R` at `t₀`, for `R = (c ι - A t₀)⁻¹`
-(`HasDerivAt.shiftedResolventTransform`).
+({forward}`ContinuousLinearMap.shiftedResolventTransform`,
+{forward}`ContinuousLinearMap.shiftedResolventTransform_eq_sub`) is a bounded operator on $`H`. It
+is self-adjoint ({forward}`ContinuousLinearMap.isSelfAdjoint_shiftedResolventTransform`), it is a
+nonzero multiple of a compact perturbation of the identity when $`\iota` is compact, hence Fredholm
+({forward}`ContinuousLinearMap.isFredholm_shiftedResolventTransform`), and it depends continuously
+on $`A` ({forward}`ContinuousOn.shiftedResolventTransform`). An eigenvector $`\iota x` of the
+unbounded operator, with $`A x = \lambda \iota x`, is an eigenvector of $`\tau_c A` with eigenvalue
+$`c \lambda / (c - \lambda)`
+({forward}`ContinuousLinearMap.shiftedResolventTransform_apply_of_apply_eq_smul`). The full spectral
+correspondence is proved here only for the eigenvalue $`0`: at a shift $`c \ne 0` with
+$`c \iota - A` invertible, the kernel of $`\tau_c A` is the image under $`\iota` of the kernel of
+$`A` ({forward}`ContinuousLinearMap.ker_shiftedResolventTransform`), of the same dimension
+({forward}`ContinuousLinearMap.finrank_ker_shiftedResolventTransform`). The function
+$`\lambda \mapsto c \lambda / (c - \lambda)` fixes $`0` and has derivative $`1` there. Along a real
+path $`A` with derivative $`A'` at $`t_0`, the transforms have derivative $`c^2 \iota R A' R` at
+$`t_0`, for $`R = (c \iota - A t_0)^{-1}` ({forward}`HasDerivAt.shiftedResolventTransform`).
 
 The shift is a choice, and a single shift need not be admissible along a whole path. The transforms
-at two shifts `c` and `c'` are related by the fractional linear function `x ↦ x / (1 + k x)`, for
-`k = (c' - c) / (c c')`:
+at two shifts $`c` and $`c'` are related by the fractional linear function
+$`x \mapsto x / (1 + k x)`, for $`k = (c' - c) / (c c')`:
 
-`τ_{c'} A (1 + k τ_c A) = τ_c A`
+$`\tau_{c'} A (1 + k \tau_c A) = \tau_c A`
 
-(`ContinuousLinearMap.shiftedResolventTransform_mul_one_add_smul`), where `1 + k τ_c A` is
-invertible (`ContinuousLinearMap.isUnit_one_add_smul_shiftedResolventTransform`), because it is
-`(c / c') (c' ι - A) (c ι - A)⁻¹`. Hence the spectral flow of the transformed path does not depend
-on the shift (`TauCeti.spectralFlow_shiftedResolventTransform_eq`): this is
-`TauCeti.spectralFlow_mul_ringInverse_one_add_smul` for the change of operator `x ↦ x / (1 + k x)`.
-For `D = H` and `ι = 1`, the transform at `c` is itself such an image, `A (1 - A / c)⁻¹`
-(`ContinuousLinearMap.shiftedResolventTransform_one_eq_mul_ringInverse`).
+({forward}`ContinuousLinearMap.shiftedResolventTransform_mul_one_add_smul`), where $`1 + k \tau_c A`
+is invertible ({forward}`ContinuousLinearMap.isUnit_one_add_smul_shiftedResolventTransform`),
+because it is $`(c / c') (c' \iota - A) (c \iota - A)^{-1}`. Hence the spectral flow of the
+transformed path does not depend on the shift
+({forward}`TauCeti.spectralFlow_shiftedResolventTransform_eq`): this is
+{name}`TauCeti.spectralFlow_mul_ringInverse_one_add_smul` for the change of operator
+$`x \mapsto x / (1 + k x)`. For $`D = H` and $`\iota = 1`, the transform at $`c` is itself such an
+image, $`A (1 - A / c)^{-1}`
+({forward}`ContinuousLinearMap.shiftedResolventTransform_one_eq_mul_ringInverse`).
 
-Transforms are natural under changes of trivialization: if isomorphisms `V : D ≃L D'` and
-`U : H ≃L K` intertwine the embeddings, `ι' ∘ V = U ∘ ι`, then `c ι' - U A V⁻¹ = U (c ι - A) V⁻¹`,
-so `c` is admissible for `U A V⁻¹` exactly when it is for `A`
-(`ContinuousLinearMap.isInvertible_smul_sub_comp_comp_symm_iff`), and the transform of `U A V⁻¹`
-with respect to `ι'` is `U (τ_c A) U⁻¹`
-(`ContinuousLinearMap.shiftedResolventTransform_comp_comp_symm`).
+Transforms are natural under changes of trivialization: if isomorphisms $`V : D \simeq L D'` and
+$`U : H \simeq L K` intertwine the embeddings, $`\iota' \circ V = U \circ \iota`, then
+$`c \iota' - U A V^{-1} = U (c \iota - A) V^{-1}`, so $`c` is admissible for $`U A V^{-1}` exactly
+when it is for $`A` ({forward}`ContinuousLinearMap.isInvertible_smul_sub_comp_comp_symm_iff`), and
+the transform of $`U A V^{-1}` with respect to $`\iota'` is $`U (\tau_c A) U^{-1}`
+({forward}`ContinuousLinearMap.shiftedResolventTransform_comp_comp_symm`).
 
-Negating the operator negates the shift: `c` is admissible for `-A` exactly when `-c` is admissible
-for `A` (`ContinuousLinearMap.isInvertible_smul_sub_neg_iff`), and `τ_c (-A) = -τ_{-c} A`
-(`ContinuousLinearMap.shiftedResolventTransform_neg`).
+Negating the operator negates the shift: $`c` is admissible for $`-A` exactly when $`-c` is
+admissible for $`A` ({forward}`ContinuousLinearMap.isInvertible_smul_sub_neg_iff`), and
+$`\tau_c (-A) = -\tau_{-c} A` ({forward}`ContinuousLinearMap.shiftedResolventTransform_neg`).
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Section 4.
-* B. Booss-Bavnbek, M. Lesch and J. Phillips, *Unbounded Fredholm operators and spectral flow*,
-  Canad. J. Math. **57** (2005), 225--250.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Section 4.
+* B. Booss-Bavnbek, M. Lesch and J. Phillips, _Unbounded Fredholm operators and spectral flow_,
+  Canad. J. Math. *57* (2005), 225--250.
 -/
 
 public section
@@ -91,39 +98,39 @@ variable {𝕜 D H : Type*} [RCLike 𝕜] [NormedAddCommGroup D] [NormedSpace �
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- The **shifted resolvent transform** `c A (c ι - A)⁻¹` at a real shift `c` of an operator
-`A : D →L H` on the common domain `D`, embedded in `H` by `ι`. It is the junk value `0` when
-`c ι - A` is not invertible. -/
+/-- The *shifted resolvent transform* $`c A (c \iota - A)^{-1}` at a real shift {lean}`c` of an
+operator $`A : D \to L H` on the common domain {lean}`D`, embedded in {lean}`H` by {lean}`ι`. It is
+the junk value $`0` when $`c \iota - A` is not invertible. -/
 def shiftedResolventTransform (ι A : D →L[𝕜] H) (c : ℝ) : H →L[𝕜] H :=
   (c : 𝕜) • (A ∘L ((c : 𝕜) • ι - A).inverse)
 
 variable {ι A : D →L[𝕜] H} {c c' : ℝ}
 
-/-- When `c ι - A` is invertible, its inverse sends `c ι x - A x` back to `x`. -/
+/-- When $`c \iota - A` is invertible, its inverse sends $`c \iota x - A x` back to {lean}`x`. -/
 private theorem inverse_smul_sub_apply (h : ((c : 𝕜) • ι - A).IsInvertible) (x : D) :
     ((c : 𝕜) • ι - A).inverse ((c : 𝕜) • ι x - A x) = x := by
   simpa only [sub_apply, smul_apply] using h.inverse_apply_self x
 
-/-- Unfolds `ContinuousLinearMap.shiftedResolventTransform`. -/
+/-- Unfolds {name}`ContinuousLinearMap.shiftedResolventTransform`. -/
 theorem shiftedResolventTransform_def (ι A : D →L[𝕜] H) (c : ℝ) :
     ι.shiftedResolventTransform A c = (c : 𝕜) • (A ∘L ((c : 𝕜) • ι - A).inverse) :=
   (rfl)
 
-/-- The shifted resolvent transform at a shift `c` with `c ι - A` not invertible is the junk
-value `0`. -/
+/-- The shifted resolvent transform at a shift {lean}`c` with $`c \iota - A` not invertible is the
+junk value $`0`. -/
 @[simp]
 theorem shiftedResolventTransform_of_not_isInvertible (h : ¬((c : 𝕜) • ι - A).IsInvertible) :
     ι.shiftedResolventTransform A c = 0 := by
   rw [shiftedResolventTransform_def, inverse_of_not_isInvertible h, comp_zero, smul_zero]
 
-/-- The shifted resolvent transform at a shift `c` with `c ι - A` invertible sends `(c ι - A) x`
-to `c A x`. -/
+/-- The shifted resolvent transform at a shift {lean}`c` with $`c \iota - A` invertible sends
+$`(c \iota - A) x` to $`c A x`. -/
 theorem shiftedResolventTransform_apply_sub (h : ((c : 𝕜) • ι - A).IsInvertible) (x : D) :
     ι.shiftedResolventTransform A c ((c : 𝕜) • ι x - A x) = (c : 𝕜) • A x := by
   rw [shiftedResolventTransform_def, smul_apply, comp_apply, inverse_smul_sub_apply h]
 
-/-- The shifted resolvent transform at a shift `c` with `c ι - A` invertible is
-`c² ι (c ι - A)⁻¹ - c`. -/
+/-- The shifted resolvent transform at a shift {lean}`c` with $`c \iota - A` invertible is
+$`c^2 \iota (c \iota - A)^{-1} - c`. -/
 theorem shiftedResolventTransform_eq_sub (h : ((c : 𝕜) • ι - A).IsInvertible) :
     ι.shiftedResolventTransform A c =
       (c : 𝕜) ^ 2 • (ι ∘L ((c : 𝕜) • ι - A).inverse) - (c : 𝕜) • 1 := by
@@ -134,9 +141,9 @@ theorem shiftedResolventTransform_eq_sub (h : ((c : 𝕜) • ι - A).IsInvertib
     one_apply_eq_self]
   module
 
-/-- **The transform of the negated operator.** The shifted resolvent transform of `-A` at `c` is
-minus that of `A` at `-c`, since `c ι + A = -(-c ι - A)`. This holds for every shift: both sides
-are the junk value `0` when `c ι + A` is not invertible. -/
+/-- *The transform of the negated operator.* The shifted resolvent transform of $`-A` at {lean}`c`
+is minus that of {lean}`A` at $`-c`, since $`c \iota + A = -(-c \iota - A)`. This holds for every
+shift: both sides are the junk value $`0` when $`c \iota + A` is not invertible. -/
 @[simp]
 theorem shiftedResolventTransform_neg (ι A : D →L[𝕜] H) (c : ℝ) :
     ι.shiftedResolventTransform (-A) c = -ι.shiftedResolventTransform A (-c) := by
@@ -147,17 +154,17 @@ theorem shiftedResolventTransform_neg (ι A : D →L[𝕜] H) (c : ℝ) :
   simp only [inv_neg, inv_one, neg_smul, one_smul, comp_neg, neg_comp, smul_neg, neg_neg,
     RCLike.ofReal_neg]
 
-/-- A shift `c` is admissible for `-A` exactly when `-c` is admissible for `A`: `c ι + A` is
-`-(-c ι - A)`. -/
+/-- A shift {lean}`c` is admissible for $`-A` exactly when $`-c` is admissible for {lean}`A`:
+$`c \iota + A` is $`-(-c \iota - A)`. -/
 theorem isInvertible_smul_sub_neg_iff {c : 𝕜} :
     (c • ι - -A).IsInvertible ↔ ((-c) • ι - A).IsInvertible := by
   rw [← isInvertible_neg_iff (f := (-c) • ι - A)]
   congr! 1
   module
 
-/-- An eigenvector `ι x` of the operator, with `A x = μ ι x`, is an eigenvector of the shifted
-resolvent transform at a shift `c` with `c ι - A` invertible, with eigenvalue `c μ / (c - μ)`. When
-`μ = c` the invertibility forces `x = 0`, so both sides vanish. -/
+/-- An eigenvector {lean}`ι x` of the operator, with $`A x = \mu \iota x`, is an eigenvector of the
+shifted resolvent transform at a shift {lean}`c` with $`c \iota - A` invertible, with eigenvalue
+$`c \mu / (c - \mu)`. When $`\mu = c` the invertibility forces $`x = 0`, so both sides vanish. -/
 theorem shiftedResolventTransform_apply_of_apply_eq_smul (h : ((c : 𝕜) • ι - A).IsInvertible)
     {x : D} {μ : ℝ} (hx : A x = (μ : 𝕜) • ι x) :
     ι.shiftedResolventTransform A c (ι x) = ((c * μ / (c - μ) : ℝ) : 𝕜) • ι x := by
@@ -176,7 +183,7 @@ theorem shiftedResolventTransform_apply_of_apply_eq_smul (h : ((c : 𝕜) • ι
   push_cast at hcμ ⊢
   field_simp
 
-/-- The shifted resolvent transform of an operator which is symmetric through `ι` is
+/-- The shifted resolvent transform of an operator which is symmetric through {lean}`ι` is
 self-adjoint. -/
 theorem isSelfAdjoint_shiftedResolventTransform [CompleteSpace H]
     (hsymm : ∀ x y, ⟪A x, ι y⟫ = ⟪ι x, A y⟫) :
@@ -194,8 +201,8 @@ theorem isSelfAdjoint_shiftedResolventTransform [CompleteSpace H]
     RCLike.conj_ofReal]
   ring
 
-/-- When `ι` is compact, the shifted resolvent transform at a shift `c ≠ 0` with `c ι - A`
-invertible is Fredholm: it is `-c` times a compact perturbation of the identity. -/
+/-- When {lean}`ι` is compact, the shifted resolvent transform at a shift $`c \ne 0` with
+$`c \iota - A` invertible is Fredholm: it is $`-c` times a compact perturbation of the identity. -/
 theorem isFredholm_shiftedResolventTransform [CompleteSpace H] (hι : IsCompactOperator ι)
     (hc : c ≠ 0) (h : ((c : 𝕜) • ι - A).IsInvertible) :
     (ι.shiftedResolventTransform A c).IsFredholm := by
@@ -207,9 +214,10 @@ theorem isFredholm_shiftedResolventTransform [CompleteSpace H] (hι : IsCompactO
   rw [hτ]
   exact (TauCeti.isFredholm_one_sub hK).smul (neg_ne_zero.2 (RCLike.ofReal_ne_zero.2 hc))
 
-/-- At a shift `c ≠ 0` with `c ι - A` invertible, the kernel of the shifted resolvent transform is
-the image under `ι` of the kernel of `A`: the transform sends `c ι x - A x` to `c A x`, which
-vanishes exactly when `A x = 0`, and then `c ι x - A x = ι (c x)`. -/
+/-- At a shift $`c \ne 0` with $`c \iota - A` invertible, the kernel of the shifted resolvent
+transform is the image under {lean}`ι` of the kernel of {lean}`A`: the transform sends
+$`c \iota x - A x` to $`c A x`, which vanishes exactly when $`A x = 0`, and then
+$`c \iota x - A x = \iota(c x)`. -/
 theorem ker_shiftedResolventTransform (h : ((c : 𝕜) • ι - A).IsInvertible) (hc : c ≠ 0) :
     (ι.shiftedResolventTransform A c).ker = A.ker.map (ι : D →ₗ[𝕜] H) := by
   have hc𝕜 : (c : 𝕜) ≠ 0 := RCLike.ofReal_ne_zero.2 hc
@@ -228,17 +236,17 @@ theorem ker_shiftedResolventTransform (h : ((c : 𝕜) • ι - A).IsInvertible)
       exact hzx.symm
     simp [hxz, hz]
 
-/-- At a shift `c ≠ 0` with `c ι - A` invertible, the kernel of the shifted resolvent transform has
-the dimension of the kernel of `A`: it is the image of that kernel under `ι`, and `ι` is injective
-on it, since `c ι x - A x = c ι x` there. -/
+/-- At a shift $`c \ne 0` with $`c \iota - A` invertible, the kernel of the shifted resolvent
+transform has the dimension of the kernel of {lean}`A`: it is the image of that kernel under
+{lean}`ι`, and {lean}`ι` is injective on it, since $`c \iota x - A x = c \iota x` there. -/
 theorem finrank_ker_shiftedResolventTransform (h : ((c : 𝕜) • ι - A).IsInvertible) (hc : c ≠ 0) :
     Module.finrank 𝕜 (ι.shiftedResolventTransform A c).ker = Module.finrank 𝕜 A.ker := by
   rw [ker_shiftedResolventTransform h hc, ← LinearMap.range_domRestrict]
   exact LinearMap.finrank_range_of_inj
     (injective_comp_subtype_ker_of_injective_smul_sub h.injective)
 
-/-- For shifts `c, c' ≠ 0` with `c ι - A` invertible, `1 + k τ_c A`, for `k = (c' - c) / (c c')`,
-is `(c / c') (c' ι - A) (c ι - A)⁻¹`. -/
+/-- For shifts $`c, c' \ne 0` with $`c \iota - A` invertible, $`1 + k \tau_c A`, for
+$`k = (c' - c) / (c c')`, is $`(c / c') (c' \iota - A) (c \iota - A)^{-1}`. -/
 theorem one_add_smul_shiftedResolventTransform_eq (h : ((c : 𝕜) • ι - A).IsInvertible)
     (hc : c ≠ 0) (hc' : c' ≠ 0) :
     1 + (((c' - c) / (c * c') : ℝ) : 𝕜) • ι.shiftedResolventTransform A c =
@@ -252,9 +260,9 @@ theorem one_add_smul_shiftedResolventTransform_eq (h : ((c : 𝕜) • ι - A).I
   match_scalars <;> field_simp
   ring
 
-/-- **Change of shift.** For shifts `c, c' ≠ 0` with `c ι - A` and `c' ι - A` invertible, the
-shifted resolvent transforms satisfy `τ_{c'} A (1 + k τ_c A) = τ_c A` for
-`k = (c' - c) / (c c')`. -/
+/-- *Change of shift.* For shifts $`c, c' \ne 0` with $`c \iota - A` and $`c' \iota - A` invertible,
+the shifted resolvent transforms satisfy $`\tau_{c'} A (1 + k \tau_c A) = \tau_c A` for
+$`k = (c' - c) / (c c')`. -/
 theorem shiftedResolventTransform_mul_one_add_smul (h : ((c : 𝕜) • ι - A).IsInvertible)
     (h' : ((c' : 𝕜) • ι - A).IsInvertible) (hc : c ≠ 0) (hc' : c' ≠ 0) :
     ι.shiftedResolventTransform A c' *
@@ -271,8 +279,8 @@ theorem shiftedResolventTransform_mul_one_add_smul (h : ((c : 𝕜) • ι - A).
   push_cast
   field_simp
 
-/-- For a shift `c'` with `c' ι - A` invertible and any shift `c`, `1 + k τ_c A` is invertible
-for `k = (c' - c) / (c c')`. -/
+/-- For a shift {lean}`c'` with $`c' \iota - A` invertible and any shift {lean}`c`,
+$`1 + k \tau_c A` is invertible for $`k = (c' - c) / (c c')`. -/
 theorem isUnit_one_add_smul_shiftedResolventTransform (h' : ((c' : 𝕜) • ι - A).IsInvertible) :
     IsUnit (1 + (((c' - c) / (c * c') : ℝ) : 𝕜) • ι.shiftedResolventTransform A c) := by
   -- In the degenerate cases `k τ_c A = 0`.
@@ -292,8 +300,9 @@ section Conjugation
 variable {D' K : Type*} [NormedAddCommGroup D'] [NormedSpace 𝕜 D'] [NormedAddCommGroup K]
   [InnerProductSpace 𝕜 K] {ι' : D' →L[𝕜] K}
 
-/-- If `V : D ≃L D'` and `U : H ≃L K` intertwine the embeddings, `ι' ∘ V = U ∘ ι`, then every
-shift of the conjugated operator `U A V⁻¹` is the conjugate of the corresponding shift of `A`. -/
+/-- If $`V : D \simeq L D'` and $`U : H \simeq L K` intertwine the embeddings,
+$`\iota' \circ V = U \circ \iota`, then every shift of the conjugated operator $`U A V^{-1}` is the
+conjugate of the corresponding shift of {lean}`A`. -/
 private theorem smul_sub_comp_comp_symm (U : H ≃L[𝕜] K) (V : D ≃L[𝕜] D')
     (h : ι' ∘L (V : D →L[𝕜] D') = (U : H →L[𝕜] K) ∘L ι) (A : D →L[𝕜] H) (c : 𝕜) :
     c • ι' - (U : H →L[𝕜] K) ∘L A ∘L (V.symm : D' →L[𝕜] D) =
@@ -303,20 +312,21 @@ private theorem smul_sub_comp_comp_symm (U : H ≃L[𝕜] K) (V : D ≃L[𝕜] D
     simpa using congr($h (V.symm x))
   simp [hx]
 
-/-- **Admissible shifts under a change of trivialization.** If `V : D ≃L D'` and `U : H ≃L K`
-intertwine the embeddings, `ι' ∘ V = U ∘ ι`, then a shift `c` is admissible for the conjugated
-operator `U A V⁻¹`, that is `c ι' - U A V⁻¹` is invertible, exactly when it is admissible for
-`A`. -/
+/-- *Admissible shifts under a change of trivialization.* If $`V : D \simeq L D'` and
+$`U : H \simeq L K` intertwine the embeddings, $`\iota' \circ V = U \circ \iota`, then a shift
+{lean}`c` is admissible for the conjugated operator $`U A V^{-1}`, that is $`c \iota' - U A V^{-1}`
+is invertible, exactly when it is admissible for {lean}`A`. -/
 theorem isInvertible_smul_sub_comp_comp_symm_iff (U : H ≃L[𝕜] K) (V : D ≃L[𝕜] D')
     (h : ι' ∘L (V : D →L[𝕜] D') = (U : H →L[𝕜] K) ∘L ι) (c : 𝕜) :
     (c • ι' - (U : H →L[𝕜] K) ∘L A ∘L (V.symm : D' →L[𝕜] D)).IsInvertible ↔
       (c • ι - A).IsInvertible := by
   rw [smul_sub_comp_comp_symm U V h, isInvertible_equiv_comp, isInvertible_comp_equiv]
 
-/-- **Shifted resolvent transforms under a change of trivialization.** If `V : D ≃L D'` and
-`U : H ≃L K` intertwine the embeddings, `ι' ∘ V = U ∘ ι`, then at every shift `c` the shifted
-resolvent transform of the conjugated operator `U A V⁻¹` with respect to `ι'` is the conjugate
-`U (τ_c A) U⁻¹` of the shifted resolvent transform of `A` with respect to `ι`. -/
+/-- *Shifted resolvent transforms under a change of trivialization.* If $`V : D \simeq L D'` and
+$`U : H \simeq L K` intertwine the embeddings, $`\iota' \circ V = U \circ \iota`, then at every
+shift {lean}`c` the shifted resolvent transform of the conjugated operator $`U A V^{-1}` with
+respect to {lean}`ι'` is the conjugate $`U (\tau_c A) U^{-1}` of the shifted resolvent transform of
+{lean}`A` with respect to {lean}`ι`. -/
 theorem shiftedResolventTransform_comp_comp_symm (U : H ≃L[𝕜] K) (V : D ≃L[𝕜] D')
     (h : ι' ∘L (V : D →L[𝕜] D') = (U : H →L[𝕜] K) ∘L ι) (A : D →L[𝕜] H) (c : ℝ) :
     ι'.shiftedResolventTransform ((U : H →L[𝕜] K) ∘L A ∘L (V.symm : D' →L[𝕜] D)) c =
@@ -332,8 +342,9 @@ section RealScalars
 
 variable [Module ℝ (H →L[𝕜] H)] [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)]
 
-/-- On `D = H` with `ι = 1`, the shifted resolvent transform at a shift `c ≠ 0` with `c - A`
-invertible is `A (1 - A / c)⁻¹`, the image of `A` under `x ↦ x / (1 - x / c)`. -/
+/-- On $`D = H` with $`\iota = 1`, the shifted resolvent transform at a shift $`c \ne 0` with
+$`c - A` invertible is $`A (1 - A / c)^{-1}`, the image of {lean}`A` under
+$`x \mapsto x / (1 - x / c)`. -/
 theorem shiftedResolventTransform_one_eq_mul_ringInverse {A : H →L[𝕜] H} (hc : c ≠ 0)
     (h : ((c : 𝕜) • (1 : H →L[𝕜] H) - A).IsInvertible) :
     (1 : H →L[𝕜] H).shiftedResolventTransform A c = A * Ring.inverse (1 + (-c⁻¹) • A) := by
@@ -347,8 +358,9 @@ end RealScalars
 
 end ContinuousLinearMap
 
-/-- The shifted resolvent transforms at a fixed shift `c` of a continuous family of operators on a
-common complete domain, along which `c ι - A` stays invertible, form a continuous family. -/
+/-- The shifted resolvent transforms at a fixed shift {lean}`c` of a continuous family of operators
+on a common complete domain, along which $`c \iota - A` stays invertible, form a continuous family.
+-/
 theorem ContinuousOn.shiftedResolventTransform {𝕜 D H X : Type*} [RCLike 𝕜]
     [NormedAddCommGroup D] [NormedSpace 𝕜 D] [CompleteSpace D] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] [TopologicalSpace X] {ι : D →L[𝕜] H} {A : X → D →L[𝕜] H} {s : Set X}
@@ -364,18 +376,21 @@ theorem ContinuousOn.shiftedResolventTransform {𝕜 D H X : Type*} [RCLike 𝕜
   simp only [ContinuousLinearMap.shiftedResolventTransform_def]
   exact hcomp.const_smul (c : 𝕜)
 
-/-- Over `ℝ` the coercion `RCLike.ofReal` is the identity, so at `𝕜 = ℝ` the shift
-`(c : 𝕜) • ι - A` of the shifted resolvent transform is the real shift `c • ι - A`. -/
+/-- Over $`\mathbb{R}` the coercion {name}`RCLike.ofReal` is the identity, so at
+$`\mathbb{k} = \mathbb{R}` the shift $`(c : \mathbb{k}) \cdot \iota - A` of the shifted resolvent
+transform is the real shift $`c \cdot \iota - A`. -/
 theorem ContinuousLinearMap.isInvertible_ofReal_smul_sub_iff {D H : Type*} [NormedAddCommGroup D]
     [NormedSpace ℝ D] [NormedAddCommGroup H] [NormedSpace ℝ H] {ι A : D →L[ℝ] H} {c : ℝ} :
     ((RCLike.ofReal c : ℝ) • ι - A).IsInvertible ↔ (c • ι - A).IsInvertible := by
   rw [RCLike.ofReal_real_eq_id, id]
 
-/-- **The derivative of the shifted resolvent transforms.** Let `A` be a path of operators on a
-common Banach domain `D`, embedded in a real Hilbert space `H` by `ι`, with derivative `A'` at `t₀`,
-and let `c ι - A t₀` be invertible. Then the shifted resolvent transforms at `c` have derivative
-`c² ι R A' R` at `t₀`, for `R = (c ι - A t₀)⁻¹`: near `t₀` the transform is `c² ι (c ι - A t)⁻¹ - c`
-(`ContinuousLinearMap.shiftedResolventTransform_eq_sub`). -/
+/-- *The derivative of the shifted resolvent transforms.* Let {lean}`A` be a path of operators on a
+common Banach domain {lean}`D`, embedded in a real Hilbert space {lean}`H` by {lean}`ι`, with
+derivative {lean}`A'` at {lean}`t₀`, and let $`c \iota - A t_0` be invertible. Then the shifted
+resolvent transforms at {lean}`c` have derivative $`c^2 \iota R A' R` at {lean}`t₀`, for
+$`R = (c \iota - A t_0)^{-1}`: near {lean}`t₀` the transform is
+$`c^2 \iota (c \iota - A t)^{-1} - c`
+({name}`ContinuousLinearMap.shiftedResolventTransform_eq_sub`). -/
 theorem HasDerivAt.shiftedResolventTransform {D H : Type*} [NormedAddCommGroup D]
     [NormedSpace ℝ D] [CompleteSpace D] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {ι : D →L[ℝ] H} {A : ℝ → D →L[ℝ] H} {A' : D →L[ℝ] H} {t₀ c : ℝ} (hA : HasDerivAt A A' t₀)
@@ -405,11 +420,12 @@ variable {𝕜 D H : Type*} [RCLike 𝕜] [NormedAddCommGroup D] [NormedSpace �
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- **The spectral flow of the shifted resolvent transforms does not depend on the shift.** Let `ι`
-be a compact embedding of a Banach space `D` into a Hilbert space `H`, and `A` a continuous path in
-`D →L H` of operators symmetric through `ι`. For nonzero real shifts `c` and `c'` at which
-`c ι - A t` and `c' ι - A t` are invertible for every `t ∈ [a, b]`, the paths of shifted resolvent
-transforms at `c` and at `c'` have the same spectral flow. -/
+/-- *The spectral flow of the shifted resolvent transforms does not depend on the shift.* Let
+{lean}`ι` be a compact embedding of a Banach space {lean}`D` into a Hilbert space {lean}`H`, and
+{lean}`A` a continuous path in $`D \to L H` of operators symmetric through {lean}`ι`. For nonzero
+real shifts {lean}`c` and {lean}`c'` at which $`c \iota - A t` and $`c' \iota - A t` are invertible
+for every $`t \in [a, b]`, the paths of shifted resolvent transforms at {lean}`c` and at {lean}`c'`
+have the same spectral flow. -/
 theorem spectralFlow_shiftedResolventTransform_eq {ι : D →L[𝕜] H} {A : ℝ → D →L[𝕜] H}
     {a b c c' : ℝ} (hab : a ≤ b) (hι : IsCompactOperator ι) (hA : ContinuousOn A (Icc a b))
     (hsymm : ∀ t ∈ Icc a b, ∀ x y, ⟪A t x, ι y⟫ = ⟪ι x, A t y⟫) (hc : c ≠ 0) (hc' : c' ≠ 0)

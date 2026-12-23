@@ -11,38 +11,43 @@ import TauCeti.Analysis.Fredholm.StabilizedPerturbation
 import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Topology.Algebra.Module.Complement
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizing a Fredholm family over a compact set of parameters
 
-Let `T x : E →L[𝕜] F` be a family of Fredholm operators between Banach spaces, continuous in a
-parameter `x`. Near one parameter a single finite-dimensional subspace `S` of the target makes the
-stabilized operators `(e, σ) ↦ T x e + σ` onto
-(`ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates`). This file makes one
-stabilizer work over a whole compact set `K` of parameters, by summing the stabilizers of finitely
-many parameters whose neighbourhoods cover `K`. Enlarging a stabilizer keeps the stabilized
-operators onto (`ContinuousLinearMap.surjective_coprod_of_comp`), so the sum works near every
-point of `K`. The kernels and cokernels of the operators `T x` themselves may jump in dimension
-across `K`; no constant-rank hypothesis is made. The same covering argument chooses, among
-stabilizing vectors that move continuously with the parameter, one finite family that spans the
-cokernels near all of `K`
-(`ContinuousLinearMap.exists_finset_eventually_nhdsSet_range_sup_span_eq_top`); this is how one
-finite family of perturbations is chosen over a compact moduli space.
+Let $`T(x)`, continuous $`\Bbbk`-linear maps from $`E` to $`F`, be a family of Fredholm operators
+between Banach spaces, continuous in a parameter $`x`. Near one parameter a single
+finite-dimensional subspace $`S` of the target makes the stabilized operators
+$`(e, \sigma) \mapsto T x e + \sigma` onto
+({name}`ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates`). This file makes
+one stabilizer work over a whole compact set $`K` of parameters, by summing the stabilizers of
+finitely many parameters whose neighbourhoods cover $`K`. Enlarging a stabilizer keeps the
+stabilized operators onto ({name}`ContinuousLinearMap.surjective_coprod_of_comp`), so the sum works
+near every point of $`K`. The kernels and cokernels of the operators $`T(x)` themselves may jump in
+dimension across $`K`; no constant-rank hypothesis is made. The same covering argument chooses,
+among stabilizing vectors that move continuously with the parameter, one finite family that spans
+the cokernels near all of $`K`
+({forward}`ContinuousLinearMap.exists_finset_eventually_nhdsSet_range_sup_span_eq_top`); this is how
+one finite family of perturbations is chosen over a compact moduli space.
 
 Over such a stabilizer:
 
-* **Uniform perturbation radius.** The stabilized operators have bounded right inverses whose norms
-  are bounded over `K` by one constant `C`
-  (`ContinuousLinearMap.exists_eventually_nhdsSet_rightInverse_norm_le`). Over `ℝ` or `ℂ`, the
-  perturbation theorem `ContinuousLinearMap.IsFredholm.isFredholm_and_index_eq_of_norm_sub_mul_lt`
-  then gives one radius `ε > 0` such that every operator within `ε` of some `T x`, `x ∈ K`, is
-  Fredholm with the index of `T x`.
-* **Kernel bundles.** On a set of parameters where the index is a constant `k`, the stabilized
-  operators are onto with kernels of dimension `k + dim S`, so these kernels have continuous local
-  frames (`TauCeti.hasLocalSubbundleFrames_ker_coprod_of_surjective`), and over `ℝ` or `ℂ` they
-  form a vector bundle of rank `k + dim S`, a subbundle of the trivial bundle with fibre `E × S`
-  (`TauCeti.HasLocalSubbundleFrames.vectorBundle`). For a compact
-  set of parameters of constant index, the bundle is defined on an open neighbourhood of it.
+* *Uniform perturbation radius.* The stabilized operators have bounded right inverses whose norms
+  are bounded over $`K` by one constant $`C`
+  ({name}`ContinuousLinearMap.exists_eventually_nhdsSet_rightInverse_norm_le`). Over $`\mathbb{R}`
+  or $`\mathbb{C}`, the perturbation theorem
+  {name}`ContinuousLinearMap.IsFredholm.isFredholm_and_index_eq_of_norm_sub_mul_lt` then gives one
+  radius $`\varepsilon > 0` such that every operator within $`\varepsilon` of some $`T(x)`,
+  $`x \in K`, is Fredholm with the index of $`T(x)`.
+* *Kernel bundles.* On a set of parameters where the index is a constant $`k`, the stabilized
+  operators are onto with kernels of dimension $`k + \dim S`, so these kernels have continuous local
+  frames ({name}`TauCeti.hasLocalSubbundleFrames_ker_coprod_of_surjective`), and over $`\mathbb{R}`
+  or $`\mathbb{C}` they form a vector bundle of rank $`k + \dim S`, a subbundle of the trivial
+  bundle with fibre $`E \times S` ({name}`TauCeti.HasLocalSubbundleFrames.vectorBundle`). For a
+  compact set of parameters of constant index, the bundle is defined on an open neighbourhood of it.
 
 Over a compact parameter family these give the finite-dimensional stabilized kernels, and the
 uniform bounds, that the determinant lines of Fredholm families and the stabilized gluing of
@@ -50,22 +55,23 @@ Cauchy–Riemann operators are read from.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_stabilization_of_isCompact`: one finite-dimensional stabilizer,
-  inside any dense subspace of the target, makes the stabilized operators onto near a compact set
-  of Fredholm parameters.
-* `ContinuousLinearMap.exists_finset_eventually_nhdsSet_range_sup_span_eq_top`: if at each point
-  of a compact set of parameters finitely many vectors from a family depending continuously on the
-  parameter span the target together with the range, then one finite subfamily does so near the
+* {forward}`ContinuousLinearMap.exists_stabilization_of_isCompact`: one finite-dimensional
+  stabilizer, inside any dense subspace of the target, makes the stabilized operators onto near a
+  compact set of Fredholm parameters.
+* {forward}`ContinuousLinearMap.exists_finset_eventually_nhdsSet_range_sup_span_eq_top`: if at each
+  point of a compact set of parameters finitely many vectors from a family depending continuously on
+  the parameter span the target together with the range, then one finite subfamily does so near the
   whole compact set.
-* `ContinuousLinearMap.exists_pos_isFredholm_and_index_eq_of_isCompact`: over `ℝ` or `ℂ`, a
-  perturbation radius for Fredholmness and the index, uniform over a compact set of parameters.
-* `ContinuousLinearMap.exists_stabilization_hasLocalSubbundleFrames_of_isCompact`: for a compact
-  set of parameters of constant index, one stabilizer whose stabilized kernels form a bundle on an
-  open neighbourhood of the set.
+* {forward}`ContinuousLinearMap.exists_pos_isFredholm_and_index_eq_of_isCompact`: over $`\mathbb{R}`
+  or $`\mathbb{C}`, a perturbation radius for Fredholmness and the index, uniform over a compact set
+  of parameters.
+* {forward}`ContinuousLinearMap.exists_stabilization_hasLocalSubbundleFrames_of_isCompact`: for a
+  compact set of parameters of constant index, one stabilizer whose stabilized kernels form a bundle
+  on an open neighbourhood of the set.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix A.2 (stabilization of Fredholm families over compact parameter spaces, and the
   determinant line bundle).
 -/
@@ -81,10 +87,11 @@ variable {𝕜 E F X : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   [TopologicalSpace X] {T : X → E →L[𝕜] F} {K : Set X}
 
-/-- **One stabilizer for a compact family of Fredholm operators.** Let `T` be continuous at each
-point of a compact set `K`, with `T x` Fredholm for every `x ∈ K`. Then there is one
-finite-dimensional subspace `S` of the target, inside any prescribed dense subspace `D`, such that
-near `K` every `T x` is Fredholm and the stabilized operator `(e, σ) ↦ T x e + σ` is onto. -/
+/-- *One stabilizer for a compact family of Fredholm operators.* Let {lean}`T` be continuous at each
+point of a compact set {lean}`K`, with $`T(x)` Fredholm for every $`x \in K`. Then there is one
+finite-dimensional subspace $`S` of the target, inside any prescribed dense subspace {lean}`D`, such
+that near {lean}`K` every $`T(x)` is Fredholm and the stabilized operator
+$`(e, \sigma) \mapsto T x e + \sigma` is onto. -/
 theorem exists_stabilization_of_isCompact (hK : IsCompact K) (hT : ∀ x ∈ K, ContinuousAt T x)
     (hfred : ∀ x ∈ K, IsFredholm (T x)) {D : Submodule 𝕜 F} (hD : Dense (D : Set F)) :
     ∃ S : Submodule 𝕜 F, S ≤ D ∧ FiniteDimensional 𝕜 S ∧
@@ -110,12 +117,13 @@ theorem exists_stabilization_of_isCompact (hK : IsCompact K) (hT : ∀ x ∈ K, 
   exact ⟨hy, surjective_coprod_of_comp (ι := Submodule.inclusion (Finset.le_sup hxt))
     (fun _ ↦ rfl) hsurj⟩
 
-/-- **One finite family of moving stabilizing vectors for a compact family.** Let `T` be continuous
-at each point of a compact set `K`, and let `v i : X → F`, for indices `i` in a set `s`, be vectors
-of the target depending on the parameter continuously at each point of `K`. Suppose that at each
-`x ∈ K` finitely many of the vectors `v i x`, `i ∈ s`, span the target together with the range of
-`T x`. Then one finite set `t ⊆ s` of indices does so at every parameter near `K`. Unlike in
-`ContinuousLinearMap.exists_stabilization_of_isCompact`, the stabilizing vectors move with the
+/-- *One finite family of moving stabilizing vectors for a compact family.* Let {lean}`T` be
+continuous at each point of a compact set {lean}`K`, and let $`v i : X \to F`, for indices $`i` in a
+set {lean}`s`, be vectors of the target depending on the parameter continuously at each point of
+{lean}`K`. Suppose that at each $`x \in K` finitely many of the vectors $`v(i, x)`, $`i \in s`, span
+the target together with the range of $`T(x)`. Then one finite set $`t \subseteq s` of indices does
+so at every parameter near {lean}`K`. Unlike in
+{name}`ContinuousLinearMap.exists_stabilization_of_isCompact`, the stabilizing vectors move with the
 parameter, and no Fredholm hypothesis is made. -/
 theorem exists_finset_eventually_nhdsSet_range_sup_span_eq_top {ι : Type*} {s : Set ι}
     {v : ι → X → F} (hK : IsCompact K) (hT : ∀ x ∈ K, ContinuousAt T x)
@@ -161,10 +169,10 @@ theorem exists_finset_eventually_nhdsSet_range_sup_span_eq_top {ι : Type*} {s :
   refine eq_top_iff.2 (hy.ge.trans (sup_le_sup_left (Submodule.span_mono (image_mono ?_)) _))
   exact_mod_cast Finset.subset_biUnion_of_mem (fun x : K ↦ t x x.property) hxu
 
-/-- **A uniform perturbation radius over a compact family.** Over `ℝ` or `ℂ`, let `T` be
-continuous at each point of a compact set `K`, with `T x` Fredholm for every `x ∈ K`. Then there is
-one radius `ε > 0` such that, for every `x` near `K`, every operator within `ε` of `T x` is Fredholm
-with the index of `T x`. -/
+/-- *A uniform perturbation radius over a compact family.* Over $`\mathbb{R}` or $`\mathbb{C}`, let
+{lean}`T` be continuous at each point of a compact set {lean}`K`, with $`T(x)` Fredholm for every
+$`x \in K`. Then there is one radius $`\varepsilon > 0` such that, for every $`x` near {lean}`K`,
+every operator within $`\varepsilon` of $`T(x)` is Fredholm with the index of $`T(x)`. -/
 theorem exists_pos_isFredholm_and_index_eq_of_isCompact [IsRCLikeNormedField 𝕜]
     (hK : IsCompact K) (hT : ∀ x ∈ K, ContinuousAt T x) (hfred : ∀ x ∈ K, IsFredholm (T x)) :
     ∃ ε > 0, ∀ᶠ x in 𝓝ˢ K, ∀ T' : E →L[𝕜] F, ‖T' - T x‖ < ε →
@@ -194,14 +202,15 @@ theorem exists_pos_isFredholm_and_index_eq_of_isCompact [IsRCLikeNormedField �
     _ < 1 / (2 * C') * C' := mul_lt_mul_of_pos_right hT' hC'
     _ = 1 / 2 := by field_simp
 
-/-- **Stabilized kernel bundles over a compact family.** Let `T` be continuous on an open set `W`
-containing a compact set `K`, with `T x` Fredholm of index `k` for every `x ∈ K`. Then there are a
-finite-dimensional subspace `S` of the target, inside any prescribed dense subspace `D`, and an open
-set `U` with `K ⊆ U ⊆ W`, such that for every `x ∈ U` the operator `T x` is Fredholm of index `k`
-and the stabilized operator `(e, σ) ↦ T x e + σ` is onto. The kernels of the stabilized operators
-over `U` have continuous local frames with `k + dim S` members, as subspaces of the fibres of the
-trivial bundle `U × (E × S)`; over `ℝ` or `ℂ` they form a vector bundle of rank `k + dim S`
-(`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
+/-- *Stabilized kernel bundles over a compact family.* Let {lean}`T` be continuous on an open set
+{lean}`W` containing a compact set {lean}`K`, with $`T(x)` Fredholm of index {lean}`k` for every
+$`x \in K`. Then there are a finite-dimensional subspace $`S` of the target, inside any prescribed
+dense subspace {lean}`D`, and an open set $`U` with $`K \subseteq U \subseteq W`, such that for
+every $`x \in U` the operator $`T(x)` is Fredholm of index {lean}`k` and the stabilized operator
+$`(e, \sigma) \mapsto T x e + \sigma` is onto. The kernels of the stabilized operators over $`U`
+have continuous local frames with $`k + \dim S` members, as subspaces of the fibres of the trivial
+bundle $`U \times (E \times S)`; over $`\mathbb{R}` or $`\mathbb{C}` they form a vector bundle of
+rank $`k + \dim S` ({name}`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
 theorem exists_stabilization_hasLocalSubbundleFrames_of_isCompact (hK : IsCompact K)
     {W : Set X} (hW : IsOpen W) (hKW : K ⊆ W) (hT : ContinuousOn T W) {k : ℤ}
     (hfred : ∀ x ∈ K, IsFredholm (T x)) (hk : ∀ x ∈ K, (T x).index = k) {D : Submodule 𝕜 F}

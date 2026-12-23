@@ -12,57 +12,70 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Analysis.Complex.UniformLimit
 import TauCeti.Analysis.HeisenbergModel.Fock.Monomials
 import TauCeti.Analysis.SpecialFunctions.Gaussian.PointEvaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert space of entire functions
 
-Write `|z|² = ∑ i, ‖z i‖²` on `ι → ℂ` and `μ = π^{-|ι|} dz` (`TauCeti.Fock.measure`). The
-*Bargmann space* `ℬ` is the space of entire functions `F` on `ι → ℂ` with
-`‖F‖²_ℬ = ∫ |F(z)|² exp (-|z|²) dμ(z) < ∞`. It is realised here as the subspace of
-`L²(ν)`, for the Gaussian measure `ν = exp (-|z|²) μ` (`TauCeti.Fock.gaussianMeasure`), of the
-classes that have an entire representative (`TauCeti.Fock.bargmannSpace`); the representative is
-unique, as `ν` has a positive density. The inner product is
-`⟨F, G⟩ = ∫ conj (F(z)) G(z) exp (-|z|²) dμ(z)`.
+Write $`|z|^2 = \sum_i \|z(i)\|^2` on $`\iota \to \mathbb{C}` and $`\mu = \pi^{-|\iota|} dz`
+({name}`TauCeti.Fock.measure`). The _Bargmann space_ $`\mathcal{B}` is the space of entire functions
+$`F` on $`\iota \to \mathbb{C}` with
+$`\|F\|^2_{\mathcal{B}} = \int |F(z)|^2 \exp(-|z|^2) \, d\mu(z) < \infty`. It is realised here as
+the subspace of $`L^2(\nu)`, for the Gaussian measure $`\nu = \exp(-|z|^2) \mu`
+({forward}`TauCeti.Fock.gaussianMeasure`), of the classes that have an entire representative
+({forward}`TauCeti.Fock.bargmannSpace`); the representative is unique, as $`\nu` has a positive
+density. The inner product is
+$`\langle F, G \rangle = \int \operatorname{conj}(F(z)) G(z) \exp(-|z|^2) \, d\mu(z)`.
 
-* *Point evaluations are bounded*: `|F(z)| ≤ ‖F‖_ℬ exp (|z|² / 2)`
-  (`TauCeti.norm_sq_mul_exp_neg_sum_norm_sq_le_integral`).
-* *`ℬ` is closed in `L²(ν)`, hence a Hilbert space.* If `F_n ∈ ℬ` converge in `L²(ν)` to `f`, the
-  bound makes `F_n` uniformly Cauchy on each set `|z|² < R`, so `F_n` converges locally uniformly
-  to a function `F`, which is entire (`TendstoUniformlyOn.differentiableOn`); a subsequence of
-  `F_n` converges to `f` almost everywhere, so `f = F` almost everywhere.
-* *The Bargmann map `𝔟` of the Fock space `𝓕(ε)` into `ℬ`* (`TauCeti.Fock.bargmannL2`) preserves
-  inner products and has dense range, because the polynomials `𝔟 v_P = P` are dense in `ℬ`
-  (`TauCeti.Fock.exists_integral_norm_sub_eval_sq_mul_exp_lt`). By the universal property of the
-  completion, these two facts give the extension of `𝔟` to a unitary isomorphism of the completion
-  of `𝓕(ε)` for its inner product onto `ℬ`, constructed in
-  `TauCeti.Analysis.HeisenbergModel.Fock.Completion` (`TauCeti.Fock.bargmannUnitary`).
+* _Point evaluations are bounded_: $`|F(z)| \le \|F\|_{\mathcal{B}} \exp(|z|^2 / 2)`
+  ({name}`TauCeti.norm_sq_mul_exp_neg_sum_norm_sq_le_integral`).
+* _$`\mathcal{B}` is closed in $`L^2(\nu)`, hence a Hilbert space._ If $`F_n \in \mathcal{B}`
+  converge in $`L^2(\nu)` to $`f`, the bound makes $`F_n` uniformly Cauchy on each set $`|z|^2 < R`,
+  so $`F_n` converges locally uniformly to a function $`F`, which is entire
+  ({name}`TendstoUniformlyOn.differentiableOn`); a subsequence of $`F_n` converges to $`f` almost
+  everywhere, so $`f = F` almost everywhere.
+* _The Bargmann map $`\mathfrak{b}` of the Fock space $`\mathcal{F}(\varepsilon)` into
+  $`\mathcal{B}`_ ({forward}`TauCeti.Fock.bargmannL2`) preserves inner products and has dense range,
+  because the polynomials $`\mathfrak{b} v_P = P` are dense in $`\mathcal{B}`
+  ({name}`TauCeti.Fock.exists_integral_norm_sub_eval_sq_mul_exp_lt`). By the universal property of
+  the completion, these two facts give the extension of $`\mathfrak{b}` to a unitary isomorphism of
+  the completion of $`\mathcal{F}(\varepsilon)` for its inner product onto $`\mathcal{B}`,
+  constructed in {module -checked}`TauCeti.Analysis.HeisenbergModel.Fock.Completion`
+  ({name (scope := "TauCeti.Analysis.HeisenbergModel.Fock.Completion")}`TauCeti.Fock.bargmannUnitary`).
 
 ## Main definitions
 
-* `TauCeti.Fock.gaussianMeasure`: the measure `exp (-|z|²) μ` on `ι → ℂ`.
-* `TauCeti.Fock.bargmannSpace`: the classes in `L²(exp (-|z|²) μ)` with an entire representative.
-* `TauCeti.Fock.BargmannSpace.of`: the element given by an entire function in `L²`.
-* `TauCeti.Fock.BargmannSpace.evalCLM`: evaluation of the entire representative at a point.
-* `TauCeti.Fock.bargmannL2`: the Bargmann map `𝓕(ε) → ℬ`.
+* {forward}`TauCeti.Fock.gaussianMeasure`: the measure $`\exp(-|z|^2) \mu` on
+  $`\iota \to \mathbb{C}`.
+* {forward}`TauCeti.Fock.bargmannSpace`: the classes in $`L^2(\exp(-|z|^2) \mu)` with an entire
+  representative.
+* {forward}`TauCeti.Fock.BargmannSpace.of`: the element given by an entire function in $`L^2`.
+* {forward}`TauCeti.Fock.BargmannSpace.evalCLM`: evaluation of the entire representative at a point.
+* {forward}`TauCeti.Fock.bargmannL2`: the Bargmann map $`\mathcal{F}(\varepsilon) \to \mathcal{B}`.
 
 ## Main results
 
-* `TauCeti.Fock.gaussianMeasure_absolutelyContinuous`,
-  `TauCeti.Fock.absolutelyContinuous_gaussianMeasure`: the Gaussian measure and `μ` have the
-  same null sets.
-* `TauCeti.Fock.memLp_two_gaussianMeasure_iff`, `TauCeti.Fock.inner_gaussianMeasure_eq_integral`,
-  `TauCeti.Fock.norm_sq_gaussianMeasure_eq_integral`: membership, inner product and norm in terms
-  of a representative; `TauCeti.Fock.eq_of_ae_eq_gaussianMeasure`: the continuous representative
-  is unique.
-* `TauCeti.Fock.norm_le_norm_gaussianMeasure_mul_exp`: `|F(z)| ≤ ‖f‖ exp (|z|² / 2)` for the
-  entire representative `F` of `f`.
-* `TauCeti.Fock.isClosed_bargmannSpace`, and the instance `CompleteSpace (bargmannSpace ι)`.
-* `TauCeti.Fock.BargmannSpace.representative`, `TauCeti.Fock.BargmannSpace.ext`,
-  `TauCeti.Fock.BargmannSpace.evalCLM`: the entire representative, which determines the element,
-  and evaluation at a point as a continuous linear functional of norm at most `exp (|z|² / 2)`.
-* `TauCeti.Fock.memLp_two_bargmann`, `TauCeti.Fock.representative_bargmannL2`,
-  `TauCeti.Fock.inner_bargmannL2`, `TauCeti.Fock.norm_bargmannL2_le`,
-  `TauCeti.Fock.denseRange_bargmannL2`.
+* {forward}`TauCeti.Fock.gaussianMeasure_absolutelyContinuous`,
+  {forward}`TauCeti.Fock.absolutelyContinuous_gaussianMeasure`: the Gaussian measure and $`\mu` have
+  the same null sets.
+* {forward}`TauCeti.Fock.memLp_two_gaussianMeasure_iff`,
+  {forward}`TauCeti.Fock.inner_gaussianMeasure_eq_integral`,
+  {forward}`TauCeti.Fock.norm_sq_gaussianMeasure_eq_integral`: membership, inner product and norm in
+  terms of a representative; {forward}`TauCeti.Fock.eq_of_ae_eq_gaussianMeasure`: the continuous
+  representative is unique.
+* {forward}`TauCeti.Fock.norm_le_norm_gaussianMeasure_mul_exp`: $`|F(z)| \le \|f\| \exp(|z|^2 / 2)`
+  for the entire representative $`F` of $`f`.
+* {forward}`TauCeti.Fock.isClosed_bargmannSpace`, and the instance
+  $`\operatorname{CompleteSpace}(\operatorname{bargmannSpace}(\iota))`.
+* {forward}`TauCeti.Fock.BargmannSpace.representative`, {forward}`TauCeti.Fock.BargmannSpace.ext`,
+  {forward}`TauCeti.Fock.BargmannSpace.evalCLM`: the entire representative, which determines the
+  element, and evaluation at a point as a continuous linear functional of norm at most
+  $`\exp(|z|^2 / 2)`.
+* {forward}`TauCeti.Fock.memLp_two_bargmann`, {forward}`TauCeti.Fock.representative_bargmannL2`,
+  {forward}`TauCeti.Fock.inner_bargmannL2`, {forward}`TauCeti.Fock.norm_bargmannL2_le`,
+  {forward}`TauCeti.Fock.denseRange_bargmannL2`.
 
 ## References
 
@@ -83,11 +96,12 @@ variable {ι : Type*} [Fintype ι]
 /-! ### The Gaussian measure -/
 
 variable (ι) in
-/-- The Gaussian measure `exp (-|z|²) dμ(z)` on `ι → ℂ`, for `μ = π^{-|ι|} dz`. -/
+/-- The Gaussian measure $`\exp(-|z|^2) \, d\mu(z)` on $`\iota \to \mathbb{C}`, for
+$`\mu = \pi^{-|\iota|} dz`. -/
 def gaussianMeasure : Measure (ι → ℂ) :=
   (measure ι).withDensity fun z ↦ ENNReal.ofReal (Real.exp (-∑ i, ‖z i‖ ^ 2))
 
-/-- The Gaussian measure is `μ` with density `exp (-|z|²)`. -/
+/-- The Gaussian measure is $`\mu` with density $`\exp(-|z|^2)`. -/
 theorem gaussianMeasure_def :
     gaussianMeasure ι =
       (measure ι).withDensity fun z ↦ ENNReal.ofReal (Real.exp (-∑ i, ‖z i‖ ^ 2)) := (rfl)
@@ -97,19 +111,19 @@ private theorem measurable_density :
     Measurable fun z : ι → ℂ ↦ ENNReal.ofReal (Real.exp (-∑ i, ‖z i‖ ^ 2)) := by
   fun_prop
 
-/-- The Gaussian measure is absolutely continuous with respect to `μ`. -/
+/-- The Gaussian measure is absolutely continuous with respect to $`\mu`. -/
 theorem gaussianMeasure_absolutelyContinuous : gaussianMeasure ι ≪ measure ι := by
   rw [gaussianMeasure_def]
   exact withDensity_absolutelyContinuous _ _
 
-/-- `μ` is absolutely continuous with respect to the Gaussian measure, whose density is
+/-- $`\mu` is absolutely continuous with respect to the Gaussian measure, whose density is
 positive. -/
 theorem absolutelyContinuous_gaussianMeasure : measure ι ≪ gaussianMeasure ι := by
   rw [gaussianMeasure_def]
   exact withDensity_absolutelyContinuous' measurable_density.aemeasurable
     (.of_forall fun _ ↦ by simp [Real.exp_pos])
 
-/-- Integrals for the Gaussian measure: `∫ g dν = ∫ exp (-|z|²) g(z) dμ(z)`. -/
+/-- Integrals for the Gaussian measure: $`\int g \, d\nu = \int \exp(-|z|^2) g(z) \, d\mu(z)`. -/
 theorem integral_gaussianMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (g : (ι → ℂ) → E) :
     ∫ z, g z ∂gaussianMeasure ι = ∫ z, Real.exp (-∑ i, ‖z i‖ ^ 2) • g z ∂measure ι := by
@@ -117,8 +131,8 @@ theorem integral_gaussianMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace
     (.of_forall fun _ ↦ ENNReal.ofReal_lt_top)]
   simp only [ENNReal.toReal_ofReal (Real.exp_pos _).le]
 
-/-- **Square integrability for the Gaussian measure**: an a.e. strongly measurable `F` lies in
-`L²(exp (-|z|²) μ)` if and only if `|F(z)|² exp (-|z|²)` is integrable for `μ`. -/
+/-- *Square integrability for the Gaussian measure*: an a.e. strongly measurable {lean}`F` lies in
+$`L^2(\exp(-|z|^2) \mu)` if and only if $`|F(z)|^2 \exp(-|z|^2)` is integrable for $`\mu`. -/
 theorem memLp_two_gaussianMeasure_iff {F : (ι → ℂ) → ℂ} (hF : AEStronglyMeasurable F (measure ι)) :
     MemLp F 2 (gaussianMeasure ι) ↔
       Integrable (fun z ↦ ‖F z‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) (measure ι) := by
@@ -127,8 +141,9 @@ theorem memLp_two_gaussianMeasure_iff {F : (ι → ℂ) → ℂ} (hF : AEStrongl
       (.of_forall fun _ ↦ ENNReal.ofReal_lt_top)]
   simp only [ENNReal.toReal_ofReal (Real.exp_pos _).le, smul_eq_mul, mul_comm]
 
-/-- **The inner product of `L²(exp (-|z|²) μ)` in terms of representatives**: if `f = F` and
-`g = G` almost everywhere, then `⟨f, g⟩ = ∫ conj (F(z)) G(z) exp (-|z|²) dμ(z)`. -/
+/-- *The inner product of $`L^2(\exp(-|z|^2) \mu)` in terms of representatives*: if $`f = F` and
+$`g = G` almost everywhere, then
+$`\langle f, g \rangle = \int \operatorname{conj}(F(z)) G(z) \exp(-|z|^2) \, d\mu(z)`. -/
 theorem inner_gaussianMeasure_eq_integral {f g : Lp ℂ 2 (gaussianMeasure ι)} {F G : (ι → ℂ) → ℂ}
     (hf : f =ᵐ[gaussianMeasure ι] F) (hg : g =ᵐ[gaussianMeasure ι] G) :
     ⟪f, g⟫_ℂ = ∫ z, conj (F z) * G z * Real.exp (-∑ i, ‖z i‖ ^ 2) ∂measure ι := by
@@ -136,8 +151,8 @@ theorem inner_gaussianMeasure_eq_integral {f g : Lp ℂ 2 (gaussianMeasure ι)} 
     integral_gaussianMeasure]
   simp only [RCLike.inner_apply', real_smul, mul_comm]
 
-/-- **The norm of `L²(exp (-|z|²) μ)` in terms of a representative**: if `f = F` almost
-everywhere, then `‖f‖² = ∫ |F(z)|² exp (-|z|²) dμ(z)`. -/
+/-- *The norm of $`L^2(\exp(-|z|^2) \mu)` in terms of a representative*: if $`f = F` almost
+everywhere, then $`\|f\|^2 = \int |F(z)|^2 \exp(-|z|^2) \, d\mu(z)`. -/
 theorem norm_sq_gaussianMeasure_eq_integral {f : Lp ℂ 2 (gaussianMeasure ι)} {F : (ι → ℂ) → ℂ}
     (hf : f =ᵐ[gaussianMeasure ι] F) :
     ‖f‖ ^ 2 = ∫ z, ‖F z‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2) ∂measure ι := by
@@ -145,8 +160,8 @@ theorem norm_sq_gaussianMeasure_eq_integral {f : Lp ℂ 2 (gaussianMeasure ι)} 
   simp only [conj_mul', ← ofReal_pow, ← ofReal_mul, integral_complex_ofReal,
     RCLike.re_to_complex, ofReal_re]
 
-/-- **Point evaluations are bounded**: if `f ∈ L²(exp (-|z|²) μ)` is almost everywhere equal to an
-entire function `F`, then `|F(z)| ≤ ‖f‖ exp (|z|² / 2)` for every `z`. -/
+/-- *Point evaluations are bounded*: if $`f \in L^2(\exp(-|z|^2) \mu)` is almost everywhere equal to
+an entire function {lean}`F`, then $`|F(z)| \le \|f\| \exp(|z|^2 / 2)` for every {lean}`z`. -/
 theorem norm_le_norm_gaussianMeasure_mul_exp {f : Lp ℂ 2 (gaussianMeasure ι)} {F : (ι → ℂ) → ℂ}
     (hF : Differentiable ℂ F) (hf : f =ᵐ[gaussianMeasure ι] F) (z : ι → ℂ) :
     ‖F z‖ ≤ ‖f‖ * Real.exp ((∑ i, ‖z i‖ ^ 2) / 2) := by
@@ -170,9 +185,9 @@ theorem norm_le_norm_gaussianMeasure_mul_exp {f : Lp ℂ 2 (gaussianMeasure ι)}
 /-! ### The Bargmann space -/
 
 variable (ι) in
-/-- The *Bargmann space* `ℬ`: the classes in `L²(exp (-|z|²) μ)`, for `μ = π^{-|ι|} dz`, that
-have an entire representative. With the inner product of `L²`, it is a Hilbert space
-(`TauCeti.Fock.isClosed_bargmannSpace`). -/
+/-- The _Bargmann space_ $`\mathcal{B}`: the classes in $`L^2(\exp(-|z|^2) \mu)`, for
+$`\mu = \pi^{-|\iota|} dz`, that have an entire representative. With the inner product of $`L^2`, it
+is a Hilbert space ({forward}`TauCeti.Fock.isClosed_bargmannSpace`). -/
 def bargmannSpace : Submodule ℂ (Lp ℂ 2 (gaussianMeasure ι)) where
   carrier := {f | ∃ F : (ι → ℂ) → ℂ, Differentiable ℂ F ∧ f =ᵐ[gaussianMeasure ι] F}
   add_mem' := by
@@ -183,21 +198,21 @@ def bargmannSpace : Submodule ℂ (Lp ℂ 2 (gaussianMeasure ι)) where
     rintro c f ⟨F, hF, hfF⟩
     exact ⟨c • F, hF.const_smul c, (Lp.coeFn_smul c f).trans (hfF.const_smul c)⟩
 
-/-- A class `f ∈ L²(exp (-|z|²) μ)` lies in the Bargmann space if and only if it is almost
+/-- A class $`f \in L^2(\exp(-|z|^2) \mu)` lies in the Bargmann space if and only if it is almost
 everywhere equal to an entire function. -/
 @[simp]
 theorem mem_bargmannSpace_iff {f : Lp ℂ 2 (gaussianMeasure ι)} :
     f ∈ bargmannSpace ι ↔
       ∃ F : (ι → ℂ) → ℂ, Differentiable ℂ F ∧ f =ᵐ[gaussianMeasure ι] F := Iff.rfl
 
-/-- **The continuous representative is unique**: continuous functions on `ι → ℂ` that agree
-almost everywhere for `exp (-|z|²) μ` are equal. -/
+/-- *The continuous representative is unique*: continuous functions on $`\iota \to \mathbb{C}` that
+agree almost everywhere for $`\exp(-|z|^2) \mu` are equal. -/
 theorem eq_of_ae_eq_gaussianMeasure {F G : (ι → ℂ) → ℂ} (hF : Continuous F) (hG : Continuous G)
     (h : F =ᵐ[gaussianMeasure ι] G) : F = G := by
   exact (hF.ae_eq_iff_eq (measure ι) hG).1 (absolutelyContinuous_gaussianMeasure.ae_eq h)
 
-/-- The entire representatives `F n` of a Cauchy sequence in `L²(exp (-|z|²) μ)` converge
-pointwise to an entire function, uniformly on each set `|z|² < R`. -/
+/-- The entire representatives $`F(n)` of a Cauchy sequence in $`L^2(\exp(-|z|^2) \mu)` converge
+pointwise to an entire function, uniformly on each set $`|z|^2 < R`. -/
 private theorem exists_differentiable_tendsto {f : ℕ → Lp ℂ 2 (gaussianMeasure ι)}
     {F : ℕ → (ι → ℂ) → ℂ} (hF : ∀ n, Differentiable ℂ (F n))
     (hfF : ∀ n, f n =ᵐ[gaussianMeasure ι] F n) (hf : CauchySeq f) :
@@ -229,8 +244,8 @@ private theorem exists_differentiable_tendsto {f : ℕ → Lp ℂ 2 (gaussianMea
     (.of_forall fun n ↦ (hF n).differentiableOn) (hSo R)
   exact hd.differentiableAt ((hSo R).mem_nhds (hS z))
 
-/-- **The Bargmann space is closed in `L²(exp (-|z|²) μ)`**: an `L²` limit of entire functions is
-almost everywhere equal to an entire function. -/
+/-- *The Bargmann space is closed in $`L^2(\exp(-|z|^2) \mu)`*: an $`L^2` limit of entire functions
+is almost everywhere equal to an entire function. -/
 theorem isClosed_bargmannSpace :
     IsClosed (bargmannSpace ι : Set (Lp ℂ 2 (gaussianMeasure ι))) := by
   refine isSeqClosed_iff_isClosed.1 fun f g hf hfg ↦ ?_
@@ -245,14 +260,14 @@ theorem isClosed_bargmannSpace :
   simp only [hk] at hz
   exact tendsto_nhds_unique hz ((hlim z).comp hns.tendsto_atTop)
 
-/-- **The Bargmann space is a Hilbert space.** -/
+/-- *The Bargmann space is a Hilbert space.* -/
 instance : CompleteSpace (bargmannSpace ι) :=
   isClosed_bargmannSpace.completeSpace_coe
 
 namespace BargmannSpace
 
 /-- The entire representative of an element of the Bargmann space. It is unique
-(`TauCeti.Fock.BargmannSpace.representative_eq_of_ae_eq`). -/
+({forward}`TauCeti.Fock.BargmannSpace.representative_eq_of_ae_eq`). -/
 def representative (f : bargmannSpace ι) : (ι → ℂ) → ℂ :=
   (mem_bargmannSpace_iff.1 f.property).choose
 
@@ -266,7 +281,7 @@ theorem coeFn_ae_eq_representative (f : bargmannSpace ι) :
     ((f : Lp ℂ 2 (gaussianMeasure ι)) : (ι → ℂ) → ℂ) =ᵐ[gaussianMeasure ι] representative f :=
   (mem_bargmannSpace_iff.1 f.property).choose_spec.2
 
-/-- Every entire function representing `f` is the chosen representative. -/
+/-- Every entire function representing {lean}`f` is the chosen representative. -/
 theorem representative_eq_of_ae_eq {f : bargmannSpace ι} {F : (ι → ℂ) → ℂ}
     (hF : Differentiable ℂ F)
     (h : ((f : Lp ℂ 2 (gaussianMeasure ι)) : (ι → ℂ) → ℂ) =ᵐ[gaussianMeasure ι] F) :
@@ -280,38 +295,38 @@ theorem ext {f g : bargmannSpace ι} (h : representative f = representative g) :
   Subtype.ext <| Lp.ext <|
     (coeFn_ae_eq_representative f).trans (h ▸ (coeFn_ae_eq_representative g).symm)
 
-/-- **Point evaluations are bounded**: `|F(z)| ≤ ‖F‖_ℬ exp (|z|² / 2)` for the representative
-`F` of an element of the Bargmann space. -/
+/-- *Point evaluations are bounded*: $`|F(z)| \le \|F\|_{\mathcal{B}} \exp(|z|^2 / 2)` for the
+representative $`F` of an element of the Bargmann space. -/
 theorem norm_representative_le (f : bargmannSpace ι) (z : ι → ℂ) :
     ‖representative f z‖ ≤ ‖f‖ * Real.exp ((∑ i, ‖z i‖ ^ 2) / 2) :=
   norm_le_norm_gaussianMeasure_mul_exp (differentiable_representative f)
     (coeFn_ae_eq_representative f) z
 
-/-- The element of the Bargmann space given by an entire function `F` in
-`L²(exp (-|z|²) μ)`. -/
+/-- The element of the Bargmann space given by an entire function {lean}`F` in
+$`L^2(\exp(-|z|^2) \mu)`. -/
 def of (F : (ι → ℂ) → ℂ) (hF : Differentiable ℂ F) (hm : MemLp F 2 (gaussianMeasure ι)) :
     bargmannSpace ι :=
   ⟨hm.toLp F, F, hF, hm.coeFn_toLp⟩
 
-/-- The class `of F hF hm` is almost everywhere equal to `F`. -/
+/-- The class {lean}`of F hF hm` is almost everywhere equal to {lean}`F`. -/
 theorem coeFn_of (F : (ι → ℂ) → ℂ) (hF : Differentiable ℂ F)
     (hm : MemLp F 2 (gaussianMeasure ι)) :
     ((of F hF hm : Lp ℂ 2 (gaussianMeasure ι)) : (ι → ℂ) → ℂ) =ᵐ[gaussianMeasure ι] F :=
   hm.coeFn_toLp
 
-/-- The norm of `of F hF hm` is the `L²(exp (-|z|²) μ)` norm of `F`. -/
+/-- The norm of {lean}`of F hF hm` is the $`L^2(\exp(-|z|^2) \mu)` norm of {lean}`F`. -/
 theorem norm_of (F : (ι → ℂ) → ℂ) (hF : Differentiable ℂ F)
     (hm : MemLp F 2 (gaussianMeasure ι)) :
     ‖of F hF hm‖ = (eLpNorm F 2 (gaussianMeasure ι)).toReal :=
   Lp.norm_toLp F hm
 
-/-- The representative of `of F hF hm` is `F`. -/
+/-- The representative of {lean}`of F hF hm` is {lean}`F`. -/
 @[simp]
 theorem representative_of (F : (ι → ℂ) → ℂ) (hF : Differentiable ℂ F)
     (hm : MemLp F 2 (gaussianMeasure ι)) : representative (of F hF hm) = F :=
   representative_eq_of_ae_eq hF (coeFn_of F hF hm)
 
-/-- The representative of `0` is `0`. -/
+/-- The representative of $`0` is $`0`. -/
 @[simp]
 theorem representative_zero : representative (0 : bargmannSpace ι) = 0 :=
   representative_eq_of_ae_eq (differentiable_const 0) <| by
@@ -350,8 +365,8 @@ theorem representative_smul (c : ℂ) (f : bargmannSpace ι) :
     rw [Submodule.coe_smul]
     exact (Lp.coeFn_smul _ _).trans ((coeFn_ae_eq_representative f).const_smul c)
 
-/-- Evaluation at `z` of the entire representative, a continuous linear functional on the
-Bargmann space of norm at most `exp (|z|² / 2)`. -/
+/-- Evaluation at {lean}`z` of the entire representative, a continuous linear functional on the
+Bargmann space of norm at most $`\exp(|z|^2 / 2)`. -/
 def evalCLM (z : ι → ℂ) : bargmannSpace ι →L[ℂ] ℂ :=
   LinearMap.mkContinuous
     { toFun f := representative f z
@@ -361,7 +376,7 @@ def evalCLM (z : ι → ℂ) : bargmannSpace ι →L[ℂ] ℂ :=
       rw [mul_comm]
       exact norm_representative_le f z
 
-/-- `evalCLM z f` is the value at `z` of the entire representative of `f`. -/
+/-- {lean}`evalCLM z f` is the value at {lean}`z` of the entire representative of {lean}`f`. -/
 @[simp]
 theorem evalCLM_apply (z : ι → ℂ) (f : bargmannSpace ι) : evalCLM z f = representative f z := by
   simp [evalCLM]
@@ -372,14 +387,14 @@ end BargmannSpace
 
 variable [DecidableEq ι] {ε : ι → ℤˣ}
 
-/-- The Bargmann transform of a Fock vector lies in `L²(exp (-|z|²) μ)`. -/
+/-- The Bargmann transform of a Fock vector lies in $`L^2(\exp(-|z|^2) \mu)`. -/
 theorem memLp_two_bargmann (v : FockSpace ε) : MemLp (bargmann ε v) 2 (gaussianMeasure ι) :=
   (memLp_two_gaussianMeasure_iff (differentiable_bargmann v).continuous.aestronglyMeasurable).2
     (integrable_norm_bargmann_sq_mul_exp v)
 
 variable (ε) in
-/-- The Bargmann map `𝔟 : 𝓕(ε) → ℬ`, `(𝔟 v)(z) = exp (|z|² / 2) v(ζ(z))`, with values in the
-Bargmann space. -/
+/-- The Bargmann map $`\mathfrak{b} : \mathcal{F}(\varepsilon) \to \mathcal{B}`,
+$`(\mathfrak{b} v)(z) = \exp(|z|^2 / 2) v(\zeta(z))`, with values in the Bargmann space. -/
 def bargmannL2 : FockSpace ε →ₗ[ℂ] bargmannSpace ι where
   toFun v := BargmannSpace.of (bargmann ε v) (differentiable_bargmann v) (memLp_two_bargmann v)
   map_add' v w := BargmannSpace.ext <| by simp only [BargmannSpace.representative_of,
@@ -387,31 +402,34 @@ def bargmannL2 : FockSpace ε →ₗ[ℂ] bargmannSpace ι where
   map_smul' c v := BargmannSpace.ext <| by simp only [BargmannSpace.representative_of,
     BargmannSpace.representative_smul, map_smul, RingHom.id_apply]
 
-/-- The representative of `𝔟 v ∈ ℬ` is the function `𝔟 v`. -/
+/-- The representative of $`\mathfrak{b} v \in \mathcal{B}` is the function $`\mathfrak{b} v`. -/
 @[simp]
 theorem representative_bargmannL2 (v : FockSpace ε) :
     BargmannSpace.representative (bargmannL2 ε v) = bargmann ε v :=
   BargmannSpace.representative_of _ (differentiable_bargmann v) (memLp_two_bargmann v)
 
-/-- The class `𝔟 v ∈ ℬ` is represented by the function `𝔟 v`. -/
+/-- The class $`\mathfrak{b} v \in \mathcal{B}` is represented by the function $`\mathfrak{b} v`. -/
 theorem coe_bargmannL2_ae_eq (v : FockSpace ε) :
     ((bargmannL2 ε v : bargmannSpace ι) : (ι → ℂ) → ℂ) =ᵐ[gaussianMeasure ι] bargmann ε v :=
   BargmannSpace.coeFn_of _ (differentiable_bargmann v) (memLp_two_bargmann v)
 
-/-- **The Bargmann map preserves inner products**: `⟨𝔟 v, 𝔟 w⟩_ℬ = ⟨v, w⟩`. -/
+/-- *The Bargmann map preserves inner products*:
+$`\langle\mathfrak{b} v, \mathfrak{b} w\rangle_{\mathcal{B}} = \langle v, w\rangle`. -/
 theorem inner_bargmannL2 (v w : FockSpace ε) :
     ⟪bargmannL2 ε v, bargmannL2 ε w⟫_ℂ = ReproducingModel.innerSL v w := by
   rw [Submodule.coe_inner,
     inner_gaussianMeasure_eq_integral (coe_bargmannL2_ae_eq v) (coe_bargmannL2_ae_eq w),
     innerSL_eq_integral_bargmann]
 
-/-- **The norm of `ℬ` is bounded by the norm of the Fock space**: `‖𝔟 v‖_ℬ ≤ ‖v‖`. -/
+/-- *The norm of $`\mathcal{B}` is bounded by the norm of the Fock space*:
+$`\|\mathfrak{b} v\|_{\mathcal{B}} \le \|v\|`. -/
 theorem norm_bargmannL2_le (v : FockSpace ε) : ‖bargmannL2 ε v‖ ≤ ‖v‖ := by
   refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
   rw [← Submodule.norm_coe, norm_sq_gaussianMeasure_eq_integral (coe_bargmannL2_ae_eq v)]
   exact integral_norm_bargmann_sq_mul_exp_le v
 
-/-- **The Bargmann map has dense range in `ℬ`**: the polynomials `𝔟 v_P = P` are dense. -/
+/-- *The Bargmann map has dense range in $`\mathcal{B}`*: the polynomials $`\mathfrak{b} v_P = P`
+are dense. -/
 theorem denseRange_bargmannL2 : DenseRange (bargmannL2 (ι := ι) ε) := by
   refine Metric.denseRange_iff.2 fun f δ hδ ↦ ?_
   obtain ⟨F, hF, hfF⟩ := mem_bargmannSpace_iff.1 f.property

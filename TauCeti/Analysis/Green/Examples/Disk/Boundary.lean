@@ -15,6 +15,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Calculus.Deriv.Linear
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
+set_option doc.verso true
+
 /-!
 # The counterclockwise loop on the actual disk boundary
 
@@ -46,7 +48,7 @@ private theorem exp_pi_eq_exp_neg_pi : Circle.exp π = Circle.exp (-π) := by
   ring
 
 /-- A counterclockwise unit-disk boundary path, based at the circle-exponential seam of angle
-`-π`. Its values lie in the actual induced boundary manifold. -/
+$`-\pi`. Its values lie in the actual induced boundary manifold. -/
 def unitDiskBoundaryLoop : Path (S (Circle.exp (-π))) (S (Circle.exp (-π))) where
   toFun t := S (Circle.exp (2 * π * (t : ℝ) - π))
   continuous_toFun := (S).continuous.comp <| Circle.exp.continuous.comp

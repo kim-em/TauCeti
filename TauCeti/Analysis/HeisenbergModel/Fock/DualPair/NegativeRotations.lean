@@ -14,6 +14,8 @@ import TauCeti.Analysis.MvPolynomial.Jacobian
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unitary
 
+set_option doc.verso true
+
 /-!
 # Negative-row rotations in matrix Fock space
 
@@ -25,8 +27,9 @@ positive columns the inverse rotation extends holomorphically in its phase. If t
 weight is less than the number of positive columns, the resulting polynomial in the phase
 vanishes at zero, even though its boundary value is constant.
 
-The rotation argument is from `New.Exchange.eval_eq_zero_of_rotation_fixed` and
-`New.Exchange.eq_zero_of_stabilizer_fixes_polyVector` in [grh-lean][negative-indices].
+The rotation argument is from the source's lemma that an evaluation fixed by a rotation vanishes and
+the source's lemma that a polynomial vector fixed by a stabilizer vanishes in
+[grh-lean][negative-indices].
 
 [negative-indices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean
 -/
@@ -157,11 +160,11 @@ private theorem polyVector_apply_eq_zero_of_pairWeil_left_fixed (γ γ' : ℤ)
   have hz : MvPolynomial.eval z P = 0 := by simpa [F, hk₀] using hzero.symm
   rw [polyVector_apply, hz, zero_mul]
 
-/-- A subgroup with enough negative-row rotations has no nonzero fixed Fock polynomial
-when the row twist weight is less than the number of positive columns. For each test matrix
-`x`, the rotations have the form `1 + (η - 1) • D` for a single matrix `D` supported on the
-negative block. The matrix `D` annihilates the negative columns of `x`, but need not annihilate
-its positive columns. -/
+/-- A subgroup with enough negative-row rotations has no nonzero fixed Fock polynomial when the row
+twist weight is less than the number of positive columns. For each test matrix $`x`, the rotations
+have the form $`1 + (\eta - 1) \cdot D` for a single matrix $`D` supported on the negative block.
+The matrix $`D` annihilates the negative columns of $`x`, but need not annihilate its positive
+columns. -/
 theorem eq_zero_of_pairWeil_left_fixed (γ γ' : ℤ)
     (hγ : γ < (Fintype.card {j // ε' j = 1} : ℤ)) {G : Subgroup (unitaryGroup ε)}
     (hrot : ∀ x : Matrix R C ℂ, ∃ D : Matrix R R ℂ,

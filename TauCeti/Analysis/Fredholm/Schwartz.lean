@@ -13,6 +13,9 @@ public import TauCeti.Analysis.Normed.Module.Quotient
 public import TauCeti.Analysis.Fredholm.ClosedRange
 public import TauCeti.Topology.Algebra.LinearMapCompletion
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact perturbations of surjections
@@ -23,28 +26,30 @@ a complete nontrivially normed field has closed range of finite codimension. The
 surjection need not be finite or complemented.
 
 In the cohomological application the lemma is used in a second form: for a continuous linear map
-`δ : E →L[𝕜] F` between Banach spaces and a compact continuous linear map `r : G →L[𝕜] F` from a
-normed space `G` that need not be complete, if every `y` is `r g + δ e`, then the range of `δ` has
-finite codimension and is closed. Here `δ`
-is the coboundary of cochains and `r` restricts cocycles to a relatively compact refinement, so
-surjectivity of `(g, e) ↦ r g + δ e` says that every cocycle on the refinement is cohomologous to
-a restricted one.
+$`\delta` from $`E` to $`F` over $`\Bbbk` between Banach spaces and a compact continuous
+$`\Bbbk`-linear map $`r \colon G \to F` from a normed space $`G` that need not be complete, if
+every $`y` is
+$`r g + \delta e`, then the range of $`\delta` has finite codimension and is closed. Here $`\delta`
+is the coboundary of cochains and $`r` restricts cocycles to a relatively compact refinement, so
+surjectivity of $`(g, e) \mapsto r g + \delta e` says that every cocycle on the refinement is
+cohomologous to a restricted one.
 
 ## Main statements
 
-* `ContinuousLinearMap.cofg_range_add_of_surjective_of_isCompactOperator`: Schwartz's lemma.
-* `ContinuousLinearMap.isClosed_range_add_of_surjective_of_isCompactOperator`: the range of a
-  compact perturbation of a surjection is closed.
-* `ContinuousLinearMap.exists_finset_forall_eq_add_sub_of_surjective_of_isCompactOperator`: the
-  same finiteness elementwise, as finitely many vectors spanning modulo the range.
-* `ContinuousLinearMap.cofg_range_right_of_surjective_coprod_of_isCompactOperator_left` and
-  `ContinuousLinearMap.isClosed_range_right_of_surjective_coprod_of_isCompactOperator_left`: the
-  cohomological form.
+* {forward}`ContinuousLinearMap.cofg_range_add_of_surjective_of_isCompactOperator`: Schwartz's
+  lemma.
+* {forward}`ContinuousLinearMap.isClosed_range_add_of_surjective_of_isCompactOperator`: the range of
+  a compact perturbation of a surjection is closed.
+* {forward}`ContinuousLinearMap.exists_finset_forall_eq_add_sub_of_surjective_of_isCompactOperator`:
+  the same finiteness elementwise, as finitely many vectors spanning modulo the range.
+* {forward}`ContinuousLinearMap.cofg_range_right_of_surjective_coprod_of_isCompactOperator_left` and
+  {forward}`ContinuousLinearMap.isClosed_range_right_of_surjective_coprod_of_isCompactOperator_left`:
+  the cohomological form.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §14 (Lemma 14.8 and Theorem 14.9).
-* L. Schwartz, *Homomorphismes et applications complètement continues*, C. R. Acad. Sci. Paris
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §14 (Lemma 14.8 and Theorem 14.9).
+* L. Schwartz, _Homomorphismes et applications complètement continues_, C. R. Acad. Sci. Paris
   237 (1953), 1355–1357.
 -/
 
@@ -63,7 +68,7 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **Schwartz's lemma.** A compact perturbation of a surjection between Banach spaces over a
+/-- *Schwartz's lemma.* A compact perturbation of a surjection between Banach spaces over a
 complete nontrivially normed field has finite-dimensional cokernel, without any hypothesis on its
 kernel. -/
 theorem cofg_range_add_of_surjective_of_isCompactOperator [CompleteSpace E] [CompleteSpace F]
@@ -113,9 +118,10 @@ theorem isClosed_range_add_of_surjective_of_isCompactOperator [CompleteSpace E] 
   have := cofg_range_add_of_surjective_of_isCompactOperator T K hT hK
   exact (T + K).isClosed_range_of_finite_coker
 
-/-- **Schwartz's lemma, spanning form.** If `T` is a surjection and `K` a compact operator
-between Banach spaces over a complete nontrivially normed field, finitely many vectors span `F`
-modulo the range of `T - K`: every `y` is `b + (T x - K x)` with `b` in their span. -/
+/-- *Schwartz's lemma, spanning form.* If {lean}`T` is a surjection and {lean}`K` a compact operator
+between Banach spaces over a complete nontrivially normed field, finitely many vectors span
+{lean}`F` modulo the range of $`T - K`: every $`y` is $`b + (T(x) - K(x))` with $`b` in their span.
+-/
 theorem exists_finset_forall_eq_add_sub_of_surjective_of_isCompactOperator [CompleteSpace E]
     [CompleteSpace F] (T K : E →L[𝕜] F) (hT : Function.Surjective T) (hK : IsCompactOperator K) :
     ∃ s : Finset F, ∀ y, ∃ b ∈ Submodule.span 𝕜 (s : Set F), ∃ x, y = b + (T x - K x) := by
@@ -128,10 +134,10 @@ theorem exists_finset_forall_eq_add_sub_of_surjective_of_isCompactOperator [Comp
   exact ⟨b, hb, x, by simp [add_comm, sub_eq_add_neg]⟩
 
 open UniformSpace in
-/-- **Schwartz's lemma, cohomological form.** Let `δ : E →L[𝕜] F` be a continuous linear map
-between Banach spaces and `r : G →L[𝕜] F` a compact continuous linear map. If every point of `F`
-is of the form `r g + δ e`, then the range of `δ` has finite codimension. The source `G` of `r`
-need not be complete. -/
+/-- *Schwartz's lemma, cohomological form.* Let {lean}`δ : E →L[𝕜] F` be a continuous linear map
+between Banach spaces and {lean}`r : G →L[𝕜] F` a compact continuous linear map. If every point of
+{lean}`F` is of the form $`r g + \delta e`, then the range of {lean}`δ` has finite codimension. The
+source {lean}`G` of {lean}`r` need not be complete. -/
 theorem cofg_range_right_of_surjective_coprod_of_isCompactOperator_left [CompleteSpace E]
     [CompleteSpace F] (r : G →L[𝕜] F) (δ : E →L[𝕜] F) (h : Function.Surjective (r.coprod δ))
     (hr : IsCompactOperator r) : δ.range.CoFG := by
@@ -150,9 +156,10 @@ theorem cofg_range_right_of_surjective_coprod_of_isCompactOperator_left [Complet
   simpa [hδ, LinearMap.range_comp] using
     cofg_range_add_of_surjective_of_isCompactOperator _ _ h' hK
 
-/-- Let `δ : E →L[𝕜] F` be a continuous linear map between Banach spaces and `r : G →L[𝕜] F` a
-compact continuous linear map. If every point of `F` is of the form `r g + δ e`, then the range of
-`δ` is closed. The source `G` of `r` need not be complete. -/
+/-- Let {lean}`δ : E →L[𝕜] F` be a continuous linear map between Banach spaces and
+{lean}`r : G →L[𝕜] F` a compact continuous linear map. If every point of {lean}`F` is of the form
+$`r g + \delta e`, then the range of {lean}`δ` is closed. The source {lean}`G` of {lean}`r` need not
+be complete. -/
 theorem isClosed_range_right_of_surjective_coprod_of_isCompactOperator_left [CompleteSpace E]
     [CompleteSpace F] (r : G →L[𝕜] F) (δ : E →L[𝕜] F)
     (h : Function.Surjective (r.coprod δ)) (hr : IsCompactOperator r) :

@@ -9,27 +9,30 @@ public import TauCeti.Analysis.HeisenbergModel.Fock.Basic
 import TauCeti.Analysis.HeisenbergModel.Fock.NegBlock
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex-linear part of a signed unitary matrix
 
-For signs `ε`, the matrix `C(u) = P₊ u P₊ + P₋ conj(u) P₋` retains the positive block of `u`
-and the conjugate of its negative block. Its inverse supplies the substitution on polynomials
-in the harmonic matrix-coefficient formula for the Fock representation.
+For signs $`\varepsilon`, the matrix $`C(u) = P_+ u P_+ + P_- \overline{u} P_-` retains the positive
+block of $`u` and the conjugate of its negative block. Its inverse supplies the substitution on
+polynomials in the harmonic matrix-coefficient formula for the Fock representation.
 
-We compute `det C(u) = det(u) * Δ_∞(u)^2` for `u ∈ U(ε)` and prove that `C(u)` is invertible.
-The determinant computation uses Jacobi's complementary-minor identity and the signed-unitary
-inverse formula. Nonvanishing follows from the already established triviality of the Fock
-cocycle. In particular the positive block of `u` has nonzero determinant
-(`TauCeti.Fock.det_posBlock_ne_zero`). We also describe the blocks, addition, real scaling,
-conjugate transposition, and inversion of `C(u)`. Finally, `C(u)` is positive definite when `u`
-is (`TauCeti.Fock.posDef_complexLinearPart`).
+We compute $`\det C(u) = \det(u) \cdot \Delta_{\infty}(u)^2` for $`u \in U(\varepsilon)` and prove
+that $`C(u)` is invertible. The determinant computation uses Jacobi's complementary-minor identity
+and the signed-unitary inverse formula. Nonvanishing follows from the already established triviality
+of the Fock cocycle. In particular the positive block of $`u` has nonzero determinant
+({forward}`TauCeti.Fock.det_posBlock_ne_zero`). We also describe the blocks, addition, real scaling,
+conjugate transposition, and inversion of $`C(u)`. Finally, $`C(u)` is positive definite when $`u`
+is ({forward}`TauCeti.Fock.posDef_complexLinearPart`).
 
 ## References
 
-* M. Kashiwara, M. Vergne, *On the Segal–Shale–Weil representations and harmonic polynomials*,
+* M. Kashiwara, M. Vergne, _On the Segal–Shale–Weil representations and harmonic polynomials_,
   Invent. Math. 44 (1978), 1–48.
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535–552.
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535–552.
 -/
 
 public noncomputable section
@@ -41,8 +44,8 @@ namespace TauCeti.Fock
 
 variable {ι : Type*} (ε : ι → ℤˣ)
 
-/-- `P₊ u P₊ + P₋ conj(u) P₋`, the complex-linear part used for the Fock polynomial
-substitution. Here `P₊` and `P₋` project onto the coordinates of sign `1` and `-1`. -/
+/-- $`P_+ u P_+ + P_- \overline{u} P_-`, the complex-linear part used for the Fock polynomial
+substitution. Here $`P_+` and $`P_-` project onto the coordinates of sign $`1` and $`-1`. -/
 def complexLinearPart (u : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
   fun i j ↦ if ε i = ε j then if ε i = 1 then u i j else conj (u i j) else 0
 
@@ -117,7 +120,7 @@ theorem complexLinearPart_one : complexLinearPart ε (1 : Matrix ι ι ℂ) = 1 
 
 omit [DecidableEq ι] in
 /-- Splitting the indices into negative and positive signs makes the complex-linear part block
-diagonal, with blocks `conj(u₋₋)` and `u₊₊`. -/
+diagonal, with blocks $`\operatorname{conj}(u_{--})` and $`u_{++}`. -/
 theorem complexLinearPart_submatrix (u : Matrix ι ι ℂ) :
     (complexLinearPart ε u).submatrix (Equiv.sumCompl fun i ↦ ε i = -1)
         (Equiv.sumCompl fun i ↦ ε i = -1) =
@@ -131,8 +134,9 @@ theorem complexLinearPart_submatrix (u : Matrix ι ι ℂ) :
 
 omit [DecidableEq ι] in
 open scoped ComplexOrder in
-/-- The complex-linear part of a positive definite matrix is positive definite: its diagonal
-blocks are `conj(u₋₋) = u₋₋ᵀ` and `u₊₊`, principal submatrices of `u` up to transposition. -/
+/-- The complex-linear part of a positive definite matrix is positive definite: its diagonal blocks
+are $`\operatorname{conj}(u_{--}) = u_{--}^T` and $`u_{++}`, principal submatrices of {lean}`u` up
+to transposition. -/
 theorem posDef_complexLinearPart {u : Matrix ι ι ℂ} (hu : u.PosDef) :
     (complexLinearPart ε u).PosDef := by
   have h_neg : (negBlock ε u).PosDef := posDef_negBlock ε hu
@@ -147,7 +151,7 @@ theorem posDef_complexLinearPart {u : Matrix ι ι ℂ} (hu : u.PosDef) :
 
 variable [Fintype ι]
 
-/-- The entrywise definition agrees with `P₊ u P₊ + P₋ conj(u) P₋`. -/
+/-- The entrywise definition agrees with $`P_+ u P_+ + P_- \overline{u} P_-`. -/
 theorem complexLinearPart_eq (u : Matrix ι ι ℂ) :
     complexLinearPart ε u =
       diagonal (fun i ↦ if ε i = 1 then (1 : ℂ) else 0) * u *
@@ -167,7 +171,7 @@ theorem det_complexLinearPart_eq (u : Matrix ι ι ℂ) :
   congr 1
   exact ((starRingEnd ℂ).map_det _).symm
 
-/-- On the signed unitary group, `det C(u) = det(u) * Δ_∞(u)^2`. -/
+/-- On the signed unitary group, $`\det C(u) = \det(u) \cdot \Delta_{\infty}(u)^2`. -/
 theorem det_complexLinearPart (g : unitaryGroup ε) :
     (complexLinearPart ε ((g : GL ι ℂ) : Matrix ι ι ℂ)).det =
       ((g : GL ι ℂ) : Matrix ι ι ℂ).det * multiplier ε g ^ 2 := by
@@ -183,7 +187,7 @@ theorem det_complexLinearPart_ne_zero (g : unitaryGroup ε) :
     (pow_ne_zero _ (multiplier_ne_zero g))
 
 /-- The positive block of every signed unitary matrix has nonzero determinant: it is a factor
-of `det C(u) ≠ 0`. -/
+of $`\det C(u) \ne 0`. -/
 theorem det_posBlock_ne_zero (g : unitaryGroup ε) :
     (posBlock ε ((g : GL ι ℂ) : Matrix ι ι ℂ)).det ≠ 0 := by
   have h := det_complexLinearPart_ne_zero ε g
@@ -210,7 +214,7 @@ theorem inv_complexLinearPart_submatrix (u : Matrix ι ι ℂ)
     inv_fromBlocks_zero₂₁_of_isUnit_iff _ _ _ (iff_of_true h.1 h.2)]
   simp
 
-/-- Between coordinates of sign `-1`, the inverse of an invertible complex-linear part is the
+/-- Between coordinates of sign $`-1`, the inverse of an invertible complex-linear part is the
 inverse of the conjugate negative block. -/
 @[simp]
 theorem inv_complexLinearPart_apply_of_neg (u : Matrix ι ι ℂ)
@@ -220,7 +224,7 @@ theorem inv_complexLinearPart_apply_of_neg (u : Matrix ι ι ℂ)
     congrFun (congrFun (inv_complexLinearPart_submatrix ε u hu) (Sum.inl ⟨i, hi⟩))
       (Sum.inl ⟨j, hj⟩)
 
-/-- Between coordinates of sign `1`, the inverse of an invertible complex-linear part is the
+/-- Between coordinates of sign $`1`, the inverse of an invertible complex-linear part is the
 inverse of the positive block. -/
 @[simp]
 theorem inv_complexLinearPart_apply_of_pos (u : Matrix ι ι ℂ)
@@ -232,7 +236,8 @@ theorem inv_complexLinearPart_apply_of_pos (u : Matrix ι ι ℂ)
       (Sum.inr ⟨j, by simp [hj]⟩)
 
 /-- Taking the inverse in the signed unitary group conjugate-transposes its complex-linear part.
-This is a statement about the group inverse of `g`, rather than the matrix inverse of `C(g)`. -/
+This is a statement about the group inverse of {lean}`g`, rather than the matrix inverse of $`C(g)`.
+-/
 theorem complexLinearPart_inv (g : unitaryGroup ε) :
     complexLinearPart ε (((g⁻¹ : unitaryGroup ε) : GL ι ℂ) : Matrix ι ι ℂ) =
       (complexLinearPart ε ((g : GL ι ℂ) : Matrix ι ι ℂ))ᴴ := by

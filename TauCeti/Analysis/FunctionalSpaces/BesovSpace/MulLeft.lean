@@ -13,47 +13,53 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by matrix-valued functions on Besov spaces
 
-Let `F` and `G` be finite-dimensional complex normed spaces, `s ∈ ℝ`, and let
-`A : E → (F →L[ℂ] G)` be a smooth matrix-valued function of temperate growth whose derivatives of
-order at most `N` are bounded, for a natural number `N > |s|`. Multiplication by `A` maps the
-inhomogeneous Besov space `B^s_{p,q}(E; F)` boundedly to `B^s_{p,q}(E; G)` for all
-`1 ≤ p, q ≤ ∞` (`TauCeti.BesovSpace.mulLeftCLM`), with operator norm at most `C M`, where `M`
-bounds the derivatives of `A` of order at most `N` and `C` depends only on the bump function `φ`,
-on `s`, on `N` and on `F` and `G`, not on `p` or `q`
-(`TauCeti.BesovSpace.exists_norm_mulLeftCLM_le`). If `A x` is invertible for every `x` and its
-inverse has the same properties, multiplication by `A` is an isomorphism
-`B^s_{p,q}(E; F) ≃ B^s_{p,q}(E; G)` (`TauCeti.BesovSpace.mulLeftEquiv`). These are the changes of
-frame under which Besov norms of sections of vector bundles are compared in local
-trivializations, including the Hölder–Zygmund scale `B^s_{∞,∞}`.
+Let $`F` and $`G` be finite-dimensional complex normed spaces, $`s \in \mathbb{R}`, and let $`A`, a
+function from $`E` to the continuous $`\mathbb{C}`-linear maps from $`F` to $`G`, be a smooth
+matrix-valued function of temperate growth whose derivatives of order at most $`N` are bounded, for
+a natural number $`N > |s|`. Multiplication by $`A` maps the inhomogeneous Besov space
+$`B^s_{p,q}(E; F)` boundedly to $`B^s_{p,q}(E; G)` for all $`1 \le p, q \le \infty`
+({forward}`TauCeti.BesovSpace.mulLeftCLM`), with operator norm at most $`C M`, where $`M` bounds the
+derivatives of $`A` of order at most $`N` and $`C` depends only on the bump function $`\varphi`, on
+$`s`, on $`N` and on $`F` and $`G`, not on $`p` or $`q`
+({forward}`TauCeti.BesovSpace.exists_norm_mulLeftCLM_le`). If $`A(x)` is invertible for every $`x`
+and its inverse has the same properties, multiplication by $`A` is an isomorphism
+$`B^s_{p,q}(E; F) \simeq B^s_{p,q}(E; G)` ({forward}`TauCeti.BesovSpace.mulLeftEquiv`). These are
+the changes of frame under which Besov norms of sections of vector bundles are compared in local
+trivializations, including the Hölder–Zygmund scale $`B^s_{\infty,\infty}`.
 
-The proof reduces to the scalar case `TauCeti.BesovSpace.smulLeftCLM`. In a basis `(L k)` of the
-finite-dimensional space `F →L[ℂ] G`, `A x = ∑ k, c k x • L k`, the coordinates `c k` are scalar
-functions with derivatives bounded by a constant multiple of those of `A`, and
-`A u = ∑ k, L k (c k u)` (`TemperedDistribution.mulLeftCLM_eq_sum`). A constant operator `L` maps
-`B^s_{p,q}(E; F)` to `B^s_{p,q}(E; G)` with norm at most `‖L‖` (`TauCeti.BesovSpace.postcomp`).
+The proof reduces to the scalar case {name}`TauCeti.BesovSpace.smulLeftCLM`. In a basis $`(L(k))` of
+the finite-dimensional space of continuous $`\mathbb{C}`-linear maps from $`F` to $`G`,
+$`A(x) = \sum_k c(k)(x) \cdot L(k)`, the coordinates $`c(k)` are scalar functions with derivatives
+bounded by a constant multiple of those of $`A`, and $`A u = \sum_k L(k)(c(k) u)`
+({name}`TemperedDistribution.mulLeftCLM_eq_sum`). A constant operator $`L` maps $`B^s_{p,q}(E; F)`
+to $`B^s_{p,q}(E; G)` with norm at most $`\|L\|` ({name}`TauCeti.BesovSpace.postcomp`).
 
 ## Main declarations
 
-* `TemperedDistribution.MemBesov.mulLeftCLM`: `B^s_{p,q}` is stable under multiplication by
-  matrix-valued functions of temperate growth with bounded derivatives of order at most
-  `⌊|s|⌋₊ + 1`.
-* `TauCeti.BesovSpace.mulLeftCLM`: the multiplication as a bounded operator, with its tempered
-  distribution `TauCeti.BesovSpace.toDistr_mulLeftCLM` and its norm bound
-  `TauCeti.BesovSpace.exists_norm_mulLeftCLM_le`.
-* `TauCeti.BesovSpace.mulLeftCLM_compL_mulLeftCLM`, `TauCeti.BesovSpace.mulLeftCLM_const`: the
-  multiplications compose as the functions do, and constant functions act by `postcomp`.
-* `TauCeti.BesovSpace.mulLeftCLM_smul_id`, `TauCeti.BesovSpace.mulLeftCLM_add`: multiplication by
-  `x ↦ g x • id` is the scalar multiplication `TauCeti.BesovSpace.smulLeftCLM`, and the
-  multiplication is additive in the function.
-* `TauCeti.BesovSpace.mulLeftEquiv`: multiplication by a pointwise invertible function.
+* {forward}`TemperedDistribution.MemBesov.mulLeftCLM`: $`B^s_{p,q}` is stable under multiplication
+  by matrix-valued functions of temperate growth with bounded derivatives of order at most
+  $`\lfloor|s|\rfloor_+ + 1`.
+* {forward}`TauCeti.BesovSpace.mulLeftCLM`: the multiplication as a bounded operator, with its
+  tempered distribution {forward}`TauCeti.BesovSpace.toDistr_mulLeftCLM` and its norm bound
+  {forward}`TauCeti.BesovSpace.exists_norm_mulLeftCLM_le`.
+* {forward}`TauCeti.BesovSpace.mulLeftCLM_compL_mulLeftCLM`,
+  {forward}`TauCeti.BesovSpace.mulLeftCLM_const`: the multiplications compose as the functions do,
+  and constant functions act by {name (full := TauCeti.BesovSpace.postcomp)}`postcomp`.
+* {forward}`TauCeti.BesovSpace.mulLeftCLM_smul_id`, {forward}`TauCeti.BesovSpace.mulLeftCLM_add`:
+  multiplication by $`x \mapsto g x \cdot id` is the scalar multiplication
+  {name}`TauCeti.BesovSpace.smulLeftCLM`, and the multiplication is additive in the function.
+* {forward}`TauCeti.BesovSpace.mulLeftEquiv`: multiplication by a pointwise invertible function.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §2.8.2 (smooth functions as
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §2.8.2 (smooth functions as
   pointwise multipliers of Besov spaces).
 -/
 
@@ -80,12 +86,14 @@ section Matrix
 variable [FiniteDimensional ℂ F] [FiniteDimensional ℂ G]
 
 variable (φ s p q) in
-/-- **Multiplication by a matrix-valued function on Besov spaces.** For a function
-`A : E → (F →L[ℂ] G)` of temperate growth whose derivatives of order at most `⌊|s|⌋₊ + 1` are
-bounded, the multiplication `u ↦ A u` (`TemperedDistribution.mulLeftCLM`) as a bounded operator
-`B^s_{p,q}(E; F) → B^s_{p,q}(E; G)`. Its norm is bounded by a constant depending only on `φ`, `s`,
-`N`, `F` and `G` times a bound for the derivatives of `A` of order at most `N`, for any natural
-number `N > |s|` (`TauCeti.BesovSpace.exists_norm_mulLeftCLM_le`). -/
+/-- *Multiplication by a matrix-valued function on Besov spaces.* For a function
+{lean}`A : E → (F →L[ℂ] G)` of temperate growth whose derivatives of order at most
+$`\lfloor|s|\rfloor_+ + 1` are bounded, the multiplication $`u \mapsto A u`
+({name}`TemperedDistribution.mulLeftCLM`) as a bounded operator
+$`B^s_{p,q}(E; F) \to B^s_{p,q}(E; G)`. Its norm is bounded by a constant depending only on
+{lean}`φ`, {lean}`s`, $`N`, {lean}`F` and {lean}`G` times a bound for the derivatives of {lean}`A`
+of order at most $`N`, for any natural number $`N > |s|`
+({forward}`TauCeti.BesovSpace.exists_norm_mulLeftCLM_le`). -/
 def mulLeftCLM (A : E → F →L[ℂ] G) (hA : A.HasTemperateGrowth)
     (hbd : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n A x‖ ≤ C) :
     BesovSpace F φ s p q →L[ℂ] BesovSpace G φ s p q :=
@@ -97,8 +105,9 @@ def mulLeftCLM (A : E → F →L[ℂ] G) (hA : A.HasTemperateGrowth)
         exact fun n hn ↦ ⟨_, ContinuousLinearMap.norm_iteratedFDeriv_comp_left_le_of_forall_le _
           (hA.1.of_le (mod_cast le_top)) hM n hn⟩)
 
-/-- The tempered distribution of the Besov multiplication `mulLeftCLM φ s p q A hA hbd u` is the
-product `TemperedDistribution.mulLeftCLM A u.toDistr` of the tempered distribution of `u`. -/
+/-- The tempered distribution of the Besov multiplication {lean}`mulLeftCLM φ s p q A hA hbd u` is
+the product {lean}`TemperedDistribution.mulLeftCLM A u.toDistr` of the tempered distribution of
+{lean}`u`. -/
 @[simp]
 theorem toDistr_mulLeftCLM {A : E → F →L[ℂ] G} (hA : A.HasTemperateGrowth)
     (hbd : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n A x‖ ≤ C)
@@ -122,10 +131,10 @@ open TauCeti
 variable [FiniteDimensional ℂ F] [FiniteDimensional ℂ G]
   {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Matrix-valued multipliers of Besov spaces.** If `u ∈ B^s_{p,q}(E; F)` and
-`A : E → (F →L[ℂ] G)` is a function of temperate growth whose derivatives of order at most
-`⌊|s|⌋₊ + 1`, the least natural number exceeding `|s|`, are bounded, then
-`A u ∈ B^s_{p,q}(E; G)`. -/
+/-- *Matrix-valued multipliers of Besov spaces.* If $`u \in B^s_{p,q}(E; F)` and
+{lean}`A : E → (F →L[ℂ] G)` is a function of temperate growth whose derivatives of order at most
+$`\lfloor|s|\rfloor_+ + 1`, the least natural number exceeding $`|s|`, are bounded, then
+$`A u \in B^s_{p,q}(E; G)`. -/
 theorem MemBesov.mulLeftCLM {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) {A : E → F →L[ℂ] G}
     (hA : A.HasTemperateGrowth)
     (hbd : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n A x‖ ≤ C) :
@@ -141,11 +150,12 @@ variable [FiniteDimensional ℂ F] [FiniteDimensional ℂ G]
   {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 variable (F G) in
-/-- **The norm of a matrix-valued multiplier of Besov spaces.** Let `N` be a natural number with
-`|s| < N`. There is `C`, depending only on `φ`, `s`, `N`, `F` and `G`, with the following
-property. If the derivatives of order at most `N` of `A : E → (F →L[ℂ] G)` are bounded by `M`,
-then multiplication by `A` has operator norm at most `C M` from `B^s_{p,q}(E; F)` to
-`B^s_{p,q}(E; G)` for all `1 ≤ p, q ≤ ∞`. -/
+/-- *The norm of a matrix-valued multiplier of Besov spaces.* Let {lean}`N` be a natural number with
+$`|s| < N`. There is $`C`, depending only on {lean}`φ`, {lean}`s`, {lean}`N`, {lean}`F` and
+{lean}`G`, with the following property. If the derivatives of order at most {lean}`N` of $`A`, a
+function from $`E` to the continuous $`\mathbb{C}`-linear maps from $`F` to $`G`, are bounded by
+$`M`, then multiplication by $`A` has operator norm at most $`C M` from $`B^s_{p,q}(E; F)` to
+$`B^s_{p,q}(E; G)` for all $`1 \le p, q \le \infty`. -/
 theorem exists_norm_mulLeftCLM_le (φ : ContDiffBump (0 : E)) {N : ℕ} (hN : |s| < N) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {A : E → F →L[ℂ] G}
       (hA : A.HasTemperateGrowth)
@@ -170,7 +180,8 @@ theorem exists_norm_mulLeftCLM_le (φ : ContDiffBump (0 : E)) {N : ℕ} (hN : |s
         rw [Finset.mul_sum, Finset.sum_mul]
         exact Finset.sum_congr rfl fun k _ ↦ by ring
 
-/-- **Constant functions.** Multiplication by a constant `L` is `TauCeti.BesovSpace.postcomp`. -/
+/-- *Constant functions.* Multiplication by a constant {lean}`L` is
+{name}`TauCeti.BesovSpace.postcomp`. -/
 @[simp]
 theorem mulLeftCLM_const (L : F →L[ℂ] G)
     (hbd : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x : E, ‖iteratedFDeriv ℝ n (fun _ : E ↦ L) x‖ ≤ C) :
@@ -180,8 +191,8 @@ theorem mulLeftCLM_const (L : F →L[ℂ] G)
   rw [toDistr_mulLeftCLM, TemperedDistribution.mulLeftCLM_const, toDistr_postcomp]
 
 omit [FiniteDimensional ℂ G] in
-/-- **Scalar functions.** Multiplication by `x ↦ g x • id` is the multiplication
-`TauCeti.BesovSpace.smulLeftCLM` by the scalar function `g`. -/
+/-- *Scalar functions.* Multiplication by $`x \mapsto g x \cdot id` is the multiplication
+{name}`TauCeti.BesovSpace.smulLeftCLM` by the scalar function {lean}`g`. -/
 theorem mulLeftCLM_smul_id {g : E → ℂ}
     (hbdg : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n g x‖ ≤ C)
     (hA : (fun x ↦ g x • ContinuousLinearMap.id ℂ F).HasTemperateGrowth)
@@ -204,8 +215,8 @@ theorem mulLeftCLM_smul_id {g : E → ℂ}
     simp [hℓ]
   rw [TemperedDistribution.mulLeftCLM_smul_id hg]
 
-/-- **Additivity.** Multiplication by `A + B` is the sum of the multiplications by `A` and by
-`B`. -/
+/-- *Additivity.* Multiplication by $`A + B` is the sum of the multiplications by {lean}`A` and by
+{lean}`B`. -/
 theorem mulLeftCLM_add {A B : E → F →L[ℂ] G} (hA : A.HasTemperateGrowth)
     (hbdA : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n A x‖ ≤ C)
     (hB : B.HasTemperateGrowth)
@@ -219,8 +230,9 @@ theorem mulLeftCLM_add {A B : E → F →L[ℂ] G} (hA : A.HasTemperateGrowth)
   rw [toDistr_mulLeftCLM, TemperedDistribution.mulLeftCLM_add hA hB, add_apply, add_apply,
     toDistr_add, toDistr_mulLeftCLM, toDistr_mulLeftCLM]
 
-/-- **Composition.** For `A : E → (F →L[ℂ] G)` and `B : E → (G →L[ℂ] H)`, multiplying by `A` and
-then by `B` is multiplying by the pointwise composition `x ↦ B x ∘ A x`. -/
+/-- *Composition.* For {lean}`A : E → (F →L[ℂ] G)` and {lean}`B : E → (G →L[ℂ] H)`, multiplying by
+{lean}`A` and then by {lean}`B` is multiplying by the pointwise composition
+$`x \mapsto B x \circ A x`. -/
 theorem mulLeftCLM_compL_mulLeftCLM [FiniteDimensional ℂ H] {A : E → F →L[ℂ] G}
     {B : E → G →L[ℂ] H} (hA : A.HasTemperateGrowth)
     (hbdA : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n A x‖ ≤ C)
@@ -245,7 +257,8 @@ private theorem mulLeftCLM_eq_id {C : E → F →L[ℂ] F} (hC : ∀ x, C x = .i
   obtain rfl : C = fun _ ↦ .id ℂ F := funext hC
   rw [mulLeftCLM_const, postcomp_id]
 
-/-- Multiplying by `A` and then by a pointwise left inverse `B` of `A` is the identity. -/
+/-- Multiplying by {lean}`A` and then by a pointwise left inverse {lean}`B` of {lean}`A` is the
+identity. -/
 private theorem mulLeftCLM_compL_mulLeftCLM_eq_id {A : E → F →L[ℂ] G} {B : E → G →L[ℂ] F}
     (hA : A.HasTemperateGrowth) (hbdA : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n A x‖ ≤ C)
     (hB : B.HasTemperateGrowth) (hbdB : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n B x‖ ≤ C)
@@ -257,10 +270,11 @@ private theorem mulLeftCLM_compL_mulLeftCLM_eq_id {A : E → F →L[ℂ] G} {B :
   exact mulLeftCLM_eq_id h _ _
 
 variable (φ s p q) in
-/-- **Invertible matrix-valued functions.** If `A : E → (F →L[ℂ] G)` and
-`A' : E → (G →L[ℂ] F)` are pointwise inverse to each other, both of temperate growth with bounded
-derivatives of order at most `⌊|s|⌋₊ + 1`, then multiplication by `A` is an isomorphism
-`B^s_{p,q}(E; F) ≃ B^s_{p,q}(E; G)` with inverse the multiplication by `A'`. -/
+/-- *Invertible matrix-valued functions.* If {lean}`A : E → (F →L[ℂ] G)` and
+{lean}`A' : E → (G →L[ℂ] F)` are pointwise inverse to each other, both of temperate growth with
+bounded derivatives of order at most $`\lfloor|s|\rfloor_+ + 1`, then multiplication by {lean}`A` is
+an isomorphism $`B^s_{p,q}(E; F) \simeq B^s_{p,q}(E; G)` with inverse the multiplication by
+{lean}`A'`. -/
 def mulLeftEquiv {A : E → F →L[ℂ] G} {A' : E → G →L[ℂ] F} (hA : A.HasTemperateGrowth)
     (hbdA : ∀ n ≤ ⌊|s|⌋₊ + 1, ∃ C, ∀ x, ‖iteratedFDeriv ℝ n A x‖ ≤ C)
     (hA' : A'.HasTemperateGrowth)

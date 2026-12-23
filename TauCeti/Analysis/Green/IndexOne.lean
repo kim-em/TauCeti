@@ -11,13 +11,15 @@ import TauCeti.Analysis.Green.Winding
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+
 /-!
 # Green and flux for index-one AC curves
 
 Index one on all bounded complementary components identifies the winding weight with the
 indicator of the filled hull minus the trace. Green's theorem then gives the unweighted curl
-formula without simplicity or a finite division. Substitution of `(-Y, X)` gives flux with
-the outward sign `X dy − Y dx` and divergence `∂x X + ∂y Y`.
+formula without simplicity or a finite division. Substitution of $`(-Y, X)` gives flux with
+the outward sign $`X dy - Y dx` and divergence $`\partial x X + \partial y Y`.
 -/
 
 public section

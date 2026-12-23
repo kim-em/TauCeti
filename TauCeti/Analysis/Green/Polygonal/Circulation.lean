@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.PolygonalAppro
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Gluing
 import TauCeti.Order.Interval.Set.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Circulation of raw polygonal curves
 

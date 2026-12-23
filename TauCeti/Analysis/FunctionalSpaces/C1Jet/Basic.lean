@@ -16,66 +16,74 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Calculus.ParametricIntegral.Segment
 import TauCeti.MeasureTheory.Constructions.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # C¹ jets on a compact set
 
-Let `K` be a compact subset of a real normed space `E` and `V` a real normed space. A *C¹ jet* on
-`K` is a pair `(f, D)` of continuous maps `f : K → V` and `D : K → (E →L[ℝ] V)` satisfying the
-*segment identity*
+Let $`K` be a compact subset of a real normed space $`E` and $`V` a real normed space. A _C¹ jet_ on
+$`K` is a pair $`(f, D)` of continuous maps $`f : K \to V` and $`D` from $`K` to the continuous
+$`\mathbb{R}`-linear maps from $`E` to $`V` satisfying the _segment identity_
 
-`f y - f x = ∫₀¹ D (x + t (y - x)) (y - x) dt`
+$`f(y) - f(x) = \int_0^1 D(x + t(y - x))(y - x)\,dt`
 
-whenever the segment `[x, y]` lies in `K`. The jets form a closed subspace of the `ℓ¹` product
-`C(K, V) × C(K, E →L[ℝ] V)`, so they carry the norm `‖f‖_∞ + ‖D‖_∞` and form a Banach space when
-`V` is complete. When `V` is a normed space over a further field `𝕜`, for instance `𝕜 = ℂ`, the
-jets form a normed `𝕜`-space; this is how complex-valued `C¹` functions on a compact convex body
-are made into a complex Banach space, on which transfer operators act.
+whenever the segment $`[x, y]` lies in $`K`. The jets form a closed subspace of the $`\mathcal{l}^1`
+product of $`C(K, V)` and the space of continuous maps from $`K` to the continuous
+$`\mathbb{R}`-linear maps from $`E` to $`V`, so they carry the norm
+$`\|f\|_{\infty} + \|D\|_{\infty}` and form a Banach space when $`V` is complete. When $`V` is a
+normed space over a further field $`\mathbb{k}`, for instance $`\mathbb{k} = \mathbb{C}`, the jets
+form a normed $`\mathbb{k}`-space; this is how complex-valued $`C^1` functions on a compact convex
+body are made into a complex Banach space, on which transfer operators act.
 
-Working with jets instead of functions on `E` makes the boundary convention explicit: the
-derivative is part of the data, defined on all of `K`, and controlled in the sup norm up to the
-boundary. On a compact convex set the derivative component is a derivative within `K` at every
-point of `K` (`TauCeti.C1Jet.hasFDerivWithinAt`), so, when within-derivatives on `K` are unique,
-it is determined by the values (`TauCeti.C1Jet.ext_value`) and the jets are exactly the pairs
-`(f, fderivWithin ℝ f K)` of functions that are `C¹` on `K` (`TauCeti.C1Jet.ofContDiffOn` and
-`TauCeti.C1Jet.ofContDiffOn_eq`). Convexity with nonempty interior gives unique within-derivatives
-(`uniqueDiffOn_convex`).
+Working with jets instead of functions on $`E` makes the boundary convention explicit: the
+derivative is part of the data, defined on all of $`K`, and controlled in the sup norm up to the
+boundary. On a compact convex set the derivative component is a derivative within $`K` at every
+point of $`K` ({forward}`TauCeti.C1Jet.hasFDerivWithinAt`), so, when within-derivatives on $`K` are
+unique, it is determined by the values ({forward}`TauCeti.C1Jet.ext_value`) and the jets are exactly
+the pairs $`(f, \operatorname{fderivWithin}(\mathbb{R}, f, K))` of functions that are $`C^1` on $`K`
+({forward}`TauCeti.C1Jet.ofContDiffOn` and {forward}`TauCeti.C1Jet.ofContDiffOn_eq`). Convexity with
+nonempty interior gives unique within-derivatives ({name}`uniqueDiffOn_convex`).
 
 ## Main definitions
 
-* `TauCeti.c1JetSubmodule 𝕜 K V`: the jets, as a `𝕜`-submodule of
-  `WithLp 1 (C(K, V) × C(K, E →L[ℝ] V))`.
-* `TauCeti.C1Jet 𝕜 K V`: the normed `𝕜`-space of jets, with components `TauCeti.C1Jet.value`
-  and `TauCeti.C1Jet.deriv`.
-* `TauCeti.C1Jet.toProdₗᵢ`: the embedding of the jets into the `ℓ¹` product, a linear isometry.
-* `TauCeti.C1Jet.valueCLM`, `TauCeti.C1Jet.derivCLM`: the value and derivative components, as
-  continuous linear maps.
-* `TauCeti.C1Jet.evalCLM`, `TauCeti.C1Jet.derivEvalCLM`: evaluation of the value and of the
-  derivative at a point, continuous linear maps of norm at most one.
-* `TauCeti.C1Jet.id`: the identity jet.
-* `TauCeti.C1Jet.ofHasFDerivWithinAt`: a jet from a continuous value and derivative, given an
-  extension with that within-derivative on `K`, without convexity or uniqueness assumptions.
-* `TauCeti.C1Jet.ofContDiffOn`: the jet `(f, fderivWithin ℝ f K)` of a function `C¹` on `K`.
+* {forward}`TauCeti.c1JetSubmodule` 𝕜 K V: the jets, as a $`\mathbb{k}`-submodule of
+  the $`\ell^1` product $`C(K, V) \times C(K, \mathcal{L}(E, V))`.
+* {forward}`TauCeti.C1Jet` 𝕜 K V: the normed $`\mathbb{k}`-space of jets, with components
+  {forward}`TauCeti.C1Jet.value` and {forward}`TauCeti.C1Jet.deriv`.
+* {forward}`TauCeti.C1Jet.toProdₗᵢ`: the embedding of the jets into the $`\mathcal{l}^1` product, a
+  linear isometry.
+* {forward}`TauCeti.C1Jet.valueCLM`, {forward}`TauCeti.C1Jet.derivCLM`: the value and derivative
+  components, as continuous linear maps.
+* {forward}`TauCeti.C1Jet.evalCLM`, {forward}`TauCeti.C1Jet.derivEvalCLM`: evaluation of the value
+  and of the derivative at a point, continuous linear maps of norm at most one.
+* {forward}`TauCeti.C1Jet.id`: the identity jet.
+* {forward}`TauCeti.C1Jet.ofHasFDerivWithinAt`: a jet from a continuous value and derivative, given
+  an extension with that within-derivative on $`K`, without convexity or uniqueness assumptions.
+* {forward}`TauCeti.C1Jet.ofContDiffOn`: the jet
+  $`(f, \operatorname{fderivWithin}(\mathbb{R}, f, K))` of a function $`C^1` on $`K`.
 
 ## Main results
 
-* `TauCeti.C1Jet.norm_def`: `‖j‖ = ‖j.value‖ + ‖j.deriv‖`.
-* `TauCeti.isClosed_c1JetSubmodule` and `TauCeti.C1Jet.instCompleteSpace`: the jets form a
-  Banach space when `V` is complete.
-* `TauCeti.C1Jet.norm_value_sub_le`, `TauCeti.C1Jet.lipschitzWith_value`: the value is Lipschitz
-  along segments in `K`, with constant `‖j.deriv‖`.
-* `TauCeti.C1Jet.norm_value_sub_sub_deriv_le`: the first-order Taylor remainder along a segment is
-  controlled by the oscillation of the derivative on that segment.
-* `TauCeti.C1Jet.hasFDerivWithinAt`, `TauCeti.C1Jet.contDiffOn`, `TauCeti.C1Jet.fderivWithin_eq`:
-  on a compact convex set, every extension of the value is `C¹` on `K`, with derivative within `K`
-  given by the derivative component.
-* `TauCeti.C1Jet.ext_value`: with unique within-derivatives, a jet is determined by its values.
+* {forward}`TauCeti.C1Jet.norm_def`: $`\|j\| = \|f\| + \|D\|` for a jet $`j = (f, D)`.
+* {forward}`TauCeti.isClosed_c1JetSubmodule` and {forward}`TauCeti.C1Jet.instCompleteSpace`: the
+  jets form a Banach space when $`V` is complete.
+* {forward}`TauCeti.C1Jet.norm_value_sub_le`, {forward}`TauCeti.C1Jet.lipschitzWith_value`: the
+  value is Lipschitz along segments in $`K`, with constant $`\|j.\mathrm{deriv}\|`.
+* {forward}`TauCeti.C1Jet.norm_value_sub_sub_deriv_le`: the first-order Taylor remainder along a
+  segment is controlled by the oscillation of the derivative on that segment.
+* {forward}`TauCeti.C1Jet.hasFDerivWithinAt`, {forward}`TauCeti.C1Jet.contDiffOn`,
+  {forward}`TauCeti.C1Jet.fderivWithin_eq`: on a compact convex set, every extension of the value is
+  $`C^1` on $`K`, with derivative within $`K` given by the derivative component.
+* {forward}`TauCeti.C1Jet.ext_value`: with unique within-derivatives, a jet is determined by its
+  values.
 
 ## References
 
 * A. Gamburd, M. Magee, R. Ronan, *An asymptotic formula for integer points on Markoff–Hurwitz
   varieties*, Ann. of Math. 190 (2019), §4.2, where the transfer operators act on the space of
-  `C¹` functions on the ordered simplex with the norm `‖f‖_∞ + ‖∇f‖_∞`.
+  $`C^1` functions on the ordered simplex with the norm $`\|f\|_{\infty} + \|\nabla f\|_{\infty}`.
 -/
 
 public section
@@ -94,8 +102,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 section Submodule
 
 omit [CompactSpace K] in
-/-- The integrand `t ↦ D (x + t (y - x)) (y - x)` along a segment `[x, y]` contained in `K` is
-integrable on the unit interval. -/
+/-- The integrand $`t \mapsto D (x + t (y - x)) (y - x)` along a segment $`[x, y]` contained in
+{lean}`K` is integrable on the unit interval. -/
 private theorem integrable_segment {x y : K} (h : segment ℝ (x : E) y ⊆ K)
     (D : C(K, E →L[ℝ] V)) :
     Integrable (fun t : I ↦
@@ -103,8 +111,8 @@ private theorem integrable_segment {x y : K} (h : segment ℝ (x : E) y ⊆ K)
   (by fun_prop : Continuous _).integrable_of_hasCompactSupport (.of_compactSpace _)
 
 omit [CompactSpace K] in
-/-- If `‖D z‖ ≤ C` at every point `z` of a segment `[x, y]` in `K`, then
-`‖∫₀¹ D (x + t (y - x)) (y - x) dt‖ ≤ C ‖y - x‖`. -/
+/-- If $`\|D z\| \le C` at every point $`z` of a segment $`[x, y]` in {lean}`K`, then
+$`\left\|\int_0^1 D(x + t(y - x))(y - x)\,dt\right\| \le C \|y - x\|`. -/
 private theorem norm_integral_segment_le {x y : K} (h : segment ℝ (x : E) y ⊆ K)
     (D : C(K, E →L[ℝ] V)) {C : ℝ} (hC : ∀ z : K, (z : E) ∈ segment ℝ (x : E) y → ‖D z‖ ≤ C) :
     ‖∫ t : I, D ⟨lineMap (x : E) y (t : ℝ), h (lineMap_mem_segment ℝ _ _ t.property)⟩
@@ -114,8 +122,8 @@ private theorem norm_integral_segment_le {x y : K} (h : segment ℝ (x : E) y �
       (norm_nonneg _)))).trans (by simp)
 
 variable (𝕜 V) in
-/-- The integral `∫₀¹ D (x + t (y - x)) (y - x) dt` along a segment `[x, y]` contained in `K`,
-as a linear functional of `D`. -/
+/-- The integral $`\int_0^1 D(x + t(y - x))(y - x)\,dt` along a segment $`[x, y]` contained in
+{lean}`K`, as a linear functional of $`D`. -/
 private def segmentIntegralₗ {x y : K} (h : segment ℝ (x : E) y ⊆ K) :
     C(K, E →L[ℝ] V) →ₗ[𝕜] V where
   toFun D :=
@@ -128,8 +136,8 @@ private def segmentIntegralₗ {x y : K} (h : segment ℝ (x : E) y ⊆ K) :
     exact integral_smul c _
 
 variable (𝕜 V) in
-/-- The integral `∫₀¹ D (x + t (y - x)) (y - x) dt` along a segment `[x, y]` contained in `K`,
-as a continuous linear functional of `D`. -/
+/-- The integral $`\int_0^1 D(x + t(y - x))(y - x)\,dt` along a segment $`[x, y]` contained in
+{lean}`K`, as a continuous linear functional of $`D`. -/
 private def segmentIntegral {x y : K} (h : segment ℝ (x : E) y ⊆ K) :
     C(K, E →L[ℝ] V) →L[𝕜] V :=
   (segmentIntegralₗ 𝕜 V h).mkContinuous ‖(y : E) - x‖ fun D : C(K, E →L[ℝ] V) ↦
@@ -143,15 +151,16 @@ private theorem segmentIntegral_apply {x y : K} (h : segment ℝ (x : E) y ⊆ K
   (rfl)
 
 variable (𝕜 V) in
-/-- The defect `f y - f x - ∫₀¹ D (x + t (y - x)) (y - x) dt` of the segment identity. -/
+/-- The defect $`f(y) - f(x) - \int_0^1 D(x + t(y - x))(y - x)\,dt` of the segment identity. -/
 private def segmentDefect {x y : K} (h : segment ℝ (x : E) y ⊆ K) :
     WithLp 1 (C(K, V) × C(K, E →L[ℝ] V)) →L[𝕜] V :=
   (ContinuousMap.evalCLM 𝕜 y - ContinuousMap.evalCLM 𝕜 x : C(K, V) →L[𝕜] V).comp
       (WithLp.fstL 1 𝕜 _ _) - (segmentIntegral 𝕜 V h).comp (WithLp.sndL 1 𝕜 _ _)
 
 variable (𝕜 K V) in
-/-- The `C¹` jets on `K`: the pairs `(f, D)` in the `ℓ¹` product `C(K, V) × C(K, E →L[ℝ] V)`
-with `f y - f x = ∫₀¹ D (x + t (y - x)) (y - x) dt` whenever the segment `[x, y]` lies in `K`. -/
+/-- The $`C^1` jets on {lean}`K`: the pairs $`(f, D)` in the $`\mathcal{l}^1` product
+{lean}`C(K, V) × C(K, E →L[ℝ] V)` with $`f(y) - f(x) = \int_0^1 D(x + t(y - x))(y - x)\,dt` whenever
+the segment $`[x, y]` lies in {lean}`K`. -/
 def c1JetSubmodule : Submodule 𝕜 (WithLp 1 (C(K, V) × C(K, E →L[ℝ] V))) :=
   ⨅ (x : K) (y : K) (h : segment ℝ (x : E) y ⊆ K),
     LinearMap.ker (segmentDefect 𝕜 V h : WithLp 1 (C(K, V) × C(K, E →L[ℝ] V)) →ₗ[𝕜] V)
@@ -165,7 +174,8 @@ theorem mem_c1JetSubmodule_iff {J : WithLp 1 (C(K, V) × C(K, E →L[ℝ] V))} :
     segmentDefect, sub_apply, ContinuousLinearMap.comp_apply, WithLp.fstL_apply,
     WithLp.sndL_apply, ContinuousMap.evalCLM_apply, segmentIntegral_apply, sub_eq_zero]
 
-/-- The jets form a closed subspace of the `ℓ¹` product `C(K, V) × C(K, E →L[ℝ] V)`. -/
+/-- The jets form a closed subspace of the $`\mathcal{l}^1` product
+{lean}`C(K, V) × C(K, E →L[ℝ] V)`. -/
 theorem isClosed_c1JetSubmodule :
     IsClosed (c1JetSubmodule 𝕜 K V : Set (WithLp 1 (C(K, V) × C(K, E →L[ℝ] V)))) := by
   simp only [c1JetSubmodule, Submodule.coe_iInf]
@@ -175,9 +185,10 @@ theorem isClosed_c1JetSubmodule :
 end Submodule
 
 variable (𝕜 K V) in
-/-- The normed `𝕜`-space of `C¹` jets on `K`: pairs `(f, D)` of continuous maps `f : K → V` and
-`D : K → (E →L[ℝ] V)` with `f y - f x = ∫₀¹ D (x + t (y - x)) (y - x) dt` whenever the segment
-`[x, y]` lies in `K`, normed by `‖f‖_∞ + ‖D‖_∞`. -/
+/-- The normed {lean}`𝕜`-space of $`C^1` jets on {lean}`K`: pairs $`(f, D)` of continuous maps
+$`f : K \to V` and $`D` from $`K` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`V` with
+$`f(y) - f(x) = \int_0^1 D(x + t(y - x))(y - x)\,dt` whenever the segment $`[x, y]` lies in
+{lean}`K`, normed by $`\|f\|_{\infty} + \|D\|_{\infty}`. -/
 -- This is a type synonym rather than an abbreviation: instance search on the submodule itself
 -- does not find `Submodule.normedSpace`, because unifying the two module structures on
 -- `C(K, E →L[ℝ] V)` fails at instance transparency. The instances are provided below.
@@ -185,18 +196,19 @@ variable (𝕜 K V) in
 
 namespace C1Jet
 
-/-- The jets on `K` form a normed additive group, a subgroup of the `ℓ¹` product. -/
+/-- The jets on {lean}`K` form a normed additive group, a subgroup of the $`\mathcal{l}^1` product.
+-/
 instance instNormedAddCommGroup : NormedAddCommGroup (C1Jet 𝕜 K V) :=
   inferInstanceAs (NormedAddCommGroup (c1JetSubmodule 𝕜 K V))
 
-/-- The jets on `K` form a normed `𝕜`-space. -/
+/-- The jets on {lean}`K` form a normed {lean}`𝕜`-space. -/
 instance instNormedSpace : NormedSpace 𝕜 (C1Jet 𝕜 K V) where
   toModule := inferInstanceAs (Module 𝕜 (c1JetSubmodule 𝕜 K V))
   -- The `show` unfolds the type synonym `C1Jet` to the submodule, as in `toProd` below.
   norm_smul_le c j :=
     norm_smul_le c ((show c1JetSubmodule 𝕜 K V from j) : WithLp 1 (C(K, V) × C(K, E →L[ℝ] V)))
 
-/-- The underlying pair `(f, D)` of a jet. -/
+/-- The underlying pair $`(f, D)` of a jet. -/
 private def toProd (j : C1Jet 𝕜 K V) : WithLp 1 (C(K, V) × C(K, E →L[ℝ] V)) :=
   (show c1JetSubmodule 𝕜 K V from j).val
 
@@ -209,11 +221,12 @@ private theorem toProd_injective : Function.Injective (toProd (𝕜 := 𝕜) (K 
 private theorem norm_toProd (j : C1Jet 𝕜 K V) : ‖toProd j‖ = ‖j‖ :=
   (rfl)
 
-/-- The value component `f : K → V` of a jet. -/
+/-- The value component $`f : K \to V` of a jet. -/
 def value (j : C1Jet 𝕜 K V) : C(K, V) :=
   (toProd j).fst
 
-/-- The derivative component `D : K → (E →L[ℝ] V)` of a jet. -/
+/-- The derivative component $`D` from $`K` to the continuous $`\mathbb{R}`-linear maps from $`E` to
+$`V` of a jet. -/
 def deriv (j : C1Jet 𝕜 K V) : C(K, E →L[ℝ] V) :=
   (toProd j).snd
 
@@ -222,15 +235,15 @@ theorem ext {j j' : C1Jet 𝕜 K V} (hv : j.value = j'.value) (hd : j.deriv = j'
     j = j' :=
   toProd_injective (WithLp.ofLp_injective _ (Prod.ext hv hd))
 
-/-- **The segment identity**: `f y - f x = ∫₀¹ D (x + t (y - x)) (y - x) dt` whenever the segment
-`[x, y]` lies in `K`. -/
+/-- *The segment identity*: $`f(y) - f(x) = \int_0^1 D(x + t(y - x))(y - x)\,dt` whenever the
+segment $`[x, y]` lies in {lean}`K`. -/
 theorem sub_eq_integral (j : C1Jet 𝕜 K V) {x y : K} (h : segment ℝ (x : E) y ⊆ K) :
     j.value y - j.value x =
       ∫ t : I, j.deriv ⟨lineMap (x : E) y (t : ℝ), h (lineMap_mem_segment ℝ _ _ t.property)⟩
         ((y : E) - x) :=
   mem_c1JetSubmodule_iff.1 (toProd_mem j) x y h
 
-/-- The jet with value `f` and derivative `D`, given the segment identity. -/
+/-- The jet with value {lean}`f` and derivative {lean}`D`, given the segment identity. -/
 def mk (f : C(K, V)) (D : C(K, E →L[ℝ] V))
     (h : ∀ (x y : K) (h : segment ℝ (x : E) y ⊆ K), f y - f x =
       ∫ t : I, D ⟨lineMap (x : E) y (t : ℝ), h (lineMap_mem_segment ℝ _ _ t.property)⟩
@@ -249,7 +262,8 @@ theorem deriv_mk (f : C(K, V)) (D : C(K, E →L[ℝ] V)) (h) :
   (rfl)
 
 variable (K) in
-/-- The identity jet, with value the inclusion of `K` and derivative the identity on `E`. -/
+/-- The identity jet, with value the inclusion of {lean}`K` and derivative the identity on
+{lean}`E`. -/
 def id [CompleteSpace E] : C1Jet ℝ K E :=
   mk ⟨Subtype.val, continuous_subtypeVal⟩ (.const K (ContinuousLinearMap.id ℝ E))
     fun x y _ => by simp [integral_const, probReal_univ]
@@ -304,7 +318,7 @@ theorem deriv_smul (c : 𝕜) (j : C1Jet 𝕜 K V) : (c • j).deriv = c • j.d
 
 /-! ### The norm -/
 
-/-- The norm of a jet is `‖f‖_∞ + ‖D‖_∞`. -/
+/-- The norm of a jet is $`\|f\|_{\infty} + \|D\|_{\infty}`. -/
 theorem norm_def (j : C1Jet 𝕜 K V) : ‖j‖ = ‖j.value‖ + ‖j.deriv‖ := by
   rw [← norm_toProd j]
   exact WithLp.prod_norm_eq_of_L1 (toProd j)
@@ -325,15 +339,15 @@ theorem norm_value_apply_le (j : C1Jet 𝕜 K V) (x : K) : ‖j.value x‖ ≤ �
 theorem norm_deriv_apply_le (j : C1Jet 𝕜 K V) (x : K) : ‖j.deriv x‖ ≤ ‖j‖ :=
   (j.deriv.norm_coe_le_norm x).trans j.norm_deriv_le
 
-/-- The jets form a Banach space when `V` is complete. -/
+/-- The jets form a Banach space when {lean}`V` is complete. -/
 instance instCompleteSpace [CompleteSpace V] : CompleteSpace (C1Jet 𝕜 K V) :=
   isClosed_c1JetSubmodule.completeSpace_coe
 
 /-! ### Linear maps -/
 
 variable (𝕜 K V) in
-/-- The embedding of the jets into the `ℓ¹` product `C(K, V) × C(K, E →L[ℝ] V)`, as a linear
-isometry. -/
+/-- The embedding of the jets into the $`\mathcal{l}^1` product {lean}`C(K, V) × C(K, E →L[ℝ] V)`,
+as a linear isometry. -/
 def toProdₗᵢ : C1Jet 𝕜 K V →ₗᵢ[𝕜] WithLp 1 (C(K, V) × C(K, E →L[ℝ] V)) where
   toFun := toProd
   map_add' _ _ := rfl
@@ -411,21 +425,21 @@ theorem norm_derivEvalCLM_le (x : K) :
 
 /-! ### Estimates along segments -/
 
-/-- **The Lipschitz bound**: along a segment `[x, y]` in `K`, the value of a jet changes by at
-most `‖D‖_∞ ‖y - x‖`. -/
+/-- *The Lipschitz bound*: along a segment $`[x, y]` in {lean}`K`, the value of a jet changes by at
+most $`\|D\|_{\infty} \|y - x\|`. -/
 theorem norm_value_sub_le (j : C1Jet 𝕜 K V) {x y : K} (h : segment ℝ (x : E) y ⊆ K) :
     ‖j.value y - j.value x‖ ≤ ‖j.deriv‖ * ‖(y : E) - x‖ :=
   j.sub_eq_integral h ▸ norm_integral_segment_le h j.deriv fun z _ ↦ j.deriv.norm_coe_le_norm z
 
-/-- On a convex set, the value of a jet is Lipschitz with constant `‖D‖_∞`. -/
+/-- On a convex set, the value of a jet is Lipschitz with constant $`\|D\|_{\infty}`. -/
 theorem lipschitzWith_value (j : C1Jet 𝕜 K V) (hK : Convex ℝ K) :
     LipschitzWith ‖j.deriv‖₊ j.value :=
   LipschitzWith.of_dist_le_mul fun y x ↦ by
     simpa [dist_eq_norm, Subtype.dist_eq] using
       j.norm_value_sub_le (hK.segment_subset x.property y.property)
 
-/-- **The first-order Taylor bound along a segment.** If `‖D z - D x‖ ≤ C` at every point `z` of
-a segment `[x, y]` in `K`, then `‖f y - f x - D x (y - x)‖ ≤ C ‖y - x‖`. -/
+/-- *The first-order Taylor bound along a segment.* If $`\|D z - D x\| \le C` at every point $`z` of
+a segment $`[x, y]` in {lean}`K`, then $`\|f y - f x - D x (y - x)\| \le C \|y - x\|`. -/
 theorem norm_value_sub_sub_deriv_le [CompleteSpace V] (j : C1Jet 𝕜 K V) {x y : K}
     (h : segment ℝ (x : E) y ⊆ K) {C : ℝ}
     (hC : ∀ z : K, (z : E) ∈ segment ℝ (x : E) y → ‖j.deriv z - j.deriv x‖ ≤ C) :
@@ -439,10 +453,10 @@ theorem norm_value_sub_sub_deriv_le [CompleteSpace V] (j : C1Jet 𝕜 K V) {x y 
   simp only [ContinuousMap.coe_const, Function.const_apply, sub_apply] at hD
   exact hD
 
-/-! ### Jets and derivatives within `K` -/
+/-! ### Jets and derivatives within $`K` -/
 
-/-- On a convex set, the derivative component of a jet is the derivative within `K` of every
-function on `E` extending its value. -/
+/-- On a convex set, the derivative component of a jet is the derivative within {lean}`K` of every
+function on {lean}`E` extending its value. -/
 theorem hasFDerivWithinAt [CompleteSpace V] (j : C1Jet 𝕜 K V) (hK : Convex ℝ K) {g : E → V}
     (hg : ∀ x : K, g x = j.value x) (x : K) : HasFDerivWithinAt g (j.deriv x) K x := by
   refine .of_isLittleO <| Asymptotics.isLittleO_iff.2 fun ε hε ↦ ?_
@@ -457,7 +471,8 @@ theorem hasFDerivWithinAt [CompleteSpace V] (j : C1Jet 𝕜 K V) (hK : Convex �
   rw [Subtype.dist_eq, dist_eq_norm]
   exact (norm_sub_le_of_mem_segment hz).trans_lt (mem_ball_iff_norm.1 hy.2)
 
-/-- On a convex set, every function on `E` extending the value of a jet is `C¹` on `K`. -/
+/-- On a convex set, every function on {lean}`E` extending the value of a jet is $`C^1` on
+{lean}`K`. -/
 theorem contDiffOn [CompleteSpace V] (j : C1Jet 𝕜 K V) (hK : Convex ℝ K) {g : E → V}
     (hg : ∀ x : K, g x = j.value x) : ContDiffOn ℝ 1 g K := by
   classical
@@ -474,7 +489,7 @@ theorem contDiffOn [CompleteSpace V] (j : C1Jet 𝕜 K V) (hK : Convex ℝ K) {g
   simpa using h
 
 /-- On a convex set with unique within-derivatives, the derivative component of a jet is the
-derivative within `K` of every function on `E` extending its value. -/
+derivative within {lean}`K` of every function on {lean}`E` extending its value. -/
 theorem fderivWithin_eq [CompleteSpace V] (j : C1Jet 𝕜 K V) (hK : Convex ℝ K)
     (hKu : UniqueDiffOn ℝ K) {g : E → V} (hg : ∀ x : K, g x = j.value x) (x : K) :
     fderivWithin ℝ g K x = j.deriv x :=
@@ -490,7 +505,8 @@ theorem ext_value [CompleteSpace V] (hK : Convex ℝ K) (hKu : UniqueDiffOn ℝ 
   rw [← j.fderivWithin_eq hK hKu hg, ← j'.fderivWithin_eq hK hKu (fun y ↦ (hg y).trans (by rw [h]))]
 
 /-- A continuous value and derivative form a jet if an extension of the value has that
-within-derivative at every point of `K`. No convexity or uniqueness of derivatives is needed. -/
+within-derivative at every point of {lean}`K`. No convexity or uniqueness of derivatives is needed.
+-/
 def ofHasFDerivWithinAt [CompleteSpace V] (f : C(K, V)) (D : C(K, E →L[ℝ] V))
     {g : E → V} (hg : ∀ x : K, g x = f x)
     (hD : ∀ x : K, HasFDerivWithinAt g (D x) K x) : C1Jet 𝕜 K V :=
@@ -525,8 +541,8 @@ theorem deriv_ofHasFDerivWithinAt [CompleteSpace V] (f : C(K, V))
   (rfl)
 
 variable (𝕜) in
-/-- The jet `(f, fderivWithin ℝ f K)` of a function that is `C¹` on a set `K` with unique
-within-derivatives. -/
+/-- The jet {lean}`(f, fderivWithin ℝ f K)` of a function that is $`C^1` on a set {lean}`K` with
+unique within-derivatives. -/
 def ofContDiffOn [CompleteSpace V] (hKu : UniqueDiffOn ℝ K) {f : E → V}
     (hf : ContDiffOn ℝ 1 f K) : C1Jet 𝕜 K V :=
   ofHasFDerivWithinAt ⟨K.domRestrict f, hf.continuousOn.domRestrict⟩
@@ -545,7 +561,7 @@ theorem deriv_ofContDiffOn_apply [CompleteSpace V] (hKu : UniqueDiffOn ℝ K) {f
   (rfl)
 
 /-- On a convex set with unique within-derivatives, every jet is the jet of a function that is
-`C¹` on `K`: of any extension of its value. -/
+$`C^1` on {lean}`K`: of any extension of its value. -/
 theorem ofContDiffOn_eq [CompleteSpace V] (j : C1Jet 𝕜 K V) (hK : Convex ℝ K)
     (hKu : UniqueDiffOn ℝ K) {g : E → V} (hg : ∀ x : K, g x = j.value x) :
     ofContDiffOn 𝕜 hKu (j.contDiffOn hK hg) = j :=

@@ -16,50 +16,56 @@ import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Decomposition
 import TauCeti.LinearAlgebra.SesquilinearForm.NumericalQuotient.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredholm alternative in dual systems
 
-A *dual system* is a nondegenerate bilinear pairing `P : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜` between two normed
-spaces, and operators `A` on `X` and `B` on `Y` are *adjoint* for it when
-`P (A x) y = P x (B y)` for all `x` and `y`. The pairing need not be continuous. For compact
-adjoint operators, Riesz's theory of `1 - A` and `1 - B` combines with the pairing into Fredholm's
-three theorems:
+A _dual system_ is a nondegenerate bilinear pairing $`P`, a map $`X \to (Y \to \Bbbk)` that is
+$`\Bbbk`-linear in each argument between two normed spaces, and operators $`A` on $`X` and $`B` on
+$`Y` are _adjoint_ for it when $`P(A(x), y) = P(x, B(y))` for all $`x` and $`y`. The pairing need
+not be continuous. For compact adjoint operators, Riesz's theory of $`1 - A` and $`1 - B` combines
+with the pairing into Fredholm's three theorems:
 
-* the nullspaces of `1 - A` and `1 - B` are finite dimensional of the same dimension;
-* `φ - A φ = f` is solvable exactly when `P f ψ = 0` for every solution of `ψ = B ψ`, and
-  symmetrically;
-* injectivity and surjectivity of `1 - A` and of `1 - B` are four equivalent properties.
+* the nullspaces of $`1 - A` and $`1 - B` are finite dimensional of the same dimension;
+* $`\varphi - A \varphi = f` is solvable exactly when $`P f \psi = 0` for every solution of
+  $`\psi = B \psi`, and symmetrically;
+* injectivity and surjectivity of $`1 - A` and of $`1 - B` are four equivalent properties.
 
 The spaces need not be complete. Over a complete nontrivially normed field, the stable Riesz
-splitting identifies the dimensions of the kernel and cokernel of `1 - A`. Its induced map on
-the cokernel gives the decomposition `x - A x + ρ (ι φ) = b`
-(`IsCompactOperator.exists_sub_add_eq`). Pairing this decomposition against the fixed points of
-`B` gives the dimension comparison and the solvability criterion. No continuity of the pairing
+splitting identifies the dimensions of the kernel and cokernel of $`1 - A`. Its induced map on the
+cokernel gives the decomposition $`x - A(x) + \rho(\iota(\varphi)) = b`
+({name}`IsCompactOperator.exists_sub_add_eq`). Pairing this decomposition against the fixed points
+of $`B` gives the dimension comparison and the solvability criterion. No continuity of the pairing
 is needed. The four equivalent conditions need no completeness of the scalar field either.
 
 ## Main results
 
-* `LinearMap.SeparatingRight.finiteDimensional_ker_one_sub_of_adjoint`: the nullspace of `1 - B` is
-  finite dimensional when `B` is adjoint to a compact `A`, even if `B` is not compact.
-* `LinearMap.SeparatingRight.finrank_ker_one_sub_le`: the nullspace of `1 - B` has at most the
-  dimension of that of `1 - A`.
-* `LinearMap.finrank_ker_one_sub_eq`: Fredholm's first theorem.
-* `LinearMap.Nondegenerate.exists_sub_eq_iff_pairing`,
-  `LinearMap.exists_fredholm_solution_iff_pairing`: Fredholm's second theorem.
-* `LinearMap.tfae_injective_surjective_one_sub`: the Fredholm alternative.
-* `LinearMap.finrank_ker_one_sub_eq_of_ker_le`, `LinearMap.exists_sub_eq_iff_pairing_of_ker_le`:
-  Fredholm's first and second theorems for a degenerate pairing with closed radicals, when `A`
-  and `B` vanish on the radicals. The proof passes to the nondegenerate pairing
-  `TauCeti.numericalPairing` induced on the quotients by the radicals.
+* {forward}`LinearMap.SeparatingRight.finiteDimensional_ker_one_sub_of_adjoint`: the nullspace of
+  $`1 - B` is finite dimensional when $`B` is adjoint to a compact $`A`, even if $`B` is not
+  compact.
+* {forward}`LinearMap.SeparatingRight.finrank_ker_one_sub_le`: the nullspace of $`1 - B` has at most
+  the dimension of that of $`1 - A`.
+* {forward}`LinearMap.finrank_ker_one_sub_eq`: Fredholm's first theorem.
+* {forward}`LinearMap.Nondegenerate.exists_sub_eq_iff_pairing`,
+  {forward}`LinearMap.exists_fredholm_solution_iff_pairing`: Fredholm's second theorem.
+* {forward}`LinearMap.tfae_injective_surjective_one_sub`: the Fredholm alternative.
+* {forward}`LinearMap.finrank_ker_one_sub_eq_of_ker_le`,
+  {forward}`LinearMap.exists_sub_eq_iff_pairing_of_ker_le`: Fredholm's first and second theorems for
+  a degenerate pairing with closed radicals, when $`A` and $`B` vanish on the radicals. The proof
+  passes to the nondegenerate pairing {name}`TauCeti.numericalPairing` induced on the quotients by
+  the radicals.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, Definitions 4.1, 4.2 and 4.5,
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, Definitions 4.1, 4.2 and 4.5,
   pp. 45–46, Lemma 4.14, p. 52, and Theorems 4.15–4.17, pp. 53–55.
 
-The solvability criterion is adapted from `exists_fredholm_solution_iff_pairing` in
-`NASC/IntegralEquations/Fredholm.lean` of the lean-NASC project
+The solvability criterion is adapted from
+{forward (full := LinearMap.exists_fredholm_solution_iff_pairing)}`exists_fredholm_solution_iff_pairing`
+in the file NASC/IntegralEquations/Fredholm.lean of the lean-NASC project
 (https://github.com/bjbraams/lean-NASC), which proves it on Banach spaces from the index-zero
 theorem; here the stable Riesz splitting removes completeness of the spaces.
 -/
@@ -70,10 +76,10 @@ open Module
 
 namespace LinearMap
 
-/-- **The nullspace of `1 - B` is finite dimensional** for `B` adjoint to a compact `A` with
-respect to a pairing that separates the points of `Y`; `Y` needs no topology and `B` is algebraic.
-The pairing embeds the nullspace of `1 - B` into the annihilator of the range of `1 - A`, which is
-the dual of the finite-dimensional quotient by that range. -/
+/-- *The nullspace of $`1 - B` is finite dimensional* for {lean}`B` adjoint to a compact {lean}`A`
+with respect to a pairing that separates the points of {lean}`Y`; {lean}`Y` needs no topology and
+{lean}`B` is algebraic. The pairing embeds the nullspace of $`1 - B` into the annihilator of the
+range of $`1 - A`, which is the dual of the finite-dimensional quotient by that range. -/
 theorem SeparatingRight.finiteDimensional_ker_one_sub_of_adjoint {𝕜 X Y : Type*}
     [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] [AddCommGroup Y]
@@ -108,12 +114,13 @@ variable {𝕜 X Y : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 variable {P : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜} {A : X →L[𝕜] X} {B : Y →ₗ[𝕜] Y}
 
-/-- **Pairing the finite-rank modification against the fixed points of `B`.** Let `A` be compact,
-`B` adjoint to `A` for a pairing that separates the points of `Y`, and `ι` an injective linear map
-from the nullspace of `1 - A` to the dual of the nullspace of `1 - B`. Then there is a linear map
-`ρ` realising each functional on the nullspace of `1 - B` as a pairing, and every `b` is
-`x - A x + ρ (ι φ)` for some `x` and some fixed point `φ` of `A`, where `ι φ` is the pairing of `b`
-against the nullspace of `1 - B`. -/
+/-- *Pairing the finite-rank modification against the fixed points of {lean}`B`.* Let {lean}`A` be
+compact, {lean}`B` adjoint to {lean}`A` for a pairing that separates the points of {lean}`Y`, and
+{lean}`ι` an injective linear map from the nullspace of $`1 - A` to the dual of the nullspace of
+$`1 - B`. Then there is a linear map $`\rho` realising each functional on the nullspace of $`1 - B`
+as a pairing, and every $`b` is $`x - A(x) + \rho(\iota(\varphi))` for some $`x` and some fixed
+point $`\varphi` of {lean}`A`, where $`\iota \varphi` is the pairing of $`b` against the nullspace
+of $`1 - B`. -/
 private theorem exists_sub_add_eq_of_injective (hP : P.SeparatingRight)
     (hA : IsCompactOperator A)
     (hAB : ∀ x y, P (A x) y = P x (B y))
@@ -136,8 +143,8 @@ private theorem exists_sub_add_eq_of_injective (hP : P.SeparatingRight)
   have h := LinearMap.congr_fun (congrArg β hx) v
   rwa [map_add, hβ, zero_add, hβρ] at h
 
-/-- **The nullspace of `1 - B` is no larger than that of `1 - A`**, for `A` compact, `B` adjoint
-to `A`, and a pairing that separates the points of `Y`. -/
+/-- *The nullspace of $`1 - B` is no larger than that of $`1 - A`*, for {lean}`A` compact, {lean}`B`
+adjoint to {lean}`A`, and a pairing that separates the points of {lean}`Y`. -/
 theorem SeparatingRight.finrank_ker_one_sub_le (hP : P.SeparatingRight) (hA : IsCompactOperator A)
     (hAB : ∀ x y, P (A x) y = P x (B y)) :
     finrank 𝕜 (LinearMap.ker (1 - B)) ≤
@@ -166,9 +173,9 @@ variable {𝕜 X Y : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 variable {P : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜} {A : X →L[𝕜] X} {B : Y →L[𝕜] Y}
 
-/-- **Fredholm's first theorem.** For compact operators `A` and `B` adjoint in a nondegenerate
-dual system, the nullspaces of `1 - A` and `1 - B` are finite dimensional of the same
-dimension. The spaces need not be complete and the pairing need not be continuous. -/
+/-- *Fredholm's first theorem.* For compact operators {lean}`A` and {lean}`B` adjoint in a
+nondegenerate dual system, the nullspaces of $`1 - A` and $`1 - B` are finite dimensional of the
+same dimension. The spaces need not be complete and the pairing need not be continuous. -/
 theorem finrank_ker_one_sub_eq (P : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜) (hP : P.Nondegenerate)
     {A : X →L[𝕜] X} {B : Y →L[𝕜] Y} (hA : IsCompactOperator A) (hB : IsCompactOperator B)
     (hAB : ∀ x y, P (A x) y = P x (B y)) :
@@ -181,9 +188,9 @@ theorem finrank_ker_one_sub_eq (P : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜) (hP : P.
   exact SeparatingRight.finrank_ker_one_sub_le (P := P.flip) (B := (A : X →ₗ[𝕜] X))
     (LinearMap.flip_separatingRight.mpr hP.1) hB fun y x ↦ (hAB x y).symm
 
-/-- **Fredholm's second theorem**, one half: for compact operators `A` and `B` adjoint in a
-nondegenerate dual system, `φ - A φ = f` is solvable exactly when `P f ψ = 0` for every fixed
-point `ψ` of `B`. -/
+/-- *Fredholm's second theorem*, one half: for compact operators {lean}`A` and {lean}`B` adjoint in
+a nondegenerate dual system, $`\varphi - A \varphi = f` is solvable exactly when $`P f \psi = 0` for
+every fixed point $`\psi` of {lean}`B`. -/
 theorem Nondegenerate.exists_sub_eq_iff_pairing (hP : P.Nondegenerate) (hA : IsCompactOperator A)
     (hB : IsCompactOperator B) (hAB : ∀ x y, P (A x) y = P x (B y)) (f : X) :
     (∃ φ, φ - A φ = f) ↔ ∀ ψ, B ψ = ψ → P f ψ = 0 := by
@@ -204,9 +211,9 @@ theorem Nondegenerate.exists_sub_eq_iff_pairing (hP : P.Nondegenerate) (hA : IsC
   refine ⟨x, ?_⟩
   simpa only [hφ0, map_zero, add_zero] using hx
 
-/-- **Fredholm's second theorem.** For compact operators `A` and `B` adjoint in a nondegenerate
-dual system, the range of `1 - A` is the annihilator of the nullspace of `1 - B`, and the range
-of `1 - B` is the annihilator of the nullspace of `1 - A`. -/
+/-- *Fredholm's second theorem.* For compact operators {lean}`A` and {lean}`B` adjoint in a
+nondegenerate dual system, the range of $`1 - A` is the annihilator of the nullspace of $`1 - B`,
+and the range of $`1 - B` is the annihilator of the nullspace of $`1 - A`. -/
 theorem exists_fredholm_solution_iff_pairing (P : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜) (hP : P.Nondegenerate)
     {A : X →L[𝕜] X} {B : Y →L[𝕜] Y} (hA : IsCompactOperator A) (hB : IsCompactOperator B)
     (hAB : ∀ x y, P (A x) y = P x (B y)) :
@@ -217,9 +224,9 @@ theorem exists_fredholm_solution_iff_pairing (P : X →ₗ[𝕜] Y →ₗ[𝕜] 
       LinearMap.flip_separatingRight.mpr hP.1⟩ hB hA fun y x ↦ (hAB x y).symm⟩
 
 omit [CompleteSpace 𝕜] in
-/-- **The Fredholm alternative.** For compact operators `A` and `B` adjoint in a nondegenerate
-dual system, injectivity of `1 - A`, surjectivity of `1 - A`, injectivity of `1 - B` and
-surjectivity of `1 - B` are equivalent. -/
+/-- *The Fredholm alternative.* For compact operators {lean}`A` and {lean}`B` adjoint in a
+nondegenerate dual system, injectivity of $`1 - A`, surjectivity of $`1 - A`, injectivity of
+$`1 - B` and surjectivity of $`1 - B` are equivalent. -/
 theorem tfae_injective_surjective_one_sub (P : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜) (hP : P.Nondegenerate)
     {A : X →L[𝕜] X} {B : Y →L[𝕜] Y} (hA : IsCompactOperator A) (hB : IsCompactOperator B)
     (hAB : ∀ x y, P (A x) y = P x (B y)) :
@@ -239,32 +246,33 @@ section Degenerate
 
 /-! ### Degenerate pairings
 
-A degenerate pairing `P` induces a nondegenerate pairing between the quotients of `X` and `Y` by
-its left and right radicals `ker P` and `ker P.flip`. When `A` and `B` vanish on these radicals,
-they descend to compact adjoint operators of the quotient dual system, and the fixed points of
-`A` and of its descent correspond through the quotient map. So Fredholm's first and second
-theorems hold for the degenerate pairing as well. This is the case of the pairing
-`∫ φ ψ dμ` of continuous functions, which is degenerate when `μ` does not charge every open set,
-and of integral operators, which only see the values of a function `μ`-almost everywhere. -/
+A degenerate pairing $`P` induces a nondegenerate pairing between the quotients of $`X` and $`Y` by
+its left and right radicals $`\ker P` and the kernel of the flip ({name}`LinearMap.flip`) of $`P`.
+When $`A` and $`B` vanish on these radicals, they descend to compact adjoint operators of the
+quotient dual system, and the fixed points of $`A` and of its descent correspond through the
+quotient map. So Fredholm's first and second theorems hold for the degenerate pairing as well. This
+is the case of the pairing $`\int \varphi \psi \, d\mu` of continuous functions, which is degenerate
+when $`\mu` does not charge every open set, and of integral operators, which only see the values of
+a function $`\mu`-almost everywhere. -/
 
 section Quotient
 
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   {N : Submodule 𝕜 X} {A : X →L[𝕜] X} {A' : X ⧸ N →L[𝕜] X ⧸ N}
 
-/-- The fixed points of `T` are the nullspace of `1 - T`. -/
+/-- The fixed points of {lean}`T` are the nullspace of $`1 - T`. -/
 private theorem mem_ker_one_sub_iff {M : Type*} [AddCommGroup M] [Module 𝕜 M] [TopologicalSpace M]
     [IsTopologicalAddGroup M] {T : M →L[𝕜] M} {x : M} :
     x ∈ ker ((1 - T : M →L[𝕜] M) : M →ₗ[𝕜] M) ↔ T x = x := by
   simpa [sub_eq_zero] using eq_comm
 
-/-- A fixed point of `A` in a submodule on which `A` vanishes is `0`. -/
+/-- A fixed point of {lean}`A` in a submodule on which {lean}`A` vanishes is $`0`. -/
 private theorem eq_zero_of_mem_of_apply_eq (hN : ∀ x ∈ N, A x = 0) {x : X} (hx : A x = x)
     (hxN : x ∈ N) : x = 0 :=
   hx ▸ hN x hxN
 
-/-- Every fixed point of the operator `A'` induced by `A` on `X ⧸ N` is the class of a fixed point
-of `A`, when `A` vanishes on `N`. -/
+/-- Every fixed point of the operator {lean}`A'` induced by {lean}`A` on $`X / N` is the class of a
+fixed point of {lean}`A`, when {lean}`A` vanishes on {lean}`N`. -/
 private theorem exists_apply_eq_mk_eq (hN : ∀ x ∈ N, A x = 0)
     (hA' : ∀ x, A' (Submodule.Quotient.mk x) = Submodule.Quotient.mk (A x)) {ξ : X ⧸ N}
     (hξ : A' ξ = ξ) : ∃ x, A x = x ∧ Submodule.Quotient.mk x = ξ := by
@@ -275,9 +283,9 @@ private theorem exists_apply_eq_mk_eq (hN : ∀ x ∈ N, A x = 0)
   rw [map_sub, sub_eq_zero] at hy
   exact ⟨A y, hy, hξ⟩
 
-/-- The nullspaces of `1 - A` and of `1 - A'`, for the operator `A'` induced by `A` on `X ⧸ N`,
-have the same dimension when `A` vanishes on `N`: the quotient map is a bijection between the
-fixed points. -/
+/-- The nullspaces of $`1 - A` and of $`1 - A'`, for the operator {lean}`A'` induced by {lean}`A` on
+$`X / N`, have the same dimension when {lean}`A` vanishes on {lean}`N`: the quotient map is a
+bijection between the fixed points. -/
 private theorem finrank_ker_one_sub_eq_quotient (hN : ∀ x ∈ N, A x = 0)
     (hA' : ∀ x, A' (Submodule.Quotient.mk x) = Submodule.Quotient.mk (A x)) :
     finrank 𝕜 (ker ((1 - A : X →L[𝕜] X) : X →ₗ[𝕜] X)) =
@@ -294,8 +302,8 @@ private theorem finrank_ker_one_sub_eq_quotient (hN : ∀ x ∈ N, A x = 0)
     exact ⟨⟨x, mem_ker_one_sub_iff.2 hx⟩, Subtype.ext ((LinearMap.coe_restrict_apply _ _).trans
       hxξ)⟩
 
-/-- `φ - A φ = f` is solvable exactly when `ξ - A' ξ = [f]` is solvable in `X ⧸ N`, for the
-operator `A'` induced by `A`, when `A` vanishes on `N`. -/
+/-- $`\varphi - A \varphi = f` is solvable exactly when $`\xi - A' \xi = [f]` is solvable in
+$`X / N`, for the operator {lean}`A'` induced by {lean}`A`, when {lean}`A` vanishes on {lean}`N`. -/
 private theorem exists_sub_eq_iff_quotient (hN : ∀ x ∈ N, A x = 0)
     (hA' : ∀ x, A' (Submodule.Quotient.mk x) = Submodule.Quotient.mk (A x)) (f : X) :
     (∃ φ, φ - A φ = f) ↔ ∃ ξ, ξ - A' ξ = Submodule.Quotient.mk f := by
@@ -308,7 +316,7 @@ private theorem exists_sub_eq_iff_quotient (hN : ∀ x ∈ N, A x = 0)
   rw [map_add, hN _ hξ]
   abel
 
-/-- The operator induced by `A` on the quotient by a submodule on which `A` vanishes. -/
+/-- The operator induced by $`A` on the quotient by a submodule on which $`A` vanishes. -/
 private noncomputable def quotientOp {M : Type*} [AddCommGroup M] [Module 𝕜 M]
     [TopologicalSpace M]
     (N : Submodule 𝕜 M) (T : M →L[𝕜] M) (h : N ≤ ker (T : M →ₗ[𝕜] M)) : M ⧸ N →L[𝕜] M ⧸ N :=
@@ -330,9 +338,10 @@ variable {𝕜 X Y : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {P : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜} {A : X →L[𝕜] X} {B : Y →L[𝕜] Y}
 
 omit [CompleteSpace 𝕜] in
-/-- **The quotient dual system.** Operators `A` and `B` adjoint for `P` and vanishing on its
-radicals descend to operators adjoint for the numerical pairing `TauCeti.numericalPairing P`
-induced on the quotients by the radicals, compact when `A` and `B` are. -/
+/-- *The quotient dual system.* Operators {lean}`A` and {lean}`B` adjoint for {lean}`P` and
+vanishing on its radicals descend to operators adjoint for the numerical pairing
+{lean}`TauCeti.numericalPairing P` induced on the quotients by the radicals, compact when {lean}`A`
+and {lean}`B` are. -/
 private theorem quotient_dualSystem (hA : IsCompactOperator A) (hB : IsCompactOperator B)
     (hAP : TauCeti.leftRadical P ≤ ker (A : X →ₗ[𝕜] X))
     (hBP : TauCeti.rightRadical P ≤ ker (B : Y →ₗ[𝕜] Y))
@@ -348,9 +357,10 @@ private theorem quotient_dualSystem (hA : IsCompactOperator A) (hB : IsCompactOp
   induction η using Submodule.Quotient.induction_on with | H y => ?_
   simp only [quotientOp_mk, TauCeti.numericalPairing_quotient_mk, hAB]
 
-/-- **Fredholm's first theorem for a degenerate pairing.** Let `A` and `B` be compact operators
-adjoint for a pairing `P` with closed left and right radicals, and let `A` and `B` vanish on these
-radicals. Then the nullspaces of `1 - A` and `1 - B` have the same dimension. -/
+/-- *Fredholm's first theorem for a degenerate pairing.* Let {lean}`A` and {lean}`B` be compact
+operators adjoint for a pairing {lean}`P` with closed left and right radicals, and let {lean}`A` and
+{lean}`B` vanish on these radicals. Then the nullspaces of $`1 - A` and $`1 - B` have the same
+dimension. -/
 theorem finrank_ker_one_sub_eq_of_ker_le (hPX : IsClosed (ker P : Set X))
     (hPY : IsClosed (ker P.flip : Set Y)) (hA : IsCompactOperator A) (hB : IsCompactOperator B)
     (hAP : ker P ≤ ker (A : X →ₗ[𝕜] X)) (hBP : ker P.flip ≤ ker (B : Y →ₗ[𝕜] Y))
@@ -367,10 +377,10 @@ theorem finrank_ker_one_sub_eq_of_ker_le (hPX : IsClosed (ker P : Set X))
     finrank_ker_one_sub_eq_quotient (fun y hy ↦ hBP hy) (quotientOp_mk hBP)]
   exact (finrank_ker_one_sub_eq _ (TauCeti.numericalPairing_nondegenerate P) hA' hB' hAB').2.2
 
-/-- **Fredholm's second theorem for a degenerate pairing.** Let `A` and `B` be compact operators
-adjoint for a pairing `P` with closed left and right radicals, and let `A` and `B` vanish on these
-radicals. Then `φ - A φ = f` is solvable exactly when `P f ψ = 0` for every fixed point `ψ` of
-`B`. -/
+/-- *Fredholm's second theorem for a degenerate pairing.* Let {lean}`A` and {lean}`B` be compact
+operators adjoint for a pairing {lean}`P` with closed left and right radicals, and let {lean}`A` and
+{lean}`B` vanish on these radicals. Then $`\varphi - A \varphi = f` is solvable exactly when
+$`P f \psi = 0` for every fixed point $`\psi` of {lean}`B`. -/
 theorem exists_sub_eq_iff_pairing_of_ker_le (hPX : IsClosed (ker P : Set X))
     (hPY : IsClosed (ker P.flip : Set Y)) (hA : IsCompactOperator A) (hB : IsCompactOperator B)
     (hAP : ker P ≤ ker (A : X →ₗ[𝕜] X)) (hBP : ker P.flip ≤ ker (B : Y →ₗ[𝕜] Y))

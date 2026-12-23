@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Green.Polygonal.Circulation
 import Mathlib.Analysis.Convex.Measure
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Gluing
 
+set_option doc.verso true
+
 /-!
 # Winding-weighted Green for polygonal cycles
 
@@ -18,7 +20,7 @@ Every finite polygonal subdivision gives a triangle fan about any chosen center.
 triangle Green identities sum because the radial path generators cancel. The signed indicator
 formula for the winding weight identifies this sum with the winding-weighted area integral.
 Both integrabilities are proved, including for self-intersections, repeated vertices, and
-degenerate or overlapping fan triangles. The fields are `C¹` on the whole plane.
+degenerate or overlapping fan triangles. The fields are $`C^1` on the whole plane.
 -/
 
 public section
@@ -86,7 +88,7 @@ theorem green_polygon_of_subdivision {γ : ℝ → ℂ} {a b : ℝ} {N : ℕ}
   exact integral_circulationFun_eq_polygon hs ha hb hsegments
     hP.continuous.continuousOn hQ.continuous.continuousOn
 
-/-- Winding-weighted Green for a closed raw polygonal curve and globally `C¹` fields.
+/-- Winding-weighted Green for a closed raw polygonal curve and globally $`C^1` fields.
 The boundary integrand and winding-weighted curl are integrable, and their integrals agree. -/
 theorem green_polygonal {γ : ℝ → ℂ} {a b : ℝ}
     (hpoly : IsPolygonalOnInterval γ a b)
@@ -99,7 +101,7 @@ theorem green_polygonal {γ : ℝ → ℂ} {a b : ℝ}
   exact green_polygon_of_subdivision hs ha hb hsegments hclosed hP hQ
 
 /-- Green's theorem for a finite real-weighted family of closed polygonal curves and globally
-`C¹` fields. -/
+$`C^1` fields. -/
 theorem green_polygonal_sum {ι : Type*} {s : Finset ι} {γ : ι → ℝ → ℂ} {a b : ι → ℝ} {w : ι → ℝ}
     {P Q : ℂ → ℝ} (hpoly : ∀ i ∈ s, IsPolygonalOnInterval (γ i) (a i) (b i))
     (hclosed : ∀ i ∈ s, γ i (a i) = γ i (b i)) (hP : ContDiff ℝ 1 P) (hQ : ContDiff ℝ 1 Q) :

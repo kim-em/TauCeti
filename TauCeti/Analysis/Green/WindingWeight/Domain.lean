@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Green.WindingWeight.Basic
 import TauCeti.Analysis.Green.WindingWeight.FiniteSum
 
+set_option doc.verso true
+
 /-!
 # Winding weights on a field domain
 

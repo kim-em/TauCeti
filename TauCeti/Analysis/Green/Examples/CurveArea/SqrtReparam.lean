@@ -10,12 +10,14 @@ public import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Reparam
 public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Rpow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+set_option doc.verso true
+
 /-!
 # A circle traversed with unbounded speed
 
-The parameter `2π √t` is absolutely continuous on `[0,1]`, with integrable derivative singular
-at zero. The resulting unit circle has the same circulation and winding number as the smooth
-circle, even though its speed has no finite bound.
+The parameter $`2\pi \sqrt{t}` is absolutely continuous on $`[0,1]`, with integrable derivative
+singular at zero. The resulting unit circle has the same circulation and winding number as the
+smooth circle, even though its speed has no finite bound.
 -/
 
 public section
@@ -67,7 +69,7 @@ theorem absolutelyContinuous_sqrtCircle : AbsolutelyContinuousOnInterval sqrtCir
     have hs : Real.sqrt t ≤ 1 := (Real.sqrt_le_one).mpr ht.2
     simpa only [sqrtAngle, mul_one] using mul_le_mul_of_nonneg_left hs Real.two_pi_pos.le
 
-/-- The square-root circle retains the actual circulation value `π`. -/
+/-- The square-root circle retains the actual circulation value $`\pi`. -/
 theorem integral_circulationFun_area_sqrtCircle :
     (∫ t in (0 : ℝ)..1, circulationFun areaP areaQ sqrtCircle t) = Real.pi := by
   have ha : sqrtAngle 0 = 0 := by simp [sqrtAngle]
@@ -127,7 +129,7 @@ theorem windingWeight_sqrtCircle (z : ℂ) :
       (by simpa [Complex.image_circleMap_uIcc] using hz)]
     exact windingWeight_circleMap zero_lt_one z
 
-/-- Away from zero the actual speed is `π/√t`. -/
+/-- Away from zero the actual speed is $`\pi/\sqrt{t}`. -/
 theorem norm_deriv_sqrtCircle {t : ℝ} (ht : 0 < t) :
     ‖deriv sqrtCircle t‖ = Real.pi / Real.sqrt t := by
   have hθ : HasDerivAt sqrtAngle (2 * Real.pi * (1 / (2 * Real.sqrt t))) t :=

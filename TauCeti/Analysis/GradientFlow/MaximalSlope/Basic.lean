@@ -12,70 +12,76 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import TauCeti.Analysis.GradientFlow.UpperGradient
 public import TauCeti.MeasureTheory.Function.CurveAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves of maximal slope
 
-Let `φ : X → EReal` be an energy on a metric space with an upper gradient `g : X → [0, ∞]`, and let
-`p, q` be conjugate exponents. Along every absolutely continuous curve `u`, the energy can drop by
-at most the *dissipation*
+Let $`\varphi : X \to \operatorname{EReal}` be an energy on a metric space with an upper gradient
+$`g : X \to [0, \infty]`, and let $`p, q` be conjugate exponents. Along every absolutely continuous
+curve $`u`, the energy can drop by at most the _dissipation_
 
-`(1/p) ∫_s^t |u'|(r) ^ p dr + (1/q) ∫_s^t g (u r) ^ q dr`,
+$`\frac{1}{p} \int_s^t |u'|(r)^p \, dr + \frac{1}{q} \int_s^t g(u(r))^q \, dr`,
 
-since `g` controls the rate of change of `φ ∘ u` by `g (u r) |u'|(r)`, and Young's inequality
-bounds this product by the integrand above. A *`p`-curve of maximal slope* is a curve along which
-the energy is finite and which, for all times `s ≤ t`, is absolutely continuous on `[s, t]` and
-drops in energy by at least the dissipation: the energy-dissipation inequality
+since $`g` controls the rate of change of $`\varphi \circ u` by $`g(u(r)) \, |u'|(r)`, and Young's
+inequality bounds this product by the integrand above. A _$`p`-curve of maximal slope_ is a curve
+along which the energy is finite and which, for all times $`s \le t`, is absolutely continuous on
+$`[s, t]` and drops in energy by at least the dissipation: the energy-dissipation inequality
 
-`φ (u t) + (1/p) ∫_s^t |u'| ^ p + (1/q) ∫_s^t g (u r) ^ q ≤ φ (u s)`
+$`\varphi(u(t)) + \frac{1}{p} \int_s^t |u'|^p + \frac{1}{q} \int_s^t g(u(r))^q \le \varphi(u(s))`
 
-holds. These curves are the metric replacement for the solutions of the gradient
-flow `u' = -∇φ(u)` of a smooth energy on a Hilbert space, which are curves of maximal slope for the
-descending slope (`TauCeti.isCurveOfMaximalSlope_of_hasGradientAt`).
+holds. These curves are the metric replacement for the solutions of the gradient flow
+$`u' = -\nabla\varphi(u)` of a smooth energy on a Hilbert space, which are curves of maximal slope
+for the descending slope ({forward}`TauCeti.isCurveOfMaximalSlope_of_hasGradientAt`).
 
-When `g` is a strong upper gradient the two bounds meet. Along a curve of maximal slope the
-energy identity holds: the energy drops by exactly the dissipation. When moreover `g ∘ u` is
+When $`g` is a strong upper gradient the two bounds meet. Along a curve of maximal slope the
+energy identity holds: the energy drops by exactly the dissipation. When moreover $`g \circ u` is
 almost everywhere measurable, the metric speed and the upper gradient are related by
-`|u'| ^ p = g (u) ^ q` almost everywhere, and the energy drop is the `p`-action. Conversely, a curve
+$`|u'|^p = g (u)^q` almost everywhere, and the energy drop is the $`p`-action. Conversely, a curve
 absolutely continuous on a compact interval satisfying the energy-dissipation inequality between
 its endpoints, with the energy finite there, is a curve of maximal slope on the whole interval.
 
 ## Main definitions
 
-* `TauCeti.dissipation p q g u s t`: the dissipation `(1/p) A_p + (1/q) ∫ g (u r) ^ q` of the
-  curve `u` between `s` and `t`, where `A_p = TauCeti.curveAction p u s t`.
-* `TauCeti.IsCurveOfMaximalSlope p q φ g u I`: `u` is a `p`-curve of maximal slope for `φ` with
-  respect to `g` on the set of times `I`.
+* {forward}`TauCeti.dissipation` applied to $`p, q, g, u, s, t`: the dissipation
+  $`\frac{1}{p} A_p + \frac{1}{q} \int g(u(r))^q` of the curve $`u` between $`s` and $`t`, where
+  $`A_p` given by {name}`TauCeti.curveAction` applied to $`p, u, s, t`.
+* {forward}`TauCeti.IsCurveOfMaximalSlope` applied to $`p, q, \varphi, g, u, I`: $`u` is a
+  $`p`-curve of maximal slope for $`\varphi` with respect to $`g` on the set of times $`I`.
 
 ## Main results
 
-* `TauCeti.IsStrongUpperGradient.le_add_dissipation`: along every absolutely continuous curve the
-  energy drops by at most the dissipation.
-* `TauCeti.IsCurveOfMaximalSlope.apply_eq_add_dissipation`: the **energy identity**
-  `φ (u s) = φ (u t) + dissipation p q g u s t` for `s ≤ t`.
-* `TauCeti.IsCurveOfMaximalSlope.ae_metricDerivative_rpow_eq`: if `g ∘ u` is a.e.-measurable,
-  `|u'| ^ p = g (u) ^ q` almost everywhere, and
-  `TauCeti.IsCurveOfMaximalSlope.apply_eq_add_curveAction`: the energy drop is then the `p`-action.
-* `TauCeti.isCurveOfMaximalSlope_Icc_iff`: for a curve absolutely continuous on `[a, b]` it
-  suffices to check finiteness of the energy at `a` and `b` and the energy-dissipation inequality
-  between `a` and `b`.
-* `TauCeti.isCurveOfMaximalSlope_of_hasGradientAt`: on a Hilbert space, a `C¹` solution of
-  `u' = -∇f(u)` is a `2`-curve of maximal slope for the descending slope of `f`;
-  `TauCeti.isCurveOfMaximalSlope_exp_neg_smul` is the flow `t ↦ e⁻ᵗ x` of `‖x‖² / 2`.
+* {forward}`TauCeti.IsStrongUpperGradient.le_add_dissipation`: along every absolutely continuous
+  curve the energy drops by at most the dissipation.
+* {forward}`TauCeti.IsCurveOfMaximalSlope.apply_eq_add_dissipation`: the *energy identity*
+  $`\varphi(u(s)) = \varphi(u(t)) + \operatorname{dissipation}(p, q, g, u, s, t)` for $`s \le t`.
+* {forward}`TauCeti.IsCurveOfMaximalSlope.ae_metricDerivative_rpow_eq`: if $`g \circ u` is
+  a.e.-measurable, $`|u'|^p = g (u)^q` almost everywhere, and
+  {forward}`TauCeti.IsCurveOfMaximalSlope.apply_eq_add_curveAction`: the energy drop is then the
+  $`p`-action.
+* {forward}`TauCeti.isCurveOfMaximalSlope_Icc_iff`: for a curve absolutely continuous on $`[a, b]`
+  it suffices to check finiteness of the energy at $`a` and $`b` and the energy-dissipation
+  inequality between $`a` and $`b`.
+* {forward}`TauCeti.isCurveOfMaximalSlope_of_hasGradientAt`: on a Hilbert space, a $`C^1` solution
+  of $`u' = -\nabla f(u)` is a $`2`-curve of maximal slope for the descending slope of $`f`;
+  {forward}`TauCeti.isCurveOfMaximalSlope_exp_neg_smul` is the flow $`t \mapsto e^{-t} x` of
+  $`\|x\|^2 / 2`.
 
 ## Implementation notes
 
 Ambrosio–Gigli–Savaré define a curve of maximal slope on an open interval as a locally absolutely
-continuous curve such that `φ ∘ u` agrees almost everywhere with a nonincreasing function `ψ`
-satisfying `ψ' ≤ -(1/p) |u'| ^ p - (1/q) g (u) ^ q` almost everywhere. Here the integrated
-energy-dissipation inequality is required of `φ ∘ u` itself, on every pair of times of an
-arbitrary set `I` (so `I` may be closed, open or unbounded), together with absolute continuity of
-`u` between them. Since `φ` takes values in `EReal`, where this inequality holds trivially once
-`φ (u s) = ⊤` or `φ (u t) = ⊥`, the energy `φ ∘ u` is moreover required to be finite on `I`,
-as the real-valued `ψ` of Ambrosio–Gigli–Savaré is. Ruling out a modification of `φ ∘ u` on a
-null set is a genuine restriction only for weak upper gradients: for a strong upper gradient,
-Ambrosio–Gigli–Savaré show that `φ ∘ u` is locally absolutely continuous along their curves of
-maximal slope.
+continuous curve such that $`\varphi \circ u` agrees almost everywhere with a nonincreasing function
+$`\psi` satisfying $`\psi' \le -(1/p) |u'|^p - (1/q) g (u)^q` almost everywhere. Here the integrated
+energy-dissipation inequality is required of $`\varphi \circ u` itself, on every pair of times of an
+arbitrary set $`I` (so $`I` may be closed, open or unbounded), together with absolute continuity of
+$`u` between them. Since $`\varphi` takes values in {name}`EReal`, where this inequality holds
+trivially once $`\varphi(u(s)) = \top` or $`\varphi(u(t)) = \bot`, the energy $`\varphi \circ u` is
+moreover required to be finite on $`I`, as the real-valued $`\psi` of Ambrosio–Gigli–Savaré is.
+Ruling out a modification of $`\varphi \circ u` on a null set is a genuine restriction only for weak
+upper gradients: for a strong upper gradient, Ambrosio–Gigli–Savaré show that $`\varphi \circ u` is
+locally absolutely continuous along their curves of maximal slope.
 
 ## References
 
@@ -90,7 +96,8 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal NNReal Interval
 
-/-- For conjugate exponents `p, q`, splitting `a ∈ [0, ∞]` as `a / p + a / q` recovers `a`. -/
+/-- For conjugate exponents $`p, q`, splitting $`a \in [0, \infty]` as $`a / p + a / q` recovers
+{lean}`a`. -/
 theorem Real.HolderConjugate.div_add_div_ennreal {p q : ℝ} (hpq : p.HolderConjugate q)
     (a : ℝ≥0∞) : a / ENNReal.ofReal p + a / ENNReal.ofReal q = a := by
   rw [div_eq_mul_inv, div_eq_mul_inv, ← mul_add, hpq.inv_add_inv_ennreal, mul_one]
@@ -101,9 +108,10 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X] {p q : ℝ} {g : X → ℝ≥0∞} {u : ℝ → X}
 
-/-- The *dissipation* of a curve `u` between `s` and `t` for exponents `p, q` and an upper gradient
-`g`: `(1/p) ∫ |u'|(r) ^ p dr + (1/q) ∫ g (u r) ^ q dr` over the interval between `s` and `t`, with
-the first term the `p`-action `TauCeti.curveAction p u s t`. -/
+/-- The _dissipation_ of a curve {lean}`u` between {lean}`s` and {lean}`t` for exponents $`p, q` and
+an upper gradient {lean}`g`: $`\frac{1}{p} \int |u'|(r)^p \, dr + \frac{1}{q} \int g(u(r))^q \, dr`
+over the interval between {lean}`s` and {lean}`t`, with the first term the {lean}`p`-action
+{lean}`TauCeti.curveAction p u s t`. -/
 def dissipation (p q : ℝ) (g : X → ℝ≥0∞) (u : ℝ → X) (s t : ℝ) : ℝ≥0∞ :=
   curveAction p u s t / ENNReal.ofReal p + (∫⁻ r in Ι s t, g (u r) ^ q) / ENNReal.ofReal q
 
@@ -146,8 +154,8 @@ section PseudoMetricSpace
 variable {X : Type*} [PseudoMetricSpace X] {p q : ℝ} {φ : X → EReal} {g : X → ℝ≥0∞}
   {u : ℝ → X} {I J : Set ℝ} {s t a b : ℝ}
 
-/-- Along a curve absolutely continuous on `[s, t]`, the dissipation is the integral of
-`|u'| ^ p / p + g (u) ^ q / q`. -/
+/-- Along a curve absolutely continuous on $`[s, t]`, the dissipation is the integral of
+$`|u'|^p / p + g (u)^q / q`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.dissipation_eq_lintegral
     (hpq : p.HolderConjugate q) (hu : AbsolutelyContinuousOnInterval u s t) :
     dissipation p q g u s t = ∫⁻ r in Ι s t,
@@ -159,7 +167,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.dissipation_eq_lintegral
     lintegral_mul_const' _ _ (ENNReal.inv_ne_top.2 (ENNReal.ofReal_pos.2 hpq.symm.pos).ne'),
     dissipation_def, curveAction_def, div_eq_mul_inv, div_eq_mul_inv]
 
-/-- **Young's inequality along a curve**: the integral of `g (u r) |u'|(r)` is at most the
+/-- *Young's inequality along a curve*: the integral of $`g(u(r)) \, |u'|(r)` is at most the
 dissipation. -/
 theorem _root_.AbsolutelyContinuousOnInterval.lintegral_mul_metricDerivative_le_dissipation
     (hpq : p.HolderConjugate q) (hu : AbsolutelyContinuousOnInterval u s t) :
@@ -167,8 +175,8 @@ theorem _root_.AbsolutelyContinuousOnInterval.lintegral_mul_metricDerivative_le_
   rw [hu.dissipation_eq_lintegral hpq]
   exact lintegral_mono fun r ↦ (mul_comm _ _).trans_le (ENNReal.young_inequality _ _ hpq)
 
-/-- Along an absolutely continuous curve, an energy with strong upper gradient `g` drops by at most
-the dissipation: `φ (u s) ≤ φ (u t) + dissipation p q g u s t`. -/
+/-- Along an absolutely continuous curve, an energy with strong upper gradient {lean}`g` drops by at
+most the dissipation: {lean}`φ (u s) ≤ φ (u t) + dissipation p q g u s t`. -/
 theorem IsStrongUpperGradient.le_add_dissipation (hg : IsStrongUpperGradient φ g)
     (hpq : p.HolderConjugate q) (hu : AbsolutelyContinuousOnInterval u s t) :
     φ (u s) ≤ φ (u t) + dissipation p q g u s t :=
@@ -176,11 +184,12 @@ theorem IsStrongUpperGradient.le_add_dissipation (hg : IsStrongUpperGradient φ 
     (EReal.coe_ennreal_le_coe_ennreal_iff.2 (hu.lintegral_mul_metricDerivative_le_dissipation hpq))
     _
 
-/-- `u` is a *`p`-curve of maximal slope* for the energy `φ` with respect to the upper gradient `g`
-on the set of times `I` if the energy `φ (u s)` is finite for every `s ∈ I`, and for all `s ≤ t`
-in `I` the curve is absolutely continuous on `[s, t]` and satisfies the energy-dissipation
-inequality `φ (u t) + (1/p) ∫_s^t |u'| ^ p + (1/q) ∫_s^t g (u r) ^ q ≤ φ (u s)`. Here `q` is meant
-to be the conjugate exponent of `p`. -/
+/-- {lean}`u` is a _{lean}`p`-curve of maximal slope_ for the energy {lean}`φ` with respect to the
+upper gradient {lean}`g` on the set of times {lean}`I` if the energy $`\varphi(u(s))` is finite for
+every $`s \in I`, and for all $`s \le t` in {lean}`I` the curve is absolutely continuous on
+$`[s, t]` and satisfies the energy-dissipation inequality
+$`\varphi(u(t)) + \frac{1}{p} \int_s^t |u'|^p + \frac{1}{q} \int_s^t g(u(r))^q \le \varphi(u(s))`.
+Here {lean}`q` is meant to be the conjugate exponent of {lean}`p`. -/
 def IsCurveOfMaximalSlope (p q : ℝ) (φ : X → EReal) (g : X → ℝ≥0∞) (u : ℝ → X) (I : Set ℝ) :
     Prop :=
   (∀ ⦃s⦄, s ∈ I → φ (u s) ≠ ⊤ ∧ φ (u s) ≠ ⊥) ∧
@@ -196,11 +205,11 @@ theorem isCurveOfMaximalSlope_iff : IsCurveOfMaximalSlope p q φ g u I ↔
 
 namespace IsCurveOfMaximalSlope
 
-/-- The energy is not `⊤` along a curve of maximal slope. -/
+/-- The energy is not {lean}`(⊤ : EReal)` along a curve of maximal slope. -/
 theorem apply_ne_top (h : IsCurveOfMaximalSlope p q φ g u I) (hs : s ∈ I) : φ (u s) ≠ ⊤ :=
   (h.1 hs).1
 
-/-- The energy is not `⊥` along a curve of maximal slope. -/
+/-- The energy is not {lean}`(⊥ : EReal)` along a curve of maximal slope. -/
 theorem apply_ne_bot (h : IsCurveOfMaximalSlope p q φ g u I) (hs : s ∈ I) : φ (u s) ≠ ⊥ :=
   (h.1 hs).2
 
@@ -211,12 +220,13 @@ theorem absolutelyContinuousOnInterval (h : IsCurveOfMaximalSlope p q φ g u I) 
   · exact (h.2 hs ht hst).1
   · exact (h.2 ht hs hts).1.symm
 
-/-- The **energy-dissipation inequality** along a curve of maximal slope. -/
+/-- The *energy-dissipation inequality* along a curve of maximal slope. -/
 theorem apply_add_dissipation_le (h : IsCurveOfMaximalSlope p q φ g u I) (hs : s ∈ I) (ht : t ∈ I)
     (hst : s ≤ t) : φ (u t) + dissipation p q g u s t ≤ φ (u s) :=
   (h.2 hs ht hst).2
 
-/-- A curve of maximal slope on `I` is a curve of maximal slope on every subset of `I`. -/
+/-- A curve of maximal slope on {lean}`I` is a curve of maximal slope on every subset of {lean}`I`.
+-/
 theorem mono (h : IsCurveOfMaximalSlope p q φ g u I) (hJI : J ⊆ I) :
     IsCurveOfMaximalSlope p q φ g u J :=
   ⟨fun _ hs ↦ h.1 (hJI hs), fun _ hs _ ht hst ↦ h.2 (hJI hs) (hJI ht) hst⟩
@@ -226,16 +236,16 @@ theorem antitoneOn (h : IsCurveOfMaximalSlope p q φ g u I) : AntitoneOn (fun t 
   fun _ hs _ ht hst ↦ le_trans (le_add_of_nonneg_right (EReal.coe_ennreal_nonneg _))
     (h.apply_add_dissipation_le hs ht hst)
 
-/-- The **energy identity**: if `g` is a strong upper gradient, the energy drops along a curve of
-maximal slope by exactly the dissipation, `φ (u s) = φ (u t) + dissipation p q g u s t`. -/
+/-- The *energy identity*: if {lean}`g` is a strong upper gradient, the energy drops along a curve
+of maximal slope by exactly the dissipation, {lean}`φ (u s) = φ (u t) + dissipation p q g u s t`. -/
 theorem apply_eq_add_dissipation (h : IsCurveOfMaximalSlope p q φ g u I)
     (hg : IsStrongUpperGradient φ g) (hpq : p.HolderConjugate q) (hs : s ∈ I) (ht : t ∈ I)
     (hst : s ≤ t) : φ (u s) = φ (u t) + dissipation p q g u s t :=
   le_antisymm (hg.le_add_dissipation hpq (h.2 hs ht hst).1) (h.apply_add_dissipation_le hs ht hst)
 
-/-- Along a curve of maximal slope for a strong upper gradient `g`, if `g ∘ u` is a.e.-measurable
-between `s` and `t`, the metric speed and the upper gradient satisfy `|u'| ^ p = g (u) ^ q` almost
-everywhere there. -/
+/-- Along a curve of maximal slope for a strong upper gradient {lean}`g`, if $`g \circ u` is
+a.e.-measurable between {lean}`s` and {lean}`t`, the metric speed and the upper gradient satisfy
+$`|u'|^p = g (u)^q` almost everywhere there. -/
 theorem ae_metricDerivative_rpow_eq (h : IsCurveOfMaximalSlope p q φ g u I)
     (hg : IsStrongUpperGradient φ g) (hpq : p.HolderConjugate q) (hs : s ∈ I) (ht : t ∈ I)
     (hgu : AEMeasurable (fun r ↦ g (u r)) (volume.restrict (Ι s t))) :
@@ -282,9 +292,9 @@ theorem ae_metricDerivative_rpow_eq (h : IsCurveOfMaximalSlope p q φ g u I)
   · exact absurd h' hgr'
   · exact h'
 
-/-- The **energy identity** in terms of the action: along a curve of maximal slope for a strong
-upper gradient `g`, if `g ∘ u` is a.e.-measurable between `s` and `t`, the energy drops by exactly
-the `p`-action, `φ (u s) = φ (u t) + A_p(u)`. -/
+/-- The *energy identity* in terms of the action: along a curve of maximal slope for a strong upper
+gradient {lean}`g`, if $`g \circ u` is a.e.-measurable between {lean}`s` and {lean}`t`, the energy
+drops by exactly the {lean}`p`-action, $`\varphi(u(s)) = \varphi(u(t)) + A_p(u)`. -/
 theorem apply_eq_add_curveAction (h : IsCurveOfMaximalSlope p q φ g u I)
     (hg : IsStrongUpperGradient φ g) (hpq : p.HolderConjugate q) (hs : s ∈ I) (ht : t ∈ I)
     (hst : s ≤ t) (hgu : AEMeasurable (fun r ↦ g (u r)) (volume.restrict (Ι s t))) :
@@ -295,9 +305,9 @@ theorem apply_eq_add_curveAction (h : IsCurveOfMaximalSlope p q φ g u I)
   rw [h.apply_eq_add_dissipation hg hpq hs ht hst, dissipation_def, ← hA,
     hpq.div_add_div_ennreal]
 
-/-- The **energy identity** in terms of the upper gradient: along a curve of maximal slope for a
-strong upper gradient `g`, if `g ∘ u` is a.e.-measurable between `s` and `t`, then
-`φ (u s) = φ (u t) + ∫_s^t g (u r) ^ q dr`. -/
+/-- The *energy identity* in terms of the upper gradient: along a curve of maximal slope for a
+strong upper gradient {lean}`g`, if $`g \circ u` is a.e.-measurable between {lean}`s` and {lean}`t`,
+then $`\varphi(u(s)) = \varphi(u(t)) + \int_s^t g(u(r))^q \, dr`. -/
 theorem apply_eq_add_lintegral_rpow (h : IsCurveOfMaximalSlope p q φ g u I)
     (hg : IsStrongUpperGradient φ g) (hpq : p.HolderConjugate q) (hs : s ∈ I) (ht : t ∈ I)
     (hst : s ≤ t) (hgu : AEMeasurable (fun r ↦ g (u r)) (volume.restrict (Ι s t))) :
@@ -307,9 +317,9 @@ theorem apply_eq_add_lintegral_rpow (h : IsCurveOfMaximalSlope p q φ g u I)
 
 end IsCurveOfMaximalSlope
 
-/-- For a strong upper gradient `g`, a curve absolutely continuous on `[a, b]` is a curve of
-maximal slope on `[a, b]` as soon as `φ (u a) < ∞`, `φ (u b) > -∞` and the energy-dissipation
-inequality holds between `a` and `b`. -/
+/-- For a strong upper gradient {lean}`g`, a curve absolutely continuous on $`[a, b]` is a curve of
+maximal slope on $`[a, b]` as soon as {lean}`φ (u a) < ∞`, {lean}`φ (u b) > -∞` and the
+energy-dissipation inequality holds between {lean}`a` and {lean}`b`. -/
 theorem isCurveOfMaximalSlope_Icc_iff (hg : IsStrongUpperGradient φ g)
     (hpq : p.HolderConjugate q) (hab : a ≤ b) (hu : AbsolutelyContinuousOnInterval u a b) :
     IsCurveOfMaximalSlope p q φ g u (Icc a b) ↔
@@ -374,9 +384,10 @@ section InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- On a Hilbert space, a solution `u' = -∇f(u)` of the gradient flow of `f` with continuous
-velocity is a `2`-curve of maximal slope for `f` with respect to its descending slope: along it the
-energy drops at rate `‖∇f(u)‖² = (1/2) |u'| ^ 2 + (1/2) |∂f| (u) ^ 2`. -/
+/-- On a Hilbert space, a solution $`u' = -\nabla f(u)` of the gradient flow of {lean}`f` with
+continuous velocity is a $`2`-curve of maximal slope for {lean}`f` with respect to its descending
+slope: along it the energy drops at rate
+$`\|\nabla f(u)\|^2 = \frac{1}{2} |u'|^2 + \frac{1}{2} |\partial f|(u)^2`. -/
 theorem isCurveOfMaximalSlope_of_hasGradientAt {f : E → ℝ} {u G : ℝ → E} {I : Set ℝ}
     [I.OrdConnected] (hf : ∀ t ∈ I, HasGradientAt f (G t) (u t))
     (hu : ∀ t ∈ I, HasDerivAt u (-G t) t) (hG : ContinuousOn G I) :
@@ -420,8 +431,8 @@ theorem isCurveOfMaximalSlope_of_hasGradientAt {f : E → ℝ} {u G : ℝ → E}
   rw [hdiss, EReal.coe_ennreal_ofReal, max_eq_left hnonneg, ← EReal.coe_add, EReal.coe_le_coe_iff]
   linarith
 
-/-- The flow `t ↦ e⁻ᵗ x` of the energy `‖x‖² / 2` on a Hilbert space is a `2`-curve of maximal
-slope for the descending slope of the energy. -/
+/-- The flow $`t \mapsto e^{-t} x` of the energy $`\|x\|^2 / 2` on a Hilbert space is a $`2`-curve
+of maximal slope for the descending slope of the energy. -/
 theorem isCurveOfMaximalSlope_exp_neg_smul (x : E) :
     IsCurveOfMaximalSlope 2 2 (fun y ↦ ((‖y‖ ^ 2 / 2 : ℝ) : EReal))
       (descendingSlope fun y ↦ ((‖y‖ ^ 2 / 2 : ℝ) : EReal)) (fun t ↦ Real.exp (-t) • x) univ := by

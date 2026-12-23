@@ -8,6 +8,9 @@ module
 import TauCeti.Topology.Path.Extend.Basic
 public import TauCeti.Analysis.Green.BoundaryChain.PiecewiseGraph
 public import TauCeti.MeasureTheory.Integral.CurveIntegral.Henstock
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric comparison of directional boundary chains
@@ -16,8 +19,8 @@ The comparison generators include coordinate-constant arcs, endpoint cycles on o
 and actual joins, reversals, and regular reparametrizations of finite graph-piece paths.
 They compare original whole arcs with their pieces even when the whole arc is not a graph.
 Integer sums of these geometric generators have zero coordinate integral.
-Graph containment in `U` is part of the geometric certificate, so field continuity is needed
-only on `U`. The two coordinates can use entirely different comparison certificates.
+Graph containment in $`U` is part of the geometric certificate, so field continuity is needed
+only on $`U`. The two coordinates can use entirely different comparison certificates.
 -/
 
 public section
@@ -173,7 +176,7 @@ theorem NullChain.integrable_and_integral_eq_zero {d : Coordinate} {U : Set ℂ}
         hδ.arcIntegral_reparam h hP, sub_self]
 
 /-- A geometric certificate comparing two boundaries gives equality of their coordinate
-integrals. Integrability transfer is given separately by `NullChain.integrable_iff`. -/
+integrals. Integrability transfer is given separately by {forward}`NullChain.integrable_iff`. -/
 theorem NullChain.integral_eq {d : Coordinate} {U : Set ℂ} {c e : BoundaryChain}
     (h : NullChain d U (c - e)) {P : ℂ → ℝ} (hP : ContinuousOn P U) :
     integral d.proj P c = integral d.proj P e := by

@@ -10,47 +10,56 @@ import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus.Duality
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus.Lacunary
 import TauCeti.Analysis.InnerProductSpace.Euclidean.IntegerPoints
 import TauCeti.Topology.MetricSpace.Nonseparable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of the periodic Besov spaces
 
-The trigonometric monomials `eₙ`, `n ∈ ℤᵈ`, are countably many, so the complex linear
-combinations of them, the trigonometric polynomials, form a separable subset of every periodic
-Besov space `B^s_{p,q}(𝕋ᵈ)`. Hence every space in which the trigonometric polynomials are dense is
-separable:
+The trigonometric monomials $`e_n`, $`n \in \mathbb{Z}^d`, are countably many, so the complex linear
+combinations of them, the trigonometric polynomials, form a separable subset of every periodic Besov
+space $`B^s_{p,q}(\mathbb{T}^d)`. Hence every space in which the trigonometric polynomials are dense
+is separable:
 
-* the periodic little Besov space `b^s_{p,∞}(𝕋ᵈ)`, for every `1 ≤ p ≤ ∞`
-  (`TauCeti.UnitAddTorus.BesovSpace.instSeparableSpaceLittleBesov`), in particular the periodic
-  little Hölder–Zygmund space `c^s(𝕋ᵈ) = b^s_{∞,∞}(𝕋ᵈ)`;
-* `B^s_{p,q}(𝕋ᵈ)` for `q < ∞` and every `1 ≤ p ≤ ∞`
-  (`TauCeti.UnitAddTorus.BesovSpace.separableSpace`).
+* the periodic little Besov space $`b^s_{p,\infty}(\mathbb{T}^d)`, for every $`1 \le p \le \infty`
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.instSeparableSpaceLittleBesov`), in particular the
+  periodic little Hölder–Zygmund space $`c^s(\mathbb{T}^d) = b^s_{\infty,\infty}(\mathbb{T}^d)`;
+* $`B^s_{p,q}(\mathbb{T}^d)` for $`q < \infty` and every $`1 \le p \le \infty`
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.separableSpace`).
 
-On `ℝᵈ` the second statement needs `p < ∞` as well (`TauCeti.BesovSpace.separableSpace`); on the
-torus every block is a trigonometric polynomial, so `p = ∞` is allowed.
+On $`\mathbb{R}^d` the second statement needs $`p < \infty` as well
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Separable")}`TauCeti.BesovSpace.separableSpace`);
+on the torus every block is a trigonometric polynomial, so $`p = \infty` is allowed.
 
-In positive dimension the space `B^s_{p,∞}(𝕋ᵈ)` itself is not separable, for every bump function,
-every `s` and every `1 ≤ p ≤ ∞` (`TauCeti.UnitAddTorus.BesovSpace.not_separableSpace`); in
-particular the periodic Hölder–Zygmund space `𝒞^s(𝕋ᵈ) = B^s_{∞,∞}(𝕋ᵈ)` is not. So
-`B^s_{p,q}(𝕋ᵈ)` is separable exactly when `q < ∞`
-(`TauCeti.UnitAddTorus.BesovSpace.separableSpace_iff`). This is why `c^s(𝕋ᵈ)`, and not
-`𝒞^s(𝕋ᵈ)`, serves as a separable carrier, as on `ℝᵈ` (`TauCeti.BesovSpace.not_separableSpace`).
+In positive dimension the space $`B^s_{p,\infty}(\mathbb{T}^d)` itself is not separable, for every
+bump function, every $`s` and every $`1 \le p \le \infty`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.not_separableSpace`); in particular the periodic
+Hölder–Zygmund space $`\mathcal{C}^s(\mathbb{T}^d) = B^s_{\infty,\infty}(\mathbb{T}^d)` is not. So
+$`B^s_{p,q}(\mathbb{T}^d)` is separable exactly when $`q < \infty`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.separableSpace_iff`). This is why $`c^s(\mathbb{T}^d)`,
+and not $`\mathcal{C}^s(\mathbb{T}^d)`, serves as a separable carrier, as on $`\mathbb{R}^d`
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Separable")}`TauCeti.BesovSpace.not_separableSpace`).
 
 ## The argument
 
-The non-separability uses lacunary series. If `1 ≤ φ.rIn` and `φ.rOut ≤ 2`, the `j`-th block of a
-formal Fourier series supported on the frequencies `2^j eᵢ` along a coordinate axis is the single
-monomial at `2^j eᵢ` (`TauCeti.UnitAddTorus.norm_littlewoodPaleyBlockLp_eq_norm_apply`). For a set
-`A ⊆ ℕ` let `V_A = ∑_{j ∈ A} 2^{-js} e_{2^j eᵢ}`: all its weighted blocks are at most `1`, so
-`V_A ∈ B^s_{p,∞}(𝕋ᵈ)`, and for `A ≠ B` some weighted block of `V_A - V_B` equals `1`, so
-`‖V_A - V_B‖ ≥ 1`. The sets `A ⊆ ℕ` are uncountably many, and in a separable space every family of
-disjoint open balls is countable. A change of bump function
-(`TauCeti.UnitAddTorus.BesovSpace.bumpEquiv`) removes the restriction on `φ`.
+The non-separability uses lacunary series. If
+{lean}`∀ φ : ContDiffBump (0 : EuclideanSpace ℝ (Fin 2)), 1 ≤ φ.rIn` and
+$`r_{\mathrm{out}}(\varphi) \le 2`, the $`j`-th block of a formal Fourier series supported on the
+frequencies $`2^j e_i` along a coordinate axis is the single monomial at $`2^j e_i`
+({name}`TauCeti.UnitAddTorus.norm_littlewoodPaleyBlockLp_eq_norm_apply`). For a set
+$`A \subseteq \mathbb{N}` let $`V_A = \sum_{j \in A} 2^{-js} e_{2^j e_i}`: all its weighted blocks
+are at most $`1`, so $`V_A \in B^s_{p,\infty}(\mathbb{T}^d)`, and for $`A \ne B` some weighted block
+of $`V_A - V_B` equals $`1`, so $`\|V_A - V_B\| \ge 1`. The sets $`A \subseteq \mathbb{N}` are
+uncountably many, and in a separable space every family of disjoint open balls is countable. A
+change of bump function ({name}`TauCeti.UnitAddTorus.BesovSpace.bumpEquiv`) removes the restriction
+on $`\varphi`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, Section 2.3.3 (density and
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, Section 2.3.3 (density and
   separability of the Besov spaces) and Chapter 9 (periodic spaces).
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (periodic distributions and the periodic Besov spaces).
 -/
 
@@ -69,14 +78,15 @@ variable {φ : ContDiffBump (0 : EuclideanSpace ℝ d)} {s : ℝ} {p q : ℝ≥0
 
 /-! ### Separability -/
 
-/-- The trigonometric polynomials, the span of the countably many monomials `eₙ`, form a
-separable subset of `B^s_{p,q}(𝕋ᵈ)`. -/
+/-- The trigonometric polynomials, the span of the countably many monomials $`e_n`, form a
+separable subset of $`B^s_{p,q}(\mathbb{T}^d)`. -/
 private theorem isSeparable_span_range_monomial [Fact (1 ≤ q)] :
     IsSeparable (Submodule.span ℂ (Set.range (monomial φ s p q)) : Set (BesovSpace φ s p q)) :=
   (Set.countable_range _).isSeparable.span
 
-/-- **The periodic little Besov space `b^s_{p,∞}(𝕋ᵈ)` is separable**, for every `1 ≤ p ≤ ∞`; in
-particular so is the periodic little Hölder–Zygmund space `c^s(𝕋ᵈ) = b^s_{∞,∞}(𝕋ᵈ)`. -/
+/-- *The periodic little Besov space $`b^s_{p,\infty}(\mathbb{T}^d)` is separable*, for every
+$`1 \le p \le \infty`; in particular so is the periodic little Hölder–Zygmund space
+$`c^s(\mathbb{T}^d) = b^s_{\infty,\infty}(\mathbb{T}^d)`. -/
 instance instSeparableSpaceLittleBesov : SeparableSpace (littleBesov φ s p) := by
   have h : IsSeparable (littleBesov φ s p : Set (BesovSpace φ s p ∞)) := by
     rw [coe_littleBesov]
@@ -86,18 +96,20 @@ instance instSeparableSpaceLittleBesov : SeparableSpace (littleBesov φ s p) := 
     exact Submodule.sum_mem _ fun n _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨n, rfl⟩)
   exact h.separableSpace
 
-/-- **The periodic Besov space `B^s_{p,q}(𝕋ᵈ)` is separable** for `q < ∞` and every
-`1 ≤ p ≤ ∞`: the trigonometric polynomials are dense in it. -/
+/-- *The periodic Besov space $`B^s_{p,q}(\mathbb{T}^d)` is separable* for $`q < \infty` and every
+$`1 \le p \le \infty`: the trigonometric polynomials are dense in it. -/
 theorem separableSpace [Fact (1 ≤ q)] (hq : q ≠ ∞) : SeparableSpace (BesovSpace φ s p q) := by
   have h := (isSeparable_span_range_monomial (φ := φ) (s := s) (p := p) (q := q)).closure
   rw [← Submodule.topologicalClosure_coe, span_monomial_closure_eq_top hq, Submodule.top_coe] at h
   exact isSeparable_univ_iff.1 h
 
-/-! ### Non-separability of `B^s_{p,∞}(𝕋ᵈ)` -/
+/-! ### Non-separability of $`B^s_{p,\infty}(\mathbb{T}^d)` -/
 
-/-- **A uniformly separated family indexed by the subsets of `ℕ`.** In positive dimension, if
-`1 ≤ φ.rIn` and `φ.rOut ≤ 2`, the lacunary series `V_A = ∑_{j ∈ A} 2^{-js} e_{2^j eᵢ}`, `A ⊆ ℕ`,
-lie in `B^s_{p,∞}(𝕋ᵈ)`, with `‖V_A - V_B‖ ≥ 1` whenever some `m` lies in `A` but not in `B`. -/
+/-- *A uniformly separated family indexed by the subsets of $`\mathbb{N}`.* In positive dimension,
+if {lean}`1 ≤ φ.rIn` and {lean}`φ.rOut ≤ 2`, the lacunary series
+$`V_A = \sum_{j \in A} 2^{-js} e_{2^j e_i}`, $`A \subseteq \mathbb{N}`, lie in
+$`B^s_{p,\infty}(\mathbb{T}^d)`, with $`\|V_A - V_B\| \ge 1` whenever some $`m` lies in $`A` but not
+in $`B`. -/
 private theorem exists_one_le_dist [Nonempty d] (hIn : 1 ≤ φ.rIn) (hOut : φ.rOut ≤ 2)
     (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ∃ V : Set ℕ → BesovSpace φ s p ∞,
@@ -132,10 +144,12 @@ private theorem exists_one_le_dist [Nonempty d] (hIn : 1 ≤ φ.rIn) (hOut : φ.
     rwa [dist_eq_norm]
   exact ⟨V, hsep⟩
 
-/-- **The periodic Besov space `B^s_{p,∞}(𝕋ᵈ)` is not separable** in positive dimension, for every
-bump function `φ`, every `s` and every `1 ≤ p ≤ ∞`; in particular the periodic Hölder–Zygmund
-space `𝒞^s(𝕋ᵈ) = B^s_{∞,∞}(𝕋ᵈ)` is not separable, whereas its little space `c^s(𝕋ᵈ)` is
-(`TauCeti.UnitAddTorus.BesovSpace.instSeparableSpaceLittleBesov`). -/
+/-- *The periodic Besov space $`B^s_{p,\infty}(\mathbb{T}^d)` is not separable* in positive
+dimension, for every bump function {lean}`φ`, every {lean}`s` and every $`1 \le p \le \infty`; in
+particular the periodic Hölder–Zygmund space
+$`\mathcal{C}^s(\mathbb{T}^d) = B^s_{\infty,\infty}(\mathbb{T}^d)` is not separable, whereas its
+little space $`c^s(\mathbb{T}^d)` is
+({name}`TauCeti.UnitAddTorus.BesovSpace.instSeparableSpaceLittleBesov`). -/
 theorem not_separableSpace [Nonempty d] (φ : ContDiffBump (0 : EuclideanSpace ℝ d)) (s : ℝ)
     (p : ℝ≥0∞) [Fact (1 ≤ p)] : ¬ SeparableSpace (BesovSpace φ s p ∞) := by
   intro hsep
@@ -146,9 +160,9 @@ theorem not_separableSpace [Nonempty d] (φ : ContDiffBump (0 : EuclideanSpace �
   obtain ⟨V, hV⟩ := exists_one_le_dist (φ := φ₀) le_rfl le_rfl s p
   exact not_separableSpace_of_le_dist one_pos V hV this
 
-/-- **Separability of the periodic Besov spaces.** In positive dimension, for every bump function
-`φ`, every `s` and every `1 ≤ p ≤ ∞`, the periodic Besov space `B^s_{p,q}(𝕋ᵈ)` is separable
-exactly when `q < ∞`. -/
+/-- *Separability of the periodic Besov spaces.* In positive dimension, for every bump function
+{lean}`φ`, every {lean}`s` and every $`1 \le p \le \infty`, the periodic Besov space
+$`B^s_{p,q}(\mathbb{T}^d)` is separable exactly when $`q < \infty`. -/
 theorem separableSpace_iff [Nonempty d] [Fact (1 ≤ q)] :
     SeparableSpace (BesovSpace φ s p q) ↔ q ≠ ∞ := by
   refine ⟨?_, separableSpace⟩

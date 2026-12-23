@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Green.Division.Cell
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite graph-cell divisions
 

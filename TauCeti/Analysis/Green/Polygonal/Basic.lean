@@ -15,6 +15,8 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Algebra.BigOperators.Fin
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Polygonal boundaries and triangle fans
 
@@ -31,7 +33,8 @@ open Set MeasureTheory
 
 namespace TauCeti.Green
 
-/-- The boundary of the triangle with ordered vertices `c`, `p`, `q`, traversed on `[0,3]`. -/
+/-- The boundary of the triangle with ordered vertices {lean}`c`, {lean}`p`, {lean}`q`, traversed on
+$`[0,3]`. -/
 def triangleCurve (c p q : ℂ) (t : ℝ) : ℂ :=
   if t ≤ 1 then c + t • (p - c)
   else if t ≤ 2 then p + (t - 1) • (q - p) else q + (t - 2) • (c - q)

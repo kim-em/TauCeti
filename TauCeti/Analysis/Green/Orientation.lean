@@ -10,11 +10,13 @@ public import Mathlib.Analysis.InnerProductSpace.TwoDim
 public import TauCeti.Geometry.Manifold.Boundary.Orientation
 import Mathlib.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # The outward-first planar orientation and flux
 
-Mathlib's complex orientation is the orientation of `(1,I)`. For a nonzero positive boundary
-velocity `v`, the outward-first pair `(-I*v,v)` has this orientation. The flux form evaluates
+Mathlib's complex orientation is the orientation of $`(1,I)`. For a nonzero positive boundary
+velocity $`v`, the outward-first pair $`(-I\cdot v,v)` has this orientation. The flux form evaluates
 to the real inner product with the rotated velocity, or with its unit normalization times speed.
 The canonical complex-to-Euclidean isometry also identifies this normal with the actual outward
 half-space convention, whose constrained coordinate is slot zero.
@@ -43,7 +45,7 @@ theorem det_outwardFirst_pos {v : ℂ} (hv : v ≠ 0) :
   rw [det_outwardFirst]
   exact sq_pos_of_pos (norm_pos_iff.mpr hv)
 
-/-- The actual outward-first basis, obtained by complex multiplication from `(1,I)`. -/
+/-- The actual outward-first basis, obtained by complex multiplication from $`(1,I)`. -/
 def outwardFirstBasis (v : ℂ) (hv : v ≠ 0) : Module.Basis (Fin 2) ℝ ℂ :=
   Complex.basisOneI.map
     ((LinearEquiv.smulOfNeZero ℂ ℂ (-I * v) (mul_ne_zero (neg_ne_zero.mpr I_ne_zero) hv) :
@@ -81,16 +83,16 @@ theorem orientation_coordinateSwap :
   rw [Complex.det_coordinateSwapCLE]
   norm_num
 
-/-- The planar flux form `X dy - Y dx` is the inner product with the outward rotated velocity. -/
+/-- The planar flux form $`X\,dy - Y\,dx` is the inner product with the outward rotated velocity. -/
 theorem oneForm_flux_eq_inner (X Y : ℂ → ℝ) (z v : ℂ) :
     oneForm (fun z ↦ -Y z) X z v = ⟪(⟨X z, Y z⟩ : ℂ), -I * v⟫_ℝ := by
   simp only [oneForm_apply, Complex.inner, mul_re, mul_im, conj_re, conj_im,
     neg_re, neg_mul, I_re, I_im]
   ring
 
-/-- Flux is inner product with the unit outward normal, multiplied by speed. For `v ≠ 0` the
-vector `‖v‖⁻¹ • (-I * v)` is the unit outward normal; for `v = 0` it is `0` by the convention
-`0⁻¹ = 0`, and both sides vanish. -/
+/-- Flux is inner product with the unit outward normal, multiplied by speed. For $`v \ne 0` the
+vector {lean}`‖v‖⁻¹ • (-I * v)` is the unit outward normal; for $`v = 0` it is $`0` by the
+convention $`0^{-1} = 0`, and both sides vanish. -/
 theorem oneForm_flux_eq_inner_unitNormal_mul_speed (X Y : ℂ → ℝ) (z v : ℂ) :
     oneForm (fun z ↦ -Y z) X z v =
       ⟪(⟨X z, Y z⟩ : ℂ), (‖v‖⁻¹ : ℝ) • (-I * v)⟫_ℝ * ‖v‖ := by
@@ -127,7 +129,7 @@ theorem isOutwardPointing_complex_halfSpace
     change (Complex.orthonormalBasisOneI.repr (-I * v)) 0 < 0
     simpa using hv
 
-/-- The positively oriented tangent to the standard complex half-space is `-I`, and its
+/-- The positively oriented tangent to the standard complex half-space is $`-I`, and its
 outward rotated vector is the actual negative first Euclidean coordinate vector. -/
 theorem outwardFirst_standard_halfSpace :
     Complex.orthonormalBasisOneI.repr (-I * (-I)) =

@@ -9,37 +9,41 @@ public import TauCeti.Analysis.Fredholm.LevelSet.FiniteDimensional
 public import TauCeti.Analysis.Calculus.TangentCone.Chart
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Module.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric transversality to a flattened set
 
-Let `G : V × Λ → E` be a parametrized map of real normed spaces, with `V` and `Λ`
-finite-dimensional, and `S ⊆ E` a set which is flattened near each of its points met by `G`, onto a
-fixed linear subspace `L` of a finite-dimensional model space `F`, by a chart that is `C^n` along
-`S` with inverse differentiable along `S`. The tangent space of `S` at such a point is the span of
-its tangent cone, `Submodule.span ℝ (tangentConeAt ℝ S y)`. This file proves the transversality
-theorem in its measure form for this situation: if the total derivative of `G` is transverse to `S`
-at every point of a set `U` that `G` sends into `S`, then for almost every parameter `l` the partial
-derivative in `V` is transverse to `S` at every such point of `U` over `l`.
+Let $`G : V \times \Lambda \to E` be a parametrized map of real normed spaces, with $`V` and
+$`\Lambda` finite-dimensional, and $`S \subseteq E` a set which is flattened near each of its points
+met by $`G`, onto a fixed linear subspace $`L` of a finite-dimensional model space $`F`, by a chart
+that is $`C^n` along $`S` with inverse differentiable along $`S`. The tangent space of $`S` at such
+a point is the span of its tangent cone, {name}`Submodule.span` over ℝ of {name}`tangentConeAt` ℝ
+$`S` $`y`. This file proves the transversality theorem in its measure form for this situation: if
+the total derivative of $`G` is transverse to $`S` at every point of a set $`U` that $`G` sends into
+$`S`, then for almost every parameter $`l` the partial derivative in $`V` is transverse to $`S` at
+every such point of $`U` over $`l`.
 
-This is `TauCeti.ae_isRegularParameterOn` applied, chart by chart, to the level equation
-`P ∘ e ∘ G = 0`, where `e` is a flattening chart and `P` projects onto a complement of `L` along
-`L`: near a point of `S` this equation cuts out `G⁻¹ S`, and its derivative is surjective exactly
-when the derivative of `G` is transverse to `S` there
-(`TauCeti.IsSliceChart.span_tangentConeAt_eq_comap`). Countably many charts suffice, since the set
-of points to be covered is Lindelöf.
+This is {name}`TauCeti.ae_isRegularParameterOn` applied, chart by chart, to the level equation
+$`P \circ e \circ G = 0`, where $`e` is a flattening chart and $`P` projects onto a complement of
+$`L` along $`L`: near a point of $`S` this equation cuts out $`G^{-1} S`, and its derivative is
+surjective exactly when the derivative of $`G` is transverse to $`S` there
+({name}`TauCeti.IsSliceChart.span_tangentConeAt_eq_comap`). Countably many charts suffice, since the
+set of points to be covered is Lindelöf.
 
 ## Main results
 
-* `TauCeti.IsSliceChart.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top`: the statement
-  for the points that `G` sends into the source of one flattening chart.
-* `TauCeti.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top`: for almost every parameter,
-  the partial derivatives in `V` are transverse to `S`.
+* {forward}`TauCeti.IsSliceChart.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top`: the
+  statement for the points that $`G` sends into the source of one flattening chart.
+* {forward}`TauCeti.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top`: for almost every
+  parameter, the partial derivatives in $`V` are transverse to $`S`.
 
 ## References
 
-* V. Guillemin, A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 2 §3.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* V. Guillemin, A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 2 §3.
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 3, Theorem 2.7.
 -/
 
@@ -50,8 +54,8 @@ open scoped ContDiff Topology
 
 namespace TauCeti
 
-/-- A composite `f ∘ g` with `f` surjective is surjective exactly when the range of `g` and the
-kernel of `f` together span. -/
+/-- A composite $`f \circ g` with {lean}`f` surjective is surjective exactly when the range of
+{lean}`g` and the kernel of {lean}`f` together span. -/
 private theorem surjective_comp_iff_range_sup_ker_eq_top {X Y F : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : Y →L[ℝ] F} (hf : LinearMap.range (f : Y →ₗ[ℝ] F) = ⊤) (g : X →L[ℝ] Y) :
@@ -68,12 +72,13 @@ variable {V Λ E F : Type*}
 
 variable [MeasurableSpace Λ] [BorelSpace Λ] (ν : Measure Λ) [Measure.IsAddHaarMeasure ν]
 
-/-- **Parametric transversality in one chart.** Let `e : E → F` be a chart flattening `S` onto a
-linear subspace `L` of `F`, which is `C^n` at the points of `S` with inverse differentiable at their
-images. If, at each point of `U` sent into `S` within the source of `e`, the map `G` is `C^n` and
-its derivative is transverse to `S`, then for almost every parameter `l` the partial derivative of
-`G` in `V` is transverse to `S` at every point of `U` over `l` sent into `S` within the source of
-`e`. The smoothness order must exceed `max (dim V - codim L, 0)`. -/
+/-- *Parametric transversality in one chart.* Let $`e : E \to F` be a chart flattening {lean}`S`
+onto a linear subspace {lean}`L` of {lean}`F`, which is $`C^n` at the points of {lean}`S` with
+inverse differentiable at their images. If, at each point of {lean}`U` sent into {lean}`S` within
+the source of {lean}`e`, the map {lean}`G` is $`C^n` and its derivative is transverse to {lean}`S`,
+then for almost every parameter $`l` the partial derivative of {lean}`G` in {lean}`V` is transverse
+to {lean}`S` at every point of {lean}`U` over $`l` sent into {lean}`S` within the source of
+{lean}`e`. The smoothness order must exceed $`\max(\dim V - \operatorname{codim} L, 0)`. -/
 theorem IsSliceChart.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top {G : V × Λ → E}
     {U : Set (V × Λ)} {S : Set E} {L : Submodule ℝ F} {n : ℕ∞ω} {e : OpenPartialHomeomorph E F}
     (hS : IsSliceChart e (L : Set F) S) (he : ∀ y ∈ e.source, y ∈ S → ContDiffAt ℝ n e y)
@@ -128,15 +133,17 @@ theorem IsSliceChart.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top {G :
   rwa [hg.fderiv, ContinuousLinearMap.comp_assoc, surjective_comp_iff_range_sup_ker_eq_top hrange,
     ← hker] at h
 
-/-- **Parametric transversality to a flattened set, measure form.** Let `G : V × Λ → E` be a
-parametrized map and `S` a set flattened onto a linear subspace `L`, by a chart that is `C^n` along
-`S` with inverse differentiable along `S`, around each point of `S` that `G` reaches from `U`. If,
-at each point of `U` sent into `S`, `G` is `C^n` and its derivative is transverse to `S`, then for
-almost every parameter `l` the partial derivative of `G` in `V` is transverse to `S` at every point
-of `U` over `l` sent into `S`.
+/-- *Parametric transversality to a flattened set, measure form.* Let $`G : V \times \Lambda \to E`
+be a parametrized map and {lean}`S` a set flattened onto a linear subspace {lean}`L`, by a chart
+that is $`C^n` along {lean}`S` with inverse differentiable along {lean}`S`, around each point of
+{lean}`S` that {lean}`G` reaches from {lean}`U`. If, at each point of {lean}`U` sent into {lean}`S`,
+{lean}`G` is $`C^n` and its derivative is transverse to {lean}`S`, then for almost every parameter
+$`l` the partial derivative of {lean}`G` in {lean}`V` is transverse to {lean}`S` at every point of
+{lean}`U` over $`l` sent into {lean}`S`.
 
-The smoothness order must exceed `max (dim V - codim L, 0)`, the Morse--Sard threshold of
-`TauCeti.ae_isRegularParameterOn` for the level equations cutting out `G⁻¹ S`. -/
+The smoothness order must exceed $`\max(\dim V - \operatorname{codim} L, 0)`, the Morse--Sard
+threshold of {name}`TauCeti.ae_isRegularParameterOn` for the level equations cutting out
+$`G^{-1} S`. -/
 theorem ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top {G : V × Λ → E}
     {U : Set (V × Λ)} {S : Set E} {L : Submodule ℝ F} {n : ℕ∞ω}
     (hcont : ∀ z ∈ U, G z ∈ S → ContDiffAt ℝ n G z)

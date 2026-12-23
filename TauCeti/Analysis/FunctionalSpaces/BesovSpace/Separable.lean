@@ -10,43 +10,50 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Lp
 import TauCeti.Analysis.Distribution.SchwartzSpace.Separable
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Topology.MetricSpace.Nonseparable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of the Besov spaces
 
-The Schwartz functions are dense in the little Besov space `b^s_{p,∞}`, for every `1 ≤ p ≤ ∞`, and
-in `B^s_{p,q}` for `p, q < ∞`. With values in a separable Banach space `F` the Schwartz space is
-separable (`SchwartzMap.instSeparableSpace`), so these spaces are separable:
-`b^s_{p,∞}(E, F)` (`TauCeti.BesovSpace.instSeparableSpaceLittleBesov`), in particular the little
-Hölder–Zygmund space `c^s = b^s_{∞,∞}`, and `B^s_{p,q}(E, F)` for `p, q < ∞`
-(`TauCeti.BesovSpace.separableSpace`).
+The Schwartz functions are dense in the little Besov space $`b^s_{p,\infty}`, for every
+$`1 \le p \le \infty`, and in $`B^s_{p,q}` for $`p, q < \infty`. With values in a separable Banach
+space $`F` the Schwartz space is separable ({name}`SchwartzMap.instSeparableSpace`), so these spaces
+are separable: $`b^s_{p,\infty}(E, F)`
+({forward}`TauCeti.BesovSpace.instSeparableSpaceLittleBesov`), in particular the little
+Hölder–Zygmund space $`c^s = b^s_{\infty,\infty}`, and $`B^s_{p,q}(E, F)` for $`p, q < \infty`
+({forward}`TauCeti.BesovSpace.separableSpace`).
 
-The space `B^s_{p,∞}(E, F)` itself is not separable for a nontrivial `E` and a nontrivial `F`, for
-any `s` and `p`, in particular the Hölder–Zygmund space `𝒞^s = B^s_{∞,∞}`
-(`TauCeti.BesovSpace.not_separableSpace`). This is why `c^s`, and not `𝒞^s`, serves as a separable
-carrier, and it shows again that the Schwartz functions are not dense in `B^s_{p,∞}`.
+The space $`B^s_{p,\infty}(E, F)` itself is not separable for a nontrivial $`E` and a nontrivial
+$`F`, for any $`s` and $`p`, in particular the Hölder–Zygmund space
+$`\mathcal{C}^s = B^s_{\infty,\infty}` ({forward}`TauCeti.BesovSpace.not_separableSpace`). This is
+why $`c^s`, and not $`\mathcal{C}^s`, serves as a separable carrier, and it shows again that the
+Schwartz functions are not dense in $`B^s_{p,\infty}`.
 
 ## The argument
 
 The bump function may be changed without changing the space up to isomorphism
-(`TauCeti.BesovSpace.bumpEquiv`), so take one with `φ.rOut < 2 φ.rIn`. Then for each `j` the
-shell `2^j φ.rOut ≤ ‖ξ‖ ≤ 2^{j+1} φ.rIn` is nonempty, and there the piece `ψ_{j+1}` of the
-Littlewood–Paley partition equals one and all other pieces vanish
-(`ContDiffBump.inhomogeneousLittlewoodPaley_eq_ite_of_le_norm_of_norm_le`). A Schwartz function
-`Rⱼ`, the inverse Fourier transform of a bump function in this shell, normalized by
-`‖Rⱼ‖_p = 2^{-s(j+1)}`, is therefore its own block of index `j + 1`, and all its other blocks
-vanish. For a set `A ⊆ ℕ` the series `∑_{j ∈ A} Rⱼ` converges absolutely in `B^{s-1}_{p,∞}`, where
-`‖Rⱼ‖_{B^{s-1}_{p,∞}} = 2^{-(j+1)}`, and its sum `V_A` has the blocks `Δ_{j+1} V_A = Rⱼ` for
-`j ∈ A` and `0` otherwise. So `V_A` lies in `B^s_{p,∞}`, and for `A ≠ B` some block of `V_A - V_B`
-is `± Rⱼ`, whence `‖V_A - V_B‖_{B^s_{p,∞}} ≥ 1`. The sets `A ⊆ ℕ` are uncountably many, and in a
-separable space every family of disjoint open balls is countable.
+({name}`TauCeti.BesovSpace.bumpEquiv`), so take one with
+$`\operatorname{rOut}(\varphi) < 2 \operatorname{rIn}(\varphi)`. Then for each $`j` the shell
+$`2^j \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^{j+1} \operatorname{rIn}(\varphi)` is nonempty,
+and there the piece $`\psi_{j+1}` of the Littlewood–Paley partition equals one and all other pieces
+vanish ({name}`ContDiffBump.inhomogeneousLittlewoodPaley_eq_ite_of_le_norm_of_norm_le`). A Schwartz
+function $`R_j`, the inverse Fourier transform of a bump function in this shell, normalized by
+$`\|R_j\|_p = 2^{-s(j+1)}`, is therefore its own block of index $`j + 1`, and all its other blocks
+vanish. For a set $`A \subseteq \mathbb{N}` the series $`\sum_{j \in A} R_j` converges absolutely in
+$`B^{s-1}_{p,\infty}`, where $`\|R_j\|_{B^{s-1}_{p,\infty}} = 2^{-(j+1)}`, and its sum $`V_A` has
+the blocks $`\Delta_{j+1} V_A = R_j` for $`j \in A` and $`0` otherwise. So $`V_A` lies in
+$`B^s_{p,\infty}`, and for $`A \ne B` some block of $`V_A - V_B` is $`\pm R_j`, whence
+$`\|V_A - V_B\|_{B^s_{p,\infty}} \ge 1`. The sets $`A \subseteq \mathbb{N}` are uncountably many,
+and in a separable space every family of disjoint open balls is countable.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Section 2.7.
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, Section 2.3.3 (density of the
-  Schwartz functions for `p, q < ∞`).
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, Section 2.3.3 (density of the
+  Schwartz functions for $`p, q < \infty`).
 -/
 
 public section
@@ -66,12 +73,13 @@ section Separable
 variable [SecondCountableTopology F] {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞}
   [Fact (1 ≤ p)]
 
-/-- **The little Besov space `b^s_{p,∞}` is separable**, for every `1 ≤ p ≤ ∞` and separable `F`;
-in particular so is the little Hölder–Zygmund space `c^s = b^s_{∞,∞}`. -/
+/-- *The little Besov space $`b^s_{p,\infty}` is separable*, for every $`1 \le p \le \infty` and
+separable {lean}`F`; in particular so is the little Hölder–Zygmund space
+$`c^s = b^s_{\infty,\infty}`. -/
 instance instSeparableSpaceLittleBesov : SeparableSpace (littleBesov F φ s p) :=
   (SchwartzMap.denseRange_toLittleBesovCLM φ s p).separableSpace (map_continuous _)
 
-/-- **The Besov space `B^s_{p,q}` is separable** for `p, q < ∞` and separable `F`. -/
+/-- *The Besov space $`B^s_{p,q}` is separable* for $`p, q < \infty` and separable {lean}`F`. -/
 theorem separableSpace [Fact (1 ≤ q)] (hp : p ≠ ∞) (hq : q ≠ ∞) :
     SeparableSpace (BesovSpace F φ s p q) :=
   (SchwartzMap.denseRange_toBesovSpaceCLM φ s hp hq).separableSpace (map_continuous _)
@@ -82,9 +90,10 @@ section NotSeparable
 
 variable {φ : ContDiffBump (0 : E)}
 
-/-- **A Schwartz function that is a single block.** If `φ.rOut < 2 φ.rIn`, there is a nonzero
+/-- *A Schwartz function that is a single block.* If {lean}`φ.rOut < 2 * φ.rIn`, there is a nonzero
 Schwartz function whose Fourier transform is supported in the shell
-`2^j φ.rOut ≤ ‖ξ‖ ≤ 2^{j+1} φ.rIn`, where `ψ_{j+1} = 1` and all other pieces vanish. -/
+$`2^j \operatorname{rOut}(\varphi) \le \|\xi\| \le 2^{j+1} \operatorname{rIn}(\varphi)`, where
+$`\psi_{j+1} = 1` and all other pieces vanish. -/
 private theorem exists_schwartzMap_ne_zero_inhomogeneousLittlewoodPaley_eq_ite [Nontrivial E]
     [Nontrivial F] (hφ : φ.rOut < 2 * φ.rIn) (j : ℕ) :
     ∃ f : 𝓢(E, F), f ≠ 0 ∧ ∀ k ξ, 𝓕 f ξ ≠ 0 →
@@ -117,8 +126,10 @@ private theorem exists_schwartzMap_ne_zero_inhomogeneousLittlewoodPaley_eq_ite [
     · linarith [norm_sub_norm_le (((a + b) / 2) • e) ξ, norm_sub_rev ξ (((a + b) / 2) • e)]
     · linarith [norm_le_insert' ξ (((a + b) / 2) • e)]
 
-/-- **Normalized single blocks.** If `φ.rOut < 2 φ.rIn`, there are Schwartz functions `Rⱼ` with
-`2^{s(j+1)} ‖Rⱼ‖_p = 1` whose spectra lie where `ψ_{j+1} = 1` and all other pieces vanish. -/
+/-- *Normalized single blocks.* If {lean}`φ.rOut < 2 * φ.rIn`, there are Schwartz functions $`R_j`
+with $`2^{s(j+1)} \|R_j\|_p = 1` whose spectra lie where $`\psi_{j+1} = 1` and all other pieces
+vanish.
+-/
 private theorem exists_schwartzMap_rpow_mul_norm_toLp_eq_one [Nontrivial E] [Nontrivial F]
     (hφ : φ.rOut < 2 * φ.rIn) (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ∃ R : ℕ → 𝓢(E, F), (∀ j, (2 : ℝ) ^ (s * (j + 1 : ℕ)) * ‖(R j).toLp p‖ = 1) ∧
@@ -134,9 +145,9 @@ private theorem exists_schwartzMap_rpow_mul_norm_toLp_eq_one [Nontrivial E] [Non
   rw [SchwartzMap.toLp_smul, norm_smul, Real.norm_of_nonneg (by positivity),
     div_mul_cancel₀ _ (hgn j).ne', mul_inv_cancel₀ (by positivity)]
 
-/-- **Blocks of a sum of single blocks.** If each `uⱼ ∈ B^s_{p,∞}` is a single block,
-`Δ_{j+1} uⱼ = gⱼ` and all its other blocks vanish, and the `uⱼ` with `j ∈ A` are summable, then
-their sum has the blocks `Δ_{j+1} = gⱼ` for `j ∈ A` and `0` otherwise. -/
+/-- *Blocks of a sum of single blocks.* If each $`u_j \in B^s_{p,\infty}` is a single block,
+$`\Delta_{j+1} u_j = g_j` and all its other blocks vanish, and the $`u_j` with $`j \in A` are
+summable, then their sum has the blocks $`\Delta_{j+1} = g_j` for $`j \in A` and $`0` otherwise. -/
 private theorem block_tsum_indicator {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {u : ℕ → BesovSpace F φ s p ∞} {g : ℕ → Lp F p (volume : Measure E)}
     (hu : ∀ j k, (u j).block k = if k = j + 1 then g j else 0) {A : Set ℕ}
@@ -157,10 +168,11 @@ private theorem block_tsum_indicator {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
   · rw [tsum_eq_single m fun j hj ↦ by simp [hj]]
     simp
 
-/-- **Sums of single blocks.** Let `Rⱼ` be Schwartz functions with `2^{s(j+1)} ‖Rⱼ‖_p = 1` whose
-spectra lie where `ψ_{j+1} = 1` and all other pieces vanish. For every `A ⊆ ℕ` there is
-`V ∈ B^s_{p,∞}` with the blocks `Δ_{j+1} V = Rⱼ` for `j ∈ A` and `0` otherwise: the sum of the `Rⱼ`,
-`j ∈ A`, which converges absolutely in `B^{s-1}_{p,∞}`. -/
+/-- *Sums of single blocks.* Let $`R_j` be Schwartz functions with $`2^{s(j+1)} \|R_j\|_p = 1` whose
+spectra lie where $`\psi_{j+1} = 1` and all other pieces vanish. For every $`A \subseteq \mathbb{N}`
+there is $`V \in B^s_{p,\infty}` with the blocks $`\Delta_{j+1} V = R_j` for $`j \in A` and $`0`
+otherwise: the sum of the $`R_j`, $`j \in A`, which converges absolutely in $`B^{s-1}_{p,\infty}`.
+-/
 private theorem exists_block_eq_indicator {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {R : ℕ → 𝓢(E, F)}
     (hRw : ∀ j, (2 : ℝ) ^ (s * (j + 1 : ℕ)) * ‖(R j).toLp p‖ = 1)
     (hR : ∀ j k ξ, 𝓕 (R j) ξ ≠ 0 →
@@ -209,9 +221,9 @@ private theorem exists_block_eq_indicator {s : ℝ} {p : ℝ≥0∞} [Fact (1 �
     (s := s) (φ := φ) T.block (fun k ↦ (coe_block T k).symm) hTw
   exact ⟨V, fun k ↦ (block_eq_of_toDistr_eq hV k).trans (hTblock k)⟩
 
-/-- **A uniformly separated family indexed by the subsets of `ℕ`.** If `φ.rOut < 2 φ.rIn`, there
-are elements `V_A ∈ B^s_{p,∞}`, `A ⊆ ℕ`, with `‖V_A - V_B‖ ≥ 1` whenever some `m` lies in `A` but
-not in `B`. -/
+/-- *A uniformly separated family indexed by the subsets of $`\mathbb{N}`.* If
+{lean}`φ.rOut < 2 * φ.rIn`, there are elements $`V_A \in B^s_{p,\infty}`, $`A \subseteq \mathbb{N}`,
+with $`\|V_A - V_B\| \ge 1` whenever some $`m` lies in $`A` but not in $`B`. -/
 private theorem exists_one_le_dist [Nontrivial E] [Nontrivial F]
     (hφ : φ.rOut < 2 * φ.rIn) (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ∃ V : Set ℕ → BesovSpace F φ s p ∞,
@@ -226,10 +238,10 @@ private theorem exists_one_le_dist [Nontrivial E] [Nontrivial F]
     exact rpow_mul_norm_block_le (V A - V B) (m + 1)
   exact ⟨V, hsep⟩
 
-/-- **The Besov space `B^s_{p,∞}` is not separable** on a nontrivial finite-dimensional space, with
-values in a nontrivial `F`, for every `s` and every `1 ≤ p ≤ ∞`; in particular the Hölder–Zygmund
-space `𝒞^s = B^s_{∞,∞}` is not separable, whereas its little space `c^s` is
-(`TauCeti.BesovSpace.instSeparableSpaceLittleBesov`). -/
+/-- *The Besov space $`B^s_{p,\infty}` is not separable* on a nontrivial finite-dimensional space,
+with values in a nontrivial {lean}`F`, for every {lean}`s` and every $`1 \le p \le \infty`; in
+particular the Hölder–Zygmund space $`\mathcal{C}^s = B^s_{\infty,\infty}` is not separable, whereas
+its little space $`c^s` is ({name}`TauCeti.BesovSpace.instSeparableSpaceLittleBesov`). -/
 theorem not_separableSpace [Nontrivial E] [Nontrivial F] (φ : ContDiffBump (0 : E)) (s : ℝ)
     (p : ℝ≥0∞) [Fact (1 ≤ p)] : ¬ SeparableSpace (BesovSpace F φ s p ∞) := by
   intro hsep

@@ -10,43 +10,50 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Embedding
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.FourierMultiplier
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional derivatives on Besov spaces
 
-A directional derivative `∂_v` is the Fourier multiplier with symbol `2πi ⟪ξ, v⟫`, which has
-order `1`. So it maps `B^s_{p,q}` to `B^{s-1}_{p,q}` for all `s ∈ ℝ` and `1 ≤ p, q ≤ ∞`
-(`TauCeti.BesovSpace.lineDerivCLM`). In dimension `d`, for `p ≤ r` and `s > d (1/p - 1/r) + 1`, it
-maps `B^s_{p,q}` to `Lʳ` (`TauCeti.BesovSpace.exists_lineDerivOp_toDistr_eq_and_norm_le`).
+A directional derivative $`\partial_v` is the Fourier multiplier with symbol
+$`2\pi i \langle \xi, v \rangle`, which has order $`1`. So it maps $`B^s_{p,q}` to $`B^{s-1}_{p,q}`
+for all $`s \in \mathbb{R}` and $`1 \le p, q \le \infty`
+({forward}`TauCeti.BesovSpace.lineDerivCLM`). In dimension $`d`, for $`p \le r` and
+$`s > d(1/p - 1/r) + 1`, it maps $`B^s_{p,q}` to $`L^r`
+({forward}`TauCeti.BesovSpace.exists_lineDerivOp_toDistr_eq_and_norm_le`).
 
-Conversely, regularity of the first derivatives gives regularity of the function. Let `b` be an
-orthonormal basis of `E`, let `s ∈ ℝ` and `1 ≤ p, q ≤ ∞`. If `f ∈ Lᵖ` and each directional
-derivative `∂_{bᵢ} f` lies in the inhomogeneous Besov space `B^s_{p,q}`, then `f` lies in
-`B^{s+1}_{p,q}`, with
+Conversely, regularity of the first derivatives gives regularity of the function. Let $`b` be an
+orthonormal basis of $`E`, let $`s \in \mathbb{R}` and $`1 \le p, q \le \infty`. If $`f \in L^p` and
+each directional derivative $`\partial_{b_i} f` lies in the inhomogeneous Besov space $`B^s_{p,q}`,
+then $`f` lies in $`B^{s+1}_{p,q}`, with
 
-`‖f‖_{B^{s+1}_{p,q}} ≤ C (‖f‖_p + ∑ᵢ ‖∂_{bᵢ} f‖_{B^s_{p,q}})`,
+$`\|f\|_{B^{s+1}_{p,q}} \le C (\|f\|_p + \sum_i \|\partial_{b_i} f\|_{B^s_{p,q}})`,
 
-where `C` depends only on the bump function and on `b`, not on `s`, `p` or `q`
-(`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_lineDerivOp_eq`). One derivative more in
-every direction is one order more on the Besov scale. Applied repeatedly, this recognises the
-Besov regularity of a function of class `C^k` from that of its derivatives of order `k`.
+where $`C` depends only on the bump function and on $`b`, not on $`s`, $`p` or $`q`
+({forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_lineDerivOp_eq`). One derivative more
+in every direction is one order more on the Besov scale. Applied repeatedly, this recognises the
+Besov regularity of a function of class $`C^k` from that of its derivatives of order $`k`.
 
 ## The argument for the converse
 
-The low-frequency block `Δ₀ f` is bounded on `Lᵖ` by `‖f‖_p`. For `j ≥ 0` the block `Δ_{j+1} f`
-has Fourier transform carried by the annulus `2^j φ.rIn ≤ ‖ξ‖ ≤ 2^{j+1} φ.rOut`, where the reverse
-Bernstein inequality (`OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq`) bounds
-it by `2^{-j}` times its first derivatives:
+The low-frequency block $`\Delta_0 f` is bounded on $`L^p` by $`\|f\|_p`. For $`j \ge 0` the block
+$`\Delta_{j+1} f` has Fourier transform carried by the annulus
+$`2^j \operatorname{rIn}(\varphi) \le \|\xi\| \le 2^{j+1} \operatorname{rOut}(\varphi)` (with the
+radii {name}`ContDiffBump.rIn` and {name}`ContDiffBump.rOut` of $`\varphi`), where the reverse
+Bernstein inequality ({name}`OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq`)
+bounds it by $`2^{-j}` times its first derivatives:
 
-`‖Δ_{j+1} f‖_p ≤ C 2^{-j} ∑ᵢ ‖∂_{bᵢ} Δ_{j+1} f‖_p = C 2^{-j} ∑ᵢ ‖Δ_{j+1} ∂_{bᵢ} f‖_p`.
+$`\|\Delta_{j+1} f\|_p \le C 2^{-j} \sum_i \|\partial_{b_i} \Delta_{j+1} f\|_p = C 2^{-j} \sum_i \|\Delta_{j+1} \partial_{b_i} f\|_p`.
 
-Multiplying by `2^{(j+1)(s+1)}` bounds the weighted blocks of `f` of order `s + 1` by those of the
-`∂_{bᵢ} f` of order `s`, so the `ℓ^q` norm of the former is controlled by the Besov norms of the
-latter.
+Multiplying by $`2^{(j+1)(s+1)}` bounds the weighted blocks of $`f` of order $`s + 1` by those of
+the $`\partial_{b_i} f` of order $`s`, so the $`\mathcal{l}^q` norm of the former is controlled by
+the Besov norms of the latter.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §2.3.8 (lifting property).
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §2.3.8 (lifting property).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Lemma 2.1 (Bernstein's inequalities).
 -/
@@ -64,15 +71,16 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 namespace TauCeti.BesovSpace
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The symbol `ξ ↦ ⟪ξ, v⟫` of a directional derivative, as a continuous linear map. -/
+/-- The symbol $`\xi \mapsto \langle \xi, v \rangle` of a directional derivative, as a continuous
+linear map. -/
 private theorem ofReal_inner_eq_comp_innerSL (v : E) :
     (fun ξ : E ↦ ((inner ℝ ξ v : ℝ) : ℂ)) = ⇑(Complex.ofRealCLM ∘L innerSL ℝ v) := by
   ext ξ
   simp [real_inner_comm]
 
 variable (F) in
-/-- **Directional derivatives on Besov spaces.** The derivative `∂_v`, as a bounded operator
-`B^s_{p,q} → B^{s'}_{p,q}` for `s' = s - 1`. -/
+/-- *Directional derivatives on Besov spaces.* The derivative $`\partial_v`, as a bounded operator
+$`B^s_{p,q} \to B^{s'}_{p,q}` for $`s' = s - 1`. -/
 def lineDerivCLM (φ : ContDiffBump (0 : E)) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] {s s' : ℝ}
     (hs : s' = s - 1) (v : E) : BesovSpace F φ s p q →L[ℂ] BesovSpace F φ s' p q :=
   (2 * Real.pi * Complex.I : ℂ) •
@@ -83,7 +91,8 @@ def lineDerivCLM (φ : ContDiffBump (0 : E)) (p q : ℝ≥0∞) [Fact (1 ≤ p)]
         exact (Complex.ofRealCLM ∘L innerSL ℝ v).norm_iteratedFDeriv_le_one_add_norm_sq_rpow i ξ⟩)
       hs
 
-/-- `lineDerivCLM F φ p q hs v` acts on the underlying tempered distributions by `∂_v`. -/
+/-- {lean}`lineDerivCLM F φ p q hs v` acts on the underlying tempered distributions by
+$`\partial_v`. -/
 @[simp]
 theorem toDistr_lineDerivCLM {φ : ContDiffBump (0 : E)} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] {s s' : ℝ} (hs : s' = s - 1) (v : E) (u : BesovSpace F φ s p q) :
@@ -92,9 +101,10 @@ theorem toDistr_lineDerivCLM {φ : ContDiffBump (0 : E)} {p q : ℝ≥0∞} [Fac
     lineDeriv_eq_fourierMultiplierCLM]
 
 variable (F) in
-/-- **Derivatives of Besov functions in `Lʳ`.** For `p ≤ r` and `s > d (1/p - 1/r) + 1`, where `d`
-is the dimension of `E` and `1/∞ = 0`, there is `C` such that for every `u ∈ B^s_{p,q}` the
-derivative `∂_v u` is an `Lʳ` function `h` with `‖h‖_r ≤ C ‖u‖`. -/
+/-- *Derivatives of Besov functions in $`L^r`.* For $`p \le r` and $`s > d(1/p - 1/r) + 1`, where
+$`d` is the dimension of {lean}`E` and $`1/\infty = 0`, there is $`C` such that for every
+$`u \in B^s_{p,q}` the derivative $`\partial_v u` is an $`L^r` function $`h` with
+$`\|h\|_r \le C \|u\|`. -/
 theorem exists_lineDerivOp_toDistr_eq_and_norm_le (φ : ContDiffBump (0 : E)) {p r : ℝ≥0∞}
     (q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ r)] [Fact (1 ≤ q)] (hpr : p ≤ r) {s : ℝ}
     (hs : Module.finrank ℝ E * (p.toReal⁻¹ - r.toReal⁻¹) + 1 < s) (v : E) :
@@ -107,10 +117,11 @@ theorem exists_lineDerivOp_toDistr_eq_and_norm_le (φ : ContDiffBump (0 : E)) {p
   simp only [S, ContinuousLinearMap.comp_apply, coe_toLpCLM, toDistr_inclusionOfExponentLE,
     toDistr_lineDerivCLM]
 
-/-- **One block from the first derivatives.** There is `c`, depending only on `φ` and the
-orthonormal basis `b`, with the following property. If the block `Δ_{j+1} f` of `f ∈ Lᵖ` is the
-`Lᵖ` function `g`, whose derivatives `∂_{bᵢ} g` are the `Lᵖ` functions `hᵢ`, then for every
-`s ∈ ℝ` the weighted block `2^{(j+1)(s+1)} ‖g‖_p` is at most `c ∑ᵢ 2^{(j+1)s} ‖hᵢ‖_p`. -/
+/-- *One block from the first derivatives.* There is $`c`, depending only on {lean}`φ` and the
+orthonormal basis {lean}`b`, with the following property. If the block $`\Delta_{j+1} f` of
+$`f \in L^p` is the $`L^p` function $`g`, whose derivatives $`\partial_{b_i} g` are the $`L^p`
+functions $`h_i`, then for every $`s \in \mathbb{R}` the weighted block $`2^{(j+1)(s+1)} \|g\|_p` is
+at most $`c \sum_i 2^{(j+1)s} \|h_i\|_p`. -/
 private theorem exists_rpow_mul_norm_littlewoodPaleyBlock_succ_le (φ : ContDiffBump (0 : E))
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (s : ℝ) (f : Lp F p (volume : Measure E))
@@ -145,11 +156,11 @@ private theorem exists_rpow_mul_norm_littlewoodPaleyBlock_succ_le (φ : ContDiff
         rw [h2, ← Finset.mul_sum]
         field_simp
 
-/-- **Besov regularity from the first derivatives.** Let `b` be an orthonormal basis of `E`. There
-is `C`, depending only on `φ` and `b`, with the following property. Let `s ∈ ℝ`,
-`1 ≤ p, q ≤ ∞` and `f ∈ Lᵖ`. If every directional derivative `∂_{bᵢ} f` is an element `vᵢ` of
-`B^s_{p,q}`, then `f` is an element of `B^{s+1}_{p,q}` of norm at most
-`C (‖f‖_p + ∑ᵢ ‖vᵢ‖)`. -/
+/-- *Besov regularity from the first derivatives.* Let {lean}`b` be an orthonormal basis of
+{lean}`E`. There is $`C`, depending only on {lean}`φ` and {lean}`b`, with the following property.
+Let $`s \in \mathbb{R}`, $`1 \le p, q \le \infty` and $`f \in L^p`. If every directional derivative
+$`\partial_{b_i} f` is an element $`v_i` of $`B^s_{p,q}`, then $`f` is an element of
+$`B^{s+1}_{p,q}` of norm at most $`C (\|f\|_p + \sum_i \|v_i\|)`. -/
 theorem exists_toDistr_eq_and_norm_le_of_lineDerivOp_eq (φ : ContDiffBump (0 : E)) {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ E) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]

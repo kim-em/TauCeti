@@ -10,41 +10,46 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.Normed.Lp.DyadicWeight
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embeddings of inhomogeneous Besov spaces
 
 This file establishes the fundamental continuous embeddings of the inhomogeneous Besov scale
-`B^s_{p,q}` (`TauCeti.BesovSpace`): monotonicity in the smoothness and fine indices, the Bernstein
-embedding in the integrability exponent, and the comparisons with the Lebesgue spaces `Lᵖ`.
+$`B^s_{p,q}` ({name}`TauCeti.BesovSpace`): monotonicity in the smoothness and fine indices, the
+Bernstein embedding in the integrability exponent, and the comparisons with the Lebesgue spaces
+$`L^p`.
 
 ## Main declarations
 
-* `TemperedDistribution.MemBesov.mono` and `TauCeti.BesovSpace.inclusion`:
-  `B^s_{p,q} ⊆ B^{s'}_{p,q'}` with norm at most `1` for `s' ≤ s` and `q ≤ q'`.
-* `TemperedDistribution.MemBesov.of_lt` and `TauCeti.BesovSpace.inclusionOfLT`:
-  `B^s_{p,q} ⊆ B^{s'}_{p,q'}` for `s' < s` and arbitrary `q, q'` (`q' ≠ 0` at the predicate level,
-  `1 ≤ q, q'` for the bundled map), with norm at most `(1 - 2^{s' - s})⁻¹`.
-* `TemperedDistribution.MemBesov.mono_exponent` and `TauCeti.BesovSpace.inclusionOfExponentLE`:
-  the Bernstein embedding `B^s_{p,q} ⊆ B^{s - n (1/p - 1/r)}_{r,q}` for `p ≤ r` in dimension `n`,
-  bounded uniformly in `s` and `q` (`TauCeti.BesovSpace.exists_norm_inclusionOfExponentLE_le`).
-  The Fourier transform of each block `Δⱼ u` is carried by the ball of radius `2^j φ.rOut`, so
-  Bernstein's inequality bounds its `Lʳ` norm by `C 2^{j n (1/p - 1/r)}` times its `Lᵖ` norm, with
-  `C` independent of `j` and `u`.
-* `MeasureTheory.Lp.memBesov` and `TauCeti.BesovSpace.ofLpCLM`: the continuous inclusion
-  `Lᵖ ⊆ B^0_{p,∞}` for `1 ≤ p ≤ ∞`, bounded uniformly in `p`
-  (`TauCeti.BesovSpace.exists_norm_ofLpCLM_le`).
-* `TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_zero_one`: the endpoint embedding
-  `B^0_{p,1} ⊆ Lᵖ` with `‖f‖_p ≤ ‖u‖`.
-* `TauCeti.BesovSpace.toLpCLM`: the continuous inclusion `B^s_{p,q} ⊆ Lᵖ` for `s > 0`, with norm
-  at most `(1 - 2^{-s})⁻¹`.
+* {forward}`TemperedDistribution.MemBesov.mono` and {forward}`TauCeti.BesovSpace.inclusion`:
+  $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` with norm at most $`1` for $`s' \le s` and $`q \le q'`.
+* {forward}`TemperedDistribution.MemBesov.of_lt` and {forward}`TauCeti.BesovSpace.inclusionOfLT`:
+  $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` for $`s' < s` and arbitrary $`q, q'` ($`q' \ne 0` at the
+  predicate level, $`1 \le q, q'` for the bundled map), with norm at most $`(1 - 2^{s' - s})^{-1}`.
+* {forward}`TemperedDistribution.MemBesov.mono_exponent` and
+  {forward}`TauCeti.BesovSpace.inclusionOfExponentLE`: the Bernstein embedding
+  $`B^s_{p,q} \subseteq B^{s - n (1/p - 1/r)}_{r,q}` for $`p \le r` in dimension $`n`, bounded
+  uniformly in $`s` and $`q` ({forward}`TauCeti.BesovSpace.exists_norm_inclusionOfExponentLE_le`).
+  The Fourier transform of each block $`\Delta_j u` is carried by the ball of radius
+  $`2^j \operatorname{rOut}(\varphi)`, so Bernstein's inequality bounds its $`L^r` norm by
+  $`C 2^{j n (1/p - 1/r)}` times its $`L^p` norm, with $`C` independent of $`j` and $`u`.
+* {forward}`MeasureTheory.Lp.memBesov` and {forward}`TauCeti.BesovSpace.ofLpCLM`: the continuous
+  inclusion $`L^p \subseteq B^0_{p,\infty}` for $`1 \le p \le \infty`, bounded uniformly in $`p`
+  ({forward}`TauCeti.BesovSpace.exists_norm_ofLpCLM_le`).
+* {forward}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_zero_one`: the endpoint embedding
+  $`B^0_{p,1} \subseteq L^p` with $`\|f\|_p \le \|u\|`.
+* {forward}`TauCeti.BesovSpace.toLpCLM`: the continuous inclusion $`B^s_{p,q} \subseteq L^p` for
+  $`s > 0`, with norm at most $`(1 - 2^{-s})^{-1}`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Section 6.2.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Section 6.2.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Proposition 2.71.
-* H. Triebel, *Theory of Function Spaces*, Sections 2.3 and 2.7.1.
+* H. Triebel, _Theory of Function Spaces_, Sections 2.3 and 2.7.1.
 -/
 
 public section
@@ -63,22 +68,23 @@ section MemBesov
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Monotonicity of the Besov scale.** `B^s_{p,q} ⊆ B^{s'}_{p,q'}` for `s' ≤ s` and `q ≤ q'`. -/
+/-- *Monotonicity of the Besov scale.* $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` for $`s' \le s` and
+$`q \le q'`. -/
 theorem MemBesov.mono {u : 𝓢'(E, F)} {s' : ℝ} {q' : ℝ≥0∞} (hu : u.MemBesov φ s p q)
     (hs : s' ≤ s) (hq : q ≤ q') : u.MemBesov φ s' p q' := by
   obtain ⟨f, hf, hmem⟩ := memBesov_iff.1 hu
   exact memBesov_iff.2 ⟨f, hf, hmem.two_rpow_mul_mono hs hq⟩
 
-/-- **Strict monotonicity of the Besov scale.** `B^s_{p,q} ⊆ B^{s'}_{p,q'}` for `s' < s`, every
-`q` and every `q' ≠ 0`: the weighted blocks for `s'` decay geometrically. -/
+/-- *Strict monotonicity of the Besov scale.* $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` for $`s' < s`,
+every {lean}`q` and every $`q' \ne 0`: the weighted blocks for {lean}`s'` decay geometrically. -/
 theorem MemBesov.of_lt {u : 𝓢'(E, F)} {s' : ℝ} {q' : ℝ≥0∞} (hu : u.MemBesov φ s p q)
     (hs : s' < s) (hq' : q' ≠ 0) : u.MemBesov φ s' p q' := by
   obtain ⟨f, hf, hmem⟩ := memBesov_iff.1 hu
   exact memBesov_iff.2 ⟨f, hf, hmem.two_rpow_mul_of_lt hs hq'⟩
 
-/-- **The Bernstein embedding.** For `p ≤ r`, `B^s_{p,q} ⊆ B^{s - n (1/p - 1/r)}_{r,q}`, where `n`
-is the dimension of `E` and `1/∞ = 0`: raising the integrability exponent of the blocks from `p`
-to `r` costs `n (1/p - 1/r)` orders of smoothness. -/
+/-- *The Bernstein embedding.* For $`p \le r`, $`B^s_{p,q} \subseteq B^{s - n (1/p - 1/r)}_{r,q}`,
+where $`n` is the dimension of {lean}`E` and $`1/\infty = 0`: raising the integrability exponent of
+the blocks from {lean}`p` to {lean}`r` costs $`n(1/p - 1/r)` orders of smoothness. -/
 theorem MemBesov.mono_exponent {u : 𝓢'(E, F)} {r : ℝ≥0∞} [Fact (1 ≤ r)]
     (hu : u.MemBesov φ s p q) (hpr : p ≤ r) :
     u.MemBesov φ (s - Module.finrank ℝ E * (p.toReal⁻¹ - r.toReal⁻¹)) r q := by
@@ -94,8 +100,8 @@ end MemBesov
 
 end TemperedDistribution
 
-/-- **Inclusion of `Lᵖ` in `B^0_{p,∞}`.** Every `f ∈ Lᵖ` has Littlewood–Paley blocks bounded in
-`Lᵖ` uniformly in `j`, so `(f : 𝓢'(E, F))` lies in `B^0_{p,∞}`. -/
+/-- *Inclusion of $`L^p` in $`B^0_{p,\infty}`.* Every $`f \in L^p` has Littlewood–Paley blocks
+bounded in $`L^p` uniformly in $`j`, so $`(f : \mathcal{S}'(E, F))` lies in $`B^0_{p,\infty}`. -/
 theorem MeasureTheory.Lp.memBesov {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (f : Lp F p (volume : Measure E)) (φ : ContDiffBump (0 : E)) :
     (f : 𝓢'(E, F)).MemBesov φ 0 p ∞ := by
@@ -115,8 +121,8 @@ section Inclusion
 
 variable {s' : ℝ} {q' : ℝ≥0∞} [Fact (1 ≤ q)] [Fact (1 ≤ q')]
 
-/-- For `s' ≤ s` and `q ≤ q'`, the `B^{s'}_{p,q'}` norm of a distribution is at most its
-`B^s_{p,q}` norm. -/
+/-- For $`s' \le s` and $`q \le q'`, the $`B^{s'}_{p,q'}` norm of a distribution is at most its
+$`B^s_{p,q}` norm. -/
 private theorem norm_le_of_toDistr_eq_of_le (hs : s' ≤ s) (hq : q ≤ q')
     {u : BesovSpace F φ s p q} {v : BesovSpace F φ s' p q'} (h : u.toDistr = v.toDistr) :
     ‖v‖ ≤ ‖u‖ := by
@@ -126,8 +132,8 @@ private theorem norm_le_of_toDistr_eq_of_le (hs : s' ≤ s) (hq : q ≤ q')
   gcongr
   exact one_le_two
 
-/-- For `s' < s`, the `B^{s'}_{p,q'}` norm of a distribution is at most `(1 - 2^{s' - s})⁻¹` times
-its `B^s_{p,q}` norm: the weighted blocks for `s'` decay geometrically. -/
+/-- For $`s' < s`, the $`B^{s'}_{p,q'}` norm of a distribution is at most $`(1 - 2^{s' - s})^{-1}`
+times its $`B^s_{p,q}` norm: the weighted blocks for {lean}`s'` decay geometrically. -/
 private theorem norm_le_of_toDistr_eq_of_lt (hs : s' < s) {u : BesovSpace F φ s p q}
     {v : BesovSpace F φ s' p q'} (h : u.toDistr = v.toDistr) :
     ‖v‖ ≤ (1 - 2 ^ (s' - s))⁻¹ * ‖u‖ := by
@@ -139,8 +145,8 @@ private theorem norm_le_of_toDistr_eq_of_lt (hs : s' < s) {u : BesovSpace F φ s
   exact mul_le_mul_of_nonneg_left (rpow_mul_norm_block_le u j) (by positivity)
 
 variable (F φ p) in
-/-- **Monotonicity of the Besov scale.** For `s' ≤ s` and `q ≤ q'`, `B^s_{p,q} ⊆ B^{s'}_{p,q'}`
-with `‖u‖_{B^{s'}_{p,q'}} ≤ ‖u‖_{B^s_{p,q}}`. -/
+/-- *Monotonicity of the Besov scale.* For $`s' \le s` and $`q \le q'`,
+$`B^s_{p,q} \subseteq B^{s'}_{p,q'}` with $`\|u\|_{B^{s'}_{p,q'}} \le \|u\|_{B^s_{p,q}}`. -/
 def inclusion (hs : s' ≤ s) (hq : q ≤ q') : BesovSpace F φ s p q →L[ℂ] BesovSpace F φ s' p q' :=
   LinearMap.mkContinuous
     { toFun u := (u.memBesov_toDistr.mono hs hq).toBesovSpace
@@ -162,9 +168,10 @@ theorem norm_inclusion_le (hs : s' ≤ s) (hq : q ≤ q') (u : BesovSpace F φ s
   norm_le_of_toDistr_eq_of_le hs hq (toDistr_inclusion hs hq u).symm
 
 variable (F φ p q q') in
-/-- **Strict monotonicity of the Besov scale.** For `s' < s` and arbitrary fine indices `q, q'`,
-`B^s_{p,q} ⊆ B^{s'}_{p,q'}` with `‖u‖_{B^{s'}_{p,q'}} ≤ (1 - 2^{s' - s})⁻¹ ‖u‖_{B^s_{p,q}}`: a
-loss of smoothness absorbs every change of the fine index. -/
+/-- *Strict monotonicity of the Besov scale.* For $`s' < s` and arbitrary fine indices $`q, q'`,
+$`B^s_{p,q} \subseteq B^{s'}_{p,q'}` with
+$`\|u\|_{B^{s'}_{p,q'}} \le (1 - 2^{s' - s})^{-1} \|u\|_{B^s_{p,q}}`: a loss of smoothness absorbs
+every change of the fine index. -/
 def inclusionOfLT (hs : s' < s) : BesovSpace F φ s p q →L[ℂ] BesovSpace F φ s' p q' :=
   LinearMap.mkContinuous
     { toFun u := (u.memBesov_toDistr.of_lt hs (zero_lt_one.trans_le Fact.out).ne').toBesovSpace
@@ -191,8 +198,8 @@ section PositiveSmoothness
 
 open Filter
 
-/-- **The endpoint embedding `B^0_{p,1} ⊆ Lᵖ`.** Every `u ∈ B^0_{p,1}` is the tempered distribution
-of an `Lᵖ` function `f` with `‖f‖_p ≤ ‖u‖`. -/
+/-- *The endpoint embedding $`B^0_{p,1} \subseteq L^p`.* Every $`u \in B^0_{p,1}` is the tempered
+distribution of an $`L^p` function $`f` with $`\|f\|_p \le \|u\|`. -/
 theorem exists_toDistr_eq_and_norm_le_of_zero_one (u : BesovSpace F φ 0 p 1) :
     ∃ f : Lp F p (volume : Measure E), u.toDistr = f ∧ ‖f‖ ≤ ‖u‖ := by
   -- The `B^0_{p,1}` norm is `∑ⱼ ‖Δⱼ u‖_p`, so the series `f = ∑ⱼ Δⱼ u` converges absolutely in
@@ -207,8 +214,8 @@ theorem exists_toDistr_eq_and_norm_le_of_zero_one (u : BesovSpace F φ 0 p 1) :
 
 variable [Fact (1 ≤ q)]
 
-/-- For `0 < s`, the Littlewood–Paley blocks of `u ∈ B^s_{p,q}` sum in `Lᵖ` to a function of norm
-at most `(1 - 2^{-s})⁻¹ ‖u‖` representing `u.toDistr`. -/
+/-- For $`0 < s`, the Littlewood–Paley blocks of $`u \in B^s_{p,q}` sum in $`L^p` to a function of
+norm at most $`(1 - 2^{-s})^{-1} \|u\|` representing {lean}`u.toDistr`. -/
 private theorem exists_hasSum_block_and_norm_le (hs : 0 < s) (u : BesovSpace F φ s p q) :
     ∃ f : Lp F p (volume : Measure E), HasSum u.block f ∧ (f : 𝓢'(E, F)) = u.toDistr ∧
       ‖f‖ ≤ (1 - 2 ^ (-s))⁻¹ * ‖u‖ := by
@@ -230,9 +237,9 @@ private theorem exists_hasSum_block_and_norm_le (hs : 0 < s) (u : BesovSpace F �
           rw [tsum_mul_left, tsum_geometric_of_lt_one (by positivity) hr, mul_comm]
 
 variable (F φ p q) in
-/-- **The inclusion `B^s_{p,q} ⊆ Lᵖ` for `s > 0`.** For positive smoothness `s > 0`, the blocks
-`Δⱼ u` of `u ∈ B^s_{p,q}` sum absolutely in `Lᵖ` to a function representing `u.toDistr`, of `Lᵖ`
-norm at most `(1 - 2^{-s})⁻¹ ‖u‖`. -/
+/-- *The inclusion $`B^s_{p,q} \subseteq L^p` for $`s > 0`.* For positive smoothness $`s > 0`, the
+blocks $`\Delta_j u` of $`u \in B^s_{p,q}` sum absolutely in $`L^p` to a function representing
+the tempered distribution underlying $`u`, of $`L^p` norm at most $`(1 - 2^{-s})^{-1} \|u\|`. -/
 def toLpCLM (hs : 0 < s) : BesovSpace F φ s p q →L[ℂ] Lp F p (volume : Measure E) :=
   LinearMap.mkContinuous
     { toFun u := (exists_hasSum_block_and_norm_le hs u).choose
@@ -242,26 +249,28 @@ def toLpCLM (hs : 0 < s) : BesovSpace F φ s p q →L[ℂ] Lp F p (volume : Meas
         simp [(exists_hasSum_block_and_norm_le hs _).choose_spec.2.1] }
     (1 - 2 ^ (-s))⁻¹ fun u ↦ (exists_hasSum_block_and_norm_le hs u).choose_spec.2.2
 
-/-- The `Lᵖ` representative `toLpCLM F φ p q hs u` realises `u.toDistr`. -/
+/-- The $`L^p` representative {lean}`toLpCLM F φ p q hs u` realises {lean}`u.toDistr`. -/
 @[simp] theorem coe_toLpCLM (hs : 0 < s) (u : BesovSpace F φ s p q) :
     (toLpCLM F φ p q hs u : 𝓢'(E, F)) = u.toDistr :=
   (exists_hasSum_block_and_norm_le hs u).choose_spec.2.1
 
-/-- For `s > 0`, the blocks `Δⱼ u` sum in `Lᵖ` to `toLpCLM F φ p q hs u`. -/
+/-- For $`s > 0`, the blocks $`\Delta_j u` sum in $`L^p` to {lean}`toLpCLM F φ p q hs u`. -/
 theorem hasSum_block (hs : 0 < s) (u : BesovSpace F φ s p q) :
     HasSum u.block (toLpCLM F φ p q hs u) :=
   (exists_hasSum_block_and_norm_le hs u).choose_spec.1
 
-/-- For `s > 0`, the sequence of blocks `Δⱼ u` is summable in `Lᵖ`. -/
+/-- For $`s > 0`, the sequence of blocks $`\Delta_j u` is summable in $`L^p`. -/
 theorem summable_block (hs : 0 < s) (u : BesovSpace F φ s p q) : Summable u.block :=
   (hasSum_block hs u).summable
 
-/-- Pointwise `Lᵖ` norm bound `‖toLpCLM u‖_p ≤ (1 - 2^{-s})⁻¹ ‖u‖` for `s > 0`. -/
+/-- Pointwise $`L^p` norm bound $`\|\operatorname{toLpCLM}(u)\|_p \le (1 - 2^{-s})^{-1} \|u\|` for
+$`s > 0`. -/
 theorem norm_toLpCLM_apply_le (hs : 0 < s) (u : BesovSpace F φ s p q) :
     ‖toLpCLM F φ p q hs u‖ ≤ (1 - 2 ^ (-s))⁻¹ * ‖u‖ :=
   (exists_hasSum_block_and_norm_le hs u).choose_spec.2.2
 
-/-- Operator norm bound `‖toLpCLM‖ ≤ (1 - 2^{-s})⁻¹` for `s > 0`, independent of `p` and `q`. -/
+/-- Operator norm bound {lean}`‖toLpCLM F φ p q hs‖ ≤ (1 - 2 ^ (-s))⁻¹` for $`s > 0`, independent of
+{lean}`p` and {lean}`q`. -/
 theorem norm_toLpCLM_le (hs : 0 < s) : ‖toLpCLM F φ p q hs‖ ≤ (1 - 2 ^ (-s))⁻¹ :=
   LinearMap.mkContinuous_norm_le _
     (inv_nonneg.2 (sub_nonneg.2 (Real.rpow_le_one_of_one_le_of_nonpos one_le_two
@@ -273,8 +282,9 @@ section Bernstein
 
 variable {r : ℝ≥0∞} [Fact (1 ≤ r)]
 
-/-- For `p ≤ r` there is `C`, independent of `s` and `q`, such that the
-`B^{s - n (1/p - 1/r)}_{r,q}` norm of a distribution is at most `C` times its `B^s_{p,q}` norm. -/
+/-- For $`p \le r` there is $`C`, independent of $`s` and $`q`, such that the
+$`B^{s - n (1/p - 1/r)}_{r,q}` norm of a distribution is at most $`C` times its $`B^s_{p,q}` norm.
+-/
 private theorem exists_norm_le_of_toDistr_eq_of_exponent_le (hpr : p ≤ r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {s : ℝ} {q : ℝ≥0∞} [Fact (1 ≤ q)] {u : BesovSpace F φ s p q}
       {v : BesovSpace F φ (s - Module.finrank ℝ E * (p.toReal⁻¹ - r.toReal⁻¹)) r q},
@@ -299,10 +309,11 @@ private theorem exists_norm_le_of_toDistr_eq_of_exponent_le (hpr : p ≤ r) :
 variable [Fact (1 ≤ q)]
 
 variable (F φ q) in
-/-- **The Bernstein embedding.** For `p ≤ r`, `B^s_{p,q} ⊆ B^{s - n (1/p - 1/r)}_{r,q}`
-continuously, where `n` is the dimension of `E` and `1/∞ = 0`. The norm of the inclusion is
-bounded independently of `s` and `q` (`TauCeti.BesovSpace.exists_norm_inclusionOfExponentLE_le`).
-At the level of the predicate this is `TemperedDistribution.MemBesov.mono_exponent`. -/
+/-- *The Bernstein embedding.* For $`p \le r`, $`B^s_{p,q} \subseteq B^{s - n (1/p - 1/r)}_{r,q}`
+continuously, where $`n` is the dimension of {lean}`E` and $`1/\infty = 0`. The norm of the
+inclusion is bounded independently of {lean}`s` and {lean}`q`
+({forward}`TauCeti.BesovSpace.exists_norm_inclusionOfExponentLE_le`). At the level of the predicate
+this is {name}`TemperedDistribution.MemBesov.mono_exponent`. -/
 def inclusionOfExponentLE (hpr : p ≤ r) :
     BesovSpace F φ s p q →L[ℂ]
       BesovSpace F φ (s - Module.finrank ℝ E * (p.toReal⁻¹ - r.toReal⁻¹)) r q :=
@@ -318,10 +329,10 @@ theorem toDistr_inclusionOfExponentLE (hpr : p ≤ r) (u : BesovSpace F φ s p q
     (inclusionOfExponentLE F φ q hpr u).toDistr = u.toDistr := by simp [inclusionOfExponentLE]
 
 variable (F φ) in
-/-- **The Bernstein embedding is bounded uniformly in `s` and `q`.** For `p ≤ r` there is `C`,
-depending only on `E`, `F`, `p`, `r` and `φ`, with
-`‖u‖_{B^{s - n (1/p - 1/r)}_{r,q}} ≤ C ‖u‖_{B^s_{p,q}}` for every `s`, every `q ≥ 1` and every
-`u ∈ B^s_{p,q}`. -/
+/-- *The Bernstein embedding is bounded uniformly in $`s` and $`q`.* For $`p \le r` there is $`C`,
+depending only on {lean}`E`, {lean}`F`, {lean}`p`, {lean}`r` and {lean}`φ`, with
+$`\|u\|_{B^{s - n (1/p - 1/r)}_{r,q}} \le C \|u\|_{B^s_{p,q}}` for every $`s`, every $`q \ge 1` and
+every $`u \in B^s_{p,q}`. -/
 theorem exists_norm_inclusionOfExponentLE_le (hpr : p ≤ r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {s : ℝ} {q : ℝ≥0∞} [Fact (1 ≤ q)] (u : BesovSpace F φ s p q),
       ‖inclusionOfExponentLE F φ q hpr u‖ ≤ C * ‖u‖ := by
@@ -332,8 +343,8 @@ end Bernstein
 
 section OfLp
 
-/-- There is `C`, depending only on `E`, `F` and `φ`, such that `‖f‖_{B^0_{p,∞}} ≤ C ‖f‖_p` for
-every `1 ≤ p ≤ ∞` and every `f ∈ Lᵖ`. -/
+/-- There is $`C`, depending only on {lean}`E`, {lean}`F` and {lean}`φ`, such that
+$`\|f\|_{B^0_{p,\infty}} \le C \|f\|_p` for every $`1 \le p \le \infty` and every $`f \in L^p`. -/
 private theorem exists_norm_ofLp_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (f : Lp F p (volume : Measure E)),
       ‖(Lp.memBesov f φ).toBesovSpace‖ ≤ C * ‖f‖ := by
@@ -348,8 +359,9 @@ private theorem exists_norm_ofLp_le :
     hgC.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg f))
 
 variable (F φ p) in
-/-- **The inclusion `Lᵖ ⊆ B^0_{p,∞}`.** Every `Lᵖ` function defines an element of `B^0_{p,∞}`,
-with norm bounded uniformly in `p` (`TauCeti.BesovSpace.exists_norm_ofLpCLM_le`). -/
+/-- *The inclusion $`L^p \subseteq B^0_{p,\infty}`.* Every $`L^p` function defines an element of
+$`B^0_{p,\infty}`, with norm bounded uniformly in {lean}`p`
+({forward}`TauCeti.BesovSpace.exists_norm_ofLpCLM_le`). -/
 def ofLpCLM : Lp F p (volume : Measure E) →L[ℂ] BesovSpace F φ 0 p ∞ :=
   LinearMap.mkContinuousOfExistsBound
     { toFun f := (Lp.memBesov f φ).toBesovSpace
@@ -358,7 +370,7 @@ def ofLpCLM : Lp F p (volume : Measure E) →L[ℂ] BesovSpace F φ 0 p ∞ :=
     obtain ⟨C, -, hC⟩ := exists_norm_ofLp_le (F := F) (φ := φ)
     exact ⟨C, fun f ↦ hC f⟩
 
-/-- Unfolding `TauCeti.BesovSpace.ofLpCLM`. -/
+/-- Unfolding {name}`TauCeti.BesovSpace.ofLpCLM`. -/
 theorem ofLpCLM_apply (f : Lp F p (volume : Measure E)) :
     ofLpCLM F φ p f = (Lp.memBesov f φ).toBesovSpace := by simp [ofLpCLM]
 
@@ -366,8 +378,10 @@ theorem ofLpCLM_apply (f : Lp F p (volume : Measure E)) :
     (ofLpCLM F φ p f).toDistr = f := by simp [ofLpCLM]
 
 variable (F φ) in
-/-- **The inclusion `Lᵖ ⊆ B^0_{p,∞}` is bounded uniformly in `p`.** There is `C`, depending only on
-`E`, `F` and `φ`, such that `‖ofLpCLM F φ p f‖ ≤ C ‖f‖_p` for every `1 ≤ p ≤ ∞` and `f ∈ Lᵖ`. -/
+/-- *The inclusion $`L^p \subseteq B^0_{p,\infty}` is bounded uniformly in $`p`.* There is $`C`,
+depending only on {lean}`E`, {lean}`F` and {lean}`φ`, such that
+$`\|\operatorname{ofLpCLM}(F, \varphi, p, f)\| \le C \|f\|_p` for every $`1 \le p \le \infty` and
+$`f \in L^p`. -/
 theorem exists_norm_ofLpCLM_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (f : Lp F p (volume : Measure E)),
       ‖ofLpCLM F φ p f‖ ≤ C * ‖f‖ := by

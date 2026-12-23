@@ -12,6 +12,8 @@ public import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Circulation in oriented boundary charts
 
@@ -161,9 +163,9 @@ theorem integralTopForm_weighted_mpullback_chart
     l.chartIntegral_eq_const_mul_unsigned ψ b α c hσ, heq]
   rfl
 
-/-- If a chart-supported circulation form has its coordinate support in `[a,b]` and that
+/-- If a chart-supported circulation form has its coordinate support in $`[a,b]` and that
 interval stays in the chart target, its canonical integral is signed ordinary circulation
-on `a..b`. This connects the boundary-chart description to interval and curve integration. -/
+on $`a..b`. This connects the boundary-chart description to interval and curve integration. -/
 theorem integralTopForm_mpullback_chart_eq_intervalIntegral
     (l : Manifold.OrientationLift 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) N (Fin 1))
     (P Q : ℂ → ℝ) (f : N → ℂ)

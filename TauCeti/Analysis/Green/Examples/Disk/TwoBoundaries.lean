@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Green.Examples.Disk.Basic
 public import TauCeti.Analysis.Green.Comparison.Boundary.Components
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
+set_option doc.verso true
+
 /-!
 # Two genuine components in the manifold boundary comparison
 
 The disjoint union of two actual disk-boundary manifolds has two disjoint positive closed
-parametrizations. Their area-form integrals add to `2π` through the finite-family comparison.
+parametrizations. Their area-form integrals add to $`2\pi` through the finite-family comparison.
 -/
 
 public section
@@ -239,8 +241,8 @@ theorem integralTopForm_twoDiskBoundaries (P Q : ℂ → ℝ) (hP : Continuous P
       (mpullback (𝓡 1) 𝓘(ℝ, ℂ) f (manifoldOneForm P Q)) = _
     rw [hr.2.2, Fintype.sum_bool, hmap, hmap, two_mul]
 
-/-- Each genuine boundary component contributes `π`, so the two-component canonical integral
-of the area form is nonzero and equals `2π`. -/
+/-- Each genuine boundary component contributes $`\pi`, so the two-component canonical integral
+of the area form is nonzero and equals $`2\pi`. -/
 theorem integralTopForm_twoDiskBoundaries_area :
     integralTopForm twoDiskBoundaryOrientation
       (mpullback (𝓡 1) 𝓘(ℝ, ℂ)

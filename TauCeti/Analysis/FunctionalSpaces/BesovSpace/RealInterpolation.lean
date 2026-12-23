@@ -15,68 +15,80 @@ import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.Normed.Operator.OfTendsto
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real interpolation of inhomogeneous Besov spaces
 
-Let `φ : E → ℝ` be a smooth bump function on a finite-dimensional real inner product space `E`,
-with inhomogeneous Littlewood–Paley blocks `Δⱼ` (`j ≥ 0`), and let `F` be a complex Banach space.
-For `1 ≤ p, q₀, q₁, q ≤ ∞`, distinct smoothness orders `s₀ ≠ s₁`, and `0 < θ < 1`, the real
-interpolation space of two Besov spaces with the same integrability exponent `p` is again a Besov
-space:
+Let $`\varphi : E \to \mathbb{R}` be a smooth bump function on a finite-dimensional real inner
+product space $`E`, with inhomogeneous Littlewood–Paley blocks $`\Delta_j` ($`j \ge 0`), and let
+$`F` be a complex Banach space. For $`1 \le p, q_0, q_1, q \le \infty`, distinct smoothness orders
+$`s_0 \ne s_1`, and $`0 < \theta < 1`, the real interpolation space of two Besov spaces with the
+same integrability exponent $`p` is again a Besov space:
 
-`(B^{s₀}_{p,q₀}(E, F), B^{s₁}_{p,q₁}(E, F))_{θ,q} ≃L[ℂ] B^{s_θ}_{p,q}(E, F)`,
+$$`(B^{s_0}_{p,q_0}(E, F), B^{s_1}_{p,q_1}(E, F))_{\theta,q} \simeq_{L[\mathbb{C}]} B^{s_{\theta}}_{p,q}(E, F),`
 
-where `s_θ = (1 - θ) s₀ + θ s₁`, regardless of the fine indices `q₀` and `q₁`.
+where $`s_{\theta} = (1 - \theta) s_0 + \theta s_1`, regardless of the fine indices $`q_0` and
+$`q_1`.
 
 The proof follows Bergh–Löfström, Theorems 6.4.3 and 6.4.5(1), by exhibiting the couple
-`(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})` as a retract of the weighted sequence couple
-`(ℓ^{q₀}_{s₀}(Lᵖ), ℓ^{q₁}_{s₁}(Lᵖ))` (`TauCeti.CompatibleCouple.weightedLp`):
+$`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})` as a retract of the weighted sequence couple
+$`(\mathcal{l}^{q_0}_{s_0}(L^p), \mathcal{l}^{q_1}_{s_1}(L^p))`
+({name}`TauCeti.CompatibleCouple.weightedLp`):
 
-* **Analysis** (`TauCeti.BesovSpace.weightedBlocksₗᵢ`,
-  `TauCeti.CompatibleCouple.besovToWeightedLpSum`): sending `u` to its weighted blocks
-  `(2^{jsᵢ} Δⱼ u)ⱼ ∈ ℓ^{qᵢ}(ℕ, Lᵖ)` is a linear isometry on each endpoint, and on the ambient
-  sequences both routes send `u` to its unweighted blocks `(Δⱼ u)ⱼ`.
-* **Synthesis** (`TauCeti.BesovSpace.ofWeightedBlocksCLM`,
-  `TauCeti.CompatibleCouple.weightedLpToBesovSum`): with the explicit overlap width
-  `L = φ.littlewoodPaleyOverlap φ` (`ContDiffBump.littlewoodPaleyOverlap`), the enlarged
-  multipliers `Δ'ⱼ = ∑_{j + 1 - L ≤ m < j + L} Δₘ`
-  (`TemperedDistribution.enlargedLittlewoodPaleyBlock`) satisfy `Δ'ⱼ Δⱼ = Δⱼ` and `Δₖ Δ'ⱼ = 0` for
-  `|k - j| ≥ 2 L`. For `b ∈ ℓ^q(ℕ, Lᵖ)`, the series `∑ⱼ Δ'ⱼ (2^{-js} bⱼ)` converges in `𝓢'(E, F)`
-  because `J^{s-1} Δ'ⱼ (2^{-js} bⱼ)` has `Lᵖ` norm `O(2^{-j} ‖b‖)`, and bounded overlap controls
-  its Besov norm by a constant multiple of `‖b‖` independent of `p` and `q`. On a distribution
-  `u ∈ B^s_{p,q}` the terms become `Δ'ⱼ Δⱼ u = Δⱼ u`, which sum back to `u`.
-* **Interpolation** (`TauCeti.CompatibleCouple.besovKMethodEquiv`): transferring
-  `TauCeti.CompatibleCouple.weightedLpKMethodEquiv` across this couple retraction identifies both
-  membership (`TauCeti.CompatibleCouple.mem_kMethod_besov_iff`) and the `K`-method norm up to
-  equivalence.
+* *Analysis* ({name}`TauCeti.BesovSpace.weightedBlocksₗᵢ`,
+  {forward}`TauCeti.CompatibleCouple.besovToWeightedLpSum`): sending $`u` to its weighted blocks
+  $`(2^{js_i} \Delta_j u)_j \in \mathcal{l}^{q_i}(\mathbb{N}, L^p)` is a linear isometry on each
+  endpoint, and on the ambient sequences both routes send $`u` to its unweighted blocks
+  $`(\Delta_j u)_j`.
+* *Synthesis* ({forward}`TauCeti.BesovSpace.ofWeightedBlocksCLM`,
+  {forward}`TauCeti.CompatibleCouple.weightedLpToBesovSum`): with the explicit overlap width
+  $`L = \operatorname{littlewoodPaleyOverlap}(\varphi, \varphi)`
+  ({name}`ContDiffBump.littlewoodPaleyOverlap`), the enlarged multipliers
+  $`\Delta'_j = \sum_{j + 1 - L \le m < j + L} \Delta_m`
+  ({name}`TemperedDistribution.enlargedLittlewoodPaleyBlock`) satisfy
+  $`\Delta'_j \Delta_j = \Delta_j` and $`\Delta_k \Delta'_j = 0` for $`|k - j| \ge 2 L`. For
+  $`b \in \mathcal{l}^q(\mathbb{N}, L^p)`, the series $`\sum_j \Delta'_j (2^{-js} b_j)` converges in
+  $`\mathcal{S}'(E, F)` because $`J^{s-1} \Delta'_j (2^{-js} b_j)` has $`L^p` norm
+  $`O(2^{-j} \|b\|)`, and bounded overlap controls its Besov norm by a constant multiple of $`\|b\|`
+  independent of $`p` and $`q`. On a distribution $`u \in B^s_{p,q}` the terms become
+  $`\Delta'_j \Delta_j u = \Delta_j u`, which sum back to $`u`.
+* *Interpolation* ({forward}`TauCeti.CompatibleCouple.besovKMethodEquiv`): transferring
+  {name}`TauCeti.CompatibleCouple.weightedLpKMethodEquiv` across this couple retraction identifies
+  both membership ({forward}`TauCeti.CompatibleCouple.mem_kMethod_besov_iff`) and the $`K`-method
+  norm up to equivalence.
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.ofWeightedBlocksCLM`: the Littlewood–Paley synthesis retraction
-  `ℓ^q(Lᵖ) →L[ℂ] B^s_{p,q}`, characterized on every sequence by the series
-  `TauCeti.BesovSpace.hasSum_enlargedLittlewoodPaleyBlock_ofWeightedBlocksCLM`, left inverse to
-  `TauCeti.BesovSpace.weightedBlocksₗᵢ` (`TauCeti.BesovSpace.ofWeightedBlocksCLM_weightedBlocks`),
-  with operator norm bounded uniformly in `p` and `q`
-  (`TauCeti.BesovSpace.exists_norm_ofWeightedBlocksCLM_le`).
-* `TauCeti.CompatibleCouple.besov`: the compatible couple `(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})` inside
-  `𝓢'(E, F)`.
-* `TauCeti.CompatibleCouple.besovToWeightedLpSum` and
-  `TauCeti.CompatibleCouple.weightedLpToBesovSum`: the analysis and synthesis morphisms between the
-  Besov sum space and the weighted `ℓ^q(Lᵖ)` sum space, with
-  `TauCeti.CompatibleCouple.leftInverse_weightedLpToBesovSum`.
-* `TauCeti.CompatibleCouple.mem_range_sumSpaceEmbed_besov` and
-  `TauCeti.CompatibleCouple.mem_kMethod_besov_iff`: for `s₀ ≠ s₁` and `0 < θ < 1`, membership in
-  `(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})_{θ,q}` is `MemBesov φ ((1 - θ) s₀ + θ s₁) p q`.
-* `TauCeti.CompatibleCouple.besovKMethodEquiv`: the continuous linear equivalence
-  `(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})_{θ,q} ≃L[ℂ] B^{(1 - θ) s₀ + θ s₁}_{p,q}`, together with the
-  explicit lower bound `TauCeti.CompatibleCouple.mul_norm_besovKMethodEquiv_le`.
+* {forward}`TauCeti.BesovSpace.ofWeightedBlocksCLM`: the Littlewood–Paley synthesis retraction from
+  $`\mathcal{l}^q(L^p)` to $`B^s_{p,q}` (a continuous $`\mathbb{C}`-linear map), characterized on
+  every sequence by the series
+  {forward}`TauCeti.BesovSpace.hasSum_enlargedLittlewoodPaleyBlock_ofWeightedBlocksCLM`, left
+  inverse to {name}`TauCeti.BesovSpace.weightedBlocksₗᵢ`
+  ({forward}`TauCeti.BesovSpace.ofWeightedBlocksCLM_weightedBlocks`), with operator norm bounded
+  uniformly in $`p` and $`q` ({forward}`TauCeti.BesovSpace.exists_norm_ofWeightedBlocksCLM_le`).
+* {forward}`TauCeti.CompatibleCouple.besov`: the compatible couple
+  $`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})` inside $`\mathcal{S}'(E, F)`.
+* {forward}`TauCeti.CompatibleCouple.besovToWeightedLpSum` and
+  {forward}`TauCeti.CompatibleCouple.weightedLpToBesovSum`: the analysis and synthesis morphisms
+  between the Besov sum space and the weighted $`\mathcal{l}^q(L^p)` sum space, with
+  {forward}`TauCeti.CompatibleCouple.leftInverse_weightedLpToBesovSum`.
+* {forward}`TauCeti.CompatibleCouple.mem_range_sumSpaceEmbed_besov` and
+  {forward}`TauCeti.CompatibleCouple.mem_kMethod_besov_iff`: for $`s_0 \ne s_1` and
+  $`0 < \theta < 1`, membership in $`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})_{\theta,q}` is
+  $`\operatorname{MemBesov}(\varphi, (1 - \theta) s_0 + \theta s_1, p, q)`.
+* {forward}`TauCeti.CompatibleCouple.besovKMethodEquiv`: the continuous linear equivalence
+  $`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})_{\theta,q} \simeq_{L[\mathbb{C}]} B^{(1 - \theta) s_0 + \theta s_1}_{p,q}`,
+  together with the
+  explicit lower bound {forward}`TauCeti.CompatibleCouple.mul_norm_besovKMethodEquiv_le`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Grundlehren 223, Springer,
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Grundlehren 223, Springer,
   1976, Theorems 6.4.3 and 6.4.5(1).
-* H. Triebel, *Theory of Function Spaces*, Section 2.4.2.
+* H. Triebel, _Theory of Function Spaces_, Section 2.4.2.
 -/
 
 public noncomputable section
@@ -93,7 +105,7 @@ namespace BesovSpace
 
 open TemperedDistribution
 
-/-! ### Synthesis retraction from `ℓ^q(ℕ, Lᵖ)` to `B^s_{p,q}` -/
+/-! ### Synthesis retraction from $`\mathcal{l}^q(\mathbb{N}, L^p)` to $`B^s_{p,q}` -/
 
 section Retraction
 
@@ -104,9 +116,10 @@ private theorem inv_weight_smul_weightedBlocks_apply (u : BesovSpace F φ s p q)
     (((2 : ℝ) ^ (s * j) : ℝ) : ℂ)⁻¹ • u.weightedBlocks j = u.block j := by
   rw [u.weightedBlocks_apply, inv_smul_smul₀ (Complex.ofReal_ne_zero.2 (by positivity))]
 
-/-- **Convergence of the Littlewood–Paley synthesis series in `𝓢'(E, F)`.** For every `b` in
-`ℓ^q(ℕ, Lᵖ)`, the terms `J^{s-1} Δ'ⱼ (2^{-js} bⱼ)` decay geometrically as `O(2^{-j} ‖b‖)` in `Lᵖ`,
-so `∑ⱼ Δ'ⱼ (2^{-js} bⱼ)` converges in `𝓢'(E, F)`. -/
+/-- *Convergence of the Littlewood–Paley synthesis series in $`\mathcal{S}'(E, F)`.* For every
+{lean}`b` in $`\mathcal{l}^q(\mathbb{N}, L^p)`, the terms $`J^{s-1} \Delta'_j (2^{-js} b_j)` decay
+geometrically as $`O(2^{-j} \|b\|)` in $`L^p`, so $`\sum_j \Delta'_j (2^{-js} b_j)` converges in
+$`\mathcal{S}'(E, F)`. -/
 private theorem exists_hasSum_enlargedLittlewoodPaleyBlock (φ : ContDiffBump (0 : E)) (L : ℕ)
     (s : ℝ) (b : lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q) :
     ∃ U : 𝓢'(E, F), HasSum (fun j ↦ enlargedLittlewoodPaleyBlock F φ L j
@@ -128,10 +141,11 @@ private theorem exists_hasSum_enlargedLittlewoodPaleyBlock (φ : ContDiffBump (0
     show s - 1 + (1 - s) = 0 by ring, besselPotential_zero, ContinuousLinearMap.id_apply]
 
 omit [Fact (1 ≤ p)] [Fact (1 ≤ q)] in
-/-- **Convergence and Besov bound for the Littlewood–Paley synthesis series.** For every `b` in
-`ℓ^q(ℕ, Lᵖ)`, the series `∑ⱼ Δ'ⱼ (2^{-js} bⱼ)` with width `φ.littlewoodPaleyOverlap φ` converges in
-`𝓢'(E, F)` to an element of `B^s_{p,q}` whose norm is bounded by `C ‖b‖`, with `C ≥ 0` depending
-only on `φ` and `s` (not on `p` or `q`). -/
+/-- *Convergence and Besov bound for the Littlewood–Paley synthesis series.* For every $`b` in
+$`\mathcal{l}^q(\mathbb{N}, L^p)`, the series $`\sum_j \Delta'_j (2^{-js} b_j)` with width
+{lean}`φ.littlewoodPaleyOverlap φ` converges in $`\mathcal{S}'(E, F)` to an element of $`B^s_{p,q}`
+whose norm is bounded by $`C \|b\|`, with $`C \ge 0` depending only on {lean}`φ` and {lean}`s` (not
+on $`p` or $`q`). -/
 private theorem exists_hasSum_enlargedLittlewoodPaleyBlock_and_norm_le
     (φ : ContDiffBump (0 : E)) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
@@ -192,13 +206,15 @@ private theorem exists_hasSum_enlargedLittlewoodPaleyBlock_and_norm_le
     _ = M * (2 * (L + L : ℕ)) * ‖b‖ := by ring
 
 variable (F φ s p q) in
-/-- **The Littlewood–Paley synthesis retraction** (Bergh–Löfström, Theorem 6.4.3). Sends a sequence
-`b ∈ ℓ^q(ℕ, Lᵖ)` to the sum `∑ⱼ Δ'ⱼ (2^{-js} bⱼ)` in `B^s_{p,q}`, where
-`Δ'ⱼ = TemperedDistribution.enlargedLittlewoodPaleyBlock F φ (φ.littlewoodPaleyOverlap φ) j` is the
-enlarged Littlewood–Paley multiplier of width `φ.littlewoodPaleyOverlap φ`
-(`hasSum_enlargedLittlewoodPaleyBlock_ofWeightedBlocksCLM`). It is a continuous left inverse to
-`weightedBlocksₗᵢ` (`ofWeightedBlocksCLM_weightedBlocks`), with operator norm bounded uniformly in
-`p` and `q` (`exists_norm_ofWeightedBlocksCLM_le`). -/
+/-- *The Littlewood–Paley synthesis retraction* (Bergh–Löfström, Theorem 6.4.3). Sends a sequence
+$`b \in \mathcal{l}^q(\mathbb{N}, L^p)` to the sum $`\sum_j \Delta'_j (2^{-js} b_j)` in
+$`B^s_{p,q}`, where $`\Delta'_j`, the value at $`j` of
+{lean}`TemperedDistribution.enlargedLittlewoodPaleyBlock F φ (φ.littlewoodPaleyOverlap φ)`, is the
+enlarged Littlewood–Paley multiplier of width {lean}`φ.littlewoodPaleyOverlap φ`
+({forward}`hasSum_enlargedLittlewoodPaleyBlock_ofWeightedBlocksCLM`). It is a continuous left
+inverse to {name}`weightedBlocksₗᵢ` ({forward}`ofWeightedBlocksCLM_weightedBlocks`), with operator
+norm bounded uniformly in {lean}`p` and {lean}`q` ({forward}`exists_norm_ofWeightedBlocksCLM_le`).
+-/
 def ofWeightedBlocksCLM :
     lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q →L[ℂ] BesovSpace F φ s p q :=
   .ofTendstoOfInjective (toDistrCLM F φ s p q) toDistrCLM_injective (l := atTop)
@@ -215,11 +231,12 @@ def ofWeightedBlocksCLM :
         rw [toDistrCLM_apply]
         exact h.congr fun t ↦ by simp, hv.2⟩
 
-/-- **Series characterization of `ofWeightedBlocksCLM`.** For every `b ∈ ℓ^q(ℕ, Lᵖ)`, the tempered
-distribution of `ofWeightedBlocksCLM F φ s p q b` is the sum in `𝓢'(E, F)` of the enlarged
-Littlewood–Paley blocks of width `φ.littlewoodPaleyOverlap φ` applied to the unweighted coordinates
-`2^{-js} bⱼ`. Since limits in `𝓢'(E, F)` are unique, this determines `ofWeightedBlocksCLM` on every
-sequence `b`. -/
+/-- *Series characterization of {name}`ofWeightedBlocksCLM`.* For every
+$`b \in \mathcal{l}^q(\mathbb{N}, L^p)`, the tempered distribution of
+{lean}`ofWeightedBlocksCLM F φ s p q b` is the sum in $`\mathcal{S}'(E, F)` of the enlarged
+Littlewood–Paley blocks of width {lean}`φ.littlewoodPaleyOverlap φ` applied to the unweighted
+coordinates $`2^{-js} b_j`. Since limits in $`\mathcal{S}'(E, F)` are unique, this determines
+{name}`ofWeightedBlocksCLM` on every sequence {lean}`b`. -/
 theorem hasSum_enlargedLittlewoodPaleyBlock_ofWeightedBlocksCLM
     (b : lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q) :
     HasSum (fun j ↦ enlargedLittlewoodPaleyBlock F φ (φ.littlewoodPaleyOverlap φ) j
@@ -229,7 +246,7 @@ theorem hasSum_enlargedLittlewoodPaleyBlock_ofWeightedBlocksCLM
   rw [← toDistrCLM_apply, HasSum, SummationFilter.unconditional_filter]
   exact (ContinuousLinearMap.tendsto_ofTendstoOfInjective _ _ _ _ b).congr fun t ↦ by simp
 
-/-- The Littlewood–Paley blocks of `u` sum to the synthesis of its weighted blocks. -/
+/-- The Littlewood–Paley blocks of {lean}`u` sum to the synthesis of its weighted blocks. -/
 private theorem hasSum_littlewoodPaleyBlock_ofWeightedBlocksCLM_weightedBlocks
     (u : BesovSpace F φ s p q) :
     HasSum (fun j ↦ littlewoodPaleyBlock F φ j u.toDistr)
@@ -240,7 +257,8 @@ private theorem hasSum_littlewoodPaleyBlock_ofWeightedBlocksCLM_weightedBlocks
     enlargedLittlewoodPaleyBlock_littlewoodPaleyBlock (F := F) φ
       (fun _ _ ↦ φ.inhomogeneousLittlewoodPaley_mul_eq_zero φ)]
 
-/-- `ofWeightedBlocksCLM` reconstructs every element of `B^s_{p,q}` from its weighted blocks. -/
+/-- {name}`ofWeightedBlocksCLM` reconstructs every element of $`B^s_{p,q}` from its weighted blocks.
+-/
 @[simp]
 theorem ofWeightedBlocksCLM_weightedBlocks (u : BesovSpace F φ s p q) :
     ofWeightedBlocksCLM F φ s p q u.weightedBlocks = u :=
@@ -248,8 +266,8 @@ theorem ofWeightedBlocksCLM_weightedBlocks (u : BesovSpace F φ s p q) :
     (hasSum_littlewoodPaleyBlock_ofWeightedBlocksCLM_weightedBlocks u).tendsto_sum_nat
     (tendsto_sum_littlewoodPaleyBlock φ u.toDistr)
 
-/-- **Unconditional reconstruction.** The tempered distribution of an element of `B^s_{p,q}` is the
-unconditional sum in `𝓢'(E, F)` of its Littlewood–Paley blocks. -/
+/-- *Unconditional reconstruction.* The tempered distribution of an element of $`B^s_{p,q}` is the
+unconditional sum in $`\mathcal{S}'(E, F)` of its Littlewood–Paley blocks. -/
 theorem hasSum_littlewoodPaleyBlock_toDistr (u : BesovSpace F φ s p q) :
     HasSum (fun j ↦ littlewoodPaleyBlock F φ j u.toDistr) u.toDistr := by
   simpa only [ofWeightedBlocksCLM_weightedBlocks] using
@@ -260,8 +278,9 @@ theorem leftInverse_ofWeightedBlocksCLM :
   fun u ↦ by rw [weightedBlocksₗᵢ_apply, ofWeightedBlocksCLM_weightedBlocks]
 
 omit [Fact (1 ≤ p)] [Fact (1 ≤ q)] in
-/-- **Uniformity of the synthesis bound.** The operator norm of `ofWeightedBlocksCLM` is bounded by
-a constant depending only on `φ` and `s`, independent of the exponents `p` and `q`. -/
+/-- *Uniformity of the synthesis bound.* The operator norm of {name}`ofWeightedBlocksCLM` is bounded
+by a constant depending only on {lean}`φ` and {lean}`s`, independent of the exponents $`p` and $`q`.
+-/
 theorem exists_norm_ofWeightedBlocksCLM_le (φ : ContDiffBump (0 : E)) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
       (b : lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q),
@@ -271,9 +290,10 @@ theorem exists_norm_ofWeightedBlocksCLM_le (φ : ContDiffBump (0 : E)) (s : ℝ)
     fun _ ↦ ContinuousLinearMap.norm_ofTendstoOfInjective_apply_le _ _ _ _ _⟩
 
 omit [Fact (1 ≤ q)] in
-/-- Two sequences with the same unweighted `Lᵖ` coordinates `(2^{-jsᵢ} bⱼ)ⱼ` synthesize to the
-same tempered distribution, regardless of the smoothness orders `s₀, s₁` and fine indices `q₀, q₁`.
-This is the compatibility by which `ofWeightedBlocksCLM` glues across a couple. -/
+/-- Two sequences with the same unweighted $`L^p` coordinates $`(2^{-js_i} b_j)_j` synthesize to the
+same tempered distribution, regardless of the smoothness orders $`s_0, s_1` and fine indices
+$`q_0, q_1`. This is the compatibility by which {name}`ofWeightedBlocksCLM` glues across a couple.
+-/
 theorem toDistr_ofWeightedBlocksCLM_eq_of_forall {s₀ s₁ : ℝ} {q₀ q₁ : ℝ≥0∞}
     [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)]
     {b₀ : lp (fun _ : ℕ ↦ Lp F p (volume : Measure E)) q₀}
@@ -300,8 +320,9 @@ section Couple
 variable (F) (φ : ContDiffBump (0 : E)) (s₀ s₁ : ℝ) (p q₀ q₁ : ℝ≥0∞)
   [Fact (1 ≤ p)] [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)]
 
-/-- The compatible couple `(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})` of inhomogeneous Besov spaces, with both
-endpoints continuously embedded in the ambient space `𝓢'(E, F)` of tempered distributions. -/
+/-- The compatible couple $`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})` of inhomogeneous Besov spaces, with
+both endpoints continuously embedded in the ambient space $`\mathcal{S}'(E, F)` of tempered
+distributions. -/
 def besov :
     CompatibleCouple ℂ (BesovSpace F φ s₀ p q₀) (BesovSpace F φ s₁ p q₁) 𝓢'(E, F) where
   embed₀ := BesovSpace.toDistrCLM F φ s₀ p q₀
@@ -319,14 +340,14 @@ theorem besov_embed₀ : (besov F φ s₀ s₁ p q₀ q₁).embed₀ = BesovSpac
 theorem besov_embed₁ : (besov F φ s₀ s₁ p q₀ q₁).embed₁ = BesovSpace.toDistrCLM F φ s₁ p q₁ :=
   (rfl)
 
-/-- A pair `(u₀, u₁)` lies in the intersection of `(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})` if and only if
-`u₀` and `u₁` represent the same tempered distribution. -/
+/-- A pair $`(u_0, u_1)` lies in the intersection of $`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})` if and
+only if $`u_0` and $`u_1` represent the same tempered distribution. -/
 theorem mem_besov_inter_iff {x : BesovSpace F φ s₀ p q₀ × BesovSpace F φ s₁ p q₁} :
     x ∈ (besov F φ s₀ s₁ p q₀ q₁).inter ↔ x.1.toDistr = x.2.toDistr := by
   simp [mem_inter_iff]
 
-/-- Two decompositions in `B^{s₀}_{p,q₀} + B^{s₁}_{p,q₁}` agree if and only if their sums agree in
-`𝓢'(E, F)`. -/
+/-- Two decompositions in $`B^{s_0}_{p,q_0} + B^{s_1}_{p,q_1}` agree if and only if their sums agree
+in $`\mathcal{S}'(E, F)`. -/
 theorem besov_fstToSum_add_sndToSum_eq_iff
     {u₀ v₀ : BesovSpace F φ s₀ p q₀} {u₁ v₁ : BesovSpace F φ s₁ p q₁} :
     (besov F φ s₀ s₁ p q₀ q₁).fstToSum u₀ + (besov F φ s₀ s₁ p q₀ q₁).sndToSum u₁ =
@@ -370,9 +391,9 @@ private theorem weightedLpToBesovSum_compat (φ : ContDiffBump (0 : E))
     rw [weightedLp_embed₀_apply, weightedLp_embed₁_apply] at hj
     exact hj
 
-/-- **The Littlewood–Paley analysis morphism** on sum spaces: sends
-`u ∈ B^{s₀}_{p,q₀} + B^{s₁}_{p,q₁}` to its sequence of unweighted blocks `(Δⱼ u)ⱼ` in
-`ℓ^{q₀}_{s₀}(Lᵖ) + ℓ^{q₁}_{s₁}(Lᵖ)`. -/
+/-- *The Littlewood–Paley analysis morphism* on sum spaces: sends
+$`u \in B^{s_0}_{p,q_0} + B^{s_1}_{p,q_1}` to its sequence of unweighted blocks $`(\Delta_j u)_j` in
+$`\mathcal{l}^{q_0}_{s_0}(L^p) + \mathcal{l}^{q_1}_{s_1}(L^p)`. -/
 def besovToWeightedLpSum :
     (besov F φ s₀ s₁ p q₀ q₁).SumSpace →L[ℂ]
       (weightedLp ℂ (Lp F p (volume : Measure E)) q₀ q₁ s₀ s₁).SumSpace :=
@@ -397,7 +418,8 @@ theorem besovToWeightedLpSum_sndToSum (u₁ : BesovSpace F φ s₁ p q₁) :
   rw [besovToWeightedLpSum]
   exact ((besov F φ s₀ s₁ p q₀ q₁).sumLift_sndToSum _ _ _ u₁).trans (by simp)
 
-/-- In the ambient space of sequences, `besovToWeightedLpSum u` has `j`-th coordinate `Δⱼ u`. -/
+/-- In the ambient space of sequences, {lean}`besovToWeightedLpSum u` has {lean}`j`-th coordinate
+$`\Delta_j u`. -/
 @[simp]
 theorem coe_sumSpaceEmbed_besovToWeightedLpSum
     (u : (besov F φ s₀ s₁ p q₀ q₁).SumSpace) (j : ℕ) :
@@ -416,9 +438,9 @@ theorem coe_sumSpaceEmbed_besovToWeightedLpSum
   · exact (congr_arg Lp.toTemperedDistribution
       (BesovSpace.inv_weight_smul_weightedBlocks_apply u₁ j)).trans (u₁.coe_block j)
 
-/-- **The Littlewood–Paley synthesis morphism** on sum spaces: glues
-`BesovSpace.ofWeightedBlocksCLM` on the two endpoints into a left inverse of
-`besovToWeightedLpSum`. -/
+/-- *The Littlewood–Paley synthesis morphism* on sum spaces: glues
+{name}`BesovSpace.ofWeightedBlocksCLM` on the two endpoints into a left inverse of
+{name}`besovToWeightedLpSum`. -/
 def weightedLpToBesovSum (φ : ContDiffBump (0 : E)) :
     (weightedLp ℂ (Lp F p (volume : Measure E)) q₀ q₁ s₀ s₁).SumSpace →L[ℂ]
       (besov F φ s₀ s₁ p q₀ q₁).SumSpace :=
@@ -447,7 +469,7 @@ theorem weightedLpToBesovSum_sndToSum (φ : ContDiffBump (0 : E))
   exact ((weightedLp ℂ (Lp F p (volume : Measure E)) q₀ q₁ s₀ s₁).sumLift_sndToSum _ _ _ b₁).trans
     (by simp)
 
-/-- **The Besov couple is a retract of the weighted sequence couple** (Bergh–Löfström,
+/-- *The Besov couple is a retract of the weighted sequence couple* (Bergh–Löfström,
 Theorem 6.4.3). -/
 theorem leftInverse_weightedLpToBesovSum (φ : ContDiffBump (0 : E)) :
     Function.LeftInverse
@@ -457,8 +479,9 @@ theorem leftInverse_weightedLpToBesovSum (φ : ContDiffBump (0 : E)) :
   obtain ⟨u₀, u₁, rfl⟩ := (besov F φ s₀ s₁ p q₀ q₁).exists_fstToSum_add_sndToSum_eq u
   simp
 
-/-- When `w` in the weighted sequence sum space represents the unweighted blocks `(Δⱼ v)ⱼ` of a
-Besov element `v`, `weightedLpToBesovSum φ w` represents `v.toDistr`. -/
+/-- When {lean}`w` in the weighted sequence sum space represents the unweighted blocks
+$`(\Delta_j v)_j` of a Besov element {lean}`v`, {lean}`weightedLpToBesovSum φ w` represents
+{lean}`v.toDistr`. -/
 private theorem sumSpaceEmbed_weightedLpToBesovSum_eq_toDistr {s' : ℝ} {q' : ℝ≥0∞}
     {w : (weightedLp ℂ (Lp F p (volume : Measure E)) q₀ q₁ s₀ s₁).SumSpace}
     {v : BesovSpace F φ s' p q'}
@@ -501,10 +524,10 @@ section Interpolation
 variable {φ : ContDiffBump (0 : E)} {s₀ s₁ θ : ℝ} {p q₀ q₁ q : ℝ≥0∞}
   [Fact (1 ≤ p)] [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)]
 
-/-- Every tempered distribution in `B^{(1 - θ) s₀ + θ s₁}_{p,q}` lies in the sum space of
-`(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})` when `s₀ ≠ s₁` and `0 < θ < 1`: the interpolated smoothness lies
-strictly above `min s₀ s₁`, so `B^{(1 - θ) s₀ + θ s₁}_{p,q}` is already contained in the rougher
-endpoint. -/
+/-- Every tempered distribution in $`B^{(1 - \theta) s_0 + \theta s_1}_{p,q}` lies in the sum space
+of $`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})` when $`s_0 \ne s_1` and $`0 < \theta < 1`: the interpolated
+smoothness lies strictly above {lean}`min s₀ s₁`, so $`B^{(1 - \theta) s_0 + \theta s_1}_{p,q}` is
+already contained in the rougher endpoint. -/
 theorem mem_range_sumSpaceEmbed_besov (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) {u : 𝓢'(E, F)}
     (hu : u.MemBesov φ ((1 - θ) * s₀ + θ * s₁) p q) :
     u ∈ range (besov F φ s₀ s₁ p q₀ q₁).sumSpaceEmbed := by
@@ -516,10 +539,10 @@ theorem mem_range_sumSpaceEmbed_besov (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1
     exact ⟨(besov F φ s₀ s₁ p q₀ q₁).sndToSum
       (hu.of_lt hs₁ (zero_lt_one.trans_le Fact.out).ne').toBesovSpace, by simp⟩
 
-/-- **Real interpolation of Besov spaces**, membership form (Bergh–Löfström, Theorem 6.4.5(1)):
-for `s₀ ≠ s₁`, `0 < θ < 1`, and `1 ≤ q`, an element of `B^{s₀}_{p,q₀} + B^{s₁}_{p,q₁}` lies in
-`(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})_{θ,q}` if and only if its ambient tempered distribution lies in
-`B^{(1 - θ) s₀ + θ s₁}_{p,q}`. -/
+/-- *Real interpolation of Besov spaces*, membership form (Bergh–Löfström, Theorem 6.4.5(1)): for
+$`s_0 \ne s_1`, $`0 < \theta < 1`, and $`1 \le q`, an element of
+$`B^{s_0}_{p,q_0} + B^{s_1}_{p,q_1}` lies in $`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})_{\theta,q}` if and
+only if its ambient tempered distribution lies in $`B^{(1 - \theta) s_0 + \theta s_1}_{p,q}`. -/
 theorem mem_kMethod_besov_iff (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (hq : 1 ≤ q)
     {u : (besov F φ s₀ s₁ p q₀ q₁).SumSpace} :
     u ∈ (besov F φ s₀ s₁ p q₀ q₁).kMethod θ q ↔
@@ -548,8 +571,9 @@ section Equiv
 
 variable [Fact (1 ≤ q)]
 
-/-- The induced `K`-method map from `(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})_{θ,q}` to the weighted
-sequence interpolation space; it is norm-nonincreasing because both endpoint maps are isometries. -/
+/-- The induced $`K`-method map from $`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})_{\theta,q}` to the
+weighted sequence interpolation space; it is norm-nonincreasing because both endpoint maps are
+isometries. -/
 private def besovToWeightedLpKMethod :
     (besov F φ s₀ s₁ p q₀ q₁).KMethodSpace θ q →L[ℂ]
       (weightedLp ℂ (Lp F p (volume : Measure E)) q₀ q₁ s₀ s₁).KMethodSpace θ q :=
@@ -560,8 +584,8 @@ private def besovToWeightedLpKMethod :
     (T₁ := (BesovSpace.weightedBlocksₗᵢ F φ s₁ p q₁).toContinuousLinearMap)
     (fun x ↦ by simp) (fun x ↦ by simp)
 
-/-- The induced `K`-method retraction from the weighted sequence interpolation space back to
-`(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})_{θ,q}`. -/
+/-- The induced $`K`-method retraction from the weighted sequence interpolation space back to
+$`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})_{\theta,q}`. -/
 private def weightedLpToBesovKMethod (φ : ContDiffBump (0 : E)) :
     (weightedLp ℂ (Lp F p (volume : Measure E)) q₀ q₁ s₀ s₁).KMethodSpace θ q →L[ℂ]
       (besov F φ s₀ s₁ p q₀ q₁).KMethodSpace θ q :=
@@ -614,10 +638,11 @@ private def besovToBesovKMethod (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) :
     (weightedLpKMethodEquiv hs hθ).symm.toContinuousLinearMap.comp
       (BesovSpace.weightedBlocksₗᵢ F φ ((1 - θ) * s₀ + θ * s₁) p q).toContinuousLinearMap
 
-/-- **Real interpolation of inhomogeneous Besov spaces** (Bergh–Löfström, Theorem 6.4.5(1)). For
-distinct smoothness orders `s₀ ≠ s₁`, `0 < θ < 1`, and `1 ≤ p, q₀, q₁, q ≤ ∞`, the real
-interpolation space `(B^{s₀}_{p,q₀}, B^{s₁}_{p,q₁})_{θ,q}` is isomorphic as a Banach space to
-`B^{(1 - θ) s₀ + θ s₁}_{p,q}` via the ambient tempered distribution. -/
+/-- *Real interpolation of inhomogeneous Besov spaces* (Bergh–Löfström, Theorem 6.4.5(1)). For
+distinct smoothness orders $`s_0 \ne s_1`, $`0 < \theta < 1`, and
+$`1 \le p, q_0, q_1, q \le \infty`, the real interpolation space
+$`(B^{s_0}_{p,q_0}, B^{s_1}_{p,q_1})_{\theta,q}` is isomorphic as a Banach space to
+$`B^{(1 - \theta) s_0 + \theta s_1}_{p,q}` via the ambient tempered distribution. -/
 def besovKMethodEquiv (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) :
     (besov F φ s₀ s₁ p q₀ q₁).KMethodSpace θ q ≃L[ℂ]
       BesovSpace F φ ((1 - θ) * s₀ + θ * s₁) p q :=
@@ -674,11 +699,11 @@ theorem sumSpaceEmbed_toSumₗ_besovKMethodEquiv_symm (hs : s₀ ≠ s₁) (hθ 
       v.toDistr := by
   rw [← toDistr_besovKMethodEquiv hs hθ, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **Explicit lower bound on the Besov `K`-method norm.** Because the analysis map into the
-weighted sequence couple is isometric on both endpoints, the lower bound of
-`ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp` transfers with constant `1`:
-`(|s₁ - s₀| log 2)^{1/q} 2^{-θ |s₁ - s₀|} ‖u‖_{B^{s_θ}_{p,q}} ≤ ‖u‖_{θ,q}`, with a constant
-independent of `φ`, `p`, `q₀`, and `q₁`. -/
+/-- *Explicit lower bound on the Besov $`K`-method norm.* Because the analysis map into the weighted
+sequence couple is isometric on both endpoints, the lower bound of
+{name}`ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp` transfers with constant $`1`:
+$`(|s_1 - s_0| \log 2)^{1/q} 2^{-\theta |s_1 - s_0|} \|u\|_{B^{s_\theta}_{p,q}} \le \|u\|_{\theta,q}`,
+with a constant independent of {lean}`φ`, {lean}`p`, {lean}`q₀`, and {lean}`q₁`. -/
 theorem mul_norm_besovKMethodEquiv_le (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1)
     (u : (besov F φ s₀ s₁ p q₀ q₁).KMethodSpace θ q) :
     (|s₁ - s₀| * Real.log 2) ^ q.toReal⁻¹ * 2 ^ (-(θ * |s₁ - s₀|)) *

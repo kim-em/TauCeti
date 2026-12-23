@@ -9,60 +9,71 @@ public import TauCeti.Analysis.Fredholm.CompactPerturbation
 public import TauCeti.Analysis.Fredholm.IndexRange
 import Mathlib.Tactic.Abel
 import TauCeti.Analysis.InnerProductSpace.Polar.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-path classification of Fredholm operators
 
-Two Fredholm operators from a complete complex inner-product space `E` to a complex normed space `F`
-are joined by a continuous path through Fredholm operators exactly when their indices agree.
+Two Fredholm operators from a complete complex inner-product space $`E` to a complex normed space
+$`F` are joined by a continuous path through Fredholm operators exactly when their indices agree.
 All paths use the native operator-norm topology, and the two spaces may differ. No separability,
-dimension, nontriviality, or completeness assumption on `F` is imposed (any Fredholm operator out
-of complete `E` automatically forces `F` to be complete by
-`ContinuousLinearMap.IsFredholm.completeSpace_iff`).
+dimension, nontriviality, or completeness assumption on $`F` is imposed (any Fredholm operator out
+of complete $`E` automatically forces $`F` to be complete by
+{name}`ContinuousLinearMap.IsFredholm.completeSpace_iff`).
 
 A fixed parametrix reduces the converse to completing the finite-dimensional defect of
 an index-zero Fredholm operator. An affine compact perturbation followed by composition
 with an invertible path connects the original endpoints. Index invariance along the path
-is supplied by `Path.index_eq`.
+is supplied by {name}`Path.index_eq`.
 
-Consequently, for `ZerothHomotopy.fredholmIndex` (defined in
-`TauCeti.Analysis.Fredholm.ContinuousFamily`, which also establishes path connectedness in finite
-dimensions):
+Consequently, for {name}`ZerothHomotopy.fredholmIndex` (defined in
+{module}`TauCeti.Analysis.Fredholm.ContinuousFamily`, which also establishes path connectedness in
+finite dimensions):
 
-* over `RCLike 𝕜`, when `E` is an infinite-dimensional Hilbert space and `F` is a normed space with
-  nonempty Fredholm locus `{T : E →L[𝕜] F // T.IsFredholm}`, `ZerothHomotopy.fredholmIndex` is
-  surjective (`ZerothHomotopy.fredholmIndex_surjective`);
-* from a complex Hilbert space `E` to a complex normed space `F`, `ZerothHomotopy.fredholmIndex` is
-  always injective (`ZerothHomotopy.fredholmIndex_injective`), so when `E` is infinite-dimensional
-  and the Fredholm locus is nonempty (in particular for `F = E` or whenever `E ≃L[ℂ] F`), it
-  identifies `ZerothHomotopy {T : E →L[ℂ] F // T.IsFredholm}` bijectively with `ℤ`
-  (`ZerothHomotopy.fredholmIndexEquiv`).
+* over {forward_lean}`RCLike 𝕜`, when $`E` is an infinite-dimensional Hilbert space and $`F` is a
+  normed space with nonempty Fredholm locus of Fredholm operators $`T` from $`E` to $`F` (a
+  continuous $`\mathbb{k}`-linear map satisfying {name}`ContinuousLinearMap.IsFredholm`),
+  {name}`ZerothHomotopy.fredholmIndex` is surjective
+  ({forward}`ZerothHomotopy.fredholmIndex_surjective`);
+* from a complex Hilbert space $`E` to a complex normed space $`F`,
+  {name}`ZerothHomotopy.fredholmIndex` is always injective
+  ({forward}`ZerothHomotopy.fredholmIndex_injective`), so when $`E` is infinite-dimensional and the
+  Fredholm locus is nonempty (in particular for $`F = E` or whenever $`E` and $`F` are related by a
+  continuous $`\mathbb{C}`-linear equivalence), it identifies the path components
+  ({name}`ZerothHomotopy`) of the Fredholm locus
+  $`\{T \in \mathcal{L}_{\mathbb{C}}(E, F) \mid T \text{ Fredholm}\}` bijectively with
+  $`\mathbb{Z}` ({forward}`ZerothHomotopy.fredholmIndexEquiv`).
 
 The path construction is adapted from
 [AtiyahSinger/Analysis/FredholmPaths.lean][fredholm-paths] in Lean-Atiyah-Singer.
 Its finite-defect and parametrix argument is supplementary to Lawson--Michelsohn,
-*Spin Geometry*, Chapter III, §7, Lemmas 7.6--7.7 and Theorem 7.8, pp. 203--204, which prove the
+_Spin Geometry_, Chapter III, §7, Lemmas 7.6--7.7 and Theorem 7.8, pp. 203--204, which prove the
 same path-component classification by first making the Fredholm endpoints surjective.
 
 ## Main declarations
 
-* `ContinuousLinearMap.IsFredholm.exists_path_of_index_eq`,
-  `ContinuousLinearMap.nonempty_path_iff_index_eq`: two Fredholm operators from a complex Hilbert
-  space to a complex normed space are joined by a norm-continuous Fredholm path if and only if
-  their indices agree.
-* `ContinuousLinearMap.zerothHomotopy_mk_eq_mk_iff_index_eq`,
-  `ZerothHomotopy.fredholmIndex_injective`, `ZerothHomotopy.fredholmIndex_surjective`,
-  `ZerothHomotopy.fredholmIndex_bijective`: injectivity, surjectivity, and bijectivity of the
-  Fredholm index on path components.
-* `ZerothHomotopy.fredholmIndexEquiv`: the canonical bijection
-  `ZerothHomotopy {T : E →L[ℂ] F // T.IsFredholm} ≃ ℤ` when `E` is an infinite-dimensional complex
-  Hilbert space, `F` is a complex normed space, and the Fredholm locus is nonempty.
+* {forward}`ContinuousLinearMap.IsFredholm.exists_path_of_index_eq`,
+  {forward}`ContinuousLinearMap.nonempty_path_iff_index_eq`: two Fredholm operators from a complex
+  Hilbert space to a complex normed space are joined by a norm-continuous Fredholm path if and only
+  if their indices agree.
+* {forward}`ContinuousLinearMap.zerothHomotopy_mk_eq_mk_iff_index_eq`,
+  {forward}`ZerothHomotopy.fredholmIndex_injective`,
+  {forward}`ZerothHomotopy.fredholmIndex_surjective`,
+  {forward}`ZerothHomotopy.fredholmIndex_bijective`: injectivity, surjectivity, and bijectivity of
+  the Fredholm index on path components.
+* {forward}`ZerothHomotopy.fredholmIndexEquiv`: the canonical bijection from the path components
+  ({name}`ZerothHomotopy`) of the Fredholm locus
+  $`\{T \in \mathcal{L}_{\mathbb{C}}(E, F) \mid T \text{ Fredholm}\}` to $`\mathbb{Z}` when $`E` is
+  an infinite-dimensional complex Hilbert space, $`F` is a complex normed space, and the Fredholm
+  locus is nonempty.
 
 ## References
 
-* D. S. Freed, *The Atiyah--Singer index theorem*, Bull. Amer. Math. Soc. **58** (2021), 517--566,
+* D. S. Freed, _The Atiyah--Singer index theorem_, Bull. Amer. Math. Soc. *58* (2021), 517--566,
   arXiv:2107.03557, display (3.13).
-* H. B. Lawson, Jr., and M.-L. Michelsohn, *Spin Geometry*, Princeton Mathematical Series 38,
+* H. B. Lawson, Jr., and M.-L. Michelsohn, _Spin Geometry_, Princeton Mathematical Series 38,
   Princeton University Press, 1989, Chapter III, §7, Lemmas 7.6--7.7 and Theorem 7.8, pp. 203--204,
   [DOI](https://doi.org/10.1515/9781400883912).
 
@@ -82,8 +93,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Out of an infinite-dimensional real or complex Hilbert space `E` into a normed space `F` with
-nonempty Fredholm locus, `ZerothHomotopy.fredholmIndex` surjects onto `ℤ`. -/
+/-- Out of an infinite-dimensional real or complex Hilbert space {lean}`E` into a normed space
+{lean}`F` with nonempty Fredholm locus, {name}`ZerothHomotopy.fredholmIndex` surjects onto
+$`\mathbb{Z}`. -/
 theorem ZerothHomotopy.fredholmIndex_surjective [Nonempty {T : E →L[𝕜] F // T.IsFredholm}]
     (hE : ¬ FiniteDimensional 𝕜 E) :
     Function.Surjective (ZerothHomotopy.fredholmIndex (𝕜 := 𝕜) (E := E) (F := F)) :=
@@ -139,7 +151,7 @@ theorem ContinuousLinearMap.IsFredholm.exists_path_of_index_eq {T₀ T₁ : E �
   exact hpath₀.trans ⟨γ₁, hγ₁⟩
 
 /-- Two elements of the Fredholm locus are connected by a norm-continuous path precisely
-when their indices agree. The topology is the subtype topology of `E →L[ℂ] F`. -/
+when their indices agree. The topology is the subtype topology of {lean}`E →L[ℂ] F`. -/
 @[simp]
 theorem ContinuousLinearMap.nonempty_path_iff_index_eq
     (S T : {T : E →L[ℂ] F // T.IsFredholm}) :
@@ -153,7 +165,7 @@ theorem ContinuousLinearMap.nonempty_path_iff_index_eq
       (S.property.exists_path_of_index_eq T.property hind)
 
 /-- Two Fredholm operators from a complex Hilbert space to a complex normed space define the same
-path component in `ZerothHomotopy` if and only if they have the same Fredholm index. -/
+path component in {name}`ZerothHomotopy` if and only if they have the same Fredholm index. -/
 theorem ContinuousLinearMap.zerothHomotopy_mk_eq_mk_iff_index_eq
     (S T : {T : E →L[ℂ] F // T.IsFredholm}) :
     ZerothHomotopy.mk S = ZerothHomotopy.mk T ↔ S.val.index = T.val.index :=
@@ -161,30 +173,32 @@ theorem ContinuousLinearMap.zerothHomotopy_mk_eq_mk_iff_index_eq
     fun h ↦ let ⟨γ⟩ := (ContinuousLinearMap.nonempty_path_iff_index_eq S T).mpr h
       ZerothHomotopy.sound γ⟩
 
-/-- From a complex Hilbert space `E` to a complex normed space `F`, the Fredholm index is injective
-on the path components of the Fredholm locus. -/
+/-- From a complex Hilbert space {lean}`E` to a complex normed space {lean}`F`, the Fredholm index
+is injective on the path components of the Fredholm locus. -/
 theorem ZerothHomotopy.fredholmIndex_injective :
     Function.Injective (ZerothHomotopy.fredholmIndex (𝕜 := ℂ) (E := E) (F := F)) :=
   ZerothHomotopy.rec fun S ↦ ZerothHomotopy.rec fun T h ↦
     (ContinuousLinearMap.zerothHomotopy_mk_eq_mk_iff_index_eq S T).mpr (by simpa using h)
 
-/-- From an infinite-dimensional complex Hilbert space `E` to a complex normed space `F` with
-nonempty Fredholm locus, `ZerothHomotopy.fredholmIndex` is bijective onto `ℤ`. -/
+/-- From an infinite-dimensional complex Hilbert space {lean}`E` to a complex normed space {lean}`F`
+with nonempty Fredholm locus, {name}`ZerothHomotopy.fredholmIndex` is bijective onto $`\mathbb{Z}`.
+-/
 theorem ZerothHomotopy.fredholmIndex_bijective [Nonempty {T : E →L[ℂ] F // T.IsFredholm}]
     (hE : ¬ FiniteDimensional ℂ E) :
     Function.Bijective (ZerothHomotopy.fredholmIndex (𝕜 := ℂ) (E := E) (F := F)) :=
   ⟨ZerothHomotopy.fredholmIndex_injective, ZerothHomotopy.fredholmIndex_surjective hE⟩
 
-/-- When `E` is an infinite-dimensional complex Hilbert space, `F` is a complex normed space, and
-the Fredholm locus `{T : E →L[ℂ] F // T.IsFredholm}` is nonempty (in particular for `F = E` or
-whenever `E ≃L[ℂ] F`), the Fredholm index identifies the norm-path components of the Fredholm locus
-bijectively with `ℤ`. -/
+/-- When {lean}`E` is an infinite-dimensional complex Hilbert space, {lean}`F` is a complex normed
+space, and the Fredholm locus {lean}`{T : E →L[ℂ] F // T.IsFredholm}` is nonempty (in particular for
+$`F = E` or whenever {lean}`E ≃L[ℂ] F`), the Fredholm index identifies the norm-path components of
+the Fredholm locus bijectively with $`\mathbb{Z}`. -/
 def ZerothHomotopy.fredholmIndexEquiv [Nonempty {T : E →L[ℂ] F // T.IsFredholm}]
     (hE : ¬ FiniteDimensional ℂ E) :
     ZerothHomotopy {T : E →L[ℂ] F // T.IsFredholm} ≃ ℤ :=
   Equiv.ofBijective ZerothHomotopy.fredholmIndex (ZerothHomotopy.fredholmIndex_bijective hE)
 
-/-- Coercing `ZerothHomotopy.fredholmIndexEquiv` to a function gives `ZerothHomotopy.fredholmIndex`.
+/-- Coercing {name}`ZerothHomotopy.fredholmIndexEquiv` to a function gives
+{name}`ZerothHomotopy.fredholmIndex`.
 -/
 @[simp]
 theorem ZerothHomotopy.coe_fredholmIndexEquiv [Nonempty {T : E →L[ℂ] F // T.IsFredholm}]
@@ -192,22 +206,24 @@ theorem ZerothHomotopy.coe_fredholmIndexEquiv [Nonempty {T : E →L[ℂ] F // T.
     ⇑(ZerothHomotopy.fredholmIndexEquiv (F := F) hE) = ZerothHomotopy.fredholmIndex :=
   Equiv.coe_ofBijective _ _
 
-/-- Forward application of `ZerothHomotopy.fredholmIndexEquiv` is the Fredholm index on path
+/-- Forward application of {name}`ZerothHomotopy.fredholmIndexEquiv` is the Fredholm index on path
 components. -/
 theorem ZerothHomotopy.fredholmIndexEquiv_apply [Nonempty {T : E →L[ℂ] F // T.IsFredholm}]
     (hE : ¬ FiniteDimensional ℂ E) (c : ZerothHomotopy {T : E →L[ℂ] F // T.IsFredholm}) :
     ZerothHomotopy.fredholmIndexEquiv hE c = c.fredholmIndex := by
   simp
 
-/-- The inverse of `ZerothHomotopy.fredholmIndexEquiv` sends `n : ℤ` to the path component of
-Fredholm index `n`. -/
+/-- The inverse of {name}`ZerothHomotopy.fredholmIndexEquiv` sends $`n : \mathbb{Z}` to the path
+component of Fredholm index {lean}`n`. -/
 @[simp]
 theorem ZerothHomotopy.fredholmIndex_fredholmIndexEquiv_symm
     [Nonempty {T : E →L[ℂ] F // T.IsFredholm}] (hE : ¬ FiniteDimensional ℂ E) (n : ℤ) :
     ((ZerothHomotopy.fredholmIndexEquiv (F := F) hE).symm n).fredholmIndex = n := by
   rw [← ZerothHomotopy.fredholmIndexEquiv_apply hE, Equiv.apply_symm_apply]
 
-/-- Left-inverse simp lemma for `ZerothHomotopy.fredholmIndexEquiv.symm` on `c.fredholmIndex`. -/
+/-- Left-inverse simp lemma for the inverse of {name}`ZerothHomotopy.fredholmIndexEquiv` on
+{lean}`c.fredholmIndex`.
+-/
 @[simp]
 theorem ZerothHomotopy.fredholmIndexEquiv_symm_fredholmIndex
     [Nonempty {T : E →L[ℂ] F // T.IsFredholm}] (hE : ¬ FiniteDimensional ℂ E)
@@ -215,8 +231,8 @@ theorem ZerothHomotopy.fredholmIndexEquiv_symm_fredholmIndex
     (ZerothHomotopy.fredholmIndexEquiv hE).symm c.fredholmIndex = c := by
   rw [← ZerothHomotopy.fredholmIndexEquiv_apply hE, Equiv.symm_apply_apply]
 
-/-- Left-inverse simp lemma for `ZerothHomotopy.fredholmIndexEquiv.symm` on the index `T.val.index`
-of a Fredholm operator `T`. -/
+/-- Left-inverse simp lemma for the inverse of {name}`ZerothHomotopy.fredholmIndexEquiv` on the
+index {lean}`T.val.index` of a Fredholm operator {lean}`T`. -/
 @[simp]
 theorem ZerothHomotopy.fredholmIndexEquiv_symm_index
     [Nonempty {T : E →L[ℂ] F // T.IsFredholm}] (hE : ¬ FiniteDimensional ℂ E)

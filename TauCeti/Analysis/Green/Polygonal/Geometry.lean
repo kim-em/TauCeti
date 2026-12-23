@@ -15,6 +15,8 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+
 /-!
 # Supporting halfplanes of a planar triangle
 
@@ -165,8 +167,8 @@ namespace MeasureTheory.Measure
 
 open TauCeti.Green
 
-/-- A degenerate planar triangle is null for every additive Haar measure on `ℂ`; in particular
-it has area zero. -/
+/-- A degenerate planar triangle is null for every additive Haar measure on $`\mathbb{C}`; in
+particular it has area zero. -/
 theorem addHaar_convexHull_triangle_eq_zero (μ : Measure ℂ) [μ.IsAddHaarMeasure] {c p q : ℂ}
     (hdet : triangleDet c p q = 0) : μ (convexHull ℝ {c, p, q}) = 0 := by
   have h := (convex_convexHull ℝ ({c, p, q} : Set ℂ)).addHaar_frontier μ

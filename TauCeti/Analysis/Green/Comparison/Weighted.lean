@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Green.Comparison.Integration
 public import TauCeti.Analysis.Green.Comparison.ExteriorDerivative
 
+set_option doc.verso true
+
 /-!
 # Weighted exterior derivatives against the canonical planar orientation
 

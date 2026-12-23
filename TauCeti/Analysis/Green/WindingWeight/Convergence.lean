@@ -11,11 +11,13 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 import TauCeti.MeasureTheory.Integral.Kernel.Potential
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-/-!
-# `L¹` convergence of winding weights
+set_option doc.verso true
 
-Uniform convergence of closed absolutely continuous curves, together with `L¹` convergence of
-their derivatives, gives global `L¹` convergence of their winding weights. The estimate uses
+/-!
+# $`L^1` convergence of winding weights
+
+Uniform convergence of closed absolutely continuous curves, together with $`L^1` convergence of
+their derivatives, gives global $`L^1` convergence of their winding weights. The estimate uses
 translation continuity of a compactly truncated complex reciprocal kernel.
 -/
 
@@ -30,8 +32,8 @@ namespace TauCeti.Green
 
 variable {γ δ : ℝ → ℂ} {a b R : ℝ}
 
-/-- Uniform convergence of closed absolutely continuous curves and `L¹` convergence of their
-derivatives imply global `L¹` convergence of their winding weights. -/
+/-- Uniform convergence of closed absolutely continuous curves and $`L^1` convergence of their
+derivatives imply global $`L^1` convergence of their winding weights. -/
 theorem tendsto_integral_abs_windingWeight_sub {γn : ℕ → ℝ → ℂ} (hab : a ≤ b)
     (hγn : ∀ n, AbsolutelyContinuousOnInterval (γn n) a b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
@@ -77,7 +79,7 @@ section
 variable {ι : Type*} {s : Finset ι} {γ : ι → ℝ → ℂ} {γn : ℕ → ι → ℝ → ℂ}
   {a b : ι → ℝ} {w : ι → ℤ}
 
-/-- Per-curve uniform and derivative `L¹` convergence imply `L¹` convergence of the actual total
+/-- Per-curve uniform and derivative $`L^1` convergence imply $`L^1` convergence of the actual total
 real winding weight. No uniform bound on the indices is assumed. -/
 theorem tendsto_integral_abs_sum_windingWeight_sub
     (hab : ∀ i ∈ s, a i ≤ b i)

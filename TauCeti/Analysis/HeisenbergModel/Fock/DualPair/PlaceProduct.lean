@@ -8,45 +8,64 @@ module
 public import TauCeti.Analysis.HeisenbergModel.Fock.CompactAction
 public import TauCeti.Analysis.HeisenbergModel.Fock.DualPair.Basic
 public import TauCeti.Analysis.HeisenbergModel.Fock.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary pair action over a finite family of places
 
-For a finite type `T` of places, a pair `(h, g)` of families `h_τ ∈ U(ε)`, `g_τ ∈ U(ε')` acts on
-the Fock space of the signs `(τ, r, c) ↦ ε r * ε' c` by the determinant character
-`∏_τ det(h_τ)^{γ_τ} det(g_τ)^{γ'_τ}` times the Weil operator of the block diagonal element
-`(x_τ ↦ h_τ x_τ g_τ⁻¹)_τ`. On external products it is the external product of the actions
-`TauCeti.Fock.pairWeil` at the single places. If no `h_τ` and no `g_τ` mixes its signs, the action
-sends polynomial vectors to multiples of polynomial vectors.
+For a finite type $`T` of places, a pair $`(h, g)` of families $`h_{\tau} \in U(\varepsilon)`,
+$`g_{\tau} \in U(\varepsilon')` acts on the Fock space of the signs
+$`(\tau, r, c) \mapsto \varepsilon(r) \varepsilon'(c)` by the determinant character
+$`\prod_{\tau} \det(h_{\tau})^{\gamma_{\tau}} \det(g_{\tau})^{\gamma'_{\tau}}` times the Weil
+operator of the block diagonal element $`(x_{\tau} \mapsto h_{\tau} x_{\tau} g_{\tau}^{-1})_{\tau}`.
+On external products it is the external product of the actions {name}`TauCeti.Fock.pairWeil` at the
+single places. If no $`h_{\tau}` and no $`g_{\tau}` mixes its signs, the action sends polynomial
+vectors to multiples of polynomial vectors.
 
 ## Main definitions
 
-* `TauCeti.Fock.piPairCharacter`: the determinant character `∏_τ det(h_τ)^{γ_τ} det(g_τ)^{γ'_τ}`.
-* `TauCeti.Fock.piPairHom`: the block diagonal element `(x_τ ↦ h_τ x_τ g_τ⁻¹)_τ`.
-* `TauCeti.Fock.piPairWeil`: the determinant-twisted Weil action of the pair of families.
+* {forward}`TauCeti.Fock.piPairCharacter`: the determinant character
+  $`\prod_{\tau} \det(h_{\tau})^{\gamma_{\tau}} \det(g_{\tau})^{\gamma'_{\tau}}`.
+* {forward}`TauCeti.Fock.piPairHom`: the block diagonal element
+  $`(x_{\tau} \mapsto h_{\tau} x_{\tau} g_{\tau}^{-1})_{\tau}`.
+* {forward}`TauCeti.Fock.piPairWeil`: the determinant-twisted Weil action of the pair of families.
 
 ## Main results
 
-* `TauCeti.Fock.continuous_piPairWeil`: the action is jointly continuous.
-* `TauCeti.Fock.piPairWeil_piTensor`: it acts on external products factor by factor.
-* `TauCeti.Fock.piPairWeil_polyVector_of_signBlocks`: if no `h_τ` and no `g_τ` mixes its signs,
-  the action sends the polynomial vector `v_P` to `c • v_{P′}`, for an explicit scalar `c` and an
-  explicit linear substitution `P′` of `P` that keeps the places apart.
+* {forward}`TauCeti.Fock.continuous_piPairWeil`: the action is jointly continuous.
+* {forward}`TauCeti.Fock.piPairWeil_piTensor`: it acts on external products factor by factor.
+* {forward}`TauCeti.Fock.piPairWeil_polyVector_of_signBlocks`: if no $`h_{\tau}` and no $`g_{\tau}`
+  mixes its signs, the action sends the polynomial vector $`v_P` to $`c \cdot v_{P'}`, for an
+  explicit scalar $`c` and an explicit linear substitution $`P'` of $`P` that keeps the places
+  apart.
 
 ## Attribution
 
-Adapted from `New.pairHomInf`, `New.realPairWeil` and `New.continuous_realPairWeil` in
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-commit 72fead102f663d5c7a407964a13dc0cf9d977207, file `grh/src/Lib/Weil/DualPair/WeilAction.lean`:
+Adapted from the source's pair homomorphism at the infinite places, the source's real pair Weil
+action and the source's continuity lemma for that action in grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), commit
+72fead102f663d5c7a407964a13dc0cf9d977207, file
+[grh/src/Lib/Weil/DualPair/WeilAction.lean][WeilAction]:
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/WeilAction.lean
-The source fixes `T` to the infinite places of a number field; here `T` is any finite type. The
-sign and order conventions differ: the source acts by `(x, y) ↦ det y^γ det x^(-γ')` times
-`z ↦ y z x⁻¹`, which is `piPairWeil` at `(y, x)` with weights `(γ, -γ')`.
+The source fixes $`T` to the infinite places of a number field; here $`T` is any finite type. The
+sign and order conventions differ: the source acts by
+$`(x, y) \mapsto \det y^{\gamma} \det x^{-\gamma'}` times $`z \mapsto y z x^{-1}`, which is
+{forward (full := TauCeti.Fock.piPairWeil)}`piPairWeil` at $`(y, x)` with weights
+$`(\gamma, -\gamma')`.
 
-`TauCeti.Fock.piPairWeil_polyVector_of_signBlocks` is adapted from `New.realPairWeil_polyVector`
-in `src/Lib/Weil/DualPair/WeilAction.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from `grh-lean` above), stated here for any finite type `T` of places.
+{forward}`TauCeti.Fock.piPairWeil_polyVector_of_signBlocks` is adapted from the source's lemma on
+the real pair Weil action on polynomial vectors in
+[src/Lib/Weil/DualPair/WeilAction.lean][WeilAction-2] of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) above), stated here for any finite type $`T`
+of places.
+
+[WeilAction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/WeilAction.lean
+[WeilAction-2]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/WeilAction.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public noncomputable section
@@ -58,7 +77,9 @@ namespace TauCeti.Fock
 variable {R C : Type*} [Fintype R] [Fintype C] [DecidableEq R] [DecidableEq C]
   (ε : R → ℤˣ) (ε' : C → ℤˣ) (T : Type*) [Fintype T] (γ γ' : T → ℤ)
 
-/-- The determinant character `∏_τ det(h_τ)^{γ_τ} det(g_τ)^{γ'_τ}` of a pair of families. -/
+/-- The determinant character
+$`\prod_{\tau} \det(h_{\tau})^{\gamma_{\tau}} \det(g_{\tau})^{\gamma'_{\tau}}` of a pair of
+families. -/
 def piPairCharacter : (T → unitaryGroup ε) × (T → unitaryGroup ε') →* ℂˣ :=
   ∏ τ, (pairCharacter ε ε' (γ τ) (γ' τ)).comp
     ((Pi.evalMonoidHom _ τ).prodMap (Pi.evalMonoidHom _ τ))
@@ -78,14 +99,15 @@ theorem continuous_piPairCharacter :
 
 variable [DecidableEq T]
 
-/-- The block diagonal element `(x_τ ↦ h_τ x_τ g_τ⁻¹)_τ` of a pair of families of unitary
-matrices. -/
+/-- The block diagonal element $`(x_{\tau} \mapsto h_{\tau} x_{\tau} g_{\tau}^{-1})_{\tau}` of a
+pair of families of unitary matrices. -/
 def piPairHom :
     (T → unitaryGroup ε) × (T → unitaryGroup ε') →* unitaryGroup (blockSign T (pairSigns ε ε')) :=
   (blockDiagonalHom T).comp <| MonoidHom.pi fun τ ↦
     (pairHom ε ε').comp ((Pi.evalMonoidHom _ τ).prodMap (Pi.evalMonoidHom _ τ))
 
-/-- The block diagonal element has the actions `x ↦ h_τ x g_τ⁻¹` as its blocks. -/
+/-- The block diagonal element has the actions $`x \mapsto h_{\tau} x g_{\tau}^{-1}` as its blocks.
+-/
 theorem piPairHom_apply (p : (T → unitaryGroup ε) × (T → unitaryGroup ε')) :
     piPairHom ε ε' T p = blockDiagonalHom T fun τ ↦ pairHom ε ε' (p.1 τ, p.2 τ) := (rfl)
 
@@ -97,7 +119,7 @@ theorem continuous_piPairHom : Continuous (piPairHom ε ε' T) :=
       ((continuous_apply τ).comp continuous_snd))
 
 /-- The determinant-twisted Weil action of a pair of families of unitary matrices on the Fock
-space of the signs `(τ, r, c) ↦ ε r * ε' c`. -/
+space of the signs $`(\tau, r, c) \mapsto \varepsilon(r) \varepsilon'(c)`. -/
 def piPairWeil : (T → unitaryGroup ε) × (T → unitaryGroup ε') →*
     FockSpace (blockSign T (pairSigns ε ε')) →L[ℂ] FockSpace (blockSign T (pairSigns ε ε')) where
   toFun p := (piPairCharacter ε ε' T γ γ' p : ℂ) • weilRep _ (piPairHom ε ε' T p)
@@ -121,7 +143,7 @@ theorem continuous_piPairWeil :
       (((continuous_piPairHom ε ε' T).comp continuous_fst).prodMk continuous_snd))
 
 /-- The action of a pair of families on an external product is the external product of the
-actions `TauCeti.Fock.pairWeil` at the single places. -/
+actions {name}`TauCeti.Fock.pairWeil` at the single places. -/
 theorem piPairWeil_piTensor (p : (T → unitaryGroup ε) × (T → unitaryGroup ε'))
     (v : T → FockSpace (pairSigns ε ε')) :
     piPairWeil ε ε' T γ γ' p (piTensor _ T v) =
@@ -139,8 +161,9 @@ open scoped MatrixGroups
 
 variable {ε ε'}
 
-/-- If no `p.1 τ ∈ U(ε)` and no `p.2 τ ∈ U(ε')` mixes its signs, the block diagonal element
-`(x_τ ↦ p.1 τ x_τ (p.2 τ)⁻¹)_τ` does not mix the signs `(τ, r, c) ↦ ε r * ε' c`. -/
+/-- If no $`p_1(\tau) \in U(\varepsilon)` and no $`p_2(\tau) \in U(\varepsilon')` mixes its signs,
+the block diagonal element $`(x_{\tau} \mapsto p_1(\tau) x_{\tau} p_2(\tau)^{-1})_{\tau}` does not
+mix the signs $`(\tau, r, c) \mapsto \varepsilon(r) \varepsilon'(c)`. -/
 theorem piPairHom_apply_eq_zero_of_signBlocks (p : (T → unitaryGroup ε) × (T → unitaryGroup ε'))
     (hg : ∀ τ i j, ε i ≠ ε j → ((p.1 τ : GL R ℂ) : Matrix R R ℂ) i j = 0)
     (hh : ∀ τ i j, ε' i ≠ ε' j → ((p.2 τ : GL C ℂ) : Matrix C C ℂ) i j = 0) (a i : T × R × C)
@@ -152,10 +175,11 @@ theorem piPairHom_apply_eq_zero_of_signBlocks (p : (T → unitaryGroup ε) × (T
       pairHom_apply_eq_zero_of_signBlocks _ _ (hg i.1) (hh i.1) _ _ hai
   · simp [blockDiagonal_apply, h_eq]
 
-/-- If no `p.1 τ ∈ U(ε)` and no `p.2 τ ∈ U(ε')` mixes its signs, the matrix of the linear
-substitution by which `(x_τ ↦ p.1 τ x_τ (p.2 τ)⁻¹)_τ` acts on polynomial vectors is zero between
-different places, and at the place `τ` it is the matrix of
-`TauCeti.Fock.complexLinearPart_pairHom_inv_of_signBlocks` for `(p.1 τ, p.2 τ)`. -/
+/-- If no $`p_1(\tau) \in U(\varepsilon)` and no $`p_2(\tau) \in U(\varepsilon')` mixes its signs,
+the matrix of the linear substitution by which
+$`(x_{\tau} \mapsto p_1(\tau) x_{\tau} p_2(\tau)^{-1})_{\tau}` acts on polynomial vectors is zero
+between different places, and at the place $`\tau` it is the matrix of
+{name}`TauCeti.Fock.complexLinearPart_pairHom_inv_of_signBlocks` for $`(p_1(\tau), p_2(\tau))`. -/
 theorem complexLinearPart_piPairHom_inv_of_signBlocks
     (p : (T → unitaryGroup ε) × (T → unitaryGroup ε'))
     (hg : ∀ τ i j, ε i ≠ ε j → ((p.1 τ : GL R ℂ) : Matrix R R ℂ) i j = 0)
@@ -182,11 +206,12 @@ theorem complexLinearPart_piPairHom_inv_of_signBlocks
     simp [complexLinearPart_apply, blockSign, blockDiagonal_apply_eq]
   · simp [complexLinearPart_apply, blockDiagonal_apply, h_eq]
 
-/-- **The action of block diagonal families on polynomial vectors.** If no `p.1 τ ∈ U(ε)` and no
-`p.2 τ ∈ U(ε')` mixes its signs, the action of the pair of families `p` over the finite type `T`
-sends the Fock vector `v_P` of a polynomial `P` to `c • v_{P′}`: `c` is the product over `τ` of
-the scalars of `TauCeti.Fock.pairWeil_polyVector_of_signBlocks`, and `P′` substitutes the
-variables at each `τ` as there, by combinations of the variables at the same `τ`. -/
+/-- *The action of block diagonal families on polynomial vectors.* If no
+$`p_1(\tau) \in U(\varepsilon)` and no $`p_2(\tau) \in U(\varepsilon')` mixes its signs, the action
+of the pair of families {lean}`p` over the finite type {lean}`T` sends the Fock vector $`v_P` of a
+polynomial {lean}`P` to $`c \cdot v_{P'}`: $`c` is the product over $`\tau` of the scalars of
+{name}`TauCeti.Fock.pairWeil_polyVector_of_signBlocks`, and $`P'` substitutes the variables at each
+$`\tau` as there, by combinations of the variables at the same $`\tau`. -/
 theorem piPairWeil_polyVector_of_signBlocks (p : (T → unitaryGroup ε) × (T → unitaryGroup ε'))
     (hg : ∀ τ i j, ε i ≠ ε j → ((p.1 τ : GL R ℂ) : Matrix R R ℂ) i j = 0)
     (hh : ∀ τ i j, ε' i ≠ ε' j → ((p.2 τ : GL C ℂ) : Matrix C C ℂ) i j = 0)

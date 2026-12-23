@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Green.Division.Rectangle
 
+set_option doc.verso true
+
 /-!
 # Finite square-grid divisions
 

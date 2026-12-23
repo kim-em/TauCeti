@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.DifferentialForm
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Interval.Basic
 import TauCeti.Analysis.Green.AbsolutelyContinuous
 
+set_option doc.verso true
+
 /-!
 # The path curve integral as an actual manifold integral
 

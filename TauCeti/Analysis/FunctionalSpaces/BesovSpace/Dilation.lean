@@ -16,86 +16,98 @@ import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Schwartz
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.AnnularSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inhomogeneous Besov spaces under dyadic dilations
 
-Let `B^s_{p,q}` be the inhomogeneous Besov space on a real inner product space `E` of dimension
-`n`, built from the Littlewood–Paley blocks `Δⱼ`, `j ∈ ℕ`, of a bump function `φ`. For
-`λ = 2^m` let `u (λ ·)` be the dilate of a tempered distribution `u`, the pullback
-`TemperedDistribution.compCLMOfContinuousLinearEquiv` along the dilation `x ↦ λ x`. The dyadic
-pieces `ψⱼ`, `j ≥ 1`, are dilates of each other, so away from the low-frequency block the dilation
-shifts the blocks:
+Let $`B^s_{p,q}` be the inhomogeneous Besov space on a real inner product space $`E` of dimension
+$`n`, built from the Littlewood–Paley blocks $`\Delta_j`, $`j \in \mathbb{N}`, of a bump function
+$`\varphi`. For $`\lambda = 2^m` let $`u(\lambda \cdot)` be the dilate of a tempered distribution
+$`u`, the pullback {name}`TemperedDistribution.compCLMOfContinuousLinearEquiv` along the dilation
+$`x \mapsto \lambda x`. The dyadic pieces $`\psi_j`, $`j \ge 1`, are dilates of each other, so away
+from the low-frequency block the dilation shifts the blocks:
 
-`Δⱼ (u (λ ·)) = (Δₖ u) (λ ·)` whenever `j, k ≥ 1` and `j = k + m`
+$`\Delta_j (u(\lambda \cdot)) = (\Delta_k u)(\lambda \cdot)` whenever $`j, k \ge 1` and $`j = k + m`
 
-(`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv`), and since
-`‖g (λ ·)‖_p = λ^{-n/p} ‖g‖_p` the weighted block `2^{js} ‖Δⱼ (u (λ ·))‖_p` is `λ^{s - n/p}` times
-the weighted block `2^{ks} ‖Δₖ u‖_p`
-(`TemperedDistribution.exists_littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq`).
+({forward}`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv`), and since
+$`\|g(\lambda \cdot)\|_p = \lambda^{-n/p} \|g\|_p` the weighted block
+$`2^{js} \|\Delta_j (u(\lambda \cdot))\|_p` is $`\lambda^{s - n/p}` times the weighted block
+$`2^{ks} \|\Delta_k u\|_p`
+({forward}`TemperedDistribution.exists_littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq`).
 
-Unlike the homogeneous spaces (`TauCeti.HomogeneousBesovSpace`), the inhomogeneous spaces have no
-exact dilation law in general: the low-frequency block `Δ₀` collects all frequencies near `0` and is
-not shifted. For `m ≥ 0` the law holds for distributions with no low frequencies. If the Fourier
-transform of `u` vanishes on a ball of radius larger than `φ.rOut`, then the blocks `Δⱼ (u (2^m ·))`
-with `j ≤ m` vanish
-(`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_zero`), so does the
-block `Δ₀ u` (`TemperedDistribution.littlewoodPaleyBlock_eq_zero_of_isVanishingOn`), and
+Unlike the homogeneous spaces
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Homogeneous.Basic")}`TauCeti.HomogeneousBesovSpace`),
+the inhomogeneous spaces have no exact dilation law in general: the low-frequency block $`\Delta_0`
+collects all frequencies near $`0` and is not shifted. For $`m \ge 0` the law holds for
+distributions with no low frequencies. If the Fourier transform of $`u` vanishes on a ball of radius
+larger than the outer radius {name}`ContDiffBump.rOut` of $`\varphi`, then the blocks
+$`\Delta_j (u (2^m \cdot))` with $`j \le m` vanish
+({forward}`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_zero`), so
+does the block $`\Delta_0 u`
+({name}`TemperedDistribution.littlewoodPaleyBlock_eq_zero_of_isVanishingOn`), and
 
-`‖u (2^m ·)‖_{B^s_{p,q}} = 2^{m(s - n/p)} ‖u‖_{B^s_{p,q}}`
+$`\|u(2^m \cdot)\|_{B^s_{p,q}} = 2^{m(s - n/p)} \|u\|_{B^s_{p,q}}`
 
-(`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv`). Here `n / p` is
-`n / p.toReal`, which is `0` for `p = ∞`. Such distributions exist in every Besov space
-(`TauCeti.BesovSpace.exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq`).
-So for `m ≥ 1` pullback along `x ↦ 2^m x`, which is bounded on `B^s_{p,q}` by the change of
-variables theorem (`TauCeti.BesovSpace.compCLE`), is not an isometry when `s ≠ n / p`, and its
-norm is at least `2^{m(s - n/p)}`.
-For instance on `ℝ` at `p = 1` and `m = 1` the factor `2^{s - 1}` is `1 / 2` for `s = 0` and `2`
-for `s = 2`.
+({forward}`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv`). Here $`n / p`
+is $`n` divided by {name}`ENNReal.toReal` of $`p`, which is $`0` for $`p = \infty`. Such
+distributions exist in every Besov space
+({forward}`TauCeti.BesovSpace.exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq`).
+So for $`m \ge 1` pullback along $`x \mapsto 2^m x`, which is bounded on $`B^s_{p,q}` by the change
+of variables theorem ({name}`TauCeti.BesovSpace.compCLE`), is not an isometry when $`s \ne n / p`,
+and its norm is at least $`2^{m(s - n/p)}`. For instance on $`\mathbb{R}` at $`p = 1` and $`m = 1`
+the factor $`2^{s - 1}` is $`1 / 2` for $`s = 0` and $`2` for $`s = 2`.
 
-At low frequencies the dilation acts differently. If the Fourier transform of `u` vanishes outside
-the closed ball of radius `ρ`, with `ρ ≤ φ.rIn` and `2^m ρ ≤ φ.rIn`, then `u` and its dilate are
-their own low-frequency blocks
-(`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_ite`), so
-`‖u‖ = ‖Δ₀ u‖_p` (`TauCeti.BesovSpace.norm_eq_norm_block_zero_of_isVanishingOn`) and
+At low frequencies the dilation acts differently. If the Fourier transform of $`u` vanishes outside
+the closed ball of radius $`\rho`, with $`\rho` at most the inner radius {name}`ContDiffBump.rIn` of
+$`\varphi` and $`2^m \rho` at most the inner radius {name}`ContDiffBump.rIn` of $`\varphi`, then
+$`u` and its dilate are their own low-frequency blocks
+({forward}`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_ite`), so
+$`\|u\| = \|\Delta_0 u\|_p` ({name}`TauCeti.BesovSpace.norm_eq_norm_block_zero_of_isVanishingOn`)
+and
 
-`‖u (2^m ·)‖_{B^s_{p,q}} = 2^{-mn/p} ‖u‖_{B^s_{p,q}}`
+$`\|u(2^m \cdot)\|_{B^s_{p,q}} = 2^{-mn/p} \|u\|_{B^s_{p,q}}`
 
-for every `m ∈ ℤ`, a factor which does not depend on `s`
-(`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv_of_isVanishingOn`). For
-`m ≥ 0`, nonzero such elements exist in every space `B^s_{p,q}` of `ℂ`-valued distributions (in
-the `TauCeti.BesovSpace` namespace,
-`exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq_two_rpow_neg`).
-For instance at `p = ∞` a plane wave `x ↦ 𝐞 ⟪x, ξ⟫` with `‖ξ‖ ≤ φ.rIn` and `2^m ‖ξ‖ ≤ φ.rIn` keeps
-its norm `1` under the dilation, for every `s`, where the dyadic law would multiply it by `2^{ms}`.
-Comparing the two regimes on a nontrivial space `E`, the inhomogeneous norm has no dilation law at
-all when `m ≥ 1` and `s ≠ 0`: no constant `c` satisfies `‖u (2^m ·)‖ = c ‖u‖` for every
-`u ∈ B^s_{p,q}` with values in `ℂ` (in the `TauCeti.BesovSpace` namespace,
-`not_exists_forall_norm_eq_mul_norm_of_toDistr_eq_compCLMOfContinuousLinearEquiv`).
+for every $`m \in \mathbb{Z}`, a factor which does not depend on $`s`
+({forward}`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv_of_isVanishingOn`).
+For $`m \ge 0`, nonzero such elements exist in every space $`B^s_{p,q}` of $`\mathbb{C}`-valued
+distributions (in the {name}`TauCeti.BesovSpace` namespace,
+{forward (full := TauCeti.BesovSpace.exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq_two_rpow_neg)}`exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq_two_rpow_neg`).
+For instance at $`p = \infty` a plane wave $`x \mapsto \mathbf{e}(\langle x, \xi \rangle)` with
+$`\|\xi\|` at most the inner radius {name}`ContDiffBump.rIn` of $`\varphi` and $`2^m \|\xi\|` at
+most the inner radius {name}`ContDiffBump.rIn` of $`\varphi` keeps its norm $`1` under the dilation,
+for every $`s`, where the dyadic law would multiply it by $`2^{ms}`. Comparing the two regimes on a
+nontrivial space $`E`, the inhomogeneous norm has no dilation law at all when $`m \ge 1` and
+$`s \ne 0`: no constant $`c` satisfies $`\|u (2^m \cdot)\| = c \|u\|` for every $`u \in B^s_{p,q}`
+with values in $`\mathbb{C}` (in the {name}`TauCeti.BesovSpace` namespace,
+{forward (full := TauCeti.BesovSpace.not_exists_forall_norm_eq_mul_norm_of_toDistr_eq_compCLMOfContinuousLinearEquiv)}`not_exists_forall_norm_eq_mul_norm_of_toDistr_eq_compCLMOfContinuousLinearEquiv`).
 
 ## Main declarations
 
-* `TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv`: the dyadic dilation
-  `x ↦ 2^m x` shifts the blocks of positive index by `m`.
-* `TemperedDistribution.exists_littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq`: the weighted
-  blocks of the dilate are `2^{m(s - n/p)}` times shifted weighted blocks.
-* `TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_zero`: the low
-  blocks of the dilate of a distribution without low frequencies vanish.
-* `TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv`: the dilation law
-  `‖u (2^m ·)‖ = 2^{m(s - n/p)} ‖u‖` for distributions without low frequencies.
-* `TauCeti.BesovSpace.exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq`:
-  a nonzero element of `B^s_{p,q}` whose dilate has norm `2^{m(s - n/p)}` times its own.
-* `TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_ite`: a dilate with
-  only low frequencies is its own low-frequency block.
-* `TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv_of_isVanishingOn`: the
-  dilation law `‖u (2^m ·)‖ = 2^{-mn/p} ‖u‖` for distributions with only low frequencies.
-* `not_exists_forall_norm_eq_mul_norm_of_toDistr_eq_compCLMOfContinuousLinearEquiv`, in the
-  `TauCeti.BesovSpace` namespace: for `m ≥ 1` and `s ≠ 0` the inhomogeneous norm on `ℂ`-valued
-  distributions on a nontrivial space is not scaled by any single factor.
+* {forward}`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv`: the dyadic
+  dilation $`x \mapsto 2^m x` shifts the blocks of positive index by $`m`.
+* {forward}`TemperedDistribution.exists_littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq`: the
+  weighted blocks of the dilate are $`2^{m(s - n/p)}` times shifted weighted blocks.
+* {forward}`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_zero`: the
+  low blocks of the dilate of a distribution without low frequencies vanish.
+* {forward}`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv`: the dilation
+  law $`\|u (2^m \cdot)\| = 2^{m(s - n/p)} \|u\|` for distributions without low frequencies.
+* {forward}`TauCeti.BesovSpace.exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq`:
+  a nonzero element of $`B^s_{p,q}` whose dilate has norm $`2^{m(s - n/p)}` times its own.
+* {forward}`TemperedDistribution.littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_ite`: a
+  dilate with only low frequencies is its own low-frequency block.
+* {forward}`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv_of_isVanishingOn`:
+  the dilation law $`\|u (2^m \cdot)\| = 2^{-mn/p} \|u\|` for distributions with only low
+  frequencies.
+* {forward (full := TauCeti.BesovSpace.not_exists_forall_norm_eq_mul_norm_of_toDistr_eq_compCLMOfContinuousLinearEquiv)}`not_exists_forall_norm_eq_mul_norm_of_toDistr_eq_compCLMOfContinuousLinearEquiv`,
+  in the {name}`TauCeti.BesovSpace` namespace: for $`m \ge 1` and $`s \ne 0` the inhomogeneous norm
+  on $`\mathbb{C}`-valued distributions on a nontrivial space is not scaled by any single factor.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976, §6.4
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976, §6.4
   (pullback of Besov spaces along diffeomorphisms).
 -/
 
@@ -113,9 +125,10 @@ namespace TemperedDistribution
 
 variable (φ : ContDiffBump (0 : E))
 
-/-- **The blocks under dyadic dilations.** If `e` is the dilation `x ↦ 2^m x`, then away from the
-low-frequency block the blocks of the dilate `u ∘ e` are the dilates of the blocks of `u`, shifted
-by `m`: `Δⱼ (u ∘ e) = (Δₖ u) ∘ e` whenever `j, k ≥ 1` and `j = k + m`. -/
+/-- *The blocks under dyadic dilations.* If {lean}`e` is the dilation $`x \mapsto 2^m x`, then away
+from the low-frequency block the blocks of the dilate $`u \circ e` are the dilates of the blocks of
+{lean}`u`, shifted by {lean}`m`: $`\Delta_j (u \circ e) = (\Delta_k u) \circ e` whenever
+$`j, k \ge 1` and $`j = k + m`. -/
 theorem littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv {e : E ≃L[ℝ] E} {m : ℤ}
     (he : ∀ x, e x = (2 : ℝ) ^ m • x) {j k : ℕ} (hj : j ≠ 0) (hk : k ≠ 0) (hjk : (j : ℤ) = k + m)
     (u : 𝓢'(E, F)) :
@@ -129,9 +142,9 @@ theorem littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv {e : E ≃L[ℝ] E} 
   rw [φ.inhomogeneousLittlewoodPaley_of_ne_zero hj, φ.inhomogeneousLittlewoodPaley_of_ne_zero hk,
     φ.littlewoodPaley_two_zpow_smul, hjk, add_sub_cancel_right]
 
-/-- **The low blocks of a dilate without low frequencies.** Let `e` be the dilation `x ↦ 2^m x`
-with `m ≥ 0`, and let the Fourier transform of `u` vanish on a ball of radius `R > φ.rOut`. Then
-the blocks `Δⱼ (u ∘ e)` with `j ≤ m` vanish. -/
+/-- *The low blocks of a dilate without low frequencies.* Let {lean}`e` be the dilation
+$`x \mapsto 2^m x` with $`m \ge 0`, and let the Fourier transform of {lean}`u` vanish on a ball of
+radius {lean}`R > φ.rOut`. Then the blocks $`\Delta_j (u \circ e)` with $`j \le m` vanish. -/
 theorem littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_zero {e : E ≃L[ℝ] E} {m : ℕ}
     (he : ∀ x, e x = (2 : ℝ) ^ m • x) {u : 𝓢'(E, F)} {R : ℝ}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) (Metric.ball 0 R)) (hR : φ.rOut < R) {j : ℕ}
@@ -151,10 +164,12 @@ theorem littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_zero {e : E ≃L[
   have h2 : (2 : ℝ) ^ j ≤ 2 ^ m := pow_le_pow_right₀ one_le_two hj
   nlinarith [norm_nonneg ξ, φ.rOut_pos, pow_pos (two_pos : (0 : ℝ) < 2) m]
 
-/-- **The blocks of a dilate with only low frequencies.** Let `e` be the dilation `x ↦ 2^m x` with
-`m ∈ ℤ`, and let the Fourier transform of `u` vanish outside the closed ball of radius `ρ`, where
-`2^m ρ ≤ φ.rIn`. Then the dilate `u ∘ e` is its own low-frequency block, `Δ₀ (u ∘ e) = u ∘ e`, and
-all its other blocks vanish. -/
+/-- *The blocks of a dilate with only low frequencies.* Let {lean}`e` be the dilation
+$`x \mapsto 2^m x` with $`m \in \mathbb{Z}`, and let the Fourier transform of {lean}`u` vanish
+outside the closed ball of radius {lean}`ρ`, where $`2^m \rho` at most the inner radius
+{name}`ContDiffBump.rIn` of $`\varphi`. Then the dilate $`u \circ e` is its own low-frequency block,
+$`\Delta_0 (u \circ e) = u \circ e`, and all its other blocks vanish.
+-/
 theorem littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_ite {e : E ≃L[ℝ] E} {m : ℤ}
     (he : ∀ x, e x = (2 : ℝ) ^ m • x) {u : 𝓢'(E, F)} {ρ : ℝ}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) (Metric.closedBall 0 ρ)ᶜ) (hρ : 2 ^ m * ρ ≤ φ.rIn)
@@ -168,10 +183,10 @@ theorem littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq_ite {e : E ≃L[�
 
 variable [CompleteSpace F] {φ} {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The weighted blocks under dyadic dilations.** If `e` is the dilation `x ↦ 2^m x`, `j, k ≥ 1`
-with `j = k + m`, and the block `Δₖ u` is the `Lᵖ` function `f`, then the block `Δⱼ (u ∘ e)` is an
-`Lᵖ` function `w`, with `2^{js} ‖w‖_p = 2^{m(s - n/p)} (2^{ks} ‖f‖_p)`, where `n` is the
-dimension of `E`. -/
+/-- *The weighted blocks under dyadic dilations.* If {lean}`e` is the dilation $`x \mapsto 2^m x`,
+$`j, k \ge 1` with $`j = k + m`, and the block $`\Delta_k u` is the $`L^p` function {lean}`f`, then
+the block $`\Delta_j (u \circ e)` is an $`L^p` function $`w`, with
+$`2^{js} \|w\|_p = 2^{m(s - n/p)} (2^{ks} \|f\|_p)`, where $`n` is the dimension of {lean}`E`. -/
 theorem exists_littlewoodPaleyBlock_compCLMOfContinuousLinearEquiv_eq {e : E ≃L[ℝ] E} {m : ℤ}
     (he : ∀ x, e x = (2 : ℝ) ^ m • x) {u : 𝓢'(E, F)} {j k : ℕ} (hj : j ≠ 0) (hk : k ≠ 0)
     (hjk : (j : ℤ) = k + m) {f : Lp F p (volume : Measure E)}
@@ -192,8 +207,9 @@ namespace SchwartzMap
 variable [CompleteSpace F] {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
   [Fact (1 ≤ q)]
 
-/-- On Schwartz functions, the pullback of distributions along a continuous linear automorphism `e`
-is composition with `e`: the element `f ∘ e` of `B^s_{p,q}` is the dilate of the element `f`. -/
+/-- On Schwartz functions, the pullback of distributions along a continuous linear automorphism
+{lean}`e` is composition with {lean}`e`: the element $`f \circ e` of $`B^s_{p,q}` is the dilate of
+the element {lean}`f`. -/
 theorem toDistr_toBesovSpaceCLM_compCLMOfContinuousLinearEquiv (e : E ≃L[ℝ] E) (f : 𝓢(E, F)) :
     (toBesovSpaceCLM F φ s p q (compCLMOfContinuousLinearEquiv ℂ e f)).toDistr =
       TemperedDistribution.compCLMOfContinuousLinearEquiv F e
@@ -211,10 +227,11 @@ open TemperedDistribution
 variable [CompleteSpace F] {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
   [Fact (1 ≤ q)]
 
-/-- **The dilation law of the inhomogeneous Besov norm at high frequencies.** Let `e` be the
-dilation `x ↦ 2^m x` with `m ≥ 0`, let the Fourier transform of `u ∈ B^s_{p,q}` vanish on a ball of
-radius `R > φ.rOut`, and let `v` be the dilate `u ∘ e`. Then `‖v‖ = 2^{m(s - n/p)} ‖u‖`, where `n`
-is the dimension of `E` and `n / p` is `0` for `p = ∞`. -/
+/-- *The dilation law of the inhomogeneous Besov norm at high frequencies.* Let {lean}`e` be the
+dilation $`x \mapsto 2^m x` with $`m \ge 0`, let the Fourier transform of $`u \in B^s_{p,q}` vanish
+on a ball of radius {lean}`R > φ.rOut`, and let {lean}`v` be the dilate $`u \circ e`. Then
+$`\|v\| = 2^{m(s - n/p)} \|u\|`, where $`n` is the dimension of {lean}`E` and $`n / p` is $`0` for
+$`p = \infty`. -/
 theorem norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv {e : E ≃L[ℝ] E} {m : ℕ}
     (he : ∀ x, e x = (2 : ℝ) ^ m • x) {u v : BesovSpace F φ s p q} {R : ℝ}
     (hu : IsVanishingOn (𝓕 u.toDistr : 𝓢'(E, F)) (Metric.ball 0 R)) (hR : φ.rOut < R)
@@ -266,11 +283,12 @@ theorem norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv {e : E ≃L[ℝ] E}
       rw [hsmul, hblock]
 
 variable [Nontrivial E] (φ s p q) in
-/-- **A nonzero element scaled exactly by a dyadic dilation.** For the dilation `e : x ↦ 2^m x` with
-`m ≥ 0` there is a nonzero `u ∈ B^s_{p,q}` whose dilate `v = u ∘ e` lies in `B^s_{p,q}` with
-`‖v‖ = 2^{m(s - n/p)} ‖u‖`, where `n ≠ 0` is the dimension of `E`; hence the dilation is not an
-isometry of `B^s_{p,q}` when `m ≥ 1` and `s ≠ n/p`. One can take for `u` the Schwartz function
-`𝓕⁻ ψₖ` for a piece `ψₖ` of the partition supported far from the origin. -/
+/-- *A nonzero element scaled exactly by a dyadic dilation.* For the dilation $`e : x \mapsto 2^m x`
+with $`m \ge 0` there is a nonzero $`u \in B^s_{p,q}` whose dilate $`v = u \circ e` lies in
+$`B^s_{p,q}` with $`\|v\| = 2^{m(s - n/p)} \|u\|`, where $`n \ne 0` is the dimension of {lean}`E`;
+hence the dilation is not an isometry of $`B^s_{p,q}` when $`m \ge 1` and $`s \ne n/p`. One can take
+for $`u` the Schwartz function $`\mathcal{F}^- \psi_k` for a piece $`\psi_k` of the partition
+supported far from the origin. -/
 theorem exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq {e : E ≃L[ℝ] E}
     {m : ℕ} (he : ∀ x, e x = (2 : ℝ) ^ m • x) :
     ∃ u v : BesovSpace ℂ φ s p q, u ≠ 0 ∧
@@ -304,11 +322,13 @@ theorem exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq
       linarith
     exact (SchwartzMap.isVanishingOn_toTemperedDistributionCLM_compl_tsupport _ σ).mono hsub
 
-/-- **The dilation law of the inhomogeneous Besov norm at low frequencies.** Let `e` be the dilation
-`x ↦ 2^m x` with `m ∈ ℤ`, let the Fourier transform of `u ∈ B^s_{p,q}` vanish outside the closed
-ball of radius `ρ`, where `ρ ≤ φ.rIn` and `2^m ρ ≤ φ.rIn`, and let `v` be the dilate `u ∘ e`. Then
-`‖v‖ = 2^{-mn/p} ‖u‖`, where `n` is the dimension of `E` and `n / p` is `0` for `p = ∞`: both `u`
-and `v` are their own low-frequency blocks, so the factor does not depend on `s`. -/
+/-- *The dilation law of the inhomogeneous Besov norm at low frequencies.* Let {lean}`e` be the
+dilation $`x \mapsto 2^m x` with $`m \in \mathbb{Z}`, let the Fourier transform of
+$`u \in B^s_{p,q}` vanish outside the closed ball of radius {lean}`ρ`, where {lean}`ρ ≤ φ.rIn` and
+$`2^m \rho` at most the inner radius {name}`ContDiffBump.rIn` of $`\varphi`, and let {lean}`v` be
+the dilate $`u \circ e`. Then $`\|v\| = 2^{-mn/p} \|u\|`, where $`n` is the dimension of {lean}`E`
+and $`n / p` is $`0` for $`p = \infty`: both {lean}`u` and {lean}`v` are their own low-frequency
+blocks, so the factor does not depend on {lean}`s`. -/
 theorem norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv_of_isVanishingOn {e : E ≃L[ℝ] E}
     {m : ℤ} (he : ∀ x, e x = (2 : ℝ) ^ m • x) {u v : BesovSpace F φ s p q} {ρ : ℝ}
     (hu : IsVanishingOn (𝓕 u.toDistr : 𝓢'(E, F)) (Metric.closedBall 0 ρ)ᶜ) (hρ : ρ ≤ φ.rIn)
@@ -333,10 +353,11 @@ theorem norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv_of_isVanishingOn {e
   simp
 
 variable (φ s p q) in
-/-- **A nonzero element of low frequency under a dyadic dilation.** For the dilation `e : x ↦ 2^m x`
-with `m ≥ 0` there is a nonzero `u ∈ B^s_{p,q}` whose dilate `v = u ∘ e` lies in `B^s_{p,q}` with
-`‖v‖ = 2^{-mn/p} ‖u‖`, where `n` is the dimension of `E`. One can take for `u` the Schwartz function
-`𝓕⁻ χ` for a bump function `χ` supported in the closed ball of radius `2^{-m} φ.rIn`. -/
+/-- *A nonzero element of low frequency under a dyadic dilation.* For the dilation
+$`e : x \mapsto 2^m x` with $`m \ge 0` there is a nonzero $`u \in B^s_{p,q}` whose dilate
+$`v = u \circ e` lies in $`B^s_{p,q}` with $`\|v\| = 2^{-mn/p} \|u\|`, where $`n` is the dimension
+of {lean}`E`. One can take for $`u` the Schwartz function $`\mathcal{F}^- \chi` for a bump function
+$`\chi` supported in the closed ball of radius {lean}`(2 : ℝ) ^ (-(m : ℤ)) * φ.rIn`. -/
 theorem exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq_two_rpow_neg
     {e : E ≃L[ℝ] E} {m : ℕ} (he : ∀ x, e x = (2 : ℝ) ^ m • x) :
     ∃ u v : BesovSpace ℂ φ s p q, u ≠ 0 ∧
@@ -378,14 +399,15 @@ theorem exists_ne_zero_and_toDistr_eq_compCLMOfContinuousLinearEquiv_and_norm_eq
     exact (SchwartzMap.isVanishingOn_toTemperedDistributionCLM_compl_tsupport _ σ).mono hsub
 
 variable [Nontrivial E] in
-/-- **The inhomogeneous Besov norm has no dilation law.** Let `E` be nontrivial, let `e` be the
-dilation `x ↦ 2^m x` with `m ≥ 1`, and let `s ≠ 0`. Then there is no constant `c` with
-`‖u ∘ e‖ = c ‖u‖` for all `u ∈ B^s_{p,q}` with values in `ℂ`: at high frequencies the factor is
-`2^{m(s - n/p)}` (`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv`), and
-at low frequencies it is `2^{-mn/p}`
-(`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv_of_isVanishingOn`), since
-the low-frequency block `Δ₀` is not shifted by the dilation. The homogeneous norm, by contrast,
-scales exactly by `2^{m(s - n/p)}`. -/
+/-- *The inhomogeneous Besov norm has no dilation law.* Let {lean}`E` be nontrivial, let {lean}`e`
+be the dilation $`x \mapsto 2^m x` with $`m \ge 1`, and let $`s \ne 0`. Then there is no constant
+$`c` with $`\|u \circ e\| = c \|u\|` for all $`u \in B^s_{p,q}` with values in $`\mathbb{C}`: at
+high frequencies the factor is $`2^{m(s - n/p)}`
+({name}`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv`), and at low
+frequencies it is $`2^{-mn/p}`
+({name}`TauCeti.BesovSpace.norm_eq_of_toDistr_eq_compCLMOfContinuousLinearEquiv_of_isVanishingOn`),
+since the low-frequency block $`\Delta_0` is not shifted by the dilation. The homogeneous norm, by
+contrast, scales exactly by $`2^{m(s - n/p)}`. -/
 theorem not_exists_forall_norm_eq_mul_norm_of_toDistr_eq_compCLMOfContinuousLinearEquiv
     {e : E ≃L[ℝ] E} {m : ℕ} (he : ∀ x, e x = (2 : ℝ) ^ m • x) (hm : m ≠ 0) (hs : s ≠ 0) :
     ¬ ∃ c : ℝ, ∀ u v : BesovSpace ℂ φ s p q,

@@ -8,66 +8,76 @@ module
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus
 import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodic little Besov spaces
 
-Trigonometric polynomials, the formal Fourier series `c : ℤᵈ → ℂ` with finitely many nonzero
-coefficients, lie in every periodic Besov space (`TauCeti.UnitAddTorus.memBesov_of_finite_support`).
-Their closure in `B^s_{p,∞}(𝕋ᵈ)` is the **periodic little Besov space** `b^s_{p,∞}(𝕋ᵈ)`
-(`TauCeti.UnitAddTorus.BesovSpace.littleBesov`); at `p = ∞` it is the periodic little
-Hölder–Zygmund space `c^s(𝕋ᵈ)`, the closure of the trigonometric polynomials in
-`𝒞^s(𝕋ᵈ) = B^s_{∞,∞}(𝕋ᵈ)`. It is a Banach space, and it is the space on which the heat
-semigroup is strongly continuous
-(`TauCeti.UnitAddTorus.BesovSpace.tendsto_heatSemigroup_iff_mem_littleBesov`).
+Trigonometric polynomials, the formal Fourier series $`c : \mathbb{Z}^d \to \mathbb{C}` with
+finitely many nonzero coefficients, lie in every periodic Besov space
+({name}`TauCeti.UnitAddTorus.memBesov_of_finite_support`). Their closure in
+$`B^s_{p,\infty}(\mathbb{T}^d)` is the *periodic little Besov space* $`b^s_{p,\infty}(\mathbb{T}^d)`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.littleBesov`); at $`p = \infty` it is the periodic little
+Hölder–Zygmund space $`c^s(\mathbb{T}^d)`, the closure of the trigonometric polynomials in
+$`\mathcal{C}^s(\mathbb{T}^d) = B^s_{\infty,\infty}(\mathbb{T}^d)`. It is a Banach space, and it is
+the space on which the heat semigroup is strongly continuous
+({name (scope := "TauCeti.Analysis.PDE.HeatKernel.Torus")}`TauCeti.UnitAddTorus.BesovSpace.tendsto_heatSemigroup_iff_mem_littleBesov`).
 
-For every `1 ≤ p ≤ ∞`, the elements of `b^s_{p,∞}(𝕋ᵈ)` are exactly those whose weighted blocks
-vanish at high frequency (`TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_iff_tendsto`):
+For every $`1 \le p \le \infty`, the elements of $`b^s_{p,\infty}(\mathbb{T}^d)` are exactly those
+whose weighted blocks vanish at high frequency
+({forward}`TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_iff_tendsto`):
 
-`u ∈ b^s_{p,∞}(𝕋ᵈ)` if and only if `2^{js} ‖Δⱼ u‖_p → 0`.
+$`u \in b^s_{p,\infty}(\mathbb{T}^d)` if and only if $`2^{js} \|\Delta_j u\|_p \to 0`.
 
-On `ℝᵈ` the same holds for `p < ∞` (`TauCeti.BesovSpace.mem_littleBesov_iff_tendsto`), while at
-`p = ∞` the blocks must in addition be uniform limits of Schwartz functions. On the torus every
-block is a trigonometric polynomial, so no such condition arises and the characterization holds
-at `p = ∞` as well.
+On $`\mathbb{R}^d` the same holds for $`p < \infty`
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Little")}`TauCeti.BesovSpace.mem_littleBesov_iff_tendsto`),
+while at $`p = \infty` the blocks must in addition be uniform limits of Schwartz functions. On the
+torus every block is a trigonometric polynomial, so no such condition arises and the
+characterization holds at $`p = \infty` as well.
 
 ## The argument
 
 The decay of the weighted blocks is a closed condition
-(`TauCeti.UnitAddTorus.BesovSpace.isClosed_setOf_tendsto_rpow_mul_norm_littlewoodPaleyBlockLp`):
+({forward}`TauCeti.UnitAddTorus.BesovSpace.isClosed_setOf_tendsto_rpow_mul_norm_littlewoodPaleyBlockLp`):
 each weighted block is at most the norm, so that the weighted blocks are equicontinuous. It holds
 for trigonometric polynomials, which have only finitely many nonzero blocks. Conversely, let
-`S_N c = ∑_{i ≤ N} ψᵢ c` be the smooth truncation of the coefficients, a trigonometric polynomial.
-Since `∑ᵢ ψᵢ = 1` and `ψₖ ψᵢ = 0` for `|i - k| ≥ L`, the block `Δₖ (c - S_N c)` is the finite sum
-`∑_{N < i < k + L} Δₖ (ψᵢ c)`, whose nonzero terms have `|i - k| < L` and are bounded in `Lᵖ` by
-`‖Δᵢ c‖_p`, uniformly in the indices. So `‖c - S_N c‖_{B^s_{p,∞}}` is at most a constant times
-`sup_{i > N} 2^{is} ‖Δᵢ c‖_p`, which tends to `0` when the weighted blocks of `c` do.
+$`S_N c = \sum_{i \le N} \psi_i c` be the smooth truncation of the coefficients, a trigonometric
+polynomial. Since $`\sum_i \psi_i = 1` and $`\psi_k \psi_i = 0` for $`|i - k| \ge L`, the block
+$`\Delta_k (c - S_N c)` is the finite sum $`\sum_{N < i < k + L} \Delta_k (\psi_i c)`, whose nonzero
+terms have $`|i - k| < L` and are bounded in $`L^p` by $`\|\Delta_i c\|_p`, uniformly in the
+indices. So $`\|c - S_N c\|_{B^s_{p,\infty}}` is at most a constant times
+$`\sup_{i > N} 2^{is} \|\Delta_i c\|_p`, which tends to $`0` when the weighted blocks of $`c` do.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.BesovSpace.isClosed_setOf_tendsto_rpow_mul_norm_littlewoodPaleyBlockLp`:
-  the decay of the weighted blocks is a closed condition in `B^s_{p,q}(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.BesovSpace.littleBesov`: the periodic little Besov space, a closed
-  subspace of `B^s_{p,∞}(𝕋ᵈ)` containing every trigonometric polynomial
-  (`TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_of_finite_support`).
-* `TauCeti.UnitAddTorus.BesovSpace.littleBesov_le`: it is the smallest closed subspace containing
-  the trigonometric polynomials, which are dense in it
-  (`TauCeti.UnitAddTorus.BesovSpace.dense_setOf_finite_support_coeff`).
-* `TauCeti.UnitAddTorus.BesovSpace.bumpEquiv_mem_littleBesov_iff` and
-  `TauCeti.UnitAddTorus.BesovSpace.littleBesovBumpEquiv`: it does not depend on the bump `φ`.
-* `TauCeti.UnitAddTorus.BesovSpace.le_norm_sub_of_frequently_le`: if infinitely many weighted
-  blocks of `u` are at least `r`, then `u` is at distance at least `r` from the little space.
-* `TauCeti.UnitAddTorus.BesovSpace.exists_norm_sub_le_of_forall_lt_rpow_mul_norm_le`: the
-  approximation by trigonometric polynomials, `‖u - v‖_{B^s_{p,∞}} ≤ K ε` for some trigonometric
-  polynomial `v` whenever `2^{is} ‖Δᵢ u‖_p ≤ ε` for all `i > N`.
-* `TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_iff_tendsto`: the characterization by the decay
-  of the weighted blocks, for every `1 ≤ p ≤ ∞`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.isClosed_setOf_tendsto_rpow_mul_norm_littlewoodPaleyBlockLp`:
+  the decay of the weighted blocks is a closed condition in $`B^s_{p,q}(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.littleBesov`: the periodic little Besov space, a closed
+  subspace of $`B^s_{p,\infty}(\mathbb{T}^d)` containing every trigonometric polynomial
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_of_finite_support`).
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.littleBesov_le`: it is the smallest closed subspace
+  containing the trigonometric polynomials, which are dense in it
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.dense_setOf_finite_support_coeff`).
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.bumpEquiv_mem_littleBesov_iff` and
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.littleBesovBumpEquiv`: it does not depend on the bump
+  $`\varphi`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.le_norm_sub_of_frequently_le`: if infinitely many
+  weighted blocks of $`u` are at least $`r`, then $`u` is at distance at least $`r` from the little
+  space.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_sub_le_of_forall_lt_rpow_mul_norm_le`: the
+  approximation by trigonometric polynomials, $`\|u - v\|_{B^s_{p,\infty}} \le K \varepsilon` for
+  some trigonometric polynomial $`v` whenever $`2^{is} \|\Delta_i u\|_p \le \varepsilon` for all
+  $`i > N`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_iff_tendsto`: the characterization by
+  the decay of the weighted blocks, for every $`1 \le p \le \infty`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.3 (the closure of the smooth functions in
-  `B^s_{p,∞}`) and Chapter 9 (periodic spaces).
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.3 (the closure of the smooth functions in
+  $`B^s_{p,\infty}`) and Chapter 9 (periodic spaces).
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (periodic distributions and the periodic Besov spaces).
 -/
 
@@ -93,7 +103,9 @@ variable {φ : ContDiffBump (0 : EuclideanSpace ℝ d)} {s : ℝ} {p : ℝ≥0�
 
 /-! ### Blocks of truncated coefficients -/
 
-/-- The block `Δₖ (ψᵢ c)` vanishes when the pieces `ψᵢ` and `ψₖ` have disjoint supports. -/
+/-- The block $`\Delta_k (\psi_i c)` vanishes when the pieces $`\psi_i` and $`\psi_k` have disjoint
+supports.
+-/
 private theorem littlewoodPaleyBlockLp_mul_eq_zero {i k : ℕ}
     (h : ∀ ξ, φ.inhomogeneousLittlewoodPaley k ξ * φ.inhomogeneousLittlewoodPaley i ξ = 0)
     (c : (d → ℤ) → ℂ) :
@@ -105,8 +117,9 @@ private theorem littlewoodPaleyBlockLp_mul_eq_zero {i k : ℕ}
     zero_mul]
 
 variable (φ) in
-/-- The **smooth truncation** `S_N c = ∑_{i ≤ N} ψᵢ c` of a formal Fourier series, with
-coefficients `(∑_{i ≤ N} ψᵢ(n)) c(n) = φ(2^{-N} n) c(n)`: a trigonometric polynomial. -/
+/-- The *smooth truncation* $`S_N c = \sum_{i \le N} \psi_i c` of a formal Fourier series, with
+coefficients $`(\sum_{i \le N} \psi_i(n)) c(n) = \varphi(2^{-N} n) c(n)`: a trigonometric
+polynomial. -/
 private def truncation (N : ℕ) (c : (d → ℤ) → ℂ) : (d → ℤ) → ℂ :=
   fun n ↦ (∑ i ∈ Finset.range (N + 1), φ.inhomogeneousLittlewoodPaley i (latticePoint n) : ℂ) * c n
 
@@ -121,8 +134,9 @@ private theorem finite_support_truncation (N : ℕ) (c : (d → ℤ) → ℂ) :
   rw [← Complex.ofReal_sum, φ.sum_inhomogeneousLittlewoodPaley_range_eq_zero_of_le_norm hlt.le,
     Complex.ofReal_zero, zero_mul]
 
-/-- The blocks of the remainder `c - S_N c` of the smooth truncation are the finite sums
-`Δₖ (c - S_N c) = ∑_{N < i < k + L} Δₖ (ψᵢ c)`, when `ψₖ ψᵢ = 0` for `i ≥ k + L`. -/
+/-- The blocks of the remainder $`c - S_N c` of the smooth truncation are the finite sums
+$`\Delta_k (c - S_N c) = \sum_{N < i < k + L} \Delta_k (\psi_i c)`, when $`\psi_k \psi_i = 0` for
+$`i \ge k + L`. -/
 private theorem littlewoodPaleyBlockLp_sub_truncation {L k : ℕ}
     (hL : ∀ i, k + L ≤ i → ∀ ξ,
       φ.inhomogeneousLittlewoodPaley k ξ * φ.inhomogeneousLittlewoodPaley i ξ = 0)
@@ -141,10 +155,11 @@ private theorem littlewoodPaleyBlockLp_sub_truncation {L k : ℕ}
   linear_combination h
 
 variable (φ s) in
-/-- **The truncation estimate.** There is `K ≥ 0`, depending only on `φ` and `s`, such that for
-every `1 ≤ p ≤ ∞`, every `N`, every `ε ≥ 0` and every formal Fourier series `c` whose weighted
-blocks beyond `N` are at most `ε`, `2^{is} ‖Δᵢ c‖_p ≤ ε` for `i > N`, every weighted block of the
-remainder `c - S_N c` of the smooth truncation is at most `K ε`. -/
+/-- *The truncation estimate.* There is $`K \ge 0`, depending only on {lean}`φ` and {lean}`s`, such
+that for every $`1 \le p \le \infty`, every $`N`, every $`\varepsilon \ge 0` and every formal
+Fourier series $`c` whose weighted blocks beyond $`N` are at most $`\varepsilon`,
+$`2^{is} \|\Delta_i c\|_p \le \varepsilon` for $`i > N`, every weighted block of the remainder
+$`c - S_N c` of the smooth truncation is at most $`K \varepsilon`. -/
 private theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_sub_truncation_le :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (N : ℕ) {ε : ℝ} (c : (d → ℤ) → ℂ),
       0 ≤ ε → (∀ i, N < i → 2 ^ (s * i) * ‖littlewoodPaleyBlockLp φ p i c‖ ≤ ε) →
@@ -188,8 +203,9 @@ namespace BesovSpace
 
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)]
 
-/-- The set of `u ∈ B^s_{p,q}(𝕋ᵈ)` whose weighted blocks `2^{js} ‖Δⱼ u‖_p` vanish at high frequency
-is closed in `B^s_{p,q}(𝕋ᵈ)`: each weighted block is at most the norm. -/
+/-- The set of $`u \in B^s_{p,q}(\mathbb{T}^d)` whose weighted blocks $`2^{js} \|\Delta_j u\|_p`
+vanish at high frequency is closed in $`B^s_{p,q}(\mathbb{T}^d)`: each weighted block is at most the
+norm. -/
 theorem isClosed_setOf_tendsto_rpow_mul_norm_littlewoodPaleyBlockLp :
     IsClosed {u : BesovSpace φ s p q |
       Tendsto (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j u.coeff‖) atTop
@@ -207,11 +223,11 @@ theorem isClosed_setOf_tendsto_rpow_mul_norm_littlewoodPaleyBlockLp :
 /-! ### The periodic little Besov space -/
 
 variable (φ s p) in
-/-- The **periodic little Besov space** `b^s_{p,∞}(𝕋ᵈ)`: the closure of the trigonometric
-polynomials, the formal Fourier series with finitely many nonzero coefficients, in
-`B^s_{p,∞}(𝕋ᵈ)`. At `p = ∞` it is the periodic little Hölder–Zygmund space `c^s(𝕋ᵈ)`. Its elements
-are those whose weighted blocks `2^{js} ‖Δⱼ u‖_p` vanish at high frequency
-(`TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_iff_tendsto`). -/
+/-- The *periodic little Besov space* $`b^s_{p,\infty}(\mathbb{T}^d)`: the closure of the
+trigonometric polynomials, the formal Fourier series with finitely many nonzero coefficients, in
+$`B^s_{p,\infty}(\mathbb{T}^d)`. At $`p = \infty` it is the periodic little Hölder–Zygmund space
+$`c^s(\mathbb{T}^d)`. Its elements are those whose weighted blocks $`2^{js} \|\Delta_j u\|_p` vanish
+at high frequency ({forward}`TauCeti.UnitAddTorus.BesovSpace.mem_littleBesov_iff_tendsto`). -/
 def littleBesov : Submodule ℂ (BesovSpace φ s p ∞) :=
   Submodule.topologicalClosure
     { carrier := {u | (Function.support u.coeff).Finite}
@@ -219,11 +235,12 @@ def littleBesov : Submodule ℂ (BesovSpace φ s p ∞) :=
       zero_mem' := by simp
       smul_mem' a _ hu := hu.subset (Function.support_const_smul_subset a _) }
 
-/-- The periodic little Besov space is closed in `B^s_{p,∞}(𝕋ᵈ)`. -/
+/-- The periodic little Besov space is closed in $`B^s_{p,\infty}(\mathbb{T}^d)`. -/
 instance isClosed_littleBesov : IsClosed (littleBesov φ s p : Set (BesovSpace φ s p ∞)) :=
   Submodule.isClosed_topologicalClosure _
 
-/-- The periodic little Besov space is complete, as a closed subspace of `B^s_{p,∞}(𝕋ᵈ)`. -/
+/-- The periodic little Besov space is complete, as a closed subspace of
+$`B^s_{p,\infty}(\mathbb{T}^d)`. -/
 instance : CompleteSpace (littleBesov φ s p) :=
   isClosed_littleBesov.completeSpace_coe
 
@@ -232,20 +249,20 @@ theorem coe_littleBesov : (littleBesov φ s p : Set (BesovSpace φ s p ∞)) =
     closure {u | (Function.support u.coeff).Finite} :=
   Submodule.topologicalClosure_coe _
 
-/-- **Trigonometric polynomials lie in the periodic little Besov space.** -/
+/-- *Trigonometric polynomials lie in the periodic little Besov space.* -/
 theorem mem_littleBesov_of_finite_support {u : BesovSpace φ s p ∞}
     (hu : (Function.support u.coeff).Finite) : u ∈ littleBesov φ s p :=
   Submodule.le_topologicalClosure _ hu
 
-/-- **Minimality.** The periodic little Besov space is contained in every closed subspace of
-`B^s_{p,∞}(𝕋ᵈ)` containing the trigonometric polynomials. -/
+/-- *Minimality.* The periodic little Besov space is contained in every closed subspace of
+$`B^s_{p,\infty}(\mathbb{T}^d)` containing the trigonometric polynomials. -/
 theorem littleBesov_le {S : Submodule ℂ (BesovSpace φ s p ∞)}
     (hS : IsClosed (S : Set (BesovSpace φ s p ∞)))
     (h : ∀ u : BesovSpace φ s p ∞, (Function.support u.coeff).Finite → u ∈ S) :
     littleBesov φ s p ≤ S :=
   Submodule.topologicalClosure_minimal _ (fun u hu ↦ h u hu) hS
 
-/-- **Density of the trigonometric polynomials.** The trigonometric polynomials are dense in the
+/-- *Density of the trigonometric polynomials.* The trigonometric polynomials are dense in the
 periodic little Besov space. -/
 theorem dense_setOf_finite_support_coeff :
     Dense {v : littleBesov φ s p | (Function.support (v : BesovSpace φ s p ∞).coeff).Finite} := by
@@ -269,10 +286,10 @@ theorem tendsto_rpow_mul_norm_littlewoodPaleyBlockLp_of_mem_littleBesov {u : Bes
       (memBesov_def.1 (memBesov_of_finite_support (q := 1) hv)).summable_of_one.tendsto_atTop_zero)
     isClosed_setOf_tendsto_rpow_mul_norm_littlewoodPaleyBlockLp hu
 
-/-- **Distance to the little space.** If infinitely many weighted blocks `2^{js} ‖Δⱼ u‖_p` of
-`u ∈ B^s_{p,∞}(𝕋ᵈ)` are at least `r`, then `‖u - v‖ ≥ r` for every `v ∈ b^s_{p,∞}(𝕋ᵈ)`, whose
-weighted blocks vanish at high frequency. In particular `u` is at distance at least `r` from every
-trigonometric polynomial. -/
+/-- *Distance to the little space.* If infinitely many weighted blocks $`2^{js} \|\Delta_j u\|_p` of
+$`u \in B^s_{p,\infty}(\mathbb{T}^d)` are at least {lean}`r`, then $`\|u - v\| \ge r` for every
+$`v \in b^s_{p,\infty}(\mathbb{T}^d)`, whose weighted blocks vanish at high frequency. In particular
+{lean}`u` is at distance at least {lean}`r` from every trigonometric polynomial. -/
 theorem le_norm_sub_of_frequently_le {u v : BesovSpace φ s p ∞} (hv : v ∈ littleBesov φ s p)
     {r : ℝ} (hu : ∃ᶠ j : ℕ in atTop, r ≤ 2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j u.coeff‖) :
     r ≤ ‖u - v‖ := by
@@ -288,11 +305,12 @@ theorem le_norm_sub_of_frequently_le {u v : BesovSpace φ s p ∞} (hv : v ∈ l
   linarith
 
 variable (φ s) in
-/-- **Approximation by trigonometric polynomials.** There is `K ≥ 0`, depending only on `φ` and
-`s`, such that for every `1 ≤ p ≤ ∞`, every `N`, every `ε ≥ 0` and every `u ∈ B^s_{p,∞}(𝕋ᵈ)`
-whose weighted blocks beyond `N` are at most `ε`, `2^{is} ‖Δᵢ u‖_p ≤ ε` for `i > N`, some
-trigonometric polynomial `v` has `‖u - v‖ ≤ K ε`. One can take for `v` the smooth truncation
-`∑_{i ≤ N} ψᵢ u`. -/
+/-- *Approximation by trigonometric polynomials.* There is $`K \ge 0`, depending only on {lean}`φ`
+and {lean}`s`, such that for every $`1 \le p \le \infty`, every $`N`, every $`\varepsilon \ge 0` and
+every $`u \in B^s_{p,\infty}(\mathbb{T}^d)` whose weighted blocks beyond $`N` are at most
+$`\varepsilon`, $`2^{is} \|\Delta_i u\|_p \le \varepsilon` for $`i > N`, some trigonometric
+polynomial $`v` has $`\|u - v\| \le K \varepsilon`. One can take for $`v` the smooth truncation
+$`\sum_{i \le N} \psi_i u`. -/
 theorem exists_norm_sub_le_of_forall_lt_rpow_mul_norm_le :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (N : ℕ) {ε : ℝ} (u : BesovSpace φ s p ∞),
       0 ≤ ε → (∀ i, N < i → 2 ^ (s * i) * ‖littlewoodPaleyBlockLp φ p i u.coeff‖ ≤ ε) →
@@ -306,9 +324,10 @@ theorem exists_norm_sub_le_of_forall_lt_rpow_mul_norm_le :
   rw [norm_eq_ciSup, coeff_sub, hv]
   exact ciSup_le fun k ↦ hK p N u.coeff hε hu k
 
-/-- **The periodic little Besov space is cut out by the decay of the weighted blocks.** For every
-`1 ≤ p ≤ ∞`, `u ∈ b^s_{p,∞}(𝕋ᵈ)` if and only if `2^{js} ‖Δⱼ u‖_p → 0`. At `p = ∞` this
-characterizes the periodic little Hölder–Zygmund space `c^s(𝕋ᵈ)` inside `𝒞^s(𝕋ᵈ)`. -/
+/-- *The periodic little Besov space is cut out by the decay of the weighted blocks.* For every
+$`1 \le p \le \infty`, $`u \in b^s_{p,\infty}(\mathbb{T}^d)` if and only if
+$`2^{js} \|\Delta_j u\|_p \to 0`. At $`p = \infty` this characterizes the periodic little
+Hölder–Zygmund space $`c^s(\mathbb{T}^d)` inside $`\mathcal{C}^s(\mathbb{T}^d)`. -/
 theorem mem_littleBesov_iff_tendsto (u : BesovSpace φ s p ∞) :
     u ∈ littleBesov φ s p ↔
       Tendsto (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j u.coeff‖) atTop
@@ -333,8 +352,9 @@ theorem mem_littleBesov_iff_tendsto (u : BesovSpace φ s p ∞) :
 
 /-! ### Independence of the bump function -/
 
-/-- `bumpEquiv` maps `b^s_{p,∞}(𝕋ᵈ)` into `b^s_{p,∞}(𝕋ᵈ)` for any other bump `φ'`: it is
-continuous and keeps the coefficients, hence the trigonometric polynomials. -/
+/-- {name}`bumpEquiv` maps $`b^s_{p,\infty}(\mathbb{T}^d)` into $`b^s_{p,\infty}(\mathbb{T}^d)` for
+any other bump {lean}`φ'`: it is continuous and keeps the coefficients, hence the trigonometric
+polynomials. -/
 theorem bumpEquiv_mem_littleBesov (φ' : ContDiffBump (0 : EuclideanSpace ℝ d))
     {u : BesovSpace φ s p ∞} (hu : u ∈ littleBesov φ s p) :
     bumpEquiv φ φ' s p ∞ u ∈ littleBesov φ' s p := by
@@ -342,7 +362,7 @@ theorem bumpEquiv_mem_littleBesov (φ' : ContDiffBump (0 : EuclideanSpace ℝ d)
   exact map_mem_closure (bumpEquiv φ φ' s p ∞).continuous hu fun v hv ↦ by
     simpa only [Set.mem_ofPred_eq, coeff_bumpEquiv] using hv
 
-/-- **The periodic little Besov space does not depend on the bump function.** -/
+/-- *The periodic little Besov space does not depend on the bump function.* -/
 @[simp]
 theorem bumpEquiv_mem_littleBesov_iff (φ' : ContDiffBump (0 : EuclideanSpace ℝ d))
     {u : BesovSpace φ s p ∞} :
@@ -351,8 +371,9 @@ theorem bumpEquiv_mem_littleBesov_iff (φ' : ContDiffBump (0 : EuclideanSpace �
   have h' := bumpEquiv_mem_littleBesov φ h
   rwa [← bumpEquiv_symm, ContinuousLinearEquiv.symm_apply_apply] at h'
 
-/-- **Equivalence of periodic little Besov norms across Littlewood–Paley partitions.** Two smooth
-bump functions `φ` and `φ'` define canonically isomorphic Banach spaces `b^s_{p,∞}(𝕋ᵈ)`. -/
+/-- *Equivalence of periodic little Besov norms across Littlewood–Paley partitions.* Two smooth bump
+functions {lean}`φ` and {lean}`φ'` define canonically isomorphic Banach spaces
+$`b^s_{p,\infty}(\mathbb{T}^d)`. -/
 def littleBesovBumpEquiv (φ φ' : ContDiffBump (0 : EuclideanSpace ℝ d)) (s : ℝ) (p : ℝ≥0∞)
     [Fact (1 ≤ p)] : littleBesov φ s p ≃L[ℂ] littleBesov φ' s p :=
   (bumpEquiv φ φ' s p ∞).ofSubmodules _ _ <| by

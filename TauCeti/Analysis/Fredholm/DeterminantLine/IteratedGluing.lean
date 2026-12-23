@@ -6,43 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated gluing of determinant lines
 
-Three operators `D₁`, `D₂` and `D₃`, stabilized by `ιᵢ : Sᵢ → Fᵢ` with stabilized kernels `Kᵢ`, can
-be glued to an operator `D` in two orders. First gluing `D₁` to `D₂` gives an operator `D₁₂`,
-stabilized by some `j₁₂` on `S₁ × S₂`, with a kernel isomorphism `g₁₂ : K₁ × K₂ ≃ K₁₂`; gluing
-`D₁₂` to `D₃` gives `D`, stabilized by `j` on `(S₁ × S₂) × S₃`, with `g : K₁₂ × K₃ ≃ K` onto
-`K = ker (D.coprod j)`. First gluing `D₂` to `D₃` gives `D₂₃` with `g₂₃ : K₂ × K₃ ≃ K₂₃`, and gluing
-`D₁` to `D₂₃` gives `D` again, stabilized by `j'` on `S₁ × (S₂ × S₃)`, with `g' : K₁ × K₂₃ ≃ K'`
-onto `K' = ker (D.coprod j')`. The two stabilizations of
-`D` are compatible when `j'` reassociated is `j`; the two kernel isomorphisms are compatible when
+Three operators $`D_1`, $`D_2` and $`D_3`, stabilized by $`\iota_i : S_i \to F_i` with stabilized
+kernels $`K_i`, can be glued to an operator $`D` in two orders. First gluing $`D_1` to $`D_2` gives
+an operator $`D_{12}`, stabilized by some $`j_{12}` on $`S_1 \times S_2`, with a kernel isomorphism
+$`g_{12} : K_1 \times K_2 \simeq K_{12}`; gluing $`D_{12}` to $`D_3` gives $`D`, stabilized by $`j`
+on $`(S_1 \times S_2) \times S_3`, with $`g : K_{12} \times K_3 \simeq K` onto
+$`K = \ker(\operatorname{coprod}(D, j))`. First gluing $`D_2` to $`D_3` gives $`D_{23}` with
+$`g_{23} : K_2 \times K_3 \simeq K_{23}`, and gluing $`D_1` to $`D_{23}` gives $`D` again,
+stabilized by $`j'` on $`S_1 \times (S_2 \times S_3)`, with $`g' : K_1 \times K_{23} \simeq K'` onto
+$`K' = \ker(\operatorname{coprod}(D, j'))`. The two stabilizations of $`D` are compatible when $`j'`
+reassociated is $`j`; the two kernel isomorphisms are compatible when
 
-`g' (k₁, g₂₃ (k₂, k₃)) = (x, (a, (b, c)))` whenever `g (g₁₂ (k₁, k₂), k₃) = (x, ((a, b), c))`,
+$`g' (k_1, g_{23} (k_2, k_3)) = (x, (a, (b, c)))` whenever
+$`g (g_{12} (k_1, k_2), k_3) = (x, ((a, b), c))`,
 
-that is, `g'` and `g` identify `K₁ × K₂ × K₃` with the stabilized kernel of `D` in the same way up
-to the reassociation `ContinuousLinearMap.kerCoprodMap` of the stabilizing parameters.
+that is, $`g'` and $`g` identify $`K_1 \times K_2 \times K_3` with the stabilized kernel of $`D` in
+the same way up to the reassociation {name}`ContinuousLinearMap.kerCoprodMap` of the stabilizing
+parameters.
 
 Under these compatibilities the ordered gluing isomorphisms of
-`ContinuousLinearMap.detLineGluingEquiv` are **associative**: the two isomorphisms
-`det D₁ ⊗ det D₂ ⊗ det D₃ ≃ det D` obtained by gluing in the two orders agree, with no sign
-(`ContinuousLinearMap.detLineGluingEquiv_assoc`). The Koszul signs
-`(-1) ^ (dim S₁ * (dim K₂ + dim S₂))` of the four gluing isomorphisms combine to the same total
-in both orders, and the gathering isomorphism `TauCeti.detLineTensorDualProdEquiv` is associative
-(`TauCeti.congr_detLineCongr_prodAssoc_detLineTensorDualProdEquiv`). This is the compatibility of
-the determinant-line isomorphism of linear gluing with iterated gluing: the orientation of a
-multiply glued operator induced from orientations of its pieces does not depend on the order in
-which the necks are glued.
+{name}`ContinuousLinearMap.detLineGluingEquiv` are *associative*: the two isomorphisms
+$`\det D_1 \otimes \det D_2 \otimes \det D_3 \simeq \det D` obtained by gluing in the two orders
+agree, with no sign ({forward}`ContinuousLinearMap.detLineGluingEquiv_assoc`). The Koszul signs
+$`(-1)^{\dim S_1 \cdot (\dim K_2 + \dim S_2)}` of the four gluing isomorphisms combine to the same
+total in both orders, and the gathering isomorphism {name}`TauCeti.detLineTensorDualProdEquiv` is
+associative ({name}`TauCeti.congr_detLineCongr_prodAssoc_detLineTensorDualProdEquiv`). This is the
+compatibility of the determinant-line isomorphism of linear gluing with iterated gluing: the
+orientation of a multiply glued operator induced from orientations of its pieces does not depend on
+the order in which the necks are glued.
 
 ## Main results
 
-* `ContinuousLinearMap.detLineGluingEquiv_assoc`: the gluing isomorphisms obtained by gluing three
-  operators in the two orders agree.
+* {forward}`ContinuousLinearMap.detLineGluingEquiv_assoc`: the gluing isomorphisms obtained by
+  gluing three operators in the two orders agree.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles and stabilization).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -83,12 +90,13 @@ variable {𝕜 E₁ S₁ F₁ E₂ S₂ F₂ E₃ S₃ F₃ E₁₂ F₁₂ E₂
   [FiniteDimensional 𝕜 D₃.ker] [FiniteDimensional 𝕜 S₃]
   [FiniteDimensional 𝕜 D₁₂.ker] [FiniteDimensional 𝕜 D₂₃.ker]
 
-/-- **Associativity of the gluing isomorphism.** Glue `D₁` to `D₂` along `g₁₂` and the result
-`D₁₂` to `D₃` along `g`, or `D₂` to `D₃` along `g₂₃` and `D₁` to the result `D₂₃` along `g'`.
-If the stabilizers `j` and `j'` of `D` agree up to reassociation and the kernel isomorphisms are
-compatible, `g' (k₁, g₂₃ (k₂, k₃))` being the reassociation
-(`ContinuousLinearMap.kerCoprodMap`) of `g (g₁₂ (k₁, k₂), k₃)`, then the two isomorphisms
-`det D₁ ⊗ det D₂ ⊗ det D₃ ≃ det D` agree, with no sign. -/
+/-- *Associativity of the gluing isomorphism.* Glue {lean}`D₁` to {lean}`D₂` along {lean}`g₁₂` and
+the result {lean}`D₁₂` to {lean}`D₃` along {lean}`g`, or {lean}`D₂` to {lean}`D₃` along {lean}`g₂₃`
+and {lean}`D₁` to the result {lean}`D₂₃` along {lean}`g'`. If the stabilizers {lean}`j` and
+{lean}`j'` of {lean}`D` agree up to reassociation and the kernel isomorphisms are compatible,
+$`g' (k_1, g_{23} (k_2, k_3))` being the reassociation ({name}`ContinuousLinearMap.kerCoprodMap`) of
+$`g (g_{12} (k_1, k_2), k_3)`, then the two isomorphisms
+$`\det D_1 \otimes \det D_2 \otimes \det D_3 \simeq \det D` agree, with no sign. -/
 theorem detLineGluingEquiv_assoc (h₁ : Function.Surjective (D₁.coprod ι₁))
     (h₂ : Function.Surjective (D₂.coprod ι₂)) (h₃ : Function.Surjective (D₃.coprod ι₃))
     (h₁₂ : Function.Surjective (D₁₂.coprod j₁₂)) (h₂₃ : Function.Surjective (D₂₃.coprod j₂₃))

@@ -13,109 +13,122 @@ import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel charts of Fredholm determinant lines
 
-The determinant lines `det (ker T) ⊗ (det (F ⧸ range T))^*` of a continuous family of Fredholm
-operators `T x : E →L[𝕜] F` form a line bundle over the parameter space, although kernel and
-cokernel jump. This file constructs its local trivializations and proves that they are
-compatible: their transition functions are nowhere zero and have the regularity of the family. As
-functions of the operator they are analytic. The bundle itself is
-assembled from these charts in `TauCeti.Analysis.Fredholm.DeterminantLine.Bundle`.
+The determinant lines $`\det(\ker T) \otimes (\det(F / \operatorname{range} T))^*` of a continuous
+family of Fredholm operators $`T(x)`, continuous $`\Bbbk`-linear maps from $`E` to $`F` form a line
+bundle over the parameter space, although kernel and cokernel jump. This file constructs its local
+trivializations and proves that they are compatible: their transition functions are nowhere zero and
+have the regularity of the family. As functions of the operator they are analytic. The bundle itself
+is assembled from these charts in
+{module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.Bundle`.
 
-A *kernel chart* is a finite stabilization `D₂ : Λ →L[𝕜] F`, with `Λ` finite-dimensional,
-together with a kernel coordinate `q : E × Λ →L[𝕜] G`, with `G` finite-dimensional, for which the
-pair `((T.coprod D₂).prod q)` is invertible. Then `T.coprod D₂` is onto and `q` identifies its
-kernel with `G`, so the normalized stabilization isomorphism
-`ContinuousLinearMap.detLineStabilizationEquiv` followed by `q` identifies the determinant line of
-`T` with the fixed line `det G ⊗ (det Λ)^*` (`ContinuousLinearMap.detLineChartEquiv`).
-Invertibility of the pair is an open condition on `T`, and
-`ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates` supplies such a chart near
-every Fredholm operator, so the kernel charts of a family cover the parameter space.
+A _kernel chart_ is a finite stabilization $`D_2`, a continuous $`\Bbbk`-linear map from $`\Lambda`
+to $`F`, with $`\Lambda` finite-dimensional, together with a kernel coordinate $`q`, a continuous
+$`\Bbbk`-linear map from $`E \times \Lambda` to $`G`, with $`G` finite-dimensional, for which the
+pair $`(e, l) \mapsto (T(e) + D_2(l), q(e, l))` is invertible. Then $`(e, l) \mapsto T(e) + D_2(l)`
+is onto and $`q` identifies its kernel with $`G`, so the normalized stabilization isomorphism
+{name}`ContinuousLinearMap.detLineStabilizationEquiv` followed by $`q` identifies the determinant
+line of $`T` with the fixed line $`\det G \otimes (\det \Lambda)^*`
+({forward}`ContinuousLinearMap.detLineChartEquiv`). Invertibility of the pair is an open condition
+on $`T`, and {name}`ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates` supplies
+such a chart near every Fredholm operator, so the kernel charts of a family cover the parameter
+space.
 
-Over operators at which two kernel charts are both defined, the transition from one to the other
-is an isomorphism between two fixed lines, so it is multiplication by a scalar relative to its
-value at any base operator `A₀`. The main theorem,
-`ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul`, says that this scalar is an
-analytic nowhere-vanishing function of the operator. Along a family `T x` of operators it is
-therefore continuous when the family is continuous
-(`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`) and `C^n` when the
-family is `C^n` (`ContinuousLinearMap.exists_contDiffOn_detLineChartEquiv_symm_eq_smul`). Two
-charts are compared through their sum `D₂.coprod D₃`
-(`ContinuousLinearMap.IsInvertible.prod_coprod_coprod`), and the essential case is that of nested
-stabilizers, `D₂ = D₂' ∘ ι`
-(`ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul_of_comp`). There the
-transition is the change of stabilizer `ContinuousLinearMap.detLineCoprodMapEquiv`,
-which is constant on exterior products of suitable bases. These bases are a fixed basis of `G`
-transported by the kernel section of `q`, followed by kernel vectors of the larger stabilization
-lifting a fixed basis of `Λ' ⧸ range ι`, obtained from the right inverse normalized by `q`. Both
-are analytic functions of the operator, since the inverse of an invertible operator is, and the
-transition coefficient is the inverse of the determinant of their `q'`-coordinates, up to a
-constant.
+Over operators at which two kernel charts are both defined, the transition from one to the other is
+an isomorphism between two fixed lines, so it is multiplication by a scalar relative to its value at
+any base operator $`A_0`. The main theorem,
+{forward}`ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul`, says that this
+scalar is an analytic nowhere-vanishing function of the operator. Along a family $`T(x)` of
+operators it is therefore continuous when the family is continuous
+({forward}`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`) and $`C^n` when
+the family is $`C^n`
+({forward}`ContinuousLinearMap.exists_contDiffOn_detLineChartEquiv_symm_eq_smul`). Two charts are
+compared through their sum $`(l, l') \mapsto D_2(l) + D_3(l')`
+({name}`ContinuousLinearMap.IsInvertible.prod_coprod_coprod`), and the essential case is that of
+nested stabilizers, $`D_2 = D_2' \circ \iota`
+({forward}`ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul_of_comp`). There the
+transition is the change of stabilizer {name}`ContinuousLinearMap.detLineCoprodMapEquiv`, which is
+constant on exterior products of suitable bases. These bases are a fixed basis of $`G` transported
+by the kernel section of $`q`, followed by kernel vectors of the larger stabilization lifting a
+fixed basis of $`\Lambda' / \operatorname{range} \iota`, obtained from the right inverse normalized
+by $`q`. Both are analytic functions of the operator, since the inverse of an invertible operator
+is, and the transition coefficient is the inverse of the determinant of their $`q'`-coordinates, up
+to a constant.
 
 Kernel charts are natural with respect to commuting squares of stabilized operators
-(`ContinuousLinearMap.detLineChartEquiv_detLineCongr`); in particular a kernel chart of `S`, for
-`S ∘ e₁ = e₂ ∘ T`, reads the transport of the determinant line of `T` as the conjugate kernel chart
-of `T` reads it (`ContinuousLinearMap.detLineChartEquiv_detLineCongr_of_comp_eq`). More generally,
+({forward}`ContinuousLinearMap.detLineChartEquiv_detLineCongr`); in particular a kernel chart of
+$`S`, for $`S \circ e_1 = e_2 \circ T`, reads the transport of the determinant line of $`T` as the
+conjugate kernel chart of $`T` reads it
+({forward}`ContinuousLinearMap.detLineChartEquiv_detLineCongr_of_comp_eq`). More generally,
 operators with isomorphic kernels and cokernels, compared by a map of their stabilized kernels
-compatible with the exact sequences and the kernel coordinates, have charts that read
-corresponding elements of their determinant lines in the same way
-(`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`), and a chart of the first operator is
-valid as soon as the corresponding chart of the second is
-(`ContinuousLinearMap.isInvertible_prod_coprod_of_kerCokerEquiv`). This compares, for instance, a
-differential operator with a finite-dimensional endomorphism having the same kernel and cokernel.
-Changing the
-kernel coordinate `q` of a chart to `q₁` multiplies it by the determinant of `q₁ ∘ kerSection q`
-(`ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul`), and changing the stabilizer `D₂` to
-`D₂ + (D₁.coprod D₂) ∘ L`, with `L` valued in the kernel of `q`, multiplies it by the determinant
-of `1 + snd ∘ L` (`ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul_of_coprod_apply_eq_sub`).
-Over `ℝ`, when the stabilizer and the coordinate move continuously with a parameter, both
-determinants are close to `1`, so the chart with moving data is a positive multiple of the chart
-with the data frozen (`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`).
+compatible with the exact sequences and the kernel coordinates, have charts that read corresponding
+elements of their determinant lines in the same way
+({forward}`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`), and a chart of the first
+operator is valid as soon as the corresponding chart of the second is
+({forward}`ContinuousLinearMap.isInvertible_prod_coprod_of_kerCokerEquiv`). This compares, for
+instance, a differential operator with a finite-dimensional endomorphism having the same kernel and
+cokernel. Changing the kernel coordinate $`q` of a chart to $`q_1` multiplies it by the determinant
+of $`q_1 \circ \operatorname{kerSection}(q)`
+({forward}`ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul`), and changing the stabilizer
+$`D_2` to $`D_2 + (D_1 \operatorname{coprod} D_2) \circ L`, with $`L` valued in the kernel of $`q`,
+multiplies it by the determinant of $`1 + \operatorname{snd} \circ L`
+({forward}`ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul_of_coprod_apply_eq_sub`). Over
+$`\mathbb{R}`, when the stabilizer and the coordinate move continuously with a parameter, both
+determinants are close to $`1`, so the chart with moving data is a positive multiple of the chart
+with the data frozen ({forward}`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.detLineChartEquiv`: the kernel chart `det T ≃ det G ⊗ (det Λ)^*` of the
-  determinant line of `T` given by a stabilization `D₂` and kernel coordinate `q`.
+* {forward}`ContinuousLinearMap.detLineChartEquiv`: the kernel chart
+  $`\det T \simeq \det G \otimes (\det \Lambda)^*` of the determinant line of $`T` given by a
+  stabilization $`D_2` and kernel coordinate $`q`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul_of_comp`: transitions
-  between the kernel charts of nested stabilizers are analytic and nowhere zero, as functions of
-  the operator.
-* `ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul`: the same for any two
-  kernel charts.
-* `ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul_of_comp`,
-  `ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`: along a continuous family
-  of operators, the transitions are continuous and nowhere zero.
-* `ContinuousLinearMap.exists_contDiffOn_detLineChartEquiv_symm_eq_smul`: along a family of
-  operators which is `C^n` on a subset of a normed space, the transitions are `C^n` there.
-* `ContinuousLinearMap.detLineChartEquiv_detLineCongr`,
-  `ContinuousLinearMap.detLineChartEquiv_detLineCongr_of_comp_eq`: naturality of kernel charts.
-* `ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`,
-  `ContinuousLinearMap.isInvertible_prod_coprod_of_kerCokerEquiv`: kernel charts of operators with
-  isomorphic exact sequences of stabilization.
-* `ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul_of_coprod_comp_eq`: kernel charts of
-  the same operator related by automorphisms of `E × Λ` and of `G` differ by a ratio of
-  determinants.
-* `ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul`,
-  `ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul_of_coprod_apply_eq_sub`: changing the
-  kernel coordinate or the stabilizer of a kernel chart multiplies it by a determinant.
-* `ContinuousLinearMap.IsFredholm.exists_isOpen_kernelChart`: a Fredholm operator has a kernel
-  chart valid on an open neighbourhood.
-* `ContinuousLinearMap.detLineChartEquiv_eq_detLineEquivOfBijective_smul`: the kernel chart of an
-  invertible operator with zero stabilization and coordinate spaces
-  (`ContinuousLinearMap.IsInvertible.prod_coprod_of_subsingleton`) reads the identification of its
-  determinant line with the scalars as one fixed identification.
-* `ContinuousLinearMap.eventually_detLineChartEquiv_symm_eq_smul`: over `ℝ`, the transition between
-  two kernel charts valid at an operator is, nearby, a positive multiple of its value there.
-* `ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`: over `ℝ`, a kernel chart with
-  continuously moving data is, nearby, a positive multiple of the chart with the data frozen.
+* {forward}`ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul_of_comp`:
+  transitions between the kernel charts of nested stabilizers are analytic and nowhere zero, as
+  functions of the operator.
+* {forward}`ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul`: the same for any
+  two kernel charts.
+* {forward}`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul_of_comp`,
+  {forward}`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`: along a
+  continuous family of operators, the transitions are continuous and nowhere zero.
+* {forward}`ContinuousLinearMap.exists_contDiffOn_detLineChartEquiv_symm_eq_smul`: along a family of
+  operators which is $`C^n` on a subset of a normed space, the transitions are $`C^n` there.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_detLineCongr`,
+  {forward}`ContinuousLinearMap.detLineChartEquiv_detLineCongr_of_comp_eq`: naturality of kernel
+  charts.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`,
+  {forward}`ContinuousLinearMap.isInvertible_prod_coprod_of_kerCokerEquiv`: kernel charts of
+  operators with isomorphic exact sequences of stabilization.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul_of_coprod_comp_eq`: kernel
+  charts of the same operator related by automorphisms of $`E \times \Lambda` and of $`G` differ by
+  a ratio of determinants.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul`,
+  {forward}`ContinuousLinearMap.detLineChartEquiv_apply_eq_det_smul_of_coprod_apply_eq_sub`:
+  changing the kernel coordinate or the stabilizer of a kernel chart multiplies it by a determinant.
+* {forward}`ContinuousLinearMap.IsFredholm.exists_isOpen_kernelChart`: a Fredholm operator has a
+  kernel chart valid on an open neighbourhood.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_eq_detLineEquivOfBijective_smul`: the kernel chart
+  of an invertible operator with zero stabilization and coordinate spaces
+  ({name}`ContinuousLinearMap.IsInvertible.prod_coprod_of_subsingleton`) reads the identification of
+  its determinant line with the scalars as one fixed identification.
+* {forward}`ContinuousLinearMap.eventually_detLineChartEquiv_symm_eq_smul`: over $`\mathbb{R}`, the
+  transition between two kernel charts valid at an operator is, nearby, a positive multiple of its
+  value there.
+* {forward}`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`: over $`\mathbb{R}`, a kernel
+  chart with continuously moving data is, nearby, a positive multiple of the chart with the data
+  frozen.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -144,9 +157,10 @@ theorem finiteDimensional_ker_of_isInvertible_prod_coprod
   finiteDimensional_ker_of_finiteDimensional_ker_coprod T D₂
 
 omit [FiniteDimensional 𝕜 G] in
-/-- **The index read in a kernel chart.** If `(D₂, q)` is a kernel chart of `T`, with
-finite-dimensional kernel and cokernel, then `dim ker T + dim Λ = dim G + dim coker T`, that is,
-the index of `T` is `dim G - dim Λ`. -/
+/-- *The index read in a kernel chart.* If $`(D_2, q)` is a kernel chart of {lean}`T`, with
+finite-dimensional kernel and cokernel, then
+$`\dim \ker T + \dim \Lambda = \dim G + \dim \operatorname{coker} T`, that is, the index of
+{lean}`T` is $`\dim G - \dim \Lambda`. -/
 theorem finrank_ker_add_finrank_eq_of_isInvertible_prod_coprod
     (h : ((T.coprod D₂).prod q).IsInvertible) [FiniteDimensional 𝕜 T.ker]
     [FiniteDimensional 𝕜 (F ⧸ T.range)] :
@@ -161,12 +175,12 @@ theorem finrank_ker_add_finrank_eq_of_isInvertible_prod_coprod
   omega
 
 variable (T D₂ q) in
-/-- **A kernel chart of the determinant line.** If the stabilization `T.coprod D₂` paired with the
-coordinate `q : E × Λ →L[𝕜] G` is invertible, then `T.coprod D₂` is onto and `q` identifies its
-kernel with `G`. The normalized stabilization isomorphism
-`ContinuousLinearMap.detLineStabilizationEquiv` followed by `q` then identifies the determinant
-line of `T` with `det G ⊗ (det Λ)^*`. Its inverse on pure tensors is
-`ContinuousLinearMap.detLineChartEquiv_symm_tmul`. -/
+/-- *A kernel chart of the determinant line.* If the stabilization {lean}`T.coprod D₂` paired with
+the coordinate {lean}`q : E × Λ →L[𝕜] G` is invertible, then {lean}`T.coprod D₂` is onto and
+{lean}`q` identifies its kernel with {lean}`G`. The normalized stabilization isomorphism
+{name}`ContinuousLinearMap.detLineStabilizationEquiv` followed by {lean}`q` then identifies the
+determinant line of {lean}`T` with $`\det G \otimes (\det \Lambda)^*`. Its inverse on pure tensors
+is {forward}`ContinuousLinearMap.detLineChartEquiv_symm_tmul`. -/
 noncomputable def detLineChartEquiv (h : ((T.coprod D₂).prod q).IsInvertible) :
     (T : E →ₗ[𝕜] F).detLine ≃ₗ[𝕜]
       TauCeti.detLine 𝕜 G ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 Λ) :=
@@ -174,8 +188,9 @@ noncomputable def detLineChartEquiv (h : ((T.coprod D₂).prod q).IsInvertible) 
   (detLineStabilizationEquiv T D₂ (surjective_of_isInvertible_prod h)).symm ≪≫ₗ
     LinearEquiv.rTensor _ (kerEquivOfProd _ q h).toLinearEquiv.symm.detLineCongr
 
-/-- The inverse of a kernel chart sends `g ⊗ φ` to the normalized stabilization isomorphism of the
-image of `g` in the determinant line of the stabilized kernel, tensored with `φ`. -/
+/-- The inverse of a kernel chart sends $`g \otimes \varphi` to the normalized stabilization
+isomorphism of the image of {lean}`g` in the determinant line of the stabilized kernel, tensored
+with {lean}`φ`. -/
 theorem detLineChartEquiv_symm_tmul [FiniteDimensional 𝕜 T.ker]
     (h : ((T.coprod D₂).prod q).IsInvertible)
     (g : TauCeti.detLine 𝕜 G) (φ : Dual 𝕜 (TauCeti.detLine 𝕜 Λ)) :
@@ -185,7 +200,7 @@ theorem detLineChartEquiv_symm_tmul [FiniteDimensional 𝕜 T.ker]
   simp [detLineChartEquiv, LinearEquiv.detLineCongr_symm]
 
 /-- A kernel chart undoes the normalized stabilization isomorphism, up to reading the stabilized
-kernel in the coordinate `q`. -/
+kernel in the coordinate {lean}`q`. -/
 theorem detLineChartEquiv_detLineStabilizationEquiv [FiniteDimensional 𝕜 T.ker]
     (h : ((T.coprod D₂).prod q).IsInvertible)
     (z : TauCeti.detLine 𝕜 (T.coprod D₂).ker ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 Λ)) :
@@ -198,11 +213,12 @@ section Subsingleton
 
 variable [Subsingleton Λ] [Subsingleton G]
 
-/-- **The invertibility trivialization in a zero kernel chart.** For a bijective `T` and a kernel
-chart whose stabilization and coordinate spaces `Λ` and `G` are zero, the chart reads an element
-`z` of the determinant line as its value under `LinearMap.detLineEquivOfBijective` times the
-generator `1 ⊗ 1` of `det G ⊗ (det Λ)^*`, the empty exterior product tensored with the functional
-taking the value `1` on it. The generator does not depend on `T`, so the identifications of the
+/-- *The invertibility trivialization in a zero kernel chart.* For a bijective {lean}`T` and a
+kernel chart whose stabilization and coordinate spaces {lean}`Λ` and {lean}`G` are zero, the chart
+reads an element {lean}`z` of the determinant line as its value under
+{name}`LinearMap.detLineEquivOfBijective` times the generator $`1 \otimes 1` of
+$`\det G \otimes (\det \Lambda)^*`, the empty exterior product tensored with the functional taking
+the value $`1` on it. The generator does not depend on {lean}`T`, so the identifications of the
 determinant lines of invertible operators with the scalars form a continuous orientation. -/
 theorem detLineChartEquiv_eq_detLineEquivOfBijective_smul
     (h : ((T.coprod D₂).prod q).IsInvertible) (hT : Function.Bijective T)
@@ -242,8 +258,8 @@ variable {Λ' G' : Type*} [AddCommGroup Λ'] [Module 𝕜 Λ'] [TopologicalSpace
   [AddCommGroup G'] [Module 𝕜 G'] [TopologicalSpace G'] [FiniteDimensional 𝕜 Λ']
   [FiniteDimensional 𝕜 G'] {D₂' : Λ' →L[𝕜] F} {q' : E × Λ' →L[𝕜] G'} {ι : Λ →ₗ[𝕜] Λ'}
 
-/-- The transition between the kernel charts of two nested stabilizers, on the element of the
-larger chart obtained from `g ∈ det G` and `w ∈ det (Λ' ⧸ range ι)`. -/
+/-- The transition between the kernel charts of two nested stabilizers, on the element of the larger
+chart obtained from $`g \in \det G` and $`w \in \det(\Lambda' / \operatorname{range} \iota)`. -/
 private theorem detLineChartEquiv_symm_tmul_nested [FiniteDimensional 𝕜 (T.coprod D₂).ker]
     (hι : ∀ l, D₂' (ι l) = D₂ l) (hι' : Function.Injective ι)
     (h : ((T.coprod D₂).prod q).IsInvertible) (h' : ((T.coprod D₂').prod q').IsInvertible)
@@ -265,10 +281,11 @@ private theorem detLineChartEquiv_symm_tmul_nested [FiniteDimensional 𝕜 (T.co
     ← LinearEquiv.detLineCongr_symm, LinearEquiv.symm_apply_apply]
 
 omit [FiniteDimensional 𝕜 Λ] [FiniteDimensional 𝕜 G] [FiniteDimensional 𝕜 G'] in
-/-- The element of `det G'` in `private theorem detLineChartEquiv_symm_tmul_nested`, for `g` the
-exterior product of a family `b` and `w` that of the classes of a family `v` of kernel vectors of
-the larger stabilization, is the exterior product of the `q'`-coordinates of the vectors of `b`
-carried to the larger kernel, followed by those of `v`. -/
+/-- The element of $`\det G'` in the auxiliary theorem on the transition between nested charts
+above, for $`g` the exterior product of a family {lean}`b` and $`w` that of the classes of a family
+{lean}`v` of kernel vectors of the larger stabilization, is the exterior product of the
+{lean}`q'`-coordinates of the vectors of {lean}`b` carried to the larger kernel, followed by those
+of {lean}`v`. -/
 private theorem coe_detLineCongr_detLineShortExactEquiv_nested
     [FiniteDimensional 𝕜 (T.coprod D₂).ker]
     (hι : ∀ l, D₂' (ι l) = D₂ l) (hι' : Function.Injective ι)
@@ -293,8 +310,9 @@ private theorem coe_detLineCongr_detLineShortExactEquiv_nested
 
 omit [FiniteDimensional 𝕜 Λ] [FiniteDimensional 𝕜 G] [FiniteDimensional 𝕜 Λ']
   [FiniteDimensional 𝕜 G'] in
-/-- From the right inverse of `T.coprod D₂` normalized by `q`, a kernel vector of the larger
-stabilization `T.coprod D₂'` whose parameter is `l'` modulo the range of `ι`. -/
+/-- From the right inverse of {lean}`T.coprod D₂` normalized by {lean}`q`, a kernel vector of the
+larger stabilization {lean}`T.coprod D₂'` whose parameter is {lean}`l'` modulo the range of
+{lean}`ι`. -/
 private theorem mem_ker_coprod_kerSection (hι : ∀ l, D₂' (ι l) = D₂ l)
     (h : ((T.coprod D₂).prod q).IsInvertible) (l' : Λ') :
     ((q.kerSection (T.coprod D₂) (-D₂' l')).1, l' + ι (q.kerSection (T.coprod D₂) (-D₂' l')).2) ∈
@@ -304,9 +322,9 @@ private theorem mem_ker_coprod_kerSection (hι : ∀ l, D₂' (ι l) = D₂ l)
   rw [← add_assoc, add_right_comm, this, neg_add_cancel]
 
 variable (T D₂ q D₂' q' ι) in
-/-- The `q'`-coordinates of the vectors of `b` carried by the kernel section of `q` to the kernel
-of the larger stabilization, followed by those of the kernel vectors of the larger stabilization
-lifting `lift` (`private theorem mem_ker_coprod_kerSection`). -/
+/-- The {lean}`q'`-coordinates of the vectors of {lean}`b` carried by the kernel section of
+{lean}`q` to the kernel of the larger stabilization, followed by those of the kernel vectors of the
+larger stabilization lifting {name}`lift` (see the auxiliary lemma on kernel sections). -/
 private noncomputable def kerCoordAppend {k m : ℕ} (b : Fin k → G) (lift : Fin m → Λ') :
     Fin (k + m) → G' :=
   Fin.append
@@ -315,7 +333,8 @@ private noncomputable def kerCoordAppend {k m : ℕ} (b : Fin k → G) (lift : F
       lift j + ι (q.kerSection (T.coprod D₂) (-D₂' (lift j))).2))
 
 omit [FiniteDimensional 𝕜 Λ] [FiniteDimensional 𝕜 Λ'] in
-/-- Nested kernel charts have model dimensions differing by that of `Λ' ⧸ range ι`. -/
+/-- Nested kernel charts have model dimensions differing by that of
+$`\Lambda' / \operatorname{range} \iota`. -/
 private theorem finrank_eq_finrank_add_finrank_quotient (hι : ∀ l, D₂' (ι l) = D₂ l)
     (hι' : Function.Injective ι) (h : ((T.coprod D₂).prod q).IsInvertible)
     (h' : ((T.coprod D₂').prod q').IsInvertible) :
@@ -328,8 +347,8 @@ private theorem finrank_eq_finrank_add_finrank_quotient (hι : ∀ l, D₂' (ι 
     ← (kerEquivOfProd _ q h).toLinearEquiv.finrank_eq]
 
 omit [FiniteDimensional 𝕜 Λ] [FiniteDimensional 𝕜 G] [FiniteDimensional 𝕜 G'] in
-/-- The element of `det G'` in `private theorem detLineChartEquiv_symm_tmul_nested` built from
-exterior products of bases is nonzero. -/
+/-- The element of $`\det G'` in the auxiliary theorem on the transition between nested charts above
+built from exterior products of bases is nonzero. -/
 private theorem detLineCongr_detLineShortExactEquiv_ne_zero
     [FiniteDimensional 𝕜 (T.coprod D₂).ker] (hι : ∀ l, D₂' (ι l) = D₂ l)
     (hι' : Function.Injective ι) (h : ((T.coprod D₂).prod q).IsInvertible)
@@ -363,19 +382,21 @@ variable {𝕜 E Λ F G E' Λ' F' G' : Type*} [Field 𝕜] [AddCommGroup E] [Mod
   {q : E × Λ →L[𝕜] G} {q' : E' × Λ' →L[𝕜] G'}
   {e₁ : E ≃ₗ[𝕜] E'} {e₂ : F ≃ₗ[𝕜] F'} {eΛ : Λ ≃ₗ[𝕜] Λ'} {Ψ : (E × Λ) ≃ₗ[𝕜] (E' × Λ')}
 
-/-- **Kernel charts of operators with isomorphic exact sequences.** Let `eK` and `eC` identify
-the kernels and the cokernels of `D₁` and `D₁'`, and let `Φ : E × Λ → E' × Λ'` carry the kernel of
-the stabilization `D₁.coprod D₂` into that of `D₁'.coprod D₂'`, restricting to `eK` on
-`ker D₁ × 0`, acting on the stabilizing component by `eΛ` and matching the kernel coordinates
-along `eG : G ≃ G'`, `q' ∘ Φ = eG ∘ q`, on the stabilized kernel. If moreover `eC` sends the class
-of `D₂ l` to that of `D₂' (eΛ l)`, then the two kernel charts intertwine
-`LinearMap.detLineCongrKerCoker eK eC` with the isomorphism
-`det G ⊗ (det Λ)^* ≃ det G' ⊗ (det Λ')^*` induced by `eG` and `eΛ`.
+/-- *Kernel charts of operators with isomorphic exact sequences.* Let {lean}`eK` and {lean}`eC`
+identify the kernels and the cokernels of {lean}`D₁` and {lean}`D₁'`, and let
+$`\Phi : E \times \Lambda \to E' \times \Lambda'` carry the kernel of the stabilization
+{lean}`D₁.coprod D₂` into that of {lean}`D₁'.coprod D₂'`, restricting to {lean}`eK` on
+$`\ker D_1 \times 0`, acting on the stabilizing component by {lean}`eΛ` and matching the kernel
+coordinates along {lean}`eG : G ≃ G'`, {lean}`q' ∘ Φ = eG ∘ q`, on the stabilized kernel. If
+moreover {lean}`eC` sends the class of $`D_2 l` to that of $`D_2'(e_{\Lambda}(l))`, then the two
+kernel charts intertwine {lean}`LinearMap.detLineCongrKerCoker eK eC` with the isomorphism
+$`\det G \otimes (\det \Lambda)^* \simeq \det G' \otimes (\det \Lambda')^*` induced by {lean}`eG`
+and {lean}`eΛ`.
 
 The operators need not be related by isomorphisms of their sources and targets, as in
-`ContinuousLinearMap.detLineChartEquiv_detLineCongr`: for instance `D₁` may be a differential
-operator and `D₁'` an endomorphism of a finite-dimensional space with the same kernel and
-cokernel. -/
+{forward}`ContinuousLinearMap.detLineChartEquiv_detLineCongr`: for instance {lean}`D₁` may be a
+differential operator and {lean}`D₁'` an endomorphism of a finite-dimensional space with the same
+kernel and cokernel. -/
 theorem detLineChartEquiv_detLineCongrKerCoker {eK : D₁.ker ≃ₗ[𝕜] D₁'.ker}
     {eC : (F ⧸ D₁.range) ≃ₗ[𝕜] (F' ⧸ D₁'.range)} {Φ : E × Λ →ₗ[𝕜] E' × Λ'}
     (hΦ : ∀ y, D₁.coprod D₂ y = 0 → D₁'.coprod D₂' (Φ y) = 0)
@@ -423,12 +444,13 @@ theorem detLineChartEquiv_detLineCongrKerCoker {eK : D₁.ker ≃ₗ[𝕜] D₁'
   · simp only [parameterToCoker_apply]
     exact (hC l).symm
 
-/-- **Naturality of kernel charts.** In the setting of
-`ContinuousLinearMap.detLineStabilizationEquiv_congr`, let `(D₂, q)` and `(D₂', q')` be kernel
-charts of `D₁` and `D₁'`, and let `eG : G ≃ G'` match the kernel coordinates along `Ψ` on the
-stabilized kernel. Then the two charts intertwine the transport of determinant lines along the
-square formed by `e₁` and `e₂` with the isomorphism `det G ⊗ (det Λ)^* ≃ det G' ⊗ (det Λ')^*`
-induced by `eG` and `eΛ`. -/
+/-- *Naturality of kernel charts.* In the setting of
+{name}`ContinuousLinearMap.detLineStabilizationEquiv_congr`, let $`(D_2, q)` and $`(D_2', q')` be
+kernel charts of {lean}`D₁` and {lean}`D₁'`, and let {lean}`eG : G ≃ G'` match the kernel
+coordinates along {lean}`Ψ` on the stabilized kernel. Then the two charts intertwine the transport
+of determinant lines along the square formed by {lean}`e₁` and {lean}`e₂` with the isomorphism
+$`\det G \otimes (\det \Lambda)^* \simeq \det G' \otimes (\det \Lambda')^*` induced by {lean}`eG`
+and {lean}`eΛ`. -/
 theorem detLineChartEquiv_detLineCongr
     (hΨ : (D₁'.coprod D₂' : E' × Λ' →ₗ[𝕜] F') ∘ₗ Ψ.toLinearMap =
       e₂.toLinearMap ∘ₗ (D₁.coprod D₂ : E × Λ →ₗ[𝕜] F))
@@ -446,11 +468,12 @@ theorem detLineChartEquiv_detLineCongr
       rw [LinearMap.comp_apply, coe_coe, hz, map_zero])) (fun u ↦ by simp [hΨ₁])
     (fun z _ ↦ hΨ₂ z) (quotientEquiv_mkQ_of_coprod_comp_eq hΨ hΨ₂ _) eG hq hinv hinv' y
 
-/-- **Changing the data of a kernel chart.** Let `(D₂, q)` and `(D₃, q₁)` be kernel charts of the
-same operator `D₁`, related by an automorphism `Ψ₁` of `E × Λ` which fixes `E × 0`, acts on the
-stabilizing space by `eΛ₁` and intertwines `D₁.coprod D₂` with `D₁.coprod D₃`, and by an
-automorphism `eG` of `G` matching the kernel coordinates along `Ψ₁`. Then the two charts differ by
-`det eG * (det eΛ₁)⁻¹`. -/
+/-- *Changing the data of a kernel chart.* Let $`(D_2, q)` and $`(D_3, q_1)` be kernel charts of the
+same operator {lean}`D₁`, related by an automorphism {lean}`Ψ₁` of $`E \times \Lambda` which fixes
+$`E \times 0`, acts on the stabilizing space by {lean}`eΛ₁` and intertwines {lean}`D₁.coprod D₂`
+with {lean}`D₁.coprod D₃`, and by an automorphism {lean}`eG` of {lean}`G` matching the kernel
+coordinates along {lean}`Ψ₁`. Then the two charts differ by
+{lean}`LinearMap.det (eG : G →ₗ[𝕜] G) * (LinearMap.det (eΛ₁ : Λ →ₗ[𝕜] Λ))⁻¹`. -/
 theorem detLineChartEquiv_apply_eq_det_smul_of_coprod_comp_eq {D₃ : Λ →L[𝕜] F}
     {q₁ : E × Λ →L[𝕜] G} {eΛ₁ : Λ ≃ₗ[𝕜] Λ} {Ψ₁ : (E × Λ) ≃ₗ[𝕜] (E × Λ)}
     (hΨ : (D₁.coprod D₃ : E × Λ →ₗ[𝕜] F) ∘ₗ Ψ₁.toLinearMap = (D₁.coprod D₂ : E × Λ →ₗ[𝕜] F))
@@ -467,8 +490,9 @@ theorem detLineChartEquiv_apply_eq_det_smul_of_coprod_comp_eq {D₃ : Λ →L[�
     LinearEquiv.tensorProductCongr_detLineCongr_apply_eq_det_smul, Units.smul_def, Units.val_mul,
     Units.val_inv_eq_inv_val, LinearEquiv.coe_det] using this
 
-/-- **Changing the kernel coordinate.** Two kernel charts of `D₁` with the same stabilizer `D₂`
-differ by the determinant of the change of coordinate `q₁ ∘ kerSection q` of `G`. -/
+/-- *Changing the kernel coordinate.* Two kernel charts of {lean}`D₁` with the same stabilizer
+{lean}`D₂` differ by the determinant of the change of coordinate
+$`q_1 \circ \operatorname{kerSection}(q)` of {lean}`G`. -/
 theorem detLineChartEquiv_apply_eq_det_smul (h : ((D₁.coprod D₂).prod q).IsInvertible)
     {q₁ : E × Λ →L[𝕜] G} (h₁ : ((D₁.coprod D₂).prod q₁).IsInvertible)
     (y : (D₁ : E →ₗ[𝕜] F).detLine) :
@@ -485,9 +509,10 @@ theorem detLineChartEquiv_apply_eq_det_smul (h : ((D₁.coprod D₂).prod q).IsI
     LinearEquiv.refl_toLinearMap, LinearMap.det_id, inv_one, mul_one]
 
 variable [ContinuousAdd Λ] in
-/-- **Changing the stabilizer.** Let `D₂' = D₂ + (D₁.coprod D₂) ∘ L` for a map `L : Λ → E × Λ`
-with values in the kernel of the coordinate `q`. Then the kernel charts `(D₂', q)` and `(D₂, q)` of
-`D₁` differ by the determinant of the induced change `1 + snd ∘ L` of the stabilizing space. -/
+/-- *Changing the stabilizer.* Let {lean}`D₂' = D₂ + (D₁.coprod D₂) ∘ L` for a map
+$`L : \Lambda \to E \times \Lambda` with values in the kernel of the coordinate {lean}`q`. Then the
+kernel charts $`(D_2', q)` and $`(D_2, q)` of {lean}`D₁` differ by the determinant of the induced
+change $`1 + \operatorname{snd} \circ L` of the stabilizing space. -/
 theorem detLineChartEquiv_apply_eq_det_smul_of_coprod_apply_eq_sub {D₂' : Λ →L[𝕜] F}
     {L : Λ →L[𝕜] E × Λ} (hL : ∀ l, D₁.coprod D₂ (L l) = D₂' l - D₂ l) (hqL : ∀ l, q (L l) = 0)
     (h : ((D₁.coprod D₂).prod q).IsInvertible) (h' : ((D₁.coprod D₂').prod q).IsInvertible)
@@ -539,8 +564,8 @@ variable {𝕜 E Λ F G E' F' : Type*} [Field 𝕜] [AddCommGroup E] [Module �
   {D₂ : Λ →L[𝕜] F'} {q : E' × Λ →L[𝕜] G}
 
 omit [FiniteDimensional 𝕜 Λ] [FiniteDimensional 𝕜 G] in
-/-- A kernel chart `(D₂, q)` of `S`, for `S ∘ e₁ = e₂ ∘ T`, is valid when the kernel chart
-`(e₂⁻¹ ∘ D₂, q ∘ (e₁ × 1))` of `T` is. -/
+/-- A kernel chart $`(D_2, q)` of {lean}`S`, for $`S \circ e_1 = e_2 \circ T`, is valid when the
+kernel chart $`(e_2^{-1} \circ D_2, q \circ (e_1 \times 1))` of {lean}`T` is. -/
 theorem isInvertible_prod_coprod_of_comp_eq
     (h : (S : E' →ₗ[𝕜] F') ∘ₗ e₁.toLinearEquiv.toLinearMap =
       e₂.toLinearEquiv.toLinearMap ∘ₗ (T : E →ₗ[𝕜] F))
@@ -558,9 +583,9 @@ theorem isInvertible_prod_coprod_of_comp_eq
   rw [this, isInvertible_comp_equiv, isInvertible_equiv_comp]
   exact hT
 
-/-- **Conjugate kernel charts.** For `S ∘ e₁ = e₂ ∘ T`, the kernel chart `(D₂, q)` of `S` reads
-the transport of `y ∈ det T` along the square as the kernel chart `(e₂⁻¹ ∘ D₂, q ∘ (e₁ × 1))` of
-`T` reads `y`. -/
+/-- *Conjugate kernel charts.* For $`S \circ e_1 = e_2 \circ T`, the kernel chart $`(D_2, q)` of
+{lean}`S` reads the transport of $`y \in \det T` along the square as the kernel chart
+$`(e_2^{-1} \circ D_2, q \circ (e_1 \times 1))` of {lean}`T` reads {lean}`y`. -/
 theorem detLineChartEquiv_detLineCongr_of_comp_eq
     (h : (S : E' →ₗ[𝕜] F') ∘ₗ e₁.toLinearEquiv.toLinearMap =
       e₂.toLinearEquiv.toLinearMap ∘ₗ (T : E →ₗ[𝕜] F))
@@ -594,9 +619,9 @@ variable {𝕜 E Λ F E' Λ' F' : Type*} [Field 𝕜] [AddCommGroup E] [Module �
   {D₁' : E' →L[𝕜] F'} {D₂' : Λ' →L[𝕜] F'} {eK : D₁.ker ≃ₗ[𝕜] D₁'.ker}
   {eC : (F ⧸ D₁.range) ≃ₗ[𝕜] (F' ⧸ D₁'.range)} {eΛ : Λ ≃ₗ[𝕜] Λ'} {Φ : E × Λ →ₗ[𝕜] E' × Λ'}
 
-/-- **The five lemma for stabilized kernels.** In the situation of
-`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`, `Φ` maps the kernel of
-`D₁.coprod D₂` onto that of `D₁'.coprod D₂'`. -/
+/-- *The five lemma for stabilized kernels.* In the situation of
+{name}`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`, {lean}`Φ` maps the kernel of
+{lean}`D₁.coprod D₂` onto that of {lean}`D₁'.coprod D₂'`. -/
 private theorem exists_coprod_eq_zero_and_eq
     (hΦ : ∀ y, D₁.coprod D₂ y = 0 → D₁'.coprod D₂' (Φ y) = 0)
     (hK : ∀ u : D₁.ker, Φ ((u : E), 0) = ((eK u : E'), 0))
@@ -648,10 +673,10 @@ variable {𝕜 E Λ F G E' Λ' F' G' : Type*} [NontriviallyNormedField 𝕜] [Co
   {eK : D₁.ker ≃ₗ[𝕜] D₁'.ker} {eC : (F ⧸ D₁.range) ≃ₗ[𝕜] (F' ⧸ D₁'.range)} {eΛ : Λ ≃ₗ[𝕜] Λ'}
   {Φ : E × Λ →ₗ[𝕜] E' × Λ'}
 
-/-- **Kernel charts transfer along isomorphic exact sequences.** In the situation of
-`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`, with `D₁` an operator between Banach
-spaces, the pair `(D₂, q)` is a kernel chart of `D₁` as soon as `(D₂', q')` is a kernel chart of
-`D₁'`. -/
+/-- *Kernel charts transfer along isomorphic exact sequences.* In the situation of
+{name}`ContinuousLinearMap.detLineChartEquiv_detLineCongrKerCoker`, with {lean}`D₁` an operator
+between Banach spaces, the pair $`(D_2, q)` is a kernel chart of {lean}`D₁` as soon as $`(D_2', q')`
+is a kernel chart of {lean}`D₁'`. -/
 theorem isInvertible_prod_coprod_of_kerCokerEquiv
     (hΦ : ∀ y, D₁.coprod D₂ y = 0 → D₁'.coprod D₂' (Φ y) = 0)
     (hK : ∀ u : D₁.ker, Φ ((u : E), 0) = ((eK u : E'), 0))
@@ -711,9 +736,9 @@ variable {𝕜 E Λ Λ' F G G' : Type*} [NontriviallyNormedField 𝕜] [Complete
   {ι : Λ →ₗ[𝕜] Λ'}
 
 omit [FiniteDimensional 𝕜 Λ'] [FiniteDimensional 𝕜 G] in
-/-- The determinant, against a fixed basis of `G'`, of the `q'`-coordinates of the kernel vectors
-of the larger stabilization used to compare two nested kernel charts is an analytic function of the
-operator at every operator where the smaller chart is valid. -/
+/-- The determinant, against a fixed basis of {lean}`G'`, of the {lean}`q'`-coordinates of the
+kernel vectors of the larger stabilization used to compare two nested kernel charts is an analytic
+function of the operator at every operator where the smaller chart is valid. -/
 private theorem contDiffAt_det_kerCoordAppend {A : E →L[𝕜] F}
     (h : ((A.coprod D₂).prod q).IsInvertible) {k m : ℕ}
     (bB : Module.Basis (Fin (k + m)) 𝕜 G') (b : Fin k → G) (lift : Fin m → Λ') :
@@ -745,10 +770,11 @@ private theorem contDiffAt_det_kerCoordAppend {A : E →L[𝕜] F}
       (contDiffAt_pi.1 hfam j)
 
 omit [CompleteSpace 𝕜] [CompleteSpace E] in
-/-- For nested kernel charts both valid at `A`, an element `y` of `det G'`, read off as the
-determinant against a fixed basis `bB` of the `q'`-coordinates of kernel vectors of the larger
-stabilization, on which the transition from the larger chart to the smaller one takes a value
-independent of `A`. Here `lift` lifts a fixed basis of `Λ' ⧸ range ι` to `Λ'`. -/
+/-- For nested kernel charts both valid at {lean}`A`, an element $`y` of $`\det G'`, read off as the
+determinant against a fixed basis {lean}`bB` of the {lean}`q'`-coordinates of kernel vectors of the
+larger stabilization, on which the transition from the larger chart to the smaller one takes a value
+independent of {lean}`A`. Here {name}`lift` lifts a fixed basis of
+$`\Lambda' / \operatorname{range} \iota` to {lean}`Λ'`. -/
 private theorem exists_detLineChartEquiv_symm_tmul_nested
     (hι : ∀ l, D₂' (ι l) = D₂ l) (hι' : Function.Injective ι) {A : E →L[𝕜] F}
     (h : ((A.coprod D₂).prod q).IsInvertible) (h' : ((A.coprod D₂').prod q').IsInvertible)
@@ -791,12 +817,12 @@ private theorem exists_detLineChartEquiv_symm_tmul_nested
     Submodule.coe_smul, exteriorPower.ιMulti_apply_coe]
   simp only [kerCoordAppend, wv]
 
-/-- **Transitions between nested kernel charts are analytic.** Let `(D₂, q)` and `(D₂', q')` be
-kernel charts of the operator `A₀`, with the stabilizer `D₂ = D₂' ∘ ι` obtained from `D₂'` along an
-injective `ι : Λ → Λ'`. Then there is a function `c` of the operator such that, at every operator
-`A` where both charts are valid, `c` is analytic (`C^ω`) and nonzero at `A`, and the transition
-from the
-second chart to the first at `A` is `c A` times the transition at `A₀`. -/
+/-- *Transitions between nested kernel charts are analytic.* Let $`(D_2, q)` and $`(D_2', q')` be
+kernel charts of the operator {lean}`A₀`, with the stabilizer $`D_2 = D_2' \circ \iota` obtained
+from {lean}`D₂'` along an injective $`\iota : \Lambda \to \Lambda'`. Then there is a function $`c`
+of the operator such that, at every operator $`A` where both charts are valid, $`c` is analytic
+($`C^{\omega}`) and nonzero at $`A`, and the transition from the second chart to the first at $`A`
+is $`c(A)` times the transition at {lean}`A₀`. -/
 theorem exists_contDiffAt_detLineChartEquiv_symm_eq_smul_of_comp
     (hι : ∀ l, D₂' (ι l) = D₂ l) (hι' : Function.Injective ι) {A₀ : E →L[𝕜] F}
     (h₀ : ((A₀.coprod D₂).prod q).IsInvertible) (h₀' : ((A₀.coprod D₂').prod q').IsInvertible) :
@@ -841,14 +867,14 @@ variable {Λ₃ G₃ : Type*} [NormedAddCommGroup Λ₃] [NormedSpace 𝕜 Λ₃
   [NormedAddCommGroup G₃] [NormedSpace 𝕜 G₃] [FiniteDimensional 𝕜 G₃]
   {D₃ : Λ₃ →L[𝕜] F} {q₃ : E × Λ₃ →L[𝕜] G₃}
 
-/-- **Transitions between kernel charts are analytic.** Let `(D₂, q)` and `(D₃, q₃)` be kernel
-charts of the operator `A₀`. Then there is a function `c` of the operator such that, at every
-operator `A` where both charts are valid, `c` is analytic (`C^ω`) and nonzero at `A`, and the
-transition from the second chart to the first at `A` is `c A` times the transition at `A₀`. These
-are the transition functions of the determinant line bundle, as functions of the operator; along a
-family of operators they have the regularity of the family
-(`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`,
-`ContinuousLinearMap.exists_contDiffOn_detLineChartEquiv_symm_eq_smul`). -/
+/-- *Transitions between kernel charts are analytic.* Let $`(D_2, q)` and $`(D_3, q_3)` be kernel
+charts of the operator {lean}`A₀`. Then there is a function $`c` of the operator such that, at every
+operator $`A` where both charts are valid, $`c` is analytic ($`C^{\omega}`) and nonzero at $`A`, and
+the transition from the second chart to the first at $`A` is $`c(A)` times the transition at
+{lean}`A₀`. These are the transition functions of the determinant line bundle, as functions of the
+operator; along a family of operators they have the regularity of the family
+({forward}`ContinuousLinearMap.exists_continuous_detLineChartEquiv_symm_eq_smul`,
+{forward}`ContinuousLinearMap.exists_contDiffOn_detLineChartEquiv_symm_eq_smul`). -/
 theorem exists_contDiffAt_detLineChartEquiv_symm_eq_smul {A₀ : E →L[𝕜] F}
     (h₀ : ((A₀.coprod D₂).prod q).IsInvertible) (h₀₃ : ((A₀.coprod D₃).prod q₃).IsInvertible) :
     ∃ c : (E →L[𝕜] F) → 𝕜, ∀ A (h : ((A.coprod D₂).prod q).IsInvertible)
@@ -885,11 +911,12 @@ section Family
 
 variable {X : Type*} [TopologicalSpace X] {T : X → E →L[𝕜] F}
 
-/-- **Transitions between nested kernel charts are continuous.** Let `T` be a continuous family
-of operators, and `(D₂, q)` and `(D₂', q')` kernel charts of `T x` at every parameter `x`, with the
-stabilizer `D₂ = D₂' ∘ ι` obtained from `D₂'` along an injective `ι : Λ → Λ'`. Then, relative to
-its value at any base point `x₀`, the transition from the second chart to the first is
-multiplication by a continuous nowhere-vanishing function. -/
+/-- *Transitions between nested kernel charts are continuous.* Let {lean}`T` be a continuous family
+of operators, and $`(D_2, q)` and $`(D_2', q')` kernel charts of $`T(x)` at every parameter $`x`,
+with the stabilizer $`D_2 = D_2' \circ \iota` obtained from {lean}`D₂'` along an injective
+$`\iota : \Lambda \to \Lambda'`. Then, relative to its value at any base point {lean}`x₀`, the
+transition from the second chart to the first is multiplication by a continuous nowhere-vanishing
+function. -/
 theorem exists_continuous_detLineChartEquiv_symm_eq_smul_of_comp (hT : Continuous T)
     (hι : ∀ l, D₂' (ι l) = D₂ l) (hι' : Function.Injective ι)
     (h : ∀ x, (((T x).coprod D₂).prod q).IsInvertible)
@@ -903,12 +930,12 @@ theorem exists_continuous_detLineChartEquiv_symm_eq_smul_of_comp (hT : Continuou
     (hc _ (h x) (h' x)).1.continuousAt.comp hT.continuousAt, fun x ↦ (hc _ (h x) (h' x)).2.1,
     fun x ↦ (hc _ (h x) (h' x)).2.2⟩
 
-/-- **Transitions between kernel charts are continuous.** Let `T` be a continuous family of
-operators, and `(D₂, q)` and `(D₃, q₃)` kernel charts of `T x` at every parameter `x`. Then,
-relative to its value at any base point `x₀`, the transition from the second chart to the first
-is multiplication by a continuous nowhere-vanishing function. These are the transition functions of
-the determinant line bundle of the family; to compare charts defined only on part of the parameter
-space, apply this to the subtype on which both are defined. -/
+/-- *Transitions between kernel charts are continuous.* Let {lean}`T` be a continuous family of
+operators, and $`(D_2, q)` and $`(D_3, q_3)` kernel charts of $`T(x)` at every parameter $`x`. Then,
+relative to its value at any base point {lean}`x₀`, the transition from the second chart to the
+first is multiplication by a continuous nowhere-vanishing function. These are the transition
+functions of the determinant line bundle of the family; to compare charts defined only on part of
+the parameter space, apply this to the subtype on which both are defined. -/
 theorem exists_continuous_detLineChartEquiv_symm_eq_smul (hT : Continuous T)
     (h : ∀ x, (((T x).coprod D₂).prod q).IsInvertible)
     (h₃ : ∀ x, (((T x).coprod D₃).prod q₃).IsInvertible) (x₀ : X) :
@@ -923,11 +950,11 @@ theorem exists_continuous_detLineChartEquiv_symm_eq_smul (hT : Continuous T)
 
 end Family
 
-/-- **Transitions between kernel charts have the regularity of the family.** Let `T` be a family of
-operators which is `C^n` on a set `s` of a normed space, and `(D₂, q)` and `(D₃, q₃)` kernel charts
-of `T x` at every `x ∈ s`. Then, relative to its value at any base point `x₀ ∈ s`, the transition
-from the second chart to the first is multiplication by a function which is `C^n` on `s` and
-nowhere zero there. -/
+/-- *Transitions between kernel charts have the regularity of the family.* Let {lean}`T` be a family
+of operators which is $`C^n` on a set {lean}`s` of a normed space, and $`(D_2, q)` and $`(D_3, q_3)`
+kernel charts of $`T(x)` at every $`x \in s`. Then, relative to its value at any base point
+$`x_0 \in s`, the transition from the second chart to the first is multiplication by a function
+which is $`C^n` on {lean}`s` and nowhere zero there. -/
 theorem exists_contDiffOn_detLineChartEquiv_symm_eq_smul {X : Type*} [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] {T : X → E →L[𝕜] F} {s : Set X} {n : ℕ∞ω} (hT : ContDiffOn 𝕜 n T s)
     (h : ∀ x ∈ s, (((T x).coprod D₂).prod q).IsInvertible)
@@ -942,9 +969,9 @@ theorem exists_contDiffOn_detLineChartEquiv_symm_eq_smul {X : Type*} [NormedAddC
     fun x hx ↦ (hc _ (h x hx) (h₃ x hx)).2.1, fun x hx ↦ (hc _ (h x hx) (h₃ x hx)).2.2⟩
 
 variable [CompleteSpace F] in
-/-- **Kernel charts near a Fredholm operator.** A Fredholm operator `A₀` has a kernel chart, with
-stabilizer a finite-dimensional subspace `S` of the target and kernel coordinate `q`, which is
-valid at every operator of an open neighbourhood of `A₀`. -/
+/-- *Kernel charts near a Fredholm operator.* A Fredholm operator {lean}`A₀` has a kernel chart,
+with stabilizer a finite-dimensional subspace $`S` of the target and kernel coordinate $`q`, which
+is valid at every operator of an open neighbourhood of {lean}`A₀`. -/
 theorem IsFredholm.exists_isOpen_kernelChart {A₀ : E →L[𝕜] F} (hF : IsFredholm A₀) :
     ∃ (S : Submodule 𝕜 F) (_ : FiniteDimensional 𝕜 S) (G : Submodule 𝕜 (E × S))
       (_ : FiniteDimensional 𝕜 G) (q : E × S →L[𝕜] G) (U : Set (E →L[𝕜] F)), IsOpen U ∧ A₀ ∈ U ∧
@@ -970,10 +997,10 @@ variable {E F Λ G Λ' G' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [C
   [NormedAddCommGroup G'] [NormedSpace ℝ G'] [FiniteDimensional ℝ G']
   {D₂ : Λ →L[ℝ] F} {q : E × Λ →L[ℝ] G} {D₂' : Λ' →L[ℝ] F} {q' : E × Λ' →L[ℝ] G'}
 
-/-- **Real kernel-chart transitions keep their sign nearby.** The transition between two real
-kernel charts, both valid at the operator `A₀`, is at every operator `A` near `A₀` a positive
-multiple of the same transition at `A₀`: its coefficient relative to the transition at `A₀` is
-continuous in `A` and equal to `1` at `A₀`. -/
+/-- *Real kernel-chart transitions keep their sign nearby.* The transition between two real kernel
+charts, both valid at the operator {lean}`A₀`, is at every operator $`A` near {lean}`A₀` a positive
+multiple of the same transition at {lean}`A₀`: its coefficient relative to the transition at
+{lean}`A₀` is continuous in $`A` and equal to $`1` at {lean}`A₀`. -/
 theorem eventually_detLineChartEquiv_symm_eq_smul {A₀ : E →L[ℝ] F}
     (h₀ : ((A₀.coprod D₂).prod q).IsInvertible) (h₀' : ((A₀.coprod D₂').prod q').IsInvertible) :
     ∀ᶠ A in 𝓝 A₀, ∃ (h : ((A.coprod D₂).prod q).IsInvertible)
@@ -1026,10 +1053,10 @@ variable {E F Λ G X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Comple
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [TopologicalSpace X]
   {T : X → E →L[ℝ] F} {D₂ : X → Λ →L[ℝ] F} {q : X → E × Λ →L[ℝ] G} {s : Set X} {x₀ : X}
 
-/-- **Kernel charts with moving data.** Let `T` be a family of operators and `(D₂ x, q x)` a
-kernel chart whose stabilizer and coordinate depend on the parameter, all continuous within `s`
-at `x₀`. Near `x₀` the chart with the moving data reads the determinant line of `T x` as a
-positive multiple of the chart with the data frozen at `x₀`. -/
+/-- *Kernel charts with moving data.* Let {lean}`T` be a family of operators and $`(D_2 x, q x)` a
+kernel chart whose stabilizer and coordinate depend on the parameter, all continuous within
+{lean}`s` at {lean}`x₀`. Near {lean}`x₀` the chart with the moving data reads the determinant line
+of $`T(x)` as a positive multiple of the chart with the data frozen at {lean}`x₀`. -/
 theorem eventually_detLineChartEquiv_eq_smul (hT : ContinuousWithinAt T s x₀)
     (hD₂ : ContinuousWithinAt D₂ s x₀) (hq : ContinuousWithinAt q s x₀)
     (h₀ : (((T x₀).coprod (D₂ x₀)).prod (q x₀)).IsInvertible) :

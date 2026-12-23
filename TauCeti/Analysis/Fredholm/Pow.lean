@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Fredholm.Basic
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of Fredholm operators
@@ -14,16 +17,16 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 This file records the compositional calculus of a Fredholm endomorphism under natural-number
 powers, over a complete nontrivially normed scalar field.
 
-That a composite is Fredholm is Mathlib's `ContinuousLinearMap.IsFredholm.comp`, and that the
+That a composite is Fredholm is Mathlib's {name}`ContinuousLinearMap.IsFredholm.comp`, and that the
 index of a composite of Fredholm operators is the sum of their indices is Mathlib's
-`ContinuousLinearMap.IsFredholm.index_comp`. Iterating these gives the statements for powers.
+{name}`ContinuousLinearMap.IsFredholm.index_comp`. Iterating these gives the statements for powers.
 
 ## Main declarations
 
-* `ContinuousLinearMap.IsFredholm.pow`: every power of a Fredholm endomorphism is Fredholm.
-* `ContinuousLinearMap.index_pow`: the index of the `n`th power is `n` times the index.
+* {forward}`ContinuousLinearMap.IsFredholm.pow`: every power of a Fredholm endomorphism is Fredholm.
+* {forward}`ContinuousLinearMap.index_pow`: the index of the $`n`th power is $`n` times the index.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Appendix A.1.
 -/
 
@@ -53,7 +56,7 @@ theorem IsFredholm.pow (hA : IsFredholm A) :
       exact (hA.pow n).comp hA
 
 
-/-- The index of the `n`th power of a Fredholm endomorphism is `n` times its index. -/
+/-- The index of the {lean}`n`th power of a Fredholm endomorphism is {lean}`n` times its index. -/
 @[simp]
 theorem index_pow (A : X →L[𝕜] X) (hA : IsFredholm A)
     (n : ℕ) :

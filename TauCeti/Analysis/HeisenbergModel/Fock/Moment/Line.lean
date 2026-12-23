@@ -7,25 +7,32 @@ module
 
 public import TauCeti.Analysis.HeisenbergModel.Fock.Moment
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of values on a line, from polynomial vectors to vectors with finite moments
 
-Let `Λ j` be numbers attached to Fock vectors, indexed by `j : J`, each Lipschitz on the vectors
-with finite moments for one moment `M_N`. If for every polynomial vector `v_P` the family
-`(Λ j v_P)_j` is a multiple of one fixed family `ρ`, then so is `(Λ j x)_j` for every vector `x`
-with finite moments, as `x` is a limit of polynomial vectors in all moments
-(`TauCeti.Fock.exists_tendsto_moment`) and the line through `ρ` is closed.
+Let $`\Lambda j` be numbers attached to Fock vectors, indexed by $`j : J`, each Lipschitz on the
+vectors with finite moments for one moment $`M_N`. If for every polynomial vector $`v_P` the family
+$`(\Lambda j v_P)_j` is a multiple of one fixed family $`\rho`, then so is $`(\Lambda j x)_j` for
+every vector $`x` with finite moments, as $`x` is a limit of polynomial vectors in all moments
+({name}`TauCeti.Fock.exists_tendsto_moment`) and the line through $`\rho` is closed.
 
 ## Main results
 
-* `TauCeti.Fock.exists_eq_mul_of_forall_polyVector`
+* {forward}`TauCeti.Fock.exists_eq_mul_of_forall_polyVector`
 
 ## Provenance
 
-Ported from leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0, descended from
-lsernau/grh-lean), file `src/New/Determinant/Exchange/OneSquare.lean`
-(`New.Exchange.exists_eq_mul_of_forall_polyVector`).
+Ported from leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6) (Apache
+2.0, descended from lsernau/grh-lean), file
+[src/New/Determinant/Exchange/OneSquare.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/New/Determinant/Exchange/OneSquare.lean)
+([`New.Exchange.exists_eq_mul_of_forall_polyVector`][OneSquare-206]).
+
+[OneSquare-206]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Determinant/Exchange/OneSquare.lean#L206
 -/
 
 public section
@@ -36,10 +43,10 @@ namespace TauCeti.Fock
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
-/-- Let numbers `Λ j v` be attached to Fock vectors `v`, each `Λ j` Lipschitz on the vectors with
-finite moments for one moment `M_N`. If for every polynomial `P` the family `(Λ j v_P)_j` is a
-multiple of a fixed family `ρ`, the same holds for every vector `x` with finite moments, with one
-factor `κ` for all `j`. -/
+/-- Let numbers $`\Lambda j v` be attached to Fock vectors $`v`, each $`\Lambda j` Lipschitz on the
+vectors with finite moments for one moment $`M_N`. If for every polynomial $`P` the family
+$`(\Lambda j v_P)_j` is a multiple of a fixed family {lean}`ρ`, the same holds for every vector
+{lean}`x` with finite moments, with one factor $`\kappa` for all $`j`. -/
 theorem exists_eq_mul_of_forall_polyVector {J : Type*} {Λ : J → FockSpace ε → ℂ} {ρ : J → ℂ}
     (h_lipschitz : ∀ j, ∃ (N : ℕ) (D : ℝ), ∀ v w : FockSpace ε, HasFiniteMoments v →
       HasFiniteMoments w → ‖Λ j v - Λ j w‖ ≤ D * (moment N (v - w)).toReal)

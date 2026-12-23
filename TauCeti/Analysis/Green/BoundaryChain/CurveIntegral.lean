@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Green.BoundaryChain.Basic
 public import TauCeti.Analysis.Green.Basic
 
+set_option doc.verso true
+
 /-!
 # Gauge-chain and Bochner curve integrals
 
 When the circulation integrand is genuinely Bochner integrable on every supported arc,
 the sum of the two gauge coordinate integrals agrees with the integer-weighted sum of
-Mathlib's existing `curveIntegral`. Gauge integrability of the individual coordinates is
+Mathlib's existing {name}`curveIntegral`. Gauge integrability of the individual coordinates is
 retained, so no conditional gauge value is replaced by a junk-valued Bochner integral.
 -/
 

@@ -17,81 +17,87 @@ import TauCeti.Analysis.Calculus.FDeriv.Det.Sign
 import TauCeti.Analysis.Fredholm.SmallPerturbation
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of determinant lines across a regular crossing
 
-Let `T : ℝ → E →L[ℝ] F` be a path of operators between real Banach spaces, Fredholm at `t₀` and
-differentiable there with derivative `T'`. The **crossing map** of the path at `t₀` is
+Let $`T`, a map from $`\mathbb{R}` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`F`, be
+a path of operators between real Banach spaces, Fredholm at $`t_0` and differentiable there with
+derivative $`T'`. The *crossing map* of the path at $`t_0` is
 
-`Γ : ker T(t₀) → F ⧸ range T(t₀)`,  `v ↦ [T' v]`,
+$`\Gamma : \ker T(t_0) \to F / \operatorname{range} T(t_0)`,  $`v \mapsto [T' v]`,
 
-the map `ContinuousLinearMap.parameterToCoker` induced by the restriction of `T'` to
-`ker T(t₀)`.
+the map {name}`ContinuousLinearMap.parameterToCoker` induced by the restriction of $`T'` to
+$`\ker T(t_0)`.
 
-The crossing is *regular* when `Γ` is bijective. Then `T(t)` is bijective for every `t ≠ t₀` near
-`t₀` (`TauCeti.eventually_bijective_of_bijective_parameterToCoker`), so near `t₀` the determinant
-lines of the path carry, away from `t₀`, the orientations given by bijectivity
-(`LinearMap.detLineEquivOfBijective`). This file shows that a continuous orientation of the
-determinant lines (`TauCeti.IsDetLineCoherentOn`) changes its sign relative to these by
-`(-1) ^ k` across `t₀`, where `k = dim ker T(t₀)`
-(`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq_mul_pow`).
-Over an interval `[a, b]` around `t₀` on which `T(t)` is bijective for `t ≠ t₀`, the sign of `v b`
-is `(-1) ^ k` times that of `v a`
-(`TauCeti.IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_neg_one_pow_mul`). Equivalently,
-orientation transport (`TauCeti.detLineOrientationTransport`) from `a` to `b` carries the
-orientation given by bijectivity at `a` to `(-1) ^ k` times the orientation given by bijectivity
-at `b` (`TauCeti.detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`), and such intervals
+The crossing is _regular_ when $`\Gamma` is bijective. Then $`T(t)` is bijective for every
+$`t \ne t_0` near $`t_0` ({forward}`TauCeti.eventually_bijective_of_bijective_parameterToCoker`), so
+near $`t_0` the determinant lines of the path carry, away from $`t_0`, the orientations given by
+bijectivity ({name}`LinearMap.detLineEquivOfBijective`). This file shows that a continuous
+orientation of the determinant lines ({name}`TauCeti.IsDetLineCoherentOn`) changes its sign relative
+to these by $`(-1)^k` across $`t_0`, where $`k = \dim \ker T(t_0)`
+({forward}`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq_mul_pow`).
+Over an interval $`[a, b]` around $`t_0` on which $`T(t)` is bijective for $`t \ne t_0`, the sign of
+$`v(b)` is $`(-1)^k` times that of $`v(a)`
+({forward}`TauCeti.IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_neg_one_pow_mul`).
+Equivalently, orientation transport ({name}`TauCeti.detLineOrientationTransport`) from $`a` to $`b`
+carries the orientation given by bijectivity at $`a` to $`(-1)^k` times the orientation given by
+bijectivity at $`b`
+({forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`), and such intervals
 exist around every regular crossing
-(`TauCeti.exists_detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`).
+({forward}`TauCeti.exists_detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`).
 
-So along a path of Fredholm operators the determinant sign of the bijective members, read through
-a continuous orientation, is constant on intervals of bijectivity
-(`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`) and changes by
-`(-1) ^ k` at each regular crossing with a kernel of dimension `k`. In Taubes's count of
+So along a path of Fredholm operators the determinant sign of the bijective members, read through a
+continuous orientation, is constant on intervals of bijectivity
+({name}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineEquivOfBijective_symm_one`) and
+changes by $`(-1)^k` at each regular crossing with a kernel of dimension $`k`. In Taubes's count of
 pseudoholomorphic curves, the determinant signs of the normal operators of a curve, and of their
 twists by the real flat lines of a torus, are signs of this kind: along a path of almost complex
-structures they change only where the operator degenerates, and by `(-1) ^ k` where it crosses
+structures they change only where the operator degenerates, and by $`(-1)^k` where it crosses
 regularly.
 
-For `k = 1` this is the change of sign of the trivial zero at a pitchfork point
-(`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn`), whose
-linearizations cross regularly with a kernel of dimension one.
+For $`k = 1` this is the change of sign of the trivial zero at a pitchfork point
+({name (scope := "TauCeti.Analysis.Calculus.Bifurcation.Pitchfork")}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn`),
+whose linearizations cross regularly with a kernel of dimension one.
 
-**The reduction.** Let `K = ker T(t₀)`, let `r : E → K` be a continuous projection onto `K`, and
-let `σ = T'|_K : K → F`. Since `Γ` is bijective, `σ (K)` is a complement of the range of `T(t₀)`,
-and the map `C(t) (e, w) = (T(t) e + σ w, r e)` is invertible at `t = t₀`: a kernel chart of
-`T(t₀)`. For `t` near `t₀` it stays invertible, and `A(t) v = -w`, for the solution of
-`C(t) (e, w) = (0, v)`, is a finite-dimensional reduction of `T(t)`: every solution of
-`T(t) e + σ w = 0` has `A(t) (r e) + w = 0`. At `t₀` the solution of `C(t₀) (e, w) = (0, v)` is
-`(v, 0)`, so `A(t₀) = 0`; differentiating `C(t)⁻¹` gives `A'(t₀) v = w₁`, where
-`C(t₀) (e₁, w₁) = (T' v, 0)`, whose solution is `(0, v)`. So `A'(t₀)` is the identity of `K`, and
-`det A(t)` has the sign of `(t - t₀) ^ k` (`TauCeti.eventually_sign_det_eq_of_hasDerivAt`, the
-finite-dimensional model). The reading of an orientation in the chart is the sign of `det A(t)` up
-to a fixed sign (`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`).
+*The reduction.* Let $`K = \ker T(t_0)`, let $`r : E \to K` be a continuous projection onto $`K`,
+and let $`\sigma = T'|_K : K \to F`. Since $`\Gamma` is bijective, $`\sigma (K)` is a complement of
+the range of $`T(t_0)`, and the map $`C(t) (e, w) = (T(t) e + \sigma w, r e)` is invertible at
+$`t = t_0`: a kernel chart of $`T(t_0)`. For $`t` near $`t_0` it stays invertible, and
+$`A(t) v = -w`, for the solution of $`C(t) (e, w) = (0, v)`, is a finite-dimensional reduction of
+$`T(t)`: every solution of $`T(t) e + \sigma w = 0` has $`A(t) (r e) + w = 0`. At $`t_0` the
+solution of $`C(t_0) (e, w) = (0, v)` is $`(v, 0)`, so $`A(t_0) = 0`; differentiating $`C(t)^{-1}`
+gives $`A'(t_0) v = w_1`, where $`C(t_0) (e_1, w_1) = (T' v, 0)`, whose solution is $`(0, v)`. So
+$`A'(t_0)` is the identity of $`K`, and $`\det A(t)` has the sign of $`(t - t_0)^k`
+({name}`TauCeti.eventually_sign_det_eq_of_hasDerivAt`, the finite-dimensional model). The reading of
+an orientation in the chart is the sign of $`\det A(t)` up to a fixed sign
+({name}`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq`).
 
 ## Main results
 
-* `TauCeti.eventually_bijective_of_bijective_parameterToCoker`: near a regular crossing, the members
-  of the path other than `T(t₀)` are bijective.
-* `TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq_mul_pow`: across
-  a regular crossing, a continuous orientation changes its sign relative to the bijectivity
-  orientations by `(-1) ^ dim ker T(t₀)`.
-* `TauCeti.IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_neg_one_pow_mul`: the same over an
-  interval around `t₀` of bijective operators other than `T(t₀)`.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`: orientation transport
-  across a regular crossing carries the bijectivity orientation to `(-1) ^ dim ker T(t₀)` times
-  the bijectivity orientation.
-* `TauCeti.exists_detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`: the local form,
-  for all `a < t₀ < b` close to `t₀`.
+* {forward}`TauCeti.eventually_bijective_of_bijective_parameterToCoker`: near a regular crossing,
+  the members of the path other than $`T(t_0)` are bijective.
+* {forward}`TauCeti.IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq_mul_pow`:
+  across a regular crossing, a continuous orientation changes its sign relative to the bijectivity
+  orientations by $`(-1)^{\dim \ker T(t_0)}`.
+* {forward}`TauCeti.IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_neg_one_pow_mul`: the same
+  over an interval around $`t_0` of bijective operators other than $`T(t_0)`.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`: orientation
+  transport across a regular crossing carries the bijectivity orientation to
+  $`(-1)^{\dim \ker T(t_0)}` times the bijectivity orientation.
+* {forward}`TauCeti.exists_detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul`: the local
+  form, for all $`a < t_0 < b` close to $`t_0`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc. 27
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. 27
   (1995), 1–33, §4 (regular crossings).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -109,11 +115,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {T : ℝ → E →L[ℝ] F} {T' : E →L[ℝ] F} {t₀ : ℝ}
 
-/-- **The reduction at a regular crossing.** Let `T(t₀)` be Fredholm with kernel `K`, let `T` have
-derivative `T'` at `t₀`, and let the crossing map of `T'` at `T(t₀)` be bijective. Then there are a
-projection `r : E → K` and a family `A(t)` of endomorphisms of `K` such that `σ = T'|_K` and `r`
-give a kernel chart of `T(t)` for `t` near `t₀`, every solution of `T(t) e + σ w = 0` has
-`A(t) (r e) + w = 0`, `A(t₀) = 0`, and `A` has derivative the identity at `t₀`. -/
+/-- *The reduction at a regular crossing.* Let $`T(t_0)` be Fredholm with kernel $`K`, let {lean}`T`
+have derivative {lean}`T'` at {lean}`t₀`, and let the crossing map of {lean}`T'` at $`T(t_0)` be
+bijective. Then there are a projection $`r : E \to K` and a family $`A(t)` of endomorphisms of $`K`
+such that $`\sigma = T'|_K` and $`r` give a kernel chart of $`T(t)` for $`t` near {lean}`t₀`, every
+solution of $`T(t) e + \sigma w = 0` has $`A(t) (r e) + w = 0`, $`A(t_0) = 0`, and $`A` has
+derivative the identity at {lean}`t₀`. -/
 private theorem exists_reduction_of_bijective_parameterToCoker (hF : IsFredholm (T t₀))
     (hT : HasDerivAt T T' t₀)
     (hΓ : Function.Bijective
@@ -164,9 +171,11 @@ private theorem exists_reduction_of_bijective_parameterToCoker (hF : IsFredholm 
 
 /-! ### Regular crossings -/
 
-/-- **Bijectivity near a regular crossing.** Let `T(t₀)` be Fredholm, let `T` have derivative `T'`
-at `t₀`, and let the crossing map `ker T(t₀) → F ⧸ range T(t₀)`, `v ↦ [T' v]`, be bijective. Then
-`T(t)` is bijective for every `t ≠ t₀` near `t₀`. -/
+/-- *Bijectivity near a regular crossing.* Let $`T(t_0)` be Fredholm, let {lean}`T` have derivative
+{lean}`T'` at {lean}`t₀`, and let the crossing map
+$`\ker T(t_0) \to F / \operatorname{range} T(t_0)`, $`v \mapsto [T' v]`, be bijective. Then $`T(t)`
+is bijective for every $`t \ne t_0` near {lean}`t₀`.
+-/
 theorem eventually_bijective_of_bijective_parameterToCoker (hF : IsFredholm (T t₀))
     (hT : HasDerivAt T T' t₀)
     (hΓ : Function.Bijective
@@ -185,13 +194,15 @@ theorem eventually_bijective_of_bijective_parameterToCoker (hF : IsFredholm (T t
     exact pow_ne_zero _ (sign_ne_zero.2 (sub_ne_zero.2 hne)) hdet.symm
   exact (Module.End.isUnit_iff _).1 ((LinearMap.isUnit_iff_isUnit_det _).2 hd.isUnit)
 
-/-- **Continuous orientations across a regular crossing.** Let `T(t₀)` be Fredholm, let `T` have
-derivative `T'` at `t₀`, and let the crossing map of `T'` at `T(t₀)` be bijective. Let `v` be a
-continuous orientation of the determinant lines of `T` over a neighbourhood `s` of `t₀`. Then
-there is a sign `ε ≠ 0` such that, for every `t ≠ t₀` near `t₀`, `T(t)` is bijective and `v t`
-reads with the sign `ε · sign (t - t₀) ^ k` in the trivialization of its determinant line given by
-bijectivity (`LinearMap.detLineEquivOfBijective`), where `k = dim ker T(t₀)`. So the sign of `v`
-relative to the orientations given by bijectivity changes by `(-1) ^ k` across `t₀`. -/
+/-- *Continuous orientations across a regular crossing.* Let $`T(t_0)` be Fredholm, let {lean}`T`
+have derivative {lean}`T'` at {lean}`t₀`, and let the crossing map of {lean}`T'` at $`T(t_0)` be
+bijective. Let {lean}`v` be a continuous orientation of the determinant lines of {lean}`T` over a
+neighbourhood {lean}`s` of {lean}`t₀`. Then there is a sign $`\varepsilon \ne 0` such that, for
+every $`t \ne t_0` near {lean}`t₀`, $`T(t)` is bijective and $`v(t)` reads with the sign
+$`\varepsilon \cdot \operatorname{sign}(t - t_0)^k` in the trivialization of its determinant line
+given by bijectivity ({name}`LinearMap.detLineEquivOfBijective`), where $`k = \dim \ker T(t_0)`. So
+the sign of {lean}`v` relative to the orientations given by bijectivity changes by $`(-1)^k` across
+{lean}`t₀`. -/
 theorem IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq_mul_pow
     {v : ∀ t, (T t : E →ₗ[ℝ] F).detLine} {s : Set ℝ} (hv : IsDetLineCoherentOn T v s)
     (hs : s ∈ 𝓝 t₀) (hF : IsFredholm (T t₀)) (hT : HasDerivAt T T' t₀)
@@ -214,12 +225,12 @@ theorem IsDetLineCoherentOn.exists_eventually_sign_detLineEquivOfBijective_eq_mu
   rw [ht hb (A t) hK, hdet]
   simp
 
-/-- **The sign of a continuous orientation across a regular crossing.** Let `T(t₀)` be Fredholm,
-let `T` have derivative `T'` at `t₀`, and let the crossing map of `T'` at `T(t₀)` be bijective. Let
-`a < t₀ < b`, let `T` be continuous on `[a, b]` and bijective on `[a, b]` except at `t₀`, and let
-`v` be a continuous orientation of the determinant lines of `T` over `[a, b]`. Then the sign with
-which `v b` reads in the trivialization given by bijectivity is `(-1) ^ k` times that of `v a`,
-where `k = dim ker T(t₀)`. -/
+/-- *The sign of a continuous orientation across a regular crossing.* Let $`T(t_0)` be Fredholm, let
+{lean}`T` have derivative {lean}`T'` at {lean}`t₀`, and let the crossing map of {lean}`T'` at
+$`T(t_0)` be bijective. Let $`a < t_0 < b`, let {lean}`T` be continuous on $`[a, b]` and bijective
+on $`[a, b]` except at {lean}`t₀`, and let {lean}`v` be a continuous orientation of the determinant
+lines of {lean}`T` over $`[a, b]`. Then the sign with which {lean}`v b` reads in the trivialization
+given by bijectivity is $`(-1)^k` times that of {lean}`v a`, where $`k = \dim \ker T(t_0)`. -/
 theorem IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_neg_one_pow_mul {a b : ℝ}
     {v : ∀ t, (T t : E →ₗ[ℝ] F).detLine} (hv : IsDetLineCoherentOn T v (Icc a b))
     (hat : a < t₀) (htb : t₀ < b) (hTc : ContinuousOn T (Icc a b))
@@ -257,12 +268,13 @@ theorem IsDetLineCoherentOn.sign_detLineEquivOfBijective_eq_neg_one_pow_mul {a b
   rw [h₂, h₁, mul_left_comm, ← mul_pow]
   simp
 
-/-- **Orientation transport across a regular crossing.** Let `T(t₀)` be Fredholm, let `T` have
-derivative `T'` at `t₀`, and let the crossing map `ker T(t₀) → F ⧸ range T(t₀)`, `v ↦ [T' v]`, be
-bijective. Let `a < t₀ < b`, and let `T` be continuous and Fredholm on `[a, b]` and bijective on
-`[a, b]` except at `t₀`. Then orientation transport from `a` to `b` carries the orientation of the
-determinant line of `T(a)` given by bijectivity to `(-1) ^ k` times the orientation of the
-determinant line of `T(b)` given by bijectivity, where `k = dim ker T(t₀)`. -/
+/-- *Orientation transport across a regular crossing.* Let $`T(t_0)` be Fredholm, let {lean}`T` have
+derivative {lean}`T'` at {lean}`t₀`, and let the crossing map
+$`\ker T(t_0) \to F / \operatorname{range} T(t_0)`, $`v \mapsto [T' v]`, be bijective. Let
+$`a < t_0 < b`, and let {lean}`T` be continuous and Fredholm on $`[a, b]` and bijective on $`[a, b]`
+except at {lean}`t₀`. Then orientation transport from {lean}`a` to {lean}`b` carries the orientation
+of the determinant line of $`T(a)` given by bijectivity to $`(-1)^k` times the orientation of the
+determinant line of $`T(b)` given by bijectivity, where $`k = \dim \ker T(t_0)`. -/
 theorem detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul {a b : ℝ} (hat : a < t₀)
     (htb : t₀ < b) (hTab : ContinuousOn T (uIcc a b)) (hFab : ∀ t ∈ uIcc a b, IsFredholm (T t))
     (hbij : ∀ t ∈ uIcc a b, t ≠ t₀ → Function.Bijective (T t)) (hT : HasDerivAt T T' t₀)
@@ -303,13 +315,14 @@ theorem detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul {a b : ℝ} 
     refine detLineOrientationTransport_rayOfNeZero_of_mul_neg hTab hFab hv' hva' hvb hga hgb ?_
     rwa [one_mul, ← sign_eq_neg_one_iff]
 
-/-- **Orientation transport across a regular crossing, locally.** Let `T(t₀)` be Fredholm, let `T`
-have derivative `T'` at `t₀` and be continuous near `t₀`, and let the crossing map
-`ker T(t₀) → F ⧸ range T(t₀)`, `v ↦ [T' v]`, be bijective. Then for `a < t₀ < b` close to `t₀` the
-path is continuous and Fredholm on `[a, b]`, `T(a)` and `T(b)` are bijective, and orientation
-transport from `a` to `b` carries the orientation of the determinant line of `T(a)` given by
-bijectivity to `(-1) ^ k` times the orientation of the determinant line of `T(b)` given by
-bijectivity, where `k = dim ker T(t₀)`. -/
+/-- *Orientation transport across a regular crossing, locally.* Let $`T(t_0)` be Fredholm, let
+{lean}`T` have derivative {lean}`T'` at {lean}`t₀` and be continuous near {lean}`t₀`, and let the
+crossing map $`\ker T(t_0) \to F / \operatorname{range} T(t_0)`, $`v \mapsto [T' v]`, be bijective.
+Then for $`a < t_0 < b` close to {lean}`t₀` the path is continuous and Fredholm on $`[a, b]`,
+$`T(a)` and $`T(b)` are bijective, and orientation transport from $`a` to $`b` carries the
+orientation of the determinant line of $`T(a)` given by bijectivity to $`(-1)^k` times the
+orientation of the determinant line of $`T(b)` given by bijectivity, where $`k = \dim \ker T(t_0)`.
+-/
 theorem exists_detLineOrientationTransport_rayOfNeZero_eq_neg_one_pow_smul
     (hF : IsFredholm (T t₀)) (hT : HasDerivAt T T' t₀) (hc : ∀ᶠ t in 𝓝 t₀, ContinuousAt T t)
     (hΓ : Function.Bijective

@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Green.Examples.CurveArea.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed area of a plane curve
 
-For a plane curve `γ = x + i y : ℝ → ℂ` on `[a, b]`, its **signed area** is the boundary integral
-`½ ∫ₐᵇ (x y' - y x')` (`TauCeti.signedArea`), the circulation of the area form
-`(x dy - y dx) / 2` along `γ` (`TauCeti.signedArea_eq_integral_circulationFun`). For a circle
-traversed once counterclockwise, from any initial angle, it is the area of the disc
-(`TauCeti.signedArea_circleMap`).
+For a plane curve $`\gamma = x + i y : \mathbb{R} \to \mathbb{C}` on $`[a, b]`, its *signed area* is
+the boundary integral $`\tfrac{1}{2} \int_a^b (x y' - y x')` ({forward}`TauCeti.signedArea`), the
+circulation of the area form $`(x \, dy - y \, dx) / 2` along $`\gamma`
+({forward}`TauCeti.signedArea_eq_integral_circulationFun`). For a circle traversed once
+counterclockwise, from any initial angle, it is the area of the disc
+({forward}`TauCeti.signedArea_circleMap`).
 
 The area–energy inequality bounding the signed area of a closed curve by its energy is in
-`TauCeti.Analysis.Fourier.AreaEnergy`.
+{module -checked}`TauCeti.Analysis.Fourier.AreaEnergy`.
 
 ## Main definitions
 
-* `TauCeti.signedArea`: the signed area `½ ∫ (x y' - y x')` of a plane curve on an interval.
+* {forward}`TauCeti.signedArea`: the signed area $`\tfrac{1}{2} \int (x y' - y x')` of a plane curve
+  on an interval.
 -/
 
 public section
@@ -33,13 +38,14 @@ namespace TauCeti
 
 variable {a b : ℝ}
 
-/-- The **signed area** `½ ∫ₐᵇ (x y' - y x')` of the plane curve `γ = x + i y` on `[a, b]`,
-computed from its velocity `deriv γ`. For an absolutely continuous curve any almost-everywhere
-derivative may be used in place of `deriv γ` (`TauCeti.signedArea_eq_of_ae_hasDerivAt`). -/
+/-- The *signed area* $`\tfrac{1}{2} \int_a^b (x y' - y x')` of the plane curve $`\gamma = x + i y`
+on $`[a, b]`, computed from its velocity {lean}`deriv γ`. For an absolutely continuous curve any
+almost-everywhere derivative may be used in place of {lean}`deriv γ`
+({forward}`TauCeti.signedArea_eq_of_ae_hasDerivAt`). -/
 noncomputable def signedArea (γ : ℝ → ℂ) (a b : ℝ) : ℝ :=
   (∫ t in a..b, ((γ t).re * (deriv γ t).im - (γ t).im * (deriv γ t).re)) / 2
 
-/-- The defining formula of `TauCeti.signedArea`. -/
+/-- The defining formula of {name}`TauCeti.signedArea`. -/
 theorem signedArea_def (γ : ℝ → ℂ) (a b : ℝ) :
     signedArea γ a b =
       (∫ t in a..b, ((γ t).re * (deriv γ t).im - (γ t).im * (deriv γ t).re)) / 2 :=
@@ -68,8 +74,9 @@ theorem signedArea_eq_of_ae_hasDerivAt {γ γ' : ℝ → ℂ}
   filter_upwards [hγ'] with t ht hmem
   rw [(ht hmem).deriv]
 
-/-- The signed area is the circulation along `γ` of the area form `(x dy - y dx) / 2`, whose
-coefficients are `TauCeti.Green.Examples.areaP` and `TauCeti.Green.Examples.areaQ`. -/
+/-- The signed area is the circulation along {lean}`γ` of the area form $`(x \, dy - y \, dx) / 2`,
+whose coefficients are {name}`TauCeti.Green.Examples.areaP` and
+{name}`TauCeti.Green.Examples.areaQ`. -/
 theorem signedArea_eq_integral_circulationFun (γ : ℝ → ℂ) (a b : ℝ) :
     signedArea γ a b =
       ∫ t in a..b, Green.circulationFun Green.Examples.areaP Green.Examples.areaQ γ t := by
@@ -79,8 +86,8 @@ theorem signedArea_eq_integral_circulationFun (γ : ℝ → ℂ) (a b : ℝ) :
   simp only [Green.circulationFun, Green.Examples.areaP_apply, Green.Examples.areaQ_apply]
   ring
 
-/-- A circle of radius `R`, traversed once counterclockwise from any initial angle `θ`, has signed
-area `π R²`. -/
+/-- A circle of radius {lean}`R`, traversed once counterclockwise from any initial angle {lean}`θ`,
+has signed area $`\pi R^2`. -/
 @[simp]
 theorem signedArea_circleMap (c : ℂ) (R θ : ℝ) :
     signedArea (circleMap c R) θ (θ + 2 * π) = π * R ^ 2 := by

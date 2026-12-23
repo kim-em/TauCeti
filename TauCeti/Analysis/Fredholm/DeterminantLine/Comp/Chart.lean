@@ -13,52 +13,62 @@ import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
 import TauCeti.RingTheory.PicardGroup.Contraction
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of Fredholm determinant lines in kernel charts
 
-For linear maps `f` and `g` with finite-dimensional kernels and cokernels, the kernel–cokernel
-sequence `0 → ker f → ker (g ∘ f) → ker g → coker f → coker (g ∘ f) → coker g → 0` gives the
-canonical composition law `det (g ∘ f) ≃ det f ⊗ det g` of determinant lines
-(`LinearMap.detLineCompEquiv`). This file compares it with the kernel charts through which the
-determinant lines of a continuous family of Fredholm operators are compared and oriented
-(`ContinuousLinearMap.detLineChartEquiv`). The consequence for continuous families of operators
-and for orientation transport is in `TauCeti.Analysis.Fredholm.DeterminantLine.Comp.Family`.
+For linear maps $`f` and $`g` with finite-dimensional kernels and cokernels, the kernel–cokernel
+sequence
+$`0 \to \ker f \to \ker(g \circ f) \to \ker g \to \operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to 0`
+gives the canonical composition law $`\det (g \circ f) \simeq \det f \otimes \det g` of determinant
+lines ({name}`LinearMap.detLineCompEquiv`). This file compares it with the kernel charts through
+which the determinant lines of a continuous family of Fredholm operators are compared and oriented
+({name}`ContinuousLinearMap.detLineChartEquiv`). The consequence for continuous families of
+operators and for orientation transport is in
+{module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.Comp.Family`.
 
-**The composite chart.** Kernel charts `(D₁, q₁)` of `f : E → F` and `(D₂, q₂)` of `g : F → P`,
-with `D₁ : Λ₁ → F`, `q₁ : E × Λ₁ → G₁`, `D₂ : Λ₂ → P` and `q₂ : F × Λ₂ → G₂`, give the kernel chart
-of `g ∘ f` with stabilizer `(l₁, l₂) ↦ g (D₁ l₁) + D₂ l₂` and coordinate
-`(x, (l₁, l₂)) ↦ (q₁ (x, l₁), q₂ (f x + D₁ l₁, l₂))` (`ContinuousLinearMap.compKerCoord`,
-`ContinuousLinearMap.IsInvertible.prod_coprod_compKerCoord`): `(x, l₁, l₂)` lies in the stabilized
-kernel of `g ∘ f` exactly when `(f x + D₁ l₁, l₂)` lies in that of `g`, and the stabilized kernel of
-`f` is the kernel of this map.
+*The composite chart.* Kernel charts $`(D_1, q_1)` of $`f : E \to F` and $`(D_2, q_2)` of
+$`g : F \to P`, with $`D_1 : \Lambda_1 \to F`, $`q_1 : E \times \Lambda_1 \to G_1`,
+$`D_2 : \Lambda_2 \to P` and $`q_2 : F \times \Lambda_2 \to G_2`, give the kernel chart of
+$`g \circ f` with stabilizer $`(l_1, l_2) \mapsto g(D_1(l_1)) + D_2(l_2)` and coordinate
+$`(x, (l_1, l_2)) \mapsto (q_1(x, l_1), q_2(f(x) + D_1(l_1), l_2))`
+({name}`ContinuousLinearMap.compKerCoord`,
+{name}`ContinuousLinearMap.IsInvertible.prod_coprod_compKerCoord`): $`(x, l_1, l_2)` lies in the
+stabilized kernel of $`g \circ f` exactly when $`(f x + D_1 l_1, l_2)` lies in that of $`g`, and the
+stabilized kernel of $`f` is the kernel of this map.
 
-**The composition law in the composite chart.** In the composite chart, the element
-`(detLineCompEquiv f g).symm (v ⊗ w)` of the determinant line of `g ∘ f` is read as the product of
-the readings of `v` and `w` (`TauCeti.detLineTensorDualProdEquiv`), up to a sign
-(`ContinuousLinearMap.detLineChartEquiv_detLineCompEquiv_symm`). Its proof evaluates the three
-stabilization isomorphisms and the composition law on exterior products of families adapted to all
-four exact sequences at once. Write `r` and `t` for the ranks of the maps `ker (g ∘ f) → ker g` and
-`coker f → coker (g ∘ f)` of the kernel–cokernel sequence. Normalized by
-`(-1) ^ (dim coker f * r + t * dim coker g)`, the composition law is read in the composite chart as
-the product of the readings times `(-1) ^ (dim Λ₁ * (dim G₂ + dim Λ₂))`
-(`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`), a sign depending only on the
-charts. The normalization is needed because `r`, `t` and the cokernel dimensions jump along a
+*The composition law in the composite chart.* In the composite chart, the element
+$`\operatorname{detLineCompEquiv}(f, g)^{-1}(v \otimes w)` of the determinant line of $`g \circ f`
+is read as the product of the readings of $`v` and $`w`
+({name}`TauCeti.detLineTensorDualProdEquiv`), up to a sign
+({forward}`ContinuousLinearMap.detLineChartEquiv_detLineCompEquiv_symm`). Its proof evaluates the
+three stabilization isomorphisms and the composition law on exterior products of families adapted to
+all four exact sequences at once. Write $`r` and $`t` for the ranks of the maps
+$`\ker (g \circ f) \to \ker g` and $`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f)` of
+the kernel–cokernel sequence. Normalized by
+$`(-1)^{\dim \operatorname{coker}(f) \cdot r + t \cdot \dim \operatorname{coker}(g)}`, the
+composition law is read in the composite chart as the product of the readings times
+$`(-1)^{\dim \Lambda_1 \cdot (\dim G_2 + \dim \Lambda_2)}`
+({forward}`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`), a sign depending only on
+the charts. The normalization is needed because $`r`, $`t` and the cokernel dimensions jump along a
 family of operators.
 
 ## Main results
 
-* `ContinuousLinearMap.detLineChartEquiv_detLineCompEquiv_symm`: the composite chart reads the
-  composition law as the product of the readings, up to sign.
-* `ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`: after normalization the sign
-  depends only on the charts.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_detLineCompEquiv_symm`: the composite chart reads
+  the composition law as the product of the readings, up to sign.
+* {forward}`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`: after normalization the
+  sign depends only on the charts.
 
 ## References
 
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368 (stabilizations, and the
   continuity of the composition isomorphisms of determinant lines).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -79,12 +89,18 @@ variable {𝕜 E F P Λ₁ Λ₂ : Type*} [Ring 𝕜] [AddCommGroup E] [Module �
 /-! ### Adapted families -/
 
 variable (f D₁ g D₂) in
-/-- Families adapted to both stabilizations and to the kernel–cokernel sequence of `g ∘ f`.
-The families `v` in `ker (g ∘ f)`, `w` in `ker g` and `x` in `coker f` each have linearly
-independent images under the next map. The parameters `zw` and `zx` represent the classes
-of `w` and `x` in `coker f`. The stabilized kernel vectors `v₁` and `v₂` have independent
-parameter projections, and the parameters `z₂` have independent classes in `coker g`.
-The families `ew` and `e₂` give lifts through `f.coprod D₁`. -/
+/-- Families adapted to both stabilizations and to the kernel–cokernel sequence of $`g \circ f`. The
+families $`v` in $`\ker (g \circ f)`, $`w` in $`\ker g` and
+{name (full := ContinuousLinearMap.CompData.x)}`x` in $`\operatorname{coker}(f)` each have linearly
+independent images under the next map. The parameters
+{name (full := ContinuousLinearMap.CompData.zw)}`zw` and
+{name (full := ContinuousLinearMap.CompData.zx)}`zx` represent the classes of $`w` and
+{name (full := ContinuousLinearMap.CompData.x)}`x` in $`\operatorname{coker}(f)`. The stabilized
+kernel vectors {name (full := ContinuousLinearMap.CompData.v₁)}`v₁` and
+{name (full := ContinuousLinearMap.CompData.v₂)}`v₂` have independent parameter projections, and the
+parameters {name (full := ContinuousLinearMap.CompData.z₂)}`z₂` have independent classes in
+$`\operatorname{coker}(g)`. The families {name (full := ContinuousLinearMap.CompData.ew)}`ew` and
+{name (full := ContinuousLinearMap.CompData.e₂)}`e₂` give lifts through {lean}`f.coprod D₁`. -/
 private structure CompData where
   v : Fin (finrank 𝕜 (LinearMap.range ((f : E →ₗ[𝕜] F).kerCompToKer (g : F →ₗ[𝕜] P)))) →
     LinearMap.ker ((g : F →ₗ[𝕜] P) ∘ₗ (f : E →ₗ[𝕜] F))
@@ -109,7 +125,7 @@ private structure CompData where
   hew : ∀ i, f (ew i) + D₁ (zw i) = (w i : F)
   he₂ : ∀ j, f (e₂ j).1 + D₁ (e₂ j).2 = (v₂ j : F × Λ₂).1
 
-/-- Surjective stabilizations admit adapted families. A block indexed by the `finrank` of a
+/-- Surjective stabilizations admit adapted families. A block indexed by the {name}`finrank` of a
 module of infinite rank is empty. -/
 private theorem nonempty_compData (hf : Function.Surjective (f.coprod D₁))
     (hg : Function.Surjective (g.coprod D₂)) : Nonempty (CompData f D₁ g D₂) := by
@@ -160,8 +176,8 @@ attribute [local instance] finiteDimensional_ker_coprod
 
 /-! ### The stabilized kernel of the composite -/
 
-/-- The stabilized kernel vectors of `f` placed in the stabilized kernel of `g ∘ f`, with zero
-`Λ₂`-parameter. -/
+/-- The stabilized kernel vectors of {lean}`f` placed in the stabilized kernel of $`g \circ f`, with
+zero {lean}`Λ₂`-parameter. -/
 private def CompData.ι₁ (d : CompData f D₁ g D₂) (i : Fin (finrank 𝕜 (parameterProj f D₁).range)) :
     ((g ∘L f).coprod ((g ∘L D₁).coprod D₂)).ker :=
   ⟨((d.v₁ i : E × Λ₁).1, ((d.v₁ i : E × Λ₁).2, 0)), mem_ker_coprod_comp_iff.2 (by
@@ -169,7 +185,8 @@ private def CompData.ι₁ (d : CompData f D₁ g D₂) (i : Fin (finrank 𝕜 (
     rw [coe_coe, coprod_apply] at h
     rw [h, map_zero, map_zero, add_zero])⟩
 
-/-- Lifts of the vectors `w` of `ker g` to the stabilized kernel of `g ∘ f`. -/
+/-- Lifts of the vectors {name (full := ContinuousLinearMap.CompData.w)}`w` of $`\ker g` to the
+stabilized kernel of $`g \circ f`. -/
 private def CompData.σw (d : CompData f D₁ g D₂)
     (i : Fin (finrank 𝕜 (LinearMap.range ((f : E →ₗ[𝕜] F).kerToCoker (g : F →ₗ[𝕜] P))))) :
     ((g ∘L f).coprod ((g ∘L D₁).coprod D₂)).ker :=
@@ -177,7 +194,8 @@ private def CompData.σw (d : CompData f D₁ g D₂)
     rw [d.hew i, map_zero, add_zero]
     exact LinearMap.mem_ker.1 (d.w i).property)⟩
 
-/-- Lifts of the stabilized kernel vectors `v₂` of `g` to the stabilized kernel of `g ∘ f`. -/
+/-- Lifts of the stabilized kernel vectors {name (full := ContinuousLinearMap.CompData.v₂)}`v₂` of
+{lean}`g` to the stabilized kernel of $`g \circ f`. -/
 private def CompData.σv₂ (d : CompData f D₁ g D₂)
     (j : Fin (finrank 𝕜 (parameterProj g D₂).range)) :
     ((g ∘L f).coprod ((g ∘L D₁).coprod D₂)).ker :=
@@ -186,21 +204,21 @@ private def CompData.σv₂ (d : CompData f D₁ g D₂)
     rw [coe_coe, coprod_apply] at h
     rw [d.he₂ j, h])⟩
 
-/-- The classes in `coker (g ∘ f)` of the stabilizing directions `D₂ ∘ z₂`; their images in
-`coker g` are linearly independent. -/
+/-- The classes in $`\operatorname{coker}(g \circ f)` of the stabilizing directions
+$`D_2 \circ z_2`; their images in $`\operatorname{coker}(g)` are linearly independent. -/
 private def CompData.y (d : CompData f D₁ g D₂) (j : Fin (finrank 𝕜 (P ⧸ g.range))) :
     P ⧸ LinearMap.range ((g : F →ₗ[𝕜] P) ∘ₗ (f : E →ₗ[𝕜] F)) :=
   Submodule.Quotient.mk (D₂ (d.z₂ j))
 
-/-- The lifts `σv₂` of the stabilized kernel vectors of `g` have parameters `(e₂ j).2` and
-`p₂ (v₂ j)`. -/
+/-- The lifts {name (full := ContinuousLinearMap.CompData.σv₂)}`σv₂` of the stabilized kernel
+vectors of {lean}`g` have parameters the second component of $`e_2(j)` and $`p_2(v_2(j))`. -/
 private def CompData.lift₂ (d : CompData f D₁ g D₂)
     (j : Fin (finrank 𝕜 (parameterProj g D₂).range)) : Λ₁ × Λ₂ :=
   ((d.e₂ j).2, parameterProj g D₂ (d.v₂ j))
 
 variable [FiniteDimensional 𝕜 f.ker] in
 /-- The five blocks of the composite stabilized kernel in chart order. The first two
-come from the stabilized kernel of `f`, the last three lift that of `g`. -/
+come from the stabilized kernel of {lean}`f`, the last three lift that of {lean}`g`. -/
 private noncomputable def CompData.stabilizedVectors (d : CompData f D₁ g D₂) :=
   Fin.append
     (Fin.append (kerCoprodHom (g ∘L f) ((g ∘L D₁).coprod D₂) ∘
@@ -211,7 +229,8 @@ private noncomputable def CompData.stabilizedVectors (d : CompData f D₁ g D₂
 
 /-! ### Linear independence of the adapted families -/
 
-/-- The images of `v` in `ker g` followed by `w` are linearly independent. -/
+/-- The images of {name (full := ContinuousLinearMap.CompData.v)}`v` in $`\ker g` followed by
+{name (full := ContinuousLinearMap.CompData.w)}`w` are linearly independent. -/
 private theorem CompData.linearIndependent_kerCompToKer_append (d : CompData f D₁ g D₂) :
     LinearIndependent 𝕜
       (Fin.append ((f : E →ₗ[𝕜] F).kerCompToKer (g : F →ₗ[𝕜] P) ∘ d.v) d.w) :=
@@ -219,7 +238,8 @@ private theorem CompData.linearIndependent_kerCompToKer_append (d : CompData f D
     (fun _ ↦ ((f : E →ₗ[𝕜] F).exact_kerCompToKer_kerToCoker
       (g : F →ₗ[𝕜] P)).apply_apply_eq_zero _) d.li_w
 
-/-- The classes of `w` in `coker f` followed by `x` are linearly independent. -/
+/-- The classes of {name (full := ContinuousLinearMap.CompData.w)}`w` in $`\operatorname{coker}(f)`
+followed by {name (full := ContinuousLinearMap.CompData.x)}`x` are linearly independent. -/
 private theorem CompData.linearIndependent_kerToCoker_append (d : CompData f D₁ g D₂) :
     LinearIndependent 𝕜
       (Fin.append ((f : E →ₗ[𝕜] F).kerToCoker (g : F →ₗ[𝕜] P) ∘ d.w) d.x) :=
@@ -228,14 +248,18 @@ private theorem CompData.linearIndependent_kerToCoker_append (d : CompData f D�
     (fun _ ↦ ((f : E →ₗ[𝕜] F).exact_kerToCoker_cokerToCokerComp
       (g : F →ₗ[𝕜] P)).apply_apply_eq_zero _) d.li_x
 
-/-- The classes `y` in `coker (g ∘ f)` map to the classes of `D₂ ∘ z₂` in `coker g`. -/
+/-- The classes {name (full := ContinuousLinearMap.CompData.y)}`y` in
+$`\operatorname{coker}(g \circ f)` map to the classes of $`D_2 \circ z_2` in
+$`\operatorname{coker}(g)`. -/
 private theorem CompData.factor_comp_y (d : CompData f D₁ g D₂) :
     ⇑(Submodule.factor (LinearMap.range_comp_le_range (f : E →ₗ[𝕜] F) (g : F →ₗ[𝕜] P))) ∘ d.y =
       parameterToCoker g D₂ ∘ d.z₂ := by
   funext j
   simp [CompData.y, parameterToCoker_apply]
 
-/-- The images of `x` in `coker (g ∘ f)` followed by `y` are linearly independent. -/
+/-- The images of {name (full := ContinuousLinearMap.CompData.x)}`x` in
+$`\operatorname{coker}(g \circ f)` followed by {name (full := ContinuousLinearMap.CompData.y)}`y`
+are linearly independent. -/
 private theorem CompData.linearIndependent_cokerToCokerComp_append (d : CompData f D₁ g D₂) :
     LinearIndependent 𝕜
       (Fin.append ((f : E →ₗ[𝕜] F).cokerToCokerComp (g : F →ₗ[𝕜] P) ∘ d.x) d.y) :=
@@ -245,7 +269,7 @@ private theorem CompData.linearIndependent_cokerToCokerComp_append (d : CompData
       (g : F →ₗ[𝕜] P)).apply_apply_eq_zero _) (by rw [d.factor_comp_y]; exact d.li_z₂)
 
 variable [FiniteDimensional 𝕜 f.ker] in
-/-- The adapted family in the stabilized kernel of `f` is linearly independent. -/
+/-- The adapted family in the stabilized kernel of {lean}`f` is linearly independent. -/
 private theorem CompData.linearIndependent_κ₁ (d : CompData f D₁ g D₂) :
     LinearIndependent 𝕜 (Fin.append (kerCoprodHom f D₁ ∘ Module.finBasis 𝕜 f.ker) d.v₁) :=
   ((Module.finBasis 𝕜 f.ker).linearIndependent.map' _
@@ -253,7 +277,7 @@ private theorem CompData.linearIndependent_κ₁ (d : CompData f D₁ g D₂) :
     (parameterProj f D₁ : (f.coprod D₁).ker →ₗ[𝕜] Λ₁)
     (fun _ ↦ (exact_kerCoprodHom_parameterProj f D₁).apply_apply_eq_zero _) d.li_v₁
 
-/-- The adapted family in the stabilized kernel of `g` is linearly independent. -/
+/-- The adapted family in the stabilized kernel of {lean}`g` is linearly independent. -/
 private theorem CompData.linearIndependent_κ₂ (d : CompData f D₁ g D₂) :
     LinearIndependent 𝕜 (Fin.append (Fin.append (kerCoprodHom g D₂ ∘
       (f : E →ₗ[𝕜] F).kerCompToKer (g : F →ₗ[𝕜] P) ∘ d.v) (kerCoprodHom g D₂ ∘ d.w)) d.v₂) := by
@@ -268,9 +292,13 @@ section Stabilization
 /-! ### The stabilization isomorphisms of the factors -/
 
 variable [FiniteDimensional 𝕜 Λ₁] [FiniteDimensional 𝕜 f.ker] in
-/-- The normalized stabilization isomorphism of `f` on the exterior product of a basis `u` of
-`ker f`, completed by `v₁`, tensored with `φ₁`: the parameters `p₁ ∘ v₁`, `zw`, `zx` evaluate
-`φ₁`, and the classes of `zw` and `zx` in `coker f` are `δ`, on which `ψ` is normalized. -/
+/-- The normalized stabilization isomorphism of {lean}`f` on the exterior product of a basis $`u` of
+$`\ker f`, completed by {name (full := ContinuousLinearMap.CompData.v₁)}`v₁`, tensored with
+{lean}`φ₁`: the parameters $`p_1 \circ v_1`, {name (full := ContinuousLinearMap.CompData.zw)}`zw`,
+{name (full := ContinuousLinearMap.CompData.zx)}`zx` evaluate {lean}`φ₁`, and the classes of
+{name (full := ContinuousLinearMap.CompData.zw)}`zw` and
+{name (full := ContinuousLinearMap.CompData.zx)}`zx` in $`\operatorname{coker}(f)` are {lean}`δ`, on
+which {lean}`ψ` is normalized. -/
 private theorem stab_left (d : CompData f D₁ g D₂) (hf : Function.Surjective (f.coprod D₁))
     {κ₁ : TauCeti.detLine 𝕜 (f.coprod D₁).ker}
     (hκ₁ : (κ₁ : ExteriorAlgebra 𝕜 (f.coprod D₁).ker) = ExteriorAlgebra.ιMulti 𝕜 _
@@ -307,9 +335,13 @@ private theorem stab_left (d : CompData f D₁ g D₂) (hf : Function.Surjective
       hκ₁ hc₁' φ₁ hξ, smul_smul]
 
 variable [FiniteDimensional 𝕜 Λ₂] [FiniteDimensional 𝕜 g.ker] in
-/-- The normalized stabilization isomorphism of `g` on the exterior product of the images of `v`
-and `w` in `ker g`, completed by `v₂`, tensored with `φ₂`: the parameters `p₂ ∘ v₂` and `z₂`
-evaluate `φ₂`, and `χ` is normalized on the classes of `z₂` in `coker g`. -/
+/-- The normalized stabilization isomorphism of {lean}`g` on the exterior product of the images of
+{name (full := ContinuousLinearMap.CompData.v)}`v` and
+{name (full := ContinuousLinearMap.CompData.w)}`w` in $`\ker g`, completed by
+{name (full := ContinuousLinearMap.CompData.v₂)}`v₂`, tensored with {lean}`φ₂`: the parameters
+$`p_2 \circ v_2` and {name (full := ContinuousLinearMap.CompData.z₂)}`z₂` evaluate {lean}`φ₂`, and
+{lean}`χ` is normalized on the classes of {name (full := ContinuousLinearMap.CompData.z₂)}`z₂` in
+$`\operatorname{coker}(g)`. -/
 private theorem stab_right (d : CompData f D₁ g D₂) (hg : Function.Surjective (g.coprod D₂))
     {κ₂ : TauCeti.detLine 𝕜 (g.coprod D₂).ker}
     (hκ₂ : (κ₂ : ExteriorAlgebra 𝕜 (g.coprod D₂).ker) = ExteriorAlgebra.ιMulti 𝕜 _
@@ -341,8 +373,9 @@ private theorem stab_right (d : CompData f D₁ g D₂) (hg : Function.Surjectiv
 /-! ### Reordering the exterior products of the composite -/
 
 variable [FiniteDimensional 𝕜 f.ker] in
-/-- The exterior product `β` of the stabilized kernel of `g ∘ f` lists `ι₁` before the vectors
-`(v, 0)`; the four-term formula lists the kernel of `g ∘ f` first, which costs `(-1) ^ (r m₁)`. -/
+/-- The exterior product {lean}`β` of the stabilized kernel of $`g \circ f` lists
+{name (full := ContinuousLinearMap.CompData.ι₁)}`ι₁` before the vectors $`(v, 0)`; the four-term
+formula lists the kernel of $`g \circ f` first, which costs $`(-1)^{r m_1}`. -/
 private theorem coe_neg_one_pow_smul_stabilizedKer_comp (d : CompData f D₁ g D₂)
     {β : TauCeti.detLine 𝕜 ((g ∘L f).coprod ((g ∘L D₁).coprod D₂)).ker}
     (hβ : (β : ExteriorAlgebra 𝕜 ((g ∘L f).coprod ((g ∘L D₁).coprod D₂)).ker) =
@@ -377,8 +410,9 @@ private theorem coe_neg_one_pow_smul_stabilizedKer_comp (d : CompData f D₁ g D
     ((g ∘L D₁).coprod D₂) ∘ d.v) (v := d.ι₁), mul_smul_comm,
     Nat.mul_comm (finrank 𝕜 (parameterProj f D₁).range)]
 
-/-- The parameters `γ` of the composite list those of `σv₂` before `(zx, 0)`; the four-term formula
-lists the parameters of the stabilized kernel first, which costs `(-1) ^ (t m₂)`. -/
+/-- The parameters {lean}`γ` of the composite list those of
+{name (full := ContinuousLinearMap.CompData.σv₂)}`σv₂` before $`(\mathit{zx}, 0)`; the four-term
+formula lists the parameters of the stabilized kernel first, which costs $`(-1)^{t m_2}`. -/
 private theorem coe_neg_one_pow_smul_parameters_comp (d : CompData f D₁ g D₂)
     {γ : TauCeti.detLine 𝕜 (Λ₁ × Λ₂)} (hγ : (γ : ExteriorAlgebra 𝕜 (Λ₁ × Λ₂)) =
       ExteriorAlgebra.ιMulti 𝕜 _ (Fin.append
@@ -414,8 +448,9 @@ private theorem coe_neg_one_pow_smul_parameters_comp (d : CompData f D₁ g D₂
   rw [ExteriorAlgebra.ιMulti_mul_ιMulti_mul_eq_neg_one_pow_smul (u := d.lift₂), mul_smul_comm,
     mul_smul_comm]
 
-/-- The classes in `coker (g ∘ f)` of the parameters `(zx, 0)` and `(0, z₂)` are those listed in
-`ε`, so a functional normalized on `ε` is normalized on them. -/
+/-- The classes in $`\operatorname{coker}(g \circ f)` of the parameters $`(\mathit{zx}, 0)` and
+$`(0, z_2)` are those listed in {lean}`ε`, so a functional normalized on {lean}`ε` is normalized on
+them. -/
 private theorem apply_ιMulti_parameterToCoker_comp (d : CompData f D₁ g D₂)
     (hd : finrank 𝕜 (P ⧸ (g ∘L f).range) =
       finrank 𝕜 (LinearMap.range ((f : E →ₗ[𝕜] F).cokerToCokerComp (g : F →ₗ[𝕜] P))) +
@@ -453,9 +488,11 @@ private theorem apply_ιMulti_parameterToCoker_comp (d : CompData f D₁ g D₂)
 
 variable [FiniteDimensional 𝕜 Λ₁] [FiniteDimensional 𝕜 Λ₂]
 
-/-- The parameters of the composite stabilization: the exterior product `c₁` of the parameters
-`p₁ ∘ v₁`, `zw`, `zx` of `f`, the exterior product `c₂` of the parameters `p₂ ∘ v₂`, `z₂` of `g`,
-and their product, which lists the parameters of `g ∘ f`, lifting those of `g`. -/
+/-- The parameters of the composite stabilization: the exterior product $`c_1` of the parameters
+$`p_1 \circ v_1`, {name (full := ContinuousLinearMap.CompData.zw)}`zw`,
+{name (full := ContinuousLinearMap.CompData.zx)}`zx` of {lean}`f`, the exterior product $`c_2` of
+the parameters $`p_2 \circ v_2`, {name (full := ContinuousLinearMap.CompData.z₂)}`z₂` of {lean}`g`,
+and their product, which lists the parameters of $`g \circ f`, lifting those of {lean}`g`. -/
 private theorem CompData.exists_parameters (d : CompData f D₁ g D₂)
     (hl₁ : finrank 𝕜 Λ₁ = finrank 𝕜 (parameterProj f D₁).range +
       (finrank 𝕜 (LinearMap.range ((f : E →ₗ[𝕜] F).kerToCoker (g : F →ₗ[𝕜] P))) +
@@ -485,11 +522,17 @@ private theorem CompData.exists_parameters (d : CompData f D₁ g D₂)
       TauCeti.ExteriorAlgebra.ιMulti_comp_cast]
 
 variable [FiniteDimensional 𝕜 f.ker] in
-/-- The normalized stabilization isomorphism of `g ∘ f` on the exterior product `β` of the vectors
-`(u, 0)`, `ι₁`, `(v, 0)`, `σw` and `σv₂` of its stabilized kernel, tensored with `φ`. Listing the
-kernel of `g ∘ f` first exchanges `ι₁` with `v`, and listing the classes in `coker (g ∘ f)` last
-exchanges the parameters of `σv₂` with those of `zx`; these cost the signs `(-1) ^ (r m₁)` and
-`(-1) ^ (t m₂)`. -/
+/-- The normalized stabilization isomorphism of $`g \circ f` on the exterior product {lean}`β` of
+the vectors $`(u, 0)`, {name (full := ContinuousLinearMap.CompData.ι₁)}`ι₁`, $`(v, 0)`,
+{name (full := ContinuousLinearMap.CompData.σw)}`σw` and
+{name (full := ContinuousLinearMap.CompData.σv₂)}`σv₂` of its stabilized kernel, tensored with
+{lean}`φ`. Listing the kernel of $`g \circ f` first exchanges
+{name (full := ContinuousLinearMap.CompData.ι₁)}`ι₁` with
+{name (full := ContinuousLinearMap.CompData.v)}`v`, and listing the classes in
+$`\operatorname{coker}(g \circ f)` last exchanges the parameters of
+{name (full := ContinuousLinearMap.CompData.σv₂)}`σv₂` with those of
+{name (full := ContinuousLinearMap.CompData.zx)}`zx`; these cost the signs $`(-1)^{r m_1}` and
+$`(-1)^{t m_2}`. -/
 private theorem stab_comp (d : CompData f D₁ g D₂)
     (hh : Function.Surjective ((g ∘L f).coprod ((g ∘L D₁).coprod D₂)))
     [FiniteDimensional 𝕜 (g ∘L f).ker]
@@ -551,10 +594,11 @@ private theorem stab_comp (d : CompData f D₁ g D₂)
 
 variable [FiniteDimensional 𝕜 f.ker] [FiniteDimensional 𝕜 g.ker]
   [FiniteDimensional 𝕜 (F ⧸ f.range)] [FiniteDimensional 𝕜 (P ⧸ g.range)] in
-/-- Choose adapted families with exterior products `κ₁`, `κ₂` and `β` for the stabilized
-kernels of `f`, `g` and `g ∘ f`. Stabilizing `β` tensored with the product of `φ₁` and `φ₂`
-corresponds under the composition law to the product of the normalized stabilizations of
-`κ₁ ⊗ φ₁` and `κ₂ ⊗ φ₂`, up to sign. -/
+/-- Choose adapted families with exterior products $`\kappa_1`, $`\kappa_2` and $`\beta` for the
+stabilized kernels of {lean}`f`, {lean}`g` and $`g \circ f`. Stabilizing $`\beta` tensored with the
+product of $`\varphi_1` and $`\varphi_2` corresponds under the composition law to the product of the
+normalized stabilizations of $`\kappa_1 \otimes \varphi_1` and $`\kappa_2 \otimes \varphi_2`, up to
+sign. -/
 private theorem exists_comp_stab (d : CompData f D₁ g D₂) (hf : Function.Surjective (f.coprod D₁))
     (hg : Function.Surjective (g.coprod D₂))
     (hh : Function.Surjective ((g ∘L f).coprod ((g ∘L D₁).coprod D₂)))
@@ -635,8 +679,10 @@ end Stabilization
 
 /-! ### Reading the exterior products in the composite coordinate -/
 
-/-- The second components of the coordinates of the last three blocks `(v, 0)`, `σw`, `σv₂` of the
-stabilized kernel of `g ∘ f` are the coordinates under `q₂` of the vectors listed in `κ₂`. -/
+/-- The second components of the coordinates of the last three blocks $`(v, 0)`,
+{name (full := ContinuousLinearMap.CompData.σw)}`σw`,
+{name (full := ContinuousLinearMap.CompData.σv₂)}`σv₂` of the stabilized kernel of $`g \circ f` are
+the coordinates under {lean}`q₂` of the vectors listed in {lean}`κ₂`. -/
 private theorem snd_detLineCongr_compKerCoord (d : CompData f D₁ g D₂)
     (h₁ : ((f.coprod D₁).prod q₁).IsInvertible)
     (h₂ : ((g.coprod D₂).prod q₂).IsInvertible) {κ₂ : TauCeti.detLine 𝕜 (g.coprod D₂).ker}
@@ -676,11 +722,14 @@ private theorem snd_detLineCongr_compKerCoord (d : CompData f D₁ g D₂)
     ← ExteriorAlgebra.ιMulti_mul_ιMulti, hb₃, hb₄, hb₅, mul_assoc]
 
 variable [FiniteDimensional 𝕜 f.ker] in
-/-- **The composite coordinate splits the stabilized kernel.** The coordinate
-`ContinuousLinearMap.compKerCoord f D₁ q₁ q₂` sends the exterior product `β` of the vectors
-`(u, 0)`, `ι₁`, `(v, 0)`, `σw`, `σv₂` of the stabilized kernel of `g ∘ f` to the product of the
-images of `κ₁` under `q₁` and of `κ₂` under `q₂`: the first two blocks are `(q₁ (u, 0), 0)` and
-`(q₁ v₁, 0)`, and the second components of the last three blocks are the images of `κ₂`. -/
+/-- *The composite coordinate splits the stabilized kernel.* The coordinate
+{lean}`ContinuousLinearMap.compKerCoord f D₁ q₁ q₂` sends the exterior product {lean}`β` of the
+vectors $`(u, 0)`, {name (full := ContinuousLinearMap.CompData.ι₁)}`ι₁`, $`(v, 0)`,
+{name (full := ContinuousLinearMap.CompData.σw)}`σw`,
+{name (full := ContinuousLinearMap.CompData.σv₂)}`σv₂` of the stabilized kernel of $`g \circ f` to
+the product of the images of {lean}`κ₁` under {lean}`q₁` and of {lean}`κ₂` under {lean}`q₂`: the
+first two blocks are $`(q_1 (u, 0), 0)` and $`(q_1 v_1, 0)`, and the second components of the last
+three blocks are the images of {lean}`κ₂`. -/
 private theorem detLineCongr_compKerCoord (d : CompData f D₁ g D₂) [FiniteDimensional 𝕜 G₁]
     [FiniteDimensional 𝕜 G₂] (h₁ : ((f.coprod D₁).prod q₁).IsInvertible)
     (h₂ : ((g.coprod D₂).prod q₂).IsInvertible) {κ₁ : TauCeti.detLine 𝕜 (f.coprod D₁).ker}
@@ -748,13 +797,15 @@ private theorem detLineCongr_compKerCoord (d : CompData f D₁ g D₂) [FiniteDi
 variable [FiniteDimensional 𝕜 Λ₁] [FiniteDimensional 𝕜 Λ₂] [FiniteDimensional 𝕜 G₁]
   [FiniteDimensional 𝕜 G₂]
 
-/-- **The composite kernel chart reads the composition law.** Let `(D₁, q₁)` be a kernel chart of
-`f` and `(D₂, q₂)` one of `g`, with composite chart `((g ∘ D₁).coprod D₂, compKerCoord f D₁ q₁ q₂)`
-of `g ∘ f` (`ContinuousLinearMap.IsInvertible.prod_coprod_compKerCoord`). The element of the
-determinant line of `g ∘ f` corresponding to `v ⊗ w` under the composition law
-`LinearMap.detLineCompEquiv` is read in the composite chart as the product, under
-`TauCeti.detLineTensorDualProdEquiv`, of the readings of `v` and `w`, up to a sign depending on the
-dimensions of the kernels and cokernels of `f`, `g` and `g ∘ f` and on those of the charts. -/
+/-- *The composite kernel chart reads the composition law.* Let $`(D_1, q_1)` be a kernel chart of
+{lean}`f` and $`(D_2, q_2)` one of {lean}`g`, with composite chart
+{lean}`((g ∘L D₁).coprod D₂, compKerCoord f D₁ q₁ q₂)` of $`g \circ f`
+({name}`ContinuousLinearMap.IsInvertible.prod_coprod_compKerCoord`). The element of the determinant
+line of $`g \circ f` corresponding to $`v \otimes w` under the composition law
+{name}`LinearMap.detLineCompEquiv` is read in the composite chart as the product, under
+{name}`TauCeti.detLineTensorDualProdEquiv`, of the readings of {lean}`v` and {lean}`w`, up to a sign
+depending on the dimensions of the kernels and cokernels of {lean}`f`, {lean}`g` and $`g \circ f`
+and on those of the charts. -/
 theorem detLineChartEquiv_detLineCompEquiv_symm (h₁ : ((f.coprod D₁).prod q₁).IsInvertible)
     (h₂ : ((g.coprod D₂).prod q₂).IsInvertible) [FiniteDimensional 𝕜 f.ker]
     [FiniteDimensional 𝕜 (F ⧸ f.range)] [FiniteDimensional 𝕜 g.ker]
@@ -804,10 +855,11 @@ theorem detLineChartEquiv_detLineCompEquiv_symm (h₁ : ((f.coprod D₁).prod q�
     LinearEquiv.rTensor_tmul, LinearEquiv.rTensor_tmul,
     TauCeti.detLineTensorDualProdEquiv_tmul, detLineCongr_compKerCoord d h₁ h₂ hκ₁ hκ₂ hβ]
 
-/-- The parity count behind `ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`: with
-`b = s + t`, `bh = t + d`, `l₁ = m₁ + b`, `l₂ = m₂ + d` and `G₂ = r + s + m₂`, the sign of the
-composite kernel chart times the normalization `(-1) ^ (b r + t d)` is `(-1) ^ (l₁ (G₂ + l₂))`. The
-two exponents differ by `2 (d m₂ + d² + t m₁ + t d + t² + s t - m₁ m₂ - s m₂)`. -/
+/-- The parity count behind {forward}`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`:
+with $`b = s + t`, {lean}`bh = t + d`, $`l_1 = m_1 + b`, $`l_2 = m_2 + d` and $`G_2 = r + s + m_2`,
+the sign of the composite kernel chart times the normalization $`(-1)^{b r + t d}` is
+$`(-1)^{l_1 (G_2 + l_2)}`. The two exponents differ by
+$`2 (d m_2 + d^2 + t m_1 + t d + t^2 + s t - m_1 m_2 - s m_2)`. -/
 private theorem neg_one_pow_comp_sign {𝕜 : Type*} [Monoid 𝕜] [HasDistribNeg 𝕜]
     {b r s t d bh l₁ l₂ m₁ m₂ G₂ : ℕ} (hb : b = s + t)
     (hbh : bh = t + d) (hl₁ : l₁ = m₁ + b) (hl₂ : l₂ = m₂ + d) (hG : G₂ = r + s + m₂) :
@@ -820,12 +872,14 @@ private theorem neg_one_pow_comp_sign {𝕜 : Type*} [Monoid 𝕜] [HasDistribNe
   congr 1
   ring
 
-/-- **The normalized composition law in a composite kernel chart.** With the sign
-`(-1) ^ (dim coker f * r + t * dim coker g)`, where `r` and `t` are the ranks of the maps
-`ker (g ∘ f) → ker g` and `coker f → coker (g ∘ f)` of the kernel–cokernel sequence of `g ∘ f`, the
-element of the determinant line of `g ∘ f` corresponding to `v ⊗ w` under the composition law is
-read in the composite of kernel charts of `f` and `g` as the product of the readings of `v` and
-`w` times the sign `(-1) ^ (dim Λ₁ * (dim G₂ + dim Λ₂))`, which depends only on the charts. -/
+/-- *The normalized composition law in a composite kernel chart.* With the sign
+$`(-1)^{\dim \operatorname{coker}(f) \cdot r + t \cdot \dim \operatorname{coker}(g)}`, where $`r`
+and $`t` are the ranks of the maps $`\ker (g \circ f) \to \ker g` and
+$`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f)` of the kernel–cokernel sequence of
+$`g \circ f`, the element of the determinant line of $`g \circ f` corresponding to $`v \otimes w`
+under the composition law is read in the composite of kernel charts of {lean}`f` and {lean}`g` as
+the product of the readings of {lean}`v` and {lean}`w` times the sign
+$`(-1)^{\dim \Lambda_1 \cdot (\dim G_2 + \dim \Lambda_2)}`, which depends only on the charts. -/
 theorem detLineChartEquiv_neg_one_pow_smul_comp (h₁ : ((f.coprod D₁).prod q₁).IsInvertible)
     (h₂ : ((g.coprod D₂).prod q₂).IsInvertible) [FiniteDimensional 𝕜 f.ker]
     [FiniteDimensional 𝕜 (F ⧸ f.range)] [FiniteDimensional 𝕜 g.ker]

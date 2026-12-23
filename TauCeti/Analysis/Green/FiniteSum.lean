@@ -12,13 +12,15 @@ import TauCeti.Analysis.Green.Polygonal.Green
 import TauCeti.Analysis.Green.Limit
 import TauCeti.Analysis.Green.Localization
 
+set_option doc.verso true
+
 /-!
 # Green's theorem for finite integer-weighted AC families
 
 The field is localized using every trace and the support of the total winding weight.
 Only the total index must vanish outside the domain: individual indices may cancel.
 Simultaneous polygonal approximation preserves the total index outside the domain. The actual
-polygonal identities pass to the family through boundary and total-weight `L¹` convergence.
+polygonal identities pass to the family through boundary and total-weight $`L^1` convergence.
 -/
 
 public section
@@ -29,9 +31,9 @@ open MeasureTheory Set Filter Function
 
 namespace TauCeti.Green
 
-/-- For globally `C¹` compactly supported fields, the total winding-weighted curl of a finite
+/-- For globally $`C^1` compactly supported fields, the total winding-weighted curl of a finite
 integer-weighted family of closed AC curves is integrable over the plane, and the weighted
-circulation equals its integral over `U`. -/
+circulation equals its integral over {lean}`U`. -/
 private theorem green_ac_winding_sum_of_hasCompactSupport {ι : Type*} {s : Finset ι}
     {γ : ι → ℝ → ℂ} {a b : ι → ℝ} {w : ι → ℤ} {U : Set ℂ} {P Q : ℂ → ℝ}
     (hab : ∀ i ∈ s, a i < b i)

@@ -12,6 +12,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 
+set_option doc.verso true
+
 /-!
 # Planar cells between continuous graphs
 
@@ -32,11 +34,11 @@ open scoped Topology
 
 namespace TauCeti.Green
 
-/-- A closed vertical region between two real graphs over `[a,b]`. -/
+/-- A closed vertical region between two real graphs over $`[a,b]`. -/
 def verticalRegion (a b : ℝ) (lower upper : ℝ → ℝ) : Set ℂ :=
   {z | z.re ∈ Icc a b ∧ z.im ∈ Icc (lower z.re) (upper z.re)}
 
-/-- A closed horizontal region between two real graphs over `[a,b]`. -/
+/-- A closed horizontal region between two real graphs over $`[a,b]`. -/
 def horizontalRegion (a b : ℝ) (lower upper : ℝ → ℝ) : Set ℂ :=
   {z | z.im ∈ Icc a b ∧ z.re ∈ Icc (lower z.im) (upper z.im)}
 

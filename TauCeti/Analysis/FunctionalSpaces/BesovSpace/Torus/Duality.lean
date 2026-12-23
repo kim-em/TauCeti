@@ -17,77 +17,90 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of a periodic Besov space
 
-Let `φ` be a smooth bump function on `EuclideanSpace ℝ d`, with periodic Littlewood–Paley blocks
-`Δₖ` on the torus `𝕋ᵈ = UnitAddTorus d`, and let `p, p'` and `q, q'` be pairs of Hölder conjugate
-exponents in `[1, ∞]`. This file identifies the continuous dual of the periodic Besov space
-`B^s_{p,q}(𝕋ᵈ)` with `B^{-s}_{p',q'}(𝕋ᵈ)`:
+Let $`\varphi` be a smooth bump function on {forward_lean}`EuclideanSpace ℝ d`, with periodic
+Littlewood–Paley blocks $`\Delta_k` on the torus $`\mathbb{T}^d`, i.e.
+{forward_lean}`UnitAddTorus d`, and let $`p, p'` and $`q, q'` be pairs of Hölder conjugate exponents
+in $`[1, \infty]`. This file identifies the continuous dual of the periodic Besov space
+$`B^s_{p,q}(\mathbb{T}^d)` with $`B^{-s}_{p',q'}(\mathbb{T}^d)`:
 
-`(B^s_{p,q}(𝕋ᵈ))^* ≃ B^{-s}_{p',q'}(𝕋ᵈ)` for `1 ≤ p ≤ ∞` and `1 ≤ q < ∞`,
+$`(B^s_{p,q}(\mathbb{T}^d))^* \simeq B^{-s}_{p',q'}(\mathbb{T}^d)` for $`1 \le p \le \infty` and
+$`1 \le q < \infty`,
 
-through the bilinear pairing `⟨u, w⟩ = ∑ₙ u(n) w(-n)` of Fourier coefficients, which for functions
-is the integral `∫ u w` over the torus
-(`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_integral_of_coeff_eq`).
+through the bilinear pairing $`\langle u, w\rangle = \sum_n u(n) w(-n)` of Fourier coefficients,
+which for functions is the integral $`\int u w` over the torus
+({forward}`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_integral_of_coeff_eq`).
 
-The series `∑ₙ u(n) w(-n)` need not converge absolutely, so the pairing is defined blockwise: with
-`Δ⁺ₖ = ∑_{k - L ≤ j < k + L} Δⱼ`, where `L = φ.littlewoodPaleyOverlap φ` is the overlap width of
-the partition,
+The series $`\sum_n u(n) w(-n)` need not converge absolutely, so the pairing is defined blockwise:
+with $`\Delta^+_k = \sum_{k - L \le j < k + L} \Delta_j`, where
+$`L = \operatorname{littlewoodPaleyOverlap}(\varphi, \varphi)` is the overlap width of the
+partition,
 
-`⟨u, w⟩ = ∑ₖ ∫ (Δₖ u) (Δ⁺ₖ w) = ∑ₖ ∑ₙ ψₖ(n) u(n) w(-n)`,
+$`\langle u, w\rangle = \sum_k \int (\Delta_k u)(\Delta^+_k w) = \sum_k \sum_n \psi_k(n) u(n) w(-n)`,
 
-since the pieces `ψⱼ` are even and `Δ⁺ₖ` is the identity on the frequencies of `Δₖ`. Each term is
-bounded by Hölder's inequality in `Lᵖ × L^{p'}`, and after weighting the `k`-th term by
-`2^{ks} 2^{-ks} = 1` the series is bounded by Hölder's inequality in `ℓ^q × ℓ^{q'}` (Mathlib's
-`lp.dualPairing`). For trigonometric polynomials the pairing is the finite sum `∑ₙ u(n) w(-n)`.
+since the pieces $`\psi_j` are even and $`\Delta^+_k` is the identity on the frequencies of
+$`\Delta_k`. Each term is bounded by Hölder's inequality in $`L^p \times L^{p'}`, and after
+weighting the $`k`-th term by $`2^{ks} 2^{-ks} = 1` the series is bounded by Hölder's inequality in
+$`\mathcal{l}^q \times \mathcal{l}^{q'}` (Mathlib's {name}`lp.dualPairing`). For trigonometric
+polynomials the pairing is the finite sum $`\sum_n u(n) w(-n)`.
 
-For `q < ∞` the trigonometric polynomials are dense in `B^s_{p,q}(𝕋ᵈ)`, for every `1 ≤ p ≤ ∞`: the
-smooth truncations `∑_{i < N} ψᵢ u` converge to `u`, because the blocks of the remainder are
-controlled by the blocks `Δᵢ u` with `i ≥ N`, a tail of an `ℓ^q` sequence. The case `p = ∞` is
-included, since every block is a trigonometric polynomial, and so are `p = 1` and `p = ∞` in the
-duality (on `ℝᵈ`, `TauCeti.BesovSpace.strongDualEquiv` needs `1 ≤ p < ∞`, so excludes `p = ∞`).
-Consequently a continuous linear functional `Λ` on `B^s_{p,q}(𝕋ᵈ)` is determined by its values on
-the monomials `eₙ`, and it is the pairing with the formal Fourier series `w(n) = Λ(e₋ₙ)`. That `w`
-lies in `B^{-s}_{p',q'}(𝕋ᵈ)`, with norm at most a constant times `‖Λ‖`, is the norming argument of
-Bahouri–Chemin–Danchin, Proposition 2.76: testing `Λ` on the trigonometric polynomials `ψₖ ĝ` with
-`g ∈ Lᵖ(𝕋ᵈ)` gives `∫ (Δₖ w) g = Λ(ψₖ ĝ)`, and the dual norm of `L^{p'}(𝕋ᵈ)`
-(`MeasureTheory.Lp.toDual`, an isometry for all Hölder conjugate exponents, including `p = 1` and
-`p = ∞`) and of `ℓ^{q'}` turns these values into the bound.
+For $`q < \infty` the trigonometric polynomials are dense in $`B^s_{p,q}(\mathbb{T}^d)`, for every
+$`1 \le p \le \infty`: the smooth truncations $`\sum_{i < N} \psi_i u` converge to $`u`, because the
+blocks of the remainder are controlled by the blocks $`\Delta_i u` with $`i \ge N`, a tail of an
+$`\mathcal{l}^q` sequence. The case $`p = \infty` is included, since every block is a trigonometric
+polynomial, and so are $`p = 1` and $`p = \infty` in the duality (on $`\mathbb{R}^d`,
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.StrongDual")}`TauCeti.BesovSpace.strongDualEquiv`
+needs $`1 \le p < \infty`, so excludes $`p = \infty`). Consequently a continuous linear functional
+$`\Lambda` on $`B^s_{p,q}(\mathbb{T}^d)` is determined by its values on the monomials $`e_n`, and it
+is the pairing with the formal Fourier series $`w(n) = \Lambda(e_{-n})`. That $`w` lies in
+$`B^{-s}_{p',q'}(\mathbb{T}^d)`, with norm at most a constant times $`\|\Lambda\|`, is the norming
+argument of Bahouri–Chemin–Danchin, Proposition 2.76: testing $`\Lambda` on the trigonometric
+polynomials $`\psi_k \hat{g}` with $`g \in L^p(\mathbb{T}^d)` gives
+$`\int (\Delta_k w) g = \Lambda(\psi_k \hat{g})`, and the dual norm of $`L^{p'}(\mathbb{T}^d)`
+({name}`MeasureTheory.Lp.toDual`, an isometry for all Hölder conjugate exponents, including $`p = 1`
+and $`p = \infty`) and of $`\mathcal{l}^{q'}` turns these values into the bound.
 
 The construction of the pairing through the enlarged blocks and the norming argument adapt the
-Euclidean formalization in `TauCeti/Analysis/FunctionalSpaces/BesovSpace/Duality.lean` and
-`TauCeti/Analysis/FunctionalSpaces/BesovSpace/Norming.lean` from tempered distributions on `ℝᵈ` to
-Fourier coefficients on the torus.
+Euclidean formalization in {module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Duality`
+and {module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.Norming` from tempered
+distributions on $`\mathbb{R}^d` to Fourier coefficients on the torus.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.BesovSpace.monomial`: the trigonometric monomial `eₙ` as an element of
-  `B^s_{p,q}(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.BesovSpace.span_monomial_closure_eq_top`: for `q < ∞` the trigonometric
-  polynomials are dense in `B^s_{p,q}(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.BesovSpace.pairing`: the pairing `B^s_{p,q}(𝕋ᵈ) × B^{-s}_{p',q'}(𝕋ᵈ) → ℂ`,
-  a continuous bilinear map, with the series `TauCeti.UnitAddTorus.BesovSpace.hasSum_pairing`, the
-  finite sums `TauCeti.UnitAddTorus.BesovSpace.pairing_eq_sum_of_support_subset` on trigonometric
-  polynomials, the sum `TauCeti.UnitAddTorus.BesovSpace.pairing_eq_tsum_of_summable` of
-  `∑ₙ u(n) w(-n)` whenever that series is summable, the integral
-  `TauCeti.UnitAddTorus.BesovSpace.pairing_eq_integral_of_coeff_eq` for the coefficients of
-  `f, g ∈ L²(𝕋ᵈ)`, and the bound `TauCeti.UnitAddTorus.BesovSpace.exists_norm_pairing_le`, uniform
-  in the exponents.
-* `TauCeti.UnitAddTorus.BesovSpace.strongDualEquiv`: **the duality
-  `B^{-s}_{p',q'}(𝕋ᵈ) ≃ (B^s_{p,q}(𝕋ᵈ))^*`** for `1 ≤ p ≤ ∞` and `1 ≤ q < ∞`. Its inverse sends
-  `Λ` to the coefficients `n ↦ Λ(e₋ₙ)`
-  (`TauCeti.UnitAddTorus.BesovSpace.coeff_strongDualEquiv_symm_apply`) and is bounded uniformly in
-  the exponents (`TauCeti.UnitAddTorus.BesovSpace.exists_norm_strongDualEquiv_symm_apply_le`).
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.monomial`: the trigonometric monomial $`e_n` as an
+  element of $`B^s_{p,q}(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.span_monomial_closure_eq_top`: for $`q < \infty` the
+  trigonometric polynomials are dense in $`B^s_{p,q}(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.pairing`: the pairing
+  $`B^s_{p,q}(\mathbb{T}^d) \times B^{-s}_{p',q'}(\mathbb{T}^d) \to \mathbb{C}`, a continuous
+  bilinear map, with the series {forward}`TauCeti.UnitAddTorus.BesovSpace.hasSum_pairing`, the
+  finite sums {forward}`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_sum_of_support_subset` on
+  trigonometric polynomials, the sum
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_tsum_of_summable` of $`\sum_n u(n) w(-n)`
+  whenever that series is summable, the integral
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_integral_of_coeff_eq` for the coefficients of
+  $`f, g \in L^2(\mathbb{T}^d)`, and the bound
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_pairing_le`, uniform in the exponents.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.strongDualEquiv`: *the duality
+  $`B^{-s}_{p',q'}(\mathbb{T}^d) \simeq (B^s_{p,q}(\mathbb{T}^d))^*`* for $`1 \le p \le \infty` and
+  $`1 \le q < \infty`. Its inverse sends $`\Lambda` to the coefficients $`n \mapsto \Lambda(e_{-n})`
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.coeff_strongDualEquiv_symm_apply`) and is bounded
+  uniformly in the exponents
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_strongDualEquiv_symm_apply_le`).
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Proposition 2.76.
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (periodic distributions and the periodic Besov spaces).
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, Section 2.11.2.
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, Section 2.11.2.
 -/
 
 public section
@@ -114,15 +127,16 @@ attribute [local instance] isProbabilityMeasure_volume
 
 /-! ### The enlarged blocks -/
 
-/-- The sum `Δ⁺ₖ c = ∑_{k - L ≤ j < k + L} Δⱼ c` of the blocks of `c` near `k`, where
-`L = φ.littlewoodPaleyOverlap φ`. -/
+/-- The sum $`\Delta^+_k c = \sum_{k - L \le j < k + L} \Delta_j c` of the blocks of {lean}`c` near
+{lean}`k`, where $`L` (that is, {name}`ContDiffBump.littlewoodPaleyOverlap` of $`\varphi`). -/
 private def enlargedBlockLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ) (c : (d → ℤ) → ℂ) :
     Lp ℂ p (volume : Measure (UnitAddTorus d)) :=
   ∑ j ∈ Finset.Ico (k - φ.littlewoodPaleyOverlap φ) (k + φ.littlewoodPaleyOverlap φ),
     littlewoodPaleyBlockLp φ p j c
 
-/-- **The terms of the pairing.** `∫ (Δₖ a) (Δ⁺ₖ b) = ∑ₙ ψₖ(n) a(n) b(-n)`: the cutoff
-`∑_{k - L ≤ j < k + L} ψⱼ` of `Δ⁺ₖ` is `1` on the support of `ψₖ`, and the pieces are even. -/
+/-- *The terms of the pairing.* $`\int (\Delta_k a)(\Delta^+_k b) = \sum_n \psi_k(n) a(n) b(-n)`:
+the cutoff $`\sum_{k - L \le j < k + L} \psi_j` of $`\Delta^+_k` is $`1` on the support of
+$`\psi_k`, and the pieces are even. -/
 private theorem integral_littlewoodPaleyBlockLp_mul_enlargedBlockLp {p p' : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ p')] (k : ℕ) (a b : (d → ℤ) → ℂ) :
     ∫ x, littlewoodPaleyBlockLp φ p k a x * enlargedBlockLp (φ := φ) p' k b x =
@@ -139,7 +153,7 @@ private theorem integral_littlewoodPaleyBlockLp_mul_enlargedBlockLp {p p' : ℝ�
     inhomogeneousLittlewoodPaley_latticePoint_neg]
   ring
 
-/-- The pieces `ψₖ(n)` sum to `1`, so `∑ₖ ψₖ(n) a = a`. -/
+/-- The pieces $`\psi_k(n)` sum to $`1`, so $`\sum_k \psi_k(n) a = a`. -/
 private theorem hasSum_inhomogeneousLittlewoodPaley_latticePoint_mul (n : d → ℤ) (a : ℂ) :
     HasSum (fun k ↦ (φ.inhomogeneousLittlewoodPaley k (latticePoint n) : ℂ) * a) a := by
   simpa using (Complex.hasSum_ofReal.2
@@ -151,8 +165,8 @@ section EnlargedBlocks
 
 variable {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The weighted enlarged block `2^{ks} Δ⁺ₖ w` is controlled by the weighted blocks of `w` of index
-within `L` of `k`. -/
+/-- The weighted enlarged block $`2^{ks} \Delta^+_k w` is controlled by the weighted blocks of
+{lean}`w` of index within $`L` of {lean}`k`. -/
 private theorem norm_smul_enlargedBlockLp_le (w : BesovSpace φ s p q) (k : ℕ) :
     ‖(((2 : ℝ) ^ (s * k) : ℝ) : ℂ) • enlargedBlockLp (φ := φ) p k w.coeff‖ ≤
       2 ^ (|s| * φ.littlewoodPaleyOverlap φ) * ∑ j ∈ Finset.Ico (k - φ.littlewoodPaleyOverlap φ)
@@ -163,8 +177,8 @@ private theorem norm_smul_enlargedBlockLp_le (w : BesovSpace φ s p q) (k : ℕ)
     (x := fun j ↦ littlewoodPaleyBlockLp φ p j w.coeff) (fun j ↦ (one_mul _).ge) k
     (φ.littlewoodPaleyOverlap φ)
 
-/-- The weighted enlarged blocks `(2^{ks} Δ⁺ₖ w)ₖ` of `w ∈ B^s_{p,q}(𝕋ᵈ)`, an `ℓ^q` sequence of
-`Lᵖ` functions. -/
+/-- The weighted enlarged blocks $`(2^{ks} \Delta^+_k w)_k` of $`w \in B^s_{p,q}(\mathbb{T}^d)`, an
+$`\mathcal{l}^q` sequence of $`L^p` functions. -/
 private def enlargedWeightedBlocks (w : BesovSpace φ s p q) :
     lp (fun _ : ℕ ↦ Lp ℂ p (volume : Measure (UnitAddTorus d))) q :=
   ⟨fun k ↦ (((2 : ℝ) ^ (s * k) : ℝ) : ℂ) • enlargedBlockLp (φ := φ) p k w.coeff,
@@ -200,7 +214,8 @@ private theorem norm_enlargedWeightedBlocks_le [Fact (1 ≤ q)] (w : BesovSpace 
     _ = _ := by ring
 
 variable (φ s p q) in
-/-- `w ↦ (2^{ks} Δ⁺ₖ w)ₖ` as a bounded operator from `B^s_{p,q}(𝕋ᵈ)` to `ℓ^q(Lᵖ)`. -/
+/-- $`w \mapsto (2^{ks} \Delta^+_k w)_k` as a bounded operator from $`B^s_{p,q}(\mathbb{T}^d)` to
+$`\mathcal{l}^q(L^p)`. -/
 private def enlargedWeightedBlocksL [Fact (1 ≤ q)] :
     BesovSpace φ s p q →L[ℂ] lp (fun _ : ℕ ↦ Lp ℂ p (volume : Measure (UnitAddTorus d))) q :=
   LinearMap.mkContinuous
@@ -228,13 +243,15 @@ variable {s : ℝ} {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [
   [p.HolderConjugate p'] [q.HolderConjugate q']
 
 variable (φ s p p' q q') in
-/-- The **duality pairing** `⟨u, w⟩ = ∑ₖ ∫ (Δₖ u) (Δ⁺ₖ w)` of `u ∈ B^s_{p,q}(𝕋ᵈ)` and
-`w ∈ B^{-s}_{p',q'}(𝕋ᵈ)`, for Hölder conjugate pairs `p, p'` and `q, q'`. Here
-`Δ⁺ₖ = ∑_{k - L ≤ j < k + L} Δⱼ`, with `L = φ.littlewoodPaleyOverlap φ`, is the identity on the
-frequencies of `Δₖ`. The pairing is the sum of the series `∑ₖ ∑ₙ ψₖ(n) u(n) w(-n)`
-(`TauCeti.UnitAddTorus.BesovSpace.hasSum_pairing`), which is `∑ₙ u(n) w(-n)` when `u` is a
-trigonometric polynomial (`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_sum_of_support_subset`) and
-whenever that series is summable (`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_tsum_of_summable`).
+/-- The *duality pairing* $`\langle u, w\rangle = \sum_k \int (\Delta_k u)(\Delta^+_k w)` of
+$`u \in B^s_{p,q}(\mathbb{T}^d)` and $`w \in B^{-s}_{p',q'}(\mathbb{T}^d)`, for Hölder conjugate
+pairs $`p, p'` and $`q, q'`. Here $`\Delta^+_k = \sum_{k - L \le j < k + L} \Delta_j`, with
+$`L = \operatorname{littlewoodPaleyOverlap}(\varphi, \varphi)`, is the identity on the frequencies
+of $`\Delta_k`. The pairing is the sum of the series $`\sum_k \sum_n \psi_k(n) u(n) w(-n)`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.hasSum_pairing`), which is $`\sum_n u(n) w(-n)` when $`u`
+is a trigonometric polynomial
+({forward}`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_sum_of_support_subset`) and whenever that
+series is summable ({forward}`TauCeti.UnitAddTorus.BesovSpace.pairing_eq_tsum_of_summable`).
 -/
 def pairing : BesovSpace φ s p q →L[ℂ] BesovSpace φ (-s) p' q' →L[ℂ] ℂ :=
   (lp.dualPairing q q'
@@ -243,8 +260,8 @@ def pairing : BesovSpace φ s p q →L[ℂ] BesovSpace φ (-s) p' q' →L[ℂ] �
     fun _ ↦ le_rfl).bilinearComp
     (weightedBlocksₗᵢ φ s p q).toContinuousLinearMap (enlargedWeightedBlocksL φ (-s) p' q')
 
-/-- The pairing is the `ℓ^q × ℓ^{q'}` pairing of the weighted blocks `(2^{ks} Δₖ u)ₖ` and the
-weighted enlarged blocks `(2^{-ks} Δ⁺ₖ w)ₖ`. -/
+/-- The pairing is the $`\mathcal{l}^q \times \mathcal{l}^{q'}` pairing of the weighted blocks
+$`(2^{ks} \Delta_k u)_k` and the weighted enlarged blocks $`(2^{-ks} \Delta^+_k w)_k`. -/
 private theorem pairing_apply_eq_dualPairing (u : BesovSpace φ s p q)
     (w : BesovSpace φ (-s) p' q') :
     pairing φ s p p' q q' u w =
@@ -255,8 +272,8 @@ private theorem pairing_apply_eq_dualPairing (u : BesovSpace φ s p q)
   rw [pairing, ContinuousLinearMap.bilinearComp_apply, LinearIsometry.coe_toContinuousLinearMap,
     weightedBlocksₗᵢ_apply, enlargedWeightedBlocksL_apply]
 
-/-- The pairing is the sum over `k` of the integrals of the weighted blocks `2^{ks} Δₖ u` against
-the weighted enlarged blocks `2^{-ks} Δ⁺ₖ w`. -/
+/-- The pairing is the sum over $`k` of the integrals of the weighted blocks $`2^{ks} \Delta_k u`
+against the weighted enlarged blocks $`2^{-ks} \Delta^+_k w`. -/
 private theorem pairing_apply_eq_tsum_lpPairing (u : BesovSpace φ s p q)
     (w : BesovSpace φ (-s) p' q') :
     pairing φ s p p' q q' u w = ∑' k, (ContinuousLinearMap.mul ℂ ℂ).lpPairing volume p p'
@@ -265,8 +282,8 @@ private theorem pairing_apply_eq_tsum_lpPairing (u : BesovSpace φ s p q)
   exact lp.dualPairing_apply ..
 
 omit [Fact (1 ≤ q)] [Fact (1 ≤ q')] [q.HolderConjugate q'] in
-/-- The `k`-th term of the pairing is `∑ₙ ψₖ(n) u(n) w(-n)`: the weights `2^{ks}` and `2^{-ks}`
-cancel. -/
+/-- The {lean}`k`-th term of the pairing is $`\sum_n \psi_k(n) u(n) w(-n)`: the weights $`2^{ks}`
+and $`2^{-ks}` cancel. -/
 private theorem lpPairing_weightedBlocks_enlargedWeightedBlocks (u : BesovSpace φ s p q)
     (w : BesovSpace φ (-s) p' q') (k : ℕ) :
     (ContinuousLinearMap.mul ℂ ℂ).lpPairing volume p p' (u.weightedBlocks k)
@@ -280,9 +297,9 @@ private theorem lpPairing_weightedBlocks_enlargedWeightedBlocks (u : BesovSpace 
     ContinuousLinearMap.lpPairing_eq_integral]
   exact integral_littlewoodPaleyBlockLp_mul_enlargedBlockLp k u.coeff w.coeff
 
-/-- **The pairing as a series.** The pairing of `u ∈ B^s_{p,q}(𝕋ᵈ)` and `w ∈ B^{-s}_{p',q'}(𝕋ᵈ)` is
-the sum of the convergent series `∑ₖ ∑ₙ ψₖ(n) u(n) w(-n)`, each inner sum having finitely many
-nonzero terms. -/
+/-- *The pairing as a series.* The pairing of $`u \in B^s_{p,q}(\mathbb{T}^d)` and
+$`w \in B^{-s}_{p',q'}(\mathbb{T}^d)` is the sum of the convergent series
+$`\sum_k \sum_n \psi_k(n) u(n) w(-n)`, each inner sum having finitely many nonzero terms. -/
 theorem hasSum_pairing (u : BesovSpace φ s p q) (w : BesovSpace φ (-s) p' q') :
     HasSum (fun k ↦ ∑' n, (φ.inhomogeneousLittlewoodPaley k (latticePoint n) : ℂ) * u.coeff n *
       w.coeff (-n)) (pairing φ s p p' q q' u w) := by
@@ -293,15 +310,15 @@ theorem hasSum_pairing (u : BesovSpace φ s p q) (w : BesovSpace φ (-s) p' q') 
     (K := ‖(ContinuousLinearMap.mul ℂ ℂ).lpPairing (volume : Measure (UnitAddTorus d)) p p'‖)
     fun _ ↦ le_rfl).summable_of_one.hasSum
 
-/-- The pairing of `u` and `w` is `∑ₖ ∑ₙ ψₖ(n) u(n) w(-n)`. -/
+/-- The pairing of {lean}`u` and {lean}`w` is $`\sum_k \sum_n \psi_k(n) u(n) w(-n)`. -/
 theorem pairing_apply (u : BesovSpace φ s p q) (w : BesovSpace φ (-s) p' q') :
     pairing φ s p p' q q' u w =
       ∑' k, ∑' n, (φ.inhomogeneousLittlewoodPaley k (latticePoint n) : ℂ) * u.coeff n *
         w.coeff (-n) :=
   (hasSum_pairing u w).tsum_eq.symm
 
-/-- **The pairing of a trigonometric polynomial.** If the coefficients of `u` vanish outside a
-finite set `t`, then `⟨u, w⟩ = ∑_{n ∈ t} u(n) w(-n)`. -/
+/-- *The pairing of a trigonometric polynomial.* If the coefficients of {lean}`u` vanish outside a
+finite set {lean}`t`, then $`\langle u, w\rangle = \sum_{n \in t} u(n) w(-n)`. -/
 theorem pairing_eq_sum_of_support_subset {t : Finset (d → ℤ)} {u : BesovSpace φ s p q}
     (hu : Function.support u.coeff ⊆ t) (w : BesovSpace φ (-s) p' q') :
     pairing φ s p p' q q' u w = ∑ n ∈ t, u.coeff n * w.coeff (-n) := by
@@ -316,9 +333,10 @@ theorem pairing_eq_sum_of_support_subset {t : Finset (d → ℤ)} {u : BesovSpac
   simpa only [mul_assoc] using
     hasSum_inhomogeneousLittlewoodPaley_latticePoint_mul n (u.coeff n * w.coeff (-n))
 
-/-- **The pairing as a series of coefficients.** If the series `∑ₙ u(n) w(-n)` is summable, then
-`⟨u, w⟩` is its sum. The partial sums `∑_{k ≤ N} ψₖ(n) = φ(2^{-N} n)` lie in `[0, 1]`, so the
-blockwise series converges to `∑ₙ u(n) w(-n)` by dominated convergence. -/
+/-- *The pairing as a series of coefficients.* If the series $`\sum_n u(n) w(-n)` is summable, then
+$`\langle u, w\rangle` is its sum. The partial sums $`\sum_{k \le N} \psi_k(n) = \varphi(2^{-N} n)`
+lie in $`[0, 1]`, so the blockwise series converges to $`\sum_n u(n) w(-n)` by dominated
+convergence. -/
 theorem pairing_eq_tsum_of_summable {u : BesovSpace φ s p q} {w : BesovSpace φ (-s) p' q'}
     (h : Summable fun n ↦ u.coeff n * w.coeff (-n)) :
     pairing φ s p p' q q' u w = ∑' n, u.coeff n * w.coeff (-n) := by
@@ -339,9 +357,10 @@ theorem pairing_eq_tsum_of_summable {u : BesovSpace φ s p q} {w : BesovSpace φ
       zero_mul]]
   simp only [a, mul_assoc]
 
-/-- **The pairing of square-integrable functions.** If `u` and `w` have the Fourier coefficients
-of `f, g ∈ L²(𝕋ᵈ)`, then `⟨u, w⟩ = ∫ f g`: by Parseval's identity for `star f` and `g`, the
-series `∑ₙ f̂(n) ĝ(-n)` converges to `∫ f g`. -/
+/-- *The pairing of square-integrable functions.* If {lean}`u` and {lean}`w` have the Fourier
+coefficients of $`f, g \in L^2(\mathbb{T}^d)`, then $`\langle u, w\rangle = \int f g`: by Parseval's
+identity for {lean}`star f` and {lean}`g`, the series $`\sum_n \hat{f}(n) \hat{g}(-n)` converges to
+$`\int f g`. -/
 theorem pairing_eq_integral_of_coeff_eq {u : BesovSpace φ s p q} {w : BesovSpace φ (-s) p' q'}
     {f g : Lp ℂ 2 (volume : Measure (UnitAddTorus d))} (hu : u.coeff = mFourierCoeff f)
     (hw : w.coeff = mFourierCoeff g) :
@@ -360,9 +379,9 @@ theorem pairing_eq_integral_of_coeff_eq {u : BesovSpace φ s p q} {w : BesovSpac
   rw [pairing_eq_tsum_of_summable hP'.summable, hP'.tsum_eq]
 
 variable (φ s) in
-/-- **Hölder's inequality for the pairing.** There is `C`, depending only on `φ` and `s`, such that
-`‖⟨u, w⟩‖ ≤ C ‖u‖_{B^s_{p,q}} ‖w‖_{B^{-s}_{p',q'}}` for all Hölder conjugate pairs `p, p'` and
-`q, q'` and all `u` and `w`. -/
+/-- *Hölder's inequality for the pairing.* There is $`C`, depending only on {lean}`φ` and {lean}`s`,
+such that $`\|\langle u, w\rangle\| \le C \|u\|_{B^s_{p,q}} \|w\|_{B^{-s}_{p',q'}}` for all Hölder
+conjugate pairs $`p, p'` and $`q, q'` and all $`u` and $`w`. -/
 theorem exists_norm_pairing_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ q)]
       [Fact (1 ≤ q')] [p.HolderConjugate p'] [q.HolderConjugate q']
@@ -395,8 +414,8 @@ section Density
 variable {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (φ s p q) in
-/-- The **trigonometric monomial** `eₙ`, the formal Fourier series with coefficients
-`Pi.single n 1`, as an element of `B^s_{p,q}(𝕋ᵈ)`. -/
+/-- The *trigonometric monomial* $`e_n`, the formal Fourier series with coefficients
+{lean}`(Pi.single n 1 : (d → ℤ) → ℂ)`, as an element of $`B^s_{p,q}(\mathbb{T}^d)`. -/
 def monomial (n : d → ℤ) : BesovSpace φ s p q :=
   ⟨Pi.single n 1, memBesov_of_finite_support ((Set.finite_singleton n).subset
     Pi.support_single_subset)⟩
@@ -405,8 +424,8 @@ def monomial (n : d → ℤ) : BesovSpace φ s p q :=
 theorem coeff_monomial (n : d → ℤ) : (monomial φ s p q n).coeff = Pi.single n 1 :=
   (rfl)
 
-/-- **Trigonometric polynomials are combinations of monomials.** If the coefficients of `u` vanish
-outside a finite set `t`, then `u = ∑_{n ∈ t} u(n) eₙ`. -/
+/-- *Trigonometric polynomials are combinations of monomials.* If the coefficients of {lean}`u`
+vanish outside a finite set {lean}`t`, then $`u = \sum_{n \in t} u(n) e_n`. -/
 theorem eq_sum_monomial_of_support_subset {t : Finset (d → ℤ)} {u : BesovSpace φ s p q}
     (hu : Function.support u.coeff ⊆ t) : u = ∑ n ∈ t, u.coeff n • monomial φ s p q n := by
   refine ext (funext fun m ↦ ?_)
@@ -417,8 +436,9 @@ theorem eq_sum_monomial_of_support_subset {t : Finset (d → ℤ)} {u : BesovSpa
   · rfl
   · exact Function.notMem_support.1 fun h ↦ hm (hu h)
 
-/-- The block `Δⱼ (ψₖ c)` vanishes unless `k` lies in the window `j - L ≤ k < j + L`, for the
-overlap width `L = φ.littlewoodPaleyOverlap φ`. -/
+/-- The block $`\Delta_j(\psi_k c)` vanishes unless {lean}`k` lies in the window
+$`j - L \le k < j + L`, for the overlap width $`L` (that is,
+{name}`ContDiffBump.littlewoodPaleyOverlap` of $`\varphi`). -/
 private theorem littlewoodPaleyBlockLp_mul_eq_zero {j k : ℕ}
     (hk : k ∉ Finset.Ico (j - φ.littlewoodPaleyOverlap φ) (j + φ.littlewoodPaleyOverlap φ))
     (c : (d → ℤ) → ℂ) :
@@ -430,7 +450,8 @@ private theorem littlewoodPaleyBlockLp_mul_eq_zero {j k : ℕ}
     φ.inhomogeneousLittlewoodPaley_mul_eq_zero_of_notMem_Ico hk, Complex.ofReal_zero, zero_mul]
 
 variable (φ) in
-/-- The coefficients `(∑_{i < N} ψᵢ(n)) c(n)` of the smooth truncation `S_N c = ∑_{i < N} ψᵢ c`. -/
+/-- The coefficients $`(\sum_{i < N} \psi_i(n)) c(n)` of the smooth truncation
+$`S_N c = \sum_{i < N} \psi_i c`. -/
 private def truncationCoeff (N : ℕ) (c : (d → ℤ) → ℂ) : (d → ℤ) → ℂ :=
   fun n ↦ (∑ i ∈ Finset.range N, (φ.inhomogeneousLittlewoodPaley i (latticePoint n) : ℂ)) * c n
 
@@ -448,7 +469,7 @@ private theorem finite_support_truncationCoeff (N : ℕ) (c : (d → ℤ) → �
       zero_mul]
 
 variable (φ) in
-/-- The **smooth truncation** `S_N u = ∑_{i < N} ψᵢ u` of `u ∈ B^s_{p,q}(𝕋ᵈ)`. -/
+/-- The *smooth truncation* $`S_N u = \sum_{i < N} \psi_i u` of $`u \in B^s_{p,q}(\mathbb{T}^d)`. -/
 private def truncation (N : ℕ) (u : BesovSpace φ s p q) : BesovSpace φ s p q :=
   ⟨truncationCoeff φ N u.coeff, memBesov_of_finite_support (finite_support_truncationCoeff N _)⟩
 
@@ -456,8 +477,8 @@ private theorem coeff_truncation (N : ℕ) (u : BesovSpace φ s p q) :
     (truncation φ N u).coeff = truncationCoeff φ N u.coeff :=
   (rfl)
 
-/-- The blocks of the remainder `u - S_N u` are the finite sums
-`Δₖ (u - S_N u) = ∑_{k - L ≤ i < k + L, N ≤ i} Δₖ (ψᵢ u)`. -/
+/-- The blocks of the remainder $`u - S_N u` are the finite sums
+$`\Delta_k(u - S_N u) = \sum_{k - L \le i < k + L,\ N \le i} \Delta_k(\psi_i u)`. -/
 private theorem littlewoodPaleyBlockLp_sub_truncation (k N : ℕ) (u : BesovSpace φ s p q) :
     littlewoodPaleyBlockLp φ p k (u - truncation φ N u).coeff =
       ∑ i ∈ Finset.Ico (k - φ.littlewoodPaleyOverlap φ) (k + φ.littlewoodPaleyOverlap φ),
@@ -482,9 +503,10 @@ private theorem littlewoodPaleyBlockLp_sub_truncation (k N : ℕ) (u : BesovSpac
   linear_combination h
 
 variable (φ s p) in
-/-- The remainder `u - S_N u` of the smooth truncation is controlled by the weighted blocks of `u`
-of index at least `N`: there is `K`, depending only on `φ`, `s` and `p`, with
-`‖u - S_N u‖ ≤ K ‖b‖_{ℓ^q}`, where `bᵢ = 2^{is} ‖Δᵢ u‖_p` for `i ≥ N` and `bᵢ = 0` for `i < N`. -/
+/-- The remainder $`u - S_N u` of the smooth truncation is controlled by the weighted blocks of $`u`
+of index at least $`N`: there is $`K`, depending only on {lean}`φ`, {lean}`s` and {lean}`p`, with
+$`\|u - S_N u\| \le K \|b\|_{\mathcal{l}^q}`, where $`b_i = 2^{is} \|\Delta_i u\|_p` for $`i \ge N`
+and $`b_i = 0` for $`i < N`. -/
 private theorem exists_norm_sub_truncation_le :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {q : ℝ≥0∞} [Fact (1 ≤ q)] (u : BesovSpace φ s p q) (N : ℕ),
       ‖u - truncation φ N u‖ ≤ K * ‖lp.toNorm u.weightedBlocks -
@@ -513,9 +535,9 @@ private theorem exists_norm_sub_truncation_le :
     rw [hb]
     split_ifs <;> simp
 
-/-- **Density of the trigonometric polynomials.** For `q < ∞` and every `1 ≤ p ≤ ∞`, the
-trigonometric monomials span a dense subspace of `B^s_{p,q}(𝕋ᵈ)`: the smooth truncations
-`∑_{i < N} ψᵢ u` converge to `u`. -/
+/-- *Density of the trigonometric polynomials.* For $`q < \infty` and every $`1 \le p \le \infty`,
+the trigonometric monomials span a dense subspace of $`B^s_{p,q}(\mathbb{T}^d)`: the smooth
+truncations $`\sum_{i < N} \psi_i u` converge to $`u`. -/
 theorem span_monomial_closure_eq_top [Fact (1 ≤ q)] (hq : q ≠ ∞) :
     (Submodule.span ℂ (Set.range (monomial φ s p q))).topologicalClosure = ⊤ := by
   obtain ⟨K, -, hK⟩ := exists_norm_sub_truncation_le φ s p
@@ -538,7 +560,8 @@ theorem span_monomial_closure_eq_top [Fact (1 ≤ q)] (hq : q ≠ ∞) :
     exact Submodule.sum_mem _ fun n _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨n, rfl⟩)
 
 variable (φ s q) in
-/-- The trigonometric polynomial `ψₖ ĝ`, with coefficients `ψₖ(n) ĝ(n)`, of `g ∈ Lᵖ(𝕋ᵈ)`. -/
+/-- The trigonometric polynomial $`\psi_k \hat{g}`, with coefficients $`\psi_k(n) \hat{g}(n)`, of
+$`g \in L^p(\mathbb{T}^d)`. -/
 private def blockOf (k : ℕ) (g : Lp ℂ p (volume : Measure (UnitAddTorus d))) : BesovSpace φ s p q :=
   ⟨fun n ↦ (φ.inhomogeneousLittlewoodPaley k (latticePoint n) : ℂ) * mFourierCoeff g n,
     memBesov_of_finite_support <| (finite_setOf_norm_latticePoint_le (ι := d)
@@ -574,14 +597,14 @@ section Dual
 variable {s : ℝ} {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ q)] [Fact (1 ≤ q')]
   [p.HolderConjugate p'] [q.HolderConjugate q']
 
-/-- The pairing of the monomial `eₙ` with `w` is the coefficient `w(-n)`. -/
+/-- The pairing of the monomial $`e_n` with {lean}`w` is the coefficient $`w(-n)`. -/
 @[simp]
 theorem pairing_monomial_left (n : d → ℤ) (w : BesovSpace φ (-s) p' q') :
     pairing φ s p p' q q' (monomial φ s p q n) w = w.coeff (-n) := by
   rw [pairing_eq_sum_of_support_subset (t := {n}) (by simp)]
   simp
 
-/-- The pairing of `u` with the monomial `eₙ` is the coefficient `u(-n)`. -/
+/-- The pairing of {lean}`u` with the monomial $`e_n` is the coefficient $`u(-n)`. -/
 @[simp]
 theorem pairing_monomial_right (u : BesovSpace φ s p q) (n : d → ℤ) :
     pairing φ s p p' q q' u (monomial φ (-s) p' q' n) = u.coeff (-n) := by
@@ -595,8 +618,9 @@ theorem pairing_monomial_right (u : BesovSpace φ s p q) (n : d → ℤ) :
   simp_rw [h]
   exact hasSum_inhomogeneousLittlewoodPaley_latticePoint_mul (-n) (u.coeff (-n))
 
-/-- On a trigonometric polynomial, a continuous linear functional is determined by its values on
-the monomials: `Λ u = ∑_{n ∈ t} u(n) Λ(eₙ)` when the coefficients of `u` vanish outside `t`. -/
+/-- On a trigonometric polynomial, a continuous linear functional is determined by its values on the
+monomials: $`\Lambda u = \sum_{n \in t} u(n) \Lambda(e_n)` when the coefficients of {lean}`u` vanish
+outside {lean}`t`. -/
 private theorem apply_eq_sum_of_support_subset
     (Λ : StrongDual ℂ (BesovSpace φ s p q)) {t : Finset (d → ℤ)} {u : BesovSpace φ s p q}
     (hu : Function.support u.coeff ⊆ t) :
@@ -605,9 +629,10 @@ private theorem apply_eq_sum_of_support_subset
   simp only [map_sum, map_smul, smul_eq_mul]
 
 variable (φ s) in
-/-- **Sums of the trigonometric polynomials `ψₖ ĝₖ`.** There is `K ≥ 0`, depending only on `φ` and
-`s`, such that `‖∑_{k ∈ t} ψₖ ĝₖ‖_{B^s_{p,q}} ≤ K ‖w‖_{ℓ^q}` whenever `2^{ks} ‖gₖ‖_p ≤ wₖ` for
-`k ∈ t`. -/
+/-- *Sums of the trigonometric polynomials $`\psi_k \hat{g}_k`.* There is $`K \ge 0`, depending only
+on {lean}`φ` and {lean}`s`, such that
+$`\|\sum_{k \in t} \psi_k \hat{g}_k\|_{B^s_{p,q}} \le K \|w\|_{\ell^q}` whenever
+$`2^{ks} \|g_k\|_p \le w_k` for $`k \in t`. -/
 private theorem exists_norm_sum_blockOf_le :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (t : Finset ℕ)
       (g : ℕ → Lp ℂ p (volume : Measure (UnitAddTorus d))) (w : lp (fun _ : ℕ ↦ ℝ) q),
@@ -640,8 +665,9 @@ private theorem exists_norm_sum_blockOf_le :
     · exact (hw k hkt).trans (Real.le_norm_self _)
     · simp
 
-/-- **Testing a functional on the blocks.** For the coefficients `e(n) = Λ(e₋ₙ)` of a functional
-`Λ` on `B^s_{p,q}(𝕋ᵈ)` and `g ∈ Lᵖ(𝕋ᵈ)`, `∫ (Δₖ e) g = Λ(ψₖ ĝ)`. -/
+/-- *Testing a functional on the blocks.* For the coefficients $`e(n) = \Lambda(e_{-n})` of a
+functional {lean}`Λ` on $`B^s_{p,q}(\mathbb{T}^d)` and $`g \in L^p(\mathbb{T}^d)`,
+$`\int (\Delta_k e) g = \Lambda(\psi_k \hat{g})`. -/
 private theorem toDual_littlewoodPaleyBlockLp_apply (Λ : StrongDual ℂ (BesovSpace φ s p q))
     (k : ℕ) (g : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
     Lp.toDual ℂ volume p' p
@@ -661,9 +687,9 @@ private theorem toDual_littlewoodPaleyBlockLp_apply (Λ : StrongDual ℂ (BesovS
     neg_neg]
   ring
 
-/-- **Assembling the blocks.** If there are `zₖ` with `2^{-ks} ‖Δₖ e‖_{p'} ≤ 2 ‖zₖ‖` whose finite
-pairings with `ℓ^q` satisfy `‖∑_{k ∈ t} cₖ zₖ‖ ≤ B ‖c‖_q`, then `e ∈ B^{-s}_{p',q'}(𝕋ᵈ)` with norm
-at most `2 B`. -/
+/-- *Assembling the blocks.* If there are $`z_k` with $`2^{-ks} \|\Delta_k e\|_{p'} \le 2 \|z_k\|`
+whose finite pairings with $`\mathcal{l}^q` satisfy $`\|\sum_{k \in t} c_k z_k\| \le B \|c\|_q`,
+then $`e \in B^{-s}_{p',q'}(\mathbb{T}^d)` with norm at most $`2 B`. -/
 private theorem exists_memBesov_and_norm_le_of_forall {e : (d → ℤ) → ℂ} {B : ℝ} (hB : 0 ≤ B)
     (z : ℕ → ℂ)
     (hz : ∀ k : ℕ, (2 : ℝ) ^ (-s * k) * ‖littlewoodPaleyBlockLp φ p' k e‖ ≤ 2 * ‖z k‖)
@@ -677,9 +703,11 @@ private theorem exists_memBesov_and_norm_le_of_forall {e : (d → ℤ) → ℂ} 
   exact congrArg norm (lp.ext (funext fun k ↦ by
     rw [lp.coe_toNorm, norm_weightedBlocks_apply]; rfl))
 
-/-- **Pairing the tested values with `ℓ^q`.** Under the bound of `exists_norm_sum_blockOf_le` with
-constant `K`, for functions `gₖ` with `‖gₖ‖_p ≤ 1` the values `zₖ = 2^{-ks} ∫ (Δₖ e) gₖ` satisfy
-`‖∑_{k ∈ t} cₖ zₖ‖ ≤ ‖Λ‖ K ‖c‖_q`: the sum is `Λ` applied to `∑_{k ∈ t} ψₖ (cₖ 2^{-ks} gₖ)^`. -/
+/-- *Pairing the tested values with $`\mathcal{l}^q`.* Under the bound of
+{name}`exists_norm_sum_blockOf_le` with constant {lean}`K`, for functions $`g_k` with
+$`\|g_k\|_p \le 1` the values $`z_k = 2^{-ks} \int (\Delta_k e) g_k` satisfy
+$`\|\sum_{k \in t} c_k z_k\| \le \|\Lambda\| K \|c\|_q`: the sum is {lean}`Λ` applied to
+$`\sum_{k \in t} \psi_k \widehat{(c_k 2^{-ks} g_k)}`. -/
 private theorem norm_sum_mul_toDual_apply_le {K : ℝ}
     (hKt : ∀ (t : Finset ℕ) (g : ℕ → Lp ℂ p (volume : Measure (UnitAddTorus d)))
       (w : lp (fun _ : ℕ ↦ ℝ) q), (∀ k ∈ t, 2 ^ (s * k) * ‖g k‖ ≤ w k) →
@@ -709,10 +737,11 @@ private theorem norm_sum_mul_toDual_apply_le {K : ℝ}
     _ = ‖Λ‖ * K * ‖c‖ := by rw [lp.norm_toNorm, mul_assoc]
 
 variable (φ s) in
-/-- **Functionals are given by coefficients in `B^{-s}_{p',q'}(𝕋ᵈ)`.** There is `C`, depending only
-on `φ` and `s`, such that for all Hölder conjugate pairs `p, p'` and `q, q'` and every continuous
-linear functional `Λ` on `B^s_{p,q}(𝕋ᵈ)`, the coefficients `n ↦ Λ(e₋ₙ)` lie in
-`B^{-s}_{p',q'}(𝕋ᵈ)` with norm at most `C ‖Λ‖`. -/
+/-- *Functionals are given by coefficients in $`B^{-s}_{p',q'}(\mathbb{T}^d)`.* There is $`C`,
+depending only on {lean}`φ` and {lean}`s`, such that for all Hölder conjugate pairs $`p, p'` and
+$`q, q'` and every continuous linear functional $`\Lambda` on $`B^s_{p,q}(\mathbb{T}^d)`, the
+coefficients $`n \mapsto \Lambda(e_{-n})` lie in $`B^{-s}_{p',q'}(\mathbb{T}^d)` with norm at most
+$`C \|\Lambda\|`. -/
 private theorem exists_memBesov_apply_monomial_neg_and_norm_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ q)]
       [Fact (1 ≤ q')] [p.HolderConjugate p'] [q.HolderConjugate q']
@@ -744,14 +773,14 @@ private theorem exists_memBesov_apply_monomial_neg_and_norm_le :
     (norm_sum_mul_toDual_apply_le (fun t g w ↦ hKt t g w) Λ g hg1)
   exact ⟨h, hn.trans_eq (by ring)⟩
 
-/-- The coefficients `n ↦ Λ(e₋ₙ)` of a functional `Λ` on `B^s_{p,q}(𝕋ᵈ)` lie in
-`B^{-s}_{p',q'}(𝕋ᵈ)`. -/
+/-- The coefficients $`n \mapsto \Lambda(e_{-n})` of a functional {lean}`Λ` on
+$`B^s_{p,q}(\mathbb{T}^d)` lie in $`B^{-s}_{p',q'}(\mathbb{T}^d)`. -/
 private theorem memBesov_apply_monomial_neg (Λ : StrongDual ℂ (BesovSpace φ s p q)) :
     MemBesov φ (-s) p' q' (fun n ↦ Λ (monomial φ s p q (-n))) :=
   ((exists_memBesov_apply_monomial_neg_and_norm_le φ s).choose_spec.2 Λ).fst
 
 variable (φ s p p' q q') in
-/-- `Λ ↦ (n ↦ Λ(e₋ₙ))`, the inverse of the duality, as a linear map. -/
+/-- $`\Lambda \mapsto (n \mapsto \Lambda(e_{-n}))`, the inverse of the duality, as a linear map. -/
 private def ofStrongDual : StrongDual ℂ (BesovSpace φ s p q) →ₗ[ℂ] BesovSpace φ (-s) p' q' where
   toFun Λ := ⟨fun n ↦ Λ (monomial φ s p q (-n)), memBesov_apply_monomial_neg Λ⟩
   map_add' _ _ := ext (funext fun _ ↦ by simp)
@@ -774,11 +803,12 @@ private theorem norm_pairing_flip_apply_le (w : BesovSpace φ (-s) p' q') :
   exact (hC u w).trans_eq (by ring)
 
 variable (φ s p p' q q') in
-/-- **The duality `(B^s_{p,q}(𝕋ᵈ))^* ≃ B^{-s}_{p',q'}(𝕋ᵈ)`**, for Hölder conjugate pairs `p, p'`
-and `q, q'` with `1 ≤ p ≤ ∞` and `1 ≤ q < ∞`: `w ∈ B^{-s}_{p',q'}(𝕋ᵈ)` acts on `B^s_{p,q}(𝕋ᵈ)` by
-the pairing `u ↦ ⟨u, w⟩` (`TauCeti.UnitAddTorus.BesovSpace.strongDualEquiv_apply`), and the inverse
-sends a functional `Λ` to the coefficients `n ↦ Λ(e₋ₙ)`
-(`TauCeti.UnitAddTorus.BesovSpace.coeff_strongDualEquiv_symm_apply`). -/
+/-- *The duality $`(B^s_{p,q}(\mathbb{T}^d))^* \simeq B^{-s}_{p',q'}(\mathbb{T}^d)`*, for Hölder
+conjugate pairs $`p, p'` and $`q, q'` with $`1 \le p \le \infty` and $`1 \le q < \infty`:
+$`w \in B^{-s}_{p',q'}(\mathbb{T}^d)` acts on $`B^s_{p,q}(\mathbb{T}^d)` by the pairing
+$`u \mapsto \langle u, w\rangle` ({forward}`TauCeti.UnitAddTorus.BesovSpace.strongDualEquiv_apply`),
+and the inverse sends a functional $`\Lambda` to the coefficients $`n \mapsto \Lambda(e_{-n})`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.coeff_strongDualEquiv_symm_apply`). -/
 def strongDualEquiv (hq : q ≠ ∞) :
     BesovSpace φ (-s) p' q' ≃L[ℂ] StrongDual ℂ (BesovSpace φ s p q) :=
   LinearEquiv.toContinuousLinearEquivOfBounds
@@ -809,10 +839,10 @@ theorem coeff_strongDualEquiv_symm_apply (hq : q ≠ ∞) (Λ : StrongDual ℂ (
   (rfl)
 
 variable (φ s) in
-/-- **The inverse of the duality is bounded uniformly in the exponents.** There is `C`, depending
-only on `φ` and `s`, such that the element of `B^{-s}_{p',q'}(𝕋ᵈ)` representing a functional `Λ`
-on `B^s_{p,q}(𝕋ᵈ)` has norm at most `C ‖Λ‖`, for all Hölder conjugate pairs `p, p'` and `q, q'`
-with `q < ∞`. -/
+/-- *The inverse of the duality is bounded uniformly in the exponents.* There is $`C`, depending
+only on {lean}`φ` and {lean}`s`, such that the element of $`B^{-s}_{p',q'}(\mathbb{T}^d)`
+representing a functional $`\Lambda` on $`B^s_{p,q}(\mathbb{T}^d)` has norm at most
+$`C \|\Lambda\|`, for all Hölder conjugate pairs $`p, p'` and $`q, q'` with $`q < \infty`. -/
 theorem exists_norm_strongDualEquiv_symm_apply_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ q)]
       [Fact (1 ≤ q')] [p.HolderConjugate p'] [q.HolderConjugate q'] (hq : q ≠ ∞)

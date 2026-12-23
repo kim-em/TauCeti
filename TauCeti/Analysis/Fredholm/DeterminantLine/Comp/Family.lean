@@ -8,29 +8,34 @@ module
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Comp.Chart
 public import TauCeti.LinearAlgebra.TensorProduct.Separation
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composition law of Fredholm determinant lines along families
 
-The composition law `det (g ∘ f) ≃ det f ⊗ det g` of determinant lines
-(`LinearMap.detLineCompEquiv`) is read in the composite of kernel charts of `f` and `g` as the
-product of the readings, up to a sign which, after the normalization
-`(-1) ^ (dim coker f * r + t * dim coker g)`, depends only on the charts
-(`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`). Here `r` and `t` are the ranks of
-the maps `ker (g ∘ f) → ker g` and `coker f → coker (g ∘ f)` of the kernel–cokernel sequence of
-`g ∘ f`. This file deduces that, over `ℝ`, the normalized composition law carries continuous
-orientations of the determinant lines of two composable continuous families of Fredholm operators
-to a continuous orientation of the determinant lines of their composite
-(`TauCeti.IsDetLineCoherentOn.clm_comp`). The composite chart moves with the operators; near each
-parameter it is a positive multiple of the chart with the data frozen
-(`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`). Consequently orientation transport
-along a composite of paths of Fredholm operators is the composite of the transports
-(`TauCeti.detLineOrientationTransport_clm_comp`).
+The composition law $`\det (g \circ f) \simeq \det f \otimes \det g` of determinant lines
+({name}`LinearMap.detLineCompEquiv`) is read in the composite of kernel charts of $`f` and $`g` as
+the product of the readings, up to a sign which, after the normalization
+$`(-1)^{\dim \operatorname{coker} f \cdot r + t \cdot \dim \operatorname{coker} g}`, depends only on
+the charts ({name}`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`). Here $`r` and $`t`
+are the ranks of the maps $`\ker (g \circ f) \to \ker g` and
+$`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f)` of the kernel–cokernel sequence of
+$`g \circ f`. This file deduces that, over $`\mathbb{R}`, the normalized composition law carries
+continuous orientations of the determinant lines of two composable continuous families of Fredholm
+operators to a continuous orientation of the determinant lines of their composite
+({forward}`TauCeti.IsDetLineCoherentOn.clm_comp`). The composite chart moves with the operators;
+near each parameter it is a positive multiple of the chart with the data frozen
+({name}`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`). Consequently orientation
+transport along a composite of paths of Fredholm operators is the composite of the transports
+({forward}`TauCeti.detLineOrientationTransport_clm_comp`).
 
 ## Main results
 
-* `TauCeti.IsDetLineCoherentOn.clm_comp`: normalized composites of coherent families are coherent.
-* `TauCeti.detLineOrientationTransport_clm_comp`: orientation transport commutes with the
+* {forward}`TauCeti.IsDetLineCoherentOn.clm_comp`: normalized composites of coherent families are
+  coherent.
+* {forward}`TauCeti.detLineOrientationTransport_clm_comp`: orientation transport commutes with the
   composition law.
 
 ## References
@@ -61,11 +66,12 @@ variable {v : ∀ x, (f x : E →ₗ[ℝ] F).detLine} {w : ∀ x, (g x : F →�
   {u : ∀ x, ((g x).comp (f x) : E →ₗ[ℝ] P).detLine}
 
 omit [CompleteSpace F] in
-/-- The step of `TauCeti.IsDetLineCoherentOn.clm_comp` at one parameter: if kernel charts of `f` and
-`g` valid at `x₀` read `v x` and `w x`, for `x ∈ s` near `x₀`, as nonnegative multiples of their
-readings at `x₀`, then the normalized composite family is coherent within `s` at `x₀`. The composite
-chart moves with `g x` and `f x`; near `x₀` it is a positive multiple of the chart frozen at `x₀`
-(`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`). -/
+/-- The step of {forward}`TauCeti.IsDetLineCoherentOn.clm_comp` at one parameter: if kernel charts
+of {lean}`f` and {lean}`g` valid at {lean}`x₀` read $`v(x)` and $`w(x)`, for $`x \in s` near
+{lean}`x₀`, as nonnegative multiples of their readings at {lean}`x₀`, then the normalized composite
+family is coherent within {lean}`s` at {lean}`x₀`. The composite chart moves with $`g(x)` and
+$`f(x)`; near {lean}`x₀` it is a positive multiple of the chart frozen at {lean}`x₀`
+({name}`ContinuousLinearMap.eventually_detLineChartEquiv_eq_smul`). -/
 private theorem isDetLineCoherentWithinAt_clm_comp {Λ₁ G₁ Λ₂ G₂ : Type*} [NormedAddCommGroup Λ₁]
     [NormedSpace ℝ Λ₁] [FiniteDimensional ℝ Λ₁] [NormedAddCommGroup G₁] [NormedSpace ℝ G₁]
     [FiniteDimensional ℝ G₁] [NormedAddCommGroup Λ₂] [NormedSpace ℝ Λ₂] [FiniteDimensional ℝ Λ₂]
@@ -135,22 +141,24 @@ private theorem isDetLineCoherentWithinAt_clm_comp {Λ₁ G₁ Λ₂ G₂ : Type
       (detLineTensorDualProdEquiv ℝ G₁ Λ₁ G₂ Λ₂).toLinearMap)).pos_smul_left (inv_pos.2 hc)
 
 omit [CompleteSpace F] in
-/-- **The composition of coherent families is coherent.** Let `v` and `w` be coherent families of
-elements of the determinant lines of continuous families `f` and `g` of Fredholm operators on `s`,
-composable as `g x ∘ f x`. Then the family `u` of their composites under the composition law,
-normalized by the sign `(-1) ^ (dim coker f x * r x + t x * dim coker g x)`,
+/-- *The composition of coherent families is coherent.* Let {lean}`v` and {lean}`w` be coherent
+families of elements of the determinant lines of continuous families {lean}`f` and {lean}`g` of
+Fredholm operators on {lean}`s`, composable as {lean}`g x ∘ f x`. Then the family {lean}`u` of their
+composites under the composition law, normalized by the sign
+$`(-1)^{\dim \operatorname{coker} f(x) \cdot r(x) + t(x) \cdot \dim \operatorname{coker} g(x)}`,
 
-`u x = (-1) ^ (dim coker f x * r x + t x * dim coker g x) •
-  (detLineCompEquiv (f x) (g x)).symm (v x ⊗ w x)`,
+$`u(x) = (-1)^{\dim \operatorname{coker} f(x) \cdot r(x) + t(x) \cdot \dim \operatorname{coker} g(x)} \cdot \operatorname{detLineCompEquiv}(f(x), g(x))^{-1}(v(x) \otimes w(x))`,
 
-is coherent for the family `g x ∘ f x` on `s`. Here `r x` and `t x` are the ranks of the maps
-`ker (g x ∘ f x) → ker (g x)` and `coker (f x) → coker (g x ∘ f x)` of the kernel–cokernel sequence
-of the composite; the sign is needed because these dimensions jump along the family. The composite
-of two kernel charts is a kernel chart
-(`ContinuousLinearMap.IsInvertible.prod_coprod_compKerCoord`), which reads `u x` as the product of
-the readings of `v x` and `w x` times a sign depending only on the charts
-(`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`). So the composition law carries
-continuous orientations of `f` and `g` to a continuous orientation of `g ∘ f`. -/
+is coherent for the family {lean}`g x ∘ f x` on {lean}`s`. Here $`r(x)` and $`t(x)` are the ranks of
+the maps $`\ker(g(x) \circ f(x)) \to \ker(g(x))` and
+$`\operatorname{coker}(f(x)) \to \operatorname{coker}(g(x) \circ f(x))` of the kernel–cokernel
+sequence of the composite; the sign is needed because these dimensions jump along the family. The
+composite of two kernel charts is a kernel chart
+({name}`ContinuousLinearMap.IsInvertible.prod_coprod_compKerCoord`), which reads {lean}`u x` as the
+product of the readings of {lean}`v x` and {lean}`w x` times a sign depending only on the charts
+({name}`ContinuousLinearMap.detLineChartEquiv_neg_one_pow_smul_comp`). So the composition law
+carries continuous orientations of {lean}`f` and {lean}`g` to a continuous orientation of
+$`g \circ f`. -/
 theorem IsDetLineCoherentOn.clm_comp (hf : ContinuousOn f s) (hg : ContinuousOn g s)
     (hFf : ∀ x ∈ s, IsFredholm (f x)) (hFg : ∀ x ∈ s, IsFredholm (g x))
     (hv : IsDetLineCoherentOn f v s) (hw : IsDetLineCoherentOn g w s)
@@ -174,14 +182,16 @@ section Transport
 
 variable {f : ℝ → E →L[ℝ] F} {g : ℝ → F →L[ℝ] P} {a b : ℝ}
 
-/-- **Orientation transport commutes with the composition law.** Along paths `f` and `g` of
-operators which are continuous and Fredholm between `a` and `b`, let the orientations of `v₀` and
-`w₀` be transported to those of `v₁` and `w₁`. Then along the composite path `g ∘ f` the
-orientation of the composite of `v₀` and `w₀` under the composition law is transported to that of
-the composite of `v₁` and `w₁`, each normalized by the sign
-`(-1) ^ (dim coker f t * r t + t' t * dim coker g t)` of `TauCeti.IsDetLineCoherentOn.clm_comp` at
-its endpoint, where `r t` and `t' t` are the ranks of `ker (g t ∘ f t) → ker (g t)` and
-`coker (f t) → coker (g t ∘ f t)`. -/
+/-- *Orientation transport commutes with the composition law.* Along paths {lean}`f` and {lean}`g`
+of operators which are continuous and Fredholm between {lean}`a` and {lean}`b`, let the orientations
+of {lean}`v₀` and {lean}`w₀` be transported to those of {lean}`v₁` and {lean}`w₁`. Then along the
+composite path $`g \circ f` the orientation of the composite of {lean}`v₀` and {lean}`w₀` under the
+composition law is transported to that of the composite of {lean}`v₁` and {lean}`w₁`, each
+normalized by the sign
+$`(-1)^{\dim \operatorname{coker} f(t) \cdot r(t) + t'(t) \cdot \dim \operatorname{coker} g(t)}` of
+{name}`TauCeti.IsDetLineCoherentOn.clm_comp` at its endpoint, where $`r(t)` and $`t'(t)` are the
+ranks of $`\ker(g(t) \circ f(t)) \to \ker(g(t))` and
+$`\operatorname{coker}(f(t)) \to \operatorname{coker}(g(t) \circ f(t))`. -/
 theorem detLineOrientationTransport_clm_comp (hf : ContinuousOn f (uIcc a b))
     (hg : ContinuousOn g (uIcc a b)) (hFf : ∀ t ∈ uIcc a b, IsFredholm (f t))
     (hFg : ∀ t ∈ uIcc a b, IsFredholm (g t)) [FiniteDimensional ℝ (f a).ker]

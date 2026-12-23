@@ -9,10 +9,12 @@ public import TauCeti.Analysis.Green.Examples.Shoelace
 import TauCeti.Analysis.Green.Polygonal.Fan
 import Mathlib.Analysis.Convex.Combination
 
+set_option doc.verso true
+
 /-!
 # A self-intersecting polygon
 
-The closed polygon `(0,0) → (1,1) → (0,1) → (1,0) → (0,0)` crosses itself at `(1/2,1/2)`.
+The closed polygon $`(0,0) \to (1,1) \to (0,1) \to (1,0) \to (0,0)` crosses itself at $`(1/2,1/2)`.
 Its signed shoelace area is zero: the two lobes have opposite winding orientation.
 -/
 
@@ -24,7 +26,7 @@ open MeasureTheory Set
 
 namespace TauCeti.Green.Examples
 
-/-- A raw four-edge self-intersecting polygon on the interval `[0,4]`. -/
+/-- A raw four-edge self-intersecting polygon on the interval $`[0,4]`. -/
 def bowTieCurve (t : ℝ) : ℂ :=
   if t ≤ 1 then ⟨t, t⟩ else if t ≤ 2 then ⟨2 - t, 1⟩
     else if t ≤ 3 then ⟨t - 2, 3 - t⟩ else ⟨4 - t, 0⟩
@@ -44,7 +46,7 @@ theorem bowTieCurve_subdivision (i : Fin 4) (t : ℝ)
     split_ifs <;> apply Complex.ext <;>
     norm_num [Complex.mul_re, Complex.mul_im] <;> linarith
 
-/-- The crossing polygon is polygonal on `[0,4]`. -/
+/-- The crossing polygon is polygonal on $`[0,4]`. -/
 theorem isPolygonalOnInterval_bowTieCurve : IsPolygonalOnInterval bowTieCurve 0 4 := by
   refine ⟨4, by decide, (fun i ↦ (i : ℝ)), ?_, by norm_num, by norm_num, ?_⟩
   · intro i j hij

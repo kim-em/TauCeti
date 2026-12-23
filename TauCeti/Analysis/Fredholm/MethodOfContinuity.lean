@@ -12,43 +12,47 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.Analysis.Fredholm.ContinuousFamily
 import TauCeti.Analysis.Fredholm.Criteria
 import TauCeti.Analysis.Normed.Operator.Compact.Estimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The method of continuity for estimates with a compact error
 
-Let `E` and `F` be real or complex Banach spaces, `M` a complete subspace of `E` (for instance the
-functions satisfying a boundary condition) and `L₀, L₁ : E →L[𝕜] F`. The classical method of
-continuity (`ContinuousLinearMap.existsUnique_mem_apply_eq_of_forall_norm_le_lineMap`) asks for an
-estimate `‖x‖ ≤ C ‖L t x‖` on `M` along the segment `L t = (1 - t) L₀ + t L₁`, which already
-contains the uniqueness of solutions of `L t x = y`. Elliptic regularity often gives only an
-estimate with a compact error,
+Let $`E` and $`F` be real or complex Banach spaces, $`M` a complete subspace of $`E` (for instance
+the functions satisfying a boundary condition) and continuous $`\Bbbk`-linear maps
+$`L_0, L_1 : E \to F`. The classical method of continuity
+({name (scope := "TauCeti.Analysis.Normed.Operator.MethodOfContinuity")}`ContinuousLinearMap.existsUnique_mem_apply_eq_of_forall_norm_le_lineMap`)
+asks for an estimate $`\|x\| \le C \|L t x\|` on $`M` along the segment
+$`L t = (1 - t) L_0 + t L_1`, which already contains the uniqueness of solutions of $`L t x = y`.
+Elliptic regularity often gives only an estimate with a compact error,
 
-`‖x‖ ≤ C (‖L t x‖ + ‖K x‖)` for `x ∈ M`, with `K` compact,
+$`\|x\| \le C (\|L t x\| + \|K x\|)` for $`x \in M`, with $`K` compact,
 
-for instance with `K` the inclusion `W^{2,p}(Ω) → Lᵖ(Ω)`. This file proves that such estimates still
-carry injectivity from `L₀` to `L₁`, provided that every `L t` can be solved for each datum in a
-fixed dense subset of `F`
-(`ContinuousLinearMap.existsUnique_mem_apply_eq_of_compact_estimate_lineMap`).
+for instance with $`K` the inclusion $`W^{2,p}(\Omega) \to L^p(\Omega)`. This file proves that such
+estimates still carry injectivity from $`L_0` to $`L_1`, provided that every $`L t` can be solved
+for each datum in a fixed dense subset of $`F`
+({forward}`ContinuousLinearMap.existsUnique_mem_apply_eq_of_compact_estimate_lineMap`).
 
-By Peetre's argument each `L t` restricted to `M` has finite-dimensional kernel and closed range
-(`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`,
-`ContinuousLinearMap.isClosed_range_of_compact_estimate`). A closed range containing a dense set is
-all of `F`, so `L t` is onto and therefore Fredholm, of index `dim ker (L t)`. The index is
-constant along a continuous family of Fredholm operators
-(`ContinuousLinearMap.index_eq_of_segment`). If `L₀` is injective on `M` its index is at most `0`,
-hence so is the index of `L₁`, and being onto, `L₁` is injective on `M`
-(`ContinuousLinearMap.bijective_of_surjective_of_segment`).
+By Peetre's argument each $`L t` restricted to $`M` has finite-dimensional kernel and closed range
+({name}`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`,
+{name}`ContinuousLinearMap.isClosed_range_of_compact_estimate`). A closed range containing a dense
+set is all of $`F`, so $`L t` is onto and therefore Fredholm, of index $`\dim \ker (L t)`. The index
+is constant along a continuous family of Fredholm operators
+({name}`ContinuousLinearMap.index_eq_of_segment`). If $`L_0` is injective on $`M` its index is at
+most $`0`, hence so is the index of $`L_1`, and being onto, $`L_1` is injective on $`M`
+({name}`ContinuousLinearMap.bijective_of_surjective_of_segment`).
 
 Solvability for a dense set of data thus replaces the regularity of solutions that a proof of
-uniqueness would otherwise need. In the `W^{2,p}` theory of the Dirichlet problem it gives
-uniqueness for small `p`, where solutions are not regular enough for the maximum principle, from
-existence for large exponents, whose solutions lie in every `W^{2,p}`.
+uniqueness would otherwise need. In the $`W^{2,p}` theory of the Dirichlet problem it gives
+uniqueness for small $`p`, where solutions are not regular enough for the maximum principle, from
+existence for large exponents, whose solutions lie in every $`W^{2,p}`.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, second edition, Chapter IV, §5 (stability of
+* T. Kato, _Perturbation Theory for Linear Operators_, second edition, Chapter IV, §5 (stability of
   the index of semi-Fredholm operators).
-* J. Peetre, *Another approach to elliptic boundary problems*, Comm. Pure Appl. Math. 14 (1961),
+* J. Peetre, _Another approach to elliptic boundary problems_, Comm. Pure Appl. Math. 14 (1961),
   711–731.
 -/
 
@@ -63,14 +67,16 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedFiel
   [NormedSpace ℝ F] [SMulCommClass 𝕜 ℝ F] [CompleteSpace F] [NormedAddCommGroup G]
   [NormedSpace 𝕜 G]
 
-/-- **The method of continuity for estimates with a compact error.** Let `M` be a complete subspace
-of `E`, let `L₀, L₁ : E →L[𝕜] F` with `F` complete, and write `L t = (1 - t) L₀ + t L₁`. Suppose
-that for every `t ∈ [0, 1]`
+/-- *The method of continuity for estimates with a compact error.* Let {lean}`M` be a complete
+subspace of {lean}`E`, let continuous $`\Bbbk`-linear maps $`L_0, L_1 : E \to F` with {lean}`F`
+complete, and write $`L t = (1 - t) L_0 + t L_1`. Suppose that for every $`t \in [0, 1]`
 
-* `‖x‖ ≤ C (‖L t x‖ + ‖K x‖)` for `x ∈ M`, with `C` depending on `t` and `K` compact, and
-* `L t x = y` has a solution `x ∈ M` for every `y` in a dense set `S ⊆ F`.
+* $`\|x\| \le C (\|L t x\| + \|K x\|)` for $`x \in M`, with $`C` depending on $`t` and {lean}`K`
+  compact, and
+* $`L t x = y` has a solution $`x \in M` for every $`y` in a dense set $`S \subseteq F`.
 
-If `L₀` is injective on `M`, then for every `f ∈ F` there is exactly one `x ∈ M` with `L₁ x = f`.
+If {lean}`L₀` is injective on {lean}`M`, then for every $`f \in F` there is exactly one $`x \in M`
+with $`L_1 x = f`.
 -/
 theorem existsUnique_mem_apply_eq_of_compact_estimate_lineMap {L₀ L₁ : E →L[𝕜] F}
     (M : Submodule 𝕜 E) [CompleteSpace M] {K : E →L[𝕜] G} (hK : IsCompactOperator K)

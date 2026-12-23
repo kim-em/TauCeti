@@ -11,61 +11,71 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Analysis.ODE.Gronwall
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The evolution variational inequality
 
-Let `φ : X → EReal` be an energy on a metric space and `λ : ℝ`. A curve `u : [0, ∞) → X` is a
-solution of the *evolution variational inequality* `EVI_λ` if it is continuous, has finite energy
-at every positive time, and for every point `y` of the effective domain `{y | φ y ≠ ⊤}` and every
-time `t > 0`
+Let $`\varphi : X \to \operatorname{EReal}` be an energy on a metric space and
+$`\lambda : \mathbb{R}`. A curve $`u : [0, \infty) \to X` is a solution of the _evolution
+variational inequality_ $`\operatorname{EVI}_\lambda` if it is continuous, has finite energy at
+every positive time, and for every point $`y` of the effective domain
+$`\{y \mid \varphi(y) \ne \top\}` and every time $`t > 0`
 
-`(1/2) d⁺/dt d(u t, y)² + (λ/2) d(u t, y)² ≤ φ y - φ (u t)`,
+$`\frac{1}{2} \frac{d^+}{dt} d(u(t), y)^2 + \frac{\lambda}{2} d(u(t), y)^2 \le \varphi(y) - \varphi(u(t))`,
 
-where `d⁺/dt` is the upper right Dini derivative. This is one of the metric formulations of the
-gradient flow of `φ`, the one adapted to `λ`-convex energies: for a differentiable curve in a
-Hilbert space it reads `⟪u', u - y⟫ ≤ φ y - φ u - (λ/2) ‖u - y‖²`, the variational form of the
-subdifferential inclusion `-u' ∈ ∂φ(u)` for a `λ`-convex energy. For instance the flow
-`t ↦ e⁻ᵗ x` of `‖x‖² / 2` is an `EVI_1` solution (`TauCeti.isEVISolution_exp_neg_smul`). Unlike
-curves of maximal slope, `EVI_λ` solutions are `λ`-contracting, which makes them unique.
+where $`d^+/dt` is the upper right Dini derivative. This is one of the metric formulations of the
+gradient flow of $`\varphi`, the one adapted to $`\lambda`-convex energies: for a differentiable
+curve in a Hilbert space it reads
+$`\langle u', u - y \rangle \le \varphi(y) - \varphi(u) - \frac{\lambda}{2} \|u - y\|^2`, the
+variational form of the subdifferential inclusion $`-u' \in \partial\varphi(u)` for a
+$`\lambda`-convex energy. For instance the flow $`t \mapsto e^{-t} x` of $`\|x\|^2 / 2` is an
+$`\operatorname{EVI}_1` solution ({forward}`TauCeti.isEVISolution_exp_neg_smul`). Unlike curves of
+maximal slope, $`\operatorname{EVI}_\lambda` solutions are $`\lambda`-contracting, which makes them
+unique.
 
 For a lower semicontinuous energy, the results below are the basic structural properties of an
-`EVI_λ` solution `u`:
+$`\operatorname{EVI}_\lambda` solution $`u`:
 
-* the energy `t ↦ φ (u t)` is nonincreasing on `(0, ∞)`;
-* the differential inequality integrates, with `E_λ(t) = ∫₀ᵗ e^{λr} dr`, to
-  `(e^{λ(t-s)}/2) d(u t, y)² - (1/2) d(u s, y)² ≤ E_λ(t - s) (φ y - φ (u t))` for `0 ≤ s ≤ t`;
+* the energy $`t \mapsto \varphi(u(t))` is nonincreasing on $`(0, \infty)`;
+* the differential inequality integrates, with $`E_\lambda(t) = \int_0^t e^{\lambda r}\, dr`, to
+  $`\frac{e^{\lambda(t-s)}}{2} d(u(t), y)^2 - \frac{1}{2} d(u(s), y)^2 \le E_\lambda(t - s) (\varphi(y) - \varphi(u(t)))`
+  for $`0 \le s \le t`;
 * in particular the energy is regularized at positive times:
-  `φ (u t) ≤ φ y + (d(u 0, y)² - e^{λt} d(u t, y)²) / (2 E_λ(t))`;
-* two solutions satisfy `d(u t, v t) ≤ e^{-λt} d(u 0, v 0)`, so a solution is determined by its
-  initial point.
+  $`\varphi(u(t)) \le \varphi(y) + (d(u(0), y)^2 - e^{\lambda t} d(u(t), y)^2) / (2 E_\lambda(t))`;
+* two solutions satisfy $`d(u(t), v(t)) \le e^{-\lambda t} d(u(0), v(0))`, so a solution is
+  determined by its initial point.
 
 ## Main definitions
 
-* `TauCeti.IsEVISolution λ φ u`: `u` is an `EVI_λ` solution for `φ`.
+* {forward}`TauCeti.IsEVISolution` λ φ u: $`u` is an $`\operatorname{EVI}_\lambda` solution for
+  $`\varphi`.
 
 ## Main results
 
-* `TauCeti.IsEVISolution.comp_add_const`: a time translate `t ↦ u (t + s)`, `s ≥ 0`, of a
-  solution is a solution.
-* `TauCeti.IsEVISolution.antitoneOn`: the energy is nonincreasing along a solution.
-* `TauCeti.IsEVISolution.exp_mul_dist_sq_sub_le`: the integrated form of the evolution variational
-  inequality.
-* `TauCeti.IsEVISolution.apply_le` and `TauCeti.IsEVISolution.apply_le_of_nonneg`: the energy
-  regularization estimate from time zero and from any nonnegative starting time.
-* `TauCeti.isEVISolution_iff_apply_le`: the endpoint regularization estimates characterize
+* {forward}`TauCeti.IsEVISolution.comp_add_const`: a time translate $`t \mapsto u (t + s)`,
+  $`s \ge 0`, of a solution is a solution.
+* {forward}`TauCeti.IsEVISolution.antitoneOn`: the energy is nonincreasing along a solution.
+* {forward}`TauCeti.IsEVISolution.exp_mul_dist_sq_sub_le`: the integrated form of the evolution
+  variational inequality.
+* {forward}`TauCeti.IsEVISolution.apply_le` and {forward}`TauCeti.IsEVISolution.apply_le_of_nonneg`:
+  the energy regularization estimate from time zero and from any nonnegative starting time.
+* {forward}`TauCeti.isEVISolution_iff_apply_le`: the endpoint regularization estimates characterize
   continuous EVI solutions of finite energy at positive times.
-* `TauCeti.IsEVISolution.dist_le`: the `λ`-contraction estimate, and
-  `TauCeti.IsEVISolution.eqOn`: uniqueness of the solution with a given initial point.
-* `TauCeti.isEVISolution_exp_neg_smul`: the flow `t ↦ e⁻ᵗ x` of `‖x‖² / 2` on a real inner
-  product space is an `EVI_1` solution.
+* {forward}`TauCeti.IsEVISolution.dist_le`: the $`\lambda`-contraction estimate, and
+  {forward}`TauCeti.IsEVISolution.eqOn`: uniqueness of the solution with a given initial point.
+* {forward}`TauCeti.isEVISolution_exp_neg_smul`: the flow $`t \mapsto e^{-t} x` of $`\|x\|^2 / 2` on
+  a real inner product space is an $`\operatorname{EVI}_1` solution.
 
 ## Implementation notes
 
-The time variable runs over `ℝ`, and only the values of `u` on `[0, ∞)` matter. The energy is
-required to be finite along the curve at positive times, as for curves of maximal slope, while the
-test points `y` range over the whole effective domain. The integrated inequality is stated with an
-arbitrary real upper bound `c` for `φ y - φ (u t)`, which avoids multiplying extended reals.
+The time variable runs over $`\mathbb{R}`, and only the values of $`u` on $`[0, \infty)` matter. The
+energy is required to be finite along the curve at positive times, as for curves of maximal slope,
+while the test points $`y` range over the whole effective domain. The integrated inequality is
+stated with an arbitrary real upper bound $`c` for $`\varphi(y) - \varphi(u(t))`, which avoids
+multiplying extended reals.
 
 The underlying space is a pseudometric space, as for curves of maximal slope and geodesic convexity
 in this directory.
@@ -89,20 +99,23 @@ section PseudoMetricSpace
 variable {X : Type*} [PseudoMetricSpace X] {lam lam' : ℝ} {φ : X → EReal} {u v : ℝ → X} {y : X}
   {s t : ℝ}
 
-/-- The curve `u` is a solution of the *evolution variational inequality* `EVI_λ` for the energy
-`φ`, where `λ = lam`: it is continuous on `[0, ∞)`, its energy is finite at positive times, and for
-every `y` with `φ y ≠ ⊤` and every `t > 0`
+/-- The curve {lean}`u` is a solution of the _evolution variational inequality_
+$`\operatorname{EVI}_\lambda` for the energy {lean}`φ`, where $`\lambda =` {lean}`lam`: it is
+continuous on $`[0, \infty)`, its energy is finite at positive times, and for every $`y` with
+$`\varphi y \ne \top` and every $`t > 0`
 
-`(1/2) d⁺/dt d(u t, y)² + (λ/2) d(u t, y)² ≤ φ y - φ (u t)`,
+$`\frac{1}{2} \frac{d^+}{dt} d(u(t), y)^2 + \frac{\lambda}{2} d(u(t), y)^2 \le \varphi(y) - \varphi(u(t))`,
 
-where `d⁺/dt` is the upper right Dini derivative, the limit superior of the difference quotients
+where $`d^+/dt` is the upper right Dini derivative, the limit superior of the difference quotients
 from the right. -/
 structure IsEVISolution (lam : ℝ) (φ : X → EReal) (u : ℝ → X) : Prop where
-  /-- An `EVI_λ` solution is continuous on `[0, ∞)`. -/
+  /-- An $`\operatorname{EVI}_\lambda` solution is continuous on $`[0, \infty)`. -/
   continuousOn : ContinuousOn u (Ici 0)
-  /-- The energy of an `EVI_λ` solution at a positive time is not `⊤`. -/
+  /-- The energy of an $`\operatorname{EVI}_\lambda` solution at a positive time is not
+  {lean}`(⊤ : EReal)`. -/
   apply_ne_top {t : ℝ} (ht : 0 < t) : φ (u t) ≠ ⊤
-  /-- The energy of an `EVI_λ` solution at a positive time is not `⊥`. -/
+  /-- The energy of an $`\operatorname{EVI}_\lambda` solution at a positive time is not
+  {lean}`(⊥ : EReal)`. -/
   apply_ne_bot {t : ℝ} (ht : 0 < t) : φ (u t) ≠ ⊥
   /-- The evolution variational inequality. -/
   limsup_slope_add_le {y : X} (hy : φ y ≠ ⊤) {t : ℝ} (ht : 0 < t) :
@@ -111,7 +124,8 @@ structure IsEVISolution (lam : ℝ) (φ : X → EReal) (u : ℝ → X) : Prop wh
 
 namespace IsEVISolution
 
-/-- An `EVI_λ` solution is an `EVI_λ'` solution for every `λ' ≤ λ`. -/
+/-- An $`\operatorname{EVI}_\lambda` solution is an $`\operatorname{EVI}_{\lambda'}` solution for
+every $`\lambda' \le \lambda`. -/
 theorem mono (h : IsEVISolution lam φ u) (hlam : lam' ≤ lam) : IsEVISolution lam' φ u where
   continuousOn := h.continuousOn
   apply_ne_top := h.apply_ne_top
@@ -119,7 +133,8 @@ theorem mono (h : IsEVISolution lam φ u) (hlam : lam' ≤ lam) : IsEVISolution 
   limsup_slope_add_le hy _ ht := (add_le_add_right (EReal.coe_le_coe_iff.2 <|
     mul_le_mul_of_nonneg_right hlam (by positivity)) _).trans (h.limsup_slope_add_le hy ht)
 
-/-- Being an `EVI_λ` solution depends only on the values of the curve at nonnegative times. -/
+/-- Being an $`\operatorname{EVI}_\lambda` solution depends only on the values of the curve at
+nonnegative times. -/
 theorem congr (h : IsEVISolution lam φ u) (huv : EqOn u v (Ici 0)) : IsEVISolution lam φ v where
   continuousOn := h.continuousOn.congr huv.symm
   apply_ne_top ht := huv (mem_Ici.2 ht.le) ▸ h.apply_ne_top ht
@@ -132,8 +147,9 @@ theorem congr (h : IsEVISolution lam φ u) (huv : EqOn u v (Ici 0)) : IsEVISolut
     rw [limsup_congr hev, ← huv (mem_Ici.2 ht.le)]
     exact h.limsup_slope_add_le hy ht
 
-/-- **Time translation.** For `s ≥ 0`, the curve `t ↦ u (t + s)` started at time `s` along an
-`EVI_λ` solution `u` is again an `EVI_λ` solution. -/
+/-- *Time translation.* For $`s \ge 0`, the curve $`t \mapsto u (t + s)` started at time {lean}`s`
+along an $`\operatorname{EVI}_\lambda` solution {lean}`u` is again an $`\operatorname{EVI}_\lambda`
+solution. -/
 theorem comp_add_const (h : IsEVISolution lam φ u) (hs : 0 ≤ s) :
     IsEVISolution lam φ (fun t ↦ u (t + s)) where
   continuousOn := h.continuousOn.comp (by fun_prop) fun t (ht : 0 ≤ t) ↦
@@ -155,9 +171,10 @@ theorem comp_add_const (h : IsEVISolution lam φ u) (hs : 0 ≤ s) :
       ((slope (fun r ↦ dist (u r) y ^ 2 / 2) (t + s) z : ℝ) : EReal))) le_rfl).trans
       (h.limsup_slope_add_le hy (add_pos_of_pos_of_nonneg ht hs))
 
-/-- The evolution variational inequality bounds the difference quotients of `d(u ·, y)² / 2`
-eventually from the right: for `t > 0` and any real `r > c - λ d(u t, y)² / 2`, where `c` bounds
-`φ y - φ (u t)`, the difference quotients at `t` are eventually less than `r`. -/
+/-- The evolution variational inequality bounds the difference quotients of $`d(u \cdot, y)^2 / 2`
+eventually from the right: for $`t > 0` and any real $`r > c - \lambda\, d(u(t), y)^2 / 2`, where
+{lean}`c` bounds {lean}`φ y - φ (u t)`, the difference quotients at {lean}`t` are eventually less
+than {lean}`r`. -/
 theorem eventually_slope_lt (h : IsEVISolution lam φ u) (ht : 0 < t) {c : ℝ}
     (hc : φ y - φ (u t) ≤ c) {r : ℝ} (hr : c - lam * (dist (u t) y ^ 2 / 2) < r) :
     ∀ᶠ s in 𝓝[>] t, slope (fun r ↦ dist (u r) y ^ 2 / 2) t s < r := by
@@ -170,8 +187,8 @@ theorem eventually_slope_lt (h : IsEVISolution lam φ u) (ht : 0 < t) {c : ℝ}
   filter_upwards [eventually_lt_of_limsup_lt (hL.trans_lt (EReal.coe_lt_coe_iff.2 hr))]
     with s hs using EReal.coe_lt_coe_iff.1 hs
 
-/-- Grönwall's inequality for `d(u ·, y)² / 2` on an interval `[s, t]` of positive times along
-which `c` bounds `φ y - φ (u r)`. -/
+/-- Grönwall's inequality for $`d(u \cdot, y)^2 / 2` on an interval $`[s, t]` of positive times
+along which {lean}`c` bounds $`\varphi(y) - \varphi(u(r))`. -/
 private theorem le_gronwallBound (h : IsEVISolution lam φ u) (hs : 0 < s)
     (hst : s ≤ t) {c : ℝ} (hc : ∀ r ∈ Ico s t, φ y - φ (u r) ≤ c) :
     dist (u t) y ^ 2 / 2 ≤ gronwallBound (dist (u s) y ^ 2 / 2) (-lam) c (t - s) := by
@@ -197,7 +214,8 @@ private theorem exp_mul_dist_sq_sub_le_of_pos (h : IsEVISolution lam φ u)
   rw [exp_mul_gronwallBound_neg] at this
   linarith
 
-/-- The energy is nonincreasing along an `EVI_λ` solution of a lower semicontinuous energy. -/
+/-- The energy is nonincreasing along an $`\operatorname{EVI}_\lambda` solution of a lower
+semicontinuous energy. -/
 theorem antitoneOn (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) :
     AntitoneOn (fun t ↦ φ (u t)) (Ioi 0) := by
   intro s (hs : 0 < s) t (ht : 0 < t) hst
@@ -243,11 +261,12 @@ theorem antitoneOn (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) :
   have : 0 ≤ dist (u z) (u a) ^ 2 / 2 / (z - t) := div_nonneg (by positivity) (sub_pos.2 htz).le
   linarith
 
-/-- **The integrated evolution variational inequality.** For an `EVI_λ` solution `u` of a lower
-semicontinuous energy, a point `y`, times `0 ≤ s ≤ t` and a real bound
-`φ y - φ (u t) ≤ c`,
+/-- *The integrated evolution variational inequality.* For an $`\operatorname{EVI}_\lambda` solution
+{lean}`u` of a lower semicontinuous energy, a point {lean}`y`, times $`0 \le s \le t` and a real
+bound {lean}`φ y - φ (u t) ≤ c`,
 
-`(e^{λ(t-s)}/2) d(u t, y)² - (1/2) d(u s, y)² ≤ E_λ(t - s) c`, where `E_λ(T) = ∫₀ᵀ e^{λr} dr`. -/
+$`\frac{e^{\lambda(t-s)}}{2} d(u(t), y)^2 - \frac{1}{2} d(u(s), y)^2 \le E_\lambda(t - s)\, c`,
+where $`E_\lambda(T) = \int_0^T e^{\lambda r}\, dr`. -/
 theorem exp_mul_dist_sq_sub_le (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ)
     (hs : 0 ≤ s) (hst : s ≤ t) {c : ℝ} (hc : φ y - φ (u t) ≤ c) :
     exp (lam * (t - s)) * (dist (u t) y ^ 2 / 2) - dist (u s) y ^ 2 / 2 ≤
@@ -274,10 +293,12 @@ theorem exp_mul_dist_sq_sub_le (h : IsEVISolution lam φ u) (hφ : LowerSemicont
       exact ((hE.comp (continuous_sub_left t)).mul continuous_const).continuousWithinAt
   · exact exp_mul_dist_sq_sub_le_of_pos h (h.antitoneOn hφ) hs hst hc
 
-/-- **The energy regularization estimate.** For an `EVI_λ` solution `u` of a lower semicontinuous
-energy, a point `y` and a time `t > 0` (trivially true when `φ y = ⊤`),
+/-- *The energy regularization estimate.* For an $`\operatorname{EVI}_\lambda` solution {lean}`u` of
+a lower semicontinuous energy, a point {lean}`y` and a time $`t > 0` (trivially true when
+{lean}`φ y = ⊤`),
 
-`φ (u t) ≤ φ y + (d(u 0, y)² - e^{λt} d(u t, y)²) / (2 E_λ(t))`, where `E_λ(t) = ∫₀ᵗ e^{λr} dr`. -/
+$`\varphi(u(t)) \le \varphi(y) + (d(u(0), y)^2 - e^{\lambda t} d(u(t), y)^2) / (2 E_\lambda(t))`,
+where $`E_\lambda(t) = \int_0^t e^{\lambda r}\, dr`. -/
 theorem apply_le (h : IsEVISolution lam φ u) (hφ : LowerSemicontinuous φ) (ht : 0 < t) :
     φ (u t) ≤ φ y + (((dist (u 0) y ^ 2 - exp (lam * t) * dist (u t) y ^ 2) /
       (2 * ∫ r in 0..t, exp (lam * r)) : ℝ) : EReal) := by
@@ -330,10 +351,10 @@ private theorem slope_le_gronwallBound_of_apply_le {b c : ℝ}
   simp only [slope_def_field, sub_self, gronwallBound_x0]
   exact div_le_div_of_nonneg_right (sub_le_sub_right hdist _) (sub_pos.2 hst).le
 
-/-- The endpoint energy regularization estimate on every positive-length time interval
-implies the EVI, provided the energy is lower semicontinuous, not identically `⊤`, and never
-`⊥` along the curve at positive times. The estimate itself then makes the energy finite along
-the curve at positive times. -/
+/-- The endpoint energy regularization estimate on every positive-length time interval implies the
+EVI, provided the energy is lower semicontinuous, not identically {lean}`(⊤ : EReal)`, and never
+{lean}`(⊥ : EReal)` along the curve at positive times. The estimate itself then makes the energy
+finite along the curve at positive times. -/
 theorem isEVISolution_of_apply_le (hφ : LowerSemicontinuous φ)
     (hu : ContinuousOn u (Ici 0))
     (hdom : ∃ y, φ y ≠ ⊤) (hbot : ∀ t > 0, φ (u t) ≠ ⊥)
@@ -402,9 +423,9 @@ theorem isEVISolution_iff_apply_le (hφ : LowerSemicontinuous φ) :
 
 namespace IsEVISolution
 
-/-- The difference quotients of `d(u ·, v ·)² / 2` for two `EVI_λ` solutions of a lower
-semicontinuous energy are eventually less than any `r > -2λ d(u t, v t)² / 2` from the right of a
-time `t > 0`. -/
+/-- The difference quotients of $`d(u \cdot, v \cdot)^2 / 2` for two $`\operatorname{EVI}_\lambda`
+solutions of a lower semicontinuous energy are eventually less than any
+$`r > -2\lambda\, d(u(t), v(t))^2 / 2` from the right of a time $`t > 0`. -/
 private theorem eventually_slope_dist_sq_lt (hu : IsEVISolution lam φ u)
     (hv : IsEVISolution lam φ v) (hφ : LowerSemicontinuous φ) (ht : 0 < t) {r : ℝ}
     (hr : -(2 * lam) * (dist (u t) (v t) ^ 2 / 2) < r) :
@@ -463,7 +484,7 @@ private theorem eventually_slope_dist_sq_lt (hu : IsEVISolution lam φ u)
   rw [dist_comm (v z), dist_comm (v t)] at h₁
   nlinarith [mul_le_mul_of_nonneg_left (by linarith : pv - qz ≤ pv - pu + ε) hEpos.le]
 
-/-- Grönwall's inequality for `d(u ·, v ·)² / 2` between two positive times. -/
+/-- Grönwall's inequality for $`d(u \cdot, v \cdot)^2 / 2` between two positive times. -/
 private theorem dist_sq_le_of_pos (hu : IsEVISolution lam φ u) (hv : IsEVISolution lam φ v)
     (hφ : LowerSemicontinuous φ) (hs : 0 < s) (hst : s ≤ t) :
     dist (u t) (v t) ^ 2 / 2 ≤ dist (u s) (v s) ^ 2 / 2 * exp (-(2 * lam) * (t - s)) := by
@@ -477,8 +498,9 @@ private theorem dist_sq_le_of_pos (hu : IsEVISolution lam φ u) (hv : IsEVISolut
   · exact (eventually_slope_dist_sq_lt hu hv hφ (hs.trans_le hr.1) hq).frequently.mono
       fun z hz ↦ by rwa [slope_def_field, div_eq_inv_mul] at hz
 
-/-- **`λ`-contraction of `EVI_λ` solutions.** Two `EVI_λ` solutions `u` and `v` of a lower
-semicontinuous energy satisfy `d(u t, v t) ≤ e^{-λt} d(u 0, v 0)` for every `t ≥ 0`. -/
+/-- *$`\lambda`-contraction of $`\operatorname{EVI}_\lambda` solutions.* Two
+$`\operatorname{EVI}_\lambda` solutions {lean}`u` and {lean}`v` of a lower semicontinuous energy
+satisfy $`d(u(t), v(t)) \le e^{-\lambda t} d(u(0), v(0))` for every $`t \ge 0`. -/
 theorem dist_le (hu : IsEVISolution lam φ u) (hv : IsEVISolution lam φ v)
     (hφ : LowerSemicontinuous φ) (ht : 0 ≤ t) :
     dist (u t) (v t) ≤ exp (-(lam * t)) * dist (u 0) (v 0) := by
@@ -507,8 +529,9 @@ end IsEVISolution
 
 end PseudoMetricSpace
 
-/-- **Uniqueness of `EVI_λ` solutions.** In a metric space, two `EVI_λ` solutions of a lower
-semicontinuous energy with the same initial point agree on `[0, ∞)`. -/
+/-- *Uniqueness of $`\operatorname{EVI}_\lambda` solutions.* In a metric space, two
+$`\operatorname{EVI}_\lambda` solutions of a lower semicontinuous energy with the same initial point
+agree on $`[0, \infty)`. -/
 theorem IsEVISolution.eqOn {X : Type*} [MetricSpace X] {lam : ℝ} {φ : X → EReal} {u v : ℝ → X}
     (hu : IsEVISolution lam φ u) (hv : IsEVISolution lam φ v) (hφ : LowerSemicontinuous φ)
     (h₀ : u 0 = v 0) : EqOn u v (Ici 0) := fun _ ht ↦
@@ -518,8 +541,10 @@ section InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The flow `t ↦ e⁻ᵗ x` of the energy `‖x‖² / 2` on a real inner product space is an `EVI_1`
-solution: along it `(1/2) d/dt ‖u t - y‖² + (1/2) ‖u t - y‖² = ‖y‖² / 2 - ‖u t‖² / 2`. -/
+/-- The flow $`t \mapsto e^{-t} x` of the energy $`\|x\|^2 / 2` on a real inner product space is an
+$`\operatorname{EVI}_1` solution: along it
+$`\frac{1}{2} \frac{d}{dt} \|u(t) - y\|^2 + \frac{1}{2} \|u(t) - y\|^2 = \|y\|^2 / 2 - \|u(t)\|^2 / 2`.
+-/
 theorem isEVISolution_exp_neg_smul (x : E) :
     IsEVISolution 1 (fun y ↦ ((‖y‖ ^ 2 / 2 : ℝ) : EReal)) (fun t ↦ exp (-t) • x) where
   continuousOn := by fun_prop

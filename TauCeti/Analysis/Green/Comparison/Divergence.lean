@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Green.RectangleComparison
 public import TauCeti.LinearAlgebra.Trace.Complex
 
+set_option doc.verso true
+
 /-!
 # Rectangle flux and the existing Euclidean divergence theorem
 
 The divergence of a real differentiable complex vector field is the actual trace of its real
 Fréchet derivative. On a rectangle, its complex-area integral agrees with the existing Mathlib
 divergence theorem and Green's finite-chain flux. The rectangle's four side integrals use the
-actual outward unit vectors `-I, 1, I, -1`.
+actual outward unit vectors $`-I, 1, I, -1`.
 -/
 
 public section
@@ -47,7 +49,7 @@ theorem integral_rectangle_flux_eq_outward {a b c e : ℝ} (hab : a < b) (hce : 
   ring
 
 /-- The actual trace-divergence integral against complex area equals Green's rectangle flux.
-Integrability is derived from local `C¹` regularity; the equality consumes the existing Euclidean
+Integrability is derived from local $`C^1` regularity; the equality consumes the existing Euclidean
 rectangle divergence theorem through its established finite-chain comparison. -/
 theorem integral_rectangle_flux_eq_trace {a b c e : ℝ} (hab : a < b) (hce : c < e)
     {F : ℂ → ℂ} (hF : ∀ z ∈ verticalRegion a b (fun _ ↦ c) (fun _ ↦ e), ContDiffAt ℝ 1 F z) :

@@ -9,12 +9,14 @@ public import TauCeti.Analysis.BoxIntegral.Oriented.Calculus
 public import TauCeti.Analysis.Green.Cell
 public import TauCeti.Analysis.Calculus.Deriv.Projection
 
+set_option doc.verso true
+
 /-!
 # Gauge integrals along graph arcs
 
 For a graph continuous on an interval and differentiable except at countably many points,
-the `P dx` integral along a vertical cell graph is the ordinary integral of `P` over the base
-interval. A horizontal cell graph satisfies the corresponding `Q dy` formula. These statements
+the $`P\,dx` integral along a vertical cell graph is the ordinary integral of $`P` over the base
+interval. A horizontal cell graph satisfies the corresponding $`Q\,dy` formula. These statements
 use the actual raw-curve derivative and the Henstock integral, without bounded graph speed or
 absolute continuity. Constant-coordinate arcs have zero integral in the unused direction.
 Graph reparametrization permits backtracking and unbounded speed, even when exceptional graph

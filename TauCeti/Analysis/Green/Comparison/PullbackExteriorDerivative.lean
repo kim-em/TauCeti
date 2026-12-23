@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.Comparison.ExteriorDerivative
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 import TauCeti.Analysis.Green.FlatDifferentialForm
 
+set_option doc.verso true
+
 /-!
 # Coordinate area for pulled-back planar circulation forms
 

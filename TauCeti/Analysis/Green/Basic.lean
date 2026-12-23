@@ -10,19 +10,24 @@ public import TauCeti.Analysis.Calculus.Deriv.Complex
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import TauCeti.MeasureTheory.Integral.CurveIntegral.Reparam
 import Mathlib.Analysis.Calculus.FDeriv.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar circulation and curl
 
-The oriented real plane is `ℂ`, with positive basis `(1, Complex.I)`. The circulation of a
-field with components `P, Q` uses the real 1-form `P dx + Q dy`; its curl is `∂x Q - ∂y P`.
-The raw-curve integrand agrees with Mathlib's `curveIntegral` on a `Path`, including for paths
-whose derivative is defined only almost everywhere. Its integral is unchanged by the affine
-normalization of the parameter interval to `[0, 1]`
-(`TauCeti.Green.integral_circulationFun_comp_lineMap`), and complex contour integrands
-`γ' t * F (γ t)` and `F (γ t) * conj (γ' t)` decompose into planar circulation integrands
-(`TauCeti.deriv_mul_eq_circulationFun`, `TauCeti.re_deriv_mul_eq_circulationFun`,
-`TauCeti.im_deriv_mul_eq_circulationFun`, `TauCeti.mul_conj_deriv_eq_circulationFun`).
+The oriented real plane is $`\mathbb{C}`, with positive basis {lean}`(1, Complex.I)`. The
+circulation of a field with components $`P, Q` uses the real 1-form $`P\,dx + Q\,dy`; its curl is
+$`\partial x Q - \partial y P`. The raw-curve integrand agrees with Mathlib's {name}`curveIntegral`
+on a {name}`Path`, including for paths whose derivative is defined only almost everywhere. Its
+integral is unchanged by the affine normalization of the parameter interval to $`[0, 1]`
+({forward}`TauCeti.Green.integral_circulationFun_comp_lineMap`), and complex contour integrands
+$`\gamma'(t) \cdot F(\gamma(t))` and $`F(\gamma(t)) \cdot \operatorname{conj}(\gamma'(t))` decompose
+into planar circulation integrands ({forward}`TauCeti.deriv_mul_eq_circulationFun`,
+{forward}`TauCeti.re_deriv_mul_eq_circulationFun`,
+{forward}`TauCeti.im_deriv_mul_eq_circulationFun`,
+{forward}`TauCeti.mul_conj_deriv_eq_circulationFun`).
 
 These conventions fix the signs for planar Green identities.
 -/
@@ -35,7 +40,7 @@ open MeasureTheory Set
 
 namespace TauCeti.Green
 
-/-- The real 1-form `P dx + Q dy` on the positively oriented complex plane. -/
+/-- The real 1-form $`P\,dx + Q\,dy` on the positively oriented complex plane. -/
 def oneForm (P Q : ℂ → ℝ) (z : ℂ) : ℂ →L[ℝ] ℝ :=
   P z • Complex.reCLM + Q z • Complex.imCLM
 
@@ -82,14 +87,14 @@ theorem circulationFun_eq_oneForm (P Q : ℂ → ℝ) (γ : ℝ → ℂ) (t : �
     circulationFun P Q γ t = oneForm P Q (γ t) (deriv γ t) := by
   simp [circulationFun]
 
-/-- Curl in the positive real basis `(1, Complex.I)`. These are real Fréchet derivatives,
+/-- Curl in the positive real basis {lean}`(1, Complex.I)`. These are real Fréchet derivatives,
 so this definition is used for differentiable fields; directional Green identities state
 their slice derivatives separately. -/
 @[expose]
 def curl (P Q : ℂ → ℝ) (z : ℂ) : ℝ :=
   fderiv ℝ Q z (1 : ℂ) - fderiv ℝ P z Complex.I
 
-/-- Globally real `C¹` fields have continuous curl. -/
+/-- Globally real $`C^1` fields have continuous curl. -/
 theorem _root_.ContDiff.continuous_curl {P Q : ℂ → ℝ} (hP : ContDiff ℝ 1 P) (hQ : ContDiff ℝ 1 Q) :
     Continuous (curl P Q) := by
   have heq : curl P Q = fun z ↦ fderiv ℝ Q z 1 - fderiv ℝ P z Complex.I :=
@@ -154,8 +159,9 @@ end TauCeti.Green
 
 namespace TauCeti
 
-/-- Along any curve `γ`, `γ' t * F (γ t)` decomposes into the planar circulation integrands of
-`(Re F, -Im F)` and `(Im F, Re F)`. -/
+/-- Along any curve {lean}`γ`, $`\gamma'(t) \cdot F(\gamma(t))` decomposes into the planar
+circulation integrands of $`(\operatorname{Re} F, -\operatorname{Im} F)` and
+$`(\operatorname{Im} F, \operatorname{Re} F)`. -/
 theorem deriv_mul_eq_circulationFun (F : ℂ → ℂ) (γ : ℝ → ℂ) (t : ℝ) :
     deriv γ t * F (γ t) =
       (Green.circulationFun (fun z ↦ (F z).re) (fun z ↦ -(F z).im) γ t : ℂ) +
@@ -164,23 +170,24 @@ theorem deriv_mul_eq_circulationFun (F : ℂ → ℂ) (γ : ℝ → ℂ) (t : �
     simp only [Green.circulationFun, Complex.add_re, Complex.add_im, Complex.ofReal_re,
       Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im] <;> ring
 
-/-- Along any curve `γ`, the real part of `γ' t * F (γ t)` is the planar circulation integrand of
-`(Re F, -Im F)`. -/
+/-- Along any curve {lean}`γ`, the real part of $`\gamma'(t) \cdot F(\gamma(t))` is the planar
+circulation integrand of $`(\operatorname{Re} F, -\operatorname{Im} F)`. -/
 theorem re_deriv_mul_eq_circulationFun (F : ℂ → ℂ) (γ : ℝ → ℂ) (t : ℝ) :
     (deriv γ t * F (γ t)).re =
       Green.circulationFun (fun z ↦ (F z).re) (fun z ↦ -(F z).im) γ t := by
   rw [deriv_mul_eq_circulationFun]; simp
 
-/-- Along any curve `γ`, the imaginary part of `γ' t * F (γ t)` is the planar circulation integrand
-of `(Im F, Re F)`. -/
+/-- Along any curve {lean}`γ`, the imaginary part of $`\gamma'(t) \cdot F(\gamma(t))` is the planar
+circulation integrand of $`(\operatorname{Im} F, \operatorname{Re} F)`. -/
 theorem im_deriv_mul_eq_circulationFun (F : ℂ → ℂ) (γ : ℝ → ℂ) (t : ℝ) :
     (deriv γ t * F (γ t)).im =
       Green.circulationFun (fun z ↦ (F z).im) (fun z ↦ (F z).re) γ t := by
   rw [deriv_mul_eq_circulationFun]; simp
 
-/-- Along any curve `γ`, `F (γ t) * conj (γ' t)` decomposes into the planar circulation integrands
-of `(Re F, Im F)` and `(Im F, -Re F)`, corresponding to
-`F dbar z = (u dx + v dy) + i (v dx - u dy)`. -/
+/-- Along any curve {lean}`γ`, $`F(\gamma(t)) \cdot \operatorname{conj}(\gamma'(t))` decomposes into
+the planar circulation integrands of $`(\operatorname{Re} F, \operatorname{Im} F)` and
+$`(\operatorname{Im} F, -\operatorname{Re} F)`, corresponding to
+$`F\,d\bar{z} = (u\,dx + v\,dy) + i(v\,dx - u\,dy)`. -/
 theorem mul_conj_deriv_eq_circulationFun (F : ℂ → ℂ) (γ : ℝ → ℂ) (t : ℝ) :
     F (γ t) * (starRingEnd ℂ) (deriv γ t) =
       (Green.circulationFun (fun z ↦ (F z).re) (fun z ↦ (F z).im) γ t : ℂ) +

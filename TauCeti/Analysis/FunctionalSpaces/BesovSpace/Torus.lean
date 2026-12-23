@@ -17,109 +17,131 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic Besov spaces
 
-Let `φ` be a smooth bump function on `EuclideanSpace ℝ d` and let `ψ₀ = φ, ψ₁, ψ₂, …` be the
-inhomogeneous Littlewood–Paley partition of unity built from it
-(`ContDiffBump.inhomogeneousLittlewoodPaley`). On the torus `𝕋ᵈ = UnitAddTorus d` a periodic
-distribution is determined by its Fourier coefficients `c : ℤᵈ → ℂ`, and its **periodic
-Littlewood–Paley blocks** are the trigonometric polynomials
+Let $`\varphi` be a smooth bump function on {forward_lean}`EuclideanSpace ℝ d` and let
+$`\psi_0 = \varphi, \psi_1, \psi_2, \ldots` be the inhomogeneous Littlewood–Paley partition of unity
+built from it ({name}`ContDiffBump.inhomogeneousLittlewoodPaley`). On the torus $`\mathbb{T}^d`,
+that is {forward_lean}`UnitAddTorus d` a periodic distribution is determined by its Fourier
+coefficients $`c : \mathbb{Z}^d \to \mathbb{C}`, and its *periodic Littlewood–Paley blocks* are the
+trigonometric polynomials
 
-`Δⱼ c = ∑ₙ ψⱼ(n) c(n) eₙ`
+$`\Delta_j c = \sum_n \psi_j(n) c(n) e_n`
 
-(`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp`), a finite sum for every `c`, since `ψⱼ` vanishes
-outside a ball. For `s : ℝ` and `1 ≤ p, q ≤ ∞` the **periodic Besov space** `B^s_{p,q}(𝕋ᵈ)`
-consists of the formal Fourier series `c` with
+({forward}`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp`), a finite sum for every $`c`, since
+$`\psi_j` vanishes outside a ball. For $`s : \mathbb{R}` and $`1 \le p, q \le \infty` the *periodic
+Besov space* $`B^s_{p,q}(\mathbb{T}^d)` consists of the formal Fourier series $`c` with
 
-`‖c‖_{B^s_{p,q}} = ‖(2^{js} ‖Δⱼ c‖_p)ⱼ‖_{ℓ^q} < ∞`.
+$`\|c\|_{B^s_{p,q}} = \|(2^{js} \|\Delta_j c\|_p)_j\|_{\ell^q} < \infty`.
 
-The ambient space is the space `ℤᵈ → ℂ` of all formal Fourier series. Not every formal series is a
-periodic distribution: the periodic distributions are the series whose coefficients have polynomial
-growth. Membership in `B^s_{p,q}(𝕋ᵈ)` forces this growth. By
-`TauCeti.UnitAddTorus.BesovSpace.norm_coeff_le`, `|c(n)|` is at most `∑_{j ≤ N} 2^{-js}` times the
-Besov norm of `c` whenever `‖n‖ ≤ 2^N φ.rIn`. For the least such `N`, `2^N` is at most a constant
-times `1 + ‖n‖`, so this factor, at most `(N + 1) max 1 2^{-Ns}`, is at most a constant times a
-power of `1 + ‖n‖`. So every element of a periodic Besov space is a periodic distribution: the Besov
-condition itself selects them inside the ambient space of formal series.
-Each block is a trigonometric polynomial, so it lies in every `Lᵖ(𝕋ᵈ)`. When `c = mFourierCoeff f`
-for some `f ∈ L²(𝕋ᵈ)`, the blocks in `L²(𝕋ᵈ)` are the periodic Littlewood–Paley blocks
-`TauCeti.UnitAddTorus.littlewoodPaleyBlock φ j f`
-(`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_mFourierCoeff`), and the blocks in `Lᵖ(𝕋ᵈ)` of any
-`f ∈ Lᵖ(𝕋ᵈ)` that is also a function in `L²(𝕋ᵈ)` are the same functions
-(`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_mFourierCoeff_ae_eq`).
+The ambient space is the space $`\mathbb{Z}^d \to \mathbb{C}` of all formal Fourier series. Not
+every formal series is a periodic distribution: the periodic distributions are the series whose
+coefficients have polynomial growth. Membership in $`B^s_{p,q}(\mathbb{T}^d)` forces this growth. By
+{forward}`TauCeti.UnitAddTorus.BesovSpace.norm_coeff_le`, $`|c(n)|` is at most
+$`\sum_{j \le N} 2^{-js}` times the Besov norm of $`c` whenever
+$`\|n\| \le 2^N \operatorname{rIn}(\varphi)`. For the least such $`N`, $`2^N` is at most a constant
+times $`1 + \|n\|`, so this factor, at most $`(N + 1) \max(1, 2^{-Ns})`, is at most a constant times
+a power of $`1 + \|n\|`. So every element of a periodic Besov space is a periodic distribution: the
+Besov condition itself selects them inside the ambient space of formal series. Each block is a
+trigonometric polynomial, so it lies in every $`L^p(\mathbb{T}^d)`. When
+$`c = \operatorname{mFourierCoeff}(f)` for some $`f \in L^2(\mathbb{T}^d)`, the blocks in
+$`L^2(\mathbb{T}^d)` are the periodic Littlewood–Paley blocks
+{forward_lean}`TauCeti.UnitAddTorus.littlewoodPaleyBlock φ j f`
+({forward}`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_mFourierCoeff`), and the blocks in
+$`L^p(\mathbb{T}^d)` of any $`f \in L^p(\mathbb{T}^d)` that is also a function in
+$`L^2(\mathbb{T}^d)` are the same functions
+({forward}`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_mFourierCoeff_ae_eq`).
 
-This is the periodic counterpart of the Besov spaces `TauCeti.BesovSpace` of tempered distributions
-on `ℝᵈ`, with the Fourier transform replaced by Fourier series. As there, the norm is encoded
-through the sequence of weighted blocks `(2^{js} Δⱼ c)ⱼ`, an element of `ℓ^q(ℕ, Lᵖ)`, and the
-coefficients are recovered from the blocks: `c(n) = ∑_{j ≤ N} (Δⱼ c)^(n)` as soon as
-`‖n‖ ≤ 2^N φ.rIn` (`TauCeti.UnitAddTorus.sum_mFourierCoeff_littlewoodPaleyBlockLp`), since the
-`ψⱼ` sum to one.
+This is the periodic counterpart of the Besov spaces
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Basic")}`TauCeti.BesovSpace` of
+tempered distributions on $`\mathbb{R}^d`, with the Fourier transform replaced by Fourier series. As
+there, the norm is encoded through the sequence of weighted blocks $`(2^{js} \Delta_j c)_j`, an
+element of $`\mathcal{l}^q(\mathbb{N}, L^p)`, and the coefficients are recovered from the blocks:
+$`c(n) = \sum_{j \le N} (\Delta_j c)^n` as soon as $`\|n\| \le 2^N \operatorname{rIn}(\varphi)`
+({forward}`TauCeti.UnitAddTorus.sum_mFourierCoeff_littlewoodPaleyBlockLp`), since the $`\psi_j` sum
+to one.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.littlewoodPaleyBlockLp`: the block `Δⱼ c` as an element of `Lᵖ(𝕋ᵈ)`, with
-  Fourier coefficients `ψⱼ(n) c(n)` (`TauCeti.UnitAddTorus.mFourierCoeff_littlewoodPaleyBlockLp`),
-  `L²` norm given by `‖Δⱼ c‖₂² = ∑ₙ ψⱼ(n)² ‖c(n)‖²`
-  (`TauCeti.UnitAddTorus.hasSum_norm_sq_littlewoodPaleyBlockLp`)
-  and integrals `∫ (Δⱼ c) g = ∑ₙ ψⱼ(n) c(n) ĝ(-n)` against `g ∈ Lʳ(𝕋ᵈ)`
-  (`TauCeti.UnitAddTorus.integral_littlewoodPaleyBlockLp_mul`).
-* `TauCeti.UnitAddTorus.MemBesov φ s p q c`: the predicate `c ∈ B^s_{p,q}(𝕋ᵈ)`, closed under the
-  linear operations; trigonometric polynomials lie in every periodic Besov space
-  (`TauCeti.UnitAddTorus.memBesov_of_finite_support`), and the scale is monotone
-  (`TauCeti.UnitAddTorus.MemBesov.mono`, `TauCeti.UnitAddTorus.MemBesov.of_lt`).
-* `TauCeti.UnitAddTorus.BesovSpace φ s p q`: the bundled space, a complex normed space for
-  `1 ≤ q` whose norm is induced by the linear isometry
-  `TauCeti.UnitAddTorus.BesovSpace.weightedBlocksₗᵢ` into `ℓ^q(ℕ, Lᵖ)`, with the formulas
-  `TauCeti.UnitAddTorus.BesovSpace.norm_eq_tsum_rpow` (`q < ∞`) and
-  `TauCeti.UnitAddTorus.BesovSpace.norm_eq_ciSup` (`q = ∞`).
-* `TauCeti.UnitAddTorus.BesovSpace.norm_le_mul_norm_of_forall_rpow_mul_norm_le`: a bound on the
-  weighted blocks of one element by a multiple of those of another bounds the norms, and
-  `TauCeti.UnitAddTorus.BesovSpace.norm_le_of_forall_rpow_mul_norm_le_sum_Ico`: a bound on them by
-  window sums `K ∑_{j - L ≤ k < j + L} ‖bₖ‖` of some `b ∈ ℓ^q` gives `‖v‖ ≤ K (2 L) ‖b‖`.
-* `TauCeti.UnitAddTorus.BesovSpace.coeffCLM`: each Fourier coefficient is a continuous linear
-  functional on `B^s_{p,q}(𝕋ᵈ)`, bounded by `TauCeti.UnitAddTorus.BesovSpace.norm_coeff_le`.
-* The instance `CompleteSpace (TauCeti.UnitAddTorus.BesovSpace φ s p q)`: `B^s_{p,q}(𝕋ᵈ)` is a
-  Banach space. The weighted blocks of its elements form a closed subset of `ℓ^q(ℕ, Lᵖ)`
-  (`TauCeti.UnitAddTorus.BesovSpace.isClosed_range_weightedBlocks`): a sequence `G` of `Lᵖ`
-  functions is a sequence of weighted blocks exactly when `Gⱼ = 2^{js} Δⱼ c` for the coefficients
-  `c` recovered from `G`, which depend continuously on `G`, since every Fourier coefficient is a
-  continuous functional on `Lᵖ(𝕋ᵈ)` (`TauCeti.UnitAddTorus.mFourierCoeffCLM`).
-* `TauCeti.UnitAddTorus.MemBesov.of_bump` and `TauCeti.UnitAddTorus.BesovSpace.bumpEquiv`: the
-  periodic Besov space does not depend on the bump function. The blocks `Δ'ⱼ` of a second bump
-  function only meet the blocks `Δₖ` of nearby index
-  (`TauCeti.UnitAddTorus.exists_littlewoodPaleyBlockLp_eq_sum_Ico`), and they are bounded on `Lᵖ`
-  uniformly in `j` (`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_mul_le`, from
-  `TauCeti.UnitAddTorus.exists_eLpNorm_littlewoodPaleyBlock_le`), so `2^{js} ‖Δ'ⱼ c‖_p` is at most
-  a constant times a window sum of the `2^{ks} ‖Δₖ c‖_p`.
-* `TauCeti.UnitAddTorus.norm_littlewoodPaleyBlockLp_le_of_mul_eq`: a block whose coefficients are
-  those of a Schwartz multiplier `σ` applied to `f ∈ Lᵖ(𝕋ᵈ)` is bounded by `‖𝓕⁻ σ‖₁ ‖f‖_p`, so the
-  blocks of the Fourier coefficients of `f ∈ Lᵖ(𝕋ᵈ)` are bounded by `‖f‖_p`, uniformly in `j` and
-  `p` (`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_mFourierCoeff_le`).
-* `TauCeti.UnitAddTorus.BesovSpace.inclusion` and `TauCeti.UnitAddTorus.BesovSpace.inclusionOfLT`:
-  the inclusions `B^s_{p,q}(𝕋ᵈ) ⊆ B^{s'}_{p,q'}(𝕋ᵈ)` for `s' ≤ s` and `q ≤ q'`, of norm at most
-  one, and for `s' < s` and arbitrary `q, q'`, as continuous linear maps.
-* `TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_le_of_le`: **Bernstein's inequality
-  for the blocks**, `‖Δⱼ c‖_r ≤ C 2^{j d (1/p - 1/r)} ‖Δⱼ c‖_p` for `p ≤ r`, from Nikol'skii's
-  inequality on the torus
-  (`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm`).
-* `TauCeti.UnitAddTorus.MemBesov.mono_exponent` and
-  `TauCeti.UnitAddTorus.BesovSpace.inclusionOfExponentLE`: the **Bernstein embedding**
-  `B^s_{p,q}(𝕋ᵈ) ⊆ B^{s - d (1/p - 1/r)}_{r,q}(𝕋ᵈ)` for `p ≤ r`, whose norm is bounded uniformly
-  in `s` and `q` (`TauCeti.UnitAddTorus.BesovSpace.exists_norm_inclusionOfExponentLE_le`).
+* {forward}`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp`: the block $`\Delta_j c` as an element of
+  $`L^p(\mathbb{T}^d)`, with Fourier coefficients $`\psi_j(n) c(n)`
+  ({forward}`TauCeti.UnitAddTorus.mFourierCoeff_littlewoodPaleyBlockLp`), $`L^2` norm given by
+  $`\|\Delta_j c\|_2^2 = \sum_n \psi_j(n)^2 \|c(n)\|^2`
+  ({forward}`TauCeti.UnitAddTorus.hasSum_norm_sq_littlewoodPaleyBlockLp`) and integrals
+  $`\int (\Delta_j c) g = \sum_n \psi_j(n) c(n) \hat{g}(-n)` against $`g \in L^r(\mathbb{T}^d)`
+  ({forward}`TauCeti.UnitAddTorus.integral_littlewoodPaleyBlockLp_mul`).
+* {forward}`TauCeti.UnitAddTorus.MemBesov` applied to φ, s, p, q and c: the predicate
+  $`c \in B^s_{p,q}(\mathbb{T}^d)`, closed under the linear operations; trigonometric polynomials
+  lie in every periodic Besov space ({forward}`TauCeti.UnitAddTorus.memBesov_of_finite_support`),
+  and the scale is monotone ({forward}`TauCeti.UnitAddTorus.MemBesov.mono`,
+  {forward}`TauCeti.UnitAddTorus.MemBesov.of_lt`).
+* {forward}`TauCeti.UnitAddTorus.BesovSpace` applied to φ, s, p and q: the bundled space, a complex
+  normed space for $`1 \le q` whose norm is induced by the linear isometry
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.weightedBlocksₗᵢ` into
+  $`\mathcal{l}^q(\mathbb{N}, L^p)`, with the formulas
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.norm_eq_tsum_rpow` ($`q < \infty`) and
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.norm_eq_ciSup` ($`q = \infty`).
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.norm_le_mul_norm_of_forall_rpow_mul_norm_le`: a bound on
+  the weighted blocks of one element by a multiple of those of another bounds the norms, and
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.norm_le_of_forall_rpow_mul_norm_le_sum_Ico`: a bound on
+  them by window sums $`K \sum_{j - L \le k < j + L} \|b_k\|` of some $`b \in \mathcal{l}^q` gives
+  $`\|v\| \le K (2 L) \|b\|`.
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.coeffCLM`: each Fourier coefficient is a continuous
+  linear functional on $`B^s_{p,q}(\mathbb{T}^d)`, bounded by
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.norm_coeff_le`.
+* The instance {name}`CompleteSpace` for {forward}`TauCeti.UnitAddTorus.BesovSpace` applied to φ, s,
+  p and q: $`B^s_{p,q}(\mathbb{T}^d)` is a Banach space. The weighted blocks of its elements form a
+  closed subset of $`\mathcal{l}^q(\mathbb{N}, L^p)`
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.isClosed_range_weightedBlocks`): a sequence $`G` of
+  $`L^p` functions is a sequence of weighted blocks exactly when $`G_j = 2^{js} \Delta_j c` for the
+  coefficients $`c` recovered from $`G`, which depend continuously on $`G`, since every Fourier
+  coefficient is a continuous functional on $`L^p(\mathbb{T}^d)`
+  ({name}`TauCeti.UnitAddTorus.mFourierCoeffCLM`).
+* {forward}`TauCeti.UnitAddTorus.MemBesov.of_bump` and
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.bumpEquiv`: the periodic Besov space does not depend on
+  the bump function. The blocks $`\Delta'_j` of a second bump function only meet the blocks
+  $`\Delta_k` of nearby index
+  ({forward}`TauCeti.UnitAddTorus.exists_littlewoodPaleyBlockLp_eq_sum_Ico`), and they are bounded
+  on $`L^p` uniformly in $`j`
+  ({forward}`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_mul_le`, from
+  {name}`TauCeti.UnitAddTorus.exists_eLpNorm_littlewoodPaleyBlock_le`), so
+  $`2^{js} \|\Delta'_j c\|_p` is at most a constant times a window sum of the
+  $`2^{ks} \|\Delta_k c\|_p`.
+* {forward}`TauCeti.UnitAddTorus.norm_littlewoodPaleyBlockLp_le_of_mul_eq`: a block whose
+  coefficients are those of a Schwartz multiplier $`\sigma` applied to $`f \in L^p(\mathbb{T}^d)` is
+  bounded by $`\|\mathcal{F}^{-1} \sigma\|_1 \|f\|_p`, so the blocks of the Fourier coefficients of
+  $`f \in L^p(\mathbb{T}^d)` are bounded by $`\|f\|_p`, uniformly in $`j` and $`p`
+  ({forward}`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_mFourierCoeff_le`).
+* {forward}`TauCeti.UnitAddTorus.BesovSpace.inclusion` and
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.inclusionOfLT`: the inclusions
+  $`B^s_{p,q}(\mathbb{T}^d) \subseteq B^{s'}_{p,q'}(\mathbb{T}^d)` for $`s' \le s` and $`q \le q'`,
+  of norm at most one, and for $`s' < s` and arbitrary $`q, q'`, as continuous linear maps.
+* {forward}`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_le_of_le`: *Bernstein's
+  inequality for the blocks*, $`\|\Delta_j c\|_r \le C 2^{j d (1/p - 1/r)} \|\Delta_j c\|_p` for
+  $`p \le r`, from Nikol'skii's inequality on the torus
+  ({name}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm`).
+* {forward}`TauCeti.UnitAddTorus.MemBesov.mono_exponent` and
+  {forward}`TauCeti.UnitAddTorus.BesovSpace.inclusionOfExponentLE`: the *Bernstein embedding*
+  $`B^s_{p,q}(\mathbb{T}^d) \subseteq B^{s - d (1/p - 1/r)}_{r,q}(\mathbb{T}^d)` for $`p \le r`,
+  whose norm is bounded uniformly in $`s` and $`q`
+  ({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_inclusionOfExponentLE_le`).
 
-As in `TauCeti.UnitAddTorus.littlewoodPaleyBlock`, `Lᵖ(𝕋ᵈ)` is taken for the product of the Haar
-probability measures on the circle factors; `TauCeti.UnitAddTorus.isProbabilityMeasure_volume`
-records that it is a probability measure.
+As in {name}`TauCeti.UnitAddTorus.littlewoodPaleyBlock`, $`L^p(\mathbb{T}^d)` is taken for the
+product of the Haar probability measures on the circle factors;
+{name}`TauCeti.UnitAddTorus.isProbabilityMeasure_volume` records that it is a probability measure.
 
 ## References
 
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (periodic distributions and the periodic Besov spaces).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Section 2.7 (the
-  Besov spaces on `ℝᵈ`, whose definition and basic properties are followed here).
+  Besov spaces on $`\mathbb{R}^d`, whose definition and basic properties are followed here).
 -/
 
 public section
@@ -146,13 +168,15 @@ variable (φ : ContDiffBump (0 : EuclideanSpace ℝ d))
 
 /-! ### The blocks of a formal Fourier series -/
 
-/-- The `j`-th **periodic Littlewood–Paley block** of a formal Fourier series with coefficients
-`c : ℤᵈ → ℂ`: the trigonometric polynomial `Δⱼ c = ∑ₙ ψⱼ(n) c(n) eₙ`, as an element of
-`Lᵖ(𝕋ᵈ)`. Here `ψⱼ` is the `j`-th piece of the inhomogeneous Littlewood–Paley partition built
-from `φ`, which vanishes outside the ball of radius `2^j φ.rOut`, so the sum is finite whatever the
-growth of `c`. When `c` is the coefficient sequence `mFourierCoeff f` of some `f ∈ L²(𝕋ᵈ)`, on
-`L²(𝕋ᵈ)` it is the block `TauCeti.UnitAddTorus.littlewoodPaleyBlock φ j f`
-(`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_mFourierCoeff`). -/
+/-- The {lean}`j`-th *periodic Littlewood–Paley block* of a formal Fourier series with coefficients
+$`c : \mathbb{Z}^d \to \mathbb{C}`: the trigonometric polynomial
+$`\Delta_j c = \sum_n \psi_j(n) c(n) e_n`, as an element of $`L^p(\mathbb{T}^d)`. Here $`\psi_j` is
+the {lean}`j`-th piece of the inhomogeneous Littlewood–Paley partition built from {lean}`φ`, which
+vanishes outside the ball of radius $`2^j \operatorname{rOut}(\varphi)`, so the sum is finite
+whatever the growth of $`c`. When $`c` is the coefficient sequence
+$`\operatorname{mFourierCoeff}(f)` of some $`f \in L^2(\mathbb{T}^d)`, on $`L^2(\mathbb{T}^d)` it is
+the block {name}`TauCeti.UnitAddTorus.littlewoodPaleyBlock` applied to φ, j and f
+({forward}`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp_mFourierCoeff`). -/
 def littlewoodPaleyBlockLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ) :
     ((d → ℤ) → ℂ) →ₗ[ℂ] Lp ℂ p (volume : Measure (UnitAddTorus d)) where
   toFun c := ∑ n ∈ (finite_setOf_norm_latticePoint_le (2 ^ j * φ.rOut)).toFinset,
@@ -162,30 +186,31 @@ def littlewoodPaleyBlockLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ) :
 
 variable {φ}
 
-/-- `ψⱼ` vanishes outside the finite set of frequencies of norm at most `2^j φ.rOut`, the
-frequencies summed over in the definition of `littlewoodPaleyBlockLp`. -/
+/-- $`\psi_j` vanishes outside the finite set of frequencies of norm at most
+$`2^j \operatorname{rOut}(\varphi)`, the frequencies summed over in the definition of
+{name}`littlewoodPaleyBlockLp`. -/
 theorem inhomogeneousLittlewoodPaley_eq_zero_of_notMem (j : ℕ) {n : d → ℤ}
     (hn : n ∉ (finite_setOf_norm_latticePoint_le (ι := d) (2 ^ j * φ.rOut)).toFinset) :
     φ.inhomogeneousLittlewoodPaley j (latticePoint n) = 0 := by
   simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_le] at hn
   exact φ.inhomogeneousLittlewoodPaley_eq_zero_of_le_norm hn.le
 
-/-- The products `ψⱼ(n) c(n)` vanish outside the finite set of frequencies of norm at most
-`2^j φ.rOut`. -/
+/-- The products $`\psi_j(n) c(n)` vanish outside the finite set of frequencies of norm at most
+$`2^j \operatorname{rOut}(\varphi)`. -/
 theorem support_inhomogeneousLittlewoodPaley_mul_subset (j : ℕ) (c : (d → ℤ) → ℂ) :
     Function.support (fun n ↦ (φ.inhomogeneousLittlewoodPaley j (latticePoint n) : ℂ) * c n) ⊆
       (finite_setOf_norm_latticePoint_le (ι := d) (2 ^ j * φ.rOut)).toFinset :=
   fun n hn ↦ by_contra fun h ↦ hn (by
     simp only [inhomogeneousLittlewoodPaley_eq_zero_of_notMem j h, Complex.ofReal_zero, zero_mul])
 
-/-- The pieces `ψⱼ` of the Littlewood–Paley partition are even on the lattice. -/
+/-- The pieces $`\psi_j` of the Littlewood–Paley partition are even on the lattice. -/
 theorem inhomogeneousLittlewoodPaley_latticePoint_neg (j : ℕ) (n : d → ℤ) :
     φ.inhomogeneousLittlewoodPaley j (latticePoint (-n)) =
       φ.inhomogeneousLittlewoodPaley j (latticePoint n) := by
   rw [latticePoint_neg, φ.inhomogeneousLittlewoodPaley_neg]
 
-/-- The block `Δⱼ c` is the sum of `ψⱼ(n) c(n) eₙ` over any finite set of frequencies outside of
-which `ψⱼ` vanishes. -/
+/-- The block $`\Delta_j c` is the sum of $`\psi_j(n) c(n) e_n` over any finite set of frequencies
+outside of which $`\psi_j` vanishes. -/
 theorem littlewoodPaleyBlockLp_eq_sum {p : ℝ≥0∞} [Fact (1 ≤ p)] {j : ℕ} {s : Finset (d → ℤ)}
     (hs : ∀ n ∉ s, φ.inhomogeneousLittlewoodPaley j (latticePoint n) = 0) (c : (d → ℤ) → ℂ) :
     littlewoodPaleyBlockLp φ p j c =
@@ -201,9 +226,9 @@ theorem littlewoodPaleyBlockLp_eq_sum {p : ℝ≥0∞} [Fact (1 ≤ p)] {j : ℕ
       mFourierLp p n) fun n _ hn ↦ by simp [hs n hn]
   exact h₁.trans h₂.symm
 
-/-- The block `Δⱼ c` agrees almost everywhere with the trigonometric polynomial
-`∑ₙ ψⱼ(n) c(n) eₙ`, the sum taken over any finite set of frequencies outside of which `ψⱼ`
-vanishes. -/
+/-- The block $`\Delta_j c` agrees almost everywhere with the trigonometric polynomial
+$`\sum_n \psi_j(n) c(n) e_n`, the sum taken over any finite set of frequencies outside of which
+$`\psi_j` vanishes. -/
 theorem coeFn_littlewoodPaleyBlockLp {p : ℝ≥0∞} [Fact (1 ≤ p)] {j : ℕ} {s : Finset (d → ℤ)}
     (hs : ∀ n ∉ s, φ.inhomogeneousLittlewoodPaley j (latticePoint n) = 0) (c : (d → ℤ) → ℂ) :
     littlewoodPaleyBlockLp φ p j c =ᵐ[volume] fun x ↦
@@ -211,7 +236,7 @@ theorem coeFn_littlewoodPaleyBlockLp {p : ℝ≥0∞} [Fact (1 ≤ p)] {j : ℕ}
   rw [littlewoodPaleyBlockLp_eq_sum hs]
   exact coeFn_sum_smul_mFourierLp p s _
 
-/-- The Fourier coefficients of the block `Δⱼ c` are `ψⱼ(n) c(n)`. -/
+/-- The Fourier coefficients of the block $`\Delta_j c` are $`\psi_j(n) c(n)`. -/
 @[simp]
 theorem mFourierCoeff_littlewoodPaleyBlockLp {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ)
     (c : (d → ℤ) → ℂ) (n : d → ℤ) :
@@ -228,7 +253,7 @@ theorem mFourierCoeff_littlewoodPaleyBlockLp {p : ℝ≥0∞} [Fact (1 ≤ p)] (
   · rfl
   · simp [hs n hn]
 
-/-- **Parseval's identity for a block.** `‖Δⱼ c‖₂² = ∑ₙ ψⱼ(n)² ‖c(n)‖²`. -/
+/-- *Parseval's identity for a block.* $`\|\Delta_j c\|_2^2 = \sum_n \psi_j(n)^2 \|c(n)\|^2`. -/
 theorem hasSum_norm_sq_littlewoodPaleyBlockLp (j : ℕ) (c : (d → ℤ) → ℂ) :
     HasSum (fun n ↦ φ.inhomogeneousLittlewoodPaley j (latticePoint n) ^ 2 * ‖c n‖ ^ 2)
       (‖littlewoodPaleyBlockLp φ 2 j c‖ ^ 2) :=
@@ -236,7 +261,7 @@ theorem hasSum_norm_sq_littlewoodPaleyBlockLp (j : ℕ) (c : (d → ℤ) → ℂ
     rw [mFourierCoeff_littlewoodPaleyBlockLp, norm_mul, mul_pow, Complex.norm_real,
       Real.norm_eq_abs, sq_abs]
 
-/-- The block `Δⱼ c` only depends on the products `ψⱼ(n) c(n)`. -/
+/-- The block $`\Delta_j c` only depends on the products $`\psi_j(n) c(n)`. -/
 theorem littlewoodPaleyBlockLp_congr {p : ℝ≥0∞} [Fact (1 ≤ p)] {j : ℕ} {c c' : (d → ℤ) → ℂ}
     (h : ∀ n, (φ.inhomogeneousLittlewoodPaley j (latticePoint n) : ℂ) * c n =
       (φ.inhomogeneousLittlewoodPaley j (latticePoint n) : ℂ) * c' n) :
@@ -245,16 +270,17 @@ theorem littlewoodPaleyBlockLp_congr {p : ℝ≥0∞} [Fact (1 ≤ p)] {j : ℕ}
   rw [littlewoodPaleyBlockLp_eq_sum hs, littlewoodPaleyBlockLp_eq_sum hs]
   simp only [h]
 
-/-- The blocks of `c` in `Lᵖ` and in `Lʳ` are the same function: both are the trigonometric
-polynomial `∑ₙ ψⱼ(n) c(n) eₙ`. -/
+/-- The blocks of {lean}`c` in $`L^p` and in $`L^r` are the same function: both are the
+trigonometric polynomial $`\sum_n \psi_j(n) c(n) e_n`. -/
 theorem coeFn_littlewoodPaleyBlockLp_ae_eq (p r : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ r)] (j : ℕ)
     (c : (d → ℤ) → ℂ) :
     littlewoodPaleyBlockLp φ p j c =ᵐ[volume] littlewoodPaleyBlockLp φ r j c := by
   have hs := fun n ↦ inhomogeneousLittlewoodPaley_eq_zero_of_notMem (φ := φ) j (n := n)
   exact (coeFn_littlewoodPaleyBlockLp hs c).trans (coeFn_littlewoodPaleyBlockLp hs c).symm
 
-/-- **Integrating a block against a function.** For `g ∈ Lʳ(𝕋ᵈ)`,
-`∫ (Δⱼ c) g = ∑ₙ ψⱼ(n) c(n) ĝ(-n)`, where the sum has finitely many nonzero terms. -/
+/-- *Integrating a block against a function.* For $`g \in L^r(\mathbb{T}^d)`,
+$`\int (\Delta_j c) g = \sum_n \psi_j(n) c(n) \hat{g}(-n)`, where the sum has finitely many nonzero
+terms. -/
 theorem integral_littlewoodPaleyBlockLp_mul {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)]
     (j : ℕ) (c : (d → ℤ) → ℂ) (g : Lp ℂ r (volume : Measure (UnitAddTorus d))) :
     ∫ x, littlewoodPaleyBlockLp φ p j c x * g x =
@@ -279,8 +305,8 @@ theorem integral_littlewoodPaleyBlockLp_mul {p r : ℝ≥0∞} [Fact (1 ≤ p)] 
   rw [integral_const_mul, mFourierCoeff, neg_neg]
   simp only [smul_eq_mul]
 
-/-- On `L²(𝕋ᵈ)` the block of the Fourier coefficients of `f` is the periodic Littlewood–Paley
-block `Δⱼ f`. -/
+/-- On $`L^2(\mathbb{T}^d)` the block of the Fourier coefficients of {lean}`f` is the periodic
+Littlewood–Paley block $`\Delta_j f`. -/
 @[simp]
 theorem littlewoodPaleyBlockLp_mFourierCoeff (j : ℕ)
     (f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))) :
@@ -288,8 +314,9 @@ theorem littlewoodPaleyBlockLp_mFourierCoeff (j : ℕ)
   refine mFourierBasis.repr.injective (lp.ext (funext fun n ↦ ?_))
   simp [mFourierBasis_repr]
 
-/-- If `f ∈ Lᵖ(𝕋ᵈ)` and `f₂ ∈ L²(𝕋ᵈ)` are the same function, the block of the Fourier coefficients
-of `f` in `Lᵖ(𝕋ᵈ)` is the periodic Littlewood–Paley block `Δⱼ f₂` in `L²(𝕋ᵈ)`. -/
+/-- If $`f \in L^p(\mathbb{T}^d)` and $`f_2 \in L^2(\mathbb{T}^d)` are the same function, the block
+of the Fourier coefficients of {lean}`f` in $`L^p(\mathbb{T}^d)` is the periodic Littlewood–Paley
+block $`\Delta_j f_2` in $`L^2(\mathbb{T}^d)`. -/
 theorem littlewoodPaleyBlockLp_mFourierCoeff_ae_eq {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ)
     {f : Lp ℂ p (volume : Measure (UnitAddTorus d))}
     {f₂ : Lp ℂ 2 (volume : Measure (UnitAddTorus d))} (h : f =ᵐ[volume] f₂) :
@@ -297,7 +324,7 @@ theorem littlewoodPaleyBlockLp_mFourierCoeff_ae_eq {p : ℝ≥0∞} [Fact (1 ≤
   rw [mFourierCoeff_congr_ae h, ← littlewoodPaleyBlockLp_mFourierCoeff]
   exact coeFn_littlewoodPaleyBlockLp_ae_eq p 2 j _
 
-/-- The block of the Fourier coefficients of `f ∈ Lᵖ(𝕋ᵈ)` is additive in `f`. -/
+/-- The block of the Fourier coefficients of $`f \in L^p(\mathbb{T}^d)` is additive in {lean}`f`. -/
 theorem littlewoodPaleyBlockLp_mFourierCoeff_add {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ)
     (f g : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
     littlewoodPaleyBlockLp φ p j (mFourierCoeff ⇑(f + g)) =
@@ -308,7 +335,8 @@ theorem littlewoodPaleyBlockLp_mFourierCoeff_add {p : ℝ≥0∞} [Fact (1 ≤ p
   funext n
   simp only [Pi.add_apply, ← mFourierCoeffCLM_apply, map_add]
 
-/-- The block of the Fourier coefficients of `f ∈ Lᵖ(𝕋ᵈ)` commutes with subtraction in `f`. -/
+/-- The block of the Fourier coefficients of $`f \in L^p(\mathbb{T}^d)` commutes with subtraction in
+{lean}`f`. -/
 theorem littlewoodPaleyBlockLp_mFourierCoeff_sub {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ)
     (f g : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
     littlewoodPaleyBlockLp φ p j (mFourierCoeff ⇑(f - g)) =
@@ -326,8 +354,8 @@ theorem continuous_littlewoodPaleyBlockLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (j :
   simp only [littlewoodPaleyBlockLp, LinearMap.coe_mk, AddHom.coe_mk]
   fun_prop
 
-/-- For `j ≥ 1`, the block `Δⱼ c` vanishes as soon as `c` vanishes on the frequencies `n` with
-`2^{j-1} φ.rIn < ‖n‖`. -/
+/-- For $`j \ge 1`, the block $`\Delta_j c` vanishes as soon as {lean}`c` vanishes on the
+frequencies $`n` with $`2^{j-1} \operatorname{rIn}(\varphi) < \|n\|`. -/
 theorem littlewoodPaleyBlockLp_succ_eq_zero {p : ℝ≥0∞} [Fact (1 ≤ p)] {j : ℕ} {c : (d → ℤ) → ℂ}
     (hc : ∀ n, 2 ^ j * φ.rIn < ‖latticePoint n‖ → c n = 0) :
     littlewoodPaleyBlockLp φ p (j + 1) c = 0 := by
@@ -339,8 +367,9 @@ theorem littlewoodPaleyBlockLp_succ_eq_zero {p : ℝ≥0∞} [Fact (1 ≤ p)] {j
 
 /-! ### Recovering the coefficients from the blocks -/
 
-/-- **Reconstruction of the coefficients.** If `‖n‖ ≤ 2^N φ.rIn`, then
-`c(n) = ∑_{j ≤ N} (Δⱼ c)^(n)`: the pieces `ψⱼ(n)`, `j ≤ N`, sum to `φ(2^{-N} n) = 1`. -/
+/-- *Reconstruction of the coefficients.* If $`\|n\| \le 2^N \operatorname{rIn}(\varphi)`, then
+$`c(n) = \sum_{j \le N} (\Delta_j c)^n`: the pieces $`\psi_j(n)`, $`j \le N`, sum to
+$`\varphi(2^{-N} n) = 1`. -/
 theorem sum_mFourierCoeff_littlewoodPaleyBlockLp {p : ℝ≥0∞} [Fact (1 ≤ p)] {N : ℕ}
     {n : d → ℤ} (hn : ‖latticePoint n‖ ≤ 2 ^ N * φ.rIn) (c : (d → ℤ) → ℂ) :
     ∑ j ∈ Finset.range (N + 1), mFourierCoeff (littlewoodPaleyBlockLp φ p j c) n = c n := by
@@ -349,7 +378,7 @@ theorem sum_mFourierCoeff_littlewoodPaleyBlockLp {p : ℝ≥0∞} [Fact (1 ≤ p
   rw [φ.one_of_mem_closedBall (by simpa [norm_smul, inv_mul_le_iff₀] using hn),
     Complex.ofReal_one, one_mul]
 
-/-- A formal Fourier series is determined by its blocks in any `Lᵖ`. -/
+/-- A formal Fourier series is determined by its blocks in any $`L^p`. -/
 theorem eq_of_forall_littlewoodPaleyBlockLp_eq {p : ℝ≥0∞} [Fact (1 ≤ p)] {c c' : (d → ℤ) → ℂ}
     (h : ∀ j, littlewoodPaleyBlockLp φ p j c = littlewoodPaleyBlockLp φ p j c') : c = c' := by
   funext n
@@ -360,10 +389,11 @@ theorem eq_of_forall_littlewoodPaleyBlockLp_eq {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-! ### Change of bump function -/
 
-/-- **Change of bump function.** The blocks `Δⱼ` and `Δ'ₖ` built from two bump functions `φ` and
-`φ'` interact only at nearby indices: there is `L`, depending only on `φ` and `φ'`, such that
-`Δ'ⱼ c = ∑_{j - L ≤ k < j + L} Δ'ⱼ (ψₖ c)` for every `j` and every `c`, where `ψₖ c` is the
-sequence `n ↦ ψₖ(n) c(n)` of Fourier coefficients of `Δₖ c`. -/
+/-- *Change of bump function.* The blocks $`\Delta_j` and $`\Delta'_k` built from two bump functions
+{lean}`φ` and {lean}`φ'` interact only at nearby indices: there is $`L`, depending only on {lean}`φ`
+and {lean}`φ'`, such that $`\Delta'_j c = \sum_{j - L \le k < j + L} \Delta'_j (\psi_k c)` for every
+$`j` and every $`c`, where $`\psi_k c` is the sequence $`n \mapsto \psi_k(n) c(n)` of Fourier
+coefficients of $`\Delta_k c`. -/
 theorem exists_littlewoodPaleyBlockLp_eq_sum_Ico (φ φ' : ContDiffBump (0 : EuclideanSpace ℝ d)) :
     ∃ L : ℕ, ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ) (c : (d → ℤ) → ℂ),
       littlewoodPaleyBlockLp φ' p j c = ∑ k ∈ Finset.Ico (j - L) (j + L),
@@ -398,9 +428,10 @@ theorem exists_littlewoodPaleyBlockLp_eq_sum_Ico (φ φ' : ContDiffBump (0 : Euc
   rw [Finset.sum_mul]
   exact Finset.sum_congr rfl fun k _ ↦ by ring
 
-/-- **Uniform `Lᵖ` bounds across bump functions.** There is `C`, depending only on `φ'`, such
-that `‖Δ'ⱼ (ψₖ c)‖_p ≤ C ‖Δₖ c‖_p` for every bump function `φ`, every `j`, `k`, `1 ≤ p ≤ ∞` and
-`c`, where the blocks `Δₖ` are built from `φ` and `Δ'ⱼ` from `φ'`. -/
+/-- *Uniform $`L^p` bounds across bump functions.* There is $`C`, depending only on {lean}`φ'`, such
+that $`\|\Delta'_j (\psi_k c)\|_p \le C \|\Delta_k c\|_p` for every bump function $`\varphi`, every
+$`j`, $`k`, $`1 \le p \le \infty` and $`c`, where the blocks $`\Delta_k` are built from $`\varphi`
+and $`\Delta'_j` from {lean}`φ'`. -/
 theorem exists_norm_littlewoodPaleyBlockLp_mul_le (φ' : ContDiffBump (0 : EuclideanSpace ℝ d)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (φ : ContDiffBump (0 : EuclideanSpace ℝ d)) (p : ℝ≥0∞) [Fact (1 ≤ p)]
       (j k : ℕ) (c : (d → ℤ) → ℂ),
@@ -425,9 +456,11 @@ theorem exists_norm_littlewoodPaleyBlockLp_mul_le (φ' : ContDiffBump (0 : Eucli
 
 /-! ### Schwartz multipliers on the blocks -/
 
-/-- **Schwartz multipliers on the periodic blocks.** If the coefficients `ψⱼ(n) c(n)` of the block
-`Δⱼ c` are the multiplied coefficients `σ(n) f̂(n)` of a function `f ∈ Lᵖ(𝕋ᵈ)`, `1 ≤ p ≤ ∞`, for a
-Schwartz function `σ` on `ℝᵈ`, then `‖Δⱼ c‖_p ≤ ‖𝓕⁻ σ‖_{L¹(ℝᵈ)} ‖f‖_p`. -/
+/-- *Schwartz multipliers on the periodic blocks.* If the coefficients $`\psi_j(n) c(n)` of the
+block $`\Delta_j c` are the multiplied coefficients $`\sigma(n) \hat{f}(n)` of a function
+$`f \in L^p(\mathbb{T}^d)`, $`1 \le p \le \infty`, for a Schwartz function {lean}`σ` on
+$`\mathbb{R}^d`, then $`\|\Delta_j c\|_p \le \|\mathcal{F}^- \sigma\|_{L^1(\mathbb{R}^d)} \|f\|_p`.
+-/
 theorem norm_littlewoodPaleyBlockLp_le_of_mul_eq {p : ℝ≥0∞} [Fact (1 ≤ p)] {c : (d → ℤ) → ℂ}
     (σ : 𝓢(EuclideanSpace ℝ d, ℂ)) (j : ℕ) (f : Lp ℂ p (volume : Measure (UnitAddTorus d)))
     (h : ∀ n, (φ.inhomogeneousLittlewoodPaley j (latticePoint n) : ℂ) * c n =
@@ -455,9 +488,10 @@ theorem norm_littlewoodPaleyBlockLp_le_of_mul_eq {p : ℝ≥0∞} [Fact (1 ≤ p
         rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (integral_nonneg fun _ ↦ norm_nonneg _)]
 
 variable (φ) in
-/-- **The periodic blocks are bounded on `Lᵖ(𝕋ᵈ)`.** There is `C ≥ 0`, depending only on `φ`,
-such that for every `1 ≤ p ≤ ∞`, every `j` and every `f ∈ Lᵖ(𝕋ᵈ)`, the block `Δⱼ f̂` of the Fourier
-coefficients of `f` satisfies `‖Δⱼ f̂‖_p ≤ C ‖f‖_p`. -/
+/-- *The periodic blocks are bounded on $`L^p(\mathbb{T}^d)`.* There is $`C \ge 0`, depending only
+on {lean}`φ`, such that for every $`1 \le p \le \infty`, every $`j` and every
+$`f \in L^p(\mathbb{T}^d)`, the block $`\Delta_j \hat{f}` of the Fourier coefficients of $`f`
+satisfies $`\|\Delta_j \hat{f}\|_p \le C \|f\|_p`. -/
 theorem exists_norm_littlewoodPaleyBlockLp_mFourierCoeff_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ)
       (f : Lp ℂ p (volume : Measure (UnitAddTorus d))),
@@ -471,8 +505,8 @@ theorem exists_norm_littlewoodPaleyBlockLp_mFourierCoeff_le :
 
 /-! ### Bernstein's inequality for the blocks -/
 
-/-- `ψⱼ` vanishes at the lattice points `n` with `2^j max 1 φ.rOut < ‖n‖`, for the supremum norm
-of `n : ℤᵈ`, which is at most the Euclidean norm of `n`. -/
+/-- $`\psi_j` vanishes at the lattice points {lean}`n` with {lean}`2 ^ j * max 1 φ.rOut < ‖n‖`, for
+the supremum norm of $`n : \mathbb{Z}^d`, which is at most the Euclidean norm of {lean}`n`. -/
 theorem inhomogeneousLittlewoodPaley_latticePoint_eq_zero {j : ℕ} {n : d → ℤ}
     (hn : 2 ^ j * max 1 φ.rOut < ‖n‖) :
     φ.inhomogeneousLittlewoodPaley j (latticePoint n) = 0 := by
@@ -481,14 +515,16 @@ theorem inhomogeneousLittlewoodPaley_latticePoint_eq_zero {j : ℕ} {n : d → �
     _ ≤ ‖latticePoint n‖ := hn.le.trans (norm_le_norm_latticePoint n)
 
 variable (φ) in
-/-- **Bernstein's inequality for the periodic blocks.** There is `C ≥ 0`, depending only on `d` and
-`φ`, such that for `1 ≤ p ≤ r ≤ ∞`, every `j` and every formal Fourier series `c`,
+/-- *Bernstein's inequality for the periodic blocks.* There is $`C \ge 0`, depending only on
+{lean}`d` and {lean}`φ`, such that for $`1 \le p \le r \le \infty`, every $`j` and every formal
+Fourier series $`c`,
 
-`‖Δⱼ c‖_r ≤ C 2^{j d (1/p - 1/r)} ‖Δⱼ c‖_p`,
+$`\|\Delta_j c\|_r \le C 2^{j d (1/p - 1/r)} \|\Delta_j c\|_p`,
 
-where `d` is the dimension of the torus and `1/∞ = 0`. The block `Δⱼ c` is a trigonometric
-polynomial with frequencies of size at most `2^j φ.rOut`, so this is Nikol'skii's inequality
-`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm` at that scale. -/
+where {lean}`d` is the dimension of the torus and $`1/\infty = 0`. The block $`\Delta_j c` is a
+trigonometric polynomial with frequencies of size at most $`2^j \operatorname{rOut}(\varphi)`, so
+this is Nikol'skii's inequality
+{name}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm` at that scale. -/
 theorem exists_norm_littlewoodPaleyBlockLp_le_of_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p r : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ r)], p ≤ r →
       ∀ (j : ℕ) (c : (d → ℤ) → ℂ), ‖littlewoodPaleyBlockLp φ r j c‖ ≤
@@ -530,8 +566,9 @@ theorem exists_norm_littlewoodPaleyBlockLp_le_of_le :
     _ = _ := by ring
 
 variable (φ) in
-/-- The weighted form of `exists_norm_littlewoodPaleyBlockLp_le_of_le`: the weight `2^{j s}` of
-`B^s_{p,q}(𝕋ᵈ)` controls the weight `2^{j (s - d (1/p - 1/r))}` of the `r`-th block norms. -/
+/-- The weighted form of {name}`exists_norm_littlewoodPaleyBlockLp_le_of_le`: the weight $`2^{j s}`
+of $`B^s_{p,q}(\mathbb{T}^d)` controls the weight $`2^{j (s - d (1/p - 1/r))}` of the $`r`-th block
+norms. -/
 private theorem exists_rpow_sub_mul_norm_littlewoodPaleyBlockLp_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (s : ℝ) (p r : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ r)], p ≤ r →
       ∀ (j : ℕ) (c : (d → ℤ) → ℂ),
@@ -554,9 +591,10 @@ section MemBesov
 
 variable (φ) (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- A formal Fourier series with coefficients `c : ℤᵈ → ℂ` lies in the **periodic Besov space**
-`B^s_{p,q}(𝕋ᵈ)` built from the Littlewood–Paley partition of `φ` if the weighted `Lᵖ` norms
-`2^{js} ‖Δⱼ c‖_p` of its blocks form an `ℓ^q` sequence. -/
+/-- A formal Fourier series with coefficients $`c : \mathbb{Z}^d \to \mathbb{C}` lies in the
+*periodic Besov space* $`B^s_{p,q}(\mathbb{T}^d)` built from the Littlewood–Paley partition of
+{lean}`φ` if the weighted $`L^p` norms $`2^{js} \|\Delta_j c\|_p` of its blocks form an
+$`\mathcal{l}^q` sequence. -/
 def MemBesov (c : (d → ℤ) → ℂ) : Prop :=
   Memℓp (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j c‖) q
 
@@ -591,7 +629,7 @@ theorem MemBesov.sub {c c' : (d → ℤ) → ℂ} (hc : MemBesov φ s p q c)
     (hc' : MemBesov φ s p q c') : MemBesov φ s p q (c - c') := by
   simpa [sub_eq_add_neg] using hc.add hc'.neg
 
-/-- **Trigonometric polynomials lie in every periodic Besov space.** A formal Fourier series with
+/-- *Trigonometric polynomials lie in every periodic Besov space.* A formal Fourier series with
 finitely many nonzero coefficients has only finitely many nonzero blocks. -/
 theorem memBesov_of_finite_support {c : (d → ℤ) → ℂ} (hc : (Function.support c).Finite) :
     MemBesov φ s p q c := by
@@ -610,21 +648,23 @@ theorem memBesov_of_finite_support {c : (d → ℤ) → ℂ} (hc : (Function.sup
   have := mul_le_mul_of_nonneg_right hpow φ.rIn_pos.le
   linarith
 
-/-- **Monotonicity of the Besov scale.** `B^s_{p,q}(𝕋ᵈ) ⊆ B^{s'}_{p,q'}(𝕋ᵈ)` for `s' ≤ s` and
-`q ≤ q'`. -/
+/-- *Monotonicity of the Besov scale.*
+$`B^s_{p,q}(\mathbb{T}^d) \subseteq B^{s'}_{p,q'}(\mathbb{T}^d)` for $`s' \le s` and $`q \le q'`. -/
 theorem MemBesov.mono {c : (d → ℤ) → ℂ} {s' : ℝ} {q' : ℝ≥0∞} (hc : MemBesov φ s p q c)
     (hs : s' ≤ s) (hq : q ≤ q') : MemBesov φ s' p q' c :=
   Memℓp.two_rpow_mul_mono hc hs hq
 
-/-- **Strict monotonicity of the Besov scale.** `B^s_{p,q}(𝕋ᵈ) ⊆ B^{s'}_{p,q'}(𝕋ᵈ)` for `s' < s`,
-every `q` and every `q' ≠ 0`: the weighted blocks for `s'` decay geometrically. -/
+/-- *Strict monotonicity of the Besov scale.*
+$`B^s_{p,q}(\mathbb{T}^d) \subseteq B^{s'}_{p,q'}(\mathbb{T}^d)` for $`s' < s`, every {lean}`q` and
+every $`q' \ne 0`: the weighted blocks for {lean}`s'` decay geometrically. -/
 theorem MemBesov.of_lt {c : (d → ℤ) → ℂ} {s' : ℝ} {q' : ℝ≥0∞} (hc : MemBesov φ s p q c)
     (hs : s' < s) (hq' : q' ≠ 0) : MemBesov φ s' p q' c :=
   Memℓp.two_rpow_mul_of_lt hc hs hq'
 
-/-- **The weighted blocks of another bump function.** There are `K ≥ 0` and `L`, depending only
-on `φ`, `φ'` and `s`, with
-`2^{js} ‖Δ'ⱼ c‖_p ≤ K ∑_{j - L ≤ k < j + L} 2^{ks} ‖Δₖ c‖_p` for every `j`, `p` and `c`. -/
+/-- *The weighted blocks of another bump function.* There are $`K \ge 0` and $`L`, depending only on
+{lean}`φ`, {lean}`φ'` and {lean}`s`, with
+$`2^{js} \|\Delta'_j c\|_p \le K \sum_{j - L \le k < j + L} 2^{ks} \|\Delta_k c\|_p` for every $`j`,
+$`p` and $`c`. -/
 theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_sum_Ico
     (φ φ' : ContDiffBump (0 : EuclideanSpace ℝ d)) (s : ℝ) :
     ∃ K : ℝ, ∃ L : ℕ, 0 ≤ K ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ) (c : (d → ℤ) → ℂ),
@@ -640,9 +680,9 @@ theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_sum_Ico
     (x := fun k ↦ littlewoodPaleyBlockLp φ p k c) (fun k ↦ hC φ p j k c) j L
   rwa [max_eq_left hC0] at h
 
-/-- **Independence of the bump function.** A formal Fourier series in the periodic Besov space
-`B^s_{p,q}(𝕋ᵈ)` built from the Littlewood–Paley partition of `φ` lies in the periodic Besov space
-`B^s_{p,q}(𝕋ᵈ)` built from any other bump function `φ'`. -/
+/-- *Independence of the bump function.* A formal Fourier series in the periodic Besov space
+$`B^s_{p,q}(\mathbb{T}^d)` built from the Littlewood–Paley partition of {lean}`φ` lies in the
+periodic Besov space $`B^s_{p,q}(\mathbb{T}^d)` built from any other bump function {lean}`φ'`. -/
 theorem MemBesov.of_bump {c : (d → ℤ) → ℂ} (hc : MemBesov φ s p q c)
     (φ' : ContDiffBump (0 : EuclideanSpace ℝ d)) : MemBesov φ' s p q c := by
   obtain ⟨K, L, _, hKL⟩ := exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_sum_Ico φ φ' s
@@ -650,10 +690,10 @@ theorem MemBesov.of_bump {c : (d → ℤ) → ℂ} (hc : MemBesov φ s p q c)
   rw [Real.norm_of_nonneg (by positivity)]
   exact hKL p j c
 
-/-- **The Bernstein embedding.** For `p ≤ r`,
-`B^s_{p,q}(𝕋ᵈ) ⊆ B^{s - d (1/p - 1/r)}_{r,q}(𝕋ᵈ)`, where `d` is the dimension of the torus and
-`1/∞ = 0`: raising the integrability exponent of the blocks from `p` to `r` costs `d (1/p - 1/r)`
-orders of smoothness. -/
+/-- *The Bernstein embedding.* For $`p \le r`,
+$`B^s_{p,q}(\mathbb{T}^d) \subseteq B^{s - d (1/p - 1/r)}_{r,q}(\mathbb{T}^d)`, where {lean}`d` is
+the dimension of the torus and $`1/\infty = 0`: raising the integrability exponent of the blocks
+from {lean}`p` to {lean}`r` costs $`d(1/p - 1/r)` orders of smoothness. -/
 theorem MemBesov.mono_exponent {c : (d → ℤ) → ℂ} {r : ℝ≥0∞} [Fact (1 ≤ r)]
     (hc : MemBesov φ s p q c) (hpr : p ≤ r) :
     MemBesov φ (s - Fintype.card d * (p.toReal⁻¹ - r.toReal⁻¹)) r q c := by
@@ -667,10 +707,11 @@ end MemBesov
 /-! ### The bundled periodic Besov space -/
 
 variable (φ) in
-/-- The **periodic Besov space** `B^s_{p,q}(𝕋ᵈ)` built from the Littlewood–Paley partition of the
-bump function `φ`: the formal Fourier series `c : ℤᵈ → ℂ` whose blocks `Δⱼ c` have weighted `Lᵖ`
-norms `2^{js} ‖Δⱼ c‖_p` forming an `ℓ^q` sequence. For `1 ≤ q` it is a Banach space with
-`‖c‖ = ‖(2^{js} ‖Δⱼ c‖_p)ⱼ‖_{ℓ^q}`. -/
+/-- The *periodic Besov space* $`B^s_{p,q}(\mathbb{T}^d)` built from the Littlewood–Paley partition
+of the bump function {lean}`φ`: the formal Fourier series $`c : \mathbb{Z}^d \to \mathbb{C}` whose
+blocks $`\Delta_j c` have weighted $`L^p` norms $`2^{js} \|\Delta_j c\|_p` forming an
+$`\mathcal{l}^q` sequence. For $`1 \le q` it is a Banach space with
+$`\|c\| = \|(2^{js} \|\Delta_j c\|_p)_j\|_{\mathcal{l}^q}`. -/
 structure BesovSpace (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] where
   /-- The Fourier coefficients of an element of the periodic Besov space. -/
   coeff : (d → ℤ) → ℂ
@@ -744,7 +785,8 @@ instance : Module ℂ (BesovSpace φ s p q) :=
     (⟨⟨coeff, coeff_zero⟩, coeff_add⟩ : BesovSpace φ s p q →+ ((d → ℤ) → ℂ)) coeff_smul
 
 variable (φ s p q) in
-/-- The Fourier coefficients of an element of `B^s_{p,q}(𝕋ᵈ)`, as an injective linear map. -/
+/-- The Fourier coefficients of an element of $`B^s_{p,q}(\mathbb{T}^d)`, as an injective linear
+map. -/
 def coeffₗ : BesovSpace φ s p q →ₗ[ℂ] (d → ℤ) → ℂ where
   toFun := coeff
   map_add' := coeff_add
@@ -759,8 +801,8 @@ theorem coeff_sum {ι : Type*} (t : Finset ι) (u : ι → BesovSpace φ s p q) 
     (∑ i ∈ t, u i).coeff = ∑ i ∈ t, (u i).coeff :=
   map_sum (coeffₗ φ s p q) u t
 
-/-- The weighted blocks `(2^{js} Δⱼ u)ⱼ` of an element `u` of `B^s_{p,q}(𝕋ᵈ)`, an `ℓ^q` sequence of
-`Lᵖ` functions. -/
+/-- The weighted blocks $`(2^{js} \Delta_j u)_j` of an element {lean}`u` of
+$`B^s_{p,q}(\mathbb{T}^d)`, an $`\mathcal{l}^q` sequence of $`L^p` functions. -/
 def weightedBlocks (u : BesovSpace φ s p q) :
     lp (fun _ : ℕ ↦ Lp ℂ p (volume : Measure (UnitAddTorus d))) q :=
   ⟨fun j ↦ (((2 : ℝ) ^ (s * j) : ℝ) : ℂ) • littlewoodPaleyBlockLp φ p j u.coeff,
@@ -799,7 +841,8 @@ theorem weightedBlocks_injective :
   simp only [← weightedBlocks_apply, h]
 
 variable (φ s p q) in
-/-- The weighted blocks `u ↦ (2^{js} Δⱼ u)ⱼ`, as an injective linear map into `ℓ^q(ℕ, Lᵖ)`. -/
+/-- The weighted blocks $`u \mapsto (2^{js} \Delta_j u)_j`, as an injective linear map into
+$`\mathcal{l}^q(\mathbb{N}, L^p)`. -/
 def weightedBlocksₗ :
     BesovSpace φ s p q →ₗ[ℂ] lp (fun _ : ℕ ↦ Lp ℂ p (volume : Measure (UnitAddTorus d))) q where
   toFun := weightedBlocks
@@ -810,8 +853,9 @@ def weightedBlocksₗ :
 theorem weightedBlocksₗ_apply (u : BesovSpace φ s p q) :
     weightedBlocksₗ φ s p q u = u.weightedBlocks := (rfl)
 
-/-- The `n`-th Fourier coefficient recovered from the weighted blocks:
-`c(n) = ∑_{j ≤ N} 2^{-js} (2^{js} Δⱼ c)^(n)` as soon as `‖n‖ ≤ 2^N φ.rIn`. -/
+/-- The {lean}`n`-th Fourier coefficient recovered from the weighted blocks:
+$`c(n) = \sum_{j \le N} 2^{-js} (2^{js} \Delta_j c)^n` as soon as
+$`\|n\| \le 2^N \operatorname{rIn}(\varphi)`. -/
 private theorem coeff_eq_sum_weightedBlocks (u : BesovSpace φ s p q) {N : ℕ} {n : d → ℤ}
     (hn : ‖latticePoint n‖ ≤ 2 ^ N * φ.rIn) :
     u.coeff n = ∑ j ∈ Finset.range (N + 1),
@@ -830,7 +874,8 @@ instance : NormedAddCommGroup (BesovSpace φ s p q) :=
   fast_instance% NormedAddCommGroup.induced _ _ (weightedBlocksₗ φ s p q)
     (by exact weightedBlocks_injective)
 
-/-- The norm of `u ∈ B^s_{p,q}(𝕋ᵈ)` is the `ℓ^q(ℕ, Lᵖ)` norm of its weighted blocks. -/
+/-- The norm of $`u \in B^s_{p,q}(\mathbb{T}^d)` is the $`\mathcal{l}^q(\mathbb{N}, L^p)` norm of
+its weighted blocks. -/
 @[simp]
 theorem norm_weightedBlocks (u : BesovSpace φ s p q) : ‖u.weightedBlocks‖ = ‖u‖ := (rfl)
 
@@ -838,8 +883,9 @@ instance : NormedSpace ℂ (BesovSpace φ s p q) where
   norm_smul_le a u := by simp [← norm_weightedBlocks, norm_smul]
 
 variable (φ s p q) in
-/-- The weighted blocks `u ↦ (2^{js} Δⱼ u)ⱼ`, as a linear isometry into `ℓ^q(ℕ, Lᵖ)`: the norm of
-`B^s_{p,q}(𝕋ᵈ)` is the norm induced by the weighted blocks. -/
+/-- The weighted blocks $`u \mapsto (2^{js} \Delta_j u)_j`, as a linear isometry into
+$`\mathcal{l}^q(\mathbb{N}, L^p)`: the norm of $`B^s_{p,q}(\mathbb{T}^d)` is the norm induced by the
+weighted blocks. -/
 def weightedBlocksₗᵢ :
     BesovSpace φ s p q →ₗᵢ[ℂ] lp (fun _ : ℕ ↦ Lp ℂ p (volume : Measure (UnitAddTorus d))) q where
   toLinearMap := weightedBlocksₗ φ s p q
@@ -849,15 +895,16 @@ def weightedBlocksₗᵢ :
 theorem weightedBlocksₗᵢ_apply (u : BesovSpace φ s p q) :
     weightedBlocksₗᵢ φ s p q u = u.weightedBlocks := (rfl)
 
-/-- **The single-block bound.** Each weighted block `2^{js} ‖Δⱼ u‖_p` is at most `‖u‖`. -/
+/-- *The single-block bound.* Each weighted block $`2^{js} \|\Delta_j u\|_p` is at most $`\|u\|`. -/
 theorem rpow_mul_norm_littlewoodPaleyBlockLp_le (u : BesovSpace φ s p q) (j : ℕ) :
     2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j u.coeff‖ ≤ ‖u‖ := by
   rw [← norm_weightedBlocks_apply, ← norm_weightedBlocks]
   exact lp.norm_apply_le_norm (zero_lt_one.trans_le Fact.out).ne' _ j
 
-/-- **A blockwise bound gives a norm bound.** If `B ≥ 0` and the weighted blocks of
-`v ∈ B^{s'}_{p,q}(𝕋ᵈ)` are bounded by `B` times those of `u ∈ B^s_{p,q}(𝕋ᵈ)`, that is
-`2^{js'} ‖Δⱼ v‖_p ≤ B 2^{js} ‖Δⱼ u‖_p` for every `j`, then `‖v‖ ≤ B ‖u‖`. -/
+/-- *A blockwise bound gives a norm bound.* If $`B \ge 0` and the weighted blocks of
+$`v \in B^{s'}_{p,q}(\mathbb{T}^d)` are bounded by {lean}`B` times those of
+$`u \in B^s_{p,q}(\mathbb{T}^d)`, that is $`2^{js'} \|\Delta_j v\|_p \le B 2^{js} \|\Delta_j u\|_p`
+for every $`j`, then $`\|v\| \le B \|u\|`. -/
 theorem norm_le_mul_norm_of_forall_rpow_mul_norm_le {s' B : ℝ} (hB : 0 ≤ B)
     {u : BesovSpace φ s p q} {v : BesovSpace φ s' p q}
     (h : ∀ j : ℕ, 2 ^ (s' * j) * ‖littlewoodPaleyBlockLp φ p j v.coeff‖ ≤
@@ -869,7 +916,8 @@ theorem norm_le_mul_norm_of_forall_rpow_mul_norm_le {s' B : ℝ} (hB : 0 ≤ B)
     norm_weightedBlocks_apply, norm_weightedBlocks_apply]
   exact h j
 
-/-- For `q < ∞` the norm of `B^s_{p,q}(𝕋ᵈ)` is `(∑ⱼ (2^{js} ‖Δⱼ u‖_p)^q)^{1/q}`. -/
+/-- For $`q < \infty` the norm of $`B^s_{p,q}(\mathbb{T}^d)` is
+$`\left(\sum_j (2^{js} \|\Delta_j u\|_p)^q\right)^{1/q}`. -/
 theorem norm_eq_tsum_rpow (hq : q ≠ ∞) (u : BesovSpace φ s p q) :
     ‖u‖ = (∑' j : ℕ, (2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j u.coeff‖) ^ q.toReal) ^
       (1 / q.toReal) := by
@@ -877,14 +925,16 @@ theorem norm_eq_tsum_rpow (hq : q ≠ ∞) (u : BesovSpace φ s p q) :
     lp.norm_eq_tsum_rpow (ENNReal.toReal_pos (zero_lt_one.trans_le Fact.out).ne' hq)]
   simp_rw [norm_weightedBlocks_apply]
 
-/-- For `q = ∞` the norm of `B^s_{p,∞}(𝕋ᵈ)` is `supⱼ 2^{js} ‖Δⱼ u‖_p`. -/
+/-- For $`q = \infty` the norm of $`B^s_{p,\infty}(\mathbb{T}^d)` is
+$`\sup_j 2^{js} \|\Delta_j u\|_p`. -/
 theorem norm_eq_ciSup (u : BesovSpace φ s p ∞) :
     ‖u‖ = ⨆ j : ℕ, 2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j u.coeff‖ := by
   rw [← norm_weightedBlocks, lp.norm_eq_ciSup]
   simp_rw [norm_weightedBlocks_apply]
 
-/-- **The coefficients are tempered.** If `‖n‖ ≤ 2^N φ.rIn`, the `n`-th Fourier coefficient of
-`u ∈ B^s_{p,q}(𝕋ᵈ)` is bounded by `∑_{j ≤ N} 2^{-js} ‖u‖`. -/
+/-- *The coefficients are tempered.* If $`\|n\| \le 2^N \operatorname{rIn}(\varphi)`, the
+{lean}`n`-th Fourier coefficient of $`u \in B^s_{p,q}(\mathbb{T}^d)` is bounded by
+$`\sum_{j \le N} 2^{-js} \|u\|`. -/
 theorem norm_coeff_le (u : BesovSpace φ s p q) {N : ℕ} {n : d → ℤ}
     (hn : ‖latticePoint n‖ ≤ 2 ^ N * φ.rIn) :
     ‖u.coeff n‖ ≤ (∑ j ∈ Finset.range (N + 1), ((2 : ℝ) ^ (s * j))⁻¹) * ‖u‖ := by
@@ -895,7 +945,8 @@ theorem norm_coeff_le (u : BesovSpace φ s p q) {N : ℕ} {n : d → ℤ}
   exact rpow_mul_norm_littlewoodPaleyBlockLp_le u j
 
 variable (φ s p q) in
-/-- The `n`-th Fourier coefficient on `B^s_{p,q}(𝕋ᵈ)`, as a continuous linear functional. -/
+/-- The {lean}`n`-th Fourier coefficient on $`B^s_{p,q}(\mathbb{T}^d)`, as a continuous linear
+functional. -/
 def coeffCLM (n : d → ℤ) : BesovSpace φ s p q →L[ℂ] ℂ :=
   LinearMap.mkContinuous ((LinearMap.proj n).comp (coeffₗ φ s p q))
     (∑ j ∈ Finset.range ((φ.exists_le_two_pow_mul_rIn ‖latticePoint n‖).choose + 1),
@@ -906,10 +957,11 @@ def coeffCLM (n : d → ℤ) : BesovSpace φ s p q →L[ℂ] ℂ :=
 theorem coeffCLM_apply (n : d → ℤ) (u : BesovSpace φ s p q) :
     coeffCLM φ s p q n u = u.coeff n := (rfl)
 
-/-- The weighted blocks of the elements of `B^s_{p,q}(𝕋ᵈ)` form a closed subset of
-`ℓ^q(ℕ, Lᵖ)`: a sequence `G` of `Lᵖ` functions is a sequence of weighted blocks exactly when
-`Gⱼ = 2^{js} Δⱼ c` for the coefficients `c` recovered from `G` by
-`TauCeti.UnitAddTorus.sum_mFourierCoeff_littlewoodPaleyBlockLp`, a condition continuous in `G`. -/
+/-- The weighted blocks of the elements of $`B^s_{p,q}(\mathbb{T}^d)` form a closed subset of
+$`\mathcal{l}^q(\mathbb{N}, L^p)`: a sequence $`G` of $`L^p` functions is a sequence of weighted
+blocks exactly when $`G_j = 2^{js} \Delta_j c` for the coefficients $`c` recovered from $`G` by
+{name}`TauCeti.UnitAddTorus.sum_mFourierCoeff_littlewoodPaleyBlockLp`, a condition continuous in
+$`G`. -/
 theorem isClosed_range_weightedBlocks :
     IsClosed (Set.range (weightedBlocks : BesovSpace φ s p q → _)) := by
   choose N hN using fun n : d → ℤ ↦ φ.exists_le_two_pow_mul_rIn ‖latticePoint n‖
@@ -938,14 +990,15 @@ theorem isClosed_range_weightedBlocks :
     (((continuous_littlewoodPaleyBlockLp (φ := φ) p j).comp hΛ).const_smul
       ((((2 : ℝ) ^ (s * j) : ℝ) : ℂ)))
 
-/-- **Completeness.** The periodic Besov space `B^s_{p,q}(𝕋ᵈ)` is a Banach space. -/
+/-- *Completeness.* The periodic Besov space $`B^s_{p,q}(\mathbb{T}^d)` is a Banach space. -/
 instance : CompleteSpace (BesovSpace φ s p q) := by
   rw [completeSpace_iff_isComplete_range (weightedBlocksₗᵢ φ s p q).isometry.isUniformInducing]
   exact isClosed_range_weightedBlocks.isComplete
 
-/-- **Window bounds by an `ℓ^q` sequence.** If every weighted block `2^{js} ‖Δⱼ v‖_p` of
-`v ∈ B^s_{p,q}(𝕋ᵈ)` is at most `K` times the sum of the `‖bₖ‖` over the window
-`j - L ≤ k < j + L`, for some `b ∈ ℓ^q`, then `‖v‖ ≤ K (2 L) ‖b‖`. -/
+/-- *Window bounds by an $`\mathcal{l}^q` sequence.* If every weighted block
+$`2^{js} \|\Delta_j v\|_p` of $`v \in B^s_{p,q}(\mathbb{T}^d)` is at most {lean}`K` times the sum of
+the $`\|b_k\|` over the window $`j - L \le k < j + L`, for some $`b \in \mathcal{l}^q`, then
+$`\|v\| \le K (2 L) \|b\|`. -/
 theorem norm_le_of_forall_rpow_mul_norm_le_sum_Ico {K : ℝ} (hK : 0 ≤ K) {L : ℕ}
     (v : BesovSpace φ s p q) (b : lp (fun _ : ℕ ↦ ℝ) q)
     (h : ∀ j : ℕ, 2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ p j v.coeff‖ ≤
@@ -965,9 +1018,10 @@ theorem norm_le_of_forall_rpow_mul_norm_le_sum_Ico {K : ℝ} (hK : 0 ≤ K) {L :
         exact hwn.trans_eq (by rw [lp.norm_toNorm])
     _ = K * (2 * L) * ‖b‖ := by ring
 
-/-- **Window bounds.** If each weighted block `2^{js} ‖Δ'ⱼ v‖` of `v`, taken in a periodic Besov
-space built from a bump function `φ'`, is at most `K` times the sum of the weighted blocks
-`2^{ks} ‖Δₖ u‖` of `u` over the window `j - L ≤ k < j + L`, then `‖v‖ ≤ K (2 L) ‖u‖`. -/
+/-- *Window bounds.* If each weighted block $`2^{js} \|\Delta'_j v\|` of {lean}`v`, taken in a
+periodic Besov space built from a bump function {lean}`φ'`, is at most {lean}`K` times the sum of
+the weighted blocks $`2^{ks} \|\Delta_k u\|` of {lean}`u` over the window $`j - L \le k < j + L`,
+then $`\|v\| \le K (2 L) \|u\|`. -/
 theorem norm_le_of_rpow_mul_norm_le_sum_Ico {φ' : ContDiffBump (0 : EuclideanSpace ℝ d)}
     {K : ℝ} (hK : 0 ≤ K) {L : ℕ} (u : BesovSpace φ s p q) (v : BesovSpace φ' s p q)
     (h : ∀ j : ℕ, 2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ' p j v.coeff‖ ≤
@@ -978,8 +1032,9 @@ theorem norm_le_of_rpow_mul_norm_le_sum_Ico {φ' : ContDiffBump (0 : EuclideanSp
   simp only [lp.coe_toNorm, norm_norm]
   simpa only [norm_weightedBlocks_apply] using h j
 
-/-- The norms of `B^s_{p,q}(𝕋ᵈ)` built from two bump functions are comparable: there is `C`,
-depending only on `φ`, `φ'` and `s`, with `‖u‖_{B'} ≤ C ‖u‖_B` for all `1 ≤ p, q ≤ ∞`. -/
+/-- The norms of $`B^s_{p,q}(\mathbb{T}^d)` built from two bump functions are comparable: there is
+$`C`, depending only on {lean}`φ`, {lean}`φ'` and {lean}`s`, with $`\|u\|_{B'} \le C \|u\|_B` for
+all $`1 \le p, q \le \infty`. -/
 private theorem exists_norm_of_bump_le (φ' : ContDiffBump (0 : EuclideanSpace ℝ d)) :
     ∃ C : ℝ, ∀ (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (u : BesovSpace φ s p q),
       ‖(⟨u.coeff, u.memBesov_coeff.of_bump φ'⟩ : BesovSpace φ' s p q)‖ ≤ C * ‖u‖ := by
@@ -987,10 +1042,10 @@ private theorem exists_norm_of_bump_le (φ' : ContDiffBump (0 : EuclideanSpace �
   exact ⟨K * (2 * L), fun p q _ _ u ↦ norm_le_of_rpow_mul_norm_le_sum_Ico hK u _
     fun j ↦ hKL p j u.coeff⟩
 
-/-- **Independence of the bump function.** The periodic Besov spaces `B^s_{p,q}(𝕋ᵈ)` built from
-the Littlewood–Paley partitions of two bump functions `φ` and `φ'` consist of the same formal
-Fourier series, with equivalent norms: the identity on Fourier coefficients is an isomorphism of
-normed spaces between them. -/
+/-- *Independence of the bump function.* The periodic Besov spaces $`B^s_{p,q}(\mathbb{T}^d)` built
+from the Littlewood–Paley partitions of two bump functions {lean}`φ` and {lean}`φ'` consist of the
+same formal Fourier series, with equivalent norms: the identity on Fourier coefficients is an
+isomorphism of normed spaces between them. -/
 def bumpEquiv (φ φ' : ContDiffBump (0 : EuclideanSpace ℝ d)) (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] : BesovSpace φ s p q ≃L[ℂ] BesovSpace φ' s p q :=
   LinearEquiv.toContinuousLinearEquivOfBounds
@@ -1019,8 +1074,8 @@ section Inclusion
 
 variable {s' : ℝ} {q' : ℝ≥0∞} [Fact (1 ≤ q')]
 
-/-- For `s' ≤ s` and `q ≤ q'`, the `B^{s'}_{p,q'}(𝕋ᵈ)` norm of a formal Fourier series is at most
-its `B^s_{p,q}(𝕋ᵈ)` norm. -/
+/-- For $`s' \le s` and $`q \le q'`, the $`B^{s'}_{p,q'}(\mathbb{T}^d)` norm of a formal Fourier
+series is at most its $`B^s_{p,q}(\mathbb{T}^d)` norm. -/
 private theorem norm_le_of_coeff_eq_of_le (hs : s' ≤ s) (hq : q ≤ q')
     {u : BesovSpace φ s p q} {v : BesovSpace φ s' p q'} (h : u.coeff = v.coeff) :
     ‖v‖ ≤ ‖u‖ := by
@@ -1030,8 +1085,8 @@ private theorem norm_le_of_coeff_eq_of_le (hs : s' ≤ s) (hq : q ≤ q')
   gcongr
   exact one_le_two
 
-/-- For `s' < s`, the `B^{s'}_{p,q'}(𝕋ᵈ)` norm of a formal Fourier series is at most
-`(1 - 2^{s' - s})⁻¹` times its `B^s_{p,q}(𝕋ᵈ)` norm. -/
+/-- For $`s' < s`, the $`B^{s'}_{p,q'}(\mathbb{T}^d)` norm of a formal Fourier series is at most
+$`(1 - 2^{s' - s})^{-1}` times its $`B^s_{p,q}(\mathbb{T}^d)` norm. -/
 private theorem norm_le_of_coeff_eq_of_lt (hs : s' < s) {u : BesovSpace φ s p q}
     {v : BesovSpace φ s' p q'} (h : u.coeff = v.coeff) :
     ‖v‖ ≤ (1 - 2 ^ (s' - s))⁻¹ * ‖u‖ := by
@@ -1043,9 +1098,10 @@ private theorem norm_le_of_coeff_eq_of_lt (hs : s' < s) {u : BesovSpace φ s p q
   exact mul_le_mul_of_nonneg_left (rpow_mul_norm_littlewoodPaleyBlockLp_le u j) (by positivity)
 
 variable (φ p) in
-/-- **Monotonicity of the periodic Besov scale.** For `s' ≤ s` and `q ≤ q'`,
-`B^s_{p,q}(𝕋ᵈ) ⊆ B^{s'}_{p,q'}(𝕋ᵈ)` with `‖u‖_{B^{s'}_{p,q'}} ≤ ‖u‖_{B^s_{p,q}}`. At the level of
-the predicate this is `TauCeti.UnitAddTorus.MemBesov.mono`. -/
+/-- *Monotonicity of the periodic Besov scale.* For $`s' \le s` and $`q \le q'`,
+$`B^s_{p,q}(\mathbb{T}^d) \subseteq B^{s'}_{p,q'}(\mathbb{T}^d)` with
+$`\|u\|_{B^{s'}_{p,q'}} \le \|u\|_{B^s_{p,q}}`. At the level of the predicate this is
+{name}`TauCeti.UnitAddTorus.MemBesov.mono`. -/
 def inclusion (hs : s' ≤ s) (hq : q ≤ q') : BesovSpace φ s p q →L[ℂ] BesovSpace φ s' p q' :=
   LinearMap.mkContinuous
     { toFun u := ⟨u.coeff, u.memBesov_coeff.mono hs hq⟩
@@ -1062,11 +1118,11 @@ theorem norm_inclusion_le (hs : s' ≤ s) (hq : q ≤ q') (u : BesovSpace φ s p
   norm_le_of_coeff_eq_of_le hs hq (coeff_inclusion hs hq u).symm
 
 variable (φ p q q') in
-/-- **Strict monotonicity of the periodic Besov scale.** For `s' < s` and arbitrary fine indices
-`q, q'`, `B^s_{p,q}(𝕋ᵈ) ⊆ B^{s'}_{p,q'}(𝕋ᵈ)` with
-`‖u‖_{B^{s'}_{p,q'}} ≤ (1 - 2^{s' - s})⁻¹ ‖u‖_{B^s_{p,q}}`: a loss of smoothness absorbs every
-change of the fine index. At the level of the predicate this is
-`TauCeti.UnitAddTorus.MemBesov.of_lt`. -/
+/-- *Strict monotonicity of the periodic Besov scale.* For $`s' < s` and arbitrary fine indices
+$`q, q'`, $`B^s_{p,q}(\mathbb{T}^d) \subseteq B^{s'}_{p,q'}(\mathbb{T}^d)` with
+$`\|u\|_{B^{s'}_{p,q'}} \le (1 - 2^{s' - s})^{-1} \|u\|_{B^s_{p,q}}`: a loss of smoothness absorbs
+every change of the fine index. At the level of the predicate this is
+{name}`TauCeti.UnitAddTorus.MemBesov.of_lt`. -/
 def inclusionOfLT (hs : s' < s) : BesovSpace φ s p q →L[ℂ] BesovSpace φ s' p q' :=
   LinearMap.mkContinuous
     { toFun u := ⟨u.coeff, u.memBesov_coeff.of_lt hs (zero_lt_one.trans_le Fact.out).ne'⟩
@@ -1090,9 +1146,9 @@ section Bernstein
 
 variable {r : ℝ≥0∞} [Fact (1 ≤ r)]
 
-/-- For `p ≤ r` there is `C`, independent of `s` and `q`, such that the
-`B^{s - d (1/p - 1/r)}_{r,q}(𝕋ᵈ)` norm of a formal Fourier series is at most `C` times its
-`B^s_{p,q}(𝕋ᵈ)` norm. -/
+/-- For $`p \le r` there is $`C`, independent of $`s` and $`q`, such that the
+$`B^{s - d (1/p - 1/r)}_{r,q}(\mathbb{T}^d)` norm of a formal Fourier series is at most $`C` times
+its $`B^s_{p,q}(\mathbb{T}^d)` norm. -/
 private theorem exists_norm_le_of_coeff_eq_of_exponent_le (hpr : p ≤ r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {s : ℝ} {q : ℝ≥0∞} [Fact (1 ≤ q)] {u : BesovSpace φ s p q}
       {v : BesovSpace φ (s - Fintype.card d * (p.toReal⁻¹ - r.toReal⁻¹)) r q},
@@ -1109,11 +1165,12 @@ private theorem exists_norm_le_of_coeff_eq_of_exponent_le (hpr : p ≤ r) :
   exact hB s p r hpr j u.coeff
 
 variable (φ q) in
-/-- **The Bernstein embedding.** For `p ≤ r`,
-`B^s_{p,q}(𝕋ᵈ) ⊆ B^{s - d (1/p - 1/r)}_{r,q}(𝕋ᵈ)` continuously, where `d` is the dimension of the
-torus and `1/∞ = 0`. The norm of the inclusion is bounded independently of `s` and `q`
-(`TauCeti.UnitAddTorus.BesovSpace.exists_norm_inclusionOfExponentLE_le`). At the level of the
-predicate this is `TauCeti.UnitAddTorus.MemBesov.mono_exponent`. -/
+/-- *The Bernstein embedding.* For $`p \le r`,
+$`B^s_{p,q}(\mathbb{T}^d) \subseteq B^{s - d (1/p - 1/r)}_{r,q}(\mathbb{T}^d)` continuously, where
+{lean}`d` is the dimension of the torus and $`1/\infty = 0`. The norm of the inclusion is bounded
+independently of {lean}`s` and {lean}`q`
+({forward}`TauCeti.UnitAddTorus.BesovSpace.exists_norm_inclusionOfExponentLE_le`). At the level of
+the predicate this is {name}`TauCeti.UnitAddTorus.MemBesov.mono_exponent`. -/
 def inclusionOfExponentLE (hpr : p ≤ r) :
     BesovSpace φ s p q →L[ℂ]
       BesovSpace φ (s - Fintype.card d * (p.toReal⁻¹ - r.toReal⁻¹)) r q :=
@@ -1129,10 +1186,10 @@ theorem coeff_inclusionOfExponentLE (hpr : p ≤ r) (u : BesovSpace φ s p q) :
     (inclusionOfExponentLE φ q hpr u).coeff = u.coeff := (rfl)
 
 variable (φ) in
-/-- **The Bernstein embedding is bounded uniformly in `s` and `q`.** For `p ≤ r` there is `C`,
-depending only on `d`, `p`, `r` and `φ`, with
-`‖u‖_{B^{s - d (1/p - 1/r)}_{r,q}(𝕋ᵈ)} ≤ C ‖u‖_{B^s_{p,q}(𝕋ᵈ)}` for every `s`, every `q ≥ 1` and
-every `u ∈ B^s_{p,q}(𝕋ᵈ)`. -/
+/-- *The Bernstein embedding is bounded uniformly in $`s` and $`q`.* For $`p \le r` there is $`C`,
+depending only on {lean}`d`, {lean}`p`, {lean}`r` and {lean}`φ`, with
+$`\|u\|_{B^{s - d (1/p - 1/r)}_{r,q}(\mathbb{T}^d)} \le C \|u\|_{B^s_{p,q}(\mathbb{T}^d)}` for every
+$`s`, every $`q \ge 1` and every $`u \in B^s_{p,q}(\mathbb{T}^d)`. -/
 theorem exists_norm_inclusionOfExponentLE_le (hpr : p ≤ r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {s : ℝ} {q : ℝ≥0∞} [Fact (1 ≤ q)] (u : BesovSpace φ s p q),
       ‖inclusionOfExponentLE φ q hpr u‖ ≤ C * ‖u‖ := by

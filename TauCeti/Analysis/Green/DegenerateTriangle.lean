@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.Affine.Triangle
 public import TauCeti.MeasureTheory.Integral.CurveIntegral.Line
 public import Mathlib.Basic.Real.Sign
 
+set_option doc.verso true
+
 /-!
 # Green's theorem for degenerate triangles
 
@@ -89,7 +91,7 @@ theorem green_triangle_of_det_eq_zero {c p q : ℂ} (hdet : triangleDet c p q = 
     setIntegral_measure_zero _ harea⟩
   simp [IntegrableOn, Measure.restrict_eq_zero.mpr harea]
 
-/-- Green's theorem for every ordered triangle and fields that are `C¹` on an open neighborhood,
+/-- Green's theorem for every ordered triangle and fields that are $`C^1` on an open neighborhood,
 including collinear and repeated vertices. The determinant sign agrees with the triangle's winding
 orientation. -/
 theorem green_triangle (c p q : ℂ) {U : Set ℂ} (hU : IsOpen U)

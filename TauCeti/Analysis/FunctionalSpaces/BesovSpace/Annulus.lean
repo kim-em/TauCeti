@@ -10,48 +10,55 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.DyadicSymbol
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstruction from pieces with spectra in dyadic annuli
 
-Let `0 < a`, `b`, `s ∈ ℝ` and `1 ≤ p, q ≤ ∞`. Suppose that `uⱼ ∈ Lᵖ`, `j ≥ 0`, has Fourier
-transform vanishing outside the dyadic annulus `2^j a ≤ ‖ξ‖ ≤ 2^j b` (for `j = 0`, outside the
-ball of radius `b`), and that `2^{js} ‖uⱼ‖_p ≤ wⱼ` for some `w ∈ ℓ^q`. Then the series `∑ⱼ uⱼ`
-converges in the tempered distributions to an element of the inhomogeneous Besov space
-`B^s_{p,q}`, with
+Let $`0 < a`, $`b`, $`s \in \mathbb{R}` and $`1 \le p, q \le \infty`. Suppose that $`u_j \in L^p`,
+$`j \ge 0`, has Fourier transform vanishing outside the dyadic annulus
+$`2^j a \le \|\xi\| \le 2^j b` (for $`j = 0`, outside the ball of radius $`b`), and that
+$`2^{js} \|u_j\|_p \le w_j` for some $`w \in \mathcal{l}^q`. Then the series $`\sum_j u_j` converges
+in the tempered distributions to an element of the inhomogeneous Besov space $`B^s_{p,q}`, with
 
-`‖∑ⱼ uⱼ‖_{B^s_{p,q}} ≤ C ‖w‖_{ℓ^q}`,
+$`\|\sum_j u_j\|_{B^s_{p,q}} \le C \|w\|_{\mathcal{l}^q}`,
 
-where `C` depends only on the bump function, `a`, `b` and `s`, not on `p` or `q`
-(`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`; Bahouri–Chemin–Danchin,
+where $`C` depends only on the bump function, $`a`, $`b` and $`s`, not on $`p` or $`q`
+({forward}`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`; Bahouri–Chemin–Danchin,
 Lemma 2.69).
 
-This is how Besov regularity is recognised for a sum of pieces localised in dyadic annuli, as
-the terms `S_{j-1} f · Δⱼ g` of Bony's paraproduct are. Unlike for pieces localised only in
-balls, no sign condition on `s` is needed: a block `Δₖ` meets only the boundedly many pieces
-`uⱼ` with `|j - k|` bounded, so each block of the sum is a finite sum. For `s ≤ 0` the series
-need not converge in any `Lᵖ`, which is why its sum is taken in the tempered distributions.
+This is how Besov regularity is recognised for a sum of pieces localised in dyadic annuli, as the
+terms $`S_{j-1} f \cdot \Delta_j g` of Bony's paraproduct are. Unlike for pieces localised only in
+balls, no sign condition on $`s` is needed: a block $`\Delta_k` meets only the boundedly many pieces
+$`u_j` with $`|j - k|` bounded, so each block of the sum is a finite sum. For $`s \le 0` the series
+need not converge in any $`L^p`, which is why its sum is taken in the tempered distributions.
 
 ## The argument
 
-Choose `L`, depending only on the bump function, `a` and `b`, with `Δₖ uⱼ = 0` unless
-`|j - k| < L` (`TemperedDistribution.exists_littlewoodPaleyBlock_eq_zero_of_isVanishingOn_annulus`).
+Choose $`L`, depending only on the bump function, $`a` and $`b`, with $`\Delta_k u_j = 0` unless
+$`|j - k| < L`
+({name}`TemperedDistribution.exists_littlewoodPaleyBlock_eq_zero_of_isVanishingOn_annulus`).
 
-* *Convergence.* On the annulus of `uⱼ` the Bessel potential `J^{s-1}` costs a factor `2^{j(s-1)}`
-  (`TemperedDistribution.exists_besselPotential_eq_and_norm_le_of_isVanishingOn`), so
-  `‖J^{s-1} uⱼ‖_p ≤ C 2^{-j} wⱼ ≤ C 2^{-j} ‖w‖`. The series `∑ⱼ J^{s-1} uⱼ` therefore converges
-  absolutely in `Lᵖ`, and applying the continuous map `J^{1-s}` shows that `∑ⱼ uⱼ` converges in
-  the tempered distributions. This is the device used for the completeness of `B^s_{p,q}`.
-* *The Besov bound.* Applying `Δₖ` to the series, `Δₖ u = ∑_{k - L ≤ j < k + L} Δₖ uⱼ`, so
-  `2^{ks} ‖Δₖ u‖_p ≤ C₀ 2^{|s| L} ∑_{k - L ≤ j < k + L} wⱼ`, where `C₀` bounds the blocks on `Lᵖ`.
-  The window sums of `w` have `ℓ^q` norm at most `2 L ‖w‖`
-  (`lp.exists_eq_sum_Ico_sub_add_and_norm_le`).
+* _Convergence._ On the annulus of $`u_j` the Bessel potential $`J^{s-1}` costs a factor
+  $`2^{j(s-1)}`
+  ({name}`TemperedDistribution.exists_besselPotential_eq_and_norm_le_of_isVanishingOn`), so
+  $`\|J^{s-1} u_j\|_p \le C 2^{-j} w_j \le C 2^{-j} \|w\|`. The series $`\sum_j J^{s-1} u_j`
+  therefore converges absolutely in $`L^p`, and applying the continuous map $`J^{1-s}` shows that
+  $`\sum_j u_j` converges in the tempered distributions. This is the device used for the
+  completeness of $`B^s_{p,q}`.
+* _The Besov bound._ Applying $`\Delta_k` to the series,
+  $`\Delta_k u = \sum_{k - L \le j < k + L} \Delta_k u_j`, so
+  $`2^{ks} \|\Delta_k u\|_p \le C_0 2^{|s| L} \sum_{k - L \le j < k + L} w_j`, where $`C_0` bounds
+  the blocks on $`L^p`. The window sums of $`w` have $`\mathcal{l}^q` norm at most $`2 L \|w\|`
+  ({name}`lp.exists_eq_sum_Ico_sub_add_and_norm_le`).
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Lemma 2.69.
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.2.
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.2.
 -/
 
 public section
@@ -66,10 +73,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace TauCeti.BesovSpace
 
-/-- **Convergence of a series of annular pieces.** If `uⱼ ∈ Lᵖ` has spectrum in the dyadic
-annulus of radii `2^j a` and `2^j b` and `2^{js} ‖uⱼ‖_p` is bounded by an `ℓ^q` sequence, then
-`∑ⱼ uⱼ` converges in the tempered distributions: the series `∑ⱼ J^{s-1} uⱼ` converges absolutely
-in `Lᵖ`. -/
+/-- *Convergence of a series of annular pieces.* If $`u_j \in L^p` has spectrum in the dyadic
+annulus of radii $`2^j a` and $`2^j b` and $`2^{js} \|u_j\|_p` is bounded by an $`\mathcal{l}^q`
+sequence, then $`\sum_j u_j` converges in the tempered distributions: the series
+$`\sum_j J^{s-1} u_j` converges absolutely in $`L^p`. -/
 private theorem exists_hasSum_of_annulus (s : ℝ) {a : ℝ} (ha : 0 < a) (b : ℝ) {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {q : ℝ≥0∞} [Fact (1 ≤ q)] (u : ℕ → Lp F p (volume : Measure E))
     (w : lp (fun _ : ℕ ↦ ℝ) q)
@@ -94,10 +101,11 @@ private theorem exists_hasSum_of_annulus (s : ℝ) {a : ℝ} (ha : 0 < a) (b : �
 
 variable (φ : ContDiffBump (0 : E))
 
-/-- **The blocks of a series of annular pieces.** There are `K ≥ 0` and `L`, depending only on
-`φ`, `a`, `b` and `s`, with the following property. If `uⱼ ∈ Lᵖ` has spectrum in the dyadic annulus
-of radii `2^j a` and `2^j b` and `∑ⱼ uⱼ = U` in the tempered distributions, then the blocks `Δₖ U`
-are `Lᵖ` functions `fₖ` with `2^{ks} ‖fₖ‖_p ≤ K ∑_{k - L ≤ j < k + L} 2^{js} ‖uⱼ‖_p`. -/
+/-- *The blocks of a series of annular pieces.* There are $`K \ge 0` and $`L`, depending only on
+{lean}`φ`, {lean}`a`, {lean}`b` and {lean}`s`, with the following property. If $`u_j \in L^p` has
+spectrum in the dyadic annulus of radii $`2^j a` and $`2^j b` and $`\sum_j u_j = U` in the tempered
+distributions, then the blocks $`\Delta_k U` are $`L^p` functions $`f_k` with
+$`2^{ks} \|f_k\|_p \le K \sum_{k - L \le j < k + L} 2^{js} \|u_j\|_p`. -/
 private theorem exists_littlewoodPaleyBlock_eq_and_le_of_hasSum (s : ℝ) {a : ℝ} (ha : 0 < a)
     (b : ℝ) :
     ∃ K : ℝ, ∃ L : ℕ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : ℕ → Lp F p (volume : Measure E))
@@ -118,12 +126,13 @@ private theorem exists_littlewoodPaleyBlock_eq_and_le_of_hasSum (s : ℝ) {a : �
     exact Finset.sum_congr rfl fun j _ ↦ hg k j
   · exact two_rpow_mul_norm_sum_Ico_le s (hgC k) k L
 
-/-- **Reconstruction from pieces with spectra in dyadic annuli** (Bahouri–Chemin–Danchin,
-Lemma 2.69). Let `s : ℝ`, `a > 0` and `b : ℝ`. There is `C`, depending only on `φ`, `a`, `b` and
-`s`, with the following property. Let `1 ≤ p, q ≤ ∞`, and let `uⱼ ∈ Lᵖ` have Fourier transform
-vanishing outside the closed ball of radius `2^j b` and, for `j > 0`, on the open ball of radius
-`2^j a`. If `2^{js} ‖uⱼ‖_p ≤ wⱼ` for a sequence `w ∈ ℓ^q`, then `∑ⱼ uⱼ` converges in the tempered
-distributions to an element `v` of the Besov space `B^s_{p,q}` with `‖v‖ ≤ C ‖w‖`. -/
+/-- *Reconstruction from pieces with spectra in dyadic annuli* (Bahouri–Chemin–Danchin, Lemma 2.69).
+Let $`s : \mathbb{R}`, $`a > 0` and $`b : \mathbb{R}`. There is $`C`, depending only on {lean}`φ`,
+{lean}`a`, {lean}`b` and {lean}`s`, with the following property. Let $`1 \le p, q \le \infty`, and
+let $`u_j \in L^p` have Fourier transform vanishing outside the closed ball of radius $`2^j b` and,
+for $`j > 0`, on the open ball of radius $`2^j a`. If $`2^{js} \|u_j\|_p \le w_j` for a sequence
+$`w \in \mathcal{l}^q`, then $`\sum_j u_j` converges in the tempered distributions to an element
+$`v` of the Besov space $`B^s_{p,q}` with $`\|v\| \le C \|w\|`. -/
 theorem exists_hasSum_toDistr_and_norm_le_of_annulus (s : ℝ) {a : ℝ} (ha : 0 < a) (b : ℝ) :
     ∃ C : ℝ, ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {q : ℝ≥0∞} [Fact (1 ≤ q)]
       (u : ℕ → Lp F p (volume : Measure E)) (w : lp (fun _ : ℕ ↦ ℝ) q),

@@ -7,40 +7,48 @@ module
 
 public import TauCeti.Analysis.Fredholm.Basic
 public import TauCeti.Analysis.Normed.Lp.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fredholmness and index of unilateral shifts on `ℓᵖ`
+# Fredholmness and index of unilateral shifts on $`\mathcal{l}^p`
 
-For `1 ≤ p ≤ ∞`, the unilateral left and right shifts on `ℓ^p(ℕ, E)` constructed in
-`TauCeti.Analysis.Normed.Lp.Shift` have kernels and cokernels linearly isomorphic to `E` and `0`
-(or `0` and `E`), so over any nontrivial normed ring with bounded scalar action their indices are
-`(finrank 𝕜 E : ℤ)` and `-(finrank 𝕜 E : ℤ)` (`lp.index_leftShift`, `lp.index_rightShift`). More
-generally, for any free `𝕜`-module `E` over a normed ring satisfying the strong rank condition, the
-`m`-th powers have indices `m * finrank 𝕜 E` and `-(m * finrank 𝕜 E)` (`lp.index_leftShift_pow`,
-`lp.index_rightShift_pow`).
+For $`1 \le p \le \infty`, the unilateral left and right shifts on $`\mathcal{l}^p(\mathbb{N}, E)`
+constructed in {module}`TauCeti.Analysis.Normed.Lp.Shift` have kernels and cokernels linearly
+isomorphic to $`E` and $`0` (or $`0` and $`E`), so over any nontrivial normed ring with bounded
+scalar action their indices are $`(\operatorname{finrank}(\mathbb{k}, E) : \mathbb{Z})` and
+$`-(\operatorname{finrank}(\mathbb{k}, E) : \mathbb{Z})` ({forward}`lp.index_leftShift`,
+{forward}`lp.index_rightShift`). More generally, for any free $`\mathbb{k}`-module $`E` over a
+normed ring satisfying the strong rank condition, the $`m`-th powers have indices
+$`m \cdot \operatorname{finrank}(\mathbb{k}, E)` and
+$`-(m \cdot \operatorname{finrank}(\mathbb{k}, E))` ({forward}`lp.index_leftShift_pow`,
+{forward}`lp.index_rightShift_pow`).
 
-Over a nontrivially normed field `𝕜` (with no completeness assumption on `𝕜` or `E`), both shifts
-are Fredholm if and only if `E` is finite-dimensional (`lp.isFredholm_rightShift_iff`,
-`lp.isFredholm_leftShift_iff`), and every natural-number power of either shift remains Fredholm
-(`lp.isFredholm_rightShift_pow`, `lp.isFredholm_leftShift_pow`). In particular, powers of the
-scalar unilateral shifts realize every integer `n : ℤ` as a Fredholm index on `ℓ^p(ℕ, 𝕜)`
-(`lp.exists_isFredholm_and_index_eq`).
+Over a nontrivially normed field $`\mathbb{k}` (with no completeness assumption on $`\mathbb{k}` or
+$`E`), both shifts are Fredholm if and only if $`E` is finite-dimensional
+({forward}`lp.isFredholm_rightShift_iff`, {forward}`lp.isFredholm_leftShift_iff`), and every
+natural-number power of either shift remains Fredholm ({forward}`lp.isFredholm_rightShift_pow`,
+{forward}`lp.isFredholm_leftShift_pow`). In particular, powers of the scalar unilateral shifts
+realize every integer $`n : \mathbb{Z}` as a Fredholm index on
+$`\mathcal{l}^p(\mathbb{N}, \mathbb{k})` ({forward}`lp.exists_isFredholm_and_index_eq`).
 
 ## Main declarations
 
-* `lp.index_leftShift`, `lp.index_rightShift`, `lp.index_leftShift_pow`,
-  `lp.index_rightShift_pow`: index formulas for the unilateral shifts and their powers.
-* `lp.isFredholm_rightShift_iff`, `lp.isFredholm_leftShift_iff`: characterization of Fredholmness
-  of the unilateral shifts by `FiniteDimensional 𝕜 E`.
-* `lp.isFredholm_rightShift_pow`, `lp.isFredholm_leftShift_pow`: Fredholmness of natural-number
-  powers of the shifts for finite-dimensional `E`.
-* `lp.exists_isFredholm_and_index_eq`: every integer is the index of a Fredholm endomorphism of
-  `ℓ^p(ℕ, 𝕜)`.
+* {forward}`lp.index_leftShift`, {forward}`lp.index_rightShift`, {forward}`lp.index_leftShift_pow`,
+  {forward}`lp.index_rightShift_pow`: index formulas for the unilateral shifts and their powers.
+* {forward}`lp.isFredholm_rightShift_iff`, {forward}`lp.isFredholm_leftShift_iff`: characterization
+  of Fredholmness of the unilateral shifts by
+  finite-dimensionality ({name}`FiniteDimensional`) of $`E` over $`\mathbb{k}`.
+* {forward}`lp.isFredholm_rightShift_pow`, {forward}`lp.isFredholm_leftShift_pow`: Fredholmness of
+  natural-number powers of the shifts for finite-dimensional $`E`.
+* {forward}`lp.exists_isFredholm_and_index_eq`: every integer is the index of a Fredholm
+  endomorphism of $`\mathcal{l}^p(\mathbb{N}, \mathbb{k})`.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer, 1990, Chapter XI, §3.
-* H. B. Lawson, Jr., and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer, 1990, Chapter XI, §3.
+* H. B. Lawson, Jr., and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter III, §7, Example 7.5.
 -/
 
@@ -58,14 +66,15 @@ section Single
 variable (𝕜 E : Type*) (p : ℝ≥0∞) [NormedRing 𝕜] [Nontrivial 𝕜] [NormedAddCommGroup E]
   [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [Fact (1 ≤ p)]
 
-/-- The unilateral left shift on `ℓ^p(ℕ, E)` has index `finrank 𝕜 E`. -/
+/-- The unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)` has index {lean}`finrank 𝕜 E`. -/
 @[simp]
 theorem index_leftShift :
     (leftShift 𝕜 E p).index = (finrank 𝕜 E : ℤ) := by
   rw [(leftShift 𝕜 E p).index_of_surjective (leftShift_surjective 𝕜 E p),
     (kerLeftShiftEquiv 𝕜 E p).finrank_eq]
 
-/-- The unilateral right shift on `ℓ^p(ℕ, E)` has index `-finrank 𝕜 E`. -/
+/-- The unilateral right shift on $`\mathcal{l}^p(\mathbb{N}, E)` has index
+$`-\operatorname{finrank}(\mathbb{k}, E)`. -/
 @[simp]
 theorem index_rightShift :
     (rightShift 𝕜 E p).index = -(finrank 𝕜 E : ℤ) := by
@@ -79,8 +88,9 @@ section Pow
 variable (𝕜 E : Type*) (p : ℝ≥0∞) [NormedRing 𝕜] [StrongRankCondition 𝕜] [NormedAddCommGroup E]
   [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [Module.Free 𝕜 E] [Fact (1 ≤ p)]
 
-/-- For a free `𝕜`-module `E` over a normed ring satisfying the strong rank condition, the `m`-th
-power of `leftShift` on `ℓ^p(ℕ, E)` has index `m * finrank 𝕜 E`. -/
+/-- For a free {lean}`𝕜`-module {lean}`E` over a normed ring satisfying the strong rank condition,
+the {lean}`m`-th power of {name}`leftShift` on $`\mathcal{l}^p(\mathbb{N}, E)` has index
+{lean}`m * finrank 𝕜 E`. -/
 @[simp]
 theorem index_leftShift_pow (m : ℕ) :
     (leftShift 𝕜 E p ^ m).index = (m : ℤ) * (finrank 𝕜 E : ℤ) := by
@@ -88,8 +98,9 @@ theorem index_leftShift_pow (m : ℕ) :
     (kerLeftShiftPowEquiv 𝕜 E p m).finrank_eq, Module.finrank, rank_fun_eq_lift_mul]
   simp [Module.finrank, Cardinal.toNat_mul]
 
-/-- For a free `𝕜`-module `E` over a normed ring satisfying the strong rank condition, the `m`-th
-power of `rightShift` on `ℓ^p(ℕ, E)` has index `-(m * finrank 𝕜 E)`. -/
+/-- For a free {lean}`𝕜`-module {lean}`E` over a normed ring satisfying the strong rank condition,
+the {lean}`m`-th power of {name}`rightShift` on $`\mathcal{l}^p(\mathbb{N}, E)` has index
+$`-(m \cdot \operatorname{finrank}(\mathbb{k}, E))`. -/
 @[simp]
 theorem index_rightShift_pow (m : ℕ) :
     (rightShift 𝕜 E p ^ m).index = -((m : ℤ) * (finrank 𝕜 E : ℤ)) := by
@@ -106,14 +117,15 @@ section Fredholm
 variable (𝕜 E : Type*) (p : ℝ≥0∞) [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] [Fact (1 ≤ p)]
 
-/-- For finite-dimensional `E`, the unilateral right shift on `ℓ^p(ℕ, E)` is Fredholm. -/
+/-- For finite-dimensional {lean}`E`, the unilateral right shift on $`\mathcal{l}^p(\mathbb{N}, E)`
+is Fredholm. -/
 theorem isFredholm_rightShift [FiniteDimensional 𝕜 E] :
     (rightShift 𝕜 E p).IsFredholm :=
   (isClosedEmbedding_rightShift 𝕜 E p).isFredholm
     (Module.Finite.equiv (cokerRightShiftEquiv 𝕜 E p).symm)
 
-/-- The unilateral right shift on `ℓ^p(ℕ, E)` is Fredholm if and only if `E` is
-finite-dimensional. -/
+/-- The unilateral right shift on $`\mathcal{l}^p(\mathbb{N}, E)` is Fredholm if and only if
+{lean}`E` is finite-dimensional. -/
 @[simp]
 theorem isFredholm_rightShift_iff :
     (rightShift 𝕜 E p).IsFredholm ↔ FiniteDimensional 𝕜 E := by
@@ -121,7 +133,8 @@ theorem isFredholm_rightShift_iff :
   have := h.finite_coker
   exact (cokerRightShiftEquiv 𝕜 E p).finiteDimensional
 
-/-- For finite-dimensional `E`, the unilateral left shift on `ℓ^p(ℕ, E)` is Fredholm. -/
+/-- For finite-dimensional {lean}`E`, the unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)`
+is Fredholm. -/
 theorem isFredholm_leftShift [FiniteDimensional 𝕜 E] :
     (leftShift 𝕜 E p).IsFredholm :=
   (isQuotientMap_leftShift 𝕜 E p).isFredholm
@@ -129,8 +142,8 @@ theorem isFredholm_leftShift [FiniteDimensional 𝕜 E] :
       (leftInverse_leftShift_rightShift 𝕜 E p))
     (kerLeftShiftEquiv 𝕜 E p).symm.finiteDimensional
 
-/-- The unilateral left shift on `ℓ^p(ℕ, E)` is Fredholm if and only if `E` is
-finite-dimensional. -/
+/-- The unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)` is Fredholm if and only if
+{lean}`E` is finite-dimensional. -/
 @[simp]
 theorem isFredholm_leftShift_iff :
     (leftShift 𝕜 E p).IsFredholm ↔ FiniteDimensional 𝕜 E := by
@@ -138,15 +151,15 @@ theorem isFredholm_leftShift_iff :
   have := h.finite_ker
   exact (kerLeftShiftEquiv 𝕜 E p).finiteDimensional
 
-/-- For finite-dimensional `E`, every natural-number power of `rightShift` on `ℓ^p(ℕ, E)` is
-Fredholm (without requiring completeness of `𝕜`). -/
+/-- For finite-dimensional {lean}`E`, every natural-number power of {name}`rightShift` on
+$`\mathcal{l}^p(\mathbb{N}, E)` is Fredholm (without requiring completeness of {lean}`𝕜`). -/
 theorem isFredholm_rightShift_pow [FiniteDimensional 𝕜 E] (m : ℕ) :
     (rightShift 𝕜 E p ^ m).IsFredholm :=
   (isClosedEmbedding_rightShift_pow 𝕜 E p m).isFredholm
     (Module.Finite.equiv (cokerRightShiftPowEquiv 𝕜 E p m).symm)
 
-/-- For finite-dimensional `E`, every natural-number power of `leftShift` on `ℓ^p(ℕ, E)` is
-Fredholm (without requiring completeness of `𝕜`). -/
+/-- For finite-dimensional {lean}`E`, every natural-number power of {name}`leftShift` on
+$`\mathcal{l}^p(\mathbb{N}, E)` is Fredholm (without requiring completeness of {lean}`𝕜`). -/
 theorem isFredholm_leftShift_pow [FiniteDimensional 𝕜 E] (m : ℕ) :
     (leftShift 𝕜 E p ^ m).IsFredholm :=
   (isQuotientMap_leftShift_pow 𝕜 E p m).isFredholm
@@ -156,8 +169,8 @@ theorem isFredholm_leftShift_pow [FiniteDimensional 𝕜 E] (m : ℕ) :
 
 end Fredholm
 
-/-- Over any nontrivially normed field `𝕜`, every integer is the index of a Fredholm endomorphism
-of `ℓ^p(ℕ, 𝕜)`. -/
+/-- Over any nontrivially normed field {lean}`𝕜`, every integer is the index of a Fredholm
+endomorphism of $`\mathcal{l}^p(\mathbb{N}, \mathbb{k})`. -/
 theorem exists_isFredholm_and_index_eq (𝕜 : Type*) (p : ℝ≥0∞) [NontriviallyNormedField 𝕜]
     [Fact (1 ≤ p)] (n : ℤ) :
     ∃ T : ℓ^p(ℕ, 𝕜) →L[𝕜] ℓ^p(ℕ, 𝕜), T.IsFredholm ∧ T.index = n := by

@@ -12,28 +12,43 @@ import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Annulus
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.SingleBlock
 import TauCeti.Analysis.Normed.Lp.Holder
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bony's paraproduct estimates on Besov spaces
 
-For a bump function `φ` and gap `N : ℕ` with `φ.rOut < 2 ^ N * φ.rIn`, the products
-`S_{j - N} u · Δⱼ v` and `Δⱼ u · S_{j - N} v` are spectrally supported in dyadic annuli of radii
-comparable to `2 ^ j`. Reconstructing Besov norms from annular series
-(`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`) yields Bahouri–Chemin–Danchin,
-Theorem 2.82:
+For a bump function $`\varphi` and gap $`N : \mathbb{N}` with
+$`\operatorname{rOut}(\varphi) < 2^N \operatorname{rIn}(\varphi)`, the products
+$`S_{j - N} u \cdot \Delta_j v` and $`\Delta_j u \cdot S_{j - N} v` are spectrally supported in
+dyadic annuli of radii comparable to $`2^j`. Reconstructing Besov norms from annular series
+({name}`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`) yields
+Bahouri–Chemin–Danchin, Theorem 2.82:
 
-* **Boundedness from `L^{p₁}`:** `TauCeti.BesovSpace.paraproductLpCLM : L^{p₁} × B^β_{p₂,q} →`
-  `B^β_{r,q}` and `TauCeti.BesovSpace.paraproductRightLpCLM : B^α_{p₁,q} × L^{p₂} → B^α_{r,q}` for
-  every `α, β ∈ ℝ` and `1/r = 1/p₁ + 1/p₂`, with operator norms independent of `p₁, p₂, r, q`.
-* **Negative regularity:** `TauCeti.BesovSpace.paraproductNegCLM` (`α < 0`) and
-  `TauCeti.BesovSpace.paraproductRightNegCLM` (`β < 0`) mapping
-  `B^α_{p₁,q₁} × B^β_{p₂,q₂} → B^{α + β}_{r,q}` (`1/r = 1/p₁ + 1/p₂`, `1/q = 1/q₁ + 1/q₂`),
-  proved via `TauCeti.BesovSpace.exists_lp_lowPass_sub_le_of_neg` and `lp.mulL`.
-* **Vanishing and constant-`1` identities:** `paraproductLpCLM_eq_zero`,
-  `paraproductRightLpCLM_eq_zero`, `paraproductNegCLM_eq_zero`, `paraproductRightNegCLM_eq_zero`
-  (with single-block corollaries) and `toDistr_paraproductLpCLM_one_left`,
-  `toDistr_paraproductNegCLM_one_left`, `paraproductRightLpCLM_one_left`,
-  `paraproductLpCLM_one_right`, `paraproductRightNegCLM_one_left`, `paraproductNegCLM_one_right`.
+* *Boundedness from $`L^{p_1}`:* {forward}`TauCeti.BesovSpace.paraproductLpCLM` :
+  $`L^{p_1} \times B^{\beta}_{p_2,q} \to B^{\beta}_{r,q}` and
+  {forward}`TauCeti.BesovSpace.paraproductRightLpCLM` :
+  $`B^{\alpha}_{p_1,q} \times L^{p_2} \to B^{\alpha}_{r,q}` for every
+  $`\alpha, \beta \in \mathbb{R}` and $`1/r = 1/p_1 + 1/p_2`, with operator norms independent of
+  $`p_1, p_2, r, q`.
+* *Negative regularity:* {forward}`TauCeti.BesovSpace.paraproductNegCLM` ($`\alpha < 0`) and
+  {forward}`TauCeti.BesovSpace.paraproductRightNegCLM` ($`\beta < 0`) mapping
+  $`B^{\alpha}_{p_1,q_1} \times B^{\beta}_{p_2,q_2} \to B^{\alpha + \beta}_{r,q}`
+  ($`1/r = 1/p_1 + 1/p_2`, $`1/q = 1/q_1 + 1/q_2`), proved via
+  {name}`TauCeti.BesovSpace.exists_lp_lowPass_sub_le_of_neg` and {name}`lp.mulL`.
+* *Vanishing and constant-$`1` identities:*
+  {forward (full := TauCeti.BesovSpace.paraproductLpCLM_eq_zero)}`paraproductLpCLM_eq_zero`,
+  {forward (full := TauCeti.BesovSpace.paraproductRightLpCLM_eq_zero)}`paraproductRightLpCLM_eq_zero`,
+  {forward (full := TauCeti.BesovSpace.paraproductNegCLM_eq_zero)}`paraproductNegCLM_eq_zero`,
+  {forward (full := TauCeti.BesovSpace.paraproductRightNegCLM_eq_zero)}`paraproductRightNegCLM_eq_zero`
+  (with single-block corollaries) and
+  {forward (full := TauCeti.BesovSpace.toDistr_paraproductLpCLM_one_left)}`toDistr_paraproductLpCLM_one_left`,
+  {forward (full := TauCeti.BesovSpace.toDistr_paraproductNegCLM_one_left)}`toDistr_paraproductNegCLM_one_left`,
+  {forward (full := TauCeti.BesovSpace.paraproductRightLpCLM_one_left)}`paraproductRightLpCLM_one_left`,
+  {forward (full := TauCeti.BesovSpace.paraproductLpCLM_one_right)}`paraproductLpCLM_one_right`,
+  {forward (full := TauCeti.BesovSpace.paraproductRightNegCLM_one_left)}`paraproductRightNegCLM_one_left`,
+  {forward (full := TauCeti.BesovSpace.paraproductNegCLM_one_right)}`paraproductNegCLM_one_right`.
 
 ## References
 
@@ -57,8 +72,8 @@ namespace TauCeti.BesovSpace
 
 section Helpers
 
-/-- Specialises `exists_hasSum_toDistr_and_norm_le_of_annulus` to the dyadic annuli supporting the
-terms of Bony's paraproducts when `φ.rOut < 2 ^ N * φ.rIn`. -/
+/-- Specialises {name}`exists_hasSum_toDistr_and_norm_le_of_annulus` to the dyadic annuli supporting
+the terms of Bony's paraproducts when {lean}`φ.rOut < 2 ^ N * φ.rIn`. -/
 private theorem exists_hasSum_of_paraproduct_annulus {φ : ContDiffBump (0 : E)} {N : ℕ}
     (s : ℝ) (hN : φ.rOut < 2 ^ N * φ.rIn) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {r q : ℝ≥0∞} [Fact (1 ≤ r)] [Fact (1 ≤ q)]
@@ -78,8 +93,8 @@ private theorem exists_hasSum_of_paraproduct_annulus {φ : ContDiffBump (0 : E)}
     (fun j _ ↦ (hspec j).mono fun _ hξ ↦ by rintro ⟨-, h⟩; exact h hξ) hw
   exact ⟨y, hy, hyn.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg w))⟩
 
-/-- Reconstructs a `B^s_{p,q}` element from a paraproduct-annulus series dominated termwise by a
-constant multiple of the weighted blocks of a single Besov factor `v ∈ B^β_{p',q}`. -/
+/-- Reconstructs a $`B^s_{p,q}` element from a paraproduct-annulus series dominated termwise by a
+constant multiple of the weighted blocks of a single Besov factor $`v \in B^{\beta}_{p',q}`. -/
 private theorem exists_hasSum_of_paraproduct_annulus_of_block {F' : Type*} [NormedAddCommGroup F']
     [NormedSpace ℂ F'] [CompleteSpace F'] {φ : ContDiffBump (0 : E)} {N : ℕ} (s β : ℝ)
     (hN : φ.rOut < 2 ^ N * φ.rIn) :
@@ -99,9 +114,10 @@ private theorem exists_hasSum_of_paraproduct_annulus_of_block {F' : Type*} [Norm
   refine ⟨w, hw, hwn.trans_eq ?_⟩
   rw [norm_smul, Real.norm_of_nonneg hK, lp.norm_toNorm, v.norm_weightedBlocks, mul_assoc]
 
-/-- Combines `exists_hasSum_of_paraproduct_annulus` with `Lp.norm_smul_le` and `lp.mulL` to sum a
-sequence of `Lʳ` products `f₁ j • f₂ j` localized in paraproduct annuli whose weighted norms are
-majorized by `a ∈ ℓ^{q₁}` and `b ∈ ℓ^{q₂}`. -/
+/-- Combines {name}`exists_hasSum_of_paraproduct_annulus` with {name}`Lp.norm_smul_le` and
+{name}`lp.mulL` to sum a sequence of $`L^r` products $`f_1 j \cdot f_2 j` localized in paraproduct
+annuli whose weighted norms are majorized by $`a \in \mathcal{l}^{q_1}` and
+$`b \in \mathcal{l}^{q_2}`. -/
 private theorem exists_hasSum_smul_of_paraproduct_annulus {φ : ContDiffBump (0 : E)} {N : ℕ}
     (α β : ℝ) (hN : φ.rOut < 2 ^ N * φ.rIn) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ q : ℝ≥0∞}
@@ -138,12 +154,14 @@ variable {φ : ContDiffBump (0 : E)} {N : ℕ} {α β : ℝ} {p₁ p₂ r q : �
   [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [Fact (1 ≤ q)] [p₁.HolderTriple p₂ r]
 
 variable (φ) in
-/-- **The paraproduct estimate for a bounded low-frequency factor** (Bahouri–Chemin–Danchin,
-Theorem 2.82). Let `φ.rOut < 2^N φ.rIn`. There is `C ≥ 0`, depending only on `φ`, `N` and `β`, with
-the following property for all exponents `1 ≤ p₁, p₂, r, q ≤ ∞` with `1/r = 1/p₁ + 1/p₂`. If the
-tempered distribution of `u` is an `L^{p₁}` function `f` and `v ∈ B^β_{p₂,q}`, then the paraproduct
-`T_u v = ∑ⱼ S_{j-N} u · Δⱼ v` converges in the tempered distributions to an element of
-`B^β_{r,q}` of norm at most `C ‖f‖_{p₁} ‖v‖`. -/
+/-- *The paraproduct estimate for a bounded low-frequency factor* (Bahouri–Chemin–Danchin, Theorem
+2.82). Let {lean}`φ.rOut < 2 ^ N * φ.rIn`. There is $`C \ge 0`, depending only on {lean}`φ`,
+{lean}`N` and {lean}`β`, with the following property for all exponents
+$`1 \le p_1, p_2, r, q \le \infty` with $`1/r = 1/p_1 + 1/p_2`. If the tempered distribution of $`u`
+is an $`L^{p_1}` function $`f` and $`v \in B^{\beta}_{p_2,q}`, then the paraproduct
+$`T_u v = \sum_j S_{j-N} u \cdot \Delta_j v` converges in the tempered distributions to an element
+of $`B^{\beta}_{r,q}` of norm at most $`C \|f\|_{p_1} \|v\|`.
+-/
 private theorem exists_hasSum_lowPass_smul_block_and_norm_le_of_toDistr_eq (β : ℝ) {N : ℕ}
     (hN : φ.rOut < 2 ^ N * φ.rIn) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)]
@@ -170,13 +188,14 @@ private theorem exists_hasSum_lowPass_smul_block_and_norm_le_of_toDistr_eq (β :
   exact ⟨w, hw, hwn.trans_eq (by ring)⟩
 
 variable (φ) in
-/-- **The paraproduct estimate for a bounded low-frequency factor**, for the paraproduct
-`T_v u = ∑ⱼ Δⱼ u · S_{j-N} v` whose low-frequency factor is vector-valued
-(Bahouri–Chemin–Danchin, Theorem 2.82). Let `φ.rOut < 2^N φ.rIn`. There is `C ≥ 0`, depending only
-on `φ`, `N` and `α`, with the following property for all exponents `1 ≤ p₁, p₂, r, q ≤ ∞` with
-`1/r = 1/p₁ + 1/p₂`. If `u ∈ B^α_{p₁,q}` and the tempered distribution of `v` is an `L^{p₂}`
-function `g`, then `T_v u` converges in the tempered distributions to an element of `B^α_{r,q}` of
-norm at most `C ‖u‖ ‖g‖_{p₂}`. -/
+/-- *The paraproduct estimate for a bounded low-frequency factor*, for the paraproduct
+$`T_v u = \sum_j \Delta_j u \cdot S_{j-N} v` whose low-frequency factor is vector-valued
+(Bahouri–Chemin–Danchin, Theorem 2.82). Let {lean}`φ.rOut < 2 ^ N * φ.rIn`. There is $`C \ge 0`,
+depending only on {lean}`φ`, {lean}`N` and {lean}`α`, with the following property for all exponents
+$`1 \le p_1, p_2, r, q \le \infty` with $`1/r = 1/p_1 + 1/p_2`. If $`u \in B^{\alpha}_{p_1,q}` and
+the tempered distribution of $`v` is an $`L^{p_2}` function $`g`, then $`T_v u` converges in the
+tempered distributions to an element of $`B^{\alpha}_{r,q}` of norm at most $`C \|u\| \|g\|_{p_2}`.
+-/
 private theorem exists_hasSum_block_smul_lowPass_and_norm_le_of_toDistr_eq (α : ℝ) {N : ℕ}
     (hN : φ.rOut < 2 ^ N * φ.rIn) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)]
@@ -244,11 +263,11 @@ private theorem paraproductLp_hasSum (hN : φ.rOut < 2 ^ N * φ.rIn)
       (ofLpCLM ℂ φ p₁ f) (toDistr_ofLpCLM f) v
 
 variable (r) in
-/-- **Bony's paraproduct with an `L^{p₁}` low-frequency factor** (Bahouri–Chemin–Danchin,
-Theorem 2.82). For `φ.rOut < 2 ^ N * φ.rIn` and any real smoothness `β`, the series
-`T_f v = ∑ⱼ S_{j - N} f · Δⱼ v` defines a continuous bilinear map
-`L^{p₁} × B^β_{p₂,q} → B^β_{r,q}` whenever `1/r = 1/p₁ + 1/p₂`, with operator norm bounded
-independently of `p₁, p₂, r, q`. -/
+/-- *Bony's paraproduct with an $`L^{p_1}` low-frequency factor* (Bahouri–Chemin–Danchin, Theorem
+2.82). For {lean}`φ.rOut < 2 ^ N * φ.rIn` and any real smoothness {lean}`β`, the series
+$`T_f v = \sum_j S_{j - N} f \cdot \Delta_j v` defines a continuous bilinear map
+$`L^{p_1} \times B^{\beta}_{p_2,q} \to B^{\beta}_{r,q}` whenever $`1/r = 1/p_1 + 1/p_2`, with
+operator norm bounded independently of $`p_1, p_2, r, q`. -/
 def paraproductLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn) :
     Lp ℂ p₁ (volume : Measure E) →L[ℂ] BesovSpace F φ β p₂ q →L[ℂ] BesovSpace F φ β r q :=
   mkContinuousOfHasSum₂
@@ -257,8 +276,8 @@ def paraproductLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn) :
       (ofLpCLM ℂ φ p₁).toLinearMap)
     (paraproductLp_hasSum hN)
 
-/-- The tempered distribution of `paraproductLpCLM r hN f v` is the sum of the series
-`∑ⱼ S_{j - N} f · Δⱼ v`. -/
+/-- The tempered distribution of {lean}`paraproductLpCLM r hN f v` is the sum of the series
+$`\sum_j S_{j - N} f \cdot \Delta_j v`. -/
 theorem hasSum_paraproductLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn)
     (f : Lp ℂ p₁ (volume : Measure E)) (v : BesovSpace F φ β p₂ q) :
     HasSum (fun j ↦ (((ofLpCLM ℂ φ p₁ f).lowPass (j - N) • v.block j :
@@ -272,8 +291,8 @@ theorem hasSum_paraproductLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn)
         (ofLpCLM ℂ φ p₁).toLinearMap)
       (paraproductLp_hasSum hN) f v
 
-/-- When `f ∈ L^{p₁}` represents `u ∈ B^α_{p₁,q₁}`, `paraproductLpCLM r hN f v` sums
-`S_{j - N} u · Δⱼ v`. -/
+/-- When $`f \in L^{p_1}` represents $`u \in B^{\alpha}_{p_1,q_1}`,
+{lean}`paraproductLpCLM r hN f v` sums $`S_{j - N} u \cdot \Delta_j v`. -/
 theorem hasSum_paraproductLpCLM_of_toDistr_eq {q₁ : ℝ≥0∞} (hN : φ.rOut < 2 ^ N * φ.rIn)
     {u : BesovSpace ℂ φ α p₁ q₁} {f : Lp ℂ p₁ (volume : Measure E)} (huf : u.toDistr = f)
     (v : BesovSpace F φ β p₂ q) :
@@ -282,9 +301,9 @@ theorem hasSum_paraproductLpCLM_of_toDistr_eq {q₁ : ℝ≥0∞} (hN : φ.rOut 
   simpa only [lowPass_eq_of_toDistr_eq (huf.trans (toDistr_ofLpCLM f).symm)] using
     hasSum_paraproductLpCLM (r := r) hN f v
 
-/-- **Uniform operator norm bound for `paraproductLpCLM`.** The operator norm of
-`paraproductLpCLM` is bounded by a constant depending only on `E`, `F`, `φ`, `N` and `β`,
-independently of `p₁, p₂, r, q`. -/
+/-- *Uniform operator norm bound for {name}`paraproductLpCLM`.* The operator norm of
+{name}`paraproductLpCLM` is bounded by a constant depending only on {lean}`E`, {lean}`F`, {lean}`φ`,
+{lean}`N` and {lean}`β`, independently of $`p_1, p_2, r, q`. -/
 theorem exists_norm_paraproductLpCLM_le (hN : φ.rOut < 2 ^ N * φ.rIn) (β : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)]
       [Fact (1 ≤ q)] [p₁.HolderTriple p₂ r],
@@ -310,11 +329,11 @@ private theorem paraproductRightLp_hasSum (hN : φ.rOut < 2 ^ N * φ.rIn)
       u (ofLpCLM F φ p₂ g) (toDistr_ofLpCLM g)
 
 variable (r) in
-/-- **Bony's right paraproduct with an `L^{p₂}` low-frequency factor** (Bahouri–Chemin–Danchin,
-Theorem 2.82). For `φ.rOut < 2 ^ N * φ.rIn` and any real smoothness `α`, the series
-`T_g u = ∑ⱼ Δⱼ u · S_{j - N} g` defines a continuous bilinear map
-`B^α_{p₁,q} × L^{p₂} → B^α_{r,q}` whenever `1/r = 1/p₁ + 1/p₂`, with operator norm bounded
-independently of `p₁, p₂, r, q`. -/
+/-- *Bony's right paraproduct with an $`L^{p_2}` low-frequency factor* (Bahouri–Chemin–Danchin,
+Theorem 2.82). For {lean}`φ.rOut < 2 ^ N * φ.rIn` and any real smoothness {lean}`α`, the series
+$`T_g u = \sum_j \Delta_j u \cdot S_{j - N} g` defines a continuous bilinear map
+$`B^{\alpha}_{p_1,q} \times L^{p_2} \to B^{\alpha}_{r,q}` whenever $`1/r = 1/p_1 + 1/p_2`, with
+operator norm bounded independently of $`p_1, p_2, r, q`. -/
 def paraproductRightLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn) :
     BesovSpace ℂ φ α p₁ q →L[ℂ] Lp F p₂ (volume : Measure E) →L[ℂ] BesovSpace F φ α r q :=
   mkContinuousOfHasSum₂
@@ -323,8 +342,8 @@ def paraproductRightLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn) :
       (ofLpCLM F φ p₂).toLinearMap)
     (paraproductRightLp_hasSum hN)
 
-/-- The tempered distribution of `paraproductRightLpCLM r hN u g` is the sum of the series
-`∑ⱼ Δⱼ u · S_{j - N} g`. -/
+/-- The tempered distribution of {lean}`paraproductRightLpCLM r hN u g` is the sum of the series
+$`\sum_j \Delta_j u \cdot S_{j - N} g`. -/
 theorem hasSum_paraproductRightLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn)
     (u : BesovSpace ℂ φ α p₁ q) (g : Lp F p₂ (volume : Measure E)) :
     HasSum (fun j ↦ ((u.block j • (ofLpCLM F φ p₂ g).lowPass (j - N) :
@@ -339,8 +358,8 @@ theorem hasSum_paraproductRightLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn)
         (ofLpCLM F φ p₂).toLinearMap)
       (paraproductRightLp_hasSum hN) u g
 
-/-- When `g ∈ L^{p₂}` represents `v ∈ B^β_{p₂,q₂}`, `paraproductRightLpCLM r hN u g` sums
-`Δⱼ u · S_{j - N} v`. -/
+/-- When $`g \in L^{p_2}` represents $`v \in B^{\beta}_{p_2,q_2}`,
+{lean}`paraproductRightLpCLM r hN u g` sums $`\Delta_j u \cdot S_{j - N} v`. -/
 theorem hasSum_paraproductRightLpCLM_of_toDistr_eq {q₂ : ℝ≥0∞} (hN : φ.rOut < 2 ^ N * φ.rIn)
     (u : BesovSpace ℂ φ α p₁ q) {v : BesovSpace F φ β p₂ q₂} {g : Lp F p₂ (volume : Measure E)}
     (hvg : v.toDistr = g) :
@@ -349,7 +368,7 @@ theorem hasSum_paraproductRightLpCLM_of_toDistr_eq {q₂ : ℝ≥0∞} (hN : φ.
   simpa only [lowPass_eq_of_toDistr_eq (hvg.trans (toDistr_ofLpCLM g).symm)] using
     hasSum_paraproductRightLpCLM (r := r) hN u g
 
-/-- **Uniform operator norm bound for `paraproductRightLpCLM`.** -/
+/-- *Uniform operator norm bound for {name}`paraproductRightLpCLM`.* -/
 theorem exists_norm_paraproductRightLpCLM_le (hN : φ.rOut < 2 ^ N * φ.rIn) (α : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)]
       [Fact (1 ≤ q)] [p₁.HolderTriple p₂ r],
@@ -360,8 +379,8 @@ theorem exists_norm_paraproductRightLpCLM_le (hN : φ.rOut < 2 ^ N * φ.rIn) (α
       exact norm_mkContinuousOfHasSum₂_le _ _
         (exists_hasSum_block_smul_lowPass_and_norm_le_of_toDistr_eq (F := F) φ α hN).choose_spec.1⟩
 
-/-- For scalar-valued factors (`F = ℂ`), the right paraproduct `T_g u` coincides with the left
-paraproduct `T_g u` defined by `paraproductLpCLM`. -/
+/-- For scalar-valued factors ($`F = \mathbb{C}`), the right paraproduct $`T_g u` coincides with the
+left paraproduct $`T_g u` defined by {name}`paraproductLpCLM`. -/
 theorem paraproductRightLpCLM_eq_paraproductLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn)
     (u : BesovSpace ℂ φ α p₁ q) (g : Lp ℂ p₂ (volume : Measure E)) :
     paraproductRightLpCLM r hN u g = paraproductLpCLM r hN g u :=
@@ -377,7 +396,8 @@ variable {φ : ContDiffBump (0 : E)} {N : ℕ} {α β : ℝ} {p₁ p₂ r q₁ q
   [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
   [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [Fact (1 ≤ q)] [q₁.HolderTriple q₂ q]
 
-/-- Uniform existence and Besov bound for `T_u v = ∑ⱼ S_{j - N} u · Δⱼ v` when `α < 0`. -/
+/-- Uniform existence and Besov bound for $`T_u v = \sum_j S_{j - N} u \cdot \Delta_j v` when
+$`\alpha < 0`. -/
 private theorem exists_paraproductNeg (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : α < 0) (β : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ q : ℝ≥0∞}
       [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
@@ -412,17 +432,18 @@ private theorem paraproductNegTerm_hasSum (hN : φ.rOut < 2 ^ N * φ.rIn) (hα :
     (exists_paraproductNeg (F := F) hN hα β).choose_spec.2 u v
 
 variable (r q) in
-/-- **Bony's paraproduct at negative regularity** (Bahouri–Chemin–Danchin, Theorem 2.82). For
-`φ.rOut < 2 ^ N * φ.rIn`, `α < 0`, any `β ∈ ℝ`, `1/r = 1/p₁ + 1/p₂`, and `1/q = 1/q₁ + 1/q₂`,
-the series `T_u v = ∑ⱼ S_{j - N} u · Δⱼ v` defines a continuous bilinear map
-`B^α_{p₁,q₁} × B^β_{p₂,q₂} → B^{α + β}_{r,q}`, with operator norm bounded independently of
-`p₁, p₂, r, q₁, q₂, q`. -/
+/-- *Bony's paraproduct at negative regularity* (Bahouri–Chemin–Danchin, Theorem 2.82). For
+{lean}`φ.rOut < 2 ^ N * φ.rIn`, $`\alpha < 0`, any $`\beta \in \mathbb{R}`, $`1/r = 1/p_1 + 1/p_2`,
+and $`1/q = 1/q_1 + 1/q_2`, the series $`T_u v = \sum_j S_{j - N} u \cdot \Delta_j v` defines a
+continuous bilinear map
+$`B^{\alpha}_{p_1,q_1} \times B^{\beta}_{p_2,q_2} \to B^{\alpha + \beta}_{r,q}`, with operator norm
+bounded independently of $`p_1, p_2, r, q_1, q_2, q`. -/
 def paraproductNegCLM (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : α < 0) :
     BesovSpace ℂ φ α p₁ q₁ →L[ℂ] BesovSpace F φ β p₂ q₂ →L[ℂ] BesovSpace F φ (α + β) r q :=
   mkContinuousOfHasSum₂ (paraproductNegTerm N) (paraproductNegTerm_hasSum hN hα)
 
-/-- The tempered distribution of `paraproductNegCLM r q hN hα u v` is the sum of the series
-`∑ⱼ S_{j - N} u · Δⱼ v`. -/
+/-- The tempered distribution of {lean}`paraproductNegCLM r q hN hα u v` is the sum of the series
+$`\sum_j S_{j - N} u \cdot \Delta_j v`. -/
 theorem hasSum_paraproductNegCLM (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : α < 0)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
     HasSum (fun j ↦ ((u.lowPass (j - N) • v.block j :
@@ -433,9 +454,9 @@ theorem hasSum_paraproductNegCLM (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : α < 0)
       (Y := BesovSpace F φ β p₂ q₂) (r := r) (q := q) (γ := α + β)
       (paraproductNegTerm N) (paraproductNegTerm_hasSum hN hα) u v
 
-/-- **Uniform operator norm bound for `paraproductNegCLM`.** The operator norm is bounded by a
-constant depending only on `E`, `F`, `φ`, `N`, `α` and `β`, independently of
-`p₁, p₂, r, q₁, q₂, q`. -/
+/-- *Uniform operator norm bound for {name}`paraproductNegCLM`.* The operator norm is bounded by a
+constant depending only on {lean}`E`, {lean}`F`, {lean}`φ`, {lean}`N`, {lean}`α` and {lean}`β`,
+independently of $`p_1, p_2, r, q_1, q_2, q`. -/
 theorem exists_norm_paraproductNegCLM_le (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : α < 0) (β : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ q : ℝ≥0∞}
       [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
@@ -448,8 +469,8 @@ theorem exists_norm_paraproductNegCLM_le (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : 
       exact norm_mkContinuousOfHasSum₂_le _ _
         (exists_paraproductNeg (F := F) hN hα β).choose_spec.1⟩
 
-/-- When `u ∈ B^α_{p₁,q₁}` (`α < 0`) also lies in `L^{p₁}` as `f`, `paraproductNegCLM` and
-`paraproductLpCLM` define the same tempered distribution. -/
+/-- When $`u \in B^{\alpha}_{p_1,q_1}` ($`\alpha < 0`) also lies in $`L^{p_1}` as {lean}`f`,
+{name}`paraproductNegCLM` and {name}`paraproductLpCLM` define the same tempered distribution. -/
 theorem toDistr_paraproductNegCLM_eq_paraproductLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : α < 0)
     {u : BesovSpace ℂ φ α p₁ q₁} {f : Lp ℂ p₁ (volume : Measure E)} (huf : u.toDistr = f)
     (v : BesovSpace F φ β p₂ q₂) :
@@ -457,7 +478,8 @@ theorem toDistr_paraproductNegCLM_eq_paraproductLpCLM (hN : φ.rOut < 2 ^ N * φ
   (hasSum_paraproductNegCLM (r := r) (q := q) hN hα u v).unique
     (hasSum_paraproductLpCLM_of_toDistr_eq (r := r) hN huf v)
 
-/-- Uniform existence and Besov bound for `T_v u = ∑ⱼ Δⱼ u · S_{j - N} v` when `β < 0`. -/
+/-- Uniform existence and Besov bound for $`T_v u = \sum_j \Delta_j u \cdot S_{j - N} v` when
+$`\beta < 0`. -/
 private theorem exists_paraproductRightNeg (hN : φ.rOut < 2 ^ N * φ.rIn) (α : ℝ) (hβ : β < 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ q : ℝ≥0∞}
       [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
@@ -492,17 +514,18 @@ private theorem paraproductRightNegTerm_hasSum (hN : φ.rOut < 2 ^ N * φ.rIn) (
     (exists_paraproductRightNeg (F := F) hN α hβ).choose_spec.2 u v
 
 variable (r q) in
-/-- **Bony's right paraproduct at negative regularity** (Bahouri–Chemin–Danchin, Theorem 2.82). For
-`φ.rOut < 2 ^ N * φ.rIn`, any `α ∈ ℝ`, `β < 0`, `1/r = 1/p₁ + 1/p₂`, and `1/q = 1/q₁ + 1/q₂`,
-the series `T_v u = ∑ⱼ Δⱼ u · S_{j - N} v` defines a continuous bilinear map
-`B^α_{p₁,q₁} × B^β_{p₂,q₂} → B^{α + β}_{r,q}`, with operator norm bounded independently of
-`p₁, p₂, r, q₁, q₂, q`. -/
+/-- *Bony's right paraproduct at negative regularity* (Bahouri–Chemin–Danchin, Theorem 2.82). For
+{lean}`φ.rOut < 2 ^ N * φ.rIn`, any $`\alpha \in \mathbb{R}`, $`\beta < 0`, $`1/r = 1/p_1 + 1/p_2`,
+and $`1/q = 1/q_1 + 1/q_2`, the series $`T_v u = \sum_j \Delta_j u \cdot S_{j - N} v` defines a
+continuous bilinear map
+$`B^{\alpha}_{p_1,q_1} \times B^{\beta}_{p_2,q_2} \to B^{\alpha + \beta}_{r,q}`, with operator norm
+bounded independently of $`p_1, p_2, r, q_1, q_2, q`. -/
 def paraproductRightNegCLM (hN : φ.rOut < 2 ^ N * φ.rIn) (hβ : β < 0) :
     BesovSpace ℂ φ α p₁ q₁ →L[ℂ] BesovSpace F φ β p₂ q₂ →L[ℂ] BesovSpace F φ (α + β) r q :=
   mkContinuousOfHasSum₂ (paraproductRightNegTerm N) (paraproductRightNegTerm_hasSum hN hβ)
 
-/-- The tempered distribution of `paraproductRightNegCLM r q hN hβ u v` is the sum of the series
-`∑ⱼ Δⱼ u · S_{j - N} v`. -/
+/-- The tempered distribution of {lean}`paraproductRightNegCLM r q hN hβ u v` is the sum of the
+series $`\sum_j \Delta_j u \cdot S_{j - N} v`. -/
 theorem hasSum_paraproductRightNegCLM (hN : φ.rOut < 2 ^ N * φ.rIn) (hβ : β < 0)
     (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace F φ β p₂ q₂) :
     HasSum (fun j ↦ ((u.block j • v.lowPass (j - N) :
@@ -514,7 +537,7 @@ theorem hasSum_paraproductRightNegCLM (hN : φ.rOut < 2 ^ N * φ.rIn) (hβ : β 
       (Y := BesovSpace F φ β p₂ q₂) (r := r) (q := q) (γ := α + β)
       (paraproductRightNegTerm N) (paraproductRightNegTerm_hasSum hN hβ) u v
 
-/-- **Uniform operator norm bound for `paraproductRightNegCLM`.** -/
+/-- *Uniform operator norm bound for {name}`paraproductRightNegCLM`.* -/
 theorem exists_norm_paraproductRightNegCLM_le (hN : φ.rOut < 2 ^ N * φ.rIn) (α : ℝ) (hβ : β < 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p₁ p₂ r q₁ q₂ q : ℝ≥0∞}
       [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
@@ -527,8 +550,9 @@ theorem exists_norm_paraproductRightNegCLM_le (hN : φ.rOut < 2 ^ N * φ.rIn) (�
       exact norm_mkContinuousOfHasSum₂_le _ _
         (exists_paraproductRightNeg (F := F) hN α hβ).choose_spec.1⟩
 
-/-- When `v ∈ B^β_{p₂,q₂}` (`β < 0`) also lies in `L^{p₂}` as `g`, `paraproductRightNegCLM` and
-`paraproductRightLpCLM` define the same tempered distribution. -/
+/-- When $`v \in B^{\beta}_{p_2,q_2}` ($`\beta < 0`) also lies in $`L^{p_2}` as {lean}`g`,
+{name}`paraproductRightNegCLM` and {name}`paraproductRightLpCLM` define the same tempered
+distribution. -/
 theorem toDistr_paraproductRightNegCLM_eq_paraproductRightLpCLM (hN : φ.rOut < 2 ^ N * φ.rIn)
     (hβ : β < 0) (u : BesovSpace ℂ φ α p₁ q₁) {v : BesovSpace F φ β p₂ q₂}
     {g : Lp F p₂ (volume : Measure E)} (hvg : v.toDistr = g) :
@@ -537,8 +561,8 @@ theorem toDistr_paraproductRightNegCLM_eq_paraproductRightLpCLM (hN : φ.rOut < 
   (hasSum_paraproductRightNegCLM (r := r) (q := q) hN hβ u v).unique
     (hasSum_paraproductRightLpCLM_of_toDistr_eq (r := r) hN u hvg)
 
-/-- For scalar-valued factors (`F = ℂ`), `paraproductRightNegCLM r q hN hβ u v` and
-`paraproductNegCLM r q hN hβ v u` define the same tempered distribution. -/
+/-- For scalar-valued factors ($`F = \mathbb{C}`), {lean}`paraproductRightNegCLM r q hN hβ u v` and
+{lean}`paraproductNegCLM r q hN hβ v u` define the same tempered distribution. -/
 theorem toDistr_paraproductRightNegCLM_eq_paraproductNegCLM (hN : φ.rOut < 2 ^ N * φ.rIn)
     (hβ : β < 0) (u : BesovSpace ℂ φ α p₁ q₁) (v : BesovSpace ℂ φ β p₂ q₂) :
     (paraproductRightNegCLM r q hN hβ u v).toDistr =
@@ -555,9 +579,9 @@ variable {φ : ContDiffBump (0 : E)} {N : ℕ} {α β : ℝ} {p₁ p₂ r q₁ q
   [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ r)] [p₁.HolderTriple p₂ r]
   [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [Fact (1 ≤ q)]
 
-/-- **Paraproduct vanishing under separated frequency support (`L^{p₁}` form).** If every pair
-`(k, j)` with `k + N < j` has either `Δₖ f = 0` or `Δⱼ v = 0`, then
-`paraproductLpCLM r hN f v = 0`. -/
+/-- *Paraproduct vanishing under separated frequency support ($`L^{p_1}` form).* If every pair
+$`(k, j)` with $`k + N < j` has either $`\Delta_k f = 0` or $`\Delta_j v = 0`, then
+{lean}`paraproductLpCLM r hN f v = 0`. -/
 theorem paraproductLpCLM_eq_zero (hN : φ.rOut < 2 ^ N * φ.rIn)
     {f : Lp ℂ p₁ (volume : Measure E)} {v : BesovSpace F φ β p₂ q}
     (h : ∀ k j, k + N < j → littlewoodPaleyBlock ℂ φ k (f : 𝓢'(E, ℂ)) = 0 ∨ v.block j = 0) :
@@ -567,7 +591,7 @@ theorem paraproductLpCLM_eq_zero (hN : φ.rOut < 2 ^ N * φ.rIn)
     (h k j hkj).imp (fun hf ↦ Lp.toTemperedDistribution_injective (by simp [coe_block, hf])) id
   simp [lowPass_smul_block_eq_zero N j h']
 
-/-- **Right-paraproduct vanishing under separated frequency support (`L^{p₂}` form).** -/
+/-- *Right-paraproduct vanishing under separated frequency support ($`L^{p_2}` form).* -/
 theorem paraproductRightLpCLM_eq_zero (hN : φ.rOut < 2 ^ N * φ.rIn)
     {u : BesovSpace ℂ φ α p₁ q} {g : Lp F p₂ (volume : Measure E)}
     (h : ∀ j k, k + N < j → u.block j = 0 ∨ littlewoodPaleyBlock F φ k (g : 𝓢'(E, F)) = 0) :
@@ -578,7 +602,7 @@ theorem paraproductRightLpCLM_eq_zero (hN : φ.rOut < 2 ^ N * φ.rIn)
     (h j k hkj).imp id fun hg ↦ Lp.toTemperedDistribution_injective (by simp [coe_block, hg])
   simp [block_smul_lowPass_eq_zero N j h']
 
-/-- **Paraproduct vanishing under separated frequency support (`α < 0` form).** -/
+/-- *Paraproduct vanishing under separated frequency support ($`\alpha < 0` form).* -/
 theorem paraproductNegCLM_eq_zero [q₁.HolderTriple q₂ q] (hN : φ.rOut < 2 ^ N * φ.rIn)
     (hα : α < 0) {u : BesovSpace ℂ φ α p₁ q₁} {v : BesovSpace F φ β p₂ q₂}
     (h : ∀ k j, k + N < j → u.block k = 0 ∨ v.block j = 0) :
@@ -586,7 +610,7 @@ theorem paraproductNegCLM_eq_zero [q₁.HolderTriple q₂ q] (hN : φ.rOut < 2 ^
   ext <| ((hasSum_paraproductNegCLM (r := r) (q := q) hN hα u v).congr_fun fun j ↦ by
     simp [lowPass_smul_block_eq_zero N j (h · j)]).unique hasSum_zero
 
-/-- **Right-paraproduct vanishing under separated frequency support (`β < 0` form).** -/
+/-- *Right-paraproduct vanishing under separated frequency support ($`\beta < 0` form).* -/
 theorem paraproductRightNegCLM_eq_zero [q₁.HolderTriple q₂ q] (hN : φ.rOut < 2 ^ N * φ.rIn)
     (hβ : β < 0) {u : BesovSpace ℂ φ α p₁ q₁} {v : BesovSpace F φ β p₂ q₂}
     (h : ∀ j k, k + N < j → u.block j = 0 ∨ v.block k = 0) :
@@ -594,8 +618,8 @@ theorem paraproductRightNegCLM_eq_zero [q₁.HolderTriple q₂ q] (hN : φ.rOut 
   ext <| ((hasSum_paraproductRightNegCLM (r := r) (q := q) hN hβ u v).congr_fun fun j ↦ by
     simp [block_smul_lowPass_eq_zero N j (h j)]).unique hasSum_zero
 
-/-- **Same-frequency paraproduct vanishing (`L^{p₁}` form).** When `f` and `v` are both carried by
-the single dyadic block `j₀`, `paraproductLpCLM r hN f v = 0`. -/
+/-- *Same-frequency paraproduct vanishing ($`L^{p_1}` form).* When {lean}`f` and {lean}`v` are both
+carried by the single dyadic block {lean}`j₀`, {lean}`paraproductLpCLM r hN f v = 0`. -/
 theorem paraproductLpCLM_eq_zero_of_block_eq_zero (hN : φ.rOut < 2 ^ N * φ.rIn) {j₀ : ℕ}
     {f : Lp ℂ p₁ (volume : Measure E)} {v : BesovSpace F φ β p₂ q}
     (hf : ∀ k ≠ j₀, littlewoodPaleyBlock ℂ φ k (f : 𝓢'(E, ℂ)) = 0)
@@ -603,7 +627,7 @@ theorem paraproductLpCLM_eq_zero_of_block_eq_zero (hN : φ.rOut < 2 ^ N * φ.rIn
     paraproductLpCLM r hN f v = 0 :=
   paraproductLpCLM_eq_zero hN fun k j hkj ↦ (eq_or_ne j j₀).imp (fun hj ↦ hf k (by omega)) (hv j)
 
-/-- **Same-frequency right-paraproduct vanishing (`L^{p₂}` form).** -/
+/-- *Same-frequency right-paraproduct vanishing ($`L^{p_2}` form).* -/
 theorem paraproductRightLpCLM_eq_zero_of_block_eq_zero (hN : φ.rOut < 2 ^ N * φ.rIn) {j₀ : ℕ}
     {u : BesovSpace ℂ φ α p₁ q} {g : Lp F p₂ (volume : Measure E)}
     (hu : ∀ k ≠ j₀, u.block k = 0)
@@ -612,7 +636,7 @@ theorem paraproductRightLpCLM_eq_zero_of_block_eq_zero (hN : φ.rOut < 2 ^ N * �
   paraproductRightLpCLM_eq_zero hN fun j k hkj ↦
     (eq_or_ne j j₀).symm.imp (hu j) fun hj ↦ hg k (by omega)
 
-/-- **Same-frequency paraproduct vanishing (`α < 0` form).** -/
+/-- *Same-frequency paraproduct vanishing ($`\alpha < 0` form).* -/
 theorem paraproductNegCLM_eq_zero_of_block_eq_zero [q₁.HolderTriple q₂ q]
     (hN : φ.rOut < 2 ^ N * φ.rIn) (hα : α < 0) {j₀ : ℕ}
     {u : BesovSpace ℂ φ α p₁ q₁} {v : BesovSpace F φ β p₂ q₂}
@@ -621,7 +645,7 @@ theorem paraproductNegCLM_eq_zero_of_block_eq_zero [q₁.HolderTriple q₂ q]
   paraproductNegCLM_eq_zero hN hα fun k j hkj ↦
     (eq_or_ne j j₀).imp (fun hj ↦ hu k (by omega)) (hv j)
 
-/-- **Same-frequency right-paraproduct vanishing (`β < 0` form).** -/
+/-- *Same-frequency right-paraproduct vanishing ($`\beta < 0` form).* -/
 theorem paraproductRightNegCLM_eq_zero_of_block_eq_zero [q₁.HolderTriple q₂ q]
     (hN : φ.rOut < 2 ^ N * φ.rIn) (hβ : β < 0) {j₀ : ℕ}
     {u : BesovSpace ℂ φ α p₁ q₁} {v : BesovSpace F φ β p₂ q₂}
@@ -637,9 +661,9 @@ section One
 variable {φ : ContDiffBump (0 : E)} {N : ℕ} {α β : ℝ} {p₁ p₂ q₁ q₂ q : ℝ≥0∞}
   [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ q₁)] [Fact (1 ≤ q₂)] [Fact (1 ≤ q)]
 
-/-- **Left paraproduct with the constant `1` (`L^∞` form).** Because `Δ₀ 1 = 1` and `Δₖ 1 = 0` for
-`k ≥ 1`, `S_{j - N} 1` vanishes for `j ≤ N` and equals `1` for `j ≥ N + 1`, so `T_1^N v` sums the
-blocks `j ≥ N + 1` and equals `v - S_{N + 1} v`. -/
+/-- *Left paraproduct with the constant $`1` ($`L^{\infty}` form).* Because $`\Delta_0 1 = 1` and
+$`\Delta_k 1 = 0` for $`k \ge 1`, $`S_{j - N} 1` vanishes for $`j \le N` and equals $`1` for
+$`j \ge N + 1`, so $`T_1^N v` sums the blocks $`j \ge N + 1` and equals $`v - S_{N + 1} v`. -/
 theorem toDistr_paraproductLpCLM_one_left (hN : φ.rOut < 2 ^ N * φ.rIn)
     (v : BesovSpace F φ β p₂ q) :
     (paraproductLpCLM p₂ hN (1 : Lp ℂ ∞ (volume : Measure E)) v).toDistr =
@@ -649,7 +673,7 @@ theorem toDistr_paraproductLpCLM_one_left (hN : φ.rOut < 2 ^ N * φ.rIn)
     (by simpa [coe_lowPass, littlewoodPaleyLowPass_apply] using
       hasSum_lowPass_smul_block_of_toDistr_eq_volume toDistr_one N v)
 
-/-- **Left paraproduct with `1` at negative regularity.** -/
+/-- *Left paraproduct with $`1` at negative regularity.* -/
 theorem toDistr_paraproductNegCLM_one_left [q₁.HolderTriple q₂ q] (hN : φ.rOut < 2 ^ N * φ.rIn)
     (hα : α < 0) (v : BesovSpace F φ β p₂ q₂) :
     (paraproductNegCLM p₂ q hN hα (1 : BesovSpace ℂ φ α ∞ q₁) v).toDistr =
@@ -657,28 +681,28 @@ theorem toDistr_paraproductNegCLM_one_left [q₁.HolderTriple q₂ q] (hN : φ.r
   rw [toDistr_paraproductNegCLM_eq_paraproductLpCLM hN hα
     (f := (1 : Lp ℂ ∞ (volume : Measure E))) (by simp) v, toDistr_paraproductLpCLM_one_left hN v]
 
-/-- **Right paraproduct of `1` vanishes (`L^{p₂}` form).** Since `Δ₀ 1` meets `S_{0 - N} g = 0` and
-`Δⱼ 1 = 0` for `j ≥ 1`, every term of `T_g^N 1` is zero. -/
+/-- *Right paraproduct of $`1` vanishes ($`L^{p_2}` form).* Since $`\Delta_0 1` meets
+$`S_{0 - N} g = 0` and $`\Delta_j 1 = 0` for $`j \ge 1`, every term of $`T_g^N 1` is zero. -/
 @[simp] theorem paraproductRightLpCLM_one_left (hN : φ.rOut < 2 ^ N * φ.rIn)
     (g : Lp F p₂ (volume : Measure E)) :
     paraproductRightLpCLM p₂ hN (1 : BesovSpace ℂ φ α ∞ q) g = 0 :=
   paraproductRightLpCLM_eq_zero hN fun j k hkj ↦
     Or.inl (by cases j with | zero => omega | succ => simp)
 
-/-- **Paraproduct onto `1` vanishes (`L^{p₁}` form).** -/
+/-- *Paraproduct onto $`1` vanishes ($`L^{p_1}` form).* -/
 @[simp] theorem paraproductLpCLM_one_right (hN : φ.rOut < 2 ^ N * φ.rIn)
     (f : Lp ℂ p₁ (volume : Measure E)) :
     paraproductLpCLM p₁ hN f (1 : BesovSpace ℂ φ β ∞ q) = 0 :=
   paraproductLpCLM_eq_zero hN fun k j hkj ↦ Or.inr (by cases j with | zero => omega | succ => simp)
 
-/-- **Right paraproduct of `1` vanishes (`β < 0` form).** -/
+/-- *Right paraproduct of $`1` vanishes ($`\beta < 0` form).* -/
 @[simp] theorem paraproductRightNegCLM_one_left [q₁.HolderTriple q₂ q] (hN : φ.rOut < 2 ^ N * φ.rIn)
     (hβ : β < 0) (v : BesovSpace F φ β p₂ q₂) :
     paraproductRightNegCLM p₂ q hN hβ (1 : BesovSpace ℂ φ α ∞ q₁) v = 0 :=
   paraproductRightNegCLM_eq_zero hN hβ fun j k hkj ↦
     Or.inl (by cases j with | zero => omega | succ => simp)
 
-/-- **Paraproduct onto `1` vanishes (`α < 0` form).** -/
+/-- *Paraproduct onto $`1` vanishes ($`\alpha < 0` form).* -/
 @[simp] theorem paraproductNegCLM_one_right [q₁.HolderTriple q₂ q] (hN : φ.rOut < 2 ^ N * φ.rIn)
     (hα : α < 0) (u : BesovSpace ℂ φ α p₁ q₁) :
     paraproductNegCLM p₁ q hN hα u (1 : BesovSpace ℂ φ β ∞ q₂) = 0 :=

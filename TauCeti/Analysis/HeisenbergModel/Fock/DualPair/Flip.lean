@@ -10,32 +10,41 @@ public import TauCeti.Analysis.HeisenbergModel.Fock.Tensor
 public import TauCeti.Analysis.HeisenbergModel.Transport
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flipping the two members of a unitary pair in the Fock model
 
-For a family of complex matrices indexed by `T`, the adjoint for signs `s` on the rows and
-`t` on the columns gives a change of coordinates from the pair with signs `(-t, s)` to the
-one with signs `(s, t)`. The minus sign compensates for conjugation in the Heisenberg datum.
+For a family of complex matrices indexed by $`T`, the adjoint for signs $`s` on the rows and
+$`t` on the columns gives a change of coordinates from the pair with signs $`(-t, s)` to the
+one with signs $`(s, t)`. The minus sign compensates for conjugation in the Heisenberg datum.
 In holomorphic coordinates the conjugation disappears, leaving the signed transpose.
 
 ## Main results
 
-* `TauCeti.Fock.pairFlip` is the linear isometric equivalence of the two Fock spaces
+* {forward}`TauCeti.Fock.pairFlip` is the linear isometric equivalence of the two Fock spaces
   induced by the adjoint.
-* `TauCeti.Fock.pairFlip_polyVector` identifies its action on polynomial vectors with the
-  substitution `X_(τ,i,j) ↦ s_i t_j X_(τ,j,i)`.
-* `TauCeti.Fock.pairFlip_mem_homogeneousPolyVectors_iff` shows that the flip identifies
+* {forward}`TauCeti.Fock.pairFlip_polyVector` identifies its action on polynomial vectors with the
+  substitution $`X_{\tau,i,j} \mapsto s_i t_j X_{\tau,j,i}`.
+* {forward}`TauCeti.Fock.pairFlip_mem_homogeneousPolyVectors_iff` shows that the flip identifies
   the homogeneous subspaces of every degree.
 
 ## Attribution
 
-Adapted from the real part of `New.flipCoords`, `New.flipPoly` and
-`New.realMap_flipCoords_polyVector` in `grh/src/Lib/Weil/DualPair/Flip.lean` of
-https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-(Apache 2.0, Copyright 2026 Anthropic, PBC). Here `T` is an arbitrary finite type.
-The source writes the substitution in terms of the new signs `t' = -t`, so its multiplier
-`-s_i t'_j` is our `s_i t_j`.
+Adapted from the real part of [`New.flipCoords`][Flip-83], [`New.flipPoly`][Flip-290] and
+[`New.realMap_flipCoords_polyVector`][Flip-296] in [grh/src/Lib/Weil/DualPair/Flip.lean][Flip] of
+https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC). Here $`T` is an arbitrary finite type. The source writes the substitution in terms of the new
+signs $`t' = -t`, so its multiplier $`-s_i t'_j` is our $`s_i t_j`.
+
+[Flip]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/Flip.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Flip-83]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/Flip.lean#L83
+[Flip-290]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/Flip.lean#L290
+[Flip-296]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/Flip.lean#L296
 -/
 
 public noncomputable section
@@ -48,7 +57,7 @@ namespace TauCeti.Fock
 variable {R S : Type*} (s : R → ℤˣ) (t : S → ℤˣ) {T : Type*}
 
 variable (T) in
-/-- The adjoint of a family of matrices for the forms of signs `s` and `t`. -/
+/-- The adjoint of a family of matrices for the forms of signs {lean}`s` and {lean}`t`. -/
 def pairFlipCoords : (T × S × R → ℂ) ≃ₜ+ (T × R × S → ℂ) where
   toFun x p := ((pairSigns s t p.2 : ℤ) : ℂ) * conj (x (p.1, p.2.swap))
   invFun x p := ((pairSigns s t p.2.swap : ℤ) : ℂ) * conj (x (p.1, p.2.swap))
@@ -83,7 +92,7 @@ theorem holomorphicCoord_pairFlipCoords (x : T × S × R → ℂ) (p : T × R ×
   rcases Int.units_eq_one_or (pairSigns s t p.2) with he | he <;> simp [he]
 
 variable (T) (A : Type*) [CommRing A] in
-/-- The algebra equivalence sending `X_(τ,i,j)` to `s_i t_j X_(τ,j,i)`. -/
+/-- The algebra equivalence sending $`X_{\tau,i,j}` to $`s_i t_j X_{\tau,j,i}`. -/
 def pairFlipPoly : MvPolynomial (T × R × S) A ≃ₐ[A] MvPolynomial (T × S × R) A :=
   (rescaleEquiv fun p : T × R × S ↦ Units.map (Int.castRingHom A).toMonoidHom
     (pairSigns s t p.2)).trans (renameEquiv A (.prodCongr (.refl T) (.prodComm R S)))
@@ -112,7 +121,7 @@ theorem aeval_pairFlipPoly {B : Type*} [CommSemiring B] [Algebra A B] (x : T × 
       aeval (fun p : T × R × S ↦ ((pairSigns s t p.2 : ℤ) : A) • x (p.1, p.2.swap)) P := by
   simp [pairFlipPoly, aeval_rename, aeval_rescale, Prod.map]
 
-/-- A signed transpose preserves homogeneity of degree `d`. -/
+/-- A signed transpose preserves homogeneity of degree {lean}`d`. -/
 theorem isHomogeneous_pairFlipPoly {P : MvPolynomial (T × R × S) A} {d : ℕ}
     (hP : P.IsHomogeneous d) : (pairFlipPoly s t T A P).IsHomogeneous d := by
   simp only [pairFlipPoly, AlgEquiv.trans_apply, renameEquiv_apply, rescaleEquiv_apply]
@@ -144,7 +153,7 @@ theorem heisenbergDatum_pairFlipCoords (x y : T × S × R → ℂ) :
     simp [blockSign, Prod.map, -pairSigns_swap, pairSigns_neg_swap, he] <;> ring
 
 variable (T) in
-/-- The Fock isometry from `(s, t)` to `(-t, s)`, given by pullback along the adjoint. -/
+/-- The Fock isometry from $`(s, t)` to $`(-t, s)`, given by pullback along the adjoint. -/
 def pairFlip : FockSpace (blockSign T (pairSigns s t)) ≃ₗᵢ[ℂ]
     FockSpace (blockSign T (pairSigns (-t) s)) :=
   LinearIsometryEquiv.ofSurjective

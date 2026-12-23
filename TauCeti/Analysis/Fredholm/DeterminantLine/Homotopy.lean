@@ -6,63 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of orientation transport of Fredholm determinant lines
 
-Along a path `T` of Fredholm operators between real Banach spaces, orientations of the
-determinant lines `det (ker T t) ⊗ (det (F ⧸ range T t))^*` are transported by
-`TauCeti.detLineOrientationTransport`. This file proves that the transport only depends on the
+Along a path $`T` of Fredholm operators between real Banach spaces, orientations of the determinant
+lines $`\det(\ker T(t)) \otimes (\det(F / \operatorname{range} T(t)))^*` are transported by
+{name}`TauCeti.detLineOrientationTransport`. This file proves that the transport only depends on the
 path up to homotopy relative to its endpoints.
 
-Let `H : ℝ × ℝ → E →L[ℝ] F` be continuous and Fredholm on a rectangle
-`[[s₀, s₁]] ×ˢ [[a, b]]`. Transporting an orientation of the determinant line at the corner
-`H (s₀, a)` to the opposite corner `H (s₁, b)` along the left and top edges gives the same result
-as transporting it along the bottom and right edges
-(`TauCeti.detLineOrientationTransport_comm`). When the bottom and top edges are constant, that is,
-when `H` is a homotopy of paths `t ↦ H (s₀, t)` and `t ↦ H (s₁, t)` relative to their endpoints,
-the transports along the two paths agree (`TauCeti.detLineOrientationTransport_eq_of_homotopy`);
-here the determinant lines of equal operators are identified by
-`LinearMap.detLineCongrOfEq`, and transport along a path constant on the interval
-of transport is this identification (`TauCeti.detLineOrientationTransport_eq_map_of_forall_eq`).
+Let $`H`, a map from $`\mathbb{R} \times \mathbb{R}` to the continuous $`\mathbb{R}`-linear maps
+from $`E` to $`F`, be continuous and Fredholm on a rectangle {forward_lean}`[[s₀, s₁]] ×ˢ [[a, b]]`.
+Transporting an orientation of the determinant line at the corner $`H (s_0, a)` to the opposite
+corner $`H (s_1, b)` along the left and top edges gives the same result as transporting it along the
+bottom and right edges ({forward}`TauCeti.detLineOrientationTransport_comm`). When the bottom and
+top edges are constant, that is, when $`H` is a homotopy of paths $`t \mapsto H (s_0, t)` and
+$`t \mapsto H (s_1, t)` relative to their endpoints, the transports along the two paths agree
+({forward}`TauCeti.detLineOrientationTransport_eq_of_homotopy`); here the determinant lines of equal
+operators are identified by {name}`LinearMap.detLineCongrOfEq`, and transport along a path constant
+on the interval of transport is this identification
+({forward}`TauCeti.detLineOrientationTransport_eq_map_of_forall_eq`).
 
-The proof is local. If a single kernel chart `ContinuousLinearMap.detLineChartEquiv` is valid
+The proof is local. If a single kernel chart {name}`ContinuousLinearMap.detLineChartEquiv` is valid
 along a path, the transport keeps the reading of an orientation in that chart fixed
-(`TauCeti.detLineOrientationTransport_detLineChartEquiv_symm`), so around a rectangle on which
-one kernel chart is valid both ways of transporting read the same element of the chart. A
-rectangle is cut into such small rectangles by two connectedness arguments: the set of `σ` for
-which the law holds on `[[s₀, σ]] ×ˢ [[τ, τ']]` for all `τ'` near `τ` is open and closed in
-`[[s₀, s₁]]`, since near each point of the edge at height `τ` there is a kernel chart; then the set
-of `τ` for which the law holds on `[[s₀, s₁]] ×ˢ [[a, τ]]` is open and closed in `[[a, b]]`.
-Small rectangles are combined by the concatenation and reversal laws of transport
-(`TauCeti.detLineOrientationTransport_trans`, `TauCeti.detLineOrientationTransport_symm`).
+({forward}`TauCeti.detLineOrientationTransport_detLineChartEquiv_symm`), so around a rectangle on
+which one kernel chart is valid both ways of transporting read the same element of the chart. A
+rectangle is cut into such small rectangles by two connectedness arguments: the set of $`\sigma` for
+which the law holds on {forward_lean}`[[s₀, σ]] ×ˢ [[τ, τ']]` for all $`\tau'` near $`\tau` is open
+and closed in $`[[s_0, s_1]]`, since near each point of the edge at height $`\tau` there is a kernel
+chart; then the set of $`\tau` for which the law holds on {forward_lean}`[[s₀, s₁]] ×ˢ [[a, τ]]` is
+open and closed in $`[[a, b]]`. Small rectangles are combined by the concatenation and reversal laws
+of transport ({name}`TauCeti.detLineOrientationTransport_trans`,
+{name}`TauCeti.detLineOrientationTransport_symm`).
 
 ## Main results
 
-* `TauCeti.detLineOrientationTransport_detLineChartEquiv_symm`: transport within a kernel chart
-  fixes the reading in the chart.
-* `TauCeti.detLineOrientationTransport_eq_map_of_forall_eq`: transport along a path which is
-  constant on the interval of transport is the identification of the determinant lines.
-* `TauCeti.detLineOrientationTransport_comp_map_eq_map_comp_of_forall_eq`: commuting transports
-  along two paths pass to paths pointwise equal to them.
-* `TauCeti.detLineOrientationTransport_eq_map_of_comp_eq_of_forall_eq`: transport along a path
-  that agrees with transport along a constant path is the identification of the determinant lines.
-* `TauCeti.detLineOrientationTransport_comm`: transport around a rectangle commutes.
-* `TauCeti.detLineOrientationTransport_eq_of_homotopy`,
-  `TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`: transport is invariant under
+* {forward}`TauCeti.detLineOrientationTransport_detLineChartEquiv_symm`: transport within a kernel
+  chart fixes the reading in the chart.
+* {forward}`TauCeti.detLineOrientationTransport_eq_map_of_forall_eq`: transport along a path which
+  is constant on the interval of transport is the identification of the determinant lines.
+* {forward}`TauCeti.detLineOrientationTransport_comp_map_eq_map_comp_of_forall_eq`: commuting
+  transports along two paths pass to paths pointwise equal to them.
+* {forward}`TauCeti.detLineOrientationTransport_eq_map_of_comp_eq_of_forall_eq`: transport along a
+  path that agrees with transport along a constant path is the identification of the determinant
+  lines.
+* {forward}`TauCeti.detLineOrientationTransport_comm`: transport around a rectangle commutes.
+* {forward}`TauCeti.detLineOrientationTransport_eq_of_homotopy`,
+  {forward}`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`: transport is invariant under
   homotopies relative to the endpoints.
-* `TauCeti.detLineOrientationTransport_map_detLineCongrOfEq_of_eqOn`: transport along paths
+* {forward}`TauCeti.detLineOrientationTransport_map_detLineCongrOfEq_of_eqOn`: transport along paths
   which agree on the interval of transport commutes with the identifications of the determinant
   lines of equal operators.
-* `TauCeti.detLineOrientationTransport_comp_map_eq_of_eqOn`: the statement that transport along
-  two paths depends only on the endpoints passes to paths agreeing with them on the interval of
-  transport.
-* `TauCeti.detLineOrientationTransport_comm_of_eqOn`: a commuting square of transports passes to
-  paths agreeing with its sides on the intervals of transport.
+* {forward}`TauCeti.detLineOrientationTransport_comp_map_eq_of_eqOn`: the statement that transport
+  along two paths depends only on the endpoints passes to paths agreeing with them on the interval
+  of transport.
+* {forward}`TauCeti.detLineOrientationTransport_comm_of_eqOn`: a commuting square of transports
+  passes to paths agreeing with its sides on the intervals of transport.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -83,9 +89,9 @@ variable {Λ G : Type*} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [FiniteDime
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {D₂ : Λ →L[ℝ] F}
   {q : E × Λ →L[ℝ] G}
 
-/-- **Orientation transport within a kernel chart.** If a kernel chart is valid along the whole
-path, transport carries the orientation read in the chart as `w` at `T a` to the orientation read
-in the chart as `w` at `T b`. -/
+/-- *Orientation transport within a kernel chart.* If a kernel chart is valid along the whole path,
+transport carries the orientation read in the chart as {lean}`w` at {lean}`T a` to the orientation
+read in the chart as {lean}`w` at {lean}`T b`. -/
 theorem detLineOrientationTransport_detLineChartEquiv_symm {T : ℝ → E →L[ℝ] F} {a b : ℝ}
     (hT : ContinuousOn T (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
     (hq : ∀ t ∈ uIcc a b, (((T t).coprod D₂).prod q).IsInvertible)
@@ -113,8 +119,8 @@ end Chart
 section Constant
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- A kernel chart reads an element of the determinant line of `A` and its image in the
-determinant line of an equal operator `A'` alike. -/
+/-- A kernel chart reads an element of the determinant line of {lean}`A` and its image in the
+determinant line of an equal operator {lean}`A'` alike. -/
 private theorem detLineChartEquiv_detLineCongrOfEq {Λ G : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [FiniteDimensional ℝ G] {D₂ : Λ →L[ℝ] F} {q : E × Λ →L[ℝ] G} {A A' : E →L[ℝ] F}
@@ -125,9 +131,9 @@ private theorem detLineChartEquiv_detLineCongrOfEq {Λ G : Type*} [NormedAddComm
   subst hAA'
   rw [LinearMap.detLineCongrOfEq_rfl, LinearEquiv.refl_apply]
 
-/-- **Transport along a constant path.** If the path `T` is constant on the interval of
-transport, transport from `a` to `b` is the identification of the determinant lines of the equal
-operators `T a` and `T b`. -/
+/-- *Transport along a constant path.* If the path {lean}`T` is constant on the interval of
+transport, transport from {lean}`a` to {lean}`b` is the identification of the determinant lines of
+the equal operators {lean}`T a` and {lean}`T b`. -/
 theorem detLineOrientationTransport_eq_map_of_forall_eq {T : ℝ → E →L[ℝ] F} {a b : ℝ}
     (hT : ContinuousOn T (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
     (hTa : ∀ t ∈ uIcc a b, T t = T a) (o : Module.Ray ℝ (T a : E →ₗ[ℝ] F).detLine) :
@@ -156,9 +162,10 @@ theorem detLineOrientationTransport_eq_map_of_forall_eq {T : ℝ → E →L[ℝ]
   simp only [ha, hv b right_mem_uIcc] at key
   rw [Module.Ray.map_apply, key]
 
-/-- **Commuting transports along pointwise equal paths.** If transport along `T₁'` and along `T₂'`
-commute with the identifications of the determinant lines of their equal operators at `a` and at
-`b`, then so do transport along paths `T₁`, `T₂` pointwise equal to `T₁'`, `T₂'`. -/
+/-- *Commuting transports along pointwise equal paths.* If transport along {lean}`T₁'` and along
+{lean}`T₂'` commute with the identifications of the determinant lines of their equal operators at
+{lean}`a` and at {lean}`b`, then so do transport along paths {lean}`T₁`, {lean}`T₂` pointwise equal
+to {lean}`T₁'`, {lean}`T₂'`. -/
 theorem detLineOrientationTransport_comp_map_eq_map_comp_of_forall_eq
     {T₁ T₂ T₁' T₂' : ℝ → E →L[ℝ] F} (h₁ : ∀ t, T₁ t = T₁' t) (h₂ : ∀ t, T₂ t = T₂' t) {a b : ℝ}
     {hT₁ : ContinuousOn T₁ (uIcc a b)} {hF₁ : ∀ t ∈ uIcc a b, IsFredholm (T₁ t)}
@@ -176,11 +183,11 @@ theorem detLineOrientationTransport_comp_map_eq_map_comp_of_forall_eq
   obtain rfl : T₂ = T₂' := funext h₂
   exact h
 
-/-- **Transport that agrees with transport along a constant path.** Let `T'` be constant on the
-interval of transport, and suppose transport from `a` to `b` along `T` agrees with transport along
-`T'`, once the determinant lines of the equal operators at `a` and at `b` are identified. Then
-transport along `T` is the identification of the determinant lines of the equal operators `T a`
-and `T b`. -/
+/-- *Transport that agrees with transport along a constant path.* Let {lean}`T'` be constant on the
+interval of transport, and suppose transport from {lean}`a` to {lean}`b` along {lean}`T` agrees with
+transport along {lean}`T'`, once the determinant lines of the equal operators at {lean}`a` and at
+{lean}`b` are identified. Then transport along {lean}`T` is the identification of the determinant
+lines of the equal operators {lean}`T a` and {lean}`T b`. -/
 theorem detLineOrientationTransport_eq_map_of_comp_eq_of_forall_eq {T T' : ℝ → E →L[ℝ] F}
     {a b : ℝ} (hT : ContinuousOn T (uIcc a b)) (hF : ∀ t ∈ uIcc a b, IsFredholm (T t))
     (hT' : ContinuousOn T' (uIcc a b)) (hF' : ∀ t ∈ uIcc a b, IsFredholm (T' t))
@@ -204,9 +211,9 @@ section Square
 
 variable {H : ℝ × ℝ → E →L[ℝ] F}
 
-/-- The commutation of orientation transport around the rectangle `[[σ, σ']] ×ˢ [[τ, τ']]`:
-transport from the corner `(σ, τ)` along the left and top edges agrees with transport along the
-bottom and right edges, whenever the operators are continuous and Fredholm along the edges. -/
+/-- The commutation of orientation transport around the rectangle {lean}`[[σ, σ']] ×ˢ [[τ, τ']]`:
+transport from the corner $`(\sigma, \tau)` along the left and top edges agrees with transport along
+the bottom and right edges, whenever the operators are continuous and Fredholm along the edges. -/
 private def SquareLaw (H : ℝ × ℝ → E →L[ℝ] F) (σ σ' τ τ' : ℝ) : Prop :=
   ∀ (hl : ContinuousOn (fun t ↦ H (σ, t)) (uIcc τ τ'))
     (hl' : ∀ t ∈ uIcc τ τ', IsFredholm (H (σ, t)))
@@ -271,7 +278,7 @@ private theorem continuousOn_horizontal (hH : ContinuousOn H (uIcc s₀ s₁ ×�
     ContinuousOn (fun s ↦ H (s, τ)) (uIcc σ σ') :=
   hH.comp (Continuous.prodMk_left τ).continuousOn fun _ hs ↦ ⟨uIcc_subset_uIcc hσ hσ' hs, hτ⟩
 
-/-- **Horizontal concatenation.** The law around two rectangles side by side gives the law around
+/-- *Horizontal concatenation.* The law around two rectangles side by side gives the law around
 their union. -/
 private theorem SquareLaw.trans_left (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ uIcc a b))
     (hF : ∀ x ∈ uIcc s₀ s₁ ×ˢ uIcc a b, IsFredholm (H x)) {σ σ' σ'' τ τ' : ℝ}
@@ -294,7 +301,7 @@ private theorem SquareLaw.trans_left (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ u
       (continuousOn_horizontal hH hσ hσ' hτ) (continuousOn_horizontal hH hσ' hσ'' hτ) hb
       (hF₁ τ σ σ' hσ hσ' hτ) (hF₁ τ σ' σ'' hσ' hσ'' hτ) hb']
 
-/-- **Vertical concatenation.** The law around two rectangles one above the other gives the law
+/-- *Vertical concatenation.* The law around two rectangles one above the other gives the law
 around their union. -/
 private theorem SquareLaw.trans_right (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ uIcc a b))
     (hF : ∀ x ∈ uIcc s₀ s₁ ×ˢ uIcc a b, IsFredholm (H x)) {σ σ' τ τ' τ'' : ℝ}
@@ -319,7 +326,7 @@ private theorem SquareLaw.trans_right (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ 
       (continuousOn_vertical hH hσ' hτ hτ') (continuousOn_vertical hH hσ' hτ' hτ'') hr
       (hF₁ σ' τ τ' hτ hτ' hσ') (hF₁ σ' τ' τ'' hτ' hτ'' hσ') hr']
 
-/-- **Vertical reversal.** The law around a rectangle holds whichever horizontal edge is taken as
+/-- *Vertical reversal.* The law around a rectangle holds whichever horizontal edge is taken as
 the bottom one. -/
 private theorem SquareLaw.symm_right {σ σ' τ τ' : ℝ} (h : SquareLaw H σ σ' τ τ') :
     SquareLaw H σ σ' τ' τ := by
@@ -334,8 +341,8 @@ private theorem SquareLaw.symm_right {σ σ' τ τ' : ℝ} (h : SquareLaw H σ �
   rw [h hl₁ hl₁' hr₁ hr₁' ht ht' hb hb' p, detLineOrientationTransport_symm,
     detLineOrientationTransport_symm]
 
-/-- Near every point `(σ, τ)` of the rectangle, the law holds around every rectangle with corner
-`(σ, τ)` and the opposite corner close enough. -/
+/-- Near every point $`(\sigma, \tau)` of the rectangle, the law holds around every rectangle with
+corner $`(\sigma, \tau)` and the opposite corner close enough. -/
 private theorem eventually_squareLaw (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ uIcc a b))
     (hF : ∀ x ∈ uIcc s₀ s₁ ×ˢ uIcc a b, IsFredholm (H x)) {σ τ : ℝ} (hσ : σ ∈ uIcc s₀ s₁)
     (hτ : τ ∈ uIcc a b) :
@@ -356,7 +363,7 @@ private theorem eventually_squareLaw (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ u
     exact ⟨hsub hσσ' hx.1, hsub hττ' hx.2⟩
   exact ⟨squareLaw_of_kernelChart hq, squareLaw_of_kernelChart (by rwa [uIcc_comm σ' σ])⟩
 
-/-- **Thin strips.** The law holds around every rectangle spanning the whole width whose
+/-- *Thin strips.* The law holds around every rectangle spanning the whole width whose
 horizontal edges are close enough. -/
 private theorem eventually_squareLaw_strip (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ uIcc a b))
     (hF : ∀ x ∈ uIcc s₀ s₁ ×ˢ uIcc a b, IsFredholm (H x)) {τ : ℝ} (hτ : τ ∈ uIcc a b) :
@@ -398,11 +405,11 @@ private theorem squareLaw (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ uIcc a b))
     (fun _ _ _ _ _ _ h₁ h₂ ↦ h₁.trans h₂) left_mem_uIcc right_mem_uIcc).1
     (squareLaw_self_right s₀ s₁ a)
 
-/-- **Orientation transport around a rectangle commutes.** For a family of operators `H` which is
-continuous and Fredholm on the rectangle `[[s₀, s₁]] ×ˢ [[a, b]]`, transporting an orientation of
-the determinant line of `H (s₀, a)` along the left edge `t ↦ H (s₀, t)` and then along the top
-edge `s ↦ H (s, b)` agrees with transporting it along the bottom edge `s ↦ H (s, a)` and then
-along the right edge `t ↦ H (s₁, t)`. -/
+/-- *Orientation transport around a rectangle commutes.* For a family of operators {lean}`H` which
+is continuous and Fredholm on the rectangle {lean}`[[s₀, s₁]] ×ˢ [[a, b]]`, transporting an
+orientation of the determinant line of {lean}`H (s₀, a)` along the left edge $`t \mapsto H (s_0, t)`
+and then along the top edge $`s \mapsto H (s, b)` agrees with transporting it along the bottom edge
+$`s \mapsto H (s, a)` and then along the right edge $`t \mapsto H (s_1, t)`. -/
 theorem detLineOrientationTransport_comm (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ uIcc a b))
     (hF : ∀ x ∈ uIcc s₀ s₁ ×ˢ uIcc a b, IsFredholm (H x))
     (o : Module.Ray ℝ (H (s₀, a) : E →ₗ[ℝ] F).detLine) :
@@ -420,11 +427,11 @@ theorem detLineOrientationTransport_comm (hH : ContinuousOn H (uIcc s₀ s₁ ×
           (fun _ hs ↦ hF _ ⟨hs, left_mem_uIcc⟩) o) :=
   squareLaw hH hF _ _ _ _ _ _ _ _ o
 
-/-- **Homotopy invariance of orientation transport.** Let `H` be continuous and Fredholm on the
-rectangle `[[s₀, s₁]] ×ˢ [[a, b]]`, and constant along its bottom and top edges: a homotopy from
-the path `t ↦ H (s₀, t)` to the path `t ↦ H (s₁, t)` relative to the endpoints. Then transport
-from `a` to `b` along the two paths agree, once the determinant lines of the equal operators at
-their endpoints are identified by `LinearMap.detLineCongrOfEq`. -/
+/-- *Homotopy invariance of orientation transport.* Let {lean}`H` be continuous and Fredholm on the
+rectangle {lean}`[[s₀, s₁]] ×ˢ [[a, b]]`, and constant along its bottom and top edges: a homotopy
+from the path $`t \mapsto H (s_0, t)` to the path $`t \mapsto H (s_1, t)` relative to the endpoints.
+Then transport from {lean}`a` to {lean}`b` along the two paths agree, once the determinant lines of
+the equal operators at their endpoints are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_eq_of_homotopy (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ uIcc a b))
     (hF : ∀ x ∈ uIcc s₀ s₁ ×ˢ uIcc a b, IsFredholm (H x))
     (ha : ∀ s ∈ uIcc s₀ s₁, H (s, a) = H (s₀, a)) (hb : ∀ s ∈ uIcc s₀ s₁, H (s, b) = H (s₀, b))
@@ -446,12 +453,13 @@ theorem detLineOrientationTransport_eq_of_homotopy (hH : ContinuousOn H (uIcc s�
   rw [← hbot, ← htop]
   exact (detLineOrientationTransport_comm hH hF o).symm
 
-/-- **Homotopy invariance of orientation transport, for given paths.** Let `T₁` and `T₂` be paths
-of operators, continuous and Fredholm between `a` and `b`, and let `H` be continuous and Fredholm
-on the rectangle `[[s₀, s₁]] ×ˢ [[a, b]]`, equal to `T₁` along the edge `s = s₀` and to `T₂` along
-the edge `s = s₁`, and constant along its bottom and top edges. Then transport from `a` to `b`
-along `T₁` and along `T₂` agree, once the determinant lines of the equal operators at the
-endpoints are identified by `LinearMap.detLineCongrOfEq`. -/
+/-- *Homotopy invariance of orientation transport, for given paths.* Let {lean}`T₁` and {lean}`T₂`
+be paths of operators, continuous and Fredholm between {lean}`a` and {lean}`b`, and let {lean}`H` be
+continuous and Fredholm on the rectangle {lean}`[[s₀, s₁]] ×ˢ [[a, b]]`, equal to {lean}`T₁` along
+the edge $`s = s_0` and to {lean}`T₂` along the edge $`s = s_1`, and constant along its bottom and
+top edges. Then transport from {lean}`a` to {lean}`b` along {lean}`T₁` and along {lean}`T₂` agree,
+once the determinant lines of the equal operators at the endpoints are identified by
+{name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_eq_of_homotopy_of_eq {T₁ T₂ : ℝ → E →L[ℝ] F}
     (hH : ContinuousOn H (uIcc s₀ s₁ ×ˢ uIcc a b))
     (hF : ∀ x ∈ uIcc s₀ s₁ ×ˢ uIcc a b, IsFredholm (H x)) (h₁ : ∀ t, H (s₀, t) = T₁ t)
@@ -467,9 +475,9 @@ theorem detLineOrientationTransport_eq_of_homotopy_of_eq {T₁ T₂ : ℝ → E 
   obtain rfl : T₂ = fun t ↦ H (s₁, t) := funext fun t ↦ (h₂ t).symm
   exact detLineOrientationTransport_eq_of_homotopy hH hF ha hb o
 
-/-- **Transport along paths agreeing on the interval of transport.** Transport from `a` to `b`
-along two paths of operators which agree on `[[a, b]]` agrees, once the determinant lines of the
-equal operators at the endpoints are identified by `LinearMap.detLineCongrOfEq`. -/
+/-- *Transport along paths agreeing on the interval of transport.* Transport from {lean}`a` to
+{lean}`b` along two paths of operators which agree on $`[[a, b]]` agrees, once the determinant lines
+of the equal operators at the endpoints are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_map_detLineCongrOfEq_of_eqOn {T₁ T₂ : ℝ → E →L[ℝ] F}
     (h : EqOn T₁ T₂ (uIcc a b)) (hT₁ : ContinuousOn T₁ (uIcc a b))
     (hF₁ : ∀ t ∈ uIcc a b, IsFredholm (T₁ t)) (hT₂ : ContinuousOn T₂ (uIcc a b))
@@ -496,11 +504,12 @@ theorem detLineOrientationTransport_map_detLineCongrOfEq_of_eqOn {T₁ T₂ : �
       (hH (x := (0, b)) ⟨left_mem_uIcc, right_mem_uIcc⟩).symm)
     hT₁ hF₁ hT₂ hF₂ _ _ o
 
-/-- **Endpoint-only transport passes to paths agreeing on the interval of transport.** Let `T₁'`
-and `T₂'` be paths of operators, continuous and Fredholm between `a` and `b`, along which transport
-from `a` to `b` agrees once the determinant lines of the equal operators at the endpoints are
-identified by `LinearMap.detLineCongrOfEq`. Then the same holds for any paths `T₁` and `T₂` that
-agree with `T₁'` and `T₂'` on `[[a, b]]`. -/
+/-- *Endpoint-only transport passes to paths agreeing on the interval of transport.* Let {lean}`T₁'`
+and {lean}`T₂'` be paths of operators, continuous and Fredholm between {lean}`a` and {lean}`b`,
+along which transport from {lean}`a` to {lean}`b` agrees once the determinant lines of the equal
+operators at the endpoints are identified by {name}`LinearMap.detLineCongrOfEq`. Then the same holds
+for any paths {lean}`T₁` and {lean}`T₂` that agree with {lean}`T₁'` and {lean}`T₂'` on $`[[a, b]]`.
+-/
 theorem detLineOrientationTransport_comp_map_eq_of_eqOn {T₁ T₂ T₁' T₂' : ℝ → E →L[ℝ] F}
     (h₁ : EqOn T₁ T₁' (uIcc a b)) (h₂ : EqOn T₂ T₂' (uIcc a b))
     (hT₁ : ContinuousOn T₁ (uIcc a b)) (hF₁ : ∀ t ∈ uIcc a b, IsFredholm (T₁ t))
@@ -528,15 +537,16 @@ theorem detLineOrientationTransport_comp_map_eq_of_eqOn {T₁ T₂ T₁' T₂' :
   apply (Module.Ray.map (LinearMap.detLineCongrOfEq (congrArg _ (h₂ right_mem_uIcc)))).injective
   simp only [Function.comp_apply, e₁, LinearMap.map_detLineCongrOfEq_map_detLineCongrOfEq]
 
-/-- **Commuting squares of transports pass to paths agreeing on the intervals of transport.** Let
-`Tl'` and `Tr'` be paths of operators, continuous and Fredholm between `a` and `b`, and `Tb'` and
-`Tt'` paths continuous and Fredholm between `s₀` and `s₁`, such that transport along `Tl'` from `a`
-to `b` and then along `Tt'` from `s₀` to `s₁` agrees with transport along `Tb'` and then along
-`Tr'`, once the determinant lines of the equal operators at the four corners are identified by
-`LinearMap.detLineCongrOfEq`. Then the same holds for any paths `Tl`, `Tr`, `Tb` and `Tt` that
-agree with them on the intervals of transport. Applied to the edges of a rectangle
-(`TauCeti.detLineOrientationTransport_comm`), this reads transport around the rectangle through
-given paths along its edges. -/
+/-- *Commuting squares of transports pass to paths agreeing on the intervals of transport.* Let
+{lean}`Tl'` and {lean}`Tr'` be paths of operators, continuous and Fredholm between {lean}`a` and
+{lean}`b`, and {lean}`Tb'` and {lean}`Tt'` paths continuous and Fredholm between {lean}`s₀` and
+{lean}`s₁`, such that transport along {lean}`Tl'` from {lean}`a` to {lean}`b` and then along
+{lean}`Tt'` from {lean}`s₀` to {lean}`s₁` agrees with transport along {lean}`Tb'` and then along
+{lean}`Tr'`, once the determinant lines of the equal operators at the four corners are identified by
+{name}`LinearMap.detLineCongrOfEq`. Then the same holds for any paths {lean}`Tl`, {lean}`Tr`,
+{lean}`Tb` and {lean}`Tt` that agree with them on the intervals of transport. Applied to the edges
+of a rectangle ({name}`TauCeti.detLineOrientationTransport_comm`), this reads transport around the
+rectangle through given paths along its edges. -/
 theorem detLineOrientationTransport_comm_of_eqOn {Tl Tr Tb Tt Tl' Tr' Tb' Tt' : ℝ → E →L[ℝ] F}
     (hl : EqOn Tl Tl' (uIcc a b)) (hr : EqOn Tr Tr' (uIcc a b))
     (hb : EqOn Tb Tb' (uIcc s₀ s₁)) (ht : EqOn Tt Tt' (uIcc s₀ s₁))

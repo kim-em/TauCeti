@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Analysis.GradientFlow.EVI.Basic
 public import TauCeti.Topology.Semicontinuity.GammaConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of evolution variational inequalities
 
 The endpoint energy regularization characterization
-`TauCeti.isEVISolution_iff_apply_le` involves only distances and endpoint energies, rather
+{name}`TauCeti.isEVISolution_iff_apply_le` involves only distances and endpoint energies, rather
 than derivatives, and is therefore suited to passing to limits.
 
 For energies with a common EVI parameter on a fixed metric carrier, Γ-convergence and
@@ -24,7 +27,7 @@ of trajectories is a separate input, not a consequence of Γ-convergence.
 
 ## Main results
 
-* `TauCeti.TendstoGamma.isEVISolution_of_tendsto`: stability under Γ-convergence.
+* {forward}`TauCeti.TendstoGamma.isEVISolution_of_tendsto`: stability under Γ-convergence.
 
 ## References
 
@@ -75,12 +78,13 @@ private theorem TendstoGamma.apply_le_of_isEVISolution
         (.inr (by rw [hC.limsup_eq]; exact EReal.coe_ne_bot _))
     _ ≤ _ := by rw [hC.limsup_eq]; exact add_le_add hrec le_rfl
 
-/-- **Stability of EVI flows under Γ-convergence on a fixed carrier.** Suppose the energies
-`F n` are lower semicontinuous and Γ-converge to `φ`, and their `EVI_lam` solutions converge
-pointwise at nonnegative times to a continuous curve `u`. If `φ` is not identically `⊤` and
-never takes the value `⊥` along `u` at positive times, then `u` is an `EVI_lam` solution.
-In particular, neither energy convergence along the curves nor trajectory compactness is
-hidden in Γ-convergence; convergence to a continuous trajectory is an explicit hypothesis. -/
+/-- *Stability of EVI flows under Γ-convergence on a fixed carrier.* Suppose the energies $`F(n)`
+are lower semicontinuous and Γ-converge to {lean}`φ`, and their $`\operatorname{EVI}_{lam}`
+solutions converge pointwise at nonnegative times to a continuous curve {lean}`u`. If {lean}`φ` is
+not identically {lean}`(⊤ : EReal)` and never takes the value {lean}`(⊥ : EReal)` along {lean}`u` at
+positive times, then {lean}`u` is an $`\operatorname{EVI}_{lam}` solution. In particular, neither
+energy convergence along the curves nor trajectory compactness is hidden in Γ-convergence;
+convergence to a continuous trajectory is an explicit hypothesis. -/
 theorem TendstoGamma.isEVISolution_of_tendsto
     {F : ℕ → X → EReal} {U : ℕ → ℝ → X} (hΓ : TendstoGamma F φ)
     (hF : ∀ n, LowerSemicontinuous (F n)) (hU : ∀ n, IsEVISolution lam (F n) (U n))

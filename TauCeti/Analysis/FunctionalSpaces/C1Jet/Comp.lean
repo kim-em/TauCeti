@@ -9,13 +9,15 @@ public import TauCeti.Analysis.FunctionalSpaces.C1Jet.Basic
 
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 
+set_option doc.verso true
+
 /-!
 # Pullbacks of C¹ jets
 
-Composition by a C¹ map between compact convex sets acts as a bounded linear map on C¹ jets.
-The derivative obeys the chain rule, including at the boundary, and the pullback has operator
-norm at most `max 1 ‖DΦ‖`. No condition on the image of the interior is needed: the chain rule
-uses derivatives within the two convex sets.
+Composition by a C¹ map between compact convex sets acts as a bounded linear map on C¹ jets. The
+derivative obeys the chain rule, including at the boundary, and the pullback has operator norm at
+most $`\max(1, \|D\Phi\|)`. No condition on the image of the interior is needed: the chain rule uses
+derivatives within the two convex sets.
 
 These pullbacks supply the composition part of the weighted composition operators used in
 transfer operators. They preserve identity maps and reverse composition.
@@ -41,7 +43,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace 𝕜 V]
   [SMulCommClass ℝ 𝕜 V] [CompleteSpace V]
 
-/-- Composition of jets, with value `j ∘ Φ` and derivative `(Dj ∘ Φ) DΦ`.
+/-- Composition of jets, with value $`j \circ \Phi` and derivative $`(Dj \circ \Phi)\, D\Phi`.
 The chain rule uses derivatives within the convex sets and applies at boundary points too. -/
 def comp (j : C1Jet 𝕜 J V) (Φ : C1Jet ℝ K F) (hK : Convex ℝ K) (hJ : Convex ℝ J)
     (hΦ : ∀ x : K, Φ.value x ∈ J) : C1Jet 𝕜 K V := by
@@ -91,7 +93,8 @@ theorem norm_deriv_comp_le (j : C1Jet 𝕜 J V) (Φ : C1Jet ℝ K F) (hK : Conve
       (mul_le_mul (j.deriv.norm_coe_le_norm _) (Φ.deriv.norm_coe_le_norm _)
         (norm_nonneg _) (norm_nonneg _))
 
-/-- Composition by `Φ` has norm at most `max 1 ‖DΦ‖` in the value-plus-derivative norm. -/
+/-- Composition by {lean}`Φ` has norm at most $`\max(1, \|D\Phi\|)` in the value-plus-derivative
+norm. -/
 theorem norm_comp_le (j : C1Jet 𝕜 J V) (Φ : C1Jet ℝ K F) (hK : Convex ℝ K)
     (hJ : Convex ℝ J) (hΦ : ∀ x : K, Φ.value x ∈ J) :
     ‖j.comp Φ hK hJ hΦ‖ ≤ max 1 ‖Φ.deriv‖ * ‖j‖ := by
@@ -104,7 +107,7 @@ theorem norm_comp_le (j : C1Jet 𝕜 J V) (Φ : C1Jet ℝ K F) (hK : Convex ℝ 
         le_max_left (1 : ℝ) ‖Φ.deriv‖, le_max_right (1 : ℝ) ‖Φ.deriv‖]
 
 variable (𝕜 V) in
-/-- Pullback by a jet mapping `K` into `J`, as a continuous linear map. -/
+/-- Pullback by a jet mapping {lean}`K` into {lean}`J`, as a continuous linear map. -/
 def compCLM (Φ : C1Jet ℝ K F) (hK : Convex ℝ K) (hJ : Convex ℝ J)
     (hΦ : ∀ x : K, Φ.value x ∈ J) : C1Jet 𝕜 J V →L[𝕜] C1Jet 𝕜 K V :=
   LinearMap.mkContinuous
@@ -154,7 +157,7 @@ theorem zero_comp (Φ : C1Jet ℝ K F) (hK : Convex ℝ K) (hJ : Convex ℝ J)
     (0 : C1Jet 𝕜 J V).comp Φ hK hJ hΦ = 0 := by
   simpa only [compCLM_apply] using (compCLM 𝕜 V Φ hK hJ hΦ).map_zero
 
-/-- The pullback operator has norm at most `max 1 ‖DΦ‖`. -/
+/-- The pullback operator has norm at most $`\max(1, \|D\Phi\|)`. -/
 theorem norm_compCLM_le (Φ : C1Jet ℝ K F) (hK : Convex ℝ K) (hJ : Convex ℝ J)
     (hΦ : ∀ x : K, Φ.value x ∈ J) :
     ‖compCLM 𝕜 V Φ hK hJ hΦ‖ ≤ max 1 ‖Φ.deriv‖ :=
@@ -185,7 +188,7 @@ theorem compCLM_id [CompleteSpace E] (hK : Convex ℝ K) :
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
   {L : Set G} [CompactSpace L]
 
-/-- Pulling back by `Φ` and then by `Ψ` equals pulling back by `Φ ∘ Ψ`. -/
+/-- Pulling back by {lean}`Φ` and then by {lean}`Ψ` equals pulling back by $`\Phi \circ \Psi`. -/
 theorem comp_assoc (j : C1Jet 𝕜 L V) (Φ : C1Jet ℝ J G) (Ψ : C1Jet ℝ K F)
     (hK : Convex ℝ K) (hJ : Convex ℝ J) (hL : Convex ℝ L)
     (hΦ : ∀ x : J, Φ.value x ∈ L) (hΨ : ∀ x : K, Ψ.value x ∈ J) :

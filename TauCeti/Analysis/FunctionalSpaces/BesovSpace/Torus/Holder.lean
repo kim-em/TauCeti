@@ -11,58 +11,71 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Fourier.Torus.Transference
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus.Continuous
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodic Hölder–Zygmund spaces of non-integer order are the Hölder spaces
 
-Let `φ` be a smooth bump function on `EuclideanSpace ℝ d` and let `𝒞^s(𝕋ᵈ) = B^s_{∞,∞}(𝕋ᵈ)` be the
-periodic Hölder–Zygmund space built from it (`TauCeti.UnitAddTorus.MemBesov`), a space of formal
-Fourier series `c : ℤᵈ → ℂ`. A function on the torus `𝕋ᵈ = UnitAddTorus d` is read through its
-lift `x ↦ f (x mod ℤᵈ)` to `EuclideanSpace ℝ d`, the `ℤᵈ`-periodic function whose derivatives and
-Hölder seminorms are those of `f`. This file proves that, for `k : ℕ` and `0 < α < 1`,
+Let $`\varphi` be a smooth bump function on {forward_lean}`EuclideanSpace ℝ d` and let
+$`\mathcal{C}^s(\mathbb{T}^d) = B^s_{\infty,\infty}(\mathbb{T}^d)` be the periodic Hölder–Zygmund
+space built from it ({name}`TauCeti.UnitAddTorus.MemBesov`), a space of formal Fourier series
+$`c : \mathbb{Z}^d \to \mathbb{C}`. A function on the torus $`\mathbb{T}^d` =
+{forward_lean}`UnitAddTorus d` is read through its lift $`x \mapsto f(x \bmod \mathbb{Z}^d)` to
+{forward_lean}`EuclideanSpace ℝ d`, the $`\mathbb{Z}^d`-periodic function whose derivatives and
+Hölder seminorms are those of $`f`. This file proves that, for $`k : \mathbb{N}` and
+$`0 < \alpha < 1`,
 
-`𝒞^{k+α}(𝕋ᵈ) = C^{k,α}(𝕋ᵈ)` with equivalent norms:
+$`\mathcal{C}^{k+\alpha}(\mathbb{T}^d) = C^{k,\alpha}(\mathbb{T}^d)` with equivalent norms:
 
-`c ∈ 𝒞^{k+α}(𝕋ᵈ)` exactly when `c` is the coefficient sequence `f̂` of a continuous `f` on the torus
-whose lift is `C^k` with `α`-Hölder `k`-th derivative
-(`TauCeti.UnitAddTorus.memBesov_iff_exists_mFourierCoeff_eq_and_contDiff_and_holderWith`), and the
-norm of `c` bounds the derivatives through order `k` and the Hölder constant of the lift, and
-conversely (`exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith` and
-`exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith`, in the namespace
-`TauCeti.UnitAddTorus`). This is the periodic
-form of the identification `𝒞^{k+α}(ℝᵈ) = C_b^{k,α}(ℝᵈ)` of
-`TauCeti.Analysis.Holder.Zygmund.Basic`.
+$`c \in \mathcal{C}^{k+\alpha}(\mathbb{T}^d)` exactly when $`c` is the coefficient sequence
+$`\hat{f}` of a continuous $`f` on the torus whose lift is $`C^k` with $`\alpha`-Hölder $`k`-th
+derivative
+({forward}`TauCeti.UnitAddTorus.memBesov_iff_exists_mFourierCoeff_eq_and_contDiff_and_holderWith`),
+and the norm of $`c` bounds the derivatives through order $`k` and the Hölder constant of the lift,
+and conversely
+({forward (full := TauCeti.UnitAddTorus.exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith)}`exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith`
+and
+{forward (full := TauCeti.UnitAddTorus.exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith)}`exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith`,
+in the namespace TauCeti.UnitAddTorus). This is the periodic form of the identification
+$`\mathcal{C}^{k+\alpha}(\mathbb{R}^d) = C_b^{k,\alpha}(\mathbb{R}^d)` of
+{module}`TauCeti.Analysis.Holder.Zygmund.Basic`.
 
 ## The argument
 
-The identification is transferred from `ℝᵈ` rather than proved again. By the transference of
-Schwartz multipliers (`TauCeti.Analysis.Fourier.Torus.Transference`), for the symbols `ψⱼ` of the
-Littlewood–Paley partition the Euclidean blocks `Δⱼ F` of the lift `F` of a continuous function
-`f` on the torus are the lifts of the periodic blocks `Δⱼ f̂`, which have the same supremum norm.
-Hence `f̂ ∈ B^s_{∞,q}(𝕋ᵈ)` exactly when `F ∈ B^s_{∞,q}(ℝᵈ)`
-(`TauCeti.UnitAddTorus.memBesov_mFourierCoeff_iff`), and the `B^s_{∞,∞}` norms are equal
-(`TauCeti.UnitAddTorus.norm_eq_norm_of_coeff_eq_mFourierCoeff`). Every element of `𝒞^s(𝕋ᵈ)`,
-`s > 0`, is the coefficient sequence of a continuous function
-(`TauCeti.UnitAddTorus.MemBesov.exists_mFourierCoeff_eq`), so the Euclidean identification
+The identification is transferred from $`\mathbb{R}^d` rather than proved again. By the transference
+of Schwartz multipliers ({module}`TauCeti.Analysis.Fourier.Torus.Transference`), for the symbols
+$`\psi_j` of the Littlewood–Paley partition the Euclidean blocks $`\Delta_j F` of the lift $`F` of a
+continuous function $`f` on the torus are the lifts of the periodic blocks $`\Delta_j \hat{f}`,
+which have the same supremum norm. Hence $`\hat{f} \in B^s_{\infty,q}(\mathbb{T}^d)` exactly when
+$`F \in B^s_{\infty,q}(\mathbb{R}^d)` ({forward}`TauCeti.UnitAddTorus.memBesov_mFourierCoeff_iff`),
+and the $`B^s_{\infty,\infty}` norms are equal
+({forward}`TauCeti.UnitAddTorus.norm_eq_norm_of_coeff_eq_mFourierCoeff`). Every element of
+$`\mathcal{C}^s(\mathbb{T}^d)`, $`s > 0`, is the coefficient sequence of a continuous function
+({name}`TauCeti.UnitAddTorus.MemBesov.exists_mFourierCoeff_eq`), so the Euclidean identification
 applies to its lift.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.memBesov_mFourierCoeff_iff` and
-  `TauCeti.UnitAddTorus.norm_eq_norm_of_coeff_eq_mFourierCoeff`: a continuous function lies in
-  `B^s_{∞,q}(𝕋ᵈ)` exactly when its lift lies in `B^s_{∞,q}(ℝᵈ)`, and for `q = ∞` the two norms
-  are equal.
-* `exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith`, in the
-  namespace `TauCeti.UnitAddTorus`: `𝒞^{k+α}(𝕋ᵈ) ⊆ C^{k,α}(𝕋ᵈ)`, for `0 < α < 1`, with a norm
-  bound.
-* `TauCeti.UnitAddTorus.exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith`:
-  `C^{k,α}(𝕋ᵈ) ⊆ 𝒞^{k+α}(𝕋ᵈ)`, for `α ≥ 0`, with a norm bound.
-* `TauCeti.UnitAddTorus.memBesov_iff_exists_mFourierCoeff_eq_and_contDiff_and_holderWith`: the
-  identification `𝒞^{k+α}(𝕋ᵈ) = C^{k,α}(𝕋ᵈ)`, `0 < α < 1`.
+* {forward}`TauCeti.UnitAddTorus.memBesov_mFourierCoeff_iff` and
+  {forward}`TauCeti.UnitAddTorus.norm_eq_norm_of_coeff_eq_mFourierCoeff`: a continuous function lies
+  in $`B^s_{\infty,q}(\mathbb{T}^d)` exactly when its lift lies in $`B^s_{\infty,q}(\mathbb{R}^d)`,
+  and for $`q = \infty` the two norms are equal.
+* {forward (full := TauCeti.UnitAddTorus.exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith)}`exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith`,
+  in the namespace TauCeti.UnitAddTorus:
+  $`\mathcal{C}^{k+\alpha}(\mathbb{T}^d) \subseteq C^{k,\alpha}(\mathbb{T}^d)`, for
+  $`0 < \alpha < 1`, with a norm bound.
+* {forward}`TauCeti.UnitAddTorus.exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith`:
+  $`C^{k,\alpha}(\mathbb{T}^d) \subseteq \mathcal{C}^{k+\alpha}(\mathbb{T}^d)`, for $`\alpha \ge 0`,
+  with a norm bound.
+* {forward}`TauCeti.UnitAddTorus.memBesov_iff_exists_mFourierCoeff_eq_and_contDiff_and_holderWith`:
+  the identification $`\mathcal{C}^{k+\alpha}(\mathbb{T}^d) = C^{k,\alpha}(\mathbb{T}^d)`,
+  $`0 < \alpha < 1`.
 
 ## References
 
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (the periodic Besov spaces and the periodic Hölder–Zygmund spaces).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Section 2.7.
@@ -90,7 +103,8 @@ variable (φ : ContDiffBump (0 : EuclideanSpace ℝ d))
 /-! ### Periodic and Euclidean Besov spaces of a continuous function -/
 
 open TemperedDistribution in
-/-- The Euclidean blocks of the lift of `f` are the lifts of the periodic blocks of `f`. -/
+/-- The Euclidean blocks of the lift of {lean}`f` are the lifts of the periodic blocks of {lean}`f`.
+-/
 private theorem littlewoodPaleyBlock_toLpTop_eq (f : C(UnitAddTorus d, ℂ))
     {F : EuclideanSpace ℝ d →ᵇ ℂ} (hF : ∀ x, F x = f (fun i ↦ (x i : UnitAddCircle))) (j : ℕ) :
     TemperedDistribution.littlewoodPaleyBlock ℂ φ j
@@ -109,9 +123,10 @@ private theorem norm_toLpTop_euclideanLift_block (j : ℕ) (c : (d → ℤ) → 
         ‖littlewoodPaleyBlockLp φ ∞ j c‖ := by
   rw [BoundedContinuousFunction.norm_toLpTop, norm_euclideanLift, norm_littlewoodPaleyBlockLp_top]
 
-/-- **Periodic and Euclidean Besov spaces of a continuous function agree.** Let `F` be the lift
-to `EuclideanSpace ℝ d` of a continuous function `f` on the torus. The Fourier coefficients of `f`
-lie in the periodic Besov space `B^s_{∞,q}(𝕋ᵈ)` exactly when `F` lies in `B^s_{∞,q}(ℝᵈ)`. -/
+/-- *Periodic and Euclidean Besov spaces of a continuous function agree.* Let {lean}`F` be the lift
+to {lean}`EuclideanSpace ℝ d` of a continuous function {lean}`f` on the torus. The Fourier
+coefficients of {lean}`f` lie in the periodic Besov space $`B^s_{\infty,q}(\mathbb{T}^d)` exactly
+when {lean}`F` lies in $`B^s_{\infty,q}(\mathbb{R}^d)`. -/
 theorem memBesov_mFourierCoeff_iff (f : C(UnitAddTorus d, ℂ)) {F : EuclideanSpace ℝ d →ᵇ ℂ}
     (hF : ∀ x, F x = f (fun i ↦ (x i : UnitAddCircle))) {s : ℝ} {q : ℝ≥0∞} :
     MemBesov φ s ∞ q (mFourierCoeff f) ↔
@@ -130,8 +145,9 @@ theorem memBesov_mFourierCoeff_iff (f : C(UnitAddTorus d, ℂ)) {F : EuclideanSp
         (littlewoodPaleyBlock_toLpTop_eq φ f hF j))
     simpa only [hgj, norm_toLpTop_euclideanLift_block] using hmem
 
-/-- **The norms agree.** If `u ∈ 𝒞^s(𝕋ᵈ)` has the Fourier coefficients of a continuous function
-`f` on the torus and `w ∈ 𝒞^s(ℝᵈ)` is the lift of `f`, then `‖u‖ = ‖w‖`. -/
+/-- *The norms agree.* If $`u \in \mathcal{C}^s(\mathbb{T}^d)` has the Fourier coefficients of a
+continuous function {lean}`f` on the torus and $`w \in \mathcal{C}^s(\mathbb{R}^d)` is the lift of
+{lean}`f`, then $`\|u\| = \|w\|`. -/
 theorem norm_eq_norm_of_coeff_eq_mFourierCoeff {f : C(UnitAddTorus d, ℂ)}
     {F : EuclideanSpace ℝ d →ᵇ ℂ} (hF : ∀ x, F x = f (fun i ↦ (x i : UnitAddCircle))) {s : ℝ}
     {u : BesovSpace φ s ∞ ∞} {w : TauCeti.BesovSpace ℂ φ s ∞ ∞}
@@ -146,13 +162,15 @@ theorem norm_eq_norm_of_coeff_eq_mFourierCoeff {f : C(UnitAddTorus d, ℂ)}
       rw [TauCeti.BesovSpace.coe_block, hw, littlewoodPaleyBlock_toLpTop_eq φ f hF])
   rw [hj, norm_toLpTop_euclideanLift_block, hu]
 
-/-! ### The identification `𝒞^{k+α}(𝕋ᵈ) = C^{k,α}(𝕋ᵈ)` -/
+/-! ### The identification $`\mathcal{C}^{k+\alpha}(\mathbb{T}^d) = C^{k,\alpha}(\mathbb{T}^d)` -/
 
-/-- **Periodic Hölder–Zygmund classes of non-integer order are `C^{k,α}` functions.** Let `k : ℕ`
-and `0 < α < 1`. There is `C` such that every `u ∈ 𝒞^{k+α}(𝕋ᵈ) = B^{k+α}_{∞,∞}(𝕋ᵈ)` is the
-coefficient sequence of a continuous function `f` on the torus whose lift
-`x ↦ f (x mod ℤᵈ)` to `EuclideanSpace ℝ d` is `C^k`, with derivatives through order `k` bounded
-by `C ‖u‖` and `α`-Hölder `k`-th derivative with constant `C ‖u‖`. -/
+/-- *Periodic Hölder–Zygmund classes of non-integer order are $`C^{k,\alpha}` functions.* Let
+$`k : \mathbb{N}` and $`0 < \alpha < 1`. There is $`C` such that every
+$`u \in \mathcal{C}^{k+\alpha}(\mathbb{T}^d) = B^{k+\alpha}_{\infty,\infty}(\mathbb{T}^d)` is the
+coefficient sequence of a continuous function $`f` on the torus whose lift
+$`x \mapsto f(x \bmod \mathbb{Z}^d)` to {lean}`EuclideanSpace ℝ d` is $`C^k`, with derivatives
+through order {lean}`k` bounded by $`C \|u\|` and {lean}`α`-Hölder {lean}`k`-th derivative with
+constant $`C \|u\|`. -/
 theorem exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith (k : ℕ)
     {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ≥0, ∀ u : BesovSpace φ (k + α) ∞ ∞, ∃ f : C(UnitAddTorus d, ℂ),
@@ -182,11 +200,13 @@ theorem exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_hold
   rw [coe_euclideanLift] at hgk hgb hgH
   exact ⟨f, hf, hgk, hgb, hgH⟩
 
-/-- **`C^{k,α}` functions on the torus are periodic Hölder–Zygmund classes.** Let `k : ℕ` and
-`α ≥ 0`. There is `C` such that if the lift `x ↦ f (x mod ℤᵈ)` of a continuous function `f` on the
-torus is `C^k`, with derivatives through order `k` bounded by `M` and `α`-Hölder `k`-th derivative
-with constant `H`, then the Fourier coefficients of `f` form an element of
-`𝒞^{k+α}(𝕋ᵈ) = B^{k+α}_{∞,∞}(𝕋ᵈ)` of norm at most `C (M + H)`. -/
+/-- *$`C^{k,\alpha}` functions on the torus are periodic Hölder–Zygmund classes.* Let
+$`k : \mathbb{N}` and $`\alpha \ge 0`. There is $`C` such that if the lift
+$`x \mapsto f(x \bmod \mathbb{Z}^d)` of a continuous function $`f` on the torus is $`C^k`, with
+derivatives through order {lean}`k` bounded by $`M` and {lean}`α`-Hölder {lean}`k`-th derivative
+with constant $`H`, then the Fourier coefficients of $`f` form an element of
+$`\mathcal{C}^{k+\alpha}(\mathbb{T}^d) = B^{k+\alpha}_{\infty,\infty}(\mathbb{T}^d)` of norm at most
+$`C(M + H)`. -/
 theorem exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith (k : ℕ) (α : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ f : C(UnitAddTorus d, ℂ),
       ContDiff ℝ k (fun x : EuclideanSpace ℝ d ↦ f fun i ↦ (x i : UnitAddCircle)) →
@@ -204,13 +224,15 @@ theorem exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith (k : ℕ) (α : �
   exact ⟨⟨_, hmem⟩, rfl,
     (norm_eq_norm_of_coeff_eq_mFourierCoeff φ (euclideanLift_apply f) rfl hw).trans_le hwn⟩
 
-/-- **`𝒞^{k+α}(𝕋ᵈ)` is the space of `C^{k,α}` functions on the torus.** For `k : ℕ` and
-`0 < α < 1`, a formal Fourier series `c` lies in the periodic Hölder–Zygmund space
-`𝒞^{k+α}(𝕋ᵈ) = B^{k+α}_{∞,∞}(𝕋ᵈ)` exactly when it is the coefficient sequence of a continuous
-function `f` on the torus whose lift `x ↦ f (x mod ℤᵈ)` to `EuclideanSpace ℝ d` is `C^k` with
-`α`-Hölder `k`-th derivative. The two quantitative inclusions, which make the norms equivalent,
-are `exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith` and
-`exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith`. -/
+/-- *$`\mathcal{C}^{k+\alpha}(\mathbb{T}^d)` is the space of $`C^{k,\alpha}` functions on the
+torus.* For $`k : \mathbb{N}` and $`0 < \alpha < 1`, a formal Fourier series {lean}`c` lies in the
+periodic Hölder–Zygmund space
+$`\mathcal{C}^{k+\alpha}(\mathbb{T}^d) = B^{k+\alpha}_{\infty,\infty}(\mathbb{T}^d)` exactly when it
+is the coefficient sequence of a continuous function $`f` on the torus whose lift
+$`x \mapsto f(x \bmod \mathbb{Z}^d)` to {lean}`EuclideanSpace ℝ d` is $`C^k` with {lean}`α`-Hölder
+{lean}`k`-th derivative. The two quantitative inclusions, which make the norms equivalent, are
+{name}`exists_mFourierCoeff_eq_and_contDiff_and_norm_iteratedFDeriv_le_and_holderWith` and
+{name}`exists_coeff_eq_and_norm_le_of_contDiff_of_holderWith`. -/
 theorem memBesov_iff_exists_mFourierCoeff_eq_and_contDiff_and_holderWith (k : ℕ) {α : ℝ≥0}
     (hα0 : 0 < α) (hα1 : α < 1) {c : (d → ℤ) → ℂ} :
     MemBesov φ (k + α) ∞ ∞ c ↔ ∃ f : C(UnitAddTorus d, ℂ), mFourierCoeff f = c ∧

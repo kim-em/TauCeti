@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Analysis.Green.Division.Triangle.Basic
 
+set_option doc.verso true
+
 /-!
 # Green's theorem on the standard triangle
 
 The independently constructed graph divisions and their geometric comparison certificates
-give Green's theorem on the genuine convex hull of `0`, `1`, and `I`. The boundary consists
-of the three actual straight paths. For fields `C¹` near the triangle, all gauge, curve,
+give Green's theorem on the genuine convex hull of $`0`, $`1`, and $`I`. The boundary consists
+of the three actual straight paths. For fields $`C^1` near the triangle, all gauge, curve,
 and area integrability hypotheses follow from continuity and compactness.
 -/
 
@@ -24,7 +26,7 @@ open MeasureTheory Set
 
 namespace TauCeti.Green
 
-/-- The directional derivative of a field `C¹` on an open neighborhood of the standard triangle is
+/-- The directional derivative of a field $`C^1` on an open neighborhood of the standard triangle is
 integrable on the triangle. -/
 private theorem integrableOn_fderiv_standardTriangle {U : Set ℂ} (hU : IsOpen U)
     (hTU : standardTriangle ⊆ U) {F : ℂ → ℝ} (hF : ContDiffOn ℝ 1 F U) (v : ℂ) :
@@ -68,9 +70,9 @@ private theorem intervalIntegrable_circulationFun_of_mem_support_triangle {U : S
     subst γ
     exact hsegments h₀ hI
 
-/-- Green on the standard triangle for fields `C¹` on any open neighborhood. The three
-Bochner curve integrals add the edges from `0` to `1` and from `1` to `I`, and subtract
-the edge from `0` to `I`. -/
+/-- Green on the standard triangle for fields $`C^1` on any open neighborhood. The three
+Bochner curve integrals add the edges from $`0` to $`1` and from $`1` to $`I`, and subtract
+the edge from $`0` to $`I`. -/
 theorem green_standardTriangle {U : Set ℂ} (hU : IsOpen U) (hTU : standardTriangle ⊆ U)
     {P Q : ℂ → ℝ} (hP : ContDiffOn ℝ 1 P U) (hQ : ContDiffOn ℝ 1 Q U) :
     IntegrableOn (curl P Q) standardTriangle ∧

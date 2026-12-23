@@ -13,30 +13,35 @@ import TauCeti.Analysis.Calculus.Deriv.Matrix
 import TauCeti.Analysis.Calculus.FDeriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Derivatives of the unitary pair action on matrix Fock space
 
-The action of a unitary pair on matrices is `x ↦ h x g⁻¹`. At the identity its
-velocity is `Y ⊗ 1 - 1 ⊗ Zᵀ`. We compute the derivative of the determinant-twisted
+The action of a unitary pair on matrices is $`x \mapsto h x g^{-1}`. At the identity its
+velocity is $`Y \otimes 1 - 1 \otimes Z^T`. We compute the derivative of the determinant-twisted
 Weil action on every polynomial vector, including the scalar contribution
-`γ trace Y + γ' trace Z` of the two determinant characters.
+$`\gamma \operatorname{trace} Y + \gamma' \operatorname{trace} Z` of the two determinant characters.
 
 In particular the row action differentiates to
-`∑ a b c, Y a b • A_(a,c) B_(b,c) + γ trace Y`, and the column action to
-`-∑ a b r, Z a b • A_(r,b) B_(r,a) + γ' trace Z`. These formulas identify the
-continuous unitary actions with their polynomial oscillator actions, as needed
+$`\sum_{a,b,c} Y(a,b) \cdot A_{(a,c)} B_{(b,c)} + \gamma \operatorname{trace} Y`, and the column
+action to $`-\sum_{a,b,r} Z(a,b) \cdot A_{(r,b)} B_{(r,a)} + \gamma' \operatorname{trace} Z`. These
+formulas identify the continuous unitary actions with their polynomial oscillator actions, as needed
 when applying local theta correspondence to polynomial vectors.
 
-The derivative formulas correspond to `New.Fock.isDerivedAction_detTwist` and
-`New.Fock.oscillatorPair_detTwist` in [ShortProof],
-`grh/src/Lib/Weil/Fock/OscillatorPair.lean` of lsernau/grh-lean at revision
-72fead102f663d5c7a407964a13dc0cf9d977207 (Apache 2.0, Copyright 2026 Anthropic, PBC).
-The proofs here use the existing derivative of the Fock Weil representation.
+The derivative formulas correspond to the source's derived-action lemma for the determinant twist
+(isDerivedAction for detTwist in its namespace New.Fock) and
+[New.Fock.oscillatorPair\_detTwist][OscillatorPair-592] in
+\[ShortProof\], the file grh/src/Lib/Weil/Fock/OscillatorPair.lean of lsernau/grh-lean at revision
+72fead102f663d5c7a407964a13dc0cf9d977207 (Apache 2.0, Copyright 2026 Anthropic, PBC). The proofs
+here use the existing derivative of the Fock Weil representation.
 
 ## References
 
 * M. Kashiwara and M. Vergne, *On the Segal–Shale–Weil representations and harmonic
   polynomials*, Invent. Math. 44 (1978), 1–48.
+
+[OscillatorPair-592]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Fock/OscillatorPair.lean#L592
 -/
 
 public noncomputable section
@@ -51,8 +56,8 @@ variable {R C : Type*} [Fintype R] [Fintype C] [DecidableEq R] [DecidableEq C]
   {h : ℝ → unitaryGroup ε} {g : ℝ → unitaryGroup ε'}
   {Y : Matrix R R ℂ} {Z : Matrix C C ℂ} {t : ℝ}
 
-/-- At a pair of identity matrices, the velocity of `x ↦ h x g⁻¹` is
-`Y ⊗ 1 - 1 ⊗ Zᵀ`. -/
+/-- At a pair of identity matrices, the velocity of $`x \mapsto h x g^{-1}` is
+$`Y \otimes 1 - 1 \otimes Z^T`. -/
 theorem hasDerivAt_pairHom_of_eq_one (hh₀ : h t = 1) (hg₀ : g t = 1)
     (hh : HasDerivAt (fun s ↦ ((h s : GL R ℂ) : Matrix R R ℂ)) Y t)
     (hg : HasDerivAt (fun s ↦ ((g s : GL C ℂ) : Matrix C C ℂ)) Z t) :
@@ -78,7 +83,7 @@ theorem hasDerivAt_pairHom_of_eq_one (hh₀ : h t = 1) (hg₀ : g t = 1)
     Matrix.one_apply, eq_comm] using! hij
 
 /-- At the identity the two determinant twists contribute
-`γ trace Y + γ' trace Z`. -/
+$`\gamma \operatorname{trace} Y + \gamma' \operatorname{trace} Z`. -/
 theorem hasDerivAt_pairCharacter_of_eq_one (γ γ' : ℤ) (hh₀ : h t = 1) (hg₀ : g t = 1)
     (hh : HasDerivAt (fun s ↦ ((h s : GL R ℂ) : Matrix R R ℂ)) Y t)
     (hg : HasDerivAt (fun s ↦ ((g s : GL C ℂ) : Matrix C C ℂ)) Z t) :

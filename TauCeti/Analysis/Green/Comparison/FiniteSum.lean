@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Green.Comparison.Weighted
 public import TauCeti.Analysis.Green.FiniteSum
 public import TauCeti.Analysis.Green.WindingWeight.Domain
 
+set_option doc.verso true
+
 /-!
 # Finite winding-weighted Green families as canonical manifold integrals
 

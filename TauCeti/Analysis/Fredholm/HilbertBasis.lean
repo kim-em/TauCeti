@@ -9,29 +9,35 @@ public import TauCeti.Analysis.Fredholm.Basic
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Isometry
 public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm shifts along Hilbert bases
 
-Let `b` and `c` be Hilbert bases of complete inner-product spaces `E` and `F`, and let `f` be an
-injection of their index types that misses only finitely many indices. The isometry
-`b i ↦ c (f i)` of `HilbertBasis.linearIsometryOfOrthonormal` is injective, and its range is the
-orthogonal complement of the finitely many basis vectors `c j` with `j ∉ Set.range f`. So it is a
-Fredholm operator of index `-#(Set.range f)ᶜ`. The unilateral shift `b n ↦ b (n + 1)` of a
-Hilbert basis indexed by `ℕ` is the case of index `-1`; the forward shift on Hardy space in
-`TauCeti.Analysis.Fourier.Hardy.Index` is the case `b = c = hardyBasis`, `f = Nat.succ`.
+Let $`b` and $`c` be Hilbert bases of complete inner-product spaces $`E` and $`F`, and let $`f` be
+an injection of their index types that misses only finitely many indices. The isometry
+$`b(i) \mapsto c(f(i))` of {name}`HilbertBasis.linearIsometryOfOrthonormal` is injective, and its
+range is the orthogonal complement of the finitely many basis vectors $`c(j)` with
+{forward_lean}`j ∉ Set.range f`. So it is a Fredholm operator of index
+$`-\#(\operatorname{range}(f))^{c}`. The unilateral shift $`b n \mapsto b (n + 1)` of a Hilbert
+basis indexed by $`\mathbb{N}` is the case of index $`-1`; the forward shift on Hardy space in
+{module -checked}`TauCeti.Analysis.Fourier.Hardy.Index` is the case
+$`b = c = \operatorname{hardyBasis}`, {forward_lean}`f = Nat.succ`.
 
 ## Main declarations
 
-* `HilbertBasis.isFredholm_linearIsometryOfOrthonormal_comp`: the isometry `b i ↦ c (f i)` is
-  Fredholm when `f` misses finitely many indices.
-* `HilbertBasis.index_linearIsometryOfOrthonormal_comp`: its index is `-#(Set.range f)ᶜ`.
+* {forward}`HilbertBasis.isFredholm_linearIsometryOfOrthonormal_comp`: the isometry
+  $`b(i) \mapsto c(f(i))` is Fredholm when $`f` misses finitely many indices.
+* {forward}`HilbertBasis.index_linearIsometryOfOrthonormal_comp`: its index is
+  $`-\#(\operatorname{range}(f))^{c}`.
 
 ## References
 
-* D. S. Freed, *The Atiyah–Singer index theorem*, Bull. Amer. Math. Soc. 58 (2021), 517–566,
+* D. S. Freed, _The Atiyah–Singer index theorem_, Bull. Amer. Math. Soc. 58 (2021), 517–566,
   display (3.13).
-* H. B. Lawson, Jr., and M.-L. Michelsohn, *Spin Geometry*, Princeton Mathematical Series 38,
+* H. B. Lawson, Jr., and M.-L. Michelsohn, _Spin Geometry_, Princeton Mathematical Series 38,
   Princeton University Press, 1989, Chapter III, §7.
 -/
 
@@ -45,8 +51,8 @@ variable {ι κ 𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerPro
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F) {f : ι → κ} (hf : Function.Injective f)
 
-/-- The isometry `b i ↦ c (f i)` along an injection `f` of the index types of two Hilbert bases is
-a Fredholm operator when `f` misses only finitely many indices. -/
+/-- The isometry $`b(i) \mapsto c(f(i))` along an injection {lean}`f` of the index types of two
+Hilbert bases is a Fredholm operator when {lean}`f` misses only finitely many indices. -/
 theorem isFredholm_linearIsometryOfOrthonormal_comp (hfin : (Set.range f)ᶜ.Finite) :
     (b.linearIsometryOfOrthonormal (c.orthonormal.comp f hf)).toContinuousLinearMap.IsFredholm := by
   refine (b.linearIsometryOfOrthonormal _).isometry.isClosedEmbedding.isFredholm ?_
@@ -56,9 +62,10 @@ theorem isFredholm_linearIsometryOfOrthonormal_comp (hfin : (Set.range f)ᶜ.Fin
     (Submodule.isCompl_orthogonal_span_of_finite (hfin.image _))
 
 omit [CompleteSpace E] in
-/-- The isometry `b i ↦ c (f i)` along an injection `f` of the index types of two Hilbert bases
-has index `-#(Set.range f)ᶜ` when `f` misses only finitely many indices: it is injective, and its
-range is the orthogonal complement of the basis vectors `c j` with `j ∉ Set.range f`. -/
+/-- The isometry $`b(i) \mapsto c(f(i))` along an injection {lean}`f` of the index types of two
+Hilbert bases has index $`-\#(\operatorname{range}(f))^{c}` when {lean}`f` misses only finitely many
+indices: it is injective, and its range is the orthogonal complement of the basis vectors $`c(j)`
+with {forward_lean}`j ∉ Set.range f`. -/
 theorem index_linearIsometryOfOrthonormal_comp (hfin : (Set.range f)ᶜ.Finite) :
     (b.linearIsometryOfOrthonormal (c.orthonormal.comp f hf)).toContinuousLinearMap.index =
       -((Set.range f)ᶜ.ncard : ℤ) := by

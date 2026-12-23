@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Green.BoundaryChain.Relations
 
+set_option doc.verso true
+
 /-!
 # Constructive subdivisions of graph-piece paths
 

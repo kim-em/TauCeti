@@ -9,20 +9,23 @@ public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 
 import TauCeti.Analysis.Fredholm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index under finite-rank perturbations of Fredholm operators
 
 That a finite-rank perturbation of a Fredholm operator is again Fredholm is Mathlib's
-`ContinuousLinearMap.IsFredholm.add_hasFiniteRange`. This file records the corresponding index
+{name}`ContinuousLinearMap.IsFredholm.add_hasFiniteRange`. This file records the corresponding index
 statement, which follows by restricting both operators to the kernel of the perturbation.
 
-Finiteness of the rank is spelled with Mathlib's `LinearMap.HasFiniteRange`, matching the
-hypothesis of `ContinuousLinearMap.IsFredholm.add_hasFiniteRange`.
+Finiteness of the rank is spelled with Mathlib's {name}`LinearMap.HasFiniteRange`, matching the
+hypothesis of {name}`ContinuousLinearMap.IsFredholm.add_hasFiniteRange`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.index_add_of_hasFiniteRange`: over a complete nontrivially normed
+* {forward}`ContinuousLinearMap.index_add_of_hasFiniteRange`: over a complete nontrivially normed
   field, adding an operator of finite rank between Hausdorff topological vector spaces preserves
   the Fredholm index.
 -/

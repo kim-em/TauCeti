@@ -13,31 +13,38 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Calculus.Deriv.Complex
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Normed.Group.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional Green identities on the half-plane
 
-For a compactly supported `C¹` map `g : ℂ → G` into a real normed space, write `z = s + i t`.
-Over the half-plane `{0 < t}` the integral of `∂_s g` vanishes, and the integral of `∂_t g` is
-minus the integral of the boundary values of `g` on `ℝ`. Both follow from the directional Green
-identities on a rectangle containing the support of `g` in the closed half-plane.
+For a compactly supported $`C^1` map $`g : \mathbb{C} \to G` into a real normed space, write
+$`z = s + i t`. Over the half-plane $`\{0 < t\}` the integral of $`\partial_s g` vanishes, and the
+integral of $`\partial_t g` is minus the integral of the boundary values of $`g` on $`\mathbb{R}`.
+Both follow from the directional Green identities on a rectangle containing the support of $`g` in
+the closed half-plane.
 
 ## Main results
 
-* `TauCeti.setIntegral_im_pos_fderiv_one_eq_zero`: `∫_{0 < t} ∂_s g = 0`.
-* `TauCeti.setIntegral_im_pos_fderiv_I_eq_neg_integral`: `∫_{0 < t} ∂_t g = -∫_ℝ g`.
-* `TauCeti.setIntegral_im_pos_fderiv_one_eq_zero_of_contDiffOn` and
-  `TauCeti.setIntegral_im_pos_fderiv_I_eq_neg_integral_of_contDiffOn`: the same identities for `g`
-  only `C¹` up to the real axis on the closed half-plane `{0 ≤ t}`, as for the product of a test
-  function with a map that is smooth up to a boundary. The derivative on the open half-plane is
-  the derivative at the point, and the boundary values enter only through `g` on `ℝ`.
-* `TauCeti.integrableOn_im_pos_fderiv_apply_of_contDiffOn`: the directional derivatives of such a
-  `g` are integrable on the open half-plane.
-* `TauCeti.setIntegral_inter_im_pos_eq_setIntegral_im_pos`: for a function vanishing at the
-  points of the half-plane outside `s`, the integral over `s ∩ {0 < t}` is that over the
+* {forward}`TauCeti.setIntegral_im_pos_fderiv_one_eq_zero`: $`\int_{0 < t} \partial_s g = 0`.
+* {forward}`TauCeti.setIntegral_im_pos_fderiv_I_eq_neg_integral`:
+  $`\int_{0 < t} \partial_t g = -\int_{\mathbb{R}} g`.
+* {forward}`TauCeti.setIntegral_im_pos_fderiv_one_eq_zero_of_contDiffOn` and
+  {forward}`TauCeti.setIntegral_im_pos_fderiv_I_eq_neg_integral_of_contDiffOn`: the same identities
+  for $`g` only $`C^1` up to the real axis on the closed half-plane $`\{0 \le t\}`, as for the
+  product of a test function with a map that is smooth up to a boundary. The derivative on the open
+  half-plane is the derivative at the point, and the boundary values enter only through $`g` on
+  $`\mathbb{R}`.
+* {forward}`TauCeti.integrableOn_im_pos_fderiv_apply_of_contDiffOn`: the directional derivatives of
+  such a $`g` are integrable on the open half-plane.
+* {forward}`TauCeti.setIntegral_inter_im_pos_eq_setIntegral_im_pos`: for a function vanishing at the
+  points of the half-plane outside $`s`, the integral over $`s \cap \{0 < t\}` is that over the
   half-plane.
-* `TauCeti.setIntegral_Ioo_eq_integral_of_ofReal_notMem_ball`: for a function vanishing at the
-  real points outside the disc of radius `r`, the integral over `(-r, r)` is that over `ℝ`.
+* {forward}`TauCeti.setIntegral_Ioo_eq_integral_of_ofReal_notMem_ball`: for a function vanishing at
+  the real points outside the disc of radius $`r`, the integral over $`(-r, r)` is that over
+  $`\mathbb{R}`.
 -/
 
 public section
@@ -48,8 +55,8 @@ namespace TauCeti
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- Over the half-plane, the integral of a function vanishing outside the disc of radius `R`
-is its integral over the closed rectangle `[-R, R] × [0, R]`. -/
+/-- Over the half-plane, the integral of a function vanishing outside the disc of radius {lean}`R`
+is its integral over the closed rectangle $`[-R, R] \times [0, R]`. -/
 private theorem setIntegral_im_pos_eq_verticalRegion {f : ℂ → G} {R : ℝ}
     (hf : ∀ z, R ≤ ‖z‖ → f z = 0) :
     ∫ z in {z : ℂ | 0 < z.im}, f z =
@@ -84,8 +91,8 @@ private theorem setIntegral_im_pos_eq_verticalRegion {f : ℂ → G} {R : ℝ}
     exact hzK ⟨hzS, Green.mem_verticalRegion.2
       ⟨⟨by linarith, by linarith⟩, le_of_lt hzS, by linarith⟩⟩
 
-/-- A function vanishing at the points of the half-plane outside `s` has the same integral over
-`s ∩ {0 < t}` as over the half-plane, for any measure. -/
+/-- A function vanishing at the points of the half-plane outside {lean}`s` has the same integral
+over $`s \cap \{0 < t\}` as over the half-plane, for any measure. -/
 theorem setIntegral_inter_im_pos_eq_setIntegral_im_pos {μ : Measure ℂ} {f : ℂ → G} {s : Set ℂ}
     (hf : ∀ z : ℂ, 0 < z.im → z ∉ s → f z = 0) :
     ∫ z in s ∩ {z : ℂ | 0 < z.im}, f z ∂μ = ∫ z in {z : ℂ | 0 < z.im}, f z ∂μ :=
@@ -93,15 +100,15 @@ theorem setIntegral_inter_im_pos_eq_setIntegral_im_pos {μ : Measure ℂ} {f : �
     (measurableSet_lt measurable_const Complex.measurable_im) inter_subset_right
     fun z hz ↦ hf z hz.1 fun h ↦ hz.2 ⟨h, hz.1⟩).symm
 
-/-- A function on `ℝ` vanishing at the real points outside the disc of radius `r` has the same
-integral over `(-r, r)` as over `ℝ`, for any measure. -/
+/-- A function on $`\mathbb{R}` vanishing at the real points outside the disc of radius {lean}`r`
+has the same integral over $`(-r, r)` as over $`\mathbb{R}`, for any measure. -/
 theorem setIntegral_Ioo_eq_integral_of_ofReal_notMem_ball {μ : Measure ℝ} {f : ℝ → G} {r : ℝ}
     (hf : ∀ s : ℝ, (s : ℂ) ∉ ball 0 r → f s = 0) :
     ∫ s in Ioo (-r) r, f s ∂μ = ∫ s : ℝ, f s ∂μ :=
   setIntegral_eq_integral_of_forall_compl_eq_zero fun s hs ↦ hf s fun h ↦ hs (by
     rwa [mem_ball_zero_iff, Complex.norm_real, Real.norm_eq_abs, abs_lt] at h)
 
-/-! ### Maps that are `C¹` up to the real axis -/
+/-! ### Maps that are $`C^1` up to the real axis -/
 
 section ClosedHalfPlane
 
@@ -118,8 +125,8 @@ private theorem hasFDerivAt_of_im_pos {z : ℂ} (hz : 0 < z.im) :
   exact ((hg.differentiableOn one_ne_zero).differentiableAt hmem).hasFDerivAt
 
 include hg in
-/-- Slices of `g` parallel to the real axis in the closed half-plane are differentiable, with the
-derivative within the closed half-plane in the direction `1`. -/
+/-- Slices of {lean}`g` parallel to the real axis in the closed half-plane are differentiable, with
+the derivative within the closed half-plane in the direction $`1`. -/
 private theorem hasDerivAt_re_slice_of_im_nonneg {x y : ℝ} (hy : 0 ≤ y) :
     HasDerivAt (fun x : ℝ ↦ g ⟨x, y⟩) (fderivWithin ℝ g {z : ℂ | 0 ≤ z.im} ⟨x, y⟩ 1) x := by
   have hl : HasDerivAt (fun x : ℝ ↦ (⟨x, y⟩ : ℂ)) 1 x :=
@@ -139,8 +146,8 @@ private theorem integrableOn_fderivWithin_apply {K : Set ℂ} (hK : IsCompact K)
 
 include hg hgc
 
-/-- For a compactly supported map `g` that is `C¹` up to the real axis on the closed half-plane,
-each directional derivative of `g` is integrable on the open half-plane. -/
+/-- For a compactly supported map {lean}`g` that is $`C^1` up to the real axis on the closed
+half-plane, each directional derivative of {lean}`g` is integrable on the open half-plane. -/
 theorem integrableOn_im_pos_fderiv_apply_of_contDiffOn (v : ℂ) :
     IntegrableOn (fun z ↦ fderiv ℝ g z v) {z : ℂ | 0 < z.im} := by
   have hm : MeasurableSet {z : ℂ | 0 < z.im} :=
@@ -154,8 +161,8 @@ theorem integrableOn_im_pos_fderiv_apply_of_contDiffOn (v : ℂ) :
       rfl
   exact h.congr_fun (fun z (hz : 0 < z.im) ↦ by rw [(hasFDerivAt_of_im_pos hg hz).fderiv]) hm
 
-/-- The half-plane integral of `∂_s g` vanishes for a compactly supported map `g` that is `C¹` up
-to the real axis on the closed half-plane. -/
+/-- The half-plane integral of $`\partial_s g` vanishes for a compactly supported map {lean}`g` that
+is $`C^1` up to the real axis on the closed half-plane. -/
 theorem setIntegral_im_pos_fderiv_one_eq_zero_of_contDiffOn :
     ∫ z in {z : ℂ | 0 < z.im}, fderiv ℝ g z 1 = 0 := by
   by_cases hG : CompleteSpace G
@@ -189,8 +196,9 @@ theorem setIntegral_im_pos_fderiv_one_eq_zero_of_contDiffOn :
       (hset ▸ hint)]
   simp [hside]
 
-/-- The half-plane integral of `∂_t g`, for a compactly supported map `g` that is `C¹` up to the
-real axis on the closed half-plane, is minus the integral of its boundary values on `ℝ`. -/
+/-- The half-plane integral of $`\partial_t g`, for a compactly supported map {lean}`g` that is
+$`C^1` up to the real axis on the closed half-plane, is minus the integral of its boundary values on
+$`\mathbb{R}`. -/
 theorem setIntegral_im_pos_fderiv_I_eq_neg_integral_of_contDiffOn :
     ∫ z in {z : ℂ | 0 < z.im}, fderiv ℝ g z I = -∫ s : ℝ, g s := by
   by_cases hG : CompleteSpace G
@@ -236,13 +244,14 @@ end ClosedHalfPlane
 variable {g : ℂ → G} (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g)
 include hg hgc
 
-/-- The half-plane integral of `∂_s g` vanishes for a compactly supported `C¹` map `g`. -/
+/-- The half-plane integral of $`\partial_s g` vanishes for a compactly supported $`C^1` map
+{lean}`g`. -/
 theorem setIntegral_im_pos_fderiv_one_eq_zero :
     ∫ z in {z : ℂ | 0 < z.im}, fderiv ℝ g z 1 = 0 :=
   setIntegral_im_pos_fderiv_one_eq_zero_of_contDiffOn hg.contDiffOn hgc
 
-/-- The half-plane integral of `∂_t g` for a compactly supported `C¹` map `g` is minus the
-integral of its boundary values on `ℝ`. -/
+/-- The half-plane integral of $`\partial_t g` for a compactly supported $`C^1` map {lean}`g` is
+minus the integral of its boundary values on $`\mathbb{R}`. -/
 theorem setIntegral_im_pos_fderiv_I_eq_neg_integral :
     ∫ z in {z : ℂ | 0 < z.im}, fderiv ℝ g z I = -∫ s : ℝ, g s :=
   setIntegral_im_pos_fderiv_I_eq_neg_integral_of_contDiffOn hg.contDiffOn hgc

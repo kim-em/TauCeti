@@ -21,71 +21,88 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.AlmostDiagonal
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.MeasureTheory.Function.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback by a diffeomorphism on Besov spaces
 
-Let `Φ : E ≃ E` be a bijection such that `Φ` and `Φ⁻¹` have temperate growth and bounded
-derivatives of positive order, say of orders `1` to `N + 1` with `N > |s|`. Pulling tempered
-distributions back along `Φ` (`TemperedDistribution.compCLM`) maps every inhomogeneous Besov space
-`B^s_{p,q}`, `1 ≤ p, q ≤ ∞`, boundedly to itself
-(`TauCeti.BesovSpace.exists_toDistr_eq_compCLM_and_norm_le`), with an operator norm depending only
-on the bump function `φ`, on `s`, `N` and the derivative bounds, and not on `p` or `q`. Pulling back
-along `Φ⁻¹` inverts it, so it is an isomorphism of `B^s_{p,q}` (`TauCeti.BesovSpace.compCLE`). This
-covers the Hölder–Zygmund scale `𝒞^s = B^s_{∞,∞}` and negative orders `s < 0`. Together with
-smooth multipliers (`TauCeti.BesovSpace.smulLeftCLM`), these give the changes of coordinates and
-the scalar case of the matrix-valued changes of frame needed to define Besov norms of sections of
-vector bundles by finite atlases.
+Let $`\Phi : E \simeq E` be a bijection such that $`\Phi` and $`\Phi^{-1}` have temperate growth and
+bounded derivatives of positive order, say of orders $`1` to $`N + 1` with $`N > |s|`. Pulling
+tempered distributions back along $`\Phi` ({name}`TemperedDistribution.compCLM`) maps every
+inhomogeneous Besov space $`B^s_{p,q}`, $`1 \le p, q \le \infty`, boundedly to itself
+({forward}`TauCeti.BesovSpace.exists_toDistr_eq_compCLM_and_norm_le`), with an operator norm
+depending only on the bump function $`\varphi`, on $`s`, $`N` and the derivative bounds, and not on
+$`p` or $`q`. Pulling back along $`\Phi^{-1}` inverts it, so it is an isomorphism of $`B^s_{p,q}`
+({forward}`TauCeti.BesovSpace.compCLE`). This covers the Hölder–Zygmund scale
+$`\mathcal{C}^s = B^s_{\infty,\infty}` and negative orders $`s < 0`. Together with smooth
+multipliers
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Multiplication")}`TauCeti.BesovSpace.smulLeftCLM`),
+these give the changes of coordinates and the scalar case of the matrix-valued changes of frame
+needed to define Besov norms of sections of vector bundles by finite atlases.
 
-The proof shows that `Φ^*` is almost diagonal for the Littlewood–Paley blocks: for every `M ≤ N`,
+The proof shows that $`\Phi^*` is almost diagonal for the Littlewood–Paley blocks: for every
+$`M \le N`,
 
-`‖Δⱼ (Φ^* Δₖ u)‖_p ≤ K 2^{-M |j - k|} ‖Δₖ u‖_p`
+$`\|\Delta_j (\Phi^* \Delta_k u)\|_p \le K 2^{-M |j - k|} \|\Delta_k u\|_p`
 
-(`TauCeti.exists_littlewoodPaleyBlock_compCLM_eq_and_norm_le`), and then applies
-`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_le`. The Jacobian of `Φ`
-is bounded below in terms of the derivative of `Φ⁻¹`, so `Φ^*` is bounded on `Lᵖ` uniformly in `p`
-(`TemperedDistribution.exists_compCLM_toTemperedDistribution_eq_and_norm_le`).
+({forward}`TauCeti.exists_littlewoodPaleyBlock_compCLM_eq_and_norm_le`), and then applies
+{name}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_le`. The Jacobian of
+$`\Phi` is bounded below in terms of the derivative of $`\Phi^{-1}`, so $`\Phi^*` is bounded on
+$`L^p` uniformly in $`p`
+({name}`TemperedDistribution.exists_compCLM_toTemperedDistribution_eq_and_norm_le`).
 
-* For `j > k`, the spectrum of `Δⱼ Φ^* f`, `f = Δₖ u`, lies in the `j`-th dyadic annulus, where the
-  reverse Bernstein inequality bounds a function by `2^{-jM}` times its derivatives of order `M`. By
-  the chain rule `∂_v (Φ^* f) = ∑ᵢ cᵢ Φ^* (∂_{bᵢ} f)` (`TemperedDistribution.lineDerivOp_compCLM`),
-  with coefficients `DΦ(x) v = ∑ᵢ cᵢ(x) bᵢ` bounded with their derivatives, and Bernstein's
-  inequality for `f`, those derivatives are `O(2^{kM})`.
-* For `j < k`, the block `f` lies in the `k`-th annulus, so `f = ∑ᵢ ∂_{bᵢ} hᵢ` with
-  `‖hᵢ‖_p = O(2^{-k} ‖f‖_p)`. By the chain rule for `Φ⁻¹`,
-  `Φ^* (∂_{bᵢ} hᵢ) = ∑ₗ dᵢₗ ∂_{bₗ} (Φ^* hᵢ)` (`TemperedDistribution.compCLM_lineDerivOp`), and
-  `dᵢₗ ∂_{bₗ} Y = ∂_{bₗ} (dᵢₗ Y) - (∂_{bₗ} dᵢₗ) Y` moves the derivative onto `Δⱼ`, where it costs
-  `2^j`. Repeating this `M` times, with products of such coefficients, gains `2^{M (j - k)}`.
-* For `j = k` the pullback and the block are bounded on `Lᵖ`.
+* For $`j > k`, the spectrum of $`\Delta_j \Phi^* f`, $`f = \Delta_k u`, lies in the $`j`-th dyadic
+  annulus, where the reverse Bernstein inequality bounds a function by $`2^{-jM}` times its
+  derivatives of order $`M`. By the chain rule
+  $`\partial_v (\Phi^* f) = \sum_i c_i \Phi^* (\partial_{b_i} f)`
+  ({name}`TemperedDistribution.lineDerivOp_compCLM`), with coefficients
+  $`D\Phi(x) v = \sum_i c_i(x) b_i` bounded with their derivatives, and Bernstein's inequality for
+  $`f`, those derivatives are $`O(2^{kM})`.
+* For $`j < k`, the block $`f` lies in the $`k`-th annulus, so $`f = \sum_i \partial_{b_i} h_i` with
+  $`\|h_i\|_p = O(2^{-k} \|f\|_p)`. By the chain rule for $`\Phi^{-1}`,
+  $`\Phi^* (\partial_{b_i} h_i) = \sum_l d_{il} \partial_{b_l} (\Phi^* h_i)`
+  ({name}`TemperedDistribution.compCLM_lineDerivOp`), and
+  $`d_{il} \partial_{b_l} Y = \partial_{b_l} (d_{il} Y) - (\partial_{b_l} d_{il}) Y` moves the
+  derivative onto $`\Delta_j`, where it costs $`2^j`. Repeating this $`M` times, with products of
+  such coefficients, gains $`2^{M (j - k)}`.
+* For $`j = k` the pullback and the block are bounded on $`L^p`.
 
 ## Main declarations
 
-* `TauCeti.exists_littlewoodPaleyBlock_compCLM_eq_and_norm_le`: the block estimate above, the case
-  `g = 1` of the estimate `TauCeti.exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le`
-  for `Δⱼ (g Φ^* Δₖ u)`, whose case `Φ = id` gives the one for smooth multipliers.
-* `TauCeti.BesovSpace.exists_toDistr_eq_compCLM_and_norm_le`: `Φ^*` maps `B^s_{p,q}` to itself with
-  norm at most a constant depending only on `φ`, `s`, `N` and the derivative bounds.
-* `TemperedDistribution.MemBesov.compCLM`: `B^s_{p,q}` is stable under pullback along `Φ`.
-* `TemperedDistribution.memBesov_compCLM_iff`: `u ∈ B^s_{p,q}` if and only if `Φ^* u ∈ B^s_{p,q}`.
-* `TauCeti.BesovSpace.compCLE`: the pullback as an isomorphism of `B^s_{p,q}`, with inverse the
-  pullback along `Φ⁻¹` (`TauCeti.BesovSpace.compCLE_symm`), contravariantly functorial
-  (`TauCeti.BesovSpace.compCLE_refl`, `TauCeti.BesovSpace.compCLE_trans`), and with norm bounded
-  uniformly in `p` and `q` (`TauCeti.BesovSpace.exists_norm_compCLE_le`).
-* `TauCeti.BesovSpace.compCLM`: the pullback as a bounded operator on `B^s_{p,q}` under the weaker
-  derivative bounds of `TemperedDistribution.MemBesov.compCLM`, with norm bounded uniformly in `p`
-  and `q` (`TauCeti.BesovSpace.exists_norm_compCLM_le`).
-* `TauCeti.BesovSpace.compCLEOfContDiff`: the isomorphism for a smooth diffeomorphism with bounded
-  derivatives of every positive order.
-* `TauCeti.BesovSpace.translateEquiv`, `TauCeti.BesovSpace.compContinuousLinearEquiv`: translations,
-  which commute with the Littlewood–Paley blocks (`TauCeti.BesovSpace.block_translateEquiv`) and so
-  are isometries (`TauCeti.BesovSpace.norm_translateEquiv_apply`), and continuous linear
-  automorphisms of `E`.
+* {forward}`TauCeti.exists_littlewoodPaleyBlock_compCLM_eq_and_norm_le`: the block estimate above,
+  the case $`g = 1` of the estimate
+  {forward}`TauCeti.exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le` for
+  $`\Delta_j (g \Phi^* \Delta_k u)`, whose case $`\Phi = id` gives the one for smooth multipliers.
+* {forward}`TauCeti.BesovSpace.exists_toDistr_eq_compCLM_and_norm_le`: $`\Phi^*` maps $`B^s_{p,q}`
+  to itself with norm at most a constant depending only on $`\varphi`, $`s`, $`N` and the derivative
+  bounds.
+* {forward}`TemperedDistribution.MemBesov.compCLM`: $`B^s_{p,q}` is stable under pullback along
+  $`\Phi`.
+* {forward}`TemperedDistribution.memBesov_compCLM_iff`: $`u \in B^s_{p,q}` if and only if
+  $`\Phi^* u \in B^s_{p,q}`.
+* {forward}`TauCeti.BesovSpace.compCLE`: the pullback as an isomorphism of $`B^s_{p,q}`, with
+  inverse the pullback along $`\Phi^{-1}` ({forward}`TauCeti.BesovSpace.compCLE_symm`),
+  contravariantly functorial ({forward}`TauCeti.BesovSpace.compCLE_refl`,
+  {forward}`TauCeti.BesovSpace.compCLE_trans`), and with norm bounded uniformly in $`p` and $`q`
+  ({forward}`TauCeti.BesovSpace.exists_norm_compCLE_le`).
+* {forward}`TauCeti.BesovSpace.compCLM`: the pullback as a bounded operator on $`B^s_{p,q}` under
+  the weaker derivative bounds of {forward}`TemperedDistribution.MemBesov.compCLM`, with norm
+  bounded uniformly in $`p` and $`q` ({forward}`TauCeti.BesovSpace.exists_norm_compCLM_le`).
+* {forward}`TauCeti.BesovSpace.compCLEOfContDiff`: the isomorphism for a smooth diffeomorphism with
+  bounded derivatives of every positive order.
+* {forward}`TauCeti.BesovSpace.translateEquiv`,
+  {forward}`TauCeti.BesovSpace.compContinuousLinearEquiv`: translations, which commute with the
+  Littlewood–Paley blocks ({forward}`TauCeti.BesovSpace.block_translateEquiv`) and so are isometries
+  ({forward}`TauCeti.BesovSpace.norm_translateEquiv_apply`), and continuous linear automorphisms of
+  $`E`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976, §6.4.
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §2.10.2 (diffeomorphisms of `ℝⁿ` on
-  Besov spaces).
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976, §6.4.
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §2.10.2 (diffeomorphisms of
+  $`\mathbb{R}^n` on Besov spaces).
 -/
 
 public section
@@ -119,8 +136,8 @@ private theorem norm_iteratedFDeriv_repr_fderiv_comp_le {ι : Type*} [Fintype ι
   gcongr _ * ?_ * _
   exact mul_le_of_le_one_left hL0 hA
 
-/-- The pullback of an `Lᵖ` function, with the `p`-independent bound `max 1 J` for
-`J⁻¹ ≤ |det DΦ|`. -/
+/-- The pullback of an $`L^p` function, with the {lean}`p`-independent bound {lean}`max 1 J` for
+$`J^{-1} \le |\det D\Phi|`. -/
 private theorem exists_compCLM_eq_and_norm_le {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : E ≃ E}
     (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth) {J : ℝ}
     (hJ : 0 < J) (hdet : ∀ x, J⁻¹ ≤ |(fderiv ℝ Φ x).det|) (f : Lp F p (volume : Measure E)) :
@@ -141,9 +158,9 @@ private theorem exists_compCLM_eq_and_norm_le {p : ℝ≥0∞} [Fact (1 ≤ p)] 
     _ ≤ max 1 J := by simpa using Real.rpow_le_rpow_of_exponent_le (le_max_left 1 J) hp
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The coefficients `cᵢ` of `DΦ(x) w = ∑ᵢ cᵢ(x) bᵢ`, multiplied by a function `g` of temperate
-growth, have temperate growth, and the derivatives of `cᵢ g` of order at most `M` are bounded in
-terms of those of `Φ` and `g`. -/
+/-- The coefficients $`c_i` of $`D\Phi(x) w = \sum_i c_i(x) b_i`, multiplied by a function {lean}`g`
+of temperate growth, have temperate growth, and the derivatives of $`c_i g` of order at most
+{lean}`M` are bounded in terms of those of {lean}`Φ` and {lean}`g`. -/
 private theorem hasTemperateGrowth_and_norm_iteratedFDeriv_repr_fderiv_mul_le {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ E) {Φ : E → E} (hΦ : Φ.HasTemperateGrowth) {M : ℕ}
     {L : ℝ} (hΦL : ∀ n, 1 ≤ n → n ≤ M + 1 → ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ L) {g : E → ℂ}
@@ -162,8 +179,9 @@ private theorem hasTemperateGrowth_and_norm_iteratedFDeriv_repr_fderiv_mul_le {�
     (fun n hn ↦ hgG n hn x) n hn⟩
 
 omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace F] in
-/-- One derivative of `g Φ^* T`, by the Leibniz rule and the chain rule:
-`∂_w (g Φ^* T) = (∂_w g) Φ^* T + ∑ᵢ cᵢ g Φ^* (∂_{bᵢ} T)`, where `DΦ(x) w = ∑ᵢ cᵢ(x) bᵢ`. -/
+/-- One derivative of $`g \Phi^* T`, by the Leibniz rule and the chain rule:
+$`\partial_w (g \Phi^* T) = (\partial_w g) \Phi^* T + \sum_i c_i g \Phi^* (\partial_{b_i} T)`, where
+$`D\Phi(x) w = \sum_i c_i(x) b_i`. -/
 private theorem lineDerivOp_smulLeftCLM_compCLM {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
     (hΨ : (Φ.symm : E → E).HasTemperateGrowth) {g : E → ℂ} (hg : g.HasTemperateGrowth)
@@ -179,10 +197,12 @@ private theorem lineDerivOp_smulLeftCLM_compCLM {ι : Type*} [Fintype ι]
     hΦ.basis_repr_fderiv_apply b.toBasis w i
   rw [smulLeftCLM_smulLeftCLM_apply hc hg, OrthonormalBasis.coe_toBasis]
 
-/-- The inductive step of `exists_iteratedLineDerivOp_smulLeftCLM_compCLM_eq_and_norm_le`: by the
-Leibniz and chain rules, `∂_w (g Φ^* f) = (∂_w g) Φ^* f + ∑ᵢ cᵢ g Φ^* (∂_{bᵢ} f)`, and Bernstein's
-inequality bounds `∂_{bᵢ} f` by `R ‖f‖_p`, so a bound for the derivatives of order `M` gives one
-for those of order `M + 1`. -/
+/-- The inductive step of
+{forward}`TauCeti.exists_iteratedLineDerivOp_smulLeftCLM_compCLM_eq_and_norm_le`: by the Leibniz and
+chain rules,
+$`\partial_w (g \Phi^* f) = (\partial_w g) \Phi^* f + \sum_i c_i g \Phi^* (\partial_{b_i} f)`, and
+Bernstein's inequality bounds $`\partial_{b_i} f` by $`R \|f\|_p`, so a bound for the derivatives of
+order {lean}`M` gives one for those of order $`M + 1`. -/
 private theorem exists_iteratedLineDerivOp_smulLeftCLM_compCLM_eq_and_norm_le_succ {J : ℝ}
     (L : ℝ) {M : ℕ}
     (ih :
@@ -271,12 +291,13 @@ private theorem exists_iteratedLineDerivOp_smulLeftCLM_compCLM_eq_and_norm_le_su
         simp only [P, Fin.init, w]
         ring
 
-/-- **Derivatives of a pulled-back band-limited function.** Let `M` be a natural number. There is
-`K`, depending only on `J`, `L` and `M`, with the following property. Let `J⁻¹ ≤ |det DΦ|`, let
-the derivatives of `Φ` of orders `1` to `M` be bounded by `L`, let `g` be a function whose
-derivatives of order at most `M` are bounded by `G`, and let `f ∈ Lᵖ` have Fourier transform
-vanishing outside the closed ball of radius `R`. Then `∂_{m₁} ⋯ ∂_{m_M} (g Φ^* f)`
-is an `Lᵖ` function of norm at most `K G (max 1 R) ^ M ‖m₁‖ ⋯ ‖m_M‖ ‖f‖_p`. -/
+/-- *Derivatives of a pulled-back band-limited function.* Let {lean}`M` be a natural number. There
+is $`K`, depending only on {lean}`J`, {lean}`L` and {lean}`M`, with the following property. Let
+$`J^{-1} \le |\det D\Phi|`, let the derivatives of $`\Phi` of orders $`1` to {lean}`M` be bounded by
+{lean}`L`, let $`g` be a function whose derivatives of order at most {lean}`M` are bounded by $`G`,
+and let $`f \in L^p` have Fourier transform vanishing outside the closed ball of radius $`R`. Then
+$`\partial_{m_1} \cdots \partial_{m_M} (g \Phi^* f)` is an $`L^p` function of norm at most
+$`K G (\max 1 R)^M \|m_1\| \cdots \|m_M\| \|f\|_p`. -/
 private theorem exists_iteratedLineDerivOp_smulLeftCLM_compCLM_eq_and_norm_le {J : ℝ} (hJ : 0 < J)
     (L : ℝ) (M : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
@@ -302,9 +323,9 @@ private theorem exists_iteratedLineDerivOp_smulLeftCLM_compCLM_eq_and_norm_le {J
       _ = _ := by simp; ring
   | succ M ih => exact exists_iteratedLineDerivOp_smulLeftCLM_compCLM_eq_and_norm_le_succ L ih
 
-/-- There is `K`, depending only on the bump `φ` and on `J`, such that for `J⁻¹ ≤ |det DΦ|`, a
-function `g` bounded by `G` almost everywhere and `f ∈ Lᵖ`, every block `Δⱼ (g Φ^* f)` is an `Lᵖ`
-function of norm at most `K G ‖f‖_p`. -/
+/-- There is $`K`, depending only on the bump {lean}`φ` and on {lean}`J`, such that for
+$`J^{-1} \le |\det D\Phi|`, a function $`g` bounded by $`G` almost everywhere and $`f \in L^p`,
+every block $`\Delta_j (g \Phi^* f)` is an $`L^p` function of norm at most $`K G \|f\|_p`. -/
 private theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_of_norm_le
     (φ : ContDiffBump (0 : E)) {J : ℝ} (hJ : 0 < J) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
@@ -325,12 +346,13 @@ private theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_o
           (le_max_right _ _))
     _ = _ := by ring
 
-/-- **High output frequency, low input frequency.** Let `M` be a natural number. There is `K`,
-depending only on `φ`, `J`, `L` and `M`, with the following property. Let `J⁻¹ ≤ |det DΦ|` and let
-the derivatives of `Φ` of orders `1` to `M` be bounded by `L`. Let `g` be a function whose
-derivatives of order at most `M` are bounded by `G`, and let `f ∈ Lᵖ` have spectrum in the ball of
-radius `2^k φ.rOut`. Then for `j > k` the block `Δⱼ (g Φ^* f)` is an `Lᵖ` function of
-norm at most `K G (2^k / 2^j)^M ‖f‖_p`. -/
+/-- *High output frequency, low input frequency.* Let {lean}`M` be a natural number. There is $`K`,
+depending only on {lean}`φ`, {lean}`J`, {lean}`L` and {lean}`M`, with the following property. Let
+$`J^{-1} \le |\det D\Phi|` and let the derivatives of $`\Phi` of orders $`1` to {lean}`M` be bounded
+by {lean}`L`. Let $`g` be a function whose derivatives of order at most {lean}`M` are bounded by
+$`G`, and let $`f \in L^p` have spectrum in the ball of radius $`2^k` times {lean}`φ.rOut`. Then for
+$`j > k` the block $`\Delta_j (g \Phi^* f)` is an $`L^p` function of norm at most
+$`K G (2^k / 2^j)^M \|f\|_p`. -/
 private theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_of_lt
     (φ : ContDiffBump (0 : E)) {J : ℝ} (hJ : 0 < J) (L : ℝ) (M : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
@@ -372,9 +394,9 @@ private theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_o
     field_simp
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The coefficients `dₗ` of `DΦ⁻¹(Φ x) v = ∑ₗ dₗ(x) bₗ`, multiplied by a function `g` of temperate
-growth, have temperate growth, and the derivatives of `dₗ g` of order at most `M` are bounded in
-terms of those of `Φ`, `Φ⁻¹` and `g`. -/
+/-- The coefficients $`d_l` of $`D\Phi^{-1}(\Phi(x)) v = \sum_l d_l(x) b_l`, multiplied by a
+function {lean}`g` of temperate growth, have temperate growth, and the derivatives of $`d_l g` of
+order at most {lean}`M` are bounded in terms of those of {lean}`Φ`, $`\Phi^{-1}` and {lean}`g`. -/
 private theorem hasTemperateGrowth_and_norm_iteratedFDeriv_repr_fderiv_comp_mul_le {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ E) {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
     (hΨ : (Φ.symm : E → E).HasTemperateGrowth) {M : ℕ} {L : ℝ}
@@ -395,19 +417,20 @@ private theorem hasTemperateGrowth_and_norm_iteratedFDeriv_repr_fderiv_comp_mul_
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] in
-/-- The estimate of one term of the inductive step on annuli: if `‖y‖ ≤ a t Q h` and
-`‖z‖ ≤ Q h`, with `1 ≤ t`, then `‖y - z‖ ≤ (a + 1) t Q h`. -/
+/-- The estimate of one term of the inductive step on annuli: if $`\|y\| \le a t Q h` and
+$`\|z\| \le Q h`, with $`1 \le t`, then $`\|y - z\| \le (a + 1) t Q h`. -/
 private theorem norm_sub_le_add_one_mul {X : Type*} [SeminormedAddCommGroup X] {y z : X}
     {a t Q h : ℝ} (ht : 1 ≤ t) (hQh : 0 ≤ Q * h) (hy : ‖y‖ ≤ a * t * (Q * h))
     (hz : ‖z‖ ≤ Q * h) : ‖y - z‖ ≤ (a + 1) * t * (Q * h) :=
   (norm_sub_le _ _).trans (by nlinarith)
 
 /-- The inductive step of
-`exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_of_annulus`. On the annulus,
-`f = ∑ᵢ ∂_{bᵢ} hᵢ` with `‖hᵢ‖_p` of order `R⁻¹ ‖f‖_p`. By the chain rule
-`Φ^* (∂_{bᵢ} hᵢ) = ∑ₗ dᵢₗ ∂_{bₗ} (Φ^* hᵢ)`, and
-`g dᵢₗ ∂_{bₗ} Y = ∂_{bₗ} (g dᵢₗ Y) - ∂_{bₗ} (g dᵢₗ) Y`; Bernstein's inequality bounds `∂_{bₗ}` on
-the spectrum of `Δⱼ` by `2^j`. So a bound of order `M` gives one of order `M + 1`. -/
+{forward}`TauCeti.exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_of_annulus`. On the
+annulus, $`f = \sum_i \partial_{b_i} h_i` with $`\|h_i\|_p` of order $`R^{-1} \|f\|_p`. By the chain
+rule $`\Phi^* (\partial_{b_i} h_i) = \sum_l d_{il} \partial_{b_l} (\Phi^* h_i)`, and
+$`g d_{il} \partial_{b_l} Y = \partial_{b_l} (g d_{il} Y) - \partial_{b_l} (g d_{il}) Y`;
+Bernstein's inequality bounds $`\partial_{b_l}` on the spectrum of $`\Delta_j` by $`2^j`. So a bound
+of order {lean}`M` gives one of order $`M + 1`. -/
 private theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_of_annulus_succ
     (φ : ContDiffBump (0 : E)) (L B : ℝ) {M : ℕ}
     (ih :
@@ -504,12 +527,13 @@ private theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_o
         rw [pow_succ ((2 : ℝ) ^ j / R)]
         field_simp
 
-/-- **Low output frequency, high input frequency.** Let `B` be a real number and `M` a natural
-number. There is `K`, depending only on `φ`, `L`, `B` and `M`, with the following property. Let the
-derivatives of `Φ` of orders `1` to `M` and those of `Φ⁻¹` of orders `1` to `M + 1` be bounded by
-`L`. Let `g` be a function whose derivatives of order at most `M` are bounded by `G`, and let
-`f ∈ Lᵖ` have spectrum in the annulus `R ≤ ‖ξ‖ ≤ B R`. Then every block
-`Δⱼ (g Φ^* f)` is an `Lᵖ` function of norm at most `K G (2^j / R)^M ‖f‖_p`. -/
+/-- *Low output frequency, high input frequency.* Let {lean}`B` be a real number and {lean}`M` a
+natural number. There is $`K`, depending only on {lean}`φ`, {lean}`L`, {lean}`B` and {lean}`M`, with
+the following property. Let the derivatives of $`\Phi` of orders $`1` to {lean}`M` and those of
+$`\Phi^{-1}` of orders $`1` to $`M + 1` be bounded by {lean}`L`. Let $`g` be a function whose
+derivatives of order at most {lean}`M` are bounded by $`G`, and let $`f \in L^p` have spectrum in
+the annulus $`R \le \|\xi\| \le B R`. Then every block $`\Delta_j (g \Phi^* f)` is an $`L^p`
+function of norm at most $`K G (2^j / R)^M \|f\|_p`. -/
 private theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_of_annulus
     (φ : ContDiffBump (0 : E)) (L B : ℝ) (M : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
@@ -540,16 +564,20 @@ private theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_o
   | succ M ih =>
     exact exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le_of_annulus_succ φ L B ih
 
-/-- **Off-diagonal decay of a multiplied pullback between Littlewood–Paley blocks.** Let `M` be a
-natural number. There is `K`, depending only on `φ`, `L` and `M`, with the following property. Let
-`Φ` be a bijection such that `Φ` and `Φ⁻¹` have temperate growth, the derivatives of `Φ` of orders
-`1` to `M` and those of `Φ⁻¹` of orders `1` to `M + 1` being bounded by `L`, and let `g` be a
-function whose derivatives of order at most `M` are bounded by `G`. Let `1 ≤ p ≤ ∞`, and let the
-block `Δₖ u` of a tempered distribution be an `Lᵖ` function `f`. Then for every `j` the block
-`Δⱼ (g Φ^* f)` is an `Lᵖ` function of norm at most `K G 2^{-M |j - k|} ‖f‖_p`. If `g` does not
-have temperate growth, `g Φ^* f` is the junk value `0`. For `g = 1` this is the block estimate
-for the pullback (`TauCeti.exists_littlewoodPaleyBlock_compCLM_eq_and_norm_le`), and for `Φ = id`
-the one for multiplication (`TauCeti.exists_littlewoodPaleyBlock_smulLeftCLM_eq_and_norm_le`). -/
+/-- *Off-diagonal decay of a multiplied pullback between Littlewood–Paley blocks.* Let {lean}`M` be
+a natural number. There is $`K`, depending only on {lean}`φ`, {lean}`L` and {lean}`M`, with the
+following property. Let $`\Phi` be a bijection such that $`\Phi` and $`\Phi^{-1}` have temperate
+growth, the derivatives of $`\Phi` of orders $`1` to {lean}`M` and those of $`\Phi^{-1}` of orders
+$`1` to $`M + 1` being bounded by {lean}`L`, and let $`g` be a function whose derivatives of order
+at most {lean}`M` are bounded by $`G`. Let $`1 \le p \le \infty`, and let the block $`\Delta_k u` of
+a tempered distribution be an $`L^p` function $`f`. Then for every $`j` the block
+$`\Delta_j (g \Phi^* f)` is an $`L^p` function of norm at most $`K G 2^{-M |j - k|} \|f\|_p`. If
+$`g` does not have temperate growth, $`g \Phi^* f` is the junk value $`0`. For $`g = 1` this is the
+block estimate for the pullback
+({forward}`TauCeti.exists_littlewoodPaleyBlock_compCLM_eq_and_norm_le`), and for $`\Phi = id` the
+one for multiplication
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Multiplication")}`TauCeti.exists_littlewoodPaleyBlock_smulLeftCLM_eq_and_norm_le`).
+-/
 theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le (φ : ContDiffBump (0 : E))
     (L : ℝ) (M : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
@@ -589,12 +617,13 @@ theorem exists_littlewoodPaleyBlock_smulLeftCLM_compCLM_eq_and_norm_le (φ : Con
         isVanishingOn_fourier_littlewoodPaleyBlock_succ φ k u)) j k u f hf
   exact ⟨v, hv, hvn.trans_eq (by ring)⟩
 
-/-- **Off-diagonal decay of a pullback between Littlewood–Paley blocks.** Let `M` be a natural
-number. There is `K`, depending only on `φ`, `L` and `M`, with the following property. Let `Φ` be
-a bijection such that `Φ` and `Φ⁻¹` have temperate growth, the derivatives of `Φ` of orders `1` to
-`M` and those of `Φ⁻¹` of orders `1` to `M + 1` being bounded by `L`. Let `1 ≤ p ≤ ∞`, and let the
-block `Δₖ u` of a tempered distribution be an `Lᵖ` function `f`. Then for every `j` the block
-`Δⱼ (Φ^* f)` is an `Lᵖ` function of norm at most `K 2^{-M |j - k|} ‖f‖_p`. -/
+/-- *Off-diagonal decay of a pullback between Littlewood–Paley blocks.* Let {lean}`M` be a natural
+number. There is $`K`, depending only on {lean}`φ`, {lean}`L` and {lean}`M`, with the following
+property. Let $`\Phi` be a bijection such that $`\Phi` and $`\Phi^{-1}` have temperate growth, the
+derivatives of $`\Phi` of orders $`1` to {lean}`M` and those of $`\Phi^{-1}` of orders $`1` to
+$`M + 1` being bounded by {lean}`L`. Let $`1 \le p \le \infty`, and let the block $`\Delta_k u` of a
+tempered distribution be an $`L^p` function $`f`. Then for every $`j` the block
+$`\Delta_j (\Phi^* f)` is an $`L^p` function of norm at most $`K 2^{-M |j - k|} \|f\|_p`. -/
 theorem exists_littlewoodPaleyBlock_compCLM_eq_and_norm_le (φ : ContDiffBump (0 : E)) (L : ℝ)
     (M : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
@@ -613,12 +642,13 @@ theorem exists_littlewoodPaleyBlock_compCLM_eq_and_norm_le (φ : ContDiffBump (0
 
 /-! ### Pullback on Besov spaces -/
 
-/-- **Pullback by a diffeomorphism is bounded on Besov spaces.** Let `N` be a natural number with
-`|s| < N`. There is `C`, depending only on `φ`, `s`, `N` and `L`, with the following property.
-Let `Φ` be a bijection such that `Φ` and `Φ⁻¹` have temperate growth, the derivatives of `Φ` of
-orders `1` to `N` and those of `Φ⁻¹` of orders `1` to `N + 1` being bounded by `L`. Then for all
-`1 ≤ p, q ≤ ∞` and every `u ∈ B^s_{p,q}`, the pullback `Φ^* u` lies in `B^s_{p,q}` and
-`‖Φ^* u‖ ≤ C ‖u‖`. -/
+/-- *Pullback by a diffeomorphism is bounded on Besov spaces.* Let {lean}`N` be a natural number
+with $`|s| < N`. There is $`C`, depending only on {lean}`φ`, {lean}`s`, {lean}`N` and {lean}`L`,
+with the following property. Let $`\Phi` be a bijection such that $`\Phi` and $`\Phi^{-1}` have
+temperate growth, the derivatives of $`\Phi` of orders $`1` to {lean}`N` and those of $`\Phi^{-1}`
+of orders $`1` to $`N + 1` being bounded by {lean}`L`. Then for all $`1 \le p, q \le \infty` and
+every $`u \in B^s_{p,q}`, the pullback $`\Phi^* u` lies in $`B^s_{p,q}` and
+$`\|\Phi^* u\| \le C \|u\|`. -/
 theorem BesovSpace.exists_toDistr_eq_compCLM_and_norm_le (φ : ContDiffBump (0 : E)) {s : ℝ}
     {N : ℕ} (hN : |s| < N) (L : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Φ : E ≃ E} (hΦ : (Φ : E → E).HasTemperateGrowth)
@@ -635,8 +665,8 @@ theorem BesovSpace.exists_toDistr_eq_compCLM_and_norm_le (φ : ContDiffBump (0 :
   exact exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_le (compCLM F Φ hΦ hΨ) hN hK u
     fun j k ↦ hblock hΦ hΨ hΦL hΨL j k u.toDistr (u.block k) (u.coe_block k).symm
 
-/-- The pullback `Φ^*` is bounded on `B^s_{p,q}` under the derivative bounds of
-`TemperedDistribution.MemBesov.compCLM`. -/
+/-- The pullback $`\Phi^*` is bounded on $`B^s_{p,q}` under the derivative bounds of
+{forward}`TemperedDistribution.MemBesov.compCLM`. -/
 private theorem BesovSpace.exists_toDistr_eq_compCLM_and_norm_le_of_forall_exists
     {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {Φ : E ≃ E}
     (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
@@ -659,9 +689,10 @@ open TauCeti
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Pullback of Besov distributions.** If `u ∈ B^s_{p,q}` and `Φ` is a bijection such that `Φ` and
-`Φ⁻¹` have temperate growth, with bounded derivatives of `Φ` of orders `1` to `⌊|s|⌋₊ + 1` and of
-`Φ⁻¹` of orders `1` to `⌊|s|⌋₊ + 2`, then `Φ^* u ∈ B^s_{p,q}`. -/
+/-- *Pullback of Besov distributions.* If $`u \in B^s_{p,q}` and {lean}`Φ` is a bijection such that
+{lean}`Φ` and $`\Phi^{-1}` have temperate growth, with bounded derivatives of {lean}`Φ` of orders
+$`1` to $`\lfloor|s|\rfloor_+ + 1` and of $`\Phi^{-1}` of orders $`1` to $`\lfloor|s|\rfloor_+ + 2`,
+then $`\Phi^* u \in B^s_{p,q}`. -/
 theorem MemBesov.compCLM {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) {Φ : E ≃ E}
     (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΦb : ∀ n, 1 ≤ n → n ≤ ⌊|s|⌋₊ + 1 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -673,9 +704,9 @@ theorem MemBesov.compCLM {u : 𝓢'(E, F)} (hu : u.MemBesov φ s p q) {Φ : E �
   rw [← hu.toDistr_toBesovSpace, ← hv]
   exact v.memBesov_toDistr
 
-/-- **Pullback invariance of `MemBesov`.** If `Φ` and `Φ⁻¹` have temperate growth and bounded
-derivatives of orders `1` to `⌊|s|⌋₊ + 2`, a tempered distribution `u` lies in `B^s_{p,q}` if and
-only if its pullback `Φ^* u` does. -/
+/-- *Pullback invariance of {name}`MemBesov`.* If {lean}`Φ` and $`\Phi^{-1}` have temperate growth
+and bounded derivatives of orders $`1` to $`\lfloor|s|\rfloor_+ + 2`, a tempered distribution
+{lean}`u` lies in $`B^s_{p,q}` if and only if its pullback $`\Phi^* u` does. -/
 theorem memBesov_compCLM_iff {u : 𝓢'(E, F)} {Φ : E ≃ E}
     (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΦb : ∀ n, 1 ≤ n → n ≤ ⌊|s|⌋₊ + 2 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -693,8 +724,8 @@ open TemperedDistribution
 
 variable {φ : ContDiffBump (0 : E)} {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The pullback `Φ^*` on `B^s_{p,q}` is bounded, for derivative bounds as in
-`TemperedDistribution.MemBesov.compCLM`. -/
+/-- The pullback $`\Phi^*` on $`B^s_{p,q}` is bounded, for derivative bounds as in
+{name}`TemperedDistribution.MemBesov.compCLM`. -/
 private theorem exists_norm_compCLM_toBesovSpace_le {Φ : E ≃ E}
     (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΦb : ∀ n, 1 ≤ n → n ≤ ⌊|s|⌋₊ + 1 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -709,11 +740,12 @@ private theorem exists_norm_compCLM_toBesovSpace_le {Φ : E ≃ E}
   rwa [this]
 
 variable (F φ s p q) in
-/-- **Pullback by a diffeomorphism with bounded derivatives**, as an isomorphism of `B^s_{p,q}`.
-Here `Φ` is a bijection such that `Φ` and `Φ⁻¹` have temperate growth and bounded derivatives of
-orders `1` to `⌊|s|⌋₊ + 2`. The inverse is the pullback along `Φ⁻¹`
-(`TauCeti.BesovSpace.compCLE_symm`), and the operator norm is bounded in terms of `φ`, `s` and the
-bounds for these derivatives only (`TauCeti.BesovSpace.exists_norm_compCLE_le`). -/
+/-- *Pullback by a diffeomorphism with bounded derivatives*, as an isomorphism of $`B^s_{p,q}`. Here
+{lean}`Φ` is a bijection such that {lean}`Φ` and $`\Phi^{-1}` have temperate growth and bounded
+derivatives of orders $`1` to $`\lfloor|s|\rfloor_+ + 2`. The inverse is the pullback along
+$`\Phi^{-1}` ({forward}`TauCeti.BesovSpace.compCLE_symm`), and the operator norm is bounded in terms
+of {lean}`φ`, {lean}`s` and the bounds for these derivatives only
+({forward}`TauCeti.BesovSpace.exists_norm_compCLE_le`). -/
 def compCLE (Φ : E ≃ E) (hΦ : (Φ : E → E).HasTemperateGrowth)
     (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΦb : ∀ n, 1 ≤ n → n ≤ ⌊|s|⌋₊ + 2 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -745,7 +777,7 @@ theorem toDistr_compCLE (u : BesovSpace F φ s p q) :
   simp [compCLE, LinearEquiv.toContinuousLinearEquivOfBounds,
     MemBesov.toDistr_toBesovSpace]
 
-/-- The inverse of the pullback along `Φ` is the pullback along `Φ⁻¹`. -/
+/-- The inverse of the pullback along {lean}`Φ` is the pullback along $`\Phi^{-1}`. -/
 @[simp]
 theorem compCLE_symm :
     (compCLE F φ s p q Φ hΦ hΨ hΦb hΨb).symm = compCLE F φ s p q Φ.symm hΨ hΦ hΨb hΦb := by
@@ -753,10 +785,11 @@ theorem compCLE_symm :
   rw [ContinuousLinearEquiv.symm_apply_eq]
   exact ext (by simp)
 
-/-- **The norm of the pullback on Besov spaces.** There is `C`, depending only on `φ`, `s` and `L`,
-with the following property. If the derivatives of `Φ` and of `Φ⁻¹` of orders `1` to `⌊|s|⌋₊ + 2`
-are bounded by `L`, then the pullback along `Φ` has operator norm at most `C` on `B^s_{p,q}` for
-all `1 ≤ p, q ≤ ∞`. -/
+/-- *The norm of the pullback on Besov spaces.* There is $`C`, depending only on {lean}`φ`,
+{lean}`s` and {lean}`L`, with the following property. If the derivatives of $`\Phi` and of
+$`\Phi^{-1}` of orders $`1` to $`\lfloor|s|\rfloor_+ + 2` are bounded by {lean}`L`, then the
+pullback along $`\Phi` has operator norm at most $`C` on $`B^s_{p,q}` for all
+$`1 \le p, q \le \infty`. -/
 theorem exists_norm_compCLE_le (φ : ContDiffBump (0 : E)) (s L : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {Φ : E ≃ E}
       (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
@@ -784,7 +817,8 @@ theorem compCLE_refl (h₁ : (Equiv.refl E : E → E).HasTemperateGrowth)
   ext u : 3
   simp [TemperedDistribution.compCLM_refl]
 
-/-- **Contravariant functoriality of the pullback on Besov spaces**: `(Φ₂ ∘ Φ₁)^* = Φ₁^* ∘ Φ₂^*`. -/
+/-- *Contravariant functoriality of the pullback on Besov spaces*:
+$`(\Phi_2 \circ \Phi_1)^* = \Phi_1^* \circ \Phi_2^*`. -/
 theorem compCLE_trans {Φ₁ Φ₂ : E ≃ E}
     (hΦ₁ : (Φ₁ : E → E).HasTemperateGrowth) (hΨ₁ : (Φ₁.symm : E → E).HasTemperateGrowth)
     (hΦ₁b : ∀ n, 1 ≤ n → n ≤ ⌊|s|⌋₊ + 2 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ₁ x‖ ≤ C)
@@ -805,12 +839,13 @@ theorem compCLE_trans {Φ₁ Φ₂ : E ≃ E}
 /-! ### Pullback by a diffeomorphism as a bounded operator -/
 
 variable (F φ s p q) in
-/-- **Pullback by a diffeomorphism with bounded derivatives**, as a bounded operator on
-`B^s_{p,q}`, under the derivative bounds of `TemperedDistribution.MemBesov.compCLM`: those of `Φ`
-of orders `1` to `⌊|s|⌋₊ + 1` and those of `Φ⁻¹` of orders `1` to `⌊|s|⌋₊ + 2`. Its norm is
-bounded uniformly in `p` and `q` (`TauCeti.BesovSpace.exists_norm_compCLM_le`). When `Φ` also has
-bounded derivatives of order `⌊|s|⌋₊ + 2`, it is the isomorphism `TauCeti.BesovSpace.compCLE`
-(`TauCeti.BesovSpace.compCLE_apply`). -/
+/-- *Pullback by a diffeomorphism with bounded derivatives*, as a bounded operator on $`B^s_{p,q}`,
+under the derivative bounds of {name}`TemperedDistribution.MemBesov.compCLM`: those of {lean}`Φ` of
+orders $`1` to $`\lfloor|s|\rfloor_+ + 1` and those of $`\Phi^{-1}` of orders $`1` to
+$`\lfloor|s|\rfloor_+ + 2`. Its norm is bounded uniformly in {lean}`p` and {lean}`q`
+({forward}`TauCeti.BesovSpace.exists_norm_compCLM_le`). When {lean}`Φ` also has bounded derivatives
+of order $`\lfloor|s|\rfloor_+ + 2`, it is the isomorphism {name}`TauCeti.BesovSpace.compCLE`
+({forward}`TauCeti.BesovSpace.compCLE_apply`). -/
 def compCLM (Φ : E ≃ E) (hΦ : (Φ : E → E).HasTemperateGrowth)
     (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
     (hΦb : ∀ n, 1 ≤ n → n ≤ ⌊|s|⌋₊ + 1 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -835,15 +870,15 @@ theorem toDistr_compCLM (u : BesovSpace F φ s p q) :
       TemperedDistribution.compCLM F Φ hΦ hΨ u.toDistr := by
   simp [compCLM]
 
-/-- The isomorphism `TauCeti.BesovSpace.compCLE` acts as the operator
-`TauCeti.BesovSpace.compCLM`. -/
+/-- The isomorphism {name}`TauCeti.BesovSpace.compCLE` acts as the operator
+{name}`TauCeti.BesovSpace.compCLM`. -/
 theorem compCLE_apply
     (hΦb' : ∀ n, 1 ≤ n → n ≤ ⌊|s|⌋₊ + 2 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
     (u : BesovSpace F φ s p q) :
     compCLE F φ s p q Φ hΦ hΨ hΦb' hΨb u = compCLM F φ s p q Φ hΦ hΨ hΦb hΨb u :=
   ext (by simp)
 
-/-- Pulling back along `Φ` and then along `Φ⁻¹` gives back the Besov element. -/
+/-- Pulling back along {lean}`Φ` and then along $`\Phi^{-1}` gives back the Besov element. -/
 @[simp]
 theorem compCLM_symm_compCLM
     (hΦ' : (Φ.symm.symm : E → E).HasTemperateGrowth)
@@ -853,7 +888,7 @@ theorem compCLM_symm_compCLM
     compCLM F φ s p q Φ.symm hΨ hΦ' hΨb' hΦb' (compCLM F φ s p q Φ hΦ hΨ hΦb hΨb u) = u :=
   ext (by simp)
 
-/-- Pulling back along `Φ⁻¹` and then along `Φ` gives back the Besov element. -/
+/-- Pulling back along $`\Phi^{-1}` and then along {lean}`Φ` gives back the Besov element. -/
 @[simp]
 theorem compCLM_compCLM_symm
     (hΦ' : (Φ.symm.symm : E → E).HasTemperateGrowth)
@@ -865,11 +900,11 @@ theorem compCLM_compCLM_symm
 
 end CompCLM
 
-/-- **The norm of the pullback on Besov spaces.** Let `N` be a natural number with `|s| < N`.
-There is `C`, depending only on `φ`, `s`, `N` and `L`, with the following property. If the
-derivatives of `Φ` of orders `1` to `N` and those of `Φ⁻¹` of orders `1` to `N + 1` are bounded by
-`L`, then `TauCeti.BesovSpace.compCLM` has operator norm at most `C` on `B^s_{p,q}` for all
-`1 ≤ p, q ≤ ∞`. -/
+/-- *The norm of the pullback on Besov spaces.* Let {lean}`N` be a natural number with $`|s| < N`.
+There is $`C`, depending only on {lean}`φ`, {lean}`s`, {lean}`N` and {lean}`L`, with the following
+property. If the derivatives of $`\Phi` of orders $`1` to {lean}`N` and those of $`\Phi^{-1}` of
+orders $`1` to $`N + 1` are bounded by {lean}`L`, then {name}`TauCeti.BesovSpace.compCLM` has
+operator norm at most $`C` on $`B^s_{p,q}` for all $`1 \le p, q \le \infty`. -/
 theorem exists_norm_compCLM_le (φ : ContDiffBump (0 : E)) {N : ℕ} (hN : |s| < N) (L : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {Φ : E ≃ E}
       (hΦ : (Φ : E → E).HasTemperateGrowth) (hΨ : (Φ.symm : E → E).HasTemperateGrowth)
@@ -885,7 +920,7 @@ theorem exists_norm_compCLM_le (φ : ContDiffBump (0 : E)) {N : ℕ} (hN : |s| <
   have : compCLM F φ s p q Φ hΦ hΨ hΦb hΨb u = v := ext (by simp [hv])
   rwa [this]
 
-/-- Pullback along the identity is the identity of `B^s_{p,q}`. -/
+/-- Pullback along the identity is the identity of $`B^s_{p,q}`. -/
 @[simp]
 theorem compCLM_refl (h₁ : (Equiv.refl E : E → E).HasTemperateGrowth)
     (h₂ : ((Equiv.refl E).symm : E → E).HasTemperateGrowth)
@@ -896,7 +931,8 @@ theorem compCLM_refl (h₁ : (Equiv.refl E : E → E).HasTemperateGrowth)
   ext u : 2
   simp [TemperedDistribution.compCLM_refl]
 
-/-- **Contravariant functoriality of the pullback on Besov spaces**: `(Φ₂ ∘ Φ₁)^* = Φ₁^* ∘ Φ₂^*`. -/
+/-- *Contravariant functoriality of the pullback on Besov spaces*:
+$`(\Phi_2 \circ \Phi_1)^* = \Phi_1^* \circ \Phi_2^*`. -/
 theorem compCLM_trans {Φ₁ Φ₂ : E ≃ E}
     (hΦ₁ : (Φ₁ : E → E).HasTemperateGrowth) (hΨ₁ : (Φ₁.symm : E → E).HasTemperateGrowth)
     (hΦ₁b : ∀ n, 1 ≤ n → n ≤ ⌊|s|⌋₊ + 1 → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ₁ x‖ ≤ C)
@@ -917,10 +953,11 @@ theorem compCLM_trans {Φ₁ Φ₂ : E ≃ E}
 /-! ### Smooth diffeomorphisms with bounded derivatives of every positive order -/
 
 variable (F φ s p q) in
-/-- **Pullback by a smooth diffeomorphism with bounded derivatives**, as an isomorphism of
-`B^s_{p,q}`. Here `Φ` and `Φ⁻¹` are smooth with bounded derivatives of every positive order, so
-they have temperate growth (`Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le_of_pos`). This
-is `TauCeti.BesovSpace.compCLE` with these hypotheses. -/
+/-- *Pullback by a smooth diffeomorphism with bounded derivatives*, as an isomorphism of
+$`B^s_{p,q}`. Here {lean}`Φ` and $`\Phi^{-1}` are smooth with bounded derivatives of every positive
+order, so they have temperate growth
+({name}`Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le_of_pos`). This is
+{name}`TauCeti.BesovSpace.compCLE` with these hypotheses. -/
 def compCLEOfContDiff (Φ : E ≃ E) (hΦ : ContDiff ℝ ∞ Φ) (hΨ : ContDiff ℝ ∞ Φ.symm)
     (hΦb : ∀ n, 1 ≤ n → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
     (hΨb : ∀ n, 1 ≤ n → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ.symm x‖ ≤ C) :
@@ -938,7 +975,7 @@ theorem toDistr_compCLEOfContDiff {Φ : E ≃ E} (hΦ : ContDiff ℝ ∞ Φ) (h�
         (.of_norm_iteratedFDeriv_le_of_pos hΨ hΨb) u.toDistr := by
   simp [compCLEOfContDiff]
 
-/-- The inverse of the pullback along `Φ` is the pullback along `Φ⁻¹`. -/
+/-- The inverse of the pullback along {lean}`Φ` is the pullback along $`\Phi^{-1}`. -/
 @[simp]
 theorem compCLEOfContDiff_symm {Φ : E ≃ E} (hΦ : ContDiff ℝ ∞ Φ) (hΨ : ContDiff ℝ ∞ Φ.symm)
     (hΦb : ∀ n, 1 ≤ n → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ x‖ ≤ C)
@@ -955,7 +992,8 @@ theorem compCLEOfContDiff_refl (h₁ : ContDiff ℝ ∞ (Equiv.refl E))
     compCLEOfContDiff F φ s p q (Equiv.refl E) h₁ h₂ hb₁ hb₂ = ContinuousLinearEquiv.refl ℂ _ :=
   compCLE_refl _ _ _ _
 
-/-- **Contravariant functoriality of the pullback on Besov spaces**: `(Φ₂ ∘ Φ₁)^* = Φ₁^* ∘ Φ₂^*`. -/
+/-- *Contravariant functoriality of the pullback on Besov spaces*:
+$`(\Phi_2 \circ \Phi_1)^* = \Phi_1^* \circ \Phi_2^*`. -/
 theorem compCLEOfContDiff_trans {Φ₁ Φ₂ : E ≃ E}
     (hΦ₁ : ContDiff ℝ ∞ Φ₁) (hΨ₁ : ContDiff ℝ ∞ Φ₁.symm)
     (hΦ₁b : ∀ n, 1 ≤ n → ∃ C, ∀ x, ‖iteratedFDeriv ℝ n Φ₁ x‖ ≤ C)
@@ -971,10 +1009,11 @@ theorem compCLEOfContDiff_trans {Φ₁ Φ₂ : E ≃ E}
         (compCLEOfContDiff F φ s p q Φ₁ hΦ₁ hΨ₁ hΦ₁b hΨ₁b) :=
   compCLE_trans _ _ _ _ _ _ _ _ _ _ _ _
 
-/-- **The norm of the pullback by a smooth diffeomorphism.** There is `C`, depending only on `φ`,
-`s` and `L`, with the following property. If the derivatives of `Φ` and of `Φ⁻¹` of orders `1` to
-`⌊|s|⌋₊ + 2` are bounded by `L`, then the pullback along `Φ` and its inverse have operator norm at
-most `C` on `B^s_{p,q}` for all `1 ≤ p, q ≤ ∞`. -/
+/-- *The norm of the pullback by a smooth diffeomorphism.* There is $`C`, depending only on
+{lean}`φ`, {lean}`s` and {lean}`L`, with the following property. If the derivatives of $`\Phi` and
+of $`\Phi^{-1}` of orders $`1` to $`\lfloor|s|\rfloor_+ + 2` are bounded by {lean}`L`, then the
+pullback along $`\Phi` and its inverse have operator norm at most $`C` on $`B^s_{p,q}` for all
+$`1 \le p, q \le \infty`. -/
 theorem exists_norm_compCLEOfContDiff_le (φ : ContDiffBump (0 : E)) (s L : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {Φ : E ≃ E}
       (hΦ : ContDiff ℝ ∞ Φ) (hΨ : ContDiff ℝ ∞ Φ.symm)
@@ -1002,8 +1041,9 @@ private theorem compCLM_congr_equiv {Φ₁ Φ₂ : E ≃ E} (h : Φ₁ = Φ₂)
   rfl
 
 variable (F φ s p q) in
-/-- **Translation on Besov spaces.** Translating by `a ∈ E`, `u ↦ u(· + a)`, is an isomorphism of
-`B^s_{p,q}`, and an isometry (`TauCeti.BesovSpace.norm_translateEquiv_apply`). -/
+/-- *Translation on Besov spaces.* Translating by $`a \in E`, $`u \mapsto u(\cdot + a)`, is an
+isomorphism of $`B^s_{p,q}`, and an isometry
+({forward}`TauCeti.BesovSpace.norm_translateEquiv_apply`). -/
 def translateEquiv (a : E) : BesovSpace F φ s p q ≃L[ℂ] BesovSpace F φ s p q :=
   compCLE F φ s p q (Equiv.addRight a)
     (by dsimp only [Equiv.coe_addRight]; fun_prop)
@@ -1051,8 +1091,8 @@ theorem translateEquiv_add (a b : E) :
     toDistr_translateEquiv, compCLM_congr_equiv hab _ _ h₁ h₂,
     TemperedDistribution.compCLM_trans, ContinuousLinearMap.comp_apply]
 
-/-- **Translation commutes with the Littlewood–Paley blocks.** The `j`-th block of the translate
-`u (· + a)` is the translate of the `j`-th block of `u`, as an `Lᵖ` function. -/
+/-- *Translation commutes with the Littlewood–Paley blocks.* The {lean}`j`-th block of the translate
+$`u (\cdot + a)` is the translate of the {lean}`j`-th block of {lean}`u`, as an $`L^p` function. -/
 @[simp]
 theorem block_translateEquiv (a : E) (u : BesovSpace F φ s p q) (j : ℕ) :
     (translateEquiv F φ s p q a u).block j =
@@ -1064,8 +1104,8 @@ theorem block_translateEquiv (a : E) (u : BesovSpace F φ s p q) (j : ℕ) :
   exact compCLM_toTemperedDistribution_eq_compMeasurePreserving volume _ _
     (measurePreserving_add_right volume a) _
 
-/-- **Translations are isometries of Besov spaces**: `‖u (· + a)‖ = ‖u‖` in `B^s_{p,q}`, since
-translation commutes with the Littlewood–Paley blocks and preserves `Lᵖ` norms. -/
+/-- *Translations are isometries of Besov spaces*: $`\|u (\cdot + a)\| = \|u\|` in $`B^s_{p,q}`,
+since translation commutes with the Littlewood–Paley blocks and preserves $`L^p` norms. -/
 @[simp]
 theorem norm_translateEquiv_apply (a : E) (u : BesovSpace F φ s p q) :
     ‖translateEquiv F φ s p q a u‖ = ‖u‖ := by
@@ -1075,8 +1115,8 @@ theorem norm_translateEquiv_apply (a : E) (u : BesovSpace F φ s p q) :
     Lp.norm_compMeasurePreserving]
 
 variable (F φ s p q) in
-/-- **Pullback along a continuous linear automorphism** `e` of `E`, as an isomorphism of
-`B^s_{p,q}`. -/
+/-- *Pullback along a continuous linear automorphism* {lean}`e` of {lean}`E`, as an isomorphism of
+$`B^s_{p,q}`. -/
 def compContinuousLinearEquiv (e : E ≃L[ℝ] E) :
     BesovSpace F φ s p q ≃L[ℂ] BesovSpace F φ s p q :=
   compCLE F φ s p q e.toEquiv e.hasTemperateGrowth e.symm.hasTemperateGrowth

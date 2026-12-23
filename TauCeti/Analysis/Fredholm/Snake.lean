@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Module.SnakeLemma
 public import TauCeti.Analysis.Fredholm.ClosedRange
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm operators along maps of short exact sequences
@@ -20,30 +23,31 @@ Consider a commutative diagram of continuous linear maps between normed spaces
     ↓       ↓       ↓
 0 → F₁ -g₁→ F₂ -g₂→ F₃ → 0
 ```
-whose rows are exact. If two of the three vertical maps are Fredholm, then so is the third,
-provided its domain and codomain are complete, and `index i₂ = index i₁ + index i₃`.
+whose rows are exact. If two of the three vertical maps are Fredholm, then so is the third, provided
+its domain and codomain are complete, and
+$`\operatorname{index}(i_2) = \operatorname{index}(i_1) + \operatorname{index}(i_3)`.
 
 Only algebraic exactness of the rows is assumed: no topological splitting of the rows, and no
 completeness of the spaces carrying the two given Fredholm maps. The snake lemma
-(`TauCeti.Algebra.Module.SnakeLemma`) shows that the kernel and cokernel of the third map are
-finite dimensional, and between Banach spaces over `ℝ` or `ℂ` this already makes it Fredholm
-(`ContinuousLinearMap.IsFredholm.of_finite_ker_coker`). The index formula needs neither
-completeness nor norms: it holds for Fredholm maps between topological vector spaces.
+({module}`TauCeti.Algebra.Module.SnakeLemma`) shows that the kernel and cokernel of the third map
+are finite dimensional, and between Banach spaces over $`\mathbb{R}` or $`\mathbb{C}` this already
+makes it Fredholm ({name}`ContinuousLinearMap.IsFredholm.of_finite_ker_coker`). The index formula
+needs neither completeness nor norms: it holds for Fredholm maps between topological vector spaces.
 
 Some exactness hypotheses are not needed in each two-out-of-three statement and are omitted: for
-example, the middle map is Fredholm without injectivity of `f₁` or surjectivity of `g₂`.
+example, the middle map is Fredholm without injectivity of $`f_1` or surjectivity of $`g_2`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.IsFredholm.isFredholm₂_of_exact`,
-  `ContinuousLinearMap.IsFredholm.isFredholm₃_of_exact` and
-  `ContinuousLinearMap.IsFredholm.isFredholm₁_of_exact`: two out of three.
-* `ContinuousLinearMap.IsFredholm.index_eq_add_of_exact`: the index is additive along a map of
-  short exact sequences.
+* {forward}`ContinuousLinearMap.IsFredholm.isFredholm₂_of_exact`,
+  {forward}`ContinuousLinearMap.IsFredholm.isFredholm₃_of_exact` and
+  {forward}`ContinuousLinearMap.IsFredholm.isFredholm₁_of_exact`: two out of three.
+* {forward}`ContinuousLinearMap.IsFredholm.index_eq_add_of_exact`: the index is additive along a map
+  of short exact sequences.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §1.
 -/
 
@@ -64,9 +68,9 @@ variable [IsRCLikeNormedField 𝕜]
   {f₁ : E₁ →L[𝕜] E₂} {f₂ : E₂ →L[𝕜] E₃} {g₁ : F₁ →L[𝕜] F₂} {g₂ : F₂ →L[𝕜] F₃}
   {i₁ : E₁ →L[𝕜] F₁} {i₂ : E₂ →L[𝕜] F₂} {i₃ : E₃ →L[𝕜] F₃}
 
-/-- **Two out of three, middle.** In a commutative diagram with exact rows, `f₂` surjective and
-`g₁` injective, if the outer vertical maps are Fredholm, then so is the middle one, provided its
-domain and codomain are complete. -/
+/-- *Two out of three, middle.* In a commutative diagram with exact rows, {lean}`f₂` surjective and
+{lean}`g₁` injective, if the outer vertical maps are Fredholm, then so is the middle one, provided
+its domain and codomain are complete. -/
 theorem IsFredholm.isFredholm₂_of_exact [CompleteSpace E₂] [CompleteSpace F₂]
     (hi₁ : i₁.IsFredholm) (hi₃ : i₃.IsFredholm) (hf : Exact f₁ f₂) (hg : Exact g₁ g₂)
     (hf₂ : Surjective f₂) (hg₁ : Injective g₁)
@@ -82,9 +86,9 @@ theorem IsFredholm.isFredholm₂_of_exact [CompleteSpace E₂] [CompleteSpace F�
     (finiteDimensional_coker₂_of_finiteDimensional_coker₁₃ hg hf₂ (toLinearMap_comp_eq h₁)
       (toLinearMap_comp_eq h₂))
 
-/-- **Two out of three, right.** In a commutative diagram with exact rows, `f₂` surjective and
-`g₁`, `g₂` respectively injective and surjective, if the first two vertical maps are Fredholm,
-then so is the third one, provided its domain and codomain are complete. -/
+/-- *Two out of three, right.* In a commutative diagram with exact rows, {lean}`f₂` surjective and
+{lean}`g₁`, {lean}`g₂` respectively injective and surjective, if the first two vertical maps are
+Fredholm, then so is the third one, provided its domain and codomain are complete. -/
 theorem IsFredholm.isFredholm₃_of_exact [CompleteSpace E₃] [CompleteSpace F₃]
     (hi₁ : i₁.IsFredholm) (hi₂ : i₂.IsFredholm) (hf : Exact f₁ f₂) (hg : Exact g₁ g₂)
     (hf₂ : Surjective f₂) (hg₁ : Injective g₁) (hg₂ : Surjective g₂)
@@ -98,8 +102,8 @@ theorem IsFredholm.isFredholm₃_of_exact [CompleteSpace E₃] [CompleteSpace F�
       (toLinearMap_comp_eq h₁) (toLinearMap_comp_eq h₂))
     (finiteDimensional_coker₃_of_finiteDimensional_coker₂ hg₂ (toLinearMap_comp_eq h₂))
 
-/-- **Two out of three, left.** In a commutative diagram with exact rows, `f₁`, `f₂`
-respectively injective and surjective and `g₁` injective, if the last two vertical maps are
+/-- *Two out of three, left.* In a commutative diagram with exact rows, {lean}`f₁`, {lean}`f₂`
+respectively injective and surjective and {lean}`g₁` injective, if the last two vertical maps are
 Fredholm, then so is the first one, provided its domain and codomain are complete. -/
 theorem IsFredholm.isFredholm₁_of_exact [CompleteSpace E₁] [CompleteSpace F₁]
     (hi₂ : i₂.IsFredholm) (hi₃ : i₃.IsFredholm) (hf : Exact f₁ f₂) (hg : Exact g₁ g₂)
@@ -127,10 +131,11 @@ variable [AddCommGroup E₁] [Module 𝕜 E₁] [TopologicalSpace E₁]
   {f₁ : E₁ →L[𝕜] E₂} {f₂ : E₂ →L[𝕜] E₃} {g₁ : F₁ →L[𝕜] F₂} {g₂ : F₂ →L[𝕜] F₃}
   {i₁ : E₁ →L[𝕜] F₁} {i₂ : E₂ →L[𝕜] F₂} {i₃ : E₃ →L[𝕜] F₃}
 
-/-- **Additivity of the index along a map of short exact sequences.** In a commutative diagram
-with short exact rows, if the outer vertical maps are Fredholm, then
-`index i₂ = index i₁ + index i₃`. No completeness is needed; between Banach spaces over `ℝ` or
-`ℂ` the middle map is then Fredholm by `IsFredholm.isFredholm₂_of_exact`. -/
+/-- *Additivity of the index along a map of short exact sequences.* In a commutative diagram with
+short exact rows, if the outer vertical maps are Fredholm, then
+{lean}`index i₂ = index i₁ + index i₃`. No completeness is needed; between Banach spaces over
+$`\mathbb{R}` or $`\mathbb{C}` the middle map is then Fredholm by
+{name}`IsFredholm.isFredholm₂_of_exact`. -/
 theorem IsFredholm.index_eq_add_of_exact (hi₁ : i₁.IsFredholm) (hi₃ : i₃.IsFredholm)
     (hf : Exact f₁ f₂) (hg : Exact g₁ g₂) (hf₁ : Injective f₁) (hf₂ : Surjective f₂)
     (hg₁ : Injective g₁) (hg₂ : Surjective g₂)

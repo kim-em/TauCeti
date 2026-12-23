@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Green.Comparison.Boundary.Components
 
+set_option doc.verso true
+
 /-!
 # Manifold Stokes as closed-loop Green
 
